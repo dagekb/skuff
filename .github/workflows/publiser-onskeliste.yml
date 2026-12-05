@@ -87,20 +87,33 @@ jobs:
           [ "$bruker" = "$SFTP_USER" ] && [ "$passord" = "$LFTP_PASSWORD" ] || echo "::warning::Fjernet mellomrom eller linjeskift rundt brukernavn eller passord."
           printf '%s' "$bruker" | grep -Eq '^web-[0-9]+$' || echo "::warning::SFTP_USER ser ikke ut som et brukernavn fra Domeneshop (web- og tall)."
           SFTP_USER=$bruker; export LFTP_PASSWORD=$passord
-          # Prøv innloggingen alene først, så feilmeldingen blir tydelig.
+          # Prøv innloggingen alene først, så feilmeldingen blir tydelig. Virker ikke SFTP, prøves FTP med kryptering.
           sudo apt-get install -y -q sshpass > /dev/null
           echo "Påloggingsmåter serveren tillater:"
           ssh -v -o BatchMode=yes -o PreferredAuthentications=none -o ConnectTimeout=15 "$SFTP_USER@$SFTP_HOST" true 2>&1 \
             | grep -i 'authentications that can continue' | sed 's/.*continue: /  /' | sort -u || true
-          if ! SSHPASS=$passord sshpass -e sftp -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive \
+          if SSHPASS=$passord sshpass -e sftp -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive \
                -o NumberOfPasswordPrompts=1 -o ConnectTimeout=15 -b /dev/null "$SFTP_USER@$SFTP_HOST" > /dev/null 2> /tmp/sftp.err; then
-            grep -viE 'warning|known hosts' /tmp/sftp.err | tail -3
-            echo "::error::Webhotellet godtok ikke brukernavnet og passordet. Sjekk SFTP_USER og SFTP_PASSWORD mot «Connection Details» hos Domeneshop."
-            exit 1
+            echo "SFTP-innloggingen virker."
+            URL="sftp://$SFTP_HOST"
+          else
+            echo "SFTP avviste innloggingen:"; grep -viE 'warning|known hosts' /tmp/sftp.err | tail -2
+            echo "Prøver FTP med kryptering (TLS) …"
+            if lftp --env-password -u "$SFTP_USER" "ftp://$SFTP_HOST" -e "
+                 set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes;
+                 set net:max-retries 1; set net:timeout 20; set cmd:fail-exit yes;
+                 cls -1 > /dev/null; bye" > /dev/null 2> /tmp/ftp.err; then
+              echo "FTP-innloggingen virker. Laster opp med FTP."
+              URL="ftp://$SFTP_HOST"
+            else
+              echo "FTP svarte:"; tail -3 /tmp/ftp.err
+              echo "::error::Webhotellet godtok ikke brukernavnet og passordet, verken med SFTP eller FTP. Sjekk SFTP_USER og SFTP_PASSWORD."
+              exit 1
+            fi
           fi
-          echo "Innloggingen virker."
-          lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "
+          lftp --env-password -u "$SFTP_USER" "$URL" -e "
             set cmd:fail-exit yes;
+            set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes;
             set net:max-retries 2; set net:timeout 30;
             set sftp:auto-confirm no;
             set sftp:connect-program 'ssh -a -x -o PubkeyAuthentication=no';
