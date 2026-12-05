@@ -36,3 +36,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (både `@media (prefers-color-scheme: dark)` med `:root:not([data-tema="lys"])` og `:root[data-tema="mork"]`),
   og legg inn `<button data-temabryter hidden>` hvis siden skal ha egen bryter.
 - Ønskelisten har sitt eget tema (informasjonskapsel på onskeliste.skuff.no) og bruker ikke denne filen.
+
+## Bokstaver (skuff.no/bokstaver/)
+- Navnevelger for puffete 3D-bokstaver. `bokstavnavn.js`, `bokstaver.json` og `bilder/` er laget av skriptet
+  `bokstaver/lag_bokstaver.py` i det private repoet `dagekb/bastal` og skal ikke redigeres for hånd her.
+- Utskriftsfilene (STL) ligger bare i det private repoet. De skal ikke legges ut her uten at eieren ber om det.

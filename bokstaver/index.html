@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bokstaver – skuff</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1ea">
+<script src="/tema.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f1ea; --fg: #2b2622; --muted: #7a6f66; --line: #e3d9cc; --card: #fffdf9; --accent: #b4643c; --scene: #fbf9f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="lys"]) {
+      color-scheme: dark;
+      --bg: #1d1a17; --fg: #eee7de; --muted: #a39789; --line: #38322c; --card: #262220; --accent: #e08a5c; --scene: #2c2825;
+    }
+  }
+  :root[data-tema="mork"] {
+    color-scheme: dark;
+    --bg: #1d1a17; --fg: #eee7de; --muted: #a39789; --line: #38322c; --card: #262220; --accent: #e08a5c; --scene: #2c2825;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 16px 60px; }
+  .topp { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .tilbake { color: var(--muted); font-size: .9rem; text-decoration: none; }
+  .tilbake:hover { color: var(--accent); }
+  h1 { font-size: 1.6rem; margin: 6px 0 4px; }
+  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 40px 0 10px; }
+  .tema {
+    flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+    border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--fg); cursor: pointer;
+  }
+  .tema:hover { border-color: var(--accent); }
+  .tema svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tema[aria-pressed="true"] .maane, .tema[aria-pressed="false"] .sol { display: none; }
+  .alle { --h: 62px; justify-content: flex-start; row-gap: 2px; }
+  .alle .bn-tegn { cursor: default; }
+  .feil { color: var(--muted); font-style: italic; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  .scene { background: var(--scene); border: 1px solid var(--line); border-radius: 14px; padding: 26px 12px; min-height: 150px;
+           display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .bn-navn { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; row-gap: 4px;
+             filter: drop-shadow(3px 5px 5px rgba(60, 45, 30, .28)); }
+  .bn-tegn { height: var(--h, 96px); width: auto; margin: 0 1px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .bn-luft { width: calc(var(--h, 96px) * .3); }
+  .tom { color: var(--muted); font-style: italic; }
+  label { display: block; font-weight: 600; margin: 22px 0 6px; }
+  input[type=text] { width: 100%; font: inherit; font-size: 1.2rem; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+                     background: var(--card); color: inherit; text-transform: uppercase; letter-spacing: .06em; }
+  input[type=text]:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rad { display: flex; flex-wrap: wrap; gap: 8px; }
+  .valg { font: inherit; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: inherit; cursor: pointer; }
+  .valg[aria-pressed=true] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+  .farge { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0; }
+  .farge[aria-pressed=true] { box-shadow: 0 0 0 2px var(--fg); }
+  .hint { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+  .sum { margin-top: 26px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .sum dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; }
+  .sum dt { color: var(--muted); } .sum dd { margin: 0; text-align: right; }
+  .pris { font-size: 1.3rem; font-weight: 700; }
+  .ordre { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted); word-break: break-word; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="topp">
+    <a class="tilbake" href="/">← skuff.no</a>
+    <button class="tema" type="button" data-temabryter hidden>
+      <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+  <h1>Navn i puffete bokstaver</h1>
+  <p class="lead">Skriv et navn og velg farger. Slik blir det seende ut på veggen.</p>
+
+  <div class="scene"><div class="bn-navn" id="navn" aria-live="polite"></div></div>
+  <p class="hint">Trykk på en bokstav for å gi den fargen du har valgt under.</p>
+
+  <label for="tekst">Navn</label>
+  <input id="tekst" type="text" value="EMIL" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <p class="hint">A–Å, tall og ♥ (skriv &lt;3).</p>
+
+  <label id="fl">Farger</label>
+  <div class="rad" id="farger" role="group" aria-labelledby="fl"></div>
+  <div class="rad" style="margin-top:10px">
+    <button class="valg" id="regnbue" type="button">Bland fargene</button>
+    <button class="valg" id="alle" type="button">Alle i valgt farge</button>
+  </div>
+
+  <label id="sl">Størrelse</label>
+  <div class="rad" id="storrelser" role="group" aria-labelledby="sl"></div>
+
+  <div class="sum">
+    <dl>
+      <dt>Antall bokstaver</dt><dd id="antall"></dd>
+      <dt>Bredde på veggen</dt><dd id="bredde"></dd>
+      <dt>Pris (eksempel)</dt><dd class="pris" id="pris"></dd>
+    </dl>
+    <div class="ordre" id="ordre"></div>
+  </div>
+
+  <h2>Alle tegnene</h2>
+  <div class="bn-navn alle" id="alfabet"></div>
+</main>
+<script src="bokstavnavn.js"></script>
+<script>
+// ---- Dette er det butikken må tilpasse: farger (filamentene du faktisk har) og priser. ----
+var FARGER = [
+  { navn: 'blå', kode: '#a9d3ea' }, { navn: 'grønn', kode: '#c5e3b1' }, { navn: 'lilla', kode: '#d9b8e6' },
+  { navn: 'gul', kode: '#f6eaa0' }, { navn: 'rosa', kode: '#f7bdd3' }, { navn: 'fersken', kode: '#f8cfae' },
+  { navn: 'salvie', kode: '#b9cbb5' }, { navn: 'hvit', kode: '#f7f4ee' }
+];
+var STORRELSER = [                      // høyde i mm og eksempelpris per bokstav
+  { navn: 'Liten', mm: 45, pris: 39 }, { navn: 'Vanlig', mm: 60, pris: 49 }, { navn: 'Stor', mm: 80, pris: 69 }
+];
+var DATA = null;
+
+var valgtFarge = 0, valgtStr = 1, fargePer = [];     // fargePer[i] = fargenummer for bokstav nr. i
+var $ = function (id) { return document.getElementById(id); };
+
+function oppdater() {
+  if (!DATA) return;
+  var tekst = Bokstavnavn.rens($('tekst').value, DATA);
+  var tegn = Array.from(tekst).filter(function (t) { return t !== ' '; });
+  while (fargePer.length < tegn.length) fargePer.push(fargePer.length % 5);
+  var str = STORRELSER[valgtStr];
+  var navn = $('navn');
+  navn.style.setProperty('--h', Math.max(44, Math.min(120, 620 / Math.max(tekst.length, 3))) + 'px');
+  if (!tegn.length) { navn.innerHTML = '<span class="tom">Skriv et navn …</span>'; }
+  else Bokstavnavn.tegn(navn, tekst, tegn.map(function (_, i) { return FARGER[fargePer[i]].kode; }), DATA, 'bilder/');
+  var m = Bokstavnavn.maal(tekst, DATA, str.mm);
+  $('antall').textContent = m.antall;
+  $('bredde').textContent = m.antall ? 'ca. ' + Math.round(m.bredde_mm / 10) + ' cm × ' + (str.mm / 10).toString().replace('.', ',') + ' cm' : '–';
+  $('pris').textContent = m.antall * str.pris + ' kr';
+  // Denne linjen er det som må følge bestillingen, så du vet hva som skal skrives ut.
+  $('ordre').textContent = m.antall ? 'Til bestillingen: ' + str.navn + ' (' + str.mm + ' mm) – ' +
+    tegn.map(function (t, i) { return t + ' ' + FARGER[fargePer[i]].navn; }).join(', ') : '';
+}
+
+FARGER.forEach(function (f, i) {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'farge'; b.style.background = f.kode; b.title = f.navn; b.setAttribute('aria-label', f.navn);
+  b.setAttribute('aria-pressed', i === valgtFarge);
+  b.onclick = function () { valgtFarge = i; Array.from($('farger').children).forEach(function (k, j) { k.setAttribute('aria-pressed', j === i); }); };
+  $('farger').appendChild(b);
+});
+STORRELSER.forEach(function (s, i) {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'valg'; b.textContent = s.navn + ' · ' + String(s.mm / 10).replace('.', ',') + ' cm'; b.setAttribute('aria-pressed', i === valgtStr);
+  b.onclick = function () { valgtStr = i; Array.from($('storrelser').children).forEach(function (k, j) { k.setAttribute('aria-pressed', j === i); }); oppdater(); };
+  $('storrelser').appendChild(b);
+});
+$('navn').addEventListener('click', function (e) {
+  var s = e.target.closest('.bn-tegn'); if (!s) return;
+  var nr = Array.from($('navn').querySelectorAll('.bn-tegn')).indexOf(s);
+  fargePer[nr] = valgtFarge; oppdater();
+});
+$('regnbue').onclick = function () { fargePer = fargePer.map(function (_, i) { return i % 5; }); oppdater(); };
+$('alle').onclick = function () { fargePer = fargePer.map(function () { return valgtFarge; }); oppdater(); };
+$('tekst').addEventListener('input', oppdater);
+fetch('bokstaver.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+  DATA = d;
+  oppdater();
+  var alle = Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ0123456789♥').filter(function (t) { return DATA.tegn[t]; }).join('');
+  Bokstavnavn.tegn($('alfabet'), alle, Array.from(alle).map(function (_, i) { return FARGER[i % 5].kode; }), DATA, 'bilder/');
+}).catch(function () {
+  $('navn').innerHTML = '<span class="feil">Fikk ikke hentet bokstavene. Last siden på nytt.</span>';
+});
+</script>
+</body>
+</html>
