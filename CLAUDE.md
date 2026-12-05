@@ -28,3 +28,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Siden har streng CSP: ingen inline-stil eller inline-skript.
 - Eieren av en liste skal aldri se hvem som har kjøpt hva, unntatt i takkelisten.
 - Opplastede bilder ligger i `bilder/` på serveren og slettes ikke ved publisering.
+
+## Lyst og mørkt tema
+- `tema.js` i roten styrer temaet for alle sidene på skuff.no. Valget lagres i nettleseren (`localStorage`, nøkkel `tema`,
+  verdi `lys` eller `mork`) og settes som `data-tema` på `<html>`. Uten lagret valg følger siden enhetens innstilling.
+- Nye sider: last `<script src="/tema.js"></script>` i `<head>`, bruk fargevariablene fra `index.html`
+  (både `@media (prefers-color-scheme: dark)` med `:root:not([data-tema="lys"])` og `:root[data-tema="mork"]`),
+  og legg inn `<button data-temabryter hidden>` hvis siden skal ha egen bryter.
+- Ønskelisten har sitt eget tema (informasjonskapsel på onskeliste.skuff.no) og bruker ikke denne filen.

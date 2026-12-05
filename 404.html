@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ikke funnet – skuff</title>
 <meta name="robots" content="noindex">
+<script src="/tema.js"></script>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f6f1ea; color: #2b2622;
+  :root { color-scheme: light; --bg: #f6f1ea; --fg: #2b2622; --accent: #b4643c; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="lys"]) { color-scheme: dark; --bg: #1d1a17; --fg: #eee7de; --accent: #e08a5c; }
+  }
+  :root[data-tema="mork"] { color-scheme: dark; --bg: #1d1a17; --fg: #eee7de; --accent: #e08a5c; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--fg);
          font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; padding: 20px; }
-  @media (prefers-color-scheme: dark) { body { background: #1d1a17; color: #eee7de; } a { color: #e08a5c; } }
-  a { color: #b4643c; }
+  a { color: var(--accent); }
 </style>
 </head>
 <body>
