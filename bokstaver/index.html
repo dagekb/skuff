@@ -83,7 +83,7 @@
 
   <label for="tekst">Navn</label>
   <input id="tekst" type="text" value="EMIL" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false">
-  <p class="hint">A–Å, tall og ♥ (skriv &lt;3).</p>
+  <p class="hint">A–Å, É, bindestrek, tall og ♥ (skriv &lt;3).</p>
 
   <label id="fl">Farger</label>
   <div class="rad" id="farger" role="group" aria-labelledby="fl"></div>
@@ -166,7 +166,7 @@ $('tekst').addEventListener('input', oppdater);
 fetch('bokstaver.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
   DATA = d;
   oppdater();
-  var alle = Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ0123456789♥').filter(function (t) { return DATA.tegn[t]; }).join('');
+  var alle = Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅÉ0123456789-♥').filter(function (t) { return DATA.tegn[t]; }).join('');
   Bokstavnavn.tegn($('alfabet'), alle, Array.from(alle).map(function (_, i) { return FARGER[i % 5].kode; }), DATA, 'bilder/');
 }).catch(function () {
   $('navn').innerHTML = '<span class="feil">Fikk ikke hentet bokstavene. Last siden på nytt.</span>';
