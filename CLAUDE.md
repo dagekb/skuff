@@ -15,3 +15,16 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   og ikke i repoet.
 - Sidene har `<meta name="robots" content="noindex">` så de ikke dukker opp i søkemotorer. Behold det.
 - Skriv på norsk (bokmål).
+
+## Ønskelisten (onskeliste.skuff.no)
+- Ligger i `webhotell/onskeliste/` og kjører på webhotellet hos Domeneshop (PHP + MySQL), ikke på GitHub Pages.
+- Publiseres av `.github/workflows/publiser-onskeliste.yml` (SFTP) når noe under `webhotell/onskeliste/` endres på `main`.
+  Skyøkter når ikke webhotellet direkte. Passord ligger som hemmeligheter i GitHub (`SFTP_USER`, `SFTP_PASSWORD`,
+  `DB_PASSWORD`, valgfri `ADMIN_EPOST`). `_config.php` skrives av arbeidsflyten og skal aldri i git.
+- Oppbygging: `index.php` (ruter) → `app/sider/*.php` (én fil per side), `app/lib.php` (database, innlogging, skjemasikring),
+  `app/hent.php` (henter produktinfo og bilder; all henting utenfra går gjennom `trygg_hent()` som nekter interne adresser),
+  `app/skjema.php` (tabellene; øk `SKJEMA_VERSJON` ved endringer), `app/oppsett.php` (topp og bunn).
+- Designet er `assets/style.css` og `assets/app.js` fra den opprinnelige tjenesten. Egne tillegg legges i `assets/ekstra.css`.
+  Siden har streng CSP: ingen inline-stil eller inline-skript.
+- Eieren av en liste skal aldri se hvem som har kjøpt hva, unntatt i takkelisten.
+- Opplastede bilder ligger i `bilder/` på serveren og slettes ikke ved publisering.

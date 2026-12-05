@@ -1,0 +1,21 @@
+{
+    "name": "Ønskeliste",
+    "short_name": "Ønskeliste",
+    "description": "Lag ønskeliste, del den, og la giverne krysse av.",
+    "start_url": "/yours/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#faf8f3",
+    "theme_color": "#c4281c",
+    "lang": "no",
+    "icons": [
+        { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+        { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ],
+    "share_target": {
+        "action": "/legg-til/",
+        "method": "GET",
+        "params": { "title": "tittel", "text": "tekst", "url": "url" }
+    }
+}

@@ -1,0 +1,108 @@
+# Laster opp ønskelisten (webhotell/onskeliste) til webhotellet hos Domeneshop med SFTP.
+# Hemmeligheter (Settings → Secrets and variables → Actions):
+#   SFTP_USER, SFTP_PASSWORD – innloggingen til webhotellet
+#   DB_PASSWORD              – passordet til databasen
+#   ADMIN_EPOST (valgfri)    – adressen som får tilbakemeldinger fra skjemaet
+name: Publiser ønskelisten
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'webhotell/onskeliste/**'
+      - '.github/workflows/publiser-onskeliste.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: publiser-onskeliste
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SFTP_HOST: sftp1.no1.essentialhosting.net
+  MAPPE: public_html/onskeliste
+  ADRESSE: https://onskeliste.skuff.no
+
+jobs:
+  publiser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Sjekk at hemmelighetene er lagt inn
+        env:
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          mangler=""
+          [ -n "$SFTP_USER" ] || mangler="$mangler SFTP_USER"
+          [ -n "$SFTP_PASSWORD" ] || mangler="$mangler SFTP_PASSWORD"
+          [ -n "$DB_PASSWORD" ] || mangler="$mangler DB_PASSWORD"
+          if [ -n "$mangler" ]; then
+            echo "::error::Mangler hemmeligheter:$mangler. Legg dem inn under Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+
+      - name: Sjekk PHP-filene
+        run: |
+          for f in $(find webhotell/onskeliste -name '*.php'); do php -l "$f" > /dev/null || exit 1; done
+          echo "Alle PHP-filene er uten syntaksfeil."
+
+      - name: Skriv oppsettet (ligger aldri i git)
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          ADMIN_EPOST: ${{ secrets.ADMIN_EPOST }}
+        run: |
+          python3 - <<'PY'
+          import os
+          def php(s): return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
+          oppsett = {
+              'db_host': '10.201.61.17', 'db_name': 'db-161000', 'db_user': 'db-161000',
+              'db_pass': os.environ['DB_PASSWORD'],
+              'base': '/', 'url': os.environ['ADRESSE'],
+              'epost_fra': 'noreply@skuff.no', 'epost_admin': os.environ.get('ADMIN_EPOST', ''),
+          }
+          linjer = ',\n'.join(f"    {php(k)} => {php(v)}" for k, v in oppsett.items())
+          with open('webhotell/onskeliste/_config.php', 'w') as f:
+              f.write("<?php\nreturn [\n" + linjer + ",\n];\n")
+          PY
+          php -l webhotell/onskeliste/_config.php > /dev/null
+
+      - name: Last opp med SFTP
+        env:
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -q lftp > /dev/null
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          ssh-keyscan -T 15 "$SFTP_HOST" > ~/.ssh/known_hosts 2> /dev/null
+          [ -s ~/.ssh/known_hosts ] || { echo "::error::Fikk ikke kontakt med $SFTP_HOST."; exit 1; }
+          lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "
+            set cmd:fail-exit yes;
+            set net:max-retries 2; set net:timeout 30;
+            set sftp:auto-confirm no;
+            set sftp:connect-program 'ssh -a -x -o PubkeyAuthentication=no';
+            cls -1 public_html > /dev/null;
+            mirror --reverse --delete --verbose=1 --no-perms \
+              --exclude '^bilder/.+\.(jpg|png|webp|gif)$' \
+              webhotell/onskeliste $MAPPE;
+            bye"
+
+      - name: Sjekk at siden svarer
+        run: |
+          sleep 3
+          kode=$(curl -s -o side.html -w '%{http_code}' --max-time 30 "$ADRESSE/")
+          echo "Forsiden svarte $kode"
+          grep -q 'Ønskeliste' side.html && [ "$kode" = "200" ] || { echo "::error::Forsiden svarer ikke som ventet (HTTP $kode)."; head -c 600 side.html; exit 1; }
+          k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$ADRESSE/logginn/")
+          [ "$k" = "200" ] || { echo "::error::Undersidene virker ikke (HTTP $k på /logginn/). Webhotellet bruker kanskje ikke .htaccess."; exit 1; }
+          echo "Undersidene svarer (HTTP $k)"
+          for sti in _config.php app/lib.php; do
+            k=$(curl -s -o svar.txt -w '%{http_code}' --max-time 30 "$ADRESSE/$sti")
+            if grep -q 'db_pass\|declare(strict_types' svar.txt; then echo "::error::$sti kan leses utenfra!"; exit 1; fi
+            echo "$sti er ikke lesbar utenfra (HTTP $k)"
+          done

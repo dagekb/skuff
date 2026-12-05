@@ -1,0 +1,4 @@
+webhotell/onskeliste/_config.php
+webhotell/onskeliste/bilder/*
+!webhotell/onskeliste/bilder/.htaccess
+!webhotell/onskeliste/bilder/.gitkeep

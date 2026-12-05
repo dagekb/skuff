@@ -1,0 +1,30 @@
+<?php
+defined('OL') or exit;
+$side['tittel'] = 'Personvern og informasjonskapsler';
+?>
+<h1>Personvern og informasjonskapsler</h1>
+<p>Behandlingsansvarlig er den som driver <?= e(cfg('drift')) ?>. Du når oss via <a href="<?= e(url('feedback/')) ?>">tilbakemeldingsskjemaet</a>.</p>
+<h2>Hva vi lagrer</h2>
+<ul>
+<li><strong>Brukeren din:</strong> fornavn, etternavn, e-postadresse og passordet ditt (kryptert, så ingen kan lese det), og om du har sagt ja til e-post med tips.</li>
+<li><strong>Listene dine:</strong> det du skriver inn, bilder (lastet opp eller hentet fra butikkens produktside), og eventuelt Vipps-nummer du selv legger inn.</li>
+<li><strong>Kjøp, reservasjoner og meldinger mellom givere:</strong> navnet du oppgir, hva du registrerer og når.</li>
+<li><strong>Nissevenn:</strong> navn og eventuelle e-postadresser arrangøren legger inn, og hvem som skal gi til hvem.</li>
+<li><strong>Tilbakemeldinger og rapporter:</strong> det du skriver i skjemaet.</li>
+</ul>
+<p>Navnet ditt vises på listene du deler. Kjøp og meldinger vises bare for andre givere, ikke for den som eier listen (med mindre eieren selv åpner takkelisten). Vi selger ikke opplysninger, viser ikke reklame og bruker ingen sporing.</p>
+
+<h2 class="mt">E-post</h2>
+<p>Vi sender bare e-post du har bedt om: innloggingslenke, nytt passord og lenker til nissevenn-trekninger.</p>
+
+<h2 class="mt">Informasjonskapsler</h2>
+<p>Siden bruker bare de informasjonskapslene som trengs for at den skal virke:</p>
+<ul>
+<li><code>onskeliste</code> – holder deg pålogget mens du bruker siden.</li>
+<li><code>ol_husk</code> – «Husk meg»: holder deg pålogget i opptil 90 dager.</li>
+<li><code>ol_gjest</code> – husker navnet du registrerer kjøp med når du ikke har bruker, så du kan angre egne kjøp.</li>
+<li><code>ol_tema</code> – husker om du har valgt lys eller mørk modus.</li>
+</ul>
+
+<h2 class="mt">Rettighetene dine</h2>
+<p>Under <a href="<?= e(url('konto/')) ?>">Kontoinnstillinger</a> kan du endre navn, e-post og passord, og slette brukeren din med alle listene. Du kan be om innsyn eller retting ved å <a href="<?= e(url('feedback/')) ?>">sende oss en melding</a>, og du kan klage til Datatilsynet.</p>
