@@ -81,6 +81,12 @@ jobs:
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           ssh-keyscan -T 15 "$SFTP_HOST" > ~/.ssh/known_hosts 2> /dev/null
           [ -s ~/.ssh/known_hosts ] || { echo "::error::Fikk ikke kontakt med $SFTP_HOST."; exit 1; }
+          # Mellomrom og linjeskift som følger med når man limer inn på telefonen, fjernes.
+          rens() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
+          bruker=$(rens "$SFTP_USER"); passord=$(rens "$LFTP_PASSWORD")
+          [ "$bruker" = "$SFTP_USER" ] && [ "$passord" = "$LFTP_PASSWORD" ] || echo "::warning::Fjernet mellomrom eller linjeskift rundt brukernavn eller passord."
+          printf '%s' "$bruker" | grep -Eq '^web-[0-9]+$' || echo "::warning::SFTP_USER ser ikke ut som et brukernavn fra Domeneshop (web- og tall)."
+          SFTP_USER=$bruker; export LFTP_PASSWORD=$passord
           lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "
             set cmd:fail-exit yes;
             set net:max-retries 2; set net:timeout 30;
