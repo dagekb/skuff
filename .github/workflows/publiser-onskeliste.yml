@@ -87,6 +87,18 @@ jobs:
           [ "$bruker" = "$SFTP_USER" ] && [ "$passord" = "$LFTP_PASSWORD" ] || echo "::warning::Fjernet mellomrom eller linjeskift rundt brukernavn eller passord."
           printf '%s' "$bruker" | grep -Eq '^web-[0-9]+$' || echo "::warning::SFTP_USER ser ikke ut som et brukernavn fra Domeneshop (web- og tall)."
           SFTP_USER=$bruker; export LFTP_PASSWORD=$passord
+          # Prøv innloggingen alene først, så feilmeldingen blir tydelig.
+          sudo apt-get install -y -q sshpass > /dev/null
+          echo "Påloggingsmåter serveren tillater:"
+          ssh -v -o BatchMode=yes -o PreferredAuthentications=none -o ConnectTimeout=15 "$SFTP_USER@$SFTP_HOST" true 2>&1 \
+            | grep -i 'authentications that can continue' | sed 's/.*continue: /  /' | sort -u || true
+          if ! SSHPASS=$passord sshpass -e sftp -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive \
+               -o NumberOfPasswordPrompts=1 -o ConnectTimeout=15 -b /dev/null "$SFTP_USER@$SFTP_HOST" > /dev/null 2> /tmp/sftp.err; then
+            grep -viE 'warning|known hosts' /tmp/sftp.err | tail -3
+            echo "::error::Webhotellet godtok ikke brukernavnet og passordet. Sjekk SFTP_USER og SFTP_PASSWORD mot «Connection Details» hos Domeneshop."
+            exit 1
+          fi
+          echo "Innloggingen virker."
           lftp --env-password -u "$SFTP_USER" "sftp://$SFTP_HOST" -e "
             set cmd:fail-exit yes;
             set net:max-retries 2; set net:timeout 30;
