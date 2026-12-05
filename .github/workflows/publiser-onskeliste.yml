@@ -102,11 +102,12 @@ jobs:
             if lftp --env-password -u "$SFTP_USER" "ftp://$SFTP_HOST" -e "
                  set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes;
                  set net:max-retries 1; set net:timeout 20; set cmd:fail-exit yes;
-                 cls -1 > /dev/null; bye" > /dev/null 2> /tmp/ftp.err; then
+                 debug -o /tmp/ftp.dbg 3; cls -1 > /dev/null; bye" > /dev/null 2> /tmp/ftp.err; then
               echo "FTP-innloggingen virker. Laster opp med FTP."
               URL="ftp://$SFTP_HOST"
             else
               echo "FTP svarte:"; tail -3 /tmp/ftp.err
+              grep -E '^(<---|\*\*\*\*)' /tmp/ftp.dbg 2> /dev/null | grep -v PASS | head -12 || true
               echo "::error::Webhotellet godtok ikke brukernavnet og passordet, verken med SFTP eller FTP. Sjekk SFTP_USER og SFTP_PASSWORD."
               exit 1
             fi
