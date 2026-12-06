@@ -112,8 +112,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   de skal aldri til GitHub, i logger eller i svar fra tjenesten. Lokal test: `epost_logg` og `varsel_opphav` i `_config.php`.
 
 ## Matplan (skuff.no/matplan/)
-- Måltidsplanleggeren MatPlan, flyttet hit fra babybrukt.no/matplanlegger. Eget grønt design uten mørkt tema (unntak fra
-  temaregelen over).
+- Måltidsplanleggeren MatPlan, flyttet hit fra babybrukt.no/matplanlegger. Eget grønt design, med mørkt tema via `/tema.js`
+  og bryteren øverst. Fargene ligger som variabler i `:root` i `css/style.css` (`--flate`, `--linje`, `--gul-bg` osv.);
+  bruk dem i stedet for faste lyse farger, ellers blir det hvite flekker i mørkt tema. `--bg` er toppfargen (statuslinjen).
 - Lagring: planen ligger alltid i nettleseren (`localStorage`, nøkkel `matplan_v1`). Er man logget inn med ønskeliste-brukeren,
   lagres den også i databasen på webhotellet: `js/lagring.js` snakker med `webhotell/onskeliste/matplan.php` (tabell
   `mp_planer`, én rad per bruker med planen som JSON og et versjonsnummer). Databasen bestemmer: er planen endret fra en annen
