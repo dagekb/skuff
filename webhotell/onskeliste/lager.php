@@ -7,6 +7,7 @@
 //   GET  ?app=livsplan&gjor=logginn   innlogging og tilbake til siden etterpå.
 //   POST ?app=livsplan&gjor=inn       JSON { epost, passord }: innlogging rett fra siden (Livsplanleggeren). Huskes i 90 dager.
 //   POST ?app=livsplan&gjor=ut        logger ut.
+//   POST ?app=livsplan&gjor=ny        JSON { fornavn, etternavn, epost, passord }: ny bruker rett fra siden (som nybruker.php).
 //
 // Tabellen heter sk_lager, med én rad per bruker og app.
 declare(strict_types=1);
@@ -125,6 +126,25 @@ function sk_inn(): never {
     logg_inn((int)$b['id'], true);
     sk_json(['ok' => true, 'innlogget' => true, 'navn' => (string)$b['fornavn']]);
 }
+function sk_ny(): never {
+    sk_cors(true);
+    $inn = sk_json_inn(4000);
+    $fornavn = mb_substr(trim((string)($inn['fornavn'] ?? '')), 0, 60);
+    $etternavn = mb_substr(trim((string)($inn['etternavn'] ?? '')), 0, 60);
+    $epost = mb_strtolower(mb_substr(trim((string)($inn['epost'] ?? '')), 0, 190));
+    $p = mb_substr((string)($inn['passord'] ?? ''), 0, 500);
+    $feil = '';
+    if ($fornavn === '' || $etternavn === '') $feil = 'Skriv inn både fornavn og etternavn.';
+    elseif (!filter_var($epost, FILTER_VALIDATE_EMAIL)) $feil = 'E-postadressen ser ikke riktig ut.';
+    elseif (strlen($p) < 8) $feil = 'Passordet må ha minst 8 tegn.';
+    elseif (!bremse('nybruker|' . ip_hash(), 5, 3600)) sk_json(['ok' => false, 'feil' => 'For mange nye brukere herfra nå. Prøv igjen om en stund.'], 429);
+    elseif (verdi('SELECT 1 FROM ol_brukere WHERE epost = ?', [$epost])) $feil = 'Det finnes allerede en bruker med denne e-postadressen. Logg inn i stedet.';
+    if ($feil !== '') sk_json(['ok' => false, 'feil' => $feil], 400);
+    q('INSERT INTO ol_brukere (fornavn, etternavn, epost, pass_hash, nyhetsbrev) VALUES (?, ?, ?, ?, 0)',
+        [$fornavn, $etternavn, $epost, password_hash($p, PASSWORD_DEFAULT)]);
+    logg_inn((int)db()->lastInsertId(), true);
+    sk_json(['ok' => true, 'innlogget' => true, 'navn' => $fornavn]);
+}
 function sk_ut(): never {
     sk_cors(true);
     sk_json_inn(100);
@@ -150,6 +170,7 @@ try {
     if ($gjor === 'lagre' && er_post()) sk_lagre($app);
     if ($gjor === 'inn' && er_post()) sk_inn();
     if ($gjor === 'ut' && er_post()) sk_ut();
+    if ($gjor === 'ny' && er_post()) sk_ny();
     if ($gjor === 'logginn') {
         if (bruker()) redirect(sk_side($app));
         $_SESSION['etter_inn'] = url('lager.php?app=' . $app . '&gjor=tilbake');

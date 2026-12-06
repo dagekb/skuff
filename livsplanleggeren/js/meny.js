@@ -47,6 +47,22 @@
       background: #c4492f; color: #fff; font: 700 10px/17px system-ui, sans-serif; font-style: normal; text-align: center; }
     body { padding-bottom: calc(70px + env(safe-area-inset-bottom)) !important; }
     #toast { bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
+    @media (min-width: 700px) and (max-width: 999px) {
+      .lpl-meny { font-size: 12px; padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+      .lpl-meny a span { font-size: 23px; }
+      .lpl-meny-inn { max-width: 760px; }
+    }
+    /* Liggende nettbrett og PC: menyen står til venstre */
+    @media (min-width: 1000px) {
+      .lpl-meny { top: 0; right: auto; width: calc(92px + env(safe-area-inset-left)); flex-direction: column; justify-content: flex-start; border-top: 0;
+        border-right: 1px solid var(--m-linje); padding: calc(18px + env(safe-area-inset-top)) 8px 18px calc(8px + env(safe-area-inset-left)); font-size: 12px; }
+      .lpl-meny-inn { flex-direction: column; gap: 6px; max-width: none; }
+      .lpl-meny a { flex: none; padding: 10px 4px 9px; }
+      .lpl-meny a span { font-size: 25px; }
+      .lpl-meny i { margin-left: 8px; }
+      body { padding-bottom: 0 !important; padding-left: calc(92px + env(safe-area-inset-left)) !important; }
+      #toast { bottom: 24px !important; }
+    }
     @media print { .lpl-meny { display: none; } }
   `;
   document.head.appendChild(stil);

@@ -156,10 +156,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   og fyller dem: `paminnelser.js` (smarte påminnelser og sesongforslag), `avtaler.js` (avtaler og bursdager), `vaner.js` (vaner
   og mål), `mer.js` (ukesgjennomgang, avslutt dagen, statistikk, Mer-fanen, .ics-eksport og sikkerhetskopi). `start.js` lastes
   sist og tegner. Klassiske skript med felles globale navn: unngå å bruke samme navn to steder.
-- Innlogging: `js/konto.js` lastes på alle tre sidene og gir én innlogging rett på siden (dialog, `lager.php?app=livsplan&gjor=inn`
-  med JSON, og `gjor=ut`). «Husk meg» er alltid på, og `bruker()` i `app/lib.php` fornyer husk-nøkkelen (90 dager) hver gang den
-  brukes. Lenker med `data-konto="inn"`/`"ut"` åpner innlogging/utlogging. Etterpå sender konto.js hendelsen `lpl-konto` (og
-  `lpl_konto` i `localStorage` for andre faner), og alle `lagring.js` henter på nytt. `SKY.info()` gir status og navn.
+- Konto er påkrevd: `js/konto.js` lastes på alle tre sidene og legger en innloggingsport (`.lpl-port`, eget CSS) over hele siden
+  til man er logget inn. Fanene «Logg inn» (`lager.php?app=livsplan&gjor=inn`) og «Ny bruker» (`gjor=ny`, samme krav og bremser
+  som `nybruker.php`), begge JSON. Porten styres av hendelsen `sky-status` fra `lagring.js` (`SKY.info()`): «ok» skjuler den,
+  «ute» viser den. `lpl_inn` i `localStorage` husker at man var innlogget, så siden ikke blinker eller stenger ved nettfeil.
+  «Husk meg» er alltid på, og `bruker()` i `app/lib.php` fornyer husk-nøkkelen (90 dager) hver gang den brukes. Lenker med
+  `data-konto="inn"`/`"ut"` åpner innlogging/utlogging. Utlogging lagrer først, kaller `gjor=ut` og sletter alle lokale data
+  (`LOKALE`) fra enheten. Etter inn/ut sender konto.js hendelsen `lpl-konto` (og `lpl_konto` i `localStorage` for andre faner),
+  og alle `lagring.js` henter på nytt.
+- Nettbrett: hver fane pakkes i `<div class="fane fane-X">` (også i Pengeplan). I dag bygges med `toKolonner()` (`.grid2`/`.kol`
+  med `order`, én kolonne på mobil og to fra 700px). Andre faner bruker CSS-kolonner fra 700px. `meny.js` gir større bunnmeny
+  fra 700px og sidemeny til venstre fra 1000px (iPad liggende). Test med 820x1180, 1180x820 og 390x844 uten vannrett rulling.
 - Påminnelser (`lagPaminnelser()`): matplan for denne/neste uke (fra `innst.matplanDag`), handledag, bankfiler for forrige måned
   og overskredet budsjett (via `PENGER`), frister, bursdager (`innst.bursdagVarsel` dager før), avtaler i morgen, barnet kommer,
   fint vær for uteoppgaver, ukesgjennomgang (`innst.gjennomgangDag`) og sesongting (`SESONG`). De forsvinner av seg selv når
@@ -170,7 +177,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   etter tid per dag (hverdag/helg/dag med barnet), værmeldingen og når man har barnet eller er borte. Uteoppgaver bare på
   dager med opphold, minst 2 grader og lite vind (`erFint()`); dager med barnet bare små oppgaver, høyst to. Se `lagPlan()`.
 - Navnet på barnet og stedet står bare i dataene (nettleseren og databasen), aldri i koden. Stedet lagres avrundet til to desimaler.
-- Været: Open-Meteo (ingen nøkkel), hurtiglagret en time i `livsplan_vaer`. Stedssøk med Open-Meteo sin geokoding.
+- Været: Open-Meteo (ingen nøkkel), hurtiglagret en time i `livsplan_vaer` (`vaer.dager`, `vaer.timer` for 30 timer, `vaer.naa`).
+  Værkortet (`vaerKort()`) på I dag viser nå, time for time, 7 dager og fine dager for uteoppgaver. Uten sted vises `stedKort()`
+  med stedsvalg (`stedVelger()`: «Bruk der jeg er» eller søk med Open-Meteo sin geokoding).
 - Lagring: `livsplan_v1` i `localStorage`, og i databasen via `webhotell/onskeliste/lager.php?app=livsplan` (generell tabell
   `sk_lager`, én rad per bruker og app, samme opplegg som matplan.php). `js/lagring.js` er en kopi av Matplans med annen adresse.
   Lokalt: `skuff_url` i `_config.php`.

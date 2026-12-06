@@ -45,7 +45,7 @@ const SKY = (() => {
     const logginn = `<a href="${API}?gjor=logginn" data-konto="inn">Logg inn</a>`;
     const tekst = {
       henter: "☁️ Kobler til databasen …",
-      ute: `💾 Lagret bare på denne enheten · ${logginn} for å lagre i databasen`,
+      ute: `🔒 Ikke logget inn · ${logginn}`,
       ok: `☁️ Lagret i databasen${navn ? " (" + esc(navn) + ")" : ""} · <a href="#" data-konto="ut">Logg ut</a>`,
       lagrer: "☁️ Lagrer i databasen …",
       feil: `⚠️ Ikke lagret i databasen ennå – prøver igjen når nettet er tilbake`

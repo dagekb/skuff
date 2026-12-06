@@ -791,7 +791,7 @@ function render() {
   });
   cache.nokkel = "";   // dataene kan være byttet ut fra databasen
   const fokus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.c : null;
-  document.getElementById("app").innerHTML = FANER[aktivFane]();
+  document.getElementById("app").innerHTML = `<div class="fane fane-${aktivFane}">${FANER[aktivFane]()}</div>`;
   if (fokus === "sok") { const el = document.querySelector("[data-c=sok]"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
 }
 function byttFane(f) {

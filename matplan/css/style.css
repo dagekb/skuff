@@ -137,7 +137,7 @@ button.primar:hover { background: var(--gronn-mork); }
 .daghode h3 { margin: 0; font-size: 1.05rem; }
 .daghode .dato { color: var(--tekst-svak); font-weight: 400; font-size: .85rem; }
 .daghode-hoyre { display: flex; align-items: center; gap: .5rem; }
-.dagpris { font-weight: 700; color: var(--gronn-mork); font-size: .95rem; }
+.dagpris { font-weight: 700; color: var(--gronn-mork); font-size: .95rem; white-space: nowrap; }
 .ikonknapp { font-size: .95rem; }
 
 .maaltid {

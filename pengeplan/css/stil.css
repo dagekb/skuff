@@ -197,7 +197,7 @@ select.felt { padding: 8px 10px; }
 
 /* Budsjettplan */
 .plan { border-color: var(--accent); }
-.plan-felt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 8px; }
+.plan-felt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 8px; align-items: end; }
 .plan-felt label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
 .plan-felt .felt { width: 100%; }
 .forslag-rad { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -219,6 +219,22 @@ select.felt { padding: 8px 10px; }
 .b-spor { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 6px 0; }
 .b-spor span { display: block; height: 100%; border-radius: 99px; background: var(--bra); }
 .b-spor span.over { background: var(--darlig); }
+
+/* Nettbrett (iPad stående og liggende) */
+@media (min-width: 760px) {
+  main { max-width: 1180px; padding: 14px 28px 64px; }
+  .faner { margin: 0 -28px 16px; padding: 8px 28px; }
+  .kort { margin-bottom: 18px; }
+  .fane-oversikt { columns: 2; column-gap: 18px; }
+  .fane-oversikt > * { break-inside: avoid; -webkit-column-break-inside: avoid; }
+  .fane-oversikt > .kort { display: block; }
+  .fane-oversikt > .paminnelse, .fane-oversikt > .mndvelger, .fane-oversikt > .tall3, .fane-oversikt > .velkommen { column-span: all; -webkit-column-span: all; }
+  .fane-budsjett { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 18px; align-items: start; }
+  .fane-budsjett > .plan { grid-column: 1; grid-row: 1 / span 3; }
+  .fane-budsjett > :not(.plan) { grid-column: 2; }
+  .fane-inn, .fane-trans { max-width: 900px; margin: 0 auto; }
+  .tall3 { gap: 12px; }
+}
 
 @media (max-width: 480px) {
   main { padding: 6px 12px 56px; }

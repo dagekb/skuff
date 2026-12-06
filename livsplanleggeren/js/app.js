@@ -146,24 +146,26 @@ function visToast(tekst) {
 
 /* ---------------- Været (Open-Meteo, uten nøkkel) ---------------- */
 
-let vaer = { status: "ingen", dager: {} };      // ingen | henter | ok | feil
+let vaer = { status: "ingen", dager: {}, timer: [], naa: null };      // ingen | henter | ok | feil
 
 function stedNokkel(s) { return s.lat.toFixed(2) + "," + s.lon.toFixed(2); }
 
 function lastVaer(tving) {
   const s = state.innst.sted;
-  if (!s) { vaer = { status: "ingen", dager: {} }; return; }
+  if (!s) { vaer = { status: "ingen", dager: {}, timer: [], naa: null }; return; }
   const nokkel = stedNokkel(s);
   let c = null;
   try { c = JSON.parse(localStorage.getItem(VAER_NOKKEL)); } catch (e) {}
   if (c && c.nokkel === nokkel && c.dager) {
-    vaer = { status: "ok", dager: c.dager };
-    if (!tving && Date.now() - c.tid < 3600e3) return;
+    vaer = { status: "ok", dager: c.dager, timer: c.timer || [], naa: c.naa || null };
+    if (!tving && Date.now() - c.tid < 3600e3 && c.timer) return;
   } else {
-    vaer = { status: "henter", dager: {} };
+    vaer = { status: "henter", dager: {}, timer: [], naa: null };
   }
   const url = "https://api.open-meteo.com/v1/forecast?latitude=" + s.lat + "&longitude=" + s.lon +
-    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset" +
+    "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation" +
+    "&hourly=temperature_2m,precipitation,precipitation_probability,weather_code,wind_speed_10m&forecast_hours=30" +
     "&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=" + ANTALL_DAGER;
   fetch(url)
     .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))
@@ -172,13 +174,18 @@ function lastVaer(tving) {
       (dl.time || []).forEach((t, i) => {
         dager[t] = {
           kode: dl.weather_code[i], maks: dl.temperature_2m_max[i], min: dl.temperature_2m_min[i],
-          nedbor: dl.precipitation_sum[i], sjanse: dl.precipitation_probability_max[i], vind: dl.wind_speed_10m_max[i]
+          nedbor: dl.precipitation_sum[i], sjanse: dl.precipitation_probability_max[i], vind: dl.wind_speed_10m_max[i],
+          sol: dl.sunrise ? [String(dl.sunrise[i] || "").slice(11, 16), String(dl.sunset[i] || "").slice(11, 16)] : null
         };
       });
-      vaer = { status: "ok", dager };
-      try { localStorage.setItem(VAER_NOKKEL, JSON.stringify({ nokkel, tid: Date.now(), dager })); } catch (e) {}
+      const h = d.hourly || {}, c = d.current || null;
+      const timer = (h.time || []).map((t, i) => ({ t, temp: h.temperature_2m[i], ned: h.precipitation[i],
+        sjanse: h.precipitation_probability ? h.precipitation_probability[i] : null, kode: h.weather_code[i], vind: h.wind_speed_10m[i] }));
+      const naa = c ? { temp: c.temperature_2m, foles: c.apparent_temperature, kode: c.weather_code, vind: c.wind_speed_10m, ned: c.precipitation } : null;
+      vaer = { status: "ok", dager, timer, naa };
+      try { localStorage.setItem(VAER_NOKKEL, JSON.stringify({ nokkel, tid: Date.now(), dager, timer, naa })); } catch (e) {}
     })
-    .catch(() => { if (vaer.status !== "ok") vaer = { status: "feil", dager: {} }; })
+    .catch(() => { if (vaer.status !== "ok") vaer = { status: "feil", dager: {}, timer: [], naa: null }; })
     .then(render);
 }
 
@@ -532,12 +539,70 @@ function dagensIde(dg) {
   return valg[spre(dg.iso) % valg.length];
 }
 
+/* ---------------- Værmeldingen ---------------- */
+
+function desimal(n) { return String(Math.round(n * 10) / 10).replace(".", ","); }
+// Stedsvalget brukes både på «I dag» (før stedet er valgt) og i Innstillingene.
+function stedVelger() {
+  return `<div class="stedvalg">
+    <button type="button" class="knapp primar" data-a="posisjon">📍 Bruk der jeg er</button>
+    <form id="stedsok" class="sok-rad">
+      <input class="felt" name="q" placeholder="Eller søk etter sted" maxlength="60" autocomplete="off" aria-label="Søk etter sted">
+      <button type="submit" class="knapp">Søk</button>
+    </form>
+    ${stedTreff ? (stedTreff.length ? `<div class="treff">${stedTreff.map((t, n) => `<button type="button" class="knapp" data-a="velgsted" data-n="${n}">${esc(t.navn)}</button>`).join("")}</div>` : `<p class="svak liten">Fant ikke noe sted med det navnet.</p>`) : ""}
+  </div>`;
+}
+function stedKort() {
+  return `<section class="kort vaerkort"><h2>🌤️ Værmelding</h2>
+    <p>Velg hvor du er, så får du værmeldingen her, og planen legger uteoppgavene på dagene med fint vær.</p>
+    ${stedVelger()}
+    <p class="svak liten">Stedet lagres avrundet, omtrent til nærmeste kilometer. Værmeldingen kommer fra Open-Meteo.</p></section>`;
+}
+function vaerKort() {
+  if (vaer.status === "ingen") return stedKort();
+  if (vaer.status === "henter") return `<section class="kort vaerkort"><h2>🌤️ Været</h2><p class="svak">Henter værmeldingen …</p></section>`;
+  if (vaer.status === "feil") return `<section class="kort vaerkort"><h2>🌤️ Været</h2><p class="svak">Fikk ikke hentet værmeldingen akkurat nå.</p>
+    <div class="knapper"><button type="button" class="knapp" data-a="vaerIgjen">Prøv igjen</button></div></section>`;
+  const idag = iDag(), d0 = vaer.dager[iso(idag)], n = vaer.naa || (d0 && { temp: d0.maks, kode: d0.kode, vind: d0.vind });
+  const naaMs = Date.now() - 3600e3;
+  const timer = (vaer.timer || []).filter(h => new Date(h.t).getTime() > naaMs).slice(0, 24);
+  const dager = Array.from({ length: 7 }, (_, i) => pluss(idag, i)).map(d => ({ d, v: vaer.dager[iso(d)] })).filter(x => x.v);
+  const alleMaks = dager.map(x => x.v.maks), alleMin = dager.map(x => x.v.min);
+  const tMin = Math.min(...alleMin), tMaks = Math.max(...alleMaks), spenn = Math.max(1, tMaks - tMin);
+  const fine = dager.slice(1).filter(x => x.v && erFint(x.v)).map(x => dagTekst(x.d));
+  return `<section class="kort vaerkort">
+    <div class="vk-topp">
+      <div class="vk-naa"><span class="vk-ikon">${vaerIkon(n.kode)}</span><b>${grader(n.temp)}</b></div>
+      <div class="vk-info"><b>${vaerOrd(n.kode)}</b>
+        <small>${n.foles != null && Math.abs(n.foles - n.temp) >= 2 ? "Føles som " + grader(n.foles) + " · " : ""}${n.vind != null ? "vind " + Math.round(n.vind) + " m/s" : ""}${d0 && d0.sol && d0.sol[0] ? ` · <span class="nw">☀️ ${d0.sol[0]}–${d0.sol[1]}</span>` : ""}</small>
+        <small>📍 ${esc(state.innst.sted.navn)} · <button type="button" class="lenkeknapp" data-a="fane" data-fane="innst">Endre</button></small></div>
+    </div>
+    ${timer.length ? `<div class="timer" role="list" aria-label="Time for time">${timer.map((h, i) => `<div class="time" role="listitem">
+      <small>${i === 0 ? "Nå" : h.t.slice(11, 13)}</small><span>${vaerIkon(h.kode)}</span><b>${grader(h.temp)}</b><i>${h.ned >= 0.1 ? desimal(h.ned) : ""}</i></div>`).join("")}</div>` : ""}
+    <ul class="vk-dager">${dager.map(({ d, v }, i) => `<li>
+      <span class="vk-dag">${i === 0 ? "I dag" : i === 1 ? "I morgen" : stor(UKEDAG_KORT[d.getDay()])}</span>
+      <span class="vk-ik" title="${vaerOrd(v.kode)}">${vaerIkon(v.kode)}</span>
+      <span class="vk-ned">${v.nedbor >= 0.5 ? desimal(v.nedbor) + " mm" : ""}</span>
+      <span class="vk-temp"><small>${grader(v.min)}</small><span class="vk-spor"><i style="left:${((v.min - tMin) / spenn * 100).toFixed(0)}%;right:${((tMaks - v.maks) / spenn * 100).toFixed(0)}%"></i></span><b>${grader(v.maks)}</b></span>
+    </li>`).join("")}</ul>
+    ${fine.length ? `<p class="svak liten">🌳 Fine dager for uteoppgaver: ${fine.slice(0, 4).join(", ")}.</p>` : `<p class="svak liten">Ingen riktig fine dager for uteoppgaver den neste uken.</p>`}
+  </section>`;
+}
+
+// Kortene på «I dag» i to kolonner på nettbrett. På mobil vises de i én kolonne i rekkefølgen «o».
+function toKolonner(blokker) {
+  const kol = side => blokker.filter(b => b.html && b.side === side).map(b => `<div class="gb" style="order:${b.o}">${b.html}</div>`).join("");
+  return `<div class="grid2"><div class="kol">${kol("v")}</div><div class="kol">${kol("h")}</div></div>`;
+}
+
 /* ---------------- Fane: I dag ---------------- */
 
 function visIdag() {
   const plan = lagPlan();
   const dg = plan.dager[0];
   const v = dg.v;
+  const blokker = [];
   let html = `
   <section class="kort dagen">
     <div class="dag-topp">
@@ -550,10 +615,12 @@ function visIdag() {
     ${statusKnapper(dg)}
     ${dg.st.borte ? "" : energiValg(dg)}
     ${dagensIde(dg) ? `<p class="ide">${dagensIde(dg)}</p>` : ""}
-    ${vaerMelding()}
+    ${vaer.status === "ingen" ? "" : vaerMelding()}
   </section>`;
-  if (typeof paminnelseKort === "function") html += paminnelseKort(plan);
-  if (typeof avtaleKort === "function") html += avtaleKort(dg);
+  blokker.push({ html, o: 1, side: "v" });
+  blokker.push(vaer.status === "ingen" ? { html: stedKort(), o: 2, side: "v" } : { html: vaerKort(), o: 6, side: "h" });
+  if (typeof paminnelseKort === "function") blokker.push({ html: paminnelseKort(plan), o: 3, side: "v" });
+  if (typeof avtaleKort === "function") blokker.push({ html: avtaleKort(dg), o: 4, side: "h" });
 
   // Oppgavene i dag
   let liste = "";
@@ -590,21 +657,21 @@ function visIdag() {
       }).join("") + `</ul>`;
     }
   }
-  html += `<section class="kort"><h2>✅ Dette kan du gjøre i dag</h2>${liste}</section>`;
-  if (typeof vaneKort === "function") html += vaneKort();
-  html += middagskort(dg);
-  if (typeof kveldKort === "function") html += kveldKort(plan);
-  if (typeof malKort === "function") html += malKort();
+  blokker.push({ html: `<section class="kort"><h2>✅ Dette kan du gjøre i dag</h2>${liste}</section>`, o: 5, side: "v" });
+  if (typeof vaneKort === "function") blokker.push({ html: vaneKort(), o: 7, side: "h" });
+  blokker.push({ html: middagskort(dg), o: 8, side: "h" });
+  if (typeof kveldKort === "function") blokker.push({ html: kveldKort(plan), o: 9, side: "v" });
+  if (typeof malKort === "function") blokker.push({ html: malKort(), o: 10, side: "h" });
 
   // I morgen
   const m = plan.dager[1], mAvt = typeof avtalerFor === "function" ? avtalerFor(m.d) : [];
-  html += `<section class="kort imorgen">
+  blokker.push({ o: 11, side: "v", html: `<section class="kort imorgen">
     <h2>I morgen</h2>
     ${mAvt.length ? `<ul class="enkel">${mAvt.map(a => `<li>${avtaleLinje(a, m.d)}</li>`).join("")}</ul>` : ""}
     <p>${m.v ? `${vaerIkon(m.v.kode)} ${vaerOrd(m.v.kode)}, ${grader(m.v.maks)} · ` : ""}${m.st.borte ? "🧳 Borte" : m.st.barn ? "👧 " + esc(barnNavn()) : "Hjemme"}${m.st.borte ? "" : " · " + (m.oppg.length ? m.oppg.map(x => esc(x.o.tekst)).join(", ") : "ingen oppgaver")}</p>
     <button type="button" class="lenkeknapp" data-a="fane" data-fane="uke">Se hele planen →</button>
-  </section>`;
-  return html;
+  </section>` });
+  return toKolonner(blokker);
 }
 
 // Energien i dag: lite energi gir halvparten så mye tid og høyst to oppgaver, mye gir mer.
@@ -615,7 +682,7 @@ function energiValg(dg) {
 }
 
 function vaerMelding() {
-  if (vaer.status === "ingen") return `<p class="tips">Velg sted under <button type="button" class="lenkeknapp" data-a="fane" data-fane="innst">Innstillinger</button>, så tar planen hensyn til været.</p>`;
+  if (vaer.status === "ingen") return `<p class="tips">Velg sted under <button type="button" class="lenkeknapp" data-a="fane" data-fane="idag">I dag</button>, så tar planen hensyn til været.</p>`;
   if (vaer.status === "henter") return `<p class="svak liten">Henter værmeldingen …</p>`;
   if (vaer.status === "feil") return `<p class="svak liten">Fikk ikke hentet værmeldingen. Planen lages uten været.</p>`;
   return "";
@@ -840,12 +907,7 @@ function visInnst() {
   <section class="kort">
     <h2>Sted for været</h2>
     <p>${i.sted ? `📍 <b>${esc(i.sted.navn)}</b>` : "Ikke valgt ennå."}</p>
-    <form id="stedsok" class="sok-rad">
-      <input class="felt" name="q" placeholder="Søk etter sted" maxlength="60" autocomplete="off">
-      <button type="submit" class="knapp">Søk</button>
-    </form>
-    ${stedTreff ? (stedTreff.length ? `<div class="treff">${stedTreff.map((t, n) => `<button type="button" class="knapp" data-a="velgsted" data-n="${n}">${esc(t.navn)}</button>`).join("")}</div>` : `<p class="svak liten">Fant ikke noe sted med det navnet.</p>`) : ""}
-    <p><button type="button" class="knapp" data-a="posisjon">📍 Bruk der jeg er nå</button></p>
+    ${stedVelger()}
     <p class="svak liten">Værmeldingen kommer fra Open-Meteo. Stedet lagres avrundet, omtrent til nærmeste kilometer.</p>
   </section>
   <section class="kort">
@@ -901,7 +963,7 @@ function render() {
   const t = document.getElementById("fanetittel");
   if (t) t.textContent = TITLER[aktivFane] || "";
   document.title = (aktivFane === "idag" ? "" : (TITLER[aktivFane] || "") + " – ") + "Livsplanleggeren";
-  document.getElementById("app").innerHTML = FANER[aktivFane]();
+  document.getElementById("app").innerHTML = `<div class="fane fane-${aktivFane}">${FANER[aktivFane]()}</div>`;
   if (typeof oppdaterMerke === "function") oppdaterMerke();
 }
 
@@ -1018,11 +1080,12 @@ document.getElementById("app").addEventListener("click", e => {
       break;
     }
     case "leggmiddag": leggIMatplan(dato, id); break;
+    case "vaerIgjen": lastVaer(true); render(); break;
     case "velgsted": if (stedTreff && stedTreff[+b.dataset.n]) settSted(stedTreff[+b.dataset.n]); break;
     case "posisjon":
       if (!navigator.geolocation) { visToast("Nettleseren kan ikke finne posisjonen."); break; }
       navigator.geolocation.getCurrentPosition(
-        p => settSted({ navn: "Der jeg var " + datoTekst(iDag()), lat: p.coords.latitude, lon: p.coords.longitude }),
+        p => settSted({ navn: "Min posisjon", lat: p.coords.latitude, lon: p.coords.longitude }),
         () => visToast("Fikk ikke posisjonen. Søk etter stedet i stedet."),
         { maximumAge: 600000, timeout: 15000 });
       break;
