@@ -41,7 +41,7 @@
   .sok:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .kjeder { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
   .kjeder button { font: inherit; font-size: .9rem; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); cursor: pointer; }
-  .slag { margin: 0 0 12px; }
+  .slag { margin: 12px 0 12px; }
   .slag button { flex: 1 1 auto; }
   .kjeder button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paa); }
   .hint { color: var(--muted); font-size: .82rem; margin: 0 0 14px; }
@@ -144,7 +144,6 @@
 
   <input class="sok" id="sok" type="search" placeholder="Søk etter en vare, f.eks. kaffe" aria-label="Søk etter en vare" autocomplete="off">
   <div class="kjeder" id="kjeder" role="group" aria-label="Velg butikker"></div>
-  <p class="hint">Trykk på butikkene du vil se. Valget huskes til neste gang. Bunnpris er ikke med.</p>
   <div class="kjeder slag" id="slag" role="group" aria-label="Velg mat og drikke eller diverse">
     <button type="button" data-slag="alt">Alt</button>
     <button type="button" data-slag="mat">Mat og drikke</button>
