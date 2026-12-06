@@ -176,6 +176,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Planlegger de neste 14 dagene: oppgaver (inne/ute, liten/middels/stor = 20/60/150 min, frist, gjentakelse, viktig) fordeles
   etter tid per dag (hverdag/helg/dag med barnet), værmeldingen og når man har barnet eller er borte. Uteoppgaver bare på
   dager med opphold, minst 2 grader og lite vind (`erFint()`); dager med barnet bare små oppgaver, høyst to. Se `lagPlan()`.
+- «Legg til mange på en gang» (`masseKort()` i Oppgaver): én oppgave per linje, samme sted og størrelse for alle, og det som alt
+  står på listen hoppes over. En lenke kan fylle ut listen: `/livsplanleggeren/?nye=<linjer>&sted=inne&str=stor` (fjernes fra
+  adressen med en gang; brukeren trykker selv «Legg til», så dataene er hentet fra databasen først).
 - Navnet på barnet og stedet står bare i dataene (nettleseren og databasen), aldri i koden. Stedet lagres avrundet til to desimaler.
 - Været: Open-Meteo (ingen nøkkel), hurtiglagret en time i `livsplan_vaer` (`vaer.dager`, `vaer.timer` for 30 timer, `vaer.naa`).
   Værkortet (`vaerKort()`) på I dag viser nå, time for time, 7 dager og fine dager for uteoppgaver. Uten sted vises `stedKort()`

@@ -358,3 +358,12 @@ label.knapp { cursor: pointer; }
   .gj-dag .smaavalg button { width: 28px; height: 28px; font-size: .8rem; }
   .vane-hist { padding-left: 0; }
 }
+
+/* Legg til mange på en gang */
+.masse summary { cursor: pointer; list-style: none; }
+.masse summary::-webkit-details-marker { display: none; }
+.masse summary h2 { display: inline; margin: 0; }
+.masse summary::after { content: "Vis ▾"; float: right; color: var(--accent); font-weight: 600; font-size: .9rem; margin-top: 2px; }
+.masse[open] summary::after { content: "Skjul ▴"; }
+.masse[open] summary { margin-bottom: 10px; }
+.masse textarea { width: 100%; resize: vertical; font: inherit; line-height: 1.45; }
