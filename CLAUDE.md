@@ -214,9 +214,13 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   kolonnene finnes fra overskrifter eller innhold, og brukeren kan velge dem selv. Står de fleste beløpene som pluss
   (kortutskrifter), snus fortegnet. Ingen filer sendes noe sted.
 - Skjermbilder og PDF (`js/bilde.js`): PDF-tekst hentes med pdf.js, bilder (og skannede PDF-er) leses med Tesseract (norsk).
-  Begge lastes fra jsDelivr med fast versjon først når de trengs; bildet forlater aldri telefonen. Bildet gjøres grått og snus
-  til mørk tekst på lys bunn før lesing (mørk modus i appene). `LES.skjerm()` velger det beste av `fraLinjer()` (dato først) og
-  `fraSkjerm()` (datoen som overskrift over kjøpene, eller på linjen under; beløp må ha øre, «kr» eller fortegn).
+  Begge lastes fra jsDelivr med fast versjon først når de trengs; bildet forlater aldri telefonen. Før lesing skaleres bildet
+  til ca. 1750 punkter bredt og gjøres svart/hvitt med lokal terskel (integralbilde; mørke kort, fargede felt og overganger i
+  appene). Tesseract kjører i modus 11 (spredt tekst), og linjene bygges av ordene etter høyde (`linjerFraOrd`, store mellomrom
+  blir tre mellomrom, så ikoner til venstre kan fjernes). `LES.skjerm()` velger det beste av `fraLinjer()` (dato først) og
+  `fraSkjerm()`: «før» (datoen som overskrift) eller «etter» (navn, beløp og så «30.11.2026 - Kjøp» under; typeordet på
+  datolinjen gir fortegnet). Beløp må ha øre, «kr» eller fortegn. «311.2026» tolkes med måneden man legger inn.
+  Ekte skjermbilder fra brukeren testes bare lokalt og legges aldri i repoet.
   Utkast fra bilder (`u.bilde`) viser alle radene med tekst og beløp som kan rettes eller fjernes, og «Se teksten som ble lest».
   `utkastPlan()` avgjør hva som er nytt: fra bilder telles samme kort + dato + beløp bare så mange ganger det står i ett bilde
   (overlappende skjermbilder og ulik lesing gir ikke dobbelt). `render()` har sperre mot å tegne inni seg selv (blur under tegning).

@@ -312,79 +312,123 @@ const LES = (() => {
 
   /* ---------- Tekst lest fra skjermbilder og PDF ---------- */
 
-  // Appene viser gjerne datoen som overskrift («I dag», «Fredag 5. desember»)
-  // eller på linjen under kjøpet, og beløpet til høyre. Tekstgjenkjenningen
-  // gir linjene ovenfra og ned, så datoene plasseres ut fra rekkefølgen.
+  // Appene viser kjøpene på to måter:
+  //  - «før»: datoen som overskrift («I dag», «Fredag 5. desember»), og så kjøpene
+  //    den dagen med beløpet til høyre.
+  //  - «etter»: hvert kjøp med navnet øverst og datoen under («30.11.2026 - Kjøp»),
+  //    og beløpet til høyre (lest på navnelinjen, på datolinjen eller alene mellom dem).
+  // Tekstgjenkjenningen gir linjene ovenfra og ned, så kjøpene settes sammen ut fra rekkefølgen.
   const MND_ORD = "jan|feb|mar|apr|mai|jun|jul|aug|sep|okt|nov|des|may|oct|dec";
   const DATO_I = new RegExp("(?:^|[^\\d,.])(\\d{1,2})\\.?\\s?(" + MND_ORD + ")[a-zæøå]*\\.?(?:\\s+(20\\d{2}))?(?![a-zæøå])" +
     "|(?:^|[^\\d,.])(\\d{1,2})[./](\\d{1,2})(?:[./](\\d{2}(?:\\d{2})?))?\\.?(?![\\d,])" +
-    "|(20\\d{2})-(\\d{2})-(\\d{2})", "i");
+    "|(20\\d{2})-(\\d{2})-(\\d{2})" +
+    "|(?:^|[^\\d,.])(\\d{3,4})\\.(20\\d{2})(?!\\d)", "i");   // «311.2026»: punktet etter dagen ble ikke lest
   const BELOP_I = /(?:^|\s)([-+]?\s?(?:kr\.?\s?)?[-+]?(?:\d{1,3}(?:[ .]\d{3})+|\d+)(?:,\d{2}|\.\d{2})?-?)\s*(kr\.?|nok)?\s*$/i;
-  const STOY_LINJE = /saldo|disponibel|tilgjengelig|kredittgrense|totalt|^sum\b|å betale|minstebeløp|minimum|utestående|forfall|bonus opptjent|opptjent bonus|kontonummer|kortnummer|side \d+ av/i;
+  const STOY_LINJE = /saldo|disponibel|tilgjengelig|kredittgrense|totalt|^sum\b|å betale|minstebeløp|minimum|utestående|forfall|bonus opptjent|opptjent bonus|kontonummer|kortnummer|side \d+ av|brukt:|innbetalt:|^\d{1,2}:\d{2}\b/i;
+  const TYPE_UT = /\b(kjøp|kjop|varekjøp|gebyr|uttak|renter|avgift|reservert|reservasjon|trekk)\b/i;
+  const TYPE_INN = /\b(innbetaling|innbetalt|retur|refusjon|tilbakebetaling|innskudd|kreditering)\b/i;
 
   function iso(dt) { return lagIso(dt.getFullYear(), dt.getMonth() + 1, dt.getDate()); }
-  function finnDato(linje, aar) {
+  // Finner en dato i linjen. mnd (1–12) er måneden man legger inn, og avgjør tvilstilfeller.
+  function finnDato(linje, aar, mnd) {
     const l = linje.toLowerCase();
     if (/^\s*(i dag|idag)\b/.test(l) && l.length < 30) return { d: iso(new Date()), i: 0, n: 6 };
     if (/^\s*(i går|igår|i gar)\b/.test(l) && l.length < 30) { const d = new Date(); d.setDate(d.getDate() - 1); return { d: iso(d), i: 0, n: 6 }; }
     const m = DATO_I.exec(l);
     if (!m) return null;
     let d = null;
-    if (m[1]) { const k = m[2].slice(0, 3), mnd = MND.indexOf(k) + 1 || { may: 5, oct: 10, dec: 12 }[k]; d = lagIso(+(m[3] || aar), mnd, +m[1]); }
+    if (m[1]) { const k = m[2].slice(0, 3), mm = MND.indexOf(k) + 1 || { may: 5, oct: 10, dec: 12 }[k]; d = lagIso(+(m[3] || aar), mm, +m[1]); }
     else if (m[4]) d = lagIso(m[6] ? +m[6] : aar, +m[5], +m[4]);
     else if (m[7]) d = lagIso(+m[7], +m[8], +m[9]);
+    else if (m[10]) {
+      const tall = m[10], a = +m[11];
+      const valg = [[tall.slice(0, -2), tall.slice(-2)], [tall.slice(0, -1), tall.slice(-1)]]
+        .map(([dd, mm]) => ({ d: lagIso(a, +mm, +dd), mm: +mm })).filter(x => x.d);
+      const best = valg.find(x => x.mm === mnd) || valg[0];
+      d = best ? best.d : null;
+    }
     if (!d) return null;
     const hopp = /^\d/.test(m[0]) ? 0 : 1;
     return { d, i: m.index + hopp, n: m[0].length - hopp };
   }
 
-  function fraSkjerm(txt, aar) {
-    const deler = [];
-    let sisteTekst = "";
-    for (let linje of txt.split(/\r?\n/)) {
-      linje = linje.replace(/[−–—‒]/g, "-").replace(/[|©®«»“”"_~]/g, " ").replace(/\s+/g, " ").trim();
-      if (linje.length < 2) continue;
-      if (STOY_LINJE.test(linje)) { sisteTekst = ""; continue; }
-      const dt = finnDato(linje, aar);
-      const mb = BELOP_I.exec(linje);
-      // Et beløp må ha øre, «kr» eller fortegn, så butikknummer ikke tas for beløp.
-      const erBelop = mb && (/[,.]\d{2}-?$/.test(mb[1].trim()) || mb[2] || /^[-+]/.test(mb[1].trim())) &&
-        !(dt && dt.i >= mb.index && dt.i < mb.index + mb[0].length);
-      if (erBelop) {
-        let tekst = linje.slice(0, mb.index);
-        if (dt && dt.i < mb.index) tekst = tekst.slice(0, dt.i) + " " + tekst.slice(dt.i + dt.n);
-        // Logoer og ikoner til venstre blir ofte lest som «()» eller «(D)».
-        tekst = tekst.replace(/^(?:\s*\(?[^\s()]{0,2}\)\s*)+/, "").replace(/^[ØøOo0@©®eD]\s+(?=\S{2})/, "").replace(/\b\d{1,2}:\d{2}\b/g, " ").replace(/^[^a-zæøå0-9]+|[^a-zæøå0-9)]+$/gi, "").replace(/\s+/g, " ").trim();
-        if (!/[a-zæøå]{2}/i.test(tekst)) tekst = sisteTekst;
-        sisteTekst = "";
-        const b = tall(mb[1]);
-        if (!tekst || isNaN(b) || b === 0 || Math.abs(b) > 500000) continue;
-        deler.push({ rad: true, t: tekst.slice(0, 140), b, d: dt ? dt.d : null });
-      } else if (dt) {
-        deler.push({ dato: dt.d });
-        sisteTekst = "";
-      } else if (/[a-zæøå]{3}/i.test(linje)) sisteTekst = linje.replace(/^[^a-zæøå0-9]+|[^a-zæøå0-9)]+$/gi, "");
+  // Rydder i teksten: ikoner til venstre blir lest som korte rare ord («()», «PÅ», «Ø»).
+  function rensTekst(t) {
+    return t.replace(/\b\d{1,2}:\d{2}\b/g, " ")
+      .replace(/^\s*\S{1,3}\s{3,}(?=\S)/, "")
+      .replace(/^(?:\s*\(?[^\s()]{0,2}\)\s*)+/, "")
+      .replace(/^[ØøOo0@©®eD]\s+(?=\S{2})/, "")
+      .replace(/^[OoQ0()[\]{}@©®Øø]{2,3}\s+(?=\S{2})/, "")
+      .replace(/^[^a-zæøå0-9*]+|[^a-zæøå0-9)*]+$/gi, "")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function lesLinje(raa, aar, mnd) {
+    const linje = raa.replace(/[−–—‒]/g, "-").replace(/[|©®«»“”"_~]/g, " ").replace(/\t/g, "   ").trim();
+    if (linje.replace(/\s/g, "").length < 2 || STOY_LINJE.test(linje)) return null;
+    const dt = finnDato(linje, aar, mnd);
+    const mb = BELOP_I.exec(linje);
+    // Et beløp må ha øre, «kr» eller fortegn, så butikknummer ikke tas for beløp.
+    const erBelop = mb && (/[,.]\d{2}-?$/.test(mb[1].trim()) || mb[2] || /^[-+]/.test(mb[1].trim())) &&
+      !(dt && dt.i >= mb.index && dt.i < mb.index + mb[0].length);
+    let tekst = erBelop ? linje.slice(0, mb.index) : linje;
+    if (dt && dt.i < tekst.length) {
+      tekst = tekst.slice(0, dt.i) + "   " + tekst.slice(dt.i + dt.n);
+      // Noen lister har to datoer først (kjøpsdato og bokført dato).
+      const dt2 = finnDato(tekst, aar, mnd);
+      if (dt2 && !tekst.slice(0, dt2.i).trim()) tekst = tekst.slice(dt2.i + dt2.n);
     }
-    // Står datoen under kjøpet (første kjøp kommer før første dato), hører hver dato til kjøpet over.
-    const forsteRad = deler.findIndex(x => x.rad && !x.d), forsteDato = deler.findIndex(x => x.dato);
-    const etter = forsteRad >= 0 && (forsteDato < 0 || forsteRad < forsteDato);
+    const b = erBelop ? tall(mb[1]) : NaN;
+    const type = TYPE_INN.test(linje) ? "inn" : TYPE_UT.test(linje) ? "ut" : "";
+    tekst = rensTekst(tekst);
+    // Datolinjer som «30.11.2026 - Kjøp»: typen er ikke et navn.
+    if (dt && /^(-\s*)?\S+$/.test(tekst) && (TYPE_INN.test(tekst) || TYPE_UT.test(tekst))) tekst = "";
+    return {
+      dato: dt ? dt.d : null,
+      b: !isNaN(b) && b !== 0 && Math.abs(b) < 500000 ? b : null,
+      tekst: /[a-zæøå]{2}/i.test(tekst) ? tekst.slice(0, 140) : "",
+      type, harTypeOrd: !!dt && (!!type || /\s-\s/.test(linje))
+    };
+  }
+
+  function medType(b, type) { return type === "ut" ? -Math.abs(b) : type === "inn" ? Math.abs(b) : b; }
+
+  function fraSkjerm(txt, aar, mnd) {
+    const L = txt.split(/\r?\n/).map(l => lesLinje(l, aar, mnd)).filter(Boolean);
+    const datoer = L.filter(x => x.dato);
+    const forsteBelop = L.findIndex(x => x.b !== null && !x.dato), forsteDato = L.findIndex(x => x.dato);
+    const etter = datoer.length > 0 && (datoer.filter(x => x.harTypeOrd).length >= datoer.length / 2 ||
+      (forsteBelop >= 0 && forsteBelop < forsteDato));
     const ut = [];
-    let gjeldende = null, venter = [];
-    for (const x of deler) {
-      if (x.dato) {
-        if (etter && venter.length) { venter.forEach(r => { r.d = x.dato; ut.push(r); }); venter = []; }
-        gjeldende = x.dato;
-      } else if (x.d) ut.push(x);
-      else if (etter) venter.push(x);
-      else if (gjeldende) { x.d = gjeldende; ut.push(x); }
+    if (etter) {
+      let ven = null;   // { tekst, b }
+      for (const x of L) {
+        if (x.dato) {
+          const b = x.b !== null ? x.b : ven && ven.b;
+          const tekst = (ven && ven.tekst) || x.tekst;
+          if (b !== null && b !== undefined && tekst) ut.push({ d: x.dato, t: tekst, b: medType(b, x.type) });   // typen på datolinjen («Kjøp», «Innbetaling») avgjør fortegnet
+          ven = null;
+        } else if (x.tekst) ven = { tekst: x.tekst, b: x.b, type: x.type };
+        else if (x.b !== null) { if (ven && ven.b === null) ven.b = x.b; else if (!ven) ven = { tekst: "", b: x.b }; }
+      }
+    } else {
+      let dag = null, sisteTekst = "";
+      for (const x of L) {
+        if (x.dato && x.b === null) { dag = x.dato; sisteTekst = ""; continue; }
+        const d = x.dato || dag;
+        if (x.b !== null) {
+          const tekst = x.tekst || sisteTekst;
+          if (d && tekst) ut.push({ d, t: tekst, b: x.b });
+          sisteTekst = "";
+        } else if (x.tekst) sisteTekst = x.tekst;
+      }
     }
-    if (venter.length && gjeldende) venter.forEach(r => { r.d = gjeldende; ut.push(r); });
     return ut.map(x => ({ d: x.d, t: x.t, b: Math.round(x.b * 100) / 100, bk: "" }));
   }
 
   // Tekst fra et bilde eller en PDF: bruk den lesemåten som finner flest transaksjoner.
-  function skjerm(txt, aar) {
-    const linjer = fraLinjer(txt, aar), s = fraSkjerm(txt, aar);
+  function skjerm(txt, aar, mnd) {
+    const linjer = fraLinjer(txt, aar), s = fraSkjerm(txt, aar, mnd);
     const trans = linjer.length >= s.length ? linjer : s;
     const r = { trans, rader: null, kolonner: null, lest: txt };
     if (!trans.length) r.feil = "Fant ingen transaksjoner. Prøv et skarpere bilde, eller se teksten som ble lest.";
@@ -394,9 +438,9 @@ const LES = (() => {
   /* ---------- Inngangene ---------- */
 
   // Leser en fil. Gir { rader, kolonner, trans, feil }.
-  async function fil(f, aar, fremdrift) {
+  async function fil(f, aar, fremdrift, mnd) {
     if (typeof BILDE !== "undefined" && (BILDE.erBilde(f) || BILDE.erPdf(f))) {
-      const r = skjerm(await BILDE.les(f, fremdrift), aar);
+      const r = skjerm(await BILDE.les(f, fremdrift), aar, mnd);
       r.bilde = true;
       return r;
     }

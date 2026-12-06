@@ -349,3 +349,15 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
 .tekstfelt { width: 100%; min-width: 0; font: inherit; font-size: .88rem; padding: 4px 6px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--fg); }
 .tekstfelt:focus, .tekstfelt:hover { border-color: var(--line); background: var(--card); }
 .bilderader td:nth-child(2) { width: 100%; }
+.belopcelle { white-space: nowrap; }
+.fortegn { width: 30px; height: 32px; margin-right: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; font-weight: 700; cursor: pointer; vertical-align: middle; }
+.belopfelt { vertical-align: middle; }
+/* Smal skjerm: teksten får hele bredden, beløpet står under */
+@media (max-width: 560px) {
+  .bilderader tbody { display: block; }
+  .bilderader tr { display: grid; grid-template-columns: 40px 1fr auto auto; align-items: center; border-top: 1px solid var(--line); padding: 4px 0; }
+  .bilderader td { border-top: 0; padding: 2px 4px; }
+  .bilderader td:nth-child(2) { grid-column: 2 / -1; width: auto; }
+  .bilderader td:nth-child(3) { grid-column: 2 / 4; grid-row: 2; justify-self: end; }
+  .bilderader td:nth-child(4) { grid-column: 4; grid-row: 2; }
+}

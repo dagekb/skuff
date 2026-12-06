@@ -50,6 +50,8 @@ const BILDE = (() => {
           else if (/load|initializ/i.test(m.status)) meld("Gjør klar leseren …");
         }
       });
+      // Spredt tekst (modus 11) finner beløp som står alene til høyre i appene.
+      arbeider = arbeider.then(w => w.setParameters({ tessedit_pageseg_mode: "11" }).then(() => w));
       arbeider = medTid(arbeider, 90, "Leseren ble ikke ferdig lastet. Sjekk at du er på nett, og prøv igjen.")
         .catch(e => { arbeider = null; throw e; });
     }
@@ -59,24 +61,65 @@ const BILDE = (() => {
   function erBilde(f) { return /^image\//.test(f.type) || /\.(png|jpe?g|heic|heif|webp|gif)$/i.test(f.name || ""); }
   function erPdf(f) { return f.type === "application/pdf" || /\.pdf$/i.test(f.name || ""); }
 
-  // Tegner bildet i gråtoner, med mørk tekst på lys bunn (snur mørk modus),
-  // og gjør små bilder større. Det gir mye bedre gjenkjenning.
+  // Gjør bildet om til svart tekst på hvit bunn før lesing. Appene har mørke kort,
+  // fargede felt og bakgrunner med fargeoverganger, så terskelen regnes ut for
+  // hvert lille område for seg: er området mørkt, er teksten det som er lysere enn
+  // omgivelsene, ellers det som er mørkere. Bildet skaleres til ca. 1750 punkter bredt.
   function forbered(kilde, b, h) {
-    const skala = b < 1000 ? Math.min(3, 1400 / b) : b > 2600 ? 2600 / b : 1;
+    const skala = Math.max(0.6, Math.min(3, 1750 / b));
     const c = document.createElement("canvas");
-    c.width = Math.round(b * skala); c.height = Math.round(h * skala);
+    const W = c.width = Math.round(b * skala), H = c.height = Math.round(h * Math.min(skala, 16000 / h));
     const g = c.getContext("2d", { willReadFrequently: true });
-    g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
-    g.drawImage(kilde, 0, 0, c.width, c.height);
-    const bilde = g.getImageData(0, 0, c.width, c.height), p = bilde.data;
-    let sum = 0;
-    for (let i = 0; i < p.length; i += 4) {
-      const l = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
-      p[i] = p[i + 1] = p[i + 2] = l; sum += l;
+    g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+    g.drawImage(kilde, 0, 0, W, H);
+    const bilde = g.getImageData(0, 0, W, H), p = bilde.data;
+    const L = new Uint8Array(W * H);
+    for (let i = 0, j = 0; i < L.length; i++, j += 4) L[i] = (77 * p[j] + 150 * p[j + 1] + 29 * p[j + 2]) >> 8;
+    const B = W + 1, I = new Uint32Array(B * (H + 1));
+    for (let y = 0; y < H; y++) {
+      let rad = 0;
+      for (let x = 0; x < W; x++) { rad += L[y * W + x]; I[(y + 1) * B + x + 1] = I[y * B + x + 1] + rad; }
     }
-    if (sum / (p.length / 4) < 128) for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = 255 - p[i];
+    const R = Math.max(8, Math.round(Math.max(W, H) / 40));
+    for (let y = 0; y < H; y++) {
+      const y0 = Math.max(0, y - R), y1 = Math.min(H, y + R + 1);
+      for (let x = 0; x < W; x++) {
+        const x0 = Math.max(0, x - R), x1 = Math.min(W, x + R + 1);
+        const m = (I[y1 * B + x1] - I[y0 * B + x1] - I[y1 * B + x0] + I[y0 * B + x0]) / ((x1 - x0) * (y1 - y0));
+        const v = L[y * W + x], j = (y * W + x) * 4;
+        const blekk = m < 128 ? v > m + 30 : v < m - 30;
+        p[j] = p[j + 1] = p[j + 2] = blekk ? 0 : 255; p[j + 3] = 255;
+      }
+    }
     g.putImageData(bilde, 0, 0);
     return c;
+  }
+
+  // Setter ordene sammen til linjer etter hvor høyt de står. Store mellomrom
+  // (f.eks. mellom et ikon og teksten, eller teksten og beløpet) blir tre mellomrom.
+  function linjerFraOrd(data) {
+    const ord = [];
+    (data.blocks || []).forEach(bl => (bl.paragraphs || []).forEach(pa => (pa.lines || []).forEach(l => (l.words || []).forEach(o => {
+      if (o.text && o.text.trim()) ord.push(o);
+    }))));
+    if (!ord.length) return data.text || "";
+    ord.sort((a, b) => (a.bbox.y0 + a.bbox.y1) - (b.bbox.y0 + b.bbox.y1));
+    const linjer = [];
+    for (const o of ord) {
+      const cy = (o.bbox.y0 + o.bbox.y1) / 2, h = o.bbox.y1 - o.bbox.y0;
+      const l = linjer.find(l => Math.abs(l.cy - cy) < Math.min(l.h, h) * 0.55);
+      if (l) l.ord.push(o); else linjer.push({ cy, h, ord: [o] });
+    }
+    linjer.sort((a, b) => a.cy - b.cy);
+    return linjer.map(l => {
+      l.ord.sort((a, b) => a.bbox.x0 - b.bbox.x0);
+      let s = "", slutt = null;
+      for (const o of l.ord) {
+        if (slutt !== null) s += o.bbox.x0 - slutt > l.h * 1.2 ? "   " : " ";
+        s += o.text; slutt = o.bbox.x1;
+      }
+      return s;
+    }).join("\n");
   }
 
   async function tilBilde(f) {
@@ -96,8 +139,8 @@ const BILDE = (() => {
 
   async function ocr(canvas) {
     const w = await hentArbeider();
-    const r = await medTid(w.recognize(canvas), 120, "Det tok for lang tid å lese bildet. Prøv igjen.");
-    return r.data.text || "";
+    const r = await medTid(w.recognize(canvas, {}, { text: true, blocks: true }), 120, "Det tok for lang tid å lese bildet. Prøv igjen.");
+    return linjerFraOrd(r.data);
   }
 
   async function lesBilde(f) {

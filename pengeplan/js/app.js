@@ -799,11 +799,11 @@ function visInn() {
 function bildeRader(u) {
   const rader = u.trans.map((t, i) => ({ t, i })).filter(x => mndAv(x.t.d) === innMnd);
   if (!rader.length) return "";
-  return `<p class="svak liten">Sjekk at tekst og beløp stemmer med bildet. Trykk på en tekst eller et beløp for å rette det.</p>
+  return `<p class="svak liten">Sjekk at tekst og beløp stemmer med bildet. Trykk på en tekst eller et beløp for å rette det, og på ± for å bytte mellom pluss og minus.</p>
     <table class="forhand bilderader"><tbody>${rader.map(({ t, i }) => {
       const b = u.snu ? -t.b : t.b;
       return `<tr><td>${t.d.slice(8)}.${t.d.slice(5, 7)}</td><td><input class="tekstfelt" data-c="utkTekst" data-u="${u.id}" data-i="${i}" value="${esc(t.t)}" maxlength="140" aria-label="Tekst"></td>
-        <td><input class="belopfelt ${b > 0 ? "bra" : ""}" inputmode="decimal" data-c="utkBelop" data-u="${u.id}" data-i="${i}" value="${String(b.toFixed(2)).replace(".", ",")}" aria-label="Beløp"></td>
+        <td class="belopcelle"><button type="button" class="fortegn" data-a="utkFortegn" data-u="${u.id}" data-i="${i}" aria-label="Bytt mellom pluss og minus">±</button><input class="belopfelt ${b > 0 ? "bra" : ""}" inputmode="decimal" data-c="utkBelop" data-u="${u.id}" data-i="${i}" value="${String(b.toFixed(2)).replace(".", ",")}" aria-label="Beløp"></td>
         <td><button type="button" class="ikon liten-ikon" data-a="utkFjern" data-u="${u.id}" data-i="${i}" aria-label="Fjern denne">✕</button></td></tr>`;
     }).join("")}</tbody></table>`;
 }
@@ -911,7 +911,7 @@ async function lesFiler(filer) {
     const vis = tekst => { if (!u) return; u.venter = tekst; const el = document.querySelector(`[data-venter="${u.id}"]`); if (el) el.textContent = tekst; };
     vis("Leser …");
     let res;
-    try { res = await LES.fil(f, aar, vis); }
+    try { res = await LES.fil(f, aar, vis, +innMnd.slice(5, 7)); }
     catch (e) { res = { feil: "Kunne ikke lese filen: " + (e && e.message || e) }; }
     if (u) { if (utkast.includes(u)) { fyllUtkast(u, res); render(); } }
     else nyttUtkast(f.name, res);
@@ -1155,6 +1155,7 @@ document.getElementById("app").addEventListener("click", e => {
     nyttUtkast("Innlimt tekst", LES.tekst(txt, +innMnd.slice(0, 4)));
     render();
   }
+  else if (a === "utkFortegn") { const u = utkast.find(x => x.id === b.dataset.u), t = u && u.trans[+b.dataset.i]; if (t) { t.b = -t.b; render(); } }
   else if (a === "utkFjern") { const u = utkast.find(x => x.id === b.dataset.u); if (u) { u.trans.splice(+b.dataset.i, 1); render(); } }
   else if (a === "fjernUtkast") { utkast = utkast.filter(u => u.id !== b.dataset.u); render(); }
   else if (a === "tomUtkast") { utkast = []; render(); }
