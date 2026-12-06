@@ -159,8 +159,9 @@ TITLER.mer = "Mer";
 
 function innstEkstra() {
   const i = state.innst;
+  const laas = typeof LAAS !== "undefined" ? LAAS.kort() : "";
   const dagvalg = (k) => `<select class="felt" data-c="innstDag" data-k="${k}">${[1, 2, 3, 4, 5, 6, 0].map(d => `<option value="${d}" ${d === i[k] ? "selected" : ""}>${stor(UKEDAG[d])}</option>`).join("")}</select>`;
-  return `
+  return laas + `
   <section class="kort">
     <h2>Påminnelser</h2>
     <div class="tidrad"><span>Lag matplan for neste uke fra</span>${dagvalg("matplanDag")}</div>

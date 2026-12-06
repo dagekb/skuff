@@ -111,6 +111,14 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   mottaker med det som er nytt. Samme tilbud varsles ikke to ganger. Adressene finnes bare i databasen på webhotellet:
   de skal aldri til GitHub, i logger eller i svar fra tjenesten. Lokal test: `epost_logg` og `varsel_opphav` i `_config.php`.
 
+## Skjermlås (alle tre sidene)
+- `/livsplanleggeren/js/laas.js` lastes i `<head>` rett etter `/tema.js` på Livsplanleggeren, Matplan og Pengeplan (uten defer,
+  så innholdet skjules med `html.lpl-skjult` før det vises). Mønster med 3 x 3 prikker (minst fire), lagret på enheten som
+  SHA-256 med salt (`lpl_monster`). Låses etter 5 min uten bruk (`lpl_sist`, delt mellom faner og sider), og med hengelåsen
+  som legges inn ved siden av temabryteren (`.lpl-hode-knapper`). «Ikke lås automatisk på denne enheten» (`lpl_laas_aldri`).
+  Kortet i Innstillinger kommer fra `LAAS.kort()` (via `innstEkstra()`). Fem feil gir ventetid. «Glemt mønsteret?» logger ut;
+  utlogging fjerner mønsteret (i `LOKALE` i konto.js). Bare aktiv når man er logget inn (`lpl_inn`).
+
 ## Matplan (skuff.no/matplan/)
 - Måltidsplanleggeren MatPlan, flyttet hit fra babybrukt.no/matplanlegger. Eget grønt design, med mørkt tema via `/tema.js`
   og bryteren øverst. Fargene ligger som variabler i `:root` i `css/style.css` (`--flate`, `--linje`, `--gul-bg` osv.);

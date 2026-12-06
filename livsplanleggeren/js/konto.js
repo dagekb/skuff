@@ -18,7 +18,7 @@
   const BASE = /(^|\.)skuff\.no$/.test(location.hostname) ? "https://onskeliste.skuff.no/" : "http://" + location.hostname + ":8099/";
   const API = BASE + "lager.php?app=livsplan";
   const KJENT = "lpl_inn";   // enheten har vært logget inn (for bruk uten nett)
-  const LOKALE = ["livsplan_v1", "livsplan_sky", "livsplan_vaer", "matplan_v1", "matplan_sky", "penger_v1", "penger_sky", "lpl_merke", KJENT];
+  const LOKALE = ["livsplan_v1", "livsplan_sky", "livsplan_vaer", "matplan_v1", "matplan_sky", "penger_v1", "penger_sky", "lpl_merke", "lpl_monster", "lpl_laast", "lpl_laas_feil", KJENT];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const stil = document.createElement("style");
