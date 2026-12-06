@@ -380,3 +380,45 @@ label.knapp { cursor: pointer; }
 .m-valg button[aria-pressed="true"] { background: var(--accent-lys); border-color: var(--accent); color: var(--accent); }
 .m-alle button:hover, .m-valg button:hover { color: var(--accent); }
 .m-alle { gap: 0; } .m-alle > span { margin-right: 6px; }
+
+/* Forslag: ✕ for «aldri foreslå» og vinduet med mange forslag */
+.fchip { display: inline-flex; align-items: stretch; border: 1px dashed var(--line); border-radius: 999px; }
+.forslag .fchip button { border: 0; min-height: 36px; background: none; }
+.forslag .fchip button:first-child { padding-right: 6px; }
+.forslag .fchip .fchip-x { padding: 4px 11px 4px 6px; color: var(--muted); opacity: .6; font-size: .75rem; }
+.forslag .fchip .fchip-x:hover { opacity: 1; color: var(--rod); }
+.flere-forslag { margin-top: 10px; }
+html.fd-aapen { overflow: hidden; }
+.fdialog { padding: 0; border: 0; border-radius: 18px; width: min(680px, calc(100vw - 24px)); max-width: none; height: min(88vh, 900px); max-height: none;
+  background: var(--card); color: var(--fg); box-shadow: 0 20px 60px rgba(0, 0, 0, .35); overflow: hidden; }
+.fdialog::backdrop { background: rgba(0, 0, 0, .45); }
+.fd-boks { display: flex; flex-direction: column; height: 100%; }
+.fd-topp { display: flex; align-items: center; justify-content: space-between; padding: 14px 12px 4px 18px; }
+.fd-topp h2 { margin: 0; font-size: 1.15rem; }
+.fd-verktoy { padding: 4px 18px 10px; display: grid; gap: 8px; border-bottom: 1px solid var(--line); }
+.fd-verktoy .felt { width: 100%; }
+.fd-filter { display: flex; gap: 6px; }
+.fd-filter button { flex: 1; min-height: 38px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); font-weight: 600; }
+.fd-filter button[aria-pressed="true"] { background: var(--accent-lys); border-color: var(--accent); color: var(--accent); }
+.fd-liste { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 18px 18px; }
+.fd-gruppe h3 { font-size: .95rem; margin: 16px 0 4px; color: var(--muted); }
+.fd-gruppe ul, .fd-skjulte ul { list-style: none; margin: 0; padding: 0; }
+.fd-rad { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 0; border-top: 1px solid var(--line); }
+.fd-rad label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 4px 0; }
+.fd-rad input[type="checkbox"] { width: 22px; height: 22px; flex: none; accent-color: var(--accent); }
+.fd-rad b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.fd-rad small { display: block; color: var(--muted); font-size: .78rem; }
+.fd-rad.valgt { background: var(--accent-lys); margin: 0 -10px; padding-left: 10px; padding-right: 10px; border-radius: 10px; border-top-color: transparent; }
+.fd-rad.brukt label { opacity: .6; cursor: default; }
+.fd-skjul { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--muted); opacity: .6; }
+.fd-skjul:hover { opacity: 1; color: var(--rod); background: var(--bg); }
+.fd-tid { flex-basis: 100%; display: flex; align-items: center; gap: 8px; padding: 0 0 4px 34px; }
+.fd-tom { padding: 20px 0; }
+.fd-skjulte { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 10px; }
+.fd-skjulte summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.fd-skjulte li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 0; }
+.fd-bunn { padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--card); }
+.fd-bunn .knapp { width: 100%; }
+@media (max-width: 600px) {
+  .fdialog { width: 100vw; height: 92vh; height: 92dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; }
+}

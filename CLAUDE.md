@@ -180,6 +180,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - «Legg til mange på en gang» (`masseKort()` i Oppgaver): én oppgave per linje, felles inne/ute, og tid for hver (`masse.str`,
   med «Alle» som standard). Det som alt står på listen hoppes over. Listen tegnes på nytt bare ved «input» (`masseOppdater()`). En lenke kan fylle ut listen: `/livsplanleggeren/?nye=<linjer>&sted=inne&str=stor` (fjernes fra
   adressen med en gang; brukeren trykker selv «Legg til», så dataene er hentet fra databasen først).
+- Forslag (`js/forslag.js`, lastes etter mer.js): `FORSLAGBANK` er en stor gruppert liste ([tekst, sted, størrelse, gjentas]).
+  Oppgaver-fanen viser `forslagFor(sted, 5)` som brikker med ✕ («aldri foreslå» -> `state.skjultForslag`, små bokstaver, gjelder
+  også sesongforslagene). «Se flere forslag» åpner en `<dialog>` (`fdApne()`) med søk, inne/ute, avkrysning og tid per valgt
+  oppgave, og en liste over skjulte forslag som kan hentes tilbake. Ikke foreslå elektrisk arbeid som krever elektriker.
 - Navnet på barnet og stedet står bare i dataene (nettleseren og databasen), aldri i koden. Stedet lagres avrundet til to desimaler.
 - Været: Open-Meteo (ingen nøkkel), hurtiglagret en time i `livsplan_vaer` (`vaer.dager`, `vaer.timer` for 30 timer, `vaer.naa`).
   Værkortet (`vaerKort()`) på I dag viser nå, time for time, 7 dager og fine dager for uteoppgaver. Uten sted vises `stedKort()`

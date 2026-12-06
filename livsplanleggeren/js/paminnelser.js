@@ -38,7 +38,8 @@ function kr(n) { return Math.round(n).toLocaleString("nb-NO").replace(/ /g, " "
 function sesongForslag(d) {
   d = d || iDag();
   const finnes = new Set(state.oppgaver.filter(o => !o.ferdig || (o.gjort && LIVSPLAN.dagerMellom(fraIso(o.gjort), d) < 200)).map(o => o.tekst.toLowerCase()));
-  return SESONG[d.getMonth()].filter(([t]) => !finnes.has(t.toLowerCase()));
+  const skjult = new Set(state.skjultForslag || []);   // «aldri foreslå»
+  return SESONG[d.getMonth()].filter(([t]) => !finnes.has(t.toLowerCase()) && !skjult.has(t.toLowerCase()));
 }
 
 // Uken ukesgjennomgangen gjelder: neste uke fra torsdag, ellers denne.
@@ -191,7 +192,8 @@ function sesongBoks() {
   const slutt = iso(new Date(idag.getFullYear(), idag.getMonth() + 1, 0));
   return `<section class="kort sesong"><h2>${SESONG_IKON[idag.getMonth()]} Forslag for ${MAANED[idag.getMonth()]}</h2>
     <p class="svak liten">Ting som pleier å høre denne tiden til. Trykk for å legge dem til, med frist i slutten av måneden.</p>
-    <div class="forslag">${ses.map(([t, sted, str]) => `<button type="button" data-a="sesong" data-tekst="${esc(t)}" data-sted="${sted}" data-str="${str}" data-frist="${slutt}">+ ${esc(t)}</button>`).join("")}</div>
+    <div class="forslag">${ses.map(([t, sted, str]) => forslagChip(t, sted, str, `data-a="sesong" data-sted="${sted}" data-str="${str}" data-frist="${slutt}"`)).join("")}</div>
+    <button type="button" class="knapp flere-forslag" data-a="flereForslag">💡 Se flere forslag</button>
   </section>`;
 }
 HANDLING.sesong = b => {

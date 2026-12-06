@@ -87,6 +87,7 @@ function migrer(st) {
   for (const k of ["avtaler", "vaner", "mal", "logg"]) if (!Array.isArray(st[k])) st[k] = [];
   if (!st.paminnelser || typeof st.paminnelser !== "object" || Array.isArray(st.paminnelser)) st.paminnelser = {};
   if (typeof st.gjennomgang !== "string") st.gjennomgang = "";
+  st.skjultForslag = (Array.isArray(st.skjultForslag) ? st.skjultForslag : []).filter(x => typeof x === "string").slice(-500);   // aldri foreslå igjen
   for (const k of ["matplanDag", "handledag", "gjennomgangDag", "bursdagVarsel"]) if (!(i[k] >= 0)) i[k] = ny.innst[k];
   st.logg = st.logg.slice(-400);
   // Avtaler som var for over to måneder siden og ikke gjentas, trengs ikke.
@@ -785,8 +786,7 @@ function visOppgaver() {
   };
   for (const sted of ["inne", "ute"]) {
     const l = aktive.filter(o => (o.sted === "ute") === (sted === "ute"));
-    const brukt = new Set(state.oppgaver.map(o => o.tekst.toLowerCase()));
-    const forslag = FORSLAG[sted].filter(t => !brukt.has(t.toLowerCase())).slice(0, 5);
+    const forslag = forslagFor(sted, 5);
     html += `<section class="kort"><h2>${sted === "ute" ? "🌳 Ute" : "🏠 Inne"} <span class="svak">${l.length || ""}</span></h2>`;
     if (l.length) html += `<ul class="oppgaver">` + l.map(o => `
       <li class="oppg">
@@ -796,8 +796,8 @@ function visOppgaver() {
         <button type="button" class="ikon" data-a="slett" data-id="${o.id}" aria-label="Slett">🗑️</button>
       </li>`).join("") + `</ul>`;
     else html += `<p class="svak">Ingen oppgaver ${sted} ennå.</p>`;
-    if (forslag.length) html += `<p class="svak liten forslagstittel">Legg til med ett trykk:</p><div class="forslag">${forslag.map(t =>
-      `<button type="button" data-a="forslag" data-sted="${sted}" data-tekst="${esc(t)}">+ ${esc(t)}</button>`).join("")}</div>`;
+    if (forslag.length) html += `<p class="svak liten forslagstittel">Legg til med ett trykk (✕ = aldri foreslå):</p><div class="forslag">${forslag.map(([t, st, str]) => forslagChip(t, st, str)).join("")}</div>`;
+    html += `<button type="button" class="knapp flere-forslag" data-a="flereForslag" data-sted="${sted}">💡 Se flere forslag</button>`;
     html += `</section>`;
   }
   if (typeof sesongBoks === "function") html += sesongBoks();
@@ -1138,7 +1138,7 @@ document.getElementById("app").addEventListener("click", e => {
       break;
     }
     case "forslag":
-      state.oppgaver.push({ id: nyId(), tekst: b.dataset.tekst, sted: b.dataset.sted, str: "middels", frist: null, gjenta: 0,
+      state.oppgaver.push({ id: nyId(), tekst: b.dataset.tekst, sted: b.dataset.sted, str: STORRELSE[b.dataset.str] ? b.dataset.str : "middels", frist: null, gjenta: 0,
         viktig: false, laget: Date.now(), neste: null, gjort: null, ferdig: false });
       lagre(); render();
       visToast("«" + b.dataset.tekst + "» er lagt til. Trykk ✏️ for å endre den.");
