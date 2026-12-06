@@ -17,6 +17,7 @@
   --barn: #e59a5c; --barn-lys: #3a2a1d; --borte: #a3a8c8; --borte-lys: #2a2b36; --rod: #e0796f;
 }
 
+[hidden] { display: none !important; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }

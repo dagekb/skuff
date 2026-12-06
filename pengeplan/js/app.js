@@ -1083,19 +1083,18 @@ function budsjettForslag(k) {
 function visBudsjett() {
   const a = analyse(visMnd);
   const kats = KATEGORIER.filter(k => k.slag === "utgift");
-  const brukte = kats.filter(k => (a.perKat[k.id] || {}).sum > 0 || state.budsjett[k.id] || budsjettForslag(k.id));
   const total = Object.values(state.budsjett).reduce((s, b) => s + (b || 0), 0);
   return planKort() + mndVelger() + `
   <section class="kort">
     <h2>Juster budsjettet selv</h2>
     <p class="svak liten">Endre tallene som du vil. Det grå tallet i feltet er snittet for de siste tre månedene, 10 % lavere for det som er lett å kutte.</p>
-    ${total ? `<p>Totalt budsjett: <b>${kr(total)}</b> · brukt i ${mndNavn(visMnd).split(" ")[0]}: <b>${kr(a.utgifter)}</b></p>` : ""}
-    ${total ? `<div class="knapper"><button type="button" class="knapp" data-a="tomBudsjett">Fjern budsjettet</button></div>` : ""}
-    <ul class="budsjett">${(brukte.length ? brukte : kats).map(k => {
+    <p id="b-total" ${total ? "" : "hidden"}>Totalt budsjett: <b>${kr(total)}</b> · brukt i ${mndNavn(visMnd).split(" ")[0]}: <b>${kr(a.utgifter)}</b></p>
+    <div class="knapper" id="b-fjern" ${total ? "" : "hidden"}><button type="button" class="knapp" data-a="tomBudsjett">Fjern budsjettet</button></div>
+    <ul class="budsjett">${kats.map(k => {
       const brukt = (a.perKat[k.id] || {}).sum || 0, b = state.budsjett[k.id] || 0, f = budsjettForslag(k.id);
       return `<li>
         <span class="b-navn">${k.ikon} ${esc(k.navn)}<small class="svak">brukt ${kr(brukt)}${f ? ` · forslag ${kr(f)}` : ""}</small></span>
-        <input class="felt b-tall ${b && brukt > b * 1.05 ? "over" : ""}" type="number" inputmode="numeric" min="0" step="100" data-c="budsjett" data-kat="${k.id}" value="${b || ""}" placeholder="${f || ""}" aria-label="Budsjett for ${esc(k.navn)}">
+        <input class="felt b-tall ${b && brukt > b * 1.05 ? "over" : ""}" data-brukt="${brukt}" type="number" inputmode="numeric" min="0" step="100" data-c="budsjett" data-kat="${k.id}" value="${b || ""}" placeholder="${f || ""}" aria-label="Budsjett for ${esc(k.navn)}">
       </li>`;
     }).join("")}</ul>
   </section>
@@ -1240,6 +1239,13 @@ document.getElementById("app").addEventListener("change", e => {
     const v = Math.max(0, Math.round(+el.value || 0));
     if (v) state.budsjett[el.dataset.kat] = v; else delete state.budsjett[el.dataset.kat];
     lagre();
+    // Ikke tegn alt på nytt: alle kategoriene skal bli stående, og neste felt skal beholde fokus.
+    const total = Object.values(state.budsjett).reduce((s, b) => s + (b || 0), 0), a = analyse(visMnd);
+    el.classList.toggle("over", !!v && +el.dataset.brukt > v * 1.05);
+    const p = document.getElementById("b-total"), f = document.getElementById("b-fjern");
+    if (p) { p.hidden = !total; p.innerHTML = `Totalt budsjett: <b>${kr(total)}</b> · brukt i ${mndNavn(visMnd).split(" ")[0]}: <b>${kr(a.utgifter)}</b>`; }
+    if (f) f.hidden = !total;
+    return;
   }
   render();
 });
