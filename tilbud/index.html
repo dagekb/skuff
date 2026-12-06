@@ -54,6 +54,25 @@
   .mangler p:last-child { margin-bottom: 0; }
   .mangler b { font-weight: 700; }
   .mangler small { display: block; color: var(--muted); font-size: .82rem; }
+  .vare { cursor: pointer; }
+  .vare h3 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  .vare h3 button:focus-visible, .boks a:focus-visible, .boks button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .boks { width: min(520px, calc(100% - 24px)); max-height: 86vh; overflow: auto; padding: 18px 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--fg); }
+  .boks::backdrop { background: rgba(0, 0, 0, .5); }
+  .boks .topp { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .boks h2 { font-size: 1.2rem; text-transform: none; letter-spacing: 0; color: var(--fg); margin: 0 0 2px; overflow-wrap: anywhere; }
+  .boks .kat { color: var(--muted); font-size: .85rem; margin: 0 0 6px; }
+  .boks .lukk { flex: none; font: inherit; font-size: 1.4rem; line-height: 1; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--fg); cursor: pointer; }
+  .boks .butikk { border-top: 1px solid var(--line); padding: 12px 0; }
+  .boks .butikk .hode { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; font-size: 1.05rem; }
+  .boks .butikk .hode .belop { flex-direction: row; align-items: center; gap: 8px; }
+  .boks dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; margin: 8px 0 0; font-size: .92rem; }
+  .boks dt { color: var(--muted); }
+  .boks dd { margin: 0; overflow-wrap: anywhere; }
+  .boks .lenke { display: block; text-align: center; margin-top: 12px; padding: 11px 14px; border-radius: 10px; background: var(--accent); color: var(--paa); font-weight: 700; text-decoration: none; }
+  .boks .merk { color: var(--muted); font-size: .82rem; margin: 6px 0 0; }
+  .boks h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px; }
+  .boks .historikk { border-top: 1px solid var(--line); padding-top: 12px; }
   .antall { color: var(--muted); font-size: .9rem; margin: 12px 0 10px; }
   .varsel { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 2px 14px; margin: 0 0 12px; }
   .varsel summary { color: var(--accent); font-size: .95rem; padding: 10px 0; overflow-wrap: anywhere; }
@@ -147,6 +166,16 @@
     <p>Historikken startet 6. desember 2026 og vokser for hver dag. Tidligere uker kan velges under «Vis».</p>
   </footer>
 </main>
+<dialog class="boks" id="vareboks" aria-labelledby="vb-navn">
+  <div class="topp">
+    <div>
+      <p class="kat" id="vb-kat"></p>
+      <h2 id="vb-navn"></h2>
+    </div>
+    <button class="lukk" id="vb-lukk" type="button" aria-label="Lukk">×</button>
+  </div>
+  <div id="vb-innhold"></div>
+</dialog>
 
 <script>
 (function () {
@@ -163,7 +192,7 @@
   var el = function (id) { return document.getElementById(id); };
   var MND = ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'];
 
-  var aktive = null, historikk = { varer: {} }, kjedenavn = {}, vist = VIS_OM_GANGEN;
+  var aktive = null, historikk = { varer: {} }, kjedenavn = {}, kjedeinfo = {}, vist = VIS_OM_GANGEN;
   // Butikkene som er valgt. Tom liste betyr alle. Valget og sorteringen lagres på enheten.
   var valgte = [], sorter = 'navn', varselSok = '';
   // Hva som vises: 'na' (det som gjelder i dag), 'kommende' (tilbud som ikke har begynt) eller mandagen i en tidligere uke.
@@ -265,9 +294,81 @@
     return boks;
   }
 
+  // Hvor varen kan ses hos kjeden: i nettbutikken (Meny, Spar, Joker), som tilbud hos Coop, eller i Kiwis kundeavis.
+  function lenkeTil(t) {
+    var k = kjedeinfo[t.kjede];
+    if (!k || !k.lenke) return null;
+    var navn = k.navn.replace(' og Matkroken', '');
+    if (t.lenke && /^\/varer\//.test(t.lenke)) return { href: new URL(k.lenke).origin + t.lenke, tekst: 'Se varen i nettbutikken til ' + navn };
+    if (t.gjaldt) return null;
+    if (/^https:\/\/www\.coop\.no\/minkundeavis\?chain=/.test(k.lenke)) {
+      return { href: k.lenke + '&id=' + encodeURIComponent(t.id.replace(/^coop-/, '')), tekst: 'Se tilbudet hos ' + navn };
+    }
+    var avis = (aktive.aviser || {})[t.kjede];
+    var fil = avis && avis.nokkel ? avis.nokkel.split('|')[0] : '';
+    if (/^\/filer\/[a-f0-9]+$/.test(fil) && t.start === avis.start) {
+      return { href: new URL(k.lenke).origin + fil + (t.side ? '#page=' + t.side : ''), tekst: 'Åpne kundeavisen til ' + navn + (t.side ? ' (side ' + t.side + ')' : ''),
+        merk: navn + ' har ikke nettbutikk. Kundeavisen er en PDF.' };
+    }
+    return { href: k.lenke, tekst: 'Se tilbudene hos ' + navn };
+  }
+
+  // Boksen som åpnes når man trykker på en vare.
+  function visVare(g) {
+    var boks = el('vareboks');
+    el('vb-navn').textContent = g.navn;
+    el('vb-kat').textContent = g.kat && g.kat !== 'Annet' ? g.kat : '';
+    var inn = el('vb-innhold');
+    inn.textContent = '';
+    g.rader.forEach(function (t) {
+      var b = lag('div', 'butikk');
+      var hode = lag('div', 'hode');
+      hode.appendChild(lag('span', '', kjedenavn[t.kjede] || t.kjede));
+      var prosentpris = t.pristekst.charAt(0) === '-';
+      var belop = lag('div', 'belop');
+      if (t.spart && !prosentpris) belop.appendChild(lag('span', 'rabatt', '−' + t.spart + ' %'));
+      belop.appendChild(lag('span', prosentpris ? 'rabatt' : 'pris', prosentpris ? t.pristekst.replace(/^-\s*/, '−') : t.pristekst));
+      hode.appendChild(belop);
+      b.appendChild(hode);
+      var dl = lag('dl');
+      var felt = function (navn, verdi) { if (verdi) { dl.appendChild(lag('dt', '', navn)); dl.appendChild(lag('dd', '', verdi)); } };
+      if (t.tittel !== g.navn) felt('Vare', t.tittel);
+      felt('Før', t.for ? kr(t.for) : '');
+      felt('Per stk', t.stk ? kr(t.stk) + ' uten tilbudet' : '');
+      felt(/^pr\. /.test(t.enhet || '') ? 'Prisen er' : 'Enhetspris', t.enhet);
+      if (t.gjaldt) felt('Gjaldt', periode(t.gjaldt[0], t.gjaldt[1]));
+      else if (erKommende(t)) felt('Gjelder', t.tom ? periode(t.start, t.tom) : 'fra ' + dato(t.start));
+      else if (t.tom) felt('Gjelder', 'til og med ' + dato(t.tom));
+      if (!t.gjaldt && !erKommende(t) && t.fra && t.fra < aktive.oppdatert) felt('På tilbud siden', dato(t.fra));
+      if (dl.childNodes.length) b.appendChild(dl);
+      var l = lenkeTil(t);
+      if (l) {
+        var a = lag('a', 'lenke', l.tekst + ' ↗');
+        a.href = l.href; a.target = '_blank'; a.rel = 'noopener';
+        b.appendChild(a);
+        if (l.merk) b.appendChild(lag('p', 'merk', l.merk));
+      }
+      inn.appendChild(b);
+    });
+    var før = tidligere(g.id, false);
+    var h = lag('div', 'historikk');
+    h.appendChild(lag('h4', '', 'Når varen har vært på tilbud'));
+    if (før.length) h.appendChild(tidslinje(før));
+    else h.appendChild(lag('p', 'merk', 'Ingen tidligere tilbud er lagret ennå.'));
+    inn.appendChild(h);
+    if (boks.showModal) boks.showModal(); else boks.setAttribute('open', '');
+    boks.scrollTop = 0;
+  }
+
   function kort(g, medHistorikk) {
     var k = lag('article', 'vare');
-    k.appendChild(lag('h3', '', g.navn));
+    // Navnet er en knapp, og hele kortet kan trykkes: da åpnes en boks med mer om varen.
+    var tittel = lag('h3');
+    var knapp = lag('button', '', g.navn);
+    knapp.type = 'button';
+    tittel.appendChild(knapp);
+    k.appendChild(tittel);
+    k.onclick = function (e) { if (!e.target.closest('details, a')) visVare(g); };
     g.rader.forEach(function (t) {
       var rad = lag('div', 'rad');
       var hvor = lag('div', 'hvor');
@@ -311,7 +412,7 @@
         return (!kat || g.kat === kat) && ord.every(function (o) { return g.sok.indexOf(o) !== -1; });
       }).map(function (g) {
         var rader = valgte.length ? g.rader.filter(function (t) { return valgte.indexOf(t.kjede) !== -1; }) : g.rader;
-        return { id: g.id, navn: g.navn, rader: rader };
+        return { id: g.id, navn: g.navn, kat: g.kat, rader: rader };
       }).filter(function (g) { return g.rader.length; });
     }
     var treff = passer(visning);
@@ -494,7 +595,7 @@
 
   hent('aktive.json').then(function (a) {
     aktive = a;
-    a.kjeder.forEach(function (k) { kjedenavn[k.id] = k.navn; });
+    a.kjeder.forEach(function (k) { kjedenavn[k.id] = k.navn; kjedeinfo[k.id] = k; });
     el('lead').textContent = 'Ukens mattilbud fra ' + a.kjeder.length + ' kjeder, samlet på ett sted. Oppdatert ' + dato(a.oppdatert) + '.';
     knapper();
     ukevalg();
@@ -506,6 +607,9 @@
   });
 
   el('sok').addEventListener('input', function () { vist = VIS_OM_GANGEN; if (aktive) tegn(); });
+  // Vareboksen lukkes med krysset, med Esc eller ved å trykke utenfor.
+  el('vb-lukk').onclick = function () { el('vareboks').close(); };
+  el('vareboks').addEventListener('click', function (e) { if (e.target === this) this.close(); });
 
   // Lenkene i e-postvarslene går hit med søkeordet ferdig utfylt: /tilbud/?sok=kaffe
   try {

@@ -30,7 +30,7 @@ const KJEDER = [
 // KIWIs kundeavis hentes for ett postnummer. Avisen kan være ulik rundt i landet.
 const POSTNUMMER = '0010';
 // Økes når lesingen av Kiwi-avisen endres, slik at samme avis leses på nytt.
-const KIWI_LESER = 1;
+const KIWI_LESER = 2;
 // Et tilbud som ikke er sett på så mange dager, regnes som avsluttet (tåler at en kjøring feiler).
 const DAGER_FØR_AVSLUTTET = 2;
 
@@ -271,6 +271,8 @@ async function hentNorgesgruppen(side, kjede, dato) {
       for: før && før > listepris ? før : null, stk,
       tom: tom ? sluttdato(Number(tom[1]), Number(tom[2]), dato) : null,
       kat: fraSlug(r.href.split('/')[2]),
+      // Adressen til varen i nettbutikken, uten domenet.
+      ...(/^\/varer\/[\w\/%.-]+$/.test(r.href) ? { lenke: r.href } : {}),
     });
   }
   return tilbud;
@@ -346,6 +348,7 @@ function tilbudFraKiwiAvis(avis, kjede, dato) {
     tilbud.push({
       kjede: kjede.id, id, tittel, vare: '', enhet, pris: v.pris, antall: 1, pristekst, for: før, stk: null,
       tom: v.til ? sluttdato(v.til.dag, v.til.mnd, dato) : slutt, start,
+      side: v.side,   // siden i kundeavisen, så nettsiden kan vise til den
     });
   }
   return tilbud;

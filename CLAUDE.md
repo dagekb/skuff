@@ -73,6 +73,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Steget «Velg hva som skal hentes» hopper over kjøringen når alle har neste ukes avis. Det er to sett med
   klokkeslett fordi GitHub bruker UTC: ett for vintertid og ett for sommertid. Finnes ingenting nytt, lagres ingenting
   og det sendes ingen e-post. Til testing kan datoen settes med miljøvariabelen `TILBUD_DATO`.
+- Trykk på en vare åpner en boks (`<dialog id="vareboks">`) med pris, førpris, rabatt, enhetspris, når tilbudet gjelder,
+  historikk og en lenke per kjede: varen i nettbutikken for Meny, Spar og Joker (`lenke` på tilbudet er stien, domenet
+  tas fra kjedens `lenke`), tilbudet hos Coop (`minkundeavis?chain=…&id=<nummer>`), og kundeavisen som PDF for Kiwi
+  (`aviser.kiwi.nokkel` og `side` på tilbudet). Bunnpris og Rema er ikke med, så de har ingen lenker.
 - Siden husker valgte butikker og sortering i nettleseren (localStorage `tilbud-kjeder`, `tilbud-sorter`).
 - Dataene (`aktive.json`, `historikk.json`, `kategorier.json`) ligger på grenen `tilbud-data`, ikke på `main`. Siden leser dem fra
   raw.githubusercontent.com. Lokalt leser den fra `tilbud/data/`.
