@@ -99,7 +99,7 @@
 
   <input class="sok" id="sok" type="search" placeholder="Søk etter en vare, f.eks. kaffe" aria-label="Søk etter en vare" autocomplete="off">
   <div class="kjeder" id="kjeder" role="group" aria-label="Velg butikker"></div>
-  <p class="hint">Trykk på butikkene du vil se. Valget huskes til neste gang.</p>
+  <p class="hint">Trykk på butikkene du vil se. Valget huskes til neste gang. Rema 1000 og Bunnpris er ikke med, se nederst.</p>
   <div class="valg">
     <label class="hel">Vis
       <select id="uke"><option value="na">Tilbud nå</option></select>
@@ -143,6 +143,7 @@
     <p>Tilbudene hentes automatisk én gang i døgnet fra kjedenes egne nettsider. Det kan forekomme feil, og noen tilbud gjelder bare medlemmer eller enkelte butikker. Sjekk alltid kundeavisen før du handler.</p>
     <p id="kilder"></p>
     <p>Under «Kommende tilbud» ligger neste ukes tilbud fra kjedene som legger ut kundeavisen på forhånd, og som lar seg lese (Kiwi og Coop). Meny, Spar og Joker kommer mandag morgen.</p>
+    <p>Rema 1000 og Bunnpris er ikke med. Kundeavisene deres ligger hos selskapet Tjek, som ikke tillater at andre henter innholdet. De kan først komme med hvis kjedene selv gir lov.</p>
     <p>Historikken startet 6. desember 2026 og vokser for hver dag. Tidligere uker kan velges under «Vis».</p>
   </footer>
 </main>
@@ -360,6 +361,8 @@
         'Neste ukes kundeavis er ikke lagt ut. Vi ser etter hver morgen, og annenhver time på søndag.');
       linje('Kommer mandag morgen', aktive.kjeder.filter(function (k) { return !harKommende[k.id] && !k.avis; }),
         'Disse legger ikke ut tilbudene på forhånd slik at de kan leses.');
+      linje('Ikke med på siden', [{ navn: 'Rema 1000' }, { navn: 'Bunnpris' }],
+        'Kundeavisene deres kan ikke hentes uten lov fra kjedene.');
     }
 
     // Fra «Tilbud nå» er det en snarvei til de kommende tilbudene som passer med det samme søket, og omvendt.

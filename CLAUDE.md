@@ -77,8 +77,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Dataene (`aktive.json`, `historikk.json`, `kategorier.json`) ligger på grenen `tilbud-data`, ikke på `main`. Siden leser dem fra
   raw.githubusercontent.com. Lokalt leser den fra `tilbud/data/`.
 - Bare fakta lagres. Bilder og oppsett fra kjedene skal ikke kopieres. Hent sjelden: én gang per kjede per døgn, og søndag bare det som trengs for å se om en ny avis er kommet.
-- Ikke med: Rema 1000 (kundeavisen kommer fra Tjek, som i vilkårene forbyr andre å hente innholdet) og Bunnpris
-  (ikke funnet tilbudsside). Joker sin `/tilbud` er stengt i robots.txt og brukes ikke.
+- Ikke med: Rema 1000 og Bunnpris. Begge har kundeavisen hos Tjek (Bunnpris sin butikkside laster `sgn-sdk` mot
+  `squid-api.tjek.com`), og Tjek forbyr i vilkårene andre å hente innholdet. Bunnpris har ingen nettbutikk eller annen
+  åpen tilbudsside. Siden sier fra om at de to mangler. Joker sin `/tilbud` er stengt i robots.txt og brukes ikke.
   Spør kjedene om lov før flere kilder legges til.
 - E-postvarsel: på siden kan man søke på en vare og be om e-post når den kommer på tilbud (søkeord + valgte butikker).
   Tjenesten er `webhotell/onskeliste/tilbudsvarsel.php`. Den ligger sammen med ønskelisten fordi databasen og e-posten
