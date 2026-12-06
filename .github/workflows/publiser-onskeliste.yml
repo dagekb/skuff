@@ -100,6 +100,9 @@ jobs:
           k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$ADRESSE/logginn/")
           [ "$k" = "200" ] || { echo "::error::Undersidene virker ikke (HTTP $k på /logginn/). Webhotellet bruker kanskje ikke .htaccess."; exit 1; }
           echo "Undersidene svarer (HTTP $k)"
+          k=$(curl -s -o varsel.html -w '%{http_code}' --max-time 30 "$ADRESSE/tilbudsvarsel.php")
+          grep -q 'Tilbudsvarsel' varsel.html && [ "$k" = "200" ] || { echo "::error::tilbudsvarsel.php svarer ikke som ventet (HTTP $k)."; head -c 400 varsel.html; exit 1; }
+          echo "Tilbudsvarselet svarer (HTTP $k)"
           for sti in _config.php app/lib.php; do
             k=$(curl -s -o svar.txt -w '%{http_code}' --max-time 30 "$ADRESSE/$sti")
             if grep -q 'db_pass\|declare(strict_types' svar.txt; then echo "::error::$sti kan leses utenfra!"; exit 1; fi

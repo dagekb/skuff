@@ -5,3 +5,4 @@ Disallow: /konto/
 Disallow: /legg-til/
 Disallow: /nissevenn/a/
 Disallow: /nissevenn/d/
+Disallow: /tilbudsvarsel.php

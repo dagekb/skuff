@@ -48,6 +48,16 @@
   .valg select { display: block; width: 100%; font: inherit; font-size: 1rem; min-height: 46px; margin-top: 3px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); }
   .valg select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .antall { color: var(--muted); font-size: .9rem; margin: 12px 0 10px; }
+  .varsel { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 2px 14px; margin: 0 0 12px; }
+  .varsel summary { color: var(--accent); font-size: .95rem; padding: 10px 0; overflow-wrap: anywhere; }
+  .varsel form { padding-bottom: 6px; }
+  .varselrad { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .varselrad .sok { flex: 1 1 200px; width: auto; background: var(--bg); }
+  .varselrad button { font: inherit; min-height: 46px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--accent); color: var(--paa); cursor: pointer; }
+  .varselrad button[disabled] { opacity: .6; cursor: default; }
+  .varsel .hint { margin: 0 0 8px; }
+  .varsel .svar { color: var(--fg); font-size: .95rem; }
+  .ikkeher { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 32px 0 10px; }
   .vare { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 12px 14px; margin-bottom: 8px; }
   .vare h3 { font-size: 1rem; margin: 0 0 2px; overflow-wrap: anywhere; }
@@ -95,6 +105,20 @@
   </div>
   <p class="antall" id="antall" aria-live="polite"></p>
 
+  <details class="varsel" id="varsel" hidden>
+    <summary id="varseltittel">Få e-post når dette kommer på tilbud</summary>
+    <form id="varselskjema">
+      <p class="hint" id="varselhva"></p>
+      <div class="varselrad">
+        <input class="sok" id="epost" type="email" name="epost" placeholder="E-postadressen din" aria-label="E-postadressen din" autocomplete="email" maxlength="190" required>
+        <button type="submit" id="varselknapp">Varsle meg</button>
+      </div>
+      <input class="ikkeher" type="text" name="nettsted" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="hint svar" id="varselsvar" role="status"></p>
+      <p class="hint">Du får først en e-post der du må bekrefte. Adressen brukes bare til disse varslene, og du kan stoppe dem når som helst med lenken i e-postene.</p>
+    </form>
+  </details>
+
   <div id="liste"></div>
   <div id="for" hidden>
     <h2>Ikke på tilbud nå</h2>
@@ -115,13 +139,17 @@
   var DATA = /(^|\.)skuff\.no$/.test(location.hostname)
     ? 'https://raw.githubusercontent.com/dagekb/skuff/tilbud-data/'
     : 'data/';
+  // E-postvarslene trenger database og e-post, og ligger derfor på webhotellet sammen med ønskelisten.
+  var VARSEL = /(^|\.)skuff\.no$/.test(location.hostname)
+    ? 'https://onskeliste.skuff.no/tilbudsvarsel.php'
+    : 'http://' + location.hostname + ':8099/tilbudsvarsel.php';
   var VIS_OM_GANGEN = 60;
   var el = function (id) { return document.getElementById(id); };
   var MND = ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'];
 
   var aktive = null, historikk = { varer: {} }, kjedenavn = {}, vist = VIS_OM_GANGEN;
   // Butikkene som er valgt. Tom liste betyr alle. Valget og sorteringen lagres på enheten.
-  var valgte = [], sorter = 'navn';
+  var valgte = [], sorter = 'navn', varselSok = '';
   function husk(navn, verdi) { try { localStorage.setItem(navn, JSON.stringify(verdi)); } catch (e) {} }
   function hentHusket(navn, standard) { try { var v = JSON.parse(localStorage.getItem(navn)); return v === null ? standard : v; } catch (e) { return standard; } }
 
@@ -248,6 +276,19 @@
     if (!treff.length) liste.appendChild(lag('p', 'tom', q ? 'Ingen tilbud på «' + el('sok').value.trim() + '» akkurat nå.' : 'Ingen tilbud å vise.'));
     el('antall').textContent = treff.length + (treff.length === 1 ? ' vare' : ' varer') + ' på tilbud' + (kat ? ' i ' + kat.toLowerCase() : '');
 
+    // Tilbud om e-postvarsel for det som er søkt på. Søkeordet må ha minst tre bokstaver eller tall.
+    var s = el('sok').value.trim().replace(/\s+/g, ' ');
+    var kanVarsles = s.length <= 40 && s.replace(/[^0-9A-Za-zÀ-ÿ]/g, '').length >= 3;
+    el('varsel').hidden = !kanVarsles;
+    if (kanVarsles && s !== varselSok) {
+      varselSok = s;
+      el('varseltittel').textContent = 'Få e-post når «' + s + '» kommer på tilbud';
+      el('varselsvar').textContent = '';
+    }
+    el('varselhva').textContent = 'Gjelder ' + (valgte.length
+      ? valgte.map(function (id) { return (kjedenavn[id] || id).replace(' og Matkroken', ''); }).join(', ')
+      : 'alle butikkene') + '. Du får én e-post de dagene det er nye tilbud.';
+
     // Ved søk vises også varer som har vært på tilbud før, men ikke er det nå.
     var aktiveId = {};
     aktive.tilbud.forEach(function (t) { aktiveId[t.id] = true; });
@@ -335,7 +376,33 @@
     el('liste').appendChild(lag('p', 'tom', 'Fikk ikke hentet tilbudene akkurat nå. Prøv igjen om litt.'));
   });
 
-  el('sok').addEventListener('input', function () { vist = VIS_OM_GANGEN; tegn(); });
+  el('sok').addEventListener('input', function () { vist = VIS_OM_GANGEN; if (aktive) tegn(); });
+
+  // Lenkene i e-postvarslene går hit med søkeordet ferdig utfylt: /tilbud/?sok=kaffe
+  try {
+    var fraLenke = new URLSearchParams(location.search).get('sok');
+    if (fraLenke) el('sok').value = fraLenke.slice(0, 60);
+  } catch (e) {}
+
+  el('epost').value = hentHusket('tilbud-epost', '');
+  el('varselskjema').addEventListener('submit', function (hendelse) {
+    hendelse.preventDefault();
+    var knapp = el('varselknapp'), svar = el('varselsvar');
+    var data = new URLSearchParams();
+    data.set('gjor', 'meld');
+    data.set('epost', el('epost').value.trim());
+    data.set('sok', varselSok);
+    data.set('kjeder', valgte.join(','));
+    data.set('nettsted', this.elements.nettsted.value);
+    knapp.disabled = true;
+    svar.textContent = 'Sender …';
+    fetch(VARSEL, { method: 'POST', body: data }).then(function (r) { return r.json(); }).then(function (j) {
+      svar.textContent = j.ok ? j.melding : (j.feil || 'Noe gikk galt. Prøv igjen.');
+      if (j.ok) husk('tilbud-epost', data.get('epost'));
+    }).catch(function () {
+      svar.textContent = 'Fikk ikke kontakt med varseltjenesten. Prøv igjen om litt.';
+    }).then(function () { knapp.disabled = false; });
+  });
 })();
 </script>
 </body>

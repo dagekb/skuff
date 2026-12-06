@@ -69,4 +69,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Ikke med: Rema 1000 (kundeavisen kommer fra Tjek, som i vilkårene forbyr andre å hente innholdet) og Bunnpris
   (ikke funnet tilbudsside). Joker sin `/tilbud` er stengt i robots.txt og brukes ikke.
   Spør kjedene om lov før flere kilder legges til.
-- E-postvarsel for enkeltvarer er planlagt, men ikke laget. Det krever database og må ligge på webhotellet.
+- E-postvarsel: på siden kan man søke på en vare og be om e-post når den kommer på tilbud (søkeord + valgte butikker).
+  Tjenesten er `webhotell/onskeliste/tilbudsvarsel.php`. Den ligger sammen med ønskelisten fordi databasen og e-posten
+  er der, og publiseres av samme arbeidsflyt. Den låner oppsett, database og bremse fra `app/lib.php`, men har egne
+  tabeller (`tv_abonnenter`, `tv_varsler`, `tv_sendt`). Hvert varsel må bekreftes med lenken i en e-post. Lenken i
+  e-postene (`?a=…&k=…`) går til siden der mottakeren fjerner varsler eller sletter adressen. Etter den daglige
+  hentingen sender `hent-tilbud.yml` dagens tilbud dit (nøkkel: `DB_PASSWORD`), og tjenesten sender én e-post per
+  mottaker med det som er nytt. Samme tilbud varsles ikke to ganger. Adressene finnes bare i databasen på webhotellet:
+  de skal aldri til GitHub, i logger eller i svar fra tjenesten. Lokal test: `epost_logg` og `varsel_opphav` i `_config.php`.

@@ -62,6 +62,27 @@ jobs:
             commit -q -m "Tilbud $(TZ=Europe/Oslo date +%F)"
           git push origin tilbud-data
 
+      # Tjenesten på webhotellet (webhotell/onskeliste/tilbudsvarsel.php) har adressene og sender e-postene.
+      # Herfra sendes bare dagens tilbud. Svaret inneholder bare antall, aldri adresser.
+      - name: Send e-postvarsler
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          if [ -z "$DB_PASSWORD" ]; then echo "Hemmeligheten DB_PASSWORD mangler, så ingen varsler sendes."; exit 0; fi
+          python3 - <<'PY'
+          import json, os
+          a = json.load(open('../data/aktive.json'))
+          felt = ('kjede', 'id', 'tittel', 'vare', 'pristekst', 'for', 'spart', 'start', 'tom')
+          pakke = {'nokkel': os.environ['DB_PASSWORD'].strip(), 'oppdatert': a['oppdatert'],
+                   'tilbud': [{k: t.get(k) for k in felt} for t in a['tilbud']]}
+          json.dump(pakke, open('/tmp/varsel.json', 'w'), ensure_ascii=False)
+          PY
+          k=$(curl -s -o /tmp/svar.json -w '%{http_code}' --max-time 300 -H 'Content-Type: application/json' \
+                --data-binary @/tmp/varsel.json 'https://onskeliste.skuff.no/tilbudsvarsel.php?gjor=send')
+          rm -f /tmp/varsel.json
+          head -c 600 /tmp/svar.json; echo
+          [ "$k" = "200" ] || { echo "::error::E-postvarslene ble ikke sendt (HTTP $k)."; exit 1; }
+
       - name: Si fra hvis noen kjeder feilet
         if: steps.hent.outputs.kode == '3'
         run: |
