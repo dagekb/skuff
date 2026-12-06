@@ -422,3 +422,13 @@ html.fd-aapen { overflow: hidden; }
 @media (max-width: 600px) {
   .fdialog { width: 100vw; height: 92vh; height: 92dvh; margin: auto 0 0; border-radius: 18px 18px 0 0; }
 }
+
+/* Dato- og tidsfelt: iPhone tegner dem høyere, midtstilt og bredere enn kolonnen. Gjør dem like de andre feltene. */
+input[type="date"].felt, input[type="time"].felt { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; height: 46px; line-height: 24px; text-align: left; }
+input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-webkit-date-and-time-value { text-align: left; margin: 0; min-height: 24px; }
+.rad.felter > label { min-width: 0; }
+@supports (-webkit-touch-callout: none) {
+  input[type="date"].felt, input[type="time"].felt { padding-right: 38px; background-repeat: no-repeat; background-position: right 12px center; background-size: 18px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23948a80' stroke-width='2' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); }
+  input[type="time"].felt { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23948a80' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+}
