@@ -43,12 +43,50 @@ function migrer(st) {
   for (const k of ["regler", "budsjett", "kilder"]) if (!st[k] || typeof st[k] !== "object" || Array.isArray(st[k])) st[k] = {};
   if (!Object.keys(st.kilder).length) st.kilder = JSON.parse(JSON.stringify(STANDARD_KILDER));
   st.trans = st.trans.filter(t => t && /^\d{4}-\d\d-\d\d$/.test(t.d) && typeof t.b === "number");
+  if (typeof st.del !== "boolean") st.del = true;
   st.v = 1;
   return st;
 }
 let state;
 try { state = migrer(JSON.parse(localStorage.getItem(LS_KEY))); } catch (e) { state = migrer(null); }
-function lagre() { localStorage.setItem(LS_KEY, JSON.stringify(state)); SKY.endret(); }
+function lagre() {
+  state.sammendrag = sammendrag();
+  localStorage.setItem(LS_KEY, JSON.stringify(state));
+  SKY.endret();
+}
+
+// Oppsummeringen de andre sidene leser (se penger.js): forbruk per kategori for de siste tolv månedene.
+function sammendrag() {
+  cache.nokkel = "";
+  const mnder = {}, navn = {};
+  KATEGORIER.forEach(k => { navn[k.id] = k.navn; });
+  mnderMedData().slice(-12).forEach(m => {
+    const a = analyse(m), kat = {};
+    for (const k in a.perKat) kat[k] = Math.round(a.perKat[k].sum);
+    mnder[m] = { ut: Math.round(a.utgifter), inn: Math.round(a.inn), sparing: Math.round(a.sparing), kat };
+  });
+  return { oppdatert: new Date().toISOString().slice(0, 10), mnder, navn };
+}
+
+// Det Matplan anslo at maten skulle koste en måned, ut fra ukeplanene (Matplan lagrer prisen per uke).
+function matplanAnslag(m) {
+  let mp = null;
+  try { mp = JSON.parse(localStorage.getItem("matplan_v1")); } catch (e) {}
+  if (!mp || !mp.weeks) return null;
+  const [aar, mn] = m.split("-").map(Number), dagerIMnd = new Date(aar, mn, 0).getDate();
+  let kr = 0, dager = 0;
+  for (const key in mp.weeks) {
+    const u = mp.weeks[key], t = /^(\d{4})-U(\d\d)$/.exec(key);
+    if (!t || !(u.pris > 0)) continue;
+    const jan4 = new Date(+t[1], 0, 4);
+    const man = new Date(+t[1], 0, 4 - ((jan4.getDay() + 6) % 7) + (+t[2] - 1) * 7);
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(man); d.setDate(d.getDate() + i);
+      if (d.getFullYear() === aar && d.getMonth() + 1 === mn) { kr += u.pris / 7; dager++; }
+    }
+  }
+  return dager >= dagerIMnd / 2 ? { kr: kr / dager * dagerIMnd, dager } : null;
+}
 
 let aktivFane = localStorage.getItem(FANE_NOKKEL) || "oversikt";
 let visMnd = startMnd();
@@ -240,6 +278,12 @@ function tips(mnd) {
     const fra = ut.find(x => x.kat === k);
     if (fra) { fra.ekstra = (fra.ekstra || []).concat(tekst); fra.spar = Math.max(fra.spar, spar); return; }
     ut.push({ ikon: KAT[k].ikon, kat: k, tittel, spar, tekst: "", ekstra: [tekst] });
+  }
+  const anslag = matplanAnslag(mnd);
+  if (anslag && mat.sum > anslag.kr * 1.15) {
+    leggTil("dagligvarer", `${kr(mat.sum)} på dagligvarer`, `🥕 Etter ukeplanene i Matplan skulle maten kostet ca. ${kr(anslag.kr)}. Du brukte ${kr(mat.sum - anslag.kr)} mer. Handle etter handlelisten fra Matplan, så holder du deg nærmere planen.`, mat.sum - anslag.kr);
+  } else if (anslag && mat.sum > 0) {
+    leggTil("dagligvarer", "Maten holdt seg til planen", `🥕 Du brukte ${kr(mat.sum)} på dagligvarer, omtrent som ukeplanene i Matplan anslo (${kr(anslag.kr)}). Bra!`, 0);
   }
   if (s) for (const k in a.perKat) {
     const naa = a.perKat[k].sum, foer = s.perKat[k] || 0;
@@ -601,6 +645,16 @@ function visBudsjett() {
         <input class="felt b-tall ${b && brukt > b * 1.05 ? "over" : ""}" type="number" inputmode="numeric" min="0" step="100" data-c="budsjett" data-kat="${k.id}" value="${b || ""}" placeholder="${f || ""}" aria-label="Budsjett for ${esc(k.navn)}">
       </li>`;
     }).join("")}</ul>
+  </section>
+  <section class="kort koblinger">
+    <h2>🔗 Kobling til de andre sidene</h2>
+    <label class="avkryss"><input type="checkbox" data-c="del" ${state.del ? "checked" : ""}> Del oversikten med de andre sidene mine</label>
+    <ul>
+      <li><a href="/matplan/">Matplan</a> viser matbudsjettet for uken ved siden av hva ukeplanen koster${state.budsjett.dagligvarer ? ` (${kr(state.budsjett.dagligvarer * 12 / 52)} i uken)` : ", ut fra budsjettet for dagligvarer eller det du pleier å bruke"}. Her sammenlignes det du brukte med det ukeplanene anslo.</li>
+      <li><a href="/livsplan/">Livsplan</a> minner deg på å legge inn forrige måned.</li>
+      <li>Tipsene lenker til <a href="/tilbud/">Tilbud</a> og Matplan når det kan spare deg penger.</li>
+    </ul>
+    <p class="svak liten">Bare summene per måned og kategori og budsjettet deles, aldri de enkelte kjøpene. Nye sider kan kobles på senere.</p>
   </section>`;
 }
 
@@ -682,6 +736,7 @@ document.getElementById("app").addEventListener("change", e => {
   }
   else if (c === "filterKat") filterKat = el.value;
   else if (c === "alleFraSted") alleFraSted = el.checked;
+  else if (c === "del") { state.del = el.checked; lagre(); }
   else if (c === "kat") { settKategori(el.dataset.id, el.value); return; }
   else if (c === "budsjett") {
     const v = Math.max(0, Math.round(+el.value || 0));
@@ -715,4 +770,8 @@ document.addEventListener("drop", e => {
 
 render();
 SKY.start();
-SKY.klar(() => { visMnd = mnderMedData().includes(visMnd) ? visMnd : startMnd(); render(); });
+SKY.klar(() => {
+  if (state.trans.length && !state.sammendrag) lagre();
+  visMnd = mnderMedData().includes(visMnd) ? visMnd : startMnd();
+  render();
+});

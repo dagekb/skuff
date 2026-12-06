@@ -175,4 +175,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Samme transaksjon får samme id (kilde, dato, beløp, tekst og løpenummer for like kjøp samme dag), så filer kan legges inn flere ganger.
 - Lagring: `penger_v1` i `localStorage`, og `lager.php?app=penger` når man er logget inn. Transaksjonene er personlige data: aldri
   ekte eksempeldata i repoet.
+- Kobling til de andre sidene: `js/penger.js` (`PENGER`) lar andre sider lese oppsummeringen (`state.sammendrag`: sum per måned
+  og kategori for tolv måneder, regnes ut i `lagre()`) og budsjettet, aldri enkelttransaksjonene. `hent()` henter fra databasen
+  hvis tallene ikke er på enheten. `state.del = false` slår av delingen. Matplan viser matbudsjett per uke (budsjett for
+  dagligvarer, ellers snittet) og lagrer prisen per uke (`weeks[key].pris`), som Pengeplanleggeren sammenligner med forbruket.
+  Livsplan bruker `PENGER.manglerForrige()`. Nye sider: last `/pengeplan/js/penger.js` og bruk `PENGER`.
 

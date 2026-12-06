@@ -207,3 +207,5 @@ select.felt { padding: 8px 10px; }
   .translist li { padding: 8px 12px; }
 }
 .tip p.tip-merke { font-size: .85rem; font-weight: 600; margin-top: 2px; }
+.koblinger ul { padding-left: 1.1rem; font-size: .92rem; }
+.koblinger li { margin: 6px 0; }

@@ -1173,6 +1173,9 @@ function renderUkeplan() {
 
   const aktive = Math.max(1, antallPlanlagte(uke));
   const ukePris = uke.days.reduce((s, d, i) => s + (dagTellesMed(uke, i) ? dagPris(d) : 0), 0);
+  // Prisen huskes på uken, så Pengeplanleggeren kan sammenligne med det man faktisk brukte på mat.
+  if (uke.pris !== Math.round(ukePris)) { uke.pris = Math.round(ukePris); localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  const matUke = typeof PENGER !== "undefined" ? PENGER.matUke() : null;
   const snittDekning = Math.round(uke.days.reduce((s, d, i) =>
     s + (dagTellesMed(uke, i) ? dekning(dagNaering(d)) : 0), 0) / aktive);
   let antallAdvarsler = 0;
@@ -1196,6 +1199,7 @@ function renderUkeplan() {
   <section class="ukesammendrag">
     <div class="sum-boks"><span class="sum-tall">${fmtPris(ukePris)}</span><span class="sum-tekst">totalt (${aktive} ${aktive === 1 ? "dag" : "dager"} planlagt)</span></div>
     <div class="sum-boks"><span class="sum-tall">${fmtPris(ukePris / aktive)}</span><span class="sum-tekst">i snitt per planlagt dag</span></div>
+    ${matUke ? `<a class="sum-boks sum-penger ${ukePris > matUke.kr ? "sum-advarsel" : ""}" href="/pengeplan/" title="Fra Pengeplanleggeren"><span class="sum-tall">💰 ${fmtPris(matUke.kr)}</span><span class="sum-tekst">${matUke.kilde === "budsjett" ? "matbudsjett per uke" : "det du pleier å bruke på mat per uke"}${ukePris > matUke.kr ? ` – planen er ${fmtPris(ukePris - matUke.kr)} over` : " – planen holder seg innenfor"}</span></a>` : ""}
     <div class="sum-boks"><span class="sum-tall">${snittDekning} %</span><span class="sum-tekst">næringsdekning (snitt)</span></div>
     <div class="sum-boks"><span class="sum-tall">⚡ ${Math.round(uke.days.reduce((s, d, i) => s + (dagTellesMed(uke, i) ? dagEnergi(d) : 0), 0) / aktive)}</span><span class="sum-tekst">kcal per person per dag</span></div>
     ${antallAdvarsler ? `<div class="sum-boks sum-advarsel"><span class="sum-tall">⚠️ ${antallAdvarsler}</span><span class="sum-tekst">måltider med mislikt innhold</span></div>` : ""}
@@ -2211,6 +2215,8 @@ const oppskriftFraLenke = new URLSearchParams(location.search).get("oppskrift");
 if (hentUke(ukeKey(visMandag))) render();
 else app.innerHTML = `<div class="tomt"><p>🏷️ Henter ukens tilbud …</p></div>`;
 SKY.start();
+// Tall fra Pengeplanleggeren (matbudsjettet) hentes fra databasen hvis de ikke er på denne enheten.
+if (typeof PENGER !== "undefined") PENGER.hent().then(nytt => { if (nytt) render(); });
 SKY.klar(() => TILBUD.klar(() => {
   if (!hentUke(ukeKey(visMandag))) genererUke();
   else render();
