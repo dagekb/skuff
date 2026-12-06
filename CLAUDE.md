@@ -44,3 +44,14 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   er laget av skriptet `bokstaver/lag_bokstaver.py` i det private repoet `dagekb/bastal` og skal ikke redigeres for hånd her.
   `index.html` lages fra `web/demo_mal.html` i samme repo (med tema og tilbakelenke lagt til).
 - Utskriftsfilene (STL) ligger bare i det private repoet. De skal ikke legges ut her uten at eieren ber om det.
+
+## Tilbud (skuff.no/tilbud/)
+- Hobbyprosjekt: ukens mattilbud med historikk over når varene har vært på tilbud før. Bare tilbud, ikke vanlige priser.
+- `tilbud/hent.js` åpner Coop sin åpne tilbudsside (`coop.no/minkundeavis?chain=…`) én gang per kjede og leser vare, pris
+  og kilopris. Kjøres daglig av `.github/workflows/hent-tilbud.yml`. Varens id er strekkoden (EAN) eller vektkoden.
+- Dataene (`aktive.json`, `historikk.json`) ligger på grenen `tilbud-data`, ikke på `main`. Siden leser dem fra
+  raw.githubusercontent.com. Lokalt leser den fra `tilbud/data/`.
+- Bare fakta lagres. Bilder og oppsett fra kjedene skal ikke kopieres. Hent sjelden: én gang per kjede per døgn.
+- Rema 1000 får kundeavisen sin fra Tjek, som i vilkårene forbyr andre å hente innholdet. Kiwi krever postnummer.
+  Ingen av dem hentes. Spør kjedene om lov før flere kilder legges til.
+- E-postvarsel for enkeltvarer er planlagt, men ikke laget. Det krever database og må ligge på webhotellet.

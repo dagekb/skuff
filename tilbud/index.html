@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilbud – skuff</title>
+<meta name="description" content="Ukens mattilbud samlet på ett sted, med oversikt over når varene har vært på tilbud før.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1ea">
+<script src="/tema.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='9' width='26' height='16' rx='3' fill='%23b4643c'/><rect x='12' y='15' width='8' height='3' rx='1.5' fill='%23f6f1ea'/></svg>">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f1ea; --fg: #2b2622; --muted: #7a6f66; --line: #e3d9cc;
+    --card: #fffdf9; --accent: #b4643c; --paa: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="lys"]) {
+      color-scheme: dark;
+      --bg: #1d1a17; --fg: #eee7de; --muted: #a39789; --line: #38322c; --card: #262220; --accent: #e08a5c; --paa: #1d1a17;
+    }
+  }
+  :root[data-tema="mork"] {
+    color-scheme: dark;
+    --bg: #1d1a17; --fg: #eee7de; --muted: #a39789; --line: #38322c; --card: #262220; --accent: #e08a5c; --paa: #1d1a17;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 16px 80px; }
+  a { color: var(--accent); }
+  .tilbake { display: inline-block; color: var(--muted); text-decoration: none; font-size: .9rem; padding: 6px 0; }
+  .topp { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h1 { font-size: 2.2rem; letter-spacing: -0.02em; margin: 0; }
+  .tema { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--fg); cursor: pointer; }
+  .tema svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tema[aria-pressed="true"] .maane, .tema[aria-pressed="false"] .sol { display: none; }
+  [hidden] { display: none !important; }
+  .lead { color: var(--muted); margin: 4px 0 20px; }
+  .sok { width: 100%; font: inherit; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); }
+  .sok:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .kjeder { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+  .kjeder button { font: inherit; font-size: .9rem; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); cursor: pointer; }
+  .kjeder button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paa); }
+  .antall { color: var(--muted); font-size: .9rem; margin: 10px 0; }
+  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 32px 0 10px; }
+  .vare { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 12px 14px; margin-bottom: 8px; }
+  .vare h3 { font-size: 1rem; margin: 0 0 2px; overflow-wrap: anywhere; }
+  .rad { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; border-top: 1px solid var(--line); }
+  .rad:first-of-type { border-top: 0; }
+  .rad .hvor { min-width: 0; }
+  .rad small, .tid small { display: block; color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
+  .pris { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  details { margin-top: 6px; }
+  summary { color: var(--muted); font-size: .88rem; cursor: pointer; padding: 6px 0; }
+  .tid { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: .92rem; }
+  .tid .pris { font-weight: 400; }
+  .tom { color: var(--muted); font-style: italic; padding: 8px 0; }
+  .mer { font: inherit; width: 100%; min-height: 46px; margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); cursor: pointer; }
+  footer { margin-top: 48px; color: var(--muted); font-size: .85rem; }
+  footer p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="tilbake" href="/">← skuff</a>
+  <div class="topp">
+    <h1>Tilbud</h1>
+    <button class="tema" type="button" data-temabryter hidden>
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+  <p class="lead" id="lead">Ukens mattilbud samlet på ett sted.</p>
+
+  <input class="sok" id="sok" type="search" placeholder="Søk etter en vare, f.eks. kaffe" aria-label="Søk etter en vare" autocomplete="off">
+  <div class="kjeder" id="kjeder" role="group" aria-label="Velg butikk"></div>
+  <p class="antall" id="antall" aria-live="polite"></p>
+
+  <div id="liste"></div>
+  <div id="for" hidden>
+    <h2>Ikke på tilbud nå</h2>
+    <div id="forliste"></div>
+  </div>
+
+  <footer>
+    <p>Tilbudene hentes automatisk én gang i døgnet fra kjedenes egne nettsider. Det kan forekomme feil, og noen tilbud gjelder bare medlemmer eller enkelte butikker. Sjekk alltid kundeavisen før du handler.</p>
+    <p id="kilder"></p>
+    <p>Historikken startet 6. desember 2026 og vokser for hver dag.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // Dataene ligger på en egen gren i GitHub, slik at de daglige oppdateringene ikke blander seg med koden.
+  var DATA = /(^|\.)skuff\.no$/.test(location.hostname)
+    ? 'https://raw.githubusercontent.com/dagekb/skuff/tilbud-data/'
+    : 'data/';
+  var VIS_OM_GANGEN = 60;
+  var el = function (id) { return document.getElementById(id); };
+  var MND = ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'];
+
+  var aktive = null, historikk = { varer: {} }, kjedenavn = {}, valgt = '', vist = VIS_OM_GANGEN;
+
+  function lag(tag, klasse, tekst) {
+    var e = document.createElement(tag);
+    if (klasse) e.className = klasse;
+    if (tekst !== undefined) e.textContent = tekst;
+    return e;
+  }
+  function dato(d) { var p = d.split('-'); return Number(p[2]) + '. ' + MND[Number(p[1]) - 1]; }
+  function periode(fra, til) {
+    if (fra === til) return dato(fra) + ' ' + fra.slice(0, 4);
+    var samme = fra.slice(0, 7) === til.slice(0, 7);
+    return (samme ? Number(fra.slice(8)) + '.' : dato(fra)) + '–' + dato(til) + ' ' + til.slice(0, 4);
+  }
+  function enkel(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+
+  // Samme vare kan være på tilbud i flere kjeder. De vises samlet på ett kort.
+  function grupper() {
+    var kart = {}, ut = [];
+    aktive.tilbud.forEach(function (t) {
+      var g = kart[t.id];
+      if (!g) { g = kart[t.id] = { id: t.id, navn: t.vare || t.tittel, rader: [], sok: '' }; ut.push(g); }
+      g.rader.push(t);
+      g.sok += ' ' + enkel(t.tittel + ' ' + t.vare);
+    });
+    ut.sort(function (a, b) { return a.navn.localeCompare(b.navn, 'nb'); });
+    return ut;
+  }
+
+  function tidligere(id, utenAktive) {
+    var v = historikk.varer[id];
+    if (!v) return [];
+    return v.perioder.filter(function (p) { return !utenAktive || p.til !== aktive.oppdatert; })
+      .slice().sort(function (a, b) { return b.til.localeCompare(a.til); });
+  }
+
+  function tidslinje(perioder) {
+    var boks = lag('div');
+    perioder.slice(0, 12).forEach(function (p) {
+      var rad = lag('div', 'tid');
+      var v = lag('div');
+      v.appendChild(document.createTextNode(kjedenavn[p.kjede] || p.kjede));
+      v.appendChild(lag('small', '', periode(p.fra, p.til)));
+      rad.appendChild(v);
+      rad.appendChild(lag('span', 'pris', p.pristekst));
+      boks.appendChild(rad);
+    });
+    return boks;
+  }
+
+  function kort(g) {
+    var k = lag('article', 'vare');
+    k.appendChild(lag('h3', '', g.navn));
+    g.rader.forEach(function (t) {
+      var rad = lag('div', 'rad');
+      var hvor = lag('div', 'hvor');
+      hvor.appendChild(document.createTextNode(kjedenavn[t.kjede] || t.kjede));
+      var under = [];
+      if (t.vare && t.tittel !== g.navn) under.push(t.tittel);
+      if (t.enhet) under.push(t.enhet);
+      if (t.fra && t.fra !== aktive.oppdatert) under.push('siden ' + dato(t.fra));
+      if (under.length) hvor.appendChild(lag('small', '', under.join(' · ')));
+      rad.appendChild(hvor);
+      rad.appendChild(lag('span', 'pris', t.pristekst));
+      k.appendChild(rad);
+    });
+    var før = tidligere(g.id, true);
+    if (før.length) {
+      var d = lag('details');
+      d.appendChild(lag('summary', '', 'Tidligere tilbud (' + før.length + ')'));
+      d.appendChild(tidslinje(før));
+      k.appendChild(d);
+    }
+    return k;
+  }
+
+  function tegn() {
+    var q = enkel(el('sok').value.trim());
+    var ord = q ? q.split(/\s+/) : [];
+    var treff = grupper().map(function (g) {
+      var rader = valgt ? g.rader.filter(function (t) { return t.kjede === valgt; }) : g.rader;
+      return { id: g.id, navn: g.navn, rader: rader, sok: g.sok };
+    }).filter(function (g) {
+      return g.rader.length && ord.every(function (o) { return g.sok.indexOf(o) !== -1; });
+    });
+
+    var liste = el('liste');
+    liste.textContent = '';
+    treff.slice(0, vist).forEach(function (g) { liste.appendChild(kort(g)); });
+    if (treff.length > vist) {
+      var mer = lag('button', 'mer', 'Vis flere (' + (treff.length - vist) + ' til)');
+      mer.type = 'button';
+      mer.onclick = function () { vist += VIS_OM_GANGEN; tegn(); };
+      liste.appendChild(mer);
+    }
+    if (!treff.length) liste.appendChild(lag('p', 'tom', q ? 'Ingen tilbud på «' + el('sok').value.trim() + '» akkurat nå.' : 'Ingen tilbud å vise.'));
+    el('antall').textContent = treff.length + (treff.length === 1 ? ' vare' : ' varer') + ' på tilbud' + (valgt ? ' hos ' + kjedenavn[valgt] : '');
+
+    // Ved søk vises også varer som har vært på tilbud før, men ikke er det nå.
+    var aktiveId = {};
+    aktive.tilbud.forEach(function (t) { aktiveId[t.id] = true; });
+    var før = [];
+    if (ord.length) {
+      Object.keys(historikk.varer).forEach(function (id) {
+        if (aktiveId[id]) return;
+        var v = historikk.varer[id];
+        var tekst = enkel(v.navn + ' ' + v.perioder.map(function (p) { return p.tittel; }).join(' '));
+        if (ord.every(function (o) { return tekst.indexOf(o) !== -1; })) før.push({ id: id, navn: v.navn });
+      });
+    }
+    var forliste = el('forliste');
+    forliste.textContent = '';
+    før.slice(0, 30).forEach(function (v) {
+      var k = lag('article', 'vare');
+      k.appendChild(lag('h3', '', v.navn));
+      k.appendChild(tidslinje(tidligere(v.id, false)));
+      forliste.appendChild(k);
+    });
+    el('for').hidden = !før.length;
+  }
+
+  function knapper() {
+    var boks = el('kjeder');
+    [{ id: '', navn: 'Alle' }].concat(aktive.kjeder).forEach(function (k) {
+      var b = lag('button', '', k.navn.replace(' og Matkroken', ''));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(k.id === valgt));
+      b.onclick = function () {
+        valgt = k.id; vist = VIS_OM_GANGEN;
+        [].forEach.call(boks.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        tegn();
+      };
+      boks.appendChild(b);
+    });
+    var kilder = el('kilder');
+    kilder.appendChild(document.createTextNode('Kilder: '));
+    aktive.kjeder.forEach(function (k, i) {
+      if (i) kilder.appendChild(document.createTextNode(', '));
+      var a = lag('a', '', k.navn);
+      a.href = k.lenke; a.rel = 'noopener';
+      kilder.appendChild(a);
+    });
+  }
+
+  function hent(fil) {
+    return fetch(DATA + fil, { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error(fil + ' svarte ' + r.status);
+      return r.json();
+    });
+  }
+
+  hent('aktive.json').then(function (a) {
+    aktive = a;
+    a.kjeder.forEach(function (k) { kjedenavn[k.id] = k.navn; });
+    el('lead').textContent = 'Ukens mattilbud fra Coop-kjedene, samlet på ett sted. Oppdatert ' + dato(a.oppdatert) + '.';
+    knapper();
+    tegn();
+    // Historikken er større og hentes etterpå, så tilbudene vises med en gang.
+    return hent('historikk.json').then(function (h) { historikk = h; tegn(); }, function () {});
+  }).catch(function () {
+    el('liste').appendChild(lag('p', 'tom', 'Fikk ikke hentet tilbudene akkurat nå. Prøv igjen om litt.'));
+  });
+
+  el('sok').addEventListener('input', function () { vist = VIS_OM_GANGEN; tegn(); });
+})();
+</script>
+</body>
+</html>

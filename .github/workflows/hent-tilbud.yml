@@ -1,0 +1,62 @@
+# Henter ukens tilbud én gang i døgnet og lagrer dem på grenen «tilbud-data».
+# Siden skuff.no/tilbud/ leser dataene derfra, så main får ikke en ny lagring hver dag.
+name: Hent tilbud
+
+on:
+  schedule:
+    - cron: '23 4 * * *'   # ca. 05.23 norsk vintertid, 06.23 sommertid
+  workflow_dispatch:
+
+concurrency:
+  group: hent-tilbud
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Hent datagrenen
+        run: |
+          git fetch --depth 1 origin tilbud-data
+          git worktree add ../data FETCH_HEAD
+          cd ../data && git checkout -B tilbud-data
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installer nettleser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Hent tilbudene
+        id: hent
+        run: |
+          kode=0
+          node tilbud/hent.js ../data || kode=$?
+          echo "kode=$kode" >> "$GITHUB_OUTPUT"
+          # 3 betyr at noen kjeder feilet, men resten skal lagres likevel.
+          [ "$kode" = "0" ] || [ "$kode" = "3" ] || exit "$kode"
+
+      - name: Lagre
+        working-directory: ../data
+        run: |
+          python3 -c "import json; a=json.load(open('aktive.json')); h=json.load(open('historikk.json')); assert a['tilbud'] and h['varer']"
+          git add aktive.json historikk.json
+          if git diff --cached --quiet; then echo "Ingen endringer i dag."; exit 0; fi
+          git -c user.name="skuff-robot" -c user.email="actions@users.noreply.github.com" \
+            commit -q -m "Tilbud $(TZ=Europe/Oslo date +%F)"
+          git push origin tilbud-data
+
+      - name: Si fra hvis noen kjeder feilet
+        if: steps.hent.outputs.kode == '3'
+        run: |
+          echo "::error::Noen kjeder kunne ikke hentes i dag. Se loggen i steget over."
+          exit 1
