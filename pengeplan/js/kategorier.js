@@ -22,7 +22,8 @@ const KATEGORIER = [
   { id: "barn", navn: "Barn", ikon: "🧸", slag: "utgift", fleks: false },
   { id: "helse", navn: "Helse og velvære", ikon: "💊", slag: "utgift", fleks: false },
   { id: "fritid", navn: "Trening og fritid", ikon: "🎟️", slag: "utgift", fleks: true },
-  { id: "netthandel", navn: "Netthandel og elektronikk", ikon: "📦", slag: "utgift", fleks: true },
+  { id: "netthandel", navn: "Netthandel", ikon: "📦", slag: "utgift", fleks: true },
+  { id: "elektronikk", navn: "Elektronikk", ikon: "💻", slag: "utgift", fleks: true },
   { id: "reise", navn: "Reise", ikon: "✈️", slag: "utgift", fleks: true },
   { id: "alkohol", navn: "Vinmonopolet", ikon: "🍷", slag: "utgift", fleks: true },
   { id: "vipps", navn: "Vipps og betaling til andre", ikon: "💸", slag: "utgift", fleks: true },
@@ -35,6 +36,27 @@ const KATEGORIER = [
 ];
 const KAT = {};
 KATEGORIER.forEach(k => { KAT[k.id] = k; });
+
+// Egne kategorier (state.egneKat). slag: utgift (forbruk), utlegg (penger man får igjen,
+// telles ikke som forbruk) eller inntekt. byggKategorier() setter dem inn i listen.
+const GRUNNKATEGORIER = KATEGORIER.slice();
+const EGEN_SLAG = {
+  utgift: { navn: "Forbruk", tekst: "Telles med i det du bruker, som de andre kategoriene." },
+  utlegg: { navn: "Utlegg", tekst: "Penger du legger ut og får igjen, f.eks. for jobben. Telles ikke som forbruk. Merk også tilbakebetalingen med samme kategori, så ser du hva du har til gode." },
+  inntekt: { navn: "Inntekt", tekst: "Penger inn, f.eks. salg eller ekstrajobb." }
+};
+function byggKategorier(egne) {
+  const e = (egne || []).map(k => ({ id: k.id, navn: k.navn, ikon: k.ikon || "🏷️", slag: k.slag, fleks: true, egen: true }));
+  const g = id => GRUNNKATEGORIER.find(k => k.id === id);
+  // Utgiftene i alfabetisk rekkefølge med «Annet» sist, så inntekt, utlegg, sparing og «Mellom egne kontoer».
+  const abc = l => l.sort((a, b) => a.navn.localeCompare(b.navn, "nb"));
+  const liste = abc(GRUNNKATEGORIER.filter(k => k.slag === "utgift" && k.id !== "annet").concat(e.filter(k => k.slag === "utgift")))
+    .concat([g("annet"), g("inntekt")], abc(e.filter(k => k.slag === "inntekt")), abc(e.filter(k => k.slag === "utlegg")), [g("sparing"), g("intern")]);
+  KATEGORIER.length = 0;
+  liste.forEach(k => KATEGORIER.push(k));
+  Object.keys(KAT).forEach(k => delete KAT[k]);
+  KATEGORIER.forEach(k => { KAT[k.id] = k; });
+}
 
 // [kategori, mønster]. Mønstrene testes mot teksten i store bokstaver.
 const REGLER = [
@@ -50,7 +72,7 @@ const REGLER = [
   ["transport", /CIRCLE ?K|\bESSO\b|\bSHELL\b|UNO-?X|\bYX\b|\bST1\b|AUTOPASS|FJELLINJEN|BOMPENG|\bBOM\b|\bFERDE\b|SKYSS|KOLUMBUS|\bRUTER\b|\bATB\b|\bVY\b|NOR-WAY|FJORD1|NORLED|BOREAL|TORGHATTEN|FERJE|PARKERING|EASYPARK|APCOA|ONEPARK|\bAIMO\b|BILVASK|MEKONOMEN|VERKSTED|\bDEKK|VIANOR|STATENS VEGVESEN|SUPERCHARGER|FORTUM CHARGE|\bMER\b|RECHARGE|LADING|EU-KONTROLL|BILLAKK|BILDELER/],
   ["strom", /FJORDKRAFT|TIBBER|\bLYSE\b|NORGESENERGI|\bSFE\b|SOGN OG FJORDANE ENERGI|NETTLEIE|\bELVIA\b|\bBKK\b|\bKRAFT\b|STRØM|STROM|ENERGI\b|SKAGERAK|\bNETT AS\b|FRAMNETT|EIDSIVA|HAFSLUND/],
   ["telefon", /TELENOR|TELIA|\bICE\b|TALKMORE|ONECALL|CHILI ?MOBIL|MYCALL|ALTIBOX|\bGET\b|NEXTGENTEL|BREDBÅND|BREDBAND|GLOBALCONNECT|FIBER|\bLYNET\b/],
-  ["abonnement", /NETFLIX|SPOTIFY|\bHBO|\bMAX\.COM|\bMAX\b.*STREAM|VIAPLAY|DISNEY|APPLE\.COM|APPLE COM|ITUNES|YOUTUBE|GOOGLE ?(ONE|PLAY|STORAGE)|STORYTEL|BOOKBEAT|TV ?2 ?PLAY|\bTV 2\b|ADOBE|MICROSOFT|XBOX|PLAYSTATION|NINTENDO|AMAZON PRIME|PRIME ?VIDEO|AUDIBLE|CHATGPT|OPENAI|ANTHROPIC|CLAUDE\.AI|DROPBOX|ICLOUD|SKYSHOWTIME|PATREON|AFTENPOSTEN|\bVG\b|SCHIBSTED|AMEDIA|FIRDA|SOGN AVIS|DAGBLADET|BERGENS TIDENDE|NRK|STRIMTV|ALLENTE/],
+  ["abonnement", /NETFLIX|SPOTIFY|\bHBO|\bMAX\.COM|\bMAX\b.*STREAM|VIAPLAY|DISNEY|APPLE\.COM|APPLE COM|ITUNES|YOUTUBE|GOOGLE ?(ONE|PLAY|STORAGE)|STORYTEL|BOOKBEAT|TV ?2 ?PLAY|\bTV 2\b|ADOBE|MICROSOFT|XBOX|PLAYSTATION|NINTENDO|AMAZON PRIME|PRIME ?VIDEO|AUDIBLE|CHATGPT|OPENAI|ANTHROPIC|CLAUDE\.AI|DROPBOX|ICLOUD|SKYSHOWTIME|PATREON|AFTENPOSTEN|\bVG\b|SCHIBSTED|AMEDIA|DAGBLADET|BERGENS TIDENDE|NRK|STRIMTV|ALLENTE/],
   ["forsikring", /GJENSIDIGE|IF SKADE|IF FORSIKRING|\bTRYG\b|FREMTIND|STOREBRAND|FRENDE|\bKLP\b|\bINSR\b|FORSIKRING|ECONOR|ENIRO FORSIKRING|DIREKTE FORSIKRING|SPAREBANK 1 FORSIKRING/],
   ["bolig", /HUSLEIE|KOMMUNE|KOMMUNALE|EIENDOMSSKATT|BORETTSLAG|SAMEIE|\bLÅN\b|AVDRAG|\bOBOS\b|RENOVASJON|FELLESKOSTNAD|BOLIGLÅN|USBL|HUSBANKEN/],
   ["barn", /BR[ -]?LEKER|LEKEKASSEN|BABYSHOP|JOLLYROOM|BARNEHAGE|\bSFO\b|\bAKS\b|LEKER\b|POLARN|NAME IT|BARNEKLÆR|BARNAS/],
@@ -58,7 +80,8 @@ const REGLER = [
   ["klaer", /\bH ?& ?M\b|\bHM\b|CUBUS|DRESSMANN|BIK ?BOK|VERO MODA|KAPPAHL|LINDEX|ZALANDO|BOOZT|SKOPUNKTEN|NILSON|EUROSKO|JACK ?& ?JONES|CARLINGS|\bVOLT\b|WEEKDAY|BRANDOS|NELLY|DINSKO|SKORINGEN|URBAN|BJÖRN BORG|BJORN BORG|MOLO|STAYHARD|HELLY HANSEN|BERGANS|NORRØNA|NORRONA/],
   ["helse", /APOTEK|\bVITUS\b|\bBOOTS\b|\bLEGE|TANNLEGE|FYSIO|OPTIKER|SYNSAM|SPECSAVERS|BRILLE|KIROPRAKTOR|FRISØR|FRISOR|\bHÅR\b|NEGLE|\bKICKS\b|\bVITA\b|\bLYKO\b|BLIVAKKER|LEGEVAKT|HELSE|KLINIKK|PSYKOLOG/],
   ["fritid", /\bSATS\b|\bEVO\b|ELIXIA|\b3T\b|STAMINA|ACTIC|\bXXL\b|G-SPORT|INTERSPORT|SPORT 1|ANTON SPORT|\bKINO|NORDISK FILM|ODEON|TICKETMASTER|BILLETTSERVICE|TIKKIO|BILLETTO|CHECKIN\.NO|MUSEUM|BADELAND|SVØMMEHALL|SKISENTER|ALPIN|GOLF|BOWLING|LEKELAND|DYREBUTIKK|MUSTI|DYREKLINIKK|ARK BOKHANDEL|NORLI|\bADLIBRIS|BOKHANDEL|STEAM ?GAMES|STEAMPOWERED/],
-  ["netthandel", /AMAZON|\bTEMU\b|SHEIN|ALIEXPRESS|\bWISH\b|KOMPLETT|ELKJØP|ELKJOP|\bPOWER\b|NETONNET|PROSHOP|KJELL ?& ?CO|\bCDON\b|\bETSY\b|\bEBAY\b|\bFINN\b|\bTISE\b|PAYPAL|KLARNA|APPLE STORE|ELECTROLUX|EXPERT\b|LIGHTINTHEBOX|WISH\.COM/],
+  ["elektronikk", /KOMPLETT|ELKJØP|ELKJOP|\bPOWER\b|NETONNET|PROSHOP|KJELL ?& ?CO|APPLE STORE|ELECTROLUX|EXPERT\b|DUSTIN|MULTICOM|SAMSUNG|DATAKJEDEN|\bDELL\b|LENOVO/],
+  ["netthandel", /AMAZON|\bTEMU\b|SHEIN|ALIEXPRESS|\bWISH\b|\bCDON\b|\bETSY\b|\bEBAY\b|\bFINN\b|\bTISE\b|PAYPAL|KLARNA|LIGHTINTHEBOX|WISH\.COM/],
   ["dagligvarer", /\bKIWI\b|\bREMA\b|\bMENY\b|\bCOOP\b|\bEXTRA\b|\bSPAR\b|\bJOKER\b|BUNNPRIS|\bPRIX\b|\bMEGA\b|\bODA\b|NÆRBUTIKKEN|NAERBUTIKKEN|MATKROKEN|\bOBS\b|\bLIDL\b|\bICA\b|MATBUTIKK|DAGLIGVARE|FRUKT|\bMATHALL|BRØD ?& ?MAT/],
   ["vipps", /\bVIPPS\b|MOBILOVERFØRING|OVERFØRING TIL|STRAKSBETALING/]
 ];

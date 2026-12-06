@@ -223,6 +223,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Ekte skjermbilder fra brukeren testes bare lokalt og legges aldri i repoet.
   Linjen rett under et kjøp («Matvarer», «Overføring», «Vennebetaling») blir `bk`; `BANKKATEGORI` har de norske navnene, og
   `BK_INTERN` («Overføring») gjør transaksjonen til «Mellom egne kontoer», også for pluss.
+- Egne kategorier (`state.egneKat`, id `e_…`): slag `utgift` (forbruk), `utlegg` (telles ikke; «🧾 Utlegg» i Oversikt viser
+  lagt ut, fått igjen og til gode over alle måneder) eller `inntekt`. `byggKategorier()` i kategorier.js fyller `KATEGORIER`/`KAT`
+  på nytt (utgiftene alfabetisk med «Annet» sist) og kalles fra `migrer()`. «➕ Ny kategori» (`NY_KAT`) finnes i alle
+  kategorilistene og åpner `katSkjema()`; «Egne kategorier» under Legg inn endrer og fjerner (fjerning rydder `t.kat`, regler og budsjett).
 - Transaksjoner → «Velg flere»: trykk på rader (eller «Velg alle» etter søk/filter), og slett eller merk som mellom egne
   kontoer. Slettede id-er huskes i `state.slettet` (maks 5000), så `utkastPlan()` ikke legger dem inn igjen.
   Utkast fra bilder (`u.bilde`) viser alle radene med tekst og beløp som kan rettes eller fjernes, og «Se teksten som ble lest».

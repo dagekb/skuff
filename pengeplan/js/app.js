@@ -28,7 +28,7 @@ const BANKKATEGORI = [
   ["dagligvarer", /grocer|supermarket|dagligvare/i], ["mat_ute", /restaurant|fast ?food|eating/i], ["kafe", /bakery|caf[eé]|coffee|kiosk/i],
   ["transport", /service station|fuel|gas station|drivstoff|parking|transport|taxi|toll|automotive|car /i], ["klaer", /cloth|apparel|shoe|fashion/i],
   ["helse", /pharma|drug|medical|doctor|dentist|health|beauty|optic/i], ["reise", /travel|airline|hotel|lodging|airport/i],
-  ["netthandel", /electronic|computer/i], ["hjem", /hardware|home|furniture|garden|building/i], ["fritid", /entertain|recreation|sport|cinema|theat|book/i],
+  ["elektronikk", /electronic|computer/i], ["elektronikk", /^elektronikk/i], ["netthandel", /^netthandel/i], ["hjem", /hardware|home|furniture|garden|building/i], ["fritid", /entertain|recreation|sport|cinema|theat|book/i],
   ["strom", /utilit|electric/i], ["telefon", /telecom|cable|internet/i], ["forsikring", /insurance/i], ["abonnement", /digital|stream|subscription/i],
   // Undertekster i bankappene (lest fra skjermbilder)
   ["dagligvarer", /^(matvarer|dagligvarer|andre dagligvarer)$/i], ["mat_ute", /^restaurant/i], ["kafe", /^kaf[eé]/i], ["vipps", /^vennebetaling$/i],
@@ -63,6 +63,10 @@ function migrer(st) {
   delete st.ekstraInn;
   // Slettede transaksjoner huskes, så de ikke kommer tilbake når den samme filen legges inn igjen.
   st.slettet = (Array.isArray(st.slettet) ? st.slettet : []).filter(x => typeof x === "string").slice(-5000);
+  st.egneKat = (Array.isArray(st.egneKat) ? st.egneKat : []).filter(k => k && /^e_[a-z0-9]+$/.test(k.id) && typeof k.navn === "string" && k.navn.trim() && EGEN_SLAG[k.slag])
+    .map(k => ({ id: k.id, navn: k.navn.trim().slice(0, 40), ikon: String(k.ikon || "🏷️").slice(0, 8), slag: k.slag }));
+  byggKategorier(st.egneKat);
+  st.fasteUt = st.fasteUt.filter(x => KAT[x.kat]);
   st.v = 1;
   return st;
 }
@@ -184,17 +188,18 @@ function kategori(t) {
 
 const cache = { nokkel: "", m: {} };
 function analyse(mnd) {
-  const nokkel = state.trans.length + "|" + JSON.stringify(state.regler).length + "|" + endringer + "|" + JSON.stringify(state.inntekter) + JSON.stringify(state.fasteUt);
+  const nokkel = state.trans.length + "|" + JSON.stringify(state.regler).length + "|" + endringer + "|" + JSON.stringify(state.inntekter) + JSON.stringify(state.fasteUt) + JSON.stringify(state.egneKat);
   if (cache.nokkel !== nokkel) { cache.nokkel = nokkel; cache.m = {}; }
   if (cache.m[mnd]) return cache.m[mnd];
-  const a = { mnd, utgifter: 0, inn: 0, sparing: 0, perKat: {}, perSted: {}, trans: [], antall: 0 };
+  const a = { mnd, utgifter: 0, inn: 0, sparing: 0, perKat: {}, perSted: {}, trans: [], antall: 0, utlegg: {} };
   const liste = state.trans.filter(t => mndAv(t.d) === mnd);
   a.fasteUt = fasteUtFor(mnd, liste);
   const virtuelle = a.fasteUt.filter(f => !f.funnet).map(f => ({ id: "fast:" + f.id, d: mnd + "-01", t: f.navn, b: -f.belop, k: HAND, kat: f.kat, fast: f.id }));
   for (const t of liste.concat(virtuelle)) {
-    const kat = kategori(t), slag = KAT[kat].slag;
+    const kat = kategori(t), slag = (KAT[kat] || KAT.annet).slag;
     a.trans.push({ t, kat });
     if (slag === "intern") continue;
+    if (slag === "utlegg") { const u = a.utlegg[kat] = a.utlegg[kat] || { ut: 0, inn: 0 }; if (t.b < 0) u.ut -= t.b; else u.inn += t.b; continue; }
     if (slag === "inntekt") { a.inn += t.b; continue; }
     if (slag === "sparing") { a.sparing -= t.b; continue; }
     const pk = a.perKat[kat] = a.perKat[kat] || { sum: 0, antall: 0, smaa: 0, smaaSum: 0, dager: new Set() };
@@ -310,7 +315,7 @@ function manuellKort(mnd, aapen) {
         <input class="felt" name="belop" type="number" inputmode="decimal" min="1" step="any" placeholder="Kroner" aria-label="Beløp" required>
       </div>
       <div class="man-rad">
-        <select class="felt kun-ut" name="kat" aria-label="Kategori"><option value="">Kategori …</option>${utKat.map(k => `<option value="${k.id}">${k.ikon} ${esc(k.navn)}</option>`).join("")}</select>
+        <select class="felt kun-ut" name="kat" aria-label="Kategori"><option value="">Kategori …</option>${utKat.map(k => `<option value="${k.id}">${k.ikon} ${esc(k.navn)}</option>`).join("")}${nyKatValg()}</select>
         <select class="felt" name="hvor" aria-label="Hvor ofte"><option value="en">Én gang</option><option value="fast">Hver måned</option></select>
         <input class="felt kun-en" name="dato" type="date" value="${dato}" aria-label="Dato">
       </div>
@@ -345,7 +350,7 @@ function laertKort(mnd) {
         <small class="l-kat">→ ${KAT[x.kat].ikon} ${esc(KAT[x.kat].navn)}</small></span>
       <span class="l-hoyre"><b class="${x.sum > 0 ? "bra" : ""}">${krPresis(x.sum)}</b>
         <span class="l-valg"><button type="button" class="lenkeknapp" data-a="laertOk" data-g="${esc(x.key)}">✓ Stemmer</button>
-        <select class="felt" data-c="laertKat" data-g="${esc(x.key)}" aria-label="Velg riktig kategori"><option value="">Feil?</option>${KATEGORIER.map(k => `<option value="${k.id}">${k.ikon} ${esc(k.navn)}</option>`).join("")}</select></span></span>
+        <select class="felt" data-c="laertKat" data-g="${esc(x.key)}" aria-label="Velg riktig kategori"><option value="">Feil?</option>${KATEGORIER.map(k => `<option value="${k.id}">${k.ikon} ${esc(k.navn)}</option>`).join("")}${nyKatValg()}</select></span></span>
     </li>`).join("")}</ul>
     ${gr.length > 1 ? `<div class="knapper"><button type="button" class="knapp" data-a="laertOk" data-g="*">✓ Alt stemmer</button></div>` : ""}
   </section>`;
@@ -390,7 +395,7 @@ function sporsmal() {
   return Object.values(g).sort((x, y) => y.sist.slice(0, 7).localeCompare(x.sist.slice(0, 7)) || Math.abs(y.sum) - Math.abs(x.sum));
 }
 const SVARVALG = {
-  ukjent: ["dagligvarer", "mat_ute", "hjem", "klaer", "netthandel", "fritid"],
+  ukjent: ["dagligvarer", "mat_ute", "hjem", "klaer", "netthandel", "elektronikk", "fritid"],
   vipps: ["vipps", "mat_ute", "dagligvarer", "barn", "fritid", "bolig", "hjem"],
   pluss: ["inntekt", "intern", "vipps", "sparing"]
 };
@@ -416,7 +421,7 @@ function sporsmalHtml(x) {
     <p class="sp-q">${spm}</p>
     <div class="sp-valg">${valg}</div>
     <div class="sp-bunn">
-      <select class="felt" data-c="svar" data-g="${esc(x.key)}" aria-label="Velg en annen kategori"><option value="">Noe annet …</option>${KATEGORIER.map(k => `<option value="${k.id}">${k.ikon} ${esc(k.navn)}</option>`).join("")}</select>
+      <select class="felt" data-c="svar" data-g="${esc(x.key)}" aria-label="Velg en annen kategori"><option value="">Noe annet …</option>${KATEGORIER.map(k => `<option value="${k.id}">${k.ikon} ${esc(k.navn)}</option>`).join("")}${nyKatValg()}</select>
       <button type="button" class="lenkeknapp" data-a="svar" data-g="${esc(x.key)}" data-kat="hopp">Vet ikke</button>
     </div>
   </div>`;
@@ -466,7 +471,7 @@ function snittFor(mnd) {
 }
 
 // Faste trekk: samme sted i minst to av de siste fire månedene, med omtrent samme beløp.
-const IKKE_FASTE = ["dagligvarer", "mat_ute", "kafe", "vipps", "kontanter", "netthandel", "annet", "klaer", "hjem"];
+const IKKE_FASTE = ["dagligvarer", "mat_ute", "kafe", "vipps", "kontanter", "netthandel", "elektronikk", "annet", "klaer", "hjem"];
 function fasteTrekk(mnd) {
   const mnder = mnderMedData().filter(m => m <= mnd).slice(-4);
   const grupper = {};
@@ -547,8 +552,8 @@ function tips(mnd) {
   const fors = pk("forsikring");
   if (fors.sum > 0) ut.push({ kat: "forsikring", ikon: "🛡️", tittel: `${kr(fors.sum)} på forsikring`, spar: fors.sum * 0.15,
     tekst: `Hent tilbud fra to–tre andre selskaper en gang i året. Samler du forsikringene hos ett selskap, får du ofte rabatt.` });
-  const nett = pk("netthandel");
-  if (nett.sum > 1000) ut.push({ kat: "netthandel", ikon: "📦", tittel: `${kr(nett.sum)} på netthandel og elektronikk`, spar: nett.sum * 0.3,
+  const nett = { sum: pk("netthandel").sum + pk("elektronikk").sum };
+  if (nett.sum > 1000) ut.push({ kat: pk("netthandel").sum >= pk("elektronikk").sum ? "netthandel" : "elektronikk", ikon: "📦", tittel: `${kr(nett.sum)} på netthandel og elektronikk`, spar: nett.sum * 0.3,
     tekst: `Prøv å vente to døgn før du kjøper noe på nett som du ikke trenger med en gang. Mye av lysten går over.` });
   const kont = pk("kontanter");
   if (kont.sum > 1000) ut.push({ kat: "kontanter", ikon: "🏧", tittel: `${kr(kont.sum)} tatt ut i kontanter`, spar: 0,
@@ -675,6 +680,8 @@ function visOversikt() {
     </button></li>`;
   }).join("") + `</ul>${Object.keys(state.budsjett).length ? `<p class="svak liten">Streken viser budsjettet.</p>` : `<p class="svak liten"><button type="button" class="lenkeknapp" data-a="fane" data-fane="budsjett">Sett et budsjett →</button></p>`}</section>`;
 
+  html += utleggKort(a);
+
   // Utvikling
   const alle = mnderMedData().filter(m => m <= visMnd).slice(-6);
   if (alle.length >= 2) {
@@ -698,6 +705,104 @@ function visOversikt() {
   html += `<section class="kort"><h2>Der du brukte mest</h2><ul class="liste">${steder.map(([n, v]) =>
     `<li><span>${KAT[v.kat].ikon} ${esc(n)} <small class="svak">${v.antall} ${v.antall === 1 ? "kjøp" : "kjøp"}</small></span><b>${kr(v.sum)}</b></li>`).join("")}</ul></section>`;
   return html;
+}
+
+// Utlegg: hva som er lagt ut og betalt tilbake denne måneden, og hva man har til gode i alt.
+function utleggKort(a) {
+  const kats = KATEGORIER.filter(k => k.slag === "utlegg");
+  if (!kats.length) return "";
+  const alle = {};
+  for (const t of state.trans) { const k = kategori(t); if (KAT[k] && KAT[k].slag === "utlegg") alle[k] = (alle[k] || 0) - t.b; }
+  const rader = kats.filter(k => a.utlegg[k.id] || Math.abs(alle[k.id] || 0) >= 1);
+  if (!rader.length) return "";
+  return `<section class="kort"><h2>🧾 Utlegg</h2><p class="svak liten">Telles ikke som forbruk. Merk tilbakebetalingene med samme kategori, så går de til fradrag.</p>
+    <ul class="liste">${rader.map(k => {
+      const u = a.utlegg[k.id] || { ut: 0, inn: 0 }, gode = alle[k.id] || 0;
+      return `<li><span>${k.ikon} ${esc(k.navn)}<small class="svak">${u.ut ? `lagt ut ${kr(u.ut)}` : ""}${u.ut && u.inn ? " · " : ""}${u.inn ? `fått igjen ${kr(u.inn)}` : ""}${!u.ut && !u.inn ? "ingenting denne måneden" : " i " + mndNavn(a.mnd).split(" ")[0]}</small></span>
+        <b class="${gode > 0 ? "" : "bra"}">${gode >= 1 ? "til gode " + kr(gode) : gode <= -1 ? "fått " + kr(-gode) + " for mye" : "✓ oppgjort"}</b></li>`;
+    }).join("")}</ul></section>`;
+}
+
+/* ---------------- Egne kategorier ---------------- */
+
+const NY_KAT = "__ny";
+const nyKatValg = () => `<option value="${NY_KAT}">➕ Ny kategori …</option>`;
+const KAT_IKONER = ["💼", "🤝", "🧾", "🏷️", "🎁", "🐾", "🎨", "🎣", "⛺", "🚤", "🏍️", "🚲", "🎮", "📚", "🎓", "💇", "🧶", "🌱", "🍼", "🐶", "🐱", "🏡", "🔧", "💻", "📷", "🎵", "⚽", "🏋️", "⛽", "🚌", "💳", "📈"];
+const KAT_FORSLAG = [["Utlegg for bedrift", "💼", "utlegg"], ["Utlegg for andre", "🤝", "utlegg"], ["Gaver", "🎁", "utgift"], ["Dyr", "🐾", "utgift"], ["Hobby", "🎨", "utgift"], ["Salg", "🏷️", "inntekt"]];
+
+// Åpner skjemaet for en ny (eller endret) kategori. ferdig(id) kalles når den er lagret.
+function katSkjema(ferdig, endre) {
+  const k = endre ? state.egneKat.find(x => x.id === endre) : null;
+  let d = document.getElementById("katdialog");
+  if (d) d.remove();
+  d = document.createElement("dialog");
+  d.id = "katdialog";
+  d.className = "katdialog";
+  d.innerHTML = `<form method="dialog" class="kd-form">
+    <h2>${k ? "Endre kategori" : "Ny kategori"}</h2>
+    ${k ? "" : `<div class="kd-forslag">${KAT_FORSLAG.filter(f => !state.egneKat.some(x => x.navn.toLowerCase() === f[0].toLowerCase()))
+      .map(f => `<button type="button" class="chip" data-f="${esc(f.join("|"))}">${f[1]} ${esc(f[0])}</button>`).join("")}</div>`}
+    <label class="blokk">Navn<input class="felt" name="navn" maxlength="40" required value="${k ? esc(k.navn) : ""}" placeholder="F.eks. Utlegg for bedrift"></label>
+    <fieldset class="kd-ikoner"><legend>Ikon</legend>${KAT_IKONER.map((i, n) => `<label><input type="radio" name="ikon" value="${i}" ${(k ? k.ikon === i : n === 3) ? "checked" : ""}><span>${i}</span></label>`).join("")}</fieldset>
+    <fieldset class="kd-slag"><legend>Hva slags penger?</legend>${Object.entries(EGEN_SLAG).map(([id, v]) => `<label><input type="radio" name="slag" value="${id}" ${(k ? k.slag === id : id === "utgift") ? "checked" : ""}><span><b>${v.navn}</b><small>${esc(v.tekst)}</small></span></label>`).join("")}</fieldset>
+    <div class="knapper"><button type="submit" class="knapp primar" value="lagre">${k ? "Lagre" : "Lag kategori"}</button><button type="button" class="knapp" data-lukk>Avbryt</button></div>
+  </form>`;
+  document.body.appendChild(d);
+  const f = d.querySelector("form");
+  d.addEventListener("click", e => {
+    if (e.target === d || e.target.closest("[data-lukk]")) { d.close(); return; }
+    const c = e.target.closest("[data-f]");
+    if (c) {
+      const [navn, ikon, slag] = c.dataset.f.split("|");
+      f.navn.value = navn;
+      const ik = f.querySelector(`input[name=ikon][value="${ikon}"]`); if (ik) ik.checked = true;
+      f.querySelector(`input[name=slag][value="${slag}"]`).checked = true;
+    }
+  });
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const navn = f.navn.value.trim().slice(0, 40);
+    if (!navn) return;
+    const ikon = (f.querySelector("input[name=ikon]:checked") || {}).value || "🏷️";
+    const slag = (f.querySelector("input[name=slag]:checked") || {}).value || "utgift";
+    let id;
+    if (k) { Object.assign(k, { navn, ikon, slag }); id = k.id; }
+    else {
+      const finnes = state.egneKat.find(x => x.navn.toLowerCase() === navn.toLowerCase());
+      id = finnes ? finnes.id : "e_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      if (!finnes) state.egneKat.push({ id, navn, ikon, slag });
+    }
+    byggKategorier(state.egneKat);
+    endringer++;
+    d.close();
+    lagre();
+    if (ferdig) ferdig(id); else render();
+    visToast(k ? "Kategorien er endret." : `Kategorien «${navn}» er laget.`);
+  });
+  d.addEventListener("close", () => setTimeout(() => d.remove(), 300));
+  d.showModal();
+}
+
+function fjernKategori(id) {
+  const k = state.egneKat.find(x => x.id === id);
+  if (!k) return;
+  const n = state.trans.filter(t => t.kat === id).length + Object.values(state.regler).filter(v => v === id).length;
+  if (!confirm(`Fjerne kategorien «${k.navn}»?${n ? " Transaksjonene i den får sin vanlige kategori igjen." : ""}`)) return;
+  state.egneKat = state.egneKat.filter(x => x.id !== id);
+  state.trans.forEach(t => { if (t.kat === id) { delete t.kat; delete t.svart; } });
+  for (const n in state.regler) if (state.regler[n] === id) delete state.regler[n];
+  delete state.budsjett[id];
+  state.fasteUt = state.fasteUt.filter(f => f.kat !== id);
+  byggKategorier(state.egneKat);
+  endringer++; lagre(); render();
+}
+
+function egneKatKort() {
+  return `<details class="kort egnekat" ${state.egneKat.length ? "" : ""}><summary>Egne kategorier${state.egneKat.length ? ` (${state.egneKat.length})` : ""}</summary>
+    ${state.egneKat.length ? `<ul class="liste">${state.egneKat.map(k => `<li><span>${k.ikon} ${esc(k.navn)} <small class="svak">${EGEN_SLAG[k.slag].navn.toLowerCase()}</small></span>
+      <span class="ek-knapper"><button type="button" class="lenkeknapp" data-a="endreKat" data-k="${k.id}">Endre</button><button type="button" class="lenkeknapp darlig" data-a="fjernKat" data-k="${k.id}">Fjern</button></span></li>`).join("")}</ul>` : `<p class="svak liten">Lag dine egne kategorier, f.eks. «Utlegg for bedrift» eller «Gaver». Du kan også velge «➕ Ny kategori» i listen over kategorier på hver transaksjon.</p>`}
+    <div class="knapper"><button type="button" class="knapp" data-a="nyKat">➕ Ny kategori</button></div>
+  </details>`;
 }
 
 /* ---------------- Visning: Legg inn ---------------- */
@@ -803,7 +908,7 @@ function visInn() {
   }
   if (mnderMedData().includes(innMnd) && !utkast.length) html += inntektKort(innMnd);
   if (!utkast.length) html += manuellKort(innMnd, true);
-  html += kildeoppsett();
+  html += kildeoppsett() + egneKatKort();
   return html;
 }
 
@@ -958,7 +1063,7 @@ function visTrans() {
     <li class="${KAT[kat].slag === "intern" ? "intern" : ""} ${velger && valgte.has(t.id) ? "valgt" : ""}" ${velger && !t.fast ? `data-velg="${esc(t.id)}"` : ""}>
       <div class="tr-topp">${velger ? `<input type="checkbox" class="velgboks" tabindex="-1" aria-hidden="true" ${valgte.has(t.id) ? "checked" : ""} ${t.fast ? "disabled" : ""}>` : ""}<span class="tr-dato">${+t.d.slice(8)}.${+t.d.slice(5, 7)}</span><b>${esc(t.k === HAND ? t.t : stedFra(t.t))}${usikker(t) ? ' <span class="usikker" title="Usikker på kategorien">❓</span>' : ""}${laert(t) ? ' <span class="merke-laert" title="Merket automatisk ut fra det du har svart før">🧠 husket</span>' : ""}</b><span class="tr-belop ${t.b > 0 ? "bra" : ""}">${krPresis(t.b)}</span></div>
       <div class="tr-bunn"><small class="svak" title="${esc(t.t)}">${t.fast ? "Hver måned" : esc(t.t)} · ${esc(kildeNavn(t.k))}</small>
-        ${t.fast ? `<span class="tr-fast">${KAT[kat].ikon} ${esc(KAT[kat].navn)}</span>` : `<select class="katvalg" data-c="kat" data-id="${t.id}" aria-label="Kategori">${katValg(kat)}</select>`}
+        ${t.fast ? `<span class="tr-fast">${KAT[kat].ikon} ${esc(KAT[kat].navn)}</span>` : `<select class="katvalg" data-c="kat" data-id="${t.id}" aria-label="Kategori">${katValg(kat)}${nyKatValg()}</select>`}
         ${t.k === HAND ? slettKnapp(t) : ""}</div>
     </li>`).join("")}</ul>
   ${velger ? `<div class="velgbar">
@@ -999,7 +1104,7 @@ function settKategori(id, kat) {
 
 // Hvor langt ned en fleksibel kategori kan kuttes (andel av det man pleier å bruke).
 const MIN_ANDEL = { dagligvarer: 0.85, hjem: 0.6, fritid: 0.6, klaer: 0.5, vipps: 0.6, kontanter: 0.5, abonnement: 0.5, annet: 0.6,
-  gebyr: 0.3, mat_ute: 0.35, kafe: 0.35, netthandel: 0.4, alkohol: 0.4, reise: 0.4 };
+  gebyr: 0.3, mat_ute: 0.35, kafe: 0.35, netthandel: 0.4, elektronikk: 0.4, alkohol: 0.4, reise: 0.4 };
 // Fordeling av inntekten når det ikke er lagt inn noen måneder ennå (vanlige tommelfingerregler).
 const MAL_ANDEL = { bolig: .30, dagligvarer: .12, transport: .09, strom: .04, telefon: .02, forsikring: .03, barn: .05, helse: .02,
   abonnement: .015, mat_ute: .03, kafe: .01, klaer: .03, hjem: .03, fritid: .03, annet: .025 };
@@ -1199,6 +1304,9 @@ document.getElementById("app").addEventListener("click", e => {
     nyttUtkast("Innlimt tekst", LES.tekst(txt, +innMnd.slice(0, 4)));
     render();
   }
+  else if (a === "nyKat") katSkjema();
+  else if (a === "endreKat") katSkjema(null, b.dataset.k);
+  else if (a === "fjernKat") fjernKategori(b.dataset.k);
   else if (a === "velger") { velger = !velger; valgte.clear(); render(); }
   else if (a === "velgAlle") {
     const ider = Array.from(document.querySelectorAll("[data-velg]")).map(el => el.dataset.velg);
@@ -1272,6 +1380,20 @@ document.getElementById("app").addEventListener("click", e => {
 
 document.getElementById("app").addEventListener("change", e => {
   const el = e.target, c = el.dataset.c;
+  // «➕ Ny kategori» i en nedtrekksliste: lag den, og velg den der.
+  if (el.tagName === "SELECT" && el.value === NY_KAT) {
+    const forrige = Array.from(el.options).find(o => o.defaultSelected);
+    el.value = forrige ? forrige.value : "";
+    katSkjema(id => {
+      if (!el.isConnected) { render(); return; }
+      const o = document.createElement("option");
+      o.value = id; o.textContent = KAT[id].ikon + " " + KAT[id].navn;
+      el.insertBefore(o, el.querySelector(`option[value="${NY_KAT}"]`));
+      el.value = id;
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    return;
+  }
   if (el.classList.contains("filvelger")) { const f = Array.from(el.files); el.value = ""; if (f.length) lesFiler(f); return; }
   if (!c) return;
   const u = utkast.find(x => x.id === el.dataset.u);

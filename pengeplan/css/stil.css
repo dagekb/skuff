@@ -373,3 +373,24 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
 .velgbar span { margin-right: auto; }
 .velgbar .knapp { min-height: 38px; padding: 6px 12px; font-size: .88rem; }
 @media (min-width: 1000px) { .velgbar { bottom: 16px; } }
+/* Ny kategori */
+.katdialog { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--fg); }
+.katdialog::backdrop { background: rgba(0,0,0,.45); }
+.kd-form { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
+.kd-form h2 { margin: 0; font-size: 1.2rem; }
+.kd-forslag { display: flex; flex-wrap: wrap; gap: 6px; }
+.kd-forslag .chip { border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); padding: 6px 10px; font: inherit; font-size: .85rem; cursor: pointer; }
+.kd-form fieldset { border: 0; margin: 0; padding: 0; }
+.kd-form legend { font-size: .85rem; color: var(--muted); margin-bottom: 6px; padding: 0; }
+.kd-ikoner { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.kd-ikoner label { position: relative; }
+.kd-ikoner input { position: absolute; opacity: 0; }
+.kd-ikoner span { display: grid; place-items: center; height: 38px; border-radius: 10px; font-size: 1.25rem; cursor: pointer; border: 2px solid transparent; }
+.kd-ikoner input:checked + span { border-color: var(--accent); background: var(--accent-lys); }
+.kd-ikoner input:focus-visible + span { outline: 2px solid var(--accent); }
+.kd-slag { display: flex; flex-direction: column; gap: 6px; }
+.kd-slag label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.kd-slag label:has(input:checked) { border-color: var(--accent); background: var(--accent-lys); }
+.kd-slag input { margin-top: 4px; accent-color: var(--accent); }
+.kd-slag small { display: block; color: var(--muted); font-size: .8rem; line-height: 1.35; }
+.ek-knapper { display: flex; gap: 12px; }
