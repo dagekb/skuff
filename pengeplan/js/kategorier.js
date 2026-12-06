@@ -32,7 +32,8 @@ const KATEGORIER = [
   { id: "annet", navn: "Annet", ikon: "❓", slag: "utgift", fleks: true },
   { id: "inntekt", navn: "Inntekt", ikon: "💰", slag: "inntekt" },
   { id: "sparing", navn: "Sparing", ikon: "🐷", slag: "sparing" },
-  { id: "intern", navn: "Mellom egne kontoer (telles ikke)", ikon: "🔁", slag: "intern" }
+  { id: "intern", navn: "Mellom egne kontoer (telles ikke)", ikon: "🔁", slag: "intern" },
+  { id: "utelat", navn: "Utelat (telles ikke)", ikon: "🚫", slag: "intern" }
 ];
 const KAT = {};
 KATEGORIER.forEach(k => { KAT[k.id] = k; });
@@ -51,7 +52,7 @@ function byggKategorier(egne) {
   // Utgiftene i alfabetisk rekkefølge med «Annet» sist, så inntekt, utlegg, sparing og «Mellom egne kontoer».
   const abc = l => l.sort((a, b) => a.navn.localeCompare(b.navn, "nb"));
   const liste = abc(GRUNNKATEGORIER.filter(k => k.slag === "utgift" && k.id !== "annet").concat(e.filter(k => k.slag === "utgift")))
-    .concat([g("annet"), g("inntekt")], abc(e.filter(k => k.slag === "inntekt")), abc(e.filter(k => k.slag === "utlegg")), [g("sparing"), g("intern")]);
+    .concat([g("annet"), g("inntekt")], abc(e.filter(k => k.slag === "inntekt")), abc(e.filter(k => k.slag === "utlegg")), [g("sparing"), g("intern"), g("utelat")]);
   KATEGORIER.length = 0;
   liste.forEach(k => KATEGORIER.push(k));
   Object.keys(KAT).forEach(k => delete KAT[k]);

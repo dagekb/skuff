@@ -227,6 +227,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   lagt ut, fått igjen og til gode over alle måneder) eller `inntekt`. `byggKategorier()` i kategorier.js fyller `KATEGORIER`/`KAT`
   på nytt (utgiftene alfabetisk med «Annet» sist) og kalles fra `migrer()`. «➕ Ny kategori» (`NY_KAT`) finnes i alle
   kategorilistene og åpner `katSkjema()`; «Egne kategorier» under Legg inn endrer og fjerner (fjerning rydder `t.kat`, regler og budsjett).
+- «🚫 Utelat (telles ikke)» (`utelat`, slag `intern`) tar en transaksjon ut av alle tall uten å slette den. Den finnes i
+  kategorilistene, som knapp i spørsmålene og i «Velg flere». Spørsmålene viser også egne kategorier som knapper
+  (pluss: inntekt og utlegg, minus: forbruk og utlegg).
 - Spørsmål om flere transaksjoner fra samme sted har «Svar hver for seg» og «Se de N». Stedet (fortegn + `stedNokkel`, f.eks.
   `+KARI NORDMANN`) lagres i `state.hverForSeg`; da blir hver transaksjon et eget spørsmål (svaret settes på `t.kat`, ingen regel),
   også nye senere. «Slå sammen» fjerner stedet fra listen igjen.

@@ -407,6 +407,7 @@ const SVARTEKST = {
   sparing: "🐷 Tatt ut av sparing"
 };
 function svarTekst(k, x) {
+  if (k === "utelat") return "🚫 Utelat";
   if (k === "vipps" && x.pluss) return "↩️ Noen betalte meg tilbake";
   if (SVARTEKST[k] && x.grunn !== "ukjent") return SVARTEKST[k];
   return KAT[k].ikon + " " + esc(KAT[k].navn);
@@ -417,7 +418,9 @@ function sporsmalHtml(x) {
   const spm = x.grunn === "pluss" ? `Du fikk ${kr(x.sum)}${ant > 1 ? ` (${ant} ganger)` : ""} fra «${esc(navn)}»${x.delt ? ` ${+t0.d.slice(8)}.${+t0.d.slice(5, 7)}` : ""}. Hva var det?`
     : x.grunn === "vipps" ? `Du betalte ${kr(-x.sum)}${ant > 1 ? ` (${ant} ganger)` : ""} til «${esc(navn)}»${x.delt ? ` ${+t0.d.slice(8)}.${+t0.d.slice(5, 7)}` : ""}. Hva var det for?`
     : `Jeg kjenner ikke igjen «${esc(navn)}»${ant > 1 ? ` (${ant} kjøp, ${kr(-x.sum)})` : ""}. Hva var det?`;
-  const valg = SVARVALG[x.grunn].map(k => `<button type="button" data-a="svar" data-g="${esc(x.key)}" data-kat="${k}">${svarTekst(k, x)}</button>`).join("");
+  // Egne kategorier som passer (pluss: inntekt og utlegg, minus: forbruk og utlegg), og «Utelat» sist.
+  const egne = state.egneKat.filter(k => k.slag === "utlegg" || k.slag === (x.pluss ? "inntekt" : "utgift")).map(k => k.id);
+  const valg = SVARVALG[x.grunn].concat(egne, ["utelat"]).filter(k => KAT[k]).map(k => `<button type="button" data-a="svar" data-g="${esc(x.key)}" data-kat="${k}">${svarTekst(k, x)}</button>`).join("");
   return `<div class="sp">
     <div class="sp-topp"><b>${esc(navn)}</b><span class="${x.sum > 0 ? "bra" : ""}">${krPresis(x.sum)}</span></div>
     <p class="svak liten" title="${esc(t0.t)}">${dager} · ${esc(kildeNavn(t0.k))}${x.enkelt ? "" : ` · «${esc(t0.t.slice(0, 40))}»`}</p>
@@ -1076,6 +1079,7 @@ function visTrans() {
     <span><b>${valgte.size}</b> valgt</span>
     <button type="button" class="knapp" data-a="velgAlle">${alleValgt ? "Velg ingen" : "Velg alle"}</button>
     <button type="button" class="knapp" data-a="valgteIntern" ${valgte.size ? "" : "disabled"}>🔁 Mellom egne kontoer</button>
+    <button type="button" class="knapp" data-a="valgteUtelat" ${valgte.size ? "" : "disabled"}>🚫 Utelat</button>
     <button type="button" class="knapp darlig" data-a="valgteSlett" ${valgte.size ? "" : "disabled"}>🗑️ Slett</button>
   </div>` : ""}`;
 }
@@ -1084,7 +1088,7 @@ function oppdaterVelgbar() {
   const bar = document.querySelector(".velgbar");
   if (!bar) return;
   bar.querySelector("b").textContent = valgte.size;
-  bar.querySelectorAll("[data-a=valgteIntern], [data-a=valgteSlett]").forEach(k => { k.disabled = !valgte.size; });
+  bar.querySelectorAll("[data-a=valgteIntern], [data-a=valgteUtelat], [data-a=valgteSlett]").forEach(k => { k.disabled = !valgte.size; });
   const ider = Array.from(document.querySelectorAll("[data-velg]")).map(el => el.dataset.velg);
   bar.querySelector("[data-a=velgAlle]").textContent = ider.length && ider.every(id => valgte.has(id)) ? "Velg ingen" : "Velg alle";
 }
@@ -1330,11 +1334,12 @@ document.getElementById("app").addEventListener("click", e => {
     ider.forEach(id => alle ? valgte.delete(id) : valgte.add(id));
     render();
   }
-  else if (a === "valgteIntern") {
+  else if (a === "valgteIntern" || a === "valgteUtelat") {
+    const kat = a === "valgteIntern" ? "intern" : "utelat";
     let n = 0;
-    state.trans.forEach(t => { if (valgte.has(t.id)) { t.kat = "intern"; t.svart = 1; n++; } });
+    state.trans.forEach(t => { if (valgte.has(t.id)) { t.kat = kat; t.svart = 1; n++; } });
     valgte.clear(); endringer++; lagre(); render();
-    visToast(`${n} transaksjoner er merket som mellom egne kontoer, og telles ikke lenger.`);
+    visToast(kat === "intern" ? `${n} transaksjoner er merket som mellom egne kontoer, og telles ikke lenger.` : `${n} transaksjoner er utelatt. De ligger der fortsatt, men telles ikke.`);
   }
   else if (a === "valgteSlett") {
     const n = state.trans.filter(t => valgte.has(t.id)).length;
