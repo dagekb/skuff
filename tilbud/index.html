@@ -41,6 +41,8 @@
   .sok:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .kjeder { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
   .kjeder button { font: inherit; font-size: .9rem; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); cursor: pointer; }
+  .slag { margin: 0 0 12px; }
+  .slag button { flex: 1 1 auto; }
   .kjeder button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paa); }
   .hint { color: var(--muted); font-size: .82rem; margin: 0 0 14px; }
   .valg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -145,6 +147,11 @@
   <input class="sok" id="sok" type="search" placeholder="Søk etter en vare, f.eks. kaffe" aria-label="Søk etter en vare" autocomplete="off">
   <div class="kjeder" id="kjeder" role="group" aria-label="Velg butikker"></div>
   <p class="hint">Trykk på butikkene du vil se. Valget huskes til neste gang. Bunnpris er ikke med, se nederst.</p>
+  <div class="kjeder slag" id="slag" role="group" aria-label="Velg mat og drikke eller diverse">
+    <button type="button" data-slag="alt">Alt</button>
+    <button type="button" data-slag="mat">Mat og drikke</button>
+    <button type="button" data-slag="diverse">Diverse</button>
+  </div>
   <div class="valg">
     <label class="hel">Vis
       <select id="uke"><option value="na">Tilbud nå</option></select>
@@ -226,7 +233,7 @@
   var el = function (id) { return document.getElementById(id); };
   var MND = ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'];
 
-  var aktive = null, historikk = { varer: {} }, kjedenavn = {}, kjedeinfo = {}, vist = VIS_OM_GANGEN;
+  var aktive = null, historikk = { varer: {} }, kjedenavn = {}, kjedeinfo = {}, slag = 'alt', vist = VIS_OM_GANGEN;
   // Butikkene som er valgt. Tom liste betyr alle. Valget og sorteringen lagres på enheten.
   var valgte = [], sorter = 'navn', varselSok = '';
   // Hva som vises: 'na' (det som gjelder i dag), 'kommende' (tilbud som ikke har begynt) eller mandagen i en tidligere uke.
@@ -295,6 +302,7 @@
       g.rader.push(t);
       g.sok += ' ' + enkel(t.tittel + ' ' + t.vare);
     });
+    ut.forEach(function (g) { g.mat = erMat(g.kat, g.navn); });
     ut = samleVarianter(ut);
     ut.sort(function (a, b) { return a.navn.localeCompare(b.navn, 'nb'); });
     gruppert[vis] = ut;
@@ -304,6 +312,13 @@
   // Varer som egentlig er like, men finnes i flere størrelser, farger eller smaker, samles på ett kort. De må ha samme
   // butikker, pris, førpris og datoer, begynne med samme ord og ha minst halvparten av ordene i navnet felles.
   function rensOrd(o) { return enkel(o).replace(/^[^a-z0-9]+|[^a-z0-9%]+$/g, ''); }
+  // Mat og drikke eller diverse. Kategorien «Barn» har begge deler: barnemat er mat, bleier er diverse.
+  var MATKATEGORIER = ['Frukt og grønt', 'Brød og bakervarer', 'Kjøtt og kylling', 'Fisk og skalldyr', 'Middag', 'Middagstilbehør',
+    'Meieri og egg', 'Ost', 'Pålegg og frokost', 'Drikke', 'Snacks og godteri', 'Baking og kjeks', 'Dessert og is'];
+  function erMat(kat, navn) {
+    if (kat === 'Barn') return !/libero|pampers|bleie|serviett|smokk|flaske|vask|krem|salve|olje|sjampo|shampoo/i.test(navn);
+    return MATKATEGORIER.indexOf(kat) !== -1;
+  }
   function samleVarianter(grupper) {
     var botter = {};
     grupper.forEach(function (g) {
@@ -330,7 +345,7 @@
       };
       return {
         id: k[0].id, navn: deler(k[0], true),
-        kat: (k.filter(function (g) { return g.kat !== 'Annet'; })[0] || k[0]).kat,
+        kat: (k.filter(function (g) { return g.kat !== 'Annet'; })[0] || k[0]).kat, mat: k[0].mat,
         sok: k.map(function (g) { return g.sok; }).join(' '),
         // Kortet viser prisen én gang. Kiloprisen tas bare med når den er lik for alle variantene.
         rader: k[0].rader.map(function (t) {
@@ -700,7 +715,7 @@
     var kat = el('kategori').value;
     function passer(vis) {
       return grupper(vis).filter(function (g) {
-        return (!kat || g.kat === kat) && ord.every(function (o) { return g.sok.indexOf(o) !== -1; });
+        return (!kat || g.kat === kat) && (slag === 'alt' || g.mat === (slag === 'mat')) && ord.every(function (o) { return g.sok.indexOf(o) !== -1; });
       }).map(function (g) {
         var rader = valgte.length ? g.rader.filter(function (t) { return valgte.indexOf(t.kjede) !== -1; }) : g.rader;
         var velg = function (r) { return valgte.length ? r.filter(function (t) { return valgte.indexOf(t.kjede) !== -1; }) : r; };
@@ -732,7 +747,7 @@
     var varer = treff.length + (treff.length === 1 ? ' vare' : ' varer');
     el('antall').textContent = (visning === 'na' ? varer + ' på tilbud'
       : visning === 'kommende' ? varer + ' kommer på tilbud'
-      : varer + ' var på tilbud i uke ' + ukeAv(visning).nr) + (kat ? ' i ' + kat.toLowerCase() : '');
+      : varer + ' var på tilbud i uke ' + ukeAv(visning).nr) + (kat ? ' i ' + kat.toLowerCase() : slag === 'mat' ? ' i mat og drikke' : slag === 'diverse' ? ' i diverse' : '');
 
     // Under «Kommende tilbud» skal det komme fram hvilke kjeder som er med, og hvilke som mangler.
     var boks = el('mangler');
@@ -761,7 +776,7 @@
     // Fra «Tilbud nå» er det en snarvei til de kommende tilbudene som passer med det samme søket, og omvendt.
     var annen = visning === 'na' ? 'kommende' : visning === 'kommende' ? 'na' : '';
     var antallAnnen = annen ? passer(annen).length : 0;
-    el('ogsa').hidden = !antallAnnen || (annen === 'na' && !q && !kat && !valgte.length);
+    el('ogsa').hidden = !antallAnnen || (annen === 'na' && !q && !kat && !valgte.length && slag === 'alt');
     el('ogsa').textContent = annen === 'kommende'
       ? 'Se også ' + antallAnnen + (antallAnnen === 1 ? ' kommende tilbud' : ' kommende tilbud') + ' →'
       : '← ' + antallAnnen + (antallAnnen === 1 ? ' tilbud' : ' tilbud') + ' gjelder nå';
@@ -859,8 +874,27 @@
     });
     oppdater();
 
+    // Kategorilisten følger valget mellom mat og drikke og diverse.
     var kategorier = aktive.kategorier || [];
-    kategorier.forEach(function (k) { var o = lag('option', '', k); o.value = k; el('kategori').appendChild(o); });
+    function visSlag() {
+      [].forEach.call(el('slag').children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-slag') === slag)); });
+      var valgtKat = el('kategori').value;
+      el('kategori').textContent = '';
+      var alle = lag('option', '', slag === 'mat' ? 'All mat og drikke' : slag === 'diverse' ? 'Alt diverse' : 'Alle kategorier');
+      alle.value = '';
+      el('kategori').appendChild(alle);
+      kategorier.filter(function (k) {
+        return slag === 'alt' || k === 'Barn' || (MATKATEGORIER.indexOf(k) !== -1) === (slag === 'mat');
+      }).forEach(function (k) { var o = lag('option', '', k); o.value = k; el('kategori').appendChild(o); });
+      el('kategori').value = valgtKat;
+      if (el('kategori').value !== valgtKat) el('kategori').value = '';
+    }
+    slag = hentHusket('tilbud-slag', 'alt');
+    if (['alt', 'mat', 'diverse'].indexOf(slag) === -1) slag = 'alt';
+    [].forEach.call(el('slag').children, function (b) {
+      b.onclick = function () { slag = b.getAttribute('data-slag'); husk('tilbud-slag', slag); vist = VIS_OM_GANGEN; visSlag(); tegn(); };
+    });
+    visSlag();
     sorter = hentHusket('tilbud-sorter', 'navn');
     if (['navn', 'pris', 'spart'].indexOf(sorter) === -1) sorter = 'navn';
     el('sorter').value = sorter;

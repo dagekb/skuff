@@ -80,6 +80,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Varianter: `samleVarianter()` i `index.html` slår sammen kort for varer som bare skiller seg i størrelse, farge
   eller smak. Kravet er samme butikker, pris, førpris og datoer, samme første ord og minst halvparten av ordene felles.
   Kortet får fellesnavnet og en linje «4 varianter: L · M · S · XL». I vareboksen står hver variant for seg.
+- Mat og drikke eller diverse: tre knapper (Alt, Mat og drikke, Diverse) over kategorivalget, husket i `tilbud-slag`.
+  `MATKATEGORIER` i `index.html` sier hvilke kategorier som er mat. «Barn» deles på varenavnet (barnemat er mat, bleier
+  er diverse), og «Annet» regnes som diverse.
 - Handleliste: i vareboksen kan et tilbud legges i handlelisten med antall. Listen ligger bare i nettleseren
   (localStorage `tilbud-handleliste`), åpnes med knappen «Handleliste», er delt per butikk med omtrentlig sum, og
   varer kan krysses av, deles som tekst eller fjernes. Tilbud som er gått ut, merkes «tilbudet er over».
