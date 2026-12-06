@@ -18,9 +18,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ## Ønskelisten (onskeliste.skuff.no)
 - Ligger i `webhotell/onskeliste/` og kjører på webhotellet hos Domeneshop (PHP + MySQL), ikke på GitHub Pages.
-- Publiseres av `.github/workflows/publiser-onskeliste.yml` (SFTP) når noe under `webhotell/onskeliste/` endres på `main`.
-  Skyøkter når ikke webhotellet direkte. Passord ligger som hemmeligheter i GitHub (`SFTP_USER`, `SFTP_PASSWORD`,
-  `DB_PASSWORD`, valgfri `ADMIN_EPOST`). `_config.php` skrives av arbeidsflyten og skal aldri i git.
+- Publiseres av `.github/workflows/publiser-onskeliste.yml` når noe under `webhotell/onskeliste/` endres på `main`.
+  Webhotellet stenger SFTP for GitHub, så filene sendes som JSON over HTTPS til `oppdater.php`. Den ble lastet opp
+  én gang for hånd og oppdaterer aldri seg selv: endres den, må eieren laste den opp på nytt (Termius på telefonen).
+  Nøkkelen er databasepassordet (hemmeligheten `DB_PASSWORD`, valgfri `ADMIN_EPOST`). Databaseadresse, navn og bruker
+  står fast i `oppdater.php`. `_config.php` skrives av `oppdater.php` på serveren og skal aldri i git.
 - Oppbygging: `index.php` (ruter) → `app/sider/*.php` (én fil per side), `app/lib.php` (database, innlogging, skjemasikring),
   `app/hent.php` (henter produktinfo og bilder; all henting utenfra går gjennom `trygg_hent()` som nekter interne adresser),
   `app/skjema.php` (tabellene; øk `SKJEMA_VERSJON` ved endringer), `app/oppsett.php` (topp og bunn).

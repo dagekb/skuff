@@ -1,8 +1,12 @@
-# Laster opp ønskelisten (webhotell/onskeliste) til webhotellet hos Domeneshop med SFTP.
+# Legger ut ønskelisten (webhotell/onskeliste) på webhotellet hos Domeneshop.
+#
+# Webhotellet stenger SFTP for GitHub sine servere, så filene sendes i stedet over HTTPS
+# til oppdater.php på nettstedet. Den filen må lastes opp én gang for hånd (f.eks. med
+# Termius fra telefonen) til public_html/onskeliste. Deretter går alt av seg selv.
+#
 # Hemmeligheter (Settings → Secrets and variables → Actions):
-#   SFTP_USER, SFTP_PASSWORD – innloggingen til webhotellet
-#   DB_PASSWORD              – passordet til databasen
-#   ADMIN_EPOST (valgfri)    – adressen som får tilbakemeldinger fra skjemaet
+#   DB_PASSWORD           – passordet til databasen (brukes også som nøkkel mot oppdater.php)
+#   ADMIN_EPOST (valgfri) – adressen som får tilbakemeldinger fra skjemaet
 name: Publiser ønskelisten
 
 on:
@@ -21,8 +25,6 @@ permissions:
   contents: read
 
 env:
-  SFTP_HOST: sftp1.no1.essentialhosting.net
-  MAPPE: public_html/onskeliste
   ADRESSE: https://onskeliste.skuff.no
 
 jobs:
@@ -32,96 +34,62 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Sjekk at hemmelighetene er lagt inn
+      - name: Sjekk at hemmeligheten er lagt inn
         env:
-          SFTP_USER: ${{ secrets.SFTP_USER }}
-          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
         run: |
-          mangler=""
-          [ -n "$SFTP_USER" ] || mangler="$mangler SFTP_USER"
-          [ -n "$SFTP_PASSWORD" ] || mangler="$mangler SFTP_PASSWORD"
-          [ -n "$DB_PASSWORD" ] || mangler="$mangler DB_PASSWORD"
-          if [ -n "$mangler" ]; then
-            echo "::error::Mangler hemmeligheter:$mangler. Legg dem inn under Settings → Secrets and variables → Actions."
-            exit 1
-          fi
+          [ -n "$DB_PASSWORD" ] || { echo "::error::Mangler hemmeligheten DB_PASSWORD under Settings → Secrets and variables → Actions."; exit 1; }
 
       - name: Sjekk PHP-filene
         run: |
           for f in $(find webhotell/onskeliste -name '*.php'); do php -l "$f" > /dev/null || exit 1; done
           echo "Alle PHP-filene er uten syntaksfeil."
 
-      - name: Skriv oppsettet (ligger aldri i git)
+      - name: Sjekk at oppdater.php ligger på webhotellet
+        run: |
+          k=$(curl -s -o klar.json -w '%{http_code}' --max-time 30 "$ADRESSE/oppdater.php")
+          if [ "$k" != "200" ] || ! grep -q '"ok": true' klar.json; then
+            echo "::error::Finner ikke oppdater.php på $ADRESSE (HTTP $k). Last opp webhotell/onskeliste/oppdater.php til public_html/onskeliste én gang for hånd."
+            head -c 400 klar.json; exit 1
+          fi
+          cat klar.json
+
+      - name: Send filene til webhotellet
         env:
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           ADMIN_EPOST: ${{ secrets.ADMIN_EPOST }}
         run: |
           python3 - <<'PY'
-          import os
-          def php(s): return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
+          import base64, json, os, re
+          rot = 'webhotell/onskeliste'
+          filer = {}
+          for mappe, _, navn in os.walk(rot):
+              for n in navn:
+                  sti = os.path.relpath(os.path.join(mappe, n), rot).replace(os.sep, '/')
+                  if sti in ('_config.php', 'oppdater.php'):
+                      continue
+                  if re.match(r'^bilder/.+\.(jpg|png|webp|gif)$', sti):
+                      continue
+                  with open(os.path.join(rot, sti), 'rb') as f:
+                      filer[sti] = base64.b64encode(f.read()).decode()
           oppsett = {
-              'db_host': '10.201.61.17', 'db_name': 'db-161000', 'db_user': 'db-161000',
-              'db_pass': os.environ['DB_PASSWORD'],
+              'db_pass': os.environ['DB_PASSWORD'].strip(),
               'base': '/', 'url': os.environ['ADRESSE'],
-              'epost_fra': 'noreply@skuff.no', 'epost_admin': os.environ.get('ADMIN_EPOST', ''),
+              'epost_fra': 'noreply@skuff.no', 'epost_admin': os.environ.get('ADMIN_EPOST', '').strip(),
           }
-          linjer = ',\n'.join(f"    {php(k)} => {php(v)}" for k, v in oppsett.items())
-          with open('webhotell/onskeliste/_config.php', 'w') as f:
-              f.write("<?php\nreturn [\n" + linjer + ",\n];\n")
+          with open('/tmp/pakke.json', 'w') as f:
+              json.dump({'oppsett': oppsett, 'filer': filer}, f)
+          print(f'{len(filer)} filer pakket ({os.path.getsize("/tmp/pakke.json") // 1024} kB)')
           PY
-          php -l webhotell/onskeliste/_config.php > /dev/null
-
-      - name: Last opp med SFTP
-        env:
-          SFTP_USER: ${{ secrets.SFTP_USER }}
-          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-        run: |
-          sudo apt-get install -y -q lftp > /dev/null
-          mkdir -p ~/.ssh && chmod 700 ~/.ssh
-          ssh-keyscan -T 15 "$SFTP_HOST" > ~/.ssh/known_hosts 2> /dev/null
-          [ -s ~/.ssh/known_hosts ] || { echo "::error::Fikk ikke kontakt med $SFTP_HOST."; exit 1; }
-          # Mellomrom og linjeskift som følger med når man limer inn på telefonen, fjernes.
-          rens() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
-          bruker=$(rens "$SFTP_USER"); passord=$(rens "$LFTP_PASSWORD")
-          [ "$bruker" = "$SFTP_USER" ] && [ "$passord" = "$LFTP_PASSWORD" ] || echo "::warning::Fjernet mellomrom eller linjeskift rundt brukernavn eller passord."
-          SFTP_USER=$bruker; export LFTP_PASSWORD=$passord
-          # Prøv innloggingen alene først, så feilmeldingen blir tydelig. Virker ikke SFTP, prøves FTP med kryptering.
-          sudo apt-get install -y -q sshpass > /dev/null
-          echo "Påloggingsmåter serveren tillater:"
-          ssh -v -o BatchMode=yes -o PreferredAuthentications=none -o ConnectTimeout=15 "$SFTP_USER@$SFTP_HOST" true 2>&1 \
-            | grep -i 'authentications that can continue' | sed 's/.*continue: /  /' | sort -u || true
-          if SSHPASS=$passord sshpass -e sftp -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive \
-               -o NumberOfPasswordPrompts=1 -o ConnectTimeout=15 -b /dev/null "$SFTP_USER@$SFTP_HOST" > /dev/null 2> /tmp/sftp.err; then
-            echo "SFTP-innloggingen virker."
-            URL="sftp://$SFTP_HOST"
-          else
-            echo "SFTP avviste innloggingen:"; grep -viE 'warning|known hosts' /tmp/sftp.err | tail -2
-            echo "Prøver FTP med kryptering (TLS) …"
-            if lftp --env-password -u "$SFTP_USER" "ftp://$SFTP_HOST" -e "
-                 set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes;
-                 set net:max-retries 1; set net:timeout 20; set cmd:fail-exit yes;
-                 debug -o /tmp/ftp.dbg 3; cls -1 > /dev/null; bye" > /dev/null 2> /tmp/ftp.err; then
-              echo "FTP-innloggingen virker. Laster opp med FTP."
-              URL="ftp://$SFTP_HOST"
-            else
-              echo "FTP svarte:"; tail -3 /tmp/ftp.err
-              grep -E '^(<---|\*\*\*\*)' /tmp/ftp.dbg 2> /dev/null | grep -v PASS | head -12 || true
-              echo "::error::Webhotellet godtok ikke brukernavnet og passordet. Sjekk SFTP_USER og SFTP_PASSWORD mot e-posten «New Account Information» fra Domeneshop."
-              exit 1
-            fi
+          k=$(curl -s -o svar.json -w '%{http_code}' --max-time 120 \
+                -H 'Content-Type: application/json' --data-binary @/tmp/pakke.json "$ADRESSE/oppdater.php")
+          rm -f /tmp/pakke.json
+          cat svar.json
+          if [ "$k" = "403" ]; then
+            echo "::error::Webhotellet godtok ikke DB_PASSWORD. Sjekk at hemmeligheten er det samme passordet som databasen db-161000 har."
+            exit 1
           fi
-          lftp --env-password -u "$SFTP_USER" "$URL" -e "
-            set cmd:fail-exit yes;
-            set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate yes;
-            set net:max-retries 2; set net:timeout 30;
-            set sftp:auto-confirm no;
-            set sftp:connect-program 'ssh -a -x -o PubkeyAuthentication=no';
-            cls -1 public_html > /dev/null;
-            mirror --reverse --delete --verbose=1 --no-perms \
-              --exclude '^bilder/.+\.(jpg|png|webp|gif)$' \
-              webhotell/onskeliste $MAPPE;
-            bye"
+          [ "$k" = "200" ] || { echo "::error::Opplastingen feilet (HTTP $k)."; exit 1; }
 
       - name: Sjekk at siden svarer
         run: |
