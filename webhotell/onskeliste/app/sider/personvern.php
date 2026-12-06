@@ -21,7 +21,7 @@ $side['tittel'] = 'Personvern og informasjonskapsler';
 <p>Siden bruker bare de informasjonskapslene som trengs for at den skal virke:</p>
 <ul>
 <li><code>onskeliste</code> – holder deg pålogget mens du bruker siden.</li>
-<li><code>ol_husk</code> – «Husk meg»: holder deg pålogget i opptil 90 dager.</li>
+<li><code>ol_husk</code> – «Husk meg»: holder deg pålogget på ønskelisten og sidene på skuff.no (Livsplanleggeren, Matplan og Pengeplanleggeren) i 90 dager etter at du sist var innom.</li>
 <li><code>ol_gjest</code> – husker navnet du registrerer kjøp med når du ikke har bruker, så du kan angre egne kjøp.</li>
 <li><code>ol_tema</code> – husker om du har valgt lys eller mørk modus.</li>
 </ul>

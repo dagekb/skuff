@@ -144,6 +144,9 @@ function bruker(): ?array {
         if ($t && ($b = rad('SELECT * FROM ol_brukere WHERE id = ?', [$t['bruker_id']]))) {
             session_regenerate_id(true);
             $_SESSION['uid'] = (int)$b['id'];
+            // «Husk meg» fornyes hver gang den brukes, så man er innlogget så lenge man er innom minst hver 90. dag.
+            q('UPDATE ol_nokler SET utloper = DATE_ADD(NOW(), INTERVAL 90 DAY) WHERE type = "husk" AND hash = ?', [hash('sha256', (string)$_COOKIE['ol_husk'])]);
+            if (!headers_sent()) sett_kake('ol_husk', (string)$_COOKIE['ol_husk'], 90 * 86400);
         } else {
             sett_kake('ol_husk', '', -1);
         }

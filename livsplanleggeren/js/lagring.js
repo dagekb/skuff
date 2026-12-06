@@ -41,18 +41,18 @@ const SKY = (() => {
   function vis() {
     const el = document.getElementById("sky");
     if (!el) return;
-    const logginn = `<a href="${API}&gjor=logginn">Logg inn</a>`;
+    const logginn = `<a href="${API}&gjor=logginn" data-konto="inn">Logg inn</a>`;
     const tekst = {
       henter: "☁️ Kobler til databasen …",
       ute: `💾 Lagret bare på denne enheten · ${logginn} for å lagre i databasen`,
-      ok: `☁️ Lagret i databasen${navn ? " (" + esc(navn) + ")" : ""}`,
+      ok: `☁️ Lagret i databasen${navn ? " (" + esc(navn) + ")" : ""} · <a href="#" data-konto="ut">Logg ut</a>`,
       lagrer: "☁️ Lagrer i databasen …",
       feil: `⚠️ Ikke lagret i databasen ennå – prøver igjen når nettet er tilbake`
     }[status];
     el.className = "sky " + status;
     el.innerHTML = tekst;
   }
-  function sett(s) { status = s; vis(); }
+  function sett(s) { status = s; vis(); document.dispatchEvent(new Event("sky-status")); }
 
   /* ---------- Hente ---------- */
 
@@ -154,6 +154,9 @@ const SKY = (() => {
         if (meta.ulagret) lagreNaa(); else hent(false);
       }
     });
+    // Logget inn eller ut i Livsplanleggeren (konto.js), her eller i en annen fane: hent på nytt.
+    window.addEventListener("lpl-konto", () => hent(false));
+    window.addEventListener("storage", e => { if (e.key === "lpl_konto") hent(false); });
     window.addEventListener("online", () => { if (status === "feil") { if (meta.ulagret) { sett("ok"); lagreNaa(); } else hent(false); } });
     // Lukkes siden rett etter en endring, sendes den med en gang.
     window.addEventListener("pagehide", () => {
@@ -171,5 +174,5 @@ const SKY = (() => {
     });
   }
 
-  return { start, klar, endret, lagreNaa };
+  return { start, klar, endret, lagreNaa, info: () => ({ status, navn }) };
 })();

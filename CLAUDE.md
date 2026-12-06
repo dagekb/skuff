@@ -156,6 +156,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   og fyller dem: `paminnelser.js` (smarte påminnelser og sesongforslag), `avtaler.js` (avtaler og bursdager), `vaner.js` (vaner
   og mål), `mer.js` (ukesgjennomgang, avslutt dagen, statistikk, Mer-fanen, .ics-eksport og sikkerhetskopi). `start.js` lastes
   sist og tegner. Klassiske skript med felles globale navn: unngå å bruke samme navn to steder.
+- Innlogging: `js/konto.js` lastes på alle tre sidene og gir én innlogging rett på siden (dialog, `lager.php?app=livsplan&gjor=inn`
+  med JSON, og `gjor=ut`). «Husk meg» er alltid på, og `bruker()` i `app/lib.php` fornyer husk-nøkkelen (90 dager) hver gang den
+  brukes. Lenker med `data-konto="inn"`/`"ut"` åpner innlogging/utlogging. Etterpå sender konto.js hendelsen `lpl-konto` (og
+  `lpl_konto` i `localStorage` for andre faner), og alle `lagring.js` henter på nytt. `SKY.info()` gir status og navn.
 - Påminnelser (`lagPaminnelser()`): matplan for denne/neste uke (fra `innst.matplanDag`), handledag, bankfiler for forrige måned
   og overskredet budsjett (via `PENGER`), frister, bursdager (`innst.bursdagVarsel` dager før), avtaler i morgen, barnet kommer,
   fint vær for uteoppgaver, ukesgjennomgang (`innst.gjennomgangDag`) og sesongting (`SESONG`). De forsvinner av seg selv når
@@ -187,6 +191,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   som også er nøkkelen for brukerens egne regler (`state.regler`). Kategorien regnes ut hver gang, så forbedrede regler virker bakover.
 - Betaling av kortregningen fra kontoen og innbetalinger på kortene er «Mellom egne kontoer» og telles ikke (ellers dobbelttelling).
   Kilder har type konto/kort; positive beløp uten regel er inntekt på konto og innbetaling på kort.
+- «Lag budsjett for meg» (`lagBudsjettPlan()`): inntekt og sparebeløp (standard 10 %) inn, budsjett per kategori ut. Faste
+  utgifter (ikke `fleks`) beholdes og rundes opp, strøm etter den dyreste av de siste månedene. Mangler det penger til
+  sparingen, kuttes de fleksible kategoriene etter hvor mye de kan kuttes (`MIN_ANDEL`). Uten data brukes `MAL_ANDEL` av inntekten.
+  `state.plan` = { inntekt, sparing, laget }. Oversikten viser status for budsjettet og sparingen.
 - Samme transaksjon får samme id (kilde, dato, beløp, tekst og løpenummer for like kjøp samme dag), så filer kan legges inn flere ganger.
 - Lagring: `penger_v1` i `localStorage`, og `lager.php?app=penger` når man er logget inn. Transaksjonene er personlige data: aldri
   ekte eksempeldata i repoet.

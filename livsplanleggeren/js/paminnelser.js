@@ -79,6 +79,10 @@ function lagPaminnelser(plan) {
         under: `Legg inn ${MAANED[forrige.getMonth()]} i Pengeplanleggeren, så ser du hva pengene går til og hvor du kan spare.`, lenke: { tekst: "Kom i gang", href: "/pengeplan/" } });
     }
     const st = PENGER.les(), m = PENGER.mnd(fm);
+    if (st && PENGER.mnder().length && !Object.keys(st.budsjett || {}).length) {
+      ut.push({ id: "budsjett-start", pri: 0, ikon: "🧮", tekst: "Sett opp et budsjett",
+        under: "Pengeplanleggeren lager det for deg ut fra det du faktisk bruker, og viser hva som skal til for å spare.", lenke: { tekst: "Lag budsjett", href: "/pengeplan/#budsjett" } });
+    }
     if (st && m && st.budsjett) {
       const over = Object.keys(st.budsjett).filter(k => st.budsjett[k] > 0 && (m.kat[k] || 0) > st.budsjett[k] * 1.05);
       if (over.length) {

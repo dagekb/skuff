@@ -5,6 +5,8 @@
 //   GET  ?app=livsplan&gjor=hent      { innlogget, navn, versjon, data }
 //   POST ?app=livsplan&gjor=lagre     JSON { versjon, data }. 409 hvis den er endret fra en annen enhet i mellomtiden.
 //   GET  ?app=livsplan&gjor=logginn   innlogging og tilbake til siden etterpå.
+//   POST ?app=livsplan&gjor=inn       JSON { epost, passord }: innlogging rett fra siden (Livsplanleggeren). Huskes i 90 dager.
+//   POST ?app=livsplan&gjor=ut        logger ut.
 //
 // Tabellen heter sk_lager, med én rad per bruker og app.
 declare(strict_types=1);
@@ -101,6 +103,35 @@ function sk_lagre(string $app): never {
     sk_json(['ok' => true, 'versjon' => $ny]);
 }
 
+// Innlogging rett fra sidene på skuff.no, så man slipper å gå via ønskelisten. Samme bremser som logginn.php,
+// og «husk meg» alltid på: én innlogging gjelder Livsplanleggeren, Matplan, Pengeplanleggeren og ønskelisten.
+function sk_json_inn(int $maks): array {
+    if (!str_starts_with((string)($_SERVER['CONTENT_TYPE'] ?? ''), 'application/json')) sk_json(['ok' => false, 'feil' => 'Feil format.'], 415);
+    $inn = json_decode((string)file_get_contents('php://input', false, null, 0, $maks), true, 8);
+    return is_array($inn) ? $inn : [];
+}
+function sk_inn(): never {
+    sk_cors(true);
+    $inn = sk_json_inn(4000);
+    $epost = mb_strtolower(mb_substr(trim((string)($inn['epost'] ?? '')), 0, 190));
+    $passord = mb_substr((string)($inn['passord'] ?? ''), 0, 500);
+    if (!bremse('inn|' . $epost, 8, 900) || !bremse('inn-ip|' . ip_hash(), 30, 900)) {
+        sk_json(['ok' => false, 'feil' => 'For mange forsøk. Vent et kvarter og prøv igjen.'], 429);
+    }
+    $b = filter_var($epost, FILTER_VALIDATE_EMAIL) ? rad('SELECT * FROM ol_brukere WHERE epost = ?', [$epost]) : null;
+    if (!$b || $passord === '' || !password_verify($passord, (string)$b['pass_hash'])) {
+        sk_json(['ok' => false, 'feil' => 'Feil e-postadresse eller passord.'], 401);
+    }
+    logg_inn((int)$b['id'], true);
+    sk_json(['ok' => true, 'innlogget' => true, 'navn' => (string)$b['fornavn']]);
+}
+function sk_ut(): never {
+    sk_cors(true);
+    sk_json_inn(100);
+    logg_ut();
+    sk_json(['ok' => true, 'innlogget' => false]);
+}
+
 try {
     $app = (string)($_GET['app'] ?? '');
     $gjor = (string)($_GET['gjor'] ?? '');
@@ -117,6 +148,8 @@ try {
     sk_tabeller();
     if ($gjor === 'hent') sk_hent($app);
     if ($gjor === 'lagre' && er_post()) sk_lagre($app);
+    if ($gjor === 'inn' && er_post()) sk_inn();
+    if ($gjor === 'ut' && er_post()) sk_ut();
     if ($gjor === 'logginn') {
         if (bruker()) redirect(sk_side($app));
         $_SESSION['etter_inn'] = url('lager.php?app=' . $app . '&gjor=tilbake');

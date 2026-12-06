@@ -44,6 +44,7 @@ function migrer(st) {
   if (!Object.keys(st.kilder).length) st.kilder = JSON.parse(JSON.stringify(STANDARD_KILDER));
   st.trans = st.trans.filter(t => t && /^\d{4}-\d\d-\d\d$/.test(t.d) && typeof t.b === "number");
   if (typeof st.del !== "boolean") st.del = true;
+  if (!st.plan || typeof st.plan !== "object" || !(st.plan.inntekt >= 0)) st.plan = null;
   st.v = 1;
   return st;
 }
@@ -94,6 +95,10 @@ if (["oversikt", "inn", "trans", "budsjett"].includes(location.hash.slice(1))) {
   aktivFane = location.hash.slice(1);
   history.replaceState(null, "", location.pathname + location.search);
 }
+window.addEventListener("hashchange", () => {
+  const f = location.hash.slice(1);
+  if (["oversikt", "inn", "trans", "budsjett"].includes(f)) { history.replaceState(null, "", location.pathname + location.search); byttFane(f); }
+});
 let visMnd = startMnd();
 let utkast = [];                       // filer som er lest, men ikke lagret
 let innMnd = forrigeMnd();             // måneden som legges inn
@@ -363,6 +368,10 @@ function visOversikt() {
     <div class="tallboks"><span>Til overs</span><b class="${igjen < 0 ? "darlig" : ""}">${a.inn ? kr(igjen) : "–"}</b>${a.inn > 0 ? `<small class="svak">${Math.round((igjen + a.sparing) / a.inn * 100)} % av inntekten spart</small>` : `<small class="svak">Legg inn brukskontoen for å se inntekten</small>`}</div>
   </section>`;
 
+  html += planStatus(a);
+  if (!Object.keys(state.budsjett).length) html += `<section class="kort"><h2>🧮 Budsjett</h2><p>Vil du at jeg setter opp et budsjett for deg? Det bygger på det du faktisk bruker, og viser hva du må endre for å spare det du ønsker.</p>
+    <div class="knapper"><button type="button" class="knapp primar" data-a="fane" data-fane="budsjett">Lag budsjett for meg</button></div></section>`;
+
   // Tips
   const t = tips(visMnd);
   if (t.length) {
@@ -622,6 +631,114 @@ function settKategori(id, kat) {
   lagre(); render();
 }
 
+/* ---------------- Budsjettplan («Lag budsjett for meg») ---------------- */
+
+// Hvor langt ned en fleksibel kategori kan kuttes (andel av det man pleier å bruke).
+const MIN_ANDEL = { dagligvarer: 0.85, hjem: 0.6, fritid: 0.6, klaer: 0.5, vipps: 0.6, kontanter: 0.5, abonnement: 0.5, annet: 0.6,
+  gebyr: 0.3, mat_ute: 0.35, kafe: 0.35, netthandel: 0.4, alkohol: 0.4, reise: 0.4 };
+// Fordeling av inntekten når det ikke er lagt inn noen måneder ennå (vanlige tommelfingerregler).
+const MAL_ANDEL = { bolig: .30, dagligvarer: .12, transport: .09, strom: .04, telefon: .02, forsikring: .03, barn: .05, helse: .02,
+  abonnement: .015, mat_ute: .03, kafe: .01, klaer: .03, hjem: .03, fritid: .03, annet: .025 };
+let planInntekt = null, planSpar = null;   // det man har skrevet inn, før budsjettet tas i bruk
+const rund100 = n => Math.round(n / 100) * 100;
+
+// Snitt for de (inntil) tre siste månedene som er lagt inn.
+function grunnlag() {
+  const mnder = mnderMedData().slice(-3), snitt = {};
+  let inn = 0, sparing = 0;
+  mnder.forEach(m => {
+    const a = analyse(m);
+    inn += a.inn / mnder.length; sparing += a.sparing / mnder.length;
+    for (const k in a.perKat) snitt[k] = (snitt[k] || 0) + a.perKat[k].sum / mnder.length;
+  });
+  return { mnder, snitt, inn, sparing };
+}
+function planStandard() {
+  const g = grunnlag(), p = state.plan || {};
+  const inntekt = planInntekt ?? p.inntekt ?? rund100(g.inn);
+  const spar = planSpar ?? p.sparing ?? Math.max(rund100(g.sparing), rund100(inntekt * 0.1));
+  return { inntekt, spar };
+}
+
+// Faste utgifter beholdes som de er. Det som trengs for å nå sparebeløpet, tas fra de fleksible kategoriene,
+// mest fra det som er lettest å kutte (restaurant, netthandel …) og lite fra dagligvarer.
+function lagBudsjettPlan(inntekt, spar) {
+  const g = grunnlag(), utg = KATEGORIER.filter(k => k.slag === "utgift");
+  let linjer, kuttet = false;
+  if (!g.mnder.length) {
+    linjer = utg.filter(k => MAL_ANDEL[k.id]).map(k => ({ kat: k.id, snitt: null, belop: rund100(inntekt * MAL_ANDEL[k.id]), fast: !k.fleks }));
+  } else {
+    linjer = utg.filter(k => (g.snitt[k.id] || 0) >= 50).map(k => ({ kat: k.id, snitt: g.snitt[k.id], belop: g.snitt[k.id], fast: !k.fleks }));
+    // Strømmen stiger mot vinteren: budsjetter med den dyreste av de siste månedene.
+    const strom = linjer.find(l => l.kat === "strom");
+    if (strom) strom.snitt = Math.max(strom.snitt, ...g.mnder.map(m => (analyse(m).perKat.strom || {}).sum || 0));
+    const fleks = linjer.filter(l => !l.fast);
+    const faste = linjer.filter(l => l.fast).reduce((x, l) => x + Math.ceil(l.snitt / 100) * 100, 0);
+    const mangler = fleks.reduce((x, l) => x + l.snitt, 0) - (inntekt - spar - faste);
+    if (mangler > 0) {
+      kuttet = true;
+      const kan = fleks.map(l => l.snitt * (1 - (MIN_ANDEL[l.kat] ?? 0.5)));
+      const andel = Math.min(1, mangler / (kan.reduce((a, b) => a + b, 0) || 1));
+      fleks.forEach((l, i) => { l.belop = l.snitt - kan[i] * andel; });
+    }
+    // Faste utgifter rundes opp. Det fleksible rundes ned når det må kuttes, ellers til nærmeste hundrelapp.
+    linjer.forEach(l => { l.belop = l.fast ? Math.ceil(l.snitt / 100) * 100 : Math.max(100, (kuttet ? Math.floor : Math.round)(l.belop / 100) * 100); });
+  }
+  const sum = linjer.reduce((x, l) => x + l.belop, 0);
+  return { linjer, sum, kuttet, rest: inntekt - spar - sum, utenData: !g.mnder.length, faste: linjer.filter(l => l.fast).reduce((x, l) => x + l.belop, 0) };
+}
+
+function planKort() {
+  const { inntekt, spar } = planStandard();
+  const plan = inntekt > 0 ? lagBudsjettPlan(inntekt, spar) : null;
+  const pst = inntekt > 0 ? Math.round(spar / inntekt * 100) : 0;
+  let html = `<section class="kort plan">
+    <h2>🧮 Lag budsjett for meg</h2>
+    <p class="svak liten">${grunnlag().mnder.length ? `Bygger på det du har brukt de siste ${grunnlag().mnder.length === 1 ? "måneden" : grunnlag().mnder.length + " månedene"}. Faste utgifter beholdes, og det som trengs for å spare, tas mest fra det som er lettest å kutte.` : "Du har ikke lagt inn noen måneder ennå, så forslaget bygger på vanlige tommelfingerregler. Det blir mer treffsikkert når du har lagt inn noen måneder."}</p>
+    <div class="plan-felt">
+      <label>Inntekt etter skatt per måned <input class="felt" type="number" inputmode="numeric" min="0" step="500" data-c="planInntekt" value="${inntekt || ""}" placeholder="F.eks. 35000"></label>
+      <label>Spare per måned <input class="felt" type="number" inputmode="numeric" min="0" step="100" data-c="planSpar" value="${spar || 0}"></label>
+    </div>
+    <div class="forslag-rad">${[0, 5, 10, 15, 20].map(p => `<button type="button" data-a="planPst" data-p="${p}" aria-pressed="${inntekt > 0 && pst === p}">${p} %</button>`).join("")}</div>`;
+  if (!plan) return html + `<p class="svak">Skriv inn inntekten din, så setter jeg opp budsjettet.</p></section>`;
+
+  const kutt = plan.linjer.filter(l => l.snitt != null && l.snitt - l.belop >= 100).sort((a, b) => (b.snitt - b.belop) - (a.snitt - a.belop));
+  const kuttSum = kutt.reduce((x, l) => x + l.snitt - l.belop, 0);
+  html += `<div class="plan-sum">
+      <div><span>Faste utgifter</span><b>${kr(plan.faste)}</b></div>
+      <div><span>Fleksibelt forbruk</span><b>${kr(plan.sum - plan.faste)}</b><small>ca. ${kr((plan.sum - plan.faste) * 12 / 52)} i uken</small></div>
+      <div><span>Sparing</span><b>${kr(spar)}</b><small>${pst} % av inntekten</small></div>
+      <div class="${plan.rest < 0 ? "darlig" : "bra"}"><span>${plan.rest < 0 ? "Mangler" : "Til overs"}</span><b>${kr(Math.abs(plan.rest))}</b></div>
+    </div>`;
+  if (plan.rest < -100) html += `<p class="advarsel">⚠️ Det går ikke helt opp, selv med kutt. Senk sparebeløpet, eller se på de faste utgiftene (strøm, forsikring, abonnementer og lån kan ofte reforhandles).</p>`;
+  else if (plan.rest > 300) html += `<p class="svak liten">💡 ${kr(plan.rest)} er ikke fordelt. La dem stå som buffer på brukskontoen, eller spar dem også.
+    <button type="button" class="lenkeknapp" data-a="sparRest" data-n="${Math.floor(plan.rest / 100) * 100}">Spar ${kr(Math.floor(plan.rest / 100) * 100)} til</button></p>`;
+  if (plan.kuttet && kuttSum >= 100) html += `<p>For å nå sparemålet bruker du ${kr(kuttSum)} mindre i måneden enn nå, mest på ${kutt.slice(0, 3).map(l => `${KAT[l.kat].navn.toLowerCase()} (−${kr(l.snitt - l.belop)})`).join(", ")}.</p>`;
+  html += `<ul class="plan-liste">${plan.linjer.sort((a, b) => b.belop - a.belop).map(l => {
+    const d = l.snitt != null ? l.belop - l.snitt : 0;
+    return `<li><span>${KAT[l.kat].ikon} ${esc(KAT[l.kat].navn)}${l.snitt != null ? `<small class="svak">snitt ${kr(l.snitt)}${l.fast ? " · fast" : ""}</small>` : ""}</span>
+      <b>${kr(l.belop)}${Math.abs(d) >= 100 && !l.fast ? ` <small class="${d < 0 ? "bra" : "darlig"}">${d < 0 ? "−" : "+"}${kr(Math.abs(d))}</small>` : ""}</b></li>`;
+  }).join("")}</ul>
+    <div class="knapper"><button type="button" class="knapp primar" data-a="brukPlan">✓ Bruk dette budsjettet</button></div>
+    ${state.plan ? `<p class="svak liten">Budsjettet ble sist satt opp ${state.plan.laget ? new Date(state.plan.laget + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "long" }) : ""}. Lag det på nytt når inntekten eller utgiftene endrer seg.</p>` : ""}
+  </section>`;
+  return html;
+}
+
+// Status for budsjettet i oversikten
+function planStatus(a) {
+  const tot = Object.values(state.budsjett).reduce((s, b) => s + (b || 0), 0);
+  if (!tot) return "";
+  const p = state.plan, brukt = KATEGORIER.filter(k => k.slag === "utgift").reduce((s, k) => s + ((a.perKat[k.id] || {}).sum || 0), 0);
+  const over = KATEGORIER.filter(k => state.budsjett[k.id] && ((a.perKat[k.id] || {}).sum || 0) > state.budsjett[k.id] * 1.05);
+  const andel = Math.min(1.2, brukt / tot);
+  return `<section class="kort planstatus"><h2>🧮 Budsjettet</h2>
+    <p>Brukt <b>${kr(brukt)}</b> av <b>${kr(tot)}</b>${p && p.sparing ? ` · spart <b>${kr(a.sparing)}</b> av <b>${kr(p.sparing)}</b>${a.sparing >= p.sparing ? " ✓" : ""}` : ""}</p>
+    <div class="b-spor"><span class="${andel > 1 ? "over" : ""}" style="width:${Math.min(100, andel * 100).toFixed(1)}%"></span></div>
+    <p class="svak liten">${over.length ? `Over budsjettet: ${over.map(k => KAT[k.id].navn.toLowerCase()).join(", ")}.` : "Innenfor budsjettet i alle kategorier. Bra!"} <button type="button" class="lenkeknapp" data-a="fane" data-fane="budsjett">Se budsjettet →</button></p>
+  </section>`;
+}
+
 /* ---------------- Visning: Budsjett ---------------- */
 
 function budsjettForslag(k) {
@@ -637,12 +754,12 @@ function visBudsjett() {
   const kats = KATEGORIER.filter(k => k.slag === "utgift");
   const brukte = kats.filter(k => (a.perKat[k.id] || {}).sum > 0 || state.budsjett[k.id] || budsjettForslag(k.id));
   const total = Object.values(state.budsjett).reduce((s, b) => s + (b || 0), 0);
-  return mndVelger() + `
+  return planKort() + mndVelger() + `
   <section class="kort">
-    <h2>Budsjett per måned</h2>
-    <p class="svak liten">Forslaget er snittet for de siste tre månedene, og 10 % lavere for det som er lett å kutte. Endre tallene som du vil.</p>
+    <h2>Juster budsjettet selv</h2>
+    <p class="svak liten">Endre tallene som du vil. Det grå tallet i feltet er snittet for de siste tre månedene, 10 % lavere for det som er lett å kutte.</p>
     ${total ? `<p>Totalt budsjett: <b>${kr(total)}</b> · brukt i ${mndNavn(visMnd).split(" ")[0]}: <b>${kr(a.utgifter)}</b></p>` : ""}
-    <div class="knapper"><button type="button" class="knapp" data-a="brukForslag">Bruk forslagene</button>${total ? `<button type="button" class="knapp" data-a="tomBudsjett">Fjern budsjettet</button>` : ""}</div>
+    ${total ? `<div class="knapper"><button type="button" class="knapp" data-a="tomBudsjett">Fjern budsjettet</button></div>` : ""}
     <ul class="budsjett">${(brukte.length ? brukte : kats).map(k => {
       const brukt = (a.perKat[k.id] || {}).sum || 0, b = state.budsjett[k.id] || 0, f = budsjettForslag(k.id);
       return `<li>
@@ -715,11 +832,22 @@ document.getElementById("app").addEventListener("click", e => {
     delete state.kilder[b.dataset.k];
     lagre(); render();
   }
-  else if (a === "brukForslag") {
-    KATEGORIER.filter(k => k.slag === "utgift").forEach(k => { const f = budsjettForslag(k.id); if (f && !state.budsjett[k.id]) state.budsjett[k.id] = f; });
-    lagre(); render();
+  else if (a === "planPst") {
+    const { inntekt } = planStandard();
+    planSpar = rund100(inntekt * +b.dataset.p / 100);
+    render();
   }
-  else if (a === "tomBudsjett") { if (confirm("Fjerne hele budsjettet?")) { state.budsjett = {}; lagre(); render(); } }
+  else if (a === "sparRest") { planSpar = planStandard().spar + +b.dataset.n; render(); }
+  else if (a === "brukPlan") {
+    const { inntekt, spar } = planStandard(), plan = lagBudsjettPlan(inntekt, spar);
+    state.budsjett = {};
+    plan.linjer.forEach(l => { if (l.belop > 0) state.budsjett[l.kat] = l.belop; });
+    state.plan = { inntekt, sparing: spar, laget: new Date().toISOString().slice(0, 10) };
+    planInntekt = planSpar = null;
+    lagre(); render();
+    visToast("Budsjettet er satt opp. Oversikten viser hvordan det går hver måned.");
+  }
+  else if (a === "tomBudsjett") { if (confirm("Fjerne hele budsjettet?")) { state.budsjett = {}; state.plan = null; lagre(); render(); } }
 });
 
 document.getElementById("app").addEventListener("change", e => {
@@ -743,6 +871,8 @@ document.getElementById("app").addEventListener("change", e => {
   else if (c === "alleFraSted") alleFraSted = el.checked;
   else if (c === "del") { state.del = el.checked; lagre(); }
   else if (c === "kat") { settKategori(el.dataset.id, el.value); return; }
+  else if (c === "planInntekt") planInntekt = Math.max(0, Math.round(+el.value || 0));
+  else if (c === "planSpar") planSpar = Math.max(0, Math.round(+el.value || 0));
   else if (c === "budsjett") {
     const v = Math.max(0, Math.round(+el.value || 0));
     if (v) state.budsjett[el.dataset.kat] = v; else delete state.budsjett[el.dataset.kat];

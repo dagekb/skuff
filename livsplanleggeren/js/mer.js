@@ -107,10 +107,23 @@ function friskhet(o) {
 
 /* ---------------- Fane: Mer ---------------- */
 
+// Innlogging: én for hele Livsplanleggeren og ønskelisten (se konto.js)
+function kontoKort() {
+  const i = typeof SKY !== "undefined" && SKY.info ? SKY.info() : { status: "ute" };
+  if (i.status === "henter") return "";
+  if (i.status === "ute") return `<section class="kort konto"><h2>👤 Logg inn</h2>
+    <p>Logg inn én gang, så lagres dagene, matplanen og pengene i databasen og følger deg på alle enhetene dine. Du forblir innlogget.</p>
+    <div class="knapper"><button type="button" class="knapp primar" data-konto="inn">Logg inn</button></div></section>`;
+  return `<section class="kort konto"><h2>👤 ${i.navn ? esc(i.navn) : "Innlogget"}</h2>
+    <p class="svak">Du er logget inn i hele Livsplanleggeren og på ønskelisten, og forblir innlogget på denne enheten.</p>
+    <div class="knapper"><button type="button" class="knapp" data-konto="ut">Logg ut</button></div></section>`;
+}
+document.addEventListener("sky-status", () => { if (aktivFane === "mer") render(); });
+
 function visMerFane() {
   const flis = (href, ikon, navn, under, data) => `<a class="flis" href="${href}" ${data || ""}><span>${ikon}</span><b>${navn}</b><small>${under}</small></a>`;
   const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent), app = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  return `
+  return kontoKort() + `
   <div class="fliser">
     ${flis("#mal", "🎯", "Mål og vaner", `${state.mal.length} mål · ${state.vaner.length} vaner`)}
     ${flis("#avtaler", "📅", "Avtaler og bursdager", `${state.avtaler.filter(a => a.type !== "bursdag").length} avtaler · ${state.avtaler.filter(a => a.type === "bursdag").length} bursdager`)}
