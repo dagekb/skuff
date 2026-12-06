@@ -158,6 +158,68 @@ const TILBUD = (() => {
   function kortDato(s) { const d = dato(s); return d ? d.getDate() + ". " + MND[d.getMonth()] : ""; }
   function kort(t) { return navnPa(t.kjede) + " " + prisTekst(t); }
 
+  /* ---------- Hvor mye man sparer ---------- */
+
+  // Andelen som spares på et tilbud. Coop og Kiwi oppgir det sjelden, og da regnes det med ANTATT.
+  const ANTATT = 0.15;
+  function andel(t) {
+    let a = null;
+    if (typeof t.spart === "number" && t.spart > 0) a = t.spart / 100;
+    else {
+      const m = /-\s*(\d{1,2})\s*%/.exec(t.pristekst || "");
+      if (m) a = Number(m[1]) / 100;
+      else if (t.for && typeof t.pris === "number") a = 1 - t.pris / ((t.antall || 1) * t.for);
+    }
+    if (!(a > 0)) return null;
+    // «3 for 2» lønner seg bare om man trenger flere. Regn bare med halve rabatten.
+    if (t.antall > 1 || /^\s*\d+\s*for\s*\d/i.test(t.pristekst || "")) a /= 2;
+    return Math.min(a, 0.7);
+  }
+  // Det tilbudet som gir mest rabatt. Er rabatten ukjent, regnes det som ANTATT.
+  function beste(liste) {
+    let b = null, ba = -1;
+    for (const t of liste) {
+      const a = andel(t), v = a == null ? ANTATT - 0.001 : a;
+      if (v > ba || (v === ba && prisTall(t) < prisTall(b))) { ba = v; b = t; }
+    }
+    return b;
+  }
+  // Kroner spart på en mengde av en matvare, regnet fra planleggerens vanlige pris.
+  function sparPaVare(id, mengde, liste) {
+    const t = beste(liste);
+    if (!t) return { kr: 0, t: null, antatt: false };
+    const a = andel(t);
+    return { kr: INGREDIENSER[id].pris * mengde * (a == null ? ANTATT : a), t, antatt: a == null };
+  }
+  function sparRett(r, mon) {
+    let kr = 0;
+    for (const [id, q] of ingFor(r)) {
+      const l = forVare(id, mon);
+      if (l.length) kr += sparPaVare(id, q * PERS(), l).kr;
+    }
+    return kr;
+  }
+  function sparTekst(n) { return n >= 5 ? "spar ca. " + Math.round(n) + " kr" : ""; }
+
+  // Mengden av hver matvare i ukens plan, som i handlelisten.
+  function mengder(uke) {
+    const map = {};
+    uke.days.forEach((d, i) => {
+      if (!dagTellesMed(uke, i)) return;
+      for (const slot of SLOTS) {
+        const r = oppskrift(d[slot]);
+        if (r) for (const [id, q] of ingFor(r)) map[id] = (map[id] || 0) + q * PERS();
+      }
+    });
+    return map;
+  }
+  function ukeSpar(uke) {
+    const map = mengder(uke);
+    let kr = 0;
+    for (const id in map) { const l = forVare(id); if (l.length) kr += sparPaVare(id, map[id], l).kr; }
+    return kr;
+  }
+
   // Linje under et måltid: «🏷️ Kjøttdeig: Joker 59,90 · Løk: Kiwi 9,90»
   function linje(r) {
     if (!r) return "";
@@ -165,11 +227,12 @@ const TILBUD = (() => {
     if (!ids.length) return "";
     const hoved = ids.filter(id => erHoved(r, id));
     const rekke = hoved.concat(ids.filter(id => !hoved.includes(id))).slice(0, 3);
-    return `<p class="m-tilbud">🏷️ ${rekke.map(id => `<button class="lenkeknapp" onclick="visMatvare('${id}')">${esc(INGREDIENSER[id].navn)}</button>: ${esc(kort(forVare(id)[0]))}`).join(" · ")}${ids.length > 3 ? ` · +${ids.length - 3}` : ""}</p>`;
+    const spar = sparTekst(sparRett(r));
+    return `<p class="m-tilbud">🏷️ ${rekke.map(id => `<button class="lenkeknapp" onclick="visMatvare('${id}')">${esc(INGREDIENSER[id].navn)}</button>: ${esc(kort(beste(forVare(id))))}`).join(" · ")}${ids.length > 3 ? ` · +${ids.length - 3}` : ""}${spar ? ` <span class="m-spar">💰 ${spar}</span>` : ""}</p>`;
   }
   function merke(id) {
     const l = forVare(id);
-    return l.length ? `<span class="tilbudsmerke" title="${esc(l.length + " tilbud denne uken")}">🏷️ ${esc(kort(l[0]))}</span>` : "";
+    return l.length ? `<span class="tilbudsmerke" title="${esc(l.length + " tilbud denne uken")}">🏷️ ${esc(kort(beste(l)))}</span>` : "";
   }
   function tittel(t) {
     const navn = t.vare && t.vare.toLowerCase().indexOf(t.tittel.toLowerCase().split(" ")[0]) === -1 && !/[*\/]/.test(t.tittel) ? t.tittel + " – " + t.vare : (t.vare || t.tittel);
@@ -193,15 +256,147 @@ const TILBUD = (() => {
         Tilbudene for neste uke kommer i løpet av søndag og mandag.</p>
         <p><button class="lenkeknapp" onclick="TILBUD.visValg()">Velg butikker</button></p></section>`;
     }
+    const uke = hentUke(ukeKey(visMandag));
+    let spar = "";
+    if (uke) {
+      const total = ukeSpar(uke);
+      let kupp = null;
+      uke.days.forEach((d, i) => {
+        const r = dagTellesMed(uke, i) && oppskrift(d.middag);
+        if (r) { const kr = sparRett(r); if (!kupp || kr > kupp.kr) kupp = { r, kr, i }; }
+      });
+      if (total >= 5) spar = `<p class="tb-spar">💰 Tilbudene sparer deg for ca. <strong>${Math.round(total)} kr</strong> denne uken.</p>`;
+      if (kupp && kupp.kr >= 10) spar += `<p class="tb-kupp">🏆 Ukens kupp: <button class="lenkeknapp" onclick="visOppskrift('${kupp.r.id}')">${esc(kupp.r.navn)}</button>
+        (${DAGNAVN[kupp.i].toLowerCase()}, ${sparTekst(kupp.kr)})</p>`;
+    }
     return `<section class="tilbudsboks">
+      ${nyeAviser()}
       <p>🏷️ <strong>${hoved.length} middagsvarer</strong> er på tilbud denne uken hos ${esc(butikker)}.
         Når du genererer, bygges middagene på dem.</p>
+      ${spar}
       <div class="tb-knapper">
         <button onclick="TILBUD.visMiddager()">🍽️ Middager med tilbudsvarer</button>
         <button onclick="TILBUD.visValg()">🏪 Velg butikker</button>
         <a class="knapplenke" href="../tilbud/">Alle tilbud ↗</a>
       </div>
     </section>`;
+  }
+
+  // Fredag til søndag: er neste ukes kundeaviser kommet, foreslås det å planlegge neste uke.
+  function nyeAviser() {
+    const iDagMon = mandag(iDag());
+    if (datoNokkel(visMandag) !== datoNokkel(iDagMon) || [1, 2, 3, 4].includes(new Date().getDay())) return "";
+    const neste = slutten(iDagMon);
+    neste.setDate(neste.getDate() + 1);
+    const valgt = valgteKjeder();
+    const kjeder = [...new Set((aktive.tilbud || [])
+      .filter(t => valgt.includes(t.kjede) && dato(t.start) && dato(t.start) >= neste).map(t => t.kjede))];
+    if (!kjeder.length) return "";
+    const { uke: nr } = ukeInfo(neste);
+    return `<p class="tb-nytt">📰 Kundeavisene for uke ${nr} er kommet fra ${esc(kjeder.map(navnPa).join(", "))}.
+      <button class="lenkeknapp" onclick="nesteUke()">Planlegg neste uke →</button></p>`;
+  }
+
+  /* ---------- Hvor lønner det seg å handle? ---------- */
+
+  let ruteValg = 0;
+  // For ukens handleliste: hva man sparer i hver butikk, og i de to butikkene som sammen gir mest.
+  function butikkvalg(uke) {
+    const map = mengder(uke), kart = forUke(visMandag), per = {};
+    for (const id in map) {
+      const l = kart[id];
+      if (!l) continue;
+      for (const k of new Set(l.map(t => t.kjede))) {
+        const sp = sparPaVare(id, map[id], l.filter(t => t.kjede === k));
+        const p = per[k] = per[k] || { kjeder: [k], kr: 0, varer: [] };
+        p.kr += sp.kr;
+        p.varer.push({ id, t: sp.t, kr: sp.kr });
+      }
+    }
+    const enkelt = Object.values(per).sort((a, b) => b.kr - a.kr);
+    let par = null;
+    const topp = enkelt.slice(0, 6);
+    for (let i = 0; i < topp.length; i++) for (let j = i + 1; j < topp.length; j++) {
+      const beste = {};
+      for (const v of topp[i].varer.concat(topp[j].varer)) if (!beste[v.id] || v.kr > beste[v.id].kr) beste[v.id] = v;
+      const varer = Object.values(beste), kr = varer.reduce((s, v) => s + v.kr, 0);
+      if (!par || kr > par.kr) par = { kjeder: [topp[i].kjeder[0], topp[j].kjeder[0]], kr, varer };
+    }
+    const ruter = enkelt.slice(0, 3);
+    // To butikker vises bare når det lønner seg merkbart mer enn den beste alene.
+    if (par && enkelt[0] && par.kr - enkelt[0].kr >= Math.max(25, enkelt[0].kr * 0.2)) ruter.push(par);
+    return ruter;
+  }
+
+  function butikkboks(uke) {
+    if (!paa() || !uke) return "";
+    const ruter = butikkvalg(uke);
+    if (!ruter.length || ruter[0].kr < 5) return "";
+    if (ruteValg >= ruter.length) ruteValg = 0;
+    const valgt = ruter[ruteValg];
+    const navn = r => r.kjeder.map(navnPa).join(" + ");
+    const valg = ruter.map((r, i) => `<button class="valgchip ${i === ruteValg ? "valgt" : ""}" onclick="TILBUD.velgRute(${i})">
+      ${i === 0 ? "🥇 " : r.kjeder.length > 1 ? "🔀 " : ""}${esc(navn(r))} <span class="chip-antall">ca. ${Math.round(r.kr)} kr</span></button>`).join("");
+    const varer = valgt.varer.slice().sort((a, b) => b.kr - a.kr).map(v => `<li>
+      <span>${esc(INGREDIENSER[v.id].navn)}</span>
+      <span class="liten">${esc(navnPa(v.t.kjede))}: ${esc(tittel(v.t))}</span>
+      <span class="tb-pris">${esc(prisTekst(v.t))}</span></li>`).join("");
+    return `<section class="butikkboks">
+      <h3>🛒 Hvor lønner det seg å handle denne uken?</h3>
+      <p class="liten">Regnet ut fra tilbudene på varene i handlelisten.</p>
+      <div class="typevalg-gruppe">${valg}</div>
+      <p>${valgt.varer.length} varer på tilbud hos ${esc(navn(valgt))} – du sparer ca. <strong>${Math.round(valgt.kr)} kr</strong>.</p>
+      <details><summary>Se hvilke varer</summary><ul class="tb-liste tb-rute">${varer}</ul></details>
+      <div class="tb-knapper">
+        <button class="primar" onclick="TILBUD.tilHandlelisten()">📝 Legg varene i handlelisten på Tilbud</button>
+        <button onclick="TILBUD.brukRute()">🔄 Lag uken med bare ${esc(navn(valgt))}</button>
+      </div>
+    </section>`;
+  }
+  function velgRute(i) { ruteValg = i; render(); }
+  function valgtRute() {
+    const uke = hentUke(ukeKey(visMandag));
+    return uke ? butikkvalg(uke)[ruteValg] : null;
+  }
+
+  // Legger de valgte tilbudsvarene i handlelisten på tilbudssiden (samme nettleser, nøkkel tilbud-handleliste).
+  function tilHandlelisten() {
+    const rute = valgtRute();
+    if (!rute) return;
+    let liste = [];
+    try { liste = JSON.parse(localStorage.getItem("tilbud-handleliste")) || []; } catch (e) {}
+    if (!Array.isArray(liste)) liste = [];
+    let nye = 0;
+    for (const { t } of rute.varer) {
+      if (liste.some(x => x.kjede === t.kjede && x.id === t.id)) continue;
+      let pris = typeof t.pris === "number" ? t.pris : null, antall = t.antall || 1;
+      const m = pris == null && /^(\d+) for (\d+,\d\d)$/.exec(t.pristekst || "");
+      if (m) { pris = Number(m[2].replace(",", ".")); antall = Number(m[1]); }
+      liste.push({ kjede: t.kjede, id: t.id, navn: t.vare || t.tittel, pristekst: t.pristekst, pris, antall,
+        stk: t.stk || null, enhet: t.enhet || "", tom: t.tom || null, start: t.start || null, n: 1, ferdig: false });
+      nye++;
+    }
+    localStorage.setItem("tilbud-handleliste", JSON.stringify(liste));
+    document.getElementById("modal-innhold").innerHTML = `
+      <h2>📝 Lagt i handlelisten</h2>
+      <p>${nye ? `${nye} ${nye === 1 ? "vare" : "varer"} fra ${esc(rute.kjeder.map(navnPa).join(" og "))} er lagt i handlelisten på Tilbud-siden.`
+        : "Varene lå allerede i handlelisten på Tilbud-siden."}
+        Der ser du butikk, pris og hvor mange, og kan krysse av mens du handler.</p>
+      <div class="modal-knapper">
+        <button onclick="lukkModal()">Lukk</button>
+        <a class="knapplenke primar-lenke" href="../tilbud/?liste">Åpne handlelisten →</a>
+      </div>`;
+    document.getElementById("modal-overlay").hidden = false;
+  }
+  // Bare tilbud fra butikken(e) i ruten, og uken lages på nytt.
+  function brukRute() {
+    const rute = valgtRute();
+    if (!rute) return;
+    innst().tilbudKjeder = rute.kjeder.slice();
+    ukeCache.nokkel = "";
+    ruteValg = 0;
+    lagre();
+    bekreftGenererUke();
   }
 
   /* ---------- Velg butikker ---------- */
@@ -329,6 +524,7 @@ const TILBUD = (() => {
         <button class="fk-navn lenkeknapp" onclick="visOppskrift('${r.id}')">${erFavoritt(r.id) ? "⭐ " : ""}${esc(r.navn)}</button>
         <span class="fk-ing">${esc(hovedIng)}</span>
         <span class="fk-meta"><span class="fk-pris">≈ ${fmtPris(prisFor(r))}</span>
+          ${sparTekst(sparRett(r)) ? `<span class="m-spar">💰 ${sparTekst(sparRett(r))}</span>` : ""}
           <span class="fk-dekning">⚡ ${Math.round(energiFor(r))} kcal</span>
           <span class="fk-dekning">${vanskelighet(r).ikon} ${vanskelighet(r).navn}</span></span>
         <span class="tb-dager"><span class="liten">Legg på:</span> ${dagValg(r.id)}</span>
@@ -384,6 +580,7 @@ const TILBUD = (() => {
   return {
     klar, paa, forUke, forVare, harUke, varerI, hovedvarer, middagsutvalg, erMiddag,
     linje, merke, ukeboks, innstillingsboks, visValg, velgKjede, slaPaa,
+    sparRett, sparTekst, butikkboks, velgRute, tilHandlelisten, brukRute,
     visMiddager, velgVare, andreForslag, leggPaa, matvaredel
   };
 })();

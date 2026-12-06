@@ -891,7 +891,7 @@ function tegnBytt() {
     return `<button class="forslag-kort" onclick="velgByttRett('${r.id}')">
       <span class="fk-navn">${erFavoritt(r.id) ? "⭐ " : ""}${TYPEIKON[r.type]} ${esc(r.navn)}</span>
       <span class="fk-ing">${esc(hovedIng)}</span>
-      ${TILBUD.varerI(r).length ? `<span class="fk-tilbud">🏷️ På tilbud: ${esc(TILBUD.varerI(r).map(x => INGREDIENSER[x].navn).join(", "))}</span>` : ""}
+      ${TILBUD.varerI(r).length ? `<span class="fk-tilbud">🏷️ På tilbud: ${esc(TILBUD.varerI(r).map(x => INGREDIENSER[x].navn).join(", "))}${TILBUD.sparTekst(TILBUD.sparRett(r)) ? " · 💰 " + TILBUD.sparTekst(TILBUD.sparRett(r)) : ""}</span>` : ""}
       <span class="fk-meta"><span class="fk-pris">≈ ${fmtPris(prisFor(r))}</span>
       <span class="fk-dekning">⚡ ${Math.round(energiFor(r))} kcal</span>
       <span class="fk-dekning">+${gevinst} % dekning</span>
@@ -1290,6 +1290,7 @@ function renderHandleliste() {
     app.innerHTML = html;
     return;
   }
+  html += TILBUD.butikkboks(uke);
 
   const map = {};
   uke.days.forEach((d, i) => {

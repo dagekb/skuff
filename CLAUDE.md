@@ -134,3 +134,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
     rettens pris), helst en ny hovedvare hver dag. Av/på: `settings.tilbudPaa`.
   - Tilbud uten sluttdato (Rema, Obs) regnes som gyldige ut inneværende uke.
   - `/matplan/?vare=<id>` åpner «Middager med tilbudsvarer» for den matvaren. Tilbudssiden lenker dit fra vareboksen.
+  - Sparing: `andel()` i `tilbud.js` regner rabatten fra `spart`, «-30 %» eller før-pris. Ukjent rabatt (vanlig hos Coop og
+    Kiwi) regnes som 15 %, og «3 for 2» som halv rabatt. Kronene regnes fra planleggerens egen pris på matvaren, så det er anslag.
+    Vises per måltid, som sum for uken og som «Ukens kupp».
+  - «Hvor lønner det seg å handle?» øverst i handlelisten: sparing per butikk for ukens varer, og beste par av to butikker når
+    det gir merkbart mer. Varene kan legges i handlelisten på tilbudssiden (`tilbud-handleliste` i `localStorage`, samme
+    format som tilbudssiden lager), og `/tilbud/?liste` åpner den. «Lag uken med bare …» velger butikken(e) og lager uken på nytt.
+  - Fredag til søndag vises en lenke til neste uke når kundeavisene for den er kommet.

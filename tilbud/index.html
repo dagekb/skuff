@@ -927,6 +927,8 @@
     knapper();
     ukevalg();
     tegn();
+    // Matplan sender tilbudsvarene hit og åpner handlelisten: /tilbud/?liste
+    if (/[?&]liste\b/.test(location.search)) { apneListe(); history.replaceState(null, '', location.pathname); }
     // Historikken er større og hentes etterpå, så tilbudene vises med en gang.
     return hent('historikk.json').then(function (h) { historikk = h; gruppert = {}; ukevalg(); tegn(); }, function () {});
   }).catch(function () {
@@ -944,6 +946,14 @@
     el(id).addEventListener('close', function () { if (listeEndret && aktive) { listeEndret = false; tegn(); } });
   });
   visKurv();
+  // Legger Matplan varer i handlelisten mens siden er åpen i en annen fane, hentes listen på nytt.
+  window.addEventListener('storage', function (e) {
+    if (e.key !== 'tilbud-handleliste') return;
+    var ny = hentHusket('tilbud-handleliste', []);
+    handleliste = Array.isArray(ny) ? ny.filter(function (v) { return v && v.kjede && v.id && v.n > 0; }) : [];
+    listeEndret = true;
+    visKurv();
+  });
   el('vareboks').addEventListener('click', function (e) { if (e.target === this) this.close(); });
 
   // Lenkene i e-postvarslene går hit med søkeordet ferdig utfylt: /tilbud/?sok=kaffe

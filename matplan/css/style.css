@@ -91,11 +91,11 @@ button.primar:hover { background: var(--gronn-mork); }
 
 /* Generell knappestil i innholdet. .valgchip er unntatt, ellers ville den
    hvite bakgrunnen her overstyre den grønne «valgt»-stilen. */
-#app button:not(.primar):not(.fane):not(.m-navn):not(.o-navn):not(.valgchip) {
+#app button:not(.primar):not(.fane):not(.m-navn):not(.o-navn):not(.valgchip):not(.lenkeknapp) {
   background: #fff; border: 1px solid var(--kant); border-radius: 10px;
   padding: .45rem .8rem;
 }
-#app button:not(.primar):not(.fane):not(.m-navn):not(.o-navn):not(.valgchip):hover { background: var(--gronn-lys); }
+#app button:not(.primar):not(.fane):not(.m-navn):not(.o-navn):not(.valgchip):not(.lenkeknapp):hover { background: var(--gronn-lys); }
 #app .valgchip:hover { background: var(--gronn-lys); }
 #app .valgchip.valgt, #app .valgchip.valgt:hover { background: var(--gronn); color: #fff; }
 
@@ -600,3 +600,20 @@ li.krysset .hl-navn { text-decoration: line-through; opacity: .5; }
 .sky a { color: var(--gronn-mork); font-weight: 600; }
 .sky.ute { color: var(--tekst); }
 .sky.feil { color: var(--rod); }
+
+/* ---------- Sparing og butikkvalg ---------- */
+.m-spar { color: var(--gronn-mork); font-weight: 600; white-space: nowrap; }
+.tb-spar, .tb-kupp { margin: .35rem 0; }
+.tb-nytt { background: #fff; border: 1px dashed #e0b84a; border-radius: 10px; padding: .45rem .7rem; margin: 0 0 .6rem !important; }
+.butikkboks {
+  background: #fff8e6; border: 1px solid #f0d58a; border-radius: var(--radius);
+  padding: .8rem 1rem; margin: 0 0 1rem;
+}
+.butikkboks h3 { margin: 0 0 .2rem; font-size: 1.02rem; }
+.butikkboks p { margin: .5rem 0; }
+.butikkboks .valgchip { margin: .15rem 0; }
+.butikkboks details summary { cursor: pointer; color: var(--gronn-mork); font-size: .9rem; }
+.tb-rute li { display: grid; grid-template-columns: 1fr auto; gap: 0 .6rem; }
+.tb-rute li .liten { grid-column: 1; color: var(--tekst-svak); }
+.tb-rute li .tb-pris { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.primar-lenke { background: var(--gronn); color: #fff !important; border-color: var(--gronn); font-weight: 600; }
