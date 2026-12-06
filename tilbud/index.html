@@ -127,8 +127,6 @@
   .tid .pris { font-weight: 400; }
   .tom { color: var(--muted); font-style: italic; padding: 8px 0; }
   .mer { font: inherit; width: 100%; min-height: 46px; margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); cursor: pointer; }
-  footer { margin-top: 48px; color: var(--muted); font-size: .85rem; }
-  footer p { margin: 0 0 8px; }
 </style>
 </head>
 <body>
@@ -146,7 +144,7 @@
 
   <input class="sok" id="sok" type="search" placeholder="Søk etter en vare, f.eks. kaffe" aria-label="Søk etter en vare" autocomplete="off">
   <div class="kjeder" id="kjeder" role="group" aria-label="Velg butikker"></div>
-  <p class="hint">Trykk på butikkene du vil se. Valget huskes til neste gang. Bunnpris er ikke med, se nederst.</p>
+  <p class="hint">Trykk på butikkene du vil se. Valget huskes til neste gang. Bunnpris er ikke med.</p>
   <div class="kjeder slag" id="slag" role="group" aria-label="Velg mat og drikke eller diverse">
     <button type="button" data-slag="alt">Alt</button>
     <button type="button" data-slag="mat">Mat og drikke</button>
@@ -191,13 +189,6 @@
     <div id="forliste"></div>
   </div>
 
-  <footer>
-    <p>Tilbudene hentes automatisk én gang i døgnet fra kjedenes egne nettsider. Det kan forekomme feil, og noen tilbud gjelder bare medlemmer eller enkelte butikker. Sjekk alltid kundeavisen før du handler.</p>
-    <p id="kilder"></p>
-    <p>Under «Kommende tilbud» ligger neste ukes tilbud fra kjedene som legger ut kundeavisen på forhånd, og som lar seg lese (Kiwi og Coop). Meny, Spar og Joker kommer mandag morgen.</p>
-    <p>Fra Rema 1000 vises kampanjene som ligger på rema.no, ikke hele kundeavisen. Bunnpris er ikke med. Kundeavisene til Rema 1000 og Bunnpris ligger hos selskapet Tjek, som stenger for automatisk henting.</p>
-    <p>Historikken startet 6. desember 2026 og vokser for hver dag. Tidligere uker kan velges under «Vis».</p>
-  </footer>
 </main>
 <button class="flyt" id="flyt" type="button" hidden></button>
 <dialog class="boks" id="listeboks" aria-labelledby="lb-navn">
@@ -901,15 +892,6 @@
     el('kategori').onchange = function () { vist = VIS_OM_GANGEN; tegn(); };
     el('uke').onchange = function () { settVisning(this.value); };
     el('sorter').onchange = function () { sorter = this.value; husk('tilbud-sorter', sorter); vist = VIS_OM_GANGEN; tegn(); };
-
-    var kilder = el('kilder');
-    kilder.appendChild(document.createTextNode('Kilder: '));
-    aktive.kjeder.forEach(function (k, i) {
-      if (i) kilder.appendChild(document.createTextNode(', '));
-      var a = lag('a', '', k.navn);
-      a.href = k.lenke; a.rel = 'noopener';
-      kilder.appendChild(a);
-    });
   }
 
   function hent(fil) {
