@@ -51,7 +51,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `.github/workflows/hent-tilbud.yml`. Kilder: Coop (`coop.no/minkundeavis?chain=…`, fem kjeder) og Norgesgruppens
   nettbutikker (`meny.no`, `spar.no`, `joker.no` under `/varer/tilbud`, med førpris og sluttdato).
   Varens id er strekkoden. Korte vektvarenumre får kjedegruppen foran (`coop-5722`, `ng-4055`).
-- Dataene (`aktive.json`, `historikk.json`) ligger på grenen `tilbud-data`, ikke på `main`. Siden leser dem fra
+- Kategorier settes i `tilbud/kategorier.js`. Meny, Spar og Joker oppgir kategori selv. Coop gjør ikke det, så der
+  brukes først det som er lært om samme strekkode (`kategorier.json` på datagrenen), og ellers ordlister på varenavnet.
+  Ordlistene gjetter og kan ta feil. «Prosent spart» regnes bare ut når førpris, «-30 %» eller «3 for 2» er oppgitt.
+- Siden husker valgte butikker og sortering i nettleseren (localStorage `tilbud-kjeder`, `tilbud-sorter`).
+- Dataene (`aktive.json`, `historikk.json`, `kategorier.json`) ligger på grenen `tilbud-data`, ikke på `main`. Siden leser dem fra
   raw.githubusercontent.com. Lokalt leser den fra `tilbud/data/`.
 - Bare fakta lagres. Bilder og oppsett fra kjedene skal ikke kopieres. Hent sjelden: én gang per kjede per døgn.
 - Ikke med: Rema 1000 (kundeavisen kommer fra Tjek, som i vilkårene forbyr andre å hente innholdet), Kiwi (kundeavisen

@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const { KATEGORIER, fraSlug, fraNavn } = require('./kategorier.js');
 
 const COOP = 'https://www.coop.no/minkundeavis?chain=';
 // «gruppe» skiller korte varenumre (vektvarer) som kjedene bruker hver for seg. Strekkoder er like overalt.
@@ -37,6 +38,15 @@ function visPris(n) {
 }
 function rens(s) {
   return String(s || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+}
+// Hvor mange prosent som spares, når det går an å regne ut. Ellers null.
+function prosentSpart(t) {
+  let m;
+  if (t.for && t.pris && t.for > t.pris) return Math.round((1 - t.pris / t.for) * 100);
+  if ((m = t.pristekst.match(/^-(\d+) %/))) return Number(m[1]);
+  if ((m = t.pristekst.match(/^(\d+) for (\d+)$/))) return Math.round((1 - Number(m[2]) / Number(m[1])) * 100);
+  if (t.pris && t.antall > 1 && t.stk && t.stk * t.antall > t.pris) return Math.round((1 - t.pris / (t.stk * t.antall)) * 100);
+  return null;
 }
 // Strekkoder (8 sifre eller mer) er felles for alle kjeder. Kortere numre er kjedens egne.
 function vareId(kjede, nummer) {
@@ -202,6 +212,7 @@ async function hentNorgesgruppen(side, kjede, dato) {
       kjede: kjede.id, id, tittel, vare: '', enhet: rens(r.enhet), pris, antall, pristekst,
       for: før && før > listepris ? før : null, stk,
       tom: tom ? sluttdato(Number(tom[1]), Number(tom[2]), dato) : null,
+      kat: fraSlug(r.href.split('/')[2]),
     });
   }
   return tilbud;
@@ -233,6 +244,8 @@ function oppdaterHistorikk(historikk, tilbud, dato) {
   const dato = idag();
   const aktiveFil = path.join(mappe, 'aktive.json');
   const historikkFil = path.join(mappe, 'historikk.json');
+  const kategoriFil = path.join(mappe, 'kategorier.json');
+  const lært = les(kategoriFil, {});
   const forrige = les(aktiveFil, { tilbud: [] });
   const historikk = les(historikkFil, { varer: {} });
   // Første versjon lagret Coops korte varenumre uten «coop-» foran.
@@ -266,6 +279,13 @@ function oppdaterHistorikk(historikk, tilbud, dato) {
     process.exit(1);
   }
 
+  // Kategorier: det kjedene selv oppgir, huskes per vare og brukes for kjeder som ikke oppgir noe.
+  for (const t of alle) if (t.kat && t.kat !== 'Annet' && !feilet.has(t.kjede) && KJEDER.find(k => k.id === t.kjede).gruppe === 'ng') lært[t.id] = t.kat;
+  for (const t of alle) {
+    if (!t.kat || (t.kat === 'Annet' && lært[t.id])) t.kat = lært[t.id] || fraNavn(t.vare, t.tittel);
+    t.spart = prosentSpart(t);
+  }
+
   oppdaterHistorikk(historikk, alle.filter(t => !feilet.has(t.kjede)), dato);
 
   // «fra» er første dag i den sammenhengende perioden tilbudet har vært sett.
@@ -277,10 +297,12 @@ function oppdaterHistorikk(historikk, tilbud, dato) {
   const aktive = {
     oppdatert: dato,
     kjeder: KJEDER.map(k => ({ id: k.id, navn: k.navn, lenke: k.lenke })),
+    kategorier: KATEGORIER.filter(k => medFra.some(t => t.kat === k)),
     tilbud: medFra,
   };
   fs.writeFileSync(aktiveFil, JSON.stringify(aktive) + '\n');
   fs.writeFileSync(historikkFil, JSON.stringify(historikk) + '\n');
+  fs.writeFileSync(kategoriFil, JSON.stringify(lært) + '\n');
   console.log(`${medFra.length} tilbud lagret for ${dato}. ${Object.keys(historikk.varer).length} varer i historikken.`);
   if (feil.length) {
     console.error('Noen kjeder feilet:\n' + feil.join('\n'));

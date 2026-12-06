@@ -42,7 +42,12 @@
   .kjeder { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
   .kjeder button { font: inherit; font-size: .9rem; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); cursor: pointer; }
   .kjeder button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paa); }
-  .antall { color: var(--muted); font-size: .9rem; margin: 10px 0; }
+  .hint { color: var(--muted); font-size: .82rem; margin: 0 0 14px; }
+  .valg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .valg label { display: block; color: var(--muted); font-size: .82rem; }
+  .valg select { display: block; width: 100%; font: inherit; font-size: 1rem; min-height: 46px; margin-top: 3px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); }
+  .valg select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .antall { color: var(--muted); font-size: .9rem; margin: 12px 0 10px; }
   h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 32px 0 10px; }
   .vare { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 12px 14px; margin-bottom: 8px; }
   .vare h3 { font-size: 1rem; margin: 0 0 2px; overflow-wrap: anywhere; }
@@ -74,7 +79,20 @@
   <p class="lead" id="lead">Ukens mattilbud samlet på ett sted.</p>
 
   <input class="sok" id="sok" type="search" placeholder="Søk etter en vare, f.eks. kaffe" aria-label="Søk etter en vare" autocomplete="off">
-  <div class="kjeder" id="kjeder" role="group" aria-label="Velg butikk"></div>
+  <div class="kjeder" id="kjeder" role="group" aria-label="Velg butikker"></div>
+  <p class="hint">Trykk på butikkene du vil se. Valget huskes til neste gang.</p>
+  <div class="valg">
+    <label>Kategori
+      <select id="kategori"><option value="">Alle kategorier</option></select>
+    </label>
+    <label>Sorter etter
+      <select id="sorter">
+        <option value="navn">Navn</option>
+        <option value="pris">Lavest pris</option>
+        <option value="spart">Mest spart %</option>
+      </select>
+    </label>
+  </div>
   <p class="antall" id="antall" aria-live="polite"></p>
 
   <div id="liste"></div>
@@ -101,7 +119,11 @@
   var el = function (id) { return document.getElementById(id); };
   var MND = ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'];
 
-  var aktive = null, historikk = { varer: {} }, kjedenavn = {}, valgt = '', vist = VIS_OM_GANGEN;
+  var aktive = null, historikk = { varer: {} }, kjedenavn = {}, vist = VIS_OM_GANGEN;
+  // Butikkene som er valgt. Tom liste betyr alle. Valget og sorteringen lagres på enheten.
+  var valgte = [], sorter = 'navn';
+  function husk(navn, verdi) { try { localStorage.setItem(navn, JSON.stringify(verdi)); } catch (e) {} }
+  function hentHusket(navn, standard) { try { var v = JSON.parse(localStorage.getItem(navn)); return v === null ? standard : v; } catch (e) { return standard; } }
 
   function lag(tag, klasse, tekst) {
     var e = document.createElement(tag);
@@ -125,13 +147,21 @@
     var kart = {}, ut = [];
     aktive.tilbud.forEach(function (t) {
       var g = kart[t.id];
-      if (!g) { g = kart[t.id] = { id: t.id, navn: t.vare || t.tittel, rader: [], sok: '' }; ut.push(g); }
+      if (!g) { g = kart[t.id] = { id: t.id, navn: t.vare || t.tittel, kat: t.kat || 'Annet', rader: [], sok: '' }; ut.push(g); }
+      if (g.kat === 'Annet' && t.kat) g.kat = t.kat;
       g.rader.push(t);
       g.sok += ' ' + enkel(t.tittel + ' ' + t.vare);
     });
     ut.sort(function (a, b) { return a.navn.localeCompare(b.navn, 'nb'); });
     gruppert = ut;
     return ut;
+  }
+
+  // Hva én vare koster med tilbudet. Ukjent pris havner sist.
+  function enkeltpris(t) {
+    if (t.pris != null) return t.pris / (t.antall || 1);
+    if (t.stk && t.spart != null) return t.stk * (1 - t.spart / 100);
+    return Infinity;
   }
 
   function tidligere(id, utenAktive) {
@@ -166,6 +196,7 @@
       if (t.vare && t.tittel !== g.navn) under.push(t.tittel);
       if (t.for) under.push('før ' + kr(t.for));
       if (t.stk) under.push(kr(t.stk) + ' per stk');
+      if (t.spart && t.pristekst.charAt(0) !== '-') under.push('spar ' + t.spart + ' %');
       if (t.enhet) under.push(t.enhet);
       if (t.tom) under.push('t.o.m. ' + dato(t.tom));
       else if (t.fra && t.fra !== aktive.oppdatert) under.push('siden ' + dato(t.fra));
@@ -187,12 +218,21 @@
   function tegn() {
     var q = enkel(el('sok').value.trim());
     var ord = q ? q.split(/\s+/) : [];
-    var treff = grupper().map(function (g) {
-      var rader = valgt ? g.rader.filter(function (t) { return t.kjede === valgt; }) : g.rader;
-      return { id: g.id, navn: g.navn, rader: rader, sok: g.sok };
-    }).filter(function (g) {
-      return g.rader.length && ord.every(function (o) { return g.sok.indexOf(o) !== -1; });
-    });
+    var kat = el('kategori').value;
+    var treff = grupper().filter(function (g) {
+      return (!kat || g.kat === kat) && ord.every(function (o) { return g.sok.indexOf(o) !== -1; });
+    }).map(function (g) {
+      var rader = valgte.length ? g.rader.filter(function (t) { return valgte.indexOf(t.kjede) !== -1; }) : g.rader;
+      return { id: g.id, navn: g.navn, rader: rader };
+    }).filter(function (g) { return g.rader.length; });
+
+    if (sorter === 'pris') {
+      treff.forEach(function (g) { g.n = Math.min.apply(null, g.rader.map(enkeltpris)); });
+      treff.sort(function (a, b) { return a.n === b.n ? 0 : a.n < b.n ? -1 : 1; });
+    } else if (sorter === 'spart') {
+      treff.forEach(function (g) { g.n = Math.max.apply(null, g.rader.map(function (t) { return t.spart == null ? -1 : t.spart; })); });
+      treff.sort(function (a, b) { return b.n - a.n; });
+    }
 
     var liste = el('liste');
     liste.textContent = '';
@@ -204,7 +244,7 @@
       liste.appendChild(mer);
     }
     if (!treff.length) liste.appendChild(lag('p', 'tom', q ? 'Ingen tilbud på «' + el('sok').value.trim() + '» akkurat nå.' : 'Ingen tilbud å vise.'));
-    el('antall').textContent = treff.length + (treff.length === 1 ? ' vare' : ' varer') + ' på tilbud' + (valgt ? ' hos ' + kjedenavn[valgt] : '');
+    el('antall').textContent = treff.length + (treff.length === 1 ? ' vare' : ' varer') + ' på tilbud' + (kat ? ' i ' + kat.toLowerCase() : '');
 
     // Ved søk vises også varer som har vært på tilbud før, men ikke er det nå.
     var aktiveId = {};
@@ -231,17 +271,39 @@
 
   function knapper() {
     var boks = el('kjeder');
+    var kjente = aktive.kjeder.map(function (k) { return k.id; });
+    valgte = hentHusket('tilbud-kjeder', []).filter(function (id) { return kjente.indexOf(id) !== -1; });
+    function oppdater() {
+      [].forEach.call(boks.children, function (b) {
+        var id = b.getAttribute('data-id');
+        b.setAttribute('aria-pressed', String(id ? valgte.indexOf(id) !== -1 : valgte.length === 0));
+      });
+    }
     [{ id: '', navn: 'Alle' }].concat(aktive.kjeder).forEach(function (k) {
       var b = lag('button', '', k.navn.replace(' og Matkroken', ''));
       b.type = 'button';
-      b.setAttribute('aria-pressed', String(k.id === valgt));
+      b.setAttribute('data-id', k.id);
       b.onclick = function () {
-        valgt = k.id; vist = VIS_OM_GANGEN;
-        [].forEach.call(boks.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        tegn();
+        if (!k.id) valgte = [];
+        else if (valgte.indexOf(k.id) !== -1) valgte = valgte.filter(function (id) { return id !== k.id; });
+        else valgte.push(k.id);
+        if (valgte.length === kjente.length) valgte = [];
+        husk('tilbud-kjeder', valgte);
+        vist = VIS_OM_GANGEN;
+        oppdater(); tegn();
       };
       boks.appendChild(b);
     });
+    oppdater();
+
+    var kategorier = aktive.kategorier || [];
+    kategorier.forEach(function (k) { var o = lag('option', '', k); o.value = k; el('kategori').appendChild(o); });
+    sorter = hentHusket('tilbud-sorter', 'navn');
+    if (['navn', 'pris', 'spart'].indexOf(sorter) === -1) sorter = 'navn';
+    el('sorter').value = sorter;
+    el('kategori').onchange = function () { vist = VIS_OM_GANGEN; tegn(); };
+    el('sorter').onchange = function () { sorter = this.value; husk('tilbud-sorter', sorter); vist = VIS_OM_GANGEN; tegn(); };
+
     var kilder = el('kilder');
     kilder.appendChild(document.createTextNode('Kilder: '));
     aktive.kjeder.forEach(function (k, i) {
