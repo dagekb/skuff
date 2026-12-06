@@ -1,5 +1,11 @@
 /* ============================================================
-   Livsplan – planlegger dagene
+   Livsplanleggeren – kjernen: tilstand, vær, plan og de faste fanene
+
+   Livsplanleggeren samler dagene (her), maten (/matplan/) og pengene
+   (/pengeplan/) i én app med felles meny nederst (meny.js). Denne filen
+   er kjernen. Påminnelser, vaner og mål, avtaler og ukesgjennomgangen
+   ligger i egne filer som legger seg inn i FANER, HANDLING og ENDRING,
+   og start.js tegner siden til slutt.
 
    Man legger inn oppgaver (inne eller ute, små eller store, med eller
    uten frist), og når man har barnet og når man er borte. Siden henter
@@ -18,7 +24,6 @@
 
 const LS_KEY = LIVSPLAN.NOKKEL;
 const VAER_NOKKEL = "livsplan_vaer";      // værmeldingen, hentes på nytt etter en time
-const FANE_NOKKEL = "livsplan_fane";
 const ANTALL_DAGER = 14;
 const UKEDAG = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"];
 const UKEDAG_KORT = ["søn", "man", "tir", "ons", "tor", "fre", "lør"];
@@ -48,10 +53,20 @@ function nyTilstand() {
       sted: null,                                   // { navn, lat, lon }, avrundet
       kap: { hverdag: 60, helg: 180, barn: 20 },    // minutter til oppgaver
       maks: 3,                                      // oppgaver per dag
-      barnRegel: { type: "ingen", start: "", ukedager: [false, false, false, false, false, false, false] }
+      barnRegel: { type: "ingen", start: "", ukedager: [false, false, false, false, false, false, false] },
+      matplanDag: 4,        // fra torsdag minnes man på å lage matplan for neste uke
+      handledag: 5,         // handledag (fredag)
+      gjennomgangDag: 0,    // ukesgjennomgang (søndag)
+      bursdagVarsel: 7      // dager før en bursdag man minnes på den
     },
-    dager: {},        // "YYYY-MM-DD" -> { barn, borte, hoppet: [id], ekstra: [id], middag: n }
-    oppgaver: []
+    dager: {},        // "YYYY-MM-DD" -> { barn, borte, hoppet: [id], ekstra: [id], middag: n, energi, notat }
+    oppgaver: [],
+    avtaler: [],      // { id, tittel, dato, tid, varighet, gjenta: "" | "uke" | "aar", type: "avtale" | "bursdag" }
+    vaner: [],        // { id, navn, ikon, maal (ganger per uke), logg: [dato] }
+    mal: [],          // { id, tittel, ikon, type: "sparing" | "manuell", belop, start, frist, framgang }
+    logg: [],         // { d, t } for oppgaver som er gjort (statistikk)
+    paminnelser: {},  // påminnelse-id -> "ferdig" eller dato den er utsatt til
+    gjennomgang: ""   // mandagen i uken som sist ble planlagt i ukesgjennomgangen
   };
 }
 
@@ -68,6 +83,15 @@ function migrer(st) {
   if (!i.sted || !isFinite(i.sted.lat) || !isFinite(i.sted.lon)) i.sted = null;
   if (!st.dager || typeof st.dager !== "object" || Array.isArray(st.dager)) st.dager = {};
   if (!Array.isArray(st.oppgaver)) st.oppgaver = [];
+  for (const k of ["avtaler", "vaner", "mal", "logg"]) if (!Array.isArray(st[k])) st[k] = [];
+  if (!st.paminnelser || typeof st.paminnelser !== "object" || Array.isArray(st.paminnelser)) st.paminnelser = {};
+  if (typeof st.gjennomgang !== "string") st.gjennomgang = "";
+  for (const k of ["matplanDag", "handledag", "gjennomgangDag", "bursdagVarsel"]) if (!(i[k] >= 0)) i[k] = ny.innst[k];
+  st.logg = st.logg.slice(-400);
+  // Avtaler som var for over to måneder siden og ikke gjentas, trengs ikke.
+  const gammel = LIVSPLAN.iso(pluss(iDag(), -60));
+  st.avtaler = st.avtaler.filter(a => a && a.dato && (a.gjenta || a.type === "bursdag" || a.dato >= gammel));
+  st.vaner.forEach(v => { if (!Array.isArray(v.logg)) v.logg = []; v.logg = v.logg.slice(-200); });
   // Markeringer som er mer enn halvannen måned gamle trengs ikke lenger.
   const grense = LIVSPLAN.iso(pluss(iDag(), -45));
   for (const k in st.dager) if (k < grense) delete st.dager[k];
@@ -78,7 +102,7 @@ function migrer(st) {
 let state = migrer(LIVSPLAN.les());
 function lagre() { localStorage.setItem(LS_KEY, JSON.stringify(state)); SKY.endret(); }
 
-let aktivFane = localStorage.getItem(FANE_NOKKEL) || "idag";
+let aktivFane = (location.hash || "#idag").slice(1) || "idag";
 let kalMnd = (() => { const d = iDag(); d.setDate(1); return d; })();
 let merkMed = "barn";            // kalenderen: hva et trykk på en dag markerer
 let visMer = false;              // «Har du tid til mer?» er åpen
@@ -191,13 +215,20 @@ function kortVaer(v) { return v ? `${vaerIkon(v.kode)} ${grader(v.maks)}` : ""; 
 
 /* ---------------- Planen ---------------- */
 
+// Minutter til oppgaver en dag: grunntiden for dagen, justert for energien man har meldt og tiden avtaler tar.
+const ENERGI = { lav: { navn: "Lite energi", ikon: "😴", faktor: 0.5 }, normal: { navn: "Vanlig", ikon: "🙂", faktor: 1 }, mye: { navn: "Mye energi", ikon: "⚡", faktor: 1.4 } };
 function kapasitet(d, st) {
   if (st.borte) return 0;
-  const k = state.innst.kap;
-  if (st.barn) return k.barn;
-  return d.getDay() === 0 || d.getDay() === 6 ? k.helg : k.hverdag;
+  const k = state.innst.kap, m = state.dager[iso(d)] || {};
+  let min = st.barn ? k.barn : d.getDay() === 0 || d.getDay() === 6 ? k.helg : k.hverdag;
+  if (ENERGI[m.energi]) min *= ENERGI[m.energi].faktor;
+  if (typeof avtaleMinutter === "function") min -= avtaleMinutter(d);
+  return Math.max(0, Math.round(min));
 }
-function maksFor(dg) { return dg.st.barn ? Math.min(2, state.innst.maks) : state.innst.maks; }
+function maksFor(dg) {
+  const m = state.dager[dg.iso] || {};
+  return dg.st.barn || m.energi === "lav" ? Math.min(2, state.innst.maks) : state.innst.maks;
+}
 
 // Fordeler oppgavene som ikke er gjort på de neste 14 dagene.
 function lagPlan() {
@@ -517,9 +548,12 @@ function visIdag() {
       ${v ? `<div class="vaer-stor" title="${vaerOrd(v.kode)}"><span>${vaerIkon(v.kode)}</span><b>${grader(v.maks)}</b><small>${grader(v.min)} · ${String(Math.round(v.nedbor * 10) / 10).replace(".", ",")} mm</small></div>` : ""}
     </div>
     ${statusKnapper(dg)}
+    ${dg.st.borte ? "" : energiValg(dg)}
     ${dagensIde(dg) ? `<p class="ide">${dagensIde(dg)}</p>` : ""}
     ${vaerMelding()}
   </section>`;
+  if (typeof paminnelseKort === "function") html += paminnelseKort(plan);
+  if (typeof avtaleKort === "function") html += avtaleKort(dg);
 
   // Oppgavene i dag
   let liste = "";
@@ -557,24 +591,27 @@ function visIdag() {
     }
   }
   html += `<section class="kort"><h2>✅ Dette kan du gjøre i dag</h2>${liste}</section>`;
+  if (typeof vaneKort === "function") html += vaneKort();
   html += middagskort(dg);
-  html += pengePaminnelse();
+  if (typeof kveldKort === "function") html += kveldKort(plan);
+  if (typeof malKort === "function") html += malKort();
 
   // I morgen
-  const m = plan.dager[1];
+  const m = plan.dager[1], mAvt = typeof avtalerFor === "function" ? avtalerFor(m.d) : [];
   html += `<section class="kort imorgen">
     <h2>I morgen</h2>
+    ${mAvt.length ? `<ul class="enkel">${mAvt.map(a => `<li>${avtaleLinje(a, m.d)}</li>`).join("")}</ul>` : ""}
     <p>${m.v ? `${vaerIkon(m.v.kode)} ${vaerOrd(m.v.kode)}, ${grader(m.v.maks)} · ` : ""}${m.st.borte ? "🧳 Borte" : m.st.barn ? "👧 " + esc(barnNavn()) : "Hjemme"}${m.st.borte ? "" : " · " + (m.oppg.length ? m.oppg.map(x => esc(x.o.tekst)).join(", ") : "ingen oppgaver")}</p>
     <button type="button" class="lenkeknapp" data-a="fane" data-fane="uke">Se hele planen →</button>
   </section>`;
   return html;
 }
 
-// Bruker man Pengeplanleggeren, minner Livsplan om å legge inn forrige måned (se pengeplan/js/penger.js).
-function pengePaminnelse() {
-  if (typeof PENGER === "undefined" || !PENGER.manglerForrige()) return "";
-  return `<section class="kort"><h2>💰 Penger</h2><p>Legg inn det du brukte i ${PENGER.forrigeNavn()}, så får du oversikt og sparetips.</p>
-    <div class="knapper"><a class="knapp" href="/pengeplan/">Åpne Pengeplanleggeren</a></div></section>`;
+// Energien i dag: lite energi gir halvparten så mye tid og høyst to oppgaver, mye gir mer.
+function energiValg(dg) {
+  const valgt = (state.dager[dg.iso] || {}).energi || "normal";
+  return `<div class="energi" role="group" aria-label="Energi i dag"><span class="svak liten">Energi i dag:</span>${Object.keys(ENERGI).map(k =>
+    `<button type="button" data-a="energi" data-v="${k}" aria-pressed="${k === valgt}" title="${ENERGI[k].navn}">${ENERGI[k].ikon} ${k === "lav" ? "Lite" : k === "mye" ? "Mye" : "Vanlig"}</button>`).join("")}</div>`;
 }
 
 function vaerMelding() {
@@ -590,11 +627,14 @@ function visUke() {
   const plan = lagPlan();
   const mp = mat.status === "klar" ? matplan() : null;
   lastMat();
-  let html = `<p class="ingress">Planen for de neste to ukene. Den endrer seg når været, oppgavene eller dagene dine endrer seg. Trykk 👧 eller 🧳 for å markere en dag.</p>${vaerMelding()}<div class="dager">`;
+  let html = ukeValg("uke") + (typeof gjennomgangKort === "function" ? gjennomgangKort(plan) : "") +
+    `<p class="ingress">Planen for de neste to ukene. Den endrer seg når været, oppgavene, avtalene eller dagene dine endrer seg. Trykk 👧 eller 🧳 for å markere en dag.</p>${vaerMelding()}<div class="dager">`;
   plan.dager.forEach((dg, i) => {
     const fra = mp ? matplanDag(dg.d, mp) : null;
     const middag = fra && fra.dag && !fra.dag.slettet ? oppskriftMedId(fra.dag.middag, mp) : null;
     const helg = dg.d.getDay() === 0 || dg.d.getDay() === 6;
+    const avt = typeof avtalerFor === "function" ? avtalerFor(dg.d) : [];
+    const energi = ENERGI[(state.dager[dg.iso] || {}).energi];
     if (i === 0 || dg.d.getDay() === 1) html += `<h3 class="ukeskille">${i === 0 ? "Denne uken" : "Uke " + ukeNokkel(dg.d).slice(-2)}</h3>`;
     html += `
     <article class="dag ${dg.st.borte ? "borte" : ""} ${dg.st.barn ? "barn" : ""} ${helg ? "helg" : ""}">
@@ -605,6 +645,8 @@ function visUke() {
           ${statusKnapper(dg, true)}
         </div>
       </header>
+      ${avt.length ? `<ul class="smaa avt">${avt.map(a => `<li>${avtaleLinje(a, dg.d)}</li>`).join("")}</ul>` : ""}
+      ${energi && energi.faktor !== 1 && !dg.st.borte ? `<p class="liten svak">${energi.ikon} ${energi.navn.toLowerCase()}</p>` : ""}
       ${dg.st.borte ? "" : dg.oppg.length || dg.ferdige.length ? `<ul class="smaa">${dg.ferdige.map(o => `<li class="gjort">✓ ${esc(o.tekst)}</li>`).join("")}${dg.oppg.map(({ o }) => `<li>${o.sted === "ute" ? "🌳" : "🏠"} ${esc(o.tekst)}</li>`).join("")}</ul>` : `<p class="svak liten">Ingen oppgaver</p>`}
       ${middag && !dg.st.borte ? `<p class="liten">🍽️ ${esc(middag.navn)}</p>` : ""}
     </article>`;
@@ -614,7 +656,16 @@ function visUke() {
     html += `<section class="kort"><h2>Ikke planlagt ennå</h2><ul class="oppgaver">` + plan.venter.map(({ o, grunn }) => `
       <li class="oppg"><div class="o-tekst"><b>${esc(o.tekst)}</b><small>${oppgaveMeta(o)} · <span class="aksent">${esc(grunn)}</span></small></div></li>`).join("") + `</ul></section>`;
   }
+  if (typeof statistikkKort === "function") html += statistikkKort();
   return html;
+}
+
+// Plan og kalender er to visninger av uken
+function ukeValg(aktiv) {
+  return `<div class="segvalg" role="tablist">
+    <button type="button" role="tab" data-a="fane" data-fane="uke" aria-selected="${aktiv === "uke"}">🗓️ Plan</button>
+    <button type="button" role="tab" data-a="fane" data-fane="kalender" aria-selected="${aktiv === "kalender"}">📅 Kalender</button>
+  </div>`;
 }
 
 /* ---------------- Fane: Oppgaver ---------------- */
@@ -662,7 +713,7 @@ function visOppgaver() {
     if (l.length) html += `<ul class="oppgaver">` + l.map(o => `
       <li class="oppg">
         <button type="button" class="sjekk" data-a="ferdig" data-id="${o.id}" aria-label="Ferdig: ${esc(o.tekst)}"></button>
-        <div class="o-tekst"><b>${esc(o.tekst)}</b><small>${oppgaveMeta(o, { plan: planTekst(o), visSted: false })}</small></div>
+        <div class="o-tekst"><b>${esc(o.tekst)}</b><small>${oppgaveMeta(o, { plan: planTekst(o), visSted: false })}</small>${typeof friskhet === "function" ? friskhet(o) : ""}</div>
         <button type="button" class="ikon" data-a="rediger" data-id="${o.id}" aria-label="Endre">✏️</button>
         <button type="button" class="ikon" data-a="slett" data-id="${o.id}" aria-label="Slett">🗑️</button>
       </li>`).join("") + `</ul>`;
@@ -671,6 +722,7 @@ function visOppgaver() {
       `<button type="button" data-a="forslag" data-sted="${sted}" data-tekst="${esc(t)}">+ ${esc(t)}</button>`).join("")}</div>`;
     html += `</section>`;
   }
+  if (typeof sesongBoks === "function") html += sesongBoks();
   const ferdige = state.oppgaver.filter(o => o.ferdig).sort((a, b) => (b.gjort || "").localeCompare(a.gjort || "")).slice(0, 20);
   if (ferdige.length) {
     html += `<details class="kort ferdige"><summary>Ferdige oppgaver (${ferdige.length})</summary><ul class="oppgaver">` + ferdige.map(o => `
@@ -720,10 +772,10 @@ function visKalender() {
     const egen = typeof m.barn === "boolean";
     celler += `<button type="button" class="kdag ${utenfor ? "utenfor" : ""} ${st.barn ? "barn" : ""} ${st.borte ? "borte" : ""} ${egen ? "egen" : ""} ${iso(d) === idag ? "idag" : ""}"
       data-a="merk" data-dato="${iso(d)}" aria-label="${UKEDAG[d.getDay()]} ${datoTekst(d)}${st.barn ? ", " + navn : ""}${st.borte ? ", borte" : ""}">
-      <span>${d.getDate()}</span><i>${st.borte ? "🧳" : ""}${st.barn ? "👧" : ""}</i></button>`;
+      <span>${d.getDate()}</span><i>${st.borte ? "🧳" : ""}${st.barn ? "👧" : ""}${typeof avtaleMerke === "function" ? avtaleMerke(d) : ""}</i></button>`;
   }
   const dagvalg = (r.ukedager || []).map((p, i) => `<label class="seg liten-seg"><input type="checkbox" data-c="regeldag" data-i="${i}" ${p ? "checked" : ""}><span>${UKEDAG_KORT[(i + 1) % 7]}</span></label>`).join("");
-  return `
+  return ukeValg("kalender") + `
   <section class="kort">
     <div class="kal-topp">
       <button type="button" class="ikon" data-a="mnd" data-n="-1" aria-label="Forrige måned">‹</button>
@@ -733,8 +785,9 @@ function visKalender() {
     <div class="rad merkvalg">
       <label class="seg"><input type="radio" name="merk" data-c="merk" value="barn" ${merkMed === "barn" ? "checked" : ""}><span>👧 ${navn}</span></label>
       <label class="seg"><input type="radio" name="merk" data-c="merk" value="borte" ${merkMed === "borte" ? "checked" : ""}><span>🧳 Borte</span></label>
+      <label class="seg"><input type="radio" name="merk" data-c="merk" value="avtale" ${merkMed === "avtale" ? "checked" : ""}><span>📌 Avtale</span></label>
     </div>
-    <p class="svak liten">Trykk på dagene for å markere ${merkMed === "barn" ? "når du har " + navn : "når du er borte"}. Trykk igjen for å fjerne.</p>
+    <p class="svak liten">${merkMed === "avtale" ? "Trykk på en dag for å legge inn en avtale den dagen." : `Trykk på dagene for å markere ${merkMed === "barn" ? "når du har " + navn : "når du er borte"}. Trykk igjen for å fjerne.`}</p>
     <div class="kalender">${["man", "tir", "ons", "tor", "fre", "lør", "søn"].map(d => `<b>${d}</b>`).join("")}${celler}</div>
   </section>
   <section class="kort">
@@ -807,7 +860,7 @@ function visInnst() {
     <h2>Matplan</h2>
     <p class="svak">Matplan hopper over middagen på dager du er borte, og velger enklere middager når du har ${esc(barnNavn())}. Middagsforslagene her bygger på tilbudene i butikkene du har valgt i Matplan.</p>
     <p><a href="/matplan/">Åpne Matplan →</a></p>
-  </section>`;
+  </section>${typeof innstEkstra === "function" ? innstEkstra() : ""}`;
 }
 
 async function sokSted(q) {
@@ -837,22 +890,30 @@ function settSted(s) {
 
 /* ---------------- Tegning og hendelser ---------------- */
 
+// Fanene er adresser (#idag, #uke …), så menyen nederst og tilbakeknappen virker. Modulene legger til flere.
 const FANER = { idag: visIdag, uke: visUke, oppgaver: visOppgaver, kalender: visKalender, innst: visInnst };
+const TITLER = { idag: "I dag", uke: "Uken", oppgaver: "Oppgaver", kalender: "Kalender", innst: "Innstillinger" };
+const HANDLING = {};   // data-a -> funksjon(knapp, hendelse)
+const ENDRING = {};    // data-c -> funksjon(felt); gir true hvis den har tegnet selv
 
 function render() {
   if (!FANER[aktivFane]) aktivFane = "idag";
-  document.querySelectorAll("#faner button").forEach(b => {
-    if (b.dataset.fane === aktivFane) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
-  });
+  const t = document.getElementById("fanetittel");
+  if (t) t.textContent = TITLER[aktivFane] || "";
+  document.title = (aktivFane === "idag" ? "" : (TITLER[aktivFane] || "") + " – ") + "Livsplanleggeren";
   document.getElementById("app").innerHTML = FANER[aktivFane]();
+  if (typeof oppdaterMerke === "function") oppdaterMerke();
 }
 
 function byttFane(f) {
-  aktivFane = f;
-  try { localStorage.setItem(FANE_NOKKEL, f); } catch (e) {}
+  if (location.hash === "#" + f) { render(); window.scrollTo(0, 0); return; }
+  location.hash = f;   // hashchange tegner
+}
+window.addEventListener("hashchange", () => {
+  aktivFane = (location.hash || "#idag").slice(1) || "idag";
   render();
   window.scrollTo(0, 0);
-}
+});
 
 function dagListe(dIso, felt) {
   const m = state.dager[dIso] = state.dager[dIso] || {};
@@ -867,6 +928,8 @@ function ferdig(id) {
   o.gjort = idag;
   if (o.gjenta > 0) o.neste = iso(pluss(iDag(), o.gjenta));
   else o.ferdig = true;
+  state.logg.push({ d: idag, t: o.tekst.slice(0, 60), id: o.id });
+  state.logg = state.logg.slice(-400);
   lagre(); render();
   visToast(o.gjenta > 0 ? "Bra jobba! Den kommer igjen " + dagTekst(fraIso(o.neste)) + "." : "Bra jobba! ✓");
 }
@@ -875,23 +938,32 @@ function angre(id) {
   if (!o) return;
   if (o.angre) { o.neste = o.angre.neste; o.gjort = o.angre.gjort; delete o.angre; }
   else o.gjort = null;
+  const n = state.logg.map(x => x.id).lastIndexOf(id);
+  if (n >= 0) state.logg.splice(n, 1);
   o.ferdig = false;
   lagre(); render();
 }
-
-document.getElementById("faner").addEventListener("click", e => {
-  const b = e.target.closest("button[data-fane]");
-  if (b) byttFane(b.dataset.fane);
-});
 
 document.getElementById("app").addEventListener("click", e => {
   const b = e.target.closest("[data-a]");
   if (!b) return;
   const { a, id, dato } = b.dataset;
+  if (HANDLING[a]) { HANDLING[a](b, e); return; }
   switch (a) {
     case "fane": byttFane(b.dataset.fane); break;
     case "barn": case "borte": merk(dato, a); break;
-    case "merk": merk(dato, merkMed); break;
+    case "merk":
+      if (merkMed === "avtale") HANDLING.nyAvtale({ dataset: { dato } });
+      else merk(dato, merkMed);
+      break;
+    case "energi": {
+      const m = state.dager[dato || iso(iDag())] = state.dager[dato || iso(iDag())] || {};
+      if (b.dataset.v === "normal") delete m.energi; else m.energi = b.dataset.v;
+      ryddDag(dato || iso(iDag()));
+      lagre(); render();
+      visToast(b.dataset.v === "lav" ? "Rolig dag: planen er gjort lettere." : b.dataset.v === "mye" ? "Godt! Du har fått litt mer å ta av." : "Vanlig dag.");
+      break;
+    }
     case "ferdig": ferdig(id); break;
     case "angre": angre(id); break;
     case "hopp": {
@@ -957,15 +1029,18 @@ document.getElementById("app").addEventListener("click", e => {
   }
 });
 
+const SKJEMA = {};   // skjema-id -> funksjon(skjema), for modulene
 document.getElementById("app").addEventListener("submit", e => {
   e.preventDefault();
   if (e.target.id === "oppgaveskjema") lagreSkjema(e.target);
   if (e.target.id === "stedsok") sokSted(e.target.q.value);
+  if (SKJEMA[e.target.id]) SKJEMA[e.target.id](e.target);
 });
 
 document.getElementById("app").addEventListener("change", e => {
   const el = e.target, c = el.dataset.c, i = state.innst;
   if (!c) return;
+  if (ENDRING[c]) { if (!ENDRING[c](el)) { lagre(); render(); } return; }
   if (c === "merk") { merkMed = el.value; render(); return; }
   if (c === "barn") i.barn = el.value.trim().slice(0, 30);
   if (c === "kap") i.kap[el.dataset.k] = +el.value;
@@ -984,7 +1059,3 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") { lastVaer(false); render(); }
 });
 
-render();
-lastVaer(false);
-SKY.start();
-if (typeof PENGER !== "undefined") PENGER.hent().then(nytt => { if (nytt) render(); });

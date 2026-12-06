@@ -89,6 +89,11 @@ function matplanAnslag(m) {
 }
 
 let aktivFane = localStorage.getItem(FANE_NOKKEL) || "oversikt";
+// Lenker fra Livsplanleggeren kan åpne en bestemt fane (/pengeplan/#inn).
+if (["oversikt", "inn", "trans", "budsjett"].includes(location.hash.slice(1))) {
+  aktivFane = location.hash.slice(1);
+  history.replaceState(null, "", location.pathname + location.search);
+}
 let visMnd = startMnd();
 let utkast = [];                       // filer som er lest, men ikke lagret
 let innMnd = forrigeMnd();             // måneden som legges inn
@@ -651,7 +656,7 @@ function visBudsjett() {
     <label class="avkryss"><input type="checkbox" data-c="del" ${state.del ? "checked" : ""}> Del oversikten med de andre sidene mine</label>
     <ul>
       <li><a href="/matplan/">Matplan</a> viser matbudsjettet for uken ved siden av hva ukeplanen koster${state.budsjett.dagligvarer ? ` (${kr(state.budsjett.dagligvarer * 12 / 52)} i uken)` : ", ut fra budsjettet for dagligvarer eller det du pleier å bruke"}. Her sammenlignes det du brukte med det ukeplanene anslo.</li>
-      <li><a href="/livsplan/">Livsplan</a> minner deg på å legge inn forrige måned.</li>
+      <li><a href="/livsplanleggeren/">Livsplanleggeren</a> minner deg på å legge inn forrige måned, og sparemålene dine kan følge med på det du sparer.</li>
       <li>Tipsene lenker til <a href="/tilbud/">Tilbud</a> og Matplan når det kan spare deg penger.</li>
     </ul>
     <p class="svak liten">Bare summene per måned og kategori og budsjettet deles, aldri de enkelte kjøpene. Nye sider kan kobles på senere.</p>

@@ -141,11 +141,27 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
     det gir merkbart mer. Varene kan legges i handlelisten på tilbudssiden (`tilbud-handleliste` i `localStorage`, samme
     format som tilbudssiden lager), og `/tilbud/?liste` åpner den. «Lag uken med bare …» velger butikken(e) og lager uken på nytt.
   - Fredag til søndag vises en lenke til neste uke når kundeavisene for den er kommet.
-- Livsplan: Matplan laster `/livsplan/js/kalender.js`. `dagAktiv()` er usann på datoer markert som borte i Livsplan (med mindre
+- Livsplanleggeren: Matplan laster `/livsplanleggeren/js/kalender.js`. `dagAktiv()` er usann på datoer markert som borte i Livsplan (med mindre
   dagen er planlagt «likevel», `days[i].likevel`), dager med barnet får 👧 i dagkortet, og `kandidater(…, dagIndex)` velger
-  enklere middager da. `/matplan/?oppskrift=<id>` åpner oppskriften.
+  enklere middager da. `/matplan/?oppskrift=<id>` åpner oppskriften, `?uke=YYYY-MM-DD` viser en uke og
+  `?fane=handleliste` åpner handlelisten (lenkes fra påminnelsene).
 
-## Livsplan (skuff.no/livsplan/)
+## Livsplanleggeren (skuff.no/livsplanleggeren/)
+- Livsplanleggeren er hovedsiden, og Matplan (`/matplan/`) og Pengeplanleggeren (`/pengeplan/`) er delene for mat og penger.
+  `js/meny.js` legger samme meny nederst på alle tre (I dag, Uke, Oppgaver, Mat, Penger, Mer) med antall påminnelser
+  (`lpl_merke` i `localStorage`). Felles `manifest.webmanifest` (scope `/`) og ikoner i `ikon/`, så den kan legges på hjemskjermen
+  som én app. `/livsplan/` sender videre hit. Ønskeliste, Tilbud og Bokstaver er egne sider, lenket fra «Mer».
+- Fanene er adresser (`#idag`, `#uke`, `#kalender`, `#oppgaver`, `#mer`, `#mal`, `#avtaler`, `#innst`). `js/app.js` er kjernen og har
+  registrene `FANER`, `TITLER`, `HANDLING` (`data-a`), `ENDRING` (`data-c`) og `SKJEMA` (skjema-id). Modulene lastes etter app.js
+  og fyller dem: `paminnelser.js` (smarte påminnelser og sesongforslag), `avtaler.js` (avtaler og bursdager), `vaner.js` (vaner
+  og mål), `mer.js` (ukesgjennomgang, avslutt dagen, statistikk, Mer-fanen, .ics-eksport og sikkerhetskopi). `start.js` lastes
+  sist og tegner. Klassiske skript med felles globale navn: unngå å bruke samme navn to steder.
+- Påminnelser (`lagPaminnelser()`): matplan for denne/neste uke (fra `innst.matplanDag`), handledag, bankfiler for forrige måned
+  og overskredet budsjett (via `PENGER`), frister, bursdager (`innst.bursdagVarsel` dager før), avtaler i morgen, barnet kommer,
+  fint vær for uteoppgaver, ukesgjennomgang (`innst.gjennomgangDag`) og sesongting (`SESONG`). De forsvinner av seg selv når
+  det er gjort, eller lagres i `state.paminnelser` (id -> «ferdig» eller dato de er utsatt til).
+- Energi per dag (`dager[dato].energi`: lav = halv tid og høyst to oppgaver, mye = 1,4 ganger) og avtalenes varighet trekkes fra
+  tiden i `kapasitet()`. `state.logg` (oppgaver som er gjort) brukes til statistikken.
 - Planlegger de neste 14 dagene: oppgaver (inne/ute, liten/middels/stor = 20/60/150 min, frist, gjentakelse, viktig) fordeles
   etter tid per dag (hverdag/helg/dag med barnet), værmeldingen og når man har barnet eller er borte. Uteoppgaver bare på
   dager med opphold, minst 2 grader og lite vind (`erFint()`); dager med barnet bare små oppgaver, høyst to. Se `lagPlan()`.
@@ -158,9 +174,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (annenhver uke fra en startdato, eventuelt bare noen ukedager, eller faste ukedager).
 - Middag: viser middagen fra Matplan (`matplan_v1`) for dagen, ellers et forslag bygget på tilbudsvarer hos butikkene valgt i
   Matplan (enkle retter på dager med barnet). Laster `/matplan/js/data.js` først når det trengs; ikke bruk de globale navnene
-  derfra (`OPPSKRIFTER`, `INGREDIENSER`, `SLOTS` osv.) i Livsplan. «Legg i Matplan» skriver i `matplan_v1` og setter
+  derfra (`OPPSKRIFTER`, `INGREDIENSER`, `SLOTS` osv.) i Livsplanleggeren. «Legg i Matplan» skriver i `matplan_v1` og setter
   `matplan_sky.ulagret`.
-- Viser en påminnelse på «I dag» når Pengeplanleggeren er i bruk (`penger_v1`) og forrige måned ikke er lagt inn.
 
 ## Pengeplanleggeren (skuff.no/pengeplan/)
 - Man legger inn forrige måneds transaksjoner, og siden viser hva pengene gikk til, faste trekk, utvikling, budsjett og sparetips.
@@ -179,5 +194,5 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   og kategori for tolv måneder, regnes ut i `lagre()`) og budsjettet, aldri enkelttransaksjonene. `hent()` henter fra databasen
   hvis tallene ikke er på enheten. `state.del = false` slår av delingen. Matplan viser matbudsjett per uke (budsjett for
   dagligvarer, ellers snittet) og lagrer prisen per uke (`weeks[key].pris`), som Pengeplanleggeren sammenligner med forbruket.
-  Livsplan bruker `PENGER.manglerForrige()`. Nye sider: last `/pengeplan/js/penger.js` og bruk `PENGER`.
+  Livsplanleggeren bruker `PENGER` til påminnelser og sparemål. `/pengeplan/#inn` åpner «Legg inn». Nye sider: last `/pengeplan/js/penger.js` og bruk `PENGER`.
 

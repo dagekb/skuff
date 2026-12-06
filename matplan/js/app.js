@@ -2212,6 +2212,12 @@ document.addEventListener("keydown", e => {
 const vareFraLenke = new URLSearchParams(location.search).get("vare");
 // Fra Livsplan: /matplan/?oppskrift=id åpner oppskriften.
 const oppskriftFraLenke = new URLSearchParams(location.search).get("oppskrift");
+// Fra Livsplanleggeren: ?uke=2026-12-07 viser den uken (og lager den hvis den mangler), ?fane=handleliste åpner handlelisten.
+const lenkeUke = new URLSearchParams(location.search).get("uke");
+const lenkeFane = new URLSearchParams(location.search).get("fane");
+if (/^\d{4}-\d\d-\d\d$/.test(lenkeUke || "")) { visMandag = mandag(new Date(lenkeUke + "T00:00:00")); state.visUke = datoNokkel(visMandag); }
+if (FANER.includes(lenkeFane)) aktivFane = lenkeFane;
+if (lenkeUke || lenkeFane) history.replaceState(null, "", location.pathname);
 if (hentUke(ukeKey(visMandag))) render();
 else app.innerHTML = `<div class="tomt"><p>🏷️ Henter ukens tilbud …</p></div>`;
 SKY.start();

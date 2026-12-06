@@ -23,7 +23,8 @@ header('Referrer-Policy: no-referrer');
 header('Cache-Control: no-store');
 
 // Siden på skuff.no. Lokalt kan adressen settes med skuff_url i _config.php.
-function sk_side(string $app): string { return rtrim((string)(cfg('skuff_url') ?: 'https://skuff.no'), '/') . '/' . $app . '/'; }
+const SK_SIDER = ['livsplan' => 'livsplanleggeren', 'penger' => 'pengeplan'];
+function sk_side(string $app): string { return rtrim((string)(cfg('skuff_url') ?: 'https://skuff.no'), '/') . '/' . (SK_SIDER[$app] ?? $app) . '/'; }
 
 function sk_tabeller(): void {
     try {
