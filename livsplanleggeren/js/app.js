@@ -717,12 +717,10 @@ function visUke() {
     html += `
     <article class="dag ${dg.st.borte ? "borte" : ""} ${dg.st.barn ? "barn" : ""} ${helg ? "helg" : ""}">
       <header>
-        <div><b>${stor(i < 2 ? dagTekst(dg.d) : UKEDAG[dg.d.getDay()])}</b> <span class="svak">${kortDato(dg.d)}</span></div>
-        <div class="hoyre">
-          ${dg.v ? `<span class="vaer ${dg.fint ? "fint" : ""}" title="${vaerOrd(dg.v.kode)}">${vaerIkon(dg.v.kode)} ${grader(dg.v.maks)}<small>${dg.v.nedbor >= 1 ? " " + Math.round(dg.v.nedbor) + " mm" : ""}</small></span>` : ""}
-          ${statusKnapper(dg, true)}
-        </div>
+        <div class="dag-navn"><b>${stor(i < 2 ? dagTekst(dg.d) : UKEDAG[dg.d.getDay()])}</b> <span class="svak">${kortDato(dg.d)}</span></div>
+        ${statusKnapper(dg, true)}
       </header>
+      ${dg.v ? `<p class="dag-vaer ${dg.fint ? "fint" : ""}" title="${vaerOrd(dg.v.kode)}">${vaerIkon(dg.v.kode)} ${grader(dg.v.maks)}${dg.v.nedbor >= 1 ? ` · ${Math.round(dg.v.nedbor)} mm` : ""}${dg.fint ? " · fint for ute" : ""}</p>` : ""}
       ${avt.length ? `<ul class="smaa avt">${avt.map(a => `<li>${avtaleLinje(a, dg.d)}</li>`).join("")}</ul>` : ""}
       ${energi && energi.faktor !== 1 && !dg.st.borte ? `<p class="liten svak">${energi.ikon} ${energi.navn.toLowerCase()}</p>` : ""}
       ${dg.st.borte ? "" : dg.oppg.length || dg.ferdige.length ? `<ul class="smaa">${dg.ferdige.map(o => `<li class="gjort">✓ ${esc(o.tekst)}</li>`).join("")}${dg.oppg.map(({ o }) => `<li>${o.sted === "ute" ? "🌳" : "🏠"} ${esc(o.tekst)}</li>`).join("")}</ul>` : `<p class="svak liten">Ingen oppgaver</p>`}
