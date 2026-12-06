@@ -29,6 +29,8 @@ if (er_post()) {
             require_once __DIR__ . '/../hent.php';
             foreach (q('SELECT id FROM ol_lister WHERE bruker_id = ?', [$b['id']])->fetchAll(PDO::FETCH_COLUMN) as $lid) slett_liste((int)$lid);
             q('DELETE FROM ol_nokler WHERE bruker_id = ?', [$b['id']]);
+            // Matplanen (matplan.php) hører til brukeren og slettes sammen med den.
+            try { q('DELETE FROM mp_planer WHERE bruker_id = ?', [$b['id']]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ }
             q('DELETE FROM ol_brukere WHERE id = ?', [$b['id']]);
             logg_ut();
             flash('Brukeren din og alle listene er slettet.', 'info');

@@ -113,7 +113,15 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ## Matplan (skuff.no/matplan/)
 - Måltidsplanleggeren MatPlan, flyttet hit fra babybrukt.no/matplanlegger. Eget grønt design uten mørkt tema (unntak fra
-  temaregelen over). Alt lagres i nettleseren (`localStorage`, nøkkel `matplan_v1`).
+  temaregelen over).
+- Lagring: planen ligger alltid i nettleseren (`localStorage`, nøkkel `matplan_v1`). Er man logget inn med ønskeliste-brukeren,
+  lagres den også i databasen på webhotellet: `js/lagring.js` snakker med `webhotell/onskeliste/matplan.php` (tabell
+  `mp_planer`, én rad per bruker med planen som JSON og et versjonsnummer). Databasen bestemmer: er planen endret fra en annen
+  enhet, avvises lagringen (409) og den nyeste hentes. `matplan_sky` i `localStorage` husker bruker og versjon på enheten.
+  Informasjonskapslene til onskeliste.skuff.no følger med fordi skuff.no er samme nettsted (SameSite=Lax), og matplan.php
+  svarer bare skuff.no (CORS med `Access-Control-Allow-Credentials`). Etter innlogging sender `matplan.php?gjor=tilbake`
+  brukeren videre med en meta refresh, fordi CSP `form-action 'self'` stopper en omdirigering til skuff.no rett etter skjemaet.
+  Lokalt: `matplan_side` og `varsel_opphav` i `_config.php`.
 - `js/data.js`: matvarer (`INGREDIENSER`, med pris, kategori og næring) og 2000 oppskrifter (`OPPSKRIFTER`). `js/app.js`:
   planlegging og visning. `img/`: bilder av matvarene fra Wikipedia (kilden står i `MATBILDER`). Øk `?v=` i `index.html` ved endringer.
 - Kobling til Tilbud:

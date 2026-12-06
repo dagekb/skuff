@@ -593,3 +593,10 @@ li.krysset .hl-navn { text-decoration: line-through; opacity: .5; }
 .hl-gruppe li { flex-wrap: wrap; }
 .hl-gruppe li .tilbudsmerke { order: 10; flex-basis: 100%; width: max-content; max-width: max-content; margin: .1rem 0 .2rem 1.9rem; }
 .inn-boks > .typevalg + h3 { margin-top: 1rem; }
+
+/* ---------- Lagring i databasen ---------- */
+.sky { margin: .8rem 0 -.4rem; padding: 0 1.5rem; font-size: .84rem; color: var(--tekst-svak); }
+.sky:empty { display: none; }
+.sky a { color: var(--gronn-mork); font-weight: 600; }
+.sky.ute { color: var(--tekst); }
+.sky.feil { color: var(--rod); }

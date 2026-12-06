@@ -192,7 +192,7 @@ try {
 if (!state.settings) state = nyTilstand();
 state = migrer(state);
 
-function lagre() { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+function lagre() { localStorage.setItem(LS_KEY, JSON.stringify(state)); SKY.endret(); }
 
 /* Fanen huskes mellom økter */
 const FANER = ["ukeplan", "handleliste", "oppskrifter", "matvarer", "innstillinger"];
@@ -2177,12 +2177,14 @@ document.addEventListener("keydown", e => {
   else lukkModal();
 });
 
-/* Tilbudene hentes fra nettet. En ny uke genereres først når de er her
-   (eller ikke kom), slik at middagene kan bygges på dem. */
+/* Tilbudene og planen i databasen hentes fra nettet. En ny uke genereres
+   først når begge er her (eller ikke kom), slik at middagene kan bygges på
+   tilbudene og en plan fra en annen enhet ikke blir overskrevet. */
 const vareFraLenke = new URLSearchParams(location.search).get("vare");
 if (hentUke(ukeKey(visMandag))) render();
 else app.innerHTML = `<div class="tomt"><p>🏷️ Henter ukens tilbud …</p></div>`;
-TILBUD.klar(() => {
+SKY.start();
+SKY.klar(() => TILBUD.klar(() => {
   if (!hentUke(ukeKey(visMandag))) genererUke();
   else render();
   // Fra tilbudssiden: /matplan/?vare=kjottdeig viser middager med den varen.
@@ -2191,4 +2193,4 @@ TILBUD.klar(() => {
     TILBUD.visMiddager(vareFraLenke);
     history.replaceState(null, "", location.pathname);
   }
-});
+}));

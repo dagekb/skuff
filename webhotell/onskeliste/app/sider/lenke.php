@@ -12,7 +12,12 @@ if (!preg_match('/^[a-f0-9]{64}$/', $t) || !bruk_nokkel($t, 'lenke', false)) {
 }
 if (er_post()) {
     $id = bruk_nokkel($t, 'lenke');
-    if ($id) { logg_inn($id, true); redirect('yours/'); }
+    if ($id) {
+        logg_inn($id, true);
+        $etter = $_SESSION['etter_inn'] ?? null;
+        unset($_SESSION['etter_inn']);
+        redirect($etter && str_starts_with($etter, cfg('base')) ? substr($etter, strlen(cfg('base'))) : 'yours/');
+    }
     redirect('logginn/');
 }
 ?>
