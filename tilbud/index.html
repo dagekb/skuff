@@ -55,6 +55,9 @@
   .mangler b { font-weight: 700; }
   .mangler small { display: block; color: var(--muted); font-size: .82rem; }
   .vare { cursor: pointer; }
+  .vare .varianter { margin: 0 0 4px; font-size: .85rem; color: var(--accent); overflow-wrap: anywhere; }
+  .boks h3.variant { display: block; border-bottom: 0; padding: 14px 0 0; margin: 0; border-top: 2px solid var(--line); }
+  .boks h3.variant + .butikk { border-top: 0; padding-top: 6px; }
   .vare h3 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
   .vare h3 button:focus-visible, .boks a:focus-visible, .boks button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
   .boks { width: min(520px, calc(100% - 24px)); max-height: 86vh; overflow: auto; padding: 18px 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--fg); }
@@ -292,8 +295,88 @@
       g.rader.push(t);
       g.sok += ' ' + enkel(t.tittel + ' ' + t.vare);
     });
+    ut = samleVarianter(ut);
     ut.sort(function (a, b) { return a.navn.localeCompare(b.navn, 'nb'); });
     gruppert[vis] = ut;
+    return ut;
+  }
+
+  // Varer som egentlig er like, men finnes i flere størrelser, farger eller smaker, samles på ett kort. De må ha samme
+  // butikker, pris, førpris og datoer, begynne med samme ord og ha minst halvparten av ordene i navnet felles.
+  function rensOrd(o) { return enkel(o).replace(/^[^a-z0-9]+|[^a-z0-9%]+$/g, ''); }
+  function samleVarianter(grupper) {
+    var botter = {};
+    grupper.forEach(function (g) {
+      g.ord = g.navn.split(/\s+/).map(rensOrd).filter(Boolean);
+      g.rett = {};
+      var pris = g.rader.map(function (t) {
+        // «-30 %» og «3 for 2» sier ikke hva varen koster. Da må også vanlig pris være lik.
+        return [t.kjede, t.pristekst, t['for'] || '', t.pris == null ? t.stk || '' : '', t.tom || '', t.start || '', t.gjaldt ? t.gjaldt.join('/') : ''].join('|');
+      }).sort().join('#');
+      var n = g.ord[0] + '§' + pris;
+      (botter[n] = botter[n] || []).push(g);
+    });
+    function likhet(a, b) {
+      var felles = a.ord.filter(function (o) { return b.ord.indexOf(o) !== -1; }).length;
+      return felles >= 2 ? felles / (a.ord.length + b.ord.length - felles) : 0;
+    }
+    function iAlle(k) { return k[0].ord.filter(function (o) { return k.every(function (g) { return g.ord.indexOf(o) !== -1; }); }); }
+    // Navnet på kortet er ordene alle har felles. Resten blir navnet på varianten.
+    function bygg(k) {
+      k.sort(function (a, c) { return a.navn.localeCompare(c.navn, 'nb', { numeric: true }); });
+      var felles = iAlle(k);
+      var deler = function (g, med) {
+        return g.navn.split(/\s+/).filter(function (o) { var r = rensOrd(o); return (felles.indexOf(g.rett[r] || r) !== -1) === med; }).join(' ').replace(/[,\s]+$/, '');
+      };
+      return {
+        id: k[0].id, navn: deler(k[0], true),
+        kat: (k.filter(function (g) { return g.kat !== 'Annet'; })[0] || k[0]).kat,
+        sok: k.map(function (g) { return g.sok; }).join(' '),
+        // Kortet viser prisen én gang. Kiloprisen tas bare med når den er lik for alle variantene.
+        rader: k[0].rader.map(function (t) {
+          var lik = k.every(function (g) { return g.rader.some(function (r) { return r.kjede === t.kjede && r.enhet === t.enhet; }); });
+          return lik ? t : Object.assign({}, t, { enhet: '' });
+        }),
+        varianter: k.map(function (g) { return { navn: g.navn, merke: deler(g, false) || 'Vanlig', rader: g.rader }; })
+      };
+    }
+    var ut = [];
+    Object.keys(botter).forEach(function (n) {
+      var b = botter[n];
+      if (b.length === 1) { ut.push(b[0]); return; }
+      // Lange navn er noen ganger kuttet («Pierre Rober»). Et avkuttet siste ord regnes som det hele ordet.
+      b.forEach(function (g) {
+        var siste = g.ord[g.ord.length - 1];
+        if (siste.length < 4) return;
+        b.some(function (h) {
+          var hel = h.ord.filter(function (o) { return o.length > siste.length && o.indexOf(siste) === 0; })[0];
+          if (hel) { g.rett[siste] = hel; g.ord[g.ord.length - 1] = hel; }
+          return !!hel;
+        });
+      });
+      // Like nok navn kobles sammen, også via en tredje vare.
+      var leder = b.map(function (_, i) { return i; });
+      var finn = function (i) { while (leder[i] !== i) i = leder[i]; return i; };
+      for (var i = 0; i < b.length; i++) for (var j = i + 1; j < b.length; j++) if (likhet(b[i], b[j]) >= 0.5) leder[finn(j)] = finn(i);
+      var klynger = {};
+      b.forEach(function (g, i) { var l = finn(i); (klynger[l] = klynger[l] || []).push(g); });
+      Object.keys(klynger).forEach(function (l) {
+        var k = klynger[l], deler = [k];
+        var kortest = Math.min.apply(null, k.map(function (g) { return g.ord.length; }));
+        if (k.length > 1 && iAlle(k).length < Math.max(2, Math.ceil(kortest / 2))) {
+          // Kjeden ble for løs: for lite er felles. Del opp etter likhet med den første i hver del.
+          deler = [];
+          k.forEach(function (g) {
+            var hjem = deler.filter(function (d) { return likhet(d[0], g) >= 0.5; })[0];
+            if (hjem) hjem.push(g); else deler.push([g]);
+          });
+        }
+        deler.forEach(function (d) {
+          var samlet = d.length > 1 ? bygg(d) : null;
+          if (samlet && samlet.navn) ut.push(samlet); else d.forEach(function (g) { ut.push(g); });
+        });
+      });
+    });
     return ut;
   }
 
@@ -514,7 +597,10 @@
     el('vb-kat').textContent = g.kat && g.kat !== 'Annet' ? g.kat : '';
     var inn = el('vb-innhold');
     inn.textContent = '';
-    g.rader.forEach(function (t) {
+    var deler = g.varianter && g.varianter.length > 1 ? g.varianter : [{ navn: g.navn, rader: g.rader }];
+    deler.forEach(function (d) {
+    if (deler.length > 1) inn.appendChild(lag('h3', 'variant', d.navn));
+    d.rader.forEach(function (t) {
       var b = lag('div', 'butikk');
       var hode = lag('div', 'hode');
       hode.appendChild(lag('span', '', kjedenavn[t.kjede] || t.kjede));
@@ -526,7 +612,7 @@
       b.appendChild(hode);
       var dl = lag('dl');
       var felt = function (navn, verdi) { if (verdi) { dl.appendChild(lag('dt', '', navn)); dl.appendChild(lag('dd', '', verdi)); } };
-      if (t.tittel !== g.navn) felt('Vare', t.tittel);
+      if (t.tittel !== d.navn) felt('Vare', t.tittel);
       felt('Før', t.for ? kr(t.for) : '');
       felt('Per stk', t.stk ? kr(t.stk) + ' uten tilbudet' : '');
       felt(/^pr\. /.test(t.enhet || '') ? 'Prisen er' : 'Enhetspris', t.enhet);
@@ -542,8 +628,9 @@
         b.appendChild(a);
         if (l.merk) b.appendChild(lag('p', 'merk', l.merk));
       }
-      if (!t.gjaldt) b.appendChild(teller(t, g.navn));
+      if (!t.gjaldt) b.appendChild(teller(t, d.navn));
       inn.appendChild(b);
+    });
     });
     var før = tidligere(g.id, false);
     var h = lag('div', 'historikk');
@@ -564,6 +651,10 @@
     tittel.appendChild(knapp);
     k.appendChild(tittel);
     k.onclick = function (e) { if (!e.target.closest('details, a')) visVare(g); };
+    if (g.varianter) {
+      var merker = g.varianter.map(function (v) { return v.merke; });
+      k.appendChild(lag('p', 'varianter', g.varianter.length + ' varianter: ' + merker.slice(0, 8).join(' · ') + (merker.length > 8 ? ' og ' + (merker.length - 8) + ' til' : '')));
+    }
     g.rader.forEach(function (t) {
       var rad = lag('div', 'rad');
       var hvor = lag('div', 'hvor');
@@ -578,8 +669,11 @@
       else if (erKommende(t)) under.push('gjelder ' + (t.tom ? periode(t.start, t.tom).replace(/ \d{4}$/, '') : 'fra ' + dato(t.start)));
       else if (t.tom) under.push('t.o.m. ' + dato(t.tom));
       else if (t.fra && t.fra < aktive.oppdatert) under.push('siden ' + dato(t.fra));
-      var valgt = t.gjaldt ? null : iListen(t);
-      if (valgt) under.push('✓ ' + valgt.n + ' i handlelisten');
+      var iKurv = 0;
+      if (!t.gjaldt) (g.varianter || [{ rader: [t] }]).forEach(function (v) {
+        v.rader.forEach(function (r) { var x = r.kjede === t.kjede && iListen(r); if (x) iKurv += x.n; });
+      });
+      if (iKurv) under.push('✓ ' + iKurv + ' i handlelisten');
       if (under.length) hvor.appendChild(lag('small', '', under.join(' · ')));
       rad.appendChild(hvor);
       // Rabatten vises som et eget merke, så den er lett å se.
@@ -609,7 +703,9 @@
         return (!kat || g.kat === kat) && ord.every(function (o) { return g.sok.indexOf(o) !== -1; });
       }).map(function (g) {
         var rader = valgte.length ? g.rader.filter(function (t) { return valgte.indexOf(t.kjede) !== -1; }) : g.rader;
-        return { id: g.id, navn: g.navn, kat: g.kat, rader: rader };
+        var velg = function (r) { return valgte.length ? r.filter(function (t) { return valgte.indexOf(t.kjede) !== -1; }) : r; };
+        return { id: g.id, navn: g.navn, kat: g.kat, rader: rader,
+          varianter: g.varianter && g.varianter.map(function (v) { return { navn: v.navn, merke: v.merke, rader: velg(v.rader) }; }) };
       }).filter(function (g) { return g.rader.length; });
     }
     var treff = passer(visning);
