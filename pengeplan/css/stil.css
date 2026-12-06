@@ -294,7 +294,7 @@ select.felt { padding: 8px 10px; }
 .sp-valg { display: flex; flex-wrap: wrap; gap: 6px; }
 .sp-valg button { min-height: 38px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); font-size: .88rem; font-weight: 600; }
 .sp-valg button:hover { border-color: var(--accent); color: var(--accent); }
-.sp-bunn { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+.sp-bunn { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 8px; }
 .sp-bunn .felt { flex: 0 1 230px; width: auto; min-height: 38px; padding: 4px 8px; font-size: .9rem; }
 .usikker { font-size: .8rem; }
 .sp-bunn .lenkeknapp { white-space: nowrap; }
@@ -394,3 +394,8 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
 .kd-slag input { margin-top: 4px; accent-color: var(--accent); }
 .kd-slag small { display: block; color: var(--muted); font-size: .8rem; line-height: 1.35; }
 .ek-knapper { display: flex; gap: 12px; }
+.sp-liste { margin-top: 6px; font-size: .85rem; }
+.sp-liste summary { cursor: pointer; color: var(--muted); }
+.sp-liste ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.sp-liste li { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 8px; padding: 3px 0; border-top: 1px solid var(--line); }
+.sp-liste li span:nth-child(2) { overflow-wrap: anywhere; color: var(--muted); }

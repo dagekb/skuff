@@ -227,6 +227,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   lagt ut, fått igjen og til gode over alle måneder) eller `inntekt`. `byggKategorier()` i kategorier.js fyller `KATEGORIER`/`KAT`
   på nytt (utgiftene alfabetisk med «Annet» sist) og kalles fra `migrer()`. «➕ Ny kategori» (`NY_KAT`) finnes i alle
   kategorilistene og åpner `katSkjema()`; «Egne kategorier» under Legg inn endrer og fjerner (fjerning rydder `t.kat`, regler og budsjett).
+- Spørsmål om flere transaksjoner fra samme sted har «Svar hver for seg» og «Se de N». Stedet (fortegn + `stedNokkel`, f.eks.
+  `+KARI NORDMANN`) lagres i `state.hverForSeg`; da blir hver transaksjon et eget spørsmål (svaret settes på `t.kat`, ingen regel),
+  også nye senere. «Slå sammen» fjerner stedet fra listen igjen.
 - Transaksjoner → «Velg flere»: trykk på rader (eller «Velg alle» etter søk/filter), og slett eller merk som mellom egne
   kontoer. Slettede id-er huskes i `state.slettet` (maks 5000), så `utkastPlan()` ikke legger dem inn igjen.
   Utkast fra bilder (`u.bilde`) viser alle radene med tekst og beløp som kan rettes eller fjernes, og «Se teksten som ble lest».

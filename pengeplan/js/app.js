@@ -63,6 +63,7 @@ function migrer(st) {
   delete st.ekstraInn;
   // Slettede transaksjoner huskes, så de ikke kommer tilbake når den samme filen legges inn igjen.
   st.slettet = (Array.isArray(st.slettet) ? st.slettet : []).filter(x => typeof x === "string").slice(-5000);
+  st.hverForSeg = (Array.isArray(st.hverForSeg) ? st.hverForSeg : []).filter(x => typeof x === "string").slice(-500);
   st.egneKat = (Array.isArray(st.egneKat) ? st.egneKat : []).filter(k => k && /^e_[a-z0-9]+$/.test(k.id) && typeof k.navn === "string" && k.navn.trim() && EGEN_SLAG[k.slag])
     .map(k => ({ id: k.id, navn: k.navn.trim().slice(0, 40), ikon: String(k.ikon || "🏷️").slice(0, 8), slag: k.slag }));
   byggKategorier(st.egneKat);
@@ -386,9 +387,11 @@ function sporsmal() {
   for (const t of state.trans) {
     const grunn = usikker(t);
     if (!grunn) continue;
-    const n = stedNokkel(t.t), enkelt = n === "UKJENT";
-    const key = enkelt ? "#" + t.id : (t.b > 0 ? "+" : "-") + n;
-    const x = g[key] = g[key] || { key, n, enkelt, pluss: t.b > 0, grunn, trans: [], sum: 0, sist: "" };
+    const n = stedNokkel(t.t), sted = (t.b > 0 ? "+" : "-") + n;
+    // «Svar hver for seg»: hver transaksjon fra dette stedet blir et eget spørsmål.
+    const delt = state.hverForSeg.includes(sted), enkelt = n === "UKJENT" || delt;
+    const key = enkelt ? "#" + t.id : sted;
+    const x = g[key] = g[key] || { key, n, enkelt, delt, sted, pluss: t.b > 0, grunn, trans: [], sum: 0, sist: "" };
     x.trans.push(t); x.sum += t.b;
     if (t.d > x.sist) x.sist = t.d;
   }
@@ -409,10 +412,10 @@ function svarTekst(k, x) {
   return KAT[k].ikon + " " + esc(KAT[k].navn);
 }
 function sporsmalHtml(x) {
-  const navn = x.enkelt ? x.trans[0].t : stedFra(x.trans[0].t), ant = x.trans.length, t0 = x.trans[0];
+  const navn = x.enkelt && !x.delt ? x.trans[0].t : stedFra(x.trans[0].t), ant = x.trans.length, t0 = x.trans[0];
   const dager = x.trans.slice(0, 4).map(t => `${+t.d.slice(8)}.${+t.d.slice(5, 7)}`).join(", ") + (ant > 4 ? " …" : "");
-  const spm = x.grunn === "pluss" ? `Du fikk ${kr(x.sum)}${ant > 1 ? ` (${ant} ganger)` : ""} fra «${esc(navn)}». Hva var det?`
-    : x.grunn === "vipps" ? `Du betalte ${kr(-x.sum)}${ant > 1 ? ` (${ant} ganger)` : ""} til «${esc(navn)}». Hva var det for?`
+  const spm = x.grunn === "pluss" ? `Du fikk ${kr(x.sum)}${ant > 1 ? ` (${ant} ganger)` : ""} fra «${esc(navn)}»${x.delt ? ` ${+t0.d.slice(8)}.${+t0.d.slice(5, 7)}` : ""}. Hva var det?`
+    : x.grunn === "vipps" ? `Du betalte ${kr(-x.sum)}${ant > 1 ? ` (${ant} ganger)` : ""} til «${esc(navn)}»${x.delt ? ` ${+t0.d.slice(8)}.${+t0.d.slice(5, 7)}` : ""}. Hva var det for?`
     : `Jeg kjenner ikke igjen «${esc(navn)}»${ant > 1 ? ` (${ant} kjøp, ${kr(-x.sum)})` : ""}. Hva var det?`;
   const valg = SVARVALG[x.grunn].map(k => `<button type="button" data-a="svar" data-g="${esc(x.key)}" data-kat="${k}">${svarTekst(k, x)}</button>`).join("");
   return `<div class="sp">
@@ -423,7 +426,10 @@ function sporsmalHtml(x) {
     <div class="sp-bunn">
       <select class="felt" data-c="svar" data-g="${esc(x.key)}" aria-label="Velg en annen kategori"><option value="">Noe annet …</option>${KATEGORIER.map(k => `<option value="${k.id}">${k.ikon} ${esc(k.navn)}</option>`).join("")}${nyKatValg()}</select>
       <button type="button" class="lenkeknapp" data-a="svar" data-g="${esc(x.key)}" data-kat="hopp">Vet ikke</button>
+      ${ant > 1 ? `<button type="button" class="lenkeknapp" data-a="hverForSeg" data-s="${esc(x.sted)}">Svar hver for seg</button>` : ""}
+      ${x.delt ? `<button type="button" class="lenkeknapp" data-a="samleIgjen" data-s="${esc(x.sted)}" title="Ett svar for alle fra «${esc(navn)}»">Slå sammen</button>` : ""}
     </div>
+    ${ant > 1 ? `<details class="sp-liste"><summary>Se de ${ant}</summary><ul>${x.trans.slice().sort((a, b) => a.d.localeCompare(b.d)).map(t => `<li><span>${+t.d.slice(8)}.${+t.d.slice(5, 7)}</span><span>${esc(t.t)}</span><b class="${t.b > 0 ? "bra" : ""}">${krPresis(t.b)}</b></li>`).join("")}</ul></details>` : ""}
   </div>`;
 }
 function sporsmalKort() {
@@ -445,7 +451,7 @@ function svar(key, kat) {
     x.trans.forEach(t => { t.ok = 1; });
     visToast("Greit, jeg lar den være som den er.");
   } else if (x.enkelt) {
-    x.trans.forEach(t => { t.kat = kat; });
+    x.trans.forEach(t => { t.kat = kat; t.svart = 1; });
     visToast(`Lagret: ${KAT[kat].navn.toLowerCase()}.`);
   } else {
     state.regler[(x.pluss ? "+" : "") + x.n] = kat;
@@ -1303,6 +1309,16 @@ document.getElementById("app").addEventListener("click", e => {
     if (!txt.trim()) return;
     nyttUtkast("Innlimt tekst", LES.tekst(txt, +innMnd.slice(0, 4)));
     render();
+  }
+  else if (a === "hverForSeg") {
+    if (!state.hverForSeg.includes(b.dataset.s)) state.hverForSeg.push(b.dataset.s);
+    alleSporsmal = true;
+    lagre(); render();
+    visToast("Nå spør jeg om hver av dem for seg, også når det kommer nye.");
+  }
+  else if (a === "samleIgjen") {
+    state.hverForSeg = state.hverForSeg.filter(x => x !== b.dataset.s);
+    lagre(); render();
   }
   else if (a === "nyKat") katSkjema();
   else if (a === "endreKat") katSkjema(null, b.dataset.k);
