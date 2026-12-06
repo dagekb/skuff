@@ -1,6 +1,6 @@
 // Henter ukens tilbud fra kjedenes åpne tilbudssider og oppdaterer aktive.json og historikk.json.
 //
-// Kjøres én gang i døgnet av .github/workflows/hent-tilbud.yml. Bruk: node tilbud/hent.js <datamappe>
+// Kjøres én gang i døgnet av .github/workflows/hent-tilbud.yml. Bruk: node tilbud/hent.js <datamappe> [kjede ...]
 // Bare fakta lagres (vare, pris, kjede, dato). Bilder og oppsett fra kjedene kopieres ikke.
 // Hver side åpnes én gang per kjede per døgn, som en vanlig besøkende.
 'use strict';
@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const { KATEGORIER, fraSlug, fraNavn } = require('./kategorier.js');
+const { lesAvis } = require('./kiwi.js');
 
 const COOP = 'https://www.coop.no/minkundeavis?chain=';
 // «gruppe» skiller korte varenumre (vektvarer) som kjedene bruker hver for seg. Strekkoder er like overalt.
@@ -20,7 +21,10 @@ const KJEDER = [
   { id: 'meny', navn: 'Meny', gruppe: 'ng', hent: hentNorgesgruppen, lenke: 'https://meny.no/varer/tilbud' },
   { id: 'spar', navn: 'Spar', gruppe: 'ng', hent: hentNorgesgruppen, lenke: 'https://spar.no/varer/tilbud' },
   { id: 'joker', navn: 'Joker', gruppe: 'ng', hent: hentNorgesgruppen, lenke: 'https://joker.no/varer/tilbud' },
+  { id: 'kiwi', navn: 'Kiwi', gruppe: 'kiwi', hent: hentKiwi, avis: true, lenke: 'https://kiwi.no/' },
 ];
+// KIWIs kundeavis hentes for ett postnummer. Avisen kan være ulik rundt i landet.
+const POSTNUMMER = '0010';
 // Et tilbud som ikke er sett på så mange dager, regnes som avsluttet (tåler at en kjøring feiler).
 const DAGER_FØR_AVSLUTTET = 2;
 
@@ -218,6 +222,75 @@ async function hentNorgesgruppen(side, kjede, dato) {
   return tilbud;
 }
 
+// Mandagen i en uke med ukenummer. Året er det som gir en dato nærmest i dag.
+function mandagIUke(uke, idagDato) {
+  const år = Number(idagDato.slice(0, 4));
+  let best = null;
+  for (const å of [år - 1, år, år + 1]) {
+    const fjerde = new Date(Date.UTC(å, 0, 4));
+    const mandag = new Date(fjerde.getTime() + ((uke - 1) * 7 - (fjerde.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10);
+    if (best === null || Math.abs(dagerMellom(idagDato, mandag)) < Math.abs(dagerMellom(idagDato, best))) best = mandag;
+  }
+  return best;
+}
+function plussDager(d, n) {
+  return new Date(Date.parse(d) + n * 86400000).toISOString().slice(0, 10);
+}
+
+// KIWI har kundeavisen som PDF. Adressen til ukens avis gis av nettstedet når man oppgir postnummer.
+async function hentKiwi(side, kjede, dato) {
+  await side.goto(kjede.lenke, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  const svar = await side.evaluate(async nr => {
+    const r = await fetch('/api/kundeavis?postCode=' + nr);
+    return r.ok ? r.json() : { status: r.status };
+  }, POSTNUMMER);
+  if (!svar || typeof svar.url !== 'string') throw new Error('fant ikke kundeavisen for ' + POSTNUMMER + (svar && svar.status ? ` (HTTP ${svar.status})` : ''));
+  const adresse = new URL(svar.url, kjede.lenke);
+  if (adresse.host !== new URL(kjede.lenke).host) throw new Error('kundeavisen ligger på en uventet adresse: ' + adresse.host);
+  const fil = await side.context().request.get(adresse.href, { timeout: 120000 });
+  if (!fil.ok()) throw new Error(`kundeavisen svarte HTTP ${fil.status()}`);
+  const data = await fil.body();
+  if (data.subarray(0, 5).toString('latin1') !== '%PDF-') throw new Error('kundeavisen er ikke en PDF');
+  return tilbudFraKiwiAvis(await lesAvis(data), kjede, dato);
+}
+
+function tilbudFraKiwiAvis(avis, kjede, dato) {
+  // Er oppsettet i avisen endret, skal det heller feile enn å lagre en halv liste.
+  if (avis.varer.length < 20 || avis.varer.length < avis.prislapper * 0.8) {
+    throw new Error(`klarte bare å lese ${avis.varer.length} varer av ${avis.prislapper} prislapper i kundeavisen`);
+  }
+  // Avisen gjelder mandag til søndag i uken som står på den, og legges ofte ut noen dager før.
+  const start = avis.uke ? mandagIUke(avis.uke, dato) : null;
+  const slutt = start ? plussDager(start, 6) : null;
+  const stor = s => s.charAt(0) + s.slice(1).toLowerCase();
+  const sett = new Set();
+  const tilbud = [];
+  for (const v of avis.varer) {
+    // «pr. kg 71,07» til slutt er kiloprisen. Står det bare «pr. kg», er det prisen i prislappen som gjelder per kilo.
+    let tekst = rens(v.tekst), enhet = '';
+    const m = tekst.match(/(?:^|,?\s+)pr\. ?(kg|l|stk|m)\.?(?:\s+(\d[\d.,]*(?:\s*-\s*\d[\d.,]*)?))?$/i) || tekst.match(/^pr\. ?([a-zæøå]+)\.?()$/i);
+    if (m) {
+      tekst = tekst.slice(0, m.index).replace(/[,\s]+$/, '');
+      enhet = m[2] ? `${m[2].replace(/\s/g, '')} kr/${m[1].toLowerCase()}` : 'pr. ' + m[1].toLowerCase();
+    } else if (/^Pr\. ?(kg|l)\b/i.test(v.merke)) {
+      enhet = v.merke.toLowerCase();
+    }
+    const tittel = stor(rens(v.navn)) + (tekst ? ', ' + tekst.replace(/^Ca\b/, 'ca') : '');
+    // Avisen har ikke strekkoder. Varen kjennes igjen på navnet, så samme vare får samme id fra uke til uke.
+    const id = 'kiwi-' + tittel.toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'o').replace(/å/g, 'a')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+    const pristekst = visPris(v.pris) + (v.pant ? ' + pant' : '');
+    if (sett.has(id + '|' + pristekst)) continue;   // forsiden gjentar varer fra resten av avisen
+    sett.add(id + '|' + pristekst);
+    const før = v.før && v.før[0] > v.pris ? v.før[0] : null;   // «Før 16,90-24,90»: den laveste brukes
+    tilbud.push({
+      kjede: kjede.id, id, tittel, vare: '', enhet, pris: v.pris, antall: 1, pristekst, for: før, stk: null,
+      tom: v.til ? sluttdato(v.til.dag, v.til.mnd, dato) : slutt, start,
+    });
+  }
+  return tilbud;
+}
+
 function les(fil, standard) {
   try { return JSON.parse(fs.readFileSync(fil, 'utf8')); } catch { return standard; }
 }
@@ -238,6 +311,12 @@ function oppdaterHistorikk(historikk, tilbud, dato) {
 }
 
 (async () => {
+  if (process.argv[2] === '--kiwi-fil') {
+    const tilbud = tilbudFraKiwiAvis(await lesAvis(fs.readFileSync(process.argv[3])), KJEDER.find(k => k.id === 'kiwi'), idag());
+    for (const t of tilbud) { t.kat = fraNavn(t.vare, t.tittel); t.spart = prosentSpart(t); }
+    console.log(JSON.stringify(tilbud, null, 1));
+    return;
+  }
   const mappe = process.argv[2];
   if (!mappe) { console.error('Bruk: node tilbud/hent.js <datamappe>'); process.exit(2); }
   fs.mkdirSync(mappe, { recursive: true });
@@ -258,17 +337,32 @@ function oppdaterHistorikk(historikk, tilbud, dato) {
   const alle = [];
   const feil = [];
   const feilet = new Set();
+  // «node tilbud/hent.js <datamappe> kiwi» henter bare de kjedene som nevnes og lar resten stå som de var.
+  const bare = process.argv.slice(3);
   for (const kjede of KJEDER) {
+    if (bare.length && !bare.includes(kjede.id)) {
+      feilet.add(kjede.id);
+      alle.push(...forrige.tilbud.filter(t => t.kjede === kjede.id).map(({ fra, ...t }) => t));
+      continue;
+    }
     try {
       const tilbud = await kjede.hent(side, kjede, dato);
       if (tilbud.length === 0) throw new Error('ingen tilbud funnet');
       console.log(`${kjede.navn}: ${tilbud.length} tilbud`);
+      if (kjede.avis) {
+        // En ny kundeavis kan komme før den gjelder. Det som fortsatt gjelder fra forrige avis, beholdes til det går ut.
+        const gjelderNå = t => !t.start || t.start <= dato;
+        const gamle = forrige.tilbud.filter(t => t.kjede === kjede.id && t.tom && t.tom >= dato && gjelderNå(t) &&
+          !tilbud.some(n => n.id === t.id && (n.pristekst === t.pristekst || gjelderNå(n))));
+        if (gamle.length) console.log(`${kjede.navn}: beholder ${gamle.length} tilbud fra forrige avis`);
+        tilbud.push(...gamle.map(({ fra, ...t }) => t));
+      }
       alle.push(...tilbud);
     } catch (e) {
       // Behold det som lå der fra før for denne kjeden, så en feil ikke ser ut som at tilbudene tok slutt.
       feil.push(`${kjede.navn}: ${e.message.split('\n')[0]}`);
       feilet.add(kjede.id);
-      alle.push(...forrige.tilbud.filter(t => t.kjede === kjede.id).map(({ fra, ...t }) => t));
+      alle.push(...forrige.tilbud.filter(t => t.kjede === kjede.id && (!t.tom || t.tom >= dato)).map(({ fra, ...t }) => t));
     }
     await side.waitForTimeout(1500);
   }
@@ -286,7 +380,8 @@ function oppdaterHistorikk(historikk, tilbud, dato) {
     t.spart = prosentSpart(t);
   }
 
-  oppdaterHistorikk(historikk, alle.filter(t => !feilet.has(t.kjede)), dato);
+  // Tilbud som ikke har begynt å gjelde ennå, kommer i historikken først når de gjelder.
+  oppdaterHistorikk(historikk, alle.filter(t => !feilet.has(t.kjede) && !(t.start && t.start > dato)), dato);
 
   // «fra» er første dag i den sammenhengende perioden tilbudet har vært sett.
   const medFra = alle.map(t => {

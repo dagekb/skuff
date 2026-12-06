@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '23 4 * * *'   # ca. 05.23 norsk vintertid, 06.23 sommertid
   workflow_dispatch:
+    inputs:
+      kjeder:
+        description: 'Hent bare disse kjedene, f.eks. «kiwi» eller «meny spar». Tomt betyr alle.'
+        required: false
+        default: ''
 
 concurrency:
   group: hent-tilbud
@@ -31,16 +36,18 @@ jobs:
         with:
           node-version: 22
 
-      - name: Installer nettleser
+      - name: Installer nettleser og PDF-leser
         run: |
-          npm install --no-save --no-audit --no-fund playwright@1
+          npm install --no-save --no-audit --no-fund playwright@1 pdfjs-dist@4
           npx playwright install --with-deps chromium
 
       - name: Hent tilbudene
         id: hent
+        env:
+          KJEDER: ${{ inputs.kjeder }}
         run: |
           kode=0
-          node tilbud/hent.js ../data || kode=$?
+          node tilbud/hent.js ../data $KJEDER || kode=$?
           echo "kode=$kode" >> "$GITHUB_OUTPUT"
           # 3 betyr at noen kjeder feilet, men resten skal lagres likevel.
           [ "$kode" = "0" ] || [ "$kode" = "3" ] || exit "$kode"

@@ -48,9 +48,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Tilbud (skuff.no/tilbud/)
 - Hobbyprosjekt: ukens mattilbud med historikk over når varene har vært på tilbud før. Bare tilbud, ikke vanlige priser.
 - `tilbud/hent.js` åpner kjedenes åpne tilbudssider én gang per kjede og leser vare, pris og kilopris. Kjøres daglig av
-  `.github/workflows/hent-tilbud.yml`. Kilder: Coop (`coop.no/minkundeavis?chain=…`, fem kjeder) og Norgesgruppens
-  nettbutikker (`meny.no`, `spar.no`, `joker.no` under `/varer/tilbud`, med førpris og sluttdato).
+  `.github/workflows/hent-tilbud.yml`. Kilder: Coop (`coop.no/minkundeavis?chain=…`, fem kjeder), Norgesgruppens
+  nettbutikker (`meny.no`, `spar.no`, `joker.no` under `/varer/tilbud`, med førpris og sluttdato) og Kiwi (se under).
   Varens id er strekkoden. Korte vektvarenumre får kjedegruppen foran (`coop-5722`, `ng-4055`).
+- Kiwi: kundeavisen er en PDF. `kiwi.no/api/kundeavis?postCode=0010` gir adressen (eieren har valgt 0010 som standard
+  postnummer, `POSTNUMMER` i `hent.js`). `tilbud/kiwi.js` leser den med `pdfjs-dist` og setter varene sammen etter
+  plassering: navn med store bokstaver, detaljer under, rund prislapp over. Endrer Kiwi oppsettet, feiler lesingen
+  heller enn å lagre en halv liste. Avisen har ikke strekkoder, så id lages av navnet (`kiwi-klementiner`) og varene
+  samles ikke med samme vare i andre kjeder. Avisen kommer før uken den gjelder: tilbudene får `start` (mandag) og
+  `tom` (søndag, eller datoen i «helt fram til …»), vises som «gjelder 7.–13. des» og kommer i historikken først når
+  de gjelder. Forrige ukes tilbud beholdes til de går ut. Prøv leseren uten å hente noe:
+  `node tilbud/hent.js --kiwi-fil avis.pdf`. Hent bare én kjede: `node tilbud/hent.js <datamappe> kiwi`.
 - Kategorier settes i `tilbud/kategorier.js`. Meny, Spar og Joker oppgir kategori selv. Coop gjør ikke det, så der
   brukes først det som er lært om samme strekkode (`kategorier.json` på datagrenen), og ellers ordlister på varenavnet.
   Ordlistene gjetter og kan ta feil. «Prosent spart» regnes bare ut når førpris, «-30 %» eller «3 for 2» er oppgitt.
@@ -58,8 +66,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Dataene (`aktive.json`, `historikk.json`, `kategorier.json`) ligger på grenen `tilbud-data`, ikke på `main`. Siden leser dem fra
   raw.githubusercontent.com. Lokalt leser den fra `tilbud/data/`.
 - Bare fakta lagres. Bilder og oppsett fra kjedene skal ikke kopieres. Hent sjelden: én gang per kjede per døgn.
-- Ikke med: Rema 1000 (kundeavisen kommer fra Tjek, som i vilkårene forbyr andre å hente innholdet), Kiwi (kundeavisen
-  er en PDF per postnummer via `kiwi.no/api/kundeavis?postCode=0010`; teksten ligger spredt og må tolkes etter plassering
-  eller leses med AI), Bunnpris (ikke funnet tilbudsside). Joker sin `/tilbud` er stengt i robots.txt og brukes ikke.
-  Eieren har valgt 0010 som standard postnummer. Spør kjedene om lov før flere kilder legges til.
+- Ikke med: Rema 1000 (kundeavisen kommer fra Tjek, som i vilkårene forbyr andre å hente innholdet) og Bunnpris
+  (ikke funnet tilbudsside). Joker sin `/tilbud` er stengt i robots.txt og brukes ikke.
+  Spør kjedene om lov før flere kilder legges til.
 - E-postvarsel for enkeltvarer er planlagt, men ikke laget. Det krever database og må ligge på webhotellet.

@@ -198,7 +198,9 @@
       if (t.stk) under.push(kr(t.stk) + ' per stk');
       if (t.spart && t.pristekst.charAt(0) !== '-') under.push('spar ' + t.spart + ' %');
       if (t.enhet) under.push(t.enhet);
-      if (t.tom) under.push('t.o.m. ' + dato(t.tom));
+      // Kundeaviser kan komme noen dager før tilbudene gjelder.
+      if (t.start && t.start > aktive.oppdatert) under.push('gjelder ' + (t.tom ? periode(t.start, t.tom).replace(/ \d{4}$/, '') : 'fra ' + dato(t.start)));
+      else if (t.tom) under.push('t.o.m. ' + dato(t.tom));
       else if (t.fra && t.fra !== aktive.oppdatert) under.push('siden ' + dato(t.fra));
       if (under.length) hvor.appendChild(lag('small', '', under.join(' · ')));
       rad.appendChild(hvor);
