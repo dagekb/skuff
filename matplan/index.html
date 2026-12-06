@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Matplan – skuff.no</title>
+<link rel="stylesheet" href="css/style.css?v=24">
+</head>
+<body>
+
+<header class="topp">
+  <div class="topp-inner">
+    <div class="logo">
+      <span class="logo-ikon">🥗</span>
+      <div>
+        <a class="tilbake" href="/">← skuff</a>
+        <h1>MatPlan</h1>
+        <p class="slagord">Planlegger alle måltidene dine – så slipper du</p>
+      </div>
+    </div>
+    <nav id="hovedmeny">
+      <button class="fane aktiv" data-fane="ukeplan">📅 Ukeplan</button>
+      <button class="fane" data-fane="handleliste">🛒 Handleliste</button>
+      <button class="fane" data-fane="oppskrifter">📖 Oppskrifter</button>
+      <button class="fane" data-fane="matvarer">🥕 Matvarer</button>
+      <button class="fane" data-fane="innstillinger">⚙️ Innstillinger</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div id="modal-overlay" hidden>
+  <div id="modal" role="dialog" aria-modal="true">
+    <button id="modal-lukk" title="Lukk">✕</button>
+    <div id="modal-innhold"></div>
+  </div>
+</div>
+
+<div id="matvare-overlay" hidden>
+  <div id="matvare-popup" role="dialog" aria-modal="true">
+    <button id="matvare-lukk" title="Lukk">✕</button>
+    <div id="matvare-innhold"></div>
+  </div>
+</div>
+
+<footer class="bunn">
+  <p>MatPlan lagrer alt lokalt i nettleseren din. Priser og næringsinnhold er estimater.</p>
+</footer>
+
+<script src="js/data.js?v=24"></script>
+<script src="js/tilbudsord.js?v=24"></script>
+<script src="js/tilbud.js?v=24"></script>
+<script src="js/app.js?v=24"></script>
+</body>
+</html>

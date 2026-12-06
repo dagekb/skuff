@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f1ea">
 <script src="/tema.js"></script>
+<script src="/matplan/js/tilbudsord.js?v=1"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='9' width='26' height='16' rx='3' fill='%23b4643c'/><rect x='12' y='15' width='8' height='3' rx='1.5' fill='%23f6f1ea'/></svg>">
 <style>
   :root {
@@ -37,6 +38,8 @@
   .tema[aria-pressed="true"] .maane, .tema[aria-pressed="false"] .sol { display: none; }
   [hidden] { display: none !important; }
   .lead { color: var(--muted); margin: 4px 0 20px; }
+  .lead a, .boks .middag { color: var(--accent); }
+  .boks .middag { display: block; margin: 14px 0 0; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; text-align: center; font-weight: 600; text-decoration: none; }
   .sok { width: 100%; font: inherit; padding: 13px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); }
   .sok:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .kjeder { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
@@ -637,6 +640,20 @@
       inn.appendChild(b);
     });
     });
+    // Middager i matplanleggeren som bygger på denne varen.
+    if (window.TILBUDSORD) {
+      var ider = [];
+      deler.forEach(function (d) { d.rader.forEach(function (t) {
+        TILBUDSORD.finn(t.tittel + (t.vare ? ' ' + t.vare : ''), t.kat).forEach(function (id) {
+          if (TILBUDSORD.MIDDAG.indexOf(id) !== -1 && ider.indexOf(id) === -1) ider.push(id);
+        });
+      }); });
+      ider.slice(0, 2).forEach(function (id) {
+        var m = lag('a', 'middag', 'Middager med ' + TILBUDSORD.navn[id].toLowerCase() + ' i Matplan →');
+        m.href = '/matplan/?vare=' + id;
+        inn.appendChild(m);
+      });
+    }
     var før = tidligere(g.id, false);
     var h = lag('div', 'historikk');
     h.appendChild(lag('h4', '', 'Når varen har vært på tilbud'));
@@ -903,7 +920,10 @@
   hent('aktive.json').then(function (a) {
     aktive = a;
     a.kjeder.forEach(function (k) { kjedenavn[k.id] = k.navn; kjedeinfo[k.id] = k; });
-    el('lead').textContent = 'Ukens mattilbud fra ' + a.kjeder.length + ' kjeder, samlet på ett sted. Oppdatert ' + dato(a.oppdatert) + '.';
+    el('lead').textContent = 'Ukens mattilbud fra ' + a.kjeder.length + ' kjeder, samlet på ett sted. Oppdatert ' + dato(a.oppdatert) + '. ';
+    var mp = lag('a', '', 'Matplan foreslår middager fra tilbudene →');
+    mp.href = '/matplan/';
+    el('lead').appendChild(mp);
     knapper();
     ukevalg();
     tegn();

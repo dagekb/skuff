@@ -110,3 +110,19 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   ga noe nytt, sender `hent-tilbud.yml` dagens tilbud dit (nøkkel: `DB_PASSWORD`), og tjenesten sender én e-post per
   mottaker med det som er nytt. Samme tilbud varsles ikke to ganger. Adressene finnes bare i databasen på webhotellet:
   de skal aldri til GitHub, i logger eller i svar fra tjenesten. Lokal test: `epost_logg` og `varsel_opphav` i `_config.php`.
+
+## Matplan (skuff.no/matplan/)
+- Måltidsplanleggeren MatPlan, flyttet hit fra babybrukt.no/matplanlegger. Eget grønt design uten mørkt tema (unntak fra
+  temaregelen over). Alt lagres i nettleseren (`localStorage`, nøkkel `matplan_v1`).
+- `js/data.js`: matvarer (`INGREDIENSER`, med pris, kategori og næring) og 2000 oppskrifter (`OPPSKRIFTER`). `js/app.js`:
+  planlegging og visning. `img/`: bilder av matvarene fra Wikipedia (kilden står i `MATBILDER`). Øk `?v=` i `index.html` ved endringer.
+- Kobling til Tilbud:
+  - `js/tilbudsord.js` kobler varenavn fra tilbudene til matvare-id-ene i `data.js` (mønster + unntak per matvare, og
+    hvilke tilbudskategorier som kan gi hvilke matvarer). Brukes også av tilbudssiden. Krydder og basisvarer er ikke med.
+    `MIDDAG` er matvarene som er hovedvaren i minst to middager; bare de får lenke fra tilbudssiden.
+  - `js/tilbud.js` henter `aktive.json` (samme kilde som tilbudssiden), finner tilbud som gjelder den viste uken hos
+    butikkene som er valgt (`settings.tilbudKjeder`, tom = alle; første gang hentet fra tilbudssidens `tilbud-kjeder`),
+    og lar `kandidater()` i `app.js` velge middager der en hovedvare er på tilbud (kjøtt/fisk, eller minst 25 % av
+    rettens pris), helst en ny hovedvare hver dag. Av/på: `settings.tilbudPaa`.
+  - Tilbud uten sluttdato (Rema, Obs) regnes som gyldige ut inneværende uke.
+  - `/matplan/?vare=<id>` åpner «Middager med tilbudsvarer» for den matvaren. Tilbudssiden lenker dit fra vareboksen.
