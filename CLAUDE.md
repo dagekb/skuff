@@ -47,11 +47,15 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ## Tilbud (skuff.no/tilbud/)
 - Hobbyprosjekt: ukens mattilbud med historikk over når varene har vært på tilbud før. Bare tilbud, ikke vanlige priser.
-- `tilbud/hent.js` åpner Coop sin åpne tilbudsside (`coop.no/minkundeavis?chain=…`) én gang per kjede og leser vare, pris
-  og kilopris. Kjøres daglig av `.github/workflows/hent-tilbud.yml`. Varens id er strekkoden (EAN) eller vektkoden.
+- `tilbud/hent.js` åpner kjedenes åpne tilbudssider én gang per kjede og leser vare, pris og kilopris. Kjøres daglig av
+  `.github/workflows/hent-tilbud.yml`. Kilder: Coop (`coop.no/minkundeavis?chain=…`, fem kjeder) og Norgesgruppens
+  nettbutikker (`meny.no`, `spar.no`, `joker.no` under `/varer/tilbud`, med førpris og sluttdato).
+  Varens id er strekkoden. Korte vektvarenumre får kjedegruppen foran (`coop-5722`, `ng-4055`).
 - Dataene (`aktive.json`, `historikk.json`) ligger på grenen `tilbud-data`, ikke på `main`. Siden leser dem fra
   raw.githubusercontent.com. Lokalt leser den fra `tilbud/data/`.
 - Bare fakta lagres. Bilder og oppsett fra kjedene skal ikke kopieres. Hent sjelden: én gang per kjede per døgn.
-- Rema 1000 får kundeavisen sin fra Tjek, som i vilkårene forbyr andre å hente innholdet. Kiwi krever postnummer.
-  Ingen av dem hentes. Spør kjedene om lov før flere kilder legges til.
+- Ikke med: Rema 1000 (kundeavisen kommer fra Tjek, som i vilkårene forbyr andre å hente innholdet), Kiwi (kundeavisen
+  er en PDF per postnummer via `kiwi.no/api/kundeavis?postCode=0010`; teksten ligger spredt og må tolkes etter plassering
+  eller leses med AI), Bunnpris (ikke funnet tilbudsside). Joker sin `/tilbud` er stengt i robots.txt og brukes ikke.
+  Eieren har valgt 0010 som standard postnummer. Spør kjedene om lov før flere kilder legges til.
 - E-postvarsel for enkeltvarer er planlagt, men ikke laget. Det krever database og må ligge på webhotellet.

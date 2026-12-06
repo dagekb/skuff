@@ -115,10 +115,13 @@
     var samme = fra.slice(0, 7) === til.slice(0, 7);
     return (samme ? Number(fra.slice(8)) + '.' : dato(fra)) + '–' + dato(til) + ' ' + til.slice(0, 4);
   }
+  function kr(n) { return Number.isInteger(n) ? n + ',-' : n.toFixed(2).replace('.', ','); }
   function enkel(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
   // Samme vare kan være på tilbud i flere kjeder. De vises samlet på ett kort.
+  var gruppert = null;
   function grupper() {
+    if (gruppert) return gruppert;
     var kart = {}, ut = [];
     aktive.tilbud.forEach(function (t) {
       var g = kart[t.id];
@@ -127,6 +130,7 @@
       g.sok += ' ' + enkel(t.tittel + ' ' + t.vare);
     });
     ut.sort(function (a, b) { return a.navn.localeCompare(b.navn, 'nb'); });
+    gruppert = ut;
     return ut;
   }
 
@@ -145,7 +149,7 @@
       v.appendChild(document.createTextNode(kjedenavn[p.kjede] || p.kjede));
       v.appendChild(lag('small', '', periode(p.fra, p.til)));
       rad.appendChild(v);
-      rad.appendChild(lag('span', 'pris', p.pristekst));
+      rad.appendChild(lag('span', 'pris', p.pristekst + (p.for ? ' (før ' + kr(p.for) + ')' : '')));
       boks.appendChild(rad);
     });
     return boks;
@@ -160,8 +164,11 @@
       hvor.appendChild(document.createTextNode(kjedenavn[t.kjede] || t.kjede));
       var under = [];
       if (t.vare && t.tittel !== g.navn) under.push(t.tittel);
+      if (t.for) under.push('før ' + kr(t.for));
+      if (t.stk) under.push(kr(t.stk) + ' per stk');
       if (t.enhet) under.push(t.enhet);
-      if (t.fra && t.fra !== aktive.oppdatert) under.push('siden ' + dato(t.fra));
+      if (t.tom) under.push('t.o.m. ' + dato(t.tom));
+      else if (t.fra && t.fra !== aktive.oppdatert) under.push('siden ' + dato(t.fra));
       if (under.length) hvor.appendChild(lag('small', '', under.join(' · ')));
       rad.appendChild(hvor);
       rad.appendChild(lag('span', 'pris', t.pristekst));
@@ -255,7 +262,7 @@
   hent('aktive.json').then(function (a) {
     aktive = a;
     a.kjeder.forEach(function (k) { kjedenavn[k.id] = k.navn; });
-    el('lead').textContent = 'Ukens mattilbud fra Coop-kjedene, samlet på ett sted. Oppdatert ' + dato(a.oppdatert) + '.';
+    el('lead').textContent = 'Ukens mattilbud fra ' + a.kjeder.length + ' kjeder, samlet på ett sted. Oppdatert ' + dato(a.oppdatert) + '.';
     knapper();
     tegn();
     // Historikken er større og hentes etterpå, så tilbudene vises med en gang.

@@ -1,20 +1,24 @@
-// Henter ukens tilbud fra Coop-kjedenes åpne tilbudsside og oppdaterer aktive.json og historikk.json.
+// Henter ukens tilbud fra kjedenes åpne tilbudssider og oppdaterer aktive.json og historikk.json.
 //
 // Kjøres én gang i døgnet av .github/workflows/hent-tilbud.yml. Bruk: node tilbud/hent.js <datamappe>
 // Bare fakta lagres (vare, pris, kjede, dato). Bilder og oppsett fra kjedene kopieres ikke.
-// Siden åpnes én gang per kjede per døgn, som en vanlig besøkende.
+// Hver side åpnes én gang per kjede per døgn, som en vanlig besøkende.
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
-const KILDE = 'https://www.coop.no/minkundeavis?chain=';
+const COOP = 'https://www.coop.no/minkundeavis?chain=';
+// «gruppe» skiller korte varenumre (vektvarer) som kjedene bruker hver for seg. Strekkoder er like overalt.
 const KJEDER = [
-  { id: 'extra', navn: 'Extra', param: 'extra' },
-  { id: 'mega', navn: 'Coop Mega', param: 'coop-mega' },
-  { id: 'prix', navn: 'Coop Prix', param: 'coop-prix' },
-  { id: 'obs', navn: 'Obs', param: 'obs' },
-  { id: 'marked', navn: 'Coop Marked og Matkroken', param: 'coop-marked-matkroken' },
+  { id: 'extra', navn: 'Extra', gruppe: 'coop', hent: hentCoop, param: 'extra', lenke: COOP + 'extra' },
+  { id: 'mega', navn: 'Coop Mega', gruppe: 'coop', hent: hentCoop, param: 'coop-mega', lenke: COOP + 'coop-mega' },
+  { id: 'prix', navn: 'Coop Prix', gruppe: 'coop', hent: hentCoop, param: 'coop-prix', lenke: COOP + 'coop-prix' },
+  { id: 'obs', navn: 'Obs', gruppe: 'coop', hent: hentCoop, param: 'obs', lenke: COOP + 'obs' },
+  { id: 'marked', navn: 'Coop Marked og Matkroken', gruppe: 'coop', hent: hentCoop, param: 'coop-marked-matkroken', lenke: COOP + 'coop-marked-matkroken' },
+  { id: 'meny', navn: 'Meny', gruppe: 'ng', hent: hentNorgesgruppen, lenke: 'https://meny.no/varer/tilbud' },
+  { id: 'spar', navn: 'Spar', gruppe: 'ng', hent: hentNorgesgruppen, lenke: 'https://spar.no/varer/tilbud' },
+  { id: 'joker', navn: 'Joker', gruppe: 'ng', hent: hentNorgesgruppen, lenke: 'https://joker.no/varer/tilbud' },
 ];
 // Et tilbud som ikke er sett på så mange dager, regnes som avsluttet (tåler at en kjøring feiler).
 const DAGER_FØR_AVSLUTTET = 2;
@@ -28,6 +32,16 @@ function dagerMellom(a, b) {
 function tall(s) {
   return Number(String(s).replace(/\s/g, '').replace(',', '.'));
 }
+function visPris(n) {
+  return Number.isInteger(n) ? n + ',-' : n.toFixed(2).replace('.', ',');
+}
+function rens(s) {
+  return String(s || '').replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+}
+// Strekkoder (8 sifre eller mer) er felles for alle kjeder. Kortere numre er kjedens egne.
+function vareId(kjede, nummer) {
+  return nummer.length >= 8 ? nummer : kjede.gruppe + '-' + nummer;
+}
 
 // Prisen står som små tekstbiter: ["29","90"], ["25"], ["2","for","42"], ["3","for","49","90"],
 // ["89","+pant"], ["3","for","2"] (ta 3, betal for 2) eller ["-30%"].
@@ -39,7 +53,7 @@ function tolkPris(biter) {
   });
   const erTall = s => /^\d+$/.test(s);
   const kr = (k, ø) => (ø === undefined ? Number(k) : Number(k) + Number(ø) / 100);
-  const vis = n => (Number.isInteger(n) ? n + ',-' : n.toFixed(2).replace('.', ','));
+  const vis = visPris;
   const svar = (pris, antall, tekst) => ({ pris, antall, pristekst: tekst + (pant ? ' + pant' : '') });
   if (b.length >= 3 && erTall(b[0]) && b[1].toLowerCase() === 'for' && erTall(b[2]) && (b.length === 3 || (b.length === 4 && /^\d\d$/.test(b[3])))) {
     const antall = Number(b[0]);
@@ -61,8 +75,8 @@ function tolkPris(biter) {
   return svar(null, null, b.join(' '));
 }
 
-async function hentKjede(side, kjede) {
-  await side.goto(KILDE + kjede.param, { waitUntil: 'domcontentloaded', timeout: 60000 });
+async function hentCoop(side, kjede) {
+  await side.goto(kjede.lenke, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await side.waitForSelector('h3 a[href*="minkundeavis"]', { timeout: 30000 });
   await side.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
   const raa = await side.evaluate(() => {
@@ -106,7 +120,89 @@ async function hentKjede(side, kjede) {
     const vare = linjer.filter(l => l !== enhet).join(', ');
     const tittel = rens(r.tittel);
     if (!tittel) continue;
-    tilbud.push({ kjede: kjede.id, id: r.id, tittel, vare: vare === tittel ? '' : vare, enhet, ...tolkPris(r.prisbiter) });
+    tilbud.push({ kjede: kjede.id, id: vareId(kjede, r.id), tittel, vare: vare === tittel ? '' : vare, enhet, ...tolkPris(r.prisbiter), for: null, stk: null, tom: null });
+  }
+  return tilbud;
+}
+
+// «T.o.m. 12/12» mangler årstall. Datoen ligger alltid fram i tid, så en måned bak oss betyr neste år.
+function sluttdato(dag, mnd, idagDato) {
+  let år = Number(idagDato.slice(0, 4));
+  if (mnd < Number(idagDato.slice(5, 7)) - 1) år += 1;
+  return `${år}-${String(mnd).padStart(2, '0')}-${String(dag).padStart(2, '0')}`;
+}
+
+// Meny, Spar og Joker har samme nettbutikk. Tilbudslisten vises 50 om gangen bak knappen «Vis flere».
+async function hentNorgesgruppen(side, kjede, dato) {
+  await side.goto(kjede.lenke, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  const RAD = 'li.ws-product-list-vertical__item';
+  await side.waitForSelector(RAD, { timeout: 30000 });
+  const nei = side.getByRole('button', { name: 'Kun nødvendige' }).first();
+  if (await nei.count()) await nei.click({ timeout: 5000 }).catch(() => {});
+  // Siden må være ferdig lastet før knappen virker.
+  await side.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
+  const ventet = Number(((await side.evaluate(() => document.body.innerText)).match(/(\d+) varer sortert/) || [])[1]) || 0;
+  let forsøk = 0;
+  for (let runde = 0; runde < 80; runde++) {
+    const mer = side.getByRole('button', { name: /vis flere/i }).first();
+    if (!(await mer.count())) break;
+    const antall = await side.locator(RAD).count();
+    await mer.scrollIntoViewIfNeeded().catch(() => {});
+    await mer.click({ timeout: 10000 }).catch(() => {});
+    const kom = await side.waitForFunction(([sel, n]) => document.querySelectorAll(sel).length > n, [RAD, antall], { timeout: 15000 }).then(() => true, () => false);
+    if (kom) { forsøk = 0; continue; }
+    if (++forsøk >= 3) break;
+    await side.waitForTimeout(2000);
+  }
+  // En halv liste skal ikke lagres som om resten av tilbudene var over.
+  const funnet = await side.locator(RAD).count();
+  if (ventet && funnet < ventet * 0.9) throw new Error(`fikk bare ${funnet} av ${ventet} varer`);
+  const raa = await side.evaluate(sel => [...document.querySelectorAll(sel)].map(li => {
+    const t = s => (li.querySelector(s) ? li.querySelector(s).textContent : '');
+    return {
+      href: (li.querySelector('a.ws-product-vertical__link') || { getAttribute: () => '' }).getAttribute('href') || '',
+      tittel: t('.ws-product-vertical__title'),
+      under: t('.ws-product-vertical__subtitle'),
+      pris: t('.ws-price__main'),
+      for: t('.ws-price__original-amount'),
+      enhet: t('.ws-price__per-unit'),
+      merker: [...li.querySelectorAll('[class*="campaign"]')].map(e => e.textContent),
+    };
+  }), RAD);
+
+  const sett = new Set();
+  const tilbud = [];
+  for (const r of raa) {
+    const nummer = (r.href.match(/-(\d{3,14})$/) || [])[1];
+    const tittel = rens(`${rens(r.tittel)} ${rens(r.under)}`);
+    const listepris = tall(rens(r.pris).replace(/[^\d,.]/g, ''));
+    if (!nummer || !tittel || !Number.isFinite(listepris) || listepris <= 0) continue;
+    const id = vareId(kjede, nummer);
+    if (sett.has(id)) continue;
+    sett.add(id);
+
+    const merker = rens(r.merker.join(' | '));
+    const flere = merker.match(/(?:^|\| ?)(\d+) for (\d+(?:[.,]\d\d)?)( kr)?(?= ?\||$)/);
+    const prosent = merker.match(/-(\d+) ?% rabatt/);
+    const tom = merker.match(/T\.o\.m\.? ?(\d{1,2})\/(\d{1,2})/i);
+    const før = r.for ? tall(rens(r.for)) : null;
+    let pris = null, antall = null, pristekst, stk = null;
+    if (flere && flere[3]) {            // «5 for 40 kr»
+      pris = tall(flere[2]); antall = Number(flere[1]); pristekst = `${antall} for ${visPris(pris)}`; stk = listepris;
+    } else if (flere) {                 // «3 for 2»: ta tre, betal for to
+      pristekst = `${flere[1]} for ${flere[2]}`; stk = listepris;
+    } else if (før && før > listepris) {
+      pris = listepris; antall = 1; pristekst = visPris(pris);
+    } else if (prosent) {
+      pristekst = `-${prosent[1]} %`; stk = listepris;
+    } else {
+      pris = listepris; antall = 1; pristekst = visPris(pris);
+    }
+    tilbud.push({
+      kjede: kjede.id, id, tittel, vare: '', enhet: rens(r.enhet), pris, antall, pristekst,
+      for: før && før > listepris ? før : null, stk,
+      tom: tom ? sluttdato(Number(tom[1]), Number(tom[2]), dato) : null,
+    });
   }
   return tilbud;
 }
@@ -123,7 +219,9 @@ function oppdaterHistorikk(historikk, tilbud, dato) {
     if (siste && dagerMellom(siste.til, dato) <= DAGER_FØR_AVSLUTTET) {
       siste.til = dato;
     } else {
-      v.perioder.push({ kjede: t.kjede, tittel: t.tittel, pristekst: t.pristekst, pris: t.pris, antall: t.antall, fra: dato, til: dato });
+      const p = { kjede: t.kjede, tittel: t.tittel, pristekst: t.pristekst, pris: t.pris, antall: t.antall, fra: dato, til: dato };
+      if (t.for) p.for = t.for;
+      v.perioder.push(p);
     }
   }
 }
@@ -137,6 +235,10 @@ function oppdaterHistorikk(historikk, tilbud, dato) {
   const historikkFil = path.join(mappe, 'historikk.json');
   const forrige = les(aktiveFil, { tilbud: [] });
   const historikk = les(historikkFil, { varer: {} });
+  // Første versjon lagret Coops korte varenumre uten «coop-» foran.
+  for (const id of Object.keys(historikk.varer)) {
+    if (/^\d{1,7}$/.test(id)) { historikk.varer['coop-' + id] = historikk.varer[id]; delete historikk.varer[id]; }
+  }
 
   const nettleser = await chromium.launch(process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {});
   const side = await (await nettleser.newContext({ locale: 'nb-NO', viewport: { width: 1280, height: 1000 } })).newPage();
@@ -145,7 +247,7 @@ function oppdaterHistorikk(historikk, tilbud, dato) {
   const feilet = new Set();
   for (const kjede of KJEDER) {
     try {
-      const tilbud = await hentKjede(side, kjede);
+      const tilbud = await kjede.hent(side, kjede, dato);
       if (tilbud.length === 0) throw new Error('ingen tilbud funnet');
       console.log(`${kjede.navn}: ${tilbud.length} tilbud`);
       alle.push(...tilbud);
@@ -174,10 +276,10 @@ function oppdaterHistorikk(historikk, tilbud, dato) {
 
   const aktive = {
     oppdatert: dato,
-    kjeder: KJEDER.map(k => ({ id: k.id, navn: k.navn, lenke: KILDE + k.param })),
+    kjeder: KJEDER.map(k => ({ id: k.id, navn: k.navn, lenke: k.lenke })),
     tilbud: medFra,
   };
-  fs.writeFileSync(aktiveFil, JSON.stringify(aktive, null, 1) + '\n');
+  fs.writeFileSync(aktiveFil, JSON.stringify(aktive) + '\n');
   fs.writeFileSync(historikkFil, JSON.stringify(historikk) + '\n');
   console.log(`${medFra.length} tilbud lagret for ${dato}. ${Object.keys(historikk.varer).length} varer i historikken.`);
   if (feil.length) {
