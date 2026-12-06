@@ -173,7 +173,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   det er gjort, eller lagres i `state.paminnelser` (id -> «ferdig» eller dato de er utsatt til).
 - Energi per dag (`dager[dato].energi`: lav = halv tid og høyst to oppgaver, mye = 1,4 ganger) og avtalenes varighet trekkes fra
   tiden i `kapasitet()`. `state.logg` (oppgaver som er gjort) brukes til statistikken.
-- Planlegger de neste 14 dagene: oppgaver (inne/ute, 0–1/1–2/2–4 t = 30/90/180 min, frist, gjentakelse, viktig) fordeles
+- Planlegger resten av uken og de to neste hele ukene (`antallDager()`, til og med søndag; på mandager 14 dager): oppgaver (inne/ute, 0–1/1–2/2–4 t = 30/90/180 min, frist, gjentakelse, viktig) fordeles
   etter tid per dag (hverdag/helg/dag med barnet), værmeldingen og når man har barnet eller er borte. Uteoppgaver bare på
   dager med opphold, minst 2 grader og lite vind (`erFint()`); dager med barnet bare små oppgaver, høyst to. Se `lagPlan()`.
 - Størrelse på oppgaver (`STORRELSE`): 0–1 t, 1–2 t og 2–4 t (nøklene liten/middels/stor), som planen regner som 30/90/180 min.

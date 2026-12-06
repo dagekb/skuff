@@ -10,7 +10,7 @@
    Man legger inn oppgaver (inne eller ute, små eller store, med eller
    uten frist), og når man har barnet og når man er borte. Siden henter
    værmeldingen for stedet man har valgt, og fordeler oppgavene på de
-   neste 14 dagene:
+   resten av uken og de to neste hele ukene:
      - uteoppgaver havner på dager med opphold og plussgrader
      - dager med barnet får bare små oppgaver, og få av dem
      - bortedager får ingenting
@@ -24,7 +24,12 @@
 
 const LS_KEY = LIVSPLAN.NOKKEL;
 const VAER_NOKKEL = "livsplan_vaer";      // værmeldingen, hentes på nytt etter en time
-const ANTALL_DAGER = 14;
+// Planen gjelder resten av denne uken og de to neste hele ukene, til og med søndag (15–20 dager).
+// På mandager er denne uken hel, så da er det denne og neste uke (14 dager).
+function antallDager(d) {
+  const dag = (d || iDag()).getDay();
+  return dag === 1 ? 14 : (7 - dag) % 7 + 1 + 14;
+}
 const UKEDAG = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"];
 const UKEDAG_KORT = ["søn", "man", "tir", "ons", "tor", "fre", "lør"];
 const MAANED = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
@@ -177,7 +182,7 @@ function lastVaer(tving) {
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset" +
     "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation" +
     "&hourly=temperature_2m,precipitation,precipitation_probability,weather_code,wind_speed_10m&forecast_hours=30" +
-    "&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=" + ANTALL_DAGER;
+    "&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=16";   // så langt Open-Meteo varsler
   fetch(url)
     .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))
     .then(d => {
@@ -248,9 +253,9 @@ function maksFor(dg) {
   return dg.st.barn || m.energi === "lav" ? Math.min(2, state.innst.maks) : state.innst.maks;
 }
 
-// Fordeler oppgavene som ikke er gjort på de neste 14 dagene.
+// Fordeler oppgavene som ikke er gjort ut de to neste hele ukene.
 function lagPlan() {
-  const start = iDag(), idag = iso(start);
+  const start = iDag(), idag = iso(start), ANTALL_DAGER = antallDager(start);
   const harVaer = vaer.status === "ok";
   const dager = [];
   for (let i = 0; i < ANTALL_DAGER; i++) {
@@ -310,7 +315,7 @@ function lagPlan() {
         for (let i = 0; i <= sist; i++) {
           const dg = dager[i];
           if (dg.st.borte || dg.hoppet.includes(o.id) || (o.neste && dg.iso < o.neste)) continue;
-          const nedbor = dg.v ? dg.v.nedbor : 0;
+          const nedbor = dg.v ? dg.v.nedbor : 99;   // dager uten værmelding velges sist
           if (nedbor < best) { best = nedbor; valgt = i; }
         }
         tross = valgt >= 0;
@@ -706,7 +711,7 @@ function visUke() {
   const mp = mat.status === "klar" ? matplan() : null;
   lastMat();
   let html = ukeValg("uke") + (typeof gjennomgangKort === "function" ? gjennomgangKort(plan) : "") +
-    `<p class="ingress">Planen for de neste to ukene. Den endrer seg når været, oppgavene, avtalene eller dagene dine endrer seg. Trykk 👧 eller 🧳 for å markere en dag.</p>${vaerMelding()}<div class="dager">`;
+    `<p class="ingress">Planen til og med søndag ${kortDato(plan.dager[plan.dager.length - 1].d)}. Den endrer seg når været, oppgavene, avtalene eller dagene dine endrer seg. Trykk 👧 eller 🧳 for å markere en dag.</p>${vaerMelding()}<div class="dager">`;
   plan.dager.forEach((dg, i) => {
     const fra = mp ? matplanDag(dg.d, mp) : null;
     const middag = fra && fra.dag && !fra.dag.slettet ? oppskriftMedId(fra.dag.middag, mp) : null;
