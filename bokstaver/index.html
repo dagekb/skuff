@@ -39,7 +39,6 @@
   .tema[aria-pressed="true"] .maane, .tema[aria-pressed="false"] .sol { display: none; }
   .alle { --h: 62px; justify-content: flex-start; row-gap: 2px; }
   .alle .bn-tegn { cursor: default; }
-  .feil { color: var(--muted); font-style: italic; }
   .lead { color: var(--muted); margin: 0 0 20px; }
   .scene { background: var(--scene); border: 1px solid var(--line); border-radius: 14px; padding: 26px 12px; min-height: 150px;
            display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -55,6 +54,10 @@
   .rad { display: flex; flex-wrap: wrap; gap: 8px; }
   .valg { font: inherit; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: inherit; cursor: pointer; }
   .valg[aria-pressed=true] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+  .stil { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 12px 6px; border-radius: 14px; min-width: 76px; }
+  .stil .bn-navn { --h: 30px; filter: none; flex-wrap: nowrap; min-height: 32px; }
+  .stil .bn-tegn { margin: 0 -1px; cursor: inherit; }
+  .stil span { font-size: .85rem; }
   .farge { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); cursor: pointer; padding: 0; }
   .farge[aria-pressed=true] { box-shadow: 0 0 0 2px var(--fg); }
   .hint { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
@@ -84,6 +87,9 @@
   <label for="tekst">Navn</label>
   <input id="tekst" type="text" value="EMIL" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false">
   <p class="hint">A–Å, É, bindestrek, tall og ♥ (skriv &lt;3).</p>
+
+  <label id="skl">Skrift</label>
+  <div class="rad" id="stiler" role="group" aria-labelledby="skl"></div>
 
   <label id="fl">Farger</label>
   <div class="rad" id="farger" role="group" aria-labelledby="fl"></div>
@@ -118,10 +124,20 @@ var FARGER = [
 var STORRELSER = [                      // høyde i mm og eksempelpris per bokstav
   { navn: 'Liten', mm: 45, pris: 39 }, { navn: 'Vanlig', mm: 60, pris: 49 }, { navn: 'Stor', mm: 80, pris: 69 }
 ];
-var DATA = null;
+// Stilene: i demo.html er de bakt inn her, på nettsiden hentes de fra stiler.json og <stil>/bokstaver.json.
+var STILER = null;
+var MAPPE = '';                         // der stiler.json ligger, sett fra siden
+var DATA = null, stil = null;
 
 var valgtFarge = 0, valgtStr = 1, fargePer = [];     // fargePer[i] = fargenummer for bokstav nr. i
 var $ = function (id) { return document.getElementById(id); };
+
+function hentData(st) {
+  if (st.data) return Promise.resolve(st.data);
+  return fetch(MAPPE + st.id + '/bokstaver.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { st.data = d; return d; });
+}
+function bilder(st) { return st.data && st.data.bilder ? '' : MAPPE + st.id + '/bilder/'; }
 
 function oppdater() {
   if (!DATA) return;
@@ -130,16 +146,42 @@ function oppdater() {
   while (fargePer.length < tegn.length) fargePer.push(fargePer.length % 5);
   var str = STORRELSER[valgtStr];
   var navn = $('navn');
-  navn.style.setProperty('--h', Math.max(44, Math.min(120, 620 / Math.max(tekst.length, 3))) + 'px');
+  // Høyden velges så hele navnet får plass på én linje (men ikke mindre enn 28 px).
+  var forhold = Array.from(tekst).reduce(function (sum, t) { return sum + (t === ' ' ? 0.3 : DATA.tegn[t].bilde.w / DATA.tegn[t].bilde.h); }, 0);
+  var plass = navn.parentElement.clientWidth - 30 - tegn.length * 2;
+  navn.style.setProperty('--h', Math.max(28, Math.min(120, Math.floor(plass / Math.max(forhold, 2.4)))) + 'px');
   if (!tegn.length) { navn.innerHTML = '<span class="tom">Skriv et navn …</span>'; }
-  else Bokstavnavn.tegn(navn, tekst, tegn.map(function (_, i) { return FARGER[fargePer[i]].kode; }), DATA, 'bilder/');
+  else Bokstavnavn.tegn(navn, tekst, tegn.map(function (_, i) { return FARGER[fargePer[i]].kode; }), DATA, bilder(stil));
   var m = Bokstavnavn.maal(tekst, DATA, str.mm);
   $('antall').textContent = m.antall;
   $('bredde').textContent = m.antall ? 'ca. ' + Math.round(m.bredde_mm / 10) + ' cm × ' + (str.mm / 10).toString().replace('.', ',') + ' cm' : '–';
   $('pris').textContent = m.antall * str.pris + ' kr';
   // Denne linjen er det som må følge bestillingen, så du vet hva som skal skrives ut.
-  $('ordre').textContent = m.antall ? 'Til bestillingen: ' + str.navn + ' (' + str.mm + ' mm) – ' +
+  $('ordre').textContent = m.antall ? 'Til bestillingen: ' + stil.navn + ', ' + str.navn + ' (' + str.mm + ' mm) – ' +
     tegn.map(function (t, i) { return t + ' ' + FARGER[fargePer[i]].navn; }).join(', ') : '';
+  if (window.etterOppdatering) window.etterOppdatering();
+}
+
+function velgStil(nr) {
+  var st = STILER[nr];
+  return hentData(st).then(function (d) {
+    stil = st; DATA = d;
+    Array.from($('stiler').children).forEach(function (k, j) { k.setAttribute('aria-pressed', j === nr); });
+    oppdater();
+  });
+}
+
+function visStiler() {
+  STILER.forEach(function (st, nr) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'valg stil'; b.setAttribute('aria-pressed', 'false');
+    var prov = document.createElement('div'); prov.className = 'bn-navn'; prov.setAttribute('aria-hidden', 'true');
+    var tekst = document.createElement('span'); tekst.textContent = st.navn;
+    b.appendChild(prov); b.appendChild(tekst);
+    b.onclick = function () { velgStil(nr); };
+    $('stiler').appendChild(b);
+    hentData(st).then(function (d) { Bokstavnavn.tegn(prov, 'ABC', [FARGER[0].kode, FARGER[1].kode, FARGER[2].kode], d, bilder(st)); });
+  });
 }
 
 FARGER.forEach(function (f, i) {
@@ -162,15 +204,19 @@ $('navn').addEventListener('click', function (e) {
 });
 $('regnbue').onclick = function () { fargePer = fargePer.map(function (_, i) { return i % 5; }); oppdater(); };
 $('alle').onclick = function () { fargePer = fargePer.map(function () { return valgtFarge; }); oppdater(); };
-$('tekst').addEventListener('input', oppdater);
-fetch('bokstaver.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-  DATA = d;
-  oppdater();
+// Viser alle tegnene i stilen som er valgt.
+var visteAlle = null;
+window.etterOppdatering = function () {
+  if (visteAlle === stil) return;
+  visteAlle = stil;
   var alle = Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅÉ0123456789-♥').filter(function (t) { return DATA.tegn[t]; }).join('');
-  Bokstavnavn.tegn($('alfabet'), alle, Array.from(alle).map(function (_, i) { return FARGER[i % 5].kode; }), DATA, 'bilder/');
-}).catch(function () {
-  $('navn').innerHTML = '<span class="feil">Fikk ikke hentet bokstavene. Last siden på nytt.</span>';
-});
+  Bokstavnavn.tegn($('alfabet'), alle, Array.from(alle).map(function (_, i) { return FARGER[i % 5].kode; }), DATA, bilder(stil));
+};
+$('tekst').addEventListener('input', oppdater);
+window.addEventListener('resize', oppdater);
+(STILER ? Promise.resolve(STILER) : fetch(MAPPE + 'stiler.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }))
+  .then(function (liste) { STILER = liste; visStiler(); return velgStil(0); })
+  .catch(function () { $('navn').innerHTML = '<span class="tom">Fikk ikke hentet bokstavene. Last siden på nytt.</span>'; });
 </script>
 </body>
 </html>

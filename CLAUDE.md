@@ -38,6 +38,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Ønskelisten har sitt eget tema (informasjonskapsel på onskeliste.skuff.no) og bruker ikke denne filen.
 
 ## Bokstaver (skuff.no/bokstaver/)
-- Navnevelger for puffete 3D-bokstaver. `bokstavnavn.js`, `bokstaver.json` og `bilder/` er laget av skriptet
-  `bokstaver/lag_bokstaver.py` i det private repoet `dagekb/bastal` og skal ikke redigeres for hånd her.
+- Navnevelger for puffete 3D-bokstaver i fire skrifter. `bokstavnavn.js`, `stiler.json` og mappene `<stil>/`
+  er laget av skriptet `bokstaver/lag_bokstaver.py` i det private repoet `dagekb/bastal` og skal ikke redigeres for hånd her.
+  `index.html` lages fra `web/demo_mal.html` i samme repo (med tema og tilbakelenke lagt til).
 - Utskriftsfilene (STL) ligger bare i det private repoet. De skal ikke legges ut her uten at eieren ber om det.
