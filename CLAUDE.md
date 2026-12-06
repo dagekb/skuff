@@ -77,6 +77,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   historikk og en lenke per kjede: varen i nettbutikken for Meny, Spar og Joker (`lenke` på tilbudet er stien, domenet
   tas fra kjedens `lenke`), tilbudet hos Coop (`minkundeavis?chain=…&id=<nummer>`), og kundeavisen som PDF for Kiwi
   (`aviser.kiwi.nokkel` og `side` på tilbudet). Bunnpris og Rema er ikke med, så de har ingen lenker.
+- Handleliste: i vareboksen kan et tilbud legges i handlelisten med antall. Listen ligger bare i nettleseren
+  (localStorage `tilbud-handleliste`), åpnes med knappen «Handleliste», er delt per butikk med omtrentlig sum, og
+  varer kan krysses av, deles som tekst eller fjernes. Tilbud som er gått ut, merkes «tilbudet er over».
 - Siden husker valgte butikker og sortering i nettleseren (localStorage `tilbud-kjeder`, `tilbud-sorter`).
 - Dataene (`aktive.json`, `historikk.json`, `kategorier.json`) ligger på grenen `tilbud-data`, ikke på `main`. Siden leser dem fra
   raw.githubusercontent.com. Lokalt leser den fra `tilbud/data/`.

@@ -255,7 +255,7 @@ async function hentNorgesgruppen(side, kjede, dato) {
     const tom = merker.match(/T\.o\.m\.? ?(\d{1,2})\/(\d{1,2})/i);
     const før = r.for ? tall(rens(r.for)) : null;
     let pris = null, antall = null, pristekst, stk = null;
-    if (flere && flere[3]) {            // «5 for 40 kr»
+    if (flere && (flere[3] || /[.,]\d\d$/.test(flere[2]) || tall(flere[2]) > Number(flere[1]))) {   // «5 for 40 kr», «4 for 79,90»
       pris = tall(flere[2]); antall = Number(flere[1]); pristekst = `${antall} for ${visPris(pris)}`; stk = listepris;
     } else if (flere) {                 // «3 for 2»: ta tre, betal for to
       pristekst = `${flere[1]} for ${flere[2]}`; stk = listepris;

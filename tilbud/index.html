@@ -73,6 +73,28 @@
   .boks .merk { color: var(--muted); font-size: .82rem; margin: 6px 0 0; }
   .boks h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 6px; }
   .boks .historikk { border-top: 1px solid var(--line); padding-top: 12px; }
+  .kurv { flex: none; margin-left: auto; font: inherit; font-size: .95rem; font-weight: 600; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); cursor: pointer; }
+  .kurv.har { background: var(--accent); border-color: var(--accent); color: var(--paa); }
+  .flyt { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 5; font: inherit; font-weight: 700; min-height: 48px; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--accent); color: var(--paa); box-shadow: 0 4px 14px rgba(0, 0, 0, .3); cursor: pointer; }
+  .teller { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  .teller .tekst { flex: 1; min-width: 0; font-size: .92rem; color: var(--muted); }
+  .teller button { flex: none; font: inherit; font-size: 1.3rem; line-height: 1; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--fg); cursor: pointer; }
+  .teller output { flex: none; min-width: 1.6em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .teller .legg { flex: 1; width: auto; height: auto; min-height: 44px; font-size: 1rem; font-weight: 600; border-radius: 10px; padding: 8px 14px; }
+  .boks h3 { font-size: 1rem; margin: 16px 0 0; display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .boks h3 span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .linje { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .linje label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  .linje input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--accent); }
+  .linje .navn { font-weight: 600; overflow-wrap: anywhere; }
+  .linje.ferdig .navn { text-decoration: line-through; color: var(--muted); font-weight: 400; }
+  .linje small { display: block; color: var(--muted); font-size: .82rem; }
+  .linje .over { color: var(--accent); font-weight: 600; }
+  .linje .teller { margin-top: 6px; padding-left: 32px; }
+  .linje .teller button { width: 38px; height: 38px; }
+  .sum { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; font-size: 1.05rem; margin: 16px 0 4px; }
+  .listevalg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .listevalg button { flex: 1 1 auto; font: inherit; font-size: .92rem; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); cursor: pointer; }
   .antall { color: var(--muted); font-size: .9rem; margin: 12px 0 10px; }
   .varsel { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 2px 14px; margin: 0 0 12px; }
   .varsel summary { color: var(--accent); font-size: .95rem; padding: 10px 0; overflow-wrap: anywhere; }
@@ -109,6 +131,7 @@
   <a class="tilbake" href="/">← skuff</a>
   <div class="topp">
     <h1>Tilbud</h1>
+    <button class="kurv" id="kurv" type="button">Handleliste</button>
     <button class="tema" type="button" data-temabryter hidden>
       <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -166,6 +189,14 @@
     <p>Historikken startet 6. desember 2026 og vokser for hver dag. Tidligere uker kan velges under «Vis».</p>
   </footer>
 </main>
+<button class="flyt" id="flyt" type="button" hidden></button>
+<dialog class="boks" id="listeboks" aria-labelledby="lb-navn">
+  <div class="topp">
+    <h2 id="lb-navn">Handleliste</h2>
+    <button class="lukk" id="lb-lukk" type="button" aria-label="Lukk">×</button>
+  </div>
+  <div id="lb-innhold"></div>
+</dialog>
 <dialog class="boks" id="vareboks" aria-labelledby="vb-navn">
   <div class="topp">
     <div>
@@ -294,6 +325,168 @@
     return boks;
   }
 
+  // Handlelisten ligger bare i nettleseren. Hver linje er ett tilbud i én butikk, med antall.
+  var handleliste = hentHusket('tilbud-handleliste', []);
+  if (!Array.isArray(handleliste)) handleliste = [];
+  handleliste = handleliste.filter(function (v) { return v && v.kjede && v.id && v.n > 0; });
+  var listeEndret = false;
+  function iListen(t) {
+    for (var i = 0; i < handleliste.length; i++) if (handleliste[i].kjede === t.kjede && handleliste[i].id === t.id) return handleliste[i];
+    return null;
+  }
+  function tilListe(t, navn) {
+    // «4 for 79,90» er en pris for flere, også når prisen ikke er lagret som tall.
+    var m = t.pris == null && /^(\d+) for (\d+,\d\d)$/.exec(t.pristekst || '');
+    if (m) t = Object.assign({}, t, { pris: Number(m[2].replace(',', '.')), antall: Number(m[1]) });
+    return { kjede: t.kjede, id: t.id, navn: navn || t.navn || t.tittel, pristekst: t.pristekst, pris: t.pris == null ? null : t.pris, antall: t.antall || 1,
+      stk: t.stk || null, enhet: t.enhet || '', tom: t.tom || null, start: t.start || null };
+  }
+  function settAntall(t, navn, n) {
+    n = Math.max(0, Math.min(99, n));
+    var v = iListen(t);
+    if (!n) handleliste = handleliste.filter(function (x) { return x !== v; });
+    else if (v) v.n = n;
+    else { v = tilListe(t, navn); v.n = n; v.ferdig = false; handleliste.push(v); }
+    lagreListe();
+  }
+  function lagreListe() {
+    husk('tilbud-handleliste', handleliste);
+    listeEndret = true;
+    visKurv();
+  }
+  function visKurv() {
+    var n = handleliste.length;
+    el('kurv').textContent = 'Handleliste' + (n ? ' (' + n + ')' : '');
+    el('kurv').classList.toggle('har', n > 0);
+    el('flyt').textContent = 'Handleliste (' + n + ')';
+    el('flyt').hidden = !n;
+  }
+  // Minus, antall og pluss. Står antallet på null, vises en knapp for å legge varen i listen.
+  function teller(t, navn, etter) {
+    var boks = lag('div', 'teller');
+    function tegnTeller() {
+      boks.textContent = '';
+      var v = iListen(t), n = v ? v.n : 0;
+      var endre = function (til) { return function () { settAntall(t, navn, til); tegnTeller(); if (etter) etter(); }; };
+      if (!n) {
+        var legg = lag('button', 'legg', 'Legg i handlelisten');
+        legg.type = 'button';
+        legg.onclick = endre(1);
+        boks.appendChild(legg);
+        return;
+      }
+      boks.appendChild(lag('span', 'tekst', 'I handlelisten'));
+      var minus = lag('button', '', '−'), pluss = lag('button', '', '+');
+      minus.type = pluss.type = 'button';
+      minus.setAttribute('aria-label', n === 1 ? 'Fjern fra handlelisten' : 'Én færre');
+      pluss.setAttribute('aria-label', 'Én til');
+      minus.onclick = endre(n - 1);
+      pluss.onclick = endre(n + 1);
+      var tall = lag('output', '', String(n));
+      tall.setAttribute('aria-label', 'Antall');
+      boks.appendChild(minus); boks.appendChild(tall); boks.appendChild(pluss);
+    }
+    tegnTeller();
+    return boks;
+  }
+  // Hva linjen koster. «3 for 100» gjelder hele pakker, resten regnes til vanlig pris hvis den er kjent.
+  function linjesum(v) {
+    if (v.pris == null) return null;
+    var a = v.antall || 1;
+    if (a <= 1) return v.pris * v.n;
+    return Math.floor(v.n / a) * v.pris + (v.n % a) * (v.stk || v.pris / a);
+  }
+  function erOver(v) { return !!v.borte || !!(v.tom && v.tom < IDAG); }
+  function kroner(n) { return n.toFixed(2).replace('.', ',') + ' kr'; }
+  function visListe() {
+    // Hent ferske opplysninger for det som fortsatt er på tilbud.
+    if (aktive) {
+      var finnes = {};
+      aktive.tilbud.forEach(function (t) { finnes[t.kjede + '|' + t.id] = t; });
+      handleliste.forEach(function (v) {
+        var t = finnes[v.kjede + '|' + v.id];
+        v.borte = !t;
+        if (t) { var ny = tilListe(t, v.navn); for (var k in ny) v[k] = ny[k]; }
+      });
+    }
+    var inn = el('lb-innhold');
+    inn.textContent = '';
+    if (!handleliste.length) {
+      inn.appendChild(lag('p', 'merk', 'Handlelisten er tom. Trykk på en vare og velg «Legg i handlelisten».'));
+      return;
+    }
+    var rekke = (aktive ? aktive.kjeder.map(function (k) { return k.id; }) : []);
+    handleliste.forEach(function (v) { if (rekke.indexOf(v.kjede) === -1) rekke.push(v.kjede); });
+    var total = 0, ukjent = false;
+    rekke.forEach(function (kjede) {
+      var linjer = handleliste.filter(function (v) { return v.kjede === kjede; });
+      if (!linjer.length) return;
+      var delsum = 0;
+      linjer.forEach(function (v) { var s = linjesum(v); if (s == null) ukjent = true; else if (!v.ferdig) delsum += s; });
+      total += delsum;
+      var h = lag('h3', '', kjedenavn[kjede] || kjede);
+      h.appendChild(lag('span', '', 'ca. ' + kroner(delsum)));
+      inn.appendChild(h);
+      linjer.forEach(function (v) {
+        var l = lag('div', 'linje' + (v.ferdig ? ' ferdig' : ''));
+        var merke = lag('label');
+        var kryss = lag('input');
+        kryss.type = 'checkbox';
+        kryss.checked = !!v.ferdig;
+        kryss.onchange = function () { v.ferdig = this.checked; lagreListe(); visListe(); };
+        var tekst = lag('div');
+        tekst.appendChild(lag('div', 'navn', v.navn));
+        var under = [v.pristekst];
+        if (v.enhet) under.push(v.enhet);
+        if (!erOver(v)) under.push(v.start && v.start > IDAG ? 'gjelder fra ' + dato(v.start) : v.tom ? 't.o.m. ' + dato(v.tom) : '');
+        var liten = lag('small', '', under.filter(Boolean).join(' · '));
+        if (erOver(v)) { liten.appendChild(document.createTextNode(' · ')); liten.appendChild(lag('span', 'over', 'tilbudet er over')); }
+        tekst.appendChild(liten);
+        merke.appendChild(kryss); merke.appendChild(tekst);
+        l.appendChild(merke);
+        l.appendChild(teller(v, v.navn, visListe));
+        inn.appendChild(l);
+      });
+    });
+    var sum = lag('div', 'sum');
+    sum.appendChild(lag('span', '', 'Til sammen'));
+    sum.appendChild(lag('span', '', 'ca. ' + kroner(total)));
+    inn.appendChild(sum);
+    inn.appendChild(lag('p', 'merk', 'Summen er omtrentlig' + (ukjent ? ' og mangler varer uten kjent pris' : '') + '. Varer som selges per kilo, er regnet som én kilo. Avkryssede varer er ikke med.'));
+    var valg = lag('div', 'listevalg');
+    var del = lag('button', '', navigator.share ? 'Del listen' : 'Kopier listen');
+    del.type = 'button';
+    del.onclick = function () {
+      var tekst = 'Handleliste';
+      rekke.forEach(function (kjede) {
+        var linjer = handleliste.filter(function (v) { return v.kjede === kjede && !v.ferdig; });
+        if (!linjer.length) return;
+        tekst += '\n\n' + (kjedenavn[kjede] || kjede);
+        linjer.forEach(function (v) { tekst += '\n- ' + v.n + ' × ' + v.navn + ' (' + v.pristekst + ')'; });
+      });
+      if (navigator.share) navigator.share({ text: tekst }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(tekst).then(function () { del.textContent = 'Kopiert'; });
+    };
+    valg.appendChild(del);
+    if (handleliste.some(function (v) { return v.ferdig; })) {
+      var rydd = lag('button', '', 'Fjern avkryssede');
+      rydd.type = 'button';
+      rydd.onclick = function () { handleliste = handleliste.filter(function (v) { return !v.ferdig; }); lagreListe(); visListe(); };
+      valg.appendChild(rydd);
+    }
+    var tom = lag('button', '', 'Tøm listen');
+    tom.type = 'button';
+    tom.onclick = function () { if (confirm('Vil du fjerne alt fra handlelisten?')) { handleliste = []; lagreListe(); visListe(); } };
+    valg.appendChild(tom);
+    inn.appendChild(valg);
+  }
+  function apneListe() {
+    visListe();
+    var boks = el('listeboks');
+    if (boks.showModal) boks.showModal(); else boks.setAttribute('open', '');
+    boks.scrollTop = 0;
+  }
+
   // Hvor varen kan ses hos kjeden: i nettbutikken (Meny, Spar, Joker), som tilbud hos Coop, eller i Kiwis kundeavis.
   function lenkeTil(t) {
     var k = kjedeinfo[t.kjede];
@@ -348,6 +541,7 @@
         b.appendChild(a);
         if (l.merk) b.appendChild(lag('p', 'merk', l.merk));
       }
+      if (!t.gjaldt) b.appendChild(teller(t, g.navn));
       inn.appendChild(b);
     });
     var før = tidligere(g.id, false);
@@ -383,6 +577,8 @@
       else if (erKommende(t)) under.push('gjelder ' + (t.tom ? periode(t.start, t.tom).replace(/ \d{4}$/, '') : 'fra ' + dato(t.start)));
       else if (t.tom) under.push('t.o.m. ' + dato(t.tom));
       else if (t.fra && t.fra < aktive.oppdatert) under.push('siden ' + dato(t.fra));
+      var valgt = t.gjaldt ? null : iListen(t);
+      if (valgt) under.push('✓ ' + valgt.n + ' i handlelisten');
       if (under.length) hvor.appendChild(lag('small', '', under.join(' · ')));
       rad.appendChild(hvor);
       // Rabatten vises som et eget merke, så den er lett å se.
@@ -609,6 +805,14 @@
   el('sok').addEventListener('input', function () { vist = VIS_OM_GANGEN; if (aktive) tegn(); });
   // Vareboksen lukkes med krysset, med Esc eller ved å trykke utenfor.
   el('vb-lukk').onclick = function () { el('vareboks').close(); };
+  el('lb-lukk').onclick = function () { el('listeboks').close(); };
+  el('listeboks').addEventListener('click', function (e) { if (e.target === this) this.close(); });
+  el('kurv').onclick = el('flyt').onclick = apneListe;
+  // Etter endringer i handlelisten tegnes kortene på nytt, så merket «i handlelisten» stemmer.
+  ['vareboks', 'listeboks'].forEach(function (id) {
+    el(id).addEventListener('close', function () { if (listeEndret && aktive) { listeEndret = false; tegn(); } });
+  });
+  visKurv();
   el('vareboks').addEventListener('click', function (e) { if (e.target === this) this.close(); });
 
   // Lenkene i e-postvarslene går hit med søkeordet ferdig utfylt: /tilbud/?sok=kaffe
