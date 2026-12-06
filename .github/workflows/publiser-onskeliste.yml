@@ -85,7 +85,6 @@ jobs:
           rens() { printf '%s' "$1" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'; }
           bruker=$(rens "$SFTP_USER"); passord=$(rens "$LFTP_PASSWORD")
           [ "$bruker" = "$SFTP_USER" ] && [ "$passord" = "$LFTP_PASSWORD" ] || echo "::warning::Fjernet mellomrom eller linjeskift rundt brukernavn eller passord."
-          printf '%s' "$bruker" | grep -Eq '^web-[0-9]+$' || echo "::warning::SFTP_USER ser ikke ut som et brukernavn fra Domeneshop (web- og tall)."
           SFTP_USER=$bruker; export LFTP_PASSWORD=$passord
           # Prøv innloggingen alene først, så feilmeldingen blir tydelig. Virker ikke SFTP, prøves FTP med kryptering.
           sudo apt-get install -y -q sshpass > /dev/null
@@ -108,7 +107,7 @@ jobs:
             else
               echo "FTP svarte:"; tail -3 /tmp/ftp.err
               grep -E '^(<---|\*\*\*\*)' /tmp/ftp.dbg 2> /dev/null | grep -v PASS | head -12 || true
-              echo "::error::Webhotellet godtok ikke brukernavnet og passordet, verken med SFTP eller FTP. Sjekk SFTP_USER og SFTP_PASSWORD."
+              echo "::error::Webhotellet godtok ikke brukernavnet og passordet. Sjekk SFTP_USER og SFTP_PASSWORD mot e-posten «New Account Information» fra Domeneshop."
               exit 1
             fi
           fi
