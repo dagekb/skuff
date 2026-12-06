@@ -31,6 +31,7 @@ if (er_post()) {
             q('DELETE FROM ol_nokler WHERE bruker_id = ?', [$b['id']]);
             // Matplanen (matplan.php) hører til brukeren og slettes sammen med den.
             try { q('DELETE FROM mp_planer WHERE bruker_id = ?', [$b['id']]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ }
+            try { q('DELETE FROM sk_lager WHERE bruker_id = ?', [$b['id']]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ }
             q('DELETE FROM ol_brukere WHERE id = ?', [$b['id']]);
             logg_ut();
             flash('Brukeren din og alle listene er slettet.', 'info');

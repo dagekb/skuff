@@ -139,8 +139,21 @@ function dessertPaa(dagIndex) {
 
 /* Skal det planlegges mat for denne ukedagen? (false = ikke hjemme) */
 function dagAktiv(dagIndex) {
-  return !state.settings.aktiveDager || state.settings.aktiveDager[dagIndex] !== false;
+  if (state.settings.aktiveDager && state.settings.aktiveDager[dagIndex] === false) return false;
+  return !borteILivsplan(dagIndex);
 }
+
+/* Livsplan (skuff.no/livsplan) vet hvilke datoer man er borte og har barnet.
+   En bortedag kan likevel planlegges her («Planlegg denne dagen likevel»). */
+function livsplanStatus(i) {
+  return typeof LIVSPLAN !== "undefined" ? LIVSPLAN.status(dagDato(visMandag, i)) : { barn: false, borte: false, navn: "" };
+}
+function borteILivsplan(i) {
+  const uke = state.weeks[ukeKey(visMandag)];
+  if (uke && uke.days && uke.days[i] && uke.days[i].likevel) return false;
+  return livsplanStatus(i).borte;
+}
+function barnILivsplan(i) { return livsplanStatus(i).barn; }
 function antallAktiveDager() {
   let n = 0;
   for (let i = 0; i < 7; i++) if (dagAktiv(i)) n++;
@@ -389,7 +402,7 @@ function tierFor(r, slot) {
 
 /* ---------------- Planlegging ---------------- */
 
-function kandidater(slot, used, unntatt, type, prisOver) {
+function kandidater(slot, used, unntatt, type, prisOver, dagIndex) {
   const s = state.settings;
   const prisniva = prisOver || s.prisniva;
   if (!type || type === "ingen") return [];
@@ -403,6 +416,14 @@ function kandidater(slot, used, unntatt, type, prisOver) {
     r.id !== unntatt
   );
   if (!pool.length) return [];
+
+  // Dager man har barnet (fra Livsplan): enklere middager, så lenge det er nok å velge mellom.
+  if (slot === "middag" && dagIndex !== undefined && barnILivsplan(dagIndex)) {
+    const enkel = pool.filter(r => vanskelighet(r).navn === "Enkel");
+    const lett = pool.filter(r => vanskelighet(r).navn !== "Avansert");
+    if (enkel.length >= 5) pool = enkel;
+    else if (lett.length >= 5) pool = lett;
+  }
 
   // Middager bygges på det som er på tilbud i uken (se tilbud.js), uansett prisnivå.
   if (slot === "middag" && typer.includes("vanlig")) {
@@ -494,7 +515,7 @@ function genererDag(used, dagIndex) {
     for (const slot of SLOTS) {
       if (slot === "dessert" && !dessertPaa(dagIndex)) continue;
       if (typeFor(dagIndex, slot) === "ingen") { dag[slot] = null; continue; }
-      const c = kandidater(slot, u, null, konkretType(dagIndex, slot), dagPrisFor(dagIndex));
+      const c = kandidater(slot, u, null, konkretType(dagIndex, slot), dagPrisFor(dagIndex), dagIndex);
       if (!c.length) { dag[slot] = null; continue; }
       const r = velg(c, dagN, kcal);
       dag[slot] = r.id;
@@ -522,7 +543,7 @@ function genererDag(used, dagIndex) {
       if (typeFor(dagIndex, slot) === "ingen") continue;
       const gjeldende = oppskrift(dag[slot]);
       const gjeldendeKcal = gjeldende ? energiFor(gjeldende) : 0;
-      const c = kandidater(slot, u, dag[slot], typeFor(dagIndex, slot), dagPrisFor(dagIndex));
+      const c = kandidater(slot, u, dag[slot], typeFor(dagIndex, slot), dagPrisFor(dagIndex), dagIndex);
       for (const r of c) {
         const gevinst = energiFor(r) - gjeldendeKcal;
         if (gevinst <= 0) continue;
@@ -701,7 +722,9 @@ function genererDagNr(i) {
   if (!uke || !dagAktiv(i)) return;
   const used = new Set();
   uke.days.forEach((d, j) => { if (j !== i) for (const s of SLOTS) if (d[s]) used.add(d[s]); });
+  const likevel = uke.days[i] && uke.days[i].likevel;
   uke.days[i] = genererDag(used, i);
+  if (likevel) uke.days[i].likevel = true;
   lagre(); render();
 }
 
@@ -778,6 +801,7 @@ function bekreftGenererDag() {
   state.settings.dagTypes[i] = Object.assign({}, typer);
   state.settings.aktiveDager[i] = true; // å planlegge dagen betyr at den er aktiv
   const uke = hentUke(ukeKey(visMandag));
+  if (uke && uke.days[i] && livsplanStatus(i).borte) uke.days[i].likevel = true;
   if (uke && uke.days[i]) delete uke.days[i].slettet;
   lagre();
   genererDagNr(i);
@@ -851,7 +875,7 @@ function lagForslag() {
   byttKtx.favForslag = fordeltUtvalg(favPool, dagN, dagKcal, type).map(r => r.id);
 
   // 5 vanlige forslag (som før, minus de som alt vises som favoritter)
-  const c = kandidater(slot, used, gjeldende, type, pris)
+  const c = kandidater(slot, used, gjeldende, type, pris, i)
     .filter(r => !byttKtx.favForslag.includes(r.id));
   byttKtx.forslag = fordeltUtvalg(c, dagN, dagKcal, type).map(r => r.id);
   byttKtx.dagN = dagN;
@@ -961,7 +985,7 @@ function ryddUke() {
       const ugyldig = !r || state.settings.blocked.includes(r.id);
       if (dag[slot] && !ugyldig) continue;
       const used = brukteIUke(uke, i, slot);
-      const c = kandidater(slot, used, dag[slot], konkretType(i, slot), dagPrisFor(i));
+      const c = kandidater(slot, used, dag[slot], konkretType(i, slot), dagPrisFor(i), i);
       dag[slot] = c.length ? velg(c, dagNaeringUtenom(uke, i, slot), dagEnergiUtenom(uke, i, slot)).id : null;
     }
   });
@@ -1190,7 +1214,7 @@ function renderUkeplan() {
         <header class="daghode">
           <h3>${DAGNAVN[i]} <span class="dato">${datoStr(dato)}</span></h3>
         </header>
-        <p class="borte-tekst">🏠 Ikke hjemme – ingen måltider planlagt.</p>
+        <p class="borte-tekst">${borteILivsplan(i) ? "🧳 Borte (markert i Livsplan)" : "🏠 Ikke hjemme"} – ingen måltider planlagt.</p>
         <div class="m-knapper">
           <button onclick="visGenererDag(${i})">📅 Planlegg denne dagen likevel</button>
         </div>
@@ -1215,7 +1239,7 @@ function renderUkeplan() {
     html += `
     <article class="dagkort">
       <header class="daghode">
-        <h3>${DAGNAVN[i]} <span class="dato">${datoStr(dato)}</span></h3>
+        <h3>${DAGNAVN[i]} <span class="dato">${datoStr(dato)}</span>${barnILivsplan(i) ? ` <span class="barnchip" title="Du har ${esc(livsplanStatus(i).navn)} denne dagen (fra Livsplan)">👧 ${esc(livsplanStatus(i).navn)}</span>` : ""}</h3>
         <div class="daghode-hoyre">
           <span class="dagpris">≈ ${fmtPris(dagPris(dag))}</span>
           <button class="ikonknapp" onclick="visGenererDag(${i})" title="Generer hele dagen på nytt">🔄</button>
@@ -1797,7 +1821,7 @@ function byttTilType(i, slot) {
   if (type === "ingen") { uke.days[i][slot] = null; return; }
   if (r && (r.type === type || (type === "lett" && LETTE_TYPER.includes(r.type)))) return;
   const used = brukteIUke(uke, i, slot);
-  const c = kandidater(slot, used, uke.days[i][slot], konkretType(i, slot), dagPrisFor(i));
+  const c = kandidater(slot, used, uke.days[i][slot], konkretType(i, slot), dagPrisFor(i), i);
   uke.days[i][slot] = c.length ? velg(c, dagNaeringUtenom(uke, i, slot), dagEnergiUtenom(uke, i, slot)).id : null;
 }
 
@@ -2182,6 +2206,8 @@ document.addEventListener("keydown", e => {
    først når begge er her (eller ikke kom), slik at middagene kan bygges på
    tilbudene og en plan fra en annen enhet ikke blir overskrevet. */
 const vareFraLenke = new URLSearchParams(location.search).get("vare");
+// Fra Livsplan: /matplan/?oppskrift=id åpner oppskriften.
+const oppskriftFraLenke = new URLSearchParams(location.search).get("oppskrift");
 if (hentUke(ukeKey(visMandag))) render();
 else app.innerHTML = `<div class="tomt"><p>🏷️ Henter ukens tilbud …</p></div>`;
 SKY.start();
@@ -2192,6 +2218,10 @@ SKY.klar(() => TILBUD.klar(() => {
   if (vareFraLenke && INGREDIENSER[vareFraLenke]) {
     if (aktivFane !== "ukeplan") { aktivFane = "ukeplan"; render(); }
     TILBUD.visMiddager(vareFraLenke);
+    history.replaceState(null, "", location.pathname);
+  }
+  if (oppskriftFraLenke && oppskrift(oppskriftFraLenke)) {
+    visOppskrift(oppskriftFraLenke);
     history.replaceState(null, "", location.pathname);
   }
 }));

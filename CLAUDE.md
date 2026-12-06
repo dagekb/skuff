@@ -141,3 +141,22 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
     det gir merkbart mer. Varene kan legges i handlelisten på tilbudssiden (`tilbud-handleliste` i `localStorage`, samme
     format som tilbudssiden lager), og `/tilbud/?liste` åpner den. «Lag uken med bare …» velger butikken(e) og lager uken på nytt.
   - Fredag til søndag vises en lenke til neste uke når kundeavisene for den er kommet.
+- Livsplan: Matplan laster `/livsplan/js/kalender.js`. `dagAktiv()` er usann på datoer markert som borte i Livsplan (med mindre
+  dagen er planlagt «likevel», `days[i].likevel`), dager med barnet får 👧 i dagkortet, og `kandidater(…, dagIndex)` velger
+  enklere middager da. `/matplan/?oppskrift=<id>` åpner oppskriften.
+
+## Livsplan (skuff.no/livsplan/)
+- Planlegger de neste 14 dagene: oppgaver (inne/ute, liten/middels/stor = 20/60/150 min, frist, gjentakelse, viktig) fordeles
+  etter tid per dag (hverdag/helg/dag med barnet), værmeldingen og når man har barnet eller er borte. Uteoppgaver bare på
+  dager med opphold, minst 2 grader og lite vind (`erFint()`); dager med barnet bare små oppgaver, høyst to. Se `lagPlan()`.
+- Navnet på barnet og stedet står bare i dataene (nettleseren og databasen), aldri i koden. Stedet lagres avrundet til to desimaler.
+- Været: Open-Meteo (ingen nøkkel), hurtiglagret en time i `livsplan_vaer`. Stedssøk med Open-Meteo sin geokoding.
+- Lagring: `livsplan_v1` i `localStorage`, og i databasen via `webhotell/onskeliste/lager.php?app=livsplan` (generell tabell
+  `sk_lager`, én rad per bruker og app, samme opplegg som matplan.php). `js/lagring.js` er en kopi av Matplans med annen adresse.
+  Lokalt: `skuff_url` i `_config.php`.
+- `js/kalender.js` (`LIVSPLAN.status(dato)`) svarer på barn/borte for en dato: markering i kalenderen går foran den faste ordningen
+  (annenhver uke fra en startdato, eventuelt bare noen ukedager, eller faste ukedager).
+- Middag: viser middagen fra Matplan (`matplan_v1`) for dagen, ellers et forslag bygget på tilbudsvarer hos butikkene valgt i
+  Matplan (enkle retter på dager med barnet). Laster `/matplan/js/data.js` først når det trengs; ikke bruk de globale navnene
+  derfra (`OPPSKRIFTER`, `INGREDIENSER`, `SLOTS` osv.) i Livsplan. «Legg i Matplan» skriver i `matplan_v1` og setter
+  `matplan_sky.ulagret`.

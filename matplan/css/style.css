@@ -676,3 +676,6 @@ button.primar { color: #fff; }
   .m-knapper .m-oppskrift { display: none; }
   .m-topp { font-size: .74rem; }
 }
+
+/* Dager man har barnet, fra Livsplan */
+.barnchip { display: inline-block; margin-left: .3rem; padding: .05rem .5rem; border-radius: 999px; background: #fbeadb; color: #9a5520; font-size: .75rem; font-weight: 600; vertical-align: middle; }
