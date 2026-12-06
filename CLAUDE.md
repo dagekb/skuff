@@ -173,11 +173,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   det er gjort, eller lagres i `state.paminnelser` (id -> «ferdig» eller dato de er utsatt til).
 - Energi per dag (`dager[dato].energi`: lav = halv tid og høyst to oppgaver, mye = 1,4 ganger) og avtalenes varighet trekkes fra
   tiden i `kapasitet()`. `state.logg` (oppgaver som er gjort) brukes til statistikken.
-- Planlegger de neste 14 dagene: oppgaver (inne/ute, liten/middels/stor = 20/60/150 min, frist, gjentakelse, viktig) fordeles
+- Planlegger de neste 14 dagene: oppgaver (inne/ute, 0–1/1–2/2–4 t = 30/90/180 min, frist, gjentakelse, viktig) fordeles
   etter tid per dag (hverdag/helg/dag med barnet), værmeldingen og når man har barnet eller er borte. Uteoppgaver bare på
   dager med opphold, minst 2 grader og lite vind (`erFint()`); dager med barnet bare små oppgaver, høyst to. Se `lagPlan()`.
-- «Legg til mange på en gang» (`masseKort()` i Oppgaver): én oppgave per linje, samme sted og størrelse for alle, og det som alt
-  står på listen hoppes over. En lenke kan fylle ut listen: `/livsplanleggeren/?nye=<linjer>&sted=inne&str=stor` (fjernes fra
+- Størrelse på oppgaver (`STORRELSE`): 0–1 t, 1–2 t og 2–4 t (nøklene liten/middels/stor), som planen regner som 30/90/180 min.
+- «Legg til mange på en gang» (`masseKort()` i Oppgaver): én oppgave per linje, felles inne/ute, og tid for hver (`masse.str`,
+  med «Alle» som standard). Det som alt står på listen hoppes over. Listen tegnes på nytt bare ved «input» (`masseOppdater()`). En lenke kan fylle ut listen: `/livsplanleggeren/?nye=<linjer>&sted=inne&str=stor` (fjernes fra
   adressen med en gang; brukeren trykker selv «Legg til», så dataene er hentet fra databasen først).
 - Navnet på barnet og stedet står bare i dataene (nettleseren og databasen), aldri i koden. Stedet lagres avrundet til to desimaler.
 - Været: Open-Meteo (ingen nøkkel), hurtiglagret en time i `livsplan_vaer` (`vaer.dager`, `vaer.timer` for 30 timer, `vaer.naa`).

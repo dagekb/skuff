@@ -367,3 +367,16 @@ label.knapp { cursor: pointer; }
 .masse[open] summary::after { content: "Skjul ▴"; }
 .masse[open] summary { margin-bottom: 10px; }
 .masse textarea { width: 100%; resize: vertical; font: inherit; line-height: 1.45; }
+.m-topp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin: 6px 0 4px; }
+.m-alle { display: flex; align-items: center; gap: 4px; }
+.m-liste { list-style: none; margin: 0 0 6px; padding: 0; }
+.m-liste li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+.m-tekst { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }
+.m-valg, .m-alle { display: inline-flex; flex: none; }
+.m-valg button, .m-alle button { min-height: 34px; padding: 3px 10px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.m-valg button + button, .m-alle button + button { border-left: 0; }
+.m-valg button:first-child, .m-alle button:first-of-type { border-radius: 999px 0 0 999px; }
+.m-valg button:last-child, .m-alle button:last-child { border-radius: 0 999px 999px 0; }
+.m-valg button[aria-pressed="true"] { background: var(--accent-lys); border-color: var(--accent); color: var(--accent); }
+.m-alle button:hover, .m-valg button:hover { color: var(--accent); }
+.m-alle { gap: 0; } .m-alle > span { margin-right: 6px; }

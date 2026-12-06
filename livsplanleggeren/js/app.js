@@ -28,10 +28,11 @@ const ANTALL_DAGER = 14;
 const UKEDAG = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"];
 const UKEDAG_KORT = ["søn", "man", "tir", "ons", "tor", "fre", "lør"];
 const MAANED = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
+// Hvor lang tid en oppgave tar. «min» er det planen regner med.
 const STORRELSE = {
-  liten: { navn: "Liten", tid: "under en halvtime", min: 20 },
-  middels: { navn: "Middels", tid: "rundt en time", min: 60 },
-  stor: { navn: "Stor", tid: "en halv dag", min: 150 }
+  liten: { navn: "0–1 t", tid: "inntil en time", min: 30 },
+  middels: { navn: "1–2 t", tid: "en til to timer", min: 90 },
+  stor: { navn: "2–4 t", tid: "to til fire timer", min: 180 }
 };
 const GJENTA = { 0: "Én gang", 7: "Hver uke", 14: "Annenhver uke", 30: "Hver måned" };
 const TID_VALG = [0, 15, 20, 30, 45, 60, 90, 120, 180, 240, 360];
@@ -104,11 +105,11 @@ function lagre() { localStorage.setItem(LS_KEY, JSON.stringify(state)); SKY.endr
 
 let aktivFane = (location.hash || "#idag").slice(1) || "idag";
 // «Legg til mange på en gang». En lenke kan fylle ut listen: ?nye=linje1%0Alinje2&sted=inne&str=stor
-let masse = { tekst: "", sted: "inne", str: "middels", aapen: false };
+let masse = { tekst: "", sted: "inne", std: "middels", str: {}, aapen: false };   // str: tid per oppgave (tekst i små bokstaver)
 (() => {
   const q = new URLSearchParams(location.search);
   if (!q.has("nye")) return;
-  masse = { tekst: q.get("nye").slice(0, 6000), sted: q.get("sted") === "ute" ? "ute" : "inne", str: STORRELSE[q.get("str")] ? q.get("str") : "middels", aapen: true, lenke: true };
+  masse = { tekst: q.get("nye").slice(0, 6000), sted: q.get("sted") === "ute" ? "ute" : "inne", std: STORRELSE[q.get("str")] ? q.get("str") : "middels", str: {}, aapen: true, lenke: true };
   aktivFane = "oppgaver";
   history.replaceState(null, "", location.pathname + "#oppgaver");
 })();
@@ -765,7 +766,7 @@ function visOppgaver() {
         <label>Gjentas <select class="felt" name="gjenta">${Object.keys(GJENTA).map(k => `<option value="${k}" ${+k === +s.gjenta ? "selected" : ""}>${GJENTA[k]}</option>`).join("")}</select></label>
       </div>
       <label class="avkryss"><input type="checkbox" name="viktig" ${s.viktig ? "checked" : ""}> ⭐ Viktig (kommer først)</label>
-      <p class="svak liten">Små oppgaver kan gjøres på dager med ${esc(barnNavn())}. Uteoppgaver legges på dager med fint vær.</p>
+      <p class="svak liten">Oppgaver på 0–1 t kan gjøres på dager med ${esc(barnNavn())}. Uteoppgaver legges på dager med fint vær.</p>
       <div class="knapper">
         <button type="submit" class="knapp primar">${s.id ? "Lagre endringen" : "➕ Legg til"}</button>
         ${s.id ? `<button type="button" class="knapp" data-a="avbryt">Avbryt</button>` : ""}
@@ -820,18 +821,26 @@ function masseLinjer(tekst) {
     .filter(l => { const k = l.toLowerCase(); if (!l || sett.has(k) || finnes.has(k)) return false; sett.add(k); return true; });
 }
 function masseKort() {
-  const n = masseLinjer(masse.tekst).length;
   const radio = (navn, verdi, tekst, valgt) => `<label class="seg"><input type="radio" name="${navn}" value="${verdi}" ${valgt ? "checked" : ""}><span>${tekst}</span></label>`;
+  const n = masseLinjer(masse.tekst).length;
   return `<details class="kort masse" ${masse.aapen ? "open" : ""}><summary><h2>📋 Legg til mange på en gang</h2></summary>
     <form id="masseskjema" autocomplete="off">
-      <textarea class="felt" name="liste" rows="8" placeholder="Én oppgave per linje, f.eks.&#10;Male stuetak&#10;Liste stuen&#10;Fikse stikkontakter">${esc(masse.tekst)}</textarea>
+      <textarea class="felt" name="liste" rows="6" placeholder="Én oppgave per linje, f.eks.&#10;Male stuetak&#10;Liste stuen&#10;Fikse stikkontakter">${esc(masse.tekst)}</textarea>
       <div class="rad">${radio("msted", "inne", "🏠 Inne", masse.sted !== "ute")}${radio("msted", "ute", "🌳 Ute", masse.sted === "ute")}</div>
-      <div class="rad">${Object.keys(STORRELSE).map(k => radio("mstr", k, `${STORRELSE[k].navn}<small>${STORRELSE[k].tid}</small>`, masse.str === k)).join("")}</div>
-      <p class="svak liten">Alle får samme sted og størrelse. Du kan endre hver enkelt etterpå. Det som alt står på listen, hoppes over.</p>
+      <div id="masseliste">${masseListe()}</div>
       <div class="knapper"><button type="submit" class="knapp primar" ${n ? "" : "disabled"}>${masseKnapp(n)}</button>
         ${masse.tekst ? `<button type="button" class="knapp" data-a="masseTom">Tøm</button>` : ""}</div>
     </form>
   </details>`;
+}
+// Listen over det som legges til, med tid for hver.
+function masseListe() {
+  const linjer = masseLinjer(masse.tekst);
+  if (!linjer.length) return masse.tekst.trim() ? `<p class="svak liten">Alt dette står allerede på listen.</p>` : "";
+  const valg = (k, v, a) => Object.keys(STORRELSE).map(s => `<button type="button" data-a="${a}" ${k != null ? `data-k="${esc(k)}"` : ""} data-s="${s}" aria-pressed="${s === v}">${STORRELSE[s].navn}</button>`).join("");
+  return `<div class="m-topp"><b>Hvor lang tid tar hver?</b><span class="m-alle"><span class="svak liten">Alle:</span>${valg(null, null, "masseAlle")}</span></div>
+    <ul class="m-liste">${linjer.map(t => { const k = t.toLowerCase(); return `<li><span class="m-tekst">${esc(t)}</span><span class="m-valg">${valg(k, masse.str[k] || masse.std, "masseStr")}</span></li>`; }).join("")}</ul>
+    <p class="svak liten">Det som alt står på listen, hoppes over. Du kan endre hver oppgave etterpå.</p>`;
 }
 function masseKnapp(n) {
   return n ? `➕ Legg til ${n} ${n === 1 ? "oppgave" : "oppgaver"}` : masse.tekst.trim() ? "✓ Alt står allerede på listen" : "➕ Legg til";
@@ -839,7 +848,15 @@ function masseKnapp(n) {
 function masseLes(form) {
   masse.tekst = form.liste.value;
   masse.sted = form.msted.value === "ute" ? "ute" : "inne";
-  masse.str = STORRELSE[form.mstr.value] ? form.mstr.value : "middels";
+}
+// Oppdaterer listen og knappen uten å tegne hele siden (så tastaturet blir stående).
+function masseOppdater() {
+  const f = document.getElementById("masseskjema");
+  if (!f) return;
+  const n = masseLinjer(masse.tekst).length, k = f.querySelector("[type=submit]");
+  document.getElementById("masseliste").innerHTML = masseListe();
+  k.disabled = !n;
+  k.textContent = masseKnapp(n);
 }
 function lagreMasse(form) {
   masseLes(form);
@@ -847,8 +864,8 @@ function lagreMasse(form) {
   if (!linjer.length) return;
   const naa = Date.now();
   linjer.forEach((tekst, i) => state.oppgaver.push({ id: nyId(), laget: naa + i, neste: null, gjort: null, ferdig: false,
-    tekst, sted: masse.sted, str: masse.str, frist: null, gjenta: 0, viktig: false }));
-  masse = { tekst: "", sted: masse.sted, str: masse.str, aapen: false };
+    tekst, sted: masse.sted, str: masse.str[tekst.toLowerCase()] || masse.std, frist: null, gjenta: 0, viktig: false }));
+  masse = { tekst: "", sted: masse.sted, std: masse.std, str: {}, aapen: false };
   lagre(); render();
   visToast(`${linjer.length} ${linjer.length === 1 ? "oppgave er" : "oppgaver er"} lagt til. De er med i planen nå.`);
 }
@@ -967,7 +984,7 @@ function visInnst() {
     <div class="tidrad"><span>Helg</span>${tidvalg("helg")}</div>
     <div class="tidrad"><span>Dager med ${esc(barnNavn())}</span>${tidvalg("barn")}</div>
     <div class="tidrad"><span>Flest oppgaver per dag</span><select class="felt" data-c="maks">${[1, 2, 3, 4, 5].map(n => `<option ${n === i.maks ? "selected" : ""}>${n}</option>`).join("")}</select></div>
-    <p class="svak liten">En liten oppgave regnes som 20 minutter, en middels som en time og en stor som en halv dag. Dager med ${esc(barnNavn())} får bare små oppgaver, og høyst to.</p>
+    <p class="svak liten">Planen regner en oppgave på 0–1 t som en halvtime, 1–2 t som halvannen time og 2–4 t som tre timer. Dager med ${esc(barnNavn())} får bare oppgaver på 0–1 t, og høyst to.</p>
   </section>
   <section class="kort">
     <h2>Matplan</h2>
@@ -1109,7 +1126,9 @@ document.getElementById("app").addEventListener("click", e => {
       break;
     }
     case "avbryt": skjema = tomtSkjema(); render(); break;
-    case "masseTom": masse = { tekst: "", sted: masse.sted, str: masse.str, aapen: true }; render(); break;
+    case "masseTom": masse = { tekst: "", sted: masse.sted, std: "middels", str: {}, aapen: true }; render(); break;
+    case "masseStr": masse.str[b.dataset.k] = b.dataset.s; masseOppdater(); break;
+    case "masseAlle": masse.std = b.dataset.s; masse.str = {}; masseOppdater(); break;
     case "slett": {
       const o = finnOppgave(id);
       if (!o || !confirm("Slette «" + o.tekst + "»?")) break;
@@ -1159,9 +1178,7 @@ document.getElementById("app").addEventListener("submit", e => {
   if (!f || f.id !== "masseskjema") return;
   masseLes(f);
   masse.aapen = true;
-  const n = masseLinjer(masse.tekst).length, k = f.querySelector("[type=submit]");
-  k.disabled = !n;
-  k.textContent = masseKnapp(n);
+  if (t === "input" && e.target.name === "liste") masseOppdater();   // ikke ved «change»: da ville knappen man trykker på, bli byttet ut
 }));
 document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("masse")) masse.aapen = e.target.open; }, true);
 
