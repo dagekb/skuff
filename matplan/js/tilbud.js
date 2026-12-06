@@ -228,7 +228,9 @@ const TILBUD = (() => {
     const hoved = ids.filter(id => erHoved(r, id));
     const rekke = hoved.concat(ids.filter(id => !hoved.includes(id))).slice(0, 3);
     const spar = sparTekst(sparRett(r));
-    return `<p class="m-tilbud">🏷️ ${rekke.map(id => `<button class="lenkeknapp" onclick="visMatvare('${id}')">${esc(INGREDIENSER[id].navn)}</button>: ${esc(kort(beste(forVare(id))))}`).join(" · ")}${ids.length > 3 ? ` · +${ids.length - 3}` : ""}${spar ? ` <span class="m-spar">💰 ${spar}</span>` : ""}</p>`;
+    const navn = rekke.map(id => INGREDIENSER[id].navn.replace(/\s*\(.*?\)/, "").toLowerCase());
+    const tekst = navn.join(", ").replace(/^./, c => c.toUpperCase()) + (ids.length > 3 ? " m.m." : "");
+    return `<p class="m-tilbud">🏷️ ${esc(tekst)} på tilbud${spar ? ` · <span class="m-spar">${spar}</span>` : ""}</p>`;
   }
   function merke(id) {
     const l = forVare(id);
@@ -265,19 +267,18 @@ const TILBUD = (() => {
         const r = dagTellesMed(uke, i) && oppskrift(d.middag);
         if (r) { const kr = sparRett(r); if (!kupp || kr > kupp.kr) kupp = { r, kr, i }; }
       });
-      if (total >= 5) spar = `<p class="tb-spar">💰 Tilbudene sparer deg for ca. <strong>${Math.round(total)} kr</strong> denne uken.</p>`;
+      if (total >= 5) spar = `<p class="tb-spar">💰 Du sparer ca. <strong>${Math.round(total)} kr</strong> denne uken</p>`;
       if (kupp && kupp.kr >= 10) spar += `<p class="tb-kupp">🏆 Ukens kupp: <button class="lenkeknapp" onclick="visOppskrift('${kupp.r.id}')">${esc(kupp.r.navn)}</button>
-        (${DAGNAVN[kupp.i].toLowerCase()}, ${sparTekst(kupp.kr)})</p>`;
+        <span class="liten">(${DAGNAVN[kupp.i].toLowerCase()})</span></p>`;
     }
     return `<section class="tilbudsboks">
       ${nyeAviser()}
-      <p>🏷️ <strong>${hoved.length} middagsvarer</strong> er på tilbud denne uken hos ${esc(butikker)}.
-        Når du genererer, bygges middagene på dem.</p>
+      <p>🏷️ <strong>${hoved.length} middagsvarer</strong> på tilbud hos ${esc(butikker)}</p>
       ${spar}
-      <div class="tb-knapper">
-        <button onclick="TILBUD.visMiddager()">🍽️ Middager med tilbudsvarer</button>
-        <button onclick="TILBUD.visValg()">🏪 Velg butikker</button>
-        <a class="knapplenke" href="../tilbud/">Alle tilbud ↗</a>
+      <div class="tb-knapper tb-tre">
+        <button onclick="TILBUD.visMiddager()">🍽️ Middager</button>
+        <button onclick="TILBUD.visValg()">🏪 Butikker</button>
+        <a class="knapplenke" href="../tilbud/">🏷️ Tilbud</a>
       </div>
     </section>`;
   }
@@ -293,8 +294,8 @@ const TILBUD = (() => {
       .filter(t => valgt.includes(t.kjede) && dato(t.start) && dato(t.start) >= neste).map(t => t.kjede))];
     if (!kjeder.length) return "";
     const { uke: nr } = ukeInfo(neste);
-    return `<p class="tb-nytt">📰 Kundeavisene for uke ${nr} er kommet fra ${esc(kjeder.map(navnPa).join(", "))}.
-      <button class="lenkeknapp" onclick="nesteUke()">Planlegg neste uke →</button></p>`;
+    return `<p class="tb-nytt">📰 Nye aviser for uke ${nr} (${esc(kjeder.map(navnPa).join(", "))}) ·
+      <button class="lenkeknapp" onclick="nesteUke()">Planlegg uke ${nr} →</button></p>`;
   }
 
   /* ---------- Hvor lønner det seg å handle? ---------- */

@@ -617,3 +617,62 @@ li.krysset .hl-navn { text-decoration: line-through; opacity: .5; }
 .tb-rute li .liten { grid-column: 1; color: var(--tekst-svak); }
 .tb-rute li .tb-pris { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 .primar-lenke { background: var(--gronn); color: #fff !important; border-color: var(--gronn); font-weight: 600; }
+
+/* ---------- Ryddigere på mobil ---------- */
+/* iPhone gir knapper blå tekst om fargen ikke er satt */
+button { color: var(--tekst); -webkit-tap-highlight-color: transparent; }
+.fane { color: #fff; }
+button.primar { color: #fff; }
+.tb-tre { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.tb-tre > * { text-align: center; white-space: nowrap; padding-left: .3rem !important; padding-right: .3rem !important; font-size: .9rem; }
+.m-tilbud { font-size: .8rem; }
+
+@media (max-width: 640px) {
+  .topp { padding: .55rem .6rem 0; }
+  .topp-inner { padding: 0; }
+  .logo { gap: .5rem; }
+  .logo-ikon { font-size: 1.5rem; }
+  .logo h1 { font-size: 1.15rem; display: inline; }
+  .tilbake { display: inline; margin: 0 .5rem 0 0; font-size: .8rem; }
+  .logo > div { display: flex; align-items: baseline; gap: .1rem; }
+  .slagord { display: none; }
+  /* Fanene som en fast linje med ikon over teksten */
+  #hovedmeny { flex-wrap: nowrap; gap: 0; margin-top: .45rem; }
+  .fane {
+    flex: 1 1 0; min-width: 0; padding: .35rem .1rem .45rem; border-radius: 10px 10px 0 0;
+    display: flex; flex-direction: column; align-items: center; gap: .05rem; line-height: 1.1;
+  }
+  .f-ikon { font-size: 1.15rem; }
+  .f-tekst { font-size: .68rem; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+
+  #app { padding: 0 .75rem; margin-top: .8rem; }
+  .sky { padding: 0 .75rem; font-size: .78rem; margin-top: .6rem; }
+
+  .verktoy { gap: .5rem; margin-bottom: .7rem; }
+  .verktoy-hoyre { flex-wrap: nowrap; }
+  .verktoy-hoyre button.primar { flex: 1; padding: .55rem .6rem; }
+  .nivaamerke { white-space: nowrap; font-size: .8rem; }
+
+  .tilbudsboks, .butikkboks { padding: .6rem .75rem; font-size: .92rem; margin-bottom: .8rem; }
+  .tilbudsboks p { margin: .15rem 0; }
+  .tb-nytt { font-size: .85rem; }
+
+  .ukesammendrag { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .8rem; }
+  .sum-boks { padding: .55rem .75rem; }
+  .sum-tall { font-size: 1.15rem; }
+  .sum-tekst { font-size: .72rem; line-height: 1.3; }
+  .ukenaering { grid-column: 1 / -1; min-width: 0; padding: .6rem .75rem; font-size: .9rem; }
+
+  .dager { grid-template-columns: 1fr; gap: .8rem; }
+  .dagkort { padding: .75rem; gap: .55rem; }
+  .daghode-hoyre { gap: .3rem; }
+  .ikonknapp { padding: .3rem .5rem !important; }
+  .maaltid { padding: .5rem .6rem; }
+  .m-navn { font-size: .95rem; padding: .15rem 0; }
+  .m-knapper button { font-size: .75rem !important; padding: .25rem .5rem !important; }
+}
+@media (max-width: 640px) {
+  /* Navnet på retten åpner oppskriften, så knappen trengs ikke på mobil */
+  .m-knapper .m-oppskrift { display: none; }
+  .m-topp { font-size: .74rem; }
+}

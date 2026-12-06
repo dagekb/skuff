@@ -1235,11 +1235,11 @@ function renderUkeplan() {
         </div>
         ${r ? `
         <button class="m-navn" onclick="visOppskrift('${r.id}')">${erFavoritt(r.id) ? "⭐ " : ""}${esc(r.navn)}</button>
-        ${TILBUD.linje(r)}
+        ${slot === "middag" ? TILBUD.linje(r) : ""}
         ${advarsler.length ? `<p class="m-advarsel">⚠️ Inneholder noe du ikke liker: ${esc(advarsler.join(", "))}
           <button class="lenkeknapp" onclick="hvitelist('${r.id}')">Tillat likevel</button></p>` : ""}
         <div class="m-knapper">
-          <button onclick="visOppskrift('${r.id}')" title="Se oppskrift">📖 Oppskrift</button>
+          <button class="m-oppskrift" onclick="visOppskrift('${r.id}')" title="Se oppskrift">📖 Oppskrift</button>
           <button onclick="visBytt(${i}, '${slot}')" title="Bytt til en annen rett">🔄 Bytt</button>
           <button onclick="visLikerIkke('${r.id}')" title="Fjern retten for godt og bytt">🚫 Liker ikke</button>
         </div>` : `

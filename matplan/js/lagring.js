@@ -45,10 +45,10 @@ const SKY = (() => {
     const logginn = `<a href="${API}?gjor=logginn">Logg inn</a>`;
     const tekst = {
       henter: "☁️ Kobler til databasen …",
-      ute: `💾 Planen er bare lagret på denne enheten. ${logginn} med ønskeliste-brukeren for å lagre den i databasen.`,
+      ute: `💾 Lagret bare på denne enheten · ${logginn} for å lagre i databasen`,
       ok: `☁️ Lagret i databasen${navn ? " (" + esc(navn) + ")" : ""}`,
       lagrer: "☁️ Lagrer i databasen …",
-      feil: `⚠️ Fikk ikke lagret i databasen. Endringene ligger på denne enheten og lagres når forbindelsen er tilbake.`
+      feil: `⚠️ Ikke lagret i databasen ennå – prøver igjen når nettet er tilbake`
     }[status];
     el.className = "sky " + status;
     el.innerHTML = tekst;
