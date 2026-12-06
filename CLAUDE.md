@@ -221,6 +221,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `fraSkjerm()`: «før» (datoen som overskrift) eller «etter» (navn, beløp og så «30.11.2026 - Kjøp» under; typeordet på
   datolinjen gir fortegnet). Beløp må ha øre, «kr» eller fortegn. «311.2026» tolkes med måneden man legger inn.
   Ekte skjermbilder fra brukeren testes bare lokalt og legges aldri i repoet.
+  Linjen rett under et kjøp («Matvarer», «Overføring», «Vennebetaling») blir `bk`; `BANKKATEGORI` har de norske navnene, og
+  `BK_INTERN` («Overføring») gjør transaksjonen til «Mellom egne kontoer», også for pluss.
+- Transaksjoner → «Velg flere»: trykk på rader (eller «Velg alle» etter søk/filter), og slett eller merk som mellom egne
+  kontoer. Slettede id-er huskes i `state.slettet` (maks 5000), så `utkastPlan()` ikke legger dem inn igjen.
   Utkast fra bilder (`u.bilde`) viser alle radene med tekst og beløp som kan rettes eller fjernes, og «Se teksten som ble lest».
   `utkastPlan()` avgjør hva som er nytt: fra bilder telles samme kort + dato + beløp bare så mange ganger det står i ett bilde
   (overlappende skjermbilder og ulik lesing gir ikke dobbelt). `render()` har sperre mot å tegne inni seg selv (blur under tegning).

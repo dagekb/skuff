@@ -397,8 +397,10 @@ const LES = (() => {
     const L = txt.split(/\r?\n/).map(l => lesLinje(l, aar, mnd)).filter(Boolean);
     const datoer = L.filter(x => x.dato);
     const forsteBelop = L.findIndex(x => x.b !== null && !x.dato), forsteDato = L.findIndex(x => x.dato);
+    // «Etter» har én dato per kjøp. «Før» har gjerne flere kjøp under hver dato.
+    const belopLinjer = L.filter(x => x.b !== null && !x.dato).length;
     const etter = datoer.length > 0 && (datoer.filter(x => x.harTypeOrd).length >= datoer.length / 2 ||
-      (forsteBelop >= 0 && forsteBelop < forsteDato));
+      (forsteBelop >= 0 && forsteBelop < forsteDato && datoer.length >= belopLinjer * 0.8));
     const ut = [];
     if (etter) {
       let ven = null;   // { tekst, b }
@@ -412,18 +414,24 @@ const LES = (() => {
         else if (x.b !== null) { if (ven && ven.b === null) ven.b = x.b; else if (!ven) ven = { tekst: "", b: x.b }; }
       }
     } else {
-      let dag = null, sisteTekst = "";
+      let dag = null, sisteTekst = "", forrige = null;
       for (const x of L) {
-        if (x.dato && x.b === null) { dag = x.dato; sisteTekst = ""; continue; }
+        if (x.dato && x.b === null) { dag = x.dato; sisteTekst = ""; forrige = null; continue; }
         const d = x.dato || dag;
         if (x.b !== null) {
           const tekst = x.tekst || sisteTekst;
-          if (d && tekst) ut.push({ d, t: tekst, b: x.b });
+          forrige = null;
+          if (d && tekst) { forrige = { d, t: tekst, b: x.b, bk: "" }; ut.push(forrige); }
           sisteTekst = "";
-        } else if (x.tekst) sisteTekst = x.tekst;
+        } else if (x.tekst) {
+          // Linjen rett under et kjøp er bankens undertekst («Matvarer», «Overføring»).
+          if (forrige && !forrige.bk && x.tekst.length <= 30) { forrige.bk = x.tekst; continue; }
+          sisteTekst = x.tekst;
+          forrige = null;
+        }
       }
     }
-    return ut.map(x => ({ d: x.d, t: x.t, b: Math.round(x.b * 100) / 100, bk: "" }));
+    return ut.map(x => ({ d: x.d, t: x.t, b: Math.round(x.b * 100) / 100, bk: x.bk || "" }));
   }
 
   // Tekst fra et bilde eller en PDF: bruk den lesemåten som finner flest transaksjoner.

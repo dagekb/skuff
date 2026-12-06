@@ -361,3 +361,15 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
   .bilderader td:nth-child(3) { grid-column: 2 / 4; grid-row: 2; justify-self: end; }
   .bilderader td:nth-child(4) { grid-column: 4; grid-row: 2; }
 }
+/* Velg flere transaksjoner */
+.tr-verktoy { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; }
+.tr-verktoy p { margin: 0; }
+.liten-knapp { min-height: 34px; padding: 4px 12px; font-size: .85rem; }
+.translist.velger li[data-velg] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.translist.velger li.valgt { background: var(--accent-lys, rgba(47,122,107,.12)); opacity: 1; }
+.velgboks { width: 20px; height: 20px; margin: 0 4px 0 0; flex: none; align-self: center; pointer-events: none; accent-color: var(--accent); }
+.velgbar { position: sticky; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-top: 10px; padding: 10px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+.velgbar span { margin-right: auto; }
+.velgbar .knapp { min-height: 38px; padding: 6px 12px; font-size: .88rem; }
+@media (min-width: 1000px) { .velgbar { bottom: 16px; } }

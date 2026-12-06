@@ -29,8 +29,15 @@ const BANKKATEGORI = [
   ["transport", /service station|fuel|gas station|drivstoff|parking|transport|taxi|toll|automotive|car /i], ["klaer", /cloth|apparel|shoe|fashion/i],
   ["helse", /pharma|drug|medical|doctor|dentist|health|beauty|optic/i], ["reise", /travel|airline|hotel|lodging|airport/i],
   ["netthandel", /electronic|computer/i], ["hjem", /hardware|home|furniture|garden|building/i], ["fritid", /entertain|recreation|sport|cinema|theat|book/i],
-  ["strom", /utilit|electric/i], ["telefon", /telecom|cable|internet/i], ["forsikring", /insurance/i], ["abonnement", /digital|stream|subscription/i]
+  ["strom", /utilit|electric/i], ["telefon", /telecom|cable|internet/i], ["forsikring", /insurance/i], ["abonnement", /digital|stream|subscription/i],
+  // Undertekster i bankappene (lest fra skjermbilder)
+  ["dagligvarer", /^(matvarer|dagligvarer|andre dagligvarer)$/i], ["mat_ute", /^restaurant/i], ["kafe", /^kaf[eé]/i], ["vipps", /^vennebetaling$/i],
+  ["transport", /^(drivstoff|bil|parkering|kollektiv)/i], ["klaer", /^klær/i], ["helse", /^(helse|apotek)/i], ["reise", /^reise/i],
+  ["hjem", /^(hus og hjem|interiør|byggevarer|verktøy)/i], ["fritid", /^(fritid|sport|underholdning)/i], ["forsikring", /^forsikring/i],
+  ["abonnement", /^abonnement/i], ["gebyr", /^(gebyr|renter)$/i]
 ];
+// «Overføring» under navnet i bankappen: penger mellom egne kontoer.
+const BK_INTERN = /^(overføring|overforing|egen overføring|mellom egne kontoer)$/i;
 
 /* ---------------- Tilstand ---------------- */
 
@@ -54,6 +61,8 @@ function migrer(st) {
     if (e && e.navn && e.belop > 0 && /^\d{4}-\d\d$/.test(e.m)) st.trans.push({ id: "h" + e.id, d: e.m + "-15", t: e.navn, b: e.belop, k: HAND, kat: "inntekt", svart: 1 });
   });
   delete st.ekstraInn;
+  // Slettede transaksjoner huskes, så de ikke kommer tilbake når den samme filen legges inn igjen.
+  st.slettet = (Array.isArray(st.slettet) ? st.slettet : []).filter(x => typeof x === "string").slice(-5000);
   st.v = 1;
   return st;
 }
@@ -113,6 +122,7 @@ let utkast = [];                       // filer som er lest, men ikke lagret
 let innMnd = forrigeMnd();             // måneden som legges inn
 let filterKat = "", sok = "", alleFraSted = true;
 let alleSporsmal = false;              // vis alle spørsmålene, ikke bare de første
+let velger = false, valgte = new Set(); // velg flere transaksjoner i Transaksjoner
 
 /* ---------------- Hjelpere ---------------- */
 
@@ -161,6 +171,7 @@ function kategori(t) {
   if (t.kat && KAT[t.kat]) return t.kat;
   const regel = regelForTrans(t);
   if (regel) return regel;
+  if (t.bk && BK_INTERN.test(t.bk.trim())) return "intern";
   const auto = autoKategori(t.t, t.b, kildeType(t.k));
   if (auto === "annet" && t.bk) {
     const b = BANKKATEGORI.find(([, re]) => re.test(t.bk));
@@ -359,6 +370,7 @@ function usikker(t) {
   const r = regelFor(t.t, t.b);
   if (r === "vipps") return Math.abs(t.b) >= 200 ? (t.b > 0 ? "pluss" : "vipps") : null;
   if (r) return null;
+  if (t.bk && BK_INTERN.test(t.bk.trim())) return null;
   if (t.b > 0) return kildeType(t.k) === "kort" ? null : "pluss";   // innbetaling på kortet er sikker nok
   if (t.bk && BANKKATEGORI.some(([, re]) => re.test(t.bk))) return null;
   return "ukjent";
@@ -855,7 +867,7 @@ function lagIder(liste, kilde) {
 // overlappe. Der telles kjøp med samme dato og beløp på samme kort: står det to
 // slike i ett bilde og ett fra før, er bare ett av dem nytt.
 function utkastPlan() {
-  const finnes = new Set(state.trans.map(t => t.id)), antall = {};
+  const finnes = new Set(state.trans.map(t => t.id).concat(state.slettet || [])), antall = {};
   const nokkel = (k, t) => k + "|" + t.d + "|" + t.b.toFixed(2);
   state.trans.forEach(t => { const n = nokkel(t.k, t); antall[n] = (antall[n] || 0) + 1; });
   return utkast.map(u => {
@@ -929,20 +941,41 @@ function visTrans() {
     .sort((x, y) => y.t.d.localeCompare(x.t.d) || x.t.b - y.t.b);
   const katValg = (valgt) => KATEGORIER.map(k => `<option value="${k.id}" ${k.id === valgt ? "selected" : ""}>${k.ikon} ${esc(k.navn)}</option>`).join("");
   const sum = liste.reduce((s, x) => s + x.t.b, 0);
+  const kanVelges = x => !x.t.fast;
+  const synlige = liste.filter(kanVelges).map(x => x.t.id);
+  for (const id of valgte) if (!synlige.includes(id)) valgte.delete(id);
+  const alleValgt = synlige.length && synlige.every(id => valgte.has(id));
   return mndVelger() + `
   <section class="kort filtre">
     <input class="felt" type="search" data-c="sok" placeholder="Søk" value="${esc(sok)}">
     <select class="felt" data-c="filterKat"><option value="">Alle kategorier</option><option value="?" ${filterKat === "?" ? "selected" : ""}>❓ Usikre</option><option value="!" ${filterKat === "!" ? "selected" : ""}>🧠 Husket fra før</option>${katValg(filterKat)}</select>
     <label class="avkryss"><input type="checkbox" data-c="alleFraSted" ${alleFraSted ? "checked" : ""}> Ny kategori gjelder alle kjøp fra samme sted</label>
   </section>
-  <p class="svak liten">${liste.length} transaksjoner · sum ${krPresis(sum)}</p>
-  <ul class="translist">${liste.map(({ t, kat }) => `
-    <li class="${KAT[kat].slag === "intern" ? "intern" : ""}">
-      <div class="tr-topp"><span class="tr-dato">${+t.d.slice(8)}.${+t.d.slice(5, 7)}</span><b>${esc(t.k === HAND ? t.t : stedFra(t.t))}${usikker(t) ? ' <span class="usikker" title="Usikker på kategorien">❓</span>' : ""}${laert(t) ? ' <span class="merke-laert" title="Merket automatisk ut fra det du har svart før">🧠 husket</span>' : ""}</b><span class="tr-belop ${t.b > 0 ? "bra" : ""}">${krPresis(t.b)}</span></div>
+  <div class="tr-verktoy"><p class="svak liten">${liste.length} transaksjoner · sum ${krPresis(sum)}</p>
+    <button type="button" class="knapp liten-knapp" data-a="velger">${velger ? "Ferdig" : "☑️ Velg flere"}</button></div>
+  ${velger ? `<p class="svak liten">Trykk på transaksjonene du vil slette eller merke. Tips: søk etter «overføring» eller et kontonavn, og trykk «Velg alle».</p>` : ""}
+  <ul class="translist ${velger ? "velger" : ""}">${liste.map(({ t, kat }) => `
+    <li class="${KAT[kat].slag === "intern" ? "intern" : ""} ${velger && valgte.has(t.id) ? "valgt" : ""}" ${velger && !t.fast ? `data-velg="${esc(t.id)}"` : ""}>
+      <div class="tr-topp">${velger ? `<input type="checkbox" class="velgboks" tabindex="-1" aria-hidden="true" ${valgte.has(t.id) ? "checked" : ""} ${t.fast ? "disabled" : ""}>` : ""}<span class="tr-dato">${+t.d.slice(8)}.${+t.d.slice(5, 7)}</span><b>${esc(t.k === HAND ? t.t : stedFra(t.t))}${usikker(t) ? ' <span class="usikker" title="Usikker på kategorien">❓</span>' : ""}${laert(t) ? ' <span class="merke-laert" title="Merket automatisk ut fra det du har svart før">🧠 husket</span>' : ""}</b><span class="tr-belop ${t.b > 0 ? "bra" : ""}">${krPresis(t.b)}</span></div>
       <div class="tr-bunn"><small class="svak" title="${esc(t.t)}">${t.fast ? "Hver måned" : esc(t.t)} · ${esc(kildeNavn(t.k))}</small>
         ${t.fast ? `<span class="tr-fast">${KAT[kat].ikon} ${esc(KAT[kat].navn)}</span>` : `<select class="katvalg" data-c="kat" data-id="${t.id}" aria-label="Kategori">${katValg(kat)}</select>`}
         ${t.k === HAND ? slettKnapp(t) : ""}</div>
-    </li>`).join("")}</ul>`;
+    </li>`).join("")}</ul>
+  ${velger ? `<div class="velgbar">
+    <span><b>${valgte.size}</b> valgt</span>
+    <button type="button" class="knapp" data-a="velgAlle">${alleValgt ? "Velg ingen" : "Velg alle"}</button>
+    <button type="button" class="knapp" data-a="valgteIntern" ${valgte.size ? "" : "disabled"}>🔁 Mellom egne kontoer</button>
+    <button type="button" class="knapp darlig" data-a="valgteSlett" ${valgte.size ? "" : "disabled"}>🗑️ Slett</button>
+  </div>` : ""}`;
+}
+
+function oppdaterVelgbar() {
+  const bar = document.querySelector(".velgbar");
+  if (!bar) return;
+  bar.querySelector("b").textContent = valgte.size;
+  bar.querySelectorAll("[data-a=valgteIntern], [data-a=valgteSlett]").forEach(k => { k.disabled = !valgte.size; });
+  const ider = Array.from(document.querySelectorAll("[data-velg]")).map(el => el.dataset.velg);
+  bar.querySelector("[data-a=velgAlle]").textContent = ider.length && ider.every(id => valgte.has(id)) ? "Velg ingen" : "Velg alle";
 }
 
 function settKategori(id, kat) {
@@ -1143,6 +1176,17 @@ document.getElementById("faner").addEventListener("click", e => {
 });
 
 document.getElementById("app").addEventListener("click", e => {
+  // Velg flere: trykk på en transaksjon for å velge den (uten å tegne alt på nytt).
+  const rad = velger && !e.target.closest("select, button, a") && e.target.closest("[data-velg]");
+  if (rad) {
+    const id = rad.dataset.velg;
+    if (valgte.has(id)) valgte.delete(id); else valgte.add(id);
+    rad.classList.toggle("valgt", valgte.has(id));
+    const boks = rad.querySelector(".velgboks");
+    if (boks) boks.checked = valgte.has(id);
+    oppdaterVelgbar();
+    return;
+  }
   const b = e.target.closest("[data-a]");
   if (!b || b.disabled) return;
   const a = b.dataset.a;
@@ -1154,6 +1198,28 @@ document.getElementById("app").addEventListener("click", e => {
     if (!txt.trim()) return;
     nyttUtkast("Innlimt tekst", LES.tekst(txt, +innMnd.slice(0, 4)));
     render();
+  }
+  else if (a === "velger") { velger = !velger; valgte.clear(); render(); }
+  else if (a === "velgAlle") {
+    const ider = Array.from(document.querySelectorAll("[data-velg]")).map(el => el.dataset.velg);
+    const alle = ider.length && ider.every(id => valgte.has(id));
+    ider.forEach(id => alle ? valgte.delete(id) : valgte.add(id));
+    render();
+  }
+  else if (a === "valgteIntern") {
+    let n = 0;
+    state.trans.forEach(t => { if (valgte.has(t.id)) { t.kat = "intern"; t.svart = 1; n++; } });
+    valgte.clear(); endringer++; lagre(); render();
+    visToast(`${n} transaksjoner er merket som mellom egne kontoer, og telles ikke lenger.`);
+  }
+  else if (a === "valgteSlett") {
+    const n = state.trans.filter(t => valgte.has(t.id)).length;
+    if (!n || !confirm(`Slette ${n === 1 ? "denne transaksjonen" : n + " transaksjoner"}? De kommer ikke tilbake om du legger inn den samme filen igjen.`)) return;
+    state.trans.forEach(t => { if (valgte.has(t.id) && t.k !== HAND) state.slettet.push(t.id); });
+    state.slettet = state.slettet.slice(-5000);
+    state.trans = state.trans.filter(t => !valgte.has(t.id));
+    valgte.clear(); endringer++; lagre(); render();
+    visToast(`${n} transaksjoner er slettet.`);
   }
   else if (a === "utkFortegn") { const u = utkast.find(x => x.id === b.dataset.u), t = u && u.trans[+b.dataset.i]; if (t) { t.b = -t.b; render(); } }
   else if (a === "utkFjern") { const u = utkast.find(x => x.id === b.dataset.u); if (u) { u.trans.splice(+b.dataset.i, 1); render(); } }
