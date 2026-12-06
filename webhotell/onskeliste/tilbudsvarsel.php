@@ -206,7 +206,7 @@ function tv_minside(): never {
     }
     $skjult = '<input type="hidden" name="a" value="' . e($a['id']) . '"><input type="hidden" name="k" value="' . e(tv_nokkel($a)) . '">';
     $varsler = q('SELECT * FROM tv_varsler WHERE abonnent = ? ORDER BY sok', [$a['id']])->fetchAll();
-    echo '<p>Varsler til <strong>' . e($a['epost']) . '</strong>. Du får én e-post de dagene det er nye tilbud.</p><ul>';
+    echo '<p>Varsler til <strong>' . e($a['epost']) . '</strong>. Du får e-post de dagene det kommer nye tilbud.</p><ul>';
     $ubekreftet = false;
     foreach ($varsler as $v) {
         if (!$v['bekreftet']) $ubekreftet = true;

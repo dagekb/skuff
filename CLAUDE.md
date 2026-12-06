@@ -62,10 +62,21 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Kategorier settes i `tilbud/kategorier.js`. Meny, Spar og Joker oppgir kategori selv. Coop gjør ikke det, så der
   brukes først det som er lært om samme strekkode (`kategorier.json` på datagrenen), og ellers ordlister på varenavnet.
   Ordlistene gjetter og kan ta feil. «Prosent spart» regnes bare ut når førpris, «-30 %» eller «3 for 2» er oppgitt.
+- Uker og kommende tilbud: `aktive.json` har `aviser` med hvilken avis som sist ble hentet per kjede (uke, `start`, `tom`,
+  for Kiwi også adressen til PDF-en). En avis som alt er hentet, hentes ikke på nytt. Coop sin tilbudsside har ikke
+  datoer, så uken leses fra butikkens avis (`kundeavis.coop.no/aviser/?id=<butikk>`, butikknummer står i `KJEDER`).
+  Obs har ingen slik avis og får ikke datoer. Tilbud med `start` etter i dag er «kommende»: de vises under
+  «Kommende tilbud» i valget «Vis» på siden og kommer i historikken først når de gjelder. Samme valg viser tidligere
+  uker fra historikken. Meny, Spar og Joker legger bare ut neste ukes avis som bilder, så de kommer mandag morgen.
+- Hentetider (`hent-tilbud.yml`): alt hentes hver morgen. Søndag fra kl. 10 og annenhver time til mandag morgen kjøres
+  `node tilbud/hent.js <datamappe> --kommende`, som bare ser etter nye aviser hos kjedene merket `avis` (Coop og Kiwi).
+  Steget «Velg hva som skal hentes» hopper over kjøringen når alle har neste ukes avis. Det er to sett med
+  klokkeslett fordi GitHub bruker UTC: ett for vintertid og ett for sommertid. Finnes ingenting nytt, lagres ingenting
+  og det sendes ingen e-post. Til testing kan datoen settes med miljøvariabelen `TILBUD_DATO`.
 - Siden husker valgte butikker og sortering i nettleseren (localStorage `tilbud-kjeder`, `tilbud-sorter`).
 - Dataene (`aktive.json`, `historikk.json`, `kategorier.json`) ligger på grenen `tilbud-data`, ikke på `main`. Siden leser dem fra
   raw.githubusercontent.com. Lokalt leser den fra `tilbud/data/`.
-- Bare fakta lagres. Bilder og oppsett fra kjedene skal ikke kopieres. Hent sjelden: én gang per kjede per døgn.
+- Bare fakta lagres. Bilder og oppsett fra kjedene skal ikke kopieres. Hent sjelden: én gang per kjede per døgn, og søndag bare det som trengs for å se om en ny avis er kommet.
 - Ikke med: Rema 1000 (kundeavisen kommer fra Tjek, som i vilkårene forbyr andre å hente innholdet) og Bunnpris
   (ikke funnet tilbudsside). Joker sin `/tilbud` er stengt i robots.txt og brukes ikke.
   Spør kjedene om lov før flere kilder legges til.
@@ -73,7 +84,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Tjenesten er `webhotell/onskeliste/tilbudsvarsel.php`. Den ligger sammen med ønskelisten fordi databasen og e-posten
   er der, og publiseres av samme arbeidsflyt. Den låner oppsett, database og bremse fra `app/lib.php`, men har egne
   tabeller (`tv_abonnenter`, `tv_varsler`, `tv_sendt`). Hvert varsel må bekreftes med lenken i en e-post. Lenken i
-  e-postene (`?a=…&k=…`) går til siden der mottakeren fjerner varsler eller sletter adressen. Etter den daglige
-  hentingen sender `hent-tilbud.yml` dagens tilbud dit (nøkkel: `DB_PASSWORD`), og tjenesten sender én e-post per
+  e-postene (`?a=…&k=…`) går til siden der mottakeren fjerner varsler eller sletter adressen. Etter hver henting som
+  ga noe nytt, sender `hent-tilbud.yml` dagens tilbud dit (nøkkel: `DB_PASSWORD`), og tjenesten sender én e-post per
   mottaker med det som er nytt. Samme tilbud varsles ikke to ganger. Adressene finnes bare i databasen på webhotellet:
   de skal aldri til GitHub, i logger eller i svar fra tjenesten. Lokal test: `epost_logg` og `varsel_opphav` i `_config.php`.

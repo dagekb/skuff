@@ -45,6 +45,8 @@
   .hint { color: var(--muted); font-size: .82rem; margin: 0 0 14px; }
   .valg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .valg label { display: block; color: var(--muted); font-size: .82rem; }
+  .valg .hel { grid-column: 1 / -1; }
+  .ogsa { font: inherit; font-size: .9rem; margin: 0 0 12px; padding: 8px 14px; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--accent); cursor: pointer; }
   .valg select { display: block; width: 100%; font: inherit; font-size: 1rem; min-height: 46px; margin-top: 3px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); }
   .valg select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .antall { color: var(--muted); font-size: .9rem; margin: 12px 0 10px; }
@@ -92,6 +94,9 @@
   <div class="kjeder" id="kjeder" role="group" aria-label="Velg butikker"></div>
   <p class="hint">Trykk på butikkene du vil se. Valget huskes til neste gang.</p>
   <div class="valg">
+    <label class="hel">Vis
+      <select id="uke"><option value="na">Tilbud nå</option></select>
+    </label>
     <label>Kategori
       <select id="kategori"><option value="">Alle kategorier</option></select>
     </label>
@@ -104,6 +109,7 @@
     </label>
   </div>
   <p class="antall" id="antall" aria-live="polite"></p>
+  <button class="ogsa" id="ogsa" type="button" hidden></button>
 
   <details class="varsel" id="varsel" hidden>
     <summary id="varseltittel">Få e-post når dette kommer på tilbud</summary>
@@ -128,7 +134,8 @@
   <footer>
     <p>Tilbudene hentes automatisk én gang i døgnet fra kjedenes egne nettsider. Det kan forekomme feil, og noen tilbud gjelder bare medlemmer eller enkelte butikker. Sjekk alltid kundeavisen før du handler.</p>
     <p id="kilder"></p>
-    <p>Historikken startet 6. desember 2026 og vokser for hver dag.</p>
+    <p>Under «Kommende tilbud» ligger neste ukes tilbud fra kjedene som legger ut kundeavisen på forhånd, og som lar seg lese (Kiwi og Coop). Meny, Spar og Joker kommer mandag morgen.</p>
+    <p>Historikken startet 6. desember 2026 og vokser for hver dag. Tidligere uker kan velges under «Vis».</p>
   </footer>
 </main>
 
@@ -150,6 +157,23 @@
   var aktive = null, historikk = { varer: {} }, kjedenavn = {}, vist = VIS_OM_GANGEN;
   // Butikkene som er valgt. Tom liste betyr alle. Valget og sorteringen lagres på enheten.
   var valgte = [], sorter = 'navn', varselSok = '';
+  // Hva som vises: 'na' (det som gjelder i dag), 'kommende' (tilbud som ikke har begynt) eller mandagen i en tidligere uke.
+  var visning = 'na';
+  var IDAG = '';
+  try { IDAG = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Oslo' }).format(new Date()); } catch (e) {}
+  if (!/^\d{4}-\d\d-\d\d$/.test(IDAG)) IDAG = new Date().toISOString().slice(0, 10);
+
+  function pluss(d, n) { return new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
+  // Ukenummer etter norsk regel: uken hører til året torsdagen ligger i.
+  function ukeAv(d) {
+    var t = new Date(d + 'T00:00:00Z');
+    var mandag = pluss(d, -((t.getUTCDay() + 6) % 7));
+    var torsdag = new Date(pluss(mandag, 3) + 'T00:00:00Z');
+    var nr = Math.floor((torsdag - Date.UTC(torsdag.getUTCFullYear(), 0, 1)) / 864e5 / 7) + 1;
+    return { nr: nr, mandag: mandag, sondag: pluss(mandag, 6) };
+  }
+  function erKommende(t) { return !!t.start && t.start > IDAG; }
+  function gjelderNa(t) { return !erKommende(t) && !(t.tom && t.tom < IDAG); }
   function husk(navn, verdi) { try { localStorage.setItem(navn, JSON.stringify(verdi)); } catch (e) {} }
   function hentHusket(navn, standard) { try { var v = JSON.parse(localStorage.getItem(navn)); return v === null ? standard : v; } catch (e) { return standard; } }
 
@@ -169,11 +193,30 @@
   function enkel(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
   // Samme vare kan være på tilbud i flere kjeder. De vises samlet på ett kort.
-  var gruppert = null;
-  function grupper() {
-    if (gruppert) return gruppert;
+  var gruppert = {};
+  function rader(vis) {
+    if (vis === 'na') return aktive.tilbud.filter(gjelderNa);
+    if (vis === 'kommende') return aktive.tilbud.filter(erKommende);
+    // En tidligere uke: alt historikken har som gjaldt minst én dag i uken.
+    var sondag = pluss(vis, 6), ut = [];
+    Object.keys(historikk.varer).forEach(function (id) {
+      var v = historikk.varer[id];
+      v.perioder.forEach(function (p) {
+        if (p.fra > sondag || p.til < vis) return;
+        ut.push({
+          kjede: p.kjede, id: id, tittel: p.tittel, vare: v.navn !== p.tittel ? v.navn : '', enhet: '', kat: v.kat || 'Annet',
+          pris: p.pris, antall: p.antall, pristekst: p.pristekst, 'for': p['for'] || null, stk: null,
+          spart: p['for'] && p.pris && p['for'] > p.pris ? Math.round((1 - p.pris / p['for']) * 100) : null,
+          gjaldt: [p.fra, p.til]
+        });
+      });
+    });
+    return ut;
+  }
+  function grupper(vis) {
+    if (gruppert[vis]) return gruppert[vis];
     var kart = {}, ut = [];
-    aktive.tilbud.forEach(function (t) {
+    rader(vis).forEach(function (t) {
       var g = kart[t.id];
       if (!g) { g = kart[t.id] = { id: t.id, navn: t.vare || t.tittel, kat: t.kat || 'Annet', rader: [], sok: '' }; ut.push(g); }
       if (g.kat === 'Annet' && t.kat) g.kat = t.kat;
@@ -181,7 +224,7 @@
       g.sok += ' ' + enkel(t.tittel + ' ' + t.vare);
     });
     ut.sort(function (a, b) { return a.navn.localeCompare(b.navn, 'nb'); });
-    gruppert = ut;
+    gruppert[vis] = ut;
     return ut;
   }
 
@@ -213,7 +256,7 @@
     return boks;
   }
 
-  function kort(g) {
+  function kort(g, medHistorikk) {
     var k = lag('article', 'vare');
     k.appendChild(lag('h3', '', g.navn));
     g.rader.forEach(function (t) {
@@ -227,15 +270,16 @@
       if (t.spart && t.pristekst.charAt(0) !== '-') under.push('spar ' + t.spart + ' %');
       if (t.enhet) under.push(t.enhet);
       // Kundeaviser kan komme noen dager før tilbudene gjelder.
-      if (t.start && t.start > aktive.oppdatert) under.push('gjelder ' + (t.tom ? periode(t.start, t.tom).replace(/ \d{4}$/, '') : 'fra ' + dato(t.start)));
+      if (t.gjaldt) under.push(periode(t.gjaldt[0], t.gjaldt[1]).replace(/ \d{4}$/, ''));
+      else if (erKommende(t)) under.push('gjelder ' + (t.tom ? periode(t.start, t.tom).replace(/ \d{4}$/, '') : 'fra ' + dato(t.start)));
       else if (t.tom) under.push('t.o.m. ' + dato(t.tom));
-      else if (t.fra && t.fra !== aktive.oppdatert) under.push('siden ' + dato(t.fra));
+      else if (t.fra && t.fra < aktive.oppdatert) under.push('siden ' + dato(t.fra));
       if (under.length) hvor.appendChild(lag('small', '', under.join(' · ')));
       rad.appendChild(hvor);
       rad.appendChild(lag('span', 'pris', t.pristekst));
       k.appendChild(rad);
     });
-    var før = tidligere(g.id, true);
+    var før = medHistorikk ? tidligere(g.id, true) : [];
     if (før.length) {
       var d = lag('details');
       d.appendChild(lag('summary', '', 'Tidligere tilbud (' + før.length + ')'));
@@ -249,12 +293,16 @@
     var q = enkel(el('sok').value.trim());
     var ord = q ? q.split(/\s+/) : [];
     var kat = el('kategori').value;
-    var treff = grupper().filter(function (g) {
-      return (!kat || g.kat === kat) && ord.every(function (o) { return g.sok.indexOf(o) !== -1; });
-    }).map(function (g) {
-      var rader = valgte.length ? g.rader.filter(function (t) { return valgte.indexOf(t.kjede) !== -1; }) : g.rader;
-      return { id: g.id, navn: g.navn, rader: rader };
-    }).filter(function (g) { return g.rader.length; });
+    function passer(vis) {
+      return grupper(vis).filter(function (g) {
+        return (!kat || g.kat === kat) && ord.every(function (o) { return g.sok.indexOf(o) !== -1; });
+      }).map(function (g) {
+        var rader = valgte.length ? g.rader.filter(function (t) { return valgte.indexOf(t.kjede) !== -1; }) : g.rader;
+        return { id: g.id, navn: g.navn, rader: rader };
+      }).filter(function (g) { return g.rader.length; });
+    }
+    var treff = passer(visning);
+    var naEllerKommende = visning === 'na' || visning === 'kommende';
 
     if (sorter === 'pris') {
       treff.forEach(function (g) { g.n = Math.min.apply(null, g.rader.map(enkeltpris)); });
@@ -266,15 +314,27 @@
 
     var liste = el('liste');
     liste.textContent = '';
-    treff.slice(0, vist).forEach(function (g) { liste.appendChild(kort(g)); });
+    treff.slice(0, vist).forEach(function (g) { liste.appendChild(kort(g, naEllerKommende)); });
     if (treff.length > vist) {
       var mer = lag('button', 'mer', 'Vis flere (' + (treff.length - vist) + ' til)');
       mer.type = 'button';
       mer.onclick = function () { vist += VIS_OM_GANGEN; tegn(); };
       liste.appendChild(mer);
     }
-    if (!treff.length) liste.appendChild(lag('p', 'tom', q ? 'Ingen tilbud på «' + el('sok').value.trim() + '» akkurat nå.' : 'Ingen tilbud å vise.'));
-    el('antall').textContent = treff.length + (treff.length === 1 ? ' vare' : ' varer') + ' på tilbud' + (kat ? ' i ' + kat.toLowerCase() : '');
+    if (!treff.length) liste.appendChild(lag('p', 'tom', q ? 'Ingen tilbud på «' + el('sok').value.trim() + '»' + (visning === 'na' ? ' akkurat nå.' : ' her.') : 'Ingen tilbud å vise.'));
+    var varer = treff.length + (treff.length === 1 ? ' vare' : ' varer');
+    el('antall').textContent = (visning === 'na' ? varer + ' på tilbud'
+      : visning === 'kommende' ? varer + ' kommer på tilbud'
+      : varer + ' var på tilbud i uke ' + ukeAv(visning).nr) + (kat ? ' i ' + kat.toLowerCase() : '');
+
+    // Fra «Tilbud nå» er det en snarvei til de kommende tilbudene som passer med det samme søket, og omvendt.
+    var annen = visning === 'na' ? 'kommende' : visning === 'kommende' ? 'na' : '';
+    var antallAnnen = annen ? passer(annen).length : 0;
+    el('ogsa').hidden = !antallAnnen || (annen === 'na' && !q && !kat && !valgte.length);
+    el('ogsa').textContent = annen === 'kommende'
+      ? 'Se også ' + antallAnnen + (antallAnnen === 1 ? ' kommende tilbud' : ' kommende tilbud') + ' →'
+      : '← ' + antallAnnen + (antallAnnen === 1 ? ' tilbud' : ' tilbud') + ' gjelder nå';
+    el('ogsa').onclick = function () { settVisning(annen); };
 
     // Tilbud om e-postvarsel for det som er søkt på. Søkeordet må ha minst tre bokstaver eller tall.
     var s = el('sok').value.trim().replace(/\s+/g, ' ');
@@ -287,13 +347,13 @@
     }
     el('varselhva').textContent = 'Gjelder ' + (valgte.length
       ? valgte.map(function (id) { return (kjedenavn[id] || id).replace(' og Matkroken', ''); }).join(', ')
-      : 'alle butikkene') + '. Du får én e-post de dagene det er nye tilbud.';
+      : 'alle butikkene') + '. Du får e-post de dagene det kommer nye tilbud.';
 
     // Ved søk vises også varer som har vært på tilbud før, men ikke er det nå.
     var aktiveId = {};
-    aktive.tilbud.forEach(function (t) { aktiveId[t.id] = true; });
+    aktive.tilbud.forEach(function (t) { if (!(t.tom && t.tom < IDAG)) aktiveId[t.id] = true; });
     var før = [];
-    if (ord.length) {
+    if (ord.length && naEllerKommende) {
       Object.keys(historikk.varer).forEach(function (id) {
         if (aktiveId[id]) return;
         var v = historikk.varer[id];
@@ -310,6 +370,35 @@
       forliste.appendChild(k);
     });
     el('for').hidden = !før.length;
+  }
+
+  function settVisning(v) {
+    visning = v;
+    el('uke').value = v;
+    vist = VIS_OM_GANGEN;
+    tegn();
+  }
+
+  // Valgene under «Vis»: nå, kommende og tidligere uker så langt historikken rekker.
+  function ukevalg() {
+    var valg = el('uke'), uke = ukeAv(IDAG);
+    valg.textContent = '';
+    function legg(verdi, tekst) { var o = lag('option', '', tekst); o.value = verdi; valg.appendChild(o); }
+    legg('na', 'Tilbud nå (uke ' + uke.nr + ')');
+    var kommende = aktive.tilbud.filter(erKommende);
+    if (kommende.length) {
+      var start = kommende.map(function (t) { return t.start; }).sort()[0];
+      legg('kommende', 'Kommende tilbud (uke ' + ukeAv(start).nr + ', fra ' + dato(start) + ')');
+    }
+    var eldst = IDAG;
+    Object.keys(historikk.varer).forEach(function (id) {
+      historikk.varer[id].perioder.forEach(function (p) { if (p.fra < eldst) eldst = p.fra; });
+    });
+    for (var m = pluss(uke.mandag, -7), n = 0; m >= ukeAv(eldst).mandag && n < 52; m = pluss(m, -7), n++) {
+      legg(m, 'Uke ' + ukeAv(m).nr + ' (' + periode(m, pluss(m, 6)).replace(/ \d{4}$/, '') + ')');
+    }
+    if (![].some.call(valg.options, function (o) { return o.value === visning; })) visning = 'na';
+    valg.value = visning;
   }
 
   function knapper() {
@@ -345,6 +434,7 @@
     if (['navn', 'pris', 'spart'].indexOf(sorter) === -1) sorter = 'navn';
     el('sorter').value = sorter;
     el('kategori').onchange = function () { vist = VIS_OM_GANGEN; tegn(); };
+    el('uke').onchange = function () { settVisning(this.value); };
     el('sorter').onchange = function () { sorter = this.value; husk('tilbud-sorter', sorter); vist = VIS_OM_GANGEN; tegn(); };
 
     var kilder = el('kilder');
@@ -369,9 +459,10 @@
     a.kjeder.forEach(function (k) { kjedenavn[k.id] = k.navn; });
     el('lead').textContent = 'Ukens mattilbud fra ' + a.kjeder.length + ' kjeder, samlet på ett sted. Oppdatert ' + dato(a.oppdatert) + '.';
     knapper();
+    ukevalg();
     tegn();
     // Historikken er større og hentes etterpå, så tilbudene vises med en gang.
-    return hent('historikk.json').then(function (h) { historikk = h; tegn(); }, function () {});
+    return hent('historikk.json').then(function (h) { historikk = h; gruppert = {}; ukevalg(); tegn(); }, function () {});
   }).catch(function () {
     el('liste').appendChild(lag('p', 'tom', 'Fikk ikke hentet tilbudene akkurat nå. Prøv igjen om litt.'));
   });

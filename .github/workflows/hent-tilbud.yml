@@ -1,12 +1,24 @@
 # Henter ukens tilbud én gang i døgnet og lagrer dem på grenen «tilbud-data».
 # Siden skuff.no/tilbud/ leser dataene derfra, så main får ikke en ny lagring hver dag.
+#
+# Fra søndag kl. 10 og annenhver time til mandag morgen (norsk tid) ser den i tillegg etter neste ukes
+# kundeaviser. En avis som alt er hentet, hentes ikke igjen. GitHub regner i UTC, så det er ett sett
+# med tider for vintertid og ett for sommertid. Steget «Velg hva som skal hentes» hopper over det som ikke passer.
 name: Hent tilbud
 
 on:
   schedule:
-    - cron: '23 4 * * *'   # ca. 05.23 norsk vintertid, 06.23 sommertid
+    - cron: '23 4 * * *'       # hver dag ca. 05.23 norsk vintertid, 06.23 sommertid: alt hentes
+    - cron: '7 9-23/2 * * 0'   # vintertid: søndag 10, 12, … 24
+    - cron: '7 1,3 * * 1'      # vintertid: natt til mandag 02 og 04
+    - cron: '7 8-22/2 * * 0'   # sommertid: søndag 10, 12, … 24
+    - cron: '7 0,2 * * 1'      # sommertid: natt til mandag 02 og 04
   workflow_dispatch:
     inputs:
+      kommende:
+        description: 'Se bare etter neste ukes kundeaviser'
+        type: boolean
+        default: false
       kjeder:
         description: 'Hent bare disse kjedene, f.eks. «kiwi» eller «meny spar». Tomt betyr alle.'
         required: false
@@ -32,32 +44,65 @@ jobs:
           git worktree add ../data FETCH_HEAD
           cd ../data && git checkout -B tilbud-data
 
+      - name: Velg hva som skal hentes
+        id: valg
+        env:
+          PLAN: ${{ github.event.schedule }}
+          KOMMENDE: ${{ inputs.kommende }}
+        run: |
+          sommertid=$([ "$(TZ=Europe/Oslo date +%z)" = "+0200" ] && echo ja || echo nei)
+          case "$PLAN" in
+            '7 9-23/2 * * 0'|'7 1,3 * * 1') [ "$sommertid" = nei ] && modus=kommende || modus=hopp ;;
+            '7 8-22/2 * * 0'|'7 0,2 * * 1') [ "$sommertid" = ja ] && modus=kommende || modus=hopp ;;
+            *) [ "$KOMMENDE" = "true" ] && modus=kommende || modus=alle ;;
+          esac
+          # Er neste ukes avis hentet for alle kjedene som har en, er det ingenting å se etter.
+          if [ "$modus" = kommende ]; then
+            mangler=$(TZ=Europe/Oslo python3 -c "
+          import json, datetime
+          a = json.load(open('../data/aktive.json'))
+          idag = datetime.date.today().isoformat()
+          print(' '.join(k['id'] for k in a['kjeder'] if k.get('avis') and not (a.get('aviser', {}).get(k['id'], {}).get('start') or '') > idag))")
+            echo "Mangler neste ukes avis: ${mangler:-ingen}"
+            [ -n "$mangler" ] || modus=hopp
+          fi
+          echo "Modus: $modus"
+          echo "modus=$modus" >> "$GITHUB_OUTPUT"
+
       - uses: actions/setup-node@v4
+        if: steps.valg.outputs.modus != 'hopp'
         with:
           node-version: 22
 
       - name: Installer nettleser og PDF-leser
+        if: steps.valg.outputs.modus != 'hopp'
         run: |
           npm install --no-save --no-audit --no-fund playwright@1 pdfjs-dist@4
           npx playwright install --with-deps chromium
 
       - name: Hent tilbudene
         id: hent
+        if: steps.valg.outputs.modus != 'hopp'
         env:
           KJEDER: ${{ inputs.kjeder }}
+          MODUS: ${{ steps.valg.outputs.modus }}
         run: |
           kode=0
+          [ "$MODUS" = kommende ] && KJEDER="--kommende $KJEDER"
           node tilbud/hent.js ../data $KJEDER || kode=$?
           echo "kode=$kode" >> "$GITHUB_OUTPUT"
           # 3 betyr at noen kjeder feilet, men resten skal lagres likevel.
           [ "$kode" = "0" ] || [ "$kode" = "3" ] || exit "$kode"
 
       - name: Lagre
+        id: lagre
+        if: steps.valg.outputs.modus != 'hopp'
         working-directory: ../data
         run: |
           python3 -c "import json; a=json.load(open('aktive.json')); h=json.load(open('historikk.json')); assert a['tilbud'] and h['varer']"
           git add aktive.json historikk.json kategorier.json
-          if git diff --cached --quiet; then echo "Ingen endringer i dag."; exit 0; fi
+          if git diff --cached --quiet; then echo "Ingen endringer."; exit 0; fi
+          echo "endret=ja" >> "$GITHUB_OUTPUT"
           git -c user.name="skuff-robot" -c user.email="actions@users.noreply.github.com" \
             commit -q -m "Tilbud $(TZ=Europe/Oslo date +%F)"
           git push origin tilbud-data
@@ -65,6 +110,7 @@ jobs:
       # Tjenesten på webhotellet (webhotell/onskeliste/tilbudsvarsel.php) har adressene og sender e-postene.
       # Herfra sendes bare dagens tilbud. Svaret inneholder bare antall, aldri adresser.
       - name: Send e-postvarsler
+        if: steps.lagre.outputs.endret == 'ja'
         env:
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
         run: |
