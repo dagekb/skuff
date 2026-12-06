@@ -558,6 +558,7 @@ function visIdag() {
   }
   html += `<section class="kort"><h2>✅ Dette kan du gjøre i dag</h2>${liste}</section>`;
   html += middagskort(dg);
+  html += pengePaminnelse();
 
   // I morgen
   const m = plan.dager[1];
@@ -567,6 +568,18 @@ function visIdag() {
     <button type="button" class="lenkeknapp" data-a="fane" data-fane="uke">Se hele planen →</button>
   </section>`;
   return html;
+}
+
+// Bruker man Pengeplanleggeren, minner Livsplan om å legge inn forrige måned.
+function pengePaminnelse() {
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem("penger_v1")); } catch (e) {}
+  if (!p || !Array.isArray(p.trans) || !p.trans.length) return "";
+  const d = iDag(); d.setDate(1); d.setMonth(d.getMonth() - 1);
+  const m = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  if (p.trans.some(t => t && typeof t.d === "string" && t.d.startsWith(m))) return "";
+  return `<section class="kort"><h2>💰 Penger</h2><p>Legg inn det du brukte i ${MAANED[d.getMonth()]}, så får du oversikt og sparetips.</p>
+    <div class="knapper"><a class="knapp" href="/pengeplan/">Åpne Pengeplanleggeren</a></div></section>`;
 }
 
 function vaerMelding() {

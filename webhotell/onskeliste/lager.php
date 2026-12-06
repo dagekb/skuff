@@ -1,5 +1,5 @@
 <?php
-// Felles lagring for sider på skuff.no som lagrer alt som én JSON per bruker (foreløpig Livsplan).
+// Felles lagring for sider på skuff.no som lagrer alt som én JSON per bruker (Livsplan og Pengeplanleggeren).
 // Samme oppbygging som matplan.php, men med appen som parameter. Man logger inn med ønskeliste-brukeren.
 //
 //   GET  ?app=livsplan&gjor=hent      { innlogget, navn, versjon, data }
@@ -13,7 +13,7 @@ const OL = true;
 require __DIR__ . '/app/lib.php';
 require __DIR__ . '/app/skjema.php';
 
-const SK_APPER = ['livsplan'];
+const SK_APPER = ['livsplan', 'penger'];
 const SK_OPPHAV = ['https://skuff.no', 'https://www.skuff.no'];
 const SK_MAKS_BYTE = 2000000;
 

@@ -160,3 +160,19 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Matplan (enkle retter på dager med barnet). Laster `/matplan/js/data.js` først når det trengs; ikke bruk de globale navnene
   derfra (`OPPSKRIFTER`, `INGREDIENSER`, `SLOTS` osv.) i Livsplan. «Legg i Matplan» skriver i `matplan_v1` og setter
   `matplan_sky.ulagret`.
+- Viser en påminnelse på «I dag» når Pengeplanleggeren er i bruk (`penger_v1`) og forrige måned ikke er lagt inn.
+
+## Pengeplanleggeren (skuff.no/pengeplan/)
+- Man legger inn forrige måneds transaksjoner, og siden viser hva pengene gikk til, faste trekk, utvikling, budsjett og sparetips.
+- `js/les.js` leser CSV/tekst (skilletegn og tegnsett gjettes), Excel `.xlsx` (egen zip/XML-leser med `DecompressionStream`,
+  ingen bibliotek) og tekst limt inn fra PDF/app (dato først, beløp sist per linje). Bankenes formater er ikke dokumentert, så
+  kolonnene finnes fra overskrifter eller innhold, og brukeren kan velge dem selv. Står de fleste beløpene som pluss
+  (kortutskrifter), snus fortegnet. Ingen filer sendes noe sted.
+- `js/kategorier.js`: kategorier og regler (første regel som passer gjelder; de presise først). `stedFra()` lager et kort stedsnavn
+  som også er nøkkelen for brukerens egne regler (`state.regler`). Kategorien regnes ut hver gang, så forbedrede regler virker bakover.
+- Betaling av kortregningen fra kontoen og innbetalinger på kortene er «Mellom egne kontoer» og telles ikke (ellers dobbelttelling).
+  Kilder har type konto/kort; positive beløp uten regel er inntekt på konto og innbetaling på kort.
+- Samme transaksjon får samme id (kilde, dato, beløp, tekst og løpenummer for like kjøp samme dag), så filer kan legges inn flere ganger.
+- Lagring: `penger_v1` i `localStorage`, og `lager.php?app=penger` når man er logget inn. Transaksjonene er personlige data: aldri
+  ekte eksempeldata i repoet.
+

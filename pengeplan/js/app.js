@@ -1,0 +1,718 @@
+/* ============================================================
+   Pengeplanleggeren
+
+   Man legger inn transaksjonene fra forrige måned (filer fra
+   nettbanken, eller tekst limt inn fra en PDF eller app). Siden
+   sorterer dem i kategorier, sammenligner med månedene før, finner
+   faste trekk og abonnementer, og gir tips om hvor det er penger å
+   spare. Man kan sette et budsjett per kategori.
+
+   Betaling av kredittkortregningen fra brukskontoen telles ikke med
+   (ellers ville kjøpene på kortet telle to ganger): den er «Mellom
+   egne kontoer», det samme er innbetalingene på kortene.
+
+   Alt lagres i nettleseren (localStorage, penger_v1) og, når man er
+   logget inn, i databasen på onskeliste.skuff.no (lager.php?app=penger).
+   ============================================================ */
+
+const LS_KEY = "penger_v1";
+const FANE_NOKKEL = "penger_fane";
+const MAANED = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
+const STANDARD_KILDER = {
+  sb1: { navn: "SpareBank 1 Sogn og Fjordane", type: "konto" },
+  bn: { navn: "Bank Norwegian", type: "kort" },
+  trumf: { navn: "Trumf Visa", type: "kort" }
+};
+// Kategorien banken selv oppgir (Bank Norwegian har en slik kolonne), brukt når reglene ikke kjenner stedet.
+const BANKKATEGORI = [
+  ["dagligvarer", /grocer|supermarket|dagligvare/i], ["mat_ute", /restaurant|fast ?food|eating/i], ["kafe", /bakery|caf[eé]|coffee|kiosk/i],
+  ["transport", /service station|fuel|gas station|drivstoff|parking|transport|taxi|toll|automotive|car /i], ["klaer", /cloth|apparel|shoe|fashion/i],
+  ["helse", /pharma|drug|medical|doctor|dentist|health|beauty|optic/i], ["reise", /travel|airline|hotel|lodging|airport/i],
+  ["netthandel", /electronic|computer/i], ["hjem", /hardware|home|furniture|garden|building/i], ["fritid", /entertain|recreation|sport|cinema|theat|book/i],
+  ["strom", /utilit|electric/i], ["telefon", /telecom|cable|internet/i], ["forsikring", /insurance/i], ["abonnement", /digital|stream|subscription/i]
+];
+
+/* ---------------- Tilstand ---------------- */
+
+function nyTilstand() {
+  return { v: 1, trans: [], regler: {}, budsjett: {}, kilder: JSON.parse(JSON.stringify(STANDARD_KILDER)) };
+}
+function migrer(st) {
+  if (!st || typeof st !== "object") st = nyTilstand();
+  if (!Array.isArray(st.trans)) st.trans = [];
+  for (const k of ["regler", "budsjett", "kilder"]) if (!st[k] || typeof st[k] !== "object" || Array.isArray(st[k])) st[k] = {};
+  if (!Object.keys(st.kilder).length) st.kilder = JSON.parse(JSON.stringify(STANDARD_KILDER));
+  st.trans = st.trans.filter(t => t && /^\d{4}-\d\d-\d\d$/.test(t.d) && typeof t.b === "number");
+  st.v = 1;
+  return st;
+}
+let state;
+try { state = migrer(JSON.parse(localStorage.getItem(LS_KEY))); } catch (e) { state = migrer(null); }
+function lagre() { localStorage.setItem(LS_KEY, JSON.stringify(state)); SKY.endret(); }
+
+let aktivFane = localStorage.getItem(FANE_NOKKEL) || "oversikt";
+let visMnd = startMnd();
+let utkast = [];                       // filer som er lest, men ikke lagret
+let innMnd = forrigeMnd();             // måneden som legges inn
+let filterKat = "", sok = "", alleFraSted = true;
+
+/* ---------------- Hjelpere ---------------- */
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function kr(n) { return Math.round(n).toLocaleString("nb-NO").replace(/ /g, " ") + " kr"; }
+function krPresis(n) { return n.toLocaleString("nb-NO", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/ /g, " "); }
+function mndAv(iso) { return iso.slice(0, 7); }
+function mndNavn(m, kort) { const [a, n] = m.split("-"); const navn = MAANED[+n - 1]; return (kort ? navn.slice(0, 3) : navn) + (kort ? "" : " " + a); }
+function mndPluss(m, n) { const [a, mm] = m.split("-").map(Number); const d = new Date(a, mm - 1 + n, 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); }
+function denneMnd() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); }
+function forrigeMnd() { return mndPluss(denneMnd(), -1); }
+function mnderMedData() { return [...new Set(state.trans.map(t => mndAv(t.d)))].sort(); }
+function startMnd() {
+  const m = mnderMedData();
+  if (m.includes(forrigeMnd())) return forrigeMnd();
+  return m.length ? m[m.length - 1] : forrigeMnd();
+}
+function spre(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+function kildeType(id) { return (state.kilder[id] || {}).type || "konto"; }
+function kildeNavn(id) { return (state.kilder[id] || {}).navn || "Ukjent"; }
+
+let toastTimer = null;
+function visToast(tekst) {
+  const t = document.getElementById("toast");
+  t.textContent = tekst;
+  t.classList.add("vis");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("vis"), 3500);
+}
+
+/* ---------------- Kategorier ---------------- */
+
+function kategori(t) {
+  if (t.kat && KAT[t.kat]) return t.kat;
+  const regel = state.regler[stedNokkel(t.t)];
+  if (regel && KAT[regel]) return regel;
+  const auto = autoKategori(t.t, t.b, kildeType(t.k));
+  if (auto === "annet" && t.bk) {
+    const b = BANKKATEGORI.find(([, re]) => re.test(t.bk));
+    if (b) return b[0];
+  }
+  return auto;
+}
+
+/* ---------------- Analyse ---------------- */
+
+const cache = { nokkel: "", m: {} };
+function analyse(mnd) {
+  const nokkel = state.trans.length + "|" + JSON.stringify(state.regler).length + "|" + endringer;
+  if (cache.nokkel !== nokkel) { cache.nokkel = nokkel; cache.m = {}; }
+  if (cache.m[mnd]) return cache.m[mnd];
+  const a = { mnd, utgifter: 0, inn: 0, sparing: 0, perKat: {}, perSted: {}, trans: [], antall: 0 };
+  for (const t of state.trans) {
+    if (mndAv(t.d) !== mnd) continue;
+    const kat = kategori(t), slag = KAT[kat].slag;
+    a.trans.push({ t, kat });
+    if (slag === "intern") continue;
+    if (slag === "inntekt") { a.inn += t.b; continue; }
+    if (slag === "sparing") { a.sparing -= t.b; continue; }
+    const pk = a.perKat[kat] = a.perKat[kat] || { sum: 0, antall: 0, smaa: 0, smaaSum: 0, dager: new Set() };
+    pk.sum -= t.b;
+    if (t.b < 0) { pk.antall++; pk.dager.add(t.d); a.antall++; if (-t.b < 150) { pk.smaa++; pk.smaaSum -= t.b; } }
+    a.utgifter -= t.b;
+    const sted = stedFra(t.t);
+    const ps = a.perSted[sted] = a.perSted[sted] || { sum: 0, antall: 0, kat };
+    ps.sum -= t.b; ps.antall++;
+  }
+  cache.m[mnd] = a;
+  return a;
+}
+let endringer = 0;   // økes når en transaksjon får ny kategori, så analysen regnes på nytt
+
+// Snittet for de (inntil) tre siste månedene med data før mnd.
+function snittFor(mnd) {
+  const foer = mnderMedData().filter(m => m < mnd).slice(-3);
+  if (!foer.length) return null;
+  const s = { utgifter: 0, inn: 0, perKat: {}, antall: foer.length };
+  foer.forEach(m => {
+    const a = analyse(m);
+    s.utgifter += a.utgifter / foer.length;
+    s.inn += a.inn / foer.length;
+    for (const k in a.perKat) s.perKat[k] = (s.perKat[k] || 0) + a.perKat[k].sum / foer.length;
+  });
+  return s;
+}
+
+// Faste trekk: samme sted i minst to av de siste fire månedene, med omtrent samme beløp.
+const IKKE_FASTE = ["dagligvarer", "mat_ute", "kafe", "vipps", "kontanter", "netthandel", "annet", "klaer", "hjem"];
+function fasteTrekk(mnd) {
+  const mnder = mnderMedData().filter(m => m <= mnd).slice(-4);
+  const grupper = {};
+  for (const t of state.trans) {
+    const m = mndAv(t.d);
+    if (!mnder.includes(m) || t.b >= 0) continue;
+    const kat = kategori(t);
+    if (KAT[kat].slag !== "utgift") continue;
+    const sted = stedFra(t.t);
+    const g = grupper[sted] = grupper[sted] || { sted, kat, per: {} };
+    (g.per[m] = g.per[m] || []).push(-t.b);
+  }
+  const ut = [];
+  for (const g of Object.values(grupper)) {
+    const m = Object.keys(g.per);
+    const belop = m.flatMap(x => g.per[x]);
+    const maks = Math.max(...m.map(x => g.per[x].length));
+    const snitt = belop.reduce((s, b) => s + b, 0) / belop.length;
+    const spredt = Math.max(...belop) - Math.min(...belop);
+    const fast = m.length >= 2 && maks <= 2 && snitt >= 20 && spredt <= Math.max(15, snitt * 0.2) && !IKKE_FASTE.includes(g.kat);
+    const abo = g.kat === "abonnement" && g.per[mnd];
+    if (fast || abo) ut.push({ sted: g.sted, kat: g.kat, belop: g.per[mnd] ? g.per[mnd].reduce((s, b) => s + b, 0) : snitt, iMnd: !!g.per[mnd], mnder: m.length });
+  }
+  return ut.sort((a, b) => b.belop - a.belop);
+}
+
+/* ---------------- Tips ---------------- */
+
+function tips(mnd) {
+  const a = analyse(mnd), s = snittFor(mnd), ut = [];
+  const pk = k => a.perKat[k] || { sum: 0, antall: 0, smaa: 0, smaaSum: 0, dager: new Set() };
+  const aar = n => kr(n * 12);
+
+  const ute = pk("mat_ute");
+  if (ute.sum > 400) {
+    const levert = a.trans.filter(x => x.kat === "mat_ute" && /FOODORA|WOLT|JUST ?EAT/i.test(x.t.t)).length;
+    ut.push({ kat: "mat_ute", ikon: "🍔", tittel: `${kr(ute.sum)} på restaurant og takeaway`, spar: ute.sum / 2,
+      tekst: `${ute.antall} kjøp i ${mndNavn(mnd).split(" ")[0]}. Halverer du det, sparer du ca. ${kr(ute.sum / 2)} i måneden, eller ${aar(ute.sum / 2)} i året.` +
+        (levert >= 2 ? ` ${levert} av dem var levert hjem, som koster ekstra i gebyrer.` : "") +
+        ` <a href="/matplan/">Matplan</a> foreslår enkle middager av det som er på tilbud.` });
+  }
+  const kiosk = pk("kafe");
+  if (kiosk.antall >= 6) {
+    ut.push({ kat: "kafe", ikon: "☕", tittel: `${kiosk.antall} kjøp på kafé og kiosk`, spar: kiosk.sum * 0.6,
+      tekst: `Til sammen ${kr(kiosk.sum)}. Små kjøp merkes lite, men blir ${aar(kiosk.sum)} i året. Kaffe på termos og matpakke hjemmefra kan spare mye av det.` });
+  }
+  const mat = pk("dagligvarer");
+  if (mat.dager.size >= 10) {
+    ut.push({ kat: "dagligvarer", ikon: "🛒", tittel: `Du handlet mat ${mat.dager.size} dager`, spar: mat.sum * 0.1,
+      tekst: `Hver tur i butikken gir ofte ekstra kjøp. Planlegg ukemenyen i <a href="/matplan/">Matplan</a>, og handle én eller to ganger i uken etter handlelisten. Sparer du 10 %, er det ca. ${kr(mat.sum * 0.1)} i måneden.` });
+  }
+  if (mat.sum > 0) {
+    const ikkeTrumf = a.trans.filter(x => x.kat === "dagligvarer" && x.t.b < 0 && !TRUMF_BUTIKK.test(x.t.t.toUpperCase()))
+      .reduce((sum, x) => sum - x.t.b, 0);
+    if (ikkeTrumf > mat.sum * 0.4 && ikkeTrumf > 1500) {
+      ut.push({ ikon: "🏷️", tittel: "Sjekk tilbudene før du handler", spar: ikkeTrumf * 0.05,
+        tekst: `${kr(ikkeTrumf)} av matinnkjøpene var i butikker uten Trumf. På <a href="/tilbud/">Tilbud</a> ser du ukens tilbud i alle kjedene, så du kan velge butikk etter hva som er billigst den uken.` });
+    }
+  }
+  const gebyr = pk("gebyr");
+  if (gebyr.sum > 0) {
+    ut.push({ kat: "gebyr", ikon: "🧾", tittel: `${kr(gebyr.sum)} i gebyrer og renter`, spar: gebyr.sum,
+      tekst: `Dette er penger som ikke gir deg noe. Betal hele kredittkortregningen innen forfall, så slipper du renter, og bruk e-faktura og avtalegiro i stedet for papirfaktura.` });
+  }
+  const faste = fasteTrekk(mnd).filter(f => f.iMnd);
+  const abo = faste.filter(f => f.kat === "abonnement");
+  if (abo.length >= 2) {
+    const sum = abo.reduce((s, f) => s + f.belop, 0);
+    ut.push({ kat: "abonnement", ikon: "📺", tittel: `${abo.length} abonnementer, ${kr(sum)} i måneden`, spar: Math.min(...abo.map(f => f.belop)),
+      tekst: `Det blir ${aar(sum)} i året: ${abo.map(f => esc(f.sted)).join(", ")}. Si opp det du ikke har brukt den siste måneden. Mange strømmetjenester kan du ha én om gangen og bytte når du har sett ferdig.` });
+  }
+  const strom = pk("strom");
+  if (strom.sum > 0) ut.push({ kat: "strom", ikon: "⚡", tittel: `${kr(strom.sum)} på strøm`, spar: strom.sum * 0.1,
+    tekst: `Sammenlign strømavtalen din på <a href="https://www.strompris.no/" rel="noopener">strompris.no</a> (Forbrukerrådet). Spotpris uten påslag og månedsavgift er ofte billigst.` });
+  const tlf = pk("telefon");
+  if (tlf.sum > 700) ut.push({ kat: "telefon", ikon: "📱", tittel: `${kr(tlf.sum)} på telefon og internett`, spar: tlf.sum * 0.25,
+    tekst: `Det er mye. Sjekk om du betaler for mer data eller fart enn du bruker, og hent tilbud fra andre selskaper. Mange gir rabatt hvis du sier du vurderer å bytte.` });
+  const fors = pk("forsikring");
+  if (fors.sum > 0) ut.push({ kat: "forsikring", ikon: "🛡️", tittel: `${kr(fors.sum)} på forsikring`, spar: fors.sum * 0.15,
+    tekst: `Hent tilbud fra to–tre andre selskaper en gang i året. Samler du forsikringene hos ett selskap, får du ofte rabatt.` });
+  const nett = pk("netthandel");
+  if (nett.sum > 1000) ut.push({ kat: "netthandel", ikon: "📦", tittel: `${kr(nett.sum)} på netthandel og elektronikk`, spar: nett.sum * 0.3,
+    tekst: `Prøv å vente to døgn før du kjøper noe på nett som du ikke trenger med en gang. Mye av lysten går over.` });
+  const kont = pk("kontanter");
+  if (kont.sum > 1000) ut.push({ kat: "kontanter", ikon: "🏧", tittel: `${kr(kont.sum)} tatt ut i kontanter`, spar: 0,
+    tekst: `Kontanter er vanskelige å holde oversikt over. Betaler du med kort, ser du her hva pengene gikk til.` });
+  const vipps = pk("vipps");
+  if (vipps.sum > 2000) ut.push({ kat: "vipps", ikon: "💸", tittel: `${kr(vipps.sum)} med Vipps til andre`, spar: 0,
+    tekst: `Gå gjennom Vipps-betalingene under Transaksjoner og gi dem riktig kategori, så blir oversikten bedre.` });
+
+  // Mer enn vanlig, og over budsjettet. Finnes det alt et tips for kategorien, legges det til der.
+  function leggTil(k, tittel, tekst, spar) {
+    const fra = ut.find(x => x.kat === k);
+    if (fra) { fra.ekstra = (fra.ekstra || []).concat(tekst); fra.spar = Math.max(fra.spar, spar); return; }
+    ut.push({ ikon: KAT[k].ikon, kat: k, tittel, spar, tekst: "", ekstra: [tekst] });
+  }
+  if (s) for (const k in a.perKat) {
+    const naa = a.perKat[k].sum, foer = s.perKat[k] || 0;
+    if (KAT[k].fleks && naa - foer > 500 && naa > foer * 1.3) {
+      leggTil(k, `Mer enn vanlig på ${KAT[k].navn.toLowerCase()}`, `📈 ${kr(naa - foer)} mer enn snittet for de siste månedene (${kr(foer)}).`, naa - foer);
+    }
+  }
+  for (const k in state.budsjett) {
+    const b = state.budsjett[k], naa = (a.perKat[k] || { sum: 0 }).sum;
+    if (b > 0 && naa > b * 1.05 && KAT[k]) leggTil(k, `${kr(naa)} på ${KAT[k].navn.toLowerCase()}`, `⚠️ ${kr(naa - b)} over budsjettet på ${kr(b)}.`, naa - b);
+  }
+  if (a.inn > 0 && a.utgifter > a.inn) {
+    ut.unshift({ ikon: "🔴", tittel: "Du brukte mer enn du fikk inn", spar: a.utgifter - a.inn,
+      tekst: `${kr(a.utgifter)} ut og ${kr(a.inn)} inn. Start med de største postene under, og sett et budsjett.` });
+  }
+  return ut.sort((x, y) => (y.ikon === "🔴") - (x.ikon === "🔴") || y.spar - x.spar);
+}
+
+/* ---------------- Visning: Oversikt ---------------- */
+
+function tipHtml(x) {
+  return `<div class="tip"><span class="tip-ikon">${x.ikon}</span><div><b>${esc(x.tittel)}</b>` +
+    (x.ekstra || []).map(e => `<p class="tip-merke">${e}</p>`).join("") + (x.tekst ? `<p>${x.tekst}</p>` : "") + `</div></div>`;
+}
+
+function mndVelger() {
+  const m = mnderMedData();
+  const forrige = m.filter(x => x < visMnd).pop(), neste = m.find(x => x > visMnd);
+  return `<div class="mndvelger">
+    <button type="button" class="ikon" data-a="mnd" data-m="${forrige || ""}" ${forrige ? "" : "disabled"} aria-label="Forrige måned">‹</button>
+    <h2>${mndNavn(visMnd)}</h2>
+    <button type="button" class="ikon" data-a="mnd" data-m="${neste || ""}" ${neste ? "" : "disabled"} aria-label="Neste måned">›</button>
+  </div>`;
+}
+
+function paminnelse() {
+  const fm = forrigeMnd();
+  if (mnderMedData().includes(fm)) return "";
+  return `<div class="paminnelse"><span>📥 Tid for å legge inn ${mndNavn(fm).split(" ")[0]}</span>
+    <button type="button" class="knapp primar" data-a="fane" data-fane="inn">Legg inn</button></div>`;
+}
+
+function endring(naa, foer, motsatt) {
+  if (foer == null || foer === 0) return "";
+  const d = naa - foer, p = Math.round(d / foer * 100);
+  if (Math.abs(p) < 3) return `<small class="svak">som vanlig</small>`;
+  const bra = motsatt ? d > 0 : d < 0;
+  return `<small class="${bra ? "bra" : "darlig"}">${d > 0 ? "▲" : "▼"} ${kr(Math.abs(d))} ${d > 0 ? "mer" : "mindre"} enn snittet</small>`;
+}
+
+function visOversikt() {
+  if (!state.trans.length) {
+    return `${paminnelse()}<section class="kort velkommen">
+      <h2>Velkommen til Pengeplanleggeren</h2>
+      <p>Hver måned legger du inn det du har brukt måneden før. Siden sorterer kjøpene, viser hvor pengene går, finner faste trekk og gir deg tips om hvor du kan spare.</p>
+      <ol>
+        <li>Last ned transaksjonene for forrige måned fra nettbanken eller appen (CSV eller Excel), eller kopier dem fra en PDF.</li>
+        <li>Legg dem inn under <b>Legg inn</b>.</li>
+        <li>Se oversikten og tipsene her.</li>
+      </ol>
+      <p class="svak liten">Transaksjonene lagres i nettleseren din, og i databasen når du er logget inn. De sendes ikke til noen andre.</p>
+      <div class="knapper"><button type="button" class="knapp primar" data-a="fane" data-fane="inn">📥 Legg inn første måned</button></div>
+    </section>`;
+  }
+  const a = analyse(visMnd), s = snittFor(visMnd);
+  let html = paminnelse() + mndVelger();
+  if (!a.trans.length) return html + `<section class="kort"><p class="svak">Ingen transaksjoner i ${mndNavn(visMnd)}.</p></section>`;
+  const igjen = a.inn - a.utgifter;
+  html += `<section class="tall3">
+    <div class="tallboks"><span>Brukt</span><b>${kr(a.utgifter)}</b>${s ? endring(a.utgifter, s.utgifter) : ""}</div>
+    <div class="tallboks"><span>Inn</span><b>${kr(a.inn)}</b>${a.sparing > 0 ? `<small class="svak">${kr(a.sparing)} satt av til sparing</small>` : ""}</div>
+    <div class="tallboks"><span>Til overs</span><b class="${igjen < 0 ? "darlig" : ""}">${a.inn ? kr(igjen) : "–"}</b>${a.inn > 0 ? `<small class="svak">${Math.round((igjen + a.sparing) / a.inn * 100)} % av inntekten spart</small>` : `<small class="svak">Legg inn brukskontoen for å se inntekten</small>`}</div>
+  </section>`;
+
+  // Tips
+  const t = tips(visMnd);
+  if (t.length) {
+    const sum = t.reduce((x, y) => x + (y.spar || 0), 0);
+    html += `<section class="kort tips"><h2>💡 Tips for å spare</h2>
+      ${sum >= 200 ? `<p class="svak liten">Følger du tipsene, kan du spare ca. ${kr(sum)} i måneden. Tallene er anslag.</p>` : ""}
+      ${t.slice(0, 5).map(tipHtml).join("")}
+      ${t.length > 5 ? `<details><summary>${t.length - 5} tips til</summary>${t.slice(5).map(tipHtml).join("")}</details>` : ""}
+    </section>`;
+  } else {
+    html += `<section class="kort tips"><h2>💡 Tips</h2><p>Bra jobba! Ingen store lekkasjer denne måneden.</p></section>`;
+  }
+
+  // Kategorier
+  const kats = Object.keys(a.perKat).filter(k => a.perKat[k].sum > 0.5).sort((x, y) => a.perKat[y].sum - a.perKat[x].sum);
+  const maks = Math.max(1, ...kats.map(k => Math.max(a.perKat[k].sum, state.budsjett[k] || 0)));
+  html += `<section class="kort"><h2>Hva pengene gikk til</h2><ul class="stolper">` + kats.map(k => {
+    const p = a.perKat[k], b = state.budsjett[k] || 0, over = b > 0 && p.sum > b * 1.05;
+    const foer = s ? s.perKat[k] || 0 : null;
+    return `<li><button type="button" data-a="visKat" data-kat="${k}" title="${esc(KAT[k].navn)}: ${kr(p.sum)}${b ? ", budsjett " + kr(b) : ""}${foer != null ? ", snitt " + kr(foer) : ""}">
+      <span class="s-navn">${KAT[k].ikon} ${esc(KAT[k].navn)}</span>
+      <span class="s-sum">${kr(p.sum)}${over ? ' <span class="over">⚠️ over budsjett</span>' : ""}</span>
+      <span class="s-spor"><span class="s-fyll ${over ? "over" : ""}" style="width:${(p.sum / maks * 100).toFixed(1)}%"></span>${b ? `<span class="s-mal" style="left:${(b / maks * 100).toFixed(1)}%" title="Budsjett ${kr(b)}"></span>` : ""}</span>
+      ${foer != null ? `<span class="s-snitt svak">snitt ${kr(foer)}</span>` : ""}
+    </button></li>`;
+  }).join("") + `</ul>${Object.keys(state.budsjett).length ? `<p class="svak liten">Streken viser budsjettet.</p>` : `<p class="svak liten"><button type="button" class="lenkeknapp" data-a="fane" data-fane="budsjett">Sett et budsjett →</button></p>`}</section>`;
+
+  // Utvikling
+  const alle = mnderMedData().filter(m => m <= visMnd).slice(-6);
+  if (alle.length >= 2) {
+    const verdier = alle.map(m => analyse(m).utgifter), topp = Math.max(...verdier, 1);
+    html += `<section class="kort"><h2>Brukt per måned</h2><div class="trend">` + alle.map((m, i) =>
+      `<div class="t-kol ${m === visMnd ? "valgt" : ""}" title="${mndNavn(m)}: ${kr(verdier[i])}"><span class="t-verdi">${Math.round(verdier[i] / 1000)}k</span><span class="t-stolpe" style="height:${(verdier[i] / topp * 100).toFixed(1)}%"></span><span class="t-mnd">${mndNavn(m, true)}</span></div>`).join("") +
+      `</div></section>`;
+  }
+
+  // Faste trekk
+  const faste = fasteTrekk(visMnd).filter(f => f.iMnd);
+  if (faste.length) {
+    const sum = faste.reduce((x, f) => x + f.belop, 0);
+    html += `<section class="kort"><h2>Faste trekk og abonnementer</h2>
+      <p class="svak liten">${kr(sum)} i måneden, ${kr(sum * 12)} i året. Er det noe du ikke bruker?</p>
+      <ul class="liste">${faste.map(f => `<li><span>${KAT[f.kat].ikon} ${esc(f.sted)}</span><b>${kr(f.belop)}</b></li>`).join("")}</ul></section>`;
+  }
+
+  // Største steder
+  const steder = Object.entries(a.perSted).filter(([, v]) => v.sum > 0).sort((x, y) => y[1].sum - x[1].sum).slice(0, 8);
+  html += `<section class="kort"><h2>Der du brukte mest</h2><ul class="liste">${steder.map(([n, v]) =>
+    `<li><span>${KAT[v.kat].ikon} ${esc(n)} <small class="svak">${v.antall} ${v.antall === 1 ? "kjøp" : "kjøp"}</small></span><b>${kr(v.sum)}</b></li>`).join("")}</ul></section>`;
+  return html;
+}
+
+/* ---------------- Visning: Legg inn ---------------- */
+
+function gjettKilde(navn, rader) {
+  const n = (navn || "").toLowerCase(), hode = rader && rader[0] ? rader[0].join(" ").toLowerCase() : "";
+  if (/norwegian/.test(n) || /merchantcategory|merchantarea/.test(hode)) return state.kilder.bn ? "bn" : Object.keys(state.kilder)[0];
+  if (/trumf/.test(n)) return state.kilder.trumf ? "trumf" : Object.keys(state.kilder)[0];
+  if (/sparebank|sb1|konto|transaksjon/.test(n) || /rentedato/.test(hode)) return state.kilder.sb1 ? "sb1" : Object.keys(state.kilder)[0];
+  return localStorage.getItem("penger_sist_kilde") && state.kilder[localStorage.getItem("penger_sist_kilde")] ? localStorage.getItem("penger_sist_kilde") : Object.keys(state.kilder)[0];
+}
+
+function nyttUtkast(navn, res) {
+  const u = { id: Math.random().toString(36).slice(2), navn, rader: res.rader || null, kolonner: res.kolonner || null, trans: res.trans || [], feil: res.feil || "" };
+  u.kilde = gjettKilde(navn, u.rader);
+  // De fleste transaksjonene er kjøp. Står de fleste som pluss (vanlig på kortutskrifter), snus fortegnet.
+  const pluss = u.trans.filter(t => t.b > 0).length;
+  u.snu = u.trans.length >= 3 && pluss / u.trans.length > 0.6;
+  utkast.push(u);
+}
+
+function utkastTrans(u) {
+  return u.trans.map(t => ({ ...t, b: u.snu ? -t.b : t.b }));
+}
+
+function visInn() {
+  const mnder = [];
+  for (let i = 1; i <= 13; i++) mnder.push(mndPluss(denneMnd(), -i + 1));
+  let html = `
+  <section class="kort">
+    <h2>Legg inn en måned</h2>
+    <label class="blokk">Måned
+      <select class="felt" data-c="innMnd">${mnder.map(m => `<option value="${m}" ${m === innMnd ? "selected" : ""}>${mndNavn(m)}${mnderMedData().includes(m) ? " ✓" : ""}</option>`).join("")}</select></label>
+    <div class="slipp" id="slipp">
+      <p><b>Velg filer</b> fra nettbanken eller kortappen (CSV eller Excel). Du kan velge flere på en gang.</p>
+      <label class="knapp primar filknapp">📄 Velg filer<input type="file" id="filer" multiple accept=".csv,.txt,.xlsx,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+    </div>
+    <details class="lim" ${utkast.length ? "" : ""}>
+      <summary>Eller lim inn tekst (fra PDF eller app)</summary>
+      <textarea id="limtekst" class="felt" rows="6" placeholder="Én transaksjon per linje, med dato først og beløp sist, f.eks.&#10;03.11 KIWI LEIKANGER 312,40"></textarea>
+      <div class="knapper"><button type="button" class="knapp" data-a="lesTekst">Les teksten</button></div>
+    </details>
+    <details class="hjelp">
+      <summary>Hvordan får jeg ut transaksjonene?</summary>
+      <ul>
+        <li><b>SpareBank 1:</b> Logg inn i nettbanken på PC, åpne kontoen, velg perioden og velg å laste ned eller eksportere (CSV eller Excel).</li>
+        <li><b>Bank Norwegian:</b> Logg inn på nettsiden, gå til kortet og transaksjonene, og last dem ned som Excel. Finner du det ikke, kan du kopiere listen fra siden og lime den inn.</li>
+        <li><b>Trumf Visa:</b> Har appen eller nettsiden ingen nedlasting, kan du åpne fakturaen som PDF, merke alt, kopiere og lime det inn over.</li>
+      </ul>
+      <p class="svak liten">Det gjør ingenting om filen har med dager fra andre måneder, eller om du legger inn den samme filen to ganger. Bare den valgte måneden tas med, og det som allerede er lagt inn, hoppes over.</p>
+    </details>
+  </section>`;
+
+  if (utkast.length) {
+    let nyeTotalt = 0;
+    const finnes = new Set(state.trans.map(t => t.id));
+    html += utkast.map(u => {
+      const alle = utkastTrans(u);
+      const iMnd = alle.filter(t => mndAv(t.d) === innMnd);
+      const ider = lagIder(iMnd, u.kilde);
+      const nye = ider.filter(id => !finnes.has(id)).length;
+      nyeTotalt += nye;
+      const ut = iMnd.filter(t => t.b < 0).reduce((s, t) => s - t.b, 0), inn = iMnd.filter(t => t.b > 0).reduce((s, t) => s + t.b, 0);
+      const andreMnd = alle.length - iMnd.length;
+      return `<section class="kort utkast">
+        <div class="u-topp"><h3>${esc(u.navn)}</h3><button type="button" class="ikon" data-a="fjernUtkast" data-u="${u.id}" aria-label="Fjern">✕</button></div>
+        ${u.feil && !u.trans.length && !u.rader ? `<p class="darlig">${esc(u.feil)}</p>` : `
+        <label class="blokk">Hvor er dette fra?
+          <select class="felt" data-c="kilde" data-u="${u.id}">${Object.entries(state.kilder).map(([id, k]) => `<option value="${id}" ${id === u.kilde ? "selected" : ""}>${esc(k.navn)} (${k.type === "kort" ? "kredittkort" : "konto"})</option>`).join("")}</select></label>
+        <p><b>${iMnd.length}</b> transaksjoner i ${mndNavn(innMnd).split(" ")[0]}: ${kr(ut)} ut, ${kr(inn)} inn.${andreMnd ? ` <span class="svak">${andreMnd} fra andre måneder hoppes over.</span>` : ""}${iMnd.length && nye < iMnd.length ? ` <span class="svak">${iMnd.length - nye} er lagt inn fra før.</span>` : ""}</p>
+        ${!iMnd.length && alle.length ? `<p class="darlig">Ingen av transaksjonene er fra ${mndNavn(innMnd)}. Velg riktig måned over.</p>` : ""}
+        ${iMnd.length ? `<table class="forhand"><tbody>${iMnd.slice(0, 5).map(t => `<tr><td>${t.d.slice(8)}.${t.d.slice(5, 7)}</td><td>${esc(t.t)}</td><td class="${t.b < 0 ? "" : "bra"}">${krPresis(t.b)}</td></tr>`).join("")}</tbody></table>
+          ${iMnd.length > 5 ? `<p class="svak liten">… og ${iMnd.length - 5} til</p>` : ""}` : ""}
+        <label class="avkryss"><input type="checkbox" data-c="snu" data-u="${u.id}" ${u.snu ? "checked" : ""}> Snu pluss og minus <span class="svak liten">(hvis kjøpene står som inntekter)</span></label>
+        ${u.rader ? kolonnevalg(u) : ""}`}
+      </section>`;
+    }).join("");
+    html += `<div class="knapper lagrerad">
+      <button type="button" class="knapp primar" data-a="lagreUtkast" ${nyeTotalt ? "" : "disabled"}>💾 Lagre ${nyeTotalt} nye transaksjoner</button>
+      <button type="button" class="knapp" data-a="tomUtkast">Avbryt</button></div>`;
+  }
+
+  // Det som er lagt inn
+  const per = {};
+  state.trans.forEach(t => { const n = mndAv(t.d) + "|" + t.k; per[n] = (per[n] || 0) + 1; });
+  const nokler = Object.keys(per).sort().reverse();
+  if (nokler.length) {
+    html += `<section class="kort"><h2>Lagt inn</h2><ul class="liste">${nokler.slice(0, 36).map(n => {
+      const [m, k] = n.split("|");
+      return `<li><span>${mndNavn(m)} · ${esc(kildeNavn(k))} <small class="svak">${per[n]}</small></span><button type="button" class="lenkeknapp darlig" data-a="slettMnd" data-m="${m}" data-k="${esc(k)}">Slett</button></li>`;
+    }).join("")}</ul></section>`;
+  }
+  html += kildeoppsett();
+  return html;
+}
+
+function kolonnevalg(u) {
+  const hode = u.kolonner && u.kolonner.hodeRad >= 0 ? u.rader[u.kolonner.hodeRad] : u.rader[0].map((_, i) => "Kolonne " + (i + 1));
+  const k = u.kolonner || { hodeRad: -1, dato: -1, tekst: -1, belop: -1, inn: -1, ut: -1, kat: -1 };
+  const valg = (felt, tekst) => `<label>${tekst}<select class="felt" data-c="kol" data-felt="${felt}" data-u="${u.id}">
+    <option value="-1">–</option>${hode.map((h, i) => `<option value="${i}" ${k[felt] === i ? "selected" : ""}>${esc(String(h || "Kolonne " + (i + 1)).slice(0, 30))}</option>`).join("")}</select></label>`;
+  return `<details class="kolonner" ${u.kolonner && u.trans.length ? "" : "open"}><summary>Ser noe feil ut? Velg kolonnene selv</summary>
+    <div class="kolrad">${valg("dato", "Dato")}${valg("tekst", "Tekst")}${valg("belop", "Beløp")}</div>
+    <p class="svak liten">Har filen egne kolonner for inn og ut i stedet for ett beløp:</p>
+    <div class="kolrad">${valg("inn", "Inn")}${valg("ut", "Ut")}</div>
+    <label class="avkryss"><input type="checkbox" data-c="hoderad" data-u="${u.id}" ${k.hodeRad >= 0 ? "checked" : ""}> Første rad er overskrifter</label>
+  </details>`;
+}
+
+function kildeoppsett() {
+  return `<details class="kort"><summary>Kontoer og kort</summary>
+    <ul class="liste">${Object.entries(state.kilder).map(([id, k]) => `<li><span>${esc(k.navn)} <small class="svak">${k.type === "kort" ? "kredittkort" : "konto"}</small></span>
+      ${STANDARD_KILDER[id] ? "" : `<button type="button" class="lenkeknapp darlig" data-a="slettKilde" data-k="${esc(id)}">Fjern</button>`}</li>`).join("")}</ul>
+    <form id="nykilde" class="sok-rad">
+      <input class="felt" name="navn" maxlength="40" placeholder="Navn, f.eks. Sparekonto" required>
+      <select class="felt" name="type"><option value="konto">Konto</option><option value="kort">Kredittkort</option></select>
+      <button class="knapp" type="submit">Legg til</button>
+    </form>
+    <p class="svak liten">På et kredittkort regnes innbetalinger som overføring fra deg selv, ikke som inntekt.</p>
+  </details>`;
+}
+
+// Samme transaksjon fra samme konto får samme id, så den ikke legges inn to ganger.
+// To like kjøp samme dag (to kaffe) får nummer 0 og 1.
+function lagIder(liste, kilde) {
+  const teller = {};
+  return liste.map(t => {
+    const n = kilde + "|" + t.d + "|" + t.b.toFixed(2) + "|" + t.t.toUpperCase().replace(/\s+/g, " ").trim();
+    teller[n] = (teller[n] || 0);
+    return spre(n) + "-" + teller[n]++;
+  });
+}
+
+function lagreUtkast() {
+  const finnes = new Set(state.trans.map(t => t.id));
+  let nye = 0;
+  for (const u of utkast) {
+    const iMnd = utkastTrans(u).filter(t => mndAv(t.d) === innMnd);
+    lagIder(iMnd, u.kilde).forEach((id, i) => {
+      if (finnes.has(id)) return;
+      finnes.add(id);
+      const t = iMnd[i];
+      const ny = { id, d: t.d, t: t.t, b: t.b, k: u.kilde };
+      if (t.bk) ny.bk = t.bk.slice(0, 40);
+      state.trans.push(ny);
+      nye++;
+    });
+    localStorage.setItem("penger_sist_kilde", u.kilde);
+  }
+  state.trans.sort((a, b) => a.d.localeCompare(b.d));
+  utkast = [];
+  lagre();
+  visMnd = innMnd;
+  aktivFane = "oversikt";
+  render();
+  window.scrollTo(0, 0);
+  visToast(`${nye} transaksjoner er lagret. Her er ${mndNavn(innMnd).split(" ")[0]}.`);
+}
+
+async function lesFiler(filer) {
+  const aar = +innMnd.slice(0, 4);
+  for (const f of filer) {
+    try { nyttUtkast(f.name, await LES.fil(f, aar)); }
+    catch (e) { nyttUtkast(f.name, { feil: "Kunne ikke lese filen: " + e.message }); }
+  }
+  render();
+}
+
+/* ---------------- Visning: Transaksjoner ---------------- */
+
+function visTrans() {
+  if (!state.trans.length) return `<section class="kort"><p class="svak">Ingen transaksjoner ennå.</p></section>`;
+  const a = analyse(visMnd);
+  const q = sok.trim().toLowerCase();
+  const liste = a.trans.filter(x => (!filterKat || x.kat === filterKat) && (!q || x.t.t.toLowerCase().includes(q)))
+    .sort((x, y) => y.t.d.localeCompare(x.t.d) || x.t.b - y.t.b);
+  const katValg = (valgt) => KATEGORIER.map(k => `<option value="${k.id}" ${k.id === valgt ? "selected" : ""}>${k.ikon} ${esc(k.navn)}</option>`).join("");
+  const sum = liste.reduce((s, x) => s + x.t.b, 0);
+  return mndVelger() + `
+  <section class="kort filtre">
+    <input class="felt" type="search" data-c="sok" placeholder="Søk" value="${esc(sok)}">
+    <select class="felt" data-c="filterKat"><option value="">Alle kategorier</option>${katValg(filterKat)}</select>
+    <label class="avkryss"><input type="checkbox" data-c="alleFraSted" ${alleFraSted ? "checked" : ""}> Ny kategori gjelder alle kjøp fra samme sted</label>
+  </section>
+  <p class="svak liten">${liste.length} transaksjoner · sum ${krPresis(sum)}</p>
+  <ul class="translist">${liste.map(({ t, kat }) => `
+    <li class="${KAT[kat].slag === "intern" ? "intern" : ""}">
+      <div class="tr-topp"><span class="tr-dato">${+t.d.slice(8)}.${+t.d.slice(5, 7)}</span><b>${esc(stedFra(t.t))}</b><span class="tr-belop ${t.b > 0 ? "bra" : ""}">${krPresis(t.b)}</span></div>
+      <div class="tr-bunn"><small class="svak" title="${esc(t.t)}">${esc(t.t)} · ${esc(kildeNavn(t.k))}</small>
+        <select class="katvalg" data-c="kat" data-id="${t.id}" aria-label="Kategori">${katValg(kat)}</select></div>
+    </li>`).join("")}</ul>`;
+}
+
+function settKategori(id, kat) {
+  const t = state.trans.find(x => x.id === id);
+  if (!t) return;
+  if (alleFraSted) {
+    const n = stedNokkel(t.t);
+    state.regler[n] = kat;
+    // Egne valg på enkelttransaksjoner fra samme sted overstyres av den nye regelen.
+    state.trans.forEach(x => { if (stedNokkel(x.t) === n) delete x.kat; });
+    visToast(`Alle kjøp fra «${stedFra(t.t)}» er nå ${KAT[kat].navn.toLowerCase()}.`);
+  } else {
+    t.kat = kat;
+  }
+  endringer++;
+  lagre(); render();
+}
+
+/* ---------------- Visning: Budsjett ---------------- */
+
+function budsjettForslag(k) {
+  const mnder = mnderMedData().filter(m => m <= visMnd).slice(-3);
+  if (!mnder.length) return 0;
+  const snitt = mnder.reduce((s, m) => s + ((analyse(m).perKat[k] || {}).sum || 0), 0) / mnder.length;
+  if (snitt <= 0) return 0;
+  return Math.ceil(snitt * (KAT[k].fleks ? 0.9 : 1) / 100) * 100;
+}
+
+function visBudsjett() {
+  const a = analyse(visMnd);
+  const kats = KATEGORIER.filter(k => k.slag === "utgift");
+  const brukte = kats.filter(k => (a.perKat[k.id] || {}).sum > 0 || state.budsjett[k.id] || budsjettForslag(k.id));
+  const total = Object.values(state.budsjett).reduce((s, b) => s + (b || 0), 0);
+  return mndVelger() + `
+  <section class="kort">
+    <h2>Budsjett per måned</h2>
+    <p class="svak liten">Forslaget er snittet for de siste tre månedene, og 10 % lavere for det som er lett å kutte. Endre tallene som du vil.</p>
+    ${total ? `<p>Totalt budsjett: <b>${kr(total)}</b> · brukt i ${mndNavn(visMnd).split(" ")[0]}: <b>${kr(a.utgifter)}</b></p>` : ""}
+    <div class="knapper"><button type="button" class="knapp" data-a="brukForslag">Bruk forslagene</button>${total ? `<button type="button" class="knapp" data-a="tomBudsjett">Fjern budsjettet</button>` : ""}</div>
+    <ul class="budsjett">${(brukte.length ? brukte : kats).map(k => {
+      const brukt = (a.perKat[k.id] || {}).sum || 0, b = state.budsjett[k.id] || 0, f = budsjettForslag(k.id);
+      return `<li>
+        <span class="b-navn">${k.ikon} ${esc(k.navn)}<small class="svak">brukt ${kr(brukt)}${f ? ` · forslag ${kr(f)}` : ""}</small></span>
+        <input class="felt b-tall ${b && brukt > b * 1.05 ? "over" : ""}" type="number" inputmode="numeric" min="0" step="100" data-c="budsjett" data-kat="${k.id}" value="${b || ""}" placeholder="${f || ""}" aria-label="Budsjett for ${esc(k.navn)}">
+      </li>`;
+    }).join("")}</ul>
+  </section>`;
+}
+
+/* ---------------- Tegning og hendelser ---------------- */
+
+const FANER = { oversikt: visOversikt, inn: visInn, trans: visTrans, budsjett: visBudsjett };
+
+function render() {
+  if (!FANER[aktivFane]) aktivFane = "oversikt";
+  document.querySelectorAll("#faner button").forEach(b => {
+    if (b.dataset.fane === aktivFane) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  cache.nokkel = "";   // dataene kan være byttet ut fra databasen
+  const fokus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.c : null;
+  document.getElementById("app").innerHTML = FANER[aktivFane]();
+  if (fokus === "sok") { const el = document.querySelector("[data-c=sok]"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+}
+function byttFane(f) {
+  aktivFane = f;
+  try { localStorage.setItem(FANE_NOKKEL, f); } catch (e) {}
+  render();
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("faner").addEventListener("click", e => {
+  const b = e.target.closest("button[data-fane]");
+  if (b) byttFane(b.dataset.fane);
+});
+
+document.getElementById("app").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]");
+  if (!b || b.disabled) return;
+  const a = b.dataset.a;
+  if (a === "fane") byttFane(b.dataset.fane);
+  else if (a === "mnd" && b.dataset.m) { visMnd = b.dataset.m; render(); }
+  else if (a === "visKat") { filterKat = b.dataset.kat; byttFane("trans"); }
+  else if (a === "lesTekst") {
+    const txt = document.getElementById("limtekst").value;
+    if (!txt.trim()) return;
+    nyttUtkast("Innlimt tekst", LES.tekst(txt, +innMnd.slice(0, 4)));
+    render();
+  }
+  else if (a === "fjernUtkast") { utkast = utkast.filter(u => u.id !== b.dataset.u); render(); }
+  else if (a === "tomUtkast") { utkast = []; render(); }
+  else if (a === "lagreUtkast") lagreUtkast();
+  else if (a === "slettMnd") {
+    if (!confirm(`Slette alle transaksjoner fra ${kildeNavn(b.dataset.k)} i ${mndNavn(b.dataset.m)}?`)) return;
+    state.trans = state.trans.filter(t => !(mndAv(t.d) === b.dataset.m && t.k === b.dataset.k));
+    lagre(); render();
+  }
+  else if (a === "slettKilde") {
+    if (state.trans.some(t => t.k === b.dataset.k)) { visToast("Slett transaksjonene fra denne først."); return; }
+    delete state.kilder[b.dataset.k];
+    lagre(); render();
+  }
+  else if (a === "brukForslag") {
+    KATEGORIER.filter(k => k.slag === "utgift").forEach(k => { const f = budsjettForslag(k.id); if (f && !state.budsjett[k.id]) state.budsjett[k.id] = f; });
+    lagre(); render();
+  }
+  else if (a === "tomBudsjett") { if (confirm("Fjerne hele budsjettet?")) { state.budsjett = {}; lagre(); render(); } }
+});
+
+document.getElementById("app").addEventListener("change", e => {
+  const el = e.target, c = el.dataset.c;
+  if (el.id === "filer") { lesFiler(Array.from(el.files)); return; }
+  if (!c) return;
+  const u = utkast.find(x => x.id === el.dataset.u);
+  if (c === "innMnd") innMnd = el.value;
+  else if (c === "kilde" && u) u.kilde = el.value;
+  else if (c === "snu" && u) u.snu = el.checked;
+  else if ((c === "kol" || c === "hoderad") && u) {
+    u.kolonner = u.kolonner || { hodeRad: 0, dato: -1, tekst: -1, belop: -1, inn: -1, ut: -1, kat: -1 };
+    if (c === "kol") u.kolonner[el.dataset.felt] = +el.value;
+    else u.kolonner.hodeRad = el.checked ? 0 : -1;
+    if (u.kolonner.dato >= 0 && (u.kolonner.belop >= 0 || u.kolonner.inn >= 0 || u.kolonner.ut >= 0)) {
+      u.trans = LES.fraTabell(u.rader, u.kolonner, +innMnd.slice(0, 4));
+      u.feil = "";
+    }
+  }
+  else if (c === "filterKat") filterKat = el.value;
+  else if (c === "alleFraSted") alleFraSted = el.checked;
+  else if (c === "kat") { settKategori(el.dataset.id, el.value); return; }
+  else if (c === "budsjett") {
+    const v = Math.max(0, Math.round(+el.value || 0));
+    if (v) state.budsjett[el.dataset.kat] = v; else delete state.budsjett[el.dataset.kat];
+    lagre();
+  }
+  render();
+});
+
+document.getElementById("app").addEventListener("input", e => {
+  if (e.target.dataset.c === "sok") { sok = e.target.value; render(); }
+});
+
+document.getElementById("app").addEventListener("submit", e => {
+  e.preventDefault();
+  if (e.target.id === "nykilde") {
+    const navn = e.target.navn.value.trim().slice(0, 40);
+    if (!navn) return;
+    state.kilder["k" + Date.now().toString(36)] = { navn, type: e.target.type.value === "kort" ? "kort" : "konto" };
+    lagre(); render();
+  }
+});
+
+// Filer kan også slippes på siden.
+document.addEventListener("dragover", e => { if (aktivFane === "inn") e.preventDefault(); });
+document.addEventListener("drop", e => {
+  if (aktivFane !== "inn" || !e.dataTransfer || !e.dataTransfer.files.length) return;
+  e.preventDefault();
+  lesFiler(Array.from(e.dataTransfer.files));
+});
+
+render();
+SKY.start();
+SKY.klar(() => { visMnd = mnderMedData().includes(visMnd) ? visMnd : startMnd(); render(); });

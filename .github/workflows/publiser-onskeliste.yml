@@ -109,6 +109,8 @@ jobs:
           k=$(curl -s -o lager.json -w '%{http_code}' --max-time 30 "$ADRESSE/lager.php?app=livsplan&gjor=hent")
           grep -q '"innlogget":false' lager.json && [ "$k" = "200" ] || { echo "::error::lager.php svarer ikke som ventet (HTTP $k)."; head -c 400 lager.json; exit 1; }
           echo "Felles lagring svarer (HTTP $k)"
+          k=$(curl -s -o penger.json -w '%{http_code}' --max-time 30 "$ADRESSE/lager.php?app=penger&gjor=hent")
+          grep -q '"innlogget":false' penger.json && [ "$k" = "200" ] || { echo "::error::lager.php?app=penger svarer ikke som ventet (HTTP $k)."; head -c 400 penger.json; exit 1; }
           for sti in _config.php app/lib.php; do
             k=$(curl -s -o svar.txt -w '%{http_code}' --max-time 30 "$ADRESSE/$sti")
             if grep -q 'db_pass\|declare(strict_types' svar.txt; then echo "::error::$sti kan leses utenfra!"; exit 1; fi
