@@ -690,8 +690,8 @@ function visOversikt() {
 
 /* ---------------- Visning: Legg inn ---------------- */
 
-function gjettKilde(navn, rader) {
-  const n = (navn || "").toLowerCase(), hode = rader && rader[0] ? rader[0].join(" ").toLowerCase() : "";
+function gjettKilde(navn, rader, lest) {
+  const n = ((navn || "") + " " + (lest || "").slice(0, 3000)).toLowerCase(), hode = rader && rader[0] ? rader[0].join(" ").toLowerCase() : "";
   if (/norwegian/.test(n) || /merchantcategory|merchantarea/.test(hode)) return state.kilder.bn ? "bn" : Object.keys(state.kilder)[0];
   if (/trumf/.test(n)) return state.kilder.trumf ? "trumf" : Object.keys(state.kilder)[0];
   if (/sparebank|sb1|konto|transaksjon/.test(n) || /rentedato/.test(hode)) return state.kilder.sb1 ? "sb1" : Object.keys(state.kilder)[0];
@@ -699,12 +699,18 @@ function gjettKilde(navn, rader) {
 }
 
 function nyttUtkast(navn, res) {
-  const u = { id: Math.random().toString(36).slice(2), navn, rader: res.rader || null, kolonner: res.kolonner || null, trans: res.trans || [], feil: res.feil || "" };
-  u.kilde = gjettKilde(navn, u.rader);
+  const u = { id: Math.random().toString(36).slice(2), navn };
+  utkast.push(u);
+  fyllUtkast(u, res);
+  return u;
+}
+function fyllUtkast(u, res) {
+  Object.assign(u, { rader: res.rader || null, kolonner: res.kolonner || null, trans: res.trans || [], feil: res.feil || "",
+    bilde: !!res.bilde, lest: res.lest || "", venter: res.venter || "" });
+  u.kilde = gjettKilde(u.navn, u.rader, u.lest);
   // De fleste transaksjonene er kjøp. Står de fleste som pluss (vanlig på kortutskrifter), snus fortegnet.
   const pluss = u.trans.filter(t => t.b > 0).length;
   u.snu = u.trans.length >= 3 && pluss / u.trans.length > 0.6;
-  utkast.push(u);
 }
 
 function utkastTrans(u) {
@@ -720,12 +726,16 @@ function visInn() {
     <label class="blokk">Måned
       <select class="felt" data-c="innMnd">${mnder.map(m => `<option value="${m}" ${m === innMnd ? "selected" : ""}>${mndNavn(m)}${mnderMedData().includes(m) ? " ✓" : ""}</option>`).join("")}</select></label>
     <div class="slipp" id="slipp">
-      <p><b>Velg filer</b> fra nettbanken eller kortappen (CSV eller Excel). Du kan velge flere på en gang.</p>
-      <label class="knapp primar filknapp">📄 Velg filer<input type="file" id="filer" multiple accept=".csv,.txt,.xlsx,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+      <p><b>Velg filer</b> fra nettbanken (CSV eller Excel), eller <b>skjermbilder</b> og <b>PDF</b> fra kortappen eller fakturaen. Du kan velge flere på en gang.</p>
+      <div class="filknapper">
+        <label class="knapp primar filknapp">📷 Skjermbilde eller PDF<input type="file" class="filvelger" multiple accept="image/*,.pdf,application/pdf"></label>
+        <label class="knapp filknapp">📄 Fil fra nettbanken<input type="file" class="filvelger" multiple accept=".csv,.txt,.xlsx,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+      </div>
+      <p class="svak liten">Bilder og PDF leses på telefonen din og sendes ikke noe sted.</p>
     </div>
     <details class="lim" ${utkast.length ? "" : ""}>
       <summary>Eller lim inn tekst (fra PDF eller app)</summary>
-      <textarea id="limtekst" class="felt" rows="6" placeholder="Én transaksjon per linje, med dato først og beløp sist, f.eks.&#10;03.11 KIWI LEIKANGER 312,40"></textarea>
+      <textarea id="limtekst" class="felt" rows="6" placeholder="Én transaksjon per linje, med dato først og beløp sist, f.eks.&#10;03.11 KIWI 123 312,40"></textarea>
       <div class="knapper"><button type="button" class="knapp" data-a="lesTekst">Les teksten</button></div>
     </details>
     <details class="hjelp">
@@ -733,7 +743,7 @@ function visInn() {
       <ul>
         <li><b>SpareBank 1:</b> Logg inn i nettbanken på PC, åpne kontoen, velg perioden og velg å laste ned eller eksportere (CSV eller Excel).</li>
         <li><b>Bank Norwegian:</b> Logg inn på nettsiden, gå til kortet og transaksjonene, og last dem ned som Excel. Finner du det ikke, kan du kopiere listen fra siden og lime den inn.</li>
-        <li><b>Trumf Visa:</b> Har appen eller nettsiden ingen nedlasting, kan du åpne fakturaen som PDF, merke alt, kopiere og lime det inn over.</li>
+        <li><b>Trumf Visa og andre kortapper uten nedlasting:</b> Ta skjermbilder av transaksjonslisten i appen (rull og ta flere, det gjør ingenting om de overlapper) og velg dem med «📷 Skjermbilde eller PDF». Har du fakturaen som PDF (e-faktura i nettbanken eller på e-post), kan du velge den i stedet.</li>
       </ul>
       <p class="svak liten">Det gjør ingenting om filen har med dager fra andre måneder, eller om du legger inn den samme filen to ganger. Bare den valgte måneden tas med, og det som allerede er lagt inn, hoppes over.</p>
     </details>
@@ -741,30 +751,31 @@ function visInn() {
 
   if (utkast.length) {
     let nyeTotalt = 0;
-    const finnes = new Set(state.trans.map(t => t.id));
-    html += utkast.map(u => {
+    const plan = utkastPlan();
+    html += plan.map(({ u, iMnd, nye: nyListe }) => {
+      if (u.venter) return `<section class="kort utkast"><div class="u-topp"><h3>${esc(u.navn)}</h3></div>
+        <p class="venter"><span class="snurr" aria-hidden="true"></span> <span data-venter="${u.id}">${esc(u.venter)}</span></p>
+        <p class="svak liten">Første gang tar det litt tid, fordi leseren må lastes ned.</p></section>`;
       const alle = utkastTrans(u);
-      const iMnd = alle.filter(t => mndAv(t.d) === innMnd);
-      const ider = lagIder(iMnd, u.kilde);
-      const nye = ider.filter(id => !finnes.has(id)).length;
+      const nye = nyListe.length;
       nyeTotalt += nye;
       const ut = iMnd.filter(t => t.b < 0).reduce((s, t) => s - t.b, 0), inn = iMnd.filter(t => t.b > 0).reduce((s, t) => s + t.b, 0);
       const andreMnd = alle.length - iMnd.length;
       return `<section class="kort utkast">
         <div class="u-topp"><h3>${esc(u.navn)}</h3><button type="button" class="ikon" data-a="fjernUtkast" data-u="${u.id}" aria-label="Fjern">✕</button></div>
-        ${u.feil && !u.trans.length && !u.rader ? `<p class="darlig">${esc(u.feil)}</p>` : `
+        ${u.feil && !u.trans.length && !u.rader ? `<p class="darlig">${esc(u.feil)}</p>${lestTekst(u)}` : `
         <label class="blokk">Hvor er dette fra?
           <select class="felt" data-c="kilde" data-u="${u.id}">${Object.entries(state.kilder).map(([id, k]) => `<option value="${id}" ${id === u.kilde ? "selected" : ""}>${esc(k.navn)} (${k.type === "kort" ? "kredittkort" : "konto"})</option>`).join("")}</select></label>
-        <p><b>${iMnd.length}</b> transaksjoner i ${mndNavn(innMnd).split(" ")[0]}: ${kr(ut)} ut, ${kr(inn)} inn.${andreMnd ? ` <span class="svak">${andreMnd} fra andre måneder hoppes over.</span>` : ""}${iMnd.length && nye < iMnd.length ? ` <span class="svak">${iMnd.length - nye} er lagt inn fra før.</span>` : ""}</p>
+        <p><b>${iMnd.length}</b> transaksjoner i ${mndNavn(innMnd).split(" ")[0]}: ${kr(ut)} ut, ${kr(inn)} inn.${andreMnd ? ` <span class="svak">${andreMnd} fra andre måneder hoppes over.</span>` : ""}${iMnd.length && nye < iMnd.length ? ` <span class="svak">${iMnd.length - nye} er allerede med.</span>` : ""}</p>
         ${!iMnd.length && alle.length ? `<p class="darlig">Ingen av transaksjonene er fra ${mndNavn(innMnd)}. Velg riktig måned over.</p>` : ""}
-        ${iMnd.length ? `<table class="forhand"><tbody>${iMnd.slice(0, 5).map(t => `<tr><td>${t.d.slice(8)}.${t.d.slice(5, 7)}</td><td>${esc(t.t)}</td><td class="${t.b < 0 ? "" : "bra"}">${krPresis(t.b)}</td></tr>`).join("")}</tbody></table>
+        ${u.bilde ? bildeRader(u) : iMnd.length ? `<table class="forhand"><tbody>${iMnd.slice(0, 5).map(t => `<tr><td>${t.d.slice(8)}.${t.d.slice(5, 7)}</td><td>${esc(t.t)}</td><td class="${t.b < 0 ? "" : "bra"}">${krPresis(t.b)}</td></tr>`).join("")}</tbody></table>
           ${iMnd.length > 5 ? `<p class="svak liten">… og ${iMnd.length - 5} til</p>` : ""}` : ""}
         <label class="avkryss"><input type="checkbox" data-c="snu" data-u="${u.id}" ${u.snu ? "checked" : ""}> Snu pluss og minus <span class="svak liten">(hvis kjøpene står som inntekter)</span></label>
-        ${u.rader ? kolonnevalg(u) : ""}`}
+        ${u.rader ? kolonnevalg(u) : ""}${u.bilde ? lestTekst(u) : ""}`}
       </section>`;
     }).join("");
     html += `<div class="knapper lagrerad">
-      <button type="button" class="knapp primar" data-a="lagreUtkast" ${nyeTotalt ? "" : "disabled"}>💾 Lagre ${nyeTotalt} nye transaksjoner</button>
+      <button type="button" class="knapp primar" data-a="lagreUtkast" ${nyeTotalt && !utkast.some(u => u.venter) ? "" : "disabled"}>💾 Lagre ${nyeTotalt} nye transaksjoner</button>
       <button type="button" class="knapp" data-a="tomUtkast">Avbryt</button></div>`;
   }
 
@@ -782,6 +793,24 @@ function visInn() {
   if (!utkast.length) html += manuellKort(innMnd, true);
   html += kildeoppsett();
   return html;
+}
+
+// Lest fra bilde eller PDF: vis alle radene, så feil kan rettes eller fjernes.
+function bildeRader(u) {
+  const rader = u.trans.map((t, i) => ({ t, i })).filter(x => mndAv(x.t.d) === innMnd);
+  if (!rader.length) return "";
+  return `<p class="svak liten">Sjekk at tekst og beløp stemmer med bildet. Trykk på en tekst eller et beløp for å rette det.</p>
+    <table class="forhand bilderader"><tbody>${rader.map(({ t, i }) => {
+      const b = u.snu ? -t.b : t.b;
+      return `<tr><td>${t.d.slice(8)}.${t.d.slice(5, 7)}</td><td><input class="tekstfelt" data-c="utkTekst" data-u="${u.id}" data-i="${i}" value="${esc(t.t)}" maxlength="140" aria-label="Tekst"></td>
+        <td><input class="belopfelt ${b > 0 ? "bra" : ""}" inputmode="decimal" data-c="utkBelop" data-u="${u.id}" data-i="${i}" value="${String(b.toFixed(2)).replace(".", ",")}" aria-label="Beløp"></td>
+        <td><button type="button" class="ikon liten-ikon" data-a="utkFjern" data-u="${u.id}" data-i="${i}" aria-label="Fjern denne">✕</button></td></tr>`;
+    }).join("")}</tbody></table>`;
+}
+function lestTekst(u) {
+  if (!u.lest || !u.lest.trim()) return "";
+  return `<details class="lest"><summary>Se teksten som ble lest</summary><pre>${esc(u.lest.trim().slice(0, 6000))}</pre>
+    <p class="svak liten">Mangler noe, kan du kopiere teksten, rette den og lime den inn i «Eller lim inn tekst».</p></details>`;
 }
 
 function kolonnevalg(u) {
@@ -821,15 +850,35 @@ function lagIder(liste, kilde) {
   });
 }
 
+// Hva i utkastene som er nytt. Fra filer kjennes en transaksjon igjen på id-en.
+// Fra bilder kan teksten leses litt ulikt hver gang, og flere skjermbilder kan
+// overlappe. Der telles kjøp med samme dato og beløp på samme kort: står det to
+// slike i ett bilde og ett fra før, er bare ett av dem nytt.
+function utkastPlan() {
+  const finnes = new Set(state.trans.map(t => t.id)), antall = {};
+  const nokkel = (k, t) => k + "|" + t.d + "|" + t.b.toFixed(2);
+  state.trans.forEach(t => { const n = nokkel(t.k, t); antall[n] = (antall[n] || 0) + 1; });
+  return utkast.map(u => {
+    const iMnd = u.venter ? [] : utkastTrans(u).filter(t => mndAv(t.d) === innMnd);
+    const ider = lagIder(iMnd, u.kilde), nye = [];
+    const foer = { ...antall }, sett = {};
+    iMnd.forEach((t, i) => {
+      const n = nokkel(u.kilde, t);
+      sett[n] = (sett[n] || 0) + 1;
+      const ny = u.bilde ? sett[n] > (foer[n] || 0) && !finnes.has(ider[i]) : !finnes.has(ider[i]);
+      if (ny) { finnes.add(ider[i]); nye.push({ t, id: ider[i] }); }
+      if (!u.bilde && ny) antall[n] = (antall[n] || 0) + 1;
+    });
+    if (u.bilde) Object.keys(sett).forEach(n => { antall[n] = Math.max(antall[n] || 0, sett[n]); });
+    return { u, iMnd, nye };
+  });
+}
+
 function lagreUtkast() {
-  const finnes = new Set(state.trans.map(t => t.id));
   let nye = 0;
-  for (const u of utkast) {
-    const iMnd = utkastTrans(u).filter(t => mndAv(t.d) === innMnd);
-    lagIder(iMnd, u.kilde).forEach((id, i) => {
-      if (finnes.has(id)) return;
-      finnes.add(id);
-      const t = iMnd[i];
+  for (const { u, nye: liste } of utkastPlan()) {
+    if (u.venter) continue;
+    liste.forEach(({ t, id }) => {
       const ny = { id, d: t.d, t: t.t, b: t.b, k: u.kilde };
       if (t.bk) ny.bk = t.bk.slice(0, 40);
       state.trans.push(ny);
@@ -850,9 +899,22 @@ function lagreUtkast() {
 
 async function lesFiler(filer) {
   const aar = +innMnd.slice(0, 4);
-  for (const f of filer) {
-    try { nyttUtkast(f.name, await LES.fil(f, aar)); }
-    catch (e) { nyttUtkast(f.name, { feil: "Kunne ikke lese filen: " + e.message }); }
+  // Bilder og PDF tar tid: vis dem med en gang, og les dem én og én.
+  const koe = filer.map((f, n) => {
+    const tung = BILDE.erBilde(f) || BILDE.erPdf(f);
+    const navn = tung && BILDE.erBilde(f) && /^(image|img_|photo|skjermbilde|screenshot)/i.test(f.name || "image")
+      ? "Skjermbilde " + (utkast.filter(u => u.bilde || u.venter).length + 1) : f.name;
+    return { f, u: tung ? nyttUtkast(navn, { venter: "Venter …" }) : null };
+  });
+  if (koe.some(x => x.u)) render();
+  for (const { f, u } of koe) {
+    const vis = tekst => { if (!u) return; u.venter = tekst; const el = document.querySelector(`[data-venter="${u.id}"]`); if (el) el.textContent = tekst; };
+    vis("Leser …");
+    let res;
+    try { res = await LES.fil(f, aar, vis); }
+    catch (e) { res = { feil: "Kunne ikke lese filen: " + (e && e.message || e) }; }
+    if (u) { if (utkast.includes(u)) { fyllUtkast(u, res); render(); } }
+    else nyttUtkast(f.name, res);
   }
   render();
 }
@@ -1053,7 +1115,13 @@ function visBudsjett() {
 
 const FANER = { oversikt: visOversikt, inn: visInn, trans: visTrans, budsjett: visBudsjett };
 
+let rendrer = false;
 function render() {
+  if (rendrer) return;   // et felt som mister fokus midt i en tegning, skal ikke tegne på nytt
+  rendrer = true;
+  try { tegn(); } finally { rendrer = false; }
+}
+function tegn() {
   if (!FANER[aktivFane]) aktivFane = "oversikt";
   document.querySelectorAll("#faner button").forEach(b => {
     if (b.dataset.fane === aktivFane) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
@@ -1088,6 +1156,7 @@ document.getElementById("app").addEventListener("click", e => {
     nyttUtkast("Innlimt tekst", LES.tekst(txt, +innMnd.slice(0, 4)));
     render();
   }
+  else if (a === "utkFjern") { const u = utkast.find(x => x.id === b.dataset.u); if (u) { u.trans.splice(+b.dataset.i, 1); render(); } }
   else if (a === "fjernUtkast") { utkast = utkast.filter(u => u.id !== b.dataset.u); render(); }
   else if (a === "tomUtkast") { utkast = []; render(); }
   else if (a === "lagreUtkast") lagreUtkast();
@@ -1137,12 +1206,19 @@ document.getElementById("app").addEventListener("click", e => {
 
 document.getElementById("app").addEventListener("change", e => {
   const el = e.target, c = el.dataset.c;
-  if (el.id === "filer") { lesFiler(Array.from(el.files)); return; }
+  if (el.classList.contains("filvelger")) { const f = Array.from(el.files); el.value = ""; if (f.length) lesFiler(f); return; }
   if (!c) return;
   const u = utkast.find(x => x.id === el.dataset.u);
   if (c === "innMnd") innMnd = el.value;
   else if (c === "kilde" && u) u.kilde = el.value;
   else if (c === "snu" && u) u.snu = el.checked;
+  else if (c === "utkTekst" && u) { const t = u.trans[+el.dataset.i], v = el.value.trim(); if (t && v) t.t = v.slice(0, 140); return; }
+  else if (c === "utkBelop" && u) {
+    // Ikke tegn på nytt her: da mister feltet man trykket på etterpå, fokus.
+    const t = u.trans[+el.dataset.i], v = LES.tall(el.value);
+    if (t && !isNaN(v) && v !== 0) { t.b = Math.round((u.snu ? -v : v) * 100) / 100; el.classList.toggle("bra", v > 0); }
+    return;
+  }
   else if ((c === "kol" || c === "hoderad") && u) {
     u.kolonner = u.kolonner || { hodeRad: 0, dato: -1, tekst: -1, belop: -1, inn: -1, ut: -1, kat: -1 };
     if (c === "kol") u.kolonner[el.dataset.felt] = +el.value;

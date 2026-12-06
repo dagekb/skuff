@@ -80,7 +80,7 @@ const STOY = [
   /[*#_]+/g
 ];
 
-// «REMA 1000 SOGNDAL 12.11 KORT *1234» -> «Rema»
+// «REMA 1000 SENTRUM 12.11 KORT *1234» -> «Rema»
 function stedFra(tekst) {
   let t = " " + String(tekst || "").toUpperCase() + " ";
   if (/7-?ELEVEN/.test(t)) return "7-Eleven";

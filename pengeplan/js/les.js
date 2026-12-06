@@ -7,6 +7,8 @@
      - Excel (.xlsx), lest direkte i nettleseren (zip + XML, ingen bibliotek)
      - tekst limt inn fra en PDF eller en app: én transaksjon per linje,
        med dato først og beløp sist
+     - skjermbilder og PDF (via bilde.js), der datoen også kan stå som
+       overskrift over kjøpene eller på linjen under
    Kolonnene finnes fra overskriftene, eller fra innholdet når det ikke
    er overskrifter. Ingenting sendes noe sted: alt skjer i nettleseren.
    ============================================================ */
@@ -308,14 +310,99 @@ const LES = (() => {
     return ut;
   }
 
+  /* ---------- Tekst lest fra skjermbilder og PDF ---------- */
+
+  // Appene viser gjerne datoen som overskrift («I dag», «Fredag 5. desember»)
+  // eller på linjen under kjøpet, og beløpet til høyre. Tekstgjenkjenningen
+  // gir linjene ovenfra og ned, så datoene plasseres ut fra rekkefølgen.
+  const MND_ORD = "jan|feb|mar|apr|mai|jun|jul|aug|sep|okt|nov|des|may|oct|dec";
+  const DATO_I = new RegExp("(?:^|[^\\d,.])(\\d{1,2})\\.?\\s?(" + MND_ORD + ")[a-zæøå]*\\.?(?:\\s+(20\\d{2}))?(?![a-zæøå])" +
+    "|(?:^|[^\\d,.])(\\d{1,2})[./](\\d{1,2})(?:[./](\\d{2}(?:\\d{2})?))?\\.?(?![\\d,])" +
+    "|(20\\d{2})-(\\d{2})-(\\d{2})", "i");
+  const BELOP_I = /(?:^|\s)([-+]?\s?(?:kr\.?\s?)?[-+]?(?:\d{1,3}(?:[ .]\d{3})+|\d+)(?:,\d{2}|\.\d{2})?-?)\s*(kr\.?|nok)?\s*$/i;
+  const STOY_LINJE = /saldo|disponibel|tilgjengelig|kredittgrense|totalt|^sum\b|å betale|minstebeløp|minimum|utestående|forfall|bonus opptjent|opptjent bonus|kontonummer|kortnummer|side \d+ av/i;
+
+  function iso(dt) { return lagIso(dt.getFullYear(), dt.getMonth() + 1, dt.getDate()); }
+  function finnDato(linje, aar) {
+    const l = linje.toLowerCase();
+    if (/^\s*(i dag|idag)\b/.test(l) && l.length < 30) return { d: iso(new Date()), i: 0, n: 6 };
+    if (/^\s*(i går|igår|i gar)\b/.test(l) && l.length < 30) { const d = new Date(); d.setDate(d.getDate() - 1); return { d: iso(d), i: 0, n: 6 }; }
+    const m = DATO_I.exec(l);
+    if (!m) return null;
+    let d = null;
+    if (m[1]) { const k = m[2].slice(0, 3), mnd = MND.indexOf(k) + 1 || { may: 5, oct: 10, dec: 12 }[k]; d = lagIso(+(m[3] || aar), mnd, +m[1]); }
+    else if (m[4]) d = lagIso(m[6] ? +m[6] : aar, +m[5], +m[4]);
+    else if (m[7]) d = lagIso(+m[7], +m[8], +m[9]);
+    if (!d) return null;
+    const hopp = /^\d/.test(m[0]) ? 0 : 1;
+    return { d, i: m.index + hopp, n: m[0].length - hopp };
+  }
+
+  function fraSkjerm(txt, aar) {
+    const deler = [];
+    let sisteTekst = "";
+    for (let linje of txt.split(/\r?\n/)) {
+      linje = linje.replace(/[−–—‒]/g, "-").replace(/[|©®«»“”"_~]/g, " ").replace(/\s+/g, " ").trim();
+      if (linje.length < 2) continue;
+      if (STOY_LINJE.test(linje)) { sisteTekst = ""; continue; }
+      const dt = finnDato(linje, aar);
+      const mb = BELOP_I.exec(linje);
+      // Et beløp må ha øre, «kr» eller fortegn, så butikknummer ikke tas for beløp.
+      const erBelop = mb && (/[,.]\d{2}-?$/.test(mb[1].trim()) || mb[2] || /^[-+]/.test(mb[1].trim())) &&
+        !(dt && dt.i >= mb.index && dt.i < mb.index + mb[0].length);
+      if (erBelop) {
+        let tekst = linje.slice(0, mb.index);
+        if (dt && dt.i < mb.index) tekst = tekst.slice(0, dt.i) + " " + tekst.slice(dt.i + dt.n);
+        // Logoer og ikoner til venstre blir ofte lest som «()» eller «(D)».
+        tekst = tekst.replace(/^(?:\s*\(?[^\s()]{0,2}\)\s*)+/, "").replace(/^[ØøOo0@©®eD]\s+(?=\S{2})/, "").replace(/\b\d{1,2}:\d{2}\b/g, " ").replace(/^[^a-zæøå0-9]+|[^a-zæøå0-9)]+$/gi, "").replace(/\s+/g, " ").trim();
+        if (!/[a-zæøå]{2}/i.test(tekst)) tekst = sisteTekst;
+        sisteTekst = "";
+        const b = tall(mb[1]);
+        if (!tekst || isNaN(b) || b === 0 || Math.abs(b) > 500000) continue;
+        deler.push({ rad: true, t: tekst.slice(0, 140), b, d: dt ? dt.d : null });
+      } else if (dt) {
+        deler.push({ dato: dt.d });
+        sisteTekst = "";
+      } else if (/[a-zæøå]{3}/i.test(linje)) sisteTekst = linje.replace(/^[^a-zæøå0-9]+|[^a-zæøå0-9)]+$/gi, "");
+    }
+    // Står datoen under kjøpet (første kjøp kommer før første dato), hører hver dato til kjøpet over.
+    const forsteRad = deler.findIndex(x => x.rad && !x.d), forsteDato = deler.findIndex(x => x.dato);
+    const etter = forsteRad >= 0 && (forsteDato < 0 || forsteRad < forsteDato);
+    const ut = [];
+    let gjeldende = null, venter = [];
+    for (const x of deler) {
+      if (x.dato) {
+        if (etter && venter.length) { venter.forEach(r => { r.d = x.dato; ut.push(r); }); venter = []; }
+        gjeldende = x.dato;
+      } else if (x.d) ut.push(x);
+      else if (etter) venter.push(x);
+      else if (gjeldende) { x.d = gjeldende; ut.push(x); }
+    }
+    if (venter.length && gjeldende) venter.forEach(r => { r.d = gjeldende; ut.push(r); });
+    return ut.map(x => ({ d: x.d, t: x.t, b: Math.round(x.b * 100) / 100, bk: "" }));
+  }
+
+  // Tekst fra et bilde eller en PDF: bruk den lesemåten som finner flest transaksjoner.
+  function skjerm(txt, aar) {
+    const linjer = fraLinjer(txt, aar), s = fraSkjerm(txt, aar);
+    const trans = linjer.length >= s.length ? linjer : s;
+    const r = { trans, rader: null, kolonner: null, lest: txt };
+    if (!trans.length) r.feil = "Fant ingen transaksjoner. Prøv et skarpere bilde, eller se teksten som ble lest.";
+    return r;
+  }
+
   /* ---------- Inngangene ---------- */
 
   // Leser en fil. Gir { rader, kolonner, trans, feil }.
-  async function fil(f, aar) {
+  async function fil(f, aar, fremdrift) {
+    if (typeof BILDE !== "undefined" && (BILDE.erBilde(f) || BILDE.erPdf(f))) {
+      const r = skjerm(await BILDE.les(f, fremdrift), aar);
+      r.bilde = true;
+      return r;
+    }
     const buf = await f.arrayBuffer();
     const u8 = new Uint8Array(buf.slice(0, 4));
     if (u8[0] === 0x50 && u8[1] === 0x4b) return fraRader(await tabellFraXlsx(buf), aar);
-    if (u8[0] === 0x25 && u8[1] === 0x50) return { feil: "PDF kan ikke leses direkte. Åpne PDF-en, merk alt, kopier og lim det inn i feltet under." };
     if (u8[0] === 0xd0 && u8[1] === 0xcf) return { feil: "Gamle Excel-filer (.xls) kan ikke leses. Lagre den som .xlsx eller CSV først." };
     return tekst(dekod(buf), aar);
   }
@@ -334,5 +421,5 @@ const LES = (() => {
     return { rader, kolonner, trans: fraTabell(rader, kolonner, aar) };
   }
 
-  return { fil, tekst, fraTabell, tall, dato, finnKolonner };
+  return { fil, tekst, skjerm, fraSkjerm, fraTabell, tall, dato, finnKolonner };
 })();
