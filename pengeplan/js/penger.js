@@ -50,7 +50,7 @@ const PENGER = (() => {
   }
   // Er Pengeplanleggeren i bruk, men forrige måned ikke lagt inn?
   function manglerForrige() {
-    const m = mnder();
+    const st = les(), m = st && st.sammendrag.bankMnder || mnder();   // bare bankfiler, ikke det som er lagt inn for hånd
     return m.length > 0 && !m.includes(mndNokkel(-1));
   }
   function forrigeNavn() {

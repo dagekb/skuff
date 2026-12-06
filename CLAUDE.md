@@ -200,12 +200,18 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   som også er nøkkelen for brukerens egne regler (`state.regler`). Kategorien regnes ut hver gang, så forbedrede regler virker bakover.
 - Betaling av kortregningen fra kontoen og innbetalinger på kortene er «Mellom egne kontoer» og telles ikke (ellers dobbelttelling).
   Kilder har type konto/kort; positive beløp uten regel er inntekt på konto og innbetaling på kort.
-- Inntekt for hånd: `state.inntekter` (fast hver måned, gjelder alle måneder) og `state.ekstraInn` (én måned). `leggTilInntekt()`
-  i `analyse()` teller fast inntekt bare når den ikke finnes i bankfilene (en inntekt med et ord fra navnet eller ±20 % av beløpet),
-  så lønnen ikke telles to ganger. `inntektKort()` vises i Oversikt (og Legg inn), og spør tydelig når det ikke finnes sikker inntekt.
+- For hånd (`manuellKort()`, i Oversikt og Legg inn): én gang blir en vanlig transaksjon med kilde `HAND` («hand», `kat` satt);
+  hver måned lagres i `state.inntekter` / `state.fasteUt` og gjelder alle måneder. `leggTilInntekt()` og `fasteUtFor()` i `analyse()`
+  teller de faste bare når de ikke finnes i bankfilene (et ord fra navnet, eller ±20 % av beløpet, for utgifter i samme kategori),
+  så ingenting telles to ganger. Faste utgifter blir «virtuelle» transaksjoner (`fast: id`) i `a.trans`. Gamle `ekstraInn` flyttes til
+  transaksjoner i `migrer()`. `bankMnder()` (uten `HAND`) brukes for påminnelsen om bankfiler. `inntektKort()` spør tydelig når det
+  ikke finnes sikker inntekt.
 - Spørsmål: `usikker(t)` sier om siden er usikker (ukjent sted uten regel eller bankkategori, Vipps/overføring på minst 200 kr,
   eller pluss på en konto uten regel). `sporsmal()` samler dem per sted og fortegn, og `svar()` lagrer en regel (`STED`, eller
   `+STED` for penger inn, så det ikke gjelder betalinger til samme sted), `t.kat` for «Ukjent», eller `t.ok` for «Vet ikke».
+- Lært: transaksjoner man har sett (svart på eller endret) får `t.svart`. `laert(t)` = kategorien kommer fra en egen regel uten at
+  man har sett akkurat den, altså noe som er kjent igjen fra før. De merkes «🧠 husket» og vises i «Kjent igjen fra før»
+  (`laertKort()`), der man kan si «Stemmer» eller rette (`laertSvar()`).
   Antallet står i `sammendrag.usikre`, og Livsplanleggeren minner om det (`PENGER.usikre()`). `regelFor()` i kategorier.js gir
   regelens kategori eller null.
 - «Lag budsjett for meg» (`lagBudsjettPlan()`): inntekt og sparebeløp (standard 10 %) inn, budsjett per kategori ut. Faste

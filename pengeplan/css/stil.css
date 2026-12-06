@@ -286,3 +286,38 @@ select.felt { padding: 8px 10px; }
 @media (min-width: 760px) {
   .fane-oversikt > .sporsmal, .fane-oversikt > #inntekt { column-span: all; -webkit-column-span: all; }
 }
+
+/* Legg til for hånd */
+.manuell summary { cursor: pointer; list-style: none; }
+.manuell summary::-webkit-details-marker { display: none; }
+.manuell summary h2 { display: inline; }
+.manuell summary::after { content: "Vis ▾"; float: right; color: var(--accent); font-weight: 600; font-size: .9rem; margin-top: 4px; }
+.manuell[open] summary::after { content: "Skjul ▴"; }
+.manuell[open] summary { margin-bottom: 6px; }
+.manform { display: grid; gap: 8px; margin: 8px 0 4px; }
+.man-type { display: flex; gap: 6px; }
+.man-type label { flex: 1; }
+.man-type input { position: absolute; opacity: 0; pointer-events: none; }
+.man-type span { display: block; text-align: center; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-weight: 600; cursor: pointer; }
+.man-type input:checked + span { background: var(--accent-lys); border-color: var(--accent); color: var(--accent); }
+.man-type input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.man-rad { display: flex; flex-wrap: wrap; gap: 8px; }
+.man-rad .felt { flex: 1 1 140px; min-width: 0; width: auto; }
+.manform .knapp { justify-self: start; }
+.manform:has(input[value="inn"]:checked) .kun-ut { display: none; }
+.manform:has(select[name="hvor"] option[value="fast"]:checked) .kun-en { display: none; }
+.man-tittel { font-size: .95rem; margin: 14px 0 2px; }
+.tr-fast { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+.tr-bunn .ikon.liten { flex: none; }
+
+/* Kjent igjen fra før */
+.laert { border-color: var(--bra); }
+.l-kat { color: var(--bra); font-weight: 600; }
+.liste li .l-hoyre { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; }
+.l-valg { display: flex; align-items: center; gap: 8px; }
+.l-valg .felt { width: auto; min-height: 32px; padding: 2px 6px; font-size: .85rem; max-width: 110px; }
+.merke-laert { font-size: .72rem; font-weight: 600; color: var(--bra); background: color-mix(in srgb, var(--bra) 12%, transparent); border-radius: 999px; padding: 1px 7px; white-space: nowrap; vertical-align: 2px; }
+@media (min-width: 760px) {
+  .fane-oversikt > .laert, .fane-oversikt > .manuell { column-span: all; -webkit-column-span: all; }
+}
+.man-rad input[type="date"] { min-width: 150px; }
