@@ -79,6 +79,9 @@ function lagPaminnelser(plan) {
         under: `Legg inn ${MAANED[forrige.getMonth()]} i Pengeplanleggeren, så ser du hva pengene går til og hvor du kan spare.`, lenke: { tekst: "Kom i gang", href: "/pengeplan/" } });
     }
     const st = PENGER.les(), m = PENGER.mnd(fm);
+    const usikre = PENGER.usikre ? PENGER.usikre() : 0;
+    if (usikre) ut.push({ id: "penger-sp-" + usikre, pri: 1, ikon: "❓", tekst: `Pengeplanleggeren lurer på ${usikre === 1 ? "én ting" : usikre + " ting"}`,
+      under: "Noen kjøp eller innbetalinger vet den ikke hva er. Svar, så blir oversikten riktig.", lenke: { tekst: "Svar", href: "/pengeplan/#oversikt" } });
     if (st && PENGER.mnder().length && !Object.keys(st.budsjett || {}).length) {
       ut.push({ id: "budsjett-start", pri: 0, ikon: "🧮", tekst: "Sett opp et budsjett",
         under: "Pengeplanleggeren lager det for deg ut fra det du faktisk bruker, og viser hva som skal til for å spare.", lenke: { tekst: "Lag budsjett", href: "/pengeplan/#budsjett" } });

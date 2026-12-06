@@ -57,6 +57,9 @@ const PENGER = (() => {
     return ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"][+mndNokkel(-1).slice(5) - 1];
   }
 
+  // Hvor mange transaksjoner (samlet per sted) Pengeplanleggeren lurer på hva er.
+  function usikre() { const st = les(); return st && st.sammendrag.usikre || 0; }
+
   // Henter fra databasen hvis tallene ikke finnes på denne enheten. Gir true hvis det kom noe nytt.
   function hent() {
     if (hentet) return hentet;
@@ -74,5 +77,5 @@ const PENGER = (() => {
     return hentet;
   }
 
-  return { les, mnd, mnder, navn, budsjett, snitt, matUke, manglerForrige, forrigeNavn, hent };
+  return { les, mnd, mnder, navn, budsjett, snitt, matUke, manglerForrige, forrigeNavn, usikre, hent };
 })();

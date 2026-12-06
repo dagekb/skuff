@@ -200,6 +200,14 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   som også er nøkkelen for brukerens egne regler (`state.regler`). Kategorien regnes ut hver gang, så forbedrede regler virker bakover.
 - Betaling av kortregningen fra kontoen og innbetalinger på kortene er «Mellom egne kontoer» og telles ikke (ellers dobbelttelling).
   Kilder har type konto/kort; positive beløp uten regel er inntekt på konto og innbetaling på kort.
+- Inntekt for hånd: `state.inntekter` (fast hver måned, gjelder alle måneder) og `state.ekstraInn` (én måned). `leggTilInntekt()`
+  i `analyse()` teller fast inntekt bare når den ikke finnes i bankfilene (en inntekt med et ord fra navnet eller ±20 % av beløpet),
+  så lønnen ikke telles to ganger. `inntektKort()` vises i Oversikt (og Legg inn), og spør tydelig når det ikke finnes sikker inntekt.
+- Spørsmål: `usikker(t)` sier om siden er usikker (ukjent sted uten regel eller bankkategori, Vipps/overføring på minst 200 kr,
+  eller pluss på en konto uten regel). `sporsmal()` samler dem per sted og fortegn, og `svar()` lagrer en regel (`STED`, eller
+  `+STED` for penger inn, så det ikke gjelder betalinger til samme sted), `t.kat` for «Ukjent», eller `t.ok` for «Vet ikke».
+  Antallet står i `sammendrag.usikre`, og Livsplanleggeren minner om det (`PENGER.usikre()`). `regelFor()` i kategorier.js gir
+  regelens kategori eller null.
 - «Lag budsjett for meg» (`lagBudsjettPlan()`): inntekt og sparebeløp (standard 10 %) inn, budsjett per kategori ut. Faste
   utgifter (ikke `fleks`) beholdes og rundes opp, strøm etter den dyreste av de siste månedene. Mangler det penger til
   sparingen, kuttes de fleksible kategoriene etter hvor mye de kan kuttes (`MIN_ANDEL`). Uten data brukes `MAL_ANDEL` av inntekten.

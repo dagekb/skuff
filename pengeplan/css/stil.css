@@ -250,3 +250,39 @@ select.felt { padding: 8px 10px; }
 .tip p.tip-merke { font-size: .85rem; font-weight: 600; margin-top: 2px; }
 .koblinger ul { padding-left: 1.1rem; font-size: .92rem; }
 .koblinger li { margin: 6px 0; }
+
+/* Inntekt */
+.inntekt summary { cursor: pointer; list-style: none; }
+.inntekt summary::-webkit-details-marker { display: none; }
+.inntekt summary h2 { display: inline; }
+.inntekt summary::after { content: "Vis ▾"; float: right; color: var(--accent); font-weight: 600; font-size: .9rem; margin-top: 4px; }
+.inntekt[open] summary::after { content: "Skjul ▴"; }
+.inntekt[open] summary { margin-bottom: 8px; }
+.inntekt.viktig { border-color: var(--accent); background: var(--accent-lys); }
+.inntekt .liste li.svak b { text-decoration: line-through; font-weight: 500; }
+.inn-hoyre { display: flex; align-items: center; gap: 6px; flex: none; }
+.ikon.liten { width: 30px; height: 30px; min-height: 0; font-size: .85rem; }
+.innform { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.innform .felt { flex: 1 1 150px; min-width: 0; width: auto; }
+.innform select.felt { flex: 0 1 150px; }
+.innform .knapp { flex: 0 0 auto; }
+
+/* Spørsmål om usikre transaksjoner */
+.sporsmal { border-color: var(--accent); }
+.sp { border-top: 1px solid var(--line); padding: 12px 0 4px; }
+.sp:first-of-type { border-top: 0; }
+.sp-topp { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.sp-topp b { min-width: 0; overflow-wrap: anywhere; }
+.sp-topp span { font-weight: 700; white-space: nowrap; }
+.sp .svak.liten { margin: 2px 0 6px; overflow-wrap: anywhere; }
+.sp-q { margin: 0 0 8px; font-weight: 600; }
+.sp-valg { display: flex; flex-wrap: wrap; gap: 6px; }
+.sp-valg button { min-height: 38px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--fg); font-size: .88rem; font-weight: 600; }
+.sp-valg button:hover { border-color: var(--accent); color: var(--accent); }
+.sp-bunn { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+.sp-bunn .felt { flex: 0 1 230px; width: auto; min-height: 38px; padding: 4px 8px; font-size: .9rem; }
+.usikker { font-size: .8rem; }
+.sp-bunn .lenkeknapp { white-space: nowrap; }
+@media (min-width: 760px) {
+  .fane-oversikt > .sporsmal, .fane-oversikt > #inntekt { column-span: all; -webkit-column-span: all; }
+}

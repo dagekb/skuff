@@ -68,7 +68,7 @@ const TRUMF_BUTIKK = /\bKIWI\b|\bMENY\b|\bSPAR\b|\bJOKER\b|NÆRBUTIKKEN|NAERBUTI
 
 // Ord og tall som skal bort når navnet på stedet finnes ut fra teksten.
 const STOY = [
-  /(^|\s)(VISA|MASTERCARD|VAREKJØP|VARE|KJØP|KORTKJØP|BETALING|RESERVERT|RESERVASJON|BETALT|DEBET|VARER|KORT|NETTKJØP|APPLE ?PAY|GOOGLE ?PAY|DATO|TID|AS|ASA|AB|NORGE|NORWAY|NO|FRA|TIL)(?=[\s:]|$)/g,
+  /(^|\s)(VISA|MASTERCARD|VAREKJØP|VARE|KJØP|KORTKJØP|BETALING|RESERVERT|RESERVASJON|BETALT|DEBET|VARER|KORT|NETTKJØP|APPLE ?PAY|GOOGLE ?PAY|DATO|TID|AS|ASA|AB|NORGE|NORWAY|NO|FRA|TIL|OVERFØRING|OVERFORING|STRAKSOVERFØRING)(?=[\s:]|$)/g,
   /\b(VIPPS|PAYPAL|SUMUP|ZETTLE|IZ|NETS|SQ|KLARNA|STRIPE)\s?\*\s?/g,
   /\*+\d+/g,
   /\b(NOK|EUR|USD|SEK|DKK|GBP)\s?[\d.,]+/g,
@@ -92,8 +92,8 @@ function stedFra(tekst) {
 }
 function stedNokkel(tekst) { return stedFra(tekst).toUpperCase(); }
 
-// Kategori fra reglene. Positive beløp som ikke passer noen regel er inntekt på en konto og innbetaling på et kort.
-function autoKategori(tekst, belop, kildeType) {
+// Kategorien fra reglene over, eller null hvis ingen regel kjenner teksten igjen.
+function regelFor(tekst, belop) {
   const t = " " + String(tekst || "").toUpperCase() + " ";
   for (const [kat, re] of REGLER) {
     if (!re.test(t)) continue;
@@ -101,6 +101,12 @@ function autoKategori(tekst, belop, kildeType) {
     if (kat === "gebyr" && belop > 0) return "inntekt";   // renter man får
     return kat;
   }
+  return null;
+}
+// Kategori fra reglene. Positive beløp som ikke passer noen regel er inntekt på en konto og innbetaling på et kort.
+function autoKategori(tekst, belop, kildeType) {
+  const r = regelFor(tekst, belop);
+  if (r) return r;
   if (belop > 0) return kildeType === "kort" ? "intern" : "inntekt";
   return "annet";
 }
