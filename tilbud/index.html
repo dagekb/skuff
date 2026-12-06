@@ -68,6 +68,8 @@
   .rad .hvor { min-width: 0; }
   .rad small, .tid small { display: block; color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
   .pris { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .belop { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .rabatt { background: var(--accent); color: var(--paa); font-weight: 700; font-size: .95rem; line-height: 1; padding: 5px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap; }
   details { margin-top: 6px; }
   summary { color: var(--muted); font-size: .88rem; cursor: pointer; padding: 6px 0; }
   .tid { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: .92rem; }
@@ -267,7 +269,6 @@
       if (t.vare && t.tittel !== g.navn) under.push(t.tittel);
       if (t.for) under.push('før ' + kr(t.for));
       if (t.stk) under.push(kr(t.stk) + ' per stk');
-      if (t.spart && t.pristekst.charAt(0) !== '-') under.push('spar ' + t.spart + ' %');
       if (t.enhet) under.push(t.enhet);
       // Kundeaviser kan komme noen dager før tilbudene gjelder.
       if (t.gjaldt) under.push(periode(t.gjaldt[0], t.gjaldt[1]).replace(/ \d{4}$/, ''));
@@ -276,7 +277,12 @@
       else if (t.fra && t.fra < aktive.oppdatert) under.push('siden ' + dato(t.fra));
       if (under.length) hvor.appendChild(lag('small', '', under.join(' · ')));
       rad.appendChild(hvor);
-      rad.appendChild(lag('span', 'pris', t.pristekst));
+      // Rabatten vises som et eget merke, så den er lett å se.
+      var prosentpris = t.pristekst.charAt(0) === '-';
+      var belop = lag('div', 'belop');
+      belop.appendChild(lag('span', prosentpris ? 'rabatt' : 'pris', prosentpris ? t.pristekst.replace(/^-\s*/, '−') : t.pristekst));
+      if (t.spart && !prosentpris) belop.appendChild(lag('span', 'rabatt', '−' + t.spart + ' %'));
+      rad.appendChild(belop);
       k.appendChild(rad);
     });
     var før = medHistorikk ? tidligere(g.id, true) : [];
