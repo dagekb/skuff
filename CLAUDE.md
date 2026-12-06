@@ -84,9 +84,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Dataene (`aktive.json`, `historikk.json`, `kategorier.json`) ligger på grenen `tilbud-data`, ikke på `main`. Siden leser dem fra
   raw.githubusercontent.com. Lokalt leser den fra `tilbud/data/`.
 - Bare fakta lagres. Bilder og oppsett fra kjedene skal ikke kopieres. Hent sjelden: én gang per kjede per døgn, og søndag bare det som trengs for å se om en ny avis er kommet.
-- Ikke med: Rema 1000 og Bunnpris. Begge har kundeavisen hos Tjek (Bunnpris sin butikkside laster `sgn-sdk` mot
-  `squid-api.tjek.com`), og Tjek forbyr i vilkårene andre å hente innholdet. Bunnpris har ingen nettbutikk eller annen
-  åpen tilbudsside. Siden sier fra om at de to mangler. Joker sin `/tilbud` er stengt i robots.txt og brukes ikke.
+- Rema 1000: eieren ba 6. desember 2026 om å få med Rema og Bunnpris (siden er foreløpig bare til eget bruk).
+  Fra Rema leses kampanjesidene på `rema.no/kampanjer/<navn>/` (Remas egne sider, åpne i robots.txt). Varene ligger
+  som `"feed":{"groups":…,"products":…}` i sidens Next.js-data. Sidene hentes som ren tekst uten at skriptene kjøres,
+  slik at kundeavis-visningen fra Tjek på samme sider aldri lastes. `last-pris` hoppes over (faste lave priser, ikke
+  tilbud). I lister som blander tilbud og vanlige priser, tas bare varene med førpris. Id er `rema-<nummer>`,
+  ingen datoer.
+- Ikke med: Bunnpris, og selve kundeavisen til Rema. Begge ligger hos Tjek (Bunnpris sin butikkside laster `sgn-sdk`
+  mot `squid-api.tjek.com`). Tjek svarer automatiske nettlesere med 401 «You are not allowed to scrape our API …
+  This has been logged», og nøkkelen på siden skal ikke brukes direkte. Dette skal ikke omgås (ingen forkledd
+  nettleser e.l.). Bunnpris har ingen nettbutikk eller annen åpen tilbudsside. Eneste vei er at eieren selv legger inn
+  bilder av avisen, eller at kjeden gir lov. Joker sin `/tilbud` er stengt i robots.txt og brukes ikke.
   Spør kjedene om lov før flere kilder legges til.
 - E-postvarsel: på siden kan man søke på en vare og be om e-post når den kommer på tilbud (søkeord + valgte butikker).
   Tjenesten er `webhotell/onskeliste/tilbudsvarsel.php`. Den ligger sammen med ønskelisten fordi databasen og e-posten

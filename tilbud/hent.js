@@ -26,6 +26,7 @@ const KJEDER = [
   { id: 'spar', navn: 'Spar', gruppe: 'ng', hent: hentNorgesgruppen, lenke: 'https://spar.no/varer/tilbud' },
   { id: 'joker', navn: 'Joker', gruppe: 'ng', hent: hentNorgesgruppen, lenke: 'https://joker.no/varer/tilbud' },
   { id: 'kiwi', navn: 'Kiwi', gruppe: 'kiwi', hent: hentKiwi, avis: true, lenke: 'https://kiwi.no/' },
+  { id: 'rema', navn: 'Rema 1000', gruppe: 'rema', hent: hentRema, lenke: 'https://www.rema.no/kampanjer/' },
 ];
 // KIWIs kundeavis hentes for ett postnummer. Avisen kan være ulik rundt i landet.
 const POSTNUMMER = '0010';
@@ -274,6 +275,83 @@ async function hentNorgesgruppen(side, kjede, dato) {
       // Adressen til varen i nettbutikken, uten domenet.
       ...(/^\/varer\/[\w\/%.-]+$/.test(r.href) ? { lenke: r.href } : {}),
     });
+  }
+  return tilbud;
+}
+
+// Rema 1000: kampanjesidene på rema.no. Varene ligger som en liste i sidens egne data. Kundeavisen deres leveres
+// av Tjek, som ikke tillater automatisk henting, så den røres ikke. Sidene hentes som ren tekst, uten at skriptene
+// på siden kjøres. «Last pris» er faste lave priser og ikke tilbud, så den siden hoppes over.
+const REMA_IKKE = ['last-pris'];
+function remaLister(html) {
+  // Next.js legger dataene i biter: self.__next_f.push([1,"…"])
+  const biter = [...html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)].map(m => JSON.parse(m[1]));
+  const tekst = biter.join('');
+  const lister = [];
+  for (const m of tekst.matchAll(/"feed":\{/g)) {
+    const start = m.index + m[0].length - 1;
+    let dybde = 0, iStreng = false, slutt = -1;
+    for (let i = start; i < tekst.length; i++) {
+      const c = tekst[i];
+      if (iStreng) { if (c === '\\') i++; else if (c === '"') iStreng = false; }
+      else if (c === '"') iStreng = true;
+      else if (c === '{') dybde++;
+      else if (c === '}' && --dybde === 0) { slutt = i; break; }
+    }
+    if (slutt === -1) continue;
+    try { lister.push(JSON.parse(tekst.slice(start, slutt + 1))); } catch (e) { /* ikke en vareliste */ }
+  }
+  return lister.filter(l => Array.isArray(l.products));
+}
+// Rema oppgir en varegruppe («Frukt (Ubearbeidet)», «Sukkervarer»). Den brukes når varenavnet ikke sier nok.
+function remaKategori(navn, gruppe) {
+  const kat = fraNavn(navn, gruppe);
+  if (kat !== 'Annet') return kat;
+  const g = String(gruppe || '').toLowerCase();
+  if (/frukt|grønnsak|grønt|potet/.test(g) && !/hermetikk/.test(g)) return 'Frukt og grønt';
+  if (/sukkervarer|sjokolade|snacks|godteri/.test(g)) return 'Snacks og godteri';
+  return 'Annet';
+}
+async function hentRema(side, kjede, dato) {
+  const hentTekst = async adresse => {
+    const svar = await side.context().request.get(adresse, { timeout: 60000 });
+    if (!svar.ok()) throw new Error(`${adresse} svarte ${svar.status()}`);
+    return svar.text();
+  };
+  const forside = await hentTekst(kjede.lenke);
+  const sider = [...new Set([...forside.matchAll(/href="\/kampanjer\/([a-z0-9-]+)\/?"/g)].map(m => m[1]))].filter(s => !REMA_IKKE.includes(s)).slice(0, 10);
+  if (!sider.length) throw new Error('fant ingen kampanjesider');
+  const stor = s => s.charAt(0) + s.slice(1).toLowerCase();
+  const sett = new Set();
+  const tilbud = [];
+  for (const navn of sider) {
+    await side.waitForTimeout(1500);
+    const lister = remaLister(await hentTekst(kjede.lenke + navn + '/'));
+    for (const liste of lister) {
+      const grupper = new Map((liste.groups || []).map(g => [g.id, g.name]));
+      // Noen lister blander tilbud med varer til vanlig pris. Da tas bare de med førpris.
+      const medFør = liste.products.filter(v => v.previousPrice).length;
+      const alt = medFør === 0 || medFør >= liste.products.length * 0.8;
+      for (const v of liste.products) {
+        if (!v || !v.id || !v.name || !v.price || sett.has(v.id) || (!alt && !v.previousPrice)) continue;
+        const pris = tall(`${v.price.kroner},${v.price.ore || '00'}`);
+        if (!Number.isFinite(pris) || pris <= 0) continue;
+        sett.add(v.id);
+        // «240g - 66,25 kr. kg», «pr. kg - 89,00 kr. kg» eller bare «49,83 kr. kg»
+        const deler = rens(v.unitText).split(' - ');
+        const enhetspris = (deler[deler.length - 1].match(/^(\d[\d.,]*) kr\. ?([a-zæøå]+)$/i) || []);
+        const mengde = deler.length > 1 && !/^pr\./i.test(deler[0]) ? deler[0] : '';
+        const perKilo = /^pr\. ?kg/i.test(rens(v.priceSuffix));
+        const før = v.previousPrice ? tall(v.previousPrice) : null;
+        tilbud.push({
+          kjede: kjede.id, id: 'rema-' + v.id, tittel: stor(rens(v.name)) + (mengde ? ', ' + mengde : ''), vare: '',
+          enhet: perKilo ? 'pr. kg' : enhetspris[1] ? `${enhetspris[1]} kr/${enhetspris[2].toLowerCase()}` : '',
+          pris, antall: 1, pristekst: visPris(pris) + (/pant/i.test(v.priceSuffix || '') ? ' + pant' : ''),
+          for: før && før > pris ? før : null, stk: null, tom: null,
+          kat: remaKategori(v.name, grupper.get(v.groupId)), lenke: '/kampanjer/' + navn + '/',
+        });
+      }
+    }
   }
   return tilbud;
 }

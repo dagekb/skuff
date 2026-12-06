@@ -24,7 +24,7 @@ const TV_UBEKREFTET_DAGER = 7;
 const TV_HUSK_SENDT_DAGER = 60;    // samme tilbud varsles ikke på nytt før det har vært borte så lenge
 const TV_KJEDER = [
     'extra' => 'Extra', 'mega' => 'Coop Mega', 'prix' => 'Coop Prix', 'obs' => 'Obs', 'marked' => 'Coop Marked',
-    'meny' => 'Meny', 'spar' => 'Spar', 'joker' => 'Joker', 'kiwi' => 'Kiwi',
+    'meny' => 'Meny', 'spar' => 'Spar', 'joker' => 'Joker', 'kiwi' => 'Kiwi', 'rema' => 'Rema 1000',
 ];
 
 header('X-Content-Type-Options: nosniff');
