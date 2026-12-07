@@ -399,3 +399,12 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
 .sp-liste ul { list-style: none; margin: 6px 0 0; padding: 0; }
 .sp-liste li { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 8px; padding: 3px 0; border-top: 1px solid var(--line); }
 .sp-liste li span:nth-child(2) { overflow-wrap: anywhere; color: var(--muted); }
+
+/* Kommentar på en transaksjon */
+.notatknapp { opacity: .45; }
+.notatknapp.har { opacity: 1; }
+.tr-notat { display: block; width: calc(100% - 3.1rem); margin: 4px 0 0 3.1rem; padding: 4px 8px; border: 0; border-left: 3px solid var(--accent); border-radius: 4px; background: var(--bg); color: inherit; font: inherit; font-size: .8rem; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; cursor: pointer; }
+p.tr-notat { cursor: default; }
+.tr-notatfelt { margin: 6px 0 0 3.1rem; }
+.tr-notatfelt textarea { width: 100%; font-family: inherit; min-height: 60px; resize: vertical; font-size: 16px; }
+.tr-notatknapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }

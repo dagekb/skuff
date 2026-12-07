@@ -51,6 +51,8 @@ function migrer(st) {
   for (const k of ["regler", "budsjett", "kilder"]) if (!st[k] || typeof st[k] !== "object" || Array.isArray(st[k])) st[k] = {};
   if (!Object.keys(st.kilder).length) st.kilder = JSON.parse(JSON.stringify(STANDARD_KILDER));
   st.trans = st.trans.filter(t => t && /^\d{4}-\d\d-\d\d$/.test(t.d) && typeof t.b === "number");
+  // Egen kommentar på en transaksjon (t.notat), maks 500 tegn.
+  st.trans.forEach(t => { if (typeof t.notat === "string" && t.notat.trim()) t.notat = t.notat.trim().slice(0, 500); else delete t.notat; });
   if (typeof st.del !== "boolean") st.del = true;
   if (!st.plan || typeof st.plan !== "object" || !(st.plan.inntekt >= 0)) st.plan = null;
   // Inntekt lagt inn for hånd: fast hver måned, og ekstra for én måned.
@@ -139,6 +141,7 @@ let innMnd = forrigeMnd();             // måneden som legges inn
 let filterKat = "", sok = "", alleFraSted = localStorage.getItem("penger_alle_sted") === "1";   // en endring i Transaksjoner gjelder bare den ene, med mindre man krysser av
 let alleSporsmal = false;              // vis alle spørsmålene, ikke bare de første
 let velger = false, valgte = new Set(); // velg flere transaksjoner i Transaksjoner
+let notatApen = null;                  // transaksjonen som har kommentarfeltet åpent
 
 /* ---------------- Hjelpere ---------------- */
 
@@ -1092,7 +1095,7 @@ function visTrans() {
   if (!state.trans.length) return `<section class="kort"><p class="svak">Ingen transaksjoner ennå.</p></section>`;
   const a = analyse(visMnd);
   const q = sok.trim().toLowerCase();
-  const liste = a.trans.filter(x => (!filterKat || (filterKat === "?" ? usikker(x.t) : filterKat === "!" ? laert(x.t) : x.kat === filterKat)) && (!q || x.t.t.toLowerCase().includes(q)))
+  const liste = a.trans.filter(x => (!filterKat || (filterKat === "?" ? usikker(x.t) : filterKat === "!" ? laert(x.t) : x.kat === filterKat)) && (!q || x.t.t.toLowerCase().includes(q) || (x.t.notat || "").toLowerCase().includes(q)))
     .sort((x, y) => y.t.d.localeCompare(x.t.d) || x.t.b - y.t.b);
   const katValg = (valgt) => KATEGORIER.map(k => `<option value="${k.id}" ${k.id === valgt ? "selected" : ""}>${k.ikon} ${esc(k.navn)}</option>`).join("");
   const sum = liste.reduce((s, x) => s + x.t.b, 0);
@@ -1115,7 +1118,14 @@ function visTrans() {
       <div class="tr-topp">${velger ? `<input type="checkbox" class="velgboks" tabindex="-1" aria-hidden="true" ${valgte.has(t.id) ? "checked" : ""} ${t.fast ? "disabled" : ""}>` : ""}<span class="tr-dato">${+t.d.slice(8)}.${+t.d.slice(5, 7)}</span><b>${esc(t.k === HAND ? t.t : stedFra(t.t))}${usikker(t) ? ' <span class="usikker" title="Usikker på kategorien">❓</span>' : ""}${laert(t) ? ' <span class="merke-laert" title="Merket automatisk ut fra det du har svart før">🧠 husket</span>' : ""}</b><span class="tr-belop ${t.b > 0 ? "bra" : ""}">${krPresis(t.b)}</span></div>
       <div class="tr-bunn"><small class="svak" title="${esc(t.t)}">${t.fast ? "Hver måned" : esc(t.t)} · ${esc(kildeNavn(t.k))}</small>
         ${t.fast ? `<span class="tr-fast">${KAT[kat].ikon} ${esc(KAT[kat].navn)}</span>` : `<select class="katvalg" data-c="kat" data-id="${t.id}" aria-label="Kategori">${katValg(kat)}${nyKatValg()}</select>`}
+        ${!t.fast && !velger ? `<button type="button" class="ikon liten notatknapp ${t.notat ? "har" : ""}" data-a="notat" data-id="${esc(t.id)}" aria-label="${t.notat ? "Endre kommentar" : "Skriv kommentar"}">💬</button>` : ""}
         ${t.k === HAND ? slettKnapp(t) : ""}</div>
+      ${notatApen === t.id && !velger ? `<div class="tr-notatfelt">
+        <textarea class="felt" data-c="notat" data-id="${esc(t.id)}" maxlength="500" rows="2" placeholder="Skriv en kommentar, f.eks. «Bursdagsgave til Ola» eller «Får igjen fra jobben»">${esc(t.notat || "")}</textarea>
+        <div class="tr-notatknapper"><button type="button" class="knapp" data-a="notatLagre" data-id="${esc(t.id)}">Lagre</button>
+        ${t.notat ? `<button type="button" class="knapp darlig" data-a="notatFjern" data-id="${esc(t.id)}">Fjern</button>` : ""}
+        <button type="button" class="lenkeknapp" data-a="notatLukk">Avbryt</button></div></div>`
+      : t.notat ? (velger ? `<p class="tr-notat">💬 ${esc(t.notat)}</p>` : `<button type="button" class="tr-notat" data-a="notat" data-id="${esc(t.id)}" aria-label="Endre kommentar">💬 ${esc(t.notat)}</button>`) : ""}
     </li>`).join("")}</ul>
   ${velger ? `<div class="velgbar">
     <span><b>${valgte.size}</b> valgt</span>
@@ -1436,6 +1446,23 @@ document.getElementById("app").addEventListener("click", e => {
     state[navn] = state[navn].filter(i => i !== x);
     endringer++; lagre(); render();
   }
+  else if (a === "notat") {
+    notatApen = notatApen === b.dataset.id ? null : b.dataset.id;
+    render();
+    const felt = document.querySelector(".tr-notatfelt textarea");
+    if (felt) { felt.focus(); felt.setSelectionRange(felt.value.length, felt.value.length); }
+  }
+  else if (a === "notatLagre" || a === "notatFjern") {
+    const t = state.trans.find(x => x.id === b.dataset.id);
+    const felt = document.querySelector(".tr-notatfelt textarea");
+    if (t) {
+      const tekst = a === "notatFjern" ? "" : (felt ? felt.value : t.notat || "").trim().slice(0, 500);
+      if (tekst) t.notat = tekst; else delete t.notat;
+      lagre();
+    }
+    notatApen = null; render();
+  }
+  else if (a === "notatLukk") { notatApen = null; render(); }
   else if (a === "slettTrans") {
     const t = state.trans.find(x => x.id === b.dataset.id && x.k === HAND);
     if (!t || !confirm(`Slette «${t.t}»?`)) return;
@@ -1488,6 +1515,11 @@ document.getElementById("app").addEventListener("change", e => {
   else if (c === "alleFraSted") { alleFraSted = el.checked; try { localStorage.setItem("penger_alle_sted", el.checked ? "1" : "0"); } catch (e) {} }
   else if (c === "del") { state.del = el.checked; lagre(); }
   else if (c === "kat") { settKategori(el.dataset.id, el.value); return; }
+  else if (c === "notat") {   // lagres med en gang, uten å tegne på nytt (så «Lagre»-knappen fortsatt kan trykkes)
+    const t = state.trans.find(x => x.id === el.dataset.id), tekst = el.value.trim().slice(0, 500);
+    if (t) { if (tekst) t.notat = tekst; else delete t.notat; lagre(); }
+    return;
+  }
   else if (c === "svar") { if (el.value) svar(el.dataset.g, el.value); return; }
   else if (c === "laertKat") { if (el.value) laertSvar(el.dataset.g, el.value); return; }
   else if (c === "planInntekt") planInntekt = Math.max(0, Math.round(+el.value || 0));

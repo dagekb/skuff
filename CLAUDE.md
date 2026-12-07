@@ -234,6 +234,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - «🚫 Utelat (telles ikke)» (`utelat`, slag `intern`) tar en transaksjon ut av alle tall uten å slette den. Den finnes i
   kategorilistene, som knapp i spørsmålene og i «Velg flere». Spørsmålene viser også egne kategorier som knapper
   (pluss: inntekt og utlegg, minus: forbruk og utlegg).
+- Kommentar på en transaksjon: 💬 i Transaksjoner lagrer `t.notat` (maks 500 tegn, ryddes i `migrer()`), vises under raden og
+  tas med i søket. Feltet lagres også ved `change` (uten ny tegning), så «Lagre» fortsatt kan trykkes. Ikke på faste utgifter.
 - Spørsmål om flere transaksjoner fra samme sted har «Svar hver for seg» og «Se de N». Stedet (fortegn + `stedNokkel`, f.eks.
   `+KARI NORDMANN`) lagres i `state.hverForSeg`; da blir hver transaksjon et eget spørsmål (svaret settes på `t.kat`, ingen regel),
   også nye senere. «Slå sammen» fjerner stedet fra listen igjen.
