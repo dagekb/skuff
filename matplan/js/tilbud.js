@@ -571,7 +571,7 @@ const TILBUD = (() => {
       ${l.length ? `<p><strong>🏷️ På tilbud denne uken</strong></p>
       <ul class="tb-liste">${l.slice(0, 4).map(t => `<li><strong>${esc(navnPa(t.kjede))}</strong> ${esc(tittel(t))}
         <span class="tb-pris">${esc(prisTekst(t))}</span></li>`).join("")}</ul>
-      <a class="liten" href="../tilbud/?sok=${sok}">Se alle i Tilbud ↗</a>` : ""}
+      <a class="liten" href="../tilbud/?sok=${sok}&amp;matvare=${encodeURIComponent(id)}">Se alle i Tilbud ↗</a>` : ""}
       ${kanMiddag ? `<p><button onclick="lukkMatvare(); TILBUD.visMiddager('${id}')">🍽️ Middager med ${esc(INGREDIENSER[id].navn.replace(/\s*\(.*?\)/, "").toLowerCase())}</button></p>` : ""}
     </div>`;
   }

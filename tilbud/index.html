@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f1ea">
 <script src="/tema.js"></script>
-<script src="/matplan/js/tilbudsord.js?v=1"></script>
+<script src="/matplan/js/tilbudsord.js?v=28"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='9' width='26' height='16' rx='3' fill='%23b4643c'/><rect x='12' y='15' width='8' height='3' rx='1.5' fill='%23f6f1ea'/></svg>">
 <style>
   :root {
@@ -262,6 +262,8 @@
     return (samme ? Number(fra.slice(8)) + '.' : dato(fra)) + '–' + dato(til) + ' ' + til.slice(0, 4);
   }
   function kr(n) { return Number.isInteger(n) ? n + ',-' : n.toFixed(2).replace('.', ','); }
+  var matvare = '', matvareTekst = '';   // satt når man kommer fra Matplan
+  var SMAAORD = ['av', 'og', 'med', 'i', 'til', 'pa', 'fra', 'for', 'en', 'et', 'ei', 'a'];
   function enkel(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
 
   // Samme vare kan være på tilbud i flere kjeder. De vises samlet på ett kort.
@@ -295,7 +297,14 @@
       g.rader.push(t);
       g.sok += ' ' + enkel(t.tittel + ' ' + t.vare);
     });
-    ut.forEach(function (g) { g.mat = erMat(g.kat, g.navn); });
+    ut.forEach(function (g) {
+      g.mat = erMat(g.kat, g.navn);
+      // Matvarene i Matplan som tilbudet passer til (samme regler som Matplan bruker).
+      g.matvarer = [];
+      if (window.TILBUDSORD) g.rader.forEach(function (t) {
+        TILBUDSORD.finn(t.tittel + (t.vare ? ' ' + t.vare : ''), t.kat).forEach(function (id) { if (g.matvarer.indexOf(id) === -1) g.matvarer.push(id); });
+      });
+    });
     ut = samleVarianter(ut);
     ut.sort(function (a, b) { return a.navn.localeCompare(b.navn, 'nb'); });
     gruppert[vis] = ut;
@@ -717,12 +726,17 @@
   }
 
   function tegn() {
-    var q = enkel(el('sok').value.trim());
-    var ord = q ? q.split(/\s+/) : [];
+    // Fra Matplan (?matvare=ytrefilet): vis de samme tilbudene som Matplan fant, til man skriver noe annet i søket.
+    if (matvare && el('sok').value.trim() !== matvareTekst) matvare = '';
+    var q = matvare ? '' : enkel(el('sok').value.trim());
+    // Småord («ytrefilet av storfe») og bøyning («skiver»/«skivet») skal ikke stoppe treffet.
+    var ord = (q ? q.split(/\s+/) : []).filter(function (o, i, a) { return a.length === 1 || SMAAORD.indexOf(o) === -1; })
+      .map(function (o) { return o.length >= 5 ? o.replace(/(ene|er|et|en|e)$/, '') : o; });
     var kat = el('kategori').value;
     function passer(vis) {
       return grupper(vis).filter(function (g) {
-        return (!kat || g.kat === kat) && (slag === 'alt' || g.mat === (slag === 'mat')) && ord.every(function (o) { return g.sok.indexOf(o) !== -1; });
+        return (!kat || g.kat === kat) && (slag === 'alt' || g.mat === (slag === 'mat')) &&
+          (matvare ? (g.matvarer || []).indexOf(matvare) !== -1 : ord.every(function (o) { return g.sok.indexOf(o) !== -1; }));
       }).map(function (g) {
         var rader = valgte.length ? g.rader.filter(function (t) { return valgte.indexOf(t.kjede) !== -1; }) : g.rader;
         var velg = function (r) { return valgte.length ? r.filter(function (t) { return valgte.indexOf(t.kjede) !== -1; }) : r; };
@@ -750,7 +764,7 @@
       mer.onclick = function () { vist += VIS_OM_GANGEN; tegn(); };
       liste.appendChild(mer);
     }
-    if (!treff.length) liste.appendChild(lag('p', 'tom', q ? 'Ingen tilbud på «' + el('sok').value.trim() + '»' + (visning === 'na' ? ' akkurat nå.' : ' her.') : 'Ingen tilbud å vise.'));
+    if (!treff.length) liste.appendChild(lag('p', 'tom', q || matvare ? 'Ingen tilbud på «' + el('sok').value.trim() + '»' + (visning === 'na' ? ' akkurat nå.' : ' her.') : 'Ingen tilbud å vise.'));
     var varer = treff.length + (treff.length === 1 ? ' vare' : ' varer');
     el('antall').textContent = (visning === 'na' ? varer + ' på tilbud'
       : visning === 'kommende' ? varer + ' kommer på tilbud'
@@ -960,6 +974,8 @@
   try {
     var fraLenke = new URLSearchParams(location.search).get('sok');
     if (fraLenke) el('sok').value = fraLenke.slice(0, 60);
+    var mv = new URLSearchParams(location.search).get('matvare');
+    if (fraLenke && mv && /^[a-z]{2,30}$/.test(mv)) { matvare = mv; matvareTekst = el('sok').value.trim(); }
   } catch (e) {}
 
   el('epost').value = hentHusket('tilbud-epost', '');
