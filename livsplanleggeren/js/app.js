@@ -635,6 +635,7 @@ function visIdag() {
     </div>
     ${statusKnapper(dg)}
     ${dg.st.borte ? "" : energiValg(dg)}
+    ${typeof humorValg === "function" ? humorValg(dg) : ""}
     ${dagensIde(dg) ? `<p class="ide">${dagensIde(dg)}</p>` : ""}
     ${vaer.status === "ingen" ? "" : vaerMelding()}
   </section>`;
@@ -642,6 +643,7 @@ function visIdag() {
   blokker.push(vaer.status === "ingen" ? { html: stedKort(), o: 2, side: "v" } : { html: vaerKort(), o: 6, side: "h" });
   if (typeof paminnelseKort === "function") blokker.push({ html: paminnelseKort(plan), o: 3, side: "v" });
   if (typeof avtaleKort === "function") blokker.push({ html: avtaleKort(dg), o: 4, side: "h" });
+  if (typeof rutineKort === "function") blokker.push({ html: rutineKort(dg), o: 4, side: "v" });
 
   // Oppgavene i dag
   let liste = "";

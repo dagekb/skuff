@@ -127,6 +127,7 @@ function visMerFane() {
   <div class="fliser">
     ${flis("#mal", "🎯", "Mål og vaner", `${state.mal.length} mål · ${state.vaner.length} vaner`)}
     ${flis("#avtaler", "📅", "Avtaler og bursdager", `${state.avtaler.filter(a => a.type !== "bursdag").length} avtaler · ${state.avtaler.filter(a => a.type === "bursdag").length} bursdager`)}
+    ${flis("#rutiner", "🌅", "Rutiner og humør", `${state.rutiner.length} ${state.rutiner.length === 1 ? "rutine" : "rutiner"} · ${Object.keys(state.humor).length} dager med humør`)}
     ${flis("#kalender", "👧", "Kalender", `Når du har ${esc(barnNavn())} og er borte`)}
     ${flis("#innst", "⚙️", "Innstillinger", "Tid, påminnelser og sikkerhetskopi")}
     ${flis("/matplan/", "🍽️", "Matplan", "Ukemeny og handleliste")}

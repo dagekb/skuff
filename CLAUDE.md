@@ -162,11 +162,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   som én app. `/livsplan/` sender videre hit. Ønskeliste, Tilbud og Bokstaver er egne sider, lenket fra «Mer».
   Hva som er festet i menyen (standard I dag, Uke, Oppgaver, Mat, Penger; også Mål, Avtaler, Kalender, Innstillinger; maks 6
   pluss «Mer») velges i kortet `#lpl-meny-valg` under Mer, som meny.js fyller selv, og lagres per enhet i localStorage `lpl_meny`.
-- Fanene er adresser (`#idag`, `#uke`, `#kalender`, `#oppgaver`, `#mer`, `#mal`, `#avtaler`, `#innst`). `js/app.js` er kjernen og har
+- Fanene er adresser (`#idag`, `#uke`, `#kalender`, `#oppgaver`, `#mer`, `#mal`, `#avtaler`, `#rutiner`, `#innst`). `js/app.js` er kjernen og har
   registrene `FANER`, `TITLER`, `HANDLING` (`data-a`), `ENDRING` (`data-c`) og `SKJEMA` (skjema-id). Modulene lastes etter app.js
   og fyller dem: `paminnelser.js` (smarte påminnelser og sesongforslag), `avtaler.js` (avtaler og bursdager), `vaner.js` (vaner
-  og mål), `mer.js` (ukesgjennomgang, avslutt dagen, statistikk, Mer-fanen, .ics-eksport og sikkerhetskopi). `start.js` lastes
+  og mål), `rutiner.js` (rutiner og humør), `mer.js` (ukesgjennomgang, avslutt dagen, statistikk, Mer-fanen, .ics-eksport og sikkerhetskopi). `start.js` lastes
   sist og tegner. Klassiske skript med felles globale navn: unngå å bruke samme navn to steder.
+- Rutiner og humør (`rutiner.js`, fanen `#rutiner`): rutiner er sjekklister for morgen/dag/kveld (`state.rutiner`: navn, ikon,
+  `del`, `dager` = alle/hverdag/helg/barn/utenBarn, `steg` med `min` og `kjerne`). Avkrysning i `state.rutineLogg[dato][id]`.
+  Rutinen teller som gjort når de viktigste (`kjerne`) stegene er gjort; med energi «lite» vises bare de. «I dag» viser rutinene
+  med delen av dagen man er i først, og fem fjes for humøret (`state.humor[dato]` = { h 1–5, ord, tekst }) ved siden av energien.
+  Humør ≤ 2 foreslår «Lite energi». Fanen har maler, månedskalender og «Hva gjør deg godt?» (snitt med/uten rutine, vane,
+  oppgave, barnet, ukedag, ord på tunge dager). `sikreRutiner()` pakker inn `migrer()`. Loggene beholdes i 400 dager.
 - Konto er påkrevd: `js/konto.js` lastes på alle tre sidene og legger en innloggingsport (`.lpl-port`, eget CSS) over hele siden
   til man er logget inn. Fanene «Logg inn» (`lager.php?app=livsplan&gjor=inn`) og «Ny bruker» (`gjor=ny`, samme krav og bremser
   som `nybruker.php`), begge JSON. Porten styres av hendelsen `sky-status` fra `lagring.js` (`SKY.info()`): «ok» skjuler den,
