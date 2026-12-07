@@ -47,6 +47,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ## Tilbud (skuff.no/tilbud/)
 - Hobbyprosjekt: ukens mattilbud med historikk over når varene har vært på tilbud før. Bare tilbud, ikke vanlige priser.
+- «📰 Kundeaviser» (`AVISER`/`visAviser()` i tilbud/index.html) lenker til kjedenes egne aviser, med ukenummer fra `aviser` i
+  aktive.json. Kiwi lenker rett til PDF-en hos Kiwi. Avisene kopieres aldri hit (kjedenes opphavsrett, og de tillater ikke
+  at andre sider åpner filene). Coop-butikkene er de samme som `butikk` i hent.js: endres de der, må de endres her også.
 - Søket ser bort fra småord («av», «og» …) og vanlige endelser. `?sok=…&matvare=<id>` (lenken fra Matplan) viser de samme
   tilbudene som Matplan fant for matvaren, via `TILBUDSORD.finn()` (`g.matvarer`), helt til man endrer søket.
 - `tilbud/hent.js` åpner kjedenes åpne tilbudssider én gang per kjede og leser vare, pris og kilopris. Kjøres daglig av

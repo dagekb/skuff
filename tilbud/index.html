@@ -47,6 +47,11 @@
   .slag { margin: 12px 0 12px; }
   .slag button { flex: 1 1 auto; }
   .kjeder button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paa); }
+  .aviser { display: flex; align-items: center; gap: 8px; margin: -4px 0 14px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .aviser > span { flex: none; color: var(--muted); font-size: .85rem; font-weight: 600; }
+  .aviser a { flex: none; display: inline-flex; align-items: baseline; gap: 5px; min-height: 36px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); text-decoration: none; font-size: .86rem; white-space: nowrap; }
+  .aviser a small { color: var(--muted); font-size: .76rem; }
+  .aviser a:hover { border-color: var(--accent); }
   .hint { color: var(--muted); font-size: .82rem; margin: 0 0 14px; }
   .valg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .valg label { display: block; color: var(--muted); font-size: .82rem; }
@@ -144,6 +149,7 @@
     </button>
   </div>
   <p class="lead" id="lead">Ukens mattilbud samlet på ett sted.</p>
+  <nav class="aviser" id="aviser" aria-label="Kundeaviser" hidden></nav>
 
   <input class="sok" id="sok" type="search" placeholder="Søk etter en vare, f.eks. kaffe" aria-label="Søk etter en vare" autocomplete="off">
   <div class="kjeder" id="kjeder" role="group" aria-label="Velg butikker"></div>
@@ -248,6 +254,35 @@
   function gjelderNa(t) { return !erKommende(t) && !(t.tom && t.tom < IDAG); }
   function husk(navn, verdi) { try { localStorage.setItem(navn, JSON.stringify(verdi)); } catch (e) {} }
   function hentHusket(navn, standard) { try { var v = JSON.parse(localStorage.getItem(navn)); return v === null ? standard : v; } catch (e) { return standard; } }
+
+  // Kjedenes egne kundeaviser. Coop-avisene er for de samme butikkene som hent.js bruker (KJEDER[].butikk).
+  // Kiwi-avisen er en PDF hos Kiwi, og adressen til ukens avis står i aktive.json (aviser.kiwi.nokkel).
+  // Avisene lenkes bare til, de kopieres ikke hit.
+  var COOP_AVIS = 'https://kundeavis.coop.no/aviser/?id=';
+  var AVISER = {
+    extra: COOP_AVIS + '2458', mega: COOP_AVIS + '4559', prix: COOP_AVIS + '2633', obs: 'https://www.coop.no/kundeavis',
+    marked: COOP_AVIS + '4526', meny: 'https://kundeavis.meny.no', spar: 'https://spar.no/spar-kundeavis',
+    joker: 'https://joker.no/api/kundeavis/ukens', kiwi: 'https://kiwi.no/', rema: 'https://www.rema.no/kampanjer/'
+  };
+  function visAviser(a) {
+    var boks = el('aviser'), info = a.aviser || {};
+    boks.textContent = '';
+    boks.appendChild(lag('span', '', '📰 Kundeaviser'));
+    a.kjeder.forEach(function (k) {
+      var url = AVISER[k.id], i = info[k.id] || {}, under = '';
+      if (!url) return;
+      if (k.id === 'kiwi' && typeof i.nokkel === 'string' && /^\/[\w\/.-]+$/.test(i.nokkel.split('|')[0])) { url = 'https://kiwi.no' + i.nokkel.split('|')[0]; under = 'PDF'; }
+      if (i.start && !(i.tom && i.tom < IDAG)) under = 'uke ' + (i.uke || ukeAv(i.start).nr) + (under ? ' · ' + under : '');
+      var l = lag('a', '');
+      l.href = url; l.target = '_blank'; l.rel = 'noopener';
+      l.appendChild(document.createTextNode(k.navn.replace(' og Matkroken', '')));
+      if (under) l.appendChild(lag('small', '', under));
+      l.appendChild(document.createTextNode(' ↗'));
+      l.title = 'Åpne kundeavisen til ' + k.navn + ' hos ' + new URL(url).hostname;
+      boks.appendChild(l);
+    });
+    boks.hidden = false;
+  }
 
   function lag(tag, klasse, tekst) {
     var e = document.createElement(tag);
@@ -938,6 +973,7 @@
     var mp = lag('a', '', 'Matplan foreslår middager fra tilbudene →');
     mp.href = '/matplan/';
     el('lead').appendChild(mp);
+    visAviser(a);
     knapper();
     ukevalg();
     tegn();
