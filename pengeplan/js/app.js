@@ -141,6 +141,7 @@ let innMnd = forrigeMnd();             // måneden som legges inn
 let filterKat = "", sok = "", alleFraSted = localStorage.getItem("penger_alle_sted") === "1";   // en endring i Transaksjoner gjelder bare den ene, med mindre man krysser av
 let alleSporsmal = false;              // vis alle spørsmålene, ikke bare de første
 let velger = false, valgte = new Set(); // velg flere transaksjoner i Transaksjoner
+let stederAntall = 10;                 // hvor mange steder «Der du brukte mest» viser
 let notatApen = null;                  // transaksjonen som har kommentarfeltet åpent
 
 /* ---------------- Hjelpere ---------------- */
@@ -723,10 +724,12 @@ function visOversikt() {
       <ul class="liste">${faste.map(f => `<li><span>${KAT[f.kat].ikon} ${esc(f.sted)}</span><b>${kr(f.belop)}</b></li>`).join("")}</ul></section>`;
   }
 
-  // Største steder
-  const steder = Object.entries(a.perSted).filter(([, v]) => v.sum > 0).sort((x, y) => y[1].sum - x[1].sum).slice(0, 8);
-  html += `<section class="kort"><h2>Der du brukte mest</h2><ul class="liste">${steder.map(([n, v]) =>
-    `<li><span>${KAT[v.kat].ikon} ${esc(n)} <small class="svak">${v.antall} ${v.antall === 1 ? "kjøp" : "kjøp"}</small></span><b>${kr(v.sum)}</b></li>`).join("")}</ul></section>`;
+  // Største steder (uten bolig og lån, som uansett er store faste beløp). Topp 10, og «Vis 10 til».
+  const alleSteder = Object.entries(a.perSted).filter(([, v]) => v.sum > 0 && v.kat !== "bolig").sort((x, y) => y[1].sum - x[1].sum);
+  const steder = alleSteder.slice(0, stederAntall);
+  if (steder.length) html += `<section class="kort"><h2>Der du brukte mest</h2><ul class="liste">${steder.map(([n, v]) =>
+    `<li><span>${(KAT[v.kat] || KAT.annet).ikon} ${esc(n)} <small class="svak">${v.antall} kjøp</small></span><b>${kr(v.sum)}</b></li>`).join("")}</ul>
+    ${alleSteder.length > steder.length ? `<button type="button" class="knapp liten-knapp" data-a="flereSteder">Vis ${Math.min(10, alleSteder.length - steder.length)} til</button>` : ""}</section>`;
   return html;
 }
 
@@ -1358,7 +1361,7 @@ document.getElementById("app").addEventListener("click", e => {
   if (!b || b.disabled) return;
   const a = b.dataset.a;
   if (a === "fane") byttFane(b.dataset.fane);
-  else if (a === "mnd" && b.dataset.m) { visMnd = b.dataset.m; render(); }
+  else if (a === "mnd" && b.dataset.m) { visMnd = b.dataset.m; stederAntall = 10; render(); }
   else if (a === "visKat") { filterKat = b.dataset.kat; byttFane("trans"); }
   else if (a === "lesTekst") {
     const txt = document.getElementById("limtekst").value;
@@ -1446,6 +1449,7 @@ document.getElementById("app").addEventListener("click", e => {
     state[navn] = state[navn].filter(i => i !== x);
     endringer++; lagre(); render();
   }
+  else if (a === "flereSteder") { stederAntall += 10; render(); }
   else if (a === "notat") {
     notatApen = notatApen === b.dataset.id ? null : b.dataset.id;
     render();
