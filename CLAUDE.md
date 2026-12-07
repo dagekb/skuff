@@ -158,6 +158,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Livsplanleggeren (skuff.no/livsplanleggeren/)
 - Livsplanleggeren er hovedsiden, og Matplan (`/matplan/`) og Pengeplanleggeren (`/pengeplan/`) er delene for mat og penger.
   `js/meny.js` legger samme meny nederst på alle tre (I dag, Uke, Oppgaver, Mat, Penger, Mer) med antall påminnelser
+  Hva som er festet i menyen (standard I dag, Uke, Oppgaver, Mat, Penger; også Mål, Avtaler, Kalender, Innstillinger; maks 6
+  pluss «Mer») velges i kortet `#lpl-meny-valg` under Mer, som meny.js fyller selv, og lagres per enhet i localStorage `lpl_meny`.
   (`lpl_merke` i `localStorage`). Felles `manifest.webmanifest` (scope `/`) og ikoner i `ikon/`, så den kan legges på hjemskjermen
   som én app. `/livsplan/` sender videre hit. Ønskeliste, Tilbud og Bokstaver er egne sider, lenket fra «Mer».
 - Fanene er adresser (`#idag`, `#uke`, `#kalender`, `#oppgaver`, `#mer`, `#mal`, `#avtaler`, `#innst`). `js/app.js` er kjernen og har

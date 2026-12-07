@@ -133,6 +133,7 @@ function visMerFane() {
     ${flis("/pengeplan/", "💰", "Penger", "Forbruk, budsjett og sparetips")}
   </div>
   ${statistikkKort()}
+  <section class="kort" id="lpl-meny-valg"></section>
   <section class="kort"><h2>Andre sider</h2>
     <ul class="lenker">
       <li><a href="/tilbud/">🏷️ Tilbud <small>Ukens mattilbud med historikk</small></a></li>
