@@ -226,7 +226,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Egne kategorier (`state.egneKat`, id `e_…`): slag `utgift` (forbruk), `utlegg` (telles ikke; «🧾 Utlegg» i Oversikt viser
   lagt ut, fått igjen og til gode over alle måneder) eller `inntekt`. `byggKategorier()` i kategorier.js fyller `KATEGORIER`/`KAT`
   på nytt (utgiftene alfabetisk med «Annet» sist) og kalles fra `migrer()`. «➕ Ny kategori» (`NY_KAT`) finnes i alle
-  kategorilistene og åpner `katSkjema()`; «Egne kategorier» under Legg inn endrer og fjerner (fjerning rydder `t.kat`, regler og budsjett).
+  kategorilistene og åpner `katSkjema()`; kortet «Kategorier» under Legg inn (også lenket fra Transaksjoner) endrer og fjerner alle kategorier.
+  Egne fjernes helt (rydder `t.kat`, regler og budsjett). Innebygde lagres i `state.katEndring[id]` (`navn`, `ikon`, `skjult`);
+  skjulte faller tilbake til «Annet» og kan hentes tilbake. `FASTE_KAT` (annet, inntekt, sparing, intern, utelat) kan bare få nytt navn.
+- Endres kategorien på én rad i Transaksjoner, gjelder det bare den raden, med mindre «Ny kategori gjelder alle fra samme sted»
+  er krysset av (`alleFraSted`, lagret per enhet i localStorage `penger_alle_sted`, standard av).
 - «🚫 Utelat (telles ikke)» (`utelat`, slag `intern`) tar en transaksjon ut av alle tall uten å slette den. Den finnes i
   kategorilistene, som knapp i spørsmålene og i «Velg flere». Spørsmålene viser også egne kategorier som knapper
   (pluss: inntekt og utlegg, minus: forbruk og utlegg).

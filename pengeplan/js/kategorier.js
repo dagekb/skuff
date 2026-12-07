@@ -46,12 +46,18 @@ const EGEN_SLAG = {
   utlegg: { navn: "Utlegg", tekst: "Penger du legger ut og får igjen, f.eks. for jobben. Telles ikke som forbruk. Merk også tilbakebetalingen med samme kategori, så ser du hva du har til gode." },
   inntekt: { navn: "Inntekt", tekst: "Penger inn, f.eks. salg eller ekstrajobb." }
 };
-function byggKategorier(egne) {
+// Disse kan få nytt navn, men ikke fjernes (de trengs i utregningene).
+const FASTE_KAT = ["annet", "inntekt", "sparing", "intern", "utelat"];
+// endring: { id: { navn, ikon, skjult } } for de innebygde kategoriene.
+function byggKategorier(egne, endring) {
+  endring = endring || {};
   const e = (egne || []).map(k => ({ id: k.id, navn: k.navn, ikon: k.ikon || "🏷️", slag: k.slag, fleks: true, egen: true }));
-  const g = id => GRUNNKATEGORIER.find(k => k.id === id);
+  const grunn = GRUNNKATEGORIER.filter(k => !(endring[k.id] && endring[k.id].skjult && !FASTE_KAT.includes(k.id)))
+    .map(k => endring[k.id] ? { ...k, navn: endring[k.id].navn || k.navn, ikon: endring[k.id].ikon || k.ikon } : k);
+  const g = id => grunn.find(k => k.id === id);
   // Utgiftene i alfabetisk rekkefølge med «Annet» sist, så inntekt, utlegg, sparing og «Mellom egne kontoer».
   const abc = l => l.sort((a, b) => a.navn.localeCompare(b.navn, "nb"));
-  const liste = abc(GRUNNKATEGORIER.filter(k => k.slag === "utgift" && k.id !== "annet").concat(e.filter(k => k.slag === "utgift")))
+  const liste = abc(grunn.filter(k => k.slag === "utgift" && k.id !== "annet").concat(e.filter(k => k.slag === "utgift")))
     .concat([g("annet"), g("inntekt")], abc(e.filter(k => k.slag === "inntekt")), abc(e.filter(k => k.slag === "utlegg")), [g("sparing"), g("intern"), g("utelat")]);
   KATEGORIER.length = 0;
   liste.forEach(k => KATEGORIER.push(k));

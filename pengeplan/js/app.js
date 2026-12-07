@@ -66,7 +66,18 @@ function migrer(st) {
   st.hverForSeg = (Array.isArray(st.hverForSeg) ? st.hverForSeg : []).filter(x => typeof x === "string").slice(-500);
   st.egneKat = (Array.isArray(st.egneKat) ? st.egneKat : []).filter(k => k && /^e_[a-z0-9]+$/.test(k.id) && typeof k.navn === "string" && k.navn.trim() && EGEN_SLAG[k.slag])
     .map(k => ({ id: k.id, navn: k.navn.trim().slice(0, 40), ikon: String(k.ikon || "🏷️").slice(0, 8), slag: k.slag }));
-  byggKategorier(st.egneKat);
+  const ke = st.katEndring && typeof st.katEndring === "object" && !Array.isArray(st.katEndring) ? st.katEndring : {};
+  st.katEndring = {};
+  for (const id in ke) {
+    const v = ke[id], g = GRUNNKATEGORIER.find(k => k.id === id);
+    if (!g || !v || typeof v !== "object") continue;
+    const ny = {};
+    if (typeof v.navn === "string" && v.navn.trim() && v.navn.trim() !== g.navn) ny.navn = v.navn.trim().slice(0, 40);
+    if (typeof v.ikon === "string" && v.ikon && v.ikon !== g.ikon) ny.ikon = v.ikon.slice(0, 8);
+    if (v.skjult === true && !FASTE_KAT.includes(id)) ny.skjult = true;
+    if (Object.keys(ny).length) st.katEndring[id] = ny;
+  }
+  byggKategorier(st.egneKat, st.katEndring);
   st.fasteUt = st.fasteUt.filter(x => KAT[x.kat]);
   st.v = 1;
   return st;
@@ -125,7 +136,7 @@ window.addEventListener("hashchange", () => {
 let visMnd = startMnd();
 let utkast = [];                       // filer som er lest, men ikke lagret
 let innMnd = forrigeMnd();             // måneden som legges inn
-let filterKat = "", sok = "", alleFraSted = true;
+let filterKat = "", sok = "", alleFraSted = localStorage.getItem("penger_alle_sted") === "1";   // en endring i Transaksjoner gjelder bare den ene, med mindre man krysser av
 let alleSporsmal = false;              // vis alle spørsmålene, ikke bare de første
 let velger = false, valgte = new Set(); // velg flere transaksjoner i Transaksjoner
 
@@ -179,10 +190,10 @@ function kategori(t) {
   if (t.bk && BK_INTERN.test(t.bk.trim())) return "intern";
   const auto = autoKategori(t.t, t.b, kildeType(t.k));
   if (auto === "annet" && t.bk) {
-    const b = BANKKATEGORI.find(([, re]) => re.test(t.bk));
+    const b = BANKKATEGORI.find(([k, re]) => KAT[k] && re.test(t.bk));
     if (b) return b[0];
   }
-  return auto;
+  return KAT[auto] ? auto : "annet";   // en skjult kategori havner i «Annet»
 }
 
 /* ---------------- Analyse ---------------- */
@@ -741,7 +752,10 @@ const KAT_FORSLAG = [["Utlegg for bedrift", "💼", "utlegg"], ["Utlegg for andr
 
 // Åpner skjemaet for en ny (eller endret) kategori. ferdig(id) kalles når den er lagret.
 function katSkjema(ferdig, endre) {
-  const k = endre ? state.egneKat.find(x => x.id === endre) : null;
+  const g0 = endre && GRUNNKATEGORIER.find(x => x.id === endre);
+  const k = !endre ? null : g0 ? { id: g0.id, navn: KAT[g0.id] ? KAT[g0.id].navn : g0.navn, ikon: KAT[g0.id] ? KAT[g0.id].ikon : g0.ikon, slag: g0.slag, grunn: true }
+    : state.egneKat.find(x => x.id === endre);
+  const ikoner = k && !KAT_IKONER.includes(k.ikon) ? [k.ikon].concat(KAT_IKONER) : KAT_IKONER;
   let d = document.getElementById("katdialog");
   if (d) d.remove();
   d = document.createElement("dialog");
@@ -752,8 +766,9 @@ function katSkjema(ferdig, endre) {
     ${k ? "" : `<div class="kd-forslag">${KAT_FORSLAG.filter(f => !state.egneKat.some(x => x.navn.toLowerCase() === f[0].toLowerCase()))
       .map(f => `<button type="button" class="chip" data-f="${esc(f.join("|"))}">${f[1]} ${esc(f[0])}</button>`).join("")}</div>`}
     <label class="blokk">Navn<input class="felt" name="navn" maxlength="40" required value="${k ? esc(k.navn) : ""}" placeholder="F.eks. Utlegg for bedrift"></label>
-    <fieldset class="kd-ikoner"><legend>Ikon</legend>${KAT_IKONER.map((i, n) => `<label><input type="radio" name="ikon" value="${i}" ${(k ? k.ikon === i : n === 3) ? "checked" : ""}><span>${i}</span></label>`).join("")}</fieldset>
-    <fieldset class="kd-slag"><legend>Hva slags penger?</legend>${Object.entries(EGEN_SLAG).map(([id, v]) => `<label><input type="radio" name="slag" value="${id}" ${(k ? k.slag === id : id === "utgift") ? "checked" : ""}><span><b>${v.navn}</b><small>${esc(v.tekst)}</small></span></label>`).join("")}</fieldset>
+    <fieldset class="kd-ikoner"><legend>Ikon</legend>${ikoner.map((i, n) => `<label><input type="radio" name="ikon" value="${i}" ${(k ? k.ikon === i : n === 3) ? "checked" : ""}><span>${i}</span></label>`).join("")}</fieldset>
+    ${k && k.grunn ? `<p class="svak liten">${g0.navn !== k.navn ? `Opprinnelig navn: ${esc(g0.navn)}. ` : ""}Reglene som setter kategori av seg selv, gjelder fortsatt.</p>` : ""}
+    <fieldset class="kd-slag" ${k && k.grunn ? "hidden" : ""}><legend>Hva slags penger?</legend>${Object.entries(EGEN_SLAG).map(([id, v]) => `<label><input type="radio" name="slag" value="${id}" ${(k ? k.slag === id : id === "utgift") ? "checked" : ""}><span><b>${v.navn}</b><small>${esc(v.tekst)}</small></span></label>`).join("")}</fieldset>
     <div class="knapper"><button type="submit" class="knapp primar" value="lagre">${k ? "Lagre" : "Lag kategori"}</button><button type="button" class="knapp" data-lukk>Avbryt</button></div>
   </form>`;
   document.body.appendChild(d);
@@ -775,13 +790,19 @@ function katSkjema(ferdig, endre) {
     const ikon = (f.querySelector("input[name=ikon]:checked") || {}).value || "🏷️";
     const slag = (f.querySelector("input[name=slag]:checked") || {}).value || "utgift";
     let id;
-    if (k) { Object.assign(k, { navn, ikon, slag }); id = k.id; }
+    if (k && k.grunn) {
+      const v = state.katEndring[k.id] = state.katEndring[k.id] || {};
+      if (navn !== g0.navn) v.navn = navn; else delete v.navn;
+      if (ikon !== g0.ikon) v.ikon = ikon; else delete v.ikon;
+      if (!Object.keys(v).length) delete state.katEndring[k.id];
+      id = k.id;
+    } else if (k) { Object.assign(k, { navn, ikon, slag }); id = k.id; }
     else {
       const finnes = state.egneKat.find(x => x.navn.toLowerCase() === navn.toLowerCase());
       id = finnes ? finnes.id : "e_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
       if (!finnes) state.egneKat.push({ id, navn, ikon, slag });
     }
-    byggKategorier(state.egneKat);
+    byggKategorier(state.egneKat, state.katEndring);
     endringer++;
     d.close();
     lagre();
@@ -793,6 +814,14 @@ function katSkjema(ferdig, endre) {
 }
 
 function fjernKategori(id) {
+  if (GRUNNKATEGORIER.some(g => g.id === id)) {
+    if (FASTE_KAT.includes(id) || !KAT[id]) return;
+    if (!confirm(`Fjerne «${KAT[id].navn}» fra listen? Det som havnet der, havner i «Annet» (du kan velge noe annet for dem). Du kan hente den tilbake under «Kategorier».`)) return;
+    state.katEndring[id] = Object.assign(state.katEndring[id] || {}, { skjult: true });
+    byggKategorier(state.egneKat, state.katEndring);
+    endringer++; lagre(); render();
+    return;
+  }
   const k = state.egneKat.find(x => x.id === id);
   if (!k) return;
   const n = state.trans.filter(t => t.kat === id).length + Object.values(state.regler).filter(v => v === id).length;
@@ -802,15 +831,27 @@ function fjernKategori(id) {
   for (const n in state.regler) if (state.regler[n] === id) delete state.regler[n];
   delete state.budsjett[id];
   state.fasteUt = state.fasteUt.filter(f => f.kat !== id);
-  byggKategorier(state.egneKat);
+  byggKategorier(state.egneKat, state.katEndring);
+  endringer++; lagre(); render();
+}
+function visKategoriIgjen(id) {
+  if (!state.katEndring[id]) return;
+  delete state.katEndring[id].skjult;
+  if (!Object.keys(state.katEndring[id]).length) delete state.katEndring[id];
+  byggKategorier(state.egneKat, state.katEndring);
   endringer++; lagre(); render();
 }
 
+let katKortAapen = false;
 function egneKatKort() {
-  return `<details class="kort egnekat" ${state.egneKat.length ? "" : ""}><summary>Egne kategorier${state.egneKat.length ? ` (${state.egneKat.length})` : ""}</summary>
-    ${state.egneKat.length ? `<ul class="liste">${state.egneKat.map(k => `<li><span>${k.ikon} ${esc(k.navn)} <small class="svak">${EGEN_SLAG[k.slag].navn.toLowerCase()}</small></span>
-      <span class="ek-knapper"><button type="button" class="lenkeknapp" data-a="endreKat" data-k="${k.id}">Endre</button><button type="button" class="lenkeknapp darlig" data-a="fjernKat" data-k="${k.id}">Fjern</button></span></li>`).join("")}</ul>` : `<p class="svak liten">Lag dine egne kategorier, f.eks. «Utlegg for bedrift» eller «Gaver». Du kan også velge «➕ Ny kategori» i listen over kategorier på hver transaksjon.</p>`}
+  const skjulte = GRUNNKATEGORIER.filter(g => state.katEndring[g.id] && state.katEndring[g.id].skjult);
+  const slag = k => k.egen ? EGEN_SLAG[k.slag].navn.toLowerCase() + ", egen" : k.slag === "utgift" ? "" : k.slag === "intern" ? "telles ikke" : k.slag;
+  return `<details class="kort egnekat" id="kategorier" ${katKortAapen ? "open" : ""}><summary>Kategorier</summary>
+    <p class="svak liten">Gi kategoriene nye navn, fjern dem du ikke bruker, eller lag nye, f.eks. «Utlegg for bedrift».</p>
     <div class="knapper"><button type="button" class="knapp" data-a="nyKat">➕ Ny kategori</button></div>
+    <ul class="liste">${KATEGORIER.map(k => `<li><span>${k.ikon} ${esc(k.navn)}${slag(k) ? ` <small class="svak">${slag(k)}</small>` : ""}</span>
+      <span class="ek-knapper"><button type="button" class="lenkeknapp" data-a="endreKat" data-k="${k.id}">Endre</button>${FASTE_KAT.includes(k.id) ? "" : `<button type="button" class="lenkeknapp darlig" data-a="fjernKat" data-k="${k.id}">Fjern</button>`}</span></li>`).join("")}</ul>
+    ${skjulte.length ? `<p class="svak liten">Fjernet fra listen:</p><ul class="liste">${skjulte.map(g => `<li><span>${g.ikon} ${esc(g.navn)}</span><button type="button" class="lenkeknapp" data-a="visKatIgjen" data-k="${g.id}">Hent tilbake</button></li>`).join("")}</ul>` : ""}
   </details>`;
 }
 
@@ -1063,7 +1104,8 @@ function visTrans() {
   <section class="kort filtre">
     <input class="felt" type="search" data-c="sok" placeholder="Søk" value="${esc(sok)}">
     <select class="felt" data-c="filterKat"><option value="">Alle kategorier</option><option value="?" ${filterKat === "?" ? "selected" : ""}>❓ Usikre</option><option value="!" ${filterKat === "!" ? "selected" : ""}>🧠 Husket fra før</option>${katValg(filterKat)}</select>
-    <label class="avkryss"><input type="checkbox" data-c="alleFraSted" ${alleFraSted ? "checked" : ""}> Ny kategori gjelder alle kjøp fra samme sted</label>
+    <label class="avkryss"><input type="checkbox" data-c="alleFraSted" ${alleFraSted ? "checked" : ""}> Ny kategori gjelder alle fra samme sted</label>
+    <button type="button" class="lenkeknapp" data-a="tilKategorier">✏️ Endre kategoriene</button>
   </section>
   <div class="tr-verktoy"><p class="svak liten">${liste.length} transaksjoner · sum ${krPresis(sum)}</p>
     <button type="button" class="knapp liten-knapp" data-a="velger">${velger ? "Ferdig" : "☑️ Velg flere"}</button></div>
@@ -1327,6 +1369,11 @@ document.getElementById("app").addEventListener("click", e => {
   else if (a === "nyKat") katSkjema();
   else if (a === "endreKat") katSkjema(null, b.dataset.k);
   else if (a === "fjernKat") fjernKategori(b.dataset.k);
+  else if (a === "visKatIgjen") visKategoriIgjen(b.dataset.k);
+  else if (a === "tilKategorier") {
+    katKortAapen = true; byttFane("inn");
+    setTimeout(() => { const el = document.getElementById("kategorier"); if (el) el.scrollIntoView({ block: "start" }); }, 50);
+  }
   else if (a === "velger") { velger = !velger; valgte.clear(); render(); }
   else if (a === "velgAlle") {
     const ider = Array.from(document.querySelectorAll("[data-velg]")).map(el => el.dataset.velg);
@@ -1438,7 +1485,7 @@ document.getElementById("app").addEventListener("change", e => {
     }
   }
   else if (c === "filterKat") filterKat = el.value;
-  else if (c === "alleFraSted") alleFraSted = el.checked;
+  else if (c === "alleFraSted") { alleFraSted = el.checked; try { localStorage.setItem("penger_alle_sted", el.checked ? "1" : "0"); } catch (e) {} }
   else if (c === "del") { state.del = el.checked; lagre(); }
   else if (c === "kat") { settKategori(el.dataset.id, el.value); return; }
   else if (c === "svar") { if (el.value) svar(el.dataset.g, el.value); return; }
@@ -1504,6 +1551,8 @@ document.getElementById("app").addEventListener("submit", e => {
     lagre(); render();
   }
 });
+
+document.addEventListener("toggle", e => { if (e.target.id === "kategorier") katKortAapen = e.target.open; }, true);
 
 // Filer kan også slippes på siden.
 document.addEventListener("dragover", e => { if (aktivFane === "inn") e.preventDefault(); });
