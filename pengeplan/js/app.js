@@ -142,6 +142,7 @@ let filterKat = "", sok = "", alleFraSted = localStorage.getItem("penger_alle_st
 let alleSporsmal = false;              // vis alle spørsmålene, ikke bare de første
 let velger = false, valgte = new Set(); // velg flere transaksjoner i Transaksjoner
 let stederAntall = 10;                 // hvor mange steder «Der du brukte mest» viser
+let planEgne = {};                     // beløp man har skrevet inn selv i «Lag budsjett for meg»
 let budsjettModus = null;              // Budsjett-fanen: null (vis), "endre" eller "lag"
 let notatApen = null;                  // transaksjonen som har kommentarfeltet åpent
 
@@ -1223,9 +1224,41 @@ function lagBudsjettPlan(inntekt, spar) {
   return { linjer, sum, kuttet, rest: inntekt - spar - sum, utenData: !g.mnder.length, faste: linjer.filter(l => l.fast).reduce((x, l) => x + l.belop, 0) };
 }
 
+// Forslaget med beløpene man har skrevet inn selv (planEgne) i stedet for de utregnede.
+function planMedEgne(inntekt, spar) {
+  const plan = lagBudsjettPlan(inntekt, spar);
+  plan.linjer.forEach(l => { l.forslag = l.belop; if (planEgne[l.kat] != null) { l.belop = planEgne[l.kat]; l.egen = true; } });
+  for (const k in planEgne) if (KAT[k] && KAT[k].slag === "utgift" && !plan.linjer.some(l => l.kat === k))
+    plan.linjer.push({ kat: k, snitt: null, belop: planEgne[k], forslag: 0, fast: !KAT[k].fleks, egen: true });
+  plan.sum = plan.linjer.reduce((x, l) => x + l.belop, 0);
+  plan.faste = plan.linjer.filter(l => l.fast).reduce((x, l) => x + l.belop, 0);
+  plan.rest = inntekt - spar - plan.sum;
+  return plan;
+}
+
+function planSumHtml(plan, spar, pst) {
+  const kutt = plan.linjer.filter(l => l.snitt != null && l.snitt - l.belop >= 100).sort((a, b) => (b.snitt - b.belop) - (a.snitt - a.belop));
+  const kuttSum = kutt.reduce((x, l) => x + l.snitt - l.belop, 0);
+  let html = `<div class="plan-sum">
+      <div><span>Faste utgifter</span><b>${kr(plan.faste)}</b></div>
+      <div><span>Fleksibelt forbruk</span><b>${kr(plan.sum - plan.faste)}</b><small>ca. ${kr((plan.sum - plan.faste) * 12 / 52)} i uken</small></div>
+      <div><span>Sparing</span><b>${kr(spar)}</b><small>${pst} % av inntekten</small></div>
+      <div class="${plan.rest < 0 ? "darlig" : "bra"}"><span>${plan.rest < 0 ? "Mangler" : "Til overs"}</span><b>${kr(Math.abs(plan.rest))}</b></div>
+    </div>`;
+  if (plan.rest < -100) html += `<p class="advarsel">⚠️ Det går ikke opp. ${Object.keys(planEgne).length ? "Senk noen av beløpene, eller sparebeløpet." : "Senk sparebeløpet, eller se på de faste utgiftene (strøm, forsikring, abonnementer og lån kan ofte reforhandles)."}</p>`;
+  else if (plan.rest > 300) html += `<p class="svak liten">💡 ${kr(plan.rest)} er ikke fordelt. La dem stå som buffer på brukskontoen, eller spar dem også.
+    <button type="button" class="lenkeknapp" data-a="sparRest" data-n="${Math.floor(plan.rest / 100) * 100}">Spar ${kr(Math.floor(plan.rest / 100) * 100)} til</button></p>`;
+  if ((plan.kuttet || Object.keys(planEgne).length) && kuttSum >= 100) html += `<p>Da bruker du ${kr(kuttSum)} mindre i måneden enn nå, mest på ${kutt.slice(0, 3).map(l => `${KAT[l.kat].navn.toLowerCase()} (−${kr(l.snitt - l.belop)})`).join(", ")}.</p>`;
+  return html;
+}
+function planDiff(l) {
+  const d = l.snitt != null ? l.belop - l.snitt : 0;
+  return Math.abs(d) >= 100 && (!l.fast || l.egen) ? `<small class="${d < 0 ? "bra" : "darlig"}">${d < 0 ? "−" : "+"}${kr(Math.abs(d))}</small>` : "";
+}
+
 function planKort() {
   const { inntekt, spar } = planStandard();
-  const plan = inntekt > 0 ? lagBudsjettPlan(inntekt, spar) : null;
+  const plan = inntekt > 0 ? planMedEgne(inntekt, spar) : null;
   const pst = inntekt > 0 ? Math.round(spar / inntekt * 100) : 0;
   let html = `<section class="kort plan">
     <h2>🧮 Lag budsjett for meg</h2>
@@ -1237,23 +1270,15 @@ function planKort() {
     <div class="forslag-rad">${[0, 5, 10, 15, 20].map(p => `<button type="button" data-a="planPst" data-p="${p}" aria-pressed="${inntekt > 0 && pst === p}">${p} %</button>`).join("")}</div>`;
   if (!plan) return html + `<p class="svak">Skriv inn inntekten din, så setter jeg opp budsjettet.</p></section>`;
 
-  const kutt = plan.linjer.filter(l => l.snitt != null && l.snitt - l.belop >= 100).sort((a, b) => (b.snitt - b.belop) - (a.snitt - a.belop));
-  const kuttSum = kutt.reduce((x, l) => x + l.snitt - l.belop, 0);
-  html += `<div class="plan-sum">
-      <div><span>Faste utgifter</span><b>${kr(plan.faste)}</b></div>
-      <div><span>Fleksibelt forbruk</span><b>${kr(plan.sum - plan.faste)}</b><small>ca. ${kr((plan.sum - plan.faste) * 12 / 52)} i uken</small></div>
-      <div><span>Sparing</span><b>${kr(spar)}</b><small>${pst} % av inntekten</small></div>
-      <div class="${plan.rest < 0 ? "darlig" : "bra"}"><span>${plan.rest < 0 ? "Mangler" : "Til overs"}</span><b>${kr(Math.abs(plan.rest))}</b></div>
-    </div>`;
-  if (plan.rest < -100) html += `<p class="advarsel">⚠️ Det går ikke helt opp, selv med kutt. Senk sparebeløpet, eller se på de faste utgiftene (strøm, forsikring, abonnementer og lån kan ofte reforhandles).</p>`;
-  else if (plan.rest > 300) html += `<p class="svak liten">💡 ${kr(plan.rest)} er ikke fordelt. La dem stå som buffer på brukskontoen, eller spar dem også.
-    <button type="button" class="lenkeknapp" data-a="sparRest" data-n="${Math.floor(plan.rest / 100) * 100}">Spar ${kr(Math.floor(plan.rest / 100) * 100)} til</button></p>`;
-  if (plan.kuttet && kuttSum >= 100) html += `<p>For å nå sparemålet bruker du ${kr(kuttSum)} mindre i måneden enn nå, mest på ${kutt.slice(0, 3).map(l => `${KAT[l.kat].navn.toLowerCase()} (−${kr(l.snitt - l.belop)})`).join(", ")}.</p>`;
-  html += `<ul class="plan-liste">${plan.linjer.sort((a, b) => b.belop - a.belop).map(l => {
-    const d = l.snitt != null ? l.belop - l.snitt : 0;
-    return `<li><span>${KAT[l.kat].ikon} ${esc(KAT[l.kat].navn)}${l.snitt != null ? `<small class="svak">snitt ${kr(l.snitt)}${l.fast ? " · fast" : ""}</small>` : ""}</span>
-      <b>${kr(l.belop)}${Math.abs(d) >= 100 && !l.fast ? ` <small class="${d < 0 ? "bra" : "darlig"}">${d < 0 ? "−" : "+"}${kr(Math.abs(d))}</small>` : ""}</b></li>`;
-  }).join("")}</ul>
+  const rad = l => `<li>
+      <span>${KAT[l.kat].ikon} ${esc(KAT[l.kat].navn)}${l.snitt != null ? `<small class="svak">snitt ${kr(l.snitt)}${l.fast ? " · fast" : ""}</small>` : ""}</span>
+      <span class="plan-belop"><input class="felt b-tall ${l.egen ? "egen" : ""}" type="number" inputmode="numeric" min="0" step="100" data-c="planBelop" data-kat="${l.kat}" value="${l.belop || (l.egen ? 0 : "")}" placeholder="0" aria-label="Budsjett for ${esc(KAT[l.kat].navn)}"><span class="plan-diff" data-kat="${l.kat}">${planDiff(l)}</span></span>
+    </li>`;
+  const andre = KATEGORIER.filter(k => k.slag === "utgift" && !plan.linjer.some(l => l.kat === k.id));
+  html += `<div id="plan-sum">${planSumHtml(plan, spar, pst)}</div>
+    <p class="svak liten">Trykk på et beløp for å skrive inn ditt eget. Summene over regnes ut på nytt.${Object.keys(planEgne).length ? ` <button type="button" class="lenkeknapp" data-a="planNullstill">Tilbake til forslaget</button>` : ""}</p>
+    <ul class="plan-liste">${plan.linjer.slice().sort((a, b) => (b.forslag || 0) - (a.forslag || 0)).map(rad).join("")}</ul>
+    ${andre.length ? `<details class="b-andre"><summary>Andre kategorier (${andre.length})</summary><ul class="plan-liste">${andre.map(k => rad({ kat: k.id, snitt: null, belop: 0, fast: !k.fleks })).join("")}</ul></details>` : ""}
     <div class="knapper"><button type="button" class="knapp primar" data-a="brukPlan">✓ Bruk dette budsjettet</button></div>
     ${state.plan ? `<p class="svak liten">Budsjettet ble sist satt opp ${state.plan.laget ? new Date(state.plan.laget + "T12:00:00").toLocaleDateString("nb-NO", { day: "numeric", month: "long" }) : ""}. Lag det på nytt når inntekten eller utgiftene endrer seg.</p>` : ""}
   </section>`;
@@ -1479,13 +1504,13 @@ document.getElementById("app").addEventListener("click", e => {
   }
   else if (a === "sparRest") { planSpar = planStandard().spar + +b.dataset.n; render(); }
   else if (a === "brukPlan") {
-    const { inntekt, spar } = planStandard(), plan = lagBudsjettPlan(inntekt, spar);
+    const { inntekt, spar } = planStandard(), plan = planMedEgne(inntekt, spar);
     state.budsjett = {};
     plan.linjer.forEach(l => { if (l.belop > 0) state.budsjett[l.kat] = l.belop; });
     state.plan = { inntekt, sparing: spar, laget: new Date().toISOString().slice(0, 10) };
-    planInntekt = planSpar = null; budsjettModus = null;
+    planInntekt = planSpar = null; planEgne = {}; budsjettModus = null;
     lagre(); render(); window.scrollTo(0, 0);
-    visToast("Budsjettet er satt opp. Oversikten viser hvordan det går hver måned.");
+    visToast("Budsjettet er satt opp. Trykk «✏️ Endre beløpene» hvis du vil justere noen av tallene.");
   }
   else if (a === "svar") svar(b.dataset.g, b.dataset.kat);
   else if (a === "alleSp") { alleSporsmal = true; render(); }
@@ -1496,6 +1521,7 @@ document.getElementById("app").addEventListener("click", e => {
     state[navn] = state[navn].filter(i => i !== x);
     endringer++; lagre(); render();
   }
+  else if (a === "planNullstill") { planEgne = {}; render(); }
   else if (a === "budsjettModus") { budsjettModus = b.dataset.m || null; render(); window.scrollTo(0, 0); }
   else if (a === "flereSteder") { stederAntall += 10; render(); }
   else if (a === "notat") {
@@ -1576,6 +1602,17 @@ document.getElementById("app").addEventListener("change", e => {
   else if (c === "laertKat") { if (el.value) laertSvar(el.dataset.g, el.value); return; }
   else if (c === "planInntekt") planInntekt = Math.max(0, Math.round(+el.value || 0));
   else if (c === "planSpar") planSpar = Math.max(0, Math.round(+el.value || 0));
+  else if (c === "planBelop") {
+    // Eget beløp i forslaget: regn ut summene på nytt uten å tegne alt (så neste felt beholder fokus).
+    planEgne[el.dataset.kat] = Math.max(0, Math.round(+el.value || 0));
+    el.classList.add("egen");
+    const { inntekt, spar } = planStandard(), plan = planMedEgne(inntekt, spar);
+    const boks = document.getElementById("plan-sum");
+    if (boks) boks.innerHTML = planSumHtml(plan, spar, inntekt > 0 ? Math.round(spar / inntekt * 100) : 0);
+    const l = plan.linjer.find(x => x.kat === el.dataset.kat), d = document.querySelector(`.plan-diff[data-kat="${el.dataset.kat}"]`);
+    if (l && d) d.innerHTML = planDiff(l);
+    return;
+  }
   else if (c === "budsjett") {
     const v = Math.max(0, Math.round(+el.value || 0));
     if (v) state.budsjett[el.dataset.kat] = v; else delete state.budsjett[el.dataset.kat];

@@ -425,3 +425,7 @@ p.tr-notat { cursor: default; }
 .b-andre summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; }
 .b-tilbake { margin: 0 0 10px; }
 .b-merk { margin: -8px 4px 16px; }
+.plan-belop { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: none; }
+.plan-belop small { font-size: .75rem; }
+.plan-liste .felt.b-tall { width: 110px; }
+.felt.b-tall.egen { border-color: var(--accent); }
