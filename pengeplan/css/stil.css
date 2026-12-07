@@ -180,7 +180,6 @@ details.kort > summary { list-style-position: inside; }
 .b-navn { flex: 1; min-width: 0; font-size: .95rem; }
 .b-navn small { display: block; font-size: .76rem; }
 .felt.b-tall { flex: none; width: 110px; text-align: right; }
-.b-tall.over { border-color: var(--darlig); color: var(--darlig); }
 
 /* Skjema */
 .felt { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: 1rem; }
@@ -244,10 +243,7 @@ select.felt { padding: 8px 10px; }
   .fane-oversikt > * { break-inside: avoid; -webkit-column-break-inside: avoid; }
   .fane-oversikt > .kort { display: block; }
   .fane-oversikt > .paminnelse, .fane-oversikt > .mndvelger, .fane-oversikt > .tall3, .fane-oversikt > .velkommen { column-span: all; -webkit-column-span: all; }
-  .fane-budsjett { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 18px; align-items: start; }
-  .fane-budsjett > .plan { grid-column: 1; grid-row: 1 / span 3; }
-  .fane-budsjett > :not(.plan) { grid-column: 2; }
-  .fane-inn, .fane-trans { max-width: 900px; margin: 0 auto; }
+  .fane-inn, .fane-trans, .fane-budsjett { max-width: 900px; margin: 0 auto; }
   .tall3 { gap: 12px; }
 }
 
@@ -408,3 +404,24 @@ p.tr-notat { cursor: default; }
 .tr-notatfelt { margin: 6px 0 0 3.1rem; }
 .tr-notatfelt textarea { width: 100%; font-family: inherit; min-height: 60px; resize: vertical; font-size: 16px; }
 .tr-notatknapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+
+/* Budsjett: status, endre og lag forslag */
+.b-stor { margin: 2px 0 4px; font-size: 1.6rem; font-weight: 700; }
+.b-stor.bra { color: var(--bra); }
+.b-stor.darlig { color: var(--darlig); }
+.b-rader { list-style: none; margin: 12px 0 0; padding: 0; }
+.b-rader li { padding: 10px 0; border-top: 1px solid var(--line); }
+.b-linje { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.b-linje b { white-space: nowrap; font-weight: 600; color: var(--bra); }
+.b-linje b.darlig { color: var(--darlig); }
+.b-spor.tynn { height: 6px; margin: 6px 0 3px; }
+.b-rader small { font-size: .76rem; }
+.b-uten { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+.b-uten p { margin: 0 0 4px; }
+.b-hode { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.b-hode h2 { margin: 0; }
+.b-kr { flex: none; color: var(--muted); font-size: .85rem; margin-left: -4px; }
+.b-andre { margin-top: 10px; }
+.b-andre summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; }
+.b-tilbake { margin: 0 0 10px; }
+.b-merk { margin: -8px 4px 16px; }

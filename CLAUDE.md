@@ -266,6 +266,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   utgifter (ikke `fleks`) beholdes og rundes opp, strøm etter den dyreste av de siste månedene. Mangler det penger til
   sparingen, kuttes de fleksible kategoriene etter hvor mye de kan kuttes (`MIN_ANDEL`). Uten data brukes `MAL_ANDEL` av inntekten.
   `state.plan` = { inntekt, sparing, laget }. Oversikten viser status for budsjettet og sparingen.
+- Budsjett-fanen har tre visninger (`budsjettModus`): status for måneden (standard når det finnes et budsjett: «X kr igjen»,
+  én rad per kategori med budsjett, og «Uten budsjett»), «Endre beløpene» (felt per kategori, «pleier å bruke» = `snittKat()`,
+  ubrukte under «Andre kategorier») og «Lag nytt forslag» (`planKort()`, vises med en gang når det ikke finnes noe budsjett).
 - Samme transaksjon får samme id (kilde, dato, beløp, tekst og løpenummer for like kjøp samme dag), så filer kan legges inn flere ganger.
 - Lagring: `penger_v1` i `localStorage`, og `lager.php?app=penger` når man er logget inn. Transaksjonene er personlige data: aldri
   ekte eksempeldata i repoet.
