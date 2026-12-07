@@ -34,8 +34,11 @@ const UKEDAG = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "
 const UKEDAG_KORT = ["søn", "man", "tir", "ons", "tor", "fre", "lør"];
 const MAANED = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
 // Hvor lang tid en oppgave tar. «min» er det planen regner med.
+// (Nøkkelen «liten» er beholdt for oppgaver som ble laget da 0–1 t var den minste.)
 const STORRELSE = {
-  liten: { navn: "0–1 t", tid: "inntil en time", min: 30 },
+  mini: { navn: "≤ 15 min", tid: "et kvarter eller mindre", min: 15 },
+  halv: { navn: "15–30 min", tid: "inntil en halvtime", min: 30 },
+  liten: { navn: "30–60 min", tid: "inntil en time", min: 45 },
   middels: { navn: "1–2 t", tid: "en til to timer", min: 90 },
   stor: { navn: "2–4 t", tid: "to til fire timer", min: 180 }
 };
@@ -148,6 +151,8 @@ function barnNavn() { return state.innst.barn.trim() || "barnet"; }
 function nyId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function spre(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function finnOppgave(id) { return state.oppgaver.find(o => o.id === id); }
+// Oppgaver på inntil en time kan gjøres på dager med barnet.
+function kortOppgave(o) { return o.str === "mini" || o.str === "halv" || o.str === "liten"; }
 function minutter(o) { return (STORRELSE[o.str] || STORRELSE.middels).min; }
 function tidTekst(m) { return m === 0 ? "ingen tid" : m < 60 ? m + " min" : (m % 60 ? (m / 60).toFixed(1).replace(".", ",") : m / 60) + " t"; }
 
@@ -273,7 +278,7 @@ function lagPlan() {
   function kan(o, dg, tvang) {
     if (dg.st.borte || dg.hoppet.includes(o.id)) return false;
     if (o.neste && dg.iso < o.neste) return false;
-    if (dg.st.barn && o.str !== "liten") return false;
+    if (dg.st.barn && !kortOppgave(o)) return false;
     if (o.sted === "ute" && harVaer && dg.fint !== true) return false;
     if (tvang) return true;
     if (dg.oppg.length >= maksFor(dg)) return false;
@@ -331,7 +336,7 @@ function grunnFor(o, dager, harVaer) {
   const sist = dager[dager.length - 1].iso;
   if (o.neste && o.neste > sist) return "Neste gang " + dagTekst(fraIso(o.neste));
   if (o.sted === "ute" && harVaer) return "Venter på fint vær";
-  if (o.str !== "liten" && dager.every(dg => dg.st.borte || dg.st.barn)) return "Venter på en dag uten " + barnNavn();
+  if (!kortOppgave(o) && dager.every(dg => dg.st.borte || dg.st.barn)) return "Venter på en dag uten " + barnNavn();
   return "Ikke plass de neste to ukene";
 }
 
@@ -660,7 +665,7 @@ function visIdag() {
       </li>`).join("") + `</ul>`;
     // Mer å ta av
     const mer = state.oppgaver.filter(o => !o.ferdig && o.gjort !== dg.iso && plan.plassert[o.id] !== 0)
-      .filter(o => !(dg.st.barn && o.str !== "liten") && !(o.sted === "ute" && vaer.status === "ok" && dg.fint !== true))
+      .filter(o => !(dg.st.barn && !kortOppgave(o)) && !(o.sted === "ute" && vaer.status === "ok" && dg.fint !== true))
       .sort((a, b) => (plan.plassert[a.id] ?? 99) - (plan.plassert[b.id] ?? 99)).slice(0, 5);
     if (mer.length) {
       liste += `<button type="button" class="lenkeknapp" data-a="mer" aria-expanded="${visMer}">${visMer ? "Skjul" : "Har du tid til mer?"}</button>`;
@@ -764,13 +769,13 @@ function visOppgaver() {
     <form id="oppgaveskjema" autocomplete="off">
       <input class="felt" name="tekst" maxlength="120" placeholder="Hva må gjøres? F.eks. «Vaske badet»" value="${esc(s.tekst)}" required>
       <div class="rad">${radio("sted", "inne", "🏠 Inne", s.sted !== "ute")}${radio("sted", "ute", "🌳 Ute", s.sted === "ute")}</div>
-      <div class="rad">${Object.keys(STORRELSE).map(k => radio("str", k, `${STORRELSE[k].navn}<small>${STORRELSE[k].tid}</small>`, s.str === k)).join("")}</div>
+      <div class="rad">${Object.keys(STORRELSE).map(k => radio("str", k, STORRELSE[k].navn, s.str === k)).join("")}</div>
       <div class="rad felter">
         <label>Frist <input class="felt" type="date" name="frist" value="${esc(s.frist)}"></label>
         <label>Gjentas <select class="felt" name="gjenta">${Object.keys(GJENTA).map(k => `<option value="${k}" ${+k === +s.gjenta ? "selected" : ""}>${GJENTA[k]}</option>`).join("")}</select></label>
       </div>
       <label class="avkryss"><input type="checkbox" name="viktig" ${s.viktig ? "checked" : ""}> ⭐ Viktig (kommer først)</label>
-      <p class="svak liten">Oppgaver på 0–1 t kan gjøres på dager med ${esc(barnNavn())}. Uteoppgaver legges på dager med fint vær.</p>
+      <p class="svak liten">Oppgaver på inntil en time kan gjøres på dager med ${esc(barnNavn())}. Uteoppgaver legges på dager med fint vær.</p>
       <div class="knapper">
         <button type="submit" class="knapp primar">${s.id ? "Lagre endringen" : "➕ Legg til"}</button>
         ${s.id ? `<button type="button" class="knapp" data-a="avbryt">Avbryt</button>` : ""}
@@ -987,7 +992,7 @@ function visInnst() {
     <div class="tidrad"><span>Helg</span>${tidvalg("helg")}</div>
     <div class="tidrad"><span>Dager med ${esc(barnNavn())}</span>${tidvalg("barn")}</div>
     <div class="tidrad"><span>Flest oppgaver per dag</span><select class="felt" data-c="maks">${[1, 2, 3, 4, 5].map(n => `<option ${n === i.maks ? "selected" : ""}>${n}</option>`).join("")}</select></div>
-    <p class="svak liten">Planen regner en oppgave på 0–1 t som en halvtime, 1–2 t som halvannen time og 2–4 t som tre timer. Dager med ${esc(barnNavn())} får bare oppgaver på 0–1 t, og høyst to.</p>
+    <p class="svak liten">Planen regner «≤ 15 min» som et kvarter, «15–30 min» som en halvtime, «30–60 min» som tre kvarter, 1–2 t som halvannen time og 2–4 t som tre timer. Med 30 minutter får du altså én oppgave på 15–30 min eller to under 15 min. Dager med ${esc(barnNavn())} får bare oppgaver på inntil en time, og høyst to.</p>
   </section>
   <section class="kort">
     <h2>Matplan</h2>

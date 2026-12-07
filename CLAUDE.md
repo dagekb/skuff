@@ -158,10 +158,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Livsplanleggeren (skuff.no/livsplanleggeren/)
 - Livsplanleggeren er hovedsiden, og Matplan (`/matplan/`) og Pengeplanleggeren (`/pengeplan/`) er delene for mat og penger.
   `js/meny.js` legger samme meny nederst på alle tre (I dag, Uke, Oppgaver, Mat, Penger, Mer) med antall påminnelser
-  Hva som er festet i menyen (standard I dag, Uke, Oppgaver, Mat, Penger; også Mål, Avtaler, Kalender, Innstillinger; maks 6
-  pluss «Mer») velges i kortet `#lpl-meny-valg` under Mer, som meny.js fyller selv, og lagres per enhet i localStorage `lpl_meny`.
   (`lpl_merke` i `localStorage`). Felles `manifest.webmanifest` (scope `/`) og ikoner i `ikon/`, så den kan legges på hjemskjermen
   som én app. `/livsplan/` sender videre hit. Ønskeliste, Tilbud og Bokstaver er egne sider, lenket fra «Mer».
+  Hva som er festet i menyen (standard I dag, Uke, Oppgaver, Mat, Penger; også Mål, Avtaler, Kalender, Innstillinger; maks 6
+  pluss «Mer») velges i kortet `#lpl-meny-valg` under Mer, som meny.js fyller selv, og lagres per enhet i localStorage `lpl_meny`.
 - Fanene er adresser (`#idag`, `#uke`, `#kalender`, `#oppgaver`, `#mer`, `#mal`, `#avtaler`, `#innst`). `js/app.js` er kjernen og har
   registrene `FANER`, `TITLER`, `HANDLING` (`data-a`), `ENDRING` (`data-c`) og `SKJEMA` (skjema-id). Modulene lastes etter app.js
   og fyller dem: `paminnelser.js` (smarte påminnelser og sesongforslag), `avtaler.js` (avtaler og bursdager), `vaner.js` (vaner
@@ -187,7 +187,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Planlegger resten av uken og de to neste hele ukene (`antallDager()`, til og med søndag; på mandager 14 dager): oppgaver (inne/ute, 0–1/1–2/2–4 t = 30/90/180 min, frist, gjentakelse, viktig) fordeles
   etter tid per dag (hverdag/helg/dag med barnet), værmeldingen og når man har barnet eller er borte. Uteoppgaver bare på
   dager med opphold, minst 2 grader og lite vind (`erFint()`); dager med barnet bare små oppgaver, høyst to. Se `lagPlan()`.
-- Størrelse på oppgaver (`STORRELSE`): 0–1 t, 1–2 t og 2–4 t (nøklene liten/middels/stor), som planen regner som 30/90/180 min.
+- Størrelse på oppgaver (`STORRELSE`): under 15 min, 15–30 min, 30–60 min, 1–2 t og 2–4 t (nøklene mini/halv/liten/middels/stor),
+  som planen regner som 15/30/45/90/180 min. `kortOppgave()` (inntil en time) kan legges på dager med barnet.
 - «Legg til mange på en gang» (`masseKort()` i Oppgaver): én oppgave per linje, felles inne/ute, og tid for hver (`masse.str`,
   med «Alle» som standard). Det som alt står på listen hoppes over. Listen tegnes på nytt bare ved «input» (`masseOppdater()`). En lenke kan fylle ut listen: `/livsplanleggeren/?nye=<linjer>&sted=inne&str=stor` (fjernes fra
   adressen med en gang; brukeren trykker selv «Legg til», så dataene er hentet fra databasen først).

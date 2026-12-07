@@ -13,27 +13,27 @@
    ============================================================ */
 const FORSLAGBANK = [
   { navn: "Kjøkken", ikon: "🍳", liste: [
-    ["Vaske kjøleskapet", "inne", "liten", 30], ["Rengjøre stekeovnen", "inne", "middels", 0], ["Avkalke kaffetrakteren", "inne", "liten", 30],
+    ["Vaske kjøleskapet", "inne", "liten", 30], ["Rengjøre stekeovnen", "inne", "middels", 0], ["Avkalke kaffetrakteren", "inne", "halv", 30],
     ["Rense filteret i kjøkkenviften", "inne", "liten", 30], ["Rense filteret i oppvaskmaskinen", "inne", "liten", 30],
     ["Tørke av kjøkkenskapene", "inne", "middels", 0], ["Rydde og sortere matskapet", "inne", "middels", 0], ["Avrime fryseren", "inne", "middels", 0],
-    ["Vaske mikrobølgeovnen", "inne", "liten", 0], ["Slipe knivene", "inne", "liten", 0], ["Rydde krydderhylla", "inne", "liten", 0],
-    ["Sjekke datoer i fryseren", "inne", "liten", 0], ["Vaske søppelbøtta", "inne", "liten", 30], ["Rengjøre platetoppen grundig", "inne", "liten", 0]
+    ["Vaske mikrobølgeovnen", "inne", "liten", 0], ["Slipe knivene", "inne", "halv", 0], ["Rydde krydderhylla", "inne", "liten", 0],
+    ["Sjekke datoer i fryseren", "inne", "halv", 0], ["Vaske søppelbøtta", "inne", "liten", 30], ["Rengjøre platetoppen grundig", "inne", "liten", 0]
   ] },
   { navn: "Bad", ikon: "🛁", liste: [
-    ["Vaske badet", "inne", "middels", 7], ["Rense sluket", "inne", "liten", 30], ["Vaske dusjveggen", "inne", "liten", 14],
+    ["Vaske badet", "inne", "middels", 7], ["Rense sluket", "inne", "halv", 30], ["Vaske dusjveggen", "inne", "liten", 14],
     ["Avkalke dusjhodet", "inne", "liten", 0], ["Rydde baderomsskapet", "inne", "liten", 0], ["Sjekke silikonfugene", "inne", "liten", 0],
-    ["Vaske toalettet grundig", "inne", "liten", 7], ["Skifte håndklær", "inne", "liten", 7], ["Vaske fliser og fuger", "inne", "middels", 0],
+    ["Vaske toalettet grundig", "inne", "liten", 7], ["Skifte håndklær", "inne", "mini", 7], ["Vaske fliser og fuger", "inne", "middels", 0],
     ["Rengjøre vifta på badet", "inne", "liten", 0]
   ] },
   { navn: "Rengjøring", ikon: "🧽", liste: [
-    ["Støvsuge hele huset", "inne", "middels", 7], ["Vaske gulv", "inne", "middels", 7], ["Tørke støv", "inne", "liten", 7],
+    ["Støvsuge hele huset", "inne", "middels", 7], ["Vaske gulv", "inne", "middels", 7], ["Tørke støv", "inne", "halv", 7],
     ["Vaske vinduer inne", "inne", "middels", 0], ["Vaske lister og dørkarmer", "inne", "middels", 0], ["Støvsuge sofaen", "inne", "liten", 0],
-    ["Vaske lamper og taklamper", "inne", "liten", 0], ["Rengjøre ventilene", "inne", "liten", 0], ["Vaske dørhåndtak og brytere", "inne", "liten", 0],
+    ["Vaske lamper og taklamper", "inne", "liten", 0], ["Rengjøre ventilene", "inne", "liten", 0], ["Vaske dørhåndtak og brytere", "inne", "halv", 0],
     ["Vaske putetrekk og pledd", "inne", "middels", 0], ["Rense teppene", "inne", "middels", 0], ["Støvsuge under sengene", "inne", "liten", 0],
     ["Vaske gardinene", "inne", "middels", 0], ["Vaske inngangsparti og gang", "inne", "liten", 0]
   ] },
   { navn: "Soverom og klær", ikon: "🛏️", liste: [
-    ["Skifte sengetøy", "inne", "liten", 14], ["Lufte dyner og puter", "inne", "liten", 0], ["Vaske dyner og puter", "inne", "middels", 0],
+    ["Skifte sengetøy", "inne", "liten", 14], ["Lufte dyner og puter", "inne", "mini", 0], ["Vaske dyner og puter", "inne", "middels", 0],
     ["Rydde garderoben", "inne", "middels", 0], ["Sortere klær til gjenbruk", "inne", "middels", 0], ["Bytte til vinterklær", "inne", "middels", 0],
     ["Bytte til sommerklær", "inne", "middels", 0], ["Stryke klær", "inne", "liten", 0], ["Snu madrassen", "inne", "liten", 0],
     ["Rydde nattbordet", "inne", "liten", 0], ["Sy på knapper og fikse klær", "inne", "liten", 0], ["Pusse sko", "inne", "liten", 0]
