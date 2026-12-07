@@ -217,15 +217,28 @@ async function hentNorgesgruppen(side, kjede, dato) {
     if (!(await mer.count())) break;
     const antall = await side.locator(RAD).count();
     await mer.scrollIntoViewIfNeeded().catch(() => {});
-    await mer.click({ timeout: 10000 }).catch(() => {});
-    const kom = await side.waitForFunction(([sel, n]) => document.querySelectorAll(sel).length > n, [RAD, antall], { timeout: 15000 }).then(() => true, () => false);
+    // Noe kan ligge over knappen (en dialog eller et banner). Da trykkes den med JavaScript i stedet.
+    if (forsøk === 0) await mer.click({ timeout: 10000 }).catch(() => mer.evaluate(b => b.click()).catch(() => {}));
+    else { await side.keyboard.press('Escape').catch(() => {}); await mer.evaluate(b => b.click()).catch(() => {}); }
+    const kom = await side.waitForFunction(([sel, n]) => document.querySelectorAll(sel).length > n, [RAD, antall], { timeout: 20000 }).then(() => true, () => false);
     if (kom) { forsøk = 0; continue; }
-    if (++forsøk >= 3) break;
-    await side.waitForTimeout(2000);
+    if (++forsøk >= 4) break;
+    await side.waitForTimeout(3000);
   }
   // En halv liste skal ikke lagres som om resten av tilbudene var over.
   const funnet = await side.locator(RAD).count();
-  if (ventet && funnet < ventet * 0.9) throw new Error(`fikk bare ${funnet} av ${ventet} varer`);
+  if (ventet && funnet < ventet * 0.9) {
+    // Skriv hva som var i veien, så det er lettere å finne ut av neste gang.
+    const hva = await side.evaluate(() => {
+      const b = [...document.querySelectorAll('button')].find(x => /vis flere/i.test(x.textContent));
+      if (!b) return 'fant ingen «Vis flere»-knapp';
+      const r = b.getBoundingClientRect(), over = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      const dialog = document.querySelector('[role="dialog"], dialog[open], [aria-modal="true"]');
+      return `knapp ${b.disabled ? 'deaktivert' : 'aktiv'}, ${Math.round(r.width)}×${Math.round(r.height)}; øverst: ${over ? (over.tagName + '.' + String(over.className).slice(0, 60)) : 'ingenting'}` +
+        (dialog ? `; dialog: ${dialog.textContent.trim().slice(0, 120)}` : '');
+    }).catch(e => 'ukjent (' + e.message + ')');
+    throw new Error(`fikk bare ${funnet} av ${ventet} varer (${hva})`);
+  }
   const raa = await side.evaluate(sel => [...document.querySelectorAll(sel)].map(li => {
     const t = s => (li.querySelector(s) ? li.querySelector(s).textContent : '');
     return {
