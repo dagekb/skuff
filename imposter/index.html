@@ -44,7 +44,16 @@ h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:4px 14px;border-radius:99px;border:3px solid var(--line);background:transparent;font-weight:700}
 .chip[aria-pressed=true]{background:var(--teal);color:#fff}
-.names{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.names{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:8px;border-radius:14px;background:var(--card);position:relative}
+.row.drag{z-index:2;box-shadow:0 8px 18px rgba(0,0,0,.25);transition:none}
+.grip{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;touch-action:none;cursor:grab;color:var(--soft)}
+.grip svg{width:22px;height:22px;fill:currentColor}
+.row.drag .grip{cursor:grabbing}
+.nr{flex:none;width:1.4em;font-weight:800;text-align:center}
+.order{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0}
+.order span{padding:2px 10px;border-radius:99px;border:2px solid var(--line);font-weight:700}
+.order span.f{background:var(--teal);color:#fff}
 .names input{font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
 .tog{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
 .tog input{width:26px;height:26px;accent-color:var(--teal)}
@@ -85,7 +94,8 @@ h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
   <div class="box">
     <p class="lbl">Antall spillere</p>
     <div class="step"><button id="pMinus" aria-label="Færre spillere">−</button><output id="pNum">4</output><button id="pPlus" aria-label="Flere spillere">+</button></div>
-    <p class="lbl" style="margin-top:14px">Navn <span class="small">(valgfritt)</span></p>
+    <p class="lbl" style="margin-top:14px">Navn og rekkefølge <span class="small">(valgfritt)</span></p>
+    <p class="small" style="margin-bottom:8px">Dra i ⠿ for å bytte rekkefølge. Dere sier ord i denne rekkefølgen, og den som begynner trekkes tilfeldig.</p>
     <div class="names" id="names"></div>
   </div>
 
@@ -156,8 +166,9 @@ h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
     <p style="margin:0">Gå rundt i ringen. Hver person sier <b>ett ord</b> som har med det hemmelige ordet å gjøre – uten å røpe det. <span id="howEnd"></span></p>
   </div>
   <div class="box" style="text-align:center">
-    <p class="small">Denne gangen begynner</p>
-    <p style="font-size:38px;font-weight:800;margin:0;line-height:1.1" id="first"></p>
+    <p class="small">Tilfeldig valgt: denne gangen begynner</p>
+    <p style="font-size:38px;font-weight:800;margin:0 0 10px;line-height:1.1" id="first"></p>
+    <p class="order" id="order"></p>
   </div>
   <div class="box" id="timerBox" style="text-align:center">
     <p class="small">Tid igjen</p>
@@ -219,7 +230,8 @@ function drawSetup(){
   S.imps=Math.min(S.imps,maxImp());
   $("pNum").value=$("pNum").textContent=S.players;
   $("iNum").value=$("iNum").textContent=S.imps;
-  $("names").innerHTML=Array.from({length:S.players},(_,i)=>`<input data-i="${i}" placeholder="Spiller ${i+1}" value="${esc(S.names[i]||"")}" maxlength="16" aria-label="Navn på spiller ${i+1}">`).join("");
+  S.names=Array.from({length:Math.max(S.players,S.names.length)},(_,i)=>S.names[i]||"");
+  $("names").innerHTML=Array.from({length:S.players},(_,i)=>`<div class="row" data-i="${i}"><button class="grip" type="button" aria-label="Flytt ${esc(nameOf(i))} (bruk piltastene)"><svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg></button><span class="nr">${i+1}</span><input data-i="${i}" placeholder="Spiller ${i+1}" value="${esc(S.names[i])}" maxlength="16" aria-label="Navn på spiller ${i+1}"></div>`).join("");
   $("cats").innerHTML=Object.keys(W).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${S.cats.has(c)}">${c}</button>`).join("");
   $("allCats").textContent=S.cats.size===Object.keys(W).length?"Fjern alle":"Velg alle";
   $("hint").checked=S.hint;
@@ -234,6 +246,42 @@ $("pPlus").onclick=()=>{if(S.players<12){S.players++;drawSetup();save()}};
 $("iMinus").onclick=()=>{if(S.imps>1){S.imps--;drawSetup();save()}};
 $("iPlus").onclick=()=>{if(S.imps<maxImp()){S.imps++;drawSetup();save()}};
 $("names").oninput=e=>{const i=+e.target.dataset.i;S.names[i]=e.target.value;save()};
+// Dra navnene for å endre rekkefølgen. Tomme navn får navnet de hadde («Spiller 2») så de ikke bytter navn.
+function fyllTomme(){for(let i=0;i<S.players;i++)if(!(S.names[i]||"").trim())S.names[i]="Spiller "+(i+1)}
+function flytt(fra,til){fyllTomme();const[x]=S.names.splice(fra,1);S.names.splice(til,0,x);save();drawSetup()}
+let D=null;
+$("names").addEventListener("pointerdown",e=>{
+  const g=e.target.closest(".grip");if(!g)return;
+  e.preventDefault();const row=g.closest(".row");
+  g.setPointerCapture(e.pointerId);
+  D={row,g,id:e.pointerId,y:e.clientY,start:e.clientY};row.classList.add("drag");
+});
+$("names").addEventListener("pointermove",e=>{
+  if(!D||e.pointerId!==D.id)return;
+  const box=$("names"),rows=[...box.children];
+  for(const r of rows){
+    if(r===D.row)continue;const b=r.getBoundingClientRect(),mid=b.top+b.height/2,me=D.row.getBoundingClientRect();
+    const før=D.row.offsetTop;
+    if(e.clientY<mid&&me.top>b.top){box.insertBefore(D.row,r)}
+    else if(e.clientY>mid&&me.top<b.top){box.insertBefore(D.row,r.nextSibling)}
+    else continue;
+    D.start+=D.row.offsetTop-før;break;
+  }
+  D.row.style.transform=`translateY(${e.clientY-D.start}px)`;
+});
+function slipp(e){
+  if(!D||e.pointerId!==D.id)return;
+  const ny=[...$("names").children].map(r=>+r.dataset.i);D.row.style.transform="";D.row.classList.remove("drag");D=null;
+  if(ny.some((v,i)=>v!==i)){fyllTomme();S.names=ny.map(i=>S.names[i]).concat(S.names.slice(S.players));save()}
+  drawSetup();
+}
+$("names").addEventListener("pointerup",slipp);
+$("names").addEventListener("pointercancel",slipp);
+$("names").addEventListener("keydown",e=>{
+  const g=e.target.closest(".grip");if(!g)return;const i=+g.closest(".row").dataset.i;
+  const til=e.key==="ArrowUp"?i-1:e.key==="ArrowDown"?i+1:-1;
+  if(til<0||til>=S.players)return;e.preventDefault();flytt(i,til);$("names").children[til].querySelector(".grip").focus();
+});
 $("cats").onclick=e=>{const c=e.target.dataset.c;if(!c)return;S.cats.has(c)?S.cats.delete(c):S.cats.add(c);drawSetup();save()};
 $("allCats").onclick=()=>{S.cats=S.cats.size===Object.keys(W).length?new Set():new Set(Object.keys(W));drawSetup();save()};
 $("hint").onchange=e=>{S.hint=e.target.checked;save()};
@@ -295,6 +343,7 @@ $("rNext").onclick=()=>{R.step++;drawRound()};
 function startPlay(){
   stopTimer();
   $("first").textContent=nameOf(R.first);
+  $("order").innerHTML=Array.from({length:S.players},(_,k)=>{const i=(R.first+k)%S.players;return`<span class="${k?"":"f"}">${esc(nameOf(i))}</span>`}).join("→");
   $("timerBox").hidden=S.mode!=="tid";$("roundBox").hidden=S.mode!=="runder";
   $("howEnd").textContent={fri:"Når dere er klare, stemmer dere på hvem dere tror er imposteren.",tid:"Start klokka. Når tiden er ute, stemmer dere på hvem dere tror er imposteren.",runder:"Etter "+S.rounds+(S.rounds===1?" runde":" runder")+" stemmer dere på hvem dere tror er imposteren."}[S.mode];
   left=S.mins*60;drawClock();$("tDone").hidden=true;$("tGo").hidden=false;$("tGo").textContent="Start tiden";
