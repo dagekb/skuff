@@ -308,3 +308,14 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Stopp-dans lager musikken selv med Web Audio (ingen lydfiler). Hva er jeg? bruker `deviceorientation`
   (iOS spør om lov ved start), med trykk som reserve.
 - Innholdet skal passe for barn: ingen flaue eller skumle spørsmål og oppdrag, og ingen kjente figurer med opphavsrett.
+
+## Spill 18+ (skuff.no/spill/18-pluss/)
+- Drikkeleker for voksne, med egen portal. Lenkes fra forsiden av skuff.no, men aldri fra barneportalen `/spill/`.
+- Spillene: `jeg-har-aldri/`, `kaos/`, `pekeleken/`, `sannhet-eller-drikk/`, `dette-eller-det/`, `bomben/` og `kongens-kopp/`.
+  Bruker `felles.css`/`felles.js` fra `/spill/`, med mørkt utseende som overstyrer temaet (ingen temabryter).
+- `spill/18-pluss/voksen.js` lastes i `<head>` på alle sidene: aldersbekreftelse (`v-18` i localStorage, «under 18» sender til
+  `/spill/`), og `V` med «krydret»-valget (`v-krydret`, gjelder alle spillene), `V.filtrer()` og `V.stokk()`.
+- Innholdet står i hvert spill som lister. Linjer som starter med `!` er «krydret» (flørt og dating) og vises bare når
+  det er slått på. Kaos-kort bruker `{a}` og `{b}` for tilfeldige spillernavn (felles liste `v-spillere`).
+- Tonen: morsomt og inkluderende, aldri grovt, seksuelt eksplisitt, nedverdigende eller farlig. Slurker, ikke shots,
+  og hver side har linjen om å drikke ansvarlig.

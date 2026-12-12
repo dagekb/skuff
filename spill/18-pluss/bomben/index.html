@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bomben</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f1630">
+<script src="/tema.js"></script>
+<script src="/spill/18-pluss/voksen.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/spill/felles.css">
+<style>
+:root{--bg:#1f1630;--aksent:#f72585}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){--bg:#1d1a2f}}
+:root[data-tema="mork"]{--bg:#1d1a2f}
+
+:root,:root[data-tema],:root:not([data-tema="lys"]){color-scheme:dark;--bg:#1f1630;--card:#2e2346;--ink:#fff4d6;--soft:#cfc3e6;--line:#fff4d6}
+@media (prefers-color-scheme:light){:root:not([data-tema]){--bg:#1f1630}}
+body{background:var(--bg)}
+.tema{display:none}
+.ansvar{text-align:center;font-size:13px;color:var(--soft);margin:6px 0 0}
+.kort18{flex:1;min-height:46vh;border:3px solid var(--line);border-radius:26px;background:var(--card);box-shadow:0 6px 0 var(--aksent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;gap:12px;cursor:pointer;user-select:none;-webkit-user-select:none;color:var(--ink);width:100%;font:inherit}
+.kort18 .merke{margin:0;padding:3px 14px;border-radius:99px;background:var(--aksent);color:#fff;font-weight:800;font-size:17px}
+.kort18 .tekst{font-size:clamp(26px,7.6vw,40px);font-weight:800;line-height:1.15;margin:0}
+.kort18 .regel{margin:0;color:var(--soft);font-weight:600}
+.teller{text-align:center;color:var(--soft);font-size:14px;margin:0}
+.chip[aria-pressed=true]{background:var(--aksent)}
+.tog input{accent-color:var(--aksent)}
+
+.bomb{font-size:84px;line-height:1;transition:transform .08s}
+.bomb.puls{transform:scale(1.12)}
+.kort18.boom{background:#e63946;color:#fff}
+.kort18.boom .regel{color:#fff}
+
+</style>
+</head>
+<body>
+<main>
+<div class="topp" id="topp">
+  <a class="tilbake" href="/spill/18-pluss/">← Spill 18+</a>
+  <button class="tema" type="button" data-temabryter hidden>
+    <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div>
+<div class="hero"><div class="ikon" aria-hidden="true">💣</div><div><h1>Bomben</h1><p class="lead">Si et ord i kategorien og send mobilen videre – før den smeller!</p></div></div>
+<section class="screen on" id="s-oppsett">
+  <div class="box"><p class="lbl">Slik spiller dere</p><p style="margin:0">Appen viser en kategori. Den som holder mobilen, sier noe som passer – og sender den videre. Bomben smeller når som helst. Den som holder mobilen da, drikker!</p></div>
+  <div class="box"><p class="lbl">Hvor lang lunte?</p>
+    <div class="chips" id="lunte"><button class="chip" data-l="kort">Kort (10–25 sek)</button><button class="chip" data-l="vanlig">Vanlig (20–45 sek)</button><button class="chip" data-l="lang">Lang (40–80 sek)</button></div>
+    <p class="small" id="antall" style="margin-top:6px"></p></div>
+  <button class="big" id="start">Tenn lunta</button>
+</section>
+<section class="screen" id="s-spill">
+  <button class="kort18 bombe" id="kort"><div class="bomb" id="bomb">💣</div><p class="merke">Kategori</p><p class="tekst" id="kat"></p><p class="regel" id="hint">Si noe – og send mobilen videre!</p></button>
+  <div class="rad"><button class="big alt" id="stopp">Avslutt</button><button class="big" id="nyKat">Ny kategori</button></div>
+</section><p class="ansvar">Drikk ansvarlig 💧 Slurker, ikke shots – og alkoholfritt teller like mye.</p>
+</main>
+
+<script src="/spill/felles.js"></script>
+<script>
+{
+const BOMBE=["Ølmerker", "Typer drinker", "Ting man finner i en bar", "Cocktails", "Vinland", "Ting du sier når du er full", "Ting man gjør på nachspiel", "Partysanger", "Norske artister", "Utenlandske artister", "Filmer med Tom Hanks", "Disney-filmer", "TV-serier", "Realityprogrammer", "Norske kjendiser", "Fotballag", "Idretter i OL", "Ting man tar med på hytta", "Ting i et kjøkken", "Bilmerker", "Klesmerker", "Mobilapper", "Sosiale medier", "Hovedsteder", "Land i Europa", "Land i Afrika", "Byer i Norge", "Fylker i Norge", "Øyer", "Ting som er røde", "Ting som er runde", "Frukt", "Grønnsaker", "Pizzatopping", "Snacks", "Godteri", "Ost", "Frokostmat", "Ting man finner på stranda", "Ting man kan gjøre i sengen (snille!)", "Superhelter", "Disney-prinsesser", "Harry Potter-ting", "Ting i et klasserom", "Fag på skolen", "Yrker", "Dyr i skogen", "Dyr på bondegården", "Havdyr", "Fugler", "Hunderaser", "Kroppsdeler", "Ting du finner i en veske", "Ting du finner på et bad", "Juleting", "Påsketing", "Sommerting", "Ting som lukter godt", "Ting som lukter vondt", "Musikkinstrumenter", "Ting med hjul", "Ting som flyr", "Ting som er kalde", "Ting som er varme", "Kortspill", "Brettspill", "Videospill", "Merker i dagligvarebutikken", "Kjeder i Norge", "Ting man kjøper på IKEA", "Hobbyer", "Ting man sier til en hund", "Ord som rimer på «øl»", "Ord som rimer på «fest»", "Ord som starter på «S»", "Ord som starter på «B»", "Ord som starter på «K»", "Ord som slutter på «-ing»", "Banneord på andre språk (snille)", "Kjente norske sitater og uttrykk", "Ting man roper på en konsert", "Ting man gjør på fylla", "Ting man angrer på dagen etter", "Unnskyldninger for å gå hjem", "Ting du finner i et kjøleskap", "Krydder", "Kaffedrikker", "Brusmerker", "Sjokolademerker", "Is-typer", "Retter fra Italia", "Retter fra Asia", "Ting man ser på Netflix", "Skuespillere", "Kjente band", "Kjente par", "Ting i en hage", "Verktøy", "Møbler", "Ting som går i stykker", "Ting man kan drikke av", "Ting man tar på seg om vinteren", "Ting du må ha med på festival", "Ting som er klissete", "Ting som er gule", "Ting som er grønne", "Planeter og ting i verdensrommet", "Kjente bygninger", "Ting med vinger", "Ting man ser på en flyplass", "Følelser", "Ting man sier på første date", "Datingapper og hva man skriver der", "Ting man tar med til en grillfest", "Bursdagsting", "Ting som lager lyd", "Ting du finner på en campingplass", "Juleretter", "Ting du gjør på 17. mai", "Ting man finner på et sykehus", "Typer pasta", "Ting man gjør i helgene"];
+
+const S=Object.assign({lunte:"vanlig"},les("v-bombe",{}));
+const L={kort:[10,25],vanlig:[20,45],lang:[40,80]};
+const trekkKat=V.stokk(BOMBE);$("antall").textContent=BOMBE.length+" kategorier";
+const tegn=()=>document.querySelectorAll("#lunte .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===S.lunte));
+$("lunte").onclick=e=>{if(e.target.dataset.l){S.lunte=e.target.dataset.l;skriv("v-bombe",S);tegn()}};
+let slutt=0,tikk=null,smell=false;
+function tenn(){smell=false;$("kort").classList.remove("boom");$("bomb").textContent="💣";$("kat").textContent=trekkKat();$("hint").textContent="Si noe – og send mobilen videre!";$("nyKat").textContent="Ny kategori";
+  const[a,b]=L[S.lunte];slutt=performance.now()+(a+Math.random()*(b-a))*1000;clearTimeout(tikk);tikkTakk()}
+function tikkTakk(){const igjen=slutt-performance.now();if(igjen<=0)return boom();
+  tone(igjen<5000?1400:1000,0,.04,.15,"square");$("bomb").classList.toggle("puls");
+  tikk=setTimeout(tikkTakk,Math.max(140,Math.min(900,igjen/12)))}
+function boom(){smell=true;clearTimeout(tikk);vibrer([400,100,400]);
+  const a=lyd();if(a){const b=a.createBuffer(1,a.sampleRate*.8,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=.8;s.connect(g);g.connect(a.destination);s.start()}
+  $("kort").classList.add("boom");$("bomb").textContent="💥";$("kat").textContent="BOOM!";$("hint").textContent="Den som holder mobilen, drikker! 🍺";$("nyKat").textContent="Tenn en ny";}
+$("start").onclick=()=>{lyd();vis("s-spill");vaaken();tenn()};
+$("nyKat").onclick=()=>{if(smell)tenn();else $("kat").textContent=trekkKat()};
+$("kort").onclick=()=>{if(smell)tenn()};
+$("stopp").onclick=()=>{clearTimeout(tikk);vaaken(false);vis("s-oppsett")};
+tegn();
+}
+</script>
+</body>
+</html>

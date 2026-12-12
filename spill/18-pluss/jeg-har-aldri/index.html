@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jeg har aldri …</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f1630">
+<script src="/tema.js"></script>
+<script src="/spill/18-pluss/voksen.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/spill/felles.css">
+<style>
+:root{--bg:#1f1630;--aksent:#ff2e7e}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){--bg:#1d1a2f}}
+:root[data-tema="mork"]{--bg:#1d1a2f}
+
+:root,:root[data-tema],:root:not([data-tema="lys"]){color-scheme:dark;--bg:#1f1630;--card:#2e2346;--ink:#fff4d6;--soft:#cfc3e6;--line:#fff4d6}
+@media (prefers-color-scheme:light){:root:not([data-tema]){--bg:#1f1630}}
+body{background:var(--bg)}
+.tema{display:none}
+.ansvar{text-align:center;font-size:13px;color:var(--soft);margin:6px 0 0}
+.kort18{flex:1;min-height:46vh;border:3px solid var(--line);border-radius:26px;background:var(--card);box-shadow:0 6px 0 var(--aksent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;gap:12px;cursor:pointer;user-select:none;-webkit-user-select:none;color:var(--ink);width:100%;font:inherit}
+.kort18 .merke{margin:0;padding:3px 14px;border-radius:99px;background:var(--aksent);color:#fff;font-weight:800;font-size:17px}
+.kort18 .tekst{font-size:clamp(26px,7.6vw,40px);font-weight:800;line-height:1.15;margin:0}
+.kort18 .regel{margin:0;color:var(--soft);font-weight:600}
+.teller{text-align:center;color:var(--soft);font-size:14px;margin:0}
+.chip[aria-pressed=true]{background:var(--aksent)}
+.tog input{accent-color:var(--aksent)}
+
+</style>
+</head>
+<body>
+<main>
+<div class="topp" id="topp">
+  <a class="tilbake" href="/spill/18-pluss/">← Spill 18+</a>
+  <button class="tema" type="button" data-temabryter hidden>
+    <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div>
+<div class="hero"><div class="ikon" aria-hidden="true">🙊</div><div><h1>Jeg har aldri …</h1><p class="lead">Har du gjort det? Da drikker du!</p></div></div>
+<section class="screen on" id="s-oppsett">
+  <div class="box"><p class="lbl">Slik spiller dere</p><p style="margin:0">Les opp kortet. Alle som <b>har</b> gjort det, tar en slurk. Trykk på kortet for neste.</p></div>
+  <div class="box"><p class="lbl">Innhold</p><label class="tog"><input type="checkbox" id="krydret"> 🌶️ Krydret (flørt og dating)</label><p class="small" id="antall"></p></div>
+  <button class="big" id="start">Start</button>
+</section>
+<section class="screen" id="s-kort">
+  <button class="kort18" id="kort"><p class="merke">Jeg har aldri …</p><p class="tekst" id="tekst"></p><p class="regel">Har du gjort det? Drikk 🍻</p></button>
+  <p class="teller" id="teller"></p>
+  <div class="rad"><button class="big alt" id="stopp">Avslutt</button><button class="big" id="neste">Neste</button></div>
+</section><p class="ansvar">Drikk ansvarlig 💧 Slurker, ikke shots – og alkoholfritt teller like mye.</p>
+</main>
+
+<script src="/spill/felles.js"></script>
+<script>
+{
+const ALDRI=["Jeg har aldri sovnet på en fest", "Jeg har aldri sendt en melding til feil person", "Jeg har aldri glemt navnet på noen midt i en samtale", "Jeg har aldri løyet om alderen min", "Jeg har aldri sunget karaoke", "Jeg har aldri gått på feil toalett", "Jeg har aldri late som jeg kunne en sang jeg ikke kunne", "Jeg har aldri spist noe som har ligget på gulvet", "Jeg har aldri ringt sjefen og sagt at jeg var syk uten å være det", "Jeg har aldri gått meg vill i min egen by", "Jeg har aldri ledd så mye at jeg grein", "Jeg har aldri falt på glattisen foran andre", "Jeg har aldri brukt samme antrekk to dager på rad", "Jeg har aldri sovnet på kino", "Jeg har aldri sendt en snap jeg angret på", "Jeg har aldri stalket en eks på sosiale medier", "Jeg har aldri vært på en blind date", "Jeg har aldri late som jeg var opptatt for å slippe noe", "Jeg har aldri spist pizza til frokost", "Jeg har aldri brent meg på en grill", "Jeg har aldri mistet mobilen i do", "Jeg har aldri sovnet på bussen og kjørt for langt", "Jeg har aldri løpt etter en buss og ikke rukket den", "Jeg har aldri gitt bort en gave jeg selv fikk", "Jeg har aldri lest noens meldinger i smug", "Jeg har aldri skylt på hunden", "Jeg har aldri vært i slåsskamp", "Jeg har aldri fått parkeringsbot", "Jeg har aldri kjørt feil vei i en rundkjøring", "Jeg har aldri late som jeg var full", "Jeg har aldri late som jeg var edru", "Jeg har aldri tatt en selfie på do", "Jeg har aldri grått av en reklame", "Jeg har aldri blitt kastet ut fra et utested", "Jeg har aldri vært på et utested alene", "Jeg har aldri danset på et bord", "Jeg har aldri sovnet med skoene på", "Jeg har aldri våknet et sted jeg ikke kjente igjen", "Jeg har aldri gått hjem fra en fest uten å si ha det", "Jeg har aldri spist noe rett fra kjøleskapet midt på natta", "Jeg har aldri glemt en bursdag til noen jeg er glad i", "Jeg har aldri skrevet en anmeldelse på nett i sinne", "Jeg har aldri kranglet med en fremmed på nett", "Jeg har aldri løyet i en jobbintervju", "Jeg har aldri sovnet i et jobbmøte", "Jeg har aldri sendt en e-post til hele firmaet ved en feil", "Jeg har aldri gjemt meg for en nabo", "Jeg har aldri late som jeg ikke var hjemme da det ringte på", "Jeg har aldri prøvd å klippe mitt eget hår", "Jeg har aldri farget håret i en farge jeg angret på", "Jeg har aldri hatt en tatovering jeg angrer på", "Jeg har aldri vært på en festival", "Jeg har aldri sovnet i et telt på en festival", "Jeg har aldri mistet en sko på fest", "Jeg har aldri sunget i dusjen så naboene hørte det", "Jeg har aldri sett en hel sesong av en serie på én dag", "Jeg har aldri jukset i et brettspill", "Jeg har aldri vært så sur at jeg gikk fra et brettspill", "Jeg har aldri knust noe hos andre og ikke sagt fra", "Jeg har aldri spist opp noen andres mat på jobben", "Jeg har aldri late som jeg hadde lest en bok", "Jeg har aldri sett en skrekkfilm med hendene foran øynene", "Jeg har aldri vært redd for mørket som voksen", "Jeg har aldri ringt mamma for å spørre hvordan man koker egg", "Jeg har aldri brent ris", "Jeg har aldri bestilt mat på nett fordi jeg var for lat til å gå på butikken", "Jeg har aldri brukt mer enn tusen kroner på én kveld ute", "Jeg har aldri kjøpt noe dyrt jeg aldri har brukt", "Jeg har aldri gått på ski i jeans", "Jeg har aldri badet i havet i januar", "Jeg har aldri badet naken", "Jeg har aldri vært på legevakten etter en fest", "Jeg har aldri fått kjeft av en bussjåfør", "Jeg har aldri sovnet på stranda og blitt solbrent", "Jeg har aldri gått på trynet på et dansegulv", "Jeg har aldri tatt med meg et glass hjem fra en bar", "Jeg har aldri kastet opp i en taxi", "Jeg har aldri glemt hvor jeg parkerte bilen", "Jeg har aldri lånt noe og aldri levert det tilbake", "Jeg har aldri sagt «jeg elsker deg» for tidlig", "Jeg har aldri vinket til noen som vinket til noen andre", "Jeg har aldri snakket med meg selv i butikken", "Jeg har aldri late som jeg snakket i telefonen for å slippe en samtale", "Jeg har aldri spionert på naboene", "Jeg har aldri sovnet på jobben", "Jeg har aldri tatt den siste kakebiten uten å spørre", "Jeg har aldri løyet om hvor mye jeg har drukket", "Jeg har aldri drukket noe jeg ikke visste hva var", "Jeg har aldri blandet alt som var igjen i skapet til én drink", "Jeg har aldri kastet opp før klokka ti på en fest", "Jeg har aldri sunget nasjonalsangen på fylla", "Jeg har aldri ringt noen midt på natta uten grunn", "Jeg har aldri vært med i en flashmob", "Jeg har aldri blitt med på noe bare fordi jeg ikke turte å si nei", "Jeg har aldri tatt bilde av maten min før jeg spiste den", "Jeg har aldri late som jeg likte en gave", "Jeg har aldri gjenbrukt et gavepapir", "Jeg har aldri bestått en eksamen uten å ha lest", "Jeg har aldri skulket en hel dag", "Jeg har aldri vært forelsket i en lærer", "Jeg har aldri jukset på en prøve", "Jeg har aldri fått klassens latter etter et feil svar", "Jeg har aldri prøvd å imponere noen og feilet totalt", "Jeg har aldri dyttet en dør det sto «trekk» på", "Jeg har aldri gått inn i en glassdør", "Jeg har aldri sovnet i badekaret", "Jeg har aldri brent meg på pizzaost", "Jeg har aldri spist en hel pizza alene", "Jeg har aldri spist kald pizza dagen etter og elsket det", "Jeg har aldri glemt nøklene og måttet klatre inn", "Jeg har aldri låst meg ute i bare undertøyet", "!Jeg har aldri kysset noen på første date", "!Jeg har aldri kysset noen i dette rommet", "!Jeg har aldri hatt en kjæreste foreldrene mine ikke likte", "!Jeg har aldri sendt en flørtende melding til feil person", "!Jeg har aldri vært forelsket i en venns kjæreste", "!Jeg har aldri hatt et hemmelig crush på noen i dette rommet", "!Jeg har aldri vært på mer enn én date samme dag", "!Jeg har aldri slått opp på melding", "!Jeg har aldri blitt dumpet på melding", "!Jeg har aldri ghostet noen", "!Jeg har aldri blitt ghostet", "!Jeg har aldri brukt en sjekkereplikk som faktisk funket", "!Jeg har aldri brukt en sjekkereplikk som floppet totalt", "!Jeg har aldri kysset en fremmed på nyttårsaften", "!Jeg har aldri vært på datingapp mens jeg var i et forhold", "!Jeg har aldri sveipet til høyre på noen jeg kjente", "!Jeg har aldri late som jeg ikke så noen jeg hadde datet", "!Jeg har aldri gått tilbake til en eks", "!Jeg har aldri lest gamle meldinger fra en eks", "!Jeg har aldri sendt melding til en eks på fylla", "!Jeg har aldri flørtet for å slippe å betale", "!Jeg har aldri flørtet med en dørvakt", "!Jeg har aldri hatt en sommerflørt", "!Jeg har aldri vært forelsket i to samtidig", "!Jeg har aldri sagt et feil navn i et romantisk øyeblikk", "!Jeg har aldri blitt tatt i å kysse noen", "!Jeg har aldri kysset noen som hadde kjæreste", "!Jeg har aldri vært på en date som varte under en halvtime", "!Jeg har aldri løyet om jobben min for å imponere noen", "!Jeg har aldri blitt forelsket på ferie", "!Jeg har aldri skrevet et kjærlighetsbrev", "!Jeg har aldri hatt et crush på en kjendis i over fem år", "!Jeg har aldri late som jeg likte noe bare fordi daten likte det", "!Jeg har aldri vært sjalu på en venn", "!Jeg har aldri kysset noen jeg traff samme kveld", "!Jeg har aldri delt seng med noen jeg nettopp hadde møtt – uten at noe skjedde", "!Jeg har aldri vært i et forhold i over fem år", "!Jeg har aldri fridd eller fått frieri", "!Jeg har aldri blitt sjekket opp i butikken", "!Jeg har aldri tatt kontakt med noen fordi de hadde fin hund"];
+
+let trekkKort,n=0;
+const bygg=()=>{const l=V.filtrer(ALDRI);trekkKort=V.stokk(l);$("antall").textContent=l.length+" påstander"};
+$("krydret").checked=V.krydret();$("krydret").onchange=e=>{V.settKrydret(e.target.checked);bygg()};
+const neste=()=>{n++;$("tekst").textContent=trekkKort().replace(/^Jeg har aldri /,"")+".";$("teller").textContent="Kort "+n;PIP.tikk()};
+$("start").onclick=()=>{lyd();vis("s-kort");neste()};
+$("kort").onclick=neste;$("neste").onclick=neste;$("stopp").onclick=()=>vis("s-oppsett");
+bygg();
+}
+</script>
+</body>
+</html>

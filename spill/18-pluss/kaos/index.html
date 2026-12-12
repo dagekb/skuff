@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kaos</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f1630">
+<script src="/tema.js"></script>
+<script src="/spill/18-pluss/voksen.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/spill/felles.css">
+<style>
+:root{--bg:#1f1630;--aksent:#7b5cff}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){--bg:#1d1a2f}}
+:root[data-tema="mork"]{--bg:#1d1a2f}
+
+:root,:root[data-tema],:root:not([data-tema="lys"]){color-scheme:dark;--bg:#1f1630;--card:#2e2346;--ink:#fff4d6;--soft:#cfc3e6;--line:#fff4d6}
+@media (prefers-color-scheme:light){:root:not([data-tema]){--bg:#1f1630}}
+body{background:var(--bg)}
+.tema{display:none}
+.ansvar{text-align:center;font-size:13px;color:var(--soft);margin:6px 0 0}
+.kort18{flex:1;min-height:46vh;border:3px solid var(--line);border-radius:26px;background:var(--card);box-shadow:0 6px 0 var(--aksent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;gap:12px;cursor:pointer;user-select:none;-webkit-user-select:none;color:var(--ink);width:100%;font:inherit}
+.kort18 .merke{margin:0;padding:3px 14px;border-radius:99px;background:var(--aksent);color:#fff;font-weight:800;font-size:17px}
+.kort18 .tekst{font-size:clamp(26px,7.6vw,40px);font-weight:800;line-height:1.15;margin:0}
+.kort18 .regel{margin:0;color:var(--soft);font-weight:600}
+.teller{text-align:center;color:var(--soft);font-size:14px;margin:0}
+.chip[aria-pressed=true]{background:var(--aksent)}
+.tog input{accent-color:var(--aksent)}
+
+</style>
+</head>
+<body>
+<main>
+<div class="topp" id="topp">
+  <a class="tilbake" href="/spill/18-pluss/">← Spill 18+</a>
+  <button class="tema" type="button" data-temabryter hidden>
+    <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div>
+<div class="hero"><div class="ikon" aria-hidden="true">🌀</div><div><h1>Kaos</h1><p class="lead">Hundre små regler og oppdrag med navnene deres – ett kort om gangen.</p></div></div>
+<section class="screen on" id="s-oppsett">
+  <div class="box"><p class="lbl">Spillere</p><div class="navn" id="spillere"></div></div>
+  <div class="box"><p class="lbl">Innhold</p><label class="tog"><input type="checkbox" id="krydret"> 🌶️ Krydret (flørt og dating)</label><p class="small" id="antall"></p></div>
+  <button class="big" id="start">Start kaoset</button>
+</section>
+<section class="screen" id="s-kort">
+  <button class="kort18" id="kort"><p class="merke">🌀 Kaos</p><p class="tekst" id="tekst"></p><p class="regel">Trykk for neste</p></button>
+  <p class="teller" id="teller"></p>
+  <div class="rad"><button class="big alt" id="stopp">Avslutt</button><button class="big" id="neste">Neste</button></div>
+</section><p class="ansvar">Drikk ansvarlig 💧 Slurker, ikke shots – og alkoholfritt teller like mye.</p>
+</main>
+
+<script src="/spill/felles.js"></script>
+<script>
+{
+const KAOS=["{a}, drikk to slurker for hver gang du har sagt «altså» i kveld", "Alle som har på seg noe svart, drikker", "{a} og {b} bytter drikke i én runde", "{a}, si fem øltyper på ti sekunder – klarer du det ikke, drikk", "Alle som har vært i Sverige det siste året, drikker", "{a} velger en person som drikker tre slurker", "Den siste som tar seg på nesa, drikker! 👃", "Den siste som rekker opp hånda, drikker ✋", "{a}, fortell en hemmelighet eller drikk tre slurker", "Alle singler drikker", "Alle i et forhold drikker", "{a} er dronning eller konge i tre runder: hver gang noen ser deg i øynene, må de drikke", "{a} og {b}: stirrekonkurranse! Den som blinker eller ler først, drikker", "Waterfall! Alle drikker samtidig – ingen kan stoppe før personen til høyre stopper", "{a}, imiter {b}. Gruppa stemmer: dårlig imitasjon = du drikker", "Alle som har mobilen under 20 % batteri, drikker", "Kategori! {a} starter: bilmerker. Den som ikke finner på noe, drikker", "Kategori! {a} starter: land i Asia. Den som stopper, drikker", "Kategori! {a} starter: ting man finner på et bad. Den som stopper, drikker", "Rim! {a} sier et ord, og alle rimer på det. Den som ikke klarer det, drikker", "{a}, du er tommelmester: når du legger tommelen på bordet, må alle gjøre det samme. Sist ut drikker", "{a} lager en regel som gjelder resten av spillet", "Regelen fra {a} er nå avskaffet. Alle skåler for frihet!", "Alle som har en tatovering, drikker", "Alle som har sendt melding til en eks i år, drikker", "{a}, gi bort fem slurker fordelt som du vil", "{a} og {b} skåler og tar en slurk hver mens dere ser hverandre i øynene", "Alle drikker en slurk for {a}, bare fordi!", "Den yngste i rommet drikker", "Den eldste i rommet deler ut tre slurker", "Alle som har vært i et bryllup i år, drikker", "{a}, du kan ikke si «ja» eller «nei» til det blir din tur igjen. Hver gang du gjør det: drikk", "Ingen får si navnet til {a} til neste runde. Den som gjør det, drikker", "{a}, snakk med dialekt fra en annen landsdel i tre runder", "Alle som har sovnet på en fest, drikker", "{a} og {b}: stein, saks, papir. Taperen drikker to", "Alle med briller drikker", "Alle som har en ubesvart melding akkurat nå, drikker", "{a}, nevn noe {b} er god til – eller drikk", "Skål! Alle drikker for vennskapet", "{a}, ring noen og syng bursdagssang – eller drikk tre slurker", "Alle som har jobbet i dag, drikker", "Alle som ikke har jobbet i dag, drikker", "{a}, du må snakke i tredje person til neste runde", "Sanntidsavstemning: alle peker på den mest fulle. Den personen drikker vann!", "{a}, fortell en vits. Ingen ler? Drikk. Noen ler? Del ut to slurker", "Den som sist var på ferie, deler ut tre slurker", "{a} og {b} er drikkekompiser: når én drikker, drikker begge – i tre runder", "Den som har lengst hår, drikker", "Den som har kortest hår, deler ut to slurker", "{a}, nevn fem norske artister på ti sekunder – eller drikk", "Alle som har brukt datingapp, drikker", "{a}, si hva du egentlig synes om {b} sitt antrekk – eller drikk to", "Skål for {a}! Alle drikker", "{a}, gi et kallenavn til {b}. Det gjelder resten av kvelden", "Den som har flest søsken, drikker", "Den som er enebarn, deler ut tre slurker", "{a}, vis det siste bildet på mobilen din – eller drikk tre slurker", "{a}, du er spørsmålsmester: alle som svarer på et spørsmål fra deg, drikker", "Alle som har vært bakfulle på jobb, drikker", "{a}, gjett {b} sin favorittfarge. Feil = du drikker, riktig = {b} drikker", "Alle som har en ekskjæreste i kontaktlista, drikker", "Hvem kjenner {a} best? Alle skriver ned {a} sin favorittmat. Feil svar drikker", "{a}, gjør en dans i ti sekunder – eller drikk", "Alle som har vært på Roskilde, Øya eller en annen festival, drikker", "{a} og {b}: armbryting! Taperen drikker", "Den første som sier et ord som starter på «P», drikker", "Alle tar en slurk med den hånda de vanligvis ikke bruker", "{a}, du er speil: gjør alt {b} gjør til neste runde", "Den som har det dyreste plagget på seg, drikker", "Alle som har mistet mobilen i do, drikker", "{a}, nevn en ting du aldri har gjort. Alle som har gjort det, drikker", "{a} bestemmer musikken til neste runde", "{a}, si alfabetet baklengs fra K – eller drikk", "Telle-lek! {a} starter på 1, og dere teller rundt. Si «PLING» i stedet for tall med 7 eller som kan deles på 7. Feil = drikk", "{a}, hvisk et ord til {b}. {b} må bruke ordet i neste setning uten at noen merker det", "Alle som har grått i år, drikker (det er lov!)", "{a} og {b} bytter plass", "{a}, beskriv {b} med tre ord. {b} drikker hvis det er feil", "Alle som har vært forsinket i dag, drikker", "Den som drakk sist, drikker igjen 😅", "Pause! Alle tar et glass vann. Takk for at dere tar vare på hverandre 💧", "{a}, lag en skål for kvelden", "{a}, prøv å få {b} til å le på ti sekunder. Klarer du det, drikker {b}", "Alle som har eid en Nokia 3310, drikker", "Alle som har sunget karaoke, drikker", "Den som har vært lengst i et forhold, deler ut tre slurker", "{a}, du må holde drikken i den andre hånda resten av spillet. Glemmer du deg: drikk", "Alle som har vært på ski i år, drikker", "{a}, si noe fint om alle i rommet – eller drikk tre", "{a} og {b}: hvem kommer seg først hjem i kveld? Gruppa stemmer – taperen drikker", "Den som har flest apper på mobilen, drikker", "Alle med joggesko på drikker", "{a}, gjør din beste imitasjon av en kjendis – gruppa gjetter", "Alle som har vært i Spania, drikker", "Alle som har bursdag i vinterhalvåret, drikker", "Alle som har bursdag om sommeren, deler ut én slurk hver", "{a}, finn på en ny drikkeregel – den varer i fem runder", "Kjærlighetsrunde: {a} skåler med den de liker best i rommet (vennskapelig, selvsagt!)", "{a}, du er quizmaster: still et spørsmål til {b}. Feil svar = drikk", "{a}, nevn tre ting som er i kjøleskapet ditt akkurat nå – eller drikk", "Alle som sjekker mobilen i løpet av neste runde, drikker", "{a} sier en setning, {b} fortsetter, og slik går historien rundt. Den som stopper, drikker", "Den som har kortest vei hjem, drikker", "Den som har lengst vei hjem, deler ut tre slurker", "{a}, fortell om ditt verste kjøp – eller drikk", "Alle som har hatt en kjæledyr med et menneskenavn, drikker", "{a}: sannhet eller drikk? Gruppa stiller spørsmålet", "Alle som har vært i et realityprogram (eller søkt), drikker 🤣", "{a}, drikk én slurk for hvert år du har kjent {b} (maks fem)", "Alle som har tatt en taxi i dag, drikker", "Den som er mest pyntet i kveld, deler ut to slurker", "{a} og {b} må snakke på rim til det blir {a} sin tur igjen", "!{a}, fortell om ditt siste kyss – eller drikk tre", "!Alle som har kysset noen i dette rommet, drikker", "!{a}, si hvem i rommet du ville tatt med på en date – eller drikk tre", "!{a} og {b}: sakte dans i 15 sekunder, eller begge drikker", "!{a}, gi {b} et kompliment på det mest sjarmerende vis", "!Alle som har et crush akkurat nå, drikker", "!{a}, vis den siste du snakket med på en datingapp – eller drikk tre", "!{a}, hvordan ville du sjekket opp {b}? Vis oss!", "!Alle som har blitt dumpet, drikker – og alle som har dumpet noen, deler ut én", "!{a}, hva er det første du la merke til ved {b}?", "!Alle som har sendt et hjerte til noen i dag, drikker", "!{a}, hvem i rommet har du hatt et lite crush på? Svar eller drikk fire", "!{a} og {b}: hvem er best til å flørte? Gruppa stemmer – vinneren deler ut tre slurker"];
+
+const SP=spillerliste($("spillere"),"v-spillere",{min:2,maks:14,start:["","",""]});
+let trekkKort,n=0,navn=[];
+const bygg=()=>{const l=V.filtrer(KAOS);trekkKort=V.stokk(l);$("antall").textContent=l.length+" kort"};
+$("krydret").checked=V.krydret();$("krydret").onchange=e=>{V.settKrydret(e.target.checked);bygg()};
+function neste(){n++;const[a,b]=bland(navn);$("tekst").textContent=trekkKort().replace(/\{a\}/g,a).replace(/\{b\}/g,b||a);$("teller").textContent="Kort "+n;PIP.tikk()}
+$("start").onclick=()=>{lyd();navn=SP.alle();n=0;vis("s-kort");neste()};
+$("kort").onclick=neste;$("neste").onclick=neste;$("stopp").onclick=()=>vis("s-oppsett");
+bygg();
+}
+</script>
+</body>
+</html>

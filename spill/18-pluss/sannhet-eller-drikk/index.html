@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sannhet eller drikk</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f1630">
+<script src="/tema.js"></script>
+<script src="/spill/18-pluss/voksen.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/spill/felles.css">
+<style>
+:root{--bg:#1f1630;--aksent:#e63946}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){--bg:#1d1a2f}}
+:root[data-tema="mork"]{--bg:#1d1a2f}
+
+:root,:root[data-tema],:root:not([data-tema="lys"]){color-scheme:dark;--bg:#1f1630;--card:#2e2346;--ink:#fff4d6;--soft:#cfc3e6;--line:#fff4d6}
+@media (prefers-color-scheme:light){:root:not([data-tema]){--bg:#1f1630}}
+body{background:var(--bg)}
+.tema{display:none}
+.ansvar{text-align:center;font-size:13px;color:var(--soft);margin:6px 0 0}
+.kort18{flex:1;min-height:46vh;border:3px solid var(--line);border-radius:26px;background:var(--card);box-shadow:0 6px 0 var(--aksent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;gap:12px;cursor:pointer;user-select:none;-webkit-user-select:none;color:var(--ink);width:100%;font:inherit}
+.kort18 .merke{margin:0;padding:3px 14px;border-radius:99px;background:var(--aksent);color:#fff;font-weight:800;font-size:17px}
+.kort18 .tekst{font-size:clamp(26px,7.6vw,40px);font-weight:800;line-height:1.15;margin:0}
+.kort18 .regel{margin:0;color:var(--soft);font-weight:600}
+.teller{text-align:center;color:var(--soft);font-size:14px;margin:0}
+.chip[aria-pressed=true]{background:var(--aksent)}
+.tog input{accent-color:var(--aksent)}
+
+</style>
+</head>
+<body>
+<main>
+<div class="topp" id="topp">
+  <a class="tilbake" href="/spill/18-pluss/">← Spill 18+</a>
+  <button class="tema" type="button" data-temabryter hidden>
+    <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div>
+<div class="hero"><div class="ikon" aria-hidden="true">🍸</div><div><h1>Sannhet eller drikk</h1><p class="lead">Svar ærlig, gjør utfordringen – eller drikk!</p></div></div>
+<section class="screen on" id="s-oppsett">
+  <div class="box"><p class="lbl">Spillere</p><div class="navn" id="spillere"></div></div>
+  <div class="box"><p class="lbl">Innhold</p><label class="tog"><input type="checkbox" id="krydret"> 🌶️ Krydret (flørt og dating)</label><p class="small" id="antall"></p>
+    <p class="lbl" style="margin-top:10px">Nekter man, drikker man</p>
+    <div class="chips" id="straff"><button class="chip" data-s="2">2 slurker</button><button class="chip" data-s="3">3 slurker</button><button class="chip" data-s="5">5 slurker</button></div></div>
+  <button class="big" id="start">Start</button>
+</section>
+<section class="screen" id="s-velg">
+  <div class="box" style="text-align:center"><p class="small">Nå er det</p><p class="stor" id="navn" style="font-size:46px"></p><p class="lead">sin tur</p></div>
+  <div style="flex:1"></div>
+  <button class="big teal" id="vS" style="min-height:84px;font-size:28px">💬 Sannhet</button>
+  <button class="big" id="vU" style="min-height:84px;font-size:28px">⚡ Utfordring</button>
+  <button class="big alt" id="stopp" style="min-height:48px;font-size:18px">Avslutt</button>
+</section>
+<section class="screen" id="s-kort">
+  <div class="kort18" style="cursor:default"><p class="merke" id="merke"></p><p class="tekst" id="tekst"></p><p class="regel" id="for"></p></div>
+  <button class="big gronn" id="gjort">Gjort! ✓</button>
+  <button class="big alt" id="drikker">Nekter – drikker <span id="sl">3</span> slurker 🍺</button>
+</section><p class="ansvar">Drikk ansvarlig 💧 Slurker, ikke shots – og alkoholfritt teller like mye.</p>
+</main>
+
+<script src="/spill/felles.js"></script>
+<script>
+{
+const SANN=["Hva er det pinligste som har skjedd deg på en fest?", "Hva er den dummeste grunnen til at du har vært sur?", "Hvem i rommet ville du byttet liv med i en uke?", "Hva er det verste kjøpet du har gjort?", "Hva er den største løgnen du har sluppet unna med?", "Hva er det rareste du har googlet?", "Hva er din verste vane?", "Hvilken app bruker du altfor mye tid på?", "Hva er det siste du løy om?", "Hva er det mest barnslige du fortsatt gjør?", "Hva var ditt første inntrykk av personen til venstre?", "Hva er det dummeste du har gjort på fylla?", "Hva er den verste jobben du har hatt?", "Hva er det merkeligste du har spist?", "Hva er det lengste du har gått uten å dusje?", "Hvilken sang skammer du deg over at du liker?", "Hvilken serie ser du i smug?", "Hva er din største frykt?", "Hva er det mest spontane du har gjort?", "Hva er den beste unnskyldningen du har brukt for å slippe noe?", "Når gråt du sist, og hvorfor?", "Hva angrer du mest på fra ungdomsskolen?", "Hva er det verste du har sagt til noen?", "Hvem var ditt første kjendis-crush?", "Hva er det pinligste på mobilen din akkurat nå?", "Hva er det siste søket i nettleseren din?", "Hvem sendte du sist melding til – og hva sto det?", "Hva er det mest bortskjemte du gjør?", "Hvilken av vennene dine ville du ringt hvis du måtte gjemme et lik? (spøk!)", "Hva er det dummeste du har brukt penger på i år?", "Hvem i rommet tror du har flest hemmeligheter?", "Hva er det mest irriterende med personen til høyre?", "Hva er det fineste med personen til høyre?", "Hva er det verste rådet du har fulgt?", "Hva er din største guilty pleasure?", "Hvis du måtte spise én rett resten av livet, hva blir det?", "Hva er den rareste drømmen du husker?", "Hva ville du gjort hvis du var usynlig i én dag?", "Hvilken kjendis ville du helst gått på pub med?", "Hva er det mest pinlige du har sagt til en sjef?", "Hvilket øyeblikk ville du slettet fra alles hukommelse?", "Hva er det verste du har gjort mot en venn?", "Hvem i rommet ville overlevd lengst på en øde øy?", "Har du noen gang late som du var syk for å slippe en fest? Hvilken?", "Hva er den rareste plassen du har sovnet?", "Hva er den kleineste meldingen du har sendt?", "Hva er ditt mest brukte emoji, og hvorfor?", "Hvilket ord sier du altfor ofte?", "Hva tenker du på før du sovner?", "Hva er det mest ulovlige du har gjort?", "Hva er det verste du har smakt?", "Hvilken vane hos andre gjør deg gal?", "Hvem i rommet ville du helst hatt som romkamerat?", "Hvem i rommet ville du minst hatt som romkamerat?", "Hva er den største drømmen du ikke har fortalt noen?", "Hva er det mest overfladiske du har gjort?", "Hva er det pinligste kallenavnet du har hatt?", "Hva er ditt hemmelige talent?", "Når var du sist skikkelig sjalu?", "Hva er det mest egoistiske du har gjort?", "!Hvem i rommet ville du helst gått på date med?", "!Hva er den verste daten du har vært på?", "!Hva er den beste sjekkereplikken du har fått?", "!Hvem var ditt første kyss – og hvordan var det?", "!Hva er det første du legger merke til hos noen du synes er søt?", "!Hvem er den siste du stalket på sosiale medier?", "!Har du noen gang hatt crush på en venns kjæreste?", "!Hva er den mest romantiske tingen du har gjort?", "!Hva er det kleineste som har skjedd på en date?", "!Hvor mange har du kysset? Ca.!", "!Hva er din type?", "!Hvilken kjendis ville du dumpet partneren din for? (bare på tull)", "!Har du noen gang sendt en flørtete melding til feil person?", "!Hva er det rareste stedet du har kysset noen?", "!Hva er en «red flag» du har oversett før?", "!Hvem i rommet har de fineste øynene?", "!Hvem i rommet er best kledd i kveld?", "!Hva er det dristigste du har gjort for å få oppmerksomhet fra noen?", "!Har du vært forelsket i noen som aldri fikk vite det?", "!Hva er den lengste du har vært singel?", "!Hva er den korteste du har vært sammen med noen?", "!Hva ville vært drømmedaten din?", "!Har du noen gang late som du likte noen for å gjøre en annen sjalu?", "!Hva er det første du ville gjort hvis du byttet kropp med noen her i en dag?", "!Har du noen gang googlet en date før dere møttes?", "!Hvem i rommet tror du er best til å flørte?", "!Hva er den rareste grunnen til at du har mistet interessen for noen?", "!Hvem er det siste du drømte om?", "!Hvilken eks tenker du oftest på?", "!Har du noen gang slått opp med noen og angret dagen etter?"];
+const UTF=["Snakk med fransk aksent til det blir din tur igjen", "La personen til høyre skrive en status på sosiale medier fra mobilen din (du kan slette den etterpå)", "Gjør din beste imitasjon av noen i rommet – de andre gjetter hvem", "Syng refrenget av den siste sangen du hørte på", "Vis de fem siste bildene i kamerarullen din", "Les opp den siste meldingen du sendte", "Gjør ti armhevinger", "Ring en venn og si «jeg vet hva du gjorde» – og legg på", "Snakk bare i spørsmål til neste runde", "Bytt et klesplagg med personen til venstre", "Lag en skål for personen til høyre", "Fortell en vits – ingen ler? Drikk to slurker", "Dans uten musikk i 30 sekunder", "Gjør en dramatisk opplesning av en tilfeldig reklame på mobilen din", "Bli kelner resten av runden og hent drikke til alle", "Snakk som en nyhetsoppleser til det blir din tur igjen", "Prøv å slikke deg på albuen", "La gruppa velge en ny profilbilde-tekst til deg for kvelden", "Gi en ærlig kompliment til alle i rommet", "Hold en tale om hvorfor ananas på pizza er undervurdert", "Gjør en catwalk gjennom rommet", "Gjett hvem som sist sendte deg melding – feil? Drikk", "Stå på ett ben til neste runde", "Snakk uten å bruke bokstaven «e» i ett minutt", "Send en hjerte-emoji til den femte personen i kontaktlista", "Gjør en reklame for drikken din", "Ring en forelder og si at du elsker dem", "Lag en sang om personen til venstre", "Spis eller drikk noe valgt av gruppa (innenfor rimelighetens grenser)", "La noen tegne en bart på deg med eyeliner eller tusj", "Gjør din beste dyrelyd – de andre gjetter dyret", "Fortell om din pinligste fylla-historie", "Gjenta alt den til høyre sier til neste runde", "Bytt plass med noen og ta over drikken deres (med lov)", "Vis den siste sangen du hørte på – og syng med", "Gjør en perfekt stand-up-vits om noen her", "Vær robot til neste runde", "Prøv å sjonglere med tre ting i rommet", "Lag den beste duckface-selfien og vis gruppa", "Fortell hva du egentlig synes om spillet så langt", "!Gi personen til venstre en massasje på skuldrene i 30 sekunder", "!Si den beste sjekkereplikken du kan til noen i rommet", "!Vis hvem du sist likte et bilde av på Instagram", "!La gruppa sende en «hei 👋» til noen fra kontaktlista di", "!Gi en dramatisk kjærlighetserklæring til en gjenstand i rommet", "!Blunk forførende til alle i rommet, én etter én", "!Fortell om ditt siste crush", "!Les opp den siste flørtete meldingen du sendte", "!Hvisk noe hyggelig i øret til personen til høyre", "!Gjør en sakte, dramatisk dans til den til venstre", "!Beskriv drømmepartneren din med tre ord", "!La noen i rommet sende en melding fra datingappen din (hvis du har en)", "!Imiter hvordan du flørter", "!Gi noen i rommet et kallenavn som får dem til å rødme", "!Hold hånda til personen til venstre til neste runde"];
+
+const S=Object.assign({straff:3},les("v-sod",{}));
+const SP=spillerliste($("spillere"),"v-spillere",{min:2,maks:14,start:["","",""]});
+let tS,tU,G=null;
+const bygg=()=>{const s=V.filtrer(SANN),u=V.filtrer(UTF);tS=V.stokk(s);tU=V.stokk(u);$("antall").textContent=s.length+" sannheter og "+u.length+" utfordringer"};
+const tegn=()=>{document.querySelectorAll("#straff .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.s===S.straff));$("sl").textContent=S.straff};
+$("straff").onclick=e=>{if(e.target.dataset.s){S.straff=+e.target.dataset.s;skriv("v-sod",S);tegn()}};
+$("krydret").checked=V.krydret();$("krydret").onchange=e=>{V.settKrydret(e.target.checked);bygg()};
+function neste(){let i;do{i=Math.floor(Math.random()*G.navn.length)}while(G.navn.length>1&&i===G.f);G.f=i;$("navn").textContent=G.navn[i];vis("s-velg")}
+function kort(t){$("merke").textContent=t==="s"?"💬 Sannhet":"⚡ Utfordring";$("tekst").textContent=t==="s"?tS():tU();$("for").textContent="for "+G.navn[G.f];PIP.riktig();vis("s-kort")}
+$("start").onclick=()=>{lyd();G={navn:SP.alle(),f:-1};neste()};
+$("vS").onclick=()=>kort("s");$("vU").onclick=()=>kort("u");
+$("gjort").onclick=neste;$("drikker").onclick=()=>{PIP.pass();neste()};$("stopp").onclick=()=>vis("s-oppsett");
+bygg();tegn();
+}
+</script>
+</body>
+</html>

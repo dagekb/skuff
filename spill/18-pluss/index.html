@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spill 18+</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f1630">
+<script src="/tema.js"></script>
+<script src="/spill/18-pluss/voksen.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/spill/felles.css">
+<style>
+:root{--bg:#1f1630;--aksent:#ff2e7e}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){--bg:#1d1a2f}}
+:root[data-tema="mork"]{--bg:#1d1a2f}
+
+:root,:root[data-tema],:root:not([data-tema="lys"]){color-scheme:dark;--bg:#1f1630;--card:#2e2346;--ink:#fff4d6;--soft:#cfc3e6;--line:#fff4d6}
+@media (prefers-color-scheme:light){:root:not([data-tema]){--bg:#1f1630}}
+body{background:var(--bg)}
+.tema{display:none}
+.ansvar{text-align:center;font-size:13px;color:var(--soft);margin:6px 0 0}
+.kort18{flex:1;min-height:46vh;border:3px solid var(--line);border-radius:26px;background:var(--card);box-shadow:0 6px 0 var(--aksent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;gap:12px;cursor:pointer;user-select:none;-webkit-user-select:none;color:var(--ink);width:100%;font:inherit}
+.kort18 .merke{margin:0;padding:3px 14px;border-radius:99px;background:var(--aksent);color:#fff;font-weight:800;font-size:17px}
+.kort18 .tekst{font-size:clamp(26px,7.6vw,40px);font-weight:800;line-height:1.15;margin:0}
+.kort18 .regel{margin:0;color:var(--soft);font-weight:600}
+.teller{text-align:center;color:var(--soft);font-size:14px;margin:0}
+.chip[aria-pressed=true]{background:var(--aksent)}
+.tog input{accent-color:var(--aksent)}
+
+main{max-width:720px}
+.liste{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:620px){.liste{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.spill{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 5px 0 var(--c)}
+.spill:active{transform:translateY(4px)}
+.spill .e{flex:none;width:64px;height:64px;border-radius:20px;background:var(--c);border:3px solid var(--line);display:grid;place-items:center;font-size:34px}
+.spill .t{display:flex;flex-direction:column}.spill b{font-size:21px;line-height:1.15}.spill .t span{font-size:15px;color:var(--soft);line-height:1.3;margin-top:2px}
+
+</style>
+</head>
+<body>
+<main>
+<div class="topp" id="topp">
+  <a class="tilbake" href="/">← skuff.no</a>
+  <button class="tema" type="button" data-temabryter hidden>
+    <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div>
+<div class="hero"><div class="ikon" aria-hidden="true">🍻</div><div><h1>Spill 18+</h1><p class="lead">Drikkeleker for voksne – 731 kort, spørsmål og kategorier.</p></div></div>
+<section class="screen on" id="s-oppsett">
+  <div class="liste"><a class="spill" href="/spill/18-pluss/jeg-har-aldri/" style="--c:#ff2e7e"><span class="e" aria-hidden="true">🙊</span><span class="t"><b>Jeg har aldri …</b><span>Har du gjort det? Da drikker du. 151 påstander.</span></span></a><a class="spill" href="/spill/18-pluss/kaos/" style="--c:#7b5cff"><span class="e" aria-hidden="true">🌀</span><span class="t"><b>Kaos</b><span>Regler og oppdrag med navnene deres. 126 kort.</span></span></a><a class="spill" href="/spill/18-pluss/pekeleken/" style="--c:#1fb5a8"><span class="e" aria-hidden="true">👉</span><span class="t"><b>Pekeleken</b><span>Hvem er mest sannsynlig til …? 105 spørsmål.</span></span></a><a class="spill" href="/spill/18-pluss/sannhet-eller-drikk/" style="--c:#e63946"><span class="e" aria-hidden="true">🍸</span><span class="t"><b>Sannhet eller drikk</b><span>90 sannheter og 55 utfordringer.</span></span></a><a class="spill" href="/spill/18-pluss/dette-eller-det/" style="--c:#ff6a3d"><span class="e" aria-hidden="true">⚖️</span><span class="t"><b>Dette eller det</b><span>Mindretallet drikker. 82 valg.</span></span></a><a class="spill" href="/spill/18-pluss/bomben/" style="--c:#f72585"><span class="e" aria-hidden="true">💣</span><span class="t"><b>Bomben</b><span>Si et ord og send videre før det smeller. 122 kategorier.</span></span></a><a class="spill" href="/spill/18-pluss/kongens-kopp/" style="--c:#d4a017"><span class="e" aria-hidden="true">👑</span><span class="t"><b>Kongens kopp</b><span>Klassisk kortspill med 52 kort og en regel per kort.</span></span></a></div>
+  <div class="box"><p class="lbl">🌶️ Krydret innhold</p><label class="tog"><input type="checkbox" id="krydret"> Ta med flørt og dating-spørsmål</label><p class="small">Gjelder alle spillene. Ingenting grovt – bare litt rødming.</p></div>
+</section><p class="ansvar">Drikk ansvarlig 💧 Slurker, ikke shots – og alkoholfritt teller like mye.</p>
+</main>
+
+<script src="/spill/felles.js"></script>
+<script>
+{
+
+$("krydret").checked=V.krydret();$("krydret").onchange=e=>V.settKrydret(e.target.checked);
+
+}
+</script>
+</body>
+</html>
