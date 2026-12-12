@@ -321,7 +321,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   og hver side har linjen om å drikke ansvarlig.
 - Sexleker (eieren ba om dem 12. desember 2026), uten drikking: `parlek/` (to personer: sannhet, utfordring og
   kjærlighetsterning) og `gruppelek/` (tre eller flere). Innholdet har nivå foran hver linje (`1|` flørt, `2|` het,
-  `3|` hetest), og «Øk gradvis» starter på flørt. Sensuelt og frekt, men aldri grafisk, og ingen tegninger av stillinger.
+  `3|` hetest, `4|` glohett), og «Øk gradvis» starter på flørt. Sensuelt og frekt, men aldri grafisk: ingen kjønnsorganer,
+  ingen beskrevne sexhandlinger og ingen navngitte eller tegnede stillinger. Parleken har «⏱️ Stillinger» med nedtelling og
+  utfordringer som lar paret velge selv (`STILL`), uten å beskrive noe.
+- Egne oppgaver: begge lekene har et felt der brukerne skriver sine egne (`nivå|tekst`, `{a}`/`{b}`), lagret bare i
+  nettleseren (`par-egne`, `gruppe-egne`) og aldri i repoet. De blandes inn med de innebygde, eller brukes alene
+  («Bruk bare egne oppgaver»). I gruppeleken gjelder de samme grensene for egne oppgaver som for de innebygde.
 - Samtykke er bygget inn: alle må krysse av for at de er over 18 og vil være med, «Pass» gir alltid en ny oppgave uten
   straff, og i gruppeleken velger hver spiller hemmelig sitt eget nivå og hvem de er komfortable med. Oppgaver med to
   personer (`{b}`) gis bare til to som har valgt hverandre, og «Alle»-oppgaver bare når alle tåler nivået. Grensene lagres
