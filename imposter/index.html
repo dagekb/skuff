@@ -97,7 +97,25 @@ h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
   <div class="box">
     <p class="lbl">Kategorier <button class="chip" id="allCats" style="min-height:36px;font-size:15px">Velg alle</button></p>
     <div class="chips" id="cats"></div>
-    <label class="tog" style="margin-top:10px"><input type="checkbox" id="hint" checked> Imposteren får vite kategorien</label>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Hjelp til imposteren</p>
+    <label class="tog"><input type="checkbox" id="hint" checked> Får vite kategorien</label>
+    <label class="tog"><input type="checkbox" id="clue"> Får et hint-ord</label>
+    <p class="small">Hint-ordet hjelper litt uten å røpe ordet, f.eks. «Kaldt» når ordet er Pingvin.</p>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Hvor lenge varer runden?</p>
+    <div class="chips" id="mode" role="radiogroup">
+      <button class="chip" data-m="fri">Ingen grense</button>
+      <button class="chip" data-m="tid">På tid</button>
+      <button class="chip" data-m="runder">Antall runder</button>
+    </div>
+    <div id="modeTid" class="step" style="margin-top:12px"><button id="tMinus" aria-label="Kortere tid">−</button><output id="tNum">3</output><span>minutter</span><button id="tPlus" aria-label="Lengre tid">+</button></div>
+    <div id="modeRunder" class="step" style="margin-top:12px"><button id="rMinus" aria-label="Færre runder">−</button><output id="rNum">2</output><span id="rTxt">runder</span><button id="rPlus" aria-label="Flere runder">+</button></div>
+    <p class="small" id="modeInfo" style="margin-top:8px"></p>
   </div>
 
   <button class="big" id="start">Start spillet</button>
@@ -116,6 +134,11 @@ h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
 .prog{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .prog i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
 .prog i.d{background:var(--line)}
+.clock{font-size:72px;font-weight:800;line-height:1;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.clock.lav{color:var(--red)}
+.turn{font-size:34px;font-weight:800;line-height:1.1;margin:4px 0 12px}
+.done{font-size:22px;font-weight:800;color:var(--red);margin:0 0 12px}
+.step span{font-weight:600}
 </style>
 <main>
 <section class="screen" id="s-pass">
@@ -130,11 +153,23 @@ h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
   <h2>Alle har sett ordet!</h2>
   <div class="box">
     <p class="lbl">Slik spiller dere</p>
-    <p style="margin:0">Gå rundt i ringen. Hver person sier <b>ett ord</b> som har med det hemmelige ordet å gjøre – uten å røpe det. Etter to runder stemmer dere på hvem dere tror er imposteren.</p>
+    <p style="margin:0">Gå rundt i ringen. Hver person sier <b>ett ord</b> som har med det hemmelige ordet å gjøre – uten å røpe det. <span id="howEnd"></span></p>
   </div>
   <div class="box" style="text-align:center">
     <p class="small">Denne gangen begynner</p>
     <p style="font-size:38px;font-weight:800;margin:0;line-height:1.1" id="first"></p>
+  </div>
+  <div class="box" id="timerBox" style="text-align:center">
+    <p class="small">Tid igjen</p>
+    <p class="clock" id="clock">3:00</p>
+    <p class="done" id="tDone" hidden>Tiden er ute! Nå stemmer dere.</p>
+    <button class="big teal" id="tGo">Start tiden</button>
+  </div>
+  <div class="box" id="roundBox" style="text-align:center">
+    <p class="small" id="rInfo">Runde 1 av 2</p>
+    <p class="turn" id="rWho"></p>
+    <p class="done" id="rDone" hidden>Alle rundene er ferdige! Nå stemmer dere.</p>
+    <button class="big teal" id="rNext">Ferdig – neste</button>
   </div>
   <div style="flex:1"></div>
   <button class="big" id="reveal">Vis hvem som var imposter</button>
@@ -157,22 +192,25 @@ h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
 <script>
 {
 const W={
- "Dyr":["Hund","Katt","Elefant","Giraff","Løve","Pingvin","Hest","Ku","Gris","Kanin","Ape","Krokodille","Elg","Isbjørn","Delfin","Sommerfugl","Ugle","Frosk","Hval","Ekorn"],
- "Mat":["Pizza","Pannekake","Is","Banan","Eple","Taco","Spagetti","Pølse","Brød","Ost","Vaffel","Sjokolade","Gulrot","Popcorn","Kake","Jordbær","Egg","Melk","Fiskepinner","Grøt"],
- "Hjemme":["Seng","Sofa","Kjøleskap","Tannbørste","Badekar","Lampe","Vindu","Dør","Tallerken","Gaffel","Pute","Klokke","Speil","Dusj","Støvsuger","Teppe","Trapp","Stol"],
- "Leker":["Ball","Lego","Dukke","Bamse","Sparkesykkel","Trampoline","Drage","Puslespill","Kortstokk","Sykkel","Huske","Sklie","Ballong","Fargestifter","Brettspill","Såpebobler"],
- "Steder":["Skole","Barnehage","Strand","Sykehus","Butikk","Bibliotek","Lekeplass","Svømmehall","Kino","Hytte","Skog","Flyplass","Bondegård","Dyrehage","Bursdagsfest","Tivoli"],
- "Yrker":["Lærer","Lege","Brannmann","Politi","Kokk","Pilot","Bonde","Frisør","Tannlege","Bussjåfør","Astronaut","Maler","Postbud","Dyrlege","Snekker"],
- "Sport":["Fotball","Svømming","Ski","Skøyter","Håndball","Turn","Dans","Tennis","Sykling","Hopping","Basketball","Karate","Ridning","Bading"],
- "Natur":["Sol","Regn","Snø","Regnbue","Tre","Blomst","Månen","Stjerne","Vulkan","Hav","Sky","Lyn","Fjell","Innsjø","Vind","Stein"],
- "Kjøretøy":["Bil","Buss","Tog","Fly","Båt","Traktor","Brannbil","Helikopter","Rakett","Ambulanse","Ubåt","Gravemaskin","Trikk","Motorsykkel"],
- "Jul":["Nisse","Juletre","Pepperkake","Snømann","Reinsdyr","Gave","Adventskalender","Julekule","Kjelke","Lys","Julenek","Engel","Julestrømpe","Marsipan"]
+ "Dyr":"Hund:Kjæledyr,Katt:Liker å sove,Elefant:Stor,Giraff:Høy,Løve:Afrika,Pingvin:Kaldt,Hest:Ri,Ku:Gård,Gris:Gjørme,Kanin:Hopper,Ape:Klatrer,Krokodille:Tenner,Elg:Skogen,Isbjørn:Hvit,Delfin:Svømmer,Sommerfugl:Vinger,Ugle:Natt,Frosk:Grønn,Hval:Havet,Ekorn:Nøtter",
+ "Mat":"Pizza:Rund,Pannekake:Stekepanne,Is:Kald,Banan:Gul,Eple:Tre,Taco:Fredag,Spagetti:Lang,Pølse:Grill,Brød:Bakeri,Ost:Skive,Vaffel:Hjerte,Sjokolade:Søt,Gulrot:Oransje,Popcorn:Kino,Kake:Bursdag,Jordbær:Rød,Egg:Høne,Melk:Hvit,Fiskepinner:Havet,Grøt:Skje",
+ "Hjemme":"Seng:Sove,Sofa:Stue,Kjøleskap:Kaldt,Tannbørste:Morgen,Badekar:Vann,Lampe:Lys,Vindu:Glass,Dør:Åpne,Tallerken:Middag,Gaffel:Spise,Pute:Myk,Klokke:Tid,Speil:Se,Dusj:Vann,Støvsuger:Bråk,Teppe:Gulv,Trapp:Opp,Stol:Sitte",
+ "Leker":"Ball:Sparke,Lego:Bygge,Dukke:Kjole,Bamse:Kose,Sparkesykkel:Hjul,Trampoline:Hoppe,Drage:Vind,Puslespill:Biter,Kortstokk:Spill,Sykkel:Hjul,Huske:Frem og tilbake,Sklie:Ned,Ballong:Luft,Fargestifter:Tegne,Brettspill:Terning,Såpebobler:Blåse",
+ "Steder":"Skole:Lærer,Barnehage:Små barn,Strand:Sand,Sykehus:Syk,Butikk:Handle,Bibliotek:Bøker,Lekeplass:Leke,Svømmehall:Vann,Kino:Film,Hytte:Ferie,Skog:Trær,Flyplass:Reise,Bondegård:Dyr,Dyrehage:Dyr,Bursdagsfest:Gaver,Tivoli:Moro",
+ "Yrker":"Lærer:Skole,Lege:Syk,Brannmann:Stige,Politi:Blålys,Kokk:Mat,Pilot:Himmel,Bonde:Traktor,Frisør:Hår,Tannlege:Munn,Bussjåfør:Ratt,Astronaut:Rommet,Maler:Farger,Postbud:Brev,Dyrlege:Dyr,Snekker:Hammer",
+ "Sport":"Fotball:Mål,Svømming:Vann,Ski:Snø,Skøyter:Is,Håndball:Ball,Turn:Matte,Dans:Musikk,Tennis:Racket,Sykling:Hjul,Hopping:Høyt,Basketball:Kurv,Karate:Belte,Ridning:Dyr,Bading:Sommer",
+ "Natur":"Sol:Varm,Regn:Paraply,Snø:Vinter,Regnbue:Farger,Tre:Blader,Blomst:Bie,Månen:Natt,Stjerne:Himmel,Vulkan:Varm,Hav:Bølger,Sky:Himmel,Lyn:Torden,Fjell:Høyt,Innsjø:Bade,Vind:Blåse,Stein:Hard",
+ "Kjøretøy":"Bil:Vei,Buss:Holdeplass,Tog:Skinner,Fly:Vinger,Båt:Vann,Traktor:Gård,Brannbil:Rød,Helikopter:Propell,Rakett:Rommet,Ambulanse:Sykehus,Ubåt:Under vann,Gravemaskin:Grave,Trikk:By,Motorsykkel:Hjelm",
+ "Jul":"Nisse:Skjegg,Juletre:Pynt,Pepperkake:Bake,Snømann:Gulrot,Reinsdyr:Slede,Gave:Pakke,Adventskalender:Luker,Julekule:Pynt,Kjelke:Bakke,Lys:Flamme,Julenek:Fugler,Engel:Vinger,Julestrømpe:Henge,Marsipan:Søt"
 };
+// Hvert ord har et hint-ord etter kolon: "Ord:Hint".
+const HINT={};
+for(const k in W)W[k]=W[k].split(",").map(x=>{const[o,h]=x.split(":");HINT[o]=h;return o});
 const $=id=>document.getElementById(id);
-const S={players:4,imps:1,cats:new Set(Object.keys(W)),hint:true,names:[]};
-try{const s=JSON.parse(localStorage.getItem("imp-set")||"null");if(s){S.players=s.players;S.imps=s.imps;S.cats=new Set(s.cats.filter(c=>W[c]));S.hint=s.hint;S.names=s.names||[]}}catch(e){}
+const S={players:4,imps:1,cats:new Set(Object.keys(W)),hint:true,clue:false,mode:"fri",mins:3,rounds:2,names:[]};
+try{const s=JSON.parse(localStorage.getItem("imp-set")||"null");if(s){S.players=s.players;S.imps=s.imps;S.cats=new Set(s.cats.filter(c=>W[c]));S.hint=s.hint;S.names=s.names||[];for(const k of["clue","mode","mins","rounds"])if(s[k]!==undefined)S[k]=s[k]}}catch(e){}
 if(!S.cats.size)S.cats=new Set(Object.keys(W));
-const save=()=>{try{localStorage.setItem("imp-set",JSON.stringify({players:S.players,imps:S.imps,cats:[...S.cats],hint:S.hint,names:S.names}))}catch(e){}};
+const save=()=>{try{localStorage.setItem("imp-set",JSON.stringify({players:S.players,imps:S.imps,cats:[...S.cats],hint:S.hint,clue:S.clue,mode:S.mode,mins:S.mins,rounds:S.rounds,names:S.names}))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const maxImp=()=>Math.max(1,Math.floor((S.players-1)/2));
 const nameOf=i=>(S.names[i]||"").trim()||"Spiller "+(i+1);
@@ -185,6 +223,11 @@ function drawSetup(){
   $("cats").innerHTML=Object.keys(W).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${S.cats.has(c)}">${c}</button>`).join("");
   $("allCats").textContent=S.cats.size===Object.keys(W).length?"Fjern alle":"Velg alle";
   $("hint").checked=S.hint;
+  $("clue").checked=S.clue;
+  document.querySelectorAll("#mode .chip").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.m===S.mode);b.setAttribute("role","radio");b.setAttribute("aria-checked",b.dataset.m===S.mode)});
+  $("modeTid").hidden=S.mode!=="tid";$("modeRunder").hidden=S.mode!=="runder";
+  $("tNum").textContent=S.mins;$("rNum").textContent=S.rounds;$("rTxt").textContent=S.rounds===1?"runde":"runder";
+  $("modeInfo").textContent={fri:"Dere bestemmer selv når dere skal stemme.",tid:"En klokke teller ned. Når tiden er ute, stemmer dere.",runder:"Alle sier ett ord per runde. Appen viser hvem sin tur det er."}[S.mode];
 }
 $("pMinus").onclick=()=>{if(S.players>3){S.players--;drawSetup();save()}};
 $("pPlus").onclick=()=>{if(S.players<12){S.players++;drawSetup();save()}};
@@ -194,6 +237,12 @@ $("names").oninput=e=>{const i=+e.target.dataset.i;S.names[i]=e.target.value;sav
 $("cats").onclick=e=>{const c=e.target.dataset.c;if(!c)return;S.cats.has(c)?S.cats.delete(c):S.cats.add(c);drawSetup();save()};
 $("allCats").onclick=()=>{S.cats=S.cats.size===Object.keys(W).length?new Set():new Set(Object.keys(W));drawSetup();save()};
 $("hint").onchange=e=>{S.hint=e.target.checked;save()};
+$("clue").onchange=e=>{S.clue=e.target.checked;save()};
+$("mode").onclick=e=>{const m=e.target.dataset.m;if(m){S.mode=m;drawSetup();save()}};
+$("tMinus").onclick=()=>{if(S.mins>1){S.mins--;drawSetup();save()}};
+$("tPlus").onclick=()=>{if(S.mins<10){S.mins++;drawSetup();save()}};
+$("rMinus").onclick=()=>{if(S.rounds>1){S.rounds--;drawSetup();save()}};
+$("rPlus").onclick=()=>{if(S.rounds<5){S.rounds++;drawSetup();save()}};
 
 const show=id=>{document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)};
 const R={};let last="";
@@ -212,7 +261,7 @@ function drawPass(){
   $("prog").innerHTML=Array.from({length:S.players},(_,i)=>`<i class="${i<R.turn?"d":""}"></i>`).join("");
   const c=$("card");
   if(!R.open){c.className="card";c.innerHTML=`<div class="emo">👀</div><div class="w" style="font-size:34px">Trykk for å se</div><div class="t">Bare ${esc(nameOf(R.turn))} skal se!</div>`;$("next").hidden=true}
-  else if(R.imps.has(R.turn)){c.className="card imp";c.innerHTML=`<div class="t">Du er</div><div class="w">IMPOSTER!</div><div class="t">${S.hint?"Kategori: <b>"+R.cat+"</b><br>":""}Lat som du vet ordet 🤫</div>`;$("next").hidden=false}
+  else if(R.imps.has(R.turn)){c.className="card imp";c.innerHTML=`<div class="t">Du er</div><div class="w">IMPOSTER!</div><div class="t">${S.hint?"Kategori: <b>"+R.cat+"</b><br>":""}${S.clue?"Hint: <b>"+HINT[R.word]+"</b><br>":""}Lat som du vet ordet 🤫</div>`;$("next").hidden=false}
   else{c.className="card word";c.innerHTML=`<div class="t">Det hemmelige ordet er</div><div class="w">${R.word}</div><div class="t">Kategori: ${R.cat}</div>`;$("next").hidden=false}
   $("next").textContent=R.turn===S.players-1?"Skjul – alle har sett":"Skjul og gi videre";
 }
@@ -220,9 +269,39 @@ $("card").onclick=()=>{if(!R.open){R.open=true;drawPass()}};
 $("next").onclick=()=>{
   R.open=false;
   if(R.turn<S.players-1){R.turn++;drawPass()}
-  else{$("first").textContent=nameOf(R.first);show("s-play")}
+  else startPlay();
 };
-$("reveal").onclick=()=>{
+// Tid og runder
+let tick=null,left=0,running=false;
+const fmt=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+function stopTimer(){clearInterval(tick);tick=null;running=false}
+function drawClock(){$("clock").textContent=fmt(left);$("clock").classList.toggle("lav",left<=10)}
+function beep(){
+  try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
+  try{const a=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3)})}catch(e){}
+}
+$("tGo").onclick=()=>{
+  if(left<=0)return;
+  if(running){stopTimer();$("tGo").textContent="Fortsett"}
+  else{running=true;$("tGo").textContent="Pause";tick=setInterval(()=>{left--;drawClock();if(left<=0){stopTimer();$("tDone").hidden=false;$("tGo").hidden=true;beep()}},1000)}
+};
+function drawRound(){
+  const done=R.step>=S.rounds*S.players;
+  $("rDone").hidden=!done;$("rNext").hidden=done;$("rWho").hidden=done;
+  $("rInfo").textContent=done?"Ferdig":"Runde "+(Math.floor(R.step/S.players)+1)+" av "+S.rounds;
+  if(!done)$("rWho").textContent=nameOf((R.first+R.step)%S.players)+" sin tur";
+}
+$("rNext").onclick=()=>{R.step++;drawRound()};
+function startPlay(){
+  stopTimer();
+  $("first").textContent=nameOf(R.first);
+  $("timerBox").hidden=S.mode!=="tid";$("roundBox").hidden=S.mode!=="runder";
+  $("howEnd").textContent={fri:"Når dere er klare, stemmer dere på hvem dere tror er imposteren.",tid:"Start klokka. Når tiden er ute, stemmer dere på hvem dere tror er imposteren.",runder:"Etter "+S.rounds+(S.rounds===1?" runde":" runder")+" stemmer dere på hvem dere tror er imposteren."}[S.mode];
+  left=S.mins*60;drawClock();$("tDone").hidden=true;$("tGo").hidden=false;$("tGo").textContent="Start tiden";
+  R.step=0;drawRound();
+  show("s-play");
+}
+$("reveal").onclick=()=>{stopTimer();
   const n=[...R.imps].map(nameOf);
   $("rTitle").textContent=n.length>1?"Imposterne var …":"Imposteren var …";
   $("rImp").textContent=n.join(" og ");
@@ -232,7 +311,7 @@ $("reveal").onclick=()=>{
 $("start").onclick=()=>{if(!S.cats.size){$("cats").animate?.([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:250});alert0();return}newRound()};
 function alert0(){$("allCats").focus()}
 $("again").onclick=newRound;
-$("back1").onclick=()=>show("s-setup");
+$("back1").onclick=()=>{stopTimer();show("s-setup")};
 $("toSetup").onclick=()=>{drawSetup();show("s-setup")};
 drawSetup();
 }
