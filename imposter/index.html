@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Imposter for barn</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd23f">
+<script src="/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffd23f;--card:#fffaf0;--ink:#1d1a2f;--soft:#5b5470;--red:#ff4f3b;--teal:#1fb5a8;--line:#1d1a2f}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){color-scheme:dark;--bg:#1d1a2f;--card:#2c2846;--ink:#fff4d6;--soft:#c9c2e0;--line:#fff4d6}}
+:root[data-tema="mork"]{color-scheme:dark;--bg:#1d1a2f;--card:#2c2846;--ink:#fff4d6;--soft:#c9c2e0;--line:#fff4d6}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:520px;margin:0 auto;padding:16px 16px 32px;min-height:100%;display:flex;flex-direction:column}
+main:not(:has(.screen.on)){display:none}
+.screen{display:none;flex:1;flex-direction:column;gap:16px}
+.screen.on{display:flex}
+h1{font-size:44px;line-height:1.05;margin:0;font-weight:800}
+h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
+.lead{margin:0;color:var(--soft);font-weight:500}
+.box{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 5px 0 var(--line)}
+.lbl{font-weight:700;font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.big{display:block;width:100%;min-height:60px;border:3px solid var(--line);border-radius:18px;background:var(--red);color:#fff;font-size:24px;font-weight:800;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.big.alt{background:var(--card);color:var(--ink)}
+.big.teal{background:var(--teal)}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--bg);font-size:26px;font-weight:800;line-height:1}
+.step output{font-size:30px;font-weight:800;min-width:2ch;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:4px 14px;border-radius:99px;border:3px solid var(--line);background:transparent;font-weight:700}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff}
+.names{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.names input{font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.tog input{width:26px;height:26px;accent-color:var(--teal)}
+.hero{display:flex;align-items:center;gap:12px}
+.hero svg{flex:none;width:118px;height:auto}
+.small{font-size:14px;color:var(--soft);margin:0}
+.topp{display:flex;justify-content:space-between;align-items:center}
+.tilbake{color:var(--soft);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tema{width:44px;height:44px;display:grid;place-items:center;padding:0;border:3px solid var(--line);border-radius:50%;background:var(--card)}
+.tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tema[aria-pressed="true"] .maane,.tema[aria-pressed="false"] .sol{display:none}
+</style>
+<main>
+<section class="screen on" id="s-setup">
+  <div class="topp">
+    <a class="tilbake" href="/">← skuff.no</a>
+    <button class="tema" type="button" data-temabryter hidden>
+      <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+  <div class="hero">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <ellipse cx="60" cy="112" rx="34" ry="6" fill="#000" opacity=".15"/>
+      <path d="M24 70c0-26 15-46 36-46s36 20 36 46v34c0 4-4 6-7 3l-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6c-3 3-7 1-7-3z" fill="#ff4f3b" stroke="#1d1a2f" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="34" y="48" width="52" height="22" rx="11" fill="#1d1a2f"/>
+      <circle cx="49" cy="59" r="5" fill="#fff"/><circle cx="71" cy="59" r="5" fill="#fff"/>
+      <circle cx="51" cy="60" r="2.3" fill="#1d1a2f"/><circle cx="73" cy="60" r="2.3" fill="#1d1a2f"/>
+      <path d="M50 84q10 6 20 0" stroke="#1d1a2f" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <text x="92" y="30" font-size="30" font-weight="800" fill="#1fb5a8" stroke="#1d1a2f" stroke-width="1.5" font-family="Baloo 2,sans-serif">?</text>
+    </svg>
+    <div>
+      <h1>Imposter</h1>
+      <p class="lead">Alle får samme ord – bortsett fra én som må bløffe!</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Antall spillere</p>
+    <div class="step"><button id="pMinus" aria-label="Færre spillere">−</button><output id="pNum">4</output><button id="pPlus" aria-label="Flere spillere">+</button></div>
+    <p class="lbl" style="margin-top:14px">Navn <span class="small">(valgfritt)</span></p>
+    <div class="names" id="names"></div>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Antall imposters</p>
+    <div class="step"><button id="iMinus" aria-label="Færre imposters">−</button><output id="iNum">1</output><button id="iPlus" aria-label="Flere imposters">+</button></div>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Kategorier <button class="chip" id="allCats" style="min-height:36px;font-size:15px">Velg alle</button></p>
+    <div class="chips" id="cats"></div>
+    <label class="tog" style="margin-top:10px"><input type="checkbox" id="hint" checked> Imposteren får vite kategorien</label>
+  </div>
+
+  <button class="big" id="start">Start spillet</button>
+</section>
+</main>
+
+<style>
+.who{font-size:22px;font-weight:700;text-align:center;margin:0}
+.who b{font-size:40px;display:block;line-height:1.1}
+.card{flex:1;min-height:320px;border:3px solid var(--line);border-radius:26px;box-shadow:0 6px 0 var(--line);background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:8px;user-select:none;-webkit-user-select:none}
+.card.word{background:var(--card);color:var(--ink)}
+.card.imp{background:var(--red);color:#fff}
+.card .w{font-size:clamp(40px,13vw,64px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.card .t{font-size:20px;font-weight:600;opacity:.9}
+.card .emo{font-size:64px;line-height:1}
+.prog{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.prog i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.prog i.d{background:var(--line)}
+</style>
+<main>
+<section class="screen" id="s-pass">
+  <div class="prog" id="prog"></div>
+  <p class="who">Gi mobilen til<b id="pName">Spiller 1</b></p>
+  <button class="card" id="card"></button>
+  <button class="big" id="next" hidden>Skjul og gi videre</button>
+  <p class="small" style="text-align:center">Pass på at ingen andre ser skjermen!</p>
+</section>
+
+<section class="screen" id="s-play">
+  <h2>Alle har sett ordet!</h2>
+  <div class="box">
+    <p class="lbl">Slik spiller dere</p>
+    <p style="margin:0">Gå rundt i ringen. Hver person sier <b>ett ord</b> som har med det hemmelige ordet å gjøre – uten å røpe det. Etter to runder stemmer dere på hvem dere tror er imposteren.</p>
+  </div>
+  <div class="box" style="text-align:center">
+    <p class="small">Denne gangen begynner</p>
+    <p style="font-size:38px;font-weight:800;margin:0;line-height:1.1" id="first"></p>
+  </div>
+  <div style="flex:1"></div>
+  <button class="big" id="reveal">Vis hvem som var imposter</button>
+  <button class="big alt" id="back1">Avbryt runden</button>
+</section>
+
+<section class="screen" id="s-reveal">
+  <h2 id="rTitle">Imposteren var …</h2>
+  <div class="card imp" style="flex:none;min-height:200px"><div class="w" id="rImp"></div></div>
+  <div class="box" style="text-align:center">
+    <p class="small">Det hemmelige ordet var</p>
+    <p style="font-size:38px;font-weight:800;margin:0;line-height:1.1" id="rWord"></p>
+  </div>
+  <div style="flex:1"></div>
+  <button class="big teal" id="again">Ny runde</button>
+  <button class="big alt" id="toSetup">Endre innstillinger</button>
+</section>
+</main>
+
+<script>
+{
+const W={
+ "Dyr":["Hund","Katt","Elefant","Giraff","Løve","Pingvin","Hest","Ku","Gris","Kanin","Ape","Krokodille","Elg","Isbjørn","Delfin","Sommerfugl","Ugle","Frosk","Hval","Ekorn"],
+ "Mat":["Pizza","Pannekake","Is","Banan","Eple","Taco","Spagetti","Pølse","Brød","Ost","Vaffel","Sjokolade","Gulrot","Popcorn","Kake","Jordbær","Egg","Melk","Fiskepinner","Grøt"],
+ "Hjemme":["Seng","Sofa","Kjøleskap","Tannbørste","Badekar","Lampe","Vindu","Dør","Tallerken","Gaffel","Pute","Klokke","Speil","Dusj","Støvsuger","Teppe","Trapp","Stol"],
+ "Leker":["Ball","Lego","Dukke","Bamse","Sparkesykkel","Trampoline","Drage","Puslespill","Kortstokk","Sykkel","Huske","Sklie","Ballong","Fargestifter","Brettspill","Såpebobler"],
+ "Steder":["Skole","Barnehage","Strand","Sykehus","Butikk","Bibliotek","Lekeplass","Svømmehall","Kino","Hytte","Skog","Flyplass","Bondegård","Dyrehage","Bursdagsfest","Tivoli"],
+ "Yrker":["Lærer","Lege","Brannmann","Politi","Kokk","Pilot","Bonde","Frisør","Tannlege","Bussjåfør","Astronaut","Maler","Postbud","Dyrlege","Snekker"],
+ "Sport":["Fotball","Svømming","Ski","Skøyter","Håndball","Turn","Dans","Tennis","Sykling","Hopping","Basketball","Karate","Ridning","Bading"],
+ "Natur":["Sol","Regn","Snø","Regnbue","Tre","Blomst","Månen","Stjerne","Vulkan","Hav","Sky","Lyn","Fjell","Innsjø","Vind","Stein"],
+ "Kjøretøy":["Bil","Buss","Tog","Fly","Båt","Traktor","Brannbil","Helikopter","Rakett","Ambulanse","Ubåt","Gravemaskin","Trikk","Motorsykkel"],
+ "Jul":["Nisse","Juletre","Pepperkake","Snømann","Reinsdyr","Gave","Adventskalender","Julekule","Kjelke","Lys","Julenek","Engel","Julestrømpe","Marsipan"]
+};
+const $=id=>document.getElementById(id);
+const S={players:4,imps:1,cats:new Set(Object.keys(W)),hint:true,names:[]};
+try{const s=JSON.parse(localStorage.getItem("imp-set")||"null");if(s){S.players=s.players;S.imps=s.imps;S.cats=new Set(s.cats.filter(c=>W[c]));S.hint=s.hint;S.names=s.names||[]}}catch(e){}
+if(!S.cats.size)S.cats=new Set(Object.keys(W));
+const save=()=>{try{localStorage.setItem("imp-set",JSON.stringify({players:S.players,imps:S.imps,cats:[...S.cats],hint:S.hint,names:S.names}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const maxImp=()=>Math.max(1,Math.floor((S.players-1)/2));
+const nameOf=i=>(S.names[i]||"").trim()||"Spiller "+(i+1);
+
+function drawSetup(){
+  S.imps=Math.min(S.imps,maxImp());
+  $("pNum").value=$("pNum").textContent=S.players;
+  $("iNum").value=$("iNum").textContent=S.imps;
+  $("names").innerHTML=Array.from({length:S.players},(_,i)=>`<input data-i="${i}" placeholder="Spiller ${i+1}" value="${esc(S.names[i]||"")}" maxlength="16" aria-label="Navn på spiller ${i+1}">`).join("");
+  $("cats").innerHTML=Object.keys(W).map(c=>`<button class="chip" data-c="${c}" aria-pressed="${S.cats.has(c)}">${c}</button>`).join("");
+  $("allCats").textContent=S.cats.size===Object.keys(W).length?"Fjern alle":"Velg alle";
+  $("hint").checked=S.hint;
+}
+$("pMinus").onclick=()=>{if(S.players>3){S.players--;drawSetup();save()}};
+$("pPlus").onclick=()=>{if(S.players<12){S.players++;drawSetup();save()}};
+$("iMinus").onclick=()=>{if(S.imps>1){S.imps--;drawSetup();save()}};
+$("iPlus").onclick=()=>{if(S.imps<maxImp()){S.imps++;drawSetup();save()}};
+$("names").oninput=e=>{const i=+e.target.dataset.i;S.names[i]=e.target.value;save()};
+$("cats").onclick=e=>{const c=e.target.dataset.c;if(!c)return;S.cats.has(c)?S.cats.delete(c):S.cats.add(c);drawSetup();save()};
+$("allCats").onclick=()=>{S.cats=S.cats.size===Object.keys(W).length?new Set():new Set(Object.keys(W));drawSetup();save()};
+$("hint").onchange=e=>{S.hint=e.target.checked;save()};
+
+const show=id=>{document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)};
+const R={};let last="";
+function newRound(){
+  const cats=[...S.cats];
+  let cat,word;
+  do{cat=cats[Math.floor(Math.random()*cats.length)];word=W[cat][Math.floor(Math.random()*W[cat].length)]}while(word===last&&cats.reduce((n,c)=>n+W[c].length,0)>1);
+  last=word;
+  const idx=[...Array(S.players).keys()].sort(()=>Math.random()-.5);
+  R.cat=cat;R.word=word;R.imps=new Set(idx.slice(0,S.imps));R.turn=0;R.open=false;
+  R.first=Math.floor(Math.random()*S.players);
+  drawPass();show("s-pass");
+}
+function drawPass(){
+  $("pName").textContent=nameOf(R.turn);
+  $("prog").innerHTML=Array.from({length:S.players},(_,i)=>`<i class="${i<R.turn?"d":""}"></i>`).join("");
+  const c=$("card");
+  if(!R.open){c.className="card";c.innerHTML=`<div class="emo">👀</div><div class="w" style="font-size:34px">Trykk for å se</div><div class="t">Bare ${esc(nameOf(R.turn))} skal se!</div>`;$("next").hidden=true}
+  else if(R.imps.has(R.turn)){c.className="card imp";c.innerHTML=`<div class="t">Du er</div><div class="w">IMPOSTER!</div><div class="t">${S.hint?"Kategori: <b>"+R.cat+"</b><br>":""}Lat som du vet ordet 🤫</div>`;$("next").hidden=false}
+  else{c.className="card word";c.innerHTML=`<div class="t">Det hemmelige ordet er</div><div class="w">${R.word}</div><div class="t">Kategori: ${R.cat}</div>`;$("next").hidden=false}
+  $("next").textContent=R.turn===S.players-1?"Skjul – alle har sett":"Skjul og gi videre";
+}
+$("card").onclick=()=>{if(!R.open){R.open=true;drawPass()}};
+$("next").onclick=()=>{
+  R.open=false;
+  if(R.turn<S.players-1){R.turn++;drawPass()}
+  else{$("first").textContent=nameOf(R.first);show("s-play")}
+};
+$("reveal").onclick=()=>{
+  const n=[...R.imps].map(nameOf);
+  $("rTitle").textContent=n.length>1?"Imposterne var …":"Imposteren var …";
+  $("rImp").textContent=n.join(" og ");
+  $("rWord").textContent=R.word;
+  show("s-reveal");
+};
+$("start").onclick=()=>{if(!S.cats.size){$("cats").animate?.([{transform:"translateX(-6px)"},{transform:"translateX(6px)"},{transform:"none"}],{duration:250});alert0();return}newRound()};
+function alert0(){$("allCats").focus()}
+$("again").onclick=newRound;
+$("back1").onclick=()=>show("s-setup");
+$("toSetup").onclick=()=>{drawSetup();show("s-setup")};
+drawSetup();
+}
+</script>
+</body>
+</html>
