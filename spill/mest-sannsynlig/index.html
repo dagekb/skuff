@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hvem er mest sannsynlig til?</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c9b6ff">
+<script src="/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/spill/felles.css">
+<style>
+:root{--bg:#c9b6ff;--aksent:#ff4f3b}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){--bg:#1d1a2f}}
+:root[data-tema="mork"]{--bg:#1d1a2f}
+
+.sp{text-align:center;padding:24px 16px}
+.tekst{font-size:clamp(28px,8vw,40px);font-weight:800;line-height:1.12;margin:6px 0 0}
+.ned{text-align:center;font-size:96px;font-weight:800;line-height:1;min-height:0}
+.ned.pek{color:var(--aksent)}
+.valg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.valg button{min-height:60px;border:3px solid var(--line);border-radius:16px;background:var(--card);font-size:20px;font-weight:800;box-shadow:0 4px 0 var(--line);overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<main>
+<div class="topp" id="topp">
+  <a class="tilbake" href="/spill/">← Spill</a>
+  <button class="tema" type="button" data-temabryter hidden>
+    <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div>
+<div class="hero"><div class="ikon" aria-hidden="true">👉</div><div><h1>Hvem er mest sannsynlig til …?</h1><p class="lead">Les spørsmålet, tell til tre – og pek!</p></div></div>
+<section class="screen on" id="s-oppsett">
+  <div class="box"><p class="lbl">Spillere</p><div class="navn" id="spillere"></div></div>
+  <div class="box"><p class="lbl">Slik spiller dere</p><p style="margin:0">Appen viser et spørsmål og teller ned. På «Pek!» peker alle på den de tror passer best. Den som får flest fingre, får et poeng.</p></div>
+  <button class="big" id="start">Start</button>
+</section>
+
+<section class="screen" id="s-sp">
+  <div class="box sp"><p class="small">Hvem er det som mest sannsynlig …</p><p class="tekst" id="tekst"></p></div>
+  <div class="ned" id="ned"></div>
+  <div id="hvem" hidden>
+    <p class="lbl">Hvem fikk flest fingre?</p>
+    <div class="valg" id="valg"></div>
+    <button class="big alt" id="ingen" style="min-height:48px;font-size:18px;margin-top:10px">Uavgjort – ingen poeng</button>
+  </div>
+  <div style="flex:1"></div>
+  <button class="big" id="pek">Tell ned og pek!</button>
+  <div class="rad"><button class="big alt" id="poengKnapp" style="min-height:48px;font-size:18px">🏆 Poeng</button><button class="big alt" id="stopp" style="min-height:48px;font-size:18px">Avslutt</button></div>
+</section>
+<dialog id="poengDlg"><h2 style="margin:0 0 10px">🏆 Poeng</h2><div class="score" id="poeng"></div><button class="big alt" id="nullstill" style="margin-top:12px;min-height:50px;font-size:19px">Nullstill</button><button class="big teal" id="lukkP" style="margin-top:10px;min-height:50px;font-size:19px">Lukk</button></dialog>
+
+</main>
+
+<script src="/spill/felles.js"></script>
+<script>
+{
+const Q=["ler så mye at melk kommer ut av nesa", "blir astronaut", "sover lengst i helgene", "spiser opp all godteriet først", "blir kjent på YouTube", "går seg vill i en butikk", "klarer å slikke seg på albuen", "får en dinosaur som kjæledyr", "synger i dusjen", "glemmer hvor de har lagt skoene sine", "vinner en dansekonkurranse", "blir redd av en film for små barn", "spiser pizza til frokost", "blir lærer", "klatrer høyest i et tre", "snakker mest i timen", "finner en skatt", "blir best på å lage pannekaker", "ler av sin egen vits før de har fortalt den", "blir kokk på en restaurant", "vinner OL", "glemmer bursdagen sin", "tar med seg katten på ferie", "sovner først på en filmkveld", "holder seg våken lengst på nyttårsaften", "vil bo på månen", "blir oppfinner", "blir venn med et romvesen", "klarer å holde seg rolig i en fryselek", "vinner en gjemsel", "blir superhelt", "får flest gaver til jul", "tar flest bilder på ferie", "lager det største rotet på kjøkkenet", "blir sjørøver", "spiser den sureste godteribiten uten å grimase", "blir prinsesse eller prins", "kjenner igjen alle dyrelyder", "kan flest vitser", "løper fortest", "bygger det høyeste legotårnet", "kommer for sent til sin egen bursdag", "blir verdens beste fotballspiller", "vil ha is selv om det er snøstorm", "snakker med plantene sine", "blir dyrlege", "finner opp en ny godterismak", "blir kjent som tryllekunstner", "glemmer å ta på seg sokker", "får en enhjørning", "hopper høyest på trampolinen", "lager den beste snømannen", "leser flest bøker i år", "blir tegneseriekunstner", "klarer å sitte stille lengst", "blir redd for en edderkopp", "reiser jorda rundt", "vinner en grimasekonkurranse", "sier «hæ?» flest ganger i dag", "finner på de rareste ordene", "blir best på å vise følelser i pantomime", "vil være pirat i en hel dag", "blir den beste storebroren eller storesøsteren", "kan ta flest pannekaker på én tallerken", "holder pusten lengst under vann", "blir kokk for kongen", "husker alles bursdager", "får til en salto", "lager den morsomste lyden"];
+
+const SP=spillerliste($("spillere"),"mest-spillere",{min:2,maks:12,start:["","",""]});
+let P=les("mest-poeng",{}),bunke=[],G=null;
+function nytt(){if(!bunke.length)bunke=bland(Q);$("tekst").textContent=bunke.pop()+"?";$("ned").textContent="";$("ned").className="ned";$("hvem").hidden=true;$("pek").hidden=false;$("pek").textContent="Tell ned og pek!"}
+$("start").onclick=()=>{lyd();G={navn:SP.alle()};$("valg").innerHTML=G.navn.map((n,i)=>`<button data-i="${i}">${esc(n)}</button>`).join("");vis("s-sp");nytt()};
+$("pek").onclick=()=>{
+  if($("pek").dataset.neste){delete $("pek").dataset.neste;return nytt()}
+  $("pek").hidden=true;let n=3;$("ned").textContent=n;PIP.tikk();
+  const t=setInterval(()=>{n--;if(n>0){$("ned").textContent=n;PIP.tikk()}else{clearInterval(t);$("ned").textContent="Pek! 👉";$("ned").className="ned pek";tone(990,0,.3,.25,"triangle");vibrer(120);setTimeout(()=>{$("hvem").hidden=false},700)}},800);
+};
+function ferdig(){$("hvem").hidden=true;$("pek").hidden=false;$("pek").textContent="Neste spørsmål";$("pek").dataset.neste="1"}
+$("valg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const n=G.navn[+b.dataset.i];P[n]=(P[n]||0)+1;skriv("mest-poeng",P);PIP.riktig();$("ned").textContent="+1 til "+n;$("ned").className="ned";$("ned").style.fontSize="34px";setTimeout(()=>$("ned").style.fontSize="",1500);ferdig()};
+$("ingen").onclick=()=>{$("ned").textContent="";ferdig()};
+function visPoeng(){const navn=[...new Set(G.navn.concat(Object.keys(P)))].filter(n=>G.navn.includes(n)||P[n]).sort((a,b)=>(P[b]||0)-(P[a]||0));
+  $("poeng").innerHTML=navn.map(n=>`<div><span>${esc(n)}</span><b>${P[n]||0}</b></div>`).join("");aapne($("poengDlg"))}
+$("poengKnapp").onclick=visPoeng;$("lukkP").onclick=()=>lukk($("poengDlg"));
+$("nullstill").onclick=()=>{P={};skriv("mest-poeng",P);visPoeng()};
+$("stopp").onclick=()=>vis("s-oppsett");
+
+}
+</script>
+</body>
+</html>

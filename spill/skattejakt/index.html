@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skattejakt</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4d58d">
+<script src="/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/spill/felles.css">
+<style>
+:root{--bg:#f4d58d;--aksent:#1fb5a8}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){--bg:#1d1a2f}}
+:root[data-tema="mork"]{--bg:#1d1a2f}
+
+.steder{display:flex;flex-direction:column;gap:10px}
+.sted{border:2px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.sted header{display:flex;align-items:center;gap:8px;font-weight:800}
+.sted header span{flex:1}
+.sted header button{width:40px;height:40px;border:0;background:none;font-size:20px;color:var(--soft)}
+.sted textarea{min-height:64px}
+.kode{font-size:26px}
+.kodeliste{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.kodeliste span{border:2px dashed var(--line);border-radius:10px;padding:2px 10px;font-weight:700}
+.prog{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.prog i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.prog i.d{background:var(--line)}
+.ledetraad{text-align:center;padding:24px 16px}
+.lupe{font-size:56px}
+.tekst{font-size:clamp(24px,7vw,34px);font-weight:800;line-height:1.2;margin:6px 0 0}
+.dyr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dyr button{font-size:44px;min-height:72px;border:3px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--line)}
+
+</style>
+</head>
+<body>
+<main>
+<div class="topp" id="topp">
+  <a class="tilbake" href="/spill/">← Spill</a>
+  <button class="tema" type="button" data-temabryter hidden>
+    <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div>
+<div class="hero"><div class="ikon" aria-hidden="true">🗺️</div><div><h1>Skattejakt</h1><p class="lead">Gjem lapper, la mobilen gi ledetrådene – og finn skatten!</p></div></div>
+<section class="screen on" id="s-oppsett">
+  <div class="box">
+    <p class="lbl">1. Velg gjemmestedene i rekkefølge</p>
+    <p class="small" style="margin-bottom:8px">Trykk for å legge til. Det siste stedet er der skatten ligger.</p>
+    <p class="lbl" style="font-size:15px">Inne</p><div class="chips" id="inne"></div>
+    <p class="lbl" style="font-size:15px;margin-top:10px">Ute</p><div class="chips" id="ute"></div>
+    <div class="rad" style="margin-top:10px"><input class="felt" id="eget" maxlength="40" placeholder="Eget sted, f.eks. Hundesenga"><button class="chip" id="leggTil" style="flex:none">Legg til</button></div>
+  </div>
+  <div class="box">
+    <p class="lbl">2. Ledetrådene <span class="small" id="antall"></span></p>
+    <div class="steder" id="steder"></div>
+    <p class="small" id="tomt">Ingen steder ennå.</p>
+  </div>
+  <div class="box">
+    <p class="lbl">3. Kodelapper</p>
+    <label class="tog"><input type="checkbox" id="koder" checked> Bruk kodelapper</label>
+    <p class="small">Tegn eller skriv dyret på en lapp og legg den på stedet. Barna må velge riktig dyr for å få neste ledetråd – da kan ingen jukse.</p>
+    <div class="kodeliste" id="kodeliste"></div>
+  </div>
+  <button class="big" id="start">Start skattejakten</button>
+  <button class="big alt" id="tom" style="min-height:48px;font-size:18px">Tøm listen</button>
+</section>
+
+<section class="screen" id="s-jakt">
+  <div class="prog" id="prog"></div>
+  <div class="box ledetraad"><p class="small" id="nr"></p><div class="lupe">🔎</div><p class="tekst" id="ledetraad"></p></div>
+  <div id="kodeValg" hidden><p class="lbl">Hvilket dyr sto på lappen?</p><div class="dyr" id="dyr"></div><p class="small" id="feil" style="color:var(--red);font-weight:700"></p></div>
+  <div style="flex:1"></div>
+  <button class="big gronn" id="fant">Vi fant den! 🎉</button>
+  <button class="big alt" id="avbryt" style="min-height:48px;font-size:18px">Avslutt</button>
+</section>
+
+<section class="screen" id="s-skatt">
+  <div class="box" style="text-align:center;padding:26px"><div style="font-size:96px">💰</div><h2>Dere fant skatten!</h2><p class="lead">Kjempebra jobbet, skattejegere!</p></div>
+  <div style="flex:1"></div>
+  <button class="big" id="igjen">Ny skattejakt</button>
+</section>
+
+</main>
+
+<script src="/spill/felles.js"></script>
+<script>
+{
+const BANK={"Kjøleskapet": ["Her er det kaldt, men aldri vinter. Lys tennes når du titter inn.", "Melk og ost bor her i kulden – let bak døra som summer."], "Under senga": ["Her sover du hver eneste natt – let under der drømmene er.", "Monstre bor ikke her, men kanskje en skatt? Se under der du sover."], "Badekaret": ["Her blir du ren og våt, med såpe og bobler og båt.", "Gummianda bader her – kikk i det store vannkaret."], "Sofaen": ["Mykt å sitte, godt å ligge – se mellom putene der dere ser på TV.", "Her slapper familien av – let i det myke på stua."], "Skoskapet": ["Her bor mange par som går tur hver dag. Let blant tærne sine hus!", "Joggesko og støvler står på rad – kikk der skoene sover."], "Vaskemaskinen": ["Jeg snurrer og snurrer og spiser skitne klær.", "Rund dør, mye vann, sokker forsvinner her – kikk inni (men ikke skru på)!"], "Bokhylla": ["Her bor mange historier, side ved side. Let mellom eventyrene!", "Rygg mot rygg står de og venter på å bli lest."], "Under teppet": ["Du tråkker på meg hver dag, men titter aldri under meg.", "Mykt på gulvet, flatt og stort – løft en flik og se!"], "Bak gardinen": ["Jeg henger ved vinduet og stenger ute sola. Kikk bak meg!", "Om kvelden blir jeg trukket for – hva gjemmer seg bak?"], "Klesskapet": ["Her henger kjoler, gensere og bukser. Åpne døra og let!", "Klærne dine sover her når du ikke har dem på."], "Lekekassa": ["Her bor biler, bamser og klosser. Grav litt ned!", "Når det er ryddet, havner lekene her."], "Dusjen": ["Vann fra taket, men det regner ikke. Hvor er jeg?", "Her står du og blir våt fra topp til tå."], "Tannbørsteglasset": ["Morgen og kveld, skrubb og skrubb – se der børstene bor.", "Her står de som gjør tennene hvite."], "Jakkene i gangen": ["Når du skal ut, tar du meg på. Let i en lomme!", "Vi henger på knagger og venter på tur."], "Under puta": ["Her legger du hodet om natta. Kanskje tannfeen har vært her?", "Mykt og godt for hodet ditt – se under!"], "Brødboksen": ["Her bor skiver og skorper. Åpne lokket!", "Til frokost henter du noe herfra – kanskje i dag noe annet?"], "Blomsterpotta": ["Jeg står i jord og drikker vann. Let ved bladene mine!", "Grønn og fin i vinduskarmen – se rundt potta."], "Bestikkskuffen": ["Her ligger gafler, kniver og skjeer på rad.", "Klirr klirr! Åpne skuffa med det du spiser med."], "Under stolen": ["Du sitter på meg ved bordet. Se under setet!", "Fire bein, men kan ikke gå – kikk under meg!"], "Ved TV-en": ["Jeg viser filmer og tegnefilm. Let rundt meg!", "Svart skjerm som våkner med fjernkontrollen."], "Gummistøvlene": ["Vi elsker sølepytter! Kikk ned i oss.", "Når det regner, hopper vi i vannet – se inni!"], "Vottekurven": ["Her bor votter og luer om vinteren.", "Varme hender, varmt hode – let i kurven med vinterting."], "Postkassa": ["Brev og aviser kommer hit hver dag. Åpne lokket!", "Postbudet besøker meg – det kan du også."], "Sandkassa": ["Her bygger du slott med spade og bøtte. Grav litt!", "Gul og myk som på stranda – men i hagen."], "Huska": ["Fram og tilbake, høyt mot himmelen – se under setet!", "Jeg flyr uten vinger når du sparker fra."], "Under trappa": ["Opp og ned går du på meg – men se under!", "Trinn for trinn – og under det siste?"], "Ved et tre": ["Jeg har grener og blader og står i ro hele livet.", "Fuglene bor i meg – let ved stammen."], "Sykkelkurven": ["To hjul og en bjelle – se i kurven foran!", "Jeg tråkkes fort av sted. Kikk i kurven min."], "Trampolinen": ["Hopp, hopp, hopp! Se under det som spretter.", "Jeg sender deg høyt opp i lufta – let under meg."], "Hagebenken": ["Her sitter man ute og ser på fuglene. Se under!", "Grønn eller brun, i hagen står jeg – kikk under setet."], "Fuglebrettet": ["Her spiser fuglene frokost. Let i nærheten!", "Små venner med vinger kommer hit for mat."], "Vannkanna": ["Jeg gir blomstene drikke. Kikk inni meg!", "Hell, hell – her har du vann til hagen."]};
+const INNE=["Kjøleskapet", "Under senga", "Badekaret", "Sofaen", "Skoskapet", "Vaskemaskinen", "Bokhylla", "Under teppet", "Bak gardinen", "Klesskapet", "Lekekassa", "Dusjen", "Tannbørsteglasset", "Jakkene i gangen", "Under puta", "Brødboksen", "Blomsterpotta", "Bestikkskuffen", "Under stolen", "Ved TV-en", "Gummistøvlene", "Vottekurven"];
+const UTE=["Postkassa", "Sandkassa", "Huska", "Under trappa", "Ved et tre", "Sykkelkurven", "Trampolinen", "Hagebenken", "Fuglebrettet", "Vannkanna"];
+const KODER=["🐶", "🐱", "🦊", "🐸", "🐵", "🦁", "🐷", "🐰", "🐻", "🐼", "🐨", "🐯", "🦄", "🐙", "🦋", "🐢", "🐳", "🦉"];
+
+const S=Object.assign({steder:[],koder:true},les("skatt-set",{}));
+const lagre=()=>skriv("skatt-set",S);
+function ledetraadFor(sted){const b=BANK[sted];if(b)return trekk(b);const f=sted.trim()[0]||"?";
+  return `Let et sted som begynner på «${f.toUpperCase()}» og har ${sted.replace(/[^\p{L}]/gu,"").length} bokstaver.`}
+function leggTil(sted){sted=sted.trim();if(!sted||S.steder.length>=15)return;
+  const brukt=S.steder.map(x=>x.kode);const kode=trekk(KODER.filter(k=>!brukt.includes(k)));
+  S.steder.push({sted,hint:ledetraadFor(sted),kode});lagre();tegn()}
+function tegn(){
+  const valgt=S.steder.map(x=>x.sted);
+  $("inne").innerHTML=INNE.map(s=>`<button class="chip" data-s="${esc(s)}" aria-pressed="${valgt.includes(s)}">${esc(s)}</button>`).join("");
+  $("ute").innerHTML=UTE.map(s=>`<button class="chip" data-s="${esc(s)}" aria-pressed="${valgt.includes(s)}">${esc(s)}</button>`).join("");
+  $("steder").innerHTML=S.steder.map((x,i)=>`<div class="sted"><header>${i+1}.<span>${esc(x.sted)}${i===S.steder.length-1?" 💰":""}</span>${S.koder?`<span class="kode" style="flex:none">${x.kode}</span>`:""}<button data-ny="${i}" aria-label="Ny ledetråd">🔄</button><button data-x="${i}" aria-label="Fjern">✕</button></header><textarea class="felt" data-i="${i}" aria-label="Ledetråd til ${esc(x.sted)}">${esc(x.hint)}</textarea></div>`).join("");
+  $("tomt").hidden=S.steder.length>0;$("antall").textContent=S.steder.length?S.steder.length+" steder":"";
+  $("koder").checked=S.koder;
+  $("kodeliste").innerHTML=S.koder?S.steder.map((x,i)=>`<span>${i+1}. ${esc(x.sted)}: ${x.kode}</span>`).join(""):"";
+}
+document.addEventListener("click",e=>{const c=e.target.closest("#inne .chip,#ute .chip");if(!c)return;const s=c.dataset.s;const i=S.steder.findIndex(x=>x.sted===s);if(i>=0){S.steder.splice(i,1);lagre();tegn()}else leggTil(s)});
+$("leggTil").onclick=()=>{leggTil($("eget").value);$("eget").value=""};
+$("eget").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("leggTil").click()}};
+$("steder").oninput=e=>{const i=e.target.dataset.i;if(i!=null){S.steder[+i].hint=e.target.value;lagre()}};
+$("steder").onclick=e=>{const x=e.target.closest("[data-x]"),n=e.target.closest("[data-ny]");
+  if(x){S.steder.splice(+x.dataset.x,1);lagre();tegn()}
+  if(n){const s=S.steder[+n.dataset.ny];const b=BANK[s.sted];if(b&&b.length>1)s.hint=b.find(h=>h!==s.hint)||s.hint;lagre();tegn()}};
+$("koder").onchange=e=>{S.koder=e.target.checked;lagre();tegn()};
+$("tom").onclick=()=>{S.steder=[];lagre();tegn()};
+
+let J=null;
+function visTrinn(){const i=J.i,n=S.steder.length;
+  $("prog").innerHTML=S.steder.map((_,k)=>`<i class="${k<i?"d":""}"></i>`).join("");
+  $("nr").textContent=i===n-1?"Siste ledetråd – her er skatten! 💰":`Ledetråd ${i+1} av ${n}`;
+  $("ledetraad").textContent=S.steder[i].hint;$("kodeValg").hidden=true;$("feil").textContent="";$("fant").hidden=false;
+}
+$("start").onclick=()=>{lyd();if(!S.steder.length){$("tomt").textContent="Legg til minst ett sted først.";return}J={i:0};vis("s-jakt");vaaken();visTrinn();PIP.start()};
+$("fant").onclick=()=>{
+  if(!S.koder)return videre();
+  const riktig=S.steder[J.i].kode;const valg=bland([riktig].concat(bland(KODER.filter(k=>k!==riktig)).slice(0,5)));
+  $("dyr").innerHTML=valg.map(k=>`<button data-k="${k}">${k}</button>`).join("");$("kodeValg").hidden=false;$("fant").hidden=true;
+};
+$("dyr").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.k===S.steder[J.i].kode)videre();else{PIP.pass();vibrer([40,40,40]);$("feil").textContent="Feil dyr! Let litt til 🔎";b.disabled=true;b.style.opacity=.3}};
+function videre(){J.i++;if(J.i>=S.steder.length){vaaken(false);PIP.seier();konfetti(["#ffd23f","#f4b400","#ffffff","#1fb5a8"]);vis("s-skatt")}else{PIP.riktig();visTrinn()}}
+$("avbryt").onclick=()=>{vaaken(false);vis("s-oppsett")};
+$("igjen").onclick=()=>{tegn();vis("s-oppsett")};
+tegn();
+
+}
+</script>
+</body>
+</html>

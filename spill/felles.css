@@ -1,0 +1,62 @@
+/* Felles utseende for spillene på skuff.no/spill/. Hvert spill kan bytte --bg og --aksent. */
+:root{color-scheme:light;--bg:#ffd23f;--card:#fffaf0;--ink:#1d1a2f;--soft:#5b5470;--red:#ff4f3b;--teal:#1fb5a8;--green:#3bbf5c;--line:#1d1a2f;--aksent:var(--red)}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){color-scheme:dark;--bg:#1d1a2f;--card:#2c2846;--ink:#fff4d6;--soft:#c9c2e0;--line:#fff4d6}}
+:root[data-tema="mork"]{color-scheme:dark;--bg:#1d1a2f;--card:#2c2846;--ink:#fff4d6;--soft:#c9c2e0;--line:#fff4d6}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+main{max-width:520px;margin:0 auto;padding:16px 16px 32px;min-height:100%;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;gap:16px}
+.screen.on{display:flex}
+h1{font-size:44px;line-height:1.05;margin:0;font-weight:800}
+h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
+.lead{margin:0;color:var(--soft);font-weight:500}
+.box{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 5px 0 var(--line)}
+.lbl{font-weight:700;font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.small{font-size:14px;color:var(--soft);margin:0}
+.big{display:block;width:100%;min-height:60px;border:3px solid var(--line);border-radius:18px;background:var(--aksent);color:#fff;font-size:24px;font-weight:800;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.big.alt{background:var(--card);color:var(--ink)}
+.big.teal{background:var(--teal)}
+.big.gronn{background:var(--green)}
+.big.rod{background:var(--red)}
+.rad{display:flex;gap:10px}.rad>*{flex:1}
+.step{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.step>button{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--bg);font-size:26px;font-weight:800;line-height:1}
+.step output{font-size:30px;font-weight:800;min-width:2ch;text-align:center}
+.step span{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:4px 14px;border-radius:99px;border:3px solid var(--line);background:transparent;font-weight:700}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.tog input{width:26px;height:26px;accent-color:var(--teal);flex:none}
+.felt{font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
+textarea.felt{min-height:110px;resize:vertical;line-height:1.4}
+.topp{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tilbake{color:var(--soft);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tema{width:44px;height:44px;display:grid;place-items:center;padding:0;border:3px solid var(--line);border-radius:50%;background:var(--card);flex:none}
+.tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tema[aria-pressed="true"] .maane,.tema[aria-pressed="false"] .sol{display:none}
+.hero{display:flex;align-items:center;gap:14px}
+.hero .ikon{flex:none;width:96px;height:96px;border:3px solid var(--line);border-radius:28px;background:var(--aksent);display:grid;place-items:center;font-size:54px;box-shadow:0 5px 0 var(--line)}
+.score{display:flex;flex-direction:column;gap:6px}
+.score div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;padding:4px 0;border-bottom:2px dashed color-mix(in srgb,var(--line) 25%,transparent)}
+.score b{font-size:22px}
+.navn{display:flex;flex-direction:column;gap:8px}
+.navn div{display:flex;gap:6px;align-items:center}
+.navn button{flex:none;width:44px;height:44px;border:0;background:none;font-size:22px;font-weight:800;color:var(--soft)}
+dialog{width:min(92vw,440px);max-height:85vh;border:3px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);padding:18px;box-shadow:0 8px 0 var(--line)}
+dialog::backdrop{background:rgba(20,16,40,.55)}
+.stor{font-size:clamp(40px,13vw,72px);font-weight:800;line-height:1.05;overflow-wrap:anywhere;margin:0}
+.klokke{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:0}
+.klokke.lav{color:var(--red)}
+#konfetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+/* Overskriften vises bare på startsiden til hvert spill */
+main:has(#s-oppsett:not(.on)) .hero{display:none}
+.hero h1{font-size:clamp(30px,9vw,44px)}

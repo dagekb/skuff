@@ -294,3 +294,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   dagligvarer, ellers snittet) og lagrer prisen per uke (`weeks[key].pris`), som Pengeplanleggeren sammenligner med forbruket.
   Livsplanleggeren bruker `PENGER` til påminnelser og sparemål. `/pengeplan/#inn` åpner «Legg inn». Nye sider: last `/pengeplan/js/penger.js` og bruk `PENGER`.
 
+
+## Spill (skuff.no/spill/)
+- Spillportal for familien, alt på én mobil. `spill/index.html` er portalen med kort til hvert spill.
+- Spillene: `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
+  `reaksjon/` og `skattejakt/`. Legges et spill til, må det også inn i portalen.
+- Felles filer: `spill/felles.css` (farger, knapper, kort; hvert spill setter `--bg` og `--aksent`), `spill/felles.js`
+  (`$`, `esc`, `les`/`skriv` for localStorage, `bland`, `trekk`, `vis()` for skjermer, lyd med `PIP`, `konfetti()`,
+  `vaaken()` som holder skjermen på, dialoger og `spillerliste()`) og `spill/ord.js` (1000 ord i 34 kategorier,
+  `ORD_RAW` som «Ord|hint|emoji|nivå», `ORD` og `ORD_KAT`). Et ord står bare i én kategori.
+- Imposter har egen CSS, men bruker `ord.js`. `/imposter/` sender videre til `/spill/imposter/`.
+- Alt lagres bare i nettleseren (nøkler som `imp-set`, `hva-set`, `panto-lag`, `skatt-set`).
+- Stopp-dans lager musikken selv med Web Audio (ingen lydfiler). Hva er jeg? bruker `deviceorientation`
+  (iOS spør om lov ved start), med trykk som reserve.
+- Innholdet skal passe for barn: ingen flaue eller skumle spørsmål og oppdrag, og ingen kjente figurer med opphavsrett.

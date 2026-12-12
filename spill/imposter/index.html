@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Imposter for barn</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd23f">
+<script src="/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffd23f;--card:#fffaf0;--ink:#1d1a2f;--soft:#5b5470;--red:#ff4f3b;--teal:#1fb5a8;--line:#1d1a2f}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){color-scheme:dark;--bg:#1d1a2f;--card:#2c2846;--ink:#fff4d6;--soft:#c9c2e0;--line:#fff4d6}}
+:root[data-tema="mork"]{color-scheme:dark;--bg:#1d1a2f;--card:#2c2846;--ink:#fff4d6;--soft:#c9c2e0;--line:#fff4d6}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:520px;margin:0 auto;padding:16px 16px 32px;min-height:100%;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;gap:16px}
+.screen.on{display:flex}
+h1{font-size:44px;line-height:1.05;margin:0;font-weight:800}
+h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
+.lead{margin:0;color:var(--soft);font-weight:500}
+.box{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 5px 0 var(--line)}
+.lbl{font-weight:700;font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.big{display:block;width:100%;min-height:60px;border:3px solid var(--line);border-radius:18px;background:var(--red);color:#fff;font-size:24px;font-weight:800;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.big.alt{background:var(--card);color:var(--ink)}
+.big.teal{background:var(--teal)}
+.step{display:flex;align-items:center;gap:12px}
+.step>button{width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--bg);font-size:26px;font-weight:800;line-height:1}
+.step output{font-size:30px;font-weight:800;min-width:2ch;text-align:center}
+.step span{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:4px 14px;border-radius:99px;border:3px solid var(--line);background:transparent;font-weight:700}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600}
+.tog input{width:26px;height:26px;accent-color:var(--teal);flex:none}
+.small{font-size:14px;color:var(--soft);margin:0}
+.topp{display:flex;justify-content:space-between;align-items:center}
+.tilbake{color:var(--soft);text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tema{width:44px;height:44px;display:grid;place-items:center;padding:0;border:3px solid var(--line);border-radius:50%;background:var(--card)}
+.tema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tema[aria-pressed="true"] .maane,.tema[aria-pressed="false"] .sol{display:none}
+.hero{display:flex;align-items:center;gap:12px}
+.hero svg{flex:none;width:118px;height:auto}
+.names{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:6px;border-radius:14px;background:var(--card);position:relative}
+.row.drag{z-index:2;box-shadow:0 8px 18px rgba(0,0,0,.25)}
+.grip,.fjern{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:var(--soft);padding:0}
+.grip{touch-action:none;cursor:grab}
+.grip svg{width:22px;height:22px;fill:currentColor}
+.fjern{font-size:22px;font-weight:800}
+.nr{flex:none;width:1.3em;font-weight:800;text-align:center}
+.names input,textarea{font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.4}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+</style>
+<main>
+<section class="screen on" id="s-setup">
+  <div class="topp">
+    <a class="tilbake" href="/spill/">← Spill</a>
+    <span style="display:flex;gap:8px"><button class="pill" type="button" data-poeng>🏆 Poeng</button>
+    <button class="tema" type="button" data-temabryter hidden>
+      <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button></span>
+  </div>
+  <div class="hero">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <ellipse cx="60" cy="112" rx="34" ry="6" fill="#000" opacity=".15"/>
+      <path d="M24 70c0-26 15-46 36-46s36 20 36 46v34c0 4-4 6-7 3l-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6c-3 3-7 1-7-3z" fill="#ff4f3b" stroke="#1d1a2f" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="34" y="48" width="52" height="22" rx="11" fill="#1d1a2f"/>
+      <circle cx="49" cy="59" r="5" fill="#fff"/><circle cx="71" cy="59" r="5" fill="#fff"/>
+      <circle cx="51" cy="60" r="2.3" fill="#1d1a2f"/><circle cx="73" cy="60" r="2.3" fill="#1d1a2f"/>
+      <path d="M50 84q10 6 20 0" stroke="#1d1a2f" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <text x="92" y="30" font-size="30" font-weight="800" fill="#1fb5a8" stroke="#1d1a2f" stroke-width="1.5" font-family="Baloo 2,sans-serif">?</text>
+    </svg>
+    <div>
+      <h1>Imposter</h1>
+      <p class="lead">Alle får samme ord – bortsett fra én som må bløffe!</p>
+    </div>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Antall spillere</p>
+    <div class="step"><button id="pMinus" aria-label="Færre spillere">−</button><output id="pNum">4</output><button id="pPlus" aria-label="Flere spillere">+</button></div>
+    <p class="lbl" style="margin-top:14px">Navn og rekkefølge <span class="small">(valgfritt)</span></p>
+    <p class="small" style="margin-bottom:8px">Dra i ⠿ for å bytte rekkefølge, og trykk ✕ for å fjerne en spiller. Dere sier ord i denne rekkefølgen, og den som begynner trekkes tilfeldig.</p>
+    <div class="names" id="names"></div>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Antall imposters</p>
+    <div class="step"><button id="iMinus" aria-label="Færre imposters">−</button><output id="iNum">1</output><button id="iPlus" aria-label="Flere imposters">+</button></div>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Kategorier <button class="chip" id="allCats" style="min-height:36px;font-size:15px">Velg alle</button></p>
+    <div class="chips" id="cats"></div>
+    <details id="egneBox" style="margin-top:10px">
+      <summary>✏️ Egne ord</summary>
+      <p class="small" style="margin-bottom:6px">Ett ord per linje. Vil du gi et hint, skriv det etter et kolon: «Bestemor: Strikker».</p>
+      <textarea id="egne" placeholder="Bestemor: Strikker&#10;Fotballtrening: Ball&#10;Hytta: Ferie"></textarea>
+      <p class="small" id="egneInfo" style="margin-top:6px"></p>
+    </details>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Vanskelighetsgrad</p>
+    <div class="chips" id="diff">
+      <button class="chip" data-d="lett">Lett</button>
+      <button class="chip" data-d="vanlig">Vanlig</button>
+      <button class="chip" data-d="vanskelig">Vanskelig</button>
+      <button class="chip" data-d="alle">Alle ord</button>
+    </div>
+    <p class="small" id="diffInfo" style="margin-top:8px"></p>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Hjelp til imposteren</p>
+    <label class="tog"><input type="checkbox" id="hint" checked> Får vite kategorien</label>
+    <label class="tog"><input type="checkbox" id="clue"> Får et hint-ord</label>
+    <p class="small">Hint-ordet hjelper litt uten å røpe ordet, f.eks. «Kaldt» når ordet er Pingvin.</p>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Hvor lenge varer runden?</p>
+    <div class="chips" id="mode">
+      <button class="chip" data-m="fri">Ingen grense</button>
+      <button class="chip" data-m="tid">På tid</button>
+      <button class="chip" data-m="runder">Antall runder</button>
+    </div>
+    <div id="modeTid" class="step" style="margin-top:12px"><button id="tMinus" aria-label="Kortere tid">−</button><output id="tNum">3</output><span>minutter</span><button id="tPlus" aria-label="Lengre tid">+</button></div>
+    <div id="modeRunder" class="step" style="margin-top:12px"><button id="rMinus" aria-label="Færre runder">−</button><output id="rNum">2</output><span id="rTxt">runder</span><button id="rPlus" aria-label="Flere runder">+</button></div>
+    <p class="small" id="modeInfo" style="margin-top:8px"></p>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Stemming</p>
+    <label class="tog"><input type="checkbox" id="vote" checked> Stem i appen</label>
+    <p class="small">Mobilen sendes rundt, og alle stemmer i hemmelighet. Slå av for å stemme ved å peke.</p>
+  </div>
+
+  <p class="small" id="poolInfo" style="text-align:center"></p>
+  <button class="big" id="start">Start spillet</button>
+  <button class="big alt" type="button" id="resett" style="min-height:52px;font-size:20px">↺ Nullstill</button>
+</section>
+
+<style>
+.who{font-size:22px;font-weight:700;text-align:center;margin:0}
+.who b{font-size:40px;display:block;line-height:1.1}
+.card{flex:1;min-height:320px;border:3px solid var(--line);border-radius:26px;box-shadow:0 6px 0 var(--line);background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:8px;user-select:none;-webkit-user-select:none}
+.card.word{background:var(--card);color:var(--ink)}
+.card.imp{background:var(--red);color:#fff}
+.card .w{font-size:clamp(40px,13vw,64px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
+.card .t{font-size:20px;font-weight:600;opacity:.9}
+.card .emo{font-size:64px;line-height:1}
+.card.meg{border-color:var(--red);outline:4px dashed var(--red);outline-offset:-14px}
+.card.meg .w{color:var(--red)}
+.card.meg svg{width:110px;height:auto}
+.card.meg .t b{color:var(--red)}
+.prog{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.prog i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+.prog i.d{background:var(--line)}
+</style>
+<section class="screen" id="s-pass">
+  <div class="prog" id="prog"></div>
+  <p class="who">Gi mobilen til<b id="pName">Spiller 1</b></p>
+  <button class="card" id="card"></button>
+  <button class="big" id="next" hidden>Skjul og gi videre</button>
+  <p class="small" style="text-align:center">Pass på at ingen andre ser skjermen!</p>
+</section>
+
+<style>
+.clock{font-size:72px;font-weight:800;line-height:1;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+.clock.lav{color:var(--red)}
+.turn{font-size:34px;font-weight:800;line-height:1.1;margin:4px 0 12px}
+.done{font-size:22px;font-weight:800;color:var(--red);margin:0 0 12px}
+.order{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0}
+.order span{padding:2px 10px;border-radius:99px;border:2px solid var(--line);font-weight:700}
+.order span.f{background:var(--teal);color:#fff}
+</style>
+<section class="screen" id="s-play">
+  <div class="topp"><h2>Alle har sett ordet!</h2><button class="pill" type="button" data-poeng>🏆</button></div>
+  <div class="box">
+    <p class="lbl">Slik spiller dere</p>
+    <p style="margin:0">Gå rundt i ringen. Hver person sier <b>ett ord</b> som har med det hemmelige ordet å gjøre – uten å røpe det. <span id="howEnd"></span></p>
+  </div>
+  <div class="box" style="text-align:center">
+    <p class="small">Tilfeldig valgt: denne gangen begynner</p>
+    <p style="font-size:38px;font-weight:800;margin:0 0 10px;line-height:1.1" id="first"></p>
+    <p class="order" id="order"></p>
+  </div>
+  <div class="box" id="timerBox" style="text-align:center">
+    <p class="small">Tid igjen</p>
+    <p class="clock" id="clock">3:00</p>
+    <p class="done" id="tDone" hidden>Tiden er ute! Nå stemmer dere.</p>
+    <button class="big teal" id="tGo">Start tiden</button>
+  </div>
+  <div class="box" id="roundBox" style="text-align:center">
+    <p class="small" id="rInfo">Runde 1 av 2</p>
+    <p class="turn" id="rWho"></p>
+    <p class="done" id="rDone" hidden>Alle rundene er ferdige! Nå stemmer dere.</p>
+    <button class="big teal" id="rNext">Ferdig – neste</button>
+  </div>
+  <div style="flex:1"></div>
+  <button class="big" id="toVote">Gå til stemming</button>
+  <button class="big" id="reveal">Vis hvem som var imposter</button>
+  <button class="big alt" id="back1">Avbryt runden</button>
+</section>
+
+<style>
+.valg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.valg button{min-height:64px;border:3px solid var(--line);border-radius:16px;background:var(--card);font-size:21px;font-weight:800;box-shadow:0 4px 0 var(--line);padding:6px;overflow-wrap:anywhere}
+.valg button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+</style>
+<section class="screen" id="s-vote">
+  <div class="prog" id="vProg"></div>
+  <p class="who">Gi mobilen til<b id="vName"></b></p>
+  <div class="box" id="vVent" style="text-align:center">
+    <p style="margin:0 0 12px">Hvem tror du er imposteren? Ingen andre skal se hva du stemmer.</p>
+    <button class="big teal" id="vKlar">Jeg er klar</button>
+  </div>
+  <div id="vListe" hidden>
+    <p class="lbl">Jeg stemmer på …</p>
+    <div class="valg" id="vValg"></div>
+  </div>
+</section>
+
+<style>
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) 2ch;gap:8px;align-items:center;font-weight:700}
+.bar div{height:26px;border-radius:8px;background:var(--teal);border:2px solid var(--line)}
+.bar.top div{background:var(--red)}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<section class="screen" id="s-acc">
+  <h2 id="aTitle"></h2>
+  <div class="box"><p class="lbl">Stemmene</p><div class="bars" id="aBars"></div></div>
+  <div class="box" style="text-align:center"><p style="font-size:24px;font-weight:800;margin:0" id="aMsg"></p></div>
+  <div style="flex:1"></div>
+  <button class="big" id="aNext"></button>
+</section>
+
+<section class="screen" id="s-reveal">
+  <h2 id="rTitle">Imposteren var …</h2>
+  <div class="card imp" style="flex:none;min-height:180px"><div class="w" id="rImp"></div></div>
+  <div class="box" style="text-align:center">
+    <p class="small">Det hemmelige ordet var</p>
+    <p style="font-size:38px;font-weight:800;margin:0;line-height:1.1" id="rWord"></p>
+  </div>
+  <div style="flex:1"></div>
+  <p class="lbl" style="justify-content:center">Ble imposteren avslørt?</p>
+  <button class="big teal" id="mTatt">Ja, vi fant imposteren</button>
+  <button class="big" id="mSlapp">Nei, imposteren slapp unna</button>
+</section>
+
+<section class="screen" id="s-guess">
+  <h2 id="gTitle"></h2>
+  <p class="lead" style="font-size:19px">Gjetter du riktig, vinner du likevel!</p>
+  <div class="valg" id="gValg"></div>
+</section>
+
+<style>
+.res{background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:0 6px 0 var(--line);padding:22px 16px;text-align:center}
+.res .e{font-size:70px;line-height:1}
+.res h2{font-size:38px;margin:6px 0}
+.res.ond h2{color:var(--red)}
+.score{display:flex;flex-direction:column;gap:6px}
+.score div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;padding:4px 0;border-bottom:2px dashed color-mix(in srgb,var(--line) 25%,transparent)}
+.score b{font-size:22px}
+.score em{font-style:normal;color:var(--teal);font-weight:800;margin-right:6px}
+.lenke{background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px;font-weight:600}
+#konfetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+</style>
+<section class="screen" id="s-res">
+  <div class="res" id="resBox">
+    <div class="e" id="resEmo"></div>
+    <h2 id="resTitle"></h2>
+    <p style="margin:0;font-size:19px;font-weight:600" id="resTxt"></p>
+  </div>
+  <div class="box">
+    <p class="lbl">Poeng <button class="lenke" type="button" data-poeng>Vis i vindu</button></p>
+    <div class="score" id="score"></div>
+    <p class="small" style="margin-top:8px">Vinner de andre, får alle som ikke er imposter 1 poeng. Vinner imposteren, får den 2 poeng.</p>
+  </div>
+  <div style="flex:1"></div>
+  <button class="big teal" id="again">Ny runde</button>
+  <button class="big alt" id="toSetup">Endre innstillinger</button>
+</section>
+</main>
+<canvas id="konfetti" hidden></canvas>
+
+<style>
+.pill{min-height:44px;padding:0 14px;border:3px solid var(--line);border-radius:99px;background:var(--card);font-weight:800;font-size:17px}
+dialog{width:min(92vw,440px);max-height:85vh;border:3px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);padding:18px;box-shadow:0 8px 0 var(--line)}
+dialog::backdrop{background:rgba(20,16,40,.55)}
+dialog h2{margin:0 0 12px}
+dialog .big{min-height:52px;font-size:20px;margin-top:10px}
+.tom{color:var(--soft);text-align:center;margin:8px 0}
+.score div.forst b::before{content:"👑 ";font-size:18px}
+</style>
+<dialog id="poengDlg" aria-labelledby="poengTit">
+  <h2 id="poengTit">🏆 Poeng</h2>
+  <div class="score" id="poengListe"></div>
+  <p class="small" style="margin-top:10px">Vinner de andre, får alle som ikke er imposter 1 poeng. Vinner imposteren, får den 2 poeng.</p>
+  <button class="big alt" type="button" id="poengNull">Nullstill poengene</button>
+  <button class="big teal" type="button" id="poengLukk">Lukk</button>
+</dialog>
+<dialog id="resettDlg" aria-labelledby="resettTit">
+  <h2 id="resettTit">↺ Nullstill</h2>
+  <p style="margin:0 0 4px">Hva vil du nullstille?</p>
+  <button class="big alt" type="button" id="rsPoeng">Poengene</button>
+  <button class="big alt" type="button" id="rsOrd">Brukte ord <span class="small" style="display:block">så alle ordene kan komme igjen</span></button>
+  <button class="big" type="button" id="rsAlt">Alt</button>
+  <p class="small" id="rsInfo" style="margin-top:8px">«Alt» nullstiller poeng, brukte ord, navn, egne ord og alle innstillinger.</p>
+  <button class="big teal" type="button" id="rsLukk">Lukk</button>
+</dialog>
+
+<script src="/spill/ord.js"></script>
+<script>
+{
+const RAW=ORD_RAW;
+const EGNE="Egne ord";
+const W={},INFO={};
+for(const c in RAW)W[c]=RAW[c].split(";").map(x=>{const[o,h,e,n]=x.split("|");INFO[c+"/"+o]={o,h,e,n:+n,c};return c+"/"+o});
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const les=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}};
+const skriv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+
+const S={players:4,imps:1,cats:new Set(Object.keys(W)),hint:true,clue:false,mode:"fri",mins:3,rounds:2,names:[],diff:"vanlig",vote:true,egne:""};
+{const s=les("imp-set",null);if(s){for(const k of["players","imps","hint","clue","mode","mins","rounds","names","diff","vote","egne"])if(s[k]!==undefined)S[k]=s[k];if(Array.isArray(s.cats))S.cats=new Set(s.cats)}}
+const save=()=>skriv("imp-set",{players:S.players,imps:S.imps,cats:[...S.cats],hint:S.hint,clue:S.clue,mode:S.mode,mins:S.mins,rounds:S.rounds,names:S.names,diff:S.diff,vote:S.vote,egne:S.egne});
+let POENG=les("imp-poeng",{});
+let BRUKT=new Set(les("imp-brukt",[]));
+
+// Egne ord
+function egneOrd(){
+  const ut=[],sett=new Set();
+  for(const l of S.egne.split("\n")){const[o,...h]=l.split(":");const ord=o.trim().slice(0,30);if(!ord||sett.has(ord.toLowerCase()))continue;sett.add(ord.toLowerCase());
+    const id=EGNE+"/"+ord;INFO[id]={o:ord,h:h.join(":").trim().slice(0,30),e:"⭐",n:0,c:EGNE};ut.push(id)}
+  return ut;
+}
+const katListe=()=>Object.keys(W).concat(egneOrd().length?[EGNE]:[]);
+const nivaaOk=n=>n===0||S.diff==="alle"||(S.diff==="lett"?n===1:S.diff==="vanskelig"?n>=2:n<=2);
+function pool(){const e=egneOrd();return[...S.cats].filter(c=>c===EGNE?e.length:W[c]).flatMap(c=>c===EGNE?e:W[c].filter(id=>nivaaOk(INFO[id].n)))}
+
+const maxImp=()=>Math.max(1,Math.floor((S.players-1)/2));
+const nameOf=i=>(S.names[i]||"").trim()||"Spiller "+(i+1);
+const GRIP=`<svg viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>`;
+
+function drawSetup(){
+  S.imps=Math.min(S.imps,maxImp());
+  S.names=Array.from({length:Math.max(S.players,S.names.length)},(_,i)=>S.names[i]||"");
+  $("pNum").textContent=S.players;$("iNum").textContent=S.imps;
+  $("names").innerHTML=Array.from({length:S.players},(_,i)=>`<div class="row" data-i="${i}"><button class="grip" type="button" aria-label="Flytt ${esc(nameOf(i))} (bruk piltastene)">${GRIP}</button><span class="nr">${i+1}</span><input data-i="${i}" placeholder="Spiller ${i+1}" value="${esc(S.names[i])}" maxlength="16" aria-label="Navn på spiller ${i+1}"><button class="fjern" type="button" data-f="${i}" aria-label="Fjern ${esc(nameOf(i))}" ${S.players<=3?"hidden":""}>✕</button></div>`).join("");
+  const kl=katListe();
+  $("cats").innerHTML=kl.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${S.cats.has(c)}">${esc(c)}</button>`).join("");
+  $("allCats").textContent=kl.every(c=>S.cats.has(c))?"Fjern alle":"Velg alle";
+  const e=egneOrd().length;$("egneInfo").textContent=e?e+(e===1?" eget ord":" egne ord")+(S.cats.has(EGNE)?" er med i spillet.":" – velg «Egne ord» over for å bruke dem."):"";
+  document.querySelectorAll("#diff .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===S.diff));
+  $("diffInfo").textContent={lett:"Korte, kjente ord for de minste.",vanlig:"Litt av hvert.",vanskelig:"Vanskeligere ord, som «Astronaut» og «Nordlys».",alle:"Alle de 1000 ordene, fra lette til vanskelige."}[S.diff];
+  $("hint").checked=S.hint;$("clue").checked=S.clue;$("vote").checked=S.vote;
+  document.querySelectorAll("#mode .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===S.mode));
+  $("modeTid").hidden=S.mode!=="tid";$("modeRunder").hidden=S.mode!=="runder";
+  $("tNum").textContent=S.mins;$("rNum").textContent=S.rounds;$("rTxt").textContent=S.rounds===1?"runde":"runder";
+  $("modeInfo").textContent={fri:"Dere bestemmer selv når dere skal stemme.",tid:"En klokke teller ned. Når tiden er ute, stemmer dere.",runder:"Alle sier ett ord per runde. Appen viser hvem sin tur det er."}[S.mode];
+  const p=pool(),igjen=p.filter(id=>!BRUKT.has(id)).length;
+  $("poolInfo").textContent=p.length?`${igjen} av ${p.length} ord er ikke brukt ennå`:"Velg minst én kategori";
+}
+const set=(k,f)=>()=>{f();drawSetup();save()};
+$("pMinus").onclick=set(0,()=>{if(S.players>3)S.players--});
+$("pPlus").onclick=set(0,()=>{if(S.players<12)S.players++});
+$("iMinus").onclick=set(0,()=>{if(S.imps>1)S.imps--});
+$("iPlus").onclick=set(0,()=>{if(S.imps<maxImp())S.imps++});
+$("tMinus").onclick=set(0,()=>{if(S.mins>1)S.mins--});
+$("tPlus").onclick=set(0,()=>{if(S.mins<10)S.mins++});
+$("rMinus").onclick=set(0,()=>{if(S.rounds>1)S.rounds--});
+$("rPlus").onclick=set(0,()=>{if(S.rounds<5)S.rounds++});
+$("names").oninput=e=>{if(e.target.matches("input")){S.names[+e.target.dataset.i]=e.target.value;save()}};
+$("cats").onclick=e=>{const c=e.target.dataset.c;if(!c)return;S.cats.has(c)?S.cats.delete(c):S.cats.add(c);drawSetup();save()};
+$("allCats").onclick=set(0,()=>{const kl=katListe();S.cats=kl.every(c=>S.cats.has(c))?new Set():new Set(kl)});
+$("diff").onclick=e=>{const d=e.target.dataset.d;if(d){S.diff=d;drawSetup();save()}};
+$("mode").onclick=e=>{const m=e.target.dataset.m;if(m){S.mode=m;drawSetup();save()}};
+$("hint").onchange=e=>{S.hint=e.target.checked;save()};
+$("clue").onchange=e=>{S.clue=e.target.checked;save()};
+$("vote").onchange=e=>{S.vote=e.target.checked;save()};
+$("egne").value=S.egne;
+$("egne").oninput=e=>{const før=egneOrd().length;S.egne=e.target.value.slice(0,4000);const nå=egneOrd().length;if(!før&&nå)S.cats.add(EGNE);save();drawSetup()};
+
+// Fjern en bestemt spiller
+function fyllTomme(){for(let i=0;i<S.players;i++)if(!(S.names[i]||"").trim())S.names[i]="Spiller "+(i+1)}
+$("names").addEventListener("click",e=>{const b=e.target.closest(".fjern");if(!b||S.players<=3)return;fyllTomme();S.names.splice(+b.dataset.f,1);S.players--;drawSetup();save()});
+// Dra navnene for å endre rekkefølgen
+function flytt(fra,til){fyllTomme();const[x]=S.names.splice(fra,1);S.names.splice(til,0,x);save();drawSetup()}
+let D=null;
+$("names").addEventListener("pointerdown",e=>{
+  const g=e.target.closest(".grip");if(!g)return;
+  e.preventDefault();const row=g.closest(".row");g.setPointerCapture(e.pointerId);
+  D={row,id:e.pointerId,start:e.clientY};row.classList.add("drag");
+});
+$("names").addEventListener("pointermove",e=>{
+  if(!D||e.pointerId!==D.id)return;
+  const box=$("names");
+  for(const r of box.children){
+    if(r===D.row)continue;const b=r.getBoundingClientRect(),mid=b.top+b.height/2,me=D.row.getBoundingClientRect();
+    const før=D.row.offsetTop;
+    if(e.clientY<mid&&me.top>b.top)box.insertBefore(D.row,r);
+    else if(e.clientY>mid&&me.top<b.top)box.insertBefore(D.row,r.nextSibling);
+    else continue;
+    D.start+=D.row.offsetTop-før;break;
+  }
+  D.row.style.transform=`translateY(${e.clientY-D.start}px)`;
+});
+function slipp(e){
+  if(!D||e.pointerId!==D.id)return;
+  const ny=[...$("names").children].map(r=>+r.dataset.i);D.row.style.transform="";D.row.classList.remove("drag");D=null;
+  if(ny.some((v,i)=>v!==i)){fyllTomme();S.names=ny.map(i=>S.names[i]).concat(S.names.slice(S.players));save()}
+  drawSetup();
+}
+$("names").addEventListener("pointerup",slipp);
+$("names").addEventListener("pointercancel",slipp);
+$("names").addEventListener("keydown",e=>{
+  const g=e.target.closest(".grip");if(!g)return;const i=+g.closest(".row").dataset.i;
+  const til=e.key==="ArrowUp"?i-1:e.key==="ArrowDown"?i+1:-1;
+  if(til<0||til>=S.players)return;e.preventDefault();flytt(i,til);$("names").children[til].querySelector(".grip").focus();
+});
+
+// Skjermen holdes våken mens dere spiller
+let laas=null;
+async function vaaken(){try{if("wakeLock" in navigator&&!laas&&document.visibilityState==="visible"){laas=await navigator.wakeLock.request("screen");laas.addEventListener("release",()=>{laas=null})}}catch(e){}}
+function sov(){try{laas&&laas.release()}catch(e){}laas=null}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!$("s-setup").classList.contains("on"))vaaken()});
+
+const show=id=>{document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0);id==="s-setup"?sov():vaaken()};
+const tilfeldig=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const MASKE=`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M24 70c0-26 15-46 36-46s36 20 36 46v34c0 4-4 6-7 3l-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6c-3 3-7 1-7-3z" fill="#ff4f3b" stroke="#1d1a2f" stroke-width="4" stroke-linejoin="round"/><rect x="34" y="48" width="52" height="22" rx="11" fill="#1d1a2f"/><circle cx="49" cy="59" r="5" fill="#fff"/><circle cx="71" cy="59" r="5" fill="#fff"/><circle cx="51" cy="60" r="2.3" fill="#1d1a2f"/><circle cx="73" cy="60" r="2.3" fill="#1d1a2f"/><path d="M50 84q10 6 20 0" stroke="#1d1a2f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+const R={};let lastFirst="",trekk=null;
+
+function newRound(){
+  const p=pool();if(!p.length){drawSetup();show("s-setup");$("cats").scrollIntoView({block:"center"});return}
+  // Ord trekkes uten gjentakelse til alle i utvalget er brukt
+  let fri=p.filter(id=>!BRUKT.has(id));
+  if(!fri.length){p.forEach(id=>BRUKT.delete(id));fri=p.slice()}
+  const id=fri[Math.floor(Math.random()*fri.length)];BRUKT.add(id);skriv("imp-brukt",[...BRUKT]);
+  R.id=id;R.word=INFO[id].o;R.cat=INFO[id].c;
+  R.imps=new Set(tilfeldig([...Array(S.players).keys()]).slice(0,S.imps));
+  R.turn=0;R.open=false;R.p0=Math.floor(Math.random()*S.players);
+  let f;do{f=Math.floor(Math.random()*S.players)}while(S.players>1&&nameOf(f)===lastFirst);
+  R.first=f;lastFirst=nameOf(f);
+  drawPass();show("s-pass");
+}
+const hvem=()=>(R.p0+R.turn)%S.players;
+const prog=(el,n)=>{$(el).innerHTML=Array.from({length:S.players},(_,i)=>`<i class="${i<n?"d":""}"></i>`).join("")};
+function drawPass(){
+  $("pName").textContent=nameOf(hvem());prog("prog",R.turn);
+  const c=$("card"),I=INFO[R.id];
+  if(!R.open){c.className="card";c.innerHTML=`<div class="emo">👀</div><div class="w" style="font-size:34px">Trykk for å se</div><div class="t">Bare ${esc(nameOf(hvem()))} skal se!</div>`;$("next").hidden=true}
+  else if(R.imps.has(hvem())){c.className="card word meg";c.innerHTML=`${MASKE}<div class="t">Du er</div><div class="w">IMPOSTER!</div><div class="t">Du vet <b>ikke</b> det hemmelige ordet.</div><div class="t">${S.hint?"Kategori: <b>"+esc(R.cat)+"</b><br>":""}${S.clue&&I.h?"Hint: <b>"+esc(I.h)+"</b><br>":""}Lat som du vet ordet 🤫</div>`;$("next").hidden=false}
+  else{c.className="card word";c.innerHTML=`<div class="emo">${I.e}</div><div class="t">Det hemmelige ordet er</div><div class="w">${esc(R.word)}</div><div class="t">Kategori: ${esc(R.cat)}</div>`;$("next").hidden=false}
+  $("next").textContent=R.turn===S.players-1?"Skjul – alle har sett":"Skjul og gi videre";
+}
+$("card").onclick=()=>{if(!R.open){R.open=true;drawPass()}};
+$("next").onclick=()=>{R.open=false;if(R.turn<S.players-1){R.turn++;drawPass()}else startPlay()};
+
+// Tid og runder
+let tick=null,left=0,running=false,lyd=null;
+const fmt=t=>Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+function stopTimer(){clearInterval(tick);tick=null;running=false}
+function drawClock(){$("clock").textContent=fmt(left);$("clock").classList.toggle("lav",left<=10)}
+function ac(){try{lyd=lyd||new(window.AudioContext||window.webkitAudioContext)();lyd.resume&&lyd.resume();return lyd}catch(e){return null}}
+function tone(a,f,t,d,v=.22,type="sine"){const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(v,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.start(a.currentTime+t);o.stop(a.currentTime+t+d)}
+function beep(){try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}const a=ac();if(a)[0,.35,.7].forEach(t=>tone(a,880,t,.3))}
+$("tGo").onclick=()=>{
+  ac();if(left<=0)return;
+  if(running){stopTimer();$("tGo").textContent="Fortsett"}
+  else{running=true;$("tGo").textContent="Pause";tick=setInterval(()=>{left--;drawClock();if(left<=0){stopTimer();$("tDone").hidden=false;$("tGo").hidden=true;beep()}},1000)}
+};
+function drawRound(){
+  const done=R.step>=S.rounds*S.players;
+  $("rDone").hidden=!done;$("rNext").hidden=done;$("rWho").hidden=done;
+  $("rInfo").textContent=done?"Ferdig":"Runde "+(Math.floor(R.step/S.players)+1)+" av "+S.rounds;
+  if(!done)$("rWho").textContent=nameOf((R.first+R.step)%S.players)+" sin tur";
+}
+$("rNext").onclick=()=>{R.step++;drawRound()};
+function startPlay(){
+  stopTimer();clearInterval(trekk);
+  const sluttOrden=()=>{$("first").textContent=nameOf(R.first);$("order").style.visibility=""};
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)sluttOrden();
+  else{let n=0,i=Math.floor(Math.random()*S.players);$("order").style.visibility="hidden";
+    trekk=setInterval(()=>{i=(i+1)%S.players;$("first").textContent=nameOf(i);if(++n>=14){clearInterval(trekk);sluttOrden()}},90)}
+  $("order").innerHTML=Array.from({length:S.players},(_,k)=>{const i=(R.first+k)%S.players;return`<span class="${k?"":"f"}">${esc(nameOf(i))}</span>`}).join("→");
+  $("timerBox").hidden=S.mode!=="tid";$("roundBox").hidden=S.mode!=="runder";
+  const stem=S.vote?"stemmer dere i appen":"stemmer dere på hvem dere tror er imposteren";
+  $("howEnd").textContent={fri:"Når dere er klare, "+stem+".",tid:"Start klokka. Når tiden er ute, "+stem+".",runder:"Etter "+S.rounds+(S.rounds===1?" runde":" runder")+" "+stem+"."}[S.mode];
+  left=S.mins*60;drawClock();$("tDone").hidden=true;$("tGo").hidden=false;$("tGo").textContent="Start tiden";
+  R.step=0;drawRound();
+  $("toVote").hidden=!S.vote;$("reveal").hidden=S.vote;
+  show("s-play");
+}
+$("back1").onclick=()=>{stopTimer();drawSetup();show("s-setup")};
+
+// Stemming i appen
+$("toVote").onclick=()=>{stopTimer();R.votes=Array(S.players).fill(0);R.v=0;drawVote();show("s-vote")};
+const velger=()=>(R.first+R.v)%S.players;
+function drawVote(){
+  prog("vProg",R.v);$("vName").textContent=nameOf(velger());$("vVent").hidden=false;$("vListe").hidden=true;
+  $("vValg").innerHTML=[...Array(S.players).keys()].filter(i=>i!==velger()).map(i=>`<button data-v="${i}">${esc(nameOf(i))}</button>`).join("");
+}
+$("vKlar").onclick=()=>{$("vVent").hidden=true;$("vListe").hidden=false};
+$("vValg").onclick=e=>{const b=e.target.closest("button");if(!b)return;R.votes[+b.dataset.v]++;R.v++;if(R.v<S.players)drawVote();else tell()};
+function tell(){
+  const maks=Math.max(...R.votes),top=R.votes.map((v,i)=>v===maks?i:-1).filter(i=>i>=0);
+  $("aBars").innerHTML=[...Array(S.players).keys()].filter(i=>R.votes[i]).sort((a,b)=>R.votes[b]-R.votes[a]).map(i=>`<div class="bar ${R.votes[i]===maks?"top":""}"><span>${esc(nameOf(i))}</span><div style="width:${R.votes[i]/maks*100}%"></div><span>${R.votes[i]}</span></div>`).join("");
+  if(top.length>1){
+    $("aTitle").textContent="Uavgjort!";$("aMsg").textContent="Dere ble ikke enige, så imposteren slapp unna.";
+    $("aNext").textContent="Se hvem det var";$("aNext").onclick=()=>finish(true,"uavgjort");
+  }else{
+    const t=top[0];R.tatt=t;
+    $("aTitle").textContent="Flest stemmer: "+nameOf(t);
+    if(R.imps.has(t)){$("aMsg").textContent=nameOf(t)+" var imposteren! 🎯";$("aNext").textContent="La "+nameOf(t)+" gjette ordet";$("aNext").onclick=()=>gjett(t)}
+    else{$("aMsg").textContent=nameOf(t)+" var ikke imposteren …";$("aNext").textContent="Se hvem det var";$("aNext").onclick=()=>finish(true,"feil")}
+  }
+  show("s-acc");
+}
+
+// Uten stemming i appen
+$("reveal").onclick=()=>{
+  stopTimer();const n=[...R.imps].map(nameOf);
+  $("rTitle").textContent=n.length>1?"Imposterne var …":"Imposteren var …";
+  $("rImp").textContent=n.join(" og ");$("rWord").textContent=INFO[R.id].e+" "+R.word;
+  show("s-reveal");
+};
+$("mTatt").onclick=()=>{const t=[...R.imps][0];R.tatt=t;gjett(t)};
+$("mSlapp").onclick=()=>finish(true,"slapp");
+
+// Imposteren gjetter ordet blant seks
+function gjett(t){
+  const andre=tilfeldig(W[R.cat]?W[R.cat]:egneOrd()).filter(id=>INFO[id].o!==R.word);
+  let valg=andre.slice(0,5);
+  if(valg.length<5)valg=valg.concat(tilfeldig(Object.values(W).flat()).filter(id=>INFO[id].o!==R.word&&!valg.includes(id)).slice(0,5-valg.length));
+  valg=tilfeldig(valg.concat([R.id]));
+  $("gTitle").textContent=nameOf(t)+", gjett det hemmelige ordet!";
+  $("gValg").innerHTML=valg.map(id=>`<button data-g="${esc(id)}">${esc(INFO[id].o)}</button>`).join("");
+  show("s-guess");
+}
+$("gValg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const rett=b.dataset.g===R.id;finish(rett,rett?"gjettet":"bom",INFO[b.dataset.g].o)};
+
+// Resultat, poeng, lyd og konfetti
+function finish(impVant,hvorfor,gjettet){
+  const imps=[...R.imps].map(nameOf),alle=[...Array(S.players).keys()].map(nameOf);
+  const vinnere=impVant?imps:alle.filter(n=>!imps.includes(n)),pluss=impVant?2:1;
+  vinnere.forEach(n=>POENG[n]=(POENG[n]||0)+pluss);skriv("imp-poeng",POENG);
+  const ord=INFO[R.id].e+" "+R.word,hvemImp=(imps.length>1?"Imposterne var ":"Imposteren var ")+imps.join(" og ");
+  $("resBox").className="res"+(impVant?" ond":"");
+  $("resEmo").innerHTML=impVant?MASKE.replace("<svg",'<svg style="width:90px;height:auto"'):"🎉";
+  $("resTitle").textContent=impVant?(imps.length>1?"Imposterne vant!":"Imposteren vant!"):"Dere vant!";
+  $("resTxt").textContent={
+    gjettet:`${nameOf(R.tatt)} ble tatt, men gjettet riktig ord: ${ord}!`,
+    bom:`${nameOf(R.tatt)} ble tatt og gjettet «${gjettet}». Ordet var ${ord}.`,
+    uavgjort:`${hvemImp}. Ordet var ${ord}.`,
+    feil:`${hvemImp}. Ordet var ${ord}.`,
+    slapp:`${hvemImp}. Ordet var ${ord}.`
+  }[hvorfor];
+  const liste=alle.filter((n,i,a)=>a.indexOf(n)===i).sort((a,b)=>(POENG[b]||0)-(POENG[a]||0));
+  $("score").innerHTML=liste.map(n=>`<div><span>${esc(n)}</span><span>${vinnere.includes(n)?`<em>+${pluss}</em>`:""}<b>${POENG[n]||0}</b></span></div>`).join("");
+  show("s-res");feire(impVant);
+}
+
+function feire(impVant){
+  const a=ac();
+  if(a){if(impVant)[392,370,349,330].forEach((f,i)=>tone(a,f,i*.22,.3,.2,"triangle"));else[523,659,784,1047].forEach((f,i)=>tone(a,f,i*.13,i===3?.6:.25,.2,"triangle"))}
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const cv=$("konfetti"),c=cv.getContext("2d"),dpr=devicePixelRatio||1;cv.hidden=false;
+  cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;c.scale(dpr,dpr);
+  const farger=impVant?["#ff4f3b","#1d1a2f","#ff8a7a"]:["#ff4f3b","#1fb5a8","#ffd23f","#ffffff","#7bd88f"];
+  const P=Array.from({length:160},()=>({x:Math.random()*innerWidth,y:-20-Math.random()*innerHeight*.6,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6,s:6+Math.random()*6,f:farger[Math.floor(Math.random()*farger.length)],rot:(Math.random()-.5)*.3}));
+  const t0=performance.now();
+  (function steg(t){
+    c.clearRect(0,0,innerWidth,innerHeight);
+    for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.r+=p.rot;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.f;c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);c.restore()}
+    if(t-t0<3200)requestAnimationFrame(steg);else{c.clearRect(0,0,innerWidth,innerHeight);cv.hidden=true}
+  })(t0);
+}
+
+// Poeng i eget vindu
+function poengListe(){
+  const navn=[...new Set([...Array(S.players).keys()].map(nameOf).concat(Object.keys(POENG)))].filter(n=>POENG[n]||[...Array(S.players).keys()].map(nameOf).includes(n));
+  navn.sort((a,b)=>(POENG[b]||0)-(POENG[a]||0));
+  const topp=Math.max(0,...navn.map(n=>POENG[n]||0));
+  $("poengListe").innerHTML=Object.keys(POENG).length?navn.map(n=>`<div class="${topp&&(POENG[n]||0)===topp?"forst":""}"><span>${esc(n)}</span><b>${POENG[n]||0}</b></div>`).join(""):`<p class="tom">Ingen poeng ennå. Spill en runde!</p>`;
+}
+const aapne=d=>{try{d.showModal()}catch(e){d.setAttribute("open","")}};
+const lukk=d=>{try{d.close()}catch(e){d.removeAttribute("open")}};
+document.addEventListener("click",e=>{if(e.target.closest("[data-poeng]")){poengListe();aapne($("poengDlg"))}});
+$("poengLukk").onclick=()=>lukk($("poengDlg"));
+let nullBekreft=false;
+$("poengNull").onclick=()=>{
+  if(!nullBekreft){nullBekreft=true;$("poengNull").textContent="Trykk igjen for å nullstille";return}
+  nullBekreft=false;$("poengNull").textContent="Nullstill poengene";
+  POENG={};skriv("imp-poeng",POENG);poengListe();
+  $("score").querySelectorAll("b").forEach(b=>b.textContent="0");$("score").querySelectorAll("em").forEach(e=>e.remove());
+};
+$("poengDlg").addEventListener("close",()=>{nullBekreft=false;$("poengNull").textContent="Nullstill poengene"});
+for(const d of["poengDlg","resettDlg"])$(d).addEventListener("click",e=>{if(e.target===$(d))lukk($(d))});
+
+// Nullstill
+let altBekreft=false;
+const ferdig=t=>{$("rsInfo").textContent=t;drawSetup()};
+$("resett").onclick=()=>{altBekreft=false;$("rsAlt").textContent="Alt";$("rsInfo").textContent="«Alt» nullstiller poeng, brukte ord, navn, egne ord og alle innstillinger.";aapne($("resettDlg"))};
+$("rsLukk").onclick=()=>lukk($("resettDlg"));
+$("rsPoeng").onclick=()=>{POENG={};skriv("imp-poeng",POENG);ferdig("✓ Poengene er nullstilt.")};
+$("rsOrd").onclick=()=>{BRUKT=new Set();skriv("imp-brukt",[]);ferdig("✓ Alle ordene kan komme igjen.")};
+$("rsAlt").onclick=()=>{
+  if(!altBekreft){altBekreft=true;$("rsAlt").textContent="Trykk igjen for å nullstille alt";return}
+  for(const k of["imp-set","imp-poeng","imp-brukt"])try{localStorage.removeItem(k)}catch(e){}
+  Object.assign(S,{players:4,imps:1,cats:new Set(Object.keys(W)),hint:true,clue:false,mode:"fri",mins:3,rounds:2,names:[],diff:"vanlig",vote:true,egne:""});
+  POENG={};BRUKT=new Set();lastFirst="";$("egne").value="";
+  altBekreft=false;$("rsAlt").textContent="Alt";ferdig("✓ Alt er nullstilt.");
+};
+
+$("start").onclick=()=>{ac();if(!pool().length){$("poolInfo").textContent="Velg minst én kategori først";return}newRound()};
+$("again").onclick=()=>{ac();newRound()};
+$("toSetup").onclick=()=>{drawSetup();show("s-setup")};
+drawSetup();
+}
+</script>
+</body>
+</html>

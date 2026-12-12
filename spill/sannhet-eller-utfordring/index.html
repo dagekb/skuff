@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sannhet eller utfordring</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffb347">
+<script src="/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/spill/felles.css">
+<style>
+:root{--bg:#ffb347;--aksent:#ff4f3b}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){--bg:#1d1a2f}}
+:root[data-tema="mork"]{--bg:#1d1a2f}
+
+.valgknapp{min-height:90px;font-size:30px}
+.kort{text-align:center;padding:26px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:46vh;justify-content:center}
+.merke{margin:0;padding:4px 16px;border-radius:99px;color:#fff;font-weight:800;font-size:20px;background:var(--teal)}
+.merke.u{background:var(--red)}
+.tekst{font-size:clamp(26px,7.5vw,38px);font-weight:800;line-height:1.15;margin:0}
+
+</style>
+</head>
+<body>
+<main>
+<div class="topp" id="topp">
+  <a class="tilbake" href="/spill/">← Spill</a>
+  <button class="tema" type="button" data-temabryter hidden>
+    <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div>
+<div class="hero"><div class="ikon" aria-hidden="true">🎲</div><div><h1>Sannhet eller utfordring</h1><p class="lead">Snille spørsmål og morsomme oppdrag – ingen flaue ting!</p></div></div>
+<section class="screen on" id="s-oppsett">
+  <div class="box"><p class="lbl">Spillere</p><div class="navn" id="spillere"></div></div>
+  <div class="box">
+    <p class="lbl">Hva skal være med?</p>
+    <div class="chips" id="type"><button class="chip" data-t="begge">Begge deler</button><button class="chip" data-t="sannhet">Bare sannhet</button><button class="chip" data-t="utfordring">Bare utfordring</button></div>
+  </div>
+  <button class="big" id="start">Start</button>
+</section>
+
+<section class="screen" id="s-velg">
+  <div class="box" style="text-align:center"><p class="small">Nå er det</p><p class="stor" id="vNavn" style="font-size:46px"></p><p class="lead">sin tur!</p></div>
+  <div style="flex:1"></div>
+  <button class="big teal valgknapp" id="vSann">💬 Sannhet</button>
+  <button class="big valgknapp" id="vUtf">⚡ Utfordring</button>
+  <button class="big alt" id="vTilf" style="min-height:52px;font-size:20px">🎲 La appen velge</button>
+</section>
+
+<section class="screen" id="s-kort">
+  <div class="box kort" id="kort"><p class="merke" id="kType"></p><p class="tekst" id="kTekst"></p><p class="small" id="kNavn"></p></div>
+  <div style="flex:1"></div>
+  <button class="big gronn" id="ferdig">Ferdig! Neste</button>
+  <button class="big alt" id="bytt" style="min-height:52px;font-size:20px">Gi meg en annen</button>
+  <button class="big alt" id="stopp" style="min-height:52px;font-size:20px">Avslutt</button>
+</section>
+
+</main>
+
+<script src="/spill/felles.js"></script>
+<script>
+{
+
+const SANN=["Hva er det morsomste du har opplevd?", "Hvilket dyr ville du vært, og hvorfor?", "Hva er favorittmaten din?", "Hvis du kunne fly hvor som helst i verden, hvor ville du dratt?", "Hva er det rareste du har spist?", "Hvilken superkraft ville du hatt?", "Hva er den beste gaven du har fått?", "Hva er du mest redd for?", "Hva er favorittfilmen din?", "Hvem i rommet er morsomst?", "Hva vil du bli når du blir stor?", "Hva er det fineste noen har sagt til deg?", "Hvis du kunne bytte liv med noen i én dag, hvem ville det vært?", "Hva er yndlingsfargen din, og hvorfor?", "Hva er det kuleste du kan gjøre?", "Hva er det dummeste du har gjort ved et uhell?", "Hvilket dyr er du mest redd for?", "Hva gjør deg aller gladest?", "Hvis du fikk en million kroner, hva ville du kjøpt først?", "Hva er favorittsangen din akkurat nå?", "Hva er den beste dagen du husker?", "Har du noen gang sovnet et rart sted? Hvor?", "Hva er det verste du har smakt?", "Hvis du var usynlig i én dag, hva ville du gjort?", "Hvilken tegneseriefigur ville du vært?", "Hva er favorittleken din?", "Hva drømte du sist du husker en drøm?", "Hva er det morsomste ordet du vet om?", "Hvem er helten din?", "Hva er det beste med deg?", "Hvis du kunne snakke med dyr, hvilket dyr ville du snakket med?", "Hva er favorittårstiden din?", "Hva er det lengste du har vært borte hjemmefra?", "Hva liker du best å gjøre i helgene?", "Hvilken lyd liker du aller best?", "Har du noen gang ledd så mye at du ikke fikk puste?", "Hva samler du på, eller hva ville du samlet på?", "Hva er den beste vitsen du kan?", "Hvis du kunne finne opp noe, hva skulle det være?", "Hvem i familien ligner du mest på?", "Hvilken matrett ville du spist hver dag resten av livet?", "Hva er det skumleste du har gjort?", "Hva er det snilleste du har gjort for noen?", "Hvilket land vil du helst besøke?", "Hva er favorittfaget ditt på skolen?", "Hva ville du gjort hvis du var lærer i én dag?", "Hvilket kjæledyr ønsker du deg?", "Hva er det første du gjør når du våkner?", "Hva er det rareste du har funnet ute?", "Hvis du kunne være voksen i én dag, hva ville du gjort?"];
+const UTF=["Gå som en pingvin rundt rommet", "Snakk som en robot i ett minutt", "Syng «Hurra for deg» med opera-stemme", "Lag den rareste grimasen du kan", "Hopp på ett ben ti ganger", "Vis hvordan en ape spiser banan", "Si alfabetet baklengs så langt du klarer", "Gjør din beste dinosaur-lyd", "Dans uten musikk i 20 sekunder", "Si fem ting som er gule på ti sekunder", "Snakk med en annen stemme til det blir din tur igjen", "Lat som du er en katt som vil ha mat", "Fortell en vits", "Gjør ti hopp-og-klapp", "Gå baklengs til døra og tilbake", "Lag en lyd av et dyr – de andre gjetter hvilket", "Tegn et hus med lukkede øyne", "Balanser en bok på hodet og gå fem skritt", "Si navnet ditt baklengs", "Lat som du er en værmelder og meld været i morgen", "Syng en sang med bare «la la la»", "Gjør den beste robot-dansen din", "Imiter noen i rommet – de andre gjetter hvem", "Snurr rundt fem ganger og prøv å gå rett", "Si en tungekrøll tre ganger fort: «Fem flate flyndrer»", "Lag en hatt av noe i rommet og ha den på til neste runde", "Lat som du er en kokk som lager pizza", "Rop «Jeg er en banan!» så høyt du tør", "Hold pusten i ti sekunder", "Gjør et triks du kan", "Vis hvordan du ser ut når du er sint – på tulletull", "Gi alle i rommet en high five", "Lat som du er en superhelt som lander", "Gå som en krabbe gjennom rommet", "Si tre fine ting om personen til venstre", "Prøv å slikke deg på albuen", "Lag en sang om frokosten din", "Stå på ett ben til det blir din tur igjen", "Lag lyden av et tog", "Vis hvordan en elefant går", "Lat som du er en statue i 15 sekunder – ikke le!", "Fortell en kort historie om en drage som er redd for mus", "Snakk bare med spørsmål til neste runde", "Hvisk resten av runden", "Lag en luftgitar-solo", "Lat som du er en astronaut som går på månen", "Gjør fem froskehopp", "Lag en ny dans og lær den bort til de andre", "Lat som du sover og snorker høyt", "Herm etter en høne", "Si fem dyr på ti sekunder", "Gjør en sakte film-løping på stedet", "Vis hvordan en slange beveger seg", "Lat som du er en dirigent for et orkester", "Lag en reklame for sokker", "Prøv å få noen i rommet til å le uten å røre dem"];
+
+const S=Object.assign({type:"begge"},les("sou-set",{}));
+const SP=spillerliste($("spillere"),"sou-spillere",{min:2,maks:12,start:["","",""]});
+function tegn(){document.querySelectorAll("#type .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===S.type))}
+$("type").onclick=e=>{if(e.target.dataset.t){S.type=e.target.dataset.t;skriv("sou-set",S);tegn()}};
+let G=null;const bunker={s:[],u:[]};
+function trekkKort(t){const k=t==="s"?"s":"u";if(!bunker[k].length)bunker[k]=bland(t==="s"?SANN:UTF);return bunker[k].pop()}
+function nesteSpiller(){let i;do{i=Math.floor(Math.random()*G.navn.length)}while(G.navn.length>1&&i===G.forrige);G.forrige=i;G.hvem=G.navn[i];
+  $("vNavn").textContent=G.hvem;
+  $("vSann").hidden=S.type==="utfordring";$("vUtf").hidden=S.type==="sannhet";$("vTilf").hidden=S.type!=="begge";
+  vis("s-velg")}
+function visKort(t){G.t=t;$("kType").textContent=t==="s"?"💬 Sannhet":"⚡ Utfordring";$("kType").className="merke"+(t==="u"?" u":"");$("kTekst").textContent=trekkKort(t);$("kNavn").textContent="for "+G.hvem;PIP.riktig();vis("s-kort")}
+$("start").onclick=()=>{lyd();G={navn:SP.alle(),forrige:-1};nesteSpiller()};
+$("vSann").onclick=()=>visKort("s");$("vUtf").onclick=()=>visKort("u");
+$("vTilf").onclick=()=>visKort(Math.random()<.5?"s":"u");
+$("ferdig").onclick=nesteSpiller;$("bytt").onclick=()=>visKort(G.t);
+$("stopp").onclick=()=>vis("s-oppsett");
+tegn();
+
+}
+</script>
+</body>
+</html>
