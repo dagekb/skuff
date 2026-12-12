@@ -60,3 +60,4 @@ dialog::backdrop{background:rgba(20,16,40,.55)}
 /* Overskriften vises bare på startsiden til hvert spill */
 main:has(#s-oppsett:not(.on)) .hero{display:none}
 .hero h1{font-size:clamp(30px,9vw,44px)}
+.navn button.chip{width:auto;height:auto;min-height:40px;font-size:16px;border:3px solid var(--line);color:var(--ink);padding:4px 14px}

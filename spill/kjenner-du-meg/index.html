@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kjenner du meg?</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a8e6cf">
+<script src="/tema.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/spill/felles.css">
+<style>
+:root{--bg:#a8e6cf;--aksent:#ff6f61}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){--bg:#1d1a2f}}
+:root[data-tema="mork"]{--bg:#1d1a2f}
+
+.qkort{flex:1;min-height:52vh;border:3px solid var(--line);border-radius:28px;background:var(--card);box-shadow:0 6px 0 var(--aksent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 20px;gap:14px;cursor:pointer;user-select:none;-webkit-user-select:none;color:var(--ink);width:100%;font:inherit;position:relative}
+.qkort .kat{margin:0;padding:4px 14px;border-radius:99px;background:var(--aksent);color:#fff;font-weight:800;font-size:16px}
+.qkort .sp{font-size:clamp(25px,7.4vw,38px);font-weight:800;line-height:1.18;margin:0}
+.qkort .til{margin:0;color:var(--soft);font-weight:700}
+.qkort .nr{position:absolute;top:12px;right:16px;font-size:13px;color:var(--soft);font-weight:700}
+.qkort.inn{animation:inn .3s ease-out}
+@keyframes inn{from{transform:translateX(30px) rotate(2deg);opacity:0}to{transform:none;opacity:1}}
+.stjerne{flex:none !important;width:64px;font-size:26px}
+.stjerne[aria-pressed=true]{background:#ffd23f;color:#1d1a2f}
+.favliste{display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow:auto}
+.favliste div{display:flex;gap:8px;align-items:flex-start;border-bottom:2px dashed color-mix(in srgb,var(--line) 25%,transparent);padding:6px 0}
+.favliste span{flex:1}.favliste button{flex:none;border:0;background:none;font-size:18px;color:var(--soft);min-width:40px;min-height:40px}
+.modus .chip{font-size:15px}
+
+</style>
+</head>
+<body>
+<main>
+<div class="topp" id="topp">
+  <a class="tilbake" href="/spill/">← Spill</a>
+  <button class="tema" type="button" data-temabryter hidden>
+    <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div>
+<div class="hero"><div class="ikon" aria-hidden="true">💬</div><div><h1>Kjenner du meg?</h1><p class="lead">210 samtalekort for å bli bedre kjent med familien og vennene dine.</p></div></div>
+<section class="screen on" id="s-oppsett">
+  <div class="box"><p class="lbl">Hvem spiller?</p><div class="navn" id="spillere"></div><p class="small" style="margin-top:6px">Valgfritt. Med navn får hvert kort en person som svarer først.</p></div>
+  <div class="box"><p class="lbl">Kategorier <button class="chip" id="alleKat" style="min-height:36px;font-size:15px">Velg alle</button></p><div class="chips" id="kat"></div><p class="small" id="antall" style="margin-top:6px"></p></div>
+  <div class="box"><p class="lbl">Slik spiller dere</p><div class="chips modus" id="modus"><button class="chip" data-m="alle">💬 Alle svarer</button><button class="chip" data-m="en">👉 Én svarer</button><button class="chip" data-m="gjett">🔮 Gjett svaret</button></div><p class="small" id="modusInfo" style="margin-top:6px"></p></div>
+  <div class="rad"><button class="big alt" id="favKnapp" style="min-height:52px;font-size:19px">⭐ Favoritter <span id="favAntall"></span></button></div>
+  <button class="big" id="start">Start</button>
+</section>
+<section class="screen" id="s-kort">
+  <button class="qkort" id="kort"><span class="nr" id="nr"></span><p class="kat" id="kat2"></p><p class="sp" id="sp"></p><p class="til" id="til"></p></button>
+  <div class="rad"><button class="big alt stjerne" id="stjerne" aria-pressed="false" aria-label="Lagre som favoritt">☆</button><button class="big alt" id="tilbake">Tilbake</button><button class="big" id="neste">Neste</button></div>
+  <button class="big alt" id="avslutt" style="min-height:46px;font-size:17px">Avslutt</button>
+</section>
+<dialog id="favDlg"><h2 style="margin:0 0 10px">⭐ Favoritter</h2><div class="favliste" id="favListe"></div><button class="big" id="favSpill" style="margin-top:12px;min-height:50px;font-size:19px">Spill bare favorittene</button><button class="big alt" id="favLukk" style="margin-top:10px;min-height:50px;font-size:19px">Lukk</button></dialog>
+</main>
+
+<script src="/spill/felles.js"></script>
+<script>
+{
+const SPM={"🌈 Favoritter": ["Hva er favorittmaten din, og hvorfor?", "Hvilken farge er favoritten din akkurat nå?", "Hvilket dyr liker du aller best?", "Hva er favorittleken eller -spillet ditt?", "Hvilken sang får deg i godt humør?", "Hva er favorittfilmen din?", "Hvilken årstid liker du best, og hvorfor?", "Hva er det beste godteriet du vet om?", "Hvilken bok eller historie liker du best?", "Hva er favorittplassen din hjemme?", "Hvilket ord synes du er morsomst?", "Hva er favorittdagen din i uka?", "Hvilken pizzatopping er best?", "Hvilken lyd liker du aller best?", "Hva er favorittisen din?", "Hva er favorittstedet ditt ute?", "Hvilken superhelt eller figur ville du vært?", "Hva er favorittfrokosten din?", "Hvilken høytid gleder du deg mest til?", "Hvilken lukt liker du best?", "Hva er det beste med helgen?", "Hvilket emoji bruker du mest?", "Hva er favorittsporten din å se på eller gjøre?", "Hvilket fag eller hvilken oppgave liker du best?", "Hva er det fineste du eier?"], "🕰️ Minner": ["Hva er det første du husker fra da du var liten?", "Hva er det morsomste som har skjedd i familien vår?", "Hvilken ferie husker du best?", "Hva er den beste bursdagen du har hatt?", "Når lo du så mye at du nesten ikke fikk puste?", "Hva er den fineste gaven du har fått?", "Hva er det skumleste du har opplevd?", "Hvem var din beste venn da du var yngre?", "Hva er det dummeste du har gjort ved et uhell?", "Hvilken dag ville du levd på nytt?", "Hva er det rareste du har spist?", "Hvilken lærer eller voksen har betydd mye for deg?", "Hva er det fineste noen har sagt til deg?", "Når var du sist skikkelig stolt av deg selv?", "Hva husker du fra første skoledag?", "Hva er det beste vi har gjort sammen i år?", "Hvilken jul husker du best?", "Hva er den lengste turen du har gått?", "Har du noen gang gått deg bort? Hva skjedde?", "Hva er det beste du har laget selv?", "Hvilket dyr har du møtt som du aldri glemmer?", "Hva er den rareste drømmen du har hatt?", "Når var du mest overrasket?", "Hva er det beste minnet ditt fra sommeren?", "Hvilken dag i år vil du huske for alltid?"], "🚀 Hva om …?": ["Hvis du kunne fly, hvor ville du fløyet først?", "Hvis du var usynlig i én dag, hva ville du gjort?", "Hvis du kunne snakke med ett dyr, hvilket ville du valgt?", "Hvis du fikk bestemme hjemme i én dag, hva skulle skjedd?", "Hvis du kunne bo hvor som helst, hvor ville du bodd?", "Hvis du fikk ett ønske, hva ville du ønsket deg?", "Hvis du var en matrett, hvilken ville du vært?", "Hvis du kunne være et dyr i en uke, hvilket?", "Hvis du kunne reise i tid, ville du dratt fram eller tilbake?", "Hvis du fant en skatt, hva ville du gjort med den?", "Hvis du kunne finne opp noe, hva skulle det være?", "Hvis du var lærer i én dag, hva ville du lært bort?", "Hvis du kunne krympe til maurstørrelse, hvor ville du gått?", "Hvis du kunne bytte liv med noen i én dag, hvem?", "Hvis du fikk en robot, hva skulle den gjøre for deg?", "Hvis du var statsminister, hvilken regel ville du laget?", "Hvis du kunne snakke alle språk, hvilket ville du brukt mest?", "Hvis du var et vær, hvilket ville du vært?", "Hvis du kunne ha en superkraft, hvilken?", "Hvis du skulle lage en ny høytid, hva skulle den feire?", "Hvis du var kokk, hva ville du laget til familien?", "Hvis du kunne gå inn i en bok eller film, hvilken?", "Hvis du kunne ha et hvilket som helst kjæledyr, hva ville det vært?", "Hvis du skulle bygge drømmehuset, hva måtte det ha?", "Hvis dagen i dag var en film, hva skulle den hete?"], "💭 Drømmer": ["Hva vil du bli når du blir stor – eller hva ville du blitt?", "Hvilket land har du lyst til å besøke?", "Hva er noe du har lyst til å lære deg?", "Hva drømmer du om å gjøre i sommer?", "Hva vil du prøve minst én gang i livet?", "Hvem ville du likt å møte?", "Hva skulle du ønske du var flinkere til?", "Hva gleder du deg til akkurat nå?", "Hva vil du gjøre neste helg?", "Hvilket dyr har du lyst til å se i ekte?", "Hvordan ser en perfekt dag ut for deg?", "Hva vil du at familien vår skal gjøre sammen neste år?", "Hva er noe modig du har lyst til å gjøre?", "Hva vil du at folk skal huske deg for?", "Hvilket instrument skulle du gjerne kunnet spille?", "Hva har du lyst til å lage eller bygge?", "Hvilken hobby vil du prøve?", "Hva ville du gjort med en hel dag helt fri?", "Hvilken rekord ville du slått?", "Hvordan ser huset ditt ut når du er voksen?"], "❤️ Følelser": ["Hva gjør deg glad?", "Hva gjør deg lei deg?", "Hva gjør deg sint, og hva hjelper da?", "Hva er du redd for?", "Hva får deg til å føle deg trygg?", "Når føler du deg modigst?", "Hva er det beste med deg?", "Hva er du flink til?", "Hva gjør deg nervøs?", "Hvordan vet du at noen er glad i deg?", "Hva liker du å gjøre når du er trøtt?", "Hva hjelper når du har en dårlig dag?", "Hvem trøster deg best?", "Hva er du takknemlig for i dag?", "Hva er noe du har lyst til å si takk for?", "Hvordan kan andre gjøre deg glad?", "Når følte du deg sist alene, og hva hjalp?", "Hva er det fineste med familien vår?", "Hva ønsker du at vi gjorde mer av?", "Hva gjør en god venn?", "Hvordan ser du ut når du er glad – vis oss!", "Hvilken følelse hadde du mest av i dag?", "Hva er noe som er vanskelig for deg?", "Hva er du stolt av i år?", "Hvem vil du gi en klem akkurat nå?"], "👨‍👩‍👧 Familie og venner": ["Hva er det beste med å være i denne familien?", "Hvem i familien ligner du mest på?", "Hvilken familietradisjon liker du best?", "Hva er en ny tradisjon vi burde starte?", "Hvem i familien er morsomst?", "Hvem lager den beste maten?", "Hva er det fineste noen i familien har gjort for deg?", "Hva vet du om da mamma eller pappa var barn?", "Hva tror du de voksne gjorde mest da de var små?", "Hvem er den beste vennen din, og hvorfor?", "Hva liker du best å gjøre med vennene dine?", "Hva er en god ting med søsken – eller med å ikke ha det?", "Hvilket familiemedlem vil du vite mer om?", "Hva er det morsomste kallenavnet i familien?", "Hva skulle familien vår hete hvis vi var et band?", "Hvilken regel hjemme ville du endret?", "Hva er det beste vi spiser sammen?", "Hvem i familien er best til å trøste?", "Hvem er mest rotete – og hvem er mest ryddig?", "Hva er det beste med besteforeldre?", "Hva liker du å gjøre alene med hver av oss?", "Hva er en ting du vil lære bort til resten av familien?", "Hvem ville vunnet en dansekonkurranse i familien?", "Hva skal vi gjøre på neste familiedag?", "Hvilket dyr ville hver av oss vært?"], "🎒 Skole og hverdag": ["Hva var det beste som skjedde i dag?", "Hva var det kjedeligste i dag?", "Hva lærte du i dag som du ikke visste før?", "Hvem satt du sammen med i lunsjen?", "Hva er det morsomste friminuttet du har hatt?", "Hvilket fag ville du sluppet, og hvorfor?", "Hvis du kunne lage ditt eget fag, hva skulle det være?", "Hva er det vanskeligste du holder på å lære nå?", "Hvem hjalp deg i dag?", "Hvem hjalp du i dag?", "Hva er det beste med å stå opp om morgenen?", "Hva liker du å gjøre rett etter skolen eller jobben?", "Hvilken lyd vekker deg helst?", "Hva er den beste matpakken?", "Hva gjør du når du kjeder deg?", "Hva var det morsomste noen sa i dag?", "Hva er den beste unnskyldningen for å ikke rydde?", "Hva gjorde deg stolt i denne uka?", "Hva skal du gjøre bedre i morgen?", "Hva er det beste med å komme hjem?"], "🤪 Tull og tøys": ["Hvilken lyd lager en sjiraff, tror du?", "Hvis du var en sko, hvilken ville du vært?", "Hvilken grønnsak ville vært den beste superhelten?", "Hva ville katter sagt hvis de kunne snakke?", "Hva ville du kalt en ny farge?", "Hvis du kunne gi en bil et navn, hva skulle den hete?", "Hvilken matrett ville vunnet en kamp mot pizza?", "Hva ville du hatt i en sandwich hvis alt var lov?", "Hvis du var en lyd, hvilken ville du vært?", "Hva er det rareste du kunne hatt som kjæledyr?", "Hva tror du fisk drømmer om?", "Hvis møblene våre kunne snakke, hva ville sofaen sagt?", "Hvilken dans ville en pingvin gjort?", "Hva skal neste godteri som finnes, smake?", "Hvem i rommet ville overlevd lengst på en øde øy?", "Hva ville du gjort hvis det regnet sjokolade?", "Hvilken lyd ville en sky laget?", "Hvis du kunne bytte navn i én dag, hva skulle du hett?", "Hva er det mest unyttige du kan finne opp?", "Hvilket dyr ville vært den verste sjåføren?", "Hva skulle månen hett hvis du fikk bestemme?", "Hvilken matrett er mest misforstått?", "Hvis du var en is, hvilken smak ville du vært?", "Hva ville en robot hatt til middag?", "Hvis du kunne gjøre et dyr kjempestort, hvilket?"], "🧠 Store spørsmål": ["Hva betyr det å være snill?", "Hva er det viktigste i livet?", "Hva gjør en person modig?", "Hvorfor tror du vi drømmer?", "Hva ville du endret i verden hvis du kunne?", "Hva er forskjellen på å være alene og å være ensom?", "Hva betyr det å være en god venn?", "Hva tror du finnes i verdensrommet?", "Hva er det fineste med naturen?", "Hvorfor tror du folk krangler?", "Hvordan kan vi ta vare på jorda?", "Hva er rettferdig?", "Hva gjør et hjem til et hjem?", "Hva vil du lære barna dine en gang?", "Hva er det beste rådet du har fått?", "Hva vil du si til deg selv om ti år?", "Hvorfor er det viktig å si unnskyld?", "Hva betyr det å være stolt?", "Hva gjør deg til deg?", "Hvis du kunne spørre hvem som helst om én ting, hva ville du spurt?"]};const NOK="kjent";const PAR=false;const MODUS0="alle";
+
+const KATS=Object.keys(SPM);
+const S=Object.assign({kat:KATS.slice(),modus:MODUS0,n1:"",n2:""},les(NOK+"-set",{}));
+S.kat=S.kat.filter(k=>KATS.includes(k));if(!S.kat.length)S.kat=KATS.slice();
+let FAV=les(NOK+"-fav",[]);
+const lagre=()=>skriv(NOK+"-set",S);
+const SP=PAR?null:spillerliste($("spillere"),"kjent-spillere",{min:0,maks:12,start:[]});
+if(PAR){$("n1").value=S.n1;$("n2").value=S.n2;$("n1").oninput=e=>{S.n1=e.target.value;lagre()};$("n2").oninput=e=>{S.n2=e.target.value;lagre()}}
+const INFO={alle:"Alle svarer på spørsmålet etter tur.",begge:"Dere svarer begge – den som står på kortet, begynner.",en:"Bare den som står på kortet, svarer. Neste kort går til nestemann.",gjett:"De andre gjetter først hva personen på kortet vil svare – så svarer personen selv. Fikk dere det til?"};
+function tegn(){
+  $("kat").innerHTML=KATS.map(k=>`<button class="chip" data-k="${esc(k)}" aria-pressed="${S.kat.includes(k)}">${esc(k)} <small>${SPM[k].length}</small></button>`).join("");
+  $("alleKat").textContent=S.kat.length===KATS.length?"Fjern alle":"Velg alle";
+  $("antall").textContent=S.kat.reduce((n,k)=>n+SPM[k].length,0)+" spørsmål valgt";
+  document.querySelectorAll("#modus .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===S.modus));
+  $("modusInfo").textContent=INFO[S.modus];$("favAntall").textContent=FAV.length?"("+FAV.length+")":"";
+}
+$("kat").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;S.kat=S.kat.includes(k)?S.kat.filter(x=>x!==k):S.kat.concat(k);lagre();tegn()};
+$("alleKat").onclick=()=>{S.kat=S.kat.length===KATS.length?[]:KATS.slice();lagre();tegn()};
+$("modus").onclick=e=>{const m=e.target.dataset.m;if(m){S.modus=m;lagre();tegn()}};
+const navnene=()=>PAR?[S.n1.trim()||"Du",S.n2.trim()||"Partneren"]:SP.alle().filter((n,i)=>n);
+let G=null;
+function start(bareFav){
+  lyd();let kort=bareFav?FAV.map(x=>({k:x.k,q:x.q})):S.kat.flatMap(k=>SPM[k].map(q=>({k,q})));
+  if(!kort.length)return;G={kort:bland(kort),i:0,navn:PAR?navnene():SP.alle(),p:Math.floor(Math.random()*2)};
+  if(!PAR&&!(SP&&document.querySelectorAll("#spillere input").length))G.navn=[];
+  G.p=Math.floor(Math.random()*Math.max(1,G.navn.length));vis("s-kort");visKort();
+}
+function visKort(){
+  const c=G.kort[G.i];$("kat2").textContent=c.k;$("sp").textContent=c.q;$("nr").textContent=(G.i+1)+" / "+G.kort.length;
+  const hvem=G.navn.length?G.navn[(G.p+G.i)%G.navn.length]:"";
+  $("til").textContent=!hvem?"":S.modus==="gjett"?`Gjett hva ${hvem} svarer!`:S.modus==="en"?`${hvem} svarer`:`${hvem} begynner`;
+  const fav=FAV.some(x=>x.q===c.q);$("stjerne").setAttribute("aria-pressed",fav);$("stjerne").textContent=fav?"★":"☆";
+  $("tilbake").disabled=G.i===0;$("kort").classList.remove("inn");void $("kort").offsetWidth;$("kort").classList.add("inn");
+}
+function neste(){if(G.i<G.kort.length-1){G.i++;visKort();PIP.tikk()}else{$("sp").textContent="Dere har vært gjennom alle kortene! 🎉";$("kat2").textContent="Ferdig";$("til").textContent="Trykk «Neste» for å stokke på nytt";G.i=-1;konfetti()}}
+$("kort").onclick=()=>G.i<0?(G.kort=bland(G.kort),G.i=0,visKort()):neste();
+$("neste").onclick=()=>$("kort").onclick();
+$("tilbake").onclick=()=>{if(G.i>0){G.i--;visKort()}};
+$("stjerne").onclick=()=>{if(G.i<0)return;const c=G.kort[G.i],j=FAV.findIndex(x=>x.q===c.q);if(j>=0)FAV.splice(j,1);else FAV.push(c);skriv(NOK+"-fav",FAV);visKort()};
+$("avslutt").onclick=()=>{tegn();vis("s-oppsett")};
+$("start").onclick=()=>start(false);
+function favTegn(){$("favListe").innerHTML=FAV.length?FAV.map((x,i)=>`<div><span><small>${esc(x.k)}</small><br>${esc(x.q)}</span><button data-x="${i}" aria-label="Fjern">✕</button></div>`).join(""):`<p class="small">Trykk ☆ på et kort for å lagre det her.</p>`;$("favSpill").hidden=!FAV.length}
+$("favKnapp").onclick=()=>{favTegn();aapne($("favDlg"))};
+$("favListe").onclick=e=>{const b=e.target.closest("[data-x]");if(!b)return;FAV.splice(+b.dataset.x,1);skriv(NOK+"-fav",FAV);favTegn();tegn()};
+$("favLukk").onclick=()=>lukk($("favDlg"));$("favSpill").onclick=()=>{lukk($("favDlg"));start(true)};
+tegn();
+
+}
+</script>
+</body>
+</html>

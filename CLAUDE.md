@@ -298,7 +298,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Spill (skuff.no/spill/)
 - Spillportal for familien, alt på én mobil. `spill/index.html` er portalen med kort til hvert spill.
 - Spillene: `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
-  `reaksjon/` og `skattejakt/`. Legges et spill til, må det også inn i portalen.
+  `reaksjon/`, `skattejakt/` og `kjenner-du-meg/` (210 samtalekort for familien). Legges et spill til, må det også inn i portalen.
 - Felles filer: `spill/felles.css` (farger, knapper, kort; hvert spill setter `--bg` og `--aksent`), `spill/felles.js`
   (`$`, `esc`, `les`/`skriv` for localStorage, `bland`, `trekk`, `vis()` for skjermer, lyd med `PIP`, `konfetti()`,
   `vaaken()` som holder skjermen på, dialoger og `spillerliste()`) og `spill/ord.js` (1000 ord i 34 kategorier,
@@ -319,6 +319,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   det er slått på. Kaos-kort bruker `{a}` og `{b}` for tilfeldige spillernavn (felles liste `v-spillere`).
 - Tonen: morsomt og inkluderende, aldri grovt, seksuelt eksplisitt, nedverdigende eller farlig. Slurker, ikke shots,
   og hver side har linjen om å drikke ansvarlig.
+- `oss-to/`: 200 samtalekort for par i ni kategorier (også «Intimitet»), samme motor som «Kjenner du meg?» i `/spill/`:
+  kategorivalg, «Begge svarer» / «Gjett svaret» / «Én svarer», favoritter (`osstoo-fav`) og tilbake-knapp. Begge er egne
+  spørsmål inspirert av samtalekortspill som «Bedre Kjent», men uten noe kopiert innhold, navn eller design.
 - Sexleker (eieren ba om dem 12. desember 2026), uten drikking: `parlek/` (to personer: sannhet, utfordring og
   kjærlighetsterning) og `gruppelek/` (tre eller flere). Innholdet har nivå foran hver linje (`1|` flørt, `2|` het,
   `3|` hetest, `4|` glohett), og «Øk gradvis» starter på flørt. Sensuelt og frekt, men aldri grafisk: ingen kjønnsorganer,
