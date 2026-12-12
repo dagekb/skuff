@@ -70,10 +70,11 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <section class="screen on" id="s-setup">
   <div class="topp">
     <a class="tilbake" href="/">← skuff.no</a>
+    <span style="display:flex;gap:8px"><button class="pill" type="button" data-poeng>🏆 Poeng</button>
     <button class="tema" type="button" data-temabryter hidden>
       <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    </button>
+    </button></span>
   </div>
   <div class="hero">
     <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -153,6 +154,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 
   <p class="small" id="poolInfo" style="text-align:center"></p>
   <button class="big" id="start">Start spillet</button>
+  <button class="big alt" type="button" id="resett" style="min-height:52px;font-size:20px">↺ Nullstill</button>
 </section>
 
 <style>
@@ -190,7 +192,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 .order span.f{background:var(--teal);color:#fff}
 </style>
 <section class="screen" id="s-play">
-  <h2>Alle har sett ordet!</h2>
+  <div class="topp"><h2>Alle har sett ordet!</h2><button class="pill" type="button" data-poeng>🏆</button></div>
   <div class="box">
     <p class="lbl">Slik spiller dere</p>
     <p style="margin:0">Gå rundt i ringen. Hver person sier <b>ett ord</b> som har med det hemmelige ordet å gjøre – uten å røpe det. <span id="howEnd"></span></p>
@@ -289,7 +291,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
     <p style="margin:0;font-size:19px;font-weight:600" id="resTxt"></p>
   </div>
   <div class="box">
-    <p class="lbl">Poeng <button class="lenke" id="nullstill">Nullstill</button></p>
+    <p class="lbl">Poeng <button class="lenke" type="button" data-poeng>Vis i vindu</button></p>
     <div class="score" id="score"></div>
     <p class="small" style="margin-top:8px">Vinner de andre, får alle som ikke er imposter 1 poeng. Vinner imposteren, får den 2 poeng.</p>
   </div>
@@ -300,25 +302,70 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 </main>
 <canvas id="konfetti" hidden></canvas>
 
+<style>
+.pill{min-height:44px;padding:0 14px;border:3px solid var(--line);border-radius:99px;background:var(--card);font-weight:800;font-size:17px}
+dialog{width:min(92vw,440px);max-height:85vh;border:3px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);padding:18px;box-shadow:0 8px 0 var(--line)}
+dialog::backdrop{background:rgba(20,16,40,.55)}
+dialog h2{margin:0 0 12px}
+dialog .big{min-height:52px;font-size:20px;margin-top:10px}
+.tom{color:var(--soft);text-align:center;margin:8px 0}
+.score div.forst b::before{content:"👑 ";font-size:18px}
+</style>
+<dialog id="poengDlg" aria-labelledby="poengTit">
+  <h2 id="poengTit">🏆 Poeng</h2>
+  <div class="score" id="poengListe"></div>
+  <p class="small" style="margin-top:10px">Vinner de andre, får alle som ikke er imposter 1 poeng. Vinner imposteren, får den 2 poeng.</p>
+  <button class="big alt" type="button" id="poengNull">Nullstill poengene</button>
+  <button class="big teal" type="button" id="poengLukk">Lukk</button>
+</dialog>
+<dialog id="resettDlg" aria-labelledby="resettTit">
+  <h2 id="resettTit">↺ Nullstill</h2>
+  <p style="margin:0 0 4px">Hva vil du nullstille?</p>
+  <button class="big alt" type="button" id="rsPoeng">Poengene</button>
+  <button class="big alt" type="button" id="rsOrd">Brukte ord <span class="small" style="display:block">så alle ordene kan komme igjen</span></button>
+  <button class="big" type="button" id="rsAlt">Alt</button>
+  <p class="small" id="rsInfo" style="margin-top:8px">«Alt» nullstiller poeng, brukte ord, navn, egne ord og alle innstillinger.</p>
+  <button class="big teal" type="button" id="rsLukk">Lukk</button>
+</dialog>
+
 <script>
 {
 // Ord: "Ord|hint|emoji|nivå" (1 lett, 2 vanlig, 3 vanskelig)
 const RAW={
- "Dyr":"Hund|Kjæledyr|🐶|1;Katt|Liker å sove|🐱|1;Elefant|Stor|🐘|1;Giraff|Høy|🦒|1;Løve|Afrika|🦁|1;Pingvin|Kaldt|🐧|1;Hest|Ri|🐴|1;Ku|Gård|🐮|1;Gris|Gjørme|🐷|1;Kanin|Hopper|🐰|1;Ape|Klatrer|🐵|1;Frosk|Grønn|🐸|1;Krokodille|Tenner|🐊|2;Elg|Skogen|🫎|2;Isbjørn|Hvit|🐻‍❄️|2;Delfin|Svømmer|🐬|2;Sommerfugl|Vinger|🦋|2;Ugle|Natt|🦉|2;Hval|Havet|🐳|2;Ekorn|Nøtter|🐿️|2;Blekksprut|Armer|🐙|3;Flaggermus|Mørke|🦇|3;Pinnsvin|Pigger|🦔|3;Kamel|Ørken|🐫|3;Neshorn|Horn|🦏|3;Mus|Ost|🐭|1;Bjørn|Honning|🐻|1;Ulv|Uler|🐺|1;Rev|Lur|🦊|1;Sau|Ull|🐑|1;And|Dam|🦆|1;Høne|Egg|🐔|1;Tiger|Striper|🐯|1;Bie|Summer|🐝|1;Hai|Finne|🦈|2;Skilpadde|Skall|🐢|2;Slange|Lang|🐍|2;Sebra|Striper|🦓|2;Papegøye|Snakker|🦜|2;Marihøne|Prikker|🐞|2;Edderkopp|Nett|🕷️|2;Panda|Bambus|🐼|2;Kenguru|Pung|🦘|3;Koala|Australia|🐨|3;Flamingo|Rosa|🦩|3;Påfugl|Fjær|🦚|3",
- "Mat":"Pizza|Rund|🍕|1;Pannekake|Stekepanne|🥞|1;Is|Kald|🍦|1;Banan|Gul|🍌|1;Eple|Tre|🍎|1;Taco|Fredag|🌮|1;Pølse|Grill|🌭|1;Brød|Bakeri|🍞|1;Sjokolade|Søt|🍫|1;Gulrot|Oransje|🥕|1;Kake|Bursdag|🎂|1;Jordbær|Rød|🍓|1;Egg|Høne|🥚|1;Melk|Hvit|🥛|1;Spagetti|Lang|🍝|2;Ost|Skive|🧀|2;Vaffel|Hjerte|🧇|2;Popcorn|Kino|🍿|2;Fiskepinner|Havet|🐟|2;Grøt|Skje|🥣|2;Sushi|Japan|🍣|3;Brokkoli|Grønn|🥦|3;Ananas|Pigger|🍍|3;Kanelbolle|Bakeri|🥐|3;Suppe|Varm|🍲|3;Appelsin|Oransje|🍊|1;Pære|Grønn|🍐|1;Druer|Klase|🍇|1;Vannmelon|Sommer|🍉|1;Tomat|Rød|🍅|1;Potet|Jord|🥔|1;Hamburger|Brød|🍔|1;Pommes frites|Salt|🍟|1;Kjeks|Sprø|🍪|1;Godteri|Lørdag|🍬|1;Ris|Hvit|🍚|2;Kylling|Fugl|🍗|2;Laks|Rosa|🐟|2;Blåbær|Skogen|🫐|2;Sitron|Sur|🍋|2;Nudler|Lange|🍜|2;Smultring|Hull|🍩|2;Honning|Bie|🍯|2;Kokosnøtt|Hard|🥥|3;Avokado|Grønn|🥑|3;Sukkerspinn|Tivoli|🍭|3",
- "Hjemme":"Seng|Sove|🛏️|1;Sofa|Stue|🛋️|1;Tannbørste|Morgen|🪥|1;Lampe|Lys|💡|1;Vindu|Glass|🪟|1;Dør|Åpne|🚪|1;Gaffel|Spise|🍴|1;Pute|Myk|💤|1;Klokke|Tid|⏰|1;Dusj|Vann|🚿|1;Stol|Sitte|🪑|1;Kjøleskap|Kaldt|🧊|2;Badekar|Vann|🛁|2;Tallerken|Middag|🍽️|2;Speil|Se|🪞|2;Støvsuger|Bråk|🧹|2;Teppe|Gulv|🧶|2;Trapp|Opp|🪜|2;Vaskemaskin|Klær|🫧|3;Postkasse|Brev|📫|3;Paraply|Regn|☂️|3;Nøkkel|Lås|🔑|3;Kopp|Drikke|☕|1;Skje|Grøt|🥄|1;Bord|Sitte rundt|🪵|1;TV|Skjerm|📺|1;Telefon|Ringe|📱|1;Toalett|Bad|🚽|1;Såpe|Vaske|🧼|1;Kniv|Skjære|🔪|2;Datamaskin|Tastatur|💻|2;Komfyr|Varm|🔥|2;Håndkle|Tørke|🧺|2;Dyne|Varm|🛌|2;Blomsterpotte|Jord|🪴|2;Mikrobølgeovn|Varme|♨️|3;Oppvaskmaskin|Kopper|🍽️|3;Garasje|Bil|🚗|3;Loft|Oppe|🏠|3;Gardin|Vindu|🪟|3",
- "Leker":"Ball|Sparke|⚽|1;Lego|Bygge|🧱|1;Dukke|Kjole|🪆|1;Bamse|Kose|🧸|1;Sparkesykkel|Hjul|🛴|1;Trampoline|Hoppe|🤸|1;Sykkel|Hjul|🚲|1;Huske|Frem og tilbake|🎠|1;Sklie|Ned|🛝|1;Ballong|Luft|🎈|1;Fargestifter|Tegne|🖍️|1;Papirdrage|Vind|🪁|2;Puslespill|Biter|🧩|2;Kortstokk|Spill|🃏|2;Brettspill|Terning|🎲|2;Såpebobler|Blåse|🫧|2;Jojo|Snor|🪀|3;Slim|Klissete|🟢|3;Vannpistol|Sprute|💦|3;Hoppetau|Hoppe|🪢|3;Robot|Metall|🤖|1;Lekebil|Hjul|🏎️|1;Gjemsel|Telle|🙈|1;Sisten|Løpe|🏃|1;Snøball|Kaste|⚪|1;Leire|Forme|🏺|2;Togbane|Skinner|🚂|2;Skateboard|Hjul|🛹|2;Gyngehest|Gynge|🐎|2;Kritt|Tegne|✏️|2;Lekehus|Inne|🏠|2;Videospill|Skjerm|🎮|2;Perler|Mønster|📿|2;Domino|Brikker|🀄|3;Sjakk|Konge|♟️|3;Fjernstyrt bil|Kontroll|🎮|3",
- "Steder":"Skole|Lærer|🏫|1;Barnehage|Små barn|🧒|1;Strand|Sand|🏖️|1;Sykehus|Syk|🏥|1;Butikk|Handle|🛒|1;Lekeplass|Leke|🛝|1;Kino|Film|🎬|1;Skog|Trær|🌲|1;Dyrehage|Dyr|🦓|1;Bibliotek|Bøker|📚|2;Svømmehall|Vann|🏊|2;Hytte|Ferie|🏡|2;Flyplass|Reise|🛫|2;Bondegård|Dyr|🚜|2;Bursdagsfest|Gaver|🥳|2;Tivoli|Moro|🎡|2;Slott|Konge|🏰|3;Museum|Gammelt|🏛️|3;Fyrtårn|Lys|🗼|3;Campingplass|Telt|⛺|3;Park|Gress|🌳|1;Badeland|Sklie|💦|1;Fotballbane|Gress|🥅|1;Akebakke|Snø|🛷|1;Kirke|Klokker|⛪|2;Bakeri|Brød|🥖|2;Restaurant|Meny|🍽️|2;Hotell|Rom|🏨|2;Skøytebane|Is|⛸️|2;Akvarium|Fisk|🐠|2;Brannstasjon|Rød bil|🚒|2;Politistasjon|Blålys|🚓|2;Øy|Hav|🏝️|2;Kjøpesenter|Butikker|🏬|2;Ørken|Sand|🏜️|3;Jungel|Lianer|🌴|3;Hule|Mørk|🕳️|3;Treningssenter|Vekter|🏋️|3",
- "Yrker":"Lærer|Skole|🧑‍🏫|1;Lege|Syk|🧑‍⚕️|1;Brannmann|Stige|🧑‍🚒|1;Politi|Blålys|👮|1;Kokk|Mat|🧑‍🍳|1;Bonde|Traktor|🧑‍🌾|1;Tannlege|Munn|🦷|1;Pilot|Himmel|🧑‍✈️|2;Frisør|Hår|💇|2;Bussjåfør|Ratt|🚌|2;Astronaut|Rommet|🧑‍🚀|2;Maler|Farger|🎨|2;Postbud|Brev|📮|2;Dyrlege|Dyr|🐾|2;Snekker|Hammer|🔨|2;Rørlegger|Vann|🔧|3;Bibliotekar|Bøker|📖|3;Fisker|Båt|🎣|3;Forsker|Lab|🔬|3;Konge|Krone|👑|3;Baker|Brød|🥖|1;Fotballspiller|Ball|⚽|1;Sanger|Mikrofon|🎤|1;Klovn|Nese|🤡|1;Sykepleier|Plaster|🩺|2;Mekaniker|Bil|🛠️|2;Skuespiller|Scene|🎭|2;Tryllekunstner|Hatt|🎩|2;Fotograf|Kamera|📷|2;Journalist|Avis|📰|3;Arkitekt|Tegning|📐|3;Programmerer|Kode|💻|3;Gartner|Blomster|🌷|3;Dommer|Fløyte|🟨|3",
+ "Dyr":"Hund|Kjæledyr|🐶|1;Katt|Liker å sove|🐱|1;Elefant|Stor|🐘|1;Giraff|Høy|🦒|1;Løve|Afrika|🦁|1;Pingvin|Kaldt|🐧|1;Hest|Ri|🐴|1;Ku|Gård|🐮|1;Gris|Gjørme|🐷|1;Kanin|Hopper|🐰|1;Ape|Klatrer|🐵|1;Frosk|Grønn|🐸|1;Krokodille|Tenner|🐊|2;Elg|Skogen|🫎|2;Isbjørn|Hvit|🐻‍❄️|2;Delfin|Svømmer|🐬|2;Sommerfugl|Vinger|🦋|2;Ugle|Natt|🦉|2;Hval|Havet|🐳|2;Ekorn|Nøtter|🐿️|2;Blekksprut|Armer|🐙|3;Flaggermus|Mørke|🦇|3;Pinnsvin|Pigger|🦔|3;Kamel|Ørken|🐫|3;Neshorn|Horn|🦏|3;Mus|Ost|🐭|1;Bjørn|Honning|🐻|1;Ulv|Uler|🐺|1;Rev|Lur|🦊|1;Sau|Ull|🐑|1;And|Dam|🦆|1;Høne|Egg|🐔|1;Tiger|Striper|🐯|1;Bie|Summer|🐝|1;Hai|Finne|🦈|2;Skilpadde|Skall|🐢|2;Slange|Lang|🐍|2;Sebra|Striper|🦓|2;Papegøye|Snakker|🦜|2;Marihøne|Prikker|🐞|2;Edderkopp|Nett|🕷️|2;Panda|Bambus|🐼|2;Kenguru|Pung|🦘|3;Koala|Australia|🐨|3;Flamingo|Rosa|🦩|3;Påfugl|Fjær|🦚|3;Geit|Bukk|🐐|2;Snegle|Sakte|🐌|2;Maur|Liten|🐜|2;Sel|Isflak|🦭|3;Hamster|Bur|🐹|1;Marsvin|Piper|🐹|1;Gullfisk|Akvarium|🐠|1;Hare|Lange ører|🐇|1;Gorilla|Sterk|🦍|2;Leopard|Flekker|🐆|2;Okse|Horn|🐂|2;Vaskebjørn|Maske|🦝|3;Grevling|Hi|🦡|3;Gaupe|Dusker|🐈|3",
+ "Mat":"Pizza|Rund|🍕|1;Pannekake|Stekepanne|🥞|1;Is|Kald|🍦|1;Banan|Gul|🍌|1;Eple|Tre|🍎|1;Taco|Fredag|🌮|1;Pølse|Grill|🌭|1;Brød|Bakeri|🍞|1;Sjokolade|Søt|🍫|1;Gulrot|Oransje|🥕|1;Kake|Bursdag|🎂|1;Jordbær|Rød|🍓|1;Egg|Høne|🥚|1;Melk|Hvit|🥛|1;Spagetti|Lang|🍝|2;Ost|Skive|🧀|2;Vaffel|Hjerte|🧇|2;Popcorn|Kino|🍿|2;Fiskepinner|Havet|🐟|2;Grøt|Skje|🥣|2;Sushi|Japan|🍣|3;Brokkoli|Grønn|🥦|3;Ananas|Pigger|🍍|3;Kanelbolle|Bakeri|🥐|3;Suppe|Varm|🍲|3;Appelsin|Oransje|🍊|1;Pære|Grønn|🍐|1;Druer|Klase|🍇|1;Vannmelon|Sommer|🍉|1;Tomat|Rød|🍅|1;Potet|Jord|🥔|1;Hamburger|Brød|🍔|1;Pommes frites|Salt|🍟|1;Kjeks|Sprø|🍪|1;Godteri|Lørdag|🍬|1;Ris|Hvit|🍚|2;Kylling|Fugl|🍗|2;Laks|Rosa|🐟|2;Blåbær|Skogen|🫐|2;Sitron|Sur|🍋|2;Nudler|Lange|🍜|2;Smultring|Hull|🍩|2;Honning|Bie|🍯|2;Kokosnøtt|Hard|🥥|3;Avokado|Grønn|🥑|3;Sukkerspinn|Tivoli|🍭|3;Agurk|Grønn|🥒|2;Mais|Gul|🌽|2;Smoothie|Blender|🥤|2;Lapskaus|Gryte|🍲|3;Rosiner|Små|🍇|3;Lasagne|Ovn|🍝|2;Kjøttkaker|Saus|🍖|2;Fiskeboller|Hvit saus|🐟|3;Bacon|Sprøtt|🥓|2;Yoghurt|Skje|🥛|1;Frokostblanding|Melk|🥣|1;Syltetøy|Bær|🍓|2;Leverpostei|Brødskive|🍞|3;Brunost|Ostehøvel|🧀|2;Muffins|Bake|🧁|1;Boller|Rosiner|🥯|1;Gele|Skjelver|🍮|2;Sjokolademelk|Brun|🍫|1;Kakao|Varm|☕|1",
+ "Hjemme":"Seng|Sove|🛏️|1;Sofa|Stue|🛋️|1;Tannbørste|Morgen|🪥|1;Lampe|Lys|💡|1;Vindu|Glass|🪟|1;Dør|Åpne|🚪|1;Gaffel|Spise|🍴|1;Pute|Myk|💤|1;Klokke|Tid|⏰|1;Dusj|Vann|🚿|1;Stol|Sitte|🪑|1;Kjøleskap|Kaldt|🧊|2;Badekar|Vann|🛁|2;Tallerken|Middag|🍽️|2;Speil|Se|🪞|2;Støvsuger|Bråk|🧹|2;Teppe|Gulv|🧶|2;Trapp|Opp|🪜|2;Vaskemaskin|Klær|🫧|3;Postkasse|Brev|📫|3;Paraply|Regn|☂️|3;Nøkkel|Lås|🔑|3;Kopp|Drikke|☕|1;Skje|Grøt|🥄|1;Bord|Sitte rundt|🪵|1;TV|Skjerm|📺|1;Telefon|Ringe|📱|1;Toalett|Bad|🚽|1;Såpe|Vaske|🧼|1;Kniv|Skjære|🔪|2;Datamaskin|Tastatur|💻|2;Komfyr|Varm|🔥|2;Håndkle|Tørke|🧺|2;Dyne|Varm|🛌|2;Blomsterpotte|Jord|🪴|2;Mikrobølgeovn|Varme|♨️|3;Oppvaskmaskin|Kopper|🍽️|3;Garasje|Bil|🚗|3;Loft|Oppe|🏠|3;Gardin|Vindu|🪟|3;Hylle|Ting|📦|2;Skap|Klær|🗄️|2;Fjernkontroll|Knapper|🎛️|2;Søppelbøtte|Søppel|🗑️|2;Kjeller|Under|🔦|3;Brannalarm|Pip|🚨|3;Radiator|Varm|🌡️|3",
+ "Leker":"Ball|Sparke|⚽|1;Lego|Bygge|🧱|1;Dukke|Kjole|🪆|1;Bamse|Kose|🧸|1;Sparkesykkel|Hjul|🛴|1;Trampoline|Hoppe|🤸|1;Sykkel|Hjul|🚲|1;Huske|Frem og tilbake|🎠|1;Sklie|Ned|🛝|1;Ballong|Luft|🎈|1;Fargestifter|Tegne|🖍️|1;Papirdrage|Vind|🪁|2;Puslespill|Biter|🧩|2;Kortstokk|Spill|🃏|2;Brettspill|Terning|🎲|2;Såpebobler|Blåse|🫧|2;Jojo|Snor|🪀|3;Slim|Klissete|🟢|3;Vannpistol|Sprute|💦|3;Hoppetau|Hoppe|🪢|3;Robot|Metall|🤖|1;Lekebil|Hjul|🏎️|1;Gjemsel|Telle|🙈|1;Sisten|Løpe|🏃|1;Snøball|Kaste|⚪|1;Leire|Forme|🏺|2;Togbane|Skinner|🚂|2;Skateboard|Hjul|🛹|2;Gyngehest|Gynge|🐎|2;Kritt|Tegne|✏️|2;Lekehus|Inne|🏠|2;Videospill|Skjerm|🎮|2;Perler|Mønster|📿|2;Domino|Brikker|🀄|3;Sjakk|Konge|♟️|3;Fjernstyrt bil|Kontroll|🎮|3;Lekekjøkken|Lage mat|🍳|2;Paradis|Hoppe|🔢|2;Snurrebass|Snurre|🌀|3;Tautrekking|Dra|🪢|3;Strikkhopp|Hoppe|〰️|3",
+ "Steder":"Skole|Lærer|🏫|1;Barnehage|Små barn|🧒|1;Strand|Sand|🏖️|1;Sykehus|Syk|🏥|1;Butikk|Handle|🛒|1;Lekeplass|Leke|🛝|1;Kino|Film|🎬|1;Skog|Trær|🌲|1;Dyrehage|Dyr|🦓|1;Bibliotek|Bøker|📚|2;Svømmehall|Vann|🏊|2;Hytte|Ferie|🏡|2;Flyplass|Reise|🛫|2;Bondegård|Dyr|🚜|2;Bursdagsfest|Gaver|🥳|2;Tivoli|Moro|🎡|2;Slott|Konge|🏰|3;Museum|Gammelt|🏛️|3;Fyrtårn|Lys|🗼|3;Campingplass|Telt|⛺|3;Park|Gress|🌳|1;Badeland|Sklie|💦|1;Fotballbane|Gress|🥅|1;Akebakke|Snø|🛷|1;Kirke|Klokker|⛪|2;Bakeri|Brød|🥖|2;Restaurant|Meny|🍽️|2;Hotell|Rom|🏨|2;Skøytebane|Is|⛸️|2;Akvarium|Fisk|🐠|2;Brannstasjon|Rød bil|🚒|2;Politistasjon|Blålys|🚓|2;Øy|Hav|🏝️|2;Kjøpesenter|Butikker|🏬|2;Ørken|Sand|🏜️|3;Jungel|Lianer|🌴|3;Hule|Mørk|🕳️|3;Treningssenter|Vekter|🏋️|3;Bensinstasjon|Bil|⛽|2;Togstasjon|Perrong|🚉|2;Romstasjon|Stjerner|🛸|3;Bowlinghall|Kjegler|🎳|3",
+ "Yrker":"Lærer|Skole|🧑‍🏫|1;Lege|Syk|🧑‍⚕️|1;Brannmann|Stige|🧑‍🚒|1;Politi|Blålys|👮|1;Kokk|Mat|🧑‍🍳|1;Bonde|Traktor|🧑‍🌾|1;Tannlege|Munn|🦷|1;Pilot|Himmel|🧑‍✈️|2;Frisør|Hår|💇|2;Bussjåfør|Ratt|🚌|2;Astronaut|Rommet|🧑‍🚀|2;Maler|Farger|🎨|2;Postbud|Brev|📮|2;Dyrlege|Dyr|🐾|2;Snekker|Hammer|🔨|2;Rørlegger|Vann|🔧|3;Bibliotekar|Bøker|📖|3;Fisker|Båt|🎣|3;Forsker|Lab|🔬|3;Konge|Krone|👑|3;Baker|Brød|🥖|1;Fotballspiller|Ball|⚽|1;Sanger|Mikrofon|🎤|1;Klovn|Nese|🤡|1;Sykepleier|Plaster|🩺|2;Mekaniker|Bil|🛠️|2;Skuespiller|Scene|🎭|2;Tryllekunstner|Hatt|🎩|2;Fotograf|Kamera|📷|2;Journalist|Avis|📰|3;Arkitekt|Tegning|📐|3;Programmerer|Kode|💻|3;Gartner|Blomster|🌷|3;Dommer|Fløyte|🟨|3;Kasserer|Kasse|🛒|2;Vaktmester|Nøkler|🔑|3;Søppeltømmer|Søppel|♻️|3;Soldat|Uniform|🪖|3",
  "Sport":"Fotball|Mål|⚽|1;Svømming|Vann|🏊|1;Ski|Snø|⛷️|1;Skøyter|Is|⛸️|1;Dans|Musikk|💃|1;Sykling|Hjul|🚴|1;Bading|Sommer|🩱|1;Håndball|Ball|🤾|2;Turn|Matte|🤸|2;Tennis|Racket|🎾|2;Hopping|Høyt|🎿|2;Basketball|Kurv|🏀|2;Karate|Belte|🥋|2;Ridning|Dyr|🏇|2;Golf|Hull|⛳|3;Bordtennis|Bord|🏓|3;Klatring|Vegg|🧗|3;Ishockey|Kølle|🏒|3;Løping|Fort|🏃|1;Volleyball|Nett|🏐|2;Boksing|Hansker|🥊|2;Snowboard|Brett|🏂|2;Langrenn|Staver|⛷️|2;Badminton|Fjærball|🏸|2;Rulleskøyter|Hjul|🛼|2;Bryting|Matte|🤼|3;Bueskyting|Pil|🏹|3;Surfing|Bølger|🏄|3;Seiling|Vind|⛵|3;Roing|Årer|🚣|3;Skiskyting|Blink|🎯|3;Fekting|Sverd|🤺|3;Yoga|Puste|🧘|3",
- "Natur":"Sol|Varm|☀️|1;Regn|Paraply|🌧️|1;Snø|Vinter|❄️|1;Regnbue|Farger|🌈|1;Tre|Blader|🌳|1;Blomst|Bie|🌸|1;Månen|Natt|🌙|1;Stjerne|Himmel|⭐|1;Hav|Bølger|🌊|1;Sky|Himmel|☁️|1;Vulkan|Varm|🌋|2;Lyn|Torden|⚡|2;Fjell|Høyt|⛰️|2;Innsjø|Bade|🏞️|2;Vind|Blåse|🌬️|2;Stein|Hard|🪨|2;Nordlys|Grønt|🌌|3;Foss|Vann|💧|3;Tåke|Grå|🌫️|3;Sopp|Skog|🍄|3;Gress|Grønt|🌱|1;Høst|Blader|🍁|1;Vår|Blomster|🌷|1;Sommer|Varmt|😎|1;Vinter|Kaldt|☃️|1;Jorda|Planet|🌍|2;Istapp|Kald|🧊|2;Kongle|Gran|🌲|2;Elv|Renner|🏞️|2;Storm|Vind|🌪️|2;Planet|Rommet|🪐|2;Kaktus|Pigger|🌵|2;Palme|Varmt|🌴|2;Isbre|Fjell|🏔️|3;Tornado|Snurrer|🌪️|3;Komet|Hale|☄️|3;Hagl|Iskorn|🌨️|3;Eik|Tre|🌳|3",
- "Kjøretøy":"Bil|Vei|🚗|1;Buss|Holdeplass|🚌|1;Tog|Skinner|🚆|1;Fly|Vinger|✈️|1;Båt|Vann|⛵|1;Traktor|Gård|🚜|1;Brannbil|Rød|🚒|1;Ambulanse|Sykehus|🚑|1;Helikopter|Propell|🚁|2;Rakett|Rommet|🚀|2;Gravemaskin|Grave|🏗️|2;Trikk|By|🚋|2;Motorsykkel|Hjelm|🏍️|2;Søppelbil|Søppel|🗑️|2;Ubåt|Under vann|🤿|3;Luftballong|Kurv|🎈|3;Kajakk|Padle|🛶|3;Taubane|Fjell|🚡|3;Lastebil|Stor|🚚|1;Politibil|Blålys|🚓|1;Barnevogn|Baby|👶|1;Taxi|Gul|🚕|2;Ferje|Biler på båt|⛴️|2;T-bane|Under bakken|🚇|2;Kano|Padle|🛶|2;Sportsbil|Rask|🏎️|2;Cruiseskip|Stort|🛳️|3;Snøscooter|Snø|🛷|3;Kranbil|Løfte|🏗️|3;Jetfly|Raskt|🛩️|3",
+ "Natur":"Sol|Varm|☀️|1;Regn|Paraply|🌧️|1;Snø|Vinter|❄️|1;Regnbue|Farger|🌈|1;Tre|Blader|🌳|1;Blomst|Bie|🌸|1;Månen|Natt|🌙|1;Stjerne|Himmel|⭐|1;Hav|Bølger|🌊|1;Sky|Himmel|☁️|1;Vulkan|Varm|🌋|2;Lyn|Torden|⚡|2;Fjell|Høyt|⛰️|2;Innsjø|Bade|🏞️|2;Vind|Blåse|🌬️|2;Stein|Hard|🪨|2;Nordlys|Grønt|🌌|3;Foss|Vann|💧|3;Tåke|Grå|🌫️|3;Sopp|Skog|🍄|3;Gress|Grønt|🌱|1;Høst|Blader|🍁|1;Vår|Blomster|🌷|1;Sommer|Varmt|😎|1;Vinter|Kaldt|☃️|1;Jorda|Planet|🌍|2;Istapp|Kald|🧊|2;Kongle|Gran|🌲|2;Elv|Renner|🏞️|2;Storm|Vind|🌪️|2;Planet|Rommet|🪐|2;Kaktus|Pigger|🌵|2;Palme|Varmt|🌴|2;Isbre|Fjell|🏔️|3;Tornado|Snurrer|🌪️|3;Komet|Hale|☄️|3;Hagl|Iskorn|🌨️|3;Eik|Tre|🌳|3;Blad|Tre|🍃|1;Vannpytt|Hoppe i|💦|1;Solnedgang|Kveld|🌅|2;Frost|Kaldt|🥶|2;Dugg|Morgen|💧|3;Bjørk|Hvit stamme|🌳|3",
+ "Kjøretøy":"Bil|Vei|🚗|1;Buss|Holdeplass|🚌|1;Tog|Skinner|🚆|1;Fly|Vinger|✈️|1;Båt|Vann|⛵|1;Traktor|Gård|🚜|1;Brannbil|Rød|🚒|1;Ambulanse|Sykehus|🚑|1;Helikopter|Propell|🚁|2;Rakett|Rommet|🚀|2;Gravemaskin|Grave|🏗️|2;Trikk|By|🚋|2;Motorsykkel|Hjelm|🏍️|2;Søppelbil|Søppel|🗑️|2;Ubåt|Under vann|🤿|3;Luftballong|Kurv|🎈|3;Kajakk|Padle|🛶|3;Taubane|Fjell|🚡|3;Lastebil|Stor|🚚|1;Politibil|Blålys|🚓|1;Barnevogn|Baby|👶|1;Taxi|Gul|🚕|2;Ferje|Biler på båt|⛴️|2;T-bane|Under bakken|🚇|2;Kano|Padle|🛶|2;Sportsbil|Rask|🏎️|2;Cruiseskip|Stort|🛳️|3;Snøscooter|Snø|🛷|3;Kranbil|Løfte|🏗️|3;Jetfly|Raskt|🛩️|3;Rullestol|Hjul|♿|2;Varebil|Pakker|🚐|3;Tandemsykkel|To seter|🚲|3;Hest og vogn|Kusk|🐴|3",
  "Jul":"Nisse|Skjegg|🎅|1;Juletre|Pynt|🎄|1;Pepperkake|Bake|🍪|1;Snømann|Gulrot|⛄|1;Reinsdyr|Slede|🦌|1;Gave|Pakke|🎁|1;Kjelke|Bakke|🛷|1;Lys|Flamme|🕯️|1;Adventskalender|Luker|📅|2;Julekule|Pynt|🔴|2;Engel|Vinger|👼|2;Julestrømpe|Henge|🧦|2;Bjelle|Lyd|🔔|2;Julenek|Fugler|🌾|3;Marsipan|Søt|🐷|3;Julesang|Synge|🎶|1;Nisselue|Rød|🎅|1;Julebrus|Brus|🥤|1;Juleaften|24. desember|🎄|1;Ribbe|Middag|🍖|2;Glitter|Glinser|✨|2;Julekort|Post|💌|2;Snøfnugg|Hvitt|❄️|2;Pepperkakehus|Bake|🏠|2;Mandel|Grøt|🌰|3;Krybbe|Stall|🐑|3;Julestjerne|Rød blomst|🌺|3;Lefse|Smør|🫓|3;Pinnekjøtt|Middag|🍖|3;Pakkelapp|Navn|🏷️|3;Nøtteknekker|Nøtter|🥜|3",
- "Klær":"Bukse|Ben|👖|1;Genser|Varm|🧶|1;T-skjorte|Sommer|👕|1;Kjole|Fin|👗|1;Sokker|Føtter|🧦|1;Sko|Føtter|👟|1;Lue|Hode|🧢|1;Votter|Hender|🧤|1;Skjerf|Hals|🧣|1;Jakke|Ute|🧥|1;Støvler|Gjørme|👢|1;Pysjamas|Natt|🌙|1;Regntøy|Pytt|🧥|2;Badebukse|Basseng|🩳|2;Shorts|Sommer|🩳|2;Briller|Se|👓|2;Solbriller|Sol|🕶️|2;Hatt|Hode|🎩|2;Belte|Bukse|🪢|2;Sekk|Bære|🎒|2;Kostyme|Utkledning|🦸|2;Skjorte|Knapper|👔|2;Tøfler|Inne|🥿|2;Joggesko|Løpe|👟|2;Lommebok|Penger|👛|3;Hettegenser|Hette|🧥|3;Smykke|Glinser|💍|3;Sløyfe|Pynt|🎀|3",
+ "Klær":"Bukse|Ben|👖|1;Genser|Varm|🧶|1;T-skjorte|Sommer|👕|1;Kjole|Fin|👗|1;Sokker|Føtter|🧦|1;Sko|Føtter|👟|1;Lue|Hode|🧢|1;Votter|Hender|🧤|1;Skjerf|Hals|🧣|1;Jakke|Ute|🧥|1;Støvler|Gjørme|👢|1;Pysjamas|Natt|🌙|1;Regntøy|Pytt|🧥|2;Badebukse|Basseng|🩳|2;Shorts|Sommer|🩳|2;Briller|Se|👓|2;Solbriller|Sol|🕶️|2;Hatt|Hode|🎩|2;Belte|Bukse|🪢|2;Sekk|Bære|🎒|2;Kostyme|Utkledning|🦸|2;Skjorte|Knapper|👔|2;Tøfler|Inne|🥿|2;Joggesko|Løpe|👟|2;Lommebok|Penger|👛|3;Hettegenser|Hette|🧥|3;Smykke|Glinser|💍|3;Sløyfe|Pynt|🎀|3;Truse|Under|🩲|2;Slips|Pent|👔|3;Ullundertøy|Kaldt|🧦|3",
  "Kroppen":"Hode|Hatt|🙂|1;Nese|Lukte|👃|1;Øre|Høre|👂|1;Øye|Se|👁️|1;Munn|Spise|👄|1;Tann|Bite|🦷|1;Hånd|Vinke|✋|1;Fot|Sko|🦶|1;Hår|Kam|💇|1;Arm|Lang|💪|1;Mage|Mat|😋|1;Finger|Ti|☝️|1;Kne|Bøye|🦵|2;Albue|Arm|💪|2;Tunge|Smak|👅|2;Tå|Fot|🦶|2;Hjerte|Banker|❤️|2;Hjerne|Tenke|🧠|2;Rygg|Bak|🔙|2;Skjegg|Barbere|🧔|3;Navle|Mage|⭕|3;Skulder|Arm|🤷|3;Lunger|Puste|🫁|3;Skjelett|Bein|💀|3;Øyenbryn|Over øyet|🤨|3;Kinn|Rødt|😊|3",
  "Fantasi":"Drage|Ild|🐉|1;Enhjørning|Horn|🦄|1;Troll|Skog|🧌|1;Prinsesse|Krone|👸|1;Prins|Hest|🤴|1;Heks|Kost|🧙‍♀️|1;Spøkelse|Hvitt|👻|1;Havfrue|Hale|🧜‍♀️|1;Superhelt|Kappe|🦸|1;Pirat|Skatt|🏴‍☠️|1;Dinosaur|Gammel|🦕|1;Trollmann|Tryllestav|🧙|2;Romvesen|Grønn|👽|2;Skattekiste|Gull|💰|2;Tryllestav|Magi|🪄|2;Kjempe|Stor|🦍|2;Dverg|Liten|⛏️|2;Fe|Vinger|🧚|2;Monster|Skummelt|👾|2;Ridder|Rustning|🛡️|2;Sverd|Ridder|🗡️|2;Alv|Spisse ører|🧝|3;Vampyr|Tenner|🧛|3;Mumie|Bandasjer|🧟|3;Flyvende teppe|Flyr|🪄|3;Varulv|Fullmåne|🐺|3;Krystallkule|Spå|🔮|3;Tidsmaskin|Fortid|⏳|3",
  "Musikk":"Gitar|Strenger|🎸|1;Piano|Tangenter|🎹|1;Tromme|Slå|🥁|1;Hodetelefoner|Ører|🎧|1;Fiolin|Bue|🎻|2;Trompet|Blåse|🎺|2;Fløyte|Blåse|🪈|2;Mikrofon|Synge|🎤|2;Xylofon|Pinner|🎼|2;Konsert|Publikum|🎫|2;Høyttaler|Lyd|🔊|2;Tamburin|Rasle|🪇|2;Saksofon|Jazz|🎷|3;Munnspill|Munn|🎶|3;Kor|Synge sammen|🎶|3;Rap|Rim|🎙️|3;Dirigent|Pinne|🎼|3;Trekkspill|Belg|🪗|3;Harpe|Strenger|🪕|3;Noter|Lese musikk|🎼|3;Ukulele|Små strenger|🪕|3",
- "Skole":"Blyant|Skrive|✏️|1;Viskelær|Fjerne|🧽|1;Bok|Lese|📖|1;Tavle|Kritt|🟩|1;Linjal|Måle|📏|1;Saks|Klippe|✂️|1;Lim|Klissete|🧴|1;Matpakke|Lunsj|🥪|1;Friminutt|Ute|🔔|1;Lekser|Hjemme|📝|1;Sommerferie|Fri|🏖️|1;Pult|Sitte|🪑|2;Gymsal|Ball|🏐|2;Klasserom|Elever|🏫|2;Kalkulator|Regne|🧮|2;Globus|Jorda|🌐|2;Rektor|Sjef|🧑‍💼|2;Mattebok|Tall|🔢|2;Pennal|Blyanter|✏️|2;Prøve|Svar|💯|2;Skolebuss|Gul|🚌|2;Tusj|Tegne|🖊️|2;Diktat|Skrive ned|📝|3;Timeplan|Fag|🗓️|3;Mikroskop|Forstørre|🔬|3"
+ "Skole":"Blyant|Skrive|✏️|1;Viskelær|Fjerne|🧽|1;Bok|Lese|📖|1;Tavle|Kritt|🟩|1;Linjal|Måle|📏|1;Saks|Klippe|✂️|1;Lim|Klissete|🧴|1;Matpakke|Lunsj|🥪|1;Friminutt|Ute|🔔|1;Lekser|Hjemme|📝|1;Sommerferie|Fri|🏖️|1;Pult|Sitte|🪑|2;Gymsal|Ball|🏐|2;Klasserom|Elever|🏫|2;Kalkulator|Regne|🧮|2;Globus|Jorda|🌐|2;Rektor|Sjef|🧑‍💼|2;Mattebok|Tall|🔢|2;Pennal|Blyanter|✏️|2;Prøve|Svar|💯|2;Skolebuss|Gul|🚌|2;Tusj|Tegne|🖊️|2;Diktat|Skrive ned|📝|3;Timeplan|Fag|🗓️|3;Mikroskop|Forstørre|🔬|3",
+ "Havet":"Krabbe|Klør|🦀|1;Hummer|Rød|🦞|2;Reke|Rosa|🦐|1;Sjøstjerne|Fem armer|⭐|1;Manet|Brenner|🪼|1;Torsk|Fisk|🐟|2;Makrell|Fisk|🐟|3;Sjøhest|Krøll|🐴|2;Kråkebolle|Pigger|🟣|3;Tang|Glatt|🌿|2;Skjell|Strand|🐚|1;Bølge|Hav|🌊|1;Sandslott|Bygge|🏰|1;Korallrev|Farger|🪸|3;Rokke|Flat|🐟|3;Ål|Glatt|🐍|3;Hvalross|Støttenner|🦭|3;Oter|Leker|🦦|3;Brygge|Båt|⚓|2;Livbøye|Redde|🛟|2;Anker|Tungt|⚓|2;Skattekart|Kryss|🗺️|2;Fiskegarn|Fange|🎣|3;Dykker|Under vann|🤿|2;Snorkel|Puste|🤿|2;Svømmeføtter|Svømme|🦆|2;Perle|Skjell|🦪|3;Blåskjell|Blå|🦪|3;Fjære|Lavvann|🏖️|3",
+ "Fugler":"Måke|Strand|🐦|1;Ørn|Stor|🦅|1;Kråke|Svart|🐦‍⬛|1;Spurv|Liten|🐦|2;Due|By|🕊️|1;Svane|Hvit|🦢|1;Gås|Gakker|🪿|1;Stork|Babyer|🐦|2;Hakkespett|Banker|🐦|2;Kolibri|Bitteliten|🐦|3;Struts|Løper|🐦|2;Pelikan|Nebb|🐦|3;Skjære|Skinnende|🐦|3;Meis|Fuglebrett|🐦|3;Rødstrupe|Rødt bryst|🐦|3;Lunde|Fargerik nebb|🐧|3;Fuglerede|Egg|🪺|1;Fuglekasse|Hull|🏠|2;Fjær|Lett|🪶|1;Nebb|Munn|🐤|2;Kalkun|Thanksgiving|🦃|2;Hane|Kykeliky|🐓|1;Ravn|Svart|🐦‍⬛|3;Gjøk|Klokke|🐦|3;Falk|Rask|🦅|3;Tukan|Stort nebb|🐦|3",
+ "Insekter":"Mygg|Stikker|🦟|1;Flue|Summer|🪰|1;Veps|Stikker|🐝|1;Gresshoppe|Hopper|🦗|2;Øyenstikker|Vinger|🪽|2;Larve|Blir sommerfugl|🐛|1;Meitemark|Jord|🪱|1;Bille|Skall|🪲|2;Siriss|Synger|🦗|3;Flått|Biter|🕷️|3;Humle|Tykk|🐝|2;Møll|Lys|🦋|3;Tusenbein|Mange ben|🐛|2;Skorpion|Stikk|🦂|3;Kakerlakk|Ekkel|🪳|3;Spindelvev|Nett|🕸️|2;Maurtue|Haug|🐜|2;Kokong|Inni|🐛|3;Ildflue|Lyser|✨|3;Vannløper|Går på vann|🦟|3;Bladlus|Grønn|🐛|3",
+ "Verktøy":"Hammer|Spiker|🔨|1;Spiker|Hammer|📌|1;Skrutrekker|Skrue|🪛|2;Sag|Tre|🪚|1;Drill|Hull|🔩|2;Nebbtang|Klype|🔧|3;Målebånd|Måle|📏|2;Vater|Boble|📐|3;Stige|Klatre|🪜|1;Skiftenøkkel|Mutter|🔧|3;Lommelykt|Mørke|🔦|1;Teip|Klebe|🩹|1;Skrue|Snurre|🔩|2;Pensel|Maling|🖌️|1;Hjulbår|Trille|🛒|2;Spade|Grave|⛏️|1;Rive|Løv|🍂|2;Vannkanne|Blomster|🚿|1;Hagesaks|Klippe|✂️|3;Øks|Ved|🪓|2;Verktøykasse|Mye rart|🧰|2;Tommestokk|Brette|📏|3;Tau|Knute|🪢|2;Magnet|Trekker|🧲|2;Sandpapir|Glatt|🟫|3",
+ "Kjøkken":"Kjele|Koke|🍲|1;Stekepanne|Steke|🍳|1;Visp|Pisk|🥄|2;Sleiv|Suppe|🥄|3;Ovn|Varm|🔥|1;Vannkoker|Te|🫖|2;Brødrister|Toast|🍞|2;Mikser|Kakedeig|🎂|2;Kjevle|Deig|🪵|3;Rivjern|Ost|🧀|3;Ostehøvel|Skive|🧀|2;Tekanne|Te|🫖|2;Glass|Drikke|🥛|1;Serviett|Tørke munnen|🧻|2;Forkle|Bake|👘|2;Grytelapp|Varm|🧤|3;Oppskrift|Lage mat|📖|2;Kakeform|Bake|🎂|3;Fryser|Is|🧊|2;Isbit|Kald|🧊|1;Matboks|Lunsj|🍱|1;Termos|Varm drikke|🫗|2;Sil|Hull|🍝|3;Salt|Hvit|🧂|1;Pepper|Krydder|🌶️|2;Ketchup|Pølse|🍅|1;Sukker|Søtt|🍬|1;Mel|Bake|🌾|2;Smør|Brødskive|🧈|1;Kaffetrakter|Kaffe|☕|3",
+ "Eventyr":"Askeladden|Smart|🧒|1;Bukkene Bruse|Bro|🐐|1;Rødhette|Ulv|🧺|1;Tornerose|Sover|🌹|2;Askepott|Glassko|👠|1;Snøhvit|Eple|🍎|1;Hans og Grete|Pepperkakehus|🍬|2;Gullhår|Grøt|🐻|2;Pinocchio|Nese|🤥|2;Peter Pan|Flyr|🧚|2;Aladdin|Lampe|🪔|2;Robin Hood|Pil og bue|🏹|3;Tommeliten|Liten|👣|3;Den stygge andungen|Svane|🦢|3;Keiserens nye klær|Usynlig|👑|3;Ånden i lampen|Ønsker|🧞|2;Pepperkakemann|Løper|🍪|2;Trollspeil|Speil|🪞|3;Bønnestengel|Kjempe|🌱|3;Prinsessen på erten|Madrass|🛏️|3;Den lille røde høna|Brød|🐔|3",
+ "Rommet":"Mars|Rød planet|🔴|2;Jupiter|Størst|🪐|3;Saturn|Ringer|🪐|2;Melkeveien|Stjerner|🌌|3;Teleskop|Se langt|🔭|2;Romskip|Fly|🛸|1;Romdrakt|Hjelm|🧑‍🚀|2;Satellitt|Går rundt|🛰️|3;Meteor|Faller|☄️|3;Sort hull|Suger|⚫|3;Ufo|Romvesen|🛸|1;Krater|Hull|🌑|3;Stjernebilde|Mønster|✨|3;Vektløs|Svever|🧑‍🚀|3;Asteroide|Stein|🪨|3;Galakse|Mange stjerner|🌌|3;Nordstjernen|Peker nord|⭐|3;Venus|Varmest|🟠|3;Månebil|Kjøre på månen|🚙|3;Romferje|Lander|🚀|3",
+ "Farger og former":"Rød|Jordbær|🔴|1;Blå|Himmel|🔵|1;Gul|Sol|🟡|1;Grønn|Gress|🟢|1;Rosa|Gris|🩷|1;Lilla|Plomme|🟣|1;Svart|Natt|⚫|1;Hvit|Snø|⚪|1;Oransje|Appelsin|🟠|1;Brun|Sjokolade|🟤|1;Sirkel|Rund|⭕|1;Firkant|Fire sider|🟥|1;Trekant|Tre sider|🔺|1;Pil|Peker|➡️|2;Sekskant|Bikube|⬡|3;Oval|Egg|🥚|2;Prikk|Liten|•|2;Stripe|Sebra|🦓|2;Gull|Skinner|🥇|2;Sølv|Grå|🥈|2;Diamant|Glitrer|💎|2;Spiral|Snurr|🌀|3",
+ "Følelser":"Glad|Smil|😀|1;Lei seg|Tårer|😢|1;Sint|Rød i ansiktet|😠|1;Redd|Skummelt|😨|1;Overrasket|Wow|😮|1;Sjenert|Gjemmer seg|🙈|2;Trøtt|Gjesper|😴|1;Sulten|Mage|🤤|1;Kjeder seg|Ingenting å gjøre|😑|2;Stolt|Klarte det|😌|2;Forelsket|Hjerter|😍|2;Flau|Rødme|😳|2;Spent|Gleder seg|🤩|2;Rolig|Puste|😌|2;Sjalu|Vil ha|😒|3;Nervøs|Sommerfugler i magen|😬|3;Fornøyd|Bra|🙂|2;Ensom|Alene|🥺|3;Modig|Tør|🦁|2;Forvirret|Skjønner ikke|😵‍💫|3;Skuffet|Ikke som håpet|😞|3;Takknemlig|Takk|🙏|3",
+ "Bursdag":"Bursdagslys|Blåse ut|🕯️|1;Bursdagssang|Hurra|🎶|1;Invitasjon|Kom!|💌|2;Partyhatt|Spiss|🥳|1;Godtepose|Godteri|🍬|1;Konfetti|Kaste|🎊|1;Pinjata|Slå|🪅|2;Fiskedam|Premie|🎣|2;Stoleleken|Musikk|🪑|2;Brus|Bobler|🥤|1;Gavepapir|Pakke inn|🎁|2;Bursdagskort|Skrive|💌|2;Pakkeleken|Terning|🎲|3;Vimpler|Henge opp|🎏|3;Bursdagskrone|Hode|👑|2;Hoppeslott|Hoppe|🏰|1;Ansiktsmaling|Ansikt|🎨|2;Ballongdyr|Vri|🎈|3;Bursdagsbarn|Gratulerer|🎂|2;Selskapsleker|Leke|🎉|3",
+ "Ferie og sommer":"Telt|Sove ute|⛺|1;Sovepose|Varm|🛌|2;Grill|Pølser|🔥|1;Bobil|Kjøre|🚐|2;Solkrem|Brent|🧴|1;Badeball|Strand|🏐|1;Luftmadrass|Flyte|🛟|2;Hengekøye|Gynge|🪢|2;Bål|Ved|🔥|1;Krabbefiske|Brygge|🦀|2;Sandkasse|Bøtte og spade|🪣|1;Vannballong|Sprekke|🎈|1;Isbil|Musikk|🍦|1;Kart|Finne veien|🗺️|2;Kompass|Nord|🧭|3;Koffert|Pakke|🧳|1;Pass|Reise|🛂|3;Flybillett|Fly|🎫|3;Fisketur|Stang|🎣|2;Fiskestang|Snøre|🎣|1;Fottur|Gå|🥾|2;Myggstikk|Klø|🦟|2;Solbrent|Rød|🥵|3;Badebrygge|Hoppe uti|🏊|2;Jordbærtur|Plukke|🍓|3",
+ "Vinter":"Snøskuffe|Måke|❄️|1;Brøytebil|Vei|🚜|2;Iglo|Snøhus|🛖|2;Snøengel|Ligge|😇|1;Snølykt|Lys|🏮|3;Varm kakao|Krem|☕|1;Snøhule|Grave|🕳️|2;Rattkjelke|Ratt|🛷|3;Hoppbakke|Hoppe|🎿|2;Skiheis|Opp|🚠|2;Isfiske|Hull i isen|🎣|3;Sparkstøtting|Sparke|🛷|3;Brodder|Glatt|🥾|3;Peis|Varm|🔥|2;Vinterferie|Fri|🏔️|2;Snøstorm|Vind|🌨️|2;Termometer|Grader|🌡️|2;Skiløype|Spor|⛷️|2;Ullsokker|Varme føtter|🧦|1;Skiskole|Lære|⛷️|2;Snøkrystall|Mønster|❄️|3",
+ "Bondegården":"Låve|Høy|🏚️|2;Fjøs|Kuer|🐄|2;Høy|Tørt gress|🌾|1;Silo|Høy|🏭|3;Hønsehus|Egg|🐔|2;Gjerde|Inngjerdet|🚧|1;Melkespann|Melk|🥛|3;Kalv|Ku|🐄|1;Føll|Hest|🐴|2;Lam|Sau|🐑|1;Kje|Geit|🐐|3;Smågris|Rosa|🐖|1;Gårdshund|Vakt|🐕|2;Skurtresker|Korn|🚜|3;Fugleskremsel|Skremme|🧑‍🌾|2;Høygaffel|Stikke|🔱|3;Hestesko|Lykke|🧲|2;Stall|Hest|🐎|2;Kornåker|Gul|🌾|3;Potetåker|Grave|🥔|3",
+ "Hobbyer":"Strikking|Pinner|🧶|2;Baking|Kake|🧁|1;Fiske|Fisk|🎣|1;Lesing|Bok|📚|1;Fotografering|Bilder|📷|2;Hagearbeid|Plante|🌱|2;Origami|Brette|🦢|3;Modellbygging|Lim|✈️|3;Teater|Scene|🎭|2;Speider|Bål|⛺|2;Korps|Marsjere|🥁|2;Kryssord|Ruter|✏️|3;Frimerker|Samle|📮|3;Fuglekikking|Kikkert|🔭|3;Matlaging|Kjøkken|🧑‍🍳|2;Snekring|Tre|🪚|3;Maling|Pensel|🎨|1;Keramikk|Leire|🏺|3;Steinsamling|Steiner|🪨|3;Hekling|Garn|🧶|3;Sying|Nål|🪡|2;Tegning|Blyant|✏️|1",
+ "Teknologi":"Nettbrett|Skjerm|📱|1;Kamera|Bilde|📷|1;Lader|Strøm|🔌|1;Internett|Nett|🌐|2;Datamus|Klikke|🖱️|2;Tastatur|Taster|⌨️|2;Skriver|Papir|🖨️|2;Spillkonsoll|Kontroll|🎮|2;Smartklokke|Arm|⌚|3;Robotstøvsuger|Kjører selv|🤖|3;Lyspære|Lys|💡|2;Batteri|Strøm|🔋|1;Ledning|Kabel|🔌|2;Selfie|Bilde av meg|🤳|2;Video|Film|📹|1;Melding|Skrive|💬|2;E-post|Brev|📧|3;App|Mobil|📲|2;Passord|Hemmelig|🔐|3;Skjermtid|For lenge|⏱️|3;Strømbrudd|Mørkt|🔦|3;Solcelle|Sol|☀️|3;Drone|Flyr|🚁|2;VR-briller|Virtuelt|🥽|3",
+ "Verden":"Norge|Flagg|🇳🇴|1;Sverige|Naboland|🇸🇪|1;Danmark|Naboland|🇩🇰|1;Afrika|Løver|🌍|2;Pyramide|Egypt|🔺|2;Eiffeltårnet|Paris|🗼|2;Kina|Mur|🇨🇳|2;Amerika|Langt unna|🇺🇸|2;Nordpolen|Is|🧊|2;Sydpolen|Pingviner|🐧|3;Australia|Kenguru|🇦🇺|2;Italia|Pizza|🇮🇹|2;Spania|Sol|🇪🇸|2;Japan|Sushi|🇯🇵|2;Island|Vulkaner|🇮🇸|3;Oslo|Hovedstad|🏙️|1;Bergen|Regn|🌧️|2;Lofoten|Fiske|🏝️|3;London|Big Ben|🇬🇧|3;Hawaii|Surfing|🌺|3;Kinesiske mur|Lang|🧱|3;Regnskog|Jungel|🌳|3",
+ "Hus og hage":"Hage|Blomster|🏡|1;Plen|Gress|🌱|1;Gressklipper|Bråk|🚜|2;Hekk|Busk|🌳|2;Terrasse|Ute|🪑|2;Balkong|Utenfor vinduet|🏢|2;Vannslange|Spyle|💦|1;Fuglebrett|Mat|🐦|2;Hagebenk|Sitte|🪑|2;Drivhus|Glass|🪴|3;Kompost|Matrester|♻️|3;Kjøkkenhage|Grønnsaker|🥕|3;Epletre|Epler|🍎|1;Bod|Sykler|🛖|2;Hageslange|Vanne|🚿|2;Hagemøbler|Sitte ute|🪑|3;Søppeldunk|Søppel|🗑️|2;Hagenisse|Lue|🧙|3;Blomsterbed|Blomster|🌷|2",
+ "Sirkus og tivoli":"Sirkus|Telt|🎪|1;Akrobat|Salto|🤸|2;Sjonglør|Baller|🤹|2;Linedanser|Tau|🎪|3;Løvetemmer|Pisk|🦁|3;Manesje|Sirkusring|⭕|3;Karusell|Rundt|🎠|1;Berg-og-dal-bane|Fort|🎢|1;Radiobil|Kollidere|🚗|2;Pariserhjul|Høyt|🎡|2;Spøkelseshus|Skummelt|👻|2;Lykkehjul|Snurre|🎡|3;Sirkustelt|Stort|🎪|2;Stylteløper|Høy|🦒|3;Kanonkule|Skytes ut|💥|3;Klovnenese|Rød|🔴|2;Trylleshow|Magi|🎩|2;Ballongselger|Ballonger|🎈|2",
+ "Aktiviteter":"Sove|Seng|😴|1;Spise|Mat|🍽️|1;Løpe|Fort|🏃|1;Hoppe|Høyt|🦘|1;Svømme|Vann|🏊|1;Synge|Sang|🎤|1;Danse|Musikk|💃|1;Gråte|Tårer|😭|1;Le|Morsomt|😂|1;Hviske|Stille|🤫|2;Rope|Høyt|📢|1;Klatre|Opp|🧗|1;Krype|Gulv|🐛|2;Nyse|Atsjo|🤧|2;Gjespe|Trøtt|🥱|2;Plystre|Lyd|😗|2;Vinke|Hei|👋|1;Klemme|Kos|🤗|1;Kaste|Ball|🤾|1;Fange|Ball|🧤|2;Sparke|Ball|⚽|1;Vaske|Såpe|🧽|2;Pusse tenner|Tannbørste|🪥|1;Skli|Ned|🛝|2;Snorke|Sove|😪|2;Hinke|Ett ben|🦩|3;Tulle|Moro|🤪|3"
 };
 const EGNE="Egne ord";
 const W={},INFO={};
@@ -360,7 +407,7 @@ function drawSetup(){
   $("allCats").textContent=kl.every(c=>S.cats.has(c))?"Fjern alle":"Velg alle";
   const e=egneOrd().length;$("egneInfo").textContent=e?e+(e===1?" eget ord":" egne ord")+(S.cats.has(EGNE)?" er med i spillet.":" – velg «Egne ord» over for å bruke dem."):"";
   document.querySelectorAll("#diff .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===S.diff));
-  $("diffInfo").textContent={lett:"Korte, kjente ord for de minste.",vanlig:"Litt av hvert.",vanskelig:"Vanskeligere ord, som «Astronaut» og «Nordlys».",alle:"Alle de 500 ordene, fra lette til vanskelige."}[S.diff];
+  $("diffInfo").textContent={lett:"Korte, kjente ord for de minste.",vanlig:"Litt av hvert.",vanskelig:"Vanskeligere ord, som «Astronaut» og «Nordlys».",alle:"Alle de 1000 ordene, fra lette til vanskelige."}[S.diff];
   $("hint").checked=S.hint;$("clue").checked=S.clue;$("vote").checked=S.vote;
   document.querySelectorAll("#mode .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===S.mode));
   $("modeTid").hidden=S.mode!=="tid";$("modeRunder").hidden=S.mode!=="runder";
@@ -567,7 +614,7 @@ function finish(impVant,hvorfor,gjettet){
   $("score").innerHTML=liste.map(n=>`<div><span>${esc(n)}</span><span>${vinnere.includes(n)?`<em>+${pluss}</em>`:""}<b>${POENG[n]||0}</b></span></div>`).join("");
   show("s-res");feire(impVant);
 }
-$("nullstill").onclick=()=>{POENG={};skriv("imp-poeng",POENG);$("score").querySelectorAll("b").forEach(b=>b.textContent="0");$("score").querySelectorAll("em").forEach(e=>e.remove())};
+
 function feire(impVant){
   const a=ac();
   if(a){if(impVant)[392,370,349,330].forEach((f,i)=>tone(a,f,i*.22,.3,.2,"triangle"));else[523,659,784,1047].forEach((f,i)=>tone(a,f,i*.13,i===3?.6:.25,.2,"triangle"))}
@@ -583,6 +630,42 @@ function feire(impVant){
     if(t-t0<3200)requestAnimationFrame(steg);else{c.clearRect(0,0,innerWidth,innerHeight);cv.hidden=true}
   })(t0);
 }
+
+// Poeng i eget vindu
+function poengListe(){
+  const navn=[...new Set([...Array(S.players).keys()].map(nameOf).concat(Object.keys(POENG)))].filter(n=>POENG[n]||[...Array(S.players).keys()].map(nameOf).includes(n));
+  navn.sort((a,b)=>(POENG[b]||0)-(POENG[a]||0));
+  const topp=Math.max(0,...navn.map(n=>POENG[n]||0));
+  $("poengListe").innerHTML=Object.keys(POENG).length?navn.map(n=>`<div class="${topp&&(POENG[n]||0)===topp?"forst":""}"><span>${esc(n)}</span><b>${POENG[n]||0}</b></div>`).join(""):`<p class="tom">Ingen poeng ennå. Spill en runde!</p>`;
+}
+const aapne=d=>{try{d.showModal()}catch(e){d.setAttribute("open","")}};
+const lukk=d=>{try{d.close()}catch(e){d.removeAttribute("open")}};
+document.addEventListener("click",e=>{if(e.target.closest("[data-poeng]")){poengListe();aapne($("poengDlg"))}});
+$("poengLukk").onclick=()=>lukk($("poengDlg"));
+let nullBekreft=false;
+$("poengNull").onclick=()=>{
+  if(!nullBekreft){nullBekreft=true;$("poengNull").textContent="Trykk igjen for å nullstille";return}
+  nullBekreft=false;$("poengNull").textContent="Nullstill poengene";
+  POENG={};skriv("imp-poeng",POENG);poengListe();
+  $("score").querySelectorAll("b").forEach(b=>b.textContent="0");$("score").querySelectorAll("em").forEach(e=>e.remove());
+};
+$("poengDlg").addEventListener("close",()=>{nullBekreft=false;$("poengNull").textContent="Nullstill poengene"});
+for(const d of["poengDlg","resettDlg"])$(d).addEventListener("click",e=>{if(e.target===$(d))lukk($(d))});
+
+// Nullstill
+let altBekreft=false;
+const ferdig=t=>{$("rsInfo").textContent=t;drawSetup()};
+$("resett").onclick=()=>{altBekreft=false;$("rsAlt").textContent="Alt";$("rsInfo").textContent="«Alt» nullstiller poeng, brukte ord, navn, egne ord og alle innstillinger.";aapne($("resettDlg"))};
+$("rsLukk").onclick=()=>lukk($("resettDlg"));
+$("rsPoeng").onclick=()=>{POENG={};skriv("imp-poeng",POENG);ferdig("✓ Poengene er nullstilt.")};
+$("rsOrd").onclick=()=>{BRUKT=new Set();skriv("imp-brukt",[]);ferdig("✓ Alle ordene kan komme igjen.")};
+$("rsAlt").onclick=()=>{
+  if(!altBekreft){altBekreft=true;$("rsAlt").textContent="Trykk igjen for å nullstille alt";return}
+  for(const k of["imp-set","imp-poeng","imp-brukt"])try{localStorage.removeItem(k)}catch(e){}
+  Object.assign(S,{players:4,imps:1,cats:new Set(Object.keys(W)),hint:true,clue:false,mode:"fri",mins:3,rounds:2,names:[],diff:"vanlig",vote:true,egne:""});
+  POENG={};BRUKT=new Set();lastFirst="";$("egne").value="";
+  altBekreft=false;$("rsAlt").textContent="Alt";ferdig("✓ Alt er nullstilt.");
+};
 
 $("start").onclick=()=>{ac();if(!pool().length){$("poolInfo").textContent="Velg minst én kategori først";return}newRound()};
 $("again").onclick=()=>{ac();newRound()};
