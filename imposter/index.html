@@ -138,6 +138,10 @@ h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}
 .card{flex:1;min-height:320px;border:3px solid var(--line);border-radius:26px;box-shadow:0 6px 0 var(--line);background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:8px;user-select:none;-webkit-user-select:none}
 .card.word{background:var(--card);color:var(--ink)}
 .card.imp{background:var(--red);color:#fff}
+.card.meg{border-color:var(--red);outline:4px dashed var(--red);outline-offset:-14px}
+.card.meg .w{color:var(--red)}
+.card.meg svg{width:110px;height:auto}
+.card.meg .t b{color:var(--red)}
 .card .w{font-size:clamp(40px,13vw,64px);font-weight:800;line-height:1.05;overflow-wrap:anywhere}
 .card .t{font-size:20px;font-weight:600;opacity:.9}
 .card .emo{font-size:64px;line-height:1}
@@ -293,6 +297,7 @@ $("rMinus").onclick=()=>{if(S.rounds>1){S.rounds--;drawSetup();save()}};
 $("rPlus").onclick=()=>{if(S.rounds<5){S.rounds++;drawSetup();save()}};
 
 const show=id=>{document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)};
+const MASKE=`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M24 70c0-26 15-46 36-46s36 20 36 46v34c0 4-4 6-7 3l-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6c-3 3-7 1-7-3z" fill="#ff4f3b" stroke="#1d1a2f" stroke-width="4" stroke-linejoin="round"/><rect x="34" y="48" width="52" height="22" rx="11" fill="#1d1a2f"/><circle cx="49" cy="59" r="5" fill="#fff"/><circle cx="71" cy="59" r="5" fill="#fff"/><circle cx="51" cy="60" r="2.3" fill="#1d1a2f"/><circle cx="73" cy="60" r="2.3" fill="#1d1a2f"/><path d="M50 84q10 6 20 0" stroke="#1d1a2f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
 const R={};let last="",lastFirst="",trekk=null;
 function newRound(){
   const cats=[...S.cats];
@@ -311,7 +316,7 @@ function drawPass(){
   $("prog").innerHTML=Array.from({length:S.players},(_,i)=>`<i class="${i<R.turn?"d":""}"></i>`).join("");
   const c=$("card");
   if(!R.open){c.className="card";c.innerHTML=`<div class="emo">👀</div><div class="w" style="font-size:34px">Trykk for å se</div><div class="t">Bare ${esc(nameOf(R.turn))} skal se!</div>`;$("next").hidden=true}
-  else if(R.imps.has(R.turn)){c.className="card word";c.innerHTML=`<div class="t">Du er</div><div class="w">IMPOSTER!</div><div class="t">${S.hint?"Kategori: <b>"+R.cat+"</b><br>":""}${S.clue?"Hint: <b>"+HINT[R.word]+"</b><br>":""}Lat som du vet ordet 🤫</div>`;$("next").hidden=false}
+  else if(R.imps.has(R.turn)){c.className="card word meg";c.innerHTML=`${MASKE}<div class="t">Du er</div><div class="w">IMPOSTER!</div><div class="t">Du vet <b>ikke</b> det hemmelige ordet.</div><div class="t">${S.hint?"Kategori: <b>"+R.cat+"</b><br>":""}${S.clue?"Hint: <b>"+HINT[R.word]+"</b><br>":""}Lat som du vet ordet 🤫</div>`;$("next").hidden=false}
   else{c.className="card word";c.innerHTML=`<div class="t">Det hemmelige ordet er</div><div class="w">${R.word}</div><div class="t">Kategori: ${R.cat}</div>`;$("next").hidden=false}
   $("next").textContent=R.turn===S.players-1?"Skjul – alle har sett":"Skjul og gi videre";
 }
