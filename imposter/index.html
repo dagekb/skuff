@@ -309,7 +309,7 @@ function drawPass(){
   $("prog").innerHTML=Array.from({length:S.players},(_,i)=>`<i class="${i<R.turn?"d":""}"></i>`).join("");
   const c=$("card");
   if(!R.open){c.className="card";c.innerHTML=`<div class="emo">👀</div><div class="w" style="font-size:34px">Trykk for å se</div><div class="t">Bare ${esc(nameOf(R.turn))} skal se!</div>`;$("next").hidden=true}
-  else if(R.imps.has(R.turn)){c.className="card imp";c.innerHTML=`<div class="t">Du er</div><div class="w">IMPOSTER!</div><div class="t">${S.hint?"Kategori: <b>"+R.cat+"</b><br>":""}${S.clue?"Hint: <b>"+HINT[R.word]+"</b><br>":""}Lat som du vet ordet 🤫</div>`;$("next").hidden=false}
+  else if(R.imps.has(R.turn)){c.className="card word";c.innerHTML=`<div class="t">Du er</div><div class="w">IMPOSTER!</div><div class="t">${S.hint?"Kategori: <b>"+R.cat+"</b><br>":""}${S.clue?"Hint: <b>"+HINT[R.word]+"</b><br>":""}Lat som du vet ordet 🤫</div>`;$("next").hidden=false}
   else{c.className="card word";c.innerHTML=`<div class="t">Det hemmelige ordet er</div><div class="w">${R.word}</div><div class="t">Kategori: ${R.cat}</div>`;$("next").hidden=false}
   $("next").textContent=R.turn===S.players-1?"Skjul – alle har sett":"Skjul og gi videre";
 }
