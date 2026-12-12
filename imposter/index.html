@@ -293,7 +293,7 @@ $("rMinus").onclick=()=>{if(S.rounds>1){S.rounds--;drawSetup();save()}};
 $("rPlus").onclick=()=>{if(S.rounds<5){S.rounds++;drawSetup();save()}};
 
 const show=id=>{document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)};
-const R={};let last="";
+const R={};let last="",lastFirst="",trekk=null;
 function newRound(){
   const cats=[...S.cats];
   let cat,word;
@@ -301,7 +301,9 @@ function newRound(){
   last=word;
   const idx=[...Array(S.players).keys()].sort(()=>Math.random()-.5);
   R.cat=cat;R.word=word;R.imps=new Set(idx.slice(0,S.imps));R.turn=0;R.open=false;
-  R.first=Math.floor(Math.random()*S.players);
+  // Tilfeldig hvem som begynner, men aldri den samme to ganger på rad.
+  let f;do{f=Math.floor(Math.random()*S.players)}while(S.players>1&&nameOf(f)===lastFirst);
+  R.first=f;lastFirst=nameOf(f);
   drawPass();show("s-pass");
 }
 function drawPass(){
@@ -342,7 +344,12 @@ function drawRound(){
 $("rNext").onclick=()=>{R.step++;drawRound()};
 function startPlay(){
   stopTimer();
-  $("first").textContent=nameOf(R.first);
+  // Kort trekning på skjermen, så alle ser at det er tilfeldig.
+  clearInterval(trekk);
+  const sluttOrden=()=>{$("first").textContent=nameOf(R.first);$("order").style.visibility=""};
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches||S.players<2)sluttOrden();
+  else{let n=0,i=Math.floor(Math.random()*S.players);$("order").style.visibility="hidden";
+    trekk=setInterval(()=>{i=(i+1)%S.players;$("first").textContent=nameOf(i);if(++n>=14){clearInterval(trekk);sluttOrden()}},90)}
   $("order").innerHTML=Array.from({length:S.players},(_,k)=>{const i=(R.first+k)%S.players;return`<span class="${k?"":"f"}">${esc(nameOf(i))}</span>`}).join("→");
   $("timerBox").hidden=S.mode!=="tid";$("roundBox").hidden=S.mode!=="runder";
   $("howEnd").textContent={fri:"Når dere er klare, stemmer dere på hvem dere tror er imposteren.",tid:"Start klokka. Når tiden er ute, stemmer dere på hvem dere tror er imposteren.",runder:"Etter "+S.rounds+(S.rounds===1?" runde":" runder")+" stemmer dere på hvem dere tror er imposteren."}[S.mode];
