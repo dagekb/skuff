@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gruppeleken</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f1630">
+<script src="/tema.js"></script>
+<script src="/spill/18-pluss/voksen.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/spill/felles.css">
+<style>
+:root{--bg:#1f1630;--aksent:#9d4edd}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){--bg:#1d1a2f}}
+:root[data-tema="mork"]{--bg:#1d1a2f}
+
+:root,:root[data-tema],:root:not([data-tema="lys"]){color-scheme:dark;--bg:#1f1630;--card:#2e2346;--ink:#fff4d6;--soft:#cfc3e6;--line:#fff4d6}
+@media (prefers-color-scheme:light){:root:not([data-tema]){--bg:#1f1630}}
+body{background:var(--bg)}
+.tema{display:none}
+.ansvar{text-align:center;font-size:13px;color:var(--soft);margin:6px 0 0}
+.kort18{flex:1;min-height:46vh;border:3px solid var(--line);border-radius:26px;background:var(--card);box-shadow:0 6px 0 var(--aksent);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 18px;gap:12px;cursor:pointer;user-select:none;-webkit-user-select:none;color:var(--ink);width:100%;font:inherit}
+.kort18 .merke{margin:0;padding:3px 14px;border-radius:99px;background:var(--aksent);color:#fff;font-weight:800;font-size:17px}
+.kort18 .tekst{font-size:clamp(26px,7.6vw,40px);font-weight:800;line-height:1.15;margin:0}
+.kort18 .regel{margin:0;color:var(--soft);font-weight:600}
+.teller{text-align:center;color:var(--soft);font-size:14px;margin:0}
+.chip[aria-pressed=true]{background:var(--aksent)}
+.tog input{accent-color:var(--aksent)}
+
+.niva{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.niva button{border:3px solid var(--line);border-radius:16px;background:transparent;padding:10px 4px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:80px;color:var(--ink)}
+.niva button span{font-size:30px;line-height:1}
+.niva button[aria-pressed=true]{background:var(--aksent);color:#fff}
+.regler{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.nivamerke{display:inline-flex;gap:6px;align-items:center;font-weight:800}
+.valg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.valg3 button{min-height:96px;border:3px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-weight:800;font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 4px 0 var(--aksent)}
+.valg3 button span{font-size:34px;line-height:1}
+.terning{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.terning div{aspect-ratio:1;border:3px solid var(--line);border-radius:18px;background:#fffaf0;color:#1d1a2f;display:grid;place-items:center;text-align:center;font-weight:800;font-size:clamp(15px,4.4vw,20px);padding:6px;line-height:1.1}
+.terning.ruller div{animation:rull .5s ease-out}
+@keyframes rull{0%{transform:rotate(-200deg) scale(.6)}100%{transform:none}}
+.illu{display:block;margin:0 auto;width:min(70vw,240px);height:auto}
+
+</style>
+</head>
+<body>
+<main>
+<div class="topp" id="topp">
+  <a class="tilbake" href="/spill/18-pluss/">← Spill 18+</a>
+  <button class="tema" type="button" data-temabryter hidden>
+    <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</div>
+<div class="hero"><div class="ikon" aria-hidden="true">🔥</div><div><h1>Gruppeleken</h1><p class="lead">Sannhet og utfordring for flere – der alle bestemmer sine egne grenser.</p></div></div>
+<section class="screen on" id="s-oppsett"><svg class="illu" viewBox="0 0 240 150" aria-hidden="true">
+<g stroke="#fff4d6" stroke-width="4"><circle cx="70" cy="58" r="22" fill="#9d4edd"/><path d="M34 132c4-30 20-44 36-44s32 14 36 44z" fill="#9d4edd"/>
+<circle cx="170" cy="58" r="22" fill="#ff2e7e"/><path d="M134 132c4-30 20-44 36-44s32 14 36 44z" fill="#ff2e7e"/>
+<circle cx="120" cy="48" r="24" fill="#ff8a5c"/><path d="M82 136c4-34 22-50 38-50s34 16 38 50z" fill="#ff8a5c"/></g>
+<path d="M120 22c-6-10-20-8-20 2 0 8 10 14 20 22 10-8 20-14 20-22 0-10-14-12-20-2z" fill="#ff2e7e" stroke="#fff4d6" stroke-width="3"/></svg>
+  <div class="box"><p class="lbl">Spillere</p><div class="navn" id="spillere"></div></div>
+  <div class="box"><p class="lbl">Hvor hett kan det bli?</p><div class="niva" id="niva"><button data-n="1"><span>🌸</span>Flørt</button><button data-n="2"><span>🔥</span>Het</button><button data-n="3"><span>🌶️</span>Hetest</button></div>
+<label class="tog" style="margin-top:8px"><input type="checkbox" id="gradvis" checked> Øk gradvis (start på flørt og varm opp)</label></div>
+  <button class="big teal" id="tilGrenser">Neste: grenser</button>
+</section>
+<section class="screen" id="s-grenser">
+  <div class="box"><p class="lbl">Hver spiller velger selv</p><p style="margin:0">Send mobilen rundt. Hver person velger <b>hvem de er komfortable med</b> og <b>hvor langt de vil gå</b>. Oppgaver med to personer gis bare til to som begge har valgt hverandre. Ingen ser hva de andre har valgt.</p></div>
+  <div class="box" id="gBoks">
+    <p class="small" id="gNr"></p>
+    <p class="stor" id="gNavn" style="font-size:40px"></p>
+    <div id="gSkjult" class="rad" style="margin-top:10px"><button class="big" id="gVis">Jeg er klar – vis mine valg</button></div>
+    <div id="gValg" hidden>
+      <p class="lbl" style="margin-top:12px">Hvor langt vil du gå?</p>
+      <div class="chips" id="gNiva"><button class="chip" data-n="1">🌸 Flørt</button><button class="chip" data-n="2">🔥 Het</button><button class="chip" data-n="3">🌶️ Hetest</button></div>
+      <p class="lbl" style="margin-top:12px">Jeg er komfortabel med</p>
+      <div class="chips" id="gMed"></div>
+      <button class="big" id="gNeste" style="margin-top:14px">Lagre og gi videre</button>
+    </div>
+  </div>
+  <div class="box"><p class="lbl">Spilleregler 💬</p><ul class="regler">
+<li>Alle kan si <b>pass</b> når som helst – uten grunn og uten straff.</li>
+<li><b>Stopp betyr stopp.</b> Sjekk inn med hverandre underveis.</li>
+<li>Ingen skal presses, og ingen skal være for full til å si ja eller nei.</li></ul>
+<label class="tog" style="margin-top:8px"><input type="checkbox" id="ja"> Vi er alle over 18 og vil være med</label></div>
+  <p class="small" id="feil" style="text-align:center;color:#ff8a8a;font-weight:700"></p>
+  <button class="big" id="start" hidden>Start leken</button>
+  <button class="big alt" id="tilbake" style="min-height:48px;font-size:18px">Tilbake</button>
+</section>
+<section class="screen" id="s-velg">
+  <div class="box" style="text-align:center"><p class="small" id="vNiva"></p><p class="stor" id="vNavn" style="font-size:44px"></p><p class="lead">sin tur – velg:</p></div>
+  <div class="rad"><button class="big teal" id="bS" style="min-height:84px;font-size:26px">💬 Sannhet</button><button class="big" id="bU" style="min-height:84px;font-size:26px">🔥 Utfordring</button></div>
+  <div style="flex:1"></div>
+  <button class="big alt" id="nyeGrenser" style="min-height:48px;font-size:18px">Endre grenser</button>
+  <button class="big alt" id="stopp" style="min-height:48px;font-size:18px">Avslutt</button>
+</section>
+<section class="screen" id="s-kort">
+  <div class="kort18" style="cursor:default"><p class="merke" id="merke"></p><p class="tekst" id="tekst"></p><p class="regel" id="for"></p></div>
+  <button class="big gronn" id="ferdig">Ferdig ✓</button>
+  <button class="big alt" id="pass">Pass – noe annet</button>
+</section><p class="ansvar">Spill trygt 💜 Pass er alltid lov, og stopp betyr stopp.</p>
+</main>
+
+<script src="/spill/felles.js"></script>
+<script>
+{
+const GRUPPE=["1|{a}, gi {b} et kompliment som får dem til å rødme", "1|{a}, kyss {b} på kinnet", "1|{a} og {b}: se hverandre i øynene i 20 sekunder uten å le", "1|{a}, gi {b} en skuldermassasje i 30 sekunder", "1|{a}, hvisk noe hyggelig i øret til {b}", "1|{a}, sitt på fanget til {b} til neste runde", "1|{a}, gi {b} en klem som varer i 15 sekunder", "1|{a}, kyss {b} på hånda som en gentleman", "1|{a} og {b}: dans en sakte dans i 30 sekunder", "1|{a}, fortell hva du synes er mest tiltrekkende med {b}", "1|{a}, hold hånda til {b} til neste runde", "1|{a}, gi {b} et kyss på nakken", "1|{a}, stryk {b} gjennom håret", "1|{a}, gi {b} et kallenavn som er flørtende", "1|{a}, gi {b} et Eskimo-kyss", "1|{a}, kyss {b} på pannen", "1|{a}, fortell om drømmedaten din med {b}", "1|{a} og {b}: del en slurk fra samme glass", "1|{a}, legg hodet i fanget til {b} til neste runde", "1|{a}, gi {b} et frekt blunk – og hold blikket i fem sekunder", "1|Alle: si hvem i rommet som har de fineste leppene", "1|Alle: si ett ord som beskriver {a} i kveld", "1|Alle: hvem har den mest sjarmerende latteren? Den personen velger neste oppgave", "1|{a}, velg hvem som skal sitte ved siden av deg resten av kvelden", "2|{a}, kyss {b} i 10 sekunder", "2|{a}, kyss {b} på halsen", "2|{a}, ta av {b} ett plagg (sko og sokker teller ikke)", "2|{a}, ta av deg ett plagg – {b} velger hvilket", "2|{a}, gi {b} en ryggmassasje under skjorta i 30 sekunder", "2|{a}, bit {b} forsiktig i øreflippen", "2|{a}, kyss {b} et sted over klærne – {b} bestemmer hvor", "2|{a}, hvisk noe frekt til {b}", "2|{a} og {b}: kyss uten å bruke hendene i 15 sekunder", "2|{a}, sitt på fanget til {b} vendt mot dem i 30 sekunder", "2|{a}, gi {b} en sakte striptease av ett plagg", "2|{a}, stryk en isbit langs halsen til {b}", "2|{a}, massér låret til {b} i 30 sekunder", "2|{a}, kyss {b} langs kragebeinet", "2|{a}, bind for øynene til {b} – {b} gjetter hvem som kysser dem på kinnet", "2|{a}, gi {b} et kyss med smak av drinken din", "2|{a}, bær {b} over rommet", "2|{a}, la {b} skrive et ord med leppestift eller tusj på armen din", "2|{a}, gi {b} et kyss som varer til noen i rommet sier stopp", "2|{a} og {b}: send en isbit fra munn til munn", "2|{a} og {b}: del et sugerør og drikk samtidig", "2|{a}, kyss {b} på magen", "2|{a}, la {b} sitte på fanget ditt resten av runden", "2|{a}, gi {b} en lapdance i 20 sekunder", "2|Alle tar av seg ett plagg", "2|Alle: kyss personen til venstre (på munnen eller kinnet – du velger)", "2|Spin the bottle: {a} snurrer en flaske og kysser den den peker på (bare blant dem som har sagt ja)", "2|Alle: hvem i rommet ville du helst kysset? Pek samtidig!", "2|{a}, velg to som skal kysse hverandre i 10 sekunder (de må begge si ja)", "2|{a}, la {b} velge hvor i rommet du skal sitte – og hvordan", "3|{a}, ta av {b} ett plagg med tennene", "3|{a}, kyss {b} i 30 sekunder", "3|{a}, ta av deg til undertøyet", "3|{a}, gi {b} en kroppsmassasje i ett minutt – {b} bestemmer hvor", "3|{a}, la {b} kysse deg hvor de vil i 20 sekunder (over undertøyet)", "3|{a} og {b}: gå ut av rommet i to minutter", "3|{a}, bind for øynene til {b} og utforsk med bare leppene i 20 sekunder", "3|{a}, kyss {b} nedover armen og opp igjen", "3|{a}, gi {b} en lapdance i ett minutt", "3|{a}, beskriv for alle hva du vil gjøre med {b}", "3|{a}, kyss {b} fra knærne og oppover – til {b} sier stopp", "3|{a} og {b}: kyss mens alle andre teller til 30", "3|{a}, la {b} ta av deg et plagg uten å bruke hendene", "3|{a}, sitt på {b} og kyss dem i 30 sekunder", "3|{a}, slikk forsiktig en dråpe drikke fra halsen til {b}", "3|{a}, ligg stille mens {b} gjør hva de vil i 30 sekunder (over undertøyet)", "3|{a}, velg to andre som må kysse i 20 sekunder (begge må si ja)", "3|Alle tar av seg ett plagg til", "3|Alle som vil, tar av seg til undertøyet", "3|Alle: kyss den som sitter til høyre i 10 sekunder (hvis dere begge vil)", "3|{a}, du bestemmer de neste tre oppgavene", "3|{a} og {b}: vis rommet deres beste kysseteknikk", "3|{a}, gi {b} et kyss et sted ingen andre i rommet ser", "3|{a}, la {b} ta på deg hvor de vil i 10 sekunder (over undertøyet)", "3|{a} og {b} bytter et plagg – mens dere sitter tett"];
+const GRUPPE_SANN=["1|Hvem i rommet synes du er mest tiltrekkende?", "1|Hvem i rommet ville du gått på date med?", "1|Hvem her har de fineste øynene?", "1|Hva er det første du la merke til ved {b}?", "1|Har du noen gang hatt et crush på noen i rommet?", "1|Hvem her tror du kysser best?", "1|Hva er din største turn-on hos andre?", "1|Hvem i rommet ville du helst vært strandet på en øde øy med?", "1|Hva er det mest romantiske du har gjort?", "1|Hvem i rommet tror du har flest hemmeligheter?", "2|Hvem i rommet ville du helst kysset akkurat nå?", "2|Hva er det dristigste stedet du har kysset noen?", "2|Hvilken kroppsdel hos {b} liker du best?", "2|Hva er den villeste natten du har hatt?", "2|Har du noen gang drømt om noen her? Hvem?", "2|Hva er det mest frekke du har tenkt i kveld?", "2|Hvem i rommet tror du er villest i senga?", "2|Hva er favorittstedet ditt å bli kysset?", "2|Hva tenkte du første gang du så {b}?", "2|Hvor mange i rommet har du kysset?", "3|Fortell om en fantasi du har som involverer flere enn to.", "3|Hva er det mest spennende stedet du har hatt sex?", "3|Hva er noe du aldri har prøvd, men har lyst til?", "3|Hvem i rommet ville du helst tilbrakt natten med?", "3|Hva er din favorittstilling?", "3|Hva er det dristigste du har gjort i senga?", "3|Hvis du kunne bestemme alt i kveld, hva skulle skjedd?", "3|Hva er den største turn-on du har?", "3|Hvem i rommet tror du har prøvd mest?", "3|Hva vil du at {b} skal gjøre med deg?"];
+
+const S=Object.assign({niva:2,gradvis:true},les("gruppe-set",{}));
+const lagre=()=>skriv("gruppe-set",S);
+const SP=spillerliste($("spillere"),"v-spillere",{min:3,maks:12,start:["","",""]});
+$("gradvis").checked=S.gradvis;$("gradvis").onchange=e=>{S.gradvis=e.target.checked;lagre()};
+const tegn=()=>document.querySelectorAll("#niva button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===S.niva));
+$("niva").onclick=e=>{const b=e.target.closest("button");if(b){S.niva=+b.dataset.n;lagre();tegn()}};
+// Grenser lagres bare i minnet for denne økten
+let N=[],grense=[],gi=0;
+function visGrense(){
+  $("gNr").textContent=`Spiller ${gi+1} av ${N.length}`;$("gNavn").textContent=N[gi];$("gSkjult").hidden=false;$("gValg").hidden=true;$("gBoks").hidden=false;
+  const g=grense[gi];
+  $("gMed").innerHTML=N.map((n,i)=>i===gi?"":`<button class="chip" data-i="${i}" aria-pressed="${g.med.has(i)}">${esc(n)}</button>`).join("");
+  document.querySelectorAll("#gNiva .chip").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===g.niva));
+  $("start").hidden=true;
+}
+$("tilGrenser").onclick=()=>{N=SP.alle();grense=N.map(()=>({niva:Math.min(2,S.niva),med:new Set()}));gi=0;vis("s-grenser");visGrense()};
+$("gVis").onclick=()=>{$("gSkjult").hidden=true;$("gValg").hidden=false};
+$("gNiva").onclick=e=>{const n=e.target.dataset.n;if(!n)return;grense[gi].niva=+n;visGrense();$("gSkjult").hidden=true;$("gValg").hidden=false};
+$("gMed").onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const m=grense[gi].med;m.has(+i)?m.delete(+i):m.add(+i);e.target.setAttribute("aria-pressed",m.has(+i))};
+$("gNeste").onclick=()=>{gi++;if(gi<N.length)visGrense();else{$("gBoks").hidden=true;$("start").hidden=false;$("feil").textContent="Alle har valgt. Klare?"}};
+$("tilbake").onclick=()=>vis("s-oppsett");
+
+const delt=l=>{const d={1:[],2:[],3:[]};for(const x of l)d[+x[0]].push(x.slice(2));return d};
+const DU=delt(GRUPPE),DS=delt(GRUPPE_SANN);
+let G=null;
+const NIVANAVN={1:"🌸 Flørt",2:"🔥 Het",3:"🌶️ Hetest"};
+const naa=()=>S.gradvis?Math.min(S.niva,1+Math.floor(G.kort/(N.length+2))):S.niva;
+const gjensidig=(a,b)=>grense[a].med.has(b)&&grense[b].med.has(a);
+function tur(){let a;do{a=Math.floor(Math.random()*N.length)}while(N.length>1&&a===G.forrige);G.forrige=a;G.a=a;
+  $("vNavn").textContent=N[a];$("vNiva").textContent="Nivå: "+NIVANAVN[Math.min(naa(),grense[a].niva)];vis("s-velg")}
+function finnOppgave(){
+  const a=G.a,maks=Math.min(naa(),grense[a].niva),minAlle=Math.min(...grense.map(g=>g.niva));
+  // Kandidater: oppgaver med {b} der a og b har valgt hverandre, og «Alle»-oppgaver når alle tåler nivået
+  const kand=[];
+  for(let n=maks;n>=1;n--){
+    for(const t of DU[n]){
+      if(t.includes("{b}")){const b=N.map((_,i)=>i).filter(i=>i!==a&&gjensidig(a,i)&&grense[i].niva>=n);if(b.length)kand.push([n,t,b])}
+      else if(t.includes("{a}")||n<=minAlle)kand.push([n,t,[]]);
+    }
+    if(kand.length>=8)break;
+  }
+  return kand;
+}
+function kort(type){
+  G.type=type;const a=G.a;
+  if(type==="s"){const n=Math.min(naa(),grense[a].niva);const l=DS[n];const t=trekk(l);const andre=N.filter((_,i)=>i!==a);
+    $("merke").textContent="💬 Sannhet · "+NIVANAVN[n];$("tekst").textContent=t.replace(/\{a\}/g,N[a]).replace(/\{b\}/g,trekk(andre));$("for").textContent="for "+N[a]}
+  else{const k=finnOppgave().filter(x=>x[1]!==G.sist);
+    if(!k.length){$("merke").textContent="🔥 Utfordring";$("tekst").textContent=`Ingen her har valgt hverandre ennå 💜 ${N[a]}, gi et kompliment til alle i rommet.`;$("for").textContent=""}
+    else{const[n,t,b]=trekk(k);G.sist=t;$("merke").textContent="🔥 Utfordring · "+NIVANAVN[n];$("tekst").textContent=t.replace(/\{a\}/g,N[a]).replace(/\{b\}/g,b.length?N[trekk(b)]:"");$("for").textContent="Alle kan si pass"}}
+  PIP.riktig();vis("s-kort");
+}
+$("start").onclick=()=>{if(!$("ja").checked){$("feil").textContent="Kryss av for at alle er over 18 og vil være med.";return}lyd();G={kort:0,forrige:-1};tur()};
+$("bS").onclick=()=>kort("s");$("bU").onclick=()=>kort("u");
+$("ferdig").onclick=()=>{G.kort++;tur()};$("pass").onclick=()=>kort(G.type);
+$("nyeGrenser").onclick=()=>{gi=0;vis("s-grenser");visGrense()};
+$("stopp").onclick=()=>vis("s-oppsett");
+tegn();
+
+}
+</script>
+</body>
+</html>

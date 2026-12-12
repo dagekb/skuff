@@ -319,3 +319,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   det er slått på. Kaos-kort bruker `{a}` og `{b}` for tilfeldige spillernavn (felles liste `v-spillere`).
 - Tonen: morsomt og inkluderende, aldri grovt, seksuelt eksplisitt, nedverdigende eller farlig. Slurker, ikke shots,
   og hver side har linjen om å drikke ansvarlig.
+- Sexleker (eieren ba om dem 12. desember 2026), uten drikking: `parlek/` (to personer: sannhet, utfordring og
+  kjærlighetsterning) og `gruppelek/` (tre eller flere). Innholdet har nivå foran hver linje (`1|` flørt, `2|` het,
+  `3|` hetest), og «Øk gradvis» starter på flørt. Sensuelt og frekt, men aldri grafisk, og ingen tegninger av stillinger.
+- Samtykke er bygget inn: alle må krysse av for at de er over 18 og vil være med, «Pass» gir alltid en ny oppgave uten
+  straff, og i gruppeleken velger hver spiller hemmelig sitt eget nivå og hvem de er komfortable med. Oppgaver med to
+  personer (`{b}`) gis bare til to som har valgt hverandre, og «Alle»-oppgaver bare når alle tåler nivået. Grensene lagres
+  ikke. Disse sidene har «Spill trygt»-linjen i stedet for drikkelinjen.
