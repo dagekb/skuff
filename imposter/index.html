@@ -305,18 +305,20 @@ function newRound(){
   do{cat=cats[Math.floor(Math.random()*cats.length)];word=W[cat][Math.floor(Math.random()*W[cat].length)]}while(word===last&&cats.reduce((n,c)=>n+W[c].length,0)>1);
   last=word;
   const idx=[...Array(S.players).keys()].sort(()=>Math.random()-.5);
-  R.cat=cat;R.word=word;R.imps=new Set(idx.slice(0,S.imps));R.turn=0;R.open=false;
+  R.cat=cat;R.word=word;R.imps=new Set(idx.slice(0,S.imps));R.turn=0;R.open=false;R.p0=Math.floor(Math.random()*S.players);
   // Tilfeldig hvem som begynner, men aldri den samme to ganger på rad.
   let f;do{f=Math.floor(Math.random()*S.players)}while(S.players>1&&nameOf(f)===lastFirst);
   R.first=f;lastFirst=nameOf(f);
   drawPass();show("s-pass");
 }
+// Mobilen sendes rundt i listens rekkefølge, men starter hos en tilfeldig spiller.
+const hvem=()=>(R.p0+R.turn)%S.players;
 function drawPass(){
-  $("pName").textContent=nameOf(R.turn);
+  $("pName").textContent=nameOf(hvem());
   $("prog").innerHTML=Array.from({length:S.players},(_,i)=>`<i class="${i<R.turn?"d":""}"></i>`).join("");
   const c=$("card");
-  if(!R.open){c.className="card";c.innerHTML=`<div class="emo">👀</div><div class="w" style="font-size:34px">Trykk for å se</div><div class="t">Bare ${esc(nameOf(R.turn))} skal se!</div>`;$("next").hidden=true}
-  else if(R.imps.has(R.turn)){c.className="card word meg";c.innerHTML=`${MASKE}<div class="t">Du er</div><div class="w">IMPOSTER!</div><div class="t">Du vet <b>ikke</b> det hemmelige ordet.</div><div class="t">${S.hint?"Kategori: <b>"+R.cat+"</b><br>":""}${S.clue?"Hint: <b>"+HINT[R.word]+"</b><br>":""}Lat som du vet ordet 🤫</div>`;$("next").hidden=false}
+  if(!R.open){c.className="card";c.innerHTML=`<div class="emo">👀</div><div class="w" style="font-size:34px">Trykk for å se</div><div class="t">Bare ${esc(nameOf(hvem()))} skal se!</div>`;$("next").hidden=true}
+  else if(R.imps.has(hvem())){c.className="card word meg";c.innerHTML=`${MASKE}<div class="t">Du er</div><div class="w">IMPOSTER!</div><div class="t">Du vet <b>ikke</b> det hemmelige ordet.</div><div class="t">${S.hint?"Kategori: <b>"+R.cat+"</b><br>":""}${S.clue?"Hint: <b>"+HINT[R.word]+"</b><br>":""}Lat som du vet ordet 🤫</div>`;$("next").hidden=false}
   else{c.className="card word";c.innerHTML=`<div class="t">Det hemmelige ordet er</div><div class="w">${R.word}</div><div class="t">Kategori: ${R.cat}</div>`;$("next").hidden=false}
   $("next").textContent=R.turn===S.players-1?"Skjul – alle har sett":"Skjul og gi videre";
 }
