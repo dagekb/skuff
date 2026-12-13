@@ -178,6 +178,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   med delen av dagen man er i først, og fem fjes for humøret (`state.humor[dato]` = { h 1–5, ord, tekst }) ved siden av energien.
   Humør ≤ 2 foreslår «Lite energi». Fanen har maler, månedskalender og «Hva gjør deg godt?» (snitt med/uten rutine, vane,
   oppgave, barnet, ukedag, ord på tunge dager). `sikreRutiner()` pakker inn `migrer()`. Loggene beholdes i 400 dager.
+- Lilla tema: Livsplanleggeren, Matplan og Pengeplan har alltid den mørke lilla glass-stilen. `livsplanleggeren/js/lilla.js` (i <head>,
+  rett etter /tema.js) setter `data-tema="mork"` (uten å lagre, så resten av skuff.no ikke påvirkes) og klassen `lilla`;
+  `livsplanleggeren/css/lilla.css` lastes SIST og overstyrer variablene til alle tre sidene med `:root.lilla.lilla`.
+  Temabryteren er skjult der. Nye farger: legg dem som variabler, så følger de temaet.
 - Dashbordet ER «I dag» (`dashbord.js` setter `FANER.idag = visDashbord`; `visIdag` i app.js er gammel og ubrukt; `#dashbord` sendes til `#idag`).
   Det gjenbruker paminnelseKort, vaerKort/stedKort, kveldKort, malKort, middagskort, statusKnapper, dagensIde, vaerMelding og (uten rutiner) rutineKort
   inne i glasskort (`.db .db-kort > .kort` gjøres gjennomsiktig). Oppskriften på Apple Watch-snarveien ligger under Innstillinger (`#apple-watch`).

@@ -1,0 +1,46 @@
+/* ============================================================
+   Lilla tema (se js/lilla.js). Lastes SIST på Livsplanleggeren,
+   Matplan og Pengeplan. :root.lilla.lilla slår de mørke
+   variantene (:root[data-tema="mork"]) på spesifisitet.
+   ============================================================ */
+:root.lilla.lilla {
+  color-scheme: dark;
+  /* Livsplanleggeren og Pengeplan */
+  --bg: rgba(255,255,255,.07); --card: rgba(255,255,255,.06); --line: rgba(255,255,255,.14);
+  --fg: #f3eeff; --muted: #b9add6; --accent: #c9b6ff; --accent-lys: rgba(201,182,255,.18); --paa: #1d1533;
+  --regn: #8fd3ff; --barn: #ffb27a; --barn-lys: rgba(255,178,122,.18); --borte: #b7bdf0; --borte-lys: rgba(183,189,240,.16);
+  --rod: #ff9aa8; --bra: #9be8b4; --darlig: #ff9aa8;
+  /* Matplan */
+  --gronn: #7c5cd6; --gronn-mork: #9be8b4; --gronn-lys: rgba(201,182,255,.16);
+  --bakgrunn: transparent; --kort: rgba(255,255,255,.06); --tekst: #f3eeff; --tekst-svak: #b9add6; --kant: rgba(255,255,255,.14);
+  --gul: #ffd28a; --radius: 18px;
+  --skygge: 0 10px 30px rgba(10,0,30,.25), inset 0 1px 0 rgba(255,255,255,.08);
+  --topp: transparent;
+  --flate: rgba(255,255,255,.05); --flate2: rgba(255,255,255,.1); --linje: rgba(255,255,255,.1);
+  --gul-bg: rgba(255,210,138,.12); --gul-bg2: rgba(255,210,138,.18); --gul-kant: rgba(255,210,138,.45); --gul-tekst: #ffd9a3;
+}
+/* Samme bakgrunn som dashbordet, på hele siden (fast lag, så den ikke strekkes på lange sider) */
+html.lilla { background: #1a1430; }
+html.lilla body { background: transparent; color: var(--fg, #f3eeff); }
+html.lilla body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(60% 40% at 10% 0%, rgba(180,120,255,.32), transparent 70%),
+  radial-gradient(50% 35% at 100% 35%, rgba(255,120,190,.18), transparent 70%),
+  radial-gradient(60% 40% at 30% 100%, rgba(110,140,255,.2), transparent 70%),
+  linear-gradient(160deg, #2a1d48, #1a1430 55%, #2a1838); }
+html.lilla [data-temabryter] { display: none !important; }
+
+/* Glasskort */
+html.lilla .kort { border-radius: 20px; border-color: rgba(255,255,255,.12);
+  box-shadow: 0 10px 30px rgba(10,0,30,.25), inset 0 1px 0 rgba(255,255,255,.08); }
+html.lilla h1 { background: linear-gradient(90deg, #fff, #e3d4ff 60%, #f6c3dc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.lilla .knapp.primar { background: linear-gradient(135deg, #c9b6ff, #f6a6c9); border-color: transparent; color: #24163f; }
+html.lilla select option { background: #241a3d; color: #f3eeff; }
+html.lilla #toast { background: #f3eeff; color: #1d1533; border: 0; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+/* «I dag»: siden har allerede bakgrunnen, så dashbordet trenger ingen egen boks */
+html.lilla .db { background: none; padding: 0; margin: 0; border-radius: 0; }
+@media (min-width: 700px) { html.lilla .db { padding: 0; } }
+
+/* Menyen */
+:root.lilla.lilla .lpl-meny { --m-bg: rgba(27,19,48,.94); --m-linje: rgba(255,255,255,.1); --m-tekst: #b9add6; --m-aktiv: #e3d4ff; --m-aktiv-lys: rgba(201,182,255,.18);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
