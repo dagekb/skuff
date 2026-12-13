@@ -125,7 +125,6 @@ function visMerFane() {
   const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent), app = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   return kontoKort() + `
   <div class="fliser">
-    ${flis("#dashbord", "🔮", "Dashbord", "Dagen, søvn, vann og humør på én skjerm")}
     ${flis("#mal", "🎯", "Mål og vaner", `${state.mal.length} mål · ${state.vaner.length} vaner`)}
     ${flis("#avtaler", "📅", "Avtaler og bursdager", `${state.avtaler.filter(a => a.type !== "bursdag").length} avtaler · ${state.avtaler.filter(a => a.type === "bursdag").length} bursdager`)}
     ${flis("#rutiner", "🌅", "Rutiner og humør", `${state.rutiner.length} ${state.rutiner.length === 1 ? "rutine" : "rutiner"} · ${Object.keys(state.humor).length} dager med humør`)}

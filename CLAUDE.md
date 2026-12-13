@@ -178,7 +178,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   med delen av dagen man er i først, og fem fjes for humøret (`state.humor[dato]` = { h 1–5, ord, tekst }) ved siden av energien.
   Humør ≤ 2 foreslår «Lite energi». Fanen har maler, månedskalender og «Hva gjør deg godt?» (snitt med/uten rutine, vane,
   oppgave, barnet, ukedag, ord på tunge dager). `sikreRutiner()` pakker inn `migrer()`. Loggene beholdes i 400 dager.
-- Dashbord (`dashbord.js`, fanen `#dashbord`, lastes etter rutiner.js): én skjerm i mørk lilla «glass»-stil uansett tema
+- Dashbordet ER «I dag» (`dashbord.js` setter `FANER.idag = visDashbord`; `visIdag` i app.js er gammel og ubrukt; `#dashbord` sendes til `#idag`).
+  Det gjenbruker paminnelseKort, vaerKort/stedKort, kveldKort, malKort, middagskort, statusKnapper, dagensIde, vaerMelding og (uten rutiner) rutineKort
+  inne i glasskort (`.db .db-kort > .kort` gjøres gjennomsiktig). Oppskriften på Apple Watch-snarveien ligger under Innstillinger (`#apple-watch`).
+  Lastes etter rutiner.js: én skjerm i mørk lilla «glass»-stil uansett tema
   (`.db` overstyrer CSS-variablene, så gjenbrukte biter som `energiValg`/`humorValg` får riktige farger). Kortene har klassen
   `dbk-<navn>` (ikke `db-`, det kolliderer med indre klasser). Nye data: `state.sovn[dato]={legg,opp}`, `state.vann[dato]=ml`,
   `state.rekker=[{id,navn,ikon,start,best}]` («dager uten …», medaljer 1/3/7/14/30/…), `innst.vannMaal`, `innst.ukensVane`;
@@ -187,7 +190,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Apple Watch: en iPhone-snarvei åpner `/livsplanleggeren/?helse&sovn=…&skritt=…&trening=…&kcal=…&puls=…&legg=HH:MM&opp=HH:MM`
   (søvn i timer/min/sek). Tallene venter i localStorage `lpl_helse_vent` i 15 min og flettes inn i hver `migrer`, så et svar
   fra databasen ikke sletter dem før de er lagret. `state.helse[dato]={skritt,trening,kcal,puls}`, søvn som `sovn[dato].timer`.
-  Fast skjerm (localStorage `lpl_fast`, per enhet): åpner på #dashbord, skjuler toppen (CSS `:has(.fane-dashbord)`), Wake Lock,
+  Fast skjerm (localStorage `lpl_fast`, per enhet): åpner på #dashbord, skjuler toppen (CSS `:has(.fane-idag .db)`), Wake Lock,
   `SKY.oppdater()` hvert 5. min, vær hvert 30. min, dempes 23–06 og laster siden på nytt kl. 4.
 - Konto er påkrevd: `js/konto.js` lastes på alle tre sidene og legger en innloggingsport (`.lpl-port`, eget CSS) over hele siden
   til man er logget inn. Fanene «Logg inn» (`lager.php?app=livsplan&gjor=inn`) og «Ny bruker» (`gjor=ny`, samme krav og bremser

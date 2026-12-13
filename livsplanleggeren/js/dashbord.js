@@ -86,8 +86,8 @@ function helseTid(v) {
   for (const k of Object.keys(HELSE_GRENSER)) d[k] = helseTall(q.get(k));
   try { localStorage.setItem(HELSE_VENT, JSON.stringify({ tid: Date.now(), dato, d, vist: false })); } catch (e) {}
   q.delete("helse"); ["dato", "sovn", "legg", "opp", ...Object.keys(HELSE_GRENSER)].forEach(k => q.delete(k));
-  history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + "#dashbord");
-  aktivFane = "dashbord";
+  history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + "#idag");
+  aktivFane = "idag";
 })();
 function helseInn(st) {
   let v = null;
@@ -179,18 +179,22 @@ function kurve(verdier, b = 220, h = 46) {
 function visDashbord() {
   const plan = lagPlan(), dg = plan.dager[0], idag = dg.iso;
   tegnetDato = idag;
-  const k = (id, html) => html ? `<section class="db-kort dbk-${id}">${html}</section>` : "";
+  // Kort fra resten av appen (Husk, været, mål, kvelden, middagen) brukes som de er,
+  // inne i et glasskort; CSS-en i .db gjør dem gjennomsiktige.
+  const k = (id, html) => html && html.trim() ? `<section class="db-kort dbk-${id}">${html}</section>` : "";
+  const f = (navn, ...a) => typeof window[navn] === "function" ? window[navn](...a) : "";
   // Tre spalter på liggende iPad og PC. På smalere skjermer er spaltene «usynlige»
   // (display: contents), og kortene ordnes med CSS order.
   return `<div class="db">
-    <div class="db-kol">${k("topp", dbTopp(dg))}${k("ringer", dbRinger(dg))}${k("vann", dbVann(idag))}${k("vane", dbVane())}</div>
-    <div class="db-kol">${k("dagen", dbDagen(dg))}${k("uken", dbUken(plan))}${k("rekker", dbRekker())}</div>
-    <div class="db-kol">${k("sovn", dbSovn(idag))}${k("bevegelse", dbBevegelse(idag))}${k("hode", dbHode())}${k("matpenger", dbMatPenger(dg))}</div>
+    <div class="db-kol">${k("topp", dbTopp(dg))}${k("husk", f("paminnelseKort", plan))}${k("ringer", dbRinger(dg))}${k("vann", dbVann(idag))}</div>
+    <div class="db-kol">${k("dagen", dbDagen(dg, plan))}${k("rutiner", state.rutiner.length ? "" : f("rutineKort", dg))}${k("kveld", f("kveldKort", plan))}${k("uken", dbUken(plan))}${k("vane", dbVane())}${k("mal", f("malKort"))}${k("rekker", dbRekker())}</div>
+    <div class="db-kol">${k("vaer", vaer.status === "ingen" ? stedKort() : vaerKort())}${k("sovn", dbSovn(idag))}${k("bevegelse", dbBevegelse(idag))}${k("hode", dbHode())}${k("matpenger", dbMatPenger(dg))}</div>
     ${dbBunn()}
   </div>`;
 }
-FANER.dashbord = visDashbord;
-TITLER.dashbord = "Dashbord";
+// «I dag» er dashbordet. (visIdag i app.js er den gamle utgaven og brukes ikke lenger.)
+FANER.idag = visDashbord;
+
 let tegnetDato = null;
 
 function hilsen() { const t = new Date().getHours(); return t < 5 ? "God natt" : t < 10 ? "God morgen" : t < 17 ? "Hei" : "God kveld"; }
@@ -205,8 +209,11 @@ function dbTopp(dg) {
       <div class="db-klokkeblokk"><p class="db-klokke" data-klokke>${klokke()}</p>
         ${v ? `<p class="db-vaer"><span>${vaerIkon(naa ? naa.kode : v.kode)}</span><b>${grader(naa ? naa.temp : v.maks)}</b><small>${naa ? "nå · " : ""}${grader(v.min)}–${grader(v.maks)}</small></p>` : ""}</div>
     </div>
+    ${statusKnapper(dg)}
     ${dg.st.borte ? "" : energiValg(dg)}
-    ${typeof humorValg === "function" ? humorValg(dg) : ""}`;
+    ${typeof humorValg === "function" ? humorValg(dg) : ""}
+    ${dagensIde(dg) ? `<p class="db-tips">${dagensIde(dg)}</p>` : ""}
+    ${vaer.status === "ingen" ? "" : vaerMelding()}`;
 }
 
 function dagensTall(dg) {
@@ -234,7 +241,7 @@ function dbRinger(dg) {
     <p class="db-tips">${snitt >= 1 ? "Alle ringene er fulle. For en dag! ✨" : snitt >= 0.6 ? "God fart. Litt igjen, så er ringene fulle." : new Date().getHours() < 12 ? "Dagen har så vidt begynt. Ta én ting om gangen." : "Velg én liten ting du kan gjøre nå, så fyller ringene seg."}</p>`;
 }
 
-function dbDagen(dg) {
+function dbDagen(dg, plan) {
   const del = { morgen: [], dag: [], kveld: [], fri: [] };
   if (typeof avtalerFor === "function") avtalerFor(dg.d).forEach(a => {
     const t = a.tid && gyldigTid(a.tid) ? minFra(a.tid) : null;
@@ -248,15 +255,33 @@ function dbDagen(dg) {
       ${neste ? `<button type="button" class="db-sjekk" data-a="rutineSteg" data-r="${r.id}" data-s="${neste.id}" aria-label="Gjort: ${esc(neste.tekst)}"></button>` : `<span class="db-sjekk paa" aria-hidden="true">✓</span>`}
       <span class="db-tekst">${esc(r.ikon || "⭐")} ${esc(r.navn)}<small>${neste ? "Neste: " + esc(neste.tekst) : "Ferdig for i dag"} · ${vis.filter(s => g.includes(s.id)).length}/${vis.length}</small></span></li>` });
   });
-  dg.oppg.forEach(({ o }) => del.fri.push({ t: 9998, html: `<li class="db-linje">
+  dg.oppg.forEach(({ o, tross }) => del.fri.push({ t: 9998, html: `<li class="db-linje">
     <button type="button" class="db-sjekk" data-a="ferdig" data-id="${o.id}" aria-label="Ferdig: ${esc(o.tekst)}"></button>
-    <span class="db-tekst">${esc(o.tekst)}<small>${(STORRELSE[o.str] || STORRELSE.middels).navn}${o.sted === "ute" ? " · ute" : ""}</small></span></li>` }));
+    <span class="db-tekst">${esc(o.tekst)}<small>${oppgaveMeta(o)}${tross ? ' · <span class="rod">fristen nærmer seg, uansett vær</span>' : ""}</small></span>
+    <button type="button" class="db-hopp" data-a="hopp" data-id="${o.id}" title="Ikke i dag" aria-label="Ikke i dag: ${esc(o.tekst)}">↷</button></li>` }));
   const mp = matplan(), fra = matplanDag(dg.d, mp), r = fra && fra.dag && !fra.dag.slettet ? oppskriftMedId(fra.dag.middag, mp) : null;
   if (r) del.kveld.push({ t: 1080, html: `<li class="db-linje"><span class="db-tid">🍽️</span><span class="db-tekst">${esc(r.navn)}<small>Middag fra Matplan</small></span></li>` });
   const har = DEL_AV_DAGEN.filter(([k]) => del[k].length);
-  return `<h3 class="db-tittel">I dag <button type="button" class="db-lenke" data-a="fane" data-fane="idag">Åpne →</button></h3>
+  // Som på den gamle «I dag»: tomt, borte, og «Har du tid til mer?»
+  let ekstra = "";
+  if (!state.oppgaver.length) ekstra = `<p class="db-liten">Du har ingen oppgaver ennå.</p><p><button type="button" class="db-knapp" data-a="fane" data-fane="oppgaver">➕ Legg inn oppgaver</button></p>`;
+  else if (dg.st.borte) ekstra = `<p class="db-liten">Du er borte i dag, så ingen oppgaver er planlagt.</p>`;
+  else {
+    if (!dg.oppg.length && !dg.ferdige.length) ekstra = `<p class="db-liten">Ingen oppgaver i dag${dg.kap ? "" : " (du har satt av ingen tid)"}. Kos deg!</p>`;
+    const mer = state.oppgaver.filter(o => !o.ferdig && o.gjort !== dg.iso && plan.plassert[o.id] !== 0)
+      .filter(o => !(dg.st.barn && !kortOppgave(o)) && !(o.sted === "ute" && vaer.status === "ok" && dg.fint !== true))
+      .sort((a, b) => (plan.plassert[a.id] ?? 99) - (plan.plassert[b.id] ?? 99)).slice(0, 5);
+    if (mer.length) {
+      ekstra += `<button type="button" class="db-lenke" data-a="mer" aria-expanded="${visMer}">${visMer ? "Skjul" : "Har du tid til mer?"}</button>`;
+      if (visMer) ekstra += `<ul class="db-mer">${mer.map(o => { const p = plan.plassert[o.id];
+        return `<li class="db-linje"><span class="db-tekst">${esc(o.tekst)}<small>${oppgaveMeta(o, { plan: p !== undefined ? "planlagt " + dagTekst(plan.dager[p].d) : "" })}</small></span>
+          <button type="button" class="db-knapp liten" data-a="idag" data-id="${o.id}">Gjør i dag</button></li>`; }).join("")}</ul>`;
+    }
+  }
+  return `<h3 class="db-tittel">Dagen <button type="button" class="db-lenke" data-a="fane" data-fane="oppgaver">Oppgaver →</button></h3>
     ${har.length ? har.map(([k, navn]) => `<div class="db-del"><p class="db-delnavn">${navn}</p><ul>${del[k].sort((a, b) => a.t - b.t).map(x => x.html).join("")}</ul></div>`).join("")
-      : `<p class="db-liten">Ingenting planlagt. Kos deg!</p>`}
+      : ""}
+    ${ekstra}
     ${dg.ferdige.length ? `<details class="db-gjort"><summary>Gjort (${dg.ferdige.length})</summary><ul>${dg.ferdige.map(o => `<li class="db-linje gjort"><button type="button" class="db-sjekk paa" data-a="angre" data-id="${o.id}" aria-label="Angre: ${esc(o.tekst)}">✓</button><span class="db-tekst">${esc(o.tekst)}</span></li>`).join("")}</ul></details>` : ""}`;
 }
 
@@ -334,18 +359,18 @@ HANDLING.dbVann = b => {
 HANDLING.dbVannMaal = () => { const i = VANN_MAAL.indexOf(state.innst.vannMaal); state.innst.vannMaal = VANN_MAAL[(i + 1) % VANN_MAAL.length]; lagre(); render(); };
 
 function dbVane() {
-  if (!state.vaner.length) return `<h3 class="db-tittel">🌱 Ukens vane</h3>
+  if (!state.vaner.length) return `<h3 class="db-tittel">🌱 Vaner</h3>
     <p class="db-liten">Du har ingen vaner ennå. En vane er noe du vil gjøre noen ganger i uken, som å gå tur eller lese.</p>
     <p><button type="button" class="db-knapp" data-a="fane" data-fane="mal">➕ Legg til en vane</button></p>`;
-  const v = state.vaner.find(x => x.id === state.innst.ukensVane) || state.vaner[0];
-  const mandag = mandagFor(iDag()), idag = iso(iDag()), n = vaneUke(v, iDag());
-  return `<h3 class="db-tittel">🌱 Ukens vane</h3>
-    ${state.vaner.length > 1 ? `<select class="db-velg" data-c="dbUkensVane" aria-label="Velg ukens vane">${state.vaner.map(x => `<option value="${x.id}" ${x.id === v.id ? "selected" : ""}>${esc(x.ikon)} ${esc(x.navn)}</option>`).join("")}</select>` : `<p class="db-vanenavn">${esc(v.ikon)} ${esc(v.navn)}</p>`}
-    <div class="db-ukeprikker">${Array.from({ length: 7 }, (_, i) => { const d = iso(pluss(mandag, i)); return `<span class="${v.logg.includes(d) ? "paa" : ""} ${d === idag ? "idag" : ""}"><small>${UKEDAG_KORT[(i + 1) % 7]}</small></span>`; }).join("")}</div>
-    <p class="db-tall">${n}<small>/ ${v.maal} denne uken</small></p>
-    <button type="button" class="db-knapp ${v.logg.includes(idag) ? "valgt" : ""}" data-a="vane" data-id="${v.id}">${v.logg.includes(idag) ? "✓ Gjort i dag" : "Gjort i dag"}</button>`;
+  const mandag = mandagFor(iDag()), idag = iso(iDag());
+  return `<h3 class="db-tittel">🌱 Vaner <button type="button" class="db-lenke" data-a="fane" data-fane="mal">Alle →</button></h3>
+    <ul class="db-vaner">${state.vaner.map(v => { const n = vaneUke(v, iDag()), gjort = v.logg.includes(idag), rekke = vaneRekke(v);
+      return `<li>
+        <button type="button" class="db-vaneknapp ${gjort ? "paa" : ""}" data-a="vane" data-id="${v.id}" aria-pressed="${gjort}" aria-label="${esc(v.navn)}${gjort ? ", gjort i dag" : ""}">${esc(v.ikon || "⭐")}</button>
+        <div class="db-tekst">${esc(v.navn)}<small>${n} av ${v.maal} denne uken${n >= v.maal ? " ✓" : ""}${rekke > 1 ? ` · 🔥 ${rekke} uker` : ""}</small>
+          <span class="db-ukeprikker liten">${Array.from({ length: 7 }, (_, i) => { const d = iso(pluss(mandag, i)); return `<i class="${v.logg.includes(d) ? "paa" : ""} ${d === idag ? "idag" : ""}" title="${UKEDAG_KORT[(i + 1) % 7]}"></i>`; }).join("")}</span></div>
+      </li>`; }).join("")}</ul>`;
 }
-ENDRING.dbUkensVane = el => { state.innst.ukensVane = el.value; return false; };
 
 function medaljeFor(dager) { let forrige = 0; for (const m of MEDALJER) { if (dager < m) return { neste: m, forrige }; forrige = m; } return { neste: null, forrige }; }
 function dbRekker() {
@@ -388,7 +413,7 @@ function dbBevegelse(idag) {
   const harNoen = uke.some(x => x.n != null);
   if (!harNoen && h.trening == null) return `<h3 class="db-tittel">🏃 Bevegelse</h3>
     <p class="db-liten">Skritt og trening kan hentes fra Apple Watch eller iPhone, sammen med søvnen.</p>
-    ${helseOppskrift(true)}`;
+    <p><button type="button" class="db-knapp" data-a="dbOppskrift">⌚ Slik kobler du til Apple Watch</button></p>`;
   const topp = Math.max(maal, ...uke.map(x => x.n || 0));
   const snitt = uke.filter(x => x.n != null), sn = snitt.length ? snitt.reduce((a, x) => a + x.n, 0) / snitt.length : null;
   const tr = h.trening;
@@ -405,25 +430,42 @@ function dbBevegelse(idag) {
     </div>
     ${sn != null ? `<p class="db-liten">Snitt ${Math.round(sn).toLocaleString("nb-NO")} skritt siste ${snitt.length === 1 ? "dag" : snitt.length + " dager"}</p>` : ""}
     ${tips ? `<p class="db-tips">${tips}</p>` : ""}
-    ${helseOppskrift(false)}`;
+    <button type="button" class="db-lenke" data-a="dbOppskrift">⌚ Om Apple Watch-tallene</button>`;
 }
 HANDLING.dbSkrittMaal = () => { const i = SKRITT_MAAL.indexOf(state.innst.skrittMaal); state.innst.skrittMaal = SKRITT_MAAL[(i + 1) % SKRITT_MAAL.length]; lagre(); render(); };
 
-function helseOppskrift(aapen) {
-  const lenke = location.origin + "/livsplanleggeren/?helse&sovn=7,5&skritt=6000&trening=20";
-  return `<details class="db-oppskrift"><summary>⌚ ${aapen ? "Slik kobler du til Apple Watch" : "Om Apple Watch-tallene"}</summary>
-    <p>En nettside får ikke lese Apple Helse. Men en <b>snarvei</b> på iPhonen kan lese tallene og sende dem hit. Lag den én gang i appen <b>Snarveier</b>:</p>
-    <ol>
-      <li>Trykk <b>+</b> for en ny snarvei og kall den «Til Livsplan».</li>
-      <li>Legg til <b>Finn helseprøver</b>: type <b>Søvn</b>, verdi er ikke «I seng» og ikke «Våken», sluttdato er <b>i dag</b>.</li>
-      <li>Legg til <b>Hent detaljer om helseprøver</b>: <b>Varighet</b>. Deretter <b>Beregn statistikk</b>: <b>Sum</b>. Gi den navnet «Søvn».</li>
-      <li>Legg til <b>Finn helseprøver</b>: type <b>Skritt</b>, startdato er <b>i dag</b>. Deretter <b>Beregn statistikk</b>: <b>Sum</b>. Kall den «Skritt».</li>
-      <li>Gjør det samme med <b>Treningsminutter</b> (valgfritt). Kall den «Trening».</li>
-      <li>Til slutt <b>Åpne URL-er</b> med denne lenken, der du bytter ut tallene med de tre verdiene du laget:<br><code>${esc(location.origin)}/livsplanleggeren/?helse&amp;sovn=<i>Søvn</i>&amp;skritt=<i>Skritt</i>&amp;trening=<i>Trening</i></code></li>
-      <li>Under <b>Automatisering</b> i Snarveier kan den kjøres av seg selv, for eksempel når vekkerklokken stoppes og klokka 21.</li>
+HANDLING.dbOppskrift = () => {
+  byttFane("innst");
+  setTimeout(() => { const el = document.getElementById("apple-watch"); if (el) { el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" }); } }, 120);
+};
+
+/* Oppskriften på snarveien ligger under Innstillinger. */
+function helseOppskrift() {
+  const rot = location.origin + "/livsplanleggeren/";
+  const sist = Object.keys(state.helse).sort().pop();
+  return `<details class="kort oppskrift" id="apple-watch">
+    <summary><h2>⌚ Apple Watch og Helse</h2></summary>
+    <p>Søvn, skritt og trening fra Apple Watch (eller iPhonen) kan vises på «I dag». En nettside får ikke lese Apple Helse selv, men en <b>snarvei</b> på iPhonen kan lese tallene og sende dem hit. Du lager den én gang:</p>
+    ${sist ? `<p class="tips">✓ Sist mottatt: ${esc(stor(dagTekst(fraIso(sist))))}.</p>` : ""}
+    <ol class="steg">
+      <li><b>Logg inn i Safari.</b> Snarveien åpner Livsplanleggeren i Safari, så du må være logget inn der (ikke bare i appen på Hjem-skjermen).</li>
+      <li>Åpne appen <b>Snarveier</b>, trykk <b>+</b> og gi snarveien navnet <b>Til Livsplan</b>.</li>
+      <li><b>Søvn:</b> Søk etter «helse» og legg til <b>Finn helseprøver</b>. Velg type <b>Søvn</b>, og legg til filtrene: <i>Verdi er ikke I seng</i>, <i>Verdi er ikke Våken</i> og <i>Sluttdato er i dag</i>.
+        Legg så til <b>Hent detaljer om helseprøver</b> med <b>Varighet</b>, og til slutt <b>Beregn statistikk</b> med <b>Sum</b>.</li>
+      <li><b>Skritt:</b> Legg til <b>Finn helseprøver</b> igjen, type <b>Skritt</b>, filter <i>Startdato er i dag</i>. Deretter <b>Beregn statistikk</b> med <b>Sum</b>.</li>
+      <li><b>Trening</b> (valgfritt): Det samme som skritt, men med type <b>Treningsminutter</b>.</li>
+      <li><b>Send tallene:</b> Legg til <b>URL</b> og skriv inn adressen under. Der det står <span class="plass">SØVN</span>, <span class="plass">SKRITT</span> og <span class="plass">TRENING</span>, trykker du og velger <b>Velg variabel</b>, og velger svaret fra riktig «Beregn statistikk». Legg til slutt til <b>Åpne URL-er</b>.
+        <code>${esc(rot)}?helse&amp;sovn=<span class="plass">SØVN</span>&amp;skritt=<span class="plass">SKRITT</span>&amp;trening=<span class="plass">TRENING</span></code></li>
+      <li><b>Prøv den:</b> Trykk ▶︎. Første gang spør iPhonen om snarveien får lese Helse-data. Svar <b>Tillat</b>. Safari åpnes, og du ser «Tallene fra Apple Watch er lagt inn».</li>
+      <li><b>Kjør av seg selv:</b> Under <b>Automatisering</b> i Snarveier trykker du <b>+</b>, velger for eksempel <b>Vekkerklokke → Når den stoppes</b> (for søvnen) og <b>Tidspunkt → 21:00</b> (for skrittene), velger <b>Kjør umiddelbart</b> og snarveien <b>Til Livsplan</b>.</li>
     </ol>
-    <p class="db-liten">Tallene lagres i databasen og vises på alle enhetene dine, også iPaden. Søvn kan sendes i timer, minutter eller sekunder. Prøv gjerne <a href="${esc(lenke)}">en lenke med eksempeltall</a> først.</p>
+    <p class="svak liten">Navnene på stegene kan være litt annerledes, avhengig av iOS-versjonen. Det går an å sende med flere tall: <code class="kort-kode">&amp;kcal=…&amp;puls=…</code> (aktive kalorier og hvilepuls) og <code class="kort-kode">&amp;legg=23:10&amp;opp=06:50</code>. Søvn kan være i timer, minutter eller sekunder. Tallene lagres i databasen og vises på alle enhetene dine.</p>
+    <div class="knapper"><a class="knapp" href="${esc(rot)}?helse&amp;sovn=7,5&amp;skritt=6500&amp;trening=25">Prøv med eksempeltall</a></div>
   </details>`;
+}
+{
+  const visInnstUtenHelse = FANER.innst;
+  FANER.innst = () => visInnstUtenHelse() + helseOppskrift();
 }
 
 /* ---------------- Fast skjerm (iPad som står fast) ---------------- */
@@ -450,12 +492,13 @@ HANDLING.dbFast = () => {
 };
 function fastKlasse() { document.documentElement.classList.toggle("lpl-fast", erFast()); }
 fastKlasse();
-if (erFast() && /^#?(idag)?$/.test(location.hash)) { history.replaceState(null, "", location.pathname + location.search + "#dashbord"); aktivFane = "dashbord"; }
+// Gamle lenker til #dashbord går til «I dag», som nå er dashbordet.
+if (location.hash === "#dashbord") { history.replaceState(null, "", location.pathname + location.search + "#idag"); aktivFane = "idag"; }
 
 // Skjermen skal ikke slukke (Safari 16.4 og nyere). Slippes når man går til en annen fane.
 let vakeLaas = null;
 async function vaken() {
-  const skal = erFast() && aktivFane === "dashbord" && document.visibilityState === "visible";
+  const skal = erFast() && aktivFane === "idag" && document.visibilityState === "visible";
   try {
     if (!skal) { if (vakeLaas) { const l = vakeLaas; vakeLaas = null; await l.release(); } return; }
     if (vakeLaas || !("wakeLock" in navigator)) return;
@@ -478,7 +521,7 @@ function opptatt() {
 }
 let sistHentet = Date.now(), sistVaer = Date.now();
 function dbTikk(tving) {
-  if (aktivFane !== "dashbord" || document.visibilityState !== "visible") return;
+  if (aktivFane !== "idag" || document.visibilityState !== "visible") return;
   document.querySelectorAll("[data-klokke]").forEach(el => { el.textContent = klokke(); });
   const h = new Date().getHours(), fast = erFast(), rot = document.documentElement;
   if (tegnetDato && tegnetDato !== iso(iDag()) && !opptatt()) { render(); return; }
@@ -512,7 +555,6 @@ function dbUken(plan) {
 }
 
 function dbMatPenger(dg) {
-  const mp = matplan(), fra = matplanDag(dg.d, mp), r = fra && fra.dag && !fra.dag.slettet ? oppskriftMedId(fra.dag.middag, mp) : null;
   let penger = "";
   if (typeof PENGER !== "undefined" && PENGER.les()) {
     const d = iDag(); d.setDate(1); d.setMonth(d.getMonth() - 1);
@@ -520,8 +562,7 @@ function dbMatPenger(dg) {
     if (m) penger = `<div class="db-mini"><p class="db-liten">💰 ${stor(MAANED[d.getMonth()])}</p><p class="db-tall">${kr(m.ut || 0).replace(" kr", "")}<small>kr brukt</small></p>
       <p class="db-liten">${m.sparing > 0 ? `spart ${kr(m.sparing)}` : "ingen sparing registrert"} · <a href="/pengeplan/">Penger →</a></p></div>`;
   }
-  return `<h3 class="db-tittel">Mat og penger</h3>
-    <div class="db-mini"><p class="db-liten">🍽️ Middag i dag</p><p class="db-middag">${r ? esc(r.navn) : "Ikke planlagt"}</p>
-      <p class="db-liten"><a href="/matplan/">${r ? "Se oppskriften" : "Lag ukeplanen"} →</a></p></div>
-    ${penger}`;
+  const middag = middagskort(dg);
+  if (!middag && !penger) return "";
+  return `${middag}${penger}`;
 }

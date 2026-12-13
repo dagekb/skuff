@@ -20,7 +20,6 @@
     { id: "oppgaver", navn: "Oppgaver", ikon: "✅", url: "/livsplanleggeren/#oppgaver" },
     { id: "mat", navn: "Mat", ikon: "🍽️", url: "/matplan/" },
     { id: "penger", navn: "Penger", ikon: "💰", url: "/pengeplan/" },
-    { id: "dashbord", navn: "Dashbord", ikon: "🔮", url: "/livsplanleggeren/#dashbord" },
     { id: "rutiner", navn: "Rutiner", lang: "Rutiner og humør", ikon: "🌅", url: "/livsplanleggeren/#rutiner" },
     { id: "mal", navn: "Mål", lang: "Mål og vaner", ikon: "🎯", url: "/livsplanleggeren/#mal" },
     { id: "avtaler", navn: "Avtaler", lang: "Avtaler og bursdager", ikon: "📅", url: "/livsplanleggeren/#avtaler" },
@@ -48,7 +47,7 @@
     const h = (location.hash || "#idag").slice(1).split("/")[0];
     if (f.includes(h)) return h;
     if (h === "kalender" && f.includes("uke")) return "uke";
-    return ["mal", "innst", "avtaler", "kalender", "rutiner", "dashbord", "mer"].includes(h) ? "mer" : "idag";
+    return ["mal", "innst", "avtaler", "kalender", "rutiner", "mer"].includes(h) ? "mer" : "idag";
   }
 
   const stil = document.createElement("style");
