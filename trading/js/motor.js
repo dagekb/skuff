@@ -195,6 +195,116 @@
     return { o, c, gronn: c.map((v, i) => v > o[i]) };
   }
 
+  // Vektet snitt og Hull-snittet (raskere snittlinje med lite etterslep).
+  function wma(v, n) {
+    const ut = tom(v.length), d = (n * (n + 1)) / 2;
+    for (let i = n - 1; i < v.length; i++) {
+      let s = 0, hel = true;
+      for (let j = 0; j < n; j++) { const x = v[i - j]; if (x == null) { hel = false; break; } s += x * (n - j); }
+      if (hel) ut[i] = s / d;
+    }
+    return ut;
+  }
+  function hull(c, n) {
+    const a = wma(c, Math.round(n / 2)), b = wma(c, n);
+    return wma(a.map((x, i) => (x == null || b[i] == null ? null : 2 * x - b[i])), Math.round(Math.sqrt(n)));
+  }
+
+  // Kaufmans adaptive snitt: følger kursen tett når den går rett vei, og ligger stille når den hakker.
+  function kama(c, n, rask, sakte) {
+    const ut = tom(c.length);
+    if (c.length <= n) return ut;
+    const fr = 2 / (rask + 1), sl = 2 / (sakte + 1);
+    let k = c[n - 1];
+    for (let i = n; i < c.length; i++) {
+      let stoy = 0;
+      for (let j = i - n + 1; j <= i; j++) stoy += Math.abs(c[j] - c[j - 1]);
+      const er = stoy ? Math.abs(c[i] - c[i - n]) / stoy : 0;
+      k += (er * (fr - sl) + sl) ** 2 * (c[i] - k);
+      ut[i] = k;
+    }
+    return ut;
+  }
+
+  // ADX med +DI og −DI (Wilder): hvor sterk trenden er, og hvilken vei.
+  function adx(lys, n) {
+    const N = lys.length, pdi = tom(N), mdi = tom(N), ax = tom(N);
+    let tr = 0, pdm = 0, mdm = 0, adxv = null;
+    const dxs = [];
+    for (let i = 1; i < N; i++) {
+      const x = lys[i], f = lys[i - 1];
+      const opp = x.h - f.h, ned = f.l - x.l;
+      const p = opp > ned && opp > 0 ? opp : 0, m = ned > opp && ned > 0 ? ned : 0;
+      const t = Math.max(x.h - x.l, Math.abs(x.h - f.c), Math.abs(x.l - f.c));
+      if (i <= n) { tr += t; pdm += p; mdm += m; if (i < n) continue; }
+      else { tr = tr - tr / n + t; pdm = pdm - pdm / n + p; mdm = mdm - mdm / n + m; }
+      const P = tr ? (100 * pdm) / tr : 0, Mi = tr ? (100 * mdm) / tr : 0;
+      pdi[i] = P; mdi[i] = Mi;
+      const dx = P + Mi ? (100 * Math.abs(P - Mi)) / (P + Mi) : 0;
+      if (adxv == null) { dxs.push(dx); if (dxs.length === n) { adxv = dxs.reduce((a, b) => a + b, 0) / n; ax[i] = adxv; } }
+      else { adxv = (adxv * (n - 1) + dx) / n; ax[i] = adxv; }
+    }
+    return { pdi, mdi, adx: ax };
+  }
+
+  // Høyeste og laveste de n siste lysene, med lyset selv.
+  function vindu(lys, n) {
+    const hh = tom(lys.length), ll = tom(lys.length);
+    for (let i = n - 1; i < lys.length; i++) {
+      let h = -Infinity, l = Infinity;
+      for (let j = i - n + 1; j <= i; j++) { if (lys[j].h > h) h = lys[j].h; if (lys[j].l < l) l = lys[j].l; }
+      hh[i] = h; ll[i] = l;
+    }
+    return { hh, ll };
+  }
+
+  // Aroon: hvor nylig den høyeste og laveste kursen de n siste lysene var (100 = nå).
+  function aroon(lys, n) {
+    const N = lys.length, opp = tom(N), ned = tom(N);
+    for (let i = n; i < N; i++) {
+      let hi = i - n, lo = i - n;
+      for (let j = i - n + 1; j <= i; j++) { if (lys[j].h >= lys[hi].h) hi = j; if (lys[j].l <= lys[lo].l) lo = j; }
+      opp[i] = (100 * (n - (i - hi))) / n; ned[i] = (100 * (n - (i - lo))) / n;
+    }
+    return { opp, ned };
+  }
+
+  // Williams %R: 0 = på toppen av perioden, −100 = på bunnen.
+  function williamsR(lys, n) {
+    const { hh, ll } = vindu(lys, n);
+    return lys.map((x, i) => (hh[i] == null ? null : hh[i] > ll[i] ? (-100 * (hh[i] - x.c)) / (hh[i] - ll[i]) : -50));
+  }
+
+  // Parabolic SAR (Wilder): et stopp som strammes inn jo lenger trenden varer.
+  function parabolsk(lys, steg, maks) {
+    const N = lys.length, s = tom(N), retning = tom(N);
+    if (N < 3) return { sar: s, retning };
+    let opp = lys[1].c >= lys[0].c, v = opp ? lys[0].l : lys[0].h, ep = opp ? lys[1].h : lys[1].l, af = steg;
+    for (let i = 2; i < N; i++) {
+      const x = lys[i];
+      v += af * (ep - v);
+      if (opp) {
+        v = Math.min(v, lys[i - 1].l, lys[i - 2].l);
+        if (x.l < v) { opp = false; v = ep; ep = x.l; af = steg; }
+        else if (x.h > ep) { ep = x.h; af = Math.min(af + steg, maks); }
+      } else {
+        v = Math.max(v, lys[i - 1].h, lys[i - 2].h);
+        if (x.h > v) { opp = true; v = ep; ep = x.h; af = steg; }
+        else if (x.l < ep) { ep = x.l; af = Math.min(af + steg, maks); }
+      }
+      s[i] = v; retning[i] = opp ? 1 : -1;
+    }
+    return { sar: s, retning };
+  }
+
+  // On-Balance Volume: volumet legges til på dager som stiger og trekkes fra på dager som faller.
+  function obv(lys) {
+    const ut = tom(lys.length);
+    let v = 0;
+    for (let i = 0; i < lys.length; i++) { if (i > 0) v += lys[i].c > lys[i - 1].c ? lys[i].v : lys[i].c < lys[i - 1].c ? -lys[i].v : 0; ut[i] = v; }
+    return ut;
+  }
+
   // Fast «tilfeldig» tall i [0, 1) for et symbol og et tidspunkt, så myntkastet blir likt i backtest og live.
   function terning(tekst) {
     let h = 2166136261;
@@ -437,6 +547,190 @@
       },
       forklaring: p => [`Kjøper tilfeldig med ${tall(p.sjanse * 100, 0)} % sjanse per lys, med vanlig stopp og kursmål.`,
         'Den er med for å vise hva ren flaks gir. Ligger en strategi under myntkastet, er den ikke noe å stole på.']
+    },
+
+    // ---------- Pakke 2 (desember 2026): kjente strategier fra bøker, forskning og TradingView, skrevet på nytt her ----------
+
+    gullkors: {
+      navn: 'Gullkors 50/200 døgn', type: 'Trend', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000,
+      kort: 'Klassikeren: eier mynten når 50-døgnssnittet er over 200-døgnssnittet, og selger ved «dødskorset».',
+      param: { smaRask: 300, smaSakte: 1200, stoppAtr: 4, maksTimer: 0 },
+      ind: (L, p, c) => ({ rask: sma(c, p.smaRask), sakte: sma(c, p.smaSakte) }),
+      inn(L, I, i, p) {
+        if (I.sakte[i] == null) return null;
+        if (I.rask[i] > I.sakte[i] && L[i].c > I.rask[i]) return { kjop: true, grunn: '50-døgnssnittet er over 200-døgnssnittet og kursen over begge' };
+        return { status: I.rask[i] > I.sakte[i] ? 'Gullkors, men kursen er under 50-døgnssnittet. Venter.' : '50-døgnssnittet er under 200-døgnssnittet. Venter på gullkors.' };
+      },
+      ut: (pos, L, I, i) => (I.rask[i] < I.sakte[i] ? 'Dødskors: 50-døgnssnittet krysset under 200-døgnssnittet' : null),
+      forklaring: p => [`Kjøper når snittet for ${Math.round(p.smaRask / 6)} døgn er over snittet for ${Math.round(p.smaSakte / 6)} døgn og kursen er over begge.`, 'Selger når det korte snittet krysser under det lange («dødskors»). Ingen tidsgrense.']
+    },
+
+    tsmom: {
+      navn: 'Tidsserie-momentum', type: 'Momentum', stil: 'trend', intervaller: ['4h'],
+      kort: 'Fra forskningen: eier mynten når den har steget den siste måneden, og står over når den har falt.',
+      param: { lengde: 180, stoppAtr: 4, maksTimer: 0 },
+      ind: (L, p, c) => ({ mom: c.map((x, i) => (i >= p.lengde ? x / c[i - p.lengde] - 1 : null)) }),
+      inn(L, I, i, p) {
+        if (I.mom[i] == null) return null;
+        if (I.mom[i] > 0) return { kjop: true, grunn: `Steget ${tall(I.mom[i] * 100, 1)} % siste ${Math.round(p.lengde / 6)} døgn` };
+        return { status: `Ned ${tall(-I.mom[i] * 100, 1)} % siste ${Math.round(p.lengde / 6)} døgn. Venter på positiv utvikling.` };
+      },
+      ut: (pos, L, I, i, p) => (I.mom[i] != null && I.mom[i] < 0 ? `Lavere enn for ${Math.round(p.lengde / 6)} døgn siden` : null),
+      forklaring: p => [`Kjøper når kursen er høyere enn for ${p.lengde} lys siden (ca. ${Math.round(p.lengde / 6)} døgn).`, 'Selger når den er lavere. Ingen tidsgrense.']
+    },
+
+    keltner: {
+      navn: 'Keltner-utbrudd', type: 'Utbrudd', stil: 'trend',
+      kort: 'Kjøper når kursen bryter over et bånd på snittet pluss to ganger svingningen (ATR), i opptrend.',
+      param: { lengde: 20, faktor: 2, emaTrend: 200, stoppAtr: 2 },
+      ind: (L, p, c) => { const m = ema(c, p.lengde), a = atr(L, p.lengde); return { midt: m, opp: m.map((x, i) => (x == null || a[i] == null ? null : x + p.faktor * a[i])), emaTrend: ema(c, p.emaTrend) }; },
+      inn(L, I, i, p) {
+        if (I.opp[i - 1] == null || I.emaTrend[i] == null) return null;
+        const c = L[i].c;
+        if (c > I.opp[i] && L[i - 1].c <= I.opp[i - 1] && c > I.emaTrend[i]) return { kjop: true, grunn: 'Brøt over Keltner-båndet' };
+        return { status: `${trendTekst(c, I.emaTrend[i], p.emaTrend)}. Øvre bånd ${prisTekst(I.opp[i])}.` };
+      },
+      ut: (pos, L, I, i, p) => (I.midt[i] != null && L[i].c < I.midt[i] ? `Under EMA ${p.lengde} (midten av båndet)` : null),
+      forklaring: p => [`Øvre bånd er EMA ${p.lengde} pluss ${tall(p.faktor, 1)} × ATR. Kjøper når kursen lukker over båndet og er over EMA ${p.emaTrend}.`, `Selger når kursen lukker under EMA ${p.lengde}.`]
+    },
+
+    adx: {
+      navn: 'ADX-trend', type: 'Trend', stil: 'trend',
+      kort: 'Kjøper når +DI krysser over −DI og ADX sier at trenden er sterk, og selger når retningen snur.',
+      param: { adxLengde: 14, adxNiva: 25, emaTrend: 200, stoppAtr: 2.5 },
+      ind: (L, p, c) => Object.assign(adx(L, p.adxLengde), { emaTrend: ema(c, p.emaTrend) }),
+      inn(L, I, i, p) {
+        if (I.adx[i] == null || I.pdi[i - 1] == null || I.emaTrend[i] == null) return null;
+        const kryss = I.pdi[i] > I.mdi[i] && I.pdi[i - 1] <= I.mdi[i - 1];
+        if (kryss && I.adx[i] > p.adxNiva && L[i].c > I.emaTrend[i]) return { kjop: true, grunn: `+DI krysset over −DI med ADX ${tall(I.adx[i], 0)}` };
+        return { status: `ADX ${tall(I.adx[i], 0)} (sterk trend over ${p.adxNiva}). +DI er ${I.pdi[i] > I.mdi[i] ? 'over' : 'under'} −DI.` };
+      },
+      ut: (pos, L, I, i) => (I.mdi[i] > I.pdi[i] ? '−DI krysset over +DI' : null),
+      forklaring: p => [`Kjøper når +DI krysser over −DI, ADX(${p.adxLengde}) er over ${p.adxNiva} og kursen er over EMA ${p.emaTrend}.`, 'Selger når −DI går over +DI.']
+    },
+
+    ichimoku: {
+      navn: 'Ichimoku-skyen', type: 'Trend', stil: 'trend',
+      kort: 'Kjøper når kursen er over skyen og den raske linjen krysser over den langsomme, og selger under kijun-linjen.',
+      param: { tenkan: 9, kijun: 26, senkouB: 52, stoppAtr: 2.5 },
+      ind(L, p) {
+        const t = vindu(L, p.tenkan), k = vindu(L, p.kijun), b = vindu(L, p.senkouB), s = p.kijun;
+        const tl = t.hh.map((h, i) => (h == null ? null : (h + t.ll[i]) / 2)), kl = k.hh.map((h, i) => (h == null ? null : (h + k.ll[i]) / 2));
+        const bl = b.hh.map((h, i) => (h == null ? null : (h + b.ll[i]) / 2));
+        // Skyen som gjelder nå, er regnet ut for «kijun» lys siden.
+        const a = L.map((x, i) => (i >= s && tl[i - s] != null && kl[i - s] != null ? (tl[i - s] + kl[i - s]) / 2 : null));
+        const sb = L.map((x, i) => (i >= s ? bl[i - s] : null));
+        return { tenkan: tl, kijunL: kl, skyTopp: a.map((x, i) => (x == null || sb[i] == null ? null : Math.max(x, sb[i]))) };
+      },
+      inn(L, I, i, p) {
+        if (I.skyTopp[i] == null || I.kijunL[i - 1] == null) return null;
+        const over = L[i].c > I.skyTopp[i];
+        if (over && I.tenkan[i] > I.kijunL[i] && I.tenkan[i - 1] <= I.kijunL[i - 1]) return { kjop: true, grunn: 'Over skyen, tenkan krysset over kijun' };
+        return { status: `Kursen er ${over ? 'over' : 'under'} skyen (${prisTekst(I.skyTopp[i])}). Venter på at tenkan krysser over kijun over skyen.` };
+      },
+      ut: (pos, L, I, i) => (I.kijunL[i] != null && L[i].c < I.kijunL[i] ? 'Under kijun-linjen' : null),
+      forklaring: p => [`Tenkan er midten av de siste ${p.tenkan} lysene, kijun av de siste ${p.kijun}, og skyen bygger på dem og de siste ${p.senkouB}, flyttet ${p.kijun} lys fram.`, 'Kjøper når kursen er over skyen og tenkan krysser over kijun. Selger når kursen lukker under kijun.']
+    },
+
+    sar: {
+      navn: 'Parabolic SAR', type: 'Trend', stil: 'trend',
+      kort: 'Kjøper når SAR-punktene snur under kursen i en opptrend, og bruker dem som stopp som strammes inn.',
+      param: { sarSteg: 0.02, sarMaks: 0.2, emaTrend: 200, stoppAtr: 3 },
+      ind: (L, p, c) => Object.assign(parabolsk(L, p.sarSteg, p.sarMaks), { emaTrend: ema(c, p.emaTrend) }),
+      inn(L, I, i, p) {
+        if (I.retning[i - 1] == null || I.emaTrend[i] == null) return null;
+        if (I.retning[i] === 1 && I.retning[i - 1] === -1 && L[i].c > I.emaTrend[i]) return { kjop: true, grunn: 'SAR snudde under kursen', stopp: I.sar[i] };
+        return { status: `${trendTekst(L[i].c, I.emaTrend[i], p.emaTrend)}. SAR er ${I.retning[i] === 1 ? 'under' : 'over'} kursen.` };
+      },
+      ut: (pos, L, I, i) => (I.retning[i] === -1 ? 'SAR snudde over kursen' : null),
+      forklaring: p => [`Parabolic SAR med steg ${tall(p.sarSteg, 2)} og høyst ${tall(p.sarMaks, 2)}. Kjøper når SAR snur under kursen og kursen er over EMA ${p.emaTrend}.`, 'Stoppen settes på SAR-punktet, og den selger når SAR snur over kursen.']
+    },
+
+    chandelier: {
+      navn: 'Trend med Chandelier-stopp', type: 'Trend', stil: 'trend',
+      kort: 'Kjøper når kursen krysser over EMA 50 i opptrend, og selger når den faller 3 × ATR fra toppen.',
+      param: { emaRask: 50, emaSakte: 200, chLengde: 22, chFaktor: 3, stoppAtr: 3 },
+      ind: (L, p, c) => { const v = vindu(L, p.chLengde), a = atr(L, p.chLengde); return { rask: ema(c, p.emaRask), sakte: ema(c, p.emaSakte), lysekrone: v.hh.map((h, i) => (h == null || a[i] == null ? null : h - p.chFaktor * a[i])) }; },
+      inn(L, I, i, p) {
+        if (I.sakte[i] == null || I.rask[i - 1] == null) return null;
+        const c = L[i].c;
+        if (c > I.rask[i] && L[i - 1].c <= I.rask[i - 1] && I.rask[i] > I.sakte[i]) return { kjop: true, grunn: `Krysset over EMA ${p.emaRask} i opptrend` };
+        return { status: `EMA ${p.emaRask} er ${I.rask[i] > I.sakte[i] ? 'over' : 'under'} EMA ${p.emaSakte}. Venter på kryss over EMA ${p.emaRask}.` };
+      },
+      ut: (pos, L, I, i, p) => (I.lysekrone[i] != null && L[i].c < I.lysekrone[i] ? `${tall(p.chFaktor, 1)} × ATR under toppen (Chandelier)` : null),
+      forklaring: p => [`Kjøper når kursen krysser over EMA ${p.emaRask} og EMA ${p.emaRask} er over EMA ${p.emaSakte}.`, `Selger når kursen lukker ${tall(p.chFaktor, 1)} × ATR under toppen de siste ${p.chLengde} lysene.`]
+    },
+
+    kama: {
+      navn: 'Adaptivt snitt (KAMA)', type: 'Trend', stil: 'trend',
+      kort: 'Kaufmans snitt følger kursen tett når den går rett vei og ligger stille når den hakker. Kjøper over snittet.',
+      param: { kamaLengde: 10, kamaRask: 2, kamaSakte: 30, emaTrend: 200, stoppAtr: 2.5 },
+      ind: (L, p, c) => ({ k: kama(c, p.kamaLengde, p.kamaRask, p.kamaSakte), emaTrend: ema(c, p.emaTrend) }),
+      inn(L, I, i, p) {
+        if (I.k[i - 1] == null || I.emaTrend[i] == null) return null;
+        const c = L[i].c;
+        if (c > I.k[i] && L[i - 1].c <= I.k[i - 1] && I.k[i] > I.k[i - 1] && c > I.emaTrend[i]) return { kjop: true, grunn: 'Krysset over KAMA, som stiger' };
+        return { status: `${trendTekst(c, I.emaTrend[i], p.emaTrend)}. Kursen er ${c > I.k[i] ? 'over' : 'under'} KAMA.` };
+      },
+      ut: (pos, L, I, i) => (I.k[i] != null && L[i].c < I.k[i] ? 'Under KAMA' : null),
+      forklaring: p => [`KAMA(${p.kamaLengde}, ${p.kamaRask}, ${p.kamaSakte}). Kjøper når kursen krysser over KAMA mens den stiger, over EMA ${p.emaTrend}.`, 'Selger når kursen lukker under KAMA.']
+    },
+
+    hull: {
+      navn: 'Hull-snitt', type: 'Trend', stil: 'trend',
+      kort: 'Hull-snittet har lite etterslep. Kjøper når det snur opp i en opptrend, og selger når det snur ned.',
+      param: { hullLengde: 55, emaTrend: 200, stoppAtr: 2.5 },
+      ind: (L, p, c) => ({ h: hull(c, p.hullLengde), emaTrend: ema(c, p.emaTrend) }),
+      inn(L, I, i, p) {
+        if (I.h[i - 2] == null || I.emaTrend[i] == null) return null;
+        const snuOpp = I.h[i] > I.h[i - 1] && I.h[i - 1] <= I.h[i - 2];
+        if (snuOpp && L[i].c > I.emaTrend[i]) return { kjop: true, grunn: `Hull-snittet (${p.hullLengde}) snudde opp` };
+        return { status: `${trendTekst(L[i].c, I.emaTrend[i], p.emaTrend)}. Hull-snittet ${I.h[i] > I.h[i - 1] ? 'stiger' : 'faller'}.` };
+      },
+      ut: (pos, L, I, i) => (I.h[i] < I.h[i - 1] ? 'Hull-snittet snudde ned' : null),
+      forklaring: p => [`Kjøper når Hull-snittet (${p.hullLengde} lys) snur opp og kursen er over EMA ${p.emaTrend}.`, 'Selger når det snur ned.']
+    },
+
+    aroon: {
+      navn: 'Aroon-kryss', type: 'Trend', stil: 'trend',
+      kort: 'Måler hvor nylig toppen og bunnen var. Kjøper når «opp» krysser over «ned» og nye topper kommer ofte.',
+      param: { aroonLengde: 25, aroonNiva: 70, emaTrend: 200, stoppAtr: 2.5 },
+      ind: (L, p, c) => Object.assign(aroon(L, p.aroonLengde), { emaTrend: ema(c, p.emaTrend) }),
+      inn(L, I, i, p) {
+        if (I.opp[i - 1] == null || I.emaTrend[i] == null) return null;
+        if (I.opp[i] > I.ned[i] && I.opp[i - 1] <= I.ned[i - 1] && I.opp[i] >= p.aroonNiva && L[i].c > I.emaTrend[i]) return { kjop: true, grunn: `Aroon opp (${tall(I.opp[i], 0)}) krysset over ned` };
+        return { status: `Aroon opp ${tall(I.opp[i], 0)}, ned ${tall(I.ned[i], 0)}.` };
+      },
+      ut: (pos, L, I, i) => (I.ned[i] > I.opp[i] ? 'Aroon ned krysset over opp' : null),
+      forklaring: p => [`Aroon(${p.aroonLengde}). Kjøper når «opp» krysser over «ned» og er minst ${p.aroonNiva}, over EMA ${p.emaTrend}.`, 'Selger når «ned» går over «opp».']
+    },
+
+    williams: {
+      navn: 'Williams %R-sprett', type: 'Tilbake til snittet', stil: 'dag',
+      kort: 'Kjøper når kursen har vært helt nede i perioden og snur opp, i en opptrend. Selger når den er nær toppen.',
+      param: { wrLengde: 14, wrKjop: -80, wrSelg: -20, smaTrend: 200, stoppAtr: 2 },
+      ind: (L, p, c) => ({ wr: williamsR(L, p.wrLengde), smaTrend: sma(c, p.smaTrend) }),
+      inn(L, I, i, p) {
+        if (I.wr[i - 1] == null || I.smaTrend[i] == null) return null;
+        if (I.wr[i] > p.wrKjop && I.wr[i - 1] <= p.wrKjop && L[i].c > I.smaTrend[i]) return { kjop: true, grunn: `%R snudde opp fra under ${p.wrKjop}` };
+        return { status: `%R er ${tall(I.wr[i], 0)}. ${L[i].c > I.smaTrend[i] ? 'Over' : 'Under'} SMA ${p.smaTrend}.` };
+      },
+      ut: (pos, L, I, i, p) => (I.wr[i] > p.wrSelg ? `%R over ${p.wrSelg} (nær toppen)` : null),
+      forklaring: p => [`Williams %R(${p.wrLengde}). Kjøper når den krysser opp gjennom ${p.wrKjop} og kursen er over SMA ${p.smaTrend}.`, `Selger når %R er over ${p.wrSelg}.`]
+    },
+
+    obv: {
+      navn: 'Volum-trend (OBV)', type: 'Volum', stil: 'trend',
+      kort: 'On-Balance Volume følger hvor pengene går. Kjøper når OBV krysser over snittet sitt i opptrend.',
+      param: { obvLengde: 20, emaTrend: 100, stoppAtr: 2.5 },
+      ind: (L, p, c) => { const o = obv(L); return { o, oSnitt: ema(o, p.obvLengde), emaTrend: ema(c, p.emaTrend) }; },
+      inn(L, I, i, p) {
+        if (I.oSnitt[i - 1] == null || I.emaTrend[i] == null) return null;
+        if (I.o[i] > I.oSnitt[i] && I.o[i - 1] <= I.oSnitt[i - 1] && L[i].c > I.emaTrend[i]) return { kjop: true, grunn: `OBV krysset over EMA ${p.obvLengde} av seg selv` };
+        return { status: `${trendTekst(L[i].c, I.emaTrend[i], p.emaTrend)}. OBV er ${I.o[i] > I.oSnitt[i] ? 'over' : 'under'} snittet.` };
+      },
+      ut: (pos, L, I, i) => (I.o[i] < I.oSnitt[i] ? 'OBV under snittet sitt' : null),
+      forklaring: p => [`Kjøper når OBV krysser over sitt eget snitt (EMA ${p.obvLengde}) og kursen er over EMA ${p.emaTrend}.`, 'Selger når OBV faller under snittet.']
     },
 
     // ---------- Våre egne strategier (utvikles i versjoner, se trading/README.md) ----------
@@ -882,9 +1176,17 @@
   // døgnets sluttverdi den laveste verdien i døgnet var, n/w = lukkede handler/med gevinst, f = gebyrer i ppm av verdien.
   // Kjøringen bruker stor startkapital, så avrunding og minste ordre ikke spiller inn; tallene gjøres om til
   // startkapitalen ved starten av hver periode. ref har kursene ved hvert døgnskifte (null før mynten fantes).
+  // Listene kan være pakket som tekst («~N» = N nuller), se pakk() i historikk.js.
+  function pakkUt(x) {
+    if (typeof x !== 'string') return x;
+    const ut = [];
+    for (const t of x.split(',')) { if (t[0] === '~') for (let k = +t.slice(1); k > 0; k--) ut.push(0); else ut.push(+t); }
+    return ut;
+  }
   function histStrategi(H, id) {
     const r = H.s[id];
     if (!r) return null;
+    for (const k of ['d', 'lo', 'n', 'w', 'f']) r[k] = pakkUt(r[k]);
     if (!r.L) {
       const L = new Array(r.d.length + 1);
       L[0] = 0;
@@ -936,9 +1238,10 @@
   function histDag(H, t) { return Math.max(0, Math.min(H.dager, Math.round((t - H.start) / 864e5))); }
 
   return {
-    histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag,
+    histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag, pakkUt,
     STANDARD, INTERVALL_MS, INTERVALLER, FAMILIER, medStandard, flett, basis, osloDato,
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
+    wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     strategiIder, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg,
     nyKonto, verdi, bokforKjop, bokforSalg,

@@ -88,10 +88,11 @@ function kunstigeLys(n, ivMs, frø = 7) {
   return lys;
 }
 
-test('strategiene: 14 typer i 3 intervaller og våre egne, med overstyring', () => {
+test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne, med overstyring', () => {
   const ider = M.strategiIder();
-  assert.strictEqual(ider.length, 43);
-  assert.strictEqual(new Set(ider).size, 43);
+  assert.strictEqual(ider.length, 75);
+  assert.strictEqual(new Set(ider).size, ider.length);
+  assert.ok(ider.includes('gullkors-4h') && !ider.includes('gullkors-1h') && ider.includes('ichimoku-15m'));
   assert.ok(ider.includes('egen-v1-4h'));
   assert.strictEqual(M.lagStrategi('egen-v1-1h'), null);
   assert.strictEqual(M.lagStrategi('finnesikke-1h'), null);
@@ -195,15 +196,16 @@ test('papirbørs og bot: en runde med falske markedsdata', async () => {
   const t = JSON.parse(fs.readFileSync(path.join(mappe, 'tilstand.json')));
   assert.strictEqual(t.versjon, 2);
   assert.strictEqual(t.runder, 1);
-  assert.strictEqual(Object.keys(t.strategier).length, 43);
+  assert.strictEqual(Object.keys(t.strategier).length, M.strategiIder().length);
   for (const [id, s] of Object.entries(t.strategier)) {
-    assert.ok(Math.abs(s.verdi - 1000) < 1e-6, id);
+    // Noen strategier (f.eks. tidsserie-momentum) kjøper med en gang; da har de bare betalt gebyr og slure.
+    assert.ok(Math.abs(s.verdi - 1000) < 5, `${id}: ${s.verdi}`);
     assert.strictEqual(Object.keys(s.signaler).length, 4, id);
   }
   await runde(mappe, { naa: naa + 15 * 60000, marked, bors: lagBors(), stille: true });
   const k = JSON.parse(fs.readFileSync(path.join(mappe, 'kurve.json')));
   assert.strictEqual(k.t.length, 2);
-  assert.strictEqual(Object.keys(k.s).length, 43);
+  assert.strictEqual(Object.keys(k.s).length, M.strategiIder().length);
   assert.ok(Object.values(k.s).every(a => a.length === 2));
   fs.rmSync(mappe, { recursive: true });
 });
@@ -242,6 +244,9 @@ test('historikk: døgntallene gir samme resultat som backtesten', () => {
   assert.strictEqual(k[0][0], Hm.START);
   assert.strictEqual(k[k.length - 1][0], slutt);
   naer(k[k.length - 1][1], 1000 * (1 + s.avkastning), 1e-6);
+  // Pakket og pakket ut gir de samme tallene.
+  for (const k of ['d', 'lo', 'n', 'w', 'f']) assert.deepStrictEqual(M.pakkUt(Hm.pakk(H.s[st.id][k])), H.s[st.id][k]);
+  assert.deepStrictEqual(M.pakkUt(Hm.pakk([0, 0, 0, 5, 0, -3, 0, 0])), [0, 0, 0, 5, 0, -3, 0, 0]);
   assert.deepStrictEqual(Hm.aarListe(D).map(y => [y.aar, y.a, y.b, y.hittil]), [[2018, 0, D, true]]);
 });
 

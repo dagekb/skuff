@@ -26,6 +26,12 @@
     antall: 'Grønne lys på rad', sjanse: 'Sjanse for kjøp per lys', atrLengde: 'ATR-lengde (lys)', stoppAtr: 'Stopp (× ATR)',
     malAtr: 'Kursmål (× ATR, 0 = uten)', trailStartR: 'Glidende stopp fra (× risiko, 0 = av)', trailAtr: 'Glidende stopp (× ATR under toppen)',
     minMalVsKost: 'Forventet gevinst minst (× gebyr)', maksTimer: 'Selg senest etter (timer, 0 = aldri)',
+    smaRask: 'Kort snitt, SMA (lys)', smaSakte: 'Langt snitt, SMA (lys)', adxLengde: 'ADX-lengde (lys)', adxNiva: 'ADX minst',
+    tenkan: 'Tenkan (lys)', kijun: 'Kijun (lys)', senkouB: 'Senkou B (lys)', sarSteg: 'SAR-steg', sarMaks: 'SAR høyst',
+    chLengde: 'Chandelier: topp de siste (lys)', chFaktor: 'Chandelier (× ATR under toppen)', kamaLengde: 'KAMA-lengde (lys)',
+    kamaRask: 'KAMA rask', kamaSakte: 'KAMA langsom', hullLengde: 'Hull-lengde (lys)', aroonLengde: 'Aroon-lengde (lys)',
+    aroonNiva: 'Aroon opp minst', wrLengde: '%R-lengde (lys)', wrKjop: 'Kjøp når %R krysser opp gjennom', wrSelg: 'Selg når %R er over',
+    obvLengde: 'OBV-snitt (lys)',
     btcLengde: 'Bitcoins trendlinje, EMA (lys)', risikoPerHandel: 'Risiko per handel (0,02 = 2 %)', maksAndelPerMynt: 'Maks i én mynt (0,5 = 50 %)'
   };
 
@@ -1442,7 +1448,8 @@
     const p = t => b.append(el('p', null, t));
     const ul = linjer => { const u = el('ul'); for (const l of linjer) u.append(el('li', null, l)); b.append(u); };
     p(`Boten handler ${mynter().map(basis).join(', ')} mot USDT på spotmarkedet til Binance (ingen belåning, ingen shorting). ` +
-      `Det finnes ${M.strategiIder().length} strategier: ${Object.keys(M.FAMILIER).filter(k => !M.FAMILIER[k].intervaller).length} typer, hver på 15-minutters, 1-times og 4-timers lys, og våre egne (${Object.keys(M.FAMILIER).filter(k => M.FAMILIER[k].intervaller).map(k => M.FAMILIER[k].navn).join(', ')}).`);
+      `Det finnes ${M.strategiIder().length} strategier: ${Object.keys(M.FAMILIER).filter(k => !M.FAMILIER[k].intervaller).length} typer, hver på 15-minutters, 1-times og 4-timers lys, ` +
+      `${Object.values(M.FAMILIER).filter(f => f.intervaller && f.type !== 'Egen').map(f => f.navn).join(' og ')} på 4-timers lys, og våre egne (${Object.values(M.FAMILIER).filter(f => f.type === 'Egen').map(f => f.navn).join(', ')}).`);
     b.append(el('h3', null, 'Papirhandel og backtest'));
     ul([
       `Hver strategi har sin egen konto med ${usd(c.startkapital, 0)} fiktive penger og handler for seg selv hvert kvarter, med ekte kurser fra Binance.`,

@@ -218,7 +218,7 @@ async function kjor(mappe, valg = {}) {
     o.hele = rund(M.periodeStat(H, id, 0, D));
     ov.strategier[id] = o;
   }
-  for (const r of Object.values(dager.s)) delete r.L;
+  for (const r of Object.values(dager.s)) { delete r.L; for (const k of ['d', 'lo', 'n', 'w', 'f']) r[k] = pakk(r[k]); }
   skrivJson(path.join(ut, 'dager.json'), dager);
   skrivJson(aarFil, ov);
 
@@ -226,6 +226,16 @@ async function kjor(mappe, valg = {}) {
   console.log(`Historikk ${aar[0].aar}–${aar[aar.length - 1].aar} (${D} døgn) tok ${((Date.now() - t0) / 1000).toFixed(0)} s. ` +
     `Best: ${beste.map(([id, o]) => `${id} ${M.pst(o.hele.avkastning)}`).join(', ')}. Kjøp og hold: ${M.pst(ov.kjopOgHold.hele)}.`);
   return ov;
+}
+
+// Pakker en liste med heltall som tekst: «~N» er N nuller på rad (mange døgn uten handler), ellers tallet.
+function pakk(liste) {
+  const ut = [];
+  for (let i = 0; i < liste.length;) {
+    if (liste[i] === 0) { let j = i; while (j < liste.length && liste[j] === 0) j++; ut.push(j - i > 1 ? '~' + (j - i) : '0'); i = j; }
+    else ut.push(String(liste[i++]));
+  }
+  return ut.join(',');
 }
 
 function rund(s) {
@@ -243,4 +253,4 @@ if (require.main === module) {
   kjor(mappe, { tving: arg.includes('--tving'), lys }).catch(e => { console.error('Feil:', e.stack || e.message); process.exit(1); });
 }
 
-module.exports = { kjor, sammenslaa, tilDager, aarListe, START, SKALA };
+module.exports = { kjor, sammenslaa, tilDager, aarListe, pakk, START, SKALA };

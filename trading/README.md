@@ -1,7 +1,7 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 43 strategier (14 typer, hver på 15-minutters,
-1-times og 4-timers lys, og vår egen, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 75 strategier (24 typer på 15-minutters,
+1-times og 4-timers lys, to typer bare på 4-timers lys, og vår egen, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
 90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
@@ -56,6 +56,25 @@ felles stopp-tap (× ATR), kursmål, glidende stopp og tidsgrense. Id-en er `<ty
 | Heikin-Ashi-trend | to grønne Heikin-Ashi-lys etter et rødt, over EMA 200 | første røde lys |
 | Myntkast (kontroll) | tilfeldig | stopp og kursmål |
 
+Pakke 2 (desember 2026): kjente strategier fra bøker, forskning og ideer som er vanlige på TradingView. Alle er skrevet
+på nytt her ut fra den offentlige beskrivelsen av indikatoren. Ingen kode er kopiert, og ingenting er hentet automatisk
+fra TradingView.
+
+| Type | Kjøper når | Selger når |
+| --- | --- | --- |
+| Gullkors 50/200 døgn (bare 4t) | snittet for 50 døgn er over snittet for 200 døgn og kursen over det raske | dødskorset (raskt under tregt), stopp 4 × ATR |
+| Tidsserie-momentum (bare 4t) | kursen er høyere enn for 30 døgn siden | kursen er lavere enn for 30 døgn siden |
+| Keltner-utbrudd | lukker over EMA 20 + 2 × ATR, over EMA 200 | under EMA 20 |
+| ADX-trend | +DI krysser over −DI med ADX over 25, over EMA 200 | −DI over +DI |
+| Ichimoku-skyen | Tenkan krysser over Kijun med kursen over skyen | kursen lukker under Kijun |
+| Parabolic SAR | SAR snur under kursen, over EMA 200 (stopp på SAR) | SAR snur over kursen |
+| Trend med Chandelier-stopp | kursen krysser over EMA 50 mens EMA 50 er over EMA 200 | under toppen for 22 lys − 3 × ATR |
+| Adaptivt snitt (KAMA) | kursen krysser over KAMA (10/2/30), over EMA 200 | under KAMA |
+| Hull-snitt | Hull-snittet (55) snur opp, over EMA 200 | Hull-snittet snur ned |
+| Aroon-kryss | Aroon opp krysser over Aroon ned og er over 70, over EMA 200 | Aroon ned over Aroon opp |
+| Williams %R-sprett | %R snur opp fra under −80 over SMA 200 | %R over −20 |
+| Volum-trend (OBV) | OBV krysser over sin EMA 20, med kursen over EMA 100 | OBV under snittet |
+
 Myntkastet er med for å vise hva flaks gir etter gebyrer. En strategi som ikke slår det tydelig, har ikke vist noe.
 
 Felles risiko: høyst 1 % av verdien risikeres per handel og høyst 30 % i én mynt, ingen nye kjøp resten av dagen etter
@@ -66,7 +85,7 @@ Backtest over de siste 12 månedene (desember 2025 til desember 2026, et år der
 bare Bollinger-klem på 4-timers lys gikk i pluss (+4 %, 30 handler). Strategiene på 4-timers og 1-times lys tapte
 for det meste 1–25 %, og alle på 15-minutters lys tapte 20–75 %, mest på gebyrer, omtrent som myntkastet.
 Gebyrene avgjør: 0,1 % per handel er 0,2 % per runde, og på 15-minutterslys er bevegelsene for små til å dekke det.
-Med over 40 strategier vil noen se gode ut av flaks, og et år med historikk sier lite om fremtiden. Ikke velg strategi bare
+Med 75 strategier vil noen se gode ut av flaks, og et år med historikk sier lite om fremtiden. Ikke velg strategi bare
 etter beste backtest (overtilpasning). Se også om den holder seg i papirhandelen fremover.
 
 ## Historikk fra 2018
@@ -87,6 +106,10 @@ Resultater 2018 til desember 2026 (kjøp og hold av like mye i hver mynt: +1 837
   mindre i de dårlige årene (2018, 2022, 2026) og tjente mindre i de gode.
 - Alle strategiene på 15-minutters lys tapte nesten alt (−82 til −100 %), år etter år, på gebyrene. Det samme gjorde
   myntkastet på 15 minutter og 1 time.
+- Pakke 2 (lagt til etterpå, så tallene er sett i ettertid): 15 av de 32 nye tjente penger. Best var Tidsserie-momentum
+  4t (+1 438 %, største fall 30 %), Keltner-utbrudd 4t (+854 %, fall 21 %) og Hull-snitt 4t (+542 %). Ichimoku 4t tjente
+  mindre (+206 %), men falt aldri mer enn 14 %. Gullkorset ga +306 % med fall på 51 %. Alle de nye på 15 minutter tapte
+  90–100 %. Totalt tjente 27 av 75 penger, og bare egen v1 slo kjøp og hold.
 - Også her er det mange strategier og ett marked. At noe har virket i 2018–2026, er ingen garanti for at det virker videre.
 
 ## Våre egne strategier
