@@ -1,5 +1,5 @@
-# Trading-boten (papirhandel): kjører én runde for alle strategiene hvert kvarter, og backtesten av dem én gang
-# i døgnet. Alt lagres på grenen «trading-data», som dashbordet skuff.no/trading/ leser, så main får ingen nye lagringer.
+# Trading-boten (papirhandel): kjører én runde for alle strategiene hvert kvarter, og backtesten av dem (siste
+# 90/180/365 dager, og alle årene fra 2018) én gang i døgnet. Alt lagres på grenen «trading-data», som dashbordet skuff.no/trading/ leser, så main får ingen nye lagringer.
 # Grenen har alltid bare én lagring (uten historikk), som erstattes ved hver kjøring (force push), så den ikke
 # vokser. Handlene og verdikurvene ligger uansett i filene.
 #
@@ -23,7 +23,7 @@ on:
         type: boolean
         default: false
       backtest:
-        description: 'Kjør backtesten av alle strategiene på nytt nå'
+        description: 'Kjør backtesten og historikken av alle strategiene på nytt nå'
         type: boolean
         default: false
 
@@ -71,6 +71,38 @@ jobs:
         env:
           TVING: ${{ inputs.backtest && '--tving' || '' }}
         run: node trading/bot/backtest.js ../data $TVING
+
+      # Alle strategiene fra 2018 til i dag (År for år og Velg periode på dashbordet), også én gang i døgnet.
+      # Kursene (15-minutterslys siden 2017) ligger i GitHub sin hurtiglagring, så bare de nye hentes fra Binance.
+      - name: Skal historikken regnes ut?
+        id: hist
+        env:
+          TVING: ${{ inputs.backtest && 'ja' || '' }}
+        run: |
+          f=../data/historikk/aar.json
+          alder=$(node -e "try{console.log(Math.floor((Date.now()-require(require('path').resolve('$f')).laget)/1000))}catch(e){console.log(1e9)}")
+          if [ -n "$TVING" ] || [ "$alder" -gt 72000 ]; then echo "kjor=ja" >> "$GITHUB_OUTPUT"; else echo "Historikken er under 20 timer gammel."; fi
+
+      - name: Hent lagrede kurser
+        if: steps.hist.outputs.kjor == 'ja'
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/skuff-trading-lys
+          key: trading-lys-${{ github.run_id }}
+          restore-keys: trading-lys-
+
+      - name: Historikk siden 2018
+        id: historikk
+        if: steps.hist.outputs.kjor == 'ja'
+        continue-on-error: true
+        run: node trading/bot/historikk.js ../data --tving
+
+      - name: Lagre kursene
+        if: steps.hist.outputs.kjor == 'ja'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/skuff-trading-lys
+          key: trading-lys-${{ github.run_id }}
 
       - name: Lagre
         working-directory: ../data

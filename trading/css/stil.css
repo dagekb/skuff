@@ -270,3 +270,10 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
   .topp h1 { font-size: 1.4rem; }
   .kort { padding: 14px 12px; }
 }
+
+/* År for år og valgt periode */
+.datovalg { gap: 10px 16px; }
+.datovalg label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--muted); }
+input[type="date"] { min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); font: inherit; color-scheme: light dark; }
+.lenkeknapp { background: none; border: 0; padding: 4px 0; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; min-height: 0; }
+.tabell tr.sum-rad td { border-top: 2px solid var(--line); font-weight: 600; }

@@ -373,6 +373,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `backtest/oversikt.json` og `backtest/<id>.json` (kurve, per mynt, handlene som rader med `kolonner`). Hopper over seg selv
   når forrige er under 20 timer gammel (`--tving`). Nødstoppen er slått av i sammenligningen (`utenNodstopp`); `nodstopp`
   sier når den ville slått inn.
+- `trading/bot/historikk.js <datamappe>` kjører alle strategiene sammenhengende fra 1. januar 2018 (15-minutterslys hentet én
+  gang og lagret ett år per fil i `~/.cache/skuff-trading-lys`, i GitHub sin hurtiglagring; 1h og 4h settes sammen av dem) og
+  skriver `historikk/dager.json` (per strategi og døgn: endring i ln(verdi), døgnets laveste, handler, gebyrer) og
+  `historikk/aar.json`. `periodeStat()`/`periodeKurve()` i motor.js regner ut en periode med 1 000 USD ved start, både i
+  skriptet og på dashbordet («År for år» og «Velg periode» under Strategier, «Siden 2018» på siden for en strategi).
+  Uten minste ordre og avrunding, så prosentene ikke avhenger av kontoens størrelse.
 - Børsene har samme grensesnitt: `bors/papir.js` (kjøp til ask, salg til bid, pluss `slure`) og `bors/binance.js`
   (testnet/live, signerte kall, stopp og kursmål som OCO-ordre på Binance). Nøkler bare som miljøvariabler
   (`BINANCE_API_KEY`, `BINANCE_API_SECRET`, live krever også `BINANCE_LIVE=ja`), aldri i repoet.
@@ -383,11 +389,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   strategi), risiko, gebyr (0,1 %, `bnbRabatt`), `slure`. Ikke still inn strategiene etter beste backtest uten å si at det er
   overtilpasning; med 42 strategier ser noen gode ut av flaks.
 - `.github/workflows/trading-bot.yml` kjører hvert kvarter (minutt 4, 19, 34, 49) og ved endringer under `trading/` på main,
-  og backtesten én gang i døgnet. Alt lagres på grenen `trading-data` som én lagring uten historikk (`git commit-tree` +
+  og backtesten og historikken én gang i døgnet. Alt lagres på grenen `trading-data` som én lagring uten historikk (`git commit-tree` +
   force push), så grenen ikke vokser. «Run workflow» har «nullstill» og «backtest».
 - Dashbordet leser datagrenen fra raw.githubusercontent.com (lokalt `/trading-data/`, eller `?kilde=`), og henter kurser og
   lys rett fra Binance i nettleseren. Fanene er `#oversikt` (Min portefølje: de aktive strategiene), `#strategier` (tabell
-  med Live/90/180/365 dager, sortering og ☆), `#strategi/<id>` (én strategi), `#handler`, `#test`, `#selv`, `#om`. Aktive
+  med Live/90/180/365 dager, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi), `#handler`, `#test`, `#selv`, `#om`. Aktive
   strategier lagres i nettleseren (localStorage `trading-aktive`, standard `aktive` fra innstillingene); «Min portefølje»
   viser linjen som kan kopieres til innstillingene. «Handle selv» er en egen papirkonto bare i nettleseren (`trading-selv`).
 - Grafene tegnes av `trading/js/graf.js` (canvas, trådkors, verktøytips, piltaster, tabell med tallene). Graffargene er

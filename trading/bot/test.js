@@ -205,3 +205,40 @@ test('papirbørs og bot: en runde med falske markedsdata', async () => {
   assert.ok(Object.values(k.s).every(a => a.length === 2));
   fs.rmSync(mappe, { recursive: true });
 });
+
+test('historikk: døgntallene gir samme resultat som backtesten', () => {
+  const Hm = require('./historikk.js');
+  const KV = 15 * 60000, DAG = 864e5;
+  const lys = kunstigeLys(45 * 96, KV).map(x => [x.t + Hm.START - 5 * DAG, x.o, x.h, x.l, x.c, x.v]);
+  // Fire 15-minutterslys blir ett timelys.
+  const time = Hm.sammenslaa(lys, 36e5);
+  assert.strictEqual(time.length, lys.length / 4);
+  assert.strictEqual(time[1].o, lys[4][1]);
+  assert.strictEqual(time[1].c, lys[7][4]);
+  naer(time[1].h, Math.max(...lys.slice(4, 8).map(x => x[2])));
+  naer(time[1].v, lys.slice(4, 8).reduce((s, x) => s + x[5], 0), 1e-6);
+
+  const D = 38, slutt = Hm.START + D * DAG;
+  const st = M.lagStrategi('ema-kryss-1h');
+  const c = M.flett(M.utenNodstopp(M.medStandard({ mynter: ['TESTUSDT'] })), { startkapital: 1e10 });
+  const r = M.backtest({ TESTUSDT: time.filter(x => x.t + 36e5 <= slutt) }, c, st, { fra: Hm.START, til: slutt, filtre: { TESTUSDT: { steg: 0, minVerdi: 1e-12 } } });
+  assert.ok(r.stat.handler > 3, `bare ${r.stat.handler} handler`);
+  const H = Object.assign({ start: Hm.START, dager: D, skala: Hm.SKALA, startkapital: 1000, gebyr: c.gebyr, slure: c.slure, ref: { TESTUSDT: [] }, s: {} });
+  for (let k = 0; k <= D; k++) H.ref.TESTUSDT.push(lys.find(x => x[0] + KV === Hm.START + k * DAG)[4]);
+  H.s[st.id] = Hm.tilDager(r, D);
+  const s = M.periodeStat(H, st.id, 0, D);
+  naer(s.avkastning, r.stat.avkastning, 2e-4);
+  naer(s.refAvkastning, r.stat.refAvkastning, 2e-3);
+  assert.strictEqual(s.handler, r.stat.handler);
+  assert.strictEqual(s.vunnet, r.stat.vunnet);
+  naer(s.gebyr, r.stat.gebyr / 1e7, 0.05);
+  assert.ok(s.maksNedgang <= r.stat.maksNedgang + 1e-3 && s.maksNedgang > 0);
+  // To perioder etter hverandre ganges sammen til hele perioden.
+  const a = M.periodeStat(H, st.id, 0, 20), b = M.periodeStat(H, st.id, 20, D);
+  naer((1 + a.avkastning) * (1 + b.avkastning), 1 + s.avkastning, 1e-9);
+  const k = M.periodeKurve(H, st.id, 0, D);
+  assert.strictEqual(k[0][0], Hm.START);
+  assert.strictEqual(k[k.length - 1][0], slutt);
+  naer(k[k.length - 1][1], 1000 * (1 + s.avkastning), 1e-6);
+  assert.deepStrictEqual(Hm.aarListe(D).map(y => [y.aar, y.a, y.b, y.hittil]), [[2018, 0, D, true]]);
+});

@@ -1,0 +1,245 @@
+#!/usr/bin/env node
+// Historikk: alle strategiene i én sammenhengende kjøring fra 1. januar 2018 til i dag, med ekte kurser fra Binance.
+// Dashbordet bruker den til «År for år» og «Velg periode». Resultatene lagres i <datamappe>/historikk/:
+//   aar.json    tall per strategi og år (og for hele perioden), til tabellen
+//   dager.json  daglige tall per strategi (se periodeStat i js/motor.js), så dashbordet kan regne ut hvilken som helst periode
+//
+// Lysene (15 minutter, siden august 2017) hentes én gang og lagres i en egen mappe utenfor repoet, ett år per fil.
+// Ferdige år hentes aldri på nytt; for inneværende år hentes bare det som er nytt. 1 time og 4 timer settes sammen
+// av 15-minutterslysene (slik Binance gjør), så alle intervallene bygger på nøyaktig de samme kursene.
+//
+//   node trading/bot/historikk.js <datamappe> [--tving] [--lys <mappe>]
+'use strict';
+
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+const M = require('../js/motor.js');
+const marked = require('./marked.js');
+
+const TRADING = path.join(__dirname, '..');
+const INNSTILLINGER = process.env.TRADING_INNSTILLINGER || path.join(TRADING, 'innstillinger.json');
+const DAG = 864e5;
+const KVARTER = 15 * 60000;
+const FORSTE_LYS = Date.UTC(2017, 7, 1);   // Binance startet i august 2017
+const START = Date.UTC(2018, 0, 1);        // tellingen starter her; lysene før brukes til indikatorene
+const SKALA = 1e4;                         // ln(verdi) lagres som heltall × SKALA (0,01 % nøyaktighet)
+const KJORE_KAPITAL = 1e10;                // stor konto, så tallene holder seg langt over null også for de verste
+
+function skrivJson(fil, data) {
+  fs.mkdirSync(path.dirname(fil), { recursive: true });
+  fs.writeFileSync(fil + '.tmp', JSON.stringify(data));
+  fs.renameSync(fil + '.tmp', fil);
+}
+function lesJson(fil) { try { return JSON.parse(fs.readFileSync(fil, 'utf8')); } catch (e) { return null; } }
+
+// ---------- Lysene ----------
+
+// Kjører høyst n jobber samtidig.
+async function samtidig(jobber, n) {
+  const ut = new Array(jobber.length);
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, jobber.length) }, async () => {
+    while (i < jobber.length) { const j = i++; ut[j] = await jobber[j](); }
+  }));
+  return ut;
+}
+
+// 15-minutterslys for ett symbol og ett år: [[t, o, h, l, c, v], ...]. Ferdige år lagres med ferdig: true.
+async function lysForAar(lysMappe, sym, aar, naa) {
+  const fil = path.join(lysMappe, `${sym}-15m-${aar}.json`);
+  const gammel = lesJson(fil);
+  if (gammel && gammel.ferdig) return { lys: gammel.lys, hentet: 0 };
+  const aarStart = Math.max(Date.UTC(aar, 0, 1), FORSTE_LYS), aarSlutt = Date.UTC(aar + 1, 0, 1);
+  const lys = gammel ? gammel.lys : [];
+  const fra = lys.length ? lys[lys.length - 1][0] + KVARTER : aarStart;
+  const til = Math.min(aarSlutt, naa);
+  let hentet = 0;
+  if (fra < til) {
+    const nye = await marked.hentLys(sym, '15m', { fra, til: til - 1 });
+    for (const x of nye) if (x.tSlutt < naa && x.t >= fra && x.t < aarSlutt) { lys.push([x.t, x.o, x.h, x.l, x.c, x.v]); hentet++; }
+  }
+  const ferdig = aarSlutt + KVARTER < naa;
+  if (hentet || ferdig !== !!(gammel && gammel.ferdig) || !gammel) skrivJson(fil, { sym, aar, ferdig, lys });
+  return { lys, hentet };
+}
+
+async function hentAlleLys(lysMappe, syms, naa) {
+  const sisteAar = new Date(naa).getUTCFullYear();
+  const jobber = [];
+  for (const s of syms) for (let a = 2017; a <= sisteAar; a++) jobber.push(() => lysForAar(lysMappe, s, a, naa).then(r => ({ s, a, r })));
+  const svar = await samtidig(jobber, 4);
+  const ut = {};
+  let hentet = 0;
+  for (const s of syms) {
+    const deler = svar.filter(x => x.s === s).sort((x, y) => x.a - y.a);
+    ut[s] = [].concat(...deler.map(x => x.r.lys));
+    hentet += deler.reduce((sum, x) => sum + x.r.hentet, 0);
+  }
+  return { lys: ut, hentet };
+}
+
+// Setter sammen lys i et lengre intervall (som Binance: første åpning, høyeste, laveste, siste lukking, sum volum).
+function sammenslaa(rader, ivMs) {
+  const ut = [];
+  let cur = null;
+  for (const [t, o, h, l, c, v] of rader) {
+    const s = Math.floor(t / ivMs) * ivMs;
+    if (!cur || cur.t !== s) {
+      cur = { t: s, o, h, l, c, v, tSlutt: s + ivMs - 1 };
+      ut.push(cur);
+    } else {
+      if (h > cur.h) cur.h = h;
+      if (l < cur.l) cur.l = l;
+      cur.c = c;
+      cur.v += v;
+    }
+  }
+  return ut;
+}
+
+// ---------- Kjøringen ----------
+
+// Gjør en backtest om til døgntall (se periodeStat i motor.js).
+function tilDager(r, D) {
+  const S = SKALA, k0 = r.cfg.startkapital;
+  const sluttLn = new Array(D + 1).fill(null), lavLn = new Array(D).fill(Infinity);
+  sluttLn[0] = 0;
+  for (const [t, v] of r.kurve) {
+    const k = Math.ceil((t - START) / DAG);    // punktet ved t hører til døgnet som slutter ved START + k døgn
+    if (k < 1 || k > D) continue;
+    const ln = Math.round(Math.log(v / k0) * S);
+    sluttLn[k] = ln;
+    if (ln < lavLn[k - 1]) lavLn[k - 1] = ln;
+  }
+  for (let k = 1; k <= D; k++) if (sluttLn[k] == null) sluttLn[k] = sluttLn[k - 1];
+  const d = new Array(D), lo = new Array(D), n = new Array(D).fill(0), w = new Array(D).fill(0), f = new Array(D).fill(0);
+  for (let k = 0; k < D; k++) {
+    d[k] = sluttLn[k + 1] - sluttLn[k];
+    const lav = Math.min(lavLn[k], sluttLn[k], sluttLn[k + 1]);
+    lo[k] = sluttLn[k + 1] - lav;
+  }
+  const gebyr = new Array(D).fill(0);
+  for (const h of r.handler) {
+    const k = Math.floor((h.tid - START) / DAG);
+    if (k < 0 || k >= D) continue;
+    gebyr[k] += h.gebyr || 0;
+    if (h.side === 'selg') { n[k]++; if (h.resultat > 0) w[k]++; }
+  }
+  for (let k = 0; k < D; k++) if (gebyr[k]) f[k] = Math.round((gebyr[k] / (k0 * Math.exp(sluttLn[k] / S))) * 1e6);
+  return { d, lo, n, w, f };
+}
+
+// Årene (og inneværende år hittil) som døgnindekser.
+function aarListe(D) {
+  const ut = [];
+  for (let aar = 2018; ; aar++) {
+    const a = Math.round((Date.UTC(aar, 0, 1) - START) / DAG);
+    if (a >= D) break;
+    const b = Math.min(D, Math.round((Date.UTC(aar + 1, 0, 1) - START) / DAG));
+    ut.push({ aar, a, b, hittil: b < Math.round((Date.UTC(aar + 1, 0, 1) - START) / DAG) });
+  }
+  return ut;
+}
+
+async function kjor(mappe, valg = {}) {
+  const ekte = M.medStandard(JSON.parse(fs.readFileSync(INNSTILLINGER, 'utf8')));
+  const cfg = M.flett(M.utenNodstopp(ekte), { startkapital: KJORE_KAPITAL });
+  const ut = path.join(mappe, 'historikk');
+  const aarFil = path.join(ut, 'aar.json');
+  const naa = valg.naa || Date.now();
+  if (!valg.tving) {
+    const gammel = lesJson(aarFil);
+    if (gammel && naa - gammel.laget < 20 * 36e5) { console.log('Historikken er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
+  }
+  const t0 = Date.now();
+  const syms = cfg.mynter;
+  const lysMappe = valg.lys || process.env.TRADING_LYS || path.join(os.homedir(), '.cache', 'skuff-trading-lys');
+  fs.mkdirSync(lysMappe, { recursive: true });
+  const { lys: rader, hentet } = valg.rader ? { lys: valg.rader, hentet: 0 } : await hentAlleLys(lysMappe, syms, naa);
+  console.log(`Lys: ${syms.map(s => `${s} ${rader[s].length}`).join(', ')} (${hentet} nye hentet) på ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+
+  // Siste hele døgn som alle myntene har lys for.
+  const sisteLys = Math.min(...syms.map(s => rader[s][rader[s].length - 1][0] + KVARTER));
+  const D = Math.floor((sisteLys - START) / DAG);
+  if (D < 2) throw new Error('For lite data');
+  const slutt = START + D * DAG;
+  // Uten minste ordre og avrunding til Binance sine steg: da gir kontoen samme prosent uansett størrelse, også for
+  // strategier som taper nesten alt over flere år (ellers ville de bli stående fast under minste ordre).
+  const filtre = Object.fromEntries(syms.map(s => [s, { steg: 0, minVerdi: 1e-12 }]));
+
+  // Kursen ved hvert døgnskifte (lukkingen av siste 15-minutterslys før), til kjøp og hold.
+  const ref = {};
+  for (const s of syms) {
+    const p = new Array(D + 1).fill(null);
+    for (const [t, , , , c] of rader[s]) {
+      const k = Math.ceil((t + KVARTER - START) / DAG);
+      if (k >= 0 && k <= D && (t + KVARTER - START) % DAG === 0) p[k] = c;
+    }
+    // Døgnet før mynten fantes er null; åpningen av første lys brukes ved døgnskiftet den startet.
+    ref[s] = p.map(x => (x == null ? null : +x.toPrecision(6)));
+  }
+
+  const dager = {
+    laget: naa, start: START, dager: D, skala: SKALA, startkapital: ekte.startkapital, mynter: syms,
+    gebyr: ekte.gebyr, slure: ekte.slure, risiko: ekte.risiko, ref, s: {}
+  };
+  const ider = valg.ider || M.strategiIder();
+  for (const iv of M.INTERVALLER) {
+    const liste = ider.filter(id => M.lagStrategi(id).intervall === iv);
+    if (!liste.length) continue;
+    const ivMs = M.INTERVALL_MS[iv];
+    const data = {};
+    for (const s of syms) data[s] = (iv === '15m' ? sammenslaa(rader[s], KVARTER) : sammenslaa(rader[s], ivMs)).filter(x => x.t + ivMs <= slutt);
+    const t1 = Date.now();
+    for (const id of liste) {
+      const strat = M.lagStrategi(id, cfg.overstyr);
+      const r = M.backtest(data, cfg, strat, { fra: START, til: slutt, filtre });
+      dager.s[id] = tilDager(r, D);
+    }
+    console.log(`${iv}: ${liste.length} strategier på ${((Date.now() - t1) / 1000).toFixed(0)} s`);
+  }
+
+  // Tall per år og for hele perioden, regnet med samme funksjon som dashbordet bruker.
+  const aar = aarListe(D);
+  const ov = {
+    laget: naa, start: START, dager: D, slutt, startkapital: ekte.startkapital, mynter: syms, gebyr: ekte.gebyr, slure: ekte.slure,
+    forste: Object.fromEntries(syms.map(s => [s, rader[s][0][0]])),
+    aar, kjopOgHold: {}, strategier: {}
+  };
+  const H = dager;
+  for (const y of aar) { const f = M.histRefFaktor(H, y.a, y.b); ov.kjopOgHold[y.aar] = f == null ? null : f - 1; }
+  { const f = M.histRefFaktor(H, 0, D); ov.kjopOgHold.hele = f == null ? null : f - 1; }
+  for (const id of ider) {
+    const st = M.lagStrategi(id);
+    const o = { navn: st.navn, familie: st.familie, intervall: st.intervall, type: st.type, aar: {} };
+    for (const y of aar) o.aar[y.aar] = rund(M.periodeStat(H, id, y.a, y.b));
+    o.hele = rund(M.periodeStat(H, id, 0, D));
+    ov.strategier[id] = o;
+  }
+  for (const r of Object.values(dager.s)) delete r.L;
+  skrivJson(path.join(ut, 'dager.json'), dager);
+  skrivJson(aarFil, ov);
+
+  const beste = Object.entries(ov.strategier).sort((a, b) => b[1].hele.avkastning - a[1].hele.avkastning).slice(0, 3);
+  console.log(`Historikk ${aar[0].aar}–${aar[aar.length - 1].aar} (${D} døgn) tok ${((Date.now() - t0) / 1000).toFixed(0)} s. ` +
+    `Best: ${beste.map(([id, o]) => `${id} ${M.pst(o.hele.avkastning)}`).join(', ')}. Kjøp og hold: ${M.pst(ov.kjopOgHold.hele)}.`);
+  return ov;
+}
+
+function rund(s) {
+  if (!s) return s;
+  const ut = {};
+  for (const [k, v] of Object.entries(s)) ut[k] = typeof v === 'number' && !Number.isInteger(v) ? +v.toPrecision(6) : v;
+  return ut;
+}
+
+if (require.main === module) {
+  const arg = process.argv.slice(2);
+  const iLys = arg.indexOf('--lys');
+  const lys = iLys >= 0 ? path.resolve(arg[iLys + 1]) : null;
+  const mappe = path.resolve(arg.find((a, i) => !a.startsWith('--') && i !== iLys + 1) || path.join(TRADING, 'data'));
+  kjor(mappe, { tving: arg.includes('--tving'), lys }).catch(e => { console.error('Feil:', e.stack || e.message); process.exit(1); });
+}
+
+module.exports = { kjor, sammenslaa, tilDager, aarListe, START, SKALA };

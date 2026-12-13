@@ -34,19 +34,27 @@
   // Tidsmerker på hele timer eller hele døgn (lokal tid), med minst ca. 80 punkter mellom.
   function tidsmerker(tMin, tMax, bredde) {
     const T = 36e5, D = 864e5;
-    const steg = [T, 2 * T, 3 * T, 6 * T, 12 * T, D, 2 * D, 7 * D, 14 * D, 30 * D, 91 * D];
+    const steg = [T, 2 * T, 3 * T, 6 * T, 12 * T, D, 2 * D, 7 * D, 14 * D, 30 * D, 91 * D, 182 * D, 365 * D, 730 * D];
     const spenn = tMax - tMin;
     const s = steg.find(x => (bredde / (spenn / x)) >= 80) || steg[steg.length - 1];
     const ut = [];
     const d = new Date(tMin);
     if (s < D) { d.setMinutes(0, 0, 0); d.setHours(Math.ceil(d.getHours() / (s / T)) * (s / T)); }
-    else { d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1); }
+    else if (s >= 30 * D) {
+      // Hele måneder, og over et halvt år på faste måneder (januar, juli …), så merkene havner likt hvert år.
+      const k = Math.round(s / (30 * D));
+      d.setHours(0, 0, 0, 0);
+      d.setMonth(Math.ceil((d.getMonth() + (d.getDate() > 1 ? 1 : 0)) / k) * k, 1);
+    } else { d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 1); }
+    const langt = spenn > 300 * D;
     let forrigeDag = null;
     for (let i = 0; i < 200 && d.getTime() <= tMax; i++) {
       const t = d.getTime();
       if (t >= tMin) {
         const dag = d.toDateString();
-        const tekst = s < D && dag === forrigeDag ? `${String(d.getHours()).padStart(2, '0')}:00` : `${d.getDate()}. ${MND[d.getMonth()]}`;
+        const tekst = s < D && dag === forrigeDag ? `${String(d.getHours()).padStart(2, '0')}:00`
+          : langt ? (d.getMonth() === 0 ? String(d.getFullYear()) : `${MND[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`)
+          : `${d.getDate()}. ${MND[d.getMonth()]}`;
         ut.push({ t, tekst });
         forrigeDag = dag;
       }
@@ -57,9 +65,12 @@
     return ut;
   }
 
+  // Med årstall når det ikke er i år. Hele døgn (midnatt) vises uten klokkeslett.
   function fullTid(t) {
     const d = new Date(t);
-    return `${d.getDate()}. ${MND[d.getMonth()]} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    const aar = d.getFullYear() !== new Date().getFullYear() ? ` ${d.getFullYear()}` : '';
+    const kl = d.getHours() || d.getMinutes() ? ` ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}` : '';
+    return `${d.getDate()}. ${MND[d.getMonth()]}${aar}${kl}`;
   }
 
   function Graf(beholder, valg) {

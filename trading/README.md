@@ -3,7 +3,7 @@
 En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 42 strategier (14 typer, hver på 15-minutters,
 1-times og 4-timers lys), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
-90, 180 og 365 dagene (backtest). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
+90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
 (testbørsen først, så ekte penger).
 
@@ -14,6 +14,7 @@ stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle 
 | Motor: indikatorer, strategiene, risiko, gebyrer, regnskap, backtest | `js/motor.js` (brukes av både boten og dashbordet) |
 | Boten: én runde for alle strategiene per kjøring | `bot/bot.js` |
 | Backtest av alle strategiene (90, 180 og 365 dager) | `bot/backtest.js` |
+| Historikk: alle strategiene fra 2018 til i dag (År for år, Velg periode) | `bot/historikk.js` |
 | Markedsdata (åpent API, ingen nøkkel) | `bot/marked.js` |
 | Papirbørs (fiktive penger) | `bot/bors/papir.js` |
 | Binance (testbørs eller ekte) | `bot/bors/binance.js` |
@@ -22,10 +23,12 @@ stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle 
 | Tester | `bot/test.js` (`node --test trading/bot/test.js`) |
 
 - `.github/workflows/trading-bot.yml` kjører boten hvert kvarter på GitHub (og når noe under `trading/` endres på `main`),
-  og backtesten når forrige er over 20 timer gammel. Alt lagres på grenen `trading-data`: `tilstand.json`, `handler.json`,
-  `kurve.json` og mappen `backtest/` (`oversikt.json` og én fil per strategi). Grenen har bare én lagring, som erstattes
+  og backtesten og historikken når forrige er over 20 timer gammel. Alt lagres på grenen `trading-data`: `tilstand.json`,
+  `handler.json`, `kurve.json`, mappen `backtest/` (`oversikt.json` og én fil per strategi) og mappen `historikk/`
+  (`aar.json` og `dager.json`). Kursene til historikken (15-minutterslys siden 2017, ca. 70 MB) ligger i GitHub sin
+  hurtiglagring (actions/cache), så bare de nye hentes fra Binance. Grenen har bare én lagring, som erstattes
   hver gang. Dashbordet leser filene derfra (raw.githubusercontent.com).
-- «Run workflow» under Actions: «nullstill» starter papirhandelen på nytt, «backtest» kjører backtesten med en gang.
+- «Run workflow» under Actions: «nullstill» starter papirhandelen på nytt, «backtest» kjører backtesten og historikken med en gang.
 - `"aktiv": false` i innstillingene stopper nye kjøp. Åpne posisjoner forvaltes fortsatt (stopp, kursmål, tidsgrense).
 - `"overstyr": { "tilbaketrekk-1h": { "stoppAtr": 2.5 } }` endrer innstillingene for én strategi (i boten og backtesten).
   «Test strategi» i dashbordet lager teksten.
@@ -65,11 +68,32 @@ Gebyrene avgjør: 0,1 % per handel er 0,2 % per runde, og på 15-minutterslys er
 Med 42 strategier vil noen se gode ut av flaks, og et år med historikk sier lite om fremtiden. Ikke velg strategi bare
 etter beste backtest (overtilpasning). Se også om den holder seg i papirhandelen fremover.
 
+## Historikk fra 2018
+
+`bot/historikk.js` kjører alle strategiene i én sammenhengende kjøring fra 1. januar 2018 til siste hele døgn. 1 time og
+4 timer settes sammen av 15-minutterslysene, slik Binance gjør. For hvert døgn lagres endringen i verdien, døgnets
+laveste verdi, antall handler og gebyrene (`dager.json`). Av det regner `periodeStat()` i `js/motor.js` ut hvilken som
+helst periode, med 1 000 USD ved starten av perioden: i `aar.json` for hvert år, og på dashbordet for «Velg periode».
+Kjøringen har ingen minste ordre og ingen avrunding til Binance sine steg, så prosentene blir de samme uansett hvor
+stor kontoen er (ellers blir strategier som taper nesten alt, stående fast under minste ordre). En handel som var åpen
+ved starten av en periode, er med. Derfor kan et år avvike noen prosentpoeng fra en egen kjøring som starter tom 1. januar.
+XRP kom på Binance i mai 2018 og BNB i november 2017, så i 2018 handlet strategiene XRP bare fra mai, og kjøp og hold
+for 2018 er BTC, ETH og BNB.
+
+Resultater 2018 til desember 2026 (kjøp og hold av like mye i hver mynt: +1 837 %, mest takket være BNB):
+- Bare 11 av 42 strategier tjente penger over hele perioden, og ingen slo kjøp og hold. Best var Skilpadde 4t (+515 %,
+  ca. 22 % i året), EMA-kryss 4t (+356 %) og EMA-kryss 1t (+285 %). De beste trendstrategiene på 4 timer tapte
+  mindre i de dårlige årene (2018, 2022, 2026) og tjente mindre i de gode.
+- Alle strategiene på 15-minutters lys tapte nesten alt (−82 til −100 %), år etter år, på gebyrene. Det samme gjorde
+  myntkastet på 15 minutter og 1 time.
+- Også her er det mange strategier og ett marked. At noe har virket i 2018–2026, er ingen garanti for at det virker videre.
+
 ## Kjøre lokalt
 
 ```sh
 node trading/bot/bot.js trading/data                  # én runde (papirhandel), data i trading/data/
 node trading/bot/backtest.js trading/data --tving     # backtest av alle strategiene (ca. et halvt minutt)
+node trading/bot/historikk.js trading/data --tving    # fra 2018 (første gang ca. 1 min henting og 2 min regning)
 node trading/bot/bot.js trading/data --sloyfe         # kjør hvert minutt
 node trading/bot/bot.js trading/data --server 8080    # dashbordet på http://localhost:8080/trading/ (leser trading/data/)
 ```

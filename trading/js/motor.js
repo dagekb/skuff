@@ -830,7 +830,66 @@
     return { konto, kurve, handler: konto.handler, stat: statistikk(konto.handler, kurve, cfg.startkapital), cfg, strat };
   }
 
+  // ---------- Historikk (én sammenhengende kjøring fra 2018, se trading/bot/historikk.js) ----------
+  // dager.json har per strategi daglige tall: d = endring i ln(verdi) × skala per døgn (UTC), lo = hvor langt under
+  // døgnets sluttverdi den laveste verdien i døgnet var, n/w = lukkede handler/med gevinst, f = gebyrer i ppm av verdien.
+  // Kjøringen bruker stor startkapital, så avrunding og minste ordre ikke spiller inn; tallene gjøres om til
+  // startkapitalen ved starten av hver periode. ref har kursene ved hvert døgnskifte (null før mynten fantes).
+  function histStrategi(H, id) {
+    const r = H.s[id];
+    if (!r) return null;
+    if (!r.L) {
+      const L = new Array(r.d.length + 1);
+      L[0] = 0;
+      for (let k = 0; k < r.d.length; k++) L[k + 1] = L[k] + r.d[k];
+      r.L = L;
+    }
+    return r;
+  }
+  function histRefFaktor(H, a, b) {
+    const sats = gebyrSats(H, false), ut = [];
+    for (const s of Object.keys(H.ref)) {
+      const p = H.ref[s];
+      if (p[a] && p[b]) ut.push(p[b] / p[a]);
+    }
+    return ut.length ? (ut.reduce((x, y) => x + y, 0) / ut.length) * (1 - sats) / (1 + H.slure) : null;
+  }
+  // Tall for strategien fra døgn a til døgn b (indekser fra H.start), med startkapitalen ved a.
+  function periodeStat(H, id, a, b) {
+    const r = histStrategi(H, id);
+    if (!r || !(b > a)) return null;
+    const S = H.skala, L = r.L, start = H.startkapital;
+    let topp = L[a], maksNed = 0, n = 0, w = 0, gebyr = 0;
+    for (let k = a; k < b; k++) {
+      const lav = L[k + 1] - r.lo[k];
+      if (lav < topp) maksNed = Math.max(maksNed, 1 - Math.exp((lav - topp) / S));
+      if (L[k + 1] > topp) topp = L[k + 1];
+      n += r.n[k]; w += r.w[k];
+      if (r.f[k]) gebyr += (r.f[k] / 1e6) * start * Math.exp((L[k] - L[a]) / S);
+    }
+    const ref = histRefFaktor(H, a, b);
+    const avk = Math.exp((L[b] - L[a]) / S) - 1;
+    return {
+      avkastning: avk, refAvkastning: ref == null ? null : ref - 1, sluttverdi: start * (1 + avk),
+      handler: n, vunnet: w, tapt: n - w, treff: n ? w / n : 0, maksNedgang: maksNed, gebyr,
+      perAar: Math.pow(1 + avk, 365 / (b - a)) - 1
+    };
+  }
+  // Verdikurve (ett punkt per døgn) for strategien og kjøp og hold fra døgn a til b: [[t, verdi, kjøp og hold], ...]
+  function periodeKurve(H, id, a, b, maks) {
+    const r = histStrategi(H, id), ut = [];
+    if (!r) return ut;
+    const start = H.startkapital, steg = Math.max(1, Math.ceil((b - a) / (maks || 800)));
+    for (let k = a; k <= b; k += (k + steg > b && k < b ? b - k : steg)) {
+      const ref = histRefFaktor(H, a, k);
+      ut.push([H.start + k * 864e5, start * Math.exp((r.L[k] - r.L[a]) / H.skala), ref == null ? null : start * ref]);
+    }
+    return ut;
+  }
+  function histDag(H, t) { return Math.max(0, Math.min(H.dager, Math.round((t - H.start) / 864e5))); }
+
   return {
+    histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag,
     STANDARD, INTERVALL_MS, INTERVALLER, FAMILIER, medStandard, flett, basis, osloDato,
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     strategiIder, lagStrategi, alleStrategier, forklaring, indikatorer,

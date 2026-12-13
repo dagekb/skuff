@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6f1ea">
 <script src="/tema.js"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='6' fill='%23b4643c'/><path d='M8 21l6-6 4 4 7-8' stroke='%23f6f1ea' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="stylesheet" href="css/stil.css?v=2">
+<link rel="stylesheet" href="css/stil.css?v=3">
 </head>
 <body>
 <header class="topp">
@@ -103,11 +103,25 @@
     <div class="kort">
       <h2>Alle strategiene</h2>
       <p class="under" id="strategier-under">Hver strategi starter med 1 000 fiktive USD og handler BTC, ETH, XRP og BNB med gebyrer.
-        «Backtest» er de siste 90, 180 eller 365 dagene på ekte kurser. «Live» er papirhandelen siden boten startet.
+        «Backtest» er de siste 90, 180 eller 365 dagene på ekte kurser. «År for år» og «Velg periode» går tilbake til 2018.
+        «Live» er papirhandelen siden boten startet.
         Trykk ☆ for å aktivere en strategi, eller på navnet for å se hvordan den har handlet.</p>
       <div class="filterrad" role="group" aria-label="Periode">
         <span class="filter-etikett">Periode</span>
         <span class="segment" id="strat-periode"></span>
+      </div>
+      <div class="filterrad" role="group" aria-label="Tall i tabellen" id="strat-tall-rad" hidden>
+        <span class="filter-etikett">Tall</span>
+        <span class="segment" id="strat-tall"></span>
+      </div>
+      <div id="strat-velg-rad" hidden>
+        <div class="filterrad datovalg">
+          <label>Fra <input type="date" id="strat-fra" min="2018-01-01"></label>
+          <label>Til <input type="date" id="strat-til" min="2018-01-02"></label>
+        </div>
+        <div class="filterrad" role="group" aria-label="Snarveier til perioder">
+          <span class="segment" id="strat-snarvei"></span>
+        </div>
       </div>
       <div class="filterrad" role="group" aria-label="Lys">
         <span class="filter-etikett">Lys</span>
@@ -147,6 +161,10 @@
       <span class="filter-etikett">Periode</span>
       <span class="segment" id="s-periode"></span>
     </div>
+    <div class="filterrad datovalg" id="s-velg-periode" hidden>
+      <label>Fra <input type="date" id="s-fra" min="2018-01-01"></label>
+      <label>Til <input type="date" id="s-til" min="2018-01-02"></label>
+    </div>
     <div class="melding" id="s-melding" hidden></div>
     <div class="fliser" id="s-fliser"></div>
     <div class="kort">
@@ -154,16 +172,21 @@
       <p class="under" id="s-graf-under"></p>
       <div id="graf-s-verdi"></div>
     </div>
+    <div class="kort" id="s-aar-kort" hidden>
+      <h2>År for år</h2>
+      <p class="under" id="s-aar-under"></p>
+      <div class="tabell-ramme"><table class="tabell" id="tab-s-aar"></table></div>
+    </div>
     <div class="kort" id="s-signaler-kort" hidden>
       <h2>Status nå</h2>
       <p class="under">Hva strategien venter på i hver mynt, etter siste lukkede lys.</p>
       <div class="tabell-ramme"><table class="tabell" id="tab-s-signaler"></table></div>
     </div>
-    <div class="kort">
+    <div class="kort" id="s-mynt-kort">
       <h2>Per mynt</h2>
       <div class="tabell-ramme"><table class="tabell" id="tab-s-mynt"></table></div>
     </div>
-    <div class="kort">
+    <div class="kort" id="s-kurs-kort">
       <div class="kort-hode">
         <h2>Kurs og handler</h2>
         <div class="segment" id="s-kurs-velger" role="group" aria-label="Velg mynt"></div>
@@ -171,7 +194,7 @@
       <p class="under" id="s-kurs-under"></p>
       <div id="graf-s-kurs"></div>
     </div>
-    <div class="kort">
+    <div class="kort" id="s-handler-kort">
       <div class="kort-hode"><h2 id="s-handler-tittel">Handlene</h2><button type="button" class="knapp liten" id="s-csv">Last ned CSV</button></div>
       <div class="tabell-ramme"><table class="tabell" id="tab-s-handler"></table></div>
       <p class="knapperad"><button type="button" class="knapp liten" id="s-flere" hidden>Vis flere</button></p>
@@ -342,8 +365,8 @@
   Kurser fra Binance sitt åpne API. Papirhandel med fiktive penger, ikke investeringsråd.
 </footer>
 
-<script src="js/motor.js?v=2"></script>
-<script src="js/graf.js?v=2"></script>
-<script src="js/dashbord.js?v=2"></script>
+<script src="js/motor.js?v=3"></script>
+<script src="js/graf.js?v=3"></script>
+<script src="js/dashbord.js?v=3"></script>
 </body>
 </html>
