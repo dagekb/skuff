@@ -1,7 +1,8 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 75 strategier (24 typer på 15-minutters,
-1-times og 4-timers lys, to typer bare på 4-timers lys, og vår egen, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 43 strategier (24 typer på 15-minutters,
+1-times og 4-timers lys og to typer bare på 4-timers lys, minus de 33 som tapte penger hvert år siden 2018, pluss våre
+egne v1 og v2, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
 90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
@@ -75,6 +76,11 @@ fra TradingView.
 | Williams %R-sprett | %R snur opp fra under −80 over SMA 200 | %R over −20 |
 | Volum-trend (OBV) | OBV krysser over sin EMA 20, med kursen over EMA 100 | OBV under snittet |
 
+**Tatt ut 13. desember 2026:** de 33 strategiene som tapte penger i hvert eneste år 2018–2026 (`FJERNET` i
+`js/motor.js`): alle på 15-minutters lys unntatt Skilpadde, RSI-2 på alle lys, og på 1-times lys Bollinger-sprett,
+Momentum, Stokastisk, Z-score, Heikin-Ashi, KAMA, Williams %R og myntkastet. Boten, backtesten og historikken kjører
+dem ikke lenger, men de kan fortsatt prøves under «Test strategi». Myntkastet på 4-timers lys er beholdt som kontroll.
+
 Myntkastet er med for å vise hva flaks gir etter gebyrer. En strategi som ikke slår det tydelig, har ikke vist noe.
 
 Felles risiko: høyst 1 % av verdien risikeres per handel og høyst 30 % i én mynt, ingen nye kjøp resten av dagen etter
@@ -85,7 +91,7 @@ Backtest over de siste 12 månedene (desember 2025 til desember 2026, et år der
 bare Bollinger-klem på 4-timers lys gikk i pluss (+4 %, 30 handler). Strategiene på 4-timers og 1-times lys tapte
 for det meste 1–25 %, og alle på 15-minutters lys tapte 20–75 %, mest på gebyrer, omtrent som myntkastet.
 Gebyrene avgjør: 0,1 % per handel er 0,2 % per runde, og på 15-minutterslys er bevegelsene for små til å dekke det.
-Med 75 strategier vil noen se gode ut av flaks, og et år med historikk sier lite om fremtiden. Ikke velg strategi bare
+Med over 40 strategier vil noen se gode ut av flaks, og et år med historikk sier lite om fremtiden. Ikke velg strategi bare
 etter beste backtest (overtilpasning). Se også om den holder seg i papirhandelen fremover.
 
 ## Historikk fra 2018
@@ -146,6 +152,25 @@ og egen risiko med `risikoPerHandel` og `maksAndelPerMynt` i `param`.
   2018 og 2022). Siste 365 dager: −10 % (kjøp og hold −52 %).
 - Idéer til v2: lavere risiko (1–1,5 %), selge når Bitcoin går under trendlinjen, styrke på tvers av myntene som
   rangering i stedet for filter, og flere mynter.
+
+### v2: romsligere stopp (`egen-v2-4h`, desember 2026)
+
+- Som v1, men stopp-tap 3 × ATR i stedet for 2 × ATR. Alt annet er likt (100/40 lys, Bitcoin over EMA 600, 2 % risiko,
+  høyst 50 % i én mynt, tidsgrense 240 timer).
+- Prøvd på 2018–2023 og målt som avkastning per år delt på største fall, fordi mer risiko alltid gir både mer avkastning
+  og større fall. Stopp 3–3,5 × ATR med tidsgrense 120–240 timer ga 2,4–2,7 mot 2,1 for v1, jevnt for nabotallene.
+  Uten tidsgrense ble fallene større (33–37 %).
+- Prøvd og forkastet fordi det ikke ga noe tydelig, eller bare var støy: selge når Bitcoin går under linjen, at mynten
+  selv er over sin trendlinje, markedsbredde (hvor mange av myntene som er i opptrend), at Bitcoin-linjen stiger,
+  margin over toppen, volumkrav, glidende stopp (tapte mye), kjøp på momentum i tillegg til utbrudd (fall 40–47 %),
+  1-times lys og høyere risiko. Bitcoin-linjen fra 300 til 1000 lys ga omtrent det samme, så filteret er robust.
+- Utviklingsperioden 2018–2023: +1 168 % (største fall 20 %, verste år −2 %), mot +1 272 % (26 %, −9 %) for v1.
+- **Prøveperioden 2024–2026, sett én gang: +43 % (største fall 21 %), mot +62 % (25 %) for v1.** v2 slo altså ikke v1
+  der: den tapte mindre i 2026 (0 % mot −10 %), men tjente mindre i 2024 og 2025. Forbedringen fra utviklingsperioden
+  holdt ikke. Begge er med i papirhandelen, så de kan sammenlignes videre.
+- Til sammenligning i samme prøveperiode: Tidsserie-momentum 4t +98 % og Keltner-utbrudd 4t +82 %. De ble lagt til
+  etter at hele perioden var sett, så det er ingen ærlig prøve for dem. Skal de brukes i en v3, er det bare
+  papirhandelen fremover som kan vise om de virker.
 
 ## Kjøre lokalt
 

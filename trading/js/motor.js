@@ -766,12 +766,55 @@
         `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt (de andre strategiene: 1 % og 30 %). Det gir større gevinster og større fall.`,
         'Utviklet på kursene 2018–2023 og testet én gang på 2024–2026, som den ikke hadde sett.'
       ]
+    },
+    'egen-v2': {
+      navn: 'Egen v2: trend med markedsfilter og romsligere stopp', type: 'Egen', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000, marked: true,
+      kort: 'Vår egen, versjon 2: som v1, men med stopp 3 × ATR, så den ikke stoppes ut av vanlige svingninger i en trend.',
+      param: { innLengde: 100, utLengde: 40, btcLengde: 600, stoppAtr: 3, risikoPerHandel: 0.02, maksAndelPerMynt: 0.5 },
+      ind(L, p, c, ctx) {
+        const btc = ctx && ctx.alle && ctx.alle.BTCUSDT;
+        const btcOk = new Array(L.length).fill(null);
+        if (btc && btc.length) {
+          const e = ema(btc.map(x => x.c), p.btcLengde), m = new Map();
+          btc.forEach((x, i) => { if (e[i] != null) m.set(x.t, x.c > e[i]); });
+          L.forEach((x, i) => { const v = m.get(x.t); btcOk[i] = v == null ? null : v; });
+        }
+        return { topp: hoyesteFor(L.map(x => x.h), p.innLengde), bunn: lavesteFor(L.map(x => x.l), p.utLengde), btcOk };
+      },
+      inn(L, I, i, p) {
+        if (I.topp[i] == null) return null;
+        if (I.btcOk[i] == null) return { status: `Venter på nok data om Bitcoin (trendlinje over ${p.btcLengde} lys).` };
+        const over = L[i].c > I.topp[i];
+        if (over && I.btcOk[i]) return { kjop: true, grunn: `Ny ${p.innLengde}-lystopp, Bitcoin i opptrend` };
+        if (!I.btcOk[i]) return { status: `Bitcoin er under trendlinjen (EMA ${p.btcLengde}), så ingen kjøp nå.` };
+        return { status: `Bitcoin er i opptrend. Venter på lukking over ${prisTekst(I.topp[i])} (toppen de siste ${p.innLengde} lysene).` };
+      },
+      ut: (pos, L, I, i, p) => (I.bunn[i] != null && L[i].c < I.bunn[i] ? `Under ${p.utLengde}-lysbunnen` : null),
+      forklaring: p => [
+        `Kjøper når kursen lukker over toppen de siste ${p.innLengde} lysene (ca. ${Math.round(p.innLengde / 6)} døgn).`,
+        `Men bare når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}, ca. ${Math.round(p.btcLengde / 6)} døgn). Da står den over i nedgangstider for hele markedet.`,
+        `Selger når kursen lukker under bunnen de siste ${p.utLengde} lysene.`,
+        `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt (de andre strategiene: 1 % og 30 %). Det gir større gevinster og større fall.`,
+        'Forskjellen fra v1 er stoppen: 3 × ATR i stedet for 2 × ATR, så vanlige svingninger i en trend ikke selger. Handlene blir omtrent like store, fordi de fleste uansett når taket per mynt.',
+        'Utviklet på kursene 2018–2023 (+1 168 %, største fall 20 %, mot +1 272 % og 26 % for v1) og testet én gang på 2024–2026: +43 % og største fall 21 %, mot +62 % og 25 % for v1. Den slo altså ikke v1 i prøven.'
+      ]
     }
   };
 
+  // Tatt ut 13. desember 2026 (eieren ba om det): tapte penger i hvert eneste år 2018–2026 i historikken.
+  // De kjøres ikke lenger av boten eller i backtestene, men kan fortsatt prøves under «Test strategi».
+  const FJERNET = new Set([
+    'tilbaketrekk-15m', 'utbrudd-15m', 'bollinger-15m', 'bollinger-1h', 'ema-kryss-15m', 'macd-15m',
+    'rsi2-15m', 'rsi2-1h', 'rsi2-4h', 'supertrend-15m', 'momentum-15m', 'momentum-1h', 'stokastisk-15m',
+    'stokastisk-1h', 'z-score-15m', 'z-score-1h', 'klem-15m', 'heikin-ashi-15m', 'heikin-ashi-1h',
+    'myntkast-15m', 'myntkast-1h', 'keltner-15m', 'adx-15m', 'ichimoku-15m', 'sar-15m', 'chandelier-15m',
+    'kama-15m', 'kama-1h', 'hull-15m', 'aroon-15m', 'williams-15m', 'williams-1h', 'obv-15m'
+  ]);
+  function erFjernet(id) { return FJERNET.has(id); }
+
   function strategiIder() {
     const ut = [];
-    for (const [f, d] of Object.entries(FAMILIER)) for (const iv of d.intervaller || INTERVALLER) ut.push(`${f}-${iv}`);
+    for (const [f, d] of Object.entries(FAMILIER)) for (const iv of d.intervaller || INTERVALLER) if (!FJERNET.has(`${f}-${iv}`)) ut.push(`${f}-${iv}`);
     return ut;
   }
 
@@ -1242,7 +1285,7 @@
     STANDARD, INTERVALL_MS, INTERVALLER, FAMILIER, medStandard, flett, basis, osloDato,
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
-    strategiIder, lagStrategi, alleStrategier, forklaring, indikatorer,
+    strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg,
     nyKonto, verdi, bokforKjop, bokforSalg,
     oppdaterRisiko, kanKjope, storrelse, risikoFor,

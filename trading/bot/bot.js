@@ -249,6 +249,9 @@ async function runde(mappe, valg = {}) {
 
   // Strategier som ikke lenger kjøres (f.eks. fjernet fra «aktive»), tas ut av tilstanden, men handlene beholdes.
   for (const id of Object.keys(tilstand.strategier)) if (!ider.includes(id)) delete tilstand.strategier[id];
+  // Strategier som er tatt helt ut (M.FJERNET), fjernes også fra handlene og kurven.
+  for (const id of Object.keys(handler)) if (M.erFjernet(id)) delete handler[id];
+  for (const id of Object.keys(kurve.s)) if (M.erFjernet(id)) delete kurve.s[id];
 
   const refVerdi = M.referanseVerdi(tilstand.referanse, priser);
   const n = kurve.t.length;

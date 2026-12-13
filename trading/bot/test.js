@@ -90,10 +90,16 @@ function kunstigeLys(n, ivMs, frø = 7) {
 
 test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne, med overstyring', () => {
   const ider = M.strategiIder();
-  assert.strictEqual(ider.length, 75);
+  // 76 i alt, minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
+  assert.strictEqual(M.FJERNET.size, 33);
+  assert.strictEqual(ider.length, 76 - 33);
   assert.strictEqual(new Set(ider).size, ider.length);
-  assert.ok(ider.includes('gullkors-4h') && !ider.includes('gullkors-1h') && ider.includes('ichimoku-15m'));
-  assert.ok(ider.includes('egen-v1-4h'));
+  assert.ok(ider.includes('gullkors-4h') && !ider.includes('gullkors-1h') && ider.includes('ichimoku-4h'));
+  assert.ok(!ider.includes('ichimoku-15m') && !ider.some(id => id.startsWith('rsi2-')) && ider.includes('myntkast-4h'));
+  // Fjernede strategier kan fortsatt bygges (for «Test strategi» og gamle handler).
+  for (const id of M.FJERNET) assert.ok(M.lagStrategi(id), id);
+  assert.ok(ider.includes('egen-v1-4h') && ider.includes('egen-v2-4h'));
+  assert.strictEqual(M.lagStrategi('egen-v2-4h').param.stoppAtr, 3);
   assert.strictEqual(M.lagStrategi('egen-v1-1h'), null);
   assert.strictEqual(M.lagStrategi('finnesikke-1h'), null);
   assert.strictEqual(M.lagStrategi('macd-2h'), null);

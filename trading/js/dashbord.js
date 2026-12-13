@@ -1448,8 +1448,9 @@
     const p = t => b.append(el('p', null, t));
     const ul = linjer => { const u = el('ul'); for (const l of linjer) u.append(el('li', null, l)); b.append(u); };
     p(`Boten handler ${mynter().map(basis).join(', ')} mot USDT på spotmarkedet til Binance (ingen belåning, ingen shorting). ` +
-      `Det finnes ${M.strategiIder().length} strategier: ${Object.keys(M.FAMILIER).filter(k => !M.FAMILIER[k].intervaller).length} typer, hver på 15-minutters, 1-times og 4-timers lys, ` +
-      `${Object.values(M.FAMILIER).filter(f => f.intervaller && f.type !== 'Egen').map(f => f.navn).join(' og ')} på 4-timers lys, og våre egne (${Object.values(M.FAMILIER).filter(f => f.type === 'Egen').map(f => f.navn).join(', ')}).`);
+      `Det finnes ${M.strategiIder().length} strategier: ${Object.keys(M.FAMILIER).filter(k => !M.FAMILIER[k].intervaller).length} typer på 15-minutters, 1-times og 4-timers lys, ` +
+      `${Object.values(M.FAMILIER).filter(f => f.intervaller && f.type !== 'Egen').map(f => f.navn).join(' og ')} på 4-timers lys, og våre egne (${Object.values(M.FAMILIER).filter(f => f.type === 'Egen').map(f => f.navn).join(', ')}). ` +
+      `${M.FJERNET.size} strategier som tapte penger i hvert eneste år siden 2018, er tatt ut (mest de på 15-minutters lys). De kan fortsatt prøves under «Test strategi».`);
     b.append(el('h3', null, 'Papirhandel og backtest'));
     ul([
       `Hver strategi har sin egen konto med ${usd(c.startkapital, 0)} fiktive penger og handler for seg selv hvert kvarter, med ekte kurser fra Binance.`,
