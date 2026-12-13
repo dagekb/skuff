@@ -133,11 +133,26 @@ function ringer(liste) {
   return `<svg class="db-ringer" viewBox="0 0 120 120" role="img" aria-label="${liste.map(x => `${x.navn} ${Math.round(x.andel * 100)} %`).join(", ")}">
     ${liste.map((x, i) => {
       const r = r0 - i * (bredde + mellom), o = 2 * Math.PI * r, a = Math.max(0, Math.min(1, x.andel));
-      return `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${x.farge}" stroke-opacity=".18" stroke-width="${bredde}"/>
-        <circle cx="60" cy="60" r="${r}" fill="none" stroke="${x.farge}" stroke-width="${bredde}" stroke-linecap="round"
+      return `<circle cx="60" cy="60" r="${r}" fill="none" style="stroke:${x.farge}" stroke-opacity=".18" stroke-width="${bredde}"/>
+        <circle cx="60" cy="60" r="${r}" fill="none" style="stroke:${x.farge}" stroke-width="${bredde}" stroke-linecap="round"
           stroke-dasharray="${(o * a).toFixed(1)} ${o.toFixed(1)}" transform="rotate(-90 60 60)"/>`;
     }).join("")}
   </svg>`;
+}
+function steiner(liste) {
+  // Stablede steiner (lyst tema): nederst den første, øverst den siste. Fargen fyller steinen fra venstre.
+  const sk = [0, -5, 6, -3, 4], h = 27;
+  let y = 150, svg = "";
+  liste.forEach((x, i) => {
+    const rx = 58 - i * 8, ry = 14 - i, cx = 70 + sk[i % 5], a = Math.max(0, Math.min(1, x.andel)), id = "st" + i;
+    svg += `<clipPath id="${id}"><rect x="${cx - rx}" y="${y - ry - 2}" width="${(2 * rx * a).toFixed(1)}" height="${2 * ry + 4}"/></clipPath>
+      <ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}" style="fill:${x.farge}" opacity=".28"/>
+      <ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}" style="fill:${x.farge}" clip-path="url(#${id})"/>
+      <ellipse cx="${cx - rx * .3}" cy="${y - ry * .45}" rx="${rx * .45}" ry="${ry * .3}" fill="#fff" opacity=".28"/>`;
+    y -= h - i * 1.5;
+  });
+  return `<svg class="db-steiner" viewBox="0 ${y - 6} 140 ${176 - y}" role="img" aria-label="${liste.map(x => `${x.navn} ${Math.round(Math.min(1, x.andel) * 100)} %`).join(", ")}">
+    <ellipse cx="70" cy="164" rx="56" ry="7" fill="#000" opacity=".06"/>${svg}</svg>`;
 }
 function sovnMaaler(t) {
   // Halvsirkel med streker fra «Dårlig» til «Supert». 4 t til venstre, 10 t til høyre.
@@ -186,9 +201,11 @@ function visDashbord() {
   // Tre spalter på liggende iPad og PC. På smalere skjermer er spaltene «usynlige»
   // (display: contents), og kortene ordnes med CSS order.
   return `<div class="db">
-    <div class="db-kol">${k("topp", dbTopp(dg))}${k("husk", f("paminnelseKort", plan))}${k("ringer", dbRinger(dg))}${k("vann", dbVann(idag))}</div>
-    <div class="db-kol">${k("dagen", dbDagen(dg, plan))}${k("rutiner", state.rutiner.length ? "" : f("rutineKort", dg))}${k("kveld", f("kveldKort", plan))}${k("uken", dbUken(plan))}${k("vane", dbVane())}${k("mal", f("malKort"))}${k("rekker", dbRekker())}</div>
-    <div class="db-kol">${k("vaer", vaer.status === "ingen" ? stedKort() : vaerKort())}${k("sovn", dbSovn(idag))}${k("bevegelse", dbBevegelse(idag))}${k("hode", dbHode())}${k("matpenger", dbMatPenger(dg))}</div>
+    ${k("topp", dbTopp(dg))}
+    ${dbUke7(dg)}
+    <div class="db-kol">${k("dagen", dbDagen(dg, plan))}${k("rutiner", state.rutiner.length ? "" : f("rutineKort", dg))}${k("kveld", f("kveldKort", plan))}${k("vann", dbVann(idag))}${k("rekker", dbRekker())}</div>
+    <div class="db-kol">${k("husk", f("paminnelseKort", plan))}${k("uken", dbUken(plan))}${k("vane", dbVane())}${k("mal", f("malKort"))}${k("matpenger", dbMatPenger(dg))}</div>
+    <div class="db-kol">${k("vaer", vaer.status === "ingen" ? stedKort() : vaerKort())}${k("sovn", dbSovn(idag))}${k("bevegelse", dbBevegelse(idag))}${k("hode", dbHode())}</div>
     ${dbBunn()}
   </div>`;
 }
@@ -202,18 +219,22 @@ function hilsen() { const t = new Date().getHours(); return t < 5 ? "God natt" :
 function klokke() { const n = new Date(); return String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0"); }
 function dbTopp(dg) {
   const v = dg.v, naa = vaer.naa;
-  return `<div class="db-hode">
-      <div><p class="db-liten">${stor(UKEDAG[dg.d.getDay()])} ${datoTekst(dg.d)}</p>
-        <h2 class="db-hilsen" data-hilsen>${hilsen()}</h2>
-        <p class="db-liten">${dg.st.borte ? "🧳 Borte" : dg.st.barn ? "👧 Du har " + esc(barnNavn()) : "🏠 Hjemme"}${dg.st.borte ? "" : " · ca. " + tidTekst(dg.kap) + " til oppgaver"}</p></div>
-      <div class="db-klokkeblokk"><p class="db-klokke" data-klokke>${klokke()}</p>
-        ${v ? `<p class="db-vaer"><span>${vaerIkon(naa ? naa.kode : v.kode)}</span><b>${grader(naa ? naa.temp : v.maks)}</b><small>${naa ? "nå · " : ""}${grader(v.min)}–${grader(v.maks)}</small></p>` : ""}</div>
+  const type = dg.st.borte ? "Bortedag" : dg.st.barn ? "Dag med " + esc(barnNavn()) : [0, 6].includes(dg.d.getDay()) ? "Helg hjemme" : "Hjemmedag";
+  return `<div class="db-dagblokk">
+      <p class="db-liten" data-hilsen>${hilsen()}</p>
+      <h2 class="db-ukedagnavn">${stor(UKEDAG[dg.d.getDay()])}</h2>
+      <p class="db-liten">${dg.d.getDate()}. ${MAANED[dg.d.getMonth()]} · ${type}${dg.st.borte ? "" : " · ca. " + tidTekst(dg.kap) + " til oppgaver"}</p>
     </div>
-    ${statusKnapper(dg)}
-    ${dg.st.borte ? "" : energiValg(dg)}
-    ${typeof humorValg === "function" ? humorValg(dg) : ""}
-    ${dagensIde(dg) ? `<p class="db-tips">${dagensIde(dg)}</p>` : ""}
-    ${vaer.status === "ingen" ? "" : vaerMelding()}`;
+    <div class="db-klokkeblokk"><p class="db-klokke" data-klokke>${klokke()}</p>
+      ${v ? `<p class="db-vaer"><span>${vaerIkon(naa ? naa.kode : v.kode)}</span><b>${grader(naa ? naa.temp : v.maks)}</b><small>${naa ? "nå · " : ""}${grader(v.min)}–${grader(v.maks)}</small></p>` : ""}</div>
+    <div class="db-kontroll">
+      ${statusKnapper(dg)}
+      ${dg.st.borte ? "" : energiValg(dg)}
+      ${typeof humorValg === "function" ? humorValg(dg) : ""}
+      ${dagensIde(dg) ? `<p class="db-tips">${dagensIde(dg)}</p>` : ""}
+      ${vaer.status === "ingen" ? "" : vaerMelding()}
+    </div>
+    ${dbFremdrift(dg)}`;
 }
 
 function dagensTall(dg) {
@@ -222,23 +243,60 @@ function dagensTall(dg) {
   if (typeof rutinerFor === "function") rutinerFor(dg.d, dg.st).forEach(r => {
     const v = viktigeSteg(r), g = gjortSteg(r, dg.iso); steg += v.length; gjort += v.filter(s => g.includes(s.id)).length;
   });
-  const vaner = state.vaner.length ? state.vaner.filter(v => v.logg.includes(dg.iso)).length / state.vaner.length : null;
+  const vg = state.vaner.filter(v => v.logg.includes(dg.iso)).length, h = state.helse[dg.iso] || {};
+  const glass = Math.round((state.vann[dg.iso] || 0) / 250), glassMaal = state.innst.vannMaal / 250;
   return [
-    { navn: "Oppgaver", farge: "#f6a6c9", andel: oppg ? dg.ferdige.length / oppg : null, tekst: `${dg.ferdige.length} av ${oppg}` },
-    { navn: "Rutiner", farge: "#c3a8ff", andel: steg ? gjort / steg : null, tekst: `${gjort} av ${steg} steg` },
-    { navn: "Vaner", farge: "#ffd28a", andel: vaner, tekst: `${state.vaner.filter(v => v.logg.includes(dg.iso)).length} av ${state.vaner.length}` },
-    { navn: "Bevegelse", farge: "#9be8b4", andel: (state.helse[dg.iso] || {}).skritt != null ? state.helse[dg.iso].skritt / state.innst.skrittMaal : null, tekst: `${((state.helse[dg.iso] || {}).skritt || 0).toLocaleString("nb-NO")} skritt` },
-    { navn: "Vann", farge: "#8fd3ff", andel: (state.vann[dg.iso] || 0) / state.innst.vannMaal, tekst: `${liter(state.vann[dg.iso] || 0)} av ${liter(state.innst.vannMaal)} L` }
+    { navn: "Oppgaver", farge: "var(--c-oppg)", andel: oppg ? dg.ferdige.length / oppg : null, n: dg.ferdige.length, av: oppg, tekst: `${dg.ferdige.length} av ${oppg}` },
+    { navn: "Rutiner", farge: "var(--c-rutine)", andel: steg ? gjort / steg : null, n: gjort, av: steg, tekst: `${gjort} av ${steg} steg` },
+    { navn: "Vaner", farge: "var(--c-vane)", andel: state.vaner.length ? vg / state.vaner.length : null, n: vg, av: state.vaner.length, tekst: `${vg} av ${state.vaner.length}` },
+    { navn: "Bevegelse", farge: "var(--c-bev)", andel: h.skritt != null ? h.skritt / state.innst.skrittMaal : null, tekst: `${(h.skritt || 0).toLocaleString("nb-NO")} skritt` },
+    { navn: "Vann", farge: "var(--c-vann)", andel: glass / glassMaal, n: Math.min(glass, glassMaal), av: glassMaal, tekst: `${liter(state.vann[dg.iso] || 0)} av ${liter(state.innst.vannMaal)} L` }
   ].filter(x => x.andel != null);
 }
-function dbRinger(dg) {
+function snittAndel(tall) { return tall.length ? tall.reduce((s, x) => s + Math.min(1, x.andel), 0) / tall.length : null; }
+
+/* «X % gjort» med ringer (lilla) eller steiner (lyst), som i toppen av «I dag». */
+function dbFremdrift(dg) {
   const tall = dagensTall(dg);
   if (!tall.length) return "";
-  const snitt = tall.reduce((s, x) => s + Math.min(1, x.andel), 0) / tall.length;
-  return `<h3 class="db-tittel">Dagens ringer</h3>
-    <div class="db-ringrad">${ringer(tall)}
-      <ul class="db-forklaring">${tall.map(x => `<li><i style="background:${x.farge}"></i><span>${x.navn}</span><b>${Math.round(Math.min(1, x.andel) * 100)} %</b><small>${x.tekst}</small></li>`).join("")}</ul></div>
-    <p class="db-tips">${snitt >= 1 ? "Alle ringene er fulle. For en dag! ✨" : snitt >= 0.6 ? "God fart. Litt igjen, så er ringene fulle." : new Date().getHours() < 12 ? "Dagen har så vidt begynt. Ta én ting om gangen." : "Velg én liten ting du kan gjøre nå, så fyller ringene seg."}</p>`;
+  const snitt = snittAndel(tall), tellbare = tall.filter(x => x.av != null);
+  const n = tellbare.reduce((s, x) => s + x.n, 0), av = tellbare.reduce((s, x) => s + x.av, 0);
+  return `<div class="db-fremdrift">
+    <div class="db-figur">${ringer(tall)}${steiner(tall)}</div>
+    <div class="db-prosent">
+      <p class="db-stortall">${Math.round(snitt * 100)}<span>%</span></p>
+      <p class="db-liten">${n} av ${av} gjort${av - n > 0 ? ` · ${av - n} igjen` : ""}</p>
+      <ul class="db-forklaring">${tall.map(x => `<li><i style="background:${x.farge}"></i><span>${x.navn}</span><b>${x.av != null ? `${x.n}/${x.av}` : Math.round(Math.min(1, x.andel) * 100) + " %"}</b></li>`).join("")}</ul>
+    </div>
+  </div>
+  <p class="db-tips db-fremdrift-tips">${snitt >= 1 ? "Alt er gjort i dag. For en dag! ✨" : snitt >= 0.6 ? "God fart. Litt igjen, så er dagen i boks." : new Date().getHours() < 12 ? "Dagen har så vidt begynt. Ta én ting om gangen." : "Velg én liten ting du kan gjøre nå."}</p>`;
+}
+
+/* Hvor mye av en dag som ble gjort (rutiner, vaner, vann, skritt). Brukes i ukestripen. */
+function dagAndel(d) {
+  const dIso = iso(d), deler = [];
+  if (typeof rutinerFor === "function") {
+    let steg = 0, gjort = 0;
+    rutinerFor(d, LIVSPLAN.status(d, state)).forEach(r => { const v = viktigeSteg(r), g = gjortSteg(r, dIso); steg += v.length; gjort += v.filter(x => g.includes(x.id)).length; });
+    if (steg) deler.push(gjort / steg);
+  }
+  if (state.vaner.length) deler.push(state.vaner.filter(v => v.logg.includes(dIso)).length / state.vaner.length);
+  if (state.vann[dIso]) deler.push(Math.min(1, state.vann[dIso] / state.innst.vannMaal));
+  const h = state.helse[dIso];
+  if (h && h.skritt != null) deler.push(Math.min(1, h.skritt / state.innst.skrittMaal));
+  return deler.length ? deler.reduce((a, b) => a + b, 0) / deler.length : null;
+}
+function dbUke7(dg) {
+  const mandag = mandagFor(iDag()), idag = iso(iDag());
+  return `<nav class="db-uke7" aria-label="Uken">${Array.from({ length: 7 }, (_, i) => {
+    const d = pluss(mandag, i), dIso = iso(d), fremtid = dIso > idag;
+    const a = dIso === idag ? snittAndel(dagensTall(dg)) : fremtid ? null : dagAndel(d);
+    const st = LIVSPLAN.status(d, state);
+    return `<button type="button" class="db-u7 ${dIso === idag ? "idag" : ""} ${fremtid ? "fremtid" : ""}" data-a="fane" data-fane="uke"
+      aria-label="${stor(UKEDAG[d.getDay()])} ${d.getDate()}.${a != null ? `: ${Math.round(a * 100)} % gjort` : ""}">
+      <small>${UKEDAG_KORT[d.getDay()]}${st.barn ? " 👧" : st.borte ? " 🧳" : ""}</small>
+      <span class="db-u7ring" style="--p:${a == null ? 0 : Math.round(a * 100)}"><b>${d.getDate()}</b></span></button>`;
+  }).join("")}</nav>`;
 }
 
 function dbDagen(dg, plan) {

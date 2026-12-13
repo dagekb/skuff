@@ -1,9 +1,15 @@
 /* ============================================================
-   Lilla tema (se js/lilla.js). Lastes SIST på Livsplanleggeren,
-   Matplan og Pengeplan. :root.lilla.lilla slår de mørke
-   variantene (:root[data-tema="mork"]) på spesifisitet.
+   Temaene til Livsplanleggeren, Matplan og Pengeplan (se js/lilla.js).
+   Lastes SIST på de tre sidene. To temaer:
+     lilla (data-tema="mork"): mørk, lilla glass-stil
+     lys   (data-tema="lys"):  varm, lys stil med hvite kort og sorte knapper
+   :root.lilla.lilla[...] slår sidenes egne lyse/mørke variabler på spesifisitet.
+   Variablene --db-*, --c-*, --h1–5 og --ov brukes av dashbordet («I dag»);
+   --ov er RGB-tallene som legges over flater (hvitt i lilla, varm brun i lyst).
    ============================================================ */
-:root.lilla.lilla {
+
+/* ---------------- Lilla ---------------- */
+:root.lilla.lilla[data-tema="mork"] {
   color-scheme: dark;
   /* Livsplanleggeren og Pengeplan */
   --bg: rgba(255,255,255,.07); --card: rgba(255,255,255,.06); --line: rgba(255,255,255,.14);
@@ -18,29 +24,87 @@
   --topp: transparent;
   --flate: rgba(255,255,255,.05); --flate2: rgba(255,255,255,.1); --linje: rgba(255,255,255,.1);
   --gul-bg: rgba(255,210,138,.12); --gul-bg2: rgba(255,210,138,.18); --gul-kant: rgba(255,210,138,.45); --gul-tekst: #ffd9a3;
+  /* Dashbordet */
+  --ov: 255,255,255;
+  --db-kort: rgba(255,255,255,.06); --db-kort-kant: rgba(255,255,255,.12);
+  --db-skygge: 0 10px 30px rgba(10,0,30,.25), inset 0 1px 0 rgba(255,255,255,.08);
+  --db-grad: linear-gradient(135deg, #c9b6ff, #f6a6c9); --db-grad-tekst: #24163f; --db-sterk: #fff;
+  --db-tekst-grad: linear-gradient(90deg, #fff, #e3d4ff 60%, #f6c3dc); --db-klokke-grad: linear-gradient(180deg, #fff, #d9c8ff);
+  --db-hull: #241a3d; --db-tips: rgba(201,182,255,.12); --db-maaler: #c9b6ff; --db-tid: #8fd3ff;
+  --db-glider: linear-gradient(90deg, #8fd3ff, #c9b6ff, #f6a6c9); --db-glod: drop-shadow(0 0 8px rgba(200,160,255,.35));
+  --db-idag-bg: linear-gradient(160deg, rgba(201,182,255,.35), rgba(246,166,201,.18));
+  --db-vane-paa: linear-gradient(135deg, #ffd28a, #f6a6c9); --db-vane-glod: 0 0 10px rgba(246,166,201,.45);
+  --db-u7-fyll: #c9b6ff; --db-u7-spor: rgba(255,255,255,.14); --db-u7-hull: #2a1f45;
+  --db-u7-idag: linear-gradient(160deg, #c9b6ff, #f6a6c9); --db-u7-idag-tekst: #24163f;
+  --c-oppg: #f6a6c9; --c-rutine: #c3a8ff; --c-vane: #ffd28a; --c-bev: #9be8b4; --c-vann: #8fd3ff;
+  --h1: #6b5a92; --h2: #8a72c0; --h3: #a98fe6; --h4: #d29be0; --h5: #f6a6c9; --h5-glod: 0 0 8px rgba(246,166,201,.6);
 }
-/* Samme bakgrunn som dashbordet, på hele siden (fast lag, så den ikke strekkes på lange sider) */
-html.lilla { background: #1a1430; }
-html.lilla body { background: transparent; color: var(--fg, #f3eeff); }
-html.lilla body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background:
+html.lilla[data-tema="mork"] { background: #1a1430; }
+html.lilla[data-tema="mork"] body::before { background:
   radial-gradient(60% 40% at 10% 0%, rgba(180,120,255,.32), transparent 70%),
   radial-gradient(50% 35% at 100% 35%, rgba(255,120,190,.18), transparent 70%),
   radial-gradient(60% 40% at 30% 100%, rgba(110,140,255,.2), transparent 70%),
   linear-gradient(160deg, #2a1d48, #1a1430 55%, #2a1838); }
-html.lilla [data-temabryter] { display: none !important; }
+html.lilla[data-tema="mork"] h1 { background: linear-gradient(90deg, #fff, #e3d4ff 60%, #f6c3dc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html.lilla[data-tema="mork"] .knapp.primar { background: linear-gradient(135deg, #c9b6ff, #f6a6c9); border-color: transparent; color: #24163f; }
+html.lilla[data-tema="mork"] select option { background: #241a3d; color: #f3eeff; }
+html.lilla[data-tema="mork"] #toast { background: #f3eeff; color: #1d1533; }
+html.lilla[data-tema="mork"] .kort { border-color: rgba(255,255,255,.12); box-shadow: 0 10px 30px rgba(10,0,30,.25), inset 0 1px 0 rgba(255,255,255,.08); }
+:root.lilla.lilla[data-tema="mork"] .lpl-meny { --m-bg: rgba(27,19,48,.94); --m-linje: rgba(255,255,255,.1); --m-tekst: #b9add6; --m-aktiv: #e3d4ff; --m-aktiv-lys: rgba(201,182,255,.18); }
+:root.lilla.lilla[data-tema="mork"] .lpl-laas { --l-bg: #1a1430; --l-kort: #241a3d; --l-fg: #f3eeff; --l-muted: #b9add6; --l-line: rgba(255,255,255,.14); --l-aksent: #c9b6ff; --l-paa: #24163f; --l-rod: #ff9aa8; --l-prikk: #5a4a80; }
+:root.lilla.lilla[data-tema="mork"] .lpl-port { --k-bg: #1a1430; --k-kort: #241a3d; --k-fg: #f3eeff; --k-muted: #b9add6; --k-line: rgba(255,255,255,.14); --k-felt: #1f1735; --k-aksent: #c9b6ff; --k-lys: rgba(201,182,255,.18); --k-paa: #24163f; --k-rod: #ff9aa8; }
 
-/* Glasskort */
-html.lilla .kort { border-radius: 20px; border-color: rgba(255,255,255,.12);
-  box-shadow: 0 10px 30px rgba(10,0,30,.25), inset 0 1px 0 rgba(255,255,255,.08); }
-html.lilla h1 { background: linear-gradient(90deg, #fff, #e3d4ff 60%, #f6c3dc); -webkit-background-clip: text; background-clip: text; color: transparent; }
-html.lilla .knapp.primar { background: linear-gradient(135deg, #c9b6ff, #f6a6c9); border-color: transparent; color: #24163f; }
-html.lilla select option { background: #241a3d; color: #f3eeff; }
-html.lilla #toast { background: #f3eeff; color: #1d1533; border: 0; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+/* ---------------- Lyst ---------------- */
+:root.lilla.lilla[data-tema="lys"] {
+  color-scheme: light;
+  --bg: #f6f3ee; --card: #ffffff; --line: #ece6de;
+  --fg: #1d1b19; --muted: #8b8279; --accent: #c0612b; --accent-lys: #fbeadf; --paa: #fff;
+  --regn: #3f7fb5; --barn: #c8742f; --barn-lys: #fbeadb; --borte: #6b6f8a; --borte-lys: #ecedf3;
+  --rod: #c4473c; --bra: #4f8a5b; --darlig: #c4473c;
+  --gronn: #1d1b19; --gronn-mork: #4f7a52; --gronn-lys: #eef2ea;
+  --bakgrunn: transparent; --kort: #ffffff; --tekst: #1d1b19; --tekst-svak: #8b8279; --kant: #ece6de;
+  --gul: #e0a521; --radius: 20px;
+  --skygge: 0 1px 2px rgba(60,40,20,.04), 0 12px 32px rgba(60,40,20,.07);
+  --topp: transparent;
+  --flate: #f7f4ef; --flate2: #efebe4; --linje: #f1ece5;
+  --gul-bg: #fdf5e6; --gul-bg2: #fbeed5; --gul-kant: #ecd29a; --gul-tekst: #8a5a00;
+  --ov: 70,50,30;
+  --db-kort: #ffffff; --db-kort-kant: rgba(70,50,30,.05);
+  --db-skygge: 0 1px 2px rgba(60,40,20,.04), 0 12px 32px rgba(60,40,20,.07);
+  --db-grad: #1d1b19; --db-grad-tekst: #fff; --db-sterk: #1d1b19;
+  --db-tekst-grad: linear-gradient(90deg, #1d1b19, #1d1b19); --db-klokke-grad: linear-gradient(180deg, #1d1b19, #4a423b);
+  --db-hull: #fff; --db-tips: #f8f3ec; --db-maaler: #ee8a52; --db-tid: #3f7fb5;
+  --db-glider: linear-gradient(90deg, #f6c9a8, #ee8a52); --db-glod: none;
+  --db-idag-bg: #fbeadf;
+  --db-vane-paa: #e7cd98; --db-vane-glod: none;
+  --db-u7-fyll: #1d1b19; --db-u7-spor: #e9e3da; --db-u7-hull: #fff;
+  --db-u7-idag: #1d1b19; --db-u7-idag-tekst: #fff;
+  --c-oppg: #ee8a52; --c-rutine: #eaa39d; --c-vane: #e2c48c; --c-bev: #8fae86; --c-vann: #8bbbdc;
+  --h1: #eee8df; --h2: #f4dccb; --h3: #f0c2a1; --h4: #eba175; --h5: #e07d43; --h5-glod: none;
+}
+html.lilla[data-tema="lys"] { background: #f3f0eb; }
+html.lilla[data-tema="lys"] body::before { background:
+  radial-gradient(55% 40% at 0% 0%, rgba(255,222,196,.55), transparent 70%),
+  radial-gradient(45% 35% at 100% 25%, rgba(236,228,255,.6), transparent 70%),
+  radial-gradient(60% 40% at 40% 100%, rgba(222,236,214,.5), transparent 70%),
+  linear-gradient(180deg, #f6f3ee, #f0ece6); }
+html.lilla[data-tema="lys"] h1 { color: #1d1b19; letter-spacing: -.02em; }
+html.lilla[data-tema="lys"] .knapp.primar { background: #1d1b19; border-color: #1d1b19; color: #fff; }
+html.lilla[data-tema="lys"] .kort { border-color: rgba(70,50,30,.05); box-shadow: 0 1px 2px rgba(60,40,20,.04), 0 12px 32px rgba(60,40,20,.07); }
+html.lilla[data-tema="lys"] #toast { background: #1d1b19; color: #fff; }
+/* Matplan har hvit tekst i toppen; i lyst tema blir den mørk */
+html.lilla[data-tema="lys"] .topp, html.lilla[data-tema="lys"] .tilbake, html.lilla[data-tema="lys"] button.fane { color: var(--tekst); }
+html.lilla[data-tema="lys"] button.fane.aktiv { background: #1d1b19; color: #fff; border-radius: 999px; }
+:root.lilla.lilla[data-tema="lys"] .lpl-meny { --m-bg: rgba(255,255,255,.9); --m-linje: #ece6de; --m-tekst: #8b8279; --m-aktiv: #fff; --m-aktiv-lys: #1d1b19; }
+:root.lilla.lilla[data-tema="lys"] .lpl-laas { --l-bg: #f3f0eb; --l-kort: #fff; --l-fg: #1d1b19; --l-muted: #8b8279; --l-line: #ece6de; --l-aksent: #1d1b19; --l-paa: #fff; --l-rod: #c4473c; --l-prikk: #d9d1c6; }
+:root.lilla.lilla[data-tema="lys"] .lpl-port { --k-bg: #f3f0eb; --k-kort: #fff; --k-fg: #1d1b19; --k-muted: #8b8279; --k-line: #ece6de; --k-felt: #f6f3ee; --k-aksent: #1d1b19; --k-lys: #f1ece5; --k-paa: #fff; --k-rod: #c4473c; }
 
-/* «I dag»: siden har allerede bakgrunnen, så dashbordet trenger ingen egen boks */
-html.lilla .db { background: none; padding: 0; margin: 0; border-radius: 0; }
-@media (min-width: 700px) { html.lilla .db { padding: 0; } }
-
-/* Menyen */
-:root.lilla.lilla .lpl-meny { --m-bg: rgba(27,19,48,.94); --m-linje: rgba(255,255,255,.1); --m-tekst: #b9add6; --m-aktiv: #e3d4ff; --m-aktiv-lys: rgba(201,182,255,.18);
-  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+/* ---------------- Felles ---------------- */
+/* Bakgrunnen ligger i et fast lag, så den ikke strekkes på lange sider */
+html.lilla body { background: transparent; color: var(--fg); }
+html.lilla body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+html.lilla .kort { border-radius: 20px; }
+html.lilla #toast { border: 0; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+:root.lilla.lilla .lpl-meny { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+/* Kort fra resten av appen som ligger inne i et dashbordkort, skal ikke ha egen ramme */
+html.lilla .db .db-kort > .kort { background: none; border: 0; box-shadow: none; border-radius: 0; padding: 0; margin: 0; }

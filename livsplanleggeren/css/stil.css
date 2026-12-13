@@ -497,49 +497,44 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
 .humor-detaljer summary { cursor: pointer; color: var(--accent); font-size: .85rem; font-weight: 600; padding: 4px 0 8px; }
 .humorkal .hk-topp, .humorkal .hk-uke, .humorkal .hk-grid { max-width: 460px; margin-left: auto; margin-right: auto; }
 
-/* ---------- Dashbord: mørk, lilla «glass» uansett lys/mørk modus ---------- */
-.db { --bg: rgba(255,255,255,.07); --card: rgba(255,255,255,.06); --line: rgba(255,255,255,.14); --fg: #f3eeff; --muted: #b9add6;
-  --accent: #c9b6ff; --accent-lys: rgba(201,182,255,.18); --paa: #1d1533; --rod: #ff9aa8; --rosa: #f6a6c9; --lilla: #b9a3ff; --bla: #8fd3ff;
-  color: var(--fg); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 14px; margin: 0 -6px;
-  border-radius: 26px; background:
-    radial-gradient(60% 40% at 10% 0%, rgba(180,120,255,.35), transparent 70%),
-    radial-gradient(50% 35% at 100% 30%, rgba(255,120,190,.22), transparent 70%),
-    radial-gradient(60% 40% at 30% 100%, rgba(110,140,255,.22), transparent 70%),
-    linear-gradient(160deg, #2a1d48, #1a1430 55%, #2a1838); }
+/* ---------- Dashbord («I dag»). Fargene er variabler (--db-*, --c-*, --ov) som settes i css/lilla.css for lilla og lyst tema ---------- */
+.db { color: var(--fg); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .db a { color: var(--accent); }
-.db-kort { position: relative; min-width: 0; padding: 16px; border-radius: 20px; background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 30px rgba(10,0,30,.25), inset 0 1px 0 rgba(255,255,255,.08); }
+.db-kort { position: relative; min-width: 0; padding: 16px; border-radius: 22px; background: var(--db-kort);
+  border: 1px solid var(--db-kort-kant); box-shadow: var(--db-skygge); }
 .db-tittel { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; font-size: 1rem; font-weight: 700; letter-spacing: .01em; }
 .db-liten { margin: 0; color: var(--muted); font-size: .82rem; }
 .db-midt { text-align: center; }
 .db-lenke { border: 0; background: none; color: var(--accent); font-size: .82rem; font-weight: 600; padding: 4px 0; }
-.db-merke { padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.1); color: var(--muted); font-size: .74rem; font-weight: 600; }
+.db-merke { padding: 3px 10px; border-radius: 999px; background: rgba(var(--ov),.1); color: var(--muted); font-size: .74rem; font-weight: 600; }
 .knapp-merke { border: 0; }
-.db-tips { margin: 10px 0 0; padding: 9px 12px; border-radius: 14px; background: rgba(201,182,255,.12); font-size: .86rem; line-height: 1.4; }
+.db-tips { margin: 10px 0 0; padding: 9px 12px; border-radius: 14px; background: var(--db-tips); font-size: .86rem; line-height: 1.4; }
 .db-tall { margin: 0; font-size: 2.3rem; font-weight: 700; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .db-tall small { margin-left: 4px; font-size: .9rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
 .db-stor { margin: 6px 0 0; font-size: 2rem; font-weight: 700; line-height: 1; }
 .db-stor sup { font-size: .55em; color: var(--muted); }
 .db-knapper { display: flex; gap: 8px; margin-top: 12px; }
-.db-knapp { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 6px 14px; border: 1px solid rgba(255,255,255,.18);
-  border-radius: 999px; background: rgba(255,255,255,.1); color: var(--fg); font-weight: 600; font-size: .9rem; }
+.db-knapp { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 6px 14px; border: 1px solid rgba(var(--ov),.18);
+  border-radius: 999px; background: rgba(var(--ov),.1); color: var(--fg); font-weight: 600; font-size: .9rem; }
 .db-knapp small { color: var(--muted); font-weight: 500; }
-.db-knapp.valgt { background: linear-gradient(135deg, #c9b6ff, #f6a6c9); border-color: transparent; color: #24163f; }
+.db-knapp.valgt { background: var(--db-grad); border-color: transparent; color: var(--db-grad-tekst); }
 .db-knapper .db-knapp { flex: 1; flex-direction: column; gap: 0; line-height: 1.15; white-space: nowrap; }
 .db-knapper .db-angre { flex: 0 0 44px; padding: 0; font-size: 1.2rem; }
 
 /* Toppen */
 .db-hode { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-.db-hilsen { margin: 2px 0; font-size: 1.7rem; line-height: 1.15; background: linear-gradient(90deg, #fff, #e3d4ff 60%, #f6c3dc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.db-hilsen { margin: 2px 0; font-size: 1.7rem; line-height: 1.15; background: var(--db-tekst-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .db-vaer { display: grid; justify-items: center; line-height: 1.1; }
 .db-vaer span { font-size: 2rem; } .db-vaer b { font-size: 1.3rem; } .db-vaer small { color: var(--muted); }
-.db .humor-fjes button { background: rgba(255,255,255,.08); }
+.db .humor-fjes button { background: rgba(var(--ov),.08); }
 
 /* Ringer */
 .db-ringrad { display: flex; align-items: center; gap: 16px; }
-.db-ringer { flex: 0 0 132px; width: 132px; height: 132px; filter: drop-shadow(0 0 8px rgba(200,160,255,.35)); }
+.db-ringer { flex: 0 0 132px; width: 132px; height: 132px; filter: var(--db-glod); }
 .db-forklaring { list-style: none; margin: 0; padding: 0; flex: 1; display: grid; gap: 6px; min-width: 0; }
-.db-forklaring li { display: grid; grid-template-columns: 10px 1fr auto; column-gap: 8px; align-items: center; font-size: .88rem; }
+.db-forklaring li { display: grid; grid-template-columns: 10px 1fr auto; column-gap: 8px; align-items: center; font-size: .86rem; padding: 3px 0; border-bottom: 1px solid rgba(var(--ov),.07); }
+.db-forklaring li:last-child { border-bottom: 0; }
+.db-forklaring b { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--muted); }
 .db-forklaring i { width: 10px; height: 10px; border-radius: 50%; }
 .db-forklaring small { grid-column: 2 / -1; color: var(--muted); font-size: .76rem; margin-top: -3px; }
 
@@ -547,87 +542,87 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
 .db-del + .db-del { margin-top: 8px; }
 .db-delnavn { margin: 0 0 4px; color: var(--muted); font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .db-del ul, .db-gjort ul { list-style: none; margin: 0; padding: 0; }
-.db-linje { display: flex; align-items: center; gap: 10px; padding: 7px 10px; margin-bottom: 6px; border-radius: 14px; background: rgba(255,255,255,.06); }
+.db-linje { display: flex; align-items: center; gap: 10px; padding: 7px 10px; margin-bottom: 6px; border-radius: 14px; background: rgba(var(--ov),.06); }
 .db-linje.gjort .db-tekst { color: var(--muted); }
-.db-tid { flex: 0 0 auto; min-width: 44px; font-weight: 700; font-size: .85rem; color: var(--bla); font-variant-numeric: tabular-nums; }
+.db-tid { flex: 0 0 auto; min-width: 44px; font-weight: 700; font-size: .85rem; color: var(--db-tid); font-variant-numeric: tabular-nums; }
 .db-tekst { flex: 1; min-width: 0; font-size: .94rem; line-height: 1.3; }
 .db-tekst small { display: block; color: var(--muted); font-size: .76rem; }
-.db-sjekk { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); background: none; padding: 0;
-  display: inline-flex; align-items: center; justify-content: center; color: #24163f; font-size: .8rem; font-weight: 800; }
-.db-sjekk.paa { background: linear-gradient(135deg, #c9b6ff, #f6a6c9); border-color: transparent; }
+.db-sjekk { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; border: 2px solid rgba(var(--ov),.4); background: none; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; color: var(--db-grad-tekst); font-size: .8rem; font-weight: 800; }
+.db-sjekk.paa { background: var(--db-grad); border-color: transparent; }
 .db-gjort summary { cursor: pointer; color: var(--muted); font-size: .85rem; margin-top: 6px; }
 
 /* Hodet */
 .db-hoderad { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .db-ruter { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 6px 0 2px; max-width: 220px; }
-.db-ruter span { aspect-ratio: 1; border-radius: 5px; background: rgba(255,255,255,.07); }
-.db-ruter .h1 { background: #6b5a92; } .db-ruter .h2 { background: #8a72c0; } .db-ruter .h3 { background: #a98fe6; }
-.db-ruter .h4 { background: #d29be0; } .db-ruter .h5 { background: #f6a6c9; box-shadow: 0 0 8px rgba(246,166,201,.6); }
-.db-ruter .idag { outline: 2px solid #fff; outline-offset: 1px; }
-.db-glider { position: relative; height: 10px; margin: 14px 0 4px; border-radius: 999px; background: rgba(255,255,255,.1); }
-.db-glider span { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: linear-gradient(90deg, #8fd3ff, #c9b6ff, #f6a6c9); }
-.db-glider i { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px rgba(255,255,255,.6); }
+.db-ruter span { aspect-ratio: 1; border-radius: 5px; background: rgba(var(--ov),.07); }
+.db-ruter .h1 { background: var(--h1); } .db-ruter .h2 { background: var(--h2); } .db-ruter .h3 { background: var(--h3); }
+.db-ruter .h4 { background: var(--h4); } .db-ruter .h5 { background: var(--h5); box-shadow: var(--h5-glod); }
+.db-ruter .idag { outline: 2px solid var(--db-sterk); outline-offset: 1px; }
+.db-glider { position: relative; height: 10px; margin: 14px 0 4px; border-radius: 999px; background: rgba(var(--ov),.1); }
+.db-glider span { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--db-glider); }
+.db-glider i { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--db-sterk); box-shadow: 0 0 10px rgba(var(--ov),.6); }
 .db-kurve { display: block; width: 100%; height: 46px; margin-top: 6px; overflow: visible; }
-.db-kurve polyline { fill: none; stroke: #f6a6c9; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.db-kurve circle { fill: #fff; }
+.db-kurve polyline { fill: none; stroke: var(--c-oppg); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.db-kurve circle { fill: var(--db-sterk); }
 
 /* Søvn */
 .db-sovnmaal { position: relative; max-width: 260px; margin: 0 auto; }
 .db-maaler { display: block; width: 100%; height: auto; }
-.db-streker line { stroke: rgba(255,255,255,.18); stroke-width: 3; stroke-linecap: round; }
-.db-streker line.paa { stroke: #c9b6ff; }
-.db-prikk { fill: #fff; filter: drop-shadow(0 0 4px #fff); }
+.db-streker line { stroke: rgba(var(--ov),.18); stroke-width: 3; stroke-linecap: round; }
+.db-streker line.paa { stroke: var(--db-maaler); }
+.db-prikk { fill: var(--db-sterk); filter: drop-shadow(0 0 4px var(--db-sterk)); }
 .db-skala { fill: var(--muted); font-size: 9px; font-weight: 600; }
 .db-sovnmaal .db-tall { position: absolute; left: 25%; right: 25%; bottom: 14%; text-align: center; }
 .db-tider { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
 .db-tider label { display: grid; gap: 2px; color: var(--muted); font-size: .78rem; font-weight: 600; }
-.db-tider input, .db-velg { min-height: 40px; width: 100%; padding: 4px 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; background: rgba(255,255,255,.08); color: var(--fg); color-scheme: dark; }
+.db-tider input, .db-velg { min-height: 40px; width: 100%; padding: 4px 10px; border: 1px solid rgba(var(--ov),.18); border-radius: 12px; background: rgba(var(--ov),.08); color: var(--fg); }
 
 /* Vann */
 .db-vannrad { display: flex; align-items: center; gap: 18px; }
 .db-glass { flex: 0 0 84px; width: 84px; height: auto; filter: drop-shadow(0 0 10px rgba(143,211,255,.35)); }
 .db-streker-vann { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
-.db-streker-vann i { width: 14px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.15); }
-.db-streker-vann i.paa { background: #8fd3ff; }
+.db-streker-vann i { width: 14px; height: 6px; border-radius: 3px; background: rgba(var(--ov),.15); }
+.db-streker-vann i.paa { background: var(--c-vann); }
 
 /* Ukens vane */
 .db-vanenavn { margin: 0 0 8px; font-weight: 700; }
 .db-velg { margin-bottom: 10px; }
 .db-ukeprikker { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 8px; }
-.db-ukeprikker span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.08); }
-.db-ukeprikker span.paa { background: linear-gradient(135deg, #ffd28a, #f6a6c9); color: #24163f; }
-.db-ukeprikker span.idag { outline: 2px solid rgba(255,255,255,.7); outline-offset: 1px; }
+.db-ukeprikker span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: rgba(var(--ov),.08); }
+.db-ukeprikker span.paa { background: var(--c-vane); color: var(--db-grad-tekst); }
+.db-ukeprikker span.idag { outline: 2px solid rgba(var(--ov),.7); outline-offset: 1px; }
 .db-ukeprikker small { font-size: .7rem; font-weight: 700; }
 .dbk-vane .db-tall { margin-bottom: 10px; }
 
 /* Dager uten */
 .db-rekker { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.db-rekke { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,.06); }
+.db-rekke { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 10px 12px; border-radius: 16px; background: rgba(var(--ov),.06); }
 .db-rekke > .db-lenke { grid-column: 1 / -1; justify-self: start; color: var(--muted); }
 .db-prikktall { font-size: 2rem; }
 .db-medalje { --p: 0; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center;
-  background: conic-gradient(#ffd28a calc(var(--p) * 1%), rgba(255,255,255,.12) 0); }
-.db-medalje span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #241a3d; font-size: 1.5rem; }
+  background: conic-gradient(var(--c-vane) calc(var(--p) * 1%), rgba(var(--ov),.12) 0); }
+.db-medalje span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--db-hull); font-size: 1.5rem; }
 .db-forslag { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.db-forslag button { min-height: 34px; padding: 3px 11px; border: 1px dashed rgba(255,255,255,.25); border-radius: 999px; background: none; color: var(--muted); font-size: .82rem; }
+.db-forslag button { min-height: 34px; padding: 3px 11px; border: 1px dashed rgba(var(--ov),.25); border-radius: 999px; background: none; color: var(--muted); font-size: .82rem; }
 
 /* Uken */
 .db-uke { display: grid; grid-template-columns: repeat(7, minmax(96px, 1fr)); gap: 6px; overflow-x: auto; margin: 0 -4px; padding: 0 4px 4px; scroll-snap-type: x proximity; }
-.db-ukedag { min-height: 110px; padding: 8px; border-radius: 14px; background: rgba(255,255,255,.05); scroll-snap-align: start; }
-.db-ukedag.idag { background: linear-gradient(160deg, rgba(201,182,255,.35), rgba(246,166,201,.18)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.db-ukedag { min-height: 110px; padding: 8px; border-radius: 14px; background: rgba(var(--ov),.05); scroll-snap-align: start; }
+.db-ukedag.idag { background: var(--db-idag-bg); box-shadow: inset 0 0 0 1px rgba(var(--ov),.3); }
 .db-ukedag.forbi { opacity: .55; }
-.db-ukedag.barn { box-shadow: inset 0 3px 0 #ffb27a; } .db-ukedag.borte { box-shadow: inset 0 3px 0 #9aa3d6; }
-.db-ukedag.idag.barn { box-shadow: inset 0 3px 0 #ffb27a, inset 0 0 0 1px rgba(255,255,255,.3); }
+.db-ukedag.barn { box-shadow: inset 0 3px 0 var(--barn); } .db-ukedag.borte { box-shadow: inset 0 3px 0 var(--borte); }
+.db-ukedag.idag.barn { box-shadow: inset 0 3px 0 var(--barn), inset 0 0 0 1px rgba(var(--ov),.3); }
 .db-ukehode { display: flex; align-items: baseline; gap: 4px; margin: 0 0 6px; }
 .db-ukehode small { color: var(--muted); font-size: .72rem; font-weight: 700; text-transform: uppercase; }
 .db-ukehode b { font-size: 1.15rem; } .db-ukehode span { margin-left: auto; font-size: .9rem; }
-.db-hendelse { margin: 0 0 4px; padding: 3px 6px; border-radius: 8px; background: rgba(255,255,255,.08); font-size: .74rem; line-height: 1.25; overflow-wrap: anywhere; }
-.db-hendelse.barn { background: rgba(255,178,122,.18); } .db-hendelse.oppg { background: rgba(143,211,255,.14); }
+.db-hendelse { margin: 0 0 4px; padding: 3px 6px; border-radius: 8px; background: rgba(var(--ov),.08); font-size: .74rem; line-height: 1.25; overflow-wrap: anywhere; }
+.db-hendelse.barn { background: var(--barn-lys); } .db-hendelse.oppg { background: rgba(143,211,255,.14); }
 
 /* Mat og penger */
 .dbk-matpenger { display: grid; gap: 12px; align-content: start; }
 .dbk-matpenger .db-tittel { margin: 0; }
-.db-mini { padding: 10px 12px; border-radius: 16px; background: rgba(255,255,255,.06); }
+.db-mini { padding: 10px 12px; border-radius: 16px; background: rgba(var(--ov),.06); }
 .db-middag { margin: 2px 0; font-weight: 700; font-size: 1.1rem; }
 .db-mini .db-tall { font-size: 1.7rem; }
 
@@ -642,7 +637,7 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
 /* Klokke */
 .db-klokkeblokk { text-align: right; flex: none; }
 .db-klokke { margin: 0; font-size: 2.9rem; font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, #fff, #d9c8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  background: var(--db-klokke-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .db-klokkeblokk .db-vaer { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin: 6px 0 0; line-height: 1.1; }
 .db-klokkeblokk .db-vaer span { font-size: 1.4rem; } .db-klokkeblokk .db-vaer b { font-size: 1.05rem; }
 .db-klokkeblokk .db-vaer small { color: var(--muted); font-size: .76rem; }
@@ -652,8 +647,8 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
 .db-glider.liten { height: 8px; margin: 10px 0 6px; }
 .db-stolper { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; height: 84px; }
 .db-stolper span { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; min-width: 0; }
-.db-stolper i { display: block; width: 100%; border-radius: 5px 5px 2px 2px; background: rgba(155,232,180,.45); }
-.db-stolper i.naadd { background: linear-gradient(180deg, #c6f6d5, #6fd59a); box-shadow: 0 0 8px rgba(155,232,180,.45); }
+.db-stolper i { display: block; width: 100%; border-radius: 5px 5px 2px 2px; background: var(--c-bev); opacity: .45; }
+.db-stolper i.naadd { opacity: 1; }
 .db-stolper small { color: var(--muted); font-size: .66rem; font-weight: 700; text-transform: uppercase; }
 .db-oppskrift { margin-top: 10px; font-size: .86rem; }
 .db-oppskrift summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 36px; display: flex; align-items: center; }
@@ -667,7 +662,7 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
 
 /* Spaltene: usynlige på smale skjermer, så kortene ordnes med order */
 .db-kol { display: contents; }
-.dbk-topp { order: 1; } .dbk-husk { order: 2; } .dbk-dagen, .dbk-rutiner { order: 3; } .dbk-ringer { order: 4; } .dbk-vaer { order: 5; } .dbk-kveld { order: 6; }
+.dbk-topp { order: 1; } .db-uke7 { order: 2; } .dbk-husk { order: 3; } .dbk-dagen, .dbk-rutiner { order: 4; } .dbk-vaer { order: 5; } .dbk-kveld { order: 6; }
 .dbk-sovn { order: 7; } .dbk-bevegelse { order: 8; } .dbk-hode { order: 9; } .dbk-vann { order: 10; } .dbk-vane { order: 11; } .dbk-uken { order: 12; }
 .dbk-matpenger { order: 13; } .dbk-mal { order: 14; } .dbk-rekker { order: 15; }
 
@@ -679,25 +674,64 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
 .db .db-kort > .kort h2 { margin: 0 0 10px; font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .db .hoyre-lenke { margin-left: auto; }
 .db .lenkeknapp { color: var(--accent); }
-.db .knapp { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.18); border-radius: 999px; }
-.db .knapp.primar { background: linear-gradient(135deg, #c9b6ff, #f6a6c9); border-color: transparent; color: #24163f; }
-.db .felt { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); color: var(--fg); }
-.db .tips, .db .ide { background: rgba(201,182,255,.12); border-color: transparent; color: var(--fg); }
+.db .knapp { background: rgba(var(--ov),.1); border-color: rgba(var(--ov),.18); border-radius: 999px; }
+.db .knapp.primar { background: var(--db-grad); border-color: transparent; color: var(--db-grad-tekst); }
+.db .felt { background: rgba(var(--ov),.08); border-color: rgba(var(--ov),.18); color: var(--fg); }
+.db .tips, .db .ide { background: var(--db-tips); border-color: transparent; color: var(--fg); }
 .db .statusvalg { margin-top: 10px; }
-.db .statusvalg button { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.16); color: var(--muted); }
-.db .statusvalg button[aria-pressed="true"] { background: rgba(255,178,122,.22); border-color: #ffb27a; color: #ffd9bd; }
-.db .husk-liste li { border-color: rgba(255,255,255,.1); }
+.db .statusvalg button { background: rgba(var(--ov),.08); border-color: rgba(var(--ov),.16); color: var(--muted); }
+.db .statusvalg button[aria-pressed="true"] { background: var(--barn-lys); border-color: var(--barn); color: var(--barn); }
+.db .husk-liste li { border-color: rgba(var(--ov),.1); }
 .db-hopp { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 1.15rem; }
 .db-mer { list-style: none; margin: 8px 0 0; padding: 0; }
 .db-knapp.liten { min-height: 34px; padding: 3px 12px; font-size: .82rem; flex: none; }
 .db-vaner { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.db-vaner li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 16px; background: rgba(255,255,255,.06); }
-.db-vaneknapp { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); font-size: 1.35rem; filter: grayscale(.5); }
-.db-vaneknapp.paa { border-color: transparent; background: linear-gradient(135deg, #ffd28a, #f6a6c9); filter: none; box-shadow: 0 0 10px rgba(246,166,201,.45); }
+.db-vaner li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 16px; background: rgba(var(--ov),.06); }
+.db-vaneknapp { flex: none; width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(var(--ov),.25); background: rgba(var(--ov),.06); font-size: 1.35rem; filter: grayscale(.5); }
+.db-vaneknapp.paa { border-color: transparent; background: var(--db-vane-paa); filter: none; box-shadow: var(--db-vane-glod); }
 .db-ukeprikker.liten { display: flex; gap: 4px; margin: 5px 0 0; }
-.db-ukeprikker.liten i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.14); }
-.db-ukeprikker.liten i.paa { background: #ffd28a; }
-.db-ukeprikker.liten i.idag { outline: 1.5px solid rgba(255,255,255,.7); outline-offset: 1px; }
+.db-ukeprikker.liten i { width: 10px; height: 10px; border-radius: 50%; background: rgba(var(--ov),.14); }
+.db-ukeprikker.liten i.paa { background: var(--c-vane); }
+.db-ukeprikker.liten i.idag { outline: 1.5px solid rgba(var(--ov),.7); outline-offset: 1px; }
+
+
+/* Toppen: stor ukedag, klokke, valg og «X % gjort» */
+.dbk-topp { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "dag klokke" "kontroll kontroll" "frem frem" "tips tips"; gap: 0 14px; align-items: start; }
+.db-dagblokk { grid-area: dag; min-width: 0; }
+.dbk-topp .db-klokkeblokk { grid-area: klokke; }
+.db-kontroll { grid-area: kontroll; min-width: 0; }
+.dbk-topp .db-fremdrift { grid-area: frem; }
+.dbk-topp .db-fremdrift-tips { grid-area: tips; }
+.db-ukedagnavn { margin: 0; font-size: 2.3rem; line-height: 1.05; font-weight: 750; letter-spacing: -.035em;
+  background: var(--db-tekst-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.db-dagblokk .db-liten:first-child { font-weight: 600; }
+.db-dagblokk .db-liten:last-child { margin-top: 4px; }
+.db-fremdrift { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(var(--ov),.08); }
+.db-figur { flex: 0 0 128px; width: 128px; }
+.db-figur svg { display: block; width: 100%; height: auto; }
+.db-steiner { display: none !important; max-height: 150px; }
+:root[data-tema="lys"] .db-steiner { display: block !important; }
+:root[data-tema="lys"] .db-figur .db-ringer { display: none; }
+.db-prosent { flex: 1; min-width: 0; }
+.db-stortall { margin: 0; font-size: 3.2rem; line-height: .95; font-weight: 750; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.db-stortall span { font-size: .5em; margin-left: 2px; letter-spacing: 0; }
+.db-prosent .db-forklaring { margin-top: 8px; }
+
+/* Ukestripen med en ring for hver dag */
+.db-uke7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.db-u7 { display: grid; justify-items: center; gap: 5px; padding: 8px 2px 10px; border: 1px solid var(--db-kort-kant); border-radius: 18px;
+  background: var(--db-kort); box-shadow: var(--db-skygge); color: var(--fg); min-width: 0; }
+.db-u7 small { color: var(--muted); font-size: .7rem; font-weight: 700; text-transform: capitalize; white-space: nowrap; }
+.db-u7ring { --p: 0; position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  background: conic-gradient(var(--db-u7-fyll) calc(var(--p) * 1%), var(--db-u7-spor) 0); }
+.db-u7ring::before { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--db-u7-hull); }
+.db-u7ring b { position: relative; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.db-u7.fremtid .db-u7ring { background: none; box-shadow: inset 0 0 0 1.5px var(--db-u7-spor); }
+.db-u7.fremtid .db-u7ring::before { display: none; }
+.db-u7.idag { background: var(--db-u7-idag); border-color: transparent; color: var(--db-u7-idag-tekst); }
+.db-u7.idag small { color: inherit; opacity: .8; }
+.db-u7.idag .db-u7ring { background: conic-gradient(var(--db-u7-idag-tekst) calc(var(--p) * 1%), rgba(127,127,127,.35) 0); }
+.db-u7.idag .db-u7ring::before { background: var(--db-u7-idag); }
 
 /* Oppskriften på Apple Watch-snarveien (Innstillinger) */
 .oppskrift > summary { list-style: none; cursor: pointer; }
@@ -716,13 +750,20 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
   .db-hoderad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 700px) {
-  .db { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 14px; padding: 18px; margin: 0; }
-  .dbk-topp, .dbk-husk, .dbk-dagen, .dbk-hode, .dbk-uken, .dbk-vaer { grid-column: span 2; }
+  .db { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 14px; }
+  .dbk-topp, .db-uke7, .dbk-husk, .dbk-dagen, .dbk-hode, .dbk-uken, .dbk-vaer { grid-column: span 2; }
+  .dbk-topp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "dag frem klokke" "kontroll frem klokke" "kontroll tips tips"; }
+  .dbk-topp .db-fremdrift { margin-top: 0; padding-top: 0; border-top: 0; }
+  .db-ukedagnavn { font-size: 2.8rem; }
 }
 /* Liggende iPad og PC: tre spalter som fylles hver for seg */
 @media (min-width: 1000px) {
   .db { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
-  .db-kol { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .dbk-topp, .db-uke7 { grid-column: 1 / -1; }
+  .db-kol { order: 3; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .db-ukedagnavn { font-size: 3.2rem; }
+  .db-figur { flex-basis: 140px; width: 140px; }
+  .db-u7 { grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 10px; padding: 8px 6px; }
   .db-kol > .db-kort { order: 0; }
   .db-hoderad { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; }
   .db-humor { grid-row: span 2; }
@@ -736,7 +777,7 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
   .db .energi > span { display: none; }
 }
 @media (min-width: 1000px) and (max-width: 1150px) {
-  .db { gap: 12px; padding: 14px; }
+  .db { gap: 12px; }
   .db-kol { gap: 12px; }
   .db-kort { padding: 14px; }
   .db-ringer { flex-basis: 112px; width: 112px; height: 112px; }
@@ -744,11 +785,9 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
 }
 
 /* Fast skjerm: hele siden blir dashbordet */
-html.lpl-fast:has(.fane-idag .db) body { background: #170f2b; }
 html.lpl-fast:has(.fane-idag .db) main > .tilbake, html.lpl-fast:has(.fane-idag .db) main > .topp,
 html.lpl-fast:has(.fane-idag .db) #sky, html.lpl-fast:has(.fane-idag .db) #fanetittel { display: none; }
 html.lpl-fast:has(.fane-idag .db) main { max-width: none; padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 14px 10px; }
-html.lpl-fast:has(.fane-idag .db) .db { margin: 0; border-radius: 22px; min-height: calc(100vh - 24px); align-content: start; }
-:root.lpl-fast.lpl-fast:has(.fane-idag .db) .lpl-meny { --m-bg: #1b1330; --m-linje: #2e2449; --m-tekst: #b9add6; --m-aktiv: #e3d4ff; --m-aktiv-lys: rgba(201,182,255,.18); }
+html.lpl-fast:has(.fane-idag .db) .db { margin: 0; min-height: calc(100vh - 24px); align-content: start; }
 /* Om natten dempes skjermen; et trykk vekker den igjen */
 html.db-natt.lpl-fast:has(.fane-idag .db) body::after { content: ""; position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.62); pointer-events: none; transition: background .6s; }

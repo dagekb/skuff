@@ -178,10 +178,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   med delen av dagen man er i først, og fem fjes for humøret (`state.humor[dato]` = { h 1–5, ord, tekst }) ved siden av energien.
   Humør ≤ 2 foreslår «Lite energi». Fanen har maler, månedskalender og «Hva gjør deg godt?» (snitt med/uten rutine, vane,
   oppgave, barnet, ukedag, ord på tunge dager). `sikreRutiner()` pakker inn `migrer()`. Loggene beholdes i 400 dager.
-- Lilla tema: Livsplanleggeren, Matplan og Pengeplan har alltid den mørke lilla glass-stilen. `livsplanleggeren/js/lilla.js` (i <head>,
-  rett etter /tema.js) setter `data-tema="mork"` (uten å lagre, så resten av skuff.no ikke påvirkes) og klassen `lilla`;
-  `livsplanleggeren/css/lilla.css` lastes SIST og overstyrer variablene til alle tre sidene med `:root.lilla.lilla`.
-  Temabryteren er skjult der. Nye farger: legg dem som variabler, så følger de temaet.
+- Temaer: Livsplanleggeren, Matplan og Pengeplan har to egne temaer, «lilla» (mørk glass-stil, standard) og «lys» (varm, lys stil
+  med hvite kort og sorte knapper). `livsplanleggeren/js/lilla.js` erstatter /tema.js på de tre sidene: valget ligger i localStorage
+  `lpl_tema` ("lys"/"lilla", per enhet), siden får `data-tema="mork"|"lys"` og klassen `lilla`, og knappen `data-temabryter` bytter
+  (navnet beholdes fordi laas.js legger hengelåsen ved siden av den). `livsplanleggeren/css/lilla.css` lastes SIST og setter alle
+  variablene for begge temaene med `:root.lilla.lilla[data-tema=…]`, også dashbordets `--db-*`, `--c-*` (kategorifarger), `--h1–5`
+  og `--ov` (RGB-tall for overlegg: hvitt i lilla, varm brun i lyst; bruk `rgba(var(--ov), .06)`). Nye farger: legg dem som variabler.
 - Dashbordet ER «I dag» (`dashbord.js` setter `FANER.idag = visDashbord`; `visIdag` i app.js er gammel og ubrukt; `#dashbord` sendes til `#idag`).
   Det gjenbruker paminnelseKort, vaerKort/stedKort, kveldKort, malKort, middagskort, statusKnapper, dagensIde, vaerMelding og (uten rutiner) rutineKort
   inne i glasskort (`.db .db-kort > .kort` gjøres gjennomsiktig). Oppskriften på Apple Watch-snarveien ligger under Innstillinger (`#apple-watch`).
@@ -190,7 +192,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `dbk-<navn>` (ikke `db-`, det kolliderer med indre klasser). Nye data: `state.sovn[dato]={legg,opp}`, `state.vann[dato]=ml`,
   `state.rekker=[{id,navn,ikon,start,best}]` («dager uten …», medaljer 1/3/7/14/30/…), `innst.vannMaal`, `innst.ukensVane`;
   vaskes ved å pakke inn `migrer`, holdes 400 dager. Tipsene er enkle regler i nettleseren (ingen KI/API-nøkkel).
-  Tre spalter (`.db-kol`) fra 1000 px; under det er spaltene `display: contents` og kortene ordnes med CSS `order`.
+  Toppen (stor ukedag, klokke, valg og «X % gjort» med ringer i lilla / stablede steiner i lyst) og ukestripen (`dbUke7`, ring per dag fra `dagAndel`)
+  går over hele bredden; under dem tre spalter (`.db-kol`) fra 1000 px; under det er spaltene `display: contents` og kortene ordnes med CSS `order`.
   Apple Watch: en iPhone-snarvei åpner `/livsplanleggeren/?helse&sovn=…&skritt=…&trening=…&kcal=…&puls=…&legg=HH:MM&opp=HH:MM`
   (søvn i timer/min/sek). Tallene venter i localStorage `lpl_helse_vent` i 15 min og flettes inn i hver `migrer`, så et svar
   fra databasen ikke sletter dem før de er lagret. `state.helse[dato]={skritt,trening,kcal,puls}`, søvn som `sovn[dato].timer`.
