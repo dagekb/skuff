@@ -688,6 +688,7 @@
       if (!x.r) return -Infinity;
       if (k === 'navn') return x.ref ? 'Kjøp og hold' : stratNavn(x.id);
       if (k === 'mot') return x.r.avkastning - x.r.refAvkastning;
+      if (k === 'ble') return x.r.avkastning;
       const v = x.r[k];
       return ok(v) ? v : -Infinity;
     };
@@ -705,6 +706,7 @@
     tabell($('#tab-strategier'), [
       { navn: 'Strategi', sorter: 'navn', klasse: () => 'navn-celle', lag: x => (x.ref ? refCelle() : navnCelle(x.id, true)) },
       { navn: 'Resultat', tall: true, sorter: 'avkastning', verdi: x => (x.r ? pstHel(x.r.avkastning) : '–'), klasse: x => (x.r ? kl(x.r.avkastning) : '') },
+      { navn: `${nf(0).format(start)} USD ble til`, tall: true, sorter: 'ble', verdi: x => (x.r ? usd(start * (1 + x.r.avkastning), 0) : '–') },
       { navn: 'Mot kjøp og hold', tall: true, sorter: 'mot', verdi: x => (x.r && !x.ref ? poeng(x.r.avkastning - x.r.refAvkastning) : ''), klasse: x => (x.r && !x.ref ? kl(x.r.avkastning - x.r.refAvkastning) : '') },
       { navn: 'Handler', tall: true, sorter: 'handler', verdi: x => (x.r && x.r.handler != null ? String(x.r.handler) : '') },
       { navn: 'Treff', tall: true, sorter: 'treff', verdi: x => (x.r && x.r.handler ? pstU(x.r.treff, 0) : '') },
@@ -743,15 +745,17 @@
   }
 
   // Tabell med ett år per kolonne.
-  const AAR_TALL = [['avkastning', 'Resultat'], ['mot', 'Mot kjøp og hold'], ['maksNedgang', 'Største fall'], ['handler', 'Handler']];
+  const AAR_TALL = [['avkastning', 'Resultat'], ['ble', '1 000 USD ble til'], ['mot', 'Mot kjøp og hold'], ['maksNedgang', 'Største fall'], ['handler', 'Handler']];
   function aarVerdi(r, ref, tall) {
     if (!r) return null;
     if (tall === 'mot') return ok(ref) ? r.avkastning - ref : null;
+    if (tall === 'ble') return ok(r.avkastning) ? G.cfg.startkapital * (1 + r.avkastning) : null;
     return r[tall];
   }
   function aarTekst(v, tall) {
     if (!ok(v)) return '–';
     if (tall === 'avkastning') return pstHel(v);
+    if (tall === 'ble') return usd(v, 0);
     if (tall === 'mot') return poeng(v);
     if (tall === 'maksNedgang') return pstU(v, 0);
     return String(v);
@@ -771,13 +775,15 @@
       .filter(x => (L.intervall === 'alle' || x.s.intervall === L.intervall) && (L.vis === 'alle' || akt.includes(x.id)));
     for (const x of rader) x.slo = aar.filter(y => x.o.aar[y] && ok(A.kjopOgHold[y]) && x.o.aar[y].avkastning > A.kjopOgHold[y]).length;
     const refO = { aar: Object.fromEntries(aar.map(y => [y, { avkastning: A.kjopOgHold[y] }])), hele: { avkastning: A.kjopOgHold.hele, perAar: Math.pow(1 + A.kjopOgHold.hele, 365 / A.dager) - 1 } };
-    if (T === 'avkastning') rader.push({ id: null, ref: true, o: refO });
+    const medRef = T === 'avkastning' || T === 'ble';
+    if (medRef) rader.push({ id: null, ref: true, o: refO });
     const verdiFor = (x, k) => {
       if (k === 'navn') return x.ref ? 'Kjøp og hold' : stratNavn(x.id);
       if (k === 'slo') return x.ref ? -Infinity : x.slo;
       if (k === 'perAar') return x.o.hele && ok(x.o.hele.perAar) ? x.o.hele.perAar : -Infinity;
+      if (k === 'heleBle') return x.o.hele ? x.o.hele.avkastning : -Infinity;
       const r = k === 'hele' ? x.o.hele : x.o.aar[k];
-      const v = x.ref && T !== 'avkastning' ? null : aarVerdi(r, k === 'hele' ? A.kjopOgHold.hele : A.kjopOgHold[k], T);
+      const v = x.ref && !medRef ? null : aarVerdi(r, k === 'hele' ? A.kjopOgHold.hele : A.kjopOgHold[k], T);
       return ok(v) ? v : -Infinity;
     };
     const omvendt = T === 'maksNedgang';
@@ -794,7 +800,7 @@
     const celle = k => ({
       tall: true, sorter: k,
       verdi: x => {
-        if (x.ref && T !== 'avkastning') return '';
+        if (x.ref && !medRef) return '';
         const r = k === 'hele' ? x.o.hele : x.o.aar[k];
         return aarTekst(aarVerdi(r, k === 'hele' ? A.kjopOgHold.hele : A.kjopOgHold[k], T), T);
       },
@@ -802,20 +808,21 @@
         if (T !== 'avkastning' && T !== 'mot') return '';
         const r = k === 'hele' ? x.o.hele : x.o.aar[k];
         const v = aarVerdi(r, k === 'hele' ? A.kjopOgHold.hele : A.kjopOgHold[k], T);
-        return ok(v) && !(x.ref && T !== 'avkastning') ? kl(v) : '';
+        return ok(v) && !(x.ref && !medRef) ? kl(v) : '';
       }
     });
     const kolonner = [{ navn: 'Strategi', sorter: 'navn', klasse: () => 'navn-celle', lag: x => (x.ref ? refCelle() : navnCelle(x.id, true)) }];
     for (const y of A.aar) kolonner.push(Object.assign(celle(y.aar), { navn: y.hittil ? `${y.aar} (hittil)` : String(y.aar) }));
-    kolonner.push(Object.assign(celle('hele'), { navn: T === 'handler' ? 'Alle år' : 'Hele perioden' }));
+    kolonner.push(Object.assign(celle('hele'), { navn: T === 'handler' ? 'Alle år' : T === 'ble' ? 'Hele perioden (1 000 USD i 2018)' : 'Hele perioden' }));
     if (T === 'avkastning') {
+      kolonner.push({ navn: '1 000 USD i 2018 ble til', tall: true, sorter: 'heleBle', verdi: x => (x.o.hele ? usd(G.cfg.startkapital * (1 + x.o.hele.avkastning), 0) : '–') });
       kolonner.push({ navn: 'Snitt per år', tall: true, sorter: 'perAar', verdi: x => (x.o.hele ? pstHel(x.o.hele.perAar) : '–'), klasse: x => (x.o.hele ? kl(x.o.hele.perAar) : '') });
     }
     kolonner.push({ navn: 'Slo kjøp og hold', tall: true, sorter: 'slo', verdi: x => (x.ref ? '' : `${x.slo} av ${aar.length} år`) });
     tabell($('#tab-strategier'), kolonner, rader, L.vis === 'aktive' ? 'Ingen aktive strategier ennå. Velg «Alle» og trykk ☆.' : 'Ingen strategier å vise.', {
       vedSorter: sorter, sortert: L.aarSorter, retning: L.aarRetning, radKlasse: radKlasse(akt)
     });
-    bunn.textContent = `Hvert år starter med ${usd(G.cfg.startkapital, 0)}. ${A.aar[A.aar.length - 1].hittil ? `${A.aar[A.aar.length - 1].aar} er til og med ${dato(A.slutt - DAG_MS)}. ` : ''}` +
+    bunn.textContent = `Hvert år starter med ${usd(G.cfg.startkapital, 0)}. «Hele perioden» er ${usd(G.cfg.startkapital, 0)} satt inn 1. januar 2018 og latt stå. ${A.aar[A.aar.length - 1].hittil ? `${A.aar[A.aar.length - 1].aar} er til og med ${dato(A.slutt - DAG_MS)}. ` : ''}` +
       `Trykk på et årstall for å sortere, eller velg «Velg periode» for egne datoer. ${histMerknad()}`;
   }
 
@@ -983,7 +990,9 @@
         return b;
       } },
       { navn: 'Resultat', tall: true, verdi: x => (x.r ? pstHel(x.r.avkastning) : '–'), klasse: x => (x.r ? kl(x.r.avkastning) : '') },
+      { navn: `${nf(0).format(G.cfg.startkapital)} USD ble til`, tall: true, verdi: x => (x.r ? usd(G.cfg.startkapital * (1 + x.r.avkastning), 0) : '–') },
       { navn: 'Kjøp og hold', tall: true, verdi: x => pstHel(x.ref), klasse: x => kl(x.ref) },
+      { navn: 'Med kjøp og hold', tall: true, verdi: x => (ok(x.ref) ? usd(G.cfg.startkapital * (1 + x.ref), 0) : '–') },
       { navn: 'Mot kjøp og hold', tall: true, verdi: x => (x.r && ok(x.ref) ? poeng(x.r.avkastning - x.ref) : '–'), klasse: x => (x.r && ok(x.ref) ? kl(x.r.avkastning - x.ref) : '') },
       { navn: 'Største fall', tall: true, verdi: x => (x.r ? pstU(x.r.maksNedgang, 0) : '–') },
       { navn: 'Handler', tall: true, verdi: x => (x.r ? String(x.r.handler) : '–') },
