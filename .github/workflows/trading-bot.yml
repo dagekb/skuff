@@ -1,0 +1,71 @@
+# Trading-boten (papirhandel): kjører én runde hvert kvarter og lagrer tilstanden på grenen «trading-data».
+# Dashbordet skuff.no/trading/ leser dataene derfra, så main får ingen nye lagringer.
+# Grenen får én lagring per døgn: den samme lagringen oppdateres gjennom dagen (amend + force push),
+# så historikken ikke vokser med 96 lagringer i døgnet. Handlene og verdikurven ligger uansett i filene.
+#
+# Ekte handel kjøres aldri herfra: Binance stenger API-et for GitHub sine servere i USA, og API-nøkler
+# hører ikke hjemme i et offentlig repo. Se trading/README.md («Koble til Binance»).
+name: Trading-bot
+
+on:
+  schedule:
+    # Ca. 4 minutter etter hvert kvarter, når nye lys er lukket. Bort fra hel time fordi GitHub
+    # utsetter eller dropper planlagte kjøringer når mange starter samtidig.
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+    inputs:
+      nullstill:
+        description: 'Start på nytt med startkapitalen (sletter handlene og historikken)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: trading-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  kjor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: trading
+
+      - name: Hent datagrenen
+        run: |
+          if git fetch --depth 1 origin trading-data; then
+            git worktree add ../data FETCH_HEAD
+            cd ../data && git checkout -B trading-data
+          else
+            git worktree add --orphan -b trading-data ../data
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Kjør en runde
+        env:
+          NULLSTILL: ${{ inputs.nullstill && '--nullstill' || '' }}
+          TRADING_BARE_PAPIR: '1'
+        run: node trading/bot/bot.js ../data $NULLSTILL
+
+      - name: Lagre
+        working-directory: ../data
+        run: |
+          [ -f tilstand.json ] || { echo "Ingenting å lagre."; exit 0; }
+          git add tilstand.json handler.json kurve.json
+          if git diff --cached --quiet; then echo "Ingen endringer."; exit 0; fi
+          dato=$(TZ=Europe/Oslo date +%F)
+          forrige=$(git log -1 --format=%s 2>/dev/null || true)
+          hvem=(-c user.name="skuff-robot" -c user.email="actions@users.noreply.github.com")
+          if [ "$forrige" = "Trading $dato" ]; then
+            git "${hvem[@]}" commit -q --amend -m "Trading $dato"
+          else
+            git "${hvem[@]}" commit -q -m "Trading $dato"
+          fi
+          git push --force origin HEAD:trading-data

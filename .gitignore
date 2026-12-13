@@ -4,3 +4,4 @@ webhotell/onskeliste/bilder/*
 !webhotell/onskeliste/bilder/.gitkeep
 node_modules/
 package-lock.json
+trading/data/
