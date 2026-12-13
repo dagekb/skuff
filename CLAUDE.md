@@ -352,3 +352,33 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   straff, og i gruppeleken velger hver spiller hemmelig sitt eget nivå og hvem de er komfortable med. Oppgaver med to
   personer (`{b}`) gis bare til to som har valgt hverandre, og «Alle»-oppgaver bare når alle tåler nivået. Grensene lagres
   ikke. Disse sidene har «Spill trygt»-linjen i stedet for drikkelinjen.
+
+## Trading (skuff.no/trading/)
+- Dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
+  1 000 fiktive USD, tar med gebyrer og senere kan kobles til Binance. Detaljer og Binance-oppsett: `trading/README.md`.
+- `trading/js/motor.js` er felles for boten (Node) og dashbordet (nettleseren): indikatorer, strategi (`signalInn`,
+  `forvaltPosisjon`, `sjekkStoppMal`), risiko, gebyrer (`simulerKjop`/`simulerSalg`: som Binance trekkes kjøpsgebyret
+  i mynten og salgsgebyret i USDT, avrundet til Binance sine steg), regnskap (`bokforKjop`/`bokforSalg`) og `backtest`.
+  Endres strategien, gjelder det både boten og «Test strategi». Kjør `node --test trading/bot/test.js` etter endringer.
+- `trading/bot/bot.js <datamappe>` kjører én runde: sjekker stopp/kursmål for lukkede lys (papirbørsen mot minuttlys),
+  flytter stoppen, selger på tidsgrense, og kjøper bare på et ferskt signal på siste lukkede lys. `--nullstill`,
+  `--sloyfe`, `--server <port>` (lokalt dashbord, datamappen på `/trading-data/`).
+- Børsene har samme grensesnitt: `bors/papir.js` (kjøp til ask, salg til bid, pluss `slure`) og `bors/binance.js`
+  (testnet/live, signerte kall, stopp og kursmål som OCO-ordre på Binance). Nøkler bare som miljøvariabler
+  (`BINANCE_API_KEY`, `BINANCE_API_SECRET`, live krever også `BINANCE_LIVE=ja`), aldri i repoet.
+- Markedsdata fra `data-api.binance.vision` (åpent, virker fra GitHub). `api.binance.com` og testbørsen svarer 451 fra
+  USA, så ekte handel kan ikke kjøres i GitHub Actions: den kjøres på eierens egen maskin med egen innstillingsfil
+  (`TRADING_INNSTILLINGER`). Arbeidsflyten setter `TRADING_BARE_PAPIR=1` og gjør ingenting hvis modus ikke er `papir`.
+- `trading/innstillinger.json`: modus, mynter, strategi, risiko, gebyr (0,1 %, `bnbRabatt`), `slure`. Standard er 1-times
+  lys og bare «tilbaketrekk i opptrend», valgt etter backtest over et år: 15-minutterslys og utbrudd tapte mest på gebyrer.
+  Ikke still inn strategien etter beste backtest uten å si at det er overtilpasning.
+- `.github/workflows/trading-bot.yml` kjører hvert kvarter (minutt 4, 19, 34, 49) og lagrer `tilstand.json`, `handler.json`
+  og `kurve.json` på grenen `trading-data` med én lagring per døgn (amend + force push). Kurven komprimeres (alle punkter i
+  3 døgn, timevis i 90 dager, så døgnvis). «Run workflow» med «nullstill» starter på nytt.
+- Dashbordet leser datagrenen fra raw.githubusercontent.com (lokalt `/trading-data/`, eller `?kilde=`), og henter kurser og
+  lys rett fra Binance i nettleseren. Fanene er `#oversikt`, `#handler`, `#test`, `#selv`, `#om`. «Handle selv» er en egen
+  papirkonto bare i nettleseren (localStorage `trading-selv`) med samme gebyrer og regnskap som boten.
+- Grafene tegnes av `trading/js/graf.js` (canvas, trådkors, verktøytips, piltaster, tabell med tallene). Graffargene er
+  CSS-variabler (`--graf-linje`, `--graf-opp`, `--graf-ned`, `--graf-ref`) kontrollert for fargeblindhet mot kortflaten i
+  begge temaene; lys som stiger er hule og lys som faller er fylte, så farge ikke er eneste skille.
+- Papirhandel er ikke investeringsråd: dashbordet skal alltid vise tydelig om det er fiktive eller ekte penger.

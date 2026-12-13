@@ -1,0 +1,48 @@
+{
+  "aktiv": true,
+  "modus": "papir",
+  "startkapital": 1000,
+  "valuta": "USDT",
+  "mynter": ["BTCUSDT", "ETHUSDT", "XRPUSDT", "BNBUSDT"],
+  "strategi": {
+    "intervall": "1h",
+    "emaRask": 21,
+    "emaSakte": 55,
+    "emaTrend": 200,
+    "rsiLengde": 14,
+    "atrLengde": 14,
+    "tilbaketrekk": true,
+    "rsiKjop": 40,
+    "rsiBekreft": 50,
+    "rsiVindu": 6,
+    "utbrudd": false,
+    "utbruddLengde": 48,
+    "volumFaktor": 1.5,
+    "bunnkjop": false,
+    "stoppAtr": 2,
+    "malAtr": 4,
+    "trailStartR": 1,
+    "trailAtr": 2.5,
+    "maksTimer": 24,
+    "trendBrudd": false,
+    "minMalVsKost": 3
+  },
+  "risiko": {
+    "risikoPerHandel": 0.01,
+    "maksAndelPerMynt": 0.3,
+    "maksPosisjoner": 4,
+    "kontantReserve": 0.02,
+    "dagligTapsgrense": 0.03,
+    "maksNedgang": 0.2,
+    "pauseEtterTapTimer": 2
+  },
+  "gebyr": {
+    "taker": 0.001,
+    "maker": 0.001,
+    "bnbRabatt": false
+  },
+  "slure": 0.0003,
+  "live": {
+    "maksOrdreUsdt": 50
+  }
+}

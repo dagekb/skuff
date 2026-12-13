@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading – skuff</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1ea">
+<script src="/tema.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='6' fill='%23b4643c'/><path d='M8 21l6-6 4 4 7-8' stroke='%23f6f1ea' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="css/stil.css?v=1">
+</head>
+<body>
+<header class="topp">
+  <div class="topp-venstre">
+    <a class="tilbake" href="/" aria-label="Til skuff.no">skuff<span>.</span></a>
+    <h1>Trading</h1>
+    <span class="merke" id="modus-merke">Papirhandel · fiktive penger</span>
+  </div>
+  <button class="tema" type="button" data-temabryter hidden>
+    <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+
+<nav class="faner" aria-label="Deler av dashbordet">
+  <a href="#oversikt" data-fane="oversikt">Oversikt</a>
+  <a href="#handler" data-fane="handler">Handler</a>
+  <a href="#test" data-fane="test">Test strategi</a>
+  <a href="#selv" data-fane="selv">Handle selv</a>
+  <a href="#om" data-fane="om">Om boten</a>
+</nav>
+
+<main>
+  <div class="melding" id="melding" hidden></div>
+
+  <!-- OVERSIKT -->
+  <section class="fane" id="fane-oversikt">
+    <div class="helt">
+      <div>
+        <div class="helt-etikett">Botens verdi nå</div>
+        <div class="helt-tall" id="helt-verdi">–</div>
+        <div class="helt-endring" id="helt-endring"></div>
+        <div class="helt-ref" id="helt-ref"></div>
+      </div>
+      <div class="botstatus" id="botstatus"></div>
+    </div>
+
+    <div class="fliser" id="fliser"></div>
+
+    <div class="filterrad" role="group" aria-label="Periode for grafen">
+      <span class="filter-etikett">Periode</span>
+      <button type="button" data-periode="1">1 døgn</button>
+      <button type="button" data-periode="7">7 dager</button>
+      <button type="button" data-periode="30">30 dager</button>
+      <button type="button" data-periode="0" aria-pressed="true">Alt</button>
+    </div>
+
+    <div class="kort">
+      <h2>Verdiutvikling</h2>
+      <p class="under">Boten mot å kjøpe like mye av hver mynt ved start og bare holde (begge etter gebyrer).</p>
+      <div id="graf-verdi"></div>
+    </div>
+
+    <h2 class="seksjon">Myntene</h2>
+    <div class="mynter" id="mynter"></div>
+
+    <div class="kort">
+      <div class="kort-hode">
+        <h2>Kurs <span id="kurs-intervall"></span></h2>
+        <div class="segment" id="kurs-velger" role="group" aria-label="Velg mynt"></div>
+      </div>
+      <p class="under" id="kurs-under">Siste dager fra Binance. Linjene er glidende snitt som strategien bruker.</p>
+      <div id="graf-kurs"></div>
+    </div>
+
+    <div class="kort">
+      <div class="kort-hode"><h2>Siste hendelser</h2><a href="#om" class="lenke-liten">Hele loggen</a></div>
+      <ul class="logg" id="logg-kort"></ul>
+    </div>
+  </section>
+
+  <!-- HANDLER -->
+  <section class="fane" id="fane-handler" hidden>
+    <div class="fliser" id="handler-fliser"></div>
+    <div class="kort">
+      <h2>Åpne posisjoner</h2>
+      <div class="tabell-ramme"><table class="tabell" id="tab-posisjoner"></table></div>
+    </div>
+    <div class="kort">
+      <div class="kort-hode"><h2>Alle handler</h2><button type="button" class="knapp liten" id="last-ned-csv">Last ned CSV</button></div>
+      <p class="under">Gebyr er Binance sitt handelsgebyr (0,1 % per handel som standard). Resultat er etter begge gebyrene.</p>
+      <div class="tabell-ramme"><table class="tabell" id="tab-handler"></table></div>
+    </div>
+  </section>
+
+  <!-- TEST STRATEGI -->
+  <section class="fane" id="fane-test" hidden>
+    <div class="kort">
+      <h2>Test strategien på historikken</h2>
+      <p class="under">Kjører nøyaktig samme motor som boten på ekte kurser fra Binance, med gebyrer og slure.
+        Kjøp skjer på åpningen av lyset etter signalet. Det som fungerte før, er ingen garanti for fremtiden.</p>
+      <form id="test-skjema" class="skjema">
+        <fieldset>
+          <legend>Periode og mynter</legend>
+          <label>Periode <select name="dager"><option value="7">7 dager</option><option value="30">30 dager</option><option value="90" selected>90 dager</option><option value="180">180 dager</option><option value="365">1 år</option></select></label>
+          <label>Lys <select name="intervall"><option value="15m">15 min</option><option value="1h">1 time</option><option value="4h">4 timer</option></select></label>
+          <label>Startkapital (USD) <input name="startkapital" type="number" min="50" step="50" value="1000"></label>
+          <div class="avkryss" id="test-mynter"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Når kjøpe</legend>
+          <label class="bryter"><input type="checkbox" name="tilbaketrekk"> Tilbaketrekk i opptrend</label>
+          <label>RSI under <input name="rsiKjop" type="number" min="10" max="60" step="1"></label>
+          <label class="bryter"><input type="checkbox" name="utbrudd"> Utbrudd med høyt volum</label>
+          <label class="bryter"><input type="checkbox" name="bunnkjop"> Oversolgt (Bollinger)</label>
+        </fieldset>
+        <fieldset>
+          <legend>Når selge</legend>
+          <label>Stopp (× ATR) <input name="stoppAtr" type="number" min="0.5" max="10" step="0.5"></label>
+          <label>Kursmål (× ATR, 0 = uten) <input name="malAtr" type="number" min="0" max="20" step="0.5"></label>
+          <label>Glidende stopp (× ATR) <input name="trailAtr" type="number" min="0" max="10" step="0.5"></label>
+          <label>Selg senest etter (timer) <input name="maksTimer" type="number" min="0" max="500" step="1"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Risiko og gebyr</legend>
+          <label>Risiko per handel (%) <input name="risiko" type="number" min="0.1" max="10" step="0.1"></label>
+          <label>Maks i én mynt (%) <input name="maksAndel" type="number" min="5" max="100" step="5"></label>
+          <label>Gebyr per handel (%) <input name="gebyr" type="number" min="0" max="1" step="0.005"></label>
+          <label class="bryter"><input type="checkbox" name="bnbRabatt"> Betal gebyr med BNB (25 % rabatt)</label>
+        </fieldset>
+        <div class="skjema-knapper">
+          <button type="submit" class="knapp hoved" id="test-kjor">Kjør test</button>
+          <button type="button" class="knapp" id="test-tilbakestill">Bruk botens innstillinger</button>
+          <span class="framdrift" id="test-framdrift" aria-live="polite"></span>
+        </div>
+      </form>
+    </div>
+    <div id="test-resultat" hidden>
+      <div class="fliser" id="test-fliser"></div>
+      <div class="kort">
+        <h2>Verdiutvikling i testen</h2>
+        <div id="graf-test"></div>
+      </div>
+      <div class="kort">
+        <h2>Per mynt</h2>
+        <div class="tabell-ramme"><table class="tabell" id="tab-test-mynt"></table></div>
+      </div>
+      <div class="kort">
+        <h2>Bruk dette i boten</h2>
+        <p class="under">Kopier dette inn i <code>trading/innstillinger.json</code> (delen «strategi», «risiko» og «gebyr»). Boten bruker det fra neste kjøring.</p>
+        <pre class="kode" id="test-json"></pre>
+        <a class="knapp" href="https://github.com/dagekb/skuff/edit/main/trading/innstillinger.json" target="_blank" rel="noopener">Endre innstillingene på GitHub</a>
+      </div>
+      <div class="kort">
+        <h2>Handlene i testen</h2>
+        <div class="tabell-ramme"><table class="tabell" id="tab-test-handler"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HANDLE SELV -->
+  <section class="fane" id="fane-selv" hidden>
+    <div class="helt">
+      <div>
+        <div class="helt-etikett">Din egen papirkonto</div>
+        <div class="helt-tall" id="selv-verdi">–</div>
+        <div class="helt-endring" id="selv-endring"></div>
+        <div class="helt-ref">Egne fiktive 1 000 USD, bare lagret i denne nettleseren. Samme gebyrer som boten.</div>
+      </div>
+    </div>
+    <div class="kort">
+      <div class="kort-hode">
+        <h2>Ny ordre</h2>
+        <div class="segment" id="selv-velger" role="group" aria-label="Velg mynt"></div>
+      </div>
+      <div class="ordre">
+        <div class="ordre-kurs">
+          <div><span class="liten-etikett">Kjøp til (ask)</span><b id="selv-ask">–</b></div>
+          <div><span class="liten-etikett">Selg til (bid)</span><b id="selv-bid">–</b></div>
+          <div><span class="liten-etikett">Du eier</span><b id="selv-eier">–</b></div>
+        </div>
+        <div class="ordre-rad">
+          <label>Kjøp for (USD) <input id="selv-belop" type="number" min="5" step="1" value="100" inputmode="decimal"></label>
+          <div class="snarveier" id="selv-kjop-snarvei">
+            <button type="button" data-andel="0.25">25 %</button><button type="button" data-andel="0.5">50 %</button><button type="button" data-andel="1">Alt</button>
+          </div>
+          <button type="button" class="knapp kjop" id="selv-kjop">Kjøp</button>
+        </div>
+        <p class="under" id="selv-kjop-info"></p>
+        <div class="ordre-rad">
+          <span class="liten-etikett">Selg</span>
+          <div class="snarveier" id="selv-selg-snarvei">
+            <button type="button" data-andel="0.25">25 %</button><button type="button" data-andel="0.5">50 %</button><button type="button" data-andel="1">Alt</button>
+          </div>
+        </div>
+        <p class="under" id="selv-selg-info"></p>
+      </div>
+      <div id="graf-selv"></div>
+    </div>
+    <div class="kort">
+      <h2>Beholdning</h2>
+      <div class="tabell-ramme"><table class="tabell" id="tab-selv-beholdning"></table></div>
+    </div>
+    <div class="kort">
+      <div class="kort-hode"><h2>Dine handler</h2><button type="button" class="knapp liten" id="selv-nullstill">Start på nytt</button></div>
+      <div class="tabell-ramme"><table class="tabell" id="tab-selv-handler"></table></div>
+    </div>
+  </section>
+
+  <!-- OM BOTEN -->
+  <section class="fane" id="fane-om" hidden>
+    <div class="kort">
+      <h2>Slik handler boten</h2>
+      <div id="om-strategi" class="tekst"></div>
+    </div>
+    <div class="kort">
+      <h2>Styring</h2>
+      <div class="tekst">
+        <p>Boten kjører på GitHub hvert kvarter. Innstillingene ligger i <code>trading/innstillinger.json</code> i repoet,
+          og endringer gjelder fra neste kjøring. Sett <code>"aktiv": false</code> for å stoppe nye kjøp (åpne posisjoner forvaltes fortsatt).</p>
+        <p class="knapperad">
+          <a class="knapp" href="https://github.com/dagekb/skuff/edit/main/trading/innstillinger.json" target="_blank" rel="noopener">Endre innstillinger</a>
+          <a class="knapp" href="https://github.com/dagekb/skuff/actions/workflows/trading-bot.yml" target="_blank" rel="noopener">Kjør nå / nullstill</a>
+          <a class="knapp" href="https://github.com/dagekb/skuff/blob/main/trading/README.md" target="_blank" rel="noopener">Koble til Binance</a>
+        </p>
+      </div>
+      <div class="tabell-ramme"><table class="tabell" id="tab-innstillinger"></table></div>
+    </div>
+    <div class="kort">
+      <h2>Logg</h2>
+      <ul class="logg" id="logg-full"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="bunn">
+  Kurser fra Binance sitt åpne API. Papirhandel med fiktive penger, ikke investeringsråd.
+</footer>
+
+<script src="js/motor.js?v=1"></script>
+<script src="js/graf.js?v=1"></script>
+<script src="js/dashbord.js?v=1"></script>
+</body>
+</html>
