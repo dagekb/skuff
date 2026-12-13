@@ -8,11 +8,12 @@ name: Hent tilbud
 
 on:
   schedule:
+    # Minuttene er valgt bort fra hel time: GitHub utsetter eller dropper planlagte kjøringer når mange starter samtidig.
     - cron: '23 4 * * *'       # hver dag ca. 05.23 norsk vintertid, 06.23 sommertid: alt hentes
-    - cron: '7 9-23/2 * * 0'   # vintertid: søndag 10, 12, … 24
-    - cron: '7 1,3 * * 1'      # vintertid: natt til mandag 02 og 04
-    - cron: '7 8-22/2 * * 0'   # sommertid: søndag 10, 12, … 24
-    - cron: '7 0,2 * * 1'      # sommertid: natt til mandag 02 og 04
+    - cron: '41 9-23/2 * * 0'   # vintertid: søndag 10.41, 12.41, … 00.41
+    - cron: '41 1,3 * * 1'      # vintertid: natt til mandag 02.41 og 04.41
+    - cron: '41 8-22/2 * * 0'   # sommertid: søndag 10.41, 12.41, … 00.41
+    - cron: '41 0,2 * * 1'      # sommertid: natt til mandag 02.41 og 04.41
   workflow_dispatch:
     inputs:
       kommende:
@@ -52,8 +53,8 @@ jobs:
         run: |
           sommertid=$([ "$(TZ=Europe/Oslo date +%z)" = "+0200" ] && echo ja || echo nei)
           case "$PLAN" in
-            '7 9-23/2 * * 0'|'7 1,3 * * 1') [ "$sommertid" = nei ] && modus=kommende || modus=hopp ;;
-            '7 8-22/2 * * 0'|'7 0,2 * * 1') [ "$sommertid" = ja ] && modus=kommende || modus=hopp ;;
+            '41 9-23/2 * * 0'|'41 1,3 * * 1') [ "$sommertid" = nei ] && modus=kommende || modus=hopp ;;
+            '41 8-22/2 * * 0'|'41 0,2 * * 1') [ "$sommertid" = ja ] && modus=kommende || modus=hopp ;;
             *) [ "$KOMMENDE" = "true" ] && modus=kommende || modus=alle ;;
           esac
           # Er neste ukes avis hentet for alle kjedene som har en, er det ingenting å se etter.

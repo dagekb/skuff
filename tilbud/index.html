@@ -799,7 +799,7 @@
       mer.onclick = function () { vist += VIS_OM_GANGEN; tegn(); };
       liste.appendChild(mer);
     }
-    if (!treff.length) liste.appendChild(lag('p', 'tom', q || matvare ? 'Ingen tilbud på «' + el('sok').value.trim() + '»' + (visning === 'na' ? ' akkurat nå.' : ' her.') : 'Ingen tilbud å vise.'));
+    if (!treff.length) liste.appendChild(lag('p', 'tom', q || matvare ? 'Ingen tilbud på «' + el('sok').value.trim() + '»' + (visning === 'na' ? ' akkurat nå.' : ' her.') : visning === 'kommende' ? 'Neste ukes tilbud er ikke hentet ennå. Se over hvilke kjeder som mangler.' : 'Ingen tilbud å vise.'));
     var varer = treff.length + (treff.length === 1 ? ' vare' : ' varer');
     el('antall').textContent = (visning === 'na' ? varer + ' på tilbud'
       : visning === 'kommende' ? varer + ' kommer på tilbud'
@@ -887,10 +887,14 @@
     valg.textContent = '';
     function legg(verdi, tekst) { var o = lag('option', '', tekst); o.value = verdi; valg.appendChild(o); }
     legg('na', 'Tilbud nå (uke ' + uke.nr + ')');
-    var kommende = aktive.tilbud.filter(erKommende);
+    var kommende = aktive.tilbud.filter(erKommende), neste = pluss(uke.mandag, 7);
+    var helg = [0, 6].indexOf(new Date(IDAG + 'T00:00:00Z').getUTCDay()) !== -1;
     if (kommende.length) {
       var start = kommende.map(function (t) { return t.start; }).sort()[0];
-      legg('kommende', 'Kommende tilbud (uke ' + ukeAv(start).nr + ', fra ' + dato(start) + ')');
+      legg('kommende', (start <= pluss(neste, 6) ? 'Neste uke' : 'Kommende tilbud') + ' (uke ' + ukeAv(start).nr + ', fra ' + dato(start) + ')');
+    } else if (helg) {
+      // I helgen skal neste uke alltid kunne velges, også før avisene er hentet. Da står det hvilke kjeder som mangler.
+      legg('kommende', 'Neste uke (uke ' + ukeAv(neste).nr + ', fra ' + dato(neste) + ')');
     }
     var eldst = IDAG;
     Object.keys(historikk.varer).forEach(function (id) {
