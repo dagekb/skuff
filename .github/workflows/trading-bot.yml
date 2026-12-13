@@ -1,7 +1,7 @@
-# Trading-boten (papirhandel): kjører én runde hvert kvarter og lagrer tilstanden på grenen «trading-data».
-# Dashbordet skuff.no/trading/ leser dataene derfra, så main får ingen nye lagringer.
-# Grenen får én lagring per døgn: den samme lagringen oppdateres gjennom dagen (amend + force push),
-# så historikken ikke vokser med 96 lagringer i døgnet. Handlene og verdikurven ligger uansett i filene.
+# Trading-boten (papirhandel): kjører én runde for alle strategiene hvert kvarter, og backtesten av dem én gang
+# i døgnet. Alt lagres på grenen «trading-data», som dashbordet skuff.no/trading/ leser, så main får ingen nye lagringer.
+# Grenen har alltid bare én lagring (uten historikk), som erstattes ved hver kjøring (force push), så den ikke
+# vokser. Handlene og verdikurvene ligger uansett i filene.
 #
 # Ekte handel kjøres aldri herfra: Binance stenger API-et for GitHub sine servere i USA, og API-nøkler
 # hører ikke hjemme i et offentlig repo. Se trading/README.md («Koble til Binance»).
@@ -12,10 +12,18 @@ on:
     # Ca. 4 minutter etter hvert kvarter, når nye lys er lukket. Bort fra hel time fordi GitHub
     # utsetter eller dropper planlagte kjøringer når mange starter samtidig.
     - cron: '4,19,34,49 * * * *'
+  # Også når boten eller innstillingene endres, så endringene tas i bruk med en gang.
+  push:
+    branches: [main]
+    paths: ['trading/**', '.github/workflows/trading-bot.yml']
   workflow_dispatch:
     inputs:
       nullstill:
-        description: 'Start på nytt med startkapitalen (sletter handlene og historikken)'
+        description: 'Start papirhandelen på nytt med startkapitalen (sletter handlene og historikken)'
+        type: boolean
+        default: false
+      backtest:
+        description: 'Kjør backtesten av alle strategiene på nytt nå'
         type: boolean
         default: false
 
@@ -29,7 +37,7 @@ permissions:
 jobs:
   kjor:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with:
@@ -54,18 +62,25 @@ jobs:
           TRADING_BARE_PAPIR: '1'
         run: node trading/bot/bot.js ../data $NULLSTILL
 
+      # Én gang i døgnet (hopper over seg selv når forrige backtest er under 20 timer gammel).
+      # Feiler den, lagres runden over likevel.
+      - name: Backtest av strategiene
+        continue-on-error: true
+        env:
+          TVING: ${{ inputs.backtest && '--tving' || '' }}
+        run: node trading/bot/backtest.js ../data $TVING
+
       - name: Lagre
         working-directory: ../data
+        env:
+          GIT_AUTHOR_NAME: skuff-robot
+          GIT_AUTHOR_EMAIL: actions@users.noreply.github.com
+          GIT_COMMITTER_NAME: skuff-robot
+          GIT_COMMITTER_EMAIL: actions@users.noreply.github.com
         run: |
           [ -f tilstand.json ] || { echo "Ingenting å lagre."; exit 0; }
-          git add tilstand.json handler.json kurve.json
-          if git diff --cached --quiet; then echo "Ingen endringer."; exit 0; fi
-          dato=$(TZ=Europe/Oslo date +%F)
-          forrige=$(git log -1 --format=%s 2>/dev/null || true)
-          hvem=(-c user.name="skuff-robot" -c user.email="actions@users.noreply.github.com")
-          if [ "$forrige" = "Trading $dato" ]; then
-            git "${hvem[@]}" commit -q --amend -m "Trading $dato"
-          else
-            git "${hvem[@]}" commit -q -m "Trading $dato"
-          fi
-          git push --force origin HEAD:trading-data
+          git add -A
+          tre=$(git write-tree)
+          if [ "$(git rev-parse -q --verify 'HEAD^{tree}' || true)" = "$tre" ]; then echo "Ingen endringer."; exit 0; fi
+          ny=$(git commit-tree "$tre" -m "Trading-data $(TZ=Europe/Oslo date '+%F %H:%M')")
+          git push --force origin "$ny:refs/heads/trading-data"

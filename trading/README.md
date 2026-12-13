@@ -1,15 +1,19 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den startet med 1 000 fiktive USD
-(papirhandel) på ekte kurser fra Binance, med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler.
-Den samme koden kan senere handle på Binance (testbørsen først, så ekte penger).
+En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 42 strategier (14 typer, hver på 15-minutters,
+1-times og 4-timers lys), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
+90, 180 og 365 dagene (backtest). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
+stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
+(testbørsen først, så ekte penger).
 
 ## Slik henger det sammen
 
 | Del | Fil |
 | --- | --- |
-| Motor: indikatorer, strategi, risiko, gebyrer, regnskap, backtest | `js/motor.js` (brukes av både boten og dashbordet) |
-| Boten: én runde per kjøring | `bot/bot.js` |
+| Motor: indikatorer, strategiene, risiko, gebyrer, regnskap, backtest | `js/motor.js` (brukes av både boten og dashbordet) |
+| Boten: én runde for alle strategiene per kjøring | `bot/bot.js` |
+| Backtest av alle strategiene (90, 180 og 365 dager) | `bot/backtest.js` |
 | Markedsdata (åpent API, ingen nøkkel) | `bot/marked.js` |
 | Papirbørs (fiktive penger) | `bot/bors/papir.js` |
 | Binance (testbørs eller ekte) | `bot/bors/binance.js` |
@@ -17,35 +21,55 @@ Den samme koden kan senere handle på Binance (testbørsen først, så ekte peng
 | Dashbordet | `index.html`, `js/dashbord.js`, `js/graf.js`, `css/stil.css` |
 | Tester | `bot/test.js` (`node --test trading/bot/test.js`) |
 
-- `.github/workflows/trading-bot.yml` kjører boten hvert kvarter på GitHub og lagrer `tilstand.json`, `handler.json` og
-  `kurve.json` på grenen `trading-data`. Dashbordet leser dem derfra (raw.githubusercontent.com).
-- «Run workflow» med «nullstill» under Actions starter på nytt med startkapitalen.
+- `.github/workflows/trading-bot.yml` kjører boten hvert kvarter på GitHub (og når noe under `trading/` endres på `main`),
+  og backtesten når forrige er over 20 timer gammel. Alt lagres på grenen `trading-data`: `tilstand.json`, `handler.json`,
+  `kurve.json` og mappen `backtest/` (`oversikt.json` og én fil per strategi). Grenen har bare én lagring, som erstattes
+  hver gang. Dashbordet leser filene derfra (raw.githubusercontent.com).
+- «Run workflow» under Actions: «nullstill» starter papirhandelen på nytt, «backtest» kjører backtesten med en gang.
 - `"aktiv": false` i innstillingene stopper nye kjøp. Åpne posisjoner forvaltes fortsatt (stopp, kursmål, tidsgrense).
+- `"overstyr": { "tilbaketrekk-1h": { "stoppAtr": 2.5 } }` endrer innstillingene for én strategi (i boten og backtesten).
+  «Test strategi» i dashbordet lager teksten.
 
-## Strategien (standard)
+## Strategiene
 
-1-times lys. Kjøper bare i opptrend (kurs over EMA 200, EMA 21 over EMA 55) når RSI har vært under 40 og krysser
-tilbake over 50 (et tilbaketrekk som snur). Stopp 2 × ATR under, kursmål 4 × ATR over, stoppen flyttes til
-«gevinst etter gebyr» når kursen har steget like mye som risikoen, og følger deretter 2,5 × ATR under toppen.
-Alt selges senest etter 24 timer. Høyst 1 % av verdien risikeres per handel og høyst 30 % i én mynt. Dagens
-tapsgrense er 3 % og nødstopp ved 20 % fall fra toppen.
+Strategiene står i `FAMILIER` i `js/motor.js`. Hver har et kjøpssignal (`inn`), eventuelt et eget salgssignal (`ut`), og
+felles stopp-tap (× ATR), kursmål, glidende stopp og tidsgrense. Id-en er `<type>-<lys>`, for eksempel `macd-4h`.
 
-Backtest over de siste 12 månedene (desember 2025 til desember 2026, et år der de fire myntene falt ca. 50 % samlet):
+| Type | Kjøper når | Selger når |
+| --- | --- | --- |
+| Tilbaketrekk i opptrend | RSI snur opp fra under 40 mens kursen er over EMA 200 og EMA 21 over EMA 55 | kursmål 4 × ATR, glidende stopp |
+| Utbrudd med volum | kursen lukker over toppen for perioden med høyt volum, i opptrend | glidende stopp |
+| Bollinger-sprett | kursen lukker under nedre Bollinger-bånd med RSI under 30 | tilbake ved midten av båndet |
+| EMA-kryss 9/21 | EMA 9 krysser over EMA 21 over EMA 200 | EMA 9 krysser under |
+| MACD-kryss | MACD krysser over signallinjen over EMA 200 | MACD krysser under |
+| RSI-2 (Connors) | RSI(2) under 10 over SMA 200 | kursen lukker over SMA 5 |
+| Supertrend | Supertrend snur opp (stopp på linjen) | Supertrend snur ned |
+| Skilpadde (Donchian 55/20) | ny 55-lystopp | under 20-lysbunnen |
+| Momentum | rask stigning over en terskel, over EMA 50 | glidende stopp |
+| Stokastisk kryss | %K krysser over %D under 20 i opptrend | %K over 80, kursmål 3 × ATR |
+| Z-score | mer enn 2 standardavvik under SMA 50 | tilbake over snittet |
+| Bollinger-klem | bryter ut over øvre bånd etter en periode med smale bånd | glidende stopp |
+| Heikin-Ashi-trend | to grønne Heikin-Ashi-lys etter et rødt, over EMA 200 | første røde lys |
+| Myntkast (kontroll) | tilfeldig | stopp og kursmål |
 
-| Oppsett | Resultat | Kjøp og hold | Handler | Gebyrer | Største fall |
-| --- | --- | --- | --- | --- | --- |
-| 1 t, tilbaketrekk (standard) | −3,6 % | −50 % | 68 | 40 USD | 7,7 % |
-| 1 t, tilbaketrekk + utbrudd | −15,9 % | −50 % | 247 | 132 USD | 21,8 % |
-| 15 min, tilbaketrekk | −20,6 % | −50 % | 203 | 109 USD | 21,3 % |
+Myntkastet er med for å vise hva flaks gir etter gebyrer. En strategi som ikke slår det tydelig, har ikke vist noe.
 
+Felles risiko: høyst 1 % av verdien risikeres per handel og høyst 30 % i én mynt, ingen nye kjøp resten av dagen etter
+3 % fall, og to timers pause i en mynt etter en tapshandel. Nødstoppen (ingen nye kjøp etter 20 % fall fra toppen) er
+slått av i sammenligningen, så man ser hele perioden. Dashbordet viser når den ville slått inn. Mot Binance gjelder den.
+
+Backtest over de siste 12 månedene (desember 2025 til desember 2026, et år der de fire myntene falt ca. 52 % samlet):
+bare Bollinger-klem på 4-timers lys gikk i pluss (+4 %, 30 handler). Strategiene på 4-timers og 1-times lys tapte
+for det meste 1–25 %, og alle på 15-minutters lys tapte 20–75 %, mest på gebyrer, omtrent som myntkastet.
 Gebyrene avgjør: 0,1 % per handel er 0,2 % per runde, og på 15-minutterslys er bevegelsene for små til å dekke det.
-Ingen av oppsettene tjente penger i et fallende marked, og et år med historikk sier lite om fremtiden.
-Prøv selv under «Test strategi» i dashbordet.
+Med 42 strategier vil noen se gode ut av flaks, og et år med historikk sier lite om fremtiden. Ikke velg strategi bare
+etter beste backtest (overtilpasning). Se også om den holder seg i papirhandelen fremover.
 
 ## Kjøre lokalt
 
 ```sh
 node trading/bot/bot.js trading/data                  # én runde (papirhandel), data i trading/data/
+node trading/bot/backtest.js trading/data --tving     # backtest av alle strategiene (ca. et halvt minutt)
 node trading/bot/bot.js trading/data --sloyfe         # kjør hvert minutt
 node trading/bot/bot.js trading/data --server 8080    # dashbordet på http://localhost:8080/trading/ (leser trading/data/)
 ```
@@ -61,7 +85,8 @@ GitHub kan fortsette ved siden av.
 1. **Lag en egen innstillingsfil** på maskinen, så repoets fil fortsatt sier `papir` (ellers stopper GitHub-boten):
    kopier `trading/innstillinger.json` til f.eks. `~/trading/innstillinger.json`.
 2. **Testbørs først** (lekepenger, men ekte ordre): logg inn på testnet.binance.vision med GitHub, lag en API-nøkkel,
-   og sett `"modus": "testnet"` i din fil.
+   og sett `"modus": "testnet"` i din fil. Sett `"aktive"` til strategiene du vil bruke (kopier linjen fra
+   «Min portefølje» i dashbordet), og `"startkapital"` til beløpet hver strategi skal handle for.
 3. **Start boten** med nøklene som miljøvariabler (aldri i repoet):
    ```sh
    export BINANCE_API_KEY=...  BINANCE_API_SECRET=...
@@ -74,9 +99,11 @@ GitHub kan fortsette ved siden av.
    Withdrawals». Lås nøkkelen til IP-adressen hjemme. Sett `"modus": "live"` og i tillegg `export BINANCE_LIVE=ja`
    (en ekstra sikring). `live.maksOrdreUsdt` (standard 50) er et tak per kjøp. Start smått.
 
-I testnet og live legges stopp og kursmål som en OCO-ordre på Binance rett etter kjøpet, så posisjonen er beskyttet
-selv om maskinen stopper. Når stoppen flyttes, byttes ordren ut. Saldoen hentes fra Binance i hver runde.
-Ikke handle de samme myntene for hånd på kontoen mens boten kjører, da blir regnskapet feil.
+I testnet og live handler bare strategiene i `"aktive"`, hver med sitt eget regnskap og `startkapital`. Kontoen på
+Binance må ha minst så mange USDT som antall aktive strategier ganger `startkapital`, ellers avviser Binance kjøpene.
+Stopp og kursmål legges som en OCO-ordre på Binance rett etter kjøpet, så posisjonen er beskyttet selv om maskinen
+stopper. Når stoppen flyttes, byttes ordren ut. Ikke handle de samme myntene for hånd på kontoen mens boten kjører,
+da blir regnskapet feil. Strategier på 15-minutters lys bør kjøres med `--sloyfe`, så ingen signaler kommer for sent.
 
 Binance-delen er skrevet etter Binance sin API-dokumentasjon, men er ikke prøvd mot ekte nøkler. Kjør den på
 testbørsen en stund før ekte penger.

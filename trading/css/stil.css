@@ -215,6 +215,54 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 
 .bunn { color: var(--muted); font-size: .8rem; padding-top: 10px; padding-bottom: 40px; }
 
+/* Strategiene */
+.filterrad .segment { display: inline-flex; }
+.filter-etikett.mellom { margin-left: 12px; }
+.tabell th .sorter { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
+.tabell th .sorter:hover { color: var(--fg); }
+.tabell th[aria-sort="ascending"] .sorter, .tabell th[aria-sort="descending"] .sorter { color: var(--fg); font-weight: 650; }
+.rangering td, .rangering th { vertical-align: middle; }
+.navn-celle { position: sticky; left: 0; z-index: 1; background: var(--card); }
+.rangering th:first-child { left: 0; z-index: 2; }
+.navn-boks { display: inline-flex; align-items: center; gap: 6px; }
+.strat-lenke { color: var(--fg); font-weight: 600; text-decoration: none; }
+.navn-tekst { display: flex; flex-direction: column; line-height: 1.25; white-space: normal; min-width: 0; }
+.navn-under { color: var(--muted); font-size: .78rem; }
+@media (max-width: 640px) { .navn-tekst { max-width: 44vw; } .rangering td, .rangering th { padding-left: 6px; padding-right: 6px; } }
+.strat-lenke:hover { color: var(--accent); text-decoration: underline; }
+.stjerne {
+  flex: none; width: 34px; height: 34px; display: inline-grid; place-items: center; font-size: 1.15rem; line-height: 1;
+  border: 1px solid transparent; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; padding: 0;
+}
+.stjerne:hover { border-color: var(--line); color: var(--accent); }
+.stjerne.pa { color: var(--accent); }
+.stjerne-plass { display: inline-block; width: 34px; }
+.ref-navn { font-weight: 600; color: var(--muted); }
+.ref-rad td { background: var(--vask); }
+.ref-rad .navn-celle { background: var(--card); background-image: linear-gradient(var(--vask), var(--vask)); }
+.kontroll-rad .strat-lenke { color: var(--muted); }
+.brikke { display: inline-block; font-size: .72rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.spark { width: 100px; height: 28px; display: block; }
+.spark-linje { fill: none; stroke: var(--graf-linje); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.spark-start { stroke: var(--graf-ref); stroke-width: 1; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
+.spark-celle { padding-top: 3px; padding-bottom: 3px; }
+.varsel { border-style: dashed; }
+.lenker a { margin-right: 4px; }
+
+/* Én strategi */
+.brodsmule { margin: 14px 0 4px; font-size: .9rem; }
+.brodsmule a { text-decoration: none; }
+.strat-hode { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-top: 6px; }
+.strat-navn { font-size: 1.6rem; }
+.strat-merker { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 2px; }
+.stjerneknapp.pa { border-color: var(--accent); color: var(--accent); }
+.velg-strategi { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .9rem; }
+.velg-strategi select { max-width: 100%; }
+.mynt-pos-navn { font-weight: 600; font-size: .82rem; margin-bottom: 2px; }
+.mynt-status b { color: var(--fg); font-weight: 600; }
+.logg-strat { font-size: .8rem; font-weight: 600; text-decoration: none; margin-right: 2px; }
+.skjema .hel { width: 100%; margin: 0; }
+
 @media (max-width: 520px) {
   .faner a { padding: 7px 10px; font-size: .9rem; }
   .helt-tall { font-size: 2.4rem; }

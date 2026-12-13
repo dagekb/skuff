@@ -358,29 +358,38 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ## Trading (skuff.no/trading/)
 - Dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
-  1 000 fiktive USD, tar med gebyrer og senere kan kobles til Binance. Detaljer og Binance-oppsett: `trading/README.md`.
-- `trading/js/motor.js` er felles for boten (Node) og dashbordet (nettleseren): indikatorer, strategi (`signalInn`,
-  `forvaltPosisjon`, `sjekkStoppMal`), risiko, gebyrer (`simulerKjop`/`simulerSalg`: som Binance trekkes kjøpsgebyret
-  i mynten og salgsgebyret i USDT, avrundet til Binance sine steg), regnskap (`bokforKjop`/`bokforSalg`) og `backtest`.
-  Endres strategien, gjelder det både boten og «Test strategi». Kjør `node --test trading/bot/test.js` etter endringer.
-- `trading/bot/bot.js <datamappe>` kjører én runde: sjekker stopp/kursmål for lukkede lys (papirbørsen mot minuttlys),
-  flytter stoppen, selger på tidsgrense, og kjøper bare på et ferskt signal på siste lukkede lys. `--nullstill`,
-  `--sloyfe`, `--server <port>` (lokalt dashbord, datamappen på `/trading-data/`).
+  1 000 fiktive USD, tar med gebyrer og senere kan kobles til Binance, og samme dag om minst 10 strategier med 1 000 fiktive
+  USD hver, som kan sammenlignes over 90–365 dager og aktiveres. Detaljer og Binance-oppsett: `trading/README.md`.
+- `trading/js/motor.js` er felles for boten (Node) og dashbordet (nettleseren): indikatorer, strategiene (`FAMILIER`: 14 typer
+  × `INTERVALLER` 15m/1h/4h = 42, id `<type>-<lys>`, `lagStrategi(id, overstyr)`), felles `signalInn`/`forvaltPosisjon`
+  (stopp × ATR, kursmål, glidende stopp, tidsgrense), risiko, gebyrer (`simulerKjop`/`simulerSalg`: som Binance trekkes
+  kjøpsgebyret i mynten og salgsgebyret i USDT, avrundet til Binance sine steg), regnskap og `backtest(data, cfg, strategi, valg)`.
+  «Myntkast» er en kontroll som kjøper tilfeldig (fast `terning`, likt i backtest og live). Kjør `node --test trading/bot/test.js`.
+- `trading/bot/bot.js <datamappe>` kjører én runde for alle strategiene (i papirhandel; mot Binance bare `aktive`), hver med
+  egen konto i `tilstand.json` (`strategier[id]`), handlene i `handler.json` (`{id: [...]}`) og kurven i `kurve.json`
+  (`{t, ref, s: {id: [...]}}`, komprimert). Sjekker stopp/kursmål for lukkede lys (papirbørsen mot minuttlys), flytter stoppen
+  og kjøper bare på et ferskt signal. `--nullstill`, `--sloyfe`, `--server <port>` (lokalt dashbord, datamappen på `/trading-data/`).
+- `trading/bot/backtest.js <datamappe>` tester alle strategiene på 90, 180 og 365 dager (hver periode med ny konto) og skriver
+  `backtest/oversikt.json` og `backtest/<id>.json` (kurve, per mynt, handlene som rader med `kolonner`). Hopper over seg selv
+  når forrige er under 20 timer gammel (`--tving`). Nødstoppen er slått av i sammenligningen (`utenNodstopp`); `nodstopp`
+  sier når den ville slått inn.
 - Børsene har samme grensesnitt: `bors/papir.js` (kjøp til ask, salg til bid, pluss `slure`) og `bors/binance.js`
   (testnet/live, signerte kall, stopp og kursmål som OCO-ordre på Binance). Nøkler bare som miljøvariabler
   (`BINANCE_API_KEY`, `BINANCE_API_SECRET`, live krever også `BINANCE_LIVE=ja`), aldri i repoet.
 - Markedsdata fra `data-api.binance.vision` (åpent, virker fra GitHub). `api.binance.com` og testbørsen svarer 451 fra
   USA, så ekte handel kan ikke kjøres i GitHub Actions: den kjøres på eierens egen maskin med egen innstillingsfil
   (`TRADING_INNSTILLINGER`). Arbeidsflyten setter `TRADING_BARE_PAPIR=1` og gjør ingenting hvis modus ikke er `papir`.
-- `trading/innstillinger.json`: modus, mynter, strategi, risiko, gebyr (0,1 %, `bnbRabatt`), `slure`. Standard er 1-times
-  lys og bare «tilbaketrekk i opptrend», valgt etter backtest over et år: 15-minutterslys og utbrudd tapte mest på gebyrer.
-  Ikke still inn strategien etter beste backtest uten å si at det er overtilpasning.
-- `.github/workflows/trading-bot.yml` kjører hvert kvarter (minutt 4, 19, 34, 49) og lagrer `tilstand.json`, `handler.json`
-  og `kurve.json` på grenen `trading-data` med én lagring per døgn (amend + force push). Kurven komprimeres (alle punkter i
-  3 døgn, timevis i 90 dager, så døgnvis). «Run workflow» med «nullstill» starter på nytt.
+- `trading/innstillinger.json`: modus, mynter, `aktive` (strategiene som handler mot Binance), `overstyr` (innstillinger per
+  strategi), risiko, gebyr (0,1 %, `bnbRabatt`), `slure`. Ikke still inn strategiene etter beste backtest uten å si at det er
+  overtilpasning; med 42 strategier ser noen gode ut av flaks.
+- `.github/workflows/trading-bot.yml` kjører hvert kvarter (minutt 4, 19, 34, 49) og ved endringer under `trading/` på main,
+  og backtesten én gang i døgnet. Alt lagres på grenen `trading-data` som én lagring uten historikk (`git commit-tree` +
+  force push), så grenen ikke vokser. «Run workflow» har «nullstill» og «backtest».
 - Dashbordet leser datagrenen fra raw.githubusercontent.com (lokalt `/trading-data/`, eller `?kilde=`), og henter kurser og
-  lys rett fra Binance i nettleseren. Fanene er `#oversikt`, `#handler`, `#test`, `#selv`, `#om`. «Handle selv» er en egen
-  papirkonto bare i nettleseren (localStorage `trading-selv`) med samme gebyrer og regnskap som boten.
+  lys rett fra Binance i nettleseren. Fanene er `#oversikt` (Min portefølje: de aktive strategiene), `#strategier` (tabell
+  med Live/90/180/365 dager, sortering og ☆), `#strategi/<id>` (én strategi), `#handler`, `#test`, `#selv`, `#om`. Aktive
+  strategier lagres i nettleseren (localStorage `trading-aktive`, standard `aktive` fra innstillingene); «Min portefølje»
+  viser linjen som kan kopieres til innstillingene. «Handle selv» er en egen papirkonto bare i nettleseren (`trading-selv`).
 - Grafene tegnes av `trading/js/graf.js` (canvas, trådkors, verktøytips, piltaster, tabell med tallene). Graffargene er
   CSS-variabler (`--graf-linje`, `--graf-opp`, `--graf-ned`, `--graf-ref`) kontrollert for fargeblindhet mot kortflaten i
   begge temaene; lys som stiger er hule og lys som faller er fylte, så farge ikke er eneste skille.

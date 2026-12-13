@@ -1,5 +1,5 @@
-// Dashbordet for trading-boten. Leser botens tilstand fra datagrenen «trading-data» og kurser rett fra Binance.
-// All tekst fra data settes med textContent.
+// Dashbordet for trading-boten. Leser botens tilstand og backtestene fra datagrenen «trading-data» og kurser
+// rett fra Binance. All tekst fra data settes med textContent.
 (function () {
   'use strict';
 
@@ -11,10 +11,29 @@
   const KILDE = sp.get('kilde') || (LOKAL ? '/trading-data/' : 'https://raw.githubusercontent.com/dagekb/skuff/trading-data/');
   const NAVN = { BTC: 'Bitcoin', ETH: 'Ethereum', XRP: 'XRP', BNB: 'BNB', SOL: 'Solana', ETC: 'Ethereum Classic', ADA: 'Cardano', DOGE: 'Dogecoin', LTC: 'Litecoin' };
   const SELV_NOKKEL = 'trading-selv';
+  const AKTIVE_NOKKEL = 'trading-aktive';
+  const PERIODER = [90, 180, 365];
+  const IV_NAVN = { '15m': '15 min', '1h': '1 time', '4h': '4 timer' };
+  const STIL_NAVN = { dag: 'Korte handler', trend: 'Følger trenden' };
+  const PARAM_NAVN = {
+    emaRask: 'Rask EMA (lys)', emaSakte: 'Langsom EMA (lys)', emaTrend: 'Trend-EMA (lys)', rsiLengde: 'RSI-lengde (lys)',
+    rsiKjop: 'RSI-dukkert under', rsiBekreft: 'RSI krysser over', rsiVindu: 'Ser tilbake (lys)', lengde: 'Lengde (lys)',
+    volumFaktor: 'Volum × snittet', bbLengde: 'Bollinger-lengde (lys)', bbBredde: 'Bollinger-bredde (std.avvik)', rsiMaks: 'RSI under',
+    rask: 'Rask EMA (lys)', sakte: 'Langsom EMA (lys)', signal: 'Signallinje (lys)', smaTrend: 'Trend-SMA (lys)', smaUt: 'Selg over SMA (lys)',
+    faktor: 'Faktor (× ATR)', innLengde: 'Kjøp over toppen for (lys)', utLengde: 'Selg under bunnen for (lys)', rocLengde: 'Ser tilbake (lys)',
+    rocProsent: 'Stigning over (%)', kLengde: '%K-lengde (lys)', kGlatt: '%K-utjevning', dGlatt: '%D-utjevning', niva: 'Kjøp under',
+    utNiva: 'Selg over', z: 'Standardavvik under snittet', vindu: 'Smaleste bånd på (lys)', nylig: 'For høyst (lys) siden',
+    antall: 'Grønne lys på rad', sjanse: 'Sjanse for kjøp per lys', atrLengde: 'ATR-lengde (lys)', stoppAtr: 'Stopp (× ATR)',
+    malAtr: 'Kursmål (× ATR, 0 = uten)', trailStartR: 'Glidende stopp fra (× risiko, 0 = av)', trailAtr: 'Glidende stopp (× ATR under toppen)',
+    minMalVsKost: 'Forventet gevinst minst (× gebyr)', maksTimer: 'Selg senest etter (timer, 0 = aldri)'
+  };
 
   const G = {
-    tilstand: null, handler: [], kurve: [], cfg: M.medStandard({}), live: {}, filtre: {},
-    periode: 0, kursMynt: null, selvMynt: null, grafer: {}, lysCache: {}, fane: 'oversikt'
+    tilstand: null, handler: {}, kurve: null, cfg: M.medStandard({}), cfgFil: null, live: {}, filtre: {},
+    oversikt: null, detaljer: {}, periode: 0, kursMynt: null, selvMynt: null, grafer: {}, lysCache: {}, fane: 'oversikt',
+    liste: { periode: '365', intervall: 'alle', vis: 'alle', sorter: 'avkastning', retning: -1 },
+    detalj: { id: null, periode: null, mynt: null, vis: 150 },
+    handlerValg: 'aktive', testValg: null, gammelTilstand: false
   };
 
   // ---------- Hjelpere ----------
@@ -32,9 +51,10 @@
   function usdF(x) { return ok(x) ? (x > 0.004 ? '+' : x < -0.004 ? '−' : '') + nf(2).format(Math.abs(x)) + ' USD' : '–'; }
   function pst(x, d = 2) { return ok(x) ? (x > 0 ? '+' : x < 0 ? '−' : '') + nf(d).format(Math.abs(x * 100)) + ' %' : '–'; }
   function pstU(x, d = 1) { return ok(x) ? nf(d).format(x * 100) + ' %' : '–'; }
+  function poeng(x) { return ok(x) ? (x > 0 ? '+' : x < 0 ? '−' : '') + nf(1).format(Math.abs(x * 100)) : '–'; }
   // Akseverdier med så mange desimaler som steget trenger; uten steg (verktøytips, tabell) to desimaler.
   function usdAkse(v, steg) { return nf(steg == null ? 2 : steg < 0.1 ? 2 : steg < 1 ? 1 : 0).format(v); }
-  function kl(x) { return x > 0.004 ? 'pluss' : x < -0.004 ? 'minus' : ''; }
+  function kl(x) { return x > 0.0004 ? 'pluss' : x < -0.0004 ? 'minus' : ''; }
   function pris(p) { return ok(p) ? M.prisTekst(p) : '–'; }
   function prisPresis(p, sym) {
     if (!ok(p)) return '–';
@@ -44,6 +64,7 @@
   }
   function antall(a) { return ok(a) ? (+a.toPrecision(6)).toLocaleString('nb-NO', { maximumFractionDigits: 8 }) : '–'; }
   function tid(t) { return t ? GRAF.fullTid(t) : '–'; }
+  function dato(t) { return t ? new Date(t).toLocaleDateString('nb-NO', { day: 'numeric', month: 'short', year: 'numeric' }) : '–'; }
   function relTid(t) {
     const s = Math.round((Date.now() - t) / 1000);
     if (s < 60) return 'akkurat nå';
@@ -57,9 +78,13 @@
     if (min < 2880) return `${nf(1).format(min / 60)} t`;
     return `${nf(1).format(min / 1440)} døgn`;
   }
+  function tallTekst(v) { return typeof v === 'number' ? String(+v.toPrecision(6)).replace('.', ',') : String(v); }
   const basis = s => M.basis(s);
   const navn = s => NAVN[basis(s)] || basis(s);
   function mynter() { return (G.cfg && G.cfg.mynter) || M.STANDARD.mynter; }
+  function strat(id) { return M.lagStrategi(id, G.cfg.overstyr); }
+  function stratNavn(id) { const s = M.lagStrategi(id); return s ? `${s.navn} · ${IV_NAVN[s.intervall]}` : id; }
+  function profitt(s) { return s.handler ? (ok(s.profittfaktor) ? nf(2).format(s.profittfaktor) : (s.vunnet ? '∞' : '–')) : '–'; }
 
   async function hentJson(url, cache) {
     const svar = await fetch(url, { cache: cache || 'no-cache' });
@@ -77,10 +102,22 @@
     beholder.append(f);
   }
 
-  function tabell(tab, kolonner, rader, tomTekst) {
+  // kolonner: { navn, tall, verdi(r) -> tekst, lag(r) -> node, klasse(r), sorter: nøkkel }
+  function tabell(tab, kolonner, rader, tomTekst, valg = {}) {
     tab.textContent = '';
     const hode = el('tr');
-    for (const k of kolonner) hode.append(el('th', k.tall ? 'tall' : null, k.navn));
+    for (const k of kolonner) {
+      const th = el('th', k.tall ? 'tall' : null);
+      if (k.sorter && valg.vedSorter) {
+        const aktiv = valg.sortert === k.sorter;
+        th.setAttribute('aria-sort', aktiv ? (valg.retning < 0 ? 'descending' : 'ascending') : 'none');
+        const b = el('button', 'sorter', k.navn + (aktiv ? (valg.retning < 0 ? ' ↓' : ' ↑') : ''));
+        b.type = 'button';
+        b.addEventListener('click', () => valg.vedSorter(k.sorter));
+        th.append(b);
+      } else th.textContent = k.navn;
+      hode.append(th);
+    }
     tab.append(hode);
     if (!rader.length) {
       const tr = el('tr');
@@ -91,21 +128,66 @@
       return;
     }
     for (const r of rader) {
-      const tr = el('tr');
+      const tr = el('tr', valg.radKlasse ? valg.radKlasse(r) : null);
       for (const k of kolonner) {
-        const v = k.verdi(r);
-        const td = el('td', [k.tall ? 'tall' : '', k.klasse ? k.klasse(r) : ''].join(' ').trim() || null, v);
+        const td = el('td', [k.tall ? 'tall' : '', k.klasse ? k.klasse(r) : ''].join(' ').trim() || null);
+        if (k.lag) { const n = k.lag(r); if (n) td.append(n); } else td.textContent = k.verdi(r);
         tr.append(td);
       }
       tab.append(tr);
     }
   }
 
-  function melding(tekst, feil) {
-    const m = $('#melding');
-    m.hidden = !tekst;
-    m.textContent = tekst || '';
-    m.classList.toggle('feil', !!feil);
+  function melding(boks, tekst, feil) {
+    boks.hidden = !tekst;
+    boks.textContent = tekst || '';
+    boks.classList.toggle('feil', !!feil);
+  }
+
+  // Liten kurve (SVG) til tabellene. Tallene står i tabellen, så den er bare pynt for skjermlesere.
+  function sparkline(verdier, start) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const v = (verdier || []).filter(ok);
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 28');
+    svg.setAttribute('class', 'spark');
+    svg.setAttribute('aria-hidden', 'true');
+    if (v.length < 2) return svg;
+    const min = Math.min(start, ...v), max = Math.max(start, ...v), h = max - min || 1;
+    const y = x => 26 - ((x - min) / h) * 24;
+    const ref = document.createElementNS(NS, 'line');
+    ref.setAttribute('x1', '0'); ref.setAttribute('x2', '100'); ref.setAttribute('y1', y(start)); ref.setAttribute('y2', y(start));
+    ref.setAttribute('class', 'spark-start');
+    const linje = document.createElementNS(NS, 'polyline');
+    linje.setAttribute('points', v.map((x, i) => `${(i / (v.length - 1)) * 100},${y(x).toFixed(1)}`).join(' '));
+    linje.setAttribute('class', 'spark-linje');
+    svg.append(ref, linje);
+    return svg;
+  }
+
+  // ---------- Aktive strategier (lagres i nettleseren) ----------
+
+  function aktive() {
+    try {
+      const a = JSON.parse(localStorage.getItem(AKTIVE_NOKKEL));
+      if (Array.isArray(a)) return M.strategiIder().filter(id => a.includes(id));
+    } catch (e) { /* standard */ }
+    return M.strategiIder().filter(id => (G.cfg.aktive || []).includes(id));
+  }
+  function settAktiv(id, pa) {
+    const a = new Set(aktive());
+    if (pa) a.add(id); else a.delete(id);
+    localStorage.setItem(AKTIVE_NOKKEL, JSON.stringify(M.strategiIder().filter(x => a.has(x))));
+  }
+  function stjerne(id, vedEndring) {
+    const pa = aktive().includes(id);
+    const b = el('button', 'stjerne' + (pa ? ' pa' : ''), pa ? '★' : '☆');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(pa));
+    b.setAttribute('aria-label', `${pa ? 'Fjern' : 'Aktiver'} ${stratNavn(id)}`);
+    b.title = pa ? 'Aktiv: med i Min portefølje' : 'Aktiver';
+    b.addEventListener('click', e => { e.stopPropagation(); settAktiv(id, !pa); (vedEndring || tegnFane)(); });
+    return b;
   }
 
   // ---------- Data ----------
@@ -114,18 +196,33 @@
     const v = '?v=' + Math.floor(Date.now() / 60000);
     const [t, h, k, c] = await Promise.allSettled([
       hentJson(KILDE + 'tilstand.json' + v), hentJson(KILDE + 'handler.json' + v),
-      hentJson(KILDE + 'kurve.json' + v), hentJson('innstillinger.json?v=' + Math.floor(Date.now() / 60000))
+      hentJson(KILDE + 'kurve.json' + v), hentJson('innstillinger.json' + v)
     ]);
     G.tilstand = t.status === 'fulfilled' ? t.value : null;
-    G.handler = h.status === 'fulfilled' ? h.value : [];
-    G.kurve = k.status === 'fulfilled' ? k.value : [];
+    G.handler = h.status === 'fulfilled' && !Array.isArray(h.value) ? h.value : {};
+    G.kurve = k.status === 'fulfilled' && k.value && Array.isArray(k.value.t) ? k.value : null;
+    G.gammelTilstand = !!(G.tilstand && G.tilstand.versjon !== 2);
+    if (G.gammelTilstand) { G.tilstand = null; G.handler = {}; G.kurve = null; }
     const cfgFil = c.status === 'fulfilled' ? c.value : {};
-    G.cfg = M.medStandard((G.tilstand && G.tilstand.innstillinger) || cfgFil);
     G.cfgFil = M.medStandard(cfgFil);
+    G.cfg = M.medStandard((G.tilstand && G.tilstand.innstillinger) || cfgFil);
     if (!G.kursMynt) G.kursMynt = mynter()[0];
     if (!G.selvMynt) G.selvMynt = mynter()[0];
-    if (!G.tilstand) melding('Boten har ikke lagret noe ennå. Første kjøring kommer innen et kvarter etter at den er satt i gang.');
-    else melding('');
+    if (G.gammelTilstand) melding($('#melding'), 'Boten er oppdatert med mange strategier og starter papirhandelen på nytt ved neste kjøring (innen et kvarter).');
+    else if (!G.tilstand) melding($('#melding'), 'Boten har ikke lagret noe ennå. Første kjøring kommer innen et kvarter etter at den er satt i gang.');
+    else melding($('#melding'), '');
+  }
+
+  async function lastOversikt() {
+    try { G.oversikt = await hentJson(KILDE + 'backtest/oversikt.json?v=' + Math.floor(Date.now() / 1800000)); } catch (e) { G.oversikt = G.oversikt || null; }
+  }
+
+  async function lastDetalj(id) {
+    const c = G.detaljer[id];
+    if (c && Date.now() - c.hentet < 1800000) return c.data;
+    const data = await hentJson(KILDE + `backtest/${id}.json?v=` + Math.floor(Date.now() / 1800000));
+    G.detaljer[id] = { hentet: Date.now(), data };
+    return data;
   }
 
   async function hentLive() {
@@ -163,6 +260,8 @@
   }
 
   async function hentHistorikk(sym, iv, fra, til, framdrift) {
+    const nokkel = `h-${sym}-${iv}-${fra}-${til}`;
+    if (G.lysCache[nokkel]) return G.lysCache[nokkel].lys;
     const ut = [];
     let t = fra;
     while (t < til) {
@@ -173,6 +272,7 @@
       if (d.length < 1000) break;
       t = d[d.length - 1][0] + 1;
     }
+    G.lysCache[nokkel] = { tid: Date.now(), lys: ut };
     return ut;
   }
 
@@ -191,75 +291,33 @@
     return t.getTime();
   }
 
-  // ---------- Oversikt ----------
+  // ---------- Papirhandelen per strategi ----------
 
-  function visOversikt() {
-    const T = G.tilstand, k = T && T.konto, p = priser();
-    const start = k ? k.startkapital : G.cfg.startkapital;
-    const verdi = k ? M.verdi(k, p) : null;
-    $('#helt-verdi').textContent = usd(verdi);
-    const e = $('#helt-endring');
-    e.textContent = k ? `${usdF(verdi - start)} (${pst(verdi / start - 1)}) siden start ${tid(T.start)}` : '';
-    e.className = 'helt-endring ' + (k ? kl(verdi - start) : '');
-    const ref = T ? M.referanseVerdi(T.referanse, p) : null;
-    $('#helt-ref').textContent = T && ref ? `Kjøp og hold ville vært ${usd(ref)} (${pst(ref / start - 1)}). Startet med ${usd(start, 0)}.` : '';
-
-    const modus = G.cfg.modus;
-    const merke = $('#modus-merke');
-    merke.textContent = modus === 'live' ? 'EKTE PENGER · Binance' : modus === 'testnet' ? 'Binance testbørs · lekepenger' : 'Papirhandel · fiktive penger';
-    merke.classList.toggle('live', modus === 'live');
-
-    const s = $('#botstatus');
-    s.textContent = '';
-    if (T) {
-      const gammel = Date.now() - T.oppdatert > 45 * 60000;
-      const l1 = el('div');
-      const prikk = el('span', 'prikk' + (gammel ? ' gammel' : ''));
-      l1.append(prikk, document.createTextNode('Sist kjørt '), el('b', null, relTid(T.oppdatert)), document.createTextNode(` (${tid(T.oppdatert)})`));
-      s.append(l1);
-      s.append(el('div', null, gammel
-        ? 'Boten har ikke kjørt på en stund. GitHub kan være forsinket, eller kjøringen har feilet.'
-        : `Neste planlagte kjøring ca. ${tid(nesteKjoring(Date.now())).split(' ').pop()} (GitHub kan forsinke den)`));
-      s.append(el('div', null, `${M.INTERVALL_MS[G.cfg.strategi.intervall] ? G.cfg.strategi.intervall : ''}-lys · ${T.runder} kjøringer${G.cfg.aktiv ? '' : ' · PAUSE: kjøper ikke'}`));
-    }
-
-    const f = $('#fliser');
-    f.textContent = '';
-    if (k) {
-      const kontanter = k.saldo[k.valuta] || 0;
-      const npos = Object.keys(k.posisjoner).length;
-      const st = M.statistikk(G.handler, G.kurve.length ? G.kurve : [[0, start, start]], start);
-      flis(f, 'Kontanter', usd(kontanter), pstU(kontanter / verdi, 0) + ' av verdien');
-      flis(f, 'I mynter', usd(verdi - kontanter), npos ? `${npos} åpne posisjoner` : 'Ingen åpne posisjoner');
-      flis(f, 'Realisert resultat', usdF(k.realisert), 'etter gebyrer', kl(k.realisert));
-      flis(f, 'Gebyrer betalt', usd(k.gebyrTotalt), pstU(k.gebyrTotalt / start, 2) + ' av startkapitalen');
-      flis(f, 'Lukkede handler', String(st.handler), st.handler ? `${pstU(st.treff, 0)} med gevinst` : 'Ingen ennå');
-      flis(f, 'Største fall', pstU(st.maksNedgang, 1), 'fra toppen');
-    }
-
-    visVerdigraf(verdi, ref);
-    visMynter();
-    visKursgraf();
-    visLogg($('#logg-kort'), 8);
+  function liveStrat(id) { const T = G.tilstand; return (T && T.strategier && T.strategier[id]) || null; }
+  function liveVerdi(id) { const s = liveStrat(id); return s ? M.verdi(s.konto, priser()) : null; }
+  function liveHandler(id) { return (G.handler[id] || []).map(h => Object.assign({ s: id }, h)); }
+  function liveKurve(id) {
+    const K = G.kurve;
+    if (!K || !K.s[id]) return [];
+    return K.t.map((t, i) => [t, K.s[id][i], K.ref[i]]).filter(p => p[1] != null);
   }
-
-  function visVerdigraf(verdiNaa, refNaa) {
-    if (!G.grafer.verdi) {
-      G.grafer.verdi = GRAF.lag($('#graf-verdi'), { hoyde: 280, navn: 'Verdiutvikling for boten og kjøp og hold', yFormat: usdAkse, tom: 'Ingen kjøringer ennå' });
-    }
-    let kurve = G.kurve.slice();
-    if (G.tilstand && ok(verdiNaa) && G.live[mynter()[0]]) kurve.push([Date.now(), verdiNaa, refNaa]);
-    if (G.periode) {
-      const fra = Date.now() - G.periode * 864e5;
-      kurve = kurve.filter(p => p[0] >= fra);
-    }
-    const start = G.tilstand ? G.tilstand.konto.startkapital : G.cfg.startkapital;
-    G.grafer.verdi.sett({
-      serier: [
-        { navn: 'Boten', type: 'linje', farge: '--graf-linje', data: kurve.map(p => [p[0], p[1]]), flate: true, endeTekst: v => nf(2).format(v) },
-        { navn: 'Kjøp og hold', type: 'linje', farge: '--graf-ref', data: kurve.map(p => [p[0], p[2]]), endeTekst: v => nf(2).format(v) }
-      ],
-      referanser: [{ verdi: start, navn: 'Start' }]
+  function liveRefAvk() {
+    const T = G.tilstand;
+    return T && T.referanse ? M.referanseVerdi(T.referanse, priser()) / G.cfg.startkapital - 1 : null;
+  }
+  // Tall for papirhandelen i samme form som backtestene.
+  function liveStat(id) {
+    const L = liveStrat(id);
+    if (!L) return null;
+    const start = L.konto.startkapital;
+    const kurve = liveKurve(id);
+    const v = liveVerdi(id);
+    kurve.push([Date.now(), v, null]);
+    const s = M.statistikk(G.handler[id] || [], kurve, start);
+    return Object.assign(s, {
+      avkastning: v / start - 1, sluttverdi: v, refAvkastning: liveRefAvk(), gebyr: L.konto.gebyrTotalt,
+      nodstopp: M.nodstoppTid(kurve, G.cfg.risiko.maksNedgang), aapne: Object.keys(L.konto.posisjoner).length,
+      spark: kurve.map(p => p[1])
     });
   }
 
@@ -272,10 +330,128 @@
     return { pris: p, verdi, res, resPst: res / pos.kostnad };
   }
 
-  function visMynter() {
+  // ---------- Min portefølje ----------
+
+  function portefoljeKurve(ids) {
+    const K = G.kurve;
+    if (!K || !K.t.length || !ids.length) return [];
+    const start = G.cfg.startkapital;
+    return K.t.map((t, i) => [t, ids.reduce((s, id) => s + (K.s[id] && K.s[id][i] != null ? K.s[id][i] : start), 0), K.ref[i] * ids.length]);
+  }
+
+  function visOversikt() {
+    const T = G.tilstand, p = priser();
+    const ids = aktive();
+    const iDrift = ids.filter(liveStrat);
+    const start = ids.length * G.cfg.startkapital;
+    const verdi = iDrift.length ? iDrift.reduce((s, id) => s + liveVerdi(id), 0) + (ids.length - iDrift.length) * G.cfg.startkapital : null;
+    $('#helt-etikett').textContent = `Min portefølje nå · ${ids.length === 1 ? '1 aktiv strategi' : ids.length + ' aktive strategier'}`;
+    $('#helt-verdi').textContent = ids.length ? usd(verdi) : '–';
+    const e = $('#helt-endring');
+    e.textContent = verdi != null ? `${usdF(verdi - start)} (${pst(verdi / start - 1)}) siden start ${tid(T.start)}` :
+      ids.length ? '' : 'Ingen strategier er aktivert. Velg under «Strategier».';
+    e.className = 'helt-endring ' + (verdi != null ? kl(verdi / start - 1) : '');
+    const ref = T && T.referanse ? M.referanseVerdi(T.referanse, p) * ids.length : null;
+    $('#helt-ref').textContent = ref && ids.length ? `Kjøp og hold ville vært ${usd(ref)} (${pst(ref / start - 1)}). ${ids.length} × ${usd(G.cfg.startkapital, 0)} fiktive penger.` : '';
+
+    const modus = G.cfg.modus;
+    const merke = $('#modus-merke');
+    merke.textContent = modus === 'live' ? 'EKTE PENGER · Binance' : modus === 'testnet' ? 'Binance testbørs · lekepenger' : 'Papirhandel · fiktive penger';
+    merke.classList.toggle('live', modus === 'live');
+
+    const s = $('#botstatus');
+    s.textContent = '';
+    if (T) {
+      const gammel = Date.now() - T.oppdatert > 45 * 60000;
+      const l1 = el('div');
+      l1.append(el('span', 'prikk' + (gammel ? ' gammel' : '')), document.createTextNode('Sist kjørt '), el('b', null, relTid(T.oppdatert)), document.createTextNode(` (${tid(T.oppdatert)})`));
+      s.append(l1);
+      s.append(el('div', null, gammel
+        ? 'Boten har ikke kjørt på en stund. GitHub kan være forsinket, eller kjøringen har feilet.'
+        : `Neste planlagte kjøring ca. ${tid(nesteKjoring(Date.now())).split(' ').pop()} (GitHub kan forsinke den)`));
+      s.append(el('div', null, `${Object.keys(T.strategier).length} strategier i papirhandel · ${T.runder} kjøringer${G.cfg.aktiv ? '' : ' · PAUSE: kjøper ikke'}`));
+    }
+
+    const f = $('#fliser');
+    f.textContent = '';
+    if (iDrift.length) {
+      let kontanter = 0, realisert = 0, gebyr = 0, npos = 0, n = 0, vunnet = 0;
+      for (const id of iDrift) {
+        const k = liveStrat(id).konto;
+        kontanter += k.saldo[k.valuta] || 0; realisert += k.realisert; gebyr += k.gebyrTotalt; npos += Object.keys(k.posisjoner).length;
+        for (const h of G.handler[id] || []) if (h.side === 'selg') { n++; if (h.resultat > 0) vunnet++; }
+      }
+      const kurve = portefoljeKurve(ids);
+      const st = M.statistikk([], kurve.length ? kurve : [[0, start, start]], start);
+      flis(f, 'Kontanter', usd(kontanter), pstU(kontanter / verdi, 0) + ' av verdien');
+      flis(f, 'I mynter', usd(verdi - kontanter), npos ? `${npos} åpne posisjoner` : 'Ingen åpne posisjoner');
+      flis(f, 'Realisert resultat', usdF(realisert), 'etter gebyrer', kl(realisert));
+      flis(f, 'Gebyrer betalt', usd(gebyr), pstU(gebyr / start, 2) + ' av startkapitalen');
+      flis(f, 'Lukkede handler', String(n), n ? `${pstU(vunnet / n, 0)} med gevinst` : 'Ingen ennå');
+      flis(f, 'Største fall', pstU(st.maksNedgang, 1), 'fra toppen');
+    }
+
+    visPortefoljeGraf(ids, verdi, ref);
+    visAktiveTabell(ids);
+    visMynter(ids);
+    visKursgraf(ids);
+    visLogg($('#logg-kort'), 8, ids);
+    $('#aktive-json').textContent = `"aktive": ${JSON.stringify(ids)}`;
+  }
+
+  function visPortefoljeGraf(ids, verdiNaa, refNaa) {
+    if (!G.grafer.verdi) {
+      G.grafer.verdi = GRAF.lag($('#graf-verdi'), { hoyde: 280, navn: 'Verdiutvikling for porteføljen og kjøp og hold', yFormat: usdAkse, tom: 'Ingen kjøringer ennå' });
+    }
+    let kurve = portefoljeKurve(ids);
+    if (kurve.length && ok(verdiNaa) && G.live[mynter()[0]]) kurve.push([Date.now(), verdiNaa, refNaa]);
+    if (G.periode) {
+      const fra = Date.now() - G.periode * 864e5;
+      kurve = kurve.filter(p => p[0] >= fra);
+    }
+    const start = ids.length * G.cfg.startkapital;
+    G.grafer.verdi.sett({
+      serier: [
+        { navn: ids.length === 1 ? stratNavn(ids[0]) : 'Aktive strategier', type: 'linje', farge: '--graf-linje', data: kurve.map(p => [p[0], p[1]]), flate: true, endeTekst: v => nf(2).format(v) },
+        { navn: 'Kjøp og hold', type: 'linje', farge: '--graf-ref', data: kurve.map(p => [p[0], p[2]]), endeTekst: v => nf(2).format(v) }
+      ],
+      referanser: start ? [{ verdi: start, navn: 'Start' }] : []
+    });
+  }
+
+  function navnLenke(id) {
+    const a = el('a', 'strat-lenke', stratNavn(id));
+    a.href = '#strategi/' + id;
+    return a;
+  }
+  // Stjerne + navn på to linjer (navn, så lys og type), så tabellene får plass på mobil.
+  function navnCelle(id, type) {
+    const d = el('span', 'navn-boks');
+    const s = M.lagStrategi(id);
+    const tekst = el('span', 'navn-tekst');
+    const a = el('a', 'strat-lenke', s.navn.replace(/-/g, '\u2011'));   // ikke del ord som «Bollinger-klem» over to linjer
+    a.href = '#strategi/' + id;
+    tekst.append(a, el('small', 'navn-under', IV_NAVN[s.intervall] + (type ? ' · ' + s.type : '')));
+    d.append(stjerne(id), tekst);
+    return d;
+  }
+
+  function visAktiveTabell(ids) {
+    const o = G.oversikt;
+    tabell($('#tab-aktive'), [
+      { navn: 'Strategi', klasse: () => 'navn-celle', lag: id => navnCelle(id, false) },
+      { navn: 'Verdi nå', tall: true, verdi: id => usd(liveVerdi(id)) },
+      { navn: 'Live', tall: true, verdi: id => { const v = liveVerdi(id); return ok(v) ? pst(v / G.cfg.startkapital - 1) : '–'; }, klasse: id => kl((liveVerdi(id) || G.cfg.startkapital) / G.cfg.startkapital - 1) },
+      { navn: 'Handler', tall: true, verdi: id => String((G.handler[id] || []).filter(h => h.side === 'selg').length) },
+      { navn: 'Åpne', tall: true, verdi: id => { const L = liveStrat(id); return L ? String(Object.keys(L.konto.posisjoner).length) : '–'; } },
+      { navn: 'Backtest 365 d', tall: true, verdi: id => (o && o.strategier[id] ? pst(o.strategier[id].p[365].avkastning, 1) : '–'), klasse: id => (o && o.strategier[id] ? kl(o.strategier[id].p[365].avkastning) : '') },
+      { navn: 'Største fall 365 d', tall: true, verdi: id => (o && o.strategier[id] ? pstU(o.strategier[id].p[365].maksNedgang) : '–') }
+    ], ids, 'Ingen aktive strategier. Trykk ☆ under «Strategier» for å velge.');
+  }
+
+  function visMynter(ids) {
     const b = $('#mynter');
     b.textContent = '';
-    const T = G.tilstand;
     for (const sym of mynter()) {
       const kort = el('button', 'mynt');
       kort.type = 'button';
@@ -283,22 +459,31 @@
       const topp = el('div', 'mynt-topp');
       const n = el('div', 'mynt-navn', basis(sym));
       n.append(el('small', null, navn(sym)));
-      const pos = T && T.konto.posisjoner[sym];
-      if (pos) n.append(el('span', 'mynt-merke', 'Eier'));
+      const eiere = ids.filter(id => liveStrat(id) && liveStrat(id).konto.posisjoner[sym]);
+      if (eiere.length) n.append(el('span', 'mynt-merke', eiere.length > 1 ? `Eier ×${eiere.length}` : 'Eier'));
       const prisBoks = el('div');
-      prisBoks.append(el('div', 'mynt-pris', pris(l.pris || (T && T.priser[sym]))));
+      prisBoks.append(el('div', 'mynt-pris', pris(l.pris || (G.tilstand && G.tilstand.priser[sym]))));
       prisBoks.append(el('div', 'mynt-endring ' + kl(l.endring), ok(l.endring) ? pst(l.endring) + ' (24 t)' : ''));
       topp.append(n, prisBoks);
       kort.append(topp);
-      const sg = T && T.signaler && T.signaler[sym];
-      kort.append(el('div', 'mynt-status', sg ? sg.status : 'Venter på første kjøring.'));
-      if (pos) {
+      const status = el('div', 'mynt-status');
+      const medSignal = ids.filter(id => liveStrat(id) && liveStrat(id).signaler[sym]);
+      if (!medSignal.length) status.textContent = ids.length ? 'Venter på første kjøring.' : 'Ingen aktive strategier.';
+      for (const id of medSignal.slice(0, 3)) {
+        const r = el('div');
+        r.append(el('b', null, (ids.length > 1 ? M.lagStrategi(id).navn.split(' (')[0] + ` (${M.lagStrategi(id).intervall})` : 'Status') + ': '), document.createTextNode(liveStrat(id).signaler[sym].status));
+        status.append(r);
+      }
+      if (medSignal.length > 3) status.append(el('div', null, `… og ${medSignal.length - 3} strategier til`));
+      kort.append(status);
+      for (const id of eiere) {
+        const pos = liveStrat(id).konto.posisjoner[sym];
         const info = posisjonInfo(pos, sym);
         const boks = el('div', 'mynt-pos');
         const rad = (a, bTekst, klasse) => { const r = el('div', 'rad'); r.append(el('span', null, a), el('span', klasse || null, bTekst)); boks.append(r); };
+        if (ids.length > 1) boks.append(el('div', 'mynt-pos-navn', stratNavn(id)));
         rad('Antall', `${antall(pos.antall)} ${basis(sym)}`);
         rad('Kjøpt til', pris(pos.inngang));
-        rad('Verdi nå', usd(info.verdi));
         rad('Resultat netto', `${usdF(info.res)} (${pst(info.resPst)})`, kl(info.res));
         rad('Stopp', pris(pos.stopp));
         if (pos.mal) rad('Kursmål', pris(pos.mal));
@@ -306,39 +491,42 @@
       }
       kort.addEventListener('click', () => {
         G.kursMynt = sym;
-        visKursgraf();
+        visKursgraf(aktive());
         $('#graf-kurs').closest('.kort').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
       b.append(kort);
     }
   }
 
-  function segment(beholder, valgt, vedValg) {
+  function segment(beholder, valg, valgt, vedValg) {
     beholder.textContent = '';
-    for (const sym of mynter()) {
-      const k = el('button', null, basis(sym));
+    for (const [verdi, tekst] of valg) {
+      const k = el('button', null, tekst);
       k.type = 'button';
-      k.setAttribute('aria-pressed', String(sym === valgt));
-      k.addEventListener('click', () => vedValg(sym));
+      k.setAttribute('aria-pressed', String(String(verdi) === String(valgt)));
+      k.addEventListener('click', () => vedValg(verdi));
       beholder.append(k);
     }
   }
+  const myntValg = () => mynter().map(s => [s, basis(s)]);
 
-  async function kursData(sym, handler, egenPos) {
-    const iv = G.cfg.strategi.intervall;
+  function handelTekst(h) {
+    return `${h.s ? stratNavn(h.s) + ': ' : ''}${h.side === 'kjop' ? 'Kjøp' : 'Salg'} ${antall(h.antall)} til ${pris(h.pris)}` +
+      `${h.resultat != null ? ` · ${usdF(h.resultat)}` : ''}${h.grunn ? ` · ${h.grunn}` : ''}`;
+  }
+
+  // Kurs siste dager med glidende snitt, handler som trekanter og eventuelt egen posisjon som linjer.
+  async function kursData(sym, iv, handler, egenPos) {
     const ivMin = M.INTERVALL_MS[iv] / 60000;
     const dager = document.documentElement.clientWidth < 640 ? 3 : 7;
-    const vis = Math.min(700, Math.round((dager * 24 * 60) / ivMin));
-    const lys = await hentLys(sym, iv, Math.min(1000, vis + G.cfg.strategi.emaTrend + 50));
+    const vis = Math.max(60, Math.min(700, Math.round((dager * 24 * 60) / ivMin)));
+    const lys = await hentLys(sym, iv, Math.min(1000, vis + 260));
     const c = lys.map(x => x.c);
-    const sakte = M.ema(c, G.cfg.strategi.emaSakte), trend = M.ema(c, G.cfg.strategi.emaTrend);
+    const e50 = M.ema(c, 50), e200 = M.ema(c, 200);
     const fra = Math.max(0, lys.length - vis);
     const synlig = lys.slice(fra);
     const t0 = synlig[0].t;
-    const markorer = handler.filter(h => h.symbol === sym && h.tid >= t0).map(h => ({
-      t: h.tid, verdi: h.pris, type: h.side,
-      tekst: `${h.side === 'kjop' ? 'Kjøp' : 'Salg'} ${antall(h.antall)} til ${pris(h.pris)}${h.resultat != null ? ` · ${usdF(h.resultat)}` : ''}${h.grunn ? ` · ${h.grunn}` : ''}`
-    }));
+    const markorer = handler.filter(h => h.symbol === sym && h.tid >= t0).map(h => ({ t: h.tid, verdi: h.pris, type: h.side, tekst: handelTekst(h) }));
     const referanser = [];
     if (egenPos) {
       if (egenPos.stopp) referanser.push({ verdi: egenPos.stopp, navn: 'Stopp' });
@@ -348,29 +536,31 @@
     return {
       serier: [
         { navn: `${basis(sym)}/USDT`, type: 'lys', farge: '--graf-opp', data: synlig },
-        { navn: `EMA ${G.cfg.strategi.emaSakte}`, type: 'linje', farge: '--graf-linje', data: synlig.map((x, i) => [x.t, sakte[fra + i]]) },
-        { navn: `EMA ${G.cfg.strategi.emaTrend} (trend)`, type: 'linje', farge: '--graf-ref', data: synlig.map((x, i) => [x.t, trend[fra + i]]) }
+        { navn: 'EMA 50', type: 'linje', farge: '--graf-linje', data: synlig.map((x, i) => [x.t, e50[fra + i]]) },
+        { navn: 'EMA 200 (trend)', type: 'linje', farge: '--graf-ref', data: synlig.map((x, i) => [x.t, e200[fra + i]]) }
       ],
       referanser, markorer
     };
   }
 
-  async function visKursgraf() {
+  async function visKursgraf(ids) {
     const sym = G.kursMynt || mynter()[0];
-    segment($('#kurs-velger'), sym, s => { G.kursMynt = s; visKursgraf(); });
-    $('#kurs-intervall').textContent = `· ${basis(sym)} · ${G.cfg.strategi.intervall}-lys`;
+    const iv = ids.length ? M.lagStrategi(ids[0]).intervall : '1h';
+    segment($('#kurs-velger'), myntValg(), sym, s => { G.kursMynt = s; visKursgraf(aktive()); });
+    $('#kurs-intervall').textContent = `· ${basis(sym)} · ${IV_NAVN[iv]}`;
     if (!G.grafer.kurs) G.grafer.kurs = GRAF.lag($('#graf-kurs'), { hoyde: 320, navn: 'Kursgraf', yFormat: v => M.prisTekst(v) });
     try {
-      const pos = G.tilstand && G.tilstand.konto.posisjoner[sym];
-      G.grafer.kurs.sett(await kursData(sym, G.handler, pos));
+      const handler = [].concat(...ids.map(liveHandler));
+      const pos = ids.length === 1 && liveStrat(ids[0]) ? liveStrat(ids[0]).konto.posisjoner[sym] : null;
+      G.grafer.kurs.sett(await kursData(sym, iv, handler, pos));
     } catch (e) {
       G.grafer.kurs.sett({ serier: [] });
     }
   }
 
-  function visLogg(ul, maks) {
+  function visLogg(ul, maks, ids) {
     ul.textContent = '';
-    const logg = (G.tilstand && G.tilstand.logg) || [];
+    const logg = ((G.tilstand && G.tilstand.logg) || []).filter(h => !ids || !h.s || ids.includes(h.s));
     if (!logg.length) { ul.append(el('li', 'tom', 'Ingen hendelser ennå.')); return; }
     const IKON = { kjop: '▲ Kjøp', selg: '▼ Salg', info: '', advarsel: '⚠', feil: '✖ Feil' };
     for (const h of logg.slice(0, maks)) {
@@ -378,6 +568,7 @@
       const t = el('time', null, tid(h.tid));
       const tekst = el('div', h.type === 'feil' || h.type === 'advarsel' ? h.type : null);
       if (IKON[h.type]) tekst.append(el('span', 'ikon', IKON[h.type]));
+      if (h.s) { const a = navnLenke(h.s); a.classList.add('logg-strat'); tekst.append(a, document.createTextNode(' ')); }
       if (h.sym) tekst.append(el('b', null, basis(h.sym) + ': '));
       tekst.append(document.createTextNode(h.tekst));
       li.append(t, tekst);
@@ -385,23 +576,290 @@
     }
   }
 
+  // ---------- Alle strategiene ----------
+
+  function radFor(id) {
+    const s = M.lagStrategi(id);
+    const P = G.liste.periode;
+    let r = null;
+    if (P === 'live') r = liveStat(id);
+    else if (G.oversikt && G.oversikt.strategier[id]) r = G.oversikt.strategier[id].p[P] || null;
+    return { id, s, r };
+  }
+
+  function visStrategier() {
+    const L = G.liste;
+    const harBacktest = !!G.oversikt;
+    segment($('#strat-periode'), [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`])], L.periode, v => { L.periode = String(v); visStrategier(); });
+    segment($('#strat-intervall'), [['alle', 'Alle'], ['15m', '15 min'], ['1h', '1 time'], ['4h', '4 timer']], L.intervall, v => { L.intervall = v; visStrategier(); });
+    segment($('#strat-vis'), [['alle', 'Alle'], ['aktive', 'Aktive']], L.vis, v => { L.vis = v; visStrategier(); });
+
+    const akt = aktive();
+    let rader = M.strategiIder().map(radFor)
+      .filter(x => (L.intervall === 'alle' || x.s.intervall === L.intervall) && (L.vis === 'alle' || akt.includes(x.id)));
+    // Kjøp og hold som egen rad, sortert sammen med de andre.
+    const refAvk = L.periode === 'live' ? liveRefAvk() : (G.oversikt && G.oversikt.kjopOgHold[L.periode] ? G.oversikt.kjopOgHold[L.periode].avkastning : null);
+    if (ok(refAvk)) {
+      const spark = L.periode === 'live' ? (G.kurve ? G.kurve.ref : []) : G.oversikt.kjopOgHold[L.periode].spark;
+      rader.push({ id: null, ref: true, r: { avkastning: refAvk, refAvkastning: refAvk, handler: null, spark } });
+    }
+    const verdiFor = (x, k) => {
+      if (!x.r) return -Infinity;
+      if (k === 'navn') return x.ref ? 'Kjøp og hold' : stratNavn(x.id);
+      if (k === 'mot') return x.r.avkastning - x.r.refAvkastning;
+      const v = x.r[k];
+      return ok(v) ? v : -Infinity;
+    };
+    rader.sort((a, b) => {
+      const va = verdiFor(a, L.sorter), vb = verdiFor(b, L.sorter);
+      if (typeof va === 'string') return va.localeCompare(vb, 'nb') * -L.retning;
+      return (va === vb ? 0 : va > vb ? 1 : -1) * L.retning;
+    });
+    const sorter = k => {
+      if (L.sorter === k) L.retning = -L.retning;
+      else { L.sorter = k; L.retning = k === 'navn' || k === 'maksNedgang' || k === 'gebyr' ? 1 : -1; }
+      visStrategier();
+    };
+    const start = G.cfg.startkapital;
+    tabell($('#tab-strategier'), [
+      { navn: 'Strategi', sorter: 'navn', klasse: () => 'navn-celle', lag: x => {
+        if (!x.ref) return navnCelle(x.id, true);
+        const d = el('span', 'navn-boks'), t = el('span', 'navn-tekst');
+        t.append(el('span', 'ref-navn', 'Kjøp og hold'), el('small', 'navn-under', 'Sammenligning'));
+        d.append(el('span', 'stjerne-plass'), t);
+        return d;
+      } },
+      { navn: 'Resultat', tall: true, sorter: 'avkastning', verdi: x => (x.r ? pst(x.r.avkastning, 1) : '–'), klasse: x => (x.r ? kl(x.r.avkastning) : '') },
+      { navn: 'Mot kjøp og hold', tall: true, sorter: 'mot', verdi: x => (x.r && !x.ref ? poeng(x.r.avkastning - x.r.refAvkastning) : ''), klasse: x => (x.r && !x.ref ? kl(x.r.avkastning - x.r.refAvkastning) : '') },
+      { navn: 'Handler', tall: true, sorter: 'handler', verdi: x => (x.r && x.r.handler != null ? String(x.r.handler) : '') },
+      { navn: 'Treff', tall: true, sorter: 'treff', verdi: x => (x.r && x.r.handler ? pstU(x.r.treff, 0) : '') },
+      { navn: 'Største fall', tall: true, sorter: 'maksNedgang', verdi: x => (x.r && x.r.maksNedgang != null ? pstU(x.r.maksNedgang) : '') },
+      { navn: 'Gebyrer', tall: true, sorter: 'gebyr', verdi: x => (x.r && x.r.gebyr != null ? usd(x.r.gebyr, 0) : '') },
+      { navn: 'Utvikling', klasse: () => 'spark-celle', lag: x => (x.r ? sparkline(x.r.spark, x.ref ? (x.r.spark || [])[0] : start) : null) }
+    ], rader, L.vis === 'aktive' ? 'Ingen aktive strategier ennå. Velg «Alle» og trykk ☆.' : 'Ingen strategier å vise.', {
+      vedSorter: sorter, sortert: L.sorter, retning: L.retning,
+      radKlasse: x => [x.ref ? 'ref-rad' : '', x.s && x.s.familie === 'myntkast' ? 'kontroll-rad' : '', x.id && akt.includes(x.id) ? 'aktiv-rad' : ''].join(' ').trim()
+    });
+    const bunn = $('#strategier-bunn');
+    if (L.periode === 'live') {
+      bunn.textContent = G.tilstand ? `Papirhandel siden ${tid(G.tilstand.start)}, med kurser nå. Nødstoppen er slått av i sammenligningen, så du ser hele perioden.`
+        : 'Papirhandelen har ikke startet ennå.';
+    } else if (harBacktest) {
+      const kh = G.oversikt.kjopOgHold[L.periode];
+      bunn.textContent = `Backtest ${kh ? `${dato(kh.fra)}–${dato(kh.til)}` : ''}, regnet ut ${tid(G.oversikt.laget)}. ` +
+        `Samme risiko og gebyrer som boten (${pstU(G.oversikt.gebyr.taker, 2)} per handel og ${pstU(G.oversikt.slure, 2)} slure). Nødstoppen er slått av, så du ser hele perioden.`;
+    } else bunn.textContent = 'Backtesten er ikke kjørt ennå. Den kjøres én gang i døgnet.';
+  }
+
+  // ---------- Én strategi ----------
+
+  async function visDetalj() {
+    const id = G.detalj.id;
+    const st = strat(id);
+    if (!st) { location.hash = '#strategier'; return; }
+    const D = G.detalj;
+    if (!D.periode) D.periode = G.liste.periode;
+    if (!D.mynt) D.mynt = mynter()[0];
+    $('#s-navn').textContent = st.navn;
+    const merker = $('#s-merker');
+    merker.textContent = '';
+    for (const t of [IV_NAVN[st.intervall] + ' lys', st.type, STIL_NAVN[st.stil]]) merker.append(el('span', 'brikke', t));
+    $('#s-kort').textContent = st.kort;
+    const pa = aktive().includes(id);
+    const knapp = $('#s-aktiver');
+    knapp.textContent = pa ? '★ Aktiv i porteføljen' : '☆ Aktiver';
+    knapp.setAttribute('aria-pressed', String(pa));
+    knapp.classList.toggle('pa', pa);
+    segment($('#s-periode'), [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`])], D.periode, v => { D.periode = String(v); D.vis = 150; visDetalj(); });
+
+    const fk = $('#s-forklaring');
+    fk.textContent = '';
+    const ul = el('ul');
+    for (const l of M.forklaring(st)) ul.append(el('li', null, l));
+    fk.append(ul);
+    const std = M.lagStrategi(id);
+    tabell($('#tab-s-param'), [
+      { navn: 'Innstilling', verdi: k => PARAM_NAVN[k] || k },
+      { navn: 'Verdi', tall: true, verdi: k => tallTekst(st.param[k]) + (st.param[k] !== std.param[k] ? ` (standard ${tallTekst(std.param[k])})` : '') }
+    ], paramRekkefolge(st));
+
+    if (D.periode === 'live') return visDetaljLive(id, st);
+    const boks = $('#s-melding');
+    try {
+      melding(boks, 'Henter backtesten …');
+      const d = await lastDetalj(id);
+      if (G.detalj.id !== id || D.periode === 'live') return;
+      melding(boks, '');
+      visDetaljBacktest(id, st, d);
+    } catch (e) {
+      melding(boks, 'Backtesten for denne strategien er ikke kjørt ennå. Den kjøres én gang i døgnet. Velg «Live» for papirhandelen.');
+      $('#s-fliser').textContent = '';
+    }
+  }
+
+  function detaljFliser(s, start, live) {
+    const f = $('#s-fliser');
+    f.textContent = '';
+    flis(f, 'Resultat', pst(s.avkastning), usdF(s.sluttverdi - start) + (live ? ' med kurser nå' : ''), kl(s.avkastning));
+    flis(f, 'Kjøp og hold', pst(s.refAvkastning), 'like mye i hver mynt', kl(s.refAvkastning));
+    flis(f, 'Mot kjøp og hold', ok(s.refAvkastning) ? poeng(s.avkastning - s.refAvkastning) + ' poeng' : '–', 'prosentpoeng bedre eller dårligere', kl(s.avkastning - s.refAvkastning));
+    flis(f, 'Lukkede handler', String(s.handler), s.handler ? `${pstU(s.treff, 0)} med gevinst` : 'Ingen ennå');
+    flis(f, 'Gebyrer', usd(s.gebyr), pstU(s.gebyr / start, 1) + ' av startkapitalen');
+    flis(f, 'Største fall', pstU(s.maksNedgang, 1), s.nodstopp ? `Nødstoppen (${pstU(G.cfg.risiko.maksNedgang, 0)}) ville slått inn ${dato(s.nodstopp)}` : 'fra toppen');
+    flis(f, 'Gevinst / tap', profitt(s), 'over 1 betyr mer vunnet enn tapt');
+    flis(f, 'Snitt gevinst', s.vunnet ? usd(s.snittGevinst) : '–', null, s.vunnet ? 'pluss' : '');
+    flis(f, 'Snitt tap', s.tapt ? usd(-s.snittTap) : '–', null, s.tapt ? 'minus' : '');
+    flis(f, 'Snitt holdetid', s.handler ? varighet(s.snittHoldMin) : '–');
+    flis(f, 'Åpne posisjoner', String(s.aapne || 0), live ? 'nå' : 'ved slutten');
+    flis(f, 'Sluttverdi', usd(s.sluttverdi), `startet med ${usd(start, 0)}`);
+  }
+
+  function detaljGraf(kurve, start, under) {
+    $('#s-graf-under').textContent = under;
+    if (!G.grafer.sVerdi) G.grafer.sVerdi = GRAF.lag($('#graf-s-verdi'), { hoyde: 280, navn: 'Verdiutvikling for strategien og kjøp og hold', yFormat: usdAkse, tom: 'Ingen data ennå' });
+    G.grafer.sVerdi.sett({
+      serier: [
+        { navn: 'Strategien', type: 'linje', farge: '--graf-linje', data: kurve.map(p => [p[0], p[1]]), flate: true, endeTekst: v => nf(0).format(v) },
+        { navn: 'Kjøp og hold', type: 'linje', farge: '--graf-ref', data: kurve.map(p => [p[0], p[2]]), endeTekst: v => nf(0).format(v) }
+      ],
+      referanser: [{ verdi: start, navn: 'Start' }]
+    });
+  }
+
+  function detaljMynt(perMynt) {
+    tabell($('#tab-s-mynt'), [
+      { navn: 'Mynt', verdi: sym => basis(sym) },
+      { navn: 'Handler', tall: true, verdi: sym => String((perMynt[sym] || {}).handler || 0) },
+      { navn: 'Treff', tall: true, verdi: sym => { const m = perMynt[sym]; return m && m.handler ? pstU(m.vunnet / m.handler, 0) : '–'; } },
+      { navn: 'Resultat', tall: true, verdi: sym => usdF((perMynt[sym] || {}).resultat || 0), klasse: sym => kl((perMynt[sym] || {}).resultat || 0) },
+      { navn: 'Gebyrer', tall: true, verdi: sym => usd((perMynt[sym] || {}).gebyr || 0) }
+    ], mynter());
+  }
+
+  function detaljHandler(handler, totalt) {
+    const D = G.detalj;
+    const rader = handler.slice().reverse();
+    $('#s-handler-tittel').textContent = totalt > handler.length ? `Handlene (de siste ${handler.length} av ${totalt} ordre)` : `Handlene (${handler.length} ordre)`;
+    tabell($('#tab-s-handler'), handelKolonner(), rader.slice(0, D.vis), 'Ingen handler i perioden.');
+    const flere = $('#s-flere');
+    flere.hidden = rader.length <= D.vis;
+    flere.textContent = `Vis flere (${rader.length - D.vis} til)`;
+    G.detaljHandler = handler;
+  }
+
+  async function detaljKurs(handler, valgLys, fra, under, egenPos) {
+    const D = G.detalj;
+    segment($('#s-kurs-velger'), myntValg(), D.mynt, s => { D.mynt = s; visDetalj(); });
+    $('#s-kurs-under').textContent = under;
+    if (!G.grafer.sKurs) G.grafer.sKurs = GRAF.lag($('#graf-s-kurs'), { hoyde: 320, navn: 'Kurs og handler', yFormat: v => M.prisTekst(v) });
+    try {
+      let data;
+      if (valgLys.live) data = await kursData(D.mynt, valgLys.iv, handler, egenPos);
+      else {
+        const lys = await hentHistorikk(D.mynt, valgLys.iv, fra, valgLys.til);
+        const c = lys.map(x => x.c), e = M.ema(c, 20);
+        let mine = handler.filter(h => h.symbol === D.mynt);
+        if (mine.length > 300) mine = mine.slice(-300);
+        data = {
+          serier: [
+            { navn: `${basis(D.mynt)}/USDT (${valgLys.iv === '1d' ? 'døgn' : '4 timer'})`, type: 'lys', farge: '--graf-opp', data: lys },
+            { navn: 'EMA 20', type: 'linje', farge: '--graf-ref', data: lys.map((x, i) => [x.t, e[i]]) }
+          ],
+          markorer: mine.map(h => ({ t: h.tid, verdi: h.pris, type: h.side, tekst: handelTekst(h) }))
+        };
+      }
+      if (D.mynt === G.detalj.mynt) G.grafer.sKurs.sett(data);
+    } catch (e) { G.grafer.sKurs.sett({ serier: [] }); }
+  }
+
+  function visDetaljBacktest(id, st, d) {
+    const D = G.detalj, P = d.perioder[D.periode];
+    if (!P) { melding($('#s-melding'), 'Mangler denne perioden i backtesten.'); return; }
+    $('#s-signaler-kort').hidden = true;
+    const start = G.oversikt ? G.oversikt.startkapital : G.cfg.startkapital;
+    detaljFliser(P.stat, start, false);
+    $('#s-graf-tittel').textContent = `Verdiutvikling siste ${D.periode} dager`;
+    detaljGraf(P.kurve, start, `Backtest ${dato(P.fra)}–${dato(P.til)} med ${usd(start, 0)} fiktive penger, gebyrer og slure. Nødstoppen er slått av, så hele perioden vises.`);
+    detaljMynt(P.perMynt);
+    const handler = P.handler.map(r => Object.fromEntries(P.kolonner.map((k, i) => [k, r[i]])));
+    detaljHandler(handler, P.antallHandler || handler.length);
+    const iv = +D.periode <= 90 ? '4h' : '1d';
+    const mine = handler.filter(h => h.symbol === D.mynt).length;
+    detaljKurs(handler, { iv, til: P.til }, P.fra,
+      `Kursen i perioden med strategiens kjøp (▲) og salg (▼) i ${basis(D.mynt)}${mine > 300 ? ' (de siste 300)' : ''}. Hold over et punkt for detaljer.`);
+  }
+
+  function visDetaljLive(id, st) {
+    const L = liveStrat(id);
+    melding($('#s-melding'), L ? '' : (G.cfg.modus === 'papir' ? 'Papirhandelen for denne strategien har ikke startet ennå.' : 'Strategien handler ikke nå (bare de aktive handler mot Binance).'));
+    $('#s-graf-tittel').textContent = 'Verdiutvikling i papirhandelen';
+    const sigKort = $('#s-signaler-kort');
+    sigKort.hidden = !L;
+    if (!L) { $('#s-fliser').textContent = ''; detaljGraf([], G.cfg.startkapital, ''); detaljMynt({}); detaljHandler([], 0); return; }
+    const s = liveStat(id);
+    const start = L.konto.startkapital;
+    detaljFliser(s, start, true);
+    const kurve = liveKurve(id);
+    const v = liveVerdi(id), ref = G.tilstand.referanse ? M.referanseVerdi(G.tilstand.referanse, priser()) : null;
+    if (kurve.length && G.live[mynter()[0]]) kurve.push([Date.now(), v, ref]);
+    detaljGraf(kurve, start, `Papirhandel siden ${tid(L.start)} med ${usd(start, 0)} fiktive penger, mot kjøp og hold fra samme tid.`);
+    tabell($('#tab-s-signaler'), [
+      { navn: 'Mynt', verdi: sym => basis(sym) },
+      { navn: 'Status', klasse: () => 'grunn', verdi: sym => (L.signaler[sym] ? L.signaler[sym].status : 'Venter på første kjøring.') },
+      { navn: 'Eier', tall: true, verdi: sym => { const p = L.konto.posisjoner[sym]; return p ? `${antall(p.antall)} ${basis(sym)}` : '–'; } },
+      { navn: 'Resultat', tall: true, verdi: sym => { const p = L.konto.posisjoner[sym]; if (!p) return ''; const i = posisjonInfo(p, sym); return `${usdF(i.res)} (${pst(i.resPst)})`; }, klasse: sym => { const p = L.konto.posisjoner[sym]; return p ? kl(posisjonInfo(p, sym).res) : ''; } },
+      { navn: 'Stopp', tall: true, verdi: sym => { const p = L.konto.posisjoner[sym]; return p ? pris(p.stopp) : ''; } },
+      { navn: 'Kursmål', tall: true, verdi: sym => { const p = L.konto.posisjoner[sym]; return p && p.mal ? pris(p.mal) : ''; } }
+    ], mynter());
+    const handler = G.handler[id] || [];
+    detaljMynt(M.perMynt(handler));
+    detaljHandler(handler, handler.length);
+    detaljKurs(handler, { live: true, iv: st.intervall }, 0, `Siste dager på ${IV_NAVN[st.intervall]}-lys, med strategiens handler i papirhandelen.`, L.konto.posisjoner[G.detalj.mynt]);
+  }
+
   // ---------- Handler ----------
 
+  function fyllHandlerVelger() {
+    const v = $('#handler-velger');
+    const verdi = G.handlerValg;
+    v.textContent = '';
+    const o = el('option', null, 'Alle aktive strategier');
+    o.value = 'aktive';
+    v.append(o);
+    for (const iv of M.INTERVALLER) {
+      const g = el('optgroup');
+      g.label = IV_NAVN[iv] + ' lys';
+      for (const id of M.strategiIder().filter(x => x.endsWith('-' + iv))) {
+        const x = el('option', null, (aktive().includes(id) ? '★ ' : '') + M.lagStrategi(id).navn);
+        x.value = id;
+        g.append(x);
+      }
+      v.append(g);
+    }
+    v.value = verdi;
+  }
+
   function visHandler() {
-    const T = G.tilstand;
-    const start = T ? T.konto.startkapital : G.cfg.startkapital;
-    const st = M.statistikk(G.handler, G.kurve.length ? G.kurve : [[0, start, start]], start);
+    fyllHandlerVelger();
+    const ids = G.handlerValg === 'aktive' ? aktive() : [G.handlerValg];
+    const flere = ids.length > 1;
+    const handler = [].concat(...ids.map(liveHandler)).sort((a, b) => a.tid - b.tid);
+    const start = ids.length * G.cfg.startkapital;
+    const kurve = flere ? portefoljeKurve(ids) : liveKurve(ids[0] || '');
+    const st = M.statistikk(handler, kurve.length ? kurve : [[0, start, start]], start || 1);
     const f = $('#handler-fliser');
     f.textContent = '';
     flis(f, 'Lukkede handler', String(st.handler), `${st.vunnet} med gevinst, ${st.tapt} med tap`);
     flis(f, 'Treffprosent', st.handler ? pstU(st.treff, 0) : '–');
     flis(f, 'Snitt gevinst', st.vunnet ? usd(st.snittGevinst) : '–', null, st.vunnet ? 'pluss' : '');
     flis(f, 'Snitt tap', st.tapt ? usd(-st.snittTap) : '–', null, st.tapt ? 'minus' : '');
-    flis(f, 'Gebyrer totalt', usd(st.gebyr), `${G.handler.length} ordre`);
+    flis(f, 'Gebyrer totalt', usd(st.gebyr), `${handler.length} ordre`);
     flis(f, 'Snitt holdetid', st.handler ? varighet(st.snittHoldMin) : '–');
 
-    const pos = T ? Object.values(T.konto.posisjoner) : [];
-    tabell($('#tab-posisjoner'), [
+    const pos = [];
+    for (const id of ids) { const L = liveStrat(id); if (L) for (const p of Object.values(L.konto.posisjoner)) pos.push(Object.assign({ s: id }, p)); }
+    const stratKol = flere ? [{ navn: 'Strategi', lag: p => navnLenke(p.s) }] : [];
+    tabell($('#tab-posisjoner'), stratKol.concat([
       { navn: 'Mynt', verdi: p => basis(p.symbol) },
       { navn: 'Antall', tall: true, verdi: p => antall(p.antall) },
       { navn: 'Kjøpt til', tall: true, verdi: p => pris(p.inngang) },
@@ -412,10 +870,10 @@
       { navn: 'Kursmål', tall: true, verdi: p => (p.mal ? pris(p.mal) : '–') },
       { navn: 'Kjøpt', verdi: p => tid(p.tid) },
       { navn: 'Grunn', klasse: () => 'grunn', verdi: p => p.grunn || '' }
-    ], pos, 'Ingen åpne posisjoner. Boten venter på signal.');
+    ]), pos, ids.length ? 'Ingen åpne posisjoner. Strategiene venter på signal.' : 'Ingen aktive strategier.');
 
-    const rader = G.handler.slice().reverse();
-    tabell($('#tab-handler'), handelKolonner(), rader, 'Ingen handler ennå.');
+    G.handlerRader = handler;
+    tabell($('#tab-handler'), stratKol.concat(handelKolonner()), handler.slice().reverse().slice(0, 1000), 'Ingen handler ennå.');
   }
 
   function handelKolonner() {
@@ -427,43 +885,67 @@
       { navn: 'Antall', tall: true, verdi: h => antall(h.antall) },
       { navn: 'Beløp', tall: true, verdi: h => usd(h.verdi) },
       { navn: 'Gebyr', tall: true, verdi: h => usd(h.gebyr, 3) },
-      { navn: 'Resultat', tall: true, verdi: h => (h.resultat != null ? `${usdF(h.resultat)} (${pst(h.resultatPst)})` : ''), klasse: h => kl(h.resultat || 0) },
+      { navn: 'Resultat', tall: true, verdi: h => (h.resultat != null ? `${usdF(h.resultat)} (${pst(h.resultatPst)})` : ''), klasse: h => kl(h.resultatPst || 0) },
       { navn: 'Holdt', tall: true, verdi: h => (h.holdtMin != null ? varighet(h.holdtMin) : '') },
       { navn: 'Grunn', klasse: () => 'grunn', verdi: h => h.grunn || '' }
     ];
   }
 
-  function lastNedCsv() {
-    const kol = ['tid', 'mynt', 'handel', 'pris', 'antall', 'belop_usd', 'gebyr_usd', 'resultat_usd', 'grunn'];
+  function lastNedCsv(handler, filnavn) {
+    const kol = ['tid', 'strategi', 'mynt', 'handel', 'pris', 'antall', 'belop_usd', 'gebyr_usd', 'resultat_usd', 'grunn'];
     const linjer = [kol.join(';')];
-    for (const h of G.handler) {
-      linjer.push([new Date(h.tid).toISOString(), h.symbol, h.side, h.pris, h.antall, h.verdi.toFixed(2), h.gebyr.toFixed(4),
-        h.resultat != null ? h.resultat.toFixed(2) : '', '"' + String(h.grunn || '').replace(/"/g, '""') + '"'].join(';'));
+    for (const h of handler) {
+      linjer.push([new Date(h.tid).toISOString(), h.s || '', h.symbol, h.side, h.pris, h.antall, (+h.verdi).toFixed(2), (+h.gebyr).toFixed(4),
+        h.resultat != null ? (+h.resultat).toFixed(2) : '', '"' + String(h.grunn || '').replace(/"/g, '""') + '"'].join(';'));
     }
     const a = el('a');
     a.href = URL.createObjectURL(new Blob([linjer.join('\n')], { type: 'text/csv' }));
-    a.download = 'trading-handler.csv';
+    a.download = filnavn;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
   // ---------- Test strategi ----------
 
-  function fyllTestSkjema(cfg) {
+  // Strategiens egne innstillinger først, så de felles (stopp, kursmål, tidsgrense).
+  function paramRekkefolge(st) {
+    const egne = Object.keys(M.FAMILIER[st.familie].param);
+    return egne.concat(Object.keys(st.param).filter(k => !egne.includes(k)));
+  }
+
+  function testId() { const f = $('#test-skjema'); return `${f.familie.value}-${f.intervall.value}`; }
+
+  function fyllTestParam(id, cfg) {
+    const st = M.lagStrategi(id, cfg.overstyr);
+    const fs = $('#test-param');
+    for (const x of [...fs.querySelectorAll('label')]) x.remove();
+    for (const k of paramRekkefolge(st)) {
+      const v = st.param[k];
+      const l = el('label', null, PARAM_NAVN[k] || k);
+      const i = el('input');
+      i.type = 'number'; i.name = 'p-' + k; i.value = v; i.inputMode = 'decimal';
+      i.step = Number.isInteger(v) && v >= 1 ? '1' : v < 0.2 ? '0.005' : '0.1';
+      i.min = '0';
+      l.append(i);
+      fs.append(l);
+    }
+    $('#test-kort').textContent = st.kort;
+  }
+
+  function fyllTestSkjema(cfg, id) {
     const f = $('#test-skjema');
-    const s = cfg.strategi, r = cfg.risiko;
-    f.intervall.value = s.intervall;
+    const fam = $('#test-familie');
+    if (!fam.options.length) {
+      for (const [k, v] of Object.entries(M.FAMILIER)) { const o = el('option', null, v.navn); o.value = k; fam.append(o); }
+    }
+    const st = M.lagStrategi(id || aktive()[0] || 'tilbaketrekk-1h');
+    f.familie.value = st.familie;
+    f.intervall.value = st.intervall;
     f.startkapital.value = cfg.startkapital;
-    f.tilbaketrekk.checked = s.tilbaketrekk;
-    f.utbrudd.checked = s.utbrudd;
-    f.bunnkjop.checked = s.bunnkjop;
-    f.rsiKjop.value = s.rsiKjop;
-    f.stoppAtr.value = s.stoppAtr;
-    f.malAtr.value = s.malAtr;
-    f.trailAtr.value = s.trailAtr;
-    f.maksTimer.value = s.maksTimer;
+    const r = cfg.risiko;
     f.risiko.value = +(r.risikoPerHandel * 100).toFixed(2);
     f.maksAndel.value = Math.round(r.maksAndelPerMynt * 100);
+    f.maksNedgang.value = 0;
     f.gebyr.value = +(cfg.gebyr.taker * 100).toFixed(3);
     f.bnbRabatt.checked = cfg.gebyr.bnbRabatt;
     const b = $('#test-mynter');
@@ -475,49 +957,56 @@
       l.append(i, document.createTextNode(basis(sym)));
       b.append(l);
     }
+    fyllTestParam(st.id, cfg);
   }
 
   function cfgFraSkjema() {
     const f = $('#test-skjema');
-    const tallV = (n, std) => { const v = parseFloat(String(f[n].value).replace(',', '.')); return isFinite(v) ? v : std; };
-    const g = tallV('gebyr', 0.1) / 100;
-    return M.medStandard(M.flett(G.cfg, {
-      startkapital: tallV('startkapital', 1000),
+    const tallV = (el2, std) => { const v = parseFloat(String(el2.value).replace(',', '.')); return isFinite(v) ? v : std; };
+    const g = tallV(f.gebyr, 0.1) / 100;
+    const id = testId();
+    const std = M.lagStrategi(id);
+    const egne = {};
+    for (const i of f.querySelectorAll('#test-param input')) {
+      const k = i.name.slice(2), v = tallV(i, std.param[k]);
+      if (v !== std.param[k]) egne[k] = v;
+    }
+    const cfg = M.medStandard(M.flett(G.cfg, {
+      startkapital: tallV(f.startkapital, 1000),
       mynter: [...f.querySelectorAll('input[name=mynt]:checked')].map(i => i.value),
-      strategi: {
-        intervall: f.intervall.value, tilbaketrekk: f.tilbaketrekk.checked, utbrudd: f.utbrudd.checked, bunnkjop: f.bunnkjop.checked,
-        rsiKjop: tallV('rsiKjop', 40), stoppAtr: tallV('stoppAtr', 2), malAtr: tallV('malAtr', 4), trailAtr: tallV('trailAtr', 2.5), maksTimer: tallV('maksTimer', 24)
-      },
-      risiko: { risikoPerHandel: tallV('risiko', 1) / 100, maksAndelPerMynt: tallV('maksAndel', 30) / 100 },
+      overstyr: { [id]: egne },
+      risiko: { risikoPerHandel: tallV(f.risiko, 1) / 100, maksAndelPerMynt: tallV(f.maksAndel, 30) / 100, maksNedgang: tallV(f.maksNedgang, 0) / 100 },
       gebyr: { taker: g, maker: g, bnbRabatt: f.bnbRabatt.checked }
     }));
+    cfg.overstyr = { [id]: egne };
+    return { cfg, id, egne, strat: M.lagStrategi(id, cfg.overstyr) };
   }
 
   async function kjorTest(e) {
     e.preventDefault();
-    const cfg = cfgFraSkjema();
+    const { cfg, id, egne, strat: st } = cfgFraSkjema();
     const fram = $('#test-framdrift');
     const knapp = $('#test-kjor');
     if (!cfg.mynter.length) { fram.textContent = 'Velg minst én mynt.'; return; }
     let dager = +$('#test-skjema').dager.value;
-    const iv = cfg.strategi.intervall, ivMs = M.INTERVALL_MS[iv];
+    const ivMs = st.ivMs;
     let notat = '';
-    if (iv === '15m' && dager > 90) { dager = 90; notat = ' (15-minutters lys: høyst 90 dager)'; }
+    if (st.intervall === '15m' && dager > 90) { dager = 90; notat = ' (15-minutters lys: høyst 90 dager her. Backtestene under «Strategier» har hele året.)'; }
     knapp.disabled = true;
     try {
       const til = Math.floor(Date.now() / ivMs) * ivMs;
       const fra = til - dager * 864e5;
-      const oppvarming = (cfg.strategi.emaTrend + 60) * ivMs;
+      const oppvarming = 300 * ivMs;
       const data = {};
       for (const sym of cfg.mynter) {
         fram.textContent = `Henter ${basis(sym)} …`;
-        data[sym] = await hentHistorikk(sym, iv, fra - oppvarming, til, n => { fram.textContent = `Henter ${basis(sym)}: ${n} lys …`; });
+        data[sym] = await hentHistorikk(sym, st.intervall, fra - oppvarming, til, n => { fram.textContent = `Henter ${basis(sym)}: ${n} lys …`; });
       }
       fram.textContent = 'Regner …';
       await new Promise(r => setTimeout(r, 30));
-      const r = M.backtest(data, cfg, { fra, filtre: await hentFiltre() });
-      visTestResultat(r, cfg, data, fra);
-      fram.textContent = `Ferdig: ${dager} dager${notat}.`;
+      const r = M.backtest(data, cfg, st, { fra, filtre: await hentFiltre() });
+      visTestResultat(r, cfg, data, fra, id, egne);
+      fram.textContent = `Ferdig: ${stratNavn(id)}, ${dager} dager${notat}.`;
     } catch (err) {
       fram.textContent = 'Klarte ikke å hente kurser fra Binance: ' + err.message;
     } finally {
@@ -525,7 +1014,7 @@
     }
   }
 
-  function visTestResultat(r, cfg, data, fra) {
+  function visTestResultat(r, cfg, data, fra, id, egne) {
     $('#test-resultat').hidden = false;
     const s = r.stat;
     const f = $('#test-fliser');
@@ -534,8 +1023,8 @@
     flis(f, 'Kjøp og hold', pst(s.refAvkastning), 'samme mynter, samme periode', kl(s.refAvkastning));
     flis(f, 'Lukkede handler', String(s.handler), s.handler ? `${pstU(s.treff, 0)} med gevinst` : '');
     flis(f, 'Gebyrer', usd(s.gebyr), pstU(s.gebyr / cfg.startkapital, 1) + ' av startkapitalen');
-    flis(f, 'Største fall', pstU(s.maksNedgang, 1), 'fra toppen');
-    flis(f, 'Gevinst / tap', s.handler && ok(s.profittfaktor) ? nf(2).format(s.profittfaktor) : '–', 'over 1 betyr mer vunnet enn tapt');
+    flis(f, 'Største fall', pstU(s.maksNedgang, 1), r.konto.nodstopp ? `nødstopp ${dato(r.konto.nodstopp.tid)}` : 'fra toppen');
+    flis(f, 'Gevinst / tap', profitt(s), 'over 1 betyr mer vunnet enn tapt');
 
     if (!G.grafer.test) G.grafer.test = GRAF.lag($('#graf-test'), { hoyde: 280, navn: 'Verdiutvikling i testen', yFormat: usdAkse });
     const steg = Math.max(1, Math.floor(r.kurve.length / 1500));
@@ -567,7 +1056,7 @@
       { navn: 'Kursendring', tall: true, verdi: m => pst(m.kurs), klasse: m => kl(m.kurs) }
     ], perMynt);
 
-    const utdrag = { strategi: cfg.strategi, risiko: cfg.risiko, gebyr: cfg.gebyr };
+    const utdrag = { overstyr: Object.keys(egne).length ? { [id]: egne } : {}, risiko: cfg.risiko, gebyr: cfg.gebyr };
     $('#test-json').textContent = JSON.stringify(utdrag, null, 2);
     tabell($('#tab-test-handler'), handelKolonner(), r.handler.slice().reverse().slice(0, 300), 'Strategien fant ingen handler i perioden.');
   }
@@ -591,10 +1080,10 @@
     $('#selv-verdi').textContent = usd(verdi);
     const e = $('#selv-endring');
     e.textContent = `${usdF(verdi - k.startkapital)} (${pst(verdi / k.startkapital - 1)}) · gebyrer betalt ${usd(k.gebyrTotalt)}`;
-    e.className = 'helt-endring ' + kl(verdi - k.startkapital);
+    e.className = 'helt-endring ' + kl(verdi / k.startkapital - 1);
 
     const sym = G.selvMynt;
-    segment($('#selv-velger'), sym, s => { G.selvMynt = s; visSelv(); });
+    segment($('#selv-velger'), myntValg(), sym, s => { G.selvMynt = s; visSelv(); });
     const l = G.live[sym] || {};
     $('#selv-ask').textContent = prisPresis(l.tilbud, sym);
     $('#selv-bid').textContent = prisPresis(l.bud, sym);
@@ -618,7 +1107,7 @@
     if (!G.grafer.selv) G.grafer.selv = GRAF.lag($('#graf-selv'), { hoyde: 280, navn: 'Kursgraf', yFormat: v => M.prisTekst(v) });
     try {
       const pos = d.konto.posisjoner[G.selvMynt];
-      G.grafer.selv.sett(await kursData(G.selvMynt, d.handler, pos ? { inngang: pos.inngang } : null));
+      G.grafer.selv.sett(await kursData(G.selvMynt, '1h', d.handler, pos ? { inngang: pos.inngang } : null));
     } catch (e) { G.grafer.selv.sett({ serier: [] }); }
   }
 
@@ -686,76 +1175,89 @@
     } catch (e) { alert('Fikk ikke kursen fra Binance. Prøv igjen.'); }
   }
 
-  // ---------- Om boten ----------
+  // ---------- Om ----------
 
   function visOm() {
     const c = G.cfg, r = c.risiko;
-    const s = Object.fromEntries(Object.entries(c.strategi).map(([k, v]) => [k, typeof v === 'number' ? String(v).replace('.', ',') : v]));
-    const b = $('#om-strategi');
+    const b = $('#om-tekst');
     b.textContent = '';
     const p = t => b.append(el('p', null, t));
-    const ul = (linjer) => { const u = el('ul'); for (const l of linjer) u.append(el('li', null, l)); b.append(u); };
-    p(`Boten handler ${mynter().map(basis).join(', ')} mot USDT på spotmarkedet (ingen belåning, ingen shorting). ` +
-      `Den ser på ${s.intervall}-lys og vurderer hvert nytt lys når det er lukket.`);
-    const kjop = [];
-    if (s.tilbaketrekk) kjop.push(`Tilbaketrekk i opptrend: kursen er over EMA ${s.emaTrend}, EMA ${s.emaRask} er over EMA ${s.emaSakte}, RSI har vært under ${s.rsiKjop} de siste ${s.rsiVindu} lysene og krysser nå over ${s.rsiBekreft}.`);
-    if (s.utbrudd) kjop.push(`Utbrudd: kursen lukker over toppen de siste ${s.utbruddLengde} lysene med minst ${s.volumFaktor} ganger vanlig volum.`);
-    if (s.bunnkjop) kjop.push(`Oversolgt: kursen lukker under Bollinger-båndet med RSI under ${s.rsiBunn}.`);
-    kjop.push(`Kjøpet droppes hvis forventet gevinst er mindre enn ${s.minMalVsKost} ganger det en runde koster i gebyr og slure (${pstU(M.rundeKost(c), 2)}).`);
-    b.append(el('h3', null, 'Kjøp'));
-    ul(kjop);
-    b.append(el('h3', null, 'Salg'));
+    const ul = linjer => { const u = el('ul'); for (const l of linjer) u.append(el('li', null, l)); b.append(u); };
+    p(`Boten handler ${mynter().map(basis).join(', ')} mot USDT på spotmarkedet til Binance (ingen belåning, ingen shorting). ` +
+      `Det finnes ${M.strategiIder().length} strategier: ${Object.keys(M.FAMILIER).length} typer, hver på 15-minutters, 1-times og 4-timers lys.`);
+    b.append(el('h3', null, 'Papirhandel og backtest'));
     ul([
-      `Stopp-tap ${s.stoppAtr} × ATR under kjøpskursen, lagt inn med en gang.`,
-      c.strategi.malAtr ? `Kursmål ${s.malAtr} × ATR over kjøpskursen.` : 'Ingen fast kursmål.',
-      `Når kursen har steget like mye som avstanden til stoppen, flyttes stoppen til der gevinsten dekker gebyrene, og deretter følger den ${s.trailAtr} × ATR under toppen.`,
-      c.strategi.maksTimer ? `Posisjonen selges senest etter ${s.maksTimer} timer (dagshandel).` : 'Ingen tidsgrense.'
+      `Hver strategi har sin egen konto med ${usd(c.startkapital, 0)} fiktive penger og handler for seg selv hvert kvarter, med ekte kurser fra Binance.`,
+      'Én gang i døgnet testes alle strategiene på de siste 90, 180 og 365 dagene (backtest). Hver periode starter med ny konto.',
+      'I backtesten skjer kjøpet på åpningen av lyset etter signalet. Stopp og kursmål sjekkes mot høyeste og laveste kurs i lyset (stoppen først hvis begge ble truffet).',
+      `Nødstoppen er slått av i sammenligningen, så man ser hele perioden. Med ekte penger stopper boten nye kjøp når verdien har falt ${pstU(r.maksNedgang, 0)} fra toppen. Tabellene viser når det ville skjedd.`,
+      '«Min portefølje» er strategiene du har stjernemerket. Valget lagres i denne nettleseren. Mot Binance handler bare strategiene i «aktive» i innstillingene.'
     ]);
-    b.append(el('h3', null, 'Risiko'));
+    b.append(el('h3', null, 'Felles for alle strategiene'));
     ul([
-      `Hver handel risikerer høyst ${pstU(r.risikoPerHandel, 1)} av verdien (inkludert gebyrer), og høyst ${pstU(r.maksAndelPerMynt, 0)} av verdien i én mynt.`,
-      `Ingen nye kjøp resten av dagen hvis verdien faller ${pstU(r.dagligTapsgrense, 0)} fra dagens start.`,
-      `Nødstopp hvis verdien faller ${pstU(r.maksNedgang, 0)} fra toppen: ingen nye kjøp før boten nullstilles.`,
-      `${r.pauseEtterTapTimer} timers pause i en mynt etter en tapshandel.`
+      'Stopp-tap legges inn med en gang, et antall ATR (gjennomsnittlig svingning) under kjøpet. Noen har også kursmål eller glidende stopp.',
+      `Kjøpet droppes hvis forventet gevinst er for liten mot det en runde koster i gebyr og slure (${pstU(M.rundeKost(c), 2)}).`,
+      `Hver handel risikerer høyst ${pstU(r.risikoPerHandel, 1)} av verdien (inkludert gebyrer), og høyst ${pstU(r.maksAndelPerMynt, 0)} av verdien ligger i én mynt.`,
+      `Ingen nye kjøp resten av dagen hvis verdien faller ${pstU(r.dagligTapsgrense, 0)} fra dagens start, og ${r.pauseEtterTapTimer} timers pause i en mynt etter en tapshandel.`,
+      'Korte handler selges senest etter 8, 24 eller 72 timer (15 min, 1 time, 4 timer), trendstrategier etter 24, 72 eller 240 timer.'
     ]);
     b.append(el('h3', null, 'Gebyrer'));
     ul([
       `Binance spot: ${pstU(c.gebyr.taker, 3)} per handel${c.gebyr.bnbRabatt ? ', med 25 % rabatt fordi gebyret betales med BNB' : ''}. Ved kjøp trekkes gebyret i mynten, ved salg i USDT, slik Binance gjør.`,
       `Markedsordre fylles til beste salgskurs ved kjøp og beste kjøpskurs ved salg, pluss ${pstU(c.slure, 2)} slure.`,
-      'Backtesten over siste år viste at 15-minutters lys tapte mest på gebyrer. Derfor er 1-times lys standard: færre handler, større bevegelser per handel.'
+      'Strategier med mange små handler taper mest på gebyrene. Det ser man tydelig på 15-minutters lys.'
     ]);
+    tabell($('#tab-familier'), [
+      { navn: 'Strategi', verdi: k => M.FAMILIER[k].navn },
+      { navn: 'Type', verdi: k => M.FAMILIER[k].type },
+      { navn: 'Stil', verdi: k => STIL_NAVN[M.FAMILIER[k].stil] },
+      { navn: 'Hva den gjør', klasse: () => 'grunn', verdi: k => M.FAMILIER[k].kort },
+      { navn: 'Se', lag: k => { const d = el('span', 'lenker'); for (const iv of M.INTERVALLER) { const a = el('a', null, iv); a.href = `#strategi/${k}-${iv}`; d.append(a, document.createTextNode(' ')); } return d; } }
+    ], Object.keys(M.FAMILIER));
 
     const rader = [
       ['Modus', c.modus === 'papir' ? 'Papirhandel (fiktive penger)' : c.modus === 'testnet' ? 'Binance testbørs' : 'Ekte handel på Binance'],
-      ['Aktiv', c.aktiv ? 'Ja' : 'Nei (kjøper ikke)'],
-      ['Startkapital', usd(c.startkapital, 0)],
+      ['Kjøper', c.aktiv ? 'Ja' : 'Nei (pause)'],
+      ['Startkapital per strategi', usd(c.startkapital, 0)],
       ['Mynter', mynter().map(basis).join(', ')],
-      ['Lys', s.intervall],
-      ['Strategier', [s.tilbaketrekk && 'tilbaketrekk', s.utbrudd && 'utbrudd', s.bunnkjop && 'oversolgt'].filter(Boolean).join(', ')],
-      ['Stopp / kursmål / glidende', `${s.stoppAtr} / ${c.strategi.malAtr ? s.malAtr : '–'} / ${s.trailAtr} × ATR`],
-      ['Tidsgrense', c.strategi.maksTimer ? `${s.maksTimer} t` : '–'],
+      ['Aktive mot Binance', (c.aktive || []).map(stratNavn).join(', ') || '–'],
       ['Risiko per handel', pstU(r.risikoPerHandel, 1)],
+      ['Maks i én mynt', pstU(r.maksAndelPerMynt, 0)],
+      ['Nødstopp (ekte penger)', pstU(r.maksNedgang, 0)],
       ['Gebyr', pstU(c.gebyr.taker, 3) + (c.gebyr.bnbRabatt ? ' (BNB-rabatt)' : '')]
     ];
+    for (const [id, o] of Object.entries(c.overstyr || {})) {
+      if (Object.keys(o).length) rader.push([`Endret: ${stratNavn(id)}`, Object.entries(o).map(([k, v]) => `${PARAM_NAVN[k] || k} = ${tallTekst(v)}`).join(', ')]);
+    }
     if (G.cfgFil && JSON.stringify(G.cfgFil) !== JSON.stringify(G.cfg)) rader.push(['Merk', 'Innstillingene på GitHub er endret og tas i bruk ved neste kjøring.']);
-    tabell($('#tab-innstillinger'), [{ navn: 'Innstilling', verdi: x => x[0] }, { navn: 'Verdi', verdi: x => x[1] }], rader);
-    visLogg($('#logg-full'), 400);
+    tabell($('#tab-innstillinger'), [{ navn: 'Innstilling', verdi: x => x[0] }, { navn: 'Verdi', klasse: () => 'grunn', verdi: x => x[1] }], rader);
+    visLogg($('#logg-full'), 800);
   }
 
   // ---------- Faner og oppstart ----------
 
   function visFane() {
-    const navnet = (location.hash || '#oversikt').slice(1);
-    G.fane = ['oversikt', 'handler', 'test', 'selv', 'om'].includes(navnet) ? navnet : 'oversikt';
-    for (const s of document.querySelectorAll('.fane')) s.hidden = s.id !== 'fane-' + G.fane;
-    for (const a of document.querySelectorAll('.faner a')) {
-      if (a.dataset.fane === G.fane) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    const h = decodeURIComponent((location.hash || '#oversikt').slice(1));
+    let fane = h;
+    if (h.startsWith('strategi/')) {
+      fane = 'strategi';
+      const id = h.slice(9);
+      if (id !== G.detalj.id) { G.detalj = { id, periode: G.liste.periode, mynt: null, vis: 150 }; window.scrollTo(0, 0); }
     }
+    G.fane = ['oversikt', 'strategier', 'strategi', 'handler', 'test', 'selv', 'om'].includes(fane) ? fane : 'oversikt';
+    for (const s of document.querySelectorAll('.fane')) s.hidden = s.id !== 'fane-' + G.fane;
+    const nav = G.fane === 'strategi' ? 'strategier' : G.fane;
+    for (const a of document.querySelectorAll('.faner a')) {
+      if (a.dataset.fane === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    }
+    if (G.fane === 'test' && G.testValg) { fyllTestSkjema(G.cfg, G.testValg); G.testValg = null; }
     tegnFane();
   }
 
   function tegnFane() {
     if (G.fane === 'oversikt') visOversikt();
+    else if (G.fane === 'strategier') visStrategier();
+    else if (G.fane === 'strategi') visDetalj();
     else if (G.fane === 'handler') visHandler();
     else if (G.fane === 'selv') visSelv();
     else if (G.fane === 'om') visOm();
@@ -770,9 +1272,20 @@
         visOversikt();
       });
     }
-    $('#last-ned-csv').addEventListener('click', lastNedCsv);
+    $('#s-aktiver').addEventListener('click', () => { const id = G.detalj.id; settAktiv(id, !aktive().includes(id)); visDetalj(); });
+    $('#s-flere').addEventListener('click', () => { G.detalj.vis += 300; detaljHandler(G.detaljHandler || [], G.detaljHandler ? G.detaljHandler.length : 0); });
+    $('#s-csv').addEventListener('click', () => lastNedCsv((G.detaljHandler || []).map(h => Object.assign({ s: G.detalj.id }, h)), `${G.detalj.id}-${G.detalj.periode}.csv`));
+    $('#s-test-lenke').addEventListener('click', () => { G.testValg = G.detalj.id; });
+    $('#kopier-aktive').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('#aktive-json').textContent); $('#kopier-aktive').textContent = 'Kopiert'; } catch (e) { $('#kopier-aktive').textContent = 'Merk og kopier teksten'; }
+      setTimeout(() => { $('#kopier-aktive').textContent = 'Kopier'; }, 2000);
+    });
+    $('#handler-velger').addEventListener('change', e => { G.handlerValg = e.target.value; visHandler(); });
+    $('#last-ned-csv').addEventListener('click', () => lastNedCsv(G.handlerRader || [], 'trading-handler.csv'));
     $('#test-skjema').addEventListener('submit', kjorTest);
-    $('#test-tilbakestill').addEventListener('click', () => fyllTestSkjema(G.cfgFil || G.cfg));
+    $('#test-familie').addEventListener('change', () => fyllTestParam(testId(), G.cfg));
+    $('#test-skjema').intervall.addEventListener('change', () => fyllTestParam(testId(), G.cfg));
+    $('#test-tilbakestill').addEventListener('click', () => fyllTestSkjema(G.cfgFil || G.cfg, testId()));
     $('#selv-kjop').addEventListener('click', () => selvKjop(0));
     $('#selv-belop').addEventListener('input', oppdaterSelvInfo);
     for (const b of document.querySelectorAll('#selv-kjop-snarvei button')) b.addEventListener('click', () => selvKjop(+b.dataset.andel));
@@ -786,20 +1299,24 @@
       if (confirm('Slette dine handler og starte på nytt med 1 000 USD?')) { localStorage.removeItem(SELV_NOKKEL); visSelv(); }
     });
     document.addEventListener('visibilitychange', () => { if (!document.hidden) oppfrisk(true); });
+    window.addEventListener('storage', e => { if (e.key === AKTIVE_NOKKEL) tegnFane(); });
   }
 
-  let sistBot = 0;
+  let sistBot = 0, sistOversikt = 0;
   async function oppfrisk(alt) {
     if (document.hidden) return;
-    if (alt || Date.now() - sistBot > 120000) { await lastBot(); sistBot = Date.now(); }
-    await hentLive();
-    tegnFane();
+    const jobber = [hentLive()];
+    if (alt || Date.now() - sistBot > 120000) { jobber.push(lastBot()); sistBot = Date.now(); }
+    if (alt || Date.now() - sistOversikt > 1800000) { jobber.push(lastOversikt()); sistOversikt = Date.now(); }
+    await Promise.all(jobber);
+    // Ikke tegn testen eller siden for en strategi på nytt hele tiden (der er det tunge grafer og lange tabeller).
+    if (G.fane !== 'test' && G.fane !== 'strategi') tegnFane();
   }
 
   async function start() {
     lyttere();
-    await Promise.all([lastBot(), hentLive()]);
-    sistBot = Date.now();
+    await Promise.all([lastBot(), hentLive(), lastOversikt()]);
+    sistBot = sistOversikt = Date.now();
     fyllTestSkjema(G.cfg);
     visFane();
     hentFiltre();

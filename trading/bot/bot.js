@@ -1,13 +1,14 @@
 #!/usr/bin/env node
-// Trading-boten. Én kjøring = én runde: hent kurser, sjekk stopp og kursmål, flytt stopper, se etter signaler,
-// handle, og lagre tilstanden i datamappen (tilstand.json, handler.json, kurve.json).
+// Trading-boten. Én kjøring = én runde for hver strategi: hent kurser, sjekk stopp og kursmål, flytt stopper,
+// se etter signaler, handle, og lagre tilstanden i datamappen (tilstand.json, handler.json, kurve.json).
+// I papirhandel kjører alle strategiene, hver med sin egen konto. Mot Binance kjører bare de i «aktive».
 //
 //   node trading/bot/bot.js <datamappe>              én runde (slik GitHub Actions kjører den hvert kvarter)
 //   node trading/bot/bot.js <datamappe> --nullstill   start på nytt med startkapitalen
 //   node trading/bot/bot.js <datamappe> --sloyfe      kjør hvert minutt (på egen maskin)
 //   node trading/bot/bot.js <datamappe> --server 8080 vis dashbordet lokalt på http://localhost:8080/trading/
 //
-// Modus (papir / testnet / live) og strategi står i trading/innstillinger.json.
+// Modus (papir / testnet / live), aktive strategier og risiko står i trading/innstillinger.json.
 'use strict';
 
 const fs = require('fs');
@@ -17,13 +18,15 @@ const marked = require('./marked.js');
 
 const TRADING = path.join(__dirname, '..');
 const INNSTILLINGER = process.env.TRADING_INNSTILLINGER || path.join(TRADING, 'innstillinger.json');
-const VERSJON = 1;
+const VERSJON = 2;
 
 function lesJson(fil, std) {
   try { return JSON.parse(fs.readFileSync(fil, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; return std; }
 }
-function skrivJson(fil, data) {
-  fs.writeFileSync(fil + '.tmp', JSON.stringify(data, null, fil.endsWith('tilstand.json') ? 1 : 0));
+// Tall rundes til 8 gjeldende siffer, så filene ikke blir unødig store.
+function skrivJson(fil, data, innrykk) {
+  const tekst = JSON.stringify(data, (k, v) => (typeof v === 'number' && !Number.isInteger(v) ? +v.toPrecision(8) : v), null, innrykk || 0);
+  fs.writeFileSync(fil + '.tmp', tekst);
   fs.renameSync(fil + '.tmp', fil);
 }
 const r2 = x => Math.round(x * 100) / 100;
@@ -35,25 +38,42 @@ function lagBors(cfg, markedKilde) {
   throw new Error(`Ukjent modus «${cfg.modus}» i innstillingene (papir, testnet eller live).`);
 }
 
-// Kurven: alle punkter de siste 3 døgnene, ett per time de siste 90 dagene, ett per døgn før det.
+// Kurven: alle punkter siste døgn, ett per time i 14 dager, ett per 4. time i 90 dager, så ett per døgn.
+// kurve = { t: [tider], ref: [kjøp og hold], s: { strategi: [verdier] } }, alle like lange.
 function komprimer(kurve, naa) {
-  const ut = [], sett = new Set();
-  for (let i = kurve.length - 1; i >= 0; i--) {
-    const p = kurve[i], alder = naa - p[0];
-    const noekkel = alder < 3 * 864e5 ? 'p' + p[0] : alder < 90 * 864e5 ? 't' + Math.floor(p[0] / 36e5) : 'd' + M.osloDato(p[0]);
-    if (sett.has(noekkel)) continue;
-    sett.add(noekkel);
-    ut.push(p);
+  const behold = [], sett = new Set();
+  for (let i = kurve.t.length - 1; i >= 0; i--) {
+    const t = kurve.t[i], alder = naa - t;
+    const n = alder < 864e5 ? 'p' + t : alder < 14 * 864e5 ? 't' + Math.floor(t / 36e5) :
+      alder < 90 * 864e5 ? 'f' + Math.floor(t / 144e5) : 'd' + M.osloDato(t);
+    if (sett.has(n)) continue;
+    sett.add(n);
+    behold.push(i);
   }
-  return ut.reverse();
+  behold.reverse();
+  const velg = a => behold.map(i => (a[i] === undefined ? null : a[i]));
+  const s = {};
+  for (const id of Object.keys(kurve.s)) s[id] = velg(kurve.s[id]);
+  return { t: velg(kurve.t), ref: velg(kurve.ref), s };
+}
+
+function nyStrategi(cfg, naa) {
+  const konto = M.nyKonto(cfg, naa);
+  delete konto.handler;
+  return { start: naa, konto, sistBehandlet: {}, signaler: {}, verdi: cfg.startkapital };
 }
 
 function nyTilstand(cfg, naa) {
   return {
     versjon: VERSJON, modus: cfg.modus, start: naa, oppdatert: null, runder: 0,
-    konto: (() => { const k = M.nyKonto(cfg, naa); delete k.handler; return k; })(),
-    referanse: null, startPriser: null, priser: {}, sistBehandlet: {}, signaler: {}, logg: []
+    referanse: null, startPriser: null, priser: {}, strategier: {}, logg: []
   };
+}
+
+// Strategiene som handler: alle i papirhandel, bare de aktive mot Binance.
+function strategierFor(cfg) {
+  if (cfg.modus === 'papir') return M.strategiIder();
+  return (cfg.aktive || []).filter(id => M.lagStrategi(id));
 }
 
 async function runde(mappe, valg = {}) {
@@ -62,40 +82,38 @@ async function runde(mappe, valg = {}) {
   const filer = { tilstand: path.join(mappe, 'tilstand.json'), handler: path.join(mappe, 'handler.json'), kurve: path.join(mappe, 'kurve.json') };
   fs.mkdirSync(mappe, { recursive: true });
 
-  let tilstand = lesJson(filer.tilstand, null);
-  let handler = lesJson(filer.handler, []);
-  let kurve = lesJson(filer.kurve, []);
-  const hendelser = [];
-  const si = (sym, type, tekst) => { hendelser.push({ tid: naa, sym, type, tekst }); console.log(`${sym || '-'} [${type}] ${tekst}`); };
-
   if (process.env.TRADING_BARE_PAPIR && cfg.modus !== 'papir') {
     console.log(`Modus er «${cfg.modus}». Her kjøres bare papirhandel (ekte handel kjøres på egen maskin), så ingenting gjøres.`);
     return { hoppetOver: true };
   }
-  if (tilstand && tilstand.modus !== cfg.modus && !valg.nullstill) {
+
+  let tilstand = lesJson(filer.tilstand, null);
+  let handler = lesJson(filer.handler, {});
+  let kurve = lesJson(filer.kurve, null);
+  const hendelser = [];
+  const si = (s, sym, type, tekst) => { hendelser.push({ tid: naa, s, sym, type, tekst }); if (!valg.stille) console.log(`${s || '-'} ${sym || '-'} [${type}] ${tekst}`); };
+
+  if (tilstand && tilstand.versjon === VERSJON && tilstand.modus !== cfg.modus && !valg.nullstill) {
     throw new Error(`Modus er endret fra ${tilstand.modus} til ${cfg.modus}. Kjør med --nullstill for å starte på nytt.`);
   }
-  if (!tilstand || valg.nullstill) {
+  if (!tilstand || valg.nullstill || tilstand.versjon !== VERSJON) {
+    const grunn = !tilstand || valg.nullstill ? '' : ' (ny versjon med mange strategier)';
     tilstand = nyTilstand(cfg, naa);
-    handler = []; kurve = [];
-    si(null, 'info', `Ny start i ${cfg.modus === 'papir' ? 'papirhandel' : cfg.modus} med ${cfg.startkapital} ${cfg.valuta}.`);
+    handler = {}; kurve = null;
+    si(null, null, 'info', `Ny start i ${cfg.modus === 'papir' ? 'papirhandel' : cfg.modus}${grunn}: ${cfg.startkapital} ${cfg.valuta} per strategi.`);
   }
-  const konto = tilstand.konto;
-  konto.handler = handler;
+  if (!kurve || !Array.isArray(kurve.t)) kurve = { t: [], ref: [], s: {} };
+
+  // I papirhandel sammenlignes strategiene over tid, så nødstoppen er slått av der (dashbordet viser når den ville slått inn).
+  const cfgRisiko = cfg.modus === 'papir' ? M.utenNodstopp(cfg) : cfg;
+  const ider = strategierFor(cfg);
+  if (!ider.length) throw new Error('Ingen strategier å kjøre. Sjekk «aktive» i innstillingene.');
+  for (const id of ider) if (!tilstand.strategier[id]) tilstand.strategier[id] = nyStrategi(cfg, naa);
 
   const syms = cfg.mynter;
-  const iv = cfg.strategi.intervall, ivMs = M.INTERVALL_MS[iv];
   const bors = valg.bors || lagBors(cfg, valg.marked);
   const kilde = valg.marked || marked;
   await bors.forbered(syms);
-
-  if (bors.saldo) {
-    const s = await bors.saldo();
-    const ny = { [cfg.valuta]: s[cfg.valuta] || 0 };
-    for (const sym of syms) ny[M.basis(sym)] = s[M.basis(sym)] || 0;
-    if (s.BNB) ny.BNB = s.BNB;
-    konto.saldo = ny;
-  }
 
   const priser = {};
   for (const sym of syms) priser[sym] = bors.pris(sym);
@@ -104,110 +122,147 @@ async function runde(mappe, valg = {}) {
     tilstand.referanse = M.referanse(tilstand.startPriser, cfg);
   }
 
-  const etterSalg = (sym, h) => {
-    if (h.resultat < 0 && cfg.risiko.pauseEtterTapTimer) konto.pause[sym] = naa + cfg.risiko.pauseEtterTapTimer * 36e5;
-    const fortegn = h.resultat >= 0 ? '+' : '';
-    si(sym, 'selg', `Solgte ${r8(h.antall)} til ${M.prisTekst(h.pris)} (${h.grunn}). Resultat ${fortegn}${r2(h.resultat)} USD etter gebyr på ${r2(h.gebyr)} USD.`);
+  // Lysene hentes én gang per mynt og intervall, og bare lukkede lys brukes.
+  const lysLager = {};
+  const hentLys = async (sym, iv) => {
+    const n = sym + iv;
+    if (!lysLager[n]) lysLager[n] = kilde.hentLys(sym, iv, { antall: 1000 }).then(l => l.filter(x => x.tSlutt < naa));
+    return lysLager[n];
   };
-  const selgNaa = async (sym, pos, grunn) => {
-    await bors.avbryt(sym, pos);
-    const fyll = await bors.selg(sym, pos.antall);
-    if (!fyll) { si(sym, 'advarsel', `Kunne ikke selge (for lite igjen etter avrunding).`); delete konto.posisjoner[sym]; return; }
-    etterSalg(sym, M.bokforSalg(konto, sym, fyll, grunn, naa));
-  };
-
-  let feil = 0;
-  const verdiFor = M.verdi(konto, priser);
-  for (const m of M.oppdaterRisiko(konto, verdiFor, naa, cfg)) si(null, 'advarsel', m);
-
-  for (const sym of syms) {
-    try {
-      const lys = (await kilde.hentLys(sym, iv, { antall: 1000 })).filter(x => x.tSlutt < naa);
-      const ind = M.indikatorer(lys, cfg.strategi);
-      const sisteI = lys.length - 1;
-      const sist = tilstand.sistBehandlet[sym] || lys[sisteI - 1].t;
-      const nye = [];
-      for (let i = Math.max(0, sisteI - 48); i <= sisteI; i++) if (lys[i].t > sist) nye.push(i);
-
-      // 1) Lys som er lukket siden sist: stopp/kursmål innenfor lyset, så flytt stoppen og se etter salgssignal.
-      for (const i of nye) {
-        let pos = konto.posisjoner[sym];
-        if (pos) {
-          const tr = await bors.sjekkBeskyttelse(sym, pos, lys[i].t, lys[i].t + ivMs);
-          if (tr) { etterSalg(sym, M.bokforSalg(konto, sym, tr.fyll, tr.grunn, tr.tid)); pos = null; }
-        }
-        if (pos) {
-          const gammel = pos.stopp;
-          const f = M.forvaltPosisjon(pos, lys, ind, i, cfg);
-          if (f.selg) await selgNaa(sym, pos, f.selg);
-          else if (f.flyttet) {
-            pos.beskyttelse = await bors.flyttStopp(sym, pos);
-            si(sym, 'info', `Flyttet stoppen fra ${M.prisTekst(gammel)} til ${M.prisTekst(pos.stopp)}.`);
-          }
-        }
-        tilstand.sistBehandlet[sym] = lys[i].t;
+  // Papirbørsen: hent minuttlysene for alle åpne posisjoner på én gang.
+  if (bors.minuttLys) {
+    for (const sym of syms) {
+      let fra = Infinity;
+      for (const id of ider) {
+        const st = tilstand.strategier[id], pos = st.konto.posisjoner[sym];
+        if (pos) fra = Math.min(fra, Math.max(pos.tid, st.sistBehandlet[sym] || 0, naa - 2 * 864e5));
       }
-
-      // 2) Tiden etter siste lukkede lys.
-      const pos = konto.posisjoner[sym];
-      if (pos) {
-        const tr = await bors.sjekkBeskyttelse(sym, pos, lys[sisteI].t + ivMs, naa);
-        if (tr) etterSalg(sym, M.bokforSalg(konto, sym, tr.fyll, tr.grunn, tr.tid));
-      }
-
-      // 3) Kjøpssignal på siste lukkede lys (bare om det er ferskt, ikke et gammelt signal etter en lang pause).
-      const sg = M.signalInn(lys, ind, sisteI, cfg);
-      const ferskt = nye.includes(sisteI) && naa - lys[sisteI].tSlutt < ivMs;
-      tilstand.signaler[sym] = {
-        tid: lys[sisteI].t, status: sg.status, trend: sg.trend, rsi: sg.rsi != null ? r2(sg.rsi) : null,
-        atr: ind.atr[sisteI], emaTrend: ind.emaTrend[sisteI], kjop: !!sg.kjop
-      };
-      if (sg.kjop && ferskt && !konto.posisjoner[sym]) {
-        const k = M.kanKjope(konto, sym, cfg, naa);
-        if (!cfg.aktiv) si(sym, 'info', `${sg.grunn}, men boten er satt på pause i innstillingene.`);
-        else if (!k.ok) si(sym, 'info', `${sg.grunn}, men kjøper ikke: ${k.grunn.toLowerCase()}.`);
-        else {
-          const pris = bors.bok[sym].tilbud;
-          const stopp = pris - cfg.strategi.stoppAtr * sg.atr;
-          const mal = sg.mal ? pris + (sg.mal - sg.pris) : null;
-          const usdt = M.storrelse(konto, pris, stopp, M.verdi(konto, priser), cfg);
-          const fyll = usdt > 0 ? await bors.kjop(sym, usdt) : null;
-          if (!fyll) si(sym, 'info', `${sg.grunn}, men beløpet (${r2(usdt)} USD) er under minste ordre.`);
-          else {
-            const h = M.bokforKjop(konto, sym, fyll, { stopp, mal, grunn: sg.grunn, type: sg.type, atr: sg.atr }, naa);
-            const ny = konto.posisjoner[sym];
-            ny.beskyttelse = await bors.beskytt(sym, ny);
-            si(sym, 'kjop', `Kjøpte ${r8(h.antall)} for ${r2(h.verdi)} USD til ${M.prisTekst(h.pris)} (${sg.grunn}). ` +
-              `Stopp ${M.prisTekst(stopp)}${mal ? ', kursmål ' + M.prisTekst(mal) : ''}. Gebyr ${r2(h.gebyr)} USD.`);
-          }
-        }
-      }
-    } catch (e) {
-      feil++;
-      si(sym, 'feil', e.message);
+      if (fra < naa) await bors.minuttLys(sym, Math.floor(fra / 60000) * 60000);
     }
   }
 
-  if (bors.saldo && cfg.modus !== 'papir') {
-    const s = await bors.saldo();
-    for (const k of Object.keys(konto.saldo)) konto.saldo[k] = s[k] || 0;
-  }
-  const verdiNaa = M.verdi(konto, priser);
-  for (const m of M.oppdaterRisiko(konto, verdiNaa, naa, cfg)) si(null, 'advarsel', m);
-  const refVerdi = M.referanseVerdi(tilstand.referanse, priser);
-  kurve.push([naa, r2(verdiNaa), r2(refVerdi)]);
+  let feil = 0, forsok = 0;
+  for (const id of ider) {
+    const strat = M.lagStrategi(id, cfg.overstyr);
+    const st = tilstand.strategier[id], konto = st.konto, ivMs = strat.ivMs;
+    konto.handler = handler[id] || (handler[id] = []);
 
-  delete konto.handler;
+    const etterSalg = (sym, h) => {
+      if (h.resultat < 0 && cfg.risiko.pauseEtterTapTimer) konto.pause[sym] = naa + cfg.risiko.pauseEtterTapTimer * 36e5;
+      const fortegn = h.resultat >= 0 ? '+' : '';
+      si(id, sym, 'selg', `Solgte ${r8(h.antall)} til ${M.prisTekst(h.pris)} (${h.grunn}). Resultat ${fortegn}${r2(h.resultat)} USD etter gebyr på ${r2(h.gebyr)} USD.`);
+    };
+    const selgNaa = async (sym, pos, grunn) => {
+      await bors.avbryt(sym, pos);
+      const fyll = await bors.selg(sym, pos.antall);
+      if (!fyll) { si(id, sym, 'advarsel', 'Kunne ikke selge (for lite igjen etter avrunding).'); delete konto.posisjoner[sym]; return; }
+      etterSalg(sym, M.bokforSalg(konto, sym, fyll, grunn, naa));
+    };
+
+    for (const m of M.oppdaterRisiko(konto, M.verdi(konto, priser), naa, cfgRisiko)) si(id, null, 'advarsel', m);
+
+    for (const sym of syms) {
+      forsok++;
+      try {
+        const lys = await hentLys(sym, strat.intervall);
+        const ind = M.indikatorer(strat, lys, sym);
+        const sisteI = lys.length - 1;
+        const sist = st.sistBehandlet[sym] || lys[sisteI - 1].t;
+        const nye = [];
+        for (let i = Math.max(0, sisteI - 48); i <= sisteI; i++) if (lys[i].t > sist) nye.push(i);
+
+        // 1) Lys som er lukket siden sist: stopp/kursmål innenfor lyset, så flytt stoppen og se etter salgssignal.
+        for (const i of nye) {
+          let pos = konto.posisjoner[sym];
+          if (pos) {
+            const tr = await bors.sjekkBeskyttelse(sym, pos, lys[i].t, lys[i].t + ivMs);
+            if (tr) { etterSalg(sym, M.bokforSalg(konto, sym, tr.fyll, tr.grunn, tr.tid)); pos = null; }
+          }
+          if (pos && lys[i].t + ivMs > pos.tid) {
+            const gammel = pos.stopp;
+            const f = M.forvaltPosisjon(strat, pos, lys, ind, i, cfg);
+            if (f.selg) await selgNaa(sym, pos, f.selg);
+            else if (f.flyttet) {
+              pos.beskyttelse = await bors.flyttStopp(sym, pos);
+              si(id, sym, 'info', `Flyttet stoppen fra ${M.prisTekst(gammel)} til ${M.prisTekst(pos.stopp)}.`);
+            }
+          }
+          st.sistBehandlet[sym] = lys[i].t;
+        }
+
+        // 2) Tiden etter siste lukkede lys.
+        const pos = konto.posisjoner[sym];
+        if (pos) {
+          const tr = await bors.sjekkBeskyttelse(sym, pos, lys[sisteI].t + ivMs, naa);
+          if (tr) etterSalg(sym, M.bokforSalg(konto, sym, tr.fyll, tr.grunn, tr.tid));
+        }
+
+        // 3) Kjøpssignal på siste lukkede lys (bare om det er ferskt, ikke et gammelt signal etter en lang pause).
+        const sg = M.signalInn(strat, lys, ind, sisteI, cfg);
+        const ferskt = nye.includes(sisteI) && naa - lys[sisteI].tSlutt < ivMs;
+        st.signaler[sym] = { tid: lys[sisteI].t, status: sg.status, kjop: !!sg.kjop };
+        if (sg.kjop && ferskt && !konto.posisjoner[sym]) {
+          const k = M.kanKjope(konto, sym, cfg, naa);
+          if (!cfg.aktiv) si(id, sym, 'info', `${sg.grunn}, men boten er satt på pause i innstillingene.`);
+          else if (!k.ok) si(id, sym, 'info', `${sg.grunn}, men kjøper ikke: ${k.grunn.toLowerCase()}.`);
+          else {
+            const pris = bors.bok[sym].tilbud;
+            const stopp = pris - (sg.pris - sg.stopp);
+            const mal = sg.mal ? pris + (sg.mal - sg.pris) : null;
+            const usdt = M.storrelse(konto, pris, stopp, M.verdi(konto, priser), cfg);
+            const fyll = usdt > 0 ? await bors.kjop(sym, usdt) : null;
+            if (!fyll) si(id, sym, 'info', `${sg.grunn}, men beløpet (${r2(usdt)} USD) er under minste ordre.`);
+            else {
+              const h = M.bokforKjop(konto, sym, fyll, { stopp, mal, grunn: sg.grunn, atr: sg.atr }, naa);
+              const ny = konto.posisjoner[sym];
+              ny.beskyttelse = await bors.beskytt(sym, ny);
+              si(id, sym, 'kjop', `Kjøpte ${r8(h.antall)} for ${r2(h.verdi)} USD til ${M.prisTekst(h.pris)} (${sg.grunn}). ` +
+                `Stopp ${M.prisTekst(stopp)}${mal ? ', kursmål ' + M.prisTekst(mal) : ''}. Gebyr ${r2(h.gebyr)} USD.`);
+            }
+          }
+        }
+      } catch (e) {
+        feil++;
+        si(id, sym, 'feil', e.message);
+      }
+    }
+
+    const v = M.verdi(konto, priser);
+    for (const m of M.oppdaterRisiko(konto, v, naa, cfgRisiko)) si(id, null, 'advarsel', m);
+    st.verdi = r2(v);
+    st.antall = konto.handler.filter(h => h.side === 'selg').length;
+    if (konto.handler.length > 3000) konto.handler.splice(0, konto.handler.length - 3000);
+    delete konto.handler;
+  }
+
+  // Strategier som ikke lenger kjøres (f.eks. fjernet fra «aktive»), tas ut av tilstanden, men handlene beholdes.
+  for (const id of Object.keys(tilstand.strategier)) if (!ider.includes(id)) delete tilstand.strategier[id];
+
+  const refVerdi = M.referanseVerdi(tilstand.referanse, priser);
+  const n = kurve.t.length;
+  kurve.t.push(naa);
+  kurve.ref.push(r2(refVerdi));
+  for (const id of ider) {
+    const a = kurve.s[id] || (kurve.s[id] = []);
+    while (a.length < n) a.push(null);
+    a.push(tilstand.strategier[id].verdi);
+  }
+
+  const sum = ider.reduce((s, id) => s + tilstand.strategier[id].verdi, 0);
   Object.assign(tilstand, {
     versjon: VERSJON, modus: cfg.modus, bors: bors.navn, oppdatert: naa, runder: tilstand.runder + 1,
-    priser, verdi: r2(verdiNaa), refVerdi: r2(refVerdi), intervall: iv, innstillinger: cfg,
-    logg: hendelser.reverse().concat(tilstand.logg || []).slice(0, 400)
+    priser, refVerdi: r2(refVerdi), innstillinger: cfg,
+    logg: hendelser.reverse().concat(tilstand.logg || []).slice(0, 800)
   });
-  if (feil === syms.length) throw new Error('Ingen av myntene kunne behandles. Lagrer ikke.');
+  if (feil === forsok) throw new Error('Ingenting kunne behandles. Lagrer ikke.');
   skrivJson(filer.tilstand, tilstand);
   skrivJson(filer.handler, handler);
   skrivJson(filer.kurve, komprimer(kurve, naa));
-  console.log(`Verdi ${r2(verdiNaa)} USD (kjøp og hold: ${r2(refVerdi)} USD). Posisjoner: ${Object.keys(konto.posisjoner).join(', ') || 'ingen'}.`);
+  const beste = ider.slice().sort((a, b) => tilstand.strategier[b].verdi - tilstand.strategier[a].verdi)[0];
+  if (!valg.stille) {
+    console.log(`${ider.length} strategier, snitt ${r2(sum / ider.length)} USD (kjøp og hold: ${r2(refVerdi)} USD). ` +
+      `Best nå: ${beste} med ${tilstand.strategier[beste].verdi} USD. Feil: ${feil}.`);
+  }
   return { tilstand, handler, kurve, feil };
 }
 

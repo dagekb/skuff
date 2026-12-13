@@ -1,4 +1,4 @@
-// Tester for motoren og boten. Kjør: node --test trading/bot/
+// Tester for motoren og boten. Kjør: node --test trading/bot/test.js
 'use strict';
 
 const test = require('node:test');
@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const M = require('../js/motor.js');
 const Papirbors = require('./bors/papir.js');
-const { runde } = require('./bot.js');
+const { runde, komprimer } = require('./bot.js');
 
 const cfg = M.medStandard({});
 const naer = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
@@ -69,39 +69,106 @@ test('glidende stopp sikrer gevinst etter 1R', () => {
   const pos = { inngang: 100, stopp: 96, startStopp: 96, hoyeste: 100, tid: 0, atr: 2 };
   const lys = [{ t: 0, o: 100, h: 101, l: 99, c: 100 }, { t: 36e5, o: 100, h: 105, l: 100, c: 104.5 }];
   const ind = { atr: [2, 2], emaSakte: [90, 90] };
-  const f = M.forvaltPosisjon(pos, lys, ind, 1, cfg);
+  const f = M.forvaltPosisjon(M.lagStrategi('tilbaketrekk-1h'), pos, lys, ind, 1, cfg);
   assert.ok(f.flyttet);
   assert.ok(pos.stopp > 100, `stopp ${pos.stopp}`);
   assert.strictEqual(f.selg, null);
 });
 
-test('backtest: regnskapet går opp', () => {
-  // Kunstig kurs: bølger oppover, så strategien får handle.
-  // Tilfeldig gange med litt stigning (fast frø, så testen er lik hver gang).
-  let frø = 7;
+// Tilfeldig gange med litt stigning (fast frø, så testene er like hver gang).
+function kunstigeLys(n, ivMs, frø = 7) {
   const tilfeldig = () => { frø = (frø * 16807) % 2147483647; return frø / 2147483647 - 0.5; };
   const lys = [];
   let p = 100;
-  for (let i = 0; i < 3000; i++) {
+  for (let i = 0; i < n; i++) {
     const ny = p * (1 + 0.0004 + 0.02 * tilfeldig());
-    lys.push({ t: i * 36e5, o: p, h: Math.max(p, ny) * 1.003, l: Math.min(p, ny) * 0.997, c: ny, v: 100 + 200 * (tilfeldig() + 0.5) });
+    lys.push({ t: i * ivMs, o: p, h: Math.max(p, ny) * 1.003, l: Math.min(p, ny) * 0.997, c: ny, v: 100 + 200 * (tilfeldig() + 0.5), tSlutt: (i + 1) * ivMs - 1 });
     p = ny;
   }
-  const c = { mynter: ['TESTUSDT'], strategi: { utbrudd: true, bunnkjop: true, rsiKjop: 45 } };
-  const r = M.backtest({ TESTUSDT: lys }, c, { filtre: { TESTUSDT: { steg: 0.001, minVerdi: 5 } } });
-  assert.ok(r.stat.handler > 3, `bare ${r.stat.handler} handler`);
-  const salg = r.handler.filter(h => h.side === 'selg');
-  const kjop = r.handler.filter(h => h.side === 'kjop');
-  assert.ok(kjop.length - salg.length <= 1);
-  naer(r.konto.gebyrTotalt, r.handler.reduce((s, h) => s + h.gebyr, 0), 1e-6);
-  // Verdien på slutten = start + realisert + urealisert (åpen posisjon) + verdien av støvet
-  const siste = lys[lys.length - 1].c;
-  const v = M.verdi(r.konto, { TESTUSDT: siste });
-  naer(r.kurve[r.kurve.length - 1][1], v, 1e-6);
-  const aapen = r.konto.posisjoner.TESTUSDT;
-  const urealisert = aapen ? aapen.antall * siste - aapen.kostnad : 0;
-  const stov = (r.konto.saldo.TEST || 0) * siste - (aapen ? aapen.antall * siste : 0);
-  naer(v, 1000 + r.konto.realisert + urealisert + stov, 1e-6);
+  return lys;
+}
+
+test('strategiene: 14 typer i 3 intervaller, med overstyring', () => {
+  const ider = M.strategiIder();
+  assert.strictEqual(ider.length, 42);
+  assert.strictEqual(new Set(ider).size, 42);
+  assert.strictEqual(M.lagStrategi('finnesikke-1h'), null);
+  assert.strictEqual(M.lagStrategi('macd-2h'), null);
+  const s = M.lagStrategi('utbrudd-15m', { 'utbrudd-15m': { volumFaktor: 2 } });
+  assert.strictEqual(s.param.volumFaktor, 2);
+  assert.strictEqual(s.param.lengde, 96);
+  assert.strictEqual(s.ivMs, 15 * 60000);
+  for (const id of ider) assert.ok(M.forklaring(M.lagStrategi(id)).length >= 3, id);
+});
+
+test('alle strategiene gir signaler uten feil, og myntkastet er likt hver gang', () => {
+  const lys = kunstigeLys(800, 36e5);
+  for (const id of M.strategiIder()) {
+    const st = M.lagStrategi(id);
+    const ind = M.indikatorer(st, lys, 'TESTUSDT');
+    let kjop = 0;
+    for (let i = 1; i < lys.length; i++) {
+      const sg = M.signalInn(st, lys, ind, i, cfg);
+      assert.strictEqual(typeof sg.status, 'string', `${id} lys ${i}`);
+      if (sg.kjop) {
+        kjop++;
+        assert.ok(sg.stopp < sg.pris && Number.isFinite(sg.stopp), `${id}: stopp ${sg.stopp} pris ${sg.pris}`);
+        assert.ok(sg.mal == null || sg.mal > sg.pris, `${id}: mål ${sg.mal}`);
+      }
+    }
+    if (id.endsWith('-1h') && !['bollinger-1h'].includes(id)) assert.ok(kjop > 0, `${id} kjøpte aldri på 800 lys`);
+  }
+  const a = M.terning('BTCUSDT|123'), b = M.terning('BTCUSDT|123');
+  assert.strictEqual(a, b);
+  assert.ok(a >= 0 && a < 1);
+});
+
+test('backtest: regnskapet går opp for alle strategiene', () => {
+  const filtre = { TESTUSDT: { steg: 0.001, minVerdi: 5 } };
+  let medHandler = 0;
+  for (const id of M.strategiIder()) {
+    const st = M.lagStrategi(id);
+    const lys = kunstigeLys(1500, st.ivMs);
+    const r = M.backtest({ TESTUSDT: lys }, { mynter: ['TESTUSDT'] }, st, { filtre });
+    if (r.stat.handler > 0) medHandler++;
+    const salg = r.handler.filter(h => h.side === 'selg');
+    const kjop = r.handler.filter(h => h.side === 'kjop');
+    assert.ok(kjop.length - salg.length <= 1, id);
+    naer(r.konto.gebyrTotalt, r.handler.reduce((s, h) => s + h.gebyr, 0), 1e-6);
+    // Verdien på slutten = start + realisert + urealisert (åpen posisjon) + verdien av støvet
+    const siste = lys[lys.length - 1].c;
+    const v = M.verdi(r.konto, { TESTUSDT: siste });
+    naer(r.kurve[r.kurve.length - 1][1], v, 1e-6);
+    const aapen = r.konto.posisjoner.TESTUSDT;
+    const urealisert = aapen ? aapen.antall * siste - aapen.kostnad : 0;
+    const stov = (r.konto.saldo.TEST || 0) * siste - (aapen ? aapen.antall * siste : 0);
+    naer(v, 1000 + r.konto.realisert + urealisert + stov, 1e-6);
+    const pm = M.perMynt(r.handler);
+    if (salg.length) naer(pm.TESTUSDT.resultat, r.konto.realisert, 1e-6);
+  }
+  assert.ok(medHandler >= 30, `bare ${medHandler} strategier handlet`);
+});
+
+test('backtest fra en dato bruker lysene før bare til oppvarming', () => {
+  const st = M.lagStrategi('ema-kryss-1h');
+  const lys = kunstigeLys(1500, 36e5);
+  const fra = lys[600].t;
+  const r = M.backtest({ TESTUSDT: lys }, {}, st, { fra, filtre: { TESTUSDT: { steg: 0.001 } } });
+  assert.strictEqual(r.kurve.length, 900);
+  assert.ok(r.handler.every(h => h.tid >= fra));
+});
+
+test('kurven komprimeres likt for alle strategiene', () => {
+  const naa = 100 * 864e5;
+  const k = { t: [], ref: [], s: { a: [], b: [] } };
+  for (let t = 0; t <= naa; t += 15 * 60000) { k.t.push(t); k.ref.push(1); k.s.a.push(2); if (t > naa / 2) k.s.b.push(3); }
+  while (k.s.b.length < k.t.length) k.s.b.unshift(null);
+  const c = komprimer(k, naa);
+  assert.ok(c.t.length < 900 && c.t.length > 800, String(c.t.length));
+  assert.strictEqual(c.s.a.length, c.t.length);
+  assert.strictEqual(c.s.b.length, c.t.length);
+  assert.strictEqual(c.t[c.t.length - 1], naa);
+  assert.strictEqual(c.s.b[0], null);
 });
 
 test('papirbørs og bot: en runde med falske markedsdata', async () => {
@@ -120,11 +187,21 @@ test('papirbørs og bot: en runde med falske markedsdata', async () => {
     hentFiltre: async syms => Object.fromEntries(syms.map(s => [s, { steg: 0.001, minVerdi: 5, prisSteg: 0.01 }]))
   };
   const mappe = fs.mkdtempSync(path.join(os.tmpdir(), 'trading-'));
-  const r = await runde(mappe, { naa, marked, bors: new Papirbors(M.medStandard(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'innstillinger.json')))), marked) });
+  const lagBors = () => new Papirbors(M.medStandard(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'innstillinger.json')))), marked);
+  const r = await runde(mappe, { naa, marked, bors: lagBors(), stille: true });
   assert.strictEqual(r.feil, 0);
   const t = JSON.parse(fs.readFileSync(path.join(mappe, 'tilstand.json')));
+  assert.strictEqual(t.versjon, 2);
   assert.strictEqual(t.runder, 1);
-  assert.ok(Math.abs(t.verdi - 1000) < 1e-6);
-  assert.strictEqual(Object.keys(t.signaler).length, 4);
+  assert.strictEqual(Object.keys(t.strategier).length, 42);
+  for (const [id, s] of Object.entries(t.strategier)) {
+    assert.ok(Math.abs(s.verdi - 1000) < 1e-6, id);
+    assert.strictEqual(Object.keys(s.signaler).length, 4, id);
+  }
+  await runde(mappe, { naa: naa + 15 * 60000, marked, bors: lagBors(), stille: true });
+  const k = JSON.parse(fs.readFileSync(path.join(mappe, 'kurve.json')));
+  assert.strictEqual(k.t.length, 2);
+  assert.strictEqual(Object.keys(k.s).length, 42);
+  assert.ok(Object.values(k.s).every(a => a.length === 2));
   fs.rmSync(mappe, { recursive: true });
 });
