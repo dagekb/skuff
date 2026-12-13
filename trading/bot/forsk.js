@@ -6,6 +6,9 @@
 //   node trading/bot/forsk.js egen-v1-4h skilpadde-4h            utviklingsperioden
 //   node trading/bot/forsk.js egen-v1-4h --prove                 prøveperioden (bare når versjonen er låst)
 //   node trading/bot/forsk.js egen-v1-4h --sett innLengde=80     prøv andre innstillinger (overstyrer param)
+//   node trading/bot/forsk.js egen-v3-4h --mynter LTCUSDT,ADAUSDT,NEOUSDT,XLMUSDT
+//        samme på andre mynter enn dem boten handler (Bitcoin brukes da bare som marked). Lysene hentes fra
+//        data-api.binance.vision første gang og lagres i hurtiglageret. Se «Våre egne strategier» i README.md.
 'use strict';
 
 const fs = require('fs');
@@ -31,12 +34,31 @@ function lesLys(syms) {
   return ut;
 }
 
+// Lys for andre mynter, hentet i strategiens eget intervall og lagret i hurtiglageret (fornyes etter et døgn).
+async function hentEkstra(syms, ivs) {
+  const { hentLys } = require('./marked.js');
+  const ut = {};
+  for (const iv of ivs) {
+    ut[iv] = {};
+    for (const s of syms) {
+      const f = path.join(LYS, `ekstra-${s}-${iv}.json`);
+      if (fs.existsSync(f) && Date.now() - fs.statSync(f).mtimeMs < 864e5) { ut[iv][s] = JSON.parse(fs.readFileSync(f, 'utf8')); continue; }
+      const lys = await hentLys(s, iv, { fra: Date.UTC(2017, 7, 1), til: Date.now() });
+      fs.mkdirSync(LYS, { recursive: true });
+      fs.writeFileSync(f, JSON.stringify(lys));
+      ut[iv][s] = lys;
+    }
+  }
+  return ut;
+}
+
 function kjor(ider, valg) {
   const ekte = M.medStandard(JSON.parse(fs.readFileSync(INNSTILLINGER, 'utf8')));
   const cfg = M.flett(M.utenNodstopp(ekte), { startkapital: 1e10 });
-  const syms = cfg.mynter;
-  const rader = lesLys(syms);
-  const slutt = Math.min(...syms.map(s => rader[s][rader[s].length - 1][0])) - (Math.min(...syms.map(s => rader[s][rader[s].length - 1][0])) % 864e5);
+  const syms = valg.ekstra ? Object.keys(Object.values(valg.ekstra)[0]) : cfg.mynter;
+  const rader = lesLys(valg.ekstra ? ['BTCUSDT'] : syms);
+  const sisteVanlig = Math.min(...Object.values(rader).map(r => r[r.length - 1][0]));
+  const slutt = sisteVanlig - (sisteVanlig % 864e5);
   const [fra, til] = valg.prove ? [UTV[1], slutt] : UTV;
   const filtre = Object.fromEntries(syms.map(s => [s, { steg: 0, minVerdi: 1e-12 }]));
   const data = {};
@@ -52,9 +74,11 @@ function kjor(ider, valg) {
     const ivMs = st.ivMs;
     if (!data[st.intervall]) {
       data[st.intervall] = {};
-      for (const s of syms) data[st.intervall][s] = H.sammenslaa(rader[s], ivMs).filter(x => x.t + ivMs <= til);
+      if (valg.ekstra) for (const s of syms) data[st.intervall][s] = valg.ekstra[st.intervall][s].filter(x => x.t + ivMs <= til);
+      else for (const s of syms) data[st.intervall][s] = H.sammenslaa(rader[s], ivMs).filter(x => x.t + ivMs <= til);
     }
-    const r = M.backtest(data[st.intervall], cfg, st, { fra, til, filtre });
+    const alle = valg.ekstra ? Object.assign({ BTCUSDT: H.sammenslaa(rader.BTCUSDT, ivMs).filter(x => x.t + ivMs <= til) }, data[st.intervall]) : undefined;
+    const r = M.backtest(data[st.intervall], cfg, st, { fra, til, filtre, alle });
     const ved = t => { let v = r.kurve[0]; for (const p of r.kurve) { if (p[0] > t) break; v = p; } return v; };
     const perAar = aar.map(y => { const a = ved(Date.UTC(y, 0, 1)), b = ved(Math.min(Date.UTC(y + 1, 0, 1), til)); return [b[1] / a[1] - 1, b[2] / a[2] - 1]; });
     console.log(id.padEnd(24) + perAar.map(x => pst(x[0])).join('') + pst(r.stat.avkastning) + pst(r.stat.maksNedgang).padStart(15) + String(r.stat.handler).padStart(9));
@@ -67,9 +91,15 @@ if (require.main === module) {
   const arg = process.argv.slice(2);
   const sett = {};
   arg.forEach((a, i) => { if (a === '--sett') for (const kv of (arg[i + 1] || '').split(',')) { const [k, v] = kv.split('='); if (k) sett[k] = +v; } });
-  const ider = arg.filter((a, i) => !a.startsWith('--') && arg[i - 1] !== '--sett');
-  if (!ider.length) { console.log('Bruk: node trading/bot/forsk.js <strategi-id> [flere id-er] [--prove] [--sett navn=verdi,...]'); process.exit(1); }
-  try { kjor(ider, { prove: arg.includes('--prove'), sett: Object.keys(sett).length ? sett : null }); } catch (e) { console.error(e.message); process.exit(1); }
+  const iM = arg.indexOf('--mynter');
+  const mynter = iM >= 0 ? (arg[iM + 1] || '').split(',').map(x => x.trim().toUpperCase()).filter(Boolean) : null;
+  const ider = arg.filter((a, i) => !a.startsWith('--') && arg[i - 1] !== '--sett' && arg[i - 1] !== '--mynter');
+  if (!ider.length || (mynter && !mynter.length)) { console.log('Bruk: node trading/bot/forsk.js <strategi-id> [flere id-er] [--prove] [--sett navn=verdi,...] [--mynter A,B,...]'); process.exit(1); }
+  (async () => {
+    const valg = { prove: arg.includes('--prove'), sett: Object.keys(sett).length ? sett : null };
+    if (mynter) valg.ekstra = await hentEkstra(mynter, [...new Set(ider.map(id => (M.lagStrategi(id) || {}).intervall).filter(Boolean))]);
+    kjor(ider, valg);
+  })().catch(e => { console.error(e.message); process.exit(1); });
 }
 
-module.exports = { kjor };
+module.exports = { kjor, hentEkstra };

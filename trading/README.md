@@ -1,8 +1,8 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 43 strategier (24 typer på 15-minutters,
+En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 44 strategier (24 typer på 15-minutters,
 1-times og 4-timers lys og to typer bare på 4-timers lys, minus de 33 som tapte penger hvert år siden 2018, pluss våre
-egne v1 og v2, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+egne v1, v2 og v3, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
 90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
@@ -172,6 +172,43 @@ og egen risiko med `risikoPerHandel` og `maksAndelPerMynt` i `param`.
   etter at hele perioden var sett, så det er ingen ærlig prøve for dem. Skal de brukes i en v3, er det bare
   papirhandelen fremover som kan vise om de virker.
 
+### v3: tre trendsignaler med markedsfilter (`egen-v3-4h`, desember 2026)
+
+Prøveperioden 2024–2026 var allerede sett, så v3 ble laget og prøvd på **andre mynter**
+(`node trading/bot/forsk.js <id> --mynter A,B,C,D`, som henter lysene fra det samme åpne arkivet hos Binance).
+Myntene ble valgt etter hva som var store på Binance i 2018–2019, også de som senere er fjernet (EOS, ICX, OMG,
+WAVES), så det ikke bare er vinnerne som er med.
+
+- Utvikling på 2018–2023 med fem kurver à fire mynter: BTC/ETH/XRP/BNB, LTC/ADA/NEO/XLM, TRX/ETC/EOS/IOTA,
+  QTUM/ICX/ONT/VET og LINK/DASH/ZEC/DOGE. Mål: median og verste avkastning per år delt på største fall over kurvene.
+- Det første funnet: v1 og v2 så mye bedre ut på BTC/ETH/XRP/BNB (fall 20–26 %) enn på de andre myntene (fall 33–62 %).
+  På bred data var de jevnere strategiene Hull, MACD, Aroon og EMA-kryss bedre. Keltner og Tidsserie-momentum,
+  som så best ut av pakke 2, tapte på flere av de nye kurvene, altså flaks.
+- Bitcoin-filteret hjalp Hull, Aroon og EMA-kryss, men ikke MACD, Ichimoku og Supertrend. Å kjøpe når ett av tre
+  signaler slår inn og selge når alle tre har snudd, ga median 0,92 og verste 0,54 (v2: 0,53 og 0,13), jevnt for stopp
+  2–4 × ATR. Uten Bitcoin-filteret falt det til 0,56.
+- v3: kjøper når Hull-snittet (55) snur opp, Aroon(25) krysser opp over 70 eller EMA 9 krysser over EMA 21, med mynten
+  over EMA 200 og Bitcoin over EMA 600. Selger når alle tre har snudd ned, ved stopp 2,5 × ATR eller etter 240 timer.
+  Risiko 1,5 % per handel, høyst 40 % i én mynt.
+- Forkastet underveis: v2 OG Keltner (så best ut, men bare for én bestemt innstilling), styrke over Keltner-båndet,
+  å la vinnere løpe uten tidsgrense (større fall), slingringsmonn på Bitcoin-filteret (hjalp for noen linjer, skadet
+  andre), at mynten er sterkere enn Bitcoin, rolig periode før utbruddet og trendfiltrert kjøp og hold (fall 55–73 %).
+- **Endelig prøve, kjørt én gang**: 12 mynter ingen strategi var sett på (BAT/ZIL/OMG/WAVES, XTZ/ATOM/ALGO/HOT og
+  ENJ/ZRX/FET/THETA, 2019–2026) og de fem utviklingskurvene i 2024–2026, i alt åtte prøver:
+
+  | | Median avkastning per fall | Verste | I pluss | Slo kjøp og hold |
+  | --- | --- | --- | --- | --- |
+  | v3 | 0,42 | 0,02 | 8 av 8 | 7 av 8 |
+  | **v2** | **0,61** | **0,19** | 8 av 8 | 7 av 8 |
+  | v1 | 0,48 | −0,02 | 7 av 8 | 7 av 8 |
+
+  v3 slo altså ikke v2. Fordelen til Hull og Aroon gjaldt 2018–2023. På BTC/ETH/XRP/BNB i 2024–2026 var v3 likevel
+  best av de tre etter fallet: +58 % (fall 20 %), mot +43 % (21 %) for v2 og +62 % (25 %) for v1.
+- Lærdom: **v2 er den mest robuste av våre versjoner**, også på mynter den aldri er sett på. At den tapte for v1 på de
+  fire myntene i 2024–2026, var ett tilfelle. Alle tre er med i papirhandelen.
+- Til v4: bruk de 32 myntene over (16 til utvikling, 12 som prøve er nå brukt) og finn nye, usette mynter til neste
+  prøve. Nye idéer bør prøves mot v2, ikke mot v1.
+
 ## Kjøre lokalt
 
 ```sh
@@ -179,6 +216,7 @@ node trading/bot/bot.js trading/data                  # én runde (papirhandel),
 node trading/bot/backtest.js trading/data --tving     # backtest av alle strategiene (ca. et halvt minutt)
 node trading/bot/historikk.js trading/data --tving    # fra 2018 (første gang ca. 1 min henting og 2 min regning)
 node trading/bot/forsk.js egen-v1-4h skilpadde-4h     # egne strategier år for år på 2018–2023
+node trading/bot/forsk.js egen-v3-4h --mynter LTCUSDT,ADAUSDT,NEOUSDT,XLMUSDT   # samme på andre mynter
 node trading/bot/bot.js trading/data --sloyfe         # kjør hvert minutt
 node trading/bot/bot.js trading/data --server 8080    # dashbordet på http://localhost:8080/trading/ (leser trading/data/)
 ```

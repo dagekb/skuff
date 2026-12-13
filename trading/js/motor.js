@@ -796,7 +796,49 @@
         `Selger når kursen lukker under bunnen de siste ${p.utLengde} lysene.`,
         `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt (de andre strategiene: 1 % og 30 %). Det gir større gevinster og større fall.`,
         'Forskjellen fra v1 er stoppen: 3 × ATR i stedet for 2 × ATR, så vanlige svingninger i en trend ikke selger. Handlene blir omtrent like store, fordi de fleste uansett når taket per mynt.',
-        'Utviklet på kursene 2018–2023 (+1 168 %, største fall 20 %, mot +1 272 % og 26 % for v1) og testet én gang på 2024–2026: +43 % og største fall 21 %, mot +62 % og 25 % for v1. Den slo altså ikke v1 i prøven.'
+        'Utviklet på kursene 2018–2023 (+1 168 %, største fall 20 %, mot +1 272 % og 26 % for v1) og testet én gang på 2024–2026: +43 % og største fall 21 %, mot +62 % og 25 % for v1. Den slo altså ikke v1 i den prøven, men på 12 nye mynter og på 20 mynter i 2024–2026 (prøven for v3) var den den mest robuste av v1, v2 og v3.'
+      ]
+    },
+    'egen-v3': {
+      navn: 'Egen v3: tre trendsignaler med markedsfilter', type: 'Egen', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000, marked: true,
+      kort: 'Vår egen, versjon 3: kjøper når ett av tre vanlige trendsignaler slår inn mens Bitcoin er i opptrend, og selger først når alle tre har snudd.',
+      param: { hullLengde: 55, aroonLengde: 25, aroonNiva: 70, emaRask: 9, emaSakte: 21, emaTrend: 200, btcLengde: 600, stoppAtr: 2.5,
+        risikoPerHandel: 0.015, maksAndelPerMynt: 0.4 },
+      ind(L, p, c, ctx) {
+        const btc = ctx && ctx.alle && ctx.alle.BTCUSDT;
+        const btcOk = new Array(L.length).fill(null);
+        if (btc && btc.length) {
+          const e = ema(btc.map(x => x.c), p.btcLengde), m = new Map();
+          btc.forEach((x, i) => { if (e[i] != null) m.set(x.t, x.c > e[i]); });
+          L.forEach((x, i) => { const v = m.get(x.t); btcOk[i] = v == null ? null : v; });
+        }
+        const ar = aroon(L, p.aroonLengde);
+        return { h: hull(c, p.hullLengde), opp: ar.opp, ned: ar.ned, rask: ema(c, p.emaRask), sakte: ema(c, p.emaSakte), emaTrend: ema(c, p.emaTrend), btcOk };
+      },
+      inn(L, I, i, p) {
+        if (I.h[i - 2] == null || I.opp[i - 1] == null || I.sakte[i - 1] == null || I.emaTrend[i] == null) return null;
+        if (I.btcOk[i] == null) return { status: `Venter på nok data om Bitcoin (trendlinje over ${p.btcLengde} lys).` };
+        if (!I.btcOk[i]) return { status: `Bitcoin er under trendlinjen (EMA ${p.btcLengde}), så ingen kjøp nå.` };
+        const c = L[i].c;
+        if (c <= I.emaTrend[i]) return { status: `Bitcoin er i opptrend, men mynten er under EMA ${p.emaTrend}.` };
+        const grunner = [];
+        if (I.h[i] > I.h[i - 1] && I.h[i - 1] <= I.h[i - 2]) grunner.push(`Hull-snittet (${p.hullLengde}) snudde opp`);
+        if (I.opp[i] > I.ned[i] && I.opp[i - 1] <= I.ned[i - 1] && I.opp[i] >= p.aroonNiva) grunner.push('Aroon opp krysset over ned');
+        if (I.rask[i] > I.sakte[i] && I.rask[i - 1] <= I.sakte[i - 1]) grunner.push(`EMA ${p.emaRask} krysset over EMA ${p.emaSakte}`);
+        if (grunner.length) return { kjop: true, grunn: grunner.join(', ') + ', Bitcoin i opptrend' };
+        return { status: 'Bitcoin og mynten er i opptrend. Venter på at Hull-snittet snur opp, Aroon krysser opp eller EMA 9 krysser over EMA 21.' };
+      },
+      ut(pos, L, I, i, p) {
+        if (I.h[i - 1] == null || I.opp[i] == null || I.sakte[i] == null) return null;
+        const ned = I.h[i] < I.h[i - 1] && I.ned[i] > I.opp[i] && I.rask[i] < I.sakte[i];
+        return ned ? 'Alle tre trendsignalene har snudd ned' : null;
+      },
+      forklaring: p => [
+        `Kjøper når minst ett av tre trendsignaler slår inn: Hull-snittet (${p.hullLengde} lys) snur opp, Aroon(${p.aroonLengde}) «opp» krysser over «ned» og er minst ${p.aroonNiva}, eller EMA ${p.emaRask} krysser over EMA ${p.emaSakte}.`,
+        `Men bare når mynten er over EMA ${p.emaTrend} og Bitcoin over sin trendlinje (EMA ${p.btcLengde}, ca. ${Math.round(p.btcLengde / 6)} døgn).`,
+        'Selger først når alle tre har snudd ned samtidig, ellers ved stopp-tap eller tidsgrensen.',
+        `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt.`,
+        'Utviklet på 20 mynter i 2018–2023 (de fire vi handler og 16 andre). Testet én gang på 12 nye mynter (2019–2026) og på 2024–2026: i pluss i alle 8 prøvene, men med lavere avkastning per fall enn v2 (median 0,42 mot 0,61). På BTC, ETH, XRP og BNB i 2024–2026: +58 % (v2 +43 %, v1 +62 %).'
       ]
     }
   };
