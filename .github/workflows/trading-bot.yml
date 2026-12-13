@@ -51,6 +51,8 @@ jobs:
           else
             git worktree add --orphan -b trading-data ../data
           fi
+          # Repoet over er hentet med bare trading/. Datagrenen skal ha alle filene (også backtest/).
+          git -C "$GITHUB_WORKSPACE/../data" sparse-checkout disable 2>/dev/null || true
 
       - uses: actions/setup-node@v4
         with:
