@@ -238,7 +238,7 @@ if (require.main === module) {
   const arg = process.argv.slice(2);
   const iLys = arg.indexOf('--lys');
   const lys = iLys >= 0 ? path.resolve(arg[iLys + 1]) : null;
-  const mappe = path.resolve(arg.find((a, i) => !a.startsWith('--') && i !== iLys + 1) || path.join(TRADING, 'data'));
+  const mappe = path.resolve(arg.find((a, i) => !a.startsWith('--') && (iLys < 0 || i !== iLys + 1)) || path.join(TRADING, 'data'));
   kjor(mappe, { tving: arg.includes('--tving'), lys }).catch(e => { console.error('Feil:', e.stack || e.message); process.exit(1); });
 }
 
