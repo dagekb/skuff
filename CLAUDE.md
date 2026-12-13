@@ -404,6 +404,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   med Live/90/180/365 dager, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi), `#handler`, `#test`, `#selv`, `#om`. Aktive
   strategier lagres i nettleseren (localStorage `trading-aktive`, standard `aktive` fra innstillingene); «Min portefølje»
   viser linjen som kan kopieres til innstillingene. «Handle selv» er en egen papirkonto bare i nettleseren (`trading-selv`).
+- Endres noe under `trading/js/` eller `trading/css/`: øk `?v=` i `trading/index.html` og `VERSJON` i motor.js (`MOTOR_VERSJON` i
+  dashbord.js), ellers kan nettleseren blande gamle og nye filer og stoppe siden. `tegnFane()` fanger feil, så fanene alltid virker.
 - Grafene tegnes av `trading/js/graf.js` (canvas, trådkors, verktøytips, piltaster, tabell med tallene). Graffargene er
   CSS-variabler (`--graf-linje`, `--graf-opp`, `--graf-ned`, `--graf-ref`) kontrollert for fargeblindhet mot kortflaten i
   begge temaene; lys som stiger er hule og lys som faller er fylte, så farge ikke er eneste skille.

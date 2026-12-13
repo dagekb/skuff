@@ -1450,7 +1450,7 @@
     p(`Boten handler ${mynter().map(basis).join(', ')} mot USDT på spotmarkedet til Binance (ingen belåning, ingen shorting). ` +
       `Det finnes ${M.strategiIder().length} strategier: ${Object.keys(M.FAMILIER).filter(k => !M.FAMILIER[k].intervaller).length} typer på 15-minutters, 1-times og 4-timers lys, ` +
       `${Object.values(M.FAMILIER).filter(f => f.intervaller && f.type !== 'Egen').map(f => f.navn).join(' og ')} på 4-timers lys, og våre egne (${Object.values(M.FAMILIER).filter(f => f.type === 'Egen').map(f => f.navn).join(', ')}). ` +
-      `${M.FJERNET.size} strategier som tapte penger i hvert eneste år siden 2018, er tatt ut (mest de på 15-minutters lys). De kan fortsatt prøves under «Test strategi».`);
+      `${M.FJERNET ? M.FJERNET.size : 33} strategier som tapte penger i hvert eneste år siden 2018, er tatt ut (mest de på 15-minutters lys). De kan fortsatt prøves under «Test strategi».`);
     b.append(el('h3', null, 'Papirhandel og backtest'));
     ul([
       `Hver strategi har sin egen konto med ${usd(c.startkapital, 0)} fiktive penger og handler for seg selv hvert kvarter, med ekte kurser fra Binance.`,
@@ -1522,12 +1522,36 @@
   }
 
   function tegnFane() {
-    if (G.fane === 'oversikt') visOversikt();
-    else if (G.fane === 'strategier') visStrategier();
-    else if (G.fane === 'strategi') visDetalj();
-    else if (G.fane === 'handler') visHandler();
-    else if (G.fane === 'selv') visSelv();
-    else if (G.fane === 'om') visOm();
+    try {
+      if (G.fane === 'oversikt') visOversikt();
+      else if (G.fane === 'strategier') visStrategier();
+      else if (G.fane === 'strategi') visDetalj();
+      else if (G.fane === 'handler') visHandler();
+      else if (G.fane === 'selv') visSelv();
+      else if (G.fane === 'om') visOm();
+    } catch (e) { visFeil(e); }
+  }
+
+  // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
+  // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
+  const MOTOR_VERSJON = 6;
+  function visFeil(e) {
+    console.error(e);
+    let b = $('#side-feil');
+    if (!b) {
+      b = el('div', 'melding feil');
+      b.id = 'side-feil';
+      b.setAttribute('role', 'alert');
+      const forst = document.querySelector('main') || document.body;
+      forst.prepend(b);
+    }
+    b.textContent = M.VERSJON !== MOTOR_VERSJON
+      ? 'Siden er oppdatert, men nettleseren bruker noen gamle filer. '
+      : `Noe gikk galt i denne visningen (${e && e.message ? e.message : e}). `;
+    const knapp = el('button', 'lenkeknapp', 'Last inn siden på nytt');
+    knapp.type = 'button';
+    knapp.addEventListener('click', () => { location.replace(location.pathname + '?oppdatert=' + Date.now() + location.hash); });
+    b.append(knapp);
   }
 
   function lyttere() {
@@ -1588,9 +1612,12 @@
 
   async function start() {
     lyttere();
-    await Promise.all([lastBot(), hentLive(), lastOversikt(), lastAar()]);
-    sistBot = sistOversikt = Date.now();
-    fyllTestSkjema(G.cfg);
+    if (M.VERSJON !== MOTOR_VERSJON) visFeil(new Error('Gammel motor.js'));
+    try {
+      await Promise.all([lastBot(), hentLive(), lastOversikt(), lastAar()]);
+      sistBot = sistOversikt = Date.now();
+      fyllTestSkjema(G.cfg);
+    } catch (e) { visFeil(e); }
     visFane();
     hentFiltre();
     setInterval(() => oppfrisk(false), 15000);
