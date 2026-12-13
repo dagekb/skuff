@@ -174,5 +174,8 @@ const SKY = (() => {
     });
   }
 
-  return { start, klar, endret, lagreNaa, info: () => ({ status, navn }) };
+  // Hent endringer fra andre enheter (brukes av fast skjerm på dashbordet, som står på hele dagen).
+  function oppdater() { if (status === "ok" || status === "feil") { if (meta.ulagret) lagreNaa(); else hent(false); } }
+
+  return { start, klar, endret, lagreNaa, oppdater, info: () => ({ status, navn }) };
 })();

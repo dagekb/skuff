@@ -508,8 +508,7 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
     linear-gradient(160deg, #2a1d48, #1a1430 55%, #2a1838); }
 .db a { color: var(--accent); }
 .db-kort { position: relative; min-width: 0; padding: 16px; border-radius: 20px; background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 30px rgba(10,0,30,.25), inset 0 1px 0 rgba(255,255,255,.08);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 30px rgba(10,0,30,.25), inset 0 1px 0 rgba(255,255,255,.08); }
 .db-tittel { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; font-size: 1rem; font-weight: 700; letter-spacing: .01em; }
 .db-liten { margin: 0; color: var(--muted); font-size: .82rem; }
 .db-midt { text-align: center; }
@@ -632,17 +631,82 @@ input[type="date"].felt::-webkit-date-and-time-value, input[type="time"].felt::-
 .db-middag { margin: 2px 0; font-weight: 700; font-size: 1.1rem; }
 .db-mini .db-tall { font-size: 1.7rem; }
 
+.db { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.db button, .db a, .db summary { touch-action: manipulation; }
+.db input, .db textarea { -webkit-user-select: text; user-select: text; }
+.db-lenke { min-height: 36px; }
+.db-sjekk { flex-basis: 30px; width: 30px; height: 30px; }
+.db-forslag button { min-height: 40px; }
+.knapp-merke { min-height: 30px; }
+
+/* Klokke */
+.db-klokkeblokk { text-align: right; flex: none; }
+.db-klokke { margin: 0; font-size: 2.9rem; font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #fff, #d9c8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.db-klokkeblokk .db-vaer { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin: 6px 0 0; line-height: 1.1; }
+.db-klokkeblokk .db-vaer span { font-size: 1.4rem; } .db-klokkeblokk .db-vaer b { font-size: 1.05rem; }
+.db-klokkeblokk .db-vaer small { color: var(--muted); font-size: .76rem; }
+
+/* Bevegelse */
+.db-bevrad { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: 14px; align-items: end; }
+.db-glider.liten { height: 8px; margin: 10px 0 6px; }
+.db-stolper { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; height: 84px; }
+.db-stolper span { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; min-width: 0; }
+.db-stolper i { display: block; width: 100%; border-radius: 5px 5px 2px 2px; background: rgba(155,232,180,.45); }
+.db-stolper i.naadd { background: linear-gradient(180deg, #c6f6d5, #6fd59a); box-shadow: 0 0 8px rgba(155,232,180,.45); }
+.db-stolper small { color: var(--muted); font-size: .66rem; font-weight: 700; text-transform: uppercase; }
+.db-oppskrift { margin-top: 10px; font-size: .86rem; }
+.db-oppskrift summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 36px; display: flex; align-items: center; }
+.db-oppskrift ol { padding-left: 1.3em; margin: 6px 0; } .db-oppskrift li { margin-bottom: 5px; }
+.db-oppskrift code { display: block; margin-top: 4px; padding: 6px 8px; border-radius: 8px; background: rgba(0,0,0,.25); font-size: .74rem; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+.db-oppskrift code i { color: #ffd28a; font-style: normal; }
+
+/* Bunn: fast skjerm */
+.db-bunn { grid-column: 1 / -1; order: 99; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 4px 4px 0; }
+.db-bunn p { flex: 1 1 300px; }
+
+/* Spaltene: usynlige på smale skjermer, så kortene ordnes med order */
+.db-kol { display: contents; }
+.dbk-topp { order: 1; } .dbk-ringer { order: 2; } .dbk-dagen { order: 3; } .dbk-sovn { order: 4; } .dbk-bevegelse { order: 5; }
+.dbk-hode { order: 6; } .dbk-vann { order: 7; } .dbk-vane { order: 8; } .dbk-uken { order: 9; } .dbk-rekker { order: 10; } .dbk-matpenger { order: 11; }
+
 @media (min-width: 560px) {
   .db-hoderad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (min-width: 760px) {
+@media (min-width: 700px) {
   .db { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 14px; padding: 18px; margin: 0; }
   .dbk-topp, .dbk-dagen, .dbk-hode, .dbk-uken { grid-column: span 2; }
 }
-@media (min-width: 1040px) {
-  .db { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .dbk-topp, .dbk-dagen, .dbk-hode { grid-column: span 4; }
-  .dbk-ringer, .dbk-sovn, .dbk-vann, .dbk-vane { grid-column: span 2; }
-  .dbk-rekker, .dbk-matpenger { grid-column: span 2; }
-  .dbk-uken { grid-column: span 6; }
+/* Liggende iPad og PC: tre spalter som fylles hver for seg */
+@media (min-width: 1000px) {
+  .db { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+  .db-kol { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .db-kol > .db-kort { order: 0; }
+  .db-hoderad { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; }
+  .db-humor { grid-row: span 2; }
+  .db-uke { grid-template-columns: minmax(0, 1fr); overflow: visible; gap: 5px; margin: 0; padding: 0; }
+  .db-ukedag { display: flex; align-items: flex-start; gap: 8px; min-height: 0; padding: 7px 10px; }
+  .db-ukehode { flex: 0 0 74px; margin: 0; }
+  .db-ukedag > .db-hendelse:first-of-type { margin-top: 0; }
+  .db-ukedag { flex-wrap: wrap; }
+  .db-ukedag .db-hendelse { flex: 1 1 auto; margin: 0; }
+  .db-klokke { font-size: 3.4rem; }
+  .db .energi > span { display: none; }
 }
+@media (min-width: 1000px) and (max-width: 1150px) {
+  .db { gap: 12px; padding: 14px; }
+  .db-kol { gap: 12px; }
+  .db-kort { padding: 14px; }
+  .db-ringer { flex-basis: 112px; width: 112px; height: 112px; }
+  .db-bevrad { grid-template-columns: minmax(0, 1fr) 108px; }
+}
+
+/* Fast skjerm: hele siden blir dashbordet */
+html.lpl-fast:has(.fane-dashbord) body { background: #170f2b; }
+html.lpl-fast:has(.fane-dashbord) main > .tilbake, html.lpl-fast:has(.fane-dashbord) main > .topp,
+html.lpl-fast:has(.fane-dashbord) #sky, html.lpl-fast:has(.fane-dashbord) #fanetittel { display: none; }
+html.lpl-fast:has(.fane-dashbord) main { max-width: none; padding: calc(10px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 14px 10px; }
+html.lpl-fast:has(.fane-dashbord) .db { margin: 0; border-radius: 22px; min-height: calc(100vh - 24px); align-content: start; }
+:root.lpl-fast.lpl-fast:has(.fane-dashbord) .lpl-meny { --m-bg: #1b1330; --m-linje: #2e2449; --m-tekst: #b9add6; --m-aktiv: #e3d4ff; --m-aktiv-lys: rgba(201,182,255,.18); }
+/* Om natten dempes skjermen; et trykk vekker den igjen */
+html.db-natt.lpl-fast:has(.fane-dashbord) body::after { content: ""; position: fixed; inset: 0; z-index: 2000; background: rgba(0,0,0,.62); pointer-events: none; transition: background .6s; }

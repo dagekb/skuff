@@ -183,6 +183,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `dbk-<navn>` (ikke `db-`, det kolliderer med indre klasser). Nye data: `state.sovn[dato]={legg,opp}`, `state.vann[dato]=ml`,
   `state.rekker=[{id,navn,ikon,start,best}]` («dager uten …», medaljer 1/3/7/14/30/…), `innst.vannMaal`, `innst.ukensVane`;
   vaskes ved å pakke inn `migrer`, holdes 400 dager. Tipsene er enkle regler i nettleseren (ingen KI/API-nøkkel).
+  Tre spalter (`.db-kol`) fra 1000 px; under det er spaltene `display: contents` og kortene ordnes med CSS `order`.
+  Apple Watch: en iPhone-snarvei åpner `/livsplanleggeren/?helse&sovn=…&skritt=…&trening=…&kcal=…&puls=…&legg=HH:MM&opp=HH:MM`
+  (søvn i timer/min/sek). Tallene venter i localStorage `lpl_helse_vent` i 15 min og flettes inn i hver `migrer`, så et svar
+  fra databasen ikke sletter dem før de er lagret. `state.helse[dato]={skritt,trening,kcal,puls}`, søvn som `sovn[dato].timer`.
+  Fast skjerm (localStorage `lpl_fast`, per enhet): åpner på #dashbord, skjuler toppen (CSS `:has(.fane-dashbord)`), Wake Lock,
+  `SKY.oppdater()` hvert 5. min, vær hvert 30. min, dempes 23–06 og laster siden på nytt kl. 4.
 - Konto er påkrevd: `js/konto.js` lastes på alle tre sidene og legger en innloggingsport (`.lpl-port`, eget CSS) over hele siden
   til man er logget inn. Fanene «Logg inn» (`lager.php?app=livsplan&gjor=inn`) og «Ny bruker» (`gjor=ny`, samme krav og bremser
   som `nybruker.php`), begge JSON. Porten styres av hendelsen `sky-status` fra `lagring.js` (`SKY.info()`): «ok» skjuler den,
