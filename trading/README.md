@@ -1,8 +1,8 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 44 strategier (24 typer på 15-minutters,
+En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 45 strategier (24 typer på 15-minutters,
 1-times og 4-timers lys og to typer bare på 4-timers lys, minus de 33 som tapte penger hvert år siden 2018, pluss våre
-egne v1, v2 og v3, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+egne v1–v4, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
 90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
@@ -208,6 +208,41 @@ WAVES), så det ikke bare er vinnerne som er med.
   fire myntene i 2024–2026, var ett tilfelle. Alle tre er med i papirhandelen.
 - Til v4: bruk de 32 myntene over (16 til utvikling, 12 som prøve er nå brukt) og finn nye, usette mynter til neste
   prøve. Nye idéer bør prøves mot v2, ikke mot v1.
+
+### v4: gevinstlås og tapsgrense for året (`egen-v4-4h`, desember 2026)
+
+Eieren ba om en versjon som går i pluss alle årene. Det er lett å finne i historikken (tilpass til årene), men vanskelig
+på data strategien ikke har sett. Målet i utviklingen var derfor andelen kurv-år i pluss på de fem kurvene 2018–2023
+(29 kurv-år), og et så lite verste år som mulig.
+
+- Utgangspunkt: v2 gikk i pluss i 19 av 29 kurv-år (med 1 % risiko 20). De tapende årene var særlig 2023 for
+  altcoin-kurvene (Bitcoin steg, de falt) og 2018.
+- Ny brems i motoren (`bremsFaktor()` i `storrelse()`, årets start i `oppdaterRisiko()`, likt i boten og backtesten),
+  bare for strategier som ber om den: `aarsTapsgrense` (ingen kjøp resten av året), `aarsMinus` (lavere risiko når
+  året er i minus), `aarsLaas` + `laasRisiko` (lavere risiko når året er i pluss), `toppBrems` + `bremsMin`.
+- Funn: bremser gjør dårlige år mindre, men gjør dem ikke gode. Tapsgrense alene ga færre år i pluss (strategien står
+  stille og henter seg ikke inn). Gevinstlåsen ga flest år i pluss: 22–23 av 29 for lås ved +5–10 % og risiko × 0,15–0,25,
+  men 19 av 29 ved +15 % og mer. Filtrene (mynten i egen opptrend, stigende eller lengre Bitcoin-linje, markedsbredde)
+  hjalp ikke.
+- v4 = v2 + gevinstlås (fra +10 % i året bare en firedel av risikoen) + tapsgrense (ingen kjøp etter −10 % i året).
+  Utvikling: 21 av 29 kurv-år i pluss, verste år −12 % (v2: −28 %), største fall i snitt 24 % (v2: 39 %). På
+  BTC/ETH/XRP/BNB i pluss alle seks årene: +10, +19, +67, +59, +4 og +22 %.
+- **Endelig prøve, kjørt én gang**: 16 mynter ingen strategi var sett på (MATIC/ONE/FTM/CHZ, KAVA/BAND/RVN/IOST,
+  SOL/DOT/AVAX/EGLD og NEAR/FIL/UNI/AAVE, 2019/2020–2026; LUNA ble byttet med EGLD før prøven fordi kursrekken har et
+  brudd da den nye mynten kom i 2022) og de fem utviklingskurvene i 2024–2026, i alt 45 kurv-år:
+
+  | | År i pluss | Verste år | Medianår | Største fall i snitt |
+  | --- | --- | --- | --- | --- |
+  | **v4** | 31 av 45 | **−11 %** | 15 % | **22 %** |
+  | v2 | **34 av 45** | −24 % | 15 % | 32 % |
+  | v1 | 34 av 45 | −24 % | 14 % | 39 % |
+  | v3 | 32 av 45 | −31 % | 12 % | 34 % |
+
+  v4 gikk altså **ikke** i pluss alle år, og hadde færre år i pluss enn v2: tapsgrensen gjør at flere år ender rundt
+  −10 %. Men de dårlige årene ble halvparten så store, og fallene en tredjedel mindre. Prisen er mindre gevinst i de
+  beste årene (MATIC/ONE/FTM/CHZ 2021: +85 % mot +542 % for v2). På BTC/ETH/XRP/BNB 2024–2026: +30, +10 og 0 %.
+- Lærdom: med bare kjøp (ingen shorting) og krypto som falt over 50 % i 2018, 2022 og 2026, er «i pluss hvert år» ikke
+  noe vi har klart å få til på data strategien ikke har sett. v4 er den forsiktigste av våre, v2 den mest robuste.
 
 ## Kjøre lokalt
 

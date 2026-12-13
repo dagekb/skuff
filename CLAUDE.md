@@ -362,7 +362,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   USD hver, som kan sammenlignes over 90–365 dager og aktiveres. Detaljer og Binance-oppsett: `trading/README.md`.
 - `trading/js/motor.js` er felles for boten (Node) og dashbordet (nettleseren): indikatorer, strategiene (`FAMILIER`: 24 typer
   × `INTERVALLER` 15m/1h/4h = 72, to typer bare på 4h, pluss våre egne `egen-v<n>`, minus `FJERNET` (33 som tapte hvert år
-  2018–2026, tatt ut 13. desember 2026 etter ønske fra eieren; kan fortsatt prøves under «Test strategi») = 44, id `<type>-<lys>`, `lagStrategi(id, overstyr)`), felles `signalInn`/`forvaltPosisjon`
+  2018–2026, tatt ut 13. desember 2026 etter ønske fra eieren; kan fortsatt prøves under «Test strategi») = 45, id `<type>-<lys>`, `lagStrategi(id, overstyr)`), felles `signalInn`/`forvaltPosisjon`
   (stopp × ATR, kursmål, glidende stopp, tidsgrense), risiko, gebyrer (`simulerKjop`/`simulerSalg`: som Binance trekkes
   kjøpsgebyret i mynten og salgsgebyret i USDT, avrundet til Binance sine steg), regnskap og `backtest(data, cfg, strategi, valg)`.
   «Myntkast» er en kontroll som kjøper tilfeldig (fast `terning`, likt i backtest og live). Kjør `node --test trading/bot/test.js`.
@@ -394,7 +394,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `node trading/bot/forsk.js <id>`, låses, og testes én gang på 2024–i dag med `--prove`. Fra v3 utvikles og prøves de
   også på andre mynter (`--mynter A,B,…`, lys fra data-api.binance.vision i hurtiglageret), fordi 2024– er sett. Familiene kan ha `intervaller`,
   `lysTrengs` (boten og backtestene henter flere lys), `marked: true` (`ind` får `ctx.alle` med alle myntene og Bitcoin)
-  og egen risiko (`risikoPerHandel`, `maksAndelPerMynt` i `param`, brukt via `risikoFor`). Metode og resultater:
+  og egen risiko (`risikoPerHandel`, `maksAndelPerMynt` i `param`, brukt via `risikoFor`), og en brems for året eller fall fra
+  toppen (`aarsLaas`/`laasRisiko`, `aarsTapsgrense`, `aarsMinus`, `toppBrems`/`bremsMin`; `bremsFaktor()`, årets start i `konto.aar`). Metode og resultater:
   «Våre egne strategier» i `trading/README.md`.
 - `.github/workflows/trading-bot.yml` kjører hvert kvarter (minutt 4, 19, 34, 49) og ved endringer under `trading/` på main,
   og backtesten og historikken én gang i døgnet. Alt lagres på grenen `trading-data` som én lagring uten historikk (`git commit-tree` +

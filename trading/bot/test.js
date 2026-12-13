@@ -90,9 +90,9 @@ function kunstigeLys(n, ivMs, frø = 7) {
 
 test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne, med overstyring', () => {
   const ider = M.strategiIder();
-  // 77 i alt, minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
+  // 78 i alt, minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
   assert.strictEqual(M.FJERNET.size, 33);
-  assert.strictEqual(ider.length, 77 - 33);
+  assert.strictEqual(ider.length, 78 - 33);
   assert.strictEqual(new Set(ider).size, ider.length);
   assert.ok(ider.includes('gullkors-4h') && !ider.includes('gullkors-1h') && ider.includes('ichimoku-4h'));
   assert.ok(!ider.includes('ichimoku-15m') && !ider.some(id => id.startsWith('rsi2-')) && ider.includes('myntkast-4h'));
@@ -100,6 +100,7 @@ test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne,
   for (const id of M.FJERNET) assert.ok(M.lagStrategi(id), id);
   assert.ok(ider.includes('egen-v1-4h') && ider.includes('egen-v2-4h') && ider.includes('egen-v3-4h'));
   assert.strictEqual(M.lagStrategi('egen-v3-1h'), null);
+  assert.ok(ider.includes('egen-v4-4h') && M.lagStrategi('egen-v4-4h').param.aarsLaas === 0.1);
   assert.strictEqual(M.lagStrategi('egen-v2-4h').param.stoppAtr, 3);
   assert.strictEqual(M.lagStrategi('egen-v1-1h'), null);
   assert.strictEqual(M.lagStrategi('finnesikke-1h'), null);
@@ -280,4 +281,22 @@ test('egen v1: kjøper utbrudd bare når Bitcoin er over trendlinjen, og med ege
   const bt = M.backtest({ TESTUSDT: mynt }, { mynter: ['TESTUSDT'] }, st, { alle: { TESTUSDT: mynt, BTCUSDT: btc } });
   assert.ok(bt.handler.length > 0 && bt.handler.every(h => h.symbol === 'TESTUSDT'));
   assert.ok(bt.handler.every(h => h.tid > 900 * iv));
+});
+
+test('årsbrems: gevinstlås, tapsgrense og nytt år (egen v4)', () => {
+  const cfg = M.risikoFor(M.medStandard({}), M.lagStrategi('egen-v4-4h'));
+  const konto = { saldo: { USDT: 1000 }, valuta: 'USDT', posisjoner: {}, topp: 1000, pause: {} };
+  M.oppdaterRisiko(konto, 1000, Date.UTC(2025, 5, 1), cfg);
+  assert.strictEqual(konto.aar.start, 1000);
+  assert.strictEqual(M.bremsFaktor(konto, 1050, cfg.risiko), 1);           // +5 %: vanlig risiko
+  assert.strictEqual(M.bremsFaktor(konto, 1100, cfg.risiko), 0.25);        // +10 %: gevinstlås
+  assert.strictEqual(M.bremsFaktor(konto, 950, cfg.risiko), 1);            // −5 %: vanlig
+  assert.strictEqual(M.bremsFaktor(konto, 899, cfg.risiko), 0);            // over 10 % ned: ingen kjøp
+  const full = M.storrelse(konto, 100, 95, 1050, cfg), laast = M.storrelse(konto, 100, 95, 1100, cfg);
+  assert.ok(laast < full * 0.3 && M.storrelse(konto, 100, 95, 899, cfg) === 0);
+  M.oppdaterRisiko(konto, 900, Date.UTC(2026, 0, 2, 12), cfg);           // nytt år: ny start
+  assert.strictEqual(konto.aar.aar, '2026');
+  assert.strictEqual(M.bremsFaktor(konto, 900, cfg.risiko), 1);
+  // Strategier uten brems påvirkes ikke.
+  assert.strictEqual(M.bremsFaktor(konto, 500, M.risikoFor(M.medStandard({}), M.lagStrategi('egen-v2-4h')).risiko), 1);
 });

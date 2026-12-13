@@ -840,6 +840,39 @@
         `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt.`,
         'Utviklet på 20 mynter i 2018–2023 (de fire vi handler og 16 andre). Testet én gang på 12 nye mynter (2019–2026) og på 2024–2026: i pluss i alle 8 prøvene, men med lavere avkastning per fall enn v2 (median 0,42 mot 0,61). På BTC, ETH, XRP og BNB i 2024–2026: +58 % (v2 +43 %, v1 +62 %).'
       ]
+    },
+    'egen-v4': {
+      navn: 'Egen v4: som v2, med gevinstlås og tapsgrense for året', type: 'Egen', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000, marked: true,
+      kort: 'Vår egen, versjon 4: som v2, men satser mindre resten av året når året er 10 % i pluss, og kjøper ikke mer når året er 10 % i minus.',
+      param: { innLengde: 100, utLengde: 40, btcLengde: 600, stoppAtr: 3, risikoPerHandel: 0.02, maksAndelPerMynt: 0.5,
+        aarsLaas: 0.1, laasRisiko: 0.25, aarsTapsgrense: 0.1 },
+      ind(L, p, c, ctx) {
+        const btc = ctx && ctx.alle && ctx.alle.BTCUSDT;
+        const btcOk = new Array(L.length).fill(null);
+        if (btc && btc.length) {
+          const e = ema(btc.map(x => x.c), p.btcLengde), m = new Map();
+          btc.forEach((x, i) => { if (e[i] != null) m.set(x.t, x.c > e[i]); });
+          L.forEach((x, i) => { const v = m.get(x.t); btcOk[i] = v == null ? null : v; });
+        }
+        return { topp: hoyesteFor(L.map(x => x.h), p.innLengde), bunn: lavesteFor(L.map(x => x.l), p.utLengde), btcOk };
+      },
+      inn(L, I, i, p) {
+        if (I.topp[i] == null) return null;
+        if (I.btcOk[i] == null) return { status: `Venter på nok data om Bitcoin (trendlinje over ${p.btcLengde} lys).` };
+        const over = L[i].c > I.topp[i];
+        if (over && I.btcOk[i]) return { kjop: true, grunn: `Ny ${p.innLengde}-lystopp, Bitcoin i opptrend` };
+        if (!I.btcOk[i]) return { status: `Bitcoin er under trendlinjen (EMA ${p.btcLengde}), så ingen kjøp nå.` };
+        return { status: `Bitcoin er i opptrend. Venter på lukking over ${prisTekst(I.topp[i])} (toppen de siste ${p.innLengde} lysene).` };
+      },
+      ut: (pos, L, I, i, p) => (I.bunn[i] != null && L[i].c < I.bunn[i] ? `Under ${p.utLengde}-lysbunnen` : null),
+      forklaring: p => [
+        `Kjøper når kursen lukker over toppen de siste ${p.innLengde} lysene (ca. ${Math.round(p.innLengde / 6)} døgn), men bare når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}).`,
+        `Selger når kursen lukker under bunnen de siste ${p.utLengde} lysene, ved stopp-tap eller tidsgrensen. Kjøp og salg er som i v2.`,
+        `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt.`,
+        `Gevinstlås: når året er ${tall(p.aarsLaas * 100, 0)} % i pluss, risikeres bare ${tall(p.laasRisiko * 100, 0)} % av det vanlige resten av året, så gevinsten ikke går tapt.`,
+        `Tapsgrense: når året er ${tall(p.aarsTapsgrense * 100, 0)} % i minus, kjøper den ikke mer før nyttår. Handler som er åpne, kan fortsatt tape litt.`,
+        'Laget for å gå i pluss flest mulig år. Utviklet på 20 mynter i 2018–2023 og prøvd én gang på 16 nye mynter og 2024–2026: i pluss i 31 av 45 kurv-år (v2: 34), men verste år −11 % (v2: −24 %) og en tredjedel mindre fall. Den gikk altså ikke i pluss alle år.'
+      ]
     }
   };
 
@@ -1017,6 +1050,7 @@
     const meldinger = [];
     const dato = osloDato(tid);
     if (!konto.dag || konto.dag.dato !== dato) konto.dag = { dato, start: verdiNaa, stoppet: false };
+    if (!konto.aar || konto.aar.aar !== dato.slice(0, 4)) konto.aar = { aar: dato.slice(0, 4), start: verdiNaa };
     if (verdiNaa > konto.topp) konto.topp = verdiNaa;
     const r = cfg.risiko;
     if (!konto.dag.stoppet && r.dagligTapsgrense && verdiNaa < konto.dag.start * (1 - r.dagligTapsgrense)) {
@@ -1040,18 +1074,38 @@
   }
 
   // Strategier kan ha egen risiko per handel og egen grense per mynt (param.risikoPerHandel, param.maksAndelPerMynt).
+  // Strategier kan også ha en brems (se bremsFaktor): toppBrems, bremsMin, aarsTapsgrense, aarsMinus, aarsLaas, laasRisiko.
+  const BREMS = ['toppBrems', 'bremsMin', 'aarsTapsgrense', 'aarsMinus', 'aarsLaas', 'laasRisiko'];
   function risikoFor(cfg, strat) {
     const p = (strat && strat.param) || {}, r = {};
     if (p.risikoPerHandel != null) r.risikoPerHandel = p.risikoPerHandel;
     if (p.maksAndelPerMynt != null) r.maksAndelPerMynt = p.maksAndelPerMynt;
+    for (const k of BREMS) if (p[k] != null) r[k] = p[k];
     return Object.keys(r).length ? flett(cfg, { risiko: r }) : cfg;
+  }
+
+  // Hvor stor del av vanlig risiko et nytt kjøp får (1 = vanlig, 0 = ingen kjøp). Bare for strategier som ber om det:
+  // - aarsTapsgrense: ingen nye kjøp resten av kalenderåret når verdien er så mye under årets start
+  // - aarsMinus: denne andelen av risikoen så lenge året er i minus
+  // - aarsLaas + laasRisiko: når året er så mye i pluss, bare laasRisiko av risikoen (for å beholde gevinsten)
+  // - toppBrems + bremsMin: risikoen synker jevnt med fallet fra toppen, ned til bremsMin ved et fall på toppBrems
+  function bremsFaktor(konto, verdiNaa, r) {
+    let f = 1;
+    if (r.toppBrems && konto.topp) f = Math.min(f, Math.max(r.bremsMin != null ? r.bremsMin : 0.25, 1 - (1 - verdiNaa / konto.topp) / r.toppBrems));
+    if (konto.aar && konto.aar.start) {
+      const iAar = verdiNaa / konto.aar.start - 1;
+      if (r.aarsTapsgrense && iAar <= -r.aarsTapsgrense) return 0;
+      if (r.aarsMinus != null && iAar < 0) f = Math.min(f, r.aarsMinus);
+      if (r.aarsLaas && iAar >= r.aarsLaas) f = Math.min(f, r.laasRisiko != null ? r.laasRisiko : 0.5);
+    }
+    return f;
   }
 
   // Hvor mye USDT et kjøp skal være: tap ved stopp (inkl. gebyrer) skal være høyst risikoPerHandel av verdien.
   function storrelse(konto, pris, stopp, verdiNaa, cfg) {
     const r = cfg.risiko;
     const tapPerKrone = (pris - stopp) / pris + rundeKost(cfg);
-    let usdt = (verdiNaa * r.risikoPerHandel) / tapPerKrone;
+    let usdt = (verdiNaa * r.risikoPerHandel * bremsFaktor(konto, verdiNaa, r)) / tapPerKrone;
     const ledig = (konto.saldo[konto.valuta] - verdiNaa * r.kontantReserve) / (1 + gebyrSats(cfg, false));
     usdt = Math.min(usdt, verdiNaa * r.maksAndelPerMynt, ledig);
     return Math.max(0, usdt);
@@ -1328,11 +1382,11 @@
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 6,
+    VERSJON: 7,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg,
     nyKonto, verdi, bokforKjop, bokforSalg,
-    oppdaterRisiko, kanKjope, storrelse, risikoFor,
+    oppdaterRisiko, kanKjope, storrelse, risikoFor, bremsFaktor,
     signalInn, forvaltPosisjon, sjekkStoppMal, stoppGrunn,
     referanse, referanseVerdi, statistikk, perMynt, backtest, utenNodstopp, nodstoppTid,
     pst, tall, prisTekst

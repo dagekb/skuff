@@ -222,8 +222,10 @@ async function runde(mappe, valg = {}) {
             const stopp = pris - (sg.pris - sg.stopp);
             const mal = sg.mal ? pris + (sg.mal - sg.pris) : null;
             const usdt = M.storrelse(konto, pris, stopp, M.verdi(konto, priser), M.risikoFor(cfg, strat));
+            const brems = M.bremsFaktor(konto, M.verdi(konto, priser), M.risikoFor(cfg, strat).risiko);
             const fyll = usdt > 0 ? await bors.kjop(sym, usdt) : null;
-            if (!fyll) si(id, sym, 'info', `${sg.grunn}, men beløpet (${r2(usdt)} USD) er under minste ordre.`);
+            if (!fyll && brems === 0) si(id, sym, 'info', `${sg.grunn}, men kjøper ikke: årets tapsgrense er nådd.`);
+            else if (!fyll) si(id, sym, 'info', `${sg.grunn}, men beløpet (${r2(usdt)} USD) er under minste ordre.`);
             else {
               const h = M.bokforKjop(konto, sym, fyll, { stopp, mal, grunn: sg.grunn, atr: sg.atr }, naa);
               const ny = konto.posisjoner[sym];
