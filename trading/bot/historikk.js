@@ -151,7 +151,8 @@ async function kjor(mappe, valg = {}) {
   if (!valg.tving) {
     const gammel = lesJson(aarFil);
     const mangler = gammel ? (valg.ider || M.strategiIder()).filter(id => !gammel.strategier || !gammel.strategier[id]) : [];
-    if (gammel && naa - gammel.laget < 20 * 36e5 && !mangler.length) { console.log('Historikken er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
+    const sammeMynter = gammel && JSON.stringify(gammel.mynter) === JSON.stringify(cfg.mynter) && fs.existsSync(path.join(ut, 'mynter.json'));
+    if (gammel && naa - gammel.laget < 20 * 36e5 && !mangler.length && sammeMynter) { console.log('Historikken er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
   }
   const t0 = Date.now();
   const syms = cfg.mynter;
@@ -186,6 +187,7 @@ async function kjor(mappe, valg = {}) {
     gebyr: ekte.gebyr, slure: ekte.slure, risiko: ekte.risiko, ref, s: {}
   };
   const ider = valg.ider || M.strategiIder();
+  const perMynt = {};
   for (const iv of M.INTERVALLER) {
     const liste = ider.filter(id => M.lagStrategi(id).intervall === iv);
     if (!liste.length) continue;
@@ -197,6 +199,7 @@ async function kjor(mappe, valg = {}) {
       const strat = M.lagStrategi(id, cfg.overstyr);
       const r = M.backtest(data, cfg, strat, { fra: START, til: slutt, filtre });
       dager.s[id] = tilDager(r, D);
+      perMynt[id] = myntAar(r, aarListe(D));
     }
     console.log(`${iv}: ${liste.length} strategier på ${((Date.now() - t1) / 1000).toFixed(0)} s`);
   }
@@ -220,12 +223,47 @@ async function kjor(mappe, valg = {}) {
   }
   for (const r of Object.values(dager.s)) { delete r.L; for (const k of ['d', 'lo', 'n', 'w', 'f']) r[k] = pakk(r[k]); }
   skrivJson(path.join(ut, 'dager.json'), dager);
+  // Myntens egen kursendring per år (fra første kurs i året, også når mynten kom på Binance midt i året).
+  const kurs = {};
+  for (const s of syms) {
+    kurs[s] = {};
+    for (const y of aar) {
+      let a = y.a;
+      while (a < y.b && !ref[s][a]) a++;
+      if (a < y.b && ref[s][y.b]) kurs[s][y.aar] = +(ref[s][y.b] / ref[s][a] - 1).toFixed(4);
+    }
+  }
+  skrivJson(path.join(ut, 'mynter.json'), { laget: naa, mynter: syms, aar: aar.map(y => y.aar), forklaring: MYNT_FORKLARING, kurs, strategier: perMynt });
   skrivJson(aarFil, ov);
 
   const beste = Object.entries(ov.strategier).sort((a, b) => b[1].hele.avkastning - a[1].hele.avkastning).slice(0, 3);
   console.log(`Historikk ${aar[0].aar}–${aar[aar.length - 1].aar} (${D} døgn) tok ${((Date.now() - t0) / 1000).toFixed(0)} s. ` +
     `Best: ${beste.map(([id, o]) => `${id} ${M.pst(o.hele.avkastning)}`).join(', ')}. Kjøp og hold: ${M.pst(ov.kjopOgHold.hele)}.`);
   return ov;
+}
+
+// Resultatet per mynt per år i den felles kontoen: summen av gevinst og tap på handler som ble avsluttet i året,
+// delt på verdien ved årets start. Åpne handler ved nyttår telles året de selges, så summen over myntene kan avvike
+// litt fra årets resultat. Per mynt og år: [bidrag, antall handler, antall med gevinst].
+const MYNT_FORKLARING = 'Per strategi, mynt og år: [bidrag (gevinst og tap på avsluttede handler / verdien ved årets start), handler, vunnet]. kurs: myntens egen endring i året.';
+function myntAar(r, aar) {
+  const ut = {};
+  const kurve = r.kurve;
+  let k = 0;
+  for (const y of aar) {
+    const a = START + y.a * DAG, b = START + y.b * DAG;
+    while (k + 1 < kurve.length && kurve[k + 1][0] <= a) k++;
+    const start = kurve[k] ? kurve[k][1] : null;
+    if (!start) continue;
+    for (const h of r.handler) {
+      if (h.side !== 'selg' || h.tid < a || h.tid >= b) continue;
+      const m = ut[h.symbol] || (ut[h.symbol] = {});
+      const x = m[y.aar] || (m[y.aar] = [0, 0, 0]);
+      x[0] += h.resultat / start; x[1]++; if (h.resultat > 0) x[2]++;
+    }
+  }
+  for (const m of Object.values(ut)) for (const x of Object.values(m)) x[0] = +x[0].toPrecision(4);
+  return ut;
 }
 
 // Pakker en liste med heltall som tekst: «~N» er N nuller på rad (mange døgn uten handler), ellers tallet.

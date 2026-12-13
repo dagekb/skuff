@@ -204,17 +204,29 @@ test('papirbørs og bot: en runde med falske markedsdata', async () => {
   const t = JSON.parse(fs.readFileSync(path.join(mappe, 'tilstand.json')));
   assert.strictEqual(t.versjon, 2);
   assert.strictEqual(t.runder, 1);
+  const innst = M.medStandard(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'innstillinger.json'))));
+  const antallMynter = innst.mynter.length;
+  assert.deepStrictEqual(t.mynter, innst.mynter);
   assert.strictEqual(Object.keys(t.strategier).length, M.strategiIder().length);
   for (const [id, s] of Object.entries(t.strategier)) {
     // Noen strategier (f.eks. tidsserie-momentum) kjøper med en gang; da har de bare betalt gebyr og slure.
     assert.ok(Math.abs(s.verdi - 1000) < 5, `${id}: ${s.verdi}`);
-    assert.strictEqual(Object.keys(s.signaler).length, 4, id);
+    assert.strictEqual(Object.keys(s.signaler).length, antallMynter, id);
   }
   await runde(mappe, { naa: naa + 15 * 60000, marked, bors: lagBors(), stille: true });
   const k = JSON.parse(fs.readFileSync(path.join(mappe, 'kurve.json')));
   assert.strictEqual(k.t.length, 2);
   assert.strictEqual(Object.keys(k.s).length, M.strategiIder().length);
   assert.ok(Object.values(k.s).every(a => a.length === 2));
+  // Endres myntene i innstillingene, starter papirhandelen på nytt.
+  const t2 = JSON.parse(fs.readFileSync(path.join(mappe, 'tilstand.json')));
+  assert.strictEqual(t2.runder, 2);
+  t2.mynter = ['BTCUSDT', 'ETHUSDT'];
+  fs.writeFileSync(path.join(mappe, 'tilstand.json'), JSON.stringify(t2));
+  await runde(mappe, { naa: naa + 30 * 60000, marked, bors: lagBors(), stille: true });
+  const t3 = JSON.parse(fs.readFileSync(path.join(mappe, 'tilstand.json')));
+  assert.strictEqual(t3.runder, 1);
+  assert.deepStrictEqual(t3.mynter, innst.mynter);
   fs.rmSync(mappe, { recursive: true });
 });
 

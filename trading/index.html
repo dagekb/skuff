@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6f1ea">
 <script src="/tema.js"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='6' fill='%23b4643c'/><path d='M8 21l6-6 4 4 7-8' stroke='%23f6f1ea' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="stylesheet" href="css/stil.css?v=7">
+<link rel="stylesheet" href="css/stil.css?v=8">
 </head>
 <body>
 <header class="topp">
@@ -70,6 +70,13 @@
     </div>
 
     <h2 class="seksjon">Myntene</h2>
+    <div class="kort">
+      <div class="kort-hode"><h2>Dine mynter</h2><span class="lenke-liten" id="dine-mynter-antall"></span></div>
+      <p class="under">Trykk på en mynt for å ta den med eller ut. Valget lagres i denne nettleseren og bestemmer hvilke mynter du ser her,
+        i kursgrafene, under «Handler» og i tallene per mynt. Boten papirhandler alle myntene uansett, med én felles konto per strategi.</p>
+      <div class="mynt-brikker" id="dine-mynter" role="group" aria-label="Dine mynter"></div>
+      <div class="melding" id="dine-mynter-melding" hidden></div>
+    </div>
     <div class="mynter" id="mynter"></div>
 
     <div class="kort">
@@ -93,6 +100,11 @@
       <pre class="kode" id="aktive-json"></pre>
       <p class="knapperad">
         <button type="button" class="knapp liten" id="kopier-aktive">Kopier</button>
+      </p>
+      <p class="under">Myntene den handler, står i <code>"mynter"</code>. Linjen under har dine mynter.</p>
+      <pre class="kode" id="mynter-json"></pre>
+      <p class="knapperad">
+        <button type="button" class="knapp liten" id="kopier-mynter">Kopier</button>
         <a class="knapp liten" href="https://github.com/dagekb/skuff/edit/main/trading/innstillinger.json" target="_blank" rel="noopener">Endre innstillingene på GitHub</a>
       </p>
     </div>
@@ -102,10 +114,10 @@
   <section class="fane" id="fane-strategier" hidden>
     <div class="kort">
       <h2>Alle strategiene</h2>
-      <p class="under" id="strategier-under">Hver strategi starter med 1 000 fiktive USD og handler BTC, ETH, XRP og BNB med gebyrer.
+      <p class="under" id="strategier-under">Hver strategi starter med 1 000 fiktive USD og handler alle myntene fra én konto, med gebyrer.
         «Backtest» er de siste 90, 180 eller 365 dagene på ekte kurser. «År for år» og «Velg periode» går tilbake til 2018.
         «Live» er papirhandelen siden boten startet.
-        Trykk ☆ for å aktivere en strategi, eller på navnet for å se hvordan den har handlet.</p>
+        Trykk ☆ for å aktivere en strategi, eller på navnet for å se hvordan den har handlet. Under «Mynter» ser du hva hver mynt bidro med.</p>
       <div class="filterrad" role="group" aria-label="Periode">
         <span class="filter-etikett">Periode</span>
         <span class="segment" id="strat-periode"></span>
@@ -128,6 +140,9 @@
         <span class="segment" id="strat-intervall"></span>
         <span class="filter-etikett mellom">Vis</span>
         <span class="segment" id="strat-vis"></span>
+      </div>
+      <div class="filterrad">
+        <label class="velg-strategi">Mynter <select id="strat-mynt"></select></label>
       </div>
     </div>
     <div class="kort">
@@ -182,8 +197,14 @@
       <p class="under">Hva strategien venter på i hver mynt, etter siste lukkede lys.</p>
       <div class="tabell-ramme"><table class="tabell" id="tab-s-signaler"></table></div>
     </div>
+    <div class="kort" id="s-mynt-aar-kort" hidden>
+      <h2>Per mynt, år for år</h2>
+      <p class="under" id="s-mynt-aar-under"></p>
+      <div class="tabell-ramme"><table class="tabell" id="tab-s-mynt-aar"></table></div>
+    </div>
     <div class="kort" id="s-mynt-kort">
       <h2>Per mynt</h2>
+      <p class="under" id="s-mynt-under"></p>
       <div class="tabell-ramme"><table class="tabell" id="tab-s-mynt"></table></div>
     </div>
     <div class="kort" id="s-kurs-kort">
@@ -203,7 +224,7 @@
       <h2>Slik handler strategien</h2>
       <div class="tekst" id="s-forklaring"></div>
       <details class="graf-tabell"><summary>Alle innstillingene</summary><div class="tabell-ramme"><table class="tabell" id="tab-s-param"></table></div></details>
-      <p class="knapperad"><a class="knapp liten" id="s-test-lenke" href="#test">Test med egne innstillinger</a></p>
+      <p class="knapperad"><a class="knapp liten" id="s-test-lenke" href="#test">Test med dine mynter og egne innstillinger</a></p>
     </div>
   </section>
 
@@ -211,6 +232,7 @@
   <section class="fane" id="fane-handler" hidden>
     <div class="filterrad">
       <label class="velg-strategi">Strategi <select id="handler-velger"></select></label>
+      <label class="velg-strategi">Mynter <select id="handler-mynt"></select></label>
     </div>
     <div class="fliser" id="handler-fliser"></div>
     <div class="kort">
@@ -365,8 +387,8 @@
   Kurser fra Binance sitt åpne API. Papirhandel med fiktive penger, ikke investeringsråd.
 </footer>
 
-<script src="js/motor.js?v=7"></script>
-<script src="js/graf.js?v=7"></script>
-<script src="js/dashbord.js?v=7"></script>
+<script src="js/motor.js?v=8"></script>
+<script src="js/graf.js?v=8"></script>
+<script src="js/dashbord.js?v=8"></script>
 </body>
 </html>

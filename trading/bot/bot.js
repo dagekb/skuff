@@ -96,8 +96,12 @@ async function runde(mappe, valg = {}) {
   if (tilstand && tilstand.versjon === VERSJON && tilstand.modus !== cfg.modus && !valg.nullstill) {
     throw new Error(`Modus er endret fra ${tilstand.modus} til ${cfg.modus}. Kjør med --nullstill for å starte på nytt.`);
   }
-  if (!tilstand || valg.nullstill || tilstand.versjon !== VERSJON) {
-    const grunn = !tilstand || valg.nullstill ? '' : ' (ny versjon med mange strategier)';
+  // Endres myntene, starter papirhandelen på nytt, så alle strategiene og kjøp og hold måles på de samme myntene.
+  const sammeMynter = a => Array.isArray(a) && a.length === cfg.mynter.length && a.every((s, i) => s === cfg.mynter[i]);
+  const gamleMynter = tilstand && (tilstand.mynter || (tilstand.startPriser && Object.keys(tilstand.startPriser)));
+  const nyeMynter = tilstand && tilstand.versjon === VERSJON && gamleMynter && !sammeMynter(gamleMynter);
+  if (!tilstand || valg.nullstill || tilstand.versjon !== VERSJON || nyeMynter) {
+    const grunn = !tilstand || valg.nullstill ? '' : nyeMynter ? ` (nye mynter: ${cfg.mynter.map(s => s.replace(/USDT$/, '')).join(', ')})` : ' (ny versjon med mange strategier)';
     tilstand = nyTilstand(cfg, naa);
     handler = {}; kurve = null;
     si(null, null, 'info', `Ny start i ${cfg.modus === 'papir' ? 'papirhandel' : cfg.modus}${grunn}: ${cfg.startkapital} ${cfg.valuta} per strategi.`);
@@ -267,7 +271,7 @@ async function runde(mappe, valg = {}) {
 
   const sum = ider.reduce((s, id) => s + tilstand.strategier[id].verdi, 0);
   Object.assign(tilstand, {
-    versjon: VERSJON, modus: cfg.modus, bors: bors.navn, oppdatert: naa, runder: tilstand.runder + 1,
+    versjon: VERSJON, modus: cfg.modus, mynter: cfg.mynter.slice(), bors: bors.navn, oppdatert: naa, runder: tilstand.runder + 1,
     priser, refVerdi: r2(refVerdi), innstillinger: cfg,
     logg: hendelser.reverse().concat(tilstand.logg || []).slice(0, 800)
   });

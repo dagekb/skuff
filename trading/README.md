@@ -1,6 +1,6 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 45 strategier (24 typer på 15-minutters,
+En dagshandel-bot for 14 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 45 strategier (24 typer på 15-minutters,
 1-times og 4-timers lys og to typer bare på 4-timers lys, minus de 33 som tapte penger hvert år siden 2018, pluss våre
 egne v1–v4, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
@@ -34,6 +34,32 @@ stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle 
 - `"aktiv": false` i innstillingene stopper nye kjøp. Åpne posisjoner forvaltes fortsatt (stopp, kursmål, tidsgrense).
 - `"overstyr": { "tilbaketrekk-1h": { "stoppAtr": 2.5 } }` endrer innstillingene for én strategi (i boten og backtesten).
   «Test strategi» i dashbordet lager teksten.
+
+## Myntene
+
+Boten handler de 14 største og mest omsatte myntene på Binance mot USDT: BTC, ETH, XRP, BNB, SOL, DOGE, ADA, TRX, LINK,
+AVAX, LTC, DOT, BCH og XLM (`"mynter"` i `innstillinger.json`). Fram til 13. desember 2026 var det bare de fire første;
+eieren ba da om ti til og om å kunne velge mynt for mynt. Endres listen, starter papirhandelen på nytt (boten lagrer
+myntene i `tilstand.json`), og backtesten og historikken regnes ut på nytt ved neste kjøring.
+
+Hver strategi har én konto for alle myntene, med høyst fire åpne handler samtidig og høyst 30 % i én mynt. Med flere
+mynter blir det flere signaler å velge mellom, så resultatene er ikke de samme som med fire mynter. Tallene og
+lærdommene lenger ned i denne filen (pakke 2, v1–v4) er regnet med de fire første myntene.
+
+På dashbordet:
+- **Dine mynter** (under «Oversikt», lagres i nettleseren som `trading-mynter`): hvilke mynter man ser i myntkortene,
+  kursgrafene, under «Handler» og i tallene per mynt. Linjen `"mynter": [...]` kan kopieres til innstillingene når
+  boten skal handle med ekte penger. Papirhandelen på GitHub handler alltid alle myntene i innstillingene.
+- **Mynter** under «Strategier»: «Alle mynter (hele kontoen)», «Dine mynter» eller én mynt. Per mynt vises
+  *bidraget*: gevinst og tap etter gebyrer på avsluttede handler i mynten, i prosent av startkapitalen (for «År for år»:
+  av verdien ved årets start). Åpne handler er ikke med. Med bare noen av myntene ville strategien handlet annerledes
+  (kapitalen og plassene til fire handler ville gått til dem), så for et ekte svar brukes «Test strategi», som har dine
+  mynter som standard.
+- På siden for én strategi: «Per mynt» (dine mynter først, med summer) og «Per mynt, år for år» med myntens egen
+  kursendring under hvert tall.
+
+Dataene: `backtest/oversikt.json` har `m` per strategi og periode (`{SYM: [resultat i USD, handler, vunnet]}`), og
+`historikk/mynter.json` har `strategier[id][SYM][år] = [bidrag, handler, vunnet]` og `kurs[SYM][år]`.
 
 ## Strategiene
 
@@ -103,10 +129,10 @@ helst periode, med 1 000 USD ved starten av perioden: i `aar.json` for hvert år
 Kjøringen har ingen minste ordre og ingen avrunding til Binance sine steg, så prosentene blir de samme uansett hvor
 stor kontoen er (ellers blir strategier som taper nesten alt, stående fast under minste ordre). En handel som var åpen
 ved starten av en periode, er med. Derfor kan et år avvike noen prosentpoeng fra en egen kjøring som starter tom 1. januar.
-XRP kom på Binance i mai 2018 og BNB i november 2017, så i 2018 handlet strategiene XRP bare fra mai, og kjøp og hold
-for 2018 er BTC, ETH og BNB.
+Mynter som kom på Binance senere (XRP mai 2018, og for eksempel SOL, AVAX og DOT i 2020), handles fra de kom. Kjøp og
+hold for en periode er snittet av myntene som fantes ved starten av perioden.
 
-Resultater 2018 til desember 2026 (kjøp og hold av like mye i hver mynt: +1 837 %, mest takket være BNB):
+Resultater 2018 til desember 2026 med de fire første myntene (kjøp og hold av like mye i hver mynt: +1 837 %, mest takket være BNB):
 - Bare 11 av de 42 ferdige strategiene tjente penger over hele perioden, og ingen av dem slo kjøp og hold. Best var Skilpadde 4t (+515 %,
   ca. 22 % i året), EMA-kryss 4t (+356 %) og EMA-kryss 1t (+285 %). De beste trendstrategiene på 4 timer tapte
   mindre i de dårlige årene (2018, 2022, 2026) og tjente mindre i de gode.

@@ -357,7 +357,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   ikke. Disse sidene har «Spill trygt»-linjen i stedet for drikkelinjen.
 
 ## Trading (skuff.no/trading/)
-- Dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
+- Dagshandel-bot for 14 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, DOGE, ADA, TRX, LINK, AVAX, LTC, DOT, BCH, XLM; de ti siste
+  lagt til 13. desember 2026 etter ønske fra eieren), med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
   1 000 fiktive USD, tar med gebyrer og senere kan kobles til Binance, og samme dag om minst 10 strategier med 1 000 fiktive
   USD hver, som kan sammenlignes over 90–365 dager og aktiveres. Detaljer og Binance-oppsett: `trading/README.md`.
 - `trading/js/motor.js` er felles for boten (Node) og dashbordet (nettleseren): indikatorer, strategiene (`FAMILIER`: 24 typer
@@ -410,4 +411,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Grafene tegnes av `trading/js/graf.js` (canvas, trådkors, verktøytips, piltaster, tabell med tallene). Graffargene er
   CSS-variabler (`--graf-linje`, `--graf-opp`, `--graf-ned`, `--graf-ref`) kontrollert for fargeblindhet mot kortflaten i
   begge temaene; lys som stiger er hule og lys som faller er fylte, så farge ikke er eneste skille.
+- Mynter: `"mynter"` i innstillingene. Hver strategi har én konto for alle myntene. Endres listen, starter papirhandelen
+  på nytt (`tilstand.mynter`), og backtesten/historikken kjøres på nytt. «Dine mynter» (localStorage `trading-mynter`, standard
+  alle) styrer bare hva dashbordet viser, og gir linjen `"mynter"` til innstillingene. Tall per mynt er *bidrag* i den felles
+  kontoen (avsluttede handler / startkapital): `m` i `backtest/oversikt.json` og `historikk/mynter.json` (per år, med `kurs`).
+  Si tydelig at de ikke er det samme som å handle bare de myntene (det gjør «Test strategi»).
 - Papirhandel er ikke investeringsråd: dashbordet skal alltid vise tydelig om det er fiktive eller ekte penger.

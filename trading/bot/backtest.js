@@ -73,7 +73,9 @@ async function kjor(mappe, valg = {}) {
     try {
       const gammel = JSON.parse(fs.readFileSync(oversiktFil, 'utf8'));
       const mangler = (valg.ider || M.strategiIder()).filter(id => !gammel.strategier || !gammel.strategier[id]);
-      if (naa - gammel.laget < 20 * 36e5 && !mangler.length) { console.log('Backtesten er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
+      const sammeMynter = JSON.stringify(gammel.mynter) === JSON.stringify(cfg.mynter);
+      if (!sammeMynter) console.log('Myntene er endret: kjører backtesten nå.');
+      if (naa - gammel.laget < 20 * 36e5 && !mangler.length && sammeMynter) { console.log('Backtesten er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
       if (mangler.length) console.log(`Nye strategier (${mangler.join(', ')}): kjører backtesten nå.`);
     } catch (e) { /* lages på nytt */ }
   }
@@ -107,14 +109,18 @@ async function kjor(mappe, valg = {}) {
         const fra = Math.ceil((sisteSlutt - p * DAG) / ivMs) * ivMs;
         const r = M.backtest(data, cfg, strat, { fra, til: sisteSlutt, filtre, ind });
         const stat = kortStat(r.stat, r.konto, r.kurve, ekte.risiko.maksNedgang);
+        const pm = M.perMynt(r.handler);
         fil.perioder[p] = {
-          fra, til: sisteSlutt, stat, perMynt: M.perMynt(r.handler),
+          fra, til: sisteSlutt, stat, perMynt: pm,
           kurve: tynn(r.kurve, 400),
           kolonner: KOLONNER,
           handler: r.handler.slice(-1200).map(handelRad), antallHandler: r.handler.length,
           aapne: Object.values(r.konto.posisjoner).map(x => ({ symbol: x.symbol, tid: x.tid, inngang: x.inngang, antall: x.antall, stopp: x.stopp, mal: x.mal }))
         };
-        o.p[p] = Object.assign({}, stat, { spark: tynn(r.kurve, 60).map(x => x[1]) });
+        // m: per mynt [resultat i USD, handler, vunnet], så dashbordet kan vise bidraget per mynt i tabellen.
+        const m = {};
+        for (const s of Object.keys(pm)) m[s] = [Math.round(pm[s].resultat * 100) / 100, pm[s].handler, pm[s].vunnet];
+        o.p[p] = Object.assign({}, stat, { spark: tynn(r.kurve, 60).map(x => x[1]), m });
         if (iv === '1h' && !oversikt.kjopOgHold[p]) {
           oversikt.kjopOgHold[p] = { avkastning: r.stat.refAvkastning, spark: tynn(r.kurve, 60).map(x => x[2]), fra, til: sisteSlutt };
         }
