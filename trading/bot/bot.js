@@ -123,11 +123,23 @@ async function runde(mappe, valg = {}) {
   }
 
   // Lysene hentes én gang per mynt og intervall, og bare lukkede lys brukes.
+  // Strategier med lange indikatorer (lysTrengs) får flere lys enn de 1000 Binance gir i ett kall.
   const lysLager = {};
+  const trengs = {};
+  for (const id of ider) { const st = M.lagStrategi(id); trengs[st.intervall] = Math.max(trengs[st.intervall] || 1000, M.FAMILIER[st.familie].lysTrengs || 0); }
   const hentLys = async (sym, iv) => {
-    const n = sym + iv;
-    if (!lysLager[n]) lysLager[n] = kilde.hentLys(sym, iv, { antall: 1000 }).then(l => l.filter(x => x.tSlutt < naa));
+    const n = sym + iv, antall = trengs[iv] || 1000;
+    if (!lysLager[n]) {
+      const valgLys = antall > 1000 ? { fra: naa - antall * M.INTERVALL_MS[iv], til: naa } : { antall };
+      lysLager[n] = kilde.hentLys(sym, iv, valgLys).then(l => l.filter(x => x.tSlutt < naa));
+    }
     return lysLager[n];
+  };
+  // Alle myntene i et intervall (og Bitcoin), for strategier som ser på hele markedet.
+  const alleLys = async iv => {
+    const ut = {};
+    for (const s of [...new Set([...syms, 'BTCUSDT'])]) { try { ut[s] = await hentLys(s, iv); } catch (e) { /* uten denne mynten */ } }
+    return ut;
   };
   // Papirbørsen: hent minuttlysene for alle åpne posisjoner på én gang.
   if (bors.minuttLys) {
@@ -165,7 +177,7 @@ async function runde(mappe, valg = {}) {
       forsok++;
       try {
         const lys = await hentLys(sym, strat.intervall);
-        const ind = M.indikatorer(strat, lys, sym);
+        const ind = M.indikatorer(strat, lys, sym, M.FAMILIER[strat.familie].marked ? await alleLys(strat.intervall) : null);
         const sisteI = lys.length - 1;
         const sist = st.sistBehandlet[sym] || lys[sisteI - 1].t;
         const nye = [];
@@ -209,7 +221,7 @@ async function runde(mappe, valg = {}) {
             const pris = bors.bok[sym].tilbud;
             const stopp = pris - (sg.pris - sg.stopp);
             const mal = sg.mal ? pris + (sg.mal - sg.pris) : null;
-            const usdt = M.storrelse(konto, pris, stopp, M.verdi(konto, priser), cfg);
+            const usdt = M.storrelse(konto, pris, stopp, M.verdi(konto, priser), M.risikoFor(cfg, strat));
             const fyll = usdt > 0 ? await bors.kjop(sym, usdt) : null;
             if (!fyll) si(id, sym, 'info', `${sg.grunn}, men beløpet (${r2(usdt)} USD) er under minste ordre.`);
             else {

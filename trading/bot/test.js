@@ -88,10 +88,12 @@ function kunstigeLys(n, ivMs, frø = 7) {
   return lys;
 }
 
-test('strategiene: 14 typer i 3 intervaller, med overstyring', () => {
+test('strategiene: 14 typer i 3 intervaller og våre egne, med overstyring', () => {
   const ider = M.strategiIder();
-  assert.strictEqual(ider.length, 42);
-  assert.strictEqual(new Set(ider).size, 42);
+  assert.strictEqual(ider.length, 43);
+  assert.strictEqual(new Set(ider).size, 43);
+  assert.ok(ider.includes('egen-v1-4h'));
+  assert.strictEqual(M.lagStrategi('egen-v1-1h'), null);
   assert.strictEqual(M.lagStrategi('finnesikke-1h'), null);
   assert.strictEqual(M.lagStrategi('macd-2h'), null);
   const s = M.lagStrategi('utbrudd-15m', { 'utbrudd-15m': { volumFaktor: 2 } });
@@ -193,7 +195,7 @@ test('papirbørs og bot: en runde med falske markedsdata', async () => {
   const t = JSON.parse(fs.readFileSync(path.join(mappe, 'tilstand.json')));
   assert.strictEqual(t.versjon, 2);
   assert.strictEqual(t.runder, 1);
-  assert.strictEqual(Object.keys(t.strategier).length, 42);
+  assert.strictEqual(Object.keys(t.strategier).length, 43);
   for (const [id, s] of Object.entries(t.strategier)) {
     assert.ok(Math.abs(s.verdi - 1000) < 1e-6, id);
     assert.strictEqual(Object.keys(s.signaler).length, 4, id);
@@ -201,7 +203,7 @@ test('papirbørs og bot: en runde med falske markedsdata', async () => {
   await runde(mappe, { naa: naa + 15 * 60000, marked, bors: lagBors(), stille: true });
   const k = JSON.parse(fs.readFileSync(path.join(mappe, 'kurve.json')));
   assert.strictEqual(k.t.length, 2);
-  assert.strictEqual(Object.keys(k.s).length, 42);
+  assert.strictEqual(Object.keys(k.s).length, 43);
   assert.ok(Object.values(k.s).every(a => a.length === 2));
   fs.rmSync(mappe, { recursive: true });
 });
@@ -241,4 +243,29 @@ test('historikk: døgntallene gir samme resultat som backtesten', () => {
   assert.strictEqual(k[k.length - 1][0], slutt);
   naer(k[k.length - 1][1], 1000 * (1 + s.avkastning), 1e-6);
   assert.deepStrictEqual(Hm.aarListe(D).map(y => [y.aar, y.a, y.b, y.hittil]), [[2018, 0, D, true]]);
+});
+
+test('egen v1: kjøper utbrudd bare når Bitcoin er over trendlinjen, og med egen risiko', () => {
+  const st = M.lagStrategi('egen-v1-4h');
+  const iv = st.ivMs, n = 1400;
+  // Mynten stiger jevnt (nye topper hele tiden). Bitcoin faller først og stiger så.
+  const lag = f => Array.from({ length: n }, (_, i) => { const c = f(i); return { t: i * iv, o: c * 0.999, h: c * 1.0002, l: c * 0.99, c, v: 100, tSlutt: (i + 1) * iv - 1 }; });
+  const mynt = lag(i => 100 * Math.pow(1.001, i));
+  const btc = lag(i => (i < 900 ? 50000 * Math.pow(0.9995, i) : 50000 * Math.pow(0.9995, 900) * Math.pow(1.003, i - 900)));
+  const I = M.indikatorer(st, mynt, 'TESTUSDT', { TESTUSDT: mynt, BTCUSDT: btc });
+  const kjopFor = (a, b) => { let k = 0; for (let i = a; i < b; i++) if (M.signalInn(st, mynt, I, i, cfg).kjop) k++; return k; };
+  assert.strictEqual(kjopFor(650, 900), 0, 'kjøpte mens Bitcoin falt');
+  assert.ok(kjopFor(1050, n) > 0, 'kjøpte ikke da Bitcoin steg');
+  // Uten Bitcoin-data kjøper den aldri.
+  const uten = M.indikatorer(st, mynt, 'TESTUSDT', { TESTUSDT: mynt });
+  assert.ok(!M.signalInn(st, mynt, uten, n - 1, cfg).kjop);
+  // Egen risiko: 2 % per handel og høyst 50 % i én mynt.
+  const r = M.risikoFor(cfg, st).risiko;
+  assert.strictEqual(r.risikoPerHandel, 0.02);
+  assert.strictEqual(r.maksAndelPerMynt, 0.5);
+  assert.strictEqual(M.risikoFor(cfg, M.lagStrategi('macd-4h')), cfg);
+  // Backtesten med Bitcoin bare som filter handler ikke Bitcoin.
+  const bt = M.backtest({ TESTUSDT: mynt }, { mynter: ['TESTUSDT'] }, st, { alle: { TESTUSDT: mynt, BTCUSDT: btc } });
+  assert.ok(bt.handler.length > 0 && bt.handler.every(h => h.symbol === 'TESTUSDT'));
+  assert.ok(bt.handler.every(h => h.tid > 900 * iv));
 });

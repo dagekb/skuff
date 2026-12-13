@@ -53,7 +53,8 @@ function handelRad(h) { return KOLONNER.map(k => (h[k] === undefined ? null : h[
 
 async function hentAlt(syms, iv, naa, dager) {
   const ivMs = M.INTERVALL_MS[iv];
-  const fra = naa - dager * DAG - OPPVARMING * ivMs;
+  const lange = Math.max(0, ...Object.values(M.FAMILIER).filter(f => !f.intervaller || f.intervaller.includes(iv)).map(f => f.lysTrengs || 0));
+  const fra = naa - dager * DAG - Math.max(OPPVARMING, lange) * ivMs;
   const ut = {};
   await Promise.all(syms.map(async s => {
     ut[s] = (await marked.hentLys(s, iv, { fra, til: naa })).filter(x => x.tSlutt < naa);
@@ -71,7 +72,9 @@ async function kjor(mappe, valg = {}) {
   if (!valg.tving && fs.existsSync(oversiktFil)) {
     try {
       const gammel = JSON.parse(fs.readFileSync(oversiktFil, 'utf8'));
-      if (naa - gammel.laget < 20 * 36e5) { console.log('Backtesten er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
+      const mangler = (valg.ider || M.strategiIder()).filter(id => !gammel.strategier || !gammel.strategier[id]);
+      if (naa - gammel.laget < 20 * 36e5 && !mangler.length) { console.log('Backtesten er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
+      if (mangler.length) console.log(`Nye strategier (${mangler.join(', ')}): kjører backtesten nå.`);
     } catch (e) { /* lages på nytt */ }
   }
   const t0 = Date.now();
@@ -94,7 +97,7 @@ async function kjor(mappe, valg = {}) {
     for (const id of liste) {
       const strat = M.lagStrategi(id, cfg.overstyr);
       const ind = {};
-      for (const s of syms) ind[s] = M.indikatorer(strat, data[s], s);
+      for (const s of syms) ind[s] = M.indikatorer(strat, data[s], s, data);
       const fil = {
         id, navn: strat.navn, familie: strat.familie, intervall: iv, type: strat.type, stil: strat.stil, kort: strat.kort,
         param: strat.param, forklaring: M.forklaring(strat), laget: naa, perioder: {}

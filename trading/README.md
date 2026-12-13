@@ -1,7 +1,7 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 42 strategier (14 typer, hver på 15-minutters,
-1-times og 4-timers lys), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+En dagshandel-bot for BTC, ETH, XRP og BNB mot USDT, med dashbord. Den har 43 strategier (14 typer, hver på 15-minutters,
+1-times og 4-timers lys, og vår egen, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
 90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
@@ -15,6 +15,7 @@ stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle 
 | Boten: én runde for alle strategiene per kjøring | `bot/bot.js` |
 | Backtest av alle strategiene (90, 180 og 365 dager) | `bot/backtest.js` |
 | Historikk: alle strategiene fra 2018 til i dag (År for år, Velg periode) | `bot/historikk.js` |
+| Forskning på egne strategier (utviklings- og prøveperiode) | `bot/forsk.js` |
 | Markedsdata (åpent API, ingen nøkkel) | `bot/marked.js` |
 | Papirbørs (fiktive penger) | `bot/bors/papir.js` |
 | Binance (testbørs eller ekte) | `bot/bors/binance.js` |
@@ -65,7 +66,7 @@ Backtest over de siste 12 månedene (desember 2025 til desember 2026, et år der
 bare Bollinger-klem på 4-timers lys gikk i pluss (+4 %, 30 handler). Strategiene på 4-timers og 1-times lys tapte
 for det meste 1–25 %, og alle på 15-minutters lys tapte 20–75 %, mest på gebyrer, omtrent som myntkastet.
 Gebyrene avgjør: 0,1 % per handel er 0,2 % per runde, og på 15-minutterslys er bevegelsene for små til å dekke det.
-Med 42 strategier vil noen se gode ut av flaks, og et år med historikk sier lite om fremtiden. Ikke velg strategi bare
+Med over 40 strategier vil noen se gode ut av flaks, og et år med historikk sier lite om fremtiden. Ikke velg strategi bare
 etter beste backtest (overtilpasning). Se også om den holder seg i papirhandelen fremover.
 
 ## Historikk fra 2018
@@ -81,12 +82,47 @@ XRP kom på Binance i mai 2018 og BNB i november 2017, så i 2018 handlet strate
 for 2018 er BTC, ETH og BNB.
 
 Resultater 2018 til desember 2026 (kjøp og hold av like mye i hver mynt: +1 837 %, mest takket være BNB):
-- Bare 11 av 42 strategier tjente penger over hele perioden, og ingen slo kjøp og hold. Best var Skilpadde 4t (+515 %,
+- Bare 11 av de 42 ferdige strategiene tjente penger over hele perioden, og ingen av dem slo kjøp og hold. Best var Skilpadde 4t (+515 %,
   ca. 22 % i året), EMA-kryss 4t (+356 %) og EMA-kryss 1t (+285 %). De beste trendstrategiene på 4 timer tapte
   mindre i de dårlige årene (2018, 2022, 2026) og tjente mindre i de gode.
 - Alle strategiene på 15-minutters lys tapte nesten alt (−82 til −100 %), år etter år, på gebyrene. Det samme gjorde
   myntkastet på 15 minutter og 1 time.
 - Også her er det mange strategier og ett marked. At noe har virket i 2018–2026, er ingen garanti for at det virker videre.
+
+## Våre egne strategier
+
+Egne strategier står sist i `FAMILIER` i `js/motor.js` med navnet `egen-v<n>`. Hver versjon er en egen strategi med
+egen papirkonto og egen historikk, så vi ser om en ny versjon faktisk er bedre. En versjon som er tatt i bruk, endres
+ikke: forbedringer blir en ny versjon (`egen-v2`), og den gamle kan fjernes senere.
+
+Slik lages en ny versjon, så vi ikke lurer oss selv:
+1. Utvikle og juster bare på **2018–2023**: `node trading/bot/forsk.js egen-v2-4h egen-v1-4h skilpadde-4h`
+   (prøv innstillinger med `--sett innLengde=80,utLengde=30`). Lysene må være hentet først med `historikk.js`.
+2. Velg innstillinger der resultatet er jevnt for nabotallene, ikke den beste toppen. Store sprang mellom nabotall er støy.
+3. Lås versjonen og kjør **prøveperioden 2024 til i dag én gang**: `node trading/bot/forsk.js egen-v2-4h --prove`.
+   Justeres den etter prøven, er prøven brukt opp. Da er det bare papirhandelen fremover som er en ærlig test.
+4. Legg den inn i `FAMILIER`, kjør testene og publiser. Den kommer da med i papirhandelen, backtesten og historikken.
+
+Egne strategier kan bruke `intervaller` (bare noen av lysene), `lysTrengs` (flere lys enn 1000 til lange indikatorer;
+boten og backtestene henter da flere), `marked: true` (får lysene for alle myntene og Bitcoin som `ctx.alle` i `ind`),
+og egen risiko med `risikoPerHandel` og `maksAndelPerMynt` i `param`.
+
+### v1: trend med markedsfilter (`egen-v1-4h`, desember 2026)
+
+- Kjøper på 4-timers lys når kursen lukker over toppen de siste 100 lysene (ca. 17 døgn), men bare når Bitcoin er over
+  sin trendlinje (EMA 600, ca. 100 døgn). Selger under bunnen de siste 40 lysene, ved stopp 2 × ATR, eller etter 10 døgn.
+- Risikerer 2 % per handel og høyst 50 % i én mynt (de andre 1 % og 30 %).
+- Bakgrunnen (2018–2023): trendfølging på 4 timer var best, 15 minutter tapte på gebyrene, og de største tapene kom når
+  hele markedet falt. Bitcoin-filteret bedret resultatet og kuttet fallene for alle trendlinjer fra 200 til 800 lys
+  (2022: fra −16 % til rundt 0 %). Momentum på tvers av myntene ga ikke mer og større fall, så det er ikke med.
+- Utviklingsperioden 2018–2023: +1 272 % (største fall 26 %), mot +309 % for Skilpadde 4t og +444 % for EMA-kryss 1t.
+  Med samme risiko som de andre (1 %): +676 % (28 %).
+- Prøveperioden 2024–2026, sett én gang: +62 % (største fall 25 %), best av alle 43. Nest best var Skilpadde 4t (+50 %).
+  Kjøp og hold: +11 %. Med 1 % risiko ville den gitt +68 % (18 %). Det er ikke endret i v1, men tas med til v2.
+- Hele 2018–2026: +2 120 % (ca. 41 % i året, største fall 25 %), mot +1 837 % for kjøp og hold (som falt 61 % både i
+  2018 og 2022). Siste 365 dager: −10 % (kjøp og hold −52 %).
+- Idéer til v2: lavere risiko (1–1,5 %), selge når Bitcoin går under trendlinjen, styrke på tvers av myntene som
+  rangering i stedet for filter, og flere mynter.
 
 ## Kjøre lokalt
 
@@ -94,6 +130,7 @@ Resultater 2018 til desember 2026 (kjøp og hold av like mye i hver mynt: +1 837
 node trading/bot/bot.js trading/data                  # én runde (papirhandel), data i trading/data/
 node trading/bot/backtest.js trading/data --tving     # backtest av alle strategiene (ca. et halvt minutt)
 node trading/bot/historikk.js trading/data --tving    # fra 2018 (første gang ca. 1 min henting og 2 min regning)
+node trading/bot/forsk.js egen-v1-4h skilpadde-4h     # egne strategier år for år på 2018–2023
 node trading/bot/bot.js trading/data --sloyfe         # kjør hvert minutt
 node trading/bot/bot.js trading/data --server 8080    # dashbordet på http://localhost:8080/trading/ (leser trading/data/)
 ```

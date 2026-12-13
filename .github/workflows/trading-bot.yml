@@ -80,7 +80,8 @@ jobs:
           TVING: ${{ inputs.backtest && 'ja' || '' }}
         run: |
           f=../data/historikk/aar.json
-          alder=$(node -e "try{console.log(Math.floor((Date.now()-require(require('path').resolve('$f')).laget)/1000))}catch(e){console.log(1e9)}")
+          # Alder i sekunder, eller «stor» hvis filen mangler eller mangler noen av strategiene (en ny strategi er lagt til).
+          alder=$(node -e "try{const a=require(require('path').resolve('$f'));const M=require('./trading/js/motor.js');console.log(M.strategiIder().every(id=>a.strategier[id])?Math.floor((Date.now()-a.laget)/1000):1e9)}catch(e){console.log(1e9)}")
           if [ -n "$TVING" ] || [ "$alder" -gt 72000 ]; then echo "kjor=ja" >> "$GITHUB_OUTPUT"; else echo "Historikken er under 20 timer gammel."; fi
 
       - name: Hent lagrede kurser

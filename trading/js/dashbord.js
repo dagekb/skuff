@@ -25,7 +25,8 @@
     utNiva: 'Selg over', z: 'Standardavvik under snittet', vindu: 'Smaleste bånd på (lys)', nylig: 'For høyst (lys) siden',
     antall: 'Grønne lys på rad', sjanse: 'Sjanse for kjøp per lys', atrLengde: 'ATR-lengde (lys)', stoppAtr: 'Stopp (× ATR)',
     malAtr: 'Kursmål (× ATR, 0 = uten)', trailStartR: 'Glidende stopp fra (× risiko, 0 = av)', trailAtr: 'Glidende stopp (× ATR under toppen)',
-    minMalVsKost: 'Forventet gevinst minst (× gebyr)', maksTimer: 'Selg senest etter (timer, 0 = aldri)'
+    minMalVsKost: 'Forventet gevinst minst (× gebyr)', maksTimer: 'Selg senest etter (timer, 0 = aldri)',
+    btcLengde: 'Bitcoins trendlinje, EMA (lys)', risikoPerHandel: 'Risiko per handel (0,02 = 2 %)', maksAndelPerMynt: 'Maks i én mynt (0,5 = 50 %)'
   };
 
   const G = {
@@ -1152,6 +1153,12 @@
   }
 
   function testId() { const f = $('#test-skjema'); return `${f.familie.value}-${f.intervall.value}`; }
+  // Noen strategier (de egne) finnes bare på ett intervall.
+  function begrensIntervall() {
+    const f = $('#test-skjema'), lov = M.FAMILIER[f.familie.value].intervaller || M.INTERVALLER;
+    for (const o of f.intervall.options) o.disabled = !lov.includes(o.value);
+    if (!lov.includes(f.intervall.value)) f.intervall.value = lov[0];
+  }
 
   function fyllTestParam(id, cfg) {
     const st = M.lagStrategi(id, cfg.overstyr);
@@ -1179,6 +1186,7 @@
     const st = M.lagStrategi(id || aktive()[0] || 'tilbaketrekk-1h');
     f.familie.value = st.familie;
     f.intervall.value = st.intervall;
+    begrensIntervall();
     f.startkapital.value = cfg.startkapital;
     const r = cfg.risiko;
     f.risiko.value = +(r.risikoPerHandel * 100).toFixed(2);
@@ -1234,15 +1242,18 @@
     try {
       const til = Math.floor(Date.now() / ivMs) * ivMs;
       const fra = til - dager * 864e5;
-      const oppvarming = 300 * ivMs;
-      const data = {};
-      for (const sym of cfg.mynter) {
+      const fam = M.FAMILIER[st.familie];
+      const oppvarming = Math.max(300, fam.lysTrengs || 0) * ivMs;
+      const data = {}, alle = {};
+      const hent = async sym => {
         fram.textContent = `Henter ${basis(sym)} …`;
-        data[sym] = await hentHistorikk(sym, st.intervall, fra - oppvarming, til, n => { fram.textContent = `Henter ${basis(sym)}: ${n} lys …`; });
-      }
+        return hentHistorikk(sym, st.intervall, fra - oppvarming, til, n => { fram.textContent = `Henter ${basis(sym)}: ${n} lys …`; });
+      };
+      for (const sym of cfg.mynter) data[sym] = alle[sym] = await hent(sym);
+      if (fam.marked && !alle.BTCUSDT) alle.BTCUSDT = await hent('BTCUSDT');
       fram.textContent = 'Regner …';
       await new Promise(r => setTimeout(r, 30));
-      const r = M.backtest(data, cfg, st, { fra, filtre: await hentFiltre() });
+      const r = M.backtest(data, cfg, st, { fra, filtre: await hentFiltre(), alle });
       visTestResultat(r, cfg, data, fra, id, egne);
       fram.textContent = `Ferdig: ${stratNavn(id)}, ${dager} dager${notat}.`;
     } catch (err) {
@@ -1422,7 +1433,7 @@
     const p = t => b.append(el('p', null, t));
     const ul = linjer => { const u = el('ul'); for (const l of linjer) u.append(el('li', null, l)); b.append(u); };
     p(`Boten handler ${mynter().map(basis).join(', ')} mot USDT på spotmarkedet til Binance (ingen belåning, ingen shorting). ` +
-      `Det finnes ${M.strategiIder().length} strategier: ${Object.keys(M.FAMILIER).length} typer, hver på 15-minutters, 1-times og 4-timers lys.`);
+      `Det finnes ${M.strategiIder().length} strategier: ${Object.keys(M.FAMILIER).filter(k => !M.FAMILIER[k].intervaller).length} typer, hver på 15-minutters, 1-times og 4-timers lys, og våre egne (${Object.keys(M.FAMILIER).filter(k => M.FAMILIER[k].intervaller).map(k => M.FAMILIER[k].navn).join(', ')}).`);
     b.append(el('h3', null, 'Papirhandel og backtest'));
     ul([
       `Hver strategi har sin egen konto med ${usd(c.startkapital, 0)} fiktive penger og handler for seg selv hvert kvarter, med ekte kurser fra Binance.`,
@@ -1451,7 +1462,7 @@
       { navn: 'Type', verdi: k => M.FAMILIER[k].type },
       { navn: 'Stil', verdi: k => STIL_NAVN[M.FAMILIER[k].stil] },
       { navn: 'Hva den gjør', klasse: () => 'grunn', verdi: k => M.FAMILIER[k].kort },
-      { navn: 'Se', lag: k => { const d = el('span', 'lenker'); for (const iv of M.INTERVALLER) { const a = el('a', null, iv); a.href = `#strategi/${k}-${iv}`; d.append(a, document.createTextNode(' ')); } return d; } }
+      { navn: 'Se', lag: k => { const d = el('span', 'lenker'); for (const iv of M.FAMILIER[k].intervaller || M.INTERVALLER) { const a = el('a', null, iv); a.href = `#strategi/${k}-${iv}`; d.append(a, document.createTextNode(' ')); } return d; } }
     ], Object.keys(M.FAMILIER));
 
     const rader = [
@@ -1527,7 +1538,7 @@
     $('#handler-velger').addEventListener('change', e => { G.handlerValg = e.target.value; visHandler(); });
     $('#last-ned-csv').addEventListener('click', () => lastNedCsv(G.handlerRader || [], 'trading-handler.csv'));
     $('#test-skjema').addEventListener('submit', kjorTest);
-    $('#test-familie').addEventListener('change', () => fyllTestParam(testId(), G.cfg));
+    $('#test-familie').addEventListener('change', () => { begrensIntervall(); fyllTestParam(testId(), G.cfg); });
     $('#test-skjema').intervall.addEventListener('change', () => fyllTestParam(testId(), G.cfg));
     $('#test-tilbakestill').addEventListener('click', () => fyllTestSkjema(G.cfgFil || G.cfg, testId()));
     $('#selv-kjop').addEventListener('click', () => selvKjop(0));

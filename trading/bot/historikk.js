@@ -150,7 +150,8 @@ async function kjor(mappe, valg = {}) {
   const naa = valg.naa || Date.now();
   if (!valg.tving) {
     const gammel = lesJson(aarFil);
-    if (gammel && naa - gammel.laget < 20 * 36e5) { console.log('Historikken er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
+    const mangler = gammel ? (valg.ider || M.strategiIder()).filter(id => !gammel.strategier || !gammel.strategier[id]) : [];
+    if (gammel && naa - gammel.laget < 20 * 36e5 && !mangler.length) { console.log('Historikken er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
   }
   const t0 = Date.now();
   const syms = cfg.mynter;

@@ -437,12 +437,47 @@
       },
       forklaring: p => [`Kjøper tilfeldig med ${tall(p.sjanse * 100, 0)} % sjanse per lys, med vanlig stopp og kursmål.`,
         'Den er med for å vise hva ren flaks gir. Ligger en strategi under myntkastet, er den ikke noe å stole på.']
+    },
+
+    // ---------- Våre egne strategier (utvikles i versjoner, se trading/README.md) ----------
+    // v1 er utviklet på 2018–2023 og testet én gang på 2024–2026. Den ser på Bitcoin (alle.BTCUSDT) som filter for
+    // hele markedet, og trenger derfor BTCUSDT blant myntene og lange lysserier (lysTrengs).
+    'egen-v1': {
+      navn: 'Egen v1: trend med markedsfilter', type: 'Egen', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000, marked: true,
+      kort: 'Vår egen: kjøper utbrudd til ny 100-lystopp, men bare når Bitcoin er i opptrend. Satser mer per handel enn de andre.',
+      param: { innLengde: 100, utLengde: 40, btcLengde: 600, stoppAtr: 2, risikoPerHandel: 0.02, maksAndelPerMynt: 0.5 },
+      ind(L, p, c, ctx) {
+        const btc = ctx && ctx.alle && ctx.alle.BTCUSDT;
+        const btcOk = new Array(L.length).fill(null);
+        if (btc && btc.length) {
+          const e = ema(btc.map(x => x.c), p.btcLengde), m = new Map();
+          btc.forEach((x, i) => { if (e[i] != null) m.set(x.t, x.c > e[i]); });
+          L.forEach((x, i) => { const v = m.get(x.t); btcOk[i] = v == null ? null : v; });
+        }
+        return { topp: hoyesteFor(L.map(x => x.h), p.innLengde), bunn: lavesteFor(L.map(x => x.l), p.utLengde), btcOk };
+      },
+      inn(L, I, i, p) {
+        if (I.topp[i] == null) return null;
+        if (I.btcOk[i] == null) return { status: `Venter på nok data om Bitcoin (trendlinje over ${p.btcLengde} lys).` };
+        const over = L[i].c > I.topp[i];
+        if (over && I.btcOk[i]) return { kjop: true, grunn: `Ny ${p.innLengde}-lystopp, Bitcoin i opptrend` };
+        if (!I.btcOk[i]) return { status: `Bitcoin er under trendlinjen (EMA ${p.btcLengde}), så ingen kjøp nå.` };
+        return { status: `Bitcoin er i opptrend. Venter på lukking over ${prisTekst(I.topp[i])} (toppen de siste ${p.innLengde} lysene).` };
+      },
+      ut: (pos, L, I, i, p) => (I.bunn[i] != null && L[i].c < I.bunn[i] ? `Under ${p.utLengde}-lysbunnen` : null),
+      forklaring: p => [
+        `Kjøper når kursen lukker over toppen de siste ${p.innLengde} lysene (ca. ${Math.round(p.innLengde / 6)} døgn).`,
+        `Men bare når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}, ca. ${Math.round(p.btcLengde / 6)} døgn). Da står den over i nedgangstider for hele markedet.`,
+        `Selger når kursen lukker under bunnen de siste ${p.utLengde} lysene.`,
+        `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt (de andre strategiene: 1 % og 30 %). Det gir større gevinster og større fall.`,
+        'Utviklet på kursene 2018–2023 og testet én gang på 2024–2026, som den ikke hadde sett.'
+      ]
     }
   };
 
   function strategiIder() {
     const ut = [];
-    for (const f of Object.keys(FAMILIER)) for (const iv of INTERVALLER) ut.push(`${f}-${iv}`);
+    for (const [f, d] of Object.entries(FAMILIER)) for (const iv of d.intervaller || INTERVALLER) ut.push(`${f}-${iv}`);
     return ut;
   }
 
@@ -451,6 +486,7 @@
     const m = /^(.+)-(15m|1h|4h)$/.exec(id);
     if (!m || !FAMILIER[m[1]]) return null;
     const f = FAMILIER[m[1]], iv = m[2];
+    if (f.intervaller && !f.intervaller.includes(iv)) return null;
     const param = Object.assign({}, FELLES, { maksTimer: TIDSGRENSE[f.stil][iv] }, f.param, (f.variant || {})[iv], (overstyr || {})[id]);
     return { id, familie: m[1], intervall: iv, ivMs: INTERVALL_MS[iv], navn: f.navn, type: f.type, kort: f.kort, stil: f.stil, param };
   }
@@ -463,12 +499,14 @@
     if (p.malAtr > 0) ut.push(`Kursmål ${tall(p.malAtr, 1)} × ATR over kjøpet.`);
     if (p.trailStartR > 0 && p.trailAtr > 0) ut.push(`Når gevinsten er like stor som risikoen, flyttes stoppen til «gevinst etter gebyr» og følger så ${tall(p.trailAtr, 1)} × ATR under toppen.`);
     if (p.maksTimer) ut.push(`Selges senest etter ${p.maksTimer} timer.`);
+    if (p.risikoPerHandel == null && p.maksAndelPerMynt == null) ut.push('Risikerer 1 % av verdien per handel og har høyst 30 % i én mynt (felles for alle, kan endres i innstillingene).');
     return ut;
   }
 
-  function indikatorer(strat, lys, sym) {
+  // alle: lysene for alle myntene i samme intervall ({ BTCUSDT: [...], ... }), for strategier som ser på hele markedet.
+  function indikatorer(strat, lys, sym, alle) {
     const c = lys.map(x => x.c);
-    const I = FAMILIER[strat.familie].ind(lys, strat.param, c);
+    const I = FAMILIER[strat.familie].ind(lys, strat.param, c, { sym, alle: alle || {} });
     I.atr = atr(lys, strat.param.atrLengde);
     I.sym = sym || '';
     return I;
@@ -622,6 +660,14 @@
     return { ok: true };
   }
 
+  // Strategier kan ha egen risiko per handel og egen grense per mynt (param.risikoPerHandel, param.maksAndelPerMynt).
+  function risikoFor(cfg, strat) {
+    const p = (strat && strat.param) || {}, r = {};
+    if (p.risikoPerHandel != null) r.risikoPerHandel = p.risikoPerHandel;
+    if (p.maksAndelPerMynt != null) r.maksAndelPerMynt = p.maksAndelPerMynt;
+    return Object.keys(r).length ? flett(cfg, { risiko: r }) : cfg;
+  }
+
   // Hvor mye USDT et kjøp skal være: tap ved stopp (inkl. gebyrer) skal være høyst risikoPerHandel av verdien.
   function storrelse(konto, pris, stopp, verdiNaa, cfg) {
     const r = cfg.risiko;
@@ -752,18 +798,19 @@
   // data: { BTCUSDT: [lys...], ... } der lys = { t, o, h, l, c, v } og t er åpningstid i ms, i strategiens intervall.
   // Lysene før valg.fra brukes bare til å regne indikatorene. Signal ved lukking av et lys gir ordre på åpningen
   // av neste lys. Stopp og kursmål sjekkes mot høy/lav i lyset. valg.ind kan ha ferdige indikatorer per mynt.
+  // valg.alle: lys for flere mynter enn dem det handles i (f.eks. Bitcoin som markedsfilter), ellers brukes data.
   function backtest(data, cfgInn, stratInn, valg) {
     valg = valg || {};
     const cfg = medStandard(cfgInn);
     const strat = typeof stratInn === 'string' ? lagStrategi(stratInn, cfg.overstyr) : stratInn;
     if (!strat) throw new Error('Ukjent strategi: ' + stratInn);
     const syms = Object.keys(data).filter(s => data[s] && data[s].length);
-    const iv = strat.ivMs, slure = cfg.slure;
+    const iv = strat.ivMs, slure = cfg.slure, cfgStr = risikoFor(cfg, strat);
     const filtre = valg.filtre || {};
     const ind = {}, idx = {};
     const alle = new Set();
     for (const s of syms) {
-      ind[s] = (valg.ind && valg.ind[s]) || indikatorer(strat, data[s], s);
+      ind[s] = (valg.ind && valg.ind[s]) || indikatorer(strat, data[s], s, valg.alle || data);
       idx[s] = new Map(data[s].map((x, i) => [x.t, i]));
       for (const x of data[s]) if ((!valg.fra || x.t >= valg.fra) && (!valg.til || x.t + iv <= valg.til)) alle.add(x.t);
     }
@@ -790,7 +837,7 @@
             const sg = v.signal;
             const stopp = pris - (sg.pris - sg.stopp);
             const mal = sg.mal ? pris + (sg.mal - sg.pris) : null;
-            const usdt = storrelse(konto, pris, stopp, verdi(konto, Object.assign({}, priser, { [s]: x.o })), cfg);
+            const usdt = storrelse(konto, pris, stopp, verdi(konto, Object.assign({}, priser, { [s]: x.o })), cfgStr);
             const f = simulerKjop(pris, usdt, cfg, filtre[s], false);
             if (f) bokforKjop(konto, s, f, { stopp, mal, grunn: sg.grunn, atr: sg.atr }, t);
           }
@@ -895,7 +942,7 @@
     strategiIder, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg,
     nyKonto, verdi, bokforKjop, bokforSalg,
-    oppdaterRisiko, kanKjope, storrelse,
+    oppdaterRisiko, kanKjope, storrelse, risikoFor,
     signalInn, forvaltPosisjon, sjekkStoppMal, stoppGrunn,
     referanse, referanseVerdi, statistikk, perMynt, backtest, utenNodstopp, nodstoppTid,
     pst, tall, prisTekst

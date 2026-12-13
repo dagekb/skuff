@@ -361,7 +361,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   1 000 fiktive USD, tar med gebyrer og senere kan kobles til Binance, og samme dag om minst 10 strategier med 1 000 fiktive
   USD hver, som kan sammenlignes over 90–365 dager og aktiveres. Detaljer og Binance-oppsett: `trading/README.md`.
 - `trading/js/motor.js` er felles for boten (Node) og dashbordet (nettleseren): indikatorer, strategiene (`FAMILIER`: 14 typer
-  × `INTERVALLER` 15m/1h/4h = 42, id `<type>-<lys>`, `lagStrategi(id, overstyr)`), felles `signalInn`/`forvaltPosisjon`
+  × `INTERVALLER` 15m/1h/4h = 42, pluss våre egne `egen-v<n>` = 43, id `<type>-<lys>`, `lagStrategi(id, overstyr)`), felles `signalInn`/`forvaltPosisjon`
   (stopp × ATR, kursmål, glidende stopp, tidsgrense), risiko, gebyrer (`simulerKjop`/`simulerSalg`: som Binance trekkes
   kjøpsgebyret i mynten og salgsgebyret i USDT, avrundet til Binance sine steg), regnskap og `backtest(data, cfg, strategi, valg)`.
   «Myntkast» er en kontroll som kjøper tilfeldig (fast `terning`, likt i backtest og live). Kjør `node --test trading/bot/test.js`.
@@ -387,7 +387,13 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (`TRADING_INNSTILLINGER`). Arbeidsflyten setter `TRADING_BARE_PAPIR=1` og gjør ingenting hvis modus ikke er `papir`.
 - `trading/innstillinger.json`: modus, mynter, `aktive` (strategiene som handler mot Binance), `overstyr` (innstillinger per
   strategi), risiko, gebyr (0,1 %, `bnbRabatt`), `slure`. Ikke still inn strategiene etter beste backtest uten å si at det er
-  overtilpasning; med 42 strategier ser noen gode ut av flaks.
+  overtilpasning; med over 40 strategier ser noen gode ut av flaks.
+- Egne strategier (eieren ba 13. desember 2026 om å utvikle en sammen, i versjoner): `egen-v1`, `egen-v2` … sist i
+  `FAMILIER`. En versjon som er publisert endres ikke; forbedringer blir en ny versjon. Utvikles bare på 2018–2023 med
+  `node trading/bot/forsk.js <id>`, låses, og testes én gang på 2024–i dag med `--prove`. Familiene kan ha `intervaller`,
+  `lysTrengs` (boten og backtestene henter flere lys), `marked: true` (`ind` får `ctx.alle` med alle myntene og Bitcoin)
+  og egen risiko (`risikoPerHandel`, `maksAndelPerMynt` i `param`, brukt via `risikoFor`). Metode og resultater:
+  «Våre egne strategier» i `trading/README.md`.
 - `.github/workflows/trading-bot.yml` kjører hvert kvarter (minutt 4, 19, 34, 49) og ved endringer under `trading/` på main,
   og backtesten og historikken én gang i døgnet. Alt lagres på grenen `trading-data` som én lagring uten historikk (`git commit-tree` +
   force push), så grenen ikke vokser. «Run workflow» har «nullstill» og «backtest».
