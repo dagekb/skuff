@@ -51,22 +51,27 @@ På dashbordet:
   kursgrafene, under «Handler» og i tallene per mynt. Linjen `"mynter": [...]` kan kopieres til innstillingene når
   boten skal handle med ekte penger. Papirhandelen på GitHub handler alltid alle myntene i innstillingene.
 - **Mynter** under «Strategier» og «Handler»: de samme avkrysningsboksene som «Dine mynter». Er alle krysset av, vises
-  hele kontoen; ellers vises tallene for de avkryssede myntene. Per mynt vises
+  hele kontoen; ellers vises tallene for de avkryssede myntene. Under «Handler» og på siden for én strategi vises
   *bidraget*: gevinst og tap etter gebyrer på avsluttede handler i mynten, i prosent av startkapitalen (for «År for år»:
   av verdien ved årets start). Åpne handler er ikke med. Med bare noen av myntene ville strategien handlet annerledes
   (kapitalen og plassene til fire handler ville gått til dem), så for et ekte svar brukes «Test strategi», som har dine
   mynter som standard.
-- **Dine mynter, delt likt**: når ikke alle myntene er krysset av, viser «Strategier» (90/180/365 dager og «År for år»)
-  1 000 USD delt likt på de avkryssede myntene, der hver mynt handles for seg med sin del (samme regler, men hele
-  delen kan stå i mynten, `M.soloStrategi`). Backtesten og historikken regner derfor også ut hver strategi med hver
-  mynt alene (`solo` i `oversikt.json` per periode og i `mynter.json` per år). Mynter som kom på Binance senere, står
-  som kontanter til de kom. Dette er ikke helt det samme som én felles konto med bare disse myntene (det gjør
-  «Test strategi»), men det gir et ekte regnet tall for hvert utvalg. «Live» har bare bidraget i den felles kontoen.
+- **Dine mynter, delt likt**: når ikke alle myntene er krysset av, viser «Strategier» (90/180/365 dager, «År for år»
+  og «Velg periode») de samme tabellene med de samme kolonnene, men regnet for 1 000 USD delt likt på de avkryssede
+  myntene, der hver mynt handles for seg med sin del (samme regler, men hele delen kan stå i mynten,
+  `M.soloStrategi`). Pengene deles ved periodens start og omfordeles ikke. Mynter som kom på Binance senere, står som
+  kontanter til de kom, også i «Kjøp og hold». «Største fall» regnes av summen av hver mynts laveste verdi i døgnet,
+  så det er et anslag. Dette er ikke helt det samme som én felles konto med bare disse myntene (det gjør
+  «Test strategi»), men det gir et ekte regnet tall for hvert utvalg. «Live» har bare den felles kontoen, og får i
+  tillegg kolonnen «Bidrag fra dine mynter». Utregningen er `delStat`/`delKurve` i motor.js.
 - På siden for én strategi: «Per mynt» (dine mynter først, med summer) og «Per mynt, år for år» med myntens egen
   kursendring under hvert tall.
 
 Dataene: `backtest/oversikt.json` har `m` per strategi og periode (`{SYM: [resultat i USD, handler, vunnet]}`), og
 `historikk/mynter.json` har `strategier[id][SYM][år] = [bidrag, handler, vunnet]` og `kurs[SYM][år]`.
+Hver mynt alene: `solo` i `oversikt.json` (per periode) og i `mynter.json` (per år) som `[vekstfaktor, handler, vunnet]`,
+og døgn for døgn i `backtest/solo.json` (`perioder[90|180|365][intervall] = {start, dager, ref, s: {id: {SYM: …}}}`) og
+`historikk/solo.json` (`{start, dager, ref, s: {id: {SYM: …}}}`). Døgntallene har samme form som i `dager.json`.
 
 ## Strategiene
 

@@ -279,6 +279,29 @@ test('historikk: døgntallene gir samme resultat som backtesten', () => {
   assert.deepStrictEqual(Hm.aarListe(D).map(y => [y.aar, y.a, y.b, y.hittil]), [[2018, 0, D, true]]);
 });
 
+test('dine mynter: pengene delt likt, hver mynt for seg', () => {
+  const Hm = require('./historikk.js');
+  const S = Hm.SKALA, D = 4;
+  // To mynter: A dobles første døgn, B faller 50 % andre døgn. C finnes ikke ennå (kontanter).
+  const serie = d => ({ d: Hm.pakk(d.map(x => Math.round(Math.log(x) * S))), lo: Hm.pakk([0, 0, 0, 0]), n: Hm.pakk([1, 0, 1, 0]), w: Hm.pakk([1, 0, 0, 0]), f: Hm.pakk([0, 0, 0, 0]) });
+  const HS = { start: Hm.START, dager: D, skala: S, startkapital: 1000, gebyr: { taker: 0, maker: 0 }, slure: 0,
+    ref: { AUSDT: [1, 2, 2, 2, 2], BUSDT: [1, 1, 0.5, 0.5, 0.5], CUSDT: [0, 0, 0, 0, 0] },
+    s: { x: { AUSDT: serie([2, 1, 1, 1]), BUSDT: serie([1, 0.5, 1, 1]) } } };
+  const ab = M.delStat(HS, 'x', ['AUSDT', 'BUSDT'], 0, D);
+  naer(ab.avkastning, (2 + 0.5) / 2 - 1, 1e-3);
+  naer(ab.refAvkastning, (2 + 0.5) / 2 - 1, 1e-9);
+  assert.strictEqual(ab.handler, 4);
+  assert.strictEqual(ab.vunnet, 2);
+  naer(M.delStat(HS, 'x', ['AUSDT'], 0, D).avkastning, 1, 1e-3);
+  // En mynt uten tall står som kontanter.
+  naer(M.delStat(HS, 'x', ['AUSDT', 'CUSDT'], 0, D).avkastning, 0.5, 1e-3);
+  naer(M.delRefFaktor(HS, ['AUSDT', 'CUSDT'], 0, D), 1.5, 1e-9);
+  // Fra døgn 1: A står stille, B faller 50 %.
+  naer(M.delStat(HS, 'x', ['AUSDT', 'BUSDT'], 1, D).avkastning, -0.25, 1e-3);
+  const k = M.delKurve(HS, 'x', ['AUSDT', 'BUSDT'], 0, D);
+  naer(k[k.length - 1][1], 1250, 0.5);
+});
+
 test('egen v1: kjøper utbrudd bare når Bitcoin er over trendlinjen, og med egen risiko', () => {
   const st = M.lagStrategi('egen-v1-4h');
   const iv = st.ivMs, n = 1400;

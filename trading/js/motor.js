@@ -1381,16 +1381,90 @@
     }
     return ut;
   }
+  // ---------- Dine mynter: pengene delt likt, hver mynt handlet for seg ----------
+  // HS (historikk/solo.json eller backtest/solo.json) har samme form som dager.json, men per strategi og mynt:
+  // HS.s[id][SYM] = { d, lo, n, w, f } for mynten alene i egen konto. Med syms deles startkapitalen likt på myntene
+  // ved døgn a, uten omfordeling. En mynt uten tall (ikke på Binance ennå) står som kontanter.
+  function soloSerie(HS, id, sym) {
+    const m = HS && HS.s && HS.s[id];
+    const r = m && m[sym];
+    if (!r) return null;
+    if (!r.L) {
+      for (const k of ['d', 'lo', 'n', 'w', 'f']) r[k] = pakkUt(r[k]);
+      const L = new Array(r.d.length + 1);
+      L[0] = 0;
+      for (let k = 0; k < r.d.length; k++) L[k + 1] = L[k] + r.d[k];
+      r.L = L;
+    }
+    return r;
+  }
+  // Kjøp og hold for myntene, delt likt: hver mynt kjøpes ved starten, eller når den kom på Binance (kontanter før).
+  function delRefFaktor(HS, syms, a, b) {
+    if (!HS.ref || !syms.length) return null;
+    const sats = gebyrSats(HS, false);
+    let sum = 0;
+    for (const s of syms) {
+      const p = HS.ref[s];
+      let k = a;
+      while (p && k < b && !p[k]) k++;
+      sum += p && p[k] && p[b] && k < b ? (p[b] / p[k]) * (1 - sats) / (1 + HS.slure) : 1;
+    }
+    return sum / syms.length;
+  }
+  function delVerdier(HS, id, syms, a) {
+    const S = HS.skala, ser = syms.map(s => soloSerie(HS, id, s));
+    return {
+      ser, N: syms.length,
+      u: (i, k) => (ser[i] ? Math.exp((ser[i].L[k] - ser[i].L[a]) / S) : 1),
+      v(k) { let x = 0; for (let i = 0; i < ser.length; i++) x += this.u(i, k); return x / ser.length; }
+    };
+  }
+  function delStat(HS, id, syms, a, b) {
+    if (!(b > a) || !syms.length || !HS.s[id] || !syms.some(s => HS.s[id][s])) return null;
+    const S = HS.skala, start = HS.startkapital, V = delVerdier(HS, id, syms, a), N = V.N;
+    let topp = 1, maksNed = 0, n = 0, w = 0, gebyr = 0;
+    for (let k = a; k < b; k++) {
+      let v = 0, lav = 0;
+      for (let i = 0; i < N; i++) {
+        const r = V.ser[i], x = V.u(i, k + 1);
+        v += x;
+        if (!r) { lav += x; continue; }
+        lav += x * Math.exp(-r.lo[k] / S);
+        n += r.n[k]; w += r.w[k];
+        if (r.f[k]) gebyr += (r.f[k] / 1e6) * (start / N) * V.u(i, k);
+      }
+      v /= N; lav /= N;
+      if (lav < topp) maksNed = Math.max(maksNed, 1 - lav / topp);
+      if (v > topp) topp = v;
+    }
+    const ref = delRefFaktor(HS, syms, a, b);
+    const avk = V.v(b) - 1;
+    return {
+      avkastning: avk, refAvkastning: ref == null ? null : ref - 1, sluttverdi: start * (1 + avk),
+      handler: n, vunnet: w, tapt: n - w, treff: n ? w / n : 0, maksNedgang: maksNed, gebyr,
+      perAar: Math.pow(1 + avk, 365 / (b - a)) - 1
+    };
+  }
+  function delKurve(HS, id, syms, a, b, maks) {
+    const ut = [];
+    if (!HS.s[id] || !syms.length) return ut;
+    const start = HS.startkapital, V = delVerdier(HS, id, syms, a), steg = Math.max(1, Math.ceil((b - a) / (maks || 800)));
+    for (let k = a; k <= b; k += (k + steg > b && k < b ? b - k : steg)) {
+      const ref = delRefFaktor(HS, syms, a, k);
+      ut.push([HS.start + k * 864e5, start * V.v(k), ref == null ? null : start * ref]);
+    }
+    return ut;
+  }
   function histDag(H, t) { return Math.max(0, Math.min(H.dager, Math.round((t - H.start) / 864e5))); }
 
   return {
-    soloStrategi,
+    soloStrategi, soloSerie, delRefFaktor, delStat, delKurve,
     histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag, pakkUt,
     STANDARD, INTERVALL_MS, INTERVALLER, FAMILIER, medStandard, flett, basis, osloDato,
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 11,
+    VERSJON: 13,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg,
     nyKonto, verdi, bokforKjop, bokforSalg,

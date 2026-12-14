@@ -101,8 +101,8 @@ function sammenslaa(rader, ivMs) {
 // ---------- Kjøringen ----------
 
 // Gjør en backtest om til døgntall (se periodeStat i motor.js).
-function tilDager(r, D) {
-  const S = SKALA, k0 = r.cfg.startkapital;
+function tilDager(r, D, start0 = START) {
+  const S = SKALA, k0 = r.cfg.startkapital, START = start0;
   const sluttLn = new Array(D + 1).fill(null), lavLn = new Array(D).fill(Infinity);
   sluttLn[0] = 0;
   for (const [t, v] of r.kurve) {
@@ -152,7 +152,7 @@ async function kjor(mappe, valg = {}) {
     const gammel = lesJson(aarFil);
     const mangler = gammel ? (valg.ider || M.strategiIder()).filter(id => !gammel.strategier || !gammel.strategier[id]) : [];
     const mf = lesJson(path.join(ut, 'mynter.json'));
-    const sammeMynter = gammel && JSON.stringify(gammel.mynter) === JSON.stringify(cfg.mynter) && mf && mf.solo;
+    const sammeMynter = gammel && JSON.stringify(gammel.mynter) === JSON.stringify(cfg.mynter) && mf && mf.solo && fs.existsSync(path.join(ut, 'solo.json'));
     if (gammel && naa - gammel.laget < 20 * 36e5 && !mangler.length && sammeMynter) { console.log('Historikken er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
   }
   const t0 = Date.now();
@@ -188,7 +188,7 @@ async function kjor(mappe, valg = {}) {
     gebyr: ekte.gebyr, slure: ekte.slure, risiko: ekte.risiko, ref, s: {}
   };
   const ider = valg.ider || M.strategiIder();
-  const perMynt = {}, solo = {};
+  const perMynt = {}, solo = {}, soloD = {};
   for (const iv of M.INTERVALLER) {
     const liste = ider.filter(id => M.lagStrategi(id).intervall === iv);
     if (!liste.length) continue;
@@ -205,10 +205,13 @@ async function kjor(mappe, valg = {}) {
       perMynt[id] = myntAar(r, aarListe(D));
       // Hver mynt alene med sin egen konto, så dashbordet kan dele pengene likt på myntene man velger.
       const sStrat = M.soloStrategi(id, cfg.overstyr);
-      solo[id] = {};
+      solo[id] = {}; soloD[id] = {};
       for (const s of syms) {
         const rs = M.backtest({ [s]: data[s] }, cfg, sStrat, { fra: START, til: slutt, filtre, ind: { [s]: ind[s] } });
         solo[id][s] = soloAar(rs, aarListe(D), cfg.startkapital);
+        const dt = tilDager(rs, D);
+        for (const k of ['d', 'lo', 'n', 'w', 'f']) dt[k] = pakk(dt[k]);
+        soloD[id][s] = dt;
       }
     }
     console.log(`${iv}: ${liste.length} strategier på ${((Date.now() - t1) / 1000).toFixed(0)} s`);
@@ -244,6 +247,11 @@ async function kjor(mappe, valg = {}) {
     }
   }
   skrivJson(path.join(ut, 'mynter.json'), { laget: naa, mynter: syms, aar: aar.map(y => y.aar), forklaring: MYNT_FORKLARING, soloForklaring: SOLO_FORKLARING, kurs, strategier: perMynt, solo });
+  // Døgntallene for hver mynt alene (samme form som dager.json), så dashbordet kan regne ut alle tallene for myntene man velger.
+  skrivJson(path.join(ut, 'solo.json'), {
+    laget: naa, start: START, dager: D, skala: SKALA, startkapital: ekte.startkapital, mynter: syms,
+    gebyr: ekte.gebyr, slure: ekte.slure, ref, s: soloD
+  });
   skrivJson(aarFil, ov);
 
   const beste = Object.entries(ov.strategier).sort((a, b) => b[1].hele.avkastning - a[1].hele.avkastning).slice(0, 3);

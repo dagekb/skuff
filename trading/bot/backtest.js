@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const M = require('../js/motor.js');
 const marked = require('./marked.js');
+const { tilDager, pakk, SKALA } = require('./historikk.js');
 
 const TRADING = path.join(__dirname, '..');
 const INNSTILLINGER = process.env.TRADING_INNSTILLINGER || path.join(TRADING, 'innstillinger.json');
@@ -73,7 +74,7 @@ async function kjor(mappe, valg = {}) {
     try {
       const gammel = JSON.parse(fs.readFileSync(oversiktFil, 'utf8'));
       const mangler = (valg.ider || M.strategiIder()).filter(id => !gammel.strategier || !gammel.strategier[id]);
-      const harSolo = Object.values(gammel.strategier || {}).every(o => o.p && o.p[365] && o.p[365].solo);
+      const harSolo = Object.values(gammel.strategier || {}).every(o => o.p && o.p[365] && o.p[365].solo) && fs.existsSync(path.join(ut, 'solo.json'));
       const sammeMynter = JSON.stringify(gammel.mynter) === JSON.stringify(cfg.mynter) && harSolo;
       if (!sammeMynter) console.log('Myntene er endret (eller tallene for hver mynt alene mangler): kjører backtesten nå.');
       if (naa - gammel.laget < 20 * 36e5 && !mangler.length && sammeMynter) { console.log('Backtesten er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
@@ -88,6 +89,8 @@ async function kjor(mappe, valg = {}) {
     laget: naa, perioder: PERIODER, mynter: syms, startkapital: cfg.startkapital, gebyr: cfg.gebyr, slure: cfg.slure,
     risiko: ekte.risiko, kjopOgHold: {}, strategier: {}
   };
+  // Døgntallene for hver mynt alene per periode (samme form som historikk/solo.json), til «Dine mynter» på dashbordet.
+  const soloFil = { laget: naa, skala: SKALA, startkapital: cfg.startkapital, gebyr: cfg.gebyr, slure: cfg.slure, mynter: syms, perioder: {} };
   const ider = valg.ider || M.strategiIder();
   const etterIntervall = {};
   for (const id of ider) { const iv = M.lagStrategi(id).intervall; (etterIntervall[iv] = etterIntervall[iv] || []).push(id); }
@@ -97,6 +100,21 @@ async function kjor(mappe, valg = {}) {
     const ivMs = M.INTERVALL_MS[iv];
     const sisteSlutt = Math.min(...syms.map(s => data[s][data[s].length - 1].t + ivMs));
     console.log(`${iv}: ${syms.map(s => `${s} ${data[s].length} lys`).join(', ')}`);
+    // Kursen ved hvert døgnskifte i periodene (siste lukkede lys), til kjøp og hold.
+    for (const p of PERIODER) {
+      const start = sisteSlutt - p * DAG, ref = {};
+      for (const s of syms) {
+        const ut = new Array(p + 1).fill(null);
+        let i = 0;
+        for (let k = 0; k <= p; k++) {
+          const grense = start + k * DAG;
+          while (i < data[s].length && data[s][i].t + ivMs <= grense) i++;
+          if (i > 0 && data[s][i - 1].t + ivMs > grense - DAG) ut[k] = +data[s][i - 1].c.toPrecision(6);
+        }
+        ref[s] = ut;
+      }
+      (soloFil.perioder[p] = soloFil.perioder[p] || {})[iv] = { start, dager: p, ref, s: {} };
+    }
     for (const id of liste) {
       const strat = M.lagStrategi(id, cfg.overstyr);
       const ind = {};
@@ -123,11 +141,14 @@ async function kjor(mappe, valg = {}) {
         const m = {};
         for (const s of Object.keys(pm)) m[s] = [Math.round(pm[s].resultat * 100) / 100, pm[s].handler, pm[s].vunnet];
         // solo: hver mynt alene med egen konto, [sluttverdi / startkapital, handler, vunnet].
-        const solo = {};
+        const solo = {}, sd = soloFil.perioder[p][iv].s[id] = {};
         for (const s of syms) {
           const rs = M.backtest({ [s]: data[s] }, cfg, sStrat, { fra, til: sisteSlutt, filtre, ind: { [s]: ind[s] } });
           const ps = M.perMynt(rs.handler)[s] || { handler: 0, vunnet: 0 };
           solo[s] = [+(rs.stat.sluttverdi / cfg.startkapital).toPrecision(5), ps.handler, ps.vunnet];
+          const dt = tilDager(rs, p, sisteSlutt - p * DAG);
+          for (const k of ['d', 'lo', 'n', 'w', 'f']) dt[k] = pakk(dt[k]);
+          sd[s] = dt;
         }
         o.p[p] = Object.assign({}, stat, { spark: tynn(r.kurve, 60).map(x => x[1]), m, solo });
         if (iv === '1h' && !oversikt.kjopOgHold[p]) {
@@ -138,6 +159,7 @@ async function kjor(mappe, valg = {}) {
       skrivJson(path.join(ut, id + '.json'), fil);
     }
   }
+  skrivJson(path.join(ut, 'solo.json'), soloFil);
   skrivJson(oversiktFil, oversikt);
   const beste = Object.entries(oversikt.strategier).sort((a, b) => b[1].p[365].avkastning - a[1].p[365].avkastning)[0];
   console.log(`Backtest av ${ider.length} strategier tok ${((Date.now() - t0) / 1000).toFixed(0)} s. ` +

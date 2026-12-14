@@ -416,6 +416,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `trading-mynter`, standard alle) styrer bare hva dashbordet viser, og gir linjen `"mynter"` til innstillingene. Tall per mynt er *bidrag* i den felles
   kontoen (avsluttede handler / startkapital): `m` i `backtest/oversikt.json` og `historikk/mynter.json` (per år, med `kurs`).
   Si tydelig at de ikke er det samme som å handle bare de myntene (det gjør «Test strategi»).
-  Med ikke alle mynter avkrysset viser «Strategier» 1 000 USD delt likt på dem, hver mynt handlet for seg (`solo` i
-  oversikt.json og mynter.json, `M.soloStrategi`: hele delen kan stå i mynten).
+  Med ikke alle mynter avkrysset viser «Strategier» de samme tabellene og kolonnene, men for 1 000 USD delt likt på dem,
+  hver mynt handlet for seg (`M.soloStrategi`: hele delen kan stå i mynten; døgntall i `backtest/solo.json` og
+  `historikk/solo.json`, regnet sammen av `M.delStat`/`M.delKurve`). Alle kolonnene skal alltid vises, uansett mynter.
 - Papirhandel er ikke investeringsråd: dashbordet skal alltid vise tydelig om det er fiktive eller ekte penger.
