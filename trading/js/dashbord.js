@@ -45,7 +45,7 @@
     tilstand: null, handler: {}, kurve: null, cfg: M.medStandard({}), cfgFil: null, live: {}, filtre: {},
     oversikt: null, detaljer: {}, periode: 0, kursMynt: null, selvMynt: null, grafer: {}, lysCache: {}, fane: 'oversikt',
     liste: { periode: '365', intervall: 'alle', vis: 'alle', mynt: 'alle', sorter: 'avkastning', retning: -1, tall: 'avkastning', aarSorter: 'hele', aarRetning: -1, fra: null, til: null },
-    aar: null, dagerH: null, dagerLaster: null, periodeRes: null, myntH: null, myntLaster: null, handlerMynt: 'dine',
+    aar: null, dagerH: null, dagerLaster: null, periodeRes: null, myntH: null, myntLaster: null,
     detalj: { id: null, periode: null, mynt: null, vis: 150 },
     handlerValg: 'aktive', testValg: null, gammelTilstand: false
   };
@@ -238,9 +238,18 @@
   const iListe = (sym, liste) => (liste.includes(sym) ? sym : liste[0]);
 
   function visDineMynter() {
-    const b = $('#dine-mynter');
+    myntAvkryss($('#dine-mynter'), $('#dine-mynter-melding'));
+    const valgt = valgteMynter();
+    $('#dine-mynter-antall').textContent = `${valgt.length} av ${mynter().length} valgt`;
+    $('#mynter-json').textContent = `"mynter": ${JSON.stringify(valgt)}`;
+  }
+
+  // Avkrysningsbokser for «Dine mynter». Brukes under Oversikt, Strategier og Handler, med det samme valget.
+  // kompakt: bare kortnavnet (navnet står i verktøytipset), så de tar mindre plass over tabellene.
+  function myntAvkryss(b, meldBoks, kompakt) {
     if (!b) return;
     b.textContent = '';
+    b.classList.toggle('kompakt', !!kompakt);
     const valgt = valgteMynter();
     for (const sym of mynter()) {
       const pa = valgt.includes(sym);
@@ -249,12 +258,13 @@
       i.type = 'checkbox'; i.value = sym; i.checked = pa;
       i.addEventListener('change', () => {
         const ny = i.checked ? valgteMynter().concat(sym) : valgteMynter().filter(x => x !== sym);
-        if (!ny.length) { i.checked = true; melding($('#dine-mynter-melding'), 'Velg minst én mynt.'); return; }
+        if (!ny.length) { i.checked = true; if (meldBoks) melding(meldBoks, 'Velg minst én mynt.'); return; }
         settValgteMynter(ny);
         tegnFane();
       });
       const t = el('span', 'mynt-valg-tekst');
-      t.append(el('b', null, basis(sym)), el('small', null, navn(sym)));
+      t.append(el('b', null, basis(sym)));
+      if (kompakt) l.title = navn(sym); else t.append(el('small', null, navn(sym)));
       l.append(i, t);
       b.append(l);
     }
@@ -268,9 +278,7 @@
     fire.addEventListener('click', () => { settValgteMynter(['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'BNBUSDT']); tegnFane(); });
     knapper.append(alle, fire);
     b.append(knapper);
-    melding($('#dine-mynter-melding'), '');
-    $('#dine-mynter-antall').textContent = `${valgt.length} av ${mynter().length} valgt`;
-    $('#mynter-json').textContent = `"mynter": ${JSON.stringify(valgt)}`;
+    if (meldBoks) melding(meldBoks, '');
   }
 
   // Tall per mynt og år fra historikken (mynter.json), hentes først når de trengs.
@@ -736,8 +744,12 @@
     segment($('#strat-periode'), PERIODE_VALG(), L.periode, v => { L.periode = String(v); visStrategier(); });
     segment($('#strat-intervall'), [['alle', 'Alle'], ['15m', '15 min'], ['1h', '1 time'], ['4h', '4 timer']], L.intervall, v => { L.intervall = v; visStrategier(); });
     segment($('#strat-vis'), [['alle', 'Alle'], ['aktive', 'Aktive']], L.vis, v => { L.vis = v; visStrategier(); });
-    L.mynt = fyllMyntFilter($('#strat-mynt'), L.mynt, 'Alle mynter (hele kontoen)');
+    myntAvkryss($('#strat-mynter'), $('#strat-mynter-melding'), true);
+    L.mynt = alleValgt() ? 'alle' : 'dine';
     const perMynt = L.mynt !== 'alle';
+    $('#strat-mynter-under').textContent = perMynt
+      ? `Tabellen viser hva ${myntTekst(new Set(valgteMynter()))} bidro med i hver strategis felles konto. Kryss av alle for å se hele kontoen.`
+      : 'Alle myntene er med, så tabellen viser hele kontoen. Ta bort noen for å se hva de andre bidro med.';
     $('#strat-tall-rad').hidden = L.periode !== 'aar' || perMynt;
     $('#strat-velg-rad').hidden = L.periode !== 'periode';
     if (perMynt) return visMyntTabell();
@@ -1407,20 +1419,6 @@
     v.value = verdi;
   }
 
-  // Nedtrekksliste for mynter: alle, dine mynter og hver mynt for seg. Verdien er 'alle', 'dine' eller symbolet.
-  function fyllMyntFilter(v, verdi, alleTekst) {
-    v.textContent = '';
-    const leggTil = (val, tekst) => { const o = el('option', null, tekst); o.value = val; v.append(o); };
-    leggTil('alle', alleTekst);
-    if (!alleValgt()) leggTil('dine', dineTekst());
-    const g = el('optgroup');
-    g.label = 'Én mynt';
-    for (const sym of mynter()) { const o = el('option', null, `${basis(sym)} · ${navn(sym)}`); o.value = sym; g.append(o); }
-    v.append(g);
-    if (verdi === 'dine' && alleValgt()) verdi = 'alle';
-    v.value = verdi;
-    return v.value || 'alle';
-  }
   function myntSett(valg) {
     if (valg === 'alle') return null;
     if (valg === 'dine') return alleValgt() ? null : new Set(valgteMynter());
@@ -1431,7 +1429,8 @@
     fyllHandlerVelger();
     const ids = G.handlerValg === 'aktive' ? aktive() : [G.handlerValg];
     const flere = ids.length > 1;
-    const mSett = myntSett(fyllMyntFilter($('#handler-mynt'), G.handlerMynt, 'Alle mynter'));
+    myntAvkryss($('#handler-mynter'), $('#handler-mynter-melding'), true);
+    const mSett = myntSett('dine');
     const handler = [].concat(...ids.map(liveHandler)).filter(h => !mSett || mSett.has(h.symbol)).sort((a, b) => a.tid - b.tid);
     const start = ids.length * G.cfg.startkapital;
     const kurve = flere ? portefoljeKurve(ids) : liveKurve(ids[0] || '');
@@ -1881,7 +1880,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 9;
+  const MOTOR_VERSJON = 10;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');
@@ -1924,8 +1923,6 @@
       setTimeout(() => { $('#kopier-aktive').textContent = 'Kopier'; }, 2000);
     });
     $('#handler-velger').addEventListener('change', e => { G.handlerValg = e.target.value; visHandler(); });
-    $('#handler-mynt').addEventListener('change', e => { G.handlerMynt = e.target.value; visHandler(); });
-    $('#strat-mynt').addEventListener('change', e => { G.liste.mynt = e.target.value; visStrategier(); });
     $('#kopier-mynter').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText($('#mynter-json').textContent); $('#kopier-mynter').textContent = 'Kopiert'; } catch (e) { $('#kopier-mynter').textContent = 'Merk og kopier teksten'; }
       setTimeout(() => { $('#kopier-mynter').textContent = 'Kopier'; }, 2000);

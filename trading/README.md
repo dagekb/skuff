@@ -50,7 +50,8 @@ På dashbordet:
 - **Dine mynter** (under «Oversikt», lagres i nettleseren som `trading-mynter`): hvilke mynter man ser i myntkortene,
   kursgrafene, under «Handler» og i tallene per mynt. Linjen `"mynter": [...]` kan kopieres til innstillingene når
   boten skal handle med ekte penger. Papirhandelen på GitHub handler alltid alle myntene i innstillingene.
-- **Mynter** under «Strategier»: «Alle mynter (hele kontoen)», «Dine mynter» eller én mynt. Per mynt vises
+- **Mynter** under «Strategier» og «Handler»: de samme avkrysningsboksene som «Dine mynter». Er alle krysset av, vises
+  hele kontoen; ellers vises tallene for de avkryssede myntene. Per mynt vises
   *bidraget*: gevinst og tap etter gebyrer på avsluttede handler i mynten, i prosent av startkapitalen (for «År for år»:
   av verdien ved årets start). Åpne handler er ikke med. Med bare noen av myntene ville strategien handlet annerledes
   (kapitalen og plassene til fire handler ville gått til dem), så for et ekte svar brukes «Test strategi», som har dine

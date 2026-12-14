@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6f1ea">
 <script src="/tema.js"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='6' fill='%23b4643c'/><path d='M8 21l6-6 4 4 7-8' stroke='%23f6f1ea' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="stylesheet" href="css/stil.css?v=9">
+<link rel="stylesheet" href="css/stil.css?v=10">
 </head>
 <body>
 <header class="topp">
@@ -141,9 +141,12 @@
         <span class="filter-etikett mellom">Vis</span>
         <span class="segment" id="strat-vis"></span>
       </div>
-      <div class="filterrad">
-        <label class="velg-strategi">Mynter <select id="strat-mynt"></select></label>
+      <div class="filterrad mynt-filter" role="group" aria-label="Mynter">
+        <span class="filter-etikett">Mynter</span>
+        <div class="mynt-brikker" id="strat-mynter"></div>
       </div>
+      <p class="under" id="strat-mynter-under"></p>
+      <div class="melding" id="strat-mynter-melding" hidden></div>
     </div>
     <div class="kort">
       <div class="tabell-ramme"><table class="tabell rangering" id="tab-strategier"></table></div>
@@ -232,8 +235,12 @@
   <section class="fane" id="fane-handler" hidden>
     <div class="filterrad">
       <label class="velg-strategi">Strategi <select id="handler-velger"></select></label>
-      <label class="velg-strategi">Mynter <select id="handler-mynt"></select></label>
     </div>
+    <div class="filterrad mynt-filter" role="group" aria-label="Mynter">
+      <span class="filter-etikett">Mynter</span>
+      <div class="mynt-brikker" id="handler-mynter"></div>
+    </div>
+    <div class="melding" id="handler-mynter-melding" hidden></div>
     <div class="fliser" id="handler-fliser"></div>
     <div class="kort">
       <h2>Åpne posisjoner</h2>
@@ -387,8 +394,8 @@
   Kurser fra Binance sitt åpne API. Papirhandel med fiktive penger, ikke investeringsråd.
 </footer>
 
-<script src="js/motor.js?v=9"></script>
-<script src="js/graf.js?v=9"></script>
-<script src="js/dashbord.js?v=9"></script>
+<script src="js/motor.js?v=10"></script>
+<script src="js/graf.js?v=10"></script>
+<script src="js/dashbord.js?v=10"></script>
 </body>
 </html>

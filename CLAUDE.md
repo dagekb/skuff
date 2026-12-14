@@ -412,8 +412,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   CSS-variabler (`--graf-linje`, `--graf-opp`, `--graf-ned`, `--graf-ref`) kontrollert for fargeblindhet mot kortflaten i
   begge temaene; lys som stiger er hule og lys som faller er fylte, så farge ikke er eneste skille.
 - Mynter: `"mynter"` i innstillingene. Hver strategi har én konto for alle myntene. Endres listen, starter papirhandelen
-  på nytt (`tilstand.mynter`), og backtesten/historikken kjøres på nytt. «Dine mynter» (localStorage `trading-mynter`, standard
-  alle) styrer bare hva dashbordet viser, og gir linjen `"mynter"` til innstillingene. Tall per mynt er *bidrag* i den felles
+  på nytt (`tilstand.mynter`), og backtesten/historikken kjøres på nytt. «Dine mynter» (avkrysning under Oversikt, Strategier og Handler, localStorage
+  `trading-mynter`, standard alle) styrer bare hva dashbordet viser, og gir linjen `"mynter"` til innstillingene. Tall per mynt er *bidrag* i den felles
   kontoen (avsluttede handler / startkapital): `m` i `backtest/oversikt.json` og `historikk/mynter.json` (per år, med `kurs`).
   Si tydelig at de ikke er det samme som å handle bare de myntene (det gjør «Test strategi»).
 - Papirhandel er ikke investeringsråd: dashbordet skal alltid vise tydelig om det er fiktive eller ekte penger.
