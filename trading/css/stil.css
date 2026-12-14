@@ -39,7 +39,8 @@ h1, h2 { margin: 0; letter-spacing: -0.01em; }
 h2 { font-size: 1.05rem; font-weight: 650; }
 h2.seksjon { margin: 28px 0 10px; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 
-.topp, .faner, main, .bunn { max-width: 1120px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.topp, .faner, main, .bunn { max-width: none; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+@media (min-width: 1000px) { .topp, .faner, main, .bunn { padding-left: 28px; padding-right: 28px; } }
 .topp { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 20px; padding-bottom: 8px; }
 .topp-venstre { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .tilbake { color: var(--fg); text-decoration: none; font-weight: 700; font-size: 1.05rem; }
@@ -108,7 +109,7 @@ main { padding-bottom: 40px; }
 /* Myntkort */
 .mynter { display: grid; grid-template-columns: 1fr; gap: 10px; }
 @media (min-width: 640px) { .mynter { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .mynter { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .mynter { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); } }
 .mynt { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; text-align: left; font: inherit; color: inherit; width: 100%; display: flex; flex-direction: column; justify-content: flex-start; }
 .mynt:hover, .mynt:focus-visible { border-color: var(--accent); outline: none; }
 .mynt-topp { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -279,16 +280,17 @@ input[type="date"] { min-height: 40px; padding: 6px 10px; border: 1px solid var(
 .tabell tr.sum-rad td { border-top: 2px solid var(--line); font-weight: 600; }
 
 /* Dine mynter */
-.mynt-brikker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.mynt-brikke {
-  font: inherit; font-size: .9rem; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px;
-  border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer;
+.mynt-brikker { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.mynt-valg {
+  display: flex; flex-direction: row; align-items: center; gap: 10px; min-height: 48px; padding: 8px 12px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg);
 }
-.mynt-brikke:hover { border-color: var(--accent); }
-.mynt-brikke[aria-pressed="true"] { background: var(--fg); color: var(--card); border-color: var(--fg); font-weight: 600; }
-.mynt-brikke .hake { width: 1em; text-align: center; }
-.mynt-brikke.alle { color: var(--muted); border-style: dashed; }
-.mynt-brikke.alle:disabled { cursor: default; opacity: .7; }
+.mynt-valg:hover { border-color: var(--accent); }
+.mynt-valg.pa { border-color: var(--fg); }
+.mynt-valg input { width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+.mynt-valg-tekst { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.mynt-valg-tekst small { color: var(--muted); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mynt-brikker .knapperad { grid-column: 1 / -1; margin: 4px 0 0; }
 .mynt-select { max-width: 100%; }
 .mynt-celle { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; }
 .mynt-celle small { color: var(--muted); }

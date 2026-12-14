@@ -244,24 +244,30 @@
     const valgt = valgteMynter();
     for (const sym of mynter()) {
       const pa = valgt.includes(sym);
-      const k = el('button', 'mynt-brikke');
-      k.type = 'button';
-      k.setAttribute('aria-pressed', String(pa));
-      k.title = navn(sym);
-      k.append(el('span', 'hake', pa ? '✓' : '+'), document.createTextNode(basis(sym)));
-      k.addEventListener('click', () => {
-        const ny = pa ? valgt.filter(x => x !== sym) : valgt.concat(sym);
-        if (!ny.length) { melding($('#dine-mynter-melding'), 'Velg minst én mynt.'); return; }
+      const l = el('label', 'mynt-valg' + (pa ? ' pa' : ''));
+      const i = el('input');
+      i.type = 'checkbox'; i.value = sym; i.checked = pa;
+      i.addEventListener('change', () => {
+        const ny = i.checked ? valgteMynter().concat(sym) : valgteMynter().filter(x => x !== sym);
+        if (!ny.length) { i.checked = true; melding($('#dine-mynter-melding'), 'Velg minst én mynt.'); return; }
         settValgteMynter(ny);
         tegnFane();
       });
-      b.append(k);
+      const t = el('span', 'mynt-valg-tekst');
+      t.append(el('b', null, basis(sym)), el('small', null, navn(sym)));
+      l.append(i, t);
+      b.append(l);
     }
-    const alle = el('button', 'mynt-brikke alle', alleValgt() ? 'Alle er valgt' : 'Velg alle');
+    const knapper = el('div', 'knapperad');
+    const alle = el('button', 'knapp liten', 'Velg alle');
     alle.type = 'button';
     alle.disabled = alleValgt();
     alle.addEventListener('click', () => { settValgteMynter(mynter()); tegnFane(); });
-    b.append(alle);
+    const fire = el('button', 'knapp liten', 'Bare BTC, ETH, XRP og BNB');
+    fire.type = 'button';
+    fire.addEventListener('click', () => { settValgteMynter(['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'BNBUSDT']); tegnFane(); });
+    knapper.append(alle, fire);
+    b.append(knapper);
     melding($('#dine-mynter-melding'), '');
     $('#dine-mynter-antall').textContent = `${valgt.length} av ${mynter().length} valgt`;
     $('#mynter-json').textContent = `"mynter": ${JSON.stringify(valgt)}`;
@@ -886,7 +892,8 @@
       { navn: 'I USD', tall: true, sorter: 'res', verdi: x => (x.r ? usdF(x.r.res) : '–'), klasse: x => (x.r ? kl(x.r.res) : '') },
       { navn: 'Handler', tall: true, sorter: 'handler', verdi: x => (x.r ? String(x.r.handler) : '–') },
       { navn: 'Treff', tall: true, sorter: 'treff', verdi: x => (x.r && x.r.handler ? pstU(x.r.vunnet / x.r.handler, 0) : '–') },
-      { navn: 'Hele kontoen', tall: true, sorter: 'hele', verdi: x => (x.r && ok(x.r.hele) ? pstHel(x.r.hele) : '–'), klasse: x => (x.r && ok(x.r.hele) ? kl(x.r.hele) : '') }
+      { navn: 'Hele kontoen', tall: true, sorter: 'hele', verdi: x => (x.r && ok(x.r.hele) ? pstHel(x.r.hele) : '–'), klasse: x => (x.r && ok(x.r.hele) ? kl(x.r.hele) : '') },
+      { navn: `${nf(0).format(start)} USD ble til`, tall: true, sorter: 'hele', verdi: x => (x.r && ok(x.r.hele) ? usd(start * (1 + x.r.hele), 0) : '–') }
     ], rader, L.vis === 'aktive' ? 'Ingen aktive strategier ennå. Velg «Alle» og trykk ☆.' : 'Ingen strategier å vise.', {
       vedSorter: sorter, sortert: nokkel, retning, radKlasse: radKlasse(akt)
     });
@@ -918,7 +925,9 @@
       }
     }
     const nokkel = L.mAarSorter || 'pluss', retning = L.mAarRetning || -1;
-    const verdiFor = (x, k) => (k === 'navn' ? stratNavn(x.id) : k === 'pluss' ? x.pluss + aar.reduce((s, y) => s + x.aar[y].bidrag, 0) / 1000 : k === 'handler' ? x.handler : x.aar[k] ? x.aar[k].bidrag : -Infinity);
+    const hele = x => (G.aar && G.aar.strategier[x.id] ? G.aar.strategier[x.id].hele : null);
+    const verdiFor = (x, k) => (k === 'navn' ? stratNavn(x.id) : k === 'pluss' ? x.pluss + aar.reduce((s, y) => s + x.aar[y].bidrag, 0) / 1000 : k === 'handler' ? x.handler
+      : k === 'heleBle' ? (hele(x) ? hele(x).avkastning : -Infinity) : x.aar[k] ? x.aar[k].bidrag : -Infinity);
     rader.sort((a, b) => {
       const va = verdiFor(a, nokkel), vb = verdiFor(b, nokkel);
       if (typeof va === 'string') return va.localeCompare(vb, 'nb') * -retning;
@@ -936,12 +945,14 @@
     }));
     kolonner.push({ navn: 'År i pluss', tall: true, sorter: 'pluss', verdi: x => `${x.pluss} av ${aar.length}` });
     kolonner.push({ navn: 'Handler', tall: true, sorter: 'handler', verdi: x => String(x.handler) });
+    kolonner.push(Object.assign(bleTilKolonne(hele), { navn: `${nf(0).format(G.cfg.startkapital)} USD i 2018 ble til (hele kontoen)` }));
     tabell(tab, kolonner, rader, L.vis === 'aktive' ? 'Ingen aktive strategier ennå. Velg «Alle» og trykk ☆.' : 'Ingen strategier å vise.', {
       vedSorter: sorter, sortert: nokkel, retning, radKlasse: radKlasse(akt)
     });
     bunn.textContent = `Bidraget fra ${myntTekst(mSett)} hvert år i den felles kontoen: gevinst og tap etter gebyrer på handler som ble avsluttet i året, ` +
       'i prosent av kontoens verdi ved årets start. «–» betyr ingen handler i året (eller at mynten ikke fantes på Binance ennå). ' +
-      'Handler som var åpne ved nyttår telles året de ble solgt. Med bare disse myntene ville strategien handlet annerledes; prøv det under «Test strategi».';
+      'Handler som var åpne ved nyttår telles året de ble solgt. «Ble til» er hele kontoen med alle myntene fra 2018. ' +
+      'Med bare disse myntene ville strategien handlet annerledes; prøv det under «Test strategi».';
   }
 
   function refCelle() {
@@ -965,6 +976,16 @@
     const mnd = t => new Date(t).toLocaleDateString('nb-NO', { month: 'short', year: 'numeric' });
     return `Noen mynter kom på Binance senere og er med fra da (${sene.map(s => `${basis(s)} ${mnd(f[s])}`).join(', ')}). ` +
       'Kjøp og hold er snittet av myntene som fantes ved starten av perioden.';
+  }
+
+  // «1 000 USD i 2018 ble til» for hele kontoen. Står i alle tabellene for «År for år», uansett tall og mynter.
+  function bleTilKolonne(hele, skjul) {
+    const start = G.cfg.startkapital;
+    return {
+      navn: `${nf(0).format(start)} USD i 2018 ble til`, tall: true, sorter: 'heleBle',
+      verdi: x => { if (skjul && skjul(x)) return ''; const h = hele(x); return h ? usd(start * (1 + h.avkastning), 0) : '–'; },
+      klasse: x => { if (skjul && skjul(x)) return ''; const h = hele(x); return h ? kl(h.avkastning) : ''; }
+    };
   }
 
   // Tabell med ett år per kolonne.
@@ -1036,9 +1057,9 @@
     });
     const kolonner = [{ navn: 'Strategi', sorter: 'navn', klasse: () => 'navn-celle', lag: x => (x.ref ? refCelle() : navnCelle(x.id, true)) }];
     for (const y of A.aar) kolonner.push(Object.assign(celle(y.aar), { navn: y.hittil ? `${y.aar} (hittil)` : String(y.aar) }));
-    kolonner.push(Object.assign(celle('hele'), { navn: T === 'handler' ? 'Alle år' : T === 'ble' ? 'Hele perioden (1 000 USD i 2018)' : 'Hele perioden' }));
+    if (T !== 'ble') kolonner.push(Object.assign(celle('hele'), { navn: T === 'handler' ? 'Alle år' : 'Hele perioden' }));
+    kolonner.push(bleTilKolonne(x => x.o.hele, x => x.ref && !medRef));
     if (T === 'avkastning') {
-      kolonner.push({ navn: '1 000 USD i 2018 ble til', tall: true, sorter: 'heleBle', verdi: x => (x.o.hele ? usd(G.cfg.startkapital * (1 + x.o.hele.avkastning), 0) : '–') });
       kolonner.push({ navn: 'Snitt per år', tall: true, sorter: 'perAar', verdi: x => (x.o.hele ? pstHel(x.o.hele.perAar) : '–'), klasse: x => (x.o.hele ? kl(x.o.hele.perAar) : '') });
     }
     kolonner.push({ navn: 'Slo kjøp og hold', tall: true, sorter: 'slo', verdi: x => (x.ref ? '' : `${x.slo} av ${aar.length} år`) });
@@ -1860,7 +1881,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 8;
+  const MOTOR_VERSJON = 9;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');
