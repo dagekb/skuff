@@ -116,6 +116,14 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   mottaker med det som er nytt. Samme tilbud varsles ikke to ganger. Adressene finnes bare i databasen på webhotellet:
   de skal aldri til GitHub, i logger eller i svar fra tjenesten. Lokal test: `epost_logg` og `varsel_opphav` i `_config.php`.
 
+## Pinkode-mur (hele skuff.no)
+- `/pinmur.js?v=1` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`).
+  Nye sider må også ha den. Uten riktig kode skjules alt i `<body>` (`html.pinmur`), og en tastatur-mur med fire sifre vises.
+  Koden sjekkes med PBKDF2-SHA256 (200 000 runder, `SALT`/`HASH` i filen); riktig kode lagres som `skuff_pin` i localStorage,
+  så hver enhet (og hver hjemskjerm-app) taster den én gang, og siden lastes på nytt. Fem feil gir 30 sekunders ventetid.
+- Selve pinkoden skal aldri stå i repoet. Ny kode: regn ut ny `SALT`/`HASH` med Node `crypto.pbkdf2Sync` og øk `?v=` på alle sidene.
+- Eieren vet at muren bare stopper vanlige besøkende: filene ligger åpent på GitHub, og en firesifret kode kan knekkes.
+
 ## Skjermlås (alle tre sidene)
 - `/livsplanleggeren/js/laas.js` lastes i `<head>` rett etter `/tema.js` på Livsplanleggeren, Matplan og Pengeplan (uten defer,
   så innholdet skjules med `html.lpl-skjult` før det vises). Mønster med 3 x 3 prikker (minst fire), lagret på enheten som
