@@ -903,6 +903,12 @@
     const param = Object.assign({}, FELLES, { maksTimer: TIDSGRENSE[f.stil][iv] }, f.param, (f.variant || {})[iv], (overstyr || {})[id]);
     return { id, familie: m[1], intervall: iv, ivMs: INTERVALL_MS[iv], navn: f.navn, type: f.type, kort: f.kort, stil: f.stil, param };
   }
+  // Strategien med bare én mynt («alene»): samme regler, men hele kontoen kan stå i den ene mynten.
+  // Brukes til å regne ut hver mynt for seg, så dashbordet kan dele pengene likt på myntene man velger.
+  function soloStrategi(id, overstyr) {
+    const egne = (overstyr || {})[id] || {};
+    return lagStrategi(id, { [id]: Object.assign({}, egne, { maksAndelPerMynt: 1 }) });
+  }
   function alleStrategier(cfg) { return strategiIder().map(id => lagStrategi(id, cfg && cfg.overstyr)); }
 
   function forklaring(strat) {
@@ -1378,12 +1384,13 @@
   function histDag(H, t) { return Math.max(0, Math.min(H.dager, Math.round((t - H.start) / 864e5))); }
 
   return {
+    soloStrategi,
     histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag, pakkUt,
     STANDARD, INTERVALL_MS, INTERVALLER, FAMILIER, medStandard, flett, basis, osloDato,
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 10,
+    VERSJON: 11,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg,
     nyKonto, verdi, bokforKjop, bokforSalg,

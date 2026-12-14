@@ -182,6 +182,15 @@ test('kurven komprimeres likt for alle strategiene', () => {
   assert.strictEqual(c.s.b[0], null);
 });
 
+test('mynt alene: samme strategi, men hele kontoen kan stå i mynten', () => {
+  for (const id of ['egen-v4-4h', 'ema-kryss-1h']) {
+    const s = M.soloStrategi(id, { [id]: { stoppAtr: 2.5 } });
+    assert.strictEqual(s.param.maksAndelPerMynt, 1);
+    assert.strictEqual(s.param.stoppAtr, 2.5);
+    assert.strictEqual(M.risikoFor(M.medStandard({}), s).risiko.maksAndelPerMynt, 1);
+  }
+});
+
 test('papirbørs og bot: en runde med falske markedsdata', async () => {
   const naa = Date.UTC(2026, 11, 13, 12, 5);
   const lys = [];

@@ -151,7 +151,8 @@ async function kjor(mappe, valg = {}) {
   if (!valg.tving) {
     const gammel = lesJson(aarFil);
     const mangler = gammel ? (valg.ider || M.strategiIder()).filter(id => !gammel.strategier || !gammel.strategier[id]) : [];
-    const sammeMynter = gammel && JSON.stringify(gammel.mynter) === JSON.stringify(cfg.mynter) && fs.existsSync(path.join(ut, 'mynter.json'));
+    const mf = lesJson(path.join(ut, 'mynter.json'));
+    const sammeMynter = gammel && JSON.stringify(gammel.mynter) === JSON.stringify(cfg.mynter) && mf && mf.solo;
     if (gammel && naa - gammel.laget < 20 * 36e5 && !mangler.length && sammeMynter) { console.log('Historikken er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
   }
   const t0 = Date.now();
@@ -187,7 +188,7 @@ async function kjor(mappe, valg = {}) {
     gebyr: ekte.gebyr, slure: ekte.slure, risiko: ekte.risiko, ref, s: {}
   };
   const ider = valg.ider || M.strategiIder();
-  const perMynt = {};
+  const perMynt = {}, solo = {};
   for (const iv of M.INTERVALLER) {
     const liste = ider.filter(id => M.lagStrategi(id).intervall === iv);
     if (!liste.length) continue;
@@ -197,9 +198,18 @@ async function kjor(mappe, valg = {}) {
     const t1 = Date.now();
     for (const id of liste) {
       const strat = M.lagStrategi(id, cfg.overstyr);
-      const r = M.backtest(data, cfg, strat, { fra: START, til: slutt, filtre });
+      const ind = {};
+      for (const s of syms) ind[s] = M.indikatorer(strat, data[s], s, data);
+      const r = M.backtest(data, cfg, strat, { fra: START, til: slutt, filtre, ind });
       dager.s[id] = tilDager(r, D);
       perMynt[id] = myntAar(r, aarListe(D));
+      // Hver mynt alene med sin egen konto, så dashbordet kan dele pengene likt på myntene man velger.
+      const sStrat = M.soloStrategi(id, cfg.overstyr);
+      solo[id] = {};
+      for (const s of syms) {
+        const rs = M.backtest({ [s]: data[s] }, cfg, sStrat, { fra: START, til: slutt, filtre, ind: { [s]: ind[s] } });
+        solo[id][s] = soloAar(rs, aarListe(D), cfg.startkapital);
+      }
     }
     console.log(`${iv}: ${liste.length} strategier på ${((Date.now() - t1) / 1000).toFixed(0)} s`);
   }
@@ -233,7 +243,7 @@ async function kjor(mappe, valg = {}) {
       if (a < y.b && ref[s][y.b]) kurs[s][y.aar] = +(ref[s][y.b] / ref[s][a] - 1).toFixed(4);
     }
   }
-  skrivJson(path.join(ut, 'mynter.json'), { laget: naa, mynter: syms, aar: aar.map(y => y.aar), forklaring: MYNT_FORKLARING, kurs, strategier: perMynt });
+  skrivJson(path.join(ut, 'mynter.json'), { laget: naa, mynter: syms, aar: aar.map(y => y.aar), forklaring: MYNT_FORKLARING, soloForklaring: SOLO_FORKLARING, kurs, strategier: perMynt, solo });
   skrivJson(aarFil, ov);
 
   const beste = Object.entries(ov.strategier).sort((a, b) => b[1].hele.avkastning - a[1].hele.avkastning).slice(0, 3);
@@ -245,6 +255,23 @@ async function kjor(mappe, valg = {}) {
 // Resultatet per mynt per år i den felles kontoen: summen av gevinst og tap på handler som ble avsluttet i året,
 // delt på verdien ved årets start. Åpne handler ved nyttår telles året de selges, så summen over myntene kan avvike
 // litt fra årets resultat. Per mynt og år: [bidrag, antall handler, antall med gevinst].
+// Hver mynt alene: [verdien ved årets slutt / verdien ved årets start, handler, vunnet] per år. Før mynten kom på Binance
+// står pengene som kontanter (faktor 1). 1 000 USD i én mynt fra 2018 ble til 1 000 × produktet av årene.
+const SOLO_FORKLARING = 'solo: per strategi, mynt og år [vekstfaktor, handler, vunnet] med mynten alene i egen konto (kontanter til mynten kom på Binance).';
+function soloAar(r, aar, start) {
+  const ut = {}, kurve = r.kurve;
+  let k = -1, forrige = start;
+  const verdiVed = t => { while (k + 1 < kurve.length && kurve[k + 1][0] <= t) k++; return k >= 0 ? kurve[k][1] : start; };
+  for (const y of aar) {
+    const a = START + y.a * DAG, b = START + y.b * DAG;
+    const v = verdiVed(b);
+    let n = 0, w = 0;
+    for (const h of r.handler) if (h.side === 'selg' && h.tid >= a && h.tid < b) { n++; if (h.resultat > 0) w++; }
+    ut[y.aar] = [+(v / forrige).toPrecision(5), n, w];
+    forrige = v;
+  }
+  return ut;
+}
 const MYNT_FORKLARING = 'Per strategi, mynt og år: [bidrag (gevinst og tap på avsluttede handler / verdien ved årets start), handler, vunnet]. kurs: myntens egen endring i året.';
 function myntAar(r, aar) {
   const ut = {};

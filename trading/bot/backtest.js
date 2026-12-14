@@ -73,8 +73,9 @@ async function kjor(mappe, valg = {}) {
     try {
       const gammel = JSON.parse(fs.readFileSync(oversiktFil, 'utf8'));
       const mangler = (valg.ider || M.strategiIder()).filter(id => !gammel.strategier || !gammel.strategier[id]);
-      const sammeMynter = JSON.stringify(gammel.mynter) === JSON.stringify(cfg.mynter);
-      if (!sammeMynter) console.log('Myntene er endret: kjører backtesten nå.');
+      const harSolo = Object.values(gammel.strategier || {}).every(o => o.p && o.p[365] && o.p[365].solo);
+      const sammeMynter = JSON.stringify(gammel.mynter) === JSON.stringify(cfg.mynter) && harSolo;
+      if (!sammeMynter) console.log('Myntene er endret (eller tallene for hver mynt alene mangler): kjører backtesten nå.');
       if (naa - gammel.laget < 20 * 36e5 && !mangler.length && sammeMynter) { console.log('Backtesten er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
       if (mangler.length) console.log(`Nye strategier (${mangler.join(', ')}): kjører backtesten nå.`);
     } catch (e) { /* lages på nytt */ }
@@ -100,6 +101,7 @@ async function kjor(mappe, valg = {}) {
       const strat = M.lagStrategi(id, cfg.overstyr);
       const ind = {};
       for (const s of syms) ind[s] = M.indikatorer(strat, data[s], s, data);
+      const sStrat = M.soloStrategi(id, cfg.overstyr);
       const fil = {
         id, navn: strat.navn, familie: strat.familie, intervall: iv, type: strat.type, stil: strat.stil, kort: strat.kort,
         param: strat.param, forklaring: M.forklaring(strat), laget: naa, perioder: {}
@@ -120,7 +122,14 @@ async function kjor(mappe, valg = {}) {
         // m: per mynt [resultat i USD, handler, vunnet], så dashbordet kan vise bidraget per mynt i tabellen.
         const m = {};
         for (const s of Object.keys(pm)) m[s] = [Math.round(pm[s].resultat * 100) / 100, pm[s].handler, pm[s].vunnet];
-        o.p[p] = Object.assign({}, stat, { spark: tynn(r.kurve, 60).map(x => x[1]), m });
+        // solo: hver mynt alene med egen konto, [sluttverdi / startkapital, handler, vunnet].
+        const solo = {};
+        for (const s of syms) {
+          const rs = M.backtest({ [s]: data[s] }, cfg, sStrat, { fra, til: sisteSlutt, filtre, ind: { [s]: ind[s] } });
+          const ps = M.perMynt(rs.handler)[s] || { handler: 0, vunnet: 0 };
+          solo[s] = [+(rs.stat.sluttverdi / cfg.startkapital).toPrecision(5), ps.handler, ps.vunnet];
+        }
+        o.p[p] = Object.assign({}, stat, { spark: tynn(r.kurve, 60).map(x => x[1]), m, solo });
         if (iv === '1h' && !oversikt.kjopOgHold[p]) {
           oversikt.kjopOgHold[p] = { avkastning: r.stat.refAvkastning, spark: tynn(r.kurve, 60).map(x => x[2]), fra, til: sisteSlutt };
         }

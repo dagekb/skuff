@@ -56,6 +56,12 @@ På dashbordet:
   av verdien ved årets start). Åpne handler er ikke med. Med bare noen av myntene ville strategien handlet annerledes
   (kapitalen og plassene til fire handler ville gått til dem), så for et ekte svar brukes «Test strategi», som har dine
   mynter som standard.
+- **Dine mynter, delt likt**: når ikke alle myntene er krysset av, viser «Strategier» (90/180/365 dager og «År for år»)
+  1 000 USD delt likt på de avkryssede myntene, der hver mynt handles for seg med sin del (samme regler, men hele
+  delen kan stå i mynten, `M.soloStrategi`). Backtesten og historikken regner derfor også ut hver strategi med hver
+  mynt alene (`solo` i `oversikt.json` per periode og i `mynter.json` per år). Mynter som kom på Binance senere, står
+  som kontanter til de kom. Dette er ikke helt det samme som én felles konto med bare disse myntene (det gjør
+  «Test strategi»), men det gir et ekte regnet tall for hvert utvalg. «Live» har bare bidraget i den felles kontoen.
 - På siden for én strategi: «Per mynt» (dine mynter først, med summer) og «Per mynt, år for år» med myntens egen
   kursendring under hvert tall.
 
