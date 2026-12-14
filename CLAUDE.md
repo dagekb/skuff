@@ -358,11 +358,18 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 
 ## Slektstre (skuff.no/slektstre/)
 - Slektstreet for Klakegg Bergheim, laget som en side i Claude og lagt ut her 14. desember 2026 etter ønske fra eieren.
-- Alle personopplysningene (også fornavnene til søskenbarna, `D.K`) ligger kryptert i `ENC` (AES-GCM, nøkkel fra PIN-koden
-  med PBKDF2-SHA256, 310 000 runder). PIN-koden skal aldri stå i repoet. Eieren vet at en firesifret PIN kan knekkes av den
-  som laster ned siden, og valgte likevel å beholde den.
-- Endres opplysningene: dekrypter, endre og krypter på nytt med samme PIN, nytt salt og ny iv (Node `crypto` gir samme format
-  som `crypto.subtle`: chifferteksten med 16 byte autentiseringskode til slutt). Klartekst skal aldri inn i git.
+  Samme dag ble det et 2D-kart man kan dra rundt i og zoome (mus, finger, klyp, rullehjul, piltaster og + / −),
+  med søk, «Hele treet» og «Til meg». Trykk på en person åpner `<dialog id="dlg">` med foreldre, søsken, barn, fakta og kilder.
+- Innholdet bygger på eierens fars slektsbøker (farssiden, 15 generasjoner), folketellinger, kirkebøker, dødsregistre og
+  aviser. Bøkene og andre personopplysninger skal aldri inn i repoet, heller ikke skriptene som leser dem.
+- Alle personopplysningene ligger kryptert i `ENC` (AES-GCM, nøkkel fra PIN-koden med PBKDF2-SHA256, 310 000 runder).
+  PIN-koden skal aldri stå i repoet. Eieren vet at en firesifret PIN kan knekkes av den som laster ned siden, og valgte likevel å beholde den.
+- Dataene (`D`): `P` (personer: `name`, `first`, `last`, `yrs`, `sub`, `facts`, `src`), `S` (kilder; `u` kan være tom),
+  `par` (id -> [far, mor]), `T` (tidslinje), `N` (neste steg) og `G` (oppsettet: `pos` id -> [x i kortbredder, generasjon],
+  `fam` [far, mor, barn, giftår, nivå for tverrstreken], `rader` (navn per generasjon), `topp` (y per generasjon)).
+  Oppsettet regnes ut før kryptering: hver person står over sine aner, ektefeller inntil hverandre, og generasjon 0–3 tett samlet.
+- Endres opplysningene: dekrypter, endre, regn ut `G` på nytt hvis noen legges til, og krypter med samme PIN, nytt salt og ny iv
+  (Node `crypto` gir samme format som `crypto.subtle`: chifferteksten med 16 byte autentiseringskode til slutt). Klartekst skal aldri inn i git.
 
 ## Trading (skuff.no/trading/)
 - Dagshandel-bot for 14 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, DOGE, ADA, TRX, LINK, AVAX, LTC, DOT, BCH, XLM; de ti siste
