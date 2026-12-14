@@ -362,6 +362,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   med søk, «Hele treet» og «Til meg». Trykk på en person åpner `<dialog id="dlg">` med foreldre, søsken, barn, fakta og kilder.
   Når siden er åpen, er toppen én smal linje (tilbake, tittel, søk, tema) og kartet fyller resten av skjermen (`--topp`).
   Tverrstrekene får høyde (`fam[4]`) slik at de ikke krysser hverandre, og hver barneflokk står for seg under foreldrene.
+  Kartet har marg på sidene og luft under, så siden kan rulles. Under kartet: statistikk regnet ut i nettleseren
+  (`statistikk()`): snittalder ved død per generasjon og kjønn, bare for dem som ble over 18 år (`P[id].k` = m/k),
+  et varmekart over steder (`P[id].sted`, koordinater i `D.steder`; Leaflet og leaflet.heat lastes fra unpkg med
+  integrity først når kartet er i nærheten, kartfliser fra OpenStreetMap) og «Visste du?». Ingen tidslinje.
 - Innholdet bygger på eierens fars slektsbøker (farssiden, 15 generasjoner), folketellinger, kirkebøker, dødsregistre og
   aviser. Bøkene og andre personopplysninger skal aldri inn i repoet, heller ikke skriptene som leser dem.
 - Alle personopplysningene ligger kryptert i `ENC` (AES-GCM, nøkkel fra PIN-koden med PBKDF2-SHA256, 310 000 runder).
