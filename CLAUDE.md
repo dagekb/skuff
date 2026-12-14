@@ -384,6 +384,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Oppsettet regnes ut før kryptering: hver person står over sine aner, ektefeller inntil hverandre, og generasjon 0–3 tett samlet.
 - Endres opplysningene: dekrypter, endre, regn ut `G` på nytt hvis noen legges til, og krypter med samme PIN, nytt salt og ny iv
   (Node `crypto` gir samme format som `crypto.subtle`: chifferteksten med 16 byte autentiseringskode til slutt). Klartekst skal aldri inn i git.
+- Slektsbøker (eieren ba om dem 14. desember 2026): én PDF for Klakegg-siden (Karis aner) og én for Bergheim-siden (Oscars aner),
+  laget fra de samme dataene utenfor repoet (HTML med anenummer, kapittel per generasjon, anetavle, tall, kilder og navneregister,
+  satt med Paged.js i Chromium). Bøkene og skriptene som lager dem er klartekst og skal aldri inn i repoet.
 
 ## Trading (skuff.no/trading/)
 - Dagshandel-bot for 14 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, DOGE, ADA, TRX, LINK, AVAX, LTC, DOT, BCH, XLM; de ti siste
