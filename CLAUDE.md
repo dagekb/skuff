@@ -356,6 +356,14 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   personer (`{b}`) gis bare til to som har valgt hverandre, og «Alle»-oppgaver bare når alle tåler nivået. Grensene lagres
   ikke. Disse sidene har «Spill trygt»-linjen i stedet for drikkelinjen.
 
+## Slektstre (skuff.no/slektstre/)
+- Slektstreet for Klakegg Bergheim, laget som en side i Claude og lagt ut her 14. desember 2026 etter ønske fra eieren.
+- Alle personopplysningene (også fornavnene til søskenbarna, `D.K`) ligger kryptert i `ENC` (AES-GCM, nøkkel fra PIN-koden
+  med PBKDF2-SHA256, 310 000 runder). PIN-koden skal aldri stå i repoet. Eieren vet at en firesifret PIN kan knekkes av den
+  som laster ned siden, og valgte likevel å beholde den.
+- Endres opplysningene: dekrypter, endre og krypter på nytt med samme PIN, nytt salt og ny iv (Node `crypto` gir samme format
+  som `crypto.subtle`: chifferteksten med 16 byte autentiseringskode til slutt). Klartekst skal aldri inn i git.
+
 ## Trading (skuff.no/trading/)
 - Dagshandel-bot for 14 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, DOGE, ADA, TRX, LINK, AVAX, LTC, DOT, BCH, XLM; de ti siste
   lagt til 13. desember 2026 etter ønske fra eieren), med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
