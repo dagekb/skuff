@@ -360,6 +360,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Slektstreet for Klakegg Bergheim, laget som en side i Claude og lagt ut her 14. desember 2026 etter ønske fra eieren.
   Samme dag ble det et 2D-kart man kan dra rundt i og zoome (mus, finger, klyp, rullehjul, piltaster og + / −),
   med søk, «Hele treet» og «Til meg». Trykk på en person åpner `<dialog id="dlg">` med foreldre, søsken, barn, fakta og kilder.
+  Når siden er åpen, er toppen én smal linje (tilbake, tittel, søk, tema) og kartet fyller resten av skjermen (`--topp`).
+  Tverrstrekene får høyde (`fam[4]`) slik at de ikke krysser hverandre, og hver barneflokk står for seg under foreldrene.
 - Innholdet bygger på eierens fars slektsbøker (farssiden, 15 generasjoner), folketellinger, kirkebøker, dødsregistre og
   aviser. Bøkene og andre personopplysninger skal aldri inn i repoet, heller ikke skriptene som leser dem.
 - Alle personopplysningene ligger kryptert i `ENC` (AES-GCM, nøkkel fra PIN-koden med PBKDF2-SHA256, 310 000 runder).
