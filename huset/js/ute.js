@@ -108,21 +108,32 @@ function gress(omrader) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vH;')
       .replace('vec4 diffuseColor = vec4( diffuse, opacity );', 'vec4 diffuseColor = vec4( mix(diffuse * 0.45, diffuse * 1.15, vH), opacity );');
   };
-  const total = omrader.reduce((s, o) => s + (o.x1 - o.x0) * (o.d1 - o.d0), 0);
-  const tetthet = MOBIL ? 16 : 42, n = Math.round(total * tetthet);
-  const im = new THREE.InstancedMesh(blad, m, n), M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sk = new THREE.Vector3(), p = new THREE.Vector3();
-  let i = 0;
+  // Gresset deles i ruter på 5 x 5 m, så det som er bak kameraet eller langt unna ikke tegnes
+  const tetthet = MOBIL ? 14 : 34, RUTE = 5, ruter = new Map();
+  const M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sk = new THREE.Vector3(), p = new THREE.Vector3();
   for (const o of omrader) {
     const k = Math.round((o.x1 - o.x0) * (o.d1 - o.d0) * tetthet);
-    for (let j = 0; j < k && i < n; j++, i++) {
+    for (let j = 0; j < k; j++) {
       const x = lerp(o.x0, o.x1, rnd()), d = lerp(o.d0, o.d1, rnd());
       e.set(0, rnd() * PI * 2, 0); q.setFromEuler(e); const s = 0.8 + rnd() * 0.5; sk.set(s, s * (0.7 + rnd() * 0.6), s);
-      p.set(x, o.h(x, d), -d); M4.compose(p, q, sk); im.setMatrixAt(i, M4);
+      p.set(x, o.h(x, d), -d); M4.compose(p, q, sk);
+      const nk = Math.floor(x / RUTE) + ',' + Math.floor(d / RUTE);
+      if (!ruter.has(nk)) ruter.set(nk, { x: (Math.floor(x / RUTE) + 0.5) * RUTE, d: (Math.floor(d / RUTE) + 0.5) * RUTE, m: [] });
+      ruter.get(nk).m.push(M4.clone());
     }
   }
-  im.count = i; im.receiveShadow = true; im.frustumCulled = false;
-  scene.add(im);
-  return im;
+  for (const r of ruter.values()) {
+    const im = new THREE.InstancedMesh(blad, m, r.m.length);
+    r.m.forEach((mx, i) => im.setMatrixAt(i, mx));
+    im.receiveShadow = true; im.computeBoundingSphere(); im.boundingSphere.radius += 0.2;
+    im.userData.x = r.x; im.userData.d = r.d;
+    scene.add(im); GRESS.push(im);
+  }
+}
+// Gressruter langt unna skjules (kalles fra hus.js et par ganger i sekundet)
+export const GRESS = [];
+export function gressAvstand(x, d, maks) {
+  for (const g of GRESS) g.visible = (g.userData.x - x) ** 2 + (g.userData.d - d) ** 2 < maks * maks;
 }
 
 // ---------- Inngangstrapp med repos, rekkverk og lite saltak på stolper ----------

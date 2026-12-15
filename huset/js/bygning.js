@@ -288,8 +288,13 @@ export function byggHuset() {
   // Veggen mellom entreen og trappa: under trappa ligger kjellertrappa, med dør fra entreen
   const s = d => (d - 0.45) / 3 * 2.6;  // høyden på hovedtrappa
   prisme([[0.9, GK], [3.7, GK], [3.7, 0], [0.9, 0]], 4.45, 4.5, P); kol(4.45, 4.5, GK, 0, 0.9, 3.7, true);
-  prisme([[0.9, 0], [2.9, 0], [2.9, s(2.9)], [0.9, s(0.9)]], 4.45, 4.5, P); kol(4.45, 4.5, 0, 3.6, 0.9, 2.9, true);
-  prisme([[2.9, 1.95], [3.45, 1.95], [3.45, 2.4], [2.9, s(2.9)]], 4.45, 4.5, P); kol(4.45, 4.5, 1.95, 3.6, 2.9, 3.45, true);
+  // Trappa er åpen mot entreen nederst (d 0,45–1,2), så man går inn på den fra siden
+  prisme([[1.2, 0], [2.9, 0], [2.9, s(2.9)], [1.2, s(1.2)]], 4.45, 4.5, P); kol(4.45, 4.5, 0, 1.95, 1.2, 2.9, true);
+  kol(4.45, 4.5, 1.95, GL + 0.95, 1.2, 2.72, true);              // rekkverk langs trappa og trappeåpningen
+  prisme([[2.9, 1.95], [3.45, 1.95], [3.45, 2.4], [2.9, s(2.9)]], 4.45, 4.5, P); kol(4.45, 4.5, 1.95, GL, 2.72, 3.45, true);
+  prisme([[2.72, s(2.72)], [2.9, s(2.9)], [2.9, GL], [2.72, GL]], 4.45, 4.5, P);
+  // Gulvet på loftet går helt fram til trappa der man går av mot gangen
+  boks(4.44, 4.5, GL - 0.2, GL, 2.72, 3.45, { alle: M.hvit, topp: M.laminat, bunn: M.himling }, false); flate(4.44, 4.51, 2.72, 3.45, GL);
   karm('d', 4.475, 0.05, 2.9, 3.45, 0, 1.95);
   // Loftet
   const [bx0, bx1] = LOFT.bad, [sx0, sx1] = LOFT.sov3;
@@ -308,20 +313,22 @@ export function byggHuset() {
   karm('x', 3.5, 0.1, 1.6, 2.35, GL, GL + 2.0); karm('x', 3.5, 0.1, 3.55, 4.25, GL, GL + 2.0);
   vegg({ x0: 3.05, x1: 3.15, d0: 3.55, d1: 7.5, y0: GL, y1: LOFTTAK, m: { alle: H, [V]: P, [S]: M.gulVegg } });
   // Rekkverk rundt trappeåpningen på loftet
-  boks(4.45, 4.5, GL + 0.86, GL + 0.92, 2.45, 3.0, M.list);
-  for (let d = 2.52; d < 2.98; d += 0.11) boks(4.462, 4.488, GL, GL + 0.86, d - 0.013, d + 0.013, M.list, false);
-  boks(4.43, 4.52, GL, GL + 1.02, 2.95, 3.04, M.list);
+  boks(4.45, 4.5, GL + 0.86, GL + 0.92, 2.45, 2.7, M.list, false);
+  for (let d = 2.52; d < 2.66; d += 0.11) boks(4.462, 4.488, GL, GL + 0.86, d - 0.013, d + 0.013, M.list, false);
+  boks(4.43, 4.52, GL, GL + 1.02, 2.64, 2.72, M.list, false);
 
   // ----- Trapper -----
   // Hovedtrappa (tretrapp): fra entreen opp mot loftet, langs gavlen. Trinn i lakkert furu, hvite vanger og spiler.
   trapp({ x0: 4.5, x1: 5.4, dA: 0.45, hA: GH, dB: 3.45, hB: GL, n: 13, tM: M.heltre, oM: M.list });
   skraa(4.5, 5.4, 0.65, 0.0, 3.45, 2.35, 0.03, M.list);            // undersiden
-  skraa(4.5, 4.56, 0.45, 0.22, 3.45, 2.82, 0.24, M.list);           // vange
+  skraa(4.5, 4.56, 1.2, 0.22 + s(1.2), 3.45, 2.82, 0.24, M.list);  // vange
   skraa(5.36, 5.4, 0.45, 0.22, 3.45, 2.82, 0.24, M.list);
   const hl = (d) => 0.95 + s(d);
-  for (let i = 0; i < 13; i++) { const d = 0.45 + (i + 0.5) * 3 / 13, y = (i + 1) * 0.2; boks(4.512, 4.548, y, hl(d) - 0.03, d - 0.018, d + 0.018, M.list, false); }
-  ror([4.53, hl(0.45), 0.45], [4.53, hl(3.45), 3.45], 0.027, M.heltre, 12);
-  boks(4.47, 4.59, 0, 1.08, 0.37, 0.49, M.list); boks(4.46, 4.6, 1.08, 1.12, 0.36, 0.5, M.heltre, false);
+  for (let i = 0; i < 13; i++) { const d = 0.45 + (i + 0.5) * 3 / 13, y = (i + 1) * 0.2; if (d > 1.3) boks(4.512, 4.548, y, hl(d) - 0.03, d - 0.018, d + 0.018, M.list, false); }
+  ror([4.53, hl(1.2), 1.2], [4.53, hl(3.45), 3.45], 0.027, M.heltre, 12);
+  boks(4.45, 4.56, 0, hl(1.2) + 0.08, 1.15, 1.26, M.list); boks(4.44, 4.57, hl(1.2) + 0.08, hl(1.2) + 0.12, 1.14, 1.27, M.heltre, false);
+  // De nederste trinnene er massive, så man ikke ser ned i kjellertrappa under
+  for (let i = 0; i < 4; i++) boks(4.5, 5.4, 0, (i + 1) * 0.2 - 0.04, 0.45 + i * 3 / 13, 0.45 + (i + 1) * 3 / 13, { alle: M.list, topp: M.heltre }, false);
   ror([5.34, hl(0.45) - 0.05, 0.45], [5.34, hl(3.45) - 0.05, 3.45], 0.022, M.heltre, 10);
   for (const d of [0.8, 2.0, 3.1]) boks(5.34, 5.4, hl(d) - 0.08, hl(d) - 0.06, d - 0.01, d + 0.01, M.stal, false, false);
   // Kjellertrappa under hovedtrappa
@@ -343,6 +350,9 @@ export function byggHuset() {
   dor({ lang: 'x', c: 3.5, a0: 3.55, a1: 4.25, y0: GL, h: 2.0, hengsel: 'b', mot: '+', apen: true, navn: 'døra til soverom 2' });
   dor({ lang: 'x', c: 3.7, a0: 3.6, a1: 4.35, y0: GK, h: 1.95, hengsel: 'b', mot: '+', apen: true, navn: 'boddøra' });
   dor({ lang: 'd', c: 3.0, a0: 1.6, a1: 2.4, y0: GK, h: 1.95, hengsel: 'a', mot: '-', apen: true, navn: 'døra til vaskerommet' });
+  // Terskler i eik ved ytterdøra og terrassedøra, med gulv i veggtykkelsen så man ikke faller gjennom
+  boks(2.95, 3.75, -0.02, 0.012, -0.2, 0, M.eik, false); flate(2.9, 3.8, -0.25, 0.05, 0.012);
+  boks(4.3, 5.15, -0.02, 0.012, 7.5, 7.7, M.eik, false); flate(4.25, 5.2, 7.45, 7.75, 0.012);
   // Karmer rundt ytterdørene og terrassedøra
   karm('x', -0.1, 0.2, 2.95, 3.75, 0, 2.05, true); karm('x', 7.6, 0.2, 4.3, 5.15, 0, 2.05, true);
   for (const [a0, a1, y0, y1, d] of [[2.95, 3.75, 0, 2.05, -0.2], [4.3, 5.15, 0, 2.05, 7.7]]) {

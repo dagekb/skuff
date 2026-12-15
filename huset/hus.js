@@ -8,7 +8,7 @@ import {
 } from './js/grunn.js';
 import { byggHuset } from './js/bygning.js';
 import { byggMobler, LYSKILDER, ROMLYS, settRomlys, AKTIVE } from './js/inne.js';
-import { byggUte, VIND, SKYER, RV } from './js/ute.js';
+import { byggUte, VIND, SKYER, RV, gressAvstand } from './js/ute.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -22,10 +22,13 @@ const TY = -0.05;
 //  GJENGIVELSE
 // =====================================================================
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio || 1, MOBIL ? 1.5 : 2));
+// Oppløsningen tilpasses maskinen: går det tregt, tegnes færre punkter (se tilpassOpplosning)
+const MAKS_PR = Math.min(devicePixelRatio || 1, MOBIL ? 1.25 : 1.5), MIN_PR = 0.6;
+let pr = MAKS_PR;
+renderer.setPixelRatio(pr);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
 $('#scene').appendChild(renderer.domElement);
 settAniso(Math.min(MOBIL ? 4 : 8, renderer.capabilities.getMaxAnisotropy()));
 
@@ -34,26 +37,29 @@ const kamera = new THREE.PerspectiveCamera(70, 1, 0.04, 2500);
 kamera.rotation.order = 'YXZ';
 const iVerden = (x, y, d) => new THREE.Vector3(-x, y, -d);   // fra plan (x, y, d) til verden
 
-// Himmel (fysisk himmelmodell) og miljølys laget av den
-const sky = new Sky(); sky.scale.setScalar(2000); scene.add(sky);
+// Himmel (fysisk himmelmodell). Den tegnes én gang til et kubekart når sola flytter seg, og brukes som bakgrunn
+// og miljølys, i stedet for å regnes ut for hvert punkt på skjermen i hver ramme.
+const sky = new Sky();
 const skyU = sky.material.uniforms;
 skyU.turbidity.value = 4; skyU.rayleigh.value = 1.4; skyU.mieCoefficient.value = 0.004; skyU.mieDirectionalG.value = 0.8;
 const pmrem = new THREE.PMREMGenerator(renderer);
 const himmelScene = new THREE.Scene(), himmel2 = new Sky(); himmel2.scale.setScalar(1000); himmelScene.add(himmel2);
 let miljo = null;
+const himmelRT = new THREE.WebGLCubeRenderTarget(MOBIL ? 256 : 512, { type: THREE.HalfFloatType });
+const himmelKam = new THREE.CubeCamera(1, 3000, himmelRT);
 
 const hemi = new THREE.HemisphereLight(0xdfeeff, 0x8a7f6a, 0.35); scene.add(hemi);
 const sol = new THREE.DirectionalLight(0xfff1dc, 3.2);
 scene.add(sol, sol.target);
-sol.castShadow = true; sol.shadow.mapSize.set(MOBIL ? 2048 : 4096, MOBIL ? 2048 : 4096);
-Object.assign(sol.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 5, far: 120 });
+sol.castShadow = true; sol.shadow.mapSize.set(MOBIL ? 1024 : 2048, MOBIL ? 1024 : 2048);
+Object.assign(sol.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 5, far: 120 });
 sol.shadow.bias = -0.0003; sol.shadow.normalBias = 0.025;
 scene.fog = new THREE.Fog(0xcfe2ef, 80, 650);
 
 // =====================================================================
 //  LYS I ROMMENE: et fast antall punktlys flyttes til de nærmeste lampene som er på
 // =====================================================================
-const ANTALL_LYS = MOBIL ? 4 : 8;
+const ANTALL_LYS = MOBIL ? 4 : 6;
 const lysPool = [];
 for (let i = 0; i < ANTALL_LYS; i++) { const l = new THREE.PointLight(0xffd9a8, 0, 7, 2); scene.add(l); lysPool.push({ l, k: null }); }
 const uteRom = { navn: 'Ute', paa: false, kilder: [] };
@@ -93,6 +99,8 @@ function settSol(hoyde, retning) {
   if (miljo) miljo.dispose();
   miljo = pmrem.fromScene(himmelScene, 0.02).texture;
   scene.environment = miljo;
+  himmelKam.update(renderer, himmelScene);
+  scene.background = himmelRT.texture;
 }
 function settKveld(pa) {
   kveld = pa;
@@ -119,7 +127,8 @@ function settKveld(pa) {
 //  KVALITET: skygger av omgivelseslys (GTAO) og kantutjevning, kan slås av på svake maskiner
 // =====================================================================
 let composer = null, gtao = null;
-let kvalitet = localStorage.getItem('huset-kvalitet') || (MOBIL ? 'lav' : 'hoy');
+// Rask er standard overalt; høy kvalitet må velges med ✨ (huskes i nettleseren)
+let kvalitet = localStorage.getItem('huset-kval') || 'lav';
 function lagComposer() {
   const w = innerWidth, h = innerHeight, pr = renderer.getPixelRatio();
   const rt = new THREE.WebGLRenderTarget(w * pr, h * pr, { type: THREE.HalfFloatType, samples: 4 });
@@ -132,8 +141,8 @@ function lagComposer() {
   composer.addPass(gtao);
   composer.addPass(new OutputPass());
 }
-function settKvalitet(k) {
-  kvalitet = k; localStorage.setItem('huset-kvalitet', k);
+function settKvalitet(k, lagre = false) {
+  kvalitet = k; if (lagre) localStorage.setItem('huset-kval', k);
   if (k === 'hoy' && !composer) { lagComposer(); storrelse(); }
   const b = $('#knappKvalitet');
   b.setAttribute('aria-pressed', k === 'hoy' ? 'true' : 'false');
@@ -265,7 +274,7 @@ function oppdaterDorer(dt) {
   for (const D of DORER) {
     if (D.v === D.mal) continue;
     D.v = D.mal > D.v ? Math.min(D.mal, D.v + dt * 2.2) : Math.max(D.mal, D.v - dt * 2.2);
-    D.sett(D.v); endret = true;
+    D.sett(D.v); if (D.v === D.mal) endret = true;   // skyggene tegnes på nytt når døra har stoppet
   }
   if (endret) renderer.shadowMap.needsUpdate = true;
 }
@@ -439,14 +448,18 @@ lerret.addEventListener('touchend', slutt); lerret.addEventListener('touchcancel
 $('#knappRom').addEventListener('click', () => visMeny('#menyRom'));
 $('#knappHjelp').addEventListener('click', () => visMeny('#menyHjelp'));
 $('#knappKveld').addEventListener('click', () => settKveld(!kveld));
-$('#knappKvalitet').addEventListener('click', () => settKvalitet(kvalitet === 'hoy' ? 'lav' : 'hoy'));
+$('#knappKvalitet').addEventListener('click', () => settKvalitet(kvalitet === 'hoy' ? 'lav' : 'hoy', true));
 $('#knappKart').addEventListener('click', () => {
   const vis = $('#kart').hidden; visMeny(null); $('#kart').hidden = !vis; $('#knappKart').setAttribute('aria-pressed', vis ? 'true' : 'false');
 });
 
 function storrelse() {
   const w = innerWidth, h = innerHeight;
-  renderer.setSize(w, h, false); kamera.aspect = w / h; kamera.fov = w < h ? 78 : 70; kamera.updateProjectionMatrix();
+  renderer.setSize(w, h, false); kamera.aspect = w / h;
+  // Loddrett synsfelt: 65° på liggende skjerm. På høykant ble alt for stort med fast vinkel, så der velges det
+  // slik at bredden blir rundt 70°, men høyst 100° loddrett.
+  kamera.fov = w >= h ? 65 : Math.min(100, 2 * Math.atan(Math.tan(35 * PI / 180) * h / w) * 180 / PI);
+  kamera.updateProjectionMatrix();
   if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); }
 }
 addEventListener('resize', storrelse);
@@ -482,8 +495,22 @@ startknapp.addEventListener('click', () => {
 
 const klokke = new THREE.Clock();
 let sistHint = 0, sistRom = 0;
+// Tilpasser oppløsningen etter hvor raskt maskinen tegner: under ca. 40 bilder i sekundet går den ned,
+// og når det går lett, prøver den forsiktig å gå opp igjen.
+let rammer = 0, rammeTid = 0, sistNed = 0;
+function tilpassOpplosning(ekte, na) {
+  if (!startet || ekte > 0.25) return;
+  rammer++; rammeTid += ekte;
+  if (rammeTid < 1.5) return;
+  const snitt = rammeTid / rammer; rammer = 0; rammeTid = 0;
+  let ny = pr;
+  if (snitt > 1 / 40) { ny = Math.max(MIN_PR, pr * 0.85); sistNed = na; }
+  else if (snitt < 1 / 55 && pr < MAKS_PR && na - sistNed > 10000) ny = Math.min(MAKS_PR, pr * 1.1);
+  if (Math.abs(ny - pr) > 0.01) { pr = ny; renderer.setPixelRatio(pr); storrelse(); }
+}
 function loop() {
-  const dt = Math.min(0.05, klokke.getDelta()), na = performance.now();
+  const ekte = klokke.getDelta(), dt = Math.min(0.05, ekte), na = performance.now();
+  tilpassOpplosning(ekte, na);
   if (startet) oppdaterSpiller(dt); else settKamera();
   oppdaterDorer(dt);
   for (const a of Object.values(AKTIVE)) a.oppdater(dt);
@@ -500,6 +527,7 @@ function loop() {
   }
   if (na - sistRom > 250) {
     sistRom = na; const [r, e] = hvorEr();
+    gressAvstand(sp.x, sp.d, MOBIL ? 24 : 34);
     $('#rom').innerHTML = `${r}${e && e !== 'ute' && e !== r ? `<small>${e}</small>` : ''}`;
   }
   if (meldingTid && na > meldingTid) { $('#melding').style.opacity = 0; meldingTid = 0; setTimeout(() => { if (!meldingTid) $('#melding').hidden = true; }, 350); }
@@ -515,6 +543,6 @@ bygg().catch(e => {
 
 // Til testing i nettleseren
 window.HUSET = {
-  sp, DORER, ROMLYS, AKTIVE, TRYKK, settKveld, settKvalitet, samhandle, gaaTil, renderer, kamera, scene, velgLys, settKamera, oppdaterDorer,
+  sp, DORER, ROMLYS, AKTIVE, TRYKK, settKveld, settKvalitet, samhandle, gaaTil, renderer, kamera, scene, velgLys, settKamera, oppdaterDorer, get pr() { return pr; },
   get klar() { return !startknapp.disabled; },
 };

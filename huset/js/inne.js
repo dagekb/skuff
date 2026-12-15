@@ -332,7 +332,10 @@ function stue() {
   P.sett = paa => { P.paa = paa; flamme.visible = paa; glod.styrke = paa ? 3 : 0; };
   P.oppdater = (dt) => {
     if (!P.paa) return;
-    P.t += dt;
+    P.t += dt; P.u = (P.u || 0) + dt;
+    glod.styrke = 2.6 + Math.sin(P.t * 13) * 0.4 + Math.sin(P.t * 7.3) * 0.5;
+    if (P.u < 1 / 24) return;   // flammene tegnes 24 ganger i sekundet
+    P.u = 0;
     const g = ild.getContext('2d'), n = 128;
     g.clearRect(0, 0, n, n);
     for (let i = 0; i < 14; i++) {
@@ -342,7 +345,6 @@ function stue() {
       g.fillStyle = gr; g.beginPath(); g.ellipse(x, n * 0.82 - h * 0.35, n * 0.09, h * 0.45, 0, 0, PI * 2); g.fill();
     }
     ildTex.needsUpdate = true;
-    glod.styrke = 2.6 + Math.sin(P.t * 13) * 0.4 + Math.sin(P.t * 7.3) * 0.5;
   };
   P.sett(false);
   trykkbar([glass, flamme, ...rammer], { tekst: () => P.paa ? 'Slukk i peisen' : 'Tenn opp i peisen', gjor: () => P.sett(!P.paa) });
@@ -369,7 +371,9 @@ function stue() {
   const TV = { paa: false, t: 0 };
   TV.sett = paa => { TV.paa = paa; skjerm.material.emissiveIntensity = paa ? 1.4 : 0; tvLys.styrke = paa ? 0.8 : 0; };
   TV.oppdater = dt => {
-    if (!TV.paa) return; TV.t += dt;
+    if (!TV.paa) return; TV.t += dt; TV.u = (TV.u || 0) + dt;
+    if (TV.u < 1 / 24) return;
+    TV.u = 0;
     const g = tvCanvas.getContext('2d'), w = 256, h = 144, t = TV.t;
     // Et rolig naturprogram: fjord med båt og skyer som driver
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#6fa7d6'); gr.addColorStop(0.55, '#cfe4f0'); gr.addColorStop(0.56, '#2f5f7a'); gr.addColorStop(1, '#1b3a4e');

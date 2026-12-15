@@ -466,8 +466,15 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   og `js/ute.js` (terreng, garasjer med takterrasse, trapper, terrasse, hage med gress i vind, nabolag).
 - Alt fast slås sammen per materiale (`legg` → `byggBotter`). Ting man kan trykke på er egne mesher i `TRYKK` med
   `userData.handling = { tekst(), gjor() }`; vegger og gulv i `SKJUL` hindrer at man trykker gjennom vegger.
-- Lys: hver lampe er en kilde i `LYSKILDER` som hører til et rom i `ROMLYS` med bryter. Et fast antall punktlys (8, mobil 4)
+- Lys: hver lampe er en kilde i `LYSKILDER` som hører til et rom i `ROMLYS` med bryter. Et fast antall punktlys (6, mobil 4)
   flyttes til de nærmeste lampene som er på. Kveld slår på alle romlys.
-- Kvalitet (✨): «hoy» bruker EffectComposer med GTAO og MSAA, «lav» tegner rett; lagres i localStorage `huset-kvalitet`.
+- Kvalitet (✨): «hoy» bruker EffectComposer med GTAO og MSAA, «lav» tegner rett. «lav» er standard overalt; valget lagres
+  i localStorage `huset-kval` bare når man trykker på ✨. Oppløsningen (`pr`, 0,6 til 1,5, mobil 1,25) går ned når det tegnes
+  under ca. 40 bilder i sekundet (`tilpassOpplosning`). Himmelen tegnes til et kubekart bare når sola flyttes, gresset er
+  delt i ruter på 5 x 5 m som skjules langt unna (`gressAvstand`), og skyggene tegnes på nytt først når en dør har stoppet.
+- Gåing: flatene i `FLATER` er det man står på. Der man går gjennom en vegg (dører, terskler, overgangen fra trappa til
+  loftet), må det ligge en flate, ellers faller man gjennom. Spilleren er 0,22 m bred til hver side, så åpninger må være
+  over 0,44 m. Test ruter med tastene etter endringer i trapper og vegger.
+- Synsfelt: 65° loddrett på liggende skjerm; på høykant regnes det ut så bredden blir rundt 70° (høyst 100° loddrett).
 - Three.js 0.170.0 fra jsDelivr (import map med `three/addons/`). Teksturene i `tekstur/` er CC0 fra Poly Haven (`LISENS.txt`).
   Øk `?v=` på `hus.js` i `index.html` ved endringer.
