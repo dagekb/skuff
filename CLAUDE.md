@@ -369,15 +369,20 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Slektstreet for Klakegg Bergheim, laget som en side i Claude og lagt ut her 14. desember 2026 etter ønske fra eieren.
   Samme dag ble det et 2D-kart man kan dra rundt i og zoome (mus, finger, klyp, rullehjul, piltaster og + / −),
   med søk, «Hele treet» og «Til meg». Trykk på en person åpner `<dialog id="dlg">` med foreldre, søsken, barn, fakta og kilder.
-  Når siden er åpen, er toppen én smal linje (tilbake, tittel, søk, tema) og kartet fyller resten av skjermen (`--topp`).
+  Når siden er åpen, er toppen én smal linje (tilbake, tittel, søk, tema) med fanene under, og kartet fyller resten av skjermen (`--topp`).
+  Faner (eieren ba om dem 15. desember 2026): Treet, Bøkene, Bilder, Statistikk, Steder og Om treet (`FANER`, `velgFane()`,
+  `rute()`). Fanen står i adressen (`#bilder`, `#statistikk` …; ingen element-id-er med de navnene), og tilbakeknappen virker.
+  Personer (`#<id>`) og bøker (`#bok-<id>`) åpnes over fanen man er i, og «Vis i treet» i personboksen går til treet.
+  Treet bygges mens kartet vises; linjene tegnes ikke mens det er skjult (`tegnSenere`).
   Tverrstrekene får høyde (`fam[4]`) slik at de ikke krysser hverandre, og hver barneflokk står for seg under foreldrene.
-  Kartet har marg på sidene og luft under, så siden kan rulles. Under kartet: statistikk regnet ut i nettleseren
+  Kartet har marg på sidene og luft under, så siden kan rulles. Statistikk-fanen er regnet ut i nettleseren
   (`statistikk()`): snittalder ved død per generasjon og kjønn, bare for dem som ble over 18 år (`P[id].k` = m/k),
   et varmekart over steder (`P[id].sted`, koordinater i `D.steder`; Leaflet og leaflet.heat lastes fra unpkg med
-  integrity først når kartet er i nærheten, kartfliser fra OpenStreetMap) og «Visste du?». Ingen tidslinje.
+  integrity først når fanen Steder åpnes, kartfliser fra OpenStreetMap) og «Visste du?». Ingen tidslinje.
 - Bilder (eieren ba om dem 15. desember 2026, hentet fra nettet): `D.bilder` (JPEG som data-URL, med tekst, fotograf, år, arkiv,
   lisens og kilde) og `P[id].bl` (nøklene). Vises øverst i personboksen (det første, resten under «N bilder til»), og 📷 på kortet
-  når personen har et portrett. Bare portretter av døde, og bilder av gårder og bygder, fra åpne arkiv (Nasjonalbiblioteket,
+  når personen har et portrett. Fanen Bilder viser alle (gårder og steder, portretter) med personene
+  de er knyttet til, og et trykk på et bilde åpner det større (`<dialog id="bildedlg">`). Bare portretter av døde, og bilder av gårder og bygder, fra åpne arkiv (Nasjonalbiblioteket,
   UiB Spesialsamlingene, Riksantikvaren o.l.) som er falt i det fri eller har åpen lisens, alltid med kreditering. Ingen bilder
   fra dødsannonser, minnesider eller sosiale medier. Bildene ligger kryptert i `ENC` som resten av dataene.
 - Innholdet bygger på eierens fars slektsbøker (farssiden, 15 generasjoner), folketellinger, kirkebøker, dødsregistre og
@@ -396,7 +401,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Slektsbøker (eieren ba om dem 14. desember 2026): én PDF for Klakegg-siden (Karis aner) og én for Bergheim-siden (Oscars aner),
   laget fra de samme dataene utenfor repoet (HTML med anenummer, kapittel per generasjon, anetavle, tall, kilder og navneregister,
   satt med Paged.js i Chromium). Klartekst-utgavene og skriptene som lager dem skal aldri inn i repoet.
-- Bøkene på siden (eieren ba om det 15. desember 2026): «Slektsbøkene» under treet. PDF-ene ligger bare kryptert i
+- Bøkene på siden (eieren ba om det 15. desember 2026): fanen «Bøkene». PDF-ene ligger bare kryptert i
   `slektstre/bok/<klakegg|bergheim>.bin` (AES-GCM, én tilfeldig nøkkel per bok). Nøkkel, iv, sidetall og `v` (hash for
   hurtiglageret) står i `D.boker` inne i den krypterte `ENC`, så bøkene kan bare åpnes med PIN-koden. Leseren
   (`<dialog id="bokdlg">`) bruker pdf.js 3.11.174 fra jsDelivr (skriptet med `integrity`, arbeideren sjekkes mot SHA-384
