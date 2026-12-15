@@ -100,6 +100,11 @@
   }
   .meny button:hover { background: rgba(255,255,255,.16); }
   .meny p, .meny li { font-size: 14px; margin: 4px; }
+  .meny .glider { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; font-size: 14px; margin: 6px 4px 10px; }
+  .meny .glider input { grid-column: 1 / -1; width: 100%; accent-color: #f2c14e; }
+  .meny .glider output { opacity: .8; font-variant-numeric: tabular-nums; }
+  .meny .smaa { font-size: 12px; opacity: .75; }
+  .meny #innstStandard { width: auto; padding: 6px 12px; margin: 2px 4px 4px; }
   .meny ul { margin: 0; padding-left: 18px; }
   .meny kbd { font: 12px ui-monospace, monospace; padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,.35); }
 
@@ -131,7 +136,7 @@
   "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
 } }</script>
-<script type="module" src="hus.js?v=3"></script>
+<script type="module" src="hus.js?v=4"></script>
 </head>
 <body>
 <div id="scene"></div>
@@ -165,6 +170,13 @@
 </div>
 
 <div class="meny glass" id="menyHjelp" hidden>
+  <h2>Tilpass</h2>
+  <label class="glider">Høyden din <output id="verdiHoyde">180 cm</output>
+    <input type="range" id="innstHoyde" min="150" max="200" step="1" value="180"></label>
+  <label class="glider">Synsvinkel <output id="verdiVid">100°</output>
+    <input type="range" id="innstVid" min="60" max="120" step="1" value="100"></label>
+  <p class="smaa">Ser alt for stort ut, kan du øke høyden eller synsvinkelen.</p>
+  <button type="button" id="innstStandard">Tilbake til standard</button>
   <h2>Styring</h2>
   <ul>
     <li class="bare-pc"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> eller pilene: gå</li>

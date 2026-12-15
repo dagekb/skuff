@@ -153,7 +153,11 @@ function settKvalitet(k, lagre = false) {
 // =====================================================================
 //  SPILLEREN: BEVEGELSE OG KOLLISJON
 // =====================================================================
-const OYE = 1.62, R = 0.22, STEG = 0.45;
+// Høyden din og synsvinkelen kan stilles i ?-menyen (huskes i nettleseren). Øynene sitter 11 cm under issen.
+const INNST_STD = { hoyde: 180, vid: 100 };
+const innst = { ...INNST_STD, ...(() => { try { return JSON.parse(localStorage.getItem('huset-innst')) || {}; } catch (_) { return {}; } })() };
+let OYE = innst.hoyde / 100 - 0.11;
+const R = 0.22, STEG = 0.45;
 const sp = { x: 3.35, d: -8.2, y: BF, vy: 0, yaw: 0, pitch: -0.06, bakken: true };
 let oyeY = sp.y + OYE;
 
@@ -205,7 +209,7 @@ function oppdaterSpiller(dt) {
   if (taster.has('ArrowRight')) sp.yaw += 2.2 * dt;
   f += -spakVektor.y; s += spakVektor.x;
   const len = Math.hypot(f, s); if (len > 1) { f /= len; s /= len; }
-  const fart = (taster.has('ShiftLeft') || taster.has('ShiftRight') ? 3.4 : 1.75) * (len > 0 ? 1 : 0);
+  const fart = (taster.has('ShiftLeft') || taster.has('ShiftRight') ? 4.0 : 2.2) * (len > 0 ? 1 : 0);
   const [fx, fd] = fram(sp.yaw), [rx, rd] = hoyre(sp.yaw);
   const mx = (f * fx + s * rx) * fart * dt, md = (f * fd + s * rd) * fart * dt;
   const n = Math.max(1, Math.ceil(Math.hypot(mx, md) / 0.08));
@@ -292,8 +296,8 @@ const ETASJE = { K: 'Kjelleren', H: 'Hovedetasjen', L: 'Loftet' };
 function hvorEr() {
   const { x, d, y } = sp;
   if (x > 0 && x < 5.4 && d > 0 && d < 7.5) {
-    if (x > 4.5 && d > 0.45 && d < 3.45 && y > 0.15 && y < 2.45) return ['Trappa', 'mellom etasjene'];
-    if (x > 4.5 && d > 0.5 && d < 2.9 && y < -0.15 && y > -2.1) return ['Kjellertrappa', ''];
+    if (x > 4.5 && d > 0.9 && d < 3.45 && y > 0.15 && y < 2.45) return ['Trappa', 'mellom etasjene'];
+    if (x > 4.5 && d > 0.9 && d < 2.9 && y < -0.15 && y > -2.1) return ['Kjellertrappa', ''];
     const e = y < -1.0 ? 'K' : y < 1.5 ? 'H' : 'L';
     const r = ROM.find(r => r[0] === e && x >= r[2] && x <= r[3] && d >= r[4] && d <= r[5]);
     return [r ? r[1] : ETASJE[e], ETASJE[e]];
@@ -456,13 +460,29 @@ $('#knappKart').addEventListener('click', () => {
 function storrelse() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false); kamera.aspect = w / h;
-  // Loddrett synsfelt: 65° på liggende skjerm. På høykant ble alt for stort med fast vinkel, så der velges det
-  // slik at bredden blir rundt 70°, men høyst 100° loddrett.
-  kamera.fov = w >= h ? 65 : Math.min(100, 2 * Math.atan(Math.tan(35 * PI / 180) * h / w) * 180 / PI);
+  // Synsvinkelen er bredden (innst.vid grader). Loddrett vinkel regnes ut fra den, men høyst 90° på liggende
+  // skjerm og 105° på høykant, så bildet ikke blir for forvrengt.
+  const v = 2 * Math.atan(Math.tan(innst.vid / 2 * PI / 180) * h / w) * 180 / PI;
+  kamera.fov = klemme(v, 35, w >= h ? 90 : 105);
   kamera.updateProjectionMatrix();
   if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h); }
 }
 addEventListener('resize', storrelse);
+
+// Innstillinger: høyden din og synsvinkelen
+function visInnst() {
+  $('#innstHoyde').value = innst.hoyde; $('#verdiHoyde').textContent = `${innst.hoyde} cm`;
+  $('#innstVid').value = innst.vid; $('#verdiVid').textContent = `${innst.vid}°`;
+}
+function brukInnst(lagre = true) {
+  OYE = innst.hoyde / 100 - 0.11; oyeY = sp.y + OYE;
+  storrelse(); settKamera(); visInnst();
+  if (lagre) localStorage.setItem('huset-innst', JSON.stringify(innst));
+}
+$('#innstHoyde').addEventListener('input', e => { innst.hoyde = +e.target.value; brukInnst(); });
+$('#innstVid').addEventListener('input', e => { innst.vid = +e.target.value; brukInnst(); });
+$('#innstStandard').addEventListener('click', () => { Object.assign(innst, INNST_STD); localStorage.removeItem('huset-innst'); brukInnst(false); });
+visInnst();
 
 // =====================================================================
 //  START: last teksturer, bygg og gå

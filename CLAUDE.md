@@ -475,6 +475,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Gåing: flatene i `FLATER` er det man står på. Der man går gjennom en vegg (dører, terskler, overgangen fra trappa til
   loftet), må det ligge en flate, ellers faller man gjennom. Spilleren er 0,22 m bred til hver side, så åpninger må være
   over 0,44 m. Test ruter med tastene etter endringer i trapper og vegger.
-- Synsfelt: 65° loddrett på liggende skjerm; på høykant regnes det ut så bredden blir rundt 70° (høyst 100° loddrett).
+- «Tilpass» i ?-menyen: høyden din (150–200 cm, standard 180; øynene 11 cm under) og synsvinkelen (bredden, 60–120°,
+  standard 100°; loddrett høyst 90° liggende og 105° på høykant). Lagres i localStorage `huset-innst`. Eieren syntes alt
+  så for stort ut. Gangfart 2,2 m/s, løping 4 m/s.
+- Hovedtrappa starter 0,9 m fra ytterveggen mot veien (`T0` i bygning.js), med repos foran. Kjellertrappa under den går
+  fra døra i entreen (d 2,9) ned til d 0,9.
 - Three.js 0.170.0 fra jsDelivr (import map med `three/addons/`). Teksturene i `tekstur/` er CC0 fra Poly Haven (`LISENS.txt`).
   Øk `?v=` på `hus.js` i `index.html` ved endringer.
