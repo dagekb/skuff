@@ -452,3 +452,38 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   hver mynt handlet for seg (`M.soloStrategi`: hele delen kan stå i mynten; døgntall i `backtest/solo.json` og
   `historikk/solo.json`, regnet sammen av `M.delStat`/`M.delKurve`). Alle kolonnene skal alltid vises, uansett mynter.
 - Papirhandel er ikke investeringsråd: dashbordet skal alltid vise tydelig om det er fiktive eller ekte penger.
+
+## Huset (skuff.no/huset/)
+- Gåbar 3D-modell (førsteperson) av eierens halvdel av en tomannsbolig: kjeller, hovedetasje og loft, med møbler, hage og nabolag.
+  Eieren ba om den 14.–15. desember 2026. Bygget etter salgsbildene og -teksten; det finnes ingen plantegning, så romfordelingen
+  på loftet og i kjelleren er et anslag. Adresse, finnkode, bilder og plantegninger fra annonsen skal ikke inn i repoet.
+- Vi bor i venstre halvdel sett fra veien. Planen bygges i plankoordinater (x fra skilleveggen mot gavlen 0–5,4, d fra fasaden
+  mot hagen 0–7,5, y opp; GK -2,25, GH 0, GL 2,6) og hele scenen speiles (`scene.scale.x = -1`). Kamera, styring og kart regner
+  om: verden = (-x, y, -d). Tekst og bilder på flater må snus (`scale.x = -1`).
+- Filer: `hus.js` (hovedfil: lys, himmel, GTAO, spiller, styring, kart, `window.HUSET` for testing), `js/grunn.js` (mål,
+  teksturer, materialer `M`, byggeklosser `boks`/`mo`/`dor`, kollisjon `KOL`, gulv `FLATER`, `SKJUL`, `TRYKK`), `js/bygning.js`
+  (vegger, vinduer, dører, trapper, tak, naboens halvdel utenfra), `js/inne.js` (innredning, lysbrytere, peis, TV, vaskemaskin)
+  og `js/ute.js` (terreng, garasjer med takterrasse, trapper, terrasse, hage med gress i vind, nabolag).
+- Alt fast slås sammen per materiale (`legg` → `byggBotter`). Ting man kan trykke på er egne mesher i `TRYKK` med
+  `userData.handling = { tekst(), gjor() }`; vegger og gulv i `SKJUL` hindrer at man trykker gjennom vegger.
+- Lys: hver lampe er en kilde i `LYSKILDER` som hører til et rom i `ROMLYS` med bryter. Et fast antall punktlys (6, mobil 4)
+  flyttes til de nærmeste lampene som er på. Kveld slår på alle romlys.
+- Kvalitet (✨): «hoy» bruker EffectComposer med GTAO og MSAA, «lav» tegner rett. «lav» er standard overalt; valget lagres
+  i localStorage `huset-kval` bare når man trykker på ✨. Oppløsningen (`pr`, 0,6 til 1,5, mobil 1,25) går ned når det tegnes
+  under ca. 40 bilder i sekundet (`tilpassOpplosning`). Himmelen tegnes til et kubekart bare når sola flyttes, gresset er
+  delt i ruter på 5 x 5 m som skjules langt unna (`gressAvstand`), og skyggene tegnes på nytt først når en dør har stoppet.
+- Gåing: flatene i `FLATER` er det man står på. Der man går gjennom en vegg (dører, terskler, overgangen fra trappa til
+  loftet), må det ligge en flate, ellers faller man gjennom. Spilleren er 0,22 m bred til hver side, så åpninger må være
+  over 0,44 m. Test ruter med tastene etter endringer i trapper og vegger.
+- «Tilpass» i ?-menyen: høyden din (150–200 cm, standard 180; øynene 11 cm under) og synsvinkelen (bredden, 60–120°,
+  standard 100°; loddrett høyst 90° liggende og 105° på høykant). Lagres i localStorage `huset-innst`. Eieren syntes alt
+  så for stort ut. Gangfart 2,2 m/s, løping 4 m/s.
+- Hovedtrappa starter 0,7 m fra ytterveggen mot veien (`T0` i bygning.js), med repos foran. Den går rett opp langs gavlen
+  til `DV` (8 trinn) og har så tre svingtrinn som dreier 90° mot skilleveggen (kiler fra hjørnet ved entréveggen,
+  `grunnflate` i grunn.js; gangflaten stiger med vinkelen). Man kommer opp i enden av gangen og ser rett på baderomsdøra.
+  Kjellertrappa under den går fra døra i entreen (d 2,9) ned til d 0,9.
+- Loftet: badet foran mot skilleveggen går rundt enden av gangen (`LOFT.badGang`), med døra i enden av gangen. Det minste
+  rommet (foran mot gavlen) er «Kontoret». Kledning og fliser på vegger med dører må ha hull for åpningen.
+- Dører kan åpnes og lukkes også ved å se gjennom døråpningen (`D.handling`, `boksTreff` i hus.js); ting man ser på går foran.
+- Three.js 0.170.0 fra jsDelivr (import map med `three/addons/`). Teksturene i `tekstur/` er CC0 fra Poly Haven (`LISENS.txt`).
+  Øk `?v=` på `hus.js` i `index.html` ved endringer.

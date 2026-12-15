@@ -1,0 +1,7 @@
+Teksturene i denne mappen er fra Poly Haven (https://polyhaven.com) og er lisensiert CC0 (fri bruk, ingen kreditering kreves).
+De er skalert ned og lagret som JPG (_f = farge, _n = normalkart, _r = ruhet).
+
+laminat: laminate_floor_02 · eik: oak_veneer_01 · eiklys: white_oak_veneer · valnott: walnut_veneer
+stoff: rough_linen · teppe: poly_wool_herringbone · pledd: curly_teddy_natural · gress: leafy_grass
+asfalt: asphalt_02 · betong: brushed_concrete · takstein: grey_roof_tiles_02 · bark: bark_brown_02
+stein: stone_wall · terrasse: wood_floor_deck · puss: painted_plaster_wall
