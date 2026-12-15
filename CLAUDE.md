@@ -452,3 +452,22 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   hver mynt handlet for seg (`M.soloStrategi`: hele delen kan stå i mynten; døgntall i `backtest/solo.json` og
   `historikk/solo.json`, regnet sammen av `M.delStat`/`M.delKurve`). Alle kolonnene skal alltid vises, uansett mynter.
 - Papirhandel er ikke investeringsråd: dashbordet skal alltid vise tydelig om det er fiktive eller ekte penger.
+
+## Huset (skuff.no/huset/)
+- Gåbar 3D-modell (førsteperson) av eierens halvdel av en tomannsbolig: kjeller, hovedetasje og loft, med møbler, hage og nabolag.
+  Eieren ba om den 14.–15. desember 2026. Bygget etter salgsbildene og -teksten; det finnes ingen plantegning, så romfordelingen
+  på loftet og i kjelleren er et anslag. Adresse, finnkode, bilder og plantegninger fra annonsen skal ikke inn i repoet.
+- Vi bor i venstre halvdel sett fra veien. Planen bygges i plankoordinater (x fra skilleveggen mot gavlen 0–5,4, d fra fasaden
+  mot hagen 0–7,5, y opp; GK -2,25, GH 0, GL 2,6) og hele scenen speiles (`scene.scale.x = -1`). Kamera, styring og kart regner
+  om: verden = (-x, y, -d). Tekst og bilder på flater må snus (`scale.x = -1`).
+- Filer: `hus.js` (hovedfil: lys, himmel, GTAO, spiller, styring, kart, `window.HUSET` for testing), `js/grunn.js` (mål,
+  teksturer, materialer `M`, byggeklosser `boks`/`mo`/`dor`, kollisjon `KOL`, gulv `FLATER`, `SKJUL`, `TRYKK`), `js/bygning.js`
+  (vegger, vinduer, dører, trapper, tak, naboens halvdel utenfra), `js/inne.js` (innredning, lysbrytere, peis, TV, vaskemaskin)
+  og `js/ute.js` (terreng, garasjer med takterrasse, trapper, terrasse, hage med gress i vind, nabolag).
+- Alt fast slås sammen per materiale (`legg` → `byggBotter`). Ting man kan trykke på er egne mesher i `TRYKK` med
+  `userData.handling = { tekst(), gjor() }`; vegger og gulv i `SKJUL` hindrer at man trykker gjennom vegger.
+- Lys: hver lampe er en kilde i `LYSKILDER` som hører til et rom i `ROMLYS` med bryter. Et fast antall punktlys (8, mobil 4)
+  flyttes til de nærmeste lampene som er på. Kveld slår på alle romlys.
+- Kvalitet (✨): «hoy» bruker EffectComposer med GTAO og MSAA, «lav» tegner rett; lagres i localStorage `huset-kvalitet`.
+- Three.js 0.170.0 fra jsDelivr (import map med `three/addons/`). Teksturene i `tekstur/` er CC0 fra Poly Haven (`LISENS.txt`).
+  Øk `?v=` på `hus.js` i `index.html` ved endringer.

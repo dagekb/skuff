@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<script src="/pinmur.js?v=1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huset – skuff</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1ea">
+<script src="/tema.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 15 16 5l12 10v13H4z' fill='%23b4643c'/><rect x='13' y='19' width='6' height='9' fill='%23f6f1ea'/></svg>">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f1ea; --fg: #2b2622; --muted: #7a6f66; --line: #e3d9cc;
+    --card: #fffdf9; --accent: #b4643c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="lys"]) {
+      color-scheme: dark;
+      --bg: #1d1a17; --fg: #eee7de; --muted: #a39789; --line: #38322c; --card: #262220; --accent: #e08a5c;
+    }
+  }
+  :root[data-tema="mork"] {
+    color-scheme: dark;
+    --bg: #1d1a17; --fg: #eee7de; --muted: #a39789; --line: #38322c; --card: #262220; --accent: #e08a5c;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #9cc3e0; }
+  body {
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg);
+    -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none; touch-action: none;
+  }
+  [hidden] { display: none !important; }
+  #scene { position: fixed; inset: 0; }
+  #scene canvas { display: block; width: 100%; height: 100%; }
+
+  /* Toppen: tilbake, rommet man er i og knappene. Mørkt glass, så det synes både ute og inne. */
+  .hud {
+    position: fixed; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 8px;
+    padding: calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 10px) 10px calc(env(safe-area-inset-left) + 10px);
+    pointer-events: none;
+  }
+  .hud > * { pointer-events: auto; }
+  .glass {
+    background: rgba(20, 24, 28, .55); color: #fff; border: 1px solid rgba(255,255,255,.18);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 12px;
+  }
+  .hud a, .hud button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; min-width: 40px;
+    padding: 0 12px; font: inherit; font-size: 15px; text-decoration: none; cursor: pointer;
+  }
+  .hud button:focus-visible, .hud a:focus-visible, .meny button:focus-visible, .start button:focus-visible {
+    outline: 3px solid #ffd166; outline-offset: 2px;
+  }
+  .hud button { white-space: nowrap; }
+  @media (max-width: 480px) {
+    .hud { gap: 5px; }
+    .hud a, .hud button { height: 38px; min-width: 36px; padding: 0 8px; font-size: 14px; }
+    .rom { padding: 8px 10px !important; }
+  }
+  .rom { margin: 0 auto; padding: 8px 14px; font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none !important; }
+  .rom small { font-weight: 400; opacity: .75; margin-left: 6px; }
+
+  #sikte { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.5); pointer-events: none; opacity: .85; }
+  #hint {
+    position: fixed; left: 50%; top: calc(50% + 26px); transform: translateX(-50%); padding: 7px 12px; font-size: 14px;
+    white-space: nowrap; pointer-events: none;
+  }
+  #melding {
+    position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 24px); transform: translateX(-50%);
+    padding: 10px 16px; font-size: 15px; max-width: calc(100% - 40px); text-align: center; pointer-events: none;
+    transition: opacity .3s;
+  }
+
+  /* Styrespak på telefon */
+  #spak { position: fixed; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; pointer-events: none;
+    background: rgba(255,255,255,.12); border: 2px solid rgba(255,255,255,.45); }
+  #spak i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
+    background: rgba(255,255,255,.55); }
+  #spakhint { position: fixed; left: calc(env(safe-area-inset-left) + 18px); bottom: calc(env(safe-area-inset-bottom) + 18px);
+    padding: 8px 12px; font-size: 13px; pointer-events: none; opacity: .9; }
+
+  #kart { position: fixed; right: calc(env(safe-area-inset-right) + 10px); top: calc(env(safe-area-inset-top) + 60px);
+    width: 190px; height: 190px; padding: 0; }
+  #kart canvas { width: 100%; height: 100%; display: block; border-radius: 12px; }
+
+  /* Menyer */
+  .meny {
+    position: fixed; right: calc(env(safe-area-inset-right) + 10px); top: calc(env(safe-area-inset-top) + 60px);
+    width: min(300px, calc(100% - 20px)); max-height: calc(100% - 80px); overflow: auto; padding: 12px;
+  }
+  .meny h2 { margin: 2px 4px 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+  .meny h2:not(:first-child) { margin-top: 14px; }
+  .meny .rutenett { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .meny button {
+    font: inherit; font-size: 15px; padding: 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.08); color: #fff; cursor: pointer; text-align: left;
+  }
+  .meny button:hover { background: rgba(255,255,255,.16); }
+  .meny p, .meny li { font-size: 14px; margin: 4px; }
+  .meny ul { margin: 0; padding-left: 18px; }
+  .meny kbd { font: 12px ui-monospace, monospace; padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,.35); }
+
+  /* Startskjermen følger temaet til skuff.no */
+  .start {
+    position: fixed; inset: 0; display: grid; place-items: center; padding: 20px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .start .kort {
+    width: 100%; max-width: 440px; padding: 26px 24px; border-radius: 16px; background: var(--card);
+    border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(0,0,0,.18);
+  }
+  .start h1 { margin: 0 0 6px; font-size: 2rem; letter-spacing: -0.02em; }
+  .start h1 span { color: var(--accent); }
+  .start p { margin: 0 0 14px; color: var(--muted); }
+  .start ul { margin: 0 0 18px; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .start button {
+    width: 100%; height: 50px; border: 0; border-radius: 12px; background: var(--accent); color: #fff;
+    font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;
+  }
+  .start button:disabled { opacity: .55; cursor: wait; }
+  .start a { color: var(--muted); font-size: 14px; display: inline-block; margin-top: 14px; }
+  .start .feil { color: #c0392b; }
+  .bare-mobil, .bare-pc { display: none; }
+  @media (pointer: coarse) { .bare-mobil { display: list-item; } }
+  @media (pointer: fine) { .bare-pc { display: list-item; } }
+</style>
+<script type="importmap">{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }</script>
+<script type="module" src="hus.js?v=2"></script>
+</head>
+<body>
+<div id="scene"></div>
+
+<div class="hud">
+  <a class="glass" href="/" aria-label="Tilbake til skuff.no">←</a>
+  <div class="rom glass" id="rom">Huset</div>
+  <button class="glass" type="button" id="knappRom" aria-expanded="false" aria-controls="menyRom">Gå til</button>
+  <button class="glass" type="button" id="knappKart" aria-pressed="false" aria-label="Vis kart">🗺️</button>
+  <button class="glass" type="button" id="knappKveld" aria-pressed="false" aria-label="Kveld">🌙</button>
+  <button class="glass" type="button" id="knappKvalitet" aria-pressed="false" aria-label="Kvalitet">✨</button>
+  <button class="glass" type="button" id="knappHjelp" aria-expanded="false" aria-controls="menyHjelp" aria-label="Hjelp">?</button>
+</div>
+
+<div id="sikte" hidden></div>
+<div id="hint" class="glass" hidden></div>
+<div id="melding" class="glass" hidden></div>
+<div id="spak" hidden><i></i></div>
+<div id="spakhint" class="glass" hidden>Venstre: gå · Høyre: se · Trykk: dører, lys og mer</div>
+<div id="kart" class="glass" hidden><canvas width="380" height="380"></canvas></div>
+
+<div class="meny glass" id="menyRom" hidden>
+  <h2>Hovedetasjen</h2>
+  <div class="rutenett" data-rom="H"></div>
+  <h2>Loftet</h2>
+  <div class="rutenett" data-rom="L"></div>
+  <h2>Kjelleren</h2>
+  <div class="rutenett" data-rom="K"></div>
+  <h2>Ute</h2>
+  <div class="rutenett" data-rom="U"></div>
+</div>
+
+<div class="meny glass" id="menyHjelp" hidden>
+  <h2>Styring</h2>
+  <ul>
+    <li class="bare-pc"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> eller pilene: gå</li>
+    <li class="bare-pc">Musa: se rundt (klikk i bildet først). <kbd>Esc</kbd> slipper musa.</li>
+    <li class="bare-pc"><kbd>Shift</kbd>: løp · <kbd>Mellomrom</kbd>: hopp</li>
+    <li class="bare-pc"><kbd>E</kbd> eller klikk: dører, lysbrytere, peisen, TV-en, kjøleskapet og vaskemaskinen</li>
+    <li class="bare-pc"><kbd>M</kbd>: kart · <kbd>K</kbd>: kveld · ✨: høy eller rask grafikk</li>
+    <li class="bare-mobil">Dra på venstre side for å gå, på høyre side for å se rundt.</li>
+    <li class="bare-mobil">Trykk på dører, lysbrytere, peisen og TV-en. ✨ gir finere grafikk hvis telefonen orker.</li>
+  </ul>
+  <h2>Om huset</h2>
+  <p>Venstre halvdel av tomannsboligen, bygget etter bildene og beskrivelsen i salgsannonsen: kjeller, hovedetasje og loft. Det finnes ingen plantegning, så romfordelingen på loftet og i kjelleren er et anslag, og målene er omtrentlige. Kjøkken, bad og peis er som på bildene; møblene er et forslag.</p>
+  <p>Teksturer: Poly Haven (CC0).</p>
+</div>
+
+<div class="start" id="start">
+  <div class="kort">
+    <h1>Huset<span>.</span></h1>
+    <p>Gå rundt i huset i førsteperson, fra kjelleren til loftet og ut i hagen.</p>
+    <ul>
+      <li class="bare-pc">Klikk i bildet og bruk musa og <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>.</li>
+      <li class="bare-mobil">Dra på venstre side for å gå og på høyre side for å se.</li>
+      <li>Trykk på dører, lysbrytere, peisen og TV-en. Ytterdøra er lukket.</li>
+    </ul>
+    <button type="button" id="startknapp" disabled>Bygger huset …</button>
+    <a href="/">← Tilbake til skuff.no</a>
+  </div>
+</div>
+</body>
+</html>
