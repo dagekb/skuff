@@ -117,7 +117,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   de skal aldri til GitHub, i logger eller i svar fra tjenesten. Lokal test: `epost_logg` og `varsel_opphav` i `_config.php`.
 
 ## Pinkode-mur (hele skuff.no)
-- `/pinmur.js?v=1` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`).
+- `/pinmur.js?v=2` lastes rett etter `<meta charset>` på ALLE html-sidene (ikke de rene videresendingene `livsplan/` og `imposter/`,
+  og ikke `slektstre/`, som har sin egen lås med to koder, se Slektstre).
   Nye sider må også ha den. Uten riktig kode skjules alt i `<body>` (`html.pinmur`), og en tastatur-mur med fire sifre vises.
   Koden sjekkes med PBKDF2-SHA256 (200 000 runder, `SALT`/`HASH` i filen); riktig kode lagres som `skuff_pin` i localStorage,
   så hver enhet (og hver hjemskjerm-app) taster den én gang, og siden lastes på nytt. Fem feil gir 30 sekunders ventetid.
@@ -376,13 +377,16 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   integrity først når kartet er i nærheten, kartfliser fra OpenStreetMap) og «Visste du?». Ingen tidslinje.
 - Innholdet bygger på eierens fars slektsbøker (farssiden, 15 generasjoner), folketellinger, kirkebøker, dødsregistre og
   aviser. Bøkene og andre personopplysninger skal aldri inn i repoet, heller ikke skriptene som leser dem.
-- Alle personopplysningene ligger kryptert i `ENC` (AES-GCM, nøkkel fra PIN-koden med PBKDF2-SHA256, 310 000 runder).
-  PIN-koden skal aldri stå i repoet. Eieren vet at en firesifret PIN kan knekkes av den som laster ned siden, og valgte likevel å beholde den.
+- Alle personopplysningene ligger kryptert i `ENC` (AES-GCM med en tilfeldig datanøkkel). Datanøkkelen ligger kryptert én gang per
+  kode i `ENC.k` (nøkkel fra koden med PBKDF2-SHA256, 310 000 runder): hovedkoden (samme som pinkode-muren) og en familiekode (`f: 1`)
+  som eieren deler med familien (15. desember 2026). Familiekoden åpner bare slektstreet og bøkene, ikke resten av skuff.no, og da
+  skjules lenken til skuff.no. Derfor laster slektstreet ikke `pinmur.js`. Kodene skal aldri stå i repoet. Eieren vet at en
+  firesifret kode kan knekkes av den som laster ned siden, og valgte likevel å beholde det slik.
 - Dataene (`D`): `P` (personer: `name`, `first`, `last`, `yrs`, `sub`, `facts`, `src`), `S` (kilder; `u` kan være tom),
   `par` (id -> [far, mor]), `T` (tidslinje), `N` (neste steg) og `G` (oppsettet: `pos` id -> [x i kortbredder, generasjon],
   `fam` [far, mor, barn, giftår, nivå for tverrstreken], `rader` (navn per generasjon), `topp` (y per generasjon)).
   Oppsettet regnes ut før kryptering: hver person står over sine aner, ektefeller inntil hverandre, og generasjon 0–3 tett samlet.
-- Endres opplysningene: dekrypter, endre, regn ut `G` på nytt hvis noen legges til, og krypter med samme PIN, nytt salt og ny iv
+- Endres opplysningene: dekrypter, endre, regn ut `G` på nytt hvis noen legges til, og krypter med begge kodene (hovedkoden først), ny datanøkkel, nytt salt og ny iv
   (Node `crypto` gir samme format som `crypto.subtle`: chifferteksten med 16 byte autentiseringskode til slutt). Klartekst skal aldri inn i git.
 - Slektsbøker (eieren ba om dem 14. desember 2026): én PDF for Klakegg-siden (Karis aner) og én for Bergheim-siden (Oscars aner),
   laget fra de samme dataene utenfor repoet (HTML med anenummer, kapittel per generasjon, anetavle, tall, kilder og navneregister,

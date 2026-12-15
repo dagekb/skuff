@@ -1,12 +1,12 @@
 // Pinkode-mur for hele skuff.no.
-// Last filen øverst i <head> på hver side: <script src="/pinmur.js?v=1"></script>
+// Last filen øverst i <head> på hver side: <script src="/pinmur.js?v=2"></script>
 // Hver enhet husker riktig kode i localStorage («skuff_pin»), så koden tastes bare én gang per enhet.
 // Byttes koden, får HASH ny verdi og alle enheter må taste den nye. Øk da også ?v= på alle sidene.
 // Muren hindrer vanlige besøkende i å se sidene. Den er ingen ekte lås: filene ligger åpent på GitHub.
 (function () {
-  var SALT = "73d40a5b90fa6db1b8d32d9d9af45753";
+  var SALT = "25652c92748c557d6083ee3202ca1ade";
   var RUNDER = 200000;
-  var HASH = "74b2239efe0672d68159fd4118dd3b0ae56b7aa8e4a2e782e111de73be115c76";
+  var HASH = "6cf6ac84245d6423a7f416fc8f3ed777a9f33f2a30273e62b30beee0b5871569";
   var NOKKEL = "skuff_pin", FEIL = "skuff_pin_feil", VENT = "skuff_pin_vent";
   var LENGDE = 4, MAKS_FEIL = 5, VENTETID = 30000;
 
