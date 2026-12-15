@@ -386,7 +386,15 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (Node `crypto` gir samme format som `crypto.subtle`: chifferteksten med 16 byte autentiseringskode til slutt). Klartekst skal aldri inn i git.
 - Slektsbøker (eieren ba om dem 14. desember 2026): én PDF for Klakegg-siden (Karis aner) og én for Bergheim-siden (Oscars aner),
   laget fra de samme dataene utenfor repoet (HTML med anenummer, kapittel per generasjon, anetavle, tall, kilder og navneregister,
-  satt med Paged.js i Chromium). Bøkene og skriptene som lager dem er klartekst og skal aldri inn i repoet.
+  satt med Paged.js i Chromium). Klartekst-utgavene og skriptene som lager dem skal aldri inn i repoet.
+- Bøkene på siden (eieren ba om det 15. desember 2026): «Slektsbøkene» under treet. PDF-ene ligger bare kryptert i
+  `slektstre/bok/<klakegg|bergheim>.bin` (AES-GCM, én tilfeldig nøkkel per bok). Nøkkel, iv, sidetall og `v` (hash for
+  hurtiglageret) står i `D.boker` inne i den krypterte `ENC`, så bøkene kan bare åpnes med PIN-koden. Leseren
+  (`<dialog id="bokdlg">`) bruker pdf.js 3.11.174 fra jsDelivr (skriptet med `integrity`, arbeideren sjekkes mot SHA-384
+  før den brukes): oppslag med to sider fra 700 px (forsiden alene), én side på mobil, bla-animasjon (ikke med
+  «redusert bevegelse»), sveip, piltaster, glider, «Innhold» fra bokmerkene i PDF-en, «Forstørr», «Last ned» og
+  lenkene i boka (innhold, navneregister) som knapper over siden. Siste side huskes i `slekt-bok-<id>` i localStorage.
+  `#bok-<id>` åpner en bok. Lages bøkene på nytt, må `.bin`-filene og siden krypteres og publiseres sammen.
 
 ## Trading (skuff.no/trading/)
 - Dagshandel-bot for 14 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, DOGE, ADA, TRX, LINK, AVAX, LTC, DOT, BCH, XLM; de ti siste
