@@ -478,7 +478,12 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - «Tilpass» i ?-menyen: høyden din (150–200 cm, standard 180; øynene 11 cm under) og synsvinkelen (bredden, 60–120°,
   standard 100°; loddrett høyst 90° liggende og 105° på høykant). Lagres i localStorage `huset-innst`. Eieren syntes alt
   så for stort ut. Gangfart 2,2 m/s, løping 4 m/s.
-- Hovedtrappa starter 0,9 m fra ytterveggen mot veien (`T0` i bygning.js), med repos foran. Kjellertrappa under den går
-  fra døra i entreen (d 2,9) ned til d 0,9.
+- Hovedtrappa starter 0,7 m fra ytterveggen mot veien (`T0` i bygning.js), med repos foran. Den går rett opp langs gavlen
+  til `DV` (8 trinn) og har så tre svingtrinn som dreier 90° mot skilleveggen (kiler fra hjørnet ved entréveggen,
+  `grunnflate` i grunn.js; gangflaten stiger med vinkelen). Man kommer opp i enden av gangen og ser rett på baderomsdøra.
+  Kjellertrappa under den går fra døra i entreen (d 2,9) ned til d 0,9.
+- Loftet: badet foran mot skilleveggen går rundt enden av gangen (`LOFT.badGang`), med døra i enden av gangen. Det minste
+  rommet (foran mot gavlen) er «Kontoret». Kledning og fliser på vegger med dører må ha hull for åpningen.
+- Dører kan åpnes og lukkes også ved å se gjennom døråpningen (`D.handling`, `boksTreff` i hus.js); ting man ser på går foran.
 - Three.js 0.170.0 fra jsDelivr (import map med `three/addons/`). Teksturene i `tekstur/` er CC0 fra Poly Haven (`LISENS.txt`).
   Øk `?v=` på `hus.js` i `index.html` ved endringer.

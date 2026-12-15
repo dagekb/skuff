@@ -234,26 +234,33 @@ function oppdaterSpiller(dt) {
 // =====================================================================
 const straale = new THREE.Raycaster();
 // Avstand til nærmeste vegg eller gulv langs strålen (boksene i SKJUL er i plan)
-function skjulAvstand(o, r, maks) {
-  const O = [-o.x, o.y, -o.z], D = [-r.x, r.y, -r.z];   // plan: x, y, d
-  let best = maks;
-  for (const b of SKJUL) {
-    let t0 = 0, t1 = best, ok = true;
-    for (const [lo, hi, i] of [[b.x0, b.x1, 0], [b.y0, b.y1, 1], [b.d0, b.d1, 2]]) {
-      if (Math.abs(D[i]) < 1e-9) { if (O[i] < lo || O[i] > hi) { ok = false; break; } continue; }
-      let ta = (lo - O[i]) / D[i], tb = (hi - O[i]) / D[i]; if (ta > tb) [ta, tb] = [tb, ta];
-      t0 = Math.max(t0, ta); t1 = Math.min(t1, tb); if (t0 > t1) { ok = false; break; }
-    }
-    if (ok && t0 > 0.02) best = Math.min(best, t0);
+// Hvor langt ut langs strålen den treffer boksen b (i plan), eller Infinity
+function boksTreff(O, D, b, maks) {
+  let t0 = 0, t1 = maks;
+  for (const [lo, hi, i] of [[b.x0, b.x1, 0], [b.y0, b.y1, 1], [b.d0, b.d1, 2]]) {
+    if (Math.abs(D[i]) < 1e-9) { if (O[i] < lo || O[i] > hi) return Infinity; continue; }
+    let ta = (lo - O[i]) / D[i], tb = (hi - O[i]) / D[i]; if (ta > tb) [ta, tb] = [tb, ta];
+    t0 = Math.max(t0, ta); t1 = Math.min(t1, tb); if (t0 > t1) return Infinity;
   }
+  return t0;
+}
+const iPlan = (o, r) => [[-o.x, o.y, -o.z], [-r.x, r.y, -r.z]];   // plan: x, y, d
+function skjulAvstand(o, r, maks) {
+  const [O, D] = iPlan(o, r);
+  let best = maks;
+  for (const b of SKJUL) { const t = boksTreff(O, D, b, best); if (t > 0.02 && t < best) best = t; }
   return best;
 }
 function finnTing(ndcX, ndcY) {
   straale.setFromCamera(new THREE.Vector2(ndcX, ndcY), kamera); straale.far = 3.0;
   const treff = straale.intersectObjects(TRYKK, false)[0];
-  if (!treff || treff.distance > 2.8) return null;
-  if (skjulAvstand(straale.ray.origin, straale.ray.direction, 3) < treff.distance - 0.03) return null;
-  return treff.object.userData.handling;
+  // Ser man gjennom en døråpning, gjelder det døra der (også når den står åpen og bladet er inntil veggen)
+  const [O, D] = iPlan(straale.ray.origin, straale.ray.direction);
+  let dor = null, td = 2.8;
+  for (const Dr of DORER) { if (!Dr.handling) continue; const t = boksTreff(O, D, Dr.kol, td); if (t < td) { td = t; dor = Dr; } }
+  const vegg = skjulAvstand(straale.ray.origin, straale.ray.direction, 3);
+  if (treff && treff.distance <= 2.8 && vegg >= treff.distance - 0.03) return treff.object.userData.handling;
+  return dor && vegg >= td - 0.03 ? dor.handling : null;
 }
 function veksleDor(D) {
   if (D.laast) { melding(D.laast); return; }
@@ -289,14 +296,14 @@ function oppdaterDorer(dt) {
 const ROM = [
   ['K', 'Vaskerommet', 0, 3.0, 0, 3.7], ['K', 'Kjellergangen', 3.0, 5.4, 0, 3.7], ['K', 'Boden', 0, 5.4, 3.7, 7.5],
   ['H', 'Kjøkkenet', 0, 2.8, 0, 3.5], ['H', 'Entreen', 2.8, 5.4, 0, 3.5], ['H', 'Stua', 0, 5.4, 3.5, 7.5],
-  ['L', 'Badet', 0, 2.45, 0, 2.4], ['L', 'Soverom 3', 2.45, 4.45, 0, 2.4], ['L', 'Gangen', 0, 4.45, 2.4, 3.5], ['L', 'Trappa', 4.45, 5.4, 0, 3.5],
+  ['L', 'Badet', 0, 2.45, 0, 2.4], ['L', 'Badet', 0, 0.8, 2.4, 3.5], ['L', 'Kontoret', 2.45, 4.45, 0, 2.4], ['L', 'Gangen', 0.8, 4.45, 2.4, 3.5], ['L', 'Trappa', 4.45, 5.4, 0, 3.5],
   ['L', 'Soverom 1', 0, 3.1, 3.5, 7.5], ['L', 'Soverom 2', 3.1, 5.4, 3.5, 7.5],
 ];
 const ETASJE = { K: 'Kjelleren', H: 'Hovedetasjen', L: 'Loftet' };
 function hvorEr() {
   const { x, d, y } = sp;
   if (x > 0 && x < 5.4 && d > 0 && d < 7.5) {
-    if (x > 4.5 && d > 0.9 && d < 3.45 && y > 0.15 && y < 2.45) return ['Trappa', 'mellom etasjene'];
+    if (x > 4.5 && d > 0.6 && d < 3.45 && y > 0.15 && y < 2.55) return ['Trappa', 'mellom etasjene'];
     if (x > 4.5 && d > 0.9 && d < 2.9 && y < -0.15 && y > -2.1) return ['Kjellertrappa', ''];
     const e = y < -1.0 ? 'K' : y < 1.5 ? 'H' : 'L';
     const r = ROM.find(r => r[0] === e && x >= r[2] && x <= r[3] && d >= r[4] && d <= r[5]);
@@ -311,7 +318,7 @@ function hvorEr() {
 // [navn, x, d, y, yaw]. yaw 0 = mot hagen, PI = mot veien, PI/2 = mot naboen, -PI/2 = mot gavlen.
 const STEDER = {
   H: [['Stua', 4.2, 4.0, GH, 1.0], ['Ved peisen', 2.4, 5.7, GH, 2.4], ['Kjøkkenet', 1.6, 2.3, GH, 2.3], ['Entreen', 3.4, 0.6, GH, 0]],
-  L: [['Soverom 1', 2.4, 5.0, GL, 1.4], ['Soverom 2', 4.7, 4.3, GL, 0.35], ['Soverom 3', 3.0, 2.05, GL, -2.5], ['Badet', 1.2, 1.8, GL, -2.6], ['Gangen', 3.6, 2.95, GL, PI / 2]],
+  L: [['Soverom 1', 2.4, 5.0, GL, 1.4], ['Soverom 2', 4.7, 4.3, GL, 0.35], ['Kontoret', 3.0, 2.0, GL, -2.6], ['Badet', 1.2, 1.8, GL, -2.6], ['Gangen', 3.9, 2.95, GL, PI / 2]],
   K: [['Boden', 3.0, 5.0, GK, PI / 2], ['Vaskerommet', 2.3, 2.1, GK, 2.2], ['Kjellergangen', 3.6, 2.6, GK, -2.6]],
   U: [['Foran huset', 3.35, -8.2, BF, 0], ['Takterrassen', -2.0, -9.6, BF, 0.25], ['Terrassen', 6.4, 10.3, TY, PI], ['Hagen', 1.0, 21, BB, PI], ['Veien', 7.6, -15.5, RV, 0.35]],
 };

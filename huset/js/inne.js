@@ -559,7 +559,8 @@ function bad() {
   const y = GL, [bx0, bx1] = LOFT.bad;   // 0–2,4 og d 0–2,35
   // Blått flisbord rundt hele rommet, og en blå stripe opp ved badekaret (som på bildene)
   const bord_ = (x0, x1, d0, d1) => boks(x0, x1, y + 1.12, y + 1.22, d0, d1, M.badBla, false, false);
-  bord_(0, 0.004, 0, 2.35); bord_(2.396, 2.4, 0, 2.35); bord_(0, 2.4, 2.346, 2.35); bord_(0, 2.4, 0, 0.004);
+  bord_(0, 0.004, 0, 3.45); bord_(2.396, 2.4, 0, 2.35); bord_(0.75, 2.4, 2.346, 2.35); bord_(0, 2.4, 0, 0.004);
+  bord_(0, 0.75, 3.446, 3.45); bord_(0.746, 0.75, 2.35, 2.55); bord_(0.746, 0.75, 3.37, 3.45);   // rundt enden av gangen
   boks(1.75, 1.9, y, KNE + 0.3, 0, 0.004, M.badBla, false, false);
   // Innebygd boblebadekar under vinduet (langs fasaden), med blå flis på fronten
   const k0 = 0.02, k1 = 1.72, kd = 0.78;
@@ -572,17 +573,17 @@ function bad() {
   kar.b(-0.72, 0.72, -0.37, 0.034, -0.28, 0.28, mat(0xe7edf0, { r: 0.1 }));
   for (const lx of [-0.5, 0, 0.5]) kar.s(0.018, 0.018, 0.006, lx, -0.2, -0.28, M.krom, 12);
   { const o = mo(0.85, y + 0.62, 0.02); o.r(-0.06, 0.06, 0, 0.05, -0.05, 0, M.krom, 0.01); o.ror([0, 0.025, -0.05], [0, 0.025, -0.14], 0.012, M.krom); o.s(0.02, 0.02, 0.04, -0.05, 0.05, -0.03, M.krom, 10); }
-  // Dusjhjørne med glass og forkrommet ramme i hjørnet mot skilleveggen og gangen
-  const s0 = 0, s1 = 0.9, sd0 = 1.45, sd1 = 2.35;
+  // Dusjhjørne med glass og forkrommet ramme i hjørnet mot kontoret og gangen
+  const s0 = 1.5, s1 = 2.4, sd0 = 1.45, sd1 = 2.35;
   boks(s0, s1, y, y + 0.03, sd0, sd1, M.badGulvBla, false);
   const gl = mat(0xdfeef3, { trans: true, op: 0.1, r: 0.1, env: 0.08 }); gl.userData.s = 0;
-  boks(s1 - 0.008, s1, y + 0.03, y + 1.95, sd0 + 0.02, sd1, gl, true, false); boks(s0, s1, y + 0.03, y + 1.95, sd0, sd0 + 0.008, gl, true, false);
-  for (const [x0, x1, d0, d1] of [[s1 - 0.02, s1 + 0.005, sd0, sd0 + 0.02], [s1 - 0.02, s1 + 0.005, sd1 - 0.02, sd1], [s0, s0 + 0.02, sd0 - 0.005, sd0 + 0.015]])
+  boks(s0, s0 + 0.008, y + 0.03, y + 1.95, sd0 + 0.02, sd1, gl, true, false); boks(s0, s1, y + 0.03, y + 1.95, sd0, sd0 + 0.008, gl, true, false);
+  for (const [x0, x1, d0, d1] of [[s0 - 0.005, s0 + 0.02, sd0, sd0 + 0.02], [s0 - 0.005, s0 + 0.02, sd1 - 0.02, sd1], [s1 - 0.02, s1, sd0 - 0.005, sd0 + 0.015]])
     boks(x0, x1, y + 0.03, y + 1.96, d0, d1, M.krom, false);
-  boks(s0, s1, y + 1.95, y + 1.97, sd0 - 0.005, sd0 + 0.015, M.krom, false); boks(s1 - 0.015, s1 + 0.005, y + 1.95, y + 1.97, sd0, sd1, M.krom, false);
-  boks(s1 - 0.03, s1 - 0.012, y + 0.95, y + 1.15, sd0 + 0.25, sd0 + 0.27, M.krom, false);
-  { const o = mo(0.01, y, 2.1); o.b(0, 0.025, 0.9, 1.95, -0.012, 0.012, M.krom); o.b(0.0, 0.08, 1.1, 1.16, -0.03, 0.03, M.krom); o.s(0.03, 0.02, 0.18, 0.08, 1.5, 0, M.krom, 12); o.ror([0.08, 1.5, 0], [0.08, 1.2, 0], 0.008, M.svart); o.r(0.0, 0.06, 0.95, 1.05, -0.06, 0.06, M.krom, 0.01); }
-  { const o = mo(0.14, y + 1.2, 1.56); o.b(-0.12, 0.12, 0, 0.01, -0.06, 0.06, M.krom); o.s(0.025, 0.025, 0.18, -0.06, 0.01, 0, M.plastBla, 10); o.s(0.022, 0.022, 0.15, 0.03, 0.01, 0, M.plastHvit, 10); }
+  boks(s0, s1, y + 1.95, y + 1.97, sd0 - 0.005, sd0 + 0.015, M.krom, false); boks(s0 - 0.005, s0 + 0.015, y + 1.95, y + 1.97, sd0, sd1, M.krom, false);
+  boks(s0 + 0.012, s0 + 0.03, y + 0.95, y + 1.15, sd0 + 0.25, sd0 + 0.27, M.krom, false);
+  { const o = mo(2.39, y, 2.1, 180); o.b(0, 0.025, 0.9, 1.95, -0.012, 0.012, M.krom); o.b(0.0, 0.08, 1.1, 1.16, -0.03, 0.03, M.krom); o.s(0.03, 0.02, 0.18, 0.08, 1.5, 0, M.krom, 12); o.ror([0.08, 1.5, 0], [0.08, 1.2, 0], 0.008, M.svart); o.r(0.0, 0.06, 0.95, 1.05, -0.06, 0.06, M.krom, 0.01); }
+  { const o = mo(2.33, y + 1.2, 1.75, 90); o.b(-0.12, 0.12, 0, 0.01, -0.06, 0.06, M.krom); o.s(0.025, 0.025, 0.18, -0.06, 0.01, 0, M.plastBla, 10); o.s(0.022, 0.022, 0.15, 0.03, 0.01, 0, M.plastHvit, 10); }
   // Vegghengt toalett med trykkplate på skilleveggen
   { const o = mo(0.18, y, 1.08, 90);
     o.r(-0.2, 0.2, 0.0, 1.05, 0.0, 0.18, M.badHvit, 0.005);
@@ -590,7 +591,7 @@ function bad() {
     o.r(-0.18, 0.18, 0.28, 0.42, -0.55, 0.0, M.porselen, 0.07); o.r(-0.17, 0.17, 0.42, 0.44, -0.55, -0.03, M.porselen, 0.015);
     o.r(-0.17, 0.17, 0.44, 0.47, -0.2, 0.0, M.porselen, 0.015);
     o.b(0.24, 0.26, 0.7, 0.72, -0.12, 0, M.krom); o.sl(0.055, 0.11, 0.25, 0.64, -0.07, 'x', M.lerret, 14); o.kol(-0.2, 0.2, 0, 0.47, -0.55, 0); }
-  // Servantskap i bjørk med heldekkende servant, overskap med speil (langs veggen mot soverom 3)
+  // Servantskap i bjørk med heldekkende servant, overskap med speil (langs veggen mot kontoret)
   for (const [sd, rom_] of [[0.42, 0], [1.12, 1]]) { const o = mo(1.9, y, sd, 270);
     o.r(-0.3, 0.3, 0.15, 0.82, 0.02, 0.48, M.bjorkInnr, 0.01, true);
     front(o, -0.298, -0.002, 0.152, 0.818, 0.02, 'dor', 'v'); front(o, 0.002, 0.298, 0.152, 0.818, 0.02, 'dor', 'hv');
@@ -606,14 +607,18 @@ function bad() {
     o.kol(-0.32, 0.32, 0, 0.86, 0, 0.5); }
   // Håndklestang, håndklær, badematte, papirholder og planter
   { const o = mo(1.17, y, 2.35, 0); o.ror([-0.24, 1.3, -0.05], [0.24, 1.3, -0.05], 0.012, M.krom, 10); o.r(-0.22, 0.02, 0.95, 1.32, -0.07, -0.03, M.handkle, 0.02); o.r(0.05, 0.22, 1.05, 1.32, -0.07, -0.03, M.handkleGra, 0.02); }
-  { const o = mo(1.6, y, 1.35); o.s(0.36, 0.36, 0.012, 0, 0, 0, M.teppeBad, 32); }
+  { const o = mo(1.0, y, 1.75); o.s(0.36, 0.36, 0.012, 0, 0, 0, M.teppeBad, 32); }
+  // Håndkletørker på skilleveggen der badet går rundt enden av gangen
+  { const o = mo(0, y, 2.85); for (const dz of [-0.25, 0.25]) o.ror([0.06, 0.3, dz], [0.06, 1.3, dz], 0.014, M.krom, 10);
+    for (let k = 0; k < 8; k++) o.ror([0.06, 0.38 + k * 0.12, -0.25], [0.06, 0.38 + k * 0.12, 0.25], 0.009, M.krom, 8);
+    o.r(0.03, 0.09, 0.85, 1.28, -0.2, 0.15, M.handkle, 0.02); }
   plante(1.4, y + 0.5, 0.05, 0.6, M.potteHvit);
   // Varmekabler i gulvet gir ingen synlige ting. Dekor-fliser som på bildet:
   for (const [d, yy] of [[0.6, 1.6], [1.9, 1.75]]) boks(2.396, 2.4, y + yy, y + yy + 0.1, d, d + 0.1, M.badBla, false, false);
   // Innfelte spotter i furutaket, med lys
-  for (const [x, d] of [[0.6, 1.1], [1.6, 1.1], [1.2, 1.9]]) { const o = mo(x, LOFTTAK, d); o.s(0.04, 0.04, 0.006, 0, -0.006, 0, M.krom, 14); o.s(0.028, 0.028, 0.002, 0, -0.008, 0, rom('Badet').mat, 14); }
+  for (const [x, d] of [[0.6, 1.1], [1.6, 1.1], [1.0, 1.9], [0.38, 2.95]]) { const o = mo(x, LOFTTAK, d); o.s(0.04, 0.04, 0.006, 0, -0.006, 0, M.krom, 14); o.s(0.028, 0.028, 0.002, 0, -0.008, 0, rom('Badet').mat, 14); }
   lys('Badet', 1.2, 4.5, 1.2, 4, 5);
-  bryter('x', 2.45, 2.3, GL + 1.05, 1, 'Badet', 'på badet'); stikk('d', 2.4, 1.6, GL + 1.25, -1, false);
+  bryter('d', 0.85, 2.52, GL + 1.05, 1, 'Badet', 'på badet'); stikk('d', 2.4, 0.77, GL + 1.25, -1, false);
 }
 
 // ---------- Loftet: gang og soverom ----------
@@ -622,9 +627,9 @@ function loft() {
   // Gangen
   const tl = mo(2.2, LOFTTAK, 2.95); tl.l([[0, 0], [0.15, 0], [0.14, -0.05], [0, -0.06]], 0, 0, 0, rom('Gangen').mat, 20);
   lys('Gangen', 2.2, 4.5, 2.95, 3, 6);
-  bryter('x', 3.45, 2.9, y + 1.05, -1, 'Gangen', 'i gangen');
-  bilde('x', 0.8, y + 1.3, 2.45, 0.45, 0.6, maleri('hav'), M.eik, 1);
-  { const o = mo(0.18, y, 2.75, 90); o.r(-0.3, 0.3, 0, 0.75, -0.17, 0.17, M.hvitMatt, 0.01, true); for (let i = 0; i < 3; i++) { o.b(-0.28, 0.28, 0.05 + i * 0.23, 0.26 + i * 0.23, -0.175, -0.17, M.hvitMatt); o.b(-0.05, 0.05, 0.15 + i * 0.23, 0.165 + i * 0.23, -0.19, -0.175, M.stal); } plante(0.18, y + 0.75, 2.95, 0.6, M.potteGra); }
+  bryter('x', 2.45, 4.2, y + 1.05, 1, 'Gangen', 'i gangen');
+  bilde('x', 2.95, y + 1.35, 3.45, 0.45, 0.6, maleri('hav'), M.eik, -1);
+  { const o = mo(2.95, y, 3.28, 0); o.r(-0.3, 0.3, 0, 0.75, -0.17, 0.17, M.hvitMatt, 0.01, true); for (let i = 0; i < 3; i++) { o.b(-0.28, 0.28, 0.05 + i * 0.23, 0.26 + i * 0.23, -0.175, -0.17, M.hvitMatt); o.b(-0.05, 0.05, 0.15 + i * 0.23, 0.165 + i * 0.23, -0.19, -0.175, M.stal); } plante(3.15, y + 0.75, 3.3, 0.6, M.potteGra); }
 
   // Soverom 1 (mot hagen, mot skilleveggen): dobbeltseng, garderobe og to vinduer med liftgardiner
   const [a0, a1, d0, d1] = LOFT.sov1;
@@ -663,18 +668,27 @@ function loft() {
   // Rullegardin i gavlvinduet
   boks(5.36, 5.39, y + 1.45, y + 1.65, 4.3, 5.1, M.lerret, false);
 
-  // Soverom 3 (mot veien): kontor/gjesterom med blå rullegardin
+  // Kontoret (det minste rommet, mot veien): skrivebord under vinduet, bokhylle og blå rullegardin.
+  // Døra slår inn mot gavlveggen, så det står ingenting der.
   const [c0, c1] = LOFT.sov3;
   boks(2.7, 3.95, y + 1.45, y + 1.6, 0.03, 0.07, mat(0x1f3046, { t: 'stoff', s: 0.4, r: 1 }), false);
   boks(2.7, 3.95, y + 1.6, y + 1.65, 0.02, 0.07, M.plastHvit, false);
-  seng(3.46, y, 0.85, 90, 0.8, 1.9, M.dyne);
-  bord(4.1, y, 1.65, 0.7, 0.5, 0.72, M.hvitMatt, 90, M.hvitMatt);
-  { const o = mo(4.1, y + 0.72, 1.65, 270); o.r(-0.18, 0.18, 0, 0.012, -0.12, 0.12, M.svart, 0.004); o.r(-0.18, 0.18, 0.012, 0.2, 0.1, 0.11, M.svart, 0.004); }
-  stol(3.7, y, 1.65, 270, M.hvitMatt);
-  { const o = mo(c0 + 0.02, y + 1.3, 1.5, 90); o.b(-0.4, 0.4, 0, 0.02, -0.2, 0, M.hvitMatt); bokrad(o, -0.38, 0.38, 0.02, -0.19, -0.01, 0.9); }
-  { const o = mo(3.45, LOFTTAK, 1.4); o.l([[0, 0], [0.15, 0], [0.14, -0.05], [0, -0.06]], 0, 0, 0, rom('Soverom 3').mat, 20); }
-  lys('Soverom 3', 3.45, 4.3, 1.4, 3, 6);
-  bryter('d', 4.4, 2.1, y + 1.05, -1, 'Soverom 3', 'på soverommet'); stikk('x', 0, 3.4, y + 0.3, 1);
+  bord(3.3, y, 0.36, 1.4, 0.66, 0.74, M.hvitMatt, 0, M.hvitMatt);
+  { const o = mo(3.3, y + 0.74, 0.36, 180);
+    o.r(-0.22, 0.22, 0, 0.018, -0.2, -0.05, M.plastGra, 0.004);                      // tastatur
+    o.b(0.3, 0.36, 0, 0.012, -0.18, -0.08, M.plastGra);                                // mus
+    o.b(-0.03, 0.03, 0, 0.012, 0.08, 0.16, M.svart); o.b(-0.015, 0.015, 0.012, 0.16, 0.13, 0.15, M.svart);
+    o.b(-0.3, 0.3, 0.12, 0.47, 0.11, 0.13, M.svart);                                   // skjerm
+    o.r(0.45, 0.62, 0, 0.02, -0.05, 0.18, M.bok2, 0.004); }
+  kontorstol(3.3, y, 1.0, 0);
+  bokhylle(c0 + 0.16, y, 1.5, 90, 0.8, 1.8, 0.3, M.hvitMatt);
+  skap(4.12, y, 0.24, 180, 0.5, 0.45, 0.62, M.hvitMatt, 1, M.stal);
+  { const o = mo(4.12, y + 0.62, 0.26); o.r(-0.2, 0.2, 0, 0.16, -0.16, 0.16, M.plastGra, 0.02); o.b(-0.15, 0.15, 0.16, 0.165, -0.1, 0.1, M.svart); }
+  plante(2.72, y, 0.3, 1.6, M.potteGra);
+  { const o = mo(3.3, y, 1.25); o.r(-0.7, 0.7, 0, 0.01, -0.55, 0.55, M.teppe, 0.004); }
+  { const o = mo(3.45, LOFTTAK, 1.4); o.l([[0, 0], [0.15, 0], [0.14, -0.05], [0, -0.06]], 0, 0, 0, rom('Kontoret').mat, 20); }
+  lys('Kontoret', 3.45, 4.3, 1.4, 3, 6);
+  bryter('x', 2.35, 3.1, y + 1.05, -1, 'Kontoret', 'på kontoret'); stikk('x', 0, 2.75, y + 0.3, 1);
 }
 
 // ---------- Kjelleren ----------

@@ -552,6 +552,13 @@ export function prisme(pkt, x0, x1, m) {
   g.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, x0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1));
   legg(g, m);
 }
+// Grunnflate: et omriss i planet [[x, d], …] trukket opp fra y0 til y1 (svingtrinn i trappa).
+export function grunnflate(pkt, y0, y1, m, kast = true) {
+  const s = new THREE.Shape(pkt.map(([x, d]) => new THREE.Vector2(x, d)));
+  const g = new THREE.ExtrudeGeometry(s, { depth: y1 - y0, bevelEnabled: false });
+  g.applyMatrix4(new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, 1, y0, 0, -1, 0, 0, 0, 0, 0, 1));
+  legg(g, m, kast);
+}
 // Rør mellom to punkter i plankoordinater
 export function ror(a, b, r, m, seg = 10, kast = true) {
   const A = new THREE.Vector3(a[0], a[1], -a[2]), B = new THREE.Vector3(b[0], b[1], -b[2]);
@@ -720,7 +727,7 @@ export function dor({ lang, c, a0, a1, y0, h, hengsel = 'a', mot = '+', type = '
     sett(v) { pivot.rotation.y = th0 + rot * (1 - Math.pow(1 - v, 2)) * PI / 2 * vinkel; },
   };
   const meshes = []; b.traverse(o => { if (o.isMesh) meshes.push(o); });
-  trykkbar(meshes, { tekst: () => D.laast ? 'Låst' : `${D.mal ? 'Lukk' : 'Åpne'} ${D.navn}`, gjor: () => veksle && veksle(D), dor: D });
+  D.handling = trykkbar(meshes, { tekst: () => D.laast ? 'Låst' : `${D.mal ? 'Lukk' : 'Åpne'} ${D.navn}`, gjor: () => veksle && veksle(D), dor: D });
   D.sett(D.v);
   DORER.push(D);
   if (type !== 'kjol') APNINGER.push({ lang, c, a0, a1, y0 });

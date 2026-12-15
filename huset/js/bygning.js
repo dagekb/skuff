@@ -1,6 +1,6 @@
 // Selve huset: gulv, vegger, vinduer, dører, trapper, listverk og tak. Naboens halvdel bygges bare utenfra.
 import {
-  THREE, PI, GK, GH, GL, KNE, LOFTTAK, TANH, MONE, BF, M, boks, rboks, skraa, prisme, ror, mo, kol, flate,
+  THREE, PI, GK, GH, GL, KNE, LOFTTAK, TANH, MONE, BF, M, boks, rboks, skraa, skraaX, prisme, grunnflate, ror, mo, kol, flate,
   dor, APNINGER, SKJUL, klemme, rnd,
 } from './grunn.js';
 
@@ -164,9 +164,11 @@ export function stikk(lang, c, a, y, inn, dobbel = true) {
 // Vår halvdel: venstre sett fra veien. Planen er speilet av naboens, med rom og flater etter bildene.
 // Hovedetasjen: kjøkken mot veien (mot skilleveggen), entré med tretrapp langs gavlen, stue mot hagen med peis i hjørnet.
 // Loftet: bad og soverom mot veien, to soverom mot hagen, gang i midten. Kjelleren: vaskerom, gang med trapp og stor bod.
-export const T0 = 0.9;   // der hovedtrappa starter (avstand fra ytterveggen mot veien)
+export const T0 = 0.7;   // der hovedtrappa starter (avstand fra ytterveggen mot veien)
+// Hovedtrappa: rett løp langs gavlen til DV, så tre svingtrinn som dreier 90° mot gangen på loftet.
+export const RT = GL / 12, DV = 2.48;
 export const LOFT = {
-  bad: [0, 2.4, 0, 2.35], sov3: [2.5, 4.4, 0, 2.35], gang: [0, 4.45, 2.4, 3.45],
+  bad: [0, 2.4, 0, 2.35], badGang: [0, 0.75, 2.35, 3.45], sov3: [2.5, 4.4, 0, 2.35], gang: [0.85, 4.45, 2.45, 3.45],
   sov1: [0, 3.05, 3.55, 7.5], sov2: [3.15, 5.4, 3.55, 7.5],
 };
 export function byggHuset() {
@@ -191,7 +193,7 @@ export function byggHuset() {
   gulv(0, 2.8, 0, 3.5, GL, M.badGulvBla, M.furu);
   boks(0, 2.45, GL - 0.001, GL + 0.0005, 0, 2.4, M.badGulvBla, false, false);
   gulv(2.8, 4.45, 0, 3.5, GL, M.laminat, M.himling);
-  boks(0, 2.8, GL - 0.002, GL + 0.002, 2.4, 3.5, M.laminat, false, false);
+  boks(0.8, 2.8, GL - 0.002, GL + 0.002, 2.4, 3.5, M.laminat, false, false);
   boks(2.45, 2.8, GL - 0.002, GL + 0.002, 0, 2.4, M.laminat, false, false);
   gulv(4.45, 5.4, 0, 1.0, GL, M.laminat, M.himling, false);
   gulv(0, 5.4, 3.5, 7.5, GL, M.laminat, M.himlingX);
@@ -212,7 +214,7 @@ export function byggHuset() {
     { a: 0.85, b: 2.0, y0: 0.95, y1: 2.05, n: 2, tre: true },             // kjøkkenvindu
     { a: 2.95, b: 3.75, y0: 0, y1: 2.05 },                                // ytterdør
     { a: 0.75, b: 1.4, y0: 3.55, y1: 4.15, n: 1, glass: 'halvfrost' },    // badet
-    { a: 2.7, b: 3.95, y0: 3.55, y1: 4.15, n: 2 },                        // soverom 3
+    { a: 2.7, b: 3.95, y0: 3.55, y1: 4.15, n: 2 },                        // kontoret
   ];
   const bak = [
     { a: 1.15, b: 2.5, y0: 0.85, y1: 2.05, n: 2, sprosser: 1 },           // stua
@@ -258,7 +260,7 @@ export function byggHuset() {
   const skille = [
     [-2.45, -0.2, 0, 3.7, M.malt], [-2.45, -0.2, 3.7, 7.5, M.brunPanel],
     [-0.2, 2.4, 0, 3.5, M.hvit], [-0.2, 2.4, 3.5, 7.5, M.blaVegg],
-    [2.4, LOFTTAK, 0, 2.4, M.badHvit], [2.4, LOFTTAK, 2.4, 3.5, M.hvit], [2.4, LOFTTAK, 3.5, 7.5, M.kremVegg],
+    [2.4, LOFTTAK, 0, 3.45, M.badHvit], [2.4, LOFTTAK, 3.45, 3.5, M.hvit], [2.4, LOFTTAK, 3.5, 7.5, M.kremVegg],
   ];
   for (const [y0, y1, d0, d1, m] of skille) { boks(-0.2, 0, y0, y1, d0, d1, { alle: M.hvit, [S]: m }, true, true, true); }
   // Pipa langs skilleveggen, gjennom alle etasjene og opp av taket
@@ -287,24 +289,30 @@ export function byggHuset() {
     apning('d', 2.8, 1.95, 2.75, 0);
   }
   // Veggen mellom entreen og trappa: under trappa ligger kjellertrappa, med dør fra entreen.
-  // Trappa starter 0,9 m fra ytterveggen, så det er et repos foran den der man kommer inn fra entreen.
-  const s = d => klemme((d - T0) / (3.45 - T0) * 2.6, 0, 2.6);  // høyden på hovedtrappa
+  // Trappa starter T0 fra ytterveggen, så det er et repos foran den der man kommer inn fra entreen.
+  // Lav vegg med rekkverk langs det rette løpet, og hel vegg der rekkverket når taket i entreen.
+  const TN = 8, TR = (DV - T0) / TN, D1 = 2.2;
+  const s = d => klemme((d - T0) / TR * RT, 0, TN * RT);  // høyden på det rette løpet
   prisme([[0.9, GK], [3.7, GK], [3.7, 0], [0.9, 0]], 4.45, 4.5, P); kol(4.45, 4.5, GK, 0, 0.9, 3.7, true);
-  prisme([[T0, 0], [2.9, 0], [2.9, s(2.9)], [T0, s(T0)]], 4.45, 4.5, P); kol(4.45, 4.5, 0, 1.95, T0, 2.9, true);
-  kol(4.45, 4.5, 1.95, GL + 0.95, T0, 2.72, true);              // rekkverk langs trappa og trappeåpningen
-  prisme([[2.9, 1.95], [3.45, 1.95], [3.45, 2.4], [2.9, s(2.9)]], 4.45, 4.5, P); kol(4.45, 4.5, 1.95, GL, 2.72, 3.45, true);
-  prisme([[2.72, s(2.72)], [2.9, s(2.9)], [2.9, GL], [2.72, GL]], 4.45, 4.5, P);
+  prisme([[T0, 0], [D1, 0], [D1, s(D1)], [T0, s(T0)]], 4.45, 4.5, P);
+  prisme([[D1, 0], [2.9, 0], [2.9, GL], [D1, GL]], 4.45, 4.5, P);
+  prisme([[2.9, 1.95], [3.45, 1.95], [3.45, GL], [2.9, GL]], 4.45, 4.5, P);
+  kol(4.45, 4.5, 0, GL + 1.0, T0, 2.45, true);
+  kol(4.45, 4.5, 0, GL, 2.45, 2.9, true); kol(4.45, 4.5, 1.95, GL, 2.9, 3.45, true);
   // Gulvet på loftet går helt fram til trappa der man går av mot gangen
-  boks(4.44, 4.5, GL - 0.2, GL, 2.72, 3.45, { alle: M.hvit, topp: M.laminat, bunn: M.himling }, false); flate(4.44, 4.51, 2.72, 3.45, GL);
+  boks(4.44, 4.5, GL - 0.2, GL, D1, 3.45, { alle: M.hvit, topp: M.laminat, bunn: M.himling }, false); flate(4.44, 4.51, 2.45, 3.45, GL);
   karm('d', 4.475, 0.05, 2.9, 3.45, 0, 1.95);
-  // Loftet
-  const [bx0, bx1] = LOFT.bad, [sx0, sx1] = LOFT.sov3;
-  vegg({ x0: 0, x1: 4.45, d0: 2.35, d1: 2.45, y0: GL, y1: LOFTTAK, hull: [{ a: 1.45, b: 2.15, y0: GL, y1: GL + 2.0 }, { a: 3.25, b: 3.95, y0: GL, y1: GL + 2.0 }],
-    m: { alle: H, foran: H, bak: H } });
-  boks(0, bx1, GL, LOFTTAK, 2.345, 2.35, M.badHvit, false, false);                // fliser på badsiden
-  boks(sx0, sx1, GL, LOFTTAK, 2.345, 2.35, M.kremPanel, false, false);
-  karm('x', 2.4, 0.1, 1.45, 2.15, GL, GL + 2.0, false); karm('x', 2.4, 0.1, 3.25, 3.95, GL, GL + 2.0);
-  boks(1.47, 2.13, GL, GL + 0.015, 2.35, 2.45, M.eik, false, false);
+  // Loftet: badet foran mot skilleveggen og rundt enden av gangen (døra rett fram når man kommer opp trappa),
+  // kontoret foran mot gavlen, to soverom mot hagen.
+  const [sx0, sx1] = LOFT.sov3, KD = [3.25, 3.95], BD = [2.62, 3.3];
+  vegg({ x0: 0.75, x1: 4.45, d0: 2.35, d1: 2.45, y0: GL, y1: LOFTTAK, hull: [{ a: KD[0], b: KD[1], y0: GL, y1: GL + 2.0 }], m: { alle: H, foran: H, bak: H } });
+  vegg({ x0: 0.75, x1: 0.85, d0: 2.45, d1: 3.45, y0: GL, y1: LOFTTAK, hull: [{ a: BD[0], b: BD[1], y0: GL, y1: GL + 2.0 }], m: { alle: H, [V]: M.badHvit, [S]: H } });
+  boks(0.75, 2.4, GL, LOFTTAK, 2.345, 2.35, M.badHvit, false, false);                // fliser på badsiden
+  boks(0, 0.75, GL, LOFTTAK, 3.445, 3.45, M.badHvit, false, false);
+  for (const [p, q, y0] of [[sx0, KD[0], GL], [KD[1], sx1, GL], [KD[0], KD[1], GL + 2.0]]) boks(p, q, y0, LOFTTAK, 2.345, 2.35, M.kremPanel, false, false);
+  for (const [p, q, y0] of [[2.45, BD[0], GL], [BD[1], 3.45, GL], [BD[0], BD[1], GL + 2.0]]) boks(0.745, 0.75, y0, LOFTTAK, p, q, M.badHvit, false, false);
+  karm('d', 0.8, 0.1, BD[0], BD[1], GL, GL + 2.0, false); karm('x', 2.4, 0.1, KD[0], KD[1], GL, GL + 2.0);
+  boks(0.75, 0.85, GL, GL + 0.015, BD[0] + 0.02, BD[1] - 0.02, M.eik, false, false); flate(0.7, 0.9, BD[0], BD[1], GL + 0.015);
   vegg({ x0: 2.4, x1: 2.5, d0: 0, d1: 2.35, y0: GL, y1: LOFTTAK, m: { alle: H, [V]: M.badHvit, [S]: M.kremPanel } });
   vegg({ x0: 4.4, x1: 4.45, d0: 0, d1: 2.35, y0: GL, y1: LOFTTAK, m: { alle: H, [V]: M.kremPanel, [S]: P } });
   boks(4.45, 5.4, GL, LOFTTAK, 0.95, 1.0, P, true, true, true);  // skapet over trappa
@@ -313,25 +321,40 @@ export function byggHuset() {
   vegg({ x0: 3.1, x1: 5.4, d0: 3.45, d1: 3.55, y0: GL, y1: LOFTTAK, hull: loftDorer, m: { alle: H, foran: H, bak: M.gulVegg } });
   karm('x', 3.5, 0.1, 1.6, 2.35, GL, GL + 2.0); karm('x', 3.5, 0.1, 3.55, 4.25, GL, GL + 2.0);
   vegg({ x0: 3.05, x1: 3.15, d0: 3.55, d1: 7.5, y0: GL, y1: LOFTTAK, m: { alle: H, [V]: P, [S]: M.gulVegg } });
-  // Rekkverk rundt trappeåpningen på loftet
-  boks(4.45, 4.5, GL + 0.86, GL + 0.92, 2.45, 2.7, M.list, false);
-  for (let d = 2.52; d < 2.66; d += 0.11) boks(4.462, 4.488, GL, GL + 0.86, d - 0.013, d + 0.013, M.list, false);
-  boks(4.43, 4.52, GL, GL + 1.02, 2.64, 2.72, M.list, false);
 
   // ----- Trapper -----
-  // Hovedtrappa (tretrapp): fra reposet i entreen opp mot loftet, langs gavlen. Trinn i lakkert furu, hvite vanger og spiler.
-  const TN = 13, TR = (3.45 - T0) / TN;
-  trapp({ x0: 4.5, x1: 5.4, dA: T0, hA: GH, dB: 3.45, hB: GL, n: TN, tM: M.heltre, oM: M.list });
-  skraa(4.5, 5.4, T0 + 0.25, 0.0, 3.45, 2.35, 0.03, M.list);         // undersiden
-  skraa(4.5, 4.56, T0, 0.22, 3.45, 2.82, 0.24, M.list);              // vanger
-  skraa(5.36, 5.4, T0, 0.22, 3.45, 2.82, 0.24, M.list);
+  // Hovedtrappa (tretrapp): fra reposet i entreen rett opp langs gavlen, og så tre svingtrinn som dreier 90° mot
+  // skilleveggen, så man kommer opp i enden av gangen og ser rett på baderomsdøra. Trinn i lakkert furu, hvite vanger og spiler.
+  trapp({ x0: 4.5, x1: 5.4, dA: T0, hA: GH, dB: DV, hB: TN * RT, n: TN, tM: M.heltre, oM: M.list });
+  {
+    // Svingtrinnene går ut fra hjørnet C ved veggen mot entreen. Gangflaten stiger med vinkelen rundt C.
+    const C = [4.5, DV], ytre = [[5.4, DV], [5.4, 2.96], [5.4, 3.45], [4.94, 3.45], [4.5, 3.45]];
+    const kiler = [[ytre[0], ytre[1]], [ytre[1], ytre[2], ytre[3]], [ytre[3], ytre[4]]];
+    kiler.forEach((k, i) => {
+      const h = (TN + 1 + i) * RT;
+      grunnflate([C, ...k], h - 0.04, h, M.heltre, false);
+      // Opptrinn langs forkanten av kilen
+      const [px, pd] = k[0], L = Math.hypot(px - C[0], pd - C[1]), nx = (pd - C[1]) / L * 0.018, nd = -(px - C[0]) / L * 0.018;
+      grunnflate([C, [px, pd], [px + nx, pd + nd], [C[0] + nx, C[1] + nd]], h - RT, h - 0.04, M.list, false);
+    });
+    flate(4.5, 5.4, DV, 3.45, (x, d) => klemme(TN * RT + Math.atan2(d - C[1], x - C[0]) / (PI / 2) * 4 * RT + RT / 2, TN * RT, GL));
+  }
+  skraa(4.5, 5.4, T0 + 0.25, 0.0, DV, TN * RT - 0.27, 0.03, M.list);   // undersiden
+  skraa(4.5, 4.56, T0, 0.22, DV, TN * RT + 0.22, 0.24, M.list);         // vanger
+  skraa(5.36, 5.4, T0, 0.22, DV, TN * RT + 0.22, 0.24, M.list);
+  skraa(5.36, 5.4, DV, TN * RT + 0.22, 3.45, (TN + 2) * RT + 0.22, 0.24, M.list);
+  skraaX(5.4, (TN + 2) * RT + 0.22, 4.5, GL + 0.02, 3.41, 3.45, 0.24, M.list);
   const hl = (d) => 0.95 + s(d);
-  for (let i = 1; i < TN; i++) { const d = T0 + (i + 0.5) * TR, y = (i + 1) * 0.2; boks(4.512, 4.548, y, hl(d) - 0.03, d - 0.018, d + 0.018, M.list, false); }
-  ror([4.53, hl(T0) + 0.05, T0], [4.53, hl(3.45), 3.45], 0.027, M.heltre, 12);
+  for (let i = 1; i < TN; i++) { const d = T0 + (i + 0.5) * TR, y = (i + 1) * RT; if (d < D1) boks(4.512, 4.548, y, hl(d) - 0.03, d - 0.018, d + 0.018, M.list, false); }
+  ror([4.53, hl(T0) + 0.05, T0], [4.53, hl(DV - 0.1), DV - 0.1], 0.027, M.heltre, 12);
+  for (const d of [D1 + 0.06, DV - 0.15]) boks(4.5, 4.53, hl(d) - 0.04, hl(d) - 0.02, d - 0.01, d + 0.01, M.stal, false, false);
   // Stolpe nederst ved reposet
   boks(4.45, 4.56, 0, hl(T0) + 0.13, T0 - 0.06, T0 + 0.05, M.list); boks(4.44, 4.57, hl(T0) + 0.13, hl(T0) + 0.17, T0 - 0.07, T0 + 0.06, M.heltre, false);
-  ror([5.34, hl(T0) - 0.05, T0], [5.34, hl(3.45) - 0.05, 3.45], 0.022, M.heltre, 10);
-  for (const d of [1.2, 2.2, 3.1]) boks(5.34, 5.4, hl(d) - 0.08, hl(d) - 0.06, d - 0.01, d + 0.01, M.stal, false, false);
+  // Håndløper på gavlveggen, rundt hjørnet og langs veggen mot hagen
+  const hv = [[5.34, 0.9, T0], [5.34, 0.9 + TN * RT, DV], [5.34, 0.9 + (TN + 2) * RT, 3.39], [4.62, 0.9 + (TN + 3.3) * RT, 3.39]];
+  for (let i = 0; i < 3; i++) ror(hv[i], hv[i + 1], 0.022, M.heltre, 10);
+  for (const [x, y, d] of [[5.34, 0.9 + 1.5 * RT, 1.2], [5.34, 0.9 + 5.7 * RT, 2.1], [5.0, 0.9 + 10.8 * RT, 3.39]])
+    if (d < 3) boks(5.34, 5.4, y - 0.08, y - 0.06, d - 0.01, d + 0.01, M.stal, false, false); else boks(x - 0.01, x + 0.01, y - 0.08, y - 0.06, 3.39, 3.45, M.stal, false, false);
   // Kjellertrappa under hovedtrappa: fra døra i entreen (d 2,9) ned til kjellergangen (d 0,9)
   const kb = d => GK + (d - 0.9) / 2.0 * (GH - GK);
   trapp({ x0: 4.5, x1: 5.4, dA: 2.9, hA: GH, dB: 0.9, hB: GK, n: 10, opptrinn: false, tM: M.heltre, neser: false });
@@ -344,8 +367,8 @@ export function byggHuset() {
   dor({ lang: 'x', c: 3.5, a0: 3.4, a1: 4.3, y0: 0, h: 2.05, hengsel: 'b', mot: '-', apen: true, navn: 'stuedøra' });
   dor({ lang: 'd', c: 4.475, a0: 2.9, a1: 3.45, y0: 0, h: 1.95, hengsel: 'b', mot: '+', apen: true, navn: 'kjellerdøra' });
   dor({ lang: 'x', c: 7.6, a0: 4.3, a1: 5.15, y0: 0, h: 2.05, hengsel: 'b', mot: '+', type: 'glass', navn: 'terrassedøra' });
-  dor({ lang: 'x', c: 2.4, a0: 1.45, a1: 2.15, y0: GL, h: 2.0, hengsel: 'a', mot: '-', apen: true, navn: 'baderomsdøra' });
-  dor({ lang: 'x', c: 2.4, a0: 3.25, a1: 3.95, y0: GL, h: 2.0, hengsel: 'b', mot: '-', apen: true, navn: 'døra til soverom 3' });
+  dor({ lang: 'd', c: 0.8, a0: BD[0], a1: BD[1], y0: GL, h: 2.0, hengsel: 'b', mot: '-', apen: true, navn: 'baderomsdøra' });
+  dor({ lang: 'x', c: 2.4, a0: KD[0], a1: KD[1], y0: GL, h: 2.0, hengsel: 'b', mot: '-', apen: true, navn: 'kontordøra' });
   dor({ lang: 'x', c: 3.5, a0: 1.6, a1: 2.35, y0: GL, h: 2.0, hengsel: 'a', mot: '+', apen: true, navn: 'døra til soverom 1' });
   dor({ lang: 'x', c: 3.5, a0: 3.55, a1: 4.25, y0: GL, h: 2.0, hengsel: 'b', mot: '+', apen: true, navn: 'døra til soverom 2' });
   dor({ lang: 'x', c: 3.7, a0: 3.6, a1: 4.35, y0: GK, h: 1.95, hengsel: 'b', mot: '+', apen: true, navn: 'boddøra' });
@@ -366,16 +389,16 @@ export function byggHuset() {
   // Kjøkken, stue og soverom 2 har lister i eik/furu; resten hvite
   lister(0, 2.75, 0, 3.45, GH, { tak: 2.4, m: M.furuBeis });                     // kjøkkenet
   lister(2.85, 4.45, 0, 3.45, GH, { tak: 2.4, hopp: ['hoyre'] });                 // entreen
-  lister(4.5, 5.4, 0, 0.9, GH, { hopp: ['bak', 'venstre'] });
+  lister(4.5, 5.4, 0, T0, GH, { hopp: ['bak', 'venstre'] });
   lister(0.32, 5.4, 3.55, 7.5, GH, { tak: 2.4, hopp: ['venstre'], m: M.heltre });  // stua
   lister(0, 0.32, 4.1, 7.5, GH, { tak: 2.4, hopp: ['foran', 'hoyre'], m: M.heltre });
-  lister(0, 4.45, 2.45, 3.45, GL, { hopp: ['hoyre'] });                           // gangen på loftet
-  lister(2.5, 4.4, 0, 2.35, GL, {});                                              // soverom 3
+  lister(0.85, 4.45, 2.45, 3.45, GL, { hopp: ['hoyre'] });                        // gangen på loftet
+  lister(2.5, 4.4, 0, 2.35, GL, {});                                              // kontoret
   lister(0, 3.05, 3.55, 7.5, GL, {});                                             // soverom 1
   lister(3.15, 5.4, 3.55, 7.5, GL, { m: M.furuBeis });                            // soverom 2
   lister(3.05, 5.4, 0, 3.65, GK, { hopp: ['hoyre'] });                            // kjellergangen
   // Bad: blått flisbord nederst, hvite fliser over
-  for (const [x0, x1, d0, d1] of [[0, 2.4, 0, 0.012], [2.388, 2.4, 0, 2.35], [0, 2.4, 2.338, 2.35]]) boks(x0, x1, GL, GL + 0.1, d0, d1, M.badBla, false, false);
+  for (const [x0, x1, d0, d1] of [[0, 2.4, 0, 0.012], [2.388, 2.4, 0, 2.35], [0.75, 2.4, 2.338, 2.35], [0, 0.75, 3.438, 3.45], [0.738, 0.75, 2.35, BD[0] - 0.07], [0.738, 0.75, BD[1] + 0.07, 3.45]]) boks(x0, x1, GL, GL + 0.1, d0, d1, M.badBla, false, false);
 
   // ----- Taket -----
   byggTak();
