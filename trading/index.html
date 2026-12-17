@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f6f1ea">
 <script src="/tema.js"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='6' fill='%23b4643c'/><path d='M8 21l6-6 4 4 7-8' stroke='%23f6f1ea' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="stylesheet" href="css/stil.css?v=27">
+<link rel="stylesheet" href="css/stil.css?v=28">
 </head>
 <body>
 <header class="topp">
@@ -24,7 +24,7 @@
   </button>
 </header>
 
-<div class="marked-rad" role="group" aria-label="Krypto eller aksjer">
+<div class="marked-rad" role="group" aria-label="Krypto, aksjer eller valuta">
   <span class="segment" id="marked-valg"></span>
   <span class="marked-tekst" id="marked-tekst"></span>
 </div>
@@ -40,9 +40,9 @@
 
 <main>
   <div class="melding" id="melding" hidden></div>
-  <div class="kort bare-aksjer" id="aksjer-om" hidden>
-    <h2>Aksjer</h2>
-    <div class="tekst" id="aksjer-om-tekst"></div>
+  <div class="kort bare-annet" id="marked-om" hidden>
+    <h2 id="marked-om-tittel">Aksjer</h2>
+    <div class="tekst" id="marked-om-tekst"></div>
   </div>
 
   <!-- MIN PORTEFØLJE -->
@@ -460,8 +460,8 @@
   Kurser fra Binance sitt åpne API. Papirhandel med fiktive penger, ikke investeringsråd.
 </footer>
 
-<script src="js/motor.js?v=27"></script>
-<script src="js/graf.js?v=27"></script>
-<script src="js/dashbord.js?v=27"></script>
+<script src="js/motor.js?v=28"></script>
+<script src="js/graf.js?v=28"></script>
+<script src="js/dashbord.js?v=28"></script>
 </body>
 </html>

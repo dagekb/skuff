@@ -486,12 +486,14 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Sparing (eieren ba om det 17. desember 2026): fast innskudd i USD hver måned og uttak av en andel av beholdningen ved
   nyttår (også i tapsår), under «Siste 2 år»/«Siste 4 år»/«Siste 6 år»/«År for år» (fra 2018, tallvalget «Med sparing»: verdien ved hvert nyttår)/«Velg periode» og på strategisiden for historikken (localStorage `trading-sparing`, `M.sparing()` med
   `histRel`/`histRefRel`/`delRel`/`delRefRel`). Innskuddene følger kontoens prosentvise utvikling (en forenkling).
-- Aksjer (eieren ba om det 17. desember 2026): bryteren «Krypto | Aksjer» øverst (localStorage `trading-marked`, `?marked=`).
-  Aksjer og krypto blandes aldri: egne filer i `aksjer/historikk/` på datagrenen (`trading/bot/aksjer.js`, døgnlys fra
-  Yahoo Finance justert for utbytte, Equinor som EQNR i USD), eget aksjevalg (`trading-aksjer`), strategiene på døgnlys
-  (`<type>-1d`, `M.strategiIder('aksjer')`, `M.AKSJER`, SPY i stedet for Bitcoin) og bare historikken. Dashbordet skjuler
-  fanene, stjernene og Spol (`body.aksjer .bare-krypto`) og gjør «mynt» om til «aksje» i teksten (`aksjeOrd`).
-  Stooq og Euronext har robotsperre og skal ikke omgås. Se «Aksjer» i `trading/README.md`.
+- Aksjer og valuta (eieren ba om dem 17. desember 2026): bryteren «Krypto | Aksjer | Valuta» øverst (localStorage
+  `trading-marked`, `?marked=`). Markedene blandes aldri: egne filer i `aksjer/historikk/` og `valuta/historikk/` på
+  datagrenen (`trading/bot/aksjer.js [--valuta]`, døgnlys fra Yahoo Finance; aksjene justert for utbytte, Equinor som EQNR
+  i USD), eget valg (`trading-aksjer`, `trading-valuta`), strategiene på døgnlys (`<type>-1d`, `M.strategiIder('aksjer'|'valuta')`,
+  `M.AKSJER`, `M.VALUTAER`; SPY eller euroen i stedet for Bitcoin) og bare historikken. Alt unntatt Equinor skal kunne
+  handles på Binance (eierens krav): aksjene som tokeniserte aksjer (`<ticker>BUSDT`), valutaene mot USDT. Dashbordet
+  skjuler fanene, stjernene og Spol (`body.ikke-krypto .bare-krypto`) og gjør «mynt» om til «aksje»/«valuta» i teksten
+  (`markedOrd`). Stooq og Euronext har robotsperre og skal ikke omgås. Se «Aksjer og valuta» i `trading/README.md`.
 - Papirhandel er ikke investeringsråd: dashbordet skal alltid vise tydelig om det er fiktive eller ekte penger.
 
 ## Huset (skuff.no/huset/)

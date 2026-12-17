@@ -9,24 +9,33 @@
   const sp = new URLSearchParams(location.search);
   const LOKAL = ['localhost', '127.0.0.1'].includes(location.hostname);
   const KILDE = sp.get('kilde') || (LOKAL ? '/trading-data/' : 'https://raw.githubusercontent.com/dagekb/skuff/trading-data/');
-  // Aksjemodus (17. desember 2026): aksjene vises for seg, aldri blandet med kryptoen. Valget huskes i nettleseren,
-  // og ?marked=aksjer|krypto i adressen setter det. Aksjene har bare historikken (aksjer/historikk/ på datagrenen).
+  // Krypto, aksjer eller valuta (17. desember 2026): hvert marked vises for seg, aldri blandet. Valget huskes i nettleseren,
+  // og ?marked=krypto|aksjer|valuta i adressen setter det. Aksjer og valuta har bare historikken (aksjer/historikk/ og
+  // valuta/historikk/ på datagrenen). ANNET: ikke krypto (ingen papirhandel, bare historikken).
   const MARKED_NOKKEL = 'trading-marked';
-  const AKSJER = (() => {
+  const MARKEDER = ['krypto', 'aksjer', 'valuta'];
+  const MARKED = (() => {
     const q = sp.get('marked');
-    try { if (q === 'aksjer' || q === 'krypto') localStorage.setItem(MARKED_NOKKEL, q); return localStorage.getItem(MARKED_NOKKEL) === 'aksjer'; } catch (e) { return q === 'aksjer'; }
+    try {
+      if (MARKEDER.includes(q)) localStorage.setItem(MARKED_NOKKEL, q);
+      const m = localStorage.getItem(MARKED_NOKKEL);
+      return MARKEDER.includes(m) ? m : 'krypto';
+    } catch (e) { return MARKEDER.includes(q) ? q : 'krypto'; }
   })();
-  const HIST = (AKSJER ? 'aksjer/' : '') + 'historikk/';
+  const ANNET = MARKED !== 'krypto';
+  const VALUTA = MARKED === 'valuta';
+  const LISTE = VALUTA ? M.VALUTAER : M.AKSJER;
+  const HIST = (ANNET ? MARKED + '/' : '') + 'historikk/';
   const NAVN = {
     BTC: 'Bitcoin', ETH: 'Ethereum', XRP: 'XRP', BNB: 'BNB', SOL: 'Solana', ETC: 'Ethereum Classic', ADA: 'Cardano', DOGE: 'Dogecoin',
     LTC: 'Litecoin', TRX: 'Tron', LINK: 'Chainlink', AVAX: 'Avalanche', DOT: 'Polkadot', BCH: 'Bitcoin Cash', XLM: 'Stellar'
   };
   const SELV_NOKKEL = 'trading-selv';
   const AKTIVE_NOKKEL = 'trading-aktive';
-  const MYNT_NOKKEL = AKSJER ? 'trading-aksjer' : 'trading-mynter';
+  const MYNT_NOKKEL = ANNET ? 'trading-' + MARKED : 'trading-mynter';
   const PERIODER = [90, 180, 365];
   const IV_NAVN = { '15m': '15 min', '1h': '1 time', '4h': '4 timer', '1d': '1 døgn' };
-  for (const a of M.AKSJER) NAVN[M.basis(a.sym)] = NAVN[M.basis(a.sym)] || a.navn;
+  if (ANNET) for (const a of LISTE) NAVN[M.basis(a.sym)] = a.navn;
   const STIL_NAVN = { dag: 'Korte handler', trend: 'Følger trenden' };
   const PARAM_NAVN = {
     emaRask: 'Rask EMA (lys)', emaSakte: 'Langsom EMA (lys)', emaTrend: 'Trend-EMA (lys)', rsiLengde: 'RSI-lengde (lys)',
@@ -53,7 +62,7 @@
   const G = {
     tilstand: null, handler: {}, kurve: null, cfg: M.medStandard({}), cfgFil: null, live: {}, filtre: {},
     oversikt: null, detaljer: {}, periode: 0, kursMynt: null, selvMynt: null, grafer: {}, lysCache: {}, fane: 'oversikt',
-    liste: { periode: AKSJER ? '6aar' : '365', intervall: 'alle', vis: 'alle', mynt: 'alle', sorter: 'avkastning', retning: -1, tall: 'avkastning', aarSorter: 'hele', aarRetning: -1, fra: null, til: null },
+    liste: { periode: ANNET ? '6aar' : '365', intervall: 'alle', vis: 'alle', mynt: 'alle', sorter: 'avkastning', retning: -1, tall: 'avkastning', aarSorter: 'hele', aarRetning: -1, fra: null, til: null },
     aar: null, dagerH: null, dagerLaster: null, periodeRes: null, myntH: null, myntLaster: null,
     detalj: { id: null, periode: null, mynt: null, vis: 150 },
     handlerValg: 'aktive', testValg: null, gammelTilstand: false
@@ -111,9 +120,9 @@
   function tallTekst(v) { return typeof v === 'number' ? String(+v.toPrecision(6)).replace('.', ',') : String(v); }
   const basis = s => M.basis(s);
   const navn = s => NAVN[basis(s)] || basis(s);
-  function mynter() { return AKSJER ? M.AKSJER.map(a => a.sym) : (G.cfg && G.cfg.mynter) || M.STANDARD.mynter; }
+  function mynter() { return ANNET ? LISTE.map(a => a.sym) : (G.cfg && G.cfg.mynter) || M.STANDARD.mynter; }
   // Strategiene i valgt marked: kryptostrategiene, eller alle typene på døgnlys for aksjene.
-  const ider = () => (AKSJER ? M.strategiIder('aksjer') : M.strategiIder());
+  const ider = () => (ANNET ? M.strategiIder(MARKED) : M.strategiIder());
   function strat(id) { return M.lagStrategi(id, G.cfg.overstyr); }
   function stratNavn(id) { const s = M.lagStrategi(id); return s ? `${s.navn} · ${IV_NAVN[s.intervall]}` : id; }
   function profitt(s) { return s.handler ? (ok(s.profittfaktor) ? nf(2).format(s.profittfaktor) : (s.vunnet ? '∞' : '–')) : '–'; }
@@ -212,7 +221,7 @@
     localStorage.setItem(AKTIVE_NOKKEL, JSON.stringify(ider().filter(x => a.has(x))));
   }
   function stjerne(id, vedEndring) {
-    if (AKSJER) return el('span', 'stjerne-plass');   // aksjene har ingen papirhandel å aktivere strategier i
+    if (ANNET) return el('span', 'stjerne-plass');   // aksjene har ingen papirhandel å aktivere strategier i
     const pa = aktive().includes(id);
     const b = el('button', 'stjerne' + (pa ? ' pa' : ''), pa ? '★' : '☆');
     b.type = 'button';
@@ -296,7 +305,7 @@
     fire.type = 'button';
     fire.addEventListener('click', () => { settValgteMynter(['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'BNBUSDT']); tegnFane(); });
     knapper.append(alle);
-    if (!AKSJER) knapper.append(fire);
+    if (!ANNET) knapper.append(fire);
     b.append(knapper);
     if (meldBoks) melding(meldBoks, '');
   }
@@ -362,7 +371,7 @@
   }
 
   async function hentLive() {
-    if (AKSJER) return;
+    if (ANNET) return;
     try {
       const syms = mynter();
       const d = await hentJson(BINANCE + 'ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(syms)), 'no-store');
@@ -373,7 +382,7 @@
   }
 
   async function hentFiltre() {
-    if (AKSJER || Object.keys(G.filtre).length) return G.filtre;
+    if (ANNET || Object.keys(G.filtre).length) return G.filtre;
     try {
       const d = await hentJson(BINANCE + 'exchangeInfo?symbols=' + encodeURIComponent(JSON.stringify(mynter())), 'default');
       for (const s of d.symbols) {
@@ -726,7 +735,7 @@
   // Strategier: «periode» (velg selv) eller en fast periode. Strategisiden: «hist» (siden 2018), «valgt» eller en fast.
   const erPeriode = p => p === 'periode' || fast(p);
   const erHist = p => p === 'hist' || p === 'valgt' || fast(p);
-  const PERIODE_VALG = () => [...(AKSJER ? [] : [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`])]), ...FASTE_VALG(), ['aar', 'År for år'], ['periode', 'Velg periode']];
+  const PERIODE_VALG = () => [...(ANNET ? [] : [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`])]), ...FASTE_VALG(), ['aar', 'År for år'], ['periode', 'Velg periode']];
   const DAG_MS = 864e5;
   function isoDag(t) { return new Date(t).toISOString().slice(0, 10); }
   function fraIso(d) { return Date.parse(d + 'T00:00:00Z'); }
@@ -1258,8 +1267,8 @@
     knapp.textContent = pa ? '★ Aktiv i porteføljen' : '☆ Aktiver';
     knapp.setAttribute('aria-pressed', String(pa));
     knapp.classList.toggle('pa', pa);
-    if (AKSJER && !erHist(D.periode)) D.periode = '6aar';
-    const pValg = AKSJER ? [] : [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`])];
+    if (ANNET && !erHist(D.periode)) D.periode = '6aar';
+    const pValg = ANNET ? [] : [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`])];
     if (G.aar) pValg.push(...FASTE_VALG(), ['hist', 'Siden 2018'], ['valgt', 'Velg periode']);
     segment($('#s-periode'), pValg, D.periode, v => { D.periode = String(v); D.vis = 150; visDetalj(); });
     const hist = erHist(D.periode);
@@ -1279,7 +1288,7 @@
     const fk = $('#s-forklaring');
     fk.textContent = '';
     const ul = el('ul');
-    for (const l of M.forklaring(st)) ul.append(el('li', null, l));
+    for (const l of M.forklaring(st, MARKED)) ul.append(el('li', null, l));
     fk.append(ul);
     const std = M.lagStrategi(id);
     tabell($('#tab-s-param'), [
@@ -2159,7 +2168,7 @@
         `«Resultat» gjelder ${usd(start, 0)} som sto inne hele perioden. Med sparing kommer de fleste pengene inn sent og er bare med på de siste årene, så gevinsten i prosent av det som er satt inn blir lavere, særlig når de beste årene kom tidlig. ` +
         `«Per år med sparing» er avkastningen per år på pengene fra den dagen de ble satt inn, og kan sammenlignes med «Snitt per år». ${histMerknad()}`);
     } else detaljGraf(HS ? M.delKurve(HS, id, syms, v.a, b, 800) : M.periodeKurve(H, id, v.a, v.b), start, `${periodeTekst(v)} med ${usd(start, 0)} fiktive penger ved starten${dineDel}. ${histMerknad()}`);
-    if (!AKSJER) spolHist(id, H, v);
+    if (!ANNET) spolHist(id, H, v);
     detaljBev(id, H, v, b, P0);
     const r = $('#s-velg-periode');
     if (r) r.hidden = D.periode !== 'valgt';
@@ -2671,8 +2680,8 @@
       if (id !== G.detalj.id) { G.detalj = { id, periode: G.liste.periode, mynt: null, vis: 150 }; window.scrollTo(0, 0); }
     }
     G.fane = ['oversikt', 'strategier', 'strategi', 'handler', 'test', 'selv', 'om'].includes(fane) ? fane : 'oversikt';
-    if (AKSJER && G.fane !== 'strategi') G.fane = 'strategier';
-    $('#aksjer-om').hidden = !(AKSJER && G.fane === 'strategier');
+    if (ANNET && G.fane !== 'strategi') G.fane = 'strategier';
+    $('#marked-om').hidden = !(ANNET && G.fane === 'strategier');
     for (const s of document.querySelectorAll('.fane')) s.hidden = s.id !== 'fane-' + G.fane;
     const nav = G.fane === 'strategi' ? 'strategier' : G.fane;
     for (const a of document.querySelectorAll('.faner a')) {
@@ -2696,7 +2705,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 27;
+  const MOTOR_VERSJON = 28;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');
@@ -2771,55 +2780,76 @@
     if (document.hidden) return;
     const jobber = [hentLive()];
     if (alt || Date.now() - sistBot > 120000) { jobber.push(lastBot()); sistBot = Date.now(); }
-    if (alt || Date.now() - sistOversikt > 1800000) { jobber.push(AKSJER ? null : lastOversikt(), lastAar()); sistOversikt = Date.now(); }
+    if (alt || Date.now() - sistOversikt > 1800000) { jobber.push(ANNET ? null : lastOversikt(), lastAar()); sistOversikt = Date.now(); }
     await Promise.all(jobber);
     // Ikke tegn testen eller siden for en strategi på nytt hele tiden (der er det tunge grafer og lange tabeller).
     // Historikken endres bare én gang i døgnet, så tabellene for år og valgt periode tegnes ikke på nytt.
     if (G.fane !== 'test' && G.fane !== 'strategi' && !(G.fane === 'strategier' && (G.liste.periode === 'aar' || erPeriode(G.liste.periode)))) tegnFane();
   }
 
-  // ---------- Krypto eller aksjer ----------
+  // ---------- Krypto, aksjer eller valuta ----------
 
-  // Ord om mynter blir ord om aksjer, og Bitcoin (markedsfilteret) blir S&P 500. Gjelder all tekst under <main> i aksjemodus,
-  // også det som tegnes senere (MutationObserver), så resten av dashbordet kan skrive som før. «Myntkast» er et navn og står.
-  const MYNT_ORD = { '': 'ksje', en: 'ksjen', ene: 'ksjene', er: 'ksjer', ens: 'ksjens', enes: 'ksjenes' };
-  function aksjeOrd(t) {
-    return t.replace(/\b([Mm])ynt(enes|ens|ene|en|er)?\b/g, (x, m, e) => (m === 'M' ? 'A' : 'a') + MYNT_ORD[e || ''])
-      .replace(/\bBitcoin\b/g, 'S&P 500').replace(/\b(kom|var ikke|ikke) på Binance\b/g, '$1 på børs');
+  // Ord om mynter blir ord om aksjer eller valutaer, og Bitcoin (markedsfilteret) blir S&P 500 eller euroen. Gjelder all
+  // tekst under <main> utenom kryptoen, også det som tegnes senere (MutationObserver), så resten av dashbordet kan skrive
+  // som før. «Myntkast» er et navn og står.
+  const MYNT_ORD = VALUTA
+    ? { '': 'valuta', en: 'valutaen', ene: 'valutaene', er: 'valutaer', ens: 'valutaens', enes: 'valutaenes' }
+    : { '': 'aksje', en: 'aksjen', ene: 'aksjene', er: 'aksjer', ens: 'aksjens', enes: 'aksjenes' };
+  function markedOrd(t) {
+    return t.replace(/\b([Mm])ynt(enes|ens|ene|en|er)?\b/g, (x, m, e) => { const o = MYNT_ORD[e || '']; return m === 'M' ? o[0].toUpperCase() + o.slice(1) : o; })
+      .replace(/\bBitcoin\b/g, VALUTA ? 'euroen' : 'S&P 500').replace(/\b(kom|var ikke|ikke) på Binance\b/g, VALUTA ? '$1 med' : '$1 på børs');
   }
   function oversettNode(n) {
-    if (n.nodeType === 3) { const t = aksjeOrd(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; return; }
+    if (n.nodeType === 3) { const t = markedOrd(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; return; }
     if (n.nodeType !== 1 || n.tagName === 'SCRIPT') return;
-    for (const a of ['title', 'aria-label']) { const v = n.getAttribute(a); if (v) { const t = aksjeOrd(v); if (t !== v) n.setAttribute(a, t); } }
+    for (const a of ['title', 'aria-label']) { const v = n.getAttribute(a); if (v) { const t = markedOrd(v); if (t !== v) n.setAttribute(a, t); } }
     for (const c of n.childNodes) oversettNode(c);
   }
   function oppsettMarked() {
-    segment($('#marked-valg'), [['krypto', 'Krypto'], ['aksjer', 'Aksjer']], AKSJER ? 'aksjer' : 'krypto', v => {
-      if ((v === 'aksjer') === AKSJER) return;
-      location.replace(location.pathname + '?marked=' + v + (v === 'aksjer' ? '#strategier' : '#oversikt'));
+    segment($('#marked-valg'), [['krypto', 'Krypto'], ['aksjer', 'Aksjer'], ['valuta', 'Valuta']], MARKED, v => {
+      if (v === MARKED) return;
+      location.replace(location.pathname + '?marked=' + v + (v === 'krypto' ? '#oversikt' : '#strategier'));
     });
-    $('#marked-tekst').textContent = AKSJER ? 'Equinor og tolv store amerikanske aksjer, døgnkurser siden 2018' : `${mynter().length} mynter på Binance`;
-    if (!AKSJER) return;
-    document.body.classList.add('aksjer');
-    document.title = 'Aksjer – Trading – skuff';
+    $('#marked-tekst').textContent = VALUTA ? `${LISTE.length} valutaer mot dollar, døgnkurser siden 2018`
+      : ANNET ? 'Equinor og tolv store amerikanske aksjer, døgnkurser siden 2018' : `${mynter().length} mynter på Binance`;
+    if (!ANNET) return;
+    document.body.classList.add('ikke-krypto');
+    const ord = VALUTA ? 'valutaene' : 'aksjene';
+    document.title = `${VALUTA ? 'Valuta' : 'Aksjer'} – Trading – skuff`;
     $('#modus-merke').textContent = 'Historikk · fiktive penger';
-    $('#bunn-tekst').textContent = 'Aksjekurser fra Yahoo Finance (døgnlys, justert for utbytte og splitt). Fiktive penger, ikke investeringsråd.';
-    $('#strategier-under').textContent = 'Hver strategi starter med 1 000 fiktive USD og handler alle aksjene fra én konto, med gebyrer. ' +
+    $('#bunn-tekst').textContent = VALUTA
+      ? 'Valutakurser fra Yahoo Finance (døgnlys). Alle valutaene kan handles mot USDT på Binance. Fiktive penger, ikke investeringsråd.'
+      : 'Aksjekurser fra Yahoo Finance (døgnlys, justert for utbytte og splitt). Fiktive penger, ikke investeringsråd.';
+    $('#strategier-under').textContent = `Hver strategi starter med 1 000 fiktive USD og handler alle ${ord} fra én konto, med gebyrer. ` +
       'Velg en periode fra 2018 til i dag, eller «År for år». Trykk på navnet for å se hvordan den har handlet.';
-    const om = $('#aksjer-om-tekst');
+    $('#marked-om-tittel').textContent = VALUTA ? 'Valuta' : 'Aksjer';
+    const om = $('#marked-om-tekst');
     om.textContent = '';
     const p = t => om.append(el('p', null, t));
-    const amerikanske = M.AKSJER.filter(a => a.binance);
-    p(`${M.AKSJER.map(a => a.navn).join(', ')}, fra 1. januar 2018 til i dag. Hver strategi starter med 1 000 fiktive USD. ` +
-      'Her er det bare historikken (ingen papirhandel), og aksjene blandes aldri med kryptoen.');
-    p('Kursene er døgnlys fra Yahoo Finance, justert for utbytte og splitt: utbyttet regnes som kjøpt inn igjen i aksjen, så kjøp og hold ' +
-      'tar med utbyttet. Equinor er EQNR på New York-børsen, altså samme selskap i USD, så endringer i kronekursen er med.');
-    p('Strategiene er de samme som for krypto, men på døgnlys: ett lys er én handelsdag, så de ser seks ganger så langt tilbake i tid som på 4-timerslys. ' +
-      'Markedsfilteret (BTC for kryptoen) er S&P 500-fondet SPY. Ingenting er tilpasset aksjene. Gebyret er det samme som for krypto ' +
-      '(0,1 % per handel og litt slure), som hos Binance. Hos en norsk nettmegler er kurtasjen en annen.');
-    p(`Binance har 122 tokeniserte aksjer som handles døgnet rundt som krypto (navnet slutter på «B», f.eks. AAPLBUSDT). ` +
-      `${amerikanske.length} av aksjene her finnes der (${amerikanske.map(a => a.binance).join(', ')}), ikke Equinor. ` +
-      'Kursene på Binance starter i juni 2026, så historikken bruker kursene fra børsen.');
+    if (VALUTA) {
+      p(`${LISTE.map(a => `${a.navn} (${a.ticker})`).join(', ')}, fra 1. januar 2018 til i dag, målt i dollar. Hver strategi starter med 1 000 fiktive USD. ` +
+        'Her er det bare historikken (ingen papirhandel), og valutaene blandes aldri med kryptoen eller aksjene.');
+      p('Dette er alle de ekte valutaene som kan handles mot USDT på Binance nå (desember 2026). Euroen handles som EURUSDT. De andre har ' +
+        'Binance bare omvendt (USDTTRY osv.), så der kjøper man valutaen ved å selge USDT. Pund, australske dollar, rubel, zloty og flere står som stengt på Binance og er ikke med. ' +
+        `Kursene på Binance starter sent (${LISTE.map(a => `${a.ticker} ${a.binanceFra}`).join(', ')}), så historikken bruker de offisielle valutakursene fra Yahoo Finance. ` +
+        'På Binance kan kursen avvike litt, mest for argentinske pesos.');
+      p('Strategiene er de samme som for krypto, men på døgnlys: ett lys er én handelsdag. Markedsfilteret (BTC for kryptoen) er euroen mot dollar, ' +
+        'altså om dollaren er svak. Yahoo har ikke omsetning for valutaer, så strategiene som ser på volum (som Utbrudd og OBV), handler aldri. ' +
+        'Ingenting er tilpasset valutaene. Gebyret er det samme som for krypto (0,1 % per handel og litt slure).');
+      p('Mange av disse valutaene har falt mye mot dollaren siden 2018 (særlig lira og peso), så kjøp og hold taper. Renten man ville fått i valutaen, er ikke med.');
+    } else {
+      const amerikanske = LISTE.filter(a => a.binance);
+      p(`${LISTE.map(a => a.navn).join(', ')}, fra 1. januar 2018 til i dag. Hver strategi starter med 1 000 fiktive USD. ` +
+        'Her er det bare historikken (ingen papirhandel), og aksjene blandes aldri med kryptoen eller valutaene.');
+      p('Kursene er døgnlys fra Yahoo Finance, justert for utbytte og splitt: utbyttet regnes som kjøpt inn igjen i aksjen, så kjøp og hold ' +
+        'tar med utbyttet. Equinor er EQNR på New York-børsen, altså samme selskap i USD, så endringer i kronekursen er med.');
+      p('Strategiene er de samme som for krypto, men på døgnlys: ett lys er én handelsdag, så de ser seks ganger så langt tilbake i tid som på 4-timerslys. ' +
+        'Markedsfilteret (BTC for kryptoen) er S&P 500-fondet SPY. Ingenting er tilpasset aksjene. Gebyret er det samme som for krypto ' +
+        '(0,1 % per handel og litt slure), som hos Binance. Hos en norsk nettmegler er kurtasjen en annen.');
+      p(`Binance har 122 tokeniserte aksjer som handles døgnet rundt som krypto (navnet slutter på «B», f.eks. AAPLBUSDT). ` +
+        `Alle aksjene her unntatt Equinor kan handles der (${amerikanske.map(a => a.binance).join(', ')}). ` +
+        'Kursene på Binance starter i juni 2026, så historikken bruker kursene fra børsen.');
+    }
     oversettNode(document.querySelector('main'));
     new MutationObserver(ms => {
       for (const m of ms) {
@@ -2834,7 +2864,7 @@
     lyttere();
     if (M.VERSJON !== MOTOR_VERSJON) visFeil(new Error('Gammel motor.js'));
     try {
-      await Promise.all([lastBot(), hentLive(), AKSJER ? null : lastOversikt(), lastAar()]);
+      await Promise.all([lastBot(), hentLive(), ANNET ? null : lastOversikt(), lastAar()]);
       sistBot = sistOversikt = Date.now();
       fyllTestSkjema(G.cfg);
     } catch (e) { visFeil(e); }

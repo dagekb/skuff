@@ -107,6 +107,13 @@ jobs:
           TVING: ${{ inputs.backtest && '--tving' || '' }}
         run: node trading/bot/aksjer.js ../data $TVING
 
+      # Valutaene som kan handles mot USDT på Binance (døgnlys fra Yahoo Finance, egen historikk i valuta/historikk/).
+      - name: Valutaene siden 2018
+        continue-on-error: true
+        env:
+          TVING: ${{ inputs.backtest && '--tving' || '' }}
+        run: node trading/bot/aksjer.js ../data --valuta $TVING
+
       - name: Lagre kursene
         if: steps.hist.outputs.kjor == 'ja'
         uses: actions/cache/save@v4

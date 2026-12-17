@@ -484,3 +484,15 @@ test('aksjene: historikken regnes med aksjen som nøkkel og SPY som marked', asy
   const H = JSON.parse(fs.readFileSync(path.join(mappe, 'aksjer', 'historikk', 'dager.json')));
   assert.ok(Object.values(H.ref).every(r => r.every(x => x != null)), 'kursen skal fylles inn i helgene');
 });
+
+test('valutaene: omvendte kurser snus, feilkurser tas bort, og alle kan handles på Binance', async () => {
+  const { utenFeilkurser, dagFor } = require('./aksjer.js');
+  assert.ok(M.VALUTAER.every(v => v.binance && (v.omvendt ? v.binance === 'USDT' + v.ticker : v.binance === v.ticker + 'USDT')));
+  assert.ok(M.AKSJER.every(a => a.ticker === 'EQNR' || a.binance === a.ticker + 'BUSDT'), 'alt unntatt Equinor skal kunne handles på Binance');
+  assert.ok(M.VALUTAER.some(v => v.sym === M.VALUTA_MARKED));
+  const r = [[1, 0, 0, 0, 18.2], [2, 0, 0, 0, 14.86], [3, 0, 0, 0, 18.17], [4, 0, 0, 0, 9], [5, 0, 0, 0, 9.1]];
+  assert.deepStrictEqual(utenFeilkurser(r).map(x => x[0]), [1, 3, 4, 5]);   // devalueringen (dag 4) står
+  assert.strictEqual(dagFor(Date.UTC(2026, 11, 17, 14, 30) / 1000, 'America/New_York'), Date.UTC(2026, 11, 17));
+  assert.strictEqual(dagFor(Date.UTC(2026, 6, 16, 23, 0) / 1000, 'Europe/London'), Date.UTC(2026, 6, 17));
+  assert.ok(M.forklaring(M.lagStrategi('egen-v1-1d'), 'valuta').join(' ').includes('euroen'));
+});

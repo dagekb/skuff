@@ -190,12 +190,13 @@ Resultater 2018 til desember 2026 med de fire første myntene (kjøp og hold av 
   90–100 %. Totalt tjente 27 av 75 penger, og bare egen v1 slo kjøp og hold.
 - Også her er det mange strategier og ett marked. At noe har virket i 2018–2026, er ingen garanti for at det virker videre.
 
-## Aksjer (egen modus, 17. desember 2026)
+## Aksjer og valuta (egne moduser, 17. desember 2026)
 
-Bryteren **Krypto | Aksjer** øverst på dashbordet bytter mellom kryptoen og aksjene. De blandes aldri: aksjene har egne
-filer (`aksjer/historikk/` på datagrenen), eget aksjevalg (localStorage `trading-aksjer`) og bare historikken
-(Siste 2/4/6 år, År for år, Velg periode, Siden 2018, Alle bevegelser og sparing). Ingen papirhandel, Spol eller Handle selv.
-Valget huskes i `trading-marked`, og `?marked=aksjer` eller `?marked=krypto` i adressen setter det.
+Bryteren **Krypto | Aksjer | Valuta** øverst på dashbordet bytter marked. De blandes aldri: aksjene og valutaene har egne
+filer (`aksjer/historikk/` og `valuta/historikk/` på datagrenen), eget valg (localStorage `trading-aksjer`, `trading-valuta`)
+og bare historikken (Siste 2/4/6 år, År for år, Velg periode, Siden 2018, Alle bevegelser og sparing). Ingen papirhandel,
+Spol eller Handle selv. Valget huskes i `trading-marked`, og `?marked=krypto|aksjer|valuta` i adressen setter det.
+Alt unntatt Equinor kan handles på Binance (eierens krav), og testene sjekker det.
 
 - Aksjene: Equinor, Apple, Microsoft, Nvidia, Amazon, Alphabet, Meta, Tesla, Netflix, Coinbase, Strategy (MicroStrategy),
   S&P 500-fondet SPY og Nasdaq 100-fondet QQQ (`AKSJER` i motor.js). Nøkkelen i motoren er `<ticker>USDT` (motoren slår
@@ -211,8 +212,19 @@ Valget huskes i `trading-marked`, og `?marked=aksjer` eller `?marked=krypto` i a
   forklaringene tar ut resultatene fra kryptoforskningen. Samme gebyr og slure som for kryptoen.
 - `node trading/bot/aksjer.js <datamappe> [--tving]` henter kursene og kjører `historikk.js` med aksjene (ca. 20 sekunder).
   Arbeidsflyten kjører den én gang i døgnet. Helger og helligdager får forrige kurs (`fyllRef`).
-- På dashbordet gjøres ord om mynter til ord om aksjer, og «Bitcoin» til «S&P 500», i all tekst under `<main>`
-  (`aksjeOrd`, med en MutationObserver).
+- Valutaene (`VALUTAER` i motor.js): alle de ekte valutaene som kunne handles mot USDT på Binance i desember 2026:
+  euro (EURUSDT), og omvendt (USDT<valuta>, man kjøper valutaen ved å selge USDT) tyrkisk lira, brasiliansk real,
+  sørafrikansk rand, argentinsk peso, meksikansk peso, colombiansk peso, indonesisk rupiah, kasakhstansk tenge og
+  thailandsk baht. Pund, australske dollar, rubel, zloty, rumenske lei, tsjekkiske kroner, hryvnia og naira står som
+  stengt (BREAK) og er ikke med. Kursene på Binance starter 2019–2026, så historikken bruker de offisielle kursene fra
+  Yahoo (`EURUSD=X`, `TRY=X` …, de omvendte snus til valutaens pris i USD). På Binance kan kursen avvike, mest for
+  argentinske pesos. Markedsfilteret er euroen (svak dollar). Yahoo har ikke omsetning for valuta, så strategiene som
+  ser på volum, handler aldri. Enkeltdager som avviker over 10 % fra begge naboene (feil hos Yahoo, f.eks. rand
+  15. november 2024) tas bort, bare for valutaene. `node trading/bot/aksjer.js <datamappe> --valuta`.
+  Første kjøring: kjøp og hold −35 % (2018 til i dag), egen v5 (short når euroen er svak) +64 %, nesten alle andre
+  rundt null eller i minus.
+- På dashbordet gjøres ord om mynter til ord om aksjer eller valutaer, og «Bitcoin» til «S&P 500» eller «euroen», i all
+  tekst under `<main>` (`markedOrd`, med en MutationObserver).
 - Første kjøring (17. desember 2026), 2018 til i dag med alle 13 i én konto: kjøp og hold (likt i hver) ga +630 %, mest
   på grunn av Nvidia, Tesla og MicroStrategy. Beste strategi var egen v1 med +267 % (største fall 24 %), deretter gullkorset
   (+228 %) og Skilpadde (+227 %). Myntkastet ga +113 %. Ingen av strategiene slo kjøp og hold.

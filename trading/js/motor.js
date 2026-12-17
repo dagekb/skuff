@@ -32,6 +32,23 @@
     { sym: 'QQQUSDT', ticker: 'QQQ', navn: 'Nasdaq 100-fondet QQQ', binance: 'QQQBUSDT' }
   ];
   const AKSJE_MARKED = 'SPYUSDT';
+  // Valutaene (eieren ba om dem 17. desember 2026): ekte valutaer som kan handles mot USDT på Binance. Der Binance har
+  // paret omvendt (USDTTRY), kjøper man valutaen ved å selge USDT. sym er nøkkelen i motoren (valutaens pris i USD, som
+  // <valuta>USDT), yahoo er kursen som brukes til historikken (omvendt: USD i valutaen, så prisen er 1 / kursen).
+  // Euroen er markedsfilteret (en svak dollar) der strategiene ellers ser på Bitcoin.
+  const VALUTAER = [
+    { sym: 'EURUSDT', ticker: 'EUR', yahoo: 'EURUSD=X', navn: 'Euro', binance: 'EURUSDT', binanceFra: 'januar 2020' },
+    { sym: 'TRYUSDT', ticker: 'TRY', yahoo: 'TRY=X', omvendt: true, navn: 'Tyrkisk lira', binance: 'USDTTRY', binanceFra: 'desember 2019' },
+    { sym: 'BRLUSDT', ticker: 'BRL', yahoo: 'BRL=X', omvendt: true, navn: 'Brasiliansk real', binance: 'USDTBRL', binanceFra: 'oktober 2020' },
+    { sym: 'ZARUSDT', ticker: 'ZAR', yahoo: 'ZAR=X', omvendt: true, navn: 'Sørafrikansk rand', binance: 'USDTZAR', binanceFra: 'mars 2020' },
+    { sym: 'ARSUSDT', ticker: 'ARS', yahoo: 'ARS=X', omvendt: true, navn: 'Argentinsk peso', binance: 'USDTARS', binanceFra: 'april 2023' },
+    { sym: 'MXNUSDT', ticker: 'MXN', yahoo: 'MXN=X', omvendt: true, navn: 'Meksikansk peso', binance: 'USDTMXN', binanceFra: 'april 2024' },
+    { sym: 'COPUSDT', ticker: 'COP', yahoo: 'COP=X', omvendt: true, navn: 'Colombiansk peso', binance: 'USDTCOP', binanceFra: 'juni 2024' },
+    { sym: 'IDRUSDT', ticker: 'IDR', yahoo: 'IDR=X', omvendt: true, navn: 'Indonesisk rupiah', binance: 'USDTIDR', binanceFra: 'november 2025' },
+    { sym: 'KZTUSDT', ticker: 'KZT', yahoo: 'KZT=X', omvendt: true, navn: 'Kasakhstansk tenge', binance: 'USDTKZT', binanceFra: 'mai 2026' },
+    { sym: 'THBUSDT', ticker: 'THB', yahoo: 'THB=X', omvendt: true, navn: 'Thailandsk baht', binance: 'USDTTHB', binanceFra: 'oktober 2026' }
+  ];
+  const VALUTA_MARKED = 'EURUSDT';
 
   // Standardverdier. innstillinger.json overstyrer det som står der.
   const STANDARD = {
@@ -1021,7 +1038,7 @@
   // marked 'aksjer': alle typene på døgnlys (id <type>-1d). Ellers kryptostrategiene.
   function strategiIder(marked) {
     const ut = [];
-    if (marked === 'aksjer') { for (const f of Object.keys(FAMILIER)) ut.push(`${f}-1d`); return ut; }
+    if (marked === 'aksjer' || marked === 'valuta') { for (const f of Object.keys(FAMILIER)) ut.push(`${f}-1d`); return ut; }
     for (const [f, d] of Object.entries(FAMILIER)) for (const iv of d.intervaller || INTERVALLER) if (!FJERNET.has(`${f}-${iv}`)) ut.push(`${f}-${iv}`);
     return ut;
   }
@@ -1047,9 +1064,10 @@
   }
   function alleStrategier(cfg) { return strategiIder().map(id => lagStrategi(id, cfg && cfg.overstyr)); }
 
-  function forklaring(strat) {
+  // marked: 'aksjer' eller 'valuta' for døgnlysene (standard aksjer).
+  function forklaring(strat, marked) {
     const f = FAMILIER[strat.familie], p = strat.param, dogn = strat.intervall === '1d';
-    const ut = dogn ? forklaringDogn(f, p) : f.forklaring(p).slice();
+    const ut = dogn ? forklaringDogn(f, p, marked === 'valuta') : f.forklaring(p).slice();
     ut.push(`Stopp-tap ${tall(p.stoppAtr, 1)} × ATR under kjøpet${strat.familie === 'supertrend' ? ' (eller på Supertrend-linjen)' : ''}.`);
     if (p.malAtr > 0) ut.push(`Kursmål ${tall(p.malAtr, 1)} × ATR over kjøpet.`);
     if (p.trailStartR > 0 && p.trailAtr > 0) ut.push(`Når gevinsten er like stor som risikoen, flyttes stoppen til «gevinst etter gebyr» og følger så ${tall(p.trailAtr, 1)} × ATR under toppen.`);
@@ -1060,14 +1078,17 @@
 
   // Aksjene (døgnlys): ett lys er én handelsdag. Tidsangivelsene for 4-timerslys tas bort, Bitcoin blir S&P 500 (SPY),
   // og resultatene fra kryptoforskningen (linjer med «+N %») tas ut, siden de ikke gjelder aksjene.
-  function forklaringDogn(f, p) {
+  function forklaringDogn(f, p, valuta) {
     const linjer = f.forklaring1d ? f.forklaring1d(p) : f.forklaring(p)
       .filter(l => !/[+−-]\d[\d  ]*(,\d+)? %/.test(l) && !/^(Utviklet|Prøvd|Laget for|Laget etter)/.test(l))
       .map(l => l.replace(/ \((ca\. )?\d+ døgn\)/g, '').replace(/, ca\. \d+ døgn/g, '').replace(/(\d+) døgn/g, (x, n) => `${n * 6} handelsdager`).replace(/(\d+) timer\b/g, (x, n) => `${n / 4} døgn`)
         .replace(/\blysene\b/g, 'handelsdagene').replace(/\bper lys\b/g, 'per handelsdag').replace(/(\d+) lys\b/g, '$1 handelsdager')
-        .replace(/\bBitcoin\b/g, 'S&P 500 (SPY)'));
-    return ['Laget for krypto på 4-timerslys. Her brukes de samme reglene på døgnlys for aksjene (ett lys er én handelsdag), ' +
-      'med S&P 500-fondet SPY som markedsfilter i stedet for BTC. Reglene er ikke tilpasset aksjene.', ...linjer];
+        .replace(/\bBitcoin\b/g, valuta ? 'euroen (EUR)' : 'S&P 500 (SPY)'));
+    return [valuta
+      ? 'Laget for krypto på 4-timerslys. Her brukes de samme reglene på døgnlys for valutaene (ett lys er én handelsdag), ' +
+        'med euroen (EUR mot USD) som markedsfilter i stedet for BTC. Reglene er ikke tilpasset valutaene.'
+      : 'Laget for krypto på 4-timerslys. Her brukes de samme reglene på døgnlys for aksjene (ett lys er én handelsdag), ' +
+        'med S&P 500-fondet SPY som markedsfilter i stedet for BTC. Reglene er ikke tilpasset aksjene.', ...linjer];
   }
 
   // alle: lysene for alle myntene i samme intervall ({ BTCUSDT: [...], ... }), for strategier som ser på hele markedet.
@@ -1790,11 +1811,11 @@
   return {
     soloStrategi, soloSerie, delRefFaktor, delStat, delKurve, sparing, internrente, histRel, histRefRel, delRel, delRefRel,
     histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag, pakkUt,
-    STANDARD, INTERVALL_MS, INTERVALLER, AKSJER, AKSJE_MARKED, FAMILIER, medStandard, flett, basis, osloDato,
+    STANDARD, INTERVALL_MS, INTERVALLER, AKSJER, AKSJE_MARKED, VALUTAER, VALUTA_MARKED, FAMILIER, medStandard, flett, basis, osloDato,
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 27,
+    VERSJON: 28,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg, simulerShort, simulerDekk, lukkFyll,
     nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente,
