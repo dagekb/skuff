@@ -63,10 +63,26 @@
     tilstand: null, handler: {}, kurve: null, cfg: M.medStandard({}), cfgFil: null, live: {}, filtre: {},
     oversikt: null, detaljer: {}, periode: 0, kursMynt: null, selvMynt: null, grafer: {}, lysCache: {}, fane: 'oversikt',
     liste: { periode: ANNET ? '6aar' : '365', intervall: 'alle', vis: 'alle', mynt: 'alle', sorter: 'avkastning', retning: -1, tall: 'avkastning', aarSorter: 'hele', aarRetning: -1, fra: null, til: null },
-    aar: null, dagerH: null, dagerLaster: null, periodeRes: null, myntH: null, myntLaster: null,
+    hoved: { sti: HIST }, utv: {}, utvFeil: {}, periodeRes: null,
     detalj: { id: null, periode: null, mynt: null, vis: 150 },
     handlerValg: 'aktive', testValg: null, gammelTilstand: false
   };
+
+  // Historikken for myntene som er valgt: den vanlige kontoen med alle myntene (G.hoved), eller felles konto for et av
+  // utvalgene som er regnet ut (alle unntatt én mynt, og BTC, ETH, XRP og BNB; historikk/utvalg/<mappe>/). Andre utvalg
+  // vises med pengene delt likt på myntene, hver mynt handlet for seg (solo.json).
+  function utvalg() {
+    const A = G.hoved.aar;
+    if (!A || !Array.isArray(A.utvalg) || alleValgt()) return null;
+    const v = valgteMynter();
+    const u = A.utvalg.find(x => x.mynter.length === v.length && x.mynter.every(s => v.includes(s)));
+    return u && !G.utvFeil[u.mappe] ? u.mappe : null;
+  }
+  function sett() {
+    const u = utvalg();
+    return u ? (G.utv[u] || (G.utv[u] = { mappe: u, sti: HIST + 'utvalg/' + u + '/' })) : G.hoved;
+  }
+  for (const k of ['aar', 'dagerH', 'myntH']) Object.defineProperty(G, k, { get: () => sett()[k] || null });
 
   // ---------- Hjelpere ----------
 
@@ -311,14 +327,14 @@
   }
 
   // Tall per mynt og år fra historikken (mynter.json), hentes først når de trengs.
-  function lastMyntH() {
-    if (G.myntH) return Promise.resolve(G.myntH);
-    if (!G.myntLaster) {
-      G.myntLaster = hentJson(KILDE + HIST + 'mynter.json?v=' + Math.floor(Date.now() / 3600000))
-        .then(d => { G.myntH = d; return d; })
-        .catch(e => { G.myntLaster = null; throw e; });
+  function lastMyntH(S = sett()) {
+    if (S.myntH) return Promise.resolve(S.myntH);
+    if (!S.myntLaster) {
+      S.myntLaster = hentJson(KILDE + S.sti + 'mynter.json?v=' + Math.floor(Date.now() / 3600000))
+        .then(d => { S.myntH = d; return d; })
+        .catch(e => { S.myntLaster = null; throw e; });
     }
-    return G.myntLaster;
+    return S.myntLaster;
   }
 
   // ---------- Data ----------
@@ -349,17 +365,43 @@
   }
 
   async function lastAar() {
-    try { G.aar = await hentJson(KILDE + HIST + 'aar.json?v=' + Math.floor(Date.now() / 1800000)); } catch (e) { G.aar = G.aar || null; }
+    try {
+      const A = await hentJson(KILDE + HIST + 'aar.json?v=' + Math.floor(Date.now() / 1800000));
+      // Ny historikk: utvalgene og døgntallene hentes på nytt når de trengs.
+      if (G.hoved.aar && G.hoved.aar.laget !== A.laget) { G.utv = {}; G.utvFeil = {}; G.hoved = { sti: HIST }; }
+      G.hoved.aar = A;
+    } catch (e) { /* beholder det vi har */ }
+  }
+  // aar.json for utvalget som er valgt (tom når alle myntene er valgt eller utvalget ikke er regnet ut).
+  function lastUtvalgAar() {
+    const S = sett();
+    if (S === G.hoved || S.aar) return Promise.resolve(S.aar);
+    if (!S.aarLaster) {
+      S.aarLaster = hentJson(KILDE + S.sti + 'aar.json?v=' + Math.floor(Date.now() / 1800000))
+        .then(d => { S.aar = d; return d; })
+        .catch(e => { S.aarLaster = null; G.utvFeil[S.mappe] = true; throw e; });
+    }
+    return S.aarLaster;
   }
   // Daglige tall for alle strategiene siden 2018 (ca. 1 MB), hentes først når de trengs.
   function lastDager() {
-    if (G.dagerH) return Promise.resolve(G.dagerH);
-    if (!G.dagerLaster) {
-      G.dagerLaster = hentJson(KILDE + HIST + 'dager.json?v=' + Math.floor(Date.now() / 3600000))
-        .then(d => { G.dagerH = d; return d; })
-        .catch(e => { G.dagerLaster = null; throw e; });
+    const S = sett();
+    if (S.dagerH) return Promise.resolve(S.dagerH);
+    if (!S.dagerLaster) {
+      S.dagerLaster = hentJson(KILDE + S.sti + 'dager.json?v=' + Math.floor(Date.now() / 3600000))
+        .then(d => { S.dagerH = d; return d; })
+        .catch(e => { S.dagerLaster = null; throw e; });
     }
-    return G.dagerLaster;
+    return S.dagerLaster;
+  }
+  // Handlene fra historikken for strategien: den felles kontoen (eller utvalget), eller hver mynt alene (solo).
+  // For utvalgene er handlene lagret bare for våre egne strategier; da gir den null for de andre.
+  function lastHandlerH(id, solo) {
+    if (solo) return lastFil('hs-' + id, `${HIST}handler-solo/${id}.json`, 3600000);
+    const S = sett();
+    if (S === G.hoved) return lastFil('hh-' + id, `${HIST}handler/${id}.json`, 3600000);
+    if (M.lagStrategi(id).type !== 'Egen') return Promise.resolve(null);
+    return lastFil(`hu-${S.mappe}-${id}`, `${S.sti}handler/${id}.json`, 3600000);
   }
 
   async function lastDetalj(id) {
@@ -765,6 +807,15 @@
   // Når ikke alle myntene er krysset av, regnes tabellene ut med pengene delt likt på de avkryssede myntene, der hver
   // mynt handles for seg (backtest/solo.json og historikk/solo.json). Kolonnene er de samme som ellers.
   const delt = () => !alleValgt();
+  // Hvilke utvalg som har egen felles konto (til teksten når pengene er delt likt).
+  function utvalgHint() {
+    const A = G.hoved.aar;
+    if (!A || !Array.isArray(A.utvalg) || !A.utvalg.length) return '';
+    const fire = A.utvalg.some(u => u.mappe === 'BTC-ETH-XRP-BNB');
+    return ` Tar du bort bare én mynt${fire ? ', eller velger bare BTC, ETH, XRP og BNB' : ''}, vises i stedet én felles konto for dem, som kan sammenlignes rett med alle myntene.`;
+  }
+  // Historikken med pengene delt likt (hver mynt for seg): når ikke alle er valgt og utvalget ikke har egen felles konto.
+  const deltH = () => delt() && !utvalg();
   function lastFil(nokkel, sti, alder) {
     if (G[nokkel]) return Promise.resolve(G[nokkel]);
     const l = nokkel + 'Laster';
@@ -824,7 +875,7 @@
     if (!delt()) return null;
     const P = G.liste.periode;
     if (PERIODER.map(String).includes(P) && !G.soloB) return lastSoloB;
-    if ((P === 'aar' || erPeriode(P)) && !G.soloH) return lastSoloH;
+    if ((P === 'aar' || erPeriode(P)) && deltH() && !G.soloH) return lastSoloH;
     return null;
   }
 
@@ -876,7 +927,7 @@
   }
   // Sparing for én strategi (eller kjøp og hold med id null) i døgnene a–b, med dine mynter når ikke alle er valgt.
   function sparFor(H, id, a, b, maks, dine = true) {
-    const v = sparValg(), syms = dine && delt() && G.soloH ? valgteMynter() : null;
+    const v = sparValg(), syms = dine && deltH() && G.soloH ? valgteMynter() : null;
     const rel = id == null ? (syms ? M.delRefRel(G.soloH, syms, a) : M.histRefRel(H, a)) : (syms ? M.delRel(G.soloH, id, syms, a) : M.histRel(H, id, a));
     return rel ? M.sparing(H, rel, a, b, { start: H.startkapital, mnd: v.mnd, uttak: v.uttak / 100, maks }) : null;
   }
@@ -901,8 +952,8 @@
   }
 
   function regnPeriode(H, v) {
-    const syms = delt() && G.soloH ? valgteMynter() : null;
-    const nokkel = `${v.a}-${v.b}-${H.laget}-${syms ? syms.join() + G.soloH.laget : 'alle'}-${JSON.stringify(sparValg())}`;
+    const syms = deltH() && G.soloH ? valgteMynter() : null;
+    const nokkel = `${v.a}-${v.b}-${H.laget}-${syms ? syms.join() + G.soloH.laget : utvalg() || 'alle'}-${JSON.stringify(sparValg())}`;
     if (G.periodeRes && G.periodeRes.nokkel === nokkel) return G.periodeRes;
     const res = { nokkel, s: {}, ref: null };
     for (const id of ider()) {
@@ -931,7 +982,10 @@
       ? 'Alle myntene er med, så tabellen viser den vanlige kontoen der de deler pengene. Ta bort noen for å se strategiene med bare de andre.'
       : L.periode === 'live'
         ? `Papirhandelen har én felles konto for alle myntene, så tallene er for hele kontoen. «Bidrag fra dine mynter» viser hva ${dine} bidro med. De andre periodene kan vise bare dine mynter.`
-        : `Tallene er for ${usd(G.cfg.startkapital, 0)} delt likt på ${dine}, der hver mynt handles for seg med sin del. Kryss av alle for å se den vanlige kontoen.`;
+        : utvalg() && (L.periode === 'aar' || erPeriode(L.periode))
+        ? `Tallene er for én felles konto med ${usd(G.cfg.startkapital, 0)} der bare ${dine} handles, akkurat som den vanlige kontoen, men uten de andre. Da kan de sammenlignes rett med tallene for alle myntene.`
+        : `Tallene er for ${usd(G.cfg.startkapital, 0)} delt likt på ${dine}, der hver mynt handles for seg med sin del. Kryss av alle for å se den vanlige kontoen.` +
+          (L.periode === 'aar' || erPeriode(L.periode) ? utvalgHint() : '');
     $('#strat-tall-rad').hidden = L.periode !== 'aar';
     $('#strat-velg-rad').hidden = L.periode !== 'periode';
     $('#strat-spar').hidden = !erPeriode(L.periode) && L.periode !== 'aar';
@@ -1042,7 +1096,7 @@
     } else if (erPeriode(L.periode)) {
       const v = valgtPeriode(L.periode);
       bunn.textContent = `${periodeTekst(v)} (${v.b - v.a} dager), med ${usd(start, 0)} ved starten av perioden` +
-        (delt() ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg` : '') + '. ' +
+        (deltH() ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg` : utvalg() ? ` i én felles konto med bare ${dineTekst().replace(/^D/, 'd')}` : '') + '. ' +
         (sparAktiv() ? `Med sparing: ${sparTekst()}. «Gevinst med sparing» er verdien til slutt pluss det som er tatt ut, minus alt som er satt inn. «Per år med sparing» er avkastningen per år på pengene fra de ble satt inn (sammenlign med «Snitt per år»); den er lavere enn uten sparing når de beste årene kom tidlig, da lite var satt inn. Innskuddene følger strategiens prosentvise utvikling. ` : '') +
         histMerknad();
     } else if (harBacktest) {
@@ -1128,8 +1182,8 @@
 
   // Sparing over hele historikken (fra 1. januar 2018) for hver strategi og kjøp og hold, til «År for år».
   function aarSparing(H) {
-    const v = valgtPeriode('hist'), syms = delt() && G.soloH ? valgteMynter() : null;
-    const nokkel = `${H.laget}-${syms ? syms.join() + G.soloH.laget : 'alle'}-${JSON.stringify(sparValg())}`;
+    const v = valgtPeriode('hist'), syms = deltH() && G.soloH ? valgteMynter() : null;
+    const nokkel = `${H.laget}-${syms ? syms.join() + G.soloH.laget : utvalg() || 'alle'}-${JSON.stringify(sparValg())}`;
     if (G.aarSpar && G.aarSpar.nokkel === nokkel) return G.aarSpar;
     const ut = { nokkel, s: {}, ref: sparFor(H, null, v.a, v.b, 60) };
     for (const id of ider()) ut.s[id] = sparFor(H, id, v.a, v.b, 60);
@@ -1144,7 +1198,7 @@
 
   function visAarTabell() {
     const L = G.liste, bunn = $('#strategier-bunn');
-    const A = G.aar && delt() && G.soloH ? aarDelt() : G.aar;
+    const A = G.aar && deltH() && G.soloH ? aarDelt() : G.aar;
     const spar = sparAktiv();
     if (!spar && L.tall === 'spar') L.tall = 'avkastning';
     segment($('#strat-tall'), spar ? AAR_TALL.concat([['spar', 'Med sparing']]) : AAR_TALL, L.tall, v => { L.tall = v; visStrategier(); });
@@ -1242,7 +1296,7 @@
     bunn.textContent = (T === 'spar' ? `«Med sparing» viser verdien ved hvert nyttår etter uttaket, når ${usd(G.cfg.startkapital, 0)} ble satt inn 1. januar 2018 og latt stå med sparingen. ` : '') +
       (S ? `Med sparing: ${sparTekst()}. «Gevinst med sparing» er verdien til slutt pluss det som er tatt ut, minus alt som er satt inn. «Per år med sparing» er avkastningen per år på pengene fra de ble satt inn (sammenlign med «Snitt per år»); den er lavere enn uten sparing når de beste årene kom tidlig, da lite var satt inn. Innskuddene følger strategiens prosentvise utvikling. ` : '') +
       `Hvert år starter med ${usd(G.cfg.startkapital, 0)}. «Hele perioden» er ${usd(G.cfg.startkapital, 0)} satt inn 1. januar 2018 og latt stå. ${A.aar[A.aar.length - 1].hittil ? `${A.aar[A.aar.length - 1].aar} er til og med ${dato(A.slutt - DAG_MS)}. ` : ''}` +
-      (delt() ? `Pengene er delt likt på ${dineTekst().replace(/^D/, 'd')}, og hver mynt handles for seg. ` : '') +
+      (deltH() ? `Pengene er delt likt på ${dineTekst().replace(/^D/, 'd')}, og hver mynt handles for seg. ` : utvalg() ? `Én felles konto med bare ${dineTekst().replace(/^D/, 'd')}. ` : '') +
       `Trykk på et årstall for å sortere, eller velg «Velg periode» for egne datoer. ${histMerknad()}`;
   }
 
@@ -1281,7 +1335,10 @@
       ? 'Alle myntene er med, så tallene er for den vanlige kontoen der de deler pengene. Ta bort noen for å se strategien med bare de andre.'
       : D.periode === 'live'
         ? `Papirhandelen har én felles konto for alle myntene, så tallene er for hele kontoen, med ${dineT} først i tabellene. Velg en annen periode for å se strategien med bare dine mynter.`
-        : `Tallene og grafen er for ${usd(G.cfg.startkapital, 0)} delt likt på ${dineT}, der hver mynt handles for seg med sin del. Kryss av alle for å se den vanlige kontoen.`;
+        : utvalg() && erHist(D.periode)
+        ? `Tallene og grafen er for én felles konto med ${usd(G.cfg.startkapital, 0)} der bare ${dineT} handles, akkurat som den vanlige kontoen, men uten de andre. Da kan de sammenlignes rett med tallene for alle myntene.`
+        : `Tallene og grafen er for ${usd(G.cfg.startkapital, 0)} delt likt på ${dineT}, der hver mynt handles for seg med sin del. Kryss av alle for å se den vanlige kontoen.` +
+          (erHist(D.periode) ? utvalgHint() : '');
     detaljAar(id);
     detaljMyntAar(id);
 
@@ -1299,7 +1356,7 @@
     $('#s-spar').hidden = !hist;
     if (D.periode === 'live') return visDetaljLive(id, st);
     // Med noen mynter: hent tallene der hver mynt handles for seg (solo.json) først.
-    const hentDel = !delt() ? null : hist ? (!G.soloH && lastSoloH) : (!G.soloB && lastSoloB);
+    const hentDel = !delt() ? null : hist ? (deltH() && !G.soloH && lastSoloH) : (!G.soloB && lastSoloB);
     if (hentDel) {
       const P0 = D.periode;
       melding($('#s-melding'), 'Henter tallene for dine mynter …');
@@ -1403,8 +1460,10 @@
     const kort = $('#s-mynt-aar-kort');
     if (!G.aar) { kort.hidden = true; return; }
     try { await lastMyntH(); } catch (e) { kort.hidden = true; return; }
+    // Hver mynt alene (solo) står bare i mynter.json for alle myntene.
+    if (utvalg()) { try { await lastMyntH(G.hoved); } catch (e) { /* uten «alene» */ } }
     if (G.detalj.id !== id || G.fane !== 'strategi') return;
-    const H = G.myntH, o = H.strategier[id];
+    const H = G.myntH, o = H && H.strategier[id];
     kort.hidden = !o;
     if (!o) return;
     const valgt = valgteMynter();
@@ -1429,8 +1488,9 @@
       return r;
     };
     if (!alleValgt()) rader.push(sumRad('Dine mynter', valgt));
-    rader.push(sumRad('Alle mynter', mynter()));
-    const so = H.solo && H.solo[id], start = G.cfg.startkapital;
+    if (!utvalg()) rader.push(sumRad('Alle mynter', mynter()));
+    const HM = H.solo ? H : G.hoved.myntH;
+    const so = HM && HM.solo && HM.solo[id], start = G.cfg.startkapital;
     const ble = r => (!so ? null : r.sumRad ? start * deltLikt(x => soloHele(so, x, H.aar), r.liste) : start * soloHele(so, r.sym, H.aar));
     const kolonner = [{ navn: 'Mynt', lag: r => {
       if (r.sumRad) return el('b', null, r.navn);
@@ -1453,10 +1513,10 @@
     kolonner.push({ navn: 'Handler', tall: true, verdi: r => String(r.handler) });
     if (so) kolonner.push({ navn: `${nf(0).format(start)} USD i 2018 ble til (mynten alene)`, tall: true, verdi: r => (ok(ble(r)) ? usd(ble(r), 0) : '–'), klasse: r => (ok(ble(r)) ? kl(ble(r) / start - 1) : '') });
     tabell($('#tab-s-mynt-aar'), kolonner, rader, '', { radKlasse: r => (r.sumRad ? 'sum-rad' : r.valgt ? '' : 'dempet-rad') });
-    $('#s-mynt-aar-under').textContent = 'Hvert tall er bidraget fra mynten i strategiens felles konto: gevinst og tap etter gebyrer på handler som ble ' +
+    $('#s-mynt-aar-under').textContent = (utvalg() ? `Den felles kontoen her har bare ${myntTekst(new Set(valgt))}. ` : '') + 'Hvert tall er bidraget fra mynten i strategiens felles konto: gevinst og tap etter gebyrer på handler som ble ' +
       'avsluttet i året, i prosent av kontoens verdi ved årets start. Under står hvor mye mynten selv steg eller falt i året. ' +
       '«År i pluss» teller årene med handler. ' + (so ? `Siste kolonne er ${usd(start, 0)} satt inn i 2018 i bare den mynten, handlet for seg (kontanter til mynten kom på Binance). ` +
-      'For «Dine mynter» og «Alle mynter» er pengene delt likt på myntene. ' : '') + 'Med bare noen av myntene i én felles konto: prøv «Test med dine mynter».';
+      'For «Dine mynter» og «Alle mynter» er pengene delt likt på myntene. ' : '') + (utvalg() ? '' : 'Med bare noen av myntene i én felles konto: prøv «Test med dine mynter».');
   }
 
   function detaljHandler(handler, totalt) {
@@ -1586,7 +1646,7 @@
     const hva = kilde === 'live' ? 'Papirhandel med fiktive penger.'
       : kilde.startsWith('hist') ? `Fra én sammenhengende kjøring siden 2018. Beløpene er regnet om til kontoen i grafen (${usd(start, 0)} ved periodens start), og en handel som var åpen da perioden startet, er med.`
         : 'Backtest med fiktive penger.';
-    const felles = delt() && kilde !== 'live' ? ' Her vises den felles kontoen der alle myntene deler pengene (bare dine mynter i tidslinjen), så kontoverdien er ikke den samme som i grafen over.' : '';
+    const felles = (kilde.startsWith('hist') ? deltH() : delt()) && kilde !== 'live' ? ' Her vises den felles kontoen der alle myntene deler pengene (bare dine mynter i tidslinjen), så kontoverdien er ikke den samme som i grafen over.' : '';
     const short = S.handler.some(h => h.short);
     $('#s-spol-under').textContent = 'Dra i glideren, i grafene eller i tidslinjen for å se hva boten gjorde. Kursgrafen viser lysene fram til ' +
       (short
@@ -1882,11 +1942,12 @@
   const BEV_VIS = [['alt', 'Alt'], ['penger', 'Inn og ut'], ['handler', 'Kjøp og salg']];
   async function detaljBev(id, H, v, b, P0) {
     const kort = $('#s-bev-kort'), D = G.detalj;
-    const HS = delt() && G.soloH ? G.soloH : null, syms = valgteMynter();
+    const HS = deltH() && G.soloH ? G.soloH : null, syms = valgteMynter();
     let F;
-    try { F = await lastFil((HS ? 'hs-' : 'hh-') + id, `${HIST}${HS ? 'handler-solo' : 'handler'}/${id}.json`, 3600000); } catch (e) { kort.hidden = true; return; }
+    try { F = await lastHandlerH(id, !!HS); } catch (e) { kort.hidden = true; return; }
     if (G.detalj.id !== id || G.detalj.periode !== P0) return;
-    const nokkel = `${id}-${v.a}-${b}-${H.laget}-${HS ? syms.join() : 'alle'}-${JSON.stringify(sparValg())}`;
+    if (!F) { bevUtenHandler(); return; }
+    const nokkel = `${id}-${v.a}-${b}-${H.laget}-${HS ? syms.join() : utvalg() || 'alle'}-${JSON.stringify(sparValg())}`;
     if (!G.bev || G.bev.nokkel !== nokkel) G.bev = Object.assign({ nokkel }, bevRader(F, H, HS, id, syms, v.a, b));
     if (!G.bev.rader) { kort.hidden = true; return; }
     kort.hidden = false;
@@ -1939,12 +2000,23 @@
     flere.textContent = `Vis flere (${nf(0).format(rader.length - D.bevAntall)} til)`;
     const sv = sparValg();
     $('#s-bev-under').textContent = `${periodeTekst(v)}, eldste først. ${usd(H.startkapital, 0)} ved start` +
-      (HS ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg med sin del` : '') +
+      (HS ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg med sin del` : utvalg() ? ` i én felles konto med bare ${dineTekst().replace(/^D/, 'd')}` : '') +
       (sparAktiv() ? `, ${sparTekst()}` : '') + '. Beløpene er regnet om fra én sammenhengende kjøring siden 2018 til denne kontoen: en handel som brukte 30 % av kontoen der, ' +
       'bruker 30 % her. Resultatet er etter gebyrer, og et kjøp viser resultatet av handelen i parentes (eller «eies» når den fortsatt er åpen).' +
       (HS ? ' «Kontoen» er hele kontoen rett før handelen (myntens egen del ved handelen, de andre ved starten av døgnet), og hvert kjøp bruker av myntens egen del.' : ' «Kontoen» er verdien rett før handelen.') +
       (sv.mnd > 0 ? ' Innskudd som kommer mens boten eier mynter, regnes som om de fulgte kontoen med en gang (en forenkling), så et salg kan være større enn kjøpet.' : '') +
       (iAar.some(r => r.type === 'for') ? ' «Eide ved start» er mynter kjøpt før perioden som fortsatt var åpne, verdsatt til kursen ved start.' : '');
+  }
+  // Utvalg med egen felles konto: handlene er lagret bare for våre egne strategier.
+  function bevUtenHandler() {
+    const kort = $('#s-bev-kort');
+    kort.hidden = false;
+    G.bevVist = [];
+    $('#s-bev-tittel').textContent = 'Alle bevegelser';
+    $('#s-bev-aar').textContent = ''; $('#s-bev-vis').textContent = ''; $('#s-bev-fliser').textContent = '';
+    $('#s-bev-flere').hidden = true;
+    tabell($('#tab-s-bev'), [{ navn: 'Bevegelser', verdi: () => '' }], [], `For den felles kontoen med bare ${dineTekst().replace(/^D/, 'd')} er handlene lagret bare for våre egne strategier (egen-v…). Kryss av alle myntene for å se bevegelsene for denne strategien.`);
+    $('#s-bev-under').textContent = '';
   }
   function bevRader(F, H, HS, id, syms, a, b) {
     const start = H.startkapital, sv = sparValg(), N = syms.length;
@@ -2063,10 +2135,11 @@
   async function spolHist(id, H, v) {
     const kort = $('#s-spol-kort');
     let F;
-    try { F = await lastFil('hh-' + id, `${HIST}handler/${id}.json`, 3600000); } catch (e) { spolStopp(); kort.hidden = true; return; }
+    try { F = await lastHandlerH(id, false); } catch (e) { F = null; }
+    if (!F) { spolStopp(); kort.hidden = true; return; }
     if (G.detalj.id !== id || !erHist(G.detalj.periode)) return;
     const kurve = M.periodeKurve(H, id, v.a, v.b, 100000);
-    const nokkel = `${id}-${v.a}-${v.b}-${H.laget}`;
+    const nokkel = `${id}-${v.a}-${v.b}-${H.laget}-${utvalg() || 'alle'}`;
     if (!G.spolHist || G.spolHist.nokkel !== nokkel) G.spolHist = { nokkel, handler: spolHistHandler(F, kurve, M.histRel(H, id, 0)(v.a), H.startkapital) };
     detaljSpol(id, `hist-${v.a}-${v.b}`, G.spolHist.handler, kurve, H.start + v.a * DAG_MS, H.start + v.b * DAG_MS, H.startkapital);
   }
@@ -2100,12 +2173,12 @@
   function detaljAar(id) {
     const kort = $('#s-aar-kort');
     // Med noen mynter: hvert år med pengene delt likt på dem (historikk/solo.json), som under «Strategier».
-    if (delt() && G.aar && !G.soloH) {
+    if (deltH() && G.aar && !G.soloH) {
       kort.hidden = true;
       lastSoloH().then(() => { if (G.detalj.id === id && G.fane === 'strategi') detaljAar(id); }, () => {});
       return;
     }
-    const A = delt() && G.aar ? aarDelt() : G.aar;
+    const A = deltH() && G.aar ? aarDelt() : G.aar;
     kort.hidden = !A || !A.strategier[id];
     if (kort.hidden) return;
     const o = A.strategier[id];
@@ -2130,7 +2203,7 @@
       { navn: 'Gebyrer', tall: true, verdi: x => (x.r ? usd(x.r.gebyr, 0) : '–') }
     ], rader, '', { radKlasse: x => (x.hel ? 'sum-rad' : '') });
     const slo = A.aar.filter(y => o.aar[y.aar] && ok(A.kjopOgHold[y.aar]) && o.aar[y.aar].avkastning > A.kjopOgHold[y.aar]).length;
-    $('#s-aar-under').textContent = `Hvert år starter med ${usd(G.cfg.startkapital, 0)}${delt() ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg` : ''}. Strategien slo kjøp og hold i ${slo} av ${A.aar.length} år. ` +
+    $('#s-aar-under').textContent = `Hvert år starter med ${usd(G.cfg.startkapital, 0)}${deltH() ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg` : utvalg() ? ` i én felles konto med bare ${dineTekst().replace(/^D/, 'd')}` : ''}. Strategien slo kjøp og hold i ${slo} av ${A.aar.length} år. ` +
       'Trykk på et år for å se det i grafen. Gebyrer er det strategien betalte det året.';
   }
 
@@ -2147,13 +2220,13 @@
     } catch (e) { melding(boks, 'Fikk ikke hentet historikken. Prøv igjen senere.'); return; }
     if (G.detalj.id !== id || G.detalj.periode !== P0) return;
     melding(boks, '');
-    const HS = delt() && G.soloH ? G.soloH : null, syms = valgteMynter(), b = HS ? Math.min(v.b, HS.dager) : v.b;
+    const HS = deltH() && G.soloH ? G.soloH : null, syms = valgteMynter(), b = HS ? Math.min(v.b, HS.dager) : v.b;
     const s = HS ? M.delStat(HS, id, syms, v.a, b) : M.periodeStat(H, id, v.a, v.b);
     if (!s) { melding(boks, 'Mangler historikk for denne strategien.'); return; }
     const start = H.startkapital;
     const f = enkleFliser(s, start, b - v.a);
     $('#s-graf-tittel').textContent = P0 === 'hist' ? 'Verdiutvikling siden 2018' : fast(P0) ? `Verdiutvikling ${FASTE[P0][1].toLowerCase()}` : 'Verdiutvikling i valgt periode';
-    const dineDel = HS ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg` : '';
+    const dineDel = HS ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg` : utvalg() ? ` i én felles konto med bare ${dineTekst().replace(/^D/, 'd')}` : '';
     sparSkjema($('#s-spar'), visDetalj);
     const sp = sparAktiv() ? sparFor(H, id, v.a, b, 800) : null;
     if (sp) {
@@ -2693,6 +2766,8 @@
   }
 
   function tegnFane() {
+    // Felles konto for utvalget: hent tallene først (er de ikke regnet ut, vises pengene delt likt på myntene).
+    if (utvalg() && !G.aar) { lastUtvalgAar().then(tegnFane, tegnFane); return; }
     try {
       if (G.fane === 'oversikt') visOversikt();
       else if (G.fane === 'strategier') visStrategier();
@@ -2705,7 +2780,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 28;
+  const MOTOR_VERSJON = 29;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');

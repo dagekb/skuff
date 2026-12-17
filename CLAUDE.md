@@ -483,6 +483,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Med ikke alle mynter avkrysset viser «Strategier» de samme tabellene og kolonnene, men for 1 000 USD delt likt på dem,
   hver mynt handlet for seg (også på strategisiden; `M.soloStrategi`: hele delen kan stå i mynten; døgntall i `backtest/solo.json` og
   `historikk/solo.json`, regnet sammen av `M.delStat`/`M.delKurve`). Alle kolonnene skal alltid vises, uansett mynter.
+  For noen utvalg (alle unntatt én mynt, og BTC, ETH, XRP og BNB; eieren ba om det 17. desember 2026) regner historikken
+  i tillegg ut én felles konto med bare de myntene (`historikk/utvalg/<mynter>/`, listen i `utvalg` i `aar.json`,
+  handlene bare for `egen-*`). Da viser periodene fra historikken den felles kontoen (`utvalg()`/`sett()` i dashbord.js,
+  `deltH()` er sann bare når pengene er delt likt), fordi delt likt og felles konto ikke kan sammenlignes. Teksten under
+  myntvalget skal alltid si hvilket regnestykke som vises.
 - Sparing (eieren ba om det 17. desember 2026): fast innskudd i USD hver måned og uttak av en andel av beholdningen ved
   nyttår (også i tapsår), under «Siste 2 år»/«Siste 4 år»/«Siste 6 år»/«År for år» (fra 2018, tallvalget «Med sparing»: verdien ved hvert nyttår)/«Velg periode» og på strategisiden for historikken (localStorage `trading-sparing`, `M.sparing()` med
   `histRel`/`histRefRel`/`delRel`/`delRefRel`). Innskuddene følger kontoens prosentvise utvikling (en forenkling).

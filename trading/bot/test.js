@@ -332,6 +332,49 @@ test('dine mynter: pengene delt likt, hver mynt for seg', () => {
   naer(k[k.length - 1][1], 1250, 0.5);
 });
 
+test('felles konto for utvalg: alle unntatt én mynt i samme slags konto', async () => {
+  const Hm = require('./historikk.js');
+  const sju = ['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'BNBUSDT', 'SOLUSDT', 'ADAUSDT', 'LINKUSDT'];
+  const u7 = Hm.utvalgFor(sju);
+  assert.strictEqual(u7.length, 8);
+  assert.strictEqual(u7[5].mappe, 'BTC-ETH-XRP-BNB-SOL-LINK');
+  assert.strictEqual(u7[7].mappe, 'BTC-ETH-XRP-BNB');
+  assert.deepStrictEqual(Hm.utvalgFor(['AUSDT', 'BUSDT']), []);
+  assert.deepStrictEqual(Hm.utvalgFor(sju, [['ETHUSDT', 'BTCUSDT'], sju, []]).map(u => u.mappe), ['BTC-ETH']);
+
+  const KV = 15 * 60000, DAG = 864e5, mynter = ['AUSDT', 'BUSDT', 'CUSDT'], rader = {};
+  mynter.forEach((m, i) => { rader[m] = kunstigeLys(60 * 96, KV, 11 + i).map(x => [x.t + Hm.START - 20 * DAG, x.o, x.h, x.l, x.c, x.v]); });
+  const naa = Hm.START + 40 * DAG, ider = ['ema-kryss-1h', 'egen-v1-4h'];
+  const les = (mappe, fil) => fs.readFileSync(path.join(mappe, 'historikk', fil), 'utf8');
+  const m0 = fs.mkdtempSync(path.join(os.tmpdir(), 'utvalg-'));
+  const ov = await Hm.kjor(m0, { rader, mynter, ider, tving: true, naa, lys: path.join(m0, 'lys') });
+  assert.deepStrictEqual(ov.utvalg.map(u => u.mappe), ['B-C', 'A-C', 'A-B']);
+  for (const u of ov.utvalg) for (const fil of ['aar.json', 'dager.json', 'mynter.json', 'handler/egen-v1-4h.json']) assert.ok(fs.existsSync(path.join(m0, 'historikk', 'utvalg', u.mappe, fil)), u.mappe + '/' + fil);
+  // En ny kjøring innen 20 timer hopper over seg selv, men ikke når utvalgene mangler i aar.json.
+  assert.strictEqual(await Hm.kjor(m0, { rader, mynter, ider, naa: naa + 1000, lys: path.join(m0, 'lys') }), null);
+  const utenUtvalg = JSON.parse(les(m0, 'aar.json'));
+  delete utenUtvalg.utvalg;
+  fs.writeFileSync(path.join(m0, 'historikk', 'aar.json'), JSON.stringify(utenUtvalg));
+  assert.ok(await Hm.kjor(m0, { rader, mynter, ider, naa: naa + 1000, lys: path.join(m0, 'lys') }));
+  // Handlene lagres bare for våre egne strategier.
+  assert.deepStrictEqual(fs.readdirSync(path.join(m0, 'historikk', 'utvalg', 'A-B', 'handler')), ['egen-v1-4h.json']);
+  // Utvalget er en vanlig backtest med bare de myntene, og kjøp og hold er snittet av dem.
+  const A = JSON.parse(les(m0, 'utvalg/A-B/aar.json')), H = JSON.parse(les(m0, 'utvalg/A-B/dager.json')), Hele = JSON.parse(les(m0, 'dager.json'));
+  assert.deepStrictEqual(A.mynter, ['AUSDT', 'BUSDT']);
+  assert.deepStrictEqual(Object.keys(H.ref), ['AUSDT', 'BUSDT']);
+  assert.deepStrictEqual(Object.keys(H.s), ider);
+  const D = A.dager, slutt = Hm.START + D * DAG, st = M.lagStrategi('ema-kryss-1h');
+  const data = {};
+  for (const m of ['AUSDT', 'BUSDT']) data[m] = Hm.sammenslaa(rader[m], 36e5).filter(x => x.t + 36e5 <= slutt);
+  const c = M.flett(M.utenNodstopp(M.medStandard(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'innstillinger.json'), 'utf8')))), { startkapital: 1e10, mynter: ['AUSDT', 'BUSDT'] });
+  const r = M.backtest(data, c, st, { fra: Hm.START, til: slutt, filtre: { AUSDT: { steg: 0, minVerdi: 1e-12 }, BUSDT: { steg: 0, minVerdi: 1e-12 } } });
+  assert.ok(r.stat.handler > 3, `bare ${r.stat.handler} handler`);
+  naer(A.strategier['ema-kryss-1h'].hele.avkastning, r.stat.avkastning, 2e-4);
+  assert.strictEqual(A.strategier['ema-kryss-1h'].hele.handler, r.stat.handler);
+  naer(M.periodeStat(H, 'ema-kryss-1h', 0, D).avkastning, A.strategier['ema-kryss-1h'].hele.avkastning, 1e-5);
+  assert.notStrictEqual(Hele.s['ema-kryss-1h'].d, H.s['ema-kryss-1h'].d);
+});
+
 test('sparing: innskudd hver måned og uttak av beholdningen ved nyttår', () => {
   const H = { start: Date.UTC(2018, 0, 1) };
   const flat = M.sparing(H, () => 1, 0, 365, { start: 1000, mnd: 100, uttak: 0.5 });
@@ -483,6 +526,13 @@ test('aksjene: historikken regnes med aksjen som nøkkel og SPY som marked', asy
   assert.ok(filer.every(F => F.grunner.every(g => !g.includes('Bitcoin'))));
   const H = JSON.parse(fs.readFileSync(path.join(mappe, 'aksjer', 'historikk', 'dager.json')));
   assert.ok(Object.values(H.ref).every(r => r.every(x => x != null)), 'kursen skal fylles inn i helgene');
+  // Felles konto uten én aksje (alle unntatt én), med handlene bare for våre egne strategier.
+  assert.strictEqual(ov.utvalg.length, M.AKSJER.length);
+  const u = path.join(mappe, 'aksjer', 'historikk', 'utvalg', ov.utvalg[0].mappe);
+  const UA = JSON.parse(fs.readFileSync(path.join(u, 'aar.json')));
+  assert.strictEqual(UA.mynter.length, M.AKSJER.length - 1);
+  assert.strictEqual(Object.keys(UA.strategier).length, M.strategiIder('aksjer').length);
+  assert.ok(fs.readdirSync(path.join(u, 'handler')).every(f => f.startsWith('egen-')));
 });
 
 test('valutaene: omvendte kurser snus, feilkurser tas bort, og alle kan handles på Binance', async () => {

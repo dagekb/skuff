@@ -90,16 +90,26 @@
 
   function basis(sym) { return sym.replace(/(USDT|USDC|FDUSD|BUSD)$/, ''); }
 
-  let osloFmt = null;
+  // Datoen i Oslo. Oslo er alltid én eller to timer foran UTC, så datoen skifter kl. 22 eller 23 UTC: svaret huskes
+  // fram til kl. 22 UTC (og ellers ut timen), så backtestene ikke formaterer en dato for hvert lys.
+  let osloFmt = null, osloFra = 1, osloTil = 0, osloSist = '';
   function osloDato(t) {
+    if (t >= osloFra && t < osloTil) return osloSist;
     osloFmt = osloFmt || new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Oslo', year: 'numeric', month: '2-digit', day: '2-digit' });
-    return osloFmt.format(new Date(t));
+    const dato = osloFmt.format(new Date(t));
+    const time = Math.floor(t / TIME) * TIME, kl22 = Math.floor(t / (24 * TIME)) * 24 * TIME + 22 * TIME;
+    osloFra = time; osloTil = time < kl22 ? kl22 : time + TIME; osloSist = dato;
+    return dato;
   }
   function pst(x, d) { return (x * 100).toFixed(d == null ? 1 : d).replace('.', ',') + ' %'; }
   function tall(x, d) { return Number(x).toFixed(d == null ? 0 : d).replace('.', ','); }
+  // Formatet lages én gang per antall desimaler: toLocaleString med innstillinger lager et nytt hver gang, og strategiene
+  // skriver en statustekst med kursen for hvert lys (det tok over halvparten av tiden i backtestene).
+  const prisFmt = {};
   function prisTekst(p) {
     const d = p >= 1000 ? 0 : p >= 100 ? 1 : p >= 1 ? 3 : 4;
-    return Number(p).toLocaleString('nb-NO', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const f = prisFmt[d] || (prisFmt[d] = new Intl.NumberFormat('nb-NO', { minimumFractionDigits: d, maximumFractionDigits: d }));
+    return f.format(Number(p));
   }
 
   // ---------- Indikatorer (tabeller like lange som lysene, null før de har nok data) ----------
@@ -1540,24 +1550,45 @@
     const syms = Object.keys(data).filter(s => data[s] && data[s].length);
     const iv = strat.ivMs, slure = cfg.slure, cfgStr = risikoFor(cfg, strat, syms.length);
     const filtre = valg.filtre || {};
-    const ind = {}, idx = {};
+    const ind = {};
     const alle = new Set();
+    // Lysene ligger vanligvis i stigende tid: da finnes lyset for hvert tidspunkt med en peker per mynt (mye raskere
+    // enn et oppslag per mynt og lys). Ellers brukes en tabell fra tid til plass.
+    let stigende = true;
     for (const s of syms) {
       ind[s] = (valg.ind && valg.ind[s]) || indikatorer(strat, data[s], s, valg.alle || data);
-      idx[s] = new Map(data[s].map((x, i) => [x.t, i]));
-      for (const x of data[s]) if ((!valg.fra || x.t >= valg.fra) && (!valg.til || x.t + iv <= valg.til)) alle.add(x.t);
+      const d = data[s];
+      for (let i = 0; i < d.length; i++) {
+        const tt = d[i].t;
+        if (i && !(tt > d[i - 1].t)) stigende = false;
+        if ((!valg.fra || tt >= valg.fra) && (!valg.til || tt + iv <= valg.til)) alle.add(tt);
+      }
     }
+    const idx = stigende ? null : syms.map(s => new Map(data[s].map((x, i) => [x.t, i])));
+    const N = syms.length, lys = syms.map(s => data[s]), pek = new Array(N).fill(0), plass = new Array(N).fill(-1);
+    // Setter plass[k] til plassen til lyset som starter ved t for mynt k (−1 når mynten ikke har noe lys da).
+    const finn = t => {
+      for (let k = 0; k < N; k++) {
+        if (idx) { const i = idx[k].get(t); plass[k] = i == null ? -1 : i; continue; }
+        const d = lys[k];
+        let p = pek[k];
+        while (p < d.length && d[p].t < t) p++;
+        pek[k] = p;
+        plass[k] = p < d.length && d[p].t === t ? p : -1;
+      }
+    };
     const tider = [...alle].sort((a, b) => a - b);
     const konto = nyKonto(cfg, tider[0]);
     const kurve = [], priser = {}, ventende = {}, startPriser = {};
-    for (const s of syms) { const i = idx[s].get(tider[0]); if (i != null) startPriser[s] = data[s][i].o; }
+    if (tider.length) { finn(tider[0]); for (let k = 0; k < N; k++) if (plass[k] >= 0) startPriser[syms[k]] = lys[k][plass[k]].o; }
     const ref = referanse(startPriser, cfg);
 
     for (const t of tider) {
-      for (const s of syms) {
-        const i = idx[s].get(t);
-        if (i == null) continue;
-        const x = data[s][i];
+      finn(t);
+      for (let k = 0; k < N; k++) {
+        const i = plass[k];
+        if (i < 0) continue;
+        const s = syms[k], x = lys[k][i];
         const v = ventende[s];
         if (v) {
           delete ventende[s];
@@ -1591,10 +1622,10 @@
       belastRente(konto, priser, tLukk, cfg);
       const vNaa = verdi(konto, priser);
       oppdaterRisiko(konto, vNaa, tLukk, cfg);
-      for (const s of syms) {
-        const i = idx[s].get(t);
-        if (i == null) continue;
-        const pos = konto.posisjoner[s];
+      for (let k = 0; k < N; k++) {
+        const i = plass[k];
+        if (i < 0) continue;
+        const s = syms[k], pos = konto.posisjoner[s];
         if (pos) {
           const f = forvaltPosisjon(strat, pos, data[s], ind[s], i, cfg);
           if (f.selg) ventende[s] = { type: 'selg', grunn: f.selg };
@@ -1815,7 +1846,7 @@
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 28,
+    VERSJON: 29,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg, simulerShort, simulerDekk, lukkFyll,
     nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente,

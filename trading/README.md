@@ -66,6 +66,18 @@ På dashbordet:
   «Test strategi»), men det gir et ekte regnet tall for hvert utvalg. «Live» har bare den felles kontoen, og får i
   tillegg kolonnen «Bidrag fra dine mynter». Utregningen er `delStat`/`delKurve` i motor.js. «Spol gjennom tiden»,
   handlene og «Per mynt» på strategisiden er fortsatt fra den felles kontoen, med dine mynter først.
+- **Felles konto for noen utvalg** (17. desember 2026, etter ønske fra eieren): tallene for alle myntene (én felles konto)
+  og tallene for et utvalg (pengene delt likt, hver mynt for seg) er to ulike regnestykker og kan ikke sammenlignes
+  rett. Eksempel fra v5 siden 2018: alle sju +19 596 % (felles konto), mens «alle unntatt ADA» ga +219 % delt likt. For
+  de vanligste utvalgene regner historikken derfor også ut én felles konto med bare de myntene: alle unntatt én (sju
+  utvalg), og BTC, ETH, XRP og BNB. Når valget er et av dem, viser «Siste 2/4/6 år», «År for år», «Velg periode» og
+  «Siden 2018» den felles kontoen (v5 uten ADA: +11 958 %, altså 71 % i året mot 80 % med alle). Indikatorene og
+  markedsfilteret (Bitcoin) er de samme som med alle myntene. Andre utvalg vises fortsatt delt likt, og teksten under
+  myntvalget sier alltid hvilket regnestykke som vises. 90/180/365 dager har bare delt likt. Filene ligger i
+  `historikk/utvalg/<mynter>/` (`aar.json`, `dager.json`, `mynter.json`, og `handler/` bare for våre egne strategier,
+  så «Alle bevegelser» og «Spol» finnes bare for dem), og listen står i `utvalg` i `historikk/aar.json`
+  (`utvalgFor()` og `regnUtvalg()` i historikk.js, `utvalg()`/`sett()` i dashbord.js). Det samme gjelder aksjene og
+  valutaene (alle unntatt én).
 - **Perioder**: «Siste 2 år», «Siste 4 år» og «Siste 6 år» (730, 1 461 og 2 191 døgn fram til og med i går) er faste valg både under
   «Strategier» og på siden for én strategi, regnet fra historikken som «Velg periode» (`FASTE` i dashbord.js).
 - På siden for én strategi: «Spol gjennom tiden» (papirhandelen, backtestene, «Siden 2018» og «Velg periode»): en
@@ -177,6 +189,12 @@ stor kontoen er (ellers blir strategier som taper nesten alt, stående fast unde
 ved starten av en periode, er med. Derfor kan et år avvike noen prosentpoeng fra en egen kjøring som starter tom 1. januar.
 Mynter som kom på Binance senere (XRP mai 2018, og for eksempel SOL, AVAX og DOT i 2020), handles fra de kom. Kjøp og
 hold for en periode er snittet av myntene som fantes ved starten av perioden.
+
+Hele kjøringen (52 strategier, hver mynt alene og åtte utvalg med egen felles konto) tar ca. to minutter. Den ble tre til
+elleve ganger raskere 17. desember 2026 uten at tallene endret seg: strategiene skriver en statustekst med kursen for
+hvert lys, og `prisTekst()` laget et nytt tallformat hver gang (over halvparten av tiden). Nå lages formatet én gang,
+`osloDato()` husker datoen til døgnet skifter, og `backtest()` finner lyset for hvert tidspunkt med en peker per mynt
+i stedet for et oppslag.
 
 Resultater 2018 til desember 2026 med de fire første myntene (kjøp og hold av like mye i hver mynt: +1 837 %, mest takket være BNB):
 - Bare 11 av de 42 ferdige strategiene tjente penger over hele perioden, og ingen av dem slo kjøp og hold. Best var Skilpadde 4t (+515 %,
