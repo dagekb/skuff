@@ -110,6 +110,45 @@ På dashbordet:
   årene kom tidlig, fordi det meste av pengene da ikke var satt inn ennå. Under «År for år» regnes sparingen fra 1. januar 2018, og valget «Med sparing»
   viser verdien ved hvert nyttår etter uttaket, med uttaket under. I sparegrafen på strategisiden er hvert nyttår en stiplet loddrett linje med
   uttaket over (`hendelser` i graf.js), og hele teksten i verktøytipset.
+- **Lån** (bryteren «Lån» ved siden av sparingen, eieren ba om den 17. desember 2026; lagres i nettleseren som
+  `trading-laan`): Av, eller 25, 50 eller 100 % av kontoen kan lånes, til 10 % rente per år. Gjelder de samme periodene
+  som sparingen, bare for krypto. Papirhandelen og backtestene på 90–365 dager er alltid uten lån (`cfg.laan = 0` i
+  `bot.js` og `backtest.js`), og kjøp og hold er alltid uten lån.
+  - **Slik regnes det** (`cfg.laan` i `storrelse()`): strategien handler som om kontoen var så mye større. Med 2 000 USD
+    og 50 % lån handles det for inntil 3 000 USD: hvert kjøp, grensen per mynt og reserven regnes av verdien × 1,5, og
+    det som mangler i USDT, lånes. Lånet er høyst 50 % av verdien når det kjøpes. Faller kursene etterpå, blir andelen
+    større. Renten (`laanRente`, 10 % per år) trekkes fortløpende av det som er lånt og legges til lånet
+    (`belastRente()`, `gjeld()`). Slår en stopp inn midt i et lys, betales rente for hele lyset.
+  - **Tvangssalg**: er verdiene mindre enn 1,1 ganger lånene (`laanGrense`, som Binance Cross Margin) på lysets
+    dårligste kurser (`laanNivaa()`), selges alt på kursen der dekningen var 1,1. Det har aldri skjedd i historikken for
+    noen av de 53 strategiene: laveste dekning med 100 % lån var 1,77 for dem som bare kjøper (1,54 med én mynt alene), og
+    1,25 for v5 (som også shorter). Stoppene i backtesten selger på stoppkursen. I et krakk kan ekte salg bli dårligere, og Binance tar et
+    eget gebyr ved tvangssalg. Ingen av delene er med.
+  - **Dataene**: `historikk.js` kjører alt en gang til per nivå (`M.LAAN_NIVAA`, hvert nivå i sin egen prosess) og
+    skriver `historikk/laan-<N>/` med de samme filene som ellers (også `solo.json` og `utvalg/`), men `handler/` og
+    `handler-solo/` bare for våre egne strategier. `aar.json` i hovedmappen har `laan` (nivåene som er regnet ut;
+    bryteren lages av listen). Døgntallene får `r` (renten i ppm av verdien) og `ls` (største lån, laveste dekning,
+    antall tvangssalg), og handlene kolonnen `lan` (lånet rett etter handelen). Uten lån er alle filene som før, og
+    alle tallene uten lån er helt uendret. Ca. 29 MB ekstra per nivå.
+  - **Dashbordet** (`LAAN`, `hist()`, `byttLaan()` i dashbord.js): tabellen får kolonnen «Renter på lånet»,
+    strategisiden flisene «Renter på lånet», «Største lån» og «Laveste dekning», og «Alle bevegelser» kolonnen «Lån
+    etter». Teksten under tabellene og grafene sier alltid at lånet er med (`laanMerknad()`).
+  - **Resultater** (7 mynter i felles konto, til 17. desember 2026; største fall er siden 2018):
+
+    | | Uten lån | 25 % | 50 % | 100 % |
+    |---|---|---|---|---|
+    | v6, siste 4 år | +325 % | +461 % | +614 % | +972 % |
+    | v6, siste 6 år | +4 062 % | +7 464 % | +13 884 % | +39 599 % |
+    | v6, siste 2 år | −5 % | −7 % | −8 % | −12 % |
+    | v6, største fall | 24 % | 29 % | 34 % | 41 % |
+    | v1.2, siste 4 år | +171 % | +218 % | +266 % | +345 % |
+    | v1.2, siste 6 år | +1 806 % | +2 917 % | +4 475 % | +9 090 % |
+    | v1.2, siste 2 år | −10 % | −12 % | −15 % | −21 % |
+    | v1.2, største fall | 25 % | 30 % | 35 % | 44 % |
+
+  - **Forbehold**: lånet gjør alt større, også tapene (se siste 2 år). Tallene er fra den samme historikken som
+    strategiene er utviklet på, så de er ingen ærlig prøve. Ekte lånerente varierer fra time til time, og
+    `bors/binance.js` kan ikke låne.
 - På siden for én strategi: «Per mynt» (dine mynter først, med summer) og «Per mynt, år for år» med myntens egen
   kursendring under hvert tall.
 
@@ -190,7 +229,8 @@ ved starten av en periode, er med. Derfor kan et år avvike noen prosentpoeng fr
 Mynter som kom på Binance senere (XRP mai 2018, og for eksempel SOL, AVAX og DOT i 2020), handles fra de kom. Kjøp og
 hold for en periode er snittet av myntene som fantes ved starten av perioden.
 
-Hele kjøringen (53 strategier, hver mynt alene og åtte utvalg med egen felles konto) tar ca. to minutter. Den ble tre til
+Hele kjøringen (53 strategier, hver mynt alene og åtte utvalg med egen felles konto) tar ca. to minutter, og like
+lenge en gang til for lånenivåene (25, 50 og 100 %, se «Lån» over), som regnes ut samtidig i hver sin prosess. Den ble tre til
 elleve ganger raskere 17. desember 2026 uten at tallene endret seg: strategiene skriver en statustekst med kursen for
 hvert lys, og `prisTekst()` laget et nytt tallformat hver gang (over halvparten av tiden). Nå lages formatet én gang,
 `osloDato()` husker datoen til døgnet skifter, og `backtest()` finner lyset for hvert tidspunkt med en peker per mynt
@@ -453,8 +493,10 @@ på data strategien ikke har sett. Målet i utviklingen var derfor andelen kurv-
 
 Eieren ba om en versjon som også tjener på fall: å låne krypto og selge den (short), og kjøpe den tilbake billigere.
 
-- **Slik virker short i motoren** (som Binance Margin, uten giring): `simulerShort` selger lånte mynter til budkursen,
-  pengene havner i USDT, men er bundet som sikkerhet (`storrelse()` trekker dem fra det ledige). Lånet står i
+- **Slik virker short i motoren** (som Binance Margin): `simulerShort` selger lånte mynter til budkursen,
+  pengene havner i USDT, men er bundet som sikkerhet (`storrelse()` trekker dem fra det ledige). Hver short er høyst
+  halve kontoen, men egne penger bindes ikke av en short, så fire short samtidig kan til sammen bli større enn kontoen
+  (på det meste rundt 190 % i historikken; oppdaget 17. desember 2026, teksten sa før «uten giring»). Lånet står i
   `konto.lan`, og `verdi()` trekker det fra til dagens kurs. Lånet koster rente (`laanRente` i innstillingene, standard
   10 % i året, et forsiktig anslag; Binance sine satser varierer), som `belastRente()` trekker fra kontoen. Stoppen ligger
   over kursen, og `sjekkStoppMal()` er speilvendt. `simulerDekk` kjøper tilbake til tilbudskursen. Gebyrene er de samme

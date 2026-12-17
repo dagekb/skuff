@@ -594,3 +594,177 @@ test('valutaene: omvendte kurser snus, feilkurser tas bort, og alle kan handles 
   assert.strictEqual(dagFor(Date.UTC(2026, 6, 16, 23, 0) / 1000, 'Europe/London'), Date.UTC(2026, 6, 17));
   assert.ok(M.forklaring(M.lagStrategi('egen-v1-1d'), 'valuta').join(' ').includes('euroen'));
 });
+
+test('lån: handler som om kontoen var større, med rente på det som lånes', () => {
+  // 2 000 USD og 50 % lån: kan handle for 3 000 USD. Uten lån: 2 000 USD. Med 100 %: 4 000 USD.
+  const st = M.lagStrategi('egen-v6-4h');
+  const kjop = laan => {
+    const c = M.risikoFor(M.medStandard({ startkapital: 2000, laan }), st, 1);
+    return M.storrelse(M.nyKonto(c, 0), 100, 90, 2000, c);
+  };
+  naer(kjop(0), 2000 / 1.001, 0.01);
+  naer(kjop(0.5), 3000 / 1.001, 0.01);
+  naer(kjop(1), 4000 / 1.001, 0.01);
+  // Med sju mynter får hver en sjudel av det større beløpet, og lånet blir aldri større enn 50 % av verdien ved kjøpet.
+  const c7 = M.risikoFor(M.medStandard({ startkapital: 2000, laan: 0.5 }), st, 7), k7 = M.nyKonto(c7, 0);
+  naer(M.storrelse(k7, 100, 90, 2000, c7), 3000 / 7, 0.01);
+  k7.saldo.USDT = -900;                               // 900 lånt av en konto som er verdt 2 000
+  naer(M.storrelse(k7, 100, 90, 2000, c7), 100 / 1.001, 0.01);
+  k7.saldo.USDT = -1000;
+  assert.strictEqual(M.storrelse(k7, 100, 90, 2000, c7), 0);
+  // Strategier med risiko per handel: risikoen, grensen per mynt og reserven regnes av det større beløpet.
+  const ema = M.lagStrategi('ema-kryss-1h'), cE = l => M.risikoFor(M.medStandard({ startkapital: 2000, laan: l }), ema);
+  naer(M.storrelse(M.nyKonto(cE(0.5), 0), 100, 98, 2000, cE(0.5)) / M.storrelse(M.nyKonto(cE(0), 0), 100, 98, 2000, cE(0)), 1.5, 1e-9);
+
+  // Renten: 10 % per år av det som er lånt, lagt til lånet. Uten lån (cfg.laan = 0) trekkes ingenting.
+  const c = M.medStandard({ startkapital: 2000, laan: 0.5 });
+  assert.strictEqual(c.laanRente, 0.1);
+  const k = M.nyKonto(c, 0);
+  k.saldo.USDT = -1000; k.saldo.BTC = 30;
+  assert.strictEqual(M.gjeld(k), 1000);
+  M.belastRente(k, { BTCUSDT: 100 }, 365 * 864e5, c);
+  naer(k.saldo.USDT, -1100, 1e-9);
+  naer(k.laanRente, 100, 1e-9);
+  M.belastRente(k, { BTCUSDT: 100 }, 365 * 864e5, c);   // samme tidspunkt en gang til: ingen ny rente
+  naer(k.saldo.USDT, -1100, 1e-9);
+  const u = M.medStandard({ startkapital: 2000 }), ku = M.nyKonto(u, 0);
+  ku.saldo.USDT = -1000;
+  M.belastRente(ku, {}, 365 * 864e5, u);
+  assert.strictEqual(ku.saldo.USDT, -1000);
+  // Penger på kontoen er ikke lån, og dekningen er verdiene delt på lånet.
+  k.saldo.USDT = 500;
+  assert.strictEqual(M.gjeld(k), 0);
+  assert.strictEqual(M.laanNivaa(k, { BTCUSDT: 100 }), Infinity);
+  k.saldo.USDT = -1000;
+  naer(M.laanNivaa(k, { BTCUSDT: 100 }), 3, 1e-9);
+});
+
+test('lån i backtest: større kjøp, lånet på hver handel, rente i regnskapet og tvangssalg', () => {
+  const IV = 4 * 36e5, n = 900;
+  // Jevn oppgang med små svingninger, så en trendstrategi kjøper og selger flere ganger.
+  const lys = kunstigeLys(n, IV, 5);
+  const data = { BTCUSDT: lys };
+  const filtre = { BTCUSDT: { steg: 0, minVerdi: 1e-12 } };
+  const st = M.lagStrategi('egen-v1-2-4h', { 'egen-v1-2-4h': { innLengde: 20, utLengde: 10, btcLengde: 50 } });
+  const kjor = laan => M.backtest(data, M.flett(M.utenNodstopp(M.medStandard({ mynter: ['BTCUSDT'], startkapital: 1e6 })), { laan }), st, { filtre });
+  const r0 = kjor(0), r5 = kjor(0.5);
+  assert.ok(r0.stat.handler > 2, `bare ${r0.stat.handler} handler`);
+  // Uten lån er alt som før: ingen lånefelt på handlene, tre tall per punkt i kurven og ingen lånestatistikk.
+  assert.strictEqual(r0.laan, undefined);
+  assert.ok(r0.handler.every(h => !('lan' in h)));
+  assert.ok(r0.kurve.every(p => p.length === 3));
+  assert.ok(r0.kurve.every(p => p[1] > 0));
+  // Med 50 % lån er første kjøp 1,5 ganger så stort, og en tredel av det er lånt.
+  const k0 = r0.handler[0], k5 = r5.handler[0];
+  assert.strictEqual(k5.tid, k0.tid);
+  naer(k5.verdi / k0.verdi, 1.5, 1e-6);
+  naer(k5.lan, k5.verdi - 1e6, 1);
+  // Lånet er betalt ned når alt er solgt, og renten er trukket fra kontoen (10 % per år av lånet mens det sto).
+  const s5 = r5.handler.find(h => h.side === 'selg');
+  assert.strictEqual(s5.lan, 0);
+  assert.ok(r5.laan.rente > 0);
+  naer(r5.kurve[r5.kurve.length - 1][3], r5.laan.rente, 1e-6);
+  const aar = (s5.tid - k5.tid) / (365 * 864e5);
+  assert.ok(r5.kurve.find(p => p[0] === s5.tid + IV)[3] >= k5.lan * 0.1 * aar * 0.99, 'renten for første handel mangler');
+  assert.ok(r5.laan.maksAndel > 0.3 && r5.laan.maksAndel < 0.75, `størst lån ${r5.laan.maksAndel}`);
+  assert.ok(r5.laan.minNivaa > 1.5 && r5.laan.tvang === 0);
+  // Regnskapet går opp: verdien til slutt er startkapitalen pluss resultatet av handlene minus renten.
+  const res = r5.handler.filter(h => h.side === 'selg').reduce((x, h) => x + h.resultat, 0);
+  if (!Object.keys(r5.konto.posisjoner).length) naer(r5.kurve[r5.kurve.length - 1][1], 1e6 + res - r5.laan.rente, 1);
+  // Gevinst og tap blir større med lån.
+  assert.ok(Math.abs(r5.stat.avkastning) > Math.abs(r0.stat.avkastning));
+  // Historikkfilene: handlene får kolonnen lan (lånet etter handelen som andel av kontoen før den), og døgntallene
+  // får renten (r, ppm av verdien) og ls = [største lån, laveste dekning, tvangssalg]. Uten lån er formen som før.
+  const Hm = require('./historikk.js');
+  const F5 = Hm.tilHandler(r5, ['BTCUSDT'], 0), F0 = Hm.tilHandler(r0, ['BTCUSDT'], 0);
+  assert.strictEqual(F5.kolonner[F5.kolonner.length - 1], 'lan');
+  assert.ok(!F0.kolonner.includes('lan'));
+  assert.ok(F0.rader.every(x => x.length === F0.kolonner.length) && F5.rader.every(x => x.length === F5.kolonner.length));
+  naer(F5.rader[0][F5.kolonner.indexOf('lan')], k5.lan / 1e6, 1e-3);
+  naer(F5.rader[0][F5.kolonner.indexOf('andel')], 1.5, 2e-3);
+  assert.strictEqual(F5.rader.find(x => x[2] === 1)[F5.kolonner.indexOf('lan')], 0);
+  const D = Math.floor(n * IV / 864e5), d5 = Hm.tilDager(r5, D, 0), d0 = Hm.tilDager(r0, D, 0);
+  assert.strictEqual(d0.r, undefined);
+  assert.strictEqual(d0.ls, undefined);
+  assert.strictEqual(d5.r.length, D);
+  assert.deepStrictEqual(d5.ls, [+r5.laan.maksAndel.toFixed(4), +r5.laan.minNivaa.toFixed(3), 0]);
+  const H5 = { start: 0, dager: D, skala: Hm.SKALA, startkapital: 1e6, gebyr: r5.cfg.gebyr, slure: r5.cfg.slure, ref: { BTCUSDT: [] }, s: { x: d5 } };
+  const p5 = M.periodeStat(H5, 'x', 0, D);
+  naer(p5.rente, r5.kurve.filter(p => p[0] <= D * 864e5).pop()[3], Math.max(1, p5.rente * 0.02));
+  assert.strictEqual(M.periodeStat({ start: 0, dager: D, skala: Hm.SKALA, startkapital: 1e6, gebyr: r0.cfg.gebyr, slure: r0.cfg.slure, ref: { BTCUSDT: [] }, s: { x: d0 } }, 'x', 0, D).rente, undefined);
+  assert.strictEqual(typeof Hm.pakk(d5.r), 'string');
+
+  // Tvangssalg: 100 % lån, ingen stopp, og kursen faller 60 % i ett lys. Da er verdiene mindre enn 1,1 ganger lånet,
+  // og alt selges på kursen der dekningen var 1,1 (ikke på bunnen), så litt av kontoen er igjen.
+  const fall = lys.slice(0, 400).map(x => Object.assign({}, x));
+  const i0 = fall.findIndex(x => x.t === k0.tid) + 3;
+  fall[i0].l = fall[i0].o * 0.4; fall[i0].c = fall[i0].o * 0.45;
+  for (let i = i0 + 1; i < fall.length; i++) { const f = fall[i0].c / lys[i0].c; fall[i].o *= f; fall[i].h *= f; fall[i].l *= f; fall[i].c *= f; }
+  const utenStopp = M.lagStrategi('egen-v1-2-4h', { 'egen-v1-2-4h': { innLengde: 20, utLengde: 10, btcLengde: 50, stoppAtr: 1e6 } });
+  const rt = M.backtest({ BTCUSDT: fall }, M.flett(M.utenNodstopp(M.medStandard({ mynter: ['BTCUSDT'], startkapital: 1e6 })), { laan: 1 }), utenStopp, { filtre });
+  const tv = rt.handler.find(h => h.grunn === M.TVANGSSALG);
+  assert.ok(tv, 'fant ikke tvangssalget');
+  assert.strictEqual(tv.tid, fall[i0].t);
+  assert.strictEqual(rt.laan.tvang, 1);
+  assert.strictEqual(tv.lan, 0);
+  assert.ok(tv.pris > fall[i0].l * 1.2 && tv.pris < fall[i0].o, `tvangssalg til ${tv.pris}`);
+  const etter = rt.kurve.find(p => p[0] === fall[i0].t + IV)[1];
+  assert.ok(etter > 0 && etter < 0.2e6, `verdien etter tvangssalget: ${etter}`);
+  // Uten lån overlever kontoen det samme fallet med mer enn en tredel igjen.
+  const ru = M.backtest({ BTCUSDT: fall }, M.utenNodstopp(M.medStandard({ mynter: ['BTCUSDT'], startkapital: 1e6 })), utenStopp, { filtre });
+  assert.ok(ru.kurve.find(p => p[0] === fall[i0].t + IV)[1] > 0.35e6);
+});
+
+test('historikk med lån: egne mapper per nivå, rente i døgntallene og lånet på handlene', async () => {
+  const Hm = require('./historikk.js');
+  assert.deepStrictEqual(M.LAAN_NIVAA, [25, 50, 100]);
+  const KV = 15 * 60000, DAG = 864e5, mynter = ['AUSDT', 'BUSDT', 'CUSDT'], rader = {};
+  mynter.forEach((m, i) => { rader[m] = kunstigeLys(60 * 96, KV, 11 + i).map(x => [x.t + Hm.START - 20 * DAG, x.o, x.h, x.l, x.c, x.v]); });
+  const naa = Hm.START + 40 * DAG, ider = ['ema-kryss-1h', 'egen-v1-2-4h'];
+  const m0 = fs.mkdtempSync(path.join(os.tmpdir(), 'laan-'));
+  const les = fil => JSON.parse(fs.readFileSync(path.join(m0, 'historikk', fil), 'utf8'));
+  const valg = { rader, mynter, ider, naa, lys: path.join(m0, 'lys'), laanNivaa: [50] };
+  const ov = await Hm.kjor(m0, Object.assign({ tving: true }, valg));
+  assert.deepStrictEqual(ov.laan, [50]);
+  assert.deepStrictEqual(ov.laanBedt, [50]);
+  // Uten lån er filene som før: ingen rente i døgntallene og ingen lånekolonne på handlene.
+  const H0 = les('dager.json'), F0 = les('handler/egen-v1-2-4h.json');
+  assert.strictEqual(H0.laan, undefined);
+  assert.strictEqual(H0.s['egen-v1-2-4h'].r, undefined);
+  assert.ok(!F0.kolonner.includes('lan'));
+  assert.ok(fs.existsSync(path.join(m0, 'historikk', 'handler', 'ema-kryss-1h.json')));
+  // Med lån: samme filer i laan-50/, med samme tidsstempel, og handlene bare for våre egne strategier.
+  const A5 = les('laan-50/aar.json'), H5 = les('laan-50/dager.json'), F5 = les('laan-50/handler/egen-v1-2-4h.json'), S5 = les('laan-50/solo.json');
+  assert.strictEqual(A5.laan, 50);
+  assert.strictEqual(A5.laget, ov.laget);
+  assert.strictEqual(A5.laanRente, 0.1);
+  assert.strictEqual(H5.laan, 50);
+  assert.deepStrictEqual(A5.utvalg.map(u => u.mappe), ov.utvalg.map(u => u.mappe));
+  for (const u of A5.utvalg) assert.strictEqual(les(`laan-50/utvalg/${u.mappe}/aar.json`).laan, 50);
+  assert.deepStrictEqual(fs.readdirSync(path.join(m0, 'historikk', 'laan-50', 'handler')), ['egen-v1-2-4h.json']);
+  assert.deepStrictEqual(fs.readdirSync(path.join(m0, 'historikk', 'laan-50', 'handler-solo')), ['egen-v1-2-4h.json']);
+  assert.ok(les('laan-50/handler-solo/egen-v1-2-4h.json').kolonner.includes('lan'));
+  const D = A5.dager, id = 'ema-kryss-1h';
+  assert.strictEqual(F5.kolonner[F5.kolonner.length - 1], 'lan');
+  // Tallene med lån er andre enn uten (kjøpene er halvannen gang så store), og renten summeres i periodeStat.
+  const s5 = M.periodeStat(H5, id, 0, D), s0 = M.periodeStat(H0, id, 0, D);
+  assert.ok(s0.handler > 3, `bare ${s0.handler} handler`);
+  assert.strictEqual(s0.rente, undefined);
+  assert.ok(s5.rente >= 0);
+  assert.notStrictEqual(s5.avkastning, s0.avkastning);
+  assert.ok(s5.gebyr > s0.gebyr * 1.2, 'kjøpene er ikke større med lån');
+  naer(A5.strategier[id].hele.avkastning, s5.avkastning, 1e-5);
+  assert.strictEqual(H5.s[id].ls.length, 3);
+  assert.ok(H5.s[id].ls[0] <= 0.75, `størst lån ${H5.s[id].ls[0]}`);
+  // Hver mynt alene har også rente og lånetall, og delStat summerer renten.
+  assert.ok(S5.s[id].AUSDT.ls && typeof S5.s[id].AUSDT.r === 'string');
+  assert.ok(M.delStat(S5, id, mynter, 0, D).rente >= 0);
+  assert.strictEqual(M.delStat(les('solo.json'), id, mynter, 0, D).rente, undefined);
+  // En ny kjøring innen 20 timer hopper over seg selv, men ikke når et lånenivå mangler eller er eldre.
+  assert.strictEqual(await Hm.kjor(m0, Object.assign({}, valg, { naa: naa + 1000 })), null);
+  assert.ok(await Hm.kjor(m0, Object.assign({}, valg, { naa: naa + 1000, laanNivaa: [50, 100] })));
+  assert.ok(fs.existsSync(path.join(m0, 'historikk', 'laan-100', 'aar.json')));
+  // Et nivå som ikke lenger er med, ryddes bort.
+  assert.ok(await Hm.kjor(m0, Object.assign({}, valg, { naa: naa + 2000, laanNivaa: [50], tving: true })));
+  assert.ok(!fs.existsSync(path.join(m0, 'historikk', 'laan-100')));
+});

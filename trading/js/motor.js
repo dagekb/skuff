@@ -70,7 +70,9 @@
     },
     gebyr: { taker: 0.001, maker: 0.001, bnbRabatt: false },  // Binance spot, vanlig bruker (VIP 0)
     slure: 0.0003,               // ekstra prisavvik på markedsordre, i tillegg til kjøps-/salgskurs
-    laanRente: 0.1,              // rente per år på lånte mynter ved short (Binance Margin; varierer, dette er et forsiktig anslag)
+    laanRente: 0.1,              // rente per år på det som er lånt: mynter ved short og USDT ved lån (Binance Margin; varierer)
+    laan: 0,                     // lån: hvor mye som kan lånes, som andel av kontoens verdi (0 = ingen lån, 1 = 100 %). Se storrelse.
+    laanGrense: 1.1,             // tvangssalg når verdiene er mindre enn så mange ganger lånet (Binance Cross Margin: 1,1)
     live: { maksOrdreUsdt: 50 }
   };
 
@@ -965,7 +967,7 @@
       forklaring: p => [
         `Når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}): kjøper når kursen lukker over toppen de siste ${p.innLengde} lysene, og selger under bunnen de siste ${p.utLengde} lysene (som v2).`,
         `Når Bitcoin er under trendlinjen: shorter når kursen lukker under bunnen de siste ${p.shortInn} lysene, altså låner mynten og selger den, og kjøper den tilbake når kursen lukker over toppen de siste ${p.shortUt} lysene. Da tjener den på at kursen faller.`,
-        `Short går som på Binance Margin uten giring: pengene fra salget står som sikkerhet, og lånet koster rente (regnet som ${tall((STANDARD.laanRente) * 100, 0)} % i året, et forsiktig anslag). Stoppen ligger over kursen. Stiger kursen mye, kan tapet bli større enn ved kjøp, fordi det ikke har noe tak.`,
+        `Short går som på Binance Margin, og hver short er høyst halve kontoen. Men flere short samtidig kan til sammen bli større enn kontoen (på det meste rundt 190 % i historikken). Pengene fra salget står som sikkerhet, og lånet koster rente (regnet som ${tall((STANDARD.laanRente) * 100, 0)} % i året, et forsiktig anslag). Stoppen ligger over kursen. Stiger kursen mye, kan tapet bli større enn ved kjøp, fordi det ikke har noe tak.`,
         `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt, begge veier.`,
         'Utviklet på 2018–2023 uten finjustering: short-siden er v2 speilvendt (100 lys inn, 40 lys ut). Med 7 mynter: +9 981 % (største fall 38 %) mot +3 555 % (28 %) for v2. Short-siden alene ga +216 %, mest i fallårene 2018 (+77 %) og 2022 (+57 %). Med 30 % lånerente: +8 197 %. Med bare BTC, ETH, XRP og BNB: +2 652 % (27 %) mot +1 168 % (20 %).',
         'Prøvd én gang på 2024–i dag: +95 % (største fall 34 %) mot +55 % (25 %) for v2 med 7 mynter, og +60 % mot +43 % med 4. Men v5 var dårligere enn v2 i 2024 (+32 % mot +53 %) og 2025 (−18 % mot −3 %), og vant bare i fallåret 2026 (+82 % mot +4 %). Short-siden alene tapte 14 % og 19 % de to første årene. Lang-siden er v2, som var sett i hele perioden før. Short tjener i lange fall og taper i sidelengs marked.'
@@ -1349,6 +1351,7 @@
     return pos && pos.short ? bokforDekk(konto, sym, fyll, grunn, tid) : bokforSalg(konto, sym, fyll, grunn, tid);
   }
   // Renten på lånte mynter fram til tid, trukket fra USDT (Binance regner den hver time).
+  // Med lån (cfg.laan) også renten på lånte USDT: den legges til lånet og summeres i konto.laanRente.
   function belastRente(konto, priser, tid, cfg) {
     const sats = cfg.laanRente != null ? cfg.laanRente : STANDARD.laanRente;
     for (const pos of Object.values(konto.posisjoner)) {
@@ -1360,6 +1363,33 @@
       pos.rente = (pos.rente || 0) + r;
       pos.renteTid = tid;
     }
+    if (!(cfg.laan > 0)) return;
+    const fra = konto.laanTid != null ? konto.laanTid : konto.start;
+    if (tid > fra) {
+      const g = gjeld(konto);
+      if (g > 0) trekkLaanRente(konto, g * sats * (tid - fra) / (365 * 864e5));
+      konto.laanTid = tid;
+    }
+  }
+  function trekkLaanRente(konto, r) {
+    if (!(r > 0)) return;
+    konto.saldo[konto.valuta] -= r;
+    konto.laanRente = (konto.laanRente || 0) + r;
+  }
+  // Lånte USDT: det som mangler når pengene fra short-salg (bundet som sikkerhet) er holdt utenfor.
+  function gjeld(konto) {
+    let bundet = 0;
+    for (const p of Object.values(konto.posisjoner)) if (p.short) bundet += p.kostnad;
+    return Math.max(0, bundet - konto.saldo[konto.valuta]);
+  }
+  // Hvor godt lånene er dekket til prisene som er oppgitt: verdiene delt på lånene (USDT og lånte mynter), slik Binance
+  // regner «margin level». Uendelig uten lån.
+  function laanNivaa(konto, priser) {
+    const v = konto.valuta;
+    let eier = Math.max(0, konto.saldo[v]), skylder = Math.max(0, -konto.saldo[v]);
+    for (const [mynt, antall] of Object.entries(konto.saldo)) if (mynt !== v && antall) eier += antall * (priser[mynt + v] || 0);
+    for (const [mynt, antall] of Object.entries(konto.lan || {})) if (antall) skylder += antall * (priser[mynt + v] || 0);
+    return skylder > 0 ? eier / skylder : Infinity;
   }
 
   // ---------- Risiko ----------
@@ -1429,17 +1459,21 @@
   }
 
   // Hvor mye USDT et kjøp skal være: tap ved stopp (inkl. gebyrer) skal være høyst risikoPerHandel av verdien.
+  // Med lån (cfg.laan, f.eks. 0,5 = 50 %) handler strategien som om kontoen var så mye større: hvert kjøp, grensen per
+  // mynt og reserven regnes av verdien × (1 + lån), og det som mangler i USDT, lånes. Lånet blir høyst lån × verdien
+  // når det kjøpes (2 000 USD og 50 % lån: handler for høyst 3 000 USD). Renten trekkes i belastRente.
   function storrelse(konto, pris, stopp, verdiNaa, cfg) {
     const r = cfg.risiko;
+    const laan = cfg.laan > 0 ? +cfg.laan : 0, grunnlag = verdiNaa * (1 + laan);
     const tapPerKrone = Math.abs(pris - stopp) / pris + rundeKost(cfg);
     // Lik del (v1.2 osv.): verdien delt på antall mynter, ganget med bremsen, uansett hvor stoppen ligger.
-    let usdt = r.likDel ? verdiNaa * r.maksAndelPerMynt * bremsFaktor(konto, verdiNaa, r)
-      : (verdiNaa * r.risikoPerHandel * bremsFaktor(konto, verdiNaa, r)) / tapPerKrone;
+    let usdt = r.likDel ? grunnlag * r.maksAndelPerMynt * bremsFaktor(konto, verdiNaa, r)
+      : (grunnlag * r.risikoPerHandel * bremsFaktor(konto, verdiNaa, r)) / tapPerKrone;
     // Pengene fra short-salg er sikkerhet for lånet og kan ikke brukes på nytt (ingen giring).
     let bundet = 0;
     for (const p of Object.values(konto.posisjoner)) if (p.short) bundet += p.kostnad;
-    const ledig = (konto.saldo[konto.valuta] - bundet - verdiNaa * r.kontantReserve) / (1 + gebyrSats(cfg, false));
-    usdt = Math.min(usdt, verdiNaa * r.maksAndelPerMynt, ledig);
+    const ledig = (konto.saldo[konto.valuta] + verdiNaa * laan - bundet - grunnlag * r.kontantReserve) / (1 + gebyrSats(cfg, false));
+    usdt = Math.min(usdt, grunnlag * r.maksAndelPerMynt, ledig);
     return Math.max(0, usdt);
   }
 
@@ -1499,6 +1533,7 @@
     return { flyttet, selg };
   }
 
+  const TVANGSSALG = 'Tvangssalg (lånet var ikke lenger dekket)';
   function stoppGrunn(pos) { return pos.short ? 'Stopp-tap (short)' : pos.stopp >= pos.inngang ? 'Glidende stopp (gevinst sikret)' : 'Stopp-tap'; }
 
   // Stopp og kursmål ligger som ordre «på børsen». Sjekkes mot ett lys (1 min i papirhandel, samme intervall i backtest).
@@ -1628,9 +1663,16 @@
     const kurve = [], priser = {}, ventende = {}, startPriser = {};
     if (tider.length) { finn(tider[0]); for (let k = 0; k < N; k++) if (plass[k] >= 0) startPriser[syms[k]] = lys[k][plass[k]].o; }
     const ref = referanse(startPriser, cfg);
+    // Lån (cfg.laan): hver handel får lånet etter handelen (h.lan), renten på lånte USDT trekkes fortløpende, og blir
+    // verdiene mindre enn cfg.laanGrense ganger lånene, selges alt (som børsen ville gjort). laanStat samler tallene.
+    const laan = cfg.laan > 0, laanSats = cfg.laanRente != null ? cfg.laanRente : STANDARD.laanRente;
+    const laanStat = laan ? { rente: 0, maksAndel: 0, minNivaa: Infinity, tvang: 0 } : null;
+    const medLaan = h => { if (laan && h) h.lan = gjeld(konto); return h; };
+    const verst = {};
 
     for (const t of tider) {
       finn(t);
+      if (laan) belastRente(konto, priser, t, cfg);    // hull i lysene: renten fram til dette lyset åpner
       for (let k = 0; k < N; k++) {
         const i = plass[k];
         if (i < 0) continue;
@@ -1642,7 +1684,7 @@
           if (v.type === 'selg' && pos) {
             belastRente(konto, priser, t, cfg);
             const f = lukkFyll(pos, x.o, cfg, filtre[s], false);
-            if (f) etterSalg(bokforLukk(konto, s, f, v.grunn, t), s, t);
+            if (f) etterSalg(medLaan(bokforLukk(konto, s, f, v.grunn, t)), s, t);
           } else if (v.type === 'kjop' && !pos && kanKjope(konto, s, cfgStr, t).ok) {
             const sg = v.signal;
             const pris = sg.short ? x.o * (1 - slure) : x.o * (1 + slure);
@@ -1650,7 +1692,7 @@
             const mal = sg.mal ? pris + (sg.mal - sg.pris) : null;
             const usdt = storrelse(konto, pris, stopp, verdi(konto, Object.assign({}, priser, { [s]: x.o })), cfgStr);
             const f = sg.short ? simulerShort(pris, usdt, cfg, filtre[s]) : simulerKjop(pris, usdt, cfg, filtre[s], false);
-            if (f) (sg.short ? bokforShort : bokforKjop)(konto, s, f, { stopp, mal, grunn: sg.grunn, atr: sg.atr }, t);
+            if (f) medLaan((sg.short ? bokforShort : bokforKjop)(konto, s, f, { stopp, mal, grunn: sg.grunn, atr: sg.atr }, t));
           }
         }
         const pos = konto.posisjoner[s];
@@ -1658,15 +1700,42 @@
           const tr = sjekkStoppMal(pos, x);
           if (tr) {
             if (pos.short) belastRente(konto, priser, t, cfg);
+            const g0 = laan ? gjeld(konto) : 0;
             const f = lukkFyll(pos, tr.pris, cfg, filtre[s], tr.maker);
-            if (f) etterSalg(bokforLukk(konto, s, f, tr.grunn, t), s, t);
+            if (f) etterSalg(medLaan(bokforLukk(konto, s, f, tr.grunn, t)), s, t);
+            // Stoppen kan ha slått inn når som helst i lyset: det som ble betalt ned, koster rente for hele lyset.
+            if (laan) trekkLaanRente(konto, (g0 - gjeld(konto)) * laanSats * iv / (365 * 864e5));
           }
         }
         priser[s] = x.c;
       }
+      if (laan) {
+        // Dårligste kurs i lyset for alle på en gang (laveste for det man eier, høyeste for det man har lånt og solgt).
+        for (let k = 0; k < N; k++) {
+          const s = syms[k], pos = konto.posisjoner[s];
+          verst[s] = plass[k] < 0 ? priser[s] : pos && pos.short ? lys[k][plass[k]].h : lys[k][plass[k]].l;
+        }
+        const nivaa = laanNivaa(konto, verst), grense = cfg.laanGrense || 1.1;
+        if (nivaa < laanStat.minNivaa) laanStat.minNivaa = nivaa;
+        if (nivaa < grense) {
+          // Børsen selger når dekningen når grensen, ikke på bunnen av lyset: kursene regnes så mye bedre enn de
+          // dårligste at dekningen akkurat var på grensen (alle myntene like mye), men aldri bedre enn åpningen.
+          laanStat.tvang++;
+          const lam = grense / Math.max(nivaa, 1e-9);
+          for (let k = 0; k < N; k++) {
+            const s = syms[k], pos = konto.posisjoner[s];
+            if (!pos) continue;
+            const o = plass[k] < 0 ? verst[s] : lys[k][plass[k]].o;
+            const pris = pos.short ? Math.max(verst[s] / lam, o) : Math.min(verst[s] * lam, o);
+            const f = lukkFyll(pos, pris, cfg, filtre[s], false);
+            if (f) etterSalg(medLaan(bokforLukk(konto, s, f, TVANGSSALG, t)), s, t);
+          }
+        }
+      }
       const tLukk = t + iv;
       belastRente(konto, priser, tLukk, cfg);
       const vNaa = verdi(konto, priser);
+      if (laan) { const a = vNaa > 0 ? gjeld(konto) / vNaa : 0; if (a > laanStat.maksAndel) laanStat.maksAndel = a; }
       oppdaterRisiko(konto, vNaa, tLukk, cfg);
       for (let k = 0; k < N; k++) {
         const i = plass[k];
@@ -1680,14 +1749,16 @@
           if (sg.kjop && kanKjope(konto, s, cfgStr, tLukk).ok) ventende[s] = { type: 'kjop', signal: sg };
         }
       }
-      kurve.push([tLukk, vNaa, referanseVerdi(ref, priser)]);
+      kurve.push(laan ? [tLukk, vNaa, referanseVerdi(ref, priser), konto.laanRente || 0] : [tLukk, vNaa, referanseVerdi(ref, priser)]);
     }
 
     function etterSalg(h, s, t) {
       if (h.resultat < 0 && cfg.risiko.pauseEtterTapTimer) konto.pause[s] = t + cfg.risiko.pauseEtterTapTimer * TIME;
     }
 
-    return { konto, kurve, handler: konto.handler, stat: statistikk(konto.handler, kurve, cfg.startkapital), cfg, strat };
+    const ut = { konto, kurve, handler: konto.handler, stat: statistikk(konto.handler, kurve, cfg.startkapital), cfg, strat };
+    if (laan) { laanStat.rente = konto.laanRente || 0; ut.laan = laanStat; }
+    return ut;
   }
 
   // ---------- Historikk (én sammenhengende kjøring fra 2018, se trading/bot/historikk.js) ----------
@@ -1696,6 +1767,10 @@
   // Kjøringen bruker stor startkapital, så avrunding og minste ordre ikke spiller inn; tallene gjøres om til
   // startkapitalen ved starten av hver periode. ref har kursene ved hvert døgnskifte (null før mynten fantes).
   // Listene kan være pakket som tekst («~N» = N nuller), se pakk() i historikk.js.
+  // Med lån (historikk/laan-<N>/, se cfg.laan) har hver strategi også r = renten på lånet i ppm av verdien per døgn, og
+  // ls = [største lån / verdien, laveste dekning (verdier / lån), antall tvangssalg] for hele kjøringen.
+  const DAGTALL = ['d', 'lo', 'n', 'w', 'f', 'r'];
+  const LAAN_NIVAA = [25, 50, 100];   // lånenivåene (prosent av kontoen) som historikken regnes ut for
   function pakkUt(x) {
     if (typeof x !== 'string') return x;
     const ut = [];
@@ -1705,7 +1780,7 @@
   function histStrategi(H, id) {
     const r = H.s[id];
     if (!r) return null;
-    for (const k of ['d', 'lo', 'n', 'w', 'f']) r[k] = pakkUt(r[k]);
+    for (const k of DAGTALL) if (r[k] != null) r[k] = pakkUt(r[k]);
     if (!r.L) {
       const L = new Array(r.d.length + 1);
       L[0] = 0;
@@ -1727,21 +1802,24 @@
     const r = histStrategi(H, id);
     if (!r || !(b > a)) return null;
     const S = H.skala, L = r.L, start = H.startkapital;
-    let topp = L[a], maksNed = 0, n = 0, w = 0, gebyr = 0;
+    let topp = L[a], maksNed = 0, n = 0, w = 0, gebyr = 0, rente = 0;
     for (let k = a; k < b; k++) {
       const lav = L[k + 1] - r.lo[k];
       if (lav < topp) maksNed = Math.max(maksNed, 1 - Math.exp((lav - topp) / S));
       if (L[k + 1] > topp) topp = L[k + 1];
       n += r.n[k]; w += r.w[k];
       if (r.f[k]) gebyr += (r.f[k] / 1e6) * start * Math.exp((L[k] - L[a]) / S);
+      if (r.r && r.r[k]) rente += (r.r[k] / 1e6) * start * Math.exp((L[k] - L[a]) / S);
     }
     const ref = histRefFaktor(H, a, b);
     const avk = Math.exp((L[b] - L[a]) / S) - 1;
-    return {
+    const ut = {
       avkastning: avk, refAvkastning: ref == null ? null : ref - 1, sluttverdi: start * (1 + avk),
       handler: n, vunnet: w, tapt: n - w, treff: n ? w / n : 0, maksNedgang: maksNed, gebyr,
       perAar: Math.pow(1 + avk, 365 / (b - a)) - 1
     };
+    if (r.r) ut.rente = rente;     // renten på lånet i perioden (USD med startkapitalen ved a), bare med lån
+    return ut;
   }
   // Verdikurve (ett punkt per døgn) for strategien og kjøp og hold fra døgn a til b: [[t, verdi, kjøp og hold], ...]
   function periodeKurve(H, id, a, b, maks) {
@@ -1763,7 +1841,7 @@
     const r = m && m[sym];
     if (!r) return null;
     if (!r.L) {
-      for (const k of ['d', 'lo', 'n', 'w', 'f']) r[k] = pakkUt(r[k]);
+      for (const k of DAGTALL) if (r[k] != null) r[k] = pakkUt(r[k]);
       const L = new Array(r.d.length + 1);
       L[0] = 0;
       for (let k = 0; k < r.d.length; k++) L[k + 1] = L[k] + r.d[k];
@@ -1795,7 +1873,8 @@
   function delStat(HS, id, syms, a, b) {
     if (!(b > a) || !syms.length || !HS.s[id] || !syms.some(s => HS.s[id][s])) return null;
     const S = HS.skala, start = HS.startkapital, V = delVerdier(HS, id, syms, a), N = V.N;
-    let topp = 1, maksNed = 0, n = 0, w = 0, gebyr = 0;
+    let topp = 1, maksNed = 0, n = 0, w = 0, gebyr = 0, rente = 0;
+    const medRente = V.ser.some(r => r && r.r);
     for (let k = a; k < b; k++) {
       let v = 0, lav = 0;
       for (let i = 0; i < N; i++) {
@@ -1805,6 +1884,7 @@
         lav += x * Math.exp(-r.lo[k] / S);
         n += r.n[k]; w += r.w[k];
         if (r.f[k]) gebyr += (r.f[k] / 1e6) * (start / N) * V.u(i, k);
+        if (r.r && r.r[k]) rente += (r.r[k] / 1e6) * (start / N) * V.u(i, k);
       }
       v /= N; lav /= N;
       if (lav < topp) maksNed = Math.max(maksNed, 1 - lav / topp);
@@ -1812,11 +1892,13 @@
     }
     const ref = delRefFaktor(HS, syms, a, b);
     const avk = V.v(b) - 1;
-    return {
+    const ut = {
       avkastning: avk, refAvkastning: ref == null ? null : ref - 1, sluttverdi: start * (1 + avk),
       handler: n, vunnet: w, tapt: n - w, treff: n ? w / n : 0, maksNedgang: maksNed, gebyr,
       perAar: Math.pow(1 + avk, 365 / (b - a)) - 1
     };
+    if (medRente) ut.rente = rente;
+    return ut;
   }
   function delKurve(HS, id, syms, a, b, maks) {
     const ut = [];
@@ -1887,15 +1969,15 @@
 
   return {
     soloStrategi, soloSerie, delRefFaktor, delStat, delKurve, sparing, internrente, histRel, histRefRel, delRel, delRefRel,
-    histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag, pakkUt,
+    histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag, pakkUt, LAAN_NIVAA,
     STANDARD, INTERVALL_MS, INTERVALLER, AKSJER, AKSJE_MARKED, VALUTAER, VALUTA_MARKED, FAMILIER, medStandard, flett, basis, osloDato,
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 30,
+    VERSJON: 31,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg, simulerShort, simulerDekk, lukkFyll,
-    nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente,
+    nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente, gjeld, laanNivaa, TVANGSSALG,
     oppdaterRisiko, kanKjope, storrelse, risikoFor, bremsFaktor,
     signalInn, forvaltPosisjon, sjekkStoppMal, stoppGrunn,
     referanse, referanseVerdi, statistikk, perMynt, backtest, utenNodstopp, nodstoppTid,

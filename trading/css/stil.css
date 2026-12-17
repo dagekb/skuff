@@ -346,6 +346,9 @@ body.ikke-krypto .mynt-brikker.kompakt { grid-template-columns: repeat(auto-fill
 .spar-tittel { font-weight: 600; }
 .spar-felt { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .9rem; max-width: 100%; }
 .spar-felt input { width: 7.5em; min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; }
+/* Lån: velges ved siden av sparingen (Av, 25 %, 50 %, 100 %), med renten som liten tekst etter. */
+.laan-valg { display: inline-flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; font-size: .9rem; max-width: 100%; }
+.laan-merk { color: var(--muted); }
 /* Alle bevegelser: hvert slag har farge, stripe i venstre kant og et merke med tegn og tekst, så fargen ikke er eneste skille. */
 .tabell tr.bev-rad { --bev: var(--muted); background: color-mix(in srgb, var(--bev) 7%, transparent); }
 .tabell tr.bev-rad td:first-child { box-shadow: inset 4px 0 0 var(--bev); padding-left: 12px; }

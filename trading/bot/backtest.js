@@ -65,6 +65,7 @@ async function hentAlt(syms, iv, naa, dager) {
 
 async function kjor(mappe, valg = {}) {
   const ekte = M.medStandard(JSON.parse(fs.readFileSync(INNSTILLINGER, 'utf8')));
+  ekte.laan = 0;      // backtestene er uten lån, som papirhandelen (lån finnes bare i historikken)
   const cfg = M.utenNodstopp(ekte);   // hele perioden vises; når nødstoppen ville slått inn, står i «nodstopp»
   const ut = path.join(mappe, 'backtest');
   fs.mkdirSync(ut, { recursive: true });

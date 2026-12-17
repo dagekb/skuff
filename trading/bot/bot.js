@@ -78,6 +78,9 @@ function strategierFor(cfg) {
 
 async function runde(mappe, valg = {}) {
   const cfg = M.medStandard(lesJson(INNSTILLINGER, {}));
+  // Lån (cfg.laan) finnes bare i historikken (dashbordets bryter «Lån»): boten låner aldri, hverken i papirhandelen
+  // eller mot Binance, uansett hva som står i innstillingene.
+  cfg.laan = 0;
   const naa = valg.naa || Date.now();
   const filer = { tilstand: path.join(mappe, 'tilstand.json'), handler: path.join(mappe, 'handler.json'), kurve: path.join(mappe, 'kurve.json') };
   fs.mkdirSync(mappe, { recursive: true });

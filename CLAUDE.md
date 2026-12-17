@@ -495,6 +495,15 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Sparing (eieren ba om det 17. desember 2026): fast innskudd i USD hver måned og uttak av en andel av beholdningen ved
   nyttår (også i tapsår), under «Siste 2 år»/«Siste 4 år»/«Siste 6 år»/«År for år» (fra 2018, tallvalget «Med sparing»: verdien ved hvert nyttår)/«Velg periode» og på strategisiden for historikken (localStorage `trading-sparing`, `M.sparing()` med
   `histRel`/`histRefRel`/`delRel`/`delRefRel`). Innskuddene følger kontoens prosentvise utvikling (en forenkling).
+- Lån (eieren ba om det 17. desember 2026, i stedet for en egen v6.1 med lån): bryteren «Lån» ved siden av sparingen
+  (Av, 25, 50, 100 % av kontoen, 10 % rente per år, localStorage `trading-laan`, bare krypto og bare periodene fra
+  historikken). `cfg.laan` i `storrelse()`: strategien handler som om kontoen var så mye større, og det som mangler,
+  lånes (høyst lån × verdien ved kjøpet). Renten på lånte USDT trekkes i `belastRente()` (`gjeld()`), og er verdiene
+  under `laanGrense` (1,1) ganger lånene, selges alt (`laanNivaa()`, `TVANGSSALG`). `historikk.js` kjører alt en gang
+  til per nivå (`M.LAAN_NIVAA`, egne prosesser) til `historikk/laan-<N>/`, med handlene bare for våre egne strategier;
+  døgntallene får `r` (rente) og `ls`, handlene kolonnen `lan`. Dashbordet bytter datasett med `LAAN`/`hist()`/
+  `byttLaan()`, og `laanMerknad()` skal alltid stå i teksten når lånet er med. Uten lån skal alle tall være helt
+  uendret. Boten og backtestene låner aldri (`cfg.laan = 0`). Se «Lån» i `trading/README.md`.
 - Aksjer og valuta (eieren ba om dem 17. desember 2026): bryteren «Krypto | Aksjer | Valuta» øverst (localStorage
   `trading-marked`, `?marked=`). Markedene blandes aldri: egne filer i `aksjer/historikk/` og `valuta/historikk/` på
   datagrenen (`trading/bot/aksjer.js [--valuta]`, døgnlys fra Yahoo Finance; aksjene justert for utbytte, Equinor som EQNR
