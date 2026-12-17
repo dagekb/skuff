@@ -465,7 +465,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   med Live/90/180/365 dager, Siste 2 år, Siste 4 år, Siste 6 år, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi, med de samme
   periodene og myntvalget, og «Spol gjennom
   tiden»: glider og dra i grafene for å se kurs, handler, stopp og kontoverdi lys for lys, valgfri lyslengde (lys hentet
-  i biter, `spolBit`) og tidslinje per mynt (`spolBaner`); også «Siden 2018» via `historikk/handler/<id>.json`), `#handler`, `#test`, `#selv`, `#om`. Aktive
+  i biter, `spolBit`) og tidslinje per mynt (`spolBaner`); også «Siden 2018» via `historikk/handler/<id>.json`); og «Alle bevegelser» for periodene fra historikken: innskudd, uttak, kjøp og salg i mynt og USD, filtrert på år
+  (`detaljBev`/`bevRader`; med bare noen mynter fra `historikk/handler-solo/<id>.json`, eierens ønske 17. desember 2026), `#handler`, `#test`, `#selv`, `#om`. Aktive
   strategier lagres i nettleseren (localStorage `trading-aktive`, standard `aktive` fra innstillingene); «Min portefølje»
   viser linjen som kan kopieres til innstillingene. «Handle selv» er en egen papirkonto bare i nettleseren (`trading-selv`).
 - Endres noe under `trading/js/` eller `trading/css/`: øk `?v=` i `trading/index.html` og `VERSJON` i motor.js (`MOTOR_VERSJON` i

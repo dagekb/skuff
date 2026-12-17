@@ -4,6 +4,8 @@
 //   aar.json    tall per strategi og år (og for hele perioden), til tabellen
 //   dager.json  daglige tall per strategi (se periodeStat i js/motor.js), så dashbordet kan regne ut hvilken som helst periode
 //   handler/<id>.json  alle handlene i den felles kontoen, med beløpene som andel av kontoen (til «Spol gjennom tiden»)
+//   handler-solo/<id>.json  handlene med hver mynt alene i egen konto, beløpene som andel av den myntens konto
+//                      (til «Alle bevegelser» når bare noen mynter er valgt)
 //
 // Lysene (15 minutter, siden august 2017) hentes én gang og lagres i en egen mappe utenfor repoet, ett år per fil.
 // Ferdige år hentes aldri på nytt; for inneværende år hentes bare det som er nytt. 1 time og 4 timer settes sammen
@@ -132,21 +134,26 @@ function tilDager(r, D, start0 = START) {
 }
 
 // Handlene i én sammenhengende kjøring. Kontoen er kunstig stor (KJORE_KAPITAL), så beløpene lagres som andel av
-// kontoens verdi rett før handelen; dashbordet ganger dem med verdien i grafen den viser.
+// kontoens verdi rett før handelen; dashbordet ganger dem med verdien i grafen den viser. r kan være en liste med
+// kjøringer (én per mynt alene); da er andelen regnet av kontoen til kjøringen handelen kom fra.
 const HANDEL_KOLONNER = ['tid', 'mynt', 'side', 'pris', 'andel', 'resultatAndel', 'resultatPst', 'stopp', 'mal', 'grunn', 'short'];
 function tilHandler(r, syms, naa) {
-  const kurve = r.kurve, grunner = [], gi = {};
-  const hl = r.handler.slice().sort((a, b) => a.tid - b.tid);
-  let k = -1;
+  const grunner = [], gi = {}, rader = [];
   const p = x => (x == null ? null : +(+x).toPrecision(6));
-  const rader = hl.map(h => {
-    while (k + 1 < kurve.length && kurve[k + 1][0] < h.tid) k++;
-    const v = k >= 0 ? kurve[k][1] : r.cfg.startkapital;
-    const g = h.grunn || '';
-    if (!(g in gi)) { gi[g] = grunner.length; grunner.push(g); }
-    return [h.tid, syms.indexOf(h.symbol), h.side === 'kjop' ? 0 : 1, p(h.pris), +(h.verdi / v).toPrecision(4),
-      h.resultat == null ? null : +(h.resultat / v).toPrecision(4), h.resultatPst == null ? null : +h.resultatPst.toFixed(4), p(h.stopp), p(h.mal), gi[g], h.short ? 1 : 0];
-  });
+  for (const kj of Array.isArray(r) ? r : [r]) {
+    const kurve = kj.kurve;
+    const hl = kj.handler.slice().sort((a, b) => a.tid - b.tid);
+    let k = -1;
+    for (const h of hl) {
+      while (k + 1 < kurve.length && kurve[k + 1][0] < h.tid) k++;
+      const v = k >= 0 ? kurve[k][1] : kj.cfg.startkapital;
+      const g = h.grunn || '';
+      if (!(g in gi)) { gi[g] = grunner.length; grunner.push(g); }
+      rader.push([h.tid, syms.indexOf(h.symbol), h.side === 'kjop' ? 0 : 1, p(h.pris), +(h.verdi / v).toPrecision(4),
+        h.resultat == null ? null : +(h.resultat / v).toPrecision(4), h.resultatPst == null ? null : +h.resultatPst.toFixed(4), p(h.stopp), p(h.mal), gi[g], h.short ? 1 : 0]);
+    }
+  }
+  rader.sort((a, b) => a[0] - b[0] || a[2] - b[2]);
   return { laget: naa, start: START, mynter: syms, kolonner: HANDEL_KOLONNER, grunner, rader };
 }
 
@@ -173,7 +180,7 @@ async function kjor(mappe, valg = {}) {
     const mangler = gammel ? (valg.ider || M.strategiIder()).filter(id => !gammel.strategier || !gammel.strategier[id]) : [];
     const mf = lesJson(path.join(ut, 'mynter.json'));
     const sammeMynter = gammel && JSON.stringify(gammel.mynter) === JSON.stringify(cfg.mynter) && mf && mf.solo && fs.existsSync(path.join(ut, 'solo.json')) &&
-      (valg.ider || M.strategiIder()).every(id => fs.existsSync(path.join(ut, 'handler', id + '.json')));
+      (valg.ider || M.strategiIder()).every(id => fs.existsSync(path.join(ut, 'handler', id + '.json')) && fs.existsSync(path.join(ut, 'handler-solo', id + '.json')));
     if (gammel && naa - gammel.laget < 20 * 36e5 && !mangler.length && sammeMynter) { console.log('Historikken er under 20 timer gammel. Hopper over (bruk --tving).'); return null; }
   }
   const t0 = Date.now();
@@ -228,13 +235,16 @@ async function kjor(mappe, valg = {}) {
       // Hver mynt alene med sin egen konto, så dashbordet kan dele pengene likt på myntene man velger.
       const sStrat = M.soloStrategi(id, cfg.overstyr);
       solo[id] = {}; soloD[id] = {};
+      const soloKjor = [];
       for (const s of syms) {
         const rs = M.backtest({ [s]: data[s] }, cfg, sStrat, { fra: START, til: slutt, filtre, ind: { [s]: ind[s] } });
+        soloKjor.push(rs);
         solo[id][s] = soloAar(rs, aarListe(D), cfg.startkapital);
         const dt = tilDager(rs, D);
         for (const k of ['d', 'lo', 'n', 'w', 'f']) dt[k] = pakk(dt[k]);
         soloD[id][s] = dt;
       }
+      skrivJson(path.join(ut, 'handler-solo', id + '.json'), tilHandler(soloKjor, syms, naa));
     }
     console.log(`${iv}: ${liste.length} strategier på ${((Date.now() - t1) / 1000).toFixed(0)} s`);
   }

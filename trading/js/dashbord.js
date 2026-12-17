@@ -1250,6 +1250,7 @@
     const hist = erHist(D.periode);
     $('#s-velg-periode').hidden = D.periode !== 'valgt';
     for (const k of ['#s-mynt-kort', '#s-kurs-kort', '#s-handler-kort']) $(k).hidden = hist;
+    if (!hist) $('#s-bev-kort').hidden = true;
     myntAvkryss($('#s-mynter'), $('#s-mynter-melding'), true);
     const dineT = myntTekst(new Set(valgteMynter()));
     $('#s-mynter-under').textContent = alleValgt()
@@ -1848,6 +1849,145 @@
     c.setAttribute('aria-label', `Tidslinje for ${syms.length} mynter: når boten eide hver mynt, med kjøp og salg. Valgt tidspunkt ${tid(t)}.`);
   }
 
+  // ---------- Alle bevegelser ----------
+  // Innskudd, uttak ved nyttår, kjøp og salg i perioden fra historikken, med beløpet i mynt og i USD. Handlene er lagret
+  // som andel av kontoen (historikk/handler/<id>.json, eller handler-solo/<id>.json med hver mynt alene), og gjøres om til
+  // kontoen i grafen: 1 000 USD ved start, med innskudd og uttak når sparing er valgt.
+  const BEV_VIS = [['alt', 'Alt'], ['penger', 'Inn og ut'], ['handler', 'Kjøp og salg']];
+  async function detaljBev(id, H, v, b, P0) {
+    const kort = $('#s-bev-kort'), D = G.detalj;
+    const HS = delt() && G.soloH ? G.soloH : null, syms = valgteMynter();
+    let F;
+    try { F = await lastFil((HS ? 'hs-' : 'hh-') + id, `historikk/${HS ? 'handler-solo' : 'handler'}/${id}.json`, 3600000); } catch (e) { kort.hidden = true; return; }
+    if (G.detalj.id !== id || G.detalj.periode !== P0) return;
+    const nokkel = `${id}-${v.a}-${b}-${H.laget}-${HS ? syms.join() : 'alle'}-${JSON.stringify(sparValg())}`;
+    if (!G.bev || G.bev.nokkel !== nokkel) G.bev = Object.assign({ nokkel }, bevRader(F, H, HS, id, syms, v.a, b));
+    if (!G.bev.rader) { kort.hidden = true; return; }
+    kort.hidden = false;
+    const alle = G.bev.rader;
+    const aarene = [];
+    for (let y = new Date(H.start + v.a * DAG_MS).getUTCFullYear(); y <= new Date(H.start + (b - 1) * DAG_MS).getUTCFullYear(); y++) aarene.push(y);
+    if (D.bevAar !== 'alle' && !aarene.includes(+D.bevAar)) D.bevAar = 'alle';
+    if (!BEV_VIS.some(x => x[0] === D.bevVis)) D.bevVis = 'alt';
+    const tegn = () => detaljBev(id, H, v, b, P0);
+    segment($('#s-bev-aar'), [['alle', 'Alle år'], ...aarene.map(y => [String(y), String(y)])], D.bevAar, x => { D.bevAar = String(x); D.bevAntall = 200; tegn(); });
+    segment($('#s-bev-vis'), BEV_VIS, D.bevVis, x => { D.bevVis = x; D.bevAntall = 200; tegn(); });
+    const iAar = alle.filter(r => D.bevAar === 'alle' || new Date(r.t).getUTCFullYear() === +D.bevAar);
+    const rader = iAar.filter(r => D.bevVis === 'alt' || (D.bevVis === 'penger' ? r.penger : !r.penger));
+    G.bevVist = rader;
+
+    // Summene for året (eller hele perioden) som fliser.
+    const sum = (f, x) => iAar.filter(f).reduce((s, r) => s + x(r), 0);
+    const inn = sum(r => r.type === 'inn' || r.type === 'start', r => r.usd), ut = sum(r => r.type === 'ut', r => r.usd);
+    const kjopt = iAar.filter(r => r.type === 'handel' && r.mark === 'kjop'), solgt = iAar.filter(r => r.type === 'handel' && r.mark === 'selg');
+    const lukket = iAar.filter(r => r.type === 'handel' && r.resultat != null);
+    const res = lukket.reduce((s, r) => s + r.resultat, 0);
+    const f = $('#s-bev-fliser');
+    f.textContent = '';
+    const nInn = iAar.filter(r => r.type === 'inn').length;
+    flis(f, 'Satt inn', usd(inn, 0), iAar.some(r => r.type === 'start') ? (nInn ? `start og ${nInn} innskudd` : 'ved start') : `${nInn} innskudd`);
+    flis(f, 'Tatt ut', usd(ut, 0), ut ? 'ved nyttår' : 'ingen uttak');
+    // Kjøp og salg i sum kan bli store tall: kort form i flisen, hele beløpet under.
+    const omsatt = (navn, liste, ord) => { const x = liste.reduce((s, r) => s + r.usd, 0); flis(f, navn, x >= 1e5 ? `${kortTall(x)} USD` : usd(x, 0), `${liste.length} ${ord}${x >= 1e5 ? `, ${usd(x, 0)}` : ''}`); };
+    omsatt('Kjøpt for', kjopt, 'kjøp');
+    omsatt('Solgt for', solgt, 'salg');
+    flis(f, 'Resultat av handlene', (res >= 0 ? '+' : '') + usd(res, 0), `${lukket.length} avsluttet, etter gebyrer`, kl(res));
+    flis(f, D.bevAar === 'alle' ? 'Kontoen til slutt' : `Kontoen ved slutten av ${D.bevAar}`, usd(G.bev.aarSlutt(D.bevAar === 'alle' ? null : +D.bevAar), 0),
+      D.bevAar !== 'alle' && G.bev.harUttak ? 'før uttaket ved nyttår' : '');
+
+    $('#s-bev-tittel').textContent = `Alle bevegelser (${nf(0).format(rader.length)})`;
+    if (!D.bevAntall) D.bevAntall = 200;
+    tabell($('#tab-s-bev'), [
+      { navn: 'Tid', verdi: r => (r.type === 'handel' ? tid(r.t) : dato(r.t)) },
+      { navn: 'Hva', verdi: r => r.hva, klasse: r => (r.mark ? 'side-' + r.mark : 'bev-' + r.type) },
+      { navn: 'Mynt', verdi: r => (r.sym ? basis(r.sym) : '') },
+      { navn: 'Antall', tall: true, verdi: r => (r.antall != null ? antall(r.antall) : '') },
+      { navn: 'Kurs', tall: true, verdi: r => (r.pris != null ? pris(r.pris) : '') },
+      { navn: 'Beløp', tall: true, verdi: r => usd(r.usd) },
+      { navn: 'Resultat', tall: true, verdi: r => (r.resultat != null ? `${usdF(r.resultat)} (${pst(r.resPst)})` : ''), klasse: r => (r.resultat != null ? kl(r.resultat) : '') },
+      { navn: 'Kontoen', tall: true, verdi: r => usd(r.konto, 0) },
+      { navn: 'Grunn', klasse: () => 'grunn', verdi: r => r.grunn || '' }
+    ], rader.slice(0, D.bevAntall), 'Ingen bevegelser i ' + (D.bevAar === 'alle' ? 'perioden.' : D.bevAar + '.'));
+    const flere = $('#s-bev-flere');
+    flere.hidden = rader.length <= D.bevAntall;
+    flere.textContent = `Vis flere (${nf(0).format(rader.length - D.bevAntall)} til)`;
+    const sv = sparValg();
+    $('#s-bev-under').textContent = `${periodeTekst(v)}, eldste først. ${usd(H.startkapital, 0)} ved start` +
+      (HS ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg med sin del` : '') +
+      (sparAktiv() ? `, ${sparTekst()}` : '') + '. Beløpene er regnet om fra én sammenhengende kjøring siden 2018 til denne kontoen: en handel som brukte 30 % av kontoen der, ' +
+      'bruker 30 % her. «Kontoen» er verdien ved starten av døgnet. Resultatet er etter gebyrer.' +
+      (sv.mnd > 0 ? ' Innskudd som kommer mens boten eier mynter, regnes som om de fulgte kontoen med en gang (en forenkling), så et salg kan være større enn kjøpet.' : '') +
+      (iAar.some(r => r.type === 'for') ? ' «Eide ved start» er mynter kjøpt før perioden som fortsatt var åpne, verdsatt til kursen ved start.' : '');
+  }
+  function bevRader(F, H, HS, id, syms, a, b) {
+    const start = H.startkapital, sv = sparValg(), N = syms.length;
+    const rel = HS ? M.delRel(HS, id, syms, a) : M.histRel(H, id, a);
+    if (!rel) return null;
+    // Kontoens verdi ved starten av hvert døgn k (etter innskudd og uttak den dagen).
+    const sp = sparAktiv() ? sparFor(H, id, a, b, b - a + 1) : null;
+    const verdi = k => { k = Math.max(a, Math.min(b, k)); return sp ? sp.kurve[k - a][1] : start * rel(k); };
+    // Hva én enhet av handelens andel er verdt i USD: hele kontoen, eller myntens del når hver mynt handles for seg.
+    const myntRel = {};
+    const enhet = (k, sym) => {
+      k = Math.max(a, Math.min(b, k));
+      if (!HS) return verdi(k);
+      if (!myntRel[sym]) myntRel[sym] = M.delRel(HS, id, [sym], a) || (() => 1);
+      return (verdi(k) / rel(k) / N) * myntRel[sym](k);
+    };
+    const dag = t => Math.floor((t - H.start) / DAG_MS);
+    const ut = [], tA = H.start + a * DAG_MS, tB = H.start + b * DAG_MS;
+    ut.push({ t: tA, type: 'start', penger: true, hva: 'Satt inn ved start', usd: start, konto: start });
+    if (sp) {
+      for (let i = 1; i < sp.kurve.length; i++) {
+        const d = sp.kurve[i][2] - sp.kurve[i - 1][2];
+        if (d > 0) ut.push({ t: sp.kurve[i][0], type: 'inn', penger: true, hva: 'Innskudd', usd: d, konto: sp.kurve[i][1] });
+      }
+      for (const y of sp.aar) if (y.uttak > 0) {
+        const t = Date.UTC(y.aar + 1, 0, 1);
+        ut.push({ t, type: 'ut', penger: true, hva: `Uttak ved nyttår (${nf(0).format(sv.uttak)} %)`, usd: y.uttak, konto: y.verdi });
+      }
+    }
+    const k = F.kolonner.reduce((o, n, i) => (o[n] = i, o), {});
+    const dine = new Set(syms), apne = {};
+    for (const r of F.rader) {
+      const t = r[k.tid], sym = F.mynter[r[k.mynt]];
+      if (!dine.has(sym)) continue;
+      if (t >= tB) break;
+      const h = { side: r[k.side] ? 'selg' : 'kjop', short: k.short != null && !!r[k.short] };
+      if (t < tA) { if (h.side === 'kjop') apne[sym] = r; else delete apne[sym]; continue; }
+      const kd = dag(t), e = enhet(kd, sym), usdV = r[k.andel] * e;
+      ut.push({
+        t, type: 'handel', sym, hva: handlingNavn(h), mark: markType(h), pris: r[k.pris], usd: usdV, antall: usdV / r[k.pris],
+        resultat: r[k.resultatAndel] == null ? null : r[k.resultatAndel] * e, resPst: r[k.resultatPst], grunn: F.grunner[r[k.grunn]], konto: verdi(kd)
+      });
+    }
+    // Mynter kjøpt før perioden som fortsatt var åpne ved start: mengden regnet om til kontoen ved start.
+    const forRader = [];
+    for (const [sym, r] of Object.entries(apne)) {
+      const kb = dag(r[k.tid]);
+      if (kb < 0) continue;
+      const vekst = (HS ? M.delRel(HS, id, [sym], kb) : M.histRel(H, id, kb));
+      const g = vekst ? vekst(a) : null;
+      if (!g) continue;
+      const kjopt = r[k.andel] * enhet(a, sym) / g, mengde = kjopt / r[k.pris];
+      const kurs = (H.ref[sym] && H.ref[sym][a]) || r[k.pris];
+      const short = k.short != null && !!r[k.short];
+      forRader.push({ t: tA, type: 'for', sym, hva: short ? 'Short fra før' : 'Eide ved start', pris: kurs, antall: mengde, usd: mengde * kurs, konto: start,
+        grunn: `${short ? 'Shortet' : 'Kjøpt'} ${dato(r[k.tid])} til ${pris(r[k.pris])}` });
+    }
+    const alle = ut.concat(forRader).sort((x, y) => x.t - y.t || bevOrden(x) - bevOrden(y));
+    // Kontoen ved slutten av året y (før uttaket og innskuddet ved nyttår), eller ved slutten av perioden.
+    const aarSlutt = y => {
+      if (y == null) return verdi(b);
+      const s = sp && sp.aar.find(x => x.aar === y);
+      if (s) return s.verdi + s.uttak;
+      const kk = Math.round((Date.UTC(y + 1, 0, 1) - H.start) / DAG_MS);
+      return kk >= b ? verdi(b) : sp ? sp.kurve[kk - a][1] - (sp.kurve[kk - a][2] - sp.kurve[kk - a - 1][2]) : verdi(kk);
+    };
+    return { rader: alle, aarSlutt, harUttak: !!(sp && sp.uttatt > 0) };
+  }
+  const bevOrden = r => ({ ut: 0, start: 1, inn: 2, for: 3, handel: 4 })[r.type];
+
   // «Siden 2018» og «Velg periode»: handlene fra historikken.
   async function spolHist(id, H, v) {
     const kort = $('#s-spol-kort');
@@ -1958,6 +2098,7 @@
         `«Per år med sparing» er avkastningen per år på pengene fra den dagen de ble satt inn, og kan sammenlignes med «Snitt per år». ${histMerknad()}`);
     } else detaljGraf(HS ? M.delKurve(HS, id, syms, v.a, b, 800) : M.periodeKurve(H, id, v.a, v.b), start, `${periodeTekst(v)} med ${usd(start, 0)} fiktive penger ved starten${dineDel}. ${histMerknad()}`);
     spolHist(id, H, v);
+    detaljBev(id, H, v, b, P0);
     const r = $('#s-velg-periode');
     if (r) r.hidden = D.periode !== 'valgt';
     if (D.periode === 'valgt') { $('#s-fra').value = v.fra; $('#s-til').value = v.til; $('#s-fra').max = $('#s-til').max = isoDag(A.slutt - DAG_MS); }
@@ -2081,6 +2222,21 @@
     for (const h of handler) {
       linjer.push([new Date(h.tid).toISOString(), h.s || '', h.symbol, h.short ? (h.side === 'kjop' ? 'short' : 'kjop_tilbake') : h.side, h.pris, h.antall, (+h.verdi).toFixed(2), (+h.gebyr).toFixed(4),
         h.resultat != null ? (+h.resultat).toFixed(2) : '', '"' + String(h.grunn || '').replace(/"/g, '""') + '"'].join(';'));
+    }
+    const a = el('a');
+    a.href = URL.createObjectURL(new Blob([linjer.join('\n')], { type: 'text/csv' }));
+    a.download = filnavn;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+
+  function bevCsv(rader, filnavn) {
+    const kol = ['tid', 'hva', 'mynt', 'antall', 'kurs_usd', 'belop_usd', 'resultat_usd', 'konto_usd', 'grunn'];
+    const q = x => '"' + String(x || '').replace(/"/g, '""') + '"';
+    const linjer = [kol.join(';')];
+    for (const r of rader) {
+      linjer.push([new Date(r.t).toISOString(), q(r.hva), r.sym ? basis(r.sym) : '', r.antall != null ? +r.antall.toPrecision(8) : '', r.pris != null ? r.pris : '',
+        r.usd.toFixed(2), r.resultat != null ? r.resultat.toFixed(2) : '', r.konto != null ? r.konto.toFixed(2) : '', q(r.grunn)].join(';'));
     }
     const a = el('a');
     a.href = URL.createObjectURL(new Blob([linjer.join('\n')], { type: 'text/csv' }));
@@ -2476,7 +2632,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 22;
+  const MOTOR_VERSJON = 23;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');
@@ -2506,6 +2662,8 @@
       });
     }
     $('#s-aktiver').addEventListener('click', () => { const id = G.detalj.id; settAktiv(id, !aktive().includes(id)); visDetalj(); });
+    $('#s-bev-flere').addEventListener('click', () => { G.detalj.bevAntall = (G.detalj.bevAntall || 200) + 500; visDetalj(); });
+    $('#s-bev-csv').addEventListener('click', () => bevCsv(G.bevVist || [], `${G.detalj.id}-bevegelser-${G.detalj.bevAar || 'alle'}.csv`));
     $('#s-flere').addEventListener('click', () => { G.detalj.vis += 300; detaljHandler(G.detaljHandler || [], G.detaljHandler ? G.detaljHandler.length : 0); });
     $('#s-csv').addEventListener('click', () => lastNedCsv((G.detaljHandler || []).map(h => Object.assign({ s: G.detalj.id }, h)), `${G.detalj.id}-${G.detalj.periode}.csv`));
     $('#s-test-lenke').addEventListener('click', () => { G.testValg = G.detalj.id; });

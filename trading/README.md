@@ -78,6 +78,11 @@ På dashbordet:
   glidende stopp flyttes senere, men det lagres ikke). Kontoverdien er lest av kurven, så den er omtrentlig mellom
   punktene. For historikken lagrer `historikk.js` alle handlene i `historikk/handler/<id>.json` med beløpene som andel
   av kontoen (kjøringen bruker en kunstig stor konto); dashbordet ganger dem med verdien i grafen.
+- **Alle bevegelser** (siden for én strategi, periodene fra historikken): én tabell med innskudd ved start og hver måned,
+  uttak ved nyttår, kjøp og salg (også short og kjøpt tilbake), med antall mynter, kurs og beløp i USD, filtrert på år og
+  på «Inn og ut» eller «Kjøp og salg», med summer for året og CSV. Beløpene er andelen fra kjøringen ganget med kontoen i
+  grafen (med sparing når den er valgt). Med bare noen mynter brukes `historikk/handler-solo/<id>.json` (hver mynt alene i
+  egen konto, andelen er av den myntens konto). Mynter kjøpt før perioden som fortsatt var åpne, står som «Eide ved start».
 - **Sparing** (under «Siste 2 år», «Siste 4 år», «Siste 6 år», «År for år» og «Velg periode» i «Strategier», og på siden for én strategi for
   periodene fra historikken,
   lagres i nettleseren som `trading-sparing`): et fast beløp i USD som settes inn den 1. i hver måned, og en andel i
