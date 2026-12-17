@@ -130,6 +130,7 @@ main { padding-bottom: 40px; }
 .graf-forklaring { display: flex; gap: 14px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); margin-bottom: 6px; min-height: 1.2em; }
 .graf-nokkel { display: inline-flex; align-items: center; gap: 6px; }
 .nokkel-linje { display: inline-block; width: 16px; height: 2px; border-radius: 2px; background: var(--f); }
+.nokkel-linje.stiplet { background: repeating-linear-gradient(90deg, var(--f) 0 5px, transparent 5px 8px); }
 .nokkel-lys { display: inline-block; width: 8px; height: 12px; border-radius: 1px; border: 1.25px solid var(--graf-opp); background: linear-gradient(90deg, transparent 50%, var(--graf-ned) 50%); }
 .nokkel-kjop, .nokkel-selg { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; display: inline-block; }
 .nokkel-kjop { border-bottom: 10px solid var(--fg); }
@@ -325,3 +326,14 @@ select { max-width: 100%; }
 #graf-s-spol-verdi { margin-top: 8px; }
 @media (min-width: 700px) { .spol-fliser { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .spol-tid { flex-direction: column; align-items: stretch; gap: 0; } .spol-tid output { text-align: center; } }
+.spol-valg { margin-top: 4px; }
+.spol-etikett { color: var(--muted); font-size: .82rem; margin-left: 6px; }
+.spol-etikett:first-child { margin-left: 0; }
+.spol-baner { margin: 4px 0 12px; }
+.spol-baner canvas { display: block; }
+.spol-forklaring { margin-bottom: 2px; }
+.nokkel-eie { display: inline-block; width: 16px; height: 10px; border-radius: 2px; background: var(--graf-linje); opacity: .6; vertical-align: -1px; }
+.spar-skjema { gap: 10px 16px; }
+.spar-tittel { font-weight: 600; }
+.spar-felt { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .9rem; max-width: 100%; }
+.spar-felt input { width: 7.5em; min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; }

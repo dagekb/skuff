@@ -151,7 +151,7 @@
     this.forklaring.textContent = '';
     for (const s of data.serier) {
       const rad = lagEl('span', 'graf-nokkel');
-      const n = lagEl('i', s.type === 'lys' ? 'nokkel-lys' : 'nokkel-linje');
+      const n = lagEl('i', s.type === 'lys' ? 'nokkel-lys' : 'nokkel-linje' + (s.stiplet ? ' stiplet' : ''));
       n.style.setProperty('--f', `var(${s.farge})`);
       rad.append(n, document.createTextNode(s.navn));
       this.forklaring.append(rad);
@@ -322,10 +322,12 @@
         for (const p of pkt) g.lineTo(xAv(p[0]), yAv(p[1]));
         g.lineTo(xAv(pkt[pkt.length - 1][0]), Y1); g.closePath(); g.fill(); g.globalAlpha = 1;
       }
-      g.strokeStyle = farge; g.lineWidth = 2; g.lineJoin = 'round'; g.lineCap = 'round';
+      g.strokeStyle = farge; g.lineWidth = 2; g.lineJoin = 'round'; g.lineCap = s.stiplet ? 'butt' : 'round';
+      g.setLineDash(s.stiplet ? [6, 4] : []);
       g.beginPath();
       pkt.forEach((p, i) => (i ? g.lineTo(xAv(p[0]), yAv(p[1])) : g.moveTo(xAv(p[0]), yAv(p[1]))));
       g.stroke();
+      g.setLineDash([]);
     }
 
     // Kjøp (trekant opp) og salg (trekant ned) med ring i flatefargen

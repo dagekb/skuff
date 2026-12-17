@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f6f1ea">
 <script src="/tema.js"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='6' fill='%23b4643c'/><path d='M8 21l6-6 4 4 7-8' stroke='%23f6f1ea' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="stylesheet" href="css/stil.css?v=14">
+<link rel="stylesheet" href="css/stil.css?v=15">
 </head>
 <body>
 <header class="topp">
@@ -136,6 +136,7 @@
           <span class="segment" id="strat-snarvei"></span>
         </div>
       </div>
+      <div class="filterrad spar-skjema" id="strat-spar" hidden></div>
       <div class="filterrad" role="group" aria-label="Lys">
         <span class="filter-etikett">Lys</span>
         <span class="segment" id="strat-intervall"></span>
@@ -184,6 +185,13 @@
       <label>Fra <input type="date" id="s-fra" min="2018-01-01"></label>
       <label>Til <input type="date" id="s-til" min="2018-01-02"></label>
     </div>
+    <div class="filterrad spar-skjema" id="s-spar" hidden></div>
+    <div class="filterrad mynt-filter" role="group" aria-label="Mynter">
+      <span class="filter-etikett">Mynter</span>
+      <div class="mynt-brikker" id="s-mynter"></div>
+    </div>
+    <p class="under" id="s-mynter-under"></p>
+    <div class="melding" id="s-mynter-melding" hidden></div>
     <div class="melding" id="s-melding" hidden></div>
     <div class="fliser" id="s-fliser"></div>
     <div class="kort">
@@ -207,12 +215,18 @@
         <button type="button" class="knapp liten hoved" id="s-spol-spill">▶ Spill av</button>
         <button type="button" class="knapp liten" id="s-spol-fram" title="Ett lys fram" aria-label="Ett lys fram">▶</button>
         <button type="button" class="knapp liten" id="s-spol-neste" title="Neste handel i dine mynter">Neste handel ⏭</button>
-        <span class="segment" id="s-spol-fart" role="group" aria-label="Fart"></span>
-        <span class="segment" id="s-spol-vindu" role="group" aria-label="Hvor mye som vises"></span>
+      </div>
+      <div class="spol-knapper spol-valg">
+        <span class="spol-etikett">Fart</span><span class="segment" id="s-spol-fart" role="group" aria-label="Fart"></span>
+        <span class="spol-etikett">Hvert lys</span><span class="segment" id="s-spol-lys" role="group" aria-label="Hvor lenge hvert lys varer"></span>
+        <span class="spol-etikett">Vis</span><span class="segment" id="s-spol-vindu" role="group" aria-label="Hvor mange lys som vises"></span>
       </div>
       <div class="fliser spol-fliser" id="s-spol-fliser"></div>
       <p class="spol-hendelse" id="s-spol-hendelse" aria-live="polite"></p>
       <div id="graf-s-spol-kurs"></div>
+      <h3 class="spol-h3">Når boten eide hver mynt</h3>
+      <p class="under spol-forklaring"><span class="nokkel-eie"></span> eier mynten · ▲ kjøp · ▼ salg · svakere etter valgt tidspunkt. Trykk på en rad for å se den mynten.</p>
+      <div id="s-spol-baner" class="spol-baner"></div>
       <div id="graf-s-spol-verdi"></div>
       <h3 class="spol-h3">Det boten eier på dette tidspunktet</h3>
       <div class="tabell-ramme"><table class="tabell" id="tab-s-spol-pos"></table></div>
@@ -423,8 +437,8 @@
   Kurser fra Binance sitt åpne API. Papirhandel med fiktive penger, ikke investeringsråd.
 </footer>
 
-<script src="js/motor.js?v=14"></script>
-<script src="js/graf.js?v=14"></script>
-<script src="js/dashbord.js?v=14"></script>
+<script src="js/motor.js?v=15"></script>
+<script src="js/graf.js?v=15"></script>
+<script src="js/dashbord.js?v=15"></script>
 </body>
 </html>

@@ -273,6 +273,14 @@ test('historikk: døgntallene gir samme resultat som backtesten', () => {
   assert.strictEqual(k[0][0], Hm.START);
   assert.strictEqual(k[k.length - 1][0], slutt);
   naer(k[k.length - 1][1], 1000 * (1 + s.avkastning), 1e-6);
+  // Handlene lagres med beløpene som andel av kontoen rett før handelen.
+  const HF = Hm.tilHandler(r, ['TESTUSDT'], 0);
+  assert.strictEqual(HF.rader.length, r.handler.length);
+  const kol = Object.fromEntries(HF.kolonner.map((n, i) => [n, i]));
+  const h0 = HF.rader[0];
+  naer(h0[kol.andel] * r.cfg.startkapital, r.handler[0].verdi, r.handler[0].verdi * 1e-3);
+  assert.strictEqual(HF.grunner[h0[kol.grunn]], r.handler[0].grunn);
+  assert.ok(HF.rader.every(x => x[kol.mynt] === 0));
   // Pakket og pakket ut gir de samme tallene.
   for (const k of ['d', 'lo', 'n', 'w', 'f']) assert.deepStrictEqual(M.pakkUt(Hm.pakk(H.s[st.id][k])), H.s[st.id][k]);
   assert.deepStrictEqual(M.pakkUt(Hm.pakk([0, 0, 0, 5, 0, -3, 0, 0])), [0, 0, 0, 5, 0, -3, 0, 0]);
@@ -300,6 +308,23 @@ test('dine mynter: pengene delt likt, hver mynt for seg', () => {
   naer(M.delStat(HS, 'x', ['AUSDT', 'BUSDT'], 1, D).avkastning, -0.25, 1e-3);
   const k = M.delKurve(HS, 'x', ['AUSDT', 'BUSDT'], 0, D);
   naer(k[k.length - 1][1], 1250, 0.5);
+});
+
+test('sparing: innskudd hver måned og uttak av årets gevinst ved nyttår', () => {
+  const H = { start: Date.UTC(2018, 0, 1) };
+  const flat = M.sparing(H, () => 1, 0, 365, { start: 1000, mnd: 100, uttak: 0.5 });
+  assert.strictEqual(flat.innsatt, 1000 + 11 * 100);
+  assert.strictEqual(flat.uttatt, 0);
+  naer(flat.slutt, 2100, 1e-9);
+  // 10 % opp 1. juli: gevinsten er 10 % av 1 000 + fem innskudd, og halvparten tas ut ved nyttår.
+  const r = M.sparing(H, k => (k >= 181 ? 1.1 : 1), 0, 365, { start: 1000, mnd: 100, uttak: 0.5 });
+  naer(r.uttatt, 75, 1e-9);
+  naer(r.slutt, 1500 * 1.1 + 600 - 75, 1e-9);
+  naer(r.gevinst, r.slutt + r.uttatt - r.innsatt, 1e-9);
+  assert.strictEqual(r.aar.length, 1);
+  assert.strictEqual(r.aar[0].aar, 2018);
+  // Tapsår gir ikke uttak.
+  assert.strictEqual(M.sparing(H, k => (k >= 100 ? 0.8 : 1), 0, 365, { start: 1000, mnd: 0, uttak: 1 }).uttatt, 0);
 });
 
 test('egen v1: kjøper utbrudd bare når Bitcoin er over trendlinjen, og med egen risiko', () => {

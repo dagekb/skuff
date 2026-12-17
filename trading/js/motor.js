@@ -18,8 +18,7 @@
     modus: 'papir',              // papir | testnet | live
     startkapital: 1000,          // per strategi
     valuta: 'USDT',
-    mynter: ['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'BNBUSDT', 'SOLUSDT', 'ADAUSDT', 'TRXUSDT', 'LINKUSDT',
-      'AVAXUSDT', 'LTCUSDT', 'DOTUSDT', 'BCHUSDT', 'XLMUSDT'],
+    mynter: ['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'BNBUSDT', 'SOLUSDT', 'ADAUSDT', 'LINKUSDT'],
     aktive: ['tilbaketrekk-1h'], // strategiene som handler på Binance (i papirmodus handler alle)
     overstyr: {},                // { "tilbaketrekk-1h": { "stoppAtr": 2.5 } }
     risiko: {
@@ -1455,16 +1454,57 @@
     }
     return ut;
   }
+  // ---------- Sparing: fast innskudd hver måned og uttak ved nyttår ----------
+  // rel(k) er verdien ved døgn k delt på verdien ved døgn a (strategien eller kjøp og hold). Pengene følger den samme
+  // prosentvise utviklingen, også det som settes inn senere (boten regner i prosent av kontoen). Innskuddet kommer den
+  // 1. i hver måned etter start. Ved hvert nyttår tas valg.uttak (andel, 0–1) av årets gevinst ut: verdien ved nyttår
+  // minus verdien ved forrige nyttår (eller start) og årets innskudd. Tapsår gir ikke uttak.
+  function sparing(H, rel, a, b, valg) {
+    const start = valg.start, mnd = valg.mnd || 0, uttak = valg.uttak || 0;
+    const steg = Math.max(1, Math.ceil((b - a) / (valg.maks || 800)));
+    let V = start, innsatt = start, uttatt = 0, aarStart = start, aarInn = 0, forrige = rel(a) || 1;
+    const kurve = [], aar = [];
+    for (let k = a; k <= b; k++) {
+      const t = H.start + k * 864e5, d = new Date(t);
+      if (k > a) {
+        const r = rel(k);
+        if (r != null && forrige) { V *= r / forrige; forrige = r; }
+        if (d.getUTCDate() === 1) {
+          if (d.getUTCMonth() === 0) {
+            const gevinst = V - aarStart - aarInn, u = gevinst > 0 ? gevinst * uttak : 0;
+            V -= u; uttatt += u;
+            aar.push({ aar: d.getUTCFullYear() - 1, gevinst, uttak: u, verdi: V });
+            aarStart = V; aarInn = 0;
+          }
+          if (k < b && mnd > 0) { V += mnd; innsatt += mnd; aarInn += mnd; }
+        }
+      }
+      if ((k - a) % steg === 0 || k === b) kurve.push([t, V, innsatt]);
+    }
+    return { kurve, innsatt, uttatt, slutt: V, gevinst: V + uttatt - innsatt, aar };
+  }
+  function histRel(H, id, a) {
+    const r = histStrategi(H, id);
+    return r ? k => Math.exp((r.L[k] - r.L[a]) / H.skala) : null;
+  }
+  function histRefRel(H, a) { return k => histRefFaktor(H, a, k); }
+  function delRel(HS, id, syms, a) {
+    if (!HS.s[id] || !syms.some(s => HS.s[id][s])) return null;
+    const V = delVerdier(HS, id, syms, a);
+    return k => V.v(k);
+  }
+  function delRefRel(HS, syms, a) { return k => delRefFaktor(HS, syms, a, k); }
+
   function histDag(H, t) { return Math.max(0, Math.min(H.dager, Math.round((t - H.start) / 864e5))); }
 
   return {
-    soloStrategi, soloSerie, delRefFaktor, delStat, delKurve,
+    soloStrategi, soloSerie, delRefFaktor, delStat, delKurve, sparing, histRel, histRefRel, delRel, delRefRel,
     histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag, pakkUt,
     STANDARD, INTERVALL_MS, INTERVALLER, FAMILIER, medStandard, flett, basis, osloDato,
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 14,
+    VERSJON: 15,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg,
     nyKonto, verdi, bokforKjop, bokforSalg,

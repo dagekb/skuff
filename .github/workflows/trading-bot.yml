@@ -81,8 +81,8 @@ jobs:
         run: |
           f=../data/historikk/aar.json
           # Alder i sekunder, eller «stor» hvis filen mangler, mangler noen av strategiene (en ny strategi er lagt til),
-          # myntene er endret eller tallene per mynt (mynter.json, med hver mynt alene) mangler (også historikk/solo.json).
-          alder=$(node -e "try{const p=require('path'),fs=require('fs');const a=require(p.resolve('$f'));const M=require('./trading/js/motor.js');const c=JSON.parse(fs.readFileSync('trading/innstillinger.json','utf8'));const ok=M.strategiIder().every(id=>a.strategier[id])&&JSON.stringify(a.mynter)===JSON.stringify(c.mynter)&&(()=>{try{return !!require(p.resolve('../data/historikk/mynter.json')).solo&&fs.existsSync('../data/historikk/solo.json')}catch(e){return false}})();console.log(ok?Math.floor((Date.now()-a.laget)/1000):1e9)}catch(e){console.log(1e9)}")
+          # myntene er endret eller tallene per mynt (mynter.json, med hver mynt alene) mangler (også historikk/solo.json og handlene i historikk/handler/).
+          alder=$(node -e "try{const p=require('path'),fs=require('fs');const a=require(p.resolve('$f'));const M=require('./trading/js/motor.js');const c=JSON.parse(fs.readFileSync('trading/innstillinger.json','utf8'));const ok=M.strategiIder().every(id=>a.strategier[id])&&JSON.stringify(a.mynter)===JSON.stringify(c.mynter)&&(()=>{try{return !!require(p.resolve('../data/historikk/mynter.json')).solo&&fs.existsSync('../data/historikk/solo.json')&&M.strategiIder().every(id=>fs.existsSync('../data/historikk/handler/'+id+'.json'))}catch(e){return false}})();console.log(ok?Math.floor((Date.now()-a.laget)/1000):1e9)}catch(e){console.log(1e9)}")
           if [ -n "$TVING" ] || [ "$alder" -gt 72000 ]; then echo "kjor=ja" >> "$GITHUB_OUTPUT"; else echo "Historikken er under 20 timer gammel."; fi
 
       - name: Hent lagrede kurser

@@ -694,19 +694,34 @@
 
   // ---------- Alle strategiene ----------
 
-  const PERIODE_VALG = () => [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`]), ['aar', 'År for år'], ['periode', 'Velg periode']];
+  // Faste perioder fra historikken som slutter i går: «Siste 2 år» og «Siste 4 år».
+  const FASTE = { '2aar': [730, 'Siste 2 år'], '4aar': [1461, 'Siste 4 år'] };
+  const fast = p => Object.prototype.hasOwnProperty.call(FASTE, p);
+  const FASTE_VALG = () => Object.entries(FASTE).map(([k, [, n]]) => [k, n]);
+  // Strategier: «periode» (velg selv) eller en fast periode. Strategisiden: «hist» (siden 2018), «valgt» eller en fast.
+  const erPeriode = p => p === 'periode' || fast(p);
+  const erHist = p => p === 'hist' || p === 'valgt' || fast(p);
+  const PERIODE_VALG = () => [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`]), ...FASTE_VALG(), ['aar', 'År for år'], ['periode', 'Velg periode']];
   const DAG_MS = 864e5;
   function isoDag(t) { return new Date(t).toISOString().slice(0, 10); }
   function fraIso(d) { return Date.parse(d + 'T00:00:00Z'); }
-  // Valgt periode som døgnindekser [a, b) i historikken. «Til» er med.
-  function valgtPeriode() {
+  // Valgt periode som døgnindekser [a, b) i historikken. «Til» er med. p er en fast periode («2aar», «4aar»),
+  // «hist» (siden 2018) eller noe annet (datoene som er valgt under «Velg periode»).
+  function valgtPeriode(p) {
     const A = G.aar, L = G.liste;
     if (!A) return null;
     const sisteDag = isoDag(A.slutt - DAG_MS);
-    if (!L.fra || L.fra < '2018-01-01' || L.fra > sisteDag) L.fra = '2018-01-01';
-    if (!L.til || L.til > sisteDag || L.til < L.fra) L.til = sisteDag;
-    const a = Math.round((fraIso(L.fra) - A.start) / DAG_MS), b = Math.round((fraIso(L.til) + DAG_MS - A.start) / DAG_MS);
-    return { a: Math.max(0, a), b: Math.min(A.dager, b), fra: L.fra, til: L.til };
+    let fra, til;
+    if (fast(p) || p === 'hist') {
+      fra = p === 'hist' ? '2018-01-01' : isoDag(Math.max(A.start, A.slutt - FASTE[p][0] * DAG_MS));
+      til = sisteDag;
+    } else {
+      if (!L.fra || L.fra < '2018-01-01' || L.fra > sisteDag) L.fra = '2018-01-01';
+      if (!L.til || L.til > sisteDag || L.til < L.fra) L.til = sisteDag;
+      fra = L.fra; til = L.til;
+    }
+    const a = Math.round((fraIso(fra) - A.start) / DAG_MS), b = Math.round((fraIso(til) + DAG_MS - A.start) / DAG_MS);
+    return { a: Math.max(0, a), b: Math.min(A.dager, b), fra, til };
   }
   function periodeTekst(v) { return `${dato(fraIso(v.fra))}–${dato(fraIso(v.til))}`; }
   // Prosent som ikke runder et nesten totalt tap opp til «−100 %».
@@ -775,7 +790,7 @@
     if (!delt()) return null;
     const P = G.liste.periode;
     if (PERIODER.map(String).includes(P) && !G.soloB) return lastSoloB;
-    if ((P === 'aar' || P === 'periode') && !G.soloH) return lastSoloH;
+    if ((P === 'aar' || erPeriode(P)) && !G.soloH) return lastSoloH;
     return null;
   }
 
@@ -784,16 +799,66 @@
     const P = G.liste.periode;
     let r = null;
     if (P === 'live') r = liveStat(id);
-    else if (P === 'periode') r = G.periodeRes && G.periodeRes.s[id] || null;
+    else if (erPeriode(P)) r = G.periodeRes && G.periodeRes.s[id] || null;
     else if (delt()) r = G.soloB ? regnDeltBacktest(P).s[id] || null : null;
     else if (G.oversikt && G.oversikt.strategier[id]) r = G.oversikt.strategier[id].p[P] || null;
     return { id, s, r };
   }
 
   // Regner ut alle strategiene for valgt periode fra dager.json (gjøres bare når perioden endres).
+  // ---------- Sparing (lagres i nettleseren) ----------
+  // Fast innskudd hver måned og uttak av en andel av årets gevinst ved nyttår, regnet på historikken (M.sparing).
+  const SPAR_NOKKEL = 'trading-sparing';
+  function sparValg() {
+    try { const v = JSON.parse(localStorage.getItem(SPAR_NOKKEL)) || {}; return { mnd: Math.max(0, +v.mnd || 0), uttak: Math.min(100, Math.max(0, +v.uttak || 0)) }; } catch (e) { return { mnd: 0, uttak: 0 }; }
+  }
+  const sparAktiv = () => { const v = sparValg(); return v.mnd > 0 || v.uttak > 0; };
+  function sparTekst() {
+    const v = sparValg(), d = [];
+    if (v.mnd) d.push(`${usd(v.mnd, 0)} satt inn den 1. hver måned`);
+    if (v.uttak) d.push(`${nf(0).format(v.uttak)} % av årets gevinst tatt ut ved hvert nyttår`);
+    return d.join(' og ');
+  }
+  function sparSkjema(beholder, vedEndring) {
+    const v = sparValg();
+    beholder.textContent = '';
+    const felt = (tekst, verdi, enhet, maks, steg, navn) => {
+      const l = el('label', 'spar-felt');
+      const i = el('input');
+      i.type = 'number'; i.min = 0; i.max = maks; i.step = steg; i.inputMode = 'decimal'; i.value = verdi || ''; i.placeholder = '0';
+      i.dataset.navn = navn;
+      l.append(document.createTextNode(tekst + ' '), i, document.createTextNode(' ' + enhet));
+      i.addEventListener('change', () => {
+        const ny = sparValg();
+        ny[navn] = Math.max(0, Math.min(maks, +i.value || 0));
+        if (ny.mnd || ny.uttak) localStorage.setItem(SPAR_NOKKEL, JSON.stringify(ny)); else localStorage.removeItem(SPAR_NOKKEL);
+        G.periodeRes = null;
+        vedEndring();
+      });
+      return l;
+    };
+    beholder.append(el('span', 'spar-tittel', 'Sparing:'), felt('Sett inn hver måned', v.mnd, 'USD', 1e7, 10, 'mnd'),
+      felt('Ta ut ved nyttår', v.uttak, '% av årets gevinst', 100, 5, 'uttak'));
+  }
+  // Sparing for én strategi (eller kjøp og hold med id null) i døgnene a–b, med dine mynter når ikke alle er valgt.
+  function sparFor(H, id, a, b, maks, dine = true) {
+    const v = sparValg(), syms = dine && delt() && G.soloH ? valgteMynter() : null;
+    const rel = id == null ? (syms ? M.delRefRel(G.soloH, syms, a) : M.histRefRel(H, a)) : (syms ? M.delRel(G.soloH, id, syms, a) : M.histRel(H, id, a));
+    return rel ? M.sparing(H, rel, a, b, { start: H.startkapital, mnd: v.mnd, uttak: v.uttak / 100, maks }) : null;
+  }
+
+  function detaljSparGraf(sp, rp, under) {
+    $('#s-graf-under').textContent = under;
+    if (!G.grafer.sVerdi) G.grafer.sVerdi = GRAF.lag($('#graf-s-verdi'), { hoyde: 280, navn: 'Verdiutvikling for strategien og kjøp og hold', yFormat: usdAkse, tom: 'Ingen data ennå' });
+    const serier = [{ navn: 'Strategien med sparing', type: 'linje', farge: '--graf-linje', data: sp.kurve.map(p => [p[0], p[1]]), flate: true, endeTekst: v => nf(0).format(v) }];
+    if (rp && rp.kurve.length === sp.kurve.length) serier.push({ navn: 'Kjøp og hold med sparing', type: 'linje', farge: '--graf-ref', data: rp.kurve.map(p => [p[0], p[1]]), endeTekst: v => nf(0).format(v) });
+    serier.push({ navn: 'Satt inn', type: 'linje', farge: '--fg', stiplet: true, data: sp.kurve.map(p => [p[0], p[2]]), endeTekst: v => nf(0).format(v) });
+    G.grafer.sVerdi.sett({ serier, referanser: [] });
+  }
+
   function regnPeriode(H, v) {
     const syms = delt() && G.soloH ? valgteMynter() : null;
-    const nokkel = `${v.a}-${v.b}-${H.laget}-${syms ? syms.join() + G.soloH.laget : 'alle'}`;
+    const nokkel = `${v.a}-${v.b}-${H.laget}-${syms ? syms.join() + G.soloH.laget : 'alle'}-${JSON.stringify(sparValg())}`;
     if (G.periodeRes && G.periodeRes.nokkel === nokkel) return G.periodeRes;
     const res = { nokkel, s: {}, ref: null };
     for (const id of M.strategiIder()) {
@@ -801,8 +866,9 @@
       if (!st) continue;
       const k = syms ? M.delKurve(G.soloH, id, syms, v.a, v.b, 60) : M.periodeKurve(H, id, v.a, v.b, 60);
       st.spark = k.map(p => p[1]);
+      if (sparAktiv()) st.spar = sparFor(H, id, v.a, v.b, 60);
       res.s[id] = st;
-      if (!res.ref) res.ref = { avkastning: st.refAvkastning, spark: k.map(p => p[2]) };
+      if (!res.ref) res.ref = { avkastning: st.refAvkastning, spark: k.map(p => p[2]), spar: sparAktiv() ? sparFor(H, null, v.a, v.b, 60) : null };
     }
     G.periodeRes = res;
     return res;
@@ -824,6 +890,7 @@
         : `Tallene er for ${usd(G.cfg.startkapital, 0)} delt likt på ${dine}, der hver mynt handles for seg med sin del. Kryss av alle for å se den vanlige kontoen.`;
     $('#strat-tall-rad').hidden = L.periode !== 'aar';
     $('#strat-velg-rad').hidden = L.periode !== 'periode';
+    $('#strat-spar').hidden = !erPeriode(L.periode);
     const hent = deltMangler();
     if (hent) {
       tabell($('#tab-strategier'), [{ navn: 'Strategi', verdi: () => '' }], [], 'Henter tallene for dine mynter …');
@@ -833,26 +900,26 @@
       return;
     }
     if (L.periode === 'aar') return visAarTabell();
-    if (L.periode === 'periode') return visPeriodeTabell();
+    if (erPeriode(L.periode)) return visPeriodeTabell();
     visRangering();
   }
 
   async function visPeriodeTabell() {
     const L = G.liste, bunn = $('#strategier-bunn');
     if (!G.aar) { tabell($('#tab-strategier'), [{ navn: 'Strategi', verdi: () => '' }], [], 'Historikken er ikke regnet ut ennå. Den kjøres én gang i døgnet.'); bunn.textContent = ''; return; }
-    const v = valgtPeriode();
+    const P0 = L.periode, v = valgtPeriode(P0);
     const fra = $('#strat-fra'), til = $('#strat-til'), maks = isoDag(G.aar.slutt - DAG_MS);
     fra.max = til.max = maks;
     if (document.activeElement !== fra) fra.value = v.fra;
     if (document.activeElement !== til) til.value = v.til;
     const aarListe = G.aar.aar.map(y => [y.aar, `${y.aar}-01-01`, y.hittil ? maks : `${y.aar}-12-31`]);
-    const snarveier = [...aarListe.map(([n, f, t]) => [`${f}|${t}`, String(n)]),
-      [`${isoDag(G.aar.slutt - 730 * DAG_MS)}|${maks}`, 'Siste 2 år'], [`${isoDag(G.aar.slutt - 1461 * DAG_MS)}|${maks}`, 'Siste 4 år'], [`2018-01-01|${maks}`, 'Hele perioden']];
+    const snarveier = [...aarListe.map(([n, f, t]) => [`${f}|${t}`, String(n)]), [`2018-01-01|${maks}`, 'Hele perioden']];
     segment($('#strat-snarvei'), snarveier, `${v.fra}|${v.til}`, x => { [L.fra, L.til] = String(x).split('|'); visStrategier(); });
+    sparSkjema($('#strat-spar'), visStrategier);
     if (!G.dagerH) {
       tabell($('#tab-strategier'), [{ navn: 'Strategi', verdi: () => '' }], [], 'Henter historikken …');
       try { await lastDager(); } catch (e) { tabell($('#tab-strategier'), [{ navn: 'Strategi', verdi: () => '' }], [], 'Fikk ikke hentet historikken. Prøv igjen senere.'); return; }
-      if (G.liste.periode !== 'periode' || G.fane !== 'strategier') return;
+      if (G.liste.periode !== P0 || G.fane !== 'strategier') return;
     }
     regnPeriode(G.dagerH, v);
     visRangering();
@@ -867,15 +934,17 @@
     // Kjøp og hold som egen rad, sortert sammen med de andre.
     let refAvk = null, spark = null;
     if (L.periode === 'live') { refAvk = liveRefAvk(); spark = G.kurve ? G.kurve.ref : []; }
-    else if (L.periode === 'periode') { if (G.periodeRes && G.periodeRes.ref) ({ avkastning: refAvk, spark } = G.periodeRes.ref); }
+    else if (erPeriode(L.periode)) { if (G.periodeRes && G.periodeRes.ref) ({ avkastning: refAvk, spark } = G.periodeRes.ref); }
     else if (delt()) { if (G.soloB) ({ avkastning: refAvk, spark } = regnDeltBacktest(L.periode).ref || {}); }
     else if (G.oversikt && G.oversikt.kjopOgHold[L.periode]) ({ avkastning: refAvk, spark } = G.oversikt.kjopOgHold[L.periode]);
-    if (ok(refAvk)) rader.push({ id: null, ref: true, r: { avkastning: refAvk, refAvkastning: refAvk, handler: null, spark } });
+    const refSpar = erPeriode(L.periode) && G.periodeRes && G.periodeRes.ref ? G.periodeRes.ref.spar : null;
+    if (ok(refAvk)) rader.push({ id: null, ref: true, r: { avkastning: refAvk, refAvkastning: refAvk, handler: null, spark, spar: refSpar } });
     const verdiFor = (x, k) => {
       if (!x.r) return -Infinity;
       if (k === 'navn') return x.ref ? 'Kjøp og hold' : stratNavn(x.id);
       if (k === 'mot') return x.r.avkastning - x.r.refAvkastning;
       if (k === 'ble') return x.r.avkastning;
+      if (k.startsWith('spar.')) return x.r.spar ? x.r.spar[k.slice(5)] : -Infinity;
       if (k === 'bidrag') return x.ref || !G.handler ? -Infinity : myntSum(M.perMynt(G.handler[x.id] || []), valgteMynter()).res;
       const v = x.r[k];
       return ok(v) ? v : -Infinity;
@@ -899,6 +968,13 @@
         verdi: x => { const b = bidrag(x); return b ? `${usd(b.res, 0)} (${b.handler} handler)` : ''; },
         klasse: x => { const b = bidrag(x); return b ? kl(b.res) : ''; } }];
     })() : [];
+    // Med sparing (bare perioder fra historikken): kolonner for innskudd, verdi, uttak og gevinst i tillegg.
+    const sparKol = erPeriode(L.periode) && sparAktiv() ? [
+      { navn: 'Satt inn', tall: true, sorter: 'spar.innsatt', verdi: x => (x.r && x.r.spar ? usd(x.r.spar.innsatt, 0) : '') },
+      { navn: 'Verdi til slutt', tall: true, sorter: 'spar.slutt', verdi: x => (x.r && x.r.spar ? usd(x.r.spar.slutt, 0) : '') },
+      { navn: 'Tatt ut', tall: true, sorter: 'spar.uttatt', verdi: x => (x.r && x.r.spar ? usd(x.r.spar.uttatt, 0) : '') },
+      { navn: 'Gevinst med sparing', tall: true, sorter: 'spar.gevinst', verdi: x => (x.r && x.r.spar ? usdF(x.r.spar.gevinst) : ''), klasse: x => (x.r && x.r.spar ? kl(x.r.spar.gevinst) : '') }
+    ] : [];
     tabell($('#tab-strategier'), [
       { navn: 'Strategi', sorter: 'navn', klasse: () => 'navn-celle', lag: x => (x.ref ? refCelle() : navnCelle(x.id, true)) },
       { navn: 'Resultat', tall: true, sorter: 'avkastning', verdi: x => (x.r ? pstHel(x.r.avkastning) : '–'), klasse: x => (x.r ? kl(x.r.avkastning) : '') },
@@ -909,6 +985,7 @@
       { navn: 'Største fall', tall: true, sorter: 'maksNedgang', verdi: x => (x.r && x.r.maksNedgang != null ? pstU(x.r.maksNedgang) : '') },
       { navn: 'Gebyrer', tall: true, sorter: 'gebyr', verdi: x => (x.r && x.r.gebyr != null ? usd(x.r.gebyr, 0) : '') },
       ...bidragKol,
+      ...sparKol,
       { navn: 'Utvikling', klasse: () => 'spark-celle', lag: x => (x.r ? sparkline(x.r.spark, x.ref ? (x.r.spark || [])[0] : start) : null) }
     ], rader, L.vis === 'aktive' ? 'Ingen aktive strategier ennå. Velg «Alle» og trykk ☆.' : 'Ingen strategier å vise.', {
       vedSorter: sorter, sortert: L.sorter, retning: L.retning, radKlasse: radKlasse(akt)
@@ -917,14 +994,16 @@
     if (L.periode === 'live') {
       bunn.textContent = G.tilstand ? `Papirhandel siden ${tid(G.tilstand.start)}, med kurser nå. Nødstoppen er slått av i sammenligningen, så du ser hele perioden.`
         : 'Papirhandelen har ikke startet ennå.';
-    } else if (L.periode === 'periode') {
-      const v = valgtPeriode();
+    } else if (erPeriode(L.periode)) {
+      const v = valgtPeriode(L.periode);
       bunn.textContent = `${periodeTekst(v)} (${v.b - v.a} dager), med ${usd(start, 0)} ved starten av perioden` +
-        (delt() ? `, delt likt på ${dineTekst()} der hver mynt handles for seg` : '') + `. ${histMerknad()}`;
+        (delt() ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg` : '') + '. ' +
+        (sparAktiv() ? `Med sparing: ${sparTekst()}. «Gevinst med sparing» er verdien til slutt pluss det som er tatt ut, minus alt som er satt inn. Innskuddene følger strategiens prosentvise utvikling. ` : '') +
+        histMerknad();
     } else if (harBacktest) {
       const kh = delt() && G.soloB ? regnDeltBacktest(L.periode).ref : G.oversikt.kjopOgHold[L.periode];
       bunn.textContent = `Backtest ${kh ? `${dato(kh.fra)}–${dato(kh.til)}` : ''}, regnet ut ${tid(G.oversikt.laget)}. ` +
-        (delt() ? `${usd(start, 0)} delt likt på ${dineTekst()}, hver mynt handlet for seg. ` : '') +
+        (delt() ? `${usd(start, 0)} delt likt på ${dineTekst().replace(/^D/, 'd')}, hver mynt handlet for seg. ` : '') +
         `Samme risiko og gebyrer som boten (${pstU(G.oversikt.gebyr.taker, 2)} per handel og ${pstU(G.oversikt.slure, 2)} slure). Nødstoppen er slått av, så du ser hele perioden.`;
     } else bunn.textContent = 'Backtesten er ikke kjørt ennå. Den kjøres én gang i døgnet.';
   }
@@ -1072,7 +1151,7 @@
       vedSorter: sorter, sortert: L.aarSorter, retning: L.aarRetning, radKlasse: radKlasse(akt)
     });
     bunn.textContent = `Hvert år starter med ${usd(G.cfg.startkapital, 0)}. «Hele perioden» er ${usd(G.cfg.startkapital, 0)} satt inn 1. januar 2018 og latt stå. ${A.aar[A.aar.length - 1].hittil ? `${A.aar[A.aar.length - 1].aar} er til og med ${dato(A.slutt - DAG_MS)}. ` : ''}` +
-      (delt() ? `Pengene er delt likt på ${dineTekst()}, og hver mynt handles for seg. ` : '') +
+      (delt() ? `Pengene er delt likt på ${dineTekst().replace(/^D/, 'd')}, og hver mynt handles for seg. ` : '') +
       `Trykk på et årstall for å sortere, eller velg «Velg periode» for egne datoer. ${histMerknad()}`;
   }
 
@@ -1098,14 +1177,20 @@
     knapp.setAttribute('aria-pressed', String(pa));
     knapp.classList.toggle('pa', pa);
     const pValg = [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`])];
-    if (G.aar) pValg.push(['hist', 'Siden 2018'], ['valgt', 'Velg periode']);
+    if (G.aar) pValg.push(...FASTE_VALG(), ['hist', 'Siden 2018'], ['valgt', 'Velg periode']);
     segment($('#s-periode'), pValg, D.periode, v => { D.periode = String(v); D.vis = 150; visDetalj(); });
-    const hist = D.periode === 'hist' || D.periode === 'valgt';
+    const hist = erHist(D.periode);
     $('#s-velg-periode').hidden = D.periode !== 'valgt';
     for (const k of ['#s-mynt-kort', '#s-kurs-kort', '#s-handler-kort']) $(k).hidden = hist;
+    myntAvkryss($('#s-mynter'), $('#s-mynter-melding'), true);
+    const dineT = myntTekst(new Set(valgteMynter()));
+    $('#s-mynter-under').textContent = alleValgt()
+      ? 'Alle myntene er med, så tallene er for den vanlige kontoen der de deler pengene. Ta bort noen for å se strategien med bare de andre.'
+      : D.periode === 'live'
+        ? `Papirhandelen har én felles konto for alle myntene, så tallene er for hele kontoen, med ${dineT} først i tabellene. Velg en annen periode for å se strategien med bare dine mynter.`
+        : `Tallene og grafen er for ${usd(G.cfg.startkapital, 0)} delt likt på ${dineT}, der hver mynt handles for seg med sin del. Kryss av alle for å se den vanlige kontoen.`;
     detaljAar(id);
     detaljMyntAar(id);
-    if (hist) { spolStopp(); $('#s-spol-kort').hidden = true; }
 
     const fk = $('#s-forklaring');
     fk.textContent = '';
@@ -1118,7 +1203,19 @@
       { navn: 'Verdi', tall: true, verdi: k => tallTekst(st.param[k]) + (st.param[k] !== std.param[k] ? ` (standard ${tallTekst(std.param[k])})` : '') }
     ], paramRekkefolge(st));
 
+    $('#s-spar').hidden = !hist;
     if (D.periode === 'live') return visDetaljLive(id, st);
+    // Med noen mynter: hent tallene der hver mynt handles for seg (solo.json) først.
+    const hentDel = !delt() ? null : hist ? (!G.soloH && lastSoloH) : (!G.soloB && lastSoloB);
+    if (hentDel) {
+      const P0 = D.periode;
+      melding($('#s-melding'), 'Henter tallene for dine mynter …');
+      try { await hentDel(); } catch (e) {
+        $('#s-mynter-under').textContent = 'Tallene for dine mynter er ikke regnet ut ennå (kjøres én gang i døgnet), så tallene under er for den vanlige kontoen med alle myntene.';
+      }
+      if (G.detalj.id !== id || G.detalj.periode !== P0 || G.fane !== 'strategi') return;
+      melding($('#s-melding'), '');
+    }
     if (hist) return visDetaljHist(id);
     const boks = $('#s-melding');
     try {
@@ -1131,6 +1228,21 @@
       melding(boks, 'Backtesten for denne strategien er ikke kjørt ennå. Den kjøres én gang i døgnet. Velg «Live» for papirhandelen.');
       $('#s-fliser').textContent = '';
     }
+  }
+
+  // Fliser for tall fra historikken eller for dine mynter (M.periodeStat / M.delStat har ikke snitt per handel).
+  function enkleFliser(s, start, dager) {
+    const f = $('#s-fliser');
+    f.textContent = '';
+    flis(f, 'Resultat', pstHel(s.avkastning), usdF(s.sluttverdi - start), kl(s.avkastning));
+    flis(f, 'Kjøp og hold', pstHel(s.refAvkastning), delt() ? 'like mye i hver av dine mynter' : 'like mye i hver mynt', kl(s.refAvkastning));
+    flis(f, 'Mot kjøp og hold', ok(s.refAvkastning) ? poeng(s.avkastning - s.refAvkastning) + ' poeng' : '–', 'prosentpoeng bedre eller dårligere', kl(s.avkastning - s.refAvkastning));
+    if (dager >= 365) flis(f, 'Snitt per år', pstHel(s.perAar), 'årlig vekst i snitt', kl(s.perAar));
+    flis(f, 'Lukkede handler', String(s.handler), s.handler ? `${pstU(s.treff, 0)} med gevinst` : 'Ingen');
+    flis(f, 'Gebyrer', usd(s.gebyr), 'med kontoen slik den var da');
+    flis(f, 'Største fall', pstU(s.maksNedgang, 1), 'fra toppen, med døgnets laveste verdi');
+    flis(f, 'Sluttverdi', usd(s.sluttverdi), `startet med ${usd(start, 0)}`);
+    return f;
   }
 
   function detaljFliser(s, start, live) {
@@ -1293,18 +1405,22 @@
 
   // ---------- Spol gjennom tiden ----------
   // Glider over hele perioden: lysene for én mynt fram til tidspunktet, handlene, posisjonen med kjøpspris og stopp,
-  // og kontoens verdi. Handlene og verdien kommer fra backtesten eller papirhandelen; lysene hentes fra Binance.
+  // kontoens verdi og en tidslinje med én rad per mynt (når boten eide den, kjøp og salg). Handlene og verdien kommer
+  // fra backtesten, papirhandelen eller historikken (historikk/handler/<id>.json); lysene hentes fra Binance i biter.
   const SPOL_FART = [[1, 'Sakte'], [4, 'Middels'], [16, 'Fort']];
   const SPOL_VINDU = [[60, '60 lys'], [150, '150 lys'], [400, '400 lys']];
-  // Lyslengde for grafen: strategiens egen, eller lengre når perioden ellers blir over 4 400 lys.
+  const SPOL_LYS = [['15m', '15 min'], ['1h', '1 time'], ['4h', '4 timer'], ['1d', '1 døgn'], ['1w', '1 uke']];
+  const SPOL_MS = { '15m': 9e5, '1h': 36e5, '4h': 144e5, '1d': 864e5, '1w': 7 * 864e5 };
+  const SPOL_BIT = 1000;   // lys per henting fra Binance
+  // Standard lyslengde: strategiens egen, eller lengre når perioden ellers blir over 4 400 lys.
   function spolIntervall(iv, fra, til) {
     for (const x of [iv, '1h', '4h', '1d']) {
-      if (M.INTERVALL_MS[x] < M.INTERVALL_MS[iv]) continue;
-      if ((til - fra) / M.INTERVALL_MS[x] <= 4400) return x;
+      if (SPOL_MS[x] < SPOL_MS[iv]) continue;
+      if ((til - fra) / SPOL_MS[x] <= 4400) return x;
     }
     return '1d';
   }
-  // Hva kontoen eide ved tidspunktet t (kjøp uten salg etter), og de siste handlene før.
+  // Hva kontoen eide ved tidspunktet t (kjøp uten salg etter), og indeksen til siste handel før.
   function spolTilstand(handler, t) {
     const apne = {};
     let siste = -1;
@@ -1316,16 +1432,15 @@
     }
     return { apne, siste };
   }
-  // Perioder der boten eide mynten (til nå-tidspunktet).
-  function spolSoner(mine, t) {
+  // Periodene boten eide mynten: [{ fra, til, apen }], til periodens slutt.
+  function spolEie(mine, slutt) {
     const ut = [];
     let fra = null;
     for (const h of mine) {
-      if (h.tid > t) break;
       if (h.side === 'kjop') fra = h.tid;
       else if (fra != null) { ut.push({ fra, til: h.tid }); fra = null; }
     }
-    if (fra != null) ut.push({ fra, til: t });
+    if (fra != null) ut.push({ fra, til: slutt, apen: true });
     return ut;
   }
   function spolVerdi(kurve, t) {
@@ -1336,29 +1451,52 @@
     const v = (k) => (b && a[k] != null && b[k] != null ? a[k] + ((b[k] - a[k]) * (t - a[0])) / Math.max(1, b[0] - a[0]) : a[k]);
     return { verdi: v(1), ref: v(2) };
   }
+  // Handlene fra historikken (beløp som andel av kontoen) gjort om til vanlige handler, med beløp regnet fra kurven.
+  function spolHistHandler(F, kurve) {
+    const k = F.kolonner.reduce((o, n, i) => (o[n] = i, o), {});
+    let j = 0;
+    const ut = [];
+    for (const r of F.rader) {
+      const t = r[k.tid];
+      while (j < kurve.length - 1 && kurve[j + 1][0] <= t) j++;
+      const v = kurve.length ? kurve[j][1] : G.cfg.startkapital;
+      const verdi = r[k.andel] * v;
+      ut.push({
+        tid: t, symbol: F.mynter[r[k.mynt]], side: r[k.side] ? 'selg' : 'kjop', pris: r[k.pris], verdi, antall: verdi / r[k.pris],
+        resultat: r[k.resultatAndel] == null ? null : r[k.resultatAndel] * v, resultatPst: r[k.resultatPst],
+        stopp: r[k.stopp], mal: r[k.mal], grunn: F.grunner[r[k.grunn]]
+      });
+    }
+    return ut;
+  }
 
   function detaljSpol(id, kilde, handler, kurve, fra, til, start) {
     const kort = $('#s-spol-kort');
     kort.hidden = false;
     const st = strat(id);
-    const S = G.spol && G.spol.id === id && G.spol.kilde === kilde ? G.spol : (spolStopp(), G.spol = { id, kilde, t: null, vindu: (G.spol && G.spol.vindu) || (innerWidth < 600 ? 60 : 150), fart: (G.spol && G.spol.fart) || 4, mynt: null });
+    const gml = G.spol || {};
+    const S = gml.id === id && gml.kilde === kilde ? gml : (spolStopp(), G.spol = {
+      id, kilde, t: null, vindu: gml.vindu || (innerWidth < 600 ? 60 : 150), fart: gml.fart || 4, mynt: gml.mynt || null, lysValg: gml.lysValg || null
+    });
     const dine = valgteMynter();
-    S.handler = handler.filter(h => dine.includes(h.symbol)).sort((a, b) => a.tid - b.tid);
-    S.kurve = kurve; S.start = start;
-    S.iv = spolIntervall(st.intervall, fra, til); S.ivMs = M.INTERVALL_MS[S.iv];
-    // Tidspunktet står alltid ved slutten av et lys.
-    S.fra = Math.floor(fra / S.ivMs) * S.ivMs; S.til = Math.ceil(til / S.ivMs) * S.ivMs;
-    fra = S.fra; til = S.til;
+    // Handlene i perioden, og kjøp fra før som fortsatt var åpne da perioden startet.
+    const alle = handler.filter(h => dine.includes(h.symbol)).sort((a, b) => a.tid - b.tid);
+    const forStart = spolTilstand(alle.filter(h => h.tid < fra), fra).apne;
+    S.handler = [...Object.values(forStart).sort((a, b) => a.tid - b.tid), ...alle.filter(h => h.tid >= fra && h.tid <= til)];
+    S.kurve = kurve; S.start = start; S.raFra = fra; S.raTil = til; S.strIv = st.intervall;
     if (!S.mynt || !dine.includes(S.mynt)) S.mynt = iListe(G.detalj.mynt, dine);
-    // Start ved første handel, så det skjer noe med en gang.
-    if (S.t == null) S.t = S.handler.length ? spolLys(S.handler[0].tid) - 30 * S.ivMs : fra + Math.min(til - fra, 60 * S.ivMs);
-    S.t = Math.max(fra, Math.min(til, S.t));
-    $('#s-spol-under').textContent = `Dra i glideren, eller dra i grafene, for å se hva boten gjorde. Kursen vises med ${IV_NAVN[S.iv] || 'døgn'}-lys fram til ` +
-      `tidspunktet du har valgt, med kjøp (▲), salg (▼), og kjøpspris og stopp mens boten eier mynten (skravert). ` +
-      `«Forrige/Neste handel» hopper mellom handlene i dine mynter. ${kilde === 'live' ? 'Papirhandel med fiktive penger.' : 'Backtest med fiktive penger.'}`;
+    spolSettLys(S.lysValg || spolIntervall(st.intervall, fra, til));
+    if (S.t == null) S.t = S.handler.length ? spolLys(Math.max(fra, S.handler[0].tid)) - 30 * S.ivMs : S.fra + Math.min(S.til - S.fra, 60 * S.ivMs);
+    S.t = Math.max(S.fra, Math.min(S.til, S.t));
+    const hva = kilde === 'live' ? 'Papirhandel med fiktive penger.'
+      : kilde.startsWith('hist') ? `Fra én sammenhengende kjøring siden 2018. Beløpene er regnet om til kontoen i grafen (${usd(start, 0)} ved periodens start), og en handel som var åpen da perioden startet, er med.`
+        : 'Backtest med fiktive penger.';
+    const felles = delt() && kilde !== 'live' ? ' Her vises den felles kontoen der alle myntene deler pengene (bare dine mynter i tidslinjen), så kontoverdien er ikke den samme som i grafen over.' : '';
+    $('#s-spol-under').textContent = 'Dra i glideren, i grafene eller i tidslinjen for å se hva boten gjorde. Kursgrafen viser lysene fram til ' +
+      'tidspunktet du har valgt, med kjøp (▲), salg (▼), og kjøpspris og stopp mens boten eier mynten (skravert). ' +
+      `Tidslinjen under viser når boten eide hver av dine mynter. ${hva}${felles}`;
     myntVelger($('#s-spol-mynt'), dine, S.mynt, sym => { S.mynt = sym; spolTegn(); });
     const glider = $('#s-spol');
-    glider.min = fra; glider.max = til; glider.step = S.ivMs;
     glider.oninput = () => { spolStopp(); S.t = +glider.value; spolTegn(); };
     $('#s-spol-tilbake').onclick = () => { spolStopp(); spolFlytt(-1); };
     $('#s-spol-fram').onclick = () => { spolStopp(); spolFlytt(1); };
@@ -1369,18 +1507,30 @@
     segment($('#s-spol-fart'), SPOL_FART, S.fart, fartValg);
     const vinduValg = v => { S.vindu = +v; segment($('#s-spol-vindu'), SPOL_VINDU, S.vindu, vinduValg); spolTegn(); };
     segment($('#s-spol-vindu'), SPOL_VINDU, S.vindu, vinduValg);
+    const lysValg = v => { S.lysValg = v; spolSettLys(v); segment($('#s-spol-lys'), SPOL_LYS, S.iv, lysValg); spolTegn(); };
+    segment($('#s-spol-lys'), SPOL_LYS, S.iv, lysValg);
     if (!G.grafer.sSpolKurs) {
       G.grafer.sSpolKurs = GRAF.lag($('#graf-s-spol-kurs'), {
         hoyde: 320, navn: 'Kursen og botens handler fram til valgt tidspunkt', yFormat: v => M.prisTekst(v), tabell: false,
         // Dra mot venstre for å gå fram i tid, mot høyre for å gå tilbake (som å dra i et kart).
-        vedDra: e => { const S = G.spol; if (!S) return; if (e.type === 'ned') { spolStopp(); S.draFra = S.t; return; } S.t = S.draFra - Math.round(e.dt / S.ivMs) * S.ivMs; spolTegn(); }
+        vedDra: e => { const S = G.spol; if (!S) return; if (e.type === 'ned') { spolStopp(); S.draFra = S.t; return; } S.t = S.draFra - Math.round(e.dt / S.steg) * S.steg; spolTegn(); }
       });
       G.grafer.sSpolVerdi = GRAF.lag($('#graf-s-spol-verdi'), {
         hoyde: 180, navn: 'Kontoens verdi gjennom hele perioden', yFormat: v => usd(v, 0), tabell: false,
-        vedDra: e => { const S = G.spol; if (!S) return; spolStopp(); S.t = Math.round(e.t / S.ivMs) * S.ivMs; spolTegn(); }
+        vedDra: e => { const S = G.spol; if (!S) return; spolStopp(); S.t = Math.round(e.t / S.steg) * S.steg; spolTegn(); }
       });
+      spolBanerOppsett();
     }
     spolTegn();
+  }
+  // Lyslengden: glideren går ett lys om gangen (høyst ett døgn), og perioden rundes av til hele lys.
+  function spolSettLys(iv) {
+    const S = G.spol;
+    S.iv = iv; S.ivMs = SPOL_MS[iv]; S.steg = Math.min(S.ivMs, 864e5);
+    S.fra = Math.floor(S.raFra / S.steg) * S.steg; S.til = Math.ceil(S.raTil / S.steg) * S.steg;
+    const glider = $('#s-spol');
+    glider.min = S.fra; glider.max = S.til; glider.step = S.steg;
+    if (S.t != null) S.t = Math.round(S.t / S.steg) * S.steg;
   }
   function spolStopp() {
     const S = G.spol;
@@ -1400,17 +1550,39 @@
       if (S.t >= S.til) spolStopp();
     }, 120);
   }
-  // Slutten av lyset en handel skjedde i.
-  function spolLys(t) { return Math.ceil(t / G.spol.ivMs) * G.spol.ivMs; }
+  // Slutten av steget en handel skjedde i.
+  function spolLys(t) { return Math.ceil(t / G.spol.steg) * G.spol.steg; }
   function spolFlytt(n) { const S = G.spol; S.t = Math.max(S.fra, Math.min(S.til, S.t + n * S.ivMs)); spolTegn(); }
   function spolHopp(retning) {
     const S = G.spol, H = S.handler;
     const h = retning > 0 ? H.find(x => spolLys(x.tid) > S.t) : [...H].reverse().find(x => spolLys(x.tid) < S.t);
     if (!h) return;
-    S.t = spolLys(h.tid);
+    S.t = Math.max(S.fra, spolLys(h.tid));
     S.mynt = h.symbol;
     myntVelger($('#s-spol-mynt'), valgteMynter(), S.mynt, sym => { S.mynt = sym; spolTegn(); });
     spolTegn();
+  }
+
+  // Lysene hentes i biter på 1 000 lys (samme bit gjenbrukes); biten med «nå» hentes på nytt etter et minutt.
+  function spolBit(sym, iv, k) {
+    const C = SPOL_BIT * SPOL_MS[iv], nokkel = `${sym}-${iv}-${k}`, c = G.lysCache['spol-' + nokkel];
+    if (c && (c.lys || c.henter) && ((k + 1) * C < Date.now() || Date.now() - c.tid < 60000)) return c;
+    const ny = { tid: Date.now(), lys: c && c.lys, henter: null };
+    ny.henter = hentJson(`${BINANCE}klines?symbol=${sym}&interval=${iv}&startTime=${k * C}&endTime=${(k + 1) * C - 1}&limit=${SPOL_BIT}`, 'default')
+      .then(d => { ny.lys = d.map(tilLys); ny.henter = null; return ny.lys; })
+      .catch(e => { ny.henter = null; ny.feil = true; throw e; });
+    G.lysCache['spol-' + nokkel] = ny;
+    return ny;
+  }
+  // Lysene fra a til b (åpningstid), eller null mens noe hentes (vent på løftet i .vent).
+  function spolLysFor(sym, iv, a, b) {
+    const C = SPOL_BIT * SPOL_MS[iv], ut = [], vent = [];
+    let feil = false;
+    for (let k = Math.floor(a / C); k <= Math.floor(b / C); k++) {
+      const c = spolBit(sym, iv, k);
+      if (c.lys) { for (const x of c.lys) if (x.t >= a && x.t <= b) ut.push(x); } else if (c.henter) vent.push(c.henter); else feil = true;
+    }
+    return { lys: ut, vent: vent.length ? Promise.all(vent) : null, feil };
   }
 
   async function spolTegn() {
@@ -1466,35 +1638,28 @@
     ], S.handler.slice(Math.max(0, T.siste - 4), T.siste + 1).reverse(), 'Ingen handler ennå.');
 
     // Verdien gjennom hele perioden, med «nå»-linjen
-    const start = S.start;
     G.grafer.sSpolVerdi.sett({
       serier: [
         { navn: 'Strategien', type: 'linje', farge: '--graf-linje', data: S.kurve.map(p => [p[0], p[1]]) },
         { navn: 'Kjøp og hold', type: 'linje', farge: '--graf-ref', data: S.kurve.map(p => [p[0], p[2] != null ? p[2] : null]) }
       ],
-      referanser: [{ verdi: start, navn: 'Start' }], tMin: S.fra, tMax: S.til, naa: t
+      referanser: [{ verdi: S.start, navn: 'Start' }], tMin: S.fra, tMax: S.til, naa: t
     });
+    spolBaner();
 
-    // Kursen i mynten fram til tidspunktet
-    const nokkel = `${sym}-${S.iv}-${S.fra}-${S.til}`;
-    S.lys = S.lys || {};
-    if (!S.lys[nokkel]) {
-      if (!S.henter) S.henter = {};
-      if (!S.henter[nokkel]) {
-        G.grafer.sSpolKurs.valg.tom = 'Henter kursene …';
-        G.grafer.sSpolKurs.sett({ serier: [] });
-        S.henter[nokkel] = hentHistorikk(sym, S.iv, S.fra - 400 * S.ivMs, S.til)
-          .then(l => { S.lys[nokkel] = l; if (G.spol === S) spolTegn(); })
-          .catch(() => { G.grafer.sSpolKurs.valg.tom = 'Fikk ikke hentet kursene fra Binance.'; G.grafer.sSpolKurs.sett({ serier: [] }); S.henter[nokkel] = null; });
-      }
-      return;
-    }
-    const lys = S.lys[nokkel];
-    let slutt = 0;
-    while (slutt < lys.length && lys[slutt].t + S.ivMs <= t) slutt++;
-    const vis = lys.slice(Math.max(0, slutt - S.vindu), slutt);
-    const mine = S.handler.filter(x => x.symbol === sym);
+    // Kursen i mynten fram til tidspunktet (lys som er lukket ved t)
     const tMin = t - S.vindu * S.ivMs, tMax = t + Math.round(S.vindu * 0.12) * S.ivMs;
+    const L = spolLysFor(sym, S.iv, tMin - S.ivMs, t - S.ivMs);
+    // Hent neste bit i forkant når man nærmer seg slutten av en bit (avspilling).
+    if (t + S.vindu * S.ivMs * 0.3 < S.til) spolLysFor(sym, S.iv, t, t + S.vindu * S.ivMs * 0.3);
+    const graf = G.grafer.sSpolKurs;
+    if (L.vent && !L.lys.length) {
+      graf.valg.tom = 'Henter kursene …';
+      graf.sett({ serier: [] });
+    }
+    if (L.vent) { L.vent.then(() => { if (G.spol === S && S.t === t && S.mynt === sym) spolTegn(); }, () => { if (G.spol === S) spolTegn(); }); if (!L.lys.length) return; }
+    const vis = L.lys.filter(x => x.t + S.ivMs <= t);
+    const mine = S.handler.filter(x => x.symbol === sym);
     const pos = T.apne[sym];
     const ref = [];
     if (pos) {
@@ -1502,12 +1667,112 @@
       if (pos.stopp) ref.push({ verdi: pos.stopp, navn: 'Stopp' });
       if (pos.mal) ref.push({ verdi: pos.mal, navn: 'Kursmål' });
     }
-    G.grafer.sSpolKurs.valg.tom = vis.length ? '' : `Ingen kurser for ${basis(sym)} på dette tidspunktet (ikke på Binance ennå).`;
-    G.grafer.sSpolKurs.sett(vis.length ? {
-      serier: [{ navn: `${basis(sym)}/USDT (${IV_NAVN[S.iv] || 'døgn'})`, type: 'lys', farge: '--graf-opp', data: vis }],
+    graf.valg.tom = L.feil ? 'Fikk ikke hentet kursene fra Binance.' : `Ingen kurser for ${basis(sym)} på dette tidspunktet (ikke på Binance ennå).`;
+    graf.sett(vis.length ? {
+      serier: [{ navn: `${basis(sym)}/USDT (${SPOL_LYS.find(x => x[0] === S.iv)[1]})`, type: 'lys', farge: '--graf-opp', data: vis }],
       markorer: mine.filter(x => x.tid <= t && x.tid >= tMin).map(x => ({ t: x.tid, verdi: x.pris, type: x.side, tekst: handelTekst(x) })),
-      referanser: ref, soner: spolSoner(mine, t), sonenavn: 'Eier mynten', tMin, tMax, lysMs: S.ivMs, naa: t
+      referanser: ref, soner: spolEie(mine.filter(x => x.tid <= t), t), sonenavn: 'Eier mynten', tMin, tMax, lysMs: S.ivMs, naa: t
     } : { serier: [] });
+  }
+
+  // Tidslinjen: én rad per mynt over hele perioden, skravert mens boten eier mynten, med kjøp (▲) og salg (▼).
+  // Det som kommer etter valgt tidspunkt, er svakere. Trykk eller dra for å flytte tidspunktet og velge mynt.
+  const BANE = { rad: 22, venstre: 46, hoyre: 12, topp: 4, bunn: 22 };
+  function spolBanerOppsett() {
+    const b = $('#s-spol-baner'), c = el('canvas');
+    c.tabIndex = 0;
+    c.setAttribute('role', 'img');
+    c.style.touchAction = 'pan-y';
+    c.style.cursor = 'pointer';
+    b.append(c);
+    let ned = false;
+    const pek = (e, velgMynt) => {
+      const S = G.spol, g = S && S.bane;
+      if (!g) return;
+      const x = Math.max(g.X0, Math.min(g.X1, e.offsetX));
+      spolStopp();
+      S.t = Math.round((S.fra + ((x - g.X0) / (g.X1 - g.X0)) * (S.til - S.fra)) / S.steg) * S.steg;
+      if (velgMynt) { const i = Math.floor((e.offsetY - BANE.topp) / BANE.rad); if (g.syms[i]) S.mynt = g.syms[i]; }
+      spolTegn();
+    };
+    c.addEventListener('pointerdown', e => { ned = true; c.setPointerCapture(e.pointerId); pek(e, true); });
+    c.addEventListener('pointermove', e => { if (ned) pek(e, false); });
+    c.addEventListener('pointerup', () => { ned = false; });
+    c.addEventListener('pointercancel', () => { ned = false; });
+    new ResizeObserver(() => spolBaner()).observe(b);
+    new MutationObserver(() => spolBaner()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
+  }
+  function spolBaner() {
+    const S = G.spol, b = $('#s-spol-baner'), c = b && b.querySelector('canvas');
+    if (!S || !c || !b.clientWidth) return;
+    const syms = valgteMynter(), Bw = b.clientWidth, Hh = BANE.topp + syms.length * BANE.rad + BANE.bunn;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    c.width = Math.round(Bw * dpr); c.height = Math.round(Hh * dpr);
+    c.style.width = Bw + 'px'; c.style.height = Hh + 'px';
+    const g = c.getContext('2d');
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, Bw, Hh);
+    const css = n => getComputedStyle(b).getPropertyValue(n).trim() || '#888';
+    const F = { tekst: css('--fg'), svak: css('--muted'), linje: css('--graf-linje'), rute: css('--graf-rutenett'), flate: css('--card') };
+    const X0 = BANE.venstre, X1 = Bw - BANE.hoyre, xAv = t => X0 + ((t - S.fra) / Math.max(1, S.til - S.fra)) * (X1 - X0);
+    S.bane = { X0, X1, syms };
+    const t = S.t, xn = xAv(t);
+    g.font = '12px system-ui, -apple-system, "Segoe UI", sans-serif';
+    g.textBaseline = 'middle';
+    syms.forEach((sym, i) => {
+      const y0 = BANE.topp + i * BANE.rad, ym = y0 + BANE.rad / 2, valgt = sym === S.mynt;
+      if (valgt) { g.fillStyle = F.rute; g.fillRect(0, y0, Bw, BANE.rad); }
+      g.fillStyle = valgt ? F.tekst : F.svak;
+      g.font = (valgt ? '600 ' : '') + '12px system-ui, -apple-system, "Segoe UI", sans-serif';
+      g.textAlign = 'left';
+      g.fillText(basis(sym), 6, ym);
+      g.strokeStyle = F.rute; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(X0, y0 + BANE.rad - 0.5); g.lineTo(X1, y0 + BANE.rad - 0.5); g.stroke();
+      const mine = S.handler.filter(h => h.symbol === sym);
+      // Eier: fylt felt med kant, før og etter «nå»
+      for (const z of spolEie(mine, S.til)) {
+        const xa = xAv(Math.max(S.fra, z.fra)), xb = Math.max(xa + 1.5, xAv(Math.min(S.til, z.til)));
+        for (const [a, bb, alfa] of [[xa, Math.min(xb, xn), 0.55], [Math.max(xa, xn), xb, 0.18]]) {
+          if (bb <= a) continue;
+          g.globalAlpha = alfa; g.fillStyle = F.linje; g.fillRect(a, y0 + 5, bb - a, BANE.rad - 10);
+        }
+        g.globalAlpha = 1;
+      }
+      // Kjøp og salg som små trekanter når det er plass (ikke flere enn ett per 4 punkter)
+      let sistX = -Infinity;
+      for (const h of mine) {
+        const x = xAv(h.tid);
+        if (x - sistX < 4) continue;
+        sistX = x;
+        g.globalAlpha = h.tid <= t ? 1 : 0.3;
+        g.fillStyle = F.tekst;
+        g.beginPath();
+        if (h.side === 'kjop') { g.moveTo(x, y0 + 3); g.lineTo(x + 3.5, y0 + 9); g.lineTo(x - 3.5, y0 + 9); }
+        else { g.moveTo(x, y0 + BANE.rad - 3); g.lineTo(x + 3.5, y0 + BANE.rad - 9); g.lineTo(x - 3.5, y0 + BANE.rad - 9); }
+        g.closePath(); g.fill();
+      }
+      g.globalAlpha = 1;
+    });
+    // Tidsakse: start, midt og slutt
+    const yA = BANE.topp + syms.length * BANE.rad + 6;
+    g.fillStyle = F.svak; g.textBaseline = 'top'; g.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
+    [[S.fra, 'left'], [(S.fra + S.til) / 2, 'center'], [S.til, 'right']].forEach(([tt, al]) => { g.textAlign = al; g.fillText(dato(tt), xAv(tt), yA); });
+    // «Nå»
+    g.strokeStyle = F.tekst; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(Math.round(xn) + 0.5, BANE.topp); g.lineTo(Math.round(xn) + 0.5, yA - 4); g.stroke();
+    c.setAttribute('aria-label', `Tidslinje for ${syms.length} mynter: når boten eide hver mynt, med kjøp og salg. Valgt tidspunkt ${tid(t)}.`);
+  }
+
+  // «Siden 2018» og «Velg periode»: handlene fra historikken.
+  async function spolHist(id, H, v) {
+    const kort = $('#s-spol-kort');
+    let F;
+    try { F = await lastFil('hh-' + id, `historikk/handler/${id}.json`, 3600000); } catch (e) { spolStopp(); kort.hidden = true; return; }
+    if (G.detalj.id !== id || !erHist(G.detalj.periode)) return;
+    const kurve = M.periodeKurve(H, id, v.a, v.b, 100000);
+    const nokkel = `${id}-${v.a}-${v.b}-${H.laget}`;
+    if (!G.spolHist || G.spolHist.nokkel !== nokkel) G.spolHist = { nokkel, handler: spolHistHandler(F, kurve) };
+    detaljSpol(id, `hist-${v.a}-${v.b}`, G.spolHist.handler, kurve, H.start + v.a * DAG_MS, H.start + v.b * DAG_MS, H.startkapital);
   }
 
   function visDetaljBacktest(id, st, d) {
@@ -1515,9 +1780,16 @@
     if (!P) { melding($('#s-melding'), 'Mangler denne perioden i backtesten.'); return; }
     $('#s-signaler-kort').hidden = true;
     const start = G.oversikt ? G.oversikt.startkapital : G.cfg.startkapital;
-    detaljFliser(P.stat, start, false);
     $('#s-graf-tittel').textContent = `Verdiutvikling siste ${D.periode} dager`;
-    detaljGraf(P.kurve, start, `Backtest ${dato(P.fra)}–${dato(P.til)} med ${usd(start, 0)} fiktive penger, gebyrer og slure. Nødstoppen er slått av, så hele perioden vises.`);
+    const HS = delt() && G.soloB ? hsFor(G.soloB, D.periode, st.intervall) : null, syms = valgteMynter();
+    const ds = HS && M.delStat(HS, id, syms, 0, HS.dager);
+    if (ds) {
+      enkleFliser(ds, start, HS.dager);
+      detaljGraf(M.delKurve(HS, id, syms, 0, HS.dager, 800), start, `Backtest ${dato(P.fra)}–${dato(P.til)} med ${usd(start, 0)} fiktive penger delt likt på ${dineTekst().replace(/^D/, 'd')}, hver mynt handlet for seg, med gebyrer og slure. Nødstoppen er slått av.`);
+    } else {
+      detaljFliser(P.stat, start, false);
+      detaljGraf(P.kurve, start, `Backtest ${dato(P.fra)}–${dato(P.til)} med ${usd(start, 0)} fiktive penger, gebyrer og slure. Nødstoppen er slått av, så hele perioden vises.`);
+    }
     detaljMynt(P.perMynt, start, G.oversikt && G.oversikt.strategier[id] && G.oversikt.strategier[id].p[D.periode] ? G.oversikt.strategier[id].p[D.periode].solo : null);
     const handler = P.handler.map(r => Object.fromEntries(P.kolonner.map((k, i) => [k, r[i]])));
     detaljHandler(handler, P.antallHandler || handler.length);
@@ -1530,7 +1802,14 @@
 
   // Tabellen «År for år» for én strategi. Et årstall åpner det året som valgt periode.
   function detaljAar(id) {
-    const A = G.aar, kort = $('#s-aar-kort');
+    const kort = $('#s-aar-kort');
+    // Med noen mynter: hvert år med pengene delt likt på dem (historikk/solo.json), som under «Strategier».
+    if (delt() && G.aar && !G.soloH) {
+      kort.hidden = true;
+      lastSoloH().then(() => { if (G.detalj.id === id && G.fane === 'strategi') detaljAar(id); }, () => {});
+      return;
+    }
+    const A = delt() && G.aar ? aarDelt() : G.aar;
     kort.hidden = !A || !A.strategier[id];
     if (kort.hidden) return;
     const o = A.strategier[id];
@@ -1555,38 +1834,42 @@
       { navn: 'Gebyrer', tall: true, verdi: x => (x.r ? usd(x.r.gebyr, 0) : '–') }
     ], rader, '', { radKlasse: x => (x.hel ? 'sum-rad' : '') });
     const slo = A.aar.filter(y => o.aar[y.aar] && ok(A.kjopOgHold[y.aar]) && o.aar[y.aar].avkastning > A.kjopOgHold[y.aar]).length;
-    $('#s-aar-under').textContent = `Hvert år starter med ${usd(G.cfg.startkapital, 0)}. Strategien slo kjøp og hold i ${slo} av ${A.aar.length} år. ` +
+    $('#s-aar-under').textContent = `Hvert år starter med ${usd(G.cfg.startkapital, 0)}${delt() ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg` : ''}. Strategien slo kjøp og hold i ${slo} av ${A.aar.length} år. ` +
       'Trykk på et år for å se det i grafen. Gebyrer er det strategien betalte det året.';
   }
 
   async function visDetaljHist(id) {
     const D = G.detalj, boks = $('#s-melding');
+    if (!(G.spol && G.spol.id === id && String(G.spol.kilde).startsWith('hist'))) { spolStopp(); $('#s-spol-kort').hidden = true; }
     $('#s-signaler-kort').hidden = true;
     const A = G.aar;
-    if (D.periode === 'hist') { G.liste.fra = '2018-01-01'; G.liste.til = isoDag(A.slutt - DAG_MS); }
-    const v = valgtPeriode();
+    const P0 = D.periode, v = valgtPeriode(P0);
     let H;
     try {
       if (!G.dagerH) melding(boks, 'Henter historikken …');
       H = await lastDager();
     } catch (e) { melding(boks, 'Fikk ikke hentet historikken. Prøv igjen senere.'); return; }
-    if (G.detalj.id !== id || !['hist', 'valgt'].includes(G.detalj.periode)) return;
+    if (G.detalj.id !== id || G.detalj.periode !== P0) return;
     melding(boks, '');
-    const s = M.periodeStat(H, id, v.a, v.b);
+    const HS = delt() && G.soloH ? G.soloH : null, syms = valgteMynter(), b = HS ? Math.min(v.b, HS.dager) : v.b;
+    const s = HS ? M.delStat(HS, id, syms, v.a, b) : M.periodeStat(H, id, v.a, v.b);
     if (!s) { melding(boks, 'Mangler historikk for denne strategien.'); return; }
     const start = H.startkapital;
-    const f = $('#s-fliser');
-    f.textContent = '';
-    flis(f, 'Resultat', pstHel(s.avkastning), usdF(s.sluttverdi - start), kl(s.avkastning));
-    flis(f, 'Kjøp og hold', pstHel(s.refAvkastning), 'like mye i hver mynt', kl(s.refAvkastning));
-    flis(f, 'Mot kjøp og hold', ok(s.refAvkastning) ? poeng(s.avkastning - s.refAvkastning) + ' poeng' : '–', 'prosentpoeng bedre eller dårligere', kl(s.avkastning - s.refAvkastning));
-    flis(f, 'Snitt per år', pstHel(s.perAar), 'årlig vekst i snitt', kl(s.perAar));
-    flis(f, 'Lukkede handler', String(s.handler), s.handler ? `${pstU(s.treff, 0)} med gevinst` : 'Ingen');
-    flis(f, 'Gebyrer', usd(s.gebyr), 'med kontoen slik den var da');
-    flis(f, 'Største fall', pstU(s.maksNedgang, 1), 'fra toppen, med døgnets laveste verdi');
-    flis(f, 'Sluttverdi', usd(s.sluttverdi), `startet med ${usd(start, 0)}`);
-    $('#s-graf-tittel').textContent = D.periode === 'hist' ? 'Verdiutvikling siden 2018' : 'Verdiutvikling i valgt periode';
-    detaljGraf(M.periodeKurve(H, id, v.a, v.b), start, `${periodeTekst(v)} med ${usd(start, 0)} fiktive penger ved starten. ${histMerknad()}`);
+    const f = enkleFliser(s, start, b - v.a);
+    $('#s-graf-tittel').textContent = P0 === 'hist' ? 'Verdiutvikling siden 2018' : fast(P0) ? `Verdiutvikling ${FASTE[P0][1].toLowerCase()}` : 'Verdiutvikling i valgt periode';
+    const dineDel = HS ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg` : '';
+    sparSkjema($('#s-spar'), visDetalj);
+    const sp = sparAktiv() ? sparFor(H, id, v.a, b, 800) : null;
+    if (sp) {
+      const rp = sparFor(H, null, v.a, b, 800);
+      flis(f, 'Satt inn med sparing', usd(sp.innsatt, 0), `${usd(start, 0)} ved start${sparValg().mnd ? ` og ${usd(sparValg().mnd, 0)} i måneden` : ''}`);
+      flis(f, 'Verdi til slutt med sparing', usd(sp.slutt, 0), rp ? `kjøp og hold: ${usd(rp.slutt, 0)}` : '', kl(sp.slutt - sp.innsatt));
+      flis(f, 'Tatt ut ved nyttår', usd(sp.uttatt, 0), sparValg().uttak ? `${nf(0).format(sparValg().uttak)} % av årets gevinst` : 'ingen uttak');
+      flis(f, 'Gevinst med sparing', usdF(sp.gevinst), 'verdi + uttak − innskudd', kl(sp.gevinst));
+      $('#s-graf-tittel').textContent += ' med sparing';
+      detaljSparGraf(sp, rp, `${periodeTekst(v)}: ${usd(start, 0)} ved starten${dineDel}, ${sparTekst()}. Innskuddene følger strategiens prosentvise utvikling. ${histMerknad()}`);
+    } else detaljGraf(HS ? M.delKurve(HS, id, syms, v.a, b, 800) : M.periodeKurve(H, id, v.a, v.b), start, `${periodeTekst(v)} med ${usd(start, 0)} fiktive penger ved starten${dineDel}. ${histMerknad()}`);
+    spolHist(id, H, v);
     const r = $('#s-velg-periode');
     if (r) r.hidden = D.periode !== 'valgt';
     if (D.periode === 'valgt') { $('#s-fra').value = v.fra; $('#s-til').value = v.til; $('#s-fra').max = $('#s-til').max = isoDag(A.slutt - DAG_MS); }
@@ -2105,7 +2388,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 14;
+  const MOTOR_VERSJON = 15;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');
@@ -2182,7 +2465,7 @@
     await Promise.all(jobber);
     // Ikke tegn testen eller siden for en strategi på nytt hele tiden (der er det tunge grafer og lange tabeller).
     // Historikken endres bare én gang i døgnet, så tabellene for år og valgt periode tegnes ikke på nytt.
-    if (G.fane !== 'test' && G.fane !== 'strategi' && !(G.fane === 'strategier' && ['aar', 'periode'].includes(G.liste.periode))) tegnFane();
+    if (G.fane !== 'test' && G.fane !== 'strategi' && !(G.fane === 'strategier' && (G.liste.periode === 'aar' || erPeriode(G.liste.periode)))) tegnFane();
   }
 
   async function start() {

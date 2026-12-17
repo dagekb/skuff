@@ -411,8 +411,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `#bok-<id>` åpner en bok. Lages bøkene på nytt, må `.bin`-filene og siden krypteres og publiseres sammen.
 
 ## Trading (skuff.no/trading/)
-- Dagshandel-bot for 13 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, ADA, TRX, LINK, AVAX, LTC, DOT, BCH, XLM; de ni siste
-  lagt til 13. desember 2026 etter ønske fra eieren; DOGE tatt ut igjen 17. desember 2026 etter ønske fra eieren), med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
+- Dagshandel-bot for 7 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, ADA, LINK; de tre siste
+  lagt til 13. desember 2026 etter ønske fra eieren; DOGE, TRX, AVAX, LTC, DOT, BCH og XLM tatt ut igjen 17. desember 2026 etter ønske fra eieren), med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
   1 000 fiktive USD, tar med gebyrer og senere kan kobles til Binance, og samme dag om minst 10 strategier med 1 000 fiktive
   USD hver, som kan sammenlignes over 90–365 dager og aktiveres. Detaljer og Binance-oppsett: `trading/README.md`.
 - `trading/js/motor.js` er felles for boten (Node) og dashbordet (nettleseren): indikatorer, strategiene (`FAMILIER`: 24 typer
@@ -457,8 +457,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   force push), så grenen ikke vokser. «Run workflow» har «nullstill» og «backtest».
 - Dashbordet leser datagrenen fra raw.githubusercontent.com (lokalt `/trading-data/`, eller `?kilde=`), og henter kurser og
   lys rett fra Binance i nettleseren. Fanene er `#oversikt` (Min portefølje: de aktive strategiene), `#strategier` (tabell
-  med Live/90/180/365 dager, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi, med «Spol gjennom
-  tiden»: glider og dra i grafene for å se kurs, handler, stopp og kontoverdi lys for lys, `detaljSpol`/`spolTegn`), `#handler`, `#test`, `#selv`, `#om`. Aktive
+  med Live/90/180/365 dager, Siste 2 år, Siste 4 år, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi, med de samme
+  periodene og myntvalget, og «Spol gjennom
+  tiden»: glider og dra i grafene for å se kurs, handler, stopp og kontoverdi lys for lys, valgfri lyslengde (lys hentet
+  i biter, `spolBit`) og tidslinje per mynt (`spolBaner`); også «Siden 2018» via `historikk/handler/<id>.json`), `#handler`, `#test`, `#selv`, `#om`. Aktive
   strategier lagres i nettleseren (localStorage `trading-aktive`, standard `aktive` fra innstillingene); «Min portefølje»
   viser linjen som kan kopieres til innstillingene. «Handle selv» er en egen papirkonto bare i nettleseren (`trading-selv`).
 - Endres noe under `trading/js/` eller `trading/css/`: øk `?v=` i `trading/index.html` og `VERSJON` i motor.js (`MOTOR_VERSJON` i
@@ -472,8 +474,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   kontoen (avsluttede handler / startkapital): `m` i `backtest/oversikt.json` og `historikk/mynter.json` (per år, med `kurs`).
   Si tydelig at de ikke er det samme som å handle bare de myntene (det gjør «Test strategi»).
   Med ikke alle mynter avkrysset viser «Strategier» de samme tabellene og kolonnene, men for 1 000 USD delt likt på dem,
-  hver mynt handlet for seg (`M.soloStrategi`: hele delen kan stå i mynten; døgntall i `backtest/solo.json` og
+  hver mynt handlet for seg (også på strategisiden; `M.soloStrategi`: hele delen kan stå i mynten; døgntall i `backtest/solo.json` og
   `historikk/solo.json`, regnet sammen av `M.delStat`/`M.delKurve`). Alle kolonnene skal alltid vises, uansett mynter.
+- Sparing (eieren ba om det 17. desember 2026): fast innskudd i USD hver måned og uttak av en andel av årets gevinst ved
+  nyttår, under «Siste 2 år»/«Siste 4 år»/«Velg periode» og på strategisiden for historikken (localStorage `trading-sparing`, `M.sparing()` med
+  `histRel`/`histRefRel`/`delRel`/`delRefRel`). Innskuddene følger kontoens prosentvise utvikling (en forenkling).
 - Papirhandel er ikke investeringsråd: dashbordet skal alltid vise tydelig om det er fiktive eller ekte penger.
 
 ## Huset (skuff.no/huset/)
