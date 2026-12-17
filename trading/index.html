@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f6f1ea">
 <script src="/tema.js"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='6' fill='%23b4643c'/><path d='M8 21l6-6 4 4 7-8' stroke='%23f6f1ea' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="stylesheet" href="css/stil.css?v=13">
+<link rel="stylesheet" href="css/stil.css?v=14">
 </head>
 <body>
 <header class="topp">
@@ -190,6 +190,34 @@
       <h2 id="s-graf-tittel">Verdiutvikling</h2>
       <p class="under" id="s-graf-under"></p>
       <div id="graf-s-verdi"></div>
+    </div>
+    <div class="kort" id="s-spol-kort" hidden>
+      <div class="kort-hode">
+        <h2>Spol gjennom tiden</h2>
+        <div class="segment" id="s-spol-mynt" role="group" aria-label="Velg mynt"></div>
+      </div>
+      <p class="under" id="s-spol-under">Dra i glideren eller i grafene for å se hva boten gjorde, lys for lys.</p>
+      <div class="spol-tid">
+        <input type="range" id="s-spol" aria-label="Tidspunkt">
+        <output id="s-spol-naa" for="s-spol"></output>
+      </div>
+      <div class="spol-knapper">
+        <button type="button" class="knapp liten" id="s-spol-forrige" title="Forrige handel i dine mynter">⏮ Forrige handel</button>
+        <button type="button" class="knapp liten" id="s-spol-tilbake" title="Ett lys tilbake" aria-label="Ett lys tilbake">◀</button>
+        <button type="button" class="knapp liten hoved" id="s-spol-spill">▶ Spill av</button>
+        <button type="button" class="knapp liten" id="s-spol-fram" title="Ett lys fram" aria-label="Ett lys fram">▶</button>
+        <button type="button" class="knapp liten" id="s-spol-neste" title="Neste handel i dine mynter">Neste handel ⏭</button>
+        <span class="segment" id="s-spol-fart" role="group" aria-label="Fart"></span>
+        <span class="segment" id="s-spol-vindu" role="group" aria-label="Hvor mye som vises"></span>
+      </div>
+      <div class="fliser spol-fliser" id="s-spol-fliser"></div>
+      <p class="spol-hendelse" id="s-spol-hendelse" aria-live="polite"></p>
+      <div id="graf-s-spol-kurs"></div>
+      <div id="graf-s-spol-verdi"></div>
+      <h3 class="spol-h3">Det boten eier på dette tidspunktet</h3>
+      <div class="tabell-ramme"><table class="tabell" id="tab-s-spol-pos"></table></div>
+      <h3 class="spol-h3">Siste handler før dette tidspunktet</h3>
+      <div class="tabell-ramme"><table class="tabell" id="tab-s-spol-siste"></table></div>
     </div>
     <div class="kort" id="s-aar-kort" hidden>
       <h2>År for år</h2>
@@ -395,8 +423,8 @@
   Kurser fra Binance sitt åpne API. Papirhandel med fiktive penger, ikke investeringsråd.
 </footer>
 
-<script src="js/motor.js?v=13"></script>
-<script src="js/graf.js?v=13"></script>
-<script src="js/dashbord.js?v=13"></script>
+<script src="js/motor.js?v=14"></script>
+<script src="js/graf.js?v=14"></script>
+<script src="js/dashbord.js?v=14"></script>
 </body>
 </html>

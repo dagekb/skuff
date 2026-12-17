@@ -411,8 +411,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `#bok-<id>` åpner en bok. Lages bøkene på nytt, må `.bin`-filene og siden krypteres og publiseres sammen.
 
 ## Trading (skuff.no/trading/)
-- Dagshandel-bot for 14 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, DOGE, ADA, TRX, LINK, AVAX, LTC, DOT, BCH, XLM; de ti siste
-  lagt til 13. desember 2026 etter ønske fra eieren), med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
+- Dagshandel-bot for 13 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, ADA, TRX, LINK, AVAX, LTC, DOT, BCH, XLM; de ni siste
+  lagt til 13. desember 2026 etter ønske fra eieren; DOGE tatt ut igjen 17. desember 2026 etter ønske fra eieren), med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
   1 000 fiktive USD, tar med gebyrer og senere kan kobles til Binance, og samme dag om minst 10 strategier med 1 000 fiktive
   USD hver, som kan sammenlignes over 90–365 dager og aktiveres. Detaljer og Binance-oppsett: `trading/README.md`.
 - `trading/js/motor.js` er felles for boten (Node) og dashbordet (nettleseren): indikatorer, strategiene (`FAMILIER`: 24 typer
@@ -457,12 +457,13 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   force push), så grenen ikke vokser. «Run workflow» har «nullstill» og «backtest».
 - Dashbordet leser datagrenen fra raw.githubusercontent.com (lokalt `/trading-data/`, eller `?kilde=`), og henter kurser og
   lys rett fra Binance i nettleseren. Fanene er `#oversikt` (Min portefølje: de aktive strategiene), `#strategier` (tabell
-  med Live/90/180/365 dager, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi), `#handler`, `#test`, `#selv`, `#om`. Aktive
+  med Live/90/180/365 dager, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi, med «Spol gjennom
+  tiden»: glider og dra i grafene for å se kurs, handler, stopp og kontoverdi lys for lys, `detaljSpol`/`spolTegn`), `#handler`, `#test`, `#selv`, `#om`. Aktive
   strategier lagres i nettleseren (localStorage `trading-aktive`, standard `aktive` fra innstillingene); «Min portefølje»
   viser linjen som kan kopieres til innstillingene. «Handle selv» er en egen papirkonto bare i nettleseren (`trading-selv`).
 - Endres noe under `trading/js/` eller `trading/css/`: øk `?v=` i `trading/index.html` og `VERSJON` i motor.js (`MOTOR_VERSJON` i
   dashbord.js), ellers kan nettleseren blande gamle og nye filer og stoppe siden. `tegnFane()` fanger feil, så fanene alltid virker.
-- Grafene tegnes av `trading/js/graf.js` (canvas, trådkors, verktøytips, piltaster, tabell med tallene). Graffargene er
+- Grafene tegnes av `trading/js/graf.js` (canvas, trådkors, verktøytips, piltaster, tabell med tallene; også fast tidsakse `tMin`/`tMax`, «nå»-linje `naa`, skraverte `soner` og dra med `vedDra`). Graffargene er
   CSS-variabler (`--graf-linje`, `--graf-opp`, `--graf-ned`, `--graf-ref`) kontrollert for fargeblindhet mot kortflaten i
   begge temaene; lys som stiger er hule og lys som faller er fylte, så farge ikke er eneste skille.
 - Mynter: `"mynter"` i innstillingene. Hver strategi har én konto for alle myntene. Endres listen, starter papirhandelen

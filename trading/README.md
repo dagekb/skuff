@@ -37,9 +37,10 @@ stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle 
 
 ## Myntene
 
-Boten handler de 14 største og mest omsatte myntene på Binance mot USDT: BTC, ETH, XRP, BNB, SOL, DOGE, ADA, TRX, LINK,
+Boten handler 13 av de største og mest omsatte myntene på Binance mot USDT: BTC, ETH, XRP, BNB, SOL, ADA, TRX, LINK,
 AVAX, LTC, DOT, BCH og XLM (`"mynter"` i `innstillinger.json`). Fram til 13. desember 2026 var det bare de fire første;
-eieren ba da om ti til og om å kunne velge mynt for mynt. Endres listen, starter papirhandelen på nytt (boten lagrer
+eieren ba da om ti til og om å kunne velge mynt for mynt. DOGE var med fra 13. til 17. desember 2026, og ble tatt ut
+etter ønske fra eieren (papirhandelen startet da på nytt). Endres listen, starter papirhandelen på nytt (boten lagrer
 myntene i `tilstand.json`), og backtesten og historikken regnes ut på nytt ved neste kjøring.
 
 Hver strategi har én konto for alle myntene, med høyst fire åpne handler samtidig og høyst 30 % i én mynt. Med flere
@@ -64,6 +65,12 @@ På dashbordet:
   så det er et anslag. Dette er ikke helt det samme som én felles konto med bare disse myntene (det gjør
   «Test strategi»), men det gir et ekte regnet tall for hvert utvalg. «Live» har bare den felles kontoen, og får i
   tillegg kolonnen «Bidrag fra dine mynter». Utregningen er `delStat`/`delKurve` i motor.js.
+- På siden for én strategi: «Spol gjennom tiden» (backtestene og papirhandelen, ikke «Siden 2018»): en glider over
+  hele perioden, der man drar fram og tilbake (også i grafene, eller med «Spill av», ett lys om gangen eller «Forrige/
+  Neste handel»). Den viser kursen i én mynt fram til tidspunktet med kjøp og salg, kjøpspris og stopp og skravert
+  mens boten eier mynten, kontoens verdi med en «nå»-linje, hva boten eier og de siste handlene. Stoppen er den som
+  ble satt ved kjøpet (en glidende stopp flyttes senere, men det lagres ikke). Kontoverdien er lest av kurven
+  (`kurve` i backtesten), så den er omtrentlig mellom punktene. Lysene hentes fra Binance i nettleseren.
 - På siden for én strategi: «Per mynt» (dine mynter først, med summer) og «Per mynt, år for år» med myntens egen
   kursendring under hvert tall.
 

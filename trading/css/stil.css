@@ -133,6 +133,7 @@ main { padding-bottom: 40px; }
 .nokkel-lys { display: inline-block; width: 8px; height: 12px; border-radius: 1px; border: 1.25px solid var(--graf-opp); background: linear-gradient(90deg, transparent 50%, var(--graf-ned) 50%); }
 .nokkel-kjop, .nokkel-selg { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; display: inline-block; }
 .nokkel-kjop { border-bottom: 10px solid var(--fg); }
+.nokkel-sone { display: inline-block; width: 14px; height: 10px; border: 1px solid color-mix(in srgb, var(--graf-linje) 45%, transparent); background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--graf-linje) 30%, transparent) 0 1px, color-mix(in srgb, var(--graf-linje) 8%, transparent) 1px 4px); }
 .nokkel-selg { border-top: 10px solid var(--fg); }
 .graf-flate { position: relative; width: 100%; }
 .graf-flate canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
@@ -311,3 +312,16 @@ select { max-width: 100%; }
 .mynt-brikker.kompakt { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
 .mynt-brikker.kompakt .mynt-valg { min-height: 40px; padding: 6px 10px; gap: 8px; }
 .mynt-brikker.kompakt .mynt-valg input { width: 18px; height: 18px; }
+
+/* Spol gjennom tiden (siden for én strategi) */
+.spol-tid { display: flex; align-items: center; gap: 12px; margin: 6px 0 8px; }
+.spol-tid input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); height: 32px; }
+.spol-tid output { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; font-size: .9rem; }
+.spol-knapper { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+.spol-knapper .segment { margin-left: 4px; }
+.spol-fliser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.spol-hendelse { margin: 0 0 10px; font-size: .92rem; min-height: 1.4em; }
+.spol-h3 { font-size: .95rem; margin: 16px 0 6px; }
+#graf-s-spol-verdi { margin-top: 8px; }
+@media (min-width: 700px) { .spol-fliser { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .spol-tid { flex-direction: column; align-items: stretch; gap: 0; } .spol-tid output { text-align: center; } }

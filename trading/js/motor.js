@@ -18,7 +18,7 @@
     modus: 'papir',              // papir | testnet | live
     startkapital: 1000,          // per strategi
     valuta: 'USDT',
-    mynter: ['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'BNBUSDT', 'SOLUSDT', 'DOGEUSDT', 'ADAUSDT', 'TRXUSDT', 'LINKUSDT',
+    mynter: ['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'BNBUSDT', 'SOLUSDT', 'ADAUSDT', 'TRXUSDT', 'LINKUSDT',
       'AVAXUSDT', 'LTCUSDT', 'DOTUSDT', 'BCHUSDT', 'XLMUSDT'],
     aktive: ['tilbaketrekk-1h'], // strategiene som handler på Binance (i papirmodus handler alle)
     overstyr: {},                // { "tilbaketrekk-1h": { "stoppAtr": 2.5 } }
@@ -1464,7 +1464,7 @@
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 13,
+    VERSJON: 14,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg,
     nyKonto, verdi, bokforKjop, bokforSalg,

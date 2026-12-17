@@ -3,7 +3,7 @@
   "modus": "papir",
   "startkapital": 1000,
   "valuta": "USDT",
-  "mynter": ["BTCUSDT", "ETHUSDT", "XRPUSDT", "BNBUSDT", "SOLUSDT", "DOGEUSDT", "ADAUSDT", "TRXUSDT", "LINKUSDT",
+  "mynter": ["BTCUSDT", "ETHUSDT", "XRPUSDT", "BNBUSDT", "SOLUSDT", "ADAUSDT", "TRXUSDT", "LINKUSDT",
     "AVAXUSDT", "LTCUSDT", "DOTUSDT", "BCHUSDT", "XLMUSDT"],
   "aktive": ["tilbaketrekk-1h"],
   "overstyr": {},
