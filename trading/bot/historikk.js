@@ -136,7 +136,9 @@ function tilDager(r, D, start0 = START) {
 // Handlene i én sammenhengende kjøring. Kontoen er kunstig stor (KJORE_KAPITAL), så beløpene lagres som andel av
 // kontoens verdi rett før handelen; dashbordet ganger dem med verdien i grafen den viser. r kan være en liste med
 // kjøringer (én per mynt alene); da er andelen regnet av kontoen til kjøringen handelen kom fra.
-const HANDEL_KOLONNER = ['tid', 'mynt', 'side', 'pris', 'andel', 'resultatAndel', 'resultatPst', 'stopp', 'mal', 'grunn', 'short'];
+// vekst: kontoens verdi rett før handelen delt på verdien ved start (1. januar 2018), så dashbordet kan regne ut kontoen
+// nøyaktig ved handelen og ikke bare ved starten av døgnet (kursen kan falle mye i løpet av et døgn).
+const HANDEL_KOLONNER = ['tid', 'mynt', 'side', 'pris', 'andel', 'resultatAndel', 'resultatPst', 'stopp', 'mal', 'grunn', 'short', 'vekst'];
 function tilHandler(r, syms, naa) {
   const grunner = [], gi = {}, rader = [];
   const p = x => (x == null ? null : +(+x).toPrecision(6));
@@ -150,7 +152,8 @@ function tilHandler(r, syms, naa) {
       const g = h.grunn || '';
       if (!(g in gi)) { gi[g] = grunner.length; grunner.push(g); }
       rader.push([h.tid, syms.indexOf(h.symbol), h.side === 'kjop' ? 0 : 1, p(h.pris), +(h.verdi / v).toPrecision(4),
-        h.resultat == null ? null : +(h.resultat / v).toPrecision(4), h.resultatPst == null ? null : +h.resultatPst.toFixed(4), p(h.stopp), p(h.mal), gi[g], h.short ? 1 : 0]);
+        h.resultat == null ? null : +(h.resultat / v).toPrecision(4), h.resultatPst == null ? null : +h.resultatPst.toFixed(4), p(h.stopp), p(h.mal), gi[g], h.short ? 1 : 0,
+        +(v / kj.cfg.startkapital).toPrecision(8)]);
     }
   }
   rader.sort((a, b) => a[0] - b[0] || a[2] - b[2]);

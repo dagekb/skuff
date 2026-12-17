@@ -1521,14 +1521,16 @@
     return { verdi: v(1), ref: v(2) };
   }
   // Handlene fra historikken (beløp som andel av kontoen) gjort om til vanlige handler, med beløp regnet fra kurven.
-  function spolHistHandler(F, kurve) {
+  // Med vekst (kontoens verdi ved handelen delt på verdien i 2018) og vekstA (det samme ved periodens start) blir beløpet
+  // nøyaktig ved handelen, ellers brukes verdien ved starten av døgnet.
+  function spolHistHandler(F, kurve, vekstA, start) {
     const k = F.kolonner.reduce((o, n, i) => (o[n] = i, o), {});
     let j = 0;
     const ut = [];
     for (const r of F.rader) {
       const t = r[k.tid];
       while (j < kurve.length - 1 && kurve[j + 1][0] <= t) j++;
-      const v = kurve.length ? kurve[j][1] : G.cfg.startkapital;
+      const v = k.vekst != null && r[k.vekst] != null && vekstA ? start * r[k.vekst] / vekstA : kurve.length ? kurve[j][1] : G.cfg.startkapital;
       const verdi = r[k.andel] * v;
       ut.push({
         tid: t, symbol: F.mynter[r[k.mynt]], side: r[k.side] ? 'selg' : 'kjop', pris: r[k.pris], verdi, antall: verdi / r[k.pris],
@@ -1904,7 +1906,7 @@
       { navn: 'Antall', tall: true, verdi: r => (r.antall != null ? antall(r.antall) : '') },
       { navn: 'Kurs', tall: true, verdi: r => (r.pris != null ? pris(r.pris) : '') },
       { navn: 'Beløp', tall: true, verdi: r => (bevSlag(r) === 'inn' ? '+' : bevSlag(r) === 'ut' ? '−' : '') + usd(r.usd) },
-      { navn: 'Resultat', tall: true, verdi: r => (r.resultat != null ? `${usdF(r.resultat)} (${pst(r.resPst)})` : ''), klasse: r => (r.resultat != null ? kl(r.resultat) : '') },
+      { navn: 'Resultat', tall: true, verdi: bevResultat, klasse: r => (r.resultat != null ? kl(r.resultat) : r.fram ? kl(r.fram.resPst) : '') },
       { navn: 'Kontoen', tall: true, verdi: r => usd(r.konto, 0) },
       { navn: 'Grunn', klasse: () => 'grunn', verdi: r => r.grunn || '' }
     ], rader.slice(0, D.bevAntall), 'Ingen bevegelser i ' + (D.bevAar === 'alle' ? 'perioden.' : D.bevAar + '.'), { radKlasse: r => 'bev-rad bev-' + bevSlag(r) });
@@ -1915,7 +1917,8 @@
     $('#s-bev-under').textContent = `${periodeTekst(v)}, eldste først. ${usd(H.startkapital, 0)} ved start` +
       (HS ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg med sin del` : '') +
       (sparAktiv() ? `, ${sparTekst()}` : '') + '. Beløpene er regnet om fra én sammenhengende kjøring siden 2018 til denne kontoen: en handel som brukte 30 % av kontoen der, ' +
-      'bruker 30 % her. «Kontoen» er verdien ved starten av døgnet. Resultatet er etter gebyrer.' +
+      'bruker 30 % her. Resultatet er etter gebyrer, og et kjøp viser resultatet av handelen i parentes (eller «eies» når den fortsatt er åpen).' +
+      (HS ? ' «Kontoen» er hele kontoen rett før handelen (myntens egen del ved handelen, de andre ved starten av døgnet), og hvert kjøp bruker av myntens egen del.' : ' «Kontoen» er verdien rett før handelen.') +
       (sv.mnd > 0 ? ' Innskudd som kommer mens boten eier mynter, regnes som om de fulgte kontoen med en gang (en forenkling), så et salg kan være større enn kjøpet.' : '') +
       (iAar.some(r => r.type === 'for') ? ' «Eide ved start» er mynter kjøpt før perioden som fortsatt var åpne, verdsatt til kursen ved start.' : '');
   }
@@ -1927,9 +1930,19 @@
     const sp = sparAktiv() ? sparFor(H, id, a, b, b - a + 1) : null;
     const verdi = k => { k = Math.max(a, Math.min(b, k)); return sp ? sp.kurve[k - a][1] : start * rel(k); };
     // Hva én enhet av handelens andel er verdt i USD: hele kontoen, eller myntens del når hver mynt handles for seg.
-    const myntRel = {};
-    const enhet = (k, sym) => {
+    // Med kolonnen vekst (kontoens verdi rett før handelen, delt på verdien i 2018) blir det nøyaktig ved handelen.
+    // Uten den (eldre filer) brukes verdien ved starten av døgnet, som kan være langt unna når kursen faller i døgnet.
+    // skala(k): hva 1 i kjøringens vekst ved periodens start er verdt i denne kontoen (start, eller mer med innskudd).
+    const myntRel = {}, myntStart = {};
+    const skala = k => { k = Math.max(a, Math.min(b, k)); return verdi(k) / rel(k); };
+    const vekstStart = sym => {
+      if (!HS) { if (myntStart[''] == null) myntStart[''] = M.histRel(H, id, 0)(a); return myntStart['']; }
+      if (myntStart[sym] == null) { const f = M.delRel(HS, id, [sym], 0); myntStart[sym] = f ? f(a) : 1; }
+      return myntStart[sym];
+    };
+    const enhet = (k, sym, g) => {
       k = Math.max(a, Math.min(b, k));
+      if (g != null) return skala(k) / (HS ? N : 1) * g / vekstStart(sym);
       if (!HS) return verdi(k);
       if (!myntRel[sym]) myntRel[sym] = M.delRel(HS, id, [sym], a) || (() => 1);
       return (verdi(k) / rel(k) / N) * myntRel[sym](k);
@@ -1948,33 +1961,57 @@
       }
     }
     const k = F.kolonner.reduce((o, n, i) => (o[n] = i, o), {});
-    const dine = new Set(syms), apne = {};
+    const dine = new Set(syms), apne = {}, aapneRader = {}, forAapne = {}, forRader = [];
+    // Mynter kjøpt før perioden som fortsatt var åpne ved start: mengden regnet om til kontoen ved start.
+    const leggFor = () => {
+      for (const [sym, r] of Object.entries(apne)) {
+        let kjopt;
+        if (vk(r) != null) kjopt = r[k.andel] * enhet(a, sym, vk(r));
+        else {
+          const kb = dag(r[k.tid]);
+          const vekst = kb >= 0 ? (HS ? M.delRel(HS, id, [sym], kb) : M.histRel(H, id, kb)) : null;
+          const g = vekst ? vekst(a) : null;
+          if (!g) continue;
+          kjopt = r[k.andel] * enhet(a, sym) / g;
+        }
+        const mengde = kjopt / r[k.pris], kurs = (H.ref[sym] && H.ref[sym][a]) || r[k.pris];
+        const short = k.short != null && !!r[k.short];
+        const rad = { t: tA, type: 'for', sym, hva: short ? 'Short fra før' : 'Eide ved start', pris: kurs, antall: mengde, usd: mengde * kurs, konto: start,
+          grunn: `${short ? 'Shortet' : 'Kjøpt'} ${dato(r[k.tid])} til ${pris(r[k.pris])}`, apen: true };
+        forRader.push(rad); forAapne[sym] = rad;
+      }
+    };
+    let forLagt = false;
+    const vk = r => (k.vekst != null && r[k.vekst] != null ? r[k.vekst] : null);
     for (const r of F.rader) {
       const t = r[k.tid], sym = F.mynter[r[k.mynt]];
       if (!dine.has(sym)) continue;
       if (t >= tB) break;
       const h = { side: r[k.side] ? 'selg' : 'kjop', short: k.short != null && !!r[k.short] };
       if (t < tA) { if (h.side === 'kjop') apne[sym] = r; else delete apne[sym]; continue; }
-      const kd = dag(t), e = enhet(kd, sym), usdV = r[k.andel] * e;
-      ut.push({
+      if (!forLagt) { leggFor(); forLagt = true; }
+      const kd = dag(t), g = vk(r), e = enhet(kd, sym, g), usdV = r[k.andel] * e;
+      const rad = {
         t, type: 'handel', sym, hva: handlingNavn(h), mark: markType(h), pris: r[k.pris], usd: usdV, antall: usdV / r[k.pris],
-        resultat: r[k.resultatAndel] == null ? null : r[k.resultatAndel] * e, resPst: r[k.resultatPst], grunn: F.grunner[r[k.grunn]], konto: verdi(kd)
-      });
+        resultat: r[k.resultatAndel] == null ? null : r[k.resultatAndel] * e, resPst: r[k.resultatPst], grunn: F.grunner[r[k.grunn]],
+        // Kontoen rett før handelen. Når hver mynt handles for seg, er bare myntens egen del kjent ved handelen: den byttes
+        // inn i verdien ved starten av døgnet (nøyaktig med én mynt).
+        konto: g == null ? verdi(kd) : HS ? verdi(kd) - enhet(kd, sym) + e : skala(kd) * g / vekstStart(sym)
+      };
+      // Kjøpet får resultatet av handelen (når den ble lukket). Med sparing kan antallet i salget avvike fra kjøpet,
+      // fordi innskudd og uttak mens mynten var eid, regnes som om de fulgte kontoen.
+      if (h.side === 'kjop') { rad.apen = true; aapneRader[sym] = rad; }
+      else {
+        const kj = aapneRader[sym] || forAapne[sym];
+        if (kj) {
+          kj.apen = false; kj.fram = { resPst: r[k.resultatPst], resultat: rad.resultat };
+          if (sp && kj.antall && Math.abs(rad.antall / kj.antall - 1) > 0.01) rad.grunn += ` (antallet er ${rad.antall > kj.antall ? 'større' : 'mindre'} enn i kjøpet fordi innskudd og uttak mens mynten var eid, følger kontoen)`;
+        }
+        delete aapneRader[sym]; delete forAapne[sym];
+      }
+      ut.push(rad);
     }
-    // Mynter kjøpt før perioden som fortsatt var åpne ved start: mengden regnet om til kontoen ved start.
-    const forRader = [];
-    for (const [sym, r] of Object.entries(apne)) {
-      const kb = dag(r[k.tid]);
-      if (kb < 0) continue;
-      const vekst = (HS ? M.delRel(HS, id, [sym], kb) : M.histRel(H, id, kb));
-      const g = vekst ? vekst(a) : null;
-      if (!g) continue;
-      const kjopt = r[k.andel] * enhet(a, sym) / g, mengde = kjopt / r[k.pris];
-      const kurs = (H.ref[sym] && H.ref[sym][a]) || r[k.pris];
-      const short = k.short != null && !!r[k.short];
-      forRader.push({ t: tA, type: 'for', sym, hva: short ? 'Short fra før' : 'Eide ved start', pris: kurs, antall: mengde, usd: mengde * kurs, konto: start,
-        grunn: `${short ? 'Shortet' : 'Kjøpt'} ${dato(r[k.tid])} til ${pris(r[k.pris])}` });
-    }
+    if (!forLagt) leggFor();
     const alle = ut.concat(forRader).sort((x, y) => x.t - y.t || bevOrden(x) - bevOrden(y));
     // Kontoen ved slutten av året y (før uttaket og innskuddet ved nyttår), eller ved slutten av perioden.
     const aarSlutt = y => {
@@ -1985,6 +2022,13 @@
       return kk >= b ? verdi(b) : sp ? sp.kurve[kk - a][1] - (sp.kurve[kk - a][2] - sp.kurve[kk - a - 1][2]) : verdi(kk);
     };
     return { rader: alle, aarSlutt, harUttak: !!(sp && sp.uttatt > 0) };
+  }
+  // Salg: gevinst eller tap. Kjøp: resultatet av handelen i parentes (når den ble solgt), eller «(eies)» hvis den er åpen.
+  function bevResultat(r) {
+    if (r.resultat != null) return `${usdF(r.resultat)} (${pst(r.resPst)})`;
+    if (r.fram && ok(r.fram.resPst)) return `(${pst(r.fram.resPst)})`;
+    if (r.apen) return '(eies)';
+    return '';
   }
   // Fire slag med hver sin farge, stripe og tegn: kjøp (også kjøpt tilbake), salg (også short), inn og ut.
   const bevSlag = r => (r.type === 'handel' ? r.mark : r.type === 'start' ? 'inn' : r.type);
@@ -1999,7 +2043,7 @@
     if (G.detalj.id !== id || !erHist(G.detalj.periode)) return;
     const kurve = M.periodeKurve(H, id, v.a, v.b, 100000);
     const nokkel = `${id}-${v.a}-${v.b}-${H.laget}`;
-    if (!G.spolHist || G.spolHist.nokkel !== nokkel) G.spolHist = { nokkel, handler: spolHistHandler(F, kurve) };
+    if (!G.spolHist || G.spolHist.nokkel !== nokkel) G.spolHist = { nokkel, handler: spolHistHandler(F, kurve, M.histRel(H, id, 0)(v.a), H.startkapital) };
     detaljSpol(id, `hist-${v.a}-${v.b}`, G.spolHist.handler, kurve, H.start + v.a * DAG_MS, H.start + v.b * DAG_MS, H.startkapital);
   }
 
@@ -2234,12 +2278,12 @@
   }
 
   function bevCsv(rader, filnavn) {
-    const kol = ['tid', 'hva', 'mynt', 'antall', 'kurs_usd', 'belop_usd', 'resultat_usd', 'konto_usd', 'grunn'];
+    const kol = ['tid', 'hva', 'mynt', 'antall', 'kurs_usd', 'belop_usd', 'resultat_usd', 'resultat_pst', 'konto_usd', 'grunn'];
     const q = x => '"' + String(x || '').replace(/"/g, '""') + '"';
     const linjer = [kol.join(';')];
     for (const r of rader) {
       linjer.push([new Date(r.t).toISOString(), q(r.hva), r.sym ? basis(r.sym) : '', r.antall != null ? +r.antall.toPrecision(8) : '', r.pris != null ? r.pris : '',
-        r.usd.toFixed(2), r.resultat != null ? r.resultat.toFixed(2) : '', r.konto != null ? r.konto.toFixed(2) : '', q(r.grunn)].join(';'));
+        r.usd.toFixed(2), r.resultat != null ? r.resultat.toFixed(2) : '', ok(r.resPst) ? +(r.resPst * 100).toFixed(2) : r.fram && ok(r.fram.resPst) ? +(r.fram.resPst * 100).toFixed(2) : '', r.konto != null ? r.konto.toFixed(2) : '', q(r.grunn)].join(';'));
     }
     const a = el('a');
     a.href = URL.createObjectURL(new Blob([linjer.join('\n')], { type: 'text/csv' }));
@@ -2635,7 +2679,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 25;
+  const MOTOR_VERSJON = 26;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');

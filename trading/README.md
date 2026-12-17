@@ -1,8 +1,8 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for 7 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 49 strategier (24 typer på 15-minutters,
+En dagshandel-bot for 7 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 52 strategier (24 typer på 15-minutters,
 1-times og 4-timers lys og to typer bare på 4-timers lys, minus de 33 som tapte penger hvert år siden 2018, pluss våre
-egne v1–v5, v1.1, v1.2 og v2.1, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+egne v1–v5, v1.1, v1.2, v2.1, v2.2, v3.2 og v4.2, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
 90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
@@ -83,6 +83,9 @@ På dashbordet:
   på «Inn og ut» eller «Kjøp og salg», med summer for året og CSV. Beløpene er andelen fra kjøringen ganget med kontoen i
   grafen (med sparing når den er valgt). Med bare noen mynter brukes `historikk/handler-solo/<id>.json` (hver mynt alene i
   egen konto, andelen er av den myntens konto). Mynter kjøpt før perioden som fortsatt var åpne, står som «Eide ved start».
+  Kolonnen `vekst` i handlefilene er kontoens verdi rett før handelen delt på verdien ved start i 2018, så beløpet regnes
+  av kontoen ved handelen og ikke ved starten av døgnet (kursen kan falle mye i løpet av et døgn). Et kjøp viser
+  resultatet av handelen i parentes, eller «(eies)» når den fortsatt er åpen.
 - **Sparing** (under «Siste 2 år», «Siste 4 år», «Siste 6 år», «År for år» og «Velg periode» i «Strategier», og på siden for én strategi for
   periodene fra historikken,
   lagres i nettleseren som `trading-sparing`): et fast beløp i USD som settes inn den 1. i hver måned, og en andel i
@@ -263,6 +266,27 @@ og egen risiko med `risikoPerHandel` og `maksAndelPerMynt` i `param`.
   Hver mynt for seg (BTC/ETH/XRP/BNB, historikken): 2018–2023 +506 % (36 %) mot +230 % (14 %) for v1.1 og +148 % (9 %)
   for v1; siste 6 år +547 % (29 %) mot +184 % (18 %) og +123 % (11 %).
 - Laget etter at hele 2018–2026 var sett, så 2024–i dag er ingen ærlig prøve.
+
+### v2.2, v3.2 og v4.2: lik del av kontoen (`egen-v2-2-4h`, `egen-v3-2-4h`, `egen-v4-2-4h`, 17. desember 2026)
+
+- Eieren ba om lik del (som v1.2) også for v2, v3 og v4, kalt X.2 selv om det ikke finnes noen v3.1 eller v4.1.
+  v2.2 bygger på v2.1 (uten tidsgrense), slik v1.2 bygger på v1.1. v3.2 og v4.2 er v3 og v4 med sine egne regler, også
+  tidsgrensen. I v4.2 virker gevinstlåsen og tapsgrensen for året på den like delen (`storrelse` regner lik del ut
+  direkte og ganger med `bremsFaktor`; for v1.2 gir det det samme som før).
+- Resultater (største fall i parentes; X er originalen v2, v3 eller v4):
+
+  | | 7 mynter 2018–2023 | 7 mynter 2024–i dag | 4 mynter 2018–2023 | 4 mynter 2024–i dag | 4 hver for seg, siste 6 år |
+  |---|---|---|---|---|---|
+  | v2.2 | +2 316 % (30 %) | +77 % (28 %) | +1 029 % (42 %) | +97 % (27 %) | +627 % (32 %) |
+  | v2.1 | +2 006 % (37 %) | +61 % (28 %) | +1 664 % (33 %) | +63 % (23 %) | +133 % (15 %) |
+  | v2 | +3 555 % (28 %) | +55 % (25 %) | +1 168 % (20 %) | +43 % (21 %) | +85 % (7 %) |
+  | v3.2 | +767 % (32 %) | +45 % (26 %) | +585 % (38 %) | +51 % (24 %) | +319 % (27 %) |
+  | v3 | +908 % (37 %) | +96 % (27 %) | +551 % (29 %) | +58 % (20 %) | +55 % (11 %) |
+  | v4.2 | +344 % (18 %) | +18 % (17 %) | +118 % (22 %) | +43 % (11 %) | +88 % (18 %) |
+  | v4 | +755 % (16 %) | +26 % (17 %) | +341 % (14 %) | +44 % (13 %) | +63 % (6 %) |
+
+  Lik del vinner stort når hver mynt handles for seg (hele delen står i mynten), men med mye større fall. I én felles
+  konto er den som regel svakere enn originalen i 2018–2023. Laget etter at hele perioden var sett: ingen ærlig prøve.
 
 ### v2.1: v2 uten tidsgrense (`egen-v2-1-4h`, 17. desember 2026)
 

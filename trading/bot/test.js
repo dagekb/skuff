@@ -90,9 +90,9 @@ function kunstigeLys(n, ivMs, frø = 7) {
 
 test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne, med overstyring', () => {
   const ider = M.strategiIder();
-  // 82 i alt (med v1.1, v1.2, v2.1 og v5), minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
+  // 85 i alt (med v1.1, v1.2, v2.1, v2.2, v3.2, v4.2 og v5), minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
   assert.strictEqual(M.FJERNET.size, 33);
-  assert.strictEqual(ider.length, 82 - 33);
+  assert.strictEqual(ider.length, 85 - 33);
   assert.strictEqual(new Set(ider).size, ider.length);
   assert.ok(ider.includes('gullkors-4h') && !ider.includes('gullkors-1h') && ider.includes('ichimoku-4h'));
   assert.ok(!ider.includes('ichimoku-15m') && !ider.some(id => id.startsWith('rsi2-')) && ider.includes('myntkast-4h'));
@@ -113,6 +113,15 @@ test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne,
   assert.strictEqual(M.risikoFor(M.medStandard({}), M.soloStrategi('egen-v1-2-4h'), 1).risiko.maksAndelPerMynt, 1);
   const k12 = M.nyKonto(M.medStandard({}), 0);
   naer(M.storrelse(k12, 100, 99, 1000, M.risikoFor(M.medStandard({}), v12, 4)), 250);
+  // v2.2, v3.2 og v4.2 har også lik del. I v4.2 virker gevinstlåsen på den like delen (25 % av den når året er 10 % i pluss).
+  for (const id of ['egen-v2-2-4h', 'egen-v3-2-4h', 'egen-v4-2-4h']) assert.ok(ider.includes(id) && M.lagStrategi(id).param.likDel === 1, id);
+  assert.strictEqual(M.lagStrategi('egen-v2-2-4h').param.maksTimer, 0);
+  assert.strictEqual(M.lagStrategi('egen-v3-2-4h').param.maksTimer, 240);
+  const k42 = M.nyKonto(M.medStandard({}), 0), c42 = M.risikoFor(M.medStandard({}), M.lagStrategi('egen-v4-2-4h'), 4);
+  k42.aar = { aar: 2026, start: 1000 };
+  naer(M.storrelse(k42, 100, 90, 1000, c42), 250);
+  naer(M.storrelse(k42, 100, 90, 1100, c42), 1100 / 4 * 0.25);
+  assert.strictEqual(M.storrelse(k42, 100, 90, 899, c42), 0);
   const v21 = M.lagStrategi('egen-v2-1-4h');
   assert.ok(ider.includes('egen-v2-1-4h') && v21.param.maksTimer === 0);
   assert.deepStrictEqual(Object.assign({}, v21.param, { maksTimer: 240 }), M.lagStrategi('egen-v2-4h').param);

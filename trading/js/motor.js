@@ -960,6 +960,29 @@
     ])
   });
 
+  // v2.2, v3.2 og v4.2 (eieren ba om dem 17. desember 2026): som v1.2, lik del av kontoen per mynt i stedet for
+  // størrelse etter stoppen. v2.2 bygger på v2.1 (uten tidsgrense), slik v1.2 bygger på v1.1. v3.2 og v4.2 bygger på v3 og
+  // v4 med deres egne regler, også tidsgrensen (det finnes ingen v3.1 eller v4.1). Laget etter at hele 2018–2026 var sett.
+  const LIKDEL_TEKST = 'Hvert kjøp bruker en lik del av hele kontoen: verdien delt på antall mynter (med 7 mynter 1/7, med bare én mynt hele kontoen). Alle myntene kan eies samtidig, og ingen penger holdes igjen som reserve.';
+  const utenRisiko = l => !/^(Risikerer|Utviklet|Prøvd|Laget for|Gevinstlås)/.test(l);
+  function likDelFamilie(base, navn, kort, tekster, ekstraParam) {
+    return Object.assign({}, FAMILIER[base], {
+      navn, kort,
+      param: Object.assign({}, FAMILIER[base].param, { likDel: 1, maksAndelPerMynt: 1 }, ekstraParam || {}),
+      forklaring: p => FAMILIER[base].forklaring(p).filter(utenRisiko).concat([LIKDEL_TEKST], tekster(p))
+    });
+  }
+  FAMILIER['egen-v2-2'] = likDelFamilie('egen-v2', 'Egen v2.2: som v2.1, med lik del av kontoen',
+    'Vår egen, versjon 2.2: som v2.1 (stopp 3 × ATR, ingen tidsgrense), men hvert kjøp bruker kontoen delt likt på myntene.',
+    () => ['Ingen tidsgrense, som v2.1: selges bare under bunnen eller ved stopp-tap.', 'Med 7 mynter i én konto: 2018–2023 +2 316 % (største fall 30 %) mot +2 006 % (37 %) for v2.1 og +3 555 % (28 %) for v2, og 2024–i dag +77 % (28 %) mot +61 % og +55 %. Med bare BTC, ETH, XRP og BNB: 2018–2023 +1 029 % (42 %) mot +1 664 % og +1 168 %, og 2024–i dag +97 % (27 %) mot +63 % og +43 %. Hver mynt for seg (de fire, én sammenhengende kjøring): 2018–2023 +627 % (41 %) mot +162 % (12 %) for v2.1 og +113 % (5 %) for v2, og siste 6 år +627 % (32 %) mot +133 % og +85 %. Laget etter at hele 2018–2026 var sett, så det er ingen ærlig prøve.'], { maksTimer: 0 });
+  FAMILIER['egen-v3-2'] = likDelFamilie('egen-v3', 'Egen v3.2: som v3, med lik del av kontoen',
+    'Vår egen, versjon 3.2: som v3 (tre trendsignaler), men hvert kjøp bruker kontoen delt likt på myntene.',
+    () => ['Ellers som v3, med samme stopp og tidsgrense.', 'Med 7 mynter i én konto: 2018–2023 +767 % (største fall 32 %) mot +908 % (37 %) for v3, og 2024–i dag +45 % (26 %) mot +96 % (27 %). Med bare BTC, ETH, XRP og BNB: 2018–2023 +585 % (38 %) mot +551 % (29 %), og 2024–i dag +51 % (24 %) mot +58 % (20 %). Hver mynt for seg (de fire): 2018–2023 +446 % (41 %) mot +74 % (11 %), og siste 6 år +319 % (27 %) mot +55 % (11 %). Laget etter at hele 2018–2026 var sett, så det er ingen ærlig prøve.']);
+  FAMILIER['egen-v4-2'] = likDelFamilie('egen-v4', 'Egen v4.2: som v4, med lik del av kontoen',
+    'Vår egen, versjon 4.2: som v4 (gevinstlås og tapsgrense for året), men hvert kjøp bruker kontoen delt likt på myntene.',
+    p => [`Gevinstlås: når året er ${tall(p.aarsLaas * 100, 0)} % i pluss, kjøper den bare for ${tall(p.laasRisiko * 100, 0)} % av den like delen resten av året.`,
+      'Ellers som v4, med samme stopp og tidsgrense.', 'Med 7 mynter i én konto: 2018–2023 +344 % (største fall 18 %) mot +755 % (16 %) for v4, og 2024–i dag +18 % (17 %) mot +26 % (17 %). Med bare BTC, ETH, XRP og BNB: 2018–2023 +118 % (22 %) mot +341 % (14 %), og 2024–i dag +43 % (11 %) mot +44 % (13 %). Hver mynt for seg (de fire): 2018–2023 +226 % (19 %) mot +57 % (5 %), og siste 6 år +88 % (18 %) mot +63 % (6 %). Laget etter at hele 2018–2026 var sett, så det er ingen ærlig prøve.']);
+
   // Tatt ut 13. desember 2026 (eieren ba om det): tapte penger i hvert eneste år 2018–2026 i historikken.
   // De kjøres ikke lenger av boten eller i backtestene, men kan fortsatt prøves under «Test strategi».
   const FJERNET = new Set([
@@ -1251,7 +1274,7 @@
 
   // Strategier kan ha egen risiko per handel og egen grense per mynt (param.risikoPerHandel, param.maksAndelPerMynt).
   // likDel (v1.2): hvert kjøp er verdien delt på antall mynter (antall, ellers cfg.mynter), høyst maksAndelPerMynt, med
-  // like mange plasser som mynter og uten kontantreserve. Størrelsen fra risikoen settes så høyt at grensen alltid bestemmer.
+  // like mange plasser som mynter og uten kontantreserve. Bremsene (v4.2) gjelder den like delen (se storrelse).
   // Strategier kan også ha en brems (se bremsFaktor): toppBrems, bremsMin, aarsTapsgrense, aarsMinus, aarsLaas, laasRisiko.
   const BREMS = ['toppBrems', 'bremsMin', 'aarsTapsgrense', 'aarsMinus', 'aarsLaas', 'laasRisiko'];
   function risikoFor(cfg, strat, antall) {
@@ -1260,7 +1283,7 @@
     if (p.maksAndelPerMynt != null) r.maksAndelPerMynt = p.maksAndelPerMynt;
     if (p.likDel > 0) {
       const n = Math.max(1, antall || (cfg.mynter || []).length || 1);
-      r.risikoPerHandel = 1e6;
+      r.likDel = 1;
       r.maksAndelPerMynt = Math.min(p.maksAndelPerMynt != null ? p.maksAndelPerMynt : 1, 1 / n);
       r.maksPosisjoner = n;
       r.kontantReserve = 0;
@@ -1290,7 +1313,9 @@
   function storrelse(konto, pris, stopp, verdiNaa, cfg) {
     const r = cfg.risiko;
     const tapPerKrone = Math.abs(pris - stopp) / pris + rundeKost(cfg);
-    let usdt = (verdiNaa * r.risikoPerHandel * bremsFaktor(konto, verdiNaa, r)) / tapPerKrone;
+    // Lik del (v1.2 osv.): verdien delt på antall mynter, ganget med bremsen, uansett hvor stoppen ligger.
+    let usdt = r.likDel ? verdiNaa * r.maksAndelPerMynt * bremsFaktor(konto, verdiNaa, r)
+      : (verdiNaa * r.risikoPerHandel * bremsFaktor(konto, verdiNaa, r)) / tapPerKrone;
     // Pengene fra short-salg er sikkerhet for lånet og kan ikke brukes på nytt (ingen giring).
     let bundet = 0;
     for (const p of Object.values(konto.posisjoner)) if (p.short) bundet += p.kostnad;
@@ -1727,7 +1752,7 @@
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 25,
+    VERSJON: 26,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg, simulerShort, simulerDekk, lukkFyll,
     nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente,
