@@ -90,9 +90,9 @@ function kunstigeLys(n, ivMs, frø = 7) {
 
 test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne, med overstyring', () => {
   const ider = M.strategiIder();
-  // 79 i alt (med v1.1), minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
+  // 80 i alt (med v1.1 og v2.1), minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
   assert.strictEqual(M.FJERNET.size, 33);
-  assert.strictEqual(ider.length, 79 - 33);
+  assert.strictEqual(ider.length, 80 - 33);
   assert.strictEqual(new Set(ider).size, ider.length);
   assert.ok(ider.includes('gullkors-4h') && !ider.includes('gullkors-1h') && ider.includes('ichimoku-4h'));
   assert.ok(!ider.includes('ichimoku-15m') && !ider.some(id => id.startsWith('rsi2-')) && ider.includes('myntkast-4h'));
@@ -107,6 +107,9 @@ test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne,
   const v11 = M.lagStrategi('egen-v1-1-4h'), v1 = M.lagStrategi('egen-v1-4h');
   assert.ok(ider.includes('egen-v1-1-4h') && v11.param.maksTimer === 0 && v1.param.maksTimer === 240);
   assert.deepStrictEqual(Object.assign({}, v11.param, { maksTimer: 240 }), v1.param);
+  const v21 = M.lagStrategi('egen-v2-1-4h');
+  assert.ok(ider.includes('egen-v2-1-4h') && v21.param.maksTimer === 0);
+  assert.deepStrictEqual(Object.assign({}, v21.param, { maksTimer: 240 }), M.lagStrategi('egen-v2-4h').param);
   assert.strictEqual(M.lagStrategi('finnesikke-1h'), null);
   assert.strictEqual(M.lagStrategi('macd-2h'), null);
   const s = M.lagStrategi('utbrudd-15m', { 'utbrudd-15m': { volumFaktor: 2 } });

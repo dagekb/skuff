@@ -1,8 +1,8 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for 7 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 46 strategier (24 typer på 15-minutters,
+En dagshandel-bot for 7 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 47 strategier (24 typer på 15-minutters,
 1-times og 4-timers lys og to typer bare på 4-timers lys, minus de 33 som tapte penger hvert år siden 2018, pluss våre
-egne v1–v4 og v1.1, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+egne v1–v4, v1.1 og v2.1, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
 90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
@@ -231,6 +231,19 @@ og egen risiko med `risikoPerHandel` og `maksAndelPerMynt` i `param`.
   så pengene kan gå til neste utbrudd. Med 7 mynter er det ofte kø om plassene, og da lønner det seg. Med fire mynter
   (eller én) er det sjelden kø, og da er det bedre å la trenden løpe til den snur, men fallene blir større.
 - Fire mynter valgt etter å ha sett tallene er også en form for overtilpasning, og forskjellen hviler mye på 2021 og 2024.
+
+### v2.1: v2 uten tidsgrense (`egen-v2-1-4h`, 17. desember 2026)
+
+- Eieren ba om den etter v1.1. Helt lik v2 (stopp 3 × ATR), men uten tidsgrensen på 240 timer. Også laget etter at
+  hele 2018–2026 var sett.
+
+  | | 2018–2023 v2 | 2018–2023 v2.1 | 2024–2026 v2 | 2024–2026 v2.1 | Største fall v2 / v2.1 |
+  | --- | --- | --- | --- | --- | --- |
+  | 7 mynter | **+3 555 %** | +2 006 % | +55 % | **+61 %** | 28 % / 37 % |
+  | BTC, ETH, XRP, BNB | +1 168 % | **+1 664 %** | +43 % | **+63 %** | 20 % / 33 % |
+
+- Samme mønster som v1.1: uten tidsgrensen blir fallene større, og med få mynter (lite kø om plassene) tjener den mer.
+  Med 7 mynter tapte den stort i 2020 (+166 % mot +297 %), men var litt bedre i 2024–2026.
 
 ### v2: romsligere stopp (`egen-v2-4h`, desember 2026)
 

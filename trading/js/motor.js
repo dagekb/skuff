@@ -888,6 +888,18 @@
     ])
   });
 
+  // v2.1 (eieren ba om den 17. desember 2026): helt lik v2, men uten tidsgrensen på 240 timer. Også laget etter at
+  // hele 2018–2026 var sett.
+  FAMILIER['egen-v2-1'] = Object.assign({}, FAMILIER['egen-v2'], {
+    navn: 'Egen v2.1: som v2, uten tidsgrense',
+    kort: 'Vår egen, versjon 2.1: som v2 (stopp 3 × ATR), men uten tidsgrensen på 240 timer, så en handel kan stå så lenge trenden varer.',
+    param: Object.assign({}, FAMILIER['egen-v2'].param, { maksTimer: 0 }),
+    forklaring: p => FAMILIER['egen-v2'].forklaring(p).slice(0, 5).concat([
+      'Forskjellen fra v2: ingen tidsgrense. v2 selger senest etter 240 timer (10 døgn), standarden for trendstrategiene på 4-timers lys. Her selges det bare under bunnen eller ved stopp-tap.',
+      'Som for v1 avhenger det av hvor mange mynter som deler kontoen. Med 7 mynter: 2018–2023 +2 006 % (største fall 37 %) mot +3 555 % (28 %) for v2, men 2024–2026 +61 % mot +55 %. Med bare BTC, ETH, XRP og BNB: 2018–2023 +1 664 % (33 %) mot +1 168 % (20 %), og 2024–2026 +63 % mot +43 %. Fallene blir større uten tidsgrensen.'
+    ])
+  });
+
   // Tatt ut 13. desember 2026 (eieren ba om det): tapte penger i hvert eneste år 2018–2026 i historikken.
   // De kjøres ikke lenger av boten eller i backtestene, men kan fortsatt prøves under «Test strategi».
   const FJERNET = new Set([
@@ -1516,7 +1528,7 @@
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 17,
+    VERSJON: 18,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg,
     nyKonto, verdi, bokforKjop, bokforSalg,
