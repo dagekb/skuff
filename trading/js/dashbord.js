@@ -67,6 +67,13 @@
   function pstU(x, d = 1) { return ok(x) ? nf(d).format(x * 100) + ' %' : '–'; }
   function poeng(x) { return ok(x) ? (x > 0 ? '+' : x < 0 ? '−' : '') + nf(1).format(Math.abs(x * 100)) : '–'; }
   // Akseverdier med så mange desimaler som steget trenger; uten steg (verktøytips, tabell) to desimaler.
+  // Kort beløp til trange steder: 950, 3,1k, 48k, 1,2 mill.
+  function kortTall(v) {
+    const a = Math.abs(v);
+    if (a >= 1e6) return `${nf(a >= 1e7 ? 0 : 1).format(v / 1e6)} mill.`;
+    if (a >= 1e3) return `${nf(a >= 1e4 ? 0 : 1).format(v / 1e3)}k`;
+    return nf(0).format(v);
+  }
   function usdAkse(v, steg) { return nf(steg == null ? 2 : steg < 0.1 ? 2 : steg < 1 ? 1 : 0).format(v); }
   function kl(x) { return x > 0.0004 ? 'pluss' : x < -0.0004 ? 'minus' : ''; }
   function pris(p) { return ok(p) ? M.prisTekst(p) : '–'; }
@@ -857,7 +864,17 @@
     const serier = [{ navn: 'Strategien med sparing', type: 'linje', farge: '--graf-linje', data: sp.kurve.map(p => [p[0], p[1]]), flate: true, endeTekst: v => nf(0).format(v) }];
     if (rp && rp.kurve.length === sp.kurve.length) serier.push({ navn: 'Kjøp og hold med sparing', type: 'linje', farge: '--graf-ref', data: rp.kurve.map(p => [p[0], p[1]]), endeTekst: v => nf(0).format(v) });
     serier.push({ navn: 'Satt inn', type: 'linje', farge: '--fg', stiplet: true, data: sp.kurve.map(p => [p[0], p[2]]), endeTekst: v => nf(0).format(v) });
-    G.grafer.sVerdi.sett({ serier, referanser: [] });
+    // Hvert nyttår som en stiplet linje, med uttaket over (når noe ble tatt ut).
+    const pst = sparValg().uttak;
+    const hendelser = sp.aar.map(y => ({
+      t: Date.UTC(y.aar + 1, 0, 1),
+      kort: y.uttak > 0 ? `tok ut ${nf(0).format(y.uttak)}` : '',
+      minst: y.uttak > 0 ? `−${kortTall(y.uttak)}` : '',
+      tekst: y.uttak > 0
+        ? `Nyttår ${y.aar + 1}: tok ut ${usd(y.uttak, 0)} (${nf(0).format(pst)} % av beholdningen). Igjen: ${usd(y.verdi, 0)}.`
+        : `Nyttår ${y.aar + 1}: verdi ${usd(y.verdi, 0)}.`
+    }));
+    G.grafer.sVerdi.sett({ serier, referanser: [], hendelser, hendelsenavn: pst > 0 ? 'Nyttår, med uttaket (USD)' : 'Nyttår' });
   }
 
   function regnPeriode(H, v) {
@@ -2454,7 +2471,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 20;
+  const MOTOR_VERSJON = 21;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');

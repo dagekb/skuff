@@ -136,6 +136,7 @@ main { padding-bottom: 40px; }
 .nokkel-kjop { border-bottom: 10px solid var(--fg); }
 .nokkel-sone { display: inline-block; width: 14px; height: 10px; border: 1px solid color-mix(in srgb, var(--graf-linje) 45%, transparent); background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--graf-linje) 30%, transparent) 0 1px, color-mix(in srgb, var(--graf-linje) 8%, transparent) 1px 4px); }
 .nokkel-selg { border-top: 10px solid var(--fg); }
+.nokkel-hendelse { display: inline-block; width: 2px; height: 12px; background: repeating-linear-gradient(180deg, var(--muted) 0 3px, transparent 3px 6px); }
 .graf-flate { position: relative; width: 100%; }
 .graf-flate canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
 .graf-flate canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }

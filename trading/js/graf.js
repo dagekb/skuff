@@ -143,7 +143,9 @@
   // data = { serier: [{ navn, type: 'linje'|'lys', farge: '--var', data: [[t, v]] eller [{t,o,h,l,c}], flate, endeTekst }],
   //          referanser: [{ verdi, navn }], markorer: [{ t, verdi, type: 'kjop'|'selg', tekst }],
   //          tMin, tMax (fast tidsakse), lysMs (lengden på ett lys), naa (loddrett linje ved et tidspunkt),
-  //          soner: [{ fra, til }] (skravert bakgrunn, f.eks. mens boten eier mynten) }
+  //          soner: [{ fra, til }] (skravert bakgrunn, f.eks. mens boten eier mynten),
+  //          hendelser: [{ t, tekst, kort, minst }] (loddrett stiplet linje med kort tekst øverst, f.eks. nyttår med uttak;
+  //          minst brukes når kort ikke får plass, tekst står i verktøytipset), hendelsenavn (i forklaringen) }
   Graf.prototype.sett = function (data) {
     const før = this.tider().length;
     this.data = data;
@@ -159,6 +161,11 @@
     if ((data.soner || []).length) {
       const rad = lagEl('span', 'graf-nokkel');
       rad.append(lagEl('i', 'nokkel-sone'), document.createTextNode(data.sonenavn || 'Sone'));
+      this.forklaring.append(rad);
+    }
+    if ((data.hendelser || []).length) {
+      const rad = lagEl('span', 'graf-nokkel');
+      rad.append(lagEl('i', 'nokkel-hendelse'), document.createTextNode(data.hendelsenavn || 'Hendelse'));
       this.forklaring.append(rad);
     }
     if ((data.markorer || []).length) {
@@ -234,7 +241,7 @@
     g.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
     const yBredde = Math.max(...ticks.map(v => g.measureText(this.valg.yFormat(v, steg)).width)) + 10;
     const høyreLuft = d.serier.some(s => s.endeTekst) ? 64 : 12;
-    const P = { v: 8, h: høyreLuft, o: 10, n: 26 };
+    const P = { v: 8, h: høyreLuft, o: (d.hendelser || []).length ? 32 : 10, n: 26 };
     const X0 = P.v + yBredde, X1 = B - P.h, Y0 = P.o, Y1 = H - P.n;
     const spennT = Math.max(1, t1 - t0);
     const bandT = tider.length > 1 ? spennT / (tider.length - 1) : 1;
@@ -291,6 +298,18 @@
       }
     }
 
+    // Hendelser (f.eks. nyttår): loddrette stiplede linjer bak dataene. Teksten tegnes etter dataene.
+    if ((d.hendelser || []).length) {
+      g.save();
+      g.setLineDash([3, 4]); g.lineWidth = 1; g.strokeStyle = F.svak;
+      for (const h of d.hendelser) {
+        if (h.t < tMin || h.t > tMax) continue;
+        const x = Math.round(xAv(h.t)) + 0.5;
+        g.beginPath(); g.moveTo(x, Y0 - 3); g.lineTo(x, Y1); g.stroke();
+      }
+      g.restore();
+    }
+
     // Lys: hule når kursen steg, fylte når den falt (ikke bare farge som skiller)
     for (const s of d.serier.filter(s => s.type === 'lys')) {
       const bredde = Math.max(1, Math.min(9, (lysT / (tMax - tMin)) * (X1 - X0) * 0.62));
@@ -342,6 +361,33 @@
       g.fillStyle = F.tekst; g.fill();
     }
     g.restore();
+
+    // Teksten til hendelsene øverst i grafen, sentrert på linjen. Får den ikke plass, brukes den korteste, ellers hoppes den over.
+    if ((d.hendelser || []).length) {
+      g.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      // Samme form for alle: den lange på én linje hvis alle får plass, ellers den korte, og ellers den korte vekselvis
+      // på to linjer. Det som fortsatt ikke får plass, hoppes over.
+      const synlige = d.hendelser.filter(h => h.t >= tMin && h.t <= tMax && (h.kort || h.minst));
+      const plasser = (felt, rader) => {
+        const hoyre = [-Infinity, -Infinity], ut = [];
+        let alle = true;
+        synlige.forEach((h, i) => {
+          const rad = rader === 2 ? i % 2 : 0;
+          const tekst = h[felt] || h.kort || h.minst, bt = g.measureText(tekst).width + 6;
+          const xa = Math.max(X0 - 4, Math.min(X1 + 4 - bt, xAv(h.t) - bt / 2));
+          if (xa < hoyre[rad] + 3) { alle = false; return; }
+          ut.push([tekst, xa + bt / 2, rader === 2 ? (rad ? Y0 - 10 : Y0 - 23) : Y0 - 14]);
+          hoyre[rad] = xa + bt;
+        });
+        return { ut, alle };
+      };
+      let valgt = plasser('kort', 1);
+      if (!valgt.alle) valgt = plasser('minst', 1);
+      if (!valgt.alle) valgt = plasser('minst', 2);
+      g.fillStyle = F.tekst;
+      for (const [tekst, x, y] of valgt.ut) g.fillText(tekst, x, y);
+    }
 
     // Navn og tall på referanselinjene. Ligger to for tett, flyttes den ene ned under linjen.
     g.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
@@ -433,6 +479,9 @@
     const fra = tider[i] - (i > 0 ? (tider[i] - tider[i - 1]) / 2 : 0), til = tider[i] + (i < tider.length - 1 ? (tider[i + 1] - tider[i]) / 2 : 0);
     for (const m of d.markorer || []) {
       if (m.t >= fra && m.t < til) tips.append(lagEl('div', 'tips-handel', m.tekst));
+    }
+    for (const h of d.hendelser || []) {
+      if (h.t >= fra && h.t < til && h.tekst) tips.append(lagEl('div', 'tips-handel', h.tekst));
     }
     tips.hidden = false;
     const w = tips.offsetWidth;
