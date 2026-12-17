@@ -11,6 +11,27 @@
   const TIME = 60 * MIN;
   const INTERVALL_MS = { '1m': MIN, '5m': 5 * MIN, '15m': 15 * MIN, '30m': 30 * MIN, '1h': TIME, '2h': 2 * TIME, '4h': 4 * TIME, '1d': 24 * TIME };
   const INTERVALLER = ['15m', '1h', '4h'];
+  // Aksjemodus (eieren ba om den 17. desember 2026): døgnlys fra Yahoo Finance, egen historikk (aksjer/historikk/ på
+  // datagrenen) og aldri blandet med kryptoen. Equinor er med som EQNR på New York-børsen (i USD, samme selskap som
+  // på Oslo Børs). binance: den tokeniserte aksjen på Binance (handles døgnet rundt, men har bare kurser siden juni 2026).
+  // SPY (S&P 500) er markedsfilteret for strategiene som ellers ser på Bitcoin. sym er nøkkelen i motoren (kursene slås
+  // opp som <navn>USDT, som for myntene), ticker er navnet hos Yahoo og på børsen.
+  const AKSJER = [
+    { sym: 'EQNRUSDT', ticker: 'EQNR', navn: 'Equinor', binance: null },
+    { sym: 'AAPLUSDT', ticker: 'AAPL', navn: 'Apple', binance: 'AAPLBUSDT' },
+    { sym: 'MSFTUSDT', ticker: 'MSFT', navn: 'Microsoft', binance: 'MSFTBUSDT' },
+    { sym: 'NVDAUSDT', ticker: 'NVDA', navn: 'Nvidia', binance: 'NVDABUSDT' },
+    { sym: 'AMZNUSDT', ticker: 'AMZN', navn: 'Amazon', binance: 'AMZNBUSDT' },
+    { sym: 'GOOGLUSDT', ticker: 'GOOGL', navn: 'Alphabet (Google)', binance: 'GOOGLBUSDT' },
+    { sym: 'METAUSDT', ticker: 'META', navn: 'Meta', binance: 'METABUSDT' },
+    { sym: 'TSLAUSDT', ticker: 'TSLA', navn: 'Tesla', binance: 'TSLABUSDT' },
+    { sym: 'NFLXUSDT', ticker: 'NFLX', navn: 'Netflix', binance: 'NFLXBUSDT' },
+    { sym: 'COINUSDT', ticker: 'COIN', navn: 'Coinbase', binance: 'COINBUSDT' },
+    { sym: 'MSTRUSDT', ticker: 'MSTR', navn: 'Strategy (MicroStrategy)', binance: 'MSTRBUSDT' },
+    { sym: 'SPYUSDT', ticker: 'SPY', navn: 'S&P 500-fondet SPY', binance: 'SPYBUSDT' },
+    { sym: 'QQQUSDT', ticker: 'QQQ', navn: 'Nasdaq 100-fondet QQQ', binance: 'QQQBUSDT' }
+  ];
+  const AKSJE_MARKED = 'SPYUSDT';
 
   // Standardverdier. innstillinger.json overstyrer det som står der.
   const STANDARD = {
@@ -322,7 +343,8 @@
   // Stopp, kursmål, glidende stopp og tidsgrense er felles og styres av param.
 
   const FELLES = { atrLengde: 14, stoppAtr: 2, malAtr: 0, trailStartR: 0, trailAtr: 0, minMalVsKost: 2 };
-  const TIDSGRENSE = { dag: { '15m': 8, '1h': 24, '4h': 72 }, trend: { '15m': 24, '1h': 72, '4h': 240 } };
+  // Døgnlys (aksjene) har samme antall lys som 4 timer, altså seks ganger så lang tid.
+  const TIDSGRENSE = { dag: { '15m': 8, '1h': 24, '4h': 72, '1d': 432 }, trend: { '15m': 24, '1h': 72, '4h': 240, '1d': 1440 } };
   const trendTekst = (c, e, n) => (c > e ? `Over EMA ${n}` : `Under EMA ${n} (nedtrend)`);
 
   const FAMILIER = {
@@ -563,7 +585,9 @@
         return { status: I.rask[i] > I.sakte[i] ? 'Gullkors, men kursen er under 50-døgnssnittet. Venter.' : '50-døgnssnittet er under 200-døgnssnittet. Venter på gullkors.' };
       },
       ut: (pos, L, I, i) => (I.rask[i] < I.sakte[i] ? 'Dødskors: 50-døgnssnittet krysset under 200-døgnssnittet' : null),
-      forklaring: p => [`Kjøper når snittet for ${Math.round(p.smaRask / 6)} døgn er over snittet for ${Math.round(p.smaSakte / 6)} døgn og kursen er over begge.`, 'Selger når det korte snittet krysser under det lange («dødskors»). Ingen tidsgrense.']
+      variant: { '1d': { smaRask: 50, smaSakte: 200 } },
+      forklaring: p => [`Kjøper når snittet for ${Math.round(p.smaRask / 6)} døgn er over snittet for ${Math.round(p.smaSakte / 6)} døgn og kursen er over begge.`, 'Selger når det korte snittet krysser under det lange («dødskors»). Ingen tidsgrense.'],
+      forklaring1d: p => [`Kjøper når snittet for ${p.smaRask} handelsdager er over snittet for ${p.smaSakte} handelsdager og kursen er over begge.`, 'Selger når det korte snittet krysser under det lange («dødskors»). Ingen tidsgrense.']
     },
 
     tsmom: {
@@ -994,19 +1018,25 @@
   ]);
   function erFjernet(id) { return FJERNET.has(id); }
 
-  function strategiIder() {
+  // marked 'aksjer': alle typene på døgnlys (id <type>-1d). Ellers kryptostrategiene.
+  function strategiIder(marked) {
     const ut = [];
+    if (marked === 'aksjer') { for (const f of Object.keys(FAMILIER)) ut.push(`${f}-1d`); return ut; }
     for (const [f, d] of Object.entries(FAMILIER)) for (const iv of d.intervaller || INTERVALLER) if (!FJERNET.has(`${f}-${iv}`)) ut.push(`${f}-${iv}`);
     return ut;
   }
 
   // Bygger en strategi (familie + intervall + parametre). overstyr er { id: { param: verdi } } fra innstillingene.
+  // Døgnlys (1d, aksjene) bruker innstillingene for 4 timer der typen har egne per intervall, og tidsgrensen i
+  // timer ganges med seks (samme antall lys).
   function lagStrategi(id, overstyr) {
-    const m = /^(.+)-(15m|1h|4h)$/.exec(id);
+    const m = /^(.+)-(15m|1h|4h|1d)$/.exec(id);
     if (!m || !FAMILIER[m[1]]) return null;
     const f = FAMILIER[m[1]], iv = m[2];
-    if (f.intervaller && !f.intervaller.includes(iv)) return null;
-    const param = Object.assign({}, FELLES, { maksTimer: TIDSGRENSE[f.stil][iv] }, f.param, (f.variant || {})[iv], (overstyr || {})[id]);
+    if (iv !== '1d' && f.intervaller && !f.intervaller.includes(iv)) return null;
+    const variant = (f.variant || {})[iv] || (iv === '1d' ? (f.variant || {})['4h'] : null);
+    const fp = iv === '1d' && f.param && f.param.maksTimer ? Object.assign({}, f.param, { maksTimer: f.param.maksTimer * 6 }) : f.param;
+    const param = Object.assign({}, FELLES, { maksTimer: TIDSGRENSE[f.stil][iv] }, fp, variant, (overstyr || {})[id]);
     return { id, familie: m[1], intervall: iv, ivMs: INTERVALL_MS[iv], navn: f.navn, type: f.type, kort: f.kort, stil: f.stil, param };
   }
   // Strategien med bare én mynt («alene»): samme regler, men hele kontoen kan stå i den ene mynten.
@@ -1018,14 +1048,26 @@
   function alleStrategier(cfg) { return strategiIder().map(id => lagStrategi(id, cfg && cfg.overstyr)); }
 
   function forklaring(strat) {
-    const f = FAMILIER[strat.familie], p = strat.param;
-    const ut = f.forklaring(p).slice();
+    const f = FAMILIER[strat.familie], p = strat.param, dogn = strat.intervall === '1d';
+    const ut = dogn ? forklaringDogn(f, p) : f.forklaring(p).slice();
     ut.push(`Stopp-tap ${tall(p.stoppAtr, 1)} × ATR under kjøpet${strat.familie === 'supertrend' ? ' (eller på Supertrend-linjen)' : ''}.`);
     if (p.malAtr > 0) ut.push(`Kursmål ${tall(p.malAtr, 1)} × ATR over kjøpet.`);
     if (p.trailStartR > 0 && p.trailAtr > 0) ut.push(`Når gevinsten er like stor som risikoen, flyttes stoppen til «gevinst etter gebyr» og følger så ${tall(p.trailAtr, 1)} × ATR under toppen.`);
-    if (p.maksTimer) ut.push(`Selges senest etter ${p.maksTimer} timer.`);
+    if (p.maksTimer) ut.push(dogn ? `Selges senest etter ${Math.round(p.maksTimer / 24)} døgn.` : `Selges senest etter ${p.maksTimer} timer.`);
     if (p.risikoPerHandel == null && p.maksAndelPerMynt == null) ut.push('Risikerer 1 % av verdien per handel og har høyst 30 % i én mynt (felles for alle, kan endres i innstillingene).');
     return ut;
+  }
+
+  // Aksjene (døgnlys): ett lys er én handelsdag. Tidsangivelsene for 4-timerslys tas bort, Bitcoin blir S&P 500 (SPY),
+  // og resultatene fra kryptoforskningen (linjer med «+N %») tas ut, siden de ikke gjelder aksjene.
+  function forklaringDogn(f, p) {
+    const linjer = f.forklaring1d ? f.forklaring1d(p) : f.forklaring(p)
+      .filter(l => !/[+−-]\d[\d  ]*(,\d+)? %/.test(l) && !/^(Utviklet|Prøvd|Laget for|Laget etter)/.test(l))
+      .map(l => l.replace(/ \((ca\. )?\d+ døgn\)/g, '').replace(/, ca\. \d+ døgn/g, '').replace(/(\d+) døgn/g, (x, n) => `${n * 6} handelsdager`).replace(/(\d+) timer\b/g, (x, n) => `${n / 4} døgn`)
+        .replace(/\blysene\b/g, 'handelsdagene').replace(/\bper lys\b/g, 'per handelsdag').replace(/(\d+) lys\b/g, '$1 handelsdager')
+        .replace(/\bBitcoin\b/g, 'S&P 500 (SPY)'));
+    return ['Laget for krypto på 4-timerslys. Her brukes de samme reglene på døgnlys for aksjene (ett lys er én handelsdag), ' +
+      'med S&P 500-fondet SPY som markedsfilter i stedet for BTC. Reglene er ikke tilpasset aksjene.', ...linjer];
   }
 
   // alle: lysene for alle myntene i samme intervall ({ BTCUSDT: [...], ... }), for strategier som ser på hele markedet.
@@ -1748,11 +1790,11 @@
   return {
     soloStrategi, soloSerie, delRefFaktor, delStat, delKurve, sparing, internrente, histRel, histRefRel, delRel, delRefRel,
     histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag, pakkUt,
-    STANDARD, INTERVALL_MS, INTERVALLER, FAMILIER, medStandard, flett, basis, osloDato,
+    STANDARD, INTERVALL_MS, INTERVALLER, AKSJER, AKSJE_MARKED, FAMILIER, medStandard, flett, basis, osloDato,
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 26,
+    VERSJON: 27,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg, simulerShort, simulerDekk, lukkFyll,
     nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente,

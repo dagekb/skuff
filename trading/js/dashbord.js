@@ -9,15 +9,24 @@
   const sp = new URLSearchParams(location.search);
   const LOKAL = ['localhost', '127.0.0.1'].includes(location.hostname);
   const KILDE = sp.get('kilde') || (LOKAL ? '/trading-data/' : 'https://raw.githubusercontent.com/dagekb/skuff/trading-data/');
+  // Aksjemodus (17. desember 2026): aksjene vises for seg, aldri blandet med kryptoen. Valget huskes i nettleseren,
+  // og ?marked=aksjer|krypto i adressen setter det. Aksjene har bare historikken (aksjer/historikk/ på datagrenen).
+  const MARKED_NOKKEL = 'trading-marked';
+  const AKSJER = (() => {
+    const q = sp.get('marked');
+    try { if (q === 'aksjer' || q === 'krypto') localStorage.setItem(MARKED_NOKKEL, q); return localStorage.getItem(MARKED_NOKKEL) === 'aksjer'; } catch (e) { return q === 'aksjer'; }
+  })();
+  const HIST = (AKSJER ? 'aksjer/' : '') + 'historikk/';
   const NAVN = {
     BTC: 'Bitcoin', ETH: 'Ethereum', XRP: 'XRP', BNB: 'BNB', SOL: 'Solana', ETC: 'Ethereum Classic', ADA: 'Cardano', DOGE: 'Dogecoin',
     LTC: 'Litecoin', TRX: 'Tron', LINK: 'Chainlink', AVAX: 'Avalanche', DOT: 'Polkadot', BCH: 'Bitcoin Cash', XLM: 'Stellar'
   };
   const SELV_NOKKEL = 'trading-selv';
   const AKTIVE_NOKKEL = 'trading-aktive';
-  const MYNT_NOKKEL = 'trading-mynter';
+  const MYNT_NOKKEL = AKSJER ? 'trading-aksjer' : 'trading-mynter';
   const PERIODER = [90, 180, 365];
-  const IV_NAVN = { '15m': '15 min', '1h': '1 time', '4h': '4 timer' };
+  const IV_NAVN = { '15m': '15 min', '1h': '1 time', '4h': '4 timer', '1d': '1 døgn' };
+  for (const a of M.AKSJER) NAVN[M.basis(a.sym)] = NAVN[M.basis(a.sym)] || a.navn;
   const STIL_NAVN = { dag: 'Korte handler', trend: 'Følger trenden' };
   const PARAM_NAVN = {
     emaRask: 'Rask EMA (lys)', emaSakte: 'Langsom EMA (lys)', emaTrend: 'Trend-EMA (lys)', rsiLengde: 'RSI-lengde (lys)',
@@ -44,7 +53,7 @@
   const G = {
     tilstand: null, handler: {}, kurve: null, cfg: M.medStandard({}), cfgFil: null, live: {}, filtre: {},
     oversikt: null, detaljer: {}, periode: 0, kursMynt: null, selvMynt: null, grafer: {}, lysCache: {}, fane: 'oversikt',
-    liste: { periode: '365', intervall: 'alle', vis: 'alle', mynt: 'alle', sorter: 'avkastning', retning: -1, tall: 'avkastning', aarSorter: 'hele', aarRetning: -1, fra: null, til: null },
+    liste: { periode: AKSJER ? '6aar' : '365', intervall: 'alle', vis: 'alle', mynt: 'alle', sorter: 'avkastning', retning: -1, tall: 'avkastning', aarSorter: 'hele', aarRetning: -1, fra: null, til: null },
     aar: null, dagerH: null, dagerLaster: null, periodeRes: null, myntH: null, myntLaster: null,
     detalj: { id: null, periode: null, mynt: null, vis: 150 },
     handlerValg: 'aktive', testValg: null, gammelTilstand: false
@@ -102,7 +111,9 @@
   function tallTekst(v) { return typeof v === 'number' ? String(+v.toPrecision(6)).replace('.', ',') : String(v); }
   const basis = s => M.basis(s);
   const navn = s => NAVN[basis(s)] || basis(s);
-  function mynter() { return (G.cfg && G.cfg.mynter) || M.STANDARD.mynter; }
+  function mynter() { return AKSJER ? M.AKSJER.map(a => a.sym) : (G.cfg && G.cfg.mynter) || M.STANDARD.mynter; }
+  // Strategiene i valgt marked: kryptostrategiene, eller alle typene på døgnlys for aksjene.
+  const ider = () => (AKSJER ? M.strategiIder('aksjer') : M.strategiIder());
   function strat(id) { return M.lagStrategi(id, G.cfg.overstyr); }
   function stratNavn(id) { const s = M.lagStrategi(id); return s ? `${s.navn} · ${IV_NAVN[s.intervall]}` : id; }
   function profitt(s) { return s.handler ? (ok(s.profittfaktor) ? nf(2).format(s.profittfaktor) : (s.vunnet ? '∞' : '–')) : '–'; }
@@ -191,16 +202,17 @@
   function aktive() {
     try {
       const a = JSON.parse(localStorage.getItem(AKTIVE_NOKKEL));
-      if (Array.isArray(a)) return M.strategiIder().filter(id => a.includes(id));
+      if (Array.isArray(a)) return ider().filter(id => a.includes(id));
     } catch (e) { /* standard */ }
-    return M.strategiIder().filter(id => (G.cfg.aktive || []).includes(id));
+    return ider().filter(id => (G.cfg.aktive || []).includes(id));
   }
   function settAktiv(id, pa) {
     const a = new Set(aktive());
     if (pa) a.add(id); else a.delete(id);
-    localStorage.setItem(AKTIVE_NOKKEL, JSON.stringify(M.strategiIder().filter(x => a.has(x))));
+    localStorage.setItem(AKTIVE_NOKKEL, JSON.stringify(ider().filter(x => a.has(x))));
   }
   function stjerne(id, vedEndring) {
+    if (AKSJER) return el('span', 'stjerne-plass');   // aksjene har ingen papirhandel å aktivere strategier i
     const pa = aktive().includes(id);
     const b = el('button', 'stjerne' + (pa ? ' pa' : ''), pa ? '★' : '☆');
     b.type = 'button';
@@ -283,7 +295,8 @@
     const fire = el('button', 'knapp liten', 'Bare BTC, ETH, XRP og BNB');
     fire.type = 'button';
     fire.addEventListener('click', () => { settValgteMynter(['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'BNBUSDT']); tegnFane(); });
-    knapper.append(alle, fire);
+    knapper.append(alle);
+    if (!AKSJER) knapper.append(fire);
     b.append(knapper);
     if (meldBoks) melding(meldBoks, '');
   }
@@ -292,7 +305,7 @@
   function lastMyntH() {
     if (G.myntH) return Promise.resolve(G.myntH);
     if (!G.myntLaster) {
-      G.myntLaster = hentJson(KILDE + 'historikk/mynter.json?v=' + Math.floor(Date.now() / 3600000))
+      G.myntLaster = hentJson(KILDE + HIST + 'mynter.json?v=' + Math.floor(Date.now() / 3600000))
         .then(d => { G.myntH = d; return d; })
         .catch(e => { G.myntLaster = null; throw e; });
     }
@@ -327,13 +340,13 @@
   }
 
   async function lastAar() {
-    try { G.aar = await hentJson(KILDE + 'historikk/aar.json?v=' + Math.floor(Date.now() / 1800000)); } catch (e) { G.aar = G.aar || null; }
+    try { G.aar = await hentJson(KILDE + HIST + 'aar.json?v=' + Math.floor(Date.now() / 1800000)); } catch (e) { G.aar = G.aar || null; }
   }
   // Daglige tall for alle strategiene siden 2018 (ca. 1 MB), hentes først når de trengs.
   function lastDager() {
     if (G.dagerH) return Promise.resolve(G.dagerH);
     if (!G.dagerLaster) {
-      G.dagerLaster = hentJson(KILDE + 'historikk/dager.json?v=' + Math.floor(Date.now() / 3600000))
+      G.dagerLaster = hentJson(KILDE + HIST + 'dager.json?v=' + Math.floor(Date.now() / 3600000))
         .then(d => { G.dagerH = d; return d; })
         .catch(e => { G.dagerLaster = null; throw e; });
     }
@@ -349,6 +362,7 @@
   }
 
   async function hentLive() {
+    if (AKSJER) return;
     try {
       const syms = mynter();
       const d = await hentJson(BINANCE + 'ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(syms)), 'no-store');
@@ -359,7 +373,7 @@
   }
 
   async function hentFiltre() {
-    if (Object.keys(G.filtre).length) return G.filtre;
+    if (AKSJER || Object.keys(G.filtre).length) return G.filtre;
     try {
       const d = await hentJson(BINANCE + 'exchangeInfo?symbols=' + encodeURIComponent(JSON.stringify(mynter())), 'default');
       for (const s of d.symbols) {
@@ -712,7 +726,7 @@
   // Strategier: «periode» (velg selv) eller en fast periode. Strategisiden: «hist» (siden 2018), «valgt» eller en fast.
   const erPeriode = p => p === 'periode' || fast(p);
   const erHist = p => p === 'hist' || p === 'valgt' || fast(p);
-  const PERIODE_VALG = () => [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`]), ...FASTE_VALG(), ['aar', 'År for år'], ['periode', 'Velg periode']];
+  const PERIODE_VALG = () => [...(AKSJER ? [] : [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`])]), ...FASTE_VALG(), ['aar', 'År for år'], ['periode', 'Velg periode']];
   const DAG_MS = 864e5;
   function isoDag(t) { return new Date(t).toISOString().slice(0, 10); }
   function fraIso(d) { return Date.parse(d + 'T00:00:00Z'); }
@@ -753,7 +767,7 @@
     return G[l];
   }
   const lastSoloB = () => lastFil('soloB', 'backtest/solo.json', 1800000);
-  const lastSoloH = () => lastFil('soloH', 'historikk/solo.json', 3600000);
+  const lastSoloH = () => lastFil('soloH', HIST + 'solo.json', 3600000);
   function hsFor(B, p, iv) {
     const x = B && B.perioder && B.perioder[p] && B.perioder[p][iv];
     return x ? Object.assign({ skala: B.skala, startkapital: B.startkapital, gebyr: B.gebyr, slure: B.slure }, x) : null;
@@ -764,7 +778,7 @@
     if (G.deltRes && G.deltRes.nokkel === nokkel) return G.deltRes;
     const res = { nokkel, s: {}, ref: null };
     for (const iv of ['1h', '4h', '15m']) {
-      for (const id of M.strategiIder().filter(x => M.lagStrategi(x).intervall === iv)) {
+      for (const id of ider().filter(x => M.lagStrategi(x).intervall === iv)) {
         const HS = hsFor(B, P, iv);
         const st = HS && M.delStat(HS, id, syms, 0, HS.dager);
         if (!st) continue;
@@ -786,7 +800,7 @@
     const ref = (a, b) => { const f = M.delRefFaktor(HS, syms, a, b); return f == null ? null : f - 1; };
     for (const y of A0.aar) A.kjopOgHold[y.aar] = ref(y.a, Math.min(y.b, D));
     A.kjopOgHold.hele = ref(0, D);
-    for (const id of M.strategiIder()) {
+    for (const id of ider()) {
       if (!HS.s[id]) continue;
       const o = { aar: {} };
       for (const y of A0.aar) o.aar[y.aar] = M.delStat(HS, id, syms, y.a, Math.min(y.b, D));
@@ -882,7 +896,7 @@
     const nokkel = `${v.a}-${v.b}-${H.laget}-${syms ? syms.join() + G.soloH.laget : 'alle'}-${JSON.stringify(sparValg())}`;
     if (G.periodeRes && G.periodeRes.nokkel === nokkel) return G.periodeRes;
     const res = { nokkel, s: {}, ref: null };
-    for (const id of M.strategiIder()) {
+    for (const id of ider()) {
       const st = syms ? M.delStat(G.soloH, id, syms, v.a, v.b) : M.periodeStat(H, id, v.a, v.b);
       if (!st) continue;
       const k = syms ? M.delKurve(G.soloH, id, syms, v.a, v.b, 60) : M.periodeKurve(H, id, v.a, v.b, 60);
@@ -950,7 +964,7 @@
     const L = G.liste;
     const harBacktest = !!G.oversikt;
     const akt = aktive();
-    let rader = M.strategiIder().map(radFor)
+    let rader = ider().map(radFor)
       .filter(x => (L.intervall === 'alle' || x.s.intervall === L.intervall) && (L.vis === 'alle' || akt.includes(x.id)));
     // Kjøp og hold som egen rad, sortert sammen med de andre.
     let refAvk = null, spark = null;
@@ -1109,7 +1123,7 @@
     const nokkel = `${H.laget}-${syms ? syms.join() + G.soloH.laget : 'alle'}-${JSON.stringify(sparValg())}`;
     if (G.aarSpar && G.aarSpar.nokkel === nokkel) return G.aarSpar;
     const ut = { nokkel, s: {}, ref: sparFor(H, null, v.a, v.b, 60) };
-    for (const id of M.strategiIder()) ut.s[id] = sparFor(H, id, v.a, v.b, 60);
+    for (const id of ider()) ut.s[id] = sparFor(H, id, v.a, v.b, 60);
     return (G.aarSpar = ut);
   }
   // Verdien med sparing ved slutten av året y (etter uttaket ved nyttår), uttaket da, eller verdien til slutt for året som pågår.
@@ -1140,7 +1154,7 @@
     const S = spar ? aarSparing(G.dagerH) : null;
     const akt = aktive(), T = L.tall;
     const aar = A.aar.map(y => y.aar);
-    let rader = M.strategiIder().filter(id => A.strategier[id]).map(id => ({ id, s: M.lagStrategi(id), o: A.strategier[id] }))
+    let rader = ider().filter(id => A.strategier[id]).map(id => ({ id, s: M.lagStrategi(id), o: A.strategier[id] }))
       .filter(x => (L.intervall === 'alle' || x.s.intervall === L.intervall) && (L.vis === 'alle' || akt.includes(x.id)));
     for (const x of rader) x.sp = S ? S.s[x.id] : null;
     for (const x of rader) x.slo = aar.filter(y => x.o.aar[y] && ok(A.kjopOgHold[y]) && x.o.aar[y].avkastning > A.kjopOgHold[y]).length;
@@ -1244,7 +1258,8 @@
     knapp.textContent = pa ? '★ Aktiv i porteføljen' : '☆ Aktiver';
     knapp.setAttribute('aria-pressed', String(pa));
     knapp.classList.toggle('pa', pa);
-    const pValg = [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`])];
+    if (AKSJER && !erHist(D.periode)) D.periode = '6aar';
+    const pValg = AKSJER ? [] : [['live', 'Live (papir)'], ...PERIODER.map(p => [String(p), `${p} dager`])];
     if (G.aar) pValg.push(...FASTE_VALG(), ['hist', 'Siden 2018'], ['valgt', 'Velg periode']);
     segment($('#s-periode'), pValg, D.periode, v => { D.periode = String(v); D.vis = 150; visDetalj(); });
     const hist = erHist(D.periode);
@@ -1860,7 +1875,7 @@
     const kort = $('#s-bev-kort'), D = G.detalj;
     const HS = delt() && G.soloH ? G.soloH : null, syms = valgteMynter();
     let F;
-    try { F = await lastFil((HS ? 'hs-' : 'hh-') + id, `historikk/${HS ? 'handler-solo' : 'handler'}/${id}.json`, 3600000); } catch (e) { kort.hidden = true; return; }
+    try { F = await lastFil((HS ? 'hs-' : 'hh-') + id, `${HIST}${HS ? 'handler-solo' : 'handler'}/${id}.json`, 3600000); } catch (e) { kort.hidden = true; return; }
     if (G.detalj.id !== id || G.detalj.periode !== P0) return;
     const nokkel = `${id}-${v.a}-${b}-${H.laget}-${HS ? syms.join() : 'alle'}-${JSON.stringify(sparValg())}`;
     if (!G.bev || G.bev.nokkel !== nokkel) G.bev = Object.assign({ nokkel }, bevRader(F, H, HS, id, syms, v.a, b));
@@ -2039,7 +2054,7 @@
   async function spolHist(id, H, v) {
     const kort = $('#s-spol-kort');
     let F;
-    try { F = await lastFil('hh-' + id, `historikk/handler/${id}.json`, 3600000); } catch (e) { spolStopp(); kort.hidden = true; return; }
+    try { F = await lastFil('hh-' + id, `${HIST}handler/${id}.json`, 3600000); } catch (e) { spolStopp(); kort.hidden = true; return; }
     if (G.detalj.id !== id || !erHist(G.detalj.periode)) return;
     const kurve = M.periodeKurve(H, id, v.a, v.b, 100000);
     const nokkel = `${id}-${v.a}-${v.b}-${H.laget}`;
@@ -2144,7 +2159,7 @@
         `«Resultat» gjelder ${usd(start, 0)} som sto inne hele perioden. Med sparing kommer de fleste pengene inn sent og er bare med på de siste årene, så gevinsten i prosent av det som er satt inn blir lavere, særlig når de beste årene kom tidlig. ` +
         `«Per år med sparing» er avkastningen per år på pengene fra den dagen de ble satt inn, og kan sammenlignes med «Snitt per år». ${histMerknad()}`);
     } else detaljGraf(HS ? M.delKurve(HS, id, syms, v.a, b, 800) : M.periodeKurve(H, id, v.a, v.b), start, `${periodeTekst(v)} med ${usd(start, 0)} fiktive penger ved starten${dineDel}. ${histMerknad()}`);
-    spolHist(id, H, v);
+    if (!AKSJER) spolHist(id, H, v);
     detaljBev(id, H, v, b, P0);
     const r = $('#s-velg-periode');
     if (r) r.hidden = D.periode !== 'valgt';
@@ -2193,7 +2208,7 @@
     for (const iv of M.INTERVALLER) {
       const g = el('optgroup');
       g.label = IV_NAVN[iv] + ' lys';
-      for (const id of M.strategiIder().filter(x => x.endsWith('-' + iv))) {
+      for (const id of ider().filter(x => x.endsWith('-' + iv))) {
         const x = el('option', null, (aktive().includes(id) ? '★ ' : '') + M.lagStrategi(id).navn);
         x.value = id;
         g.append(x);
@@ -2591,7 +2606,7 @@
     const p = t => b.append(el('p', null, t));
     const ul = linjer => { const u = el('ul'); for (const l of linjer) u.append(el('li', null, l)); b.append(u); };
     p(`Boten handler ${mynter().map(basis).join(', ')} mot USDT på spotmarkedet til Binance (ingen belåning, ingen shorting). ` +
-      `Det finnes ${M.strategiIder().length} strategier: ${Object.keys(M.FAMILIER).filter(k => !M.FAMILIER[k].intervaller).length} typer på 15-minutters, 1-times og 4-timers lys, ` +
+      `Det finnes ${ider().length} strategier: ${Object.keys(M.FAMILIER).filter(k => !M.FAMILIER[k].intervaller).length} typer på 15-minutters, 1-times og 4-timers lys, ` +
       `${Object.values(M.FAMILIER).filter(f => f.intervaller && f.type !== 'Egen').map(f => f.navn).join(' og ')} på 4-timers lys, og våre egne (${Object.values(M.FAMILIER).filter(f => f.type === 'Egen').map(f => f.navn).join(', ')}). ` +
       `${M.FJERNET ? M.FJERNET.size : 33} strategier som tapte penger i hvert eneste år siden 2018, er tatt ut (mest de på 15-minutters lys). De kan fortsatt prøves under «Test strategi».`);
     b.append(el('h3', null, 'Papirhandel og backtest'));
@@ -2656,6 +2671,8 @@
       if (id !== G.detalj.id) { G.detalj = { id, periode: G.liste.periode, mynt: null, vis: 150 }; window.scrollTo(0, 0); }
     }
     G.fane = ['oversikt', 'strategier', 'strategi', 'handler', 'test', 'selv', 'om'].includes(fane) ? fane : 'oversikt';
+    if (AKSJER && G.fane !== 'strategi') G.fane = 'strategier';
+    $('#aksjer-om').hidden = !(AKSJER && G.fane === 'strategier');
     for (const s of document.querySelectorAll('.fane')) s.hidden = s.id !== 'fane-' + G.fane;
     const nav = G.fane === 'strategi' ? 'strategier' : G.fane;
     for (const a of document.querySelectorAll('.faner a')) {
@@ -2679,7 +2696,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 26;
+  const MOTOR_VERSJON = 27;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');
@@ -2754,18 +2771,70 @@
     if (document.hidden) return;
     const jobber = [hentLive()];
     if (alt || Date.now() - sistBot > 120000) { jobber.push(lastBot()); sistBot = Date.now(); }
-    if (alt || Date.now() - sistOversikt > 1800000) { jobber.push(lastOversikt(), lastAar()); sistOversikt = Date.now(); }
+    if (alt || Date.now() - sistOversikt > 1800000) { jobber.push(AKSJER ? null : lastOversikt(), lastAar()); sistOversikt = Date.now(); }
     await Promise.all(jobber);
     // Ikke tegn testen eller siden for en strategi på nytt hele tiden (der er det tunge grafer og lange tabeller).
     // Historikken endres bare én gang i døgnet, så tabellene for år og valgt periode tegnes ikke på nytt.
     if (G.fane !== 'test' && G.fane !== 'strategi' && !(G.fane === 'strategier' && (G.liste.periode === 'aar' || erPeriode(G.liste.periode)))) tegnFane();
   }
 
+  // ---------- Krypto eller aksjer ----------
+
+  // Ord om mynter blir ord om aksjer, og Bitcoin (markedsfilteret) blir S&P 500. Gjelder all tekst under <main> i aksjemodus,
+  // også det som tegnes senere (MutationObserver), så resten av dashbordet kan skrive som før. «Myntkast» er et navn og står.
+  const MYNT_ORD = { '': 'ksje', en: 'ksjen', ene: 'ksjene', er: 'ksjer', ens: 'ksjens', enes: 'ksjenes' };
+  function aksjeOrd(t) {
+    return t.replace(/\b([Mm])ynt(enes|ens|ene|en|er)?\b/g, (x, m, e) => (m === 'M' ? 'A' : 'a') + MYNT_ORD[e || ''])
+      .replace(/\bBitcoin\b/g, 'S&P 500').replace(/\b(kom|var ikke|ikke) på Binance\b/g, '$1 på børs');
+  }
+  function oversettNode(n) {
+    if (n.nodeType === 3) { const t = aksjeOrd(n.nodeValue); if (t !== n.nodeValue) n.nodeValue = t; return; }
+    if (n.nodeType !== 1 || n.tagName === 'SCRIPT') return;
+    for (const a of ['title', 'aria-label']) { const v = n.getAttribute(a); if (v) { const t = aksjeOrd(v); if (t !== v) n.setAttribute(a, t); } }
+    for (const c of n.childNodes) oversettNode(c);
+  }
+  function oppsettMarked() {
+    segment($('#marked-valg'), [['krypto', 'Krypto'], ['aksjer', 'Aksjer']], AKSJER ? 'aksjer' : 'krypto', v => {
+      if ((v === 'aksjer') === AKSJER) return;
+      location.replace(location.pathname + '?marked=' + v + (v === 'aksjer' ? '#strategier' : '#oversikt'));
+    });
+    $('#marked-tekst').textContent = AKSJER ? 'Equinor og tolv store amerikanske aksjer, døgnkurser siden 2018' : `${mynter().length} mynter på Binance`;
+    if (!AKSJER) return;
+    document.body.classList.add('aksjer');
+    document.title = 'Aksjer – Trading – skuff';
+    $('#modus-merke').textContent = 'Historikk · fiktive penger';
+    $('#bunn-tekst').textContent = 'Aksjekurser fra Yahoo Finance (døgnlys, justert for utbytte og splitt). Fiktive penger, ikke investeringsråd.';
+    $('#strategier-under').textContent = 'Hver strategi starter med 1 000 fiktive USD og handler alle aksjene fra én konto, med gebyrer. ' +
+      'Velg en periode fra 2018 til i dag, eller «År for år». Trykk på navnet for å se hvordan den har handlet.';
+    const om = $('#aksjer-om-tekst');
+    om.textContent = '';
+    const p = t => om.append(el('p', null, t));
+    const amerikanske = M.AKSJER.filter(a => a.binance);
+    p(`${M.AKSJER.map(a => a.navn).join(', ')}, fra 1. januar 2018 til i dag. Hver strategi starter med 1 000 fiktive USD. ` +
+      'Her er det bare historikken (ingen papirhandel), og aksjene blandes aldri med kryptoen.');
+    p('Kursene er døgnlys fra Yahoo Finance, justert for utbytte og splitt: utbyttet regnes som kjøpt inn igjen i aksjen, så kjøp og hold ' +
+      'tar med utbyttet. Equinor er EQNR på New York-børsen, altså samme selskap i USD, så endringer i kronekursen er med.');
+    p('Strategiene er de samme som for krypto, men på døgnlys: ett lys er én handelsdag, så de ser seks ganger så langt tilbake i tid som på 4-timerslys. ' +
+      'Markedsfilteret (BTC for kryptoen) er S&P 500-fondet SPY. Ingenting er tilpasset aksjene. Gebyret er det samme som for krypto ' +
+      '(0,1 % per handel og litt slure), som hos Binance. Hos en norsk nettmegler er kurtasjen en annen.');
+    p(`Binance har 122 tokeniserte aksjer som handles døgnet rundt som krypto (navnet slutter på «B», f.eks. AAPLBUSDT). ` +
+      `${amerikanske.length} av aksjene her finnes der (${amerikanske.map(a => a.binance).join(', ')}), ikke Equinor. ` +
+      'Kursene på Binance starter i juni 2026, så historikken bruker kursene fra børsen.');
+    oversettNode(document.querySelector('main'));
+    new MutationObserver(ms => {
+      for (const m of ms) {
+        if (m.type === 'characterData') oversettNode(m.target);
+        else for (const n of m.addedNodes) oversettNode(n);
+      }
+    }).observe(document.querySelector('main'), { childList: true, subtree: true, characterData: true });
+  }
+
   async function start() {
+    oppsettMarked();
     lyttere();
     if (M.VERSJON !== MOTOR_VERSJON) visFeil(new Error('Gammel motor.js'));
     try {
-      await Promise.all([lastBot(), hentLive(), lastOversikt(), lastAar()]);
+      await Promise.all([lastBot(), hentLive(), AKSJER ? null : lastOversikt(), lastAar()]);
       sistBot = sistOversikt = Date.now();
       fyllTestSkjema(G.cfg);
     } catch (e) { visFeil(e); }

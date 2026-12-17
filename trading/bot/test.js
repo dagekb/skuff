@@ -441,3 +441,46 @@ test('short i backtest: tjener på fall, og v5 shorter bare når Bitcoin er i ne
   assert.ok(uten.handler.every(h => !h.short));
   assert.ok(r.stat.avkastning > uten.stat.avkastning);
 });
+
+test('aksjene: døgnlys, egne id-er og ingen blanding med kryptostrategiene', () => {
+  const ider = M.strategiIder('aksjer');
+  assert.strictEqual(ider.length, Object.keys(M.FAMILIER).length);
+  assert.ok(ider.every(id => id.endsWith('-1d')));
+  assert.ok(!M.strategiIder().some(id => id.endsWith('-1d')), 'kryptolisten har fått døgnlys');
+  assert.ok(M.AKSJER.some(a => a.ticker === 'EQNR') && M.AKSJER.every(a => a.sym === a.ticker + 'USDT'));
+  assert.ok(M.AKSJER.some(a => a.sym === M.AKSJE_MARKED));
+  const g = M.lagStrategi('gullkors-1d');
+  assert.strictEqual(g.ivMs, 864e5);
+  assert.strictEqual(g.param.smaRask, 50);
+  assert.strictEqual(M.lagStrategi('egen-v1-1d').param.maksTimer, 240 * 6);
+  assert.strictEqual(M.lagStrategi('egen-v1-4h').param.maksTimer, 240);
+  assert.strictEqual(M.lagStrategi('myntkast-1d').param.sjanse, M.lagStrategi('myntkast-4h').param.sjanse);
+  const f = M.forklaring(M.lagStrategi('egen-v1-2-1d')).join(' ');
+  assert.ok(f.includes('S&P 500') && !/\+\d[\d  ]* %/.test(f), 'kryptoresultatene skal ikke stå for aksjene');
+});
+
+test('aksjene: historikken regnes med aksjen som nøkkel og SPY som marked', async () => {
+  const aksjer = require('./aksjer.js');
+  const DAG = 864e5, rader = {};
+  const n = 2400, t0 = Date.UTC(2014, 0, 1);
+  for (const a of M.AKSJER) {
+    rader[a.sym] = [];
+    for (let i = 0; i < n; i++) {
+      const t = t0 + i * DAG, d = new Date(t).getUTCDay();
+      if (d === 0 || d === 6) continue;
+      const c = 50 + i * 0.05 + 5 * Math.sin(i / 20 + a.sym.length);
+      rader[a.sym].push([t, c, c * 1.01, c * 0.99, c, 1000]);
+    }
+  }
+  const mappe = fs.mkdtempSync(path.join(os.tmpdir(), 'aksjer-'));
+  const ov = await aksjer.kjor(mappe, { rader, tving: true, naa: t0 + n * DAG });
+  assert.ok(fs.existsSync(path.join(mappe, 'aksjer', 'historikk', 'dager.json')));
+  assert.ok(!fs.existsSync(path.join(mappe, 'historikk')), 'aksjene skal ikke skrive i kryptohistorikken');
+  assert.ok(ov.kjopOgHold.hele > 0.2, 'kjøp og hold skal regnes fra 2018 (også når 1. januar er stengt)');
+  const filer = fs.readdirSync(path.join(mappe, 'aksjer', 'historikk', 'handler')).map(f => JSON.parse(fs.readFileSync(path.join(mappe, 'aksjer', 'historikk', 'handler', f))));
+  assert.strictEqual(filer.length, M.strategiIder('aksjer').length);
+  assert.ok(filer.some(F => F.rader.length > 0), 'ingen handler');
+  assert.ok(filer.every(F => F.grunner.every(g => !g.includes('Bitcoin'))));
+  const H = JSON.parse(fs.readFileSync(path.join(mappe, 'aksjer', 'historikk', 'dager.json')));
+  assert.ok(Object.values(H.ref).every(r => r.every(x => x != null)), 'kursen skal fylles inn i helgene');
+});

@@ -190,6 +190,33 @@ Resultater 2018 til desember 2026 med de fire første myntene (kjøp og hold av 
   90–100 %. Totalt tjente 27 av 75 penger, og bare egen v1 slo kjøp og hold.
 - Også her er det mange strategier og ett marked. At noe har virket i 2018–2026, er ingen garanti for at det virker videre.
 
+## Aksjer (egen modus, 17. desember 2026)
+
+Bryteren **Krypto | Aksjer** øverst på dashbordet bytter mellom kryptoen og aksjene. De blandes aldri: aksjene har egne
+filer (`aksjer/historikk/` på datagrenen), eget aksjevalg (localStorage `trading-aksjer`) og bare historikken
+(Siste 2/4/6 år, År for år, Velg periode, Siden 2018, Alle bevegelser og sparing). Ingen papirhandel, Spol eller Handle selv.
+Valget huskes i `trading-marked`, og `?marked=aksjer` eller `?marked=krypto` i adressen setter det.
+
+- Aksjene: Equinor, Apple, Microsoft, Nvidia, Amazon, Alphabet, Meta, Tesla, Netflix, Coinbase, Strategy (MicroStrategy),
+  S&P 500-fondet SPY og Nasdaq 100-fondet QQQ (`AKSJER` i motor.js). Nøkkelen i motoren er `<ticker>USDT` (motoren slår
+  opp kursene slik), men dashbordet viser tickeren.
+- Kurser: døgnlys fra Yahoo Finance (`query1.finance.yahoo.com/v8/finance/chart`, åpent, uten nøkkel), fra 2012 så de lange
+  snittene er klare i 2018, justert for utbytte og splitt (utbyttet regnes som kjøpt inn igjen). Equinor er EQNR på
+  New York-børsen, samme selskap i USD, så kronekursen er med. Stooq og Euronext har robotsperre og brukes ikke.
+- Binance har 122 tokeniserte aksjer (`<ticker>BUSDT`, f.eks. `AAPLBUSDT`) som handles døgnet rundt. Alle de tolv
+  amerikanske her finnes der, ikke Equinor. Kursene der starter 11. juni 2026, så historikken bruker børskursene.
+- Strategiene er alle typene på døgnlys (`<type>-1d`, `M.strategiIder('aksjer')`), med de samme reglene: ett lys er én
+  handelsdag. Der en type har egne innstillinger per lys, brukes de for 4 timer. Tidsgrensen i timer ganges med seks.
+  Gullkorset bruker 50 og 200 døgn. Markedsfilteret (Bitcoin for kryptoen) er SPY. Ingenting er tilpasset aksjene, og
+  forklaringene tar ut resultatene fra kryptoforskningen. Samme gebyr og slure som for kryptoen.
+- `node trading/bot/aksjer.js <datamappe> [--tving]` henter kursene og kjører `historikk.js` med aksjene (ca. 20 sekunder).
+  Arbeidsflyten kjører den én gang i døgnet. Helger og helligdager får forrige kurs (`fyllRef`).
+- På dashbordet gjøres ord om mynter til ord om aksjer, og «Bitcoin» til «S&P 500», i all tekst under `<main>`
+  (`aksjeOrd`, med en MutationObserver).
+- Første kjøring (17. desember 2026), 2018 til i dag med alle 13 i én konto: kjøp og hold (likt i hver) ga +630 %, mest
+  på grunn av Nvidia, Tesla og MicroStrategy. Beste strategi var egen v1 med +267 % (største fall 24 %), deretter gullkorset
+  (+228 %) og Skilpadde (+227 %). Myntkastet ga +113 %. Ingen av strategiene slo kjøp og hold.
+
 ## Våre egne strategier
 
 Egne strategier står sist i `FAMILIER` i `js/motor.js` med navnet `egen-v<n>`. Hver versjon er en egen strategi med

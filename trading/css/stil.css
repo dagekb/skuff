@@ -56,6 +56,12 @@ h2.seksjon { margin: 28px 0 10px; font-size: .8rem; text-transform: uppercase; l
 .tema svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tema[aria-pressed="true"] .maane, .tema[aria-pressed="false"] .sol { display: none; }
 
+/* Krypto eller aksjer (aksjemodus: body.aksjer) */
+.marked-rad { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 2px 16px 4px; }
+@media (min-width: 1000px) { .marked-rad { padding-left: 28px; padding-right: 28px; } }
+.marked-tekst { color: var(--muted); font-size: .82rem; }
+body.aksjer .bare-krypto { display: none !important; }
+body:not(.aksjer) .bare-aksjer { display: none !important; }
 .faner { display: flex; gap: 4px; overflow-x: auto; padding-top: 6px; padding-bottom: 6px; position: sticky; top: 0; z-index: 5; background: var(--bg); scrollbar-width: none; }
 .faner a {
   flex: none; padding: 8px 14px; border-radius: 99px; color: var(--muted); text-decoration: none; font-weight: 550; font-size: .95rem;
@@ -312,6 +318,7 @@ select { max-width: 100%; }
 .mynt-filter { align-items: flex-start; }
 .mynt-filter .mynt-brikker { margin-top: 0; flex: 1 1 300px; }
 .mynt-brikker.kompakt { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
+body.aksjer .mynt-brikker.kompakt { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 .mynt-brikker.kompakt .mynt-valg { min-height: 40px; padding: 6px 10px; gap: 8px; }
 .mynt-brikker.kompakt .mynt-valg input { width: 18px; height: 18px; }
 

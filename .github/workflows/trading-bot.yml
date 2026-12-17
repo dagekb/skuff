@@ -99,6 +99,14 @@ jobs:
         continue-on-error: true
         run: node trading/bot/historikk.js ../data --tving
 
+      # Aksjene (døgnlys fra Yahoo Finance, egen historikk i aksjer/historikk/). Hopper over seg selv når forrige er
+      # under 20 timer gammel. Feiler den, lagres resten likevel.
+      - name: Aksjene siden 2018
+        continue-on-error: true
+        env:
+          TVING: ${{ inputs.backtest && '--tving' || '' }}
+        run: node trading/bot/aksjer.js ../data $TVING
+
       - name: Lagre kursene
         if: steps.hist.outputs.kjor == 'ja'
         uses: actions/cache/save@v4

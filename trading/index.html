@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f6f1ea">
 <script src="/tema.js"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='6' fill='%23b4643c'/><path d='M8 21l6-6 4 4 7-8' stroke='%23f6f1ea' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="stylesheet" href="css/stil.css?v=26">
+<link rel="stylesheet" href="css/stil.css?v=27">
 </head>
 <body>
 <header class="topp">
@@ -24,7 +24,12 @@
   </button>
 </header>
 
-<nav class="faner" aria-label="Deler av dashbordet">
+<div class="marked-rad" role="group" aria-label="Krypto eller aksjer">
+  <span class="segment" id="marked-valg"></span>
+  <span class="marked-tekst" id="marked-tekst"></span>
+</div>
+
+<nav class="faner bare-krypto" aria-label="Deler av dashbordet">
   <a href="#oversikt" data-fane="oversikt">Min portefølje</a>
   <a href="#strategier" data-fane="strategier">Strategier</a>
   <a href="#handler" data-fane="handler">Handler</a>
@@ -35,6 +40,10 @@
 
 <main>
   <div class="melding" id="melding" hidden></div>
+  <div class="kort bare-aksjer" id="aksjer-om" hidden>
+    <h2>Aksjer</h2>
+    <div class="tekst" id="aksjer-om-tekst"></div>
+  </div>
 
   <!-- MIN PORTEFØLJE -->
   <section class="fane" id="fane-oversikt">
@@ -137,7 +146,7 @@
         </div>
       </div>
       <div class="filterrad spar-skjema" id="strat-spar" hidden></div>
-      <div class="filterrad" role="group" aria-label="Lys">
+      <div class="filterrad bare-krypto" role="group" aria-label="Lys">
         <span class="filter-etikett">Lys</span>
         <span class="segment" id="strat-intervall"></span>
         <span class="filter-etikett mellom">Vis</span>
@@ -175,7 +184,7 @@
         <div class="strat-merker" id="s-merker"></div>
         <p class="under" id="s-kort"></p>
       </div>
-      <button type="button" class="knapp stjerneknapp" id="s-aktiver" aria-pressed="false">☆ Aktiver</button>
+      <button type="button" class="knapp stjerneknapp bare-krypto" id="s-aktiver" aria-pressed="false">☆ Aktiver</button>
     </div>
     <div class="filterrad" role="group" aria-label="Periode">
       <span class="filter-etikett">Periode</span>
@@ -199,7 +208,7 @@
       <p class="under" id="s-graf-under"></p>
       <div id="graf-s-verdi"></div>
     </div>
-    <div class="kort" id="s-spol-kort" hidden>
+    <div class="kort bare-krypto" id="s-spol-kort" hidden>
       <div class="kort-hode">
         <h2>Spol gjennom tiden</h2>
         <div class="segment" id="s-spol-mynt" role="group" aria-label="Velg mynt"></div>
@@ -284,7 +293,7 @@
       <h2>Slik handler strategien</h2>
       <div class="tekst" id="s-forklaring"></div>
       <details class="graf-tabell"><summary>Alle innstillingene</summary><div class="tabell-ramme"><table class="tabell" id="tab-s-param"></table></div></details>
-      <p class="knapperad"><a class="knapp liten" id="s-test-lenke" href="#test">Test med dine mynter og egne innstillinger</a></p>
+      <p class="knapperad bare-krypto"><a class="knapp liten" id="s-test-lenke" href="#test">Test med dine mynter og egne innstillinger</a></p>
     </div>
   </section>
 
@@ -447,12 +456,12 @@
   </section>
 </main>
 
-<footer class="bunn">
+<footer class="bunn" id="bunn-tekst">
   Kurser fra Binance sitt åpne API. Papirhandel med fiktive penger, ikke investeringsråd.
 </footer>
 
-<script src="js/motor.js?v=26"></script>
-<script src="js/graf.js?v=26"></script>
-<script src="js/dashbord.js?v=26"></script>
+<script src="js/motor.js?v=27"></script>
+<script src="js/graf.js?v=27"></script>
+<script src="js/dashbord.js?v=27"></script>
 </body>
 </html>

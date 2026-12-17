@@ -139,7 +139,7 @@ function tilDager(r, D, start0 = START) {
 // vekst: kontoens verdi rett før handelen delt på verdien ved start (1. januar 2018), så dashbordet kan regne ut kontoen
 // nøyaktig ved handelen og ikke bare ved starten av døgnet (kursen kan falle mye i løpet av et døgn).
 const HANDEL_KOLONNER = ['tid', 'mynt', 'side', 'pris', 'andel', 'resultatAndel', 'resultatPst', 'stopp', 'mal', 'grunn', 'short', 'vekst'];
-function tilHandler(r, syms, naa) {
+function tilHandler(r, syms, naa, grunnTekst) {
   const grunner = [], gi = {}, rader = [];
   const p = x => (x == null ? null : +(+x).toPrecision(6));
   for (const kj of Array.isArray(r) ? r : [r]) {
@@ -149,7 +149,7 @@ function tilHandler(r, syms, naa) {
     for (const h of hl) {
       while (k + 1 < kurve.length && kurve[k + 1][0] < h.tid) k++;
       const v = k >= 0 ? kurve[k][1] : kj.cfg.startkapital;
-      const g = h.grunn || '';
+      const g = grunnTekst ? grunnTekst(h.grunn || '') : h.grunn || '';
       if (!(g in gi)) { gi[g] = grunner.length; grunner.push(g); }
       rader.push([h.tid, syms.indexOf(h.symbol), h.side === 'kjop' ? 0 : 1, p(h.pris), +(h.verdi / v).toPrecision(4),
         h.resultat == null ? null : +(h.resultat / v).toPrecision(4), h.resultatPst == null ? null : +h.resultatPst.toFixed(4), p(h.stopp), p(h.mal), gi[g], h.short ? 1 : 0,
@@ -172,10 +172,15 @@ function aarListe(D) {
   return ut;
 }
 
+// valg (brukes av aksjer.js): mynter (i stedet for innstillingene), mappe (under datamappen, standard «historikk»),
+// hentRader (async, gir lysene når historikken skal regnes ut), lysMs (lengden på lysene i rader), intervaller,
+// alle (lysene strategiene ser på som marked), fyllRef (bruk forrige kurs i døgn uten handel), grunnTekst.
 async function kjor(mappe, valg = {}) {
   const ekte = M.medStandard(JSON.parse(fs.readFileSync(INNSTILLINGER, 'utf8')));
+  if (valg.mynter) ekte.mynter = valg.mynter.slice();
   const cfg = M.flett(M.utenNodstopp(ekte), { startkapital: KJORE_KAPITAL });
-  const ut = path.join(mappe, 'historikk');
+  const ut = path.join(mappe, valg.mappe || 'historikk');
+  const LYS = valg.lysMs || KVARTER;
   const aarFil = path.join(ut, 'aar.json');
   const naa = valg.naa || Date.now();
   if (!valg.tving) {
@@ -190,11 +195,11 @@ async function kjor(mappe, valg = {}) {
   const syms = cfg.mynter;
   const lysMappe = valg.lys || process.env.TRADING_LYS || path.join(os.homedir(), '.cache', 'skuff-trading-lys');
   fs.mkdirSync(lysMappe, { recursive: true });
-  const { lys: rader, hentet } = valg.rader ? { lys: valg.rader, hentet: 0 } : await hentAlleLys(lysMappe, syms, naa);
+  const { lys: rader, hentet } = valg.rader ? { lys: valg.rader, hentet: 0 } : valg.hentRader ? { lys: await valg.hentRader(), hentet: 0 } : await hentAlleLys(lysMappe, syms, naa);
   console.log(`Lys: ${syms.map(s => `${s} ${rader[s].length}`).join(', ')} (${hentet} nye hentet) på ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 
   // Siste hele døgn som alle myntene har lys for.
-  const sisteLys = Math.min(...syms.map(s => rader[s][rader[s].length - 1][0] + KVARTER));
+  const sisteLys = Math.min(...syms.map(s => rader[s][rader[s].length - 1][0] + LYS));
   const D = Math.floor((sisteLys - START) / DAG);
   if (D < 2) throw new Error('For lite data');
   const slutt = START + D * DAG;
@@ -207,9 +212,12 @@ async function kjor(mappe, valg = {}) {
   for (const s of syms) {
     const p = new Array(D + 1).fill(null);
     for (const [t, , , , c] of rader[s]) {
-      const k = Math.ceil((t + KVARTER - START) / DAG);
-      if (k >= 0 && k <= D && (t + KVARTER - START) % DAG === 0) p[k] = c;
+      const k = Math.ceil((t + LYS - START) / DAG);
+      if (k >= 0 && k <= D && (t + LYS - START) % DAG === 0) p[k] = c;
+      else if (valg.fyllRef && k < 0) p[0] = c;          // siste kurs før start (1. januar er børsene stengt)
     }
+    // Helger og helligdager (aksjene): forrige kurs gjelder til neste handelsdag.
+    if (valg.fyllRef) for (let k = 1; k <= D; k++) if (p[k] == null && p[k - 1] != null) p[k] = p[k - 1];
     // Døgnet før mynten fantes er null; åpningen av første lys brukes ved døgnskiftet den startet.
     ref[s] = p.map(x => (x == null ? null : +x.toPrecision(6)));
   }
@@ -220,7 +228,7 @@ async function kjor(mappe, valg = {}) {
   };
   const ider = valg.ider || M.strategiIder();
   const perMynt = {}, solo = {}, soloD = {};
-  for (const iv of M.INTERVALLER) {
+  for (const iv of valg.intervaller || M.INTERVALLER) {
     const liste = ider.filter(id => M.lagStrategi(id).intervall === iv);
     if (!liste.length) continue;
     const ivMs = M.INTERVALL_MS[iv];
@@ -230,10 +238,11 @@ async function kjor(mappe, valg = {}) {
     for (const id of liste) {
       const strat = M.lagStrategi(id, cfg.overstyr);
       const ind = {};
-      for (const s of syms) ind[s] = M.indikatorer(strat, data[s], s, data);
+      const alle = valg.alle ? valg.alle(data) : data;
+      for (const s of syms) ind[s] = M.indikatorer(strat, data[s], s, alle);
       const r = M.backtest(data, cfg, strat, { fra: START, til: slutt, filtre, ind });
       dager.s[id] = tilDager(r, D);
-      skrivJson(path.join(ut, 'handler', id + '.json'), tilHandler(r, syms, naa));
+      skrivJson(path.join(ut, 'handler', id + '.json'), tilHandler(r, syms, naa, valg.grunnTekst));
       perMynt[id] = myntAar(r, aarListe(D));
       // Hver mynt alene med sin egen konto, så dashbordet kan dele pengene likt på myntene man velger.
       const sStrat = M.soloStrategi(id, cfg.overstyr);
@@ -247,7 +256,7 @@ async function kjor(mappe, valg = {}) {
         for (const k of ['d', 'lo', 'n', 'w', 'f']) dt[k] = pakk(dt[k]);
         soloD[id][s] = dt;
       }
-      skrivJson(path.join(ut, 'handler-solo', id + '.json'), tilHandler(soloKjor, syms, naa));
+      skrivJson(path.join(ut, 'handler-solo', id + '.json'), tilHandler(soloKjor, syms, naa, valg.grunnTekst));
     }
     console.log(`${iv}: ${liste.length} strategier på ${((Date.now() - t1) / 1000).toFixed(0)} s`);
   }
