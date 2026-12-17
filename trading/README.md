@@ -1,8 +1,8 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for 7 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 52 strategier (24 typer på 15-minutters,
+En dagshandel-bot for 7 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 53 strategier (24 typer på 15-minutters,
 1-times og 4-timers lys og to typer bare på 4-timers lys, minus de 33 som tapte penger hvert år siden 2018, pluss våre
-egne v1–v5, v1.1, v1.2, v2.1, v2.2, v3.2 og v4.2, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+egne v1–v6, v1.1, v1.2, v2.1, v2.2, v3.2 og v4.2, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
 90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
@@ -190,7 +190,7 @@ ved starten av en periode, er med. Derfor kan et år avvike noen prosentpoeng fr
 Mynter som kom på Binance senere (XRP mai 2018, og for eksempel SOL, AVAX og DOT i 2020), handles fra de kom. Kjøp og
 hold for en periode er snittet av myntene som fantes ved starten av perioden.
 
-Hele kjøringen (52 strategier, hver mynt alene og åtte utvalg med egen felles konto) tar ca. to minutter. Den ble tre til
+Hele kjøringen (53 strategier, hver mynt alene og åtte utvalg med egen felles konto) tar ca. to minutter. Den ble tre til
 elleve ganger raskere 17. desember 2026 uten at tallene endret seg: strategiene skriver en statustekst med kursen for
 hvert lys, og `prisTekst()` laget et nytt tallformat hver gang (over halvparten av tiden). Nå lages formatet én gang,
 `osloDato()` husker datoen til døgnet skifter, og `backtest()` finner lyset for hvert tidspunkt med en peker per mynt
@@ -483,6 +483,62 @@ Eieren ba om en versjon som også tjener på fall: å låne krypto og selge den 
   var dårligere enn v2. Short tjener i lange fall og taper i sidelengs marked med falske brudd ned. Fallene underveis
   er større enn for v2. Lang-siden er v2, som var sett i hele perioden før, så prøven er bare ærlig for short-siden.
 - Forsiktig: tapet på en short har ikke noe tak hvis kursen hopper over stoppen, og renten er et anslag.
+
+### v6: tidligere inn, ut med Bitcoin (`egen-v6-4h`, 17. desember 2026)
+
+Eieren ba om en smartere strategi enn v1.2 som slår den de siste 4 og 6 årene, og om at den bare skal kjøpe (ingen
+lån og ingen short).
+
+- **Reglene.** v1.2 med tre endringer, ellers likt (100-lystopp inn, 40-lysbunn ut, Bitcoin over EMA 600, lik del av
+  kontoen, ingen tidsgrense):
+  1. *Tidligere inn* (`innAtr: 1`): kjøper når kursen lukker høyst 1 × ATR under 100-lystoppen, ikke først over den.
+  2. *Bredere stopp* (`stoppAtr: 3`, v1.2 har 2): færre handler stoppes ut av vanlige svingninger. Siste 6 år endte
+     217 av 329 handler i v1.2 med stopp-tap, mot 117 av 337 i v6, og andelen vinnere gikk fra 28 % til 40 %.
+  3. *Ut med Bitcoin* (`btcUt: 400`): selger alt når Bitcoin lukker under EMA 400 (ca. 67 døgn), og kjøper ikke før
+     Bitcoin er over igjen. v1.2 lar bare være å kjøpe når Bitcoin er under EMA 600.
+- **Metoden.** Målet var siste 4 og 6 år med våre 7 mynter, så den perioden er brukt til å velge. For ikke å velge støy
+  ble hver idé også målt på to ting som ikke var målet: 2018–2020 for de samme myntene, og 17 andre mynter (LTC, TRX,
+  DOGE, BCH, DOT, AVAX, XLM, ETC, ATOM, UNI, NEAR, AAVE, ALGO, VET, HBAR, FIL, NEO). I tillegg til sluttsummene, som
+  styres av noen få kjempehandler (SOL i 2021), ble hver mynt og hvert kalenderår sammenlignet parvis («mynt-år»).
+  En endring ble bare tatt med når den hjalp i begge gruppene og nabotallene ga omtrent det samme.
+- **Det som ble prøvd** (rundt 300 varianter): lengdene for topp, bunn og Bitcoin-linjen; filtre på egen trend, momentum,
+  markedsbredde, ADX, volum, rolig marked før utbruddet og relativ styrke mot Bitcoin; utganger med EMA, lysekrone,
+  glidende stopp, gevinstsikring, tidsgrense og «døde» handler; gjeninngang etter stopp; bekreftelse av utbruddet; kjøp av
+  fall i opptrend; short; færre plasser enn mynter i kontoen; døgnlys og timelys. Short, kjøp av fall, glidende stopp og
+  de fleste filtrene gjorde det verre. Færre plasser ga sprikende resultater fra tall til tall. Døgnlys var dårligere og
+  timelys omtrent likt. Bare de tre endringene over holdt i begge myntgruppene.
+- **Resultat** (historikken per 17. desember 2026, slik dashbordet viser det; største fall i parentes):
+
+  | | Siste 2 år | Siste 4 år | Siste 6 år | Siden 2018 |
+  |---|---|---|---|---|
+  | v6, 7 mynter i én konto | −5 % (24 %) | **+325 %** (24 %) | **+4 062 %** (24 %) | +12 190 % (24 %) |
+  | v1.2, 7 mynter i én konto | −10 % (23 %) | +171 % (24 %) | +1 806 % (24 %) | +3 305 % (25 %) |
+  | v6, BTC/ETH/XRP/BNB i én konto | −7 % | **+264 %** | **+1 687 %** | +4 355 % |
+  | v1.2, BTC/ETH/XRP/BNB i én konto | −8 % | +138 % | +979 % | +1 754 % |
+  | v6, 1 000 USD delt likt på 7 | −2 % | **+262 %** | **+4 261 %** | +7 124 % |
+  | v1.2, 1 000 USD delt likt på 7 | −6 % | +127 % | +3 118 % | +3 001 % |
+
+  Hver mynt for seg, siste 4 år og siste 6 år (v6 mot v1.2): BTC +261 % mot +111 % og +525 % mot +229 %; ETH +199 % mot
+  +154 % og +1 220 % mot +1 215 %; XRP +405 % mot +138 % og +1 664 % mot +199 %; BNB +66 % mot −7 % og +1 870 % mot
+  +545 %; SOL +427 % mot +298 % og +18 469 % mot +16 808 %; ADA +310 % mot +167 % og +5 612 % mot +2 894 %; LINK +169 %
+  mot +25 % og +469 % mot −66 %. Alle de åtte utvalgene med egen felles konto er også bedre i begge periodene.
+  År for år (7 mynter, v6 mot v1.2): 2018 −5 % mot −13 %, 2019 +51 % mot +18 %, 2020 +122 % mot +82 %, 2021 +845 % mot
+  +577 %, 2022 −3 % mot 0 %, 2023 +91 % mot +45 %, 2024 +109 % mot +86 %, 2025 +8 % mot 0 %, 2026 −1 % mot 0 %.
+- **Kontroll.** 2018–2020: +216 % (største fall 23 %) mot +85 % (25 %). De 17 kontrollmyntene, hver for seg: bedre
+  for 14 siste 6 år og 10 siste 4 år (geometrisk snitt +643 % mot +239 % og +82 % mot +47 %). Mynt-år parvis 2021–2026: i snitt
+  ca. 18 % mer vekst per mynt og år for våre 7 (26 bedre, 16 dårligere) og ca. 14 % for de 17 (58 bedre, 44 dårligere).
+- **Robusthet.** 27 nabovarianter (kjøp 0,5–1,5 × ATR under toppen, stopp 3–5 × ATR, Bitcoin-linje 300–400) ga
+  +295 % til +362 % siste 4 år og +2 492 % til +4 451 % siste 6 år: alle slo v1.2 for våre mynter på hvert mål (felles
+  konto og delt likt, 7 og 4 mynter, 4 og 6 år), og 24 av 27 også for alle kontrollgruppene. Med
+  4-timerslys som starter 1, 2 eller 3 timer senere: +248 % til +350 % og +2 986 % til +4 146 %, mens v1.2 selv svingte
+  mellom +999 % og +1 806 % siste 6 år, så v1.2 sitt tall er den heldigste av de fire. Med dobbelt gebyr og fem ganger
+  kursglidning: +267 % og +3 327 % mot +129 % og +1 437 %. Alle rullerende perioder på 2, 4 og 6 år (slutt hver måned)
+  var bedre enn v1.2 i felles konto.
+- **Forbehold.** Dette er overtilpasning i den forstand at hele 2018–2026 var sett, og at strategien er valgt nettopp
+  fordi den slo v1.2 i denne perioden. Kontrollmyntene ble brukt som sjekk underveis, så heller ikke de er en ren prøve.
+  Tallet som ble valgt, ligger litt over naboene sine, så forvent mindre forskjell framover. Siste 2 år er både v6 og
+  v1.2 i minus, og v6 var litt dårligere i 2022 og 2026. Nesten hele gevinsten kommer fra noen få lange oppturer
+  (2020–2021 og 2023–2024). Bare papirhandelen fra 17. desember 2026 er en ærlig test.
 
 ## Kjøre lokalt
 

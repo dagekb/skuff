@@ -90,9 +90,9 @@ function kunstigeLys(n, ivMs, frø = 7) {
 
 test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne, med overstyring', () => {
   const ider = M.strategiIder();
-  // 85 i alt (med v1.1, v1.2, v2.1, v2.2, v3.2, v4.2 og v5), minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
+  // 86 i alt (med v1.1, v1.2, v2.1, v2.2, v3.2, v4.2, v5 og v6), minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
   assert.strictEqual(M.FJERNET.size, 33);
-  assert.strictEqual(ider.length, 85 - 33);
+  assert.strictEqual(ider.length, 86 - 33);
   assert.strictEqual(new Set(ider).size, ider.length);
   assert.ok(ider.includes('gullkors-4h') && !ider.includes('gullkors-1h') && ider.includes('ichimoku-4h'));
   assert.ok(!ider.includes('ichimoku-15m') && !ider.some(id => id.startsWith('rsi2-')) && ider.includes('myntkast-4h'));
@@ -483,6 +483,54 @@ test('short i backtest: tjener på fall, og v5 shorter bare når Bitcoin er i ne
   const uten = M.backtest({ TESTUSDT: lys }, { mynter: ['TESTUSDT'], overstyr: { 'egen-v5-4h': { shortPaa: 0 } } }, M.lagStrategi('egen-v5-4h', { 'egen-v5-4h': { shortPaa: 0 } }), { alle: { TESTUSDT: lys, BTCUSDT: lys }, filtre: { TESTUSDT: { steg: 0, minVerdi: 1e-9 } } });
   assert.ok(uten.handler.every(h => !h.short));
   assert.ok(r.stat.avkastning > uten.stat.avkastning);
+});
+
+test('egen v6: kjøper nær toppen, selger når Bitcoin faller under salgslinjen, og shorter aldri', () => {
+  const st = M.lagStrategi('egen-v6-4h'), p = st.param;
+  assert.ok(M.strategiIder().includes('egen-v6-4h') && M.lagStrategi('egen-v6-1h') === null);
+  assert.deepStrictEqual([p.innLengde, p.innAtr, p.utLengde, p.btcLengde, p.btcUt, p.stoppAtr, p.maksTimer, p.likDel], [100, 1, 40, 600, 400, 3, 0, 1]);
+  // Lik del av kontoen, som v1.2.
+  const r5 = M.risikoFor(M.medStandard({}), st, 5).risiko;
+  assert.ok(r5.maksAndelPerMynt === 0.2 && r5.maksPosisjoner === 5 && r5.kontantReserve === 0);
+  const iv = st.ivMs, n = 1500;
+  const lag = (f, sving) => Array.from({ length: n }, (_, i) => { const c = f(i); return { t: i * iv, o: c, h: c * (1 + sving), l: c * (1 - sving), c, v: 100, tSlutt: (i + 1) * iv - 1 }; });
+  // Mynten: stiger til lys 1000, ligger så flatt rett under toppen (innen 1 × ATR), og faller fra lys 1300.
+  const mynt = lag(i => (i < 1000 ? 100 * Math.pow(1.001, i) : i < 1300 ? 100 * Math.pow(1.001, 1000) * 0.995 : 100 * Math.pow(1.001, 1000) * 0.995 * Math.pow(0.998, i - 1300)), 0.01);
+  // Bitcoin: stiger hele veien. I «dykk» faller den 20 % fra lys 1100: under EMA 400, men fortsatt over EMA 600.
+  const btcOpp = lag(i => 50000 * Math.pow(1.001, i), 0.005);
+  const I = M.indikatorer(st, mynt, 'TESTUSDT', { TESTUSDT: mynt, BTCUSDT: btcOpp });
+  const cfg1 = M.medStandard({});
+  // Flatt rett under toppen: v6 kjøper («Nær …»), v1.2 gjør det ikke (venter på ny topp).
+  const s6 = M.signalInn(st, mynt, I, 1050, cfg1);
+  assert.ok(s6.kjop && /Nær 100-lystoppen/.test(s6.grunn), JSON.stringify(s6));
+  const v12 = M.lagStrategi('egen-v1-2-4h');
+  assert.ok(!M.signalInn(v12, mynt, M.indikatorer(v12, mynt, 'TESTUSDT', { TESTUSDT: mynt, BTCUSDT: btcOpp }), 1050, cfg1).kjop);
+  // Mer enn 1 × ATR under toppen: ingen kjøp.
+  assert.ok(!M.signalInn(st, mynt, I, 1400, cfg1).kjop);
+  // Bitcoin under salgslinjen (EMA 400) men over trendlinjen (EMA 600): ingen kjøp, og åpne handler selges.
+  const btcDykk = lag(i => 50000 * Math.pow(1.001, Math.min(i, 1100)) * (i > 1100 ? Math.pow(0.99, Math.min(i - 1100, 22)) : 1), 0.005);
+  const Id = M.indikatorer(st, mynt, 'TESTUSDT', { TESTUSDT: mynt, BTCUSDT: btcDykk });
+  const svak = Id.btcSvak.findIndex((v, i) => v && Id.btcOk[i]);
+  assert.ok(svak > 1100, 'fant ikke et lys der Bitcoin er under EMA 400 og over EMA 600');
+  assert.ok(!M.signalInn(st, mynt, Id, svak, cfg1).kjop && /salgslinjen/.test(M.signalInn(st, mynt, Id, svak, cfg1).status));
+  assert.strictEqual(M.FAMILIER['egen-v6'].ut({ inngang: 1 }, mynt, Id, svak, p), 'Bitcoin under EMA 400');
+  assert.strictEqual(M.FAMILIER['egen-v6'].ut({ inngang: 1 }, mynt, I, 1050, p), null);
+  // Uten Bitcoin-data kjøper den aldri.
+  assert.ok(!M.signalInn(st, mynt, M.indikatorer(st, mynt, 'TESTUSDT', { TESTUSDT: mynt }), 1050, cfg1).kjop);
+  // Bare kjøp: aldri short eller lån, heller ikke når Bitcoin og mynten faller lenge.
+  const fall = lag(i => (i < 700 ? 100 * Math.pow(1.001, i) : 100 * Math.pow(1.001, 700) * Math.pow(0.999, i - 700)), 0.01);
+  for (const [data, btc] of [[mynt, btcDykk], [fall, fall]]) {
+    const bt = M.backtest({ TESTUSDT: data }, { mynter: ['TESTUSDT'] }, st, { alle: { TESTUSDT: data, BTCUSDT: btc }, filtre: { TESTUSDT: { steg: 0, minVerdi: 1e-9 } } });
+    assert.ok(bt.handler.length > 0 && bt.handler.every(h => !h.short), 'v6 skal aldri shorte');
+    assert.ok(bt.handler.filter(h => h.side === 'selg').some(h => /Bitcoin under EMA 400|Under 40-lysbunnen|Stopp-tap/.test(h.grunn)));
+  }
+  const dykk = M.backtest({ TESTUSDT: mynt }, { mynter: ['TESTUSDT'] }, st, { alle: { TESTUSDT: mynt, BTCUSDT: btcDykk }, filtre: { TESTUSDT: { steg: 0, minVerdi: 1e-9 } } });
+  assert.ok(dykk.handler.some(h => h.side === 'selg' && h.grunn === 'Bitcoin under EMA 400'), 'solgte ikke da Bitcoin falt under salgslinjen');
+  // Forklaringen sier at tallene ikke er en ærlig prøve, og for aksjene tas kryptotallene ut.
+  const f = M.forklaring(st).join(' ');
+  assert.ok(/hele 2018–2026 sett/.test(f) && /Stopp-tap 3,0 × ATR/.test(f) && /ingen ærlig prøve/.test(f) && /shorter aldri/.test(f), f);
+  const fd = M.forklaring(M.lagStrategi('egen-v6-1d')).join(' ');
+  assert.ok(fd.includes('S&P 500') && !/\+\d[\d  ]* %/.test(fd), fd);
 });
 
 test('aksjene: døgnlys, egne id-er og ingen blanding med kryptostrategiene', () => {

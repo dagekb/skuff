@@ -1014,6 +1014,8 @@
   // v2.2, v3.2 og v4.2 (eieren ba om dem 17. desember 2026): som v1.2, lik del av kontoen per mynt i stedet for
   // størrelse etter stoppen. v2.2 bygger på v2.1 (uten tidsgrense), slik v1.2 bygger på v1.1. v3.2 og v4.2 bygger på v3 og
   // v4 med deres egne regler, også tidsgrensen (det finnes ingen v3.1 eller v4.1). Laget etter at hele 2018–2026 var sett.
+  const V6_TEKST_FORSKNING = 'Utviklet 17. desember 2026 med hele 2018–2026 sett, for å slå v1.2 de siste 4 og 6 årene. Rundt 300 varianter ble prøvd. Bare de tre endringene her hjalp både på våre 7 mynter og på 17 andre mynter som bare ble brukt som kontroll. Filtre på volum, ADX og relativ styrke, glidende stopp, kjøp av fall, short, døgnlys og timelys hjalp ikke eller gjorde det verre.';
+  const V6_TEKST_RESULTAT = 'Laget etter at hele perioden var sett, og valgt fordi den slo v1.2, så tallene er ingen ærlig prøve. I historikken per 17. desember 2026, med 7 mynter i én konto: siste 4 år +325 % (største fall 24 %) mot +171 % (24 %) for v1.2, og siste 6 år +4 062 % (24 %) mot +1 806 % (24 %). Med bare BTC, ETH, XRP og BNB: +264 % og +1 687 % mot +138 % og +979 %. Hver mynt for seg var den bedre for alle 7 i begge periodene (ETH siste 6 år bare så vidt: +1 220 % mot +1 215 %). På 17 andre mynter var den bedre for 14 siste 6 år og 10 siste 4 år. Siste 2 år er begge i minus (−5 % mot −10 %), og i 2022 og 2026 var v6 litt dårligere (−3 % og −1 % mot 0 %). 27 nabovarianter (andre tall for de tre endringene) ga +295 % til +362 % siste 4 år og +2 492 % til +4 451 % siste 6 år, så valget hviler ikke på ett heldig tall. Forvent likevel mindre forskjell framover: bare papirhandelen fra nå av er en ærlig test.';
   const LIKDEL_TEKST = 'Hvert kjøp bruker en lik del av hele kontoen: verdien delt på antall mynter (med 7 mynter 1/7, med bare én mynt hele kontoen). Alle myntene kan eies samtidig, og ingen penger holdes igjen som reserve.';
   const utenRisiko = l => !/^(Risikerer|Utviklet|Prøvd|Laget for|Gevinstlås)/.test(l);
   function likDelFamilie(base, navn, kort, tekster, ekstraParam) {
@@ -1033,6 +1035,50 @@
     'Vår egen, versjon 4.2: som v4 (gevinstlås og tapsgrense for året), men hvert kjøp bruker kontoen delt likt på myntene.',
     p => [`Gevinstlås: når året er ${tall(p.aarsLaas * 100, 0)} % i pluss, kjøper den bare for ${tall(p.laasRisiko * 100, 0)} % av den like delen resten av året.`,
       'Ellers som v4, med samme stopp og tidsgrense.', 'Med 7 mynter i én konto: 2018–2023 +344 % (største fall 18 %) mot +755 % (16 %) for v4, og 2024–i dag +18 % (17 %) mot +26 % (17 %). Med bare BTC, ETH, XRP og BNB: 2018–2023 +118 % (22 %) mot +341 % (14 %), og 2024–i dag +43 % (11 %) mot +44 % (13 %). Hver mynt for seg (de fire): 2018–2023 +226 % (19 %) mot +57 % (5 %), og siste 6 år +88 % (18 %) mot +63 % (6 %). Laget etter at hele 2018–2026 var sett, så det er ingen ærlig prøve.']);
+
+  // v6 (eieren ba 17. desember 2026 om en strategi som slår v1.2 de siste 4 og 6 årene): v1.2 med tre endringer som
+  // alle hjalp både på våre 7 mynter og på 17 kontrollmynter: kjøper alt når kursen er nær toppen (innAtr × ATR under),
+  // bredere stopp, og selger når Bitcoin lukker under et raskere snitt (btcUt). Forsket fram med hele 2018–2026 sett,
+  // så tallene er ingen ærlig prøve. Se «v6» i trading/README.md.
+  FAMILIER['egen-v6'] = {
+    navn: 'Egen v6: tidligere inn, ut med Bitcoin', type: 'Egen', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000, marked: true,
+    kort: 'Vår egen, versjon 6: som v1.2, men kjøper allerede når kursen er nær toppen, har bredere stopp og selger når Bitcoin faller under sitt raskere snitt.',
+    param: { innLengde: 100, innAtr: 1, utLengde: 40, btcLengde: 600, btcUt: 400, stoppAtr: 3, maksTimer: 0, likDel: 1, maksAndelPerMynt: 1 },
+    ind(L, p, c, ctx) {
+      const btc = ctx && ctx.alle && ctx.alle.BTCUSDT, n = L.length;
+      // btcOk: Bitcoin over trendlinjen (kjøp tillatt). btcSvak: Bitcoin under salgslinjen (selg, og ingen nye kjøp).
+      const btcOk = new Array(n).fill(null), btcSvak = new Array(n).fill(null);
+      if (btc && btc.length) {
+        const bc = btc.map(x => x.c), e = ema(bc, p.btcLengde), e2 = ema(bc, p.btcUt), ok = new Map(), svak = new Map();
+        btc.forEach((x, i) => { if (e[i] != null) ok.set(x.t, x.c > e[i]); if (e2[i] != null) svak.set(x.t, x.c < e2[i]); });
+        L.forEach((x, i) => { const a = ok.get(x.t), b = svak.get(x.t); btcOk[i] = a == null ? null : a; btcSvak[i] = b == null ? null : b; });
+      }
+      return { topp: hoyesteFor(L.map(x => x.h), p.innLengde), bunn: lavesteFor(L.map(x => x.l), p.utLengde), btcOk, btcSvak };
+    },
+    inn(L, I, i, p) {
+      if (I.topp[i] == null) return null;
+      if (I.btcOk[i] == null) return { status: `Venter på nok data om Bitcoin (trendlinje over ${p.btcLengde} lys).` };
+      if (!I.btcOk[i]) return { status: `Bitcoin er under trendlinjen (EMA ${p.btcLengde}), så ingen kjøp nå.` };
+      if (I.btcSvak[i]) return { status: `Bitcoin er under salgslinjen (EMA ${p.btcUt}), så ingen kjøp nå.` };
+      const c = L[i].c, grense = I.topp[i] - p.innAtr * (I.atr[i] || 0);
+      if (c > I.topp[i]) return { kjop: true, grunn: `Ny ${p.innLengde}-lystopp, Bitcoin i opptrend` };
+      if (c > grense) return { kjop: true, grunn: `Nær ${p.innLengde}-lystoppen, Bitcoin i opptrend` };
+      return { status: `Bitcoin er i opptrend. Venter på lukking over ${prisTekst(grense)} (${tall(p.innAtr, 1)} × ATR under toppen de siste ${p.innLengde} lysene).` };
+    },
+    ut(pos, L, I, i, p) {
+      if (I.btcSvak[i]) return `Bitcoin under EMA ${p.btcUt}`;
+      return I.bunn[i] != null && L[i].c < I.bunn[i] ? `Under ${p.utLengde}-lysbunnen` : null;
+    },
+    forklaring: p => [
+      `Kjøper når kursen lukker høyst ${tall(p.innAtr, 1)} × ATR under toppen de siste ${p.innLengde} lysene (ca. ${Math.round(p.innLengde / 6)} døgn), altså litt før selve utbruddet. ATR er hvor mye kursen pleier å svinge per lys. v1.2 venter til kursen er over toppen.`,
+      `Men bare når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}, ca. ${Math.round(p.btcLengde / 6)} døgn) og over salgslinjen under.`,
+      `Selger når kursen lukker under bunnen de siste ${p.utLengde} lysene, og selger alt når Bitcoin lukker under sin salgslinje (EMA ${p.btcUt}, ca. ${Math.round(p.btcUt / 6)} døgn). v1.2 selger ikke når Bitcoin snur, den bare lar være å kjøpe.`,
+      'Bare kjøp: den låner aldri og shorter aldri. Når Bitcoin er i nedtrend, står pengene i USDT.',
+      LIKDEL_TEKST + ' Ingen tidsgrense, som v1.2.',
+      V6_TEKST_FORSKNING,
+      V6_TEKST_RESULTAT
+    ]
+  };
 
   // Tatt ut 13. desember 2026 (eieren ba om det): tapte penger i hvert eneste år 2018–2026 i historikken.
   // De kjøres ikke lenger av boten eller i backtestene, men kan fortsatt prøves under «Test strategi».
@@ -1846,7 +1892,7 @@
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 29,
+    VERSJON: 30,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg, simulerShort, simulerDekk, lukkFyll,
     nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente,
