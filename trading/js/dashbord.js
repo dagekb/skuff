@@ -39,7 +39,7 @@
   }
   const NAVN = {
     BTC: 'Bitcoin', ETH: 'Ethereum', XRP: 'XRP', BNB: 'BNB', SOL: 'Solana', ETC: 'Ethereum Classic', ADA: 'Cardano', DOGE: 'Dogecoin',
-    LTC: 'Litecoin', TRX: 'Tron', LINK: 'Chainlink', AVAX: 'Avalanche', DOT: 'Polkadot', BCH: 'Bitcoin Cash', XLM: 'Stellar'
+    LTC: 'Litecoin', TRX: 'Tron', LINK: 'Chainlink', NEXO: 'Nexo', AVAX: 'Avalanche', DOT: 'Polkadot', BCH: 'Bitcoin Cash', XLM: 'Stellar'
   };
   const SELV_NOKKEL = 'trading-selv';
   const AKTIVE_NOKKEL = 'trading-aktive';
@@ -435,14 +435,14 @@
     return S.dagerLaster;
   }
   // Handlene fra historikken for strategien: den felles kontoen (eller utvalget), eller hver mynt alene (solo).
-  // For utvalgene er handlene lagret bare for våre egne strategier; da gir den null for de andre.
-  // Det samme gjelder med lån.
+  // For utvalgene er handlene lagret bare for våre egne strategier på 4-timerslys (M.handlerOveralt); da gir den null
+  // for de andre. Det samme gjelder med lån.
   function lastHandlerH(id, solo) {
-    if (LAAN && M.lagStrategi(id).type !== 'Egen') return Promise.resolve(null);
+    if (LAAN && !M.handlerOveralt(M.lagStrategi(id))) return Promise.resolve(null);
     if (solo) return lastFil('hs-' + id, `${hist()}handler-solo/${id}.json`, 3600000);
     const S = sett();
     if (S === G.hoved) return lastFil('hh-' + id, `${hist()}handler/${id}.json`, 3600000);
-    if (M.lagStrategi(id).type !== 'Egen') return Promise.resolve(null);
+    if (!M.handlerOveralt(M.lagStrategi(id))) return Promise.resolve(null);
     return lastFil(`hu-${S.mappe}-${id}`, `${S.sti}handler/${id}.json`, 3600000);
   }
 
@@ -2086,8 +2086,8 @@
     $('#s-bev-aar').textContent = ''; $('#s-bev-vis').textContent = ''; $('#s-bev-fliser').textContent = '';
     $('#s-bev-flere').hidden = true;
     tabell($('#tab-s-bev'), [{ navn: 'Bevegelser', verdi: () => '' }], [], LAAN
-      ? 'Med lån er handlene lagret bare for våre egne strategier (egen-v…). Sett «Lån» til «Av» for å se bevegelsene for denne strategien.'
-      : `For den felles kontoen med bare ${dineTekst().replace(/^D/, 'd')} er handlene lagret bare for våre egne strategier (egen-v…). Kryss av alle myntene for å se bevegelsene for denne strategien.`);
+      ? `Med lån er handlene lagret bare for våre egne strategier på ${ANNET ? 'døgnlys' : '4-timerslys'}. Sett «Lån» til «Av» for å se bevegelsene for denne strategien.`
+      : `For den felles kontoen med bare ${dineTekst().replace(/^D/, 'd')} er handlene lagret bare for våre egne strategier på ${ANNET ? 'døgnlys' : '4-timerslys'}. Kryss av alle ${ANNET ? '' : 'myntene '}for å se bevegelsene for denne strategien.`);
     $('#s-bev-under').textContent = '';
   }
   function bevRader(F, H, HS, id, syms, a, b) {
@@ -2771,8 +2771,9 @@
     const p = t => b.append(el('p', null, t));
     const ul = linjer => { const u = el('ul'); for (const l of linjer) u.append(el('li', null, l)); b.append(u); };
     p(`Boten handler ${mynter().map(basis).join(', ')} mot USDT på spotmarkedet til Binance (ingen belåning, ingen shorting). ` +
-      `Det finnes ${ider().length} strategier: ${Object.keys(M.FAMILIER).filter(k => !M.FAMILIER[k].intervaller).length} typer på 15-minutters, 1-times og 4-timers lys, ` +
-      `${Object.values(M.FAMILIER).filter(f => f.intervaller && f.type !== 'Egen').map(f => f.navn).join(' og ')} på 4-timers lys, og våre egne (${Object.values(M.FAMILIER).filter(f => f.type === 'Egen').map(f => f.navn).join(', ')}). ` +
+      `Det finnes ${ider().length} strategier: ${Object.values(M.FAMILIER).filter(f => !f.intervaller && f.type !== 'Egen').length} typer på 15-minutters, 1-times og 4-timers lys, ` +
+      `${Object.values(M.FAMILIER).filter(f => f.intervaller && f.type !== 'Egen').map(f => f.navn).join(' og ')} på 4-timers lys, og våre egne (${Object.values(M.FAMILIER).filter(f => f.type === 'Egen').map(f => f.navn).join(', ')}) på alle tre lyslengdene. ` +
+      'Våre egne er laget og prøvd på 4-timers lys. På 15 minutter og 1 time brukes de samme reglene med like mange lys, uten at de er tilpasset. ' +
       `${M.FJERNET ? M.FJERNET.size : 33} strategier som tapte penger i hvert eneste år siden 2018, er tatt ut (mest de på 15-minutters lys). De kan fortsatt prøves under «Test strategi».`);
     b.append(el('h3', null, 'Papirhandel og backtest'));
     ul([
@@ -2863,7 +2864,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 31;
+  const MOTOR_VERSJON = 32;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');

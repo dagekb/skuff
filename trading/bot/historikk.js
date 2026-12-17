@@ -226,8 +226,17 @@ async function kjor(mappe, valg = {}) {
   const syms = cfg.mynter;
   const lysMappe = valg.lys || process.env.TRADING_LYS || path.join(os.homedir(), '.cache', 'skuff-trading-lys');
   fs.mkdirSync(lysMappe, { recursive: true });
-  const { lys: rader, hentet } = valg.rader ? { lys: valg.rader, hentet: 0 } : valg.hentRader ? { lys: await valg.hentRader(), hentet: 0 } : await hentAlleLys(lysMappe, syms, naa);
+  let { lys: rader, hentet } = valg.rader ? { lys: valg.rader, hentet: 0 } : valg.hentRader ? { lys: await valg.hentRader(), hentet: 0 } : await hentAlleLys(lysMappe, syms, naa);
   console.log(`Lys: ${syms.map(s => `${s} ${rader[s].length}`).join(', ')} (${hentet} nye hentet) på ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+
+  // Lånenivåene: samme kjøring en gang til per nivå, med de samme lysene og det samme tidsstempelet. Fra
+  // kommandolinjen går de i egne prosesser, startet nå, så de regner samtidig med denne (lysene ligger i hurtiglageret).
+  let barnSvar = null;
+  const t3 = Date.now();
+  if (!laan) {
+    for (const f of fs.existsSync(ut) ? fs.readdirSync(ut) : []) if (/^laan-\d+$/.test(f) && !nivaaer.includes(+f.slice(5))) fs.rmSync(path.join(ut, f), { recursive: true, force: true });
+    if (valg.barn && nivaaer.length) barnSvar = Promise.allSettled(nivaaer.map(n => barn(mappe, n, naa, lysMappe)));
+  }
 
   // Siste hele døgn som alle myntene har lys for.
   const sisteLys = Math.min(...syms.map(s => rader[s][rader[s].length - 1][0] + LYS));
@@ -265,21 +274,30 @@ async function kjor(mappe, valg = {}) {
   const sett = utvalgFor(syms, valg.utvalg).map(u => ({ ...u, ut: path.join(ut, 'utvalg', u.mappe) }));
   fs.rmSync(path.join(ut, 'utvalg'), { recursive: true, force: true });
   const forste = Object.fromEntries(syms.map(s => [s, rader[s][0][0]]));
-  const uArg = { rader, syms, cfg, ekte, ider, intervaller: valg.intervaller || M.INTERVALLER, slutt, D, naa, ref, forste, laan };
-  // Med lån lagres handlene bare for våre egne strategier.
-  const medHandler = strat => !laan || strat.type === 'Egen';
+  const uArg = { syms, cfg, ekte, ider, slutt, D, naa, ref, forste, laan };
+  // Med lån lagres handlene bare for våre egne strategier (på 4-timerslys, se M.handlerOveralt).
+  const medHandler = strat => !laan || M.handlerOveralt(strat);
+  const uReg = sett.length ? utvalgRegner({ ...uArg, sett, grunnTekst: valg.grunnTekst }) : null;
+  let utvalgMs = 0;
   if (laan) for (const m of ['handler', 'handler-solo']) fs.rmSync(path.join(ut, m), { recursive: true, force: true });
-  for (const iv of valg.intervaller || M.INTERVALLER) {
+  // Lysene for alle intervallene lages først. Da kan radene slippes (de tar like mye minne som 15-minutterslysene),
+  // med mindre lånenivåene skal regnes ut i denne prosessen etterpå. Hvert intervall slippes når det er ferdig.
+  const intervaller = (valg.intervaller || M.INTERVALLER).filter(iv => ider.some(id => M.lagStrategi(id).intervall === iv));
+  const dataFor = Object.fromEntries(intervaller.map(iv => [iv, lagData(rader, syms, iv, slutt)]));
+  if (laan || valg.barn || !nivaaer.length) rader = null;
+  for (const iv of intervaller) {
     const liste = ider.filter(id => M.lagStrategi(id).intervall === iv);
-    if (!liste.length) continue;
-    const data = lagData(rader, syms, iv, slutt);
+    const data = dataFor[iv];
+    dataFor[iv] = null;
     const t1 = Date.now();
     for (const id of liste) {
       const strat = M.lagStrategi(id, cfg.overstyr);
       const ind = {};
       const alle = valg.alle ? valg.alle(data) : data;
       for (const s of syms) ind[s] = M.indikatorer(strat, data[s], s, alle);
-      const r = M.backtest(data, cfg, strat, { fra: START, til: slutt, filtre, ind });
+      // Kjøpssignalene avhenger ikke av kontoen, så de regnes ut én gang og brukes i alle kjøringene av strategien.
+      const signaler = {};
+      const r = M.backtest(data, cfg, strat, { fra: START, til: slutt, filtre, ind, signaler });
       dager.s[id] = tilDager(r, D);
       if (medHandler(strat)) skrivJson(path.join(ut, 'handler', id + '.json'), tilHandler(r, syms, naa, valg.grunnTekst));
       perMynt[id] = myntAar(r, aarListe(D));
@@ -288,12 +306,13 @@ async function kjor(mappe, valg = {}) {
       solo[id] = {}; soloD[id] = {};
       const soloKjor = [];
       for (const s of syms) {
-        const rs = M.backtest({ [s]: data[s] }, cfg, sStrat, { fra: START, til: slutt, filtre, ind: { [s]: ind[s] } });
+        const rs = M.backtest({ [s]: data[s] }, cfg, sStrat, { fra: START, til: slutt, filtre, ind: { [s]: ind[s] }, signaler });
         soloKjor.push(rs);
         solo[id][s] = soloAar(rs, aarListe(D), cfg.startkapital);
         soloD[id][s] = pakkDager(tilDager(rs, D));
       }
       if (medHandler(strat)) skrivJson(path.join(ut, 'handler-solo', id + '.json'), tilHandler(soloKjor, syms, naa, valg.grunnTekst));
+      if (uReg) { const tu = Date.now(); uReg.strategi(id, strat, data, ind, signaler); utvalgMs += Date.now() - tu; }
     }
     console.log(`${iv}: ${liste.length} strategier på ${((Date.now() - t1) / 1000).toFixed(0)} s`);
   }
@@ -304,23 +323,19 @@ async function kjor(mappe, valg = {}) {
   // laan: i hovedmappen lånenivåene som er regnet ut (dashbordet lager bryteren av listen; laanBedt er dem det ble bedt
   // om, også de som eventuelt feilet); i laan-<N>/ nivået selv.
   if (laan) { ov.laan = laan; ov.laanRente = cfg.laanRente; ov.laanGrense = cfg.laanGrense; } else { ov.laan = []; ov.laanBedt = nivaaer; }
-  const t2 = Date.now();
-  if (sett.length) regnUtvalg({ ...uArg, sett, alle: valg.alle, grunnTekst: valg.grunnTekst });
-  const utvalgTid = ((Date.now() - t2) / 1000).toFixed(0);
+  if (uReg) uReg.ferdig();
+  const utvalgTid = (utvalgMs / 1000).toFixed(0);
   // Døgntallene for hver mynt alene (samme form som dager.json), så dashbordet kan regne ut alle tallene for myntene man velger.
   skrivJson(path.join(ut, 'solo.json'), Object.assign({
     laget: naa, start: START, dager: D, skala: SKALA, startkapital: ekte.startkapital, mynter: syms,
     gebyr: ekte.gebyr, slure: ekte.slure, ref, s: soloD
   }, laan ? { laan } : {}));
-  // Lånenivåene: samme kjøring en gang til per nivå, med de samme lysene og det samme tidsstempelet. aar.json i
-  // hovedmappen skrives til slutt, så dashbordet ikke ser en liste med nivåer som ikke er ferdige.
+  // aar.json i hovedmappen skrives til slutt, når lånenivåene er ferdige, så dashbordet ikke ser en liste med nivåer
+  // som ikke er regnet ut.
   if (!laan) {
-    for (const f of fs.existsSync(ut) ? fs.readdirSync(ut) : []) if (/^laan-\d+$/.test(f) && !nivaaer.includes(+f.slice(5))) fs.rmSync(path.join(ut, f), { recursive: true, force: true });
-    const t3 = Date.now();
-    if (valg.barn) {
+    if (barnSvar) {
       // Ett nivå som feiler, stopper ikke de andre: det blir stående utenfor listen (og prøves igjen ved neste kjøring).
-      const svar = await Promise.allSettled(nivaaer.map(n => barn(mappe, n, naa, lysMappe)));
-      svar.forEach((r, i) => { if (r.status === 'fulfilled') ov.laan.push(nivaaer[i]); else console.error(`Feil: lån ${nivaaer[i]} % ble ikke regnet ut: ${r.reason && r.reason.message}`); });
+      (await barnSvar).forEach((r, i) => { if (r.status === 'fulfilled') ov.laan.push(nivaaer[i]); else console.error(`Feil: lån ${nivaaer[i]} % ble ikke regnet ut: ${r.reason && r.reason.message}`); });
     } else {
       for (const n of nivaaer) { await kjor(mappe, Object.assign({}, valg, { laan: n, laanNivaa: [], mappe: path.join(valg.mappe || 'historikk', 'laan-' + n), rader, naa, tving: true })); ov.laan.push(n); }
     }
@@ -337,9 +352,12 @@ async function kjor(mappe, valg = {}) {
 }
 
 // Ett lånenivå i egen prosess (samme lys og samme tidsstempel som hovedkjøringen).
+// Minnetak per prosess (MB). Uten tak lar Node haugen vokse til flere GB før den rydder, og fire prosesser samtidig
+// bruker da mer enn maskinen har (16 GB hos GitHub). Med taket rydder den oftere og holder seg rundt 2,5 GB.
+const MINNE_MB = 2304;
 function barn(mappe, n, naa, lysMappe) {
   return new Promise((ok, feil) => {
-    const p = require('child_process').spawn(process.execPath, [__filename, mappe, '--laan', String(n), '--naa', String(naa), '--lys', lysMappe], { stdio: 'inherit' });
+    const p = require('child_process').spawn(process.execPath, ['--max-old-space-size=' + MINNE_MB, __filename, mappe, '--laan', String(n), '--naa', String(naa), '--lys', lysMappe], { stdio: 'inherit' });
     p.on('error', feil);
     p.on('exit', kode => (kode === 0 ? ok() : feil(new Error('prosessen sluttet med kode ' + kode))));
   });
@@ -373,8 +391,8 @@ function lagData(rader, syms, iv, slutt) {
 
 // Felles konto for hvert utvalg i a.sett: samme kjøring som for alle myntene, men bare med myntene i utvalget.
 // Indikatorene regnes med alle myntene, så markedsfilteret (Bitcoin) er det samme.
-function regnUtvalg(a) {
-  const { rader, syms, cfg, ekte, ider, slutt, D, naa, ref, forste } = a;
+function utvalgRegner(a) {
+  const { syms, cfg, ekte, ider, slutt, D, naa, ref, forste } = a;
   const filtre = Object.fromEntries(syms.map(s => [s, { steg: 0, minVerdi: 1e-12 }]));
   const sett = a.sett.map(u => ({
     ...u, perMynt: {},
@@ -383,30 +401,23 @@ function regnUtvalg(a) {
       gebyr: ekte.gebyr, slure: ekte.slure, risiko: ekte.risiko, ref: Object.fromEntries(u.mynter.map(s => [s, ref[s]])), s: {}
     }, a.laan ? { laan: a.laan, laanRente: cfg.laanRente } : {})
   }));
-  const trengs = syms.filter(s => sett.some(u => u.mynter.includes(s)));
-  for (const iv of a.intervaller) {
-    const liste = ider.filter(id => M.lagStrategi(id).intervall === iv);
-    if (!liste.length) continue;
-    const data = lagData(rader, syms, iv, slutt);
-    for (const id of liste) {
-      const strat = M.lagStrategi(id, cfg.overstyr);
-      const alle = a.alle ? a.alle(data) : data, ind = {};
-      for (const s of trengs) ind[s] = M.indikatorer(strat, data[s], s, alle);
+  return {
+    // data og ind er lysene og indikatorene for alle myntene (regnet ut med alle myntene som marked, som i
+    // hovedkjøringen), signaler er kjøpssignalene som alt er regnet ut.
+    strategi(id, strat, data, ind, signaler) {
       for (const u of sett) {
         const d = {}, i = {};
         for (const s of u.mynter) { d[s] = data[s]; i[s] = ind[s]; }
-        const ru = M.backtest(d, { ...cfg, mynter: u.mynter }, strat, { fra: START, til: slutt, filtre, ind: i });
+        const ru = M.backtest(d, { ...cfg, mynter: u.mynter }, strat, { fra: START, til: slutt, filtre, ind: i, signaler });
         u.dager.s[id] = pakkDager(tilDager(ru, D));   // pakket med en gang (mange utvalg i minnet)
         u.perMynt[id] = myntAar(ru, aarListe(D));
-        // Handlene lagres bare for våre egne strategier (de andre ville tatt mye plass på datagrenen).
-        if (strat.type === 'Egen') skrivJson(path.join(u.ut, 'handler', id + '.json'), tilHandler(ru, u.mynter, naa, a.grunnTekst));
+        // Handlene lagres bare for våre egne strategier på 4-timerslys (de andre ville tatt mye plass på datagrenen).
+        if (M.handlerOveralt(strat)) skrivJson(path.join(u.ut, 'handler', id + '.json'), tilHandler(ru, u.mynter, naa, a.grunnTekst));
       }
-    }
-  }
-  for (const u of sett) skrivSett(u.ut, u.dager, u.perMynt, ider, ekte, forste, { utvalg: true, laan: a.laan });
+    },
+    ferdig() { for (const u of sett) skrivSett(u.ut, u.dager, u.perMynt, ider, ekte, forste, { utvalg: true, laan: a.laan }); }
+  };
 }
-
-// Skriver aar.json, dager.json og mynter.json for én felles konto (alle myntene eller et utvalg).
 function skrivSett(ut, dager, perMynt, ider, ekte, forste, ekstra) {
   const D = dager.dager, syms = dager.mynter, ref = dager.ref, naa = dager.laget;
   const aar = aarListe(D);
@@ -504,7 +515,17 @@ function rund(s) {
   return ut;
 }
 
-if (require.main === module) {
+// Startet uten minnetak: start på nytt med taket (det kan ikke settes etter at Node er startet).
+function startMedMinnetak() {
+  if (require('v8').getHeapStatistics().heap_size_limit <= MINNE_MB * 1.5 * 1048576 || process.env.TRADING_MINNETAK) return false;
+  const p = require('child_process').spawn(process.execPath, ['--max-old-space-size=' + MINNE_MB, __filename, ...process.argv.slice(2)],
+    { stdio: 'inherit', env: Object.assign({}, process.env, { TRADING_MINNETAK: '1' }) });
+  p.on('error', e => { console.error('Feil:', e.message); process.exit(1); });
+  p.on('exit', (kode, signal) => process.exit(kode == null ? (console.error('Feil: stoppet av ' + signal), 1) : kode));
+  return true;
+}
+
+if (require.main === module && !startMedMinnetak()) {
   // --laan <N> og --naa <tid> brukes når hovedkjøringen starter ett lånenivå i egen prosess (se barn).
   const arg = process.argv.slice(2), verdi = {}, frie = [];
   for (let i = 0; i < arg.length; i++) {
@@ -515,9 +536,9 @@ if (require.main === module) {
   const mappe = path.resolve(frie[0] || path.join(TRADING, 'data'));
   const valg = +verdi.laan > 0
     ? { tving: true, lys, laan: +verdi.laan, naa: +verdi.naa || undefined, mappe: path.join('historikk', 'laan-' + +verdi.laan) }
-    : { tving: arg.includes('--tving'), lys, laanNivaa: M.LAAN_NIVAA, barn: true };
+    : { tving: arg.includes('--tving'), lys, naa: +verdi.naa || undefined, laanNivaa: M.LAAN_NIVAA, barn: true };
   kjor(mappe, valg).catch(e => { console.error('Feil:', e.stack || e.message); process.exit(1); });
 }
 
 module.exports = {
-  tilHandler, kjor, sammenslaa, utvalgFor, tilDager, aarListe, pakk, START, SKALA };
+  tilHandler, kjor, sammenslaa, utvalgFor, tilDager, aarListe, pakk, hentAlleLys, lagData, START, SKALA };

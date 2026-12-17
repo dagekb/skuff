@@ -1,8 +1,8 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for 7 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 53 strategier (24 typer på 15-minutters,
+En dagshandel-bot for 8 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 77 strategier (24 typer på 15-minutters,
 1-times og 4-timers lys og to typer bare på 4-timers lys, minus de 33 som tapte penger hvert år siden 2018, pluss våre
-egne v1–v6, v1.1, v1.2, v2.1, v2.2, v3.2 og v4.2, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+egne v1–v6, v1.1, v1.2, v2.1, v2.2, v3.2 og v4.2 på alle tre lyslengdene, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
 90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
@@ -37,9 +37,12 @@ stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle 
 
 ## Myntene
 
-Boten handler 7 av de største og mest omsatte myntene på Binance mot USDT: BTC, ETH, XRP, BNB, SOL, ADA og LINK (`"mynter"` i `innstillinger.json`). Fram til 13. desember 2026 var det bare de fire første;
+Boten handler 8 mynter på Binance mot USDT: BTC, ETH, XRP, BNB, SOL, ADA, LINK og NEXO (`"mynter"` i `innstillinger.json`). Fram til 13. desember 2026 var det bare de fire første;
 eieren ba da om ti til og om å kunne velge mynt for mynt. DOGE, TRX, AVAX, LTC, DOT, BCH og XLM var med fra 13. til 17. desember 2026, og
-ble tatt ut etter ønske fra eieren (papirhandelen startet da på nytt). Endres listen, starter papirhandelen på nytt (boten lagrer
+ble tatt ut etter ønske fra eieren (papirhandelen startet da på nytt). NEXO ble lagt til 17. desember 2026 etter ønske fra
+eieren (papirhandelen startet på nytt igjen). NEXO kom på Binance 29. april 2022, så den handles først derfra, og den er
+mye mindre og mindre omsatt enn de andre sju. Tallene merket «7 mynter» lenger ned i denne filen er fra før NEXO kom med.
+På dashbordet er de de samme som når NEXO ikke er krysset av (felles konto for de sju andre, se «Felles konto for flere utvalg»). Endres listen, starter papirhandelen på nytt (boten lagrer
 myntene i `tilstand.json`), og backtesten og historikken regnes ut på nytt ved neste kjøring.
 
 Hver strategi har én konto for alle myntene, med høyst fire åpne handler samtidig og høyst 30 % i én mynt. Med flere
@@ -69,13 +72,14 @@ På dashbordet:
 - **Felles konto for noen utvalg** (17. desember 2026, etter ønske fra eieren): tallene for alle myntene (én felles konto)
   og tallene for et utvalg (pengene delt likt, hver mynt for seg) er to ulike regnestykker og kan ikke sammenlignes
   rett. Eksempel fra v5 siden 2018: alle sju +19 596 % (felles konto), mens «alle unntatt ADA» ga +219 % delt likt. For
-  de vanligste utvalgene regner historikken derfor også ut én felles konto med bare de myntene: alle unntatt én (sju
-  utvalg), og BTC, ETH, XRP og BNB. Når valget er et av dem, viser «Siste 2/4/6 år», «År for år», «Velg periode» og
+  de vanligste utvalgene regner historikken derfor også ut én felles konto med bare de myntene: alle unntatt én (åtte
+  utvalg; «alle unntatt NEXO» er de sju myntene fra før NEXO kom med), og BTC, ETH, XRP og BNB. Når valget er et av dem, viser «Siste 2/4/6 år», «År for år», «Velg periode» og
   «Siden 2018» den felles kontoen (v5 uten ADA: +11 958 %, altså 71 % i året mot 80 % med alle). Indikatorene og
   markedsfilteret (Bitcoin) er de samme som med alle myntene. Andre utvalg vises fortsatt delt likt, og teksten under
   myntvalget sier alltid hvilket regnestykke som vises. 90/180/365 dager har bare delt likt. Filene ligger i
-  `historikk/utvalg/<mynter>/` (`aar.json`, `dager.json`, `mynter.json`, og `handler/` bare for våre egne strategier,
-  så «Alle bevegelser» og «Spol» finnes bare for dem), og listen står i `utvalg` i `historikk/aar.json`
+  `historikk/utvalg/<mynter>/` (`aar.json`, `dager.json`, `mynter.json`, og `handler/` bare for våre egne strategier på
+  4-timers lys, `M.handlerOveralt()`, så «Alle bevegelser» og «Spol» finnes bare for dem; på 15 minutter har én strategi
+  opptil 18 000 handler, og med ni utvalg og tre lånenivåer ville det blitt rundt 1 GB), og listen står i `utvalg` i `historikk/aar.json`
   (`utvalgFor()` og `regnUtvalg()` i historikk.js, `utvalg()`/`sett()` i dashbord.js). Det samme gjelder aksjene og
   valutaene (alle unntatt én).
 - **Perioder**: «Siste 2 år», «Siste 4 år» og «Siste 6 år» (730, 1 461 og 2 191 døgn fram til og med i går) er faste valg både under
@@ -121,15 +125,15 @@ På dashbordet:
     (`belastRente()`, `gjeld()`). Slår en stopp inn midt i et lys, betales rente for hele lyset.
   - **Tvangssalg**: er verdiene mindre enn 1,1 ganger lånene (`laanGrense`, som Binance Cross Margin) på lysets
     dårligste kurser (`laanNivaa()`), selges alt på kursen der dekningen var 1,1. Det har aldri skjedd i historikken for
-    noen av de 53 strategiene: laveste dekning med 100 % lån var 1,77 for dem som bare kjøper (1,54 med én mynt alene), og
-    1,25 for v5 (som også shorter). Stoppene i backtesten selger på stoppkursen. I et krakk kan ekte salg bli dårligere, og Binance tar et
+    noen av de 77 strategiene: laveste dekning med 100 % lån var 1,77 for dem som bare kjøper (1,54 med én mynt alene), og
+    1,25 for v5 (som også shorter; 1,22 på 15-minutterslys). Stoppene i backtesten selger på stoppkursen. I et krakk kan ekte salg bli dårligere, og Binance tar et
     eget gebyr ved tvangssalg. Ingen av delene er med.
   - **Dataene**: `historikk.js` kjører alt en gang til per nivå (`M.LAAN_NIVAA`, hvert nivå i sin egen prosess) og
     skriver `historikk/laan-<N>/` med de samme filene som ellers (også `solo.json` og `utvalg/`), men `handler/` og
-    `handler-solo/` bare for våre egne strategier. `aar.json` i hovedmappen har `laan` (nivåene som er regnet ut;
+    `handler-solo/` bare for våre egne strategier på 4-timers lys (`M.handlerOveralt()`). `aar.json` i hovedmappen har `laan` (nivåene som er regnet ut;
     bryteren lages av listen). Døgntallene får `r` (renten i ppm av verdien) og `ls` (største lån, laveste dekning,
     antall tvangssalg), og handlene kolonnen `lan` (lånet rett etter handelen). Uten lån er alle filene som før, og
-    alle tallene uten lån er helt uendret. Ca. 29 MB ekstra per nivå.
+    alle tallene uten lån er helt uendret. Ca. 45 MB ekstra per nivå.
   - **Dashbordet** (`LAAN`, `hist()`, `byttLaan()` i dashbord.js): tabellen får kolonnen «Renter på lånet»,
     strategisiden flisene «Renter på lånet», «Største lån» og «Laveste dekning», og «Alle bevegelser» kolonnen «Lån
     etter». Teksten under tabellene og grafene sier alltid at lånet er med (`laanMerknad()`).
@@ -229,8 +233,14 @@ ved starten av en periode, er med. Derfor kan et år avvike noen prosentpoeng fr
 Mynter som kom på Binance senere (XRP mai 2018, og for eksempel SOL, AVAX og DOT i 2020), handles fra de kom. Kjøp og
 hold for en periode er snittet av myntene som fantes ved starten av perioden.
 
-Hele kjøringen (53 strategier, hver mynt alene og åtte utvalg med egen felles konto) tar ca. to minutter, og like
-lenge en gang til for lånenivåene (25, 50 og 100 %, se «Lån» over), som regnes ut samtidig i hver sin prosess. Den ble tre til
+Hele kjøringen (77 strategier, hver mynt alene og ni utvalg med egen felles konto, og det samme en gang til for hvert
+lånenivå: 25, 50 og 100 %, se «Lån» over) tar ca. fem minutter på en maskin med fire kjerner. Lånenivåene regnes ut
+samtidig med resten i hver sin prosess (de startes så snart lysene er hentet), og hver prosess har et minnetak på
+2,3 GB (`MINNE_MB`; uten det brukte hver av dem opptil 3,6 GB, og maskinen gikk tom). Da våre egne strategier kom på 15
+minutter og 1 time (17. desember 2026), ble kjøringen lagt om uten at ett eneste tall endret seg: indikatorene og
+kjøpssignalene regnes ut én gang per strategi og brukes om igjen for felles konto, hver mynt alene og utvalgene
+(`valg.signaler` i `backtest()`), Bitcoin-filteret regnes ut én gang per lyslengde (`btcLinje()`), og glidende topp og
+bunn regnes bare om når det gamle ytterpunktet glir ut av vinduet. Den ble også tre til
 elleve ganger raskere 17. desember 2026 uten at tallene endret seg: strategiene skriver en statustekst med kursen for
 hvert lys, og `prisTekst()` laget et nytt tallformat hver gang (over halvparten av tiden). Nå lages formatet én gang,
 `osloDato()` husker datoen til døgnet skifter, og `backtest()` finner lyset for hvert tidspunkt med en peker per mynt
@@ -300,6 +310,46 @@ Slik lages en ny versjon, så vi ikke lurer oss selv:
 3. Lås versjonen og kjør **prøveperioden 2024 til i dag én gang**: `node trading/bot/forsk.js egen-v2-4h --prove`.
    Justeres den etter prøven, er prøven brukt opp. Da er det bare papirhandelen fremover som er en ærlig test.
 4. Legg den inn i `FAMILIER`, kjør testene og publiser. Den kommer da med i papirhandelen, backtesten og historikken.
+
+### Egne strategier på 15 minutter og 1 time (17. desember 2026)
+
+Eieren ba om at alle egne strategier også kan handles på 15-minutters og 1-times lys. Alle tolv finnes derfor på alle
+tre lyslengdene (`egen-v6-15m`, `egen-v6-1h`, `egen-v6-4h` osv.), som de andre strategitypene. Reglene og tallene er
+de samme, regnet i lys: «toppen de siste 100 lysene» er ca. 17 døgn på 4 timer, ca. 4 døgn på 1 time og ca. 25 timer
+på 15 minutter. Tidsgrensen følger `TIDSGRENSE.trend` (24, 72 og 240 timer). Forklaringen på dashbordet sier dette
+øverst (`forklaringKortLys()`), og tar bort tallene fra forskningen, som bare gjelder 4 timer.
+
+**Strategiene er laget og prøvd på 4-timers lys, og er ikke tilpasset de korte.** Slik gikk det (8 mynter i felles
+konto, til 17. desember 2026, 1 000 USD ved start av hver periode):
+
+| | Siste 2 år | Siste 4 år | Siste 6 år | Siden 2018 | Største fall siden 2018 | Handler |
+|---|---|---|---|---|---|---|
+| v6, 4 timer | −7 % | +277 % | +3 129 % | +8 260 % | 24 % | 506 |
+| v6, 1 time | −17 % | +65 % | +273 % | +980 % | 35 % | 2 329 |
+| v6, 15 min | −65 % | −68 % | −74 % | −65 % | 85 % | 9 851 |
+| v1.2, 4 timer | −9 % | +156 % | +1 392 % | +2 390 % | 23 % | 469 |
+| v1.2, 1 time | −9 % | +52 % | +222 % | +614 % | 32 % | 2 009 |
+| v1.2, 15 min | −52 % | −65 % | −75 % | −67 % | 84 % | 7 778 |
+| v2.1, 4 timer | −13 % | +186 % | +991 % | +2 975 % | 37 % | 265 |
+| v2.1, 1 time | −36 % | +156 % | +2 707 % | +17 421 % | 53 % | 1 124 |
+| v2.1, 15 min | −75 % | −82 % | −57 % | +200 % | 90 % | 4 863 |
+| v5, 4 timer | +38 % | +205 % | +1 962 % | +22 866 % | 38 % | 756 |
+| v5, 1 time | −56 % | −48 % | +24 % | +1 710 % | 82 % | 2 914 |
+| v5, 15 min | −97 % | −100 % | −100 % | −99 % | 100 % | 10 404 |
+| Kjøp og hold | −68 % | +83 % | +631 % | +1 748 % | | |
+
+- **15 minutter**: ingen av de tolv slo sin egen 4-timersutgave i noen av periodene, og alle tolv tapte penger både de
+  siste 2 og de siste 4 årene. Fem tapte 65–100 % siden 2018 (v3, v3.2, v5, v1.2 og v6). Mange små handler gir mange
+  gebyrer og mange falske utbrudd, som for de andre strategiene på 15 minutter.
+- **1 time**: alle tolv gikk i pluss siden 2018 og de siste 6 årene, men bare tre slo 4-timersutgaven siden 2018 (v1.1,
+  v2.1 og v3), ingen gjorde det de siste 4 årene, og fallene underveis var større for alle. v2.1 på 1 time er best av
+  alle strategiene siden 2018 (+17 421 %), men mesteparten kom i 2020–2021 (+305 % og +817 %), den falt 53 % på det verste, og den tapte
+  36 % de siste 2 årene.
+- **Forbehold**: 24 nye varianter er 24 nye lodd. At én av dem topper listen, er ventet også om ingen av dem er bedre
+  enn 4-timersutgaven. Tallene er sett i ettertid og er ingen ærlig prøve. Papirhandelen fremover er den eneste.
+- Handlene («Alle bevegelser», «Spol») lagres for felles konto med alle myntene og for hver mynt alene. For utvalgene
+  med egen felles konto og for lån lagres de bare for 4-timersutgavene (`M.handlerOveralt()`), ellers ville dataene
+  blitt rundt 1 GB.
 
 Egne strategier kan bruke `intervaller` (bare noen av lysene), `lysTrengs` (flere lys enn 1000 til lange indikatorer;
 boten og backtestene henter da flere), `marked: true` (får lysene for alle myntene og Bitcoin som `ctx.alle` i `ind`),

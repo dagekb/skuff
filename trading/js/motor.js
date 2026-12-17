@@ -56,7 +56,7 @@
     modus: 'papir',              // papir | testnet | live
     startkapital: 1000,          // per strategi
     valuta: 'USDT',
-    mynter: ['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'BNBUSDT', 'SOLUSDT', 'ADAUSDT', 'LINKUSDT'],
+    mynter: ['BTCUSDT', 'ETHUSDT', 'XRPUSDT', 'BNBUSDT', 'SOLUSDT', 'ADAUSDT', 'LINKUSDT', 'NEXOUSDT'],
     aktive: ['tilbaketrekk-1h'], // strategiene som handler på Binance (i papirmodus handler alle)
     overstyr: {},                // { "tilbaketrekk-1h": { "stoppAtr": 2.5 } }
     risiko: {
@@ -185,14 +185,26 @@
   }
 
   // Høyeste/laveste verdi de n forrige lysene (uten lyset selv).
+  // Vinduet er de n verdiene før i. Så lenge den høyeste fortsatt er i vinduet, holder det å se på den nye verdien;
+  // først når den faller ut, letes hele vinduet gjennom (samme svar som å lete hver gang, men mye raskere på lange serier).
   function hoyesteFor(v, n) {
     const ut = tom(v.length);
-    for (let i = n; i < v.length; i++) { let m = -Infinity; for (let j = i - n; j < i; j++) if (v[j] > m) m = v[j]; ut[i] = m; }
+    let m = -Infinity, mi = -1;
+    for (let i = n; i < v.length; i++) {
+      if (mi < i - n) { m = -Infinity; mi = -1; for (let j = i - n; j < i; j++) if (v[j] > m) { m = v[j]; mi = j; } }
+      else if (v[i - 1] > m) { m = v[i - 1]; mi = i - 1; }
+      ut[i] = m;
+    }
     return ut;
   }
   function lavesteFor(v, n) {
     const ut = tom(v.length);
-    for (let i = n; i < v.length; i++) { let m = Infinity; for (let j = i - n; j < i; j++) if (v[j] < m) m = v[j]; ut[i] = m; }
+    let m = Infinity, mi = -1;
+    for (let i = n; i < v.length; i++) {
+      if (mi < i - n) { m = Infinity; mi = -1; for (let j = i - n; j < i; j++) if (v[j] < m) { m = v[j]; mi = j; } }
+      else if (v[i - 1] < m) { m = v[i - 1]; mi = i - 1; }
+      ut[i] = m;
+    }
     return ut;
   }
 
@@ -375,6 +387,47 @@
   // Døgnlys (aksjene) har samme antall lys som 4 timer, altså seks ganger så lang tid.
   const TIDSGRENSE = { dag: { '15m': 8, '1h': 24, '4h': 72, '1d': 432 }, trend: { '15m': 24, '1h': 72, '4h': 240, '1d': 1440 } };
   const trendTekst = (c, e, n) => (c > e ? `Over EMA ${n}` : `Under EMA ${n} (nedtrend)`);
+  // Bitcoin over (eller under) sitt eget snitt for hvert tidspunkt, til strategiene som bruker Bitcoin som filter for
+  // hele markedet. Tabellen er den samme for alle myntene i en kjøring, så den lages én gang per lysserie og lengde
+  // (på 15-minutterslys tok det ellers mesteparten av tiden). Kjennemerket (antall lys og det siste lyset) gjør at
+  // den lages på nytt når serien har fått et nytt lys eller det siste lyset er endret.
+  const btcHurtig = new WeakMap();
+  function btcLinje(btc, lengde, under) {
+    let h = btcHurtig.get(btc);
+    if (!h) btcHurtig.set(btc, h = {});
+    const siste = btc[btc.length - 1], merke = `${btc.length}:${btc[0].t}:${siste.t}:${siste.c}`, k = (under ? 'u' : 'o') + lengde;
+    if (h[k] && h[k].merke === merke) return h[k];
+    const e = ema(btc.map(x => x.c), lengde), v = new Array(btc.length);
+    let stigende = true;
+    for (let i = 0; i < btc.length; i++) {
+      v[i] = e[i] == null ? null : under ? btc[i].c < e[i] : btc[i].c > e[i];
+      if (i && !(btc[i].t > btc[i - 1].t)) stigende = false;
+    }
+    return (h[k] = { merke, v, stigende, m: null });
+  }
+  // Det samme lagt på lysene til en mynt (null der Bitcoin ikke har noe lys på samme tid). Går tiden oppover i begge
+  // seriene, følges de med en peker hver; ellers brukes en tabell fra tid til verdi.
+  function btcPaa(L, btc, lengde, under) {
+    const ut = new Array(L.length).fill(null);
+    if (!btc || !btc.length) return ut;
+    const tab = btcLinje(btc, lengde, under);
+    let ok = tab.stigende;
+    if (ok) {
+      for (let i = 0, j = 0; i < L.length; i++) {
+        const t = L[i].t;
+        if (i && !(t > L[i - 1].t)) { ok = false; break; }
+        while (j < btc.length && btc[j].t < t) j++;
+        ut[i] = j < btc.length && btc[j].t === t ? tab.v[j] : null;
+      }
+      if (ok) return ut;
+    }
+    if (!tab.m) { tab.m = new Map(); btc.forEach((x, i) => { if (tab.v[i] != null) tab.m.set(x.t, tab.v[i]); }); }
+    for (let i = 0; i < L.length; i++) { const x = tab.m.get(L[i].t); ut[i] = x == null ? null : x; }
+    return ut;
+  }
+  // Hvor lenge n lys varer, som tekst («ca. 17 døgn»). forklaring() setter lyslengden (ellers 4 timer).
+  let tekstIv = '4h';
+  const ca = n => { const t = n * INTERVALL_MS[tekstIv] / TIME; return t >= 48 ? `ca. ${Math.round(t / 24)} døgn` : `ca. ${Math.round(t)} timer`; };
 
   const FAMILIER = {
     tilbaketrekk: {
@@ -630,7 +683,7 @@
         return { status: `Ned ${tall(-I.mom[i] * 100, 1)} % siste ${Math.round(p.lengde / 6)} døgn. Venter på positiv utvikling.` };
       },
       ut: (pos, L, I, i, p) => (I.mom[i] != null && I.mom[i] < 0 ? `Lavere enn for ${Math.round(p.lengde / 6)} døgn siden` : null),
-      forklaring: p => [`Kjøper når kursen er høyere enn for ${p.lengde} lys siden (ca. ${Math.round(p.lengde / 6)} døgn).`, 'Selger når den er lavere. Ingen tidsgrense.']
+      forklaring: p => [`Kjøper når kursen er høyere enn for ${p.lengde} lys siden (${ca(p.lengde)}).`, 'Selger når den er lavere. Ingen tidsgrense.']
     },
 
     keltner: {
@@ -791,17 +844,12 @@
     // v1 er utviklet på 2018–2023 og testet én gang på 2024–2026. Den ser på Bitcoin (alle.BTCUSDT) som filter for
     // hele markedet, og trenger derfor BTCUSDT blant myntene og lange lysserier (lysTrengs).
     'egen-v1': {
-      navn: 'Egen v1: trend med markedsfilter', type: 'Egen', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000, marked: true,
+      navn: 'Egen v1: trend med markedsfilter', type: 'Egen', stil: 'trend', lysTrengs: 2000, marked: true,
       kort: 'Vår egen: kjøper utbrudd til ny 100-lystopp, men bare når Bitcoin er i opptrend. Satser mer per handel enn de andre.',
       param: { innLengde: 100, utLengde: 40, btcLengde: 600, stoppAtr: 2, risikoPerHandel: 0.02, maksAndelPerMynt: 0.5 },
       ind(L, p, c, ctx) {
         const btc = ctx && ctx.alle && ctx.alle.BTCUSDT;
-        const btcOk = new Array(L.length).fill(null);
-        if (btc && btc.length) {
-          const e = ema(btc.map(x => x.c), p.btcLengde), m = new Map();
-          btc.forEach((x, i) => { if (e[i] != null) m.set(x.t, x.c > e[i]); });
-          L.forEach((x, i) => { const v = m.get(x.t); btcOk[i] = v == null ? null : v; });
-        }
+        const btcOk = btcPaa(L, btc, p.btcLengde);
         return { topp: hoyesteFor(L.map(x => x.h), p.innLengde), bunn: lavesteFor(L.map(x => x.l), p.utLengde), btcOk };
       },
       inn(L, I, i, p) {
@@ -814,25 +862,20 @@
       },
       ut: (pos, L, I, i, p) => (I.bunn[i] != null && L[i].c < I.bunn[i] ? `Under ${p.utLengde}-lysbunnen` : null),
       forklaring: p => [
-        `Kjøper når kursen lukker over toppen de siste ${p.innLengde} lysene (ca. ${Math.round(p.innLengde / 6)} døgn).`,
-        `Men bare når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}, ca. ${Math.round(p.btcLengde / 6)} døgn). Da står den over i nedgangstider for hele markedet.`,
+        `Kjøper når kursen lukker over toppen de siste ${p.innLengde} lysene (${ca(p.innLengde)}).`,
+        `Men bare når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}, ${ca(p.btcLengde)}). Da står den over i nedgangstider for hele markedet.`,
         `Selger når kursen lukker under bunnen de siste ${p.utLengde} lysene.`,
         `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt (de andre strategiene: 1 % og 30 %). Det gir større gevinster og større fall.`,
         'Utviklet på kursene 2018–2023 og testet én gang på 2024–2026, som den ikke hadde sett.'
       ]
     },
     'egen-v2': {
-      navn: 'Egen v2: trend med markedsfilter og romsligere stopp', type: 'Egen', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000, marked: true,
+      navn: 'Egen v2: trend med markedsfilter og romsligere stopp', type: 'Egen', stil: 'trend', lysTrengs: 2000, marked: true,
       kort: 'Vår egen, versjon 2: som v1, men med stopp 3 × ATR, så den ikke stoppes ut av vanlige svingninger i en trend.',
       param: { innLengde: 100, utLengde: 40, btcLengde: 600, stoppAtr: 3, risikoPerHandel: 0.02, maksAndelPerMynt: 0.5 },
       ind(L, p, c, ctx) {
         const btc = ctx && ctx.alle && ctx.alle.BTCUSDT;
-        const btcOk = new Array(L.length).fill(null);
-        if (btc && btc.length) {
-          const e = ema(btc.map(x => x.c), p.btcLengde), m = new Map();
-          btc.forEach((x, i) => { if (e[i] != null) m.set(x.t, x.c > e[i]); });
-          L.forEach((x, i) => { const v = m.get(x.t); btcOk[i] = v == null ? null : v; });
-        }
+        const btcOk = btcPaa(L, btc, p.btcLengde);
         return { topp: hoyesteFor(L.map(x => x.h), p.innLengde), bunn: lavesteFor(L.map(x => x.l), p.utLengde), btcOk };
       },
       inn(L, I, i, p) {
@@ -845,8 +888,8 @@
       },
       ut: (pos, L, I, i, p) => (I.bunn[i] != null && L[i].c < I.bunn[i] ? `Under ${p.utLengde}-lysbunnen` : null),
       forklaring: p => [
-        `Kjøper når kursen lukker over toppen de siste ${p.innLengde} lysene (ca. ${Math.round(p.innLengde / 6)} døgn).`,
-        `Men bare når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}, ca. ${Math.round(p.btcLengde / 6)} døgn). Da står den over i nedgangstider for hele markedet.`,
+        `Kjøper når kursen lukker over toppen de siste ${p.innLengde} lysene (${ca(p.innLengde)}).`,
+        `Men bare når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}, ${ca(p.btcLengde)}). Da står den over i nedgangstider for hele markedet.`,
         `Selger når kursen lukker under bunnen de siste ${p.utLengde} lysene.`,
         `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt (de andre strategiene: 1 % og 30 %). Det gir større gevinster og større fall.`,
         'Forskjellen fra v1 er stoppen: 3 × ATR i stedet for 2 × ATR, så vanlige svingninger i en trend ikke selger. Handlene blir omtrent like store, fordi de fleste uansett når taket per mynt.',
@@ -854,18 +897,13 @@
       ]
     },
     'egen-v3': {
-      navn: 'Egen v3: tre trendsignaler med markedsfilter', type: 'Egen', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000, marked: true,
+      navn: 'Egen v3: tre trendsignaler med markedsfilter', type: 'Egen', stil: 'trend', lysTrengs: 2000, marked: true,
       kort: 'Vår egen, versjon 3: kjøper når ett av tre vanlige trendsignaler slår inn mens Bitcoin er i opptrend, og selger først når alle tre har snudd.',
       param: { hullLengde: 55, aroonLengde: 25, aroonNiva: 70, emaRask: 9, emaSakte: 21, emaTrend: 200, btcLengde: 600, stoppAtr: 2.5,
         risikoPerHandel: 0.015, maksAndelPerMynt: 0.4 },
       ind(L, p, c, ctx) {
         const btc = ctx && ctx.alle && ctx.alle.BTCUSDT;
-        const btcOk = new Array(L.length).fill(null);
-        if (btc && btc.length) {
-          const e = ema(btc.map(x => x.c), p.btcLengde), m = new Map();
-          btc.forEach((x, i) => { if (e[i] != null) m.set(x.t, x.c > e[i]); });
-          L.forEach((x, i) => { const v = m.get(x.t); btcOk[i] = v == null ? null : v; });
-        }
+        const btcOk = btcPaa(L, btc, p.btcLengde);
         const ar = aroon(L, p.aroonLengde);
         return { h: hull(c, p.hullLengde), opp: ar.opp, ned: ar.ned, rask: ema(c, p.emaRask), sakte: ema(c, p.emaSakte), emaTrend: ema(c, p.emaTrend), btcOk };
       },
@@ -889,25 +927,20 @@
       },
       forklaring: p => [
         `Kjøper når minst ett av tre trendsignaler slår inn: Hull-snittet (${p.hullLengde} lys) snur opp, Aroon(${p.aroonLengde}) «opp» krysser over «ned» og er minst ${p.aroonNiva}, eller EMA ${p.emaRask} krysser over EMA ${p.emaSakte}.`,
-        `Men bare når mynten er over EMA ${p.emaTrend} og Bitcoin over sin trendlinje (EMA ${p.btcLengde}, ca. ${Math.round(p.btcLengde / 6)} døgn).`,
+        `Men bare når mynten er over EMA ${p.emaTrend} og Bitcoin over sin trendlinje (EMA ${p.btcLengde}, ${ca(p.btcLengde)}).`,
         'Selger først når alle tre har snudd ned samtidig, ellers ved stopp-tap eller tidsgrensen.',
         `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt.`,
         'Utviklet på 20 mynter i 2018–2023 (de fire vi handler og 16 andre). Testet én gang på 12 nye mynter (2019–2026) og på 2024–2026: i pluss i alle 8 prøvene, men med lavere avkastning per fall enn v2 (median 0,42 mot 0,61). På BTC, ETH, XRP og BNB i 2024–2026: +58 % (v2 +43 %, v1 +62 %).'
       ]
     },
     'egen-v4': {
-      navn: 'Egen v4: som v2, med gevinstlås og tapsgrense for året', type: 'Egen', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000, marked: true,
+      navn: 'Egen v4: som v2, med gevinstlås og tapsgrense for året', type: 'Egen', stil: 'trend', lysTrengs: 2000, marked: true,
       kort: 'Vår egen, versjon 4: som v2, men satser mindre resten av året når året er 10 % i pluss, og kjøper ikke mer når året er 10 % i minus.',
       param: { innLengde: 100, utLengde: 40, btcLengde: 600, stoppAtr: 3, risikoPerHandel: 0.02, maksAndelPerMynt: 0.5,
         aarsLaas: 0.1, laasRisiko: 0.25, aarsTapsgrense: 0.1 },
       ind(L, p, c, ctx) {
         const btc = ctx && ctx.alle && ctx.alle.BTCUSDT;
-        const btcOk = new Array(L.length).fill(null);
-        if (btc && btc.length) {
-          const e = ema(btc.map(x => x.c), p.btcLengde), m = new Map();
-          btc.forEach((x, i) => { if (e[i] != null) m.set(x.t, x.c > e[i]); });
-          L.forEach((x, i) => { const v = m.get(x.t); btcOk[i] = v == null ? null : v; });
-        }
+        const btcOk = btcPaa(L, btc, p.btcLengde);
         return { topp: hoyesteFor(L.map(x => x.h), p.innLengde), bunn: lavesteFor(L.map(x => x.l), p.utLengde), btcOk };
       },
       inn(L, I, i, p) {
@@ -920,7 +953,7 @@
       },
       ut: (pos, L, I, i, p) => (I.bunn[i] != null && L[i].c < I.bunn[i] ? `Under ${p.utLengde}-lysbunnen` : null),
       forklaring: p => [
-        `Kjøper når kursen lukker over toppen de siste ${p.innLengde} lysene (ca. ${Math.round(p.innLengde / 6)} døgn), men bare når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}).`,
+        `Kjøper når kursen lukker over toppen de siste ${p.innLengde} lysene (${ca(p.innLengde)}), men bare når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}).`,
         `Selger når kursen lukker under bunnen de siste ${p.utLengde} lysene, ved stopp-tap eller tidsgrensen. Kjøp og salg er som i v2.`,
         `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt.`,
         `Gevinstlås: når året er ${tall(p.aarsLaas * 100, 0)} % i pluss, risikeres bare ${tall(p.laasRisiko * 100, 0)} % av det vanlige resten av året, så gevinsten ikke går tapt.`,
@@ -931,18 +964,13 @@
     // v5 (eieren ba om den 17. desember 2026): som v2 når Bitcoin er i opptrend, og short (lån og salg av mynter)
     // når Bitcoin er i nedtrend. langPaa/shortPaa slår sidene av og på (til forskning).
     'egen-v5': {
-      navn: 'Egen v5: trend begge veier (kjøp og short)', type: 'Egen', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000, marked: true,
+      navn: 'Egen v5: trend begge veier (kjøp og short)', type: 'Egen', stil: 'trend', lysTrengs: 2000, marked: true,
       kort: 'Vår egen, versjon 5: kjøper utbrudd når Bitcoin er i opptrend (som v2), og shorter brudd ned (låner og selger mynten) når Bitcoin er i nedtrend.',
       param: { innLengde: 100, utLengde: 40, btcLengde: 600, stoppAtr: 3, risikoPerHandel: 0.02, maksAndelPerMynt: 0.5,
         shortInn: 100, shortUt: 40, langPaa: 1, shortPaa: 1 },
       ind(L, p, c, ctx) {
         const btc = ctx && ctx.alle && ctx.alle.BTCUSDT;
-        const btcOk = new Array(L.length).fill(null);
-        if (btc && btc.length) {
-          const e = ema(btc.map(x => x.c), p.btcLengde), m = new Map();
-          btc.forEach((x, i) => { if (e[i] != null) m.set(x.t, x.c > e[i]); });
-          L.forEach((x, i) => { const v = m.get(x.t); btcOk[i] = v == null ? null : v; });
-        }
+        const btcOk = btcPaa(L, btc, p.btcLengde);
         const h = L.map(x => x.h), l = L.map(x => x.l);
         return { topp: hoyesteFor(h, p.innLengde), bunn: lavesteFor(l, p.utLengde), sBunn: lavesteFor(l, p.shortInn), sTopp: hoyesteFor(h, p.shortUt), btcOk };
       },
@@ -1043,18 +1071,13 @@
   // bredere stopp, og selger når Bitcoin lukker under et raskere snitt (btcUt). Forsket fram med hele 2018–2026 sett,
   // så tallene er ingen ærlig prøve. Se «v6» i trading/README.md.
   FAMILIER['egen-v6'] = {
-    navn: 'Egen v6: tidligere inn, ut med Bitcoin', type: 'Egen', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000, marked: true,
+    navn: 'Egen v6: tidligere inn, ut med Bitcoin', type: 'Egen', stil: 'trend', lysTrengs: 2000, marked: true,
     kort: 'Vår egen, versjon 6: som v1.2, men kjøper allerede når kursen er nær toppen, har bredere stopp og selger når Bitcoin faller under sitt raskere snitt.',
     param: { innLengde: 100, innAtr: 1, utLengde: 40, btcLengde: 600, btcUt: 400, stoppAtr: 3, maksTimer: 0, likDel: 1, maksAndelPerMynt: 1 },
     ind(L, p, c, ctx) {
-      const btc = ctx && ctx.alle && ctx.alle.BTCUSDT, n = L.length;
+      const btc = ctx && ctx.alle && ctx.alle.BTCUSDT;
       // btcOk: Bitcoin over trendlinjen (kjøp tillatt). btcSvak: Bitcoin under salgslinjen (selg, og ingen nye kjøp).
-      const btcOk = new Array(n).fill(null), btcSvak = new Array(n).fill(null);
-      if (btc && btc.length) {
-        const bc = btc.map(x => x.c), e = ema(bc, p.btcLengde), e2 = ema(bc, p.btcUt), ok = new Map(), svak = new Map();
-        btc.forEach((x, i) => { if (e[i] != null) ok.set(x.t, x.c > e[i]); if (e2[i] != null) svak.set(x.t, x.c < e2[i]); });
-        L.forEach((x, i) => { const a = ok.get(x.t), b = svak.get(x.t); btcOk[i] = a == null ? null : a; btcSvak[i] = b == null ? null : b; });
-      }
+      const btcOk = btcPaa(L, btc, p.btcLengde), btcSvak = btcPaa(L, btc, p.btcUt, true);
       return { topp: hoyesteFor(L.map(x => x.h), p.innLengde), bunn: lavesteFor(L.map(x => x.l), p.utLengde), btcOk, btcSvak };
     },
     inn(L, I, i, p) {
@@ -1072,9 +1095,9 @@
       return I.bunn[i] != null && L[i].c < I.bunn[i] ? `Under ${p.utLengde}-lysbunnen` : null;
     },
     forklaring: p => [
-      `Kjøper når kursen lukker høyst ${tall(p.innAtr, 1)} × ATR under toppen de siste ${p.innLengde} lysene (ca. ${Math.round(p.innLengde / 6)} døgn), altså litt før selve utbruddet. ATR er hvor mye kursen pleier å svinge per lys. v1.2 venter til kursen er over toppen.`,
-      `Men bare når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}, ca. ${Math.round(p.btcLengde / 6)} døgn) og over salgslinjen under.`,
-      `Selger når kursen lukker under bunnen de siste ${p.utLengde} lysene, og selger alt når Bitcoin lukker under sin salgslinje (EMA ${p.btcUt}, ca. ${Math.round(p.btcUt / 6)} døgn). v1.2 selger ikke når Bitcoin snur, den bare lar være å kjøpe.`,
+      `Kjøper når kursen lukker høyst ${tall(p.innAtr, 1)} × ATR under toppen de siste ${p.innLengde} lysene (${ca(p.innLengde)}), altså litt før selve utbruddet. ATR er hvor mye kursen pleier å svinge per lys. v1.2 venter til kursen er over toppen.`,
+      `Men bare når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}, ${ca(p.btcLengde)}) og over salgslinjen under.`,
+      `Selger når kursen lukker under bunnen de siste ${p.utLengde} lysene, og selger alt når Bitcoin lukker under sin salgslinje (EMA ${p.btcUt}, ${ca(p.btcUt)}). v1.2 selger ikke når Bitcoin snur, den bare lar være å kjøpe.`,
       'Bare kjøp: den låner aldri og shorter aldri. Når Bitcoin er i nedtrend, står pengene i USDT.',
       LIKDEL_TEKST + ' Ingen tidsgrense, som v1.2.',
       V6_TEKST_FORSKNING,
@@ -1112,7 +1135,8 @@
     const variant = (f.variant || {})[iv] || (iv === '1d' ? (f.variant || {})['4h'] : null);
     const fp = iv === '1d' && f.param && f.param.maksTimer ? Object.assign({}, f.param, { maksTimer: f.param.maksTimer * 6 }) : f.param;
     const param = Object.assign({}, FELLES, { maksTimer: TIDSGRENSE[f.stil][iv] }, fp, variant, (overstyr || {})[id]);
-    return { id, familie: m[1], intervall: iv, ivMs: INTERVALL_MS[iv], navn: f.navn, type: f.type, kort: f.kort, stil: f.stil, param };
+    const kort = f.type === 'Egen' && (iv === '15m' || iv === '1h') ? f.kort.replace('240 timer', TIDSGRENSE.trend[iv] + ' timer') : f.kort;
+    return { id, familie: m[1], intervall: iv, ivMs: INTERVALL_MS[iv], navn: f.navn, type: f.type, kort, stil: f.stil, param };
   }
   // Strategien med bare én mynt («alene»): samme regler, men hele kontoen kan stå i den ene mynten.
   // Brukes til å regne ut hver mynt for seg, så dashbordet kan dele pengene likt på myntene man velger.
@@ -1121,11 +1145,16 @@
     return lagStrategi(id, { [id]: Object.assign({}, egne, { maksAndelPerMynt: 1 }) });
   }
   function alleStrategier(cfg) { return strategiIder().map(id => lagStrategi(id, cfg && cfg.overstyr)); }
+  // Handlene lagres alltid for felles konto med alle myntene og for hver mynt alene. For utvalgene av mynter og for
+  // lånenivåene lagres de bare for våre egne strategier, og ikke på 15 minutter og 1 time (tusenvis av handler i
+  // rundt 40 filer per strategi ville tatt for mye plass på datagrenen).
+  function handlerOveralt(strat) { return !!strat && strat.type === 'Egen' && strat.intervall !== '15m' && strat.intervall !== '1h'; }
 
   // marked: 'aksjer' eller 'valuta' for døgnlysene (standard aksjer).
   function forklaring(strat, marked) {
     const f = FAMILIER[strat.familie], p = strat.param, dogn = strat.intervall === '1d';
-    const ut = dogn ? forklaringDogn(f, p, marked === 'valuta') : f.forklaring(p).slice();
+    const kortLys = !dogn && f.type === 'Egen' && strat.intervall !== '4h';
+    const ut = dogn ? forklaringDogn(f, p, marked === 'valuta') : kortLys ? forklaringKortLys(f, p, strat.intervall) : f.forklaring(p).slice();
     ut.push(`Stopp-tap ${tall(p.stoppAtr, 1)} × ATR under kjøpet${strat.familie === 'supertrend' ? ' (eller på Supertrend-linjen)' : ''}.`);
     if (p.malAtr > 0) ut.push(`Kursmål ${tall(p.malAtr, 1)} × ATR over kjøpet.`);
     if (p.trailStartR > 0 && p.trailAtr > 0) ut.push(`Når gevinsten er like stor som risikoen, flyttes stoppen til «gevinst etter gebyr» og følger så ${tall(p.trailAtr, 1)} × ATR under toppen.`);
@@ -1147,6 +1176,23 @@
         'med euroen (EUR mot USD) som markedsfilter i stedet for BTC. Reglene er ikke tilpasset valutaene.'
       : 'Laget for krypto på 4-timerslys. Her brukes de samme reglene på døgnlys for aksjene (ett lys er én handelsdag), ' +
         'med S&P 500-fondet SPY som markedsfilter i stedet for BTC. Reglene er ikke tilpasset aksjene.', ...linjer];
+  }
+
+  // Våre egne strategier på 15 minutter og 1 time (eieren ba om dem 17. desember 2026): de er laget og prøvd på
+  // 4-timerslys, og her brukes de samme reglene med like mange lys. Tidene i teksten regnes om, og resultatene fra
+  // forskningen (linjer med «+N %» og «Utviklet …») tas ut, siden de gjelder 4 timer.
+  const LYSNAVN = { '15m': '15-minutterslys', '1h': 'timelys', '4h': '4-timerslys' };
+  function forklaringKortLys(f, p, iv) {
+    const grense = TIDSGRENSE.trend[iv], grenseTekst = `${grense} timer${grense >= 48 ? ` (${grense / 24} døgn)` : ''}`;
+    tekstIv = iv;
+    let linjer;
+    try { linjer = f.forklaring(p); } finally { tekstIv = '4h'; }
+    linjer = linjer
+      .filter(l => !/[+−-]\d[\d  ]*(,\d+)? %/.test(l) && !/^(Utviklet|Prøvd|Laget for|Laget etter)/.test(l))
+      .map(l => l.replace(/240 timer \(10 døgn\)/g, grenseTekst).replace(/4-timers lys/g, LYSNAVN[iv]).replace(' (på det meste rundt 190 % i historikken)', ''));
+    return [`Laget og prøvd på 4-timerslys. Her brukes de samme reglene på ${LYSNAVN[iv]}, med like mange lys: 100 lys er ` +
+      `${iv === '15m' ? 'ca. 25 timer' : 'ca. 4 døgn'} i stedet for ca. 17 døgn. Reglene er ikke tilpasset de korte lysene, og tallene fra ` +
+      'forskningen gjelder ikke her. Flere handler betyr også mer i gebyrer.', ...linjer];
   }
 
   // alle: lysene for alle myntene i samme intervall ({ BTCUSDT: [...], ... }), for strategier som ser på hele markedet.
@@ -1238,15 +1284,23 @@
     };
   }
 
+  // Symbolet for en mynt (BTC -> BTCUSDT). Huskes, fordi verdien regnes ut for hvert lys i backtestene og det
+  // ellers lages en ny streng (og nye lister fra Object.entries) hver gang.
+  const symHurtig = {};
+  function symAv(mynt, valuta) { const h = symHurtig[valuta] || (symHurtig[valuta] = {}); return h[mynt] || (h[mynt] = mynt + valuta); }
   function verdi(konto, priser) {
     let sum = 0;
-    for (const [mynt, antall] of Object.entries(konto.saldo)) {
-      if (mynt === konto.valuta) sum += antall;
-      else if (antall && priser[mynt + konto.valuta]) sum += antall * priser[mynt + konto.valuta];
+    const val = konto.valuta, saldo = konto.saldo, lan = konto.lan;
+    for (const mynt in saldo) {
+      const antall = saldo[mynt];
+      if (mynt === val) sum += antall;
+      else if (antall) { const p = priser[symAv(mynt, val)]; if (p) sum += antall * p; }
     }
-    for (const [mynt, antall] of Object.entries(konto.lan || {})) {
-      const p = priser[mynt + konto.valuta] || (konto.posisjoner[mynt + konto.valuta] || {}).inngang;
-      if (antall && p) sum -= antall * p;
+    if (lan) for (const mynt in lan) {
+      const antall = lan[mynt];
+      if (!antall) continue;
+      const sym = symAv(mynt, val), p = priser[sym] || (konto.posisjoner[sym] || {}).inngang;
+      if (p) sum -= antall * p;
     }
     return sum;
   }
@@ -1354,7 +1408,9 @@
   // Med lån (cfg.laan) også renten på lånte USDT: den legges til lånet og summeres i konto.laanRente.
   function belastRente(konto, priser, tid, cfg) {
     const sats = cfg.laanRente != null ? cfg.laanRente : STANDARD.laanRente;
-    for (const pos of Object.values(konto.posisjoner)) {
+    const P = konto.posisjoner;
+    for (const sym in P) {
+      const pos = P[sym];
       if (!pos.short) continue;
       const fra = pos.renteTid || pos.tid;
       if (tid <= fra) continue;
@@ -1379,7 +1435,8 @@
   // Lånte USDT: det som mangler når pengene fra short-salg (bundet som sikkerhet) er holdt utenfor.
   function gjeld(konto) {
     let bundet = 0;
-    for (const p of Object.values(konto.posisjoner)) if (p.short) bundet += p.kostnad;
+    const P = konto.posisjoner;
+    for (const sym in P) if (P[sym].short) bundet += P[sym].kostnad;
     return Math.max(0, bundet - konto.saldo[konto.valuta]);
   }
   // Hvor godt lånene er dekket til prisene som er oppgitt: verdiene delt på lånene (USDT og lånte mynter), slik Binance
@@ -1387,18 +1444,21 @@
   function laanNivaa(konto, priser) {
     const v = konto.valuta;
     let eier = Math.max(0, konto.saldo[v]), skylder = Math.max(0, -konto.saldo[v]);
-    for (const [mynt, antall] of Object.entries(konto.saldo)) if (mynt !== v && antall) eier += antall * (priser[mynt + v] || 0);
-    for (const [mynt, antall] of Object.entries(konto.lan || {})) if (antall) skylder += antall * (priser[mynt + v] || 0);
+    const saldo = konto.saldo, lan = konto.lan;
+    for (const mynt in saldo) if (mynt !== v && saldo[mynt]) eier += saldo[mynt] * (priser[symAv(mynt, v)] || 0);
+    if (lan) for (const mynt in lan) if (lan[mynt]) skylder += lan[mynt] * (priser[symAv(mynt, v)] || 0);
     return skylder > 0 ? eier / skylder : Infinity;
   }
 
   // ---------- Risiko ----------
 
+  let aarDato = '', aarSist = '';
   function oppdaterRisiko(konto, verdiNaa, tid, cfg) {
     const meldinger = [];
     const dato = osloDato(tid);
+    if (dato !== aarDato) { aarDato = dato; aarSist = dato.slice(0, 4); }   // året huskes per dato (kalles for hvert lys)
     if (!konto.dag || konto.dag.dato !== dato) konto.dag = { dato, start: verdiNaa, stoppet: false };
-    if (!konto.aar || konto.aar.aar !== dato.slice(0, 4)) konto.aar = { aar: dato.slice(0, 4), start: verdiNaa };
+    if (!konto.aar || konto.aar.aar !== aarSist) konto.aar = { aar: aarSist, start: verdiNaa };
     if (verdiNaa > konto.topp) konto.topp = verdiNaa;
     const r = cfg.risiko;
     if (!konto.dag.stoppet && r.dagligTapsgrense && verdiNaa < konto.dag.start * (1 - r.dagligTapsgrense)) {
@@ -1563,7 +1623,7 @@
   }
   function referanseVerdi(ref, priser) {
     let v = 0;
-    for (const [s, a] of Object.entries(ref || {})) v += a * (priser[s] || 0);
+    if (ref) for (const s in ref) v += ref[s] * (priser[s] || 0);
     return v;
   }
 
@@ -1632,21 +1692,39 @@
     const iv = strat.ivMs, slure = cfg.slure, cfgStr = risikoFor(cfg, strat, syms.length);
     const filtre = valg.filtre || {};
     const ind = {};
-    const alle = new Set();
     // Lysene ligger vanligvis i stigende tid: da finnes lyset for hvert tidspunkt med en peker per mynt (mye raskere
     // enn et oppslag per mynt og lys). Ellers brukes en tabell fra tid til plass.
     let stigende = true;
     for (const s of syms) {
       ind[s] = (valg.ind && valg.ind[s]) || indikatorer(strat, data[s], s, valg.alle || data);
       const d = data[s];
-      for (let i = 0; i < d.length; i++) {
-        const tt = d[i].t;
-        if (i && !(tt > d[i - 1].t)) stigende = false;
-        if ((!valg.fra || tt >= valg.fra) && (!valg.til || tt + iv <= valg.til)) alle.add(tt);
-      }
+      for (let i = 1; i < d.length && stigende; i++) if (!(d[i].t > d[i - 1].t)) stigende = false;
     }
     const idx = stigende ? null : syms.map(s => new Map(data[s].map((x, i) => [x.t, i])));
     const N = syms.length, lys = syms.map(s => data[s]), pek = new Array(N).fill(0), plass = new Array(N).fill(-1);
+    const iPerioden = tt => (!valg.fra || tt >= valg.fra) && (!valg.til || tt + iv <= valg.til);
+    // Alle tidspunktene i perioden, i stigende rekkefølge og uten gjentakelser: flettet rett fra seriene når de er
+    // stigende, ellers samlet i et sett og sortert.
+    let tider;
+    if (stigende) {
+      const p = new Array(N).fill(0);
+      tider = [];
+      for (;;) {
+        let t = Infinity;
+        for (let k = 0; k < N; k++) { const d = lys[k]; if (p[k] < d.length && d[p[k]].t < t) t = d[p[k]].t; }
+        if (t === Infinity) break;
+        for (let k = 0; k < N; k++) { const d = lys[k]; if (p[k] < d.length && d[p[k]].t === t) p[k]++; }
+        if (iPerioden(t)) tider.push(t);
+      }
+    } else {
+      const alle = new Set();
+      for (const d of lys) for (let i = 0; i < d.length; i++) if (iPerioden(d[i].t)) alle.add(d[i].t);
+      tider = [...alle].sort((a, b) => a - b);
+    }
+    // valg.signaler ({}): kjøpssignalene per mynt og lys huskes her og kan brukes igjen i flere kjøringer av samme
+    // strategi på de samme lysene (felles konto, hver mynt alene og utvalg av myntene). Signalet avhenger bare av
+    // lysene, indikatorene og strategiens regler, ikke av kontoen. undefined = ikke regnet ut, null = ikke kjøp.
+    const memo = valg.signaler ? syms.map(s => valg.signaler[s] || (valg.signaler[s] = new Array(data[s].length))) : null;
     // Setter plass[k] til plassen til lyset som starter ved t for mynt k (−1 når mynten ikke har noe lys da).
     const finn = t => {
       for (let k = 0; k < N; k++) {
@@ -1658,7 +1736,6 @@
         plass[k] = p < d.length && d[p].t === t ? p : -1;
       }
     };
-    const tider = [...alle].sort((a, b) => a - b);
     const konto = nyKonto(cfg, tider[0]);
     const kurve = [], priser = {}, ventende = {}, startPriser = {};
     if (tider.length) { finn(tider[0]); for (let k = 0; k < N; k++) if (plass[k] >= 0) startPriser[syms[k]] = lys[k][plass[k]].o; }
@@ -1745,8 +1822,13 @@
           const f = forvaltPosisjon(strat, pos, data[s], ind[s], i, cfg);
           if (f.selg) ventende[s] = { type: 'selg', grunn: f.selg };
         } else {
-          const sg = signalInn(strat, data[s], ind[s], i, cfg);
-          if (sg.kjop && kanKjope(konto, s, cfgStr, tLukk).ok) ventende[s] = { type: 'kjop', signal: sg };
+          let sg = memo ? memo[k][i] : undefined;
+          if (sg === undefined) {
+            sg = signalInn(strat, data[s], ind[s], i, cfg);
+            if (!sg.kjop) sg = null;
+            if (memo) memo[k][i] = sg;
+          }
+          if (sg && kanKjope(konto, s, cfgStr, tLukk).ok) ventende[s] = { type: 'kjop', signal: sg };
         }
       }
       kurve.push(laan ? [tLukk, vNaa, referanseVerdi(ref, priser), konto.laanRente || 0] : [tLukk, vNaa, referanseVerdi(ref, priser)]);
@@ -1974,8 +2056,8 @@
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 31,
-    strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
+    VERSJON: 32,
+    strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, handlerOveralt, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg, simulerShort, simulerDekk, lukkFyll,
     nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente, gjeld, laanNivaa, TVANGSSALG,
     oppdaterRisiko, kanKjope, storrelse, risikoFor, bremsFaktor,

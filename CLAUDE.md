@@ -411,13 +411,14 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `#bok-<id>` åpner en bok. Lages bøkene på nytt, må `.bin`-filene og siden krypteres og publiseres sammen.
 
 ## Trading (skuff.no/trading/)
-- Dagshandel-bot for 7 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, ADA, LINK; de tre siste
-  lagt til 13. desember 2026 etter ønske fra eieren; DOGE, TRX, AVAX, LTC, DOT, BCH og XLM tatt ut igjen 17. desember 2026 etter ønske fra eieren), med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
+- Dagshandel-bot for 8 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, ADA, LINK, NEXO; SOL, ADA og LINK
+  lagt til 13. desember 2026 etter ønske fra eieren; DOGE, TRX, AVAX, LTC, DOT, BCH og XLM tatt ut igjen 17. desember 2026 etter ønske fra eieren;
+  NEXO lagt til 17. desember 2026 etter ønske fra eieren, med kurser fra 29. april 2022), med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
   1 000 fiktive USD, tar med gebyrer og senere kan kobles til Binance, og samme dag om minst 10 strategier med 1 000 fiktive
   USD hver, som kan sammenlignes over 90–365 dager og aktiveres. Detaljer og Binance-oppsett: `trading/README.md`.
 - `trading/js/motor.js` er felles for boten (Node) og dashbordet (nettleseren): indikatorer, strategiene (`FAMILIER`: 24 typer
-  × `INTERVALLER` 15m/1h/4h = 72, to typer bare på 4h, pluss våre egne `egen-v<n>`, minus `FJERNET` (33 som tapte hvert år
-  2018–2026, tatt ut 13. desember 2026 etter ønske fra eieren; kan fortsatt prøves under «Test strategi») = 53, id `<type>-<lys>`, `lagStrategi(id, overstyr)`), felles `signalInn`/`forvaltPosisjon`
+  × `INTERVALLER` 15m/1h/4h = 72, to typer bare på 4h, pluss våre tolv egne `egen-v<n>` på alle tre lyslengdene, minus `FJERNET` (33 som tapte hvert år
+  2018–2026, tatt ut 13. desember 2026 etter ønske fra eieren; kan fortsatt prøves under «Test strategi») = 77, id `<type>-<lys>`, `lagStrategi(id, overstyr)`), felles `signalInn`/`forvaltPosisjon`
   (stopp × ATR, kursmål, glidende stopp, tidsgrense), risiko, gebyrer (`simulerKjop`/`simulerSalg`: som Binance trekkes
   kjøpsgebyret i mynten og salgsgebyret i USDT, avrundet til Binance sine steg), regnskap og `backtest(data, cfg, strategi, valg)`.
   «Myntkast» er en kontroll som kjøper tilfeldig (fast `terning`, likt i backtest og live). Kjør `node --test trading/bot/test.js`.
@@ -432,7 +433,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - `trading/bot/historikk.js <datamappe>` kjører alle strategiene sammenhengende fra 1. januar 2018 (15-minutterslys hentet én
   gang og lagret ett år per fil i `~/.cache/skuff-trading-lys`, i GitHub sin hurtiglagring; 1h og 4h settes sammen av dem) og
   skriver `historikk/dager.json` (per strategi og døgn: endring i ln(verdi), døgnets laveste, handler, gebyrer) og
-  `historikk/aar.json`. `periodeStat()`/`periodeKurve()` i motor.js regner ut en periode med 1 000 USD ved start, både i
+  `historikk/aar.json`. Indikatorene og kjøpssignalene regnes ut én gang per strategi og brukes om igjen for felles konto,
+  hver mynt alene og utvalgene (`valg.signaler` i `backtest()`); endringer der må gi nøyaktig de samme tallene som før. `periodeStat()`/`periodeKurve()` i motor.js regner ut en periode med 1 000 USD ved start, både i
   skriptet og på dashbordet («År for år» og «Velg periode» under Strategier, «Siden 2018» på siden for en strategi).
   Uten minste ordre og avrunding, så prosentene ikke avhenger av kontoens størrelse.
 - Børsene har samme grensesnitt: `bors/papir.js` (kjøp til ask, salg til bid, pluss `slure`) og `bors/binance.js`
@@ -456,7 +458,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   strategi som slår v1.2 de siste 4 og 6 årene, og som bare kjøper, aldri låner eller shorter) er v1.2 med tre endringer: kjøper
   alt når kursen er innen `innAtr` × ATR fra toppen, stopp 3 × ATR, og selger når Bitcoin lukker under EMA `btcUt`. Forsket fram
   med hele perioden sett og 17 kontrollmynter som sjekk, så tallene er ingen ærlig prøve (se «v6» i `trading/README.md`).
-  Nye egne strategier skal bare kjøpe, med mindre eieren ber om short. Fra v3 utvikles og prøves de
+  Nye egne strategier skal bare kjøpe, med mindre eieren ber om short. Alle egne finnes også på 15 minutter og 1 time
+  (eieren ba om det 17. desember 2026): samme regler og like mange lys, ikke tilpasset de korte lysene. Forklaringen
+  (`forklaringKortLys()`) skal alltid si det, og tallene fra forskningen gjelder bare 4 timer. På 15 minutter taper alle
+  de siste 2 og 4 årene (se «Egne strategier på 15 minutter og 1 time» i `trading/README.md`). Fra v3 utvikles og prøves de
   også på andre mynter (`--mynter A,B,…`, lys fra data-api.binance.vision i hurtiglageret), fordi 2024– er sett. Familiene kan ha `intervaller`,
   `lysTrengs` (boten og backtestene henter flere lys), `marked: true` (`ind` får `ctx.alle` med alle myntene og Bitcoin)
   og egen risiko (`risikoPerHandel`, `maksAndelPerMynt` i `param`, brukt via `risikoFor`), og en brems for året eller fall fra
@@ -489,7 +494,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `historikk/solo.json`, regnet sammen av `M.delStat`/`M.delKurve`). Alle kolonnene skal alltid vises, uansett mynter.
   For noen utvalg (alle unntatt én mynt, og BTC, ETH, XRP og BNB; eieren ba om det 17. desember 2026) regner historikken
   i tillegg ut én felles konto med bare de myntene (`historikk/utvalg/<mynter>/`, listen i `utvalg` i `aar.json`,
-  handlene bare for `egen-*`). Da viser periodene fra historikken den felles kontoen (`utvalg()`/`sett()` i dashbord.js,
+  handlene bare for `egen-*` på 4 timer, `M.handlerOveralt()`). Da viser periodene fra historikken den felles kontoen (`utvalg()`/`sett()` i dashbord.js,
   `deltH()` er sann bare når pengene er delt likt), fordi delt likt og felles konto ikke kan sammenlignes. Teksten under
   myntvalget skal alltid si hvilket regnestykke som vises.
 - Sparing (eieren ba om det 17. desember 2026): fast innskudd i USD hver måned og uttak av en andel av beholdningen ved
@@ -500,7 +505,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   historikken). `cfg.laan` i `storrelse()`: strategien handler som om kontoen var så mye større, og det som mangler,
   lånes (høyst lån × verdien ved kjøpet). Renten på lånte USDT trekkes i `belastRente()` (`gjeld()`), og er verdiene
   under `laanGrense` (1,1) ganger lånene, selges alt (`laanNivaa()`, `TVANGSSALG`). `historikk.js` kjører alt en gang
-  til per nivå (`M.LAAN_NIVAA`, egne prosesser) til `historikk/laan-<N>/`, med handlene bare for våre egne strategier;
+  til per nivå (`M.LAAN_NIVAA`, egne prosesser med minnetak `MINNE_MB`) til `historikk/laan-<N>/`, med handlene bare for våre egne strategier på 4 timer;
   døgntallene får `r` (rente) og `ls`, handlene kolonnen `lan`. Dashbordet bytter datasett med `LAAN`/`hist()`/
   `byttLaan()`, og `laanMerknad()` skal alltid stå i teksten når lånet er med. Uten lån skal alle tall være helt
   uendret. Boten og backtestene låner aldri (`cfg.laan = 0`). Se «Lån» i `trading/README.md`.

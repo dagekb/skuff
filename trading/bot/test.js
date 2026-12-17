@@ -90,19 +90,31 @@ function kunstigeLys(n, ivMs, frø = 7) {
 
 test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne, med overstyring', () => {
   const ider = M.strategiIder();
-  // 86 i alt (med v1.1, v1.2, v2.1, v2.2, v3.2, v4.2, v5 og v6), minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
+  // 86 med de egne bare på 4 timer (v1.1, v1.2, v2.1, v2.2, v3.2, v4.2, v5 og v6 medregnet), pluss de 12 egne på
+  // 15 minutter og 1 time (24), minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
   assert.strictEqual(M.FJERNET.size, 33);
-  assert.strictEqual(ider.length, 86 - 33);
+  assert.strictEqual(ider.length, 86 + 24 - 33);
+  assert.strictEqual(ider.filter(id => M.lagStrategi(id).type === 'Egen').length, 36);
   assert.strictEqual(new Set(ider).size, ider.length);
   assert.ok(ider.includes('gullkors-4h') && !ider.includes('gullkors-1h') && ider.includes('ichimoku-4h'));
   assert.ok(!ider.includes('ichimoku-15m') && !ider.some(id => id.startsWith('rsi2-')) && ider.includes('myntkast-4h'));
   // Fjernede strategier kan fortsatt bygges (for «Test strategi» og gamle handler).
   for (const id of M.FJERNET) assert.ok(M.lagStrategi(id), id);
   assert.ok(ider.includes('egen-v1-4h') && ider.includes('egen-v2-4h') && ider.includes('egen-v3-4h'));
-  assert.strictEqual(M.lagStrategi('egen-v3-1h'), null);
+  // Våre egne finnes også på 15 minutter og 1 time: samme regler og like mange lys, og tidsgrensen som de andre
+  // trendstrategiene har på de lysene (24 og 72 timer i stedet for 240).
+  for (const f of Object.keys(M.FAMILIER).filter(k => M.FAMILIER[k].type === 'Egen')) for (const iv of ['15m', '1h', '4h']) assert.ok(ider.includes(`${f}-${iv}`), `${f}-${iv}`);
+  assert.strictEqual(M.lagStrategi('egen-v3-1h').param.maksTimer, 72);
+  assert.strictEqual(M.lagStrategi('egen-v1-15m').param.maksTimer, 24);
+  assert.strictEqual(M.lagStrategi('egen-v1-1-15m').param.maksTimer, 0);
+  assert.deepStrictEqual(Object.assign({}, M.lagStrategi('egen-v6-15m').param), Object.assign({}, M.lagStrategi('egen-v6-4h').param));
+  assert.ok(/tidsgrensen på 24 timer/.test(M.lagStrategi('egen-v1-1-15m').kort) && /tidsgrensen på 240 timer/.test(M.lagStrategi('egen-v1-1-4h').kort));
+  // Handlene lagres for utvalg og lånenivåer bare for de egne på 4 timer (og døgnlys).
+  assert.ok(M.handlerOveralt(M.lagStrategi('egen-v6-4h')) && M.handlerOveralt(M.lagStrategi('egen-v6-1d')));
+  assert.ok(!M.handlerOveralt(M.lagStrategi('egen-v6-15m')) && !M.handlerOveralt(M.lagStrategi('egen-v6-1h')) && !M.handlerOveralt(M.lagStrategi('ema-kryss-4h')));
   assert.ok(ider.includes('egen-v4-4h') && M.lagStrategi('egen-v4-4h').param.aarsLaas === 0.1);
   assert.strictEqual(M.lagStrategi('egen-v2-4h').param.stoppAtr, 3);
-  assert.strictEqual(M.lagStrategi('egen-v1-1h'), null);
+  assert.strictEqual(M.lagStrategi('gullkors-1h'), null);
   // v1.1 er v1 uten tidsgrense.
   const v11 = M.lagStrategi('egen-v1-1-4h'), v1 = M.lagStrategi('egen-v1-4h');
   assert.ok(ider.includes('egen-v1-1-4h') && v11.param.maksTimer === 0 && v1.param.maksTimer === 240);
@@ -149,7 +161,8 @@ test('alle strategiene gir signaler uten feil, og myntkastet er likt hver gang',
         assert.ok(sg.mal == null || sg.mal > sg.pris, `${id}: mål ${sg.mal}`);
       }
     }
-    if (id.endsWith('-1h') && !['bollinger-1h'].includes(id)) assert.ok(kjop > 0, `${id} kjøpte aldri på 800 lys`);
+    // Våre egne trenger Bitcoin som markedsfilter og kjøper ikke på en mynt alene (de prøves i egne tester).
+    if (id.endsWith('-1h') && !['bollinger-1h'].includes(id) && st.type !== 'Egen') assert.ok(kjop > 0, `${id} kjøpte aldri på 800 lys`);
   }
   const a = M.terning('BTCUSDT|123'), b = M.terning('BTCUSDT|123');
   assert.strictEqual(a, b);
@@ -487,7 +500,7 @@ test('short i backtest: tjener på fall, og v5 shorter bare når Bitcoin er i ne
 
 test('egen v6: kjøper nær toppen, selger når Bitcoin faller under salgslinjen, og shorter aldri', () => {
   const st = M.lagStrategi('egen-v6-4h'), p = st.param;
-  assert.ok(M.strategiIder().includes('egen-v6-4h') && M.lagStrategi('egen-v6-1h') === null);
+  assert.ok(M.strategiIder().includes('egen-v6-4h') && M.strategiIder().includes('egen-v6-1h') && M.strategiIder().includes('egen-v6-15m'));
   assert.deepStrictEqual([p.innLengde, p.innAtr, p.utLengde, p.btcLengde, p.btcUt, p.stoppAtr, p.maksTimer, p.likDel], [100, 1, 40, 600, 400, 3, 0, 1]);
   // Lik del av kontoen, som v1.2.
   const r5 = M.risikoFor(M.medStandard({}), st, 5).risiko;
@@ -529,6 +542,15 @@ test('egen v6: kjøper nær toppen, selger når Bitcoin faller under salgslinjen
   // Forklaringen sier at tallene ikke er en ærlig prøve, og for aksjene tas kryptotallene ut.
   const f = M.forklaring(st).join(' ');
   assert.ok(/hele 2018–2026 sett/.test(f) && /Stopp-tap 3,0 × ATR/.test(f) && /ingen ærlig prøve/.test(f) && /shorter aldri/.test(f), f);
+  // På 15 minutter og 1 time: tydelig merket, tidene regnet om, og uten tallene fra forskningen på 4 timer.
+  const f1 = M.forklaring(M.lagStrategi('egen-v6-1h')).join(' '), f15 = M.forklaring(M.lagStrategi('egen-v6-15m')).join(' ');
+  assert.ok(/Laget og prøvd på 4-timerslys/.test(f1) && /på timelys/.test(f1) && /100 lysene \(ca\. 4 døgn\)/.test(f1) && /EMA 600, ca\. 25 døgn/.test(f1), f1);
+  assert.ok(/på 15-minutterslys/.test(f15) && /100 lysene \(ca\. 25 timer\)/.test(f15) && /EMA 400, ca\. 4 døgn/.test(f15), f15);
+  assert.ok(!/[+−-]\d[\d  ]* %/.test(f1 + f15) && !/hele 2018–2026 sett/.test(f1 + f15) && /shorter aldri/.test(f15));
+  assert.ok(/100 lysene \(ca\. 17 døgn\)/.test(f) && /EMA 600, ca\. 100 døgn/.test(f) && /EMA 400, ca\. 67 døgn/.test(f), f);
+  const f11 = M.forklaring(M.lagStrategi('egen-v1-1-15m')).join(' ');
+  assert.ok(/v1 selger senest etter 24 timer, som er standarden for alle trendstrategiene på 15-minutterslys/.test(f11) && !/240 timer/.test(f11), f11);
+  assert.ok(/senest etter 72 timer \(3 døgn\)/.test(M.forklaring(M.lagStrategi('egen-v2-1-1h')).join(' ')));
   const fd = M.forklaring(M.lagStrategi('egen-v6-1d')).join(' ');
   assert.ok(fd.includes('S&P 500') && !/\+\d[\d  ]* %/.test(fd), fd);
 });
@@ -767,4 +789,55 @@ test('historikk med lån: egne mapper per nivå, rente i døgntallene og lånet 
   // Et nivå som ikke lenger er med, ryddes bort.
   assert.ok(await Hm.kjor(m0, Object.assign({}, valg, { naa: naa + 2000, laanNivaa: [50], tving: true })));
   assert.ok(!fs.existsSync(path.join(m0, 'historikk', 'laan-100')));
+});
+
+test('hurtigveiene gir samme svar: glidende topp og bunn, Bitcoin-filteret og gjenbrukte kjøpssignaler', () => {
+  // Glidende høyeste og laveste mot den enkle utregningen, også med like verdier etter hverandre.
+  let frø = 7;
+  const tilf = () => (frø = (frø * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const v = Array.from({ length: 600 }, (x, i) => (i % 37 < 5 ? 10 : Math.round(tilf() * 50)));
+  for (const n of [1, 2, 7, 40, 100]) {
+    const h = M.hoyesteFor(v, n), l = M.lavesteFor(v, n);
+    for (let i = 0; i < v.length; i++) {
+      if (i < n) { assert.ok(h[i] == null && l[i] == null); continue; }
+      assert.strictEqual(h[i], Math.max(...v.slice(i - n, i)), `høyeste ${n} ${i}`);
+      assert.strictEqual(l[i], Math.min(...v.slice(i - n, i)), `laveste ${n} ${i}`);
+    }
+  }
+  // Bitcoin-filteret: likt med og uten stigende tid (pekere eller tabell), og null der Bitcoin mangler lys.
+  const iv = 144e5, btc = kunstigeLys(1500, iv), mynt = kunstigeLys(1500, iv).slice(200).filter((x, i) => i % 97 !== 5);
+  const st = M.lagStrategi('egen-v6-4h');
+  const I = M.indikatorer(st, mynt, 'TESTUSDT', { TESTUSDT: mynt, BTCUSDT: btc });
+  const e6 = M.ema(btc.map(x => x.c), 600), e4 = M.ema(btc.map(x => x.c), 400), plass = new Map(btc.map((x, i) => [x.t, i]));
+  mynt.forEach((x, i) => {
+    const j = plass.get(x.t);
+    assert.strictEqual(I.btcOk[i], e6[j] == null ? null : btc[j].c > e6[j], 'btcOk ' + i);
+    assert.strictEqual(I.btcSvak[i], e4[j] == null ? null : btc[j].c < e4[j], 'btcSvak ' + i);
+  });
+  const snudd = mynt.slice().reverse(), Is = M.indikatorer(st, snudd, 'TESTUSDT', { TESTUSDT: snudd, BTCUSDT: btc });
+  assert.deepStrictEqual(Is.btcOk.slice().reverse(), I.btcOk);
+  const kort = btc.slice(0, 900), Ik = M.indikatorer(st, mynt, 'TESTUSDT', { TESTUSDT: mynt, BTCUSDT: kort });
+  assert.ok(Ik.btcOk.slice(-100).every(x => x === null) && Ik.btcOk.some(x => x !== null));
+  // Et nytt siste lys i samme liste gir ny utregning (boten og dashbordet oppdaterer det siste lyset).
+  const btc2 = btc.map(x => Object.assign({}, x)), sisteFor = M.indikatorer(st, btc2, 'BTCUSDT', { BTCUSDT: btc2 }).btcOk[btc2.length - 1];
+  btc2[btc2.length - 1].c = sisteFor ? btc2[btc2.length - 1].c * 0.01 : btc2[btc2.length - 1].c * 100;
+  assert.strictEqual(M.indikatorer(st, btc2, 'BTCUSDT', { BTCUSDT: btc2 }).btcOk[btc2.length - 1], !sisteFor);
+
+  // Kjøpssignalene som huskes fra én kjøring, gir nøyaktig samme handler og kurve i den neste (felles konto og alene).
+  const data = { AUSDT: kunstigeLys(3000, 36e5), BUSDT: kunstigeLys(3000, 36e5).map(x => Object.assign({}, x, { c: x.c * 1.01, h: x.h * 1.02 })) };
+  const cfgT = { mynter: ['AUSDT', 'BUSDT'] }, filtre = { AUSDT: { steg: 0, minVerdi: 1e-12 }, BUSDT: { steg: 0, minVerdi: 1e-12 } };
+  for (const id of ['ema-kryss-1h', 'skilpadde-1h', 'utbrudd-1h']) {
+    const s1 = M.lagStrategi(id), ind = { AUSDT: M.indikatorer(s1, data.AUSDT, 'AUSDT', data), BUSDT: M.indikatorer(s1, data.BUSDT, 'BUSDT', data) };
+    const uten = M.backtest(data, cfgT, s1, { filtre, ind }), signaler = {};
+    const med = M.backtest(data, cfgT, s1, { filtre, ind, signaler }), igjen = M.backtest(data, cfgT, s1, { filtre, ind, signaler });
+    assert.ok(uten.handler.length > 4, id + ': for få handler i prøven');
+    assert.deepStrictEqual(med.handler, uten.handler, id);
+    assert.deepStrictEqual(igjen.handler, uten.handler, id);
+    assert.deepStrictEqual(igjen.kurve, uten.kurve, id);
+    assert.ok(signaler.AUSDT.some(x => x === null) && signaler.AUSDT.some(x => x && x.kjop), id + ': signalene ble ikke husket');
+    const solo = M.soloStrategi(id), aUten = M.backtest({ AUSDT: data.AUSDT }, cfgT, solo, { filtre, ind: { AUSDT: ind.AUSDT } });
+    const aMed = M.backtest({ AUSDT: data.AUSDT }, cfgT, solo, { filtre, ind: { AUSDT: ind.AUSDT }, signaler });
+    assert.deepStrictEqual(aMed.handler, aUten.handler, id + ' alene');
+    assert.deepStrictEqual(aMed.kurve, aUten.kurve, id + ' alene');
+  }
 });
