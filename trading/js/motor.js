@@ -1853,6 +1853,15 @@
   // ls = [største lån / verdien, laveste dekning (verdier / lån), antall tvangssalg] for hele kjøringen.
   const DAGTALL = ['d', 'lo', 'n', 'w', 'f', 'r'];
   const LAAN_NIVAA = [25, 50, 100];   // lånenivåene (prosent av kontoen) som historikken regnes ut for
+  // Børsene utregningene kan gjøres for: gebyret for en markedsordre (taker) og en ordre som blir stående (maker) på
+  // laveste trinn, uten rabatter. Binance: 0,10 %. Nexo Pro: 0,40 % / 0,30 % under 10 000 USD omsatt på 30 dager
+  // (pro.nexo.com/fees, lest 17. desember 2026; halvparten når gebyret betales med NEXO-mynten). Strategiene bruker
+  // markedsordre. BORS_EKSTRA er børsene historikken regnes ut for i tillegg, i historikk/bors-<navn>/.
+  const BORSER = {
+    binance: { navn: 'Binance', taker: 0.001, maker: 0.001 },
+    nexo: { navn: 'Nexo Pro', taker: 0.004, maker: 0.003 }
+  };
+  const BORS_EKSTRA = ['nexo'];
   function pakkUt(x) {
     if (typeof x !== 'string') return x;
     const ut = [];
@@ -2051,12 +2060,12 @@
 
   return {
     soloStrategi, soloSerie, delRefFaktor, delStat, delKurve, sparing, internrente, histRel, histRefRel, delRel, delRefRel,
-    histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag, pakkUt, LAAN_NIVAA,
+    histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag, pakkUt, LAAN_NIVAA, BORSER, BORS_EKSTRA,
     STANDARD, INTERVALL_MS, INTERVALLER, AKSJER, AKSJE_MARKED, VALUTAER, VALUTA_MARKED, FAMILIER, medStandard, flett, basis, osloDato,
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 32,
+    VERSJON: 33,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, handlerOveralt, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg, simulerShort, simulerDekk, lukkFyll,
     nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente, gjeld, laanNivaa, TVANGSSALG,

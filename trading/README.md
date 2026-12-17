@@ -153,6 +153,45 @@ På dashbordet:
   - **Forbehold**: lånet gjør alt større, også tapene (se siste 2 år). Tallene er fra den samme historikken som
     strategiene er utviklet på, så de er ingen ærlig prøve. Ekte lånerente varierer fra time til time, og
     `bors/binance.js` kan ikke låne.
+- **Børs** (bryteren «Børs» ved siden av lånet, eieren ba om den 17. desember 2026; lagres i nettleseren som
+  `trading-bors`): Binance eller Nexo Pro. Bare gebyret er forskjellig: kursene er de samme (fra Binance), siden Nexo
+  ikke har historiske kurser i API-et sitt. `M.BORSER` har satsene for en markedsordre på laveste trinn uten rabatter:
+  Binance 0,10 %, Nexo Pro 0,40 % (0,30 % for ordre som blir stående; under 10 000 USD omsatt på 30 dager, fra
+  pro.nexo.com/fees lest 17. desember 2026; halvparten når gebyret betales med NEXO-mynten, som ikke er regnet inn).
+  - **Dataene**: `historikk.js` kjører alt en gang til per børs i `M.BORS_EKSTRA` (etter lånenivåene, i egen prosess)
+    og skriver `historikk/bors-<navn>/` med de samme filene som ellers, og handlene bare for våre egne strategier på
+    4-timers lys, som for lånene. `aar.json` i hovedmappen har `borser` (dem som er regnet ut) og `borsBedt`. Alle
+    tallene for Binance er helt uendret. Å regne om fra de samme handlene ble prøvd og forkastet: det ga opptil 20
+    prosentpoeng for høy avkastning over seks år for strategier med mange handler, fordi størrelsen på kjøpene, pausene
+    etter tap og bremsene avhenger av kontoens verdi.
+  - **Dashbordet** (`BORS`, `hist()`, `byttBors()`, `borsMerknad()` i dashbord.js): gjelder de samme periodene som
+    lånet og sparingen. Lån er bare regnet ut med Binance sine gebyrer, så lånebryteren er slått av når en annen børs
+    er valgt. Papirhandelen og backtestene på 90–365 dager er alltid med Binance sine gebyrer.
+  - **Ekte handel**: skjemaet for nye oppsett har valget «Børs», men bare Binance kan kobles til. Nexo Pro tar bare
+    imot ordre som REST-kall med egne hoder (`X-API-KEY`, `X-NONCE`, `X-SIGNATURE`), som en nettside ikke får sende
+    uten at børsen tillater det (CORS), og WebSocket-en deres gir bare kurser og ordreoppdateringer. Adressen i
+    dokumentasjonen (`pro-api.nexo.io`, sist endret april 2023) svarte med Cloudflare-feil 1016 herfra 17. desember
+    2026, og Nexo har ingen testbørs. Derfor er ingenting bygget som sender ordre til Nexo.
+  - **Tallene** (felles konto, 8 mynter, til 17. desember 2026; Binance → Nexo Pro):
+
+    | | Siste 2 år | Siste 4 år | Siste 6 år | Siden 2018 |
+    |---|---|---|---|---|
+    | v6, 4 timer | −6,7 % → −15,0 % | +277,0 % → +204,9 % | +3 129 % → +2 346 % | +8 260 % → +5 603 % |
+    | v1.2, 4 timer | −9,4 % → −17,4 % | +155,6 % → +106,8 % | +1 392 % → +1 038 % | +2 390 % → +1 593 % |
+    | v4, 4 timer | −5,2 % → −11,1 % | +59,8 % → +57,7 % | +296,9 % → +273,4 % | +901,3 % → +674,2 % |
+    | v5, 4 timer | +38,4 % → +5,8 % | +204,8 % → +75,5 % | +1 962 % → +732,8 % | +22 866 % → +6 306 % |
+    | v6, 1 time | −16,9 % → −45,6 % | +64,8 % → −33,3 % | +273,2 % → +1,3 % | +979,7 % → +90,9 % |
+    | v1.2, 1 time | −8,5 % → −26,0 % | +51,7 % → −19,6 % | +222,3 % → +20,4 % | +613,7 % → +58,7 % |
+    | v2.1, 1 time | −35,6 % → −45,1 % | +155,6 % → +18,8 % | +2 707 % → +655,3 % | +17 421 % → +2 258 % |
+    | v6, 15 minutter | −65,2 % → −76,1 % | −68,4 % → −89,9 % | −74,2 % → −97,5 % | −65,4 % → −99,1 % |
+    | Kjøp og hold | −67,5 % → −67,6 % | +82,9 % → +82,4 % | +630,6 % → +628,4 % | +1 748 % → +1 743 % |
+
+    Fire ganger så høyt gebyr koster lite for strategiene med få handler (v6 og v1.2 på 4 timer: rundt 500 handler på
+    ni år) og nesten alt for dem med mange. Av de tolv egne på 1 time er bare én i pluss de siste 4 årene med
+    Nexo-gebyr (åtte med Binance), og på 15 minutter taper alle tolv i alle periodene. Av alle 77 strategiene er 28 i
+    pluss siden 2018 med Nexo-gebyr, mot 54 med Binance. Forbehold: tallene er sett i ettertid, kursene er Binance sine
+    (Nexo har færre kjøpere og selgere, så forskjellen mellom kjøps- og salgskurs er trolig større enn `slure` regner
+    med), og rabatten for å betale gebyret med NEXO er ikke med.
 - På siden for én strategi: «Per mynt» (dine mynter først, med summer) og «Per mynt, år for år» med myntens egen
   kursendring under hvert tall.
 
@@ -645,6 +684,91 @@ node trading/bot/bot.js trading/data --server 8080    # dashbordet på http://lo
 ```
 
 Node 20 eller nyere, ingen pakker å installere. `trading/data/` er i `.gitignore`.
+
+## Ekte handel i nettleseren (fanen «Ekte handel», 17. desember 2026)
+
+Eieren ba om en ekte trader på siden: API Key og Secret Key fylles inn i nettleseren, og siden handler på eierens
+egen Binance-konto. Flere oppsett kan gå samtidig, hvert med sin strategi, sine mynter, sin lyslengde (15 minutter,
+1 time eller 4 timer) og sin del av pengene.
+
+- **Bare mens siden er åpen.** Motoren går i nettleseren (`js/ekte-ui.js`), én runde i minuttet og like etter hvert
+  kvarter. Lukkes siden eller sovner enheten, skjer ingenting nytt. Stoppen (og kursmålet) legges derfor som ordre hos
+  Binance rett etter hvert kjøp, og bokføres neste gang siden åpnes.
+- **WebSocket-API-et, ikke REST.** Binance avviser signerte REST-kall fra nettsider (CORS stopper `X-MBX-APIKEY`).
+  WebSocket-API-et (`wss://ws-api.binance.com:443/ws-api/v3`) tar nøkkel, tid og signatur som vanlige felt, og virker
+  fra en nettside. Signaturen er HMAC-SHA256 over feltene sortert på navn (`nyttelast()`), kontrollert mot
+  eksempelet i Binance sin dokumentasjon. Lysene til signalene hentes åpent fra `data-api.binance.vision`.
+- **Nøklene blir i nettleseren.** Secret Key gjøres straks om til en WebCrypto-nøkkel som ikke kan leses ut igjen
+  (`lagSignNokkel`, `extractable: false`). Med «Husk på denne enheten» lagres API Key og den nøkkelen i IndexedDB
+  (`skuff-trading-ekte`). Teksten til Secret Key lagres aldri, verken i localStorage, logger eller sikkerhetskopien.
+  Nøklene skal aldri til repoet, datagrenen eller noen annen tjener. Nøkkelen skal ikke ha «Enable Withdrawals».
+- **Samme regler som papirhandelen.** `js/ekte.js` (motoren for ekte handel, også kjørbar i Node) bruker signalene,
+  stoppene, størrelsene og regnskapet fra `motor.js`. Hvert oppsett har sin egen konto i regnskapet, mens myntene
+  ligger samlet på Binance-kontoen. Ingen lån og ingen short (v5 kan ikke velges). Dagens tapsgrense og pausen etter
+  tap gjelder, nødstoppen er av som i historikken.
+- **USDC eller USDT** (`valuta` per oppsett, parene heter `BTCUSDC` osv.). Binance stengte handel mot USDT for kunder
+  i EØS 31. mars 2025 (MiCA), så en norsk konto må trolig bruke USDC. Siden prøver en ordre mot begge ved tilkobling
+  (`order.test`) og leser kontoens tillatelser: er USDT stengt, sier den fra og foreslår USDC. Alle myntene unntatt
+  NEXO finnes mot USDC. Signalene regnes på lysene til paret som handles, mens historikken er regnet mot USDT.
+- **Sikringer:** kjøp bare like etter at lyset er lukket (15 min / 20 min / 1 time for de tre lyslengdene), ett
+  kjøpsforsøk per lys, minste kjøp 10 USD (Binance krever 5), høyst oppsettets egne penger, en ordre uten svar
+  sendes ikke på nytt før børsen er spurt (`order.status` på vår egen ordre-id), avstemming mot saldoen etter hver
+  runde, bare én fane kan kjøre motoren (Web Locks), stopp ved nøkkelfeil, og prøvemodus som ikke sender ordre.
+- **Når noe svikter underveis** (rettet etter en uavhengig gjennomgang av koden 17. desember 2026, hver med test i
+  `bot/test-ekte.js`). Regelen er at ingenting sendes to ganger, og at stopp og salg alltid går foran nye kjøp:
+  - Hver ordre får vår egen id (`sk-<oppsettets merke>-<mynt>-<slag><tid><teller>`), også stoppen og OCO-listen, og
+    det som sendes, lagres før det sendes (`o.venter` for kjøp og salg, `pos.beskytter` for stoppen). Kommer ikke
+    svaret fram, spør neste runde Binance om ordren på id-en og bokfører eller tar den i bruk, i stedet for å sende
+    en til. «Selg nå» og «Selg alt» avklarer det samme først. Navnene på feltene (`newClientOrderId`,
+    `listClientOrderId`, `origClientOrderId`, `retryAfter`) er sjekket mot Binance sin dokumentasjon
+    (`web-socket-api.md` og `errors.md`). Den sier ikke hvilken kode en ukjent ordreliste gir, så får oppslaget et
+    nei med en annen kode enn -2013, avgjør listen over åpne ordre (`openOrderLists.status`) om stoppen kom fram.
+  - Svar som betyr «vet ikke» (HTTP 5xx, kode -1006 og -1007) regnes som uavklart, ikke som avvist.
+  - Stoppen som står hos Binance sammenlignes med posisjonen hver runde (`beskyttAvvik`). Ble en flytting ikke
+    gjennomført, flyttes den i neste runde.
+  - Stopp som er fylt bokføres, salg som feilet prøves igjen og manglende stopp legges inn før kursene hentes, så en
+    feil hos kurstjenesten aldri står i veien for det.
+  - Fylles kursmålet i en OCO bare delvis, har Binance avbrutt stoppen: resten avbrytes, det solgte bokføres, og
+    resten får ny stopp og nytt kursmål.
+  - Kan ikke nettleseren lagre (fullt lager), sendes ingen nye kjøp. Motoren går videre bare for å passe på det som
+    eies (stopp, flytting av stopp og salg), og siden ber om at den ikke lukkes før en sikkerhetskopi er lastet ned.
+  - Etter den andre gjennomgangen samme dag:
+    - Svarer Binance -2011 på en avbryting, spørres det om ordren. Står den fortsatt (Binance bruker samme kode for
+      «Market is closed»), er stoppen fortsatt vår, og ingenting selges ved siden av den.
+    - Sier Binance tydelig nei til stoppen (f.eks. for mange stoppordre på mynten), går strategiens egne salg likevel,
+      advarselen øverst sier at mynten står uten stopp, og mynten kjøpes ikke på nytt før det har gått et døgn eller
+      en stopp er kommet inn (`o.stoppNei`).
+    - Før en ny stopp legges inn for en posisjon uten kjent stopp, ses det etter åpne stopp med oppsettets id hos
+      Binance (`egneStopp`, prefiks `sk-<merke>-<mynt>-b`; beina i en OCO får id-en med `-m` og `-s` bak). Én som
+      passer helt, tas i bruk. Alle andre avbrytes, så det aldri står to.
+    - Er tilstanden i nettleseren eldre enn det som er gjort hos Binance (lagringen sviktet før siden ble lastet på
+      nytt, eller en eldre sikkerhetskopi ble hentet inn), ville regnskapet vært feil: oppsettet kunne solgt mynter
+      det ikke eier, eller kjøpt for penger det alt har brukt. `merkForeldet()` sammenligner telleren i id-en på de
+      siste ordrene hos Binance med telleren oppsettet husker, ved tilkobling og når en sikkerhetskopi hentes inn. Er
+      Binance foran, merkes oppsettet (`o.foreldet`): det handler ikke mer og kan bare fjernes, og siden sier hvilke
+      ordre eieren selv må se over hos Binance. Et kjøp som bare mangler svar, er ikke foreldet (det ble lagret
+      først).
+    - «Fjern uten å selge» bokfører salget når stoppen viser seg å være fylt, i stedet for å føre mynten som tapt.
+    - En gammel forbindelse som stenges sent, avviser ikke lenger kall som venter på svar på den nye.
+    - «Kom aldri fram» avgjøres 20 sekunder etter at ordren ble sendt (ikke etter at runden startet).
+  - Svarer Binance 429 eller 418 (for mange kall), sendes ingenting før tiden Binance oppgir, er ute.
+  - Innstillingene motoren handler etter leses bare fra `innstillinger.json` ved siden av siden, aldri fra
+    datakilden (`?kilde=`), som en lenke kunne styrt.
+  - Er mer låst i ordre hos Binance enn stoppene oppsettene kjenner, eller eier oppsettene mer enn kontoen har,
+    vises en advarsel.
+  - Det som selges for hånd, kjøpes ikke tilbake på det samme lyset.
+- **Gebyrer:** leses fra hver handel hos Binance og summeres per valuta. Trekkes de i BNB, føres verdien som kostnad
+  i oppsettet, også når BNB tar slutt midt i en ordre og resten trekkes i mynten.
+- **Tilstanden** (oppsett, handler, logg) ligger i localStorage `trading-ekte` på enheten, med sikkerhetskopi som fil.
+  Den følger ikke med til andre enheter, og motoren skal bare gå på én enhet.
+
+**Ikke prøvd mot ekte Binance.** Binance svarer 451 herfra, så alt er prøvd mot `bot/binance-liksom.js`: en
+liksom-børs som snakker samme WebSocket-API (signaturkontroll, saldo, markedsordre, stopp, OCO, gebyrer, regler for
+steg og minstebeløp, EØS-sperre) med kurser testene styrer. `node --test trading/bot/test-ekte.js` kjører motoren mot
+den (kjøres også av `test.js`). Lokalt i nettleseren: start `node trading/bot/binance-liksom.js 8098`, og sett
+localStorage `trading-ekte-adresse` til `{"ws":"ws://127.0.0.1:8098/ws-api/v3","data":"http://127.0.0.1:8098"}`
+(virker bare på localhost, og siden merker det tydelig). Første gang mot ekte konto bør man bruke prøvemodus, og så
+et lite beløp mens man følger med.
 
 ## Koble til Binance
 

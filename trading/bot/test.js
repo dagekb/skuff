@@ -791,6 +791,58 @@ test('historikk med lån: egne mapper per nivå, rente i døgntallene og lånet 
   assert.ok(!fs.existsSync(path.join(m0, 'historikk', 'laan-100')));
 });
 
+test('historikk for en annen børs: egen mappe med børsens gebyr, og lavere avkastning', async () => {
+  const Hm = require('./historikk.js');
+  assert.deepStrictEqual(M.BORS_EKSTRA, ['nexo']);
+  assert.strictEqual(M.BORSER.binance.taker, 0.001);
+  assert.strictEqual(M.BORSER.nexo.taker, 0.004);
+  const KV = 15 * 60000, DAG = 864e5, mynter = ['AUSDT', 'BUSDT', 'CUSDT'], rader = {};
+  mynter.forEach((m, i) => { rader[m] = kunstigeLys(60 * 96, KV, 11 + i).map(x => [x.t + Hm.START - 20 * DAG, x.o, x.h, x.l, x.c, x.v]); });
+  const naa = Hm.START + 40 * DAG, ider = ['ema-kryss-1h', 'egen-v1-2-4h'];
+  const m0 = fs.mkdtempSync(path.join(os.tmpdir(), 'bors-'));
+  const les = fil => JSON.parse(fs.readFileSync(path.join(m0, 'historikk', fil), 'utf8'));
+  const valg = { rader, mynter, ider, naa, lys: path.join(m0, 'lys'), laanNivaa: [50], borser: ['nexo'] };
+  const ov = await Hm.kjor(m0, Object.assign({ tving: true }, valg));
+  assert.deepStrictEqual(ov.borser, ['nexo']);
+  assert.deepStrictEqual(ov.borsBedt, ['nexo']);
+  assert.deepStrictEqual(ov.laan, [50]);
+  // Hovedmappen er uendret av at en børs er lagt til: Binance-gebyret, og ingen merking.
+  const H0 = les('dager.json'), A0 = les('aar.json');
+  assert.strictEqual(H0.gebyr.taker, 0.001);
+  assert.strictEqual(H0.bors, undefined);
+  // bors-nexo/: samme filer og tidsstempel, gebyret til Nexo Pro, ingen lån, handlene bare for våre egne på 4 timer.
+  const An = les('bors-nexo/aar.json'), Hn = les('bors-nexo/dager.json'), Sn = les('bors-nexo/solo.json');
+  assert.strictEqual(An.bors, 'nexo');
+  assert.strictEqual(An.laget, ov.laget);
+  assert.strictEqual(An.gebyr.taker, 0.004);
+  assert.strictEqual(Hn.gebyr.taker, 0.004);
+  assert.strictEqual(Hn.bors, 'nexo');
+  assert.strictEqual(Hn.laan, undefined);
+  assert.strictEqual(Sn.gebyr.taker, 0.004);
+  assert.strictEqual(An.laan, undefined);
+  assert.ok(!fs.existsSync(path.join(m0, 'historikk', 'bors-nexo', 'laan-50')), 'lån regnes ikke ut for den andre børsen');
+  assert.deepStrictEqual(An.utvalg.map(u => u.mappe), ov.utvalg.map(u => u.mappe));
+  for (const u of An.utvalg) assert.strictEqual(les(`bors-nexo/utvalg/${u.mappe}/aar.json`).bors, 'nexo');
+  assert.deepStrictEqual(fs.readdirSync(path.join(m0, 'historikk', 'bors-nexo', 'handler')), ['egen-v1-2-4h.json']);
+  assert.ok(!les('bors-nexo/handler/egen-v1-2-4h.json').kolonner.includes('lan'));
+  // Samme handler, men fire ganger så høyt gebyr: mer betalt i gebyr og lavere avkastning, også for kjøp og hold.
+  const D = An.dager, id = 'ema-kryss-1h';
+  const sn = M.periodeStat(Hn, id, 0, D), s0 = M.periodeStat(H0, id, 0, D);
+  assert.ok(s0.handler > 3, `bare ${s0.handler} handler`);
+  assert.ok(sn.gebyr > s0.gebyr * 3 && sn.gebyr < s0.gebyr * 4.5, `gebyr ${s0.gebyr} og ${sn.gebyr}`);
+  assert.ok(sn.avkastning < s0.avkastning, `${sn.avkastning} mot ${s0.avkastning}`);
+  assert.ok(sn.refAvkastning < s0.refAvkastning);
+  naer((1 + sn.refAvkastning) / (1 + s0.refAvkastning), 0.996 / 0.999, 1e-9);
+  naer(An.strategier[id].hele.avkastning, sn.avkastning, 1e-5);
+  assert.ok(M.delStat(Sn, id, mynter, 0, D).avkastning < M.delStat(les('solo.json'), id, mynter, 0, D).avkastning);
+  assert.strictEqual(A0.strategier[id].hele.avkastning > An.strategier[id].hele.avkastning, true);
+  // En ny kjøring innen 20 timer hopper over seg selv, men ikke når børsen mangler. En børs som er tatt ut, ryddes bort.
+  assert.strictEqual(await Hm.kjor(m0, Object.assign({}, valg, { naa: naa + 1000 })), null);
+  assert.ok(await Hm.kjor(m0, Object.assign({}, valg, { naa: naa + 2000, borser: [] })));
+  assert.ok(!fs.existsSync(path.join(m0, 'historikk', 'bors-nexo')));
+  assert.ok(fs.existsSync(path.join(m0, 'historikk', 'laan-50', 'aar.json')));
+});
+
 test('hurtigveiene gir samme svar: glidende topp og bunn, Bitcoin-filteret og gjenbrukte kjøpssignaler', () => {
   // Glidende høyeste og laveste mot den enkle utregningen, også med like verdier etter hverandre.
   let frø = 7;
@@ -841,3 +893,6 @@ test('hurtigveiene gir samme svar: glidende topp og bunn, Bitcoin-filteret og gj
     assert.deepStrictEqual(aMed.kurve, aUten.kurve, id + ' alene');
   }
 });
+
+// Testene for ekte handel i nettleseren (mot liksom-børsen på denne maskinen) kjøres sammen med resten.
+require('./test-ekte.js');

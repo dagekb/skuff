@@ -509,6 +509,13 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   døgntallene får `r` (rente) og `ls`, handlene kolonnen `lan`. Dashbordet bytter datasett med `LAAN`/`hist()`/
   `byttLaan()`, og `laanMerknad()` skal alltid stå i teksten når lånet er med. Uten lån skal alle tall være helt
   uendret. Boten og backtestene låner aldri (`cfg.laan = 0`). Se «Lån» i `trading/README.md`.
+- Børs (eieren ba om det 17. desember 2026): bryteren «Børs» ved siden av lånet (Binance eller Nexo Pro, localStorage
+  `trading-bors`, bare krypto og bare periodene fra historikken). Bare gebyret er forskjellig (`M.BORSER`: Binance
+  0,10 %, Nexo Pro 0,40 % per markedsordre, fra pro.nexo.com/fees). `historikk.js` kjører alt en gang til per børs i
+  `M.BORS_EKSTRA` til `historikk/bors-<navn>/` (uten lån, handlene bare for våre egne på 4 timer); dashbordet bytter
+  datasett med `BORS`/`hist()`/`byttBors()`, og `borsMerknad()` skal stå i teksten når en annen børs er valgt. Med
+  Binance skal alle tall være helt uendret. Ekte handel mot Nexo er ikke bygget: API-et deres kan ikke nås fra en
+  nettside (se «Børs» i `trading/README.md`), og ingenting skal sende ordre til en børs det ikke er prøvd mot.
 - Aksjer og valuta (eieren ba om dem 17. desember 2026): bryteren «Krypto | Aksjer | Valuta» øverst (localStorage
   `trading-marked`, `?marked=`). Markedene blandes aldri: egne filer i `aksjer/historikk/` og `valuta/historikk/` på
   datagrenen (`trading/bot/aksjer.js [--valuta]`, døgnlys fra Yahoo Finance; aksjene justert for utbytte, Equinor som EQNR
@@ -517,6 +524,24 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   handles på Binance (eierens krav): aksjene som tokeniserte aksjer (`<ticker>BUSDT`), valutaene mot USDT. Dashbordet
   skjuler fanene, stjernene og Spol (`body.ikke-krypto .bare-krypto`) og gjør «mynt» om til «aksje»/«valuta» i teksten
   (`markedOrd`). Stooq og Euronext har robotsperre og skal ikke omgås. Se «Aksjer og valuta» i `trading/README.md`.
+- Ekte handel i nettleseren (eieren ba om det 17. desember 2026): fanen `#ekte`. `trading/js/ekte.js` er motoren
+  (også i Node): `EkteBors` snakker med Binance over WebSocket-API-et (`ws-api.binance.com`; signerte REST-kall stoppes
+  av CORS), og `runde()` kjører oppsettene (`T.oppsett`: strategi `<type>-<15m|1h|4h>`, mynter, `valuta` USDT eller USDC,
+  beløp, egen `konto` fra motor.js) med de samme signalene og stoppene som papirhandelen. Stoppen legges hos Binance
+  rett etter kjøpet. Ingen lån eller short. `trading/js/ekte-ui.js` er fanen (motor hvert minutt mens siden er åpen,
+  Web Locks så bare én fane kjører, tilstand i localStorage `trading-ekte`). Nøklene: Secret Key blir en WebCrypto-nøkkel
+  som ikke kan leses ut (`extractable: false`) og lagres bare i nettleserens IndexedDB. Nøkler skal aldri i repoet, på
+  datagrenen, i logger eller i sikkerhetskopien, og jeg skal aldri be om eller ta imot dem. USDC er med fordi Binance
+  stengte USDT-parene for EØS i 2025 (`sperret`/`tillatt()`). Binance svarer 451 herfra, så alt prøves mot liksom-børsen
+  `trading/bot/binance-liksom.js` (`trading/bot/test-ekte.js`, kjøres av `test.js`; i nettleseren via localStorage
+  `trading-ekte-adresse`, bare på localhost). Si alltid ærlig at det ikke er prøvd mot ekte Binance. Fanen skal alltid
+  vise tydelig at det er ekte penger. Regler som ikke må brytes ved endringer: hver ordre (også stoppen) får vår egen
+  id og lagres før den sendes, et svar som mangler eller er «vet ikke» (5xx, -1006, -1007) avklares hos Binance før noe
+  sendes på nytt, stopp og salg går foran kursene og foran nye kjøp, ingen nye kjøp når nettleseren ikke får lagret,
+  innstillingene leses bare fra `innstillinger.json` ved siden av siden (aldri `?kilde=`), en avbryting som får nei
+  (-2011), betyr ikke at ordren er borte før Binance er spurt, det ses etter egne stopp hos Binance før en ny legges
+  inn (`egneStopp`), og et oppsett som er eldre enn det som er gjort hos Binance (`merkForeldet`, `o.foreldet`), handler
+  ikke mer og kan bare fjernes. Hver av dem har en test i `test-ekte.js`. Se «Ekte handel i nettleseren» i `trading/README.md`.
 - Papirhandel er ikke investeringsråd: dashbordet skal alltid vise tydelig om det er fiktive eller ekte penger.
 
 ## Huset (skuff.no/huset/)

@@ -32,7 +32,16 @@
   // LAAN er nivået som vises (0 = uten lån); valget huskes i nettleseren. Bare krypto.
   const LAAN_NOKKEL = 'trading-laan';
   let LAAN = 0, laanMinne = null;
-  const hist = () => HIST0 + (LAAN ? `laan-${LAAN}/` : '');
+  // Børs (eieren ba om det 17. desember 2026): gebyrene i periodene fra historikken kan regnes for en annen børs enn
+  // Binance (M.BORSER, f.eks. Nexo Pro). Hver børs er regnet ut for seg av historikk.js i historikk/bors-<navn>/, uten
+  // lån. BORS er børsen som vises (null = Binance); valget huskes i nettleseren. Bare krypto.
+  const BORS_NOKKEL = 'trading-bors';
+  let BORS = null, borsMinne;
+  const hist = () => HIST0 + (BORS ? `bors-${BORS}/` : LAAN ? `laan-${LAAN}/` : '');
+  function borsOnsket() {
+    if (borsMinne !== undefined) return borsMinne;
+    try { return localStorage.getItem(BORS_NOKKEL) || null; } catch (e) { return null; }
+  }
   function laanOnsket() {
     if (laanMinne != null) return laanMinne;
     try { return +localStorage.getItem(LAAN_NOKKEL) || 0; } catch (e) { return 0; }
@@ -74,7 +83,7 @@
     tilstand: null, handler: {}, kurve: null, cfg: M.medStandard({}), cfgFil: null, live: {}, filtre: {},
     oversikt: null, detaljer: {}, periode: 0, kursMynt: null, selvMynt: null, grafer: {}, lysCache: {}, fane: 'oversikt',
     liste: { periode: ANNET ? '6aar' : '365', intervall: 'alle', vis: 'alle', mynt: 'alle', sorter: 'avkastning', retning: -1, tall: 'avkastning', aarSorter: 'hele', aarRetning: -1, fra: null, til: null },
-    hoved: { sti: HIST0 }, utv: {}, utvFeil: {}, periodeRes: null, laanNivaa: [],
+    hoved: { sti: HIST0 }, utv: {}, utvFeil: {}, periodeRes: null, laanNivaa: [], borser: [],
     detalj: { id: null, periode: null, mynt: null, vis: 150 },
     handlerValg: 'aktive', testValg: null, gammelTilstand: false
   };
@@ -381,13 +390,21 @@
       // aar.json uten lån sier hvilke lånenivåer som er regnet ut (laan). Er nivået som er valgt blant dem, vises det.
       const A0 = await hentJson(KILDE + HIST0 + 'aar.json' + v);
       G.laanNivaa = !ANNET && Array.isArray(A0.laan) ? A0.laan.filter(n => n > 0) : [];
-      const nivaa = G.laanNivaa.includes(laanOnsket()) ? laanOnsket() : 0;
+      // borser sier hvilke andre børser som er regnet ut. En annen børs går foran lånet (lån er bare regnet med Binance-gebyr).
+      G.borser = !ANNET && Array.isArray(A0.borser) ? A0.borser.filter(b => M.BORSER[b]) : [];
+      const bors = G.borser.includes(borsOnsket()) ? borsOnsket() : null;
+      const nivaa = !bors && G.laanNivaa.includes(laanOnsket()) ? laanOnsket() : 0;
       let A = A0;
-      if (nivaa) { try { A = await hentJson(KILDE + HIST0 + `laan-${nivaa}/aar.json` + v); } catch (e) { A = null; } }
-      if (!A || (nivaa && A.laan !== nivaa)) { A = A0; G.laanNivaa = G.laanNivaa.filter(n => n !== nivaa); }
-      const ny = A === A0 ? 0 : nivaa;
-      // Nytt lånenivå eller ny historikk: utvalgene, døgntallene og handlene hentes på nytt når de trengs.
-      if (ny !== LAAN || (G.hoved.aar && G.hoved.aar.laget !== A.laget)) { LAAN = ny; nullstillHist(); }
+      if (bors) {
+        try { A = await hentJson(KILDE + HIST0 + `bors-${bors}/aar.json` + v); } catch (e) { A = null; }
+        if (!A || A.bors !== bors) { A = A0; G.borser = G.borser.filter(b => b !== bors); }
+      } else if (nivaa) {
+        try { A = await hentJson(KILDE + HIST0 + `laan-${nivaa}/aar.json` + v); } catch (e) { A = null; }
+        if (!A || A.laan !== nivaa) { A = A0; G.laanNivaa = G.laanNivaa.filter(n => n !== nivaa); }
+      }
+      const ny = A === A0 ? 0 : nivaa, nyBors = A === A0 ? null : bors;
+      // Nytt lånenivå, ny børs eller ny historikk: utvalgene, døgntallene og handlene hentes på nytt når de trengs.
+      if (ny !== LAAN || nyBors !== BORS || (G.hoved.aar && G.hoved.aar.laget !== A.laget)) { LAAN = ny; BORS = nyBors; nullstillHist(); }
       G.hoved.aar = A;
     } catch (e) { /* beholder det vi har */ }
   }
@@ -404,14 +421,29 @@
     await lastAar();
     tegnFane();
   }
+  // Bytter børsen gebyrene regnes for (null = Binance), henter tallene for den og tegner fanen på nytt.
+  async function byttBors(b) {
+    borsMinne = b || null;
+    try { if (b) localStorage.setItem(BORS_NOKKEL, b); else localStorage.removeItem(BORS_NOKKEL); } catch (e) { /* huskes bare til siden lukkes */ }
+    await lastAar();
+    tegnFane();
+  }
+  const borsSats = b => M.BORSER[b || 'binance'].taker;
+  // Setningen som forklarer børsvalget, til tekstene under tabellene og grafene (tom for Binance).
+  function borsMerknad() {
+    if (!BORS) return '';
+    return `Med gebyrene til ${M.BORSER[BORS].navn}: hver handel koster ${nf(2).format(borsSats(BORS) * 100)} % (markedsordre på laveste trinn, uten rabatter) i stedet for ${nf(2).format(borsSats() * 100)} % hos Binance. ` +
+      'Kursene er de samme (fra Binance), så bare gebyret er forskjellig. ';
+  }
   const laanRente = () => (G.hoved.aar && G.hoved.aar.laanRente) || G.cfg.laanRente || 0.1;
   // Setningen som forklarer lånet, til tekstene under tabellene og grafene (tom uten lån).
   function laanMerknad() {
+    if (BORS) return borsMerknad();
     if (!LAAN) return '';
     return `Med ${LAAN} % lån: strategien handler som om kontoen var ${LAAN} % større (${usd(1000 * (1 + LAAN / 100), 0)} for hver 1 000 USD), og det som mangler, lånes til ${nf(0).format(laanRente() * 100)} % rente per år. ` +
       'Renten er trukket fra i tallene. Kjøp og hold er uten lån. ';
   }
-  const laanKort = () => (LAAN ? `Med ${LAAN} % lån. ` : '');
+  const laanKort = () => (BORS ? `Med gebyrene til ${M.BORSER[BORS].navn}. ` : LAAN ? `Med ${LAAN} % lån. ` : '');
   // aar.json for utvalget som er valgt (tom når alle myntene er valgt eller utvalget ikke er regnet ut).
   function lastUtvalgAar() {
     const S = sett();
@@ -436,9 +468,9 @@
   }
   // Handlene fra historikken for strategien: den felles kontoen (eller utvalget), eller hver mynt alene (solo).
   // For utvalgene er handlene lagret bare for våre egne strategier på 4-timerslys (M.handlerOveralt); da gir den null
-  // for de andre. Det samme gjelder med lån.
+  // for de andre. Det samme gjelder med lån og med en annen børs.
   function lastHandlerH(id, solo) {
-    if (LAAN && !M.handlerOveralt(M.lagStrategi(id))) return Promise.resolve(null);
+    if ((LAAN || BORS) && !M.handlerOveralt(M.lagStrategi(id))) return Promise.resolve(null);
     if (solo) return lastFil('hs-' + id, `${hist()}handler-solo/${id}.json`, 3600000);
     const S = sett();
     if (S === G.hoved) return lastFil('hh-' + id, `${hist()}handler/${id}.json`, 3600000);
@@ -584,10 +616,7 @@
     const ref = T && T.referanse ? M.referanseVerdi(T.referanse, p) * ids.length : null;
     $('#helt-ref').textContent = ref && ids.length ? `Kjøp og hold ville vært ${usd(ref)} (${pst(ref / start - 1)}). ${ids.length} × ${usd(G.cfg.startkapital, 0)} fiktive penger.` : '';
 
-    const modus = G.cfg.modus;
-    const merke = $('#modus-merke');
-    merke.textContent = modus === 'live' ? 'EKTE PENGER · Binance' : modus === 'testnet' ? 'Binance testbørs · lekepenger' : 'Papirhandel · fiktive penger';
-    merke.classList.toggle('live', modus === 'live');
+    settMerke();
 
     const s = $('#botstatus');
     s.textContent = '';
@@ -727,6 +756,17 @@
       });
       b.append(kort);
     }
+  }
+
+  // Merket øverst sier alltid om pengene er fiktive eller ekte. På fanen «Ekte handel» er de ekte.
+  function settMerke() {
+    const modus = G.cfg.modus, merke = $('#modus-merke'), ekte = G.fane === 'ekte';
+    merke.textContent = ekte ? 'EKTE PENGER · din Binance-konto' : modus === 'live' ? 'EKTE PENGER · Binance' : modus === 'testnet' ? 'Binance testbørs · lekepenger' : 'Papirhandel · fiktive penger';
+    merke.classList.toggle('live', ekte || modus === 'live');
+    // Bunnteksten sier «fiktive penger»: på fanen «Ekte handel» stemmer ikke det.
+    const bunn = $('#bunn-tekst');
+    if (ekte && bunn.dataset.vanlig == null) { bunn.dataset.vanlig = bunn.textContent; bunn.textContent = 'Kurser fra Binance. Fanen «Ekte handel» bruker ekte penger på din egen Binance-konto. Ikke investeringsråd.'; }
+    else if (!ekte && bunn.dataset.vanlig != null) { bunn.textContent = bunn.dataset.vanlig; delete bunn.dataset.vanlig; }
   }
 
   function segment(beholder, valg, valgt, vedValg) {
@@ -972,8 +1012,19 @@
       seg.setAttribute('role', 'group');
       seg.setAttribute('aria-label', 'Lån i prosent av kontoen');
       segment(seg, [[0, 'Av'], ...G.laanNivaa.map(n => [n, `${n} %`])], LAAN, n => { segment(seg, [[0, 'Av'], ...G.laanNivaa.map(x => [x, `${x} %`])], n, () => {}); byttLaan(+n); });
+      if (BORS) for (const k of seg.querySelectorAll('button')) k.disabled = true;
       boks.append(el('span', 'spar-tittel', 'Lån:'), seg,
-        el('span', 'laan-merk', LAAN ? `av kontoen, ${nf(0).format(laanRente() * 100)} % rente per år` : `av kontoen kan lånes, ${nf(0).format(laanRente() * 100)} % rente per år`));
+        el('span', 'laan-merk', BORS ? 'er bare regnet ut med Binance sine gebyrer' : LAAN ? `av kontoen, ${nf(0).format(laanRente() * 100)} % rente per år` : `av kontoen kan lånes, ${nf(0).format(laanRente() * 100)} % rente per år`));
+      beholder.append(boks);
+    }
+    // Børs: gebyrene til Binance, eller til en av de andre børsene som er regnet ut. Gjelder de samme periodene.
+    if (G.borser && G.borser.length) {
+      const boks = el('span', 'laan-valg'), seg = el('span', 'segment laan-segment');
+      seg.setAttribute('role', 'group');
+      seg.setAttribute('aria-label', 'Børsen gebyrene regnes for');
+      const valg = [['binance', M.BORSER.binance.navn], ...G.borser.map(b => [b, M.BORSER[b].navn])];
+      segment(seg, valg, BORS || 'binance', b => { segment(seg, valg, b, () => {}); byttBors(b === 'binance' ? null : b); });
+      boks.append(el('span', 'spar-tittel', 'Børs:'), seg, el('span', 'laan-merk', `gebyr ${nf(2).format(borsSats(BORS) * 100)} % per handel`));
       beholder.append(boks);
     }
   }
@@ -1193,7 +1244,7 @@
     return x => [x.ref ? 'ref-rad' : '', x.s && x.s.familie === 'myntkast' ? 'kontroll-rad' : '', x.id && akt.includes(x.id) ? 'aktiv-rad' : ''].join(' ').trim();
   }
   function histMerknad() {
-    return laanMerknad() + 'Regnet fra én sammenhengende kjøring fra 1. januar 2018 med samme risiko og gebyrer som boten, og uten nødstopp. ' +
+    return laanMerknad() + `Regnet fra én sammenhengende kjøring fra 1. januar 2018 med samme risiko ${BORS ? 'som boten' : 'og gebyrer som boten'}, og uten nødstopp. ` +
       'En handel som var åpen ved starten av perioden, er med. ' + senereMynter();
   }
   // Mynter som kom på Binance etter 1. januar 2018 er med fra de kom. Kjøp og hold er snittet av myntene som fantes ved periodens start.
@@ -2085,7 +2136,9 @@
     $('#s-bev-tittel').textContent = 'Alle bevegelser';
     $('#s-bev-aar').textContent = ''; $('#s-bev-vis').textContent = ''; $('#s-bev-fliser').textContent = '';
     $('#s-bev-flere').hidden = true;
-    tabell($('#tab-s-bev'), [{ navn: 'Bevegelser', verdi: () => '' }], [], LAAN
+    tabell($('#tab-s-bev'), [{ navn: 'Bevegelser', verdi: () => '' }], [], BORS
+      ? `Med gebyrene til ${M.BORSER[BORS].navn} er handlene lagret bare for våre egne strategier på 4-timerslys. Sett «Børs» til «Binance» for å se bevegelsene for denne strategien.`
+      : LAAN
       ? `Med lån er handlene lagret bare for våre egne strategier på ${ANNET ? 'døgnlys' : '4-timerslys'}. Sett «Lån» til «Av» for å se bevegelsene for denne strategien.`
       : `For den felles kontoen med bare ${dineTekst().replace(/^D/, 'd')} er handlene lagret bare for våre egne strategier på ${ANNET ? 'døgnlys' : '4-timerslys'}. Kryss av alle ${ANNET ? '' : 'myntene '}for å se bevegelsene for denne strategien.`);
     $('#s-bev-under').textContent = '';
@@ -2312,6 +2365,7 @@
     sparSkjema($('#s-spar'), visDetalj);
     const sp = sparAktiv() ? sparFor(H, id, v.a, b, 800) : null;
     if (LAAN) $('#s-graf-tittel').textContent += ` med ${LAAN} % lån`;
+    if (BORS) $('#s-graf-tittel').textContent += ` med gebyrene til ${M.BORSER[BORS].navn}`;
     if (sp) {
       const rp = sparFor(H, null, v.a, b, 800);
       flis(f, 'Satt inn med sparing', usd(sp.innsatt, 0), `${usd(start, 0)} ved start${sparValg().mnd ? ` og ${usd(sparValg().mnd, 0)} i måneden` : ''}` +
@@ -2836,7 +2890,7 @@
       const id = h.slice(9);
       if (id !== G.detalj.id) { G.detalj = { id, periode: G.liste.periode, mynt: null, vis: 150 }; window.scrollTo(0, 0); }
     }
-    G.fane = ['oversikt', 'strategier', 'strategi', 'handler', 'test', 'selv', 'om'].includes(fane) ? fane : 'oversikt';
+    G.fane = ['oversikt', 'strategier', 'strategi', 'handler', 'test', 'selv', 'ekte', 'om'].includes(fane) ? fane : 'oversikt';
     if (ANNET && G.fane !== 'strategi') G.fane = 'strategier';
     $('#marked-om').hidden = !(ANNET && G.fane === 'strategier');
     for (const s of document.querySelectorAll('.fane')) s.hidden = s.id !== 'fane-' + G.fane;
@@ -2846,6 +2900,7 @@
     }
     if (G.fane === 'test' && G.testValg) { fyllTestSkjema(G.cfg, G.testValg); G.testValg = null; }
     if (G.fane === 'test') synkTestMynter();
+    settMerke();
     tegnFane();
   }
 
@@ -2858,13 +2913,14 @@
       else if (G.fane === 'strategi') visDetalj();
       else if (G.fane === 'handler') visHandler();
       else if (G.fane === 'selv') visSelv();
+      else if (G.fane === 'ekte') { if (window.EKTE_UI) window.EKTE_UI.vis(); }
       else if (G.fane === 'om') visOm();
     } catch (e) { visFeil(e); }
   }
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 32;
+  const MOTOR_VERSJON = 33;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');
@@ -2943,7 +2999,8 @@
     await Promise.all(jobber);
     // Ikke tegn testen eller siden for en strategi på nytt hele tiden (der er det tunge grafer og lange tabeller).
     // Historikken endres bare én gang i døgnet, så tabellene for år og valgt periode tegnes ikke på nytt.
-    if (G.fane !== 'test' && G.fane !== 'strategi' && !(G.fane === 'strategier' && (G.liste.periode === 'aar' || erPeriode(G.liste.periode)))) tegnFane();
+    // Ekte handel tegner seg selv etter hver runde (ekte-ui.js).
+    if (G.fane !== 'test' && G.fane !== 'strategi' && G.fane !== 'ekte' && !(G.fane === 'strategier' && (G.liste.periode === 'aar' || erPeriode(G.liste.periode)))) tegnFane();
   }
 
   // ---------- Krypto, aksjer eller valuta ----------
@@ -3017,6 +3074,30 @@
       }
     }).observe(document.querySelector('main'), { childList: true, subtree: true, characterData: true });
   }
+
+  // Tallene fra historikken for én strategi (alle myntene i én konto, uten lån), til fanen «Ekte handel».
+  // bors: navnet på en annen børs enn Binance (M.BORSER), da med den børsens gebyrer.
+  const ekteHist = {};
+  function histTall(id, bors) {
+    const mappe = HIST0 + (bors && bors !== 'binance' ? `bors-${bors}/` : '');
+    if (!ekteHist[mappe]) {
+      const v = '?v=' + Math.floor(Date.now() / 3600000);
+      ekteHist[mappe] = Promise.all([hentJson(KILDE + mappe + 'aar.json' + v), hentJson(KILDE + mappe + 'dager.json' + v)]).catch(e => { delete ekteHist[mappe]; throw e; });
+    }
+    return ekteHist[mappe].then(([A, H]) => {
+      const ut = { til: A.slutt - DAG_MS };
+      for (const p of Object.keys(FASTE)) {
+        const a = Math.max(0, Math.round((fraIso(isoDag(Math.max(A.start, A.slutt - FASTE[p][0] * DAG_MS))) - A.start) / DAG_MS));
+        ut[p] = M.periodeStat(H, id, a, A.dager);
+      }
+      return ut;
+    });
+  }
+  // Det fanen «Ekte handel» (ekte-ui.js) låner herfra.
+  window.DASH = {
+    el, tabell, segment, flis, melding, usd, usdF, pst, kl, nf, tid, dato, relTid, antall, pris, stratNavn, navnLenke, lastNedCsv, histTall,
+    IV_NAVN, NAVN, mynter, cfg: () => G.cfg, fane: () => G.fane, krypto: !ANNET
+  };
 
   async function start() {
     oppsettMarked();

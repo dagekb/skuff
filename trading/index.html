@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f6f1ea">
 <script src="/tema.js"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='6' fill='%23b4643c'/><path d='M8 21l6-6 4 4 7-8' stroke='%23f6f1ea' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="stylesheet" href="css/stil.css?v=32">
+<link rel="stylesheet" href="css/stil.css?v=33">
 </head>
 <body>
 <header class="topp">
@@ -17,6 +17,7 @@
     <a class="tilbake" href="/" aria-label="Til skuff.no">skuff<span>.</span></a>
     <h1>Trading</h1>
     <span class="merke" id="modus-merke">Papirhandel · fiktive penger</span>
+    <a class="merke live" id="ekte-merke" href="#ekte" hidden>● Ekte handel går</a>
   </div>
   <button class="tema" type="button" data-temabryter hidden>
     <svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -35,6 +36,7 @@
   <a href="#handler" data-fane="handler">Handler</a>
   <a href="#test" data-fane="test">Test strategi</a>
   <a href="#selv" data-fane="selv">Handle selv</a>
+  <a href="#ekte" data-fane="ekte">Ekte handel</a>
   <a href="#om" data-fane="om">Om</a>
 </nav>
 
@@ -426,6 +428,87 @@
     </div>
   </section>
 
+  <!-- EKTE HANDEL (Binance, ekte penger). Alt innholdet tegnes av js/ekte-ui.js. -->
+  <section class="fane" id="fane-ekte" hidden>
+    <div class="ekte-varsel" role="note">
+      <b>Ekte penger.</b> Denne fanen kjøper og selger med ordentlige penger på din egen Binance-konto. Resten av siden er
+      papirhandel med fiktive penger. Du kan tape pengene du setter inn, og tallene fra historikken er ingen garanti.
+    </div>
+    <div class="melding" id="ekte-prove-merke" hidden></div>
+    <div class="helt">
+      <div>
+        <div class="helt-etikett">Oppsettene dine på Binance nå</div>
+        <div class="helt-tall" id="ekte-verdi">–</div>
+        <div class="helt-endring" id="ekte-endring"></div>
+        <div class="helt-ref" id="ekte-ref"></div>
+      </div>
+      <div class="botstatus" id="ekte-status"></div>
+    </div>
+    <div class="melding feil" id="ekte-advarsel" role="alert" hidden></div>
+
+    <div class="kort" id="ekte-kobling"></div>
+    <div class="kort" id="ekte-motor"></div>
+
+    <h2 class="seksjon">Oppsett</h2>
+    <p class="under">Et oppsett er én strategi med sine mynter og sin del av pengene. Du kan ha flere samtidig. Hvert oppsett
+      har sitt eget regnskap, mens myntene ligger samlet på Binance-kontoen din.</p>
+    <div id="ekte-oppsett"></div>
+    <div class="kort" id="ekte-nytt"></div>
+
+    <div class="kort">
+      <h2>Verdi over tid</h2>
+      <p class="under">Summen av oppsettene, og hvor mye du har satt inn i dem.</p>
+      <div id="graf-ekte"></div>
+    </div>
+    <div class="kort">
+      <div class="kort-hode">
+        <h2>Handler</h2>
+        <button type="button" class="knapp liten" id="ekte-csv">Last ned CSV</button>
+      </div>
+      <p class="under" id="ekte-handler-under"></p>
+      <div class="tabell-ramme"><table class="tabell" id="tab-ekte-handler"></table></div>
+      <div class="knapperad" id="ekte-handler-mer"></div>
+    </div>
+    <div class="kort">
+      <h2>Logg</h2>
+      <p class="under">Alt motoren har gjort og hvorfor den lot være, nyeste først.</p>
+      <ul class="logg" id="ekte-logg"></ul>
+      <div class="knapperad" id="ekte-logg-mer"></div>
+    </div>
+    <div class="kort">
+      <h2>Slik virker ekte handel</h2>
+      <div class="tekst">
+        <ul>
+          <li><b>Siden må være åpen.</b> Motoren går i nettleseren din. Den ser etter kjøp, flytter stopper og selger på
+            strategiens signal bare mens denne siden er åpen og enheten er våken. Lukker du siden, skjer ingenting nytt.</li>
+          <li><b>Stoppen ligger hos Binance.</b> Rett etter hvert kjøp legges stoppen (og kursmålet, hvis strategien har
+            det) inn som ordre hos Binance. Den slår inn også når siden er lukket, og bokføres neste gang du åpner siden.
+            Stoppen selger til markedskurs når kursen når den, så ved brå fall kan salget bli lavere enn stoppkursen.</li>
+          <li><b>Nøklene blir hos deg.</b> API Key og Secret Key sendes bare til Binance, rett fra nettleseren. De lagres
+            aldri på skuff.no. Med «Husk på denne enheten» lagres Secret Key som en signeringsnøkkel nettleseren kan bruke,
+            men ikke lese ut igjen.</li>
+          <li><b>Aldri uttak.</b> Nøkkelen skal bare ha «Enable Reading» og «Enable Spot &amp; Margin Trading». La
+            «Enable Withdrawals» stå av: da kan ingen flytte pengene ut av Binance med nøkkelen.</li>
+          <li><b>Samme regler som i papirhandelen.</b> Signalene, stoppene og størrelsen på kjøpene regnes ut av den samme
+            motoren som historikken og papirhandelen bruker, på lukkede lys fra Binance. Ingen lån og ingen short.</li>
+          <li><b>Kjøp like etter lysskiftet.</b> Et kjøpssignal gjelder lyset som nettopp er lukket. Åpner du siden senere
+            enn 15 minutter (15-minutterslys), 20 minutter (timeslys) eller 1 time (4-timerslys) etter lukking, venter
+            motoren på neste lys.</li>
+          <li><b>USDC eller USDT.</b> Hvert oppsett handler mot én av dem, og bruker bare det som ligger i den valutaen på kontoen. Kunder i EØS (også Norge) får ikke lenger handle mot USDT hos Binance, og må bruke USDC. Har du pengene i en annen valuta, veksler du dem hos Binance først («Convert»).</li>
+          <li><b>Minste kjøp er 10 USD.</b> Binance tar ikke ordre under 5 USD, og et kjøp må kunne selges igjen etter et fall.
+            Kjøp under 10 USD hoppes over og står i loggen.</li>
+          <li><b>Én fane om gangen.</b> Motoren kan bare gå i én fane på én enhet. Bruk ikke samme oppsett på to enheter.</li>
+          <li><b>Ikke rør myntene selv.</b> Selger eller flytter du myntene til et oppsett hos Binance, stemmer ikke regnskapet
+            lenger. Siden sier fra, og du kan ta posisjonen ut av oppsettet.</li>
+        </ul>
+        <p>Dette er ikke investeringsråd. Strategiene er prøvd på historiske kurser, og flere av dem er laget etter at
+          hele perioden var sett. Start med et beløp du tåler å tape.</p>
+      </div>
+      <div class="knapperad" id="ekte-kopi"></div>
+    </div>
+    <dialog class="ekte-dlg" id="ekte-dlg"></dialog>
+  </section>
+
   <!-- OM -->
   <section class="fane" id="fane-om" hidden>
     <div class="kort">
@@ -460,8 +543,10 @@
   Kurser fra Binance sitt åpne API. Papirhandel med fiktive penger, ikke investeringsråd.
 </footer>
 
-<script src="js/motor.js?v=32"></script>
-<script src="js/graf.js?v=32"></script>
-<script src="js/dashbord.js?v=32"></script>
+<script src="js/motor.js?v=33"></script>
+<script src="js/graf.js?v=33"></script>
+<script src="js/ekte.js?v=33"></script>
+<script src="js/ekte-ui.js?v=33"></script>
+<script src="js/dashbord.js?v=33"></script>
 </body>
 </html>

@@ -359,3 +359,58 @@ body.ikke-krypto .mynt-brikker.kompakt { grid-template-columns: repeat(auto-fill
 .tabell tr.bev-inn, .tabell tr.bev-ut { background: color-mix(in srgb, var(--bev) 13%, transparent); }
 .bev-merke { display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 650; font-size: .92em;
   background: color-mix(in srgb, var(--bev) 22%, transparent); border: 1px solid color-mix(in srgb, var(--bev) 55%, transparent); }
+
+/* ---------- Ekte handel (fanen #ekte, js/ekte-ui.js) ---------- */
+a.merke { text-decoration: none; }
+.ekte-varsel { border: 2px solid var(--minus); border-radius: 12px; padding: 10px 14px; margin: 12px 0 0; background: var(--card); font-size: .92rem; }
+.ekte-varsel b { color: var(--minus); }
+.ekte-skjema { display: grid; gap: 12px; max-width: 560px; margin-top: 10px; }
+.ekte-skjema.bred { max-width: 760px; }
+.ekte-skjema label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+.ekte-skjema label input, .ekte-skjema label select { font-weight: 400; width: 100%; }
+.ekte-skjema .under { margin: 0; }
+/* Secret Key: skjult som et passord, men ikke et passordfelt (nettleseren skal ikke tilby å lagre den). */
+.ekte-skjema input.hemmelig { -webkit-text-security: disc; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.ekte-skjema label.kryss, .ekte-valg label.kryss, .ekte-mynter label.kryss { display: flex; align-items: center; gap: 6px; font-weight: 400; font-size: .92rem; cursor: pointer; }
+.ekte-skjema label.kryss input, .ekte-valg label.kryss input, .ekte-mynter label.kryss input { width: 18px; flex: none; }
+.ekte-rad { display: grid; gap: 6px; }
+.ekte-etikett { font-size: .9rem; font-weight: 600; }
+.ekte-mynter { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.ekte-belop { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ekte-skjema .ekte-belop input { width: 150px; }
+.ekte-info p { margin: 0 0 6px; font-size: .9rem; }
+.ekte-feil { color: var(--minus); font-weight: 600; }
+.ekte-obs { border-left: 3px solid var(--minus); padding-left: 10px; }
+div.ekte-obs { margin-top: 6px; font-size: .92rem; }
+div.ekte-obs p { margin: 0 0 6px; }
+div.ekte-obs p:last-child { margin-bottom: 0; }
+.ekte-mynter label.kryss.av { opacity: .55; cursor: default; }
+.laan-segment button:disabled { opacity: .5; cursor: default; }
+.ekte-hjelp { margin-top: 14px; font-size: .9rem; }
+.ekte-hjelp summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.ekte-hjelp ol { margin: 8px 0 0; padding-left: 22px; }
+.ekte-hjelp li { margin-bottom: 6px; }
+.ekte-prikk { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); vertical-align: baseline; }
+.ekte-prikk.paa { background: var(--pluss); border-color: var(--pluss); }
+.ekte-valg { display: grid; gap: 4px; margin-top: 8px; }
+.ekte-valg .under { margin: 0 0 6px 26px; }
+.ekte-o .fliser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) { .ekte-o .fliser { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.ekte-merker { display: flex; gap: 6px; flex-wrap: wrap; }
+.brikke.av { color: var(--minus); border-color: var(--minus); }
+.ekte-stopp { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.ekte-stopp.mangler { color: var(--minus); font-weight: 600; }
+.ekte-radknapper { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.ekte-signaler { list-style: none; margin: 10px 0; padding: 0; font-size: .88rem; }
+.ekte-signaler li { padding: 3px 0; }
+.ekte-signaler small { color: var(--muted); }
+.knapp.fare { border-color: var(--minus); color: var(--minus); }
+.knapp.fare:hover { background: var(--minus); color: #fff; border-color: var(--minus); }
+.ekte-dlg { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--fg); width: min(92vw, 480px); padding: 18px; }
+.ekte-dlg::backdrop { background: rgba(0, 0, 0, .45); }
+.ekte-dlg h2 { margin-bottom: 10px; }
+.ekte-dlg p { margin: 0 0 10px; font-size: .95rem; }
+.ekte-dlg .knapperad { justify-content: flex-end; margin-top: 14px; }
+.ekte-felt { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+.ekte-felt input { width: 100%; font-weight: 400; }
+#ekte-oppsett > .under { margin: 0 0 4px; }
