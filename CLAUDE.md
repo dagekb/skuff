@@ -462,7 +462,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   force push), så grenen ikke vokser. «Run workflow» har «nullstill» og «backtest».
 - Dashbordet leser datagrenen fra raw.githubusercontent.com (lokalt `/trading-data/`, eller `?kilde=`), og henter kurser og
   lys rett fra Binance i nettleseren. Fanene er `#oversikt` (Min portefølje: de aktive strategiene), `#strategier` (tabell
-  med Live/90/180/365 dager, Siste 2 år, Siste 4 år, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi, med de samme
+  med Live/90/180/365 dager, Siste 2 år, Siste 4 år, Siste 6 år, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi, med de samme
   periodene og myntvalget, og «Spol gjennom
   tiden»: glider og dra i grafene for å se kurs, handler, stopp og kontoverdi lys for lys, valgfri lyslengde (lys hentet
   i biter, `spolBit`) og tidslinje per mynt (`spolBaner`); også «Siden 2018» via `historikk/handler/<id>.json`), `#handler`, `#test`, `#selv`, `#om`. Aktive
@@ -481,8 +481,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Med ikke alle mynter avkrysset viser «Strategier» de samme tabellene og kolonnene, men for 1 000 USD delt likt på dem,
   hver mynt handlet for seg (også på strategisiden; `M.soloStrategi`: hele delen kan stå i mynten; døgntall i `backtest/solo.json` og
   `historikk/solo.json`, regnet sammen av `M.delStat`/`M.delKurve`). Alle kolonnene skal alltid vises, uansett mynter.
-- Sparing (eieren ba om det 17. desember 2026): fast innskudd i USD hver måned og uttak av en andel av årets gevinst ved
-  nyttår, under «Siste 2 år»/«Siste 4 år»/«Velg periode» og på strategisiden for historikken (localStorage `trading-sparing`, `M.sparing()` med
+- Sparing (eieren ba om det 17. desember 2026): fast innskudd i USD hver måned og uttak av en andel av beholdningen ved
+  nyttår (også i tapsår), under «Siste 2 år»/«Siste 4 år»/«Siste 6 år»/«År for år» (fra 2018, tallvalget «Med sparing»: verdien ved hvert nyttår)/«Velg periode» og på strategisiden for historikken (localStorage `trading-sparing`, `M.sparing()` med
   `histRel`/`histRefRel`/`delRel`/`delRefRel`). Innskuddene følger kontoens prosentvise utvikling (en forenkling).
 - Papirhandel er ikke investeringsråd: dashbordet skal alltid vise tydelig om det er fiktive eller ekte penger.
 

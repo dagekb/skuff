@@ -317,21 +317,22 @@ test('dine mynter: pengene delt likt, hver mynt for seg', () => {
   naer(k[k.length - 1][1], 1250, 0.5);
 });
 
-test('sparing: innskudd hver måned og uttak av årets gevinst ved nyttår', () => {
+test('sparing: innskudd hver måned og uttak av beholdningen ved nyttår', () => {
   const H = { start: Date.UTC(2018, 0, 1) };
   const flat = M.sparing(H, () => 1, 0, 365, { start: 1000, mnd: 100, uttak: 0.5 });
   assert.strictEqual(flat.innsatt, 1000 + 11 * 100);
-  assert.strictEqual(flat.uttatt, 0);
-  naer(flat.slutt, 2100, 1e-9);
-  // 10 % opp 1. juli: gevinsten er 10 % av 1 000 + fem innskudd, og halvparten tas ut ved nyttår.
+  naer(flat.uttatt, 1050, 1e-9);
+  naer(flat.slutt, 1050, 1e-9);
+  // 10 % opp 1. juli: beholdningen ved nyttår er 1 500 × 1,1 + 600, og halvparten tas ut.
   const r = M.sparing(H, k => (k >= 181 ? 1.1 : 1), 0, 365, { start: 1000, mnd: 100, uttak: 0.5 });
-  naer(r.uttatt, 75, 1e-9);
-  naer(r.slutt, 1500 * 1.1 + 600 - 75, 1e-9);
+  naer(r.uttatt, 1125, 1e-9);
+  naer(r.slutt, 1125, 1e-9);
+  naer(r.aar[0].gevinst, 150, 1e-9);
   naer(r.gevinst, r.slutt + r.uttatt - r.innsatt, 1e-9);
   assert.strictEqual(r.aar.length, 1);
   assert.strictEqual(r.aar[0].aar, 2018);
-  // Tapsår gir ikke uttak.
-  assert.strictEqual(M.sparing(H, k => (k >= 100 ? 0.8 : 1), 0, 365, { start: 1000, mnd: 0, uttak: 1 }).uttatt, 0);
+  // Uttaket gjelder beholdningen, også i tapsår.
+  naer(M.sparing(H, k => (k >= 100 ? 0.8 : 1), 0, 365, { start: 1000, mnd: 0, uttak: 0.1 }).uttatt, 80, 1e-9);
 });
 
 test('egen v1: kjøper utbrudd bare når Bitcoin er over trendlinjen, og med egen risiko', () => {

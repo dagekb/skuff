@@ -1643,8 +1643,8 @@
   // ---------- Sparing: fast innskudd hver måned og uttak ved nyttår ----------
   // rel(k) er verdien ved døgn k delt på verdien ved døgn a (strategien eller kjøp og hold). Pengene følger den samme
   // prosentvise utviklingen, også det som settes inn senere (boten regner i prosent av kontoen). Innskuddet kommer den
-  // 1. i hver måned etter start. Ved hvert nyttår tas valg.uttak (andel, 0–1) av årets gevinst ut: verdien ved nyttår
-  // minus verdien ved forrige nyttår (eller start) og årets innskudd. Tapsår gir ikke uttak.
+  // 1. i hver måned etter start. Ved hvert nyttår tas valg.uttak (andel, 0–1) av beholdningen ut, også i tapsår.
+  // aar har per år årets gevinst (verdien ved nyttår minus verdien ved forrige nyttår og årets innskudd), uttaket og verdien etter.
   function sparing(H, rel, a, b, valg) {
     const start = valg.start, mnd = valg.mnd || 0, uttak = valg.uttak || 0;
     const steg = Math.max(1, Math.ceil((b - a) / (valg.maks || 800)));
@@ -1657,7 +1657,7 @@
         if (r != null && forrige) { V *= r / forrige; forrige = r; }
         if (d.getUTCDate() === 1) {
           if (d.getUTCMonth() === 0) {
-            const gevinst = V - aarStart - aarInn, u = gevinst > 0 ? gevinst * uttak : 0;
+            const gevinst = V - aarStart - aarInn, u = V > 0 ? V * uttak : 0;
             V -= u; uttatt += u;
             aar.push({ aar: d.getUTCFullYear() - 1, gevinst, uttak: u, verdi: V });
             aarStart = V; aarInn = 0;
@@ -1690,7 +1690,7 @@
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 19,
+    VERSJON: 20,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg, simulerShort, simulerDekk, lukkFyll,
     nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente,

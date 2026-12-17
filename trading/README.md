@@ -57,7 +57,7 @@ På dashbordet:
   (kapitalen og plassene til fire handler ville gått til dem), så for et ekte svar brukes «Test strategi», som har dine
   mynter som standard.
 - **Dine mynter, delt likt**: når ikke alle myntene er krysset av, viser «Strategier» (90/180/365 dager, «Siste 2 år»,
-  «Siste 4 år», «År for år» og «Velg periode») og siden for én strategi (fliser, verdigrafen og «År for år»; myntvalget
+  «Siste 4 år», «Siste 6 år», «År for år» og «Velg periode») og siden for én strategi (fliser, verdigrafen og «År for år»; myntvalget
   står også der) de samme tabellene med de samme kolonnene, men regnet for 1 000 USD delt likt på de avkryssede
   myntene, der hver mynt handles for seg med sin del (samme regler, men hele delen kan stå i mynten,
   `M.soloStrategi`). Pengene deles ved periodens start og omfordeles ikke. Mynter som kom på Binance senere, står som
@@ -66,7 +66,7 @@ På dashbordet:
   «Test strategi»), men det gir et ekte regnet tall for hvert utvalg. «Live» har bare den felles kontoen, og får i
   tillegg kolonnen «Bidrag fra dine mynter». Utregningen er `delStat`/`delKurve` i motor.js. «Spol gjennom tiden»,
   handlene og «Per mynt» på strategisiden er fortsatt fra den felles kontoen, med dine mynter først.
-- **Perioder**: «Siste 2 år» og «Siste 4 år» (730 og 1 461 døgn fram til og med i går) er faste valg både under
+- **Perioder**: «Siste 2 år», «Siste 4 år» og «Siste 6 år» (730, 1 461 og 2 191 døgn fram til og med i går) er faste valg både under
   «Strategier» og på siden for én strategi, regnet fra historikken som «Velg periode» (`FASTE` i dashbord.js).
 - På siden for én strategi: «Spol gjennom tiden» (papirhandelen, backtestene, «Siden 2018» og «Velg periode»): en
   glider over hele perioden, der man drar fram og tilbake (også i grafene og tidslinjen, eller med «Spill av», ett lys
@@ -78,14 +78,15 @@ På dashbordet:
   glidende stopp flyttes senere, men det lagres ikke). Kontoverdien er lest av kurven, så den er omtrentlig mellom
   punktene. For historikken lagrer `historikk.js` alle handlene i `historikk/handler/<id>.json` med beløpene som andel
   av kontoen (kjøringen bruker en kunstig stor konto); dashbordet ganger dem med verdien i grafen.
-- **Sparing** (under «Siste 2 år», «Siste 4 år» og «Velg periode» i «Strategier», og på siden for én strategi for
+- **Sparing** (under «Siste 2 år», «Siste 4 år», «Siste 6 år», «År for år» og «Velg periode» i «Strategier», og på siden for én strategi for
   periodene fra historikken,
   lagres i nettleseren som `trading-sparing`): et fast beløp i USD som settes inn den 1. i hver måned, og en andel i
-  prosent av årets gevinst som tas ut ved hvert nyttår (tapsår gir ikke uttak). Tabellen får kolonnene «Satt inn»,
+  prosent av beholdningen som tas ut ved hvert nyttår (også i tapsår). Tabellen får kolonnene «Satt inn»,
   «Verdi til slutt», «Tatt ut» og «Gevinst med sparing» (verdi + uttak − innskudd), og strategisiden fliser og en graf
   med det som er satt inn (stiplet). Regnet med `M.sparing()` på døgntallene: pengene, også det som settes inn senere,
   følger den samme prosentvise utviklingen som kontoen. Det er en forenkling: ekte innskudd ville stått som kontanter
-  til neste kjøp. Kjøp og hold regnes på samme måte.
+  til neste kjøp. Kjøp og hold regnes på samme måte. Under «År for år» regnes sparingen fra 1. januar 2018, og valget «Med sparing»
+  viser verdien ved hvert nyttår etter uttaket, med uttaket under.
 - På siden for én strategi: «Per mynt» (dine mynter først, med summer) og «Per mynt, år for år» med myntens egen
   kursendring under hvert tall.
 
