@@ -32,6 +32,7 @@
     },
     gebyr: { taker: 0.001, maker: 0.001, bnbRabatt: false },  // Binance spot, vanlig bruker (VIP 0)
     slure: 0.0003,               // ekstra prisavvik på markedsordre, i tillegg til kjøps-/salgskurs
+    laanRente: 0.1,              // rente per år på lånte mynter ved short (Binance Margin; varierer, dette er et forsiktig anslag)
     live: { maksOrdreUsdt: 50 }
   };
 
@@ -873,6 +874,51 @@
         `Tapsgrense: når året er ${tall(p.aarsTapsgrense * 100, 0)} % i minus, kjøper den ikke mer før nyttår. Handler som er åpne, kan fortsatt tape litt.`,
         'Laget for å gå i pluss flest mulig år. Utviklet på 20 mynter i 2018–2023 og prøvd én gang på 16 nye mynter og 2024–2026: i pluss i 31 av 45 kurv-år (v2: 34), men verste år −11 % (v2: −24 %) og en tredjedel mindre fall. Den gikk altså ikke i pluss alle år.'
       ]
+    },
+    // v5 (eieren ba om den 17. desember 2026): som v2 når Bitcoin er i opptrend, og short (lån og salg av mynter)
+    // når Bitcoin er i nedtrend. langPaa/shortPaa slår sidene av og på (til forskning).
+    'egen-v5': {
+      navn: 'Egen v5: trend begge veier (kjøp og short)', type: 'Egen', stil: 'trend', intervaller: ['4h'], lysTrengs: 2000, marked: true,
+      kort: 'Vår egen, versjon 5: kjøper utbrudd når Bitcoin er i opptrend (som v2), og shorter brudd ned (låner og selger mynten) når Bitcoin er i nedtrend.',
+      param: { innLengde: 100, utLengde: 40, btcLengde: 600, stoppAtr: 3, risikoPerHandel: 0.02, maksAndelPerMynt: 0.5,
+        shortInn: 100, shortUt: 40, langPaa: 1, shortPaa: 1 },
+      ind(L, p, c, ctx) {
+        const btc = ctx && ctx.alle && ctx.alle.BTCUSDT;
+        const btcOk = new Array(L.length).fill(null);
+        if (btc && btc.length) {
+          const e = ema(btc.map(x => x.c), p.btcLengde), m = new Map();
+          btc.forEach((x, i) => { if (e[i] != null) m.set(x.t, x.c > e[i]); });
+          L.forEach((x, i) => { const v = m.get(x.t); btcOk[i] = v == null ? null : v; });
+        }
+        const h = L.map(x => x.h), l = L.map(x => x.l);
+        return { topp: hoyesteFor(h, p.innLengde), bunn: lavesteFor(l, p.utLengde), sBunn: lavesteFor(l, p.shortInn), sTopp: hoyesteFor(h, p.shortUt), btcOk };
+      },
+      inn(L, I, i, p) {
+        if (I.topp[i] == null || I.sBunn[i] == null) return null;
+        if (I.btcOk[i] == null) return { status: `Venter på nok data om Bitcoin (trendlinje over ${p.btcLengde} lys).` };
+        const c = L[i].c;
+        if (I.btcOk[i]) {
+          if (!p.langPaa) return { status: 'Bitcoin er i opptrend, men kjøp er slått av.' };
+          if (c > I.topp[i]) return { kjop: true, grunn: `Ny ${p.innLengde}-lystopp, Bitcoin i opptrend` };
+          return { status: `Bitcoin er i opptrend. Venter på lukking over ${prisTekst(I.topp[i])} for å kjøpe.` };
+        }
+        if (!p.shortPaa) return { status: 'Bitcoin er i nedtrend, og short er slått av.' };
+        if (c < I.sBunn[i]) return { short: true, grunn: `Ny ${p.shortInn}-lysbunn, Bitcoin i nedtrend` };
+        return { status: `Bitcoin er i nedtrend. Venter på lukking under ${prisTekst(I.sBunn[i])} for å shorte.` };
+      },
+      ut(pos, L, I, i, p) {
+        const c = L[i].c;
+        if (pos.short) return I.sTopp[i] != null && c > I.sTopp[i] ? `Over ${p.shortUt}-lystoppen` : null;
+        return I.bunn[i] != null && c < I.bunn[i] ? `Under ${p.utLengde}-lysbunnen` : null;
+      },
+      forklaring: p => [
+        `Når Bitcoin er over sin trendlinje (EMA ${p.btcLengde}): kjøper når kursen lukker over toppen de siste ${p.innLengde} lysene, og selger under bunnen de siste ${p.utLengde} lysene (som v2).`,
+        `Når Bitcoin er under trendlinjen: shorter når kursen lukker under bunnen de siste ${p.shortInn} lysene, altså låner mynten og selger den, og kjøper den tilbake når kursen lukker over toppen de siste ${p.shortUt} lysene. Da tjener den på at kursen faller.`,
+        `Short går som på Binance Margin uten giring: pengene fra salget står som sikkerhet, og lånet koster rente (regnet som ${tall((STANDARD.laanRente) * 100, 0)} % i året, et forsiktig anslag). Stoppen ligger over kursen. Stiger kursen mye, kan tapet bli større enn ved kjøp, fordi det ikke har noe tak.`,
+        `Risikerer ${tall(p.risikoPerHandel * 100, 1)} % av verdien per handel og har høyst ${tall(p.maksAndelPerMynt * 100, 0)} % i én mynt, begge veier.`,
+        'Utviklet på 2018–2023 uten finjustering: short-siden er v2 speilvendt (100 lys inn, 40 lys ut). Med 7 mynter: +9 981 % (største fall 38 %) mot +3 555 % (28 %) for v2. Short-siden alene ga +216 %, mest i fallårene 2018 (+77 %) og 2022 (+57 %). Med 30 % lånerente: +8 197 %. Med bare BTC, ETH, XRP og BNB: +2 652 % (27 %) mot +1 168 % (20 %).',
+        'Prøvd én gang på 2024–i dag: +95 % (største fall 34 %) mot +55 % (25 %) for v2 med 7 mynter, og +60 % mot +43 % med 4. Men v5 var dårligere enn v2 i 2024 (+32 % mot +53 %) og 2025 (−18 % mot −3 %), og vant bare i fallåret 2026 (+82 % mot +4 %). Short-siden alene tapte 14 % og 19 % de to første årene. Lang-siden er v2, som var sett i hele perioden før. Short tjener i lange fall og taper i sidelengs marked.'
+      ]
     }
   };
 
@@ -999,7 +1045,32 @@
     return { side: 'selg', antall: a, pris, verdi, gebyr: g, gebyrValuta: 'USDT', gebyrUsd: g };
   }
 
+  // Short: selg lånte mynter for et beløp i USDT. Gebyret trekkes i USDT.
+  function simulerShort(pris, usdt, cfg, filter) {
+    filter = filter || {};
+    const antall = rundNed(usdt / pris, filter.steg);
+    const verdi = antall * pris;
+    if (antall <= 0 || verdi < (filter.minVerdi || 5)) return null;
+    const g = verdi * gebyrSats(cfg, false);
+    return { side: 'selg', antall, pris, verdi, gebyr: g, gebyrValuta: 'USDT', gebyrUsd: g };
+  }
+  // Kjøp tilbake de lånte myntene. Gebyret regnes i USDT (på Binance trekkes det i mynten, så man kjøper litt mer).
+  function simulerDekk(pris, antall, cfg, filter, maker) {
+    const verdi = antall * pris;
+    if (antall <= 0) return null;
+    const g = verdi * gebyrSats(cfg, maker);
+    return { side: 'kjop', antall, pris, verdi, gebyr: g, gebyrValuta: 'USDT', gebyrUsd: g };
+  }
+  // Fyll for å lukke en posisjon til en pris (slure legges på her: salg lavere, kjøp tilbake høyere).
+  function lukkFyll(pos, pris, cfg, filter, maker) {
+    if (pos.short) return simulerDekk(maker ? pris : pris * (1 + cfg.slure), pos.antall, cfg, filter, maker);
+    return simulerSalg(maker ? pris : pris * (1 - cfg.slure), pos.antall, cfg, filter, maker);
+  }
+
   // ---------- Konto og regnskap ----------
+  // Handlene har side 'kjop' når en posisjon åpnes og 'selg' når den lukkes, også for short (short: true), der
+  // åpningen er et salg av lånte mynter og lukkingen et kjøp tilbake. Da kan statistikken telle likt for begge.
+  // Lånte mynter står i konto.lan (antall per mynt) og trekkes fra verdien.
 
   function nyKonto(cfg, tid) {
     return {
@@ -1014,6 +1085,10 @@
     for (const [mynt, antall] of Object.entries(konto.saldo)) {
       if (mynt === konto.valuta) sum += antall;
       else if (antall && priser[mynt + konto.valuta]) sum += antall * priser[mynt + konto.valuta];
+    }
+    for (const [mynt, antall] of Object.entries(konto.lan || {})) {
+      const p = priser[mynt + konto.valuta] || (konto.posisjoner[mynt + konto.valuta] || {}).inngang;
+      if (antall && p) sum -= antall * p;
     }
     return sum;
   }
@@ -1072,6 +1147,63 @@
       else { pos.antall -= fyll.antall; pos.kostnad -= kostnad; }
     }
     return h;
+  }
+
+  // Short: selg lånte mynter. Pengene fra salget står i USDT, men er bundet som sikkerhet for lånet (se storrelse).
+  function bokforShort(konto, sym, fyll, meta, tid) {
+    const b = basis(sym), v = konto.valuta;
+    konto.lan = konto.lan || {};
+    konto.saldo[v] += fyll.verdi - fyll.gebyrUsd;
+    konto.lan[b] = (konto.lan[b] || 0) + fyll.antall;
+    konto.gebyrTotalt += fyll.gebyrUsd;
+    const id = konto.nesteId++;
+    konto.posisjoner[sym] = {
+      id, symbol: sym, short: true, antall: fyll.antall, inngang: fyll.pris, kostnad: fyll.verdi - fyll.gebyrUsd,
+      tid, stopp: meta.stopp, startStopp: meta.stopp, mal: meta.mal || null, laveste: fyll.pris, hoyeste: fyll.pris,
+      grunn: meta.grunn, type: meta.type || null, atr: meta.atr || null, beskyttelse: null, rente: 0, renteTid: tid
+    };
+    const h = {
+      id, tid, symbol: sym, side: 'kjop', short: true, pris: fyll.pris, antall: fyll.antall, verdi: fyll.verdi,
+      gebyr: fyll.gebyrUsd, grunn: meta.grunn, stopp: meta.stopp, mal: meta.mal || null
+    };
+    konto.handler.push(h);
+    return h;
+  }
+  // Kjøp tilbake og betal lånet. Resultatet er salgssummen minus kjøpet, gebyrene og renten.
+  function bokforDekk(konto, sym, fyll, grunn, tid) {
+    const pos = konto.posisjoner[sym], b = basis(sym), v = konto.valuta;
+    konto.saldo[v] -= fyll.verdi + fyll.gebyrUsd;
+    konto.lan[b] = Math.max(0, (konto.lan[b] || 0) - fyll.antall);
+    if (konto.lan[b] < 1e-12) delete konto.lan[b];
+    konto.gebyrTotalt += fyll.gebyrUsd;
+    const rente = pos ? pos.rente || 0 : 0;
+    const resultat = (pos ? pos.kostnad : 0) - fyll.verdi - fyll.gebyrUsd - rente;
+    konto.realisert += resultat;
+    const h = {
+      id: pos ? pos.id : null, tid, symbol: sym, side: 'selg', short: true, pris: fyll.pris, antall: fyll.antall, verdi: fyll.verdi,
+      gebyr: fyll.gebyrUsd + rente, rente, grunn, resultat, resultatPst: pos && pos.kostnad ? resultat / pos.kostnad : 0,
+      inngang: pos ? pos.inngang : null, holdtMin: pos ? Math.round((tid - pos.tid) / MIN) : null
+    };
+    konto.handler.push(h);
+    if (pos) delete konto.posisjoner[sym];
+    return h;
+  }
+  function bokforLukk(konto, sym, fyll, grunn, tid) {
+    const pos = konto.posisjoner[sym];
+    return pos && pos.short ? bokforDekk(konto, sym, fyll, grunn, tid) : bokforSalg(konto, sym, fyll, grunn, tid);
+  }
+  // Renten på lånte mynter fram til tid, trukket fra USDT (Binance regner den hver time).
+  function belastRente(konto, priser, tid, cfg) {
+    const sats = cfg.laanRente != null ? cfg.laanRente : STANDARD.laanRente;
+    for (const pos of Object.values(konto.posisjoner)) {
+      if (!pos.short) continue;
+      const fra = pos.renteTid || pos.tid;
+      if (tid <= fra) continue;
+      const r = pos.antall * (priser[pos.symbol] || pos.inngang) * sats * (tid - fra) / (365 * 864e5);
+      konto.saldo[konto.valuta] -= r;
+      pos.rente = (pos.rente || 0) + r;
+      pos.renteTid = tid;
+    }
   }
 
   // ---------- Risiko ----------
@@ -1134,9 +1266,12 @@
   // Hvor mye USDT et kjøp skal være: tap ved stopp (inkl. gebyrer) skal være høyst risikoPerHandel av verdien.
   function storrelse(konto, pris, stopp, verdiNaa, cfg) {
     const r = cfg.risiko;
-    const tapPerKrone = (pris - stopp) / pris + rundeKost(cfg);
+    const tapPerKrone = Math.abs(pris - stopp) / pris + rundeKost(cfg);
     let usdt = (verdiNaa * r.risikoPerHandel * bremsFaktor(konto, verdiNaa, r)) / tapPerKrone;
-    const ledig = (konto.saldo[konto.valuta] - verdiNaa * r.kontantReserve) / (1 + gebyrSats(cfg, false));
+    // Pengene fra short-salg er sikkerhet for lånet og kan ikke brukes på nytt (ingen giring).
+    let bundet = 0;
+    for (const p of Object.values(konto.posisjoner)) if (p.short) bundet += p.kostnad;
+    const ledig = (konto.saldo[konto.valuta] - bundet - verdiNaa * r.kontantReserve) / (1 + gebyrSats(cfg, false));
     usdt = Math.min(usdt, verdiNaa * r.maksAndelPerMynt, ledig);
     return Math.max(0, usdt);
   }
@@ -1148,6 +1283,14 @@
     if (i < 1 || a == null) return { kjop: false, status: 'Samler data' };
     const r = f.inn(L, I, i, p);
     if (!r) return { kjop: false, status: 'Samler data' };
+    // Short: { short: true, grunn }. Signalet har da kjop: true (åpne en posisjon) og short: true, med stoppen over kursen.
+    if (r.short) {
+      const stoppS = x.c + p.stoppAtr * a;
+      const malS = p.malAtr > 0 ? x.c - p.malAtr * a : null;
+      const forv = malS ? (x.c - malS) / x.c : (stoppS - x.c) / x.c, kostS = rundeKost(cfg);
+      if (forv < p.minMalVsKost * kostS) return { kjop: false, status: `${r.grunn}, men forventet gevinst (${pst(forv, 2)}) er for liten mot gebyrene (${pst(kostS, 2)} per runde).` };
+      return { kjop: true, short: true, grunn: r.grunn, pris: x.c, stopp: stoppS, mal: malS, atr: a, status: r.grunn };
+    }
     if (!r.kjop) return { kjop: false, status: r.status };
     let stopp = x.c - p.stoppAtr * a;
     if (r.stopp != null && r.stopp < x.c) stopp = Math.min(r.stopp, x.c - 0.5 * a);   // egen stopp, men ikke helt inntil kursen
@@ -1163,6 +1306,15 @@
   // Ved hvert lukket lys mens man eier mynten: flytt stoppen opp og se etter salgssignal.
   function forvaltPosisjon(strat, pos, L, I, i, cfg) {
     const p = strat.param, x = L[i], a = I.atr[i] || pos.atr, f = FAMILIER[strat.familie];
+    if (pos.short) {
+      // Short: glidende stopp er ikke i bruk for short ennå; stoppen ligger fast over kursen.
+      pos.laveste = Math.min(pos.laveste || pos.inngang, x.l);
+      const timerS = (x.t + strat.ivMs - pos.tid) / TIME;
+      let selgS = null;
+      if (p.maksTimer && timerS >= p.maksTimer) selgS = `Tidsgrense (${p.maksTimer} t)`;
+      else if (f.ut) selgS = f.ut(pos, L, I, i, p) || null;
+      return { flyttet: false, selg: selgS };
+    }
     pos.hoyeste = Math.max(pos.hoyeste, x.h);
     const R = pos.inngang - pos.startStopp;
     let ny = pos.stopp;
@@ -1180,11 +1332,18 @@
     return { flyttet, selg };
   }
 
-  function stoppGrunn(pos) { return pos.stopp >= pos.inngang ? 'Glidende stopp (gevinst sikret)' : 'Stopp-tap'; }
+  function stoppGrunn(pos) { return pos.short ? 'Stopp-tap (short)' : pos.stopp >= pos.inngang ? 'Glidende stopp (gevinst sikret)' : 'Stopp-tap'; }
 
   // Stopp og kursmål ligger som ordre «på børsen». Sjekkes mot ett lys (1 min i papirhandel, samme intervall i backtest).
   // Treffer begge i samme lys, regnes stoppen først (det forsiktige valget).
   function sjekkStoppMal(pos, x) {
+    if (pos.short) {
+      if (x.o >= pos.stopp) return { pris: x.o, grunn: stoppGrunn(pos), maker: false };
+      if (pos.mal && x.o <= pos.mal) return { pris: x.o, grunn: 'Kursmål nådd', maker: true };
+      if (x.h >= pos.stopp) return { pris: pos.stopp, grunn: stoppGrunn(pos), maker: false };
+      if (pos.mal && x.l <= pos.mal) return { pris: pos.mal, grunn: 'Kursmål nådd', maker: true };
+      return null;
+    }
     if (x.o <= pos.stopp) return { pris: x.o, grunn: stoppGrunn(pos), maker: false };
     if (pos.mal && x.o >= pos.mal) return { pris: x.o, grunn: 'Kursmål nådd', maker: true };
     if (x.l <= pos.stopp) return { pris: pos.stopp, grunn: stoppGrunn(pos), maker: false };
@@ -1293,29 +1452,32 @@
           delete ventende[s];
           const pos = konto.posisjoner[s];
           if (v.type === 'selg' && pos) {
-            const f = simulerSalg(x.o * (1 - slure), pos.antall, cfg, filtre[s], false);
-            if (f) etterSalg(bokforSalg(konto, s, f, v.grunn, t), s, t);
+            belastRente(konto, priser, t, cfg);
+            const f = lukkFyll(pos, x.o, cfg, filtre[s], false);
+            if (f) etterSalg(bokforLukk(konto, s, f, v.grunn, t), s, t);
           } else if (v.type === 'kjop' && !pos && kanKjope(konto, s, cfg, t).ok) {
-            const pris = x.o * (1 + slure);
             const sg = v.signal;
+            const pris = sg.short ? x.o * (1 - slure) : x.o * (1 + slure);
             const stopp = pris - (sg.pris - sg.stopp);
             const mal = sg.mal ? pris + (sg.mal - sg.pris) : null;
             const usdt = storrelse(konto, pris, stopp, verdi(konto, Object.assign({}, priser, { [s]: x.o })), cfgStr);
-            const f = simulerKjop(pris, usdt, cfg, filtre[s], false);
-            if (f) bokforKjop(konto, s, f, { stopp, mal, grunn: sg.grunn, atr: sg.atr }, t);
+            const f = sg.short ? simulerShort(pris, usdt, cfg, filtre[s]) : simulerKjop(pris, usdt, cfg, filtre[s], false);
+            if (f) (sg.short ? bokforShort : bokforKjop)(konto, s, f, { stopp, mal, grunn: sg.grunn, atr: sg.atr }, t);
           }
         }
         const pos = konto.posisjoner[s];
         if (pos && pos.tid <= t) {
           const tr = sjekkStoppMal(pos, x);
           if (tr) {
-            const f = simulerSalg(tr.maker ? tr.pris : tr.pris * (1 - slure), pos.antall, cfg, filtre[s], tr.maker);
-            if (f) etterSalg(bokforSalg(konto, s, f, tr.grunn, t), s, t);
+            if (pos.short) belastRente(konto, priser, t, cfg);
+            const f = lukkFyll(pos, tr.pris, cfg, filtre[s], tr.maker);
+            if (f) etterSalg(bokforLukk(konto, s, f, tr.grunn, t), s, t);
           }
         }
         priser[s] = x.c;
       }
       const tLukk = t + iv;
+      belastRente(konto, priser, tLukk, cfg);
       const vNaa = verdi(konto, priser);
       oppdaterRisiko(konto, vNaa, tLukk, cfg);
       for (const s of syms) {
@@ -1528,10 +1690,10 @@
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 18,
+    VERSJON: 19,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
-    gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg,
-    nyKonto, verdi, bokforKjop, bokforSalg,
+    gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg, simulerShort, simulerDekk, lukkFyll,
+    nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente,
     oppdaterRisiko, kanKjope, storrelse, risikoFor, bremsFaktor,
     signalInn, forvaltPosisjon, sjekkStoppMal, stoppGrunn,
     referanse, referanseVerdi, statistikk, perMynt, backtest, utenNodstopp, nodstoppTid,

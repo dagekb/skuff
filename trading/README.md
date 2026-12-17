@@ -1,8 +1,8 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for 7 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 47 strategier (24 typer på 15-minutters,
+En dagshandel-bot for 7 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 48 strategier (24 typer på 15-minutters,
 1-times og 4-timers lys og to typer bare på 4-timers lys, minus de 33 som tapte penger hvert år siden 2018, pluss våre
-egne v1–v4, v1.1 og v2.1, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+egne v1–v5, v1.1 og v2.1, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
 90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
@@ -336,6 +336,41 @@ på data strategien ikke har sett. Målet i utviklingen var derfor andelen kurv-
 - Lærdom: med bare kjøp (ingen shorting) og krypto som falt over 50 % i 2018, 2022 og 2026, er «i pluss hvert år» ikke
   noe vi har klart å få til på data strategien ikke har sett. v4 er den forsiktigste av våre, v2 den mest robuste.
 
+### v5: trend begge veier, med short (`egen-v5-4h`, 17. desember 2026)
+
+Eieren ba om en versjon som også tjener på fall: å låne krypto og selge den (short), og kjøpe den tilbake billigere.
+
+- **Slik virker short i motoren** (som Binance Margin, uten giring): `simulerShort` selger lånte mynter til budkursen,
+  pengene havner i USDT, men er bundet som sikkerhet (`storrelse()` trekker dem fra det ledige). Lånet står i
+  `konto.lan`, og `verdi()` trekker det fra til dagens kurs. Lånet koster rente (`laanRente` i innstillingene, standard
+  10 % i året, et forsiktig anslag; Binance sine satser varierer), som `belastRente()` trekker fra kontoen. Stoppen ligger
+  over kursen, og `sjekkStoppMal()` er speilvendt. `simulerDekk` kjøper tilbake til tilbudskursen. Gebyrene er de samme
+  som ved kjøp og salg.
+- I handlene er `side` hendelsen: `kjop` åpner og `selg` lukker, også for short (`short: true`). Da teller statistikken,
+  resultat per mynt og historikken riktig uten endringer. Historikken og backtesten har kolonnen `short`, og
+  dashbordet viser «Short» og «Kjøpt tilbake», med ▼ når shorten åpnes og ▲ når den lukkes.
+- Short er bare med i papirhandelen. `bors/binance.js` kan ikke låne ennå, så mot Binance gir boten bare en melding.
+- v5: når Bitcoin er over EMA 600, som v2 (kjøp over 100-lystoppen, selg under 40-lysbunnen). Når Bitcoin er under,
+  short ved lukking under 100-lysbunnen og kjøp tilbake over 40-lystoppen. Stopp 3 × ATR, risiko 2 % per handel og
+  høyst 50 % i én mynt, begge veier. Ingen finjustering: short-siden er v2 speilvendt.
+- **Utvikling 2018–2023**: med 7 mynter +9 981 % (største fall 38 %) mot +3 555 % (28 %) for v2. Short-siden alene
+  ga +216 % (2018 +77 %, 2022 +57 %, men −16 % i 2021). Med 30 % lånerente +8 197 %. Andre lengder (short inn 50/150,
+  ut 20/60) ga +5 985 % til +13 405 %, alle bedre enn v2. Med BTC/ETH/XRP/BNB: +2 652 % (27 %) mot +1 168 % (20 %).
+- **Prøve, kjørt én gang på 2024–2026**:
+
+  | | 2024 | 2025 | 2026 | Totalt | Største fall |
+  | --- | --- | --- | --- | --- | --- |
+  | v5, 7 mynter | +32 % | −18 % | **+82 %** | **+95 %** | 34 % |
+  | v2, 7 mynter | **+53 %** | **−3 %** | +4 % | +55 % | **25 %** |
+  | short-siden alene | −14 % | −19 % | +74 % | +21 % | 38 % |
+  | v5, BTC/ETH/XRP/BNB | +16 % | −13 % | +58 % | +60 % | 29 % |
+  | v2, BTC/ETH/XRP/BNB | +34 % | +6 % | 0 % | +43 % | 21 % |
+
+  v5 vant totalt, men bare fordi 2026 var et langt fall (kjøp og hold −54 %). I 2024 og 2025 tapte short-siden, og v5
+  var dårligere enn v2. Short tjener i lange fall og taper i sidelengs marked med falske brudd ned. Fallene underveis
+  er større enn for v2. Lang-siden er v2, som var sett i hele perioden før, så prøven er bare ærlig for short-siden.
+- Forsiktig: tapet på en short har ikke noe tak hvis kursen hopper over stoppen, og renten er et anslag.
+
 ## Kjøre lokalt
 
 ```sh
@@ -376,7 +411,7 @@ GitHub kan fortsette ved siden av.
 I testnet og live handler bare strategiene i `"aktive"`, hver med sitt eget regnskap og `startkapital`. Kontoen på
 Binance må ha minst så mange USDT som antall aktive strategier ganger `startkapital`, ellers avviser Binance kjøpene.
 Stopp og kursmål legges som en OCO-ordre på Binance rett etter kjøpet, så posisjonen er beskyttet selv om maskinen
-stopper. Når stoppen flyttes, byttes ordren ut. Ikke handle de samme myntene for hånd på kontoen mens boten kjører,
+stopper. Når stoppen flyttes, byttes ordren ut. Strategier som shorter (v5) handler ikke mot Binance ennå. Ikke handle de samme myntene for hånd på kontoen mens boten kjører,
 da blir regnskapet feil. Strategier på 15-minutters lys bør kjøres med `--sloyfe`, så ingen signaler kommer for sent.
 
 Binance-delen er skrevet etter Binance sin API-dokumentasjon, men er ikke prøvd mot ekte nøkler. Kjør den på

@@ -133,7 +133,7 @@ function tilDager(r, D, start0 = START) {
 
 // Handlene i én sammenhengende kjøring. Kontoen er kunstig stor (KJORE_KAPITAL), så beløpene lagres som andel av
 // kontoens verdi rett før handelen; dashbordet ganger dem med verdien i grafen den viser.
-const HANDEL_KOLONNER = ['tid', 'mynt', 'side', 'pris', 'andel', 'resultatAndel', 'resultatPst', 'stopp', 'mal', 'grunn'];
+const HANDEL_KOLONNER = ['tid', 'mynt', 'side', 'pris', 'andel', 'resultatAndel', 'resultatPst', 'stopp', 'mal', 'grunn', 'short'];
 function tilHandler(r, syms, naa) {
   const kurve = r.kurve, grunner = [], gi = {};
   const hl = r.handler.slice().sort((a, b) => a.tid - b.tid);
@@ -145,7 +145,7 @@ function tilHandler(r, syms, naa) {
     const g = h.grunn || '';
     if (!(g in gi)) { gi[g] = grunner.length; grunner.push(g); }
     return [h.tid, syms.indexOf(h.symbol), h.side === 'kjop' ? 0 : 1, p(h.pris), +(h.verdi / v).toPrecision(4),
-      h.resultat == null ? null : +(h.resultat / v).toPrecision(4), h.resultatPst == null ? null : +h.resultatPst.toFixed(4), p(h.stopp), p(h.mal), gi[g]];
+      h.resultat == null ? null : +(h.resultat / v).toPrecision(4), h.resultatPst == null ? null : +h.resultatPst.toFixed(4), p(h.stopp), p(h.mal), gi[g], h.short ? 1 : 0];
   });
   return { laget: naa, start: START, mynter: syms, kolonner: HANDEL_KOLONNER, grunner, rader };
 }

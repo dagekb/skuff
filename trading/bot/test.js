@@ -90,9 +90,9 @@ function kunstigeLys(n, ivMs, frø = 7) {
 
 test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne, med overstyring', () => {
   const ider = M.strategiIder();
-  // 80 i alt (med v1.1 og v2.1), minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
+  // 81 i alt (med v1.1, v2.1 og v5), minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
   assert.strictEqual(M.FJERNET.size, 33);
-  assert.strictEqual(ider.length, 80 - 33);
+  assert.strictEqual(ider.length, 81 - 33);
   assert.strictEqual(new Set(ider).size, ider.length);
   assert.ok(ider.includes('gullkors-4h') && !ider.includes('gullkors-1h') && ider.includes('ichimoku-4h'));
   assert.ok(!ider.includes('ichimoku-15m') && !ider.some(id => id.startsWith('rsi2-')) && ider.includes('myntkast-4h'));
@@ -375,4 +375,50 @@ test('årsbrems: gevinstlås, tapsgrense og nytt år (egen v4)', () => {
   assert.strictEqual(M.bremsFaktor(konto, 900, cfg.risiko), 1);
   // Strategier uten brems påvirkes ikke.
   assert.strictEqual(M.bremsFaktor(konto, 500, M.risikoFor(M.medStandard({}), M.lagStrategi('egen-v2-4h')).risiko), 1);
+});
+
+test('short: lån og salg, rente, stopp over kursen og kjøp tilbake', () => {
+  const cfg = M.medStandard({ laanRente: 0.1 });
+  const k = M.nyKonto(cfg, 0);
+  const f = M.simulerShort(100, 300, cfg, { steg: 0.001 });
+  assert.strictEqual(f.antall, 3);
+  M.bokforShort(k, 'ETHUSDT', f, { stopp: 110, grunn: 'test' }, 0);
+  // Verdien: 1000 + 300 − gebyr − 3 lånte × kurs. Faller kursen, stiger verdien.
+  naer(M.verdi(k, { ETHUSDT: 100 }), 1000 - 0.3);
+  naer(M.verdi(k, { ETHUSDT: 90 }), 1000 - 0.3 + 30);
+  // Rente for ett år på 3 × 90 = 270 USD lånt: 27 USD.
+  M.belastRente(k, { ETHUSDT: 90 }, 365 * 864e5, cfg);
+  naer(k.posisjoner.ETHUSDT.rente, 27);
+  // Pengene fra salget er bundet: bare 1000 − reserve kan brukes til nye handler.
+  assert.ok(M.storrelse(k, 100, 90, M.verdi(k, { ETHUSDT: 90 }), M.flett(cfg, { risiko: { risikoPerHandel: 1, maksAndelPerMynt: 1 } })) < 1000);
+  const pos = k.posisjoner.ETHUSDT;
+  assert.strictEqual(M.sjekkStoppMal(pos, { o: 100, h: 105, l: 95, c: 100 }), null);
+  assert.strictEqual(M.sjekkStoppMal(pos, { o: 100, h: 111, l: 95, c: 109 }).pris, 110);
+  assert.strictEqual(M.sjekkStoppMal(pos, { o: 112, h: 115, l: 111, c: 114 }).pris, 112);   // gap opp: fylles på åpningen
+  const d = M.lukkFyll(pos, 90, M.flett(cfg, { slure: 0 }), {}, false);
+  const h = M.bokforLukk(k, 'ETHUSDT', d, 'test', 365 * 864e5);
+  // 300 − 0,3 inn, 270 + 0,27 ut, 27 rente
+  naer(h.resultat, 300 - 0.3 - 270 - 0.27 - 27);
+  assert.ok(h.short && h.side === 'selg' && !k.posisjoner.ETHUSDT && !k.lan.ETH);
+  naer(M.verdi(k, { ETHUSDT: 90 }), 1000 + h.resultat);
+});
+
+test('short i backtest: tjener på fall, og v5 shorter bare når Bitcoin er i nedtrend', () => {
+  // Kurs som stiger, så faller jevnt. Bitcoin følger samme kurs.
+  const n = 1600, t0 = Date.UTC(2020, 0, 1), iv = 4 * 36e5;
+  const lys = [];
+  for (let i = 0; i < n; i++) {
+    const c = i < 800 ? 100 + i * 0.1 : 180 - (i - 800) * 0.15 + Math.sin(i / 3);
+    lys.push({ t: t0 + i * iv, o: c, h: c * 1.003, l: c * 0.997, c, v: 1 });
+  }
+  const st = M.lagStrategi('egen-v5-4h');
+  const r = M.backtest({ TESTUSDT: lys }, { mynter: ['TESTUSDT'] }, st, { alle: { TESTUSDT: lys, BTCUSDT: lys }, filtre: { TESTUSDT: { steg: 0, minVerdi: 1e-9 } } });
+  const shortLukk = r.handler.filter(h => h.short && h.side === 'selg');
+  assert.ok(shortLukk.length > 0, 'ingen short');
+  assert.ok(shortLukk.reduce((s, h) => s + h.resultat, 0) > 0, 'short tjente ikke på fallet');
+  // Ingen short mens Bitcoin er over EMA 600 (i stigningen).
+  assert.ok(r.handler.filter(h => h.short && h.side === 'kjop').every(h => h.tid > t0 + 800 * iv));
+  const uten = M.backtest({ TESTUSDT: lys }, { mynter: ['TESTUSDT'], overstyr: { 'egen-v5-4h': { shortPaa: 0 } } }, M.lagStrategi('egen-v5-4h', { 'egen-v5-4h': { shortPaa: 0 } }), { alle: { TESTUSDT: lys, BTCUSDT: lys }, filtre: { TESTUSDT: { steg: 0, minVerdi: 1e-9 } } });
+  assert.ok(uten.handler.every(h => !h.short));
+  assert.ok(r.stat.avkastning > uten.stat.avkastning);
 });

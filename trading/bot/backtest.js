@@ -49,7 +49,7 @@ function kortStat(s, konto, kurve, grense) {
 }
 
 // Handlene lagres som rader (se KOLONNER), så filene blir små nok til å hentes på mobil.
-const KOLONNER = ['tid', 'symbol', 'side', 'pris', 'antall', 'verdi', 'gebyr', 'grunn', 'resultat', 'resultatPst', 'holdtMin', 'stopp', 'mal'];
+const KOLONNER = ['tid', 'symbol', 'side', 'pris', 'antall', 'verdi', 'gebyr', 'grunn', 'resultat', 'resultatPst', 'holdtMin', 'stopp', 'mal', 'short'];
 function handelRad(h) { return KOLONNER.map(k => (h[k] === undefined ? null : h[k])); }
 
 async function hentAlt(syms, iv, naa, dager) {

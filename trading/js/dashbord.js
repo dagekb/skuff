@@ -441,8 +441,8 @@
     const p = priser()[sym];
     const sats = M.gebyrSats(G.cfg, false);
     const verdi = pos.antall * p;
-    const netto = verdi * (1 - sats);
-    const res = netto - pos.kostnad;
+    // Short: kostnad er det salget ga; å kjøpe tilbake koster verdien pluss gebyr, og renten er alt betalt.
+    const res = pos.short ? pos.kostnad - verdi * (1 + sats) - (pos.rente || 0) : verdi * (1 - sats) - pos.kostnad;
     return { pris: p, verdi, res, resPst: res / pos.kostnad };
   }
 
@@ -599,8 +599,8 @@
         const boks = el('div', 'mynt-pos');
         const rad = (a, bTekst, klasse) => { const r = el('div', 'rad'); r.append(el('span', null, a), el('span', klasse || null, bTekst)); boks.append(r); };
         if (ids.length > 1) boks.append(el('div', 'mynt-pos-navn', stratNavn(id)));
-        rad('Antall', `${antall(pos.antall)} ${basis(sym)}`);
-        rad('Kjøpt til', pris(pos.inngang));
+        rad(pos.short ? 'Short (lånt og solgt)' : 'Antall', `${antall(pos.antall)} ${basis(sym)}`);
+        rad(pos.short ? 'Shortet til' : 'Kjøpt til', pris(pos.inngang));
         rad('Resultat netto', `${usdF(info.res)} (${pst(info.resPst)})`, kl(info.res));
         rad('Stopp', pris(pos.stopp));
         if (pos.mal) rad('Kursmål', pris(pos.mal));
@@ -626,8 +626,12 @@
     }
   }
 
+  // Short (v5): side er hendelsen ('kjop' åpner, 'selg' lukker), men i markedet selges en short først og kjøpes tilbake til slutt.
+  // markType gir det som skjer i markedet (▼ for salg, ▲ for kjøp), handlingNavn teksten.
+  function markType(h) { return h.short ? (h.side === 'kjop' ? 'selg' : 'kjop') : h.side; }
+  function handlingNavn(h) { return h.short ? (h.side === 'kjop' ? 'Short' : 'Kjøpt tilbake') : h.side === 'kjop' ? 'Kjøp' : 'Salg'; }
   function handelTekst(h) {
-    return `${h.s ? stratNavn(h.s) + ': ' : ''}${h.side === 'kjop' ? 'Kjøp' : 'Salg'} ${antall(h.antall)} til ${pris(h.pris)}` +
+    return `${h.s ? stratNavn(h.s) + ': ' : ''}${handlingNavn(h)} ${antall(h.antall)} til ${pris(h.pris)}` +
       `${h.resultat != null ? ` · ${usdF(h.resultat)}` : ''}${h.grunn ? ` · ${h.grunn}` : ''}`;
   }
 
@@ -642,12 +646,12 @@
     const fra = Math.max(0, lys.length - vis);
     const synlig = lys.slice(fra);
     const t0 = synlig[0].t;
-    const markorer = handler.filter(h => h.symbol === sym && h.tid >= t0).map(h => ({ t: h.tid, verdi: h.pris, type: h.side, tekst: handelTekst(h) }));
+    const markorer = handler.filter(h => h.symbol === sym && h.tid >= t0).map(h => ({ t: h.tid, verdi: h.pris, type: markType(h), tekst: handelTekst(h) }));
     const referanser = [];
     if (egenPos) {
       if (egenPos.stopp) referanser.push({ verdi: egenPos.stopp, navn: 'Stopp' });
       if (egenPos.mal) referanser.push({ verdi: egenPos.mal, navn: 'Kursmål' });
-      referanser.push({ verdi: egenPos.inngang, navn: 'Kjøpt' });
+      referanser.push({ verdi: egenPos.inngang, navn: egenPos.short ? 'Shortet' : 'Kjøpt' });
     }
     return {
       serier: [
@@ -1396,7 +1400,7 @@
             { navn: `${basis(D.mynt)}/USDT (${valgLys.iv === '1d' ? 'døgn' : '4 timer'})`, type: 'lys', farge: '--graf-opp', data: lys },
             { navn: 'EMA 20', type: 'linje', farge: '--graf-ref', data: lys.map((x, i) => [x.t, e[i]]) }
           ],
-          markorer: mine.map(h => ({ t: h.tid, verdi: h.pris, type: h.side, tekst: handelTekst(h) }))
+          markorer: mine.map(h => ({ t: h.tid, verdi: h.pris, type: markType(h), tekst: handelTekst(h) }))
         };
       }
       if (D.mynt === G.detalj.mynt) G.grafer.sKurs.sett(data);
@@ -1464,7 +1468,7 @@
       ut.push({
         tid: t, symbol: F.mynter[r[k.mynt]], side: r[k.side] ? 'selg' : 'kjop', pris: r[k.pris], verdi, antall: verdi / r[k.pris],
         resultat: r[k.resultatAndel] == null ? null : r[k.resultatAndel] * v, resultatPst: r[k.resultatPst],
-        stopp: r[k.stopp], mal: r[k.mal], grunn: F.grunner[r[k.grunn]]
+        stopp: r[k.stopp], mal: r[k.mal], grunn: F.grunner[r[k.grunn]], short: k.short != null && !!r[k.short]
       });
     }
     return ut;
@@ -1492,9 +1496,15 @@
       : kilde.startsWith('hist') ? `Fra én sammenhengende kjøring siden 2018. Beløpene er regnet om til kontoen i grafen (${usd(start, 0)} ved periodens start), og en handel som var åpen da perioden startet, er med.`
         : 'Backtest med fiktive penger.';
     const felles = delt() && kilde !== 'live' ? ' Her vises den felles kontoen der alle myntene deler pengene (bare dine mynter i tidslinjen), så kontoverdien er ikke den samme som i grafen over.' : '';
+    const short = S.handler.some(h => h.short);
     $('#s-spol-under').textContent = 'Dra i glideren, i grafene eller i tidslinjen for å se hva boten gjorde. Kursgrafen viser lysene fram til ' +
-      'tidspunktet du har valgt, med kjøp (▲), salg (▼), og kjøpspris og stopp mens boten eier mynten (skravert). ' +
-      `Tidslinjen under viser når boten eide hver av dine mynter. ${hva}${felles}`;
+      (short
+        ? 'tidspunktet du har valgt, med kjøp (▲), salg (▼), og pris inn og stopp mens boten er i en handel (skravert). En short starter med salg (▼, lånte mynter) og slutter med kjøp tilbake (▲). '
+        : 'tidspunktet du har valgt, med kjøp (▲), salg (▼), og kjøpspris og stopp mens boten eier mynten (skravert). ') +
+      `Tidslinjen under viser når boten ${short ? 'var i en handel i' : 'eide'} hver av dine mynter. ${hva}${felles}`;
+    $('#s-spol-baner-h').textContent = short ? 'Når boten var i handel med hver mynt' : 'Når boten eide hver mynt';
+    $('#s-spol-baner-tekst').textContent = short ? ' i handel (kjøpt eller short) · ▲ kjøp · ▼ salg · svakere etter valgt tidspunkt. Trykk på en rad for å se den mynten.'
+      : ' eier mynten · ▲ kjøp · ▼ salg · svakere etter valgt tidspunkt. Trykk på en rad for å se den mynten.';
     myntVelger($('#s-spol-mynt'), dine, S.mynt, sym => { S.mynt = sym; spolTegn(); });
     const glider = $('#s-spol');
     glider.oninput = () => { spolStopp(); S.t = +glider.value; spolTegn(); };
@@ -1608,30 +1618,30 @@
     flis(f, 'Resultat så langt', V ? pstHel(r) : '–', V ? usdF(V.verdi - S.start) : '', V ? kl(r) : '');
     flis(f, 'Kjøp og hold så langt', ok(rr) ? pstHel(rr) : '–', 'like mye i hver mynt', ok(rr) ? kl(rr) : '');
     const apne = Object.keys(T.apne);
-    flis(f, 'Eier nå', apne.length ? apne.map(basis).join(', ') : 'Bare kontanter', `${apne.length} av ${G.cfg.risiko.maksPosisjoner || 4} plasser`);
+    flis(f, 'Eier nå', apne.length ? apne.map(s => basis(s) + (T.apne[s].short ? ' (short)' : '')).join(', ') : 'Bare kontanter', `${apne.length} av ${G.cfg.risiko.maksPosisjoner || 4} plasser`);
 
     const h = T.siste >= 0 ? S.handler[T.siste] : null;
     const hend = $('#s-spol-hendelse');
     hend.textContent = '';
     if (h) {
       hend.append(el('b', null, `Siste handling (${tid(h.tid)}): `),
-        document.createTextNode(`${h.side === 'kjop' ? 'Kjøpte' : 'Solgte'} ${basis(h.symbol)} til ${pris(h.pris)} for ${usd(h.verdi, 0)}` +
+        document.createTextNode(`${h.short ? (h.side === 'kjop' ? 'Shortet (lånte og solgte)' : 'Kjøpte tilbake') : h.side === 'kjop' ? 'Kjøpte' : 'Solgte'} ${basis(h.symbol)} til ${pris(h.pris)} for ${usd(h.verdi, 0)}` +
           (h.resultat != null ? `, ${h.resultat >= 0 ? 'gevinst' : 'tap'} ${usdF(h.resultat)}${ok(h.resultatPst) ? ` (${pst(h.resultatPst)})` : ''}` : '') +
           (h.grunn ? `. ${h.grunn}.` : '.')));
     } else hend.textContent = 'Ingen handler ennå på dette tidspunktet.';
 
     tabell($('#tab-s-spol-pos'), [
-      { navn: 'Mynt', verdi: p => basis(p.symbol) },
-      { navn: 'Kjøpt', verdi: p => tid(p.tid) },
-      { navn: 'Kjøpspris', tall: true, verdi: p => pris(p.pris) },
+      { navn: 'Mynt', verdi: p => basis(p.symbol) + (p.short ? ' (short)' : '') },
+      { navn: 'Åpnet', verdi: p => tid(p.tid) },
+      { navn: 'Pris inn', tall: true, verdi: p => pris(p.pris) },
       { navn: 'Beløp', tall: true, verdi: p => usd(p.verdi, 0) },
-      { navn: 'Stopp ved kjøp', tall: true, verdi: p => (p.stopp ? pris(p.stopp) : '–') },
+      { navn: 'Stopp ved start', tall: true, verdi: p => (p.stopp ? pris(p.stopp) : '–') },
       { navn: 'Hvorfor', klasse: () => 'grunn', verdi: p => p.grunn || '' }
     ], apne.map(s => T.apne[s]), 'Ingenting: boten står i kontanter.');
     tabell($('#tab-s-spol-siste'), [
       { navn: 'Tid', verdi: x => tid(x.tid) },
       { navn: 'Mynt', verdi: x => basis(x.symbol) },
-      { navn: 'Handling', verdi: x => (x.side === 'kjop' ? 'Kjøp' : 'Salg') },
+      { navn: 'Handling', verdi: x => handlingNavn(x) },
       { navn: 'Pris', tall: true, verdi: x => pris(x.pris) },
       { navn: 'Resultat', tall: true, verdi: x => (x.resultat != null ? usdF(x.resultat) : ''), klasse: x => (x.resultat != null ? kl(x.resultat) : '') },
       { navn: 'Hvorfor', klasse: () => 'grunn', verdi: x => x.grunn || '' }
@@ -1674,15 +1684,15 @@
     const pos = T.apne[vsym];
     const ref = [];
     if (pos) {
-      ref.push({ verdi: pos.pris, navn: 'Kjøpt til' });
+      ref.push({ verdi: pos.pris, navn: pos.short ? 'Shortet til' : 'Kjøpt til' });
       if (pos.stopp) ref.push({ verdi: pos.stopp, navn: 'Stopp' });
       if (pos.mal) ref.push({ verdi: pos.mal, navn: 'Kursmål' });
     }
     graf.valg.tom = L.feil ? 'Fikk ikke hentet kursene fra Binance.' : `Ingen kurser for ${basis(sym)} på dette tidspunktet (ikke på Binance ennå).`;
     graf.sett(vis.length ? {
       serier: [{ navn: `${basis(vsym)}/USDT (${SPOL_LYS.find(x => x[0] === S.iv)[1]})`, type: 'lys', farge: '--graf-opp', data: vis }],
-      markorer: mine.filter(x => x.tid <= t && x.tid >= tMin).map(x => ({ t: x.tid, verdi: x.pris, type: x.side, tekst: handelTekst(x) })),
-      referanser: ref, soner: spolEie(mine.filter(x => x.tid <= t), t), sonenavn: 'Eier mynten', tMin, tMax, lysMs: S.ivMs, naa: t
+      markorer: mine.filter(x => x.tid <= t && x.tid >= tMin).map(x => ({ t: x.tid, verdi: x.pris, type: markType(x), tekst: handelTekst(x) })),
+      referanser: ref, soner: spolEie(mine.filter(x => x.tid <= t), t), sonenavn: mine.some(x => x.short) ? 'I handel (kjøpt eller short)' : 'Eier mynten', tMin, tMax, lysMs: S.ivMs, naa: t
     } : { serier: [] });
   }
 
@@ -1758,7 +1768,7 @@
         g.globalAlpha = h.tid <= t ? 1 : 0.3;
         g.fillStyle = F.tekst;
         g.beginPath();
-        if (h.side === 'kjop') { g.moveTo(x, y0 + 3); g.lineTo(x + 3.5, y0 + 9); g.lineTo(x - 3.5, y0 + 9); }
+        if (markType(h) === 'kjop') { g.moveTo(x, y0 + 3); g.lineTo(x + 3.5, y0 + 9); g.lineTo(x - 3.5, y0 + 9); }
         else { g.moveTo(x, y0 + BANE.rad - 3); g.lineTo(x + 3.5, y0 + BANE.rad - 9); g.lineTo(x - 3.5, y0 + BANE.rad - 9); }
         g.closePath(); g.fill();
       }
@@ -1903,7 +1913,7 @@
     tabell($('#tab-s-signaler'), [
       { navn: 'Mynt', verdi: sym => basis(sym) },
       { navn: 'Status', klasse: () => 'grunn', verdi: sym => (L.signaler[sym] ? L.signaler[sym].status : 'Venter på første kjøring.') },
-      { navn: 'Eier', tall: true, verdi: sym => { const p = L.konto.posisjoner[sym]; return p ? `${antall(p.antall)} ${basis(sym)}` : '–'; } },
+      { navn: 'Eier', tall: true, verdi: sym => { const p = L.konto.posisjoner[sym]; return p ? `${antall(p.antall)} ${basis(sym)}${p.short ? ' (short)' : ''}` : '–'; } },
       { navn: 'Resultat', tall: true, verdi: sym => { const p = L.konto.posisjoner[sym]; if (!p) return ''; const i = posisjonInfo(p, sym); return `${usdF(i.res)} (${pst(i.resPst)})`; }, klasse: sym => { const p = L.konto.posisjoner[sym]; return p ? kl(posisjonInfo(p, sym).res) : ''; } },
       { navn: 'Stopp', tall: true, verdi: sym => { const p = L.konto.posisjoner[sym]; return p ? pris(p.stopp) : ''; } },
       { navn: 'Kursmål', tall: true, verdi: sym => { const p = L.konto.posisjoner[sym]; return p && p.mal ? pris(p.mal) : ''; } }
@@ -1968,14 +1978,14 @@
     const stratKol = flere ? [{ navn: 'Strategi', lag: p => navnLenke(p.s) }] : [];
     tabell($('#tab-posisjoner'), stratKol.concat([
       { navn: 'Mynt', verdi: p => basis(p.symbol) },
-      { navn: 'Antall', tall: true, verdi: p => antall(p.antall) },
-      { navn: 'Kjøpt til', tall: true, verdi: p => pris(p.inngang) },
+      { navn: 'Antall', tall: true, verdi: p => antall(p.antall) + (p.short ? ' (short)' : '') },
+      { navn: 'Pris inn', tall: true, verdi: p => pris(p.inngang) },
       { navn: 'Kurs nå', tall: true, verdi: p => pris(priser()[p.symbol]) },
-      { navn: 'Verdi', tall: true, verdi: p => usd(posisjonInfo(p, p.symbol).verdi) },
-      { navn: 'Resultat etter salg', tall: true, verdi: p => { const i = posisjonInfo(p, p.symbol); return `${usdF(i.res)} (${pst(i.resPst)})`; }, klasse: p => kl(posisjonInfo(p, p.symbol).res) },
+      { navn: 'Verdi', tall: true, verdi: p => usd((p.short ? -1 : 1) * posisjonInfo(p, p.symbol).verdi) },
+      { navn: 'Resultat hvis lukket nå', tall: true, verdi: p => { const i = posisjonInfo(p, p.symbol); return `${usdF(i.res)} (${pst(i.resPst)})`; }, klasse: p => kl(posisjonInfo(p, p.symbol).res) },
       { navn: 'Stopp', tall: true, verdi: p => pris(p.stopp) },
       { navn: 'Kursmål', tall: true, verdi: p => (p.mal ? pris(p.mal) : '–') },
-      { navn: 'Kjøpt', verdi: p => tid(p.tid) },
+      { navn: 'Åpnet', verdi: p => tid(p.tid) },
       { navn: 'Grunn', klasse: () => 'grunn', verdi: p => p.grunn || '' }
     ]), pos, ids.length ? 'Ingen åpne posisjoner. Strategiene venter på signal.' : 'Ingen aktive strategier.');
 
@@ -1987,7 +1997,7 @@
     return [
       { navn: 'Tid', verdi: h => tid(h.tid) },
       { navn: 'Mynt', verdi: h => basis(h.symbol) },
-      { navn: 'Handel', verdi: h => (h.side === 'kjop' ? 'Kjøp' : 'Salg'), klasse: h => 'side-' + h.side },
+      { navn: 'Handel', verdi: h => handlingNavn(h), klasse: h => 'side-' + markType(h) },
       { navn: 'Pris', tall: true, verdi: h => pris(h.pris) },
       { navn: 'Antall', tall: true, verdi: h => antall(h.antall) },
       { navn: 'Beløp', tall: true, verdi: h => usd(h.verdi) },
@@ -2002,7 +2012,7 @@
     const kol = ['tid', 'strategi', 'mynt', 'handel', 'pris', 'antall', 'belop_usd', 'gebyr_usd', 'resultat_usd', 'grunn'];
     const linjer = [kol.join(';')];
     for (const h of handler) {
-      linjer.push([new Date(h.tid).toISOString(), h.s || '', h.symbol, h.side, h.pris, h.antall, (+h.verdi).toFixed(2), (+h.gebyr).toFixed(4),
+      linjer.push([new Date(h.tid).toISOString(), h.s || '', h.symbol, h.short ? (h.side === 'kjop' ? 'short' : 'kjop_tilbake') : h.side, h.pris, h.antall, (+h.verdi).toFixed(2), (+h.gebyr).toFixed(4),
         h.resultat != null ? (+h.resultat).toFixed(2) : '', '"' + String(h.grunn || '').replace(/"/g, '""') + '"'].join(';'));
     }
     const a = el('a');
@@ -2399,7 +2409,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 18;
+  const MOTOR_VERSJON = 19;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');
