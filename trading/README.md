@@ -1,8 +1,8 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for 7 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 48 strategier (24 typer på 15-minutters,
+En dagshandel-bot for 7 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 49 strategier (24 typer på 15-minutters,
 1-times og 4-timers lys og to typer bare på 4-timers lys, minus de 33 som tapte penger hvert år siden 2018, pluss våre
-egne v1–v5, v1.1 og v2.1, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+egne v1–v5, v1.1, v1.2 og v2.1, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
 90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
@@ -240,6 +240,29 @@ og egen risiko med `risikoPerHandel` og `maksAndelPerMynt` i `param`.
   så pengene kan gå til neste utbrudd. Med 7 mynter er det ofte kø om plassene, og da lønner det seg. Med fire mynter
   (eller én) er det sjelden kø, og da er det bedre å la trenden løpe til den snur, men fallene blir større.
 - Fire mynter valgt etter å ha sett tallene er også en form for overtilpasning, og forskjellen hviler mye på 2021 og 2024.
+
+### v1.2: v1.1 med lik del av kontoen (`egen-v1-2-4h`, 17. desember 2026)
+
+- Eieren spurte hvorfor v1.1 kjøpte for 21 000 USD med 36 000 i kontoen, og ba om en versjon som bruker hele
+  beholdningen delt likt på myntene: 100 % med én mynt, 50 % med to, 20 % med fem. v1 og v1.1 regner størrelsen ut fra
+  stoppen (høyst 2 % tap ved stopp, høyst 50 % i én mynt).
+- `likDel: 1` i `param`: `risikoFor(cfg, strat, antall)` setter `maksAndelPerMynt` til 1 / antall mynter (antall mynter
+  i backtesten, ellers `cfg.mynter`), `maksPosisjoner` til antall mynter og `kontantReserve` til 0, og risikoen så høyt at
+  grensen alltid bestemmer. Med én mynt (hver mynt for seg) står hele delen i mynten. Ellers som v1.1, også stoppen.
+- Resultater (`forsk.js`, ny konto i hver periode):
+
+  | | 2018–2023 | største fall | 2024–i dag | største fall |
+  |---|---|---|---|---|
+  | v1.2, 7 mynter | +1 727 % | 25 % | +97 % | 26 % |
+  | v1.1, 7 mynter | +3 074 % | 39 % | +36 % | 32 % |
+  | v1, 7 mynter | +5 543 % | 33 % | +69 % | 25 % |
+  | v1.2, BTC/ETH/XRP/BNB | +822 % | 37 % | +104 % | 25 % |
+  | v1.1, BTC/ETH/XRP/BNB | +1 619 % | 36 % | +87 % | 30 % |
+  | v1, BTC/ETH/XRP/BNB | +1 272 % | 26 % | +62 % | 25 % |
+
+  Hver mynt for seg (BTC/ETH/XRP/BNB, historikken): 2018–2023 +506 % (36 %) mot +230 % (14 %) for v1.1 og +148 % (9 %)
+  for v1; siste 6 år +547 % (29 %) mot +184 % (18 %) og +123 % (11 %).
+- Laget etter at hele 2018–2026 var sett, så 2024–i dag er ingen ærlig prøve.
 
 ### v2.1: v2 uten tidsgrense (`egen-v2-1-4h`, 17. desember 2026)
 

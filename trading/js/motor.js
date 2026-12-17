@@ -934,6 +934,20 @@
     ])
   });
 
+  // v1.2 (eieren ba om den 17. desember 2026): som v1.1, men hvert kjøp bruker en lik del av hele kontoen
+  // (verdien delt på antall mynter strategien handler: 100 % med én mynt, 50 % med to, 20 % med fem), i stedet for å
+  // regne størrelsen ut fra risikoen til stoppen. Stoppen og salgsreglene er de samme. Se likDel i risikoFor.
+  FAMILIER['egen-v1-2'] = Object.assign({}, FAMILIER['egen-v1-1'], {
+    navn: 'Egen v1.2: som v1.1, med lik del av kontoen',
+    kort: 'Vår egen, versjon 1.2: som v1.1, men hvert kjøp bruker kontoen delt likt på myntene (100 % med én mynt, 20 % med fem).',
+    param: Object.assign({}, FAMILIER['egen-v1-1'].param, { likDel: 1, maksAndelPerMynt: 1 }),
+    forklaring: p => FAMILIER['egen-v1'].forklaring(p).slice(0, 3).concat([
+      'Hvert kjøp bruker en lik del av hele kontoen: verdien delt på antall mynter (med 7 mynter 1/7, med bare én mynt hele kontoen). Alle myntene kan eies samtidig, og ingen penger holdes igjen som reserve. v1 og v1.1 regner i stedet størrelsen ut fra stoppen, så et tap ved stopp blir høyst 2 % av kontoen.',
+      'Ingen tidsgrense, som v1.1. Stopp-tap ved 2 × ATR som i v1, så et tap ved stopp er omtrent avstanden til stoppen (ofte 3–8 %) av myntens del.',
+      'Med 7 mynter i én konto: 2018–2023 +1 727 % (største fall 25 %) mot +3 074 % (39 %) for v1.1 og +5 543 % (33 %) for v1, og 2024–i dag +97 % (26 %) mot +36 % (32 %) og +69 % (25 %). Med bare BTC, ETH, XRP og BNB: 2018–2023 +822 % (37 %) mot +1 619 % og +1 272 %, og 2024–i dag +104 % (25 %) mot +87 % og +62 %. Når hver mynt handles for seg (BTC, ETH, XRP og BNB, 1 000 USD delt likt, én sammenhengende kjøring): 2018–2023 +506 % (største fall 36 %) mot +230 % (14 %) for v1.1 og +148 % (9 %) for v1, og siste 6 år +547 % (29 %) mot +184 % (18 %) og +123 % (11 %). Da står hele myntens del i mynten, så både gevinstene og fallene blir større. I én felles konto sprer lik del pengene jevnt, men setter mindre i de beste utbruddene, som v1 og v1.1 gjør når stoppen ligger nær. v1.2 ble laget etter at hele 2018–2026 var sett, så 2024–i dag er ingen ærlig prøve.'
+    ])
+  });
+
   // v2.1 (eieren ba om den 17. desember 2026): helt lik v2, men uten tidsgrensen på 240 timer. Også laget etter at
   // hele 2018–2026 var sett.
   FAMILIER['egen-v2-1'] = Object.assign({}, FAMILIER['egen-v2'], {
@@ -1236,12 +1250,21 @@
   }
 
   // Strategier kan ha egen risiko per handel og egen grense per mynt (param.risikoPerHandel, param.maksAndelPerMynt).
+  // likDel (v1.2): hvert kjøp er verdien delt på antall mynter (antall, ellers cfg.mynter), høyst maksAndelPerMynt, med
+  // like mange plasser som mynter og uten kontantreserve. Størrelsen fra risikoen settes så høyt at grensen alltid bestemmer.
   // Strategier kan også ha en brems (se bremsFaktor): toppBrems, bremsMin, aarsTapsgrense, aarsMinus, aarsLaas, laasRisiko.
   const BREMS = ['toppBrems', 'bremsMin', 'aarsTapsgrense', 'aarsMinus', 'aarsLaas', 'laasRisiko'];
-  function risikoFor(cfg, strat) {
+  function risikoFor(cfg, strat, antall) {
     const p = (strat && strat.param) || {}, r = {};
     if (p.risikoPerHandel != null) r.risikoPerHandel = p.risikoPerHandel;
     if (p.maksAndelPerMynt != null) r.maksAndelPerMynt = p.maksAndelPerMynt;
+    if (p.likDel > 0) {
+      const n = Math.max(1, antall || (cfg.mynter || []).length || 1);
+      r.risikoPerHandel = 1e6;
+      r.maksAndelPerMynt = Math.min(p.maksAndelPerMynt != null ? p.maksAndelPerMynt : 1, 1 / n);
+      r.maksPosisjoner = n;
+      r.kontantReserve = 0;
+    }
     for (const k of BREMS) if (p[k] != null) r[k] = p[k];
     return Object.keys(r).length ? flett(cfg, { risiko: r }) : cfg;
   }
@@ -1427,7 +1450,7 @@
     const strat = typeof stratInn === 'string' ? lagStrategi(stratInn, cfg.overstyr) : stratInn;
     if (!strat) throw new Error('Ukjent strategi: ' + stratInn);
     const syms = Object.keys(data).filter(s => data[s] && data[s].length);
-    const iv = strat.ivMs, slure = cfg.slure, cfgStr = risikoFor(cfg, strat);
+    const iv = strat.ivMs, slure = cfg.slure, cfgStr = risikoFor(cfg, strat, syms.length);
     const filtre = valg.filtre || {};
     const ind = {}, idx = {};
     const alle = new Set();
@@ -1455,7 +1478,7 @@
             belastRente(konto, priser, t, cfg);
             const f = lukkFyll(pos, x.o, cfg, filtre[s], false);
             if (f) etterSalg(bokforLukk(konto, s, f, v.grunn, t), s, t);
-          } else if (v.type === 'kjop' && !pos && kanKjope(konto, s, cfg, t).ok) {
+          } else if (v.type === 'kjop' && !pos && kanKjope(konto, s, cfgStr, t).ok) {
             const sg = v.signal;
             const pris = sg.short ? x.o * (1 - slure) : x.o * (1 + slure);
             const stopp = pris - (sg.pris - sg.stopp);
@@ -1489,7 +1512,7 @@
           if (f.selg) ventende[s] = { type: 'selg', grunn: f.selg };
         } else {
           const sg = signalInn(strat, data[s], ind[s], i, cfg);
-          if (sg.kjop && kanKjope(konto, s, cfg, tLukk).ok) ventende[s] = { type: 'kjop', signal: sg };
+          if (sg.kjop && kanKjope(konto, s, cfgStr, tLukk).ok) ventende[s] = { type: 'kjop', signal: sg };
         }
       }
       kurve.push([tLukk, vNaa, referanseVerdi(ref, priser)]);
@@ -1704,7 +1727,7 @@
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 24,
+    VERSJON: 25,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg, simulerShort, simulerDekk, lukkFyll,
     nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente,

@@ -36,7 +36,7 @@
     kamaRask: 'KAMA rask', kamaSakte: 'KAMA langsom', hullLengde: 'Hull-lengde (lys)', aroonLengde: 'Aroon-lengde (lys)',
     aroonNiva: 'Aroon opp minst', wrLengde: '%R-lengde (lys)', wrKjop: 'Kjøp når %R krysser opp gjennom', wrSelg: 'Selg når %R er over',
     obvLengde: 'OBV-snitt (lys)',
-    btcLengde: 'Bitcoins trendlinje, EMA (lys)', risikoPerHandel: 'Risiko per handel (0,02 = 2 %)', maksAndelPerMynt: 'Maks i én mynt (0,5 = 50 %)',
+    btcLengde: 'Bitcoins trendlinje, EMA (lys)', risikoPerHandel: 'Risiko per handel (0,02 = 2 %)', maksAndelPerMynt: 'Maks i én mynt (0,5 = 50 %)', likDel: 'Lik del av kontoen per mynt (1 = på)',
     aarsLaas: 'Gevinstlås fra (0,1 = året +10 %)', laasRisiko: 'Risiko etter gevinstlås (0,25 = en firedel)', aarsTapsgrense: 'Tapsgrense for året (0,1 = −10 %)',
     aarsMinus: 'Risiko når året er i minus (andel)', toppBrems: 'Brems ved fall fra toppen (0,2 = 20 %)', bremsMin: 'Laveste risiko med brems (andel)'
   };
@@ -2635,7 +2635,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 24;
+  const MOTOR_VERSJON = 25;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');

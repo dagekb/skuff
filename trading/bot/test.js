@@ -90,9 +90,9 @@ function kunstigeLys(n, ivMs, frø = 7) {
 
 test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne, med overstyring', () => {
   const ider = M.strategiIder();
-  // 81 i alt (med v1.1, v2.1 og v5), minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
+  // 82 i alt (med v1.1, v1.2, v2.1 og v5), minus de 33 som tapte hvert år og er tatt ut (M.FJERNET).
   assert.strictEqual(M.FJERNET.size, 33);
-  assert.strictEqual(ider.length, 81 - 33);
+  assert.strictEqual(ider.length, 82 - 33);
   assert.strictEqual(new Set(ider).size, ider.length);
   assert.ok(ider.includes('gullkors-4h') && !ider.includes('gullkors-1h') && ider.includes('ichimoku-4h'));
   assert.ok(!ider.includes('ichimoku-15m') && !ider.some(id => id.startsWith('rsi2-')) && ider.includes('myntkast-4h'));
@@ -107,6 +107,12 @@ test('strategiene: typene i 3 intervaller, noen bare på 4 timer, og våre egne,
   const v11 = M.lagStrategi('egen-v1-1-4h'), v1 = M.lagStrategi('egen-v1-4h');
   assert.ok(ider.includes('egen-v1-1-4h') && v11.param.maksTimer === 0 && v1.param.maksTimer === 240);
   assert.deepStrictEqual(Object.assign({}, v11.param, { maksTimer: 240 }), v1.param);
+  // v1.2: lik del av kontoen per mynt (1/antall mynter), like mange plasser som mynter, ingen reserve.
+  const v12 = M.lagStrategi('egen-v1-2-4h'), r12 = M.risikoFor(M.medStandard({}), v12, 5).risiko;
+  assert.ok(ider.includes('egen-v1-2-4h') && v12.param.maksTimer === 0 && r12.maksAndelPerMynt === 0.2 && r12.maksPosisjoner === 5 && r12.kontantReserve === 0);
+  assert.strictEqual(M.risikoFor(M.medStandard({}), M.soloStrategi('egen-v1-2-4h'), 1).risiko.maksAndelPerMynt, 1);
+  const k12 = M.nyKonto(M.medStandard({}), 0);
+  naer(M.storrelse(k12, 100, 99, 1000, M.risikoFor(M.medStandard({}), v12, 4)), 250);
   const v21 = M.lagStrategi('egen-v2-1-4h');
   assert.ok(ider.includes('egen-v2-1-4h') && v21.param.maksTimer === 0);
   assert.deepStrictEqual(Object.assign({}, v21.param, { maksTimer: 240 }), M.lagStrategi('egen-v2-4h').param);

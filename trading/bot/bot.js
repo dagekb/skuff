@@ -219,7 +219,7 @@ async function runde(mappe, valg = {}) {
         const ferskt = nye.includes(sisteI) && naa - lys[sisteI].tSlutt < ivMs;
         st.signaler[sym] = { tid: lys[sisteI].t, status: sg.status, kjop: !!sg.kjop };
         if (sg.kjop && ferskt && !konto.posisjoner[sym]) {
-          const k = M.kanKjope(konto, sym, cfg, naa);
+          const k = M.kanKjope(konto, sym, M.risikoFor(cfg, strat), naa);
           if (!cfg.aktiv) si(id, sym, 'info', `${sg.grunn}, men boten er satt på pause i innstillingene.`);
           else if (!k.ok) si(id, sym, 'info', `${sg.grunn}, men ${sg.short ? 'shorter' : 'kjøper'} ikke: ${k.grunn.toLowerCase()}.`);
           else if (sg.short && !bors.shortSalg) si(id, sym, 'info', `${sg.grunn}, men short er bare med i papirhandelen ennå (ikke mot Binance).`);

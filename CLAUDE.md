@@ -417,7 +417,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   USD hver, som kan sammenlignes over 90–365 dager og aktiveres. Detaljer og Binance-oppsett: `trading/README.md`.
 - `trading/js/motor.js` er felles for boten (Node) og dashbordet (nettleseren): indikatorer, strategiene (`FAMILIER`: 24 typer
   × `INTERVALLER` 15m/1h/4h = 72, to typer bare på 4h, pluss våre egne `egen-v<n>`, minus `FJERNET` (33 som tapte hvert år
-  2018–2026, tatt ut 13. desember 2026 etter ønske fra eieren; kan fortsatt prøves under «Test strategi») = 48, id `<type>-<lys>`, `lagStrategi(id, overstyr)`), felles `signalInn`/`forvaltPosisjon`
+  2018–2026, tatt ut 13. desember 2026 etter ønske fra eieren; kan fortsatt prøves under «Test strategi») = 49, id `<type>-<lys>`, `lagStrategi(id, overstyr)`), felles `signalInn`/`forvaltPosisjon`
   (stopp × ATR, kursmål, glidende stopp, tidsgrense), risiko, gebyrer (`simulerKjop`/`simulerSalg`: som Binance trekkes
   kjøpsgebyret i mynten og salgsgebyret i USDT, avrundet til Binance sine steg), regnskap og `backtest(data, cfg, strategi, valg)`.
   «Myntkast» er en kontroll som kjøper tilfeldig (fast `terning`, likt i backtest og live). Kjør `node --test trading/bot/test.js`.
@@ -447,7 +447,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Egne strategier (eieren ba 13. desember 2026 om å utvikle en sammen, i versjoner): `egen-v1`, `egen-v2` … sist i
   `FAMILIER`. En versjon som er publisert endres ikke; forbedringer blir en ny versjon. Utvikles bare på 2018–2023 med
   `node trading/bot/forsk.js <id>`, låses, og testes én gang på 2024–i dag med `--prove`. `egen-v1-1` og `egen-v2-1` (v1.1 og v2.1: v1 og v2 uten tidsgrensen på 240 timer, 17. desember 2026 etter ønske fra eieren)
-  er lagt til etter at hele perioden var sett, og er ingen ærlig prøve. `egen-v5` (17. desember 2026, eieren ba om det) shorter i tillegg
+  er lagt til etter at hele perioden var sett, og er ingen ærlig prøve. Det gjelder også `egen-v1-2` (v1.2, samme dag: som v1.1, men hvert kjøp er
+  kontoen delt likt på antall mynter, `likDel` i `risikoFor(cfg, strat, antall)`, som også gir `maksPosisjoner` = antall mynter). `egen-v5` (17. desember 2026, eieren ba om det) shorter i tillegg
   når Bitcoin er i nedtrend: signalet har `short: true`, motoren låner og selger (`simulerShort`/`bokforShort`, lånet i `konto.lan`,
   rente `laanRente` via `belastRente`, sikkerheten bundet i `storrelse`) og kjøper tilbake (`simulerDekk`/`bokforDekk`, `lukkFyll`/`bokforLukk`).
   I handlene er `side` hendelsen (`kjop` åpner, `selg` lukker) også for short, med `short: true`; dashbordet bruker `markType`/`handlingNavn`.
