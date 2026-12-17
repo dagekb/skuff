@@ -1649,18 +1649,29 @@
 
     // Kursen i mynten fram til tidspunktet (lys som er lukket ved t)
     const tMin = t - S.vindu * S.ivMs, tMax = t + Math.round(S.vindu * 0.12) * S.ivMs;
-    const L = spolLysFor(sym, S.iv, tMin - S.ivMs, t - S.ivMs);
+    const graf = G.grafer.sSpolKurs, merk = $('#s-spol-merk');
+    const igjen = () => { if (G.spol === S && S.t === t && S.mynt === sym) spolTegn(); };
+    const henter = () => { graf.valg.tom = 'Henter kursene …'; graf.sett({ serier: [] }); };
+    let vsym = sym, L = spolLysFor(sym, S.iv, tMin - S.ivMs, t - S.ivMs);
     // Hent neste bit i forkant når man nærmer seg slutten av en bit (avspilling).
     if (t + S.vindu * S.ivMs * 0.3 < S.til) spolLysFor(sym, S.iv, t, t + S.vindu * S.ivMs * 0.3);
-    const graf = G.grafer.sSpolKurs;
-    if (L.vent && !L.lys.length) {
-      graf.valg.tom = 'Henter kursene …';
-      graf.sett({ serier: [] });
+    if (L.vent && !L.lys.length) henter();
+    if (L.vent) { L.vent.then(igjen, () => { if (G.spol === S) spolTegn(); }); if (!L.lys.length) return; }
+    const harKurs = X => X.lys.some(x => x.t + S.ivMs <= t);
+    // Før mynten kom på Binance (XRP, SOL, ADA og LINK kom etter 1. januar 2018): vis den første av dine mynter som
+    // hadde kurser da, så grafen ikke står tom. Den valgte mynten tar over av seg selv når kursene starter.
+    if (!L.feil && !harKurs(L)) {
+      for (const alt of valgteMynter().filter(x => x !== sym)) {
+        const La = spolLysFor(alt, S.iv, tMin - S.ivMs, t - S.ivMs);
+        if (La.vent) { henter(); La.vent.then(igjen, igjen); return; }
+        if (!La.feil && harKurs(La)) { vsym = alt; L = La; break; }
+      }
     }
-    if (L.vent) { L.vent.then(() => { if (G.spol === S && S.t === t && S.mynt === sym) spolTegn(); }, () => { if (G.spol === S) spolTegn(); }); if (!L.lys.length) return; }
+    merk.hidden = vsym === sym;
+    if (vsym !== sym) merk.textContent = `${basis(sym)} var ikke på Binance ennå på dette tidspunktet, så grafen viser ${basis(vsym)}. ${basis(sym)} vises når kursene starter.`;
     const vis = L.lys.filter(x => x.t + S.ivMs <= t);
-    const mine = S.handler.filter(x => x.symbol === sym);
-    const pos = T.apne[sym];
+    const mine = S.handler.filter(x => x.symbol === vsym);
+    const pos = T.apne[vsym];
     const ref = [];
     if (pos) {
       ref.push({ verdi: pos.pris, navn: 'Kjøpt til' });
@@ -1669,7 +1680,7 @@
     }
     graf.valg.tom = L.feil ? 'Fikk ikke hentet kursene fra Binance.' : `Ingen kurser for ${basis(sym)} på dette tidspunktet (ikke på Binance ennå).`;
     graf.sett(vis.length ? {
-      serier: [{ navn: `${basis(sym)}/USDT (${SPOL_LYS.find(x => x[0] === S.iv)[1]})`, type: 'lys', farge: '--graf-opp', data: vis }],
+      serier: [{ navn: `${basis(vsym)}/USDT (${SPOL_LYS.find(x => x[0] === S.iv)[1]})`, type: 'lys', farge: '--graf-opp', data: vis }],
       markorer: mine.filter(x => x.tid <= t && x.tid >= tMin).map(x => ({ t: x.tid, verdi: x.pris, type: x.side, tekst: handelTekst(x) })),
       referanser: ref, soner: spolEie(mine.filter(x => x.tid <= t), t), sonenavn: 'Eier mynten', tMin, tMax, lysMs: S.ivMs, naa: t
     } : { serier: [] });
@@ -2388,7 +2399,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 15;
+  const MOTOR_VERSJON = 16;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');

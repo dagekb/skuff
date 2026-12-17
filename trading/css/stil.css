@@ -322,6 +322,7 @@ select { max-width: 100%; }
 .spol-knapper .segment { margin-left: 4px; }
 .spol-fliser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .spol-hendelse { margin: 0 0 10px; font-size: .92rem; min-height: 1.4em; }
+.spol-merk { margin: 0 0 8px; padding: 4px 0 4px 10px; border-left: 3px solid var(--graf-linje); }
 .spol-h3 { font-size: .95rem; margin: 16px 0 6px; }
 #graf-s-spol-verdi { margin-top: 8px; }
 @media (min-width: 700px) { .spol-fliser { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -1,8 +1,8 @@
 # Trading-boten (skuff.no/trading/)
 
-En dagshandel-bot for 14 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 45 strategier (24 typer på 15-minutters,
+En dagshandel-bot for 7 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 46 strategier (24 typer på 15-minutters,
 1-times og 4-timers lys og to typer bare på 4-timers lys, minus de 33 som tapte penger hvert år siden 2018, pluss våre
-egne v1–v4, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
+egne v1–v4 og v1.1, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
 med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
 90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
@@ -212,6 +212,19 @@ og egen risiko med `risikoPerHandel` og `maksAndelPerMynt` i `param`.
   2018 og 2022). Siste 365 dager: −10 % (kjøp og hold −52 %).
 - Idéer til v2: lavere risiko (1–1,5 %), selge når Bitcoin går under trendlinjen, styrke på tvers av myntene som
   rangering i stedet for filter, og flere mynter.
+
+### v1.1: v1 uten tidsgrense (`egen-v1-1-4h`, 17. desember 2026)
+
+- Eieren spurte hvorfor v1 selger etter 240 timer, og ba om en versjon uten. 240 timer (10 døgn) er standarden for alle
+  trendstrategiene på 4-timers lys (`TIDSGRENSE` i motor.js). Den ble ikke valgt for v1, men v1 ble utviklet med den.
+  I arbeidet med v2 ga det større fall å fjerne den (33–37 %).
+- v1.1 er ellers helt lik v1. Den er laget etter at hele 2018–2026 var sett, så det er ingen ærlig prøve.
+- Med de 7 myntene: 2018–2026 +3 892 % (største fall 39 %), mot +9 424 % (32 %) for v1. 2018–2023: +3 074 % mot
+  +5 544 %. 2024 til i dag: +26 % mot +69 %. v1.1 var bedre bare i 2021 (+692 % mot +424 %) og 2023 (+95 % mot +67 %),
+  da trendene varte lenge, og dårligere de sju andre årene.
+- Hvorfor: v1 har høyst fire handler og 50 % i én mynt. Tidsgrensen frigjør plassen fra en trend som har stoppet opp,
+  så pengene kan gå til neste utbrudd (som er det v1 kjøper på). Uten den blir en handel stående til kursen går under
+  40-lysbunnen, som kan ta lang tid og gi mye tilbake.
 
 ### v2: romsligere stopp (`egen-v2-4h`, desember 2026)
 

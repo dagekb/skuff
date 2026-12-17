@@ -876,6 +876,18 @@
     }
   };
 
+  // v1.1 (eieren ba om den 17. desember 2026): helt lik v1, men uten tidsgrensen (v1 selger senest etter 240 timer,
+  // standarden for trendstrategier på 4-timers lys). Lagt til etter at hele 2018–2026 var sett, så det er ingen ærlig prøve.
+  FAMILIER['egen-v1-1'] = Object.assign({}, FAMILIER['egen-v1'], {
+    navn: 'Egen v1.1: som v1, uten tidsgrense',
+    kort: 'Vår egen, versjon 1.1: som v1, men uten tidsgrensen på 240 timer, så en handel kan stå så lenge trenden varer.',
+    param: Object.assign({}, FAMILIER['egen-v1'].param, { maksTimer: 0 }),
+    forklaring: p => FAMILIER['egen-v1'].forklaring(p).slice(0, 4).concat([
+      'Forskjellen fra v1: ingen tidsgrense. v1 selger senest etter 240 timer (10 døgn), som er standarden for alle trendstrategiene på 4-timers lys, ikke noe som ble valgt for v1. Her selges det bare under bunnen eller ved stopp-tap.',
+      'Med de 7 myntene 2018–2026: +3 892 % (største fall 39 %), mot +9 424 % (32 %) for v1. v1.1 var dårligere i 7 av 9 år, og bedre bare i 2021 og 2023, da trendene varte lenge. Tidsgrensen hjelper v1 fordi den frigjør plassene (høyst fire handler og 50 % i én mynt) til nye utbrudd, i stedet for å bli sittende i en trend som har stoppet opp.'
+    ])
+  });
+
   // Tatt ut 13. desember 2026 (eieren ba om det): tapte penger i hvert eneste år 2018–2026 i historikken.
   // De kjøres ikke lenger av boten eller i backtestene, men kan fortsatt prøves under «Test strategi».
   const FJERNET = new Set([
@@ -1504,7 +1516,7 @@
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 15,
+    VERSJON: 16,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg,
     nyKonto, verdi, bokforKjop, bokforSalg,
