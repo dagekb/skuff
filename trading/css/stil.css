@@ -339,8 +339,13 @@ select { max-width: 100%; }
 .spar-tittel { font-weight: 600; }
 .spar-felt { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .9rem; max-width: 100%; }
 .spar-felt input { width: 7.5em; min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; }
-/* Alle bevegelser: innskudd og uttak skilles fra handlene med tegn, ikke bare farge. */
-.bev-start, .bev-inn, .bev-ut, .bev-for { font-weight: 650; }
-.bev-start::before, .bev-inn::before { content: "+ "; }
-.bev-ut::before { content: "− "; }
-.bev-for::before { content: "• "; }
+/* Alle bevegelser: hvert slag har farge, stripe i venstre kant og et merke med tegn og tekst, så fargen ikke er eneste skille. */
+.tabell tr.bev-rad { --bev: var(--muted); background: color-mix(in srgb, var(--bev) 7%, transparent); }
+.tabell tr.bev-rad td:first-child { box-shadow: inset 4px 0 0 var(--bev); padding-left: 12px; }
+.tabell tr.bev-kjop { --bev: var(--graf-opp); }
+.tabell tr.bev-selg { --bev: var(--graf-ned); }
+.tabell tr.bev-inn { --bev: var(--graf-linje); }
+.tabell tr.bev-ut { --bev: var(--accent); }
+.tabell tr.bev-inn, .tabell tr.bev-ut { background: color-mix(in srgb, var(--bev) 13%, transparent); }
+.bev-merke { display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 650; font-size: .92em;
+  background: color-mix(in srgb, var(--bev) 22%, transparent); border: 1px solid color-mix(in srgb, var(--bev) 55%, transparent); }

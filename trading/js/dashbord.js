@@ -1899,15 +1899,15 @@
     if (!D.bevAntall) D.bevAntall = 200;
     tabell($('#tab-s-bev'), [
       { navn: 'Tid', verdi: r => (r.type === 'handel' ? tid(r.t) : dato(r.t)) },
-      { navn: 'Hva', verdi: r => r.hva, klasse: r => (r.mark ? 'side-' + r.mark : 'bev-' + r.type) },
+      { navn: 'Hva', lag: r => el('span', 'bev-merke', `${BEV_TEGN[bevSlag(r)]} ${r.hva}`) },
       { navn: 'Mynt', verdi: r => (r.sym ? basis(r.sym) : '') },
       { navn: 'Antall', tall: true, verdi: r => (r.antall != null ? antall(r.antall) : '') },
       { navn: 'Kurs', tall: true, verdi: r => (r.pris != null ? pris(r.pris) : '') },
-      { navn: 'Beløp', tall: true, verdi: r => usd(r.usd) },
+      { navn: 'Beløp', tall: true, verdi: r => (bevSlag(r) === 'inn' ? '+' : bevSlag(r) === 'ut' ? '−' : '') + usd(r.usd) },
       { navn: 'Resultat', tall: true, verdi: r => (r.resultat != null ? `${usdF(r.resultat)} (${pst(r.resPst)})` : ''), klasse: r => (r.resultat != null ? kl(r.resultat) : '') },
       { navn: 'Kontoen', tall: true, verdi: r => usd(r.konto, 0) },
       { navn: 'Grunn', klasse: () => 'grunn', verdi: r => r.grunn || '' }
-    ], rader.slice(0, D.bevAntall), 'Ingen bevegelser i ' + (D.bevAar === 'alle' ? 'perioden.' : D.bevAar + '.'));
+    ], rader.slice(0, D.bevAntall), 'Ingen bevegelser i ' + (D.bevAar === 'alle' ? 'perioden.' : D.bevAar + '.'), { radKlasse: r => 'bev-rad bev-' + bevSlag(r) });
     const flere = $('#s-bev-flere');
     flere.hidden = rader.length <= D.bevAntall;
     flere.textContent = `Vis flere (${nf(0).format(rader.length - D.bevAntall)} til)`;
@@ -1986,6 +1986,9 @@
     };
     return { rader: alle, aarSlutt, harUttak: !!(sp && sp.uttatt > 0) };
   }
+  // Fire slag med hver sin farge, stripe og tegn: kjøp (også kjøpt tilbake), salg (også short), inn og ut.
+  const bevSlag = r => (r.type === 'handel' ? r.mark : r.type === 'start' ? 'inn' : r.type);
+  const BEV_TEGN = { kjop: '▲', selg: '▼', inn: '+', ut: '−', for: '•' };
   const bevOrden = r => ({ ut: 0, start: 1, inn: 2, for: 3, handel: 4 })[r.type];
 
   // «Siden 2018» og «Velg periode»: handlene fra historikken.
@@ -2632,7 +2635,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 23;
+  const MOTOR_VERSJON = 24;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');
