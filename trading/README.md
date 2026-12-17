@@ -219,12 +219,18 @@ og egen risiko med `risikoPerHandel` og `maksAndelPerMynt` i `param`.
   trendstrategiene på 4-timers lys (`TIDSGRENSE` i motor.js). Den ble ikke valgt for v1, men v1 ble utviklet med den.
   I arbeidet med v2 ga det større fall å fjerne den (33–37 %).
 - v1.1 er ellers helt lik v1. Den er laget etter at hele 2018–2026 var sett, så det er ingen ærlig prøve.
-- Med de 7 myntene: 2018–2026 +3 892 % (største fall 39 %), mot +9 424 % (32 %) for v1. 2018–2023: +3 074 % mot
-  +5 544 %. 2024 til i dag: +26 % mot +69 %. v1.1 var bedre bare i 2021 (+692 % mot +424 %) og 2023 (+95 % mot +67 %),
-  da trendene varte lenge, og dårligere de sju andre årene.
+- Hvem som vinner, avhenger av hvor mange mynter som deler kontoen (`forsk.js --mynter`, én felles konto):
+
+  | | 2018–2023 v1 | 2018–2023 v1.1 | 2024–2026 v1 | 2024–2026 v1.1 | Største fall v1 / v1.1 |
+  | --- | --- | --- | --- | --- | --- |
+  | 7 mynter | **+5 543 %** | +3 074 % | **+69 %** | +36 % | 33 % / 39 % |
+  | BTC, ETH, XRP, BNB | +1 272 % | **+1 619 %** | +62 % | **+87 %** | 26 % / 36 % |
+
+  Med hver mynt handlet for seg (myntvalget på dashbordet) vinner også v1.1 for de fire.
 - Hvorfor: v1 har høyst fire handler og 50 % i én mynt. Tidsgrensen frigjør plassen fra en trend som har stoppet opp,
-  så pengene kan gå til neste utbrudd (som er det v1 kjøper på). Uten den blir en handel stående til kursen går under
-  40-lysbunnen, som kan ta lang tid og gi mye tilbake.
+  så pengene kan gå til neste utbrudd. Med 7 mynter er det ofte kø om plassene, og da lønner det seg. Med fire mynter
+  (eller én) er det sjelden kø, og da er det bedre å la trenden løpe til den snur, men fallene blir større.
+- Fire mynter valgt etter å ha sett tallene er også en form for overtilpasning, og forskjellen hviler mye på 2021 og 2024.
 
 ### v2: romsligere stopp (`egen-v2-4h`, desember 2026)
 

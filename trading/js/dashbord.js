@@ -2399,7 +2399,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 16;
+  const MOTOR_VERSJON = 17;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');

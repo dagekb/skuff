@@ -884,7 +884,7 @@
     param: Object.assign({}, FAMILIER['egen-v1'].param, { maksTimer: 0 }),
     forklaring: p => FAMILIER['egen-v1'].forklaring(p).slice(0, 4).concat([
       'Forskjellen fra v1: ingen tidsgrense. v1 selger senest etter 240 timer (10 døgn), som er standarden for alle trendstrategiene på 4-timers lys, ikke noe som ble valgt for v1. Her selges det bare under bunnen eller ved stopp-tap.',
-      'Med de 7 myntene 2018–2026: +3 892 % (største fall 39 %), mot +9 424 % (32 %) for v1. v1.1 var dårligere i 7 av 9 år, og bedre bare i 2021 og 2023, da trendene varte lenge. Tidsgrensen hjelper v1 fordi den frigjør plassene (høyst fire handler og 50 % i én mynt) til nye utbrudd, i stedet for å bli sittende i en trend som har stoppet opp.'
+      'Hvem som vinner, avhenger av hvor mange mynter som deler kontoen. Tidsgrensen frigjør plassene (høyst fire handler og 50 % i én mynt) til nye utbrudd. Med 7 mynter er det mange utbrudd som konkurrerer om plassene, og der vinner v1: 2018–2026 +9 424 % (største fall 32 %) mot +3 892 % (39 %). Med bare BTC, ETH, XRP og BNB i én konto er det sjelden kø, og der vinner v1.1: 2018–2023 +1 619 % mot +1 272 %, og 2024–2026 +87 % mot +62 %, men med større fall (36 % mot 26 %). Det samme gjelder når hver mynt handles for seg.'
     ])
   });
 
@@ -1516,7 +1516,7 @@
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 16,
+    VERSJON: 17,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg,
     nyKonto, verdi, bokforKjop, bokforSalg,
