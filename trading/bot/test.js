@@ -331,6 +331,9 @@ test('sparing: innskudd hver måned og uttak av beholdningen ved nyttår', () =>
   naer(r.gevinst, r.slutt + r.uttatt - r.innsatt, 1e-9);
   assert.strictEqual(r.aar.length, 1);
   assert.strictEqual(r.aar[0].aar, 2018);
+  // Internrenten: 1 000 som blir 1 100 på ett år er 10 % i året; uten endring er den 0.
+  naer(M.internrente([[0, -1000], [365.25, 1100]]), 0.1, 1e-9);
+  naer(flat.perAar === null ? 0 : M.internrente([[0, -1000], [365, 1000]]), 0, 1e-9);
   // Uttaket gjelder beholdningen, også i tapsår.
   naer(M.sparing(H, k => (k >= 100 ? 0.8 : 1), 0, 365, { start: 1000, mnd: 0, uttak: 0.1 }).uttatt, 80, 1e-9);
 });

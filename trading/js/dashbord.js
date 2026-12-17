@@ -965,7 +965,7 @@
       if (k === 'navn') return x.ref ? 'Kjøp og hold' : stratNavn(x.id);
       if (k === 'mot') return x.r.avkastning - x.r.refAvkastning;
       if (k === 'ble') return x.r.avkastning;
-      if (k.startsWith('spar.')) return x.r.spar ? x.r.spar[k.slice(5)] : -Infinity;
+      if (k.startsWith('spar.')) return x.r.spar && ok(x.r.spar[k.slice(5)]) ? x.r.spar[k.slice(5)] : -Infinity;
       if (k === 'bidrag') return x.ref || !G.handler ? -Infinity : myntSum(M.perMynt(G.handler[x.id] || []), valgteMynter()).res;
       const v = x.r[k];
       return ok(v) ? v : -Infinity;
@@ -994,7 +994,8 @@
       { navn: 'Satt inn', tall: true, sorter: 'spar.innsatt', verdi: x => (x.r && x.r.spar ? usd(x.r.spar.innsatt, 0) : '') },
       { navn: 'Verdi til slutt', tall: true, sorter: 'spar.slutt', verdi: x => (x.r && x.r.spar ? usd(x.r.spar.slutt, 0) : '') },
       { navn: 'Tatt ut', tall: true, sorter: 'spar.uttatt', verdi: x => (x.r && x.r.spar ? usd(x.r.spar.uttatt, 0) : '') },
-      { navn: 'Gevinst med sparing', tall: true, sorter: 'spar.gevinst', verdi: x => (x.r && x.r.spar ? usdF(x.r.spar.gevinst) : ''), klasse: x => (x.r && x.r.spar ? kl(x.r.spar.gevinst) : '') }
+      { navn: 'Gevinst med sparing', tall: true, sorter: 'spar.gevinst', verdi: x => (x.r && x.r.spar ? usdF(x.r.spar.gevinst) : ''), klasse: x => (x.r && x.r.spar ? kl(x.r.spar.gevinst) : '') },
+      { navn: 'Per år med sparing', tall: true, sorter: 'spar.perAar', verdi: x => (x.r && x.r.spar && ok(x.r.spar.perAar) ? pstHel(x.r.spar.perAar) : ''), klasse: x => (x.r && x.r.spar && ok(x.r.spar.perAar) ? kl(x.r.spar.perAar) : '') }
     ] : [];
     tabell($('#tab-strategier'), [
       { navn: 'Strategi', sorter: 'navn', klasse: () => 'navn-celle', lag: x => (x.ref ? refCelle() : navnCelle(x.id, true)) },
@@ -1019,7 +1020,7 @@
       const v = valgtPeriode(L.periode);
       bunn.textContent = `${periodeTekst(v)} (${v.b - v.a} dager), med ${usd(start, 0)} ved starten av perioden` +
         (delt() ? `, delt likt på ${dineTekst().replace(/^D/, 'd')} der hver mynt handles for seg` : '') + '. ' +
-        (sparAktiv() ? `Med sparing: ${sparTekst()}. «Gevinst med sparing» er verdien til slutt pluss det som er tatt ut, minus alt som er satt inn. Innskuddene følger strategiens prosentvise utvikling. ` : '') +
+        (sparAktiv() ? `Med sparing: ${sparTekst()}. «Gevinst med sparing» er verdien til slutt pluss det som er tatt ut, minus alt som er satt inn. «Per år med sparing» er avkastningen per år på pengene fra de ble satt inn (sammenlign med «Snitt per år»); den er lavere enn uten sparing når de beste årene kom tidlig, da lite var satt inn. Innskuddene følger strategiens prosentvise utvikling. ` : '') +
         histMerknad();
     } else if (harBacktest) {
       const kh = delt() && G.soloB ? regnDeltBacktest(L.periode).ref : G.oversikt.kjopOgHold[L.periode];
@@ -1210,12 +1211,13 @@
       { navn: 'Satt inn', tall: true, verdi: x => (x.sp ? usd(x.sp.innsatt, 0) : '') },
       { navn: 'Verdi til slutt med sparing', tall: true, verdi: x => (x.sp ? usd(x.sp.slutt, 0) : '') },
       { navn: 'Tatt ut', tall: true, verdi: x => (x.sp ? usd(x.sp.uttatt, 0) : '') },
-      { navn: 'Gevinst med sparing', tall: true, verdi: x => (x.sp ? usdF(x.sp.gevinst) : ''), klasse: x => (x.sp ? kl(x.sp.gevinst) : '') });
+      { navn: 'Gevinst med sparing', tall: true, verdi: x => (x.sp ? usdF(x.sp.gevinst) : ''), klasse: x => (x.sp ? kl(x.sp.gevinst) : '') },
+      { navn: 'Per år med sparing', tall: true, verdi: x => (x.sp && ok(x.sp.perAar) ? pstHel(x.sp.perAar) : ''), klasse: x => (x.sp && ok(x.sp.perAar) ? kl(x.sp.perAar) : '') });
     tabell($('#tab-strategier'), kolonner, rader, L.vis === 'aktive' ? 'Ingen aktive strategier ennå. Velg «Alle» og trykk ☆.' : 'Ingen strategier å vise.', {
       vedSorter: sorter, sortert: L.aarSorter, retning: L.aarRetning, radKlasse: radKlasse(akt)
     });
     bunn.textContent = (T === 'spar' ? `«Med sparing» viser verdien ved hvert nyttår etter uttaket, når ${usd(G.cfg.startkapital, 0)} ble satt inn 1. januar 2018 og latt stå med sparingen. ` : '') +
-      (S ? `Med sparing: ${sparTekst()}. «Gevinst med sparing» er verdien til slutt pluss det som er tatt ut, minus alt som er satt inn. Innskuddene følger strategiens prosentvise utvikling. ` : '') +
+      (S ? `Med sparing: ${sparTekst()}. «Gevinst med sparing» er verdien til slutt pluss det som er tatt ut, minus alt som er satt inn. «Per år med sparing» er avkastningen per år på pengene fra de ble satt inn (sammenlign med «Snitt per år»); den er lavere enn uten sparing når de beste årene kom tidlig, da lite var satt inn. Innskuddene følger strategiens prosentvise utvikling. ` : '') +
       `Hvert år starter med ${usd(G.cfg.startkapital, 0)}. «Hele perioden» er ${usd(G.cfg.startkapital, 0)} satt inn 1. januar 2018 og latt stå. ${A.aar[A.aar.length - 1].hittil ? `${A.aar[A.aar.length - 1].aar} er til og med ${dato(A.slutt - DAG_MS)}. ` : ''}` +
       (delt() ? `Pengene er delt likt på ${dineTekst().replace(/^D/, 'd')}, og hver mynt handles for seg. ` : '') +
       `Trykk på et årstall for å sortere, eller velg «Velg periode» for egne datoer. ${histMerknad()}`;
@@ -1945,12 +1947,15 @@
     const sp = sparAktiv() ? sparFor(H, id, v.a, b, 800) : null;
     if (sp) {
       const rp = sparFor(H, null, v.a, b, 800);
-      flis(f, 'Satt inn med sparing', usd(sp.innsatt, 0), `${usd(start, 0)} ved start${sparValg().mnd ? ` og ${usd(sparValg().mnd, 0)} i måneden` : ''}`);
+      flis(f, 'Satt inn med sparing', usd(sp.innsatt, 0), `${usd(start, 0)} ved start${sparValg().mnd ? ` og ${usd(sparValg().mnd, 0)} i måneden` : ''}` +
+        (sparValg().uttak ? `. Tatt ut ved nyttår: ${usd(sp.uttatt, 0)} (${nf(0).format(sparValg().uttak)} % av beholdningen)` : ''));
       flis(f, 'Verdi til slutt med sparing', usd(sp.slutt, 0), rp ? `kjøp og hold: ${usd(rp.slutt, 0)}` : '', kl(sp.slutt - sp.innsatt));
-      flis(f, 'Tatt ut ved nyttår', usd(sp.uttatt, 0), sparValg().uttak ? `${nf(0).format(sparValg().uttak)} % av beholdningen hvert nyttår` : 'ingen uttak');
-      flis(f, 'Gevinst med sparing', usdF(sp.gevinst), 'verdi + uttak − innskudd', kl(sp.gevinst));
+      flis(f, 'Gevinst med sparing', (sp.gevinst >= 0 ? '+' : '') + usd(sp.gevinst, 0), `${pst(sp.gevinst / sp.innsatt, 0)} av det som er satt inn (verdi + uttak − innskudd)`, kl(sp.gevinst));
+      flis(f, 'Per år med sparing', ok(sp.perAar) ? pstHel(sp.perAar) : '–', 'årlig avkastning på pengene fra de ble satt inn', ok(sp.perAar) ? kl(sp.perAar) : '');
       $('#s-graf-tittel').textContent += ' med sparing';
-      detaljSparGraf(sp, rp, `${periodeTekst(v)}: ${usd(start, 0)} ved starten${dineDel}, ${sparTekst()}. Innskuddene følger strategiens prosentvise utvikling. ${histMerknad()}`);
+      detaljSparGraf(sp, rp, `${periodeTekst(v)}: ${usd(start, 0)} ved starten${dineDel}, ${sparTekst()}. Innskuddene følger strategiens prosentvise utvikling. ` +
+        `«Resultat» gjelder ${usd(start, 0)} som sto inne hele perioden. Med sparing kommer de fleste pengene inn sent og er bare med på de siste årene, så gevinsten i prosent av det som er satt inn blir lavere, særlig når de beste årene kom tidlig. ` +
+        `«Per år med sparing» er avkastningen per år på pengene fra den dagen de ble satt inn, og kan sammenlignes med «Snitt per år». ${histMerknad()}`);
     } else detaljGraf(HS ? M.delKurve(HS, id, syms, v.a, b, 800) : M.periodeKurve(H, id, v.a, v.b), start, `${periodeTekst(v)} med ${usd(start, 0)} fiktive penger ved starten${dineDel}. ${histMerknad()}`);
     spolHist(id, H, v);
     const r = $('#s-velg-periode');
@@ -2471,7 +2476,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 21;
+  const MOTOR_VERSJON = 22;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');

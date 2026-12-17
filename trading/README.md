@@ -85,7 +85,9 @@ På dashbordet:
   «Verdi til slutt», «Tatt ut» og «Gevinst med sparing» (verdi + uttak − innskudd), og strategisiden fliser og en graf
   med det som er satt inn (stiplet). Regnet med `M.sparing()` på døgntallene: pengene, også det som settes inn senere,
   følger den samme prosentvise utviklingen som kontoen. Det er en forenkling: ekte innskudd ville stått som kontanter
-  til neste kjøp. Kjøp og hold regnes på samme måte. Under «År for år» regnes sparingen fra 1. januar 2018, og valget «Med sparing»
+  til neste kjøp. Kjøp og hold regnes på samme måte. «Per år med sparing» er internrenten (`M.internrente`): avkastningen per år på
+  pengene fra den dagen de ble satt inn, sammenlignbar med «Snitt per år». Den blir lavere enn uten sparing når de beste
+  årene kom tidlig, fordi det meste av pengene da ikke var satt inn ennå. Under «År for år» regnes sparingen fra 1. januar 2018, og valget «Med sparing»
   viser verdien ved hvert nyttår etter uttaket, med uttaket under. I sparegrafen på strategisiden er hvert nyttår en stiplet loddrett linje med
   uttaket over (`hendelser` i graf.js), og hele teksten i verktøytipset.
 - På siden for én strategi: «Per mynt» (dine mynter først, med summer) og «Per mynt, år for år» med myntens egen

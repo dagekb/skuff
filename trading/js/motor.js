@@ -1649,7 +1649,7 @@
     const start = valg.start, mnd = valg.mnd || 0, uttak = valg.uttak || 0;
     const steg = Math.max(1, Math.ceil((b - a) / (valg.maks || 800)));
     let V = start, innsatt = start, uttatt = 0, aarStart = start, aarInn = 0, forrige = rel(a) || 1;
-    const kurve = [], aar = [];
+    const kurve = [], aar = [], strom = [[0, -start]];
     for (let k = a; k <= b; k++) {
       const t = H.start + k * 864e5, d = new Date(t);
       if (k > a) {
@@ -1659,15 +1659,29 @@
           if (d.getUTCMonth() === 0) {
             const gevinst = V - aarStart - aarInn, u = V > 0 ? V * uttak : 0;
             V -= u; uttatt += u;
+            if (u > 0) strom.push([k - a, u]);
             aar.push({ aar: d.getUTCFullYear() - 1, gevinst, uttak: u, verdi: V });
             aarStart = V; aarInn = 0;
           }
-          if (k < b && mnd > 0) { V += mnd; innsatt += mnd; aarInn += mnd; }
+          if (k < b && mnd > 0) { V += mnd; innsatt += mnd; aarInn += mnd; strom.push([k - a, -mnd]); }
         }
       }
       if ((k - a) % steg === 0 || k === b) kurve.push([t, V, innsatt]);
     }
-    return { kurve, innsatt, uttatt, slutt: V, gevinst: V + uttatt - innsatt, aar };
+    strom.push([b - a, V]);
+    return { kurve, innsatt, uttatt, slutt: V, gevinst: V + uttatt - innsatt, aar, perAar: internrente(strom) };
+  }
+  // Årlig avkastning på pengene (internrente): renten r der innskudd, uttak og verdien til slutt går opp i null,
+  // når hvert beløp regnes om med (1 + r)^(døgn / 365,25). strom: [[døgn fra start, beløp]], innskudd negative.
+  // Kan sammenlignes med «Snitt per år» uten sparing. null når den ikke finnes (f.eks. under ett døgn).
+  function internrente(strom) {
+    if (strom.length < 2 || strom[strom.length - 1][0] <= 0) return null;
+    const nv = rr => strom.reduce((s, [d, x]) => s + x / Math.pow(1 + rr, d / 365.25), 0);
+    let lo = -0.9999, hi = 1;
+    while (nv(hi) > 0 && hi < 1e6) hi *= 2;
+    if (nv(lo) < 0 || nv(hi) > 0) return null;
+    for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (nv(m) > 0) lo = m; else hi = m; }
+    return (lo + hi) / 2;
   }
   function histRel(H, id, a) {
     const r = histStrategi(H, id);
@@ -1684,13 +1698,13 @@
   function histDag(H, t) { return Math.max(0, Math.min(H.dager, Math.round((t - H.start) / 864e5))); }
 
   return {
-    soloStrategi, soloSerie, delRefFaktor, delStat, delKurve, sparing, histRel, histRefRel, delRel, delRefRel,
+    soloStrategi, soloSerie, delRefFaktor, delStat, delKurve, sparing, internrente, histRel, histRefRel, delRel, delRefRel,
     histStrategi, histRefFaktor, periodeStat, periodeKurve, histDag, pakkUt,
     STANDARD, INTERVALL_MS, INTERVALLER, FAMILIER, medStandard, flett, basis, osloDato,
     ema, sma, rsi, atr, bollinger, macd, stokastisk, supertrend, heikinAshi, hoyesteFor, lavesteFor, terning,
     wma, hull, kama, adx, vindu, aroon, williamsR, parabolsk, obv,
     // Øk VERSJON (og ?v= i trading/index.html) når motor.js eller dashbord.js endres, så nettleseren ikke blander gamle og nye filer.
-    VERSJON: 21,
+    VERSJON: 22,
     strategiIder, erFjernet, FJERNET, lagStrategi, alleStrategier, forklaring, indikatorer,
     gebyrSats, rundeKost, rundNed, rundPris, desimaler, simulerKjop, simulerSalg, simulerShort, simulerDekk, lukkFyll,
     nyKonto, verdi, bokforKjop, bokforSalg, bokforShort, bokforDekk, bokforLukk, belastRente,
