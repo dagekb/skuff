@@ -1120,7 +1120,8 @@
     if (!G.dagerH) {
       tabell($('#tab-strategier'), [{ navn: 'Strategi', verdi: () => '' }], [], 'Henter historikken …');
       try { await lastDager(); } catch (e) { tabell($('#tab-strategier'), [{ navn: 'Strategi', verdi: () => '' }], [], 'Fikk ikke hentet historikken. Prøv igjen senere.'); return; }
-      if (G.liste.periode !== P0 || G.fane !== 'strategier') return;
+      // Er børs eller lån byttet mens tallene ble hentet, er det et annet datasett som gjelder nå: byttet tegner selv på nytt.
+      if (G.liste.periode !== P0 || G.fane !== 'strategier' || !G.dagerH) return;
     }
     regnPeriode(G.dagerH, v);
     visRangering();
@@ -2920,7 +2921,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 33;
+  const MOTOR_VERSJON = 34;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');
