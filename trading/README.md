@@ -703,6 +703,26 @@ egen Binance-konto. Flere oppsett kan gå samtidig, hvert med sin strategi, sine
   hvilket. «Siste 2 år» og «siste 4 år» står med startdato, og de to siste kalenderårene står ved siden av, fordi
   noen dager fra eller til på starten kan snu fortegnet (v6 på 4 timer: −5,4 % fra 17. desember 2024, men +7,8 % i
   2025 og −1,4 % hittil i 2026, fordi de to siste ukene av desember 2024 kostet 10,9 %).
+- **E-post om handler** (eieren ba om det 18. desember 2026). Kortet «E-post når det handles» i fanen: man skriver
+  adressen, får en e-post med en lenke, og trykker «Bekreft» på siden lenken går til. Etter det sender siden hver
+  handel (kjøp og salg, samlet per runde) til `webhotell/onskeliste/handelsvarsel.php`, som sender e-posten. Tjenesten
+  ligger på webhotellet fordi databasen og e-posten finnes der (som tilbudsvarslene), og publiseres av
+  `publiser-onskeliste.yml`. Slik er den sikret:
+  - Nettleseren lager en tilfeldig nøkkel (256 biter, localStorage `trading-ekte-varsel` sammen med adressen og hva som
+    er sendt). Tjenesten lagrer bare SHA-256 av den, og sender bare til adressen som er bekreftet for den nøkkelen.
+  - Bekreftelsen er en knapp (POST), ikke selve lenken, så e-postprogram som åpner lenker for å sjekke dem, ikke
+    bekrefter noe. Hver e-post har en lenke som stopper varslene og sletter adressen.
+  - E-posten settes sammen på tjeneren av kontrollerte felt (side, mynt, tall, og korte tekster med et snevert
+    tegnsett), så tjenesten kan ikke brukes til å sende fri tekst eller lenker. Bremser: 20 e-poster i timen og 100 i
+    døgnet per nøkkel, 5 påmeldinger i døgnet per adresse. Samme handel sendes aldri to ganger (`hv_sendt`).
+  - Til tjenesten sendes bare handlene, summen av oppsettene og varselnøkkelen: aldri nøklene til Binance, og ingen
+    informasjonskapsler. Adressen skal aldri i repoet (det er åpent), og varselet er ikke med i sikkerhetskopien.
+  - Motoren venter aldri på e-posten. Går den ikke, prøver siden igjen etter 1, 2, 4 … høyst 30 minutter, og kortet
+    sier fra. E-posten sendes bare mens siden er åpen: en stopp som slår inn hos Binance mens siden er lukket, gir
+    e-post når siden åpnes igjen og salget bokføres. I prøvemodus handles det ikke, og da sendes det ingenting.
+  - Prøvd lokalt med PHP og MariaDB (påmelding, bekreftelse, sending, bremser, stopp) og fra nettleseren mot
+    liksom-børsen. Lokalt: `varsel_opphav` og `epost_logg` i `_config.php`, og localStorage
+    `trading-ekte-varsel-adresse` (bare på localhost) peker siden til den lokale tjenesten.
 - **Bare mens siden er åpen.** Motoren går i nettleseren (`js/ekte-ui.js`), én runde i minuttet og like etter hvert
   kvarter. Lukkes siden eller sovner enheten, skjer ingenting nytt. Stoppen (og kursmålet) legges derfor som ordre hos
   Binance rett etter hvert kjøp, og bokføres neste gang siden åpnes.

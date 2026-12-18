@@ -20,6 +20,9 @@
   const TEST_ADR = 'trading-ekte-adresse';   // bare på localhost: { ws, data }
   const VAKT = 'trading-ekte-vakt';          // reserve for nettlesere uten Web Locks
   const LAAS = 'skuff-trading-ekte-motor';
+  const VARSEL = 'trading-ekte-varsel';      // e-post om handler: { nokkel, epost, bekreftet, fra, sendt, sist } (aldri børsnøkler)
+  const VARSEL_ADR = 'https://onskeliste.skuff.no/handelsvarsel.php';
+  const TEST_VARSEL = 'trading-ekte-varsel-adresse';   // bare på localhost
   const DB = 'skuff-trading-ekte', DB_LAGER = 'nokler', DB_ID = 'binance';
   const RUNDE_MS = 60000;
   const FANE_ID = Math.random().toString(36).slice(2);
@@ -35,7 +38,8 @@
     cfg: null, cfgFeil: null, lagreFeil: null,
     ko: Promise.resolve(), slipp: null, vaakenLaas: null,
     skjema: { bors: 'binance', familie: 'egen-v6', iv: '4h', mynter: ['BTC', 'ETH'], valuta: null, belop: '', hist: {}, laget: false },
-    visHandler: 50, visLogg: 40, graf: null, sistKonto: 0
+    visHandler: 50, visLogg: 40, graf: null, sistKonto: 0,
+    varsel: null, varselUi: { feil: null, melding: null, jobber: false, sender: false, forsok: 0, ventTil: 0, sjekk: null }
   };
 
   // ---------- Lagring ----------
@@ -377,6 +381,7 @@
     S.kjorer = false;
     if (S.motor) planlegg(nesteVent());
     tegnEtterRunde();
+    varsleHandler();
   }
 
   // ---------- Tegning ----------
@@ -385,7 +390,7 @@
     if (!D) return;
     tegnTopp();
     if (!paaFanen()) return;
-    tegnKobling(); tegnMotor(); tegnOppsett(); tegnNytt(); tegnGraf(); tegnHandler(); tegnLogg(); tegnKopi();
+    tegnKobling(); tegnMotor(); tegnVarsel(); tegnOppsett(); tegnNytt(); tegnGraf(); tegnHandler(); tegnLogg(); tegnKopi();
   }
   function tegnEtterRunde() {
     if (!D) return;
@@ -768,6 +773,7 @@
     } catch (e) { S.handlingFeil = E.forklar(e); lagre(); }
     oppdaterVerdier();
     tegnAlt();
+    varsleHandler();
   }
 
   // ----- Nytt oppsett -----
@@ -1074,12 +1080,211 @@
       if (!t || t.versjon !== E.VERSJON || !Array.isArray(t.oppsett)) { S.handlingFeil = 'Filen er ikke en sikkerhetskopi fra denne siden.'; tegnTopp(); return; }
       if (!(await spor({ tittel: 'Hente inn sikkerhetskopien?', tekst: [`Den erstatter alt som står her nå (${S.T.oppsett.length} oppsett) med de ${t.oppsett.length} oppsettene i filen. Motoren stoppes.`], ok: 'Hent inn', fare: true }))) return;
       stoppMotor('Motoren stoppet fordi en sikkerhetskopi ble hentet inn.');
-      endre(async () => { t.motor = false; t.logg = t.logg || []; t.arkiv = t.arkiv || []; S.T = t; si('info', 'Hentet inn en sikkerhetskopi.'); if (S.koblet) { await E.merkForeldet(S.T, S.bors); await hentKonto(); } });
+      endre(async () => { t.motor = false; t.logg = t.logg || []; t.arkiv = t.arkiv || []; S.T = t; varselHoppOver(); si('info', 'Hentet inn en sikkerhetskopi.'); if (S.koblet) { await E.merkForeldet(S.T, S.bors); await hentKonto(); } });
     });
+  }
+
+  // ---------- E-post om handler ----------
+  // Siden kan ikke sende e-post selv. Handlene sendes derfor til handelsvarsel.php på webhotellet, som sender e-posten
+  // til adressen som er bekreftet fra innboksen. Dit sendes bare handlene og nøkkelen til varselet (laget her, og
+  // lagret i denne nettleseren): aldri nøklene til Binance. Motoren venter aldri på e-posten, og en e-post som ikke
+  // går, stopper ingen handel. Varselet er ikke med i sikkerhetskopien.
+
+  function varselAdr() {
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      try { const a = localStorage.getItem(TEST_VARSEL); if (a) return a; } catch (e) { /* vanlig adresse */ }
+    }
+    return VARSEL_ADR;
+  }
+  function lesVarsel() {
+    try {
+      const v = JSON.parse(localStorage.getItem(VARSEL));
+      S.varsel = v && /^[a-f0-9]{64}$/.test(v.nokkel) && typeof v.epost === 'string' ? Object.assign({ bekreftet: false, fra: 0, sendt: {}, sist: null }, v) : null;
+    } catch (e) { S.varsel = null; }
+  }
+  function lagreVarsel() {
+    try { if (S.varsel) localStorage.setItem(VARSEL, JSON.stringify(S.varsel)); else localStorage.removeItem(VARSEL); } catch (e) { /* huskes til siden lukkes */ }
+  }
+  async function varselKall(felt) {
+    const svar = await fetch(varselAdr(), { method: 'POST', body: new URLSearchParams(felt), credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' });
+    let j = null;
+    try { j = await svar.json(); } catch (e) { /* ikke JSON */ }
+    if (!j || typeof j !== 'object') throw new Error(`E-posttjenesten svarte ikke som ventet (HTTP ${svar.status}).`);
+    j.status = svar.status;
+    return j;
+  }
+  const varselFeil = e => (e instanceof TypeError ? 'Fikk ikke kontakt med e-posttjenesten.' : (e && e.message) || String(e));
+  const handelNokkel = h => `${h.tid}|${h.symbol}|${h.side}|${h.antall}|${h.pris}`;
+
+  async function varselPaa(epost) {
+    const U = S.varselUi;
+    U.feil = U.melding = null; U.jobber = true; tegnVarsel();
+    try {
+      const nokkel = (S.varsel && S.varsel.nokkel) || [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, '0')).join('');
+      const j = await varselKall({ gjor: 'meld', nokkel, epost });
+      if (!j.ok) throw new Error(j.feil || 'Klarte ikke å slå på e-post.');
+      // Bare handler som gjøres fra nå av, sendes.
+      S.varsel = { nokkel, epost, bekreftet: !!j.bekreftet, fra: S.bors ? S.bors.naa() : Date.now(), sendt: {}, sist: null };
+      lagreVarsel();
+      if (!j.bekreftet) varselVent();
+    } catch (e) { U.feil = varselFeil(e); }
+    U.jobber = false; tegnVarsel();
+  }
+  // Er adressen bekreftet (med knappen på siden lenken i e-posten går til)?
+  async function varselSjekk(stille) {
+    const V = S.varsel, U = S.varselUi;
+    if (!V) return;
+    try {
+      const j = await varselKall({ gjor: 'status', nokkel: V.nokkel });
+      if (S.varsel !== V) return;
+      if (j.ukjent) { S.varsel = null; U.melding = 'E-postvarselet finnes ikke lenger (det er stoppet med lenken i en e-post, eller aldri bekreftet). Slå det på igjen her hvis du vil ha det.'; }
+      else if (j.ok) { V.bekreftet = !!j.bekreftet; if (!stille && !V.bekreftet) U.feil = 'Adressen er ikke bekreftet ennå. Åpne e-posten og trykk «Bekreft» på siden lenken går til.'; else U.feil = null; }
+      else if (!stille) U.feil = j.feil || 'Fikk ikke sjekket.';
+      lagreVarsel();
+      if (S.varsel && S.varsel.bekreftet) { varselVent(false); varsleHandler(); }
+    } catch (e) { if (!stille) U.feil = varselFeil(e); }
+    if (paaFanen()) tegnVarsel();
+  }
+  // Mens vi venter på bekreftelsen: spør hvert tiende sekund i inntil 20 minutter (og når fanen hentes fram igjen).
+  function varselVent(paa) {
+    const U = S.varselUi;
+    if (U.sjekk) { clearInterval(U.sjekk); U.sjekk = null; }
+    if (paa === false) return;
+    const slutt = Date.now() + 20 * 60000;
+    U.sjekk = setInterval(() => {
+      if (!S.varsel || S.varsel.bekreftet || Date.now() > slutt) return varselVent(false);
+      if (!document.hidden) varselSjekk(true);
+    }, 10000);
+  }
+  async function varselAv() {
+    const V = S.varsel, U = S.varselUi;
+    if (!V) return;
+    varselVent(false);
+    S.varsel = null; U.feil = null; U.melding = 'E-post om handler er slått av.';
+    lagreVarsel(); tegnVarsel();
+    try { await varselKall({ gjor: 'stopp', nokkel: V.nokkel }); } catch (e) { U.melding = 'E-post om handler er slått av her. Adressen ble ikke slettet på webhotellet (fikk ikke kontakt): bruk «Stopp varslene» i en av e-postene.'; tegnVarsel(); }
+  }
+  async function varselProve() {
+    const V = S.varsel, U = S.varselUi;
+    if (!V) return;
+    U.feil = U.melding = null; U.jobber = true; tegnVarsel();
+    try {
+      const j = await varselKall({ gjor: 'prove', nokkel: V.nokkel });
+      if (j.ok) U.melding = `Prøve sendt til ${V.epost}. Kommer den ikke i løpet av et par minutter, se i søppelposten.`;
+      else if (j.ukjent || j.bekreftet === false) { U.jobber = false; return varselSjekk(false); }
+      else U.feil = j.feil || 'Klarte ikke å sende prøven.';
+    } catch (e) { U.feil = varselFeil(e); }
+    U.jobber = false; tegnVarsel();
+  }
+  // Handlene som står her nå, skal det ikke sendes e-post om (brukes når en sikkerhetskopi hentes inn).
+  function varselHoppOver() {
+    const V = S.varsel;
+    if (!V) return;
+    for (const h of alleHandler()) if (h.tid > V.fra) V.fra = h.tid;
+    V.sendt = {};
+    lagreVarsel();
+  }
+  // Holder listen over sendte handler kort: de eldste glemmes, og «fra» flyttes fram så de aldri vurderes igjen.
+  function ryddSendt(V) {
+    const n = Object.entries(V.sendt);
+    if (n.length <= 600) return;
+    n.sort((a, c) => a[1] - c[1]);
+    V.fra = Math.max(V.fra, n[n.length - 301][1]);
+    V.sendt = Object.fromEntries(n.slice(n.length - 300).filter(([, t]) => t > V.fra));
+  }
+  // Sender e-post om handlene som er gjort siden sist. Kalles etter hver runde og hver handling, og venter ikke på noe.
+  async function varsleHandler() {
+    const V = S.varsel, U = S.varselUi;
+    if (!V || !V.bekreftet || U.sender || (U.ventTil && Date.now() < U.ventTil)) return;
+    const nye = alleHandler().filter(h => h.tid > V.fra && !V.sendt[handelNokkel(h)]).sort((a, c) => a.tid - c.tid).slice(0, 20);
+    if (!nye.length) return;
+    U.sender = true;
+    let ok = false;
+    try {
+      const O = S.T.oppsett;
+      const j = await varselKall({
+        gjor: 'send', nokkel: V.nokkel,
+        handler: JSON.stringify(nye.map(h => ({
+          id: handelNokkel(h), tid: h.tid, side: h.side, mynt: b(h.symbol), valuta: VAL.find(v => h.symbol.endsWith(v)) || 'USDT',
+          antall: h.antall, pris: h.pris, verdi: h.verdi, gebyr: h.gebyr, resultat: h.resultat, pst: h.resultatPst, stopp: h.stopp, mal: h.mal,
+          strategi: D.stratNavn(h.s), grunn: h.grunn || ''
+        }))),
+        sum: JSON.stringify({ verdi: r2(O.reduce((s, o) => s + (o.verdi || 0), 0)), inn: r2(O.reduce((s, o) => s + o.konto.startkapital, 0)) })
+      });
+      if (S.varsel !== V) { U.sender = false; return; }   // slått av mens e-posten ble sendt
+      if (j.ok) {
+        for (const h of nye) V.sendt[handelNokkel(h)] = h.tid;
+        ryddSendt(V);
+        if (j.sendt) V.sist = { tid: Date.now(), ok: true, antall: j.sendt };
+        U.forsok = 0; U.ventTil = 0; ok = true;
+      } else if (j.ukjent) {
+        S.varsel = null;
+        U.melding = 'E-postvarselet er stoppet med lenken i en e-post. Slå det på igjen her hvis du vil ha det.';
+      } else if (j.bekreftet === false) V.bekreftet = false;
+      else throw new Error(j.feil || `HTTP ${j.status}`);
+    } catch (e) {
+      // Prøver igjen om 1, 2, 4 … høyst 30 minutter. Handlene står i tabellen uansett.
+      U.forsok += 1;
+      U.ventTil = Date.now() + Math.min(30, 2 ** (U.forsok - 1)) * 60000;
+      if (S.varsel === V) V.sist = { tid: Date.now(), ok: false, feil: varselFeil(e) };
+    }
+    U.sender = false;
+    lagreVarsel();
+    if (paaFanen()) tegnVarsel();
+    if (ok) varsleHandler();   // flere enn det som fikk plass i én e-post
+  }
+
+  function tegnVarsel() {
+    const k = $('#ekte-epost');
+    if (!k) return;
+    const V = S.varsel, U = S.varselUi;
+    k.textContent = '';
+    const h = el('h2');
+    h.append(el('span', 'ekte-prikk' + (V && V.bekreftet ? ' paa' : '')), document.createTextNode(V && V.bekreftet ? ' E-post når det handles: på' : ' E-post når det handles'));
+    k.append(h);
+    const meld = (tekst, feil) => { const m = el('div', 'melding' + (feil ? ' feil' : ''), tekst); m.setAttribute('role', feil ? 'alert' : 'status'); k.append(m); };
+    if (U.melding) meld(U.melding, false);
+    if (U.feil) meld(U.feil, true);
+    const rad = el('div', 'knapperad');
+    const kn = (tekst, klasse, f) => { const x = knapp(tekst, klasse, f); x.disabled = U.jobber; rad.append(x); return x; };
+    if (!V) {
+      k.append(el('p', 'under', 'Få en e-post hver gang et oppsett kjøper eller selger, med mynt, kurs, beløp og resultat.'));
+      const skjema = el('form', 'ekte-skjema');
+      const l = el('label', null, 'E-postadresse'), inn = el('input');
+      inn.type = 'email'; inn.required = true; inn.autocomplete = 'email'; inn.maxLength = 190; inn.id = 'ekte-epost-adr';
+      l.append(inn);
+      const send = el('button', 'knapp hoved', U.jobber ? 'Sender …' : 'Slå på e-post');
+      send.type = 'submit'; send.disabled = U.jobber;
+      rad.append(send);
+      skjema.append(l, rad);
+      skjema.addEventListener('submit', e => { e.preventDefault(); const a = inn.value.trim(); if (a) varselPaa(a); });
+      k.append(skjema);
+      k.append(el('p', 'under', 'Du får først en e-post med en lenke for å bekrefte adressen. Adressen lagres i denne nettleseren og på skuff.no sitt webhotell, som sender e-postene. Dit sendes bare handlene, aldri nøklene til Binance.'));
+      return;
+    }
+    if (!V.bekreftet) {
+      k.append(el('p', null, `Vi har sendt en e-post til ${V.epost}. Åpne den, følg lenken og trykk «Bekreft». Da slår varselet seg på her av seg selv.`));
+      k.append(el('p', 'under', 'Ser du den ikke etter et par minutter, sjekk søppelposten. Avsenderen er «Trading på skuff.no».'));
+      kn('Jeg har bekreftet', 'hoved', () => varselSjekk(false));
+      kn('Send e-posten på nytt', null, () => varselPaa(V.epost));
+      kn('Avbryt', null, varselAv);
+      k.append(rad);
+      return;
+    }
+    k.append(el('p', null, `E-post sendes til ${V.epost} hver gang et oppsett kjøper eller selger.`));
+    const sist = V.sist;
+    if (sist) k.append(el('p', sist.ok ? 'under' : 'ekte-obs', sist.ok
+      ? `Siste e-post sendt ${D.tid(sist.tid)} (${sist.antall} ${sist.antall === 1 ? 'handel' : 'handler'}).`
+      : `Siste forsøk (${D.tid(sist.tid)}) gikk ikke: ${sist.feil} Siden prøver igjen av seg selv, og handelen står i tabellen under uansett.`));
+    k.append(el('p', 'under', 'E-posten sendes av denne siden mens den er åpen. Slår en stopp inn hos Binance mens siden er lukket, kommer e-posten neste gang du åpner siden. I prøvemodus handles det ikke, og da sendes det ingenting.'));
+    kn('Send en prøve', null, varselProve);
+    kn('Slå av', null, varselAv);
+    k.append(rad);
   }
 
   // Nedtellingen til neste runde, og en frisk saldo hvert minutt mens fanen vises og motoren står.
   function tikk() {
+    if (S.varselUi.ventTil && Date.now() > S.varselUi.ventTil && !S.varselUi.sender) varsleHandler();
     const n = $('#ekte-nedtelling');
     if (n) n.textContent = S.kjorer ? 'kjører nå …' : S.neste ? `neste runde om ${Math.max(0, Math.round((S.neste - Date.now()) / 1000))} s` : '';
     if (S.koblet && !S.motor && !S.kobler && paaFanen() && !document.hidden && Date.now() - S.sistKonto > RUNDE_MS) {
@@ -1100,17 +1305,20 @@
     if (!D || !D.krypto) return;
     S.T = les();
     lesValg();
+    lesVarsel();
     adresser();
     for (const o of S.T.oppsett) if (o.verdi == null) o.verdi = o.konto.startkapital;
     setInterval(tikk, 1000);
     $('#ekte-csv').addEventListener('click', () => D.lastNedCsv(alleHandler(), 'ekte-handler.csv'));
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) return;
+      if (S.varsel && !S.varsel.bekreftet) varselSjekk(true);   // tilbake fra e-postprogrammet
       if (S.motor && S.valg.vaaken) holdVaaken(true);
       // Nettleseren kan ha satt tidtakeren på vent mens fanen var skjult: kjør en runde med en gang.
       if (S.motor && !S.kjorer && S.neste && Date.now() > S.neste + 2000) planlegg(0);
     });
     window.addEventListener('storage', e => {
+      if (e.key === VARSEL) { lesVarsel(); if (paaFanen()) tegnVarsel(); return; }
       if (e.key !== LAGER || S.motor) return;
       S.T = les();
       oppdaterVerdier();
@@ -1122,6 +1330,8 @@
     window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
     // Innstillingene først, så nøkler som er husket på enheten: koble til med en gang (og start motoren igjen hvis den sto på).
     hentCfg().then(() => kobleMedLagret());
+    // E-post om handler: er adressen fortsatt bekreftet, og ble noe ikke sendt sist siden var åpen?
+    if (S.varsel) varselSjekk(true).then(() => { if (S.varsel && !S.varsel.bekreftet) varselVent(); });
   }
 
   window.EKTE_UI = {

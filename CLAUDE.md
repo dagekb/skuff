@@ -542,6 +542,16 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (-2011), betyr ikke at ordren er borte før Binance er spurt, det ses etter egne stopp hos Binance før en ny legges
   inn (`egneStopp`), og et oppsett som er eldre enn det som er gjort hos Binance (`merkForeldet`, `o.foreldet`), handler
   ikke mer og kan bare fjernes. Hver av dem har en test i `test-ekte.js`. Se «Ekte handel i nettleseren» i `trading/README.md`.
+- Øverst i `#ekte` står «Dette kjører nå» (`tegnMotor()`, eieren ba om det 18. desember 2026): om motoren går, og ett felt
+  per oppsett med strategi, mynter, beløp og et merke fra `oppsettStatus()`. Merket skal aldri si at noe kjøper når
+  motoren står. Skjemaet for nye oppsett er lukket når det finnes oppsett, og tallene fra historikken i det gjelder
+  myntene som er valgt, med startdato og kalenderår (`histTall(id, bors, syms)`).
+- E-post om handler (eieren ba om det 18. desember 2026): kortet «E-post når det handles» i `#ekte` sender hver handel
+  til `webhotell/onskeliste/handelsvarsel.php` (tabeller `hv_*`, publiseres med ønskelisten), som sender e-post til
+  adressen som er bekreftet med en knapp fra innboksen. Nettleseren har en tilfeldig varselnøkkel (localStorage
+  `trading-ekte-varsel`), tjenesten bare SHA-256 av den. Dit sendes bare handlene, aldri nøklene til Binance, og
+  motoren venter aldri på e-posten. Adressen skal aldri i repoet, i logger eller i svar fra tjenesten. E-posten
+  settes sammen på tjeneren av kontrollerte felt og har bremser, så den ikke kan misbrukes til å sende annet.
 - Papirhandel er ikke investeringsråd: dashbordet skal alltid vise tydelig om det er fiktive eller ekte penger.
 
 ## Huset (skuff.no/huset/)
