@@ -277,6 +277,8 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
   .faner a { padding: 7px 10px; font-size: .9rem; }
   .helt-tall { font-size: 2.4rem; }
   .botstatus { text-align: left; }
+  #ekte-status { display: none; } /* kortet «Motoren går/står» rett under sier det samme, med mer */
+  .ekte-kj-hode .strat-lenke { order: 3; flex-basis: 100%; }
   .topp h1 { font-size: 1.4rem; }
   .kort { padding: 14px 12px; }
 }
@@ -398,6 +400,18 @@ div.ekte-obs p:last-child { margin-bottom: 0; }
 @media (min-width: 700px) { .ekte-o .fliser { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .ekte-merker { display: flex; gap: 6px; flex-wrap: wrap; }
 .brikke.av { color: var(--minus); border-color: var(--minus); }
+.brikke.paa { color: var(--pluss); border-color: var(--pluss); }
+/* «Dette kjører nå»: ett felt per oppsett øverst på fanen. */
+.ekte-kjorer { list-style: none; margin: 10px 0 6px; padding: 0; display: grid; gap: 8px; }
+.ekte-kjorer li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 3px; font-size: .92rem; min-width: 0; }
+.ekte-kj-hode { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-weight: 600; font-size: 1rem; }
+.ekte-kj-hode .brikke { font-size: .78rem; }
+.ekte-kj-hode .knapp { margin-left: auto; }
+.ekte-kjorer .demp { color: var(--muted); }
+.ekte-steg { margin: 4px 0 6px; padding-left: 22px; font-size: .92rem; }
+.ekte-steg li { margin-bottom: 3px; }
+.ekte-steg li.ferdig { color: var(--muted); }
+#ekte-motor .kort-hode h2 { min-width: 0; }
 .ekte-stopp { color: var(--muted); font-size: .8rem; white-space: nowrap; }
 .ekte-stopp.mangler { color: var(--minus); font-weight: 600; }
 .ekte-radknapper { display: inline-flex; gap: 6px; flex-wrap: wrap; }

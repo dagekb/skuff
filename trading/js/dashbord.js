@@ -2921,7 +2921,7 @@
 
   // En feil i én visning skal aldri stoppe resten av siden (fanene skal fortsatt virke).
   // Den vanligste årsaken er at nettleseren har en gammel motor.js i hurtiglageret, så da tilbys ny innlasting.
-  const MOTOR_VERSJON = 34;
+  const MOTOR_VERSJON = 35;
   function visFeil(e) {
     console.error(e);
     let b = $('#side-feil');
@@ -3079,19 +3079,35 @@
   // Tallene fra historikken for én strategi (alle myntene i én konto, uten lån), til fanen «Ekte handel».
   // bors: navnet på en annen børs enn Binance (M.BORSER), da med den børsens gebyrer.
   const ekteHist = {};
-  function histTall(id, bors) {
+  // Tallene «Ekte handel» viser under et nytt oppsett: strategien i historikken for akkurat myntene som er valgt
+  // (syms, mot USDT). slag: «alle» (den vanlige kontoen med alle myntene), «felles» (felles konto for et utvalg som er
+  // regnet ut) eller «delt» (pengene delt likt og hver mynt handlet for seg: det nærmeste som finnes for andre utvalg).
+  // Hver periode har «fra» (første dag), og «aar» har de to siste kalenderårene, så tallene kan sammenlignes med
+  // «År for år» under Strategier.
+  function histTall(id, bors, syms) {
     const mappe = HIST0 + (bors && bors !== 'binance' ? `bors-${bors}/` : '');
-    if (!ekteHist[mappe]) {
-      const v = '?v=' + Math.floor(Date.now() / 3600000);
-      ekteHist[mappe] = Promise.all([hentJson(KILDE + mappe + 'aar.json' + v), hentJson(KILDE + mappe + 'dager.json' + v)]).catch(e => { delete ekteHist[mappe]; throw e; });
-    }
-    return ekteHist[mappe].then(([A, H]) => {
-      const ut = { til: A.slutt - DAG_MS };
-      for (const p of Object.keys(FASTE)) {
-        const a = Math.max(0, Math.round((fraIso(isoDag(Math.max(A.start, A.slutt - FASTE[p][0] * DAG_MS))) - A.start) / DAG_MS));
-        ut[p] = M.periodeStat(H, id, a, A.dager);
-      }
-      return ut;
+    const v = '?v=' + Math.floor(Date.now() / 3600000);
+    const fil = f => ekteHist[mappe + f] || (ekteHist[mappe + f] = hentJson(KILDE + mappe + f + v).catch(e => { delete ekteHist[mappe + f]; throw e; }));
+    return fil('aar.json').then(async A => {
+      const valgt = (syms || []).filter(x => (A.mynter || []).includes(x));
+      const alle = !valgt.length || valgt.length === A.mynter.length;
+      const u = alle ? null : (A.utvalg || []).find(x => x.mynter.length === valgt.length && x.mynter.every(m => valgt.includes(m)));
+      const regn = async slag => {
+        const H = await fil(slag === 'alle' ? 'dager.json' : slag === 'felles' ? `utvalg/${u.mappe}/dager.json` : 'solo.json');
+        const stat = (a, b) => { const b2 = Math.min(b, H.dager || b); return slag === 'delt' ? M.delStat(H, id, valgt, a, b2) : M.periodeStat(H, id, a, b2); };
+        const ut = { slag, mynter: slag === 'alle' ? A.mynter : valgt, til: A.slutt - DAG_MS, aar: [] };
+        for (const p of Object.keys(FASTE)) {
+          const a = Math.max(0, Math.round((fraIso(isoDag(Math.max(A.start, A.slutt - FASTE[p][0] * DAG_MS))) - A.start) / DAG_MS));
+          ut[p] = stat(a, A.dager);
+          if (ut[p]) ut[p].fra = A.start + a * DAG_MS;
+        }
+        for (const y of (A.aar || []).slice(-2)) { const x = stat(y.a, y.b); if (x) ut.aar.push({ aar: y.aar, hittil: !!y.hittil, avkastning: x.avkastning }); }
+        return ut;
+      };
+      const slag = alle ? 'alle' : u ? 'felles' : 'delt';
+      let ut = null;
+      try { ut = await regn(slag); } catch (e) { if (slag === 'alle') throw e; }
+      return ut && ut['4aar'] ? ut : (slag === 'alle' ? ut : regn('alle'));
     });
   }
   // Det fanen «Ekte handel» (ekte-ui.js) låner herfra.

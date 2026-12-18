@@ -691,6 +691,18 @@ Eieren ba om en ekte trader på siden: API Key og Secret Key fylles inn i nettle
 egen Binance-konto. Flere oppsett kan gå samtidig, hvert med sin strategi, sine mynter, sin lyslengde (15 minutter,
 1 time eller 4 timer) og sin del av pengene.
 
+- **«Dette kjører nå» øverst** (eieren syntes 18. desember 2026 at det var uklart hva som kjørte, og med hvilken
+  strategi). Det første kortet i fanen (`tegnMotor()`) sier om motoren går, og har ett felt per oppsett: strategi og
+  lyslengde, mynter og valuta, satt inn og verdi nå, hva oppsettet eier, og et merke fra `oppsettStatus()` som også
+  står på oppsettets eget kort («Handler», «Kjøp på pause», «Står: motoren er stoppet», «Prøvemodus …»). Merket skal
+  aldri si at noe kjøper når motoren står. Før noe kan handle, viser kortet de tre stegene (koble til, lag et oppsett,
+  start motoren). Skjemaet for nye oppsett er lukket når det alt finnes oppsett (`S.skjema.aapent`), så det ikke ser ut
+  som det som kjører.
+- **Tallene i skjemaet gjelder myntene som er valgt** (`histTall(id, bors, syms)` i dashbord.js): alle myntene i én
+  konto, et ferdig utregnet utvalg i én konto, eller ellers pengene delt likt med hver mynt for seg, og teksten sier
+  hvilket. «Siste 2 år» og «siste 4 år» står med startdato, og de to siste kalenderårene står ved siden av, fordi
+  noen dager fra eller til på starten kan snu fortegnet (v6 på 4 timer: −5,4 % fra 17. desember 2024, men +7,8 % i
+  2025 og −1,4 % hittil i 2026, fordi de to siste ukene av desember 2024 kostet 10,9 %).
 - **Bare mens siden er åpen.** Motoren går i nettleseren (`js/ekte-ui.js`), én runde i minuttet og like etter hvert
   kvarter. Lukkes siden eller sovner enheten, skjer ingenting nytt. Stoppen (og kursmålet) legges derfor som ordre hos
   Binance rett etter hvert kjøp, og bokføres neste gang siden åpnes.

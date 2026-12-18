@@ -127,6 +127,11 @@
   const klokke = t => (t ? new Date(t).toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '–');
   const kortKlokke = t => new Date(t).toLocaleTimeString('nb-NO', { hour: '2-digit', minute: '2-digit' });
   const b = sym => M.basis(sym);
+  // «BTC, ETH og XRP»
+  const liste = a => (a.length > 1 ? `${a.slice(0, -1).join(', ')} og ${a[a.length - 1]}` : a[0] || '');
+  // «Egen v6 · 4 timer»: navnet uten forklaringen etter kolon.
+  const kortNavn = id => { const s = M.lagStrategi(id); return s ? `${s.navn.split(':')[0]} · ${D.IV_NAVN[s.intervall]}` : id; };
+  const roligRull = () => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   // Oppsettene handler mot USDT eller USDC. Myntene i skjemaet er uten valuta («BTC»), og paret blir «BTCUSDC».
   const VAL = E.VALUTAER;
   const basiser = () => D.mynter().map(b);
@@ -410,6 +415,8 @@
     const l1 = el('div');
     l1.append(el('b', null, S.motor ? (S.valg.prove ? 'Motoren går i prøvemodus' : 'Motoren går') : 'Motoren står'));
     st.append(l1);
+    for (const o of O.slice(0, 3)) st.append(el('div', null, `${kortNavn(o.strategi)} · ${o.mynter.length > 3 ? `${o.mynter.length} mynter` : o.mynter.map(b).join(', ')}`));
+    if (O.length > 3) st.append(el('div', null, `og ${O.length - 3} oppsett til`));
     if (S.sist) st.append(el('div', null, `Siste runde ${klokke(S.sist.tid)}${S.sist.feil > 0 ? ` · ${S.sist.feil} feil` : S.sist.feil < 0 ? ' · mislyktes' : ''}`));
     const pm = $('#ekte-prove-merke'), merker = [];
     if (S.liksom) merker.push('Lokal test mot liksom-børsen: dette er ikke ekte penger.');
@@ -520,18 +527,40 @@
     }
   }
 
+  // Hva et oppsett gjør akkurat nå, med ord som er sanne også når motoren står.
+  function oppsettStatus(o) {
+    if (o.foreldet) return { tekst: 'Handler ikke: stemmer ikke med Binance', kl: 'av' };
+    if (!S.motor) return { tekst: 'Står: motoren er stoppet', kl: '' };
+    if (S.valg.prove) return { tekst: 'Prøvemodus: sender ingen ordre', kl: '' };
+    if (S.lagreFeil) return { tekst: 'Kjøper ikke: får ikke lagret', kl: 'av' };
+    if (!o.paa) return { tekst: 'Kjøp på pause', kl: 'av' };
+    return { tekst: 'Handler', kl: 'paa' };
+  }
+  // «Eier nå BTC og ETH, med stopp hos Binance. Ser etter kjøp i 5 mynter til.»
+  function eierTekst(o) {
+    const P = Object.values(o.konto.posisjoner), kjoper = S.motor && o.paa && !o.foreldet && !S.lagreFeil;
+    if (!P.length) return kjoper ? 'Eier ingen mynter nå: venter på kjøpssignal.' : 'Eier ingen mynter nå.';
+    const uten = P.filter(p => !p.beskyttelse && !p.selg).length, rest = o.mynter.length - P.length;
+    return `Eier nå ${liste(P.map(p => b(p.symbol)))}${!uten ? ', med stopp hos Binance' : uten === P.length ? ', uten stopp hos Binance' : `. ${uten} av dem er uten stopp hos Binance`}.` +
+      (kjoper && rest > 0 ? ` Ser etter kjøp i ${rest} ${rest === 1 ? 'mynt' : 'mynter'} til.` : '');
+  }
+
+  // «Dette kjører nå»: øverst på fanen, så det alltid er lett å se om motoren går, og med hvilke strategier.
   function tegnMotor() {
-    const k = $('#ekte-motor');
+    const k = $('#ekte-motor'), O = S.T.oppsett, med = O.filter(o => !o.foreldet);
     k.textContent = '';
     const hode = el('div', 'kort-hode');
     const h = el('h2');
-    h.append(el('span', 'ekte-prikk' + (S.motor ? ' paa' : '')), document.createTextNode(S.motor ? ' 2. Motoren går' : ' 2. Motoren står'));
+    const tittel = S.motor
+      ? (S.valg.prove ? 'Motoren går i prøvemodus: sender ingen ordre' : med.length ? `Motoren går: handler med ${med.length} oppsett` : 'Motoren går, men ingen oppsett handler')
+      : 'Motoren står: siden handler ikke nå';
+    h.append(el('span', 'ekte-prikk' + (S.motor ? ' paa' : '')), document.createTextNode(' ' + tittel));
     hode.append(h);
-    const kanStarte = S.koblet && S.T.oppsett.length > 0 && S.handel !== false && !!S.cfg;
+    const kanStarte = S.koblet && O.length > 0 && S.handel !== false && !!S.cfg;
     hode.append(S.motor ? knapp('Stopp motoren', 'fare', () => stoppMotor()) : (() => {
       const s = knapp('Start motoren', 'hoved', async () => {
         if (!S.valg.prove) {
-          const linjer = S.T.oppsett.map(o => `${D.stratNavn(o.strategi)}: ${o.mynter.map(b).join(', ')} med ${tall2(o.konto.startkapital)} ${o.konto.valuta}`);
+          const linjer = O.map(o => `${D.stratNavn(o.strategi)}: ${o.mynter.map(b).join(', ')} med ${tall2(o.konto.startkapital)} ${o.konto.valuta}`);
           if (!(await spor({ tittel: 'Starte ekte handel?', tekst: ['Motoren kjøper og selger med ekte penger på Binance-kontoen din så lenge denne siden er åpen:', ...linjer, 'Du kan tape penger. Du kan stoppe motoren når som helst.'], ok: 'Start ekte handel' }))) return;
         }
         startMotor(false);
@@ -541,13 +570,46 @@
     })());
     k.append(hode);
     const linje = el('p', 'under');
-    if (S.motor) linje.append(el('span', null, `Siste runde ${S.sist ? klokke(S.sist.tid) : '–'} · `), Object.assign(el('span'), { id: 'ekte-nedtelling' }));
+    if (S.motor) linje.append(el('span', null, `Strategiene under kjøper og selger på Binance-kontoen din så lenge denne siden er åpen. Siste runde ${S.sist ? klokke(S.sist.tid) : '–'} · `), Object.assign(el('span'), { id: 'ekte-nedtelling' }));
     else if (S.annenFane) linje.textContent = 'Motoren går allerede i en annen fane eller et annet vindu i denne nettleseren. Den kan bare gå ett sted om gangen.';
-    else if (!S.koblet) linje.textContent = 'Koble til Binance først.';
-    else if (S.handel === false) linje.textContent = 'Nøkkelen har ikke lov til å handle (se over).';
-    else if (!S.T.oppsett.length) linje.textContent = 'Lag et oppsett under, og start motoren.';
-    else linje.textContent = 'Motoren ser etter signaler hvert minutt og rett etter hvert lysskifte, så lenge denne siden er åpen.';
+    else if (S.handel === false) linje.textContent = 'Nøkkelen har ikke lov til å handle (se «Binance-kontoen» under).';
+    else if (kanStarte) linje.textContent = (O.some(o => Object.values(o.konto.posisjoner).some(p => p.beskyttelse)) ? 'Stoppene som ligger hos Binance, gjelder fortsatt, men ingenting nytt kjøpes, og strategiene selger ikke selv. ' : 'Ingenting kjøpes eller selges herfra nå. ') +
+      'Trykk «Start motoren» for å sette i gang oppsettene under. Motoren ser da etter signaler hvert minutt og rett etter hvert lysskifte, så lenge denne siden er åpen.';
+    else linje.textContent = 'Ingenting kjøpes eller selges herfra nå. Tre steg må til:';
     k.append(linje);
+    if (!S.motor && !kanStarte && !S.annenFane && S.handel !== false) {
+      // Hva som gjenstår før noe kan handle. «Gjort» står som tekst, ikke bare som farge.
+      const ol = el('ol', 'ekte-steg');
+      for (const [navn, gjort, tekst] of [
+        ['Koble til Binance', S.koblet, S.koblet ? `gjort (nøkkel som slutter på ${S.hale})` : S.kobler ? 'kobler til …' : 'lim inn API-nøkkelen under'],
+        ['Lag et oppsett', O.length > 0, O.length ? `gjort (${O.length} oppsett)` : 'velg strategi, mynter og beløp under «Lag et oppsett»'],
+        ['Start motoren', false, 'med knappen her oppe, når de to første er gjort']
+      ]) {
+        const li = el('li', gjort ? 'ferdig' : null);
+        li.append(el('b', null, navn + ': '), document.createTextNode((gjort ? '✓ ' : '') + tekst));
+        ol.append(li);
+      }
+      k.append(ol);
+    }
+    if (O.length) {
+      const ul = el('ul', 'ekte-kjorer');
+      ul.setAttribute('aria-label', 'Oppsettene og hva de gjør nå');
+      for (const o of O) {
+        const st = oppsettStatus(o), konto = o.konto, start = konto.startkapital, verdi = o.verdi != null ? o.verdi : start, li = el('li');
+        const l1 = el('div', 'ekte-kj-hode');
+        l1.append(el('span', 'brikke' + (st.kl ? ' ' + st.kl : ''), st.tekst), D.navnLenke(o.strategi));
+        l1.append(knapp('Detaljer', 'liten', () => { const m = document.getElementById('ekte-o-' + o.id); if (m) m.scrollIntoView({ behavior: roligRull(), block: 'start' }); }));
+        li.append(l1);
+        li.append(el('div', null, `${liste(o.mynter.map(b))} mot ${konto.valuta} hos ${((M.BORSER || {})[o.bors || 'binance'] || { navn: 'Binance' }).navn}`));
+        const l3 = el('div');
+        l3.append(document.createTextNode(`Satt inn ${D.usd(start)} · verdi nå ${D.usd(verdi)} · `), el('span', D.kl(verdi - start), `${D.usdF(verdi - start)}${start > 0 ? ` (${D.pst(verdi / start - 1)})` : ''}`));
+        li.append(l3);
+        const neste = S.motor && !o.foreldet ? Math.min(...o.mynter.map(s => ((o.signaler || {})[s] || {}).neste || Infinity)) : Infinity;
+        li.append(el('div', 'demp', eierTekst(o) + (isFinite(neste) ? ` Neste lys lukkes ${kortKlokke(neste)}.` : '')));
+        ul.append(li);
+      }
+      k.append(ul);
+    }
     const valg = el('div', 'ekte-valg');
     const kryss = (tekst, paa, vedBytte, under) => {
       const l = el('label', 'kryss'), i = el('input');
@@ -570,13 +632,14 @@
 
   function oppsettKort(o) {
     const kort = el('div', 'kort ekte-o');
+    kort.id = 'ekte-o-' + o.id;
     const konto = o.konto, start = konto.startkapital, verdi = o.verdi != null ? o.verdi : start;
     const hode = el('div', 'kort-hode');
     const h = el('h2');
     h.append(D.navnLenke(o.strategi));
     hode.append(h);
     const merker = el('div', 'ekte-merker');
-    merker.append(el('span', 'brikke', ((M.BORSER || {})[o.bors || 'binance'] || { navn: 'Binance' }).navn), el('span', 'brikke', `${o.mynter.map(b).join(', ')} mot ${konto.valuta}`), el('span', 'brikke' + (o.paa ? '' : ' av'), o.paa ? 'Kjøper' : 'Kjøp på pause'));
+    merker.append(el('span', 'brikke', ((M.BORSER || {})[o.bors || 'binance'] || { navn: 'Binance' }).navn), el('span', 'brikke', `${o.mynter.map(b).join(', ')} mot ${konto.valuta}`), el('span', 'brikke' + (oppsettStatus(o).kl ? ' ' + oppsettStatus(o).kl : ''), oppsettStatus(o).tekst));
     hode.append(merker);
     kort.append(hode);
     if (o.foreldet) kort.append(el('p', 'ekte-obs', 'Dette oppsettet stemmer ikke med Binance og handler ikke mer: det er sendt ordre fra det som ikke er lagret her (nettleseren fikk ikke lagret, eller en eldre sikkerhetskopi er hentet inn). ' +
@@ -729,7 +792,17 @@
     const valuta = valutaNaa(), par = x => x + valuta, finnes = x => !(S.bors && S.bors.ukjent[par(x)]);
     F.mynter = basiser().filter(x => F.mynter.includes(x) && finnes(x));
     k.textContent = '';
-    k.append(el('h2', null, 'Nytt oppsett'));
+    // Finnes det alt oppsett, er skjemaet lukket til man ber om det: ellers ser det ut som det som kjører.
+    const har = S.T.oppsett.length > 0;
+    const hode = el('div', 'kort-hode');
+    if (har && !F.aapent) {
+      hode.append(el('h2', null, 'Flere oppsett?'), Object.assign(knapp('Lag et oppsett til', null, () => { F.aapent = true; tegnNytt(); }), { id: 'ekte-nytt-aapne' }));
+      k.append(hode, el('p', 'under', 'Du kan ha flere strategier i gang samtidig, hver med sine mynter og sin del av pengene.'));
+      return;
+    }
+    hode.append(el('h2', null, har ? 'Nytt oppsett' : 'Lag et oppsett'));
+    if (har) hode.append(knapp('Lukk', 'liten', () => { F.aapent = false; tegnNytt(); }));
+    k.append(hode, el('p', 'under', 'Velg strategi, mynter og beløp. Dette er bare et forslag: ingenting her handler før du har trykket «Lag oppsettet» og startet motoren.'));
     const skjema = el('form', 'ekte-skjema bred');
 
     // Børs: Binance kan kobles til. Nexo Pro er med i valget, men kan foreløpig bare regnes på (se forklaringen).
@@ -822,6 +895,9 @@
     skjema.addEventListener('submit', e => {
       e.preventDefault();
       const valgNaa = { bors: 'binance', strategi: skjemaId(), mynter: F.mynter.map(par), valuta, belop: r2(+String(F.belop).replace(',', '.')) };
+      let laget = false;
+      // Etterpå: opp til «Dette kjører nå», der det nye oppsettet står og motoren startes.
+      const ferdig = () => { if (laget && paaFanen()) $('#ekte-motor').scrollIntoView({ behavior: roligRull(), block: 'start' }); };
       endre(async () => {
         if (F.bors !== 'binance') throw new Error('Bare Binance kan kobles til fra denne siden.');
         if (!S.koblet) throw new Error('Koble til Binance først.');
@@ -832,20 +908,24 @@
         const o = E.nyttOppsett(S.T, S.cfg, valgNaa, S.bors.naa());
         si('info', `Nytt oppsett: ${D.stratNavn(o.strategi)} med ${o.mynter.map(b).join(', ')} og ${tall2(o.belop)} ${o.valuta}.${S.motor ? ' Det er med fra neste runde.' : ' Start motoren for å begynne.'}`, o);
         F.belop = '';
-      });
+        F.aapent = false;
+        laget = true;
+      }).then(ferdig);
     });
     k.append(skjema);
     skjemaInfo();
-    // Tallene fra historikken for strategien (hentes én gang per strategi).
-    const id = skjemaId();
-    for (const bors of new Set(['binance', F.bors])) {
-      const n = histNokkel(id, bors);
-      if (F.hist[n] !== undefined || !D.histTall) continue;
-      F.hist[n] = null;
-      D.histTall(id, bors).then(t => { F.hist[n] = t; if (skjemaId() === id) skjemaInfo(); }, () => { F.hist[n] = false; if (skjemaId() === id) skjemaInfo(); });
-    }
   }
-  const histNokkel = (id, bors) => (bors && bors !== 'binance' ? `${id}|${bors}` : id);
+  const histNokkel = (id, bors, mynter) => `${id}|${bors && bors !== 'binance' ? bors : ''}|${(mynter || []).join()}`;
+  // Tallene fra historikken for strategien og myntene som er valgt (hentes én gang per valg). undefined = ikke spurt
+  // ennå, null = hentes, false = finnes ikke.
+  function histFor(id, bors) {
+    const F = S.skjema, n = histNokkel(id, bors, F.mynter);
+    if (F.hist[n] === undefined && D.histTall && F.mynter.length) {
+      F.hist[n] = null;
+      D.histTall(id, bors, F.mynter.map(x => x + 'USDT')).then(t => { F.hist[n] = t || false; skjemaInfo(); }, () => { F.hist[n] = false; skjemaInfo(); });
+    }
+    return F.hist[n];
+  }
 
   function skjemaInfo() {
     const boks = $('#ekte-nytt-info');
@@ -865,13 +945,24 @@
     for (const t of (v ? v.advarsler : [])) boks.append(el('p', 'ekte-obs', t));
     if (!F.mynter.length) boks.append(el('p', 'ekte-feil', 'Velg minst én mynt.'));
     const andre = F.bors !== 'binance', BORS = M.BORSER || {};
-    const h0 = F.hist[id], h = andre ? F.hist[histNokkel(id, F.bors)] : h0;
-    const linje = x => `siste 2 år ${D.pst(x['2aar'].avkastning, 1)}, siste 4 år ${D.pst(x['4aar'].avkastning, 1)}, største fall de siste 4 årene ${D.nf(1).format(x['4aar'].maksNedgang * 100)} %`;
-    if (h && h['4aar']) {
+    const h0 = histFor(id, 'binance'), h = andre ? histFor(id, F.bors) : h0;
+    const navn = a => liste(a.map(x => x.replace(/USDT$/, '')));
+    const linje = x => `siste 2 år (fra ${D.dato(x['2aar'].fra)}) ${D.pst(x['2aar'].avkastning, 1)}, siste 4 år (fra ${D.dato(x['4aar'].fra)}) ${D.pst(x['4aar'].avkastning, 1)}, største fall de siste 4 årene ${D.nf(1).format(x['4aar'].maksNedgang * 100)} %`;
+    const aarene = x => x.aar.map(y => `${y.aar}${y.hittil ? ' hittil' : ''} ${D.pst(y.avkastning, 1)}`).join(', ');
+    const hva = x => (x.slag === 'alle' ? `alle ${x.mynter.length} myntene i én konto` : x.slag === 'felles' ? `${navn(x.mynter)} i én konto`
+      : `${navn(x.mynter)}, med pengene delt likt og hver mynt handlet for seg`);
+    if (h && h['4aar'] && h['2aar']) {
       const t2 = h['2aar'], t4 = h['4aar'];
-      boks.append(el('p', 'under', `I historikken (alle ${D.mynter().length} myntene i én konto, 1 000 USD, etter gebyrer${andre ? ` hos ${BORS[F.bors].navn}` : ''}, til ${D.dato(h.til)}): ${linje(h)}. Kjøp og hold: ${D.pst(t2.refAvkastning, 1)} og ${D.pst(t4.refAvkastning, 1)}. Tallene er etterpåklokskap, gjelder alle myntene og er ingen garanti.${valuta === 'USDC' && !andre ? ' De er regnet på kursene mot USDT, som følger kursene mot USDC tett.' : ''}`));
-      if (andre && h0 && h0['4aar']) boks.append(el('p', 'under', `Til sammenligning med Binance sine gebyrer (${D.nf(2).format(BORS.binance.taker * 100)} % per handel): ${linje(h0)}. Kursene er de samme i begge utregningene (fra Binance), så forskjellen er bare gebyret.`));
-      if (t4.avkastning < 0 || t2.avkastning < 0) boks.append(el('p', 'ekte-obs', `Denne strategien har tapt penger ${t4.avkastning < 0 && t2.avkastning < 0 ? 'både de siste 2 og de siste 4 årene' : t4.avkastning < 0 ? 'de siste 4 årene' : 'de siste 2 årene'} i historikken${andre ? ` med ${BORS[F.bors].navn} sine gebyrer` : ''}.`));
+      boks.append(el('p', 'under', `I historikken (${hva(h)}, 1 000 USD, etter gebyrer${andre ? ` hos ${BORS[F.bors].navn}` : ''}, til ${D.dato(h.til)}): ${linje(h)}.${h.aar.length ? ` Kalenderårene: ${aarene(h)}.` : ''} ` +
+        `Kjøp og hold: ${D.pst(t2.refAvkastning, 1)} og ${D.pst(t4.refAvkastning, 1)}. Tallene er etterpåklokskap og ingen garanti.` +
+        `${h.slag === 'delt' ? ' Oppsettet ditt får én felles konto for myntene, så dette er det nærmeste historikken har regnet ut.' : ''}${valuta === 'USDC' && !andre ? ' De er regnet på kursene mot USDT, som følger kursene mot USDC tett.' : ''}`));
+      if (andre && h0 && h0['4aar'] && h0['2aar']) boks.append(el('p', 'under', `Til sammenligning med Binance sine gebyrer (${D.nf(2).format(BORS.binance.taker * 100)} % per handel): ${linje(h0)}. Kursene er de samme i begge utregningene (fra Binance), så forskjellen er bare gebyret.`));
+      if (t4.avkastning < 0 || t2.avkastning < 0) {
+        // Periodene sies med datoer: «siste 2 år» er ikke det samme som de to siste kalenderårene, og noen dager fra
+        // eller til på starten kan snu fortegnet.
+        const minus = [t2.avkastning < 0 ? `de siste 2 årene (${D.dato(t2.fra)}–${D.dato(h.til)}: ${D.pst(t2.avkastning, 1)})` : null, t4.avkastning < 0 ? `de siste 4 årene (${D.dato(t4.fra)}–${D.dato(h.til)}: ${D.pst(t4.avkastning, 1)})` : null].filter(Boolean);
+        boks.append(el('p', 'ekte-obs', `I historikken er strategien i minus ${minus.join(' og ')}${andre ? ` med ${BORS[F.bors].navn} sine gebyrer` : ''}.${h.aar.length ? ` Kalenderårene: ${aarene(h)}.` : ''} Resultatet avhenger mye av hvilken dag man starter.`));
+      }
     } else if (andre && h === false) {
       boks.append(el('p', 'under', `Tallene med ${BORS[F.bors].navn} sine gebyrer er ikke regnet ut ennå (det skjer i neste nattlige kjøring).`));
     }
@@ -993,7 +1084,7 @@
     if (n) n.textContent = S.kjorer ? 'kjører nå …' : S.neste ? `neste runde om ${Math.max(0, Math.round((S.neste - Date.now()) / 1000))} s` : '';
     if (S.koblet && !S.motor && !S.kobler && paaFanen() && !document.hidden && Date.now() - S.sistKonto > RUNDE_MS) {
       S.sistKonto = Date.now();
-      ko(hentKonto).then(() => { if (paaFanen()) { tegnTopp(); tegnKobling(); tegnOppsett(); skjemaInfo(); } }, e => { S.rundeFeil = E.forklar(e); tegnTopp(); });
+      ko(hentKonto).then(() => { if (paaFanen()) { tegnTopp(); tegnKobling(); tegnMotor(); tegnOppsett(); skjemaInfo(); } }, e => { S.rundeFeil = E.forklar(e); tegnTopp(); });
     }
   }
 
