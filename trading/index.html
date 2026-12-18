@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#f6f1ea">
 <script src="/tema.js"></script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='26' height='26' rx='6' fill='%23b4643c'/><path d='M8 21l6-6 4 4 7-8' stroke='%23f6f1ea' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="stylesheet" href="css/stil.css?v=36">
+<link rel="stylesheet" href="css/stil.css?v=37">
 </head>
 <body>
 <header class="topp">
@@ -77,7 +77,7 @@
 
     <div class="kort">
       <div class="kort-hode"><h2>Aktive strategier</h2><a href="#strategier" class="lenke-liten">Velg strategier</a></div>
-      <p class="under">Papirhandel fra boten startet, og backtest over siste år. Trykk på en strategi for å se hvordan den har handlet.</p>
+      <p class="under">Papirhandel fra boten startet, og de siste 365 dagene fra historikken (alle myntene i én konto). Trykk på en strategi for å se hvordan den har handlet.</p>
       <div class="tabell-ramme"><table class="tabell" id="tab-aktive"></table></div>
     </div>
 
@@ -127,7 +127,7 @@
     <div class="kort">
       <h2>Alle strategiene</h2>
       <p class="under" id="strategier-under">Hver strategi starter med 1 000 fiktive USD og handler alle myntene fra én konto, med gebyrer.
-        «Backtest» er de siste 90, 180 eller 365 dagene på ekte kurser. «År for år» og «Velg periode» går tilbake til 2018.
+        Alle periodene, fra 90 dager til «År for år» og «Velg periode», regnes fra én sammenhengende kjøring på ekte kurser siden 2018, fram til i går.
         «Live» er papirhandelen siden boten startet.
         Trykk ☆ for å aktivere en strategi, eller på navnet for å se hvordan den har handlet. Under «Mynter» ser du hva hver mynt bidro med.</p>
       <div class="filterrad" role="group" aria-label="Periode">
@@ -368,7 +368,7 @@
       <div class="kort">
         <h2>Bruk dette i boten</h2>
         <p class="under">Kopier dette inn i <code>trading/innstillinger.json</code> (delen «overstyr» endrer strategien, «risiko» og «gebyr» gjelder alle).
-          Boten bruker det fra neste kjøring, og backtesten neste natt.</p>
+          Boten bruker det fra neste kjøring, og historikken neste natt.</p>
         <pre class="kode" id="test-json"></pre>
         <a class="knapp" href="https://github.com/dagekb/skuff/edit/main/trading/innstillinger.json" target="_blank" rel="noopener">Endre innstillingene på GitHub</a>
       </div>
@@ -526,7 +526,7 @@
     <div class="kort">
       <h2>Styring</h2>
       <div class="tekst">
-        <p>Boten kjører på GitHub hvert kvarter, og backtesten én gang i døgnet. Innstillingene ligger i <code>trading/innstillinger.json</code>
+        <p>Boten kjører på GitHub hvert kvarter, og historikken regnes ut én gang i døgnet. Innstillingene ligger i <code>trading/innstillinger.json</code>
           i repoet, og endringer gjelder fra neste kjøring. Sett <code>"aktiv": false</code> for å stoppe nye kjøp (åpne posisjoner forvaltes fortsatt).</p>
         <p class="knapperad">
           <a class="knapp" href="https://github.com/dagekb/skuff/edit/main/trading/innstillinger.json" target="_blank" rel="noopener">Endre innstillinger</a>
@@ -547,10 +547,10 @@
   Kurser fra Binance sitt åpne API. Papirhandel med fiktive penger, ikke investeringsråd.
 </footer>
 
-<script src="js/motor.js?v=36"></script>
-<script src="js/graf.js?v=36"></script>
-<script src="js/ekte.js?v=36"></script>
-<script src="js/ekte-ui.js?v=36"></script>
-<script src="js/dashbord.js?v=36"></script>
+<script src="js/motor.js?v=37"></script>
+<script src="js/graf.js?v=37"></script>
+<script src="js/ekte.js?v=37"></script>
+<script src="js/ekte-ui.js?v=37"></script>
+<script src="js/dashbord.js?v=37"></script>
 </body>
 </html>

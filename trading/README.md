@@ -3,8 +3,9 @@
 En dagshandel-bot for 8 kryptomynter mot USDT (se «Myntene»), med dashbord. Den har 77 strategier (24 typer på 15-minutters,
 1-times og 4-timers lys og to typer bare på 4-timers lys, minus de 33 som tapte penger hvert år siden 2018, pluss våre
 egne v1–v6, v1.1, v1.2, v2.1, v2.2, v3.2 og v4.2 på alle tre lyslengdene, se «Våre egne strategier»), og hver av dem handler med sine egne 1 000 fiktive USD (papirhandel) på ekte kurser fra Binance,
-med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet testes alle strategiene på de siste
-90, 180 og 365 dagene (backtest), og hvert år fra 2018 til i dag (historikk). På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
+med Binance sine gebyrer, kjøps-/salgskurser og avrundingsregler. Én gang i døgnet kjøres alle strategiene sammenhengende
+fra 2018 til i går (historikk), og alle periodene på dashbordet (90, 180 og 365 dager, siste 2, 4 og 6 år, år for år og
+velg periode) regnes fra den. På dashbordet kan man sammenligne dem, se hvordan hver av dem har handlet, og
 stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle på Binance med de aktive strategiene
 (testbørsen først, så ekte penger).
 
@@ -14,7 +15,7 @@ stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle 
 | --- | --- |
 | Motor: indikatorer, strategiene, risiko, gebyrer, regnskap, backtest | `js/motor.js` (brukes av både boten og dashbordet) |
 | Boten: én runde for alle strategiene per kjøring | `bot/bot.js` |
-| Backtest av alle strategiene (90, 180 og 365 dager) | `bot/backtest.js` |
+| Backtest av alle strategiene (90, 180 og 365 dager med ny konto; brukes ikke lenger av dashbordet, bare for hånd) | `bot/backtest.js` |
 | Historikk: alle strategiene fra 2018 til i dag (År for år, Velg periode) | `bot/historikk.js` |
 | Forskning på egne strategier (utviklings- og prøveperiode) | `bot/forsk.js` |
 | Markedsdata (åpent API, ingen nøkkel) | `bot/marked.js` |
@@ -25,12 +26,12 @@ stjernemerke («aktivere») de man vil bruke. Den samme koden kan senere handle 
 | Tester | `bot/test.js` (`node --test trading/bot/test.js`) |
 
 - `.github/workflows/trading-bot.yml` kjører boten hvert kvarter på GitHub (og når noe under `trading/` endres på `main`),
-  og backtesten og historikken når forrige er over 20 timer gammel. Alt lagres på grenen `trading-data`: `tilstand.json`,
-  `handler.json`, `kurve.json`, mappen `backtest/` (`oversikt.json` og én fil per strategi) og mappen `historikk/`
-  (`aar.json` og `dager.json`). Kursene til historikken (15-minutterslys siden 2017, ca. 70 MB) ligger i GitHub sin
+  og historikken når forrige er over 20 timer gammel. Alt lagres på grenen `trading-data`: `tilstand.json`,
+  `handler.json`, `kurve.json` og mappen `historikk/` (`aar.json`, `dager.json` og resten, se under). Den egne backtesten
+  (`backtest/`) kjøres ikke lenger, og arbeidsflyten tar mappen bort fra grenen (se «Korte perioder» under). Kursene til historikken (15-minutterslys siden 2017, ca. 70 MB) ligger i GitHub sin
   hurtiglagring (actions/cache), så bare de nye hentes fra Binance. Grenen har bare én lagring, som erstattes
   hver gang. Dashbordet leser filene derfra (raw.githubusercontent.com).
-- «Run workflow» under Actions: «nullstill» starter papirhandelen på nytt, «backtest» kjører backtesten og historikken med en gang.
+- «Run workflow» under Actions: «nullstill» starter papirhandelen på nytt, «backtest» kjører historikken med en gang.
 - `"aktiv": false` i innstillingene stopper nye kjøp. Åpne posisjoner forvaltes fortsatt (stopp, kursmål, tidsgrense).
 - `"overstyr": { "tilbaketrekk-1h": { "stoppAtr": 2.5 } }` endrer innstillingene for én strategi (i boten og backtesten).
   «Test strategi» i dashbordet lager teksten.
@@ -43,7 +44,7 @@ ble tatt ut etter ønske fra eieren (papirhandelen startet da på nytt). NEXO bl
 eieren (papirhandelen startet på nytt igjen). NEXO kom på Binance 29. april 2022, så den handles først derfra, og den er
 mye mindre og mindre omsatt enn de andre sju. Tallene merket «7 mynter» lenger ned i denne filen er fra før NEXO kom med.
 På dashbordet er de de samme som når NEXO ikke er krysset av (felles konto for de sju andre, se «Felles konto for flere utvalg»). Endres listen, starter papirhandelen på nytt (boten lagrer
-myntene i `tilstand.json`), og backtesten og historikken regnes ut på nytt ved neste kjøring.
+myntene i `tilstand.json`), og historikken regnes ut på nytt ved neste kjøring.
 
 Hver strategi har én konto for alle myntene, med høyst fire åpne handler samtidig og høyst 30 % i én mynt. Med flere
 mynter blir det flere signaler å velge mellom, så resultatene er ikke de samme som med fire mynter. Tallene og
@@ -82,9 +83,17 @@ På dashbordet:
   opptil 18 000 handler, og med ni utvalg og tre lånenivåer ville det blitt rundt 1 GB), og listen står i `utvalg` i `historikk/aar.json`
   (`utvalgFor()` og `regnUtvalg()` i historikk.js, `utvalg()`/`sett()` i dashbord.js). Det samme gjelder aksjene og
   valutaene (alle unntatt én).
-- **Perioder**: «Siste 2 år», «Siste 4 år» og «Siste 6 år» (730, 1 461 og 2 191 døgn fram til og med i går) er faste valg både under
-  «Strategier» og på siden for én strategi, regnet fra historikken som «Velg periode» (`FASTE` i dashbord.js).
-- På siden for én strategi: «Spol gjennom tiden» (papirhandelen, backtestene, «Siden 2018» og «Velg periode»): en
+- **Perioder**: «90 dager», «180 dager», «365 dager», «Siste 2 år», «Siste 4 år» og «Siste 6 år» (90, 180, 365, 730, 1 461 og
+  2 191 døgn fram til og med i går) er faste valg både under «Strategier» og på siden for én strategi, regnet fra historikken
+  som «Velg periode» (`FASTE` i dashbord.js). Alle har de samme kolonnene, sparing, lån, børs, «Alle bevegelser» og «Spol».
+- **Korte perioder** (eieren ba om det 18. desember 2026): 90, 180 og 365 dager var før en egen backtest (`bot/backtest.js`)
+  der hver periode startet med ny konto og tom beholdning, med egen visning (handlene som tabell, per mynt og kursgraf).
+  Nå regnes de fra historikken som de lange periodene, så de viser det samme som «Siste 2 år». Forskjellen: i historikken
+  er en handel som var åpen ved starten av perioden, med (kontoen har gått siden 2018 og regnes om til 1 000 USD ved
+  starten), og perioden slutter i går i stedet for nå. Tallene ble omtrent de samme (Egen v6 på 4 timer, 365 dager:
+  −1,9 % i den gamle backtesten, −1,6 % fra historikken). «Min portefølje» viser «Siste 365 dager» fra historikken (alle
+  myntene i én konto; døgntallene hentes når det finnes aktive strategier). Aksjer og valuta har nå også de korte periodene.
+- På siden for én strategi: «Spol gjennom tiden» (papirhandelen og alle periodene fra historikken): en
   glider over hele perioden, der man drar fram og tilbake (også i grafene og tidslinjen, eller med «Spill av», ett lys
   om gangen eller «Forrige/Neste handel»). Lengden på hvert lys velges (15 min, 1 time, 4 timer, 1 døgn, 1 uke), og
   lysene hentes fra Binance i biter på 1 000 etter hvert som man spoler, så også 15 minutter over flere år virker.
@@ -116,8 +125,8 @@ På dashbordet:
   uttaket over (`hendelser` i graf.js), og hele teksten i verktøytipset.
 - **Lån** (bryteren «Lån» ved siden av sparingen, eieren ba om den 17. desember 2026; lagres i nettleseren som
   `trading-laan`): Av, eller 25, 50 eller 100 % av kontoen kan lånes, til 10 % rente per år. Gjelder de samme periodene
-  som sparingen, bare for krypto. Papirhandelen og backtestene på 90–365 dager er alltid uten lån (`cfg.laan = 0` i
-  `bot.js` og `backtest.js`), og kjøp og hold er alltid uten lån.
+  som sparingen, bare for krypto. Papirhandelen er alltid uten lån (`cfg.laan = 0` i `bot.js`, og i `backtest.js`),
+  og kjøp og hold er alltid uten lån.
   - **Slik regnes det** (`cfg.laan` i `storrelse()`): strategien handler som om kontoen var så mye større. Med 2 000 USD
     og 50 % lån handles det for inntil 3 000 USD: hvert kjøp, grensen per mynt og reserven regnes av verdien × 1,5, og
     det som mangler i USDT, lånes. Lånet er høyst 50 % av verdien når det kjøpes. Faller kursene etterpå, blir andelen
@@ -166,7 +175,7 @@ På dashbordet:
     etter tap og bremsene avhenger av kontoens verdi.
   - **Dashbordet** (`BORS`, `hist()`, `byttBors()`, `borsMerknad()` i dashbord.js): gjelder de samme periodene som
     lånet og sparingen. Lån er bare regnet ut med Binance sine gebyrer, så lånebryteren er slått av når en annen børs
-    er valgt. Papirhandelen og backtestene på 90–365 dager er alltid med Binance sine gebyrer.
+    er valgt. Papirhandelen er alltid med Binance sine gebyrer.
   - **Ekte handel**: skjemaet for nye oppsett har valget «Børs», men bare Binance kan kobles til. Nexo Pro tar bare
     imot ordre som REST-kall med egne hoder (`X-API-KEY`, `X-NONCE`, `X-SIGNATURE`), som en nettside ikke får sende
     uten at børsen tillater det (CORS), og WebSocket-en deres gir bare kurser og ordreoppdateringer. Adressen i
@@ -195,10 +204,8 @@ På dashbordet:
 - På siden for én strategi: «Per mynt» (dine mynter først, med summer) og «Per mynt, år for år» med myntens egen
   kursendring under hvert tall.
 
-Dataene: `backtest/oversikt.json` har `m` per strategi og periode (`{SYM: [resultat i USD, handler, vunnet]}`), og
-`historikk/mynter.json` har `strategier[id][SYM][år] = [bidrag, handler, vunnet]` og `kurs[SYM][år]`.
-Hver mynt alene: `solo` i `oversikt.json` (per periode) og i `mynter.json` (per år) som `[vekstfaktor, handler, vunnet]`,
-og døgn for døgn i `backtest/solo.json` (`perioder[90|180|365][intervall] = {start, dager, ref, s: {id: {SYM: …}}}`) og
+Dataene: `historikk/mynter.json` har `strategier[id][SYM][år] = [bidrag, handler, vunnet]` og `kurs[SYM][år]`.
+Hver mynt alene: `solo` i `mynter.json` (per år) som `[vekstfaktor, handler, vunnet]`, og døgn for døgn i
 `historikk/solo.json` (`{start, dager, ref, s: {id: {SYM: …}}}`). Døgntallene har samme form som i `dager.json`.
 
 ## Strategiene
@@ -675,7 +682,7 @@ lån og ingen short).
 
 ```sh
 node trading/bot/bot.js trading/data                  # én runde (papirhandel), data i trading/data/
-node trading/bot/backtest.js trading/data --tving     # backtest av alle strategiene (ca. et halvt minutt)
+node trading/bot/backtest.js trading/data --tving     # egen backtest på 90/180/365 dager med ny konto (bare for hånd)
 node trading/bot/historikk.js trading/data --tving    # fra 2018 (første gang ca. 1 min henting og 2 min regning)
 node trading/bot/forsk.js egen-v1-4h skilpadde-4h     # egne strategier år for år på 2018–2023
 node trading/bot/forsk.js egen-v3-4h --mynter LTCUSDT,ADAUSDT,NEOUSDT,XLMUSDT   # samme på andre mynter

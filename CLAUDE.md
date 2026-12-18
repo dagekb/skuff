@@ -427,9 +427,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (`{t, ref, s: {id: [...]}}`, komprimert). Sjekker stopp/kursmål for lukkede lys (papirbørsen mot minuttlys), flytter stoppen
   og kjøper bare på et ferskt signal. `--nullstill`, `--sloyfe`, `--server <port>` (lokalt dashbord, datamappen på `/trading-data/`).
 - `trading/bot/backtest.js <datamappe>` tester alle strategiene på 90, 180 og 365 dager (hver periode med ny konto) og skriver
-  `backtest/oversikt.json` og `backtest/<id>.json` (kurve, per mynt, handlene som rader med `kolonner`). Hopper over seg selv
-  når forrige er under 20 timer gammel (`--tving`). Nødstoppen er slått av i sammenligningen (`utenNodstopp`); `nodstopp`
-  sier når den ville slått inn.
+  `backtest/`. Brukes ikke lenger av dashbordet og kjøres ikke av arbeidsflyten (som sletter `backtest/` på datagrenen):
+  eieren ba 18. desember 2026 om at de korte periodene regnes fra historikken som de lange (`FASTE` i dashbord.js har
+  nøklene `90`, `180`, `365`, `2aar`, `4aar`, `6aar`), så alle periodene viser det samme. Bare for hånd.
 - `trading/bot/historikk.js <datamappe>` kjører alle strategiene sammenhengende fra 1. januar 2018 (15-minutterslys hentet én
   gang og lagret ett år per fil i `~/.cache/skuff-trading-lys`, i GitHub sin hurtiglagring; 1h og 4h settes sammen av dem) og
   skriver `historikk/dager.json` (per strategi og døgn: endring i ln(verdi), døgnets laveste, handler, gebyrer) og
@@ -468,11 +468,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   toppen (`aarsLaas`/`laasRisiko`, `aarsTapsgrense`, `aarsMinus`, `toppBrems`/`bremsMin`; `bremsFaktor()`, årets start i `konto.aar`). Metode og resultater:
   «Våre egne strategier» i `trading/README.md`.
 - `.github/workflows/trading-bot.yml` kjører hvert kvarter (minutt 4, 19, 34, 49) og ved endringer under `trading/` på main,
-  og backtesten og historikken én gang i døgnet. Alt lagres på grenen `trading-data` som én lagring uten historikk (`git commit-tree` +
+  og historikken én gang i døgnet. Alt lagres på grenen `trading-data` som én lagring uten historikk (`git commit-tree` +
   force push), så grenen ikke vokser. «Run workflow» har «nullstill» og «backtest».
 - Dashbordet leser datagrenen fra raw.githubusercontent.com (lokalt `/trading-data/`, eller `?kilde=`), og henter kurser og
   lys rett fra Binance i nettleseren. Fanene er `#oversikt` (Min portefølje: de aktive strategiene), `#strategier` (tabell
-  med Live/90/180/365 dager, Siste 2 år, Siste 4 år, Siste 6 år, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi, med de samme
+  med Live og fra historikken 90/180/365 dager, Siste 2 år, Siste 4 år, Siste 6 år, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi, med de samme
   periodene og myntvalget, og «Spol gjennom
   tiden»: glider og dra i grafene for å se kurs, handler, stopp og kontoverdi lys for lys, valgfri lyslengde (lys hentet
   i biter, `spolBit`) og tidslinje per mynt (`spolBaner`); også «Siden 2018» via `historikk/handler/<id>.json`); og «Alle bevegelser» for periodene fra historikken: innskudd, uttak, kjøp og salg i mynt og USD, filtrert på år
@@ -487,10 +487,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Mynter: `"mynter"` i innstillingene. Hver strategi har én konto for alle myntene. Endres listen, starter papirhandelen
   på nytt (`tilstand.mynter`), og backtesten/historikken kjøres på nytt. «Dine mynter» (avkrysning under Oversikt, Strategier og Handler, localStorage
   `trading-mynter`, standard alle) styrer bare hva dashbordet viser, og gir linjen `"mynter"` til innstillingene. Tall per mynt er *bidrag* i den felles
-  kontoen (avsluttede handler / startkapital): `m` i `backtest/oversikt.json` og `historikk/mynter.json` (per år, med `kurs`).
+  kontoen (avsluttede handler / startkapital): `historikk/mynter.json` (per år, med `kurs`).
   Si tydelig at de ikke er det samme som å handle bare de myntene (det gjør «Test strategi»).
   Med ikke alle mynter avkrysset viser «Strategier» de samme tabellene og kolonnene, men for 1 000 USD delt likt på dem,
-  hver mynt handlet for seg (også på strategisiden; `M.soloStrategi`: hele delen kan stå i mynten; døgntall i `backtest/solo.json` og
+  hver mynt handlet for seg (også på strategisiden; `M.soloStrategi`: hele delen kan stå i mynten; døgntall i
   `historikk/solo.json`, regnet sammen av `M.delStat`/`M.delKurve`). Alle kolonnene skal alltid vises, uansett mynter.
   For noen utvalg (alle unntatt én mynt, og BTC, ETH, XRP og BNB; eieren ba om det 17. desember 2026) regner historikken
   i tillegg ut én felles konto med bare de myntene (`historikk/utvalg/<mynter>/`, listen i `utvalg` i `aar.json`,
