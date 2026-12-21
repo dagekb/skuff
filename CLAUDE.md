@@ -339,6 +339,22 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (iOS spør om lov ved start), med trykk som reserve.
 - Innholdet skal passe for barn: ingen flaue eller skumle spørsmål og oppdrag, og ingen kjente figurer med opphavsrett.
 
+## Pianoboka (skuff.no/pianoboka/)
+- Interaktiv pianobok for små barn, laget som en side i Claude og lagt ut her 21. desember 2026 etter ønske fra eieren.
+  Alt ligger i `pianoboka/index.html`. Fire kapitler (bli kjent, høyre hånd, venstre hånd, to hender) med leksjoner i `BOOK`
+  øverst i skriptet: fargede noter (C rød, D oransje … H rosa), tangenter som lyser, fingernummer, stjerner, dyreklistremerker,
+  medaljer, premier som de voksne skriver inn, og diplom. Lyden lages med Web Audio, «Les høyt» med talesyntese.
+- Hver leksjon har en fast `id`: endres den, mistes stjernene. Fremgang, navn og premier lagres bare i nettleseren
+  (localStorage `skuff-pianobok-v1`). «For voksne» er bak et lite regnestykke.
+- Har sitt eget fargeoppsett (`light-dark()`), som følger `/tema.js` via `data-tema`. Bruker skriften Baloo 2 som Spill.
+  Sangene er gamle folketoner og Beethoven (fritt), med enkle egne arrangementer.
+- «Spill nå» over tangentene viser notene som skal spilles (farge, finger, hånd), og en pil står over noten man er på.
+  Leksjonen går ikke videre før riktig tone er spilt; feil tone gir «Det var X. Prøv Y!».
+- Lytting (eieren ba om det 21. desember 2026, som et valg): «🎤 Lytt til pianoet» slår på mikrofonen og hører på et ekte
+  piano (`mikPaa`/`mikRunde`, YIN for tonehøyden, `M`). Bare tonenavnet sjekkes, ikke oktaven. To toner samtidig sjekkes
+  ved å se etter grunntonen til den andre i spekteret (`mikAkkord`, vindu `M.akkordTil`). Skjermtangentene virker alltid,
+  og mikrofonen slås av når man går ut av leksjonen. Lyden lagres eller sendes aldri noe sted.
+
 ## Spill 18+ (skuff.no/spill/18-pluss/)
 - Drikkeleker for voksne, med egen portal. Lenkes fra forsiden av skuff.no, men aldri fra barneportalen `/spill/`.
 - Spillene: `jeg-har-aldri/`, `kaos/`, `pekeleken/`, `sannhet-eller-drikk/`, `dette-eller-det/`, `bomben/` og `kongens-kopp/`.
