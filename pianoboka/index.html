@@ -410,7 +410,8 @@ let steps=[],cur=0,hit=new Set(),miss=0,found=new Set(),demoOn=false,demoT=0;
 const kb=$('kb'),track=$('track');
 const keyEl=n=>kb.querySelector(`[data-n="${n}"]`);
 function buildKb(lo,hi){
- const a=midi(lo),b=midi(hi),wh=[];
+ // Hele oktaven vises (C til H), så alle sju fargene finnes, også når mikrofonen hører A eller H.
+ const a=midi(lo),b0=midi(hi),b=b0%12?Math.floor(b0/12)*12+11:b0,wh=[];
  for(let m=a;m<=b;m++)if(!NN[m%12].includes('#'))wh.push(m);
  let h=wh.map(m=>{const l=nameOf(m)[0];return `<div class="kw" data-n="${nameOf(m)}" style="--c:${COL[l]}"><span class="dot">${lab(l)}</span></div>`}).join('');
  wh.forEach((m,i)=>{if(i<wh.length-1&&wh[i+1]-m===2)h+=`<div class="kk" data-n="${nameOf(m+1)}" style="--p:${i+1}"></div>`});
@@ -448,16 +449,26 @@ function update(){
  visNaa();
 }
 // «Spill nå»: tonen (eller tonene) barnet skal spille, med farge, navn og finger.
-const fargeNavn=n=>`${lab(n[0])}${n.includes('#')?' (svart)':' ('+CNAME[n[0]]+')'}`;
+const tnavn=n=>lab(n[0])+(n.includes('#')?'♯':'');
+const fargeNavn=n=>n.includes('#')?`${tnavn(n)} (svart)`:`${lab(n[0])} (${CNAME[n[0]]})`;
+// Finn-leksjonene: hva som mangler. Med mikrofonen sies tonene med navn, fordi et ekte piano har mange av hver.
+function finnTekst(){
+ const l=L[LI],rest=l.find.filter(n=>!found.has(n));if(!rest.length)return 'Alle funnet!';
+ const kl=[...new Set(rest.map(kls))];
+ return M.paa?`Spill ${kl.map(fargeNavn).join(' eller ')} på pianoet (${found.size} av ${l.find.length} funnet)`
+  :`Finn ${rest.length===l.find.length?'tangentene':'resten'} (${found.size} av ${l.find.length})`;
+}
+const boble=x=>`<span class="nb2${x.includes('#')?' blk':''}" style="--c:${COL[x[0]]}">${tnavn(x)}${FING[x]?`<i>${FING[x]}</i>`:''}</span>`;
 function visNaa(tekst,kl){
  const l=L[LI],nk=$('naaNk'),nn=$('naaN');nk.classList.remove('ja','nei');
  if(kl){void nk.offsetWidth;nk.classList.add(kl)}
  let need;
- if(l.find){need=l.find.filter(n=>!found.has(n));nn.innerHTML=`<span class="nb2">${need.length?'?':'★'}</span>`;
-  $('naaT').textContent=tekst||(need.length?`Finn ${need.length===l.find.length?'tangentene':'resten'} (${found.size} av ${l.find.length})`:'Alle funnet!');return}
+ if(l.find){need=l.find.filter(n=>!found.has(n));
+  nn.innerHTML=!need.length?'<span class="nb2">★</span>':M.paa?[...new Set(need.map(kls))].map(x=>boble(x+'0')).join(''):'<span class="nb2">?</span>';
+  $('naaT').textContent=tekst||finnTekst();return}
  if(cur>=steps.length){nn.innerHTML='<span class="nb2">★</span>';$('naaT').textContent=tekst||'Ferdig!';return}
  need=steps[cur].n;const n=need[0];
- nn.innerHTML=need.map(x=>`<span class="nb2${x.includes('#')?' blk':''}" style="--c:${COL[x[0]]}">${lab(x[0])}${FING[x]?`<i>${FING[x]}</i>`:''}</span>`).join('');
+ nn.innerHTML=need.map(boble).join('');
  $('naaT').textContent=tekst||(need.length>1?`${need.map(fargeNavn).join(' og ')} samtidig`:`${fargeNavn(n)}${FING[n]?`, finger ${FING[n]}`:''}, ${hand(n)==='l'?'venstre hånd':'høyre hånd'}`);
 }
 function restart(){
@@ -483,8 +494,13 @@ function sjekk(n,mik){
  if(demoOn||!$('ov').hidden||view!=='lesson')return;
  const l=L[LI];
  if(l.find){
-  if(l.find.includes(n)&&!found.has(n)){found.add(n);const k=keyEl(n);if(k)k.classList.add('found');renderTargets();visNaa('Ja! Den var riktig.','ja');if(found.size===l.find.length)setTimeout(()=>finish(3),500)}
-  else if(mik&&!l.find.includes(n))visNaa(`Det var ${fargeNavn(n)}. Prøv en annen!`,'nei');
+  // Fra mikrofonen teller tonenavnet: den nærmeste av de samme tonene som ikke er funnet ennå.
+  const lik=l.find.filter(x=>mik?kls(x)===kls(n):x===n),ny=lik.filter(x=>!found.has(x)).sort((a,b)=>Math.abs(midi(a)-midi(n))-Math.abs(midi(b)-midi(n)));
+  if(ny.length){found.add(ny[0]);const k=keyEl(ny[0]);if(k)k.classList.add('found');renderTargets();
+   if(found.size===l.find.length){visNaa('Ja! Alle funnet!','ja');setTimeout(()=>finish(3),500)}
+   else visNaa(`Ja! ${fargeNavn(n)} var riktig. ${finnTekst()}`,'ja')}
+  else if(lik.length)visNaa(`${fargeNavn(n)} har du allerede funnet. ${finnTekst()}`,'nei');
+  else if(mik)visNaa(`Det var ${fargeNavn(n)}. ${finnTekst()}`,'nei');
   return;
  }
  if(cur>=steps.length)return;
@@ -526,22 +542,27 @@ async function mikPaa(){
  M.an=ac.createAnalyser();M.an.fftSize=2048;M.buf=new Float32Array(2048);
  M.fa=ac.createAnalyser();M.fa.fftSize=16384;M.fb=new Float32Array(M.fa.frequencyBinCount);
  M.kilde.connect(M.an);M.kilde.connect(M.fa);
- Object.assign(M,{paa:true,gulv:.002,sist:null,lav:1,klar:true,t0:0,stab:null,k:0,hort:null});
+ Object.assign(M,{paa:true,gulv:.002,sist:null,lav:1,klar:true,t0:0,stab:null,k:0,hort:null,stemt:M.stemt||0});
  $('mik').classList.add('paa');$('mik').textContent='🎤 Lytter … (trykk for å stoppe)';$('mikNk').hidden=false;
  $('mikN').textContent='?';$('mikN').className='nb2';$('mikN').style.removeProperty('--c');$('mikT').textContent='Spill på pianoet …';
- M.raf=requestAnimationFrame(mikRunde);
+ M.raf=requestAnimationFrame(mikRunde);visNaa();
 }
 function mikAv(){
  if(!M.paa)return;M.paa=false;cancelAnimationFrame(M.raf);
  try{M.kilde.disconnect();M.strom.getTracks().forEach(t=>t.stop())}catch(e){}
  kb.querySelectorAll('.heard').forEach(k=>k.classList.remove('heard'));
  $('mik').classList.remove('paa');$('mik').textContent='🎤 Lytt til pianoet';$('mikNk').hidden=true;
+ if(view==='lesson')visNaa();
 }
 function mikVis(n){
- const nn=$('mikN');nn.className='nb2'+(n.includes('#')?' blk':'');nn.style.setProperty('--c',COL[n[0]]);nn.textContent=lab(n[0]);
+ const nn=$('mikN');nn.className='nb2'+(n.includes('#')?' blk':'');nn.style.setProperty('--c',COL[n[0]]);nn.textContent=tnavn(n);
  $('mikT').textContent=fargeNavn(n);
  kb.querySelectorAll('.heard').forEach(k=>k.classList.remove('heard'));
- const k=keyEl(n);if(k){k.classList.add('heard');clearTimeout(M.hT);M.hT=setTimeout(()=>k.classList.remove('heard'),500)}
+ // Utenfor tangentene på skjermen: lys på samme tone i nærmeste oktav som vises.
+ let k=keyEl(n);
+ if(!k){const mm=midi(n),alle=[...kb.querySelectorAll('[data-n]')].filter(e=>kls(e.dataset.n)===kls(n));
+  alle.sort((a,b)=>Math.abs(midi(a.dataset.n)-mm)-Math.abs(midi(b.dataset.n)-mm));k=alle[0]}
+ if(k){k.classList.add('heard');clearTimeout(M.hT);M.hT=setTimeout(()=>k.classList.remove('heard'),900)}
 }
 // Er tonen x med i lyden nå (når to tangenter spilles samtidig)? Ser etter en topp i lydbildet ved grunntonen.
 function mikAkkord(x){
@@ -552,6 +573,12 @@ function mikAkkord(x){
  const f0=440*2**((midi(x)-69)/12);
  const i=bin(f0);let v=-200;for(let j=i-1;j<=i+1;j++)v=Math.max(v,M.fb[j]);
  const nabo=Math.max(M.fb[bin(f0*2**(-.5/12))],M.fb[bin(f0*2**(.5/12))]);return v>maks-30&&v>nabo+6;
+}
+// Ville tonen n blitt godtatt nå (fra mikrofonen)?
+function riktigNaa(n){
+ const l=L[LI];if(view!=='lesson')return false;
+ if(l.find)return l.find.some(x=>kls(x)===kls(n)&&!found.has(x));
+ return cur<steps.length&&steps[cur].n.some(x=>kls(x)===kls(n));
 }
 function mikRunde(){
  if(!M.paa)return;M.raf=requestAnimationFrame(mikRunde);
@@ -568,11 +595,15 @@ function mikRunde(){
  if(r<grense||demoOn||na<M.stille){M.k=0;M.stab=null;if(r<grense*.7)M.klar=true;M.lav=Math.min(M.lav,r);return}
  const p=yin(M.buf,ac.sampleRate);
  if(!p||p.q<.8||p.f<60||p.f>1200){M.k=0;return}
- const n=nameOf(Math.round(12*Math.log2(p.f/440)+69));
+ // Pianoer er ofte stemt litt lavt eller høyt. M.stemt (cent) lærer det av tonene som høres, så en C som er nesten H
+ // fortsatt blir C.
+ const halv=12*Math.log2(p.f/440)+69-M.stemt/100,m=Math.round(halv),n=nameOf(m);
  if(n===M.stab)M.k++;else{M.stab=n;M.k=1}
  if(na-M.t0<180)M.lav=r;else M.lav=Math.min(M.lav,r);
- if(M.k<3)return;
- if(n!==M.sist||M.klar||r>M.lav*1.8){M.sist=n;M.klar=false;M.t0=na;M.lav=r;mikVis(n);sjekk(n,true)}
+ // En riktig tone teller etter tre bilder, en feil først etter ti (ca. 0,15 s), så anslaget ikke gir feil.
+ if(M.k<(riktigNaa(n)?3:10))return;
+ if(n!==M.sist||M.klar||r>M.lav*1.8){M.sist=n;M.klar=false;M.t0=na;M.lav=r;
+  M.stemt=Math.max(-45,Math.min(45,M.stemt+((halv-m)*100)*.25));mikVis(n);sjekk(n,true)}
 }
 $('mik').onclick=()=>M.paa?mikAv():mikPaa();
 if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))$('mik').hidden=true;

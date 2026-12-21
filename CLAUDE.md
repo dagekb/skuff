@@ -354,6 +354,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   piano (`mikPaa`/`mikRunde`, YIN for tonehøyden, `M`). Bare tonenavnet sjekkes, ikke oktaven. To toner samtidig sjekkes
   ved å se etter grunntonen til den andre i spekteret (`mikAkkord`, vindu `M.akkordTil`). Skjermtangentene virker alltid,
   og mikrofonen slås av når man går ut av leksjonen. Lyden lagres eller sendes aldri noe sted.
+  I finn-leksjonene teller også tonenavnet fra mikrofonen (nærmeste tone som ikke er funnet), og «Spill nå» sier da
+  hvilke toner som mangler. En feil tone må høres i ti bilder før den teller (en riktig i tre), og `M.stemt` lærer hvor
+  mye pianoet er stemt opp eller ned. Tangentene på skjermen viser alltid hele oktaven (C til H), og en tone utenfor
+  lyser på samme tone i nærmeste oktav som vises.
 
 ## Spill 18+ (skuff.no/spill/18-pluss/)
 - Drikkeleker for voksne, med egen portal. Lenkes fra forsiden av skuff.no, men aldri fra barneportalen `/spill/`.
