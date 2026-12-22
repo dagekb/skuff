@@ -21,6 +21,9 @@
     { id: "mat", navn: "Mat", ikon: "🍽️", url: "/matplan/" },
     { id: "penger", navn: "Penger", ikon: "💰", url: "/pengeplan/" },
     { id: "rutiner", navn: "Rutiner", lang: "Rutiner og humør", ikon: "🌅", url: "/livsplanleggeren/#rutiner" },
+    { id: "autopilot", navn: "Autopilot", ikon: "✨", url: "/livsplanleggeren/#autopilot" },
+    { id: "reise", navn: "Reise", ikon: "🧳", url: "/livsplanleggeren/#reise" },
+    { id: "overlevering", navn: "Levering", lang: "Overlevering av barnet", ikon: "🎒", url: "/livsplanleggeren/#overlevering" },
     { id: "mal", navn: "Mål", lang: "Mål og vaner", ikon: "🎯", url: "/livsplanleggeren/#mal" },
     { id: "avtaler", navn: "Avtaler", lang: "Avtaler og bursdager", ikon: "📅", url: "/livsplanleggeren/#avtaler" },
     { id: "kalender", navn: "Kalender", ikon: "👧", url: "/livsplanleggeren/#kalender" },
@@ -47,7 +50,7 @@
     const h = (location.hash || "#idag").slice(1).split("/")[0];
     if (f.includes(h)) return h;
     if (h === "kalender" && f.includes("uke")) return "uke";
-    return ["mal", "innst", "avtaler", "kalender", "rutiner", "mer"].includes(h) ? "mer" : "idag";
+    return ["mal", "innst", "avtaler", "kalender", "rutiner", "autopilot", "reise", "overlevering", "mer"].includes(h) ? "mer" : "idag";
   }
 
   const stil = document.createElement("style");

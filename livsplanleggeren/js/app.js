@@ -110,7 +110,10 @@ function migrer(st) {
 }
 
 let state = migrer(LIVSPLAN.les());
-function lagre() { localStorage.setItem(LS_KEY, JSON.stringify(state)); SKY.endret(); }
+function lagre() {
+  localStorage.setItem(LS_KEY, JSON.stringify(state)); SKY.endret();
+  if (typeof VARSLING !== "undefined" && VARSLING.endret) try { VARSLING.endret(); } catch (e) {}
+}
 
 let aktivFane = (location.hash || "#idag").slice(1) || "idag";
 // «Legg til mange på en gang». En lenke kan fylle ut listen: ?nye=linje1%0Alinje2&sted=inne&str=stor
@@ -297,23 +300,35 @@ function lagPlan() {
     const o = aktive.find(x => x.id === id);
     if (o && plassert[o.id] === undefined && !dg.st.borte) sett(o, i);
   }));
+  // Oppgaver som hører til én bestemt dag (o.dag, fra autopiloten), står der, også på reisedager og dager med barnet.
+  const dagNr = o => o.dag ? LIVSPLAN.dagerMellom(start, fraIso(o.dag)) : -1;
+  const hoppetDag = o => { const i = dagNr(o); return i >= 0 && i < ANTALL_DAGER && dager[i].hoppet.includes(o.id); };
+  aktive.forEach(o => {
+    const i = dagNr(o);
+    if (i >= 0 && i < ANTALL_DAGER && plassert[o.id] === undefined && !hoppetDag(o)) sett(o, i);
+  });
 
   const rekkefolge = (a, b) => (a.frist || "9999").localeCompare(b.frist || "9999") ||
     (b.viktig ? 1 : 0) - (a.viktig ? 1 : 0) || (a.laget || 0) - (b.laget || 0);
-  const haster = o => o.frist && LIVSPLAN.dagerMellom(start, fraIso(o.frist)) <= 3;
+  // Det autopiloten har lagt inn, viker for det man selv har skrevet, til dagen før fristen.
+  const viker = o => o.auto && !o.viktig;
+  const haster = o => o.frist && LIVSPLAN.dagerMellom(start, fraIso(o.frist)) <= (viker(o) ? 1 : 3);
   aktive.sort(rekkefolge);
   // Først det som haster, så uteoppgavene (de trenger de fine dagene), og til slutt det som gjøres inne.
-  const runder = [aktive.filter(haster), aktive.filter(o => !haster(o) && o.sted === "ute"), aktive.filter(o => !haster(o) && o.sted !== "ute")];
+  const rolig = [false, true].flatMap(v => { const l = aktive.filter(o => !haster(o) && viker(o) === v); return [l.filter(o => o.sted === "ute"), l.filter(o => o.sted !== "ute")]; });
+  const runder = [aktive.filter(haster), ...rolig];
   const venter = [];
   for (const runde of runder) for (const o of runde) {
     if (plassert[o.id] !== undefined) continue;
-    const fristI = o.frist ? LIVSPLAN.dagerMellom(start, fraIso(o.frist)) : Infinity;
+    const fristI = o.frist && !hoppetDag(o) ? LIVSPLAN.dagerMellom(start, fraIso(o.frist)) : Infinity;
     const sist = fristI < 0 ? ANTALL_DAGER - 1 : Math.min(ANTALL_DAGER - 1, fristI);
     let valgt = -1, tross = false;
     for (let i = 0; i <= sist && valgt < 0; i++) if (kan(o, dager[i], false)) valgt = i;
     if (valgt < 0 && fristI < ANTALL_DAGER) {
       // Fristen kommer: den må inn selv om dagen blir full.
       for (let i = 0; i <= sist && valgt < 0; i++) if (kan(o, dager[i], true)) valgt = i;
+      // Autopilotens oppgaver tar heller den dagen med mest tid igjen.
+      if (viker(o) && valgt >= 0) for (let i = valgt + 1; i <= sist; i++) if (kan(o, dager[i], true) && dager[i].igjen > dager[valgt].igjen) valgt = i;
       if (valgt < 0) {
         // Ikke fint vær før fristen: velg den tørreste dagen.
         let best = Infinity;
@@ -334,6 +349,7 @@ function lagPlan() {
 
 function grunnFor(o, dager, harVaer) {
   const sist = dager[dager.length - 1].iso;
+  if (o.dag && o.dag > sist) return "Kommer " + dagTekst(fraIso(o.dag));
   if (o.neste && o.neste > sist) return "Neste gang " + dagTekst(fraIso(o.neste));
   if (o.sted === "ute" && harVaer) return "Venter på fint vær";
   if (!kortOppgave(o) && dager.every(dg => dg.st.borte || dg.st.barn)) return "Venter på en dag uten " + barnNavn();
@@ -539,6 +555,7 @@ function oppgaveMeta(o, { plan, visSted = true } = {}) {
     const n = LIVSPLAN.dagerMellom(iDag(), fraIso(o.frist));
     deler.push(n < 0 ? `<span class="rod">Frist var ${esc(dagTekst(fraIso(o.frist)))}</span>` : "Frist " + esc(dagTekst(fraIso(o.frist))));
   }
+  if (o.auto) deler.push("✨ Autopilot");
   if (o.gjenta > 0) deler.push("🔁 " + GJENTA[o.gjenta].toLowerCase());
   if (plan) deler.push(plan);
   return deler.join(" · ");
@@ -581,7 +598,7 @@ function stedKort() {
     <p class="svak liten">Stedet lagres avrundet, omtrent til nærmeste kilometer. Værmeldingen kommer fra Open-Meteo.</p></section>`;
 }
 function vaerKort() {
-  if (vaer.status === "ingen") return stedKort();
+  if (vaer.status === "ingen" || !state.innst.sted) return stedKort();
   if (vaer.status === "henter") return `<section class="kort vaerkort"><h2>🌤️ Været</h2><p class="svak">Henter værmeldingen …</p></section>`;
   if (vaer.status === "feil") return `<section class="kort vaerkort"><h2>🌤️ Været</h2><p class="svak">Fikk ikke hentet værmeldingen akkurat nå.</p>
     <div class="knapper"><button type="button" class="knapp" data-a="vaerIgjen">Prøv igjen</button></div></section>`;
@@ -717,7 +734,7 @@ function visUke() {
   const plan = lagPlan();
   const mp = mat.status === "klar" ? matplan() : null;
   lastMat();
-  let html = ukeValg("uke") + (typeof gjennomgangKort === "function" ? gjennomgangKort(plan) : "") +
+  let html = ukeValg("uke") + (typeof planleggKnapp === "function" ? planleggKnapp() : "") + (typeof gjennomgangKort === "function" ? gjennomgangKort(plan) : "") +
     `<p class="ingress">Planen til og med søndag ${kortDato(plan.dager[plan.dager.length - 1].d)}. Den endrer seg når været, oppgavene, avtalene eller dagene dine endrer seg. Trykk 👧 eller 🧳 for å markere en dag.</p>${vaerMelding()}<div class="dager">`;
   plan.dager.forEach((dg, i) => {
     const fra = mp ? matplanDag(dg.d, mp) : null;
@@ -735,7 +752,7 @@ function visUke() {
       ${dg.v ? `<p class="dag-vaer ${dg.fint ? "fint" : ""}" title="${vaerOrd(dg.v.kode)}">${vaerIkon(dg.v.kode)} ${grader(dg.v.maks)}${dg.v.nedbor >= 1 ? ` · ${Math.round(dg.v.nedbor)} mm` : ""}${dg.fint ? " · fint for ute" : ""}</p>` : ""}
       ${avt.length ? `<ul class="smaa avt">${avt.map(a => `<li>${avtaleLinje(a, dg.d)}</li>`).join("")}</ul>` : ""}
       ${energi && energi.faktor !== 1 && !dg.st.borte ? `<p class="liten svak">${energi.ikon} ${energi.navn.toLowerCase()}</p>` : ""}
-      ${dg.st.borte ? "" : dg.oppg.length || dg.ferdige.length ? `<ul class="smaa">${dg.ferdige.map(o => `<li class="gjort">✓ ${esc(o.tekst)}</li>`).join("")}${dg.oppg.map(({ o }) => `<li>${o.sted === "ute" ? "🌳" : "🏠"} ${esc(o.tekst)}</li>`).join("")}</ul>` : `<p class="svak liten">Ingen oppgaver</p>`}
+      ${dg.st.borte && !dg.oppg.length ? "" : dg.oppg.length || dg.ferdige.length ? `<ul class="smaa">${dg.ferdige.map(o => `<li class="gjort">✓ ${esc(o.tekst)}</li>`).join("")}${dg.oppg.map(({ o }) => `<li>${o.sted === "ute" ? "🌳" : "🏠"} ${esc(o.tekst)}</li>`).join("")}</ul>` : `<p class="svak liten">Ingen oppgaver</p>`}
       ${middag && !dg.st.borte ? `<p class="liten">🍽️ ${esc(middag.navn)}</p>` : ""}
     </article>`;
   });
@@ -892,7 +909,9 @@ function lagreSkjema(form) {
     viktig: !!f.get("viktig")
   };
   if (skjema.id) {
-    Object.assign(finnOppgave(skjema.id) || {}, data);
+    const o = finnOppgave(skjema.id) || {};
+    if (o.dag && data.frist !== o.dag) { delete o.dag; o.neste = null; }     // fristen er endret: ikke lenger bundet til dagen
+    Object.assign(o, data);
     visToast("Oppgaven er endret.");
   } else {
     state.oppgaver.push(Object.assign({ id: nyId(), laget: Date.now(), neste: null, gjort: null, ferdig: false }, data));
@@ -1043,6 +1062,7 @@ function render() {
   document.title = (aktivFane === "idag" ? "" : (TITLER[aktivFane] || "") + " – ") + "Livsplanleggeren";
   document.getElementById("app").innerHTML = `<div class="fane fane-${aktivFane}">${FANER[aktivFane]()}</div>`;
   if (typeof oppdaterMerke === "function") oppdaterMerke();
+  if (typeof apPlanlegg === "function") apPlanlegg();      // autopiloten ser etter om noe er endret (autopilot.js)
 }
 
 function byttFane(f) {

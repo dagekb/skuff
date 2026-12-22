@@ -98,7 +98,8 @@ function lagPaminnelser(plan) {
   }
 
   // Frister
-  state.oppgaver.filter(o => !o.ferdig && o.frist && o.gjort !== dIso).forEach(o => {
+  // (Oppgaver som hører til en bestemt dag, står i planen den dagen og trenger ikke en påminnelse i tillegg.)
+  state.oppgaver.filter(o => !o.ferdig && o.frist && o.gjort !== dIso && !(o.dag && o.dag >= dIso)).forEach(o => {
     const n = LIVSPLAN.dagerMellom(idag, fraIso(o.frist));
     if (n > 1) return;
     ut.push({ id: "frist-" + o.id + "-" + o.frist, pri: n < 0 ? 4 : 3, ikon: n < 0 ? "⏰" : "📌",
@@ -135,8 +136,12 @@ function lagPaminnelser(plan) {
   const gUke = gjennomgangUke();
   if (etterMandag(wd) >= etterMandag(I.gjennomgangDag) && state.gjennomgang !== iso(gUke)) {
     ut.push({ id: "gjennomgang-" + iso(gUke), pri: 2, ikon: "🧭", tekst: `Planlegg uke ${ukeNr(gUke)}`,
-      under: "Fem minutter: sjekk dagene, matplanen, oppgavene og pengene.", lenke: { tekst: "Start", href: "#uke" } });
+      under: "Ett trykk, så går jeg gjennom kalenderen, avtalene og oppgavene for deg.",
+      knapp: typeof HANDLING.planleggUken === "function" ? { tekst: "✨ Planlegg uken for meg", a: "planleggUken", id: "" } : null, lenke: typeof HANDLING.planleggUken === "function" ? null : { tekst: "Start", href: "#uke" } });
   }
+
+  // Autopiloten (reglene brukeren har slått på)
+  if (typeof apPaminnelser === "function") ut.push(...apPaminnelser(dIso));
 
   // Sesong
   const ses = sesongForslag(idag);
