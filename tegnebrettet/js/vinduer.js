@@ -178,7 +178,7 @@ const VINDU = (() => {
   // ---------- Mer ----------
   function mer() {
     const T = TEGN.T, m = T.motor, f = m.film, k = (id, ik, t) => `<button type="button" data-m="${id}">${IKONER.svg(ik)}<span>${t}</span></button>`;
-    const d = dialog("Mer", `<div class="merliste">${k("navn", "navn", "Gi navn")}${k("papir", "papir", "Papir")}${f ? "" : k("spill", "spill", "Se hvordan du tegnet")}${f ? "" : k("lag", "lag", "Lag")}${f ? "" : k("bilde", "bilde", "Hent et bilde")}${k("lagre", "del", "Lagre bildet")}${k("tom", "tom", "Tomt ark")}${k("lyd", INNST.lyd ? "les" : "lydav", INNST.lyd ? "Lyd er på" : "Lyd er av")}${k("valg", "innst", "Valg")}</div><h3>Verktøy</h3>${seg("modus", [["enkel", "Enkel"], ["alt", "Alt"]], INNST.modus)}<input type="file" accept="image/*" class="skjult-felt" id="mer-bilde">`, { kl: "liten" });
+    const d = dialog("Mer", `<div class="merliste">${k("navn", "navn", "Gi navn")}${k("papir", "papir", "Papir")}${f ? "" : k("spill", "spill", "Se hvordan du tegnet")}${f ? "" : k("lag", "lag", "Lag")}${T.meta.ark ? k("speil", "speil", "Speil") : ""}${f ? "" : k("bilde", "bilde", "Hent et bilde")}${k("lagre", "del", "Lagre bildet")}${k("tom", "tom", "Tomt ark")}${k("lyd", INNST.lyd ? "les" : "lydav", INNST.lyd ? "Lyd er på" : "Lyd er av")}${k("valg", "innst", "Valg")}</div><h3>Verktøy</h3>${seg("modus", [["enkel", "Enkel"], ["alt", "Alt"]], INNST.modus)}<input type="file" accept="image/*" class="skjult-felt" id="mer-bilde">`, { kl: "liten" });
     d.addEventListener("click", async e => {
       const s = e.target.closest("[data-seg] button"); if (s) { INNST.modus = s.dataset.v; if (INNST.modus === "enkel" && !VERKTOY.find(x => x[0] === INNST.verktoy)[2]) INNST.verktoy = "tusj"; lagreInnst(); LYD.trykk(); TEGN.tegnVerktoy(); TEGN.tegnTopp(); TEGN.tegnFarger(); d.lukk(); return; }
       const b = e.target.closest("[data-m]"); if (!b) return; const v = b.dataset.m; LYD.trykk();
@@ -186,7 +186,7 @@ const VINDU = (() => {
       if (v === "lyd") { INNST.lyd = !INNST.lyd; lagreInnst(); LYD.trykk(); b.innerHTML = IKONER.svg(INNST.lyd ? "les" : "lydav") + `<span>${INNST.lyd ? "Lyd er på" : "Lyd er av"}</span>`; return; }
       d.lukk();
       if (v === "navn") { const n = await spoerNavn("Hva heter tegningen?", T.meta.navn); if (n != null && TEGN.T === T) { T.meta.navn = n; T.meta.behold = true; await LAGER.lagre(T.meta, m); TEGN.tegnTopp(); } }
-      if (v === "papir") papir(); if (v === "lag") lag(); if (v === "valg") valg(); if (v === "spill") AVSPILL.vis(); if (v === "lagre") lagreBilde();
+      if (v === "papir") papir(); if (v === "lag") lag(); if (v === "speil") speil(); if (v === "valg") valg(); if (v === "spill") AVSPILL.vis(); if (v === "lagre") lagreBilde();
       if (v === "tom") { if (!TEGN.kanTegne()) return; if (await sporsmaal("Tomt ark?", m.lag.length > 1 && !f ? "Det du har tegnet på dette laget, blir borte. Du kan angre." : "Det du har tegnet, blir borte. Du kan angre.", "Ja, tøm", "Nei")) { m.tomLag(m.aktiv); LYD.bla(); } }
     });
     d.querySelector("#mer-bilde").onchange = async e => { const f0 = e.target.files[0]; d.lukk(); if (f0) await hentBilde(f0); };

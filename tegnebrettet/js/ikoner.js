@@ -29,6 +29,7 @@ const IKONER = (() => {
     lag: p("M24 20L43 30L24 40L5 30Z", "#6ec6ff") + p("M24 14L43 24L24 34L5 24Z", "#ffd23f") + p("M24 7L43 17L24 27L5 17Z", "#ff8a7a"),
     papir: p("M10 5H30L39 14V43H10Z", "#fff") + p("M30 5V14H39", "#dfe6ff") + p("M16 22H33M16 29H33M16 36H26", "none", 'stroke="#7aa8ff"'),
     speil: p("M24 24C18 6 4 8 6 20C7 28 16 28 24 24Z", "#ff8fc0") + p("M24 24C30 6 44 8 42 20C41 28 32 28 24 24Z", "#ff8fc0") + p("M24 24C18 28 12 34 16 40C20 44 24 34 24 28C24 34 28 44 32 40C36 34 30 28 24 24Z", "#c9b6ff") + p("M24 5V43", "none", 'stroke-dasharray="4 5"'),
+    inne: p("M22 43C8 33 4 25 4 17C4 6 18 4 22 14C26 4 40 6 40 17C40 25 36 33 22 43Z", "#fff") + p("M22 36C13 29 10 24 10 18C10 11 19 11 22 20C25 11 34 11 34 18C34 24 31 29 22 36Z", "#ff8a1f", U) + `<g transform="translate(17 13) scale(.66)">${p("M11 31L31 11L37 17L17 37Z", "#ffd23f") + p("M31 11L34 8Q36 6 38 8L40 10Q42 12 40 14L37 17Z", "#ff8fa8") + p("M11 31L7 41L17 37Z", "#f0d3a8")}</g>`,
     mer: s(10, 24, 4.6, "#ff4f3b") + s(24, 24, 4.6, "#ffd23f") + s(38, 24, 4.6, "#1fb5a8"),
     ferdig: p("M8 25L19 36L40 12", "none", 'stroke="#fff" stroke-width="8"'),
     bilde: p("M5 9H43V39H5Z", "#dff1ff") + s(33, 18, 4, "#ffd23f") + p("M5 34L17 21L26 30L32 25L43 34V39H5Z", "#6fd66a"),

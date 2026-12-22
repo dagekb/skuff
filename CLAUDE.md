@@ -509,6 +509,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - `js/leksjoner.js` har 32 leksjoner som SVG-baner i 400 x 400 (`steg` er strekene, `fyll` fargene). `js/fargelegg.js` har 20 bilder i
   800 x 600 og gjenbruker leksjonsfigurene med `fig()`. Figurene må være lukket, ellers renner fargen ut. I fargebildene er det bare
   strekene i bildet som stopper fargen. Se på alle figurene på skjermbilde etter endringer.
+- «Innenfor» i toppen av et fargeleggingsbilde (eieren ba om den 22. desember 2026; `INNST.inne`, av fra start): alt unntatt Fyll og Ord holdes
+  i feltet der streken begynner (for former: under midten). `feltkart()`, `holdInne()` og `klipp()` i `motor.js` fjerner det som havner
+  utenfor for hvert bilde som tegnes, også for viskelæret. Punktet lagres som `inne` i loggen, så avspillingen blir lik.
 - Lagring: bare på enheten, i IndexedDB `skuff-tegnebrettet` (`meta`, `lag`, `logg`). «Lagre alle» gir en zip med PNG/GIF/PDF og
   mappen «For Tegnebrettet» (`.tegn`), som «Hent tilbake» leser. localStorage: `tegnebrett-innst`, `-apen`, `-leksjoner`, `-nivaa`,
   `-emne`, `-dagens`. Tegninger sendes aldri noe sted.
@@ -594,6 +597,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   lyse tydelig. Noter i G-nøkkel (og F-nøkkel ved to hender) skal alltid være med fra kapittel 2. Notene starter helt til venstre og følger med;
   rullingen styres av `rull()` i `noteark.js`, ikke av nettleseren. På små skjermer skjules fargeraden når et ark med to hender blir for smått.
 - Lange sanger øves i deler. Alle delene hver for seg gir høyst to stjerner, hele sangen gir tre.
+- Hånda (`TEGN.hand` i `tegn.js`, eieren ba om en langt bedre 22. desember 2026) er i hudfarge med negler, blått erme for høyre og brunt for
+  venstre. Den regnes ut av de fem fingertuppene, så den virker i alle grep. Håndflaten har fast størrelse, og fingeren som spiller, blir gul.
+  Tegn omrisset for alle delene først og fargen etterpå, ellers kommer det streker mellom fingrene og hånda.
 - Lytting: enkelttoner og to toner høres godt, akkorder bare omtrent. Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»
   finnes alltid. Lyden lagres eller sendes aldri.
 - Lagring i localStorage `skuff-pianobok-v1`: `p[id]` stjerner, `med`, `prem` og `dipl` per kapittel, `sanger`, `rekord`, `tid[dato][enhet]`

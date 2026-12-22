@@ -79,8 +79,8 @@
 
   /* ---------- Fingertallene ---------- */
   function haender(lys = {}, hvilke = "b") {
-    const v = [[128, 96], [96, 44], [70, 30], [44, 40], [20, 68]], h = v.map(([x, y]) => [330 - x, y]), W = hvilke === "b" ? "0 0 330 230" : hvilke === "v" ? "-6 0 160 230" : "176 0 160 230";
-    const del = (t, k) => `<g data-hh="${k}">${TEGN.hand(t, k, { lys: lys[k] || [], b: 25 })}${t.map(([x, y], i) => `<circle class="treff" data-hand="${k}" data-f="${i + 1}" cx="${x}" cy="${y}" r="17" fill="transparent"/>`).join("")}</g>`;
+    const v = [[172, 104], [131, 48], [94, 32], [57, 43], [22, 78]], h = v.map(([x, y]) => [400 - x, y]), W = hvilke === "b" ? "0 6 400 246" : hvilke === "v" ? "-4 6 210 246" : "194 6 210 246";
+    const del = (t, k) => `<g data-hh="${k}">${TEGN.hand(t, k, { lys: lys[k] || [], b: 27 })}${t.map(([x, y], i) => `<path class="treff" data-hand="${k}" data-f="${i + 1}" d="M${x} ${y}L${x + (i ? 94 - x : -34) * (k === "v" ? .28 : 0) + (k === "h" ? (i ? 306 - x : 34) * .28 : 0)} ${y + (i ? 56 : 42)}"/>`).join("")}</g>`;
     return `<svg viewBox="${W}" class="hender">${hvilke !== "h" ? del(v, "v") : ""}${hvilke !== "v" ? del(h, "h") : ""}</svg>`;
   }
   TYPER.finger = (U, ov, c) => {

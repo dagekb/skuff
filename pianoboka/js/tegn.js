@@ -101,21 +101,51 @@ const TEGN = (() => {
   }
 
   /* ---------- Hender ----------
-     En hånd sett ovenfra, med hanske i fuglens eller bjørnens farge. tips: fem punkter [x, y] for finger 1–5 (der fingertuppene er),
-     haand: "h" eller "v". lys: fingre som lyser. Tegnes på nytt for hvert bilde i en animasjon, så hold den enkel. */
-  const HANSKE = { h: ["#8fcbff", "#5ab0ff"], v: ["#d9ab7c", "#b07a4a"] };
-  function hand(tips, haand, { lys = [], tall = true, b = 25, under } = {}) {
-    const [lysF, f] = HANSKE[haand], d = haand === "h" ? 1 : -1, mx = (tips[1][0] + tips[4][0]) / 2, spenn = Math.max(60, Math.abs(tips[4][0] - tips[1][0])), y0 = Math.max(...tips.slice(1).map(t => t[1])) + 58;
-    // Knokene ligger tettere enn fingertuppene
-    const knoke = i => [mx + d * (i - 3) * spenn * .27 + (i === 1 ? -d * 4 : 0), y0 + (i === 1 ? 34 : Math.abs(i - 3) * 3)];
-    const fing = i => { const [x, y] = tips[i - 1], [kx, ky] = knoke(i), bb = i === 1 ? b * 1.06 : i === 5 ? b * .86 : b; return { i, x, y, bb, d: `M${x.toFixed(1)} ${y.toFixed(1)}L${kx.toFixed(1)} ${ky.toFixed(1)}` }; };
-    const w = spenn * .56 + 14, palme = `M${mx - w} ${y0 + 2}Q${mx - w - 3} ${y0 + 52} ${mx - w * .62} ${y0 + 78}L${mx - w * .58} ${y0 + 130}H${mx + w * .58}L${mx + w * .62} ${y0 + 78}Q${mx + w + 3} ${y0 + 52} ${mx + w} ${y0 + 2}Q${mx} ${y0 - 14} ${mx - w} ${y0 + 2}Z`;
-    const strek = (q, utv, farge) => `<path d="${q.d}" stroke="${farge}" stroke-width="${q.bb + utv}" stroke-linecap="round" fill="none"/>`;
-    const en = q => strek(q, 5, INK) + strek(q, 0, lys.includes(q.i) ? "#ffd23f" : lysF);
-    const alle = [1, 2, 3, 4, 5].map(fing), tom = alle[0], andre = alle.slice(1);
-    // Tommelen ligger under de andre når den går under hånda
-    const nr = q => tall ? `<circle cx="${q.x}" cy="${q.y}" r="${q.bb * .42}" fill="${lys.includes(q.i) ? INK : "#fff"}" stroke="${INK}" stroke-width="2"/><text x="${q.x}" y="${q.y + q.bb * .22}" text-anchor="middle" font-size="${q.bb * .64}" font-weight="800" fill="${lys.includes(q.i) ? "#fff" : INK}">${q.i}</text>` : "";
-    return `<g font-family="'Baloo 2',system-ui,sans-serif">${en(tom)}${under ? nr(tom) : ""}${andre.map(q => strek(q, 5, INK)).join("")}<path d="${palme}" fill="${lysF}" stroke="${INK}" stroke-width="2.500"/>${andre.map(q => strek(q, 0, lys.includes(q.i) ? "#ffd23f" : lysF)).join("")}${under ? "" : strek(tom, 0, lys.includes(1) ? "#ffd23f" : lysF)}<path d="M${mx - w * .56} ${y0 + 112}H${mx + w * .56}V${y0 + 132}H${mx - w * .56}Z" fill="${f}" stroke="${INK}" stroke-width="2.500"/>${(under ? andre : alle).map(nr).join("")}</g>`;
+     En hånd sett ovenfra, slik den som spiller ser sin egen. tips: fem punkter [x, y] for finger 1–5 (midt på fingertuppen),
+     haand: "h" (blått erme, fuglen) eller "v" (brunt erme, bjørnen). lys: fingre som lyser. Står tommelen lenger inn enn pekefingeren, tegnes den under hånda.
+     Håndflaten har alltid samme størrelse; det er fingrene som strekker seg. Tegnes på nytt for hvert bilde i en animasjon, så hold den enkel.
+     Rekkefølgen er strek rundt alt, så farge på alt: da blir det ett helt omriss uten hakk mellom fingrene og hånda. */
+  const HUD = "#fcd2ab", HUD2 = "#efb083", FURE = "#c67c50", ERME = { h: ["#5ab0ff", "#2f86e0"], v: ["#c08a57", "#8f5f36"] };
+  let uid = 0;
+  const n1 = v => v.toFixed(1), pk = q => n1(q[0]) + " " + n1(q[1]), mel = (p, q, t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  // Myk linje gjennom punktene (starter der streken alt står)
+  const mykt = l => l.slice(0, -1).map((q, i) => (i ? `Q${pk(q)} ${pk(i === l.length - 2 ? l[i + 1] : mel(q, l[i + 1], .5))}` : "")).join("") || `L${pk(l[l.length - 1])}`;
+  // En finger fra rota K til tuppen T, bøyd mot C. br: halve bredden ved rota, leddet og tuppen
+  function lagFinger(K, C, T, br, s0 = .14) {
+    const mid = s => mel(mel(K, C, s), mel(C, T, s), s), ret = s => { const a = mel(K, C, s), c = mel(C, T, s), l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1; return [(c[0] - a[0]) / l, (c[1] - a[1]) / l]; };
+    const w = s => (s < .5 ? br[0] + (br[1] - br[0]) * s * 2 : br[1] + (br[2] - br[1]) * (s - .5) * 2), ved = (s, k) => { const p = mid(s), r = ret(s); return [p[0] - r[1] * w(s) * k, p[1] + r[0] * w(s) * k]; };   // k = -1 venstre kant, 1 høyre kant (sett mot tuppen)
+    const S = [0, .2, .4, .6, .8, 1], V = S.map(q => ved(q, -1)), H = S.map(q => ved(q, 1)), r = ret(1), ut = (p, k) => [p[0] + r[0] * br[2] * k, p[1] + r[1] * br[2] * k], topp = ut(T, 1.12);
+    const tupp = `C${pk(ut(V[5], .72))} ${pk(mel(topp, ut(V[5], 1.12), .55))} ${pk(topp)}C${pk(mel(topp, ut(H[5], 1.12), .55))} ${pk(ut(H[5], .72))} ${pk(H[5])}`;
+    const d = `M${pk(V[0])}${mykt(V)}${tupp}${mykt([...H].reverse())}Z`;
+    // Skyggen ligger alltid langs høyre side, for lyset kommer fra venstre
+    const Sk = [0, .25, .5, .75, 1].map(q => s0 + (1 - s0) * q), skygge = `M${pk(ved(s0, 1))}${mykt(Sk.map(q => ved(q, 1)))}C${pk(ut(H[5], .72))} ${pk(mel(topp, ut(H[5], 1.12), .55))} ${pk(topp)}Q${pk(ut(ved(1, .62), .5))} ${pk(ved(1, .56))}${mykt([...Sk].reverse().map((q, i) => ved(q, i === 4 ? 1 : .5)))}Z`;
+    const len = Math.hypot(T[0] - C[0], T[1] - C[1]) + Math.hypot(C[0] - K[0], C[1] - K[1]);
+    return { d, skygge, mid, ret, ved, K, T, r, br, len };
   }
-  return { INK, SW, dyr, kropp, svg, FUGL, BJORN, klistremerke, gammelt, medalje, stjerne, LAAS, nest, forside, hand, DYR, HATT, TING, antallMerker: 208 };
+  function hand(tips, haand, { lys = [], tall = true, b = 25 } = {}) {
+    const d = haand === "h" ? 1 : -1, [erme, mansj] = ERME[haand], mx = (tips[1][0] + tips[4][0]) / 2, g = b * 1.24, y0 = Math.max(...tips.slice(1).map(t => t[1])) + b * 2.15, X = o => mx + d * o, id = "hd" + (uid = (uid + 1) % 1e6);
+    const yk = [0, 0, 2, -3, 1, 10], W = b * 3.5, wr = b * 1.56, tb = tips[0], inn = d * (tb[0] - tips[1][0]);   // inn: hvor langt tommelen har gått forbi pekefingeren
+    const rot = i => [X((i - 3.5) * g), y0 + yk[i]], bred = i => (i === 5 ? .94 : i === 3 ? 1.13 : i === 4 ? 1.08 : 1.11) * b;
+    const F = [2, 3, 4, 5].map(i => { const K = rot(i), T = tips[i - 1], w = bred(i), C = [K[0] + (T[0] - K[0]) * .42, K[1] + (T[1] - K[1]) * .55]; return Object.assign(lagFinger([K[0], K[1] + 9], C, T, [w * .53, w * .52, w * .43]), { i, w, R: K }); });
+    const gjemt = inn > -b * .4, ledd = Math.max(1.1 * g, Math.min(2.95 * g, 2.95 * g - (inn + g) * .55));
+    const tom = Object.assign(lagFinger([X(-.7 * g), y0 + W * .8], [X(-ledd), y0 + W * .42], tb, [b * .78, b * .72, b * .5], .5), { i: 1, w: b * 1.2 });
+    const v = (f, s, side) => pk(f.ved(s, side * d));
+    // Huden mellom fingrene, og mellom tommelen og pekefingeren
+    const hud = F.slice(0, 3).map((f, i) => { const n = F[i + 1], m = mel(f.ved(.12, d), n.ved(.12, -d), .5); return `M${pk(f.K)}L${v(f, .34, 1)}Q${pk(m)} ${v(n, .34, -1)}L${pk(n.K)}Z`; });
+    const gang = `M${pk(F[0].K)}L${v(F[0], .12, -1)}Q${n1(X(-1.5 * g - b * .5))} ${n1(y0 + b * .95)} ${v(tom, .56, 1)}L${pk(tom.mid(.4))}L${n1(X(-.4 * g))} ${n1(y0 + W * .8)}Z`;
+    const A = F[0].ved(.05, -d), Ar = F[0].ret(0), B = F[3].ved(.05, d), Br = F[3].ret(0), palme = `M${pk(A)}C${n1(A[0] - Ar[0] * W * .35)} ${n1(A[1] - Ar[1] * W * .35)} ${n1(X(-wr - 5))} ${n1(y0 + W * .7)} ${n1(X(-wr))} ${n1(y0 + W * 1.12)}H${n1(X(wr))}C${n1(X(wr + 2))} ${n1(y0 + W * .8)} ${n1(B[0] - Br[0] * W * .3 + d * b * .12)} ${n1(B[1] - Br[1] * W * .3)} ${pk(B)}Q${n1(X(0))} ${n1(y0 - 8)} ${pk(A)}Z`;
+    const helt = [...F.map(f => f.d), ...hud, palme, ...(gjemt ? [] : [gang, tom.d])].map(q => `<path d="${q}"/>`).join(""), strek = q => `<g fill="${INK}" stroke="${INK}" stroke-width="5" stroke-linejoin="round">${q}</g>`, farge = q => `<g fill="${HUD}">${q}</g>`, tomme = `<path d="${tom.d}"/>`;
+    // En finger som lyser, er gul ytterst og går over i hudfargen mot hånda
+    const gul = f => { if (!lys.includes(f.i)) return ""; const a = f.mid(.12), c = f.mid(.5), k = id + f.i; return `<linearGradient id="${k}" gradientUnits="userSpaceOnUse" x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(c[0])}" y2="${n1(c[1])}"><stop stop-color="#ffd23f" stop-opacity="0"/><stop offset="1" stop-color="#ffd23f"/></linearGradient><path d="${f.d}" fill="url(#${k})"/>`; };
+    const pynt = f => {
+      const vink = Math.atan2(f.r[0], -f.r[1]) * 180 / Math.PI, h = f.w * .27, on = lys.includes(f.i), s = 1 - (f.w * 1.12) / f.len, q = f.mid(Math.max(.3, s)), r = f.w * .4, l = f.mid(Math.max(.16, s - f.w * .72 / f.len)), lv = Math.atan2(f.ret(.4)[0], -f.ret(.4)[1]) * 180 / Math.PI;
+      return `<path d="${f.skygge}" fill="${on ? "#eda621" : HUD2}" opacity="${on ? .55 : .7}"/><path transform="translate(${pk(f.T)}) rotate(${n1(vink)})" d="M${n1(-h)} ${n1(h * .9)}C${n1(-h * 1.1)} ${n1(-h * 1.1)} ${n1(-h * .6)} ${n1(-h * 1.45)} 0 ${n1(-h * 1.45)}S${n1(h * 1.1)} ${n1(-h * 1.1)} ${n1(h)} ${n1(h * .9)}Q0 ${n1(h * 1.5)} ${n1(-h)} ${n1(h * .9)}Z" fill="#fff0e8" stroke="${FURE}" stroke-width="1.500"/>`
+        + `<path transform="translate(${pk(l)}) rotate(${n1(lv)})" d="M${n1(-f.w * .24)} -1.500q${n1(f.w * .24)} 3 ${n1(f.w * .48)} 0M${n1(-f.w * .17)} 3q${n1(f.w * .17)} 2.500 ${n1(f.w * .34)} 0" fill="none" stroke="${FURE}" stroke-width="1.500" stroke-linecap="round" opacity=".75"/>`
+        + (tall ? `<circle cx="${n1(q[0])}" cy="${n1(q[1])}" r="${n1(r)}" fill="${on ? INK : "#fff"}" stroke="${INK}" stroke-width="2"/><text x="${n1(q[0])}" y="${n1(q[1] + r * .53)}" text-anchor="middle" font-size="${n1(r * 1.55)}" font-weight="800" fill="${on ? "#fff" : INK}">${f.i}</text>` : "");
+    };
+    const knoker = F.map(f => `M${n1(f.R[0] - 6)} ${n1(f.R[1] + 8)}q6 -5 12 0`).join("") + F.slice(0, 3).map((f, i) => { const m = mel(f.ved(.12, d), F[i + 1].ved(.12, -d), .5); return `M${n1(m[0])} ${n1(m[1] - 1)}v8`; }).join("") + (gjemt ? "" : `M${v(tom, .5, .96)}Q${n1(X(-1.5 * g))} ${n1(y0 + W * .5)} ${n1(X(-1.18 * g))} ${n1(y0 + W * .74)}`);
+    const e0 = y0 + W * .98, ew = wr + 7, ermet = `<path d="M${n1(X(-ew))} ${n1(e0 + 12)}L${n1(X(-ew - 30))} ${n1(e0 + 420)}H${n1(X(ew + 30))}L${n1(X(ew))} ${n1(e0 + 12)}Z" fill="${erme}" stroke="${INK}" stroke-width="2.600" stroke-linejoin="round"/><rect x="${n1(mx - ew - 3)}" y="${n1(e0)}" width="${n1(2 * ew + 6)}" height="17" rx="7" fill="${mansj}" stroke="${INK}" stroke-width="2.600"/>`;
+    return `<g font-family="'Baloo 2',system-ui,sans-serif"><g transform="translate(4 7)" fill="${INK}" opacity=".16">${helt}</g>${gjemt ? strek(tomme) + farge(tomme) + gul(tom) + pynt(tom) : ""}${strek(helt)}${farge(helt)}${F.map(gul).join("")}${gjemt ? "" : gul(tom)}<path d="${knoker}" fill="none" stroke="${FURE}" stroke-width="1.700" stroke-linecap="round" opacity=".7"/>${(gjemt ? F : [tom, ...F]).map(pynt).join("")}${ermet}</g>`;
+  }
+  return { INK, SW, dyr, kropp, svg, FUGL, BJORN, klistremerke, gammelt, medalje, stjerne, LAAS, nest, forside, hand, hud: { HUD, HUD2, FURE, ERME }, DYR, HATT, TING, antallMerker: 208 };
 })();
