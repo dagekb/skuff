@@ -19,7 +19,7 @@ const grader = g => (n, r) => r.av(g[n - 1])(r, n);                             
 const KORT = Object.entries({ "I am": "I'm", "you are": "you're", "we are": "we're", "they are": "they're", "he is": "he's", "she is": "she's", "it is": "it's", "that is": "that's", "there is": "there's", "what is": "what's", "where is": "where's", "who is": "who's", "I will": "I'll", "you will": "you'll", "he will": "he'll", "she will": "she'll", "it will": "it'll", "we will": "we'll", "they will": "they'll", "I would": "I'd", "let us": "let's",
   "is not": "isn't", "are not": "aren't", "was not": "wasn't", "were not": "weren't", "do not": "don't", "does not": "doesn't", "did not": "didn't", "cannot": "can't", "can not": "can't", "could not": "couldn't", "should not": "shouldn't", "must not": "mustn't", "will not": "won't", "would not": "wouldn't", "have not": "haven't", "has not": "hasn't", "had not": "hadn't",
   "I have not": "I've not", "I have never": "I've never", "I have already": "I've already", "I have just": "I've just", "I have been": "I've been", "we have been": "we've been", "they have been": "they've been", "she has been": "she's been", "he has been": "he's been", "we have just": "we've just", "they have just": "they've just", "she has just": "she's just", "he has just": "he's just", "it has just": "it's just" });
-const USA = "colour color,favourite favorite,neighbour neighbor,neighbours neighbors,centre center,theatre theater,metres meters,litres liters,grey gray,travelling traveling,travelled traveled,traveller traveler,practise practice,organise organize,organised organized,realise realize,realised realized,recognise recognize,apologise apologize,jewellery jewelry,humour humor,harbour harbor,behaviour behavior,mum mom,mum's mom's,maths math,pyjamas pajamas,learnt learned,dreamt dreamed,burnt burned,spelt spelled,cosy cozy,programme program,towards toward".split(",").map(x => x.split(" "));
+const USA = "colour color,favourite favorite,neighbour neighbor,neighbours neighbors,centre center,theatre theater,metres meters,litres liters,grey gray,travelling traveling,travelled traveled,traveller traveler,practise practice,practised practiced,practises practices,practising practicing,favourites favorites,colours colors,colourful colorful,flavour flavor,neighbourhood neighborhood,theatres theaters,OK okay,organise organize,organised organized,realise realize,realised realized,recognise recognize,apologise apologize,jewellery jewelry,humour humor,harbour harbor,behaviour behavior,mum mom,mum's mom's,maths math,pyjamas pajamas,learnt learned,dreamt dreamed,burnt burned,spelt spelled,cosy cozy,programme program,towards toward".split(",").map(x => x.split(" "));
 const bytt = (s, a, b, mer = "") => { const re = new RegExp("(^|[^A-Za-z'])" + a.replace(/'/g, "['’]") + "(?![A-Za-z'’])" + mer, "gi"); return s.replace(re, (m, f) => f + (/[A-Z]/.test(m.slice(f.length)[0]) && !/^I\b/.test(b) ? stor(b) : b)); };
 // Alle måtene et svar kan skrives på. «Yes, I am.» kortes ikke: kortformen må ha noe etter seg.
 const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0; i < ut.length && ut.length < 60; i++) { const s = ut[i], nye = []; KORT.forEach(([a, b]) => { nye.push(bytt(s, a, b, /not$|cannot/.test(a) ? "" : "(?= [A-Za-z])")); if (!/n't$/.test(b) || !new RegExp("^" + b, "i").test(s)) nye.push(bytt(s, b, a)); }); USA.forEach(([a, b]) => { nye.push(bytt(s, a, b), bytt(s, b, a)); }); nye.forEach(x => { if (x !== s && !ut.includes(x)) ut.push(x); }); } return ut; };
@@ -27,25 +27,29 @@ const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0
 /* ---------- Oppgaver ---------- */
 const V = (sp, svar, feil, losning, mer) => ({ type: "valg", sp, svar, feil, losning, ...mer });
 const FV = (sp, riktige, feil, losning, mer) => ({ type: "flervalg", sp, riktige, feil, losning, ...mer });
-const TE = (sp, svar, losning, mer) => ({ type: "tekst", sp, svar: godta(svar), losning, ...mer });
+// Komma teller ikke der oppgaven handler om noe annet: med og uten, også etter «Today», «In the summer» og liknende
+const komma = l => [...new Set(l.flatMap(s => [s, s.replace(/,/g, ""), s.replace(/^((?:Today|Yesterday|Tomorrow|Now|Maybe|Sometimes|Usually|Suddenly|Then|(?:This|One) (?:day|morning|evening|week|summer)|(?:In|On|At|After|Before|Last|Next|Every) (?:[A-Z][a-z]+|[a-z]+(?: [a-z]+){0,3}?))) (?=(?:I|you|he|she|it|we|they|my|his|her|our|the|there|[A-Z][a-z]+)\b)/, "$1, ")]))];
+const TE = (sp, svar, losning, mer) => ({ type: "tekst", sp, svar: mer && mer.noye ? godta(svar) : komma(godta(svar)), losning, ...mer });
 const FY = (sp, tekst, losning, mer) => ({ type: "fyll", sp, tekst, losning, ...EN, ...mer });
 const RE = (sp, svar, losning, mer) => ({ type: "rekke", sp, svar, losning, ...mer });
 const PA = (sp, par, losning, mer) => ({ type: "par", sp, par, losning, ...mer });
 const SO = (sp, kurver, ting, losning, mer) => ({ type: "sorter", sp, kurver, ting, losning, ...mer });
 const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });                     // «Hør»-knapp, og teksten for enheter uten stemme
 
-/* ---------- Setningsbank ----------  «She [plays|play] chess.|s3»: første i klammen er riktig. regler[kode] = forklaringen, hint = hjelp som ikke røper svaret */
+/* ---------- Setningsbank ----------  «She [plays|play] chess.|s3»: første i klammen er riktig. Så kommer koden, norsk (kan sløyfes) og andre riktige ord med / mellom. regler[kode] = forklaringen, hint = hjelp som ikke røper svaret */
 const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => s.replace(/\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
-const bank = (tekst, regler, hint) => R(tekst).map(([s, k, no]) => { if (!regler[k]) throw new Error("Mangler regel " + k + " for: " + s); return { s, no, regel: regler[k], hint: hint || "Les hele setningen. Se etter ordene som bestemmer formen." }; });
+const bank = (tekst, regler, hint) => R(tekst).map(([s, k, no, og]) => { if (!regler[k]) throw new Error("Mangler regel " + k + " for: " + s); return { s, no, og: og ? og.split("/") : [], regel: regler[k], hint: hint || "Les hele setningen. Se etter ordene som bestemmer formen." }; });
+// Feil som bare kan rettes på én måte: ikke «She liking pizza» (She is liking) eller «Are they play» (Are they playing)
+const rettbare = x => { const b = rett1(x.s), l = feilene(x.s), g = l.filter(f => !(/ing$/.test(f) && !/ing/.test(b)) && !(/^(am|is|are|am not|isn't|aren't)$/i.test(f) && /^do(es)?(n't)?$/i.test(b))); return g.length ? g : l; };
 const vis = x => [{ t: `<${hel(x.s)}>` + (x.no ? ` (${x.no})` : "") }, { t: x.regel }];
 const B = {   // lager oppgaver av en setningsbank l
   fyll: (l, sp = "Velg det som passer.") => (r, n) => { const x = r.av(vindu(l, n)); return FY(sp, x.s, vis(x), { hint: x.hint, hvis: Object.fromEntries(feilene(x.s).map(f => [f, `Les setningen en gang til med <${f}>. ${x.regel}`])) }); },
   fylle: (l, k = 2, sp = "Fyll ut alle hullene.") => (r, n) => { const v = r.trekk(vindu(l, n), k); return FY(sp, v.map(x => x.s).join("\n"), v.map(x => ({ t: `<${hel(x.s)}> ${x.regel}` }))); },
   velg: (l, sp = "Hvilken setning er riktig?") => (r, n) => { const x = r.av(vindu(l, n)); return V(sp, hel(x.s), feilene(x.s).map(f => medFeil(x.s, f)), vis(x), { ...EN, hint: x.hint }); },
-  rett: (l, sp = "Det er én feil i setningen. Skriv den riktig.") => (r, n) => { const x = r.av(vindu(l, n)), f = r.av(feilene(x.s)); return TE(sp, hel(x.s), [{ t: `Feilen er <${f}>. Det skal være <${rett1(x.s)}>.` }, ...vis(x)], { ...EN, start: medFeil(x.s, f), hint: x.hint }); },
+  rett: (l, sp = "Det er én feil i setningen. Skriv den riktig.") => (r, n) => { const x = r.av(vindu(l, n)), f = r.av(rettbare(x)); return TE(sp, [hel(x.s), ...x.og.map(o => o[0] === "=" ? o.slice(1) : medFeil(x.s, o))], [{ t: `Feilen er <${f}>. Det skal være <${rett1(x.s)}>.` }, ...vis(x)], { ...EN, start: medFeil(x.s, f), hint: x.hint }); },
   finn: (l, sp = "Ett ord er feil. Trykk på det.") => (r, n) => { const ett = f => !/ /.test(f), x = r.av(vindu(l.filter(x => ett(rett1(x.s)) && feilene(x.s).some(ett)), n)), f = r.av(feilene(x.s).filter(ett)); return { type: "merk", sp, tekst: medFeil(x.s, `[${f}]`), ...EN, hint: x.hint, losning: [{ t: `Feilen er <${f}>. Det skal være <${rett1(x.s)}>.` }, ...vis(x)] }; },
   flere: (l, sp = "Hvilke setninger er riktige?") => (r, n) => { const v = r.trekk(vindu(l, n), 5), k = r.hel(2, 3); return FV(sp, v.slice(0, k).map(x => hel(x.s)), v.slice(k).map(x => medFeil(x.s, r.av(feilene(x.s)))), v.slice(k).map(x => ({ t: `Riktig: <${hel(x.s)}> ${x.regel}` })), { ...EN, hint: "Les hver setning sakte. Se på ordet som skifter form." }); },
-  skriv: (l, sp = "Skriv det som mangler.") => (r, n) => { const x = r.av(vindu(l, n)); return TE(`${sp}\n\n<${medFeil(x.s, "____")}>${x.no ? `\n(${x.no})` : ""}`, rett1(x.s), vis(x), { ...EN, hint: x.hint }); }
+  skriv: (l, sp = "Skriv det som mangler.") => (r, n) => { const x = r.av(vindu(l, n)); return TE(`${sp}\n\n<${medFeil(x.s, "____")}>${x.no ? `\n(${x.no})` : ""}`, [rett1(x.s), ...x.og], vis(x), { ...EN, hint: x.hint }); }
 };
 // Setninger som skal bygges: «Maya / usually / walks / to school.|ekstra brikke, ekstra brikke|norsk|annen rekkefølge». kode: forklaringen
 const byggbank = (tekst, forklaring) => R(tekst).map(([s, x, no, ogsaa]) => ({ svar: s.split("/").map(y => y.trim()), ekstra: x ? x.split(",").map(y => y.trim()) : [], no, ogsaa: ogsaa ? ogsaa.split(";").map(y => y.trim()) : undefined, forklaring }));
@@ -71,7 +75,7 @@ const gloser = (o, tekst, grupper = "", ekstra) => {
     skrivDef: (r, n) => { const x = r.av(vindu(O, n)); return TE(`Hvilket ord er dette? ${hintB(x)}\n\n<${stor(x.d)}>`, godtaOrd(x), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: `Det betyr «${x.no}».` }); },
     diktat: (r, n) => { const x = r.av(vindu(O, n)); return TE("Lytt og skriv ordet du hører.", godtaOrd(x), sv(x), { ...EN, ...hor(x.en, `Skriv på engelsk: ${x.no}`), hint: hintB(x) }); },
     sorter: (r, n) => { const g = r.trekk(G, Math.min(G.length, n > 3 ? 3 : 2)), t = r.bland(g.flatMap((q, i) => r.trekk(q.o, g.length > 2 ? 2 : 3).map(w => [w, i]))); return SO("Sorter ordene.", g.map(q => q.navn), t, g.map((q, i) => ({ t: `**${q.navn}:** <${t.filter(z => z[1] === i).map(z => z[0]).join(", ")}>` })), { ...EN, hint: "Si ordet inni deg, og tenk på hva det betyr på norsk." }); },
-    utenfor: (r, n) => { const [a, b] = r.trekk(G, 2), x = r.av(b.o.filter(w => !a.o.includes(w))), l = r.trekk(a.o, 3); return V("Ett ord hører ikke sammen med de andre. Hvilket?", x, l, [{ t: `<${l.join(", ")}> hører til «${a.navn}». <${x}> hører til «${b.navn}».` }], { ...EN, hint: "Tre av ordene kan stå under samme overskrift." }); }
+    utenfor: (r, n) => { const [a, b] = r.trekk(G, 2), x = r.av(b.o.filter(w => !a.o.includes(w))), l = r.trekk(a.o, 3); return V(`Hvilket ord hører **ikke** til «${a.navn}»?`, x, l, [{ t: `<${l.join(", ")}> hører til «${a.navn}». <${x}> hører til «${b.navn}».` }], { ...EN, hint: "Prøv ordene under overskriften, ett for ett." }); }
   };
   if (G.length < 2) f.sorter = f.par(4), f.utenfor = f.engelsk;
   const std = [[f.norsk, f.engelsk, f.hor, f.par(4), ...(O.filter(x => x.b).length > 5 ? [f.bilde] : [])], [f.setning, f.engelsk, f.hor, f.par(5), f.utenfor, f.setning], [f.setning, f.forklaring, f.skriv, f.parDef(3), f.sorter, f.diktat], [f.skrivSetn, f.forklaring, f.setninger(2), f.skriv, f.sorter, f.diktat], [f.skrivDef, f.skrivSetn, f.setninger(3), f.parDef(4), f.skrivDef]];
@@ -169,19 +173,19 @@ beach|strand|We built a sandcastle on the [beach|road|bridge].|the sand next to 
 bridge|bru|We walked over the [bridge|island|corner] to the other side of the river.|something you use to cross a river|🌉
 island|øy|You need a boat to get to the [island|bridge|corner].|land with water all around it|🏝️
 passport|pass|Show your [passport|suitcase|map] when you travel to another country.|a small book that shows who you are when you travel|🛂
-harbour|havn|The boats are waiting in the [harbour|airport|street].|a safe place for boats near land|⚓
+harbour/port|havn|The boats are waiting in the [harbour|airport|street].|a safe place for boats near land|⚓
 platform|perrong|The train to Leeds leaves from [platform|corner|flight] nine.|the place where you wait for a train
-journey|reise|The [journey|luggage|gate] took eight hours, so we were tired.|when you travel from one place to another
-luggage|bagasje|Please don't leave your [luggage|flight|delay] here. Somebody might take it.|all the bags you travel with
+journey/trip|reise|The [journey|luggage|gate] took eight hours, so we were tired.|when you travel from one place to another
+luggage/baggage|bagasje|Please don't leave your [luggage|flight|delay] here. Somebody might take it.|all the bags you travel with
 flight|flytur|Our [flight|harbour|corner] to Dublin takes two hours.|a trip by plane
 abroad|i utlandet|She has never been [abroad|at home|upstairs], so this is her first trip out of Norway.|in or to another country
-delayed|forsinket|The bus is [delayed|early|empty], so we must wait twenty minutes more.|later than it should be
-return ticket/round-trip ticket|tur-returbillett|We are coming back on Sunday, so we need a [return ticket|single ticket|parking ticket].|a ticket for going to a place and coming back
+delayed/late|forsinket|The bus is [delayed|early|empty], so we must wait twenty minutes more.|later than it should be
+return ticket/round-trip ticket/return|tur-returbillett|We are coming back on Sunday, so we need a [return ticket|single ticket|parking ticket].|a ticket for going to a place and coming back
 sightseeing|sightseeing|On the first day we went [sightseeing|sleeping|delaying] and saw the old castle.|visiting famous places in a town
 customs|toll (på grensen)|They opened my bag at [customs|breakfast|the pool] to see what I had brought.|the place where they check what you bring into a country
-book|å bestille (rom, billett)|We must [book|read|lose] a room before the summer, or the hotel will be full.|to order a room or a ticket before you travel
-crowded|full av folk|The beach was so [crowded|empty|quiet] that we couldn't find a place to sit.|full of people
-crossroads/crossing/intersection|veikryss|Turn left at the [crossroads|platform|suitcase], where the two roads meet.|a place where two roads meet
+book/reserve|å bestille (rom, billett)|We must [book|read|lose] a room before the summer, or the hotel will be full.|to order a room or a ticket before you travel
+crowded/full of people|full av folk|The beach was so [crowded|empty|quiet] that we couldn't find a place to sit.|full of people
+crossroads/crossroad/crossing/intersection/junction|veikryss|Turn left at the [crossroads|platform|suitcase], where the two roads meet.|a place where two roads meet
 departure|avgang|The board shows the time of [departure|delay|arrival]: our plane leaves at 8.15.|when a plane, train or bus leaves
 arrival|ankomst|Her time of [arrival|departure|luggage] is 9.30. We will meet her at the airport then.|when a plane, train or bus comes in
 guest house/guesthouse|pensjonat|We stayed in a small [guest house|harbour|airport] with only five rooms.|a small, cheap hotel in someone's house
@@ -195,18 +199,18 @@ Ting du kan reise med|train, plane, boat, bus, bike
 const VAER = bank(`
 It is [raining|rain|rainy] a lot today.|ing
 The wind is very [strong|heavy|hard] tonight.|vind
-We had [heavy|strong|hard] rain all day.|regn
+We had [heavy|strong|big] rain all day.|regn
 It was a [windy|wind|winding] day, so we flew our kites.|y
 There was thick [fog|foggy|frog] in the valley.|s
 It's minus ten [degrees|grades|gradings] outside.|grad
 The sun [rises|raises|goes up on] in the east.|sol
 We could see [lightning|lightening|lighting] in the sky.|lyn
-The [thunder|tornado|under] was so loud that the dog hid under the bed.|tor
-How is the [weather|whether|water] today?|vaer
-It's [getting|going|coming] dark. Let's go home.|blir
-The leaves [fall|fell|fallen] from the trees every autumn.|fall
+The [thunder|lightning|thunders] was so loud that the dog hid under the bed.|tor
+How is the [weather|whether|wether] today?|vaer
+It's [getting|coming|doing] dark. Let's go home.|blir
+The leaves [fall|falls|falling] from the trees every autumn.|fall
 The river was [frozen|freezing in|froze] all winter, so we could skate on it.|is
-`, { ing: "Det som skjer nå: <it is raining>. <Rainy> beskriver: <a rainy day>.", vind: "Vind er <strong>: <a strong wind>.", regn: "Regn er «tungt» på engelsk: <heavy rain>.", y: "Adjektiv om vær slutter ofte på <-y>: <sun – sunny, wind – windy>.", s: "Her trengs et substantiv: <fog>. <Foggy> er adjektivet, og <frog> er en frosk.", grad: "Grader er <degrees>. <Grades> er karakterer på skolen.", sol: "Sola står opp: <the sun rises>, og går ned: <the sun sets>.", lyn: "Lyn er <lightning>. Tenk på <light>, men uten e.", tor: "Torden er <thunder>. Det er det du hører. Lynet er det du ser.", vaer: "Vær er <weather>. <Whether> betyr «om».", blir: "«Det blir mørkt» er <it's getting dark>.", fall: "Det skjer hver høst, så vi bruker nåtid: <fall>.", is: "Frosset til is er <frozen>." }, "Hvilken form trenger setningen, og hvilke ord hører fast sammen?");
+`, { ing: "Det som skjer nå: <it is raining>. <Rainy> beskriver: <a rainy day>.", vind: "Vind er <strong>: <a strong wind>.", regn: "Regn er «tungt» på engelsk: <heavy rain>.", y: "Adjektiv om vær slutter ofte på <-y>: <sun – sunny, wind – windy>.", s: "Her trengs et substantiv: <fog>. <Foggy> er adjektivet, og <frog> er en frosk.", grad: "Grader er <degrees>. <Grades> er karakterer på skolen.", sol: "Sola står opp: <the sun rises>, og går ned: <the sun sets>.", lyn: "Lyn er <lightning>. Tenk på <light>, men uten e.", tor: "Torden er <thunder>. Det er det du hører. Lynet er det du ser.", vaer: "Vær er <weather>. <Whether> betyr «om».", blir: "«Det blir mørkt» er <it's getting dark>.", fall: "Flere blader: <the leaves fall>, uten <-s>. Ett blad: <the leaf falls>.", is: "Frosset til is er <frozen>." }, "Hvilken form trenger setningen, og hvilke ord hører fast sammen?");
 gloser({
   ...T6, id: "e6-natur", kap: "Ord for verden", navn: "Nature and weather", ikon: "🌲", om: "Landskap, dyr og vær.",
   forklar: () => [
@@ -233,32 +237,32 @@ valley|dal|The village lies in a [valley|branch|cave] between two mountains.|low
 waterfall|foss|The [waterfall|desert|seed] is so loud that we can't hear each other.|water that falls down from a high place
 branch|grein|The bird sat on a [branch|cave|wave] high up in the tree.|a part of a tree that leaves grow on
 cave|hule|It was dark and cold inside the [cave|cloud|branch].|a big hole in a mountain or under the ground
-wild|vill|There are no [wild|tame|wet] elephants in Norway.|living in nature, not with people
+wild|vill|The horses on the island are [wild|tame|wooden]. Nobody owns them.|living in nature, not with people
 thunder|torden|First we saw the lightning, and then we heard the [thunder|snow|fog].|the loud sound after lightning
 flood|flom|After five days of heavy rain, there was a [flood|desert|seed] in the town.|when water covers land that is usually dry
-soil|jord (til å dyrke i)|Plants need water, light and good [soil|sand castles|thunder].|the top part of the ground, where plants grow
+soil/earth|jord (til å dyrke i)|Plants need water, light and good [soil|sand castles|thunder].|the top part of the ground, where plants grow
 wildlife|dyre- og planteliv|Don't leave rubbish on the beach. It is dangerous for the [wildlife|weather|waves].|animals and plants that live in nature
 protect|å beskytte|We must [protect|hunt|forget] the bees, because plants need them.|to keep someone or something safe
-endangered|truet (av utryddelse)|There are few of these animals left. They are [endangered|dangerous|tame].|in danger of disappearing from the earth
+endangered/threatened|truet (av utryddelse)|There are few of these animals left. They are [endangered|dangerous|tame].|in danger of disappearing from the earth
 `, `
 Dyr|bear, wolf, owl, squirrel, bee
 Vann i naturen|river, lake, waterfall, sea, pond
-Vær|storm, thunder, fog, rain, snow
-Landskap|mountain, valley, desert, hill, cave
+Vær|storm, thunder, fog, wind, lightning
+Steder på land|mountain, valley, desert, hill, cave
 `, [B.fyll(VAER), B.velg(VAER), B.rett(VAER)]);
 
 /* ---------- Kropp og helse ---------- */
 const HELSE = bank(`
 I [have a|am|got] headache.|have
 She [has|is|gets] a fever, so she must stay in bed.|have
-My foot [hurts|is hurt|hurting].|hurt
+My foot [hurts|hurtes|hurting].|hurt
 He [broke|broken|break] his arm last week.|broke
-You [should|must to|shall] drink more water.|should
-What's the [matter|wrong|problem with]?|matter
-I [feel|feel me|am feeling me] sick.|feel
+You [should|must to|shall] drink more water.|should||must/need to
+What's [the matter|the wrong|the problem with]?|matter||wrong/the problem/up
+I [feel|feel me|am feeling me] sick.|feel||am feeling
 Wash your [hands|hand's|handes] before you eat.|kropp
 She [brushes her|brushes the|brushes] teeth twice a day.|kropp
-I hope you get [well|good|fine] soon!|well
+I hope you get [well|good|fine] soon!|well||better
 He has a [cold|colds|coldness], so his nose is running.|cold
 You look tired. You should [go to bed|go to the bed|lie you] early tonight.|bed
 I [cut|cutted|have cut me] my finger yesterday.|cut
@@ -292,12 +296,12 @@ skin|hud|Use sun cream to protect your [skin|heart|bones].|it covers the outside
 sore throat|sår hals|I can't sing today, because I have a [sore throat|sore toe|broken arm].|when it hurts to swallow
 dizzy|svimmel|I turned round and round until I felt [dizzy|healthy|hungry].|feeling that everything is moving around you
 sleep|søvn|Children your age need about ten hours of [sleep|exercise|medicine] every night.|what your body does at night
-exercise|mosjon, trening|Dancing is good [exercise|medicine|sleep]. It makes your heart stronger.|when you move your body to be strong and healthy
+exercise/training|mosjon, trening|Dancing is good [exercise|medicine|sleep]. It makes your heart stronger.|when you move your body to be strong and healthy
 breathe|å puste|Close your eyes and [breathe|cough|sneeze] slowly in and out.|to take air in and let it out
 appointment|time (hos lege, tannlege)|I have an [appointment|exercise|ambulance] with the dentist at two o'clock.|a time you have agreed to meet a doctor or a dentist
-recover|å bli frisk igjen|It took him two weeks to [recover|cough|breathe] after the operation.|to get well again
+recover/get well/get better|å bli frisk igjen|It took him two weeks to [recover|cough|breathe] after the operation.|to get well again
 `, `
-Inni kroppen|heart, bone, muscle, stomach, brain
+Inni kroppen|heart, stomach, brain, lungs
 På armen eller hånda|elbow, thumb, finger, wrist
 Tegn på at du er syk|fever, cough, headache, sore throat
 Bra for helsa|sleep, exercise, vegetables, fresh air
@@ -305,17 +309,17 @@ Bra for helsa|sleep, exercise, vegetables, fresh air
 
 /* ---------- Spill, teknologi og musikk ---------- */
 const TEKNO = bank(`
-[Turn off|Shut|Close down of] the light, please.|turn
-Please [turn on|open|put up] the TV. The match starts now.|turn
+[Turn off|Shut|Close down of] the light, please.|turn||Switch off
+Please [turn on|open|put up] the TV. The match starts now.|turn||switch on/put on
 Can you turn the music [down|under|low]? It's too loud.|down
 I spend an hour [on|by|in] my computer every day.|on
 She [takes|does|makes] a lot of photos with her phone.|take
 Did you [log in|log inn|login in] with the right password?|log
-I'll send you a message [on|by the|at] my phone.|on
+I'll send you a message [on|by the|at] my phone.|on||from/with
 We [play|are gaming with|do] this game online with our cousins.|play
 Don't [share|part|divide] your password with anyone.|share
 My phone is dead. I need to [charge|load|fill] it.|charge
-He [practises|trains on|exercises] the drums every day.|pract
+He [practises|trains on|exercises] the drums every day.|pract||plays
 This song [was written|has written|wrote] in 1965.|pass
 I [made|did|took] a mistake in the last level.|make
 Save your work, or you will [lose|loose|miss] it.|lose
@@ -325,7 +329,7 @@ gloser({
   forklar: () => [
     { t: "Strøm skrus **på og av**, men dører **åpnes og lukkes**. På engelsk må du skille mellom dem.", f: spalter([["turn on / off", "bla", ["<the light>", "<the TV>", "<your phone>"]], ["open / close", "gronn", ["<the door>", "<the app>", "<your book>"]]]) },
     { t: "Noen verb hører fast til bestemte ord. Lær dem sammen.", f: tab([["Norsk", "Engelsk"], ["ta et bilde", "<take a photo>"], ["gjøre en feil", "<make a mistake>"], ["øve på piano", "<practise the piano>"], ["lade telefonen", "<charge the phone>"]]) },
-    { t: "**Trygt på nett:** Et passord er som en tannbørste. Du deler det ikke med noen, og du bytter det av og til.", f: prat("Player77: What's your password? I can give you free coins!\nNora: No way. I never share my password.") },
+    { t: "**Trygt på nett:** Et passord er som en tannbørste. Du deler det ikke med noen, og du bytter det hvis andre har fått tak i det.", f: prat("Player77: What's your password? I can give you free coins!\nNora: No way. I never share my password.") },
     { t: "**Vanlig feil:** <Lose> (miste, tape) har én o. <Loose> (løs) har to.", f: feilrett([["Don't loose the game!", "Don't lose the game!"]]) }
   ]
 }, `
@@ -343,7 +347,7 @@ singer|sanger|The [singer|gamer|printer] has a beautiful voice.|a person who sin
 loud|høy (lyd)|The music is too [loud|quiet|slow]. Turn it down!|with a lot of sound
 charger|lader|My phone is almost dead. Where is the [charger|password|file]?|you use it to give your phone power
 download|å laste ned|You can [download|print|sing] the game to your phone for free.|to move something from the internet to your phone or computer
-search|å søke|You can [search|charge|clap] for the answer on the internet.|to look for something
+search/look|å søke|You can [search|charge|clap] for the answer on the internet.|to look for something
 upload|å laste opp|Ask your friends before you [upload|download|delete] a photo of them.|to put something from your computer on the internet
 file|fil|Save the [file|singer|level] in the right folder.|a document or a picture on a computer
 delete|å slette|I will [delete|save|send] the photo, because it is terrible.|to take something away so it is gone
@@ -351,10 +355,10 @@ update|oppdatering|There is a new [update|player|singer] of the app. It fixes so
 connection|tilkobling|I can't open the page. The internet [connection|update|keyboard] is too slow.|what links your computer to the internet
 lyrics|sangtekst|I know the melody, but not the [lyrics|headphones|instruments].|the words of a song
 record|å spille inn, ta opp|The band wants to [record|delete|charge] a new song next week.|to save sound or video so you can play it later
-fake|falsk|That photo is [fake|true|loud]. Nobody can jump over a house.|not real, made to trick you
-track|spor, låt|The last [track|charger|level] on the album is the best one.|one song or piece of music on an album
+fake/false|falsk|That photo is [fake|true|loud]. Nobody can jump over a house.|not real, made to trick you
+track/song|spor, låt|The last [track|charger|level] on the album is the best one.|one song or piece of music on an album
 `, `
-Ting på pulten|keyboard, mouse, screen, printer, headphones
+Ting på pulten|keyboard, mouse, screen, printer
 Dette kan du gjøre med en fil|save, delete, upload, download, share
 Musikk|singer, lyrics, concert, melody, drums
 `, [B.fyll(TEKNO), B.velg(TEKNO), B.rett(TEKNO)]);
@@ -394,7 +398,7 @@ const FA = {
   setn: (r, n) => { const x = r.av(vindu(FAM, n)); return FY("Hvilket ord i familien passer?", x.s, [{ t: `<${x.w}> (${x.no}) kommer av <${x.a}>.` }, { t: END[x.k] }], { hint: "Trenger setningen en person, en egenskap eller det motsatte?" }); },
   setn2: (r, n) => { const l = r.trekk(vindu(FAM, n), n > 4 ? 3 : 2); return FY("Fyll ut alle hullene.", l.map(x => x.s).join("\n"), l.map(x => ({ t: `<${x.w}> (${x.no}). ${END[x.k]}` }))); },
   betyr: (r, n) => { const x = r.av(vindu(FAM, n)); return V(`Du vet kanskje hva <${x.a}> betyr. Hva betyr da <${x.w}>?`, x.no, andre(r, FAM.map(y => y.no), x.no), [{ t: `<${x.w}> = ${x.no}` }, { t: END[x.k] }], { hint: "Del ordet i biter: Hva er grunnordet, og hva er lagt til?" }); },
-  lag: (r, n) => { const x = r.av(vindu(FAM, n)), sp = { er: "personen som gjør dette", un: "det motsatte av", im: "det motsatte av", ful: "ordet med <-ful> av", less: "ordet med <-less> av" }[x.k]; return TE(`Skriv ${sp}${x.k === "er" ? "" : ""}: <${x.a}>${n < 5 ? `\n(${x.no})` : ""}`, x.w, [{ t: `<${x.w}> (${x.no})` }, { t: END[x.k] }], { ...EN, hint: n < 5 ? `Se på <${x.a}>. Hva legger du til foran eller bak?` : `Det betyr «${x.no}».` }); },
+  lag: (r, n) => { const x = r.av(vindu(FAM, n)), sp = { er: "personen som gjør dette", un: "det motsatte (legg til noe foran)", im: "det motsatte (legg til noe foran)", ful: "ordet med <-ful> av", less: "ordet med <-less> av" }[x.k]; return TE(`Skriv ${sp}: <${x.a}>${n < 5 ? `\n(${x.no})` : ""}`, x.w, [{ t: `<${x.w}> (${x.no})` }, { t: END[x.k] }], { ...EN, hint: n < 5 ? `Se på <${x.a}>. Hva legger du til foran eller bak?` : `Det betyr «${x.no}».` }); },
   mots: (r, n) => { const l = r.trekk(FAMV, 6), a = l.filter(x => x[1] === "un"), b = l.filter(x => x[1] === "im"); if (!a.length || !b.length) return FA.mots(r, n); return SO("Hvordan lager vi det motsatte av ordene?", ["un-", "im-"], l.map(([w, k]) => [w, k === "un" ? 0 : 1]), [{ t: `<${a.map(x => "un" + x[0]).join(", ")}> og <${b.map(x => "im" + x[0]).join(", ")}>.` }, { t: "<im-> brukes foran ord som begynner på p (og m)." }], { ...EN, hint: "Si ordet med <un-> foran. Er det tungt å si foran p, er det nok <im->." }); },
   slekt: (r, n) => { const x = r.av(EVNE), y = r.trekk(EVNE.filter(z => z !== x), 2); return FV(`Hvilke ord er i familie med <${x.a}>?`, x.o, y.map(z => z.o[0]), [{ t: `Familien til <${x.a}>: <${x.o.join(", ")}>` }], { ...EN, hint: "Let etter grunnordet inni de lange ordene." }); },
   kurv: (r, n) => { const k = r.trekk(["er", "un", "ful", "less"], n > 3 ? 3 : 2), N = { er: "en person", un: "«ikke»", ful: "«full av»", less: "«uten»" }, l = k.flatMap((q, i) => r.trekk(FAM.filter(x => x.k === q), n > 3 ? 2 : 3).map(x => [x.w, i])); return SO("Hva forteller den delen som er lagt til?", k.map(q => N[q]), l, k.map(q => ({ t: END[q] })), { ...EN, hint: "Se på starten og slutten av ordet." }); },
@@ -435,7 +439,7 @@ tell|told|fortalte|She ____ us a funny story.|telled, tolded
 think|thought|tenkte, trodde|I ____ it was Friday, but it was Thursday.|thinked, thoughted
 know|knew|visste|He ____ all the answers in the quiz.|knowed, knewed
 sleep|slept|sov|The baby ____ for ten hours.|sleeped, sleept
-leave|left|dro, forlot|The train ____ at six o'clock sharp.|leaved, lefted
+leave|left|forlot (dro fra)|The train ____ at six o'clock sharp.|leaved, lefted
 lose|lost|tapte, mistet|We ____ the match, but we had fun.|losed, losted
 begin|began|begynte|It ____ to rain when we got there.|beginned, beganned
 fly|flew|fløy|The bird ____ over the house.|flyed, flied
@@ -462,7 +466,7 @@ const UV = {
   par: (r, n) => { const l = r.trekk(vindu(UR, n, 14), n < 3 ? 4 : 5); return PA("Koble verbet til fortidsformen.", l.map(x => [x.v, x.p]), l.map(x => ({ t: `<${x.v} – ${x.p}> (${x.no})` })), { ...EN, hint: "Den første bokstaven er oftest den samme. Si dem høyt." }); },
   betyr: (r, n) => { const x = r.av(vindu(UR, n, 14)); return V(`Hva betyr <${x.p}>?`, x.no, andre(r, UR.map(y => y.no), x.no), [{ t: `<${x.p}> er fortid av <${x.v}>, og betyr «${x.no}».` }], { hint: `Tenk på en setning: <${x.s.replace("____", x.p)}>` }); },
   grunn: (r, n) => { const x = r.av(vindu(UR, n, 14)); return TE(`<${x.s.replace("____", x.p)}>\n\nHva er grunnformen av <${x.p}>?`, [x.v, "to " + x.v], [{ t: `<${x.p}> er fortid av <${x.v}>.` }], { ...EN, hint: "Det er formen du finner i ordboka, og den du bruker etter <did> og <can>." }); },
-  rett: (r, n) => { const x = r.av(vindu(UR, n, 14)), f = r.av([x.f[0], x.f[0], x.v]); return TE("Verbet er feil. Skriv setningen riktig.", x.s.replace("____", x.p), [{ t: `Feilen er <${f}>. <${stor(x.v)}> heter <${x.p}> i fortid.` }, { t: huskUr(x.v) }], { ...EN, start: x.s.replace("____", f), hint: "Verbet er uregelrett." }); },
+  rett: (r, n) => { const x = r.av(vindu(UR, n, 14)), f = r.av([x.f[0], x.f[0], x.v]); return TE("Verbet skal stå i fortid. Skriv setningen riktig.", x.s.replace("____", x.p), [{ t: `Feilen er <${f}>. <${stor(x.v)}> heter <${x.p}> i fortid.` }, { t: huskUr(x.v) }], { ...EN, start: x.s.replace("____", f), hint: "Verbet er uregelrett." }); },
   sorter: (r, n) => { const g = r.trekk(URG, 2), N = { sing: "i blir til a", buy: "-ght", sleep: "kort e og -t", write: "o i fortid", know: "-ew" }, l = g.flatMap((q, i) => r.trekk(q.o, 3).map(w => [w, i])); return SO("Hva skjer med verbet i fortid?", g.map(q => N[q.o[0]]), l, g.map(q => ({ t: q.h })), { ...EN, hint: "Si verbet i fortid høyt." }); },
   regel: (r, n) => { const reg = [["walk", "walked"], ["play", "played"], ["clean", "cleaned"], ["ask", "asked"], ["open", "opened"], ["help", "helped"], ["wait", "waited"], ["laugh", "laughed"], ["climb", "climbed"], ["travel", "travelled"]], a = r.trekk(reg, 3), b = r.trekk(vindu(UR, n, 14), 3); return SO("Regelrett eller uregelrett?", ["får -ed", "uregelrett"], [...a.map(x => [x[0], 0]), ...b.map(x => [x.v, 1])], [{ t: `Med <-ed>: <${a.map(x => x[1]).join(", ")}>.` }, { t: `Uregelrette: ${b.map(x => `<${x.v} – ${x.p}>`).join(", ")}.` }], { ...EN, hint: "Prøv å si dem med <-ed>. Høres det riktig ut?" }); },
   tekst: (r, n) => { const l = r.trekk(vindu(UR, n, 14), 3); return FY("Fyll ut alle hullene med fortid.", l.map(x => x.s.replace("____", `[${x.p}|${x.f[0]}|${x.v}]`)).join("\n"), l.map(x => ({ t: `<${x.v} – ${x.p}>: <${x.s.replace("____", x.p)}>` }))); }
@@ -498,8 +502,8 @@ Why [were|did|was] you late this morning?|was
 Did she [take|took|taken] the bus or the train?|grunn
 How [did you get|did you got|got you] here so fast?|orden
 [Were|Did|Was] there many people at the concert?|was
-Who [won|did win|did won] the race?|who
-What [happened|did happen|did happened] to your arm?|who
+Who [won|did won|win] the race?|who
+What [happened|did happened|happen] to your arm?|who
 `, { grunn: "<Did> viser at det er fortid. Da står hovedverbet i grunnform: <Did you see …?>, <didn't go>.", did: "Spørsmål i fortid lages med <did>, samme form for alle personer.", was: "Med <was/were> trenger vi ikke <did>. Verbet bytter bare plass: <Was she …?>", orden: "Spørreord + <did> + hvem + verb i grunnform.", who: "Spør vi etter **hvem eller hva som gjorde det**, trenger vi ikke <did>: <Who won?>" }, "Hvem viser at det er fortid? Bare ett verb kan gjøre den jobben.");
 const DB = byggbank(`
 Did / you / sleep / well?|slept, Do|Sov du godt?
@@ -514,7 +518,7 @@ Why / did / she / leave / the party / so early?|left, does|Hvorfor dro hun så t
 How many books / did / you / read / last summer?|do, readed|Hvor mange bøker leste du i fjor sommer?
 `, "<Did> tar over fortiden. Hovedverbet står i grunnform.");
 const ID = {
-  sporre: (r, n) => { const x = r.av(vindu(UR.filter(y => !/"|, but|__ (a dog|home)/.test(y.s) && /^(We|He|They|She|I) /.test(y.s) && y.v !== "hide"), n, 9)), sub = x.s.split(" ")[0], hale = x.s.slice(sub.length + 6).replace(/[.!]$/, ""), q = sub === "I" ? "you" : liten(sub), h = sub === "I" ? hale.replace(/\bmy\b/g, "your").replace(/\bI\b/g, "you") : hale; return TE(`Lag et ja/nei-spørsmål av setningen.\n\n<${x.s.replace("____", x.p)}>${sub === "I" ? `\nBegynn slik: <Did you …>` : ""}`, `Did ${q} ${x.v} ${h}?`, [{ t: `<Did ${q} ${x.v} ${h}?>` }, { t: `<Did> tar over fortiden, så <${x.p}> blir <${x.v}> igjen.` }], { ...EN, hint: `<Did> + hvem + grunnformen av <${x.p}>.` }); },
+  sporre: (r, n) => { const x = r.av(vindu(UR.filter(y => !/"|, but|__ (a dog|home)/.test(y.s) && /^(We|He|They|She|I) /.test(y.s) && y.v !== "hide"), n, 9)), sub = x.s.split(" ")[0], hale = x.s.slice(sub.length + 6).replace(/[.!]$/, ""), q = sub === "I" ? "you" : liten(sub), h = sub === "I" ? hale.replace(/\bmy\b/g, "your").replace(/\bI\b/g, "you") : hale; return TE(`Lag et ja/nei-spørsmål av setningen.\n\n<${x.s.replace("____", x.p)}>${sub === "I" ? `\nBegynn slik: <Did you …>` : ""}`, [`Did ${q} ${x.v} ${h}?`, `Did ${sub === "We" ? "you" : q} ${x.v} ${h.replace(/\b(me|us)\b/, "you")}?`], [{ t: `<Did ${q} ${x.v} ${h}?>` }, { t: `<Did> tar over fortiden, så <${x.p}> blir <${x.v}> igjen.` }], { ...EN, hint: `<Did> + hvem + grunnformen av <${x.p}>.` }); },
   nekt: (r, n) => { const x = r.av(vindu(UR.filter(y => /^(We|He|They|She|I|Dad|Mum) ____/.test(y.s) && !/, but/.test(y.s) && !["know", "sing"].includes(y.v)), n, 9)); return TE(`Gjør setningen nektende (ikke).\n\n<${x.s.replace("____", x.p)}>`, x.s.replace("____", "didn't " + x.v), [{ t: `<${x.s.replace("____", "didn't " + x.v)}>` }, { t: `<Didn't> viser fortid og «ikke» på én gang. Derfor blir <${x.p}> til <${x.v}>.` }], { ...EN, hint: "<didn't> + grunnformen av verbet." }); },
   svar: (r, n) => { const l = [["Did you like the film?", "Yes, I did.", "Yes, I liked.", "Yes, I was."], ["Did she win?", "No, she didn't.", "No, she wasn't.", "No, she doesn't."], ["Were they at home?", "Yes, they were.", "Yes, they did.", "Yes, they was."], ["Was he angry?", "No, he wasn't.", "No, he didn't.", "No, he weren't."], ["Did the bus come?", "Yes, it did.", "Yes, it came did.", "Yes, it was."], ["Did they see you?", "No, they didn't.", "No, they weren't.", "No, they don't."], ["Was the water cold?", "Yes, it was.", "Yes, it did.", "Yes, it were."], ["Did your brother help you?", "Yes, he did.", "Yes, he was.", "Yes, he does."], ["Were you late?", "No, I wasn't.", "No, I didn't.", "No, I weren't."], ["Did you and Leo take the train?", "Yes, we did.", "Yes, we were.", "Yes, you did."]], x = r.av(vindu(l, n, 6)); return V(`Velg det korte svaret som passer.\n\n<${x[0]}>`, x[1], x.slice(2), [{ t: `<${x[0]} – ${x[1]}>` }, { t: "Svaret bruker det samme hjelpeverbet som spørsmålet." }], { ...EN, hint: "Se på det første ordet i spørsmålet." }); }
 };
@@ -533,22 +537,22 @@ ferdighet({
 const FRAM = bank(`
 I [am going to|going to|am go to] visit my cousin on Saturday.|gt
 We [are going to|is going to|are go to] move to a new house in June.|gt
-Look at those clouds! It [is going to|goes to|go to] rain.|ser
+Look at those clouds! It [is going to|goes to|go to] rain.|ser||will
 She [is going to|are going to|going to] play in the final tomorrow.|gt
 "The phone is ringing!" – "I [will|am|was] get it!"|naa
 I think people [will|are|does] live on Mars one day.|tror
 Don't worry. I [will|am|do] help you.|lov
 They [aren't going to|don't going to|not going to] come to the party.|gtn
-[Are you going to|Do you going to|Will you going to] join the team?|gtsp
+[Are you going to|Do you going to|Will you going to] join the team?|gtsp||Will you
 I'm sure you [will|are|have] win tomorrow!|tror
 We [won't|willn't|don't will] be late. I promise!|wont
 Will he [come|comes|coming] to the match tonight?|grunn
-She has bought the tickets. She [is going to|will to|goes to] fly to Rome in May.|plan
+She has bought the tickets. She [is going to|will to|goes to] fly to Rome in May.|plan||will
 Perhaps it [will|does|is] snow at Christmas.|tror
 What [are you going to|do you going to|you are going to] do this weekend?|gtsp
 "I'm cold." – "Wait, I [will|did|am] close the window."|naa
 In 2100, most cars [will|are|does] probably drive themselves.|tror
-Be careful! You [are going to|will to|go to] fall!|ser
+Be careful! You [are going to|will to|go to] fall!|ser||will
 `, { gt: "En plan: <am/is/are + going to> + verb.", ser: "Du **ser** at det er i ferd med å skje: <is going to>.", naa: "Du bestemmer deg akkurat nå: <will>.", tror: "Noe du tror eller spår: <will> (ofte etter <I think, I'm sure, perhaps, probably>).", lov: "Et løfte: <I will …>.", gtn: "Ikke en plan: <am/is/are + not going to>.", gtsp: "Spørsmål om planer: <Are you going to …?> Verbet <be> kommer først.", wont: "<will not> blir <won't>.", grunn: "Etter <will> står verbet i grunnform, uten s: <he will come>.", plan: "Hun har alt bestemt seg og kjøpt billett: en plan, altså <is going to>." }, "Er det en plan, noe du ser, noe du tror, eller noe du bestemmer akkurat nå?");
 const FRB = byggbank(`
 We / are going to / play / tennis / tomorrow.|will to, playing|Vi skal spille tennis i morgen.
@@ -567,7 +571,7 @@ const FRN = ["en plan", "vi ser at det snart skjer", "bestemmes akkurat nå", "n
 const FU = {
   hva: (r, n) => { const x = r.av(vindu(FV6, n, 9)); return V(`Hva forteller setningen?\n\n<${x[0]}>`, FRN[+x[1]], FRN.filter((_, i) => i !== +x[1]), [{ t: ["En plan man har lagt på forhånd: <going to>.", "Vi ser tegn på at det skjer: <going to>.", "Man bestemmer seg der og da: <will>.", "Noe vi tror: <will>."][+x[1]] }], { hint: "Har noen planlagt det på forhånd? Kan du se det? Eller er det en tanke?" }); },
   sorter: (r, n) => { const k = r.trekk([0, 1, 2, 3], 2), l = k.flatMap((g, i) => r.trekk(FV6.filter(x => +x[1] === g), 3).map(x => [x[0], i])); return SO("Sorter setningene.", k.map(g => FRN[g]), l, k.map((g, i) => ({ t: `**${stor(FRN[g])}:** <${l.filter(x => x[1] === i).map(x => x[0]).join(" ")}>` })), { ...EN, hint: "Se etter ord som <Look out>, <I think> og tidspunkter." }); },
-  be: (r, n) => { const q = r.av(R(`I|am\nYou|are\nWe|are\nThey|are\nHe|is\nShe|is\nMy friends|are\nOmar|is\nMei and Leo|are\nThe train|is`)), h = q[0] === "The train" ? "stop here" : r.av(["watch a film tonight", "bake bread tomorrow", "learn the drums", "travel to Wales in May", "clean the kitchen", "play in the match on Sunday"]); return r.sjanse(.5) ? FY("<Am>, <is> eller <are>?", `${q[0]} [${q[1]}|${["am", "is", "are"].filter(x => x !== q[1]).join("|")}] going to ${h}.`, [{ t: `<${q[0]} ${q[1]} going to ${h}.>` }], { hint: "Det samme som ellers: <I am, he is, they are>." }) : TE(`Skriv det som mangler: to ord.\n\n<${q[0]} ____ to ${h}.>`, `${q[1]} going`, [{ t: `<${q[0]} ${q[1]} going to ${h}.>` }], { ...EN, hint: "<am, is> eller <are>, og så …" }); }
+  be: (r, n) => { const q = r.av(R(`I|am\nYou|are\nWe|are\nThey|are\nHe|is\nShe|is\nMy friends|are\nOmar|is\nMei and Leo|are\nThe train|is`)), h = q[0] === "The train" ? "stop here" : r.av(["watch a film tonight", "bake bread tomorrow", "learn the drums", "travel to Wales in May", "clean the kitchen", "play in the match on Sunday"]); return r.sjanse(.5) ? FY("<Am>, <is> eller <are>?", `${q[0]} [${q[1]}|${["am", "is", "are"].filter(x => x !== q[1]).join("|")}] going to ${h}.`, [{ t: `<${q[0]} ${q[1]} going to ${h}.>` }], { hint: "Det samme som ellers: <I am, he is, they are>." }) : TE(`Det er en plan. Skriv de to ordene som mangler.\n\n<${q[0]} ____ to ${h}.>`, `${q[1]} going`, [{ t: `<${q[0]} ${q[1]} going to ${h}.>` }], { ...EN, hint: "<am, is> eller <are>, og så …" }); }
 };
 ferdighet({
   ...T6, id: "e6-framtid", kap: "Verb og tid", navn: "Going to and will", ikon: "⏩", om: "Planer, løfter og det du tror vil skje.",
@@ -575,7 +579,7 @@ ferdighet({
     { t: "Engelsk har to vanlige måter å snakke om framtiden på. <Going to> er for **planer**, og for det du **ser** er på vei.", f: tidslinje([[25, "now", "bla"], [85, "I'm going to play", "gronn"]], { naa: 25, lapp: "" }) },
     { t: "<Will> bruker du når du **bestemmer deg nå**, **lover** noe eller **tror** noe.", f: prat("Leo: Oh no, I forgot my lunch!\nAisha: Don't worry. I'll share mine with you.") },
     { t: "<Going to> trenger alltid <am, is> eller <are>. <Will> er likt for alle, og verbet etter står i grunnform.", f: tab([["<going to>", "<will>"], ["<I am going to win.>", "<I will win.>"], ["<She is going to win.>", "<She will win.>"], ["<They are going to win.>", "<They will win.>"]]) },
-    { t: "**Vanlig feil:** <Will> og «vil» er falske venner! «Jeg vil ha is» er <I want ice cream>.", f: feilrett([["I will have an ice cream now! (= jeg har lyst på)", "I want an ice cream!"], ["We going to play.", "We are going to play."]]) }
+    { t: "**Vanlig feil:** <Will> og «vil» er falske venner! Har du **lyst på** noe, bruker du <want>: «Jeg vil ha en hund» er <I want a dog>.", f: feilrett([["I will have a dog! It's my biggest wish.", "I want a dog! It's my biggest wish."], ["We going to play.", "We are going to play."]]) }
   ],
   oppgave: grader([[FU.be, B.fyll(FRAM), byggSetn(FRB), FU.be], [FU.be, B.fyll(FRAM), byggSetn(FRB), FU.hva, B.velg(FRAM)], [FU.hva, B.fyll(FRAM), byggSetn(FRB), B.velg(FRAM), B.finn(FRAM)], [FU.sorter, B.rett(FRAM), byggSetn(FRB), B.flere(FRAM), FU.hva], [B.rett(FRAM), B.fylle(FRAM, 3), FU.sorter, B.flere(FRAM), B.velg(FRAM)]])
 });
@@ -587,17 +591,17 @@ She [can|cans|can to] run very fast.|form
 You [must|musts|must to] wear a helmet when you climb here.|form
 [Can|Are|Cans] you swim?|sp
 You [shouldn't|don't should|shouldn't to] eat so much sugar.|nei
-[May|Am|Will to] I use your phone, please?|lov
+[May|Am|Will to] I use your phone, please?|lov||Can/Could
 When I was five, I [couldn't|can't|couldn't to] swim.|could
-You [mustn't|don't must|must not to] touch the painting. It is not allowed!|mustnt
-You [don't have to|mustn't|haven't to] come if you are tired.|dht
+You [mustn't|don't must|must not to] touch the painting. It is not allowed!|mustnt||can't/shouldn't
+You [don't have to|mustn't|haven't to] come, but you can if you like.|dht||don't need to/needn't
 We [had to|must to|haved to] walk home, because there was no bus.|hadto
 It [might|mights|might to] rain later. Take a jacket.|might
-He [has to|have to|must to] get up at five every day.|hasto
-[Could|Are|Should to] you help me with this, please?|lov
-You [should|must to|ought] see a doctor about that cough.|rad
-[Shall|Does|Are] we go to the beach?|shall
-She [might|musts|can to] be ill. She isn't here today.|might
+He [has to|have to|must to] get up at five every day.|hasto||must
+[Could|Are|Should to] you help me with this, please?|lov||Can/Would/Will
+You [should|must to|ought] see a doctor about that cough.|rad||must/ought to
+[Shall|Does|Are] we go to the beach?|shall||Should/Can
+She [might|musts|can to] be ill. She isn't here today.|might||must/may/could/can
 Pupils [don't have to|mustn't|not have to] wear a uniform in Norway. They can choose.|dht
 You [mustn't|don't have to|haven't to] open the door while the train is moving. It's dangerous!|mustnt
 `, { form: "Hjelpeverb er like for alle personer: ingen <-s>, og ingen <to> etter.", sp: "I spørsmål kommer hjelpeverbet først: <Can you …?>", nei: "Nekting: <shouldn't, can't, mustn't>. Ingen <don't> foran.", lov: "Å spørre om lov eller hjelp: <Can I …?>, <May I …?>, <Could you …?>", could: "<Can> i fortid er <could>.", mustnt: "<Mustn't> betyr at det er **forbudt**.", dht: "<Don't have to> betyr at du **slipper**. Du kan, hvis du vil.", hadto: "<Must> har ingen fortid. Da bruker vi <had to>.", might: "<Might> betyr «kanskje»: Det er mulig, men ikke sikkert.", hasto: "<Has to> med <he, she, it>: «må».", rad: "Et råd: <should>.", shall: "<Shall we …?> er et forslag: «Skal vi …?»" }, "Er det noe man kan, må, bør, får lov til eller kanskje gjør?");
@@ -608,7 +612,7 @@ const MO = {
   skilt: (r, n) => { const x = r.av(SKILTM); return V("Hva forteller skiltet?", x[1], [x[2], x[3]], [{ t: `<${x[1]}> ${x[4]}` }], { ...EN, fig: F.emoji(x[0], 1), hint: "Er det forbudt, lov eller et råd?" }); },
   raad: (r, n) => { const l = R(`I'm so tired.|You should go to bed early.\nMy tooth hurts.|You should see a dentist.\nI'm thirsty.|You should drink some water.\nI can't find my phone.|You should look in your bag.\nI have a test tomorrow.|You should read through your notes.\nI broke my friend's pen.|You should say sorry.\nIt's very cold outside.|You should put on a hat.\nThe music is too loud.|You should turn it down.\nI don't understand this word.|You should use a dictionary.\nMy room is a mess.|You should tidy it.`), v = r.trekk(l, n < 4 ? 3 : 4); return PA("Koble problemet til det beste rådet.", v, v.map(([a, b]) => ({ t: `<${a} – ${b}>` })), { ...EN, hint: "Hva ville hjulpet i hver situasjon?" }); },
   skala: () => RE("Sett setningene fra **svakest** til **sterkest**.", ["You can go.", "You should go.", "You must go."], [{ t: "<can> = du kan hvis du vil, <should> = du bør, <must> = du må." }], { ...EN, hint: "Hvilken gir deg flest valg?" }),
-  sorter: (r, n) => { const a = r.trekk(["You mustn't swim here.", "You can't park in front of the hospital.", "You mustn't feed the birds.", "You mustn't be late for the exam.", "You can't bring food into the library."], 3), b = r.trekk(["You don't have to pay. It's free.", "You don't have to cook. We have pizza.", "We don't have to get up early. It's Sunday.", "You don't have to answer now. Think about it.", "He doesn't have to wear a tie."], 3); return SO("Er det forbudt, eller er det bare ikke nødvendig?", ["forbudt", "ikke nødvendig"], [...a.map(x => [x, 0]), ...b.map(x => [x, 1])], [{ t: "<Mustn't> og <can't> på et skilt betyr forbudt." }, { t: "<Don't have to> betyr at du slipper, men du får lov." }], { ...EN, hint: "Kunne du gjort det likevel hvis du ville?" }); }
+  sorter: (r, n) => { const a = r.trekk(["You mustn't swim here.", "You can't park in front of the hospital.", "You mustn't feed the birds.", "You mustn't open this door.", "You can't bring food into the library."], 3), b = r.trekk(["You don't have to pay. It's free.", "You don't have to cook. We have pizza.", "We don't have to get up early. It's Sunday.", "You don't have to answer now. Think about it.", "He doesn't have to wear a tie."], 3); return SO("Er det forbudt, eller er det bare ikke nødvendig?", ["forbudt", "ikke nødvendig"], [...a.map(x => [x, 0]), ...b.map(x => [x, 1])], [{ t: "<Mustn't> og <can't> på et skilt betyr forbudt." }, { t: "<Don't have to> betyr at du slipper, men du får lov." }], { ...EN, hint: "Kunne du gjort det likevel hvis du ville?" }); }
 };
 ferdighet({
   ...T6, id: "e6-modal", kap: "Verb og tid", navn: "Can, must, should, might", ikon: "🚦", om: "Regler, råd, lov og kanskje.",
@@ -646,7 +650,7 @@ I am as tall [as|than|like] my mum.|as
 Mount Everest is the [highest|higher|most high] mountain in the world.|s
 My sister is [funnier|funnyer|funniest] than me.|k
 Maths is not as difficult [as|than|like] I thought.|as
-Which is [bigger|biggest|more big], an elephant or a whale?|k
+Which is [bigger|biger|more big], an elephant or a whale?|k
 Your drawing is [more beautiful|beautifuller|most beautiful] than mine.|m
 This is the [easiest|easyest|easier] question in the test.|s
 `, { k: "Når vi sammenligner **to**, bruker vi <-er> (og <than>).", s: "Den fremste av **alle**: <the> + <-est>.", u: "<Good – better – best> og <bad – worse – worst> er uregelrette.", m: "Lange adjektiv får <more> når vi sammenligner to.", ms: "Lange adjektiv får <the most> når det gjelder alle.", than: "«Enn» er <than>. <Then> betyr «så» eller «da».", as: "«Like … som» er <as … as>." }, "Sammenlignes det to, eller er det den fremste av alle?");
@@ -654,7 +658,7 @@ const TING6 = R(`An elephant|a dog|big;heavy;strong\nA car|a bike|fast;expensive
 const REKORD = R(`cheetah|land animal|fast|Geparden er det raskeste landdyret.\ngiraffe|animal|tall|Sjiraffen er det høyeste dyret i verden.\nblue whale|animal|big|Blåhvalen er det største dyret som finnes.\nPacific|ocean|large|Stillehavet er det største havet.\nMount Everest|mountain|high|Everest er det høyeste fjellet over havet.\nRussia|country|large|Russland er det største landet i areal.\nVatican City|country|small|Vatikanstaten er det minste landet i verden.\nostrich|bird|big|Strutsen er den største fuglen.\nJupiter|planet in our solar system|big|Jupiter er den største planeten i solsystemet.`);
 const superl = a => (ADJ.find(x => x.a === a) || { s: a + "est", k: a + "er" }).s, kompA = a => (ADJ.find(x => x.a === a) || { k: a + "er" }).k;
 const GB = {
-  skriv: (r, n) => { const x = r.av(n < 3 ? ADJ.slice(0, 19) : ADJ), k = r.sjanse(.5); return TE(k ? `Skriv formen som passer.\n\n<${x.a}> → <${x.t === "mer" ? "… than" : "____ than"}> (sammenligner to)` : `Skriv formen som passer.\n\n<${x.a}> → <the ____> (den fremste av alle)`, k ? x.a === "far" ? ["further", "farther"] : x.k : x.a === "far" ? ["furthest", "farthest"] : [x.s, "the " + x.s], [{ t: `<${x.a} – ${x.k} – ${x.s}> (${x.no})` }, { t: ADH[x.t] }], { ...EN, hint: x.a.length > 6 ? "Det er et langt ord. Hva setter vi foran?" : "Se på slutten av ordet: e, y eller kort vokal?" }); },
+  skriv: (r, n) => { const x = r.av(n < 3 ? ADJ.slice(0, 19) : ADJ), k = r.sjanse(.5); return TE(k ? `Skriv formen som passer.\n\n<${x.a}> → <${x.t === "mer" ? "… than" : "____ than"}> (sammenligner to)` : `Skriv formen som passer.\n\n<${x.a}> → <the ____> (den fremste av alle)`, k ? x.a === "far" ? ["further", "farther"] : [x.k, x.k + " than"] : x.a === "far" ? ["furthest", "farthest"] : [x.s, "the " + x.s], [{ t: `<${x.a} – ${x.k} – ${x.s}> (${x.no})` }, { t: ADH[x.t] }], { ...EN, hint: x.a.length > 6 ? "Det er et langt ord. Hva setter vi foran?" : "Se på slutten av ordet: e, y eller kort vokal?" }); },
   velg: (r, n) => { const x = r.av(vindu(ADJ, n, 14)), g = x.t === "mer" ? [x.s, x.a + "er", `more ${x.a}er`] : ["more " + x.a, x.s, x.a + (x.t === "er" ? x.a.slice(-1) : "") + "er"]; return V(`Hva er riktig når du sammenligner to?\n\n<${x.a}>`, x.k, g, [{ t: `<${x.a} – ${x.k} – ${x.s}>` }, { t: ADH[x.t] }], { ...EN, hint: "Kort ord: endelse. Langt ord: <more>. Noen få er uregelrette." }); },
   sorter: (r, n) => { const a = r.trekk(ADJ.filter(x => x.t === "mer"), 3), b = r.trekk(ADJ.filter(x => /^(er|dob|e|y)$/.test(x.t)), 3); return SO("Hva bruker vi når vi sammenligner?", ["-er", "more …"], [...b.map(x => [x.a, 0]), ...a.map(x => [x.a, 1])], [{ t: `<${b.map(x => x.k).join(", ")}>` }, { t: `<${a.map(x => x.k).join(", ")}>` }, { t: "Ord med tre stavelser eller mer får <more>." }], { ...EN, hint: "Klapp stavelsene. Hvor mange er det?" }); },
   to: (r, n) => { const [a, b, l] = r.av(TING6), x = r.av(l.split(";")), k = kompA(x); return TE(`Sammenlign! Bruk ordet <${x}>.\n\n<${a} is ____ ${b}.> (to eller flere ord)`, k + " than", [{ t: `<${a} is ${k} than ${b}.>` }, { t: "Når vi sammenligner to: <-er> eller <more>, og så <than>." }], { ...EN, hint: `Husk ordet for «enn». ${x.length > 6 ? "Langt adjektiv får <more>." : ""}` }); },
@@ -676,32 +680,32 @@ ferdighet({
 
 /* ---------- Mengde: some/any, much/many, a few/a little ---------- */
 const MENGDE = bank(`
-There is [some|any|many] milk in the fridge.|some
-We don't have [any|some|no] bread.|any
-Are there [any|some of|much] apples left?|anysp
-Would you like [some|many|much of] tea?|tilbud
+There is [some|any|many] milk in the fridge.|some||a lot of/lots of
+We [don't have any|don't have some|don't have no] bread.|any||have no
+Are there [any|some of|much] apples left?|anysp||many/some
+Would you like [some|many|much of] tea?|tilbud||any/more/a little
 How [many|much|lot] books do you have?|many
 How [much|many|lot] water do you drink?|much
-There are [many|much|a little] people on the bus.|many
+There are [many|much|a little] people on the bus.|many||a few/a lot of/lots of
 We don't have [much|many|a few] time.|much
-She has [a few|a little|much] friends in Wales.|few
-There is [a little|a few|many] soup left.|little
+She has [a few|a little|much] friends in Wales.|few||many/some/few/a lot of
+There is [a little|a few|many] soup left.|little||some/much/a lot of
 How [much|many|few] is this T-shirt?|pris
 There are too [many|much|lot of] cars in the street.|many
 I drank too [much|many|few] lemonade.|much
-Can I have [some|many|a few] water, please?|tilbud
-There aren't [any|some|no] tickets left.|any
-We need [a lot of|a lot|much of] eggs for this cake.|lot
+Can I have [some|many|a few] water, please?|tilbud||a little
+There [aren't any|aren't some|aren't no] tickets left.|any||are no
+We need [a lot of|a lot|much of] eggs for this cake.|lot||lots of/many
 Is there [anybody|somebody not|nobody not] at home?|noen
 I have [nothing|anything|not nothing] in my bag. It's empty.|noen
 Give me [a few|a little|much] minutes, please.|few
-I didn't say [anything|nothing|something not].|noen
+I [didn't say anything|didn't say nothing|said not anything].|noen||said nothing
 `, { some: "<Some> i vanlige setninger: Det finnes noe.", any: "<Any> når setningen er nektende: <not … any>.", anysp: "<Any> i spørsmål: <Are there any …?>", tilbud: "<Some> når vi tilbyr noe eller ber om noe, også i spørsmål.", many: "<Many> med ting vi kan telle: <many books>.", much: "<Much> med det vi ikke kan telle: <much water, much time>.", pris: "Pris: <How much is it?> Penger teller vi som «mengde».", few: "<A few> med ting vi kan telle.", little: "<A little> med det vi ikke kan telle.", lot: "<A lot of> passer med alt, men husk <of>.", noen: "<Some-> i vanlige setninger, <any-> i spørsmål og etter <not>. <No-> er nektende alene, så aldri to nektinger." }, "Kan du telle det? Og er setningen et spørsmål, nektende eller vanlig?");
 const TELL = [R(`apple|epler\nbook|bøker\nfriend|venner\ncar|biler\negg|egg\nticket|billetter\ncoin|mynter\nidea|ideer\nquestion|spørsmål\ngame|spill`).map(x => x[0] + "s"), ["water", "milk", "money", "time", "bread", "music", "snow", "homework", "sugar", "information"]];
 const ME6 = {
   sorter: (r, n) => { const a = r.trekk(TELL[0], 4), b = r.trekk(TELL[1], 4), k = r.sjanse(.5); return SO(k ? "<How many> eller <how much>?" : "<A few> eller <a little>?", k ? ["How many …?", "How much …?"] : ["a few", "a little"], [...a.map(x => [x, 0]), ...b.map(x => [x, 1])], [{ t: `Kan telles: <${a.join(", ")}>` }, { t: `Kan ikke telles: <${b.join(", ")}>` }, { t: "Penger kan telles i kroner, men selve ordet <money> har ikke flertall." }], { ...EN, hint: "Kan du si «ett, to, tre …» foran ordet?" }); },
   many: (r, n) => { const t = r.sjanse(.5), w = r.av(TELL[t ? 0 : 1]), h = t ? `How [many|much] ${w} do you have?` : `How [much|many] ${w} do you have?`; return FY("<Much> eller <many>?", h, [{ t: `<How ${t ? "many" : "much"} ${w}?> ${t ? "Vi kan telle dem." : `Vi kan ikke telle <${w}>.`}` }], { hint: "Prøv å sette et tall foran ordet." }); },
-  feil: r => { const l = r.trekk([["information", "informations"], ["homework", "homeworks"], ["money", "moneys"], ["furniture", "furnitures"], ["advice", "advices"], ["news", "newses"]], 1)[0]; return V(`Dette ordet kan ikke telles på engelsk. Hvordan er det riktig å skrive <some …>?`, `some ${l[0]}`, [`some ${l[1]}`, `a ${l[0]}`], [{ t: `<${stor(l[0])}> har ikke flertall på engelsk, selv om vi kan telle det på norsk.` }], { ...EN, hint: "Ingen flertalls-s, og ikke <a> foran." }); }
+  feil: r => { const l = r.trekk([["information", "informations"], ["homework", "homeworks"], ["money", "moneys"], ["furniture", "furnitures"], ["advice", "advices"], ["news", "newses"]], 1)[0]; return V(`Dette ordet kan ikke telles på engelsk. Hvordan er det riktig å skrive <some …>?`, `some ${l[0]}`, [`some ${l[1]}`, `a ${l[0]}`], [{ t: `<${stor(l[0])}> har ikke flertall på engelsk, selv om det norske ordet kan ha det.` }], { ...EN, hint: "Ingen flertalls-s, og ikke <a> foran." }); }
 };
 ferdighet({
   ...T6, id: "e6-mengde", kap: "Bygg gode setninger", navn: "Some, any, much, many", ikon: "⚖️", om: "Snakk om hvor mye og hvor mange.",
@@ -718,13 +722,13 @@ ferdighet({
 
 /* ---------- Genitiv ---------- */
 const GEN = bank(`
-This is my [sister's|sisters|sister] bike.|en
+This is my [sister's|sisters|sister] bike.|en||sisters'
 [Leo's|Leos|Leos'] dog is very old.|en
 The [boys'|boys|boyses] changing room is on the left. Twelve boys use it.|fl
 My [parents'|parents|parentses] bedroom is upstairs. Mum and Dad are asleep.|fl
 The [children's|childrens|childrens'] books are over there.|ufl
 Where is the [dog's|dogs|dog] bowl? It has lost it.|en
-We stayed at my [grandmother's|grandmothers|grandmother] house.|en
+We stayed at my [grandmother's|grandmothers|grandmother] house.|en||grandmothers'
 The dog is wagging [its|it's|his's] tail.|its
 [It's|Its|Its'] raining again!|det
 [Whose|Who's|Who is] jacket is this?|whose
@@ -734,7 +738,7 @@ Look at the colour [of the sky|sky's|on the sky]!|of
 I can't remember the name [of the song|songs|to the song].|of
 The house has lost [its|it's|its'] roof in the storm.|its
 The [teachers'|teachers|teacheres] room is for all the teachers.|fl
-That car is my [uncle's|uncles|uncle].|en
+That car is my [uncle's|uncles|uncle].|en||uncles'
 `, { en: "Én eier: <-'s>: <Leo's dog>.", fl: "Flere eiere som alt slutter på s: bare apostrof: <the boys' room>.", ufl: "Flertall uten s får <-'s>: <children's, women's>.", its: "<Its> uten apostrof betyr «dens, dets, sin».", det: "<It's> med apostrof er kort for <it is>.", whose: "<Whose> betyr «hvem sin».", whos: "<Who's> er kort for <who is>.", of: "Ting eier vanligvis med <of>: <the name of the song>." }, "Hvem eier, og er det én eller flere? Er eieren en ting?");
 const EIER = R(`the bike|Nora|1\nthe phone|my dad|1\nthe room|the girls|2\nthe toys|the children|3\nthe ball|the dog|1\nthe house|my grandparents|2\nthe idea|Kofi|1\nthe shoes|the women|3\nthe car|our neighbours|2\nthe drums|my cousin|1\nthe classroom|the teachers|2\nthe voice|the singer|1`);
 const eie = ([t, e, k]) => `${e}${k === "2" ? "'" : "'s"} ${t.replace(/^the /, "")}`;
@@ -777,20 +781,20 @@ Those two boys:S / are painting:V / the fence:O.
 const LN = { S: ["subjektet", "Hvem eller hva gjør det?"], V: ["verbalet", "Hva gjør subjektet? Alle verbene som hører sammen."], O: ["objektet", "Hvem eller hva går det ut over?"], A: ["tid eller sted", "Når, hvor eller hvordan?"] };
 const setnL = x => x.b.map(y => y[0]).join(" ") + x.t, losL = x => [{ t: `<${setnL(x)}>` }, ...["S", "V", "O"].map(k => ({ t: `**${stor(LN[k][0])}:** <${x.b.find(y => y[1] === k)[0]}>. ${LN[k][1]}` }))];
 const ORDST = bank(`
-I like [football very much|very much football].|ord
+I like [football very much|very much football].|ord||=I very much like football.
 She [always eats|eats always] breakfast.|ofte
 We went [home yesterday|yesterday home].|stedtid
-Yesterday [we went|went we] to the beach.|v2
-In the summer [I play|play I] outside every day.|v2
+Yesterday [we went|went we] to the beach.|v2||=We went to the beach yesterday.
+In the summer [I play|play I] outside every day.|v2||=I play outside every day in the summer.
 He [never forgets|forgets never] my birthday.|ofte
 She speaks [English well|well English].|ord
-Now [I understand|understand I]!|v2
+Now [I understand|understand I]!|v2||=I understand now!
 They play [tennis in the park|in the park tennis].|ord
-Last week [my dad bought|bought my dad] a boat.|v2
+Last week [my dad bought|bought my dad] a boat.|v2||=My dad bought a boat last week.
 I [have never seen|have seen never] a whale.|ofte
 We were [in London in May|in May in London].|stedtid
-After dinner [we washed|washed we] the dishes.|v2
-Sometimes [she sings|sings she] in the shower.|v2
+After dinner [we washed|washed we] the dishes.|v2||=We washed the dishes after dinner.
+Sometimes [she sings|sings she] in the shower.|v2||=She sometimes sings in the shower.
 I [can also play|can play also] the flute.|ofte
 `, { ord: "Verb og objekt holder sammen på engelsk. Ikke sett noe mellom dem.", ofte: "<Always, never, often, also> står foran hovedverbet, men etter det første hjelpeverbet: <I have never seen>.", stedtid: "Sted kommer før tid: <in London in May>.", v2: "På norsk bytter verb og subjekt plass: «I går **dro vi**». På engelsk står subjektet alltid først: <Yesterday we went>." }, "Finn subjektet og verbet. I vanlige setninger kommer subjektet før verbet på engelsk.");
 const LBY = byggbank(`
@@ -799,11 +803,11 @@ My sister / often / plays / chess.|play|Søsteren min spiller ofte sjakk.
 We / have never / been / to Ireland.|never have|Vi har aldri vært i Irland.
 Last night / the dog / ate / my shoes.|eat|I går kveld spiste hunden skoene mine.
 After school / we / always / buy / an apple.|buys|Etter skolen kjøper vi alltid et eple.
-They / sold / their car / last week.|sell|De solgte bilen sin forrige uke.|Last week / they / sold / their car
+They / sold / their car / last week.|sell|De solgte bilen sin forrige uke.
 In the winter / my grandparents / live / in Spain.|lives|Om vinteren bor besteforeldrene mine i Spania.
 Tomorrow / she / will / show / us / the town.|shows|I morgen skal hun vise oss byen.
 Next year / my family / is going to / visit / New Zealand.|are go to|Neste år skal familien min besøke New Zealand.
-`.replace("|Last week / they / sold / their car", ""), "Subjektet står foran verbet på engelsk, også når setningen begynner med tid eller sted.");
+`, "Subjektet står foran verbet på engelsk, også når setningen begynner med tid eller sted.");
 const LX = {
   finn: (r, n) => { const x = r.av(vindu(LED6, n)), k = r.av(n < 3 ? ["S", "V"] : ["S", "V", "O"]), i = x.b.findIndex(y => y[1] === k); return { type: "merk", sp: `Trykk på **${LN[k][0]}**.`, biter: x.b.map((y, j) => y[0] + (j === x.b.length - 1 ? x.t : "")), svar: [i], ...EN, losning: losL(x), hint: LN[k][1] }; },
   hva: (r, n) => { const x = r.av(vindu(LED6, n)), y = r.av(x.b); return V(`<${setnL(x)}>\n\nHva slags ledd er <${y[0]}>?`, LN[y[1]][0], Object.keys(LN).filter(k => k !== y[1]).map(k => LN[k][0]), losL(x), { hint: "Finn verbet først. Spør så: Hvem gjør det? Og hva går det ut over?" }); },
@@ -936,7 +940,7 @@ Old lady: How kind of you! Thank you, dear.
 @ Du kjøper togbillett til York og tilbake.
 Clerk: Single or return?
 You: …
-= Return, please. I'm coming back on Sunday. | I am single. | One train, please. || <Single> er en vei, og <return> er tur-retur.
+= Return, please. I'm coming back on Sunday. | I am single. | One train, please. || <Single> er én vei, og <return> er tur-retur.
 @ Selgeren spør om du trenger hjelp, men du vil bare se.
 Shop assistant: Can I help you with anything?
 You: …
@@ -1017,7 +1021,7 @@ How much / are / these gloves?|is, many|Hvor mye koster disse hanskene?
 I'm afraid / I / can't / come / tomorrow.|don't can, comes|Jeg kan dessverre ikke komme i morgen.
 `, "Høflige setninger begynner ofte med <Could I …?>, <Could you …?>, <I'd like …> eller <Would you mind …?>");
 const HOL = R(`I'd like|Jeg vil gjerne ha\nCould I have|Kan jeg få\nExcuse me|Unnskyld (når du vil ha oppmerksomhet)\nI'm afraid|Dessverre\nWould you mind|Har du noe imot å\nNo worries|Ikke noe problem\nHow about|Hva med\nThe bill|Regningen\nChange|Vekslepenger\nThe receipt|Kvitteringen\nStraight ahead|Rett fram\nOn the corner|På hjørnet`);
-const HOS6 = R(`I'd ____ a hot chocolate, please.|like/love|Du bestiller på kafé.\nCan I try these shoes ____, please?|on|Du vil prøve sko i butikken.\nCould I have the ____, please?|bill/check/cheque|Du vil betale på restaurant.\n____ me, is this seat free?|Excuse|Du snakker til en fremmed på toget.\nA return ____ to York, please.|ticket|Du skal reise til York og tilbake.\nHow much ____ these gloves?|are|Du spør om prisen.\nNo, thanks. I'm just ____.|looking/browsing|Du vil bare se deg om i butikken.\nGo straight ____ and then turn left.|ahead/on/forward|Du forklarer veien.\nDo you have this in a bigger ____?|size|Genseren er for liten.\nHello, ____ is Noah. Could I speak to Priya, please?|this/it|Du ringer til noen.\nWould you ____ closing the window?|mind|Du ber om noe på en ekstra høflig måte.\nI'm ____ I can't come tomorrow.|afraid/sorry|Du må si nei til noe.\nCould you tell me where the toilet ____?|is|Du spør om veien til toalettet.\nI'm sorry to ____ you, but the alarm is flashing.|interrupt/disturb/bother|Du må avbryte noen.\nThank you for ____ us.|having/helping/inviting|Du takker for at dere fikk komme på besøk.`);
+const HOS6 = R(`I'd ____ a hot chocolate, please.|like/love|Du bestiller på kafé.\nCan I try these shoes ____, please?|on|Du vil prøve sko i butikken.\nCould I have the ____, please?|bill/check/cheque|Du vil betale på restaurant.\n____ me, is this seat free?|Excuse/Pardon|Du snakker til en fremmed på toget.\nA return ____ to York, please.|ticket|Du skal reise til York og tilbake.\nHow much ____ these gloves?|are|Du spør om prisen.\nNo, thanks. I'm just ____.|looking/browsing|Du vil bare se deg om i butikken.\nGo straight ____ and then turn left.|ahead/on/forward|Du forklarer veien.\nDo you have this in a bigger ____?|size|Genseren er for liten.\nHello, ____ is Noah. Could I speak to Priya, please?|this/it|Du ringer til noen.\nWould you ____ closing the window?|mind|Du ber om noe på en ekstra høflig måte.\nI'm ____ I can't come tomorrow.|afraid/sorry|Du må si nei til noe.\nCould you tell me where the toilet ____?|is|Du spør om veien til toalettet.\nI'm sorry to ____ you, but the alarm is flashing.|interrupt/disturb/bother/trouble|Du må avbryte noen.\nThank you for ____ us.|having/hosting/welcoming/inviting/helping|Du takker for at dere fikk komme på besøk.`);
 const hofSkriv = (r, n) => { const [s, v, h] = r.av(vindu(HOS6, n)); const l = v.split("/"); return TE(`${h} Skriv ordet som mangler.\n\n<${s}>`, l, [{ t: `<${s.replace("____", l[0])}>${l.length > 1 ? ` Du kan også bruke <${l.slice(1).join(", ")}>.` : ""}` }], { ...EN, hint: `Det kan begynne på **${l[0][0]}** og ha ${l[0].length} bokstaver.` }); };
 const omForm = (r, n) => { const x = r.av(vindu(TONE, n)); return V(`Gjør det høfligere! Hva kan du si i stedet?\n\n<${x[0]}>`, x[1], x.slice(2), [{ t: `<${x[1]}>` }, { t: "Spørsmål med <could> eller <would> høres mildere ut enn en ordre." }], { ...EN, hint: "Den må både være høflig og riktig engelsk." }); };
 ferdighet({
@@ -1041,7 +1045,7 @@ Good afternoon, ladies and gentlemen. We will be landing in Dublin in about twen
 ? Where is the plane going? | to Dublin | to London | to Berlin || <We will be landing in Dublin>
 ? When will the plane land? | in about twenty minutes | in twelve minutes | in an hour || <in about twenty minutes>
 ? What is the weather like? | cloudy | sunny | rainy || <The weather is cloudy>
-@ Et lokk på kjøkkenet
+@ En oppskrift
 First, wash the potatoes and cut them into small pieces. Then boil them for fifteen minutes. Finally, add butter and a little salt, and mash them with a fork.
 ? What are they making? | mashed potatoes | potato soup | chips || Potetene kokes og moses med smør og salt: <mash them>.
 ? How long must the potatoes boil? | fifteen minutes | fifty minutes | five minutes || <boil them for fifteen minutes>
@@ -1106,7 +1110,7 @@ Some pupils say that homework helps them remember what they learned. Others say 
 ? What will the school try? | no homework on two days a week | no homework at all | more homework on Mondays || <no homework on Mondays and Fridays>
 ? What will happen after Christmas? | The school will ask the pupils. | The homework will stop. | There will be a test. || <After Christmas, we will ask you what you think.>
 ? Why do some pupils like homework? | It helps them remember. | It is easy. | They get money for it. || <homework helps them remember what they learned>
-`.replace("@ Et lokk på kjøkkenet", "@ En oppskrift"));
+`);
 const DIK6 = L(`
 I would like a cup of tea.
 We went home early.
@@ -1150,7 +1154,7 @@ ferdighet({
 // ord|stavelser delt med -|hvilken stavelse har trykk|norsk
 const TRYKK = R(`banana|ba-na-na|2|banan\ntomato|to-ma-to|2|tomat\nhotel|ho-tel|2|hotell\ncomputer|com-pu-ter|2|datamaskin\nchocolate|choc-o-late|1|sjokolade\nelephant|el-e-phant|1|elefant\nguitar|gui-tar|2|gitar\nfamily|fam-i-ly|1|familie\nmusic|mu-sic|1|musikk\npolice|po-lice|2|politi\nvegetable|vege-ta-ble|1|grønnsak\nmuseum|mu-se-um|2|museum\ntelephone|tel-e-phone|1|telefon\nphotographer|pho-tog-ra-pher|2|fotograf\nJapan|Ja-pan|2|Japan\nuniform|u-ni-form|1|uniform\nadventure|ad-ven-ture|2|eventyr\nbeautiful|beau-ti-ful|1|vakker\ndifferent|dif-fer-ent|1|forskjellig\nimportant|im-por-tant|2|viktig\nyesterday|yes-ter-day|1|i går\ntomorrow|to-mor-row|2|i morgen\nengineer|en-gi-neer|3|ingeniør\nafternoon|af-ter-noon|3|ettermiddag\nunderstand|un-der-stand|3|forstå\ninformation|in-for-ma-tion|3|informasjon\neducation|ed-u-ca-tion|3|utdanning`).map(([w, d, t, no]) => ({ w, d: d.split("-"), t: +t, no }));
 const vtr = (x, i) => x.d.map((s, j) => j === i ? s.toUpperCase() : s).join("-");
-const LYDS = R(`oo|book, look, good, foot, cook|food, moon, school, boots, room|kort lyd som i <book>|lang lyd som i <food>\nea|bread, head, breakfast, weather, heavy|eat, read, clean, teacher, speak|<e> som i <bread>|lang <i> som i <eat>\now|cow, now, brown, town, flower|snow, know, yellow, window, slow|som i <now>|som i <snow>\nch|chair, lunch, church, much, chips|school, stomach, chemist, Christmas, echo|som i <chair>|k-lyd som i <school>\nth|this, that, mother, they, weather|think, three, bath, mouth, thank|med stemme, som i <this>|uten stemme, som i <think>\nc|cat, cold, clean, crisps, cup|city, cinema, pencil, ice, dance|k-lyd|s-lyd (foran e, i, y)\ng|go, girl, game, good, glass|giraffe, gym, orange, page, giant|hard g som i <go>|som j i <jump>`).map(([navn, a, b, na, nb]) => ({ navn, a: a.split(", "), b: b.split(", "), na, nb }));
+const LYDS = R(`oo|book, look, good, foot, cook|food, moon, school, boots, spoon|kort lyd som i <book>|lang lyd som i <food>\nea|bread, head, breakfast, weather, heavy|eat, read, clean, teacher, speak|<e> som i <bread>|lang <i> som i <eat>\now|cow, now, brown, town, flower|snow, know, yellow, window, slow|som i <now>|som i <snow>\nch|chair, lunch, church, much, chips|school, stomach, chemist, Christmas, echo|som i <chair>|k-lyd som i <school>\nth|this, that, mother, they, weather|think, three, bath, mouth, thank|med stemme, som i <this>|uten stemme, som i <think>\nc|cat, cold, clean, crisps, cup|city, cinema, pencil, ice, dance|k-lyd|s-lyd (foran e, i, y)\ng|go, girl, game, good, glass|giraffe, gym, orange, page, giant|hard g som i <go>|som j i <jump>`).map(([navn, a, b, na, nb]) => ({ navn, a: a.split(", "), b: b.split(", "), na, nb }));
 const TUNGE = L(`
 She sells sea shells on the sea shore.
 Red lorry, yellow lorry, red lorry, yellow lorry.
@@ -1168,7 +1172,7 @@ const UT = {
   sorterT: (r, n) => { const k = n < 4 ? [1, 2] : [1, 2, 3], l = k.flatMap((g, i) => r.trekk(TRYKK.filter(x => x.t === g), n < 4 ? 3 : 2).map(x => [x.w, i])); return SO("Si ordene høyt. Hvilken stavelse har trykket?", k.map(g => `${g}. stavelse`), l, l.map(([w]) => TRYKK.find(x => x.w === w)).map(x => ({ t: `<${vtr(x, x.t - 1)}>` })), { ...EN, hint: "Prøv å legge trykket på hver stavelse. Bare én av dem høres riktig ut." }); },
   sorterL: (r, n) => { const x = r.av(vindu(LYDS, n, 4)), a = r.trekk(x.a, 3), b = r.trekk(x.b, 3); return SO(`Bokstavene **${x.navn}** kan uttales på to måter. Si ordene, og sorter dem.`, [e(x.na), e(x.nb)], [...a.map(w => [w, 0]), ...b.map(w => [w, 1])], [{ t: `${stor(x.na)}: <${a.join(", ")}>` }, { t: `${stor(x.nb)}: <${b.join(", ")}>` }], { ...EN, hint: "Si alle ordene høyt etter hverandre, og hør etter to grupper." }); },
   annen: (r, n) => { const x = r.av(vindu(LYDS, n, 4)), s = r.sjanse(.5), a = r.trekk(s ? x.a : x.b, 3), b = r.av(s ? x.b : x.a); return V(`Tre av ordene har samme lyd for **${x.navn}**. Hvilket er annerledes?`, b, a, [{ t: `<${a.join(", ")}> – ${s ? x.na : x.nb}. <${b}> – ${s ? x.nb : x.na}.` }], { ...EN, hint: "Si ordene høyt, ett om gangen." }); },
-  tunge: (r, n) => { const s = r.av(vindu(TUNGE, n, 7)), w = s.replace(/[.,?!]/g, "").split(" ").filter((x, i, a) => a.indexOf(x) === i && x.length > 3), u = r.av(w), i = s.indexOf(u), g = [...new Set(TUNGE.join(" ").replace(/[.,?!]/g, "").split(" "))].filter(x => x.length > 3 && !s.includes(x)); return FY("Tungekrøll! Hør, og velg ordet som mangler. Prøv så å si den tre ganger.", s.slice(0, i) + `[${u}|${r.trekk(g, 2).join("|")}]` + s.slice(i + u.length), [{ t: `<${s}>` }, { t: "Begynn sakte. Øk farten når tunga har lært bevegelsene." }], { ...hor(s, "Se på lydene i de andre ordene. Mange begynner likt, eller rimer."), hint: "Hvilken lyd går igjen?" }); },
+  tunge: (r, n) => { const s = r.av(vindu(TUNGE, n, 7)), w = s.replace(/[.,?!]/g, "").split(" ").filter((x, i, a) => a.indexOf(x) === i && x.length > 3), u = r.av(w), i = s.search(new RegExp("\\b" + u + "\\b")), g = [...new Set(TUNGE.join(" ").replace(/[.,?!]/g, "").split(" "))].filter(x => x.length > 3 && !s.includes(x)); return FY("Tungekrøll! Hør, og velg ordet som mangler. Prøv så å si den tre ganger.", s.slice(0, i) + `[${u}|${r.trekk(g, 2).join("|")}]` + s.slice(i + u.length), [{ t: `<${s}>` }, { t: "Begynn sakte. Øk farten når tunga har lært bevegelsene." }], { ...hor(s, "Se på lydene i de andre ordene. Mange begynner likt, eller rimer."), hint: "Hvilken lyd går igjen?" }); },
   brikker: (r, n) => { const x = r.av(vindu(TRYKK, n, 12)); if (new Set(x.d).size < x.d.length) return UT.trykk(r, n); return { type: "bygg", sp: `Bygg ordet for «${x.no}» av stavelsene.`, svar: x.d, ekstra: r.trekk(andre(r, TRYKK.flatMap(y => y.d), x.d, 6), 2), ...EN, ...hor(x.w, `På norsk: ${x.no}`), skille: "", hint: "Si ordet sakte, og del det opp.", losning: [{ t: `<${x.w}>. Trykket er slik: <${vtr(x, x.t - 1)}>.` }] }; }
 };
 ferdighet({
@@ -1208,14 +1212,14 @@ Omar smiled at the girl. "You take the ticket," he said. "I'm good at carrying t
 O queue | kø | klokke | kjøkken || Folk som venter på billetter, står i kø.
 ? What kind of person is Omar? | kind | greedy | shy || Han lar jenta få billetten.
 # Grandpa's garden
-Every spring, Ella and Grandpa planted sunflowers. This year, Grandpa's back was too bad. He sat on a chair by the window and looked out at the empty garden.
+Every spring, Ella and Grandpa planted sunflowers. This year, Grandpa's back hurt too much. He sat on a chair by the window and looked out at the empty garden.
 
 "It's all right," he said. "We can plant them next year."
 
 On Saturday, Grandpa heard voices outside. Ella was there with her whole class. Some of them had never held a spade before. One boy planted three seeds upside down.
 
 "Can a seed be upside down?" laughed Grandpa. He opened the window and started to shout: "Not so deep! More water over there!" He shouted all afternoon. When it got dark, he was so tired that he fell asleep in the chair, with a big smile on his face.
-? Why didn't Grandpa plant the sunflowers this year? | He had problems with his back. | He didn't like flowers. | It was still winter. || <Grandpa's back was too bad>
+? Why didn't Grandpa plant the sunflowers this year? | He had problems with his back. | He didn't like flowers. | It was still winter. || <Grandpa's back hurt too much>
 ? Who came to the garden on Saturday? | Ella and her class | Ella and her parents | the neighbours || <Ella was there with her whole class.>
 ? Did the pupils know a lot about gardening? | No, some of them had never tried it before. | Yes, they were experts. | The text doesn't say. || <Some of them had never held a spade before.>
 ? Why did Grandpa shout from the window? | He wanted to help. | He was angry. | He was afraid. || Han ga råd: <Not so deep! More water over there!> Han var glad.
@@ -1234,7 +1238,7 @@ Zoe rolled to the middle of the floor. She threw the ball. It went straight in. 
 
 The next day, she did not sit alone. In fact, it was hard to find a free place at her table.
 ? Why did the others look away on the first day? | They didn't know what to say. | They were angry with her. | They were watching a match. || De stirret og ble flaue. Det står ikke rett ut, men måten de ser bort på, viser det.
-? What was Zoe good at? | basketball | swimming | singing || Hun traff kurven tre ganger, også med øynene lukket.
+? What was Zoe good at? | basketball | swimming | singing || Hun traff kurven flere ganger, og hun spiller for fylket sitt.
 ? What does "I play for my county" tell us? | She is a very good player. | She has never played before. | She is a teacher. || Bare de beste får spille for fylket eller området sitt.
 ? What had changed the next day? | Many people wanted to sit with her. | She had moved to another school. | Nobody came to lunch. || <it was hard to find a free place at her table>
 O hoop | kurv(ring) | hopp | hette || Ballen skal gjennom <a hoop> i basketball.
@@ -1276,13 +1280,13 @@ The next day the key was back on the street. She put it back. The day after, it 
 
 Aisha looked up. One curtain moved. In the window stood an old man with paint on his face. Behind him, she could see walls full of colours, from the floor to the ceiling.
 
-"I can't get down the stairs any more," he called. "But somebody should see them."
+"I can't walk far any more," he called. "But somebody should see them."
 ? What did Aisha do when she found the key? | She put it through the letter box. | She opened the door. | She threw it away. || <She put it through the letter box and ran.>
 ? Who had put the key on the street? | the old man | Aisha | a thief || <I'm trying to give it to you.> Det var mannen i huset.
 ? What did the old man want? | He wanted someone to see his paintings. | He wanted to sell the house. | He wanted his key back. || <But somebody should see them.> <Them> er alle maleriene på veggene.
-? How did people know that "nobody" lived there? | It looked empty, but they were wrong. | The man had told them. | There was a sign. || Høyt gress og lukkede gardiner. Men det bodde en mann der.
+? Why did people think that nobody lived there? | The house looked empty. | The man had told them. | There was a sign. || Høyt gress og lukkede gardiner. Men det bodde en mann der.
 O ceiling | tak (inne i et rom) | gulv | vindu || <From the floor to the ceiling>: fra gulvet til taket. Taket utenpå huset heter <roof>.
-? Why didn't the man come out himself? | He couldn't manage the stairs. | He was afraid of Aisha. | He had lost the key. || <I can't get down the stairs any more>
+? Why couldn't the man take his pictures out to people? | He couldn't walk far. | He was afraid of Aisha. | He had lost the key. || <I can't walk far any more>
 # The robot who said no
 In the year 2090, every family had a Robbie. Robbies cooked, cleaned and did the homework. They always said yes.
 
@@ -1306,7 +1310,7 @@ S The story is about something that has really happened. | No || Den foregår i 
 # A place in the choir
 "I'm sorry," said Miss Reed. "We have enough singers this year." She gave Nora a kind look and closed the door.
 
-Nora stood in the corridor. Inside, she could hear the choir singing the song she had practised for weeks. Quietly, she began to sing along. She sang the dark notes that nobody else was singing.
+Nora stood in the corridor. Inside, she could hear the choir singing the song she had practised for weeks. Quietly, she began to sing along. She sang the low notes that nobody else was singing.
 
 The door opened. Miss Reed stood there with her head a little to one side. Behind her, thirty singers were silent.
 
@@ -1316,7 +1320,7 @@ The door opened. Miss Reed stood there with her head a little to one side. Behin
 
 "I have thirty high voices," said Miss Reed. "I've been listening for a low one all morning."
 ? Why didn't Nora get a place at first? | There were enough singers. | She sang badly. | She was too late. || <We have enough singers this year.>
-? What was special about the way Nora sang? | She sang low notes. | She sang very loudly. | She sang in another language. || <She sang the dark notes that nobody else was singing.>
+? What was special about the way Nora sang? | She sang low notes. | She sang very loudly. | She sang in another language. || <She sang the low notes that nobody else was singing.>
 ? What will probably happen next? | Nora will join the choir. | Nora will go home. | The choir will stop. || Miss Reed har lett etter en lav stemme hele morgenen. Nå har hun funnet en.
 ? Why was Nora's face red? | She felt embarrassed. | She had run a long way. | It was very hot. || Hun trodde nok at hun hadde gjort noe galt.
 O corridor | gang | kor | hage || Hun står utenfor døra, i gangen på skolen.
@@ -1411,12 +1415,12 @@ S Inky was caught again after a week. | No || <Nobody has seen him since.>
 # The potato that changed Ireland
 In the 1840s, about eight million people lived in Ireland. Many of them were poor farmers, and they ate potatoes for breakfast, lunch and dinner.
 
-In 1845, a disease attacked the potatoes. They turned black in the ground. The same thing happened the next year, and the next. About one million people died, and more than one million left the country. Many of them went to America by ship.
+In 1845, a disease attacked the potatoes. They turned black in the ground. The disease came back the next year, and several times after that. About one million people died, and more than one million left the country. Many of them went to America by ship.
 
 This is one of the reasons why more than thirty million Americans today say that their family comes from Ireland. That is several times more than the number of people who live in Ireland itself.
 ? What did many poor families eat? | potatoes | bread | fish || <they ate potatoes for breakfast, lunch and dinner>
 ? What happened in 1845? | A disease destroyed the potatoes. | Potatoes came to Ireland. | There was a war. || <a disease attacked the potatoes>
-? Why did so many people leave Ireland? | There was not enough food. | They wanted a holiday. | The ships were cheap. || Potetene råtnet flere år på rad, og folk sultet.
+? Why did so many people leave Ireland? | There was not enough food. | They wanted a holiday. | The ships were cheap. || Potetene råtnet i flere av årene, og folk sultet.
 ? What can we still see today because of this? | Many Americans have Irish families. | Nobody eats potatoes in Ireland. | Ireland has no farmers. || <more than thirty million Americans today say that their family comes from Ireland>
 O disease | sykdom | desember | insekt || Potetene ble svarte. De var syke.
 S More people lived in Ireland in 1840 than in 1850. | Yes || Mange døde eller reiste i årene etter 1845, så det ble færre.
@@ -1437,14 +1441,14 @@ At the end of the 1700s, scientists in Britain got a strange parcel from Austral
 
 But the platypus is real. It lives by rivers in eastern Australia and Tasmania. It lays eggs, but feeds its babies with milk. When it swims, it closes its eyes, ears and nose. It finds its food by feeling the weak electricity from small animals in the water.
 
-And that is not all. The male has a sharp, poisonous point on each back leg.
+And that is not all. The male has a sharp, venomous point on each back leg.
 ? Why did the scientists think it was a joke? | The animal looked like a mix of different animals. | The parcel was empty. | The letter was funny. || Pels som en muldvarp, hale som en bever og nebb som en and.
 ? What was the scientist looking for when he looked for "stitches"? | signs that someone had sewn the animal | food | eggs || <Stitches> er sting. Han trodde noen hadde sydd sammen to dyr.
 ? How does the platypus find food under water? | It feels electricity. | It uses its eyes. | It smells the food. || <It finds its food by feeling the weak electricity>
 F What is true about the platypus? | It lays eggs. ; It gives its babies milk. | It lives in Europe. ; It is a fish. || Den legger egg **og** gir melk. Det er svært uvanlig.
 O beak | nebb | bakbein | pels || <A beak like a duck>: Ender har nebb.
-O poisonous | giftig | poserende | skarp || En skarp spiss med gift.
-# A phone booth full of books
+O venomous | giftig | usynlig | myk || En skarp spiss med gift. <Venomous> brukes om dyr som stikker eller biter.
+# A phone box full of books
 Fifty years ago, there was a red phone box on almost every corner in Britain. You put in a coin and called home. Then people got mobile phones, and suddenly nobody needed the boxes any more.
 
 But many people loved them and didn't want them to disappear. Today, villages all over the country have given their old phone box a new job. Some have become tiny libraries, where you can take a book and leave another. Others contain a machine that can save lives if someone's heart stops. One is a museum. It is so small that only one visitor can go in at a time!
@@ -1461,10 +1465,10 @@ S All the old phone boxes are gone. | No || Mange er bevart og brukes til noe ny
 
 There have been many ideas. Some said it was from Greek, others from a Native American language. Most language experts today believe in a less serious story. In Boston in the 1830s, young people thought it was funny to spell words wrong and then use only the first letters. "All correct" became "oll korrect", and then "O.K."
 
-Most of these jokes were soon forgotten. But in 1840, a man called Martin Van Buren wanted to be president of the USA again. He came from a village called Kinderhook, and his friends called him "Old Kinderhook". They shouted "OK!" at every meeting. He lost, but the word won.
+Most of these jokes were soon forgotten. But in 1840, a man called Martin Van Buren wanted to be president of the USA again. He came from a village called Kinderhook, and people called him "Old Kinderhook". His friends started "OK clubs" to help him win. He lost, but the word won.
 ? What do most experts think "OK" was short for? | "oll korrect" | "Old King" | "only kidding" || <"All correct" became "oll korrect", and then "O.K.">
 ? Why did the young people write "oll korrect"? | as a joke | because they couldn't spell | because their teacher told them to || <thought it was funny to spell words wrong>
-? How did Van Buren help the word? | His friends used it in the election. | He wrote it in a book. | He invented it. || <They shouted "OK!" at every meeting.>
+? How did Van Buren help the word? | His friends used it in the election. | He wrote it in a book. | He invented it. || <His friends started "OK clubs" to help him win.>
 ? What does "He lost, but the word won" mean? | The word became popular, but he didn't become president again. | He won the election. | He forgot the word. || Han tapte valget, men ordet lever ennå.
 S Everybody has always agreed on where "OK" comes from. | No || <There have been many ideas.>
 O experts | eksperter, fagfolk | utskrifter | utlendinger || Folk som kan mye om språk.
@@ -1552,7 +1556,7 @@ We were *soaked* after walking home in the rain.|klissvåte|slitne av varmen|tid
 The road was *narrow*. Two cars could not pass each other.|smal|lang|ny|<Two cars could not pass each other.>
 He is very *generous*. He always shares his lunch.|gavmild|sulten|streng|<always shares his lunch>
 The box was *empty*. There was nothing in it.|tom|tung|full|<nothing in it>
-I was *exhausted* after the race and fell asleep in the car.|utslitt|opphisset|vinneren|<fell asleep in the car>
+I was *exhausted* after the race and fell asleep in the car.|utslitt|ivrig|sulten|<fell asleep in the car>
 The path was *steep*, and we had to use our hands to climb.|bratt|bred|flat|<use our hands to climb>
 The film was so *dull* that half the people left.|kjedelig|morsom|kort|<half the people left>
 She *borrowed* a pencil and gave it back after the lesson.|lånte|kjøpte|knakk|<gave it back>
@@ -1609,8 +1613,8 @@ She kept running, [although|because|so] she was tired.|although
 [First|Finally|But], open the box. Then take out the parts.|first
 We looked everywhere. [Finally|First|Although], we found the key under the mat.|finally
 He likes maths. [However|Because|So that], he doesn't like homework.|however
-Wash your hands [before|after|until] you eat.|before
-Brush your teeth [after|before|until] you have eaten breakfast.|after
+Look both ways [before|after|until] you cross the street.|before
+We were very full [after|before|until] we had eaten all the pizza.|after
 I read a book [while|until|so] I was waiting for the bus.|while
 Wait here [until|while|because] I come back.|until
 She speaks Spanish. She [also|although|too] speaks French.|also
@@ -1652,7 +1656,7 @@ Hvilken setning passer **ikke** i en tekst om hvorfor man bør sykle til skolen?
 const AVS = [
   { t: "My town", a: "The town and where it is", b: "What you can do there", x: [["I live in a small town by a lake.", 0], ["It is in the middle of Norway.", 0], ["About five thousand people live here.", 0], ["In the summer you can swim and fish.", 1], ["In the winter we go skating on the lake.", 1], ["There is also a small cinema.", 1]] },
   { t: "Dogs or cats?", a: "Why dogs are great", b: "Why cats are great", x: [["Dogs love going for walks with you.", 0], ["A dog can learn to sit and give you its paw.", 0], ["When you come home, your dog runs to the door.", 0], ["You don't have to go out with a cat in the rain.", 1], ["Cats wash themselves.", 1], ["A cat can be alone for some hours.", 1]] },
-  { t: "The Vikings", a: "Their ships", b: "Their food", x: [["The ships were long and light.", 0], ["They could sail in both deep and shallow water.", 0], ["Many had a dragon's head at the front.", 0], ["They ate a lot of fish and porridge.", 1], ["They dried meat so that it would last.", 1], ["Most people grew their own barley.", 1]] },
+  { t: "The Vikings", a: "Their ships", b: "Their food", x: [["The ships were long and light.", 0], ["They could sail in both deep and shallow water.", 0], ["Some had a dragon's head at the front.", 0], ["They ate a lot of fish and porridge.", 1], ["They dried meat so that it would last.", 1], ["Most people grew their own barley.", 1]] },
   { t: "Our class trip", a: "Before the trip", b: "On the trip", x: [["We sold cakes to earn money.", 0], ["Everybody helped to plan the route.", 0], ["Our teacher bought the tickets in May.", 0], ["We slept in tents by the river.", 1], ["On the second day it rained.", 1], ["Leo caught a big fish.", 1]] },
   { t: "Learning the guitar", a: "Why it is hard", b: "How to get better", x: [["Your fingers hurt in the beginning.", 0], ["It is difficult to change chords quickly.", 0], ["The strings can sound terrible.", 0], ["Practise ten minutes every day.", 1], ["Play songs that you like.", 1], ["Record yourself and listen.", 1]] },
   { t: "Space", a: "The Moon", b: "Mars", x: [["It goes around the Earth.", 0], ["Twelve people have walked on it.", 0], ["It takes about three days to fly there.", 0], ["It is often called the red planet.", 1], ["Robots drive around there and take photos.", 1], ["It has the highest volcano we know of.", 1]] }
@@ -1662,7 +1666,7 @@ Yesterday we [went|goed|go] to my cousin's house.|tid
 She gave [me|I|my] a big hug.|pron
 She [doesn't|don't|not] like fish.|enig
 There [were|was|are] many people there last night.|tid
-I have [a|an|one] dog called Max.|a
+I have [a|an] dog called Max.|a
 I ate [an|a|one of] apple on the way home.|a
 We were at the beach [in|at|on] the morning.|prep
 My friends [are|is|be] very funny.|enig
@@ -1708,10 +1712,10 @@ Burns Night|Scotland|on 25 January|eat haggis and read poems|It celebrates the p
 Pancake Day|the UK|in February or March|eat pancakes with lemon and sugar|It is the last day before Lent, the forty days before Easter.
 Boxing Day|the UK|on 26 December|relax, visit family or watch football|It is the day after Christmas Day.
 Independence Day|the USA|on 4 July|have picnics and watch fireworks|The country said in 1776 that it was free from Britain.
-Canada Day|Canada|on 1 July|have parties and wear red and white|It is the country's national day.
+Canada Day|Canada|on 1 July|wear red and white and wave flags with a maple leaf|It is the country's national day.
 Anzac Day|Australia and New Zealand|on 25 April|meet early in the morning to remember soldiers|It is a quiet day to remember those who died in war.
 Waitangi Day|New Zealand|on 6 February|remember an agreement between the Māori and the British|The agreement was signed in 1840.
-Diwali|India, and many families in the UK|in October or November|light small lamps and share sweets|It is called the festival of lights.
+Diwali|India, the UK and many other countries|in October or November|light small lamps and share sweets|It is called the festival of lights.
 `).map(([t, hvor, naar, hva, om]) => ({ t, hvor, naar, hva, om }));
 const TRFAKTA = R(`In Australia, Christmas is in the middle of the summer.|Yes|Australia ligger på den sørlige halvkulen, så desember er sommer.
 Norway and the Sami people have important days on 17 May and 6 February.|Yes|17. mai er grunnlovsdagen, og 6. februar er samenes nasjonaldag.
@@ -1757,15 +1761,15 @@ You: …
 @ Tyler lurer på hvorfor du ikke har skoleuniform.
 Tyler: Don't you wear a uniform at school?
 You: …
-= No, we wear our own clothes. What do you think of your uniform? | Uniforms are stupid. | I am not a policeman. || Svar, og spør tilbake uten å dømme.
+= No, we wear our own clothes. What do you think of your uniform? | Uniforms are stupid. | I am not a police officer. || Svar, og spør tilbake uten å dømme.
 `);
 const tk = [["Thanksgiving", "🦃"], ["Halloween", "🎃"], ["Bonfire Night", "🎆"], ["St Patrick's Day", "☘️"], ["Pancake Day", "🥞"], ["Diwali", "🪔"], ["Canada Day", "🍁"]];
 const HO = {
-  hva: (r, n) => { const x = r.av(vindu(HOY, n, 6)); return V(`What do many people do on <${x.t}> (${x.hvor})?`.replace(/^What do many people do on <(.+?)> \((.+)\)\?$/, "<What do many people do on $1 in $2?>").replace("in the USA?", "in the USA?"), stor(x.hva) + ".", andre(r, HOY.filter(y => !(/firework/.test(x.hva) && /firework/.test(y.hva))).map(y => stor(y.hva) + "."), stor(x.hva) + "."), [{ t: `<On ${x.t}, many people ${x.hva}.>` }, { t: `<${x.om}>` }], { ...EN, hint: "Se på navnet på dagen. Gir det deg et spor?" }); },
+  hva: (r, n) => { const x = r.av(vindu(HOY, n, 6)); const g = y => /Bonf|Indep|Canada/.test(y.t) ? 1 : /Thanks|Boxing/.test(y.t) ? 2 : y.t; return V(`<What do many people do on ${x.t} in ${x.hvor}?>`, stor(x.hva) + ".", andre(r, HOY.filter(y => g(y) !== g(x)).map(y => stor(y.hva) + "."), stor(x.hva) + "."), [{ t: `<On ${x.t}, many people ${x.hva}.>` }, { t: `<${x.om}>` }], { ...EN, hint: "Se på navnet på dagen. Gir det deg et spor?" }); },
   naar: (r, n) => { const l = r.trekk(vindu(HOY, n, 7), 4); return PA("Koble dagen til datoen eller måneden.", l.map(x => [x.t, x.naar]), l.map(x => ({ t: `<${x.t}> – <${x.naar}>` })), { ...EN, hint: "Begynn med dem du er sikker på." }); },
   hvem: (r, n) => { const x = r.av(vindu(HOY, n, 7)); return V(`<${x.om}>\n\nHvilken dag er det?`, x.t, andre(r, HOY.map(y => y.t), x.t), [{ t: `<${x.t}: ${x.om}>` }, { t: `Feires i <${x.hvor}>, <${x.naar}>.` }], { ...EN, hint: "Se etter årstall, navn eller nøkkelord i teksten." }); },
   sant: (r, n) => { const x = r.av(vindu(TRFAKTA, n, 7)); return V(`<${x[0]}>\n\nEr det riktig?`, x[1] === "Yes" ? "Ja" : "Nei", [x[1] === "Yes" ? "Nei" : "Ja"], x[2], { hint: "Tenk på hvor i verden landet ligger, og hva du har hørt før." }); },
-  lik: (r, n) => { const g = [["Vanlig i Norge", ["celebrate the national day on 17 May", "open presents on 24 December", "wear a bunad", "light a bonfire on Midsummer's Eve"]], ["Vanlig i Storbritannia", ["light a bonfire on 5 November", "open presents on 25 December", "wear a school uniform", "pull Christmas crackers"]], ["Vanlig i USA", ["have a turkey dinner in November", "celebrate the national day on 4 July", "go to high school", "ride in a yellow school bus"]]], k = r.trekk([0, 1, 2], n < 4 ? 2 : 3), l = k.flatMap((i, j) => r.trekk(g[i][1], n < 4 ? 3 : 2).map(t => [t, j])); return SO("Hvor er dette mest vanlig?", k.map(i => g[i][0]), l, [{ t: "Dette er vanlige skikker, men folk gjør det forskjellig i alle land." }, ...k.map((i, j) => ({ t: `**${g[i][0]}:** <${l.filter(x => x[1] === j).map(x => x[0]).join("; ")}>` }))], { ...EN, hint: "Datoene er gode spor." }); },
+  lik: (r, n) => { const g = [["Vanlig i Norge", ["celebrate the national day on 17 May", "open presents on 24 December", "wear a bunad", "light a bonfire on Midsummer's Eve"]], ["Vanlig i Storbritannia", ["light a bonfire on 5 November", "open presents on 25 December", "wear a school uniform", "pull Christmas crackers"]], ["Vanlig i USA", ["have a turkey dinner in November", "celebrate the national day on 4 July", "eat pumpkin pie at Thanksgiving", "ride in a yellow school bus"]]], k = r.trekk([0, 1, 2], n < 4 ? 2 : 3), l = k.flatMap((i, j) => r.trekk(g[i][1], n < 4 ? 3 : 2).map(t => [t, j])); return SO("Hvor er dette mest vanlig?", k.map(i => g[i][0]), l, [{ t: "Dette er vanlige skikker, men folk gjør det forskjellig i alle land." }, ...k.map((i, j) => ({ t: `**${g[i][0]}:** <${l.filter(x => x[1] === j).map(x => x[0]).join("; ")}>` }))], { ...EN, hint: "Datoene er gode spor." }); },
   fyll: (r, n) => { const x = r.av(vindu(HOY, n, 7)), w = x.naar.split(" ")[0], f = ["on", "in", "at"].filter(y => y !== w); return FY("Hvilken preposisjon passer?", `People celebrate ${x.t} [${w}|${f.join("|")}] ${x.naar.slice(w.length + 1)}.`, [{ t: `<${x.t}> – <${x.naar}>` }, { t: "Dato: <on>. Måned: <in>." }], { hint: "Er det en bestemt dato eller en måned?" }); }
 };
 ferdighet({
@@ -1790,7 +1794,7 @@ forum|A comment in a game forum|How to get free coins|written by "xX_dragon_Xx"|
 leksikon|An online encyclopedia|Mount Everest|written by many people, with a list of sources|updated this month|Mount Everest is 8,849 metres high.|god|Teksten har kildeliste, så du kan sjekke opplysningen.
 video|A short video with music|This fruit makes you smarter in one day|no name|no date|Scientists are shocked! Share this before they remove it!|svak|Store ord, ingen navn og «del dette!» er klassiske varselsignaler.
 fan|A fan page for a football club|Our team is the best in the world|written by a fan called Tom|updated today|Nobody plays better than us. Everyone knows that.|svak|Det er en mening, ikke fakta. En fan er ikke nøytral.
-romfart|A space agency|How long does it take to fly to the Moon?|written by the agency|updated this year|The first astronauts who landed there needed about three days.|god|De som har gjort jobben selv, vet hvor lang tid det tar.
+romfart|A space agency|How long does it take to fly to the Moon?|written by the agency|updated this year|The first astronauts who landed there needed a little more than three days to get there.|god|De som har gjort jobben selv, vet hvor lang tid det tar.
 gammel|A travel guide from 1998|Prices in London|written by a travel writer|published in 1998|A bus ticket costs less than one pound.|svak|Den var kanskje riktig i 1998, men prisene er for gamle nå.
 bakeri|A bakery's own website|When are we open?|written by the bakery|updated this week|We are open from 7 to 4, Monday to Saturday.|god|Ingen vet bedre når bakeriet er åpent, enn bakeriet selv.
 `).map(([id, hvor, tit, hvem, naar, tekst, k, h]) => ({ id, hvor, tit, hvem, naar, tekst, k, h }));
@@ -1828,21 +1832,21 @@ ferdighet({
 const TOB = `
 lys: light|lampe, dagslys|Turn off the [light|candle], please. / candle|stearinlys|We lit a [candle|light] on the cake.
 gift: poison|noe farlig å svelge|Rat [poison|married] is dangerous for dogs, too. / married|har ektefelle|My uncle is [married|poison] to a nurse.
-skatt: treasure|gull og edelstener|The pirates buried the [treasure|tax] on the island. / tax|penger til staten|Grown-ups pay [tax|treasure] on the money they earn.
+skatt: treasure|gull og edelstener|The pirates buried the [treasure|tax] on the island. / tax/taxes|penger til staten|Grown-ups pay [tax|treasure] on the money they earn.
 stemme: voice|det du snakker med|She has a beautiful singing [voice|vote]. / vote|si hva man velger|You must be eighteen to [vote|voice] in Norway.
 blad: leaf|på et tre|A yellow [leaf|magazine] fell from the tree. / magazine|til å lese i|I read a [magazine|leaf] about horses at the dentist's.
-får: sheep|dyr med ull|The farmer has fifty [sheep|get]. / get|mottar|I always [get|sheep] a book for my birthday.
+får: sheep|dyr med ull|The farmer has fifty [sheep|get]. / get/receive|mottar|I always [get|sheep] a book for my birthday.
 lag: team|gruppe som spiller sammen|Our [team|layer] won the cup. / layer|noe som ligger oppå noe annet|A thick [layer|team] of snow covered the car.
-regning: bill|noe du skal betale|Could we have the [bill|maths], please? / maths|skolefag|We had [maths|bill] in the first lesson.
-tur: trip|reise|We went on a [trip|turn] to Bergen. / turn|når du skal gjøre noe|It's your [turn|trip] to throw the dice.
+regning: bill/check/cheque|noe du skal betale|Could we have the [bill|maths], please? / maths|skolefag|We had [maths|bill] in the first lesson.
+tur: trip/tour/journey|reise|We went on a [trip|turn] to Bergen. / turn|når du skal gjøre noe|It's your [turn|trip] to throw the dice.
 drage: dragon|dyr i eventyr|The [dragon|kite] breathed fire. / kite|leke du flyr med|It's windy, so let's fly a [kite|dragon].
 rett: right|riktig|You were [right|dish] about the weather. / dish|mat som serveres|My favourite [dish|right] is fish soup.
 bønner: beans|mat|We had [beans|prayers] on toast. / prayers|ord til en gud|They said their [prayers|beans] before dinner.
-kran: tap|der vannet kommer ut|Drink water from the [tap|crane]. / crane|stor løftemaskin|The [crane|tap] lifted the boat out of the water.
+kran: tap/faucet|der vannet kommer ut|Drink water from the [tap|crane]. / crane|stor løftemaskin|The [crane|tap] lifted the boat out of the water.
 låne: borrow|få låne av noen|Can I [borrow|lend] your pen? / lend|låne ut til noen|Could you [lend|borrow] me your pen?
 tid: time|det klokka viser|I don't have much [time|tense] today. / tense|bøying av verb|The past [tense|time] of "go" is "went".
 fjær: feather|på en fugl|I found a white [feather|spring] on the beach. / spring|metallspiral|There is a small [spring|feather] inside the pen.
-`.trim().split("\n").map(l => { const i = l.indexOf(":"); return { no: l.slice(0, i), b: l.slice(i + 1).split(" / ").map(x => { const [en, bet, s] = x.split("|").length > 3 ? [x.split("|")[0], x.split("|")[1], x.split("|").slice(2).join("|")] : x.split("|"); return { en: en.trim(), bet, s }; }) }; });
+`.trim().split("\n").map(l => { const i = l.indexOf(":"); return { no: l.slice(0, i), b: l.slice(i + 1).split(" / ").map(x => { const [en, bet, s] = x.split("|").length > 3 ? [x.split("|")[0], x.split("|")[1], x.split("|").slice(2).join("|")] : x.split("|"); const alle = en.trim().split("/"); return { en: alle[0], alle, bet, s }; }) }; });
 const KOLL = R(`make|a mistake|gjøre en feil\nmake|breakfast|lage frokost\nmake|a phone call|ta en telefon\nmake|friends|få venner\nmake|a plan|legge en plan\nmake|noise|bråke\ndo|your homework|gjøre lekser\ndo|the shopping|handle\ndo|the washing-up|ta oppvasken\ndo|a puzzle|legge puslespill\ndo|your best|gjøre ditt beste\ntake|a photo|ta et bilde\ntake|a shower|ta en dusj\ntake|the bus|ta bussen\nhave|a good time|ha det gøy\nhave|a cold|være forkjølet\nplay|the drums|spille trommer\ntell|the truth|si sannheten\ntell|a joke|fortelle en vits\ntell|a lie|lyve\npay|attention|følge med\nride|a bike|sykle`);
 const PROG = R(`Jeg har det bra.|I'm fine.|I have it good.|<I'm fine> er det folk sier. Ord for ord blir det rart på engelsk.
 Hva heter du?|What's your name?|What do you hate?|«Heter» og <hate> ligner, men <hate> betyr å hate!
@@ -1862,7 +1866,7 @@ const OB6 = {
   koll: (r, n) => { const x = r.av(vindu(KOLL, n)), f = ["make", "do", "take", "have", "tell", "play"].filter(v => v !== x[0] && !(x[1] === "a phone call" && v === "take") && !(x[1] === "breakfast" && v === "have") && !(x[1] === "a shower" && v === "have") && !(x[1] === "a plan" && v === "have") && !(x[1] === "friends" && v === "have") && !(x[1] === "a puzzle") && !(x[1] === "a photo" && v === "have") && !(x[1] === "a joke" && v === "make") && !(x[1] === "a bike")), g = f.length > 1 ? r.trekk(f, 2) : ["say", "go"]; return FY(`Hvilket verb hører sammen med uttrykket? («${x[2]}»)`, `[${x[0]}|${g.join("|")}] ${x[1]}`, [{ t: `<${x[0]} ${x[1]}> = ${x[2]}.` }, { t: "Slike faste par må læres sammen. Slår du opp substantivet i en god ordbok, står verbet i eksemplene." }], { hint: "Si uttrykket høyt. Hva har du hørt før?" }); },
   kollPar: (r, n) => { const f = r.bland([...new Set(KOLL.map(x => x[0]))]).filter(v => v !== "have").slice(0, 4), l = f.map(v => r.av(KOLL.filter(x => x[0] === v && !["a phone call", "breakfast", "a puzzle", "a joke", "a plan", "friends", "the bus"].includes(x[1])))); return PA("Hvilke ord hører sammen?", l.map(x => [x[0], x[1]]), l.map(x => ({ t: `<${x[0]} ${x[1]}> = ${x[2]}` })), { ...EN, hint: "Prøv dem høyt etter hverandre." }); },
   prog: (r, n) => { const x = r.av(vindu(PROG, n, 7)); return V(`Hvordan sier du «${x[0]}» på engelsk?`, x[1], [x[2]], [{ t: x[3] }, { t: "Oversettelsesprogrammer er mye bedre enn før, men les alltid gjennom og sjekk om det gir mening." }], { ...EN, hint: "Oversett **meningen**, ikke ett og ett ord." }); },
-  sett: (r, n) => { const o = r.av(vindu(TOB, n)), x = r.av(o.b), s = x.s.replace(/\[([^|]+)\|[^\]]+\]/, "____"); return TE(`Skriv ordet som mangler. Det betyr «${o.no}».\n\n<${s}>`, x.en, [{ t: `<${s.replace("____", x.en)}>` }, { t: `Ikke <${o.b.find(y => y !== x).en}>, for det betyr «${o.no}» som i «${o.b.find(y => y !== x).bet}».` }], { ...EN, hint: `Tenk på «${x.bet}». Ordet begynner på **${x.en[0]}** og har ${x.en.length} bokstaver.` }); }
+  sett: (r, n) => { const o = r.av(vindu(TOB, n)), x = r.av(o.b), s = x.s.replace(/\[([^|]+)\|[^\]]+\]/, "____"); return TE(`Skriv ordet som mangler. Det betyr «${o.no}».\n\n<${s}>`, x.alle, [{ t: `<${s.replace("____", x.en)}>` }, { t: `Ikke <${o.b.find(y => y !== x).en}>, for det betyr «${o.no}» som i «${o.b.find(y => y !== x).bet}».` }], { ...EN, hint: `Tenk på «${x.bet}». Ordet begynner på **${x.en[0]}** og har ${x.en.length} bokstaver.` }); }
 };
 ferdighet({
   ...T6, id: "e6-ordbok", kap: "Språk og verden", navn: "The right word", ikon: "📚", om: "Velg riktig oversettelse, og bruk ordbok og oversettelsesprogram med hodet.",

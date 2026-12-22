@@ -25,7 +25,7 @@ plan("skriving", 2, {
     ["Da og når.", 3],
     ["Komma når du ramser opp.", 3],
     ["Å dele en tekst i avsnitt.", 3],
-    ["Å skrive på nynorsk.", 6]
+    ["Å skrive på nynorsk.", 4]
   ],
   uten: {},
   kap: [

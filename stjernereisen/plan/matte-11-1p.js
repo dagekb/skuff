@@ -1,5 +1,4 @@
-/* Planen for matte, VG1, kurset 1P (praktisk matematikk). Formatet står i js/plan.js. Ferdighetene ligger i fag/matte-11-1p.js og fag/matte-11-1pb.js.
-   Det som 1P og 1T har felles (potenser, standardform, røtter, likninger, lineære funksjoner, vekstfaktor, promille og enheter), ligger i fag/matte-11.js. */
+/* Planen for matte, VG1, kurset 1P (praktisk matematikk). Formatet står i js/plan.js. Alle ferdighetene ligger i fag/matte-11-1p.js og fag/matte-11-1pb.js. */
 plan("matte", 11, {
   kurs: "1P", navn: "1P", sett: ["matte-1P"],
   kort: "Praktisk matematikk for hverdag og arbeidsliv: prosent, priser, lønn og enheter, formler og regneark, og modeller du lager selv av ekte tall.",
@@ -21,10 +20,10 @@ plan("matte", 11, {
   ],
   ikke: [
     ["Prisindeks, kroneverdi og reallønn", 12],
-    ["Lån, avdrag og kredittkort", 12],
-    ["Standardavvik, kvartiler og kumulativ frekvens", 12],
-    ["Formlikhet, målestokk og arbeidstegninger", 12],
-    ["Likningssett og ulikheter i praktiske situasjoner", 12],
+    ["Mer om lån, avdrag og kredittkort, som du møtte på 10. trinn", 12],
+    ["Standardavvik og kumulativ frekvens, og mer om kvartiler", 12],
+    ["Arbeidstegninger, og mer om formlikhet og målestokk", 12],
+    ["Mer om likningssett og ulikheter i praktiske situasjoner", 12],
     ["Derivasjon og momentan vekstfart", 12]
   ],
   kap: [

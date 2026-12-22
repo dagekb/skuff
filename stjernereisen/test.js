@@ -11,6 +11,8 @@ let feil = 0, antall = 0; const meld = (id, m) => { feil++; if (feil <= 80) cons
 // Vanlig tekst inne i en formel (F.steg eller $…$) blir uleselig: bruk \\text{…}. Fargevariabler må finnes i stilfilene, ellers blir feltet svart
 const formler = new Map(), mt0 = MT; globalThis.MT = (q, b) => { const r = String(q).replace(/\\(text|farge|mathbb)\s*\{[^{}]*\}/g, " ").replace(/\\[a-zA-Z]+/g, " "), o = r.match(/[a-zæøå]{4,}/i); if (o && !/^[A-ZÆØÅ]+$/.test(o[0]) && !(o[0].length < 5 && /[A-Z]/.test(o[0]))) formler.set(q, o[0]); return mt0(q, b); };
 const css = ["stil", "alder"].map(f => fs.readFileSync(path.join(__dirname, "css", f + ".css"), "utf8")).join(""), motor = ["figurer", "typer", "tegninger", "app"].map(f => fs.readFileSync(path.join(__dirname, "js", f + ".js"), "utf8")).join("");
+// F.tx(…, { f: "svak" }) blir svart når fargen ikke finnes i FARGE
+const ukjentFarge = g => { for (const m of String(g || "").matchAll(/\b(?:fill|stroke)="([a-zA-ZæøåÆØÅ]+)"/g)) if (!/^(none|transparent|currentColor|white|black|inherit|gold|red|blue|green|gray|grey|orange|brown|pink|purple|yellow)$/.test(m[1])) return m[1]; return ""; };
 for (const fil of filer) {
   const for0 = FERDIGHETER.length, t0 = Date.now();
   formler.clear(); for (const v of new Set([...fs.readFileSync(path.join(__dirname, "fag", fil), "utf8").matchAll(/var\((--[a-z0-9-]*[a-z0-9])[,)]/g)].map(m => m[1]))) if (!css.includes(v + ":") && !motor.includes(v + ":") && !/^--(d|v|c|f)$/.test(v)) meld(fil, `fargen ${v} finnes ikke (bruk --ink, --kort, --felt, --kant, --svak eller FARGE)`);
@@ -22,13 +24,14 @@ for (const fil of filer) {
       const s = [].concat(typeof f.forklar === "function" ? f.forklar() : f.forklar).map(x => typeof x === "string" ? { t: x } : x); if (s.length < 2 || !s[0]) meld(f.id, "forklar må ha minst to steg");
       s.forEach((x, i) => { if (!x || typeof x.t !== "string" || !x.t.trim()) return meld(f.id, `forklar steg ${i + 1} mangler tekst`); T(x.t); tale(x.t); if (/undefined|NaN|\[object|Infinity/.test(x.t + (x.f || ""))) meld(f.id, `forklar steg ${i + 1} inneholder undefined/NaN/[object]`); });
     } catch (e) { meld(f.id, "forklar feiler: " + e.message); }
+    try { [].concat(typeof f.forklar === "function" ? f.forklar() : f.forklar).forEach((x, i) => { const g = ukjentFarge(x && x.f); if (g) meld(f.id, `forklar steg ${i + 1}: fargen «${g}» finnes ikke`); }); } catch (e) {}
     const unike = new Set(), typer = new Set();
     for (let n = 1; n <= 5; n++) for (let i = 0; i < PR; i++) {
       const fro = n * 1000 + i; let o; antall++;
       try { o = f.oppgave(n, tilfeldig(fro)); } catch (e) { meld(f.id, `nivå ${n}, frø ${fro}: ${e.message}`); break; }
-      const l = sjekkOppgave(o); for (const q of Array.isArray(o.deler) ? o.deler : [o]) if (q.type === "fri" && q.min) { const antall = (String(q.eksempel).match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length; if (antall < q.min) l.push(`eksempelet har ${antall} ord, men eleven må skrive minst ${q.min}`); }
+      const l = sjekkOppgave(o); for (const q of [o, ...(o.deler || [])]) { if (q.fig !== undefined && q.fig !== null && q.fig !== false && typeof q.fig !== "string") l.push("fig er ikke en ferdig figur"); const g = ukjentFarge(q.fig) || [].concat(q.losning || []).map(x => ukjentFarge(x && x.f)).find(Boolean); if (g) l.push(`fargen «${g}» finnes ikke`); } for (const q of Array.isArray(o.deler) ? o.deler : [o]) if (q.type === "fri" && q.min) { const antall = (String(q.eksempel).match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length; if (antall < q.min) l.push(`eksempelet har ${antall} ord, men eleven må skrive minst ${q.min}`); }
       if (l.length) { meld(f.id, `nivå ${n}, frø ${fro}: ${l.slice(0, 3).join("; ")}`); break; }
-      (Array.isArray(o.deler) ? o.deler : [o]).forEach(d => typer.add(d.type)); unike.add(JSON.stringify([o.sp, o.svar, o.tekst, o.fig, o.par, o.ord, o.ting, o.riktige, o.passasje && (typeof o.passasje.tekst === "string" ? o.passasje.tekst : o.passasje.tittel)]));
+      (Array.isArray(o.deler) ? o.deler : [o]).forEach(d => typer.add(d.type)); unike.add(JSON.stringify([o.sp, o.svar, o.tekst, o.fig, o.par, o.ord, o.biter, o.ting, o.riktige, o.passasje && (typeof o.passasje.tekst === "string" ? o.passasje.tekst : o.passasje.tittel)]));
     }
     const krav = f.faa || (f.fag === "matte" ? 25 : 12); if (unike.size < krav && antall) meld(f.id, `bare ${unike.size} ulike oppgaver (minst ${krav})`);
     if (f.rask) try { for (let i = 0; i < 60; i++) { const q = f.rask(tilfeldig(i), 1 + i % 5), l = [q.svar, ...(q.feil || [])]; if (!erTekst(q.q) || l.length < 3 || l.length > 4 || !l.every(erTekst) || !ulike(l)) { meld(f.id, `rask, frø ${i}: ${JSON.stringify(q)}`); break; } T(typeof q.q === "string" ? q.q : ""); } } catch (e) { meld(f.id, "rask feiler: " + e.message); }

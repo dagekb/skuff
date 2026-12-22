@@ -21,7 +21,7 @@ plan("matte", 4, {
     ["Regne med brøk", 5],
     ["Regne ut hvor sannsynlig noe er", 5],
     ["Gange to tall som begge har flere sifre", 5],
-    ["Tall med komma, som 2,5", 6],
+    ["Tall med komma, som 2,5", 5],
     ["Arealet av trekanter, og omkretsen av en sirkel", 6],
     ["Tall under null", 7],
     ["Hvilken rekkefølge du skal regne i når stykket har flere regnetegn", 7],

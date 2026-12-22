@@ -33,7 +33,7 @@ const USA = "colour color,favourite favorite,neighbour neighbor,neighbours neigh
 const bytt = (s, a, b, mer = "") => { const re = new RegExp("(^|[^A-Za-z'])" + a.replace(/'/g, "['’]") + "(?![A-Za-z'’])" + mer, "gi"); return s.replace(re, (m, f) => f + (/[A-Z]/.test(m.slice(f.length)[0]) && !/^I\b/.test(b) ? stor(b) : b)); };
 const PART = "(?= (?:not|never|already|just|always|been|been|[a-z]+ed|gone|done|seen|made|taken|given|written|lost|found|known|met|left|bought|broken|eaten|forgotten|told|spoken|read|won|got|kept|sent|spent|become|begun|chosen|grown|heard|held|put|run|said|stolen|thought|worn|built|come|had)\\b)";
 // Alle måtene et svar kan skrives på: korte og lange former, britisk og amerikansk, med og uten komma. «Yes, I am.» kortes ikke: kortformen må ha noe etter seg.
-const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0; i < ut.length && ut.length < 70; i++) { const s = ut[i], nye = []; KORT.forEach(([a, b]) => { nye.push(bytt(s, a, b, /not$|cannot/.test(a) ? "" : / (have|has|had)$/.test(a) ? PART : "(?= [A-Za-z])")); if (!/n't$/.test(b) || !new RegExp("^" + b, "i").test(s)) nye.push(bytt(s, b, a, / (have|has|had|is|would)$/.test(a) ? / (have|has|had)$/.test(a) ? PART : PART.replace("(?=", "(?!") : "")); }); USA.forEach(([a, b]) => { nye.push(bytt(s, a, b), bytt(s, b, a)); }); nye.forEach(x => { if (x !== s && !ut.includes(x)) ut.push(x); }); } return [...new Set([...ut, ...ut.map(s => s.replace(/,/g, "")), ...ut.map(s => s.replace(/([a-z])-([a-z])/g, "$1 $2"))])]; };
+const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0; i < ut.length && ut.length < 70; i++) { const s = ut[i], nye = []; KORT.forEach(([a, b]) => { nye.push(bytt(s, a, b, /not$|cannot/.test(a) ? "" : / (have|has|had)$/.test(a) ? PART : "(?= [A-Za-z])")); if (!/n't$/.test(b) || !new RegExp("^" + b, "i").test(s)) nye.push(bytt(s, b, a, / (have|has|had|is|would)$/.test(a) ? / (have|has|had)$/.test(a) ? PART : PART.replace("(?=", "(?!") : "")); }); USA.forEach(([a, b]) => { nye.push(bytt(s, a, b), bytt(s, b, a)); }); nye.forEach(x => { if (x !== s && !ut.includes(x)) ut.push(x); }); } return [...new Set([...ut, ...ut.map(s => s.replace(/,/g, "")), ...ut.map(s => s.replace(/([a-z']) (so|but|and|or|because|although|while|after|before|if|when|unless|until) /g, "$1, $2 ")), ...ut.map(s => s.replace(/([a-z])-([a-z])/g, "$1 $2"))])]; };
 
 /* ---------- Oppgaver ---------- */
 const V = (sp, svar, feil, losning, mer) => ({ type: "valg", sp, svar, feil, losning, ...mer });
@@ -47,11 +47,11 @@ const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });     
 
 /* ---------- Setningsbank ----------  «She [plays|play] chess. | regelkode | (play) = plays / …». Første i klammen er riktig.
    Tredje felt er bare med når formen kan skrives uten å velge: ordet i parentesen, og eventuelt andre riktige former etter «=». */
-const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => s.replace(/\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
+const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => f === "–" ? s.replace(/\[[^\]]+\] ?/, "") : s.replace(f[0] === "'" ? / ?\[[^\]]+\]/ : /\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
 const bank = (tekst, regler, hint) => L(tekst).map(x => { const [s, k, c] = del(x); if (!regler[k]) throw new Error("Mangler regel " + k + " for: " + s); const [cue, alt = ""] = (c || "").split("=").map(y => y.trim()); return { s, regel: regler[k], cue, alt: alt ? alt.split("/").map(y => y.trim()) : [], hint: hint || "Les hele setningen. Se etter ordene som bestemmer formen." }; });
 const vis = x => [{ t: `<${hel(x.s)}>` }, { t: x.regel }];
 const B = {   // lager oppgaver av en setningsbank l
-  fyll: l => (r, n) => { const x = r.av(vindu(l, n)); return FY(sp("fyll", n), x.s, vis(x), { hint: x.hint, hvis: Object.fromEntries(feilene(x.s).map(f => [f, `Les setningen en gang til med <${f}>. ${x.regel}`])) }); },
+  fyll: l => (r, n) => { const x = r.av(vindu(l, n)); return FY(sp("fyll", n), x.s, vis(x), { hint: x.hint, hvis: Object.fromEntries(feilene(x.s).map(f => [f, `Les setningen en gang til ${f === "–" ? "uten et ord der" : `med <${f}>`}. ${x.regel}`])) }); },
   fylle: (l, k = 2) => (r, n) => { const v = r.trekk(vindu(l, n), k); return FY(sp("fylle", n), v.map(x => x.s).join("\n"), v.map(x => ({ t: `<${hel(x.s)}> ${x.regel}` })), { hint: v[0].hint }); },
   velg: l => (r, n) => { const x = r.av(vindu(l, n)); return V(sp("velg", n), hel(x.s), feilene(x.s).map(f => medFeil(x.s, f)), vis(x), { ...EN, hint: x.hint }); },
   rett: l => (r, n) => { const x = r.av(vindu(l, n)), f = r.av(feilene(x.s)); return TE(sp("rett", n), [hel(x.s), ...x.alt.map(a => medFeil(x.s, a))], [{ t: `Feilen er <${f}>. Det skal være <${rett1(x.s)}>.` }, ...vis(x)], { ...EN, start: medFeil(x.s, f), hint: x.hint }); },
@@ -61,12 +61,12 @@ const B = {   // lager oppgaver av en setningsbank l
   skriv: (l, q = SP.skriv) => (r, n) => { const x = r.av(vindu(l.filter(x => x.cue), n)); return TE(`${q[+eng(n)]}\n\n<${medFeil(x.s, "____")}>\n${x.cue}`, [rett1(x.s), ...x.alt], vis(x), { ...EN, hint: x.hint }); }
 };
 /* ---------- Skriv om ----------  «fra | til = også riktig = … | feil | feil || regel». Samme setning sagt på en annen måte */
-const ombank = tekst => L(tekst).map(x => { const [a, regel = ""] = del(x, "||"), [fra, til, ...feil] = del(a), [svar, ...alt] = til.split(" = ").map(y => y.trim()); return { fra, svar, alt, feil, regel }; });
+const ombank = tekst => L(tekst).map(x => { const [a, regel = ""] = del(x, "||"), [fra, til, ...feil] = del(a), [svar, ...alt] = til.split(/ = | \/ /).map(y => y.trim()); return { fra, svar, alt, feil, regel }; });
 const OM = (l, sporsmal, hint) => {   // sporsmal: { velg, bygg, skriv } = [norsk, engelsk]
   const S = (k, n) => sporsmal[k][+eng(n)], los = x => [{ t: `<${x.svar}>` }, { t: x.regel }];
   const o = {
     velg: (r, n) => { const x = r.av(vindu(l, n)); return V(`${S("velg", n)}\n\n<${x.fra}>`, x.svar, x.feil, los(x), { ...EN, hint }); },
-    bygg: (r, n) => { const x = r.av(vindu(l, n).filter(x => x.svar.split(" ").length <= 11)), o = x.svar.split(" "), smaa = o.map(w => w.toLowerCase().replace(/[^a-z']/g, "")), mer = x.feil.flatMap(f => f.replace(/,/g, "").split(" ")).filter(w => !smaa.includes(w.toLowerCase().replace(/[^a-z']/g, "")) && !/[.?!A-Z]/.test(w)); return { type: "bygg", sp: `${S("bygg", n)}\n\n<${x.fra}>`, svar: o, ekstra: n > 2 ? [...new Set(mer)].slice(0, 2) : [], ogsaa: x.alt, skille: " ", ...EN, hint: `Setningen begynner med <${o[0]}>.`, losning: los(x) }; },
+    bygg: (r, n) => { const x = r.av(vindu(l, n).filter(x => x.svar.split(" ").length <= 11)), o = x.svar.split(" "), smaa = o.map(w => w.toLowerCase().replace(/[^a-z']/g, "")), mer = x.feil.flatMap(f => f.replace(/,/g, "").split(" ")).filter(w => !smaa.includes(w.toLowerCase().replace(/[^a-z']/g, "")) && !/[.?!A-Z]/.test(w)), ekstra = n > 2 ? [...new Set(mer)].slice(0, 2) : [], kan = a => { const b = [...o, ...ekstra]; return a.split(" ").every(w => { const i = b.indexOf(w); return i >= 0 && b.splice(i, 1); }); }; return { type: "bygg", sp: `${S("bygg", n)}\n\n<${x.fra}>`, svar: o, ekstra, ogsaa: x.alt.filter(kan), skille: " ", ...EN, hint: `Setningen begynner med <${o[0]}>.`, losning: los(x) }; },
     skriv: (r, n) => { const x = r.av(vindu(l, n)); return TE(`${S("skriv", n)}\n\n<${x.fra}>`, [x.svar, ...x.alt], los(x), { ...EN, hint: hint || `Setningen begynner med <${x.svar.split(" ").slice(0, 2).join(" ")}>.` }); }
   }; return o;
 };
@@ -87,7 +87,7 @@ const gloser = (o, tekst, grupper = "", ekstra) => {
     setninger: k => (r, n) => { const l = r.trekk(W(n), k); return FY(sp("fylle", n), l.map(x => x.s).join("\n"), l.map(x => ({ t: `<${hel(x.s)}> (${x.no})` })), { hint: "Ta det hullet du er sikrest på først." }); },
     forklaring: (r, n) => { const x = r.av(W(n)); return V(`${sp("hvilketOrd", n)}\n\n<${x.d}>`, x.en, lik(r, n, x, "en", y => y === x || !x.d.includes(y.en) && !y.d.includes(x.en)), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: "Finn de viktigste ordene i forklaringen først." }); },
     skriv: (r, n) => { const x = r.av(W(n)); return TE(`Skriv på engelsk: **${x.no}**${bok(x)}`, godtaOrd(x), sv(x), { ...EN, hint: hintB(x) }); },
-    skrivSetn: (r, n) => { const x = r.av(W(n)); return TE(`${sp("skrivOrd", n)}${n < 5 ? ` (${x.no})` : bok(x)}\n\n<${medFeil(x.s, "____")}>`, [rett1(x.s), ...(rett1(x.s) === x.en ? x.alle.slice(1) : [])], sv(x), { ...EN, hint: n < 5 ? hintB(x) : `Det betyr «${x.no}».` }); },
+    skrivSetn: (r, n) => { const x = r.av(W(n)); return TE(`${sp("skrivOrd", n)}${n < 5 ? ` (${x.no})` : bok(x)}\n\n<${medFeil(x.s, "____")}>`, [rett1(x.s), ...(rett1(x.s) === x.en ? x.alle.slice(1) : [])], sv(x), { ...EN, hint: n < 5 ? hintB({ en: rett1(x.s) }) : `Det betyr «${x.no}».` }); },
     skrivDef: (r, n) => { const x = r.av(W(n)); return TE(`${sp("skrivDef", n)}${bok(x)}\n\n<${stor(x.d)}>`, godtaOrd(x), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: `Det betyr «${x.no}».` }); },
     diktat: (r, n) => { const x = r.av(W(n)); return TE(sp("diktat", n), godtaOrd(x), sv(x), { ...EN, ...hor(x.en, `Skriv på engelsk: ${x.no}${bok(x)}`), hint: hintB(x) }); },
     sorter: (r, n) => { const g = r.trekk(G, Math.min(G.length, n > 3 ? 3 : 2)), t = r.bland(g.flatMap((q, i) => r.trekk(q.o, 3).map(w => [w, i]))); return SO(sp("sorter", n), g.map(q => q.navn), t, g.map((q, i) => ({ t: `**${q.navn}:** <${t.filter(z => z[1] === i).map(z => z[0]).join(", ")}>` })), { ...EN, hint: "Tenk på hva hvert ord betyr på norsk." }); },
@@ -184,11 +184,11 @@ const tidslinje = (l, { naa = 70, d = .3, lapp = "now" } = {}) => F.svg(440, 128
 const tab = (l, o) => F.tabell(l.map(r => r.map(e)), o), arket = (t, o) => F.ark(e(t), o);
 
 /* ============================================================ ORDFORRÅD ============================================================ */
-const kGlo = bank(`Thousands of people were forced to [flee|escape from|run] the war. | flee
-The country [relies|trusts|leans] on imported food. | rely
+const kGlo = bank(`Thousands of people were forced to [flee|fly|run] the war. | flee
+The country [relies|trusts|believes] on imported food. | rely
 We must [tackle|attack against|grab] the problem before it gets worse. | tackle
 Food prices have [risen|raised|grown up] sharply. | rise
-The two sides signed a [peace|peaceful|piece] agreement. | peace
+The two sides signed a [peace|pace|piece] agreement. | peace
 Many species are threatened [with|by the|for] extinction. | threat
 Aid was sent to the areas that were [hit|beaten|knocked] hardest by the flood. | hit
 We have to [cut|cut off|cut out of] emissions by half. | cut
@@ -226,9 +226,9 @@ ceasefire | våpenhvile | The [ceasefire|bonfire|campfire] lasted for only two d
 humanitarian | humanitær | The war has led to a [humanitarian|human|vegetarian] crisis. | about helping people who suffer
 exploit | å utnytte | Some companies [exploit|explore|export] workers by paying them almost nothing. | to use somebody unfairly for your own profit
 displaced | fordrevet, på flukt | More than a million people were [displaced|replaced|misplaced] by the flood. | forced to leave their home
-deforestation | avskoging | [Deforestation|Pollution|Migration] has left large areas without trees. | the cutting down of forests
+deforestation | avskoging | [Deforestation|Population|Migration] has left large areas without trees. | the cutting down of forests
 supply chain | forsyningskjede | Do you know every step in the [supply chain|food fight|key chain] of your phone? | all the steps from raw material to finished product`,
-`Conflict and peace | treaty, ceasefire, border, weapons
+`Conflict and peace | treaty, ceasefire, invasion, weapons
 Climate and nature | drought, renewable, deforestation, emissions
 Trade and work | goods, supply chain, child labour, factory
 People on the move | refugee, displaced, asylum, migration`, [B.fyll(kGlo), B.velg(kGlo), B.finn(kGlo)]);
@@ -254,10 +254,10 @@ Compare … = Write about similarities and differences. || Husk begge deler.
 Discuss … = Look at a topic from several sides. || Argumenter for og imot, og gjerne en konklusjon.
 Summarise … = Give only the main points. || Med egne ord, uten detaljer og egne meninger.
 Reflect on … = Think about what something means to you or others. || Bruk erfaringer og still spørsmål.
-Give reasons for … = Say why. || <Because, since, therefore>.
 Refer to the text = Use examples or quotes from it. || Bruk sitater eller vis til bestemte steder.
-Outline … = Give a short overview. || Hovedtrekkene, kort.
-Account for … = Explain the reasons for something in detail. || Gjør rede for.
+List … = Write the points one after another, without explaining them. || En punktliste holder.
+Define … = Say exactly what a word means. || Forklar begrepet.
+Rewrite … = Write the same content again in a different way. || For eksempel fra dialog til referat.
 Assess … = Judge how good, true or important something is. || Vurder.`), { par: ["", "<What does the task want you to do? Match.>"], a: ["", "<Which instruction means this?>"], b: ["", "<What does this instruction ask you to do?>"] }, "Handler det om hvordan noe er, hvorfor det skjer, eller hva du mener?");
 gloser({ id: "e10-eksamen", kap: "Ord og nyanser", navn: "Words for school texts", ikon: "Exam", om: "Ordene i oppgaver og i tekster om tekster: discuss, claim, purpose.",
   forklar: () => [
@@ -266,7 +266,7 @@ gloser({ id: "e10-eksamen", kap: "Ord og nyanser", navn: "Words for school texts
     { t: "<Affect> er verbet, <effect> er substantivet.", f: linjer([["Music", ["affects", "bla", "verb"], "our mood."], ["Music has an", ["effect", "oransje", "substantiv"], "on our mood."]]) },
     { t: "Vanlige feil:", f: feilrett([["The text discusses about racism.", "The text discusses racism."], ["The text handles about a boy.", "The text is about a boy."]]) }
   ] }, `
-topic | tema, emne | The [topic|author|title] of today's discussion is freedom of speech. | what a text or a talk is about
+topic | tema, emne | The [topic|author|chapter] of today's discussion is freedom of speech. | what a text or a talk is about
 purpose | hensikt | The [purpose|topic|person] of an advert is to sell something. | the reason why something is done
 author | forfatter | The [author|audience|actor] wrote the book when she was only nineteen. | the person who has written a text
 similarity | likhet | One [similarity|difference|security] between the stories is that both take place at sea. | a way in which two things are alike
@@ -279,8 +279,8 @@ majority | flertall | The [majority|minority|maturity], 70 per cent, voted yes. 
 advantage | fordel | One [advantage|disadvantage|adventure] of cycling is that it is free. | something that makes one choice better
 disadvantage | ulempe | The biggest [disadvantage|advantage|discovery] is that it takes too long. | something that makes one choice worse
 suggest | å antyde, foreslå | The results [suggest|subtract|surprise] that music helps us to concentrate. | to show that something may be true
-highlight | å framheve | The writer wants to [highlight|headlight|hide] how unfair the rule is. | to make something easy to notice
-reveal | å avsløre, vise | In the last line, the author [reveals|repeats|removes] who the thief is. | to show something that was hidden
+highlight | å framheve | The writer wants to [highlight|headlight|hijack] how unfair the rule is. | to make something easy to notice
+reveal | å avsløre, vise | In the last line, the author [reveals|revolves|removes] who the thief is. | to show something that was hidden
 excerpt | utdrag | Read the [excerpt|expert|exception] from the novel and answer the questions. | a short part taken from a longer text
 audience | publikum, målgruppe | The [audience|author|ambulance] for this leaflet is parents of small children. | the people a text is meant for
 portray | å framstille | The film [portrays|betrays|ports] the king as a lonely man. | to describe or show somebody in a certain way
@@ -306,17 +306,17 @@ Smoking is [harmful|harm|harmless] to your lungs. | adj | (harm)
 You can't trust him. He's completely [unreliable|reliable|rely]. | neg | (reliable)
 What is the [height|high|highness] of the tower? | noun | (high)
 Regular exercise will [strengthen|strong|strength] your heart. | verb | (strong)
-Her handwriting is [illegible|unlegible|legible], so nobody can read the note. | neg | (legible)
+Her handwriting is [illegible|unlegible|legible], so nobody can read the note. | neg | (legible) = not legible
 There was no [explanation|explain|explaination] for the strange light. | noun | (explain)
 I found his behaviour totally [unacceptable|acceptable|accept], and I told him so. | neg | (accept)
 The [growth|grow|grown] of the city has been enormous. | noun | (grow)
-He was accused of [dishonesty|honest|dishonest]. | noun | (honest)
+He was accused of [dishonesty|honest|dishonest]. | noun | (honest) = being dishonest
 Please check the [pronunciation|pronounciation|pronounce] of the word. | noun | (pronounce)
 The [length|long|longness] of the film is a problem. | noun | (long)
 The view from the top was [breathtaking|breath|breathing]. | adj | (breath)
 You must take his age into [consideration|consider|considerate]. | noun | (consider)
-Many people [misunderstood|misunderstand|understood] the message, so she had to explain it again. | pre | (understand)
-The dish was so salty that it was [inedible|edible|unedible]. | neg | (edible)`, {
+Many people [misunderstood|misunderstand|understood] the message, so she had to explain it again. | pre | (understand) = had misunderstood / didn't understand
+The dish was so salty that it was [inedible|edible|unedible]. | neg | (edible) = not edible`, {
   noun: "Her trengs et **substantiv**. Vanlige endelser: <-tion, -ment, -ness, -ity, -ance>. Noen er uregelmessige: <know – knowledge, high – height>.", adj: "Her trengs et **adjektiv**. Vanlige endelser: <-ful, -less, -able, -ous, -ing>.", adv: "Her trengs et **adverb**, som regel med <-ly>.", neg: "Meningen er nektende. Forstavelsen avhenger av ordet: <un-, in-, im-, il-, ir-, dis->.", verb: "Her trengs et **verb**. Noen lages med <-en>: <shorten, strengthen, widen>.", pre: "<Mis-> betyr «feil»: <misunderstand> = misforstå. Setningen står i fortid." }, "Hvilken ordklasse trengs i hullet? Er meningen positiv eller nektende?");
 const kFamG = GR(gruppebank(`Noun | freedom ; honesty ; arrival ; weakness ; movement ; childhood ; importance ; belief ; death || Endelser: <-dom, -ty, -al, -ness, -ment, -hood, -ance>.
 Verb | widen ; realise ; simplify ; believe ; enable ; weaken ; modernise ; prove ; clarify || Endelser: <-en, -ise, -ify>.
@@ -341,8 +341,8 @@ appear = disappear`), { par: ["", "<Match each word with its opposite.>"], a: ["
 const kFamS = B.skriv(kFam, ["", "<Use the word in brackets to make a word that fits.>"]);
 ferd({ id: "e10-ordfamilier", kap: "Ord og nyanser", navn: "Build the right word", ikon: "-tion", om: "Gjør om ord til riktig ordklasse, og finn riktig forstavelse.", rask: B.rask(kFam),
   forklar: () => [
-    { t: "Ett ord kan gi deg en hel familie. Endelsen viser **ordklassen**.", f: tab([["Verb", "Noun", "Adjective", "Adverb"], ["<succeed>", "<success>", "<successful>", "<successfully>"], ["<decide>", "<decision>", "<decisive>", "<decisively>"], ["<strengthen>", "<strength>", "<strong>", "<strongly>"]]) },
-    { t: "Finn ut hva hullet trenger. Etter <a/the/her> kommer et substantiv, foran et substantiv står et adjektiv.", f: linjer([["Her", ["decision", "bla", "substantiv"], "was final."], ["a", ["successful", "gronn", "adjektiv"], "artist"], ["She sang", ["beautifully", "lilla", "adverb"], "."]]) },
+    { t: "Ett ord kan gi deg en hel familie. Endelsen viser **ordklassen**.", f: tab([["Ordklasse", "Eksempel"], ["Verb", "<succeed>, <decide>"], ["Noun", "<success>, <decision>"], ["Adjective", "<successful>, <decisive>"], ["Adverb", "<successfully>, <decisively>"]]) },
+    { t: "Finn ut hva hullet trenger. Etter <a/the/her> kommer ofte et substantiv, og foran et substantiv står et adjektiv.", f: linjer([["Her", ["decision", "bla", "substantiv"], "was final."], ["a", ["successful", "gronn", "adjektiv"], "artist"], ["She sang", ["beautifully", "lilla", "adverb"], "."]]) },
     { t: "Nektende forstavelser tilpasser seg lyden som kommer etter.", f: tab([["Forstavelse", "Foran", "Eksempel"], ["<il->", "l", "<illegal>"], ["<ir->", "r", "<irregular>"], ["<im->", "m og p", "<impolite>"], ["<un-, in-, dis->", "resten", "<unhappy, invisible, dishonest>"]]) },
     { t: "Noen må du bare lære: <high – height, long – length, know – knowledge, prove – proof>. Og se opp for stavemåten:", f: feilrett([["pronounciation", "pronunciation"], ["explaination", "explanation"]]) }
   ], oppgave: grader([[B.fyll(kFam), kFamG.sorter(2, 3), kFamN.par(4), B.velg(kFam)], [B.fyll(kFam), kFamG.sorter(3, 3), kFamN.b, kFamS], [kFamS, kFamG.sorter(4, 2), kFamN.par(5), B.fylle(kFam)], [kFamS, kFamG.hvilke, kFamN.a, B.fylle(kFam, 3), B.finn(kFam)], [kFamS, B.rett(kFam), B.fylle(kFam, 4), kFamG.sorter(3, 3)]]) });
@@ -360,7 +360,7 @@ take something for granted = not be thankful for it because you are used to it |
 put yourself in someone's shoes = imagine how somebody else feels || «Sette seg inn i en annens situasjon».
 the ball is in your court = it's your turn to decide || Fra tennis.
 go the extra mile = do more than you have to || «Gjøre litt ekstra».
-learn the ropes = learn how to do a new job || Fra seilskutetiden, da man måtte lære tauene.
+learn the ropes = learn how to do a new job || Trolig fra seilskutetiden, da man måtte lære tauene.
 turn over a new leaf = start behaving better || «Begynne med blanke ark».
 burn your bridges = make it impossible to go back || «Brenne broer».
 a wake-up call = something that makes you see that you must change || «En vekker».
@@ -441,8 +441,8 @@ ferd({ id: "e10-idiomer", kap: "Ord og nyanser", navn: "Idioms and proverbs", ik
     { t: "Bruk dem med måte. Ett godt idiom løfter en tekst, fem på rad gjør den slitsom. I formelle tekster er det best å skrive rett fram." }
   ], oppgave: grader([[kIdi.par(4), kIdi.b, kOrd.par(4), B.fyll(kIdiS)], [kIdi.par(4), B.fyll(kIdiS), kOrd.par(5), kIdi.a, replikk(kIdiT)], [kIdi.par(5), B.velg(kIdiS), kOrd.b, replikk(kIdiT), kIdi.b], [kIdi.par(5), B.fylle(kIdiS, 3), kOrd.a, replikk(kIdiT), kIdi.a], [B.fylle(kIdiS, 4), kIdi.par(6), kOrd.par(6), B.finn(kIdiS), replikk(kIdiT)]]) });
 
-const kLad = GR(gruppebank(`Positive | slim ; curious ; determined ; youthful ; relaxed ; confident ; unique ; cosy ; aroma ; generous || Gir et godt inntrykk.
-Negative | skinny ; nosy ; stubborn ; childish ; lazy ; arrogant ; weird ; cramped ; stench ; wasteful || Kan beskrive nesten det samme, men dømmer.`), { sorter: ["", "<Positive or negative feeling? Sort.>"], hvilke: ["", "<Which words sound '#'?>"] }, "Ville du blitt glad om noen brukte ordet om deg?");
+const kLad = GR(gruppebank(`Positive | thrifty ; curious ; determined ; youthful ; relaxed ; confident ; unique ; cosy ; aroma ; generous || Gir et godt inntrykk.
+Negative | stingy ; nosy ; stubborn ; childish ; lazy ; arrogant ; weird ; cramped ; stench ; wasteful || Kan beskrive nesten det samme, men dømmer.`), { sorter: ["", "<Positive or negative feeling? Sort.>"], hvilke: ["", "<Which words sound '#'?>"] }, "Ville du blitt glad om noen brukte ordet om deg?");
 const kLadP = PAR(parbank(`determined = stubborn || Den som ikke gir seg, er bestemt eller sta.
 curious = nosy || Nysgjerrig på en fin måte, eller en som blander seg inn.
 youthful = childish || Ungdommelig eller barnslig.
@@ -483,7 +483,7 @@ const kTone = spm(`? What is the tone? "Oh, great. Another Monday." | sarcastic 
 F Which words show the writer's opinion? | "sadly" ; "so-called" ; "finally" | "on Tuesday" ; "12 per cent" || =Small words can colour a whole text.
 F Which expressions make a criticism softer? | "a little" ; "perhaps" ; "I'm not sure that …" | "obviously" ; "as usual" || =<Obviously> and <as usual> make it harsher.
 R Put the sentences in order from kind to harsh. | Perhaps we could try a different opening. / The opening could be better. / The opening doesn't work. / The opening is a disaster. || =The first uses <perhaps> and <we>, and the last one judges without helping.
-R Put the words in order from weakest to strongest. | I'm not very fond of it. / I don't like it. / I hate it. / I absolutely loathe it. || =<Loathe> is even stronger than <hate>.
+R Put the sentences in order from weakest to strongest. | I'm not very fond of it. / I don't like it. / I hate it. / I absolutely loathe it. || =<Loathe> is even stronger than <hate>.
 M Tap the sentence that isn't neutral. | The mayor spoke for ten minutes. / She presented a plan for new buses. / She ignored the real problem, as always. / The plan will be discussed in May. | 2 || =<Ignored>, <the real problem> and <as always> are all judgements.
 M Tap the sentence that is ironic. | I left home at eight. / The bus was forty minutes late. / What wonderful service! / I got to school at ten. | 2 || =Nobody thinks a bus that is 40 minutes late is wonderful.
 G Make the report neutral. | About two hundred [people|troublemakers|heroes] gathered outside the town hall. A spokesperson [said|whined|bragged] that the new road would [affect|destroy|save] three farms. The mayor [replied|sneered|admitted] that no decision had been made. || <People, said, affect> og <replied> dømmer ingen.
@@ -493,42 +493,42 @@ ferd({ id: "e10-nyanser", kap: "Ord og nyanser", navn: "Tone and loaded words", 
     { t: "To ord kan beskrive det samme, men få deg til å **føle** ulikt. Det kalles <connotation>.", f: spalter([["Positivt", "gronn", ["<determined>", "<curious>", "<relaxed>"]], ["Nesten det samme, negativt", "rod", ["<stubborn>", "<nosy>", "<lazy>"]]]) },
     { t: "Verbet som gjengir hva noen har sagt, kan farge hele setningen.", f: linjer([["She", ["said", "bla", "nøytralt"], "that it was late."], ["She", ["claimed", "oransje", "tviler"], "that it was late."], ["She", ["admitted", "rod", "ville skjule det"], "that it was late."]]) },
     { t: "**Eufemismer** pakker inn det ubehagelige. Noen ganger er det omtanke, andre ganger skjuler det hvem som har ansvaret.", f: tab([["They say", "It means"], ["<He passed away.>", "<He died.>"], ["<The staff was downsized.>", "<Many people lost their jobs.>"]]) },
-    { t: "Ironi sier det motsatte av det den mener. Se etter noe som ikke passer sammen: <\"What wonderful service!\"> når bussen er førti minutter for sen." }
+    { t: "Ironi er å si det motsatte av det man mener. Se etter noe som ikke passer sammen: <\"What wonderful service!\"> når bussen er førti minutter for sen." }
   ], oppgave: grader([[kLad.sorter(2, 3), kLadP.par(4), av(kTone), kEuf.b], [kLad.sorter(2, 4), kLadP.par(4), av(kTone), kEuf.par(4)], [kLadP.b, av(kTone), kEuf.par(4), kLad.hvilke], [kLadP.par(5), av(kTone), kEuf.a, av(kTone)], [av(kTone), kEuf.par(5), kLadP.a, av(kTone)]]), unike: 20 });
 
 /* ============================================================ GRAMMATIKK ============================================================ */
-const gTid = bank(`While I [was cooking|cooked|have cooked], the phone rang. | pc | (cook)
+const gTid = bank(`While I [was cooking|am cooking|have cooked], the phone rang. | pc | (cook) = cooked
 She [has worked|works|worked] here since 2019, and she still loves it. | pp | (work) = has been working
 Shakespeare [wrote|has written|was writing] at least thirty-seven plays. | ps | (write)
-Look at those clouds! It [is going to rain|will rains|rains]. | gt
+Look at those clouds! It [is going to rain|will rains|rains]. | gt | = 's going to rain / is about to rain / will rain / is raining
 We usually [walk|are walking|have walked] to school, but today we're taking the bus. | pr | (walk)
 I [haven't seen|didn't see|don't see] him since May. | pp | (not see) = 've not seen
 Water [boils|is boiling|has boiled] at a lower temperature in the mountains. | pr | (boil)
 This time tomorrow, I [will be sitting|will sit|sit] on a plane. | fc | (sit) = 'll be sitting
 How long [have you known|do you know|are you knowing] each other? | pp
-By the time we arrived, the film [had started|has started|starts]. | pq | (start)
+By the time we arrived, the film [had started|has started|starts]. | pq | (start) = had already started
 I [have been waiting|am waiting|wait] for an hour. Where are you? | ppc | (wait) = have waited
 The shop [closes|has closed|is closed] at six every day. | pr | (close)
-The ground is wet. It [has been raining|rains|is rain]. | ppc | (rain) = 's been raining
+The ground is wet. It [has been raining|rains|is rain]. | ppc | (rain) = 's been raining / has rained / rained / was raining
 She [was reading|has read|reads] when somebody knocked on the door. | pc | (read)
-When I was little, we [used to live|use to live|are used to live] on a farm. | used
-He [has just left|just leaves|had just leave]. You can still catch him. | pp | (just leave) = 's just left
+When I was little, we [used to live|use to live|are used to live] on a farm. | used | = lived
+He [has just left|just leaves|had just leave]. You can still catch him. | pp | (just leave) = 's just left / just left
 They [met|have met|had met] in 2015 and got married two years later. | ps | (meet)
 I [don't understand|am not understanding|didn't understood] what you mean. | stat | (not understand)
-This soup [tastes|is tasting|taste] wonderful. | stat | (taste)
-As soon as she [gets|will get|got] home, she will call you. | tids | (get)
+This soup [tastes|is tasting|taste] wonderful. | stat | (taste) = tasted
+As soon as she [gets|will get|got] home, she will call you. | tids | (get) = has got / has gotten
 We won't start until everyone [is|will be|was] here. | tids | (be)
-By 2030, they [will have built|will build|have built] a new bridge. | fp | (build) = 'll have built
-It was the first time I [had flown|have flown|flew]. | pq | (fly)
-It's the third time you [have asked|ask|asked] me that. | pp | (ask) = 've asked`, {
+By 2030, they [will have built|are building|have built] a new bridge. | fp | (build) = 'll have built
+It was the first time I [had flown|have flown|fly]. | pq | (fly) = flew / had ever flown
+It's the third time you [have asked|ask|had asked] me that. | pp | (ask) = 've asked / asked`, {
   pc: "<Was/were + -ing>: noe holdt på å skje da noe annet skjedde.", pp: "<Have> + partisipp: noe startet før og gjelder ennå, eller har betydning nå.", ps: "Vanlig fortid: noe som er helt ferdig, ofte med et bestemt tidspunkt eller en person fra fortiden.", gt: "<Going to>: Du ser tegn nå på hva som kommer til å skje.", pr: "Enkel presens: vaner, rutetider og det som alltid er sant.", fc: "<Will be + -ing>: noe som holder på å skje på et tidspunkt i framtiden.", pq: "<Had> + partisipp: noe som skjedde **før** noe annet i fortiden.", ppc: "<Have been + -ing>: noe har holdt på en stund. Du ser resultatet, eller det pågår ennå.", used: "<Used to> + grunnform: noe som var slik før.", stat: "Verb som <understand, know, taste, believe> brukes vanligvis ikke med <-ing> når de beskriver en tilstand.", tids: "Etter <when, as soon as, until> bruker engelsk presens om framtiden, ikke <will>.", fp: "<Will have> + partisipp: noe som er ferdig innen et tidspunkt i framtiden." }, "Finn tidsuttrykket. Er det ferdig, pågår det, eller kommer det?");
 const gTidG = GR(gruppebank(`Past simple | yesterday ; in 2012 ; two weeks ago ; last summer ; when I was six ; in the 1800s || Tidspunktet er ferdig.
 Present perfect | since Monday ; so far ; already ; yet ; ever ; up to now || Det har med **nå** å gjøre.
 Present continuous | at the moment ; right now ; Look! ; as we speak || Det skjer akkurat nå.
 Present simple | every day ; usually ; on Mondays ; twice a week ; never on Sundays || Vaner og rutiner.`), { sorter: ["", "<Which tense do these time expressions normally go with? Sort.>"], hvilke: ["", "<Which time expressions normally go with the '#'?>"] }, "Er tidspunktet over, eller når det fram til nå?");
-const gTidT = spm(`G Complete the story. | It was almost midnight, and it [was snowing|snowed|has snowed]. I [had lost|have lost|lose] my gloves, and my fingers were freezing. Suddenly I [heard|was hearing|have heard] a voice behind me. "[Have you seen|Did you saw|Do you see] a small dog?" it asked. || Bakgrunn: <was snowing>. Skjedde før: <had lost>. Handling: <heard>. Spørsmål som gjelder nå: <have you seen>.
+const gTidT = spm(`G Complete the story. | It was almost midnight, and it [was snowing|snowed|has snowed]. I [had lost|have lost|lose] my gloves, and my fingers were freezing. Suddenly I [heard|was hearing|have heard] a voice behind me. "[Have you seen|Did you saw|Have you saw] a small dog?" it asked. || Bakgrunn: <was snowing>. Skjedde før: <had lost>. Handling: <heard>. Spørsmål som gjelder nå: <have you seen>.
 G Complete the email. | I [have been learning|learn|am learn] Spanish for two years now. Last summer I [spent|have spent|spend] three weeks in Granada. At the moment I [am reading|read|have read] my first novel in Spanish. When I [finish|will finish|finished] it, I'll lend it to you. || <For two years now>: har holdt på. <Last summer>: ferdig. <At the moment>: akkurat nå. Etter <when>: presens.
-G Complete the news report. | The police [have arrested|had arrested|arrest] two people after a break-in at the museum. The thieves [broke in|have broken in|break in] at three o'clock this morning while the guard [was making|made|has made] coffee. Nobody [was hurt|has hurt|hurts]. || Nyheten først i <present perfect>, så detaljene i vanlig fortid.
+G Complete the news report. | The police [have arrested|had arrested|arrest] two people after a break-in at the museum. The thieves [broke in|have broken in|break in] at three o'clock this morning while the guard [was making|is making|has made] coffee. Nobody [was hurt|has hurt|hurts]. || Nyheten først i <present perfect>, så detaljene i vanlig fortid.
 G Complete the biography. | Mary Anning [was|has been|is] born in 1799. She [found|has found|had find] her first big fossil when she was about twelve. Before that, her father [had taught|has taught|teaches] her how to look for them. Today, scientists [regard|are regarding|regarded] her as a pioneer. || Hun levde før, så vi bruker fortid. Det faren gjorde **før** det, står i <past perfect>. Det som gjelder i dag, står i presens.
 ? What is the difference: "I have lived in Bergen for three years" and "I lived in Bergen for three years"? | In the first, I still live there. | In the second, I still live there. | There is no difference. | The first is about the future. || <Have lived> når helt fram til nå. <Lived> er ferdig.
 ? "When Dad came home, we ate" and "When Dad came home, we had eaten". When was Dad too late? | in the second sentence | in the first sentence | in both | in neither || <Had eaten>: Maten var spist **før** han kom.
@@ -539,7 +539,7 @@ R Put the events in the order they happened: "Before he became a chef, Omar had 
 F Which sentences are about the future? | The train leaves at 6.15 tomorrow. ; We're meeting Eva on Friday. ; I'll help you. | I've met her before. ; She used to dance. || Engelsk har mange måter å snakke om framtiden på, også presens.`);
 ferd({ id: "e10-tider", kap: "Grammatikk", navn: "All the tenses together", ikon: "t", om: "Velg mellom alle verbtidene i setninger og hele tekster.", rask: B.rask(gTid),
   forklar: () => [
-    { t: "Engelsk har mange verbtider, men to spørsmål hjelper deg langt: **Når** skjer det? Og er det en **hendelse** eller noe som **holder på**?", f: tidslinje([[14, "I had eaten", "lilla", "under"], [36, "Dad came home", "bla", "over"], [84, "I will be asleep", "gronn", "over"]], { naa: 60 }) },
+    { t: "Engelsk har mange verbtider, men to spørsmål hjelper deg langt: **Når** skjer det? Og er det en **hendelse** eller noe som **holder på**?", f: tidslinje([[14, "I had eaten", "lilla", "over"], [36, "Dad came home", "bla", "under"], [82, "I will be asleep", "gronn", "over"]], { naa: 60 }) },
     { t: "Når noe holder på, bruker du en form av <be> + <-ing>, i alle tider.", f: tab([["", "Hendelse", "Holder på"], ["Fortid", "<I cooked>", "<I was cooking>"], ["Nå", "<I cook>", "<I am cooking>"], ["Framtid", "<I will cook>", "<I will be cooking>"]]) },
     { t: "<Have been + -ing> forteller at noe har holdt på en stund. Det er perfekt når du ser sporene etter det.", f: linjer([[["It has been raining", "bla"], ". The ground is wet."], ["I", ["have been waiting", "bla"], "for an hour!"]]) },
     { t: "Etter <when, until, as soon as> bruker engelsk presens, selv om det handler om framtiden.", f: feilrett([["I'll call you when I will get home.", "I'll call you when I get home."], ["I am knowing him.", "I know him."]]) }
@@ -551,31 +551,31 @@ I wish I [had studied|studied|have studied] more before the test last week. | fo
 If I [had known|knew|would have known], I would have told you. | tre | (know) = 'd known
 She would have won if she [hadn't fallen|didn't fall|wouldn't have fallen]. | tre | (not fall)
 If we had left earlier, we [would have caught|would catch|had caught] the train. | tre2 | (catch) = 'd have caught / could have caught
-I wish it [would stop|will stop|stops] raining! | irr
+I wish it [would stop|will stop|stops] raining! | irr | = stopped
 I wish I [were|am|will be] taller. | naa | (be) = was
 If only I [hadn't said|didn't say|haven't said] that yesterday! | fort | (not say)
 He wishes he [didn't have to|doesn't have to|hasn't to] get up so early every day. | naa
-I wish you [wouldn't leave|won't leave|don't left] your shoes in the hall. | irr
+I wish you [wouldn't leave|won't leave|don't left] your shoes in the hall. | irr | = didn't leave
 If they [had asked|asked|would have asked] me, I would have said yes. | tre | (ask) = 'd asked
 They [wouldn't have got|wouldn't get|hadn't got] lost if they had brought a map. | tre2 | (not get) = wouldn't have gotten
 If I [had saved|saved|would have saved] my money last year, I would be rich now. | mix | (save) = 'd saved
-If she hadn't moved to Norway, she [wouldn't speak|wouldn't have spoken|won't speak] Norwegian today. | mix | (not speak)
-It's time we [went|going|will go] home. It's late. | time | (go)
-I'd rather you [didn't tell|not tell|won't tell] anyone. | time | (not tell)
+If she hadn't moved to Norway, she [wouldn't speak|wouldn't have spoken|won't speak] Norwegian today. | mix | (not speak) = couldn't speak
+It's time we [went|going|will go] home. It's late. | time | (go) = go
+I'd rather you [didn't tell|not to tell|won't tell] anyone. | time | (not tell) = not tell / don't tell
 What [would you have done|would you do|had you done] if you had been in my place that day? | tre2
 You look as if you [had seen|would see|see will] a ghost. | time | (see) = 'd seen / have seen / 've seen
-[Had I known|I had known|Would I know], I would have come sooner. | inv`, {
+[Had I known|I had known|Would I know], I would have come sooner. | inv | = If I had known / If I'd known`, {
   naa: "<Wish> + fortid: Du ønsker at noe var annerledes **nå**.", fort: "<Wish / if only> + <had> + partisipp: Du angrer på noe i **fortiden**.", irr: "<Wish> + <would>: Du vil at noen (eller været) skal endre på noe som irriterer deg.", tre: "Det som ikke skjedde: <if> + <had> + partisipp. Aldri <would> etter <if> her.", tre2: "Resultatet som ikke ble noe av: <would have> + partisipp.", mix: "Årsaken er i fortiden (<had> + partisipp), resultatet er nå (<would> + grunnform).", time: "Etter <it's time>, <I'd rather you> og <as if> brukes fortidsformer om noe tenkt.", inv: "I formell engelsk kan <if> sløyfes: <Had I known …> = <If I had known …>." }, "Handler det om nå eller om fortiden? Skjedde det egentlig?");
-const gWisO = ombank(`I don't have a car. | I wish I had a car. | I wish I have a car. | I wish I had had a car. || Ønske om nå: ett steg tilbake i tid.
-I can't come. | I wish I could come. | I wish I can come. | I wish I will come. || <Can> blir <could>.
-It is so cold. | I wish it weren't so cold. = I wish it wasn't so cold. | I wish it isn't so cold. | I wish it hadn't been so cold. || <Is> blir <were>, eller <was> i uformelt språk.
-I forgot her birthday. | I wish I hadn't forgotten her birthday. | I wish I didn't forget her birthday. | I wish I haven't forgotten her birthday. || Du angrer på noe i fortiden: <had> + partisipp.
-I didn't listen to you. | I wish I had listened to you. | I wish I listened to you. | I wish I have listened to you. || <Didn't listen> blir <had listened>.
-She didn't study, so she failed. | If she had studied, she wouldn't have failed. | If she studied, she wouldn't fail. | If she would have studied, she hadn't failed. || Begge deler er i fortid: <had studied> og <wouldn't have failed>.
-We got lost because we had no map. | If we had had a map, we wouldn't have got lost. | If we had a map, we didn't get lost. | If we would have a map, we wouldn't have got lost. || <Had had> ser rart ut, men er riktig.
+const gWisO = ombank(`I don't have a car. | I wish I had a car. = If only I had a car. | I wish I have a car. | I wish I had had a car. || Ønske om nå: ett steg tilbake i tid.
+I can't come. | I wish I could come. = If only I could come. | I wish I can come. | I wish I will come. || <Can> blir <could>.
+It is so cold. | I wish it weren't so cold. = I wish it wasn't so cold. / I wish it were warmer. / I wish it was warmer. / If only it weren't so cold. / If only it wasn't so cold. | I wish it isn't so cold. | I wish it hadn't been so cold. || <Is> blir <were>, eller <was> i uformelt språk.
+I forgot her birthday. | I wish I hadn't forgotten her birthday. = If only I hadn't forgotten her birthday. / I wish I had remembered her birthday. | I wish I didn't forget her birthday. | I wish I haven't forgotten her birthday. || Du angrer på noe i fortiden: <had> + partisipp.
+I didn't listen to you. | I wish I had listened to you. = If only I had listened to you. | I wish I listened to you. | I wish I have listened to you. || <Didn't listen> blir <had listened>.
+She didn't study, so she failed. | If she had studied, she wouldn't have failed. = If she had studied, she would have passed. / If she had studied, she might not have failed. | If she studied, she wouldn't fail. | If she would have studied, she hadn't failed. || Begge deler er i fortid: <had studied> og <wouldn't have failed>.
+We got lost because we had no map. | If we had had a map, we wouldn't have got lost. = If we had had a map, we wouldn't have gotten lost. | If we had a map, we didn't get lost. | If we would have a map, we wouldn't have got lost. || <Had had> ser rart ut, men er riktig.
 He was tired, so he fell asleep. | If he hadn't been tired, he wouldn't have fallen asleep. | If he wasn't tired, he wouldn't fall asleep. | If he hadn't been tired, he didn't fall asleep. || Snu begge delene til det motsatte.
-I ate too much, and now I feel ill. | If I hadn't eaten so much, I wouldn't feel ill now. | If I didn't eat so much, I wouldn't have felt ill now. | If I wouldn't have eaten so much, I won't feel ill now. || Blandet: årsak i fortid, resultat nå.
-You never help me! | I wish you would help me. | I wish you will help me. | I wish you have helped me. || <Wish> + <would> når du vil at noen skal endre seg.`);
+I ate too much, and now I feel ill. | If I hadn't eaten so much, I wouldn't feel ill now. = If I hadn't eaten so much, I wouldn't feel ill. / If I hadn't eaten too much, I wouldn't feel ill now. / If I hadn't eaten too much, I wouldn't feel ill. / I wish I hadn't eaten so much. / If only I hadn't eaten so much. | If I didn't eat so much, I wouldn't have felt ill now. | If I wouldn't have eaten so much, I won't feel ill now. || Blandet: årsak i fortid, resultat nå.
+You never help me! | I wish you would help me. = I wish you helped me. / I wish you would help me more. / If only you would help me. | I wish you will help me. | I wish you have helped me. || <Wish> + <would> når du vil at noen skal endre seg.`);
 const gWisQ = OM(gWisO, { velg: ["", "<Which sentence says the same in a different way?>"], bygg: ["", "<Rewrite it with 'wish' or 'if'.>"], skriv: ["", "<Rewrite the sentence. Begin with 'I wish' or 'If'.>"] }, "Ett steg tilbake i tid: <is> → <were>, <did> → <had done>.");
 const gWisP = PAR(parbank(`I wish I lived in Rome. = I don't live in Rome. || Ønske om nå.
 I wish I had lived in Rome. = I never lived in Rome. || Ønske om fortiden.
@@ -601,7 +601,7 @@ He finished [writing|to write|write] his report at midnight. | ing | (write)
 Would you mind [opening|to open|open] the window? | ing | (open)
 They promised [to help|helping|help] us. | to | (help)
 I'm good at [drawing|draw|to draw]. | prep | (draw)
-[Swimming|Swim|To swimming] is good exercise. | subj | (swim)
+[Swimming|Swim|To swimming] is good exercise. | subj | (swim) = To swim
 She left without [saying|to say|say] goodbye. | prep | (say)
 I can't afford [to buy|buying|buy] a new phone. | to | (buy)
 He keeps [forgetting|to forget|forget] his password. | ing | (forget)
@@ -614,15 +614,14 @@ Have you considered [moving|to move|move] abroad? | ing | (move)
 She managed [to open|opening|open] the door with a hairpin. | to | (open)
 It's no use [crying|to cry|cry] over spilt milk. | uttr | (cry)
 Remember [to lock|locking|lock] the door when you leave tonight. | rem | (lock)
-I remember [meeting|to meet|meet] her in 2019. We talked about cats. | rem | (meet)
-I stopped [to tie|tying|tie] my shoes, and then I ran on. | stop | (tie)
+I remember [meeting|to meet|meet] her in 2019. We talked about cats. | rem | (meet) = having met
+My laces were loose, so I stopped [to tie|tying|tie] them. | stop | (tie)
 He stopped [smoking|to smoke|smoke] ten years ago, and he has never felt better. | stop | (smoke)
 I'll never forget [seeing|to see|see] the northern lights for the first time. | rem | (see)
-She denied [breaking|to break|break] the vase. | ing | (break) = having broken`, {
+She denied [breaking|to break|break] the vase. | ing | (break) = having broken / that she had broken / that she broke`, {
   ing: "Etter verb som <enjoy, finish, mind, avoid, keep, consider, deny> kommer <-ing>.", to: "Etter verb som <decide, want, hope, promise, refuse, manage, afford> kommer <to> + grunnform.", prep: "Etter en **preposisjon** (<at, without, of, forward to>) kommer alltid <-ing>.", subj: "Når en handling er subjekt, bruker du <-ing>: <Swimming is …>.", bare: "Etter <make> og <let> + person kommer grunnformen uten <to>.", uttr: "Faste uttrykk med <-ing>: <it's no use, it's worth, can't help>.", rem: "<Remember/forget to do> = huske/glemme å gjøre noe. <Remember/forget doing> = minnes/glemme noe du **har** gjort.", stop: "<Stop doing> = slutte med noe. <Stop to do> = stoppe **for å** gjøre noe annet." }, "Se på ordet rett foran hullet. Er det en preposisjon? Hvilket verb er det?");
 const gGerG = GR(gruppebank(`+ to do | decide ; hope ; promise ; refuse ; manage ; plan ; offer ; agree ; want ; learn || <She decided to go.>
-+ doing | enjoy ; avoid ; finish ; suggest ; keep ; deny ; mind ; imagine ; practise ; give up || <She enjoys going.>
-+ somebody do | make ; let || <She let me go.>`.replace(/\n\+ somebody do[^\n]*$/, "")), { sorter: ["", "<What comes after these verbs? Sort.>"], hvilke: ["", "<Which verbs are followed by '#'?>"] }, "Prøv verbet i en setning: <I … to go> eller <I … going>?");
++ doing | enjoy ; avoid ; finish ; suggest ; keep ; deny ; mind ; imagine ; practise ; give up || <She enjoys going.>`), { sorter: ["", "<What comes after these verbs? Sort.>"], hvilke: ["", "<Which verbs are followed by '#'?>"] }, "Prøv verbet i en setning: <I … to go> eller <I … going>?");
 const gGerP = PAR(parbank(`I stopped to eat. = I took a break because I was hungry. || <Stop to> = stoppe for å.
 I stopped eating. = I put down my fork. || <Stop -ing> = slutte med.
 I remembered to call her. = I didn't forget the phone call. || Huske å gjøre.
@@ -638,7 +637,7 @@ ferd({ id: "e10-gerund", kap: "Grammatikk", navn: "To do or doing?", ikon: "-ing
     { t: "Norsk bruker «å» nesten overalt. Engelsk må velge mellom <to do> og <doing>, og det er **ordet foran** som bestemmer.", f: linjer([["I", ["decided", "bla"], ["to stay", "gronn"], "."], ["I", ["enjoy", "bla"], ["staying", "oransje"], "."]]) },
     { t: "Én regel er helt sikker: Etter en **preposisjon** kommer <-ing>.", f: linjer([["good", ["at", "bla"], ["drawing", "oransje"]], [["without", "bla"], ["saying", "oransje"], "goodbye"], ["look forward", ["to", "bla"], ["meeting", "oransje"], "you"]]) },
     { t: "Noen verb kan ha begge deler, men da skifter meningen.", f: bokser([["He stopped smoking.", "Han sluttet å røyke.", "gronn"], ["He stopped to smoke.", "Han stoppet for å ta en røyk.", "rod"]]) },
-    { t: "Vanlige feil fra norsk:", f: feilrett([["I look forward to see you.", "I look forward to seeing you."], ["He made me to laugh.", "He made me laugh."], ["To swim is fun.", "Swimming is fun."]]) }
+    { t: "Vanlige feil fra norsk:", f: feilrett([["I look forward to see you.", "I look forward to seeing you."], ["He made me to laugh.", "He made me laugh."], ["I enjoy to read.", "I enjoy reading."]]) }
   ], oppgave: grader([[B.fyll(gGer), gGerG.sorter(2, 3), B.velg(gGer), gGerP.par(3)], [B.fyll(gGer), gGerG.sorter(2, 4), B.skriv(gGer), gGerP.b], [B.skriv(gGer), gGerG.hvilke, B.fylle(gGer), gGerP.par(4)], [B.skriv(gGer), gGerP.a, B.fylle(gGer, 3), B.finn(gGer), gGerG.sorter(2, 5)], [B.skriv(gGer), B.rett(gGer), B.fylle(gGer, 4), gGerP.par(5), B.flere(gGer)]]) });
 
 const gVar = ombank(`I have never seen such a mess. | Never have I seen such a mess. | Never I have seen such a mess. | Never I such a mess have seen. || Starter du med <never>, må verb og subjekt bytte plass, som i et spørsmål.
@@ -654,24 +653,24 @@ The house was built in 1890. It is still in good condition. | Built in 1890, the
 You should call her. That is the first thing. | The first thing you should do is call her. = The first thing you should do is to call her. | The first thing should you do is call her. | The first you should do thing is call her. || Legg vekt på rekkefølgen.
 I understood the ending only then. | Only then did I understand the ending. | Only then I understood the ending. | Only then understood I the ending. || <Only then> først: <did I understand>. På norsk snur vi verbet alene, på engelsk trengs <did>.`);
 const gVarQ = OM(gVar, { velg: ["", "<Which sentence says the same in a correct new way?>"], bygg: ["", "<Build a new version of the sentence.>"], skriv: ["", ""] }, "Hvem er subjektet, og hvor skal verbet stå?");
-const gBet = bank(`[Although|Despite|But] it was late, we stayed. | alt
-[Despite|Although|Even] the rain, the match went on. | des
-He studied hard. [As a result|In contrast|Otherwise], he passed the exam. | res
-Leave now, [otherwise|therefore|besides] you will miss the train. | oth
+const gBet = bank(`[Although|Despite|But] it was late, we stayed. | alt | = Even though / Though
+[Despite|Although|Even] the rain, the match went on. | des | = In spite of
+He studied hard. [As a result|In contrast|Otherwise], he passed the exam. | res | = Therefore / Consequently / For that reason
+Leave now, [otherwise|therefore|besides] you will miss the train. | oth | = or / or else
 [Not only|Not alone|Only not] did they lose, but they also lost their captain. | not
-She speaks French, [whereas|despite|so that] her brother speaks German. | whe
-We took a taxi [so that|so what|for to] we wouldn't be late. | so
-[As soon as|So soon as|Soon as when] the music started, everybody got up. | as
-I'll come [as long as|so long that|as far that] you promise to drive carefully. | lon
+She speaks French, [whereas|despite|so that] her brother speaks German. | whe | = while / but / and
+We took a taxi [so that|so what|for to] we wouldn't be late. | so | = so
+[As soon as|So soon as|Soon as when] the music started, everybody got up. | as | = When / Once / The moment
+I'll come [as long as|so long that|as far that] you promise to drive carefully. | lon | = if / provided that / on condition that
 [Neither|Either|None] my mother nor my father eats meat. | nei
 You can have [either|neither|both] soup or salad. | eit
 [Whether|Weather|If or] you like it or not, we're leaving. | whet
 [In spite of|In spite|Despite of] his injury, he finished the race. | des
-[Having finished|Have finished|Being finish] the book, she started it again. | hav
+[Having finished|Have finished|Being finish] the book, she started it again. | hav | = After finishing / After she had finished / When she had finished
 It was [such|so|very] a good film that I saw it twice. | such
 The film was [so|such|that] good that I saw it twice. | such
 [Until|Not before|First when] I was ten, I had never seen the sea. | unt
-[Unlike|Dislike|Not as] his sister, Noah hates flying. | unl`, {
+[Unlike|Dislike|Not as] his sister, Noah hates flying. | unl | = Not like`, {
   alt: "<Although> + hel setning (med subjekt og verb).", des: "<Despite> og <in spite of> + substantiv eller <-ing>. Aldri <despite of>.", res: "<As a result> = som et resultat av det.", oth: "<Otherwise> = ellers.", not: "<Not only … but also> = ikke bare … men også.", whe: "<Whereas> = mens (når man sammenlikner).", so: "<So that> = for at, slik at.", as: "<As soon as> = så snart.", lon: "<As long as> = så lenge, på betingelse av at.", nei: "<Neither … nor> = verken … eller.", eit: "<Either … or> = enten … eller.", whet: "<Whether … or not> = enten … eller ikke.", hav: "<Having> + partisipp: noe som var ferdig først.", such: "<Such> foran substantiv (<such a good film>), <so> foran adjektiv alene (<so good>).", unt: "<Until> = inntil.", unl: "<Unlike> = i motsetning til." }, "Er det en årsak, en motsetning, et resultat eller et vilkår?");
 const gVarS = spm(`? Which version has the best variation in sentence length? | We ran through the forest, over the bridge and up the hill. Nothing. The bus had gone. | We ran through the forest. We ran over the bridge. We ran up the hill. The bus had gone. | We ran through the forest and we ran over the bridge and we ran up the hill and the bus had gone. || En lang setning med fart, og så ett ord som stopper alt.
 ? What is wrong here? "Walking home, the rain started." | It sounds as if the rain was walking home. | The verb is in the wrong tense. | There should be no comma. | Nothing is wrong. || Den som gjør <-ing>-handlingen, må være subjektet: <Walking home, I felt the first drops.>
@@ -691,29 +690,29 @@ ferd({ id: "e10-setninger", kap: "Grammatikk", navn: "Sentences with style", iko
     { t: "Starter du med <never, only then, not only, hardly>, må du ha hjelpeverb foran subjektet, som i et spørsmål.", f: linjer([["Never", ["have", "bla"], ["I", "gronn"], "seen such a mess."], ["Only then", ["did", "bla"], ["I", "gronn"], "understand."]]) },
     { t: "<Although> trenger en hel setning. <Despite> trenger et substantiv eller <-ing>.", f: feilrett([["Despite it rained, we went out.", "Although it rained, we went out."], ["Despite of the rain, …", "Despite the rain, …"]]) },
     { t: "Pass på hvem som gjør hva når du starter med <-ing>.", f: feilrett([["Walking home, the rain started.", "Walking home, I felt the first drops."]]) }
-  ], oppgave: grader([[B.fyll(gBet), gVarQ.velg, av(gVarS), B.velg(gBet)], [B.fyll(gBet), gVarQ.velg, av(gVarS), gVarQ.bygg], [gVarQ.bygg, B.fylle(gBet), av(gVarS), gVarQ.velg], [gVarQ.bygg, B.fylle(gBet, 3), av(gVarS), B.flere(gBet)], [gVarQ.bygg, B.fylle(gBet, 4), av(gVarS), B.rett(gBet.filter(x => !/^\[(Until|In spite)/.test(x.s)))]]) });
+  ], oppgave: grader([[B.fyll(gBet), gVarQ.velg, av(gVarS), B.velg(gBet)], [B.fyll(gBet), gVarQ.velg, av(gVarS), gVarQ.bygg], [gVarQ.bygg, B.fylle(gBet), av(gVarS), gVarQ.velg], [gVarQ.bygg, B.fylle(gBet, 3), av(gVarS), B.flere(gBet)], [gVarQ.bygg, B.fylle(gBet, 4), av(gVarS), B.rett(gBet.filter(x => !/^\[(Until|In spite|Neither)|\[either/.test(x.s)))]]) });
 
 const TG = (q, svar, los, mer) => TE(`<Write the text with the correct punctuation.>`, svar, los, { ...EN, noye: true, start: q, lang: true, ...mer });
 const gTegn = L(`the shop was closed we went home >> The shop was closed; we went home. / The shop was closed. We went home. || To hele setninger som hører tett sammen, kan skilles med semikolon eller punktum. Komma alene er feil.
 you need three things flour milk and eggs >> You need three things: flour, milk and eggs. / You need three things: flour, milk, and eggs. || Kolon før en liste som forklarer det du nettopp sa.
 my mum who lives in leeds is a nurse >> My mum, who lives in Leeds, is a nurse. || Du har bare én mor, så <who lives in Leeds> er en ekstra opplysning mellom to komma. Stedsnavn har stor bokstav.
 the dogs tail was wagging >> The dog's tail was wagging. || Én hund eier halen: apostrof + s.
-its cold but the cat wont come in >> It's cold, but the cat won't come in. || <It's> = it is, <won't> = will not. Komma foran <but> mellom to hele setninger.
+its cold but the cat wont come in >> It's cold, but the cat won't come in. / It's cold but the cat won't come in. || <It's> = it is, <won't> = will not. Komma foran <but> mellom to hele setninger er vanlig.
 where are you going she asked >> "Where are you going?" she asked. || Anførselstegn rundt replikken, med spørsmålstegnet innenfor.
 however nobody answered >> However, nobody answered. || Komma etter <however> først i setningen.
-the girls shoes were wet both of them had fallen in >> The girls' shoes were wet; both of them had fallen in. / The girls' shoes were wet. Both of them had fallen in. || Flere jenter: apostrofen kommer etter s-en.
-i have one rule never lie >> I have one rule: never lie. / I have one rule: Never lie. || Kolon peker framover mot forklaringen.
+the two girls shoes were wet >> The two girls' shoes were wet. || To jenter: apostrofen kommer etter s-en.
+i have one rule never lie >> I have one rule: never lie. / I have one rule: Never lie. / I have one rule. Never lie. / I have one rule – never lie. || Kolon peker framover mot forklaringen.
 when the bell rang everyone left >> When the bell rang, everyone left. || Komma etter en bisetning som står først.
 on monday ill start my french course >> On Monday, I'll start my French course. / On Monday I'll start my French course. || Dager, språk og <I> har stor bokstav. Kommaet etter et kort tidsuttrykk er valgfritt.
 lets eat grandma >> Let's eat, Grandma! / Let's eat, Grandma. || Komma foran den du snakker til. Uten komma blir bestemor middag!
 yes i think so said tom >> "Yes, I think so," said Tom. || Komma etter <yes>, og komma innenfor anførselstegnet før <said>.
-the childrens books are on the shelf >> The children's books are on the shelf. || <Children> er flertall uten s, så det blir apostrof + s.`).map(x => { const [q, y] = x.split(" >> "), [a, h] = y.split(" || "); return { q, a: a.split(" / "), h }; });
+the childrens books are on the shelf >> The children's books are on the shelf. || <Children> er flertall uten s, så det blir apostrof + s.`).map(x => { const [q, y] = x.split(" >> "), [a, h] = y.split(" || "); return { q, a: a.split(" / ").flatMap(z => z.includes('"') ? [z, z.replace(/"/g, "'")] : [z]), h }; });
 const gTegnS = r0 => (r, n) => { const x = r.av(vindu(gTegn, n, 8, .6)); return TG(x.q, x.a, [{ t: `<${x.a[0].replace(/"/g, "'")}>` }, { t: x.h }], { hint: "Les høyt. Hvor tar du pause, og hvilke ord skal ha stor bokstav?" }); };
 const gKom = ombank(`komma eller semikolon | It was raining; we stayed inside. = It was raining, so we stayed inside. | It was raining, we stayed inside. | It was raining: and we stayed inside. || To hele setninger kan ikke skilles med bare et komma.
 kolon | I have two hobbies: chess and climbing. | I have two hobbies; chess and climbing. | I have: two hobbies chess and climbing. || Kolon før en liste som forklarer.
 relativsetning med ekstra opplysning | My mum, who is a pilot, travels a lot. | My mum who is a pilot, travels a lot. | My mum, who is a pilot travels a lot. || To komma, ett på hver side. Du har bare én mor, så <who is a pilot> er ekstra.
-relativsetning som er nødvendig | The man who stole the bike was arrested. | The man, who stole the bike, was arrested. | The man who stole the bike, was arrested. || Uten komma: <who stole the bike> forteller **hvilken** mann.
-that-setning | She said that she was tired. | She said, that she was tired. | She said that, she was tired. || På engelsk er det aldri komma foran <that>.
+relativsetning som er nødvendig | Everyone who saw the film liked it. | Everyone, who saw the film, liked it. | Everyone who saw the film, liked it. || Uten komma: <who saw the film> forteller **hvem** det gjelder, og kan ikke tas bort.
+that-setning | She said that she was tired. | She said, that she was tired. | She said that, she was tired. || På engelsk setter vi ikke komma foran <that> i slike setninger.
 eierform i flertall | The teachers' room is upstairs. | The teachers room is upstairs. | The teacher's' room is upstairs. || Mange lærere: apostrof etter s-en.
 its eller it's | The bird has hurt its wing. | The bird has hurt it's wing. | The bird has hurt its' wing. || <Its> = dens. <It's> = it is eller it has.
 replikk | "I'm late," he said. | "I'm late", he said. | "I'm late." he said. || Kommaet står innenfor anførselstegnene, både i USA og når replikker skrives i Storbritannia.
@@ -734,11 +733,11 @@ quotation marks = show exactly what somebody has said || Anførselstegn.
 brackets = hold extra information that you could leave out || Parenteser.
 question mark = ends a direct question || Spørsmålstegn.
 ellipsis = shows that something is left out or unfinished || Tre prikker …`), { par: ["", "<Match the punctuation mark with its job.>"], a: ["", "<Which punctuation mark is this?>"], b: ["", "<What does this mark do?>"] }, "Se for deg tegnet i en setning.");
-const gTegnF = spm(`G Fill in the right punctuation. | There is only one problem[:|,|;] we have no boat. || Kolon, for det som kommer, forklarer problemet.
+const gTegnF = spm(`G Fill in the right punctuation. | There is only one problem[:|,|?] we have no boat. || Kolon, for det som kommer, forklarer problemet.
 G Fill in the right punctuation. | I love the sea[;|,|:] my sister prefers the mountains. || To hele setninger som henger sammen: semikolon.
 G Fill in the right form. | The [dogs'|dog's|dogs] owners stood in a circle while their ten dogs played. || Ti hunder: apostrof etter s-en.
 G Fill in the right form. | [It's|Its|Its'] a pity that the tree has lost [its|it's|its'] leaves. || <It's> = it is. <Its> = dets.
-G Fill in the right form. | [Who's|Whose|Whos] bag is this, and [who's|whose|whos] going to carry it?`.replace("[Who's|Whose|Whos] bag","[Whose|Who's|Whos] bag") + ` || <Whose> = hvem sin. <Who's> = who is.
+G Fill in the right form. | [Whose|Who's|Whos] bag is this, and [who's|whose|whos] going to carry it?` + ` || <Whose> = hvem sin. <Who's> = who is.
 G Fill in the right punctuation. | Paris[,|;|:] which I visited last year[,|;|:] is smaller than London. || To komma rundt den ekstra opplysningen.
 G Fill in the right punctuation. | He packed everything[:|;|,] tent, stove, map and torch. || Kolon før listen.
 ? What is the difference: "The pupils, who had studied, passed" and "The pupils who had studied passed"? | In the first, all the pupils passed. In the second, only those who had studied. | In the first, nobody had studied. | There is no difference. | The second is a question. || Kommaene gjør opplysningen til noe ekstra. Uten komma peker den ut hvem det gjelder.

@@ -23,7 +23,9 @@ const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0
 
 /* ---------- Oppgavene ---------- */
 // Spørsmål med tekst å se på: «Hva gjør forfatteren? ¤ Teksten» gir et ark under spørsmålet
-const lagO = (type, sp, felt, los, { hint, hvis, ...mer } = {}) => { const [s, ark] = String(sp).split(" ¤ "), o = { type, sp: mk(s.trim()), ...felt, losning: steg(los), ...EN, ...mer }; if (ark) o.fig = F.ark(ark.trim().replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { farge: "graa" }); if (hint) o.hint = mk(hint); if (hvis) o.hvis = Object.fromEntries(Object.entries(hvis).map(([k, v]) => [k, mk(v)])); return o; };
+/* Fet skrift inne i teksten på et ark skal stå på linjen (tittelen er også <b>) */
+const arkP = (...a) => F.ark(...a).replace(/<p>[\s\S]*?<\/p>/g, p => p.replace(/<b>/g, '<b style="display:inline;font-size:inherit;margin:0;color:inherit">'));
+const lagO = (type, sp, felt, los, { hint, hvis, ...mer } = {}) => { const [s, ark] = String(sp).split(" ¤ "), o = { type, sp: mk(s.trim()), ...felt, losning: steg(los), ...EN, ...mer }; if (ark) o.fig = arkP(ark.trim().replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { farge: "graa" }); if (hint) o.hint = mk(hint); if (hvis) o.hvis = Object.fromEntries(Object.entries(hvis).map(([k, v]) => [k, mk(v)])); return o; };
 const V = (sp, svar, feil, los, mer = {}) => { const h = {}, f = feil.map(x => { const [a, b] = D(x, "::"); if (b) h[a] = b; return a; }); return lagO("valg", sp, { svar, feil: f }, los, { hvis: { ...h, ...mer.hvis }, ...Object.fromEntries(Object.entries(mer).filter(([k]) => k !== "hvis")) }); };
 const FV = (sp, riktige, feil, los, mer) => lagO("flervalg", sp, { riktige, feil }, los, mer), TE = (sp, svar, los, mer) => lagO("tekst", sp, { svar: godta(svar) }, los, mer), FY = (sp, tekst, los, mer) => lagO("fyll", sp, { tekst: tekst.replace(/¶/g, "\n") }, los, mer);
 const RE = (sp, svar, los, mer) => lagO("rekke", sp, { svar }, los, mer), PA = (sp, par, los, mer) => lagO("par", sp, { par }, los, mer), SO = (sp, kurver, ting, los, mer) => lagO("sorter", sp, { kurver, ting }, los, mer), ME = (sp, felt, los, mer) => lagO("merk", sp, felt, los, mer), BY = (sp, svar, ekstra, los, mer) => lagO("bygg", sp, { svar, ekstra, skille: " " }, los, mer);
@@ -115,7 +117,7 @@ const linjer = (l, { d = .2, p = .8, s = 17 } = {}) => l.map((x, i) => `<div ${a
 const bokser = (l, { d = .2, p = .6 } = {}) => l.map(([a, b, f = "bla"], i) => `<div ${an("vis", d + i * p, .6)}text-align:left;margin:7px auto;max-width:540px;padding:8px 12px;border-radius:8px;border-left:5px solid ${hx(f)};background:${hx(f)}1c;font-size:15.5px;line-height:1.45"><b>${TT(a)}</b>${b ? "<br>" + TT(b) : ""}</div>`).join("");
 const feilrett = (l, { d = .2, p = .8 } = {}) => l.map(([a, b], i) => `<div ${an("vis", d + i * p)}margin:8px auto;max-width:520px;text-align:left;font-size:16px;font-weight:600;line-height:1.5"><div style="color:var(--rod)">✗ ${T(`{en:${a}}`)}</div><div ${an("inn", d + i * p + .4)}color:var(--gronn)">✓ ${T(`{en:${b}}`)}</div></div>`).join("");
 const spalter = (l, { d = .1, p = .25 } = {}) => { let k = 0; return `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start">${l.map(([t, f, o]) => `<div ${an("inn", d + k++ * p)}flex:1 1 130px;max-width:260px;border:1.5px solid var(--kant);border-radius:8px;overflow:hidden;background:var(--felt);font-size:15px;line-height:1.4;font-weight:500;text-align:left"><b style="display:block;padding:4px 8px;border-bottom:3px solid ${hx(f)}">${TT(t)}</b>${o.map(x => `<span ${an("vis", d + k++ * p)}display:block;padding:3px 8px">${TT(x)}</span>`).join("")}</div>`).join("")}</div>`; };
-const tab = (l, o) => F.tabell(l.map(r => r.map(nb)), o), ark = (t, tittel = "", farge = "bla") => F.ark(t.replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { tittel: tittel && en(tittel), farge }), prat = l => F.chat(l.map(([a, b]) => [a, `{en:${b}}`]));
+const tab = (l, o) => F.tabell(l.map(r => r.map(nb)), o), ark = (t, tittel = "", farge = "bla") => arkP(t.replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { tittel: tittel && en(tittel), farge }), prat = l => F.chat(l.map(([a, b]) => [a, `{en:${b}}`]));
 // Tidslinje nedover: [["1066", "tekst"], …]
 const tidsl = (l, { d = .2, p = .5, f = "bla" } = {}) => `<div style="max-width:520px;margin:0 auto;text-align:left;font-size:15.5px;line-height:1.4">${l.map(([a, b], i) => `<div ${an("vis", d + i * p)}display:flex;gap:10px"><b style="flex:0 0 74px;text-align:right">${a}</b><span style="border-left:3px solid ${hx(f)};padding:3px 0 9px 12px">${TT(b)}</span></div>`).join("")}</div>`;
 
@@ -161,7 +163,7 @@ ferd({
   id: "e12-varianter", kap: "English in the world", navn: "Varieties of English", ikon: "UK/US", om: "Britisk, amerikansk, skotsk, irsk, australsk, indisk og sørafrikansk engelsk.", rask: r => { const x = r.av(BRAM); return { q: en(`American word for "${x[0]}"`), svar: x[1], feil: andre(r, BRAM.map(y => y[1]), x[1], 3) }; },
   hint: "No variety is wrong. Ask where, when and by whom it is used.",
   forklar: () => [
-    { t: "Det finnes ikke *ett* riktig engelsk. Det finnes mange **varianter**, og alle har regler. Skillet går mellom ordforråd, uttale, staving og grammatikk.", f: tab([["", "Britisk", "Amerikansk"], ["Ord", "<lift>", "<elevator>"], ["Staving", "<colour, centre>", "<color, center>"], ["Grammatikk", "<Have you eaten yet?>", "<Did you eat yet?>"], ["Uttale", "<car> uten r-lyd", "<car> med r-lyd"]]) },
+    { t: "Det finnes ikke *ett* riktig engelsk. Det finnes mange **varianter**, og alle har regler. Skillet går mellom ordforråd, uttale, staving og grammatikk.", f: tab([["", "Britisk", "Amerikansk"], ["Ord", "<lift>", "<elevator>"], ["Staving", "<colour, centre>", "<color, center>"], ["Grammatikk", "<Have you eaten yet?>", "<Did you eat yet?>"], ["Uttale", "<car> som oftest uten r-lyd", "<car> med r-lyd"]]) },
     { t: "En **aksent** er bare uttale. En **dialekt** er uttale *og* egne ord og egen grammatikk.", f: bokser([["<accent>", "<bath> med lang a i London, med kort a i Leeds", "bla"], ["<dialect>", "<I'm after losing my keys> (irsk) = <I have just lost my keys>", "gronn"]]) },
     { t: "Folk blir dømt etter hvordan de snakker. I Storbritannia var <Received Pronunciation> lenge tegnet på makt, selv om bare noen få prosent snakker slik. Slike holdninger handler om **mennesker**, ikke om språket.", f: linjer([[["«pen» uttale", "bla"], "→", ["klasse og makt", "rod", "ikke språklig kvalitet"]]]) },
     { t: "Mange skifter mellom varianter etter hvem de snakker med. Det kalles <code-switching>, og du gjør det selv: med venner, på jobb og i en tale." },
@@ -229,7 +231,7 @@ In recent years new voices have been added. Broadcasters in Qatar, India and sev
 :? What does the text advise the reader to do? | compare several sources from different places | trust only broadcasters from your own country | avoid all news that is written in English | read only the news agencies' own pages || Nobody is neutral, but together they show more.
 :? "That does not make them neutral either." What does this sentence do? | It prevents a one-sided conclusion. | It rejects the new broadcasters completely. | It proves that the old agencies are right. | It changes the topic of the text. || The writer is careful: new voices have their own interests, too.
 :? Which question would a critical reader ask first? | Where is this written, and for whom? | How long is the article? | Is there a picture with it? | Which language is most beautiful? || The place and the audience shape the angle.
-# A Slogan in Two Languages
+# A Slogan in Two Languages (the quotation is invented)
 In 2010 a protest in one country could be a local event. A decade later, protesters around the world hold up signs in English, even in places where few people speak it.
 
 The signs are not meant for the police in front of them. They are meant for the cameras. A slogan in English can travel round the world in an hour, be shared by strangers and end up in a newspaper on another continent.
@@ -272,14 +274,14 @@ language policy | what a state decides about which languages are used where
 23F What makes English easier to understand for international listeners? | clear signposts ; short sentences ; checking that others have understood | idioms from cricket and baseball ; speaking faster || An expression such as "it's just not cricket" does not travel well.
 34? A Norwegian company makes English its working language. Which employee may be at a disadvantage? | one who is skilled but uncertain in English | one who has just moved from Canada | one who has worked in London | one who prefers to write emails || Competence can be hidden behind a language barrier.
 45? Which of these is an example of soft power? | People around the world watch American films. | A country sends soldiers across a border. | A state raises the tax on foreign cars. | Two countries sign a trade agreement. || Soft power means that others want to be like you or like what you make.
-45? What is the best objection to the claim "Everyone speaks English anyway"? | Most people in the world do not. | English has too many irregular verbs. | English is not an official language in the EU. | Most people learn it far too early. || Estimates vary, but clearly fewer than one in four people in the world speak English at a useful level.
+45? What is the best objection to the claim "Everyone speaks English anyway"? | Most people in the world do not. | English has too many irregular verbs. | English is not an official language in the EU. | Most people learn it far too early. || Estimates vary from about one in six to a little more than one in four people. It depends on how well you must speak it to be counted.
 `, 2);
 /* ---------- Samfunn og styre: det du trenger for å følge debattene ---------- */
 const STYR = ordbank(`
 constituency | an area that elects one member of the British parliament | valgkrets | Each [constituency|constitution|consistency] elects one MP.
 bill | a proposal for a new law | lovforslag | The [bill|ball|bell] was debated for three weeks before it became law.
 MP | a member of the House of Commons | parlamentsmedlem | Our local [MP|PM|VIP] holds a meeting for voters every Friday.
-prime minister | the head of the British government | statsminister | The [prime minister|president|prince] lives at 10 Downing Street.
+prime minister | the head of the British government | statsminister | The official home of the [prime minister|president|prince] is 10 Downing Street.
 Congress | the American parliament: the Senate and the House of Representatives | Kongressen | Only [Congress|Parliament|the Cabinet] can pass federal laws in the USA.
 senator | one of a hundred members of the upper house in Washington | senator | Every state has two [senators|governors|presidents].
 constitution | the basic laws of a country | grunnlov | The American [constitution|constituency|institution] was written in 1787.
@@ -290,7 +292,7 @@ ballot | the paper or the system you use to vote in secret | stemmeseddel, avste
 turnout | the share of the voters who actually vote | valgdeltakelse | The [turnout|timeout|output] was higher than expected.
 devolution | the transfer of power to Scotland, Wales and Northern Ireland | desentralisering av makt | After [devolution|revolution|evolution], Scotland got its own parliament in 1999.
 veto | the right to stop a decision | veto | The president can use a [veto|vote|video] against a new law.
-Supreme Court | the highest court | høyesterett | The [Supreme Court|Food Court|High School] can declare a law unconstitutional.
+Supreme Court | the highest court | høyesterett | The American [Supreme Court|Food Court|High School] can declare a law unconstitutional.
 `, "political term");
 const UKUS = eksbank({ "the United Kingdom": "a constitutional monarchy with a parliament in Westminster", "the United States": "a federal republic with a president and a Congress" }, `
 The head of state is a king or a queen. | the United Kingdom | the monarch has a ceremonial role
@@ -310,9 +312,9 @@ ferd({
   id: "e12-samfunn", kap: "English in the world", navn: "How the UK and the USA work", ikon: "MP", om: "Parlament, kongress, partier og domstoler: ordene og systemet bak debattene.", rask: (r, n) => STYR.rask(r),
   hint: "Think of who has been elected, and by whom.",
   forklar: () => [
-    { t: "For å følge debatter må du vite **hvem som bestemmer hva**. Storbritannia har et *parlamentarisk* system, USA et *presidentsystem*.", f: spalter([["<UK>", "bla", ["<monarch>: seremoniell", "<prime minister>: leder regjeringen", "<House of Commons>: folkevalgt", "<House of Lords>: utnevnt"]], ["<USA>", "rod", ["<president>: statsoverhode *og* regjeringssjef", "<Senate>: 100", "<House>: 435", "<Supreme Court>: 9"]]]) },
+    { t: "For å følge debatter må du vite **hvem som bestemmer hva**. Storbritannia har et *parlamentarisk* system, USA et *presidentsystem*.", f: spalter([["<UK>", "bla", ["<monarch>: seremoniell", "<prime minister>: leder regjeringen", "<House of Commons>: folkevalgt", "<House of Lords>: ikke folkevalgt"]], ["<USA>", "rod", ["<president>: statsoverhode *og* regjeringssjef", "<Senate>: 100", "<House>: 435", "<Supreme Court>: 9"]]]) },
     { t: "I USA er makten delt i tre som skal **holde øye med hverandre**: <checks and balances>.", f: bokser([["<Legislative>", "Kongressen vedtar lover", "bla"], ["<Executive>", "Presidenten styrer og kan legge ned veto", "rod"], ["<Judicial>", "Domstolene kan stanse lover som bryter med grunnloven", "gronn"]]) },
-    { t: "Begge land bruker **flertallsvalg i enmannskretser** (<first past the post>): Den som får flest stemmer, vinner alt i kretsen. Det gir store partier fordel.", f: tab([["Parti", "Stemmer", "Plass"], ["A", "40 %", "1"], ["B", "35 %", "0"], ["C", "25 %", "0"]]) },
+    { t: "Begge land bruker for det meste **flertallsvalg i enmannskretser** (<first past the post>): Den som får flest stemmer, vinner alt i kretsen. Det gir store partier fordel.", f: tab([["Parti", "Stemmer", "Plass"], ["A", "40 %", "1"], ["B", "35 %", "0"], ["C", "25 %", "0"]]) },
     { t: "Vanlig feil: å bruke <England> om hele Storbritannia. England er **ett** av fire land i Det forente kongeriket.", f: feilrett([["Edinburgh is a city in England.", "Edinburgh is the capital of Scotland."]]) }
   ]
 }, [[STYR.defOrd, "123"], [STYR.hull, "123"], [STYR.noPar, "12"], [STYR.skriv, "345"], [STYR.par, "34"], [UKUS.sorter, "1234"], [UKUS.alle, "345"]], `
@@ -335,7 +337,7 @@ Many Australians today have no family ties to Britain.`, `
 The system is stable, so why change something that works?
 The monarch has no real power over Australian politics anyway.
 A president could become a political rival to the prime minister.`),
-  PRO("Should the voting age be lowered to sixteen?", `
+  PRO("Should sixteen-year-olds have the right to vote?", `
 Those who will live longest with the decisions should have a say.
 Voting while you still go to school can create a lasting habit.
 In Scotland sixteen-year-olds already vote in local and national Scottish elections.`, `
@@ -343,7 +345,7 @@ Many sixteen-year-olds have little experience of paying their own bills.
 Young voters may be easily influenced by parents and teachers.
 The line has to be drawn somewhere, and eighteen is the age of adulthood.`),
   PRO("Should there be stricter gun laws in the USA?", `
-Countries with fewer guns have far fewer deaths from guns.
+Other rich countries have fewer guns and far fewer deaths from guns.
 Background checks can keep weapons away from dangerous people.
 The authors of the Second Amendment knew nothing about modern weapons.`, `
 The Second Amendment protects the right to keep and bear arms.
@@ -416,7 +418,7 @@ ferd({
 :? What is the best next step in the discussion? | to ask how a president could be chosen without gaining too much power | to ask Margaret whether she has ever been to London or Athens | to point out that Nick's grandparents came from another country | to vote at once, since both have said everything there is to say || It takes Margaret's objection seriously and moves Nick's idea forward.
 :? In 1999 Australians voted on this question in a referendum. The answer was no. What can we conclude? | A majority rejected the model that was proposed then. | The question can never be raised again in Australia. | Most Australians will always support the monarchy. | The referendum had no influence on politics at all. || About 55 per cent voted no. Some of them wanted a republic, but not that particular model.
 # Sixteen (from a school debate)
-**Speaker A:** At sixteen I can leave school, work and pay tax. If I am old enough to pay for the hospital, I am old enough to have an opinion on it. And let's be honest: climate, housing, pensions … we are the ones who will live with all this the longest.
+**Speaker A:** At sixteen I can have a job and pay tax. If I am old enough to pay for the hospital, I am old enough to have an opinion on it. And let's be honest: climate, housing, pensions … we are the ones who will live with all this the longest.
 
 **Speaker B:** You can also be sixteen and not be allowed to sign a contract. Society has decided that adulthood comes in steps. I'm not saying that you know too little. My uncle knows nothing and votes at every election. I'm saying that there has to be a line, and that the line is most logical where all other rights and duties begin.
 
@@ -434,7 +436,7 @@ The Second Amendment to the American constitution is one sentence long: "A well 
 **Dale, Montana:** The nearest sheriff is fifty minutes away. That's fifty minutes if the road is clear. My rifle is not a symbol to me. It's a tool, like the snow shovel. When people in cities talk about "guns", they mean crime. When we do, we mean Tuesday.
 
 **Alicia, Chicago:** I teach fourth grade. Twice a year I practise with nine-year-olds how to sit silently in a dark cupboard. I have never heard a class so quiet. Nobody wrote the amendment for that. I'm not asking for Dale's rifle. I'm asking why it should be easier to buy a gun than to become a teacher.
-:? How does Dale use a gun, according to himself? | as an everyday tool | as a political symbol | as a hobby in the city | as protection against teachers || "It's a tool, like the snow shovel."
+:? How does Dale use a gun, according to himself? | as an everyday tool | as a political symbol | as a hobby in the city | as a decoration on the wall || "It's a tool, like the snow shovel."
 :? What does Dale mean by "When we do, we mean Tuesday"? | Guns are a normal part of ordinary life. | They only use guns one day a week. | Most crimes happen on a Tuesday. | The sheriff comes to visit on Tuesdays. || For him a gun belongs to everyday life, not to crime.
 :? What is Alicia describing? | drills for a school shooting | a game of hide-and-seek | a punishment for noisy pupils | a lesson about the constitution || Many American schools practise what to do if someone starts shooting.
 :? What does Alicia actually ask for? | stricter control of who can buy guns | a ban on every kind of weapon | higher wages for teachers | that Dale should hand in his rifle || "I'm not asking for Dale's rifle."
@@ -474,7 +476,7 @@ In England most students borrow money to pay for university. They start paying i
 5? What is a "steel man", the opposite of a straw man? | the strongest version of your opponent's argument | an argument that nobody has ever tried to answer | an opponent who refuses to change his or her mind | a speaker who shows no feelings during a debate || If you can answer the strongest version, your own case is convincing.
 `, 4);
 /* ============================================================ WRITE AND RESEARCH ============================================================ */
-const TESE = eksbank({ "strong thesis": "a clear claim that can be discussed and that the text can support", "too general": "true of almost everything, so it leads nowhere", "just a fact": "nobody can disagree with it", "just a topic": "it names the subject but claims nothing" }, `
+const TESE = eksbank({ "strong thesis": "a clear claim that can be discussed and that the text can support", "too general": "true of almost everything, so it leads nowhere", "just a fact": "one detail that can be checked, so there is nothing to discuss", "just a topic": "it names the subject but claims nothing" }, `
 Homework widens the gap between rich and poor students. | strong thesis | it can be discussed and supported
 Education is important. | too general | nobody will object, and it leads nowhere
 The novel was published in 1953. | just a fact | it can be checked, but not discussed
@@ -545,7 +547,7 @@ ferd({
   id: "e12-kilder", kap: "Write and research", navn: "Use sources critically", ikon: "(p. 9)", om: "Velg riktig kilde, oppgi den rett, og la den arbeide i teksten din.", rask: KILDE.rask,
   hint: "What is the source good for, and what is it not good for?",
   forklar: () => [
-    { t: "Ingen kilde er «god» i seg selv. Den er god **til noe**. Et propagandaskilt fra 1916 lyver kanskje om krigen, men er en utmerket kilde til propaganda.", f: tab([["Du vil vite", "Bruk"], ["hva som skjedde", "flere uavhengige kilder"], ["hva folk mente da", "aviser, brev, plakater"], ["hva forskningen sier", "fagfellevurderte artikler"], ["hva et ord betyr", "oppslagsverk"]]) },
+    { t: "Ingen kilde er «god» i seg selv. Den er god **til noe**. En propagandaplakat fra 1916 lyver kanskje om krigen, men den er en utmerket kilde til hvordan propagandaen virket.", f: tab([["Du vil vite", "Bruk"], ["hva som skjedde", "flere uavhengige kilder"], ["hva folk mente da", "aviser, brev, plakater"], ["hva forskningen sier", "fagfellevurderte artikler"], ["hva et ord betyr", "oppslagsverk"]]) },
     { t: "**Lateral lesing**: Gå ut av siden! Åpne en ny fane og finn ut hva *andre* sier om avsenderen. Profesjonelle faktasjekkere gjør det før de leser selve teksten.", f: linjer([[["1", "bla"], "Read the headline."], [["2", "gronn"], "Leave the page: who is behind it?"], [["3", "lilla"], "Come back and read critically."]]) },
     { t: "En **referanse** skal gjøre det mulig å finne kilden igjen. Rekkefølgen varierer mellom systemer, men opplysningene er de samme.", f: linjer([[["Hughes, T.", "bla", "hvem"], ["(2016).", "gronn", "når"], ["The Quiet Coast.", "lilla", "tittel"], ["Harbour Press.", "oransje", "utgiver"]]]) },
     { t: "La kilder **snakke sammen**: <Rahman (2020) finds …, whereas Lee (2015) stresses …> Da viser du at du har forstått, ikke bare samlet.", f: feilrett([["Rahman says this. Lee says that. Hughes says something else.", "While Rahman stresses noise, both Lee and Hughes point to light."]]) }
@@ -660,7 +662,7 @@ const LYTT = lytting(`
 :? What does the speaker want the audience to do? | question the council's claim | buy a new bicycle | move to another district | count the cyclists || "Ask them which streets they're thinking of."
 `);
 ferd({
-  id: "e12-lytting", kap: "Write and research", navn: "Listen and read between the lines", ikon: ")))", om: "Intervjuer, debatter og foredrag: hovedpoeng, ironi og det som ikke blir sagt.",
+  id: "e12-lytting", kap: "Write and research", navn: "Hear what is really meant", ikon: ")))", om: "Intervjuer, debatter og foredrag: hovedpoeng, ironi og det som ikke blir sagt.",
   hint: "Listen for tone and for words such as \"but\" and \"still\".",
   forklar: () => [
     { t: "På dette nivået er det ikke nok å høre *hva* som blir sagt. Du må høre **hva som menes**.", f: prat([["Boss", "That's a very brave proposal."], ["You (thinking)", "Oh no. They think it's crazy."]]) },

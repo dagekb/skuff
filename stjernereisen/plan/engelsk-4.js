@@ -10,8 +10,9 @@ plan("engelsk", 4, {
     "Mange flere ord om hjem, fritid, kropp, yrker og natur",
     "Tall til tusen, datoer og klokka med minutter",
     "Kjenne igjen substantiv, verb, adjektiv og pronomen i tekster",
-    "Bruke -s, -ing og fortid: she plays, she is playing, she played",
-    "Fortelle hvem som eier noe, og lage spørsmål og nektelser",
+    "Bruke -s, -ing og fortid: she plays, she is playing, she played, og noen vanlige verb som blir helt annerledes: went, saw, had",
+    "Fortelle hvem som eier noe (my, your, Ella's), og lage spørsmål og nektelser",
+    "Sammenligne dyr og ting med korte ord: bigger, the biggest",
     "Bruke ordbok, og velge den riktige betydningen av et ord",
     "Forstå ukjente ord ved hjelp av ordene rundt",
     "Lese fortellinger, fakta, menyer, programmer og e-poster",
@@ -21,10 +22,14 @@ plan("engelsk", 4, {
   ikke: [
     ["Dele en lengre tekst inn i avsnitt på engelsk", 6],
     ["Har gjort: I have seen, she has eaten", 7],
-    ["Setningsledd: subjekt, verbal og objekt på engelsk", 7],
+    ["Setningsledd: subjekt, verbal og objekt på engelsk", 6],
+    ["Mange flere uregelmessige verb i fortid (told, felt, broke)", 6],
+    ["Fortelle om planer og framtid med going to og will", 6],
+    ["Eieform når eierne er flere: the girls' room", 6],
+    ["Sammenligne med more og most: more exciting", 6],
     ["Vurdere om en nettside på engelsk er til å stole på", 6],
-    ["Historien til landene der de snakker engelsk", 8],
-    ["Lese hele bøker og skrive om dem på engelsk", 7]
+    ["Mer om urfolk og historie i landene der de snakker engelsk", 7],
+    ["Skrive tekster der du argumenterer for en mening, i flere avsnitt", 7]
   ],
   kap: [
     { navn: "Snakk sammen", om: "Samtaler, butikk og kafé, finne veien og skrive til hverandre på nettet.", ferd: {

@@ -23,7 +23,9 @@ const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0
 
 /* ---------- Oppgavene ---------- */
 // Spørsmål med tekst å se på: «Hva gjør forfatteren? ¤ Teksten» gir et ark under spørsmålet
-const lagO = (type, sp, felt, los, { hint, hvis, ...mer } = {}) => { const [s, ark] = String(sp).split(" ¤ "), o = { type, sp: mk(s.trim()), ...felt, losning: steg(los), ...EN, ...mer }; if (ark) o.fig = F.ark(ark.trim().replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { farge: "graa" }); if (hint) o.hint = mk(hint); if (hvis) o.hvis = Object.fromEntries(Object.entries(hvis).map(([k, v]) => [k, mk(v)])); return o; };
+/* Fet skrift inne i teksten på et ark skal stå på linjen (tittelen er også <b>) */
+const arkP = (...a) => F.ark(...a).replace(/<p>[\s\S]*?<\/p>/g, p => p.replace(/<b>/g, '<b style="display:inline;font-size:inherit;margin:0;color:inherit">'));
+const lagO = (type, sp, felt, los, { hint, hvis, ...mer } = {}) => { const [s, ark] = String(sp).split(" ¤ "), o = { type, sp: mk(s.trim()), ...felt, losning: steg(los), ...EN, ...mer }; if (ark) o.fig = arkP(ark.trim().replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { farge: "graa" }); if (hint) o.hint = mk(hint); if (hvis) o.hvis = Object.fromEntries(Object.entries(hvis).map(([k, v]) => [k, mk(v)])); return o; };
 const V = (sp, svar, feil, los, mer = {}) => { const h = {}, f = feil.map(x => { const [a, b] = D(x, "::"); if (b) h[a] = b; return a; }); return lagO("valg", sp, { svar, feil: f }, los, { hvis: { ...h, ...mer.hvis }, ...Object.fromEntries(Object.entries(mer).filter(([k]) => k !== "hvis")) }); };
 const FV = (sp, riktige, feil, los, mer) => lagO("flervalg", sp, { riktige, feil }, los, mer), TE = (sp, svar, los, mer) => lagO("tekst", sp, { svar: godta(svar) }, los, mer), FY = (sp, tekst, los, mer) => lagO("fyll", sp, { tekst: tekst.replace(/¶/g, "\n") }, los, mer);
 const RE = (sp, svar, los, mer) => lagO("rekke", sp, { svar }, los, mer), PA = (sp, par, los, mer) => lagO("par", sp, { par }, los, mer), SO = (sp, kurver, ting, los, mer) => lagO("sorter", sp, { kurver, ting }, los, mer), ME = (sp, felt, los, mer) => lagO("merk", sp, felt, los, mer), BY = (sp, svar, ekstra, los, mer) => lagO("bygg", sp, { svar, ekstra, skille: " " }, los, mer);
@@ -115,7 +117,7 @@ const linjer = (l, { d = .2, p = .8, s = 17 } = {}) => l.map((x, i) => `<div ${a
 const bokser = (l, { d = .2, p = .6 } = {}) => l.map(([a, b, f = "bla"], i) => `<div ${an("vis", d + i * p, .6)}text-align:left;margin:7px auto;max-width:540px;padding:8px 12px;border-radius:8px;border-left:5px solid ${hx(f)};background:${hx(f)}1c;font-size:15.5px;line-height:1.45"><b>${TT(a)}</b>${b ? "<br>" + TT(b) : ""}</div>`).join("");
 const feilrett = (l, { d = .2, p = .8 } = {}) => l.map(([a, b], i) => `<div ${an("vis", d + i * p)}margin:8px auto;max-width:520px;text-align:left;font-size:16px;font-weight:600;line-height:1.5"><div style="color:var(--rod)">✗ ${T(`{en:${a}}`)}</div><div ${an("inn", d + i * p + .4)}color:var(--gronn)">✓ ${T(`{en:${b}}`)}</div></div>`).join("");
 const spalter = (l, { d = .1, p = .25 } = {}) => { let k = 0; return `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start">${l.map(([t, f, o]) => `<div ${an("inn", d + k++ * p)}flex:1 1 130px;max-width:260px;border:1.5px solid var(--kant);border-radius:8px;overflow:hidden;background:var(--felt);font-size:15px;line-height:1.4;font-weight:500;text-align:left"><b style="display:block;padding:4px 8px;border-bottom:3px solid ${hx(f)}">${TT(t)}</b>${o.map(x => `<span ${an("vis", d + k++ * p)}display:block;padding:3px 8px">${TT(x)}</span>`).join("")}</div>`).join("")}</div>`; };
-const tab = (l, o) => F.tabell(l.map(r => r.map(nb)), o), ark = (t, tittel = "", farge = "bla") => F.ark(t.replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { tittel: tittel && en(tittel), farge }), prat = l => F.chat(l.map(([a, b]) => [a, `{en:${b}}`]));
+const tab = (l, o) => F.tabell(l.map(r => r.map(nb)), o), ark = (t, tittel = "", farge = "bla") => arkP(t.replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { tittel: tittel && en(tittel), farge }), prat = l => F.chat(l.map(([a, b]) => [a, `{en:${b}}`]));
 // Tidslinje nedover: [["1066", "tekst"], …]
 const tidsl = (l, { d = .2, p = .5, f = "bla" } = {}) => `<div style="max-width:520px;margin:0 auto;text-align:left;font-size:15.5px;line-height:1.4">${l.map(([a, b], i) => `<div ${an("vis", d + i * p)}display:flex;gap:10px"><b style="flex:0 0 74px;text-align:right">${a}</b><span style="border-left:3px solid ${hx(f)};padding:3px 0 9px 12px">${TT(b)}</span></div>`).join("")}</div>`;
 
@@ -149,12 +151,12 @@ The two writers ____ on one point: poverty is not a private problem. | concur | 
 Her early letters ____ a different picture of the marriage. | paint | draw up | colour | design | "Paint a picture" is a fixed expression.
 The law was ____ in 1967. | repealed | repelled | appealed | repented | "Repeal" = cancel a law. "Repel" = push away.
 The report ____ light on the living conditions of the workers. | sheds | puts | turns | lays | "Shed light on" = make something clearer.
-Critics ____ the author with creating a new kind of novel. | credit | accredit | honour | thank | You credit somebody with an achievement.
+Critics ____ the author with creating a new kind of novel. | credit | reward | honour | thank | You credit somebody with an achievement.
 The novelist ____ to explain the ending when she was asked. | declined | denied | rejected | refuted | "Decline to do something" = politely refuse. You deny a claim, and you reject an idea.
 The new evidence ____ the theory completely. | refutes | refuses | refunds | refrains | "Refute" = prove that something is wrong.
 The essay ____ from an example to a general rule. | moves | removes | motions | shifts out | "Move from … to …" describes the direction of an argument.
 The speaker ____ to a famous line from the Bible without quoting it. | alludes | eludes | concludes | deludes | "Allude to" = refer to indirectly. "Elude" = escape from.
-The treaty was meant to ____ peace for a generation. | ensure | insure | assure | endure | "Ensure" = make certain. "Insure" = buy insurance. "Assure" = tell somebody that something is true.
+The painting is ____ for two million pounds. | insured | ensured | assured | endured | "Insure" = buy insurance. "Ensure" = make certain. "Assure" = tell somebody that something is true.
 `);
 const vVERB = (r, n) => { const x = r.av(vindu(VERBV, n, 7)); return V(`Which verb is the precise choice? ¤ ${x[0]}`, x[1], x.slice(2, 5), [`${x[0].replace("____", `**${x[1]}**`)} // ${x[5]}`], { hint: "Several of them look alike. Which one means exactly this?" }); };
 const NOMI = R(`
@@ -201,7 +203,7 @@ As you would know if you had read a book, the idea is not new. | condescending |
 They were promised homes. They were given tents. And now they are told to be grateful! | indignant | the contrast builds up anger
 Participants were asked to wait in a separate room for twenty minutes. | detached | a neutral report
 We had an excellent view of the wall from our luxury suite. | ironic | nobody wants to look at a wall
-There used to be a school here. There used to be children. Well. | resigned | the last word gives up
+There used to be a school here. Now there isn't, and nothing can be done about it. | resigned | the speaker has given up
 In her hands the old song was not performed. It was given back to us. | reverent | admiration and respect
 He enjoyed the kind of freedom that only a man with someone else's money can enjoy. | ironic | "enjoyed" and "freedom" are dressed up as praise
 `, { hva: "tone", spm: "Which adjective describes the tone best?", sort: "Sort the sentences by tone.", hint: "What does the writer feel, and what does the writer want you to feel?" });
@@ -210,7 +212,7 @@ const IRON = eksbank({ "verbal irony": "someone says the opposite of what they m
 The audience has seen the murderer behind the curtain. The hero sits down with his back to it. | dramatic irony | we know more than he does
 The fire station burned down during the fire safety course. | situational irony | the least expected place
 "It's a bit of a problem," said the captain as the water reached his knees. | understatement | far more than "a bit"
-I have told you a million times not to exaggerate. | hyperbole | a million times is not meant literally
+I have told you a million times to close that door. | hyperbole | a million times is not meant literally
 "You were very discreet," he said. The whole village had heard her. | verbal irony | he means the opposite
 A man leaves his village to escape a prophecy, and walks straight into it. | situational irony | the escape leads to what he wanted to avoid
 In the letter he praises his faithful friend. We have just read what the friend wrote about him. | dramatic irony | the reader knows more
@@ -312,7 +314,7 @@ bipartisan | supported by both parties | tverrpolitisk (mellom to partier) | The
 grassroots | started by ordinary people, not by leaders | grasrot | It was a [grassroots|grasshopper|greenhouse] movement that began in church basements.
 lobbyist | someone who is paid to influence politicians | lobbyist | A [lobbyist|hobbyist|specialist] for the oil industry had three meetings with the committee.
 welfare state | a state that takes care of health, education and security | velferdsstat | The British [welfare state|state of war|farewell party] was built after the Second World War.
-secession | the act of leaving a state or union | løsrivelse | The [secession|session|succession] of eleven Southern states led to the Civil War.
+secession | the act of leaving a state or union | løsrivelse | The [secession|session|succession] of Southern states in 1860 and 1861 led to the Civil War.
 appeasement | giving in to demands in order to avoid war | ettergivenhetspolitikk | The policy of [appeasement|amazement|appearance] did not stop Hitler.
 austerity | hard cuts in public spending | innstramming | After years of [austerity|authority|hilarity], hundreds of libraries had closed.
 abolitionist | someone who wanted to end slavery | motstander av slaveriet | Frederick Douglass was a leading [abolitionist|absolutist|botanist].
@@ -338,20 +340,20 @@ ferd({
   forklar: () => [
     { t: "Politiske ord har ofte en **bildehistorie**. Kan du historien, husker du ordet.", f: bokser([["<landslide>", "Et jordskred river med seg alt: en brakseier.", "bla"], ["<whip>", "Fra jakt: han som holder hundeflokken samlet med pisk.", "gronn"], ["<grassroots>", "Røttene under gresset: vanlige folk, ikke ledere.", "oransje"]]) },
     { t: "Samme ord kan bety **ulike ting** i to land. <Liberal> er det klassiske eksempelet.", f: tab([["<liberal>", "Betyr oftest"], ["i USA", "på venstresiden, for en aktiv stat"], ["i Europa", "for frihet og markedsøkonomi"]]) },
-    { t: "Ord kan også være **våpen**. <Tax relief> høres ut som om skatt er en smerte noen må lindre. <Death tax> og <inheritance tax> er den samme skatten.", f: feilrett([["The death tax", "The inheritance tax (neutral)"]]) },
-    { t: "Vanlig feil: <politics> er entall, og <politician> er personen. <A politic> finnes ikke som «en politikk»: det heter <a policy>.", f: feilrett([["The school politic is strict.", "The school policy is strict."], ["Politics are difficult.", "Politics is difficult."]]) }
+    { t: "Ord kan også være **våpen**. <Tax relief> høres ut som om skatt er en smerte noen må lindre. <Death tax> og <inheritance tax> kan være to navn på den samme skatten.", f: feilrett([["The death tax", "The inheritance tax (neutral)"]]) },
+    { t: "Vanlig feil: <politics> er vanligvis entall, og <politician> er personen. <A politic> finnes ikke som «en politikk»: det heter <a policy>.", f: feilrett([["The school politic is strict.", "The school policy is strict."], ["Politics are difficult.", "Politics is difficult."]]) }
   ]
 }, [[POL.defOrd, "12"], [POL.hull, "123"], [POL.noPar, "12"], [POL.par, "23"], [POL.skriv, "345"], [POL.hull3, "45"], [IDEO.hvilken, "2345"], [IDEO.sorter, "345"]], `
 12? Choose the correct sentence. | The government has a new policy on energy. | The government has a new politic on energy. | The government has a new politics on energy. | The government has a new politician on energy. || A policy is a plan or a line of action. Politics is the activity.
 34? What does "liberal" usually mean in American politics? | on the left, in favour of an active state | in favour of the smallest possible state | against every kind of change | loyal to the king || In Europe the word is more often linked to individual freedom and free markets.
-34K The same thing, two words. Which is loaded, and which is neutral? | Neutral: inheritance tax ; armed group ; public spending | Loaded: death tax ; terrorist scum ; wasting taxpayers' money || Loaded words contain a judgement. A critical reader replaces them with neutral ones and looks at what is left of the argument.
+34K The same thing, two words. Which is loaded, and which is neutral? | Neutral: inheritance tax ; armed group ; public spending | Loaded: death tax ; gang of thugs ; wasting taxpayers' money || Loaded words contain a judgement. A critical reader replaces them with neutral ones and looks at what is left of the argument.
 45? A politician calls budget cuts "savings", and the opposition calls them "attacks on the poor". What is this an example of? | framing | satire | nominalisation | code-switching || Both choose words that place the facts in a certain frame.
 45? "Mistakes were made." Why do politicians like this sentence? | The passive hides who made the mistakes. | The past tense makes it sound modern. | The plural shows that they are sorry. | The sentence is easy to translate. || A passive without an agent admits everything and nothing.
 `, 3);
 /* ---------- Rytme og vekt ---------- */
 const FIGUR = eksbank({ anaphora: "several sentences or clauses begin with the same words", epistrophe: "several sentences or clauses end with the same words", chiasmus: "the second half turns the first half around: A–B, B–A", antithesis: "two opposites are placed against each other in a balanced sentence", asyndeton: "a list without any 'and'", polysyndeton: "a list with 'and' between all the parts", "periodic sentence": "the main point comes only at the very end" }, `
 We came by boat. We came by night. We came with nothing. | anaphora | "We came" three times at the beginning
-The law is for everyone, the parks are for everyone, the future is for everyone. | epistrophe | "for everyone" at the end three times
+The law is for everyone. The parks are for everyone. The future is for everyone. | epistrophe | "for everyone" at the end three times
 We made the town, and the town made us. | chiasmus | we–town, town–us
 Small steps for the council, long nights for the parents. | antithesis | small against long, council against parents
 He packed, ran, vanished. | asyndeton | a list without "and"
@@ -385,7 +387,7 @@ ferd({
     { t: "Varier **lengden**. En kort setning etter to lange slår hardt.", f: ark("The committee discussed the question for four hours, with coffee, with charts and with great politeness. They wrote a report of ninety pages, which was praised by all. Nothing changed.") },
     { t: "Vanlig feil: for mange virkemidler på en gang. Bruk ett der det betyr noe." }
   ]
-}, [[FIGUR.hvilken, "123"], [FIGUR.sorter, "2345"], [FIGUR.finn, "23"], [FIGUR.alle, "45"], [FIGUR.defPar, "2"], [FIGUR.par, "34"],
+}, [[FIGUR.hvilken, "123"], [FIGUR.sorter, "12345"], [FIGUR.finn, "123"], [FIGUR.alle, "45"], [FIGUR.defPar, "2"], [FIGUR.par, "34"],
   [(r, n) => { const x = r.av(SLUTT); return V(`Which ending gives the sentence the strongest finish? ¤ ${x[0]} …`, x[1], x.slice(2, 4), "The last word is the strongest place. Do not weaken it with something less important.", { hint: "Which version ends on the word that matters?" }); }, "1234"]
 ], `
 2B Build a sentence with chiasmus: the second half is a mirror image of the first. | We feed / the fire, / and then / the fire / feeds us. | feed we / we are fed || Feed–fire, fire–feeds: A–B, B–A.
@@ -444,7 +446,7 @@ kosher | Yiddish | allowed by Jewish food laws; proper
 bungalow | Hindi or Gujarati | a house with one floor
 ski | Norwegian | you fasten two of them to your feet in winter
 kindergarten | German | a place for children before school
-tsunami | Japanese | a huge wave caused by an earthquake
+tsunami | Japanese | a huge wave, often caused by an earthquake
 alcohol | Arabic | a substance in beer and wine
 tomato | Nahuatl, through Spanish | a red fruit used in salads
 robot | Czech | a machine that does work for people
@@ -478,7 +480,7 @@ ferd({
     { t: "En god oversettelse bærer over **meningen**, ikke ordene. Spør: *Hva ville en engelsktalende sagt i denne situasjonen?*", f: linjer([[["«Det spiller ingen rolle.»", "graa", "ord for ord: play no role"]], ["→", ["It doesn't matter.", "gronn", "samme mening"]]]) },
     { t: "Norsk og engelsk er **slektninger**. Vikingene ga engelsk ord som <sky, egg, knife, window> og til og med <they>. Derfor kjenner du igjen mye, og derfor blir du også lurt.", f: tab([["Fra norrønt", "Fra fransk", "Fra latin/gresk"], ["<egg, sky, wrong>", "<beef, court, justice>", "<hypothesis, democracy>"]]) },
     { t: "**Ordstillingen** skiller oss. Norsk har verbet på plass nummer to. Engelsk beholder subjekt + verb.", f: feilrett([["In 1066 came the Normans to England.", "In 1066 the Normans came to England."]]) },
-    { t: "**Tidene** skiller oss også. Norsk kan si «jeg har sett den i går»; det kan ikke engelsk.", f: feilrett([["I have seen it yesterday.", "I saw it yesterday."], ["I live here since 2019.", "I have lived here since 2019."]]) },
+    { t: "**Tidene** skiller oss også. Norsk kan si «huset er bygd i 1890». Med et tidspunkt i fortiden må engelsk ha <was>.", f: feilrett([["The house is built in 1890.", "The house was built in 1890."], ["I live here since 2019.", "I have lived here since 2019."]]) },
     { t: "**Ordtak** har ofte en tvilling med et annet bilde. Der vi har hunden og hårene, har engelsk en bok og et omslag.", f: linjer([[["«Man skal ikke skue hunden på hårene.»", "graa"]], [["Don't judge a book by its cover.", "gronn"]]]) }
   ]
 }, [[vOVS, "12345"], [vOVS, "2345"],
@@ -500,7 +502,7 @@ ferd({
 `, 3);
 /* ---------- De feilene som blir igjen ---------- */
 const FEILR = { dingle: "The phrase at the beginning must describe the subject that follows it.", samsvar: "Find the head of the subject. The words between the subject and the verb do not count.", mengde: "Fewer and number for things you can count; less and amount for things you cannot count.", the: "No 'the' when you speak about something in general: society, nature, history, life.", pronomen: "Whom is an object form: use it after a preposition. Who is a subject form.", ligge: "Lie–lay–lain: be in a position. Lay–laid–laid: put something down.", forveksling: "The two words look alike but do not mean the same.", komma: "Two complete sentences cannot be joined by a comma alone.", kond: "No 'would' in the if-clause itself.", prep: "This is a fixed combination. Learn the preposition together with the word.", ref: "It must be clear what the pronoun refers to.", dobbel: "Say it once. The second word repeats what the first has already said." };
-const FEILB = feilbank(`
+const FEILT = `
 There were far [fewer|less|lesser] voters than in the last election. | mengde
 The quality of the translations [varies|vary|varying] a great deal. | samsvar
 [Society|The society|A society] has changed since the novel was written. | the
@@ -524,7 +526,9 @@ She [implied|inferred|implicated] that he had lied, but she never said it direct
 The author's use of images [is|are|being] striking. | samsvar
 [In conclusion|To finally conclude at the end|In final conclusion at the end], the play is about power. | dobbel
 What the critics disliked [was|were|have been] the ending. | samsvar
-`, FEILR, "Find the subject. Then ask what each word refers to.", { sp: "Choose the correct alternative.", sp3: "Choose the correct alternative in all three sentences." });
+`, FEILB = feilbank(FEILT, FEILR, "Find the subject. Then ask what each word refers to.", { sp: "Choose the correct alternative.", sp3: "Choose the correct alternative in all three sentences." });
+// Setningene som bare kan rettes på én måte, og de som godtar flere preposisjoner
+const FEILS = feilbank(FEILT.split("\n").filter(l => !/\| (dingle|dobbel|komma)$/.test(l)).join("\n"), FEILR, "Find the subject. Then ask what each word refers to."), rettFeil = (r, n) => { const o = FEILS.rett(r, n), s = [].concat(o.svar)[0]; return s.includes("different from") ? { ...o, svar: [s, s.replace("different from", "different to"), s.replace("different from", "different than")] } : o; };
 const DING = R(`
 Having read the letter, the truth became clear to him. | Having read the letter, he saw the truth.
 Published in 1847, the first readers were shocked by the novel. | Published in 1847, the novel shocked its first readers.
@@ -549,7 +553,7 @@ ferd({
     { t: "**Generelle begreper** har ikke <the> på engelsk: <society, nature, history, democracy>. Norsk har bestemt form, og derfor glipper det.", f: feilrett([["The society has changed.", "Society has changed."]]) },
     { t: "Lag din egen **feilliste**: Skriv ned de fem feilene du gjør oftest, og les gjennom teksten fem ganger, én gang for hver." }
   ]
-}, [[FEILB.fyll, "123"], [FEILB.velg, "234"], [FEILB.fyll3, "345"], [FEILB.rett, "45"], [FEILB.finn, "345"], [FEILB.flere, "45"], [vDING, "345"]], `
+}, [[FEILB.fyll, "123"], [FEILB.velg, "1234"], [FEILB.fyll3, "345"], [rettFeil, "45"], [FEILB.finn, "345"], [FEILB.flere, "45"], [vDING, "345"]], `
 12K Can you count it? | Fewer / a number of: letters ; soldiers ; mistakes ; votes | Less / an amount of: money ; snow ; information ; work || Information is uncountable in English: much information, a piece of information.
 23P Match the word with its meaning. | affect = influence (verb) ; effect = result (noun) ; principal = most important ; principle = a basic rule || Principal ends in -pal, like a pal at the head of the school. A principle is a rule.
 4? "The minister told the mayor that he had made a mistake." What is the problem? | We do not know who made the mistake. | The past perfect is wrong in this sentence. | "Told" cannot be followed by a person. | There should be a comma before "that". || "He" can refer to either of them. Repeat the noun or rewrite the sentence.
@@ -569,7 +573,7 @@ A poem consists of fragments in several languages, without a clear narrator. | M
 A traveller visits a country of tiny people, whose quarrels resemble our own. | the Enlightenment | satire dressed up as a travel story
 A factory owner learns that his workers are human beings. | the Victorian age | the social problems of the Industrial Revolution
 A witty heroine in a comedy dresses as a man, and the lines are in blank verse. | the Renaissance | the age of the theatre
-A family saga begins at the very moment when India becomes independent. | postcolonial literature | the new nation is born with the main character
+A family chronicle begins at the very moment when India becomes independent. | postcolonial literature | the new nation is born with the main character
 "O lonely hills! In your cold wind I found the voice that all the cities took from me." | Romanticism | our own imitation: nature gives the poet back his voice
 "Mr Grindle, who had made his fortune in buttons, held that the poor were poor from choice." | the Victorian age | our own imitation: a narrator who comments on class and money
 "Clock. Rain on the glass. Had she locked? She had locked. The war was over; his chair was not." | Modernism | our own imitation: fragments and stream of consciousness
@@ -755,7 +759,7 @@ As any she belied with false compare.
 :? Where is the turn? | at "And yet by heaven" | at "I have seen roses" | at "I love to hear her speak" | at "If snow be white" || In a Shakespearean sonnet the last two lines often turn everything around.
 :? What do the last two lines say? | She is as wonderful as anyone who has been praised with lies. | She is less beautiful than the women in the other poems. | She has never been compared to anybody before. | She would rather have been compared to the sun. || "Belied with false compare": described falsely through exaggerated comparisons.
 :? Why can this be read as a greater compliment than a poem full of roses? | He loves a real person, not an image. | He gives her more adjectives in total. | He promises to marry her in the end. | He is the first to say that she is rich. || She walks on the ground. That is why we believe him.
-:? "Reeks" meant "is breathed out" in Shakespeare's time. Today it means "smells bad". What should a modern reader do? | check older words in a good dictionary | assume that the poet wants to insult her | replace the word without telling anyone | stop reading texts from this period || Words that look familiar, but have changed, are the most deceptive ones.
+:? "Reeks" could simply mean "is breathed out" in Shakespeare's time. Today it means "smells bad". What should a modern reader do? | check older words in a good dictionary | assume that the poet wants to insult her | replace the word without telling anyone | stop reading texts from this period || Words that look familiar, but have changed, are the most deceptive ones.
 # Shylock's question, "The Merchant of Venice" (about 1597)
 *Shylock is a Jewish moneylender in Venice. For years the Christian merchants have insulted him and spat on him. Now one of them owes him money.*
 
@@ -826,16 +830,16 @@ const DTERM = eksbank({ enjambment: "a sentence runs on into the next line witho
 only the stuttering rifles' rapid rattle | alliteration | r–r–r imitates the sound of the guns
 He kindly stopped for me. (about Death) | personification | Death behaves like a polite gentleman
 mind-forged manacles | metaphor | thoughts that keep people prisoners are called chains
-We walked until the evening found / us sleeping in the corn. | enjambment | "found us" is split between two lines
-To die. To sleep. No more. | caesura | full stops in the middle of the line
+She put the photograph back in the / drawer and said nothing. | enjambment | "the drawer" is split between two lines
+She ran. She fell. Nobody came. | caesura | full stops in the middle of the line
 a deafening silence | oxymoron | silence cannot be deafening
 He opened the letter as if it were Pandora's box. | allusion | a reference to a Greek myth
-The fog put its paws on the harbour wall. | personification | the fog is given a body and a will
+The fog tiptoed along the harbour wall and listened at every door. | personification | the fog behaves like a careful person
 Her voice was a door left open. | metaphor | the voice is called a door
-the sweet sorrow of goodbye | oxymoron | sweet against sorrow
+an open secret | oxymoron | a secret is not supposed to be open
 I stop. The river stops. We look. | caesura | strong pauses inside the line
 Slowly the silver sea slipped south. | alliteration | s–s–s
-I have been waiting for a word that would / unlock the room between us. | enjambment | "would unlock" is split between two lines
+I have been waiting for the bus that should / have been here at a quarter past. | enjambment | "should have been" is split between two lines
 Our little town had its own Romeo, without a balcony. | allusion | a reference to Shakespeare's play
 The city is a clock that nobody winds. | metaphor | the city is called a clock
 We grew up in a crowded loneliness. | oxymoron | crowded against lonely
@@ -846,7 +850,7 @@ ferd({
   forklar: () => [
     { t: "Et dikt kan leses alene. Men vet du **når** det ble skrevet, og **mot** hva, åpner det seg et lag til.", f: linjer([[["What passing-bells for these who die as cattle?", "bla", "Owen, 1917"]], ["→", ["1917: thousands dead every week, and no funerals", "gronn", "konteksten"]]], { s: 16 }) },
     { t: "Bruk tre lag når du tolker: **tekst, form og tid**.", f: bokser([["Text", "Hva sier det? Hvem taler?", "bla"], ["Form", "Lyd, rytme, bilder, vendepunkt", "gronn"], ["Time", "Hva skjedde? Hvem ble diktet skrevet mot?", "lilla"]]) },
-    { t: "**Formen** kan også være et argument. Claude McKay skrev om lynsjing i *sonettform*, kjærlighetsdiktets og de lærdes form. Det sier: Vi hører til her også.", f: tab([["Form", "Forventning", "McKay"], ["sonett", "kjærlighet, ro", "raseri og verdighet"]]) },
+    { t: "**Formen** kan også være et argument. Claude McKay skrev om rasistisk vold i *sonettform*, kjærlighetsdiktets og de lærdes form. Det sier: Vi hører til her også.", f: tab([["Form", "Forventning", "McKay"], ["sonett", "kjærlighet, ro", "raseri og verdighet"]]) },
     { t: "Vanlig feil: å skrive et avsnitt om historien og et om diktet, uten bro. Lag broen med <reflects, responds to, challenges>.", f: feilrett([["The First World War was from 1914 to 1918. The poem has 14 lines.", "By choosing a sonnet, a form for love, Owen shows what the war has taken from the young men."]]) }
   ],
   tekster: tekster(`
@@ -868,7 +872,7 @@ To an admiring bog!
 # From "London" (1794) by William Blake
 I wander through each chartered street,
 Near where the chartered Thames does flow,
-A mark in every face I meet,
+And mark in every face I meet
 Marks of weakness, marks of woe.
 
 In every cry of every man,
@@ -1053,7 +1057,7 @@ How can I describe my emotions at this catastrophe, or how delineate the wretch 
 :? How does Frankenstein react when he has succeeded? | He calls it a catastrophe. | He celebrates with his friends. | He falls asleep from exhaustion. | He writes down his results. || Two years of work, and the moment of triumph becomes horror.
 :? What does the change from "the creature" to "the wretch" show? | He already rejects what he has made. | He has begun to feel sorry for himself. | He discovers that it is somebody else. | He is proud of the result of his work. || The name reveals the attitude. The creature has not done anything yet.
 :? What does the repetition "Beautiful! Great God!" express? | disappointment and disgust | joy and gratitude | curiosity and calm | boredom and tiredness || He had chosen each part with care, but the whole is terrible to him.
-:? The novel's full title is "Frankenstein; or, The Modern Prometheus". Prometheus stole fire from the gods. How does the comparison fit? | Both cross a line that is meant for humans. | Both are punished because they are lazy. | Both create something without any effort. | Both are loved by everybody around them. || Prometheus gave humans fire and was punished. Frankenstein makes life.
+:? The novel's full title is "Frankenstein; or, The Modern Prometheus". Prometheus stole fire from the gods. How does the comparison fit? | Both cross a limit set for humans. | Both are punished because they are lazy. | Both create something without any effort. | Both are loved by everybody around them. || Prometheus gave humans fire and was punished. Frankenstein makes life.
 :? How can the novel be read as an answer to its own time? | as a warning against science without responsibility | as an advertisement for new medical methods | as a report on an experiment that took place | as a criticism of people who believe in nature || Galvani's experiments with electricity and dead frogs were well known. The question is still ours: who is responsible for what we create?
 # "He calls the knaves Jacks", "Great Expectations" (1861) by Charles Dickens
 *Pip, a blacksmith's boy, has been sent to the rich Miss Havisham to play cards with the girl Estella. In the pack, the knave and the jack are the same card.*
@@ -1089,7 +1093,7 @@ It was a close place. I took it up, and held it in my hand. I was a-trembling, b
 It was awful thoughts and awful words, but they was said. And I let them stay said; and never thought no more about reforming.
 :? What does Huck decide? | not to betray Jim | to send the letter | to go to church | to leave Jim behind || He tears up the letter that would have sent Jim back into slavery.
 :? What does Huck himself believe about his choice? | that it is wrong and that he will be punished | that it is right and that God will reward him | that it does not matter to anyone else | that it is the law and that he has to obey it || "All right, then, I'll go to hell."
-:? What does the reader understand that Huck does not? | that he is doing the right thing | that Jim has already been freed | that the letter was a forgery | that hell does not exist || This is irony: Huck's conscience has been formed by a society that defends slavery.
+:? What does the reader understand that Huck does not? | that he is doing the right thing | that Jim has asked him to do it | that the letter was a forgery | that hell does not exist || This is irony: Huck's conscience has been formed by a society that defends slavery.
 :? Why does Twain write "I knowed it" and "they was said"? | to give Huck a true-to-life voice | because he did not know the rules himself | to make fun of readers from the North | because the printer had made mistakes || The dialect was new in serious literature. Huck's language is "wrong", but his heart is right.
 :? The novel came out about twenty years after slavery had been abolished. Why was the subject still important? | Racism and the old way of thinking lived on. | Slavery had just been reintroduced by law. | Nobody had ever written about slavery before. | Most readers had never heard of the Civil War. || In the 1880s the Southern states were taking away the rights that Black Americans had won.
 :? The book contains racist words, and some schools have taken it off their lists. Which statement is the most balanced? | It criticises racism, but its language can still hurt and must be discussed. | It is an old book, so nobody has any reason to react to its language. | It uses racist words, so it must have been written to support slavery. | It is only a story for children, so there is nothing to discuss. || Both the intention and the effect belong in the discussion.

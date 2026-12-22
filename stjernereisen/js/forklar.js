@@ -66,7 +66,8 @@ function FORKLAR(el, steg, { ferdig, knapp = "Nå prøver jeg!", les = false, ti
   const snakk = alltid => { if (alltid || lytter()) SI(steg[i].les || steg[i].t); };
   function vis() {
     const s = steg[i];
-    fig.hidden = !s.f; fig.innerHTML = s.f || ""; q(".f-igjen").hidden = !s.f || roBevegelse();
+    // «Slik ser det ut:» skal stå over figuren
+    fig.hidden = !s.f; if (/:\s*$/.test(s.t || "")) tekst.after(fig); else tekst.before(fig); fig.innerHTML = s.f || ""; q(".f-igjen").hidden = !s.f || roBevegelse();
     tekst.innerHTML = T(s.t); tekst.classList.remove("inn"); void tekst.offsetWidth; tekst.classList.add("inn");
     bak.disabled = !i; bak.hidden = steg.length < 2; fram.textContent = i < steg.length - 1 ? "Neste" : knapp; fram.hidden = i === steg.length - 1 && !ferdig;
     el.querySelectorAll(".fork-prikker i").forEach((p, j) => p.classList.toggle("pa", j <= i));

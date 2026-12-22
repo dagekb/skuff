@@ -23,7 +23,9 @@ const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0
 
 /* ---------- Oppgavene ---------- */
 // Spørsmål med tekst å se på: «Hva gjør forfatteren? ¤ Teksten» gir et ark under spørsmålet
-const lagO = (type, sp, felt, los, { hint, hvis, ...mer } = {}) => { const [s, ark] = String(sp).split(" ¤ "), o = { type, sp: mk(s.trim()), ...felt, losning: steg(los), ...EN, ...mer }; if (ark) o.fig = F.ark(ark.trim().replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { farge: "graa" }); if (hint) o.hint = mk(hint); if (hvis) o.hvis = Object.fromEntries(Object.entries(hvis).map(([k, v]) => [k, mk(v)])); return o; };
+/* Fet skrift inne i teksten på et ark skal stå på linjen (tittelen er også <b>) */
+const arkP = (...a) => F.ark(...a).replace(/<p>[\s\S]*?<\/p>/g, p => p.replace(/<b>/g, '<b style="display:inline;font-size:inherit;margin:0;color:inherit">'));
+const lagO = (type, sp, felt, los, { hint, hvis, ...mer } = {}) => { const [s, ark] = String(sp).split(" ¤ "), o = { type, sp: mk(s.trim()), ...felt, losning: steg(los), ...EN, ...mer }; if (ark) o.fig = arkP(ark.trim().replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { farge: "graa" }); if (hint) o.hint = mk(hint); if (hvis) o.hvis = Object.fromEntries(Object.entries(hvis).map(([k, v]) => [k, mk(v)])); return o; };
 const V = (sp, svar, feil, los, mer = {}) => { const h = {}, f = feil.map(x => { const [a, b] = D(x, "::"); if (b) h[a] = b; return a; }); return lagO("valg", sp, { svar, feil: f }, los, { hvis: { ...h, ...mer.hvis }, ...Object.fromEntries(Object.entries(mer).filter(([k]) => k !== "hvis")) }); };
 const FV = (sp, riktige, feil, los, mer) => lagO("flervalg", sp, { riktige, feil }, los, mer), TE = (sp, svar, los, mer) => lagO("tekst", sp, { svar: godta(svar) }, los, mer), FY = (sp, tekst, los, mer) => lagO("fyll", sp, { tekst: tekst.replace(/¶/g, "\n") }, los, mer);
 const RE = (sp, svar, los, mer) => lagO("rekke", sp, { svar }, los, mer), PA = (sp, par, los, mer) => lagO("par", sp, { par }, los, mer), SO = (sp, kurver, ting, los, mer) => lagO("sorter", sp, { kurver, ting }, los, mer), ME = (sp, felt, los, mer) => lagO("merk", sp, felt, los, mer), BY = (sp, svar, ekstra, los, mer) => lagO("bygg", sp, { svar, ekstra, skille: " " }, los, mer);
@@ -115,7 +117,7 @@ const linjer = (l, { d = .2, p = .8, s = 17 } = {}) => l.map((x, i) => `<div ${a
 const bokser = (l, { d = .2, p = .6 } = {}) => l.map(([a, b, f = "bla"], i) => `<div ${an("vis", d + i * p, .6)}text-align:left;margin:7px auto;max-width:540px;padding:8px 12px;border-radius:8px;border-left:5px solid ${hx(f)};background:${hx(f)}1c;font-size:15.5px;line-height:1.45"><b>${TT(a)}</b>${b ? "<br>" + TT(b) : ""}</div>`).join("");
 const feilrett = (l, { d = .2, p = .8 } = {}) => l.map(([a, b], i) => `<div ${an("vis", d + i * p)}margin:8px auto;max-width:520px;text-align:left;font-size:16px;font-weight:600;line-height:1.5"><div style="color:var(--rod)">✗ ${T(`{en:${a}}`)}</div><div ${an("inn", d + i * p + .4)}color:var(--gronn)">✓ ${T(`{en:${b}}`)}</div></div>`).join("");
 const spalter = (l, { d = .1, p = .25 } = {}) => { let k = 0; return `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start">${l.map(([t, f, o]) => `<div ${an("inn", d + k++ * p)}flex:1 1 130px;max-width:260px;border:1.5px solid var(--kant);border-radius:8px;overflow:hidden;background:var(--felt);font-size:15px;line-height:1.4;font-weight:500;text-align:left"><b style="display:block;padding:4px 8px;border-bottom:3px solid ${hx(f)}">${TT(t)}</b>${o.map(x => `<span ${an("vis", d + k++ * p)}display:block;padding:3px 8px">${TT(x)}</span>`).join("")}</div>`).join("")}</div>`; };
-const tab = (l, o) => F.tabell(l.map(r => r.map(nb)), o), ark = (t, tittel = "", farge = "bla") => F.ark(t.replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { tittel: tittel && en(tittel), farge }), prat = l => F.chat(l.map(([a, b]) => [a, `{en:${b}}`]));
+const tab = (l, o) => F.tabell(l.map(r => r.map(nb)), o), ark = (t, tittel = "", farge = "bla") => arkP(t.replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { tittel: tittel && en(tittel), farge }), prat = l => F.chat(l.map(([a, b]) => [a, `{en:${b}}`]));
 // Tidslinje nedover: [["1066", "tekst"], …]
 const tidsl = (l, { d = .2, p = .5, f = "bla" } = {}) => `<div style="max-width:520px;margin:0 auto;text-align:left;font-size:15.5px;line-height:1.4">${l.map(([a, b], i) => `<div ${an("vis", d + i * p)}display:flex;gap:10px"><b style="flex:0 0 74px;text-align:right">${a}</b><span style="border-left:3px solid ${hx(f)};padding:3px 0 9px 12px">${TT(b)}</span></div>`).join("")}</div>`;
 
@@ -167,7 +169,7 @@ ferd({
   id: "e12-ordforrad", kap: "Words", navn: "Word families", ikon: "-tion", om: "Lag substantiv, verb og adjektiv av samme rot, og skriv tettere.", rask: r => { const x = r.av(FAM); return { q: en(`Noun: to ${x.v} → …`), svar: x.s, feil: [x.a, ...andre(r, FAM.map(y => y.s), [x.s, x.a, x.v], 1)] }; },
   hint: "Look at the word before and the word after the gap. What word class do you need?",
   forklar: () => [
-    { t: "Når du lærer ett ord, kan du få **fire på kjøpet**: verb, substantiv, adjektiv og adverb av samme rot.", f: tab([["Verb", "Substantiv", "Adjektiv", "Adverb"], ["<decide>", "<decision>", "<decisive>", "<decisively>"], ["<rely>", "<reliance>", "<reliable>", "<reliably>"], ["<succeed>", "<success>", "<successful>", "<successfully>"]]) },
+    { t: "Når du lærer ett ord, kan du få **tre til på kjøpet**: verb, substantiv, adjektiv og adverb kommer ofte av samme rot.", f: tab([["Verb", "<decide>", "<rely>"], ["Substantiv", "<decision>", "<reliance>"], ["Adjektiv", "<decisive>", "<reliable>"], ["Adverb", "<decisively>", "<reliably>"]]) },
     { t: "**Endelsen** avslører ordklassen. Se etter mønstrene.", f: bokser([["<-tion, -ment, -ness, -ity, -ance>", "substantiv: <creation, movement, darkness, diversity, reliance>", "bla"], ["<-ive, -ful, -ous, -able, -al>", "adjektiv: <decisive, harmful, famous, reliable, political>", "gronn"], ["<-ise, -ify, -en>", "verb: <criticise, simplify, strengthen>", "oransje"]]) },
     { t: "Fagtekster gjør ofte verb om til substantiv. Det kalles **nominalisering**. Da kan en hel hendelse bli subjekt i neste setning.", f: linjer([[["Prices rose.", "bla"], "This worried people."], [["The rise in prices", "gronn", "hendelsen er blitt en ting"], "worried people."]]) },
     { t: "Men for mye av det gir tung tekst. Når ingen lenger *gjør* noe i setningene dine, bør du ta verbet tilbake.", f: feilrett([["The carrying out of an examination of the figures was undertaken by us.", "We examined the figures."]]) }
@@ -175,8 +177,8 @@ ferd({
 }, [
   [(r, n) => { const x = r.av(vindu(FAM, n)); return FY("Choose the right form of the word.", x.x, famLos(x), { hint: `The word family of "${x.v}". What word class fits here?` }); }, "12345"],
   [(r, n) => { const l = r.trekk(vindu(FAM, n).filter(x => x.v !== x.s), 4); return PA("Match the verb with the noun.", l.map(x => [x.v, x.s]), l.map(x => famLos(x)[0]), { hint: "The beginning of the words is usually the same." }); }, "123"],
-  [(r, n) => { const x = r.av(vindu(FAM, n).filter(x => x.v !== x.s)); return TE(`Write the noun that belongs to the verb "${x.v}".`, x.v === "rely" ? ["reliance", "reliability"] : x.v === "create" ? ["creation", "creativity"] : x.v === "produce" ? ["production", "productivity", "product"] : x.v === "vary" ? ["variation", "variety"] : x.v === "assume" ? ["assumption"] : x.s, famLos(x), { hint: `It begins with "${x.s.slice(0, 3)}" and has ${x.s.length} letters.` }); }, "2345"],
-  [(r, n) => { const l = vindu(FAM, n), x = r.av(l), k = r.av([["noun", x.s], ["adjective", x.a], ["verb", x.v]].filter(q => q[0] === "adjective" || x.v !== x.s && !(q[0] === "noun" && /^(grow|produce)$/.test(x.v)))); const w = { noun: [x.a, x.v], adjective: [x.s, x.v], verb: [x.s, x.a] }[k[0]]; return V(`Which of these is ${k[0] === "adjective" ? "an" : "a"} **${k[0]}**?`, k[1], [...new Set(w)].filter(y => y !== k[1]), famLos(x), { hint: "Look at the ending of the word." }); }, "12"],
+  [(r, n) => { const x = r.av(vindu(FAM, n).filter(x => x.v !== x.s)); return TE(`Write the noun that belongs to the verb "${x.v}". (Not a word for a person.)`, x.v === "rely" ? ["reliance", "reliability"] : x.v === "create" ? ["creation", "creativity"] : x.v === "simplify" ? ["simplicity", "simplification"] : x.v === "diversify" ? ["diversity", "diversification"] : x.v === "criticise" ? ["criticism", "critique"] : x.v === "succeed" ? ["success", "succession"] : x.v === "sustain" ? ["sustainability", "sustenance"] : x.v === "apply" ? ["application", "applicability"] : x.v === "exclude" ? ["exclusion", "exclusivity"] : x.v === "respond" ? ["response", "responsiveness"] : x.v === "produce" ? ["production", "productivity", "product", "produce"] : x.v === "vary" ? ["variation", "variety"] : x.v === "assume" ? ["assumption"] : x.s, famLos(x), { hint: `It begins with "${x.s.slice(0, 3)}" and has ${x.s.length} letters.` }); }, "2345"],
+  [(r, n) => { const l = vindu(FAM, n), x = r.av(l), k = r.av([["noun", x.s], ["adjective", x.a], ["verb", x.v]].filter(q => q[0] === "adjective" || x.v !== x.s && !(q[0] === "noun" && /^(grow|produce)$/.test(x.v)) && !(q[0] === "verb" && /^(grow|lose|prove|assume)$/.test(x.v)))); const w = { noun: [x.a, x.v], adjective: [x.s, x.v], verb: [x.s, x.a] }[k[0]]; return V(`Which of these is ${k[0] === "adjective" ? "an" : "a"} **${k[0]}**?`, k[1], [...new Set(w)].filter(y => y !== k[1]), famLos(x), { hint: "Look at the ending of the word." }); }, "12"],
   [(r, n) => { const l = r.trekk(NOMI, 4); return PA("Match each pair of ideas with the version that uses a noun instead.", l, "The verb has become a noun, so the event can be the subject of the sentence.", { hint: "Look for a noun from the same family as the verb." }); }, "45"],
   [(r, n) => { const l = r.trekk(vindu(FAM, n), 3); return FY("Choose the right forms.", l.map(x => x.x).join("\n"), l.map(x => famLos(x)[0]), { hint: "Decide on the word class first." }); }, "345"]
 ], `
@@ -192,19 +194,19 @@ ferd({
 const LADN = R(`
 slim | thin | skinny | body shape
 determined | persistent | stubborn | not giving up
-curious | interested | nosy | wanting to know
-confident | self-assured | arrogant | believing in oneself
+eager to learn | curious | nosy | wanting to know
+leader | ruler | tyrant | a person with power
 thrifty | careful with money | stingy | spending little
 youthful | young | childish | like a young person
-bold | daring | reckless | taking risks
-assertive | direct | bossy | saying what you want
+bold | risk-taking | reckless | not being held back by fear
+honest | direct | tactless | saying what you think
 fragrance | smell | stench | what you notice with your nose
 home | house | shack | a building where people live
 challenge | difficulty | nightmare | something hard
 unique | unusual | weird | not like others
-inexpensive | low-priced | cheap and nasty | costing little
+good value | inexpensive | cheap and nasty | costing little
 gathering | crowd | mob | many people together
-relaxed | calm | lazy | not in a hurry
+easy-going | slow-paced | lazy | not in a hurry
 `).map(([p, n, m, d]) => ({ p, n, m, d }));
 const HEDGE = feilbank(`
 The results [suggest|prove once and for all] that sleep affects memory. | en
@@ -221,7 +223,7 @@ The ending [seems to|must obviously] suggest that she forgives him, but the text
 The project was [partly|completely] successful: two of the three goals were reached. | alle
 `, { en: "One study can support a claim, but it cannot settle the question for ever.", mulig: "When other explanations are possible, use a hedge: may, appears, is likely to.", alle: "If there are exceptions, avoid words such as all, always and completely.", tolk: "An interpretation is not a fact. Show that it is your reading." }, "How sure can the writer be? Read the whole sentence.", { sp: "Choose the wording that fits what we actually know.", sp3: "Choose the wording that fits what we actually know." });
 ferd({
-  id: "e12-nyanser", kap: "Words", navn: "Shades of meaning", ikon: "± ", om: "Positivt eller negativt ladd, sikkert eller forsiktig: finn riktig styrke.", rask: r => { const x = r.av(LADN); return { q: en(`Negative word for "${x.p}"`), svar: x.m, feil: andre(r, LADN.map(y => y.m), x.m, 3) }; },
+  id: "e12-nyanser", kap: "Words", navn: "Connotation and caution", ikon: "± ", om: "Positivt eller negativt ladd, sikkert eller forsiktig: finn riktig styrke.", rask: r => { const x = r.av(LADN); return { q: en(`Negative word for "${x.p}"`), svar: x.m, feil: andre(r, LADN.map(y => y.m), x.m, 3) }; },
   hint: "Would you be pleased if somebody used this word about you?",
   forklar: () => [
     { t: "Ord har to slags betydning. **Denotasjon** er det ordet peker på. **Konnotasjon** er følelsen det drar med seg.", f: tab([["Positivt", "Nøytralt", "Negativt"], ["<slim>", "<thin>", "<skinny>"], ["<determined>", "<persistent>", "<stubborn>"], ["<gathering>", "<crowd>", "<mob>"]]) },
@@ -243,7 +245,7 @@ ferd({
 34F Which words show that the writer keeps a distance to a claim? | allegedly ; so-called ; claims | clearly ; demonstrates ; undoubtedly || "Allegedly" and "claims" mean that others have said it, and the writer does not vouch for it.
 45R Order the sentences from the most certain to the least certain. | The diet causes weight loss. / The diet probably causes weight loss. / The diet may cause weight loss. / It is unlikely that the diet causes weight loss. || "Probably" is stronger than "may".
 45? What is the difference between "childlike" and "childish"? | "Childlike" is often positive, "childish" is negative. | "Childlike" is negative, "childish" is positive. | They mean the same and can always replace each other. | "Childlike" is about children, "childish" is about animals. || Childlike wonder is charming. Childish behaviour is immature.
-5W Make the claim more careful by adding one word. | The film is a criticism of consumer society. | The film is perhaps a criticism of consumer society. / The film is possibly a criticism of consumer society. / The film is probably a criticism of consumer society. / Perhaps the film is a criticism of consumer society. / The film is arguably a criticism of consumer society. / The film is partly a criticism of consumer society. || For instance: "The film is arguably a criticism of consumer society." "Arguably" means that one can argue for it. >> perhaps, probably, arguably …
+5W Make the claim more careful by adding one word. | The film is a criticism of consumer society. | The film is perhaps a criticism of consumer society. / The film is possibly a criticism of consumer society. / The film is probably a criticism of consumer society. / Perhaps the film is a criticism of consumer society. / Maybe the film is a criticism of consumer society. / The film is maybe a criticism of consumer society. / Possibly the film is a criticism of consumer society. / Arguably, the film is a criticism of consumer society. / Arguably the film is a criticism of consumer society. / The film may be a criticism of consumer society. / The film could be a criticism of consumer society. / The film might be a criticism of consumer society. / The film is arguably a criticism of consumer society. / The film is partly a criticism of consumer society. || For instance: "The film is arguably a criticism of consumer society." "Arguably" means that one can argue for it. >> perhaps, probably, arguably …
 `, 2);
 /* ---------- Fagspråk ---------- */
 const FAGORD = { Economics: ordbank(`
@@ -302,7 +304,7 @@ She [took|made] part in the debate. | fast
 The two sides [reached|arrived] an agreement at midnight. | fast
 The report [draws|pulls] attention to a serious problem. | fast
 He [gave|held] a speech at the opening ceremony. | speech
-The new law will [come|go] into force in January. | fast
+The new law will [come|step] into force in January. | fast
 Critics have [raised|lifted] questions about the method. | fast
 The storm [caused|made] severe damage to the harbour. | fast
 It is important to [pay|give] attention to the details. | fast
@@ -345,7 +347,7 @@ ____ part in a debate | take | make | have
 ____ progress | make | do | take
 ____ awareness | raise | lift | make
 ____ rain | heavy | strong | hard
-____ wind | strong | heavy | big
+____ wind | strong | hard | big
 responsible ____ | for | of | on
 dependent ____ | on | of | from
 an increase ____ prices | in | on | at
@@ -359,15 +361,15 @@ known ____ its bridges | for | of | by
 the effect ____ sleep | on | at | with
 `);
 ferd({
-  id: "e12-kollokasjon", kap: "Words", navn: "Words that belong together", ikon: "A+B", om: "Kollokasjoner og preposisjoner: gjør research eller lager profitt?", rask: r => { const x = r.av(KOLR); return { q: en(x[0]), svar: x[1], feil: x.slice(2) }; },
+  id: "e12-kollokasjon", kap: "Words", navn: "Words that belong together", ikon: "A+B", om: "Kollokasjoner og preposisjoner: heter det make eller do, in eller of?", rask: r => { const x = r.av(KOLR); return { q: en(x[0]), svar: x[1], feil: x.slice(2) }; },
   hint: "Try both and listen: which one have you met before?",
   forklar: () => [
     { t: "Noen ord hører sammen i engelsk. Slike par kalles **kollokasjoner**. Bryter du dem, blir du forstått, men det høres oversatt ut.", f: linjer([[["heavy", "bla"], ["rain", "bla"]], [["strong", "gronn"], ["wind", "gronn"]], [["make", "oransje"], ["a decision", "oransje"]], [["do", "lilla"], ["research", "lilla"]]]) },
-    { t: "Norske uttrykk er den vanligste fellen.", f: tab([["Norsk", "Ikke", "Men"], ["holde en tale", "<hold a speech>", "<give a speech>"], ["økning av", "<increase of>", "<increase in>"], ["ansvarlig for", "", "<responsible for>"], ["avhengig av", "<dependent of>", "<dependent on>"]]) },
+    { t: "Norske uttrykk er den vanligste fellen.", f: tab([["Norsk", "Ikke", "Men"], ["holde tale", "<hold a speech>", "<give a speech>"], ["økning av noe", "<increase of>", "<increase in>"], ["flink til", "<good to>", "<good at>"], ["avhengig av", "<dependent of>", "<dependent on>"]]) },
     { t: "Lær ordet **med følge**: Skriv <an increase in>, ikke bare <increase>. Da får du preposisjonen gratis neste gang.", f: feilrett([["The solution on the problem", "The solution to the problem"], ["There is a need of change.", "There is a need for change."]]) },
     { t: "Er du i tvil, kan du søke opp begge i en kollokasjonsordbok eller en tekstsamling. Den som er **mye** vanligere, er riktig valg." }
   ]
-}, [[KOLL.fyll, "12345"], [KOLL.fyll3, "2345"], [PREP.fyll, "12345"], [PREP.fyll3, "2345"], [PREP.rett, "345"], [KOLL.finn, "345"], [PREP.flere, "45"]], `
+}, [[KOLL.fyll, "12345"], [KOLL.fyll3, "2345"], [PREP.fyll, "12345"], [PREP.fyll3, "2345"], [(r, n) => { const o = PREP.rett(r, n); return { ...o, svar: [...new Set([].concat(o.svar).flatMap(x => [x, x.replace("attitude to ", "attitude towards "), x.replace("attitude to ", "attitude toward "), x.replace("solution to ", "solution for "), x.replace("dependent on", "dependent upon"), x.replace("based on", "based upon")]))] }; }, "345"], [KOLL.finn, "345"], [PREP.flere, "45"]], `
 12K Make or do? | make: a decision ; progress ; an effort | do: research ; business ; your best || "Make" is about creating a result. "Do" is about carrying out work.
 12P Match the words that belong together. | heavy = traffic ; strong = coffee ; high = temperature ; fast = food || We say "heavy traffic", not "strong traffic".
 23P Match the words that belong together. | commit = a crime ; reach = a conclusion ; pay = attention ; raise = awareness || Learn verb and noun as one unit.
@@ -376,12 +378,12 @@ ferd({
 45T Complete the phrase: "The book raises questions, but it does not ____ to any conclusions." (one word, begins with c) | come || "Come to a conclusion" = "reach a conclusion".
 `, 4);
 /* ============================================================ SENTENCES AND STYLE ============================================================ */
-const GREP = eksbank({ inversion: "the verb comes before the subject, after a negative or limiting word at the front", "cleft sentence": "It is/was … that … or What … is …: one part is put in the spotlight", "participle phrase": "an -ing or -ed phrase that adds information about the subject", parallelism: "two or more parts with the same grammatical form", "fronted adverbial": "a time, place or manner phrase at the beginning of the sentence" }, `
+const GREP = eksbank({ inversion: "the verb comes before the subject, after a negative or limiting word at the front", "cleft sentence": "It is/was … that … or What … is …: one part is put in the spotlight", "participle phrase": "an -ing form or a past participle (built, lost) opens a phrase about the subject", parallelism: "two or more parts with the same grammatical form", "fronted adverbial": "a time, place or manner phrase at the beginning, followed by normal word order" }, `
 Never have I seen such a storm. | inversion | "have I" after "never"
 It was the silence that frightened her. | cleft sentence | "It was … that" puts the silence in the spotlight
 Having lost the election, he left politics. | participle phrase | "having lost" tells us more about "he"
 She came, she listened, she decided. | parallelism | three short clauses with the same form
-In the corner of the attic stood a small piano. | fronted adverbial | the place comes first
+In the corner of the attic, an old piano was gathering dust. | fronted adverbial | the place comes first
 Not only did they win, but they also broke a record. | inversion | "did they" after "not only"
 What we need is time. | cleft sentence | "What … is" puts time in the spotlight
 Built in 1890, the bridge still carries heavy traffic. | participle phrase | "built" describes the bridge
@@ -426,17 +428,17 @@ The report is clear, honest and [useful|you can use it|of use it is]. | adj
 They promised to lower taxes and [to build more schools|building more schools|more schools would be built]. | inf
 Running a café means getting up early, working hard and [smiling at everyone|to smile at everyone|you smile at everyone]. | ing
 The job requires patience, courage and [a sense of humour|to have humour|being funny]. | sub
-She spoke slowly, calmly and [with confidence|confident|she was confident]. | adv
+She spoke slowly, calmly and [confidently|confident|she was confident]. | adv
 We judge a book by its language, its characters and [its ideas|what ideas it is having|having ideas]. | sub
 Not only the students but also [the teachers|did the teachers|teaching] were surprised. | sub
-`, { ing: "All the items in the list must have the same form: -ing, -ing and -ing.", inf: "All the items in the list must have the same form: to …, to … and to ….", adj: "All the items in the list must be adjectives.", adv: "All the items must tell us how: slowly, calmly, with confidence.", sub: "All the items in the list must be nouns." }, "Look at the items before the gap. What form do they have?", { sp: "Choose the ending that keeps the sentence parallel.", sp3: "Choose the endings that keep the sentences parallel.", spv: "Which sentence keeps the same form all the way through?" });
+`, { ing: "All the items in the list must have the same form: -ing, -ing and -ing.", inf: "All the items in the list must have the same form: to …, to … and to ….", adj: "All the items in the list must be adjectives.", adv: "All the items in the list must be adverbs: slowly, calmly, confidently.", sub: "All the items in the list must be nouns." }, "Look at the items before the gap. What form do they have?", { sp: "Choose the ending that keeps the sentence parallel.", sp3: "Choose the endings that keep the sentences parallel.", spv: "Which sentence keeps the same form all the way through?" });
 ferd({
   id: "e12-setning", kap: "Sentences and style", navn: "Sentences with power", ikon: "↔", om: "Omvendt ordstilling, utbrytning og parallellisme: legg trykket der du vil.", rask: GREP.rask,
   hint: "What stands first, and what stands last? Those are the strong positions.",
   forklar: () => [
     { t: "En setning har to sterke plasser: **først** og **sist**. Midten er svakest. Avansert setningsbygging handler om å flytte det viktige ut til kantene.", f: linjer([[["Never", "rod", "sterk"], "have I seen", ["such a storm.", "rod", "sterk"]]]) },
     { t: "Begynner setningen med et nektende eller begrensende ord (<never, rarely, only then, not until>), må verbet komme **før** subjektet, akkurat som i norsk.", f: feilrett([["Never I have seen such a storm.", "Never have I seen such a storm."], ["Not only she won …", "Not only did she win …"]]) },
-    { t: "Andre innledninger gir *ikke* omvendt ordstilling i engelsk. Her tar mange feil fordi norsk alltid snur.", f: feilrett([["Yesterday came the letter.", "Yesterday the letter came."]]) },
+    { t: "Andre innledninger, som tid og sted, gir vanligvis *ikke* omvendt ordstilling i engelsk. Her tar mange feil fordi norsk alltid snur.", f: feilrett([["Yesterday came the letter.", "Yesterday the letter came."]]) },
     { t: "**Utbrytning** (<cleft sentence>) setter søkelyset på ett ledd.", f: linjer([["The silence frightened her."], ["It was", ["the silence", "gronn", "i søkelyset"], "that frightened her."], ["What frightened her was", ["the silence.", "gronn", "i søkelyset"]]]) },
     { t: "**Parallellisme**: Like ledd får lik form. Det gir rytme og gjør en liste lett å lese.", f: feilrett([["She likes hiking, to swim and she cycles.", "She likes hiking, swimming and cycling."]]) }
   ]
@@ -463,7 +465,7 @@ The book is long[;|:|,] however, it is never boring. | semi
 The author[, who grew up in Belfast,| who grew up in Belfast,|, who grew up in Belfast] writes about divided cities. | par
 The [well-known|well known|wellknown] actor lives in Dublin. | bind
 It is a [twenty-year-old|twenty year old|twenty-years-old] film. | bind
-The [students'|students|student´s] demands were ignored: all three hundred of them. | apo
+All three hundred [students'|students|student's] demands were ignored. | apo
 The film won three prizes[;|:|,] its director won none. | semi
 The [company's|companys|companies] profits doubled in a year. | apo
 My brother[, a trained nurse,| a trained nurse,|, a trained nurse] explained the diagnosis to us. | par
@@ -471,7 +473,7 @@ He had only one rule[:|;|,] silence at breakfast. | kolon
 The country lost [its|it's|its'] oldest library in the fire. | its
 `, { kolon: "Use a colon after a complete sentence when what follows explains or lists what you have just announced.", semi: "Use a semicolon between two complete sentences that belong closely together.", par: "Extra information needs a comma both before and after.", bind: "Words that together describe a noun are joined by hyphens: a well-known actor, a two-hour film.", apo: "One owner: 's. Several owners: s'.", its: "Its = belonging to it. It's = it is." }, "Is there a complete sentence on both sides?", { sp: "Choose the right punctuation.", sp3: "Choose the right punctuation in all three.", spv: "Which sentence is punctuated correctly?" });
 const TEGNR = feilbank(`
-The [students'|student´s|students] demands were ignored: all three hundred of them. | apo
+All three hundred [students'|student's|students] demands were ignored. | apo
 The [company's|companys|companies] profits doubled in a year. | apo
 It is a [twenty-year-old|twenty-years-old|twenty year old] film. | bind
 The [well-known|wellknown|well known] actor lives in Dublin. | bind
@@ -482,8 +484,8 @@ They signed a [ten-page|ten-pages|ten pages] contract. | bind
 The [children's|childrens|childrens'] choir sang in Welsh. | apo
 She works as a [full-time|full time|fulltime] nurse. | bind
 The novel owes [its|it's|its'] title to an old song. | its
-Both [brothers'|brother´s|brothers] names were on the list. | apo
-The [world's|worlds|worlds'] oldest parliament meets in Iceland. | apo
+Both [brothers'|brother's|brothers] names were on the list. | apo
+One of the [world's|worlds|worlds'] oldest parliaments meets in Iceland. | apo
 We need a [long-term|long term|longterm] solution. | bind
 `, { bind: "Words that together describe a noun are joined by hyphens: a well-known actor, a two-hour film.", apo: "One owner: 's. Several owners: s'. Irregular plurals such as children and women take 's.", its: "Its = belonging to it. It's = it is." }, "Look for owners, for its/it's, and for words that belong together before a noun.", { noye: true });
 const TEGNB = eksbank({ colon: "announces an explanation, an example or a list", semicolon: "joins two complete sentences that belong together", dash: "gives a sudden break, a surprise or an aside with extra weight", brackets: "add information that is less important", hyphen: "joins words into one unit" }, `
@@ -520,7 +522,7 @@ ferd({
 `, 4);
 /* ---------- Kohesjon ---------- */
 const KOH = eksbank({ reference: "words such as this, it, they and such point back to something", substitution: "one, do so and so replace words you do not want to repeat", "lexical chain": "synonyms and related words keep the topic alive", connector: "words such as however and therefore show the logical link" }, `
-The council closed the pool. This decision angered many families. | reference | "This decision" points back to the closing of the pool
+The council closed the pool. It had been losing money for years. | reference | "It" points back to the pool
 The first plan was rejected, and the second one was never finished. | substitution | "one" stands for "plan"
 Critics loved the novel. The book has since been translated into ten languages. | lexical chain | "the novel" becomes "the book"
 The roads were icy. Nevertheless, the buses ran on time. | connector | "Nevertheless" shows a contrast
@@ -531,7 +533,7 @@ The report was published in May. It caused a scandal. | reference | "It" points 
 Is the law unfair? Many people think so. | substitution | "so" stands for "that the law is unfair"
 Doctors and nurses protested. The hospital staff had not been paid for weeks. | lexical chain | "hospital staff" sums up the doctors and nurses
 The evidence was weak. The case was therefore dropped. | connector | "therefore" shows cause and effect
-Several villages were flooded. These communities had been warned for years. | reference | "These" points back to the villages
+Several villages were flooded. They had been warned for years. | reference | "They" points back to the villages
 `, { hva: "type of cohesion", spm: "What ties these sentences together most clearly?", sort: "Sort the examples by type of cohesion.", hint: "Which word in the second part connects it to the first?" });
 const DENNE = R(`
 In 2010 the factory closed, and four hundred people lost their jobs. This ____ changed the town for ever. | event | opinion | invention | habit
@@ -549,7 +551,7 @@ ferd({
   id: "e12-kohesjon", kap: "Sentences and style", navn: "Cohesion", ikon: "→→", om: "Pek bakover, varier ordene og gå fra kjent til nytt, så teksten flyter.", rask: r => { const x = r.av(DENNE.filter(x => x[0].length < 130)); return { q: en(x[0]), svar: x[1], feil: x.slice(2) }; },
   hint: "What does the word point back to?",
   forklar: () => [
-    { t: "Flyt oppstår når leseren alltid vet **hva setningen henger fast i**. Start med noe kjent, og slutt med noe nytt.", f: linjer([["In 1847", ["a famine", "gronn", "nytt"], "broke out."], [["The famine", "bla", "kjent"], "drove thousands to", ["Liverpool.", "gronn", "nytt"]], [["The city", "bla", "kjent"], "was not prepared."]]) },
+    { t: "Flyt oppstår når leseren alltid vet **hva setningen henger fast i**. Start med noe kjent, og slutt med noe nytt.", f: linjer([["In 1845", ["a famine", "gronn", "nytt"], "broke out in Ireland."], [["The famine", "bla", "kjent"], "drove thousands to", ["Liverpool.", "gronn", "nytt"]], [["The city", "bla", "kjent"], "was not prepared."]]) },
     { t: "Et bart <this> er ofte uklart. Sett et **oppsummerende substantiv** etter: <this decision, this trend, this argument>.", f: feilrett([["Prices rose, and shops closed. This was bad.", "Prices rose, and shops closed. This development hurt the town."]]) },
     { t: "Bindeord er bare ett av flere verktøy.", f: bokser([["Peke", "<this, these, such, it>", "bla"], ["Erstatte", "<one, do so, neither>", "gronn"], ["Variere", "<novel → book → debut>", "lilla"], ["Binde", "<however, therefore, moreover>", "oransje"]]) },
     { t: "Vanlig feil: å begynne hver setning med et bindeord. **For mange** <moreover> gjør teksten stiv. Er sammenhengen klar uten, så dropp ordet." }
@@ -560,10 +562,10 @@ ferd({
 ], `
 12? What does "it" refer to? ¤ The bank gave the farmer a loan. It had to be paid back within a year. | the loan | the bank | the farmer | the year || Only a loan can be "paid back".
 12? What does "they" refer to? ¤ The teachers met the parents because they were worried about the marks. | It is unclear: teachers or parents. | It is clearly only the marks. | It is clearly only the teachers. | It is clearly only the parents. || When a pronoun can point to two things, repeat the noun: "because the parents were worried".
-2R Put the sentences in order so that each one builds on the one before. | In 1845 a disease attacked the potatoes. / The disease destroyed almost the whole harvest. / Without the harvest, families had nothing to eat. / Hunger drove more than a million people across the sea. || disease → harvest → hunger: each sentence begins with what the last one ended with.
+2R Put the sentences in order so that each one builds on the one before. | In 1845 a disease attacked the potatoes. / The disease ruined one harvest after another. / Without these harvests, families had nothing to eat. / Hunger drove more than a million people across the sea. || disease → harvest → hunger: each sentence begins with what the last one ended with.
 3R Put the sentences in order so that each one builds on the one before. | The town got its first railway station in 1862. / The station brought tourists. / The tourists needed somewhere to stay. / Hotels were therefore built along the beach. || station → tourists → hotels: known information first, new information last.
 4R Put the sentences in order so that each one builds on the one before. | The novel opens with a lie. / This lie protects the main character's sister. / The sister, however, has never asked to be protected. / Her anger, when she finds out, drives the rest of the plot. || lie → sister → anger.
-3M Which sentence breaks the flow of the paragraph? | Coffee came to London in the 1650s. / The new drink was sold in coffee houses. / In these houses merchants met to discuss prices. / Tea is grown in India and Sri Lanka. / Out of such discussions came banks and newspapers. | 3 || Tea has nothing to do with the chain coffee → coffee houses → discussions.
+3M Which sentence breaks the flow of the paragraph? | Coffee came to London in the 1650s. / The new drink was sold in coffee houses. / In these houses merchants met to discuss prices. / Tea is grown in India and Sri Lanka. / Out of such discussions came an insurance market and a stock exchange. | 3 || Tea has nothing to do with the chain coffee → coffee houses → discussions.
 34? Which sentence should come next? ¤ In the 1950s scientists discovered a hole in the theory. | This hole was not filled until 1998. | Theories are important in science. | The 1950s were an exciting decade. | Nevertheless, scientists work hard. || It takes hold of the last new thing: the hole.
 45? How can the writer avoid repeating "the novel" five times? | vary with "the book", "the story" or the title | write "the novel" in italics every time | replace it with "the novelty" now and then | leave out the subject of the sentence || But be careful: a "novel", a "short story" and a "play" are different things.
 45? What is the problem with this passage? ¤ Moreover, the cast is good. Furthermore, the music is good. In addition, the ending is good. | The connectors cover up that nothing is being said. | The connectors have been spelled incorrectly. | The sentences are too long and complicated. | The passage contains too much criticism. || Connectors cannot replace content. What makes the cast good?
@@ -710,7 +712,7 @@ The night before I left for university he stood in the doorway of my room while 
 
 I have been in this country for eleven years now. When people ask me what my father was like, I tell them he was a man who said he loved us every single day, and that you needed a barometer to hear it.
 :? What does the father use the weather for? | to express feelings he cannot say directly | to plan his work on the farm | to make people laugh when they are sad | to avoid meeting his neighbours || "That was what he did instead of talking."
-:? What does "Bit of frost tonight" really refer to? | that the narrator looked sad after the dance | that the roads were dangerous to drive on | that the heating in the house was broken | that the narrator had forgotten her coat || The narrator came home with the shoes in one hand: something had gone wrong, and he had seen it.
+:? What does "Bit of frost tonight" really refer to? | that the narrator looked sad after the dance | that the roads were dangerous to drive on | that the heating in the house was broken | that the narrator had forgotten a coat || The narrator came home with the shoes in one hand: something had gone wrong, and he had seen it.
 :? "For longer than a jumper needs." What does the detail tell us? | It is a goodbye, not just packing. | The suitcase was far too full. | The jumper was made of thick wool. | The father was angry about the mess. || His hands say what his mouth cannot.
 :? What is the metaphor of the barometer about? | You had to know how to read him. | He was interested in instruments. | His mood changed with the seasons. | He was as cold as a glass tube. || A barometer translates invisible pressure into something you can read.
 :? From what point in time is the story told? | many years later, looking back | the same night, in the bedroom | the day before the dance | during the first week at university || "I have been in this country for eleven years now."
@@ -806,7 +808,7 @@ ferd({
     { t: "Let etter **vendepunktet** (<the turn>). Ord som <but, yet, and still> viser ofte at diktet skifter retning.", f: linjer([["Remember me …"], [["Yet", "rod", "vendepunktet"], "if you should forget me for a while …"]]) },
     { t: "**Sonetten** har 14 linjer. Rimmønsteret skrives med bokstaver: Linjer som rimer, får samme bokstav.", f: tab([["Linje", "Rim"], ["<… land,>", "A"], ["<… stone>", "B"], ["<… sand,>", "A"], ["<… frown,>", "B (nesten rim)"]]) },
     { t: "Skill mellom **dikteren** og **stemmen**. Thomas Hardy var forfatter, men stemmen i «The Man He Killed» er en vanlig soldat." },
-    { t: "Du trenger ikke like diktet. Men si *hvorfor*, og vis til **ord i teksten**.", f: bokser([["Observasjon", "<The poet repeats \"we wear the mask\".>", "bla"], ["Virkning", "<The words close every stanza like a lid.>", "gronn"], ["Tolkning", "<There is no way out of the role.>", "lilla"]]) }
+    { t: "Du trenger ikke like diktet. Men si *hvorfor*, og vis til **ord i teksten**.", f: bokser([["Observasjon", "<The poet repeats \"we wear the mask\".>", "bla"], ["Virkning", "<The words shut the last two stanzas like a lid.>", "gronn"], ["Tolkning", "<There is no way out of the role.>", "lilla"]]) }
   ],
   tekster: tekster(`
 # From "War Is Kind" (1899) by Stephen Crane
@@ -889,7 +891,7 @@ Better by far you should forget and smile
 Than that you should remember and be sad.
 :? What is "the silent land"? | death | a foreign country | the countryside | sleep || It is a euphemism: a gentle word for something painful.
 :? What form does the poem have? | a sonnet | free verse | a ballad | a limerick || Fourteen lines with a regular rhyme scheme.
-:? Which word marks the turn? | Yet | Remember | Only | Better || Before "yet" the speaker asks to be remembered. After it, she allows him to forget.
+:? Which word marks the turn? | Yet | Remember | Only | Better || Before "yet" the speaker asks to be remembered. After it, the speaker allows the other person to forget.
 :? What does the speaker want most of all in the end? | that the other person should be happy | that the other person should feel guilty | that the other person should pray for her | that the other person should die as well || "Better by far you should forget and smile / Than that you should remember and be sad."
 :? What is "a vestige"? | a small trace that is left | a large collection | a piece of clothing | a kind of prayer || "Vestige" is related to "investigate", which originally meant to follow tracks.
 :? What does the poem say about love? | It can mean letting the other person go. | It lasts only as long as we are young. | It is the same thing as good memory. | It is destroyed by plans for the future. || She gives up her own wish for the sake of the other.
@@ -915,9 +917,9 @@ We wear the mask!
 :? Dunbar was the son of parents who had been enslaved. Who is most likely "we"? | African Americans in the late nineteenth century | actors at a theatre in New York City | soldiers in the American Civil War | the readers of his collected poems || It was dangerous to show anger, so many had to smile. The poem can also speak to anyone who has to hide who they are.
 :? What contrast runs through the poem? | the outside against the inside | summer against winter | country against town | youth against old age || Smile – cries, sing – clay, mask – souls.
 :? What does "Why should the world be over-wise" suggest? | The world does not really want to know. | The world is wiser than ever before. | The world should read more books. | The world has asked for help. || There is bitterness here: Why should they learn the truth, when they do not care?
-:? What is the effect of repeating "We wear the mask"? | It sounds like something that never ends. | It makes the poem lighter and more cheerful. | It tells us that the mask is beautiful. | It shows that the poet lacks other words. || As a refrain it closes the stanza, and the exclamation mark at the end makes it a cry.
+:? What is the effect of repeating "We wear the mask"? | It sounds like something that never ends. | It makes the poem lighter and more cheerful. | It tells us that the mask is beautiful. | It shows that the poet lacks other words. || As a refrain it closes the last two stanzas, and the exclamation mark at the end makes it a cry.
 :F Which words describe pain? | bleeding ; tortured ; cries | grins ; dream ; sing || The bright words belong to the mask, and the dark words belong to what is behind it.
-# From "The New Colossus" (1883) by Emma Lazarus
+# "The New Colossus" (1883) by Emma Lazarus
 Not like the brazen giant of Greek fame,
 With conquering limbs astride from land to land;
 Here at our sea-washed, sunset gates shall stand
@@ -960,7 +962,7 @@ The lone and level sands stretch far away.
 :? What did Ozymandias mean by "despair"? What do the words mean to us now? | He meant: You can never equal me. We think: Even you were forgotten. | He meant: Please help my people. We think: Nobody came to help. | He meant: I am sorry for all this. We think: It was not his fault. | He meant: The desert is dangerous. We think: He was right after all. || The same word gets a new meaning when everything around it has fallen.
 :? What has outlived the king's power? | the work of the artist | his army | his family | his city || The sculptor "read" his passions well, and they "yet survive" in the stone.
 :? How many storytellers are there between us and the king? | several: the speaker, the traveller and the inscription | none: the king speaks directly to us | one: only the sculptor has a voice | two: the king and his queen || The distance makes the king seem even further away and smaller.
-# From "I Hear America Singing" (1860) by Walt Whitman
+# From "I Hear America Singing" (first published 1860) by Walt Whitman
 I hear America singing, the varied carols I hear,
 Those of mechanics, each one singing his as it should be blithe and strong,
 The carpenter singing his as he measures his plank or beam,
@@ -973,7 +975,7 @@ Each singing what belongs to him or her and to none else
 :? What does the "singing" stand for? | pride in one's work and one's own voice | complaints about hard work and low pay | a competition with a prize at the end | the noise of machines in a factory || Each has his or her own song, "and to none else".
 :? What form is the poem written in? | free verse | a sonnet | rhyming couplets | a limerick || No rhyme, and long lines of different lengths. Whitman is often called the father of free verse.
 :? What is the effect of the long list? | It gives everyone a place in the picture. | It makes the poem look like a shopping list. | It shows that one job is the best. | It hides how many people are working. || The catalogue is democratic: nobody is more important than anyone else.
-:? The poem was published in 1860. Who is missing from the picture? | the enslaved people in the South | those who worked on ships | those who built houses | women who worked at home || About four million people were enslaved at the time, and the lines above do not mention them. (The full poem also has the songs of a mother and a young wife.)
+:? The poem was published in 1860. Who is missing from the picture? | the enslaved people in the South | those who worked on ships | those who built houses | those who worked with wood || About four million people were enslaved at the time, and the lines above do not mention them. (The full poem also has the songs of a mother and a young wife.)
 :F Which features are typical of Whitman's style here? | lists ; repeated sentence patterns ; everyday subjects | a strict rhyme scheme ; very short lines || "The … singing … as he …" is repeated like a chorus.
 `)
 }, [[FORM.defOrd, "123"], [FORM.ordDef, "234"], [FORM.hull, "123"], [FORM.par, "345"], [FORM.skriv, "45"]]);
@@ -1027,7 +1029,7 @@ The idea explains things that otherwise seem strange. Why do many people stay at
 :? What does the example of the lawyer show? | It can pay to buy services you could do yourself. | Lawyers are usually bad at painting houses. | Painting a house is more valuable than legal work. | Lawyers ought to work fewer hours a week. || An hour of legal work is worth more than the painter costs.
 :? Which of these is an example of opportunity cost? | the concert you missed because you worked | the ticket you bought for the concert | the money you earned at work | the bus that took you to work || It is what you gave up, not what you paid.
 # Statistics: The Missing Planes
-During the Second World War the American military wanted to protect its bombers with more armour. Armour is heavy, so it could not cover everything. The officers studied the planes that came back and counted the bullet holes. There were many in the wings and the body, but few in the engines. The conclusion seemed obvious: put the armour where the holes are.
+During the Second World War, the story goes, the American military wanted to protect its bombers with more armour. Armour is heavy, so it could not cover everything. The officers studied the planes that came back and counted the bullet holes. There were many in the wings and the body, but few in the engines. The conclusion seemed obvious: put the armour where the holes are.
 
 The statistician Abraham Wald saw it differently. The officers had only looked at the planes that *returned*. A plane with holes in the wings could evidently still fly. The planes that were hit in the engine were missing from the data, because they had been lost. The armour, Wald argued, should go where the holes were not.
 
@@ -1038,23 +1040,23 @@ The mistake is called *survivorship bias*. We make it all the time. We hear abou
 :? How does the example of the founders fit the pattern? | We only see the few who succeeded. | They had also been pilots in the war. | They protected their companies well. | We know exactly how many failed. || The failures do not become famous, so they are missing from our "data".
 :? "This building is from 1700. They built better in those days." What would Wald say? | We only see the old buildings that have survived. | It must have been built by a statistician. | Old buildings have fewer holes than new ones. | It proves that modern houses are badly built. || The bad houses from 1700 fell down long ago.
 # Biology: An Arms Race We May Lose
-When Alexander Fleming received the Nobel Prize in 1945 for the discovery of penicillin, he used his lecture to give a warning. If people took too little of the medicine, he said, the bacteria would learn to resist it.
+When Alexander Fleming received the Nobel Prize in 1945 for the discovery of penicillin, he used his lecture to give a warning. If people took too little of the medicine, he said, it would be enough to "educate" the bacteria to resist it.
 
-"Learn" is not quite the right word, since bacteria do not think. What happens is natural selection. In any large population of bacteria a few may, by chance, have a mutation that helps them to survive the drug. When the medicine kills the others, the survivors have more space and food, and they multiply. Every time we use an antibiotic, we give the resistant ones an advantage.
+"Educate" is a joke, of course, since bacteria do not think. What happens is natural selection. In any large population of bacteria a few may, by chance, have a mutation that helps them to survive the drug. When the medicine kills the others, the survivors have more space and food, and they multiply. Every time we use an antibiotic, we give the resistant ones an advantage.
 
 This is why doctors do not give antibiotics for a cold. Colds are caused by viruses, and antibiotics have no effect on them. The pill does not help the patient, but it does help the resistant bacteria.
 :? What did Fleming warn about in 1945? | that bacteria could become resistant | that penicillin was poisonous | that the medicine would be too expensive | that viruses were more dangerous || He saw the problem at the very beginning.
-:? Why does the writer comment on the word "learn"? | It suggests that bacteria can think. | It is too difficult for the readers. | Fleming never used the word. | It is an American expression. || The change takes place through natural selection, not learning.
+:? Why does the writer comment on the word "educate"? | It suggests that bacteria can learn. | It is too difficult for the readers. | It is not found in any dictionary. | It is an American expression. || The change takes place through natural selection, not learning.
 :? How does resistance spread, according to the text? | The survivors multiply when the others die. | The bacteria copy each other's behaviour. | The medicine changes into a poison. | The patient's body becomes weaker. || Those with a lucky mutation get more room and food.
 :? Why do antibiotics not work against colds? | Colds are caused by viruses. | Colds last for too short a time. | Colds are caused by resistant bacteria. | Colds are not a real illness. || Antibiotics attack bacteria, not viruses.
 :? What does the title "An Arms Race We May Lose" compare medicine to? | a competition between two military powers | a race between athletes at the Olympics | a fight between a doctor and a patient | a game where nobody knows the rules || We make new weapons, and the bacteria "answer" with new defences.
 :M Which sentence explains the mechanism behind resistance? | This is why doctors do not give antibiotics for a cold. / When the medicine kills the others, the survivors have more space and food, and they multiply. / He used his lecture to give a warning. | 1 || It explains how, not only that.
 # Psychology: The Shape of Forgetting
-In the 1880s the German psychologist Hermann Ebbinghaus carried out an experiment with only one participant: himself. He learned long lists of meaningless syllables, such as *zof* and *wub*, and tested how much he remembered after different periods of time.
+Around 1880 the German psychologist Hermann Ebbinghaus carried out an experiment with only one participant: himself. He learned long lists of meaningless syllables, such as *zof* and *wub*, and tested how much he remembered after different periods of time.
 
 The result is known as the forgetting curve. Most of what we forget disappears quickly, within the first hours and days. What is left after that fades more slowly.
 
-He also found something more encouraging. Each time he went back to a list, it took less time to learn it again, and the curve became flatter. Several short sessions spread over days were better than one long session. Psychologists now call this the *spacing effect*, and it has been confirmed in hundreds of studies. Even so, most students still prefer to study everything the night before.
+He also found something more encouraging. Each time he went back to a list, it took less time to learn it again, and the curve became flatter. Several short sessions spread over days were better than one long session. Psychologists now call this the *spacing effect*, and it has been confirmed in hundreds of studies. Even so, many students still prefer to study everything the night before.
 :? What was unusual about Ebbinghaus' experiment? | He tested only himself. | He tested only children. | He did not write anything down. | He used only real words. || A sample of one would normally be a weakness, but later studies have confirmed the findings.
 :? What does the forgetting curve show? | We forget most in the beginning, then more slowly. | We forget nothing until several weeks have passed. | We forget at the same speed all the time. | We forget more slowly the less we have slept. || The curve falls steeply first and then levels out.
 :? What is the spacing effect? | Short sessions over time work better than one long one. | Students who sit far apart learn more than others. | Large spaces between words make them easier to read. | Long sessions the night before give the best results. || It is one of the best documented findings in the psychology of learning.
@@ -1102,22 +1104,22 @@ Researchers disagree about the consequences. Some have warned of *filter bubbles
 `, 2);
 /* ---------- Retorikk ---------- */
 const VIRK = eksbank({ anaphora: "the same words at the beginning of several sentences", tricolon: "three parallel parts in a row", antithesis: "opposites placed in the same structure", "rhetorical question": "a question that does not expect an answer", "direct address": "the speaker talks straight to the audience: you, friends, my fellow citizens", metaphor: "one thing is described as another", understatement: "saying less than you mean" }, `
-We will not wait. We will not whisper. We will not go home. | anaphora | "We will not" begins every sentence
+We will not wait. We will not whisper. We will not beg. We will not go home. | anaphora | "We will not" begins every sentence
 We need courage, patience and hope. | tricolon | three nouns in a row
-They promised us bridges and gave us walls. | antithesis | promised – gave, bridges – walls
+They promised us everything and gave us nothing. | antithesis | promised – gave, everything – nothing
 How many more winters must we wait? | rhetorical question | nobody expects a number
 You, in the back row, will be running this country one day. | direct address | the speaker points someone out
 Our schools are the engine room of democracy. | metaphor | schools are called an engine room
-Losing the house, the job and the car in one week was not ideal. | understatement | "not ideal" is far too weak
-It was here we met. It was here we fought. It was here we forgave. | anaphora | "It was here we" three times
-A government of excuses, a budget of holes, a plan of smoke. | tricolon | three parallel phrases
+Losing both the house and the job in one week was not ideal. | understatement | "not ideal" is far too weak
+It was here we met. It was here we forgave. | anaphora | "It was here we" at the start of both sentences
+A railway we can use, a hospital we can trust, a school we can be proud of. | tricolon | three parallel phrases
 Not a gift from the few, but a right for the many. | antithesis | gift – right, few – many
 Is that the kind of town we want to be? | rhetorical question | the answer is meant to be no
 Friends, look at the person sitting next to you. | direct address | the audience is spoken to directly
 Doubt is the rust that eats the machine from inside. | metaphor | doubt is called rust
-The Titanic had a small problem with ice. | understatement | the ship sank
-Some call it silence. Some call it peace. Some call it giving up. | anaphora | "Some call it" three times
-You have been told to be realistic. You have been told to be quiet. | direct address | "you" speaks to the audience
+Crossing the Atlantic alone in a rowing boat was a bit tiring. | understatement | "a bit tiring" hides a huge effort
+Some call it silence. Some call it peace. | anaphora | "Some call it" at the start of both sentences
+My fellow citizens, the choice is yours. | direct address | the speaker turns straight to the audience
 `, { hva: "rhetorical device", sort: "Sort the examples by device.", hint: "Look for repetition, opposites, threes and questions." });
 ferd({
   id: "e12-retorikk", kap: "Reading", navn: "Speeches and rhetoric", ikon: "×3", om: "Hvordan taler virker: gjentakelse, tretall, kontrast og tillit.", lang: true, andel: .5, rask: VIRK.rask,
@@ -1175,7 +1177,7 @@ They will tell you that nothing can be done. They will tell you that it's compli
 :? How does the speaker handle the criticism about experience? | admits it and turns it into an advantage | denies it and becomes angry | ignores it and changes the subject | blames the hospital and its leaders || "He is right. I have no experience of losing other people's money."
 :? What is the comparison with the heart meant to show? | that difficult things can be done | that politics is dangerous to your health | that the opponent has a weak heart | that doctors should lead the country || "It is complicated. So is a human heart, and we operate on those."
 :? What should a critical listener ask for? | what the candidate actually plans to do | how old the candidate is | what the corridor smells like | why the opponent is not present || The speech is strong on feelings and criticism, but it contains no concrete proposals.
-:? Which appeal does the third paragraph mainly build? | ethos | logos | neither of them | statistics || Experience from the ward makes her credible on this issue.
+:? Which appeal does the third paragraph mainly build? | ethos | logos | neither of them | statistics || Experience from the ward makes the candidate credible on this issue.
 # To those who left early
 I want to say something about the people who are not here tonight.
 
@@ -1183,7 +1185,7 @@ When we started this choir there were forty of us. Tonight we are twenty-two, an
 
 Some moved. Some had children. Some stopped coming, and we never asked why. I think about that. We were very good at saying "You're always welcome". We were less good at picking up the phone.
 
-So here is my toast. Not to those who won tonight. You have had your applause. Here is to those who sang the first note and never heard the last one. And here is to the phone. It's not that heavy.
+So here is my toast. Not to those who sang tonight. You have had your applause. Here is to those who sang the first note and never heard the last one. And here is to the phone. It's not that heavy.
 :? What is the occasion of the speech? | a celebration after a successful concert | the first rehearsal of a new choir | the funeral of an old member | a meeting about money || "We have just sung for a full house", and the speaker is giving a toast.
 :? What does the speaker regret? | that they did not contact those who disappeared | that the concert did not go as planned | that there were too many in the choir at first | that some of the members could not sing || "We never asked why."
 :? What does "It's not that heavy" mean? | It is easy to call someone. | The phone is a new model. | The choir should buy phones. | It is hard to lift an old phone. || An understatement with a sting: we could have done it.
@@ -1193,7 +1195,7 @@ So here is my toast. Not to those who won tonight. You have had your applause. H
 }, [[VIRK.hvilken, "123"], [VIRK.finn, "123"], [VIRK.sorter, "2345"], [VIRK.alle, "45"], [VIRK.par, "345"], [VIRK.def, "4"]], `
 23? What makes the last item in a tricolon special? | It is usually the strongest or the most surprising. | It is usually shorter and less important than the others. | It always has to rhyme with the first item in the list. | It should be a question that the audience can answer. || The listener expects the third part, so that is where you place your point.
 34R Order the items so that the tricolon builds up. | for our street, / for our city, / for our planet || From small to large. The climax comes at the end.
-34R Order the items so that the tricolon builds up. | They took our time, / they took our land, / they took our names. || The loss becomes more and more personal.
+34R Order the items so that the tricolon builds up. | It cost us days, / it cost us years, / it cost us a whole lifetime. || From short to long. The heaviest loss comes last.
 45? What is the best analytical sentence? | The repeated "They told us" makes the broken promises sound like a list of charges. | The speech has a lot of repetition in it, and repetition is a rhetorical device. | The speaker says "They told us" three times in the second paragraph of the speech. | The speech is effective because it is very good and has many devices in it. || It names the device, quotes it and explains the effect.
 45P Match the part of the rhetorical situation with the question. | speaker = Who is talking, and why should we trust them? ; audience = Who is listening, and what do they already believe? ; purpose = What does the speaker want to achieve? ; occasion = Why is this being said now? || The same words can work well in one situation and badly in another.
 `, 3);

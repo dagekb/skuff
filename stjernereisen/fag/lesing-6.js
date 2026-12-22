@@ -24,7 +24,7 @@ const nyFerd = o => ferdighet({ ...o, oppgave: (n, r) => { const d = o.oppgave(n
 
 /* Begreper: L = [[eksempel, gruppenummer, hvorfor], …], K = navnene på gruppene. Gir fire slags oppgaver av samme liste. */
 const begrep = (K, L, { sp = "Hva er dette?", hint, sitat = true, flere, ett, navn } = {}) => {
-  const s = t => sitat && t[0] !== "–" ? `«${t}»` : t, hvorfor = x => `${s(x[0])}${/[.!?][»)]?$/.test(s(x[0])) ? " " : ": "}**${K[x[1]]}**. ${x[2] || ""}`.trim(), rens = t => s(t).replace(/[{}]/g, ""), lite = k => navn ? K[k] : K[k][0].toLowerCase() + K[k].slice(1);
+  const s = t => sitat && !"–«".includes(t[0]) ? `«${t}»` : t, hvorfor = x => `${s(x[0])}${/[.!?][»)]?$/.test(s(x[0])) ? " " : ": "}**${K[x[1]]}**${/[?!.]$/.test(K[x[1]]) ? "" : "."} ${x[2] || ""}`.trim(), rens = t => s(t).replace(/[{}]/g, ""), lite = k => navn ? K[k] : K[k][0].toLowerCase() + K[k].slice(1);
   const B = {
     valg: (r, l = L) => { const x = r.av(l); return { type: "valg", sp: `${sp}\n\n{lilla:${rens(x[0])}}`, valg: K, svar: K[x[1]], losning: hvorfor(x), hint }; },
     sorter: (r, m = 6, l = L) => { const ut = []; K.forEach((_, i) => ut.push(...r.trekk(l.filter(x => x[1] === i), 1))); r.bland(l).forEach(x => { if (ut.length < m && !ut.includes(x)) ut.push(x); }); return { type: "sorter", sp: "Sorter eksemplene.", kurver: K, ting: r.bland(ut).map(x => [x[0], x[1]]), losning: ut.map(x => ({ t: hvorfor(x) })).slice(0, 8), hint }; },

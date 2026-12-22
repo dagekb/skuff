@@ -250,7 +250,7 @@ ferdighet({
     { t: "Hør på {en:hand}, {en:finger} og {en:arm}. De likner på de norske ordene.", f: kort([["✋", "hand"], ["☝️", "finger"], ["💪", "arm"]]) },
     { t: "Noen ord likner litt. Fisk heter {en:fish}. Hus heter {en:house}. Katt heter {en:cat}.", f: kort([["🐟", "fish"], ["🏠", "house"], ["🐱", "cat"]]) },
     { t: "Andre ord er helt ulike. Hund heter {en:dog}. Fugl heter {en:bird}. De må vi lære.", f: kort([["🐶", "dog"], ["🐦", "bird"]]) },
-    { t: "Pass på lureordene! {en:Gift} betyr **gave** på engelsk. Og en {en:barn} er en **låve**, ikke et barn!", f: kort([["🎁", "gift"], [laave, "barn"]]) }
+    { t: "Pass på lureordene! {en:Gift} betyr **gave** på engelsk. Og {en:barn} betyr **låve**, ikke barn!", f: kort([["🎁", "gift"], [laave, "barn"]]) }
   ],
   oppgave(n, r) {
     const l = n === 1 ? LIKE.slice(0, 12) : LIKE, x = r.av(l), alle = [...LIKE, ...ULIKE];
@@ -392,7 +392,7 @@ ferdighet({
     { t: "Hunden sier {en:woof}. Katten sier {en:meow}. Anda sier {en:quack}.", f: kort([["🐶", "woof!"], ["🐱", "meow!"], ["🦆", "quack!"]], { s: 21 }) },
     { t: "Hanen er morsomst! På norsk sier han kykeliky. På engelsk sier han {en:cock-a-doodle-doo!}", f: kort([["🐓", "cock-a-doodle-doo!"]], { s: 19 }) },
     { t: "Det finnes en gammel engelsk barnesang om dette. Den begynner sånn: {en:Old MacDonald had a farm, E-I-E-I-O!} Der bor det mange dyr.", f: sc("ute", [["👨🏼‍🌾", 28, 56, 38], ["🐮", 70, 68, 34], ["🐷", 108, 66, 32]], { anim: true, maks: 260 }) },
-    { t: "Dyrene sier det samme i hele verden. Det er bare vi mennesker som skriver og sier lydene litt ulikt!", f: F.emoji("🌍", 1, { s: 64 }) }
+    { t: "Dyrene lager de samme lydene i hele verden. Det er bare vi mennesker som skriver og sier lydene litt ulikt!", f: F.emoji("🌍", 1, { s: 64 }) }
   ],
   oppgave(n, r) {
     const l = n === 1 ? LYD0.slice(0, 7) : n === 2 ? LYD0.slice(0, 10) : LYD0, x = r.av(l), fe = andre(r, l, n === 1 ? 2 : 3, y => y === x), los = { t: `${en(stor1(x.l) + "!")} sier ${en("the " + x.en)}, altså **${x.d}**. På norsk sier vi ${x.nl}.`, f: kort([lydKort(x)]) }, hint = `Dyret heter ${en(x.en)} på engelsk.`;
@@ -448,7 +448,7 @@ ferdighet({
     { t: "Hvor mange øyne har monsteret? {en:Three eyes!}", f: monster({ c: "purple", oyne: 3, bein: 3 }) }
   ],
   oppgave(n, r) {
-    const v = r.hel(0, 19), l = n === 1 ? ["nose", "hand", "foot", "head", "tummy", "ear", "arm"] : n === 2 ? KDEL.slice(0, 11).filter(k => !/neck|shoulder/.test(k)).concat("foot") : KDEL, x = r.av(l), fe = andre(r, l, 2, y => y === x || (n < 4 ? knaer(x, y) : ["leg knee", "hand finger", "head hair", "neck shoulder"].some(q => q.includes(x) && q.includes(y)))), hint = KN[x], b = k => ({ f: barn(k, v, { maks: 108 }) }), los = { t: `${en(stor1(x))} betyr **${KROPP[x][0]}**.`, f: barn(x, v, { anim: true, maks: 120 }) };
+    const v = r.hel(0, 19), l = n === 1 ? ["nose", "hand", "foot", "head", "tummy", "ear", "arm"] : n === 2 ? KDEL.slice(0, 11).filter(k => !/neck|shoulder/.test(k)).concat("foot") : KDEL, x = r.av(l), tett = (a, b) => ["leg knee", "hand finger", "head hair", "neck shoulder"].some(q => q.includes(a) && q.includes(b)), fl = andre(r, l, 20, y => y === x || (n < 4 ? knaer(x, y) : tett(x, y))), fe = [fl[0], fl.find((y, i) => i && !tett(y, fl[0]))], hint = KN[x], b = k => ({ f: barn(k, v, { maks: 108 }) }), los = { t: `${en(stor1(x))} betyr **${KROPP[x][0]}**.`, f: barn(x, v, { anim: true, maks: 120 }) };
     const mon = (m, o = {}) => ({ f: monster({ ...m, ...o }, 130) }), F0 = r.av(["green", "blue", "purple", "orange", "pink", "yellow", "red"]);
     return [
       () => ({ type: "valg", sp: "Hør på ordet. Hvor er den røde ringen riktig?", ...L(n === 1 ? x : r.av([x, `Touch your ${x}!`, `This is my ${x}.`])), svar: b(x), feil: fe.map(b), hint, losning: los }),

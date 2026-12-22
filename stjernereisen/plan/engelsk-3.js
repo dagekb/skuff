@@ -18,7 +18,7 @@ plan("engelsk", 3, {
     "Kjenne noen fester, rim og skikker fra engelskspråklige land"
   ],
   ikke: [
-    ["Fortelle om det som skjedde i går (was, played, went)", 4],
+    ["Fortelle om det som skjedde i går (was, played)", 4],
     ["Quarter past, quarter to og minutter på klokka", 4],
     ["Tallene fra hundre til tusen", 4],
     ["Substantiv, verb og adjektiv på engelsk", 4],

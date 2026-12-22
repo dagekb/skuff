@@ -113,14 +113,14 @@ function tallord(n) {
 const escT = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const FARGER = { rod: "var(--rod)", bla: "var(--bla)", gronn: "var(--gronn)", oransje: "var(--oransje)", lilla: "var(--lilla)", rosa: "var(--rosa)", turkis: "var(--turkis)", graa: "var(--svak)" };
 // Tall og enhet, og korte regnestykker, skal ikke brytes over to linjer: «6 m», «10 − 8».
-const holdSammen = s => s.replace(/(^|[\s«(*])-(?=[a-zæøå])/g, "$1-\u2060").replace(/(^|[\s«(*])([a-zæøå])-(?=[a-zæøå]{1,3}(?![a-zæøå]))/g, "$1$2-\u2060").replace(/\d[\d,]*(?: [+−·:×] \d[\d,]*)+/g, m => m.length < 15 ? m.replace(/ /g, "\u00a0") : m).replace(/= (?=[−\d])/g, "=\u00a0")
+const holdSammen = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(^|[\s«(*])-(?=[a-zæøå])/g, "$1-\u2060").replace(/(^|[\s«(*])([a-zæøå])-(?=[a-zæøå]{1,3}(?![a-zæøå]))/g, "$1$2-\u2060").replace(/\d[\d,]*(?: [+−·:×] \d[\d,]*)+/g, m => m.length < 15 ? m.replace(/ /g, "\u00a0") : m).replace(/= (?=[−\d])/g, "=\u00a0")
   .replace(/(\d) (?=(?:mm|cm|dm|m|km|mil|mg|g|hg|kg|tonn|ml|cl|dl|l|liter|kr|kroner|min|timer|%|°C?|km\/t|m\/s)(?:[²³]|(?![a-zæøåA-ZÆØÅ])))/g, "$1\u00a0");
 function T(s) {
   if (s === undefined || s === null) return "";
   const formler = [], t = String(s).replace(/\\\*/g, "\uE002").replace(/\\\$/g, "\uE003").replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
   return holdSammen(escT(t)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
     .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|turkis|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`)
-    .replace(/\{en:([^{}]*)\}/g, '<span lang="en" class="en">$1</span>').replace(/\n/g, "<br>")
+    .replace(/\{en:([^{}]*)\}/g, (m, t, i, h) => `<span lang="en" class="en${i + m.length - h.length || i ? /[«>“"]$/.test(h.slice(0, i)) ? "" : " ord" : ""}">${t}</span>`).replace(/\n/g, "<br>")
     .replace(/([(«]?)\uE000(\d+)\uE001([.,:;!?)»]*)/g, (_, foran, i, tegn) => { const l = formler[i], n = l.length - 1; return l.map((x, k) => { const a = k ? "" : foran, b = k === n ? tegn : ""; return a || b ? `<span class="fm">${a}${x}${b}</span>` : x; }).join("<wbr>"); }).replace(/\uE002/g, "*").replace(/\uE003/g, "$");
 }
 // Lange formler deles foran =, ⇒ og +/− på ytterste nivå, så linjen kan brytes på en smal skjerm.
@@ -232,14 +232,23 @@ function texTre(s) {
 function MT(s, blokk) {
   const LUFT = '<mspace width=".17em"/>', erFn = q => q && (q.t === "fn" || q.t === "skript" && q.a.t === "fn");
   // Et fortegn (først, eller rett etter et annet tegn) skal stå tett inntil tallet, «:» får luft som et regnetegn, og «ln x» og «2 sin x» får litt luft.
-  const rad = l => l.map((q, i) => {
+  // Parenteser rundt en brøk eller en vektor blir like høye som det som står inni
+  const hoy = q => !!q && (["frac", "binom", "vek", "cases"].includes(q.t) || q.t === "rad" && q.l.some(hoy) || ["skript", "sqrt", "farge", "over"].includes(q.t) && hoy(q.a)), par1 = { "(": ")", "[": "]", ")": "(", "]": "[" };
+  const slutt = q => q && (q.t === "o" ? q.v : q.t === "skript" && q.a.t === "o" ? q.a.v : "");
+  const parene = l => { const st = [], ut = {}; l.forEach((q, i) => { if (q.t === "o" && (q.v === "(" || q.v === "[")) st.push(i); else if (/^[)\]]$/.test(slutt(q) || "")) { const j = st.pop(); if (j !== undefined && par1[l[j].v] === slutt(q) && l.slice(j + 1, i).some(hoy)) { ut[j] = i; ut[i] = j; } } }); return ut; };
+  const skript = (q, a) => q.opp && q.ned ? `<msubsup>${a}${m(q.ned)}${m(q.opp)}</msubsup>` : q.opp ? `<msup>${a}${m(q.opp)}</msup>` : `<msub>${a}${m(q.ned)}</msub>`;
+  const rad = l => { const P = parene(l), ut = l.map((q, i) => bit(l, q, i));
+    // Innerst først: slå parenteser og innhold sammen til én gruppe, så potensen etter parentesen gjelder hele gruppen
+    Object.keys(P).map(Number).filter(i => P[i] > i).sort((x, y) => (P[x] - x) - (P[y] - y)).forEach(i => { const j = P[i], g = `<mrow><mo stretchy="true">${l[i].v}</mo>${ut.slice(i + 1, j).join("")}<mo stretchy="true">${slutt(l[j])}</mo></mrow>`; ut[i] = l[j].t === "skript" ? skript(l[j], g) : g; for (let k = i + 1; k <= j; k++) ut[k] = ""; });
+    return ut.join(""); };
+  const bit = (l, q, i) => {
     const f = l[i - 1], nest = l[i + 1];
     if (q.t === "o" && /^[-−+±]$/.test(q.v)) { const apen = f && f.v === "|" && l.slice(0, i).filter(z => z.t === "o" && z.v === "|").length % 2; if (!f || apen || f.t === "o" && !/^[)\]|!%°'′]$/.test(f.v)) return `<mo form="prefix" lspace="0" rspace="0">${q.v === "-" ? "−" : q.v}</mo>`; }
     if (q.t === "o" && q.v === "|" && f && nest && l.filter(z => z.t === "o" && z.v === "|").length === 1) return `<mo stretchy="false" lspace=".22em" rspace=".22em">|</mo>`;   // P(A|B), ikke tallverdi
     if (q.t === "o" && q.v === ":") return `<mo lspace=".22em" rspace=".22em">:</mo>`;
     if (erFn(q)) return (f && (["n", "i", "skript", "frac", "sqrt"].includes(f.t) || f.v === ")") && !erFn(f) ? LUFT : "") + m(q) + (nest && nest.t !== "o" && nest.t !== "rom" && nest.t !== "gj" ? LUFT : "");
     return m(q);
-  }).join("");
+  };
   const m = x => {
     switch (x.t) {
       case "rad": return `<mrow>${rad(x.l)}</mrow>`;

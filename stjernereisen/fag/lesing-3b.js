@@ -34,9 +34,11 @@ const snakk = (l, { d = .1, p = 1.1, m = 27 } = {}) => {
   const B = l.length > 1 ? 380 : Math.min(380, 90 + Math.max(...bryt(l[0][1], m).map(q => q.length)) * 10.4); return F.svg(B, y, ut, { maks: B * 1.2 });
 };
 // En bokside der noen setninger får gul strek etter tur: ["vanlig", ["merket"], …]
+// Omtrentlig bredde på fet tekst i størrelse 17,5, så merkingen dekker hele ordet
+const bokb = t => [...t].reduce((s, c) => s + (/[mwMW]/.test(c) ? 16 : /[iljI.,:;!'|]/.test(c) ? 5.4 : /[frt ()«»-]/.test(c) ? 7 : /[A-ZÆØÅæ]/.test(c) ? 12.8 : 10.2), 14);
 const side = (l, { d = .5, p = 1.1, tittel, m = 35 } = {}) => {
   let y = tittel ? 48 : 22, ut = tittel ? F.tx(20, 32, tittel, { s: 20, a: "start", v: 800 }) : "", k = 0;
-  l.forEach(q => { const mk = Array.isArray(q), li = bryt(mk ? q[0] : q, m); li.forEach(t => { if (mk) ut += A.voks(`<rect x="14" y="${y - 3}" width="${Math.min(334, t.length * 9.1 + 12)}" height="23" rx="6" fill="#ffd23f" opacity=".75"/>`, "hoyre", d + k * p, .6); ut += `<text x="20" y="${y + 14}" font-size="17.5" font-weight="${mk ? 800 : 600}" fill="${mk ? "#1d1a2f" : "var(--ink)"}">${escT(t)}</text>`; y += 25; }); if (mk) k++; y += 3; });
+  l.forEach(q => { const mk = Array.isArray(q), li = bryt(mk ? q[0] : q, m); li.forEach(t => { if (mk) ut += A.voks(`<rect x="14" y="${y - 3}" width="${Math.min(334, bokb(t))}" height="23" rx="6" fill="#ffd23f" opacity=".75"/>`, "hoyre", d + k * p, .6); ut += `<text x="20" y="${y + 14}" font-size="17.5" font-weight="${mk ? 800 : 600}" fill="${mk ? "#1d1a2f" : "var(--ink)"}">${escT(t)}</text>`; y += 25; }); if (mk) k++; y += 3; });
   return F.svg(360, y + 10, `<rect x="4" y="4" width="352" height="${y + 2}" rx="12" fill="var(--felt)" stroke="${FARGE.ink}" stroke-width="2.5"/>` + ut, { maks: 460 });
 };
 
@@ -205,7 +207,7 @@ Mor hadde gjemt gaven i skapet. / *Døra sto litt på gløtt. / Isak kom inn for
 Emma satte seg bakerst i bussen. / Hun var så trøtt etter turen. / *Øynene falt igjen.|Hun kjører forbi stoppet sitt|Hun begynner å synge|Hun går av med en gang
 Alle hadde fått hver sin replikk. / *Yusuf hadde ikke fått øvd på sin. / Nå gikk teppet opp.|Yusuf husker ikke hva han skal si|Yusuf synger falskt|Alle går hjem
 *Steinen under foten til Mari vippet. / Hun hadde sekken full av egg. / Bekken var ikke dyp, men den var våt.|Mari sklir uti|Mari finner gull|Mari går på vannet
-Trollet telte: «Tre, to, én ...» / *Reven hadde byttet ut gullet i sekken med stein. / Nå åpnet trollet sekken.|Trollet blir lurt og sint|Trollet blir rikt|Reven får straff med en gang
+Trollet telte: «Tre, to, én …» / *Reven hadde byttet ut gullet i sekken med stein. / Nå åpnet trollet sekken.|Trollet blir lurt og sint|Trollet blir rikt|Reven får straff med en gang
 «Bare én til», sa Oskar og tok den ellevte bollen. / *Magen laget en rar lyd. / Men det var jo så godt.|Oskar får vondt i magen|Oskar blir sulten|Oskar baker flere boller
 *Den lille fuglen hadde øvd på å slå med vingene hele uka. / Nå satt den helt ytterst på kanten av reiret. / Mora ropte på den fra greina ved siden av.|Den flyr for første gang|Den legger et egg|Den sovner i reiret
 De gikk og gikk. / *Etter en time så Lise de samme tre steinene en gang til. / «Har ikke vi vært her før?» spurte hun.|De skjønner at de går i ring|De er snart hjemme|De bygger et hus av steinene
@@ -273,7 +275,7 @@ Den tredje dagen kom kona med en liten, grå stein. «Hva skal jeg med den?» ro
 
 «Si takk, så får du se», sa kona.
 
-Prinsessen bet tennene sammen. Hun ble rød, og hun ble hvit. «T ... takk», sa hun til slutt.
+Prinsessen bet tennene sammen. Hun ble rød, og hun ble hvit. «T … takk», sa hun til slutt.
 
 Da sprakk steinen, og ut hoppet en bitte liten drage som passet akkurat i hånda. Den ble hos prinsessen hele livet. Og hvert ord den kunne, var takk.
 V: Hva fikk prinsessen den tredje dagen? | en stein | et brød | et teppe // Først brød, så teppe og til slutt steinen.
@@ -290,11 +292,11 @@ Den eldste gikk over. «Én», sa trollet. Den mellomste gikk over. «To», sa t
 
 Den yngste het Liv, og hun var lur. Hun gikk over broen **baklengs**.
 
-«Tr ...», begynte trollet. Så klødde det seg i hodet. «Kommer du, eller går du?»
+«Tr …», begynte trollet. Så klødde det seg i hodet. «Kommer du, eller går du?»
 
 «Jeg går», sa Liv. «Da må du trekke fra én.»
 
-«To minus én», mumlet trollet. «Det blir ... én.» Så satte det seg ned for å vente på nummer tre. Der sitter det visst ennå.
+«To minus én», mumlet trollet. «Det blir … én.» Så satte det seg ned for å vente på nummer tre. Der sitter det visst ennå.
 V: Hvem ville trollet spise? | Den tredje | Den eldste | Alle sammen // «Jeg spiser den tredje som går over!»
 V: Hvordan lurte Liv trollet? | Hun gikk baklengs og fikk det til å telle feil | Hun slo det med en kjepp | Hun ga det en bolle // Trollet trodde at hun gikk **fra** det, og trakk fra én.
 V: Hva er vanlig for troll i eventyr? | De er store, men lette å lure | De er små og kloke | De er snille mot alle // Trollet er sterkt, men helten er smartest. // Hvem vinner oftest i eventyr, trollet eller den lure?
@@ -321,7 +323,7 @@ V: Hvor mange ganger byttet mannen? | tre | to | fire // Ku → gris → høne �
 ## De tre dørene | 🚪 | 3
 Det var en gang en gutt som het Aslak. Han skulle hente vann, men brønnen var tørr. På bunnen var det tre dører.
 
-Over den første sto det: *Her er gull nok til hele livet.* Aslak gløttet inn. Der satt en konge på en haug av gull, og han så ikke opp en gang.
+Over den første sto det: *Her er gull nok til hele livet.* Aslak gløttet inn. Der satt en konge på en haug av gull, og han så ikke engang opp.
 
 Over den andre sto det: *Her blir du aldri gammel.* Aslak gløttet inn. Der lekte det barn, men latteren deres var tom, og alle hadde glemt hva de het.
 
@@ -474,11 +476,11 @@ V: Hvorfor har de laget regelen om å klage? | Fordi været er dårlig og de vil
 **Vilde:** Broren min har et par du kan låne. Hvilken størrelse bruker du i sko?
 **Amir:** 34
 **Vilde:** Perfekt. Møtes ved skiløypa klokka tre?
-**Nora:** Kan jeg være med? Jeg går ganske sakte ...
+**Nora:** Kan jeg være med? Jeg går ganske sakte …
 **Vilde:** Klart det! Sakte er lov. Jeg tar med kakao.
 V: Hva mangler Amir? | ski | sko | kakao // «Men jeg har ikke ski.»
 V: Hvorfor spør Vilde om skostørrelsen? | For å se om skistøvlene til broren passer | Fordi hun selger sko | Fordi hun vil vite hvor gammel han er // Skistøvler må ha riktig størrelse. // Hva følger med når du låner ski?
-V: Hvorfor skriver Nora «Jeg går ganske sakte ...»? | Hun er redd for å være til bry | Hun vil ikke være med | Hun vil at de skal gå fortere // De tre prikkene viser at hun er litt usikker. // Hvorfor tror du hun setter tre prikker?
+V: Hvorfor skriver Nora «Jeg går ganske sakte …»? | Hun er redd for å være til bry | Hun vil ikke være med | Hun vil at de skal gå fortere // De tre prikkene viser at hun er litt usikker. // Hvorfor tror du hun setter tre prikker?
 V: Hva skriver Vilde for å gjøre Nora trygg? | «Sakte er lov.» | «Perfekt.» | «Klokka tre.» // Da vet Nora at det er greit. // Hva svarer Vilde til Nora?
 R: Hvem skriver når? Sett det i rekkefølge. | Vilde spør om noen vil gå på ski. | Amir sier at han ikke har ski. | De bestemmer tid og sted. | Nora spør om å få være med. // Les meldingene ovenfra.
 ## Kjære tannfe | 🧚 | 3
@@ -827,7 +829,7 @@ Svaret er at elvane òg har litt salt i seg, berre så lite at vi ikkje kjenner 
 
 Så varmar sola opp havet. Vatnet stig opp og blir til skyer, men saltet blir att. Slik har det gått i mange millionar år. Difor er sjøen salt.
 V: Hvor kommer saltet fra? | steinene | skyene | fiskene // «Saltet kjem frå steinane.»
-V: Er det salt i elvene? | Ja, men bare litt | Nei, ikke noe | Ja, mer enn i sjøen // «... elvane òg har litt salt i seg.» **Òg** betyr også.
+V: Er det salt i elvene? | Ja, men bare litt | Nei, ikke noe | Ja, mer enn i sjøen // «… elvane òg har litt salt i seg.» **Òg** betyr også.
 R: Hvordan kommer saltet i havet? | Det regner på fjellet. | Vannet tar med seg litt salt. | Elva renner ut i havet. | Vannet stiger opp, men saltet blir igjen. // Vannet går i ring, men saltet samler seg i havet.
 V: Hva betyr **difor**? | derfor | dit | da // «**Difor** er sjøen salt.» Det kommer etter forklaringen. // Prøv å bytte ut ordet med hvert av svarene.
 V: Hva betyr det at saltet «blir att»? | Det blir igjen | Det blir borte | Det blir varmt // Vannet drar, men saltet er der fortsatt. // Hvorfor blir havet saltere og saltere?

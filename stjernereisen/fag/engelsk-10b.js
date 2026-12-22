@@ -33,7 +33,7 @@ const USA = "colour color,favourite favorite,neighbour neighbor,neighbours neigh
 const bytt = (s, a, b, mer = "") => { const re = new RegExp("(^|[^A-Za-z'])" + a.replace(/'/g, "['’]") + "(?![A-Za-z'’])" + mer, "gi"); return s.replace(re, (m, f) => f + (/[A-Z]/.test(m.slice(f.length)[0]) && !/^I\b/.test(b) ? stor(b) : b)); };
 const PART = "(?= (?:not|never|already|just|always|been|been|[a-z]+ed|gone|done|seen|made|taken|given|written|lost|found|known|met|left|bought|broken|eaten|forgotten|told|spoken|read|won|got|kept|sent|spent|become|begun|chosen|grown|heard|held|put|run|said|stolen|thought|worn|built|come|had)\\b)";
 // Alle måtene et svar kan skrives på: korte og lange former, britisk og amerikansk, med og uten komma. «Yes, I am.» kortes ikke: kortformen må ha noe etter seg.
-const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0; i < ut.length && ut.length < 70; i++) { const s = ut[i], nye = []; KORT.forEach(([a, b]) => { nye.push(bytt(s, a, b, /not$|cannot/.test(a) ? "" : / (have|has|had)$/.test(a) ? PART : "(?= [A-Za-z])")); if (!/n't$/.test(b) || !new RegExp("^" + b, "i").test(s)) nye.push(bytt(s, b, a, / (have|has|had|is|would)$/.test(a) ? / (have|has|had)$/.test(a) ? PART : PART.replace("(?=", "(?!") : "")); }); USA.forEach(([a, b]) => { nye.push(bytt(s, a, b), bytt(s, b, a)); }); nye.forEach(x => { if (x !== s && !ut.includes(x)) ut.push(x); }); } return [...new Set([...ut, ...ut.map(s => s.replace(/,/g, "")), ...ut.map(s => s.replace(/([a-z])-([a-z])/g, "$1 $2"))])]; };
+const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0; i < ut.length && ut.length < 70; i++) { const s = ut[i], nye = []; KORT.forEach(([a, b]) => { nye.push(bytt(s, a, b, /not$|cannot/.test(a) ? "" : / (have|has|had)$/.test(a) ? PART : "(?= [A-Za-z])")); if (!/n't$/.test(b) || !new RegExp("^" + b, "i").test(s)) nye.push(bytt(s, b, a, / (have|has|had|is|would)$/.test(a) ? / (have|has|had)$/.test(a) ? PART : PART.replace("(?=", "(?!") : "")); }); USA.forEach(([a, b]) => { nye.push(bytt(s, a, b), bytt(s, b, a)); }); nye.forEach(x => { if (x !== s && !ut.includes(x)) ut.push(x); }); } return [...new Set([...ut, ...ut.map(s => s.replace(/,/g, "")), ...ut.map(s => s.replace(/([a-z']) (so|but|and|or|because|although|while|after|before|if|when|unless|until) /g, "$1, $2 ")), ...ut.map(s => s.replace(/([a-z])-([a-z])/g, "$1 $2"))])]; };
 
 /* ---------- Oppgaver ---------- */
 const V = (sp, svar, feil, losning, mer) => ({ type: "valg", sp, svar, feil, losning, ...mer });
@@ -47,11 +47,11 @@ const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });     
 
 /* ---------- Setningsbank ----------  «She [plays|play] chess. | regelkode | (play) = plays / …». Første i klammen er riktig.
    Tredje felt er bare med når formen kan skrives uten å velge: ordet i parentesen, og eventuelt andre riktige former etter «=». */
-const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => s.replace(/\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
+const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => f === "–" ? s.replace(/\[[^\]]+\] ?/, "") : s.replace(f[0] === "'" ? / ?\[[^\]]+\]/ : /\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
 const bank = (tekst, regler, hint) => L(tekst).map(x => { const [s, k, c] = del(x); if (!regler[k]) throw new Error("Mangler regel " + k + " for: " + s); const [cue, alt = ""] = (c || "").split("=").map(y => y.trim()); return { s, regel: regler[k], cue, alt: alt ? alt.split("/").map(y => y.trim()) : [], hint: hint || "Les hele setningen. Se etter ordene som bestemmer formen." }; });
 const vis = x => [{ t: `<${hel(x.s)}>` }, { t: x.regel }];
 const B = {   // lager oppgaver av en setningsbank l
-  fyll: l => (r, n) => { const x = r.av(vindu(l, n)); return FY(sp("fyll", n), x.s, vis(x), { hint: x.hint, hvis: Object.fromEntries(feilene(x.s).map(f => [f, `Les setningen en gang til med <${f}>. ${x.regel}`])) }); },
+  fyll: l => (r, n) => { const x = r.av(vindu(l, n)); return FY(sp("fyll", n), x.s, vis(x), { hint: x.hint, hvis: Object.fromEntries(feilene(x.s).map(f => [f, `Les setningen en gang til ${f === "–" ? "uten et ord der" : `med <${f}>`}. ${x.regel}`])) }); },
   fylle: (l, k = 2) => (r, n) => { const v = r.trekk(vindu(l, n), k); return FY(sp("fylle", n), v.map(x => x.s).join("\n"), v.map(x => ({ t: `<${hel(x.s)}> ${x.regel}` })), { hint: v[0].hint }); },
   velg: l => (r, n) => { const x = r.av(vindu(l, n)); return V(sp("velg", n), hel(x.s), feilene(x.s).map(f => medFeil(x.s, f)), vis(x), { ...EN, hint: x.hint }); },
   rett: l => (r, n) => { const x = r.av(vindu(l, n)), f = r.av(feilene(x.s)); return TE(sp("rett", n), [hel(x.s), ...x.alt.map(a => medFeil(x.s, a))], [{ t: `Feilen er <${f}>. Det skal være <${rett1(x.s)}>.` }, ...vis(x)], { ...EN, start: medFeil(x.s, f), hint: x.hint }); },
@@ -61,12 +61,12 @@ const B = {   // lager oppgaver av en setningsbank l
   skriv: (l, q = SP.skriv) => (r, n) => { const x = r.av(vindu(l.filter(x => x.cue), n)); return TE(`${q[+eng(n)]}\n\n<${medFeil(x.s, "____")}>\n${x.cue}`, [rett1(x.s), ...x.alt], vis(x), { ...EN, hint: x.hint }); }
 };
 /* ---------- Skriv om ----------  «fra | til = også riktig = … | feil | feil || regel». Samme setning sagt på en annen måte */
-const ombank = tekst => L(tekst).map(x => { const [a, regel = ""] = del(x, "||"), [fra, til, ...feil] = del(a), [svar, ...alt] = til.split(" = ").map(y => y.trim()); return { fra, svar, alt, feil, regel }; });
+const ombank = tekst => L(tekst).map(x => { const [a, regel = ""] = del(x, "||"), [fra, til, ...feil] = del(a), [svar, ...alt] = til.split(/ = | \/ /).map(y => y.trim()); return { fra, svar, alt, feil, regel }; });
 const OM = (l, sporsmal, hint) => {   // sporsmal: { velg, bygg, skriv } = [norsk, engelsk]
   const S = (k, n) => sporsmal[k][+eng(n)], los = x => [{ t: `<${x.svar}>` }, { t: x.regel }];
   const o = {
     velg: (r, n) => { const x = r.av(vindu(l, n)); return V(`${S("velg", n)}\n\n<${x.fra}>`, x.svar, x.feil, los(x), { ...EN, hint }); },
-    bygg: (r, n) => { const x = r.av(vindu(l, n).filter(x => x.svar.split(" ").length <= 11)), o = x.svar.split(" "), smaa = o.map(w => w.toLowerCase().replace(/[^a-z']/g, "")), mer = x.feil.flatMap(f => f.replace(/,/g, "").split(" ")).filter(w => !smaa.includes(w.toLowerCase().replace(/[^a-z']/g, "")) && !/[.?!A-Z]/.test(w)); return { type: "bygg", sp: `${S("bygg", n)}\n\n<${x.fra}>`, svar: o, ekstra: n > 2 ? [...new Set(mer)].slice(0, 2) : [], ogsaa: x.alt, skille: " ", ...EN, hint: `Setningen begynner med <${o[0]}>.`, losning: los(x) }; },
+    bygg: (r, n) => { const x = r.av(vindu(l, n).filter(x => x.svar.split(" ").length <= 11)), o = x.svar.split(" "), smaa = o.map(w => w.toLowerCase().replace(/[^a-z']/g, "")), mer = x.feil.flatMap(f => f.replace(/,/g, "").split(" ")).filter(w => !smaa.includes(w.toLowerCase().replace(/[^a-z']/g, "")) && !/[.?!A-Z]/.test(w)), ekstra = n > 2 ? [...new Set(mer)].slice(0, 2) : [], kan = a => { const b = [...o, ...ekstra]; return a.split(" ").every(w => { const i = b.indexOf(w); return i >= 0 && b.splice(i, 1); }); }; return { type: "bygg", sp: `${S("bygg", n)}\n\n<${x.fra}>`, svar: o, ekstra, ogsaa: x.alt.filter(kan), skille: " ", ...EN, hint: `Setningen begynner med <${o[0]}>.`, losning: los(x) }; },
     skriv: (r, n) => { const x = r.av(vindu(l, n)); return TE(`${S("skriv", n)}\n\n<${x.fra}>`, [x.svar, ...x.alt], los(x), { ...EN, hint: hint || `Setningen begynner med <${x.svar.split(" ").slice(0, 2).join(" ")}>.` }); }
   }; return o;
 };
@@ -87,7 +87,7 @@ const gloser = (o, tekst, grupper = "", ekstra) => {
     setninger: k => (r, n) => { const l = r.trekk(W(n), k); return FY(sp("fylle", n), l.map(x => x.s).join("\n"), l.map(x => ({ t: `<${hel(x.s)}> (${x.no})` })), { hint: "Ta det hullet du er sikrest på først." }); },
     forklaring: (r, n) => { const x = r.av(W(n)); return V(`${sp("hvilketOrd", n)}\n\n<${x.d}>`, x.en, lik(r, n, x, "en", y => y === x || !x.d.includes(y.en) && !y.d.includes(x.en)), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: "Finn de viktigste ordene i forklaringen først." }); },
     skriv: (r, n) => { const x = r.av(W(n)); return TE(`Skriv på engelsk: **${x.no}**${bok(x)}`, godtaOrd(x), sv(x), { ...EN, hint: hintB(x) }); },
-    skrivSetn: (r, n) => { const x = r.av(W(n)); return TE(`${sp("skrivOrd", n)}${n < 5 ? ` (${x.no})` : bok(x)}\n\n<${medFeil(x.s, "____")}>`, [rett1(x.s), ...(rett1(x.s) === x.en ? x.alle.slice(1) : [])], sv(x), { ...EN, hint: n < 5 ? hintB(x) : `Det betyr «${x.no}».` }); },
+    skrivSetn: (r, n) => { const x = r.av(W(n)); return TE(`${sp("skrivOrd", n)}${n < 5 ? ` (${x.no})` : bok(x)}\n\n<${medFeil(x.s, "____")}>`, [rett1(x.s), ...(rett1(x.s) === x.en ? x.alle.slice(1) : [])], sv(x), { ...EN, hint: n < 5 ? hintB({ en: rett1(x.s) }) : `Det betyr «${x.no}».` }); },
     skrivDef: (r, n) => { const x = r.av(W(n)); return TE(`${sp("skrivDef", n)}${bok(x)}\n\n<${stor(x.d)}>`, godtaOrd(x), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: `Det betyr «${x.no}».` }); },
     diktat: (r, n) => { const x = r.av(W(n)); return TE(sp("diktat", n), godtaOrd(x), sv(x), { ...EN, ...hor(x.en, `Skriv på engelsk: ${x.no}${bok(x)}`), hint: hintB(x) }); },
     sorter: (r, n) => { const g = r.trekk(G, Math.min(G.length, n > 3 ? 3 : 2)), t = r.bland(g.flatMap((q, i) => r.trekk(q.o, 3).map(w => [w, i]))); return SO(sp("sorter", n), g.map(q => q.navn), t, g.map((q, i) => ({ t: `**${q.navn}:** <${t.filter(z => z[1] === i).map(z => z[0]).join(", ")}>` })), { ...EN, hint: "Tenk på hva hvert ord betyr på norsk." }); },
@@ -788,16 +788,16 @@ will tell me who Ada is.
 ? What does the reader never find out? | who Ada is and what she did | what the grandmother left | where the desk is | what was on the list || =<Nobody in the family will tell me who Ada is.>
 ? What does it tell us that "forgive Ada" stands between thread and stamps? | Big things are hidden in the middle of everyday life. | Ada sold stamps. | Grandmother was forgetful. | Forgiving is as easy as shopping. || =The contrast makes the line stand out.
 ? What might "I've put a stamp on this" mean? | The poem itself is a letter to Ada. | The speaker collects stamps. | The drawer is for sale. | The speaker is moving. || =The speaker is trying to finish the grandmother's list, including the difficult point.
-? The poem has no rhymes. What does it have instead? | concrete things, pauses and a surprising detail | a chorus | exact numbers only | nothing | || =Free verse builds on images, line breaks and rhythm.`.replace("nothing | ||", "nothing ||"));
+? The poem has no rhymes. What does it have instead? | concrete things, pauses and a surprising detail | a chorus | exact numbers only | nothing || =Free verse builds on images, line breaks and rhythm.`);
 const VIR = PAR(parbank(`alliteration = several words begin with the same sound: 'wild and windy' || Bokstavrim.
 rhyme = words end with the same sound: 'light' and 'night' || Rim.
-repetition = the same words are used again to create rhythm or weight || Gjentakelse.
+repetition = saying the same word several times in a row to give it weight || Gjentakelse.
 metaphor = something is described as if it were something else || Metafor.
 rhetorical question = a question that doesn't need an answer || Retorisk spørsmål.
 contrast = opposites are placed next to each other || Kontrast.
 rule of three = three words or phrases in a row: 'faster, higher, stronger' || Tretrinnsregelen.
 stanza = a group of lines in a poem || Strofe.
-refrain = lines that come back again and again || Omkved eller refreng.
+refrain = the part of a song or a poem that returns after every verse || Omkved eller refreng.
 close-up = the camera shows a face or an object from very near || Nærbilde.
 flashback = a scene from an earlier time || Tilbakeblikk.
 voice-over = we hear a voice, but can't see the person speaking || Fortellerstemme.
@@ -821,7 +821,7 @@ In 2004, a newspaper in New York revealed that most of the city's pedestrian but
 
 They are not alone. Many office buildings have thermostats that aren't connected to anything. Workers turn them up or down and report that they feel better.
 
-Psychologists call this the *illusion of control*. We find it easier to wait when we believe that we are doing something. A light that takes forty seconds feels shorter to someone who has pressed a button.
+Psychologists call this the *illusion of control*. We find it easier to wait when we believe that we are doing something. Forty seconds at a red light can feel shorter to someone who has pressed a button.
 
 Is this harmless? In most cases, yes. But it's worth asking where else in life we are pressing buttons that aren't connected. Do we sign online petitions because they work, or because they make us feel better?
 
@@ -842,14 +842,14 @@ Scientists began to warn that something was wrong. So did many of the local fish
 
 On 2 July 1992, the Canadian government closed the fishery. It was supposed to last for two years. About 30,000 people in Newfoundland lost their work overnight, one of the largest layoffs in Canadian history.
 
-It took more than thirty years before a small commercial fishery was allowed to open again.
+In the end, the ban lasted for thirty-two. In 2024 the government declared the ban over, but only a small catch was allowed.
 
 The cod teaches us a simple lesson: nature doesn't send a bill every month. It sends one, at the end.
 ? What did the sailors say about the cod in 1497? | There were so many that they could be caught in baskets. | They were very small. | They were impossible to catch. | They tasted bad. || =<They could catch them in baskets.>
 ? What changed in the 1950s? | Large factory ships started fishing. | The sea froze. | People stopped eating fish. | The fishery was closed. || =The ships could fish <day and night>.
 ? What had local fishermen noticed? | The fish were getting smaller. | The fish were getting bigger. | The water was warmer. | There were more sharks. || =This was a warning sign.
 ? Why didn't the politicians act earlier? | They were worried about jobs. | They had never heard of cod. | They wanted to protect the fish. | They lived too far away. || =<Politicians feared for the jobs.>
-S The fishery opened again after two years, as planned. | False || =It was supposed to be two years, but it took more than thirty.
+S The fishery opened again after two years, as planned. | False || =It was supposed to be two years, but it took thirty-two.
 ? What does "nature doesn't send a bill every month" mean? | We don't notice the damage until it's too late. | Nature is free. | Fishermen must pay taxes. | Post is slow in Newfoundland. || =The cost builds up quietly, and then everything has to be paid at once.
 ? What is ironic about the politicians' choice? | By protecting the jobs, they helped to destroy them. | They liked fish. | They closed the fishery. | They listened to the scientists. || =30,000 people lost the very jobs that politicians had wanted to save.
 # The Village Where Everybody Is Rich
@@ -878,14 +878,14 @@ Then the trouble began. A website published the picture for free. The photograph
 
 In 2014, the American copyright office agreed that a work must be created by a human being to be protected.
 
-An animal rights organisation disagreed. In 2015 it went to court on behalf of the monkey. The case ended in 2017 with an agreement: the photographer promised to give a quarter of his future income from the pictures to charities that protect macaques.
+An animal rights organisation disagreed. In 2015 it went to court on behalf of the monkey. In 2017, the two sides made an agreement: the photographer promised to give a quarter of his future income from the pictures to charities that protect macaques. The year after, the judges added that animals can't go to court over copyright at all.
 
 The story is funny. But the question is suddenly serious. If a picture made by a monkey belongs to nobody, what about a picture made by a machine?
 ? Who pressed the button? | a monkey | the photographer | a tourist | a robot || =<One of them pressed the button.>
 ? What did the website argue? | that the photographer didn't own the copyright | that the picture was ugly | that the monkey should be paid | that the picture was fake || =He hadn't taken the picture himself.
 ? What did the American copyright office say? | Only works made by humans can be protected. | Monkeys own their pictures. | The website had to pay. | All pictures are free. || =<A work must be created by a human being.>
 O on behalf of | på vegne av | på grunn av | på tross av | på toppen av || Organisasjonen snakket for apen, som ikke kunne gjøre det selv.
-? How did the case end? | with a compromise | the monkey won everything | the photographer went to prison | it is still going on || =He agreed to give 25 per cent to charities that protect macaques.
+? How did the two sides settle the conflict? | with a compromise | by giving everything to the monkey | by deleting the pictures | by taking new pictures || =He agreed to give 25 per cent to charities that protect macaques.
 ? Why does the writer end with a question about machines? | to connect the story to AI and copyright | because the camera was a machine | to make us forget the monkey | because robots take selfies || =The monkey case is a way into a new and bigger discussion.
 ? What would the logic of the 2014 decision suggest about pictures made entirely by a machine? | They may not be protected by copyright. | The machine owns them. | They belong to the monkey. | They are illegal. || =If a human must be the creator, a purely machine-made picture falls outside. The details are still being discussed.
 # Should Voting Be Compulsory?
@@ -902,22 +902,22 @@ O compulsory | obligatorisk | frivillig | hemmelig | gratis || Man har plikt til
 ? How does Leilani answer a possible objection? | She points out that you can hand in a blank paper. | She says that freedom is unimportant. | She says that fines should be higher. | She attacks Edwin as a person. || =The objection would be: <I'm forced to choose somebody.>
 ? What do the two actually agree on? | that it matters that people take part in democracy | that fines are a good idea | that politicians are lazy | that Australia should change its law || =They want the same thing, but disagree about the method.
 # Ten Reasons to Love Your New Mattress
-*By Nora Lyle, sleep blogger. This text was written in cooperation with DreamCloud Nine.*
+*By Nora Lyle, sleep blogger. This text was written in cooperation with Dozy Moon.*
 
 I used to wake up tired. Then a friend told me about a mattress that changed my life.
 
-Scientists agree that sleep is important. That's exactly why I chose DreamCloud Nine. After only three nights I felt ten years younger. My skin is clearer, and my marks have gone up.
+Scientists agree that sleep is important. That's exactly why I chose Dozy Moon. After only three nights I felt ten years younger. My skin is clearer, and my marks have gone up.
 
 "I've tried them all," says Tom, a satisfied customer. "Nothing else comes close."
 
-In a survey, 94 per cent said that they would recommend DreamCloud Nine to a friend.* Can so many people be wrong?
+In a survey, 94 per cent said that they would recommend Dozy Moon to a friend.* Can so many people be wrong?
 
 Don't wait. The offer ends on Sunday. Your body will thank you.
 
 *\*The survey was answered by 17 customers who had already received a free pillow.*
 ? What is the purpose of the text? | to sell a mattress | to inform about sleep research | to entertain children | to warn against a product || =It looks like a blog post, but it is an advert.
-? Which words tell you that Nora has been paid or rewarded? | in cooperation with DreamCloud Nine | a friend told me | scientists agree | your body will thank you || =By law, advertising has to be marked. It's often done in small print.
-? What do the scientists in the text actually agree on? | that sleep is important | that DreamCloud Nine is best | that mattresses give better marks | that young people sleep too much || =The writer places a true fact next to the product, as if the scientists supported it.
+? Which words tell you that Nora has been paid or rewarded? | in cooperation with Dozy Moon | a friend told me | scientists agree | your body will thank you || =By law, advertising has to be marked. It's often done in small print.
+? What do the scientists in the text actually agree on? | that sleep is important | that Dozy Moon is best | that mattresses give better marks | that young people sleep too much || =The writer places a true fact next to the product, as if the scientists supported it.
 ? What is wrong with the survey? | Few people were asked, and they had got a gift. | The number is too low. | It is too old. | It was done by scientists. || =17 happy customers with free pillows can't tell us what people in general think.
 ? Why does the text say that the offer ends on Sunday? | to make us act before we think | because shops are closed on Mondays | because the mattress is old | to be helpful || =Time pressure is a common sales trick.
 F Which tricks are used? | a personal story ; a customer who praises the product ; time pressure | both sides of the case ; independent tests || =A trustworthy review would also mention weaknesses.
@@ -925,7 +925,7 @@ F Which tricks are used? | a personal story ; a customer who praises the product
 # The Material We Forgot to Notice
 Look around you. Unless you are in a forest, you can probably see some concrete. It's the most used material in the world after water, and hardly anybody ever talks about it.
 
-The Romans were masters of it. The dome of the Pantheon in Rome is almost 1,900 years old, and it's still the world's largest dome of unreinforced concrete.
+The Romans were masters of it. The dome of the Pantheon in Rome is about 1,900 years old, and it's still the world's largest dome of unreinforced concrete.
 
 But there's a price. To make cement, the powder that holds concrete together, you have to heat limestone to about 1,450 degrees. The stone releases CO₂, and so does the fire. Cement alone is responsible for around eight per cent of the world's CO₂ emissions. That's more than twice as much as flying.
 
@@ -940,7 +940,7 @@ S The writer thinks that we should stop using concrete completely. | False || =<
 ? What does the writer do in the first paragraph? | makes the reader look at something familiar in a new way | gives a definition of CO₂ | tells a story about Rome | criticises the reader || ="Look around you" involves the reader directly.
 ? What is the point of the last sentence? | The biggest problems aren't always the ones we talk about. | Kitchens are more dangerous than planes. | We should fly more. | Floors should be made of wood. || =It is a humorous way of saying that concrete deserves attention, too.
 # Space or Schools?
-**"Look up," says Imani Brandt.** Every time a rocket is launched, somebody asks why we don't spend the money on schools instead. I understand the question, but it's built on a false choice. The American space agency gets less than half a per cent of the federal budget. Weather satellites save thousands of lives each year. The sensors in your phone's camera were developed at a space laboratory. When we solve impossible problems up there, we get better at solving them down here.
+**"Look up," says Imani Brandt.** Every time a rocket is launched, somebody asks why we don't spend the money on schools instead. I understand the question, but it's built on a false choice. The American space agency gets less than half a per cent of the federal budget. Weather satellites save thousands of lives each year. The kind of sensor in your phone's camera was developed at a space laboratory. When we solve impossible problems up there, we get better at solving them down here.
 
 **"Look down," says Rafael Quist.** I love the stars. But let's be honest about who gets to touch them. Today, rich men race each other to the edge of space for a few minutes without gravity. Meanwhile, about two billion people lack safe drinking water. Brandt mentions the camera in my phone. Fine. But we could have developed it without going to the moon. If invention is the goal, why not aim directly at the problems that hurt people the most?
 ? What does Imani mean by "a false choice"? | We don't have to choose between the two. | People choose the wrong rocket. | Schools are too expensive. | The question is a lie told by politicians. || =She thinks that we can afford both.
@@ -968,7 +968,7 @@ Appeals to trust | As a doctor with 20 years' experience, … ; I grew up here, 
 lesing({ id: "e10-artikler", kap: "Lese", navn: "Arguments and hidden agendas", ikon: "Arg", om: "Vurder argumenter, tall og hensikten bak en tekst.",
   forklar: () => [
     { t: "En avsender kan overbevise deg på tre måter. Gode tekster bruker alle, men passer på at **fakta** bærer.", f: bokser([["Logos", "Fakta og logikk: <The numbers have doubled.>", "bla"], ["Pathos", "Følelser: <Imagine your own child …>", "rod"], ["Ethos", "Tillit: <As a doctor, I …>", "gronn"]]) },
-    { t: "Tall kan være sanne og likevel villede. Se på **gjennomsnitt** og **median**:", f: tab([["Ni familier", "Én familie", "Gjennomsnitt", "Median"], ["300 000 kr", "10 mill. kr", "1 270 000 kr", "300 000 kr"]]) },
+    { t: "Tall kan være sanne og likevel villede. Se på **gjennomsnitt** og **median**:", f: tab([["Landsbyen", "Kroner i året"], ["Ni familier", "300 000 hver"], ["Én familie", "10 millioner"], ["Gjennomsnitt", "1 270 000"], ["Median", "300 000"]]) },
     { t: "Er teksten **reklame i forkledning**? Let etter: <in cooperation with, sponsored, the offer ends on Sunday>.", f: arket("<94 per cent would recommend it!*>\n\n<*The survey was answered by 17 customers who had already received a free pillow.>") },
     { t: "Når du svarer på et argument, ta det **sterkeste** motargumentet, ikke det svakeste. Da vinner du folk som er uenige med deg." }
   ] }, ART10, [ARG.par(4), ARGG.sorter(2, 3), ARG.b, ARGG.sorter(3, 2)]);
@@ -1010,7 +1010,7 @@ Secondary source | a history textbook ; a biography ; a documentary made later ;
 ferd({ id: "e10-kilder", kap: "Skrive", navn: "Using sources in a text", ikon: "Ref", om: "Sitere, skrive med egne ord, oppgi kilder og vurdere dem.",
   forklar: () => [
     { t: "Du kan bruke en kilde på tre måter. **Alle** må ha kildehenvisning.", f: tab([["Måte", "Slik gjør du"], ["<quote>", "Nøyaktig de samme ordene i anførselstegn"], ["<paraphrase>", "Samme innhold med egne ord"], ["<summary>", "Bare hovedpoenget, mye kortere"]]) },
-    { t: "La aldri et sitat stå alene. Si hvem som sier det, og forklar hva det viser.", f: arket("<Lee (2020) calls the city **\"a machine that never sleeps\"**. The image makes the city sound powerful, but also cold.>") },
+    { t: "La aldri et sitat stå alene. Si hvem som sier det, og forklar hva det viser.", f: arket("<Lee (2020) calls the city \"a machine that never sleeps\". The image makes the city sound powerful, but also cold.>") },
     { t: "En parafrase må være både **din egen** og **sann**.", f: feilrett([["Few pupils had read the book. (Kilden sa: few **admitted** …)", "Not many pupils confessed that they had skipped it."]]) },
     { t: "Pass på forskjellen mellom **sammenheng** og **årsak**. At to ting skjer samtidig, betyr ikke at den ene fører til den andre.", f: linjer([[["breakfast", "bla"], "?→", ["better marks", "gronn"]], [["enough sleep", "oransje", "kanskje årsaken til begge"], "→", ["breakfast + better marks", "gronn"]]]) }
   ], oppgave: grader([[av(KIL10), KILT.sorter(2, 3), PARV10, av(KIL10)], [av(KIL10), KILT.sorter(2, 4), PARV10, av(KIL10)], [av(KIL10), KILT.hvilke, PARV10, av(KIL10)], [av(KIL10), PARV10, av(KIL10), KILT.sorter(2, 5)], [av(KIL10), PARV10, av(KIL10), KILT.hvilke]]), unike: 18 });
@@ -1040,11 +1040,11 @@ about = regarding
 more = further
 enough = sufficient
 make sure = ensure
-find out = establish
+find out = determine
 think about = consider
 but = however
 so = therefore`), { par: ["", "<Match the everyday word with the formal one.>"], a: ["", "<Which everyday word means the same?>"], b: ["", "<Which formal word means the same?>"] }, "De formelle ordene er ofte lengre og likner på fransk eller latin.");
-const FORMT = spm(`R Put the job application in order. | Dear Ms Whitlock, / I am writing to apply for the position of summer assistant at the city library. / I have spent two years as a volunteer in our school library, where I learned to help younger readers. / I am patient and well organised, and I speak English, Norwegian and some Urdu. / I would be happy to tell you more in an interview. / Yours sincerely, / Imran Solli || Hvorfor du skriver, erfaring, egenskaper, og hva du ønsker skal skje videre.
+const FORMT = spm(`R Put the job application in order. | Dear Ms Whitlock, / I am writing to apply for the position of summer assistant at the city library. / I have spent two years as a volunteer in our school library, where I learned to help younger readers. / This work has made me patient and well organised, and I have learned to speak to all kinds of people. / I would be happy to tell you more in an interview. / Yours sincerely, / Imran Solli || Hvorfor du skriver, erfaring, egenskaper, og hva du ønsker skal skje videre.
 R Put the letter to the council in order. | Dear Councillor Grant, / I am writing on behalf of the pupils at Fjellvik School about the crossing on Main Street. / In the past year, there have been three accidents there. / We would therefore like to ask the council to put up traffic lights. / We would be glad to meet you and show you the problem. / Yours sincerely, / Maja Lie || Hvem du representerer, problemet med fakta, ønsket, og et tilbud om møte.
 ? You don't know the name of the person you're writing to. How do you begin and end? | Dear Sir or Madam, … Yours faithfully, | Hi there! … Bye, | Dear friend, … Love, | To you, … Yours sincerely, || I britisk engelsk: ukjent navn gir <Yours faithfully>. Kjent navn gir <Yours sincerely>.
 ? Which subject line is best for a formal email? | Application for summer job, ref. 2041 | hi!!! | Important | Question about something || Mottakeren skal skjønne hva det gjelder uten å åpne e-posten.
@@ -1056,7 +1056,7 @@ M Tap the sentence that is too formal for a message to a friend. | Hey, are you 
 F Which phrases belong in a formal letter? | I look forward to hearing from you. ; I would be grateful if … ; With reference to your letter of 4 May, … | See ya! ; What's up with …? || Faste høflige vendinger.
 C Where in the letter do these belong? | Opening: I am writing to … ; With reference to your letter, … ; In response to your advertisement, … / Closing: I look forward to your reply. ; Thank you for your time. ; Please do not hesitate to contact me. || Åpningen sier hvorfor du skriver, og avslutningen peker framover.
 G Complete the application. | I would like to [apply for|seek on|apply to get] the position as a guide. I have [experience in|experienced of|experiences with to] working with children, and I consider [myself|me|I] to be responsible. I am [able to|able|can] work evenings. Please find my CV [attached|attaching|attach]. || <Apply for>, <experience in>, <consider myself>, <able to>, <attached>.
-G Complete the reply. | [Thank you|Thanks a lot|Thank] for your application. [Unfortunately|Sadly for you|Sorry], the position has already been [filled|full|filling]. We will [keep|hold on|take] your details and contact you [should|would|shall] another position become available. || <The position has been filled> = stillingen er besatt. <Should another position become available> = hvis en ny blir ledig (formelt).`);
+G Complete the reply. | [Thank you|Thanks a lot|Thank] for your application. [Unfortunately|Sadly for you|Sorry], the position has already been [filled|full|filling]. We will [keep|hold on|stay] your details and contact you [should|would|shall] another position become available. || <The position has been filled> = stillingen er besatt. <Should another position become available> = hvis en ny blir ledig (formelt).`);
 ferd({ id: "e10-formelt", kap: "Skrive", navn: "Letters that get results", ikon: "Dear", om: "Søknader, formelle brev og riktig register.",
   forklar: () => [
     { t: "**Register** er hvor formelt språket er. Det må passe til mottakeren.", f: spalter([["Uformelt", "oransje", ["<Hi! Can you help me?>", "<Thanks a bunch!>", "<See you!>"]], ["Formelt", "bla", ["<I would be grateful for your assistance.>", "<Thank you for your time.>", "<Yours sincerely,>"]]]) },
@@ -1083,7 +1083,7 @@ const ESS = spm(`? What is the main job of an introduction? | to present the top
 ? What should each paragraph in the body have? | one main idea | five main ideas | only one sentence | a new font || =One idea per paragraph makes the text easy to follow.
 ? What should the conclusion **not** contain? | a completely new argument | a short summary | a final thought | your main point in new words || =New arguments belong in the body, where you can explain them.
 ? What does the PEEL model stand for? | Point, Evidence, Explanation, Link | Paper, Essay, Ending, Letter | Plan, Edit, Erase, Leave | Point, Example, End, Laugh || =It helps you to build strong paragraphs.
-? Which is the best "hook" for an essay about sleep? | Last night, half of my class slept less than you did. | Sleep is important. | In this essay I will write about sleep. | Webster's Dictionary defines sleep as … || =A surprising statement makes the reader curious.
+? Which is the best "hook" for an essay about sleep? | Last night, half of my class slept less than you did. | Sleep is important. | In this essay I will write about sleep. | The dictionary defines sleep as … || =A surprising statement makes the reader curious.
 ? Which sentence is a good topic sentence? | One reason why free buses would help is that more young people could take part in activities. | Buses are often red. | I took the bus yesterday. | Another thing. || =It says what the paragraph will be about, and connects to the thesis.
 ? Why should you mention arguments against your own view? | It shows that you have thought it through, and lets you answer them. | It makes the text longer. | It confuses the reader. | You have to change your mind. || =A strong text doesn't hide the other side.
 ? Which concluding sentence is strongest? | If we want people to leave their cars at home, the bus must be the easiest choice, not the last one. | That's all I had to say. | As I have said, buses are good. | Thank you for reading my essay. || =It sums up the argument in a new and memorable way.
@@ -1104,33 +1104,33 @@ ferd({ id: "e10-essay", kap: "Skrive", navn: "Build an essay", ikon: "¶", om: "
     { t: "Bygg avsnittene etter **PEEL**:", f: bokser([["Point", "Hovedideen i avsnittet.", "bla"], ["Evidence", "Et tall, et sitat eller et eksempel.", "oransje"], ["Explanation", "Hva viser beviset?", "gronn"], ["Link", "Knytt det til tesen.", "lilla"]]) },
     { t: "Hele teksten har en form som et timeglass: bredt først, smalt i midten, bredt til slutt.", f: linjer([[["Introduction", "bla", "tema → tese"]], [["Body", "oransje", "ett poeng per avsnitt"]], [["Conclusion", "gronn", "tese → hva betyr det?"]]]) },
     { t: "**Bindeord** er skiltene leseren følger. Velg det som passer til meningen, ikke bare det som høres fint ut.", f: tab([["Du vil …", "Bruk"], ["legge til", "<furthermore, in addition>"], ["si noe motsatt", "<however, on the other hand>"], ["vise følgen", "<therefore, as a result>"]]) }
-  ], oppgave: grader([[teseV, BIND.sorter(2, 3), av(ESS), av(ESS)], [teseV, BIND.sorter(3, 2), av(ESS), av(ESS)], [teseV, BIND.sorter(4, 2), av(ESS), BIND.hvilke, av(ESS)], [teseV, BIND.sorter(5, 2), av(ESS), av(ESS)], [teseV, BIND.hvilke, av(ESS), av(ESS)]]), unike: 18 });
+  ], oppgave: grader([[teseV, BIND.sorter(2, 3), av(ESS), av(ESS)], [teseV, BIND.sorter(3, 2), av(ESS), av(ESS)], [teseV, BIND.sorter(4, 2), av(ESS), BIND.hvilke, av(ESS)], [teseV, BIND.sorter(4, 2), av(ESS), av(ESS)], [teseV, BIND.hvilke, av(ESS), av(ESS)]]), unike: 18 });
 
 const RETT10 = bank(`The number of accidents [has|have|are] fallen. | samsvar
 Everybody [knows|know|are knowing] the answer. | samsvar
 [Their|There|They're] house is near the station. | homo
 I have lived here [since|for|from] 2015. | siden
 She gave me some good [advice|advices|an advice]. | utell
-The news [is|are|were] on at nine. | utell
-He plays the guitar very [well|good|nice]. | adv
+The news [is|are|were] on at nine. | utell | = was
+He plays the guitar very [well|good|nice]. | adv | = nicely
 I'm [interested in|interested of|interested for] history. | prep
-There [were|was|is] too many people in the room. | samsvar
+There [were|was|is] too many people in the room. | samsvar | = are
 She is one of my best [friends|friend|friend's]. | flertall
-I [learned|learned me|teached me] to swim when I was five. | norsk
-We had [a lot of fun|much funny|a lot of funny]. | norsk
-He [became ill|got sick of|was becoming ill] and had to go home. | norsk
-It [depends on|depends of|comes on] the weather. | prep
-[What is it called|How is it called|What heats it] in English? | norsk
-I [felt|felt me|was feeling me] tired. | norsk
-They [have|has|are having] a point. | samsvar
-I would [rather|better|more like] stay at home. | norsk
-The pupils were told to [raise|rise|arise] their hands. | par
-She [lay|laid|lied] on the sofa all day yesterday. | par
-You can [borrow|lend|loan from] my bike if you like. | par
-He was [accused of|accused for|blamed of] stealing. | prep
+I [learned|learned me|teached me] to swim when I was five. | norsk | = learnt / taught myself / was taught
+We had [a lot of fun|much funny|a lot of funny]. | norsk | = much fun / lots of fun / great fun / fun / so much fun
+He [became ill|got sick of|became illness] and had to go home. | norsk | = got ill / got sick / fell ill / became sick / was ill / was sick
+It [depends on|depends of|comes on] the weather. | prep | = depends upon
+[What is it called|How is it called|What heats it] in English? | norsk | = What's it called
+I [felt|felt me|was feeling me] tired. | norsk | = was feeling / was
+They [have|has|are having] a point. | samsvar | = had
+I would [rather|better|more like] stay at home. | norsk | = prefer to / like to
+The pupils were told to [raise|rise|arise] their hands. | par | = put up
+She [lay|laid|lied] on the sofa all day yesterday. | par | = was lying
+You can [borrow|lend|loan from] my bike if you like. | par | = use / take
+He was [accused of|accused for|blamed of] stealing. | prep | = blamed for
 [Fewer|Less|Lesser] people read newspapers today. | mengde
 I'm used to [working|work|worked] under pressure. | ing
-[Despite|In spite|Although] her fear, she jumped. | bind
+[Despite|In spite|Although] her fear, she jumped. | bind | = In spite of
 The film, [which|who|what] won three awards, was made in Ghana. | rel`, {
   samsvar: "Finn det egentlige subjektet: entall eller flertall?", homo: "<Their> = deres, <there> = der, <they're> = they are.", siden: "<Since> + tidspunkt, <for> + tidsrom.", utell: "<Advice, news, information> kan ikke telles: aldri <an>, aldri flertalls-s, og verbet står i entall.", adv: "<Well> beskriver hvordan noe gjøres.", prep: "Preposisjonen må læres sammen med ordet: <interested in, depend on, accused of>.", flertall: "<One of my> + flertall.", norsk: "Dette er direkte oversatt fra norsk. Engelsk sier det annerledes.", par: "<Raise> noe, <rise> selv. <Lay> er fortid av <lie> (ligge). <Borrow> = låne av, <lend> = låne bort.", mengde: "<Fewer> om det som kan telles.", ing: "Etter <used to> i betydningen «vant til» kommer <-ing>.", bind: "<Despite> + substantiv. <In spite> må ha <of>.", rel: "<Which> om ting, <who> om personer. Aldri <what>." }, "Les langsomt. Er det et ord du har oversatt rett fra norsk?");
 const REV = spm(`? Which revision improves this most? "The man was angry. He went out of the room." | The man stormed out of the room. | The man was very angry. He went out of the room. | The angry man was angry and went out. | The man he went out of the room angry. || =One precise verb replaces a whole sentence.
@@ -1158,7 +1158,7 @@ ferd({ id: "e10-rett", kap: "Skrive", navn: "Edit like an editor", ikon: "✓✗
 
 const FRI10 = frisk(`Describe a person you admire without saying that you admire them. Let the reader understand it. | 80 | I have shown what the person does and says ; I have used at least one concrete scene ; I have not written "I admire" | My neighbour Edda is eighty-one. Every morning at six I hear her bucket. She washes the stairs, all four floors, although nobody has asked her to. Last winter, when the man on the second floor broke his leg, there was a pot of soup outside his door each day at noon. No note. When I asked if it was from her, she looked at me as if I had accused her of something. "Soup?" she said. "I can't cook." Her kitchen window was full of steam.
 Write a formal letter to your council or school. Ask for something you think is needed. | 100 | I explain why I'm writing in the first paragraph ; I give at least two reasons with facts or examples ; I say clearly what I want to happen ; I use formal phrases and no contractions | Dear Councillor Grant, I am writing to ask the council to consider keeping the swimming pool open on Saturdays. At present, it closes at three o'clock on Fridays and does not open again until Monday. This means that many families who work during the week never have the chance to use it. In addition, all children in our town are expected to learn to swim, and lessons at school are often not enough. I understand that longer opening hours cost money. However, volunteers from the swimming club have offered to help. I would be grateful if you could discuss this at your next meeting. Yours sincerely, Tuva Moen
-Write about a text you have read this year (a story, a poem or a novel). What is it really about? | 120 | I have named the title and the author ; I have a clear interpretation ; I have used at least one quote or example from the text ; I explain what the example shows | "A Poison Tree" by William Blake seems to be about a garden, but it is really about what happens to anger when we hide it. In the first stanza, the speaker compares two situations. When he tells his friend about his anger, it ends. When he keeps quiet to his enemy, it grows. From then on, the anger is described as a plant that he "watered" with "fears" and "tears". The verb is important, because watering is something you do on purpose. He takes care of his hatred. In the end, the enemy lies dead under the tree, and the speaker is "glad". I think this is the most frightening word in the poem, because it shows that the poison has changed him, too.
+Write about a text you have read this year (a story, a poem or a novel). What is it really about? | 120 | I have named the title and the author ; I have a clear interpretation ; I have used at least one quote or example from the text ; I explain what the example shows | "A Poison Tree" by William Blake seems to be about a garden, but it is really about what happens to anger when we hide it. In the first stanza, the speaker compares two situations. When he tells his friend about his anger, it ends. When he keeps quiet to his enemy, it grows. From then on, the anger is described as a plant that he "watered" with his "tears". The verb is important, because watering is something you do on purpose. He takes care of his hatred. In the end, the enemy lies dead under the tree, and the speaker is "glad". I think this is the most frightening word in the poem, because it shows that the poison has changed him, too.
 "Social media makes us lonelier." Do you agree? Discuss. | 150 | I have a thesis statement ; I look at the question from more than one side ; Each paragraph has one main idea with an example ; I use linking words ; My conclusion does more than repeat | It is Friday night, and four friends are sitting on the same sofa, each looking at a screen. Are they together or alone? In my view, social media doesn't make us lonely in itself, but it makes it easier not to notice that we are. On the one hand, there is no doubt that it connects people. My cousin moved to Canada last year, and we talk more often now than when she lived in the next street. For young people who feel different from everyone around them, finding others online can be a relief. On the other hand, much of what we do there isn't talking. We scroll through other people's best moments and compare them with our own ordinary ones. In addition, a "like" takes one second, whereas a real conversation takes time and courage. All in all, it depends on how we use it. A message that says "Are you home? I'm coming over" is also social media. Perhaps that is the test: does it lead to a door being opened, or only to another screen?
 Write a short story that begins with this sentence: <The key fitted, although it was the wrong house.> | 150 | The story has a turning point ; I show feelings through actions and dialogue ; I have varied the sentences ; The ending gives the reader something to think about | The key fitted, although it was the wrong house. I stood in the hall for a while before I understood why it smelled of cinnamon. Ours smells of dog. "Is that you?" called a voice from the kitchen. It was an old voice, full of hope. I should have said no. I should have closed the door quietly and gone up one more flight of stairs. "Yes," I said. "You're late. The buns are getting cold." She came out with flour on her sleeves. When she saw me, she stopped. We looked at each other for a long time. Then she glanced at the clock, and at the photo next to it, of a boy in a uniform. "You're not him," she said. "No." "No," she repeated, and wiped her hands on her apron. "He's been gone for thirty years. I just like to ask." She turned towards the kitchen. "Well, don't just stand there. They really are getting cold." I have my own key now. It has always been my own key. But on Thursdays I use it one floor too early.
 Write a speech for your last day at school. | 130 | I speak directly to the audience ; I mix humour with something serious ; I have used repetition or the rule of three ; I have an ending that people will remember | Dear teachers, parents and fellow survivors, ten years ago we came in through that door with bags that were bigger than we were. We couldn't read. We couldn't tie our shoes. One of us, and I won't mention names, Henrik, believed that the head teacher lived in the cupboard. Since then we've learned a few things. We've learned that Pythagoras was right, that Mr Lunde can hear chewing gum through a wall, and that friendship is harder than maths. We've had good days, bad days and days with fish for lunch. Some of us have lost someone. Some of us have found someone. And here we are. In August, we'll go to different schools, and people will ask where we come from. I hope we say it proudly. We come from here. We come from the last row, the broken window and the good bench. Thank you for carrying our bags until we could carry them ourselves.`);
@@ -1177,4 +1177,296 @@ ferd({ id: "e10-skrive", kap: "Skrive", navn: "Longer texts", ikon: "Txt", om: "
     { t: "Vis, ikke fortell. La leseren trekke slutningen selv.", f: feilrett([["Edda is a very kind person.", "There was a pot of soup outside his door each day at noon. No note."]]) },
     { t: "Knytt slutten til begynnelsen. Et bilde eller et ord som kommer igjen, gir teksten en ramme.", f: linjer([["Start:", ["bags that were bigger than we were", "bla"]], ["End:", ["carrying our bags until we could carry them ourselves", "gronn"]]]) }
   ], oppgave: grader([[FRI10, STR10.par(4), av(REV), av(ESS), FORMQ10.velg], [FRI10, STR10.par(4), av(REV), teseV, FORMQ10.velg], [FRI10, STR10.b, av(REV), av(ESS), FORMQ10.bygg], [FRI10, STR10.par(5), av(REV), teseV, FORMQ10.bygg], [FRI10, STR10.a, av(REV), av(ESS), FORMQ10.bygg]]) });
+
+/* ============================================================ ENGELSK I VERDEN ============================================================ */
+const VSP = spm(`? About how many people speak English as their first language? | just under 400 million | about 1.5 billion | about 40 million | about 4 billion || =If you add everyone who has learned it, the total is about 1.5 billion. Most English speakers have another first language.
+? What is a "lingua franca"? | a language people use when they don't share a first language | a language that nobody speaks any more | a French dialect | a secret language || =A Norwegian and a Korean who speak English together are using it as a lingua franca.
+? Why did English spread to so many continents from the 1600s on? | Britain built an empire with colonies and trade. | English is easier than other languages. | Everybody liked the food. | The Vikings brought it. || =Language follows power, trade and settlement, not grammar.
+? Why did English continue to grow after the British Empire was gone? | The USA was strong in business, film, music and technology. | A law was passed. | Other languages died out. | Britain won a football cup. || =In the 20th century, American culture and technology took over as the engine.
+? Why do pilots and air traffic controllers from different countries use English? | They need one shared language for safety. | All pilots are British. | Planes only understand English. | It is shorter. || =Internationally, aviation has agreed on English to avoid misunderstandings.
+? What is meant by "domain loss"? | A language is no longer used in certain areas, such as science. | A country loses land. | A website disappears. | People forget how to spell. || =If all research is written in English, Norwegian may lack words for new ideas.
+? What is Singlish? | a variety of English spoken in Singapore | English sung by a choir | a language game | English for single people || =It mixes English with words and grammar from Malay, Chinese languages and Tamil.
+? A Norwegian company makes English its working language. What is a possible disadvantage? | Some employees may not dare to say what they really mean. | Foreign colleagues can take part. | Reports can be read abroad. | It is easier to hire people. || =It's harder to discuss, joke and disagree in a second language.
+? Why do many Norwegians understand English well? | They hear it a lot, for example through films with subtitles instead of dubbing. | It is an official language in Norway. | All Norwegians have lived in England. | Norwegian comes from English. || =The languages are also related, and children start learning English in first grade.
+? Which statement is most precise? | English is an official language in many African countries, but often a second language. | Everyone in Africa speaks English. | Nobody in Africa speaks English at home. | Africa is an English-speaking country. || =Africa has more than fifty countries and perhaps two thousand languages.
+? Some people in Norway warn against using English in adverts and shop names. What is the main worry? | that Norwegian may be used less in public life | that English is ugly | that adverts are too long | that nobody understands English || =A language stays alive when it is used everywhere: in shops, schools, research and games.
+? Which words has English borrowed from Norwegian? | fjord and ski | pizza and piano | kindergarten and hamster | shampoo and pyjamas || =Pizza and piano are Italian, kindergarten and hamster German, and shampoo and pyjamas come from India.
+? What is code-switching? | changing between languages or styles in the same conversation | writing computer programs | changing your password | learning a new alphabet || =Many bilingual people do it all the time, often without noticing.
+S Most conversations in English today take place between native speakers only. | False || =Non-native speakers outnumber native speakers by about three to one.
+S English has no official language academy that decides what is correct. | True || =French has the Académie française. In English, dictionaries describe how people actually use the language.
+F What are advantages of a shared world language? | easier travel and trade ; researchers can work together ; people can make friends across borders | small languages get more speakers ; nobody has to learn anything || =But there is a price: those who don't speak it well may be left out.
+F What can make it unfair that English is a world language? | Native speakers get an advantage for free. ; Small languages may be used less. ; People without schooling are shut out. | English has short words. ; It is used in songs. || =Power and language are closely connected.
+R Put the events in the history of English in order. | Angles and Saxons come to Britain. / Vikings settle in the north and east of England. / The Normans conquer England. / The first permanent English colony in America is founded. / The internet spreads English further. || =From around 450, from the 800s, 1066, 1607 and the 1990s.
+G Complete the text. | English is used in Norwegian [business|busyness|busy], research and gaming. Some people [fear|afraid|scare] that Norwegian will lose [ground|floor|earth]. Others [point out|point at to|show out] that Norwegians have [borrowed|lent|loaned out] words for a thousand years without losing their language. || <Lose ground> = miste terreng, <borrow> = låne av noen.`);
+const VSG = GR(gruppebank(`English is the first language of most people | Ireland ; Australia ; New Zealand ; the USA ; the United Kingdom ; Barbados || Majoriteten vokser opp med engelsk eller en engelskbasert kreol.
+English is official, but most people have another first language | India ; Nigeria ; Kenya ; Uganda ; Ghana ; the Philippines || Engelsk brukes i skole, styring og mellom folkegrupper.
+English is a foreign language | Norway ; Japan ; Brazil ; Italy ; Vietnam ; Poland ; Denmark || Man lærer det på skolen og bruker det internasjonalt.`), { sorter: ["", "<What role does English have in these countries? Sort.>"], hvilke: ["", "<Which countries belong to this group: '#'?>"] }, "Var landet en britisk eller amerikansk koloni? Hva snakker folk hjemme?");
+const VSO = PAR(parbank(`dugnad = voluntary work done together by a community || Finnes ikke som ett ord på engelsk.
+døgn = a period of 24 hours, day and night || Engelsk må bruke flere ord.
+pålegg = whatever you put on a slice of bread || Et kjent eksempel på et ord uten makker.
+harry = tacky or lacking in style || Slang, etter et vanlig fornavn.
+skjerpings! = come on, pull yourself together! || Oppfordringen må skrives om.
+kveldsmat = a light meal in the evening || <Supper> kan likne, men er mange steder det samme som middag.
+friluftsliv = spending time in nature for pleasure || Noen bruker nå det norske ordet også på engelsk.
+overmorgen = the day after tomorrow || Engelsk hadde ordet <overmorrow>, men det gikk ut av bruk.`), { par: ["", "<Match the Norwegian word with the best explanation in English.>"], a: ["", "<Which Norwegian word is explained here?>"], b: ["", "<How would you explain this Norwegian word in English?>"] }, "Hva ville du sagt til en som aldri har vært i Norge?", "a");
+const VST = tekster(`# The Meeting
+There are six of us around the table: two Norwegians, a Finn, a Brazilian, a Pole, and Greg.
+
+Greg is from Leeds. He's nice. He talks fast, and he says things like "Let's not boil the ocean" and "It's not exactly rocket science, is it?" Everyone nods. Under the table, Aino is looking up "boil the ocean" on her phone.
+
+Then Greg's train is cancelled, and one Tuesday we have the meeting without him.
+
+Something odd happens. Rafael, who normally says four words, talks for ten minutes. Marta interrupts him. Aino makes a joke, and we laugh, and nobody has to explain it. Our grammar is terrible. We finish twenty minutes early.
+
+"We should do this more often," says Rafael.
+
+The next week Greg is back. "Did I miss anything?" he asks.
+
+We look at each other. Somebody has to tell him that the problem in our English meetings is the one who speaks it best.
+? Why does Aino look at her phone under the table? | She doesn't know an expression. | She is bored. | She is waiting for a message. | She is ordering a train ticket. || =She is looking up <boil the ocean>.
+? What was different about the meeting without Greg? | Everybody took part more freely. | Nobody came. | They spoke Norwegian. | It lasted longer. || =Rafael talked, Marta interrupted and Aino joked.
+? What does "Let's not boil the ocean" probably mean? | Let's not try to do something impossibly big. | Let's not go swimming. | Let's not make tea. | Let's not travel by ship. || =Boiling the ocean would take for ever.
+? Why is it Greg who is hard to understand? | He uses speed and idioms that only native speakers know. | He speaks bad English. | He speaks too quietly. | He has a foreign accent. || =International English works best when it is clear and simple.
+? What is ironic about the last sentence? | The best speaker causes the communication problem. | Greg isn't from Leeds. | Nobody speaks English. | They like Greg. || =We expect the opposite.
+? What advice could you give Greg? | Speak more slowly, avoid idioms and check that people are with you. | Learn Norwegian first. | Stop coming to meetings. | Speak louder. || =Good communication is the speaker's responsibility, too.
+# Is English Eating Norwegian?
+**Yes,** says *Solveig Aune.* My nephew plays, studies and dreams in English. When he wants to explain what he does at university, he has no Norwegian words for it. That's how a language dies: not with a bang, but because it slowly moves out of one room after another. First the laboratory. Then the office. In the end, only the kitchen is left.
+
+**No,** says *Bashir Holm.* Norwegian has eaten other languages for a thousand years, and it's in good health. We took thousands of words from German in the Middle Ages, and nobody calls *betale* or *arbeide* a threat today. Children have never written as much Norwegian as they do now, in messages, every single day. Yes, they say "random" and "cringe". Their grandparents said "all right" and "drops". Languages don't break when they bend.
+? What is Solveig's nephew missing? | Norwegian words for his subject | friends | an English dictionary | a kitchen || =<He has no Norwegian words for it.>
+? What do the "rooms" stand for? | areas of life where a language is used | rooms in a house | schools | different countries || =The laboratory, the office and the kitchen: science, work and home. This is what's called domain loss.
+? What does Bashir say about German? | Norwegian borrowed many words without being destroyed. | It is a dangerous language. | It is eating Norwegian today. | Nobody understands it. || =He uses history as an argument.
+? "Languages don't break when they bend." What does he mean? | A language can change and still be strong. | Languages are made of wood. | Grammar is important. | Young people break the rules. || =Flexibility is a strength.
+? What kind of argument does Solveig start with? | a personal example | statistics | a law | a quote from an expert || =She talks about her nephew. An example is vivid, but one person proves little.
+? What would strengthen Bashir's claim that children write more than ever? | research that compares how much children wrote before and now | another joke | a longer list of slang words | a German dictionary || =As it stands, we only have his word for it.
+# Niner
+On an aeroplane radio, the number nine isn't called *nine*. It's called *niner*.
+
+Pilots all over the world learn this. Through the noise of an engine, *nine* can sound like *five*. In German, it sounds just like *nein*, which means "no". Nobody wants a misunderstanding at 900 kilometres an hour, so somebody added a syllable. In the same way, *three* has become *tree*, because so many people find the *th* sound difficult.
+
+This is English, but it doesn't belong to the English. It has been built so that a pilot from Brazil and an air traffic controller in Poland can understand each other the first time. As far as possible, every word has only one meaning. Jokes, idioms and long, polite sentences are left at home.
+
+Pilots from London have to learn it, too. If one of them mumbles, "Sorry, would you mind repeating that last bit?", then the native speaker is the problem. The correct phrase is *Say again*.
+
+Perhaps the rest of us could learn something here. When did you last check that people had understood you?
+? How do pilots say the number nine? | niner | nein | nina | fine || =<It's called niner.>
+? Why can "nine" cause problems on the radio? | It can be confused with other words. | It takes too long to say. | It is a rude word in German. | It brings bad luck. || =It can sound like <five>, or like the German word for "no".
+? Why has "three" become "tree"? | Many people find the th sound difficult. | Pilots care about nature. | It is the old spelling. | There are three people on the radio. || =Most languages don't have this sound.
+? What is left out of this kind of English? | jokes and idioms | numbers | the names of cities | short words || =<Jokes, idioms and long, polite sentences are left at home.>
+? What does "it doesn't belong to the English" mean? | It is a tool that people from many countries share. | It is forbidden in England. | It isn't a real language. | The English have sold it. || =It has been made for a Brazilian and a Pole just as much as for somebody from London.
+? Why can the native speaker be "the problem"? | They may use long phrases that others don't understand. | They don't know the numbers. | They aren't allowed to fly. | They speak too slowly. || =Being fluent isn't the same as being easy to understand.
+? What does the writer want the reader to do? | think about whether others understand us | become a pilot | learn German numbers | stop being polite || =The last question is aimed at you, not at pilots.`);
+const vsT = l => (r, n) => { const x = r.av(l); return { passasje: { tittel: x.tittel, tekst: x.x, ...EN }, deler: velgSp(r, x.q, n, 3) }; };
+ferd({ id: "e10-verdensspraak", kap: "Engelsk i verden", navn: "English as a world language", ikon: "Eng", om: "Hvorfor engelsk brukes overalt, og hva det betyr for norsk og andre språk.",
+  forklar: () => [
+    { t: "De fleste som snakker engelsk, har et **annet** morsmål. Tallene er omtrentlige.", f: tab([["Speakers", "Number"], ["<English as a first language>", "nesten 400 millioner"], ["<English as an additional language>", "over 1 milliard"]]) },
+    { t: "Engelsk ble ikke verdensspråk fordi det er lett, men på grunn av **makt og handel**.", f: tidslinje([[12, "colonies and trade", "oransje", "over"], [46, "American business and film", "bla", "under"], [78, "the internet", "gronn", "over"]], { naa: 92 }) },
+    { t: "Et felles språk åpner dører, men kan også stenge noen ute og fortrenge mindre språk.", f: spalter([["Fordeler", "gronn", ["Reise og handel", "Forskning", "Vennskap"]], ["Ulemper", "rod", ["Ulik makt", "<domain loss>", "Misforståelser"]]]) },
+    { t: "Snakker du engelsk med folk fra mange land? Snakk tydelig, unngå idiomer, og sjekk at alle er med." }
+  ], oppgave: grader([[av(VSP), VSG.sorter(2, 3), VSO.par(3), vsT(VST)], [av(VSP), VSG.sorter(3, 2), VSO.b, vsT(VST)], [av(VSP), VSG.hvilke, VSO.par(4), vsT(VST)], [av(VSP), VSG.sorter(3, 3), VSO.a, vsT(VST)], [av(VSP), av(VSP), VSG.hvilke, vsT(VST), VSO.par(5)]]), unike: 18 });
+
+const UR10 = PAR(parbank(`Nunavut = a large territory in Canada where most people are Inuit || Opprettet i 1999. Navnet betyr «vårt land».
+the Mabo case = the court case that recognised that Aboriginal and Torres Strait Islander people owned land before the British came || Avgjort i Australias høyesterett i 1992.
+ILO Convention 169 = an international agreement on the rights of Indigenous peoples || Norge var det første landet som sluttet seg til den, i 1990.
+residential schools = boarding schools in Canada that tried to remove Indigenous children's language and culture || Den siste ble stengt på 1990-tallet.
+land acknowledgement = a statement that recognises whose traditional land you are on || Vanlig ved starten av møter i Canada og Australia.
+Matariki = the Māori New Year, a public holiday in New Zealand since 2022 || Feires når stjernehopen Pleiadene vender tilbake på himmelen.
+sovereignty = the right of a people to govern themselves || Selvstyre.
+assimilation = making a minority become like the majority || I Norge kalles politikken overfor samene fornorsking.
+reconciliation = rebuilding trust after injustice || Forsoning.
+sacred site = a place with deep religious meaning || For eksempel Uluru.
+oral tradition = stories and knowledge passed on by word of mouth || Muntlig overlevering.
+elder = an older person who is respected for their knowledge || En viktig rolle i mange urfolkssamfunn.`), { par: ["", "<Match each term with its meaning.>"], a: ["", "<Which term is explained here?>"], b: ["", "<What does this term mean?>"] }, "Let etter land, rettigheter eller tradisjoner i forklaringen.");
+const UR10S = spm(`? What was the aim of assimilation policies? | to make Indigenous people live and speak like the majority | to protect Indigenous languages | to give land back | to teach everyone Sámi || =The policies existed in Norway, Canada, the USA and Australia, among others.
+? In 1992, an Australian court rejected the idea of "terra nullius". What does it mean? | land belonging to nobody | land of the sea | new earth | the king's land || =The British had claimed that Australia belonged to nobody, although people had lived there for 50,000 years or more.
+? What did Australians say no to in a referendum in 2023? | a permanent Indigenous advisory body called "the Voice" | a new flag | a new capital | Indigenous names on maps || =About 60 per cent voted no. The body would have advised parliament on matters concerning Aboriginal and Torres Strait Islander people.
+? What was special about a law in New Zealand from 2017 about the Whanganui River? | The river got the same legal rights as a person. | The river was sold. | Fishing was forbidden for ever. | The river changed its name to Wellington. || =It builds on the Māori view that the river is an ancestor.
+? What did Norway's Supreme Court decide in 2021 in the Fosen case? | The licences for the wind farms violated the rights of reindeer-herding Sámi. | The wind farms were too small. | Reindeer herding had to stop. | The Sámi had to pay for the turbines. || =The court based its decision on an international agreement that protects minorities' right to practise their culture.
+? What do Canadians remember on 30 September? | the children who were sent to residential schools | the first snow | the end of a war | the birthday of the king || =It has been the National Day for Truth and Reconciliation since 2021. Many people wear orange shirts.
+? Which of these uses of Indigenous culture is most respectful? | buying a carving made and signed by an Inuit artist | wearing a holy headdress at a party | selling copies of patterns without asking | using a sacred song in an advert || =Ask: Who made it, who is paid, and what does it mean to them?
+? A textbook says: "The Sámi used to live in tents." What is misleading? | It sounds as if the Sámi only belong to the past. | Nobody has ever lived in tents. | The Sámi never travelled. | It should say "houses". || =Today most Sámi live in ordinary houses, in towns and in the countryside. The verb tense can make a people disappear.
+? Why is it important who tells the story? | Those with power have often written history from their side only. | Good stories must be old. | Only Indigenous people can read them. | All stories are lies. || =Compare: "Cook discovered Australia" and "Cook arrived in Australia".
+S All Sámi people are reindeer herders. | False || =Only a minority work with reindeer. Others are fishermen, teachers, nurses, artists and engineers.
+S Norway was the first country to ratify ILO Convention 169. | True || =It happened in 1990.
+S The last residential schools in Canada closed in the 1890s. | False || =The last ones closed in the 1990s.
+F Which can be steps towards reconciliation? | official apologies ; teaching the whole history in school ; giving land or decision-making back | forgetting the past ; removing road signs in two languages || =Truth comes before reconciliation.
+F What do Sámi, Māori and First Nations histories have in common? | Children were punished for using their language. ; They lost control over land. ; Their languages are being taught again. | They live in the same climate. ; They speak related languages. || =Different peoples, similar experiences.
+M Tap the sentence that is written from the settlers' point of view. | People had lived by the river for thousands of years. / In 1835, the empty land was finally discovered. / Today, about 4,000 people live there. | 1 || =It was neither empty nor undiscovered.
+R Put the events in order. | The Mabo case in Australia / Nunavut is created / The Whanganui River becomes a legal person / Norway's Supreme Court decides the Fosen case || =1992, 1999, 2017 and 2021.
+G Complete the text. | For generations, Indigenous children were [forced|enforced|forged] to attend schools where their languages were [banned|binned|bounded]. In recent years, several governments have [apologised|excused|apologetic] for this. Many people [feel|fill|fell] that words are not enough, and [demand|command|remand] real influence over land and education. || <Force somebody to> = tvinge noen til, <ban> = forby, <apologise for> = be om unnskyldning for, <demand> = kreve.`);
+const URT10 = tekster(`# The River Is a Person
+In March 2017, a river in New Zealand became a person.
+
+The Whanganui flows from the volcanoes in the middle of the North Island all the way to the sea. The Māori who live along it have a saying: *Ko au te awa, ko te awa ko au.* I am the river, and the river is me. For them, it is not a thing that you can own. It is an ancestor.
+
+When the British arrived, they saw something else: a road for steamboats, a source of gravel, and later of electricity. The Māori protested to the authorities from the 1870s on. It became one of the longest legal cases in the history of the country.
+
+The new law gave the river the same rights as a legal person. It means, for instance, that if somebody pollutes the river, the law sees it as harm to the river itself. Two guardians, one chosen by the Māori and one by the state, speak on its behalf.
+
+Does it sound strange? Think again. In most countries, companies have been legal persons for a very long time. They can own things, and they can go to court. Nobody finds that odd. Perhaps the question is not why a river should have rights, but why it took us so long.
+? What happened in March 2017? | The river got the legal rights of a person. | The river dried out. | The river was sold to a company. | The river was discovered. || =<A river in New Zealand became a person.>
+? How do the Māori along the river see it? | as an ancestor | as a road | as a source of money | as a border || =<It is an ancestor.>
+? How did the British see it? | as something to use | as a holy place | as a person | as a danger || =Steamboats, gravel and electricity: a resource.
+O guardians | voktere, verger | gjester | dommere | eiere || De to taler elvens sak.
+? Why are there two guardians? | Both the Māori and the state are represented. | One is for the night. | The river has two ends. | One is in training. || =One is chosen by each side.
+? What is the point of comparing the river to a company? | to show that we already treat things that aren't human as legal persons | to show that rivers make money | to criticise the river | to explain what a company sells || =What seems strange at first is actually something we accept elsewhere.
+? What is the writer's attitude to the law? | positive | hostile | indifferent | frightened || =The last sentence asks why it <took us so long>.
+# Wind
+**Mountain, February**
+
+My uncle doesn't use a map. He uses the wind, and the way the reindeer lift their heads.
+
+"They won't go there any more," he says, and nods towards the turbines. There are eighty of them on that side alone. In the fog you can't see them, only hear them, like somebody breathing in their sleep.
+
+At school we learn that wind power is good for the climate. I know it is. I've done a project on it. I got top marks.
+
+"So you're against clean energy?" asked a boy in my class.
+
+I didn't know how to answer in one sentence. I wanted to say that the ice comes later now, and that my uncle noticed it before the scientists did. I wanted to say that there are many roofs in the city, and many places where the wind blows. I wanted to say that it's strange how the empty places on the map are always *our* places.
+
+"I'm for asking first," I said.
+
+In 2021, the Supreme Court said that my uncle and the others were right. That was a good day. Since then, agreements have been signed, and we have been promised another place for the winter. The turbines are still there. You can hear them now, if we stop talking.
+? How does the uncle find his way? | by the wind and the animals | with a map | with a phone | by the stars || =<He uses the wind, and the way the reindeer lift their heads.>
+? What do the reindeer do because of the turbines? | They stay away from the area. | They come closer. | They sleep there. | They run faster. || ="They won't go there any more."
+? Why is the narrator's situation difficult? | The narrator cares about both the climate and the reindeer. | The narrator hates school. | The narrator can't hear the turbines. | The narrator has lost the project. || =The conflict isn't between good and evil, but between two good things.
+? What does "I'm for asking first" mean? | People who are affected should have a say. | One should raise a hand in class. | Questions are better than answers. | The boy should apologise. || =It is about consultation and rights, not about being against wind power.
+? "The empty places on the map are always *our* places." What is being criticised? | that others see Sámi land as unused | that the maps are old | that there are few roads | that the city is crowded || =The land is used, but not in a way that the map shows.
+? What is the contrast in the last paragraph? | They won in court, but the turbines are still there. | It was a good day with bad weather. | The uncle was right, and the narrator was wrong. | The turbines are silent now. || =The court agreed with them, but the old winter land is still full of turbines.
+? What effect does the last sentence have? | The reader has to listen, too. | It ends the discussion with a joke. | It tells us to be quiet in class. | It explains how turbines work. || =The sound continues after the text has ended.
+# A New Year in June
+In New Zealand, June is the middle of winter. Early one morning, just before sunrise, a small group of stars comes back to the sky after being gone for about a month. In Europe they are called the Pleiades, or the Seven Sisters. The Māori call them *Matariki*. When they return, a new year begins.
+
+During the 1900s, fewer and fewer families marked the day. But the knowledge didn't disappear. Some people kept it alive, and from the 1990s on, the celebrations began to grow again.
+
+In 2022, Matariki became a public holiday, the first one in the country that builds on Māori tradition. It doesn't have a fixed date. The Māori calendar follows the moon, so the day moves from year to year. The dates have already been worked out until 2052.
+
+Not everybody does it in the same way. Some tribes look for another star, *Puanga*, which is easier to see from where they live.
+
+People remember those who have died during the year. They eat together. They talk about what they hope for.
+
+"My great-grandmother was punished for speaking Māori at school," says Anahera, 15. "Now the whole country has a day off because of our stars."
+? What is Matariki? | a group of stars | a mountain | a winter sport | a kind of food || =<A small group of stars>, called the Pleiades in Europe.
+? When does the Māori new year begin? | in the middle of winter | at Christmas | in the middle of summer | on 1 January || =June is a winter month in New Zealand.
+? Why does the holiday move from year to year? | The Māori calendar follows the moon. | It depends on the weather. | The government chooses a new day each year. | The stars are too weak. || =<The Māori calendar follows the moon.>
+S All Māori look for exactly the same star. | False || =Some tribes look for <Puanga>. A people can have more than one tradition.
+? What do people do at Matariki? | remember the dead, eat together and talk about their hopes | stay awake for a month | give each other stars | travel to Europe || =It is about the past, the present and the future.
+? What contrast does Anahera point out? | The language was once punished, and now the culture is celebrated by all. | Her great-grandmother liked school, but she doesn't. | Stars are old, but holidays are new. | Winter is cold, but summer is warm. || =In a few generations, something shameful has become something to be proud of.
+? Why can a public holiday mean a lot to a people? | It shows that their culture is part of the country. | It gives them more money. | It makes the winter shorter. | It means that all problems are solved. || =A holiday tells everybody what a country finds important. But it doesn't settle questions about land and rights.`);
+ferd({ id: "e10-urfolk", kap: "Engelsk i verden", navn: "Indigenous rights today", ikon: "Land", om: "Land, språk og rettigheter: fra Fosen til Whanganui.",
+  forklar: () => [
+    { t: "Urfolk i Norge, Canada, Australia og på New Zealand har ulike kulturer, men mange av de samme kampene.", f: spalter([["Land", "oransje", ["<Mabo, 1992>", "<Fosen, 2021>"]], ["Language", "bla", ["<language nests>", "<Sámi lessons>"]], ["Truth", "lilla", ["<apologies>", "<reconciliation>"]]]) },
+    { t: "Disse sakene er viktige å kjenne til:", f: tab([["År", "Hva skjedde?"], ["1990", "Norge ratifiserer ILO-konvensjon 169, som første land"], ["1992", "Mabo-saken: Australia var ikke «ingenmannsland»"], ["1999", "Nunavut opprettes i Canada"], ["2017", "Whanganui-elven får rettigheter som en person"], ["2021", "Høyesterett i Norge avgjør Fosen-saken"]]) },
+    { t: "Se etter **hvem som forteller**. Ett ord kan vise synsvinkelen.", f: feilrett([["Cook discovered Australia.", "Cook arrived in Australia, where people had lived for 50,000 years or more."]]) },
+    { t: "Skriv om urfolk i **presens** når det handler om i dag. Ellers høres det ut som om de er borte." }
+  ], oppgave: grader([[UR10.par(4), av(UR10S), UR10.b, vsT(URT10)], [UR10.par(4), av(UR10S), UR10.a, vsT(URT10)], [UR10.par(5), av(UR10S), vsT(URT10), UR10.b], [av(UR10S), UR10.a, vsT(URT10), UR10.par(5)], [av(UR10S), vsT(URT10), av(UR10S), UR10.par(6)]]), unike: 18 });
+
+const MAN = PAR(parbank(`the Empire Windrush = the ship that brought hundreds of Caribbean people to Britain in 1948 || De kom for å arbeide etter krigen. Generasjonen kalles <the Windrush generation>.
+Ellis Island = the island in New York where millions of immigrants were registered || Åpnet i 1892, stengt i 1954.
+apartheid = the system in South Africa that separated people by skin colour until the 1990s || Første frie valg var i 1994.
+the Civil Rights Movement = the struggle for equal rights for black Americans in the 1950s and 60s || Loven om borgerrettigheter kom i 1964.
+the Good Friday Agreement = the peace deal in Northern Ireland from 1998 || Gjorde i hovedsak slutt på «The Troubles».
+multicultural = with people from many cultures living side by side || Flerkulturell.
+heritage = traditions and history passed down from earlier generations || Kulturarv.
+prejudice = an opinion about people formed before you know them || Fordom.
+diversity = the fact that there are many different kinds of people || Mangfold.
+integration = becoming a full part of a society || Integrering går begge veier.
+second generation = children of people who moved to the country || Født i det nye landet.
+bilingual = able to use two languages || Tospråklig.
+segregation = keeping groups of people apart || Var lov i deler av USA fram til 1960-årene.`), { par: ["", "<Match each term with its meaning.>"], a: ["", "<Which term is explained here?>"], b: ["", "<What does this term mean?>"] }, "Er det en hendelse, et sted eller en idé?");
+const MANS = spm(`? Between 1825 and the 1920s, more than 800,000 people left Norway for North America. Why did most of them go? | to find land and work | to escape a volcano | to learn English | to find gold in Texas || =Farms were small and families large. That makes emigration part of Norwegian history, too.
+? What is a stereotype? | a fixed and simple idea about a whole group | a kind of loudspeaker | a true description of one person | a typing error || =It may contain a grain of truth, but it hides the differences between people.
+? "Where are you *really* from?" Why can the question hurt? | It suggests that the person doesn't belong. | It is grammatically wrong. | It is too short. | It is about geography. || =The word <really> says: I don't believe your first answer.
+? Why should you be careful with the phrase "the American way of life"? | There are many ways of life in a country with more than 330 million people. | It is copyrighted. | Americans have no way of life. | It is old English. || =A fisherman in Alaska and a teacher in Miami live very different lives.
+? Which sentence describes a tradition without judging it? | Many Muslims fast during Ramadan and eat with family and friends after sunset. | They have a strange habit of not eating. | They are forced to go hungry. | They are much more religious than normal people. || =<Strange> and <normal> make the writer's own culture the measure of everything.
+? What does the idea of a "melting pot" suggest? | Cultures blend into one new culture. | Everybody keeps apart. | It is too hot. | People cook together. || =Others prefer the image of a "salad bowl", where every ingredient keeps its own taste.
+? What does the "salad bowl" image suggest? | People can keep their culture and still be part of the whole. | Everyone must become the same. | Only vegetables are welcome. | Cultures shouldn't meet. || =Compare with the "melting pot".
+? What is "the Great Migration" in American history? | Six million black Americans moved from the South to the North and West between about 1910 and 1970. | the Vikings' journey to America | the building of the railway | the first flight to the moon || =They fled racism and looked for work. It changed music, politics and cities.
+S People can belong to more than one culture at the same time. | True || =Many people feel both Norwegian and Pakistani, or both Welsh and British.
+S Everyone who lives in the United Kingdom is English. | False || =The UK consists of England, Scotland, Wales and Northern Ireland, and people have roots in many countries.
+F Which can shape a person's identity? | language ; family stories ; the place where you grew up ; friends | the number of letters in your name || =Identity has many layers, and it can change during your life.
+F Which questions are good for getting to know someone's culture? | How do you celebrate at home? ; What do people often misunderstand? | Why are you all so late? ; Isn't it weird to eat that? || =Good questions are open and don't contain a judgement.
+R Put the events in order. | Ellis Island opens. / The ship Empire Windrush arrives in Britain. / The Civil Rights Act is passed in the USA. / South Africa holds its first free election. / The Good Friday Agreement is signed. || =1892, 1948, 1964, 1994 and 1998.
+M Tap the sentence that generalises. | Many Irish families have relatives in the USA. / Irish people are always cheerful. / Ireland has a long history of emigration. | 1 || =<Always> about a whole people is hardly ever true.
+G Complete the text. | My parents [moved|removed|have moved] to Leeds in 1998. I was [born|borned|birthed] there, but people still ask where I'm "really" from. I feel both British [and|or|but] Nigerian, and I refuse to [choose|chose|choice]. My [heritage|heredity|inherit] is a gift, not a problem. || <I was born> = jeg ble født, <refuse to> + grunnform, <heritage> = kulturarv.`);
+const MANT = tekster(`# My Name in Three Rooms
+At home I'm Oluwaseun. My grandmother says it slowly, like a sentence, which it is. It means *We thank God*.
+
+At school I'm Seun. "Shoon?" asked the teacher on the first day. "Shay-oon," I said. She wrote something on her list. From then on she looked at me and paused before she spoke, as if there was a step missing in the stairs.
+
+At football I'm Sean. That was my own idea. It fits on the back of a shirt, and nobody pauses.
+
+For years I changed names in the doorway, like shoes.
+
+Then we got a new coach. She read the list aloud on the first evening. "Oluwaseun," she said, and got it exactly right.
+
+"Sean is fine," I said.
+
+"I'm sure it is," she said. "But I practised."
+
+I thought about that all the way home. She had stood in her kitchen, probably, and said my name to the kettle, again and again, until it fitted.
+
+On Saturday there are nine letters on my back. They go from shoulder to shoulder. It looks as if somebody has given me wings.
+? What does the name Oluwaseun mean? | We thank God | a step in the stairs | footballer | wings || =<It means We thank God.>
+? Why did the narrator choose the name Sean? | It was easy for others to say. | It was his father's name. | The teacher told him to. | It was the name of a star. || =<It fits on the back of a shirt, and nobody pauses.>
+? What did the new coach do differently? | She had learned to say the full name. | She gave him a new name. | She didn't use names. | She asked him to spell it. || ="But I practised."
+? What does "like shoes" say about the names? | He switched between them without much thought, depending on where he was. | They were dirty. | They were too small. | They were expensive. || =At home, at school and on the pitch he is somebody slightly different.
+? What does the teacher's pause do to the narrator? | It makes him feel that he is a problem. | It makes him laugh. | It helps him. | It gives him time to think. || =He compares it with a missing step: something that makes people stumble.
+? Why does the image of the kettle matter? | It shows that somebody has made an effort for him when nobody was looking. | It shows that she likes tea. | It shows that she was late. | It shows that she lives alone. || =Small efforts can mean a lot.
+? What do the "wings" suggest? | Being seen as his whole self makes him free. | He runs faster than before. | He wants to fly home. | The shirt is too big. || =The long name was a burden, and now it lifts him.
+# Letters from America
+In a shoebox in our attic there are eleven letters from my great-great-grandfather's brother, Nils, who left for Minnesota in 1882.
+
+In the first, he writes that the soil is so black that you could eat it. He has learned forty words of English, "and thirty of them are about horses".
+
+In the third, he is angry. The neighbours, who are German and Irish, have laughed at his accent. The newspaper has written that there are too many Scandinavians, and that they are dirty, keep to themselves, and will never become real Americans.
+
+In the seventh, there is a photo of a church. It looks exactly like the one down the road from us. "We have built Norway again," he writes, "only flatter."
+
+In the last one, from 1921, he has started mixing the languages. *Vi har kjøpt en ny car.* His grandchildren don't understand Norwegian. "And yesterday," he writes, "my son said that there are too many foreigners coming here now."
+
+He doesn't comment on it. He just puts a full stop, and then he writes about the weather.
+? Where did Nils go? | to Minnesota | to Germany | to Ireland | to Canada || =<Who left for Minnesota in 1882.>
+? What were most of his first English words about? | horses | food | the weather | church || =<Thirty of them are about horses.>
+? What did the newspaper claim about Scandinavians? | They were dirty and would never become real Americans. | They were good farmers. | They built beautiful churches. | They spoke good English. || =The same claims have been made about new groups again and again.
+? What does "We have built Norway again, only flatter" show? | He misses home and tries to recreate it. | He is an architect. | He dislikes the church. | He has become rich. || =The joke hides his homesickness.
+? What does his sentence about the new car illustrate? | that the languages begin to blend | that he has forgotten his family | that cars were cheap | that he can't spell || =It is an example of code-switching.
+? What is ironic about the son's remark? | His own father was a foreigner who was once met in the same way. | There were no foreigners. | He has never met anyone. | He is a foreigner in Norway. || =He says about others what had been said about them.
+? Why does Nils "just put a full stop"? | The silence shows that he has noticed, but doesn't know what to say. | He has run out of ink. | He agrees completely. | He has forgotten the rest. || =What he doesn't say is the strongest part of the letter.
+# A Dish from Your Country
+On Monday we got a note. *International Day! Bring a dish from your country.*
+
+"Which country?" I asked.
+
+"Yours," said Mr Hale, and smiled.
+
+I was born in Cardiff. So was my mum. My grandad came from Somalia, on a ship, when he was nineteen. He worked at the docks for thirty years, supported Cardiff City and believed that any problem could be solved with potatoes.
+
+On Thursday the tables were full. There were little paper flags everywhere. Somebody had put one out for me, light blue with a white star. It was beautiful. Grandad had one just like it in a drawer.
+
+I put down my plate.
+
+"And what have we here?" asked Mr Hale.
+
+"Welsh cakes," I said. "Grandad's recipe. He put cardamom in them."
+
+Mr Hale ate one. Then he ate three. He looked at the flag, and he looked at me. Then he went away and came back with another one, with a red dragon on it. He put it down next to the star.
+
+"I should have asked," he said.
+
+"I did," I said. "On Monday."
+? What were the pupils asked to bring? | a dish from their country | a flag | their grandparents | a photo of a ship || =<Bring a dish from your country.>
+? Where was the narrator born? | in Cardiff | in Somalia | at sea | in Denmark || =<I was born in Cardiff. So was my mum.>
+? What is special about the Welsh cakes? | They have cardamom in them. | They are made of potatoes. | They are blue. | They come from a shop. || =<Grandad's recipe. He put cardamom in them.>
+? Why does the narrator ask "Which country?" | It isn't obvious which one the teacher means. | The narrator can't cook. | The narrator hasn't read the note. | The narrator doesn't like Mr Hale. || =The family belongs to both Wales and Somalia.
+? What has Mr Hale done wrong? | He has decided for the narrator which country is "yours". | He has eaten too many cakes. | He has forgotten the flags. | He has cancelled the party. || =He meant well, but he put out only one flag, and it wasn't the one for the place where the narrator was born.
+? What can the cakes be a picture of? | two traditions that have become one family's own | a recipe that went wrong | a wish to move away | how expensive food is || =They are Welsh, and they taste of Somalia. Nobody has to choose.
+? What do the last two lines tell us? | The question had been asked, but nobody had really listened. | The narrator wants more flags. | Mr Hale has a bad memory for names. | International Day is on a Monday. || ="Which country?" was a real question. Mr Hale only understands it now.`);
+ferd({ id: "e10-mangfold", kap: "Engelsk i verden", navn: "Identity and belonging", ikon: "Id", om: "Migrasjon, mangfold og det å høre til, før og nå.",
+  forklar: () => [
+    { t: "**Identitet** har mange lag. Du kan være flere ting på en gang.", f: linjer([[["Welsh", "bla"], "+", ["British", "gronn"], "+", ["football player", "oransje"], "+", ["big sister", "lilla"]]]) },
+    { t: "To bilder på flerkulturelle samfunn:", f: bokser([["the melting pot", "Kulturene smelter sammen til én ny.", "oransje"], ["the salad bowl", "Alle beholder sin smak, men er del av samme rett.", "gronn"]]) },
+    { t: "Migrasjon er ikke noe nytt. Fra Norge reiste over 800 000 til Nord-Amerika på hundre år.", f: tidslinje([[12, "1825: to America", "bla", "over"], [42, "1892: Ellis Island", "oransje", "under"], [70, "1948: Windrush", "gronn", "over"]], { naa: 92 }) },
+    { t: "Pass på ordene. <Always, all, they> foran en folkegruppe gjør lett teksten til en stereotypi.", f: feilrett([["Irish people are always cheerful.", "The Irish people I have met were cheerful."]]) }
+  ], oppgave: grader([[MAN.par(4), av(MANS), MAN.b, vsT(MANT)], [MAN.par(4), av(MANS), MAN.a, vsT(MANT)], [MAN.par(5), av(MANS), vsT(MANT), MAN.b], [av(MANS), MAN.a, vsT(MANT), MAN.par(5)], [av(MANS), vsT(MANT), av(MANS), MAN.par(6)]]), unike: 18 });
 }

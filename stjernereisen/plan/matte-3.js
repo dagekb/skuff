@@ -20,11 +20,11 @@ plan("matte", 3, {
   ],
   ikke: [
     ["Dele på flere måter, og dele når det blir en rest", 4],
-    ["Gange og dele med tall som har to sifre", 4],
+    ["Gange og dele større tall, som 6 · 47 og 84 : 6", 4],
     ["Gjøre overslag og regne ut volum", 4],
     ["Lage små programmer med løkker og vilkår", 4],
     ["Regne med brøk, og finne brøk på tallinja", 5],
-    ["Tall med komma, som 2,5", 6],
+    ["Tall med komma, som 2,5", 5],
     ["Arealet av trekanter", 6],
     ["Tall under null", 7]
   ],

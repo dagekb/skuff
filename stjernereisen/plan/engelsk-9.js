@@ -24,7 +24,7 @@ plan("engelsk", 9, {
     ["Tolke dikt, taler og filmscener", 10],
     ["Skrive et helt essay med en tydelig hovedpåstand ({en:thesis})", 10],
     ["Drøfte hvorfor engelsk er blitt et verdensspråk", 10],
-    ["Sammenligne fagtekster og bruke kilder i lengre tekster", 11]
+    ["Sammenligne sakprosatekster om samme emne", 11]
   ],
   kap: [
     { navn: "Ord og uttrykk", om: "Samfunn, jobb og medier, og ordene som hører sammen.", ferd: { "e9-samfunn": "KM13372 KM13373", "e9-jobb": "KM13372 KM13382", "e9-media": "KM13372 KM13381", "e9-kollokasjoner": "KM13372 KM13376", "e9-phrasal": "KM13372 KM13389", "e9-synonymer": "KM13372 KM13374" } },

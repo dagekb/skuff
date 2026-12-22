@@ -16,7 +16,7 @@ plan("lesing", 0, {
   ],
   ikke: [
     ["Å lese hele setninger og små fortellinger på egen hånd.", 1],
-    ["Ord med flere konsonanter etter hverandre, som brød og stjerne.", 1],
+    ["Lengre ord med mange konsonanter, som blomst og stjerne.", 1],
     ["Lyder som skrives med flere bokstaver, som skj, kj og ng.", 2],
     ["Å lese fort. Nå er det lurt å lese sakte.", 2],
     ["Å lese faktabøker og finne svar i dem.", 2]

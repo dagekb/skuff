@@ -17,13 +17,14 @@ plan("matte", 12, {
     "Avsløre misvisende diagrammer, skjeve utvalg og overskrifter som sier for mye",
     "Bruke formlikhet og målestokk til å finne lengder, arealer og volum",
     "Lese en arbeidstegning, og regne ut hvor mye materiale som trengs",
-    "Finne mønstre i figurtall, og følge et enkelt program linje for linje"
+    "Følge et enkelt program linje for linje, og finne feilen når det ikke virker",
+    "Repetisjon fra ungdomsskolen: finne mønsteret i figurtall og lage en formel"
   ],
   ikke: [
     ["Rekker som gir terminbeløpet på et lån direkte", 13],
     ["Integraler og areal under en graf", 13],
     ["Normalfordeling og hypotesetesting", 13],
-    ["Likninger der den ukjente er en funksjon (differensiallikninger)", 13]
+    ["Logistisk vekst, der veksten bremser mot en grense", 13]
   ],
   kap: [
     { navn: "Vekst og modeller", om: "Når noe endrer seg med prosent, og hvor langt du kan stole på modellen.", ferd: {
@@ -40,7 +41,7 @@ plan("matte", 12, {
       "m12p-kumulativ": "KM451", "m12p-utvalg": "KM451", "m12p-datasett": "KM451 KM452", "m12p-medier": "KM451 KM452" } },
     { navn: "Formlikhet og målestokk", om: "Tegninger, kart, modeller og det du ikke kan måle direkte.", ferd: {
       "m11-malestokk": "KM453", "m12p-formlikhet": "KM453", "m11-geometri": "KM453", "m12p-tegning": "KM453" } },
-    { navn: "Mønstre og programmering", om: "Finn regelen bak et mønster, og la et program gjøre regningen.", ferd: {
+    { navn: "Mønstre og programmering", om: "La et program gjøre regningen. Figurtall er repetisjon fra ungdomsskolen, og god trening i å lage formler.", ferd: {
       "m12p-figurtall": "", "m12p-kode": "KM447" } }
   ]
 });

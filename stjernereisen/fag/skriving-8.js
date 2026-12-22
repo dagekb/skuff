@@ -14,10 +14,11 @@ const jevnt = (r, l, k, grupper, per) => grupper.flatMap(g => r.trekk(l.filter(x
 const former = t => Object.fromEntries(R(t).map(([a, b]) => [a, b.split("/")]));
 const GODTA = {
   bm: former(`hjem|heim\nhjemme|heime\nglem|gløm\nglemte|glømte\nglemt|glømt\noverrasket|overraska\nbodd|budd\nbodde|budde\ntrodd|trudd\ntrodde|trudde\nhåndskrevne|handskrevne\nhvit|kvit\nhvitt|kvitt\nhvite|kvite\ngammel|gammal\ngammelt|gammalt\nhøy|høg\nlille|vesle\ntrøtt|trett\ntror|trur\nsynes|syns\novenfor|ovafor\nverken|hverken\nstekes|steikes\nmøblene|møbla\ntordnet|tordna\njobbet|jobba\nintervjuet|intervjua\nskolegård|skolegard\ndataspill|dataspell\nvennskapsbånd|vennskapsband\nregnbue|regnboge\nhvis|viss`),
-  nn: former(`vere|vera\ngjere|gjera\nseie|seia\nauge|augo\nauga|augo\nvindauge|vindaugo\nvindauga|vindaugo\ntenkjer|tenker\nkvifor|korfor\nfrå|ifrå\nde|dokker\ndykkar|dokkar\nmoglegheiter|mogelegheiter\nvart|blei\ngonger|gongar\nkome|komme\nsteikjer|steiker\nsøstera|systera\nspela|spelt\ngammal|gamal\nsommar|sumar\nhenne|ho\nno|nå\nenno|ennå\nmedan|mens\nbyrje|byrja/begynne/begynna\ntreng|trenger\nblei|vart\nhjelpe|hjelpa\nnokre|nokon\nmogeleg|mogleg\nmogleg|mogeleg\ndykk|dokker\ndersom|om/viss\nviss|dersom/om\nogså|òg\nbilete|bilde\nbileta|bilda`)
+  nn: former(`vere|vera\ngjere|gjera\nseie|seia\nauge|augo\nauga|augo\nvindauge|vindaugo\nvindauga|vindaugo\ntenkjer|tenker\nkvifor|korfor\nfrå|ifrå\nde|dokker\ndykkar|dokkar\nmoglegheiter|mogelegheiter\nvart|blei\ngonger|gongar\nkome|komme\nsteikjer|steiker\nsøstera|systera\nspela|spelt\ngammal|gamal\nsommar|sumar\nhenne|ho\nno|nå\nenno|ennå\nvi|me\nmedan|mens\nbyrje|byrja/begynne/begynna\ntreng|trenger\nblei|vart\nhjelpe|hjelpa\nnokre|nokon\nmogeleg|mogleg\nmogleg|mogeleg\ndykk|dokker\ndersom|om/viss\nviss|dersom/om\nogså|òg\nbilete|bilde\nbileta|bilda`)
 };
 const orda = s => s.split(/([A-Za-zÆØÅæøåé-]+)/), godta = (o, m) => {
   if (o.deler) return { ...o, deler: o.deler.map(d => godta(d, m)) };
+  if (o.fast) { const { fast, ...q } = o; return q; }                              // fast: bare de svarene som står der
   if (o.type !== "tekst") return o;
   const l = [].concat(o.svar), kjent = new Set(orda(o.start || "")), alle = s => orda(s).reduce((a, w) => { const b = [w, ...(kjent.has(w) ? [] : m[w.toLowerCase()] || []).map(y => w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? stor(y) : y)]; return a.length * b.length > 300 ? a.map(x => x + w) : a.flatMap(x => b.map(y => x + y)); }, [""]);
   return { ...o, svar: [...new Set([...l, ...l.flatMap(alle)])].filter(s => s !== o.start).slice(0, 300) };
@@ -141,14 +142,14 @@ ferdighet({
     { t: "**Hermetegn** står rundt noens nøyaktige ord, rundt titler på dikt og noveller, og rundt ord du bruker ironisk.", f: linjer([["Han", ["«ryddet»", "lilla", "ironisk"], "ved å dytte alt under senga."]]) },
     { t: "**Vanlig feil:** semikolon foran en oppramsing. Der skal det være kolon.", f: setn(["Han har tre hobbyer", X(";", ":"), "ski, sjakk og sang."]) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     const t = r.tall();
     if (t < (n < 3 ? .45 : .25)) return klass(r, n, JOBB, TEGNN, { sp: x => `Hvilket tegn passer til denne jobben?\n*${x}*`, finn: k => `Hva bruker vi **${["kolon", "semikolon", "tankestrek", "hermetegn"][k]}** til?`, sort: "Hvilket tegn gjør jobben?", antall: 1, hint: "Lag en liten setning i hodet der tegnet er med." });
     if (n >= 2 && t < .5) { const f = r.trekk(SEMIF, 3), s = r.av(SEMIR); return V("I hvilken setning er **semikolon** riktig brukt?", s, f.map(x => x[0]), [{ t: "Semikolon står mellom to helsetninger som begge kan stå alene.", f: setn(s.split(/(;)/).map((x, i) => i === 1 ? [";", "rod"] : [x.trim(), "bla", "helsetning"])) }], { hvis: Object.fromEntries(f), hint: "Kan begge delene stå alene med punktum etter?" }); }
     const x = r.av(TEGN.filter(y => n > 2 || y[1] === "k" || y[1] === "h")), a = alle3(x[0]), los = { t: TREGEL[x[1]], f: setn([a[0]], { s: 18 }) };
     if (n >= 4 && "kh".includes(x[1]) && r.sjanse(.6)) return { type: "tekst", sp: "Rett **tegnsettingen** i setningen.", start: r.av(a.slice(1).filter(y => y.replace(/[«»]/g, '"') !== a[0].replace(/[«»]/g, '"'))), svar: a[0], noye: true, tegn: [":", "«", "»", ","], hint: x[1] === "k" ? "Peker setningen fram mot noe?" : "Hvor skal hermetegn og komma stå?", losning: los };
     return V("Hvilken setning har riktige tegn?", a[0], a.slice(1), los, { hint: { k: "Setningen peker fram mot noe.", f: "Lang eller kort strek? Med eller uten mellomrom?", i: "Lang eller kort strek? Med eller uten mellomrom?", b: "Dette er ett sammensatt ord.", h: "Se nøye på hermetegnene og tegnet ved siden av." }[x[1]] });
-  }
+  }, tegn8)
 });
 
 /* ---------- Sterke og svake verb ---------- */
@@ -165,7 +166,7 @@ ferdighet({
     { t: "Slik er det også med *brenne*: Huset **brant**. Hun **brente** brevet. **Triks:** Har setningen et objekt, er det nesten alltid den svake formen.", f: linjer([["Huset", ["brant", "rod"], "."], ["Hun", ["brente", "bla"], ["brevet", "gronn", "objekt"], "."]], { p: 1 }) },
     { t: "**Vanlig feil:** å lage svake former av sterke verb. Slå opp i ordboka når du er i tvil.", f: linjer([[X("har drikket", "har drukket")], [X("har stjelt", "har stjålet")], [X("springte", "sprang")]]) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     const t = r.tall(), v = r.av(VERB);
     if (n <= 2 && t < .4) { const a = r.trekk(VERB.filter(x => x.t === "s"), n + 2), b = r.trekk(VERB.filter(x => x.t === "u"), n + 2); return { type: "sorter", sp: "Er verbet sterkt eller svakt?", kurver: ["Sterkt", "Svakt"], ting: [...a.map(x => ["å " + x.inf, 0]), ...b.map(x => ["å " + x.inf, 1])], hint: "Si *i går …* foran. Får verbet en endelse?", losning: [...a.slice(0, 2), ...b.slice(0, 2)].flatMap(verbFasit) }; }
     if (n >= 2 && t < .55) { const x = r.av(DOBB); return { type: "fyll", sp: "Velg riktig verbform.", tekst: x[0], hint: "Skjer det av seg selv, eller gjør noen noe med noe?", losning: { t: DREGEL[x[1]], f: setn([hel(x[0])], { s: 18 }) } }; }
@@ -173,7 +174,7 @@ ferdighet({
     if (n >= 3 && t < .8) { const p = r.sjanse(.5), sv = p ? s.perf : s.pret; return { type: "tekst", sp: `Skriv riktig form av **å ${s.inf}**.\n*${p ? "Jeg har" : "I går"} ___${p ? "" : " jeg"}*`, svar: sv, haand: false, hint: "Det er et sterkt verb, så vokalen kan skifte.", losning: verbFasit(s) }; }
     if (t < .75 && n < 5) return V(`Er **å ${v.inf}** et sterkt eller svakt verb?`, v.t === "s" ? "Sterkt" : "Svakt", [v.t === "s" ? "Svakt" : "Sterkt"], verbFasit(v), { valg: ["Sterkt", "Svakt"], hint: `I går … Får *${v.inf}* en endelse i preteritum?` });
     const y = r.av(VERB.filter(x => x.t === "s" && x.pret[0] !== x.perf[0])); return V(`Hvilken rekke er riktig?`, `${y.inf} – ${y.pret[0]} – har ${y.perf[0]}`, [`${y.inf} – ${y.pret[0]} – har ${falske(y).find(z => /(et|dd|a)$/.test(z))}`, `${y.inf} – ${falske(y).find(z => /(te|dde|a)$/.test(z))} – har ${y.perf[0]}`, `${y.inf} – ${y.perf[0]} – har ${y.pret[0]}`], verbFasit(y), { hint: "Si rekka høyt: å …, i går …, jeg har …" });
-  },
+  }, sterk8),
   rask: r => { const v = r.av(VERB.filter(x => x.t === "s" && x.pret[0] !== x.perf[0])); return { q: `å ${v.inf}: jeg har …`, svar: v.perf[0], feil: ulikt([v.pret[0], ...falske(v)], ...v.perf).slice(0, 3) }; }
 });
 
@@ -194,13 +195,13 @@ ferdighet({
     { t: "Etter *har* og *hadde* står alltid **partisippet**: *har drukket, har gått*. Aldri preteritum.", f: linjer([["Jeg har", X("drakk", "drukket"), "melka."], ["Hun hadde", X("fikk", "fått"), "brevet."]]) },
     { t: "Etter *kunne, skulle, burde* og *ville* står **infinitiv**: *kunne **ha** gjort*. Du kan også sløyfe *ha*: *kunne gjort*.", f: setn(["Du kunne", X("hadde", "ha"), "sagt det."]) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     const x = r.av(PARTI.filter(y => n > 2 || "lsp".includes(y[1]) && (n > 1 || y[1] !== "p"))), hint = { l: "Er noen eller noe på et sted, eller blir noe plassert?", s: "Er noen i ro, eller blir noe plassert?", p: "Hvilken form kommer etter *har*?", h: "Hvilken form kommer etter *kunne, skulle, må*?", a: "Ordet beskriver et substantiv i bestemt form." }[x[1]], los = y => ({ t: PREG[y[1]], f: setn([hel(y[0])], { s: 18 }) });
     if (n >= 3 && r.sjanse(.25)) return flere(r, PARTI.map(y => [y[0], PREG[y[1]]]), "Hvilke setninger er riktige?", "Kjenn etter på hvert verb: Hva heter det etter *har*?");
     if (n === 1 && r.sjanse(.35)) { const a = /\[([^\]]+)\]/.exec(x[0])[1].split("|"), s = a.map(y => x[0].replace(/\[[^\]]+\]/, y)); return V("Hvilken setning er riktig?", s[0], s.slice(1), los(x), { hint }); }
     if (n <= 2 && r.sjanse(.2)) { const s = r.sjanse(.5); return { type: "sorter", sp: "Hvilket verb hører formen til?", kurver: s ? ["å sitte", "å sette"] : ["å ligge", "å legge"], ting: s ? [["har sittet", 0], ["satte i går", 1], ["sitter nå", 0], ["setter nå", 1]] : [["lå i går", 0], ["har ligget", 0], ["la i går", 1], ["har lagt", 1], ["legger nå", 1], ["ligger nå", 0]], hint: "Lag en kort setning med hver form.", losning: PREG[s ? "s" : "l"] }; }
     return { ...fyll1(r, n, x, { hint, rett: "Rett verbfeilen i setningen.", sp: "Velg riktig verbform." }), losning: los(x) };
-  }
+  }, part8)
 });
 
 /* ---------- Samsvarsbøyning ----------  adjektiv: felleskjønn | intetkjønn | flertall og bestemt */
@@ -219,13 +220,13 @@ ferdighet({
     { t: "**Unntak:** Adjektiv på *-ig* og mange på *-sk* får **ikke** -t: *et billig hus, et norsk flagg*.", f: linjer([["et", X("billigt", "billig"), "skap"], ["et", X("norskt", "norsk"), "flagg"]]) },
     { t: "**Felle:** Finn det ordet som *egentlig* er subjektet. *Kvaliteten på bildene er **god***. Det er kvaliteten som er god, ikke bildene.", f: setn([["Kvaliteten", "bla", "subjektet"], ["på bildene", "graa"], "er", ["god", "gronn"], "."]) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     if (n >= 3 && r.sjanse(.6)) { const x = r.av(SAMS); return r.sjanse(.25) && n > 3 ? flere(r, SAMS, "Hvilke setninger er riktige?", "Finn substantivet som ordet hører til.") : fyll1(r, n, x, { hint: "Hvilket substantiv hører ordet til?", rett: "Rett bøyningsfeilen i setningen." }); }
     const a = r.av(ADJ8), t = r.av(TING8), m = r.hel(0, n < 2 ? 1 : 2), i = m === 2 ? 2 : t[1], sp = m === 0 ? `${stor(t[0])} er ___.` : m === 1 ? `Vi så ${t[2]} ___ ${t[3]}.` : `${t[1] === 0 ? "Den" : t[1] === 1 ? "Det" : "De"} ___ ${t[0]} ble solgt.`;
     const los = { t: m === 2 ? "Etter *den, det* og *de* får adjektivet **-e**." : i === 2 ? `*${stor(t[0])}* er flertall. Da får adjektivet **-e**.` : i === 1 ? `*${stor(t[0])}* er intetkjønn (*et*). ${a[1] === a[0] ? "Men dette adjektivet får ikke *-t*." : "Da får adjektivet **-t**."}` : `*${stor(t[0])}* er hankjønn i entall. Da har adjektivet ingen endelse.`, f: F.tabell([["en", "et", "flertall / bestemt"], a]) };
     if (n >= 4 || n > 1 && r.sjanse(.3)) return { type: "tekst", sp: `Sett inn riktig form av **${a[0]}**.\n*${sp}*`, svar: a[i], haand: false, hint: "Er substantivet *en*, *et* eller flertall?", losning: los };
     const f = ulikt([...a, a[0] + "t", a[0] + "e", a[0].replace(/(.)$/, "$1$1") + "t"], a[i]); return V(`Hvilken form passer? (*${a[0]}*)\n**${sp}**`, a[i], f.slice(0, 3), los, { hint: "Er substantivet *en*, *et* eller flertall?" });
-  }
+  }, sams8)
 });
 
 /* ---------- Fagartikkel ----------  tittel | innledning | mellomtittel 1 | hoveddel 1 | mellomtittel 2 | hoveddel 2 | avslutning | passer ikke */
@@ -250,7 +251,7 @@ ferdighet({
     { t: "{oransje:Avslutningen} samler trådene og svarer kort på spørsmålet. Ikke kom med helt nye opplysninger her.", f: bokser([["Avslutning", FAGA[1][6], "oransje"]]) },
     { t: "**Språket** er nøytralt og presist. Bruk fagord og forklar dem. Vanlig feil: å skrive *jeg synes* og *kjempekult*.", f: linjer([[X("Nordlys er kjempefint!", "Nordlys oppstår når partikler fra sola treffer atmosfæren.")]]) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     const a = r.av(FAGA), t = r.tall(), D = ["Innledning", "Hoveddel", "Avslutning"], los = { t: `Slik er artikkelen om ${liten(a[0])} bygd opp:`, f: visFag(a) };
     if (t < .25) return klass(r, n, FAGSP, ["Passer i en fagartikkel", "Passer ikke"], { sp: x => `Passer setningen i en fagartikkel?\n*${x}*`, finn: k => k ? "Hvilken setning passer **ikke** i en fagartikkel?" : "Hvilken setning passer i en fagartikkel?", hint: "Er setningen nøytral, presis og mulig å sjekke?" });
     if (n <= 2 && t < .65) { const k = r.hel(0, 2), i = [1, r.av([3, 5]), 6][k]; return V(`Hvilken del av en fagartikkel er dette hentet fra?\n*${a[i]}*`, D[k], ulikt(D, D[k]), los, { valg: D, hint: "Åpner det emnet, forklarer det noe, eller samler det trådene?" }); }
@@ -258,7 +259,7 @@ ferdighet({
     if (t < .78) { const b = [a[1], a[3], a[5]], i = r.hel(1, 3); b.splice(i, 0, a[7]); return { type: "merk", sp: `Hvilken setning passer **ikke** i fagartikkelen om ${liten(a[0])}?`, biter: b, svar: [i], hint: "Se etter følelser, muntlig språk eller personlige meninger.", losning: `**${a[7]}** er personlig eller muntlig. En fagartikkel skal være nøytral og kunne sjekkes.` }; }
     if (n >= 3 && t < .9) return { type: "rekke", sp: `Sett delene i riktig rekkefølge i artikkelen om ${liten(a[0])}.`, svar: [a[1], `**${a[2]}**\n${a[3]}`, a[6]], hint: "Hva åpner emnet, og hva samler trådene?", losning: los };
     const b = r.trekk(FAGA.filter(x => x !== a), 2); return V(`Hvilken **innledning** passer til en fagartikkel om ${liten(a[0])}?`, a[1], [a[6], a[7], b[0][1]].slice(0, n < 3 ? 2 : 3), los, { hint: "Innledningen åpner emnet og sier hva teksten skal svare på." });
-  }
+  }, fag8)
 });
 
 /* ---------- Novelle ---------- */
@@ -280,13 +281,13 @@ ferdighet({
     { t: "**Vis, ikke fortell.** Ikke skriv hva personen føler. La oss se det i det hun *gjør*.", f: linjer([[X(VIS8[0][0], VIS8[0][1])]]) },
     { t: "**Vanlig feil:** å forklare alt i starten: navn, alder, søsken og øyenfarge. Stol på leseren. Litt mystikk er bra.", f: setn([X("Jeg heter Leo, er 14 år og har brunt hår.", "Leo låste døra. Så låste han den en gang til.")]) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     const t = r.tall();
     if (n <= 2 && t < .35) return klass(r, 1, NTREKK, ["Stemmer", "Stemmer ikke"], { sp: x => `Stemmer dette om novella som sjanger?\n*${x}*`, hint: "Tenk på hva som skiller en novelle fra en roman og et eventyr." });
     if (t < .5) return klass(r, n, NSTART, ["Rett inn i handlingen", "Skildring av sted", "Replikk"], { sp: x => `Hva slags novellestart er dette?\n*${x}*`, finn: k => `Hvilken start ${["går **rett inn i handlingen**", "**skildrer et sted**", "åpner med en **replikk**"][k]}?`, sort: "Hva slags start er det?", hint: "Snakker noen, skjer det noe, eller får vi se et sted?" });
     if (t < .72) return klass(r, n, SCENE, ["Scene", "Referat"], { sp: x => `Er dette scene eller referat?\n*${x}*`, finn: k => `Hvilket utdrag er **${k ? "referat" : "en scene"}**?`, hint: "Er vi til stede i øyeblikket, eller blir lang tid oppsummert?" });
     const x = r.av(VIS8), kj = y => /^(Moren|Hun)/.test(y[0]) ? 1 : /^Han/.test(y[0]) ? 2 : 3, f = r.trekk(VIS8.filter(y => y !== x && kj(y) === kj(x)), 2); return r.sjanse(.5) ? V(`Hvilken linje **viser** det samme?\n*${x[0]}*`, x[1], f.map(y => y[1]), `**${x[1]}** Ingen sier rett ut hva personen føler eller er, men vi skjønner det.`, { hint: "Hva ville en som er slik, ha gjort?" }) : V(`Hva viser denne linja oss?\n*${x[1]}*`, x[0], f.map(y => y[0]), "Forfatteren viser det gjennom det personen *gjør*, og lar oss trekke slutningen selv.", { hint: "Hvorfor gjør personen dette?" });
-  }
+  }, nov8)
 });
 
 /* ---------- Nynorsk 3 ----------  sterke verb: infinitiv | presens | preteritum | perfektum | bokmål */
@@ -308,12 +309,12 @@ ferdighet({
     { t: "**Adjektiv:** *-lig* blir **-leg**, og de får ikke *-t* i intetkjønn. Gradbøyning går på **-are, -ast**: *finare, finast*.", f: F.tabell([["Bokmål", "Nynorsk"], ["farlig", "far{gronn:leg}"], ["finere", "fin{gronn:are}"], ["finest", "fin{gronn:ast}"], ["hvit", "{gronn:kv}it"]]) },
     { t: "**Substantivene i flertall:** husk *-ar/-ane* i hankjønn, *-er/-ene* i hunkjønn og *-a* i bestemt flertall av intetkjønn.", f: F.tabell([["hankjønn", "hunkjønn", "intetkjønn"], ["alle gut{bla:ane}", "alle jent{rod:ene}", "alle hus{gronn:a}"]]) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     const t = r.tall(), v = r.av(NST);
     if (t < .38) { const i = r.hel(n === 1 ? 1 : 2, 3), q = [, "Eg ___ no. (presens)", "I går ___ eg. (preteritum)", "Eg har ___. (perfektum)"][i], los = { t: `*Å ${v[0]}* er et sterkt verb på nynorsk.`, f: nstTab(v) }, s = v[0].replace(/e$/, ""), f = ulikt([i === 3 ? s + "et" : i === 1 ? s + "er" : s + "te", s + "a", v[i === 2 ? 1 : 2], v[4]], ...(i === 2 ? [v[2]] : [v[i]])); return n < 4 && r.sjanse(.7) ? V(`Å **${v[0]}** på nynorsk:\n*${q}*`, v[i], f.slice(0, 3), los, { hint: "Sterke verb: ingen endelse i presens og preteritum, *-e* i perfektum." }) : { type: "tekst", sp: `Skriv riktig form av **å ${v[0]}** på nynorsk.\n*${q}*`, svar: v[i], haand: false, hint: "Sterke verb: ingen endelse i presens og preteritum, *-e* i perfektum.", losning: los }; }
     if (t < .6) { const g = r.av(NADJ).map(y => y.split("/")), a = g.map(y => y[0]), i = r.hel(1, 3), q = [, "hankjønn", "intetkjønn", "flertall"][i], los = { t: `**${stor(a[0])}** heter **${a[1]}** på nynorsk.${/leg$/.test(a[1]) ? " Adjektiv på *-leg* får ikke *-t* i intetkjønn." : ""}`, f: F.tabell([["ein / ei", "eit", "fleire"], a.slice(1)]) }; return n < 4 ? V(`Hva er **${a[0]}** på nynorsk i **${q}**?`, a[i], ulikt([...a.slice(1), a[0], a[0] + "e", a[1] + "t"], a[i]).slice(0, 3), los, { hint: "Finn først det nynorske ordet, og så endelsen." }) : { type: "tekst", sp: `Skriv **${a[0]}** på nynorsk i **${q}**.`, svar: g[i], haand: false, hint: `Grunnformen begynner på *${a[1].slice(0, 2)}*.`, losning: los }; }
     return fyll1(r, n, r.av(ENDE), { sp: "Velg riktig nynorsk form.", rett: "Ett ord er ikke riktig nynorsk. Rett setningen.", hint: "Tenk på kjønn, endelse og om verbet er sterkt eller svakt." });
-  },
+  }, nn38[0]),
   rask: r => { const v = r.av(NST), i = r.hel(1, 3), s = v[0].replace(/e$/, ""); return { q: `å ${v[0]}: ${["", "eg … no", "i går … eg", "eg har …"][i]}`, svar: v[i], feil: ulikt([s + (i === 3 ? "et" : i === 1 ? "er" : "te"), s + "a", v[i === 2 ? 1 : 2], s + "ar"], v[i]).slice(0, 3) }; }
 });
 
@@ -335,13 +336,13 @@ ferdighet({
     { t: "**Vanlige verb** må du bare lære: *er – var – har vore, seier – sa – har sagt, gjer – gjorde – har gjort*.", f: F.tabell([["Bokmål", "Nynorsk"], ["har vært", "har {rod:vore}"], ["sier", "{rod:seier}"], ["gjør", "{rod:gjer}"], ["fikk", "{rod:fekk}"], ["gikk", "{rod:gjekk}"]]) },
     { t: "**Er du usikker?** Slå opp i Nynorskordboka på nett. Der ser du kjønn og alle bøyningene.", f: boble("📖", "Ein stad, staden, stader, stadene") }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     const x = r.av(OV), los = { t: `**${stor(x.b)}** er **${x.n.join("** eller **")}** på nynorsk.`, f: pilord(x.b, `{gronn:${x.n[0]}}`) }, t = r.tall();
     if (n <= 2 && t < .3) { const l = r.trekk(OV, 4); return { type: "par", sp: "Finn parene: bokmål og nynorsk.", par: l.map(y => [y.b, y.n[0]]), hint: "Begynn med dem som ligner mest.", losning: { t: "Slik hører de sammen:", f: F.tabell([["Bokmål", "Nynorsk"], ...l.map(y => [y.b, y.n[0]])]) } }; }
     if (t < .55) return fyll1(r, n, r.av(OVS), { sp: "Velg det nynorske ordet.", rett: "Ett ord er ikke nynorsk. Rett setningen.", hint: "Finn ordet som ligner mest på bokmål." });
     if (n < 4) return V(`Hva er **${x.b}** på nynorsk?`, x.n[0], [...ulikt([x.f, x.b]), ...andre(r, OV.filter(y => /^(en|et) /.test(y.b) === /^(en|et) /.test(x.b) && /^å/.test(y.b) === /^å/.test(x.b)).map(y => y.n[0]), x.n[0], 1)], los, { hint: "Kjenner du et mønster: *kv-, ei, au, -leg, -ing*?" });
     return { type: "tekst", sp: `Oversett til nynorsk: **${x.b}**`, svar: [...x.n, ...x.n.map(y => y.replace(/^(ein|ei|eit|å) /, ""))], haand: false, hint: `Det nynorske ordet begynner på **${x.n[0].replace(/^(ein|ei|eit|å) /, "")[0]}**.`, losning: los };
-  },
+  }, nn38[1]),
   rask: r => { const x = r.av(OV.filter(y => y.n[0].length <= 14)); return { q: x.b, svar: x.n[0], feil: ulikt([x.f, x.b, ...andre(r, OV.map(y => y.n[0]).filter(y => y.length <= 14), x.n[0], 1)], ...x.n).slice(0, 3) }; }
 });
 
@@ -397,7 +398,7 @@ const SM = {
   merk: (r, n, l, o) => { const q = l.filter(x => /^[A-Za-zÆØÅæøåé0-9-]+$/.test(galeOrd(x.s)[0]) && !/^-|-$/.test(galeOrd(x.s)[0])); if (q.length < 6) return SM.finnFeil(r, n, l, o); const a = n > 4 ? 2 : 1, m = r.trekk(q, n > 4 ? 4 : 3); return { type: "merk", sp: a > 1 ? o.merk2 : o.merk, tekst: r.bland(m.map((x, i) => i < a ? medOrd(x.s, `[${galeOrd(x.s)[0]}]`) : hel(x.s))).join(" "), hint: o.hint || "Les sakte, ett ord om gangen.", losning: m.slice(0, a).map(x => sLos(x, true)) }; },
   tekst3: (r, n, l, o) => { const m = trekkU(r, l, 3); return { type: "fyll", sp: o.velgAlle, tekst: m.map(x => x.s).join("\n"), hint: o.hint || "Ta én setning om gangen.", losning: m.map(x => sLos(x, true)) }; },
   antall: (r, n, l, o) => { const m = trekkU(r, l, 5), a = r.hel(1, 4), s = r.bland(m.map((x, i) => ({ x, ok: i < a, t: i < a ? hel(x.s) : galt(r, x) }))); return { type: "tall", sp: o.antall, fig: F.tabell(s.map((y, i) => [`${i + 1}`, y.t]), { topp: false }), svar: a, hint: "Gå gjennom setningene én for én.", losning: [{ t: `${a === 1 ? "Én setning er" : tallord(a)[0].toUpperCase() + tallord(a).slice(1) + " setninger er"} helt riktig${a === 1 ? "" : "e"}. Her er de som må rettes:` }, ...s.filter(y => !y.ok).map(y => sLos(y.x, true))] }; },
-  par: (r, n, l, o) => { const m = []; r.bland(l.filter(y => y.ord && !/^å /.test(y.ord))).forEach(y => { if (m.length < 4 && !m.some(z => z.ord === y.ord || rettOrd(z.s) === rettOrd(y.s))) m.push(y); }); return m.length < 3 ? SM.velg(r, n, l, o) : { type: "par", sp: o.par, par: m.map(x => [x.ord, lav(x)]), hint: "Begynn med dem du er sikker på.", losning: { t: "Slik hører de sammen:", f: F.tabell(m.map(x => [x.ord, `{gronn:${lav(x)}}`]), { topp: false }) } }; }
+  par: (r, n, l, o) => { const m = []; r.bland(l.filter(y => y.ord && !/^å /.test(y.ord) && !(o.ikkePar || []).includes(rettOrd(y.s)))).forEach(y => { if (m.length < 4 && !m.some(z => z.ord === y.ord || rettOrd(z.s) === rettOrd(y.s))) m.push(y); }); return m.length < 3 ? SM.velg(r, n, l, o) : { type: "par", sp: o.par, par: m.map(x => [x.ord, lav(x)]), hint: "Begynn med dem du er sikker på.", losning: { t: "Slik hører de sammen:", f: F.tabell(m.map(x => [x.ord, `{gronn:${lav(x)}}`]), { topp: false }) } }; }
 };
 const SPLAN = [, ["velg", "velg", "hvilken", "par"], ["velg", "hvilken", "sorter", "par", "finnFeil"], ["velg", "flere", "finnFeil", "hvorfor", "skriv", "tekst3"], ["rett", "merk", "flere", "skriv", "sorter"], ["merk", "rett2", "tekst3", "antall", "skriv", "rett"]];
 const STD = { velg: "Velg riktig ord.", velgAlle: "Velg riktig ord i hver setning.", hvilken: "Hvilken setning er riktig?", flere: "Hvilke setninger er riktige?", finnFeil: "Én av setningene har en feil. Hvilken?", rett: "Det er én feil i setningen. Rett den.", rett2: "Det er én feil i hver setning. Rett begge.", merk: "Ett ord er feil. Trykk på det.", merk2: "To ord er feil. Trykk på begge.", antall: "Hvor mange av setningene er helt riktige?", sorter: "Hvilken regel viser setningen?", skriv: "Skriv ordet som mangler.", par: "Finn parene." };
@@ -476,6 +477,28 @@ const setmaskin = (bank, bare) => (r, n) => SETM[r.av((bare || SETPLAN)[n])](r, 
 // FRI SKRIVING med fem grader: minst antall ord øker, og hver grad har egne krav. krav[n] = [[krav, punkt i sjekklisten], …]
 const FRIMIN = [, 40, 50, 60, 70, 75], nord = s => (s.match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length;
 const frig = (r, n, bank, krav, sjekk) => { const l = bank.filter(x => nord(x.eks) >= FRIMIN[n]), x = r.av(l.length > 7 ? l : bank), k = r.av(krav[n][x.ty] || krav[n]); return { type: "fri", sp: `${x.sp}\n**Ekstra krav til teksten din:** ${k[0]}`, sjekk: [...r.trekk(x.sjekk || sjekk, 3), k[1]], eksempel: x.eks, min: Math.min(FRIMIN[n], nord(x.eks)), start: x.start }; };
+/* ==================== Grad 4 og 5: hele avsnitt i stedet for løse setninger ==================== */
+// Grad 4 og 5 får for det meste de nye oppgavene. nye: [[grad 4-funksjoner], [grad 5-funksjoner]], hver er f(r, n)
+const tungt = (n, r, gammel, [fire, fem], a = [.4, .1]) => n < 4 || r.sjanse(a[n - 4]) ? gammel() : r.av(n < 5 ? fire : fem)(r, n);
+// «Tittel|tekst med [riktig|feil|kode]». K: kode → regelen. Setninger kan skilles med « / » når tegnene er det det handler om.
+const AVRE = /\[([^|\]]+)\|([^|\]]+)\|([a-z])\]/g, avst = s => [...s.matchAll(AVRE)].map(m => [m[1], m[2], m[3]]);
+const avb = t => L(t).map(l => { const i = l.indexOf("|"), tx = l.slice(i + 1); return { tit: l.slice(0, i), tx, st: avst(tx) }; });
+const avinn = (s, v, f = (a, b) => b) => { let k = -1; return s.replace(AVRE, (_, a, b) => v.includes(++k) ? f(a, b) : a).replace(/ \/ /g, " "); };
+const avset = x => x.tx.includes(" / ") ? x.tx.split(" / ") : x.tx.split(/(?<=[.!?]) (?=[A-ZÆØÅ\[«–])/);
+const avlos = (st, K) => [{ t: "Slik skal det være:", f: F.tabell([["Ikke", "Men"], ...st.map(s => [`{graa:${s[1]}}`, `{gronn:${s[0]}}`])]) }, ...[...new Set(st.map(s => s[2]))].slice(0, 3).map(k => ({ t: K[k] }))];
+const alleNr = x => x.st.map((_, i) => i), i4 = (r, l, a) => r.trekk(l, Math.min(a, l.length)).sort((p, q) => p - q);
+const AVM = {
+  fyll: (r, n, x, K, o) => { const v = i4(r, alleNr(x), 6); return { type: "fyll", sp: `Velg det som er riktig.\n**${x.tit}**`, tekst: avinn(x.tx, v, (a, b) => `[${a}|${b}]`), hint: o.hint, losning: avlos(v.map(i => x.st[i]), K) }; },
+  merk: (r, n, x, K, o) => { const v = i4(r, alleNr(x).filter(i => !/ /.test(x.st[i][1])), n > 4 ? 4 : r.hel(2, 3)); return { type: "merk", sp: `Teksten har **${tallord(v.length)} feil** (${o.hva}). Trykk på dem.\n**${x.tit}**`, tekst: avinn(x.tx, v, (a, b) => `[${b}]`), hint: o.hint, losning: avlos(v.map(i => x.st[i]), K) }; },
+  tell: (r, n, x, K, o) => { const v = i4(r, alleNr(x), r.hel(1, 5)); return { type: "tall", sp: `Hvor mange feil er det i teksten? Se etter **${o.hva}**.`, fig: bokser([[x.tit, avinn(x.tx, v), "graa"]]), svar: v.length, hint: `Det er mellom én og fem. ${o.hint}`, losning: avlos(v.map(i => x.st[i]), K) }; },
+  rett: (r, n, x, K, o) => { const s = avset(x), l = s.map((y, i) => avst(y).length > 1 ? y : s[i + 1] ? `${y} ${s[i + 1]}` : "").filter(y => y && avst(y).length > 1 && avst(y).length < 5 && avinn(y, []).length < 150), y = r.av(l), st = avst(y), v = i4(r, st.map((_, i) => i), n > 4 ? 3 : 2); return { type: "tekst", sp: `${stor(tallord(v.length))} steder er feil. Rett teksten.`, start: avinn(y, v), svar: avinn(y, []), noye: true, haand: false, ...(o.tegn ? { tegn: o.tegn } : {}), hint: o.hint, losning: avlos(v.map(i => st[i]), K) }; },
+  setning: (r, n, x, K, o) => { const s = avset(x), v = i4(r, s.map((_, i) => i).filter(i => avst(s[i]).length), n > 4 ? 3 : 2); return { type: "merk", sp: `**${stor(tallord(v.length))} setninger** har feil (${o.hva}). Trykk på dem.\n**${x.tit}**`, biter: s.map((y, i) => avinn(y, v.includes(i) ? [r.hel(0, avst(y).length - 1)] : [])), svar: v, hint: o.hint, losning: avlos(v.flatMap(i => avst(s[i])), K) }; },
+  regel: (r, n, x, K) => { const s = r.av(x.st.filter(y => K[y[2]])), a = Object.keys(K).filter(k => k !== s[2]); return V(`I teksten **${x.tit}** skal det stå *${s[0]}*, ikke *${s[1]}*. Hvorfor?`, K[s[2]], r.trekk(a, 2).map(k => K[k]), avlos([s], K), { fig: bokser([["", avinn(x.tx, [], a => a), "graa"]]), hint: "Finn stedet i teksten, og se på ordene rundt." }); }
+};
+const avm = (bank, K, o, ...slag) => slag.map(s => (r, n) => AVM[s](r, n, r.av(bank), K, o));
+// Korte tekster med spørsmål, fra lett til vanskelig: «== Tittel», teksten, «? spørsmål|riktig|feil|feil|forklaring»
+const pasb = t => t.trim().split(/^== /m).filter(Boolean).map(b => { const l = b.trim().split("\n"); return { tit: l[0], tx: l.slice(1).filter(x => !x.startsWith("? ")).join("\n").trim(), q: l.filter(x => x.startsWith("? ")).map(x => x.slice(2).split("|").map(y => y.replace(/\\n/g, "\n"))) }; });
+const pasm = (bank, hint) => (r, n) => { const x = r.av(bank), m = n > 4 ? x.q.slice(1) : x.q.slice(0, -1); return { passasje: { tittel: x.tit, tekst: x.tx }, deler: r.trekk(m, 2).map(q => V(q[0], q[1], q.slice(2, -1), q[q.length - 1], { hint })) }; };
 
 /* ==================== Rettskriving ==================== */
 /* ---------- Ett ord eller flere? ---------- */
@@ -1318,4 +1341,225 @@ const KRAV8 = [,
   [["Vis en **følelse** uten å si hvilken det er.", "Jeg viser en følelse uten å nevne den"], ["Bruk både en **scene** og et kort **referat**.", "Jeg har både scene og referat"], ["Skriv minst fire **replikker** med riktig linjeskift.", "Jeg har minst fire replikker med ny linje for hver"]],
   [["Gi en liten **ting** en viktig rolle.", "En ting har en viktig rolle"], ["Bruk et kort **tilbakeblikk** på to eller tre setninger.", "Jeg har et kort tilbakeblikk"], ["Bruk **setningslengden** til å skape spenning: korte setninger når det haster.", "Jeg har brukt korte setninger der det haster"]],
   [["La leseren forstå noe som **hovedpersonen ikke skjønner** selv.", "Leseren forstår mer enn hovedpersonen"], ["La **slutten** vise tilbake til noe fra den første setningen.", "Slutten viser tilbake til starten"], ["Bruk minst ett **semikolon eller én tankestrek** på riktig måte.", "Jeg har brukt semikolon eller tankestrek riktig"]]];
+/* ---------- Tegnsetting ---------- */
+const TAV8 = avb(`
+Turen|Pakk dette[:|;|k] ullsokker, regnjakke og matpakke. / Turen varer [3.–5. mai|3.-5. mai|f]. / Dere får en [e-post|e–post|b] med alt som er viktig. / Bussen har få plasser[;|,|s] noen må sitte på med foreldre. / Vi reiser uansett vær [– også|–også|i] hvis det snør. / Læreren sa det slik: [«Dårlig vær finnes ikke.»|»Dårlig vær finnes ikke.«|h]
+Kampen|Kampen [Norge–Finland|Norge - Finland|f] ble spennende. / Treneren hadde bare én beskjed[:|;|k] Hold på ballen! / Keeperen var skadd[;|,|s] reserven var bare seksten. / Den [17-årige|17–årige|b] spissen scoret [– helt|–helt|i] alene. / [«Vi ga alt», sa|«Vi ga alt,» sa|h] kapteinen.
+Bokanmeldelsen|Novella heter [«Stille vann»|»Stille vann«|h]. / Den handler om tre ting[:|;|k] vennskap, svik og tilgivelse. / Moren lyver[;|,|s] datteren vet det. / Les særlig sidene [12–18|12 - 18|f]. / Slutten [– som jeg ikke skal røpe –|-som jeg ikke skal røpe-|i] er overraskende. / Forfatteren har også skrevet [tv-serier|tv–serier|b].
+Butikken|Butikken er åpen [9–17|9-17|f]. / På døra henger en lapp[:|;|k] «Straks tilbake.» / Eieren er borte[;|,|s] køen vokser. / [«Når åpner dere?» spurte|«Når åpner dere»? spurte|h] en kunde. / Til slutt [– etter en halvtime –|–etter en halvtime–|i] kom eieren løpende. / Et [A4-ark|A4–ark|b] med nye tider ble hengt på døra.
+Museet|Utstillingen dekker årene [1850–1900|1850 - 1900|f]. / Her finner du alt[:|;|k] klær, leker og verktøy. / Noen rom er mørke[;|,|s] der henger de gamle tegningene. / Guiden kalte en rusten spiker et [«kunstverk»|»kunstverk«|h] og blunket. / På en [tv-skjerm|tv - skjerm|b] gikk gamle filmer. / Etterpå kjøpte vi is [– selv|-selv|i] om det regnet.
+Intervjuet|Hun har to yrker[:|;|k] snekker og sanger. / Om dagen bygger hun hus[;|,|s] om kvelden står hun på scenen. / [«Jeg trenger begge deler», sier|«Jeg trenger begge deler,» sier|h] hun. / Turneen [Bergen–Bodø|Bergen - Bodø|f] starter i juni. / Publikum er alt fra [7-åringer|7–åringer|b] til besteforeldre. / Og gitaren [– den|–den|i] har hun bygd selv.`);
+const TAVK = { ...TREGEL, s: "To helsetninger uten *og* eller *men* mellom seg kan ikke bare ha komma. Bruk **semikolon** eller punktum." };
+const tavo = { hva: "tegnsetting", hint: "Se på strekene, hermetegnene og tegnet foran oppramsinger.", tegn: [":", ";", ",", "–", "-", "«", "»"] };
+const tegn8 = [avm(TAV8, TAVK, tavo, "setning", "rett", "regel"), avm(TAV8, TAVK, tavo, "setning", "tell", "rett", "regel")];
+
+/* ---------- Sterke og svake verb ---------- */
+const SAV8 = avb(`
+Strømbruddet|Vinden var sterk, og plutselig [smalt|smelte|a] døra igjen. Alt ble mørkt, men stearinlyset på bordet [brant|brente|a] ennå. Far hadde [funnet|finnet|p] en lykt, og mor [hengte|hang|o] den i taket. Så [satt|sittet|s] vi der og [drakk|drikket|s] kakao til strømmen [kom|kommet|s] tilbake.
+Sykkeltyven|Noen hadde [stjålet|stjelt|p] sykkelen min. Jeg [sprang|springte|s] rundt kvartalet og [fant|finnet|s] den bak kiosken. Låsen var [brutt|brytet|p], og jakka mi [hang|hengte|a] fortsatt på styret. En dame [hjalp|hjelpte|s] meg hjem. Hun hadde [sett|så|p] alt fra vinduet.
+Leirskolen|Den første kvelden [sang|syngte|s] vi rundt bålet. Ida [brente|brant|o] pølsene sine, og jeg [bet|bitte|s] meg i tunga. Vi hadde [gått|gådd|p] hele dagen, så ingen [lå|ligget|s] våkne lenge. Midt på natta [slengte|slang|o] noen en sko ut av teltet. Ingen har [fått|fikk|p] vite hvem det var.
+På museet|Før [skar|skjærte|s] folk mønster i treet med kniv. En slik kiste [sto|ståtte|s] i hallen. På veggen [hang|hengte|a] et teppe som hadde [tatt|tok|p] to år å lage. Huset rundt [brant|brente|a] ned i 1904, men noen hadde [båret|bært|p] teppet ut først.
+Brannøvelsen|Da alarmen [gikk|gådde|s], [slapp|slippet|s] alle det de hadde i hendene. Læreren [grep|gripte|s] lista, og vi [løp|løpte|s] ut. Han som [sov|sovde|s] i biblioteket, hadde ikke [hørt|hørte|p] noe. Til slutt [hengte|hang|o] rektor opp en lapp: Alle var ute på to minutter.
+Fisketuren|Bestemor [satt|sittet|s] bakerst i båten og [lo|ledde|s]. Hun hadde [skrevet|skrivd|p] ned alle værtegnene i en bok. Da fisken [bet|bitte|s] på, [skrek|skrikte|s] måkene over oss. Etterpå [hengte|hang|o] vi klærne til tørk, og ovnen [brant|brente|a] hele natta.`);
+const SAVK = { s: "Et **sterkt** verb har ingen endelse i preteritum: *drikke – drakk*, *springe – sprang*.", p: "Etter *har, hadde* og *var* står verbet i **perfektum partisipp**: *har drukket, hadde hørt*.", a: "Det skjer **av seg selv**. Da brukes den sterke formen: *hang, brant, smalt*.", o: "**Noen gjør det med noe.** Da brukes den svake formen: *hengte, brente, slengte*." };
+const savo = { hva: "verbformer", hint: "Finn verbene først. Skjer det av seg selv, eller gjør noen noe med noe?" };
+const sterk8 = [avm(SAV8, SAVK, savo, "merk", "fyll", "rett"), avm(SAV8, SAVK, savo, "merk", "tell", "rett", "regel")];
+
+/* ---------- Ligge og legge, sitte og sette, har og partisipp ---------- */
+const PAV8 = avb(`
+Nøklene|Nøklene [lå|la|l] ikke der jeg [la|lå|l] dem i går. Veska hadde [stått|sto|p] på stolen hele natta. Til slutt fant jeg dem. De hadde [ligget|lagt|l] under avisa hele tida. Nå skal jeg [legge|ligge|l] dem i en skål ved døra, og så skal jeg [sette|sitte|t] skåla på hylla.
+Kinokvelden|Vi [satte|satt|t] oss på første rad. Foran oss [satt|satte|t] ingen. Jeg hadde [sett|så|p] filmen før, men Omar hadde ikke [lest|leste|p] boka. Da lyset kom på, hadde noen [lagt|ligget|l] igjen et skjerf på setet. Det må ha [ligget|lagt|l] der siden forrige film.
+Hytta|Da vi kom fram, [lå|la|l] snøen helt opp til vinduene. Vi kunne ha [gitt|ga|p] opp, men vi [satte|satt|t] i gang. Etter to timer [satt|satte|t] vi inne med kakao. Den [brukne|brukket|b] skia [ligger|legger|l] der ennå.
+Korøvelsen|Koret har [øvd|øvde|p] i tre uker. I går [satt|satte|t] alle i salen klokka fem. Dirigenten [la|lå|l] notene på stativet og [satte|satt|t] på mikrofonen. Hun hadde [skrevet|skrev|p] inn pausene med rødt. Så ba hun alle [sitte|sette|t] helt stille.
+Katten|Katten har [ligget|lagt|l] på trappa siden i morges. Det [forsvunne|forsvunnet|b] halsbåndet [lå|la|l] i en busk. Noen må ha [funnet|fant|p] det og [lagt|ligget|l] det der. Nå har katten [satt|sittet|t] klørne i sofaen igjen. Vi skulle ha [kjøpt|kjøpte|p] en klorestolpe.
+Eksperimentet|Elevene [satte|satt|t] glasset i vinduskarmen og [la|lå|l] et lokk over. Der har det [stått|sto|p] i en uke. Dråpene har [lagt|ligget|l] seg under lokket. Det [frosne|frosset|b] glasset i kjøleskapet ble helt annerledes. Nå kan de [sette|sitte|t] strek under svaret: Vannet har ikke [forsvunnet|forsvant|p].`);
+const PAVK = { l: "*ligge – lå – har ligget*: Noe **er** et sted.\n*legge – la – har lagt*: Noen **plasserer** noe.", t: "*sitte – satt – har sittet*: Noen **er** et sted.\n*sette – satte – har satt*: Noen **plasserer** noe.", p: "Etter *har, hadde* og *ha* står verbet i **perfektum partisipp**, ikke i preteritum.", b: "Partisippet står foran et substantiv i **bestemt form**. Da får det *-e*: *den brukne skia*." };
+const pavo = { hva: "verbformer", hint: "Spør: Er noe et sted, eller plasserer noen noe? Se også etter *har, hadde* og *ha*." };
+const part8 = [avm(PAV8, PAVK, pavo, "merk", "fyll", "rett"), avm(PAV8, PAVK, pavo, "merk", "tell", "rett", "regel")];
+
+/* ---------- Samsvarsbøyning ---------- */
+const MAV8 = avb(`
+Den nye skolen|Det [nye|nytt|b] bygget er [stort|store|t] og [lyst|lys|t]. Fargen på veggene er [mild|milde|k]. Det er et [norsk|norskt|u] firma som har tegnet det. Elevene er [stolte|stolt|f] av skolen, men det er ikke [noen|noe|n] sykkelstativer ennå.
+Loppemarkedet|Prisen på skoene var [lav|lave|k]. Jeg fant et [gammelt|gammel|t] kamera og to [små|liten|f] bøker. Selgeren hadde et [vennlig|vennligt|u] smil. Den [lille|liten|b] lampa var visst solgt. Det var ikke [noe|noen|n] syltetøy igjen, men bollene var [ferske|fersk|f].
+Stranda|Vannet var [kaldt|kald|t], men steinene ved vannet var [varme|varmt|f]. Vi så et [sjeldent|sjelden|t] dyr i det [høye|høyt|b] gresset. En av båtene var [rød|røde|k]. Det var et [deilig|deiligt|u] bad, og ingen av oss hadde [noe|noen|n] hastverk med å gå hjem.
+Laget|Laget vårt er [ungt|ung|t], men spillerne er [sterke|sterk|f]. En av dem er [finsk|finske|k]. Treneren har et [tydelig|tydeligt|u] mål: Det [lille|lite|b] laget skal slå de [store|stor|b] klubbene. Vi har ikke [noen|noe|n] reserver, så alle må være [friske|frisk|f].
+Middagen|Lukta av løkene var [skarp|skarpe|k]. Brødet var [ferskt|fersk|t], og det [grønne|grønt|b] eplet var [surt|sur|t]. Vi hadde ikke [noe|noen|n] smør, og tallerkenene var [skitne|skitten|f]. Det ble et [hyggelig|hyggeligt|u] måltid likevel.
+Skipsmuseet|Taket over skipene er [høyt|høye|k]. Ett av skipene er [svart|svarte|k]. Det [gamle|gammelt|b] seilet er hengt opp på veggen. Det er et [historisk|historiskt|u] rom, men skiltene er [nye|nytt|f]. Den [lange|lang|b] køen forsvant til slutt, og da var det ikke [noen|noe|n] billetter igjen.`);
+const MAVK = { t: "Substantivet er **intetkjønn** (*et*). Da får adjektivet *-t*.", u: "Adjektiv på *-ig* og *-sk* får **ikke** *-t* i intetkjønn: *et vennlig smil, et norsk firma*.", f: "Substantivet er **flertall**. Da får adjektivet *-e* (*liten* blir *små*).", b: "Etter *den, det* og *de* står adjektivet i **bestemt form** med *-e* (*liten* blir *lille*).", k: "Adjektivet retter seg etter **hovedordet**, ikke etter ordet som står nærmest.", n: "*Noe* brukes om det du **ikke kan telle**, *noen* om det du kan telle." };
+const mavo = { hva: "bøyning", hint: "Finn substantivet som ordet hører til. Er det *en*, *et* eller flertall?" };
+const sams8 = [avm(MAV8, MAVK, mavo, "merk", "fyll", "rett"), avm(MAV8, MAVK, mavo, "merk", "tell", "rett", "regel")];
+
+/* ---------- Fagartikkelen: korte artikler med spørsmål ---------- */
+const FAGP = pasb(`
+== Når havet puster
+Hvorfor forsvinner stranda to ganger i døgnet? Denne artikkelen forklarer hvordan månen flytter havet.
+
+**Månen trekker**
+Månen trekker på jorda, og mest på den siden som er nærmest. Der buler havet litt ut, og det samme skjer på motsatt side av jorda. Når jorda snur seg, kommer nye kyster inn i en bul, og vannet stiger. Det er ganske sykt når man tenker på det.
+
+**Ulikt fra sted til sted**
+Lengst nord i landet kan forskjellen på flo og fjære være rundt tre meter. På Sørlandet er den ofte bare noen titalls centimeter.
+? Hva er **problemstillingen** i artikkelen?|Hvordan får månen havet til å stige og synke?|Hvorfor er vannet varmere på Sørlandet?|Hvordan oppstår stormer på havet?|Problemstillingen står i innledningen. Resten av artikkelen svarer på den.
+? Hvilken setning er **ikke saklig nok** for en fagartikkel?|Det er ganske sykt når man tenker på det.|Månen trekker på jorda.|På Sørlandet er den ofte bare noen titalls centimeter.|Setningen er muntlig og sier hva skribenten synes.
+? Hvilken **mellomtittel** kunne erstattet «Ulikt fra sted til sted»?|Store forskjeller langs kysten|Månens overflate|Derfor er havet salt|Mellomtittelen skal si hva avsnittet handler om: forskjellene mellom nord og sør.
+? Hvilken **avslutning** passer best?|Månen bestemmer altså rytmen, mens kysten avgjør hvor mye vi merker til den.|Sola er også en stjerne, og den er veldig varm.|Alle bør ta en tur på stranda i ferien.|Avslutningen samler hovedpoengene og kommer ikke med noe helt nytt.
+? Hva mangler artikkelen for å bli mer **til å stole på**?|En henvisning til hvor tallene er hentet fra|En personlig fortelling om månen|Flere utropstegn og sterke ord|En fagartikkel viser hvor opplysningene kommer fra.
+== Seks prikker
+I 1829 ga en ung mann ut en bok om et nytt skriftsystem. Louis Braille var blind, og han ville at blinde skulle kunne lese like fritt som seende.
+
+**Et helt alfabet i en rute**
+Hvert tegn i punktskrift har plass til seks prikker. Prikkene er opphøyde, så leseren kjenner dem med fingertuppene. Seks prikker kan settes sammen på 63 måter, og det er nok til både bokstaver, tall og tegn.
+
+**Fortsatt i bruk**
+I dag finnes det leselister som gjør teksten på en skjerm om til punktskrift. Derfor er systemet ikke blitt borte, selv om mange også bruker lydbøker.
+? Hvilken **målgruppe** er teksten skrevet for?|Lesere som ikke kan noe om punktskrift fra før|Forskere som har laget leselister|Små barn som skal lære bokstavene|Teksten forklarer alt fra grunnen av, men med et voksent språk.
+? Hva gjør skribenten i **innledningen**?|Begynner med en hendelse og presenterer emnet|Lister opp alle kildene|Argumenterer for at alle bør lære punktskrift|En konkret hendelse vekker interesse før forklaringen kommer.
+? Hvilket ord bør en god fagartikkel **forklare**, fordi mange ikke kjenner det?|leselister|bokstaver|bok|En fagartikkel forklarer fagord. *Leselist* er et apparat som viser teksten som punktskrift.
+? Hvor passer denne setningen?\\n*Til sammenligning har det norske alfabetet 29 bokstaver.*|Rett etter setningen om 63 måter|Helt først i innledningen|Etter setningen om lydbøker|Setningen viser hvorfor 63 er nok, så den må stå ved siden av det tallet.
+? Hvorfor virker ordet *Derfor* i siste avsnitt?|Det viser at det ene er en følge av det andre|Det viser at noe skjedde tidligere|Det viser en motsetning|Fordi skjermer kan gi punktskrift, er systemet fortsatt i bruk. *Derfor* binder årsak og følge.
+== Boblene i brødet
+Et brød kan bli dobbelt så stort på en time. Hva er det som skjer i deigen?
+
+**Små organismer på jobb**
+Gjær er levende sopp. Når den får vann, varme og mel, bryter den ned sukkerstoffer og slipper ut gassen karbondioksid. Gassen blir fanget i den seige deigen, og deigen hever seg.
+
+**Varmen bestemmer farten**
+Gjær liker best temperaturer rundt 30 grader. I kjøleskapet går hevingen sakte. I stekeovnen dør gjæren, men da har boblene alt gjort jobben sin.
+? Hva handler det første avsnittet etter innledningen om?|Hvordan gjær lager gass|Hvilken temperatur gjær liker|Hvordan du steker brød|Mellomtittelen *Små organismer på jobb* peker mot gjæren.
+? Hvilken setning er en **forklaring av et fagord**?|Gjær er levende sopp.|Et brød kan bli dobbelt så stort på en time.|I kjøleskapet går hevingen sakte.|Setningen sier hva gjær **er**. Slik definerer vi et fagord.
+? Skribenten vil føye til: *Min mor baker verdens beste brød.* Hva er best?|Å la den være ute, for den er personlig og kan ikke sjekkes|Å sette den i innledningen, for da blir teksten morsom|Å bruke den som avslutning|En fagartikkel skal kunne sjekkes. Familien din er ikke en kilde til hvordan gjær virker.
+? Hvilken **avslutning** svarer på problemstillingen?|Det er altså gass fra levende gjær som får deigen til å vokse.|Nå er det bare å sette i gang og bake!|Brød har vært mat for mennesker i tusenvis av år.|Problemstillingen spør hva som skjer i deigen. Avslutningen må svare på akkurat det.
+? Hvordan henger de to avsnittene sammen?|Det første forklarer hva som skjer, det andre hva som styrer farten|Det første er for, det andre er mot|De sier det samme med ulike ord|Rekkefølgen er logisk: først prosessen, så det som påvirker den.
+== Lyden som kommer tilbake
+Rop «hallo» mot en fjellvegg, og fjellet svarer. Hvorfor gjør ikke stueveggen det samme?
+
+**Lyd bruker tid**
+Lyd går omtrent 340 meter i sekundet gjennom lufta. Treffer den noe hardt, blir den kastet tilbake. Er veggen langt unna, rekker du å høre ditt eget rop først, og så ekkoet.
+
+**Små rom svarer for fort**
+I en stue kommer lyden tilbake etter et par hundredeler av et sekund. Øret klarer ikke å skille de to lydene. Sofaer og gardiner demper dessuten lyden.
+? Hvilket spørsmål skal artikkelen **svare på**?|Hvorfor hører vi ekko i fjellet, men ikke i stua?|Hvordan bygger man et stille hus?|Hvor høyt kan et menneske rope?|Spørsmålet står i innledningen: *Hvorfor gjør ikke stueveggen det samme?*
+? Hva slags **tekstbinding** er *dessuten* i siste setning?|Det legger til noe mer av samme slag|Det viser en motsetning|Det viser tid|*Dessuten* betyr *i tillegg*. Møblene er enda en grunn til at vi ikke hører ekko.
+? Hvilken opplysning burde hatt en **kilde**?|At lyden går omtrent 340 meter i sekundet|At det finnes vegger i en stue|At man kan rope «hallo»|Tall som leseren ikke kan vite fra før, bør ha en kilde.
+? Hvilken setning ville **brutt med tonen**?|Fjell er forresten mye kulere enn stuer.|En tom gymsal kan derfor gi ekko.|Myke flater kaster mindre lyd tilbake enn harde.|Setningen er muntlig og sier hva skribenten liker.
+? Hvilken **figur** ville hjulpet leseren mest?|En tegning av lyden som går til veggen og tilbake|Et bilde av en pen sofa|En liste over norske fjell|En figur skal vise det som er vanskelig å se for seg.
+== Isen som flytter fjell
+En isbre ser ut til å ligge helt stille. Likevel har isbreer formet mye av det norske landskapet. Hvordan er det mulig?
+
+**Snø blir til is**
+Når det faller mer snø om vinteren enn det smelter om sommeren, hoper snøen seg opp. Tyngden presser den sammen til is. Når isen er tykk nok, begynner den å gli sakte nedover.
+
+**Som sandpapir**
+Isen drar med seg stein og grus. Steinene skraper mot fjellet under og graver ut daler. Mange norske fjorder er slike daler som havet har fylt.
+? Hvilket **virkemiddel** er mellomtittelen «Som sandpapir»?|En sammenligning|En overdrivelse|Et sitat|*Som* viser at to ting blir sammenlignet: breen og sandpapiret.
+? I hvilken **rekkefølge** forklarer teksten?|Først hvordan isen blir til, så hva den gjør|Først fjordene, så snøen|Først årsaken til at breer smelter, så følgene|Teksten følger prosessen fra snø til fjord.
+? Hvilken setning bør stå **først i siste avsnitt** hvis du vil gjøre overgangen tydeligere?|Når isen først er i bevegelse, former den landskapet.|Det finnes også isbreer i andre land.|Snø er frosset vann.|Setningen peker tilbake til at isen glir, og fram til det den gjør.
+? Hvilken påstand kan teksten **ikke** gi deg svar på?|Hvor mange isbreer det er i Norge|Hvorfor isen begynner å gli|Hvordan en fjord kan bli til|Antallet er ikke nevnt. Da må du finne en annen kilde.
+? Hvilken **avslutning** passer best?|Isen beveger seg altså sakte, men med steinene som verktøy har den gravd ut hele daler.|Derfor er det farlig å gå på isbreer uten fører.|Isbreer er noe av det vakreste vi har.|Avslutningen samler svaret på spørsmålet i innledningen.`);
+const fag8 = [[pasm(FAGP, "Gå tilbake til teksten, og se på avsnittet det gjelder.")], [pasm(FAGP, "Gå tilbake til teksten, og se på avsnittet det gjelder.")]];
+
+/* ---------- Novella: korte utdrag med spørsmål ---------- */
+const NOVP = pasb(`
+== Kaffekoppen
+Mor hadde satt fram to kopper. Hun gjorde det hver morgen nå, og hver morgen satte hun den ene inn igjen uten å si noe.
+
+– Skal du ha mer brød? spurte hun.
+
+Jeg ristet på hodet. Ute startet en bil. Hun løftet hodet, bare et øyeblikk, og så ned i koppen sin igjen.
+
+– Det er meldt regn, sa hun.
+? Hva forteller de **to koppene** oss?|At noen mangler i huset|At mor er veldig tørst|At det kommer gjester|Hun setter fram som før, men én er borte. Detaljen viser det uten å si det.
+? Hvorfor løfter moren hodet når bilen starter?|Hun håper eller venter at noen skal komme|Hun er redd for regnet|Hun er sint på naboen|Reaksjonen varer *bare et øyeblikk*. Hun lytter etter en bestemt bil.
+? Hva gjør replikken *– Det er meldt regn* med scenen?|Den viser at hun snakker om noe annet enn det hun tenker på|Den forklarer hva som har skjedd|Den gjør scenen til et referat|Når personer snakker om været, kan det være for å slippe å snakke om det viktige.
+? Hvilken setning ville **ødelagt** noe for leseren?|Hun savnet far, som hadde flyttet ut i mars.|Kjøleskapet duret.|Regnet kom før vi hadde ryddet av bordet.|Setningen forklarer alt. Da får ikke leseren tenke det ut selv.
+? Hva slags **slutt** er dette?|En åpen slutt der det viktigste ikke blir sagt|En lykkelig slutt der alt er løst|En overraskende slutt som snur alt|Vi får ikke vite hvem som er borte, eller hva som skjer videre.
+== Hopp
+Tårnet var høyere enn det hadde sett ut fra bakken. Amir sto med tærne utenfor kanten. Bak ham pustet de andre i køen.
+
+– Kom igjen, da, sa Jonas.
+
+Vannet lå svart og blankt der nede. Han tenkte på videoen fra i fjor. Alle hadde sett den.
+
+Han bøyde knærne.
+? Er teksten mest **scene** eller **referat**?|Scene, for vi følger øyeblikket sekund for sekund|Referat, for mye tid blir hoppet over|Referat, for den har en replikk|Vi ser, hører og er til stede akkurat da det skjer.
+? Hva er **konflikten** i utdraget?|Amir vil ikke dumme seg ut igjen, men er redd|Jonas vil ta plassen til Amir|Tårnet skal rives|*Videoen fra i fjor* antyder at noe gikk galt sist. Nå står han der igjen.
+? Hvorfor forklarer ikke forfatteren hva som er på videoen?|Leseren skal ane det og bli nysgjerrig|Det er en feil i teksten|Det er ikke viktig for historien|En novelle forklarer lite. Hullet i teksten skaper spenning.
+? Hva er virkningen av den **korte siste setningen**?|Den stopper tida rett før noe skjer|Den gjør teksten mer saklig|Den viser at Amir ga opp|*Han bøyde knærne* er siste øyeblikk før valget. Vi får ikke vite hva han gjør.
+? Hvilken setning passer best hvis du vil vise at Amir er redd, **uten** å si det?|Fingrene hans hadde låst seg om rekkverket.|Amir var veldig redd for å hoppe.|Det er vanlig å være redd i høyden.|Kroppen viser følelsen. Leseren trekker slutningen selv.
+== Heisen
+Hun sa hei. Han sa hei. Så begynte de begge å studere tallene over døra.
+
+Fire. Tre.
+
+Det var ti år siden de hadde delt pult, matpakke og en plan om å reise jorda rundt. Nå delte de tre kvadratmeter og et speil ingen av dem så i.
+
+To.
+
+– Du, sa han.
+
+Døra gikk opp.
+? Hvor lang tid går det i **handlingen**?|Under et minutt|En hel dag|Ti år|Alt skjer på en heistur. Det er vanlig i noveller at handlingen er kort.
+? Hvilken setning er et **tilbakeblikk**?|Det var ti år siden de hadde delt pult, matpakke og en plan om å reise jorda rundt.|Så begynte de begge å studere tallene over døra.|Døra gikk opp.|Setningen forteller om noe som skjedde lenge før heisturen.
+? Hva gjør **tallene** *Fire. Tre. … To.* med teksten?|De teller ned og skaper spenning|De viser hvor gamle personene er|De forteller hvor mange som er i heisen|Tallene viser etasjene og at tida holder på å renne ut.
+? Hva viser *et speil ingen av dem så i*?|At de unngår å se på hverandre|At speilet er knust|At heisen er mørk|I speilet ville blikkene deres ha møttes.
+? Hva er det åpne spørsmålet når teksten **slutter**?|Hva han hadde tenkt å si|Hvilken etasje de bor i|Om heisen er i stykker|Replikken *– Du* blir avbrutt. Leseren må tenke resten.
+== Sekken
+Læreren leste opp navnet mitt som om det var et fremmedord. Tjueåtte ansikter snudde seg.
+
+Det var én ledig stol, og på den sto det en sekk.
+
+Jenta ved siden av så på meg. Så på sekken. Så på meg igjen. Klokka på veggen tikket.
+
+Hun tok sekken og satte den på gulvet.
+? Hva slags **åpning** har teksten?|Rett inn i handlingen|En lang skildring av et sted|En forklaring av hvem jeg-personen er|Vi er midt i klasserommet fra første setning.
+? Hva kan **sekken på stolen** stå for?|At det ikke er plass til den nye ennå|At jenta har mange bøker|At læreren er streng|Sekken stenger plassen. Når den flyttes, slipper jeg-personen inn.
+? Hvem er **jeg-personen**, ut fra det teksten viser?|En ny elev|Læreren|Jenta med sekken|Navnet er fremmed for læreren, og alle snur seg.
+? Hvordan **drøyer** forfatteren øyeblikket?|Med korte setninger om blikket og klokka som tikker|Med en lang forklaring om skolen|Med et hopp fram i tid|Hvert blikk får sin egen setning. Da går tida sakte for leseren.
+? Hva er **vendepunktet**?|At jenta flytter sekken|At klokka tikker|At læreren leser opp navnet|Den lille handlingen forandrer situasjonen fra avvisning til plass.
+== Naboens hund
+Hunden hadde ikke bjeffet på tre dager.
+
+Først var det bare deilig. Vi sov til åtte. Far plystret mens han barberte seg.
+
+Den fjerde dagen gikk jeg bort til gjerdet. Skåla sto der, full av regnvann. Gardinene var trukket for.
+
+– Kanskje de har reist bort, sa far. Han plystret ikke lenger.
+? Hva gjør **første setning** med leseren?|Den får oss til å lure på hva som har skjedd|Den forklarer hele historien|Den beskriver hvordan hunden ser ut|Noe vanlig er plutselig borte. Da vil vi vite hvorfor.
+? Hvilken detalj er et **frampek** om at noe er galt?|Skåla som er full av regnvann|At de sov til åtte|At far barberte seg|Ingen har brukt eller tømt skåla på flere dager.
+? Hvordan ser vi at **far** har blitt urolig?|Han plystrer ikke lenger|Han sier at han er redd|Han ringer politiet|Plystringen kommer igjen to ganger. Forandringen viser følelsen.
+? Hvordan forandrer **stemningen** seg?|Fra lettelse til uro|Fra uro til glede|Fra sinne til latter|*Først var det bare deilig.* Etter hvert blir stillheten skummel.
+? Hvilken setning ville passet best som **fortsettelse**?|Jeg la hånda på porten. Den var ikke låst.|Hunder må ha mat og vann hver dag.|Alt ordnet seg, og alle ble glade.|Den holder på spenningen og fører handlingen videre med en konkret handling.`);
+const nov8 = [[pasm(NOVP, "Se etter det teksten viser, men ikke sier.")], [pasm(NOVP, "Se etter det teksten viser, men ikke sier.")]];
+
+/* ---------- Nynorsk 3 og oversette: hele setninger ---------- */
+const N3SET = setb(`
+Hun skrev et langt brev til tanten sin.|[Ho|Hun] [skreiv|skrev] [eit|et] langt brev til tanta [si|sin].
+Gutten løp hjem og hentet ballen.|[Guten|Gutten] [sprang|løp] [heim|hjem] og [henta|hentet] ballen.|sprang=spratt
+Vi har funnet en rød sykkel ved veien.|Vi har [funne|funnet] [ein|en] [raud|rød] sykkel ved vegen.
+De drakk varm saft og spiste brød.|[Dei|De] drakk varm saft og [åt|spiste] brød.
+Han har aldri sunget så høyt før.|Han har aldri [sunge|sunget] så [høgt|høyt] før.
+Den hvite katten forsvant i går kveld.|Den [kvite|hvite] katten [forsvann|forsvant] i går kveld.
+Jeg fikk et grønt eple og en myk brødskive.|[Eg|Jeg] [fekk|fikk] [eit|et] grønt eple og ei [mjuk|myk] brødskive.
+Fuglene fløy lavt over vannet.|[Fuglane|Fuglene] [flaug|fløy] [lågt|lavt] over [vatnet|vannet].
+Det var en farlig, men vakker tur.|Det var [ein|en] [farleg|farlig], men vakker tur.|vakker=fin
+Hele klassen så den nye filmen.|[Heile|Hele] klassen [såg|så] den nye filmen.
+Hun har ligget syk i tre dager.|[Ho|Hun] har [lege|ligget] sjuk i tre [dagar|dager].
+Jeg fant boka under senga.|[Eg|Jeg] [fann|fant] boka under senga.
+Isen brakk, og alle ble redde.|Isen [brotna|brakk], og alle [vart|ble] redde.|vart=blei, brotna=brast/knakk
+De nye elevene snakket ikke så mye.|[Dei|De] nye [elevane|elevene] [snakka|snakket] [ikkje|ikke] så [mykje|mye].`);
+const OVSET = setb(`
+Hvorfor kommer du alltid for sent?|[Kvifor|Hvorfor] [kjem|kommer] du alltid for [seint|sent]?
+Jeg vet ikke hva som skjedde.|[Eg|Jeg] [veit|vet] [ikkje|ikke] [kva|hva] som skjedde.|skjedde=hende
+De snakket om de to filmene.|[Dei|De] [snakka|snakket] om dei to [filmane|filmene].
+Dere må spørre læreren først.|De må [spørje|spørre] [læraren|læreren] først.|de=dokker, spørje=spørja, først=fyrst
+Hun fortalte bare en del av sannheten.|[Ho|Hun] [fortalde|fortalte] [berre|bare] [ein|en] del av [sanninga|sannheten].
+Hvem har spist opp hele kaka?|[Kven|Hvem] har [ete|spist] opp [heile|hele] kaka?
+De fleste var enige om det.|[Dei|De] fleste var [einige|enige] om det.|einige=samde
+Noen ganger må vi begynne på nytt.|[Nokre|Noen] [gonger|ganger] må vi byrje på nytt.|byrje=byrja/begynne/begynna/starte/starta
+Jeg kjenner ingen her, men det gjør ikke noe.|[Eg|Jeg] kjenner ingen her, men det [gjer|gjør] [ikkje|ikke] [noko|noe].
+Hva heter søsteren din?|[Kva|Hva] [heiter|heter] [søstera|søsteren] [di|din]?|søstera=systera
+Det er mye å se på, også for barn.|Det er [mykje|mye] å [sjå|se] på, også for barn.|barn=born, også=òg
+Hvordan kom du deg hjem i går?|[Korleis|Hvordan] kom du deg [heim|hjem] i går?
+Boka hennes lå på gulvet.|Boka [hennar|hennes] [låg|lå] på golvet.`);
+const n3x = [["rett", "skriv", "bygg", "merk"], ["skriv", "skriv", "rett", "rett"]], nn38 = [N3SET, OVSET].map(b => n3x.map(s => s.map(m => (r, n) => SETM[m](r, n, b))));
 }

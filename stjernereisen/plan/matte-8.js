@@ -1,4 +1,4 @@
-/* Planen for matte, 8. trinn. Formatet står i js/plan.js. Ferdighetene ligger i fag/matte-8.js og fag/matte-8b.js. */
+/* Planen for matte, 8. trinn. Formatet står i js/plan.js. Ferdighetene ligger i fag/matte-8.js, fag/matte-8b.js og fag/matte-8c.js. */
 plan("matte", 8, {
   sett: ["matte-8"],
   kort: "Dette året går du fra å regne med tall til å regne med bokstaver. Du lærer å lage uttrykk, løse likninger og ulikheter, vise sammenhenger med grafer og skrive små programmer.",

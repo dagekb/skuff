@@ -5,7 +5,7 @@ plan("engelsk", 2, {
   laere: [
     "Stave navnet ditt på engelsk",
     "Lese korte ord, og ord med sh, ch, th, ck, ee og oo",
-    "Høre forskjell på de korte vokalene, som i cat, cup og cot",
+    "Høre forskjell på de korte vokalene, som i hat, hot og hut",
     "Kjenne igjen småordene som står i nesten alle tekster",
     "Forstå vanlige ord på skilt, i spill og i apper",
     "Finne ord som er i slekt med norske ord, og passe deg for dem som lurer deg",

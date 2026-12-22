@@ -19,11 +19,11 @@ plan("lesing", 1, {
   ],
   ikke: [
     ["Lyder som skrives med flere bokstaver: sj, skj, kj og ng.", 2],
-    ["Stumme bokstaver, som i gjerde og hjul.", 2],
+    ["Stumme bokstaver, som i hjul og hund.", 2],
     ["Tekster på nynorsk.", 2],
     ["Lengre fortellinger med flere deler.", 2],
     ["Å lese mellom linjene i en lang tekst.", 3],
-    ["Å lese tabeller og oppskrifter.", 3]
+    ["Å lese tabeller.", 3]
   ],
   uten: {},
   kap: [

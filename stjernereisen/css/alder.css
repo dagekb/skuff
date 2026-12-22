@@ -75,3 +75,5 @@
 [data-stil=ren] .rolig .ohode,[data-stil=ren] .mliv{color:var(--ink)}
 /* Bred skjerm: menyen står til venstre for de eldre */
 @media (min-width:1000px){[data-stil]:not([data-stil=lek]) body:not(.i-okt){padding-left:104px}[data-stil]:not([data-stil=lek]) .bunn{top:0;right:auto;width:104px;flex-direction:column;justify-content:flex-start;gap:8px;padding:76px 8px 8px;border-top:0;border-right:var(--bk) solid var(--kant)}[data-stil]:not([data-stil=lek]) .bunn a{flex:none;width:100%;min-height:62px}[data-stil]:not([data-stil=lek]) #app{padding-bottom:40px}[data-stil]:not([data-stil=lek]) body:not(.i-okt) :is(#app,.topp){max-width:1040px}}
+/* Engelske ord inne i en norsk forklaring skiller seg ut */
+:root:not([data-stil="lek"]) :is(.fork-t, .hint) .en.ord{font-style:italic}

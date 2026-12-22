@@ -45,7 +45,7 @@ const ordbit = s => s.split(" ");
 /* ---------- Motor 1: ordforråd ----------
    Linjer: bilde # engelsk (flere skrivemåter med /) # norsk # gruppe # setning med [ordet|feil|feil] # setningen på norsk # gåte på engelsk */
 const lagTema = t => R(t).map(([e, o, no, g, s, sno, q]) => ({ e, o: o.split("/")[0], alle: o.split("/"), no, g, s, sno, q }));
-const ordOppg = (T0, n, r, { gr = {}, unna = [], egne = {}, p = .3 } = {}) => {
+const ordOppg = (T0, n, r, { gr = {}, unna = [], egne = {}, p = .3, skjul = "" } = {}) => {
   if (egne[n] && r.sjanse(p)) { const x = r.av(egne[n]); return typeof x === "function" ? x(r) : x; }
   const w = r.av(T0), lik = (a, b) => a.no === b.no || a.o === b.o || a.e && a.e === b.e || unna.some(u => { const l = u.split(" "); return l.includes(a.o.replace(/ /g, "_")) && l.includes(b.o.replace(/ /g, "_")); });
   const bil = T0.filter(x => x.e && !/^[a-z]/i.test(x.e)), b = bil.length > 5 ? r.av(bil) : null;
@@ -61,18 +61,18 @@ const ordOppg = (T0, n, r, { gr = {}, unna = [], egne = {}, p = .3 } = {}) => {
     enno: () => ({ type: "valg", sp: `Hva betyr ${en(w.o)}?`, svar: w.no, feil: andre(w, 3).map(x => x.no), hint: eks(w), losning: los(w) }),
     noen: () => ({ type: "valg", sp: `Hva er **${w.no}** på engelsk?`, svar: w.o, feil: andre(w, 3).map(x => x.o), sprak: "en", hint: forst(w), losning: los(w) }),
     lydord: () => ({ type: "valg", sp: "Lytt til ordet. Hva betyr det?", ...lytt(w.o), svar: w.no, feil: andre(w, 3).map(x => x.no), hint: eks(w), losning: los(w) }),
-    bygg: () => { const k = r.av(T0.filter(x => /^[a-z]{3,8}$/.test(x.o))); return { type: "bygg", sp: `Bygg det engelske ordet for **${k.no}**.`, fig: k.e ? em(k.e) : undefined, svar: [...k.o], ekstra: r.trekk([..."aeiostnrlm"].filter(c => !k.o.includes(c)), n > 2 ? 3 : 1), hint: forst(k) + ` Det har ${k.o.length} bokstaver.`, losning: `Ordet staves **${[...k.o].join("-")}**: ${en(k.o)}.` }; },
+    bygg: () => { const k = r.av(T0.filter(x => /^[a-z]{3,8}$/.test(x.o))); return { type: "bygg", sp: `Bygg det engelske ordet for **${k.no}**.`, fig: k.e ? em(k.e) : undefined, svar: [...k.o], ekstra: r.trekk([..."aeiostnrlm"].filter(c => !k.o.includes(c)), n > 2 ? 3 : 1), hint: forst(k) + ` Det har ${k.o.length} bokstaver.`, losning: `Ordet staves **${[...k.o].join("-").replace(/- -/g, " ")}**: ${en(k.o)}.` }; },
     parord: () => { const l = ulikeOrd(T0, 5); return { type: "par", sp: "Hvilke ord hører sammen?", par: l.map(x => [en(x.o), x.no]), hint: "Begynn med ordene du er sikker på.", losning: l.map(x => `${en(x.o)} = ${x.no}`).join(", ") + "." }; },
     sorter: () => { const g = r.trekk(gn.filter(k => T0.filter(x => x.g === k).length >= 3), n > 2 && gn.length > 2 ? 3 : 2), l = r.bland(g.flatMap((k, i) => flere(T0.filter(x => x.g === k), g.length > 2 ? 2 + r.hel(0, 1) : 3 + r.hel(0, 1)).map(x => [x.o, i]))); return { type: "sorter", sp: "Legg ordene i riktig kurv.", kurver: g.map(k => gr[k]), ting: l, sprak: "en", hint: "Hva betyr ordet på norsk?", losning: l.map(([o]) => `${en(o)} = ${T0.find(x => x.o === o).no}`).join(", ") + "." }; },
-    utenfor: () => { const g = r.trekk(gn.filter(k => T0.filter(x => x.g === k).length >= 3), 2), a = flere(T0.filter(x => x.g === g[0]), 3), u = r.av(T0.filter(x => x.g === g[1])); return { type: "valg", sp: "Hvilket ord hører ikke sammen med de andre?", svar: u.o, feil: a.map(x => x.o), sprak: "en", hint: "Tre av ordene handler om det samme.", losning: `${og(a.map(x => en(x.o)))} hører sammen (${gr[g[0]].toLowerCase()}). ${en(u.o)} betyr **${u.no}** (${gr[g[1]].toLowerCase()}).` }; },
+    utenfor: () => { const g = r.trekk(gn.filter(k => !skjul.includes(k) && T0.filter(x => x.g === k).length >= 3), 2), a = flere(T0.filter(x => x.g === g[0]), 3), u = r.av(T0.filter(x => x.g === g[1])); return { type: "valg", sp: "Hvilket ord hører ikke sammen med de andre?", svar: u.o, feil: a.map(x => x.o), sprak: "en", hint: "Tre av ordene handler om det samme.", losning: `${og(a.map(x => en(x.o)))} hører sammen (${gr[g[0]].toLowerCase()}). ${en(u.o)} betyr **${u.no}** (${gr[g[1]].toLowerCase()}).` }; },
     alle: () => { const g = r.av(gn.filter(k => T0.filter(x => x.g === k).length >= 3)), a = flere(T0.filter(x => x.g === g), r.hel(2, 3)), f = flere(T0.filter(x => x.g && x.g !== g), 3); return { type: "flervalg", sp: `Finn alle ordene i gruppa «${gr[g].toLowerCase()}».`, riktige: a.map(x => x.o), feil: f.map(x => x.o), sprak: "en", hint: `Du skal finne ${tallord(a.length)} ord.`, losning: a.map(x => `${en(x.o)} = ${x.no}`).join(", ") + ". " + f.map(x => `${en(x.o)} = ${x.no}`).join(", ") + "." }; },
     fyll: () => ({ type: "fyll", sp: "Hvilket ord passer i setningen?", tekst: s.s, sprak: "en", hint: `Setningen betyr: «${s.sno.replace(/\*/g, "")}»`, losning: `${en(hel(s.s))} Det betyr: ${s.sno}` }),
     gaate: () => ({ type: "valg", sp: `${en(q.q)}`, svar: q.o, feil: andre(q, n > 3 ? 4 : 3).map(x => x.o), sprak: "en", hint: "Finn ett ord i gåten du kjenner. Hva handler den om?", losning: `Svaret er ${en(q.o)}, som betyr **${q.no}**.` }),
-    skriv: () => { const l = T0.filter(x => n > 4 ? x.o.length > 5 : x.o.length < 7), w = r.av(l.length > 5 ? l : T0); return { type: "tekst", sp: `Skriv **${w.no}** på engelsk${antB(w)}.`, fig: w.e && n < 5 ? em(w.e) : undefined, svar: w.alle, sprak: "en", hint: `Ordet begynner på **${w.o.slice(0, 2)}** og har ${w.o.replace(/[^a-z]/gi, "").length} bokstaver.`, losning: `**${stor1(w.no)}** heter ${en(w.o)} på engelsk. Det staves ${[...w.o].join("-")}.` }; },
+    skriv: () => { const l = T0.filter(x => n > 4 ? x.o.length > 5 : x.o.length < 7), w = r.av(l.length > 5 ? l : T0); return { type: "tekst", sp: `Skriv **${w.no}** på engelsk${antB(w)}.`, fig: w.e && n < 5 ? em(w.e) : undefined, svar: medTo(w.alle, w.no), sprak: "en", hint: `Ordet begynner på **${w.o.slice(0, 2)}** og har ${w.o.replace(/[^a-z]/gi, "").length} bokstaver.`, losning: `**${stor1(w.no)}** heter ${en(w.o)} på engelsk. Det staves ${[...w.o].join("-").replace(/- -/g, " ")}.` }; },
     skrivsetn: () => { const o = rette(s.s)[0], kilde = T0.find(x => x.s === s.s); return { type: "fyll", sp: `Skriv ordet som mangler${antB({ o })}: «${s.sno}»`, tekst: med(s.s, `[${o}]`), sprak: "en", hint: `Ordet begynner på **${o[0]}** og har ${o.replace(/[^a-z]/gi, "").length} bokstaver.`, losning: `${en(hel(s.s))} ${kilde.o === o ? `${stor1(kilde.no)} heter ${en(o)}.` : `Her står ordet slik: ${en(o)}.`}` }; },
-    gaateskriv: () => ({ type: "tekst", sp: `Hvilket ord er det? Skriv det på engelsk.\n${en(q.q)}`, svar: q.alle, sprak: "en", hint: `På norsk heter det «${q.no}».`, losning: `Svaret er ${en(q.o)}, som betyr **${q.no}**. Det staves ${[...q.o].join("-")}.` }),
+    gaateskriv: () => ({ type: "tekst", sp: `Hvilket ord er det? Skriv det på engelsk${antB(q)}.\n${en(q.q)}`, svar: medTo(q.alle, q.no), sprak: "en", hint: `På norsk heter det «${q.no}».`, losning: `Svaret er ${en(q.o)}, som betyr **${q.no}**. Det staves ${[...q.o].join("-").replace(/- -/g, " ")}.` }),
     lydsetn: () => { const f = andre(s, 6).filter(x => x.s && x.sno !== s.sno).slice(0, 3); return { type: "valg", sp: "Lytt til setningen. Hva betyr den?", ...lytt(hel(s.s)), svar: s.sno.replace(/\*/g, ""), feil: f.map(x => x.sno.replace(/\*/g, "")), hint: "Lytt etter ett ord du kjenner.", losning: `${en(hel(s.s))} Det betyr: ${s.sno}` }; },
-    feilord: () => { const [o, ...f] = rette(s.s), x = r.av(f); return { type: "merk", sp: "Ett ord er byttet ut, så setningen er blitt rar. Trykk på ordet som er feil.", tekst: med(s.s, `[${x}]`), sprak: "en", hint: `Setningen skulle bety: «${s.sno.replace(/\*/g, "")}»`, losning: `${en(x)} passer ikke her. Det skal stå ${en(o)}: ${en(hel(s.s))}` }; }
+    feilord: () => { const [o, ...f] = rette(s.s), f1 = f.filter(y => !/ /.test(y)), x = r.av(f1.length ? f1 : f); return { type: "merk", sp: "Ett ord er byttet ut, så setningen er blitt rar. Trykk på ordet som er feil.", tekst: med(s.s, `[${x}]`), sprak: "en", hint: `Setningen skulle bety: «${s.sno.replace(/\*/g, "")}»`, losning: `${en(x)} passer ikke her. Det skal stå ${en(o)}: ${en(hel(s.s))}` }; }
   };
   const v = { 1: ["enno", ...(b ? ["bildeord", "ordbilde", "bildeord", "parbilde"] : ["noen", "parord"])], 2: ["lydord", "noen", "bygg", "parord", ...(gn.length > 1 ? ["sorter"] : ["fyll"])], 3: ["fyll", "fyll", "gaate", ...(gn.length > 1 ? ["alle", "utenfor"] : ["parord"]), "bygg"], 4: ["skriv", "skrivsetn", "gaate", "lydsetn", ...(gn.length > 2 ? ["sorter"] : [])], 5: ["gaateskriv", "skrivsetn", "feilord", "skriv"] }[n];
   return G[r.av(v)]();
@@ -80,18 +80,23 @@ const ordOppg = (T0, n, r, { gr = {}, unna = [], egne = {}, p = .3 } = {}) => {
 const ordRask = T0 => r => { const w = r.av(T0), l = []; for (const x of r.bland(T0)) if (l.length < 3 && x.no !== w.no && x.o !== w.o && !l.some(y => y.o === x.o)) l.push(x); return { q: w.no, svar: w.o, feil: l.map(x => x.o), sprak: "en" }; };
 
 /* ---------- Motor 2: samtaler og fraser ----------
-   svar:    nivå # det noen sier # riktig svar # feil|feil|feil # hvorfor
+   svar:    nivå # det noen sier # riktig svar # feil|feil|feil # hvorfor # gruppe (samme gruppe kan forveksles) # navnene på de to som snakker, når de er nevnt
    fraser:  nivå # setning, gjerne med [ok|feil|feil] # norsk
    sit:     nivå # situasjon på norsk # riktig # feil|feil # hvorfor
-   dialog:  nivå # tittel # A: … # B: … # … (navnene settes inn for A og B) */
+   dialog:  nivå # tittel # A: … # B: … # … (navnene settes inn for A og B; «tittel@Tom|Ida» gir faste navn) */
+// Replikker som også kunne passet: [riktig replikk, replikk som ikke skal være feilsvar der]
+const PASSER = [[/thank/i, /thank/i], [/^I'm nine too|Come on, let's go|^Me too/, /Let's go swimming|^I have to go home|^Come with me|^Oh no! Come on/], [/^Yes, I|^Yes!|^Of course\. She/, /^Yes, very|^Come with me/], [/^You're welcome/, /glad you like/], [/^I'm a bit tired/, /^I have to go home/], [/^They are next/, /^Here you are/], [/^Here you are\.$/, /^Sure! But|glad you like/], [/^I will\. Thank/, /^Don't worry/], [/^Oh, now I get it/, /^I don't understand/], [/^Can you say that/, /speak up|What did you say/], [/glad you like/, /^You're welcome/], [/^Yes, it is\. Please/, /^Sure!/], [/^Don't worry|^Sure! But|^Open it/, /^Here you are|^Yes, it is|^Don't worry|^Sure! But/], [/^Wow, a kite/, /thank/i], [/^Yes, please\. It smells/, /thank/i],
+  [/^I don't understand|^I can't do/, /^I don't understand|^I can't do/], [/^Oh, I see|^Oh, now I get it|cool name/, /^Oh, I see|^Oh, now I get it/], [/What is it\?|What's the problem\?|speak up/, /What is it\?|What's the problem\?/], [/^I said/, /^(Sure\. )?Butterfly|^S-I|^I'm Siobhan|^I can't|^I don't/],
+  [/Let's look under/, /check the website|good idea|^Good luck|Then I'll go first/], [/^I see what you mean/, /sorry to hear|Then I'll go first/], [/^Shall we watch|^Of course\. Do you/, /^Of course\. Do you|^Yes, please! What/], [/^Ha ha|^I'd love to|^Yes, bring|^Good luck|^I think it's yours|^No, I started/, /good idea|check the website|^I'd love to|^Ha ha/], [/sorry to hear/, /^Good luck/], [/good idea/, /thank|Then I'll go first|^Ha ha|^I'd love to|check the website/i], [/^I'm sorry I laughed/, /^My best friend|^I think we should/],
+  [/looking for a present|^I'd like a hot|^Yes, a muffin/, /looking for a present|bought this torch|^A new one/], [/^Perfect! I'll|^Here you are\.$|^Yes, here it is|^Great, then|^A new one|bigger pair/, /^Perfect! I'll|^Here you are\.$|^Yes, here it is|^Great, then/], [/^Anything else|^Would you like bread/, /^Anything else|^Would you like bread/]];
 const lagSam = o => { const L3 = t => t ? R(t) : [], naer = n => l => l.filter(x => Math.abs(+x[0] - n) <= (n === 1 ? 0 : 1)); return { svar: L3(o.svar), fraser: L3(o.fraser), sit: L3(o.sit), dialog: L3(o.dialog), naer, egne: o.egne || {} }; };
 const samOppg = (S, n, r) => {
   if (S.egne[n] && r.sjanse(.3)) { const x = r.av(S.egne[n]); return typeof x === "function" ? x(r) : x; }
   const u = S.naer(n), nf = l => { const k = u(l), v = l.filter(x => +x[0] <= n + 1); return k.length > 3 ? k : v.length > 3 ? v : l; }, [A1, B1] = to(r), S0 = nf(S.svar), F0 = nf(S.fraser), Q0 = nf(S.sit), D0 = nf(S.dialog);
   const sv = r.av(S0), fr = r.av(F0), si = Q0.length ? r.av(Q0) : null, di = D0.length ? r.av(D0) : null, ulikFr = (x, k) => r.bland(S.fraser.filter(y => y[2] !== x[2] && hel(y[1]) !== hel(x[1]))).slice(0, k);
-  const bob = q => F.chat([[A1, en(q)], [B1, "…"]]), dl = d => d.slice(2).map((t, i) => [i % 2 ? B1 : A1, t.replace(/\bA\b(?=[!?,.])/g, A1).replace(/\bB\b(?=[!?,.])/g, B1)]);
+  const [Sa, Sb] = sv[6] ? L(sv[6]) : [A1, B1], tit = di ? di[1].split("@")[0].toLowerCase() : "", dl = d => { const [a, b] = d[1].includes("@") ? L(d[1].split("@")[1]) : [A1, B1]; return d.slice(2).map((t, i) => [i % 2 ? b : a, t.replace(/\bA\b(?=[!?,.])/g, a).replace(/\bB\b(?=[!?,.])/g, b)]); };
   const G = {
-    svar: () => ({ type: "valg", sp: r.av([`Hva passer det at ${B1} svarer?`, "Hvilket svar passer best?"]), fig: bob(sv[1]), svar: sv[2], feil: L(sv[3]), sprak: "en", hint: "Finn først ut hva spørsmålet eller setningen betyr.", losning: `${en(sv[2])} ${sv[4]}` }),
+    svar: () => ({ type: "valg", sp: r.av([`Hva passer det at ${Sb} svarer?`, "Hvilket svar passer best?"]), fig: F.chat([[Sa, en(sv[1])], [Sb, "…"]]), svar: sv[2], feil: L(sv[3]), sprak: "en", hint: "Finn først ut hva spørsmålet eller setningen betyr.", losning: `${en(sv[2])} ${sv[4]}` }),
     frase: () => ({ type: "valg", sp: `Hva betyr dette? ${en(hel(fr[1]))}`, svar: fr[2], feil: ulikFr(fr, 3).map(x => x[2]), hint: "Let etter ett ord du kjenner.", losning: `${en(hel(fr[1]))} betyr «${fr[2]}»` }),
     noen: () => ({ type: "valg", sp: `Hvordan sier du «${fr[2]}» på engelsk?`, svar: hel(fr[1]), feil: ulikFr(fr, 3).map(x => hel(x[1])), sprak: "en", hint: "Let etter ett ord du kjenner.", losning: `«${fr[2]}» er ${en(hel(fr[1]))}` }),
     lyd: () => ({ type: "valg", sp: "Lytt. Hva betyr det?", ...lytt(hel(fr[1])), svar: fr[2], feil: ulikFr(fr, 3).map(x => x[2]), hint: "Lytt en gang til, og let etter ett ord du kjenner.", losning: `${en(hel(fr[1]))} betyr «${fr[2]}»` }),
@@ -101,8 +106,8 @@ const samOppg = (S, n, r) => {
     fyll: () => { const k = r.av((F0.some(x => /\|/.test(x[1])) ? F0 : S.fraser).filter(x => /\|/.test(x[1]))); return { type: "fyll", sp: `Hva mangler? «${k[2]}»`, tekst: k[1], sprak: "en", hint: "Si setningen høyt med hvert av ordene. Hva høres riktig ut?", losning: `${en(hel(k[1]))} betyr «${k[2]}»` }; },
     skriv: () => { const k = r.av((F0.some(x => /\|/.test(x[1])) ? F0 : S.fraser).filter(x => /\|/.test(x[1]))), o = rette(k[1])[0]; return { type: "fyll", sp: `Skriv ordet som mangler${antB({ o })}: «${k[2]}»`, tekst: med(k[1], `[${o}]`), sprak: "en", hint: `Det begynner på **${o[0]}** og har ${o.replace(/[^a-z]/gi, "").length} bokstaver.`, losning: `${en(hel(k[1]))} betyr «${k[2]}»` }; },
     sit: () => ({ type: "valg", sp: si[1], svar: si[2], feil: L(si[3]), sprak: "en", hint: "Hva er det du vil få fram? Prøv å oversette hvert forslag.", losning: `${en(si[2])} ${si[4]}` }),
-    rekke: () => { const l = dl(di).slice(0, 6); return { type: "rekke", sp: `Sett samtalen i rekkefølge (${di[1].toLowerCase()}).`, svar: l.map(([a, t]) => `${a}: ${t}`), sprak: "en", hint: `Samtalen begynner med: ${en(l[0][1])}`, losning: { t: "Et spørsmål får alltid svaret sitt rett etterpå.", f: chat(l) } }; },
-    mangler: () => { const l = dl(di), i = r.hel(1, l.length - 1), f = []; r.bland(S.dialog.flatMap(d => dl(d).map(x => x[1]))).forEach(t => { if (f.length < 3 && !/say that again|you spell it|two o'clock\?|think so|again\?|hot chocolate|tomato soup|muffin/.test(t) && !l.some(x => x[1] === t) && !f.includes(t) && /\?$/.test(t) !== /\?$/.test(l[i][1])) f.push(t); }); return { type: "valg", sp: `Hva sier ${l[i][0]} her?`, fig: F.chat(l.map(([a, t], j) => [a, j === i ? "…" : en(t)])), svar: l[i][1], feil: f, sprak: "en", hint: "Les det som blir sagt rett før og rett etter.", losning: { t: `${en(l[i][1])} passer med det som blir sagt før og etter.`, f: chat(l) } }; }
+    rekke: () => { const l = dl(di).slice(0, 6); return { type: "rekke", sp: `Sett samtalen i rekkefølge (${tit}).`, svar: l.map(([a, t]) => `${a}: ${t}`), sprak: "en", hint: `Samtalen begynner med: ${en(l[0][1])}`, losning: { t: "Et spørsmål får alltid svaret sitt rett etterpå.", f: chat(l) } }; },
+    mangler: () => { const l = dl(di), i = r.hel(1, l.length - 1), f = [], sp = t => /\?$/.test(t) === /\?$/.test(l[i][1]); r.bland(S.dialog.flatMap(d => dl(d).map(x => x[1]))).sort((a, b) => sp(b) - sp(a)).forEach(t => { if (f.length < 3 && !/say that again|you spell it|two o'clock\?|think so|again\?|hot chocolate|tomato soup|muffin/.test(t) && !l.some(x => x[1] === t) && !f.includes(t) && !PASSER.some(([a, b]) => a.test(l[i][1]) && b.test(t))) f.push(t); }); return { type: "valg", sp: `Hva sier ${l[i][0]} her?`, fig: F.chat(l.map(([a, t], j) => [a, j === i ? "…" : en(t)])), svar: l[i][1], feil: f, sprak: "en", hint: "Les det som blir sagt rett før og rett etter.", losning: { t: `${en(l[i][1])} passer med det som blir sagt før og etter.`, f: chat(l) } }; }
   };
   const har = { rekke: di, mangler: di, sit: si };
   const v = { 1: ["frase", "svar", "svar", "par", "noen"], 2: ["svar", "bygg", "lyd", "noen", "fyll"], 3: ["svar", "parsvar", "fyll", "sit", "sit", "bygg"], 4: ["rekke", "skriv", "mangler", "sit", "bygg"], 5: ["mangler", "skriv", "sit", "rekke", "svar"] }[n].filter(k => !(k in har) || har[k]);
@@ -111,14 +116,14 @@ const samOppg = (S, n, r) => {
 
 /* ---------- Motor 3: setninger med en grammatisk regel ----------
    Linjer: setning med [ok|feil|feil] # norsk # hvorfor */
-const setOppg = (l, n, r, { sp = "Hvilket ord passer?", egne = {}, p = .35, bred = .6, hint = "Si setningen høyt med hvert av ordene.", vis = false } = {}) => {
+const setOppg = (l, n, r, { sp = "Hvilket ord passer?", egne = {}, p = .35, bred = .6, hint = "Si setningen høyt med hvert av ordene.", vis = false, ogsaa = former } = {}) => {
   if (egne[n] && r.sjanse(p)) { const x = r.av(egne[n]); return typeof x === "function" ? x(r) : x; }
   const x = r.av(vindu(l, n, bred)), [ok, ...f] = rette(x[0]), H = hel(x[0]), los = `${x[2] || ""} ${en(H)} («${x[1]}»)`.trim(), g = r.av(f);
   const G = {
     velg: () => ({ type: "fyll", sp: vis ? `${sp} «${x[1]}»` : sp, tekst: x[0], sprak: "en", hint: n > 1 ? hint : `Setningen betyr: «${x[1]}»`, losning: los }),
     riktig: () => { const a = r.av(l.filter(y => y !== x)), fe = [...new Set([...f.map(o => med(x[0], o)), med(a[0], rette(a[0])[1])])].filter(t => t !== H).slice(0, 3); return { type: "valg", sp: "Hvilken setning er riktig?", svar: H, feil: fe, sprak: "en", hint, losning: los }; },
     finn: () => ({ type: "merk", sp: `Ett ord er feil. Trykk på det.${vis ? ` «${x[1]}»` : ""}`, tekst: med(x[0], g.includes(" ") ? g : `[${g}]`), sprak: "en", hint: `Setningen skal bety: «${x[1]}»`, losning: `Det skal stå ${en(ok)}, ikke ${en(g)}. ${los}` }),
-    rett: () => ({ type: "tekst", sp: `Det er en feil i setningen. Rett den.\n«${x[1]}»`, start: med(x[0], g), svar: [H], sprak: "en", hint: `Se på ordet ${en(g)}.`, losning: `Det skal stå ${en(ok)}, ikke ${en(g)}. ${los}` }),
+    rett: () => ({ type: "tekst", sp: `Det er en feil i setningen. Rett den.\n«${x[1]}»`, start: med(x[0], g), svar: ogsaa(H), sprak: "en", hint: `Se på ordet ${en(g)}.`, losning: `Det skal stå ${en(ok)}, ikke ${en(g)}. ${los}` }),
     bygg: () => { const b = H.split(" "); return { type: "bygg", sp: `Bygg setningen: «${x[1]}»`, svar: b, skille: " ", ekstra: n > 3 ? f.filter(o => !/ /.test(o)).slice(0, 2).map(o => b[0] === ok ? stor1(o) : o) : [], sprak: "en", hint: `Den begynner med ${en(b[0])}.`, losning: los }; },
     skriv: () => ({ type: "fyll", sp: `Skriv ordet som mangler${antB({ o: ok })}: «${x[1]}»`, tekst: med(x[0], `[${ok}]`), sprak: "en", hint: `Velg mellom ${og([...new Set([ok, ...f])].sort().map(en)).replace(" og ", " eller ")}.`, losning: los }),
     betyr: () => { const a = r.bland(l.filter(y => y[1] !== x[1])).slice(0, 3); return { type: "valg", sp: `Hva betyr dette? ${en(H)}`, svar: x[1], feil: a.map(y => y[1]), hint: "Let etter ett ord du kjenner.", losning: los }; },
@@ -145,19 +150,24 @@ const T20 = "zero one two three four five six seven eight nine ten eleven twelve
 const eTall = n => n < 20 ? T20[n] : n < 100 ? TI[Math.floor(n / 10)] + (n % 10 ? "-" + T20[n % 10] : "") : n === 100 ? "one hundred" : String(n);
 const tallSvar = n => { const t = eTall(n); return [...new Set([t, t.replace("-", " "), ...(n === 100 ? ["a hundred", "hundred"] : [])])]; };
 // Hvor mange bokstaver svaret har, så et annet riktig ord ikke blir feil
-const antB = w => w.alle && w.alle.length > 1 ? "" : / /.test(w.o) ? ` (${tallord(w.o.split(" ").length)} ord)` : ` (${tallord(w.o.replace(/[^a-z]/gi, "").length)} bokstaver)`;
+const antB = w => w.alle && w.alle.length > 1 ? "" : / /.test(w.o) ? ` (${tallord(w.o.split(" ").length)} ord)` : ` (${tallord(w.o.replace(/[^a-z]/gi, "").length)} bokstaver${/'/.test(w.o) ? " og en apostrof" : ""})`;
+// Kortform og langform er like riktige når eleven skriver en hel setning: «I am» og «I'm», «can't» og «cannot»
+// Verb kan skrives både med og uten «to»
+const medTo = (svar, no) => /^å /.test(no) ? [].concat(svar).flatMap(s => /^to /.test(s) ? [s, s.slice(3)] : [s, "to " + s]) : svar;
+const KORTF = [["I am", "I'm"], ...["you", "we", "they"].map(x => [x + " are", x + "'re"]), ...["he", "she", "it", "that", "what", "where", "who", "there"].map(x => [x + " is", x + "'s"]), ...["is", "are", "do", "does", "did", "was", "were", "have", "has"].map(x => [x + " not", x + "n't"]), ["cannot", "can't"], ["can not", "can't"]];
+const former = t => { const ut = [t]; KORTF.forEach(([a, b]) => [[a, b], [b, a]].forEach(([x, y]) => ut.slice().forEach(q => { const z = q.replace(new RegExp("\\b" + x + "(?= (?!got)[a-z])", "gi"), y); if (!ut.includes(z)) ut.push(z); }))); return [...new Set(ut.flatMap(q => /, please/.test(q) ? [q, q.replace(", please", " please")] : [q]))]; };
 
 /* ---------- Motor 5: uttale og stavemønstre ----------
    Linjer: bilde # ord der mønsteret står i [] # norsk # lydgruppe # setning med [ordet|feil|feil]
    alt: mønstrene man velger mellom, gal(x): egne feilstavinger, lik: { ship: "chip sheep" } ord som høres nesten likt ut
    SE:  gruppe (eller et helt spørsmål) # setning med [ordene] som har lyden # norsk */
-const STYGG = /^(chink|dick|sex|sherry|cock|shit|bum|fag|poop|puss)$/;   // feilstavinger som ikke skal vises
+const STYGG = /^(chink|dick|sex|sherry|cock|shit|bum|fag|poop|puss|sux|fux|tit|tits|rape|raped|hell|slag|slut|ass|arse|crap|wank|twat|turd|whore|hore|hoar|pee|pees|bich|bitch|damn|dam|nude|kuk|fitte)$/;   // feilstavinger som ikke skal vises
 const lagLyd = t => R(t).map(([e, m, no, g, s]) => ({ e, m, o: m.replace(/[[\]]/g, ""), no, g, s, p: [...m.matchAll(/\[([^\]]+)\]/g)].map(x => x[1]) }));
 const lydOppg = (W, n, r, { alt = [], gal, lik = {}, gr = {}, SE = [], egne = {}, p = .35 } = {}) => {
   if (egne[n] && r.sjanse(p)) { const x = r.av(egne[n]); return typeof x === "function" ? x(r) : x; }
   const w = r.av(W), b = r.av(W.filter(x => x.e)) || w, bytt = (x, a) => x.m.replace(/\[([^\]]+)\]/, a).replace(/[[\]]/g, "");
   const feil = x => r.bland([...new Set((gal ? gal(x) : []).concat(alt.filter(a => a !== x.p[0]).map(a => bytt(x, a))))].filter(y => y !== x.o && !STYGG.test(y))).slice(0, 3);
-  const andre = (x, k) => r.bland(W.filter(y => y.no !== x.no && y.o !== x.o)).slice(0, k), los = x => `${en(x.o)} betyr **${x.no}**, og staves **${[...x.o].join("-")}**.`, tips = x => `Ordet har **${x.p.join("** og **")}** i seg.`;
+  const andre = (x, k) => r.bland(W.filter(y => y.no !== x.no && y.o !== x.o)).slice(0, k), los = x => `${en(x.o)} betyr **${x.no}**, og staves **${[...x.o].join("-").replace(/- -/g, " ")}**.`, tips = x => `Ordet har **${x.p.join("** og **")}** i seg.`;
   const gn = Object.keys(gr).filter(k => W.some(x => x.g === k)), G = {
     hull: () => { const q = n > 2 ? w : b; return { type: "fyll", sp: `Hvilke bokstaver mangler? Ordet betyr **${q.no}**.`, fig: q.e ? em(q.e) : undefined, tekst: q.m.replace(/\[([^\]]+)\]/, `<${q.p[0]}>`).replace(/[[\]]/g, "").replace(/<([^>]+)>/, `[${[q.p[0], ...r.bland(alt.filter(a => a !== q.p[0] && !STYGG.test(bytt(q, a)))).slice(0, 2)].join("|")}]`), sprak: "en", hint: "Si ordet sakte. Hvilken lyd hører du?", losning: los(q) }; },
     stav: () => { const q = n > 2 ? w : b; return { type: "valg", sp: `Hvordan skriver du **${q.no}** på engelsk?`, fig: q.e ? em(q.e) : undefined, svar: q.o, feil: feil(q), sprak: "en", hint: "Si ordet høyt og lytt etter lyden.", losning: los(q) }; },
@@ -166,8 +176,8 @@ const lydOppg = (W, n, r, { alt = [], gal, lik = {}, gr = {}, SE = [], egne = {}
     par: () => { const l = []; r.bland(W).forEach(x => { if (l.length < 4 && !l.some(y => y.no === x.no)) l.push(x); }); return { type: "par", sp: "Les ordene. Hva betyr de?", par: l.map(x => [en(x.o), x.no]), hint: "Les ordet høyt. Ligner det på et norsk ord?", losning: l.map(x => `${en(x.o)} = ${x.no}`).join(", ") + "." }; },
     bygg: () => { const bit = w.m.split(/(\[[^\]]+\])/).flatMap(x => x[0] === "[" ? [x.slice(1, -1)] : [...x]), ekte = alt.filter(x => !bit.includes(x) && !STYGG.test(bytt(w, x))); return { type: "bygg", sp: `Bygg ordet som betyr **${w.no}**.`, fig: w.e ? em(w.e) : undefined, svar: bit, ekstra: r.trekk(ekte, 1).concat(n > 3 ? r.trekk([..."aeioulnst"].filter(c => !bit.includes(c)), 1) : []), hint: `Ordet begynner på **${w.o[0]}**.`, losning: los(w) }; },
     setn: () => { const q = r.av(W.filter(x => x.s)); return { type: "fyll", sp: "Hvilket ord passer i setningen?", tekst: q.s, sprak: "en", hint: `Du skal bruke ordet som betyr «${q.no}».`, losning: `${en(hel(q.s))} ${los(q)}` }; },
-    skriv: () => ({ type: "tekst", sp: `Skriv **${w.no}** på engelsk${antB(w)}.`, fig: w.e ? em(w.e) : undefined, svar: w.alle || w.o, sprak: "en", hint: `${tips(w)} Det begynner på **${w.o[0]}**.`, losning: los(w) }),
-    diktat: () => ({ type: "tekst", sp: "Lytt, og skriv ordet du hører.", ...lytt(w.o, `Ordet betyr «${w.no}».`), svar: w.alle || w.o, sprak: "en", hint: `Ordet betyr «${w.no}». ${tips(w)}`, losning: los(w) }),
+    skriv: () => ({ type: "tekst", sp: `Skriv **${w.no}** på engelsk${antB(w)}.`, fig: w.e ? em(w.e) : undefined, svar: medTo(w.alle || w.o, w.no), sprak: "en", hint: `${tips(w)} Det begynner på **${w.o[0]}**.`, losning: los(w) }),
+    diktat: () => ({ type: "tekst", sp: "Lytt, og skriv ordet du hører.", ...lytt(w.o, `Ordet betyr «${w.no}».`), svar: medTo(w.alle || w.o, w.no), sprak: "en", hint: `Ordet betyr «${w.no}». ${tips(w)}`, losning: los(w) }),
     merk: () => { const x = r.av(SE); return { type: "merk", sp: gr[x[0]] ? `Trykk på ordene med lyden «${gr[x[0]].replace(/\*/g, "")}».` : x[0], tekst: x[1], sprak: "en", hint: "Si setningen høyt, ett ord om gangen.", losning: `Ordene er ${og([...x[1].matchAll(/\[([^\]]+)\]/g)].map(m => en(m[1])))}. Setningen betyr: «${x[2]}»` }; },
     feilstav: () => { const q = r.av(W.filter(x => x.s && !x.alle && rette(x.s)[0].toLowerCase() === x.o.toLowerCase())), f = feil(q)[0], o = rette(q.s)[0]; return { type: "fyll", sp: `Noen har skrevet **${f}** her, men det er feil. Skriv ordet riktig.`, tekst: med(q.s, `[${o}]`), sprak: "en", hint: `Ordet betyr «${q.no}». ${tips(q)}`, losning: `${en(hel(q.s))} ${los(q)}` }; }
   };
@@ -195,7 +205,7 @@ The a:hungry s:monkey v:steals a s:banana.#Den sultne apen stjeler en banan.
 p:I v:write a a:long s:letter.#Jeg skriver et langt brev.
 The s:teacher v:tells a a:funny s:story.#Læreren forteller ei morsom historie.
 p:It v:jumps over the a:high s:wall.#Den hopper over den høye muren.
-The a:tired s:children v:walk home.#De trøtte barna går hjem.
+The a:tired s:children v:go to s:bed.#De trøtte barna går til sengs.
 p:You v:draw a:beautiful s:horses.#Du tegner vakre hester.
 The a:tiny s:mouse v:hides under the a:brown s:sofa.#Den bitte lille musa gjemmer seg under den brune sofaen.
 p:They v:build a a:strong s:bridge.#De bygger ei sterk bru.
@@ -204,7 +214,7 @@ p:She v:finds a a:strange s:key.#Hun finner en merkelig nøkkel.`);
 const ksDel = t => t.split(" ").map(x => { const m = x.match(/^([svap]):(.*?)([.,!?]*)$/); return m ? { k: m[1], o: m[2], z: m[3] } : { o: x, z: "" }; });
 const klFinn = k => r => { const x = r.av(KSETN), d = ksDel(x[0]), har = "svap".split("").filter(q => d.some(y => y.k === q)), q = r.av(k < 3 ? har.filter(y => y !== "p" || k > 1) : har), a = d.filter(y => y.k === q), [no, , f] = KLASSE[q]; return { type: "merk", sp: `Trykk på ${a.length > 1 ? "alle " : ""}${{ s: a.length > 1 ? "substantivene" : "substantivet", v: "verbet", a: a.length > 1 ? "adjektivene" : "adjektivet", p: "pronomenet" }[q]}.`, tekst: d.map(y => (y.k === q ? `[${y.o}]` : y.o) + y.z).join(" "), sprak: "en", hint: `${no}: ${f}.`, losning: `${og(a.map(y => en(y.o)))} er ${no.toLowerCase()}. Setningen betyr: «${x[1]}»` }; };
 const klSorter = k => r => { const g = k < 3 ? r.trekk(["s", "v", "a"], 2) : k < 5 ? ["s", "v", "a"] : ["s", "v", "a", "p"], l = r.bland(g.flatMap((q, i) => r.trekk(KORD[q], g.length === 2 ? 3 : 2).map(x => [x[0], i]))); return { type: "sorter", sp: "Sorter ordene etter ordklasse.", kurver: g.map(q => KLASSE[q][0]), ting: l, sprak: "en", hint: g.map(q => `${KLASSE[q][0]}: ${KLASSE[q][2]}.`).join(" "), losning: g.map((q, i) => `**${KLASSE[q][0]}:** ${l.filter(x => x[1] === i).map(x => en(x[0])).join(", ")}`).join("\n") }; };
-const klHva = r => { const q = r.av(["s", "v", "a", "s", "v", "a", "p"]), x = r.av(KORD[q]); return { type: "valg", sp: `Hvilken ordklasse er ${en(x[0])}?`, svar: KLASSE[q][0], feil: Object.keys(KLASSE).filter(y => y !== q).map(y => KLASSE[y][0]), hint: `Ordet betyr «${x[1]}». Er det noe man gjør, navnet på noe, eller hvordan noe er?`, losning: `${en(x[0])} betyr «${x[1]}». Det er ${KLASSE[q][0].toLowerCase()}: ${KLASSE[q][2]}.` }; };
+const klHva = r => { const q = r.av(["s", "v", "a", "s", "v", "a", "p"]), x = r.av(KORD[q]); return { type: "valg", sp: `Hvilken ordklasse er ${en(x[0])}?`, svar: KLASSE[q][0], feil: Object.keys(KLASSE).filter(y => y !== q).map(y => KLASSE[y][0]), hint: `Ordet betyr «${x[1]}». Er det noe man gjør, navnet på noe, eller hvordan noe er? Eller står det i stedet for et navn?`, losning: `${en(x[0])} betyr «${x[1]}». Det er ${KLASSE[q][0].toLowerCase()}: ${KLASSE[q][2]}.` }; };
 const klPron = r => { const x = r.av(R(`My sister#She#He|They|It#en jente eller kvinne
 Grandad#He#She|It|We#en mann eller gutt
 Tom and Zara#They#We|He|She#flere andre
@@ -357,7 +367,7 @@ He [isn't|aren't|doesn't] wearing a hat.#Han har ikke på seg lue.#{en:Isn't} er
 Why [is|are|does] she crying?#Hvorfor gråter hun?#{en:She} får {en:is} når verbet har **-ing**.
 Look, the bus is [coming|comeing|comming]!#Se, bussen kommer!#Den stumme e-en forsvinner: {en:come} → {en:coming}. Bare én m!
 They're [putting|puting|put] up the tent.#De setter opp teltet.#Kort vokal gir dobbel konsonant: {en:put} → {en:putting}.
-Usually he walks, but today he [is taking|takes|taking] the bus.#Vanligvis går han, men i dag tar han bussen.#{en:Today} viser at det gjelder nå. Da er det {en:is} + **-ing**.
+Usually he walks, but today he [is taking|take|taking] the bus.#Vanligvis går han, men i dag tar han bussen.#{en:Today} viser at det gjelder nå. Da er det {en:is} + **-ing**.
 I [am brushing|brush|brushing] my teeth right now.#Jeg pusser tennene akkurat nå.#{en:Right now} betyr «akkurat nå». Da er det {en:am} + **-ing**.
 She [reads|is reading|reading] every night before bed.#Hun leser hver kveld før hun legger seg.#{en:Every night} er en vane, ikke akkurat nå. Da bruker vi vanlig presens med **-s**.`);
 const GJNA = R("🏊#swimming#svømmer\n🚴#cycling#sykler\n🏃#running#løper\n💃#dancing#danser\n🧗#climbing#klatrer\n🤸#doing gymnastics#turner\n🏋️#lifting weights#løfter vekter\n🚣#rowing a boat#ror\n🛀#having a bath#bader i badekaret\n🎣#fishing#fisker\n🏇#riding a horse#rir\n🧘#sitting on the floor#sitter på gulvet"), INGO = R("swim#swimming\nrun#running\nsit#sitting\nput#putting\nstop#stopping\nget#getting\nmake#making\nwrite#writing\ndance#dancing\ncome#coming\nride#riding\nsmile#smiling\nplay#playing\nsleep#sleeping\neat#eating\nread#reading\ntalk#talking\nfly#flying"), ingS = x => x[1] === x[0] + "ing" ? 0 : /e$/.test(x[0]) ? 1 : 2;
@@ -396,7 +406,7 @@ I [found|finded|find] a coin on the beach yesterday.#Jeg fant en mynt på strand
 The bus [stopped|stoped|stop] suddenly last time.#Bussen stoppet plutselig forrige gang.#Kort vokal gir dobbel konsonant: {en:stopped}.
 They [came|comed|come] home late last night.#De kom hjem sent i går kveld.#{en:Come} er uregelmessig: {en:came}.
 My sister [made|maked|makes] this bowl last year.#Søsteren min lagde denne skåla i fjor.#{en:Make} er uregelmessig: {en:made}.
-The baby [cried|cryed|cries] all night yesterday.#Babyen gråt hele natta i går.#**y** blir til **-ied** etter en konsonant.
+The baby [cried|cryed|cries] all evening yesterday.#Babyen gråt hele kvelden i går.#**y** blir til **-ied** etter en konsonant.
 We [ran|runned|run] to the bus this morning.#Vi løp til bussen i dag tidlig.#{en:Run} er uregelmessig: {en:ran}.
 He [said|sayed|says] goodbye and left yesterday.#Han sa ha det og dro i går.#{en:Say} er uregelmessig: {en:said}.
 I [bought|buyed|buy] a present for you last week.#Jeg kjøpte en gave til deg forrige uke.#{en:Buy} er uregelmessig: {en:bought}.
@@ -404,7 +414,7 @@ She [took|taked|takes] the train yesterday.#Hun tok toget i går.#{en:Take} er u
 The dog [hid|hided|hides] my shoe last night.#Hunden gjemte skoen min i går kveld.#{en:Hide} er uregelmessig: {en:hid}.
 Long ago a king [lived|live|living] in this castle.#For lenge siden bodde det en konge i dette slottet.#{en:Long ago} betyr «for lenge siden». Da er det fortid.
 We [swam|swimmed|swim] in the sea last summer.#Vi svømte i havet i fjor sommer.#{en:Swim} er uregelmessig: {en:swam}.
-I [thought|thinked|think] it was Saturday yesterday!#Jeg trodde det var lørdag i går!#{en:Think} er uregelmessig: {en:thought}.
+I [thought|thinked|thoughts] it was Saturday yesterday!#Jeg trodde det var lørdag i går!#{en:Think} er uregelmessig: {en:thought}.
 We [didn't|don't|weren't] see any whales yesterday.#Vi så ingen hvaler i går.#Når noe *ikke* skjedde, sier vi {en:didn't} og verbet uten **-ed**.
 She [wasn't|weren't|isn't] at school last Tuesday.#Hun var ikke på skolen forrige tirsdag.#{en:Wasn't} er kort for {en:was not}.
 Did you [have|had|has] fun at the party?#Hadde du det gøy på festen?#{en:Did} viser at det er fortid. Da skal verbet stå helt vanlig: {en:have}.`);
@@ -494,7 +504,7 @@ He [doesn't|don't|not] eat meat.#Han spiser ikke kjøtt.#{en:He} får {en:doesn'
 [Are|Do|Is] you hungry?#Er du sulten?#«Er» blir {en:are} med {en:you}. Da trenger vi ikke {en:do}.
 [Is|Does|Do] he your brother?#Er han broren din?#«Er» blir {en:is} med {en:he}.
 We [don't|doesn't|aren't] have a dog.#Vi har ikke hund.#{en:We} får {en:don't}.
-[Can|Do|Are] you swim?#Kan du svømme?#«Kan» er {en:can}. Det trenger ingen hjelp av {en:do}.
+[Can|Is|Are] you swim?#Kan du svømme?#«Kan» er {en:can}. Det trenger ingen hjelp av {en:do}.
 [Does|Do|Is] your cat like milk?#Liker katten din melk?#{en:Your cat} er det samme som {en:it}: {en:does}.
 Does he [live|lives|living] in Oslo?#Bor han i Oslo?#{en:Does} har alt tatt **s**-en. Da står verbet uten **-s**.
 She doesn't [speak|speaks|speaking] French.#Hun snakker ikke fransk.#{en:Doesn't} har alt tatt **s**-en.
@@ -525,7 +535,7 @@ They were late.#Were they late?#Kom de for sent?
 Mia speaks Spanish.#Does Mia speak Spanish?#Snakker Mia spansk?
 You know the answer.#Do you know the answer?#Vet du svaret?`), nektSp = (s, j) => { const m = s.match(/^(She|He|Tom|Mia|The dog) (likes|needs|wants|speaks) (.*)$/); if (j) return m ? `${m[1]} doesn't ${{ likes: "like", needs: "need", wants: "want", speaks: "speak" }[m[2]]} ${m[3]}` : s.replace(/ (is|are|were|can) /, (_, v) => ` ${v === "can" ? "can't" : v + "n't"} `).replace(/^(You|They) (play|live|know) /, "$1 don't $2 "); return s; };
 const spLag = r => { const x = r.av(LAGSP), b = x[1].split(" "), galt = /^Do(es)? /.test(x[1]) ? [x[1].replace(/^Do(es)? (the dog|\w+) (\w+)/, (_, e, h, v) => `${stor1({ like: "likes", need: "needs", want: "wants", speak: "speaks" }[v] && e ? { like: "likes", need: "needs", want: "wants", speak: "speaks" }[v] : v)} ${h}`), /^Does/.test(x[1]) ? x[1].replace("Does", "Do") : x[1].replace("Do", "Does"), /^Does/.test(x[1]) ? x[1].replace("Does", "Is") : x[1].replace("Do", "Are")] : [x[0].replace(".", "?").replace(/^/, "Do ").replace(/Do ([A-Z])/, (_, c) => "Do " + c.toLowerCase()), "Does " + x[1][0].toLowerCase() + x[1].slice(1), x[1].replace(/^(Is|Are|Can|Were)/, m => ({ Is: "Are", Are: "Is", Can: "Do", Were: "Was" })[m])]; return { type: "valg", sp: `Lag et spørsmål av ${en(x[0])}`, svar: x[1], feil: galt.filter((y, i, l) => y !== x[1] && l.indexOf(y) === i), sprak: "en", hint: "Er det {en:am, is, are, was, were} eller {en:can} i setningen? Da bytter ordene plass. Ellers trenger du {en:do} eller {en:does}.", losning: `${en(x[1])} betyr «${x[2]}»` }; };
-const spSkriv = r => { const x = r.av(LAGSP); return r.sjanse(.5) ? { type: "tekst", sp: `Gjør setningen til et spørsmål: ${en(x[0])}`, svar: [x[1]], sprak: "en", hint: `Spørsmålet begynner med ${en(x[1].split(" ")[0])}.`, losning: `${en(x[1])} betyr «${x[2]}»` } : { type: "tekst", sp: `Legg til «ikke» i setningen: ${en(x[0])}`, svar: [...new Set([nektSp(x[0], true), nektSp(x[0], true).replace("n't", " not").replace("ca not", "cannot"), ...(/ (is|are)n't/.test(nektSp(x[0], true)) ? [nektSp(x[0], true).replace(" isn't", "'s not").replace(" aren't", "'re not")] : [])])], sprak: "en", hint: /(is|are|were|can) /.test(x[0]) ? "Sett {en:not} rett etter verbet, eller trekk dem sammen: {en:isn't, aren't, weren't, can't}." : "Bruk {en:don't} eller {en:doesn't}. Husk at verbet skal stå uten **-s**.", losning: en(nektSp(x[0], true)) }; };
+const spSkriv = r => { const x = r.av(LAGSP); return r.sjanse(.5) ? { type: "tekst", sp: `Gjør setningen til et spørsmål: ${en(x[0])}`, svar: [x[1]], sprak: "en", hint: `Spørsmålet begynner med ${en(x[1].split(" ")[0])}.`, losning: `${en(x[1])} betyr «${x[2]}»` } : { type: "tekst", sp: `Legg til «ikke» i setningen: ${en(x[0])}`, svar: [...new Set([nektSp(x[0], true), nektSp(x[0], true).replace("n't", " not").replace("ca not", "cannot"), ...(/ (is|are)n't/.test(nektSp(x[0], true)) ? [nektSp(x[0], true).replace(" isn't", "'s not").replace(" aren't", "'re not")] : [])].flatMap(former))], sprak: "en", hint: /(is|are|were|can) /.test(x[0]) ? "Sett {en:not} rett etter verbet, eller trekk dem sammen: {en:isn't, aren't, weren't, can't}." : "Bruk {en:don't} eller {en:doesn't}. Husk at verbet skal stå uten **-s**.", losning: en(nektSp(x[0], true)) }; };
 const spSvar = r => { const x = r.av(R(`Do you like snow?#Yes, I do.#Yes, I am.|Yes, I does.|Yes, I can.#do
 Does he live in York?#No, he doesn't.#No, he isn't.|No, he don't.|No, he can't.#does
 Are you cold?#Yes, I am.#Yes, I do.|Yes, I are.|Yes, I can.#are
@@ -712,7 +722,7 @@ It rarely snows here. I have seen snow only once in my life.#rarely#sjelden#ofte
 The task seemed impossible at first, but together we managed it.#managed#klarte#glemte|ødela|gjemte#{en:But} snur meningen: Det så umulig ut, *men* de klarte det.
 He tried to be polite, so he said the cake was delicious and hid it in his napkin.#polite#høflig#frekk|ærlig|sulten#Han likte ikke kaka, men sa noe hyggelig.
 The bread was a week old and so stale that I couldn't bite it.#stale#tørt og hardt#ferskt og mykt|søtt|varmt#Brødet var en uke gammelt og umulig å bite i.
-I meant to call you, but it slipped my mind.#slipped my mind#gikk i glemmeboka#falt på gulvet|gjorde vondt|ble for dyrt#Han *ville* ringe, *men* gjorde det ikke. Han glemte det.`);
+I meant to call you, but it slipped my mind.#slipped my mind#gikk i glemmeboka#falt på gulvet|gjorde vondt|ble for dyrt#Den som snakker, *ville* ringe, *men* gjorde det ikke, for det ble glemt.`);
 const smh = k => r => { const x = r.av(vindu(SMH, k, .38)); return { type: "valg", sp: `Hva betyr ordet ${en(x[1])} her?`.replace("ordet", / /.test(x[1]) ? "uttrykket" : "ordet"), fig: F.ark(en(x[0])), svar: stor1(x[2]), feil: L(x[3]).map(stor1), hint: "Se på ordene *rundt*. Hva handler setningen om?", losning: `${x[4]} ${en(stor1(x[1]))} betyr «${x[2]}».` }; };
 // Tulleord: setning # tulleord # det ekte ordet # feil # norsk
 const TULL = R(`It's raining! Don't forget your blimby.#blimby#umbrella#pillow|piano|fish#paraply
@@ -746,7 +756,7 @@ sunglasses#sun + glasses#solbriller#solstråler|solkrem|vinduer
 lighthouse#light + house#fyrtårn#lyspære|lekehus|lett hus
 waterfall#water + fall#foss#vannglass|høst|svømmehall
 footprint#foot + print#fotspor#fotball|sokk|fotlenke
-firefighter#fire + fighter#brannperson#bålplass|fyrverkeri|bokser
+firefighter#fire + fighter#brannkonstabel#bålplass|fyrverkeri|bokser
 bookcase#book + case#bokhylle#bokmerke|bokhandel|ryggsekk
 haircut#hair + cut#hårklipp#hårbørste|parykk|saks
 handwriting#hand + writing#håndskrift#håndtrykk|håndkle|bok
@@ -779,7 +789,7 @@ freezing#very cold#very hot|very wet|very dark#iskald
 enormous#very big#very small|very slow|very quiet#enorm
 delicious#very tasty#very dirty|very heavy|very cheap#deilig
 shut#closed#open|empty|clean#stengt
-dull#boring#exciting|funny|shiny red#kjedelig
+dull#boring#exciting|funny|new#kjedelig
 at once#right away#never|next week|very slowly#med en gang
 hurry#be quick#sit down|be quiet|sleep well#skynde seg
 speak#talk#listen|sleep|read#snakke
@@ -901,7 +911,7 @@ The mouse heard him. She chewed through the ropes with her tiny teeth, and the l
     Qn("Hva betyr {en:chewed through}?", "Gnagde over", "Hoppet over|Klippet av med saks|Bandt sammen", "Hun brukte tennene: {en:with her tiny teeth}."),
     Qn("Hva kan vi lære av fabelen?", "Små venner kan også være til stor hjelp.", "Mus er farlige.|Løver bør ikke le.|Man må aldri gå i skogen.", "Den store og sterke trengte hjelp av den lille.")] },
   { t: "The lost mitten", e: "🧤📔", x: `Monday. I have lost one of my red mittens. Grandma made them for me. I am so sad.
-Tuesday. I looked in the bus, the library and the playground. No mitten.
+Tuesday. I looked on the bus, in the library and in the playground. No mitten.
 Wednesday. It is minus ten today. One hand is warm, and one hand is in my pocket.
 Thursday. I saw it! It is on top of the fence by the school. Someone has put it there so that I can find it.
 Friday. A little bird was sleeping in it. I think I will wait until spring.`, q: [
@@ -1072,7 +1082,7 @@ After a few days you can see a small root. It always grows down, even if you tur
     Qe("Which way does the root grow?", "Down", "Up|Towards the window|It doesn't grow", "{en:It always grows down.} Roten vet hvor «ned» er.")] },
   { t: "Animals that never meet", e: "🐻‍❄️🐧", x: `In cartoons, polar bears and penguins are sometimes friends. In real life they never meet.
 Polar bears live in the Arctic, in the far north. You can find them on Svalbard, for example.
-Wild penguins live in the south. Many live in Antarctica, but some live in warmer places like South Africa.
+Almost all wild penguins live in the southern half of the world. Many live in Antarctica, but some live in warmer places like South Africa.
 So why don't polar bears eat penguins? Because they live at opposite ends of the Earth!`, q: [
     { type: "sorter", sp: "Hva passer til hvilket dyr?", kurver: ["🐻‍❄️ Polar bears", "🐧 Penguins"], ting: [["the Arctic", 0], ["Svalbard", 0], ["Antarctica", 1], ["South Africa", 1]], sprak: "en", hint: HT, losning: "Isbjørnen lever i nord: i Arktis og på Svalbard. Pingvinene lever i sør: i Antarktis og Sør-Afrika." },
     Qe("Why don't polar bears eat penguins?", "They live far away from each other.", "Penguins are too fast.|They are good friends.|Polar bears only eat plants.", "{en:They live at opposite ends of the Earth!}"),
@@ -1115,10 +1125,10 @@ Best wishes, Rosa and Bill`, q: [
     Qn("Når er fristen for å sende inn forslag?", "Klokka tolv i morgen", "På fredag|I kveld|Neste uke", "{en:Before tomorrow at noon.} {en:Noon} er klokka tolv midt på dagen.")] },
   { t: "The slowest animal", e: "🦥", x: `The sloth lives high up in the trees in Central and South America. It is one of the slowest animals in the world.
 A sloth eats leaves, and leaves don't give much energy. That is why it moves so slowly.
-Tiny green plants called algae grow in its fur. They make the sloth look green, so it is hard to see among the leaves. Clever!
+Tiny green algae grow in its fur. They make the sloth look green, so it is hard to see among the leaves. Clever!
 On the ground a sloth can hardly walk, but in water it is a good swimmer.`, q: [
     Qn("Hvorfor er dovendyret så tregt?", "Maten gir lite energi.", "Det er alltid trøtt av å svømme.|Det er for tungt.|Det er redd for å falle.", "{en:Leaves don't give much energy. That is why it moves so slowly.}"),
-    Qe("What makes the sloth look green?", "Algae in its fur", "The leaves it eats|Green eyes|Green paint", "{en:Tiny green plants called algae grow in its fur.}"),
+    Qe("What makes the sloth look green?", "Algae in its fur", "The leaves it eats|Green eyes|Green paint", "{en:Tiny green algae grow in its fur.} {en:Algae} betyr «alger»."),
     Qn("Hvorfor er det lurt for dovendyret å være litt grønt?", "Da er det vanskelig å få øye på.", "Da blir det varmere.|Da blir det raskere.|Da smaker bladene bedre.", "{en:It is hard to see among the leaves.} Rovdyr finner det ikke så lett."),
     FY("Hva passer?", "The sloth is a good [swimmer|walker|jumper], but it can hardly [walk|swim|eat] on the ground.", "{en:Can hardly} betyr «kan nesten ikke».")] },
   { t: "Book review: The Moon Dog", e: "🌙🐕⭐⭐⭐⭐", x: `The Moon Dog is about Ada, who finds a silver dog in her garden. The dog comes from the moon, and it wants to go home.
@@ -1177,11 +1187,11 @@ They don't have ears like we do. Instead, they feel the ground shake with their 
     Qe("How do ants hear?", "They feel the ground shake.", "With big ears|With their eyes|They ask each other.", "{en:They feel the ground shake with their feet.}"),
     Qn("Hvorfor sammenligner teksten maurtua med en by?", "Alle har en jobb, og det finnes veier og rom.", "Det bor mennesker der.|Den er bygd av hus.|Det er butikker der.", "Første og andre avsnitt forklarer hva som ligner.")] },
   { t: "Sunshine in the shade", e: "🏔️🪞☀️", x: `In the town of Rjukan in Norway the mountains are so high that the sun can't reach the town in winter. For almost six months, people lived in the shade.
-In 2013 they found a solution. They put three big mirrors on top of the mountain. The mirrors turn with the sun and send the light down to the square.
+In 2013 they found a solution. They put three big mirrors high up on the mountain. The mirrors turn with the sun and send the light down to the square.
 Now people can sit in the sunshine in the middle of winter and drink hot chocolate.
 A man had this idea already in 1913. It took a hundred years before it came true!`, q: [
     Qn("Hva var problemet i byen?", "Sola nådde ikke ned om vinteren.", "Det var for varmt om sommeren.|Det regnet hele tida.|Fjellene raste.", "{en:The mountains are so high that the sun can't reach the town in winter.}"),
-    Qe("What did they put on the mountain?", "Three mirrors", "Three lamps|A big window|A new sun", "{en:They put three big mirrors on top of the mountain.} {en:Mirror} betyr «speil»."),
+    Qe("What did they put on the mountain?", "Three mirrors", "Three lamps|A big window|A new sun", "{en:They put three big mirrors high up on the mountain.} {en:Mirror} betyr «speil»."),
     Qn("Hvor lang tid gikk det fra ideen kom, til speilene var på plass?", "Hundre år", "Seks måneder|Tretten år|Tre år", "Fra 1913 til 2013 er det hundre år."),
     Qn("Hva betyr {en:it came true}?", "Det ble virkelighet.", "Det ble glemt.|Det ble dyrt.|Det ble feil.", "Ideen fra 1913 ble til noe ekte i 2013."),
     Qn("Hva betyr {en:the square} her?", "Torget", "Kvadratet|Fjelltoppen|Skolen", "{en:Square} kan bety både «firkant» og «torg». Folk sitter der og drikker sjokolade, så det må være torget.")] }
@@ -1231,7 +1241,7 @@ You should have told me earlier! I have already bought the tickets.#Hvorfor er h
 Grandad says he is seventy in the head, but only seven in the legs.#Hva synes bestefar om beina sine?#At de er spreke#At de er gamle|At de er for korte|At de gjør vondt#{en:Only seven in the legs}: Han mener at beina er som på en sjuåring.
 Leave your bags here. We'll come back for them after the film.#Når skal de hente sekkene?#Etter filmen#Før filmen|I morgen|Med en gang#{en:After the film} betyr «etter filmen».
 The doctor says I can go back to school on Wednesday if my cough is gone.#Hva må til for at gutten kan gå på skolen på onsdag?#At hosten er borte#At legen kommer|At det er sol|At han tar bussen#{en:If my cough is gone} betyr «hvis hosten min er borte».`);
-const lytt4 = k => r => { const x = r.av(vindu(LYTT4, k, .42)); return { type: "valg", sp: `Lytt. ${x[1]}`, ...lytt(x[0]), svar: x[2], feil: L(x[3]), hint: "Lytt en gang til. Hvilke ord kjenner du igjen fra spørsmålet?", losning: `${en(x[0])}\n${x[4]}` }; };
+const lytt4 = k => r => { const x = r.av(vindu(LYTT4, k, .42)); return { type: "valg", sp: `Lytt. ${x[1]}`, ...lytt(x[0]), svar: x[2], feil: L(x[3]), hint: "Lytt en gang til. Let etter ett eller to ord som passer til spørsmålet.", losning: `${en(x[0])}\n${x[4]}` }; };
 // Hør et spørsmål, velg det som passer å svare
 const SVAR4 = R(`Where is the bathroom?#It's upstairs, on the left.#It's half past three.|Yes, I have one.|I take a bath.
 How old is your sister?#She's six.#She's fine, thanks.|She's called Ivy.|She's at school.
@@ -1239,7 +1249,7 @@ What time does the film start?#At seven o'clock.#On Friday and Saturday.|It's ve
 Would you like some more soup?#No, thank you. I'm full.#Yes, I like you.|It's in the bowl.|I made it yesterday.
 Whose jacket is this?#I think it's Leo's.#It's cold outside.|It's in the hall.|It costs twenty pounds.
 How was your weekend?#Great! We went skiing.#On Saturday and Sunday.|I'm nine.|It is next week.
-Can you help me carry this box?#Of course. Where do you want it?#It's a box.|No, I can't see it.|You're welcome.
+Can you help me carry this box?#Of course. Where do you want it?#It's a box.|No, I can't swim.|You're welcome.
 Why are you late?#I missed the bus.#At nine o'clock.|Yes, I am.|By bus, please.
 How do you get to school?#I usually walk.#At half past eight.|I like maths.|It's a big school.
 What's the matter?#I've lost my key.#It's Monday.|That's my mother.|I'm from Norway.
@@ -1260,7 +1270,7 @@ They are eating lunch now.#De spiser lunsj nå.
 I can see the moon at night.#Jeg kan se månen om natta.
 My teacher tells good stories.#Læreren min forteller gode historier.
 Please close the door.#Lukk døra, er du snill.`);
-const lyttDikt = r => { const x = r.av(DIKT4), b = x[0].split(" "); return r.sjanse(.5) ? { type: "tekst", sp: "Lytt, og skriv hele setningen.", ...lytt(x[0], `Skriv på engelsk: «${x[1]}»`), svar: [x[0]], sprak: "en", hint: `Setningen betyr: «${x[1]}» Den har ${eNo(b.length)} ord.`, losning: en(x[0]) } : { type: "bygg", sp: "Lytt, og bygg setningen.", ...lytt(x[0], `Bygg setningen: «${x[1]}»`), svar: b, skille: " ", ekstra: r.trekk(["the", "are", "is", "a", "not", "in"].filter(y => !b.includes(y)), 2), sprak: "en", hint: `Setningen betyr: «${x[1]}»`, losning: `${en(x[0])} («${x[1]}»)` }; };
+const lyttDikt = r => { const x = r.av(DIKT4), b = x[0].split(" "); return r.sjanse(.5) ? { type: "tekst", sp: "Lytt, og skriv hele setningen.", ...lytt(x[0], `Skriv på engelsk: «${x[1]}»`), svar: former(x[0]), sprak: "en", hint: `Setningen betyr: «${x[1]}» Den har ${eNo(b.length)} ord.`, losning: en(x[0]) } : { type: "bygg", sp: "Lytt, og bygg setningen.", ...lytt(x[0], `Bygg setningen: «${x[1]}»`), svar: b, skille: " ", ekstra: r.trekk(["the", "are", "is", "a", "not", "in"].filter(y => !b.includes(y)), 2), sprak: "en", hint: `Setningen betyr: «${x[1]}»`, losning: `${en(x[0])} («${x[1]}»)` }; };
 const eNo = n => ["null", "ett", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti"][n];
 const HLYTT = R(`I woke up early.|I packed my bag.|I took the train.|I saw the sea.
 We drew a map.|We walked to the big oak.|We dug a deep hole.|We found an old tin box.
@@ -1296,11 +1306,11 @@ New Zealand#New Zealand#🇳🇿#Wellington#dollars#Lots of sheep, and a bird th
 South Africa#Sør-Afrika#🇿🇦##rand#Twelve official languages, and lions and penguins in the same country.#tolv offisielle språk, og både løver og pingviner
 India#India#🇮🇳#New Delhi#rupees#Tigers, cricket and many, many languages.#tigre, cricket og veldig mange språk
 Jamaica#Jamaica#🇯🇲#Kingston#dollars#A sunny island where reggae music comes from.#ei solrik øy der reggaemusikken kommer fra
-Kenya#Kenya#🇰🇪#Nairobi#shillings#Fast runners, and wild elephants and giraffes.#raske løpere, og ville elefanter og sjiraffer`);
+Kenya#Kenya#🇰🇪#Nairobi#shillings#Wild elephants, giraffes and thousands of pink flamingos.#ville elefanter, sjiraffer og tusenvis av rosa flamingoer`);
 const HVD4 = R(`Hvilken side av veien kjører de på i Storbritannia?#Venstre side#Høyre side|Midt på|Det er ikke lov å kjøre bil#De kjører på venstre side i Storbritannia, og også i for eksempel Irland, Australia og India.
 Du skal gå over gata i London. Hvilken vei bør du se *først*?#Til høyre#Til venstre|Opp|Bakover#Bilene kjører på venstre side, så de nærmeste kommer fra høyre.
 Hva har mange elever på seg i britiske skoler?#Skoleuniform#Badetøy|Hatt og slips av gull|Bunad#{en:School uniform} er vanlig i Storbritannia, Irland, Australia og flere andre land.
-Hva kaller de gulrotkake, tebrød og små smørbrød om ettermiddagen i England?#{en:Afternoon tea}#{en:Midnight snack}|{en:Breakfast}|{en:Brunch}#{en:Afternoon tea} er te med noe godt til. Noen gjør det til en liten fest.
+Hva kaller de te med kake, {en:scones} og små smørbrød om ettermiddagen i England?#{en:Afternoon tea}#{en:Midnight snack}|{en:Breakfast}|{en:Brunch}#{en:Afternoon tea} er te med noe godt til. Noen gjør det til en liten fest.
 Hvilken idrett med ball, balltre og hvite klær er veldig populær i England, India og Australia?#{en:Cricket}#{en:Skiing}|{en:Ice hockey}|{en:Handball}#En {en:cricket}-kamp kan vare i fem dager!
 Hva betyr det når noen i Storbritannia spør {en:How are you?}#Det er en vanlig hilsen. Svar gjerne kort.#De vil vite alt om helsa di.|De vil vite navnet ditt.|De er lege.#Et vanlig svar er {en:I'm fine, thanks. And you?}
 Hvilke to ord bruker britene veldig ofte?#{en:please} og {en:sorry}#{en:snow} og {en:ice}|{en:king} og {en:queen}|{en:left} og {en:right}#Det regnes som høflig å si {en:please, thank you} og {en:sorry} ofte.
@@ -1309,7 +1319,7 @@ Hvilket nummer ringer man i USA hvis det haster og noen trenger hjelp?#911#999|1
 Hva gjør mange barn i USA om sommeren?#Drar på {en:summer camp}#Går på skole til klokka åtte|Står på ski|Feirer jul#{en:Summer camp} er en leir der barn bor, leker og lærer noe nytt. Sommerferien er omtrent ti uker lang mange steder.
 Når er det sommer i Australia?#I desember, januar og februar#I juni, juli og august|Hele året|I mars og april#Australia ligger på den sørlige halvkula. Der er det sommer når vi har vinter.
 Hvilket urfolk bodde i New Zealand før europeerne kom?#Maoriene#Samene|Inuittene|Vikingene#{en:Māori} er også et offisielt språk i New Zealand. {en:Kia ora!} betyr «hei».
-Hva heter urfolket i nordlige Norge?#Samene#Maoriene|Aboriginene|Inuittene#Samene er Norges urfolk. På engelsk heter de {en:the Sami}. 6. februar er samenes dag.
+Hva heter urfolket i Norge?#Samene#Maoriene|Aboriginene|Inuittene#Samene er Norges urfolk. På engelsk heter de {en:the Sami}. 6. februar er samenes dag.
 Hvilket språk ser du på skilt i Wales, i tillegg til engelsk?#Walisisk#Norsk|Spansk|Japansk#I Wales er skiltene på både engelsk og walisisk ({en:Welsh}).
 Hvor mange mennesker i verden kan snakke engelsk, omtrent?#Over en milliard#Omtrent fem millioner|Omtrent ti tusen|Alle#De fleste av dem har *lært* engelsk i tillegg til et annet språk. Akkurat som deg!
 Du er i USA. Hva heter mynten som er verdt ett hundredels dollar?#{en:A cent}#{en:A penny pound}|{en:A krone}|{en:A euro}#Det er 100 {en:cents} i en dollar.
@@ -1400,7 +1410,7 @@ ferdighet({
     { t: "Engelsk snakkes i *veldig* mange land. I noen er det det vanligste språket, og i andre bruker folk engelsk sammen med flere språk.", f: em("🇬🇧🇮🇪🇺🇸🇨🇦"), },
     { t: "Folk lever ikke likt selv om de snakker samme språk. I Australia feirer mange jul på *stranda*, for der er det sommer i desember!", f: kort([["🎅", ["December"]], "+", ["🏖️", ["beach"]]]) },
     { t: "Også språket er litt forskjellig. En heis er {en:a lift} i London og {en:an elevator} i New York. Begge er riktige!", f: F.tabell([["🇬🇧", "🇺🇸"], [en("lift"), en("elevator")], [en("autumn"), en("fall")], [en("sweets"), en("candy")]]) },
-    { t: "I Storbritannia kjører de på **venstre** side. Se til *høyre* først når du skal over gata!", f: em("👀➡️🚗") },
+    { t: "I Storbritannia kjører de på **venstre** side. Se til *høyre* først når du skal over gata, og så til venstre!", f: em("👀➡️🚗") },
     { t: "Folk er forskjellige i alle land, så ikke alle briter drikker te, og ikke alle nordmenn går på ski! Når du møter noen, er det best å *spørre*.", f: chat([["You", "Do you like tea?"], ["Jack", "No, I hate it! Do you ski?"], ["You", "I always fall!"]]) }
   ],
   oppgave: (n, r) => r.av({ 1: [laGaate, laHv(1), laPar, laGaate, laPenger], 2: [laGaate, laHv(2), laUk(2), laPenger, laNorge], 3: [laBy, laHv(3), laUk(3), laNorge, laGaate], 4: [laLes, laUk(4), laHv(4), laNorge, laBy], 5: [laLes, laLes, laNorge, laUk(5), laHv(5)] }[n])(r)
@@ -1430,8 +1440,8 @@ piano#piano#italiensk#På italiensk kan {en:piano} også bety «svakt». Pianoet
 umbrella#paraply#italiensk#Det kommer av et ord som betyr «liten skygge».#☂️
 ballet#ballett#fransk#Mange ord om dans kommer fra fransk.#🩰
 restaurant#restaurant#fransk#Ordet er det samme på mange språk.#🍽️
-kangaroo#kenguru#et aboriginsk språk i Australia#Det kommer fra språket til et urfolk i Australia.#🦘
-koala#koala#et aboriginsk språk i Australia#Det kommer fra språket til et urfolk i Australia.#🐨
+kangaroo#kenguru#et aboriginsk språk i Australia#Et urfolk nordøst i landet kalte en stor kenguru noe som lignet på «gangurru».#🦘
+koala#koala#et aboriginsk språk i Australia#Språket ble snakket der byen Sydney ligger i dag.#🐨
 chocolate#sjokolade#nahuatl i Mexico#Aztekerne snakket nahuatl. De drakk sjokolade!#🍫
 tomato#tomat#nahuatl i Mexico#Tomaten kom til Europa fra Amerika.#🍅
 guitar#gitar#spansk#Ordet har reist fra gresk, via spansk.#🎸
@@ -1439,8 +1449,10 @@ mosquito#mygg#spansk#Det betyr «liten flue».#🦟
 sofa#sofa#arabisk#Det var først en benk med puter.#🛋️
 giraffe#sjiraff#arabisk#Det arabiske ordet er omtrent {en:zarafa}.#🦒`);
 const SPRAAK = ["japansk", "tysk", "finsk", "tyrkisk", "norsk", "hindi", "italiensk", "fransk", "spansk", "arabisk", "nahuatl i Mexico", "et aboriginsk språk i Australia"];
-const oFra = r => { const x = r.av(REISE4), k = r.trekk(SPRAAK.filter(y => y !== x[2] && !(x[0] === "guitar" && /arab/.test(y)) && !(x[0] === "sofa" && /tyrk|fransk|italiensk/.test(y)) && !(x[0] === "giraffe" && /fransk|italiensk/.test(y)) && !(/ballet/.test(x[0]) && y === "italiensk") && !(x[0] === "chocolate" && y === "spansk") && !(x[0] === "tomato" && y === "spansk") && !(x[0] === "pyjamas" && /arab|tyrk/.test(y))), 3); return { type: "valg", sp: `Hvilket språk har engelsk fått ordet ${en(x[0])} fra?`, fig: em(x[4]), svar: stor1(x[2]), feil: k.map(stor1), hint: "Hvor i verden er tingen vanlig, eller hvor ble den først kjent?", losning: `${en(stor1(x[0]))} kommer fra ${x[2]}. ${x[3]}` }; };
-const oNorsk = r => { const l = r.trekk(REISE4.filter(x => x[0] !== x[1]), 4); return { type: "par", sp: "Ordene ligner! Finn det norske ordet.", par: l.map(x => [en(x[0]), x[1]]), hint: "Si det engelske ordet høyt. Hvilket norsk ord ligner?", losning: l.map(x => `${en(x[0])} = ${x[1]} (fra ${x[2]})`).join("\n") }; };
+// På de første nivåene: bare ord der tingen selv gir et hint om språket
+const LETT4 = /^(karate|sushi|origami|emoji|kindergarten|hamburger|sauna|ski|fjord|slalom|pizza|spaghetti|ballet|kangaroo|koala|tsunami)$/;
+const oFra = lett => r => { const x = r.av(lett ? REISE4.filter(y => LETT4.test(y[0])) : REISE4), k = r.trekk(SPRAAK.filter(y => y !== x[2] && !(x[0] === "guitar" && /arab/.test(y)) && !(x[0] === "sofa" && /tyrk|fransk|italiensk/.test(y)) && !(x[0] === "giraffe" && /fransk|italiensk/.test(y)) && !(/ballet/.test(x[0]) && y === "italiensk") && !(x[0] === "chocolate" && y === "spansk") && !(x[0] === "tomato" && y === "spansk") && !(x[0] === "pyjamas" && /arab|tyrk/.test(y))), 3); return { type: "valg", sp: `Hvilket språk har engelsk fått ordet ${en(x[0])} fra?`, fig: em(x[4]), svar: stor1(x[2]), feil: k.map(stor1), hint: "Hvor i verden er tingen vanlig, eller hvor ble den først kjent?", losning: `${en(stor1(x[0]))} kommer fra ${x[2]}. ${x[3]}` }; };
+const oNorsk = r => { const l = r.trekk(REISE4.filter(x => x[0] !== x[1]), 4); return { type: "par", sp: "Finn det norske ordet.", par: l.map(x => [en(x[0]), x[1]]), hint: "Si det engelske ordet høyt. Noen ligner på norsk. Ta dem først.", losning: l.map(x => `${en(x[0])} = ${x[1]} (fra ${x[2]})`).join("\n") }; };
 const oHvorfor = r => { const x = r.av(R(`karate#tom hånd#lang pinne|rød jakke|stor fot#japansk
 origami#å brette papir#å male bilder|å drikke te|å gå tur#japansk
 spaghetti#små snorer#varm suppe|rød saus|store fat#italiensk
@@ -1475,14 +1487,14 @@ root#rot#root|leaf|branch
 skin#skinn#skin|hair|bone
 skirt#skjorte#skirt|shoe|hat
 knife#kniv#knife|spoon|cup
-window#vindauga («vindøye»)#window|door|wall
+window#vindauga (vind-øye)#window|door|wall
 leg#legg#leg|arm|ear
 husband#husbond#husband|uncle|friend
 Thursday#Torsdag, dagen til guden Tor#Thursday|Tuesday|Saturday
-Friday#Fredag, dagen til en norrøn gudinne#Friday|Monday|Sunday
+Friday#Fredag, dagen til gudinnen Frigg#Friday|Monday|Sunday
 cake#kake#cake|bread|soup
 ugly#uggelig, skummel#ugly|pretty|funny`);
-const oVik = r => { const x = r.av(VIK); return /day$/.test(x[0]) ? { type: "valg", sp: `Hvilken dag er oppkalt etter ${/Tor,|Tor$/.test(x[1]) ? "guden **Tor**" : "gudinnen **Frigg** eller **Frøya**"}?`, svar: x[0], feil: L(x[2]).slice(1), sprak: "en", hint: "Hva heter dagen på norsk? Si dagene på engelsk høyt.", losning: `${en(x[0])} er ${x[1].split(",")[0].toLowerCase()} på norsk. Engelsk brukte et lignende gudenavn.` } : { type: "valg", sp: `Vikingene tok med seg ord til England. Hvilket engelsk ord er i slekt med «${x[1]}»?`, svar: x[0], feil: L(x[2]).filter(y => y !== x[0]), sprak: "en", hint: "Hvilket ord ligner mest?", losning: `${en(x[0])} har samme opphav som «${x[1]}»${x[0] === "skirt" ? ", men i dag betyr det «skjørt»" : ""}. For over tusen år siden bodde det mange fra Norden i England.` }; };
+const oVik = r => { const x = r.av(VIK); return /day$/.test(x[0]) ? { type: "valg", sp: `Hvilken dag er oppkalt etter ${/Tor,|Tor$/.test(x[1]) ? "guden **Tor**" : "gudinnen **Frigg**"}?`, svar: x[0], feil: L(x[2]).slice(1), sprak: "en", hint: "Hva heter dagen på norsk? Si dagene på engelsk høyt.", losning: `${en(x[0])} er ${x[1].split(",")[0].toLowerCase()} på norsk. Engelsk brukte et lignende gudenavn.` } : { type: "valg", sp: `Vikingene tok med seg ord til England. Hvilket engelsk ord er i slekt med «${x[1]}»?`, svar: x[0], feil: L(x[2]).filter(y => y !== x[0]), sprak: "en", hint: "Hvilket ord ligner mest?", losning: `${en(x[0])} har samme opphav som «${x[1]}»${x[0] === "skirt" ? ", men i dag betyr det «skjørt»" : ""}. For over tusen år siden bodde det mange fra Norden i England.` }; };
 const NOYT = R(`computer#datamaskin
 weekend#helg
 team#lag
@@ -1494,7 +1506,7 @@ sandwich#smørbrød
 email#e-post
 baby#spedbarn
 online#på nett`);
-const oLaan = r => { const x = r.av(NOYT), l = r.trekk(NOYT, 4); return r.sjanse(.5) ? { type: "par", sp: "Vi låner mange ord fra engelsk. Finn det norske ordet som betyr det samme.", par: l.map(y => [en(y[0]), y[1]]), hint: "Hva ville du sagt hvis du ikke fikk bruke det engelske ordet?", losning: l.map(y => `${en(y[0])} – ${y[1]}`).join("\n") } : { type: "valg", sp: `Hvilket norsk ord kan du bruke i stedet for ${en(x[0])}?`, svar: stor1(x[1]), feil: r.trekk(NOYT.filter(y => y !== x), 3).map(y => stor1(y[1])), hint: "Hva slags ting er det?", losning: `${en(stor1(x[0]))} er det samme som ${x[1]}.` }; };
+const oLaan = r => { const x = r.av(NOYT), l = r.trekk(NOYT, 4); return r.sjanse(.5) ? { type: "par", sp: "Vi låner mange ord fra engelsk. Finn det norske ordet som betyr det samme.", par: l.map(y => [en(y[0]), y[1]]), hint: "Hva ville du sagt hvis du ikke fikk bruke det engelske ordet?", losning: l.map(y => `${en(y[0])} – ${y[1]}`).join("\n") } : { type: "valg", sp: `Hvilket norsk ord kan du bruke i stedet for ${en(x[0])}?`, svar: stor1(x[1]), feil: r.trekk(NOYT.filter(y => y !== x), 3).map(y => stor1(y[1])), hint: "Hva betyr ordet? Prøv å si det helt på norsk.", losning: `${en(stor1(x[0]))} er det samme som ${x[1]}.` }; };
 const LUMSK4 = R(`I got a gift from my aunt.#Gift betyr «gave» på engelsk.#gift#gave#gift (farlig stoff)|ekteskap|god kake
 He is a chef in a big hotel.#Sjef heter {en:boss} på engelsk.#chef#kokk#sjef|gjest|vaskehjelp
 The rabbit is in the barn.#Barn heter {en:children} på engelsk.#barn#låve#barn|bur|skog
@@ -1514,7 +1526,7 @@ ferdighet({
     { t: "Noen språk er i **slekt**, akkurat som mennesker. Norsk, engelsk, tysk, svensk og nederlandsk har samme «oldemor». Derfor ligner ordene.", f: F.tabell([["Norsk", "hus"], ["Engelsk", en("house")], ["Tysk", "Haus"], ["Nederlandsk", "huis"]]) },
     { t: "Pass på lurendreierne! {en:Gift} ligner på et norsk ord, men betyr «gave».", f: kort([["🎁", [["gift", "gronn"]]], ["☠️", [["poison", "rod"]]]]) }
   ],
-  oppgave: (n, r) => r.av({ 1: [oNorsk, oFra, oLaan, oSlekt], 2: [oFra, oLaan, oVik, oNorsk, oSlekt], 3: [oFra, oHvorfor, oSlekt, oLumsk, oVik], 4: [oFra, oHvorfor, oLumsk, oSlekt], 5: [oFra, oLumsk, oHvorfor, oVik] }[n])(r)
+  oppgave: (n, r) => r.av({ 1: [oNorsk, oFra(true), oLaan, oSlekt], 2: [oFra(true), oLaan, oVik, oNorsk, oSlekt], 3: [oFra(), oHvorfor, oSlekt, oLumsk, oVik], 4: [oFra(), oHvorfor, oLumsk, oSlekt], 5: [oFra(), oLumsk, oHvorfor, oVik] }[n])(r)
 });
 
 /* ---------- Skriv selv ---------- */

@@ -33,7 +33,7 @@ const USA = "colour color,favourite favorite,neighbour neighbor,neighbours neigh
 const bytt = (s, a, b, mer = "") => { const re = new RegExp("(^|[^A-Za-z'])" + a.replace(/'/g, "['’]") + "(?![A-Za-z'’])" + mer, "gi"); return s.replace(re, (m, f) => f + (/[A-Z]/.test(m.slice(f.length)[0]) && !/^I\b/.test(b) ? stor(b) : b)); };
 const PART = "(?= (?:not|never|already|just|always|been|been|[a-z]+ed|gone|done|seen|made|taken|given|written|lost|found|known|met|left|bought|broken|eaten|forgotten|told|spoken|read|won|got|kept|sent|spent|become|begun|chosen|grown|heard|held|put|run|said|stolen|thought|worn|built|come|had)\\b)";
 // Alle måtene et svar kan skrives på: korte og lange former, britisk og amerikansk, med og uten komma. «Yes, I am.» kortes ikke: kortformen må ha noe etter seg.
-const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0; i < ut.length && ut.length < 70; i++) { const s = ut[i], nye = []; KORT.forEach(([a, b]) => { nye.push(bytt(s, a, b, /not$|cannot/.test(a) ? "" : / (have|has|had)$/.test(a) ? PART : "(?= [A-Za-z])")); if (!/n't$/.test(b) || !new RegExp("^" + b, "i").test(s)) nye.push(bytt(s, b, a, / (have|has|had|is|would)$/.test(a) ? / (have|has|had)$/.test(a) ? PART : PART.replace("(?=", "(?!") : "")); }); USA.forEach(([a, b]) => { nye.push(bytt(s, a, b), bytt(s, b, a)); }); nye.forEach(x => { if (x !== s && !ut.includes(x)) ut.push(x); }); } return [...new Set([...ut, ...ut.map(s => s.replace(/,/g, "")), ...ut.map(s => s.replace(/([a-z])-([a-z])/g, "$1 $2"))])]; };
+const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0; i < ut.length && ut.length < 70; i++) { const s = ut[i], nye = []; KORT.forEach(([a, b]) => { nye.push(bytt(s, a, b, /not$|cannot/.test(a) ? "" : / (have|has|had)$/.test(a) ? PART : "(?= [A-Za-z])")); if (!/n't$/.test(b) || !new RegExp("^" + b, "i").test(s)) nye.push(bytt(s, b, a, / (have|has|had|is|would)$/.test(a) ? / (have|has|had)$/.test(a) ? PART : PART.replace("(?=", "(?!") : "")); }); USA.forEach(([a, b]) => { nye.push(bytt(s, a, b), bytt(s, b, a)); }); nye.forEach(x => { if (x !== s && !ut.includes(x)) ut.push(x); }); } return [...new Set([...ut, ...ut.map(s => s.replace(/,/g, "")), ...ut.map(s => s.replace(/([a-z']) (so|but|and|or|because|although|while|after|before|if|when|unless|until) /g, "$1, $2 ")), ...ut.map(s => s.replace(/([a-z])-([a-z])/g, "$1 $2"))])]; };
 
 /* ---------- Oppgaver ---------- */
 const V = (sp, svar, feil, losning, mer) => ({ type: "valg", sp, svar, feil, losning, ...mer });
@@ -47,11 +47,11 @@ const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });     
 
 /* ---------- Setningsbank ----------  «She [plays|play] chess. | regelkode | (play) = plays / …». Første i klammen er riktig.
    Tredje felt er bare med når formen kan skrives uten å velge: ordet i parentesen, og eventuelt andre riktige former etter «=». */
-const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => s.replace(/\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
+const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => f === "–" ? s.replace(/\[[^\]]+\] ?/, "") : s.replace(f[0] === "'" ? / ?\[[^\]]+\]/ : /\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
 const bank = (tekst, regler, hint) => L(tekst).map(x => { const [s, k, c] = del(x); if (!regler[k]) throw new Error("Mangler regel " + k + " for: " + s); const [cue, alt = ""] = (c || "").split("=").map(y => y.trim()); return { s, regel: regler[k], cue, alt: alt ? alt.split("/").map(y => y.trim()) : [], hint: hint || "Les hele setningen. Se etter ordene som bestemmer formen." }; });
 const vis = x => [{ t: `<${hel(x.s)}>` }, { t: x.regel }];
 const B = {   // lager oppgaver av en setningsbank l
-  fyll: l => (r, n) => { const x = r.av(vindu(l, n)); return FY(sp("fyll", n), x.s, vis(x), { hint: x.hint, hvis: Object.fromEntries(feilene(x.s).map(f => [f, `Les setningen en gang til med <${f}>. ${x.regel}`])) }); },
+  fyll: l => (r, n) => { const x = r.av(vindu(l, n)); return FY(sp("fyll", n), x.s, vis(x), { hint: x.hint, hvis: Object.fromEntries(feilene(x.s).map(f => [f, `Les setningen en gang til ${f === "–" ? "uten et ord der" : `med <${f}>`}. ${x.regel}`])) }); },
   fylle: (l, k = 2) => (r, n) => { const v = r.trekk(vindu(l, n), k); return FY(sp("fylle", n), v.map(x => x.s).join("\n"), v.map(x => ({ t: `<${hel(x.s)}> ${x.regel}` })), { hint: v[0].hint }); },
   velg: l => (r, n) => { const x = r.av(vindu(l, n)); return V(sp("velg", n), hel(x.s), feilene(x.s).map(f => medFeil(x.s, f)), vis(x), { ...EN, hint: x.hint }); },
   rett: l => (r, n) => { const x = r.av(vindu(l, n)), f = r.av(feilene(x.s)); return TE(sp("rett", n), [hel(x.s), ...x.alt.map(a => medFeil(x.s, a))], [{ t: `Feilen er <${f}>. Det skal være <${rett1(x.s)}>.` }, ...vis(x)], { ...EN, start: medFeil(x.s, f), hint: x.hint }); },
@@ -66,7 +66,7 @@ const OM = (l, sporsmal, hint) => {   // sporsmal: { velg, bygg, skriv } = [nors
   const S = (k, n) => sporsmal[k][+eng(n)], los = x => [{ t: `<${x.svar}>` }, { t: x.regel }];
   const o = {
     velg: (r, n) => { const x = r.av(vindu(l, n)); return V(`${S("velg", n)}\n\n<${x.fra}>`, x.svar, x.feil, los(x), { ...EN, hint }); },
-    bygg: (r, n) => { const x = r.av(vindu(l, n).filter(x => x.svar.split(" ").length <= 11)), o = x.svar.split(" "), smaa = o.map(w => w.toLowerCase().replace(/[^a-z']/g, "")), mer = x.feil.flatMap(f => f.replace(/,/g, "").split(" ")).filter(w => !smaa.includes(w.toLowerCase().replace(/[^a-z']/g, "")) && !/[.?!A-Z]/.test(w)); return { type: "bygg", sp: `${S("bygg", n)}\n\n<${x.fra}>`, svar: o, ekstra: n > 2 ? [...new Set(mer)].slice(0, 2) : [], ogsaa: x.alt, skille: " ", ...EN, hint: `Setningen begynner med <${o[0]}>.`, losning: los(x) }; },
+    bygg: (r, n) => { const x = r.av(vindu(l, n).filter(x => x.svar.split(" ").length <= 11)), o = x.svar.split(" "), smaa = o.map(w => w.toLowerCase().replace(/[^a-z']/g, "")), mer = x.feil.flatMap(f => f.replace(/,/g, "").split(" ")).filter(w => !smaa.includes(w.toLowerCase().replace(/[^a-z']/g, "")) && !/[.?!A-Z]/.test(w)), ekstra = n > 2 ? [...new Set(mer)].slice(0, 2) : [], kan = a => { const b = [...o, ...ekstra]; return a.split(" ").every(w => { const i = b.indexOf(w); return i >= 0 && b.splice(i, 1); }); }; return { type: "bygg", sp: `${S("bygg", n)}\n\n<${x.fra}>`, svar: o, ekstra, ogsaa: x.alt.filter(kan), skille: " ", ...EN, hint: `Setningen begynner med <${o[0]}>.`, losning: los(x) }; },
     skriv: (r, n) => { const x = r.av(vindu(l, n)); return TE(`${S("skriv", n)}\n\n<${x.fra}>`, [x.svar, ...x.alt], los(x), { ...EN, hint: hint || `Setningen begynner med <${x.svar.split(" ").slice(0, 2).join(" ")}>.` }); }
   }; return o;
 };
@@ -87,7 +87,7 @@ const gloser = (o, tekst, grupper = "", ekstra) => {
     setninger: k => (r, n) => { const l = r.trekk(W(n), k); return FY(sp("fylle", n), l.map(x => x.s).join("\n"), l.map(x => ({ t: `<${hel(x.s)}> (${x.no})` })), { hint: "Ta det hullet du er sikrest på først." }); },
     forklaring: (r, n) => { const x = r.av(W(n)); return V(`${sp("hvilketOrd", n)}\n\n<${x.d}>`, x.en, lik(r, n, x, "en", y => y === x || !x.d.includes(y.en) && !y.d.includes(x.en)), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: "Finn de viktigste ordene i forklaringen først." }); },
     skriv: (r, n) => { const x = r.av(W(n)); return TE(`Skriv på engelsk: **${x.no}**${bok(x)}`, godtaOrd(x), sv(x), { ...EN, hint: hintB(x) }); },
-    skrivSetn: (r, n) => { const x = r.av(W(n)); return TE(`${sp("skrivOrd", n)}${n < 5 ? ` (${x.no})` : bok(x)}\n\n<${medFeil(x.s, "____")}>`, [rett1(x.s), ...(rett1(x.s) === x.en ? x.alle.slice(1) : [])], sv(x), { ...EN, hint: n < 5 ? hintB(x) : `Det betyr «${x.no}».` }); },
+    skrivSetn: (r, n) => { const x = r.av(W(n)); return TE(`${sp("skrivOrd", n)}${n < 5 ? ` (${x.no})` : bok(x)}\n\n<${medFeil(x.s, "____")}>`, [rett1(x.s), ...(rett1(x.s) === x.en ? x.alle.slice(1) : [])], sv(x), { ...EN, hint: n < 5 ? hintB({ en: rett1(x.s) }) : `Det betyr «${x.no}».` }); },
     skrivDef: (r, n) => { const x = r.av(W(n)); return TE(`${sp("skrivDef", n)}${bok(x)}\n\n<${stor(x.d)}>`, godtaOrd(x), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: `Det betyr «${x.no}».` }); },
     diktat: (r, n) => { const x = r.av(W(n)); return TE(sp("diktat", n), godtaOrd(x), sv(x), { ...EN, ...hor(x.en, `Skriv på engelsk: ${x.no}${bok(x)}`), hint: hintB(x) }); },
     sorter: (r, n) => { const g = r.trekk(G, Math.min(G.length, n > 3 ? 3 : 2)), t = r.bland(g.flatMap((q, i) => r.trekk(q.o, 3).map(w => [w, i]))); return SO(sp("sorter", n), g.map(q => q.navn), t, g.map((q, i) => ({ t: `**${q.navn}:** <${t.filter(z => z[1] === i).map(z => z[0]).join(", ")}>` })), { ...EN, hint: "Tenk på hva hvert ord betyr på norsk." }); },
@@ -207,7 +207,7 @@ den, hule|then, så
 face, ansikt|faith, tro
 wide, bred|white, hvit
 hat, hatt|hut, hytte
-pull, dra|pool, basseng
+pull, trekke|pool, basseng
 collar, krage|colour, farge`).map(x => x.split("|").map(y => { const [a, b] = del(y, ", "); return { a, b }; }));
 const RIM = L(`go, show, though, toe, sew, below|<oa>-lyden i <go>
 blue, shoe, two, through, flew, queue|<oo>-lyden i <blue>
@@ -221,38 +221,39 @@ night, height, kite, white, polite|<-ite>
 late, eight, wait, great, straight|<-ate>
 fun, won, done, son, begun|<-un>
 caught, bought, taught, thought, brought|<-ought>`).map(x => { const [l, k] = x.split("|"); return { l: l.split(", "), k }; });
-const STUM = L(`knife|k|kniv
-write|w|skrive
-lamb|b|lam
-walk|l|gå
-hour|h|time
-listen|t|lytte
-island|s|øy
-climb|b|klatre
-answer|w|svar
-castle|t|slott
-half|l|halv
-autumn|n|høst
-sign|g|skilt
-thumb|b|tommel
-sword|w|sverd
-doubt|b|tvil
-salmon|l|laks
-receipt|p|kvittering
-psychology|p|psykologi
-muscle|c|muskel`).map(x => x.split("|"));
+// Siste felt er bokstavene som kan være gale svar: bare lyder som høres både på britisk og amerikansk
+const STUM = L(`knife|k|kniv|nif
+write|w|skrive|rit
+lamb|b|lam|lam
+walk|l|gå|wak
+hour|h|time|ou
+listen|t|lytte|lisn
+island|s|øy|ilnd
+climb|b|klatre|clim
+answer|w|svar|ans
+castle|t|slott|casl
+half|l|halv|haf
+autumn|n|høst|atm
+sign|g|skilt|sin
+thumb|b|tommel|um
+sword|w|sverd|sod
+doubt|b|tvil|dot
+salmon|l|laks|samn
+receipt|p|kvittering|rct
+psychology|p|psykologi|sylg
+muscle|c|muskel|musl`).map(x => x.split("|"));
 const TRYKK = L(`TEA-cher|to-DAY|ho-TEL|gui-TAR|STU-dent|be-CAUSE|Ja-PAN|com-PU-ter|po-TA-to|to-MOR-row|e-LE-ven|DIF-fe-rent|um-BREL-la|im-POR-tant|ad-VEN-ture|HOS-pi-tal|PHO-to-graph|pho-TO-gra-phy|en-gi-NEER|in-for-MA-tion|VE-ge-ta-ble|e-LEC-tri-cian|de-VE-lop|en-VI-ron-ment|po-LICE|mys-TE-ri-ous|vo-lun-TEER|CA-te-go-ry|ca-TAS-tro-phe|un-der-STAND`.split("|").join("\n")).map(x => { const s = x.split("-"), i = s.findIndex(y => y === y.toUpperCase() && y.length > 0 && /[A-Z]/.test(y) && y.length > 1); return { s: s.map(y => y.toLowerCase()), i, ord: s.join("").toLowerCase().replace(/^japan$/, "Japan") }; });
 const UT = {
   horpar: (r, n) => { const p = r.av(vindu(LYDPAR, n, 12)), i = r.hel(0, 1), q = p[i]; return V("Hvilket ord hører du?", q.a, [p[1 - i].a, r.av(LYDPAR.filter(z => z !== p))[0].a], [{ t: `<${q.a}> betyr **${q.b}**. <${p[1 - i].a}> betyr **${p[1 - i].b}**.` }, { t: `Si dem etter hverandre: <${p[0].a} – ${p[1].a}>` }], { ...EN, ...hor(q.a, `Ordet betyr «${q.b}».`), hint: "Hør etter om lyden er lang eller kort, stemt eller ustemt." }); },
   rim: (r, n) => { const g = r.av(vindu(RIM, n, 7)), [a, b] = r.trekk(g.l, 2); return V(`Hvilket ord rimer på <${a}>?`, b, r.trekk(RIM.filter(x => x !== g), 3).map(x => r.av(x.l)), `<${a}> og <${b}> har samme lyd til slutt: ${g.k}. Skrivemåten kan være helt ulik.`, { ...EN, hint: "Si ordene høyt. Ikke se på bokstavene." }); },
   rimpar: (r, n) => { const g = r.trekk(vindu(RIM, n, 7), n > 3 ? 5 : 4), par = g.map(x => r.trekk(x.l, 2)); return PA("Koble ordene som rimer.", par, par.map(p => ({ t: `<${p[0]} – ${p[1]}>` })), { ...EN, hint: "Si ordene høyt. Det er lyden som teller." }); },
-  stum: (r, n) => { const [w, b, no] = r.av(vindu(STUM, n)), l = [...new Set(w.split(""))].filter(x => x !== b); return V(`Hvilken bokstav er stum i <${w}>?`, b, r.trekk(l, 3), `<${w}> (${no}): Bokstaven **${b}** skrives, men høres ikke.`, { ...EN, hint: "Si ordet sakte. Hvilken bokstav hører du ikke?" }); },
+  stum: (r, n) => { const [w, b, no, andre] = r.av(vindu(STUM, n)), l = andre.split(""); return V(`Hvilken bokstav er stum i <${w}>?`, b, r.trekk(l, 3), `<${w}> (${no}): Bokstaven **${b}** skrives, men høres ikke.`, { ...EN, hint: "Si ordet sakte. Hvilken bokstav hører du ikke?" }); },
   trykk: (r, n) => { const x = r.av(vindu(TRYKK, n, 12)), ul = [...new Set(x.s)]; return ul.length < 2 ? UT.rim(r, n) : V(`Hvor ligger trykket i <${x.ord}>?`, x.s[x.i], ul.filter(y => y !== x.s[x.i]), [{ t: `**${x.s.map((y, i) => i === x.i ? y.toUpperCase() : y).join("-")}**` }, { t: "Stavelsen med trykk er sterkere og lengre. De andre blir korte og svake." }], { ...EN, valg: ul, hint: "Prøv å legge trykket på hver stavelse etter tur. Hva høres riktig ut?" }); }
 };
-const LYDGR = GR(gruppebank(`th som i think | three ; bath ; Thursday ; thumb ; mouth ; thirsty ; health ; author || Tunga mellom tennene, og bare luft.
-th som i this | mother ; weather ; they ; there ; breathe ; although ; clothes ; together || Tunga mellom tennene, med stemme, så det surrer.
-lang i som i sheep | leave ; beach ; green ; these ; people ; believe ; machine ; receive || Lang lyd med smil.
-kort i som i ship | live ; busy ; women ; build ; pretty ; system ; English ; biscuit || Kort og avslappet lyd, nær en norsk e.`), { sorter: ["Hør på lyden, ikke på skrivemåten. Sorter ordene.", ""], hvilke: ["Hvilke ord har **#**?", ""] }, "Si ordene høyt, og kjenn på hva munnen gjør.");
+const LYDGR = GR(gruppebank(`th som i think | thank ; thumb ; mouth ; bath ; month ; Thursday ; health ; author || Tunga mellom tennene, og bare luft.
+th som i this | mother ; weather ; they ; there ; brother ; although ; together ; leather || Tunga mellom tennene, med stemme, så det surrer.
+lang i som i sheep | leave ; beach ; green ; please ; people ; teacher ; machine ; piece || Lang lyd med smil.
+kort i som i ship | give ; rich ; women ; build ; finish ; system ; English ; biscuit || Kort og avslappet lyd, nær en norsk e.`), { sorter: ["Hør på lyden, ikke på skrivemåten. Sorter ordene.", ""], hvilke: ["Hvilke ord har **#**?", ""] }, "Si ordene høyt, og kjenn på hva munnen gjør.");
 ferd({ id: "e8-uttale", kap: "Snakke og lytte", navn: "Sounds and stress", ikon: "/θ/", om: "Lyder, stumme bokstaver, rim og trykk.",
   forklar: () => [
     { t: "Engelsk skrives ikke slik det uttales. Samme bokstaver kan gi helt ulike lyder. Se på **-ough**:", f: spalter([["<though>", "bla", ["rimer på <go>"]], ["<through>", "gronn", ["rimer på <blue>"]], ["<rough>", "oransje", ["rimer på <stuff>"]], ["<plough>", "lilla", ["rimer på <cow>"]]]) },
@@ -326,7 +327,7 @@ Du: …
 @ Du forstår ikke hva læreren sier.
 Mr Hill: You have to paraphrase the quotation.
 Du: …
-= Sorry, could you explain what «paraphrase» means? | What? | I don't care. || Si nøyaktig hva du ikke forstår, så er det lett å hjelpe deg.
+= Sorry, could you explain what 'paraphrase' means? | What? | I don't care. || Si nøyaktig hva du ikke forstår, så er det lett å hjelpe deg.
 @ Noen spør om veien, og du er ikke sikker.
 Woman: Excuse me, is there a chemist's near here?
 Du: …
@@ -366,11 +367,11 @@ Du: …
 @ Du vil at noen skal utdype.
 Noah: Social media can be good for teenagers.
 Du: …
-= What do you mean by «good»? Can you give an example? | Yes. | No, it can't. End of story. || Å spørre om et eksempel får samtalen videre og gjør at du forstår bedre.
+= What do you mean by 'good'? Can you give an example? | Yes. | No, it can't. End of story. || Å spørre om et eksempel får samtalen videre og gjør at du forstår bedre.
 @ Dere er uenige, men du ser poenget.
 Iris: If we start later, we'll finish later too.
 Du: …
-= That's a good point, but wouldn't everybody be more awake? | You never understand anything. | Good point. I am right. || <That's a good point, but …> viser at du har lyttet før du argumenterer.`.replace(/«(paraphrase|good)»/g, "'$1'"));
+= That's a good point, but wouldn't everybody be more awake? | You never understand anything. | Good point. I am right. || <That's a good point, but …> viser at du har lyttet før du argumenterer.`);
 const SAMR = samtaler2(`@ På kafé.
 Waiter: Hi there! What can I get you?
 Ella: A hot chocolate, please.
@@ -400,7 +401,7 @@ Doctor: So, what seems to be the problem?
 Nina: I've had a sore throat since Sunday.
 Doctor: Have you had a fever as well?
 Nina: Yes, I had a temperature of 38.5 last night.
-Doctor: I see. Open your mouth, please, and say «ah».
+Doctor: I see. Open your mouth, please, and say 'ah'.
 @ Et kort intervju med en musiker.
 Reporter: When did you start playing the violin?
 Musician: When I was six. My grandmother gave me one.
@@ -413,10 +414,10 @@ Kim: I think we should start with the interview.
 Leo: Hm, I'm not so sure. Shouldn't we explain the topic first?
 Kim: Why do you think so?
 Leo: Because nobody will know who we are talking to.
-Kim: Good point. Let's explain it in two sentences, then.`.replace(/«ah»/, "'ah'"));
-const SPSM = GR(gruppebank(`Åpne spørsmål (gir lange svar) | What was the best part of the trip? ; How did you learn to cook? ; Why did you choose that book? ; What do you think about the new rules? ; How would you solve this? ; What made you change your mind? || Åpne spørsmål begynner ofte med <what, how, why>.
-Lukkede spørsmål (ja, nei eller ett ord) | Do you like tea? ; Is it raining? ; Have you finished? ; Are you from Oslo? ; Did you have fun? ; Can you swim? || Lukkede spørsmål begynner ofte med et verb: <do, is, have, can>.
-Oppfølging (bygger på det den andre sa) | Really? What happened then? ; You said it was scary. Why? ; What do you mean by that? ; That sounds difficult. How did you manage? ; Can you tell me more about that? ; And how did she react? || Oppfølging viser at du har lyttet.`), { sorter: ["Hva slags spørsmål er dette?", ""], hvilke: ["Hvilke hører til gruppen «#»?", ""] }, "Kan man svare med ett ord, eller må man fortelle?");
+Kim: Good point. Let's explain it in two sentences, then.`);
+const SPSM = GR(gruppebank(`Åpne spørsmål om noe nytt | What was the best part of your holiday? ; How did you learn to cook? ; Why did you start playing chess? ; What do you like about your town? ; How would you describe yourself? ; What would you do with a free day? || De gir lange svar. Åpne spørsmål begynner ofte med <what, how, why>.
+Lukkede spørsmål om noe nytt | Do you like tea? ; Is it raining? ; Have you finished? ; Are you from Oslo? ; Do you have a pet? ; Can you swim? || Man kan svare ja eller nei. De begynner ofte med et verb: <do, is, have, can>.
+Oppfølging av det den andre sa | Really? What happened then? ; You said it was scary. Why? ; What do you mean by that? ; That sounds difficult. How did you manage? ; Can you tell me more about that? ; And how did she react? || Oppfølging viser at du har lyttet.`), { sorter: ["Hva slags spørsmål er dette?", ""], hvilke: ["Hvilke hører til gruppen «#»?", ""] }, "Peker spørsmålet tilbake på noe som er sagt? Hvis ikke: Kan man svare med ett ord, eller må man fortelle?");
 const FYLLP = PAR(parbank(`You need time to think. = Let me think for a second … || Slike ord holder ordet ditt mens du tenker.
 You didn't hear. = Sorry, could you say that again? || Be høflig om å få det gjentatt.
 You don't know the English word. = It's a thing you use to open tins. || Forklar ordet med andre ord når du ikke husker det.
@@ -433,7 +434,7 @@ ferd({ id: "e8-samtale", kap: "Snakke og lytte", navn: "Keep the conversation go
   forklar: () => [
     { t: "En god samtale er som å kaste ball. Svarer du bare <Yes>, faller ballen i bakken.", f: prat("A: Did you have a good weekend?\nB: Yes, I went skiing with my cousins. What about you?") },
     { t: "Oppskriften: **svar**, legg til **én ting**, og **spør tilbake**.", f: linjer([[["Yes, I did.", "bla", "svar"], ["I went skiing.", "gronn", "én ting til"], ["What about you?", "oransje", "spør tilbake"]]]) },
-    { t: "Mangler du et ord? Ikke stopp. Beskriv det med ord du kan.", f: bokser([["Du husker ikke <corkscrew> …", "<It's the thing you use to open a bottle.>", "bla"]]) },
+    { t: "Mangler du et ord? Ikke stopp. Beskriv det med ord du kan.", f: bokser([["Du husker ikke <kettle> …", "<It's the thing you use to boil water.>", "bla"]]) },
     { t: "Er du uenig, viser du først at du har forstått. Da vil den andre høre på deg også.", f: feilrett([["No, you're wrong.", "I see your point, but I'm not so sure."]]) }
   ], oppgave: grader([[replikk(SAMT), samtaleRekke(SAMR), SPSM.sorter(2), FYLLP.par(3)], [replikk(SAMT), samtaleRekke(SAMR), SPSM.sorter(2), FYLLP.b], [replikk(SAMT), FYLLP.par(4), SPSM.hvilke, samtaleRekke(SAMR)], [replikk(SAMT), SPSM.sorter(3, 2), FYLLP.a, FYLLP.par(5), samtaleRekke(SAMR)], [replikk(SAMT), SPSM.sorter(3), FYLLP.par(5), SPSM.hvilke, samtaleRekke(SAMR)]]) });
 
@@ -642,7 +643,7 @@ He looked surprised. "Nobody ever asks me that," he said.
 It was the first thing I'd said all day, and probably the best.
 ? How long did the silence last? | seven hours | one hour | a whole week | three hours || Fra klokka åtte til klokka tre er sju timer.
 ? What was the money for? | a school for deaf children | new windows | a class trip | a new bell || <A school for deaf children in Kenya>.
-F Which things did the narrator notice during the day? | Amir's hands shook. ; Thea ignored the girl next to her. ; The teacher looked out of the window. | Thea was talking to Amir. ; The bell was broken. || Alle tre står i avsnittet som begynner med <So we looked instead>.
+F Which things did the narrator notice during the day? | Amir's hands shook. ; Thea ignored the girl next to her. ; The teacher stood by the window. | Thea was talking to Amir. ; The bell was broken. || Alle tre står i avsnittet som begynner med <So we looked instead>.
 ? What does the narrator discover about listening? | We often plan our answer instead of listening. | Listening is boring. | It is easier to listen to music. | Nobody ever listens. || <You stop planning what to say while the other person is still talking.>
 M Which sentence contains a simile? | Everybody talked at once. / The noise broke over us like a wave. / I went over to Amir. | 1 || <Like a wave> sammenligner lyden med en bølge.
 ? Why does Amir look surprised? | He isn't used to people asking how he is. | He didn't know the bell had rung. | He can't hear the question. | He thought the narrator was angry. || <Nobody ever asks me that.>
@@ -651,14 +652,14 @@ const LITORD = PAR(parbank(`narrator = the person who tells the story || Fortell
 character = a person in a story || Hovedpersonen heter <the main character>.
 setting = where and when the story happens || Tid og sted.
 plot = what happens in the story, step by step || Handlingen.
-simile = a comparison with «like» or «as» || <He flew like a cat.>
+simile = a comparison with 'like' or 'as' || <He flew like a cat.>
 climax = the most exciting point in the story || Høydepunktet.
 theme = what the story is really about || For eksempel vennskap eller mot.
 dialogue = what the characters say to each other || Replikker.
-first person = the narrator is «I» || Jeg-forteller.
-third person = the narrator says «he» or «she» || Han- eller hun-forteller.
+first person = the narrator is 'I' || Jeg-forteller.
+third person = the narrator says 'he' or 'she' || Han- eller hun-forteller.
 turning point = the moment when everything changes || Vendepunktet.
-open ending = an ending where the reader must imagine the rest || Åpen slutt.`.replace(/«(\w+)»/g, "'$1'")), { par: ["Koble fagordet til riktig forklaring.", ""], a: ["Hva heter dette på engelsk når vi snakker om fortellinger?", ""], b: ["Hva betyr dette ordet når vi snakker om fortellinger?", ""] });
+open ending = an ending where the reader must imagine the rest || Åpen slutt.`), { par: ["Koble fagordet til riktig forklaring.", ""], a: ["Hva heter dette på engelsk når vi snakker om fortellinger?", ""], b: ["Hva betyr dette ordet når vi snakker om fortellinger?", ""] });
 lesing({ id: "e8-fortelling", kap: "Lese", navn: "Short stories", ikon: "Fic", om: "Korte fortellinger der ikke alt blir sagt rett ut.",
   forklar: () => [
     { t: "En god novelle sier ikke alt. Leseren må **tenke seg til** resten. Det kalles å lese mellom linjene.", f: arket("<Fifteen minutes later, Jo's mother arrived in her slippers.>\n\n**Det står:** Hun kom i tøfler.\n**Vi forstår:** Hun dro hjemmefra i full fart, fordi hun var bekymret.") },
@@ -717,7 +718,7 @@ If the wind is too strong, the event will be moved to 13 May. Check our website 
 ? Why do they count the rubbish? | Scientists use the numbers. | They want to sell it. | They want to know who worked hardest. | It is part of the music show. || <The numbers are sent to scientists who study plastic in the sea.>
 ? When should you check the website? | on Saturday evening | on Sunday at noon | on 13 May | a week before || Søndag 6. mai er dagen, og kvelden før er en lørdag.
 ? Why does the notice mention the false teeth? | to be funny and make people curious | to warn people | because somebody has lost them | to show that the beach is dangerous || Det er en morsom detalj som skal friste folk til å komme.
-? What does "Nothing you pick up is too small to matter" mean? | Even tiny pieces are important. | Only big things count. | Small children can't help. | The bags are too small. || To nektinger (<nothing … too small>) gir samlet: Alt er viktig, også det minste.
+? What does "Nothing you pick up is too small to matter" mean? | Even tiny pieces are important. | Only big things count. | Small children can't help. | The bags are too small. || Ingenting er så lite at det ikke betyr noe. Alt er viktig, også det minste.
 # Sleep Is Not a Waste of Time
 Teenagers need between eight and ten hours of sleep every night. Many get less than seven. That is a problem, because your brain is far from switched off while you sleep.
 
@@ -744,29 +745,29 @@ The solution was dramatic: move the town centre about three kilometres to the ea
 
 Not everybody is happy. Some people miss their old streets, and the rents are higher in the new buildings. Others, like many Sámi reindeer herders, say that the mine takes more and more of the land their animals need.
 
-"You can move a church," one woman told a newspaper. "Moving memories is harder."
+A building can be moved. Moving memories is harder.
 ? Why does the town have to move? | The ground is moving because of the mine. | The sea is rising. | There are too many people. | The church was too heavy. || <The deeper the miners dig, the more the ground above them moves.>
 ? What do they get from the mine? | iron | gold | coal | oil || <One of the biggest iron mines in the world>.
 ? How long did it take to move the church? | two days | two hours | a hundred years | three weeks || <The journey took two days.>
 F Who has a negative opinion about something in the text? | people who miss their old streets ; people with higher rents ; Sámi reindeer herders | the people who watched the church ; the miners || Nest siste avsnitt nevner alle tre.
 G Complete the summary. | The mine has given the town [work|cracks|rent], but it has also made the ground [unsafe|richer|colder]. Therefore, the centre has been [moved|sold|closed]. || Gruva ga arbeid og penger, men gjør grunnen ustabil. Derfor er sentrum flyttet.
-? What does the woman mean by "Moving memories is harder"? | A new place can't replace what people remember. | The museum is too heavy. | People forget too much. | The church should have stayed. || Bygninger kan flyttes, men følelsen av stedet og det som skjedde der, kan ikke det.
+? What does the writer mean by "Moving memories is harder"? | A new place can't replace what people remember. | The museum is too heavy. | People forget too much. | The church should have stayed. || Bygninger kan flyttes, men følelsen av stedet og det som skjedde der, kan ikke det.
 ? How does the writer present the topic? | by showing several sides | by telling only the good things | by making fun of the town | by asking the reader for money || Vi får vite om jobbene, flyttingen, og om dem som er misfornøyde.
 # The Language That Came Back
 In 1920 most people in Ireland spoke English every day, even though Irish is one of the oldest written languages in Europe. The language had lost millions of speakers in the 1800s. Many died or left the country during the Great Famine, and children who spoke Irish at school were often punished.
 
-Today, Irish is an official language, together with English. Road signs are normally in both languages, and nearly all pupils learn Irish at school. Around 1.9 million people say that they can speak some Irish. Yet only a small number, perhaps 70,000, use it every day outside school. Most of them live in areas in the west called the *Gaeltacht*.
+Today, Irish is an official language, together with English. Road signs are normally in both languages, and nearly all pupils learn Irish at school. Around 1.9 million people say that they can speak some Irish. Yet only a small number, perhaps 70,000, use it every day outside school. Some of them live in areas called the *Gaeltacht*, mostly in the west, where Irish has always been spoken.
 
 Something is happening, however. Young musicians rap in Irish. There are podcasts, comedy shows and apps. In the cities, some parents choose schools where everything is taught in Irish.
 
-"My grandmother was ashamed of her Irish," says a student in Dublin. "I put mine on a T-shirt."
+Many grandparents were taught to be ashamed of their Irish. Today, some of their grandchildren wear it on a T-shirt.
 ? Which two languages are official in Ireland? | Irish and English | Irish and Scottish | English and French | only Irish || <Irish is an official language, together with English.>
 ? Why did Irish lose so many speakers in the 1800s? | Many people died or emigrated, and Irish was punished in schools. | The language was too difficult to write. | Everybody forgot it. | The road signs were changed. || Andre setning og utover: <Many died or left the country>, og barna ble straffet.
 S Most people who learn Irish at school use it every day. | False || Nesten alle lærer det, men bare et lite antall bruker det daglig utenfor skolen.
-O ashamed of | skamfull over | stolt av | lei av | flink i || Bestemoren skammet seg. Studenten er derimot stolt.
+O ashamed of | skamfull over | stolt av | lei av | flink i || Besteforeldrene skulle skamme seg. Barnebarna er derimot stolte.
 ? What does "Something is happening, however" introduce? | signs that the language is getting stronger | more problems | the end of the language | a new famine || <However> varsler en kontrast: Nå kommer det positive.
 ? What is the gap between 1.9 million and 70,000? | between those who know some Irish and those who use it daily | between young and old | between Dublin and the west | between boys and girls || Det første tallet er de som sier at de kan noe irsk. Det andre er de som bruker det hver dag.
-? What does the student's last sentence show? | that attitudes have changed in two generations | that T-shirts are cheap | that nobody reads Irish | that the grandmother was wrong to speak || Det som var skammelig for bestemoren, viser studenten fram med stolthet.
+? What do the last two sentences show? | that attitudes have changed in two generations | that T-shirts are cheap | that nobody can read Irish | that old people never speak Irish || Det besteforeldrene måtte skjule, viser barnebarna fram med stolthet.
 # Is It Real? A Guide to Suspicious Photos
 A shark is swimming down a flooded street. It's frightening. It has been shared 200,000 times. It is also completely fake.
 
@@ -800,7 +801,7 @@ None of this is illegal. But tricks only work as long as we don't see them. Next
 ? How much more does the expensive bottle cost? | 20 kroner | 12 kroner | 32 kroner | 44 kroner || 32 − 12 = 20 kroner.
 ? What is a "captive market"? | a place where customers have little choice | a shop in a prison | a market for animals | a place with low rents || <You can't easily go somewhere else.>
 F Which tricks does the text mention? | expensive products at eye level ; offers such as 3 for 2 ; prices ending in 99 | free samples ; loud music || Tredje avsnitt. || Finn avsnittet om <tricks>.
-? Why does 99 feel much cheaper than 100? | We notice the first number first. | It is much cheaper. | It is an odd number. | It is easier to pay. || <Because we read the first number first>: 9 mot 1 og tre sifre.
+? Why does 99 feel much cheaper than 100? | We notice the first number first. | It is much cheaper. | It is an odd number. | It is easier to pay. || <We read the first number first>: Vi ser 9 og ikke 1, og da virker prisen mye lavere enn den er.
 S The writer thinks that these tricks should be illegal. | No info || Forfatteren sier at de ikke er ulovlige, men ikke om de **burde** være det.
 ? Which sentence sums up the writer's advice? | Know the tricks, and plan ahead. | Never buy water. | Always buy the most expensive bottle. | Work in a shop. || <Tricks only work as long as we don't see them>, og <bring a bottle>.`);
 const LESTEK = PAR(parbank(`skim = read quickly to find the main idea || Få overblikk.
@@ -832,8 +833,8 @@ You can take the bus [or|so|but] walk. It's up to you. | valg
 [Although|Because|So] it was cold, he didn't wear a jacket. | motsats
 There are many ways to save energy. [For example|However|Therefore], you can take shorter showers. | eks
 Cars pollute the air. [In addition|However|For example], they are noisy. | tillegg
-The hotel was expensive. [However|Therefore|In addition], the rooms were tiny. | however
-[In conclusion|First of all|For instance], I believe that the advantages are greater than the problems. | slutt
+The hotel was expensive. [However|Therefore|In addition], it was worth every penny. | however
+We have now looked at both sides. [In conclusion|First of all|For instance], I believe that the advantages are greater than the problems. | slutt
 He practised every day. [As a result|On the other hand|For example], he won the race. | folge
 Living in a city is exciting. [On the other hand|As a result|For instance], it can be lonely. | however
 I'll wait here [until|although|so] you come back. | tid
@@ -841,7 +842,7 @@ I'll wait here [until|although|so] you come back. | tid
 Take an umbrella [in case|although|so] it rains. | case
 We can't go out [unless|because|so] somebody looks after the dog. | unless
 Some people love winter, [while|so|because] others can't wait for spring. | however
-He didn't study. [Therefore|However|For example], he was not surprised by the bad result. | folge
+He didn't study at all. [Therefore|However|For example], he got a bad result. | folge
 [Despite|Although|Because] the noise, the baby slept all night. | despite
 She speaks four languages, [including|however|therefore] Arabic and French. | eks`, {
   folge: "Det siste er en **følge** av det første: <so, therefore, as a result>.", mot: "Det er en motsetning: <but>.", grunn: "Det siste er **grunnen**: <because>.", rekke: "Vi forteller trinn for trinn: <first, then, after that, finally>.", valg: "To muligheter: <or>.", motsats: "<Although> betyr «selv om» og følges av en hel setning.", eks: "Vi gir et eksempel: <for example, for instance, including>.", tillegg: "Vi legger til mer av samme slag: <in addition, also, moreover>.", however: "Vi setter to ting opp mot hverandre: <however, on the other hand, while>.", slutt: "Vi avslutter: <in conclusion, to sum up>.", tid: "Vi sier når: <when, until, while, after>.", case: "<In case> = i tilfelle.", unless: "<Unless> = med mindre, hvis ikke.", despite: "<Despite> betyr «til tross for» og følges av et substantiv, ikke en hel setning." }, "Hva er forholdet mellom de to delene: grunn, følge, motsetning, eksempel eller tid?");
@@ -856,14 +857,14 @@ r Sett setningene sammen til et avsnitt. | Last summer, my family got a surprise
 r Sett setningene sammen til et avsnitt. | Many people think that sharks are extremely dangerous. / In fact, they kill very few people each year. / Humans, on the other hand, kill millions of sharks. / Perhaps they are the ones who should be afraid. || <In fact> retter på det folk tror, og <on the other hand> snur bildet.
 B Hvilken setning passer best som **første** setning i et avsnitt om hunder i byen? | Having a dog in the city is not always easy. | He is brown and white. | Then we go home again. || En temasetning sier hva hele avsnittet skal handle om.
 B Hvilken setning passer best som **siste** setning i en tekst om sykling? | In short, cycling is good for you, your city and the planet. | The first bicycles were made in the 1800s. | For example, you can buy a used bike. || Siste setning samler det viktigste.
-M Hvilken setning hører ikke hjemme i avsnittet? | Our school needs a bigger library. / There are only twelve chairs. / Many of the books are more than thirty years old. / My cousin works in a bakery. | 3 || Alle de andre handler om skolebiblioteket.
-M Hvilken setning hører ikke hjemme i avsnittet? | Swimming is good exercise. / You use almost every muscle in your body. / The film starts at eight. / It is also gentle on your knees. | 2 || Alle de andre handler om svømming som trening.
-M Hvilken setning er temasetningen? | Plants grow on every balcony. / In our street, people take care of each other. / Mrs Moe waters them when we are away. / And we shovel snow for her in the winter. | 1 || De andre setningene er eksempler på det temasetningen sier.
-M Hvilken setning er en mening, ikke en opplysning? | The museum opened in 1998. / It has three floors. / It is the most boring place in town. / Tickets cost ten pounds. | 2 || <The most boring> er det noen synes. Resten kan sjekkes.
-G Velg bindeordene som gjør avsnittet tydelig. | I want to be a pilot. [First of all|However|Although], I love to travel. [In addition|But|Despite], I am good at maths. [However|So|Because], the training is very expensive, [so|but|or] I will have to save money. || Grunner legges til med <first of all> og <in addition>. Så kommer et problem (<however>) og en følge (<so>).
-G Velg bindeordene som gjør avsnittet tydelig. | [Although|Because|So] our team lost, it was a great day. We played better than ever, [and|or|because] the parents had made waffles. [Finally|For example|However], we all went swimming in the lake. || <Although> viser motsetningen, <and> legger til, og <finally> sier hva som kom til slutt.
-G Velg bindeordene som gjør avsnittet tydelig. | Phones can be useful in class. [For instance|However|Therefore], pupils can look up words. [On the other hand|As a result|For instance], messages can disturb everybody. [That is why|Although|In addition] we need clear rules. || Eksempel, så motsetning, så konklusjon.
-f Hva kjennetegner et godt avsnitt? | It is about one main idea. ; The first sentence often introduces the topic. ; The sentences are linked together. | It must have exactly five sentences. ; Every sentence starts with «I». || Et avsnitt handler om én ting, og setningene henger sammen.`.replace(/«I»/g, "'I'").replace(/^M/gm, "m").replace(/^G/gm, "g"));
+m Hvilken setning hører ikke hjemme i avsnittet? | Our school needs a bigger library. / There are only twelve chairs. / Many of the books are more than thirty years old. / My cousin works in a bakery. | 3 || Alle de andre handler om skolebiblioteket.
+m Hvilken setning hører ikke hjemme i avsnittet? | Swimming is good exercise. / You use almost every muscle in your body. / The film starts at eight. / It is also gentle on your knees. | 2 || Alle de andre handler om svømming som trening.
+m Hvilken setning er temasetningen? | Plants grow on every balcony. / In our street, people take care of each other. / Mrs Moe waters them when we are away. / And we shovel snow for her in the winter. | 1 || De andre setningene er eksempler på det temasetningen sier.
+m Hvilken setning er en mening, ikke en opplysning? | The museum opened in 1998. / It has three floors. / It is the most boring place in town. / Tickets cost ten pounds. | 2 || <The most boring> er det noen synes. Resten kan sjekkes.
+g Velg bindeordene som gjør avsnittet tydelig. | I want to be a pilot. [First of all|However|Although], I love to travel. [In addition|But|Despite], I am good at maths. [However|So|Because], the training is very expensive, [so|but|or] I will have to save money. || Grunner legges til med <first of all> og <in addition>. Så kommer et problem (<however>) og en følge (<so>).
+g Velg bindeordene som gjør avsnittet tydelig. | [Although|Because|So] our team lost, it was a great day. We played better than ever, [and|or|unless] the parents had made waffles. [Finally|For example|However], we all went swimming in the lake. || <Although> viser motsetningen, <and> legger til, og <finally> sier hva som kom til slutt.
+g Velg bindeordene som gjør avsnittet tydelig. | Phones can be useful in class. [For instance|However|Therefore], pupils can look up words. [On the other hand|As a result|For instance], messages can disturb everybody. [That is why|Although|In addition] we need clear rules. || Eksempel, så motsetning, så konklusjon.
+f Hva kjennetegner et godt avsnitt? | It is about one main idea. ; The first sentence often introduces the topic. ; The sentences are linked together. | It must have exactly five sentences. ; Every sentence starts with 'I'. || Et avsnitt handler om én ting, og setningene henger sammen.`);
 ferd({ id: "e8-avsnitt", kap: "Skrive", navn: "Paragraphs and linking words", ikon: "¶", om: "Bygg avsnitt som henger sammen.",
   forklar: () => [
     { t: "Et avsnitt handler om **én ting**. Første setning forteller hva. Den kalles <topic sentence>.", f: arket("<**There are good reasons to learn a second language.** You can talk to more people. You can also get better jobs.>") },
@@ -896,14 +897,14 @@ r Sett klagen i riktig rekkefølge. | Dear Customer Service, / Last week I bough
 B Hvilket emne er best på en e-post til læreren? | Question about Friday's presentation | Hi | IMPORTANT!!!!! | (no subject) || Emnet skal si hva e-posten handler om.
 m Trykk på setningen som er for uformell i denne e-posten. | Dear Ms Dahl, / Thank you for your email. / I can't come cause I've got loads of stuff to do. / Could we meet on Thursday instead? | 2 || <Cause>, <loads of> og <stuff> er uformelt. Bedre: <Unfortunately, I am busy that day.>
 m Trykk på setningen som er for formell i denne meldingen til en venn. | Hi Ida! / I hereby inform you that I shall attend your party. / Can I bring some snacks? / See you! | 1 || Til en venn holder det med <I'd love to come!>
-B Hvordan kan du skrive om <Send me the photos.> så det blir høfligere? | Could you please send me the photos? | Send me the photos now, please! | You must send me the photos. || <Could you please …?> gjør en ordre til et spørsmål.
+B Hvordan kan du skrive om «<Send me the photos>» så det blir høfligere? | Could you please send me the photos? | Send me the photos now, please! | You must send me the photos. || <Could you please …?> gjør en ordre til et spørsmål.
 B Hvilken setning passer i en klage til en butikk? | I would like to get my money back. | Give me my money, you thieves! | Money back or else! || Vær bestemt, men saklig. Da får du oftere hjelp.
 f Hva hører hjemme i en formell e-post? | a clear subject ; a polite greeting ; your full name at the end | emojis ; slang ; five exclamation marks || Mottakeren skal raskt forstå hvem du er, og hva du vil.
-f Hva er typisk for uformelle meldinger? | short forms such as I'm and can't ; smileys and emojis ; words such as «cool» and «guys» | Yours sincerely ; Dear Sir or Madam || Til venner kan du skrive omtrent slik du snakker.
+f Hva er typisk for uformelle meldinger? | short forms such as I'm and can't ; smileys and emojis ; words such as cool and guys | Yours sincerely ; Dear Sir or Madam || Til venner kan du skrive omtrent slik du snakker.
 g Velg det som passer i en formell e-post. | [Dear|Hey|Yo] Ms Lee, ¶ I am writing to [ask|bug|chat] you about the trip in May. [Could|Can't|Wanna] you please tell me what time we [leave|take off, like|split]? ¶ [Yours sincerely|Hugs|Later], ¶ Marie Holm || Hold samme tone hele veien.
 g Velg det som passer i en melding til en venn. | [Hi|Dear Sir|To whom it may concern] Max! ¶ [Thanks|I express my gratitude|I am obliged] for the birthday card. It was [so cool|most satisfactory|of high quality]! ¶ [See you soon|Yours faithfully|Respectfully], ¶ Ella || En venn blir overrasket hvis du skriver som en advokat.
 B Hvor skriver man vanligvis <Yours faithfully>? | at the end of a formal letter to someone whose name you don't know | at the start of a text message | at the end of a letter to your grandmother || <Yours sincerely> brukes når du kjenner navnet, <Yours faithfully> når du ikke gjør det (britisk).
-B Hvorfor skriver man sjelden <I'm> og <don't> i formelle tekster? | Short forms sound like spoken language. | They are wrong. | They are American. || Kortformer er riktige, men uformelle. I formelle tekster skriver man <I am> og <do not>.`.replace(/«(cool|guys)»/g, "$1"));
+B Hvorfor skriver man sjelden <I'm> og <don't> i formelle tekster? | Short forms sound like spoken language. | They are wrong. | They are American. || Kortformer er riktige, men uformelle. I formelle tekster skriver man <I am> og <do not>.`);
 ferd({ id: "e8-melding", kap: "Skrive", navn: "Formal or informal?", ikon: "Dear", om: "Skriv til en venn, en lærer eller en butikk med riktig tone.",
   forklar: () => [
     { t: "Hvem skriver du til? Svaret bestemmer hvilke ord du velger. Klær er et godt bilde: joggebukse til venner, pen skjorte til jobbintervjuet.", f: linjer([[["Hey!", "oransje", "til en venn"], "→", ["Dear Mr Hill,", "bla", "til en du ikke kjenner"]], [["Thanks!", "oransje"], "→", ["Thank you for your help.", "bla"]]]) },
@@ -915,10 +916,10 @@ ferd({ id: "e8-melding", kap: "Skrive", navn: "Formal or informal?", ikon: "Dear
 const FRI8 = frisk(`Skriv en kort melding til en venn. Foreslå noe dere kan gjøre i helga. | 25 | Jeg har foreslått noe konkret ; Jeg har skrevet når og hvor ; Jeg har stilt et spørsmål | Hi Sara! Do you have any plans for Saturday? I thought we could go to the skate park and then get something to eat. Let's meet at the station at two. What do you think?
 Beskriv rommet ditt for en som aldri har sett det. | 30 | Jeg har brukt <there is> og <there are> ; Jeg har brukt minst tre adjektiv ; Jeg har stor forbokstav og punktum | My room is small but cosy. There is a big window with a view of the garden, and there are two old posters on the wall. My bed is always messy, but my desk is tidy. I like the yellow lamp best.
 Fortell om noe morsomt eller rart som skjedde i går eller i forrige uke. | 35 | Jeg har brukt fortid hele veien ; Jeg har skrevet når det skjedde ; Teksten har en slutt | Last Monday I went to school with two different shoes. I didn't notice until lunch, when my friend started to laugh. One shoe was black and the other was blue. I told everybody that it was the new fashion, and the next day two boys did the same.
-Skriv oppskriften på noe enkelt du kan lage. | 35 | Jeg har brukt <first, then> og <finally> ; Trinnene kommer i riktig rekkefølge ; Jeg har forklart hvor mye man trenger | This is how you make a good toast. First, put two slices of bread in the toaster. Then grate some cheese and cut a tomato. When the bread is ready, put the cheese and tomato on top. Finally, heat it in the oven for five minutes.
+Skriv oppskriften på noe enkelt du kan lage. | 35 | Jeg har brukt <first, then> og <finally> ; Trinnene kommer i riktig rekkefølge ; Jeg har forklart hvor mye man trenger | This is how you make good cheese on toast. First, put two slices of bread in the toaster. Then grate some cheese and cut a tomato. When the bread is ready, put the cheese and tomato on top. Finally, heat it in the oven for five minutes.
 Hva er det beste med stedet du bor på? Hva kunne vært bedre? | 40 | Jeg har skrevet om begge deler ; Jeg har brukt <but> eller <however> ; Jeg har gitt grunner med <because> | I live in a small town by the sea. The best thing about it is that I can walk everywhere, because nothing is far away. However, there isn't much to do in the evenings. I wish we had a cinema or a youth club, because now most people just sit at home.
 Skriv en høflig e-post til en skole i Irland. Du vil vite hvordan en vanlig skoledag er der. | 45 | Jeg har en høflig åpning og avslutning ; Jeg har fortalt hvem jeg er ; Jeg har stilt minst to spørsmål | Dear Sir or Madam, I am a pupil at a school in Norway, and we are learning about schools in other countries. Could you please tell me when the school day starts, and how long it lasts? I would also like to know if you wear uniforms. Thank you very much for your help. Yours faithfully, Ola Moen
-Bør skoledagen begynne senere? Skriv hva du mener, og hvorfor. | 50 | Jeg har sagt tydelig hva jeg mener ; Jeg har minst to grunner ; Jeg har brukt bindeord ; Jeg har avsluttet med en konklusjon | I think that school should start later. First of all, teenagers need a lot of sleep, and many of us are tired in the first lesson. In addition, it is dark and cold in the winter mornings. Some people say that we would finish too late, but I would rather go home at four than sleep through maths. In conclusion, a later start would help us learn more.
+Bør skoledagen begynne senere? Skriv hva du mener, og hvorfor. | 50 | Jeg har sagt tydelig hva jeg mener ; Jeg har minst to grunner ; Jeg har brukt bindeord ; Jeg har avsluttet med en konklusjon | I think that school should start later. First of all, teenagers need a lot of sleep, and many of us are tired in the first lesson. In addition, it is dark and cold on winter mornings. Some people say that we would finish too late, but I would rather go home at four than sleep through maths. In conclusion, a later start would help us learn more.
 Skriv om en person du ser opp til, uten å bruke ordet <nice>. | 50 | Jeg har beskrevet både hvordan personen er og hva personen gjør ; Jeg har gitt et eksempel ; Jeg har variert hvordan setningene begynner | The person I look up to is my grandmother. She came to Norway when she was twenty and didn't know a word of the language. Every evening after work she studied until midnight. Today she runs her own shop and still helps everybody in the street. When I want to give up, I think of her at that kitchen table.
 Skriv begynnelsen på en fortelling som starter slik: <The door was open, and it should not have been.> | 55 | Jeg har skrevet i fortid ; Leseren får vite hvor vi er ; Jeg har skapt spenning ; Jeg har brukt <was/were + -ing> minst én gang | The door was open, and it should not have been. I had locked it myself that morning. Rain was blowing into the hall, and somewhere upstairs a floorboard creaked. I stood still and listened. Then I heard it again, slow and heavy. Somebody was walking around in my room. I picked up the only thing I could find, an umbrella, and put my foot on the first step.
 Skriv en anmeldelse av en film, en bok eller et spill. Ikke røp slutten. | 60 | Jeg har fortalt kort hva det handler om ; Jeg har sagt hva jeg likte og ikke likte ; Jeg har gitt en anbefaling ; Jeg har ikke røpet slutten | The book is about a girl who finds a map in her grandfather's attic. She and her brother follow it, and soon they are in more trouble than they had planned. I liked the characters because they feel like real people. They argue, they make mistakes and they are funny. The middle part was a bit too long, but the last chapters were so exciting that I forgot my dinner. I recommend it to anyone who likes mysteries.`);
@@ -931,11 +932,11 @@ We went to the beach. We swam. We ate ice cream. | We went to the beach, where w
 It was cold. | My breath turned to smoke in the air. | It was cold and it was cold. | It was a cold. || Vis det leseren kan se, i stedet for bare å si det.
 There were many nice things in the shop. | The shop was full of old clocks, silver spoons and dusty lamps. | There were many many things. | The things was nice in the shop. || Eksempler gir leseren et bilde. <Things> og <nice> sier lite.
 I was nervous. | My hands were shaking, and I couldn't find the right key. | I was so so nervous. | I had nervous. || Vis følelsen med det kroppen gjør.
-The man was old. | The man leaned on his stick and smiled without teeth. | The man was old and old. | The man had many age. || En detalj sier mer enn et adjektiv.`);
+The man was old. | The man had white hair and hands like an old map. | The man was old and old. | The man had many age. || En detalj sier mer enn et adjektiv.`);
 const BEDQ = OM(BEDRE, { velg: ["Hvilken versjon er best i en fortelling?", ""], bygg: ["Bygg en bedre setning enn denne.", ""], skriv: ["", ""] }, "Hvilken får deg til å se det for deg?");
 const RETT8 = bank(`Yesterday I [went|go|gone] to the cinema with my cousin. | tid
 We [bought|buy|buyed] popcorn before the film started. | tid
-The film [was|is|were] about a lost dog. | tid
+The film [was|were|be] about a lost dog. | sv
 My cousin [cried|cry|cryed] at the end. | tid
 I think [it's|its|it] the best film this year. | its
 He [doesn't|don't|not] like loud music. | sv
@@ -990,9 +991,9 @@ Hogmanay = the Scottish New Year celebration || Mange synger <Auld Lang Syne>.
 an eisteddfod = a Welsh festival of music and poetry || Der konkurrerer man på walisisk.
 the Outback = the dry, thinly populated inland of Australia || Noen barn der får undervisning på nett fordi skolen er så langt unna.`), { par: ["Koble ordet til riktig beskrivelse.", ""], a: ["Hva beskrives her?", ""], b: ["Hva er dette?", ""] });
 const VSPM = spm(`N Hvilke fire land utgjør Storbritannia (<the United Kingdom>)? | England, Skottland, Wales og Nord-Irland | England, Skottland, Wales og Irland | England, Irland, Island og Wales | Bare England || Republikken Irland er et eget land.
-N Hva er <Great Britain>? | Øya med England, Skottland og Wales | Hele Storbritannia med Nord-Irland | Et annet navn på London | England og Irland || <Great Britain> er øya. <The United Kingdom> har også med Nord-Irland.
+N Hva er <Great Britain>? | Øya med England, Skottland og Wales | Hele Storbritannia med Nord-Irland | Et annet navn på London | England og Irland || <Great Britain> er øya. <The United Kingdom> har også med Nord-Irland. På norsk kaller vi ofte hele landet Storbritannia.
 N Hvorfor er engelsk et av språkene i India? | India var lenge under britisk styre | India ligger nær England | Inderne valgte det i 1990 | De har ikke egne språk || Britene styrte India fram til 1947. India har hundrevis av egne språk, og 22 av dem er nevnt i grunnloven.
-N Omtrent hvor mange stater er det i USA? | 50 | 13 | 25 | 100 || Femti stater. De tretten stripene i flagget står for de første koloniene.
+N Hvor mange stater er det i USA? | 50 | 13 | 25 | 100 || Femti stater. De tretten stripene i flagget står for de første koloniene.
 N Hvilket språk i tillegg til engelsk er offisielt i hele Canada? | Fransk | Spansk | Tysk | Portugisisk || De fleste fransktalende bor i provinsen Quebec.
 N Hvorfor er det sommer i Australia i desember? | Landet ligger på den sørlige halvkule | Landet ligger ved ekvator | Der er det alltid sommer | De bruker en annen kalender || Når den sørlige halvkulen heller mot sola, er det sommer der og vinter her.
 f Hvilke land har engelsk som et offisielt språk? | Ireland ; Kenya ; Jamaica | Brazil ; Japan ; Sweden || Mange land i Afrika, Asia og Karibia har engelsk ved siden av andre språk.
@@ -1003,24 +1004,37 @@ N I USA kjører man på høyre side. Hvor kjører man på **venstre** side? | I 
 N Hvorfor finnes det så mange dialekter av engelsk? | Språket har utviklet seg på hvert sitt sted og blandet seg med andre språk | Folk lærer ikke ordentlig engelsk | De vil være uenige | Alle skriver det forskjellig || Alle språk forandrer seg. Ingen variant er mer «ekte» enn en annen.
 N En nordmann sier: «Alle amerikanere er slik.» Hva er problemet? | Det er en stereotypi om mer enn 330 millioner mennesker | Setningen mangler verb | USA har få innbyggere | Det er alltid riktig || Folk i samme land er like ulike som folk i Norge. Spør heller den du møter.
 B Hvilken setning unngår en stereotypi? | Some people in Australia live far from the coast, but most live in cities. | All Australians surf. | Australians have kangaroos in the garden. || Ordene <some> og <most> gjør setningen mer nøyaktig.
-S Around half of the world's countries use English as an official language. | False || Det er om lag seksti land, altså rundt en tredel av verdens nesten to hundre land.
-N Hva er <Welsh>? | Et keltisk språk i Wales | En dialekt av engelsk | En rett med ost | Et fjell || Walisisk er et eget språk, og er i slekt med irsk og skotsk-gælisk.`.replace(/^S (.*?) \| False/m, "N Stemmer dette? <$1> | Nei, det er færre | Ja, omtrent halvparten | Ja, enda flere"));
-const VTEKST = tekster(`# Three Mornings
+N Stemmer dette? <Around half of the world's countries use English as an official language.> | Nei, det er færre | Ja, omtrent halvparten | Ja, enda flere || Det er om lag seksti land, altså rundt en tredel av verdens nesten to hundre land.
+N Hva er <Welsh>? | Et keltisk språk i Wales | En dialekt av engelsk | En rett med ost | Et fjell || Walisisk er et eget språk, og er i slekt med irsk og skotsk-gælisk.`);
+const VTEKST = tekster(`# Three Postcards
+**Dublin, 17 March.** Dear Gran! The whole city is green today. It's St Patrick's Day, and we stood in the rain for two hours to watch the parade. A man on stilts waved to me. The street signs here are in two languages, so now I know a word of Irish: *sráid*. It means "street". Love, Selma
+
+**Sydney, 25 December.** Hi Jonas! Merry Christmas! It's 31 degrees, and we had lunch on the beach. Dad fell asleep in the sun, so now he's as red as Father Christmas. Tomorrow we're going to watch the start of a big boat race to Tasmania. See you in January! Oda
+
+**Cape Town, 2 August.** Hello, everybody! It's winter here, so I need my warm jacket in the evening. South Africa has twelve official languages, and our guide speaks five of them. Yesterday we saw penguins on a beach. Real ones! Greetings from Elias
+? In which city did Selma watch a parade? | Dublin | Sydney | Cape Town | Edinburgh || Det første kortet er sendt fra Dublin: <to watch the parade>.
+? What did Elias see on a beach? | penguins | a boat race | a parade | a whale || <We saw penguins on a beach.>
+? What is special about the street signs in Dublin? | They are in two languages. | They are green. | They are very old. | There are only a few of them. || <The street signs here are in two languages>: irsk og engelsk.
+? What happened to Oda's father? | He got sunburnt. | He dressed up as Father Christmas. | He was angry. | He missed the boat. || Han sovnet i sola, og nå er han rød som julenissen.
+? Why does Elias need a warm jacket in August? | It is winter in South Africa then. | He is ill. | He is on a boat. | He is on his way home. || Sør-Afrika ligger på den sørlige halvkulen, så der er det vinter når det er sommer i Norge.
+? How many of the official languages does the guide in Cape Town **not** speak? | seven | five | twelve | two || Tolv språk, og guiden snakker fem av dem: 12 − 5 = 7.
+S Selma, Oda and Elias go to the same school. | No info || Kortene er sendt til en bestemor, en venn og en gruppe. Hvor de tre går på skole, står det ingenting om.
+# Three Mornings
 **Aroha, 14, Rotorua, New Zealand.** I start the day with my grandmother. She speaks *te reo Māori* to me, and I answer as well as I can. At school we begin with a song. In December it's hot, and we have our long holiday, so Christmas means the beach.
 
 **Kwame, 13, Accra, Ghana.** I speak Twi at home, English at school and a mixture with my friends. Everybody wears a uniform, and we sweep the yard before the first lesson. Football is everything. If we have no goal, we use two shoes.
 
-**Maisie, 14, Shetland, Scotland.** In January it's still dark when I walk to the bus. People here have an old Norse festival at the end of the month called Up Helly Aa. They carry torches through the streets and burn a wooden ship. My brother says we are more Viking than you are.
+**Maisie, 14, Shetland, Scotland.** In January it's still dark when I walk to the bus. At the end of the month we have a big fire festival called Up Helly Aa, and hundreds of people dress up as Vikings. They carry torches through the streets and burn a wooden ship. My brother says we are more Viking than you are.
 ? Who has a long holiday in December? | Aroha | Kwame | Maisie | none of them || På New Zealand er det sommer i desember.
 ? How many languages does Kwame mention? | two and a mixture | one | four | none || Twi hjemme, engelsk på skolen og en blanding med vennene.
 ? What do people burn at Up Helly Aa? | a wooden ship | two shoes | a uniform | a house || <They carry torches … and burn a wooden ship.>
 S Aroha speaks perfect Māori. | False || Hun svarer <as well as I can>, altså så godt hun klarer.
 ? Why does Maisie's brother mention Vikings? | Shetland once belonged to Norway. | They are watching a film. | He wants to go to Ghana. | They live in Oslo. || Shetland var norsk fram til 1400-tallet, og det norrøne merkes ennå i navn og skikker.
-? What do all three texts have in common? | They show how English lives side by side with other traditions. | They are about winter. | They are about religion. | They say that school is boring. || Māori, twi og norrøne skikker lever sammen med engelsk.
+? What do all three texts have in common? | They show how English lives side by side with other traditions. | They are about winter. | They are about religion. | They say that school is boring. || Māori, twi og minnene om vikingtiden lever sammen med engelsk.
 # Lunch Around the World
 What do people eat at school?
 
-In **Mumbai**, India, some pupils bring a *tiffin*: a round metal box with several floors. There may be rice on the bottom, lentils in the middle and vegetables on top.
+In **Mumbai**, India, some pupils bring a *tiffin*: a round metal box with several layers. There may be rice on the bottom, lentils in the middle and vegetables on top.
 
 In **Kingston**, Jamaica, many buy a *patty*, a hot, yellow pastry filled with spicy beef, chicken or vegetables.
 
@@ -1029,31 +1043,68 @@ In **Leeds**, England, you can choose between a hot meal in the canteen and a pa
 In **Texas**, USA, pupils stand in line with a tray. The menu changes every day, and on some days there are tacos, because many families there have roots in Mexico.
 
 And in Norway? Many foreigners are surprised when they see our *matpakke*. "Is that it?" asked an exchange student from Texas. "Just bread?" After a year she went home with a roll of greaseproof paper in her bag.
-? What is a tiffin? | a lunch box | a kind of rice | a school | a pastry || <A round metal box with several floors.>
+? What is a tiffin? | a lunch box | a kind of rice | a school | a pastry || <A round metal box with several layers.>
 ? Which lunch is a hot pastry? | the patty | the tiffin | the packed lunch | the taco || <A hot, yellow pastry>.
 O crisps | potetgull | knekkebrød | skorper | kjeks || I USA heter det <chips>. På britisk engelsk er <chips> pommes frites.
 ? Why are tacos common in Texas? | Many families there come from Mexico. | They are cheap. | They are easy to carry. | The teachers like them. || <Many families there have roots in Mexico.>
 ? What did the exchange student think at first? | that the Norwegian lunch was very simple | that it was too expensive | that it was delicious | that it was strange to eat at school || <"Is that it?"> betyr «Er det alt?».
-? What does the greaseproof paper tell us? | She had learned to like the Norwegian packed lunch. | She had forgotten her lunch. | She wanted to paint. | She had been cold. || Hun tok med matpapir hjem, så hun ville nok lage matpakke selv.`);
-const vtekst = (r, n) => { const x = r.av(VTEKST); return { passasje: { tittel: x.tittel, tekst: x.x, ...EN }, deler: velgSp(r, x.q, n, 3) }; };
+? What does the greaseproof paper tell us? | She had learned to like the Norwegian packed lunch. | She had forgotten her lunch. | She wanted to paint. | She had been cold. || Hun tok med matpapir hjem, så hun ville nok lage matpakke selv.
+# A School Without Walls
+Imagine that your nearest classmate lives 140 kilometres away.
+
+For some children in the middle of Australia, this is everyday life. They live on *cattle stations*. A station here has nothing to do with trains. It is an enormous farm, and the closest town may be a five-hour drive away. When it rains, the road can disappear.
+
+So in the morning, they walk from the kitchen to a desk at home, put on a headset and say hello to their class.
+
+The first *School of the Air* started in Alice Springs in 1951. Back then, the pupils sat by a radio. Today the lessons come through the internet, and the pupils talk to their teacher for about an hour a day. They do the rest of the work at home, often with a parent beside them.
+
+A few times a year, the whole class meets in town for a week. The first day can be strange. You know everybody's voice, but you have no idea how tall they are.
+? What is a cattle station in Australia? | a very big farm | a place for trains | a radio station | a school || <It is an enormous farm.>
+? How did the pupils take part in the lessons at first? | by radio | by letter | by train | by telephone || <Back then, the pupils sat by a radio.>
+S The pupils never meet the rest of the class. | False || De møtes i byen en uke noen ganger i året.
+O everyday life | hverdag | ferie | fritid | natt || <Everyday> skrives i ett ord når det beskriver noe vanlig.
+? Why can't these children go to an ordinary school every day? | The distances are too great. | Their parents don't like schools. | There are no teachers in Australia. | They have to look after the trains. || Nærmeste by kan være fem timer unna med bil.
+? How has the school changed since 1951? | The internet has taken the place of the radio. | The pupils have stopped working at home. | All the pupils have moved to town. | There are no teachers any more. || <Back then> og <today> viser at to tider blir sammenlignet.
+? Why can the first day in town be strange? | The children know each other well, but have hardly ever stood in the same room. | Nobody is allowed to speak. | The teacher has a new voice. | Everybody is too tall for the classroom. || Når man bare har møttes på nett, kjenner man stemmene, men ikke hvor høye de andre er.
+# How You Dey?
+If you walk through a market in Lagos, Nigeria, you may hear somebody call: "How you dey?" It means "How are you?" A good answer is "I dey fine".
+
+This is Nigerian Pidgin. Many of the words come from English, but the grammar is different. There are also words from Nigerian languages and from Portuguese. *Sabi*, for example, means "know" and comes from Portuguese.
+
+Nigeria has hundreds of languages. English is the official one, and pupils use it at school. But when a taxi driver and a passenger have different mother tongues, Pidgin is often what they share. Tens of millions of people speak it.
+
+Not everybody is happy about that. Some parents and teachers call it "broken English" and worry that pupils will mix the two in an exam. Linguists disagree. Pidgin isn't English with mistakes, they say. It has its own rules, and you can break them.
+
+In 2017, the BBC started a news service in Pidgin. You can hear it in songs, in comedy and on the radio. It still isn't an official language. But for something that is "broken", it works remarkably well.
+? What does "How you dey?" mean? | How are you? | Where are you going? | What is your name? | How old are you? || <It means "How are you?">
+? What is the official language of Nigeria? | English | Pidgin | Portuguese | French || <English is the official one.>
+S Nigerian Pidgin has its own grammar. | True || <The grammar is different>, og <it has its own rules>.
+? When is Pidgin especially useful? | when people have different mother tongues | when pupils write an exam | when people travel to Portugal | when somebody reads a law || Eksempelet i teksten er en sjåfør og en passasjer med ulike morsmål.
+O share | har felles | deler ut | kjøper | glemmer || <Share> kan bety å dele noe ut, men her er det noe de har sammen.
+? Why do some parents and teachers dislike Pidgin? | They are afraid that it will influence the pupils' English. | They think it is too difficult. | They want pupils to learn Portuguese. | They have never heard it. || <They worry that pupils will mix the two in an exam.>
+? What does the writer mean by the last sentence? | "Broken" is the wrong word for a language so many people use. | Pidgin should be repaired. | The BBC made a mistake. | Pidgin is only a joke. || Forfatteren setter <broken> i anførselstegn og viser at språket virker godt.`);
+const vtekst = (r, n) => { const x = r.av(vindu(VTEKST, n, 4)); return { passasje: { tittel: x.tittel, tekst: x.x, ...EN }, deler: velgSp(r, x.q, n, 3) }; };
 ferd({ id: "e8-verden", kap: "Engelsk i verden", navn: "The English-speaking world", ikon: "World", om: "Land, hovedsteder, høytider og hverdagsliv.",
   forklar: () => [
     { t: "Engelsk er offisielt språk i rundt seksti land. I noen er det morsmålet til de fleste, i andre er det et felles språk mellom mange.", f: spalter([["Morsmål for de fleste", "bla", ["<Ireland>", "<Australia>", "<the USA>"]], ["Felles språk", "gronn", ["<India>", "<Nigeria>", "<Kenya>"]]]) },
     { t: "**UK**, **Great Britain** og **England** er tre forskjellige ting.", f: bokser([["England", "Ett av landene", "bla"], ["Great Britain", "Øya: <England, Scotland, Wales>", "oransje"], ["the United Kingdom (UK)", "<Great Britain> og <Northern Ireland>", "gronn"]]) },
     { t: "Hovedstaden er ikke alltid den største byen.", f: tab([["Land", "Hovedstad", "Største by"], ["<Australia>", "<Canberra>", "<Sydney>"], ["<Canada>", "<Ottawa>", "<Toronto>"], ["<New Zealand>", "<Wellington>", "<Auckland>"], ["<Nigeria>", "<Abuja>", "<Lagos>"]]) },
     { t: "Pass deg for stereotypier. Bruk ord som <some, many> og <most> i stedet for <all>.", f: feilrett([["All Australians surf.", "Many Australians live near the coast, and some of them surf."]]) }
-  ], oppgave: grader([[LAND.par(3), LAND.b, VFAKTA.par(3), av(VSPM), vtekst], [LAND.par(4), LAND.a, VFAKTA.par(4), VFAKTA.b, av(VSPM)], [LAND.b, VFAKTA.par(4), VFAKTA.a, av(VSPM), vtekst], [LAND.par(5), VFAKTA.par(5), av(VSPM), VFAKTA.a, vtekst], [LAND.par(6), VFAKTA.par(6), av(VSPM), av(VSPM), vtekst]]), unike: 20 });
+  ], oppgave: grader([[LAND.par(3), LAND.b, VFAKTA.par(3), av(VSPM), vtekst], [LAND.par(4), LAND.a, VFAKTA.par(4), VFAKTA.b, av(VSPM), vtekst], [LAND.b, VFAKTA.par(4), VFAKTA.a, av(VSPM), vtekst], [LAND.par(5), VFAKTA.par(5), av(VSPM), VFAKTA.a, vtekst], [LAND.par(6), VFAKTA.par(6), av(VSPM), av(VSPM), vtekst]]), unike: 20 });
 
-const REISE = PAR(parbank(`egg = Old Norse || Kom til England med vikingene.
+// Norrønt og norsk kan forveksles (<fjord> er også norrønt), så de to får aldri stå i samme oppgave
+const NORR = /^(Old Norse|egg|window|knife|sky|husband)$/, NORSK = /^(Norwegian|fjord|ski|slalom)$/;
+const utenBegge = f => (r, n) => { for (;;) { const o = f(r, n), l = (o.par ? o.par.flat() : [o.svar, ...o.feil]).map(x => String(x).replace(/^\{en:|\}$/g, "").replace(/^<|>$/g, "")); if (!(l.some(x => NORR.test(x)) && l.some(x => NORSK.test(x)))) return o; } };
+const REISE0 = PAR(parbank(`egg = Old Norse || Kom til England med vikingene.
 window = Old Norse || Av norrønt «vindauga», «vindøye».
 knife = Old Norse || Norrønt «knífr». K-en ble uttalt før.
 sky = Old Norse || Norrønt «ský» betydde sky.
 husband = Old Norse || Norrønt «húsbóndi», husbonde.
 fjord = Norwegian || Lånt fra norsk i nyere tid.
-ski = Norwegian || Lånt fra norsk på 1700- og 1800-tallet.
+ski = Norwegian || Lånt fra norsk. Norrønt «skíð» var et kløyvd trestykke.
 slalom = Norwegian || Fra morgedalsdialekten: «sla» (skrånende) + «låm» (spor).
 restaurant = French || Mange matord kommer fra fransk.
-ballet = French || T-en er stum, som på fransk.
+buffet = French || Uttales med stum t, som på fransk.
 kindergarten = German || Ordrett «barnehage».
 pizza = Italian || Mange mat- og musikkord kommer fra italiensk.
 piano = Italian || Kort for <pianoforte>, «svak-sterk».
@@ -1062,6 +1113,7 @@ pyjamas = Hindi || Kom til engelsk via India, opprinnelig fra persisk.
 shampoo = Hindi || Fra et ord som betyr å massere.
 algebra = Arabic || Fra tittelen på en matematikkbok fra 800-tallet.
 tomato = Nahuatl (Mexico) || Av «tomatl», aztekernes språk.`), { par: ["Hvilket språk kommer ordet fra? Koble.", ""], a: ["Hvilket engelsk ord kommer fra dette språket?", ""], b: ["Hvor kommer dette engelske ordet fra?", ""] }, "Hvor kommer tingen fra? Ordet følger ofte med.");
+const REISE = { par: k => utenBegge(REISE0.par(k)), a: utenBegge(REISE0.a), b: utenBegge(REISE0.b) };
 const SLEKT = L(`father|far|Vater
 mother|mor|Mutter
 water|vann|Wasser
@@ -1100,7 +1152,7 @@ e-post = email || Et norsk avløserord.
 nettleser = browser || Et norsk avløserord.
 strømming = streaming || Oversatt til norsk.`), { par: ["Koble det norske ordet til det engelske.", ""], a: ["Hvilket norsk ord hører til dette engelske?", ""], b: ["Hvilket engelsk ord hører til dette norske?", ""] }, "Si det engelske ordet høyt. Likner det?", "a");
 const ROSPM = spm(`N Hvorfor har engelsk så mange norrøne ord? | Vikinger slo seg ned i England | Engelskmenn dro på ferie i Norge | De kom med fjernsynet | Ordene er like ved en tilfeldighet || Fra slutten av 700-tallet kom vikinger til England, og mange ble boende.
-N Hvorfor er mange engelske matord og lovord fra fransk? | Normannerne erobret England i 1066 | Fransk er lettere | Franskmenn oppfant maten | England var en del av Spania || Etter 1066 snakket kongen og overklassen fransk i flere hundre år.
+N Hvorfor kommer mange engelske ord om mat og lov fra fransk? | Normannerne erobret England i 1066 | Fransk er lettere | Franskmenn oppfant maten | England var en del av Spania || Etter 1066 snakket kongen og overklassen fransk i flere hundre år.
 N Ukedagen <Thursday> har samme opphav som «torsdag». Hvem er dagen oppkalt etter? | Guden Tor | En konge | Måneden | Torden i Bibelen || <Thursday> var <Thor's day>, eller <Thunor> på gammelengelsk.
 N Hvilket ord er lånt **fra** norsk **til** engelsk? | slalom | weekend | snacks | hobby || <Ski, slalom, fjord> og <krill> er norske ord på reise.
 B Hvilket råd er lurt når du møter et ukjent engelsk ord? | See if it looks like a Norwegian word, and then check that the meaning fits. | Skip the whole text. | Always believe that it means the same. || Slektskapet hjelper ofte, men pass på falske venner.
@@ -1137,7 +1189,30 @@ novel = a long story in a book || Roman. <A short story> er en novelle.
 stand-up = one person telling jokes on a stage || Standup.
 musical = a play or film with songs and dance || Musikal.
 sculpture = art made of stone, metal or wood || Skulptur.`), { par: ["Koble ordet til riktig forklaring.", ""], a: ["Hvilket ord passer?", ""], b: ["Hva betyr dette?", ""] });
-const OPP8 = tekster(`# Review: The Long Way Down (film)
+const OPP8 = tekster(`# Film Night
+Four friends, one sofa and one screen. What could go wrong?
+
+Ella wants a comedy. She has had a terrible week, and she needs to laugh.
+
+Idris wants a horror film. "They aren't dangerous," he says. "It's only music and bad light."
+
+Kaja prefers documentaries. Last time, she chose one about mushrooms. It lasted for two hours, and the others still talk about it. Not in a good way.
+
+Leo says that he doesn't mind. So far, he has said no to three comedies, two thrillers and a musical.
+
+After forty minutes the pizza is cold, and nobody has pressed "play". Then Ella gets an idea. Everybody writes a title on a piece of paper, and her little brother pulls one out of a hat.
+
+He unfolds it and reads slowly: "*Mushrooms 2: Under the Ground*."
+
+Everybody looks at Kaja.
+? What kind of film does Ella want to see? | a funny one | a scary one | a sad one | a true one || <Ella wants a comedy>, for hun trenger å le.
+? How do they choose a film in the end? | They pull a title out of a hat. | They ask Ella's parents. | They let Leo decide. | They watch all of them. || Alle skriver en tittel, og lillebroren trekker én.
+? What are horror films made of, according to Idris? | music and bad light | monsters and blood | real danger | good stories || <It's only music and bad light.>
+? What did the others think of the first mushroom film? | They didn't like it. | They loved it. | They have never seen it. | They thought it was too short. || <Not in a good way> viser at de ikke likte den.
+S It is true that Leo doesn't mind what they watch. | False || Han **sier** det, men han har sagt nei til seks filmer.
+? Who probably wrote the title that was pulled out of the hat? | Kaja | Ella | Idris | the little brother || Hun liker dokumentarer, og alle ser på henne.
+? Why is the ending funny? | They must see more of what they wanted to avoid. | The little brother can't read. | The hat is too small. | Idris is afraid of mushrooms. || De ville slippe sopp, og så får de en film til om det samme.
+# Review: The Long Way Down (film)
 Two sisters who haven't spoken for three years have to drive their grandfather's old truck from Cardiff to the north of Scotland. That's the whole plot, and it's more than enough.
 
 The two actors are excellent. You believe every quarrel, and the scene with the sheep made the whole cinema laugh. The music, mostly Welsh folk songs with electric guitar, fits perfectly.
@@ -1153,20 +1228,6 @@ But don't leave early. The last ten minutes are quiet, and almost nothing is sai
 M Which sentence is a joke by the reviewer? | The two actors are excellent. / By the third time I wanted to get out and walk. / The music fits perfectly. | 1 || Publikum sitter jo ikke i bilen. Det er en morsom måte å si at filmen er for lang på.
 ? Why were people looking for their tissues? | The ending was sad or touching. | Many had a cold. | The cinema was dirty. | The popcorn was salty. || Folk gråt litt. Anmelderen sier det ikke rett ut.
 ? What does the reviewer recommend? | See it, and stay until the end. | Wait until it is shorter. | Don't see it. | Only watch the beginning. || Fire av fem, og <don't leave early>.
-# Where Hip-Hop Was Born
-On 11 August 1973 there was a party in an ordinary block of flats in the Bronx, New York. A teenager called Cindy Campbell wanted to earn money for new school clothes, so she rented a room and asked her brother to play records.
-
-Her brother, Clive, called himself DJ Kool Herc. The family had come from Jamaica, where big sound systems at street parties were a tradition. Clive had noticed that people danced most during the short part of a song with only drums and bass. So he took two copies of the same record and jumped back and forth between them. The best ten seconds could last for five minutes.
-
-While the beat was going, somebody shouted rhymes into the microphone. Others danced on the floor in the "breaks", and were called break boys and break girls.
-
-The Bronx was one of the poorest parts of the city, and most of the young people had no money for instruments. They used what they had: records, voices and bodies. Fifty years later, hip-hop is one of the biggest kinds of music in the world.
-? Why did Cindy hold a party? | to earn money for clothes | to celebrate her birthday | to sell records | to meet her brother || <Wanted to earn money for new school clothes>.
-? What did Clive use two copies of the same record for? | to make the best part last longer | in case one was broken | to play louder | to sell one of them || Han hoppet fram og tilbake mellom dem.
-? Where did the family come from? | Jamaica | Africa | California | London || <The family had come from Jamaica.>
-R Put the ideas in the order they come in the text. | A sister needs money. / A brother gets a new idea with records. / People start to rhyme over the beat. / Hip-hop becomes a world culture. || Teksten følger tiden.
-O tradition | tradisjon | oppfinnelse | handel | konkurranse || Ordet er nesten likt på norsk.
-? How did being poor influence the music? | They had to be creative with what they had. | They could only play guitar. | They stopped making music. | They moved to another country. || <They used what they had: records, voices and bodies.>
 # Game On
 My little brother learned English from a farm. Not a real one. It was in a game, and the chickens had names like Sir Clucksalot.
 
@@ -1183,43 +1244,76 @@ Then he said, very slowly: "Do you have a map in your inventory?"
 O harvest | høste inn, avling | kjøre | bygge | plante || Det bonden gjør om høsten.
 ? What is the writer's opinion about gaming? | It can teach you a lot, but not everything. | It makes people stupid. | It should replace school. | It is only for small children. || <Of course, a game can't teach you everything.>
 ? Why is the last line funny? | He uses a gaming word in a real situation. | He is rude to the tourist. | He doesn't know any English. | The tourist has lost his bag. || <Inventory> er lista over ting en spillfigur har med seg. Han bruker spillspråk om veska til turisten.
-# The Banksy Mystery
-Nobody knows his name. Or, more correctly: some people do, but they won't tell.
+# Where Hip-Hop Was Born
+On 11 August 1973 there was a party in an ordinary block of flats in the Bronx, New York. A teenager called Cindy Campbell wanted to earn money for new school clothes, so she rented a room and asked her brother to play records.
 
-Banksy is a street artist who started in Bristol, England, in the 1990s. He works fast, at night, with *stencils*: sheets of card with holes cut in them. In a few minutes he can spray a whole picture onto a wall and disappear.
+Her brother, Clive, called himself DJ Kool Herc. The family had come from Jamaica, where big sound systems at street parties were a tradition. Clive had noticed that people danced most during the short part of a song with only drums and bass. So he took two copies of the same record and jumped back and forth between them. The best ten seconds could last for five minutes.
+
+While the beat was going, somebody shouted rhymes into the microphone. Others danced on the floor in the "breaks", and were called break boys and break girls.
+
+The Bronx was one of the poorest parts of the city, and most of the young people had no money for instruments. They used what they had: records, voices and bodies. Fifty years later, hip-hop is one of the biggest kinds of music in the world.
+? Why did Cindy hold a party? | to earn money for clothes | to celebrate her birthday | to sell records | to meet her brother || <Wanted to earn money for new school clothes>.
+? What did Clive use two copies of the same record for? | to make the best part last longer | in case one was broken | to play louder | to sell one of them || Han hoppet fram og tilbake mellom dem.
+? Where did the family come from? | Jamaica | Africa | California | London || <The family had come from Jamaica.>
+R Put the ideas in the order they come in the text. | A sister needs money. / A brother gets a new idea with records. / People start to rhyme over the beat. / Hip-hop becomes a world culture. || Teksten følger tiden.
+O tradition | tradisjon | oppfinnelse | handel | konkurranse || Ordet er nesten likt på norsk.
+? How did being poor influence the music? | They had to be creative with what they had. | They could only play guitar. | They stopped making music. | They moved to another country. || <They used what they had: records, voices and bodies.>
+# The Banksy Mystery
+For more than thirty years, he has refused to tell the world who he is. Newspapers have printed names, but the artist himself says nothing.
+
+Banksy is a street artist who started in Bristol, England, in the 1990s. He works fast, often at night, with *stencils*: sheets of card with holes cut in them. In a few minutes he can spray a whole picture onto a wall and disappear.
 
 His pictures look simple, and they are often funny. But there is usually a sting. A rat holds a sign. A soldier is searched by a little girl. A man throws, not a stone, but a bunch of flowers.
 
-In 2018, one of his pictures was sold in London for more than one million pounds. The second the hammer fell, an alarm went off, and the picture slid down through a hidden shredder in the frame. People screamed. Half of it was cut into thin strips.
+In 2018, one of his pictures was sold in London for about one million pounds. The second the hammer fell, the picture began to slide down through a hidden shredder in the frame. People stared with open mouths. Half of it was cut into thin strips.
 
 And the price? Three years later, the half-destroyed picture was sold again. This time it cost 18.6 million pounds.
 
 Was it a joke about art and money? If so, who was laughing?
 ? What does Banksy use to work fast? | stencils | a camera | a computer | real flowers || <Stencils: sheets of card with holes cut in them.>
-? What happened when the picture was sold in 2018? | It was partly shredded. | It was stolen. | It was painted over. | The police came. || <The picture slid down through a hidden shredder.>
-S The picture became less valuable after it was destroyed. | False || Den ble solgt for over ett tusen… nei: for 18,6 millioner pund, altså mye mer.
+? What happened when the picture was sold in 2018? | It was partly shredded. | It was stolen. | It was painted over. | The police came. || <The picture began to slide down through a hidden shredder.>
+S The picture lost its value when it was shredded. | False || Først kostet det omtrent én million pund, tre år etter 18,6 millioner.
 ? What does "there is usually a sting" mean? | The pictures also have a serious message. | The paint hurts your eyes. | There are bees in the pictures. | The pictures are dangerous to touch. || <Sting> er brodd. Bildene er morsomme, men stikker litt.
 ? What could the man with the flowers mean? | Peace instead of violence. | He is late for a wedding. | Flowers are heavy. | He is a gardener. || Man venter en stein i hånda på en demonstrant. Blomster snur bildet på hodet.
-? What does the last question make the reader think about? | whether the art world turned the joke into money | whether the alarm was too loud | whether Banksy is a woman | whether pictures should be framed || Kanskje ville Banksy le av pengejaget, men så ble bildet enda dyrere.`.replace("Den ble solgt for over ett tusen… nei: for 18,6 millioner pund, altså mye mer.", "Først kostet det litt over én million pund, tre år etter 18,6 millioner."));
-const otekst = (r, n) => { const k = n < 3 ? OPP8.slice(0, 3) : OPP8, x = r.av(k); return { passasje: { tittel: x.tittel, tekst: x.x, ...EN }, deler: velgSp(r, x.q, n, 3) }; };
+? What does the last question make the reader think about? | whether the art world turned the joke into money | whether the frame was too heavy | whether Banksy is a woman | whether pictures should be framed || Kanskje ville Banksy le av pengejaget, men så ble bildet enda dyrere.
+# Four Minutes and Thirty-Three Seconds
+On 29 August 1952, an audience sat in a concert hall in the woods near Woodstock, New York. The pianist David Tudor walked onto the stage, sat down and closed the lid over the keys. Then he looked at a stopwatch.
+
+He didn't play. After half a minute he opened the lid and closed it again. The second part lasted for more than two minutes, the third for a little over one. Now and then he turned a page. Then he stood up and bowed. Not a single note had been played.
+
+Some people were furious. One man wanted to drive the artists out of town.
+
+The composer, John Cage, said that they had missed the point. There is no such thing as silence. During the first part, you could hear the wind outside. During the second, raindrops fell on the roof. And during the third, people made interesting sounds themselves, as they talked or walked out.
+
+The piece is called *4′33″*, after the time it takes. It has been performed by pianists and by whole orchestras.
+
+Is it music? People still argue about that. But if you are sitting in a quiet room now, stop reading for a moment. What can you hear?
+? What did the pianist do on the stage? | He sat at the piano without playing. | He played very softly. | He read a story aloud. | He sang. || <Not a single note had been played.>
+? How did some people in the audience react? | They were angry. | They fell asleep. | They began to dance. | They wanted to hear it again. || <Some people were furious.>
+O furious | rasende | forvirret | redde | imponert || <Furious> er sterkere enn <angry>.
+? Where does the title come from? | from how long the piece lasts | from the number of notes | from the year it was written | from the number of listeners || Fire minutter og trettitre sekunder: <after the time it takes>.
+S Cage believed that a room can be completely silent. | False || <There is no such thing as silence.>
+? What did Cage want people to listen to? | the sounds around them | the ticking of the watch | the pianist's voice | the next piece || Vinden, regnet og lydene folk lagde selv.
+? Why does the writer end with a question? | to make the reader listen, just as Cage wanted | because the writer doesn't know the title | to test the reader's hearing | to show that Cage was wrong || Leseren får gjøre det samme som publikum i 1952: lytte til det som er rundt.`);
+const otekst = (r, n) => { const x = r.av(vindu(OPP8, n, 4)); return { passasje: { tittel: x.tittel, tekst: x.x, ...EN }, deler: velgSp(r, x.q, n, 3) }; };
 const MENING = GR(gruppebank(`Positivt | I couldn't put it down. ; It's a masterpiece. ; The acting is brilliant. ; I was hooked from page one. ; It's well worth seeing. ; It blew me away. || Dette skriver man når man er begeistret.
 Negativt | It was a waste of time. ; The plot is predictable. ; It dragged on forever. ; The characters are flat. ; I was bored stiff. ; It fell flat. || Dette skriver man når noe skuffer.
 Verken eller | It's a two-hour film. ; The story is set in Dublin. ; It was released in 2019. ; The main character is a nurse. ; It's based on a book. ; There are twelve songs on the album. || Opplysninger, ikke meninger.`), { sorter: ["Hva slags setning fra en anmeldelse er dette?", ""], hvilke: ["Hvilke setninger hører til gruppen «#»?", ""] }, "Roser, kritiserer eller informerer setningen?");
-const KSPM = spm(`N Hvorfor snakker man om en <spoiler>? | Den røper noe viktig i handlingen | Den er for lang | Den er skrevet på slang | Den er ulovlig || <To spoil> = å ødelegge. Slutten blir ødelagt for den som ikke har sett filmen.
+const KSPM = spm(`N Hva er en <spoiler>? | Noe som røper en viktig del av handlingen | En film som er altfor lang | En tekst skrevet på slang | En ulovlig kopi av en film || <To spoil> = å ødelegge. Slutten blir ødelagt for den som ikke har sett filmen.
 B Hvilken setning passer i en anmeldelse uten å røpe for mye? | The ending will surprise you. | In the end, the butler did it. | She wakes up, and it was all a dream. || Du kan si **at** noe overrasker, uten å si **hva**.
 B Du liker ikke ei bok. Hvilken setning er mest nyttig for andre? | The story is slow, and I never got to know the characters. | It's so bad. | Boring!!! || En god kritikk sier **hva** som ikke fungerer.
 N Hva er forskjellen på <a novel> og en norsk «novelle»? | <A novel> er en roman, og en novelle heter <a short story> | De betyr det samme | <A novel> er alltid sann | En novelle er lengst || En klassisk falsk venn!
 N Hva er blues? | Musikk skapt av svarte amerikanere i sørstatene | En dans fra Skottland | En type maling | Engelsk hoffmusikk || Blues vokste fram på slutten av 1800-tallet og ble grunnlaget for både jazz og rock.
 N Hvem skrev «Romeo og Julie»? | William Shakespeare | Charles Dickens | Mary Shelley | Mark Twain || Shakespeare levde i England fra 1564 til 1616.
 N Hvem skrev romanen «Frankenstein»? | Mary Shelley | William Shakespeare | Agatha Christie | Jane Austen || Hun begynte på den da hun var 18 år gammel. Boka kom i 1818.
-B <I've got butterflies in my stomach before the concert.> What does the speaker mean? | I'm nervous. | I'm hungry. | I'm ill. | I love insects. || Et bilde på den kriblende følelsen i magen.
+B <I always get butterflies in my stomach before a concert.> What does the speaker mean? | I get nervous. | I get hungry. | I feel ill. | I love insects. || Et bilde på den kriblende følelsen i magen.
 B <Break a leg!> When do people say this? | before somebody goes on stage | after an accident | when they are angry | at the doctor's || Det betyr «Lykke til!» i teaterverdenen.
 B <That song is stuck in my head.> What does it mean? | I can't stop thinking about it. | I have a headache. | I hate music. | I have forgotten it. || På norsk sier vi at sangen «har satt seg på hjernen».
 B <The band is on fire tonight!> What does it mean? | They are playing very well. | They are in danger. | The room is hot. | They are angry. || <On fire> om noen som er i kjempeform.
 f Hva forteller man gjerne i en anmeldelse? | what kind of film or book it is ; what works and what doesn't ; whether you recommend it | exactly how it ends ; what you had for dinner || Leseren vil vite om det er noe for dem.
 g Fullfør anmeldelsen. | The game is [set|sat|sitting] in a future city. The [graphics|graphs|grammar] are beautiful, but the [plot|plant|plate] is hard to follow. I would [recommend|remember|remind] it to players who love puzzles. || <Set in> = har handling fra, <graphics> = grafikk, <plot> = handling, <recommend> = anbefale.
 g Fullfør anmeldelsen. | The singer has a [powerful|power|powered] voice, and the [lyrics|lyric|letters] are clever. Unfortunately, all the songs [sound|hear|listen] the same after a while. || <Powerful> er adjektivet, <lyrics> er sangteksten, og <sound the same> = høres like ut.
-r Sett anmeldelsen i riktig rekkefølge. | Last week I read a novel called "Salt Water". / It is about a boy who grows up on a ferry. / I loved the language and the funny dialogues. / However, the last chapter was a bit rushed. / All in all, I recommend it to anyone who likes the sea. || Hva det er, hva det handler om, hva som er bra, hva som er mindre bra, og anbefaling.`);
+r Sett anmeldelsen i riktig rekkefølge. | Last week I read a novel called "Salt Water". / It is about a boy who grows up on a ferry. / I loved the language and the funny dialogue. / However, the last chapter was a bit rushed. / All in all, I recommend it to anyone who likes the sea. || Hva det er, hva det handler om, hva som er bra, hva som er mindre bra, og anbefaling.`);
 ferd({ id: "e8-kultur", kap: "Engelsk i verden", navn: "Film, music and games", ikon: "Art", om: "Snakk og skriv om film, musikk, bøker, kunst og spill.",
   forklar: () => [
     { t: "Når du snakker om film og musikk, trenger du noen fagord. Mange likner på de norske, men ikke alle.", f: tab([["English", "Norsk"], ["<lyrics>", "sangtekst"], ["<chorus>", "refreng"], ["<sequel>", "oppfølger"], ["<novel>", "roman"], ["<director>", "regissør"]]) },

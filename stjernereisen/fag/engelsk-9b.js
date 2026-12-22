@@ -33,7 +33,7 @@ const USA = "colour color,favourite favorite,neighbour neighbor,neighbours neigh
 const bytt = (s, a, b, mer = "") => { const re = new RegExp("(^|[^A-Za-z'])" + a.replace(/'/g, "['’]") + "(?![A-Za-z'’])" + mer, "gi"); return s.replace(re, (m, f) => f + (/[A-Z]/.test(m.slice(f.length)[0]) && !/^I\b/.test(b) ? stor(b) : b)); };
 const PART = "(?= (?:not|never|already|just|always|been|been|[a-z]+ed|gone|done|seen|made|taken|given|written|lost|found|known|met|left|bought|broken|eaten|forgotten|told|spoken|read|won|got|kept|sent|spent|become|begun|chosen|grown|heard|held|put|run|said|stolen|thought|worn|built|come|had)\\b)";
 // Alle måtene et svar kan skrives på: korte og lange former, britisk og amerikansk, med og uten komma. «Yes, I am.» kortes ikke: kortformen må ha noe etter seg.
-const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0; i < ut.length && ut.length < 70; i++) { const s = ut[i], nye = []; KORT.forEach(([a, b]) => { nye.push(bytt(s, a, b, /not$|cannot/.test(a) ? "" : / (have|has|had)$/.test(a) ? PART : "(?= [A-Za-z])")); if (!/n't$/.test(b) || !new RegExp("^" + b, "i").test(s)) nye.push(bytt(s, b, a, / (have|has|had|is|would)$/.test(a) ? / (have|has|had)$/.test(a) ? PART : PART.replace("(?=", "(?!") : "")); }); USA.forEach(([a, b]) => { nye.push(bytt(s, a, b), bytt(s, b, a)); }); nye.forEach(x => { if (x !== s && !ut.includes(x)) ut.push(x); }); } return [...new Set([...ut, ...ut.map(s => s.replace(/,/g, "")), ...ut.map(s => s.replace(/([a-z])-([a-z])/g, "$1 $2"))])]; };
+const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0; i < ut.length && ut.length < 70; i++) { const s = ut[i], nye = []; KORT.forEach(([a, b]) => { nye.push(bytt(s, a, b, /not$|cannot/.test(a) ? "" : / (have|has|had)$/.test(a) ? PART : "(?= [A-Za-z])")); if (!/n't$/.test(b) || !new RegExp("^" + b, "i").test(s)) nye.push(bytt(s, b, a, / (have|has|had|is|would)$/.test(a) ? / (have|has|had)$/.test(a) ? PART : PART.replace("(?=", "(?!") : "")); }); USA.forEach(([a, b]) => { nye.push(bytt(s, a, b), bytt(s, b, a)); }); nye.forEach(x => { if (x !== s && !ut.includes(x)) ut.push(x); }); } return [...new Set([...ut, ...ut.map(s => s.replace(/,/g, "")), ...ut.map(s => s.replace(/([a-z']) (so|but|and|or|because|although|while|after|before|if|when|unless|until) /g, "$1, $2 ")), ...ut.map(s => s.replace(/([a-z])-([a-z])/g, "$1 $2"))])]; };
 
 /* ---------- Oppgaver ---------- */
 const V = (sp, svar, feil, losning, mer) => ({ type: "valg", sp, svar, feil, losning, ...mer });
@@ -47,11 +47,11 @@ const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });     
 
 /* ---------- Setningsbank ----------  «She [plays|play] chess. | regelkode | (play) = plays / …». Første i klammen er riktig.
    Tredje felt er bare med når formen kan skrives uten å velge: ordet i parentesen, og eventuelt andre riktige former etter «=». */
-const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => s.replace(/\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
+const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => f === "–" ? s.replace(/\[[^\]]+\] ?/, "") : s.replace(f[0] === "'" ? / ?\[[^\]]+\]/ : /\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
 const bank = (tekst, regler, hint) => L(tekst).map(x => { const [s, k, c] = del(x); if (!regler[k]) throw new Error("Mangler regel " + k + " for: " + s); const [cue, alt = ""] = (c || "").split("=").map(y => y.trim()); return { s, regel: regler[k], cue, alt: alt ? alt.split("/").map(y => y.trim()) : [], hint: hint || "Les hele setningen. Se etter ordene som bestemmer formen." }; });
 const vis = x => [{ t: `<${hel(x.s)}>` }, { t: x.regel }];
 const B = {   // lager oppgaver av en setningsbank l
-  fyll: l => (r, n) => { const x = r.av(vindu(l, n)); return FY(sp("fyll", n), x.s, vis(x), { hint: x.hint, hvis: Object.fromEntries(feilene(x.s).map(f => [f, `Les setningen en gang til med <${f}>. ${x.regel}`])) }); },
+  fyll: l => (r, n) => { const x = r.av(vindu(l, n)); return FY(sp("fyll", n), x.s, vis(x), { hint: x.hint, hvis: Object.fromEntries(feilene(x.s).map(f => [f, `Les setningen en gang til ${f === "–" ? "uten et ord der" : `med <${f}>`}. ${x.regel}`])) }); },
   fylle: (l, k = 2) => (r, n) => { const v = r.trekk(vindu(l, n), k); return FY(sp("fylle", n), v.map(x => x.s).join("\n"), v.map(x => ({ t: `<${hel(x.s)}> ${x.regel}` })), { hint: v[0].hint }); },
   velg: l => (r, n) => { const x = r.av(vindu(l, n)); return V(sp("velg", n), hel(x.s), feilene(x.s).map(f => medFeil(x.s, f)), vis(x), { ...EN, hint: x.hint }); },
   rett: l => (r, n) => { const x = r.av(vindu(l, n)), f = r.av(feilene(x.s)); return TE(sp("rett", n), [hel(x.s), ...x.alt.map(a => medFeil(x.s, a))], [{ t: `Feilen er <${f}>. Det skal være <${rett1(x.s)}>.` }, ...vis(x)], { ...EN, start: medFeil(x.s, f), hint: x.hint }); },
@@ -61,12 +61,12 @@ const B = {   // lager oppgaver av en setningsbank l
   skriv: (l, q = SP.skriv) => (r, n) => { const x = r.av(vindu(l.filter(x => x.cue), n)); return TE(`${q[+eng(n)]}\n\n<${medFeil(x.s, "____")}>\n${x.cue}`, [rett1(x.s), ...x.alt], vis(x), { ...EN, hint: x.hint }); }
 };
 /* ---------- Skriv om ----------  «fra | til = også riktig = … | feil | feil || regel». Samme setning sagt på en annen måte */
-const ombank = tekst => L(tekst).map(x => { const [a, regel = ""] = del(x, "||"), [fra, til, ...feil] = del(a), [svar, ...alt] = til.split(" = ").map(y => y.trim()); return { fra, svar, alt, feil, regel }; });
+const ombank = tekst => L(tekst).map(x => { const [a, regel = ""] = del(x, "||"), [fra, til, ...feil] = del(a), [svar, ...alt] = til.split(/ = | \/ /).map(y => y.trim()); return { fra, svar, alt, feil, regel }; });
 const OM = (l, sporsmal, hint) => {   // sporsmal: { velg, bygg, skriv } = [norsk, engelsk]
   const S = (k, n) => sporsmal[k][+eng(n)], los = x => [{ t: `<${x.svar}>` }, { t: x.regel }];
   const o = {
     velg: (r, n) => { const x = r.av(vindu(l, n)); return V(`${S("velg", n)}\n\n<${x.fra}>`, x.svar, x.feil, los(x), { ...EN, hint }); },
-    bygg: (r, n) => { const x = r.av(vindu(l, n).filter(x => x.svar.split(" ").length <= 11)), o = x.svar.split(" "), smaa = o.map(w => w.toLowerCase().replace(/[^a-z']/g, "")), mer = x.feil.flatMap(f => f.replace(/,/g, "").split(" ")).filter(w => !smaa.includes(w.toLowerCase().replace(/[^a-z']/g, "")) && !/[.?!A-Z]/.test(w)); return { type: "bygg", sp: `${S("bygg", n)}\n\n<${x.fra}>`, svar: o, ekstra: n > 2 ? [...new Set(mer)].slice(0, 2) : [], ogsaa: x.alt, skille: " ", ...EN, hint: `Setningen begynner med <${o[0]}>.`, losning: los(x) }; },
+    bygg: (r, n) => { const x = r.av(vindu(l, n).filter(x => x.svar.split(" ").length <= 11)), o = x.svar.split(" "), smaa = o.map(w => w.toLowerCase().replace(/[^a-z']/g, "")), mer = x.feil.flatMap(f => f.replace(/,/g, "").split(" ")).filter(w => !smaa.includes(w.toLowerCase().replace(/[^a-z']/g, "")) && !/[.?!A-Z]/.test(w)), ekstra = n > 2 ? [...new Set(mer)].slice(0, 2) : [], kan = a => { const b = [...o, ...ekstra]; return a.split(" ").every(w => { const i = b.indexOf(w); return i >= 0 && b.splice(i, 1); }); }; return { type: "bygg", sp: `${S("bygg", n)}\n\n<${x.fra}>`, svar: o, ekstra, ogsaa: x.alt.filter(kan), skille: " ", ...EN, hint: `Setningen begynner med <${o[0]}>.`, losning: los(x) }; },
     skriv: (r, n) => { const x = r.av(vindu(l, n)); return TE(`${S("skriv", n)}\n\n<${x.fra}>`, [x.svar, ...x.alt], los(x), { ...EN, hint: hint || `Setningen begynner med <${x.svar.split(" ").slice(0, 2).join(" ")}>.` }); }
   }; return o;
 };
@@ -87,7 +87,7 @@ const gloser = (o, tekst, grupper = "", ekstra) => {
     setninger: k => (r, n) => { const l = r.trekk(W(n), k); return FY(sp("fylle", n), l.map(x => x.s).join("\n"), l.map(x => ({ t: `<${hel(x.s)}> (${x.no})` })), { hint: "Ta det hullet du er sikrest på først." }); },
     forklaring: (r, n) => { const x = r.av(W(n)); return V(`${sp("hvilketOrd", n)}\n\n<${x.d}>`, x.en, lik(r, n, x, "en", y => y === x || !x.d.includes(y.en) && !y.d.includes(x.en)), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: "Finn de viktigste ordene i forklaringen først." }); },
     skriv: (r, n) => { const x = r.av(W(n)); return TE(`Skriv på engelsk: **${x.no}**${bok(x)}`, godtaOrd(x), sv(x), { ...EN, hint: hintB(x) }); },
-    skrivSetn: (r, n) => { const x = r.av(W(n)); return TE(`${sp("skrivOrd", n)}${n < 5 ? ` (${x.no})` : bok(x)}\n\n<${medFeil(x.s, "____")}>`, [rett1(x.s), ...(rett1(x.s) === x.en ? x.alle.slice(1) : [])], sv(x), { ...EN, hint: n < 5 ? hintB(x) : `Det betyr «${x.no}».` }); },
+    skrivSetn: (r, n) => { const x = r.av(W(n)); return TE(`${sp("skrivOrd", n)}${n < 5 ? ` (${x.no})` : bok(x)}\n\n<${medFeil(x.s, "____")}>`, [rett1(x.s), ...(rett1(x.s) === x.en ? x.alle.slice(1) : [])], sv(x), { ...EN, hint: n < 5 ? hintB({ en: rett1(x.s) }) : `Det betyr «${x.no}».` }); },
     skrivDef: (r, n) => { const x = r.av(W(n)); return TE(`${sp("skrivDef", n)}${bok(x)}\n\n<${stor(x.d)}>`, godtaOrd(x), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: `Det betyr «${x.no}».` }); },
     diktat: (r, n) => { const x = r.av(W(n)); return TE(sp("diktat", n), godtaOrd(x), sv(x), { ...EN, ...hor(x.en, `Skriv på engelsk: ${x.no}${bok(x)}`), hint: hintB(x) }); },
     sorter: (r, n) => { const g = r.trekk(G, Math.min(G.length, n > 3 ? 3 : 2)), t = r.bland(g.flatMap((q, i) => r.trekk(q.o, 3).map(w => [w, i]))); return SO(sp("sorter", n), g.map(q => q.navn), t, g.map((q, i) => ({ t: `**${q.navn}:** <${t.filter(z => z[1] === i).map(z => z[0]).join(", ")}>` })), { ...EN, hint: "Tenk på hva hvert ord betyr på norsk." }); },
@@ -223,6 +223,9 @@ tyre = tire
 cheque = check
 organise = organize
 honour = honor`), { par: ["Koble britisk skrivemåte til amerikansk.", "<Match the British spelling with the American one.>"], a: ["Hvordan skrives ordet på britisk?", "<How is this spelled in British English?>"], b: ["Hvordan skrives ordet på amerikansk?", "<How is this spelled in American English?>"] }, "Mønstre: -our/-or, -re/-er, -ise/-ize, -ll-/-l-.");
+// Skriv ordet på britisk eller amerikansk måte. Her er det bare den ene skrivemåten som er riktig, så godta() brukes ikke
+const STAVS = (r, n) => { const [a, b, h] = r.av([["colour", "color", "-our / -or"], ["favourite", "favorite", "-our / -or"], ["neighbour", "neighbor", "-our / -or"], ["honour", "honor", "-our / -or"], ["centre", "center", "-re / -er"], ["theatre", "theater", "-re / -er"], ["metre", "meter", "-re / -er"], ["travelling", "traveling", "-ll- / -l-"], ["jewellery", "jewelry", "-llery / -lry"], ["defence", "defense", "-ence / -ense"], ["grey", "gray", "e / a"], ["programme", "program", "-mme / -m"], ["catalogue", "catalog", "-logue / -log"], ["tyre", "tire", "y / i"]]), br = r.sjanse(.5);
+  return { type: "tekst", sp: `<Write this word with ${br ? "British" : "American"} spelling:>\n\n**{en:${br ? b : a}}**`, svar: br ? a : b, ...EN, hint: `Mønsteret britisk / amerikansk: ${h}`, losning: [{ t: `Britisk: <${a}>. Amerikansk: <${b}>. Mønster: ${h}` }] }; };
 const VARG = GR(gruppebank(`British | flat ; rubbish ; lorry ; favourite ; centre ; biscuit ; I've just eaten. ; at the weekend || Britisk ordvalg og skrivemåte.
 American | apartment ; garbage ; truck ; favorite ; center ; cookie ; I just ate. ; on the weekend || Amerikansk ordvalg og skrivemåte.`), { sorter: ["Britisk eller amerikansk? Sorter.", "<British or American? Sort.>"], hvilke: ["Hvilke er vanligst i gruppen «#»?", "<Which are typically '#'?>"] }, "Se på både ordet og stavemåten.");
 const VARS = spm(`N Du skriver en tekst på engelsk. Hva er viktigst når du velger mellom britisk og amerikansk? | At du holder deg til én av dem | At du blander så mye som mulig | At du alltid velger britisk | At du alltid velger amerikansk || Begge er riktige. Blanding ser ut som slurv.
@@ -247,7 +250,7 @@ ferd({ id: "e9-variant", kap: "Snakke og lytte", navn: "Many Englishes", ikon: "
     { t: "Stavemåten følger mønstre. Lærer du mønsteret, trenger du ikke pugge hvert ord.", f: tab([["Mønster", "British", "American"], ["-our / -or", "<colour>", "<color>"], ["-re / -er", "<centre>", "<center>"], ["-ll- / -l-", "<travelling>", "<traveling>"], ["-ise / -ize", "<organise>", "<organize>"]]) },
     { t: "Noen ord kan skape misforståelser.", f: bokser([["pants", "Bukser i USA, undertøy i Storbritannia.", "rod"], ["first floor", "1. etasje i USA, 2. etasje i Storbritannia.", "oransje"], ["chips", "Potetgull i USA, pommes frites i Storbritannia.", "bla"]]) },
     { t: "Velg én variant når du skriver, og hold deg til den i hele teksten." , f: feilrett([["My favourite color is gray.", "My favourite colour is grey."]]) }
-  ], oppgave: grader([[BRUS.par(4), BRUS.b, VARG.sorter(2, 3), STAVV.par(4)], [BRUS.par(5), BRUS.a, STAVV.b, VARG.sorter(2, 4)], [BRUS.b, STAVV.par(5), av(VARS), VARG.hvilke, BRUS.par(5)], [BRUS.par(6), av(VARS), STAVV.a, VARG.hvilke, BRUS.a], [av(VARS), BRUS.par(6), av(VARS), STAVV.par(6), VARG.hvilke]]) });
+  ], oppgave: grader([[BRUS.par(4), BRUS.b, VARG.sorter(2, 3), STAVV.par(4)], [BRUS.par(5), BRUS.a, STAVV.b, VARG.sorter(2, 4)], [BRUS.b, STAVV.par(5), av(VARS), VARG.hvilke, BRUS.par(5)], [BRUS.par(6), av(VARS), STAVS, VARG.hvilke, BRUS.a], [av(VARS), BRUS.par(6), av(VARS), STAVV.par(6), VARG.hvilke]]) });
 
 const ED = GR(gruppebank(`/t/ as in 'worked' | stopped ; laughed ; washed ; kissed ; watched ; hoped ; pushed ; danced || Etter **ustemte** lyder som p, k, f, s, sh, ch: en skarp t.
 /d/ as in 'played' | called ; opened ; lived ; cried ; showed ; loved ; rained ; answered || Etter vokaler og **stemte** lyder: en myk d.
@@ -281,7 +284,7 @@ re-BEL|(verb) to fight against rules|RE-bel|(noun) a person who fights against r
 ex-PORT|(verb) to sell to other countries|EX-port|(noun) something sold to other countries
 con-TRAST|(verb) to compare and show differences|CON-trast|(noun) a clear difference
 in-SULT|(verb) to say something rude to somebody|IN-sult|(noun) a rude remark
-pro-TEST|(verb) to show that you disagree|PRO-test|(noun) a demonstration`).map(x => { const [v, vb, s, sb] = x.split("|"); return { v, vb, s, sb }; });
+pro-TEST|(verb) to march or shout against something in public|PRO-test|(noun) a demonstration`).map(x => { const [v, vb, s, sb] = x.split("|"); return { v, vb, s, sb }; });
 const UT9 = {
   vs: (r, n) => { const x = r.av(vindu(TRY2, n, 8)), verb = r.sjanse(.5); return V([`Hva betyr ordet når trykket ligger på **${verb ? "siste" : "første"}** stavelse?`, `<What does the word mean when the stress is on the ${verb ? "last" : "first"} syllable?>`][+eng(n)] + `\n\n<${verb ? x.v : x.s}>`, (verb ? x.vb : x.sb).replace(/^\(\w+\) /, ""), [(verb ? x.sb : x.vb).replace(/^\(\w+\) /, ""), ...r.trekk(TRY2.filter(y => y !== x), 1).map(y => (verb ? y.vb : y.sb).replace(/^\(\w+\) /, ""))], [{ t: `<${x.s}> ${x.sb.startsWith("(noun)") ? "(substantiv)" : ""}: <${x.sb.replace(/^\(\w+\) /, "")}>` }, { t: `<${x.v}> (verb): <${x.vb.replace(/^\(\w+\) /, "")}>` }, { t: "Mange ord med to stavelser har trykk **først** som substantiv og **sist** som verb." }], { ...EN, hint: "Substantiv har ofte trykk først, verb sist." }); },
   vspar: k => (r, n) => { const l = r.trekk(vindu(TRY2, n, 8), k).flatMap(x => [r.sjanse(.5) ? [x.v, x.vb] : [x.s, x.sb]]); return PA(["Se på trykket, og koble til riktig betydning.", "<Look at the stress and match the meaning.>"][+eng(n)], l, l.map(x => ({ t: `<${x[0]}>: <${x[1]}>` })), { ...EN, hint: "Trykk først: ofte substantiv. Trykk sist: ofte verb." }); },
@@ -419,7 +422,7 @@ Finn: Be honest. How was it?
 Du: …
 = I liked the beginning. Maybe you could look up at us a bit more next time. | It was boring. | It was perfect in every way! || God tilbakemelding: først noe konkret som var bra, så ett råd.`);
 const FRASE9 = GR(gruppebank(`Agree | Absolutely! ; You've got a point there. ; I couldn't agree more. ; That's exactly how I feel. ; That makes sense. ; I'm with you on that. || Du er enig.
-Disagree politely | I'm not so sure about that. ; I see it differently. ; I'm afraid I don't agree. ; That may be true, but … ; I take your point, but … ; Do you really think so? || Du er uenig uten å være uhøflig.
+Disagree politely | I'm not so sure about that. ; I see it differently. ; I'm afraid I don't agree. ; That may be true, but … ; I take your point, but … ; I'm not convinced. || Du er uenig uten å være uhøflig.
 Ask for more | Could you give an example? ; What do you mean by that? ; Why do you think so? ; Can you explain that? ; How do you know? ; What makes you say that? || Du ber den andre utdype.
 Interrupt or add | Sorry to interrupt, but … ; May I add something? ; Can I just say something here? ; Before we go on, … ; On top of that, … ; Could I come in here? || Du tar ordet på en høflig måte.`), { sorter: ["Hva bruker du uttrykkene til? Sorter.", "<What do you use these phrases for? Sort.>"], hvilke: ["Hvilke uttrykk hører til gruppen «#»?", "<Which phrases belong to the group '#'?>"] }, "Er du enig, uenig, nysgjerrig eller vil du inn i samtalen?");
 const ARG9 = spm(`r Put the discussion in order. | Ada: I think our town needs a skate park. / Ben: Isn't that quite expensive? / Ada: Yes, but it would give young people somewhere to go. / Ben: That's true. Could we ask the council for money? / Ada: Good idea! Let's write to them together. || =A claim, an objection, a reason, a suggestion and a plan.
@@ -429,9 +432,9 @@ B Which question will give you the longest answer? | How has the town changed si
 B Which sentence is softest? | I wonder if we could start a bit later. | We must start later. | Start later! || =<I wonder if we could …> is a polite suggestion.
 B What does "Let's agree to disagree" mean? | We stop arguing, even if we have different opinions. | We now have the same opinion. | We have to continue until one of us wins. || =You accept that you won't have the same opinion.
 B What can you say when you have lost the thread? | Sorry, where were we? | Sorry, who are you? | Sorry for what? || =<Where were we?> = what were we talking about?
-F Which of these are signs of good listening? | nodding and saying «I see» ; asking follow-up questions ; repeating the main point in your own words | looking at your phone ; planning your answer while the other person talks || =Good listeners show that they follow, and check that they have understood.
-B In many English-speaking countries, strangers ask "How are you?" What do they usually expect? | a short «Fine, thanks. And you?» | a long story about your health | no answer at all || =It is mostly a greeting. You can answer honestly if you know the person well.
-N I Storbritannia hører du <please, thank you> og <sorry> svært ofte. Hva kan skje hvis en nordmann sier bare <Give me the salt>? | Det kan oppfattes som uhøflig | Ingen legger merke til det | Det er ekstra høflig | Det er grammatisk feil || Norsk viser ofte vennlighet med tonen. På engelsk forventes ordene: <Could you pass me the salt, please?>`.replace(/«([^»]+)»/g, "'$1'"));
+F Which of these are signs of good listening? | nodding and saying 'I see' ; asking follow-up questions ; repeating the main point in your own words | looking at your phone ; planning your answer while the other person talks || =Good listeners show that they follow, and check that they have understood.
+B In many English-speaking countries, strangers ask "How are you?" What do they usually expect? | a short 'Fine, thanks. And you?' | a long story about your health | no answer at all || =It is mostly a greeting. You can answer honestly if you know the person well.
+N I Storbritannia hører du <please, thank you> og <sorry> svært ofte. Hva kan skje hvis en nordmann sier bare <Give me the salt>? | Det kan oppfattes som uhøflig | Ingen legger merke til det | Det er ekstra høflig | Det er grammatisk feil || Norsk viser ofte vennlighet med tonen. På engelsk forventes ordene: <Could you pass me the salt, please?>`);
 ferd({ id: "e9-samtale", kap: "Snakke og lytte", navn: "Take part in a discussion", ikon: "Disc", om: "Ta ordet, slipp andre til, vær uenig og oppsummer.",
   forklar: () => [
     { t: "I en god diskusjon vinner ikke den som snakker høyest, men den som får **alle** til å tenke.", f: bokser([["1. Listen", "<So you mean that …>", "bla"], ["2. Respond", "<I see your point, but …>", "oransje"], ["3. Invite", "<What do you think, Amir?>", "gronn"]]) },
@@ -555,7 +558,7 @@ I thought about how the world would change if I called. I thought about how it w
 M Which sentence shows that the narrator suddenly understands that this might be important? | I wrote down the time and made tea. / I put down my cup. / She was holding a sandwich. | 1 || =A short sentence in its own paragraph: the calm routine stops.
 ? What does the narrator think the signal could be? | life in space | a storm | a broken cup | a joke by a friend || =It is never said directly. A radio telescope, a pattern and <how the world would change> point to it.
 ? What was the real reason? | the microwave oven | a lorry | a professor | the telephone || =Dr Oyelaran had started it four times.
-? How does the author create suspense? | exact times and shorter and shorter paragraphs | long descriptions of nature | many different characters | a happy beginning || =The clock ticks in the text, and we have to wait together with the narrator.
+? How does the author create suspense? | exact times and very short paragraphs | long descriptions of nature | many different characters | a happy beginning || =The clock ticks in the text, and we have to wait together with the narrator.
 # Things Leave
 Mrs Adeyemi had worked in the lost property office for twenty-two years, and she had a theory: people don't lose things. Things leave.
 
@@ -609,7 +612,7 @@ I licked my thumb. "No," I said. "What else is there that you haven't told me ab
 # Two Versions
 **What I told the police**
 
-I was walking home at about nine. I saw a boy by the river. He had a bag. I asked if he needed help, and he said no. I went home. That's all.
+I was walking home at about nine. I saw a boy by the river. He had a bag. I asked if he needed help, and he said no. I went home.
 
 **What I didn't tell the police**
 
@@ -659,11 +662,11 @@ lesing({ id: "e9-fiksjon", kap: "Lese", navn: "Stories that hint", ikon: "Fic", 
   ] }, FORT9, [LIT9.par(4), LITEKS.sorter(2), LIT9.b, LITEKS.sorter(3, 2)]);
 
 const SAK9 = tekster(`# The Hour That Disappears
-Every spring, clocks in Europe are moved one hour forward. In the autumn they are moved back again. The idea was to save energy: with lighter evenings, people would need less electric light.
+Every spring, clocks in most of Europe are moved one hour forward. In the autumn they are moved back again. The idea was to save energy: with lighter evenings, people would need less electric light.
 
 The idea is older than you may think. Germany was the first country to do it nationally, in 1916, during the First World War, to save coal. Many other countries followed within weeks.
 
-Today, lamps use very little power, and studies show that the savings are tiny. Meanwhile, researchers have found more tired drivers and more heart attacks in the days after the clocks go forward.
+Today, lamps use very little power, and studies show that the savings are tiny. Meanwhile, some studies have found more tired drivers and more heart attacks in the days after the clocks go forward.
 
 In 2019, the European Parliament voted to stop changing the clocks. But the member states couldn't agree on which time to keep: summer time or winter time. So, twice a year, we still walk around the house and try to remember how to change the clock on the oven.
 ? What was the original reason for changing the clocks? | to save energy | to sleep longer | to help farmers | to win a war at night || =<The idea was to save energy.>
@@ -721,7 +724,7 @@ She was dragged off the bus and arrested. The civil rights movement considered b
 
 Yet it was Colvin and three other women who went to court. In 1956 the US Supreme Court agreed that segregation on Alabama's buses was against the constitution.
 
-In 2021, when she was 82, a judge finally wiped out her police record. She had asked for it, she explained, so that her grandchildren could be proud, and know that the world does change.
+In 2021, when she was 82, a judge finally wiped out her police record. She had asked for it, she explained, to show young people that progress is possible. She died in January 2026, 86 years old.
 ? What did Claudette Colvin refuse to do? | give up her seat | pay for her ticket | go to school | get on the bus || =She did <the same thing> as Rosa Parks: she refused to give up her seat.
 ? How old was she? | 15 | 9 | 21 | 82 || =<She was fifteen.>
 R Put the events in the right order. | Claudette Colvin is arrested. / Rosa Parks refuses to give up her seat. / The Supreme Court decides that segregation on the buses is illegal. / Colvin's police record is wiped out. || =March 1955, December 1955, 1956 and 2021.
@@ -755,14 +758,14 @@ The first cable across the Atlantic was laid in 1858. Queen Victoria sent a gree
 
 Cables still break, about 150 to 200 times a year. Sharks usually get the blame, but the real culprits are fishing boats and anchors. Special ships then sail out, lift the cable up from the depths, repair it on deck and let it sink again.
 
-In January 2022, a volcanic eruption cut the only cable between Tonga and the rest of the world. For more than a month, most of the island nation was offline. Some people wrote letters. Others, for the first time in years, walked over to ask how their neighbours were.
+In January 2022, a volcanic eruption cut the only cable between Tonga and the rest of the world. For more than a month, most of the island nation was offline. Imagine it: no messages, no videos, no maps. If you wanted to know how your neighbours were, you had to walk over and ask.
 ? How does most international data travel? | through cables under the sea | through satellites | by ship | through the air || =<More than 95 per cent … travels through cables on the seabed.>
 ? How long did Queen Victoria's greeting take? | sixteen hours | three weeks | 98 minutes | a month || =<It took sixteen hours to get through.>
 ? What is the most common cause of broken cables? | fishing boats and anchors | sharks | volcanoes | old age || =<The real culprits are fishing boats and anchors.>
 O culprits | de skyldige | ofrene | vitnene | ekspertene || Haiene får skylden, men det er noen andre som har gjort det.
 S Tonga had several cables, but all of them were cut. | False || =The text says that <the only cable> was cut.
 ? Why does the writer use words such as "garden hose" and "hair"? | to help us imagine the size | to make the text longer | to be funny | because cables are used in gardens || =Comparing with everyday things makes technical facts easy to picture.
-? What does the last sentence make you think about? | that we also lose something when we are always online | that letters are faster than emails | that neighbours cut the cable | that islands are dangerous || =The disaster also led to something good: real conversations.
+? What does the last sentence make you think about? | that we also lose something when we are always online | that letters are faster than emails | that neighbours cut the cable | that islands are dangerous || =Without the internet, people have to meet face to face. The writer lets us decide whether that is only bad.
 # Why I Quit the News for a Month
 On 1 March I deleted every news app on my phone. I wanted to see whether the world would fall apart without me. It didn't.
 
@@ -797,7 +800,7 @@ lesing({ id: "e9-sakprosa", kap: "Lese", navn: "Articles and opinions", ikon: "N
   ] }, SAK9, [FO.sorter(2, 3), FORM.sorter(3, 2), FO.hvilke]);
 
 /* ============================================================ KILDER ============================================================ */
-const KILD = spm(`B You need facts about earthquakes. Which source is most reliable? | the website of a national geological institute | a video called «10 SHOCKING quakes!!!» | an anonymous comment | an advert for insurance || =An institute has experts, a name and a reputation to protect.
+const KILD = spm(`B You need facts about earthquakes. Which source is most reliable? | the website of a national geological institute | a video called '10 SHOCKING quakes!!!' | an anonymous comment | an advert for insurance || =An institute has experts, a name and a reputation to protect.
 B Which question should you ask first when you find a website? | Who is behind it? | Does it have nice colours? | Is it the first result? | Is it short? || =Knowing who is behind a text helps you to judge why it was written.
 B A text about sugar was paid for by a soft drink company. What should you do? | Read it critically and look for an independent source as well. | Use it, because the company knows sugar. | Never read anything about sugar. | Copy it word for word. || =The company earns money on sugar, so it has a motive.
 B What does it mean that a source is "biased"? | It favours one side. | It is very old. | It has many pictures. | It is written by hand. || =<Bias> = partiskhet.
@@ -820,7 +823,7 @@ M Which sentence is copied from a source without credit? The rest is in the pupi
 S If a photo is real, the story it is used with must be true. | False || =Real photos are often used with the wrong place or date.
 S It is fine to use a source you disagree with, as long as you present it fairly. | True || =Showing the other side makes your text more trustworthy.
 G Complete the source reference. | [According to|After|Following by] the report from 2022, the number of wolves has [increased|raised|grown up]. [However|Because|Although], the report [points out|points at|points up] that the figures are uncertain. || <According to> = ifølge, <increase> = øke, <however> = imidlertid, <point out> = påpeke.
-G Complete the text about sources. | A [reliable|relying|reliability] source has a clear [author|editorial|audience] and gives [evidence|evident|event] for what it claims. || <Reliable> = pålitelig, <author> = forfatter, <evidence> = bevis.`.replace(/«([^»]+)»/g, "'$1'"));
+G Complete the text about sources. | A [reliable|relying|reliability] source has a clear [author|editorial|audience] and gives [evidence|evident|event] for what it claims. || <Reliable> = pålitelig, <author> = forfatter, <evidence> = bevis.`);
 const PARA = ombank(`Honey bees can fly up to ten kilometres to find food. | In search of food, a honey bee may travel as far as ten kilometres. | Honey bees can fly up to ten kilometres to find meals. | Honey bees can fly up to a hundred kilometres. || =A good paraphrase has the same meaning, but new words **and** a new structure.
 The castle was destroyed by fire in 1692. | In 1692, a fire burnt the castle to the ground. | The castle was destroyed by a fire in 1692. | The castle was built after a fire in 1692. || =The second is almost copied. The third has changed the facts.
 Most teenagers in the survey said that they sleep too little. | According to the survey, a majority of the young people feel that they don't get enough sleep. | Most teenagers in the survey said they sleep too little. | The survey shows that all teenagers sleep too little. || =<Most> has become <a majority>, not <all>. The meaning is kept.
@@ -831,12 +834,12 @@ Cold water makes the heart beat faster. | When you get into cold water, your pul
 The festival was cancelled because of heavy rain. | It rained so much that they had to call off the festival. | The festival was cancelled due to heavy rain. | It rained at the festival, but nobody left. || =Cause and result are both there, in a new form.`);
 const PARV = { velg: (r, n) => { const x = r.av(PARA); return V(["Hvilken setning sier det samme med egne ord?", "<Which sentence is a good paraphrase (same meaning, your own words)?>"][+eng(n)] + `\n\n<${x.fra}>`, x.svar, x.feil, [{ t: `<${x.svar}>` }, { t: fork(x.regel) }], { ...EN, hint: "To krav: samme mening, men både nye ord og ny setningsbygning." }); } };
 const KILG = GR(gruppebank(`Trustworthy signs | a named author ; a list of sources ; a recent date ; contact information ; both sides are shown ; an expert is quoted ; calm and precise language || Avsenderen tåler å bli sjekket.
-Warning signs | no author ; ALL CAPITALS!!! ; «doctors hate this trick» ; no date ; a «buy now» button ; only one side ; strong feelings, few facts || Avsenderen vil påvirke deg uten å bli sjekket.`.replace(/«([^»]+)»/g, "'$1'")), { sorter: ["Tegn på pålitelig kilde eller varseltegn? Sorter.", "<Sign of a trustworthy source, or a warning sign? Sort.>"], hvilke: ["Hvilke hører til gruppen «#»?", "<Which of these are '#'?>"] }, "Ville en seriøs avis gjort dette?");
+Warning signs | no author ; ALL CAPITALS!!! ; 'doctors hate this trick' ; no date ; a 'buy now' button ; only one side ; strong feelings, few facts || Avsenderen vil påvirke deg uten å bli sjekket.`), { sorter: ["Tegn på pålitelig kilde eller varseltegn? Sorter.", "<Sign of a trustworthy source, or a warning sign? Sort.>"], hvilke: ["Hvilke hører til gruppen «#»?", "<Which of these are '#'?>"] }, "Ville en seriøs avis gjort dette?");
 ferd({ id: "e9-kilder", kap: "Lese", navn: "Sources you can trust", ikon: "Src", om: "Søk, vurder og oppgi kilder, og skriv med egne ord.",
   forklar: () => [
     { t: "Fire spørsmål avslører de fleste dårlige kilder:", f: bokser([["Who?", "Hvem har skrevet det? Kan de noe om dette?", "bla"], ["Why?", "Vil de informere, selge eller overtale?", "oransje"], ["When?", "Er det nytt nok?", "gronn"], ["Where else?", "Sier andre kilder det samme?", "lilla"]]) },
     { t: "Vis alltid leseren hvor opplysningen kommer fra.", f: linjer([[["According to", "gronn", "ifølge"], "the museum, the ship sank in 1711."], ["The report", ["states that", "gronn", "slår fast at"], "sales have doubled."]]) },
-    { t: "Å skrive med **egne ord** er mer enn å bytte ut ett ord. Snu hele setningen.", f: feilrett([["The castle was destroyed by a fire in 1692.", "In 1692, a fire burnt the castle to the ground."]]) },
+    { t: "Å skrive med **egne ord** er mer enn å bytte ut ett ord. Snu hele setningen.", f: bokser([["Original", "<The castle was destroyed by fire in 1692.>", "gra"], ["Nesten avskrift ✗", "<The castle was destroyed by a fire in 1692.>", "rod"], ["Egne ord ✓", "<In 1692, a fire burnt the castle to the ground.>", "gronn"]]) },
     { t: "Bruker du nøyaktig de samme ordene, må det stå i **anførselstegn** med navn på den som sa det. Ellers er det plagiat.", f: arket("<\"The sea was as flat as glass,\" the captain wrote in his diary (Holm, 1903).>") },
     { t: "KI-tjenester kan hjelpe deg i gang, men de kan finne på både fakta og boktitler. Sjekk alltid i en ekte kilde." }
   ], oppgave: grader([[KILG.sorter(2, 3), av(KILD), PARV.velg], [KILG.sorter(2, 4), av(KILD), PARV.velg, av(KILD)], [av(KILD), PARV.velg, KILG.hvilke, av(KILD)], [av(KILD), PARV.velg, KILG.sorter(2, 5), av(KILD)], [av(KILD), av(KILD), PARV.velg, KILG.hvilke]]), unike: 20 });
@@ -848,13 +851,13 @@ India = the country with the most people in the world || India gikk forbi Kina i
 Canada = English and French on every cereal box || Produkter må ha tekst på begge språk.
 Jamaica = the birthplace of reggae and a nation of sprinters || Øya har under tre millioner innbyggere, men mange gull i friidrett.
 Ireland = emigrants from here have shaped cities such as Boston and New York || Millioner forlot Irland, særlig etter hungersnøden på 1840-tallet.
-Wales = a country where road signs come in two languages || Walisisk og engelsk.
-Nigeria = home to one of the biggest film industries in the world || Den kalles ofte <Nollywood>.
+Wales = a part of the UK where over 500,000 people speak a Celtic language || Walisisk (<Welsh>) står også på veiskiltene, sammen med engelsk.
+Nigeria = a film industry called Nollywood, and around 500 languages || <Nollywood> er en av de største filmindustriene i verden.
 Australia = school by radio or online for children in the Outback || Avstandene er så store at skolen kommer hjem.
 Kenya = runners from the highlands who win marathons || Høyden og treningskulturen er en del av forklaringen.
 New Zealand = the first country where women could vote || I 1893.
 the USA = fifty states with their own laws about school, driving and taxes || Derfor er det vanskelig å si «i USA er det slik».
-Scotland = its own parliament, laws and school system || Skottland er en del av Storbritannia, men styrer mye selv.
+Scotland = a part of the UK with its own legal system and more than 700 islands || Skottland har også egne skoler og eget parlament.
 the Bahamas = a chain of about 700 islands and many tiny cays || Bare rundt tretti av øyene er bebodd.`), { par: ["Koble landet til det som er særpreget.", "<Match each country with the right description.>"], a: ["Hvilket land er dette?", "<Which country is this?>"], b: ["Hva stemmer om landet?", "<What is true about this country?>"] }, "Begynn med dem du er sikker på.");
 const LEVS = spm(`B In the UK, what is small talk about the weather mostly for? | being friendly with people you don't know | planning farm work | showing that you are bored | ending a conversation || =It is a safe topic that everybody shares.
 B In many homes in India, what do guests do with their shoes? | leave them at the door | clean them in the kitchen | keep them on, to be polite | give them to the host || =This is common in India, as it is in Norway.
@@ -864,15 +867,15 @@ B An American pupil writes "I'm a sophomore". What does it mean? | The pupil is 
 B In Britain, what does "I'm not too bad" usually mean? | I'm fine. | I'm quite ill. | I'm a good person. | I'm angry. || =Many British people understate things.
 B What is Notting Hill Carnival in London? | a huge street festival with roots in the Caribbean | a circus for children | a football cup | a Christmas market || =It was started by people from the Caribbean who had moved to London, and takes place in August.
 B Why can it be wrong to say "Americans are …"? | The country has more than 330 million very different people. | Americans don't like it. | It is bad grammar. | The USA is not a country. || =Use <some>, <many> or <in this area> to be precise.
-N Mange i Storbritannia har foreldre eller besteforeldre fra India, Pakistan, Bangladesh og Karibia. Hva er en viktig grunn? | Landene var deler av det britiske imperiet | De ligger nær hverandre | De har samme klima | De har samme mat || Etter andre verdenskrig ba Storbritannia om arbeidskraft fra disse landene.
+N Mange i Storbritannia har foreldre eller besteforeldre fra India, Pakistan, Bangladesh og Karibia. Hva er en viktig grunn? | Landene var deler av det britiske imperiet | De ligger nær hverandre | De har samme klima | De har samme mat || Etter andre verdenskrig trengte Storbritannia arbeidskraft, og mange kom fra tidligere kolonier.
 F Which of these can influence how people in a country live? | climate ; history ; religion | the colour of the flag ; the number of letters in its name || =Culture grows out of history, beliefs and surroundings.
 F Which of these sentences avoid stereotypes? | Many families in Scotland celebrate Hogmanay. ; Some schools in Australia are online. ; In parts of Canada, most people speak French. | All Scots play the bagpipes. ; Everyone in Texas owns a horse. || =Words like <many, some> and <in parts of> make the claim precise.
 S English is the first language of most people in India. | False || =Hindi is the largest first language. English is an important second language.
 S In the USA, every state has the same rules for getting a driver's licence. | False || =The age limits differ from state to state.
 B Someone from Ireland says "Ah, I'm grand." What do they mean? | I'm fine. | I'm rich. | I'm old. | I'm a grandparent. || =In Irish English, <grand> often means <fine>.
-G Choose the words that avoid a stereotype. | [Many|All|No] people in New Zealand love rugby, but [not everybody|nobody|everybody] does. [Some|Every|None] prefer sailing, and [others|all|another] don't like sport at all. || Slik viser du variasjonen innenfor et land.`);
+G Choose the words that avoid a stereotype. | [Many|All|No] people in New Zealand love rugby, but [not everybody|nobody|everybody] does. [Some|Every|Each] prefer sailing, and [others|all|another] don't like sport at all. || Slik viser du variasjonen innenfor et land.`);
 const LEVT = tekster(`# My Street, 7 a.m.
-**Priya, Mumbai, India.** The street wakes up before I do. First comes the milk, then the newspapers, then a man who sells bananas and sings about them. My grandmother lights a small lamp and says her prayers. We are seven people in three rooms. When my friend from Norway asked if I had my own room, I laughed so much that my grandmother came to see if I was choking.
+**Priya, Mumbai, India.** The street wakes up before I do. First comes the milk, then the newspapers, then a man who sells bananas and sings about them in Marathi. I answer him in Hindi. My grandmother lights a small lamp and says her prayers. We are seven people in three rooms. When my friend from Norway asked if I had my own room, I laughed so much that my grandmother came to see if I was choking.
 
 **Dylan, Gwynedd, Wales.** At 7 a.m. there are only sheep. I speak Welsh to my parents, to my teachers and to the dog. English is what I speak on the internet. When tourists hear us in the shop, some of them think that we have switched language to talk about them. We were talking about onions.
 
@@ -883,11 +886,11 @@ const LEVT = tekster(`# My Street, 7 a.m.
 ? Why did Priya laugh at her friend's question? | Having your own room is not common where she lives. | Her friend made a mistake in English. | She has the biggest room. | Her grandmother told a joke. || =What is normal for one person can be unusual for another.
 ? What do the tourists in Wales believe? | that the locals are talking about them | that Welsh is easy | that the shop is closed | that onions are expensive || =They think people change language to gossip. In fact Welsh is just the everyday language.
 ? What does the last sentence about Naledi's mother show? | She eats them, too. | She is very ill. | She doesn't have time to cook. | She hates fried food. || =<With her mouth full.> She doesn't follow her own advice.
-? What do the three have in common? | More than one language is part of their daily life. | They live in big cities. | They are the only child. | They go to school by bus. || =Hindi or Marathi and English, Welsh and English, and four languages in Johannesburg.
+? What do the three have in common? | More than one language is part of their daily life. | They live in big cities. | They are the only child. | They go to school by bus. || =Priya hears Marathi and answers in Hindi, Dylan switches between Welsh and English, and Naledi speaks four languages before school.
 # Letter from Winnipeg
 Dear class 9B,
 
-You asked what's strange about living in Canada. Well, last week it was −31 °C, and we still had to go outside at break. The rule here is that the school stays open until it's really dangerous. My eyelashes froze together.
+You asked what's strange about living in Canada. Well, last week it was −24 °C, and we still had to go outside at break. They only keep us inside when it's really dangerous. My eyelashes froze together.
 
 You also asked whether people are as polite as everyone says. I tested it. I bumped into eleven people in a shopping centre. Nine of them said sorry to *me*.
 
@@ -924,7 +927,26 @@ Mrs Hughes came to my wedding. She sat at the front.
 ? What does "we must have tea some time" really mean here? | It is just a friendly phrase. | Come at four o'clock. | I am very thirsty. | I never want to see you again. || =He learned that it is <not an invitation>.
 ? What did the father do for Mrs Hughes? | He brought her food without being asked. | He fixed her house. | He wrote her a letter. | He drove her to work. || =<Rice, lentils and flatbread>, every evening for a week.
 ? What is meant by "You can't stand in line for help"? | People in grief may not manage to ask. | There are too many people in the shop. | Help is expensive. | The bus is full. || =He uses the queue as an image: waiting politely for your turn doesn't work when you are sad.
-? What does the text say about culture? | Both sides can learn from each other. | British culture is the best. | People should stay at home. | Queues should be forbidden. || =He learned to queue, and she learned what it means when somebody just rings the bell.`);
+? What does the text say about culture? | Both sides can learn from each other. | British culture is the best. | People should stay at home. | Queues should be forbidden. || =He learned to queue, and she learned what it means when somebody just rings the bell.
+# The Biggest Classroom
+Tilly is ten and lives on a cattle farm in the middle of Australia. Her nearest neighbour is ninety kilometres away, and the nearest town is five hours away by car. So Tilly doesn't go to school. School comes to her.
+
+It's called the School of the Air. It started in 1951, when teachers in Alice Springs began to give lessons by radio to children who lived far from everything. Written work was sent by post, and it could take weeks to get an answer.
+
+Today the lessons come by satellite. Tilly can see her teacher and her classmates on a screen, and they can see her dog.
+
+"People think it must be lonely," says Tilly. "But I know everybody in my class. I just don't know how tall they are."
+
+Once a year the pupils travel to Alice Springs and spend a week together in the same building. They swim, play team games and stand in line for lunch.
+
+"It's brilliant," says Tilly. "But it's so *loud*. And nobody let me bring the dog."
+? How far away is Tilly's nearest neighbour? | ninety kilometres | nine kilometres | nineteen kilometres | nine hundred kilometres || =<Her nearest neighbour is ninety kilometres away.>
+? How were the lessons given in 1951? | by radio | by satellite | by phone | on television || =<Teachers in Alice Springs began to give lessons by radio.>
+? What does "School comes to her" mean? | She has her lessons at home. | Her teacher lives on the farm. | A bus picks her up. | They are building a school next door. || =The lessons are sent to the farm by satellite.
+? What do the pupils do once a year? | They meet in Alice Springs. | They get a new teacher. | They visit Tilly's farm. | They have a month without lessons. || =<Once a year the pupils travel to Alice Springs and spend a week together.>
+? What does "I just don't know how tall they are" tell us? | They know each other well, but only through a screen. | She has never talked to them. | Her classmates are unusually tall. | She has forgotten what they look like. || =The joke shows both how close they are and how far apart.
+? How does Tilly feel about the week in Alice Springs? | She loves it, but it isn't what she is used to. | She hates every minute. | She wants to move there. | She finds it boring. || =<It's brilliant. But it's so loud.>
+? What does the text show about ways of life? | What feels normal depends on where you live. | Life on a farm is always lonely. | City children learn more. | You can't make friends online. || =For Tilly, a quiet room with a dog is an ordinary classroom, and a crowd of children is something special.`);
 const levT = (r, n) => { const x = r.av(LEVT); return { passasje: { tittel: x.tittel, tekst: x.x, ...EN }, deler: velgSp(r, x.q, n, 3) }; };
 ferd({ id: "e9-levesett", kap: "Engelsk i verden", navn: "Ways of life", ikon: "Life", om: "Hverdag, høflighet og mangfold i engelskspråklige land.",
   forklar: () => [
@@ -936,13 +958,13 @@ ferd({ id: "e9-levesett", kap: "Engelsk i verden", navn: "Ways of life", ikon: "
 
 const URF = PAR(parbank(`the Māori = the Indigenous people of New Zealand, or Aotearoa || De kom med kanoer fra Polynesia for om lag 700 år siden.
 the Sámi = the Indigenous people of northern Norway, Sweden, Finland and part of Russia || Området heter Sápmi.
-Aboriginal peoples = the first peoples of mainland Australia and Tasmania || Har levd der i minst 50 000 år.
+Aboriginal peoples = the first peoples of mainland Australia and Tasmania || Har levd der i omkring 50 000 år, kanskje enda lenger.
 Torres Strait Islanders = the Indigenous people of the islands between Australia and New Guinea || Et eget folk med egen kultur.
-the Inuit = the Indigenous people of the Arctic parts of Canada, Greenland and Alaska || <Inuit> betyr «mennesker». «Eskimo» regnes av mange som et dårlig ord.
+the Inuit = the Indigenous people of the Arctic parts of Canada, Greenland and Alaska || <Inuit> betyr «mennesker». «Eskimo» oppfattes av mange som nedsettende.
 First Nations = a name for many of the Indigenous peoples of Canada, but not the Inuit or Métis || Mer enn 600 ulike samfunn.
 the Métis = a people in Canada with both Indigenous and European roots || Ett av tre anerkjente urfolk i Canada.
 the Navajo = one of the largest Native American nations in the USA || De kaller seg selv <Diné>.
-Hawaiians = the Polynesian people who first settled the islands of Hawaii || Språket er offisielt i Hawaii sammen med engelsk.`), { par: ["Koble folket til riktig beskrivelse.", "<Match each people with the right description.>"], a: ["Hvilket folk er dette?", "<Which people is this?>"], b: ["Hvem er dette?", "<Who are they?>"] }, "Se etter stedsnavn i beskrivelsen.");
+Native Hawaiians = the Polynesian people who first settled the islands of Hawaii || Språket er offisielt i Hawaii sammen med engelsk.`), { par: ["Koble folket til riktig beskrivelse.", "<Match each people with the right description.>"], a: ["Hvilket folk er dette?", "<Which people is this?>"], b: ["Hvem er dette?", "<Who are they?>"] }, "Se etter stedsnavn i beskrivelsen.");
 const URB = PAR(parbank(`marae = a Māori meeting place || Med forsamlingshus og plassen foran.
 haka = a Māori ceremonial dance || Brukes ved seremonier, begravelser, bryllup og kamper.
 hongi = a Māori greeting where noses and foreheads touch || Man deler pust.
@@ -961,13 +983,13 @@ const URS = spm(`B What does "Indigenous people" mean? | the people who lived in
 B What was the aim of the boarding schools that many Indigenous children were sent to? | to make them give up their own language and culture | to teach them to ride | to give them a holiday | to help them keep their language || =In Canada, the USA, Australia and Norway, children were punished for speaking their own language.
 B What happened to the Sámi languages during the Norwegianisation period (ca. 1850–1960)? | Children were not allowed to use them at school. | They became official languages. | Everybody had to learn them. | Nothing changed. || =The policy is called <fornorsking> in Norwegian.
 B What is the Treaty of Waitangi from 1840? | an agreement between Māori chiefs and the British Crown | a peace agreement between France and England | a law about sheep | a book of songs || =The Māori and the English versions didn't say the same, and that has led to conflicts ever since.
-B What are the "Stolen Generations"? | Aboriginal children in Australia who were taken from their families | paintings that disappeared | animals that died out | workers who lost their wages || =It went on until around 1970. The prime minister apologised in 2008.
+B What are the "Stolen Generations"? | Aboriginal and Torres Strait Islander children who were taken from their families | paintings that disappeared | animals that died out | workers who lost their wages || =It went on until around 1970. The prime minister apologised in 2008.
 B What is Sámediggi? | the Sámi Parliament | a Sámi newspaper | a mountain | a reindeer race || =The Sámi Parliament in Norway was opened in 1989 and is in Karasjok.
 B When is the Sámi national day? | 6 February | 17 May | 1 January | 24 June || =It marks the first Sámi congress, which began in Trondheim on 6 February 1917.
 B Why did many people in Australia want tourists to stop climbing Uluru? | The rock is sacred to the Aṉangu people. | It is too low. | It belongs to a hotel. | It was going to be moved. || =Climbing was forbidden from October 2019.
 B Which is the most respectful way to speak about Indigenous peoples? | Use the name the people use for themselves. | Use the oldest name you can find. | Say that they are all the same. | Speak about them only in the past. || =And remember that they live today, not only in history books.
 S All Native Americans speak the same language. | False || =Before the Europeans came, there were hundreds of languages in North America.
-S The Sámi and the Māori have both fought to get their languages back into schools. | True || =The Māori started <kōhanga reo>, language nests for small children, in 1982. In Norway, pupils can now have lessons in and on Sámi.
+S The Sámi and the Māori have both fought to get their languages back into schools. | True || =The Māori started <kōhanga reo>, language nests for small children, in 1982. In Norway, many pupils can now learn Sámi at school, and some have most of their lessons in it.
 S Indigenous cultures belong to the past. | False || =There are Indigenous rappers, lawyers, scientists and film makers who use both old and new traditions.
 F What have many Indigenous peoples had in common in their history? | They lost land. ; Their languages were forbidden in schools. ; They have fought for their rights. | They all lived in tents. ; They were never contacted by others. || =The details differ, but the pattern is often the same.
 F Which of these are ways to bring a language back? | nurseries where only that language is spoken ; road signs in two languages ; songs, films and apps for young people | punishing children who use it ; writing only in English || =A language lives when children use it.
@@ -1003,14 +1025,14 @@ But what would happen when the children turned five and had to start in an Engli
 
 The idea has travelled. In Hawaii, in Canada and in Sápmi, people have built language nests of their own.
 
-The language isn't safe yet. Most people in New Zealand can't hold a conversation in Māori. But when the national rugby team meets its opponents, or the news begins with "Kia ora", nobody asks any more why it's there.
+The language isn't safe yet. Most people in New Zealand can't hold a conversation in Māori. People also disagree about how much it should be used by the government. But when the national rugby team performs the haka, or the news begins with "Kia ora", most New Zealanders no longer find it strange.
 ? Who taught the children in the language nests? | older people who spoke Māori | English teachers | tourists | their classmates || =<Older people who spoke only Māori to them>.
 ? What happened in 1987? | Māori became an official language. | The first nest opened. | The language died. | The nests were closed. || =<In 1987, Māori became an official language of New Zealand.>
 ? What was special about the nests? | Children learned through everyday life. | They had many tests. | They were only for adults. | They used English books. || =They sang, ate, slept and played in Māori.
 O demanded | krevde | fryktet | nektet | glemte || Foreldrene krevde egne skoler på maori.
 ? Why did it have to be the grandparents? | The generation in between had not learned it well. | They had more money. | The law said so. | The parents lived in other countries. || =The children who were punished later raised their own children in English.
 S The Māori language is now completely safe. | False || =<The language isn't safe yet.>
-? What does the last sentence show? | The language has become a natural part of public life. | People are tired of rugby. | Nobody understands the news. | Māori is only used in sport. || =What used to be forbidden is now taken for granted.
+? What does the last sentence show? | The language has become a natural part of public life. | People are tired of rugby. | Nobody understands the news. | Māori is only used in sport. || =What children used to be punished for, is now a normal thing to hear on television.
 # Is It a Costume?
 Every October the same discussion comes back to my school in Arizona. Somebody wants to come to the party as an "Indian".
 
@@ -1031,7 +1053,26 @@ This year he came as a taco.
 ? Why is the turquoise ring all right? | The maker sold it, and its story is known. | It is cheap. | It is very small. | The boy found it. || =<Somebody made it, somebody was paid, and we both know its story.>
 S The narrator thinks that people should never use anything from other cultures. | False || =The narrator distinguishes between sharing and dressing up as a people.
 ? What does "I wasn't angry. I was tired." suggest? | This has happened many times. | It was late at night. | The narrator is ill. | The narrator doesn't care. || =<Every October the same discussion comes back.>
-? What does the last line tell us? | The boy has understood, and they can joke about it. | The boy is hungry. | The boy is still angry. | The party was cancelled. || =The humour shows that they are still friends.`);
+? What does the last line tell us? | The boy has understood, and they can joke about it. | The boy is hungry. | The boy is still angry. | The party was cancelled. || =The humour shows that they are still friends.
+# The Code Nobody Could Break
+In 1942, during the Second World War, the American Marines had a problem. The Japanese were listening to their radio messages, and they broke one code after another.
+
+The solution was a language that hardly anyone outside the Navajo Nation could speak. Twenty-nine young Navajo men were asked to make a code from it. There was no Navajo word for *submarine*, so they said "iron fish". A fighter plane was a "hummingbird", and a hand grenade was a "potato". They had to learn everything by heart, so that no list could fall into the wrong hands.
+
+About four hundred Navajo used the code before the war was over. It was never broken.
+
+But the story has a bitter side. Many of the men had been sent to boarding schools as children. There, only English was allowed, and pupils who spoke their own language were punished.
+
+When they came home, they were told to keep the code a secret. The world didn't hear about it until 1968. In 2001, the first twenty-nine were given gold medals. By then, most of them were dead.
+
+The Navajo weren't the only ones. Several other peoples, such as the Choctaw and the Comanche, have used their languages in the same way.
+? Which language was the code made from? | Navajo | Japanese | English | Comanche || =<Twenty-nine young Navajo men were asked to make a code from it.>
+? What did "iron fish" mean in the code? | a submarine | a hand grenade | a fighter plane | a radio || =There was no Navajo word for <submarine>, so they made one.
+O by heart | utenat | med følelse | i all hemmelighet | på nytt || <Learn something by heart> = lære noe utenat.
+? Why did the men have to learn the code by heart? | so that the enemy couldn't find it in writing | because they had no pens | because it was very short | so that their families could learn it || =<So that no list could fall into the wrong hands.>
+? What is "the bitter side" of the story? | They had been punished as children for the language that later helped the country. | The code was broken after a week. | The Marines didn't like the words. | They had to learn Japanese. || =First the language was forbidden, and then it was needed.
+? Why did it take so long before the men were honoured? | The code was kept secret for many years. | They didn't want any medals. | Nobody could spell their names. | The war lasted until 1968. || =The secret came out in 1968, and the gold medals came in 2001.
+? What does the story show about small languages? | They can have a value that those in power don't see. | They are easy to learn. | They are only useful in wars. | They always disappear. || =The schools had tried to remove exactly what turned out to be special.`);
 const urT = (r, n) => { const x = r.av(URT); return { passasje: { tittel: x.tittel, tekst: x.x, ...EN }, deler: velgSp(r, x.q, n, 3) }; };
 ferd({ id: "e9-urfolk", kap: "Engelsk i verden", navn: "Indigenous peoples", ikon: "1st", om: "Māori, samer, aboriginere, inuitter og flere: historie, språk og rettigheter.",
   forklar: () => [
@@ -1087,7 +1128,7 @@ F Which phrases introduce a counter-argument? | Some people claim that … ; It 
 C Where do these belong? | Beginning: Have you ever wondered why … ; I am writing to … ; This report looks at … / End: To sum up, … ; All things considered, … ; I look forward to hearing from you. || Åpninger peker framover, avslutninger ser tilbake.`);
 ferd({ id: "e9-tekst", kap: "Skrive", navn: "The right text for the job", ikon: "§", om: "Klage, søke jobb, anmelde og argumentere, med riktig oppbygning og tone.",
   forklar: () => [
-    { t: "Før du skriver, svar på tre spørsmål: **Hvem** leser? **Hva** vil du oppnå? Hvilken **sjanger** passer?", f: tab([["Leser", "Mål", "Sjanger"], ["en butikk", "få pengene igjen", "<complaint>"], ["en arbeidsgiver", "få jobb", "<application>"], ["andre elever", "gi råd om en bok", "<review>"]]) },
+    { t: "Før du skriver, svar på tre spørsmål: **Hvem** leser? **Hva** vil du oppnå? Hvilken **sjanger** passer?", f: tab([["Leser", "Mål", "Sjanger"], ["en butikk", "pengene igjen", "<complaint>"], ["en sjef", "få jobb", "<application>"], ["elever", "gi råd", "<review>"]]) },
     { t: "Et klagebrev er kort og saklig: Hva skjedde, hva er galt, og hva vil du?", f: arket("<Dear Sir or Madam,>\n\n<On 12 April I ordered …>\n\n<Unfortunately, …>\n\n<I would like you to …>\n\n<Yours faithfully,>\n<Marta Solberg>") },
     { t: "En argumenterende tekst blir sterkere når du tar med **motargumentet** og svarer på det.", f: bokser([["Claim", "<School uniforms are a good idea.>", "bla"], ["Reason", "<They save time.>", "gronn"], ["Counter-argument", "<Some people argue that they limit our freedom.>", "rod"], ["Answer", "<However, we can show who we are in other ways.>", "gronn"]]) },
     { t: "Hold tonen. Ett ord kan ødelegge et formelt brev.", f: feilrett([["The cable you guys sent is a total joke.", "Unfortunately, the cable is damaged."]]) }
@@ -1107,19 +1148,19 @@ The film was [boring|bored|boringly], so I fell asleep. | ingadj
 I was [interested|interesting|interest] in the topic from the start. | ingadj
 There were [fewer|less|lesser] people than last year. | mengde
 He plays the piano very [well|good|goodly]. | adv
-She has [too much|too many|to much] homework tonight. | mengde
+She has [too much|too many|to much] homework tonight. | mengde | = a lot of / lots of
 [There are|It is|There is] many reasons to visit Wales. | there
 My parents let me [stay|to stay|staying] up late. | let
 I want you [to listen|that you listen|listen]. | want
 We spent the day [looking|to look|look] for shells. | spend
-He is used to [getting|get|got] up early. | used
-Neither of them [was|wasn't|weren't] hurt. | neither
+He [is used to getting|is used to get|is used to got] up early. | used | = used to get
+Neither of them [was|wasn't|weren't] hurt. | neither | = were
 I'd rather [walk|to walk|walking] than wait for the bus. | rather
 It's worth [seeing|to see|see]. | worth
 I look forward to [meeting|meet|met] you. | used
 The number of tourists [has|have|having] doubled. | number
 She made me [laugh|to laugh|laughing]. | let
-Can you remember [to buy|buying it|buy] milk on your way home? | remember
+Can you remember [to buy|buying|buy] milk on your way home? | remember
 You had better [leave|to leave|leaving] now. | rather`, {
   perf: "Det startet før og varer ennå: <have> + partisipp.", fortid: "<Yesterday> krever vanlig fortid.", ingadj: "<-ing> om det som **gir** følelsen (<boring>), <-ed> om den som **har** den (<bored>).", mengde: "<Fewer/many> om det som kan telles, <less/much> om det som ikke kan det.", adv: "<Well> er adverbet til <good>.", there: "«Det er mange …» heter <There are many …>.", let: "Etter <let> og <make> kommer verbet uten <to>.", want: "<Want somebody to do something>.", spend: "<Spend time doing something>.", used: "Etter <be used to> og <look forward to> kommer <-ing>.", neither: "<Neither> er allerede nektende. To nektelser på rad blir feil.", rather: "Etter <would rather> og <had better> kommer grunnformen uten <to>.", worth: "Etter <worth> kommer <-ing>.", number: "<The number of …> er entall. <A number of …> er flertall.", remember: "<Remember to do> = huske å gjøre." }, "Les setningen høyt. Hvilket ord skurrer?");
 const FORB = ombank(`The food was good and the people were good. | The food was delicious, and the people were welcoming. | The food was good and the people was good. | The good food was good, and the people too. || Bytt ut gjentatte ord med mer presise.
@@ -1132,19 +1173,19 @@ I went to the shop. I bought milk. I went home. | I went to the shop for milk an
 The weather was bad. | Rain hammered on the roof all day. | The weather was very bad weather. | It was bad weather and bad. || Vis været i stedet for å sette karakter på det.
 In my text I am going to write about bullying. | Every day, somebody eats lunch alone. | My text is about bullying, which I will write about. | I am going to write a text about bullying in my text. || Vis temaet med et bilde i stedet for å si at du skal skrive om det.`);
 const FORBQ = OM(FORB, { velg: ["Hvilken utgave er best?", "<Which version is the best improvement?>"], bygg: ["Bygg en bedre utgave.", "<Build a better version.>"], skriv: ["", ""] }, "Kortere, mer presis, eller mer levende?");
-const TILB = spm(`B A classmate writes: «Nice text!» Why isn't this very useful feedback? | It doesn't say what works or what could be better. | It is too polite. | It is written in English. | It is too long. || God tilbakemelding er konkret.
+const TILB = spm(`B A classmate writes: 'Nice text!' Why isn't this very useful feedback? | It doesn't say what works or what could be better. | It is too polite. | It is written in English. | It is too long. || God tilbakemelding er konkret.
 B Which feedback is most useful? | Your opening is exciting. Could you describe the forest a little more? | It's good. | I don't like it. | You are a bad writer. || Én ting som virker, og ett konkret råd.
-B Feedback says: «Check your tenses.» What should you do? | Look at every verb and see if you jump between past and present. | Make the text shorter. | Add more commas. | Change the title. || <Tense> = verbtid.
-B Feedback says: «Good points, but the text jumps around.» What would help? | sorting the ideas into paragraphs and adding linking words | using longer words | writing a new title | adding more adjectives || Leseren trenger struktur: ett avsnitt per idé og bindeord mellom dem.
-B Feedback says: «Watch out for run-on sentences.» What does it mean? | Some sentences should be split or joined with a linking word. | The text is about running. | The sentences are too short. | You have used too many questions. || <Run-on> = to setninger som er skrudd sammen uten skille.
+B Feedback says: 'Check your tenses.' What should you do? | Look at every verb and see if you jump between past and present. | Make the text shorter. | Add more commas. | Change the title. || <Tense> = verbtid.
+B Feedback says: 'Good points, but the text jumps around.' What would help? | sorting the ideas into paragraphs and adding linking words | using longer words | writing a new title | adding more adjectives || Leseren trenger struktur: ett avsnitt per idé og bindeord mellom dem.
+B Feedback says: 'Watch out for run-on sentences.' What does it mean? | Some sentences should be split or joined with a linking word. | The text is about running. | The sentences are too short. | You have used too many questions. || <Run-on> = to setninger som er skrudd sammen uten skille.
 R Put the steps of the writing process in order. | Collect ideas. / Make a plan. / Write a first draft. / Get feedback and improve the content. / Correct spelling and grammar. || Rett småfeil til slutt. Ellers retter du setninger du kanskje stryker.
 F Which questions are about content rather than language? | Do I answer the task? ; Do I have good examples? ; Is the order logical? | Are the verbs in the right tense? ; Have I used capital letters? || Se på innholdet først, språket etterpå.
-B What is the best use of a spell checker? | Look at each suggestion and decide if it is right. | Accept everything. | Turn it off. | Use it instead of reading the text. || Programmet vet ikke hva du mener. <There> og <their> er begge ekte ord.`.replace(/«([^»]+)»/g, "'$1'"));
+B What is the best use of a spell checker? | Look at each suggestion and decide if it is right. | Accept everything. | Turn it off. | Use it instead of reading the text. || Programmet vet ikke hva du mener. <There> og <their> er begge ekte ord.`);
 ferd({ id: "e9-skrive", kap: "Skrive", navn: "Writing workshop", ikon: "Edit", om: "Skriv ulike tekster, og bruk tilbakemeldinger til å gjøre dem bedre.", lang: true, uprovd: true, per: 6,
   forklar: () => [
     { t: "Skriving er en **prosess**. Selv profesjonelle forfattere skriver om mange ganger.", f: bokser([["1. Plan", "Stikkord og rekkefølge.", "bla"], ["2. Draft", "Skriv uten å stoppe.", "oransje"], ["3. Revise", "Innhold: Mangler noe? Kan noe strykes?", "gronn"], ["4. Edit", "Språk: verb, staving, tegn.", "lilla"]]) },
     { t: "Kortere er ofte sterkere. Stryk ord som ikke gjør noen nytte.", f: feilrett([["Because of the fact that it rained, we stayed in.", "Because it rained, we stayed in."]]) },
-    { t: "Får du tilbakemelding, velg **to ting** å jobbe med. Alt på en gang blir for mye.", f: arket("<Your opening is exciting. Check your tenses in paragraph 2: \"He opens the door and **looked** around.\">", { tittel: "{en:Feedback}" }) },
+    { t: "Får du tilbakemelding, velg **to ting** å jobbe med. Alt på en gang blir for mye.", f: arket("<Your opening is exciting. Check your tenses in paragraph 2: \"He opens the door and looked around.\">", { tittel: "{en:Feedback}" }) },
     { t: "Lag din egen feilliste. De fleste gjør de samme tre–fire feilene om igjen. Let etter akkurat dem." }
   ], oppgave: grader([[FRI9, FORBQ.velg, B.finn(RETT9), B.velg(RETT9), av(TILB)], [FRI9, FORBQ.velg, B.finn(RETT9), B.flere(RETT9), av(TILB)], [FRI9, FORBQ.velg, FORBQ.bygg, B.finn(RETT9), av(TILB)], [FRI9, FORBQ.bygg, B.rett(RETT9), B.flere(RETT9), av(TILB)], [FRI9, B.rett(RETT9), FORBQ.bygg, av(TILB), B.flere(RETT9)]]) });
 }

@@ -55,14 +55,14 @@ const F = {
   // Brikker på rad: F.brikker(["k","a","tt"], {farger, anim})
   brikker: (l, { farger = [], anim = true, s = 34, plass = 8 } = {}) => {
     let x = 6, ut = "";
-    l.forEach((t, i) => { const w = Math.max(s * 1.5, String(t).length * s * .6 + 24), g = `<rect x="${rd(x)}" y="6" width="${rd(w)}" height="${s * 1.7}" rx="12" fill="${fv(farger[i] || FREK[i % 6])}" stroke="#1d1a2f" stroke-width="3"/><text x="${rd(x + w / 2)}" y="${rd(s * 1.7 / 2 + 6 + s * .34)}" font-size="${s}" font-weight="800" text-anchor="middle" fill="#fff">${escT(t)}</text>`; ut += anim ? A.inn(g, i * .4) : g; x += w + plass; });
+    l.forEach((t, i) => { const w = Math.max(s * 1.5, String(t).length * s * .6 + 24), g = `<rect x="${rd(x)}" y="6" width="${rd(w)}" height="${s * 1.7}" rx="12" fill="${fv(farger[i] || FREK[i % 6])}" stroke="#1d1a2f" stroke-width="3"/><text x="${rd(x + w / 2)}" y="${rd(s * 1.7 / 2 + 6 + s * .34)}" font-size="${s}" font-weight="800" text-anchor="middle" fill="${/^(gul|#ffd23f)$/.test(farger[i] || FREK[i % 6]) ? "#1d1a2f" : "#fff"}">${escT(t)}</text>`; ut += anim ? A.inn(g, i * .4) : g; x += w + plass; });
     return F.svg(x, s * 1.7 + 14, ut, { alt: l.join(" "), maks: Math.min(620, x) });
   },
   // Stort bilde av ett eller flere emoji: F.emoji("🐟", 5)
   emoji: (e, n = 1, { s = 44, per = 5, anim = true, kryss = 0 } = {}) => {
     const p = Math.min(per, n), rader = Math.ceil(n / per); let ut = "";
     for (let i = 0; i < n; i++) { const x = (i % per) * (s * 1.2) + s * .7, y = Math.floor(i / per) * (s * 1.25) + s; const g = `<text x="${rd(x)}" y="${rd(y)}" font-size="${s}" text-anchor="middle">${e}</text>`; ut += anim ? A.inn(g, i * .12) : g; if (i >= n - kryss) ut += A.tegn(`<path d="M${rd(x - s * .5)} ${rd(y - s * .8)}l${s} ${s * .95}" stroke="${FARGE.rod}" stroke-width="5" stroke-linecap="round" fill="none"/>`, n * .12 + (i - n + kryss) * .25, .3); }
-    return F.svg(p * s * 1.2 + s * .2, rader * s * 1.25 + 10, ut, { alt: n + " stykker", maks: Math.min(480, p * s * 1.2 + s * .2) });
+    return F.svg(p * s * 1.2 + s * .2, rader * s * 1.25 + 10, ut, { alt: n + (n === 1 ? " stykk" : " stykker"), maks: Math.min(480, p * s * 1.2 + s * .2) });
   },
 
   /* ---- Tall ---- */
@@ -196,7 +196,7 @@ const F = {
     const M = F.grafmaal({ x, y, b, h, steg, stegY, tallvis }), { m, ml, X, Y } = M; h = M.h;
     const klem = v => Math.max(y[0] - (y[1] - y[0]), Math.min(y[1] + (y[1] - y[0]), v)), id = "k" + Math.abs([...JSON.stringify([x, y, b, h])].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)); let ut = "";
     const x0 = Math.min(Math.max(0, x[0]), x[1]), y0 = Math.min(Math.max(0, y[0]), y[1]), nX = Math.round((x[1] - x[0]) / steg), hopp = nX > 14 ? Math.ceil(nX / 10) : 1, nY = Math.round((y[1] - y[0]) / stegY), hoppY = nY > 14 ? Math.ceil(nY / 8) : 1;
-    for (let i = Math.ceil(x[0] / steg - 1e-9); i * steg <= x[1] + 1e-9; i++) { const v = i * steg; if (rute) ut += `<path d="M${rd(X(v))} ${m}V${h - m}" stroke="${FARGE.ink}" stroke-width=".8" opacity=".16"/>`; if (tallvis && i && i % hopp === 0) ut += F.tx(X(v), Math.min(h - 2, Y(y0) + 16.5), tall(v), { s: 11.5, v: 600 }); }
+    for (let i = Math.ceil(x[0] / steg - 1e-9); i * steg <= x[1] + 1e-9; i++) { const v = i * steg; if (rute) ut += `<path d="M${rd(X(v))} ${m}V${h - m}" stroke="${FARGE.ink}" stroke-width=".8" opacity=".16"/>`; if (tallvis && i && i % hopp === 0) ut += F.tx(X(v), Y(y0) + 16.5, tall(v), { s: 11.5, v: 600 }); }
     for (let i = Math.ceil(y[0] / stegY - 1e-9); i * stegY <= y[1] + 1e-9; i++) { const v = i * stegY; if (rute) ut += `<path d="M${rd(ml)} ${rd(Y(v))}H${b - m}" stroke="${FARGE.ink}" stroke-width=".8" opacity=".16"/>`; if (tallvis && i && i % hoppY === 0) ut += F.tx(X(x0) - 5, Y(v) + 4, tall(v), { s: 11.5, a: "end", v: 600 }); }
     ut += F.linje(ml - 10, Y(y0), b - 4, Y(y0), { b: 2, pil: true }) + F.linje(X(x0), h - 4, X(x0), 4, { b: 2, pil: true }) + F.tx(b - 8, Y(y0) - 8, xnavn, { s: 14, a: "end" }) + F.tx(X(x0) + 10, 15, ynavn, { s: 14, a: "start" });
     const bane = (fn, fra, til) => { let s = "", inne = false, py = null; const N = 240; for (let i = 0; i <= N; i++) { const vx = fra + (til - fra) * i / N, vy = fn(vx), ok = isFinite(vy) && vy <= y[1] + (y[1] - y[0]) && vy >= y[0] - (y[1] - y[0]); if (ok && inne && Math.abs(vy - py) > (y[1] - y[0])) inne = false; if (ok) { s += (inne ? "L" : "M") + rd(X(vx)) + " " + rd(Y(vy)); py = vy; } inne = ok; } return s; };
@@ -209,9 +209,11 @@ const F = {
     if (tangent) { const e = 1e-4, a = (tangent.f(tangent.x + e) - tangent.f(tangent.x - e)) / 2 / e, c = tangent.f(tangent.x) - a * tangent.x; inni += A.tegn(`<path d="${bane(v => a * v + c, x[0], x[1])}" fill="none" stroke="${fv(tangent.farge || "rod")}" stroke-width="2.6"/>`, tangent.d === undefined ? 1.3 : tangent.d, .8); }
     ut += `<clipPath id="${id}"><rect x="${rd(ml - 8)}" y="${m - 8}" width="${rd(b - ml - m + 16)}" height="${h - 2 * m + 16}"/></clipPath><g clip-path="url(#${id})">${inni}</g>`;
     f.forEach((g, i) => { if (g.navn) { const vx = g.navnX === undefined ? x[0] + (x[1] - x[0]) * .85 : g.navnX, vy = Math.max(y[0], Math.min(y[1], g.f(vx))); if (isFinite(vy)) ut += F.tx(X(vx) + 6, Math.max(16, Math.min(h - 8, Y(vy) - 9)), g.navn, { s: 16, f: g.farge || FREK[(i + 1) % 6] }); } });
-    punkt.forEach((p, i) => { const g = `<circle cx="${rd(X(p.x))}" cy="${rd(Y(p.y))}" r="6" fill="${p.hul ? "var(--kort)" : fv(p.farge || "rod")}" stroke="${p.hul ? fv(p.farge || "rod") : "#1d1a2f"}" stroke-width="2.2"/>` + (p.navn ? F.tx(X(p.x) + (p.dx === undefined ? 9 : p.dx), Y(p.y) + (p.dy === undefined ? -9 : p.dy), p.navn, { s: 15, f: p.farge || "rod", a: "start" }) : ""); ut += A.inn(g, p.d === undefined ? 1 + i * .25 : p.d); });
+    // Navnet på punktet holdes inne i figuren, og en kant rundt gjør det lett å lese oppå rutenettet og tallene
+    const navn = p => { const w = String(p.navn).replace(/<[^>]*>/g, "").length * 8.4, x = X(p.x), y = Y(p.y), v = p.dx === undefined && x + 9 + w > b; return F.tx(x + (v ? -9 : p.dx === undefined ? 9 : p.dx), y + (p.dy !== undefined ? p.dy : y < 26 ? 20 : -9), p.navn, { s: 15, f: p.farge || "rod", a: v ? "end" : "start" }).replace("<text ", `<text paint-order="stroke" stroke="var(--kort)" stroke-width="4" stroke-linejoin="round" `); };
+    punkt.forEach((p, i) => { const g = `<circle cx="${rd(X(p.x))}" cy="${rd(Y(p.y))}" r="6" fill="${p.hul ? "var(--kort)" : fv(p.farge || "rod")}" stroke="${p.hul ? fv(p.farge || "rod") : "#1d1a2f"}" stroke-width="2.2"/>` + (p.navn ? navn(p) : ""); ut += A.inn(g, p.d === undefined ? 1 + i * .25 : p.d); });
     tekst.forEach(t => { ut += F.tx(X(t.x), Y(t.y), t.t, { s: t.s || 15, f: t.farge || "ink" }); });
-    return F.svg(b, h, ut, { alt: "Koordinatsystem", maks: b * 1.35 });
+    return F.svg(b, tallvis ? Math.max(h, Math.ceil(Y(y0) + 19)) : h, ut, { alt: "Koordinatsystem", maks: b * 1.35 });
   },
   tabell: (rader, { topp = true, d = 0 } = {}) => `<div class="ftabb"><table class="ftab">${rader.map((r, i) => `<tr class="a-vis" style="--d:${rd(d + i * .15)}s;--v:.4s">${r.map(c => `<${topp && !i ? "th" : "td"}>${T(c)}</${topp && !i ? "th" : "td"}>`).join("")}</tr>`).join("")}</table></div>`,
   // Programkode, linje for linje: F.kode(["for i in range(3):", "    print(i)"], {ut: ["0", "1", "2"], gul: 1 (linje som lyser, fra 0), d})
@@ -221,7 +223,7 @@ const F = {
   // Samtale med bobler: F.chat([["Tom", "{en:Hi! How are you?}"], ["Mia", "{en:I'm fine.}"]]). Den andre som snakker, står til høyre. "…" gir en boble som venter på svar
   chat: (l, { d = 0, tempo = .7 } = {}) => { const hvem = [...new Set(l.map(x => x[0]))]; return `<div class="fchat">${l.map(([n, t], i) => { const k = hvem.indexOf(n); return `<div class="fc a-vis${k % 2 ? " h" : ""}" style="--d:${rd(d + i * tempo)}s;--v:.35s;--fc:${FARGE[["bla", "rosa", "gronn", "oransje"][k % 4]]}"><small>${T(n)}</small><p>${T(t)}</p></div>`; }).join("")}</div>`; },
   // Et ark med tekst (skilt, lapp, e-post, meny): F.ark("Kjære Ida!\nTakk for sist.", {tittel: "Lapp", farge: "gul"})
-  ark: (t, { tittel = "", farge = "bla" } = {}) => `<div class="fark-t" style="--fc:${FARGE[farge] || FARGE.bla}">${tittel ? `<b>${T(tittel)}</b>` : ""}${String(t).split(/\n\s*\n/).map(a => `<p>${T(a)}</p>`).join("")}</div>`,
+  ark: (t, { tittel = "", farge = "bla" } = {}) => `<div class="fark-t" style="--fc:${FARGE[farge] || FARGE.bla}">${tittel ? `<b class="fark-h">${T(tittel)}</b>` : ""}${String(t).split(/\n\s*\n/).map(a => `<p>${T(a)}</p>`).join("")}</div>`,
   // Regning linje for linje, der hver linje kommer etter den forrige: F.steg(["2x+3=11", ["2x=8", "trekk fra 3 på begge sider"], "x=4"])
   steg: (l, { d = .2, pause = 1 } = {}) => `<div class="fsteg">${l.map((x, i) => { const [f, t] = Array.isArray(x) ? x : [x]; return `<div class="a-vis" style="--d:${rd(d + i * pause)}s;--v:.5s"><span>${delFormel(f).map((q, j) => MT(j ? "{}" + q : q, true)).join("<wbr>")}</span>${t ? `<small>${T(t)}</small>` : ""}</div>`; }).join("")}</div>`,
 
@@ -260,6 +262,6 @@ const F = {
     gaa(gren, 14, H / 2, 5);
     return F.svg(b, H, `<circle cx="12" cy="${H / 2}" r="5" fill="${FARGE.ink}"/>` + ut, { alt: "Valgtre", maks: 500 });
   },
-  venn: (a, b, { navnA = "A", navnB = "B", begge = "", utenfor = "", merk = "", d = .2 } = {}) => F.svg(340, 200, `<rect x="4" y="4" width="332" height="192" rx="12" fill="none" stroke="${FARGE.ink}" stroke-width="2.4"/><clipPath id="vA"><circle cx="130" cy="104" r="72"/></clipPath>` + (/snitt/.test(merk) ? `<circle cx="210" cy="104" r="72" fill="${FARGE.gul}" clip-path="url(#vA)"/>` : "") + A.inn(`<circle cx="130" cy="104" r="72" fill="${FARGE.rod}" fill-opacity="${/A|union/.test(merk) ? .55 : .2}" stroke="${FARGE.rod}" stroke-width="3"/>`, d) + A.inn(`<circle cx="210" cy="104" r="72" fill="${FARGE.bla}" fill-opacity="${/B|union/.test(merk) ? .55 : .2}" stroke="${FARGE.bla}" stroke-width="3"/>`, d + .4) + F.tx(76, 34, navnA, { f: "rod" }) + F.tx(264, 34, navnB, { f: "bla" }) + F.tx(98, 112, a, { s: 22 }) + F.tx(170, 112, begge, { s: 22 }) + F.tx(242, 112, b, { s: 22 }) + F.tx(314, 184, utenfor, { s: 18 }), { alt: "Venndiagram", maks: 420 })
+  venn: (a, b, { navnA = "A", navnB = "B", begge = "", utenfor = "", merk = "", d = .2 } = {}) => F.svg(340, 200, `<rect x="4" y="4" width="332" height="192" rx="12" fill="none" stroke="${FARGE.ink}" stroke-width="2.4"/><clipPath id="vA"><circle cx="130" cy="104" r="72"/></clipPath>` + (/snitt/.test(merk) ? `<circle cx="210" cy="104" r="72" fill="${FARGE.gul}" clip-path="url(#vA)"/>` : "") + A.inn(`<circle cx="130" cy="104" r="72" fill="${FARGE.rod}" fill-opacity="${/A|union/.test(merk) ? .55 : .2}" stroke="${FARGE.rod}" stroke-width="3"/>`, d) + A.inn(`<circle cx="210" cy="104" r="72" fill="${FARGE.bla}" fill-opacity="${/B|union/.test(merk) ? .55 : .2}" stroke="${FARGE.bla}" stroke-width="3"/>`, d + .4) + F.tx(76, 34, navnA, { f: "rod" }) + F.tx(264, 34, navnB, { f: "bla" }) + F.tx(98, 112, a, { s: 22 }) + F.tx(170, 112, begge, { s: 22, f: /snitt/.test(merk) ? "#1d1a2f" : "ink" }) + F.tx(242, 112, b, { s: 22 }) + F.tx(314, 184, utenfor, { s: 18 }), { alt: "Venndiagram", maks: 420 })
 };
 if (typeof window === "undefined") Object.assign(globalThis, { FARGE, FREK, A, F });

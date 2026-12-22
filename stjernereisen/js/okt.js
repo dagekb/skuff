@@ -50,13 +50,19 @@ function startOkt(v) {
     $(".otittel").innerHTML = `<span>${T(v.tittel || naa.f.navn)}</span>` + (v.grad || v.farger ? gradPrikker(naa.n) : "") + (v.teller ? `<small>${v.teller()}</small>` : "");
     if (nyF || igjen) { if (igjen) paaRad = 0; fot.innerHTML = ""; felt.innerHTML = `<div class="kort nyf"><span class="merkel">${nyF ? "Nytt" : "Vi ser på det en gang til"}</span><div></div></div>`; FORKLAR(felt.querySelector(".nyf div"), forklaringFor(naa.f), { les: lesNaa(), ferdig: vis }); scrollTo(0, 0); } else vis();
   }
+  // De yngste kan ikke alltid lese svarene i matte: da leses de også, i den rekkefølgen de står
+  function valgLest(o, f) {
+    const l = [...(o.valg || []), ...(o.riktige || []), ...(o.feil || []), o.svar].filter(x => x !== undefined);
+    if (f.fag !== "matte" || f.trinn > 2 || !/^(valg|flervalg)$/.test(o.type) || !l.every(x => typeof x === "string" && !/[${}\\]/.test(x)) || !l.some(x => /\p{L}{2}/u.test(x))) return undefined;
+    return () => { if (!stoppet && naa && naa.o === o && !laast) SI([...felt.querySelectorAll(".valgk")].map(b => b.textContent.trim()).filter(Boolean).join(". ")); };
+  }
   function vis() {
     if (stoppet) return; const o = naa.o, f = naa.f, en = o.sprak === "en", ps = o.passasje, kanLes = LYD.kanLese; TI();
     felt.innerHTML = `${ps ? `<details class="passasje kort" open><summary${ps.sprak === "en" ? ' lang="en"' : ""}>${escT(ps.tittel || "Les teksten")}</summary><div class="ptekst"${ps.sprak === "en" ? ' lang="en"' : ""}>${ps.fig || ""}${String(ps.tekst).split(/\n\s*\n/).map(a => `<p>${T(a)}</p>`).join("")}</div>${kanLes && (f.trinn <= 7 || ps.sprak === "en") ? `<button class="bytt" id="o-lesp" type="button">${KNT("lyd")} Les teksten for meg</button>` : ""}</details>` : ""}
       <div class="opg"><div class="sprad">${kanLes ? `<button class="rund liten" id="o-les" type="button" aria-label="Les oppgaven høyt">${KNT("lyd")}</button>` : ""}<h2 class="sp">${T(o.sp)}</h2></div>${o.lyd ? `${kanLes ? `<button class="lydkn" id="o-lyd" type="button">${KNT("lyd")} <span>Hør</span></button>` : ""}${o.lydtekst ? kanLes ? `<button class="bytt" id="o-vislyd" type="button">Jeg kan ikke høre nå</button>` : `<p class="lydtekst">${T(o.lydtekst)}</p>` : ""}` : ""}${o.fig ? `<div class="ofig">${o.fig}</div>` : ""}<div class="svar"${en ? ' lang="en"' : ""}></div></div><div class="etter" aria-live="polite"></div>`;
     felt.classList.remove("inn"); void felt.offsetWidth; felt.classList.add("inn"); $(".okt").classList.toggle("todelt", !!ps);
-    const l = $("#o-les"), ly = $("#o-lyd"), lp = $("#o-lesp"), vl = $("#o-vislyd"); if (l) l.onclick = () => SI(o.les || o.sp); if (ly) ly.onclick = () => SI(o.lyd); if (lp) lp.onclick = () => SI(ps.tekst, null, ps.sprak === "en"); if (vl) vl.onclick = () => { vl.outerHTML = `<p class="lydtekst">${T(o.lydtekst)}</p>`; };
-    const auto = lesNaa() && !ps; if (o.lyd) { if (auto) SI(o.les || o.sp, () => { if (!stoppet && naa && naa.o === o && !laast) SI(o.lyd); }); } else if (auto) SI(o.les || o.sp);
+    const l = $("#o-les"), ly = $("#o-lyd"), lp = $("#o-lesp"), vl = $("#o-vislyd"); if (l) l.onclick = () => SI(o.les || o.sp, valgLest(o, f)); if (ly) ly.onclick = () => SI(o.lyd); if (lp) lp.onclick = () => SI(ps.tekst, null, ps.sprak === "en"); if (vl) vl.onclick = () => { vl.outerHTML = `<p class="lydtekst">${T(o.lydtekst)}</p>`; };
+    const auto = lesNaa() && !ps; if (o.lyd) { if (auto) SI(o.les || o.sp, () => { if (!stoppet && naa && naa.o === o && !laast) SI(o.lyd); }); } else if (auto) SI(o.les || o.sp, valgLest(o, f));
     const fl = felt.querySelector(".svar"); let klar = false;
     const api = { endret: () => { if (!ctrl || laast) return; klar = ctrl.klar(); const b = fot.querySelector(".hoved"); if (b) b.disabled = !klar; }, svar: () => svar(), sjekk: () => { if (ctrl && ctrl.klar() && !laast) svar(); } };
     ctrl = null; const c = TYPER[o.type].bygg(fl, o, api); ctrl = c;

@@ -16,14 +16,16 @@ const andre = (r, l, ikke, k = 3) => r.trekk([...new Set(l)].filter(x => ![].con
 const vindu = (l, n, min = 12, del = .5) => { const b = Math.min(l.length, Math.max(min, Math.ceil(l.length * del))), k = Math.round((n - 1) / 4 * (l.length - b)); return l.slice(k, k + b); };
 
 /* ---------- Godtatte skrivemåter ---------- */
-const KORT = Object.entries({ "it is": "it's", "that is": "that's", "there is": "there's", "I am": "I'm", "they are": "they're", "we are": "we're", "is not": "isn't", "are not": "aren't", "was not": "wasn't", "were not": "weren't", "do not": "don't", "does not": "doesn't", "did not": "didn't", "cannot": "can't", "could not": "couldn't", "should not": "shouldn't", "will not": "won't", "would not": "wouldn't", "have not": "haven't", "has not": "hasn't", "had not": "hadn't" });
+const KORT = Object.entries({ "it is": "it's", "that is": "that's", "there is": "there's", "I am": "I'm", "they are": "they're", "we are": "we're", "is not": "isn't", "are not": "aren't", "was not": "wasn't", "were not": "weren't", "do not": "don't", "does not": "doesn't", "did not": "didn't", "cannot": "can't", "could not": "couldn't", "should not": "shouldn't", "will not": "won't", "would not": "wouldn't", "have not": "haven't", "has not": "hasn't", "had not": "hadn't", "I have": "I've", "we have": "we've", "they have": "they've", "she has been": "she's been", "she has lived": "she's lived", "he has worked": "he's worked", "you are": "you're", "he is": "he's", "she is": "she's", "who is": "who's", "I would": "I'd", "we would": "we'd", "I will": "I'll", "we will": "we'll" });
 const USA = "colour color,favour favor,labour labor,neighbour neighbor,behaviour behavior,centre center,theatre theater,organise organize,organised organized,realise realize,realised realized,recognise recognize,criticise criticize,emphasise emphasize,summarise summarize,analyse analyze,analysed analyzed,defence defense,programme program,travelling traveling,travelled traveled,learnt learned".split(",").map(x => x.split(" "));
 const byttO = (s, a, b) => s.replace(new RegExp("(^|[^A-Za-z'])" + a + "(?![A-Za-z'’])", "gi"), (m, f) => f + (/[A-Z]/.test(m.slice(f.length)[0]) ? stor(b) : b));
-const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0; i < ut.length && ut.length < 40; i++) [...KORT, ...USA].forEach(([a, b]) => [byttO(ut[i], a, b), byttO(ut[i], b, a)].forEach(x => { if (!ut.includes(x)) ut.push(x); })); return ut; };
+const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0; i < ut.length && ut.length < 40; i++) [...KORT, ...USA].forEach(([a, b]) => [byttO(ut[i], a, b), byttO(ut[i], b, a)].forEach(x => { if (!ut.includes(x)) ut.push(x); })); return ut.filter(x => !/\b(she|he) is (been|lived|worked)\b/i.test(x)); }; // she's lived = she has lived
 
 /* ---------- Oppgavene ---------- */
 // Spørsmål med tekst å se på: «Hva gjør forfatteren? ¤ Teksten» gir et ark under spørsmålet
-const lagO = (type, sp, felt, los, { hint, hvis, ...mer } = {}) => { const [s, ark] = String(sp).split(" ¤ "), o = { type, sp: mk(s.trim()), ...felt, losning: steg(los), ...EN, ...mer }; if (ark) o.fig = F.ark(ark.trim().replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { farge: "graa" }); if (hint) o.hint = mk(hint); if (hvis) o.hvis = Object.fromEntries(Object.entries(hvis).map(([k, v]) => [k, mk(v)])); return o; };
+/* Fet skrift inne i teksten på et ark skal stå på linjen (tittelen er også <b>) */
+const arkP = (...a) => F.ark(...a).replace(/<p>[\s\S]*?<\/p>/g, p => p.replace(/<b>/g, '<b style="display:inline;font-size:inherit;margin:0;color:inherit">'));
+const lagO = (type, sp, felt, los, { hint, hvis, ...mer } = {}) => { const [s, ark] = String(sp).split(" ¤ "), o = { type, sp: mk(s.trim()), ...felt, losning: steg(los), ...EN, ...mer }; if (ark) o.fig = arkP(ark.trim().replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { farge: "graa" }); if (hint) o.hint = mk(hint); if (hvis) o.hvis = Object.fromEntries(Object.entries(hvis).map(([k, v]) => [k, mk(v)])); return o; };
 const V = (sp, svar, feil, los, mer = {}) => { const h = {}, f = feil.map(x => { const [a, b] = D(x, "::"); if (b) h[a] = b; return a; }); return lagO("valg", sp, { svar, feil: f }, los, { hvis: { ...h, ...mer.hvis }, ...Object.fromEntries(Object.entries(mer).filter(([k]) => k !== "hvis")) }); };
 const FV = (sp, riktige, feil, los, mer) => lagO("flervalg", sp, { riktige, feil }, los, mer), TE = (sp, svar, los, mer) => lagO("tekst", sp, { svar: godta(svar) }, los, mer), FY = (sp, tekst, los, mer) => lagO("fyll", sp, { tekst: tekst.replace(/¶/g, "\n") }, los, mer);
 const RE = (sp, svar, los, mer) => lagO("rekke", sp, { svar }, los, mer), PA = (sp, par, los, mer) => lagO("par", sp, { par }, los, mer), SO = (sp, kurver, ting, los, mer) => lagO("sorter", sp, { kurver, ting }, los, mer), ME = (sp, felt, los, mer) => lagO("merk", sp, felt, los, mer), BY = (sp, svar, ekstra, los, mer) => lagO("bygg", sp, { svar, ekstra, skille: " " }, los, mer);
@@ -89,16 +91,16 @@ const eksbank = (B, t, { hva = "technique", spm, finn, sort, hint } = {}) => {
     defPar: r => { const l = r.trekk(N, Math.min(5, N.length)); return PA("Match each term with its definition.", l.map(q => [q, B[q]]), l.map(q => `${stor(q)}: ${B[q]}.`)); },
     rask: r => { const x = r.av(X.filter(y => y.e.length < 75)); return { q: en(x.e), svar: x.k, feil: andre(r, N, x.k, Math.min(3, N.length - 1)) }; } };
 };
-/* ---------- Setningsbank ----------  «She [plays|play] chess. | kode»: første i klammen er riktig. regler[kode] = forklaringen */
+/* ---------- Setningsbank ----------  «She [plays|play] chess. | kode | hele setninger som også godtas / en til»: første i klammen er riktig. regler[kode] = forklaringen */
 const feilbank = (t, regler, hint, mer = {}) => {
-  const X = R(t).map(([s, k]) => { if (!regler[k]) throw new Error("Mangler regel " + k + ": " + s); const m = /\[([^\]]+)\]/.exec(s)[1].split("|"); return { s, k, ok: s.replace(/\[[^\]]+\]/, m[0]), feil: m.slice(1), rett: m[0], med: f => s.replace(/\[[^\]]+\]/, f), regel: regler[k] }; }), vis = x => [`~<${x.ok}>`, x.regel];
+  const X = R(t).map(([s, k, og]) => { if (!regler[k]) throw new Error("Mangler regel " + k + ": " + s); const m = /\[([^\]]+)\]/.exec(s)[1].split("|"); const ok = s.replace(/\[[^\]]+\]/, m[0]); return { s, k, ok, godt: [ok, ...D(og || "", " / ")], feil: m.slice(1), rett: m[0], med: f => s.replace(/\[[^\]]+\]/, f), regel: regler[k] }; }), vis = x => [`~<${x.ok}>`, x.regel];
   return { X,
     fyll: (r, n) => { const x = r.av(vindu(X, n)); return FY(mer.sp || "Choose the correct form.", x.s, vis(x), { hint, hvis: Object.fromEntries(x.feil.map(f => [f, x.regel])) }); },
     fyll3: (r, n) => { const v = r.trekk(vindu(X, n), 3); return FY(mer.sp3 || "Choose the correct form in all three sentences.", v.map(x => x.s).join("\n"), v.map(x => `~<${x.ok}> ${x.regel[0] === "~" ? x.regel.slice(1) : `<${x.regel}>`}`), { hint }); },
-    velg: (r, n) => { const x = r.av(vindu(X, n).filter(x => x.feil.length > 1)); return V("Which sentence is correct?", x.ok, x.feil.map(x.med), vis(x), { hint }); },
-    rett: (r, n) => { const x = r.av(vindu(X, n)), f = r.av(x.feil); return { ...TE("There is one mistake in this sentence. Write the sentence correctly.", x.ok, [`~Feilen er <${f}>. Det skal være <${x.rett}>.`, ...vis(x)], { hint }), start: x.med(f), ...(mer.noye ? { noye: true } : {}), ...(mer.noye ? { svar: [x.ok] } : {}) }; },
-    finn: (r, n) => { const x = r.av(vindu(X, n).filter(x => x.feil.some(f => !/[ ,;:]/.test(f)))), f = r.av(x.feil.filter(f => !/[ ,;:]/.test(f))); return ME("One word is wrong. Find it.", { tekst: x.med(`[${f}]`) }, [`~Feilen er <${f}>. Det skal være <${x.rett}>.`, ...vis(x)], { hint }); },
-    flere: (r, n) => { const v = r.trekk(vindu(X, n), 5), k = r.hel(2, 3); return FV("Which sentences are correct?", v.slice(0, k).map(x => x.ok), v.slice(k).map(x => x.med(r.av(x.feil))), v.slice(k).map(x => `~Riktig: <${x.ok}> ${x.regel[0] === "~" ? x.regel.slice(1) : `<${x.regel}>`}`), { hint }); },
+    velg: (r, n) => { const x = r.av(vindu(X, n).filter(x => x.feil.length > 1)); return V(mer.spv || "Which sentence is correct?", x.ok, x.feil.map(x.med), vis(x), { hint }); },
+    rett: (r, n) => { const x = r.av(vindu(X, n)), f = r.av(x.feil); return { ...TE("There is one mistake in this sentence. Write the sentence correctly.", x.godt, [`~Feilen er <${f.trim()}>. Det skal være <${x.rett.trim()}>.`, ...vis(x)], { hint }), start: x.med(f), ...(mer.noye ? { noye: true, svar: x.godt } : {}) }; },
+    finn: (r, n) => { const x = r.av(vindu(X, n).filter(x => !/^an? /.test(x.rett) && x.feil.some(f => !/[ ,;:]/.test(f)))), f = r.av(x.feil.filter(f => !/[ ,;:]/.test(f))); return ME("One word is wrong. Find it.", { tekst: x.med(`[${f}]`) }, [`~Feilen er <${f}>. Det skal være <${x.rett}>.`, ...vis(x)], { hint }); },
+    flere: (r, n) => { const v = r.trekk(vindu(X, n), 5), k = r.hel(2, 3); return FV(mer.spf || "Which sentences are correct?", v.slice(0, k).map(x => x.ok), v.slice(k).map(x => x.med(r.av(x.feil))), v.slice(k).map(x => `~Riktig: <${x.ok}> ${x.regel[0] === "~" ? x.regel.slice(1) : `<${x.regel}>`}`), { hint }); },
     rask: r => { const x = r.av(X.filter(x => x.feil.length > 1 && x.s.length < 90)); return { q: en(x.s.replace(/\[[^\]]+\]/, "____")), svar: x.rett, feil: x.feil.slice(0, 3) }; } };
 };
 // Sett hendelser i rekkefølge: «år | hendelse» (tall eller tekst som sorteres etter tallet først i feltet)
@@ -115,7 +117,7 @@ const linjer = (l, { d = .2, p = .8, s = 17 } = {}) => l.map((x, i) => `<div ${a
 const bokser = (l, { d = .2, p = .6 } = {}) => l.map(([a, b, f = "bla"], i) => `<div ${an("vis", d + i * p, .6)}text-align:left;margin:7px auto;max-width:540px;padding:8px 12px;border-radius:8px;border-left:5px solid ${hx(f)};background:${hx(f)}1c;font-size:15.5px;line-height:1.45"><b>${TT(a)}</b>${b ? "<br>" + TT(b) : ""}</div>`).join("");
 const feilrett = (l, { d = .2, p = .8 } = {}) => l.map(([a, b], i) => `<div ${an("vis", d + i * p)}margin:8px auto;max-width:520px;text-align:left;font-size:16px;font-weight:600;line-height:1.5"><div style="color:var(--rod)">✗ ${T(`{en:${a}}`)}</div><div ${an("inn", d + i * p + .4)}color:var(--gronn)">✓ ${T(`{en:${b}}`)}</div></div>`).join("");
 const spalter = (l, { d = .1, p = .25 } = {}) => { let k = 0; return `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start">${l.map(([t, f, o]) => `<div ${an("inn", d + k++ * p)}flex:1 1 130px;max-width:260px;border:1.5px solid var(--kant);border-radius:8px;overflow:hidden;background:var(--felt);font-size:15px;line-height:1.4;font-weight:500;text-align:left"><b style="display:block;padding:4px 8px;border-bottom:3px solid ${hx(f)}">${TT(t)}</b>${o.map(x => `<span ${an("vis", d + k++ * p)}display:block;padding:3px 8px">${TT(x)}</span>`).join("")}</div>`).join("")}</div>`; };
-const tab = (l, o) => F.tabell(l.map(r => r.map(nb)), o), ark = (t, tittel = "", farge = "bla") => F.ark(t.replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { tittel: tittel && en(tittel), farge }), prat = l => F.chat(l.map(([a, b]) => [a, `{en:${b}}`]));
+const tab = (l, o) => F.tabell(l.map(r => r.map(nb)), o), ark = (t, tittel = "", farge = "bla") => arkP(t.replace(/¶/g, "\n").split(/\n\s*\n/).map(en).join("\n\n"), { tittel: tittel && en(tittel), farge }), prat = l => F.chat(l.map(([a, b]) => [a, `{en:${b}}`]));
 // Tidslinje nedover: [["1066", "tekst"], …]
 const tidsl = (l, { d = .2, p = .5, f = "bla" } = {}) => `<div style="max-width:520px;margin:0 auto;text-align:left;font-size:15.5px;line-height:1.4">${l.map(([a, b], i) => `<div ${an("vis", d + i * p)}display:flex;gap:10px"><b style="flex:0 0 74px;text-align:right">${a}</b><span style="border-left:3px solid ${hx(f)};padding:3px 0 9px 12px">${TT(b)}</span></div>`).join("")}</div>`;
 
@@ -124,7 +126,7 @@ const AKA = ordbank(`
 analyse | study something in detail in order to understand it | analysere | The students had to [analyse|advertise|abandon] the poem line by line.
 evidence | facts or signs that show that something is true | bevis, belegg | There is strong [evidence|audience|absence] that sleep improves memory.
 source | the place or text that information comes from | kilde | The article does not name a single [source|sauce|course] for its figures.
-define | explain exactly what a word or an idea means | definere | Before we discuss poverty, we need to [define|refine|defend] the term.
+define | explain exactly what a word or an idea means | definere | Before we discuss poverty, we need to [define|design|depart] the term.
 compare | look at two things to see what is similar or different | sammenligne | The report [compares|competes|complains] living costs in five cities.
 conclude | decide something after looking at all the information | konkludere | The researchers [conclude|include|exclude] that the method is safe.
 require | need something, or make it necessary | kreve | Critical reading [requires|acquires|inquires] time and patience.
@@ -132,14 +134,14 @@ benefit | a good or helpful effect | fordel, nytte | One [benefit|deficit|victim
 factor | one of several things that affect a result | faktor | Income is only one [factor|fraction|feature film] that influences health.
 approach | a way of dealing with a problem or a task | tilnærming | The teacher tried a different [approach|appeal|approval] to grammar.
 current | happening or existing now | nåværende, aktuell | The [current|actual|ancient] system was introduced in 2020 and is still in use.
-previous | happening or existing before this one | tidligere, forrige | The [previous|precious|following] chapter explained the background.
+previous | happening or existing before this one | tidligere, forrige | The [previous|precious|obvious] chapter explained the background.
 impact | a strong effect on something or someone | innvirkning | Social media has had a huge [impact|import|impulse] on politics.
 issue | an important topic or problem that people discuss | sak, problem | Housing is a difficult [issue|tissue|image] in most large cities.
 assume | think that something is true without having proof | anta, gå ut fra | We cannot [assume|resume|consume] that everyone has access to the internet.
 estimate | make a careful guess about a number or an amount | anslå | Experts [estimate|hesitate|imitate] that the project will take ten years.
 significant | large or important enough to be noticed | betydelig | There was a [significant|silent|signed] difference between the two groups.
 relevant | closely connected to the subject you are dealing with | relevant | Leave out details that are not [relevant|reluctant|resident] to your question.
-establish | show that something is a fact, or start something that will last | fastslå, etablere | The study was the first to [establish|publish|polish] a link between the two.
+establish | show that something is a fact, or start something that will last | fastslå, etablere | The study was the first to [establish|astonish|polish] a link between the two.
 indicate | show or suggest that something is likely | tyde på, vise | The figures [indicate|dedicate|imitate] that fewer teenagers smoke today.
 consequence | a result of something that has happened | konsekvens | Every choice in the novel has a [consequence|conference|convenience].
 maintain | keep something going, or go on saying that it is true | opprettholde, hevde | Critics [maintain|obtain|contain] that the law is unfair.
@@ -149,10 +151,10 @@ perspective | a particular way of seeing or thinking about something | perspekti
 attitude | the way you think and feel about something | holdning | Her [attitude|altitude|aptitude] to school changed when she got a new teacher.
 interpret | explain what you think something means | tolke | Readers may [interpret|interrupt|interfere] the ending in several ways.
 contrast | a clear difference between two things | kontrast | There is a sharp [contrast|contract|contact] between the first and the last scene.
-crucial | extremely important, because everything else depends on it | avgjørende | The first few minutes after an accident are [crucial|cruel|casual].
-controversial | causing a lot of public disagreement | omstridt | The [controversial|conventional|conversational] plan was debated for months.
+crucial | extremely important, because everything else depends on it | avgjørende | The first few minutes after an accident are [crucial|circular|casual].
+controversial | causing a lot of public disagreement | omstridt | The plan was so [controversial|conventional|conversational] that it was debated for months.
 imply | suggest something without saying it directly | antyde, innebære | The headline seems to [imply|supply|comply] that the minister lied.
-emphasise | give special importance to something | understreke, legge vekt på | The speaker used repetition to [emphasise|apologise|memorise] her main point.
+emphasise | give special importance to something | understreke, legge vekt på | The speaker used repetition to [emphasise|apologise|modernise] her main point.
 acknowledge | accept or admit that something is true | erkjenne, anerkjenne | A good essay will [acknowledge|accomplish|accumulate] the other side of the debate.
 sufficient | as much as is needed | tilstrekkelig | The court did not find [sufficient|efficient|superficial] proof.
 prevalent | common in a particular place or at a particular time | utbredt | The attitude was [prevalent|prepared|equivalent] in Britain in the 1950s.
@@ -162,13 +164,13 @@ comprehensive | including everything, or nearly everything, that is needed | omf
 ambiguous | possible to understand in more than one way | tvetydig | The last line is [ambiguous|ambitious|anonymous], so readers still argue about it.
 undermine | make something gradually weaker | undergrave | Spelling mistakes can [undermine|underline|undertake] your credibility.
 coherent | clear, logical and well connected | sammenhengende | The essay is [coherent|coincident|inherent]: every paragraph supports the thesis.
-advocate | publicly support a plan or an idea | gå inn for, tale for | Several doctors [advocate|allocate|navigate] shorter shifts at the hospital.
-scrutinise | examine something very carefully | granske | Journalists should [scrutinise|sympathise|summarise] claims made by politicians.
+advocate | publicly support a plan or an idea | gå inn for, tale for | Several doctors [advocate|educate|navigate] shorter shifts at the hospital.
+scrutinise | examine something very carefully | granske | Journalists should [scrutinise|sympathise|socialise] claims made by politicians.
 inherent | existing as a natural and permanent part of something | iboende | Risk is an [inherent|inherited|incoherent] part of mountain climbing.
 albeit | although | om enn, skjønt | It was a useful, [albeit|unless|despite] expensive, experiment.
-nuance | a very small difference in meaning, sound or colour | nyanse | The translation loses some of the [nuance|nuisance|novelty] of the original.
+nuance | a very small difference in meaning, sound or colour | nyanse | The translation loses some of the [nuance|nuisance|nutrition] of the original.
 plausible | seeming likely to be true | sannsynlig, troverdig | It is a [plausible|playable|disposable] explanation, but there is no proof yet.
-elicit | make someone react or answer | fremkalle, lokke fram | The photograph was chosen to [elicit|elect|omit] sympathy.
+elicit | draw out a reaction or an answer from someone | fremkalle, lokke fram | The photograph was chosen to [elicit|elect|omit] sympathy.
 `);
 ferd({
   id: "e11-akademisk", kap: "Words", navn: "Academic vocabulary", ikon: "Aa", om: "Ordene du trenger når du skriver og leser fagtekster på engelsk.", rask: AKA.rask,
@@ -181,7 +183,7 @@ ferd({
   ]
 }, [[AKA.defOrd, "123"], [AKA.ordDef, "1234"], [AKA.hull], [AKA.hull3, "345"], [AKA.par, "2345"], [AKA.noPar, "12"], [AKA.skriv, "345"]], `
 12P Match each verb with what you do when you use it. | define = explain what a term means ; compare = look for similarities and differences ; conclude = say what the evidence adds up to ; estimate = give a careful guess || These four verbs often appear in exam tasks. Read the verb first, and you know what to do.
-23F Which words can replace "shows" in "The graph shows that sales fell"? | indicates ; suggests ; demonstrates | implies to ; emphasises on ; assumes || «Assume» betyr å gå ut fra. En graf går ikke ut fra noe. "Imply" and "emphasise" take no preposition.
+23F Which words can replace "shows" in "The graph shows that sales fell"? | indicates ; suggests ; demonstrates | implies to ; emphasises on ; assumes || "Assume" means to take something for granted, and a graph cannot do that. "Imply" and "emphasise" take no preposition.
 34? Which verb makes the weakest claim? ¤ The results ____ that the method works. | suggest | prove | establish | confirm || "Suggest" leaves room for doubt. The other three say that the matter is settled.
 45R Put the verbs in order, from the most careful to the most certain. | may suggest / indicates / shows clearly / proves || Researchers rarely write "proves". They choose a verb that matches how strong the evidence is.
 45? "The author maintains that the reform failed." What does the verb tell us? | The author claims this, but others may disagree. | The author has proved this beyond any doubt. | The author used to believe this, but has changed. | The author is quoting somebody else. || "Maintain" here means to go on saying that something is true. It creates distance between you and the claim.
@@ -206,8 +208,8 @@ put off | postpone | They decided to [postpone] the match.
 a lot of | numerous | The town has [numerous] historic buildings.
 show | demonstrate | The figures [demonstrate] a clear pattern.
 think about | consider | The committee will [consider] your application.
-give | provide | The school will [provide] all the equipment.
-let | permit | The rules do not [permit] photography.
+give | provide | The guide will [provide] more information at the meeting.
+allow | permit | The rules do not [permit] photography.
 go up | increase | Prices are expected to [increase] next year.
 go down | decrease | The number of accidents continued to [decrease].
 deal with | address | The report fails to [address] the main issue.
@@ -227,7 +229,11 @@ try | attempt | The author will [attempt] to explain the paradox.
 keep | retain | Employees may [retain] their uniforms.
 tell | inform | We regret to [inform] you that the position has been filled.
 live | reside | Applicants must [reside] in the United Kingdom.
-`).map(([u, f, s]) => ({ u, f, s: s.replace(/\[[^\]]+\]/, "____"), hel: s.replace(/[[\]]/g, "") }));
+`).map(([u, f, s]) => ({ u, f, s: s.replace(/\[[^\]]+\]/, "____"), hel: s.replace(/[[\]]/g, ""), ledig: s.replace(/\[[^\]]+\]/, u) }));
+// Andre formelle ord i listen som også kunne ha passet i setningen, og andre riktige svar når ordet skal skrives
+const REGLIK = { get: ["purchase", "provide", "request"], "find out": ["establish", "investigate"], "talk about": ["address", "raise", "consider"], "bring up": ["discuss", "address", "consider"], "look into": ["consider", "discuss", "address"], show: ["establish", "observe", "provide"], "go up": ["raise"], "ask for": ["require", "obtain"], need: ["request"], allow: ["tolerate"], "put up with": ["permit"], "deal with": ["discuss", "investigate", "consider", "raise", "tolerate"], "point out": ["demonstrate", "raise"], "leave out": ["eliminate", "reject"], "get rid of": ["reject", "omit"], start: ["establish"], "think about": ["discuss", "investigate"], "set up": ["commence"], buy: ["obtain", "request"] };
+const REGOG = { "find out": ["determine"], show: ["display", "depict"], "go down": ["decline", "diminish"], help: ["aid"], "say no to": ["refuse"], buy: ["procure"], "get rid of": ["eradicate"], end: ["close"], "think about": ["contemplate"] };
+const regFeil = (r, x) => andre(r, REG.map(y => y.f), [x.f, ...(REGLIK[x.u] || []), ...(REGOG[x.u] || [])]);
 const regBank = eksbank({ formal: "careful, impersonal language for people you do not know, or for serious subjects", neutral: "ordinary language that fits almost anywhere", informal: "relaxed, spoken language for friends and people you know well" }, `
 Hey, what's up? | informal | "What's up" is spoken language between friends
 I am writing to apply for the position of shop assistant. | formal | it is a fixed opening in a letter of application
@@ -255,7 +261,7 @@ No worries, I'll sort it out tomorrow. | informal | "no worries" and "sort it ou
 Dinner is served at seven, and children are welcome. | neutral | friendly, but not slang
 `, { hva: "register", spm: "Which register is this?", finn: "Which sentence is #?", sort: "Sort the sentences by register.", hint: "Who could have written this, and to whom?" });
 ferd({
-  id: "e11-register", kap: "Words", navn: "Formal and informal", ikon: "Sir", om: "Velg ord som passer til mottakeren og situasjonen.", rask: r => { const x = r.av(REG); return { q: en(`more formal: ${x.u}`), svar: x.f, feil: andre(r, REG.map(y => y.f), x.f) }; },
+  id: "e11-register", kap: "Words", navn: "Formal and informal", ikon: "Sir", om: "Velg ord som passer til mottakeren og situasjonen.", rask: r => { const x = r.av(REG); return { q: en(`more formal: ${x.u}`), svar: x.f, feil: regFeil(r, x) }; },
   hint: "Who is speaking, and to whom?",
   forklar: () => [
     { t: "**Register** er hvor formelt språket er. Det bestemmes av tre ting: **hvem** du skriver til, **hvorfor** du skriver, og **hvor** teksten skal stå.", f: spalter([["Formelt", "bla", ["søknad", "essay", "klage", "e-post til rektor"]], ["Nøytralt", "gronn", ["nyheter", "oppskrift", "informasjon"]], ["Uformelt", "oransje", ["melding til en venn", "kommentarfelt", "dagbok"]]]) },
@@ -264,9 +270,9 @@ ferd({
     { t: "Vanlig feil: å **blande** nivåene. Én slangsetning i en søknad blir lagt merke til, og en stiv setning i en melding til en venn virker kald eller ironisk.", f: ark("Dear Ms Osei,¶¶I am writing to apply for the summer job at your café. I'm super stoked about coffee and stuff.¶¶Yours sincerely,¶Ida Berg", "Hva skurrer?") }
   ]
 }, [
-  [(r, n) => { const x = r.av(vindu(REG, n, 14)), l = andre(r, REG.map(y => y.f), x.f); return V(`Which formal word can replace "${x.u}"?`, x.f, l, `"${stor(x.u)}" is informal or everyday language. "${stor(x.f)}" is more formal: ${x.hel}`, { hint: `Try each word in the sentence: ${x.s}` }); }, "123"],
+  [(r, n) => { const x = r.av(vindu(REG, n, 14)), l = regFeil(r, x); return V(`Which more formal word can replace "${x.u}" here? ¤ ${x.ledig}`, x.f, l, `"${stor(x.u)}" is everyday language. "${stor(x.f)}" is more formal: ${x.hel}`, { hint: `Try each word in the sentence: ${x.s}` }); }, "123"],
   [(r, n) => { const v = r.trekk(vindu(REG, n, 14), 5); return PA("Match the everyday word with the formal one.", v.map(x => [x.u, x.f]), v.map(x => `${x.u} → ${x.f}`).join("¶")); }],
-  [(r, n) => { const x = r.av(vindu(REG, n, 14)); return TE(`Write a more formal word for "${x.u}". It begins with "${x.f[0]}".¶¶${x.s}`, x.f, `${stor(x.u)} → ${x.f}. ${x.hel}`, { hint: `The word has ${x.f.replace(/ .*/, "").length} letters. The ${x.f.includes(" ") ? "first word" : "last letter"} is "${x.f.includes(" ") ? x.f.split(" ")[0] : x.f.slice(-1)}".` }); }, "345"],
+  [(r, n) => { const x = r.av(vindu(REG, n, 14)); return TE(`Write a more formal word for "${x.u}". It begins with "${x.f[0]}".¶¶${x.s}`, [x.f, ...(REGOG[x.u] || [])], `${stor(x.u)} → ${x.f}. ${x.hel}`, { hint: x.f.includes(" ") ? `The answer is two words. The first has ${x.f.split(" ")[0].length} letters, and the second is "${x.f.split(" ")[1]}".` : `The word has ${x.f.length} letters. The last letter is "${x.f.slice(-1)}".` }); }, "345"],
   [regBank.hvilken, "123"], [regBank.sorter, "1234"], [regBank.alle, "234"]
 ], `
 12? You are writing to a company you have never contacted before. Which opening is best? | Dear Sir or Madam, | Hi guys! | Hello there, my friend, | To you who reads this, || Use "Dear Sir or Madam" when you do not know the name. If you know it, use the name: "Dear Ms Osei".
@@ -283,7 +289,7 @@ ferd({
 /* ---------- Idiomer og faste forbindelser ---------- */
 const IDI = ordbank(`
 once in a blue moon | very rarely | svært sjelden | We only eat out [once in a blue moon|on the spot|around the clock], maybe twice a year.
-break the ice | make people feel more relaxed when they first meet | få i gang samtalen | He told a joke to [break the ice|cut corners|miss the boat].
+break the ice | make people feel more relaxed when they first meet | bryte isen | He told a joke to [break the ice|cut corners|miss the boat].
 under the weather | slightly ill | ikke helt i form | I'm a bit [under the weather|over the moon|out of the blue], so I'll stay in bed today.
 hit the nail on the head | say exactly the right thing | treffe spikeren på hodet | You [hit the nail on the head|hit the road|lost your head] when you said the plan is too expensive.
 cost an arm and a leg | be very expensive | koste skjorta | A flat in central London can [cost an arm and a leg|pull your leg|give you a hand].
@@ -291,9 +297,9 @@ the last straw | the final small thing that makes a situation impossible to acce
 in the long run | over a long period of time, in the end | i det lange løp | Good habits pay off [in the long run|in the first place|in no time].
 see eye to eye | agree completely | være helt enige | My sister and I don't always [see eye to eye|turn a blind eye|catch the eye] about politics.
 a blessing in disguise | something that seems bad but turns out to be good | hell i uhell | Losing that job was [a blessing in disguise|the last straw|a slippery slope], because I found a better one.
-turn a blind eye | pretend not to notice something wrong | se gjennom fingrene med | The coach chose to [turn a blind eye|see eye to eye|keep an eye out] when players came late.
+turn a blind eye | pretend not to notice something wrong | se gjennom fingrene med | The coach chose to [turn a blind eye|see eye to eye|make ends meet] when players came late.
 the elephant in the room | an obvious problem that nobody wants to mention | det alle vet, men ingen snakker om | Money was [the elephant in the room|the icing on the cake|the lion's share] during the whole dinner.
-bite the bullet | do something unpleasant that you cannot avoid | bite i det sure eplet | I finally had to [bite the bullet|spill the beans|beat about the bush] and call the dentist.
+bite the bullet | do something unpleasant that you cannot avoid | bite i det sure eplet | I finally had to [bite the bullet|sit on the fence|beat about the bush] and call the dentist.
 beat about the bush | avoid saying what you really mean | gå som katten rundt grøten | Don't [beat about the bush|bite the bullet|break the ice]. Tell me what happened.
 the tip of the iceberg | a small visible part of a much larger problem | toppen av isfjellet | The cases we hear about are only [the tip of the iceberg|the last straw|the elephant in the room].
 play devil's advocate | argue against something just to test the idea | være djevelens advokat | Let me [play devil's advocate|jump on the bandwagon|sit on the fence]: what if nobody comes?
@@ -301,39 +307,39 @@ jump on the bandwagon | join something because it is popular | henge seg på | M
 sit on the fence | avoid choosing a side | sitte på gjerdet | You can't [sit on the fence|break the ice|hit the road] for ever. Do you support the plan or not?
 a double-edged sword | something with both good and bad effects | et tveegget sverd | Fame is [a double-edged sword|a piece of cake|a safe bet]: people admire you, but you lose your privacy.
 cut corners | do something quickly and badly to save time or money | ta snarveier | The builders [cut corners|cut to the chase|make ends meet], and now the roof leaks.
-make ends meet | have just enough money to live on | få endene til å møtes | With two children and one salary, it is hard to [make ends meet|cut corners|break even].
+make ends meet | have just enough money to live on | få endene til å møtes | With two children and one salary, it is hard to [make ends meet|sit on the fence|break the ice].
 go back to the drawing board | start planning again because the first plan failed | begynne på nytt | The design was rejected, so we had to [go back to the drawing board|jump on the bandwagon|turn a blind eye].
 take something with a pinch of salt | not believe something completely | ta noe med en klype salt | You should [take it with a pinch of salt|cut it to the chase|sit it on the fence]: he always exaggerates.
 the lion's share | the largest part of something | brorparten | The two biggest companies took [the lion's share|the last straw|the tip of the iceberg] of the profit.
 add insult to injury | make a bad situation even worse | gjøre vondt verre | The train was cancelled and, to [add insult to injury|make ends meet|see eye to eye], it started to rain.
 `, "expression");
 const KOLL = feilbank(`
-You should [make|do|take] a decision before Friday. | make
+You should [make|do|meet] a decision before Friday. | make
 Can you [do|make|take] me a favour? | do
 We need to [take|make|do] action now. | take
 I [made|did|took] a mistake in the second paragraph. | make
-Have you [done|made|taken] your homework? | do
+Have you [done|made|worked] your homework? | do
 They are [doing|making|taking] research on migration. | do
 The film [makes|does|takes] fun of politicians. | make
 It [takes|uses|goes] two hours to get there by train. | ta
 We [took|made|did] a photo of the building. | take
-Please [pay|give|take] attention to the first line. | attention
-The rain was so [heavy|strong|big] that we stayed inside. | heavy
-There was a [strong|heavy|hard] wind from the north. | heavy
+Please [pay|make|take] attention to the first line. | attention
+We stayed inside because of the [heavy|big|high] rain. | heavy | We stayed inside because of the pouring rain.
+There was a [strong|big|thick] wind from the north. | heavy
 She [has|does|makes] a great influence on her readers. | have
-The company [made|earned up|did] a profit of two million. | make
+The company [made|earned up|did] a profit of two million. | make | The company earned a profit of two million. / The company turned a profit of two million.
 He is a [heavy|strong|hard] smoker, and it affects his health. | heavy
-The story [raises|lifts|puts] an important question. | raise
-They finally [reached|came|found] an agreement. | reach
-The government [imposed|did|laid] a ban on plastic bags. | reach
-The novel [caught|catched|took] my attention from the first page. | attention
-The report [drew|pulled|dragged] attention to the problem. | attention
-The two sides failed to [reach|come|do] a compromise. | reach
-It is [highly|heavily|strongly] unlikely that they will win. | adv
-I [strongly|highly|heavily] disagree with the author. | adv
-The country [relies heavily|relies highly|relies hardly] on oil exports. | adv
-I am [fully|highly|heavily] aware of the risks. | adv
-The two cases are [closely|nearly|strongly] related. | adv
+The story [raises|lifts|rises] an important question. | raise | The story asks an important question. / The story poses an important question.
+They finally [reached|touched|arrived] an agreement. | reach | They finally arrived at an agreement. / They finally came to an agreement. / They finally made an agreement.
+The government [imposed|did|laid] a ban on plastic bags. | reach | The government introduced a ban on plastic bags. / The government placed a ban on plastic bags. / The government put a ban on plastic bags.
+The novel [caught|catched|took] my attention from the first page. | attention | The novel got my attention from the first page. / The novel grabbed my attention from the first page. / The novel had my attention from the first page. / The novel held my attention from the first page. / The novel captured my attention from the first page.
+The report [drew|pulled|dragged] attention to the problem. | attention | The report called attention to the problem. / The report brought attention to the problem.
+The two sides failed to [reach|touch|do] a compromise. | reach | The two sides failed to come to a compromise. / The two sides failed to make a compromise. / The two sides failed to find a compromise.
+It is [highly|heavily|strongly] unlikely that they will win. | adv | It is very unlikely that they will win. / It is extremely unlikely that they will win.
+I [strongly|highly|heavily] disagree with the author. | adv | I completely disagree with the author. / I totally disagree with the author.
+The country [relies heavily|relies highly|relies hardly] on oil exports. | adv | The country heavily relies on oil exports. / The country relies strongly on oil exports.
+I am [fully|heavily|bitterly] aware of the risks. | adv | I am well aware of the risks. / I am very aware of the risks. / I am highly aware of the risks. / I am completely aware of the risks.
+The two cases are [closely|nearby|steeply] related. | adv | The two cases are strongly related.
 `, { make: "We make something that was not there before: make a decision, a mistake, a profit, fun of someone.", do: "We do tasks and activities: do homework, research, someone a favour.", take: "Fixed combinations with take: take action, a photo, a seat, notes.", ta: "«Det tar to timer» is \"It takes two hours\" in English.", attention: "Attention has its own verbs: pay attention to, catch someone's attention, draw attention to.", heavy: "Rain, traffic and smokers are heavy. Wind, coffee and arguments are strong.", have: "You have an influence, an impact or an effect on something.", raise: "Questions, doubts and concerns are raised.", reach: "We reach an agreement or a compromise. A government imposes a ban or a tax.", adv: "Some adverbs and adjectives belong together: highly unlikely, strongly disagree, rely heavily on, fully aware, closely related." }, "Say the whole phrase to yourself. Which verb or adverb have you heard before?", { sp: "Choose the word that belongs in the phrase.", sp3: "Choose the word that belongs in each phrase." });
 ferd({
   id: "e11-uttrykk", kap: "Words", navn: "Idioms and collocations", ikon: "“…”", om: "Faste uttrykk, og ord som hører sammen.", rask: (r, n) => r.sjanse(.5) ? IDI.rask(r) : KOLL.rask(r),
@@ -346,14 +352,14 @@ ferd({
 }, [[IDI.hull, "1234"], [IDI.ordDef, "123"], [IDI.defOrd, "234"], [IDI.par, "2345"], [IDI.noPar, "345"], [KOLL.fyll, "12345"], [KOLL.fyll3, "345"], [KOLL.rett, "45"], [KOLL.flere, "345"]], `
 12? What does the speaker mean? ¤ I'm all ears. | I am listening carefully. | I cannot hear you. | I have big ears. | I am bored. || "I'm all ears" means that you are very interested in hearing something.
 23K Which verb goes with these nouns? | make: a mistake ; an effort ; a decision | do: research ; homework ; the dishes || You make something new. You do a task or an activity.
-34K Which verb goes with these nouns? | take: action ; notes ; a break | have: an impact ; a conversation ; an argument || Learn the verb and the noun as one unit.
-45K Which adjective goes with these nouns? | heavy: traffic ; rain ; losses | strong: coffee ; wind ; evidence || There is no rule behind this. You learn it by reading and listening.
-45? Which sentence uses the idiom correctly? | He always exaggerates, so I took the story with a pinch of salt. | The soup was boring, so I took it with a pinch of salt. | I trust her, so I took the news with a pinch of salt. | He took the medicine with a pinch of salt because he was ill. || The idiom means that you do not quite believe something.
+34K Which verb goes with these nouns? | take: action ; notes ; a photo | have: an impact ; a conversation ; an argument || Learn the verb and the noun as one unit.
+45K Which adjective goes with these nouns? | heavy: traffic ; rain ; losses | strong: coffee ; opinions ; evidence || There is no rule behind this. You learn it by reading and listening.
+45? Which sentence uses the idiom correctly? | He always exaggerates, so I took the story with a pinch of salt. | The soup was boring, so I took it with a pinch of salt. | I trust her, so I took the news with a pinch of salt. | He took the medicine with a pinch of salt, because he was ill. || The idiom means that you do not quite believe something.
 5? An essay ends: "At the end of the day, we must think outside the box and hit the ground running." What is the best advice? | Say what should actually be done, in plain words. | Add one more idiom to make it livelier. | Replace the idioms with longer ones. | Put the idioms in quotation marks. || Worn-out phrases fill space without saying anything. A reader wants to know who should do what.
 `);
 /* ---------- Falske venner og direkte oversettelse ---------- */
 const FV11 = R(`
-actual | faktisk, virkelig | aktuell | current, relevant | The film is fiction, but it is based on [actual|current] events from 1912.
+actual | virkelig, reell | aktuell | current, relevant | The film is fiction, but it is based on [actual|current] events from 1912.
 eventually | til slutt | eventuelt | possibly, or | We waited for hours, and [eventually|possibly] the doctor came.
 fabric | stoff, tøy | fabrikk | factory | The dress is made of a light [fabric|factory].
 gymnasium | gymsal | gymnas | upper secondary school | After three years of [upper secondary school|gymnasium] she applied to university.
@@ -364,15 +370,15 @@ chef | kokk | sjef | boss, manager | My [boss|chef] at the bank gave me the day 
 fast | rask | fast | permanent, fixed | She finally got a [permanent|fast] job at the hospital.
 rent | leie | rente | interest | The bank has raised the [interest|rent] rate on loans.
 offer | tilbud | offer | victim | The [victim|offer] of the robbery was not hurt.
-actually | faktisk | aktuelt | relevant at the moment | He looks strict, but he is [actually|currently] very kind.
-announce | kunngjøre | annonsere | advertise | The company will [advertise|announce] the job in the newspaper and online.
+actually | faktisk, egentlig | aktuelt | relevant at the moment | He looks strict, but he is [actually|currently] very kind.
+announce | kunngjøre | annonsere | advertise | If you want to sell your bike, you should [advertise|announce] it online.
 critic | kritiker | kritikk | criticism | The film was met with harsh [criticism|critic].
 genial | vennlig, elskverdig | genial | brilliant | It was a [brilliant|genial] idea that solved everything at once.
 physician | lege | fysiker | physicist | The [physicist|physician] explained how black holes are formed.
 prescription | resept | forskrift | regulation | You need a [prescription|recipe] to buy this medicine.
 recipe | oppskrift | resept | prescription | This is my grandmother's [recipe|receipt] for fish soup.
 receipt | kvittering | resept | prescription | Keep the [receipt|recipe] in case you want to return the jacket.
-delicate | skjør, ømtålig | delikat | delicious | The glass is so [delicate|delicious] that you should wash it by hand.
+delicate | skjør, ømtålig | delikat (om mat) | delicious | The glass is so [delicate|delicious] that you should wash it by hand.
 formula | formel | formular | form | Please fill in the [form|formula] and sign it.
 effective | virkningsfull | effektiv (rask) | efficient | A new, more [efficient|effectful] machine does the job in half the time.
 undertaker | begravelsesagent | entreprenør | contractor | The [undertaker|contractor] helped the family plan the funeral.
@@ -384,21 +390,23 @@ overtake | kjøre forbi | overta | take over | His daughter will [take over|over
 meaning | betydning | mening (synspunkt) | opinion | In my [opinion|meaning], the ending is too sentimental.
 billion | milliard | billion | trillion | «Én billion» is one [trillion|billion] in English.
 `).map(([e, no, nf, rett, s]) => ({ e, no, nf, rett, s }));
+// <actual> og <actually> betyr nesten det samme på norsk, så de står aldri mot hverandre
+const fvFeil = (r, x, k) => andre(r, FV11.filter(y => !(/^actual/.test(x.e) && /^actual/.test(y.e))).map(y => y.no), [x.no, x.nf], k);
 const direkte = feilbank(`
 [There are|It is|They are] many tourists in the city in summer. | there
 [There is|It is] a letter for you on the table. | there
 I look forward to [seeing|see] you. | ing
 We [had fun|had it fun|had it funny] at the concert. | gøy
-How [do you say|says one|do one say] this in English? | man
-She [has lived|lives|is living] here since 2015. | perf
+How [do you say|says one|do one say] this in English? | man | How does one say this in English? / How do we say this in English? / How do I say this in English?
+She [has lived|lives|is living] here since 2015. | perf | She has been living here since 2015.
 I [went|have gone|have been] to Scotland last summer. | past
-He is good [at|in|to] languages. | prep
+He is good [at|to|for] languages. | prep | He is good with languages.
 I am interested [in|for|of] history. | prep
 We were married [for|in] twenty years. | for
 It [depends on|comes on|depends of] the weather. | prep
 Can I [borrow|lend|loan] your pen, please? | borrow
-She taught me [to|how] swim. | tobare
-I would like to [learn|teach] more about Ireland. | lære
+She taught me [to|how] swim. | tobare | She taught me how to swim.
+I am a beginner, so I want to [learn|teach] the rules first. | lære
 Our teacher [taught|learned] us about the Civil War. | lære
 Yesterday [I met|met I] an old friend. | v2
 Only then [did he understand|he understood|understood he] the problem. | inv
@@ -408,36 +416,36 @@ He asked me what [I was|was I] doing. | spmbi
 Do you know where [the station is|is the station]? | spmbi
 I [remember|remember me] that day well. | refl
 She [feels|feels herself] tired after work. | refl
-We must hurry [up|us]. | refl
+We must hurry [up|us]. | refl | We must hurry. / We have to hurry. / We have to hurry up.
 The news [is|are] good today. | utell
-She gave me [some good advice|a good advice|many good advices]. | utell
-I need [some information|an information|some informations] about the course. | utell
+She gave me [some good advice|a good advice|many good advices]. | utell | She gave me good advice. / She gave me a good piece of advice. / She gave me a piece of good advice. / She gave me a lot of good advice. / She gave me lots of good advice.
+I need [some information|an information|some informations] about the course. | utell | I need information about the course. / I need a piece of information about the course.
 He has [long hair|a long hair|long hairs]. | utell
 The police [are|is] looking for two witnesses. | politi
-Most [people think|people thinks|humans think] it is unfair. | politi
+Most [people think|people thinks|of people think] it is unfair. | politi
 [The children's|The childrens'|The childrens] toys were everywhere. | gen
 `, {
-  there: "«Det er» + noe som finnes = \"there is / there are\". \"It is\" is used about something we already know, or about time and weather.", ing: "After \"look forward to\" the verb has -ing, because \"to\" is a preposition here.", gøy: "«Ha det gøy» = \"have fun\". English has no \"it\" here.", man: "«Man» is \"you\", \"people\" or \"we\" in everyday English. \"One\" is very formal.", perf: "Something that started in the past and is still true needs the present perfect: \"has lived … since\".", past: "A finished time (last summer, in 2015, yesterday) needs the simple past.", prep: "The preposition belongs to the word before it: good at, interested in, depend on.", for: "\"For\" tells how long. «I tjue år» = \"for twenty years\".", borrow: "You borrow something from someone. You lend something to someone.", tobare: "\"Teach someone to do something\" or \"teach someone how to do something\". \"How\" alone is not enough.", lære: "The student learns. The teacher teaches.", v2: "In English the subject comes before the verb, also when the sentence begins with something else.", inv: "After \"only then\", \"never\" and \"not only\" English does turn the words around: did he understand.", spmbi: "In an indirect question the order is subject + verb, as in an ordinary sentence.", refl: "Many Norwegian verbs with «seg» have no reflexive pronoun in English: remember, feel, hurry.", utell: "News, advice, information and hair are uncountable: no \"a\", no plural -s. Use \"some\" or \"a piece of\". They take a singular verb.", politi: "\"Police\" and \"people\" are plural in English: the police are, people think.", gen: "Plural words that do not end in -s get 's: the children's, the men's, people's."
+  there: "«Det er» + something that exists = \"there is / there are\". \"It is\" is used about something we already know, or about time and weather.", ing: "After \"look forward to\" the verb has -ing, because \"to\" is a preposition here.", gøy: "«Ha det gøy» = \"have fun\". English has no \"it\" here.", man: "«Man» is \"you\", \"people\" or \"we\" in everyday English. \"One\" is very formal.", perf: "Something that started in the past and is still true needs the present perfect: \"has lived … since\".", past: "A finished time (last summer, in 2015, yesterday) needs the simple past.", prep: "Learn the preposition together with the word: good at, interested in, depend on.", for: "\"For\" tells how long. «I tjue år» = \"for twenty years\".", borrow: "You borrow something from someone. You lend something to someone.", tobare: "\"Teach someone to do something\" or \"teach someone how to do something\". \"How\" alone is not enough.", lære: "The student learns. The teacher teaches.", v2: "In English the subject comes before the verb, also when the sentence begins with something else.", inv: "After \"only then\", \"never\" and \"not only\" English does turn the words around: did he understand.", spmbi: "In an indirect question the order is subject + verb, as in an ordinary sentence.", refl: "Many Norwegian verbs with «seg» have no reflexive pronoun in English: remember, feel, hurry.", utell: "News, advice, information and hair are uncountable: no \"a\", no plural -s. Use \"some\" or \"a piece of\". They take a singular verb.", politi: "\"Police\" and \"people\" are plural in English: the police are, people think.", gen: "Plural words that do not end in -s get 's: the children's, the men's, people's."
 }, "~Ikke oversett ord for ord. Hvordan sier man hele uttrykket på engelsk?");
 ferd({
-  id: "e11-venner", kap: "Words", navn: "False friends", ikon: "≠", om: "Norsk og engelsk side om side: ord og setninger som lurer deg.", rask: r => { const x = r.av(FV11); return { q: `{en:${x.e}}`, svar: x.no, feil: [x.nf, ...andre(r, FV11.map(y => y.no), [x.no, x.nf], 2)] }; },
+  id: "e11-venner", kap: "Words", navn: "Words that fool Norwegians", ikon: "≠", om: "Norsk og engelsk side om side: ord og setninger som lurer deg.", rask: r => { const x = r.av(FV11); return { q: `{en:${x.e}}`, svar: x.no, feil: [x.nf, ...fvFeil(r, x, 2)] }; },
   forklar: () => [
-    { t: "Engelsk og norsk er i slekt. Derfor kan du gjette riktig ofte: <house>, <winter>, <begin>. Men noen ord ser like ut og betyr noe helt annet. Det er **falske venner**.", f: tab([["Engelsk", "betyr", "ikke"], ["<eventually>", "til slutt", "eventuelt"], ["<actual>", "faktisk", "aktuell"], ["<chef>", "kokk", "sjef"], ["<sensible>", "fornuftig", "sensibel"]]) },
+    { t: "Engelsk og norsk er i slekt. Derfor kan du gjette riktig ofte: <house>, <winter>, <begin>. Men noen ord ser like ut og betyr noe helt annet. Det er **falske venner**.", f: tab([["Engelsk", "betyr", "ikke"], ["<eventually>", "til slutt", "eventuelt"], ["<actual>", "virkelig, faktisk", "aktuell"], ["<chef>", "kokk", "sjef"], ["<sensible>", "fornuftig", "sensibel"]]) },
     { t: "Slektskapet stammer fra to kilder: gammelt germansk felleseie og vikingtiden (<egg>, <window>, <they>). Etter 1066 kom tusenvis av franske ord, og de likner på norske fremmedord.", f: spalter([["Germansk", "bla", ["<bread> brød", "<sister> søster", "<help> hjelpe"]], ["Norrønt lån", "gronn", ["<window> vindu", "<husband> husbonde", "<knife> kniv"]], ["Fransk og latin", "oransje", ["<nation> nasjon", "<justice> rettferdighet", "<machine> maskin"]]]) },
     { t: "Også **setninger** kan være falske venner. Norsk har verbet på plass nummer to. Engelsk har subjektet foran verbet.", f: feilrett([["Yesterday met I an old friend.", "Yesterday I met an old friend."], ["It is many people here.", "There are many people here."]]) },
     { t: "«Lære» er ett ord på norsk og to på engelsk. Det samme gjelder «låne». Tenk på **retningen**.", f: bokser([["«lære»", "Eleven: <learn>. Læreren: <teach>.", "bla"], ["«låne»", "Få låne av noen: <borrow>. Låne bort til noen: <lend>.", "gronn"]]) }
   ]
 }, [
-  [(r, n) => { const x = r.av(vindu(FV11, n, 14)); return { ...V(`What does "${x.e}" mean?`, x.no, [`${x.nf}::~Falsk venn! «${stor(x.nf)}» er <${x.rett}> på engelsk.`, ...andre(r, FV11.map(y => y.no), [x.no, x.nf], 2)], `~<${x.e}> betyr **${x.no}**. «${stor(x.nf)}» heter <${x.rett}>.`, { hint: "~Ikke stol på at ordet likner på et norsk ord." }), sprak: undefined }; }, "123"],
+  [(r, n) => { const x = r.av(vindu(FV11, n, 14)); return { ...V(`What does "${x.e}" mean?`, x.no, [`${x.nf}::~Falsk venn! «${stor(x.nf)}» er <${x.rett}> på engelsk.`, ...fvFeil(r, x, 2)], `~<${x.e}> betyr **${x.no}**. «${stor(x.nf)}» heter <${x.rett}>.`, { hint: "~Ikke stol på at ordet likner på et norsk ord." }), sprak: undefined }; }, "123"],
   [(r, n) => { const x = r.av(vindu(FV11, n, 14)); return FY("Which word is right here?", x.s, `~<${x.e}> betyr ${x.no}. «${stor(x.nf)}» heter <${x.rett}>.`, { hint: "~Hva må ordet bety på norsk for at setningen skal gi mening?" }); }],
-  [(r, n) => { const v = r.trekk(vindu(FV11, n, 14), 4); return PA("Match the English word with its real meaning.", v.map(x => [x.e, x.no]), v.map(x => `~<${x.e}> = ${x.no}`).join("¶"), { hint: "~Pass på de falske vennene." }); }, "234"],
+  [(r, n) => { const v = r.trekk(vindu(FV11, n, 14).filter(y => y.e !== "actually"), 4); return PA("Match the English word with its real meaning.", v.map(x => [x.e, x.no]), v.map(x => `~<${x.e}> = ${x.no}`).join("¶"), { hint: "~Pass på de falske vennene." }); }, "234"],
   [direkte.fyll, "123"], [direkte.velg, "234"], [direkte.rett, "2345"], [direkte.finn, "345"], [direkte.flere, "45"], [direkte.fyll3, "45"]
 ], `
 23K Where do these English words come from? | Old Norse: window ; egg ; husband ; knife | French: justice ; government ; beef ; court || The Vikings gave English everyday words. The French-speaking rulers after 1066 gave it words for law, power and fine food.
-34? English has "cow" for the animal and "beef" for the meat. Why? | English-speaking farmers kept the animals, and French-speaking lords ate the meat. | The Vikings refused to eat beef, so they needed a different word for it. | "Beef" is a much newer word that came to Britain from the United States. | "Cow" was borrowed from Latin and "beef" from Old Norse at the same time. || Compare «ku» and French "bœuf". The same pattern gives pig/pork and sheep/mutton.
-45T Translate into English: «Det er mange mennesker her.» | There are many people here. / There are a lot of people here. / There are lots of people here. || «Det er» + something that exists = "there are" in the plural. >> ~Ikke begynn med <It is>.
-45T Translate into English: «Jeg gleder meg til å se deg.» | I look forward to seeing you. / I am looking forward to seeing you. / I'm looking forward to seeing you. || "Look forward to" is followed by a verb with -ing. >> look forward to + -ing
-5T Translate into English: «Hun har bodd her i ti år.» | She has lived here for ten years. / She has been living here for ten years. || She still lives here, so we need the present perfect. «I ti år» = "for ten years". >> ~Hun bor her fortsatt. Hvilken tid trenger du da?
+34? English has "cow" for the animal and "beef" for the meat. What is the usual explanation? | English-speaking farmers kept the animals, and French-speaking lords ate the meat. | The Vikings refused to eat beef, so they needed a different word for it. | "Beef" is a much newer word that came to Britain from the United States. | "Cow" was borrowed from Latin and "beef" from Old Norse at the same time. || Compare «ku» and French "bœuf". The same pattern gives pig/pork and sheep/mutton.
+45T Translate into English: «Det er mange mennesker her.» | There are many people here. / There are a lot of people here. / There are lots of people here. / There are plenty of people here. || «Det er» + something that exists = "there are" in the plural. >> ~Ikke begynn med <It is>.
+45T Translate into English: «Jeg gleder meg til å se deg.» | I look forward to seeing you. / I am looking forward to seeing you. / I cannot wait to see you. || "Look forward to" is followed by a verb with -ing. >> look forward to + -ing
+5T Translate into English: «Hun har bodd her i ti år.» | She has lived here for ten years. / She has been living here for ten years. / She has lived here for 10 years. / She has been living here for 10 years. || She still lives here, so we need the present perfect. «I ti år» = "for ten years". >> ~Hun bor her fortsatt. Hvilken tid trenger du da?
 5T Translate into English: «Vet du hvor han bor?» | Do you know where he lives? || An indirect question has ordinary word order: where he lives. >> ~Den siste delen er ikke et direkte spørsmål.
 5F Which Norwegian sentences would be translated with "it is", not "there is"? | «Det er kaldt i dag.» ; «Det er min bror.» | «Det er en katt i hagen.» ; «Det er for mange biler i byen.» ; «Det er ingen melk igjen.» || Weather and identity: it is. When something exists or is found somewhere: there is / there are.
 `);
@@ -481,11 +489,11 @@ I don't know [whether|weather] it is true. | whether = om, weather = vær
 They lost [their|there] luggage. | their = deres, there = der
 It was [too|to] late to call. | too = for, altfor
 The [principal|principle] of the school gave a speech. | principal = rektor, principle = prinsipp
-The new rule will [affect|effect] everyone. | affect = påvirke (verb), effect = virkning (noun)
+The new rule will [affect|effect] everyone. | affect = påvirke (verb), effect = virkning (substantiv)
 She is taller [than|then] me. | than = enn, then = da
 The dog wagged [its|it's] tail. | its = dens, it's = it is
 [Who's|Whose] at the door? | who's = who is, whose = hvem sin
-He gave me some good [advice|advise]. | advice = råd (noun), advise = råde (verb)
+He gave me some good [advice|advise]. | advice = råd (substantiv), advise = råde (verb)
 Don't [lose|loose] your ticket. | lose = miste, loose = løs
 We had chocolate cake for [dessert|desert]. | dessert = dessert, desert = ørken
 The car is [stationary|stationery]. | stationary = stillestående, stationery = skrivesaker
@@ -494,23 +502,23 @@ The climb took our [breath|breathe] away. | breath = pust, breathe = puste
 The soldiers showed great [morale|moral]. | morale = stemning og kampvilje, moral = moralsk
 The library was completely [quiet|quite]. | quiet = stille, quite = ganske
 The hotel paid me a [compliment|complement]. | compliment = kompliment, complement = utfylle
-The council will [ensure|insure] that the road is safe. | ensure = sørge for, insure = forsikre
+You should [insure|ensure] your house against fire. | insure = forsikre, ensure = sørge for
 The speech was meant to [elicit|illicit] a response. | elicit = framkalle, illicit = ulovlig`), v = r.trekk(vindu(T2, n), n < 3 ? 1 : 2); return FY("The spell checker accepts both words. Which one is right?", v.map(x => x[0]).join("\n"), v.map(x => `~${x[1].replace(/([a-z']+) =/gi, "<$1> =")}`), { hint: "The two words sound almost the same. What does the sentence mean?" }); }]
 ], `
-1? What does [C] after a noun mean in a dictionary? | The noun is countable: it has a plural. | The noun is common in everyday speech. | The word is spelled correctly. | The word is colloquial or slang. || [C] = countable, [U] = uncountable. "Information" is [U], so "informations" is wrong.
-1? What does [U] after a noun mean in a dictionary? | The noun is uncountable: no plural and no "a/an". | The noun is unusual and seldom used in speech. | The word is only used in the United States. | The dictionary is uncertain about the meaning. || [U] = uncountable: advice, furniture, homework, evidence.
-12? You want to know how a word is pronounced. What is the quickest reliable way? | Listen to the audio in an online dictionary. | Guess from the spelling. | Ask people in a comment section. | Pronounce it as in Norwegian. || English spelling is a poor guide to pronunciation: think of though, through, tough and thought.
-12? You meet a word you do not know in the middle of a long article. What should you try first? | Read the rest of the sentence and guess from the context. | Look up that word and all the others at once. | Stop and find an easier article instead. | Translate the whole article into Norwegian. || The context often gives you enough. Look up the word if it comes back or seems important.
-2? "Fig." stands after a meaning in the dictionary. What does it tell you? | This meaning is figurative, not literal. | There is a figure on the page. | The word is about fruit. | The meaning is old. || «Overført betydning»: "the root of the problem" has nothing to do with plants.
+1? What does [C] after a noun mean in a dictionary? | The noun is countable: it has a plural. | The noun is common in everyday speech and writing. | The word is spelled correctly. | The word is colloquial or slang. || [C] = countable, [U] = uncountable. "Information" is [U], so "informations" is wrong.
+1? What does [U] after a noun mean in a dictionary? | The noun is uncountable: no plural and no "a/an". | The noun is unusual and seldom used in speech. | The word is only used in the United States and Canada. | The dictionary is uncertain about the meaning. || [U] = uncountable: advice, furniture, homework, evidence.
+12? You want to know how a word is pronounced. What is the quickest reliable way? | Listen to the audio in an online dictionary. | Guess from the spelling. | Ask people in a comment section and wait for an answer. | Pronounce it as in Norwegian. || English spelling is a poor guide to pronunciation: think of though, through, tough and thought.
+12? You meet a word you do not know in the middle of a long article. What should you try first? | Read the rest of the sentence and guess from the context. | Look up that word and all the others at once. | Stop and find an easier article instead. | Translate the whole article into Norwegian before you go on. || The context often gives you enough. Look up the word if it comes back or seems important.
+2? "Fig." stands after a meaning in the dictionary. What does it tell you? | This meaning is figurative, not literal. | There is a figure or a picture further down on the page. | The word is about fruit. | The meaning is old. || In Norwegian we say «overført betydning». For example, "the root of the problem" has nothing to do with plants.
 2F Which searches are likely to give good language help? | "affect effect difference" ; "collocations with evidence" ; "synonyms for important formal" | "good English" ; "words" ; "how do I write" || Precise searches give precise answers. Say what you want: difference, collocations, synonyms, examples.
-23? You search for "strong rain" and "heavy rain" in quotation marks. "Heavy rain" gives far more results. What can you learn from this? | "Heavy rain" is the normal combination. | "Strong rain" is spelled wrongly. | It rains a lot in England. | Both are equally common. || Quotation marks make the search engine look for the exact phrase. It is a quick way to test a collocation, but check a dictionary too.
+23? You search for "strong rain" and "heavy rain" in quotation marks. "Heavy rain" gives far more results. What can you learn from this? | "Heavy rain" is the normal combination. | "Strong rain" is spelled wrongly. | It rains a lot in England. | The two phrases mean different things. || Quotation marks make the search engine look for the exact phrase. It is a quick way to test a collocation, but check a dictionary too.
 3? A thesaurus lists "slim", "skinny" and "slender" as synonyms for "thin". Why should you be careful? | They have different associations: "skinny" may offend. | Only one of them is English; the others are French. | They belong to three different word classes. | Teachers do not allow synonyms in formal essays. || Synonyms rarely mean exactly the same. Look at the examples before you swap one word for another.
 3? The dictionary marks a word "BrE". What does it mean? | It is used mainly in British English. | It is broken into two or more parts. | It is a brand new word in English. | It should be avoided in all writing. || BrE = British English, AmE = American English. Choose one variety and be consistent.
 3M Which of these is a language-learning strategy that works over time? | Copying a word list once the night before / Meeting a word several times, with days between / Using new words in your own sentences / Reading only texts where you know every word | 1,2 || Repetition with pauses and active use are what make words stay.
 34? An AI tool gives you a quotation from a novel with a page number. What must you do before you use it? | Find the quotation in the book itself. | Nothing, because the page number proves it. | Ask the same tool if it is sure. | Change a few words. || Language models can produce quotations, titles and page numbers that look real but do not exist.
-34? A translation tool turns «Han er helt sjef!» into "He is completely boss!" What went wrong? | It translated an idiom word for word. | It chose the wrong tense. | It misspelled "boss". | Nothing, that is natural English. || «Helt sjef» is slang for "awesome". Tools have improved, but slang and jokes still need a human check.
+34? A translation tool turns «Han er helt sjef!» into "He is completely boss!" What went wrong? | It translated an idiom word for word. | It chose the wrong tense of the verb in the sentence. | It misspelled "boss". | Nothing, that is natural English. || «Helt sjef» is slang for "awesome". Tools have improved, but slang and jokes still need a human check.
 4F What can you safely leave to a spell checker? | finding "goverment" ; finding "recieve" | finding "there" for "their" ; checking whether your argument is logical ; checking whether a fact is true || It compares each word with a list. Real words in the wrong place often slip through.
-4? Your essay says "In conclusion, technology is a double-edged sword" and a tool suggests "Overall, technology presents benefits and drawbacks". What should you think about? | Whether the new sentence says what you mean, in your own voice | Whether it is longer and therefore looks more impressive | Whether it contains more words that the reader may not know | Nothing at all, because the tool is trained on good texts || A suggestion is only a suggestion. You are responsible for every sentence you hand in.
+4? Your essay says "In conclusion, technology is a double-edged sword" and a tool suggests "Overall, technology presents benefits and drawbacks". What should you think about? | Whether the new sentence says what you mean, in your own voice | Whether it is longer and therefore looks more impressive | Whether it contains more difficult words that the reader may not know | Nothing at all, because the tool is trained on good texts || A suggestion is only a suggestion. You are responsible for every sentence you hand in.
 45R You want to use a new word safely. Put the steps in a sensible order. | Guess the meaning from the context / Check the meaning in a dictionary / Look at example sentences and collocations / Use the word in a sentence of your own || Guess, check, study, use. The last step is the one that makes the word yours.
 45? A dictionary says that "comprise" means "consist of". Which sentence is accepted by everyone? | The team comprises six people. | The team is comprised by six people. | The team comprises of six people. | Six people comprises the team. || "Comprise" takes no preposition: the whole comprises the parts. "Consist" needs "of".
 5? Why do two good dictionaries sometimes disagree about a word? | Language changes, and dictionaries describe how it is used. | One of them must contain a mistake or be out of print. | Each of them has to follow the rules of its own government. | English is a language without any rules for spelling. || English has no language council like «Språkrådet». Dictionaries record usage, so they may differ and they are updated.
@@ -519,14 +527,14 @@ The speech was meant to [elicit|illicit] a response. | elicit = framkalle, illic
 `);
 /* ============================================================ SENTENCES ============================================================ */
 const GRAM = feilbank(`
-There [are|is] three reasons for this. | there
+There [are|is|be] three reasons for this. | there
 Everyone in the class [has|have] read the novel. | every
 The news from London [was|were] surprising. | utell
 My brother and I [play|plays] in the same band. | flertall
 Each of the players [has|have] a different role. | every
 The people who [live|lives] here are friendly. | who
-She doesn't [know|knows] the answer. | do
-Did you [see|saw] the documentary last night? | do
+She doesn't [know|knows|knowing] the answer. | do
+Did you [see|saw|seen] the documentary last night? | do
 I [have never been|never was|have never went] to Ireland, but I would like to go. | perf
 They [moved|have moved|has moved] here three years ago. | past
 We have known each other [since|for] 2019. | since
@@ -534,38 +542,38 @@ He has worked there [for|since] six months. | since
 She speaks English very [well|good]. | adv
 The car was driving too [fast|fastly]. | fast
 He looked [angry|angrily] when he opened the letter. | se
-The text is [easily|easy] understood. | adv
+The text is [easily|easy] understood. | adv | The text is easy to understand.
 There are [fewer|less] cars in the city than before. | fewer
 We have [little|few] time left. | fewer
-[Society|The society] has changed a lot since the 1950s. | artikkel
+[Society|The society] needs both teachers and engineers. | artikkel
 She is studying to become [a doctor|doctor]. | yrke
 [Life|The life] in the countryside is quieter. | artikkel
-He goes to [school|the school] by bus every day. | artikkel
+She learned to read before she started [school|the school]. | artikkel
 I [understand|am understanding] what you mean. | stativ
-When I came home, my parents [were watching|watched already] a film. | prog
-If I [had|would have] more time, I would read more. | cond
-If she had asked, we [would have helped|would helped|had helped] her. | cond3
+When I came home, my parents [were watching|watched already|was watching] a film. | prog | When I came home, my parents were already watching a film. / When I came home, my parents had already watched a film.
+If I [had|would have|have] more time, I would read more. | cond
+If she had asked, we [would have helped|would have helping|had helped] her. | cond3 | If she had asked, we could have helped her.
 The author [whose|who's] book we read is from Nigeria. | whose
-The man [who|which] wrote the letter was a sailor. | which
+The man [who|which|whom] wrote the letter was a sailor. | which | The man that wrote the letter was a sailor.
 The report, [which|who] was published in May, caused a debate. | which
-She suggested [meeting|to meet] on Monday. | ing
+She suggested [meeting|to meet|meet] on Monday. | ing | She suggested that we meet on Monday. / She suggested we meet on Monday. / She suggested that we should meet on Monday. / She suggested a meeting on Monday.
 I want [him to come|that he comes|that he shall come]. | want
-He avoided [answering|to answer] the question. | ing
+He avoided [answering|to answer|answer] the question. | ing
 The number of students [has|have] increased. | number
 A number of students [have|has] complained. | number
-Neither of the films [is|are] suitable for children. | every
+Nobody in either of the two teams [was|were] injured. | every
 One of the reasons [is|are] money. | one
 The quality of the photographs [is|are] poor. | one
 Economics [is|are] a popular subject. | utell
-When the police arrived, the thief [had already left|has already left|has left already]. | tale
+When the police arrived, the thief [had already left|has already left|has left already]. | tale | When the police arrived, the thief had left already.
 She said she [would|will] call the next day, but she never did. | tale
 Hardly [had we|we had] sat down when the lights went out. | inv
 Not only [did she|she did] win, but she also broke the record. | inv
-The committee insisted that he [be|was being] present. | subj
+The committee insisted that he [be|was being] present. | subj | The committee insisted that he should be present.
 `, {
-  there: "The verb agrees with what comes after \"there\": there is one reason, there are three reasons.", every: "Each, every, everyone, either and neither take a singular verb.", utell: "News, economics, politics and mathematics look plural but take a singular verb.", flertall: "Two people joined by \"and\" are plural: we play, they play.", who: "\"Who\" takes the same verb as the word it points to: people live → the people who live.",
+  there: "The verb agrees with what comes after \"there\": there is one reason, there are three reasons.", every: "Each, everyone, somebody and nobody take a singular verb.", utell: "News, economics, politics and mathematics look plural but take a singular verb.", flertall: "Two people joined by \"and\" are plural: we play, they play.", who: "\"Who\" takes the same verb as the word it points to: people live → the people who live.",
   do: "After do, does and did the verb has no ending: does she know, did you see.", perf: "Experience up to now, with no finished time mentioned: present perfect.", past: "\"Three years ago\" is a finished time: simple past.", since: "\"Since\" + the point when it started. \"For\" + how long it has lasted.", adv: "An adverb (-ly, or \"well\") describes a verb: speak well, easily understood.", fast: "\"Fast\", \"hard\" and \"late\" have no -ly when they mean «fort», «hardt» and «sent».", se: "After look, feel, sound, smell and seem we use an adjective: he looked angry.",
-  fewer: "Fewer/few + things you can count (cars). Less/little + things you cannot count (time).", artikkel: "No \"the\" when you speak about something in general: society, life, nature, school.", yrke: "Jobs need an article in English: a doctor, an engineer.", stativ: "Know, understand, believe, like and want are normally not used with -ing.", prog: "Something was going on (were watching) when something else happened (came).",
+  fewer: "In careful English: fewer/few + things you can count (cars), less/little + things you cannot count (time).", artikkel: "No \"the\" when you speak about something in general: society, life, nature, school.", yrke: "Jobs need an article in English: a doctor, an engineer.", stativ: "Know, understand, believe, like and want are normally not used with -ing.", prog: "Something was going on (were watching) when something else happened (came).",
   cond: "No \"would\" in the if-part: If I had …, I would …", cond3: "About something that did not happen: If she had asked, we would have helped.", whose: "\"Whose\" shows ownership. \"Who's\" is short for \"who is\".", which: "People: who. Things: which.", ing: "Suggest, avoid, enjoy, consider and finish are followed by -ing.", want: "Want someone to do something. \"Want that\" is a direct translation of «vil at».",
   number: "\"The number of\" is one number: has. \"A number of\" means \"several\": have.", one: "The verb agrees with the main word (one, quality), not with the plural noun next to it.", tale: "When the story is told in the past, the verb moves one step back: has left → had left, will → would.", inv: "After \"hardly\", \"not only\" and \"never\" at the start, the verb comes before the subject.", subj: "After insist, demand and recommend, formal English uses the base form: that he be present."
 }, "~Finn subjektet først. Se så etter tidsord og små ord som bestemmer formen.");
@@ -581,9 +589,9 @@ ferd({
 }, [[GRAM.fyll, "12345"], [GRAM.velg, "23"], [GRAM.finn, "123"], [GRAM.rett, "2345"], [GRAM.flere, "345"], [GRAM.fyll3, "345"]], `
 1K Singular or plural verb? | Singular: everyone ; the news ; each player | Plural: the police ; my parents ; three reasons || "News" is singular although it ends in -s. "Police" is plural although it does not.
 2K Since or for? | since: Monday ; 2019 ; I was a child | for: two weeks ; ages ; ten minutes || Since + starting point. For + length of time.
-3K Fewer or less? | fewer: cars ; mistakes ; students | less: time ; money ; traffic || Can you count them one by one? Then it is "fewer".
+3K Which word does careful, formal English use: fewer or less? | fewer: cars ; mistakes ; students | less: time ; money ; traffic || Can you count them one by one? Then it is "fewer". (In speech, many people say "less" about everything.)
 4P Match each sentence with what it tells us. | I lived there for two years. = I do not live there now ; I have lived there for two years. = I still live there ; I was living there when we met. = It was going on at that time || The choice of tense changes the meaning, not just the form.
-4? What is the difference between "He stopped to smoke" and "He stopped smoking"? | In the first he took a break for a cigarette; in the second he quit. | They mean exactly the same, but the first is more formal. | In the first he quit; in the second he took a break for a cigarette. | The first is American English, and the second is British English. || "Stop to do" = stop in order to do something. "Stop doing" = not do it any more.
+4? What is the difference between "He stopped to smoke" and "He stopped smoking"? | In the first he took a cigarette break; in the second he quit. | They mean exactly the same, but the first is more formal. | In the first he quit; in the second he took a break for a cigarette. | The first is American English, and the second is British English. || "Stop to do" = stop in order to do something. "Stop doing" = not do it any more.
 5m Two verbs are wrong in this text. Find them. | One of my friends [live] in Cardiff. She has studied there since 2022, and she [enjoy] it very much. || One of my friends lives. She enjoys. The third person singular needs -s in the present tense. >> Look at the present tense verbs.
 5m Find the two verbs in the wrong tense. | Last year we [have visited] Belfast, where we [have seen] the harbour and met our cousins. || "Last year" is finished: we visited, we saw. >> When did it happen?
 5T Complete with the correct form of "be": "If I ____ you, I would apologise." | were / was || "If I were you" is the traditional form, and "was" is common in speech. >> It is not real, so we use a past form.
@@ -591,12 +599,12 @@ ferd({
 `);
 /* ---------- Komma og kommasplice ---------- */
 const SPL = R(`
-The bus was late | we missed the start of the film | so | contrary to
-I love reading | my brother prefers films | but
+The bus was late | we missed the start of the film | so
+I love reading | I have no time for it now | but
 The shop was closed | we went home | so
 She studied for weeks | she passed the exam | and
 It was raining heavily | the match was cancelled | so
-He is very shy | he became an actor | but
+He was a shy boy | he became a famous actor | but
 The book is short | it is not easy to read | but
 Our train leaves at six | we have to hurry | so
 The restaurant is expensive | the food is ordinary | but
@@ -606,7 +614,7 @@ She speaks four languages | she wants to learn a fifth | and
 The method is cheap | it is not very accurate | but
 Many people read the headline | few of them read the article | but
 The river flooded in March | the village was evacuated | so
-The first witness was nervous | the second was perfectly calm | but
+The first witness was nervous | he answered every question | but
 The company promised higher wages | nothing has happened yet | but
 The novel was ignored at first | today it is taught in schools | but
 Temperatures are rising | the glaciers are shrinking | and
@@ -616,30 +624,30 @@ The author never explains the ending | readers have to decide for themselves | s
 `).map(([a, b, k]) => ({ a, b, k, splice: `${a}, ${b}.`, semi: `${a}; ${b}.`, punkt: `${a}. ${stor(b)}.`, konj: `${a}, ${k} ${b}.`, fused: `${a} ${b}.` }));
 const TEGN = feilbank(`
 [Although it was late, we|Although it was late we] decided to walk. | innl
-[In 1847, a famine|In 1847 a, famine] was destroying Ireland. | innl
+[In 1847, a famine|In 1847 a, famine] was destroying Ireland. | innl | In 1847 a famine was destroying Ireland.
 [When I was ten, my|When I was ten my] family moved to Leeds. | innl
-I think [that|, that] the film is too long. | that
-He said [that|, that] he was sorry. | that
-We bought bread, cheese [and|, and also,] apples. | liste
+I think[ that|, that] the film is too long. | that | I think the film is too long.
+He said[ that|, that] he was sorry. | that | He said he was sorry.
+We bought bread[, cheese and| cheese and] apples. | liste | We bought bread, cheese, and apples.
 My sister[, who lives in Bristol,| who lives in Bristol] is a nurse, and she is my only sister. | rel
-People [who smoke|, who smoke,] should not work here. | rel2
-Books [that have won prizes|, that have won prizes,] are placed on this shelf. | rel2
-London[, which has nearly nine million inhabitants,| which has nearly nine million inhabitants] is the largest city in the UK. | rel
+People[ who smoke|, who smoke,] should not work here. | rel2 | People that smoke should not work here.
+Books[ that have won prizes|, that have won prizes,] are placed on this shelf. | rel2 | Books which have won prizes are placed on this shelf.
+London[, which has about nine million inhabitants,| which has about nine million inhabitants] is the largest city in the UK. | rel
 The dog wagged [its|it's] tail. | its
-[It's|Its] a long story. | its
-The [students'|students] answers were collected and marked by two teachers. | gen
-My [parents'|parents] house has a green door. | gen
+[It's|Its] a long story. | its | It is a long story.
+Both [students'|students] answers were too long. | gen
+The two [brothers'|brothers] shop has a green door. | gen
 The [1990s|1990's] were a time of rapid change. | tall
 She was born in [April|april]. | stor
 We have [English|english] lessons on Thursdays. | stor
-The film was long[; however,|, however] I enjoyed it. | however
-He was tired[. Therefore,|, therefore] he went home. | however
+The film was long[; however,|, however] I enjoyed it. | however | The film was long. However, I enjoyed it. / The film was long, but I enjoyed it.
+He was tired[. Therefore,|, therefore] he went home. | however | He was tired; therefore, he went home. / He was tired. Therefore he went home. / He was tired; therefore he went home. / He was tired, so he went home.
 [However, the|However the] plan has a weakness. | however
-There is one thing I miss[: silence|; silence]. | kolon
+There is one thing I miss[: silence|; silence]. | kolon | There is one thing I miss – silence. / There is one thing I miss — silence. / There is one thing I miss - silence.
 "I don't know[," she|", she] said. | sitat
 `, {
-  innl: "A comma follows a longer introduction: Although it was late, we …", that: "Never a comma before \"that\" in English. «Jeg tror at» = \"I think that\".", liste: "A simple list needs commas between the items and \"and\" before the last one.", rel: "Extra information you could remove is placed between commas.", rel2: "Necessary information has no commas: it tells us which people or things we mean.", its: "It's = it is or it has. Its = belonging to it.", gen: "The possessive of a regular plural has the apostrophe after the -s: the students' answers.", tall: "Decades have no apostrophe: the 1990s.", stor: "Months, days, languages and nationalities have capital letters in English.", however: "\"However\" and \"therefore\" cannot join two sentences with a comma. Use a full stop or a semicolon before, and a comma after.", kolon: "A colon says: here it comes. What follows explains what was announced.", sitat: "In a quotation the comma comes inside the quotation marks, before \"she said\"."
-}, "~Finn setningene. Hvor slutter den ene hele setningen?", { noye: true });
+  innl: "A comma follows a longer introduction: Although it was late, we …", that: "No comma before \"that\" when it means «at»: \"I think that\", \"he said that\".", liste: "A list needs a comma between the items. Before the last \"and\" a comma is allowed, but not necessary.", rel: "Extra information you could remove is placed between commas.", rel2: "Necessary information has no commas: it tells us which people or things we mean.", its: "It's = it is or it has. Its = belonging to it.", gen: "The possessive of a regular plural has the apostrophe after the -s: the students' answers.", tall: "Decades have no apostrophe: the 1990s.", stor: "Months, days, languages and nationalities have capital letters in English.", however: "\"However\" and \"therefore\" cannot join two sentences with a comma. Use a full stop or a semicolon before, and a comma after.", kolon: "A colon says: here it comes. What follows explains what was announced.", sitat: "In a quotation the comma comes inside the quotation marks, before \"she said\"."
+}, "~Se på tegnene og de store bokstavene, ett for ett. Er det en regel for hvert av dem?", { noye: true });
 ferd({
   id: "e11-komma", kap: "Sentences", navn: "Commas and full stops", ikon: ", .", om: "Unngå kommafeil, også den vanligste: to hele setninger med bare komma imellom.",
   hint: "~Kan begge delene stå alene som hele setninger? Da er ikke komma nok.",
@@ -648,7 +656,7 @@ ferd({
     { t: "Prøv: Kan begge delene stå **alene**? Da trenger du noe sterkere enn komma. Du har fire gode valg.", f: bokser([["1 Punktum", "<The bus was late. We missed the start.>", "bla"], ["2 Komma + bindeord", "<The bus was late, so we missed the start.>", "gronn"], ["3 Semikolon", "<The bus was late; we missed the start.>", "lilla"], ["4 Leddsetning", "<Because the bus was late, we missed the start.>", "oransje"]]) },
     { t: "Hvorfor er det slik? På norsk kan korte setninger av og til stå med bare komma. På engelsk leses kommaet som en liten pause **inne i** en setning, og leseren tror at resten hører til den første." },
     { t: "<However> er ikke et bindeord som <but>. Det kan ikke lime sammen to setninger med komma.", f: feilrett([["The film was long, however I enjoyed it.", "The film was long. However, I enjoyed it."], ["He was tired, therefore he went home.", "He was tired; therefore, he went home."]]) },
-    { t: "Og husk: **aldri** komma foran <that>, og alltid stor bokstav i måneder, dager og språk.", f: feilrett([["I think, that april is the best month.", "I think that April is the best month."]]) }
+    { t: "Og husk: **aldri** komma foran <that> når det betyr «at», og alltid stor bokstav i måneder, dager og språk.", f: feilrett([["I think, that april is the best month.", "I think that April is the best month."]]) }
   ]
 }, [
   [(r, n) => { const x = r.av(vindu(SPL, n)); return V("Which version is correct?", r.av([x.punkt, x.konj, x.semi]), [`${x.splice}::~Dette er en <comma splice>: to hele setninger med bare komma imellom.`, `${x.fused}::~Her mangler skillet mellom de to setningene helt.`, `${x.a} ${x.k}, ${x.b}.::~Kommaet skal stå foran bindeordet, ikke etter.`], [`~<${x.a}.> og <${stor(x.b)}.> er to hele setninger. Bruk punktum, semikolon eller komma + <${x.k}>.`, `~<${x.konj}>`]); }, "12"],
@@ -690,7 +698,7 @@ She explained why the bridge had collapsed. | complex | "why the bridge had coll
 const SLA = R(`
 The rain stopped. We went outside. | When the rain stopped, / we / went / outside. | that ; it
 He was ill. He stayed at home. | Because he was ill, / he / stayed / at home. | so ; that
-She has a dog. It barks all night. | She has a dog / that / barks / all night. | it ; who
+She has a dog. It barks all night. | She has a dog / that / barks / all night. | it ; whose
 I met a man. He had sailed round the world. | I met a man / who / had sailed / round the world. | he ; which
 The book is old. It is still popular. | Although the book is old, / it / is / still popular. | but ; so
 He heard the news. He ran home. | Having heard the news, / he / ran / home. | and ; so
@@ -723,8 +731,8 @@ ferd({
 45? Which version puts most weight on the last idea? | They had money, talent and luck. They lost. | They had money, talent and luck, but they lost in the end. | Although they lost, they had money, talent and luck. | They lost although they had money, talent and luck. || The very short sentence gets a full stop of its own. The reader has to stop there.
 5? What is the effect of the short sentences? ¤ He listened. Nothing. He took one step. The floor creaked. | They create suspense and slow the reader down. | They make the text formal. | They show that the writer is a child. | They explain what happened earlier. || Short sentences and fragments make us notice every sound, just as the character does.
 5F Which sentences are correct? | Having finished the essay, she went to bed. ; Written in 1818, the novel is still read. ; Seen from above, the city looks like a circuit board. | Having finished the essay, the computer was turned off. ; Written in 1818, I enjoyed the novel. || Ask who finished, what was written and what was seen. The answer must be the subject.
-45T Combine the sentences. Begin with "Although". ¤ The team played well. It lost the match. | Although the team played well, it lost the match. / Although the team played well, they lost the match. || Although + dependent clause + comma + main clause. No "but" in the main clause. >> ~Ikke bruk <but> i tillegg.
-45T Combine the sentences. Begin with "Because". ¤ The road was closed. We took the train. | Because the road was closed, we took the train. || Because + dependent clause + comma + main clause. >> ~Husk komma etter leddsetningen.
+45T Combine the sentences. Begin with "Although". ¤ The team played well. It lost the match. | Although the team played well, it lost the match. / Although the team played well, they lost the match. / Although the team played well it lost the match. / Although the team played well they lost the match. || Although + dependent clause + comma + main clause. No "but" in the main clause. >> ~Ikke bruk <but> i tillegg.
+45T Combine the sentences. Begin with "Because". ¤ The road was closed. We took the train. | Because the road was closed, we took the train. / Because the road was closed we took the train. || Because + dependent clause + comma + main clause. >> ~Husk komma etter leddsetningen.
 `);
 /* ---------- Sammenbinding ---------- */
 const BIND = eksbank({ addition: "adds another point of the same kind", contrast: "shows a difference or something unexpected", cause: "gives the reason", result: "tells what follows from what was just said", example: "introduces an illustration", sequence: "shows order in time or in the text" }, `
@@ -756,7 +764,7 @@ in contrast | contrast | «i motsetning til dette»
 thus | result | «dermed»
 `, { hva: "function", spm: "What does this linking expression do?", finn: "Which expression shows #?", sort: "Sort the linking expressions by function.", hint: "Put it between two sentences of your own. What does it promise the reader?" });
 const BSET = feilbank(`
-She was tired, [but|because|for example] she kept working. | men
+It was freezing, [but|because|such as] he wore only a T-shirt. | men
 He stayed at home [because|although|however] he was ill. | fordi
 The tickets were expensive. [However,|Therefore,|For example,] every seat was taken. | men
 Many animals, [such as|in addition|as a result] bats and owls, hunt at night. | eks
@@ -787,19 +795,19 @@ ferd({
   forklar: () => [
     { t: "Bindeord er **skilt langs veien**. De forteller leseren hva som kommer: mer av det samme, en motsetning, en følge eller et eksempel.", f: spalter([["Tillegg", "bla", ["<in addition>", "<furthermore>"]], ["Motsetning", "rod", ["<however>", "<whereas>"]], ["Følge", "gronn", ["<therefore>", "<as a result>"]], ["Eksempel", "oransje", ["<for instance>", "<such as>"]]]) },
     { t: "Velg ordet etter **meningen**, ikke etter hva som høres flott ut. Samme to setninger får ulik betydning med ulike bindeord.", f: linjer([["He is only seventeen.", ["However,", "rod", "overraskende"], "he runs a company."], ["He is only seventeen.", ["Therefore,", "gronn", "en følge"], "he cannot vote."]]) },
-    { t: "Tre ord som betyr nesten det samme, trenger ulik **grammatikk**.", f: tab([["Bindeord", "Etterpå kommer", "Eksempel"], ["<although>", "leddsetning", "<although it rained>"], ["<despite>", "substantiv eller -ing", "<despite the rain>"], ["<however>", "ny hovedsetning", "<However, it rained.>"]]) },
+    { t: "Tre ord som betyr nesten det samme, trenger ulik **grammatikk**.", f: tab([["Ord", "Så kommer", "Eksempel"], ["<although>", "ledd\u00adsetning", "<although it rained>"], ["<despite>", "substantiv eller -ing", "<despite the rain>"], ["<however>", "ny hoved\u00adsetning", "<However, it rained.>"]]) },
     { t: "Vanlig feil: for **mange** bindeord. Begynner hver setning med <Furthermore> eller <Moreover>, virker teksten mekanisk. Er sammenhengen tydelig, trengs det ikke noe skilt." }
   ]
 }, [[BIND.sorter, "1234"], [BIND.hvilken, "12"], [BIND.par, "23"], [BSET.fyll, "12345"], [BSET.fyll3, "345"], [BSET.velg, "345"]], `
-1? «På den andre siden» is best translated as … | on the other hand | on the other side | at the other page | in the other end || "On the other side" is about a place: on the other side of the road.
+1? You have given one argument, and now comes the opposite one. What is «på den andre siden» in English? | on the other hand | on the other side | at the other page | in the other end || "On the other side" is about a place: on the other side of the road.
 2? «For det første» is … in an essay. | first of all | for the first | at first | the first time || "At first" means «til å begynne med». "Firstly" and "first of all" start a list of points.
 3R Put the sentences in order so that they make a paragraph. | Many students work part-time while they are at school. / One advantage is that they learn to handle money. / In addition, they get useful experience. / On the other hand, tired students may fall behind. || The linking words show the way: one advantage → in addition → on the other hand.
 3R Put the sentences in order so that they make a paragraph. | The town used to depend on fishing. / Then the harbour closed in the 1980s. / As a result, many families moved away. / Today, however, tourists are bringing new life to the streets. || Used to → then → as a result → today, however.
 4R Put the sentences in order so that they make a paragraph. | Some people claim that printed newspapers are dead. / It is true that fewer copies are sold every year. / Nevertheless, millions still read one every morning. / It is therefore too early to write the obituary. || Claim → admission → objection → conclusion.
-45Y Fill in the gaps so that the paragraph hangs together. | Electric scooters are popular in many cities. [For example,|However,|Therefore,] thousands are rented every day in Oslo. [However,|Therefore,|In addition,] they also cause accidents. [Therefore,|For instance,|In contrast,] some cities have introduced speed limits. || Example → objection → consequence.
-45Y Fill in the gaps so that the paragraph hangs together. | Reading on paper seems to help memory. [In one study,|As a result,|In contrast,] students remembered more from a printed text. [This may be because|This is although|This is despite] paper gives fewer distractions. [Still,|Thus,|For instance,] a screen is often more practical. || Evidence → explanation → concession.
+45Y Fill in the gaps so that the paragraph hangs together. | Electric scooters are popular in many cities. [For example,|However,|Nevertheless,] thousands are rented every day in Oslo. [However,|Therefore,|For this reason,] they also cause accidents. [Therefore,|For instance,|In contrast,] some cities have introduced speed limits. || Example → objection → consequence.
+45Y Fill in the gaps so that the paragraph hangs together. | Reading on paper seems to help memory. [In one study,|Nevertheless,|In contrast,] students remembered more from a printed text. [This may be because|This is although|This is despite] paper gives fewer distractions. [Still,|Thus,|For instance,] a screen is often more practical. || Evidence → explanation → concession.
 5? What is wrong here? ¤ The hotel was dirty. Moreover, the staff were friendly and the food was excellent. | "Moreover" adds more of the same, but here we need a contrast. | "Moreover" is too informal for a text like this one. | "Moreover" can only be used at the end of a sentence. | Nothing is wrong, because all the facts are about the hotel. || Dirty is negative, friendly is positive. Use "However" or "On the other hand".
-5T Rewrite with "despite": "Although it rained, the concert was a success." Begin with "Despite the". | Despite the rain, the concert was a success. || "Despite" needs a noun: the rain. >> ~<Despite> + substantiv, så komma og hovedsetningen.
+5T Rewrite with "despite": "Although it rained, the concert was a success." Begin with "Despite the". | Despite the rain, the concert was a success. / Despite the rain the concert was a success. || "Despite" needs a noun: the rain. >> ~<Despite> + substantiv, så komma og hovedsetningen.
 `);
 /* ---------- Uttale: trykk og lyder ----------  «sta-vel-ser | nummer på trykket (fra 0) | betydning» */
 const TRYKK = R(`
@@ -828,8 +836,8 @@ a-na-ly-sis | 1 | analyse
 hy-po-the-sis | 1 | hypotese
 phi-lo-so-phy | 1 | filosofi
 ge-ne-ra-tion | 2 | generasjon
-o-ppor-tu-ni-ty | 2 | mulighet
-com-pa-ra-ble | 0 | sammenlignbar
+op-por-tu-ni-ty | 2 | mulighet
+ne-ces-sa-ry | 0 | nødvendig
 con-tro-ver-sial | 2 | omstridt
 rhe-to-ric | 0 | retorikk
 rhe-to-ri-cal | 1 | retorisk
@@ -854,32 +862,32 @@ missed | /t/ | s is voiceless
 recommended | /ɪd/ | the verb ends in d
 described | /d/ | b is voiced
 `, { hva: "sound", spm: "How is the -ed ending pronounced?", finn: "In which verb is -ed pronounced #?", sort: "Sort the verbs by the sound of -ed.", hint: "Say the verb without -ed. What is the last sound?" });
-// ord med stum bokstav | bokstaven
+// ord med stum bokstav | bokstaven | andre bokstaver som heller ikke høres (eller bare av og til), og som derfor ikke kan være gale svar
 const STUM = R(`
-know | k
-write | w
+know | k | w
+write | w | e
 island | s
-listen | t
+listen | t | e
 half | l
 climb | b
-hour | h
+hour | h | r
 talk | l
-knife | k
-castle | t
+knife | k | e
+castle | t | e
 doubt | b
 honest | h
-answer | w
+answer | w | er
 sign | g
 debt | b
-psychology | p
-foreign | g
+psychology | p | h
+foreign | g | ei
 salmon | l
-receipt | p
-sword | w
-subtle | b
-mortgage | t
-aisle | s
-campaign | g
+receipt | p | i
+sword | w | r
+subtle | b | e
+mortgage | t | rge
+aisle | s | ae
+campaign | g | i
 `);
 const MINP = R(`
 vine | wine | /vaɪn/ | /waɪn/ | v: the teeth touch the lip. w: round lips, no teeth.
@@ -922,18 +930,18 @@ ferd({
   hint: "Say the word aloud, slowly. Which part is loudest and longest?",
   forklar: () => [
     { t: "**Trykket** er viktigere enn enkeltlydene. Legger du det på feil stavelse, kan du bli misforstått. Norske fremmedord har ofte trykk på siste stavelse, engelske sjelden.", f: tab([["Norsk", "Engelsk"], ["foto**graf**", "pho**to**grapher"], ["poli**tikk**", "**po**litics"], ["demokra**ti**", "de**mo**cracy"]]) },
-    { t: "Endelsen bestemmer ofte. Ord på **-ic, -ical, -tion** og **-ity** har trykket på stavelsen rett foran endelsen.", f: bokser([["-ic", "<eco**NO**mic, demo**CRA**tic>", "bla"], ["-tion", "<gene**RA**tion, infor**MA**tion>", "gronn"], ["-ity", "<oppor**TU**nity, a**BI**lity>", "lilla"]]) },
+    { t: "Endelsen hjelper deg. Ord på **-ic, -ical, -tion** og **-ity** har nesten alltid trykket på stavelsen rett foran endelsen. (Unntak: <POlitics, RHEtoric>.)", f: bokser([["-ic", "<eco**NO**mic, demo**CRA**tic>", "bla"], ["-tion", "<gene**RA**tion, infor**MA**tion>", "gronn"], ["-ity", "<oppor**TU**nity, a**BI**lity>", "lilla"]]) },
     { t: "Noen ord er **substantiv** med trykk først og **verb** med trykk sist.", f: linjer([["This is my favourite", ["RE-cord", "bla", "substantiv"]], ["They want to", ["re-CORD", "gronn", "verb"], "it."]]) },
     { t: "Lyder som ikke finnes på norsk, må øves for seg: **th** med tungespissen mellom tennene, **w** med runde lepper, og **z** med stemme.", f: spalter([["th", "bla", ["<think>, ikke <sink>"]], ["w", "gronn", ["<wine>, ikke <vine>"]], ["z", "oransje", ["<eyes>, ikke <ice>"]]]) },
     { t: "Endelsen **-ed** uttales på tre måter. Du legger bare til en ekstra stavelse etter t og d: <want-ed>, men <stopt> og <playd>." }
   ]
 }, [
-  [(r, n) => { const x = r.av(vindu(TRYKK, n)); return V(`Where is the stress in "${x.o}"?`, x.vis(x.i), x.b.map((_, k) => k).filter(k => k !== x.i).slice(0, 3).map(x.vis), [`~<${x.o}> (${x.no}) har trykk på stavelse nummer ${x.i + 1}: **${x.vis(x.i)}**.`, ...(/ic$|ical$|tion$|ity$/.test(x.o) ? ["~Ord på -ic, -ical, -tion og -ity har trykket rett foran endelsen."] : [])], { lyd: `{en:${x.o}}`, hint: "Listen to the word, and tap the rhythm with your finger." }); }],
+  [(r, n) => { const x = r.av(vindu(TRYKK, n)); return V(`Where is the stress in "${x.o}"?`, x.vis(x.i), x.b.map((_, k) => k).filter(k => k !== x.i).slice(0, 3).map(x.vis), [`~<${x.o}> (${x.no}) har trykk på stavelse nummer ${x.i + 1}: **${x.vis(x.i)}**.`, ...(/ic$|ical$|tion$|ity$/.test(x.o) && x.o !== "rhetoric" ? ["~Ord på -ic, -ical, -tion og -ity har trykket rett foran endelsen."] : [])], { lyd: `{en:${x.o}}`, hint: "Listen to the word, and tap the rhythm with your finger." }); }],
   [(r, n) => { const v = r.trekk(vindu(TRYKK, n), 6); const k = ["First syllable", "Second syllable", "Later"], t = v.map(x => [x.o, Math.min(2, x.i)]), b = [...new Set(t.map(x => x[1]))].sort(); return b.length < 2 ? LYDB.sorter(r, n) : SO("Which syllable is stressed?", b.map(i => k[i]), t.map(([o, i]) => [o, b.indexOf(i)]), v.map(x => x.vis(x.i)).join(", ")); }, "2345"],
   [LYDB.hvilken, "123"], [LYDB.sorter, "234"], [LYDB.finn, "23"],
-  [(r, n) => { const [o, b] = r.av(vindu(STUM, n)), v = [...new Set(o)].filter(c => c !== b && !(o === "mortgage" && c === "g")); return V(`Which letter is silent in "${o}"?`, b, r.trekk(v, 3), `The ${b} in "${o}" is not pronounced.`, { lyd: `{en:${o}}`, hint: "Say the word and compare it with the spelling." }); }, "1234"],
+  [(r, n) => { const [o, b, u = ""] = r.av(vindu(STUM, n)), v = [...new Set(o)].filter(c => c !== b && !u.includes(c)); return V(`Which letter is silent in "${o}"?`, b, r.trekk(v, 3), `The ${b} in "${o}" is not pronounced.`, { lyd: `{en:${o}}`, hint: "Say the word and compare it with the spelling." }); }, "1234"],
   [(r, n) => { const [a, b, ia, ib, h] = r.av(vindu(MINP, n)), q = r.sjanse(.5); return V("Listen. Which word do you hear?", q ? a : b, [q ? b : a], [`~<${a}> ${ia}, <${b}> ${ib}.`, h], { lyd: `{en:${q ? a : b}}`, lydtekst: q ? ia : ib, hint: h }); }],
-  [(r, n) => { const [a, b, ia, ib, h] = r.av(vindu(MINP, n)); const v = r.trekk(vindu(MINP, n), 3); return PA("Match the word with its pronunciation.", [...v.map(x => [x[0], x[2]]), [v[0][1], v[0][3]]], v.map(x => `~<${x[0]}> ${x[2]}, <${x[1]}> ${x[3]}`), { hint: "θ is the th in think. ʃ is sh. A colon-like mark (ː) means that the vowel is long." }); }, "345"],
+  [(r, n) => { const v = r.trekk(vindu(MINP, n), 3); return PA("Match the word with its pronunciation.", [...v.map(x => [x[0], x[2]]), [v[0][1], v[0][3]]], v.map(x => `~<${x[0]}> ${x[2]}, <${x[1]}> ${x[3]}`), { hint: "θ is the th in think. ʃ is sh. A colon-like mark (ː) means that the vowel is long." }); }, "345"],
   [(r, n) => { const x = r.av(HOMO), q = r.sjanse(.5), [N, W] = MIDTR[x[0]]; return V(`How is the missing word pronounced? ¤ ${q ? x[1] : x[3]}`, q ? W : N, [q ? N : W], `~<${x[0]}> er et ${q ? "verb" : "substantiv"} her, og da ligger trykket på ${q ? "siste" : "første"} stavelse: **${q ? W : N}**.`, { hint: "Is the missing word a noun or a verb?" }); }, "345"]
 ], `
 5? Which word is stressed if the speaker means "not Peter, but someone else"? ¤ I didn't say Peter took the money. | Peter | say | money | took || We stress the word we want to contrast. Stress another word, and the sentence means something else.
@@ -952,7 +960,7 @@ He ran like a hunted animal. | simile | "like"
 It was a small house for such a large silence. | contrast | small against large
 Never again. Never again would she wait for him. | repetition | "never again" twice
 The old car coughed and gave up. | personification | cars do not cough or give up
-Time is a thief. | metaphor | time is called a thief
+Her memory was a museum with the lights off. | metaphor | the memory is called a museum
 My bag weighs a ton. | hyperbole | an exaggeration
 The bright boats bobbed in the bay. | alliteration | b – b – b – b
 As she locked the door, she did not notice that the window was still open. | foreshadowing | we suspect that the window will matter
@@ -965,11 +973,11 @@ It would be the last time they all sat at the same table. | foreshadowing | it t
 The moon hid its face behind a cloud. | personification | the moon has no face to hide
 His words were knives. | metaphor | words are called knives
 Outside, the children laughed; inside, nobody spoke. | contrast | laughter against silence
-She smiled as a locked door might smile. | simile | "as"
+She nodded as a judge nods before the verdict. | simile | "as"
 "Nothing ever happens here," he said, and lit the old stove. | foreshadowing | a line like this makes the reader expect that something will
 `, { hva: "literary device", sort: "Sort the examples by device.", hint: "Is something compared, exaggerated, repeated, or treated like a person?" });
 ferd({
-  id: "e11-novelle", kap: "Reading", navn: "Short stories", ikon: "“ ”", om: "Les korte noveller og tolk det som ikke står rett ut.", lang: true, rask: LITT.rask,
+  id: "e11-novelle", kap: "Reading", navn: "Reading short fiction", ikon: "“ ”", om: "Les korte noveller og tolk det som ikke står rett ut.", lang: true, rask: LITT.rask,
   hint: "Go back to the text and find the sentence that proves your answer.",
   forklar: () => [
     { t: "Å **analysere** er å forklare *hvordan* teksten gjør det den gjør. Å **tolke** er å si hva det betyr. Du trenger begge deler, og begge må ha bevis i teksten.", f: bokser([["Point", "<The narrator feels guilty.>", "bla"], ["Evidence", "<\"I still have the key,\" she says twice.>", "gronn"], ["Explanation", "<The repetition shows that she cannot let go of what she did.>", "lilla"]]) },
@@ -995,7 +1003,7 @@ He turned round slowly, as if he had heard music. "I've got biscuits," he said.
 
 When the new bus finally came, its lights sweeping over the snow, neither of them stood up at once.
 :? When does the story take place? | on a winter night | early on a spring morning | on a summer evening | in the middle of the day || "One night in January", and it is snowing.
-:? What do we learn about Dara's job? | She is invisible to the people she works for. | She is a manager who works far too much. | She has only just started in the company. | She repairs the buses that go to Harwood. || She cleans offices "where nobody knew her name".
+:? What do we learn about Dara's job? | She is invisible to the people she works for. | She is a manager who works far too much. | She has only just started, and she is still learning the job. | She repairs the buses that go to Harwood. || She cleans offices "where nobody knew her name".
 :? Why does the author write that the driver turned "as if he had heard music"? | to show how much her few words meant to him | to tell us that there was a radio on the bus | to show that he was annoyed | to explain why the bus had stopped || It is a simile. Her voice is something rare and pleasant to him.
 :? What does the last sentence suggest? | They would have liked to stay and talk. | They are afraid to walk through the snow. | They have not noticed that the new bus is there. | They are angry because it took so long. || Nobody says it, but they do not stand up "at once".
 :F Which themes fit the story? | loneliness ; small acts of kindness | the love of technology ; revenge || Two people who meet every day without speaking finally share tea and biscuits.
@@ -1016,12 +1024,12 @@ I looked at the blue fence, the new curtains, the apple tree that nobody had cut
 "No," I said. "I know exactly where I am."
 
 I walked home the short way. The key was still on its nail. I moved it to a drawer.
-:? Who tells the story? | a first-person narrator who used to live in the house | the boy on the wall | a narrator outside the story who knows everything | the narrator's sister || "I still have the key": the narrator is "I".
+:? Who tells the story? | a first-person narrator who used to live in the house | the boy on the wall | a narrator outside the story who knows what everybody thinks | the narrator's sister || "I still have the key": the narrator is "I".
 :? What does the key most likely symbolise? | a tie to the past | wealth | a secret crime | the sister's anger || The key no longer opens anything, but the narrator keeps it.
 :? Why does the narrator "sometimes take the long way home"? | in order to pass the old house | because the short road is closed | to walk the dog | to visit the sister || "I know this because I sometimes take the long way home."
-:? What does it mean that the key is moved to a drawer? | The narrator is beginning to let go, but not completely. | The narrator is hiding the key in order to break in. | The narrator has decided to give it back to the family. | The narrator no longer remembers what it is for. || The key is no longer on display, but it is not thrown away either.
-:M Which sentence shows that the narrator still feels that the garden belongs to the family? | A family with three boys lives there now. / They have painted the fence blue. / My mother's flowerbed. | 2 || The short fragment corrects the sentence before it. For the narrator it is still the mother's flowerbed.
-:F What has changed since the narrator lived there? | the colour of the fence ; the curtains | the apple tree ; the town || "the blue fence, the new curtains, the apple tree that nobody had cut down".
+:? What does it mean that the key is moved to a drawer? | The narrator is beginning to let go, but not completely. | The narrator is hiding the key in order to break in. | The narrator has decided to give it back to the new family. | The narrator no longer remembers what it is for. || The key is no longer on display, but it is not thrown away either.
+:M Which sentence shows that the garden still belongs to the narrator's own family, in the narrator's mind? | A family with three boys lives there now. / They have painted the fence blue. / My mother's flowerbed. | 2 || The short fragment corrects the sentence before it. For the narrator it is still the mother's flowerbed.
+:F What has changed since the narrator lived there? | the colour of the fence ; the curtains | the apple tree ; the wall || "the blue fence, the new curtains, the apple tree that nobody had cut down".
 # Translating
 The man at the bank had very clean hands. He folded them on the desk and spoke to me, not to my mother.
 
@@ -1039,8 +1047,8 @@ He looked at her, and then at me, and I saw that he understood what I had done. 
 
 "There is another way to apply," he said, slowly this time, and to both of us.
 :? Why does the man speak to the child and not to the mother? | He assumes that the mother does not understand English. | It is the child, not the mother, who has applied for the loan. | The mother has asked him not to speak directly to her. | He has known the child for many years, but not the mother. || The child is translating. The man treats the mother as if she were not there.
-:? What does the child do? | hides the bad news from the mother | translates every word exactly | refuses to translate | asks the man for more time || "He says they need a little more time" is not what he said.
-:? What does the "whole collection of words" tell us about the child? | The child has had to deal with adult problems early. | The child loves reading dictionaries. | The child is better at school than everyone else. | The child collects stamps and words. || The words come from the dentist, the school office and the council: places where the child has had to translate.
+:? What does the child do? | hides the bad news from the mother | translates every word exactly as it was said | refuses to translate | asks the man for more time || "He says they need a little more time" is not what he said.
+:? What does the "whole collection of words" tell us about the child? | The child has had to deal with adult problems early. | The child loves reading dictionaries. | The child is much better at school than everyone else. | The child collects stamps and words. || The words come from the dentist, the school office and the council: places where the child has had to translate.
 :? How does the man change at the end? | He starts to treat the mother as a person. | He becomes angry because the child has lied. | He decides to give them the money after all. | He pretends that he has not noticed anything. || He speaks "slowly this time, and to both of us".
 :M Which sentence shows that the visit was important to the mother? | The man at the bank had very clean hands. / My mother was wearing her good coat. / He folded them on the desk and spoke to me. | 1 || She has dressed up. She has also practised her "Thank you" on the bus.
 :? What is the main theme of the text? | growing up between two languages | how to apply for a loan | the danger of telling lies | the importance of clean hands || The child stands between the mother and society, and carries a responsibility too big for an eleven-year-old.
@@ -1058,10 +1066,10 @@ The blanket was empty.
 I want you to write that down, too: he was found within the hour, laughing, under the hedge, with a daisy in each hand. Nothing happened. Everybody makes such a fuss.
 
 Two minutes. Three at the most.
-:? What makes the narrator unreliable? | Details in the story show that much more time has passed. | The narrator admits that the whole story is a lie. | The narrator was a small child when it happened. | The narrator has heard the story from somebody else. || The sun has moved across the lawn, and the clock has been wrong since Easter.
+:? What makes the narrator unreliable? | Details in the story show that much more time has passed. | The narrator admits that the whole story is a lie. | The narrator was a small child when it happened. | The narrator was not there and has only heard about it later. || The sun has moved across the lawn, and the clock has been wrong since Easter.
 :M Which sentence reveals that the narrator was away for a long time? | It was my sister on the phone. / The garden gate was closed. / The sun had moved to the other side of the lawn. | 2 || The sun does not cross a lawn in two minutes.
 :? Who is the narrator probably speaking to? | someone who is writing a report | the sister who rang about the wedding | the baby, many years later | Mrs Pell, who owns the cat || "I want you to write that down, too".
-:? What is the effect of repeating "two minutes"? | It sounds as if the narrator is trying to convince himself or herself. | It proves beyond doubt that the narrator's claim is correct. | It makes the text funny and light-hearted from beginning to end. | It shows that the clock on the oven works after all. || When someone repeats a claim nobody has questioned, we begin to doubt it.
+:? What is the effect of repeating "two minutes"? | It sounds as if the narrator is trying to convince himself or herself. | It proves beyond doubt that the narrator's claim about the time is correct. | It makes the text funny and light-hearted from beginning to end. | It shows that the clock on the oven works after all. || When someone repeats a claim nobody has questioned, we begin to doubt it.
 :? What does "I may have put the kettle on" suggest? | The narrator did more than answer the phone. | The narrator has never liked drinking tea. | The narrator was not in the kitchen at all. | The narrator wanted to surprise the sister. || "May have" is a careful half-confession: one more thing that took time.
 :F Which words describe the narrator's tone? | defensive ; impatient | grateful ; dreamy || "Let me be clear", "Everybody makes such a fuss".
 # The Lighthouse Exam
@@ -1085,7 +1093,7 @@ He had not, in fact, asked her that. He looked at the question on his paper for 
 :? Where does the story take place? | on a small island with a lighthouse | in a city school with narrow windows | in a village close to a forest | on board a ship far out at sea || "rowed out to the lighthouse", "had lived on the rock".
 :? What does Tamsin compare a forest to? | the masts of ships | people at dinner | a large book | a city || "A lot of masts that never go anywhere": she uses the world she knows.
 :? What does Mr Quill do in the last sentence? | He rubs out the question. | He breaks the pencil. | He writes down a bad mark. | He gives the pencil to Tamsin. || The other end of a pencil is often a rubber. The gesture tells us that he has changed his mind.
-:? What does the text seem to criticise? | education that only rewards standard answers | teachers who refuse to use new technology | parents who live far away from the city | children who read more books than others || He has "given marks for spelling, for sums and for sitting still", but never for thinking.
+:? What does the text seem to criticise? | education that only rewards standard answers | teachers who refuse to use any kind of new technology | parents who live far away from the city | children who read more books than others || He has "given marks for spelling, for sums and for sitting still", but never for thinking.
 :? How does Tamsin's description of a city characterise it? | as a place where people are strangers | as a place where the food is good | as a place that is full of ships | as a place where everyone is safe || "A place where people do not know who is coming to dinner."
 :M Which sentence tells us most about what Mr Quill has valued as a teacher? | He wrote something in his notebook. / He had given marks for spelling, for sums and for sitting still. / Mr Quill looked out of the narrow window. | 1 || The list ends with "sitting still", which is hardly knowledge at all.
 # Fair Trade
@@ -1108,7 +1116,7 @@ Amara wrapped the blue bracelet carefully in newspaper and put it back under the
 "Two pounds," she said, and pointed at the hat. "For that."
 
 The husband laughed first. It took the woman a little longer.
-:? Why does Amara mention how long the bracelets take to make? | to show that the price is fair | to boast about her speed | because the woman asked her | to make the woman hurry || She answers an unfair offer with facts about the work.
+:? Why does Amara mention how long the bracelets take to make? | to show that the price is fair | to boast about her speed | because the woman asked her | to make the woman hurry up and decide || She answers an unfair offer with facts about the work.
 :? What does the woman's explanation to her husband reveal? | She talks about Amara as if she could not understand. | She has lived in the country long enough to know it well. | She admires the work that Amara has done. | She is worried that they have spent too much money. || "They expect you to haggle", said loudly in front of Amara.
 :? What is Amara's point when she offers two pounds for the hat? | to let the woman feel what her own offer was like | to get hold of a hat she has wanted for a long time | to show the husband that his wife is dishonest | to finish early and close the stall || She turns the situation round. The hat cost forty-five.
 :? What kind of irony do we find in "It's not about the money"? | The woman can afford the price, but still refuses to pay it. | The woman has forgotten to bring any money at all. | The bracelets are free, but the woman insists on paying. | Amara has plenty of money and does not need more. || Someone with a hat worth forty-five pounds is arguing about four.
@@ -1129,11 +1137,11 @@ She showed it to all of us, one by one.
 
 Even so, when she hung it up again, nobody took the front stairs.
 :? What is the "founder" in the portrait, really? | an actor in a stock photo | the grandfather of Mr Dunn | the man who started the firm | a painting of the cleaner || "Actor. Stock photo no. 2207."
-:? What is the effect of the portrait on the employees? | They behave as if they were being watched. | They become more creative and friendly. | They start to come late in the morning. | They ask the managers for higher wages. || They take the back stairs and shorten their breaks, although nobody has told them to.
+:? What is the effect of the portrait on the employees? | They behave as if they were being watched. | They become more creative and friendly. | They start to come late and leave early in the afternoon. | They ask the managers for higher wages. || They take the back stairs and shorten their breaks, although nobody has told them to.
 :? What does the ending suggest? | Fear can stay even when we know that it has no real cause. | Once people know the truth, they always become free. | The cleaner had probably invented the text on the back herself. | People soon get tired of looking at the same picture. || They have seen the proof, and "even so" they avoid the picture.
 :? Which word best describes the tone of the text? | satirical | romantic | celebratory | neutral, like a news report || The author makes fun of a workplace that runs on fear: "Somebody apologised to the wall."
 :M Which sentence shows that the managers benefited from the fear? | Coffee breaks grew shorter. / Production had risen by eleven per cent. / Ruth worked in accounts. | 1 || The number explains why the managers "were delighted".
-:? Why does the author tell us that Ruth "was not known for her imagination"? | It makes her strange claim more convincing. | It shows that she is lying. | It explains why she works with numbers. | It shows that the narrator dislikes her. || If even the least imaginative person feels watched, the feeling must be strong.
+:? Why does the author tell us that Ruth "was not known for her imagination"? | It makes her strange claim more convincing. | It shows that she is lying. | It explains why she prefers to work with numbers. | It shows that the narrator dislikes her. || If even the least imaginative person feels watched, the feeling must be strong.
 # Harbour Lights
 My grandmother speaks of the boat as if it had been a person. "She was stubborn," she says. "She did not want to leave Kingston, and she did not want to arrive in England."
 
@@ -1148,8 +1156,8 @@ When she tells it to me, she goes on. She tells me about the cards in the window
 "Did you ever want to go back?" I asked her once.
 
 She thought about it. "Every day," she said, "for the first forty years."
-:? Why did the grandmother think that the houses were factories? | They had chimneys, which she connected with industry. | They were much larger than any house she had seen. | A nurse had told her so in a letter. | There was no washing hanging outside them. || In Jamaica ordinary homes did not need chimneys for coal fires.
-:? What does the text suggest was written on the cards in the windows? | that people like her were not wanted as tenants | what a room would have cost in Jamaica | the way to the hospital where she would work | friendly greetings to people who had just arrived || She had to walk "from door to door … until it was dark". In the 1950s many landlords openly refused black tenants.
+:? Why did the grandmother think that the houses were factories? | They had chimneys, which she connected with industry. | They were much larger than any house she had seen. | A nurse had told her so in the letter she was carrying. | There was no washing hanging outside them. || In Jamaica ordinary homes did not need chimneys for coal fires.
+:? What does the text suggest was written on the cards in the windows? | that people like her were not wanted as tenants | what a room would have cost in Jamaica | the way to the hospital where she would work | friendly greetings to people who had just arrived || She had to walk "from door to door … until it was dark". In the 1950s many landlords openly refused Black tenants.
 :? Why does she tell two versions of the story? | She gives visitors the funny part and her grandchild the whole truth. | She has forgotten most of what happened and has to guess the rest. | She wants the visitors to feel guilty and leave as soon as possible. | She made up the first version in order to seem younger than she is. || "When she tells it to me, she goes on."
 :? What device is used when she says that the boat "was stubborn"? | personification | alliteration | simile | foreshadowing || The boat gets a human quality, and it mirrors her own mixed feelings.
 :? How should we understand "Every day, for the first forty years"? | as humour with real pain in it | as proof that she cannot count | as a promise to go back | as a complaint about the food || The answer sounds like a joke, but it says that she longed for home for most of her life.
@@ -1386,10 +1394,10 @@ Thirty companies in the region have tested a four-day working week for six month
 
 Friday off, every single week! I have been part of the four-day trial since spring, and I will never go back. I sleep better, I see more of my kids, and my boss says that we get just as much done. Every company in the country should do this tomorrow. If your employer says no, ask yourself what they are really afraid of.
 :? Which text is mainly written to inform? | Text A | Text B | both of them | neither of them || Text A reports results, gives numbers and quotes an expert. Text B wants to convince.
-:? What does Text A tell us that Text B leaves out? | that some companies left the project | that sleep can improve | that people had Fridays off | that the trial has taken place || "Four companies left the project early." It is an important piece of the picture.
-:? Why does Professor Adeyemi mention that "the sample is small"? | It means that we should be careful about general conclusions. | It means that the study contains several mistakes. | It means that the companies in the study were lying. | It means that the working week should be even shorter. || Thirty companies in one region do not tell us how it would go everywhere.
+:? What does Text A tell us that Text B leaves out? | that some companies left the project | that sleep can improve | that people had Fridays off | that the trial has gone on since the spring || "Four companies left the project early." It is an important piece of the picture.
+:? Why does Professor Adeyemi mention that "the sample is small"? | It means that we should be careful about general conclusions. | It means that the study contains several mistakes and must be done again. | It means that the companies in the study were lying. | It means that the working week should be even shorter. || Thirty companies in one region do not tell us how it would go everywhere.
 :F Which features make Text B persuasive? | personal experience ; a strong recommendation ; a suggestive question at the end | references to a published report ; an interview with an expert || Text B appeals to feelings and speaks directly to the reader.
-:? How can Text B be used in an essay about the topic? | as an example of how an employee experiences the trial | as proof that production does not fall | as a source for how many companies took part | as a neutral summary of the research || One person's experience is real, but it cannot prove what happens in general.
+:? How can Text B be used in an essay about the topic? | as an example of how an employee experiences the trial | as proof that production does not fall | as a reliable source for how many companies took part in it | as a neutral summary of the research || One person's experience is real, but it cannot prove what happens in general.
 :M Which sentence in Text B is the clearest generalisation? | I have been part of the four-day trial since spring. / I sleep better, I see more of my kids. / Every company in the country should do this tomorrow. | 2 || From one person's experience to "every company in the country".
 # Library or Luxury Flats?
 **Text A: press release from Brightstone Homes**
@@ -1401,11 +1409,11 @@ Brightstone Homes is proud to present The Reading Rooms, a unique opportunity to
 The library on Mill Street is not "former". It is open today, and it was full when I was there on Saturday. It is the only warm, dry place in the centre where you can sit down without buying something. The council says that it costs too much to run. It costs about as much per year as the new roundabout. I know which of them taught me to read.
 Joan Whitlock, retired bus driver
 :? What does the word "former" in Text A suggest? | that the library has already closed | that the library is beautiful | that the library is far too small | that the library will reopen soon || Text B points out that this is not true: the library is still open.
-:? What is the purpose of Text A? | to sell flats and create goodwill | to explain how libraries work | to criticise the town council | to invite people to a debate || A press release from a company presents its own project in the best possible light.
-:? What does Text B achieve with the comparison to the roundabout? | It suggests that the money exists, but is used on other things. | It explains to readers where the library is located. | It shows that the writer is strongly against all traffic. | It proves that roundabouts are cheaper than libraries. || It is a matter of priorities, not only of money.
+:? What is the purpose of Text A? | to sell flats and create goodwill | to explain how public libraries work | to criticise the town council | to invite people to a debate || A press release from a company presents its own project in the best possible light.
+:? What does Text B achieve with the comparison to the roundabout? | It suggests that the money exists, but is used on other things. | It explains to readers where the library is located. | It shows that the writer is strongly against all traffic in the town. | It proves that roundabouts are cheaper than libraries. || It is a matter of priorities, not only of money.
 :? "I know which of them taught me to read." Which appeal is strongest here? | pathos | logos | neither, it is a neutral fact | an appeal to an expert || The writer's own story awakens feelings in the reader.
 :F Which positively loaded words does Text A use? | unique ; loved ; exclusive ; new life | former ; twenty-four ; building || Words like these are typical of advertising: they praise without proving anything.
-:? What would you need in order to judge the council's claim about costs? | the library's budget and visitor numbers | more letters from readers like Joan | a prettier drawing of the apartments | the price of the largest apartment || Neither of the texts gives any figures you can check.
+:? What would you need in order to judge the council's claim about costs? | the library's budget and visitor numbers | more letters from readers like Joan | a prettier drawing of the apartments | the price and the size of the largest apartment || Neither of the texts gives any figures you can check.
 # Sharks
 **Text A: encyclopedia entry**
 
@@ -1415,10 +1423,10 @@ There are more than 500 known species of shark. The smallest are about twenty ce
 
 You thought the water was safe. You were wrong. This summer, something is waiting beneath the surface. It is older than man. It is stronger than fear. And it has already seen you.
 :? What does Text B want to do? | make you feel fear and buy a ticket | teach you about the biology of sharks | warn you about swimming this summer | tell you how to protect threatened species || It is an advertisement for a film.
-:? Which sentence would fit best in Text A? | Sharks have been on earth for over 400 million years. | They are the silent killers of the deep. | Nobody who meets a shark will ever forget it. | You had better stay out of the water this year. || It is a verifiable fact in a neutral tone.
+:? Which sentence would fit best in Text A? | Sharks have been on earth for over 400 million years. | They are the silent killers of the deep. | Nobody who meets a shark will ever forget those cold, black eyes. | You had better stay out of the water this year. || It is a verifiable fact in a neutral tone.
 :? What is the effect of the short sentences in Text B? | They create tension. | They give more information. | They make the text formal. | They calm the reader down. || "You were wrong." The pauses leave room for fear.
 :? What do the texts together show us? | that popular culture can give a false picture of reality | that encyclopedias are less exciting and therefore wrong | that films about animals are always based on real facts | that sharks are more dangerous than scientists believe || Most sharks are harmless, but films have made them symbols of danger.
-:? Who does "you" refer to in Text B? | anyone who reads the poster | a character in the film | the owner of the cinema | the shark || Direct address makes it personal and frightening.
+:? Who does "you" refer to in Text B? | anyone who reads the poster | a character in the film | the people who own the cinema | the shark || Direct address makes it personal and frightening.
 :F Which facts can you find in Text A? | Most sharks are not dangerous to people. ; Overfishing is a threat to many species. | Sharks are the largest animals in the sea. ; Shark attacks are becoming more common. || The whale shark is the largest fish, but some whales are larger. The text says nothing about an increase.
 # Screens in the Bedroom
 **Text A: advice from a health service**
@@ -1427,11 +1435,11 @@ Good sleep is important for learning and mood. We recommend that teenagers put t
 
 **Text B: advertisement**
 
-SLEEPWELL™ GLASSES. 9 out of 10 users fall asleep faster! Our scientifically designed orange lenses block the blue light that is destroying your sleep. Scroll as long as you like and wake up fresh. Only today: two pairs for the price of one.
-:? What does Text A admit that Text B hides? | that nobody knows for sure what the cause is | that sleep is important for learning | that screens can be used at night | that glasses can have orange lenses || Text A says, "It is not certain what causes the link." Text B claims that blue light "is destroying your sleep".
+ORANGE DREAM GLASSES. 9 out of 10 users fall asleep faster! Our scientifically designed orange lenses block the blue light that is destroying your sleep. Scroll as long as you like and wake up fresh. Only today: two pairs for the price of one.
+:? What does Text A admit that Text B hides? | that nobody knows for sure what the cause is | that sleep is important for learning | that some people look at their screens at night | that glasses can have orange lenses || Text A says, "It is not certain what causes the link." Text B claims that blue light "is destroying your sleep".
 :? What is wrong with "9 out of 10 users"? | We do not know how many were asked, or how. | Nine is not a large enough part of ten. | It should have been written as a percentage. | Users of a product are never allowed to answer. || Ten customers who got free glasses? The number says nothing without the method.
 :? "Scientifically designed" is a phrase that … | sounds impressive but proves nothing. | shows that the glasses have been tested. | is only used in medical journals. | makes the text more balanced. || Anyone can write this. Ask for the study.
-:? "Studies have found a link between A and B." What does this mean? | A and B occur together, but we do not know that A causes B. | A has been shown to be the one and only cause of B. | A and B have nothing at all to do with each other. | B always comes before A in the life of a teenager. || This is the difference between correlation and causation.
+:? "Studies have found a link between A and B." What does this mean? | A and B occur together, but we do not know that A causes B. | A has been shown to be the one and only cause of B in every case. | A and B have nothing at all to do with each other. | B always comes before A in the life of a teenager. || This is the difference between correlation and causation.
 :F Which advertising techniques do you see in Text B? | time pressure ; impressive numbers ; promises without conditions | a careful conclusion ; a named researcher || "Only today", "9 out of 10", "as long as you like".
 :? Which text is the more trustworthy source on sleep, and why? | Text A, because it is careful and does not sell anything | Text B, because it gives an exact number and a guarantee | Text B, because the word "scientifically" is used | neither of them, because sleep cannot be studied || Look at the purpose: who gains something if you believe the text?
 # The Bridge Protest
@@ -1444,10 +1452,10 @@ Traffic was brought to a standstill yesterday when activists blocked the Old Bri
 Around four hundred people gathered peacefully on the Old Bridge yesterday to call for cleaner air. Families brought cakes and music. "My daughter has asthma, and we live thirty metres from this road," said Leila Haddad. The police asked eleven people to move. The demonstration ended after three hours, as planned.
 :? Which fact do both texts agree on? | The protest lasted for three hours. | About four hundred people took part. | A man missed his hospital appointment. | Families brought cakes and music. || Only this fact, the bridge and the number eleven are found in both.
 :? How do the two texts describe what the police did? | A says "removed", B says "asked … to move". | A says "arrested", B says "attacked". | A says "asked", B says "removed". | Neither of them mentions the police. || "Removed" sounds dramatic, "asked to move" sounds calm. Both may describe the same situation.
-:? What is the effect of whom the journalists chose to interview? | Each quotation leads the reader towards one side. | Both quotations are neutral and factual. | The quotations show that the texts are invented. | The quotations make both of the texts humorous. || Cole suffers from the protest, Haddad from the traffic. The choice of voices is also a choice of angle.
+:? What is the effect of whom the journalists chose to interview? | Each quotation leads the reader towards one side. | Both quotations are neutral and factual. | The quotations show that the texts are invented. | The quotations make both of the texts humorous and light. || Cole suffers from the protest, Haddad from the traffic. The choice of voices is also a choice of angle.
 :? Which piece of information is missing from Text A? | that the protest was peaceful and planned to last three hours | that the traffic stopped while the protest was going on | that the protesters wanted the bridge closed to private cars | that the police had to deal with eleven of the protesters || Leaving something out can shape the reader's impression as much as adding something.
 :F Which words show the attitude of the writer? | standstill ; blocked | bridge ; yesterday ; hours || Compare with "gathered peacefully". The same event, two different frames.
-:? What is the best way to use these texts in a report about the protest? | Use both, and say where each piece of information comes from. | Use only the text that you agree with yourself. | Mix them together without naming the sources. | Leave both out, because they disagree with each other. || Two angles give a fuller picture, but the reader must know who says what.
+:? What is the best way to use these texts in a report about the protest? | Use both, and say where each piece of information comes from. | Use only the text that you agree with, and ignore the other one. | Mix them together without naming the sources. | Leave both out, because they disagree with each other. || Two angles give a fuller picture, but the reader must know who says what.
 # English Only?
 **Text A: opinion column**
 
@@ -1459,8 +1467,8 @@ Welsh is a Celtic language. In the 2021 census, about 538,000 people aged three 
 :? Which text gives the reader figures that can be checked? | Text B | Text A | both of them | neither of them || Text B gives years and percentages from the census.
 :? What does the figure from 2021 show compared with 2011? | The share of Welsh speakers had fallen a little. | The share of Welsh speakers had doubled. | The share was exactly the same as before. | Nobody had been asked about it in 2011. || From 19 to 17.8 per cent.
 :? How do the texts complement each other? | B gives the numbers, and A explains what they mean to people. | A gives the numbers, and B explains the feelings behind them. | Both of them present the same facts in the same order. | They are about two completely different languages. || Together they give both facts and experience.
-:? "Welsh was once beaten out of children" is meant … | both literally and figuratively. | only as a joke. | as a description of a game. | as praise of the old schools. || Children in some schools in the nineteenth century were punished for speaking Welsh, and the language was also pushed away in other ways.
-:? Which Norwegian parallel is the most relevant? | the Norwegianisation policy towards the Sami | the introduction of the metric system | the dialects spoken in Trøndelag | the Norwegian constitution of 1814 || Sami and Kven children also met a school that wanted to remove their language.
+:? "Welsh was once beaten out of children" is meant … | both literally and figuratively. | only as a joke. | as a description of an old Welsh game. | as praise of the old schools. || Children in some schools in the nineteenth century were punished for speaking Welsh, and the language was also pushed away in other ways.
+:? Which Norwegian parallel is the most relevant? | the Norwegianisation policy towards the Sami | the introduction of the metric system in the 1870s | the dialects spoken in Trøndelag | the Norwegian constitution of 1814 || Sami and Kven children also met a school that wanted to remove their language.
 :M Which sentence states the main point of Text A most clearly? | A language is more than a tool. / Today it is on road signs, on television and in parliament. / That did not happen by itself. | 0 || The column begins with its thesis, and the rest supports it.
 # Zoos
 **Text A: from a zoo's website**
@@ -1470,7 +1478,7 @@ Every year more than half a million visitors learn about endangered animals at o
 **Text B: from an animal rights organisation**
 
 A wild tiger may roam over an area of hundreds of square kilometres. In a zoo it walks the same forty steps, day after day. Most animals in zoos do not belong to threatened species, and only a few are ever released. We do not teach children respect for animals by locking them up.
-:? What is the strongest factual argument in Text A? | A species that was extinct in the wild has been brought back. | Children who see a tiger will always protect nature. | The zoo has a great many visitors each year. | The website is written by people who love animals. || The Arabian oryx is a concrete and verifiable example.
+:? What is the strongest factual argument in Text A? | A species that was extinct in the wild has been brought back. | Children who see a tiger will always protect nature. | The zoo has a great many visitors each year. | The website is written by people who love animals and know them well. || The Arabian oryx is a concrete and verifiable example.
 :? "A future protector of nature is born." What kind of statement is this? | a claim without evidence | a scientific fact | a quotation from a child | a definition || It sounds nice, but nobody has shown that it works like this.
 :? How does Text B answer Text A? | It points out that few animals are ever released. | It denies that the oryx has ever existed. | It agrees that zoos save most threatened species. | It says that tigers prefer to live in small areas. || This limits the value of the breeding argument.
 :? Which device is used in "hundreds of square kilometres" and "the same forty steps"? | contrast | rhyme | understatement | alliteration || The large number against the small one makes the reader feel the difference.
@@ -1485,9 +1493,9 @@ Our model shows that up to 40 per cent of today's working hours could be affecte
 
 ROBOTS WILL TAKE NEARLY HALF OF ALL JOBS. A shocking new report warns that 40 per cent of us could soon be out of work.
 :? What has the newspaper done with the number? | It has turned "affected" into "taken". | It has written the number incorrectly. | It has left out the number completely. | It has translated it into another language. || The report says explicitly that "affected" does not mean "lost".
-:? What has happened to the words "up to"? | They have disappeared, so the claim has become stronger. | They have been moved to the end of the introduction. | They have been explained in more detail than before. | They have been replaced by "fewer than". || "Up to 40 per cent" is the maximum, not the expected result.
-:? What is the lesson for a critical reader? | Find the original source before you share the headline. | Never trust reports that contain percentages. | Always believe the text that is the shortest. | Newspapers are not allowed to write about reports. || The road from report to headline often makes findings simpler and more dramatic.
-:? What does "the uncertainty is considerable" tell us about Text A? | The writers are open about the limits of their model. | The writers have not done their job properly. | The writers want to frighten the readers. | The writers disagree about what a robot is. || To say what you do not know is a sign of quality.
+:? What has happened to the words "up to"? | They have disappeared, so the claim has become stronger. | They have been moved to the very end of the introduction. | They have been explained in more detail than before. | They have been replaced by "fewer than". || "Up to 40 per cent" is the maximum, not the expected result.
+:? What is the lesson for a critical reader? | Find the original source before you share the headline. | Never trust reports that contain percentages. | Always believe the text that is the shortest. | Newspapers are not allowed to write about scientific reports. || The road from report to headline often makes findings simpler and more dramatic.
+:? What does "the uncertainty is considerable" tell us about Text A? | The writers are open about the limits of their model. | The writers have not done their job properly. | The writers want to frighten the readers into changing jobs. | The writers disagree about what a robot is. || To say what you do not know is a sign of quality.
 :F Which words in Text B create drama? | shocking ; warns ; take | report ; per cent || Compare with the calm language in Text A.
 :? What is "40 per cent" a share of in Text A? | working hours | workers | companies | robots || Hours are not people. Always ask: per cent of what?
 `)
@@ -1507,12 +1515,12 @@ A ship is a dot on the horizon under a black sky. | long shot | nature is large,
 The bully leans over the camera and blocks out the sky. | low angle | he seems threatening
 A dog barks, and all the characters turn round. | diegetic sound | they react to it
 A voice says: "That was the summer everything changed." Nobody in the scene reacts. | non-diegetic sound | a voice-over is meant for us only
-We see the door handle through the keyhole, just as the child sees it. | point-of-view shot | our view is the child's
+We see the room through a keyhole, just as the child sees it. | point-of-view shot | our view is the child's
 The wedding guests laugh. In another city, the groom is boarding a train. | cross-cutting | the film connects two places
 We look down on a queue of people that winds like a grey snake. | high angle | each person seems unimportant
 `, { hva: "film technique", spm: "Which film technique is described?", finn: "Which of these is an example of #?", sort: "Sort the examples by technique.", hint: "Where is the camera? Who can hear the sound?" });
 ferd({
-  id: "e11-film", kap: "Reading", navn: "Film, music and games", ikon: "REC", om: "Hva kameraet, lyden, teksten og reglene forteller deg.", rask: FILM.rask,
+  id: "e11-film", kap: "Reading", navn: "Stories on screen and in sound", ikon: "REC", om: "Hva kameraet, lyden, teksten og reglene forteller deg.", rask: FILM.rask,
   hint: "Ask how it makes you feel first. Then ask what creates that feeling.",
   forklar: () => [
     { t: "En film forteller med **kamera, lys, lyd og klipp**. Når du analyserer, er mønsteret det samme som i en novelle: Hva ser vi, hvordan er det gjort, og hva gjør det med oss?", f: spalter([["Hva?", "bla", ["en liten gutt i en stor hall"]], ["Hvordan?", "gronn", ["<high angle>, blått lys"]], ["Virkning?", "lilla", ["han virker liten og alene"]]]) },
@@ -1525,13 +1533,13 @@ ferd({
 12? A film scene is filmed in cold blue light. What feeling does this often create? | sadness or danger | warmth and safety | joy and celebration | hunger and thirst || Colours have associations. Cold blue is often used for loneliness, warm yellow for home and comfort.
 12P Match each choice with its usual effect. | fast cutting = energy or stress ; slow motion = weight and importance ; silence = tension ; warm light = comfort || These are tendencies, not laws. A director can play against what we expect.
 23? A game never tells the player what is right. Every choice helps one person and hurts another. What does this design make the player think about? | that decisions have costs | that games need a winner | that speed is important | that the player is always good || The meaning lies in the rules: there is no perfect choice.
-23? In a song, the verses are quiet and the chorus is loud, with many voices. What can this contrast express? | going from being alone to being part of something | going from the past into the distant future | a technical fault during the recording | that the singer has forgotten the words || Form and content support each other. The arrangement is part of the message.
+23? In a song, the verses are quiet and the chorus is loud, with many voices. What can this contrast express? | going from being alone to being part of something | going from the past into the distant future | a technical fault in the studio during the recording | that the singer has forgotten the words || Form and content support each other. The arrangement is part of the message.
 34? A cheerful pop melody is combined with lyrics about losing someone. What is the effect? | an ironic or bittersweet contrast | a mistake that confuses the listener | a stronger feeling of pure happiness | no effect, as nobody hears the words || When sound and words pull in different directions, we begin to listen more closely.
 34? A film shows an old factory town only in grey, except for one red dress. What does the red dress do? | It draws our eyes and suggests something important. | It shows that the film was made on a low budget. | It proves that the story takes place in the past. | It tells us that the town is rich and lively. || Contrast in colour works like underlining in a text.
-45? Which sentence is the best piece of film analysis? | The high angle makes the girl look tiny, which stresses how powerless she is at the new school. | The girl is at a new school and she is very sad, and then she goes home on the bus. | The scene is really good, and the actress who plays the girl is one of my favourites. | There is a high angle, a close-up and some music in this scene from the film. || It names a technique, points to a concrete detail and explains the effect.
+45? Which sentence is the best piece of film analysis? | The high angle makes the girl look tiny, which stresses how powerless she is at the new school. | The girl is at a new school and she is very sad, and then she goes home on the bus. | The scene is really good, and the actress who plays the girl is one of my favourites, so I was very moved. | There is a high angle, a close-up and some music in this scene from the film. || It names a technique, points to a concrete detail and explains the effect.
 45R Put the parts of an analysis in a logical order. | Present the film and the scene you have chosen. / Describe what we see and hear. / Name the techniques that are used. / Explain what effect the techniques have. / Connect the scene to the theme of the whole film. || From the concrete to the general: first what, then how, then why.
 45F Which questions are useful when you analyse a video game? | What does the player have to do to succeed? ; From whose perspective do we see the world? ; What happens if the player does nothing? | How many copies has it sold? ; Which console is the most expensive? || Sales figures tell us about popularity, not about form and meaning.
-5? A historical film leaves out that the hero owned slaves. What is the most precise criticism? | The omission gives the audience a misleading picture of him. | Films must never be about people who have really lived. | The film is boring because it is about history. | The costumes are probably not correct either. || A film has to select, but what is left out can change the meaning of the whole story.
+5? A historical film leaves out that the hero owned slaves. What is the most precise criticism? | The omission gives the audience a misleading picture of him. | Films must never be about people who have really lived. | The film is boring because it is about history. | The costumes are probably not correct for that period either. || A film has to select, but what is left out can change the meaning of the whole story.
 5? A drama series mixes real news footage with invented scenes. Why can this be a problem? | Viewers may not know what is fact and what is fiction. | News footage is always of poorer quality than film. | Invented scenes are not allowed on television. | The actors will have less to do in each episode. || The real footage lends its credibility to the invented scenes.
 `);
 }

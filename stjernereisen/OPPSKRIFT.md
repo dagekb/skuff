@@ -37,7 +37,7 @@ I JavaScript-strenger må `\` dobles: `"$\\frac{1}{2}$"`, eller bruk String.raw.
 \approx \pm \infty \pi` (greske bokstaver) `\int_{a}^{b} \sum \lim_{x \to 2} \vec{a} \overline{} \binom{n}{k} \text{…} \farge{rod}{…} \vek{1 \\ 2}
 \cases{a & b \\ c & d} \Rightarrow \Leftrightarrow \lor \in \cup \cap \mathbb{R} \sin \cos \tan \ln \lg \quad`. Desimaltegn er komma, gangetegn `·`.
 Bruk `tall(x)` når et tall settes inn i vanlig tekst (12345.5 → «12 345,5», minus blir «−»), og `tallord(n)` for ord.
-I formler skrives desimaltall med `tall(x)` også. Tallene i `{…}`-merker kan ikke inneholde krøllparenteser.
+Parenteser rundt brøker og vektorer blir store av seg selv. I formler skrives desimaltall med `tall(x)` også. Tallene i `{…}`-merker kan ikke inneholde krøllparenteser.
 
 ## Tilfeldighet: `r`
 `r.hel(a, b)` (begge ender med), `r.ikke0(a, b)`, `r.des(a, b, desimaler)`, `r.av(liste)`, `r.sjanse(.5)`, `r.bland(liste)`, `r.trekk(liste, n)`,
@@ -57,12 +57,12 @@ Felles felt: `sp` (spørsmålet, må være med), `fig` (figur over svaret), `lyd
 | `tall` | `svar`: tall, `[teller, nevner]` eller `[hel, teller, nevner]`. `enhet`, `foran`, `tol` (tillatt avvik, bruk ved avrunding), `forkortet: true` |
 | `tekst` | `svar`: ord/setning eller liste med godtatte. `noye: true` når store bokstaver og tegn teller. `start`: feil tekst som skal rettes. `tegn: ["é"]` ekstra taster |
 | `haand` | `ord` (1–9 bokstaver/sifre, skrives med finger eller Apple Pencil). `spor: true` følger strekene |
-| `bygg` | `svar: [biter i rekkefølge]`, `ekstra: []`, `skille: " "` for ord til setning (standard ""), `ogsaa: ["annen riktig rekkefølge"]` |
+| `bygg` | `svar: [biter i rekkefølge]`, `ekstra: []`, `skille: " "` for ord til setning (standard ""), `ogsaa: ["annen riktig rekkefølge"]` (mellomrom betyr ingenting), `tomt: "teksten før noe er valgt"` |
 | `rekke` | `svar: [3–8 i riktig rekkefølge]`, `liggende: true`, `mono: true` for kodelinjer |
 | `par` | `par: [[venstre, høyre], …]` 2–6 par |
 | `sorter` | `kurver: [2–4 navn]`, `ting: [[tekst, kurvnummer], …]` 3–10 |
 | `fyll` | `tekst: "Jeg [har|hadde|ha] en [hund]."` Første er riktig, resten er feil. Bare ett alternativ: eleven skriver selv. Finnes det flere riktige svar da, settes `godta: [["I am"], [], …]`, én liste per hull |
-| `merk` | `tekst: "Den [store] hunden løp [fort]."` (trykk på ordene i klammer), eller `biter: [setninger]` + `svar: [nummer fra 0]`, `mono: true` for kodelinjer |
+| `merk` | `tekst: "Den [store] hunden løp [fort]."` (trykk på ordene i klammer), eller `biter: [setninger]` + `svar: [nummer fra 0]`, `mono: true` for kodelinjer. `godta: ["ord"]`: ord som ikke er med i fasiten, men som ikke regnes som feil |
 | `tallinje` | `fra`, `til`, `steg` (streker), `vis` (hvilke som får tall), `snapp` (hvor nøyaktig), `svar`, `tol` |
 | `plott` | `x: [fra, til]`, `y: [fra, til]`, `svar: [[x, y], …]` eller `paa: x => 2 * x + 1` med `antall`. `linje: true`, `graf: {f: […]}` |
 | `uttrykk` | `svar: "2x+3"` (alt som er matematisk likt, godtas), `vars: "x"`, `form: "faktorisert"/"utvidet"/"enkel"`, `foran: "$f'(x)=$"`, `konstant: true` (+ C) |
@@ -82,11 +82,11 @@ F.oppstilling F.brok F.klokke F.penger F.vekt F.soyler F.sektor F.graf F.tabell 
 `F.kode F.regneark F.chat F.ark` (HTML: programkode, regneark, samtale og tekstark),
 eller egne med `F.svg(bredde, høyde, innhold)` og `F.tx F.linje F.bue F.smil`. `F.steg(["2x+3=11", ["2x=8", "trekk fra 3"], "x=4"])` viser en
 utregning linje for linje. Linjene i `F.steg` er formler: vanlig tekst må stå i `\\text{…}`, eller som den lille forklaringen ved siden av. Animasjon: `A.inn A.ut A.vis A.flytt A.puls A.rist A.voks A.snu A.tegn A.rekke` (sekunder: d = når, v = hvor lenge).
-Farger: `rod bla gronn oransje lilla rosa gul turkis graa brun ink`. En figur i spørsmålet må aldri røpe svaret (husk alt-teksten og `navn`).
+Farger: `rod bla gronn oransje lilla rosa gul turkis graa brun ink`. Bruk bare disse navnene: et ukjent navn blir svart, og testen sier fra. I en forklaring står figuren over teksten, men under når teksten slutter med kolon. En figur i spørsmålet må aldri røpe svaret (husk alt-teksten og `navn`).
 
 ## Prøving
 `node stjernereisen/test.js matte-5` lager 200 oppgaver av hver ferdighet og sjekker dem. `--vis <id>` skriver ut eksempler. Testen finner
-ikke faglige feil: regn og les gjennom selv.
+ikke faglige feil: regn og les gjennom selv. I matte til og med 2. trinn leses også svarene høyt når de er ord.
 
 Skal noe tegnes oppå `F.graf(o)`: `const { X, Y } = F.grafmaal(o)` gjør om fra koordinater til plass i figuren (margen til venstre varierer).
 
@@ -94,7 +94,7 @@ Skal noe tegnes oppå `F.graf(o)`: `const { X, Y } = F.grafmaal(o)` gjør om fra
 Alt som er engelsk i `sp`, `hint`, `losning`, `lyd` og forklaringene, står i `{en:…}`: «Hva betyr `{en:cat}`?». Da blir det lest med engelsk
 stemme, og eleven kan trykke på det for å høre det. Merket kan ikke inneholde krøllparenteser eller andre merker. Er svarene, valgene, brikkene
 eller teksten som skal fylles ut engelske, settes `sprak: "en"` på oppgaven (og i `passasje`), så siden vet det. `lyd: "{en:The dog is big.}"`
-gir en «Hør»-knapp. Noen enheter har ingen stemme: oppgaver med `lyd` må ha `lydtekst` når de ikke kan løses uten å høre, og da vises den.
+gir en «Hør»-knapp. Engelske ord inne i en norsk forklaring blir kursive fra 5. trinn når de ikke står i «» eller fet skrift. Noen enheter har ingen stemme: oppgaver med `lyd` må ha `lydtekst` når de ikke kan løses uten å høre, og da vises den.
 
 ## Planen for et trinn
 Se `js/plan.js` (formatet) og `plan/maal.js` (kompetansemålene fra Udir). `node stjernereisen/plan-test.js matte-5 --mal` sjekker at hvert mål

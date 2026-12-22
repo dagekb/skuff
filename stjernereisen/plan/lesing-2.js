@@ -14,7 +14,7 @@ plan("lesing", 2, {
     "Finne det du leter etter på lapper, skilt og plakater.",
     "Lese dikt, finne rimene og kjenne stemningen.",
     "Lese korte tekster på nynorsk.",
-    "Vite at vi snakker ulike dialekter, men skriver likt.",
+    "Vite at vi snakker ulike dialekter, men skriver bokmål eller nynorsk.",
     "Finne og låne bøker på biblioteket.",
     "Velge ord som gjør andre glade, lytte til andre og si hvorfor du mener noe."
   ],
@@ -23,8 +23,8 @@ plan("lesing", 2, {
     ["Å lese tabeller.", 3],
     ["Ord som er skrevet likt, men betyr ulike ting.", 3],
     ["Ordtak og eldre uttrykk.", 4],
-    ["Å sammenlikne to tekster om det samme.", 5],
-    ["Nynorsk bøying og grammatikk.", 6]
+    ["Å sammenligne to tekster om det samme.", 4],
+    ["Nynorsk bøying og grammatikk.", 7]
   ],
   uten: {},
   kap: [

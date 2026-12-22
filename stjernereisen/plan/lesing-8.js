@@ -23,7 +23,7 @@ plan("lesing", 8, {
     ["Tolke symboler og ironi i lengre tekster", 9],
     ["Analysere hvordan en tale er bygd opp", 9],
     ["Sammenligne kilder som er uenige", 9],
-    ["Lese svensk og dansk", 9],
+    ["Lese lengre tekster på svensk og dansk", 9],
     ["Forklare forskjeller mellom dialektene", 9],
     ["Litteraturhistorie, fra norrøn tid til i dag", 10],
     ["Avsløre falske nyheter og feilslutninger", 10]
@@ -34,7 +34,7 @@ plan("lesing", 8, {
       "l8-strategier": "KM14201", "l8-nokkelord": "KM14201 KM14194", "l8-ordforraad": "KM14201 KM14186"
     } },
     { navn: "Noveller og romaner", om: "Hvem forteller, hva skjer, og hva blir ikke sagt?", ferd: {
-      "l8-novelle": "KM14193 KM14194", "l8-synsvinkel": "KM14193 KM14194", "l8-personskildring": "KM14193 KM14187", "l8-ungdom": "KM14198 KM14193"
+      "l8-novelle": "KM14193 KM14194 KM14198", "l8-synsvinkel": "KM14193 KM14194", "l8-personskildring": "KM14193 KM14187", "l8-ungdom": "KM14198 KM14193"
     } },
     { navn: "Dikt og språkbilder", om: "Når få ord sier mye.", ferd: {
       "l8-sprakbilder": "KM14192 KM14193", "l8-dikt": "KM14193 KM14197", "l8-virkemidler": "KM14192 KM14194"
@@ -46,7 +46,7 @@ plan("lesing", 8, {
       "l8-grafer": "KM14193 KM14190", "l8-sammensatt": "KM14189 KM14193"
     } },
     { navn: "Nynorsk og språk", om: "To skriftspråk og mange stemmer.", ferd: {
-      "l8-nynorsk": "KM14193 KM14201", "l8-nynorsk-fort": "KM14193 KM14198", "l8-spraknorge": "KM14195 KM14196"
+      "l8-nynorsk": "KM14193 KM14201", "l8-nynorsk-fort": "KM14193 KM14194", "l8-spraknorge": "KM14195 KM14196"
     } }
   ]
 });

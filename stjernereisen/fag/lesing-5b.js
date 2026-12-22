@@ -13,7 +13,7 @@ const TL = (sp, svar, losning, enhet, hint) => ({ type: "tall", sp, svar, losnin
 // Tekstene ligger fra lett til vanskelig. Nivået flytter et vindu på fire tekster gjennom listen.
 const vindu = (l, n, r, b = 4) => { const k = Math.round((n - 1) / 4 * Math.max(0, l.length - b)); return r.av(l.slice(k, k + b)); };
 // tekster: [{ t: tittel, x: tekst, f: figur, q: [spørsmål] }] eller funksjoner (r, n) som lager en slik. ekstra: (r, n) => korte oppgaver innimellom
-const NUMMER = ["", "første", "andre", "tredje", "fjerde", "femte", "sjette", "sjuende", "åttende", "niende"];
+const NUMMER = ["", "første", "andre", "tredje", "fjerde", "femte", "sjette", "sjuende", "åttende", "niende", "tiende", "ellevte", "tolvte", "trettende", "fjortende"];
 // Et tall som hint er nummeret på avsnittet der svaret står. Uten hint lages ett som passer til spørsmålet.
 const medHint = d => ({ ...d, hint: typeof d.hint === "number" ? `Se en gang til i ${NUMMER[d.hint]} avsnitt.` : d.hint || ({ rekke: "Finn det som skjer først i teksten. Gå så nedover, avsnitt for avsnitt.", par: "Ta det du er sikrest på først. Finn så resten igjen i teksten.", sorter: "Finn hver ting igjen i teksten før du legger den i en kurv.", merk: "Les alle setningene før du velger. Hvilken svarer på akkurat det du blir spurt om?", flervalg: "Sjekk hvert svar mot teksten, ett om gangen.", tall: "Let etter tallene i teksten. Se hva hvert av dem handler om.", tekst: "Let i teksten etter ord som ligner på ordene i spørsmålet." }[d.type] || (/«/.test(JSON.stringify(d.losning)) ? "Svaret står i teksten. Let etter ord som ligner på ordene i spørsmålet." : "Svaret står ikke rett ut. Hvilke spor finner du i teksten?")) });
 const lesing = (o, tekster) => ferdighet({ fag: "lesing", lang: true, faa: Math.min(12, tekster.length), ...o, oppgave(n, r) { if (o.ekstra && r.sjanse(o.andel || .3)) return o.ekstra(r, n); let t = vindu(tekster, n, r, o.bredde); if (typeof t === "function") t = t(r, n); return { passasje: { tittel: t.t, tekst: t.x, fig: t.f }, deler: t.q.map(medHint) }; } });
@@ -24,7 +24,7 @@ const nyFerd = o => ferdighet({ ...o, oppgave: (n, r) => { const d = o.oppgave(n
 
 /* Begreper: L = [[eksempel, gruppenummer, hvorfor], …], K = navnene på gruppene. Gir fire slags oppgaver av samme liste. */
 const begrep = (K, L, { sp = "Hva er dette?", hint, sitat = true, flere, ett, navn } = {}) => {
-  const s = t => sitat && t[0] !== "–" ? `«${t}»` : t, hvorfor = x => `${s(x[0])}${/[.!?][»)]?$/.test(s(x[0])) ? " " : ": "}**${K[x[1]]}**. ${x[2] || ""}`.trim(), rens = t => s(t).replace(/[{}]/g, ""), lite = k => navn ? K[k] : K[k][0].toLowerCase() + K[k].slice(1);
+  const s = t => sitat && !"–«".includes(t[0]) ? `«${t}»` : t, hvorfor = x => `${s(x[0])}${/[.!?][»)]?$/.test(s(x[0])) ? " " : ": "}**${K[x[1]]}**${/[?!.]$/.test(K[x[1]]) ? "" : "."} ${x[2] || ""}`.trim(), rens = t => s(t).replace(/[{}]/g, ""), lite = k => navn ? K[k] : K[k][0].toLowerCase() + K[k].slice(1);
   const B = {
     valg: (r, l = L) => { const x = r.av(l); return { type: "valg", sp: `${sp}\n\n{lilla:${rens(x[0])}}`, valg: K, svar: K[x[1]], losning: hvorfor(x), hint }; },
     sorter: (r, m = 6, l = L) => { const ut = []; K.forEach((_, i) => ut.push(...r.trekk(l.filter(x => x[1] === i), 1))); r.bland(l).forEach(x => { if (ut.length < m && !ut.includes(x)) ut.push(x); }); return { type: "sorter", sp: "Sorter eksemplene.", kurver: K, ting: r.bland(ut).map(x => [x[0], x[1]]), losning: ut.map(x => ({ t: hvorfor(x) })).slice(0, 8), hint }; },

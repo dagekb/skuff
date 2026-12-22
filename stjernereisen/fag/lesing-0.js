@@ -40,15 +40,15 @@ const snakk = (l, { d = .1, p = 1.1, m = 27 } = {}) => {
    FØRSKOLE
    ============================================================ */
 // ordet delt i stavelser, bilde, første lyd, siste lyd («-»: lyden og bokstaven stemmer ikke, brukes ikke der), gruppe
-const ORD0 = `katt 🐱 k t d|hund 🐶 h - d|ku 🐄 k u d|gris 🐷 g s d|hest 🐴 h t d|sau 🐑 s - d|mus 🐭 m s d|ka·nin 🐰 k n d|bjørn 🐻 b - d|rev 🦊 r v d|ulv 🐺 u v d|lø·ve 🦁 l e d|ti·ger 🐯 t r d|e·le·fant 🐘 e t d|a·pe 🐵 a e d|fisk 🐟 f k d|fugl 🐦 f l d|frosk 🐸 f k d|slan·ge 🐍 s - d|som·mer·fugl 🦋 s l d|bi·e 🐝 b e d|ed·der·kopp 🕷️ e p d|snegl 🐌 s l d|kro·ko·dil·le 🐊 k e d|skil·pad·de 🐢 - e d|and 🦆 a - d|ha·ne 🐓 h e d|ug·le 🦉 u e d|ping·vin 🐧 p n d|del·fin 🐬 d n d|hval 🐳 - l d|hai 🦈 h - d|krab·be 🦀 k e d|blekk·sprut 🐙 b t d|pa·pe·gøy·e 🦜 p e d|sva·ne 🦢 s e d|ka·mel 🐫 k l d|sji·raff 🦒 - f d|se·bra 🦓 s a d|pan·da 🐼 p a d|ko·a·la 🐨 k a d|nes·horn 🦏 n - d|flod·hest 🦛 f t d|geit 🐐 - t d|e·korn 🐿️ e - d|di·no·saur 🦕 d r d|dra·ge 🐉 d e d|en·hjør·ning 🦄 e - d|maur 🐜 m r d|flu·e 🪰 f e d|hø·ne 🐔 h e d|pinn·svin 🦔 p n d|flag·ger·mus 🦇 f s d|is·bjørn 🐻‍❄️ i - d|lar·ve 🐛 l e d|re·ke 🦐 r e d|ma·ri·hø·ne 🐞 m e d|ep·le 🍎 e e m|ba·nan 🍌 b n m|pæ·re 🍐 p e m|ap·pel·sin 🍊 a n m|si·tron 🍋 s n m|jord·bær 🍓 j r m|dru·er 🍇 d r m|a·na·nas 🍍 a s m|to·mat 🍅 t t m|gul·rot 🥕 g t m|po·tet 🥔 p t m|a·gurk 🥒 a k m|brok·ko·li 🥦 b i m|løk 🧅 l k m|sopp 🍄 s p n|brød 🍞 b - m|ost 🧀 o t m|egg 🥚 e g m|pøl·se 🌭 p e m|piz·za 🍕 p a m|ham·bur·ger 🍔 h r m|is 🍦 i s m|ka·ke 🍰 k e m|sjo·ko·la·de 🍫 - e m|vaf·fel 🧇 v l m|melk 🥛 m k m|hon·ning 🍯 h - m|pan·ne·ka·ker 🥞 p r m|bil 🚗 b l k|buss 🚌 b s k|tog 🚂 t g k|fly ✈️ f y k|båt ⛵ b t k|syk·kel 🚲 s l k|trak·tor 🚜 t r k|ra·kett 🚀 r t k|he·li·kop·ter 🚁 h r k|am·bu·lan·se 🚑 a e k|brann·bil 🚒 b l k|bal·long 🎈 b - t|ball ⚽ b l t|hus 🏠 h s t|telt ⛺ t t t|seng 🛏️ s - t|stol 🪑 s l t|dør 🚪 d r t|nøk·kel 🔑 n l t|klok·ke ⏰ k e t|bok 📕 b k t|bly·ant ✏️ b t t|saks ✂️ s s t|pa·ra·ply ☂️ p y t|hatt 🎩 h t t|sko 👟 s o t|sok·ker 🧦 s r t|buk·se 👖 b e t|kjo·le 👗 - e t|kro·ne 👑 k e t|bril·ler 👓 b r t|ring 💍 r - t|gi·tar 🎸 g r t|trom·pet 🎺 t t t|trom·me 🥁 t e t|fi·o·lin 🎻 f n t|ro·bot 🤖 r t t|bam·se 🧸 b e t|ga·ve 🎁 g e t|lys 🕯️ l s t|ham·mer 🔨 h r t|sag 🪚 s g t|kost 🧹 k t t|kopp ☕ k p t|ka·me·ra 📷 k a t|kof·fert 🧳 k t t|sol ☀️ s l n|må·ne 🌙 m e n|stjer·ne ⭐ - e n|regn·bu·e 🌈 r e n|blomst 🌼 b t n|ro·se 🌹 r e n|tre 🌳 t e n|kak·tus 🌵 k s n|snø·mann ⛄ s n n|vul·kan 🌋 v n n|øy·e 👁️ ø e f|ø·re 👂 ø e f|ne·se 👃 n e f|munn 👄 m n f|hånd ✋ h - f|fot 🦶 f t f|tann 🦷 t n f|ba·by 👶 b - f|spø·kel·se 👻 s e f|heks 🧙‍♀️ h s f|nis·se 🎅 n e f`
+const ORD0 = `katt 🐱 k t d|hund 🐶 h - d|ku 🐄 k u d|gris 🐷 g s d|hest 🐴 h t d|sau 🐑 s - d|mus 🐭 m s d|ka·nin 🐰 k n d|bjørn 🐻 b - d|rev 🦊 r v d|ulv 🐺 u v d|lø·ve 🦁 l e d|ti·ger 🐯 t r d|e·le·fant 🐘 e t d|a·pe 🐵 a e d|fisk 🐟 f k d|fugl 🐦 f l d|frosk 🐸 f k d|slan·ge 🐍 - - d|som·mer·fugl 🦋 s l d|bi·e 🐝 b e d|ed·der·kopp 🕷️ e p d|snegl 🐌 s l d|kro·ko·dil·le 🐊 k e d|skil·pad·de 🐢 - e d|and 🦆 a - d|ha·ne 🐓 h e d|ug·le 🦉 u e d|ping·vin 🐧 p n d|del·fin 🐬 d n d|hval 🐳 - l d|hai 🦈 h - d|krab·be 🦀 k e d|blekk·sprut 🐙 b t d|pa·pe·gøy·e 🦜 p e d|sva·ne 🦢 s e d|ka·mel 🐫 k l d|sji·raff 🦒 - f d|se·bra 🦓 s a d|pan·da 🐼 p a d|ko·a·la 🐨 k a d|nes·horn 🦏 n - d|flod·hest 🦛 f t d|geit 🐐 - t d|e·korn 🐿️ e - d|di·no·saur 🦕 d r d|dra·ge 🐉 d e d|en·hjør·ning 🦄 e - d|maur 🐜 m r d|flu·e 🪰 f e d|hø·ne 🐔 h e d|pinn·svin 🦔 p n d|flag·ger·mus 🦇 f s d|is·bjørn 🐻‍❄️ i - d|lar·ve 🐛 l e d|re·ke 🦐 r e d|ma·ri·hø·ne 🐞 m e d|ep·le 🍎 e e m|ba·nan 🍌 b n m|pæ·re 🍐 p e m|ap·pel·sin 🍊 a n m|si·tron 🍋 s n m|jord·bær 🍓 j r m|dru·er 🍇 d r m|a·na·nas 🍍 a s m|to·mat 🍅 t t m|gul·rot 🥕 g t m|po·tet 🥔 p t m|a·gurk 🥒 a k m|brok·ko·li 🥦 b i m|løk 🧅 l k m|sopp 🍄 s p n|brød 🍞 b - m|ost 🧀 o t m|egg 🥚 e g m|pøl·se 🌭 p e m|piz·za 🍕 p a m|ham·bur·ger 🍔 h r m|is 🍦 i s m|ka·ke 🍰 k e m|sjo·ko·la·de 🍫 - e m|vaf·fel 🧇 v l m|melk 🥛 m k m|hon·ning 🍯 h - m|pan·ne·ka·ker 🥞 p r m|bil 🚗 b l k|buss 🚌 b s k|tog 🚂 t g k|fly ✈️ f y k|båt ⛵ b t k|syk·kel 🚲 s l k|trak·tor 🚜 t r k|ra·kett 🚀 r t k|he·li·kop·ter 🚁 h r k|am·bu·lan·se 🚑 a e k|brann·bil 🚒 b l k|bal·long 🎈 b - t|ball ⚽ b l t|hus 🏠 h s t|telt ⛺ t t t|seng 🛏️ s - t|stol 🪑 s l t|dør 🚪 d r t|nøk·kel 🔑 n l t|klok·ke ⏰ k e t|bok 📕 b k t|bly·ant ✏️ b t t|saks ✂️ s s t|pa·ra·ply ☂️ p y t|hatt 🎩 h t t|sko 👟 s o t|sok·ker 🧦 s r t|buk·se 👖 b e t|kjo·le 👗 - e t|kro·ne 👑 k e t|bril·ler 👓 b r t|ring 💍 r - t|gi·tar 🎸 g r t|trom·pet 🎺 t t t|trom·me 🥁 t e t|fi·o·lin 🎻 f n t|ro·bot 🤖 r t t|bam·se 🧸 b e t|ga·ve 🎁 g e t|lys 🕯️ l s t|ham·mer 🔨 h r t|sag 🪚 s g t|kost 🧹 k t t|kopp ☕ k p t|ka·me·ra 📷 k a t|kof·fert 🧳 k t t|sol ☀️ s l n|må·ne 🌙 m e n|stjer·ne ⭐ - e n|regn·bu·e 🌈 r e n|blomst 🌼 b t n|ro·se 🌹 r e n|tre 🌳 t e n|kak·tus 🌵 k s n|snø·mann ⛄ s n n|vul·kan 🌋 v n n|øy·e 👁️ ø e f|ø·re 👂 ø e f|ne·se 👃 n e f|munn 👄 m n f|hånd ✋ h - f|fot 🦶 f t f|tann 🦷 t n f|ba·by 👶 b - f|spø·kel·se 👻 s e f|heks 🧙‍♀️ h s f|nis·se 🎅 n e f`
   .split("|").map(s => { const [d, e, forst, sist, gr] = s.split(" "), st = d.split("·"); return { o: st.join(""), st, e, forst, sist, gr }; });
 const O0 = {}; ORD0.forEach(x => { O0[x.o] = x; });
 const bildeAv = o => O0[o].e;
 
 // Bilder som kan forveksles: en rose er også en blomst, og en brannbil er også en bil. De står aldri i samme oppgave.
-const FORV0 = "fugl and hane ugle pingvin svane papegøye høne|hane høne|bil brannbil ambulanse|bjørn isbjørn bamse|fisk hai|hval delfin|hest enhjørning|blomst rose|flue bie|dinosaur drage".split("|").map(s => s.split(" "));
+const FORV0 = "fugl and hane ugle pingvin svane papegøye høne|hane høne|bil brannbil ambulanse|hund ulv|bjørn isbjørn bamse panda koala|fisk hai hval delfin|hest enhjørning sebra|kake pannekaker|blomst rose|flue bie|dinosaur drage".split("|").map(s => s.split(" "));
 const forveksles = (a, b) => FORV0.some(l => l.includes(a.o) && l.includes(b.o));
-const TVIL0 = { dm: "fisk reke krabbe blekksprut", dt: "bamse", mt: "kopp" };   // kan høre til i begge gruppene
+const TVIL0 = { dm: "fisk reke krabbe blekksprut", dt: "bamse", mt: "kopp", dk: "hest kamel elefant enhjørning drage" };   // kan høre til i begge gruppene
 const GR0 = { d: ["dyr", "🐾 Dyr"], m: ["mat", "🍽️ Mat"], k: ["noe du kan reise med", "🛣️ Reise med"], t: ["ting", "🧰 Ting"] };
 ferdighet({
   id: "l0-navn", fag: "lesing", trinn: 0, kap: "Lytt og lek", navn: "Hva heter det?", ikon: "🔎", om: "Finn bildet som passer til ordet du hører.",
@@ -62,7 +62,7 @@ ferdighet({
     const x = r.av(ORD0), type = n === 1 ? 0 : r.hel(0, n < 3 ? 1 : 3);
     if (type === 0) { const f = andre(r, ORD0.filter(y => n < 3 ? y.gr !== x.gr : y.gr === x.gr), n === 1 ? 2 : 3, y => y === x || forveksles(x, y)); return { type: "valg", sp: `Finn: **${x.o}**`, svar: bi(x.e), feil: f.map(y => bi(y.e)), hint: "Si navnet på hvert bilde. Hvilket er likt ordet du hørte?", losning: { t: `Dette er **${x.o}**.`, f: kort([[x.e, x.o]]) } }; }
     const g = r.av(type === 3 ? ["d", "m", "k"] : ["d", "m"]), h = r.av(["d", "m", "k", "t"].filter(q => q !== g && !(g === "t" || (g === "k" && q === "t")))), tvil = (TVIL0[g + h] || TVIL0[h + g] || "").split(" "), A1 = andre(r, ORD0.filter(y => y.gr === g), 3, y => tvil.includes(y.o)), B = andre(r, ORD0.filter(y => y.gr === h), 3, y => tvil.includes(y.o));
-    if (type === 1) return { type: "valg", sp: `Hvilket bilde er **${GR0[g][0]}**?`, svar: bi(A1[0].e), feil: B.slice(0, n < 4 ? 2 : 3).map(y => bi(y.e)), hint: "Si hva du ser på hvert bilde.", losning: { t: `**${stor1(A1[0].o)}** er ${GR0[g][0]}. Det er ikke ${og(B.slice(0, 2).map(y => y.o))}.`, f: kort([[A1[0].e, [[A1[0].o, "gronn"]]]]) } };
+    if (type === 1) return { type: "valg", sp: `Hvilket bilde viser **${GR0[g][0]}**?`, svar: bi(A1[0].e), feil: B.slice(0, n < 4 ? 2 : 3).map(y => bi(y.e)), hint: "Si hva du ser på hvert bilde.", losning: { t: `**${stor1(A1[0].o)}** er ${g === "d" ? "et dyr" : GR0[g][0]}. ${stor1(og(B.slice(0, 2).map(y => y.o)))} er noe annet.`, f: kort([[A1[0].e, [[A1[0].o, "gronn"]]]]) } };
     if (type === 2) return { type: "valg", sp: "Hvilket bilde passer **ikke** sammen med de andre?", svar: bi(B[0].e), feil: A1.map(y => bi(y.e)), hint: "Tre av bildene hører sammen. Hva er de?", losning: { t: `${stor1(og(A1.map(y => y.o)))} er ${GR0[g][0]}. Men **${B[0].o}** er noe annet.`, f: kort([...A1.map(y => [y.e, y.o]), [B[0].e, [[B[0].o, "rod"]]]], { s: 22 }) } };
     return { type: "sorter", sp: `Legg bildene der de hører hjemme: ${GR0[g][0]} eller ${GR0[h][0]}?`, kurver: [GR0[g][1], GR0[h][1]], ting: [...A1.map(y => [bi(y.e), 0]), ...B.map(y => [bi(y.e), 1])], hint: "Ta ett bilde om gangen. Hva er det?", losning: `${stor1(og(A1.map(y => y.o)))} er ${GR0[g][0]}. ${stor1(og(B.map(y => y.o)))} er ${GR0[h][0]}.` };
   }
@@ -144,7 +144,7 @@ ferdighet({
     { t: "Den **siste** lyden er den du hører til slutt i ordet.", f: snakk([["🧒", "Hussssss!"]]) },
     { t: "Hu{rod:s} og i{rod:s}. De slutter med samme lyd.", les: "Hus og is. De slutter med samme lyd.", f: kort([["🏠", ["hu", ["s", "rod"]]], ["🍦", ["i", ["s", "rod"]]]]) },
     { t: "Triks: Si ordet, og bli stående på slutten. Kjenn etter hva tunga og leppene gjør.", f: snakk([["🧒", "Solllll!"], ["🐻", "Tunga er bak tennene!"]]) },
-    { t: "Ka{rod:tt} og bå{rod:t} slutter likt. Kat{graa:t} og {bla:k}u begynner likt, men slutter ikke likt.", les: "Katt og båt slutter likt. Katt og ku begynner likt, men de slutter ikke likt.", f: kort([["🐱", ["kat", ["t", "rod"]]], ["⛵", ["bå", ["t", "rod"]]], ["🐄", ["k", ["u", "bla"]]]]) }
+    { t: "Ka{rod:tt} og bå{rod:t} slutter likt. {bla:K}att og {bla:k}u begynner likt, men de slutter ikke likt.", les: "Katt og båt slutter likt. Katt og ku begynner likt, men de slutter ikke likt.", f: kort([["🐱", ["kat", ["t", "rod"]]], ["⛵", ["bå", ["t", "rod"]]], ["🐄", [["k", "bla"], "u"]]]) }
   ],
   oppgave: lydOppgave("sist", SIST0)
 });
@@ -219,7 +219,7 @@ ferdighet({
 });
 
 // Ord som ligner hverandre, så man må se på hver bokstav
-const LIK0 = "SOL SOK LOS SAL|IS SI IL AS|MUS MUR SUM MAS|BIL BIT LIB BILE|HUS HUD SUH HUSK|KATT KAT TAKK KART|BÅT TÅB BÅS BIT|OST SOT OS OSTE|MOR ROM MOT MORO|FAR RAF FAT FART|FISK FIKS FISKE RISK|LØVE LØPE LØV VELØ|TOG TO GOT TOK|APE PEA AP APER|BOK KOB BOR BOKS|REV VER REN REVE|NESE SENE NISE NES|HEST HES TEST HESTE|KAKE KAKA EKAK TAKE|BALL BAL FALL BALLE|SKO SKI SOK KOS|SKI SIK SKIP SKO|TRE TRO RET TREN|LYS SYL LYST LAS|PIL LIP PILE PIP|RIS SIR RISP REIS|KU UK KUL KO|ELG LEG EGG ELGE|SAG GAS SAGN SAU|MÅNE MÅLE MÅNED NÅME|STOL SOLT STOLT LOTS|HATT HAT TATT HETT|KOPP KOP TOPP KROPP|SOPP SOP POSS KOPP|BUSS BUS SUBB BUSK|DØR RØD DØRE DØM|TANN TAN VANN TANNE|HANE HANG HØNE ENAH|ROSE ROS RISE ROSER|FLY FLYT YLF FLO".split("|").map(s => s.split(" "));
+const LIK0 = "SOL SOK LOS SAL|IS SI IL AS|MUS MUR SUM MAS|BIL BIT LIB BILE|HUS HUD SUH HUSK|KATT KAT TAKK KART|BÅT TÅB BÅS BIT|OST SOT OS OSTE|MOR ROM MOT MORO|FAR RAF FAT FART|FISK FIKS FISKE RISK|LØVE LØPE LØV VELØ|TOG TO GOT TOK|APE PEA AP APER|BOK KOB BOR BOKS|REV VER REN REVE|NESE SENE NISE NES|HEST HES TEST HESTE|KAKE KAKA EKAK TAKE|BALL BAL FALL BALLE|SKO SKI SOK KOS|SKI SIK SKIP SKO|TRE TRO RET TREN|LYS SYL LYST LAS|PIL LIP PILE PIP|RIS SIR RISP REIS|KU UK KUL KO|ELG LEG EGG ELGE|SAG GAS SAGN SAU|MÅNE MÅLE MÅNED NÅME|STOL SOLT STOLT LOTS|HATT HAT TATT HETT|KOPP KOP TOPP KROPP|SOPP SOP POSS KOPP|BUSS BUS BUKS BUSK|DØR RØD DØRE DØM|TANN TAN VANN TANNE|HANE HANG HØNE ENAH|ROSE ROS RISE ROSER|FLY FLYT YLF FLO".split("|").map(s => s.split(" "));
 ferdighet({
   id: "l0-likt-ord", fag: "lesing", trinn: 0, kap: "Bokstaver", navn: "Finn samme ord", ikon: "👀", om: "Se nøye på bokstavene, og finn ordet som er helt likt.",
   forklar: () => [
@@ -243,10 +243,10 @@ const HIST0 = `🥚 🐣 🐔|Først er det et egg.|Så kommer kyllingen ut.|Til
 👶 🧒 🧓|Først er man baby.|Så blir man et barn.|Til slutt er man gammel.
 🥚 🐛 🦋|Først ligger det et egg på et blad.|Så kryper en larve ut.|Til slutt blir larven en sommerfugl.
 🌨️ ⛄ 💧|Først snør det.|Så lager vi en snømann.|Til slutt smelter den og blir til vann.
-🎣 🔥 🍽️|Først fisker vi.|Så griller vi fisken på bålet.|Til slutt spiser vi den.
+🎣 🍳 🍽️|Først fisker vi.|Så steker vi fisken i panna.|Til slutt spiser vi den.
 🐄 🥛 🧀|Først gir kua melk.|Så har vi melk i et glass.|Til slutt lager vi ost av melka.
 🌳 🪵 🔥|Først står det et tre i skogen.|Så hogger vi det til ved.|Til slutt brenner vi veden på bålet.
-🎒 🥾 ⛰️|Først pakker vi sekken.|Så går vi på tur.|Til slutt er vi på toppen.
+👟 🚶 ⛰️|Først tar vi på oss sko.|Så går vi på tur.|Til slutt er vi på toppen.
 🧳 ✈️ 🏖️|Først pakker vi kofferten.|Så flyr vi.|Til slutt er vi på stranda.
 🪥 🛏️ 😴|Først pusser vi tennene.|Så legger vi oss i senga.|Til slutt sover vi.
 🥚 🥣 🎂|Først trenger vi egg.|Så rører vi alt sammen i en bolle.|Til slutt er kaka ferdig.
@@ -255,7 +255,7 @@ const HIST0 = `🥚 🐣 🐔|Først er det et egg.|Så kommer kyllingen ut.|Til
 ⚽ 🥅 🏆|Først sparker vi ballen.|Så går den i mål.|Til slutt får vi pokal.
 🚲 🤕 🩹|Først sykler vi.|Så faller vi og slår oss.|Til slutt får vi plaster.
 🎈 💥 😢|Først har vi en fin ballong.|Så sprekker den. Pang!|Til slutt er vi lei oss.
-🚽 🧼 🍽️|Først går vi på do.|Så vasker vi hendene.|Til slutt spiser vi.
+🍎 🔪 🥧|Først har vi et eple.|Så kutter far det i biter.|Til slutt er det en eplepai.
 🔔 🚪 🤗|Først ringer vi på.|Så åpner noen døra.|Til slutt får vi en klem.
 🧱 🏗️ 🏠|Først har vi bare murstein.|Så bygger vi.|Til slutt er huset ferdig.
 😴 ⏰ 🥣|Først sover vi.|Så ringer klokka.|Til slutt spiser vi frokost.
@@ -328,7 +328,7 @@ Toget kjører gjennom en mørk tunnel. Alle barna roper hu! På den andre siden 
 Hassan teller sauene. En, to, tre! Men det skal være fire. Den siste står bak huset og spiser gress.|Hvor er den siste sauen?|🏠|🌳 🚜|Den fjerde sauen sto bak huset.
 Selma pynter kaka. Hun legger på jordbær. Lillebror legger på en sokk!|Hva la lillebror på kaka?|🧦|🍓 🕯️|Selma la på jordbær, men lillebror la på en sokk.
 Bussen er full. En mann reiser seg, og en gammel dame får sitte. Hun sier takk og gir ham et eple.|Hva fikk mannen?|🍎|🪑 🚌|Damen ga ham et eple som takk.
-Piraten har et kart. Han graver ved det store treet. Der finner han en kiste. Opp i den ligger det bare en nøkkel.|Hva lå i kista?|🔑|🥇 🗺️|Det lå bare en nøkkel i kista.
+Piraten har et kart. Han graver ved det store treet. Der finner han en kiste. Oppi den ligger det bare en nøkkel.|Hva lå i kista?|🔑|🥇 🗺️|Det lå bare en nøkkel i kista.
 Det er kveld. Vi hører noe på taket. Er det en katt? Er det en fugl? Nei, det er bare regnet.|Hva var på taket?|🌧️|🐱 🐦|Det var regnet som tromlet på taket.
 Ida leter etter den andre skoen. Ikke i gangen. Ikke på badet. Så ser hun på hunden. Den tygger på noe!|Hva tygger hunden på?|👟|🦴 🧦|Hunden hadde tatt skoen til Ida.
 Reven sier at osten er månen. Kråka vet bedre. Hun spiser den opp.|Hva spiste kråka?|🧀|🌙 🍞|Det var osten. Månen er fremdeles på himmelen.
@@ -437,7 +437,7 @@ ferdighet({
 // to ord som blir ett, med bilde av alt sammen: snø ❄️ mann 👨 snømann ⛄
 const SATT0 = "snø ❄️ mann 👨 snømann ⛄|is 🧊 bjørn 🐻 isbjørn 🐻‍❄️|sommer 🏖️ fugl 🐦 sommerfugl 🦋|regn 🌧️ bue 🏹 regnbue 🌈|sol ☀️ briller 👓 solbriller 🕶️|brann 🔥 bil 🚗 brannbil 🚒|fot 🦶 ball 🏐 fotball ⚽|vann 💧 melon 🍈 vannmelon 🍉|jord 🌍 bær 🫐 jordbær 🍓|dør 🚪 klokke ⏰ dørklokke 🛎️|løve 🦁 tann 🦷 løvetann 🌼|panne 🍳 kake 🎂 pannekake 🥞|hånd ✋ ball 🏐 håndball 🤾".split("|").map(s => s.split(" "));
 // sammensatte ord der begge delene har bilde (– hvis delen ikke har bilde)
-const DEL0 = "hunde+hus hund 🐶 hus 🏠|fugle+hus fugl 🐦 hus 🏠|tre+hus tre 🌳 hus 🏠|eple+kake eple 🍎 kake 🎂|oste+kake ost 🧀 kake 🎂|båt+hus båt ⛵ hus 🏠|løve+tann løve 🦁 tann 🦷|stol+bein stol 🪑 bein 🦴|is+bil is 🍦 bil 🚗|egge+kopp egg 🥚 kopp ☕|te+kopp te 🍵 kopp ☕|heste+sko hest 🐴 sko 👟|nøkkel+ring nøkkel 🔑 ring 💍|ball+kjole ball ⚽ kjole 👗|robot+hund robot 🤖 hund 🐶|fiske+båt fisk 🐟 båt ⛵|sykkel+lås sykkel 🚲 lås 🔒|måne+rakett måne 🌙 rakett 🚀|gulrot+kake gulrot 🥕 kake 🎂|sokke+dukke sokk 🧦 dukke 🪆|blomster+kjole blomst 🌼 kjole 👗|dør+nøkkel dør 🚪 nøkkel 🔑|sjokolade+egg sjokolade 🍫 egg 🥚|leke+bil lek - bil 🚗|katte+mat katt 🐱 mat -|muse+felle mus 🐭 felle -|bok+hylle bok 📕 hylle -|banan+skall banan 🍌 skall -|sykkel+hjelm sykkel 🚲 hjelm -|melke+glass melk 🥛 glass -|bursdags+kake bursdag - kake 🎂|gave+papir gave 🎁 papir -|bade+ball bad - ball ⚽|tog+tur tog 🚂 tur -|hage+stol hage - stol 🪑|traktor+hjul traktor 🚜 hjul -|gris+unge gris 🐷 unge -|vinter+sko vinter - sko 👟|bade+and bad - and 🦆|nisse+lue nisse 🎅 lue -|vindus+post vindu 🪟 post -|robot+arm robot 🤖 arm -|rakett+drivstoff rakett 🚀 drivstoff -|jule+gave jul - gave 🎁|brann+stige brann - stige 🪜|regn+sky regn - sky ☁️"
+const DEL0 = "hunde+hus hund 🐶 hus 🏠|fugle+hus fugl 🐦 hus 🏠|tre+hus tre 🌳 hus 🏠|eple+kake eple 🍎 kake 🎂|oste+kake ost 🧀 kake 🎂|båt+hus båt ⛵ hus 🏠|løve+tann løve 🦁 tann 🦷|stol+bein stol 🪑 bein 🦴|is+bil is 🍦 bil 🚗|egge+kopp egg 🥚 kopp ☕|te+kopp te 🍵 kopp ☕|heste+sko hest 🐴 sko 👟|nøkkel+ring nøkkel 🔑 ring 💍|prinsesse+kjole prinsesse 👸 kjole 👗|robot+hund robot 🤖 hund 🐶|fiske+båt fisk 🐟 båt ⛵|sykkel+lås sykkel 🚲 lås 🔒|måne+rakett måne 🌙 rakett 🚀|gulrot+kake gulrot 🥕 kake 🎂|sokke+dukke sokk 🧦 dukke 🪆|blomster+kjole blomst 🌼 kjole 👗|dør+nøkkel dør 🚪 nøkkel 🔑|sjokolade+egg sjokolade 🍫 egg 🥚|leke+bil lek - bil 🚗|katte+mat katt 🐱 mat -|muse+felle mus 🐭 felle -|bok+hylle bok 📕 hylle -|banan+skall banan 🍌 skall -|sykkel+hjelm sykkel 🚲 hjelm -|melke+glass melk 🥛 glass -|bursdags+kake bursdag - kake 🎂|gave+papir gave 🎁 papir -|bade+ball bad - ball ⚽|tog+tur tog 🚂 tur -|hage+stol hage - stol 🪑|traktor+hjul traktor 🚜 hjul -|gris+unge gris 🐷 unge -|vinter+sko vinter - sko 👟|bade+and bad - and 🦆|nisse+lue nisse 🎅 lue -|vindus+post vindu 🪟 post -|robot+arm robot 🤖 arm -|rakett+drivstoff rakett 🚀 drivstoff -|jule+gave jul - gave 🎁|brann+stige brann - stige 🪜|regn+sky regn - sky ☁️"
   .split("|").map(s => { const [w, a, ae, b, be] = s.split(" "); return { o: w.replace("+", ""), d: w.split("+"), a, ae: ae === "-" ? "" : ae, b, be: be === "-" ? "" : be }; });
 ferdighet({
   id: "l0-toord", fag: "lesing", trinn: 0, kap: "Lytt og lek", navn: "To ord i ett", ikon: "⛄", om: "Snø og mann blir snømann. Hør hvilke ord som gjemmer seg!",
@@ -453,7 +453,7 @@ ferdighet({
     if (s < (n < 3 ? .4 : .2)) { const [a, ae, b, be, o, e] = r.av(SATT0), f = andre(r, SATT0, n < 3 ? 2 : 3, x => x[4] === o); return { type: "valg", sp: `**${stor1(a)}** og **${b}** blir ett ord. Hva får vi?`, fig: kort([[ae, a], [be, b]], { s: 22 }), svar: bi(e), feil: f.map(x => bi(x[5])), hint: "Si de to ordene fort etter hverandre.", losning: { t: `${stor1(a)} og ${b} blir **${o}**.`, f: kort([[ae, a], [be, b], "→", [e, o]], { s: 18 }) } }; }
     const x = r.av(DEL0), beggeE = x.ae && x.be, los = { t: `${stor1(x.o)}: først **${x.d[0]}**, så **${x.d[1]}**.`, f: kort([...(x.ae ? [[x.ae, x.a]] : []), ...(x.be ? [[x.be, x.b]] : [])]) }, feil = (k) => andre(r, DEL0.flatMap(y => [[y.a, y.ae], [y.b, y.be]]).filter(y => y[1] && y[0] !== x.a && y[0] !== x.b), 20).filter((y, i, l) => l.findIndex(z => z[1] === y[1]) === i && y[1] !== x.ae && y[1] !== x.be).slice(0, k);
     if (beggeE && s < .5) return { type: "flervalg", sp: `Hvilke to ord hører du i **${x.o}**?`, riktige: [bi(x.ae), bi(x.be)], feil: feil(n < 3 ? 1 : n < 5 ? 2 : 3).map(y => bi(y[1])), hint, losning: los };
-    if (beggeE && n > 2 && s < .68) { const forst = r.sjanse(.5); return { type: "valg", sp: `Hvilket ord kommer **${forst ? "først" : "sist"}** i **${x.o}**?`, svar: bi(forst ? x.ae : x.be), feil: [bi(forst ? x.be : x.ae), ...feil(n > 3 ? 1 : 0).map(y => bi(y[1]))], hint: "Si ordet sakte. Hva sier du først?", losning: los }; }
+    if (beggeE && n > 2 && s < .68 && x.o !== "tekopp") { const forst = r.sjanse(.5); return { type: "valg", sp: `Hvilket ord kommer **${forst ? "først" : "sist"}** i **${x.o}**?`, svar: bi(forst ? x.ae : x.be), feil: [bi(forst ? x.be : x.ae), ...feil(n > 3 ? 1 : 0).map(y => bi(y[1]))], hint: "Si ordet sakte. Hva sier du først?", losning: los }; }
     const bort = x.be && (!x.ae || r.sjanse(.5)) ? 0 : 1, igjen = bort ? [x.a, x.ae] : [x.b, x.be]; return { type: "valg", sp: `Si **${x.o}**. Ta bort **${x.d[bort]}**. Hva er igjen?`, svar: bi(igjen[1]), feil: feil(n < 3 ? 2 : 3).map(y => bi(y[1])), hint: `${stor1(x.o)}. Hva hører du i tillegg til «${x.d[bort]}»?`, losning: { t: `${stor1(x.o)} uten **${x.d[bort]}** blir **${igjen[0]}**.`, f: kort([[igjen[1], [[igjen[0], "rod"]]]]) } };
   }
 });
@@ -465,7 +465,7 @@ ferdighet({
   id: "l0-midt", fag: "lesing", trinn: 0, kap: "Lytt og lek", navn: "Lyden i midten", ikon: "🎯", om: "Hør hvilken lyd som gjemmer seg midt inni ordet.",
   forklar: () => [
     { t: "Du kan høre den første lyden og den siste lyden. Men inni ordet er det en lyd til!", f: kort([["☀️", ["s", ["o", "rod"], "l"]]]) },
-    { t: "Lyden i midten er ofte en du kan **synge** på. Den heter en **vokal**.", f: F.brikker(["a", "e", "i", "o", "u"], { s: 32 }) },
+    { t: "Lyden i midten er ofte en du kan **synge** på. En slik lyd heter **vokal**.", f: F.brikker(["a", "e", "i", "o", "u"], { s: 32 }) },
     { t: "Dra ut ordet som en tyggis: bååååååt. Der er den!", les: "Dra ut ordet som en tyggis: båt. Der er den!", f: snakk([["🧒", "Båååååååt!"]]) + kort([["⛵", ["b", ["å", "rod"], "t"]]], { d: 1 }) },
     { t: "Bil og gris har samme lyd i midten. Hør: b{rod:i}l, gr{rod:i}s.", les: "Bil og gris har samme lyd i midten. Hør: bil, gris.", f: kort([["🚗", ["b", ["i", "rod"], "l"]], ["🐷", ["gr", ["i", "rod"], "s"]]]) },
     { t: "Pass på! Mus og mål **begynner** likt. Men i midten er de ulike.", f: kort([["🐭", ["m", ["u", "rod"], "s"]], ["🥅", ["m", ["å", "bla"], "l"]]]) }
@@ -482,6 +482,7 @@ ferdighet({
 
 /* ---------- De første ordene ---------- */
 const LES2A = "is 🍦|ku 🐄|to 2️⃣|te 🍵|do 🚽|tå 🦶|ni 9️⃣|ti 🔟|le 😂|gå 🚶|ro 🚣|se 👀|sy 🧵|by 🏙️|ri 🏇|ja 👍".split("|").map(s => s.split(" "));
+const TVIL2 = { le: "lo", se: "så", ja: "jo" };   // passer også til bildet, så de er aldri feil svar
 const lyder0 = (o, e) => F.svg(o.length * 74 + (e ? 104 : 10), 92, [...o].map((c, i) => A.flytt(`<rect x="${6 + i * 74}" y="16" width="58" height="58" rx="12" fill="var(--felt)" stroke="${FARGE[FREK[i]]}" stroke-width="3"/>` + F.tx(35 + i * 74, 60, c, { s: 40, f: FREK[i] }), { fra: [i * 26, 0], d: .3 + i * .5, v: .7 })).join("") + (e ? A.inn(`<text x="${o.length * 74 + 50}" y="66" font-size="54" text-anchor="middle">${e}</text>`, .6 + o.length * .5) : ""), { alt: [...o].join(" "), maks: (o.length * 74 + (e ? 104 : 10)) * 1.15 });
 const ordFig = o => storT(o, 44), LESBILDE = "Les ordet. Hvilket bilde passer?";
 // Ord som er like lange og nesten like: så må man se på hver bokstav
@@ -496,27 +497,27 @@ ferdighet({
     { t: "Pass på: Begynn alltid til **venstre**. **IS** er noe du spiser. **SI** er noe du gjør med munnen!", f: kort([["🍦", [["I", "rod"], ["S", "bla"]]], ["💬", [["S", "bla"], ["I", "rod"]]]]) }
   ],
   oppgave(n, r) {
-    const S = o => n < 4 ? o.toUpperCase() : o, [o, e] = r.av(LES2A), s = r.tall(), hint = "Begynn til venstre. Hold på den første lyden, og gli over i den neste.", los = { t: `${[...S(o)].join(" + ")} blir **${S(o)}**.`, les: `Det står ${o}.`, f: lyder0(S(o), e) }, f = andre(r, LES2A, n < 2 ? 1 : n < 4 ? 2 : 3, x => x[0] === o || /^(to|ni|ti)$/.test(o) && n < 3 && /^(to|ni|ti)$/.test(x[0]));
+    const S = o => n < 4 ? o.toUpperCase() : o, [o, e] = r.av(LES2A), s = r.tall(), hint = "Begynn til venstre. Hold på den første lyden, og gli over i den neste.", los = { t: `${[...S(o)].join(" + ")} blir **${S(o)}**.`, les: `Det står ${o}.`, f: lyder0(S(o), e) }, f = andre(r, LES2A, n < 2 ? 1 : n < 4 ? 2 : 3, x => x[0] === o || /^(gå|tå)$/.test(o) && /^(gå|tå)$/.test(x[0]) || /^(to|ni|ti)$/.test(o) && n < 3 && /^(to|ni|ti)$/.test(x[0]));
     if (s < .34) return { type: "valg", sp: LESBILDE, fig: ordFig(S(o)), svar: bi(e), feil: f.map(x => bi(x[1])), hint, losning: los };
-    if (s < .52) { const v = [[...o].reverse().join(""), ...r.bland([..."aeiouå"].flatMap(c => [o.replace(/[aeiouyå]/, c)])), ...f.map(x => x[0])].filter((x, i, a) => x !== o && a.indexOf(x) === i && !LES2A.some(q => q[0] === x && q[1] === e)); return { type: "valg", sp: "Hvilket ord passer til bildet?", les: `Bildet viser: ${o}. Hvilket ord passer?`, fig: em(e), svar: S(o), feil: r.bland(v.slice(0, 5)).slice(0, n < 2 ? 1 : n < 4 ? 2 : 3).map(S), hint: "Les hvert ord sakte.", losning: los }; }
+    if (s < .52) { const v = [[...o].reverse().join(""), ...r.bland([..."aeiouå"].flatMap(c => [o.replace(/[aeiouyå]/, c)])), ...f.map(x => x[0])].filter((x, i, a) => x !== o && x !== TVIL2[o] && a.indexOf(x) === i); return { type: "valg", sp: "Hvilket ord passer til bildet?", les: `Bildet viser: ${o}. Hvilket ord passer?`, fig: em(e), svar: S(o), feil: r.bland(v.slice(0, 5)).slice(0, n < 2 ? 1 : n < 4 ? 2 : 3).map(S), hint: "Les hvert ord sakte.", losning: los }; }
     if (s < .66 && n > 1) { const v = r.trekk(LES2A, n < 4 ? 3 : 4); return { type: "par", sp: "Les ordene. Finn bildene.", par: v.map(x => [S(x[0]), bi(x[1])]), hint, losning: { t: v.map(x => `**${S(x[0])}**: ${x[1]}`).join("  ") } }; }
-    if (s < .78 && n > 1) { const i = r.hel(0, 1), c = o[i], bok = i === o.search(/[aeiouyå]/) ? [..."aeiouy"] : [..."smlkrtbnd"], fe = r.bland(bok.filter(q => q !== c && !LES2A.some(x => x[0] === o.slice(0, i) + q + o.slice(i + 1)))).slice(0, 2); return { type: "fyll", sp: "Hvilken bokstav mangler?", les: `Ordet er ${o}. Hvilken bokstav mangler?`, lyd: o, fig: em(e), tekst: `${S(o.slice(0, i))}[${S(c)}|${fe.map(S).join("|")}]${S(o.slice(i + 1))}`, svar: o, hint: "Si ordet sakte. Hvilken lyd ser du ikke?", losning: los }; }
+    if (s < .78 && n > 1) { const i = r.hel(0, 1), c = o[i], bok = i === o.search(/[aeiouyå]/) ? [..."aeiouy"] : [..."smlkrtbnd"], fe = r.bland(bok.filter(q => q !== c && o.slice(0, i) + q + o.slice(i + 1) !== TVIL2[o] && !LES2A.some(x => x[0] === o.slice(0, i) + q + o.slice(i + 1)))).slice(0, 2); return { type: "fyll", sp: "Hvilken bokstav mangler?", les: `Ordet er ${o}. Hvilken bokstav mangler?`, lyd: o, fig: em(e), tekst: `${S(o.slice(0, i))}[${S(c)}|${fe.map(S).join("|")}]${S(o.slice(i + 1))}`, svar: o, hint: "Si ordet sakte. Hvilken lyd ser du ikke?", losning: los }; }
     // Stavelser uten bilde: gli fra den ene lyden til den andre
     const k = r.av([...(n < 3 ? "smlrnf" : "smlrnfvbkthg")]), v = r.av([...(n < 3 ? "aoiu" : "aeiouåø")]), bak = n > 2 && r.sjanse(.35), st = bak ? v + k : k + v, kf = r.trekk([..."smlrnfvbk"].filter(q => q !== k), 2), vf = r.trekk([..."aoiuåø"].filter(q => q !== v && !("oåu".includes(v) && "oåu".includes(q))), 2), fe = (bak ? [k + v, v + kf[0], vf[0] + k] : [v + k, k + vf[0], kf[0] + v]).slice(n < 2 ? 1 : 0).slice(0, n < 2 ? 2 : 3);
     return { type: "valg", sp: "Hør. Hva står det?", lyd: st, lydtekst: `Finn «${n < 4 ? st : st.toUpperCase()}».`, svar: S(st), feil: fe.map(S), hint: "Hvilken lyd hørte du først?", losning: { t: `${S(st[0])} + ${S(st[1])} blir **${S(st)}**.`, les: `Det står ${st}.`, f: lyder0(S(st)) } };
   }
 });
 
-// Tre lyder. Gruppe 1: lyder du kan holde på. 2: alle slags. 3: to konsonanter foran. 4: fire lyder
+// «Ski» og «sky» er ikke med her, for sj-lyden kommer først på 2. trinn. Tre lyder. Gruppe 1: lyder du kan holde på. 2: alle slags. 3: to konsonanter foran. 4: fire lyder
 const LES3 = [
   "sol ☀️|mus 🐭|løk 🧅|rev 🦊|ris 🍚|nål 🪡|lås 🔒|mål 🥅|mur 🧱|sag 🪚|fot 🦶|lys 🕯️|syk 🤒|fem 5️⃣",
   "hus 🏠|bil 🚗|båt ⛵|bok 📕|tog 🚂|dør 🚪|pil ➡️|bål 🔥|kål 🥬|gul 🟡|ape 🐵|øre 👂|ost 🧀|ulv 🐺|ark 📄|arm 💪",
-  "sko 👟|ski 🎿|fly ✈️|tre 🌳|snø ❄️|bro 🌉|sky ☁️|frø 🌱|blå 🔵",
+  "sko 👟|fly ✈️|tre 🌳|snø ❄️|bro 🌉|frø 🌱|blå 🔵",
   "fisk 🐟|hest 🐴|gris 🐷|melk 🥛|saks ✂️|stol 🪑|kost 🧹|måne 🌙|rose 🌹|kake 🎂|ball ⚽|katt 🐱|løve 🦁|nese 👃|pose 🛍️|buss 🚌|telt ⛺|vest 🦺|krok 🪝|skål 🥣|hatt 🎩|sokk 🧦|sopp 🍄|bein 🦴"
 ].map(l => l.split("|").map(s => s.split(" ")));
 const L3 = n => n < 2 ? LES3[0] : n < 3 ? [...LES3[0], ...LES3[1]] : n < 4 ? [...LES3[0], ...LES3[1], ...LES3[2]] : n < 5 ? [...LES3[1], ...LES3[2], ...LES3[2], ...LES3[3]] : [...LES3[2], ...LES3[3], ...LES3[3]];
-const FORV3 = (a, b) => ["sol gul", "hest løve", "gul sol måne", "snø ski", "syk", "ape", "arm", "mål ball", "båt fisk", "bok ark", "bro", "sky", "sopp"].some(l => l.split(" ").includes(a) && l.split(" ").includes(b)) && a !== b;
-const LIK3 = "sol sal sul los|mus mas mos sum|løk lak lek køl|rev rav ver rov|ris ras is sir|nål nal mål lån|lås les los sål|mål mal nål lam|mur mor mar rum|sag seg sog gas|fot fat tof fat|lys les los syl|syk søk sak kys|fem fam mef fom|hus has his suh|bil bal bål lib|båt bat tåb bit|bok bak båk kob|tog tag tig got|dør dyr der rød|pil pål pel lip|bål bol bil låb|kål kul køl lok|gul gal gol lug|ape ope epa ale|øre ere åre ære|ost øst ist tos|ulv elv alv vul|ark erk ork kar|arm orm erm mar|sko ski skå kso|ski sko sky kis|fly flå fli lyf|tre tro tri ret|snø sno sni øns|bro bra bri rob|sky ski sko kys|frø fri fra ørf|blå bla blø låb|fisk fiks fesk fikk|hest hast rest hist|gris gres grus rigs|melk malk mulk kelm|saks suks seks taks|stol stul stal slot|kost kast rost stok|måne mane mene måle|rose rase rise sore|kake koke keke eka|ball bill bøll fall|katt kutt kott takk|løve leve låve løpe|nese nise nase sene|pose påse puse sope|buss boss biss suss|telt talt tult felt|vest vist vast rest|krok krak krøk rok|skål skal skil sål|hatt hett hutt matt|sokk sukk sakk kokk|sopp supp sipp topp|bein bain bin bien".split("|").map(s => s.split(" ")).reduce((a, [o, ...f]) => { a[o] = [...new Set(f)].filter(x => x !== o); return a; }, {});
+const FORV3 = (a, b) => ["sol gul", "hest løve", "gul sol måne", "snø ski", "syk", "ape", "arm", "mål ball", "båt fisk", "bok ark", "frø tre", "bro", "sky", "sopp"].some(l => l.split(" ").includes(a) && l.split(" ").includes(b)) && a !== b;
+const LIK3 = "sol sal sul los|mus mas mos sum|løk lak lek køl|rev rav ver rov|ris ras is sir|nål nal mål lån|lås les los sål|mål mal nål lam|mur mor mar rum|sag seg sog gas|fot fat tof fat|lys les los syl|syk søk sak kys|fem fam mef fom|hus has his suh|bil bal bål lib|båt bat tåb bit|bok bak båk kob|tog tag tig got|dør dyr der rød|pil pål pel lip|bål bol bil låb|kål kul køl lok|gul gal gol lug|ape ope epa ale|øre ere åre ære|ost øst ist tos|ulv elv alv vul|ark erk ork kar|arm orm erm mar|sko ski skå kso|ski sko sky kis|fly flå fli lyf|tre tro tri ret|snø sno sni øns|bro bra bri rob|sky ski sko kys|frø fri fra ørf|blå bla blø låb|fisk fiks fesk fikk|hest hast rest hist|gris gres grus rigs|melk malk mulk kelm|saks suks seks taks|stol stul stal slot|kost kast rost stok|måne mane mene måle|rose rase rise sore|kake koke keke eka|ball bill bøll fall|katt kutt kott takk|løve leve låve løpe|nese nise nase sene|pose pøse puse poke|buss boss biss suss|telt talt tult felt|vest vist vast rest|krok krak krøk rok|skål skal skil sål|hatt hett hutt matt|sokk sukk sakk kokk|sopp supp sipp topp|bein bain bin bien".split("|").map(s => s.split(" ")).reduce((a, [o, ...f]) => { a[o] = [...new Set(f)].filter(x => x !== o); return a; }, {});
 ferdighet({
   id: "l0-les3", fag: "lesing", trinn: 0, kap: "De første ordene", navn: "Les ord med tre lyder", ikon: "SOL", om: "Les ekte ord, som sol, bil og rev.",
   forklar: () => [
@@ -540,7 +541,7 @@ ferdighet({
 });
 
 // Par der bare én bokstav er ulik. Tallet er plassen til bokstaven som byttes
-const BYTT0 = "mus 🐭 hus 🏠|bil 🚗 pil ➡️|mål 🥅 bål 🔥|nål 🪡 mål 🥅|kål 🥬 nål 🪡|bål 🔥 kål 🥬|sko 👟 ski 🎿|ski 🎿 sky ☁️|sko 👟 sky ☁️|hest 🐴 vest 🦺|tann 🦷 mann 👨|sokk 🧦 kokk 👨‍🍳|katt 🐱 hatt 🎩|rose 🌹 pose 🛍️|kopp ☕ sopp 🍄|sopp 🍄 topp ⛰️|hane 🐓 høne 🐔|bil 🚗 bål 🔥|ark 📄 arm 💪|arm 💪 orm 🪱|to 2️⃣ tå 🦶|te 🍵 to 2️⃣|ti 🔟 ni 9️⃣|ti 🔟 te 🍵|ro 🚣 to 2️⃣|sy 🧵 by 🏙️|le 😂 se 👀|ri 🏇 ro 🚣|lys 🕯️ lås 🔒"
+const BYTT0 = "mus 🐭 hus 🏠|bil 🚗 pil ➡️|mål 🥅 bål 🔥|nål 🪡 mål 🥅|kål 🥬 nål 🪡|bål 🔥 kål 🥬|hest 🐴 vest 🦺|tann 🦷 mann 👨|sokk 🧦 kokk 👨‍🍳|katt 🐱 hatt 🎩|rose 🌹 pose 🛍️|kopp ☕ sopp 🍄|sopp 🍄 topp ⛰️|bil 🚗 bål 🔥|ark 📄 arm 💪|arm 💪 orm 🪱|to 2️⃣ tå 🦶|te 🍵 to 2️⃣|ti 🔟 ni 9️⃣|ti 🔟 te 🍵|ro 🚣 to 2️⃣|sy 🧵 by 🏙️|le 😂 se 👀|ri 🏇 ro 🚣|lys 🕯️ lås 🔒"
   .split("|").map(s => s.split(" ")).flatMap(([a, ae, b, be]) => [[a, ae, b, be], [b, be, a, ae]]).map(([a, ae, b, be]) => ({ a, ae, b, be, i: [...a].findIndex((c, i) => c !== b[i]) }));
 const byttFig = x => { const w = 58, B = x.a.length * w; return F.svg(B * 2 + 150, 124, [...x.a].map((c, i) => F.tx(30 + i * w, 66, c.toUpperCase(), { s: 46, f: i === x.i ? "bla" : "ink" })).join("") + A.vis(F.tx(B + 40, 62, "→", { s: 36, f: "graa" }), .9) + [...x.b].map((c, i) => i === x.i ? A.flytt(A.vis(F.tx(B + 96 + i * w, 66, c.toUpperCase(), { s: 46, f: "rod" }), 1.2, .2), { fra: [0, -46], d: 1.2, v: .6 }) : A.vis(F.tx(B + 96 + i * w, 66, c.toUpperCase(), { s: 46 }), 1)).join("") + `<text x="${B / 2}" y="112" font-size="34" text-anchor="middle">${x.ae}</text>` + A.inn(`<text x="${B * 1.5 + 66}" y="112" font-size="34" text-anchor="middle">${x.be}</text>`, 1.9), { alt: `${x.a} blir ${x.b}`, maks: Math.min(480, B * 2 + 150) }); };
 ferdighet({
@@ -548,7 +549,7 @@ ferdighet({
   forklar: () => [
     { t: "Ett ord kan bli til et annet. Du bytter bare **én** bokstav!", f: byttFig(BYTT0[0]) },
     { t: "**M**US har M først. Bytter vi M med **H**, blir det **H**US.", les: "Mus begynner med M. Bytter vi den ut med H, blir det hus.", f: kort([["🐭", [["M", "bla"], "US"]], "→", ["🏠", [["H", "rod"], "US"]]]) },
-    { t: "Noen ganger er det en bokstav lenger inn som byttes. SK**O** og SK**I**. Les helt til slutten!", les: "Noen ganger er det en bokstav lenger inn som byttes. Sko og ski. Les helt til slutten!", f: byttFig(BYTT0.find(x => x.a === "sko" && x.b === "ski")) },
+    { t: "Noen ganger er det en bokstav lenger inn som byttes. T**O** og T**Å**. Les helt til slutten!", les: "Noen ganger er det en bokstav lenger inn som byttes. To og tå. Les helt til slutten!", f: byttFig(BYTT0.find(x => x.a === "to" && x.b === "tå")) },
     { t: "Triks: Si resten av ordet først: **US**. Så setter du den nye lyden foran.", les: "Triks: Si resten av ordet først. Så setter du den nye lyden foran.", f: F.brikker(["M", "H", "US"], { farger: ["bla", "rod", "gronn"] }) }
   ],
   oppgave(n, r) {
@@ -629,7 +630,7 @@ Noen tok ballen fra Ella uten å spørre. Ella roper: Det er min!|Ella|sint|glad
 Adam får en valp. Det har han ønsket seg så lenge!|Adam|glad|sint syk
 Det hoppet en frosk ut av støvelen til Sofie!|Sofie|overrasket|syk lei
 Bestevennen til Leon skal flytte langt bort.|Leon|lei|glad overrasket
-Fatima har spist for mye kake. Nå har hun vondt i magen.|Fatima|syk|glad sint
+Fatima er kvalm og har vondt i magen. Hun må ligge i senga.|Fatima|syk|glad sint
 Per skal hoppe fra den høye steinen. Beina skjelver.|Per|redd|syk trøtt
 Laget til Hana vant! Hana danser rundt.|Hana|glad|lei redd
 Noah våknet midt på natta. Nå er det morgen, og han vil bare sove mer.|Noah|trøtt|glad overrasket
@@ -661,10 +662,10 @@ ferdighet({
   ],
   oppgave(n, r) {
     const s = r.tall(), h = r.av(n < 3 ? FOLH0.slice(0, 20) : FOLH0), hint = "Tenk: Hvordan hadde du hatt det?", los = { t: `${h.navn} er **${FOLORD[h.f]}**.`, f: kort([[FOL0[h.f], FOLORD[h.f]]], { s: 22 }) };
-    if (s < .15 && n < 4) { const f = r.av(Object.keys(FOL0)), l = r.trekk(Object.keys(FOL0).filter(x => x !== f), n + 1); return { type: "valg", sp: `Hvem er **${FOLORD[f]}**?`, svar: bi(FOL0[f]), feil: l.map(x => bi(FOL0[x])), hint: "Se på øynene og munnen.", losning: { t: `Dette ansiktet er **${FOLORD[f]}**.`, f: kort([[FOL0[f], FOLORD[f]]], { s: 22 }) } }; }
+    if (s < .15 && n < 4) { const f = r.av(Object.keys(FOL0)), l = r.trekk(Object.keys(FOL0).filter(x => x !== f), n + 1); return { type: "valg", sp: `Hvem er **${FOLORD[f]}**?`, svar: bi(FOL0[f]), feil: l.map(x => bi(FOL0[x])), hint: "Se på øynene og munnen.", losning: { t: `Her ser du en som er **${FOLORD[f]}**.`, f: kort([[FOL0[f], FOLORD[f]]], { s: 22 }) } }; }
     if (s < .35 && n > 1) { const q = r.av(HJELP0); return { type: "valg", sp: "Hva kan hjelpe?", lyd: q.t, lydtekst: q.t, svar: bi(q.e), feil: q.x.map(e => bi(e)), hint: "Hva hadde du trengt?", losning: { t: q.l, f: em(q.e) } }; }
     if (s < .5 && n > 2) { const v = r.trekk(Object.keys(FOL0), n < 5 ? 3 : 4); return { type: "par", sp: "Hvilket ord passer til ansiktet?", les: `Hvilket ord passer til ansiktet? ${stor1(og(v.map(x => FOLORD[x])))}.`, par: v.map(x => [bi(FOL0[x]), FOLORD[x]]), hint: "Se på øynene og munnen. Les så ordene.", losning: { t: v.map(x => `${FOL0[x]} ${FOLORD[x]}`).join("  ") } }; }
-    if (s < .68 && n > 2) { const l = FOLH0.filter(x => x.f !== h.f && !h.x.includes("") && x.t.length < 90), a = r.av(l.filter(x => h.x.includes(x.f)).concat(l.slice(0, 1))); return { type: "valg", sp: `Hvem er **${FOLORD[h.f]}**: ${h.navn} eller ${a.navn}?`, lyd: `${h.t} ${a.t}`, lydtekst: `${h.t} ${a.t}`, svar: h.navn, feil: [a.navn], hint: "Hør en gang til. Hva skjedde med hver av dem?", losning: los }; }
+    if (s < .68 && n > 2) { const l = FOLH0.filter(x => x.f !== h.f && !h.x.includes("") && x.t.length < 90), a = r.av(l.filter(x => h.x.includes(x.f)).concat(l.slice(0, 1))); const p = r.bland([h, a]), v = p.map((x, i) => bi(["1️⃣", "2️⃣"][i], x.navn)), t = `Nummer 1: ${p[0].t} Nummer 2: ${p[1].t}`; return { type: "valg", sp: `Hvem er **${FOLORD[h.f]}**, nummer 1 eller nummer 2?`, lyd: t, lydtekst: t, valg: v, svar: v[p.indexOf(h)], hint: "Hør en gang til. Hva skjedde med hver av dem?", losning: los }; }
     return { type: "valg", sp: `Hvordan har **${h.navn}** det?`, lyd: h.t, lydtekst: h.t, svar: bi(FOL0[h.f]), feil: (n < 2 ? h.x.slice(0, 1) : h.x).map(x => bi(FOL0[x])), hint, losning: los };
   }
 });
@@ -686,7 +687,7 @@ Jeg har vinger og nebb. Jeg synger om morgenen.|🐦|✈️ 🐝|en fugl
 Jeg er oransje. Kaniner liker meg. Jeg vokser i jorda.|🥕|🍊 🍌|ei gulrot
 Du bruker meg når det regner.|☂️|🕶️ 🎩|en paraply
 Jeg har mange tenner, men biter ikke. Jeg sager ved.|🪚|🐊 ✂️|ei sag
-Jeg ringer og vekker deg.|⏰|🔔 🧸|ei vekkerklokke
+Jeg har to visere. Jeg vekker deg om morgenen.|⏰|🔔 🧸|ei vekkerklokke
 Jeg har hus på ryggen og går sakte.|🐌|🐰 🏠|en snegl
 Jeg er laget av snø og har gulrot til nese.|⛄|🥕 🧊|en snømann
 Du ser meg om natta. Noen ganger er jeg rund, og noen ganger smal.|🌙|☀️ 🎈|månen
@@ -702,7 +703,7 @@ Jeg går på skinner og sier tut.|🚂|🚌 🐄|et tog
 Jeg er rød og har stige. Jeg kommer når det brenner.|🚒|🍎 🚜|en brannbil
 Jeg har mange farger. Jeg kommer når det er både sol og regn.|🌈|🎨 ☁️|en regnbue
 Jeg er våken om natta og sier hu-hu.|🦉|🐓 🦇|ei ugle
-Du blåser meg opp. Jeg kan sprekke!|🎈|⚽ 🥁|en ballong
+Du blåser meg opp. Jeg kan sprekke!|🎈|🌙 🥁|en ballong
 Jeg har to blader og klipper papir.|✂️|🔪 🌳|ei saks
 Jeg er gul. Aper liker meg. Du må ta av skallet.|🍌|🍋 🧀|en banan
 Jeg er alltid våt og har mange fisker i meg.|🌊|🏜️ 🚿|havet
@@ -711,6 +712,7 @@ Du tenner meg på kaka. Jeg er liten og varm.|🕯️|🔥 🎂|et lys
 Jeg vaskes med såpe og har fem fingre.|✋|🦶 🧼|ei hånd`.split("\n").map(s => { const [t, e, f, o] = s.split("|"); return { t, e, f: f.split(" "), o }; });
 // ting som passer | ting som ikke passer
 const KAN0 = { "kan fly": ["🐦 🦅 🦋 🐝 ✈️ 🚁 🦉 🚀", "🐱 🚗 🐟 🐘 🚲 🐢 🏠"], "bor i vann": ["🐟 🐙 🐳 🐬 🦀 🦈", "🐱 🐴 🦁 🐔 🐿️ 🐐"], "har hjul": ["🚗 🚲 🚌 🚜 🚒 🚑", "⛵ 🏠 🐴 🪑 🚀 🎩"], "kan spises": ["🍎 🍌 🍞 🧀 🥕 🍕 🥚", "⚽ 👟 🔑 📕 🪨 🧦 ✂️"], "er kaldt": ["❄️ 🧊 ⛄ 🍦", "🔥 ☀️ 🍵 🌋"], "er dyr": ["🐱 🐶 🐴 🐘 🐸 🐷 🐑", "🚗 🌳 🍎 🏠 ⚽ 📕 👟"], "har på oss": ["👟 🧦 👖 👗 🎩 🧤 🧣", "🍌 🚗 🐟 🌳 🔑 🍞 🥁"], "lager musikk": ["🎸 🥁 🎺 🎻", "🧀 👟 🪑 🌳 🍎 📕"], "har fire bein": ["🐱 🐶 🐴 🐘 🐷 🐄 🐸", "🐦 🐟 🐍 🐓 🦋 🐌"], "er rundt": ["⚽ 🏀 🌕 🍊 🍪", "✏️ 🔑 📕 🪜 ✂️ 🥕"] };
+const GLIK0 = (a, b) => ["🚗 🚒", "⚽ 🎈", "🐦 🦉", "☀️ 🕯️"].some(l => l.split(" ").includes(a.e) && l.split(" ").includes(b.e));   // gåten til den ene passer nesten til den andre
 const KANTEKST = { "har på oss": "Hva kan vi **ha på oss**?", "er dyr": "Hva er **dyr**?" };
 ferdighet({
   id: "l0-gaate", fag: "lesing", trinn: 0, kap: "Ord og mening", navn: "Gåter", ikon: "❓", om: "Hva er jeg? Hør godt etter, og gjett!",
@@ -723,8 +725,8 @@ ferdighet({
   oppgave(n, r) {
     if (r.sjanse(n < 2 ? .25 : .4)) { const k = r.av(Object.keys(KAN0)), [ja, nei] = KAN0[k].map(l => l.split(" ")), a = r.trekk(ja, n < 3 ? 2 : 3), b = r.trekk(nei, n < 3 ? 2 : 3); return { type: "flervalg", sp: KANTEKST[k] ? KANTEKST[k] + " Finn alle." : `Hva **${k}**? Finn alle.`, riktige: a.map(e => bi(e)), feil: b.map(e => bi(e)), hint: "Ta ett bilde om gangen.", losning: { t: "Disse passer:", f: kort(a.map(e => [e])) } }; }
     const g = r.av(GAATE0.slice(0, n < 3 ? 24 : 40)), los = { t: `Det er **${g.o}**!`, f: em(g.e) }, hint = "Hør en gang til. Passer hele gåten til bildet?";
-    if (n > 2 && r.sjanse(.4)) { const h = r.av(GAATE0.filter(x => x !== g && !g.f.includes(x.e) && !x.f.includes(g.e))), ja = r.sjanse(.5); return { type: "valg", sp: "Passer gåten til bildet?", lyd: g.t, lydtekst: g.t, fig: em(ja ? g.e : n < 5 ? h.e : g.f[0]), valg: JANEI, svar: JANEI[ja ? 0 : 1], hint, losning: los }; }
-    const mer = r.trekk(GAATE0.filter(x => x !== g && !g.f.includes(x.e) && x.e !== g.e), 1).map(x => x.e); return { type: "valg", sp: "Hva er jeg?", lyd: g.t + " Hva er jeg?", lydtekst: g.t, svar: bi(g.e), feil: (n < 2 ? [g.f[1], ...mer] : n < 4 ? g.f : [...g.f, ...mer]).map(e => bi(e)), hint, losning: los };
+    if (n > 2 && r.sjanse(.4)) { const h = r.av(GAATE0.filter(x => x !== g && !GLIK0(x, g) && !g.f.includes(x.e) && !x.f.includes(g.e))), ja = r.sjanse(.5); return { type: "valg", sp: "Passer gåten til bildet?", lyd: g.t, lydtekst: g.t, fig: em(ja ? g.e : n < 5 ? h.e : g.f[0]), valg: JANEI, svar: JANEI[ja ? 0 : 1], hint, losning: los }; }
+    const mer = r.trekk(GAATE0.filter(x => x !== g && !GLIK0(x, g) && !g.f.includes(x.e) && x.e !== g.e), 1).map(x => x.e); return { type: "valg", sp: "Hva er jeg?", lyd: g.t + " Hva er jeg?", lydtekst: g.t, svar: bi(g.e), feil: (n < 2 ? [g.f[1], ...mer] : n < 4 ? g.f : [...g.f, ...mer]).map(e => bi(e)), hint, losning: los };
   }
 });
 
@@ -741,8 +743,8 @@ ferdighet({
     const s = r.tall(), hint = "Hør beskjeden en gang til. Si den til deg selv.";
     if (s < .4) { const k = n < 2 ? 3 : n < 4 ? r.hel(3, 4) : 5, l = r.trekk(GJ0, k), ord = l.map((x, i) => i === 0 ? `først på **${x[0]}**` : i === l.length - 1 ? `til slutt på **${x[0]}**` : `så på **${x[0]}**`); return { type: "rekke", sp: `Trykk ${ord.slice(0, -1).join(", ")} og ${ord[ord.length - 1]}.`, liggende: true, svar: l.map(x => bi(x[1])), hint, losning: { t: "Riktig rekkefølge:", les: `Riktig rekkefølge: ${l.map(x => x[0]).join(", ")}.`, f: kort(l.flatMap((x, i) => i ? ["→", [x[1]]] : [[x[1]]])) } }; }
     if (s < .6) { const l = r.trekk(GJ0, n < 3 ? 4 : 6), a = l.slice(0, n < 3 ? 2 : 3), b = l.slice(n < 3 ? 2 : 3); return { type: "flervalg", sp: `Trykk på ${og(a.map(x => `**${x[0]}**`))}.`, riktige: a.map(x => bi(x[1])), feil: b.map(x => bi(x[1])), hint, losning: { t: `${stor1(og(a.map(x => x[0])))}.`, f: kort(a.map(x => [x[1]])) } }; }
-    const rad = r.trekk(GJ0, n < 3 ? 3 : 5), fig = F.svg(rad.length * 66 + 8, 78, rad.map((x, i) => `<rect x="${4 + i * 66}" y="6" width="60" height="64" rx="12" fill="var(--felt)" stroke="var(--kant)" stroke-width="2"/><text x="${34 + i * 66}" y="54" font-size="42" text-anchor="middle">${x[1]}</text>`).join(""), { alt: rad.map(x => x[0]).join(", "), maks: rad.length * 76 });
-    if (s < .82) { const m = (rad.length - 1) / 2, i = r.hel(1, rad.length - 1), [sp, q] = r.av([["Hva er **først** i rekka? Vi begynner til venstre.", 0], ["Hva er **sist** i rekka?", rad.length - 1], ["Hva er midt i rekka?", m], ...(n > 2 ? [[`Hva kommer rett **etter** ${rad[i - 1][0]}?`, i], [`Hva kommer rett **foran** ${rad[i][0]}? Vi begynner til venstre.`, i - 1]] : [])]); return { type: "valg", sp, fig, svar: bi(rad[q][1]), feil: r.trekk(rad.filter((_, j) => j !== q), n < 3 ? 2 : 3).map(x => bi(x[1])), hint: "Pek på bildene i rekka, fra venstre mot høyre.", losning: { t: `Det er ${rad[q][0]}.`, f: kort(rad.map((x, j) => [x[1], j === q ? [["her", "rod"]] : ""]), { s: 20 }) } }; }
+    const rad = r.trekk(GJ0, n < 3 ? 3 : 5), fig = F.svg(rad.length * 66 + 48, 78, `<path d="M6 38h26M21 27l11 11-11 11" fill="none" stroke="${FARGE.gronn}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>` + rad.map((x, i) => `<rect x="${44 + i * 66}" y="6" width="60" height="64" rx="12" fill="var(--felt)" stroke="var(--kant)" stroke-width="2"/><text x="${74 + i * 66}" y="54" font-size="42" text-anchor="middle">${x[1]}</text>`).join(""), { alt: rad.map(x => x[0]).join(", "), maks: rad.length * 76 + 46 });
+    if (s < .82) { const m = (rad.length - 1) / 2, i = r.hel(1, rad.length - 1), [sp, q] = r.av([["Hva er **først** i rekka? Vi begynner ved pilen.", 0], ["Hva er **sist** i rekka?", rad.length - 1], ["Hva er midt i rekka?", m], ...(n > 2 ? [[`Hva kommer rett **etter** ${rad[i - 1][0]}?`, i], [`Hva kommer rett **foran** ${rad[i][0]}? Vi begynner ved pilen.`, i - 1]] : [])]); return { type: "valg", sp, fig, svar: bi(rad[q][1]), feil: r.trekk(rad.filter((_, j) => j !== q), n < 3 ? 2 : 3).map(x => bi(x[1])), hint: "Begynn ved pilen, og pek på ett bilde om gangen.", losning: { t: `Det er ${rad[q][0]}.`, f: kort(rad.map((x, j) => [x[1], j === q ? [["her", "rod"]] : ""]), { s: 20 }) } }; }
     const dyr = GJ0.filter(x => /[🐱🐟🐶🐸]/u.test(x[1])), mat = GJ0.filter(x => /[🍎🍌🧀]/u.test(x[1])), [hva, L] = r.av([["et dyr", dyr], ["noe vi kan spise", mat]]), [ikke, svar] = r.trekk(L, 2), f = r.trekk(GJ0.filter(x => !dyr.includes(x) && !mat.includes(x)), n < 3 ? 1 : 2);
     return { type: "valg", sp: `Trykk på ${hva}, men **ikke** på ${ikke[0]}.`, svar: bi(svar[1]), feil: [bi(ikke[1]), ...f.map(x => bi(x[1]))], hint: "Hør etter det lille ordet «ikke».", losning: { t: `${stor1(svar[0])} er riktig. ${stor1(ikke[0])} skulle vi la være.`, f: kort([[svar[1], [["ja", "gronn"]]], [ikke[1], [["ikke", "rod"]]]]) } };
   }

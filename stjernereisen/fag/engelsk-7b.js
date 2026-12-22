@@ -19,7 +19,7 @@ const grader = g => (n, r) => r.av(g[n - 1])(r, n);                             
 const KORT = Object.entries({ "I am": "I'm", "you are": "you're", "we are": "we're", "they are": "they're", "he is": "he's", "she is": "she's", "it is": "it's", "that is": "that's", "there is": "there's", "what is": "what's", "where is": "where's", "who is": "who's", "I will": "I'll", "you will": "you'll", "he will": "he'll", "she will": "she'll", "it will": "it'll", "we will": "we'll", "they will": "they'll", "I would": "I'd", "let us": "let's",
   "is not": "isn't", "are not": "aren't", "was not": "wasn't", "were not": "weren't", "do not": "don't", "does not": "doesn't", "did not": "didn't", "cannot": "can't", "can not": "can't", "could not": "couldn't", "should not": "shouldn't", "must not": "mustn't", "will not": "won't", "would not": "wouldn't", "have not": "haven't", "has not": "hasn't", "had not": "hadn't",
   "I have not": "I've not", "I have never": "I've never", "I have already": "I've already", "I have just": "I've just", "I have been": "I've been", "we have been": "we've been", "they have been": "they've been", "she has been": "she's been", "he has been": "he's been", "we have just": "we've just", "they have just": "they've just", "she has just": "she's just", "he has just": "he's just", "it has just": "it's just" });
-const USA = "colour color,favourite favorite,neighbour neighbor,neighbours neighbors,centre center,theatre theater,metres meters,litres liters,grey gray,travelling traveling,travelled traveled,traveller traveler,practise practice,organise organize,organised organized,realise realize,realised realized,recognise recognize,apologise apologize,jewellery jewelry,humour humor,harbour harbor,behaviour behavior,mum mom,mum's mom's,maths math,pyjamas pajamas,learnt learned,dreamt dreamed,burnt burned,spelt spelled,cosy cozy,programme program,towards toward".split(",").map(x => x.split(" "));
+const USA = "colour color,favourite favorite,neighbour neighbor,neighbours neighbors,centre center,theatre theater,metres meters,litres liters,grey gray,travelling traveling,travelled traveled,traveller traveler,practise practice,practised practiced,practises practices,practising practicing,favourites favorites,colours colors,colourful colorful,flavour flavor,neighbourhood neighborhood,theatres theaters,OK okay,organise organize,organised organized,realise realize,realised realized,recognise recognize,apologise apologize,jewellery jewelry,humour humor,harbour harbor,behaviour behavior,mum mom,mum's mom's,maths math,pyjamas pajamas,learnt learned,dreamt dreamed,burnt burned,spelt spelled,cosy cozy,programme program,towards toward".split(",").map(x => x.split(" "));
 const bytt = (s, a, b, mer = "") => { const re = new RegExp("(^|[^A-Za-z'])" + a.replace(/'/g, "['’]") + "(?![A-Za-z'’])" + mer, "gi"); return s.replace(re, (m, f) => f + (/[A-Z]/.test(m.slice(f.length)[0]) && !/^I\b/.test(b) ? stor(b) : b)); };
 // Alle måtene et svar kan skrives på. «Yes, I am.» kortes ikke: kortformen må ha noe etter seg.
 const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0; i < ut.length && ut.length < 60; i++) { const s = ut[i], nye = []; KORT.forEach(([a, b]) => { nye.push(bytt(s, a, b, /not$|cannot/.test(a) ? "" : "(?= [A-Za-z])")); if (!/n't$/.test(b) || !new RegExp("^" + b, "i").test(s)) nye.push(bytt(s, b, a)); }); USA.forEach(([a, b]) => { nye.push(bytt(s, a, b), bytt(s, b, a)); }); nye.forEach(x => { if (x !== s && !ut.includes(x)) ut.push(x); }); } return ut; };
@@ -27,25 +27,31 @@ const godta = svar => { const ut = [...new Set([].concat(svar))]; for (let i = 0
 /* ---------- Oppgaver ---------- */
 const V = (sp, svar, feil, losning, mer) => ({ type: "valg", sp, svar, feil, losning, ...mer });
 const FV = (sp, riktige, feil, losning, mer) => ({ type: "flervalg", sp, riktige, feil, losning, ...mer });
-const TE = (sp, svar, losning, mer) => ({ type: "tekst", sp, svar: godta(svar), losning, ...mer });
+// Komma teller ikke der oppgaven handler om noe annet: med og uten, også etter «Today», «In the summer» og liknende
+const komma = l => [...new Set(l.flatMap(s => [s, s.replace(/,/g, ""), s.replace(/^((?:Today|Yesterday|Tomorrow|Now|Maybe|Sometimes|Usually|Suddenly|Then|(?:This|One) (?:day|morning|evening|week|summer)|(?:In|On|At|After|Before|Last|Next|Every) (?:[A-Z][a-z]+|[a-z]+(?: [a-z]+){0,3}?))) (?=(?:I|you|he|she|it|we|they|my|his|her|our|the|there|[A-Z][a-z]+)\b)/, "$1, ")]))];
+const TE = (sp, svar, losning, mer) => ({ type: "tekst", sp, svar: mer && mer.noye ? godta(svar) : komma(godta(svar)), losning, ...mer });
 const FY = (sp, tekst, losning, mer) => ({ type: "fyll", sp, tekst, losning, ...EN, ...mer });
 const RE = (sp, svar, losning, mer) => ({ type: "rekke", sp, svar, losning, ...mer });
 const PA = (sp, par, losning, mer) => ({ type: "par", sp, par, losning, ...mer });
 const SO = (sp, kurver, ting, losning, mer) => ({ type: "sorter", sp, kurver, ting, losning, ...mer });
 const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });                     // «Hør»-knapp, og teksten for enheter uten stemme
 
-/* ---------- Setningsbank ----------  «She [plays|play] chess.|s3»: første i klammen er riktig. regler[kode] = forklaringen, hint = hjelp som ikke røper svaret */
+/* ---------- Setningsbank ----------  «She [plays|play] chess.|s3»: første i klammen er riktig. Så kommer koden, norsk (kan sløyfes) og andre riktige ord med / mellom. regler[kode] = forklaringen, hint = hjelp som ikke røper svaret */
 const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => s.replace(/\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
-const bank = (tekst, regler, hint) => R(tekst).map(([s, k, no]) => { if (!regler[k]) throw new Error("Mangler regel " + k + " for: " + s); return { s, no, regel: regler[k], hint: hint || "Les hele setningen. Se etter ordene som bestemmer formen." }; });
+const bank = (tekst, regler, hint) => R(tekst).map(([s, k, no, og]) => { if (!regler[k]) throw new Error("Mangler regel " + k + " for: " + s); return { s, no, og: og ? og.split("/") : [], regel: regler[k], hint: hint || "Les hele setningen. Se etter ordene som bestemmer formen." }; });
+// Feil som bare kan rettes på én måte: ikke «She liking pizza» (She is liking) eller «Are they play» (Are they playing)
+const rettbare = x => { const b = rett1(x.s), l = feilene(x.s), g = l.filter(f => !(/ing$/.test(f) && !/ing/.test(b)) && !(/^(am|is|are|am not|isn't|aren't)$/i.test(f) && /^do(es)?(n't)?$/i.test(b))); return g.length ? g : l; };
 const vis = x => [{ t: `<${hel(x.s)}>` + (x.no ? ` (${x.no})` : "") }, { t: x.regel }];
+// «I have lost» kan også skrives «I've lost»
+const ha = l => l.map(s => s.replace(/ (?='(?:ve|s|re|m) )/g, "")).flatMap(s => [s, s.replace(/\b(I|you|we|they) have (?=(?:\w+(?:ed|en|wn|ght)|lost|found|made|done|had|drunk)\b)/gi, "$1've ")]).filter((x, i, m) => m.indexOf(x) === i);
 const B = {   // lager oppgaver av en setningsbank l
   fyll: (l, sp = "Velg det som passer.") => (r, n) => { const x = r.av(vindu(l, n)); return FY(sp, x.s, vis(x), { hint: x.hint, hvis: Object.fromEntries(feilene(x.s).map(f => [f, `Les setningen en gang til med <${f}>. ${x.regel}`])) }); },
   fylle: (l, k = 2, sp = "Fyll ut alle hullene.") => (r, n) => { const v = r.trekk(vindu(l, n), k); return FY(sp, v.map(x => x.s).join("\n"), v.map(x => ({ t: `<${hel(x.s)}> ${x.regel}` }))); },
   velg: (l, sp = "Hvilken setning er riktig?") => (r, n) => { const x = r.av(vindu(l, n)); return V(sp, hel(x.s), feilene(x.s).map(f => medFeil(x.s, f)), vis(x), { ...EN, hint: x.hint }); },
-  rett: (l, sp = "Det er én feil i setningen. Skriv den riktig.") => (r, n) => { const x = r.av(vindu(l, n)), f = r.av(feilene(x.s)); return TE(sp, hel(x.s), [{ t: `Feilen er <${f}>. Det skal være <${rett1(x.s)}>.` }, ...vis(x)], { ...EN, start: medFeil(x.s, f), hint: x.hint }); },
+  rett: (l, sp = "Det er én feil i setningen. Skriv den riktig.") => (r, n) => { const x = r.av(vindu(l, n)), f = r.av(rettbare(x)); return TE(sp, ha([hel(x.s), ...x.og.map(o => o[0] === "=" ? o.slice(1) : medFeil(x.s, o))]), [{ t: `Feilen er <${f}>. Det skal være <${rett1(x.s)}>.` }, ...vis(x)], { ...EN, start: medFeil(x.s, f), hint: x.hint }); },
   finn: (l, sp = "Ett ord er feil. Trykk på det.") => (r, n) => { const ett = f => !/ /.test(f), x = r.av(vindu(l.filter(x => ett(rett1(x.s)) && feilene(x.s).some(ett)), n)), f = r.av(feilene(x.s).filter(ett)); return { type: "merk", sp, tekst: medFeil(x.s, `[${f}]`), ...EN, hint: x.hint, losning: [{ t: `Feilen er <${f}>. Det skal være <${rett1(x.s)}>.` }, ...vis(x)] }; },
   flere: (l, sp = "Hvilke setninger er riktige?") => (r, n) => { const v = r.trekk(vindu(l, n), 5), k = r.hel(2, 3); return FV(sp, v.slice(0, k).map(x => hel(x.s)), v.slice(k).map(x => medFeil(x.s, r.av(feilene(x.s)))), v.slice(k).map(x => ({ t: `Riktig: <${hel(x.s)}> ${x.regel}` })), { ...EN, hint: "Les hver setning sakte. Se på ordet som skifter form." }); },
-  skriv: (l, sp = "Skriv det som mangler.") => (r, n) => { const x = r.av(vindu(l, n)); return TE(`${sp}\n\n<${medFeil(x.s, "____")}>${x.no ? `\n(${x.no})` : ""}`, rett1(x.s), vis(x), { ...EN, hint: x.hint }); }
+  skriv: (l, sp = "Skriv det som mangler.") => (r, n) => { const x = r.av(vindu(l, n)); return TE(`${sp}\n\n<${medFeil(x.s, "____")}>${x.no ? `\n(${x.no})` : ""}`, [rett1(x.s), ...x.og], vis(x), { ...EN, hint: x.hint }); }
 };
 // Setninger som skal bygges: «Maya / usually / walks / to school.|ekstra brikke, ekstra brikke|norsk|annen rekkefølge». kode: forklaringen
 const byggbank = (tekst, forklaring) => R(tekst).map(([s, x, no, ogsaa]) => ({ svar: s.split("/").map(y => y.trim()), ekstra: x ? x.split(",").map(y => y.trim()) : [], no, ogsaa: ogsaa ? ogsaa.split(";").map(y => y.trim()) : undefined, forklaring }));
@@ -71,7 +77,7 @@ const gloser = (o, tekst, grupper = "", ekstra) => {
     skrivDef: (r, n) => { const x = r.av(vindu(O, n)); return TE(`Hvilket ord er dette? ${hintB(x)}\n\n<${stor(x.d)}>`, godtaOrd(x), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: `Det betyr «${x.no}».` }); },
     diktat: (r, n) => { const x = r.av(vindu(O, n)); return TE("Lytt og skriv ordet du hører.", godtaOrd(x), sv(x), { ...EN, ...hor(x.en, `Skriv på engelsk: ${x.no}`), hint: hintB(x) }); },
     sorter: (r, n) => { const g = r.trekk(G, Math.min(G.length, n > 3 ? 3 : 2)), t = r.bland(g.flatMap((q, i) => r.trekk(q.o, g.length > 2 ? 2 : 3).map(w => [w, i]))); return SO("Sorter ordene.", g.map(q => q.navn), t, g.map((q, i) => ({ t: `**${q.navn}:** <${t.filter(z => z[1] === i).map(z => z[0]).join(", ")}>` })), { ...EN, hint: "Si ordet inni deg, og tenk på hva det betyr på norsk." }); },
-    utenfor: (r, n) => { const [a, b] = r.trekk(G, 2), x = r.av(b.o.filter(w => !a.o.includes(w))), l = r.trekk(a.o, 3); return V("Ett ord hører ikke sammen med de andre. Hvilket?", x, l, [{ t: `<${l.join(", ")}> hører til «${a.navn}». <${x}> hører til «${b.navn}».` }], { ...EN, hint: "Tre av ordene kan stå under samme overskrift." }); }
+    utenfor: (r, n) => { const [a, b] = r.trekk(G, 2), x = r.av(b.o.filter(w => !a.o.includes(w))), l = r.trekk(a.o, 3); return V(`Hvilket ord hører **ikke** til «${a.navn}»?`, x, l, [{ t: `<${l.join(", ")}> hører til «${a.navn}». <${x}> hører til «${b.navn}».` }], { ...EN, hint: "Prøv ordene under overskriften, ett for ett." }); }
   };
   if (G.length < 2) f.sorter = f.par(4), f.utenfor = f.engelsk;
   const std = [[f.norsk, f.engelsk, f.hor, f.par(4), ...(O.filter(x => x.b).length > 5 ? [f.bilde] : [])], [f.setning, f.engelsk, f.hor, f.par(5), f.utenfor, f.setning], [f.setning, f.forklaring, f.skriv, f.parDef(3), f.sorter, f.diktat], [f.skrivSetn, f.forklaring, f.setninger(2), f.skriv, f.sorter, f.diktat], [f.skrivDef, f.skrivSetn, f.setninger(3), f.parDef(4), f.skrivDef]];
@@ -186,7 +192,7 @@ I have two toothbrushes, two pairs of slippers and two beds. When people hear th
 
 At Dad's flat, there is always music, and we eat dinner on the floor when there is a match on TV. At Mum's house, there's a garden, a grumpy cat and a rule about phones at the table.
 
-The only thing I had just one of, was Bear. He is old and has only one ear. Every Friday I put him in my bag. One Friday I forgot. I lay awake and thought of him, alone in the other bed.
+The only thing I had just one of was Bear. He is old and has only one ear. Every Friday I put him in my bag. One Friday I forgot. I lay awake and thought of him, alone in the other bed.
 
 At half past nine the doorbell rang. Mum stood outside in her raincoat, with Bear under her arm. Dad made her a cup of tea.
 
@@ -460,7 +466,7 @@ N «<If I were> …» handler om noe som ikke er virkelig. Hva betyr det? | Hvis
 `);
 const RIMO = R(`night|light, kite, white, bite|eight, wait, hit\nmoon|soon, spoon, June, tune|son, phone, gone\nblue|two, shoe, knew, through|though, sew, low\nbed|said, head, red, bread|bead, made, bad\nbear|chair, where, hair, share|near, hear, beer\nway|they, weigh, grey, play|key, quay, tie\nfour|door, more, roar, poor|sour, our, tour guide\nword|bird, heard, third, nerd|lord, sword, cord\nrain|train, plane, reign, again and again|ran, pine, wine\nfly|high, eye, goodbye, why|they, key, fee\ndone|sun, run, one, son|bone, gone, stone\nplace|face, race, space, case|glass, peace, pass`).map(([w, a, b]) => ({ w, a: a.split(", ").filter(x => !/ /.test(x) && x !== "poor"), b: b.split(", ").filter(x => !/ /.test(x)) }));
 const VIRK = R(`simile|sammenligning med <like> eller <as>|She runs like the wind.\nmetaphor|sier at noe ER noe annet|The classroom was a zoo.\npersonification|ting oppfører seg som mennesker|The wind whispered my name.\nalliteration|flere ord begynner på samme lyd|Peter's parrot packed a purple parcel.\nrepetition|samme ord eller linje gjentas|Home, home, home at last.\nrhyme|ordene slutter likt|The cat in the hat.`);
-const VEKS = R(`Her voice was as soft as wool.|simile\nHe is a night owl.|metaphor\nThe old door complained when I opened it.|personification\nSilly Sally sold seven soft socks.|alliteration\nRun, run, run, as fast as you can!|repetition\nThe test was like a long, dark tunnel.|simile\nMy little sister is a tornado.|metaphor\nThe stars winked at us.|personification\nBig brown bears bake blueberry bread.|alliteration\nHe swims like a fish.|simile\nTime is money.|metaphor\nThe moon looked kindly down on the beach.|personification\nWait, wait, wait for me.|repetition\nMy pillow is a cloud.|metaphor\nThe phone screamed from the kitchen.|personification\nYour hands are as cold as ice.|simile`);
+const VEKS = R(`Her voice was as soft as wool.|simile\nHe is a night owl.|metaphor\nThe old door complained when I opened it.|personification\nSilly Sally sold seven soft socks.|alliteration\nRun, run, run! The bus is leaving!|repetition\nThe test was like a long, dark tunnel.|simile\nMy little sister is a tornado.|metaphor\nThe stars winked at us.|personification\nBig brown bears bake blueberry bread.|alliteration\nHe swims like a fish.|simile\nTime is money.|metaphor\nThe moon looked kindly down on the beach.|personification\nWait, wait, wait for me.|repetition\nMy pillow is a cloud.|metaphor\nThe phone screamed from the kitchen.|personification\nYour hands are as cold as ice.|simile`);
 const DV = {
   rim: (r, n) => { const x = r.av(vindu(RIMO, n, 7)), k = r.trekk(x.a, Math.min(3, x.a.length)); return FV(`Hvilke ord rimer med <${x.w}>? Si dem høyt!`, k, r.trekk(x.b, 2), [{ t: `Rimer med <${x.w}>: <${k.join(", ")}>` }, { t: "Rim handler om **lyd**, ikke skrivemåte." }], { ...EN, hint: "Ikke stol på øynene. Si ordene høyt." }); },
   virk: (r, n) => { const x = r.av(vindu(VEKS, n)), f = VIRK.find(y => y[0] === x[1]); return V(`<${x[0]}>\n\nHvilket virkemiddel er dette?`, `${stor(x[1])}: ${e(f[1])}`, r.trekk(VIRK.filter(y => y !== f && y[0] !== "rhyme" && !(x[1] === "repetition" && y[0] === "alliteration")), 3).map(y => `${stor(y[0])}: ${e(y[1])}`), [{ t: `**${stor(x[1])}** = ${f[1]}.` }, { t: `Et eksempel til: <${f[2]}>` }], { hint: "Står det <like> eller <as>? Gjør en ting noe bare mennesker gjør? Begynner ordene likt?" }); },
@@ -535,14 +541,14 @@ F Which sounds might a parrot learn at home? | laughter ; the doorbell | the sme
 # Letters that are read with fingers
 Louis Braille was three years old when he hurt his eye in his father's workshop in France. The infection spread, and by the time he was five, he was completely blind.
 
-At his school for blind children in Paris, there were some books with big, raised letters. They were heavy, expensive and very slow to read. Then a soldier called Barbier visited the school. He had made a system of raised dots so that soldiers could read messages in the dark. It was clever, but too complicated.
+At his school for blind children in Paris, there were some books with big, raised letters. They were heavy, expensive and very slow to read. Then the school heard of a new system with small raised dots, made by a man called Charles Barbier. The signs stood for sounds, not letters. It was clever, but too complicated.
 
 Louis began to work on it. He was only twelve. Three years later, he had a system with just six dots. Each letter could be felt with one fingertip.
 
 The teachers were not interested at first, and for a while the system was not allowed at the school. The pupils used it in secret. They didn't need anyone to tell them that it was better. Today, about two hundred years later, braille is used all over the world. Have you noticed the small dots on medicine boxes and in lifts?
 ? How did Louis become blind? | He had an accident. | He was born blind. | He looked at the sun. || <he hurt his eye in his father's workshop>
 ? What was the problem with the old books? | They were heavy and slow to read. | They were too small. | They were written in secret. || <heavy, expensive and very slow to read>
-? What was Barbier's system made for? | soldiers in the dark | children in school | medicine boxes || <so that soldiers could read messages in the dark>
+? What was the problem with Barbier's system? | It was too complicated. | It had no dots. | It was too big for a book. || <It was clever, but too complicated.>
 T How old was Louis when his system was ready? | 15 / fifteen || Han var tolv da han begynte, og systemet var klart tre år senere.
 O raised | opphøyde | gamle | malte || Prikker som stikker litt opp, så man kan kjenne dem.
 ? What does the fourth paragraph show? | The pupils knew what worked best for them. | The teachers were always right. | The system was too difficult. || Elevene brukte det i hemmelighet, fordi det var bedre.
@@ -567,7 +573,7 @@ Children who find reading difficult can read to Biscuit for ten minutes a day. H
 
 Of course, not everybody thinks that it is a good idea. Some pupils are allergic, and others are afraid of dogs. And a dog needs breaks, water and someone who is responsible for him.
 
-In my opinion, more schools should try it. The school with Biscuit has solved the problems in a simple way: He has his own room, and only those who want to, go there. When children start to enjoy reading, it is worth some dog hair on the carpet.
+In my opinion, more schools should try it. The school with Biscuit has solved the problems in a simple way: He has his own room, and nobody has to go there. When children start to enjoy reading, it is worth some dog hair on the carpet.
 ? What is Biscuit's job? | to listen to children read | to guard the school | to do tricks || <His job is to listen.>
 ? Why do the children like to read to him? | He doesn't laugh at them or correct them. | He gives them biscuits. | He can read, too. || <He never laughs, he never corrects them>
 ? Which arguments AGAINST the idea does the writer mention? | allergies and fear of dogs | the price of books | too much homework || Forfatteren tar med motargumenter. Da blir teksten mer troverdig.
@@ -619,16 +625,16 @@ O satisfied | fornøyd | mett | overrasket || <Satisfied with your life> = forn�
 # The code talkers
 During the Second World War, the American forces had a problem. The enemy often managed to break their secret codes. Then a man called Philip Johnston, who had grown up on a Navajo reservation, had an idea. Why not use a language that almost nobody else in the world could understand?
 
-In 1942, twenty-nine young Navajo men made a code based on their own language. There were no Navajo words for things like tanks and submarines, so they used animals. A tank was a "turtle", and a submarine was an "iron fish". A short message that took a machine half an hour could now be sent and understood in twenty seconds. The enemy never broke the code.
+In 1942, twenty-nine young Navajo men made a code based on their own language. There were no Navajo words for things like tanks and submarines, so they used animals. A tank was a "tortoise", and a submarine was an "iron fish". In one battle, six code talkers sent more than 800 messages without a single mistake. The enemy never broke the code.
 
 There is something bitter in this story. Many of these men had gone to schools where they were punished for speaking Navajo. The language that others had tried to take away from them helped to win the war.
 
-The code was secret until 1968, and it was not until 2001 that the first twenty-nine were given gold medals. Only five of them were still alive.
+The code was secret until 1968, and it was not until 2001 that the first twenty-nine were given gold medals. By then, most of them were dead.
 ? What was the problem? | The enemy could read their messages. | They had no radios. | They didn't have enough soldiers. || <The enemy often managed to break their secret codes.>
-? Why did they use animal names? | Navajo had no words for modern weapons. | The soldiers liked animals. | The enemy was afraid of turtles. || <There were no Navajo words for things like tanks and submarines>
+? Why did they use animal names? | Navajo had no words for modern weapons. | The soldiers liked animals. | The enemy was afraid of fish. || <There were no Navajo words for things like tanks and submarines>
 ? What is "bitter" about the story? | They had been punished for the language that later helped. | The code didn't work. | The food was bad. || <schools where they were punished for speaking Navajo>
 O submarine | ubåt | dykker | havfrue || <Iron fish> – en jernfisk er et godt navn på en ubåt!
-? How long did it take before the first twenty-nine got their gold medals? | almost sixty years | ten years | twenty seconds || Fra 1942 til 2001 er 59 år.
+? How long did it take before the first twenty-nine got their gold medals? | almost sixty years | ten years | one year || Fra 1942 til 2001 er 59 år.
 N Hva har dette til felles med samisk historie i Norge? | Barn fikk ikke bruke språket sitt på skolen. | Samene laget en kode i krigen. | Samisk ble forbudt i 2001. || Under fornorskingen fikk samiske barn lenge ikke bruke samisk på skolen.
 # The race that nobody won
 In 1910, two teams set out for a place where no human had ever been: the South Pole. One was led by the Norwegian Roald Amundsen, the other by the Briton Robert Falcon Scott.
@@ -680,7 +686,7 @@ From next Monday, all bicycles must be parked behind the school, not in front of
 F Which facts can you leave out in a short message? | 43 bicycles were in the way ; the racks will have a roof | the rule starts on Monday ; the bikes go behind the school || Spør deg selv: Hva må mottakeren vite?
 N Hva betyr <a fire drill> her? | en brannøvelse | en brannbil | et bor || Man øver på hva man skal gjøre hvis det brenner.
 # Maya's choice
-Maya had practised for the violin competition for a whole year. The same morning, her little brother broke his arm. Dad was at sea, and Mum had to go with him to the hospital. "Go to the competition," said Mum. "Aunt Lily will take you." In the car, Maya thought about how scared he had looked. "Can we turn round?" she asked. At the hospital, she played for him, very softly. A nurse opened the door so that the other children could hear, too.
+Maya had practised for the violin competition for a whole year. The same morning, her little brother broke his arm. Dad was at sea, so Mum had to take the little boy to the hospital. "Go to the competition," said Mum. "Aunt Lily will take you." In the car, Maya thought about how scared her brother had looked. "Can we turn round?" she asked. At the hospital, she played for her brother, very softly. A nurse opened the door so that the other children could hear, too.
 ? What is the best summary? | Maya gives up a competition to play for her injured brother. | Maya wins a violin competition. | A nurse plays the violin at a hospital. || Vendepunktet er at hun ber tanta snu bilen.
 ? What is the theme? | choosing what matters most | learning to drive | being afraid of hospitals || Handlingen er det som skjer. Temaet er det den **handler om**.
 R Gjenfortell i riktig rekkefølge. | Maya practises for a year. / Her brother breaks his arm. / She asks her aunt to turn round. / She plays at the hospital. || Start med bakgrunnen.
@@ -707,7 +713,7 @@ N Hva er virkningen for jenter og kvinner, ifølge teksten? | De får tid til an
 In 2011, two brothers were walking on a beach in Scotland when they found a green bottle. Inside there was a letter in Portuguese. They couldn't read a word of it, so they took it to school, where a girl in the older brother's class had a grandmother from Brazil. The letter was written by a fisherman's daughter. "If you find this," it said, "tell me what your sea looks like." It had no year, only an address. The brothers wrote back and put in a photo of a grey, stormy sea. Seven weeks later they got an answer. "I am sixty-one now," it said. "Thank you. I always wondered."
 ? What is the best summary? | Two brothers find an old letter in a bottle, answer it and hear from the woman who wrote it. | Two brothers learn Portuguese at school. | A fisherman loses his bottle on a beach. || Ta med begynnelsen, vendepunktet og slutten.
 ? Why is the ending a surprise? | The letter was written when she was a child. | She doesn't like the photo. | The brothers are sixty-one. || <I am sixty-one now.> Flaska hadde drevet i mange tiår.
-R Gjenfortell i riktig rekkefølge. | The girl writes a letter. / The brothers find the bottle. / Someone helps them to read it. / They get an answer. || Det som skjedde aller først, fortelles ikke først i teksten!
+R Gjenfortell i riktig rekkefølge. | A fisherman's daughter writes a letter. / The brothers find the bottle. / Someone helps them to read it. / They get an answer. || Det som skjedde aller først, fortelles ikke først i teksten!
 ? Which detail is important if you want to keep the surprise for the end? | Don't tell her age too early. | Say that the bottle was green. | Say that the sea was stormy. || En god forteller sparer overraskelsen til slutten.
 `);
 const PARAF = R(`The film was so boring that I nearly fell asleep.|I almost slept because the film wasn't interesting.|I slept well after an exciting film.|I was too tired to go to the cinema.
@@ -723,7 +729,7 @@ She finally gave up.|In the end, she stopped trying.|She gave us a present at la
 The price has gone up twice this year.|It has become more expensive two times this year.|It costs half as much now.|It has become cheaper this year.
 You can't miss it.|It's very easy to find.|You mustn't be late.|You won't feel sad about it.
 He kept his promise.|He did what he had said he would do.|He forgot what he had promised.|He didn't tell anyone.
-We ought to leave soon.|We should go in a short time.|We left a short time ago.|We don't want to leave.`);
+We ought to leave soon.|We should go in a few minutes.|We left a short time ago.|We don't want to leave.`);
 const GJ = {
   paraf: (r, n) => { const x = r.av(vindu(PARAF, n)); return V(`Hvilken setning sier det samme med andre ord?\n\n<${x[0]}>`, x[1], x.slice(2), [{ t: `<${x[0]}>` }, { t: `Det betyr det samme som <${x[1]}>` }], { ...EN, hint: "Se på hele meningen, ikke på enkeltord som går igjen." }); }
 };
@@ -740,7 +746,7 @@ ferdighet({
 
 /* ---------- Skrive meningstekster ----------  påstand | for (to) | mot (to) */
 const ARG = R(`Schools should start later|Many pupils are tired in the morning.; Sleep helps you to remember what you learn.; You can eat breakfast without hurrying.|The school day will end later, too.; Parents have to go to work early.; There is less time for sports in the afternoon.
-Everyone should learn to cook at school|You need to eat your whole life.; It is cheaper to make your own food.; You learn to read recipes and measure.|It takes time from other subjects.; Kitchens are expensive for the school.; Many learn it at home already.
+Everyone should learn to cook at school|You will need food all your life.; It is cheaper to make your own food.; You learn to read recipes and measure.|It takes time from other subjects.; Kitchens are expensive for the school.; Many learn it at home already.
 Phones should stay in a box during the school day|It is easier to concentrate.; People talk more to each other at break.; Nobody can take pictures in secret.|Some need the phone if they are ill.; You can use it to look up words.; Pupils must learn to control it themselves.
 Zoos should close|Many animals need more space.; Animals belong in nature.; You can watch films about animals instead.|Some zoos save species that are dying out.; Children learn to care about animals there.; Hurt animals get help there.
 Every town should have a skate park|It's a place to meet for free.; You get exercise and fresh air.; Skaters don't have to use the streets.|It can be noisy for the neighbours.; It costs money to build.; Not everybody likes skating.
@@ -754,13 +760,13 @@ The library is the most important building in our town.|It is open to everybody,
 We should all walk or cycle more.|It is good for your body, and it doesn't pollute the air.|In my class, ten people started to cycle to school last spring, and now nobody wants to stop.|Try it for one week, and see how you feel.
 Football teams should mix boys and girls.|In the first place, everyone would get to play with more people.|Our team tried it at a tournament last year, and it was great fun.|For these reasons, I think that more clubs should do the same.`);
 const BINDA = bank(`
-[First of all|At the end|Last], I would like to say thank you.|start
+[First of all|For the first|At first of], I would like to say thank you.|start
 School is important. [However|For example|Because], we also need time to rest.|mot
 It is cheap. [In addition|However|Instead], it is good for the environment.|mer
 There are many ways to help. [For example|However|In conclusion], you can pick up litter.|eks
 [In conclusion|First of all|For instance], I believe that the skate park should be built. (last paragraph)|slutt
 Some people hate winter. [Others|Other|Another ones] love it.|andre
-It was raining. [Therefore|However|For example], we took the bus.|derfor
+It was raining. [Therefore|In conclusion|For example], we took the bus.|derfor
 [On the other hand|For example|Because of], some people think that it is too expensive.|mot
 I like the idea [because|because of|so that] it is simple.|grunn
 We couldn't sleep [because of|because|so] the noise.|grunn2
@@ -809,32 +815,32 @@ You repeat the same information twice.|The lake is deep and full of fish.|The la
 Who is "they"? I get confused.|The twins waved to the neighbours, and the neighbours waved back.|They waved to them, and they waved back.|They waved, and them, too.|Når to grupper er med, må du bruke navn eller substantiv.
 `);
 const RETT7 = bank(`
-When I [came|come|comed] home, the door was open.|tid
+When I [came|come|comed] home, the door was open.|tid||got/arrived
 She has [written|wrote|write] three letters this week.|perf
-My brother and I [were|was|is] late again.|enig
+My brother and I [were|was|is] late again.|enig||are
 He plays the piano very [well|good|goodly].|adv
 I have known her [since|for|from] 2020.|since
-The boy [who|which|he] lives next door is from Ghana.|who
-There [were|was|is] no lights in the house.|enig
-[Their|There|They're] dog barks all night.|lik
+The boy [who|which|he] lives next door is from Ghana.|who||that/=The boy next door is from Ghana.
+There [were|was|is] no lights in the house.|enig||are
+[Their|There|They're] dog barks all night.|lik||The
 You should [be|to be|being] more careful.|modal
-It was the [best|goodest|most good] day of my life.|grad
+It was the [best|goodest|most good] day of my life.|grad||very best
 We didn't [see|saw|seen] anybody.|did
 She is [taller|more tall|more taller] than her father.|grad
 I bought it [yesterday|since yesterday|for yesterday].|tidsord
-He doesn't have [any|no|some] money left.|any
+He doesn't have [any|no|some] money left.|any||=He has no money left./=He doesn't have money left./=He hasn't any money left.
 The [children's|childrens|childrens'] shoes were wet.|eier
 I'm not [used to|use to|used for] getting up so early.|used
 `.split("\n").filter(x => !/^I bought it/.test(x)).join("\n"), { tid: "Fortellingen er i fortid: <came>.", perf: "Etter <has> og <have> kommer 3. form: <written>.", enig: "Verbet må passe til subjektet: Er det én eller flere?", adv: "Hvordan gjør han det? Da trengs et adverb: <well>.", since: "<Since> + når det startet. <For> + hvor lenge.", who: "<Who> om folk og <which> om ting. Ingen <he> i tillegg.", lik: "<Their> = deres. <There> = der. <They're> = de er.", modal: "Etter <should> kommer grunnformen uten <to>.", grad: "Bruk én måte å gradbøye på: <-er/-est> eller <more/most>, og husk <good – better – best>.", did: "Etter <didn't> kommer grunnformen.", any: "Én nektelse er nok på engelsk: <doesn't … any>.", eier: "<Children> er flertall uten s: <children's>.", used: "<Be used to> = være vant til." }, "Les setningen høyt, ett ord om gangen.");
 const BYTT = R(`The food was [good].|delicious|busy|sharp\nWe [went] slowly along the beach.|walked|ran|flew\nIt was a [big] mountain.|enormous|tiny|wooden\nShe was [very tired] after the race.|exhausted|bored|early\n"Help!" he [said].|screamed|whispered|agreed\nThe film was [very funny].|hilarious|terrible|short\nHe [looked] at the tiny letters through his glasses.|stared|listened|smiled\nI was [very hungry] when I came home.|starving|thirsty|sleepy\nThe water was [very cold].|freezing|boiling|salty\nMy room was [very dirty].|filthy|tidy|bright\nIt was a [bad] storm.|terrible|gentle|short\nThe old woman was [very happy] when she saw the letter.|delighted|worried|surprised`).map(([s, a, b, c]) => { const w = /\[(.+)\]/.exec(s)[1]; return { s: s.replace(/[[\]]/g, ""), w, a, f: [b, c] }; });
-const UTK = R(`Last summer we [go] to a farm in Wales. I fed the lambs every morning. It was fun.|went|Teksten er i fortid, så <go> må bli <went>.\nMy best friend is called Amina. [He] is the funniest person I know. She can make anyone laugh.|She|Amina omtales som <she> i resten av teksten.\nThe museum opens at ten. [Its] free for children. You can buy lunch there.|It's|<It is> forkortes med apostrof.\nFirst we washed the potatoes. Then we [cutted] them and boiled them.|cut|<Cut – cut – cut> er uregelrett.\nI have two sisters. They [is] older than me, and they always borrow my clothes.|are|<They are>.\nThe wind was strong, and the boat moved [quick]. We held on tight.|quickly|Hvordan beveget den seg? Adverb: <quickly>.\nWe have lived here [since] ten years. I know everyone in the street.|for|Hvor lenge: <for ten years>.\nThere were hardly any [peoples] on the beach. We had it all to ourselves.|people|Flere mennesker: <people>.\nMy uncle, [which] is a pilot, has been to sixty countries.|who|Om folk: <who>.\nI asked her where [was she] going. She didn't answer.|she was|Spørsmål inni en setning snur ikke.\nThis book is [more better] than the first one. I read it in two days.|better|<Better> er nok alene.\nShe told me a secret. I didn't [told] anyone.|tell|Etter <didn't> kommer grunnformen.`).map(([s, a, h]) => ({ s, f: /\[(.+)\]/.exec(s)[1], a, h }));
+const UTK = R(`Last summer we [go] to a farm in Wales. I fed the lambs every morning. It was fun.|went|Teksten er i fortid, så <go> må bli <went>.\nMy best friend is called Amina. [He] is the funniest person I know. She can make anyone laugh.|She|Amina omtales som <she> i resten av teksten.\nThe museum opens at ten. [Its] free for children. You can buy lunch there.|It's|<It is> forkortes med apostrof.\nFirst we washed the potatoes. Then we [cutted] them and boiled them.|cut|<Cut – cut – cut> er uregelrett.\nI have two sisters. They [is] older than me, and they always borrow my clothes.|are|<They are>.\nThe wind was strong, and the boat moved [quick]. We held on tight.|quickly/fast|Hvordan beveget den seg? Adverb: <quickly>.\nWe have lived here [since] ten years. I know everyone in the street.|for|Hvor lenge: <for ten years>.\nThere were hardly any [peoples] on the beach. We had it all to ourselves.|people|Flere mennesker: <people>.\nMy uncle, [which] is a pilot, has been to sixty countries.|who|Om folk: <who>.\nI asked her where [was she] going. She didn't answer.|she was|Spørsmål inni en setning snur ikke.\nThis book is [more better] than the first one. I read it in two days.|better/much better/even better|<Better> er nok alene.\nShe told me a secret. I didn't [told] anyone.|tell|Etter <didn't> kommer grunnformen.`).map(([s, a, h]) => ({ s, f: /\[(.+)\]/.exec(s)[1], a: a.split("/")[0], alle: a.split("/"), h }));
 const PLAN7 = R(`Les teksten høyt for deg selv, og hør om noe skurrer.|Sjekk innhold og rekkefølge: Er alt med?|Rett grammatikk og rettskriving.|Lever den ferdige teksten.
 Skriv et utkast.|Be en venn om tilbakemelding.|Velg to ting du vil gjøre bedre.|Skriv teksten på nytt.`);
 const BE = {
   tilb: (r, n) => { const x = r.av(vindu(TILB, n, 6)); return { ...V("Du har fått denne tilbakemeldingen. Hvilken setning viser at du har brukt den?", x[1], [x[2], x[3]], [{ t: `<${x[1]}>` }, { t: x[4] }], { ...EN, hint: "Hva ber tilbakemeldingen deg egentlig om å gjøre?" }), fig: arket(`<${x[0]}>`, { tittel: "{en:Feedback}" }) }; },
   bytt: (r, n) => { const x = r.av(vindu(BYTT, n, 7)); return V(`<${x.s}>\n\nHvilket ord er mer presist enn <${x.w}> og beholder meningen?`, x.a, x.f, [{ t: `<${x.s.replace(x.w, x.a)}>` }, { t: `<${stor(x.a)}> sier det samme som <${x.w}>, men tydeligere.` }], { ...EN, hint: "Sett ordet inn i setningen. Betyr den fortsatt det samme, bare sterkere?" }); },
   finn: (r, n) => { const x = r.av(vindu(UTK, n, 7)); return { type: "merk", sp: "Du leser korrektur på et utkast. Trykk på feilen.", tekst: x.s, ...EN, losning: [{ t: `<${x.f}> → <${x.a}>. ${x.h}` }], hint: "Les én setning om gangen. Sjekk verbene først." }; },
-  skriv: (r, n) => { const x = r.av(vindu(UTK, n, 7)); return TE(`Det er én feil i utkastet. Skriv det som skal stå **i stedet for** feilen.\n\n<${x.s.replace(/[[\]]/g, "")}>`, x.a, [{ t: `<${x.f}> → <${x.a}>. ${x.h}` }], { ...EN, hint: `Feilen er i setning nummer ${tallord(x.s.slice(0, x.s.indexOf("[")).split(/[.!?] /).length)}.` }); },
+  skriv: (r, n) => { const x = r.av(vindu(UTK, n, 7)); return TE(`Det er én feil i utkastet. Skriv det som skal stå **i stedet for** feilen.\n\n<${x.s.replace(/[[\]]/g, "")}>`, x.alle, [{ t: `<${x.f}> → <${x.a}>. ${x.h}` }], { ...EN, hint: `Feilen er i setning nummer ${tallord(x.s.slice(0, x.s.indexOf("[")).split(/[.!?] /).length)}.` }); },
   god: (r, n) => { const l = R(`I like the way you describe the storm. Could you tell us more about how Leo feels?|Bad.|It's good.|Den sier hva som er bra, og foreslår **én** konkret ting.\nYour reasons are clear. Maybe you can add an example in paragraph two?|I don't like it.|Perfect! Don't change anything!|Konkret, vennlig og lett å gjøre noe med.\nThe ending surprised me! I got a bit lost in the middle, though. Who is Sam?|You should write better.|OK, I guess.|Leseren forteller hvor hen falt av. Det er nyttig for den som skriver.\nGreat title! Check the verbs in the first paragraph. Some are in the present tense.|There are lots of mistakes.|Your handwriting is ugly.|Den sier akkurat **hvor** og **hva** du skal se etter.\nI could almost smell the kitchen. What if you started with that sentence?|Why did you write about a kitchen?|My text is better.|Ros + et forslag. Da får den som skriver, lyst til å fortsette.`), x = r.av(l); return V("Hvilken tilbakemelding er mest til hjelp for den som har skrevet?", x[0], [x[1], x[2]], [{ t: `<${x[0]}>` }, { t: x[3] }], { ...EN, hint: "Hvilken kan du gjøre noe med etterpå?" }); }
 };
 ferdighet({
@@ -952,12 +958,12 @@ O a public holiday | en offentlig fridag | en ferietur | en folkefest på strand
 # The oldest stories in the world
 Aboriginal people have lived in Australia for at least 50,000 years, perhaps much longer. Their cultures are among the oldest living cultures on Earth. The people of the Torres Strait Islands, in the north, have their own cultures and languages.
 
-There wasn't just one Aboriginal people. When the Europeans came to live there in 1788, more than 250 different languages were spoken in Australia. Many have disappeared, but today young people in several places are learning the language of their great-grandparents again.
+There isn't just one Aboriginal people. When the Europeans came to live there in 1788, more than 250 different languages were spoken in Australia. Many have disappeared, but today young people in several places are learning the language of their great-grandparents again.
 
-Stories told how the land was made, where to find water and how people should live together. Some of them describe how the sea rose and covered the coast. Scientists now think that these stories may be memories of something that really happened more than 7,000 years ago.
+Their stories tell how the land was made, where to find water and how people should live together. Some of them describe how the sea rose and covered the coast. Some scientists think that these stories may be memories of something that really happened more than 7,000 years ago.
 ? How long have Aboriginal people lived in Australia? | at least 50,000 years | since 1788 | about 700 years || <for at least 50,000 years, perhaps much longer>
 S All Aboriginal people spoke the same language. | No || <more than 250 different languages>
-? What were the stories used for? | to teach people about the land and how to live | only to make children sleep | to sell things || <where to find water and how people should live together>
+? What are the stories used for? | to teach people about the land and how to live | only to make children sleep | to sell things || <where to find water and how people should live together>
 ? What do scientists think about the stories of the rising sea? | They may be true memories. | They are jokes. | They are from a film. || <may be memories of something that really happened>. <May> viser at de ikke er helt sikre.
 N Hvordan kunne historiene overleve så lenge uten bøker? | De ble fortalt videre fra voksne til barn. | De ble gravd ned. | De ble sendt til Europa. || Det kalles **muntlig tradisjon**. Eventyrene våre og joiken er også overlevert slik.
 # Uluru: please don't climb
@@ -965,14 +971,14 @@ In the middle of Australia, a huge red rock rises 348 metres above the flat dese
 
 For many years, tourists climbed the rock. The Anangu put up a sign: "Please don't climb." They explained that it was against their law and that they felt responsible when people got hurt. Some visitors listened. Many didn't.
 
-In 1985 the land was given back to the Anangu, who now run the national park together with the government. In October 2019, climbing was finally forbidden. "It is an extremely important place, not a playground," said one of the leaders. Visitors can still walk around the rock with a guide and hear some of its stories. Not all of them, though. Some are only for the Anangu.
+The land was given back to the Anangu in 1985, and now they run the national park together with the government. In October 2019, climbing was finally forbidden. "It is an extremely important place, not a playground," said one of the leaders. Visitors can still walk around the rock with a guide and hear some of its stories. Not all of them, though. Some are only for the Anangu.
 ? What is Uluru to the Anangu? | a sacred place | a playground | a hotel || <It is a sacred place for them.>
 F Why did the Anangu ask people not to climb? | It was against their law. ; They felt responsible if anyone was hurt. | They wanted to sell tickets. ; The rock was too small. || Begge grunnene står i andre avsnitt.
 ? What happened in 2019? | Climbing was forbidden. | The rock was painted. | The land was sold. || <In October 2019, climbing was finally forbidden.>
 O sacred | hellig | hemmelig | skummel || Et sted som er svært viktig i troen og kulturen til noen.
 ? What can visitors learn from this text? | Ask what a place means to the people who live there. | Always climb early in the morning. | Rocks are dangerous. || Respekt handler om å lytte til dem som hører til på stedet.
 # Life in Nunavut
-Nunavut is the largest and most northern territory in Canada. The name means "our land" in Inuktitut, the language of the Inuit who live there. It is more than five times as big as Norway, but only around 40,000 people live there. There are almost no roads between the towns, so people travel by plane, boat or snowmobile.
+Nunavut is the largest and northernmost territory in Canada. The name means "our land" in Inuktitut, the main language of the Inuit who live there. It is more than five times as big as Norway, but only a little more than 40,000 people live there. There are almost no roads between the towns, so people travel by plane, boat or snowmobile.
 
 Older books often use the word "Eskimo". Most Inuit in Canada don't like it, because other people gave them that name. *Inuit* is their own word, and it simply means "people".
 
@@ -1005,7 +1011,7 @@ After 1821 thousands of Cherokee learned to read in a short time, and in 1828 th
 O a syllable | en stavelse | et symbol | en setning || Stavelser er bitene du klapper når du deler opp et ord.
 R Sett i riktig rekkefølge. | He tries one sign for each word. / He tries one sign for each syllable. / He teaches his daughter to read. / A newspaper is started. || Se etter <first>, <then> og årstallene.
 # Buorre beaivi! The Sámi
-The Sámi are an indigenous people who live in the north of Norway, Sweden, Finland and Russia. They had lived in the area long before there were any borders. "Buorre beaivi" means "good day" in North Sámi, one of several Sámi languages.
+The Sámi are an indigenous people. Their homeland, *Sápmi*, covers parts of Norway, Sweden, Finland and Russia. They lived there long before there were any borders. "Buorre beaivi" means "good day" in North Sámi, one of several Sámi languages.
 
 Many people think that all Sámi keep reindeer. In fact, only a small part of them do. Sámi people are teachers, nurses, fishermen, footballers and rappers. Some speak a Sámi language, and others lost it because their grandparents were not allowed to use it at school.
 
@@ -1014,7 +1020,7 @@ On 6 February, the Sámi celebrate their national day. It is in memory of a larg
 S Most Sámi keep reindeer. | No || <In fact, only a small part of them do.>
 ? What happened in 1917? | a big Sámi meeting in Trondheim | the first joik was written | the border was moved || <a large meeting in Trondheim in 1917>
 ? What can a gákti tell you? | where a person comes from | how old a person is | what time it is || <which can tell you where a person comes from>
-N Hvorfor er samene et **urfolk**? | De bodde i området før grensene ble trukket, og har egen kultur og egne språk. | De bor i nord. | De har mange reinsdyr. || Det er slik med maorier, aboriginere, inuitter og samer: De var der først, før statene ble til.
+N Hvorfor er samene et **urfolk**? | De bodde i området før grensene ble trukket, og har egen kultur og egne språk. | De bor i nord. | De har mange reinsdyr. || Det er slik med maorier, aboriginske folk, inuitter og samer: De var der først, før statene ble til.
 `);
 const UFOLK = R(`Māori|New Zealand|maorier\nInuit|Canada, Greenland and Alaska|inuitter\nCherokee and Navajo|the USA|to av mange folk\nAboriginal peoples and Torres Strait Islanders|Australia|urfolk i Australia\nSámi|Norway, Sweden, Finland and Russia|samer`);
 const ULAAN = R(`kayak|Inuit languages|kajakk\nboomerang|an Aboriginal language|bumerang\nkangaroo|an Aboriginal language|kenguru\nkiwi|Māori|kiwi\nmoose|a Native American language|elg\nCanada|an Iroquoian word for "village"|landet Canada\ntundra|Sámi (through Russian)|tundra\nhaka|Māori|en dans med tramping og rop\nskunk|a Native American language|stinkdyr\nchocolate|Nahuatl, in Mexico (through Spanish)|sjokolade`);
@@ -1026,11 +1032,11 @@ You read that "the Aboriginal language" has a word for snow. What is strange abo
 You are going to write about the Māori. What makes your text better?|using Māori writers and websites as sources, too|using only films|writing that they lived long ago|Maorier lever i dag, og de forteller best om seg selv.`);
 const UR = {
   hvor: (r, n) => { const l = r.trekk(UFOLK, n < 3 ? 4 : 5); return PA("Koble folkene til landene de hører til i.", l.map(x => [x[0], x[1]]), l.map(x => ({ t: `<${x[0]}>: <${x[1]}> (${x[2]})` })), { ...EN, hint: "Begynn med det folket du kjenner best." }); },
-  ord: (r, n) => { const x = r.av(vindu(ULAAN, n, 6)), f = r.trekk([...new Set(ULAAN.map(y => y[1]))].filter(y => y !== x[1] && !(/Aborig/.test(y) && /Aborig/.test(x[1]))), 2); return V(`Hvor kommer ordet <${x[0]}> fra?`, x[1], f, [{ t: `<${stor(x[0])}> (${x[2]}) kommer fra <${x[1]}>.` }, { t: "Når folk møtes, låner de ord for dyr, ting og steder de ikke har sett før." }], { ...EN, hint: "Hvor i verden finnes dette dyret, stedet eller denne tingen?" }); },
+  ord: (r, n) => { const x = r.av(vindu(ULAAN, n, 6)), f = r.trekk([...new Set(ULAAN.map(y => y[1]))].filter(y => y !== x[1] && !(/Iroq|Native|Nahuatl|Inuit/.test(y) && /Iroq|Native|Nahuatl|Inuit/.test(x[1]))), 2); return V(`Hvor kommer ordet <${x[0]}> fra?`, x[1], f, [{ t: `<${stor(x[0])}> (${x[2]}) kommer fra <${x[1]}>.` }, { t: "Når folk møtes, låner de ord for dyr, ting og steder de ikke har sett før." }], { ...EN, hint: "Hvor i verden finnes dette dyret, stedet eller denne tingen?" }); },
   resp: (r, n) => { const x = r.av(vindu(RESP, n, 5)); return V(`<${x[0]}>`, x[1], [x[2], x[3]], x[4], { ...EN, hint: "Hvordan ville du selv likt å bli møtt?" }); }
 };
 ferdighet({
-  ...T7, id: "e7-urfolk", kap: "Verden på engelsk", navn: "Indigenous peoples", ikon: "🌏", om: "Maorier, aboriginere, inuitter, cherokeser og samer: språk, tradisjoner og historie.", lang: true,
+  ...T7, id: "e7-urfolk", kap: "Verden på engelsk", navn: "Indigenous peoples", ikon: "🌏", om: "Maorier, aboriginske folk, inuitter, cherokee og samer: språk, tradisjoner og historie.", lang: true,
   forklar: () => [
     { t: "Et **urfolk** (<an indigenous people>) bodde i et område før dagens stater ble til, og har egen kultur og egne språk. Samene er urfolk i Norge.", f: tab([["Folk", "Hvor"], ["<Māori>", "New Zealand"], ["<Inuit>", "Canada, Grønland, Alaska"], ["<Sámi>", "Norge, Sverige, Finland, Russland"]]) },
     { t: "Mange har noe vondt til felles: Barna fikk ikke bruke språket sitt på skolen. I dag jobber folk for å få språkene **tilbake**.", f: tidslinje([[12, "Brukes fritt", "gronn"], [48, "Forbudt", "rod"], [82, "Læres på nytt", "bla"]], { naa: 98, lapp: "" }) },
@@ -1079,7 +1085,7 @@ matpakke|A simple packed lunch, usually slices of bread with something on them.|
 allemannsretten|The right to walk and camp in nature, even on land you don't own.|The right to drive everywhere.|A rule that says you must go skiing.|Retten gjelder utmark, og du må ta hensyn og rydde etter deg.
 brunost|A sweet, brown cheese that many people put on bread or waffles.|An old cheese that has gone bad.|A chocolate cake.|Den er brun fordi myse kokes lenge, så melkesukkeret blir til karamell.
 joik|A traditional Sámi way of singing, often about a person, an animal or a place.|A Norwegian joke.|A dance with skis.|Joiken er en gammel tradisjon hos samene, og den er fortsatt levende.
-bunad|Traditional clothes that show which area your family comes from.|A uniform for bus drivers.|A small wooden house.|Mange bruker bunad på 17. mai, i konfirmasjoner og i bryllup.
+bunad|Traditional clothes that often show which part of the country your family comes from.|A uniform for bus drivers.|A small wooden house.|Mange bruker bunad på 17. mai, i konfirmasjoner og i bryllup.
 koselig|A warm, friendly feeling, for example with candles and good company.|Very cold.|Expensive.|<Cosy> er nærmest, men <koselig> brukes om mer.
 friluftsliv|Spending time outdoors in nature for fun, in all kinds of weather.|A school without a roof.|Free tickets to the theatre.|Ordrett: <open-air life>.
 påskekrim|Crime stories that many Norwegians read or watch at Easter.|Stealing Easter eggs.|A yellow cream for cakes.|En ganske spesiell norsk tradisjon!`);
@@ -1097,11 +1103,11 @@ I'm proud [of|over|for] my grandmother.|of
 I grew [up|out|over] in two countries.|up
 I feel at [home|house|the home] in this town.|home
 I [belong|belong me|am belonging] to a choir and a football club.|bel
-What is typical [of|with|about the] your family?|of2
+What is typical [of|with|about the] your family?|of2||for
 We [celebrate|celebration|celebrated us] both Eid and the first day of summer.|cel
 I am [half|a half|halfly] Danish and half Norwegian.|half
-My name [means|is meaning|mean] "star" in our language.|mean
-I take [after|from after|on] my mother: We both talk a lot.|after
+My name [means|is meaning|mean] "star" in our language.|mean||meant
+I take [after|from after|on] my mother: we both talk a lot.|after
 It is important to me [to be|be|that being] honest.|tobe
 I used [to be|being|be] afraid of dogs, but not any more.|used
 My [roots|foots|root ends] are in Chile, but Norway is my home.|roots
