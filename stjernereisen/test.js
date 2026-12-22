@@ -22,7 +22,8 @@ for (const fil of filer) {
     for (let n = 1; n <= 5; n++) for (let i = 0; i < PR; i++) {
       const fro = n * 1000 + i; let o; antall++;
       try { o = f.oppgave(n, tilfeldig(fro)); } catch (e) { meld(f.id, `nivå ${n}, frø ${fro}: ${e.message}`); break; }
-      const l = sjekkOppgave(o); if (l.length) { meld(f.id, `nivå ${n}, frø ${fro}: ${l.slice(0, 3).join("; ")}`); break; }
+      const l = sjekkOppgave(o); for (const q of Array.isArray(o.deler) ? o.deler : [o]) if (q.type === "fri" && q.min) { const antall = (String(q.eksempel).match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length; if (antall < q.min) l.push(`eksempelet har ${antall} ord, men eleven må skrive minst ${q.min}`); }
+      if (l.length) { meld(f.id, `nivå ${n}, frø ${fro}: ${l.slice(0, 3).join("; ")}`); break; }
       (Array.isArray(o.deler) ? o.deler : [o]).forEach(d => typer.add(d.type)); unike.add(JSON.stringify([o.sp, o.svar, o.tekst, o.fig, o.par, o.ord, o.ting, o.riktige, o.passasje && o.passasje.tittel]));
     }
     const krav = f.faa || (f.fag === "matte" ? 25 : 12); if (unike.size < krav && antall) meld(f.id, `bare ${unike.size} ulike oppgaver (minst ${krav})`);

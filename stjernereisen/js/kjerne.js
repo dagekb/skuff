@@ -107,15 +107,14 @@ const escT = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;"
 const FARGER = { rod: "var(--rod)", bla: "var(--bla)", gronn: "var(--gronn)", oransje: "var(--oransje)", lilla: "var(--lilla)", rosa: "var(--rosa)", graa: "var(--svak)" };
 function T(s) {
   if (s === undefined || s === null) return "";
-  return String(s).split(/(\$[^$]+\$)/).map(d => {
-    if (/^\$[^$]+\$$/.test(d)) return delFormel(d.slice(1, -1)).map((x, i) => MT(i ? "{}" + x : x)).join("<wbr>");
-    return escT(d).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
-      .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`).replace(/\n/g, "<br>");
-  }).join("");
+  const formler = [], t = String(s).replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x)).join("<wbr>")); return "\uE000" + (formler.length - 1) + "\uE001"; });
+  return escT(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
+    .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`).replace(/\n/g, "<br>")
+    .replace(/\uE000(\d+)\uE001/g, (_, i) => formler[i]);
 }
 // Lange formler deles foran =, ⇒ og +/− på ytterste nivå, så linjen kan brytes på en smal skjerm.
 function delFormel(s) {
-  if (s.length < 22 || /\\(cases|vek|left|right|quad)/.test(s)) return [s];
+  if (s.length < 22 || /\\(left|right|quad)/.test(s)) return [s];
   const ut = []; let d = 0, naa = "", lik = 0;
   const brytt = () => { ut.push(naa); naa = ""; };
   for (const x of s.match(/\\[A-Za-z]+|\\.|[^\\]/g) || []) {
@@ -210,11 +209,12 @@ function texTre(s) {
 function MT(s, blokk) {
   const m = x => {
     switch (x.t) {
-      case "rad": return `<mrow>${x.l.map(m).join("")}</mrow>`;
+      // Et fortegn (først, eller rett etter et annet tegn) skal stå tett inntil tallet. «:» får luft som et vanlig regnetegn.
+      case "rad": return `<mrow>${x.l.map((q, i) => { if (q.t === "o" && /^[-−+±]$/.test(q.v)) { const f = x.l[i - 1], apen = f && f.v === "|" && x.l.slice(0, i).filter(z => z.t === "o" && z.v === "|").length % 2; if (!f || apen || f.t === "o" && !/^[)\]|!%°'′]$/.test(f.v)) return `<mo form="prefix" lspace="0" rspace="0">${q.v === "-" ? "−" : q.v}</mo>`; } return q.t === "o" && q.v === ":" ? `<mo lspace=".22em" rspace=".22em">:</mo>` : m(q); }).join("")}</mrow>`;
       case "n": return `<mn>${escT(x.v)}</mn>`;
       case "i": return `<mi>${escT(x.v)}</mi>`;
       case "fn": case "lim": return `<mi>${x.v}</mi>`;
-      case "o": { const v = { "-": "−", "*": "·", "'": "′" }[x.v] || x.v; return /[()[\]|{}]/.test(v) ? `<mo stretchy="false">${escT(v)}</mo>` : /[,;]/.test(v) ? `<mo separator="true">${v}</mo>` : `<mo>${escT(v)}</mo>`; }
+      case "o": { const v = { "-": "−", "*": "·", "'": "′" }[x.v] || x.v; return v === "|" ? `<mo stretchy="false" lspace="0" rspace="0">|</mo>` : /[()[\]{}]/.test(v) ? `<mo stretchy="false">${escT(v)}</mo>` : /[,;]/.test(v) ? `<mo separator="true">${v}</mo>` : `<mo>${escT(v)}</mo>`; }
       case "gj": return x.v ? `<mo stretchy="true">${escT(x.v)}</mo>` : "";
       case "frac": return `<mfrac>${m(x.a)}${m(x.b)}</mfrac>`;
       case "binom": return `<mrow><mo stretchy="true">(</mo><mfrac linethickness="0">${m(x.a)}${m(x.b)}</mfrac><mo stretchy="true">)</mo></mrow>`;

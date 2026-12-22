@@ -163,7 +163,7 @@ dialog::backdrop{background:#0b0820b3}
 .taster{display:grid;gap:8px;max-width:380px;margin:0 auto;grid-template-columns:repeat(3,1fr)}
 .taster button{min-height:54px;border:3px solid var(--kant);border-radius:14px;background:var(--kort);font-weight:800;font-size:23px;box-shadow:0 3px 0 #0003;padding:0}
 .taster button:active{transform:translateY(2px);box-shadow:none;background:#ffd23f;color:#1d1a2f}
-.tallt.liten button:nth-child(10){grid-column:2}
+.tallt.liten button:nth-child(10){grid-column:2}.tallt.liten button{color:var(--ink)}.tallt.fire{grid-template-columns:repeat(4,1fr);max-width:420px}.tallt.fire button:last-child{grid-column:1/4}
 .taster.uttr{grid-template-columns:repeat(6,1fr);max-width:520px;margin-top:10px}.taster.losnt{grid-template-columns:repeat(5,1fr);max-width:460px;margin-top:10px}.taster.ekstra{display:flex;flex-wrap:wrap;justify-content:center;margin-top:10px}.taster.ekstra button{min-width:48px;min-height:46px}
 .taster.uttr button,.taster.losnt button{min-height:48px;font-size:20px}
 .uttrykk{display:flex;align-items:center;gap:10px}.forh{min-height:46px;padding:8px;text-align:center;font-size:24px}.forh.rar{opacity:.35}
@@ -211,7 +211,7 @@ dialog::backdrop{background:#0b0820b3}
 .ftabb{overflow-x:auto}
 .ftab{border-collapse:collapse;margin:6px auto;font-weight:700}.ftab td,.ftab th{border:2px solid var(--kant);padding:6px 12px;text-align:center}.ftab th{background:var(--l);color:#1d1a2f}.ftab td{background:var(--felt)}
 .oversikt{width:100%;font-size:15px}.oversikt td,.oversikt th{padding:4px 6px}
-.fsteg{overflow-x:auto}.fsteg>div{display:flex;flex-direction:column;align-items:center;padding:4px 0;font-size:23px;text-align:center}.fsteg math.stor{display:inline math}.fsteg small{font-size:16px;color:var(--svak);font-weight:600}
+.fsteg{overflow-x:auto}.fsteg>div{display:flex;flex-direction:column;align-items:safe center;padding:4px 0;font-size:23px;text-align:center}.fsteg math.stor{display:inline math}.fsteg small{font-size:16px;color:var(--svak);font-weight:600}
 math{math-style:normal;font-size:1.08em;font-family:"STIX Two Math","Latin Modern Math","Cambria Math",math}
 math.stor{font-size:1.2em}
 mtable{border-spacing:0}
@@ -275,3 +275,5 @@ mtable{border-spacing:0}
 @media (min-width:1000px){.okt.todelt{max-width:1080px}.todelt .ofelt{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.todelt .etter{grid-column:2}.todelt .ptekst{max-height:66dvh}.i-okt #app:has(.todelt){max-width:1110px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.a-bilde{display:none}.a-ut{opacity:0}}
 @media print{body{background:#fff}.ikkeskriv,.topp,.bunn,.skatt-fly{display:none!important}#app{padding:0}}
+
+@media (max-width:400px){.fsteg>div{font-size:20px}}

@@ -136,7 +136,7 @@ const F = {
     }
     const H = form === "sirkel" ? s + 16 : hele * 58 + 8;
     if (tekst) { ut += F.tx(B + 24, H / 2 - 6, t, { s: 26, f }) + F.linje(B + 8, H / 2 + 2, B + 40, H / 2 + 2, { b: 3 }) + F.tx(B + 24, H / 2 + 28, n, { s: 26 }); B += 48; }
-    return F.svg(B, H, ut, { alt: `${t} av ${n} deler`, maks: B * 1.25 });
+    return F.svg(B, H, ut, { alt: t > n ? `${t} deler av størrelse 1 delt på ${n}` : `${t} av ${n} deler`, maks: B * 1.25 });
   },
   klokke: (t, m, { s = 170, tallv = true, d = .2, anim = true, siffer = false } = {}) => {
     const c = s / 2, vt = (t % 12) * 30 + m / 2, vm = m * 6; let ut = `<circle cx="${c}" cy="${c}" r="${c - 5}" fill="var(--kort)" stroke="#1d1a2f" stroke-width="5"/>`;
@@ -175,22 +175,30 @@ const F = {
   },
   // Koordinatsystem. f: [{f: x=>…, farge, navn, d, fra, til}], punkt: [{x, y, navn, farge, d, hul}], linje: [{x1,y1,x2,y2,farge,stiplet,pil,d}],
   // areal: [{f, g, fra, til, farge, d}], riemann: {f, fra, til, n, d}, tangent: {f, x, d}, asymptote: [{x}|{y}], tekst: [{x,y,t,farge}]
+  // Målene i F.graf: X(v) og Y(v) gjør om fra tall til plass på tegningen. Starter x på 0, blir det plass til tallene til venstre for y-aksen.
+  grafmaal: ({ x = [-5, 5], y = [-5, 5], b = 360, h, steg = 1, stegY = steg, tallvis = true } = {}) => {
+    const m = 14, hy = Math.round((y[1] - y[0]) / stegY), hopp = hy > 14 ? Math.ceil(hy / 8) : 1, del = (Math.min(Math.max(0, x[0]), x[1]) - x[0]) / (x[1] - x[0]); let lengst = 0;
+    if (tallvis) for (let i = Math.ceil(y[0] / stegY - 1e-9); i * stegY <= y[1] + 1e-9; i++) if (i && i % hopp === 0) lengst = Math.max(lengst, tall(i * stegY).length);
+    const ml = Math.min(b * .25, Math.max(m, ((lengst ? lengst * 6.6 + 9 : 0) - del * (b - m)) / (1 - del || 1)));
+    h = h || Math.min(420, Math.max(200, 2 * m + (b - ml - m) * (y[1] - y[0]) / (x[1] - x[0]) * (steg / stegY)));
+    return { b, h, m, ml, X: v => ml + (v - x[0]) / (x[1] - x[0]) * (b - ml - m), Y: v => h - m - (v - y[0]) / (y[1] - y[0]) * (h - 2 * m) };
+  },
   graf: ({ x = [-5, 5], y = [-5, 5], b = 360, h, f = [], punkt = [], linje = [], areal = [], riemann, tangent, asymptote = [], tekst = [], steg = 1, stegY = steg, tallvis = true, xnavn = "x", ynavn = "y", rute = true } = {}) => {
-    h = h || Math.min(420, Math.max(200, b * (y[1] - y[0]) / (x[1] - x[0]) * (steg / stegY)));
-    const m = 14, X = v => m + (v - x[0]) / (x[1] - x[0]) * (b - 2 * m), Y = v => h - m - (v - y[0]) / (y[1] - y[0]) * (h - 2 * m), klem = v => Math.max(y[0] - (y[1] - y[0]), Math.min(y[1] + (y[1] - y[0]), v)), id = "k" + Math.abs([...JSON.stringify([x, y, b, h])].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)); let ut = "";
+    const M = F.grafmaal({ x, y, b, h, steg, stegY, tallvis }), { m, ml, X, Y } = M; h = M.h;
+    const klem = v => Math.max(y[0] - (y[1] - y[0]), Math.min(y[1] + (y[1] - y[0]), v)), id = "k" + Math.abs([...JSON.stringify([x, y, b, h])].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)); let ut = "";
     const x0 = Math.min(Math.max(0, x[0]), x[1]), y0 = Math.min(Math.max(0, y[0]), y[1]), nX = Math.round((x[1] - x[0]) / steg), hopp = nX > 14 ? Math.ceil(nX / 10) : 1, nY = Math.round((y[1] - y[0]) / stegY), hoppY = nY > 14 ? Math.ceil(nY / 8) : 1;
     for (let i = Math.ceil(x[0] / steg - 1e-9); i * steg <= x[1] + 1e-9; i++) { const v = i * steg; if (rute) ut += `<path d="M${rd(X(v))} ${m}V${h - m}" stroke="${FARGE.ink}" stroke-width=".8" opacity=".16"/>`; if (tallvis && i && i % hopp === 0) ut += F.tx(X(v), Math.min(h - 2, Y(y0) + 15), tall(v), { s: 11.5, v: 600 }); }
-    for (let i = Math.ceil(y[0] / stegY - 1e-9); i * stegY <= y[1] + 1e-9; i++) { const v = i * stegY; if (rute) ut += `<path d="M${m} ${rd(Y(v))}H${b - m}" stroke="${FARGE.ink}" stroke-width=".8" opacity=".16"/>`; if (tallvis && i && i % hoppY === 0) ut += F.tx(Math.max(20, X(x0) - 5), Y(v) + 4, tall(v), { s: 11.5, a: "end", v: 600 }); }
-    ut += F.linje(4, Y(y0), b - 4, Y(y0), { b: 2, pil: true }) + F.linje(X(x0), h - 4, X(x0), 4, { b: 2, pil: true }) + F.tx(b - 8, Y(y0) - 8, xnavn, { s: 14, a: "end" }) + F.tx(X(x0) + 10, 15, ynavn, { s: 14, a: "start" });
+    for (let i = Math.ceil(y[0] / stegY - 1e-9); i * stegY <= y[1] + 1e-9; i++) { const v = i * stegY; if (rute) ut += `<path d="M${rd(ml)} ${rd(Y(v))}H${b - m}" stroke="${FARGE.ink}" stroke-width=".8" opacity=".16"/>`; if (tallvis && i && i % hoppY === 0) ut += F.tx(X(x0) - 5, Y(v) + 4, tall(v), { s: 11.5, a: "end", v: 600 }); }
+    ut += F.linje(ml - 10, Y(y0), b - 4, Y(y0), { b: 2, pil: true }) + F.linje(X(x0), h - 4, X(x0), 4, { b: 2, pil: true }) + F.tx(b - 8, Y(y0) - 8, xnavn, { s: 14, a: "end" }) + F.tx(X(x0) + 10, 15, ynavn, { s: 14, a: "start" });
     const bane = (fn, fra, til) => { let s = "", inne = false, py = null; const N = 240; for (let i = 0; i <= N; i++) { const vx = fra + (til - fra) * i / N, vy = fn(vx), ok = isFinite(vy) && vy <= y[1] + (y[1] - y[0]) && vy >= y[0] - (y[1] - y[0]); if (ok && inne && Math.abs(vy - py) > (y[1] - y[0])) inne = false; if (ok) { s += (inne ? "L" : "M") + rd(X(vx)) + " " + rd(Y(vy)); py = vy; } inne = ok; } return s; };
     let inni = "";
     areal.forEach(a => { let s = `M${rd(X(a.fra))} ${rd(Y(a.g ? klem(a.g(a.fra)) : 0))}`; for (let i = 0; i <= 80; i++) { const v = a.fra + (a.til - a.fra) * i / 80; s += `L${rd(X(v))} ${rd(Y(klem(a.f(v))))}`; } for (let i = 80; i >= 0; i--) { const v = a.fra + (a.til - a.fra) * i / 80; s += `L${rd(X(v))} ${rd(Y(a.g ? klem(a.g(v)) : 0))}`; } inni += A.vis(`<path d="${s}z" fill="${fv(a.farge || "oransje")}" opacity=".35"/>`, a.d === undefined ? 1.2 : a.d, .8); });
     if (riemann) { const q = riemann, w = (q.til - q.fra) / q.n; for (let i = 0; i < q.n; i++) { const vx = q.fra + (i + (q.midt ? .5 : 0)) * w, vy = q.f(vx), a = Y(Math.max(0, vy)), c = Y(Math.min(0, vy)); inni += A.voks(`<rect x="${rd(X(q.fra + i * w))}" y="${rd(a)}" width="${rd(X(w) - X(0))}" height="${rd(c - a)}" fill="${fv(q.farge || "oransje")}" fill-opacity=".45" stroke="#1d1a2f" stroke-width="1"/>`, "opp", (q.d || .8) + i * Math.min(.15, 1.6 / q.n)); } }
-    asymptote.forEach(a => { inni += "x" in a ? F.linje(X(a.x), m, X(a.x), h - m, { f: a.farge || "graa", b: 2, stiplet: true }) : F.linje(m, Y(a.y), b - m, Y(a.y), { f: a.farge || "graa", b: 2, stiplet: true }); });
+    asymptote.forEach(a => { inni += "x" in a ? F.linje(X(a.x), m, X(a.x), h - m, { f: a.farge || "graa", b: 2, stiplet: true }) : F.linje(ml, Y(a.y), b - m, Y(a.y), { f: a.farge || "graa", b: 2, stiplet: true }); });
     f.forEach((g, i) => { const D = bane(g.f, g.fra === undefined ? x[0] : g.fra, g.til === undefined ? x[1] : g.til), p = `<path d="${D}" fill="none" stroke="${fv(g.farge || FREK[(i + 1) % 6])}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`; inni += g.anim === false ? p : A.tegn(p, g.d === undefined ? .2 + i * .8 : g.d, 1.2); });
     linje.forEach(l => { const s = F.linje(X(l.x1), Y(l.y1), X(l.x2), Y(l.y2), { f: l.farge || "gronn", b: l.b || 3, stiplet: l.stiplet, pil: l.pil }); inni += l.d === undefined ? s : A.vis(s, l.d); });
     if (tangent) { const e = 1e-4, a = (tangent.f(tangent.x + e) - tangent.f(tangent.x - e)) / 2 / e, c = tangent.f(tangent.x) - a * tangent.x; inni += A.tegn(`<path d="${bane(v => a * v + c, x[0], x[1])}" fill="none" stroke="${fv(tangent.farge || "rod")}" stroke-width="2.6"/>`, tangent.d === undefined ? 1.3 : tangent.d, .8); }
-    ut += `<clipPath id="${id}"><rect x="${m - 8}" y="${m - 8}" width="${b - 2 * m + 16}" height="${h - 2 * m + 16}"/></clipPath><g clip-path="url(#${id})">${inni}</g>`;
+    ut += `<clipPath id="${id}"><rect x="${rd(ml - 8)}" y="${m - 8}" width="${rd(b - ml - m + 16)}" height="${h - 2 * m + 16}"/></clipPath><g clip-path="url(#${id})">${inni}</g>`;
     f.forEach((g, i) => { if (g.navn) { const vx = g.navnX === undefined ? x[0] + (x[1] - x[0]) * .85 : g.navnX, vy = Math.max(y[0], Math.min(y[1], g.f(vx))); if (isFinite(vy)) ut += F.tx(X(vx) + 6, Math.max(16, Math.min(h - 8, Y(vy) - 9)), g.navn, { s: 16, f: g.farge || FREK[(i + 1) % 6] }); } });
     punkt.forEach((p, i) => { const g = `<circle cx="${rd(X(p.x))}" cy="${rd(Y(p.y))}" r="6" fill="${p.hul ? "var(--kort)" : fv(p.farge || "rod")}" stroke="${p.hul ? fv(p.farge || "rod") : "#1d1a2f"}" stroke-width="2.2"/>` + (p.navn ? F.tx(X(p.x) + (p.dx === undefined ? 9 : p.dx), Y(p.y) + (p.dy === undefined ? -9 : p.dy), p.navn, { s: 15, f: p.farge || "rod", a: "start" }) : ""); ut += A.inn(g, p.d === undefined ? 1 + i * .25 : p.d); });
     tekst.forEach(t => { ut += F.tx(X(t.x), Y(t.y), t.t, { s: t.s || 15, f: t.farge || "ink" }); });
@@ -218,11 +226,11 @@ const F = {
   rom: (type, mal = {}, { fyll = "turkis", d = .2 } = {}) => {
     const p = (D, op = .25) => `<path d="${D}" fill="${fv(fyll)}" fill-opacity="${op}" stroke="${FARGE.ink}" stroke-width="3" stroke-linejoin="round"/>`, st = D => `<path d="${D}" fill="none" stroke="${FARGE.ink}" stroke-width="2" stroke-dasharray="6 6" opacity=".6"/>`, t = (x, y, s, f = "rod", a) => s === undefined ? "" : F.tx(x, y, s, { s: 18, f, a }); let ut = "";
     if (type === "kube" || type === "prisme") { const w = type === "kube" ? 110 : 160, h = type === "kube" ? 110 : 90; ut = p(`M30 ${160 - h}h${w}v${h}h${-w}z`) + p(`M30 ${160 - h}l44 -34h${w}l-44 34z`, .4) + p(`M${30 + w} ${160 - h}l44 -34v${h}l-44 34z`, .14) + st(`M74 ${126 - h}v${h}h${w}M74 126l-44 34`) + t(30 + w / 2, 182, mal.l) + t(82 + w, 152, mal.b, "bla", "start") + t(24, 168 - h / 2, mal.h, "gronn", "end"); }
-    else if (type === "sylinder") ut = p("M50 44v100a60 20 0 0 0 120 0V44") + `<ellipse cx="110" cy="44" rx="60" ry="20" fill="${fv(fyll)}" fill-opacity=".45" stroke="${FARGE.ink}" stroke-width="3"/>` + st("M50 144a60 20 0 0 1 120 0") + (mal.r !== undefined ? F.linje(110, 44, 170, 44, { f: "rod" }) + t(140, 38, mal.r) : "") + t(182, 100, mal.h, "gronn", "start");
+    else if (type === "sylinder") ut = p("M50 44v100a60 20 0 0 0 120 0V44") + `<ellipse cx="110" cy="44" rx="60" ry="20" fill="${fv(fyll)}" fill-opacity=".45" stroke="${FARGE.ink}" stroke-width="3"/>` + st("M50 144a60 20 0 0 1 120 0") + (mal.r !== undefined ? F.linje(110, 44, 170, 44, { f: "rod" }) + t(140, 17, mal.r) : "") + t(182, 100, mal.h, "gronn", "start");
     else if (type === "kjegle") ut = p("M110 18L50 146a60 20 0 0 0 120 0z") + st("M50 146a60 20 0 0 1 120 0") + (mal.r !== undefined ? F.linje(110, 146, 170, 146, { f: "rod" }) + t(140, 140, mal.r) : "") + (mal.h !== undefined ? F.linje(110, 18, 110, 146, { f: "gronn", stiplet: true }) + t(103, 100, mal.h, "gronn", "end") : "") + t(152, 78, mal.s, "bla", "start");
     else if (type === "kule") ut = `<circle cx="110" cy="96" r="74" fill="${fv(fyll)}" fill-opacity=".3" stroke="${FARGE.ink}" stroke-width="3"/><path d="M36 96a74 22 0 0 0 148 0" fill="none" stroke="${FARGE.ink}" stroke-width="2"/>` + st("M36 96a74 22 0 0 1 148 0") + F.linje(110, 96, 184, 96, { f: "rod" }) + t(147, 90, mal.r);
     else ut = p("M110 20L30 140l80 32z", .3) + p("M110 20l80 98-80 54z", .18) + st("M30 140l90-26 70 4M110 20l10 94") + (mal.h !== undefined ? F.linje(110, 20, 110, 143, { f: "gronn", stiplet: true }) + t(104, 104, mal.h, "gronn", "end") : "") + t(62, 172, mal.l, "rod") + t(158, 160, mal.b, "bla", "start");
-    return F.svg(type === "prisme" ? 270 : 240, 192, A.vis(ut, d, .6), { alt: type, maks: 330 });
+    return F.svg(type === "prisme" ? 270 : 240, 192, A.vis(ut, d, .6), { alt: type, maks: 330 }).replace(/viewBox="0 0 ([\d.]+)/, (_, w) => `viewBox="-34 0 ${+w + 62}`);
   },
   enhetssirkel: (grader, { s = 240, d = .2, vis = true } = {}) => {
     const c = s / 2, R = c - 30, v = grader * Math.PI / 180, x = c + R * Math.cos(v), y = c - R * Math.sin(v);
