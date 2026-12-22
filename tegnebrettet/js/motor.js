@@ -88,6 +88,7 @@ class Motor {
     for (const l of this.lag) { l.c.width = l.c.height = 0; }
     this.strekC.width = this.strekC.height = 0; this.slippMasker();
     if (this._hjelp) { this._hjelp.width = this._hjelp.height = 0; this._hjelp = null; }
+    if (this._felt) { this._felt.masker.forEach(c => { c.width = c.height = 0; }); this._felt = null; } this.utenfor = null;
     this.lag = []; this.bakover = []; this.fremover = [];
   }
 
@@ -96,6 +97,77 @@ class Motor {
     return this._masker;
   }
   slippMasker() { if (this._masker) { this._masker.forEach(c => { c.canvas.width = c.canvas.height = 0; }); this._masker = null; } }
+
+  // ---------- Innenfor linjene ----------
+  // Feltene i et fargeleggingsbilde, i halv størrelse: hvert felt har sitt nummer, og 0 er selve strekene.
+  feltkart() {
+    if (this._felt || !this.strektegning) return this._felt;
+    const b = Math.ceil(this.pb / 2), h = Math.ceil(this.ph / 2), c = PENSLER.lerret(b, h), cx = c.getContext("2d", { willReadFrequently: true });
+    cx.drawImage(this.strektegning, 0, 0, b, h);
+    const d = cx.getImageData(0, 0, b, h).data, nr = new Uint16Array(b * h), ko = new Int32Array(b * h); c.width = c.height = 0;
+    let antall = 0;
+    for (let s = 0; s < nr.length; s++) {
+      if (nr[s] || d[s * 4 + 3] > 100) continue;
+      antall++; let n = 0, i = 0; ko[n++] = s; nr[s] = antall;
+      while (i < n) {
+        const q = ko[i++], x = q % b;
+        if (x && !nr[q - 1] && d[q * 4 - 1] <= 100) { nr[q - 1] = antall; ko[n++] = q - 1; }
+        if (x < b - 1 && !nr[q + 1] && d[q * 4 + 7] <= 100) { nr[q + 1] = antall; ko[n++] = q + 1; }
+        if (q >= b && !nr[q - b] && d[(q - b) * 4 + 3] <= 100) { nr[q - b] = antall; ko[n++] = q - b; }
+        if (q < nr.length - b && !nr[q + b] && d[(q + b) * 4 + 3] <= 100) { nr[q + b] = antall; ko[n++] = q + b; }
+      }
+      if (n < 12) { while (n) { nr[ko[--n]] = 0; d[ko[n] * 4 + 3] = 255; } antall--; }   // et par punkter mellom to streker er ikke et felt
+    }
+    return this._felt = { nr, b, h, masker: new Map() };
+  }
+  // Holder det som tegnes nå, inne i feltet der streken begynte (punkt i papirets mål, null = av). Med speiling teller feltet i hvert speilbilde.
+  holdInne(punkt, sym) {
+    const K = punkt && this.feltkart(); this.utenfor = null;
+    if (!K) return;
+    const k = this.skala / 2, felt = new Set();
+    for (const M of PENSLER.speil(sym, this.b / 2, this.h / 2)) {
+      const x = Math.floor((M[0] * punkt[0] + M[2] * punkt[1] + M[4]) * k), y = Math.floor((M[1] * punkt[0] + M[3] * punkt[1] + M[5]) * k), her = (X, Y) => X >= 0 && Y >= 0 && X < K.b && Y < K.h ? K.nr[Y * K.b + X] : 0;
+      let f = her(x, y);
+      // Traff man selve streken, gjelder det nærmeste feltet
+      for (let r = 1; !f && r < 40; r++) for (let v = 0; v < 16 && !f; v++) f = her(Math.round(x + Math.cos(v * Math.PI / 8) * r), Math.round(y + Math.sin(v * Math.PI / 8) * r));
+      if (f) felt.add(f);
+    }
+    if (!felt.size) return;
+    const id = [...felt].sort((a, b) => a - b).join();
+    let c = K.masker.get(id);
+    if (!c) {
+      // Masken er tett utenfor feltet. Feltet får vokse litt inn under streken, så det ikke blir en lys kant.
+      const { nr, b, h } = K, inne = new Uint8Array(b * h); let front = [];
+      for (let i = 0; i < nr.length; i++) if (felt.has(nr[i])) inne[i] = 1;
+      for (let i = 0; i < nr.length; i++) if (inne[i]) { const x = i % b; if ((x && !inne[i - 1]) || (x < b - 1 && !inne[i + 1]) || (i >= b && !inne[i - b]) || (i < nr.length - b && !inne[i + b])) front.push(i); }
+      for (let n = 0; n < Math.max(1, Math.round(this.skala * this.b / 1000)); n++) {
+        const ny = [], annet = i => nr[i] && !felt.has(nr[i]), prov = i => { if (inne[i] || nr[i] || [-1, 1, -b, b, -b - 1, -b + 1, b - 1, b + 1].some(q => annet(i + q))) return; inne[i] = 1; ny.push(i); };
+        for (const i of front) { const x = i % b; if (x) prov(i - 1); if (x < b - 1) prov(i + 1); if (i >= b) prov(i - b); if (i < nr.length - b) prov(i + b); }
+        front = ny;
+      }
+      c = PENSLER.lerret(b, h); const cx = c.getContext("2d"), d = cx.createImageData(b, h), u = new Uint32Array(d.data.buffer);
+      for (let i = 0; i < u.length; i++) if (!inne[i]) u[i] = 0xff000000;
+      cx.putImageData(d, 0, 0);
+      if (K.masker.size > 2) { const [eldst, g] = K.masker.entries().next().value; g.width = g.height = 0; K.masker.delete(eldst); }
+    } else K.masker.delete(id);
+    K.masker.set(id, c); this.utenfor = c;
+  }
+  // Fjerner det som havnet utenfor feltet, i ruta [x0, y0, x1, y1] (papirets mål)
+  klipp(rute, visk) {
+    if (!this.utenfor || !rute) return;
+    const k = this.skala / 2, x = Math.max(0, Math.floor(rute[0] * k)) * 2, y = Math.max(0, Math.floor(rute[1] * k)) * 2, b = Math.min(this.pb, Math.ceil(rute[2] * k) * 2) - x, h = Math.min(this.ph, Math.ceil(rute[3] * k) * 2) - y;
+    if (b <= 0 || h <= 0) return;
+    const bort = (cx, X, Y, modus) => { cx.globalCompositeOperation = modus; cx.drawImage(this.utenfor, x / 2, y / 2, b / 2, h / 2, X, Y, b, h); }, cx = visk ? this.na.cx : this.strek;
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; bort(cx, x, y, "destination-out");
+    if (visk) {
+      // Viskelæret virker rett på laget, så det som ble visket bort utenfor feltet, legges tilbake (strek-lerretet har kopien)
+      const H = this._hjelp || (this._hjelp = PENSLER.lerret(256, 256)); if (H.width < b) H.width = b; if (H.height < h) H.height = h;
+      const hx = H.getContext("2d"); hx.globalCompositeOperation = "source-over"; hx.clearRect(0, 0, H.width, H.height);
+      hx.drawImage(this.strekC, x, y, b, h, 0, 0, b, h); bort(hx, 0, 0, "destination-in");
+      cx.globalCompositeOperation = "lighter"; cx.drawImage(H, 0, 0, b, h, x, y, b, h);
+    }
+    cx.restore();
+  }
 
   // ---------- Fliser ----------
   merkFliser(x0, y0, x1, y1) {
@@ -210,6 +282,7 @@ class Motor {
     this.avbryt(); this.tomFliser();
     const P = PENSLER.P[valg.pensel];
     if (this.maskerFor !== valg.pensel) { this.slippMasker(); this.maskerFor = valg.pensel; }
+    this.holdInne(valg.inne, valg.sym);
     this.s = new PENSLER.Strek(this, Object.assign({ fro: Math.floor(Math.random() * 1e9), sym: 0, stab: P.stab, dekk: 1 }, valg));
     if (P.visk) {
       // Viskelæret virker rett på laget. Strek-lerretet er ledig nå og brukes som kopi av det som var der.
@@ -225,6 +298,8 @@ class Motor {
     s.slutt(); this.s = null;
     const l = this.na, P = s.pensel;
     const op = { t: "strek", lag: l.id, pensel: s.pensel.id, farge: s.farge, str: s.str, dekk: s.dekk, stab: s.stab, sym: s.sym || 0, fro: s.fro, trykk: !!s.trykk, myk: !!s.myk, stempel: s.stempel || null, p: new Int16Array(s.raa) };
+    if (this.utenfor) op.inne = s.inne;
+    this.utenfor = null;
     let fliser = null;
     if (P.visk) {
       l.cx.setTransform(1, 0, 0, 1, 0, 0); l.cx.globalCompositeOperation = "source-over"; l.cx.globalAlpha = 1;
@@ -253,6 +328,7 @@ class Motor {
     if (this._masker) for (const c of this._masker) { c.setTransform(1, 0, 0, 1, 0, 0); if (o) c.clearRect(o[0] / 2 - 1, o[1] / 2 - 1, o[2] / 2 + 2, o[3] / 2 + 2); }
   }
   avbryt() {
+    this.utenfor = null;
     const s = this.s; if (!s) return;
     this.s = null;
     if (s.pensel.visk) {
@@ -267,6 +343,7 @@ class Motor {
   // Tegner en form på strek-lerretet (både mens man drar og når den er ferdig)
   tegnForm(o) {
     this.tomStrek(); this.tomFliser();
+    this.holdInne(o.inne, o.sym);
     const cx = this.strek, k = this.skala, bane = FORMER.bane(o.form, o.x0, o.y0, o.x1, o.y1), m = o.str;
     for (const M of PENSLER.speil(o.sym, this.b / 2, this.h / 2)) {
       cx.setTransform(M[0] * k, M[1] * k, M[2] * k, M[3] * k, M[4] * k, M[5] * k);
@@ -274,7 +351,7 @@ class Motor {
       cx.stroke(bane); if (o.fyll && o.form !== "linje") cx.fill(bane);
       let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
       for (const [x, y] of FORMER.hjorner(o)) { const X = M[0] * x + M[2] * y + M[4], Y = M[1] * x + M[3] * y + M[5]; a = Math.min(a, X); b = Math.max(b, X); c = Math.min(c, Y); d = Math.max(d, Y); }
-      this.merkFliser(a - m, c - m, b + m, d + m);
+      this.merkFliser(a - m, c - m, b + m, d + m); this.klipp([a - m, c - m, b + m, d + m]);
     }
   }
   tegnTekst(o) {
@@ -291,10 +368,10 @@ class Motor {
   fest(op) { // form eller tekst som ligger på strek-lerretet, legges på laget
     const l = this.na, fliser = this.leggPaa(l, { modus: "source-over", alfa: op.dekk == null ? 1 : op.dekk });
     this.tomFliser(); l.endret = true; l.tom = false;
-    op.lag = l.id;
+    op.lag = l.id; this.utenfor = null;
     this.husk({ lagId: l.id, fliser, op });
   }
-  glemForm() { this.tomStrek(); this.tomFliser(); }
+  glemForm() { this.utenfor = null; this.tomStrek(); this.tomFliser(); }
 
   // Alle synlige lag samlet, slik barnet ser det
   samle(cx, { papir = true, linjer = true, bare = null, medStrek = false } = {}) {

@@ -166,7 +166,7 @@ const SIDER = (() => {
     $("verktoy").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) TEGN.velgVerktoy(b.dataset.v); });
     $("topplinje").addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b || !TEGN.T) return; const m = TEGN.T.meta;
-      ({ "t-hjem": () => { LYD.trykk(); if (m.bok) BOK.tilbake(m); else location.hash = m.leksjon ? "#laer" : m.ark ? "#farge" : m.slag === "film" ? "#film" : "#"; }, "t-angre": () => TEGN.angre(-1), "t-gjenta": () => TEGN.angre(1), "t-lag": VINDU.lag, "t-speil": VINDU.speil, "t-papir": VINDU.papir, "t-mer": VINDU.mer, "t-les": () => TALE.si(m.oppdrag), "t-ferdig": async () => { TEGN.lukkKort(); TEKST.ferdig(); if (m.dagens && TEGN.m.logg.length > 3) skriv("tegnebrett-dagens", m.dagens); await VINDU.ferdig(); } }[b.id] || (() => {}))();
+      ({ "t-hjem": () => { LYD.trykk(); if (m.bok) BOK.tilbake(m); else location.hash = m.leksjon ? "#laer" : m.ark ? "#farge" : m.slag === "film" ? "#film" : "#"; }, "t-angre": () => TEGN.angre(-1), "t-gjenta": () => TEGN.angre(1), "t-lag": VINDU.lag, "t-inne": TEGN.byttInne, "t-speil": VINDU.speil, "t-papir": VINDU.papir, "t-mer": VINDU.mer, "t-les": () => TALE.si(m.oppdrag), "t-ferdig": async () => { TEGN.lukkKort(); TEKST.ferdig(); if (m.dagens && TEGN.m.logg.length > 3) skriv("tegnebrett-dagens", m.dagens); await VINDU.ferdig(); } }[b.id] || (() => {}))();
     });
     // Fargene: trykk velger, hold leser navnet
     let hold = 0, holdt = false; const fp = $("fargepanel");

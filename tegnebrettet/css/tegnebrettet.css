@@ -247,7 +247,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 /* Mobil stående */
 @media (max-width:699px) and (orientation:portrait){
   #topplinje{gap:4px;padding:5px 6px}.tk{min-width:0;width:50px;height:52px;font-size:12px;border-radius:14px;padding:2px 0;white-space:nowrap;letter-spacing:-.02em}.tk .ik{width:25px;height:25px}
-  .tt b{font-size:15px}.tk.smal{display:none}.leksjonmodus .tt{visibility:hidden}
+  .tt b{font-size:15px}.tk.smal{display:none}#t-inne{width:60px}.leksjonmodus .tt{visibility:hidden}
   #leksjon{grid-template-columns:auto minmax(0,1fr);gap:8px}.l-bilde{width:118px}.l-tekst{font-size:17px}
   .l-kn{grid-column:1/-1}.l-kn .knapp:last-child{flex:1}.l-valg .brikke{font-size:15px;padding:2px 10px}
   #fargepanel{flex-wrap:wrap;overflow:visible;gap:6px;justify-content:space-between}.paler{display:flex;gap:6px;order:5;flex:0 0 calc(100% + 2*var(--p));margin:0 calc(-1*var(--p));padding:4px var(--p);overflow-x:auto;scrollbar-width:none}.paler::-webkit-scrollbar{display:none}

@@ -213,7 +213,7 @@ const TEGN = (() => {
     const k = (id, ik, ord, kl = "", pa) => `<button type="button" class="tk ${kl}" id="${id}" ${pa != null ? `aria-pressed="${pa}"` : ""}>${IKONER.svg(ik)}<span>${ord}</span></button>`;
     $("topplinje").innerHTML = k("t-hjem", T.meta.bok ? "bok" : "hjem", T.meta.bok ? "Boka" : "Hjem") + k("t-angre", "angre", "Angre") + k("t-gjenta", "gjenta", "Gjør om") +
       `<div class="tt"><b>${esc(T.meta.oppdrag || T.meta.navn || "")}</b>${T.meta.oppdrag ? `<button type="button" class="rund liten" id="t-les" aria-label="Les høyt">${IKONER.svg("les")}</button>` : ""}</div>` +
-      (alt && !film ? k("t-lag", "lag", "Lag") : "") + (!leks || alt ? k("t-speil", "speil", "Speil", "", sym > 0) : "") + (T.meta.ark ? "" : k("t-papir", "papir", "Papir", "smal")) + k("t-mer", "mer", "Mer") + k("t-ferdig", "ferdig", "Ferdig", "gronn");
+      (alt && !film ? k("t-lag", "lag", "Lag", T.meta.ark ? "smal" : "") : "") + (kanInne() ? k("t-inne", "inne", "Innenfor", "", !!INNST.inne) : "") + (!leks || alt ? k("t-speil", "speil", "Speil", T.meta.ark ? "smal" : "", sym > 0) : "") + (T.meta.ark ? "" : k("t-papir", "papir", "Papir", "smal")) + k("t-mer", "mer", "Mer") + k("t-ferdig", "ferdig", "Ferdig", "gronn");
     knapper();
   }
   function knapper() { const m = motor(); if (!m || !$("t-angre")) return; $("t-angre").disabled = !m.kan(-1); $("t-gjenta").disabled = !m.kan(1); }
@@ -235,8 +235,11 @@ const TEGN = (() => {
   // ---------- Når barnet tegner ----------
   function valg(e) {
     const visk = e && e.pointerType === "pen" && (e.buttons & 32 || e.button === 5), id = visk ? "visk" : INNST.verktoy, p = pensel(id);
-    return { pensel: id, farge: INNST.farge, str: str(id), dekk: id === "visk" ? 1 : INNST.dekk[id] || 1, stab: INNST.stab[id] == null ? p.stab : INNST.stab[id], sym, myk: INNST.viskMyk, trykk: !!e && e.pointerType === "pen", stempel: id === "stempel" ? INNST.stempel : null };
+    return { pensel: id, farge: INNST.farge, str: str(id), dekk: id === "visk" ? 1 : INNST.dekk[id] || 1, stab: INNST.stab[id] == null ? p.stab : INNST.stab[id], sym, myk: INNST.viskMyk, inne: null, trykk: !!e && e.pointerType === "pen", stempel: id === "stempel" ? INNST.stempel : null };
   }
+  // Er «Innenfor» på i et fargeleggingsbilde, holdes streken i feltet den begynner i
+  const kanInne = () => !!(T && T.meta.ark && motor().strektegning), innenfor = h => (INNST.inne && kanInne() ? [Math.round(h.x), Math.round(h.y)] : null);
+  function byttInne() { INNST.inne = !INNST.inne; lagreInnst(); LYD.trykk(); tegnTopp(); brod(INNST.inne ? "Nå holder fargen seg innenfor linjene" : "Nå kan du tegne over linjene", "inne"); }
   function kanTegne() {
     const l = motor().na;
     if (l.laas) { LYD.nei(); brod("Laget er låst", "laas"); return false; }
@@ -252,8 +255,8 @@ const TEGN = (() => {
     if (v === "hent") { handling = { slag: "hent" }; hent(h); return; }
     if (!kanTegne()) { handling = { slag: "ingen" }; return; }
     if (v === "fyll" || v === "tekst") { handling = { slag: v }; return; }
-    if (v === "form") { handling = { slag: "form", o: { t: "form", form: INNST.form, fyll: INNST.formFyll, farge: INNST.farge, str: str(), dekk: INNST.dekk.form || 1, sym, x0: h.x, y0: h.y, x1: h.x, y1: h.y } }; return; }
-    const g = valg(e);
+    if (v === "form") { handling = { slag: "form", o: { t: "form", form: INNST.form, fyll: INNST.formFyll, farge: INNST.farge, str: str(), dekk: INNST.dekk.form || 1, sym, inne: innenfor(h), x0: h.x, y0: h.y, x1: h.x, y1: h.y } }; return; }
+    const g = valg(e); g.inne = innenfor(h);
     if (g.stempel && !STEMPLER.bilde(g.stempel, g.farge)) {
       // Stempelet er ikke tegnet ferdig ennå (tar noen millisekunder). Ta vare på trykket og bruk det straks det er klart.
       const w = handling = { slag: "venter", ko: [], ferdig: null };
@@ -288,6 +291,8 @@ const TEGN = (() => {
       const dx = o.x1 - o.x0, dy = o.y1 - o.y0;
       if (o.form === "linje") { if (Math.abs(dy) < Math.abs(dx) * .06) o.y1 = o.y0; if (Math.abs(dx) < Math.abs(dy) * .06) o.x1 = o.x0; }
       else if (Math.abs(Math.abs(dx) - Math.abs(dy)) < Math.max(Math.abs(dx), Math.abs(dy)) * .13) o.y1 = o.y0 + Math.sign(dy) * Math.abs(dx);
+      // For en form er det feltet under midten som gjelder
+      if (o.inne && o.form !== "linje") o.inne = [Math.round((o.x0 + o.x1) / 2), Math.round((o.y0 + o.y1) / 2)];
       const m = motor(); m.strekC.style.opacity = o.dekk; m.strekC.style.mixBlendMode = ""; m.strekC.style.visibility = "";
       m.tegnForm(o);
     }
@@ -323,6 +328,8 @@ const TEGN = (() => {
     cx.beginPath(); cx.moveTo(s.ute.x, s.ute.y); cx.lineTo(s.pos.x, s.pos.y); cx.lineTo(s.sist.x, s.sist.y);
     for (const p of spaadd) cx.lineTo(p.x, p.y);
     cx.stroke();
+    // Heller ikke spissen skal vises utenfor feltet
+    const u = motor().utenfor; if (u) { cx.globalCompositeOperation = "destination-out"; cx.drawImage(u, 0, 0, u.width * 2, u.height * 2); cx.globalCompositeOperation = "source-over"; }
     spiss.hidden = false; spiss.style.transform = `translate(${x / k}px,${y / k}px)`;
   }
   function rydd() { ko = []; spaa = []; clearTimeout(hold); if (spiss) { spiss.hidden = true; } LYD.sus(0, 2000); const m = motor(); if (m) { m.strekC.style.visibility = ""; } }
@@ -459,7 +466,7 @@ const TEGN = (() => {
 
   const tilPensel = () => { if (INNST.verktoy === "fyll" || INNST.verktoy === "visk") INNST.verktoy = "tusj"; };
   return {
-    ny, apne, lukk, vis, lagreNaa, planlegg, angre, begynn, flytt, slutt, avbryt, velgVerktoy, tilPensel, velgFarge, tegnVerktoy, tegnFarger, tegnTopp, visLag, visPapir, visSpeil, settSpeil, settStr, str, STRUTVALG, pensel, visKort, lukkKort, svev, oppdaterRing, kjenn, kanTegne,
+    ny, apne, lukk, vis, lagreNaa, planlegg, angre, begynn, flytt, slutt, avbryt, velgVerktoy, byttInne, tilPensel, velgFarge, tegnVerktoy, tegnFarger, tegnTopp, visLag, visPapir, visSpeil, settSpeil, settStr, str, STRUTVALG, pensel, visKort, lukkKort, svev, oppdaterRing, kjenn, kanTegne,
     get T() { return T; }, get m() { return motor(); }, get sym() { return sym; }, get tegner() { return !!handling; }, maksLag
   };
 })();

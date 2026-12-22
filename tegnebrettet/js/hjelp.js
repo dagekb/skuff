@@ -13,7 +13,7 @@ const erIOS = () => /iP(ad|hone|od)/.test(navigator.userAgent) || (navigator.pla
 // Valgene for tegningen ligger i localStorage. Selve tegningene ligger i IndexedDB (lager.js).
 const INNST = Object.assign({
   modus: "enkel", side: "v", lyd: true, finger: "auto", penn: false, holdForm: true, verktoy: "tusj", farge: "#e8322b", nylig: [],
-  str: {}, dekk: {}, stab: {}, stempel: "hjerte", form: "sirkel", formFyll: false, viskMyk: false, tett: 1, tol: 40, skrift: "baloo", mal: true
+  str: {}, dekk: {}, stab: {}, stempel: "hjerte", form: "sirkel", formFyll: false, viskMyk: false, tett: 1, tol: 40, skrift: "baloo", mal: true, inne: false
 }, les("tegnebrett-innst", {}));
 const lagreInnst = () => skriv("tegnebrett-innst", INNST);
 

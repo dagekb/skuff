@@ -360,7 +360,11 @@ const PENSLER = (() => {
     // Setter sammen maskene i det området som er endret siden sist
     vis() {
       const s = this.skitten; this.skitten = null;
-      if (!s || !this.pensel.settSammen) return;
+      if (!s) return;
+      if (this.pensel.settSammen) this.settSammen(s);
+      this.m.klipp(s, this.pensel.visk);
+    }
+    settSammen(s) {
       const m = this.m, k = m.skala, cx = m.strek, C = m.masker();
       const x = Math.max(0, Math.floor(s[0] * k / 2) * 2), y = Math.max(0, Math.floor(s[1] * k / 2) * 2);
       const x2 = Math.min(m.pb, Math.ceil(s[2] * k / 2) * 2), y2 = Math.min(m.ph, Math.ceil(s[3] * k / 2) * 2);

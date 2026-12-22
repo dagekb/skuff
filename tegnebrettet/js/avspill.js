@@ -6,7 +6,7 @@ const AVSPILL = (() => {
     for (const op of logg) {
       const l = op.lag && m.finn(op.lag); if (l) m.aktiv = m.lag.indexOf(l);
       if (op.t === "strek") {
-        const s = m.begynn({ pensel: op.pensel, farge: op.farge, str: op.str, dekk: op.dekk, stab: op.stab, sym: op.sym, fro: op.fro, trykk: op.trykk, myk: op.myk, stempel: op.stempel });
+        const s = m.begynn({ pensel: op.pensel, farge: op.farge, str: op.str, dekk: op.dekk, stab: op.stab, sym: op.sym, fro: op.fro, trykk: op.trykk, myk: op.myk, stempel: op.stempel, inne: op.inne });
         const p = op.p; let n = 0;
         for (let i = 0; i < p.length; i += 5) { s.legg(p[i] / 8, p[i + 1] / 8, p[i + 2] / 1000, p[i + 3] / 1000, p[i + 4]); if (++n % 3 === 0) { s.vis(); yield 3; } }
         s.vis(); m.avslutt(); yield 6;
