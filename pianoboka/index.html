@@ -39,7 +39,7 @@ h2{font-size:clamp(24px,5vw,32px);line-height:1.08;margin:0;font-weight:800}
 </style>
 </head>
 <body>
-<div class="topp"><a href="/">← skuff.no</a><button type="button" data-temabryter hidden>◐</button></div>
+<div class="topp"><a href="/barn/">← Barnas side</a><button type="button" data-temabryter hidden>◐</button></div>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:center;padding:8px 0 18px}
@@ -254,6 +254,7 @@ h2{font-size:clamp(24px,5vw,32px);line-height:1.08;margin:0;font-weight:800}
 <div class="ov" id="ov" hidden><div class="ovc" id="ovc" role="dialog" aria-modal="true"></div></div>
 <div id="conf"></div>
 
+<script src="/barn/skatt.js?v=1"></script>
 <script>
 {
 /* ============ INNHOLD – endre boka her ============
@@ -308,10 +309,13 @@ const L=[];BOOK.forEach((c,ci)=>c.ls.forEach(l=>L.push({...l,ci,gi:L.length})));
 const KEY='skuff-pianobok-v1';
 const S={name:'',rw:['','','',''],p:{},md:[],all:false,dd:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+S.rw=S.rw.slice(0,4);   // synk.js legger lister sammen
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const unlocked=i=>S.all||i===0||(S.p[L[i-1].id]>0);
 const chDone=ci=>BOOK[ci].ls.every(l=>S.p[l.id]>0);
 const stars=()=>L.reduce((a,l)=>a+(S.p[l.id]||0),0);
+// Tre mynter i skattkisten (/barn/) for hver ny stjerne. Nøkkelen gjør at de bare gis én gang, også for stjerner fra før.
+const coins=()=>{if(window.SKATT)for(const l of L)for(let i=1;i<=(S.p[l.id]||0);i++)SKATT.gi(3,'piano',l.id+':'+i)};
 const nStick=()=>L.filter(l=>S.p[l.id]>0).length;
 
 /* ============ Tegninger ============ */
@@ -638,7 +642,7 @@ function finish(st){
  const l=L[LI],prev=S.p[l.id]||0;
  S.p[l.id]=Math.max(prev,st);
  if(chDone(l.ci)&&!S.md.includes(l.ci)){S.md.push(l.ci);pendingMedal=l.ci;if(l.ci===BOOK.length-1)S.dd=new Date().toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'})}
- save();audio();fanfare();confetti();
+ save();coins();audio();fanfare();confetti();
  const [nm,k,c,c2]=STICK[l.gi%STICK.length],hasNext=LI+1<L.length;
  modal(`<h2>${PRAISE[Math.floor(Math.random()*PRAISE.length)]}</h2>
   <div class="wst">${[1,2,3].map(i=>`<b class="${i<=st?'on':''}" style="animation-delay:${.2+i*.15}s">★</b>`).join('')}</div>
@@ -675,12 +679,16 @@ $('pRw').addEventListener('input',e=>{const r=e.target.dataset.r;if(r!=null){S.r
 $('pAll').addEventListener('change',e=>{S.all=e.target.checked;save()});
 let resetArm=false;
 $('pReset').onclick=()=>{if(!resetArm){resetArm=true;$('pReset').textContent='Trykk igjen for å slette alle stjerner og klistremerker';return}
- S.p={};S.md=[];S.dd='';save();resetArm=false;$('pReset').textContent='Fremgangen er nullstilt'};
+ S.p={};S.md=[];S.dd='';S.nullstilt=Date.now();save();resetArm=false;$('pReset').textContent='Fremgangen er nullstilt'};
 
 /* ============ Start ============ */
 $('heroArt').innerHTML=heroArt();
 show('home');
+coins();
+// Nye tall fra en annen enhet: tegn forsiden på nytt, men avbryt aldri en leksjon.
+window.SYNK_NYTT=n=>{if(!n.includes(KEY))return;try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}S.rw=S.rw.slice(0,4);if(view==='home')show('home')};
 }
 </script>
+<script src="/barn/synk.js?v=1"></script>
 </body>
 </html>

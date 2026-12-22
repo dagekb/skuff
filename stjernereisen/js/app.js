@@ -99,7 +99,7 @@ function plassering(fag) {
 /* ---------- Kartet ---------- */
 function kart() {
   toppen(); const naa = FAGLISTE.map(her), hvor = Math.max(...naa), idag = S.dager[DAG()] || 0, maal = dagsmaal(), a = Math.min(1, idag / maal), nv = navn();
-  app.innerHTML = `<section class="kort reisekort"><div class="ring" style="--a:${a}"><span>${idag >= maal ? "✓" : idag}</span></div><div><h2>${nv ? `Hei, ${escT(nv)}!` : "Hei, astronaut!"}</h2><p>${idag >= maal ? "Dagens mål er nådd. Du kan reise så mye du vil." : `${maal - idag} riktige svar igjen til dagens mål.`}</p></div><a class="knapp stor" href="#reise">🚀 Dagens reise</a></section>
+  app.innerHTML = `<section class="kort reisekort"><div class="ring" style="--a:${a}"><span>${idag >= maal ? "✓" : idag}</span></div><div><h2>${nv ? `Hei, ${escT(nv)}!` : "Hei, astronaut!"}</h2><p>${idag >= maal ? "Dagens mål er nådd!" : `${maal - idag} riktige svar igjen til dagens mål`}</p></div><a class="knapp stor" href="#reise">🚀 Dagens reise</a></section>
     <div class="kart" role="list">${TRINN.map((t, i) => {
       const o = FAGLISTE.map(f => omr(f, i)), er = FAGLISTE.some(f => apen(f, i) && omraade(f, i).length), alle = FAGLISTE.every(f => mester(f, i) || !omraade(f, i).length);
       return `<a role="listitem" class="stopp${er ? "" : " stengt"}${i === hvor ? " her" : ""}" href="#planet/${i}" style="--i:${i}" aria-label="${t.planet}, ${t.navn}${er ? "" : ", låst"}">

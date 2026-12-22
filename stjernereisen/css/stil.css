@@ -39,7 +39,7 @@ textarea.stor{font-size:19px;font-weight:600}
 
 /* Topp og bunn */
 .topp{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:8px 14px;color:#fff}
-.topp a.hjem{color:#fff;text-decoration:none;font-weight:800;min-height:44px;display:flex;align-items:center;margin-right:auto}
+.topp a.hjem{white-space:nowrap;color:#fff;text-decoration:none;font-weight:800;min-height:44px;display:flex;align-items:center;margin-right:auto}
 .pille{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:99px;background:#ffffff1f;font-weight:800;white-space:nowrap}
 .pille svg{flex:none}
 .tema{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#ffffff1f;color:#fff}
@@ -270,7 +270,7 @@ mtable{border-spacing:0}
 .a-voks-midt{animation:a-inn var(--v,.8s) var(--d,0s) ease-out both;transform-origin:center}
 .glo{animation:glo 1s var(--d,0s) both}
 
-@media (max-width:420px){.reisekort{padding:10px 12px;gap:10px}.reisekort h2{font-size:19px}.reisekort p{font-size:14px}.reisekort>div:nth-child(2){flex:1 1 90px}.reisekort .knapp{min-height:52px;font-size:16px;padding:6px 12px}.reisekort .ring{width:48px;height:48px;font-size:18px}.valgk{font-size:18px;padding:7px 9px}.sp{font-size:20px}.fork-t{font-size:18.5px}.fagvalg a{font-size:16px}.mesterk{flex-direction:column;text-align:center}.velk-topp h1{font-size:28px}}
+@media (max-width:420px){.topp{gap:5px;padding:8px 10px}.pille{padding:4px 9px;font-size:16px}.topp a.hjem{font-size:16px}.reisekort{padding:10px 12px;gap:10px}.reisekort h2{font-size:19px}.reisekort p{font-size:14px}.reisekort>div:nth-child(2){flex:1 1 90px}.reisekort .knapp{min-height:52px;font-size:16px;padding:6px 12px}.reisekort .ring{width:48px;height:48px;font-size:18px}.valgk{font-size:18px;padding:7px 9px}.sp{font-size:20px}.fork-t{font-size:18.5px}.fagvalg a{font-size:16px}.mesterk{flex-direction:column;text-align:center}.velk-topp h1{font-size:28px}}
 @media (min-width:700px){.ofig,.fork-fig{zoom:1.3}.valgk .fig{max-height:170px}.okt:not(.todelt) .ofelt{display:flex;flex-direction:column;justify-content:center}.okt:not(.todelt) .ofelt::after{content:"";flex:0 1 9dvh}.opg{padding:22px 24px}.fork-t{font-size:23px}.verk{grid-template-columns:260px 1fr}.valgk{font-size:22px}.taster button{min-height:60px}.kart{gap:8px}.sp{font-size:25px}.valg.kort.valg{gap:12px}}
 @media (min-width:1000px){.okt.todelt{max-width:1080px}.todelt .ofelt{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.todelt .etter{grid-column:2}.todelt .ptekst{max-height:66dvh}.i-okt #app:has(.todelt){max-width:1110px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}.a-bilde{display:none}.a-ut{opacity:0}}
