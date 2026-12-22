@@ -247,7 +247,7 @@ mtable{border-spacing:0}
 .velk-topp{display:flex;gap:16px;align-items:center}.velk-topp svg{flex:none}.velk .knapp.stor{width:100%;margin-top:18px;--f:#ff5a45}.velk .valg.kort{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.velk .valgk{min-height:50px;font-size:18px;padding:4px}
 
 /* Animasjonene i figurene (A i figurer.js) */
-.fig g{transform-box:fill-box}
+.fig g:not([transform]){transform-box:fill-box}
 .a-inn{animation:a-inn var(--v,.5s) var(--d,0s) cubic-bezier(.2,1.6,.4,1) both;transform-origin:center}
 @keyframes a-inn{from{transform:scale(0);opacity:0}}
 .a-vis{animation:a-vis var(--v,.5s) var(--d,0s) ease-out both}

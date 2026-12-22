@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<script src="/pinmur.js?v=2"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Tegnebrettet</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#cbbcff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tegnebrettet">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<script src="/tema.js"></script>
+<link rel="manifest" href="/tegnebrettet/manifest.webmanifest">
+<link rel="icon" href="/tegnebrettet/ikon/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/tegnebrettet/ikon/ikon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tegnebrettet.css?v=1">
+</head>
+<body>
+
+<!-- Sidene utenom selve tegningen fylles av js/skjermer.js og js/bok.js -->
+<main class="skjerm" id="s-hjem"></main>
+<main class="skjerm" id="s-laer"></main>
+<main class="skjerm" id="s-farge"></main>
+<main class="skjerm" id="s-oppdrag"></main>
+<main class="skjerm" id="s-galleri"></main>
+<main class="skjerm" id="s-bok"></main>
+<main class="skjerm" id="s-voksen"></main>
+
+<!-- Tegningen -->
+<main id="s-tegn" class="skjerm">
+  <header id="topplinje"></header>
+  <section id="leksjon" hidden></section>
+  <nav id="verktoy" aria-label="Verktøy"></nav>
+  <div id="flate">
+    <div id="ark">
+      <div id="papir"></div>
+      <div id="lagene"></div>
+      <div id="linjer"></div>
+      <div id="mal"></div>
+      <div id="speillinjer"></div>
+    </div>
+    <div id="ring" hidden></div>
+    <div id="lupe" hidden></div>
+    <div id="tekstramme" class="over-ark" hidden></div>
+    <button type="button" id="midt" class="rund over-ark" hidden aria-label="Vis hele arket"></button>
+  </div>
+  <aside id="fargepanel" aria-label="Farger"></aside>
+  <section id="filmstripe" hidden></section>
+  <div id="penselkort" hidden></div>
+</main>
+
+<script src="/barn/skatt.js?v=1"></script>
+<script src="js/ikoner.js?v=1"></script>
+<script src="js/hjelp.js?v=1"></script>
+<script src="js/pensler.js?v=1"></script>
+<script src="js/stempler.js?v=1"></script>
+<script src="js/fyll.js?v=1"></script>
+<script src="js/motor.js?v=1"></script>
+<script src="js/lager.js?v=1"></script>
+<script src="js/eksport.js?v=1"></script>
+<script src="js/leksjoner.js?v=1"></script>
+<script src="js/fargelegg.js?v=1"></script>
+<script src="js/ideer.js?v=1"></script>
+<script src="js/syn.js?v=1"></script>
+<script src="js/tegn.js?v=1"></script>
+<script src="js/vinduer.js?v=1"></script>
+<script src="js/avspill.js?v=1"></script>
+<script src="js/leksjon.js?v=1"></script>
+<script src="js/film.js?v=1"></script>
+<script src="js/bok.js?v=1"></script>
+<script src="js/skjermer.js?v=1"></script>
+</body>
+</html>

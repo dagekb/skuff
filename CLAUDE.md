@@ -444,6 +444,28 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Tekster til de yngste leses høyt. Står svaret i spørsmålet når det leses, brukes `les`. Håndskrift kommer fra Skrivebokas `HAND`.
 - Alle tekster er egne. Eldre sitater bare når de er falt i det fri og ordlyden er sikker.
 
+## Tegnebrettet (skuff.no/tegnebrettet/)
+- Tegneprogram for barn og voksne, laget for iPad med finger og Apple Pencil (eieren ba om det 22. desember 2026). Klassiske skript
+  med felles globale navn, lastet i rekkefølgen i `index.html`. Øk `?v=` der ved endringer. Adresser: `#laer`, `#farge`, `#oppdrag`,
+  `#galleri`, `#film`, `#bok`, `#bok/<id>`, `#voksen` og `#tegn/<id>`.
+- `js/motor.js` er arket: hvert lag er et eget lerret, og streken man tegner, ligger på et felles lerret i det aktive laget. Angring
+  lagres som pakkede ruter på 256 piksler (90 MB, telefon 45, høyst 80 steg) og forsvinner når tegningen lukkes. Alt som gjøres, føres
+  også i en logg med fast tilfeldig frø (`fro`), så avspillingen (`avspill.js`) blir lik. Endres en pensel i `pensler.js`, ser gamle
+  avspillinger annerledes ut, men selve tegningen er lagret som bilde.
+- `js/syn.js` tar imot pekere: når en penn er sett, tegner bare pennen og fingrene flytter arket («Hva gjør én finger?» under Valg).
+  To fingre zoomer og dreier, trykk med to angrer, med tre gjør om. `tegn.js` er verktøyene, `vinduer.js` vinduene (også
+  fargeblandingen `blandMaling`, som regner med rød, gul og blå maling), `skjermer.js` sidene.
+- `js/leksjoner.js` har 32 leksjoner som SVG-baner i 400 x 400 (`steg` er strekene, `fyll` fargene). `js/fargelegg.js` har 20 bilder i
+  800 x 600 og gjenbruker leksjonsfigurene med `fig()`. Figurene må være lukket, ellers renner fargen ut. I fargebildene er det bare
+  strekene i bildet som stopper fargen. Se på alle figurene på skjermbilde etter endringer.
+- Lagring: bare på enheten, i IndexedDB `skuff-tegnebrettet` (`meta`, `lag`, `logg`). «Lagre alle» gir en zip med PNG/GIF/PDF og
+  mappen «For Tegnebrettet» (`.tegn`), som «Hent tilbake» leser. localStorage: `tegnebrett-innst`, `-apen`, `-leksjoner`, `-nivaa`,
+  `-emne`, `-dagens`. Tegninger sendes aldri noe sted.
+- PDF, GIF og zip skrives av egen kode i `js/eksport.js`, uten bibliotek. Deling må kalles rett fra et trykk (Safari), så filen lages først.
+- Mynter: `SKATT.gi` med nøklene `leksjon-<id>` (5, 8 eller 12 etter nivå) og `oppdrag-<dato>` (5).
+- Safari på iPad har lite lerretminne: hold arket på høyst 2360 x 1640, og ikke øk antall lag (`maksLag()`) uten å prøve på en iPad.
+  `ctx.filter` og `OffscreenCanvas` brukes ikke.
+
 ## Pianoboka (skuff.no/pianoboka/)
 - Interaktiv pianobok for små barn, laget som en side i Claude og lagt ut her 21. desember 2026 etter ønske fra eieren.
   Alt ligger i `pianoboka/index.html`. Fire kapitler (bli kjent, høyre hånd, venstre hånd, to hender) med leksjoner i `BOOK`
