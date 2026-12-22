@@ -11,5 +11,5 @@ const arg = process.argv.slice(2), pi = arg.indexOf("--prove"), prove = pi >= 0 
     if (!r) { console.log(o.id, "er ikke gyldig SVG"); process.exitCode = 1; continue; }
     if (prove) { fs.mkdirSync(prove, { recursive: true }); fs.writeFileSync(path.join(prove, o.id + ".png"), Buffer.from(r[0], "base64")); console.log(o.id, Math.round(svg.length / 1024) + " kB SVG"); }
     else { r.forEach((d, k) => fs.writeFileSync(path.join(UT, o.id + (k ? "-liten" : "") + ".webp"), Buffer.from(d, "base64"))); console.log(o.id, Math.round(r[0].length * .75 / 1024) + " kB"); } }
-  await b.close(); if (!prove) fs.writeFileSync(path.join(UT, "liste.js"), "// Laget av lag/lag.js\nconst BILDELISTE = " + JSON.stringify(BILDER.map(o => [o.id, o.navn, o.gruppe]), null, 0).replace(/\],/g, "],\n  ") + ";\n");
+  await b.close(); if (!prove) fs.writeFileSync(path.join(UT, "liste.js"), "// Laget av lag/lag.js\nconst BILDELISTE = " + JSON.stringify(BILDER.filter(o => fs.existsSync(path.join(UT, o.id + ".webp"))).map(o => [o.id, o.navn, o.gruppe]), null, 0).replace(/\],/g, "],\n  ") + ";\n");
 })();
