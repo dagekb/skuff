@@ -37,7 +37,7 @@ const SO = (sp, kurver, ting, losning, mer) => ({ type: "sorter", sp, kurver, ti
 const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });                     // «Hør»-knapp, og teksten for enheter uten stemme
 
 /* ---------- Setningsbank ----------  «She [plays|play] chess.|s3»: første i klammen er riktig. Så kommer koden, norsk (kan sløyfes) og andre riktige ord med / mellom. regler[kode] = forklaringen, hint = hjelp som ikke røper svaret */
-const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => s.replace(/\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
+const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => f === "–" ? s.replace(/\[[^\]]+\] ?/, "") : s.replace(f[0] === "'" ? / ?\[[^\]]+\]/ : /\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
 const bank = (tekst, regler, hint) => R(tekst).map(([s, k, no, og]) => { if (!regler[k]) throw new Error("Mangler regel " + k + " for: " + s); return { s, no, og: og ? og.split("/") : [], regel: regler[k], hint: hint || "Les hele setningen. Se etter ordene som bestemmer formen." }; });
 // Feil som bare kan rettes på én måte: ikke «She liking pizza» (She is liking) eller «Are they play» (Are they playing)
 const rettbare = x => { const b = rett1(x.s), l = feilene(x.s), g = l.filter(f => !(/ing$/.test(f) && !/ing/.test(b)) && !(/^(am|is|are|am not|isn't|aren't)$/i.test(f) && /^do(es)?(n't)?$/i.test(b))); return g.length ? g : l; };
@@ -60,7 +60,7 @@ const byggSetn = (l, sp) => (r, n) => { const x = r.av(vindu(l, n)); return { ty
 /* ---------- Gloser ----------  «engelsk/annet godtatt|norsk|Setning med [ordet|feil|feil].|forklaring på engelsk|emoji» */
 const gloser = (o, tekst, grupper = "", ekstra) => {
   const O = R(tekst).map(([a, no, s, d, b]) => ({ en: a.split("/")[0], alle: a.split("/"), no, s, d, b })), G = R(grupper).map(([navn, ...o]) => ({ navn, o: o.join(",").split(",").map(x => x.trim()).filter(Boolean) }));
-  const ovs = x => `<${x.en}> betyr **${x.no}**.`, sv = x => [{ t: ovs(x) }, { t: `<${hel(x.s)}>` }], hintB = x => `Ordet begynner på **${x.en[0]}**${/ /.test(x.en) ? ` og er ${tallord(x.en.split(" ").length)} ord` : ` og har ${x.en.length} bokstaver`}.`;
+  const ovs = x => `<${x.en}> betyr **${x.no}**.`, sv = x => [{ t: ovs(x) }, { t: `<${hel(x.s)}>` }], hintB = x => `Ordet begynner på **${x.en[0]}**${/ /.test(x.en) ? ` og er ${tallord(x.en.split(" ").length)} ord` : ` og har ${x.en.length} bokstaver`}.`, hintS = x => { const b = rett1(x.s); return hintB(b.toLowerCase() === x.en.toLowerCase() ? x : { en: b }); };
   const godtaOrd = x => { const v = x.alle.flatMap(w => [w, ...(/^å /.test(x.no) ? ["to " + w] : ["a " + w, "an " + w, "the " + w])]); return godta(v); };
   const f = {
     norsk: (r, n) => { const x = r.av(vindu(O, n)); return V(`Hva betyr <${x.en}>?`, x.no, andre(r, vindu(O, n).map(y => y.no), x.no), sv(x), { hint: `Se om setningen hjelper: <${hel(x.s)}>` }); },
@@ -73,7 +73,7 @@ const gloser = (o, tekst, grupper = "", ekstra) => {
     setninger: k => (r, n) => { const l = r.trekk(vindu(O, n), k); return FY("Fyll ut alle hullene.", l.map(x => x.s).join("\n"), l.map(x => ({ t: `<${hel(x.s)}> (${x.no})` }))); },
     forklaring: (r, n) => { const x = r.av(vindu(O, n)); return V(`Hvilket ord passer til forklaringen?\n\n<${x.d}>`, x.en, andre(r, vindu(O, n).map(y => y.en), x.en), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: "Finn de viktigste ordene i forklaringen først." }); },
     skriv: (r, n) => { const x = r.av(vindu(O, n)); return TE(`Skriv på engelsk: **${x.no}**`, godtaOrd(x), sv(x), { ...EN, hint: hintB(x) }); },
-    skrivSetn: (r, n) => { const x = r.av(vindu(O, n)); return TE(`Skriv ordet som mangler${n < 5 ? ` (${x.no})` : ""}.\n\n<${medFeil(x.s, "____")}>${n < 5 ? "" : `\n${hintB(x)}`}`, [rett1(x.s), ...x.alle.slice(1).filter(() => rett1(x.s) === x.en)], sv(x), { ...EN, hint: n < 5 ? hintB(x) : `Det betyr «${x.no}».` }); },
+    skrivSetn: (r, n) => { const x = r.av(vindu(O, n)); return TE(`Skriv ordet som mangler${n < 5 ? ` (${x.no})` : ""}.\n\n<${medFeil(x.s, "____")}>${n < 5 ? "" : `\n${hintS(x)}`}`, [rett1(x.s), ...x.alle.slice(1).filter(() => rett1(x.s) === x.en)], sv(x), { ...EN, hint: n < 5 ? hintS(x) : `Det betyr «${x.no}».` }); },
     skrivDef: (r, n) => { const x = r.av(vindu(O, n)); return TE(`Hvilket ord er dette? ${hintB(x)}\n\n<${stor(x.d)}>`, godtaOrd(x), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: `Det betyr «${x.no}».` }); },
     diktat: (r, n) => { const x = r.av(vindu(O, n)); return TE("Lytt og skriv ordet du hører.", godtaOrd(x), sv(x), { ...EN, ...hor(x.en, `Skriv på engelsk: ${x.no}`), hint: hintB(x) }); },
     sorter: (r, n) => { const g = r.trekk(G, Math.min(G.length, n > 3 ? 3 : 2)), t = r.bland(g.flatMap((q, i) => r.trekk(q.o, g.length > 2 ? 2 : 3).map(w => [w, i]))); return SO("Sorter ordene.", g.map(q => q.navn), t, g.map((q, i) => ({ t: `**${q.navn}:** <${t.filter(z => z[1] === i).map(z => z[0]).join(", ")}>` })), { ...EN, hint: "Si ordet inni deg, og tenk på hva det betyr på norsk." }); },
@@ -829,59 +829,59 @@ const SAM7 = samtaler(`
 @ Du har fått en ny elev fra Canada i klassen.
 You: …
 Emily: Yes, we moved here last week. It's a bit strange, but everyone is kind.
-= Hi! I'm Jonas. Are you new here? | You are from Canada. | Who are you? || Si hvem du er, og still et enkelt spørsmål. Da er samtalen i gang.
+= Hi! I'm Jonas. Are you new here? | You are from Canada, right? Say something! | Who are you? This is our class. || Si hvem du er, og still et enkelt spørsmål. Da er samtalen i gang.
 @ Samtalen holder på å stoppe.
 Ben: I play ice hockey.
 You: …
-= Cool! How long have you played? | OK. | I don't. || Et **oppfølgingsspørsmål** holder samtalen i gang. Spørsmål med <how> og <why> gir lengre svar enn ja og nei.
+= Cool! How long have you played? | OK. Is that all? | I don't. Can we go now? || Et **oppfølgingsspørsmål** holder samtalen i gang. Spørsmål med <how> og <why> gir lengre svar enn ja og nei.
 @ Du er uenig, men vil være grei.
 Aisha: I think zoos should be closed.
 You: …
-= I see what you mean, but some zoos help endangered animals. | That's stupid. | You're wrong, so stop. || <I see what you mean, but …> viser at du har lyttet, før du sier din egen mening.
+= I see what you mean, but some zoos help endangered animals. | That's wrong. You don't know anything about animals. | Stop it! Zoos are fun, so I'm right. || <I see what you mean, but …> viser at du har lyttet, før du sier din egen mening.
 @ Du må gå, men vil ikke være uhøflig.
 Omar: … and then we went to the lake, and then …
 You: …
-= That sounds great! Sorry, I have to run, but tell me more tomorrow. | Stop talking now. | I'm leaving. This is boring. || Slik avslutter du fint: Si noe hyggelig, forklar at du må gå, og nevn neste gang.
+= That sounds great! Sorry, I have to run, but tell me more tomorrow. | Stop talking now. I don't want to hear any more. | I'm leaving. This is boring, and I'm hungry. || Slik avslutter du fint: Si noe hyggelig, forklar at du må gå, og nevn neste gang.
 @ Du skjønte ikke et ord vennen din brukte.
 Skye: My brother is really stubborn.
 You: …
-= What does "stubborn" mean? | Me too. | Yes, he is a good boy. || Å spørre er ikke flaut. Det holder samtalen ekte, og du lærer et nytt ord.
+= What does "stubborn" mean? | Really? Is he good at it? | Oh, how nice! Can I try it? || Å spørre er ikke flaut. Later du som du forstår, kan svaret ditt bli helt feil. <Stubborn> betyr sta.
 @ Dere snakker om klima.
 Leo: I don't think one person can change anything.
 You: …
-= Maybe not alone, but many people together can. What do you think we could do? | I don't care about it. | You should think again. || Si din mening, gi en grunn, og spør tilbake.
+= Maybe not alone, but many people together can. What do you think we could do? | I don't care about it. Can we talk about football? | You're wrong. Why do you always say things like that? || Si din mening, gi en grunn, og spør tilbake.
 @ Vennen din forteller noe trist.
 Nora: My grandpa is in hospital.
 You: …
-= Oh no, I'm sorry to hear that. How is he? | My grandpa is fine. | Hospitals have bad food. || <I'm sorry to hear that> betyr ikke at du har skyld. Det betyr «så leit å høre».
+= Oh no, I'm sorry to hear that. How is he? | Oh, really? Is the food good there? | OK. My grandpa is fine. Do you want to play? || <I'm sorry to hear that> betyr ikke at du har skyld. Det betyr «så leit å høre».
 @ Du husker ikke hva ordet «fyrstikk» heter.
 Mr Hill: What do you need?
 You: …
-= I need a … I don't know the word. It's a small stick that you use to light a candle. | I need a thing. | Never mind. || Mangler du ordet, kan du forklare det: Hva ser det ut som, og hva brukes det til?
+= I need a … I don't know the word. It's a small stick that you use to light a candle. | I need a thing. You know, the thing that I need right now. | I need … never mind. I can't say it, so just forget it. || Mangler du ordet, kan du forklare det: Hva ser det ut som, og hva brukes det til?
 @ Vennen din har øvd lenge og vant endelig.
 Mei: We won the final!
 You: …
-= Congratulations! You must be so proud. | Good for you, I guess. | How much did it cost? || <Congratulations> = gratulerer med noe man har klart. Til bursdag sier vi <Happy birthday>.
+= Congratulations! You must be so proud. | Good for you, I guess. We won last year. | Happy birthday! I hope you get a cake. || <Congratulations> = gratulerer med noe man har klart. Til bursdag sier vi <Happy birthday>.
 @ Du vil dra en stille person med i samtalen.
 Kofi: … and that's why I love science fiction.
 You: …
-= What about you, Ella? What do you like to read? | Ella never says anything. | Let's not ask Ella. || <What about you?> slipper en ny person inn i samtalen.
+= What about you, Ella? What do you like to read? | Why don't you ever say anything, Ella? | Shall we talk without Ella? || <What about you?> slipper en ny person inn i samtalen.
 @ Dere er flere som skal bestemme noe sammen.
 Sam: Should we do the project about bees or whales?
 You: …
-= I'd prefer bees, because we can study them here. What do the rest of you think? | Bees. That's final. | I don't mind anything ever. || Si hva du vil og hvorfor, og la de andre bli med på å bestemme.
+= I'd prefer bees, because we can study them here. What do the rest of you think? | Bees. That's final. Can we start now? | I don't care. Can you do the project without me? || Si hva du vil og hvorfor, og la de andre bli med på å bestemme.
 @ Du har misforstått, og vil rydde opp.
 Priya: No, I said Thursday, not Tuesday.
 You: …
-= Oh, I got it wrong. So we're meeting on Thursday at six, right? | You said Tuesday! | Thursday is a stupid day. || Gjenta det du nå har forstått. Da er dere sikre på at dere mener det samme.
+= Oh, I got it wrong. So we're meeting on Thursday at six, right? | No, you said Tuesday! Why don't you listen? | Thursday? Can't you make up your mind? || Gjenta det du nå har forstått. Da er dere sikre på at dere mener det samme.
 @ Du skal forklare hvorfor du ikke spiser kjøtt.
 Tom: Why don't you eat the chicken?
 You: …
-= I'm a vegetarian, but the vegetables are delicious! | Because it's a chicken. | Why do you eat it? That's horrible. || Forklar kort og vennlig. Man kan være uenige om mat uten å kritisere hverandre.
+= I'm a vegetarian, but the vegetables are delicious! | Because it's a chicken. It has wings. | Why do you eat it? That's horrible. || Forklar kort og vennlig. Man kan være uenige om mat uten å kritisere hverandre.
 @ Noen på nettet vil møte deg.
 Player99: You're nice! Let's meet at the station. Don't tell your parents.
 You: …
-= No. I don't meet people from the internet. | OK, what time? | Can I bring a friend? || Ber noen deg om å holde noe hemmelig for de voksne, skal du **alltid** si nei og fortelle det til en voksen du stoler på.
+= No. I don't meet people from the internet. | OK, I won't tell anyone. See you at six. | I'll come, but only if you are nice, too. || Ber noen deg om å holde noe hemmelig for de voksne, skal du **alltid** si nei og fortelle det til en voksen du stoler på.
 `);
 const REK7 = samtaler2(`
 @ To venner diskuterer telefoner i friminuttet.
@@ -923,14 +923,14 @@ Amina: Really? We could play something together one day!
 const FASE = [["Starte", ["Hi! Is this seat free?", "Have you been here before?", "I like your T-shirt. Is that a band?", "Did you see the match last night?", "Hello, I don't think we've met."]], ["Holde i gang", ["Really? What happened then?", "How did you learn that?", "That's interesting. Tell me more!", "What about you?", "Why do you think that is?"]], ["Avslutte", ["I have to go now. See you tomorrow!", "It was nice talking to you.", "Let's talk more later.", "Anyway, I'd better go home.", "Thanks for the chat. Take care!"]]];
 const OPPF = R(`I've just started playing the cello.|What made you choose the cello?|I have a bike.|Is it?
 My family comes from Somalia.|Have you ever been there?|My family comes from a house.|Do you?
-I read a really strange book last week.|What was it about?|I read, too, sometimes.|Yes, you did.
-We're moving to another town in August.|How do you feel about that?|August is after July.|Towns are big.
-I built my own computer.|Wow, was it difficult?|I have a computer.|Computers are machines.
-I volunteer at a dog shelter on Saturdays.|What do you do there?|Saturday is my favourite day.|Dogs have four legs.
-I don't really like football.|What do you like to do instead?|Football is a sport.|Yes, you do.
-I slept in a tent in the garden last night.|Weren't you cold?|I sleep in a bed.|The garden is green.
-My sister wants to become an astronaut.|What does she need to study for that?|My sister is nine.|The Moon is far away.
-I speak three languages.|Which ones do you speak?|Languages are hard.|Three is a number.`);
+I read a really strange book last week.|What was it about?|I read, too, sometimes.|Is it raining?
+We're moving to another town in August.|How do you feel about that?|August is after July.|Is August a month?
+I built my own computer.|Wow, was it difficult?|I have a computer.|What is a computer?
+I volunteer at a dog shelter on Saturdays.|What do you do there?|Saturday is my favourite day.|Is it Saturday today?
+I don't really like football.|What do you like to do instead?|Football is a sport.|Do you like football?
+I slept in a tent in the garden last night.|Weren't you cold?|I sleep in a bed.|What is a garden?
+My sister wants to become an astronaut.|What does she need to study for that?|My sister is nine.|Are you an astronaut?
+I speak three languages.|Which ones do you speak?|Languages are hard.|Do you speak a language?`);
 const MEN = bank(`
 In my [opinion|meaning], school should start later.|men||view
 I [agree|am agree] with Maya.|agr
@@ -966,7 +966,7 @@ const FORM = R(`Hi!|Good morning.|hilsen\nSee ya!|Goodbye.|avskjed\nThanks a lot
 const MOTT = R(`
 Du skriver til en hotellsjef for å få tilbake en genser du glemte.|Dear Sir or Madam, I believe I left a blue jumper in room 12 last weekend. Could you please check if you have found it?|Hey! U got my jumper??? Room 12. Send it.|My jumper is blue, and I like it very much. It was a gift from my grandma.|Hotellsjefen kjenner deg ikke. Vær høflig, og ta med det sjefen trenger å vite: hva, hvor og når.
 Du sender melding til bestevennen din om kino.|Hey! Wanna see a film tonight? Starts at 7.|Dear Mr Omar Khan, I am writing to invite you to the cinema.|To whom it may concern: There is a film.|Til en venn kan du være kort og uformell. Et formelt brev ville virket rart.
-Du skriver til en forfatter du liker.|Dear Ms Evans, I have just finished your book, and I loved the ending. May I ask you two questions?|Yo! Ur book was ok. Answer me.|Your book has 212 pages.|Vær høflig, fortell hva du likte, og si hvorfor du skriver.
+Du skriver til en forfatter du liker.|Dear Ms Evans, I have just finished your book, and I loved the ending. May I ask you two questions?|Yo! Ur book was ok. Can u answer me?|Your book has 212 pages.|Vær høflig, fortell hva du likte, og si hvorfor du skriver.
 Du skriver takkekort til tanten din i Skottland.|Dear Auntie Fiona, Thank you so much for the lovely scarf! I wear it every day. Love, Ella|Dear Sir or Madam, I have received one scarf. Yours faithfully, Ella Berg|Scarf ok. Bye.|Til familie er du varm og personlig: <Love, Ella>.
 Du søker om å få hjelpe til på et dyresenter.|I am twelve years old, and I would like to help on Saturdays. I have looked after my neighbour's dog for two years.|I want to pet dogs. When can I come?|Dogs are the best animals in the world!!!|Fortell hvem du er, hva du kan, og hva du ønsker.
 Du legger igjen en lapp til familien på kjøkkenet.|Gone to Leo's. Back at 6. Love, Mei|Dear family, I am writing to inform you that I have left the house.|I was here, but now I am not here.|En lapp skal være kort. Hvor er du, og når kommer du?
@@ -978,11 +978,13 @@ Du skriver manus til et rollespill der dronninga kommer på besøk.|Welcome, You
 const TEGNK = R(`lol|laughing out loud: jeg ler\nbtw|by the way: forresten\nidk|I don't know: jeg vet ikke\nbrb|be right back: straks tilbake\ncu|see you: ses\nasap|as soon as possible: så snart som mulig\nthx|thanks: takk\nfyi|for your information: til orientering\nnvm|never mind: glem det\nafk|away from keyboard: borte fra tastaturet`);
 const UFORM = /^(See ya|What's up|Cheers|Hey|I wanna|awesome|Gimme|Write back)/, FORMELT = /^(Thank you|Yours|Dear|Could|I apol|I would|Unfort|Please wait|I look)/;
 const likt = (a, b) => [/hilsen|start|hvordan/, /avskjed|slutt|svar/].some(q => q.test(a[2]) && q.test(b[2]));   // «Good morning» og «Dear Mr Hill» kan begge erstatte «Hi!»
+// To feilsvar, og minst ett er av samme sort (spørsmål eller utsagn) som svaret
+const uformL = (r, x) => { const sp = s => /\?$/.test(s), l = FORM.filter(y => !likt(x, y)).map(y => y[1]), a = andre(r, l.filter(s => sp(s) === sp(x[1])), x[1], 1); return [...a, ...andre(r, l, [x[1], ...a], 1)]; };
 const MO = {
   sorter: (r, n) => { const p = r.trekk(FORM.filter(x => UFORM.test(x[0])), 3), q = r.trekk(FORM.filter(x => FORMELT.test(x[1]) && !p.includes(x)), 3), l = [...p, ...q], t = [...p.map(x => [x[0], 0]), ...q.map(x => [x[1], 1])]; return SO("Hva passer best til en venn, og hva passer best til en voksen du ikke kjenner?", ["til en venn", "til en du ikke kjenner"], t, l.map(x => ({ t: `${stor(x[2])}: <${x[0]}> til en venn, <${x[1]}> når du vil være mer formell.` })), { ...EN, hint: "Lange, hele setninger er ofte mer formelle enn korte." }); },
   par: (r, n) => { const l = r.trekk(vindu(FORM, n), 4); return PA("Koble det uformelle til det formelle som betyr det samme.", l.map(x => [x[0], x[1]]), l.map(x => ({ t: `${stor(x[2])}: <${x[0]}> – <${x[1]}>` })), { ...EN, hint: "Hva brukes uttrykket til? Finn det andre med samme oppgave." }); },
   velg: (r, n) => { const x = r.av(vindu(MOTT, n, 7)); return V(`${x[0]} Hva passer best?`, x[1], [x[2], x[3]], x[4], { ...EN, hint: "Hvem skal lese det? Kjenner dere hverandre? Hva trenger leseren å vite?" }); },
-  om: (r, n) => { const x = r.av(vindu(FORM, n)); return V(`Du skriver til en du ikke kjenner. Hva passer i stedet for dette?\n\n<${x[0]}>`, x[1], andre(r, FORM.filter(y => !likt(x, y)).map(y => y[1]), x[1], 2), [{ t: `Det gjelder å ${x[2].replace(/^hilsen$/, "hilse").replace(/^avskjed$/, "si ha det").replace(/^takk$/, "takke").replace(/^start på en melding$/, "begynne en melding").replace(/^slutt på en melding$/, "avslutte en melding").replace(/^unnskyldning$/, "be om unnskyldning").replace(/^barn$/, "snakke om barn").replace(/^kjempebra$/, "si at noe er kjempebra")}: <${x[1]}>` }], { ...EN, hint: "Den må bety det samme, men være litt mer høflig." }); },
+  om: (r, n) => { const x = r.av(vindu(FORM, n)); return V(`Du skriver til en du ikke kjenner. Hva passer i stedet for dette?\n\n<${x[0]}>`, x[1], uformL(r, x), [{ t: `Det gjelder å ${x[2].replace(/^hilsen$/, "hilse").replace(/^avskjed$/, "si ha det").replace(/^takk$/, "takke").replace(/^start på en melding$/, "begynne en melding").replace(/^slutt på en melding$/, "avslutte en melding").replace(/^unnskyldning$/, "be om unnskyldning").replace(/^barn$/, "snakke om barn").replace(/^kjempebra$/, "si at noe er kjempebra")}: <${x[1]}>` }], { ...EN, hint: "Den må bety det samme, men være litt mer høflig." }); },
   kort: (r, n) => { const l = r.trekk(TEGNK, 4); return PA("Forkortelser på nett. Koble dem til betydningen.", l.map(x => [`<${x[0]}>`, T1(x[1])]), l.map(x => ({ t: `<${x[0]}> = <${x[1].split(": ")[0]}> (${x[1].split(": ")[1]})` })), { hint: "Bokstavene er de første i hvert ord. Slike forkortelser hører hjemme i meldinger til venner, ikke i e-poster til voksne du ikke kjenner." }); },
   feil: (r, n) => { const l = R(`Dear Mr Hill, | I am writing to ask about the school trip. | Can u tell me when we leave? | Yours sincerely, Nora Lie|2|Bruk hele ord: <Can you …> eller <Could you …>.\nDear Ms Khan, | Thank you for the interview last week. | It was awesome lol. | I look forward to hearing from you.|2|<Awesome lol> er for uformelt her. Skriv heller <I enjoyed it very much>.\nHey dude, | I would like to apologise for the broken window. | It was an accident, and I will pay for it. | Yours sincerely, Omar Khan|0|<Hey dude> passer ikke til resten. Skriv <Dear Mr Lund,>.\nDear Sir or Madam, | We would like to visit your farm in May. | Could you tell me what it costs? | Bye bye, kisses, Leo|3|Til en du ikke kjenner, avslutter du med <Yours faithfully> eller <Best regards>.\nDear Dr Evans, | I have read your article about whales. | Gimme more info. | Best regards, Mei Chen|2|<Gimme> er veldig uformelt. Skriv <Could you please send me more information?>\nHi Grandma! | Thank you for the lovely book. | I hereby confirm that I have started reading it. | Lots of love, Ella|2|<I hereby confirm> er kjempeformelt. Til bestemor skriver du <I've started reading it already!>`).map(x => ({ b: x.slice(0, 4).map(y => y.trim()), i: +x[4], h: x[5] })), x = r.av(l); return { type: "merk", sp: "Én del passer ikke med tonen i resten av teksten. Hvilken?", biter: x.b, svar: [x.i], ...EN, losning: x.h, hint: "Er teksten formell eller uformell? Finn delen som ikke passer inn." }; }
 };

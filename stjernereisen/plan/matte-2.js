@@ -24,7 +24,7 @@ plan("matte", 2, {
     ["Hele den lille gangetabellen", 3],
     ["Klokka på minuttet, som 7 minutter over 4", 3],
     ["Omkrets og areal", 3],
-    ["Regne med desimaltall", 5],
+    ["Tall med komma, som 2,5", 5],
     ["Regne med negative tall", 7]
   ],
   kap: [

@@ -297,7 +297,7 @@ shift | vakt, skift | Nurses often work the night [shift|ship|shelf]. | a period
 overtime | overtid | They worked [overtime|sometime|part-time] to finish the ship before Christmas. | extra hours at work
 reliable | pålitelig | He is [reliable|terrible|available]: he always does what he promises. | somebody you can trust
 demanding | krevende | Being a chef is a [demanding|boring|relaxing] job with long days and high speed. | needing a lot of time and energy`, `
-Verbs | hire, retire, quit, invest, earn, afford
+Verbs | hire, retire, quit, apply, employ
 Adjectives | reliable, demanding, unemployed, skilled, ambitious, part-time
 Nouns about money | salary, loan, debt, budget, refund, income, expense
 People at work | colleague, employer, employee, apprentice, customer, manager`, [B.fyll(kJob), B.velg(kJob), B.finn(kJob)]);
@@ -625,7 +625,7 @@ The thief [was caught|caught|was catched] outside the bank. | fortid | (catch) =
 These shoes [are made|make|are making] in Italy. | naa | (make) = were made
 The painting [was stolen|stole|was stealed] last night. | fortid | (steal)
 The match [has been cancelled|has cancelled|is been cancelled]. | perf | (cancel) = was cancelled / is cancelled / will be cancelled
-The new road [will be opened|will open by|will opened] by the mayor next year. | will | (open) = is going to be opened / is being opened
+The new road [will be opened|will be open|will opened] by the mayor next year. | will | (open) = is going to be opened / is being opened
 Dinner [is served|serves|is serving] at seven every evening. | naa | (serve) = was served
 The film [was directed|directed|has directed] by a young woman from Leeds. | fortid | (direct) = is directed / has been directed
 Hundreds of trees [were planted|planted|were plant] by the pupils last spring. | fortid | (plant)
@@ -721,7 +721,7 @@ ferd({ id: "e9-relativ", kap: "Grammatikk", navn: "Who, which, whose", ikon: "wh
   ], oppgave: grader([[B.fyll(REL), RELG.sorter(2, 3), RELQ.velg, B.velg(REL)], [B.fyll(REL), RELG.sorter(3, 2), RELQ.velg, B.finn(REL)], [B.fylle(REL), RELQ.bygg, RELG.hvilke, B.finn(REL), av(UTEN)], [B.fylle(REL, 3), RELQ.bygg, RELQ.skriv, B.flere(REL), av(UTEN)], [B.rett(REL.filter(x => !/\[where/.test(x.s))), RELQ.skriv, B.fylle(REL, 4), av(UTEN), B.flere(REL)]]) });
 
 const MOD = bank(`You [must|might|would] wear a helmet. It's the law. | plikt
-You [don't have to|mustn't|can't] come if you don't want to. | trengerikke
+It's your choice. You [don't have to|mustn't|can't] come if you don't want to. | trengerikke
 You [mustn't|don't have to|needn't] touch that wire. It's dangerous! | forbud
 He has a map in his hand. He [must|can't|should] be a tourist. | sikker
 She [can't|must|might] be at home. I just saw her at the pool. | umulig
@@ -842,7 +842,7 @@ I realised that I [had left|have left|leave] my phone on the bus. | rap | (leave
 [Had you met|Have you met|Do you met] him before the party? | for | (you, meet) = Did you meet
 The ground was wet because it [had rained|has rained|rains] all night. | for | (rain) = had been raining / rained
 They [hadn't finished|haven't finished|didn't finished] when the bell rang. | for | (not finish)
-It was the best meal I [had ever had|have ever had|ever have]. | ever | (ever, have) = ever had
+It was the best meal I [had ever had|has ever had|ever have]. | ever | (ever, have) = ever had / have ever had
 He [had been waiting|has been waiting|is waiting] for an hour when the bus finally came. | ving | (wait) = had waited
 She [had worked|has worked|works] there for ten years before she quit. | for | (work) = had been working / worked
 No one knew where he [had hidden|has hid|hides] the key. | rap | (hide) = hid
@@ -949,7 +949,7 @@ G Choose the best linking words. | [If|Although|Until] you want to grow tomatoes
 G Choose the correct punctuation. | When the lights went out[,|.|;] everybody screamed[.|,|?] It was only a power cut[,|.|:] but the children were frightened. || Komma etter den innledende leddsetningen, punktum mellom to hele setninger, komma foran <but>.
 B Which text has the best rhythm? | We ran. The gate was closing, and nobody had a key. | We ran and the gate was closing and nobody had a key and we were late. | We ran. The gate was closing. Nobody had a key. We were late. || En kort setning etterfulgt av en lengre gir god rytme.
 B Where should the comma go? <Before we eat grandma always says a few words.> | after 'eat' | after 'grandma' | after 'always' || <Before we eat, grandma always says …> Uten komma ser det ut som om bestemor blir spist!
-f Which sentences are correct? | I stayed because I was curious. ; Because I was curious, I stayed. ; I was curious, so I stayed. | I was curious, I stayed. ; Because I was curious. I stayed. || Komma når leddsetningen står først. Bare komma mellom to hele setninger er feil.`);
+f Hvilke setninger er riktige? | I stayed because I was curious. ; Because I was curious, I stayed. ; I was curious, so I stayed. | I was curious, I stayed. ; Because I was curious. I stayed. || Komma når leddsetningen står først. Bare komma mellom to hele setninger er feil.`);
 ferd({ id: "e9-setninger", kap: "Grammatikk", navn: "Better sentences", ikon: ", so", om: "Hele setninger, god rytme og komma på rett plass.",
   forklar: () => [
     { t: "En hel setning har et **subjekt** og et **verb**, og den kan stå alene.", f: linjer([[["The dog", "bla", "subjekt"], ["barked", "rod", "verb"], "."]]) },

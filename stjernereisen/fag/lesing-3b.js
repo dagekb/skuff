@@ -62,7 +62,7 @@ const L3a = s => s.split(";");
 /* ---------- Små ord som styrer ---------- */
 // Tekst|spørsmål|svar|feil|feil|det lille ordet
 const SM3 = linjer(`Alle unntatt Per fikk is.|Hvem fikk ikke is?|Per|Alle|Ingen|unntatt
-Hunden er ikke farlig.|Kan du klappe hunden?|Ja, det går fint|Nei, den biter|Nei, den er borte|ikke
+Hunden er ikke farlig.|Er hunden farlig?|Nei|Ja|Det står ikke|ikke
 Mina vasket hendene før hun spiste.|Hva gjorde Mina først?|Vasket hendene|Spiste|Begge på én gang|før
 Etter at vi hadde badet, spiste vi vafler.|Hva gjorde vi først?|Badet|Spiste vafler|Stekte vafler|etter
 Bare Noor kunne danse baklengs.|Hvor mange kunne danse baklengs?|Én|Alle|Ingen|bare
@@ -101,7 +101,7 @@ Hun kommer alltid for sent.|Hun kommer av og til for sent.|n|«Alltid» er hver 
 Alle unntatt Sara lo.|Sara lo ikke, men det gjorde de andre.|j|«Unntatt» betyr at Sara ikke er med.
 Han hadde minst ti kroner.|Han hadde høyst ti kroner.|n|«Minst» er ti eller mer. «Høyst» er ti eller mindre.
 Kampen er ikke over ennå.|Kampen varer fortsatt.|j|Begge sier at de spiller videre.
-Vi venter til mamma kommer.|Vi går når mamma kommer.|j|Vi blir stående helt fram til mamma er der.
+Vi venter til mamma kommer.|Vi går ikke før mamma kommer.|j|Begge sier at vi blir stående helt til mamma er der.
 Det er ikke lett.|Det er lett.|n|Ordet «ikke» snur hele meningen.`);
 // Rekkefølgen i setningen er ikke alltid rekkefølgen det skjedde i
 const REK3 = linjer(`Før Ali la seg, pusset han tennene. Etterpå leste han i senga.|Ali pusset tennene.|Ali la seg.|Ali leste.
@@ -148,13 +148,13 @@ Tante Ragna kjøpte en [papegøye]. {Den} kunne si «god dag» på tre språk.|p
 Fatima og [Ida] byttet jakker. «Din er varmest», sa Fatima til {henne}.|Ida|Fatima|jakka
 Det satt en [katt] på bilen. Da far startet motoren, hoppet {den} ned.|katten|bilen|motoren
 Emil hjalp [Tor] fordi {han} hadde brukket armen.|Tor|Emil|armen
-[Emil] hjalp Tor fordi {han} er en god venn.|Emil|Tor|begge to
+[Emil] hjalp Tor fordi {han} liker å hjelpe andre.|Emil|Tor|begge to
 Pokalen fikk ikke plass i [skapet] fordi {det} var for lite.|skapet|pokalen|rommet
 [Pokalen] fikk ikke plass i skapet fordi {den} var for stor.|pokalen|skapet|døra
-[Hana] ringte søsteren sin. {Hun} ville låne en sykkel av henne.|Hana|søsteren|sykkelen
-Vi fant et kart i flaska. [Kartet] var gammelt, og da jeg tok på {det}, smuldret kanten opp.|kartet|flaska|kanten
+[Hana] ringte søsteren sin fordi {hun} ville låne en sykkel.|Hana|søsteren|sykkelen
+Vi fant et gammelt [kart] i flaska. Da jeg tok på {det}, smuldret kanten opp.|kartet|flaska|kanten
 Farfar ga Leon [en gammel klokke]. «Pass godt på {henne}», sa han og blunket.|klokka|farfar|mora til Leon
-Ulven løp etter reven. Men [reven] var rask, og snart kunne ikke {den} høre pusten bak seg lenger.|reven|ulven|haren`);
+Ulven løp etter [reven] hele natta. Men {den} var raskest og kom seg unna.|reven|ulven|haren`);
 // Setning med flere småord: tekst|ord = hvem;…
 const PEKP3 = linjer(`Mia fant en katt. **Den** var våt, så **hun** tok den med inn. **Det** likte ikke hunden!|den=katten;hun=Mia;det=at katten kom inn
 Far og Ida bygde en båt. **Hun** malte **den**, og så satte **de** den på vannet.|hun=Ida;den=båten;de=far og Ida
@@ -182,7 +182,7 @@ ferdighet({
   forklar: () => [
     { t: "Det blir kjedelig å skrive navnet hver gang. Derfor bruker vi små **pekeord**: han, hun, den, det, de.", f: side(["Omar har en hund.", ["Omar"], "går tur med", ["hunden"], "hver dag."], { d: .5, p: .8 }) },
     { t: "Slik blir det bedre! **Han** peker på Omar, og **den** peker på hunden.", f: side(["Omar har en hund.", ["Han"], "går tur med", ["den"], "hver dag."], { d: .5, p: .8 }) },
-    { t: "**Han** og **hun** er mennesker. **Den** og **det** er dyr eller ting. **De** er flere.", f: F.tabell([["Ord", "Peker på"], ["han, ham", "👨 en mann eller gutt"], ["hun, henne", "👩 ei dame eller jente"], ["den, det", "🐶 🏠 et dyr eller en ting"], ["de, dem", "👨‍👩‍👧 flere"]]) },
+    { t: "**Han** og **hun** peker oftest på mennesker. **Den** og **det** peker på dyr eller ting. **De** peker på flere.", f: F.tabell([["Ord", "Peker på"], ["han, ham", "👨 en mann eller gutt"], ["hun, henne", "👩 ei dame eller jente"], ["den, det", "🐶 🏠 et dyr eller en ting"], ["de, dem", "👨‍👩‍👧 flere"]]) },
     { t: "Triks: Bytt ut pekeordet med navnet. Gir det mening? Da har du funnet den riktige.", f: kort([["👉", "den"], "→", ["🐶", [["hunden", "rod"]]], "→", ["👍", "ja!"]], { s: 22 }) },
     { t: "Pass på: Noen ganger er det to å velge mellom. «Emil hjalp Tor fordi **han** hadde brukket armen.» Hvem trengte hjelp? **Tor!**", f: kort([["🤕", [["Tor", "rod"]]], "←", ["🤝", "Emil"]], { s: 24 }) }
   ],
@@ -200,7 +200,7 @@ ferdighet({
 // Tekst med * foran sporet|hva skjer|feil|feil
 const NESTE3 = linjer(`Himmelen ble mørk. / *Det rumlet langt borte. / Vi tok sakene våre og løp mot hytta.|Det blir tordenvær|Det blir sol|Det blir jul
 Kaka sto i ovnen. / Klokka ringte og ringte. / *Men Ida satt med musikk på ørene.|Kaka blir brent|Kaka blir spist av Ida|Kaka blir rå
-*Ballen trillet sakte mot kanten av bakken. / Nedenfor lå elva. / Leo så en annen vei.|Ballen havner i elva|Ballen sprekker|Leo scorer mål
+*Ballen trillet ned bakken mot elva. / Leo så en annen vei. / Han lette etter jakka si.|Ballen havner i elva|Ballen sprekker|Leo scorer mål
 Sjakkbrettet var stilt opp. / *Katten hoppet opp på bordet. / Den strakte seg.|Brikkene faller ned|Katten vinner|Bordet knekker
 Mor hadde gjemt gaven i skapet. / *Døra sto litt på gløtt. / Isak kom inn for å hente jakka si.|Isak ser gaven|Mor glemmer bursdagen|Skapet er tomt
 *Isen på vannet var tynn og full av sprekker. / «Vent!» ropte farfar. / Hunden stoppet og snudde.|De går en annen vei|De går på skøyter|De bader
@@ -208,7 +208,7 @@ Emma satte seg bakerst i bussen. / Hun var så trøtt etter turen. / *Øynene fa
 Alle hadde fått hver sin replikk. / *Yusuf hadde ikke fått øvd på sin. / Nå gikk teppet opp.|Yusuf husker ikke hva han skal si|Yusuf synger falskt|Alle går hjem
 *Steinen under foten til Mari vippet. / Hun hadde sekken full av egg. / Bekken var ikke dyp, men den var våt.|Mari sklir uti|Mari finner gull|Mari går på vannet
 Trollet telte: «Tre, to, én …» / *Reven hadde byttet ut gullet i sekken med stein. / Nå åpnet trollet sekken.|Trollet blir lurt og sint|Trollet blir rikt|Reven får straff med en gang
-«Bare én til», sa Oskar og tok den ellevte bollen. / *Magen laget en rar lyd. / Men det var jo så godt.|Oskar får vondt i magen|Oskar blir sulten|Oskar baker flere boller
+«Bare én til», sa Oskar. / *Han hadde alt spist ti boller, og magen laget en rar lyd. / Men det var jo så godt.|Oskar får vondt i magen|Oskar blir sulten|Oskar baker flere boller
 *Den lille fuglen hadde øvd på å slå med vingene hele uka. / Nå satt den helt ytterst på kanten av reiret. / Mora ropte på den fra greina ved siden av.|Den flyr for første gang|Den legger et egg|Den sovner i reiret
 De gikk og gikk. / *Etter en time så Lise de samme tre steinene en gang til. / «Har ikke vi vært her før?» spurte hun.|De skjønner at de går i ring|De er snart hjemme|De bygger et hus av steinene
 Bilen hostet to ganger. / *Den lille nåla pekte helt ned på null. / Det var langt til nærmeste tettsted.|Bilen stopper|Bilen kjører fortere|Bilen blir vasket
@@ -277,7 +277,7 @@ Den tredje dagen kom kona med en liten, grå stein. «Hva skal jeg med den?» ro
 
 Prinsessen bet tennene sammen. Hun ble rød, og hun ble hvit. «T … takk», sa hun til slutt.
 
-Da sprakk steinen, og ut hoppet en bitte liten drage som passet akkurat i hånda. Den ble hos prinsessen hele livet. Og hvert ord den kunne, var takk.
+Da sprakk steinen, og ut hoppet en bitte liten drage som passet akkurat i hånda. Den ble hos prinsessen hele livet. Og det eneste ordet den kunne, var «takk».
 V: Hva fikk prinsessen den tredje dagen? | en stein | et brød | et teppe // Først brød, så teppe og til slutt steinen.
 V: Hvorfor var det vanskelig å si takk? | Hun var ikke vant til det | Hun kunne ikke snakke | Hun hadde vondt i tennene // Hun «sa aldri takk». Det første ordet var det verste! // Hva står det om prinsessen i den første setningen?
 V: Hva var det i steinen? | en liten drage | en ring | ingenting // Steinen sprakk, og ut hoppet en liten drage.
@@ -319,7 +319,7 @@ R: Hva hadde mannen? Sett det i rekkefølge. | ei ku | en gris | ei høne | ei f
 V: Hvorfor turte ikke mannen å svare kona? | Han hadde gjort et dårlig bytte | Han hadde mistet stemmen | Han var sint på henne // Ei ku er verdt mye mer enn ei fløyte. // Er ei fløyte verdt like mye som ei ku?
 V: Hva fikk han til slutt? | ei ku | en gris | mange penger // Folk ga ham ei ku for at han skulle spille.
 V: Hva synes du passer best som overskrift på siste del? | Det gikk bra likevel | Mannen blir fattig | Kona reiser // Det så ut som et dårlig bytte, men fløyta ga dem alt de trengte. // Hvordan ender det?
-V: Hvor mange ganger byttet mannen? | tre | to | fire // Ku → gris → høne → fløyte. Tre bytter! // Tell pilene: ku → gris → høne → fløyte.
+V: Hvor mange ganger byttet mannen? | tre | to | fire // Ku → gris → høne → fløyte. Tre bytter! // Tell hver gang han gir fra seg noe og får noe annet.
 ## De tre dørene | 🚪 | 3
 Det var en gang en gutt som het Aslak. Han skulle hente vann, men brønnen var tørr. På bunnen var det tre dører.
 
@@ -470,7 +470,7 @@ V: Hva fikk lillebror på kroken? | en støvel | en torsk | ingenting // «Lille
 V: Hvordan har Tobias det på turen? | Han har det gøy | Han vil hjem | Han er syk // Han forteller om fisken og den morsomme regelen, og han vil fortelle mer. // Klager Tobias, eller forteller han om noe morsomt?
 V: Hva sammenligner han fjellene med? | tenner | armer | støvler // Bratte og spisse, akkurat som tenner.
 V: Hvorfor har de laget regelen om å klage? | Fordi været er dårlig og de vil ha det hyggelig | Fordi det er forbudt å snakke | Fordi klokka er ødelagt // Regelen er litt på tull, men den hjelper på humøret. // Hvordan blir stemningen hvis alle klager hele dagen?
-## Klasselisten | 💬 | 2.5
+## Klassechatten | 💬 | 2.5
 **Vilde:** Noen som har lyst til å gå på ski etter skolen?
 **Amir:** Jaaa! Men jeg har ikke ski.
 **Vilde:** Broren min har et par du kan låne. Hvilken størrelse bruker du i sko?
@@ -501,7 +501,7 @@ V: Hvorfor skriver han at tanna ikke hadde hull? | For å vise at det var en god
 V: Hvorfor forteller han om Pus til slutt? | Så tannfeen ikke skal bli redd | Så tannfeen kan mate henne | Fordi Pus har mistet en tann // «Hun er snill.» En katt kan jo være skummel for en liten fe! // Hvordan er det å møte en katt hvis man er veldig liten?
 V: Hva betyr PS? | Noe man kommer på etter at brevet er ferdig | Navnet på katten | På skolen // PS står etter hilsenen og er en liten tilføyelse.
 M: Trykk på setningen der Iver **spør om en tjeneste**. | Jeg har dessverre ingen tann til deg i dag. | Den hadde ingen hull! | *Men kan du i så fall skrive et svar? | Hun er snill. // En tjeneste er noe du ber noen om å gjøre for deg.
-## Lånte en skøyte | ⛸️ | 3.5
+## Feil skøyter | ⛸️ | 3.5
 Til den som eier de svarte skøytene i garderoben
 
 Jeg heter Selma og går i 3B. I dag tok jeg feil av skøytene dine og mine. De er helt like! Jeg merket det først da jeg kom hjem, for da passet de plutselig ikke. Tærne mine er fortsatt litt sure på meg.
@@ -568,7 +568,7 @@ Hvor møtes vi?|Ved flaggstanga klokka fire.|Ja, gjerne!|Jeg heter Emil.
 Jeg mistet kosekaninen min på bussen.|Å nei! Skal vi ringe til busselskapet?|Bussen er blå.|Så bra! Ha det gøy!
 Takk for sist! Det var kjempegøy.|Ja, vi må gjøre det igjen snart!|Hvem er du sint på?|Det var synd.
 Kan jeg låne sykkelen din i morgen?|Ja, men husk å låse den.|Sykkel har to hjul.|Klokka er halv åtte.
-Du glemte lua di her.|Tusen takk! Jeg henter den på skolen.|Jeg liker suppe.|Nei takk, jeg er mett.
+Du glemte lua di her.|Tusen takk! Jeg henter den i morgen.|Jeg liker suppe.|Nei takk, jeg er mett.
 Jeg vant konkurransen!|Gratulerer! Så flink du er!|God bedring.|Ha en trist dag.
 Beklager at jeg var sur i går.|Det går fint. Takk for at du sier det.|I går var det tirsdag.|Kan du kjøpe brød?
 Når begynner filmen?|Klokka seks. Vær der litt før.|Den handler om en hest.|Med tog.
@@ -581,7 +581,7 @@ ferdighet({
     { t: "Lapper, meldinger og brev er små tekster mellom **folk**. Spør alltid: Hvem skriver? Til hvem? Hva vil de?", f: em("✉️") },
     { t: "Øverst står det hvem brevet er **til**. Nederst står det hvem det er **fra**.", f: side([["Hei, farfar!"], "Jeg fikk en torsk som var", "lengre enn armen min!", ["Klem fra Tobias"]], { d: .6 }) },
     { t: "Et godt svar **passer** til spørsmålet. Spør noen «hvor?», må svaret være et sted.", f: F.chat([["Ali", "Hvor møtes vi?"], ["Lea", "Ved flaggstanga klokka fire."]], { d: .2, tempo: .9 }) },
-    { t: "Til venner skriver vi slik vi snakker. Til noen vi ikke kjenner, skriver vi mer **høflig**.", f: F.tabell([["Til en venn", "Til rektor"], ["Heisann!", "Til rektor"], ["Klem fra Lea", "Med vennlig hilsen Lea"]]) },
+    { t: "Til venner skriver vi slik vi snakker. Til noen vi ikke kjenner, skriver vi mer **høflig**.", f: F.tabell([["Til en venn", "Til rektor"], ["Heisann!", "Kjære rektor"], ["Klem fra Lea", "Med vennlig hilsen Lea"]]) },
     { t: "Pass på: På skjermen kan vi ikke høre stemmen. «Fint!» kan være glad eller sur. Er du i tvil, så **spør**.", f: F.chat([["Ali", "Jeg kommer litt sent."], ["Lea", "Fint."], ["Ali", "Er du sur?"], ["Lea", "Nei da! 😀"]], { d: .2, tempo: .8 }) }
   ],
   oppgave(n, r) {
@@ -589,7 +589,7 @@ ferdighet({
       const k = r.av(n < 3 ? [0, 0, 1] : [0, 1, 2]);
       if (k === 0) { const [q, s, a, b] = r.av(SVAR3), hv = r.trekk(["Ida", "Omar", "Tuva", "Jonas", "Noor"], 2); return { type: "valg", sp: "Hvilket svar passer til meldingen?", fig: F.chat([[hv[0], q], [hv[1], "…"]]), svar: s, feil: [a, b], hint: "Hva er det den andre vil vite eller trenger?", losning: `«${q}» – «${s}»` }; }
       if (k === 1) { const l = r.trekk(SVAR3, 3); return { type: "par", sp: "Hvilket svar hører til hvilken melding?", par: l.map(x => [x[0], x[1]]), hint: "Se på det første ordet: **hvor**, **når** eller **kan**?", losning: l.map(x => `«${x[0]}» – «${x[1]}»`).join("\n") }; }
-      const a = r.trekk(HILS3[0], 3), b = r.trekk(HILS3[1], 3); return { type: "sorter", sp: "Hvem ville du skrevet dette til?", kurver: ["en du er glad i", "noen du ikke kjenner"], ting: [...a.map(x => [x, 0]), ...b.map(x => [x, 1])], hint: "Hva ville du aldri skrevet til kommunen?", losning: `Til en du er glad i: ${a.join(" · ")} Til noen du ikke kjenner: ${b.join(" · ")}` };
+      const a = r.trekk(HILS3[0], 3), b = r.trekk(HILS3[1], 3); return { type: "sorter", sp: "Hvem ville du skrevet dette til?", kurver: ["venner og familie", "noen du ikke kjenner"], ting: [...a.map(x => [x, 0]), ...b.map(x => [x, 1])], hint: "Hva ville du aldri skrevet til kommunen?", losning: `Til venner og familie: ${a.join(" · ")}\nTil noen du ikke kjenner: ${b.join(" · ")}` };
     }
     return lesG(MELD3, n, r);
   }
@@ -609,9 +609,9 @@ const IRONI3 = [
   ["«Rommet mitt er alltid ryddig», sier Per.", [["🧒", 60, 120, 60], ["🧦", 130, 160], ["👕", 180, 120], ["🧸", 230, 165], ["📚", 270, 110], ["🍌", 160, 80, 30], ["🧦", 100, 60, 30]], "Hva forteller bildet?", "At rommet er rotete", "At Per har rett", "At Per sover", "Klær, bøker og et bananskall ligger overalt."],
   ["«Jeg er ikke redd for hunder!»", [["🧒", 62, 60, 50], ["🌳", 70, 150, 110], ["🐕", 220, 160, 46]], "Hvordan har barnet det egentlig?", "Redd", "Modig", "Søvnig", "Barnet sitter oppe i treet, og hunden står på bakken."],
   ["Bestemor sa at hun bare skulle ha et lite stykke kake.", [["👵", 80, 140, 70], ["🍽️", 180, 160, 50], ["🎂", 250, 150, 70]], "Hva er morsomt?", "Kaka hun har foran seg, er kjempestor", "Bestemor er på jobb", "Det er ingen kake", "Teksten sier «et lite stykke», men bildet viser hele kaka."],
-  ["Katten hadde ingenting med den ødelagte vasen å gjøre.", [["🐈", 90, 150, 60], ["🏺", 220, 165, 40], ["🐾", 140, 170, 26], ["🐾", 175, 172, 26]], "Hva tror du når du ser bildet?", "At katten veltet vasen", "At vasen er ny", "At katten har sovet hele dagen", "Det er poter helt bort til vasen."],
+  ["Katten hadde ingenting med den ødelagte vasen å gjøre.", [["🐈", 90, 150, 60], ["🏺", 220, 165, 40], ["🐾", 140, 170, 26], ["🐾", 175, 172, 26]], "Hva tror du når du ser bildet?", "At katten veltet vasen", "At vasen er ny", "At katten har sovet hele dagen", "Det er potespor helt bort til vasen."],
   ["«For en rolig tur på sjøen!» skrev far på kortet.", [["🌊", 60, 160, 60], ["⛵", 160, 120, 80], ["🌊", 260, 160, 60], ["⛈️", 160, 48, 46]], "Hva viser bildet?", "At det var storm", "At sjøen var blank", "At de var på fjellet", "Det er store bølger og tordenvær."],
-  ["Leo løp så fort at ingen kunne ta ham igjen.", [["🏃", 80, 150, 60], ["🐢", 180, 160, 40], ["🐇", 260, 150, 44]], "Hvem er rett bak Leo på bildet?", "En skilpadde", "En hund", "Ingen", "Skilpadda er ikke så lett å skryte av å løpe fra!"],
+  ["Leo løp så fort at ingen kunne ta ham igjen.", [["🏃", 80, 150, 60], ["🐢", 180, 160, 40], ["🐇", 260, 150, 44]], "Hvem er rett bak Leo på bildet?", "En skilpadde", "En hund", "Ingen", "Det er ikke så mye å skryte av å løpe fra en skilpadde!"],
   ["Nå hadde de pakket bare det aller viktigste.", [["🚗", 160, 160, 60], ["🛋️", 150, 110, 40], ["🎹", 190, 108, 34], ["🧸", 172, 78, 30], ["🚲", 130, 78, 34]], "Hva forteller bildet?", "At de har pakket altfor mye", "At bilen er tom", "At de har glemt alt", "På taket er det sofa, piano, sykkel og bamse!"],
   ["Valpen var veldig lei seg for det den hadde gjort.", [["🐶", 100, 150, 66], ["👟", 190, 165, 36], ["🦴", 235, 165, 30], ["🎉", 60, 70, 36]], "Er valpen lei seg på bildet?", "Nei, den ser ganske fornøyd ut", "Ja, den gråter", "Den er ikke på bildet", "Valpen har en sko å tygge på og ser blid ut."],
   ["«Det var helt mørkt, og jeg så ingenting», fortalte hun.", [["🌕", 250, 60, 50], ["👧", 80, 150, 54], ["🔦", 125, 150, 34], ["🦉", 200, 90, 34], ["🌲", 270, 160, 60]], "Hva på bildet passer **ikke** med det hun sier?", "Månen og lommelykta lyser", "Det er et tre der", "Hun er ute", "Med fullmåne og lommelykt er det ikke helt mørkt."],
@@ -623,9 +623,9 @@ const BTEKST3 = [
   [[["👧", 100, 150, 60], ["🥇", 140, 165, 34], ["⛷️", 230, 140, 56]], "Hana er stolt av sitt første skigull.", "Ei jente og en medalje.", "Hana tapte svømmekonkurransen."],
   [[["🚒", 110, 160, 76], ["🐈", 235, 90, 36], ["🌳", 240, 160, 90]], "Brannvesenet rykket ut for å redde en katt.", "En bil og et tre.", "Brannvesenet slukket en stor brann."],
   [[["🏖️", 90, 150, 80], ["🌧️", 230, 60, 50], ["☂️", 210, 160, 46]], "Badegjestene måtte finne fram paraplyene.", "En strand.", "Det var en solrik dag på stranda."],
-  [[["🐧", 70, 160, 44], ["🐧", 120, 160, 44], ["🐧", 170, 160, 44], ["🐟", 250, 160, 34]], "Klokka tolv står pingvinene i kø for å få fisk.", "Tre dyr.", "Pingvinene sover hele dagen."],
+  [[["🐧", 70, 160, 44], ["🐧", 120, 160, 44], ["🐧", 170, 160, 44], ["🐟", 250, 160, 34]], "Klokka tolv står pingvinene i kø for å få fisk.", "Noen pingviner.", "Pingvinene sover hele dagen."],
   [[["👴", 90, 150, 60], ["🍅", 170, 165, 60], ["📏", 230, 150, 40]], "Tor måler tomaten som kan bli årets største.", "En mann og en tomat.", "Tor spiser en vanlig, liten tomat."],
-  [[["🌉", 160, 130, 110], ["👷", 80, 165, 40], ["👷", 240, 165, 40]], "Den nye broen blir ferdig til sommeren.", "En bro.", "Den gamle broen er revet."],
+  [[["🌉", 160, 130, 110], ["👷", 80, 165, 40], ["👷", 240, 165, 40]], "Den nye broen blir ferdig til sommeren.", "En bro.", "Ingen jobber på broen i dag."],
   [[["🧒", 90, 150, 56], ["🥁", 170, 165, 50], ["🙉", 250, 150, 56]], "Emil øver hver dag, og naboen hører det godt.", "Et barn med tromme.", "Emil spiller fiolin i en stille kirke."],
   [[["🚲", 100, 160, 60], ["🌉", 230, 130, 70], ["🧑", 170, 160, 50]], "Leon syklet over broen for første gang i går.", "En sykkel.", "Leon tok bussen over broen."],
   [[["🐄", 80, 160, 60], ["🚌", 210, 160, 76]], "Bussen måtte vente i en halv time på kua Dagros.", "Ei ku og en buss.", "Kua Dagros sto trygt inne i fjøset."],
@@ -671,7 +671,7 @@ Hesten Stjerne|Moen, Ida|fortelling|120|ei jente og hesten hennes
 Vulkaner og jordskjelv|Nes, Omar|fakta|64|når jorda rister
 Den usynlige gutten|Olsen, Ruth|fortelling|144|en gutt som blir borte når han er redd
 Bak med barna|Pham, Linh|kokebok|50|boller, brød og kaker
-Spor i snøen|Ruud, Leif|krim|80|hvem har tatt pulken?
+Hvem stjal pulken?|Ruud, Leif|krim|80|to søsken og en pulk som er borte
 Bier, humler og veps|Strand, Eva|fakta|36|insekter som stikker
 Tegn med tall|Tveit, Bo|lær deg noe|28|tegn dyr av tallene 1 til 9`).map(x => ({ t: x[0], f: x[1], s: x[2], p: +x[3], o: x[4] }));
 const VIL3 = { fakta: "vil lære noe som er sant", fortelling: "vil lese en fortelling", krim: "vil løse et mysterium", tegneserie: "liker best tegneserier", dikt: "liker rim og rytme", vitser: "vil ha noe å le av", kokebok: "vil bake" };
@@ -758,7 +758,7 @@ Vi har [ikkje|ikke|ikkj] sett katten i dag.
 Han går på [skulen|skolen|skålen].
 Det er [berre|bare|bærre] to dagar til ferie.
 [Dei|De|Di] kjem frå Bergen.
-Eg vil ha eit glas [mjølk|melk|mjelk].
+Eg vil ha eit glas [mjølk|melk|mølk].
 Når kjem du [heim|hjem|heime]?
 [Kven|Hvem|Kva] er den nye læraren?
 Det er [mykje|mye|mykke] vatn i elva.
@@ -819,7 +819,7 @@ Dei såg lenge på kvarandre. Begge var svoltne.
 Då sola gjekk ned, var korga full og bjørnemagen òg. Sidan har dei plukka saman kvart år.
 V: Hva vil begge to ha? | bringebær | fisk | honning // «Ein bjørn og ei jente ville plukke bringebær på same staden.»
 V: Hva betyr **svoltne**? | sultne | sinte | svette // De vil ha bær, og magen til bjørnen blir full til slutt. // Hvorfor vil de ha bær?
-S: Hvem kan hva? | bjørnen: nå de øverste bærene | jenta: komme inn mellom tornene; bære kurven // Bjørnen er høy, og jenta er liten og smidig. // Hvem er høyest?
+S: Hvem kan hva? | bjørnen: brumme; nå de øverste bærene | jenta: komme inn mellom tornene // Bjørnen er høy, og jenta er liten og smidig. // Hvem er høyest?
 V: Hvorfor gikk det bra? | De samarbeidet | Bjørnen gikk sin vei | Jenta fant andre bær // Hver av dem kunne noe den andre ikke kunne. // Hva skjedde i stedet for krangel?
 V: Hva betyr **saman**? | sammen | samme | sann // «Sidan har dei plukka **saman** kvart år.»
 ## Kvifor er sjøen salt? | 🌊 | 4
@@ -864,7 +864,7 @@ ferdighet({
     if (r.sjanse([.25, .3, .4, .45, .5][n - 1])) return lesG(NNTEKST3, n, r, { b: .5 });
     const k = r.av([[0, 0, 1], [0, 1, 1], [1, 1, 2, 3], [1, 2, 2, 3], [1, 2, 3, 3]][n - 1]), l = vindu(NNORD3, n, .55);
     if (k === 0) { const v = r.trekk(l, n < 2 ? 3 : 4); return { type: "par", sp: "Hvilke ord betyr det samme? Bokmål til venstre, nynorsk til høyre.", par: v, hint: "Si ordene høyt. De høres ofte litt like ut.", losning: v.map(x => `${x[0]} = **${x[1]}**`).join(" · ") }; }
-    if (k === 2) { const t = r.av(NNFYLL3), [a] = /\[([^|]+)/.exec(t).slice(1); return { type: "fyll", sp: "Skriv det på **nynorsk**. Hvilket ord passer?", tekst: t, hint: "Ett av ordene er bokmål, og ett finnes ikke.", losning: `På nynorsk: *${t.replace(/\[([^|]+)\|[^\]]+\]/, "**$1**")}*` }; }
+    if (k === 2) { const t = r.av(NNFYLL3), [a] = /\[([^|]+)/.exec(t).slice(1); return { type: "fyll", sp: "Skriv det på **nynorsk**. Hvilket ord passer?", tekst: t, hint: "Ett av ordene er bokmål, og ett passer ikke i setningen.", losning: `På nynorsk: *${t.replace(/\[([^|]+)\|[^\]]+\]/, "**$1**")}*` }; }
     if (k === 3) { const [b, nn] = r.av(l); return r.sjanse(.5) ? { type: "tekst", sp: `Hva heter **${nn}** på bokmål?`, svar: b, haand: false, hint: "Si ordet høyt, og bruk det i en setning.", losning: `**${stor1(nn)}** på nynorsk er **${b}** på bokmål.` } : { type: "valg", sp: `Hva heter **${b}** på nynorsk?`, svar: nn, feil: andre(r, NNORD3, 3, x => x[0] === b).map(x => x[1]), hint: "Hvilket ord ligner mest?", losning: `**${stor1(b)}** på bokmål er **${nn}** på nynorsk.` }; }
     const [a, s, x, y] = r.av(vindu(NNSET3, n, .6)); return { type: "valg", sp: "Dette er nynorsk. Hva betyr setningen?", fig: storT(a, 26), svar: s, feil: [x, y], hint: "Finn ordene du kjenner igjen først.", losning: `*${a}* = *${s}*` };
   }

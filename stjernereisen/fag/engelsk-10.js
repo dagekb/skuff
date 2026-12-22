@@ -287,9 +287,9 @@ portray | å framstille | The film [portrays|betrays|ports] the king as a lonely
 convincing | overbevisende | His argument was so [convincing|confusing|conflicting] that we all changed our minds. | making you believe that something is true
 context | sammenheng | You must read the quote in its [context|contest|content] to understand it. | the situation or text around something
 illustrate | å vise med eksempler, illustrere | Let me [illustrate|irritate|imitate] the point with a story. | to make something clear with an example`,
-`Verbs for writing about texts | claim, suggest, portray, illustrate
+`Verbs for writing about texts | highlight, suggest, portray, illustrate
 Numbers and research | survey, average, majority, results
-For or against | advantage, disadvantage, argument, convincing
+For or against | advantage, disadvantage, benefit, drawback
 Parts of a text | paragraph, excerpt, title, introduction`, [B.fyll(kEks), B.velg(kEks), kEksP.par(4), kEksP.b, B.finn(kEks)]);
 
 const kFam = bank(`Her [decision|decide|decisive] surprised everyone. | noun | (decide)
@@ -308,7 +308,7 @@ What is the [height|high|highness] of the tower? | noun | (high)
 Regular exercise will [strengthen|strong|strength] your heart. | verb | (strong)
 Her handwriting is [illegible|unlegible|legible], so nobody can read the note. | neg | (legible) = not legible
 There was no [explanation|explain|explaination] for the strange light. | noun | (explain)
-I found his behaviour totally [unacceptable|acceptable|accept], and I told him so. | neg | (accept)
+I found his behaviour totally [unacceptable|acceptable|accept], and I was furious with him. | neg | (accept)
 The [growth|grow|grown] of the city has been enormous. | noun | (grow)
 He was accused of [dishonesty|honest|dishonest]. | noun | (honest) = being dishonest
 Please check the [pronunciation|pronounciation|pronounce] of the word. | noun | (pronounce)
@@ -470,16 +470,16 @@ const kTone = spm(`? What is the tone? "Oh, great. Another Monday." | sarcastic 
 ? What is the tone? "We regret to inform you that your application has not been successful." | formal | playful | angry | excited || =<Regret to inform> is typical of official letters.
 ? What is the tone? "I still have his old jacket. It doesn't smell of him any more." | sad | humorous | proud | threatening || =A small, simple detail expresses loss.
 ? What is the tone? "If you touch my bike again, you'll be sorry." | threatening | caring | bored | apologetic || =<You'll be sorry> is a warning about revenge.
-? What is the tone? "Well, I suppose it could be worse. The roof is still there." | dry and humorous | furious | romantic | official || =Understatement: something terrible is described mildly.
+? What is the tone? "Well, I suppose it could be worse. The roof is still there." | dry and humorous | furious | romantic | official and very serious || =Understatement: something terrible is described mildly.
 ? What is the tone? "Remember when summers lasted forever and ice cream fixed everything?" | nostalgic | critical | nervous | cold || =<Nostalgic> = longing for the past.
 ? What is the tone? "The so-called expert has never even visited the island." | critical | admiring | neutral | grateful || =<So-called> shows that the writer doesn't believe that the person is an expert.
 ? What is the tone? "Come on, you've done harder things than this!" | encouraging | mocking | formal | hopeless || =The speaker wants to give somebody courage.
 ? Which headline is neutral? | 300 people demonstrate against new road | Angry mob blocks city centre | Brave heroes fight for our trees | Troublemakers ruin traffic again || =Numbers and neutral verbs. The others judge the people.
 ? Which headline makes the reader feel sorry for the workers? | Families left without income as factory shuts | Factory closes on Friday | Company saves millions by closing plant | Plant to be moved abroad || =<Families left without income> puts people in focus.
-? "The government *admitted* that prices had risen." What does "admitted" suggest? | that they would rather not have said it | that they were proud | that they were guessing | that they were joking || =<Said> is neutral. <Admitted> suggests that they had something to hide.
+? "The government *admitted* that prices had risen." What does "admitted" suggest? | that they would rather not have said it | that they were joking | that they were guessing | that they were very proud of the numbers || =<Said> is neutral. <Admitted> suggests that they had something to hide.
 ? "She *claims* that she was at home." What does the writer show? | doubt | full trust | joy | respect || =<Claims> says: this has not been proved.
 ? Which verb is most neutral when you report what somebody has said? | said | bragged | whined | confessed || =The others tell the reader what to think of the person.
-? "Only 12 people came" or "As many as 12 people came". What is the difference? | the writer's opinion of the number | the number of people | the tense | nothing at all || ="Only" makes the number seem small, and "as many as" makes it seem large.
+? "Only 12 people came" or "As many as 12 people came". What is the difference? | the writer's opinion of the number | the number of people | the tense | how many people really came to the event || ="Only" makes the number seem small, and "as many as" makes it seem large.
 F Which words show the writer's opinion? | "sadly" ; "so-called" ; "finally" | "on Tuesday" ; "12 per cent" || =Small words can colour a whole text.
 F Which expressions make a criticism softer? | "a little" ; "perhaps" ; "I'm not sure that …" | "obviously" ; "as usual" || =<Obviously> and <as usual> make it harsher.
 R Put the sentences in order from kind to harsh. | Perhaps we could try a different opening. / The opening could be better. / The opening doesn't work. / The opening is a disaster. || =The first uses <perhaps> and <we>, and the last one judges without helping.
@@ -508,7 +508,7 @@ This time tomorrow, I [will be sitting|will sit|sit] on a plane. | fc | (sit) = 
 How long [have you known|do you know|are you knowing] each other? | pp
 By the time we arrived, the film [had started|has started|starts]. | pq | (start) = had already started
 I [have been waiting|am waiting|wait] for an hour. Where are you? | ppc | (wait) = have waited
-The shop [closes|has closed|is closed] at six every day. | pr | (close)
+The shop [closes|has closed|close] at six every day. | pr | (close)
 The ground is wet. It [has been raining|rains|is rain]. | ppc | (rain) = 's been raining / has rained / rained / was raining
 She [was reading|has read|reads] when somebody knocked on the door. | pc | (read)
 When I was little, we [used to live|use to live|are used to live] on a farm. | used | = lived

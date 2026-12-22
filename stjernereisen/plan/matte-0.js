@@ -21,9 +21,10 @@ plan("matte", 0, {
     ["Regne med tallene fra 11 til 20", 1],
     ["Bruke likhetstegnet i regnestykker", 1],
     ["Lese hele og halve timer på klokka", 1],
+    ["Telle med to, fem og ti om gangen", 1],
     ["Måle med linjal i centimeter", 2],
-    ["Telle med to, fem og ti om gangen", 2],
-    ["Gange og dele", 3],
+    ["Dele i like grupper", 2],
+    ["Gangetabellen", 3],
     ["Brøk", 3]
   ],
   kap: [

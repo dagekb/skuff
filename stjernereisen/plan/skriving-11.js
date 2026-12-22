@@ -13,16 +13,18 @@ plan("skriving", 11, {
     "Finne subjekt, verbal, objekt, predikativ og adverbial i en setning",
     "Forklare hvordan korte og lange setninger endrer stilen",
     "Binde setninger sammen, så leseren ser sammenhengen",
-    "Rette de vanligste feilene i dine egne tekster",
+    "Rette skrivefeil og sette komma riktig i dine egne tekster",
     "Skrive en hel tekst på nynorsk, med riktige verb, substantiv og pronomen",
+    "Sammenligne norsk med andre språk, og vise hvordan språk påvirker hverandre",
     "Bruke en tilbakemelding til å gjøre teksten bedre",
     "Skrive kreativt, og tolke en novelle med belegg fra teksten"
   ],
   ikke: [
     ["Litterær artikkel og sammenligning av eldre og nyere tekster", 12],
     ["Å skrive om norrøne tekster og tekster fra 1500 til 1850", 12],
+    ["Å gjøre rede for den retoriske situasjonen en tekst er blitt til i", 12],
     ["Kortsvar til en eksamenstekst", 13],
-    ["Essay, der du tenker høyt og prøver ut ideer", 13],
+    ["Større essay, der du tenker høyt og prøver ut ideer", 13],
     ["Å bruke litteraturforskning i en tolkning", 13],
     ["Hele formverket på hovedmål og sidemål, slik det kreves til eksamen", 13]
   ],

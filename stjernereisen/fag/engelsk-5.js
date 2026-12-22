@@ -37,7 +37,7 @@ const SO = (sp, kurver, ting, losning, mer) => ({ type: "sorter", sp, kurver, ti
 const hor = (s, tekst) => ({ lyd: `<${s}>`, lydtekst: tekst || `<${s}>` });                     // «Hør»-knapp, og teksten for enheter uten stemme
 
 /* ---------- Setningsbank ----------  «She [plays|play] chess.|s3»: første i klammen er riktig. Så kommer koden, norsk (kan sløyfes) og andre riktige ord med / mellom. regler[kode] = forklaringen, hint = hjelp som ikke røper svaret */
-const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => s.replace(/\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
+const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), feilene = s => { const m = /\[([^\]]+)\]/.exec(s); return m[1].split("|").slice(1); }, medFeil = (s, f) => f === "–" ? s.replace(/\[[^\]]+\] ?/, "") : s.replace(f[0] === "'" ? / ?\[[^\]]+\]/ : /\[[^\]]+\]/, f), rett1 = s => /\[([^|\]]+)/.exec(s)[1];
 const bank = (tekst, regler, hint) => R(tekst).map(([s, k, no, og]) => { if (!regler[k]) throw new Error("Mangler regel " + k + " for: " + s); return { s, no, og: og ? og.split("/") : [], regel: regler[k], hint: hint || "Les hele setningen. Se etter ordene som bestemmer formen." }; });
 // Feil som bare kan rettes på én måte: ikke «She liking pizza» (She is liking) eller «Are they play» (Are they playing)
 const rettbare = x => { const b = rett1(x.s), l = feilene(x.s), g = l.filter(f => !(/ing$/.test(f) && !/ing/.test(b)) && !(/^(am|is|are|am not|isn't|aren't)$/i.test(f) && /^do(es)?(n't)?$/i.test(b))); return g.length ? g : l; };
@@ -58,7 +58,7 @@ const byggSetn = (l, sp) => (r, n) => { const x = r.av(vindu(l, n)); return { ty
 /* ---------- Gloser ----------  «engelsk/annet godtatt|norsk|Setning med [ordet|feil|feil].|forklaring på engelsk|emoji» */
 const gloser = (o, tekst, grupper = "", ekstra) => {
   const O = R(tekst).map(([a, no, s, d, b]) => ({ en: a.split("/")[0], alle: a.split("/"), no, s, d, b })), G = R(grupper).map(([navn, ...o]) => ({ navn, o: o.join(",").split(",").map(x => x.trim()).filter(Boolean) }));
-  const ovs = x => `<${x.en}> betyr **${x.no}**.`, sv = x => [{ t: ovs(x) }, { t: `<${hel(x.s)}>` }], hintB = x => `Ordet begynner på **${x.en[0]}**${/ /.test(x.en) ? ` og er ${tallord(x.en.split(" ").length)} ord` : ` og har ${x.en.length} bokstaver`}.`;
+  const ovs = x => `<${x.en}> betyr **${x.no}**.`, sv = x => [{ t: ovs(x) }, { t: `<${hel(x.s)}>` }], hintB = x => `Ordet begynner på **${x.en[0]}**${/ /.test(x.en) ? ` og er ${tallord(x.en.split(" ").length)} ord` : ` og har ${x.en.length} bokstaver`}.`, hintS = x => { const b = rett1(x.s); return hintB(b.toLowerCase() === x.en.toLowerCase() ? x : { en: b }); };
   const godtaOrd = x => { const v = x.alle.flatMap(w => [w, ...(/^å /.test(x.no) ? ["to " + w] : ["a " + w, "an " + w, "the " + w])]); return godta(v); };
   const f = {
     norsk: (r, n) => { const x = r.av(vindu(O, n)); return V(`Hva betyr <${x.en}>?`, x.no, andre(r, vindu(O, n).map(y => y.no), x.no), sv(x), { hint: `Se om setningen hjelper: <${hel(x.s)}>` }); },
@@ -71,7 +71,7 @@ const gloser = (o, tekst, grupper = "", ekstra) => {
     setninger: k => (r, n) => { const l = r.trekk(vindu(O, n), k); return FY("Fyll ut alle hullene.", l.map(x => x.s).join("\n"), l.map(x => ({ t: `<${hel(x.s)}> (${x.no})` }))); },
     forklaring: (r, n) => { const x = r.av(vindu(O, n)); return V(`Hvilket ord passer til forklaringen?\n\n<${x.d}>`, x.en, andre(r, vindu(O, n).map(y => y.en), x.en), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: "Finn de viktigste ordene i forklaringen først." }); },
     skriv: (r, n) => { const x = r.av(vindu(O, n)); return TE(`Skriv på engelsk: **${x.no}**`, godtaOrd(x), sv(x), { ...EN, hint: hintB(x) }); },
-    skrivSetn: (r, n) => { const x = r.av(vindu(O, n)); return TE(`Skriv ordet som mangler${n < 5 ? ` (${x.no})` : ""}.\n\n<${medFeil(x.s, "____")}>${n < 5 ? "" : `\n${hintB(x)}`}`, [rett1(x.s), ...x.alle.slice(1).filter(() => rett1(x.s) === x.en)], sv(x), { ...EN, hint: n < 5 ? hintB(x) : `Det betyr «${x.no}».` }); },
+    skrivSetn: (r, n) => { const x = r.av(vindu(O, n)); return TE(`Skriv ordet som mangler${n < 5 ? ` (${x.no})` : ""}.\n\n<${medFeil(x.s, "____")}>${n < 5 ? "" : `\n${hintS(x)}`}`, [rett1(x.s), ...x.alle.slice(1).filter(() => rett1(x.s) === x.en)], sv(x), { ...EN, hint: n < 5 ? hintS(x) : `Det betyr «${x.no}».` }); },
     skrivDef: (r, n) => { const x = r.av(vindu(O, n)); return TE(`Hvilket ord er dette? ${hintB(x)}\n\n<${stor(x.d)}>`, godtaOrd(x), [{ t: `<${x.en}: ${x.d}>` }, { t: ovs(x) }], { ...EN, hint: `Det betyr «${x.no}».` }); },
     diktat: (r, n) => { const x = r.av(vindu(O, n)); return TE("Lytt og skriv ordet du hører.", godtaOrd(x), sv(x), { ...EN, ...hor(x.en, `Skriv på engelsk: ${x.no}`), hint: hintB(x) }); },
     sorter: (r, n) => { const g = r.trekk(G, Math.min(G.length, n > 3 ? 3 : 2)), t = r.bland(g.flatMap((q, i) => r.trekk(q.o, g.length > 2 ? 2 : 3).map(w => [w, i]))); return SO("Sorter ordene.", g.map(q => q.navn), t, g.map((q, i) => ({ t: `**${q.navn}:** <${t.filter(z => z[1] === i).map(z => z[0]).join(", ")}>` })), { ...EN, hint: "Si ordet inni deg, og tenk på hva det betyr på norsk." }); },
@@ -341,11 +341,11 @@ const MATKJOP = samtaler(`
 @ Du er på en kafé og vil ha en kopp te.
 Waiter: Hello! What would you like?
 You: …
-= I'd like a cup of tea, please. | I want tea now. | Give tea. || <I'd like …, please> er den høflige måten å bestille på.
+= I'd like a cup of tea, please. | I want a cup of tea now. | Give me one tea, fast. || <I'd like …, please> er den høflige måten å bestille på.
 @ Kelneren spør om du vil ha noe å drikke.
 Waiter: Would you like something to drink?
 You: …
-= Yes, please. A glass of water. | Yes, I drink. | Water is wet. || Når noen spør <Would you like …?>, svarer du <Yes, please> eller <No, thank you>.
+= Yes, please. A glass of water. | Yes, I drink every day. | No, I am not a drink. || Når noen spør <Would you like …?>, svarer du <Yes, please> eller <No, thank you>.
 @ Du er mett og vil ikke ha mer kake.
 Aunt: Would you like some more cake?
 You: …
@@ -984,7 +984,7 @@ const SAM5 = samtaler(`
 @ Du møter en ny gutt på leirskolen.
 Sam: Hi! I'm Sam. What's your name?
 You: …
-= Hi, Sam! I'm Noah. Nice to meet you. | I am fine, thank you. | You are Sam. || Når noen presenterer seg, sier du navnet ditt og <Nice to meet you>.
+= Hi, Sam! I'm Noah. Nice to meet you. | I'm fine, thank you. And you? | You are Sam, and it's nice. || Når noen presenterer seg, sier du navnet ditt og <Nice to meet you>.
 @ Noen spør hvordan det går.
 Mei: Hi! How are you?
 You: …
@@ -1000,7 +1000,7 @@ You: …
 @ Du dulter borti noen i gangen.
 Boy: Ouch!
 You: …
-= I'm so sorry! Are you all right? | Excuse you! | You're welcome. || <I'm sorry> sier vi når vi har gjort noe galt. <Are you all right?> viser at du bryr deg.
+= I'm so sorry! Are you all right? | Hey! Why are you standing there? | You're welcome! Are you happy? || <I'm sorry> sier vi når vi har gjort noe galt. <Are you all right?> viser at du bryr deg.
 @ Du hørte ikke hva hun sa.
 Aisha: We're meeting at the gate at ten.
 You: …
@@ -1020,15 +1020,15 @@ Woman: Yes, of course. It's just round the corner.
 @ Leo spør om du vil være med på kino.
 Leo: Do you want to come to the cinema with us tonight?
 You: …
-= I'd love to, but I have to do my homework. | No. | I love you to, homework. || Når man sier nei til en invitasjon, er det vennlig å si hvorfor: <I'd love to, but …>
+= I'd love to, but I have to do my homework. | No, I don't want to be with you. | I love you, but I have homework. || Når man sier nei til en invitasjon, er det vennlig å si hvorfor: <I'd love to, but …>
 @ Nora forteller at hun har vært syk.
 Nora: I was ill all weekend.
 You: …
-= Oh no! Are you feeling better now? | That's great! | I was at the beach. Bye. || Vis at du har hørt etter. <Are you feeling better?> passer til noen som har vært syk.
+= Oh no! Are you feeling better now? | Oh, that's great! Was it fun? | I was at the beach. Do you like swimming? || Vis at du har hørt etter. <Are you feeling better?> passer til noen som har vært syk.
 @ Priya forteller noe gøy.
 Priya: Guess what! We got a puppy yesterday!
 You: …
-= Wow, that's so exciting! What's his name? | I don't know. | We got a yesterday, too. || Vis interesse og still et spørsmål. Da går samtalen videre.
+= Wow, that's so exciting! What's his name? | Oh no, that's terrible! Are you all right? | OK. Can we talk about my cat now? || Vis interesse og still et spørsmål. Da går samtalen videre.
 @ Du møter naboen klokka to på dagen.
 You: …
 Mrs Hill: Hello, dear! Lovely weather today, isn't it?
@@ -1036,11 +1036,11 @@ Mrs Hill: Hello, dear! Lovely weather today, isn't it?
 @ Du vil låne en blyant av læreren.
 You: …
 Teacher: Yes, here you are.
-= Could I borrow a pencil, please? | Give me a pencil. | I borrow you a pencil. || <Could I …, please?> er høflig. <borrow> er å få låne av noen.
+= Could I borrow a pencil, please? | Can you borrow me a pencil? | Give me a pencil, will you? || <Could I …, please?> er høflig. <borrow> er å få låne av noen.
 @ Omar skryter av tegningen din.
 Omar: Your drawing is amazing!
 You: …
-= Thank you! I worked on it for a long time. | No, it's not. Go away. | Yes, please. || Når du får et kompliment, sier du <Thank you>. Fortell gjerne litt mer.
+= Thank you! I worked on it for a long time. | No, it's not. Don't look at it! | Yes, please. I would like a drawing. || Når du får et kompliment, sier du <Thank you>. Fortell gjerne litt mer.
 @ Dere skal si ha det på fredag.
 Ella: That was fun. See you on Monday!
 You: …
@@ -1052,23 +1052,23 @@ You: …
 @ Liam spør hva du liker.
 Liam: I'm really into basketball. What about you?
 You: …
-= I like handball. I play twice a week. | I am twelve. | You are into it. || <What about you?> betyr «hva med deg?». Svar på det samme temaet, og fortell litt mer.
+= I like handball. I play twice a week. | I am twelve years old, and you? | What about me? I don't know. || <What about you?> betyr «hva med deg?». Svar på det samme temaet, og fortell litt mer.
 @ Bestemor kommer hjem fra butikken med tunge poser.
 Grandma: These bags are so heavy.
 You: …
-= Would you like me to carry them for you? | Yes, they are. Bye! | You are heavy. || <Would you like me to …?> betyr «Vil du at jeg skal …?». Det er en høflig måte å tilby hjelp på.
+= Would you like me to carry them for you? | Why do you buy so much food? | Do you like to carry heavy bags? || <Would you like me to …?> betyr «Vil du at jeg skal …?». Det er en høflig måte å tilby hjelp på.
 @ Du skal svare på telefonen hjemme.
 Caller: Hello. Can I speak to your mum, please?
 You: …
-= Just a moment, please. I'll get her. | No, you can't speak. | She is my mum. || <Just a moment, please> betyr «et øyeblikk».
+= Just a moment, please. I'll get her. | No, you can't speak to my mum. | She is my mum. What do you want? || <Just a moment, please> betyr «et øyeblikk».
 @ Aisha er lei seg etter kampen.
 Aisha: We lost again. I played terribly.
 You: …
-= Never mind. You did your best, and that last pass was great. | Yes, you did. | I won once. || <Never mind> betyr «det gjør ikke noe». Et vennlig og ærlig ord hjelper.
+= Never mind. You did your best, and that last pass was great. | Yes, you did. You should stop playing. | I won once, and I played very well. || <Never mind> betyr «det gjør ikke noe». Et vennlig og ærlig ord hjelper.
 @ Du er uenig med Sam.
 Sam: I think cats are better than dogs.
 You: …
-= I'm not sure I agree. Dogs are so friendly! | You are wrong and stupid. | I think not so. || Man kan være uenig og høflig på samme tid: <I'm not sure I agree.>
+= I'm not sure I agree. Dogs are so friendly! | You are wrong. Don't talk to me! | I think not so. Dogs are more good. || Man kan være uenig og høflig på samme tid: <I'm not sure I agree.>
 `);
 const REK5 = samtaler2(`
 @ To elever møtes første skoledag.
@@ -2008,19 +2008,19 @@ const HVERDAG5 = samtaler(`
 @ Du er på besøk i London, og en venn tilbyr deg <tea> klokka seks om kvelden.
 Sam: Would you like to stay for tea?
 You: …
-= Yes, please! What are you having? | No, thank you. I don't drink tea. | Tea is a drink. || Mange steder i Storbritannia er <tea> også et ord for middag. Vennen spør om du vil spise der.
+= Yes, please! What are you having? | No, thank you. I don't drink tea. | Tea? Isn't it too late for a hot drink? || Mange steder i Storbritannia er <tea> også et ord for middag. Vennen spør om du vil spise der.
 @ Du skal gå over veien i Dublin sammen med Aoife.
 You: The road is clear. Let's go!
 Aoife: …
-= Wait! Look right first. The cars drive on the left here. | Wait! It's too warm. | Yes, you are a car. || I Irland kjører man på venstre side. Da kommer de nærmeste bilene fra **høyre**.
+= Wait! Look right first. The cars drive on the left here. | Wait! Look left first. The cars drive on the right here. | Yes, let's go! Cars always stop in Ireland. || I Irland kjører man på venstre side. Da kommer de nærmeste bilene fra **høyre**.
 @ Du snakker med Jack i Australia i juli.
 You: We're going to the beach today! What about you?
 Jack: …
-= No beach for me. It's winter here! | It's the same summer here. | We have no sea in Australia. || Årstidene er motsatte på den sørlige halvkula. I juli er det vinter i Australia.
+= No beach for me. It's winter here! | Me too! It's summer here, too. | We can't. We have no sea in Australia. || Årstidene er motsatte på den sørlige halvkula. I juli er det vinter i Australia.
 @ Du har kjøpt en is i USA. På skiltet sto det tre dollar.
 You: Three dollars, right?
 Seller: …
-= Three dollars plus tax, so it's a bit more. | Three euros, please. | Three kroner, please. || I mange delstater i USA er ikke avgiften (<tax>) med i prisen på skiltet. Den legges til når du betaler.
+= Three dollars plus tax, so it's a bit more. | Three euros, please. We don't take dollars. | No, three kroner. It's the same thing. || I mange delstater i USA er ikke avgiften (<tax>) med i prisen på skiltet. Den legges til når du betaler.
 @ Maja viser vennen fra Canada en brødskive med brunost.
 Liam: Is this chocolate?
 Maja: …
@@ -2028,7 +2028,7 @@ Maja: …
 @ Emily fra England lurer på hvorfor alle går i tog 17. mai.
 Emily: Why is everybody wearing special clothes today?
 You: …
-= It's our national day. Some people wear a "bunad", a traditional costume. | It's Halloween. | We are cold. || Når noe ikke finnes på engelsk, forklarer du det: <a "bunad", a traditional costume>.
+= It's our national day. Some people wear a "bunad", a traditional costume. | It's Halloween, so everybody wears a scary costume. | It's cold in May, so we need a lot of extra clothes. || Når noe ikke finnes på engelsk, forklarer du det: <a "bunad", a traditional costume>.
 @ Priya i India feirer noe i dag.
 Priya: Happy Diwali! There are lights everywhere here.
 You: …
@@ -2036,7 +2036,7 @@ You: …
 @ Du er på skole i Skottland, og alle har skoleuniform.
 Isla: Don't you wear a uniform at home?
 You: …
-= No, in Norway we wear our own clothes. Do you like yours? | Yes, I am a soldier. | No, we don't wear clothes. || Sammenlign gjerne, og spør hva den andre synes.
+= No, in Norway we wear our own clothes. Do you like yours? | Yes, I am a soldier. Are you a soldier, too? | No, we don't wear clothes in Norway. Do you? || Sammenlign gjerne, og spør hva den andre synes.
 `);
 const LA = {
   hoved: (r, n) => { const x = r.av(vindu(LAND, n, 6)), s = r.sjanse(.5); return s ? V(`Hva heter hovedstaden ${/Jamaica|Zealand/.test(x.no) ? "på" : "i"} ${x.no}?`, x.h, andre(r, [...LAND.map(y => y.h), "Sydney", "New York", "Toronto", "Edinburgh"], x.h), [{ t: `<The capital of ${x.l} is ${x.h.replace(/\.$/, "")}.>` }], { ...EN, hint: "Hovedstaden er ikke alltid den største eller mest kjente byen." }) : V(`<${x.h} is the capital of …>`, x.l, andre(r, LAND.map(y => y.l), x.l), [{ t: `<${x.h} is the capital of ${x.l}.>` }], { ...EN, hint: "Tenk på hvor i verden byen ligger." }); },

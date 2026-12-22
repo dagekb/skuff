@@ -232,12 +232,12 @@ const VARS = spm(`N Du skriver en tekst på engelsk. Hva er viktigst når du vel
 N Hva betyr <G'day, mate> i Australia? | Hei, kompis | God natt | Ha det | Unnskyld || <Mate> er kompis. Uttrykket er uformelt, og mange australiere sier like gjerne <Hi>.
 N Hva betyr <wee> i Skottland og Nord-Irland? | liten | våt | rask | dyr || <A wee house> er et lite hus.
 N Hva er <barbie> i australsk hverdagsspråk? | en grill | en frisør | en bil | en strand || Australsk engelsk korter ofte ned ord: <barbie> av <barbecue>, <arvo> av <afternoon>.
-N Hva mener mange indere når de sier <prepone> om et møte? | flytte det til et tidligere tidspunkt | utsette det | avlyse det | skrive det ned || Laget som motsetning til <postpone>. Et eksempel på at engelsk fornyes over hele verden.
+N Hva mener mange indere når de sier <prepone> om et møte? | flytte det til et tidligere tidspunkt | utsette det til en senere dag i uken | avlyse det | skrive det ned || Laget som motsetning til <postpone>. Et eksempel på at engelsk fornyes over hele verden.
 N En kanadier sier: <Nice day, eh?> Hva gjør <eh>? | Ber om enighet, som «ikke sant?» | Viser at hen ikke hørte | Sier nei | Er et banneord || <Eh> brukes omtrent som norsk «sant?» eller «hva?».
-N I USA uttales <t> i <water> ofte som en myk d. Hva hører du i noen byer i England i stedet? | en liten stopp i halsen | en tydelig r | en s | ingen vokal || Det heter <glottal stop>: <wa'er>.
-N Hva kjennetegner uttalen i mange britiske og australske dialekter? | R-en høres ikke etter vokal: <car, park> | Alle r-er rulles | H uttales som r | De uttaler k i <knee> || I de fleste amerikanske, irske og skotske dialekter høres r-en.
+N I USA uttales <t> i <water> ofte som en myk d. Hva hører du i noen byer i England i stedet? | en liten stopp i halsen | en lang og tydelig r-lyd | en s | ingen vokal || Det heter <glottal stop>: <wa'er>.
+N Hva kjennetegner uttalen i mange britiske og australske dialekter? | R-en høres ikke etter vokal: <car, park> | Alle r-er rulles med tungespissen | H uttales som r | De uttaler k i <knee> || I de fleste amerikanske, irske og skotske dialekter høres r-en.
 B You're in London and ask for "pants" in a shop. What might happen? | They may show you underwear. | They will show you jeans. | They won't understand English. || I Storbritannia er <pants> undertøy. Be om <trousers>.
-B "Let's meet on the first floor." Where do you go in a British building? | one floor above the ground floor | to the entrance floor | to the basement || I Storbritannia er inngangsetasjen <the ground floor>. I USA er inngangsetasjen <the first floor>.
+B "Let's meet on the first floor." Where do you go in a British building? | one floor above the ground floor | to the floor where the entrance is | to the basement || I Storbritannia er inngangsetasjen <the ground floor>. I USA er inngangsetasjen <the first floor>.
 B Your American friend writes the date 5/6. Which day is it? | 6 May | 5 June | 5 or 6 May || I USA kommer måneden først. I Storbritannia og Norge er 5/6 den femte juni.
 f Hvilke skrivemåter er amerikanske? | color ; center ; traveler | neighbour ; grey ; theatre || -or, -er og én l er vanlig i USA.
 G Fill in the American spellings. | My [favorite|favourite] [color|colour] is [gray|grey], and I live near the city [center|centre]. || Mønsteret: -or, -a- i <gray>, og -er.
@@ -309,10 +309,10 @@ We [rode|road] our bikes to the lake. | h`, { h: "Ordene uttales likt, men skriv
 const HOLY = (r, n) => { const x = r.av(vindu(HOMOS, n)), f = feilene(x.s)[0]; return V(["Lytt til setningen. Hvilket ord er det?", "<Listen to the sentence. Which word is it?>"][+eng(n)], rett1(x.s), [f], vis(x), { ...EN, ...hor(hel(x.s), `<${medFeil(x.s, "____")}>`), hint: x.hint }); };
 const TUNG = spm(`N Hvorfor sier mange nordmenn <wery> i stedet for <very>? | De runder leppene som ved w | De glemmer r-en | De legger trykket feil | Ordet er nytt || Når man har øvd mye på w, bruker man den fort for mye. V lages med tennene mot underleppa.
 N Hva gjør tunga når du sier <th> i <three>? | Den ligger lett mellom tennene | Den ligger flatt i bunnen | Den trykkes mot ganen | Den rulles bakover || La lufta sive ut mellom tunga og tennene.
-N Hvilken lyd mangler i norsk, men er vanlig i <zoo, please, was>? | stemt s, som surrer | sj-lyden | kj-lyden | lang o || Legg fingrene på halsen: Den skal vibrere når du sier <zoo>.
-N Hvor ligger trykket i de fleste ord som slutter på <-tion>? | på stavelsen rett foran -tion | på -tion | på første stavelse | på siste stavelse || <in-for-MA-tion, e-du-CA-tion, com-pe-TI-tion>
+N Hvilken lyd mangler i norsk, men er vanlig i <zoo, please, was>? | stemt s, som surrer | sj-lyden, som i <ski> | kj-lyden | lang o || Legg fingrene på halsen: Den skal vibrere når du sier <zoo>.
+N Hvor ligger trykket i de fleste ord som slutter på <-tion>? | på stavelsen rett foran -tion | på -tion | alltid på den første stavelsen | på siste stavelse || <in-for-MA-tion, e-du-CA-tion, com-pe-TI-tion>
 B Which pair of words does **not** sound the same? | live (verb) – leave | sea – see | son – sun || <Live> har kort i, <leave> har lang.
-f In which words is a letter silent? | climb ; honest ; castle | help ; hand ; soft || B i <climb>, h i <honest>, t i <castle>.
+F In which words is a letter silent? | climb ; honest ; castle | help ; hand ; soft || B i <climb>, h i <honest>, t i <castle>.
 B How many syllables are there in "comfortable" when most people say it fast? | three | four | five || <COMF-ta-ble>. Lange ord blir ofte kortere i tale.
 B In a question such as "Are you ready?", what does your voice usually do at the end? | It goes up. | It goes down. | It stops. || Ja/nei-spørsmål går opp på slutten. Spørsmål med <what, where, why> går oftest ned.`);
 ferd({ id: "e9-uttale", kap: "Snakke og lytte", navn: "Say it clearly", ikon: "re-CORD", om: "Endelsen -ed, trykk som endrer betydningen, og ord som låter likt.",
@@ -334,15 +334,15 @@ Sales went up by five per cent in spring, fell sharply in summer, and have been 
 I used to think that history was just names and dates. Then I had Mr Boateng. | <What do we understand about Mr Boateng?> | He made history interesting. | He was a famous king. | He only taught names and dates. | He gave bad grades. || =The speaker changed their mind because of the teacher.
 Mind the step as you come in, and please leave your shoes by the door. | <What are visitors asked to do?> | take off their shoes | clean the step | wait outside | close the door || =<Leave your shoes by the door> = take them off and put them there.
 It's not the cold that gets to you, it's the dark. By January, you'd give anything for an hour of sunshine. | <What does the speaker find hardest about the winter?> | the lack of light | the low temperature | the snow | the cost of heating || =<It's not the cold …, it's the dark.>
-He said it was no trouble at all, but I could tell from his face that he wasn't thrilled. | <How did the man feel?> | He was not very happy about it. | He was delighted. | He was asleep. | He was proud. || =<Wasn't thrilled> is a mild way of saying that he was not happy.
+He said it was no trouble at all, but I could tell from his face that he wasn't thrilled. | <How did the man feel?> | He was not very happy about it. | He was delighted. | He was asleep. | He was proud of what he had done. || =<Wasn't thrilled> is a mild way of saying that he was not happy.
 The museum is free, but there's a charge for the special exhibition. Under-sixteens get in for half price. | <A fifteen-year-old wants to see everything. What must they pay?> | half price for the special exhibition | nothing at all | full price for the museum | half price for the museum || =The museum itself is free. The exhibition costs money, and people under sixteen pay half.
 Whatever you do, don't press the red button before the green light has gone off. | <When can you press the red button?> | when the green light is off | when the green light is on | at any time | never || =<Before the green light has gone off> = you have to wait until it is off.
 I'm all for school uniforms, as long as nobody makes me wear one. | <What is the speaker doing?> | making a joke | explaining a rule | selling uniforms | asking for help || =The two halves don't fit together. That's what makes it funny.
 By the time you hear this message, I'll be on the plane, so there's no point in calling. Send me an email instead. | <How should you contact the speaker?> | by email | by phone | by letter | in person || =<There's no point in calling> = it won't help to call.
-The council had promised to open the pool in May. It's now August, and the only thing in it is leaves. | <What is the speaker's tone?> | ironic and disappointed | proud and happy | frightened | neutral || =The detail about the leaves is ironic: the pool still isn't open.
+The council had promised to open the pool in May. It's now August, and the only thing in it is leaves. | <What is the speaker's tone?> | ironic and disappointed | proud and happy | frightened and confused | neutral || =The detail about the leaves is ironic: the pool still isn't open.
 We've had two hundred applications for only three places, so please don't be too disappointed if you don't hear from us. | <What is the speaker preparing people for?> | that most will be turned down | that everybody will get a place | that the course is free | that they must pay more || =Two hundred people want three places.
 He's the kind of friend who'll remind you about your dentist's appointment, but forget his own. | <How would you describe the friend?> | caring, but a bit forgetful | selfish and lazy | strict and organised | afraid of the dentist || =He thinks more of others than of himself.
-Don't take my word for it. Read the report yourself, and then we can talk. | <What does the speaker want the listener to do?> | check the facts themselves | trust the speaker | write a report | forget about it || =<Don't take my word for it> = don't believe me just because I say so.`);
+Don't take my word for it. Read the report yourself, and then we can talk. | <What does the speaker want the listener to do?> | check the facts themselves | trust the speaker completely | write a report | forget about it || =<Don't take my word for it> = don't believe me just because I say so.`);
 const DIK9 = diktat(`I'm looking forward to seeing you next week.
 She asked me if I wanted to come with them.
 He should have told us that he was going to be late.
@@ -375,15 +375,15 @@ const SAM9 = samtaler(`@ In a group discussion. One person hasn't said anything 
 Teacher: So, what do we think about shorter school days?
 Mia: I'm for it!
 Du: …
-= Me too. Amir, you haven't said anything yet. What do you think? | Amir is quiet, so let's move on. | I'm for it as well. End of discussion. || En god samtalepartner slipper andre til.
+= Me too. Amir, you haven't said anything yet. What do you think? | Amir is quiet, so let's move on. | I'm for it as well, so I think that we can end the discussion now. || En god samtalepartner slipper andre til.
 @ You disagree with a classmate.
 Leon: Homework should be forbidden.
 Du: …
-= I see your point, but don't we need some practice at home? | That's stupid. | You just don't like to work. || Vis at du har hørt argumentet, og spør så på en måte som får den andre til å tenke.
+= I see your point, but don't we need some practice at home? | That's stupid. | You only say that because you're too lazy to do any homework. || Vis at du har hørt argumentet, og spør så på en måte som får den andre til å tenke.
 @ Somebody gives an opinion without a reason.
 Priya: The new timetable is terrible.
 Du: …
-= What makes you say that? | No, it isn't. | OK, whatever. || <What makes you say that?> er et vennlig spørsmål om begrunnelse.
+= What makes you say that? | No, it isn't. | I don't care what you think about it. || <What makes you say that?> er et vennlig spørsmål om begrunnelse.
 @ You realise that you were wrong.
 Sam: Actually, the article says that the number has gone down.
 Du: …
@@ -391,45 +391,45 @@ Du: …
 @ The discussion has moved away from the topic.
 Ella: … and that's why my cat hates Mondays.
 Du: …
-= That's funny! But let's get back to the question about the budget. | You talk too much about your cat. | My dog also hates Mondays. || Ta imot det som ble sagt, og led samtalen vennlig tilbake.
+= That's funny! But let's get back to the question about the budget. | You talk too much about your cat. | My dog hates Mondays, too! Last week he hid under the bed for hours. || Ta imot det som ble sagt, og led samtalen vennlig tilbake.
 @ You need time to think.
 Reporter: How would you improve your town if you were mayor?
 Du: …
-= That's a good question. Let me think for a second … | I don't know. | Next question! || Slike uttrykk gir deg noen sekunder uten at samtalen stopper.
+= That's a good question. Let me think for a second … | I don't know. | I have no idea, so please ask somebody else instead! || Slike uttrykk gir deg noen sekunder uten at samtalen stopper.
 @ You aren't sure that you understood.
 Noor: I think we should phase it out.
 Du: …
-= So you mean that we should stop using it little by little? | Yes, phase. Good. | I don't like phases. || Gjenta med egne ord, så får du sjekket at du har forstått.
+= So you mean that we should stop using it little by little? | Yes, phase. Good. | I don't like phases, because they're always so long and boring. || Gjenta med egne ord, så får du sjekket at du har forstått.
 @ Someone interrupts you.
 Du: I think the main reason is …
 Max: No, no, it's the price!
 Du: …
-= Could I just finish my point? Then I'd love to hear yours. | Shut up! | OK, then I won't say anything. || Vær bestemt og vennlig på samme tid.
+= Could I just finish my point? Then I'd love to hear yours. | Shut up! | OK, then I won't say anything more in this group today. || Vær bestemt og vennlig på samme tid.
 @ You partly agree.
 Tess: Phones should be banned in all lessons.
 Du: …
-= I agree up to a point, but they can be useful in language lessons. | Yes. No. I don't know. | You are 100 per cent wrong. || <I agree up to a point> betyr at du er delvis enig.
+= I agree up to a point, but they can be useful in language lessons. | Yes. No. I don't know. | You are 100 per cent wrong, and everybody in here knows it. || <I agree up to a point> betyr at du er delvis enig.
 @ You want to add something to what another person said.
 Ali: The bus is cheaper than the train.
 Du: …
-= Yes, and on top of that, it stops right outside the school. | I wanted to say that! | Buses are blue. || <On top of that> bygger videre på det den andre sa.
+= Yes, and on top of that, it stops right outside the school. | I was going to say exactly that, but you took my idea! | Buses are blue. || <On top of that> bygger videre på det den andre sa.
 @ You want to end a discussion with a summary.
 Jo: So, are we done?
 Du: …
-= Almost. To sum up, we all want a longer break, but we disagree about when. | Yes, bye. | I won! || Et kort sammendrag viser hva dere er enige og uenige om.
+= Almost. To sum up, we all want a longer break, but we disagree about when. | Yes, bye. | No, because I still think that I'm right, and I'm going to say it all again. || Et kort sammendrag viser hva dere er enige og uenige om.
 @ You didn't like a friend's presentation, and your friend asks.
 Finn: Be honest. How was it?
 Du: …
-= I liked the beginning. Maybe you could look up at us a bit more next time. | It was boring. | It was perfect in every way! || God tilbakemelding: først noe konkret som var bra, så ett råd.`);
+= I liked the beginning. Maybe you could look up at us a bit more next time. | It was boring. | It was perfect in every way! You don't have to change a single thing. || God tilbakemelding: først noe konkret som var bra, så ett råd.`);
 const FRASE9 = GR(gruppebank(`Agree | Absolutely! ; You've got a point there. ; I couldn't agree more. ; That's exactly how I feel. ; That makes sense. ; I'm with you on that. || Du er enig.
 Disagree politely | I'm not so sure about that. ; I see it differently. ; I'm afraid I don't agree. ; That may be true, but … ; I take your point, but … ; I'm not convinced. || Du er uenig uten å være uhøflig.
 Ask for more | Could you give an example? ; What do you mean by that? ; Why do you think so? ; Can you explain that? ; How do you know? ; What makes you say that? || Du ber den andre utdype.
 Interrupt or add | Sorry to interrupt, but … ; May I add something? ; Can I just say something here? ; Before we go on, … ; On top of that, … ; Could I come in here? || Du tar ordet på en høflig måte.`), { sorter: ["Hva bruker du uttrykkene til? Sorter.", "<What do you use these phrases for? Sort.>"], hvilke: ["Hvilke uttrykk hører til gruppen «#»?", "<Which phrases belong to the group '#'?>"] }, "Er du enig, uenig, nysgjerrig eller vil du inn i samtalen?");
-const ARG9 = spm(`r Put the discussion in order. | Ada: I think our town needs a skate park. / Ben: Isn't that quite expensive? / Ada: Yes, but it would give young people somewhere to go. / Ben: That's true. Could we ask the council for money? / Ada: Good idea! Let's write to them together. || =A claim, an objection, a reason, a suggestion and a plan.
-r Put the discussion in order. | Kai: Should we ban cars from the city centre? / Zoe: I'd say yes. The air would be much cleaner. / Kai: But what about people who can't walk very far? / Zoe: You're right. They would need special permission. / Kai: In that case, I'm for it. || =Kai asks, Zoe answers and gives a reason, Kai has an objection, Zoe finds a solution, and Kai agrees.
-r Put the discussion in order. | Host: Welcome! Today we're talking about zoos. Mina, what's your view? / Mina: I believe that wild animals belong in nature. / Host: And Theo, you work at a zoo. Would you agree? / Theo: Only partly. Some species would have died out without zoos. / Host: Thank you both. We'll continue after the break. || =The host opens, gives the word to each guest and then closes.
-B Which question will give you the longest answer? | How has the town changed since you were young? | Do you like this town? | Is this town old? || =Open questions with <how> or <why> invite people to tell you more.
-B Which sentence is softest? | I wonder if we could start a bit later. | We must start later. | Start later! || =<I wonder if we could …> is a polite suggestion.
+const ARG9 = spm(`R Put the discussion in order. | Ada: I think our town needs a skate park. / Ben: Isn't that quite expensive? / Ada: Yes, but it would give young people somewhere to go. / Ben: That's true. Could we ask the council for money? / Ada: Good idea! Let's write to them together. || =A claim, an objection, a reason, a suggestion and a plan.
+R Put the discussion in order. | Kai: Should we ban cars from the city centre? / Zoe: I'd say yes. The air would be much cleaner. / Kai: But what about people who can't walk very far? / Zoe: You're right. They would need special permission. / Kai: In that case, I'm for it. || =Kai asks, Zoe answers and gives a reason, Kai has an objection, Zoe finds a solution, and Kai agrees.
+R Put the discussion in order. | Host: Welcome! Today we're talking about zoos. Mina, what's your view? / Mina: I believe that wild animals belong in nature. / Host: And Theo, you work at a zoo. Would you agree? / Theo: Only partly. Some species would have died out without zoos. / Host: Thank you both. We'll continue after the break. || =The host opens, gives the word to each guest and then closes.
+B Which question will give you the longest answer? | How has the town changed since you were young? | Do you like this town? | Do you know if this is the oldest town in the area? || =Open questions with <how> or <why> invite people to tell you more.
+B Which sentence is softest? | I wonder if we could start a bit later. | You really have to let us start later than this. | Start later! || =<I wonder if we could …> is a polite suggestion.
 B What does "Let's agree to disagree" mean? | We stop arguing, even if we have different opinions. | We now have the same opinion. | We have to continue until one of us wins. || =You accept that you won't have the same opinion.
 B What can you say when you have lost the thread? | Sorry, where were we? | Sorry, who are you? | Sorry for what? || =<Where were we?> = what were we talking about?
 F Which of these are signs of good listening? | nodding and saying 'I see' ; asking follow-up questions ; repeating the main point in your own words | looking at your phone ; planning your answer while the other person talks || =Good listeners show that they follow, and check that they have understood.
@@ -507,11 +507,11 @@ I looked at Dad. Dad looked at the plant.
 
 He took a deep breath. And then, in slow, perfect English that I had no idea he had been practising at night, he told her himself.
 ? What was Dad's job before? | a surgeon | a cleaner | a translator | a teacher || =<He had been a surgeon for fourteen years.>
-? What job is he applying for? | hospital cleaner | doctor | gardener | secretary || =<A job as a hospital cleaner.>
+? What job is he applying for? | hospital cleaner | doctor | secretary | hospital gardener || =<A job as a hospital cleaner.>
 ? Why did the narrator come along? | to translate | to apply for the same job | to iron the shirt | to visit a friend || =<I went with him to translate.>
-? Which words make the woman stop writing? | that he has seen what happens when things aren't clean | that he is used to long hours | that he likes plants | that he has only one shirt || =The sentence hints that he has worked with patients.
+? Which words make the woman stop writing? | that he has seen what happens when things aren't clean | that he is used to long hours | that he likes plants | that he has only one good shirt and washes it every night || =The sentence hints that he has worked with patients.
 O apply for | søke på | takke nei til | slutte i | love bort || <Apply for a job> = søke på en jobb.
-? Why doesn't Dad want to say that he was a surgeon? | He may feel that it no longer counts, or that nobody will believe it. | He has forgotten it. | It isn't true. | He never liked the job. || =The text only hints at it. "I'll tell them I'm good with floors" sounds modest, and a little sad.
+? Why doesn't Dad want to say that he was a surgeon? | He may feel that it no longer counts, or that nobody will believe it. | He has forgotten it. | He was never very good at it, and he is glad that it is over now. | He never liked the job. || =The text only hints at it. "I'll tell them I'm good with floors" sounds modest, and a little sad.
 ? What is the turning point of the story? | Dad speaks for himself in English. | Dad irons his shirt. | They see the plant. | The woman asks about experience. || =From that moment he isn't dependent on the child's translation any more.
 # The Wall
 There had always been a wall between our garden and the Petersons'. Nobody remembered who had built it, or why.
@@ -532,10 +532,10 @@ That was three years ago. There's a path there now.
 ? What did the narrator use to see over the wall? | a bucket | a ladder | a chair | a tree || =<I stood on a bucket.>
 ? How long did they talk over the wall? | four summers | six years | ten days | one winter || =<For four summers.>
 ? What did the parents say about each other? | that the others were difficult | that the others were rich | that the others were noisy | that the others were kind || =Both families said the same thing about the other.
-? Why did the parents talk about the weather? | They didn't want to explain, or no longer knew why. | They were afraid of storms. | They were farmers. | It was raining. || =Changing the subject shows that the question was uncomfortable. The first paragraph says nobody remembered the reason for the wall.
+? Why did the parents talk about the weather? | They didn't want to explain, or no longer knew why. | They were afraid of storms. | It was raining. | They were farmers, and it hadn't rained for a very long time. || =Changing the subject shows that the question was uncomfortable. The first paragraph says nobody remembered the reason for the wall.
 ? What does "You're trespassing with your eyes" mean? | You're looking at something that isn't yours. | Your eyes are red. | You have climbed into our garden. | You need glasses. || =<Trespass> means to go onto somebody's land without permission. Cass makes a joke of it.
-? What does the path tell us? | People have been walking between the gardens for years. | The wall was rebuilt. | The families moved away. | Somebody planted flowers. || =A path appears where many feet have walked.
-? What could the wall stand for? | an old conflict that nobody really needs | a dangerous storm | the narrator's childhood | the price of houses || =The wall is a symbol. Nobody knows why it is there, and when it falls, nobody wants to put it back.
+? What does the path tell us? | People have been walking between the gardens for years. | The wall was rebuilt. | The families moved away. | Somebody has been planning to rebuild the wall for years. || =A path appears where many feet have walked.
+? What could the wall stand for? | an old conflict that nobody really needs | a dangerous storm | the narrator's childhood | how expensive it is to take care of a garden || =The wall is a symbol. Nobody knows why it is there, and when it falls, nobody wants to put it back.
 # The Green Line
 The radio telescope on the hill hadn't found anything in thirty-one years. That was why they let me work there. I was seventeen, and I was cheap.
 
@@ -583,7 +583,7 @@ The man went red. He put out one finger and touched the case. "I can't play any 
 ? How does Mrs Adeyemi talk about things? | as if they were people with feelings | as if they were worthless | as if they were dangerous | as if they were her own || =This is called <personification>: umbrellas want things, and the violin asks about the man.
 ? What has probably happened to the man's wife? | She has died. | She has lost her hat. | She works in the office. | She bought a new violin. || =He can't finish the sentence. The text lets us fill in the rest.
 ? How would you describe Mrs Adeyemi? | observant and kind | strict and cold | careless and noisy | shy and forgetful || =She notices what he really wants and finds a gentle way to give it to him.
-? What does "It only wants to go home" really mean? | He may keep the memory without having to be ready to play. | The violin must be sold. | The office closes early. | He should go home and sleep. || =She takes away the pressure and gives him permission to take one small step.
+? What does "It only wants to go home" really mean? | He may keep the memory without having to be ready to play. | The violin must be sold. | The office closes early, so he has to come back another day. | He should go home and sleep. || =She takes away the pressure and gives him permission to take one small step.
 # The Algorithm
 At 7 a.m., the house woke me with soft light and the smell of coffee I hadn't asked for.
 
@@ -605,9 +605,9 @@ I licked my thumb. "No," I said. "What else is there that you haven't told me ab
 ? What does the house do for June? | It makes all her decisions. | It cleans the floor. | It teaches her to cook. | It plays music. || =It has chosen her flat, shoes, friends and even her meetings.
 ? Which word does the house use about June's life? | content | happy | sad | exciting || =<Content> means satisfied: calm, but not really happy.
 ? What was in the tin? | peaches | coffee | soup | tomatoes || =<Peaches.>
-? What does the comparison "like reaching for a stair that isn't there" describe? | the feeling of suddenly missing something you depend on | walking in the dark | a broken house | being hungry || =She expects help, and there is only empty air.
+? What does the comparison "like reaching for a stair that isn't there" describe? | the feeling of suddenly missing something you depend on | walking in the dark | a broken house | the fear of walking up the stairs in an old house || =She expects help, and there is only empty air.
 ? What genre is the text? | science fiction | crime | fairy tale | biography || =A thinking house in a possible future.
-? Why does the house think that something went wrong? | It can measure her body, but it doesn't understand joy. | She has been poisoned. | The electricity is still off. | June is shouting. || =The numbers are irregular because she did something surprising.
+? Why does the house think that something went wrong? | It can measure her body, but it doesn't understand joy. | She has been poisoned. | The electricity is still off. | June has fallen and is shouting that she needs a doctor. || =The numbers are irregular because she did something surprising.
 ? What has changed for June at the end? | She has begun to question who runs her life. | She is angry about the peaches. | She wants to go back to sleep. | She trusts the house even more. || =Her last question shows curiosity and doubt.
 # Two Versions
 **What I told the police**
@@ -706,7 +706,7 @@ If you are caught in one:
 And if you see someone else in trouble: call for help and throw something that floats. Many who drown are would-be rescuers.
 
 The best advice, however, is the most boring: swim between the flags, where lifeguards are watching.
-? What is a rip current? | a strong flow of water away from the beach | a very high wave | a kind of boat | a dangerous fish || =<A narrow river of water that flows from the beach and out to sea.>
+? What is a rip current? | a strong flow of water away from the beach | a very high wave that hits the beach at night | a kind of boat | a dangerous fish || =<A narrow river of water that flows from the beach and out to sea.>
 ? What should you do first? | stay calm and float | swim hard to the beach | dive down | take off your clothes || =Rule number one.
 ? In which direction should you swim? | along the beach | straight in | straight out | in circles || =<Swim sideways … along the beach.>
 ? Why do many people choose to swim exactly where it is dangerous? | It looks calmer there. | The water is warmer. | The flags are there. | It is closer to the car park. || =<It may look like a calm, dark path between the waves.>
@@ -730,8 +730,8 @@ In 2021, when she was 82, a judge finally wiped out her police record. She had a
 R Put the events in the right order. | Claudette Colvin is arrested. / Rosa Parks refuses to give up her seat. / The Supreme Court decides that segregation on the buses is illegal. / Colvin's police record is wiped out. || =March 1955, December 1955, 1956 and 2021.
 O refused | nektet | lovte | glemte | ønsket || <Refuse to do something> = nekte å gjøre noe.
 ? Why did the movement hesitate to use her case? | She was very young. | She had done nothing. | She didn't want to. | She lived too far away. || =<They thought that a teenager would not be taken seriously enough.>
-? What does the image of the hands on her shoulders mean? | She felt that history gave her the strength to stay. | Two women were holding her. | She was in pain. | The seat was too narrow. || =She had learned about two women who fought against slavery, and thought of them.
-? Why, do you think, does the writer begin with Rosa Parks? | She is better known, so readers can connect the new story to her. | She was the first to refuse. | She was Colvin's mother. | The writer thinks Colvin is less important. || =The writer goes from the known to the unknown.
+? What does the image of the hands on her shoulders mean? | She felt that history gave her the strength to stay. | Two women on the bus were holding her so that she couldn't leave. | She was in pain. | The seat was too narrow. || =She had learned about two women who fought against slavery, and thought of them.
+? Why, do you think, does the writer begin with Rosa Parks? | She is better known, so readers can connect the new story to her. | She was the first person who refused to give up a seat on a bus. | She was Colvin's mother. | The writer thinks Colvin is less important. || =The writer goes from the known to the unknown.
 # Fast Fashion, Slow Problem
 A T-shirt can cost less than a sandwich. How is that possible?
 
@@ -743,12 +743,12 @@ After the accident, many brands signed an agreement about safety, and thousands 
 
 So what can one person do? Buy less. Swap. Repair. And ask the question shops like least: *Who made this?*
 ? How much water does it take to make one cotton T-shirt? | about 2,700 litres | about 27 litres | about 1,100 litres | about 2 litres || =<Around 2,700 litres.>
-? What had the workers seen the day before the accident? | cracks in the walls | a fire | new machines | police cars || =<Workers had seen cracks in the walls.>
+? What had the workers seen the day before the accident? | cracks in the walls | a fire | new machines in the building | police cars || =<Workers had seen cracks in the walls.>
 ? What does the writer mean by "That price isn't on the label"? | The real cost to nature is hidden from the buyer. | The label is missing. | The shop has forgotten the price. | The T-shirt is free. || =We only see the money price, not the cost for water and people.
 S After 2013, nothing was done to make factories safer. | False || =Many brands signed an agreement, and thousands of factories have been inspected.
 O swap | bytte med hverandre | kaste | vaske | selge dyrt || <Swap clothes> = bytte klær.
-? How does the writer try to influence the reader? | with numbers, a real event and direct advice | with jokes and rhymes | by describing a dream | by praising cheap clothes || =Facts make us trust the text, the event makes us feel, and the advice tells us what to do.
-? What would be a fair objection to the text? | People with little money may not be able to choose expensive clothes. | T-shirts aren't made of cotton. | Bangladesh is far away. | Sandwiches are cheap. || =The text puts much of the responsibility on the buyer. It is fair to ask who can afford to choose, and what companies and governments should do.
+? How does the writer try to influence the reader? | with numbers, a real event and direct advice | with jokes and rhymes | by describing a dream about life without shops | by praising cheap clothes || =Facts make us trust the text, the event makes us feel, and the advice tells us what to do.
+? What would be a fair objection to the text? | People with little money may not be able to choose expensive clothes. | Most T-shirts are made without cotton, water or people. | Bangladesh is far away. | Sandwiches are cheap. || =The text puts much of the responsibility on the buyer. It is fair to ask who can afford to choose, and what companies and governments should do.
 # The Deepest Phone Line
 When you send a message to somebody in New York, you probably imagine that it flies through space. It doesn't. It runs along the bottom of the ocean.
 
@@ -761,11 +761,11 @@ Cables still break, about 150 to 200 times a year. Sharks usually get the blame,
 In January 2022, a volcanic eruption cut the only cable between Tonga and the rest of the world. For more than a month, most of the island nation was offline. Imagine it: no messages, no videos, no maps. If you wanted to know how your neighbours were, you had to walk over and ask.
 ? How does most international data travel? | through cables under the sea | through satellites | by ship | through the air || =<More than 95 per cent … travels through cables on the seabed.>
 ? How long did Queen Victoria's greeting take? | sixteen hours | three weeks | 98 minutes | a month || =<It took sixteen hours to get through.>
-? What is the most common cause of broken cables? | fishing boats and anchors | sharks | volcanoes | old age || =<The real culprits are fishing boats and anchors.>
+? What is the most common cause of broken cables? | fishing boats and anchors | old age | volcanoes | sharks that bite through them || =<The real culprits are fishing boats and anchors.>
 O culprits | de skyldige | ofrene | vitnene | ekspertene || Haiene får skylden, men det er noen andre som har gjort det.
 S Tonga had several cables, but all of them were cut. | False || =The text says that <the only cable> was cut.
 ? Why does the writer use words such as "garden hose" and "hair"? | to help us imagine the size | to make the text longer | to be funny | because cables are used in gardens || =Comparing with everyday things makes technical facts easy to picture.
-? What does the last sentence make you think about? | that we also lose something when we are always online | that letters are faster than emails | that neighbours cut the cable | that islands are dangerous || =Without the internet, people have to meet face to face. The writer lets us decide whether that is only bad.
+? What does the last sentence make you think about? | that we also lose something when we are always online | that it is faster to send a letter by ship than an email | that neighbours cut the cable | that islands are dangerous || =Without the internet, people have to meet face to face. The writer lets us decide whether that is only bad.
 # Why I Quit the News for a Month
 On 1 March I deleted every news app on my phone. I wanted to see whether the world would fall apart without me. It didn't.
 
@@ -780,7 +780,7 @@ Now I read the news once a day, for twenty minutes, at the kitchen table. I read
 And the library? Still open. For now.
 ? What did the writer do on 1 March? | removed the news apps | closed the library | signed a petition | started a newspaper || =<I deleted every news app on my phone.>
 ? How did the writer feel in the second week? | The writer slept better. | The writer was angry. | The writer was bored. | The writer was ill. || =<In the second week I slept better.>
-? Why did the experiment end? | The writer had missed something that mattered. | The phone was broken. | The month was over. | The colleagues complained. || =The meeting about the library had already taken place.
+? Why did the experiment end? | The writer had missed something that mattered. | The phone was broken. | The colleagues complained. | The month was over, and nobody had noticed it. || =The meeting about the library had already taken place.
 O restless | rastløs | hvileløst glad | søvnig | lettet || Tommelen lette etter appen.
 ? What has the writer learned? | Choose your news, but don't stop following it. | Never read the news. | Read as much news as possible. | News is always about things far away. || =A middle way: once a day, local news first, no alerts.
 ? What does "For now" suggest? | The library could still be closed later. | The library is closed today. | The writer has stopped caring. | It is late in the evening. || =Two short words leave the question open and keep the reader alert.
@@ -802,22 +802,22 @@ lesing({ id: "e9-sakprosa", kap: "Lese", navn: "Articles and opinions", ikon: "N
 /* ============================================================ KILDER ============================================================ */
 const KILD = spm(`B You need facts about earthquakes. Which source is most reliable? | the website of a national geological institute | a video called '10 SHOCKING quakes!!!' | an anonymous comment | an advert for insurance || =An institute has experts, a name and a reputation to protect.
 B Which question should you ask first when you find a website? | Who is behind it? | Does it have nice colours? | Is it the first result? | Is it short? || =Knowing who is behind a text helps you to judge why it was written.
-B A text about sugar was paid for by a soft drink company. What should you do? | Read it critically and look for an independent source as well. | Use it, because the company knows sugar. | Never read anything about sugar. | Copy it word for word. || =The company earns money on sugar, so it has a motive.
+B A text about sugar was paid for by a soft drink company. What should you do? | Read it critically and look for an independent source as well. | Use it, because nobody knows more about sugar than the company. | Never read anything about sugar. | Copy it word for word. || =The company earns money on sugar, so it has a motive.
 B What does it mean that a source is "biased"? | It favours one side. | It is very old. | It has many pictures. | It is written by hand. || =<Bias> = partiskhet.
-B What is plagiarism? | using somebody else's words or ideas as if they were your own | writing too long texts | using too many sources | making a spelling mistake || =It is cheating, even if you change a few words.
+B What is plagiarism? | using somebody else's words or ideas as if they were your own | writing a text that is much longer than the teacher asked for | using too many sources | making a spelling mistake || =It is cheating, even if you change a few words.
 B Which sentence gives credit to the source? | According to the World Health Organization, teenagers need more exercise. | Everybody knows that teenagers need more exercise. | I found out that teenagers need more exercise. || =<According to …> tells the reader where the information comes from.
-B What is a primary source? | something made by people who were there, such as a diary or a photo | the first result in a search | a book for primary school | a summary written later || =A textbook that describes the diary is a secondary source.
-B Two sources disagree. What is the best thing to do? | Look for a third source and find out why they differ. | Choose the one you like best. | Use the longest text. | Give up. || =Differences can be caused by old numbers, different methods or bias.
-B When is Wikipedia most useful? | as a starting point, and for finding other sources in the list at the bottom | as the only source in a report | never | only for pictures || =Follow the references at the bottom, and read them yourself.
+B What is a primary source? | something made by people who were there, such as a diary or a photo | the first result in a search | a book for primary school | a summary written many years later by an expert on the topic || =A textbook that describes the diary is a secondary source.
+B Two sources disagree. What is the best thing to do? | Look for a third source and find out why they differ. | Choose the one that supports what you already think. | Use the longest text. | Give up. || =Differences can be caused by old numbers, different methods or bias.
+B When is Wikipedia most useful? | as a starting point, and for finding other sources in the list at the bottom | as the only source in a report, because it is always up to date | never | only for pictures || =Follow the references at the bottom, and read them yourself.
 B You ask an AI chatbot for sources, and it gives you a book title. What must you do? | Check that the book really exists and says this. | Trust it, because computers don't lie. | Write that the chatbot is the author of the book. || =Chatbots can make up titles that sound real.
 F Which details should you write down about a website you use? | who wrote it ; the title ; the address and the date you visited it | the colours ; how fast it loaded || =Then others can find the source and check it.
 F Which are warning signs? | no author ; lots of capital letters and exclamation marks ; no date | a list of references ; a contact address || =Serious sources want to be checked.
 F Which of these must have a source? | a number from a survey ; a direct quote ; another person's idea | your own opinion ; the fact that Paris is in France || =Common knowledge and your own thoughts don't need a source.
 R Put the steps of a small research project in a good order. | Decide on a question. / Search with good keywords. / Compare several sources. / Take notes in your own words. / Write the text and list your sources. || =Start with the question. Otherwise you'll drown in information.
 B Which search will probably give the best results? | effects of screen time on sleep teenagers study | why is my phone so great | sleep | please tell me about sleeping and phones and so on || =Use several precise keywords.
-B "9 out of 10 dentists recommend our toothpaste." What would you like to know? | who asked the dentists, and what exactly they were asked | what the toothpaste tastes like | how old the dentists were | where the shop is || =Numbers in adverts can be true and still misleading.
+B "9 out of 10 dentists recommend our toothpaste." What would you like to know? | who asked the dentists, and what exactly they were asked | what the toothpaste tastes like, and how much it costs | how old the dentists were | where the shop is || =Numbers in adverts can be true and still misleading.
 B A graph shows that sales have "exploded". The axis starts at 98 and ends at 102. What is the trick? | A small change looks huge. | The graph is upside down. | The numbers are secret. | The graph is too old. || =Always look at where the axis starts.
-B What does "taken out of context" mean about a quote? | Something important around it has been left out. | It is translated. | It is too long. | It is written in a letter. || =The words may be right, but the meaning has been changed.
+B What does "taken out of context" mean about a quote? | Something important around it has been left out. | It was written a long time ago. | It is too long. | It has been translated from another language. || =The words may be right, but the meaning has been changed.
 M Which sentence should have a source? | I think that zoos can be useful. / Almost half of all the animals were born in zoos. / Let us look at both sides. | 1 || =A number that isn't your own needs a source.
 M Which sentence is copied from a source without credit? The rest is in the pupil's own voice. | I have always been interested in bees. / The Western honey bee exhibits a complex system of eusocial behaviour. / That's why I wanted to find out more about how they live. | 1 || =The sudden change of style gives it away. Use quotation marks and name the source, or write it in your own words.
 S If a photo is real, the story it is used with must be true. | False || =Real photos are often used with the wrong place or date.
@@ -859,15 +859,15 @@ New Zealand = the first country where women could vote || I 1893.
 the USA = fifty states with their own laws about school, driving and taxes || Derfor er det vanskelig å si «i USA er det slik».
 Scotland = a part of the UK with its own legal system and more than 700 islands || Skottland har også egne skoler og eget parlament.
 the Bahamas = a chain of about 700 islands and many tiny cays || Bare rundt tretti av øyene er bebodd.`), { par: ["Koble landet til det som er særpreget.", "<Match each country with the right description.>"], a: ["Hvilket land er dette?", "<Which country is this?>"], b: ["Hva stemmer om landet?", "<What is true about this country?>"] }, "Begynn med dem du er sikker på.");
-const LEVS = spm(`B In the UK, what is small talk about the weather mostly for? | being friendly with people you don't know | planning farm work | showing that you are bored | ending a conversation || =It is a safe topic that everybody shares.
+const LEVS = spm(`B In the UK, what is small talk about the weather mostly for? | being friendly with people you don't know | finding out if it is going to rain tomorrow | showing that you are bored | ending a conversation || =It is a safe topic that everybody shares.
 B In many homes in India, what do guests do with their shoes? | leave them at the door | clean them in the kitchen | keep them on, to be polite | give them to the host || =This is common in India, as it is in Norway.
 B In the USA, what is a tip in a restaurant? | extra money for the waiter | advice about the food | the top of the table | a free dessert || =Tipping 15–20 per cent is common, because waiters often have low wages.
 B What is "Ubuntu", an idea from southern Africa, about? | We become who we are through other people. | The strongest one decides. | Everybody should live alone. | Time is money. || =It is often translated as <I am because we are>.
-B An American pupil writes "I'm a sophomore". What does it mean? | The pupil is in the second year of high school. | The pupil is very clever. | The pupil has finished school. | The pupil plays an instrument. || =High school in the USA: freshman, sophomore, junior, senior.
+B An American pupil writes "I'm a sophomore". What does it mean? | The pupil is in the second year of high school. | The pupil is very clever. | The pupil has just finished school and has a job. | The pupil plays an instrument. || =High school in the USA: freshman, sophomore, junior, senior.
 B In Britain, what does "I'm not too bad" usually mean? | I'm fine. | I'm quite ill. | I'm a good person. | I'm angry. || =Many British people understate things.
-B What is Notting Hill Carnival in London? | a huge street festival with roots in the Caribbean | a circus for children | a football cup | a Christmas market || =It was started by people from the Caribbean who had moved to London, and takes place in August.
-B Why can it be wrong to say "Americans are …"? | The country has more than 330 million very different people. | Americans don't like it. | It is bad grammar. | The USA is not a country. || =Use <some>, <many> or <in this area> to be precise.
-N Mange i Storbritannia har foreldre eller besteforeldre fra India, Pakistan, Bangladesh og Karibia. Hva er en viktig grunn? | Landene var deler av det britiske imperiet | De ligger nær hverandre | De har samme klima | De har samme mat || Etter andre verdenskrig trengte Storbritannia arbeidskraft, og mange kom fra tidligere kolonier.
+B What is Notting Hill Carnival in London? | a huge street festival with roots in the Caribbean | a Christmas market with food from all over Europe | a football cup | a famous horse race || =It was started by people from the Caribbean who had moved to London, and takes place in August.
+B Why can it be wrong to say "Americans are …"? | The country has more than 330 million very different people. | Most Americans prefer to be called citizens of the USA. | It is bad grammar. | The USA is not a country. || =Use <some>, <many> or <in this area> to be precise.
+N Mange i Storbritannia har foreldre eller besteforeldre fra India, Pakistan, Bangladesh og Karibia. Hva er en viktig grunn? | Landene var deler av det britiske imperiet | De ligger nær hverandre | De har samme klima | Folk fra disse landene fikk gratis hus i Storbritannia || Etter andre verdenskrig trengte Storbritannia arbeidskraft, og mange kom fra tidligere kolonier.
 F Which of these can influence how people in a country live? | climate ; history ; religion | the colour of the flag ; the number of letters in its name || =Culture grows out of history, beliefs and surroundings.
 F Which of these sentences avoid stereotypes? | Many families in Scotland celebrate Hogmanay. ; Some schools in Australia are online. ; In parts of Canada, most people speak French. | All Scots play the bagpipes. ; Everyone in Texas owns a horse. || =Words like <many, some> and <in parts of> make the claim precise.
 S English is the first language of most people in India. | False || =Hindi is the largest first language. English is an important second language.
@@ -884,9 +884,9 @@ const LEVT = tekster(`# My Street, 7 a.m.
 ? Which languages does Dylan use? | Welsh in daily life and English online | English at home and Welsh online | only English | only Welsh || =<English is what I speak on the internet.>
 ? What kind of vehicle is Naledi's "taxi"? | a small bus | a car for one | a train | a boat || =<It's a small bus, really.>
 ? Why did Priya laugh at her friend's question? | Having your own room is not common where she lives. | Her friend made a mistake in English. | She has the biggest room. | Her grandmother told a joke. || =What is normal for one person can be unusual for another.
-? What do the tourists in Wales believe? | that the locals are talking about them | that Welsh is easy | that the shop is closed | that onions are expensive || =They think people change language to gossip. In fact Welsh is just the everyday language.
+? What do the tourists in Wales believe? | that the locals are talking about them | that Welsh is easy | that the shop is closed | that the shop only sells expensive onions || =They think people change language to gossip. In fact Welsh is just the everyday language.
 ? What does the last sentence about Naledi's mother show? | She eats them, too. | She is very ill. | She doesn't have time to cook. | She hates fried food. || =<With her mouth full.> She doesn't follow her own advice.
-? What do the three have in common? | More than one language is part of their daily life. | They live in big cities. | They are the only child. | They go to school by bus. || =Priya hears Marathi and answers in Hindi, Dylan switches between Welsh and English, and Naledi speaks four languages before school.
+? What do the three have in common? | More than one language is part of their daily life. | They live in big cities with more than a million people. | They are the only child. | They go to school by bus. || =Priya hears Marathi and answers in Hindi, Dylan switches between Welsh and English, and Naledi speaks four languages before school.
 # Letter from Winnipeg
 Dear class 9B,
 
@@ -903,11 +903,11 @@ I miss you, and I miss skiing downhill. There isn't a single hill here!
 Love,
 Hedda
 ? Why did Hedda write the letter? | to answer questions from her old class | to complain about the school | to sell sandwiches | to invite them to Canada || =<You asked …> She answers their questions.
-? What did Hedda do to test if Canadians are polite? | She walked into people on purpose. | She asked them. | She read a book. | She shouted at them. || =<I bumped into eleven people in a shopping centre.>
+? What did Hedda do to test if Canadians are polite? | She walked into people on purpose. | She smiled at them. | She asked them how polite they were. | She shouted at them. || =<I bumped into eleven people in a shopping centre.>
 ? What did people think of the brown cheese? | The opinions were mixed. | Everybody loved it. | Nobody tasted it. | They thought it was chocolate. || =Two loved it, and one asked if it was soap.
 ? What does the head teacher's text remind people of? | Other peoples lived there first. | School starts at eight. | It is cold outside. | New pupils are welcome. || =This is called a land acknowledgement.
 O assembly | samling i skolen | montering | klasserom | friminutt || Alle møtes til en felles samling. (<Assembly> kan også bety montering, men ikke her.)
-? What does "an old place with a new name" mean? | People had lived there for thousands of years before it was called Canada. | The city has changed its name. | The buildings are old. | The map was wrong. || =The country is young, but its history is not.
+? What does "an old place with a new name" mean? | People had lived there for thousands of years before it was called Canada. | The city changed its name when the new houses were built by the river. | The buildings are old. | The map was wrong. || =The country is young, but its history is not.
 # The Queue
 If you want to understand Britain, my father said, don't go to the museum. Go to a bus stop.
 
@@ -923,9 +923,9 @@ He also taught them something. When Mrs Hughes next door lost her husband, my fa
 
 Mrs Hughes came to my wedding. She sat at the front.
 ? What mistake did the father make on his first morning? | He didn't wait in line. | He lost his ticket. | He took the wrong bus. | He shouted at a woman. || =He walked straight up to the open door, past the queue.
-? How did the others react? | They showed their irritation without saying it directly. | They shouted at him. | They laughed. | They called the driver. || =A cough, a newspaper, and <"Some people.">
+? How did the others react? | They showed their irritation without saying it directly. | They shouted at him. | They laughed. | They asked the driver to throw him off the bus. || =A cough, a newspaper, and <"Some people.">
 ? What does "we must have tea some time" really mean here? | It is just a friendly phrase. | Come at four o'clock. | I am very thirsty. | I never want to see you again. || =He learned that it is <not an invitation>.
-? What did the father do for Mrs Hughes? | He brought her food without being asked. | He fixed her house. | He wrote her a letter. | He drove her to work. || =<Rice, lentils and flatbread>, every evening for a week.
+? What did the father do for Mrs Hughes? | He brought her food without being asked. | He fixed her house. | He asked her every day what she needed. | He drove her to work. || =<Rice, lentils and flatbread>, every evening for a week.
 ? What is meant by "You can't stand in line for help"? | People in grief may not manage to ask. | There are too many people in the shop. | Help is expensive. | The bus is full. || =He uses the queue as an image: waiting politely for your turn doesn't work when you are sad.
 ? What does the text say about culture? | Both sides can learn from each other. | British culture is the best. | People should stay at home. | Queues should be forbidden. || =He learned to queue, and she learned what it means when somebody just rings the bell.
 # The Biggest Classroom
@@ -945,7 +945,7 @@ Once a year the pupils travel to Alice Springs and spend a week together in the 
 ? What does "School comes to her" mean? | She has her lessons at home. | Her teacher lives on the farm. | A bus picks her up. | They are building a school next door. || =The lessons are sent to the farm by satellite.
 ? What do the pupils do once a year? | They meet in Alice Springs. | They get a new teacher. | They visit Tilly's farm. | They have a month without lessons. || =<Once a year the pupils travel to Alice Springs and spend a week together.>
 ? What does "I just don't know how tall they are" tell us? | They know each other well, but only through a screen. | She has never talked to them. | Her classmates are unusually tall. | She has forgotten what they look like. || =The joke shows both how close they are and how far apart.
-? How does Tilly feel about the week in Alice Springs? | She loves it, but it isn't what she is used to. | She hates every minute. | She wants to move there. | She finds it boring. || =<It's brilliant. But it's so loud.>
+? How does Tilly feel about the week in Alice Springs? | She loves it, but it isn't what she is used to. | She hates every minute, because the others are so loud. | She wants to move there. | She finds it boring. || =<It's brilliant. But it's so loud.>
 ? What does the text show about ways of life? | What feels normal depends on where you live. | Life on a farm is always lonely. | City children learn more. | You can't make friends online. || =For Tilly, a quiet room with a dog is an ordinary classroom, and a crowd of children is something special.`);
 const levT = (r, n) => { const x = r.av(LEVT); return { passasje: { tittel: x.tittel, tekst: x.x, ...EN }, deler: velgSp(r, x.q, n, 3) }; };
 ferd({ id: "e9-levesett", kap: "Engelsk i verden", navn: "Ways of life", ikon: "Life", om: "Hverdag, høflighet og mangfold i engelskspråklige land.",
@@ -979,14 +979,14 @@ powwow = a gathering with dancing, singing and drumming || Holdes av mange folk 
 kayak = a light boat first built by Arctic peoples || Ordet kommer fra inuittenes språk.
 reservation = an area of land controlled by a Native American nation || Mange ble tvunget til å flytte dit på 1800-tallet.
 siida = a Sámi community that works together || Tradisjonelt om området og folkene som brukte det sammen.`), { par: ["Koble ordet til riktig forklaring.", "<Match each word with its meaning.>"], a: ["Hvilket ord forklares?", "<Which word is explained here?>"], b: ["Hva betyr ordet?", "<What does this word mean?>"] });
-const URS = spm(`B What does "Indigenous people" mean? | the people who lived in an area first, before others came and took control | all people who live in the country today | people without a passport | people who live in the forest || =Indigenous peoples have their own languages, traditions and a history before the state was created.
-B What was the aim of the boarding schools that many Indigenous children were sent to? | to make them give up their own language and culture | to teach them to ride | to give them a holiday | to help them keep their language || =In Canada, the USA, Australia and Norway, children were punished for speaking their own language.
-B What happened to the Sámi languages during the Norwegianisation period (ca. 1850–1960)? | Children were not allowed to use them at school. | They became official languages. | Everybody had to learn them. | Nothing changed. || =The policy is called <fornorsking> in Norwegian.
+const URS = spm(`B What does "Indigenous people" mean? | the people who lived in an area first, before others came and took control | everybody who was born in the country and has a passport from there | people without a passport | people who live in the forest || =Indigenous peoples have their own languages, traditions and a history before the state was created.
+B What was the aim of the boarding schools that many Indigenous children were sent to? | to make them give up their own language and culture | to teach them to ride | to give them a holiday | to help them keep the language that they spoke at home || =In Canada, the USA, Australia and Norway, children were punished for speaking their own language.
+B What happened to the Sámi languages during the Norwegianisation period (ca. 1850–1960)? | Children were not allowed to use them at school. | They became official languages in the whole of Norway. | Everybody had to learn them. | Nothing changed. || =The policy is called <fornorsking> in Norwegian.
 B What is the Treaty of Waitangi from 1840? | an agreement between Māori chiefs and the British Crown | a peace agreement between France and England | a law about sheep | a book of songs || =The Māori and the English versions didn't say the same, and that has led to conflicts ever since.
-B What are the "Stolen Generations"? | Aboriginal and Torres Strait Islander children who were taken from their families | paintings that disappeared | animals that died out | workers who lost their wages || =It went on until around 1970. The prime minister apologised in 2008.
+B What are the "Stolen Generations"? | Aboriginal and Torres Strait Islander children who were taken from their families | paintings that disappeared | animals that died out | workers who came to Australia from Europe and never got the wages they were promised || =It went on until around 1970. The prime minister apologised in 2008.
 B What is Sámediggi? | the Sámi Parliament | a Sámi newspaper | a mountain | a reindeer race || =The Sámi Parliament in Norway was opened in 1989 and is in Karasjok.
 B When is the Sámi national day? | 6 February | 17 May | 1 January | 24 June || =It marks the first Sámi congress, which began in Trondheim on 6 February 1917.
-B Why did many people in Australia want tourists to stop climbing Uluru? | The rock is sacred to the Aṉangu people. | It is too low. | It belongs to a hotel. | It was going to be moved. || =Climbing was forbidden from October 2019.
+B Why did many people in Australia want tourists to stop climbing Uluru? | The rock is sacred to the Aṉangu people. | It was going to be moved. | It belongs to a hotel. | The rock is too low to be worth a visit. || =Climbing was forbidden from October 2019.
 B Which is the most respectful way to speak about Indigenous peoples? | Use the name the people use for themselves. | Use the oldest name you can find. | Say that they are all the same. | Speak about them only in the past. || =And remember that they live today, not only in history books.
 S All Native Americans speak the same language. | False || =Before the Europeans came, there were hundreds of languages in North America.
 S The Sámi and the Māori have both fought to get their languages back into schools. | True || =The Māori started <kōhanga reo>, language nests for small children, in 1982. In Norway, many pupils can now learn Sámi at school, and some have most of their lessons in it.
@@ -1009,13 +1009,13 @@ This autumn I chose Sámi at school. It's hard. My tongue can't find the sounds.
 There are many words for snow. Yesterday she taught me two that aren't in my book. *Čearga* is hard, packed snow that carries your weight. *Vahca* is new, light snow on top.
 
 "That's us," she said. "I'm the hard one underneath."
-? When did the narrator discover the grandmother's language? | when she talked in her sleep | when she sang | at school | in a letter || =<My grandmother speaks North Sámi in her sleep.>
+? When did the narrator discover the grandmother's language? | when she talked in her sleep | when she sang | when they read books together | in a letter || =<My grandmother speaks North Sámi in her sleep.>
 ? What happened to children who spoke Sámi at the boarding school? | They got no supper. | They got extra lessons. | They were sent home. | They won a prize. || =<If you spoke Sámi, you lost your supper.>
 ? Why didn't the grandmother teach her son Sámi? | She wanted to protect him. | She had forgotten it all. | He didn't want to learn. | It was against her religion. || =<She wanted him to have an easy life.>
-? What does "I was a hungry child, so I learned fast" tell us? | She stopped speaking Sámi in order to get food. | She was good at cooking. | She learned to like school. | She ate too much. || =Behind the dry humour lies something painful.
+? What does "I was a hungry child, so I learned fast" tell us? | She stopped speaking Sámi in order to get food. | She was good at cooking. | She was the best pupil in the class at Norwegian. | She ate too much. || =Behind the dry humour lies something painful.
 ? How does the grandmother help now? | She corrects the narrator's reading. | She writes the homework. | She pays for the lessons. | She talks to the teacher. || =<I read aloud, badly, and she corrects me.>
-? What does she mean by "That's us"? | The older generation carries the new one. | They are both cold. | They like skiing. | Snow is dangerous. || =The hard snow underneath carries the weight, and the new snow lies on top.
-? What is the text mainly about? | a language that is passed on after a generation of silence | different kinds of snow | a trip to a hotel | how to learn Norwegian || =The line was broken with the father, but the narrator picks it up again.
+? What does she mean by "That's us"? | The older generation carries the new one. | They are both cold. | They are the only ones who like winter. | Snow is dangerous. || =The hard snow underneath carries the weight, and the new snow lies on top.
+? What is the text mainly about? | a language that is passed on after a generation of silence | how to find your way in different kinds of snow and wind | a trip to a hotel | how to learn Norwegian || =The line was broken with the father, but the narrator picks it up again.
 # The Language Nest
 In the 1970s, people feared that the Māori language would soon be dead. For decades, children in New Zealand had been punished for speaking it at school. Most of those who still spoke it well were grandparents.
 
@@ -1026,13 +1026,13 @@ But what would happen when the children turned five and had to start in an Engli
 The idea has travelled. In Hawaii, in Canada and in Sápmi, people have built language nests of their own.
 
 The language isn't safe yet. Most people in New Zealand can't hold a conversation in Māori. People also disagree about how much it should be used by the government. But when the national rugby team performs the haka, or the news begins with "Kia ora", most New Zealanders no longer find it strange.
-? Who taught the children in the language nests? | older people who spoke Māori | English teachers | tourists | their classmates || =<Older people who spoke only Māori to them>.
-? What happened in 1987? | Māori became an official language. | The first nest opened. | The language died. | The nests were closed. || =<In 1987, Māori became an official language of New Zealand.>
+? Who taught the children in the language nests? | older people who spoke Māori | young teachers from English schools | tourists | their classmates || =<Older people who spoke only Māori to them>.
+? What happened in 1987? | Māori became an official language. | The first nest opened. | The last speaker of the language died. | The nests were closed. || =<In 1987, Māori became an official language of New Zealand.>
 ? What was special about the nests? | Children learned through everyday life. | They had many tests. | They were only for adults. | They used English books. || =They sang, ate, slept and played in Māori.
 O demanded | krevde | fryktet | nektet | glemte || Foreldrene krevde egne skoler på maori.
 ? Why did it have to be the grandparents? | The generation in between had not learned it well. | They had more money. | The law said so. | The parents lived in other countries. || =The children who were punished later raised their own children in English.
 S The Māori language is now completely safe. | False || =<The language isn't safe yet.>
-? What does the last sentence show? | The language has become a natural part of public life. | People are tired of rugby. | Nobody understands the news. | Māori is only used in sport. || =What children used to be punished for, is now a normal thing to hear on television.
+? What does the last sentence show? | The language has become a natural part of public life. | People watch the news only when there is a rugby match. | Nobody understands the news. | Māori is only used in sport. || =What children used to be punished for, is now a normal thing to hear on television.
 # Is It a Costume?
 Every October the same discussion comes back to my school in Arizona. Somebody wants to come to the party as an "Indian".
 
@@ -1050,10 +1050,10 @@ This year he came as a taco.
 ? Where does the narrator live? | Arizona | the Great Plains | Mexico | Hawaii || =<My school in Arizona.>
 ? What did the boy not know? | that there are many different peoples | that Halloween is in October | how to paint his face | that the narrator was Diné || =<He didn't know there was more than one.>
 ? What does the narrator compare the headdress to? | a medal | a ring | a taco | a costume || =<It's more like a medal than a hat.> You have to earn it.
-? Why is the turquoise ring all right? | The maker sold it, and its story is known. | It is cheap. | It is very small. | The boy found it. || =<Somebody made it, somebody was paid, and we both know its story.>
+? Why is the turquoise ring all right? | The maker sold it, and its story is known. | It is cheap. | It is so small that nobody will notice it. | The boy found it. || =<Somebody made it, somebody was paid, and we both know its story.>
 S The narrator thinks that people should never use anything from other cultures. | False || =The narrator distinguishes between sharing and dressing up as a people.
 ? What does "I wasn't angry. I was tired." suggest? | This has happened many times. | It was late at night. | The narrator is ill. | The narrator doesn't care. || =<Every October the same discussion comes back.>
-? What does the last line tell us? | The boy has understood, and they can joke about it. | The boy is hungry. | The boy is still angry. | The party was cancelled. || =The humour shows that they are still friends.
+? What does the last line tell us? | The boy has understood, and they can joke about it. | The boy is hungry. | The boy has fallen asleep. | The boy is still angry and wants to make fun of them. || =The humour shows that they are still friends.
 # The Code Nobody Could Break
 In 1942, during the Second World War, the American Marines had a problem. The Japanese were listening to their radio messages, and they broke one code after another.
 
@@ -1070,9 +1070,9 @@ The Navajo weren't the only ones. Several other peoples, such as the Choctaw and
 ? What did "iron fish" mean in the code? | a submarine | a hand grenade | a fighter plane | a radio || =There was no Navajo word for <submarine>, so they made one.
 O by heart | utenat | med følelse | i all hemmelighet | på nytt || <Learn something by heart> = lære noe utenat.
 ? Why did the men have to learn the code by heart? | so that the enemy couldn't find it in writing | because they had no pens | because it was very short | so that their families could learn it || =<So that no list could fall into the wrong hands.>
-? What is "the bitter side" of the story? | They had been punished as children for the language that later helped the country. | The code was broken after a week. | The Marines didn't like the words. | They had to learn Japanese. || =First the language was forbidden, and then it was needed.
+? What is "the bitter side" of the story? | They had been punished as children for the language that later helped the country. | The enemy broke the code after a week, so all their work had been for nothing. | The Marines didn't like the words. | They had to learn Japanese. || =First the language was forbidden, and then it was needed.
 ? Why did it take so long before the men were honoured? | The code was kept secret for many years. | They didn't want any medals. | Nobody could spell their names. | The war lasted until 1968. || =The secret came out in 1968, and the gold medals came in 2001.
-? What does the story show about small languages? | They can have a value that those in power don't see. | They are easy to learn. | They are only useful in wars. | They always disappear. || =The schools had tried to remove exactly what turned out to be special.`);
+? What does the story show about small languages? | They can have a value that those in power don't see. | They are easy to learn. | They are only useful in wars. | They always disappear when a country goes to war. || =The schools had tried to remove exactly what turned out to be special.`);
 const urT = (r, n) => { const x = r.av(URT); return { passasje: { tittel: x.tittel, tekst: x.x, ...EN }, deler: velgSp(r, x.q, n, 3) }; };
 ferd({ id: "e9-urfolk", kap: "Engelsk i verden", navn: "Indigenous peoples", ikon: "1st", om: "Māori, samer, aboriginere, inuitter og flere: historie, språk og rettigheter.",
   forklar: () => [
@@ -1114,10 +1114,10 @@ const TEK9 = spm(`R Put the letter of complaint in order. | Dear Sir or Madam, /
 R Put the speech in order. | Good morning, everyone! / I would like to talk about something we all throw away: food. / Every week, our canteen fills four large bins. / Imagine if half of that ended up on a plate instead. / So let us start today, with a smaller tray and a second chance to fill it. / Thank you. || Hilsen, tema, fakta, et bilde å se for seg, oppfordring og takk.
 R Put the paragraph in order. | Libraries are more important than ever. / For one thing, they are among the few places where you can be without paying. / They also help people who don't have a computer at home. / Some say that everything is online now, but not everybody is. / That is why we should keep them open. || Påstand, to argumenter, motargument med svar, konklusjon.
 R Put the review in order. | "Under the Ice" is a graphic novel about two climbers who get lost in a storm. / The drawings are stunning, especially the ones without words. / The dialogue, however, is sometimes a bit stiff. / Still, I read it in one evening and forgot to eat. / I recommend it to anyone who likes adventure. || Presentasjon, det gode, det mindre gode, inntrykk og anbefaling.
-B What is a "topic sentence"? | the sentence that tells what the paragraph is about | the longest sentence in the text | the title | the last sentence || Den kommer oftest først i avsnittet.
+B What is a "topic sentence"? | the sentence that tells what the paragraph is about | a sentence without a verb | the title | the last and longest sentence in the text, where you conclude || Den kommer oftest først i avsnittet.
 B What is a counter-argument? | an argument against your own opinion | a second argument for your opinion | a list of numbers | a joke at the end || Ved å nevne og svare på motargumentet virker du mer troverdig.
 B Which opening makes you want to read on? | On the day I turned fifteen, I was arrested. | This text is about my birthday. | I am going to write about a day in my life. | My name is Leo, and this is my text. || En god åpning vekker et spørsmål: Hvorfor?
-B Which ending suits an argumentative text? | For these reasons, I believe that the bus should be free for everyone under 18. | That was all I had to say. | The end. | Buses are red in London. || Avslutningen samler trådene og gjentar standpunktet med nye ord.
+B Which ending suits an argumentative text? | For these reasons, I believe that the bus should be free for everyone under 18. | Buses are red in London. | The end. | That was all I had to say about buses, and I hope that you enjoyed reading my text. || Avslutningen samler trådene og gjentar standpunktet med nye ord.
 M One sentence is too informal for this letter to a company. Tap it. | Thank you for your quick reply. / The new charger works perfectly. / But the cable you guys sent is a total joke. / I would be grateful if you could send me a new one. | 2 || <You guys> og <a total joke> passer ikke. Bedre: <Unfortunately, the cable is damaged.>
 M Which sentence is the counter-argument? | School uniforms save time in the morning. / They also make it harder to see who has expensive clothes. / Some people argue that uniforms take away our freedom. / However, we can show who we are in other ways. | 2 || <Some people argue that …> introduserer det motsatte synet, og <however> svarer på det.
 M Which sentence should be cut because it doesn't belong? | Cycling to school keeps you fit. / It also saves money. / My bike is blue with white stripes. / Finally, it is good for the environment. | 2 || Fargen på sykkelen er ikke et argument.

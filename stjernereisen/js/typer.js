@@ -26,7 +26,9 @@ const nk = x => typeof x === "object" && x ? JSON.stringify(x) : typeof x === "n
 const ulike = l => new Set(l.map(nk)).size === l.length;
 const erTekst = x => typeof x === "string" && x.trim() !== "" || typeof x === "number" && isFinite(x) || x && typeof x === "object" && (x.f || x.t);
 const stokk = l => tilfeldig().bland(l);
-const ordne = (s, noye) => { s = String(s).normalize("NFC").replace(/[’´`]/g, "'").replace(/[“”«»]/g, '"').replace(/−/g, "-").replace(/\s+/g, " ").trim(); return noye ? s : s.toLowerCase().replace(/–/g, "-").replace(/[.!?]+$/, "").trim(); };
+const ordne = (s, noye) => { s = String(s).normalize("NFC").replace(/[’´`]/g, "'").replace(/[“”«»]/g, '"').replace(/−/g, "-").replace(/\s+/g, " ").trim(); return noye ? s : s.toLowerCase().replace(/–/g, "-").replace(/,(?!\d)/g, noye === "" ? "," : "").replace(/[.!?]+$/, "").trim(); };
+// Hvor nøye svaret sjekkes: true (alt teller), "" (bare ord og komma) eller false (bare ordene). Komma teller når oppgaven handler om det, eller når en tekst skal rettes.
+const krav = o => o.noye ? true : o.start || /komma|comma/i.test(o.sp || "") ? "" : false;
 
 /* ---------- Velg ett svar ----------  svar + feil (stokkes), eller valg (fast rekkefølge) + svar */
 TYPER.valg = {
@@ -121,7 +123,7 @@ function haandfelt(el, ord, hemmelig, api, skill = !hemmelig) {
   };
 }
 TYPER.tekst = {
-  gyldig: o => { const f = [], l = [].concat(o.svar); if (!l.length || !l.every(x => typeof x === "string" && x.trim())) f.push("svar mangler"); if (o.start && l.some(x => ordne(x, o.noye) === ordne(o.start, o.noye))) f.push("teksten er riktig fra før: " + o.start); return f; },
+  gyldig: o => { const f = [], l = [].concat(o.svar); if (!l.length || !l.every(x => typeof x === "string" && x.trim())) f.push("svar mangler"); if (o.start && l.some(x => ordne(x, krav(o)) === ordne(o.start, krav(o)))) f.push("teksten er riktig fra før: " + o.start); return f; },
   // Korte svar med flere godkjente former (kasta/kastet): vis høyst to av de andre også, fra 5. trinn.
   fasit: o => { const l = [].concat(o.svar), a = (o.trinn || 0) >= 5 && l[0].length <= 24 ? l.slice(1).filter((x, i, m) => { const b = y => ordne(y).toLowerCase().replace(/[^a-zæøåéèôóò]/g, ""), q = b(x), f = b(l[0]); return x.length <= 24 && !/\d/.test(x) && !q.includes(f) && !f.includes(q) && m.findIndex(y => b(y) === q) === i; }).slice(0, 2) : []; return T(l[0]) + (a.length ? ` <small class="ogsaa">(også riktig: ${a.map(x => T(x.replace(/\.$/, ""))).join(" eller ")})</small>` : ""); },
   bygg(el, o, api) {
@@ -142,8 +144,8 @@ TYPER.tekst = {
       tast(k) { if (hf) hf.tast(k); },
       sjekk() {
         if (hf) return hf.sjekk();
-        const g = ordne(naa(), o.noye), ok = l.some(x => ordne(x, o.noye) === g); if (ok) return { ok, gitt: g };
-        const s = l.map(x => ordne(x, o.noye)).sort((a, b) => avstand(a, g) - avstand(b, g))[0]; let m;
+        const g = ordne(naa(), krav(o)), ok = l.some(x => ordne(x, krav(o)) === g); if (ok) return { ok, gitt: g };
+        const s = l.map(x => ordne(x, krav(o))).sort((a, b) => avstand(a, g) - avstand(b, g))[0]; let m;
         if (o.noye && ordne(s) === ordne(g)) m = s.toLowerCase() === g.toLowerCase() ? "Nesten! Se på store og små bokstaver." : "Ordene er riktige. Se på tegnene.";
         else if (avstand(s, g) === 1 && s.length > 2) m = g.length < s.length ? "Nesten! Det mangler en bokstav eller et tegn." : g.length > s.length ? "Nesten! Det er en bokstav eller et tegn for mye." : "Nesten! Én bokstav er feil.";
         return { ok: false, gitt: g, melding: m };

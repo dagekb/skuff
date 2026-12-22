@@ -82,10 +82,10 @@ ferdighet({
     { t: "**Kontrast** setter to ting opp mot hverandre. **Overdrivelse** sier det sterkere enn det er.", f: linjer([[["To hytter", "gronn"], "–", ["ikke ett hjem", "rod"]], ["Sekken veide", ["et tonn", "oransje"], "."]], { p: 1 }) },
     { t: "**Bruk få grep, og bruk dem med vilje.** Et retorisk spørsmål i hver setning blir masete. Og husk logos: Følelser uten fakta overbeviser ikke lenge.", f: F.vekt(["patos"], ["logos"], { helling: 0 }) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     if (r.sjanse(n < 2 ? .15 : .4)) return klass(r, n, APP, ["Etos (tillit)", "Patos (følelser)", "Logos (fornuft)"], { sp: x => `Hva spiller skribenten mest på her?\n*${x}*`, finn: k => `Hvilken setning spiller mest på **${["etos", "patos", "logos"][k]}**?`, hint: "Tillit til den som snakker, følelser eller fakta?" });
     return klass(r, n, VIRK, VIRKN, { grupper: n < 3 ? [0, 1, 2, 3] : undefined, sp: x => `Hvilket virkemiddel er brukt?\n*${x}*`, finn: k => `Hvilken setning har **${["et retorisk spørsmål", "gjentakelse", "tretall", "kontrast", "en overdrivelse"][k]}**?`, antall: 1, hint: "Se etter spørsmål uten svar, like ord, tre ledd, motsetninger eller noe som er altfor sterkt sagt." });
-  }
+  }, pas9(VIRP))
 });
 
 /* ---------- Drøfting ----------  tema | problemstilling | på den ene siden | på den andre siden | avveiing | konklusjon */
@@ -112,13 +112,13 @@ ferdighet({
     { t: "Så kommer det viktigste: **avveiingen**. Hva veier tyngst, og når? *Det avhenger av …*", f: visD(DROFT[0]) },
     { t: "**Vanlig feil:** å ramse opp fordeler og ulemper i to lister uten å si hvordan de henger sammen. Bruk *likevel, samtidig, avhenger av, i hvor stor grad*.", f: F.brikker(["avhenger av", "samtidig", "likevel"], { s: 21 }) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     const x = r.av(DROFT), t = r.tall(), los = { t: `Slik er drøftingen om ${x[0]} bygd opp:`, f: visD(x) };
     if (t < (n < 3 ? .4 : .2)) return klass(r, n, PROBL, ["Kan drøftes", "Kan slås opp", "Er en påstand"], { sp: y => `Hva slags utgangspunkt er dette for en drøfting?\n*${y}*`, finn: k => ["Hva er en god **problemstilling** å drøfte?", "Hvilket spørsmål har et svar som bare kan **slås opp**?", "Hva er en **påstand**, og ikke et spørsmål?"][k], hint: "Er det et åpent spørsmål med flere mulige svar?" });
     if (n >= 3 && t < .4) return { type: "rekke", sp: `Bygg opp drøftingen om ${x[0]}.`, svar: x.slice(1), hint: "Problemstilling, for, mot, avveiing, konklusjon.", losning: los };
     if (t < .72) { const k = r.hel(n < 3 ? 1 : 0, 4); return V(`Hvilken rolle har setningen i en drøfting om ${x[0]}?\n*${x[k + 1]}*`, DN[k], r.trekk(ulikt(DN, DN[k]), 3), [{ t: ["Den stiller spørsmålet som skal undersøkes.", "Den viser den ene siden av saken.", "Den viser den andre siden av saken.", "Den veier sidene mot hverandre og sier hva svaret avhenger av.", "Den svarer på problemstillingen ut fra det som er sagt."][k] }, los], { hint: "Spør den, viser den én side, veier den, eller svarer den?" }); }
     const y = r.trekk(DROFT.filter(z => z !== x), 2); return V(`Hvilken setning **veier sidene mot hverandre** i en tekst om ${x[0]}?\n*${x[2]} ${x[3]} …*`, x[4], [`Derfor er det bare tull å diskutere ${x[0]}.`, y[0][4], y[1][5]], los, { hint: "Den må handle om akkurat denne saken og ta hensyn til begge sider." });
-  }
+  }, pas9(DROP))
 });
 
 /* ---------- Klart språk ----------  tungt | klart */
@@ -153,12 +153,12 @@ ferdighet({
     { t: "**Velg presise ord.** *Synes* er en mening om noe du har opplevd. *Tror* er en gjetning. *Færre* bruker vi om det som kan telles, *mindre* om resten.", f: F.tabell([["Kan telles", "Kan ikke telles"], ["færre biler", "mindre vann"], ["mange biler", "mye vann"]]) },
     { t: "**Pass på:** Klart språk er ikke det samme som muntlig språk. *Undersøke* er klart. *Sjekke ut greia* er bare upresist.", f: bokser([["Tungt", "foreta en undersøkelse av", "graa"], ["Klart", "undersøke", "gronn"], ["For muntlig", "sjekke ut greia", "rod"]]) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     const t = r.tall();
     if (t < .3) { const x = r.av(TUNG); return n < 4 ? V(`Hva kan du skrive i stedet for **${x[0]}**?`, x[1], andre(r, TUNG.filter(y => y[2] === x[2] && !(/^(vurdere|undersøke)$/.test(x[1]) && /^(vurdere|undersøke)$/.test(y[1]))).map(y => y[1]), x[1], 3), { t: `**${stor(x[0])}** betyr bare **${x[1]}**.`, f: setn([X(x[0], x[1])]) }, { hint: "Hva betyr uttrykket med ett eller to vanlige ord?" }) : { type: "par", sp: "Finn det klare uttrykket som betyr det samme.", par: r.trekk(TUNG, 4).map(y => y.slice(0, 2)), hint: "Prøv å si det tunge uttrykket med egne ord.", losning: "Tunge uttrykk har ofte et substantiv der et verb ville vært bedre. *Foreta en vurdering* er å *vurdere*." }; }
     if (t < .68) return n >= 3 && r.sjanse(.25) ? flere(r, PRES, "I hvilke setninger er ordet brukt **riktig**?", "Tenk nøye på hva hvert ord betyr.") : fyll1(r, n, r.av(PRES), { sp: "Velg det presise ordet.", rett: "Ett ord er brukt feil. Rett setningen.", hint: "Hva betyr ordene egentlig?" });
     const x = r.av(KLAR); return V(`Hvilken setning sier det samme på **klart** språk?\n*${x[0]}*`, x[1], [x[2], x[3]], [{ t: `Hvem gjør hva? Det er kjernen: **${x[1]}**` }], { hvis: { [x[2]]: "Den er enkel, men betyr noe annet.", [x[3]]: "Den er for muntlig." }, hint: "Setningen skal være enkel, men ikke slurvete, og den skal bety det samme." });
-  }
+  }, pas9(KLAP))
 });
 
 /* ---------- Synsvinkel og frampek ---------- */
@@ -179,10 +179,10 @@ ferdighet({
     { t: "Et **tilbakeblikk** går motsatt vei: Det tar oss tilbake til noe som har skjedd. Bruk det når leseren trenger å vite *hvorfor*.", f: linjer([[["Fem år tidligere", "bla", "tilbakeblikk"], "hadde de sittet på den samme benken."]]) },
     { t: "**Vanlig feil:** å hoppe mellom synsvinkler uten å ville det. Forteller du gjennom Elias, kan du ikke plutselig vite hva moren tenker.", f: setn(["Elias så på moren.", X("Hun tenkte på regninger.", "Hun bladde i en bunke konvolutter.")]) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     if (r.sjanse(.5)) return klass(r, n, SYNV, ["Førsteperson (jeg)", "Tredjeperson, én person", "Allvitende"], { sp: x => `Hvilken synsvinkel er brukt?\n*${x}*`, finn: k => `Hvilken tekst har ${["en **jeg-forteller**", "**tredjeperson der vi følger én person**", "en **allvitende** forteller"][k]}?`, sort: "Hvilken synsvinkel har tekstene?", hint: "Hvor mange hoder får vi se inn i?" });
     return klass(r, n, TIDH, TIDN, { grupper: n === 1 ? [0, 1] : undefined, sp: x => `Hva slags fortellergrep er dette?\n*${x}*`, finn: k => `Hvilken setning ${["er et **frampek**", "er et **tilbakeblikk**", "forteller bare om det som skjer **nå**"][k]}?`, sort: "Frampek, tilbakeblikk eller nå?", hint: "Peker setningen framover, bakover eller ingen av delene?" });
-  }
+  }, pas9(SYNP))
 });
 
 /* ---------- Sitat og kildeliste ---------- */
@@ -199,7 +199,7 @@ ferdighet({
     { t: "Alle kilder i teksten skal stå i **kildelista**, og alt i kildelista skal være brukt i teksten. Figuren viser en vanlig måte å skrive det på.", f: linjer([["Berg, Jonas (2019). *Hvorfor vi drømmer*. Kompass forlag."], ["Lie, Torunn (2022, 3. mai). *Slik sover fugler*. Hentet 4. juni 2026 fra (nettadresse)."]], { s: 16 }) },
     { t: "**Plagiat** er å bruke andres ord eller tanker som om de var dine. Det hjelper ikke å bytte ut noen ord.", f: bokser([["Ærlig ✔", "hermetegn + kilde, eller egne ord + kilde", "gronn"], ["Plagiat ✘", "avskrift med noen få ord byttet ut", "rod"]]) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     const t = r.tall(), k = KLISTE(r), p = r.av(PAAST), s = r.hel(8, 190), kil = `(${k.e}, ${k.a}, s. ${s})`;
     if (t < .35) return klass(r, n, SITK, ["Riktig bruk", "Feil bruk"], { sp: x => `Er dette riktig bruk av kilder?\n*${x}*`, finn: k => k ? "Hva er **feil** bruk av kilder?" : "Hva er **riktig** bruk av kilder?", hint: "Kan leseren se hva som er lånt, og hvor det er fra?" });
     const los = { t: "Sitatet er ordrett og har hermetegn. Kilden kommer i parentes, og punktumet står etter parentesen.", f: setn([[`«${p}»`, "bla", "sitat"], [kil, "oransje", "kilde"], "."], { s: 17 }) };
@@ -207,7 +207,7 @@ ferdighet({
     if (t < .72) return { type: "bygg", sp: `Sett sammen sitatet med kilde.\n(${k.f} ${k.e}, ${k.a}, side ${s})`, svar: [`«${p}»`, `(${k.e},`, `${k.a},`, `s. ${s}).`], ekstra: n > 3 ? [k.f] : undefined, skille: " ", hint: "Først ordene, så kilden: etternavn, år, side.", losning: los };
     if (n >= 3 && t < .86) return V("Du vil sløyfe noen ord midt i et sitat. Hvordan viser du det?", "Med […]", r.trekk(["Med !!!", "Med ny linje", "Du trenger ikke vise det", "Med understreking", "Med store bokstaver"], 3), { t: "Klammer med tre prikker viser at noe er tatt ut.", f: setn(["«Byen", ["[…]", "rod"], `ble bygd opp igjen på ti år» ${kil}.`], { s: 17 }) }, { fig: linjer([[`«Byen, som lenge hadde vært en ruin, ble bygd opp igjen på ti år» ${kil}.`]], { s: 16 }), hint: "Leseren må kunne se at noe mangler." });
     return { type: "bygg", sp: `Skriv boka i kildelista: **${k.f} ${k.e}** ga ut *${k.t}* på ${k.g} i ${k.a}.`, svar: [`${k.e},`, k.f, `(${k.a}).`, `${k.t}.`, `${k.g}.`], skille: " ", hint: "Etternavnet kommer først.", losning: { t: "Rekkefølgen er etternavn, fornavn (år). Tittel. Forlag.", f: linjer([[k.s]], { s: 17 }) } };
-  }
+  }, pas9(SITP))
 });
 
 /* ---------- Nynorsk 4 ---------- */
@@ -216,6 +216,14 @@ Maten [blir laga|lages|lagast] på kjøkkenet.|p\nDøra [blir opna|åpnes|opnast
 Dette er bilen [min|mi|mitt].|e\nKvar er boka [mi|min|mitt]?|e\nHuset [vårt|vår|våre] er raudt.|e\nJakka [hennar|hennes|henne] ligg her.|e\nDei og hunden [deira|deres|sin] gjekk tur.|e\nHo mista nøklane [sine|sin|si].|e\nDørene [våre|vår|vårt] er blå.|e\nEr dette sykkelen [din|di|ditt]?|e\nVi sel hytta [vår|vårt|våre].|e\nKvar er jakkene [dykkar|deres|dere]?|e\nEg har gløymt namnet [ditt|din|di].|e\nMor [mi|min|mitt] er lærar.|e
 Hytta [til naboen|naboens|sin naboen] er stor.|g\nBilen [til læraren|lærerens|sin læraren] står ute.|g\n[Naboen si|Naboens|Naboen sitt] hytte er stor.|g\nTaket [på huset|husets|sitt huset] lek.|g\nFolket [i bygda|bygdas|si bygda] er snilt.|g
 Vi reiser [i morgon|i morgen|i morga].|t\nVi flytta hit for to år [sidan|siden|sia].|t\nHo trenar [kvar dag|hver dag|kvart dag].|t\nDei kjem om [ei veke|en uke|eit veke].|t\nEg har vore der [nokre gonger|noen ganger|nokon gong].|t\nVi har fri på [laurdag|lørdag|laudag].|t\nMøtet er på [måndag|mandag|mondag].|t\nVi åt [tidleg|tidlig|tidlege] i dag.|t\nHan er [framleis|fremdeles|fortsatt] sjuk.|t\n[Førre veke|Forrige uke|Førre vekene] snødde det.|t\nPå [tysdag|tirsdag|tyrsdag] har vi gym.|t\nSkulen byrjar om [hausten|høsten|haust].|t`);
+const GEN9 = R(`Naboens hytte er stor.|Hytta til naboen er stor.|Naboen si hytte er stor.
+Lærerens bil står ute.|Bilen til læraren står ute.|Læraren sin bil står ute.
+Husets tak er raudt.|Taket på huset er raudt.|Taket til huset er raudt.|Huset sitt tak er raudt.
+Bygdas eldste hus er borte.|Det eldste huset i bygda er borte.|Bygda sitt eldste hus er borte.
+Vennens søster syng godt.|Søstera til venen syng godt.|Systera til venen syng godt.|Venen si søster syng godt.|Venen si syster syng godt.|Søstera til vennen syng godt.|Systera til vennen syng godt.|Vennen si søster syng godt.|Vennen si syster syng godt.
+Byens største park er stengd.|Den største parken i byen er stengd.|Byen sin største park er stengd.
+Jentas sykkel er ny.|Sykkelen til jenta er ny.|Jenta sin sykkel er ny.
+Barnas rom er tomt.|Rommet til barna er tomt.|Barna sitt rom er tomt.`);
 const N4R = { p: "Nynorsk bruker **blir** eller **vert** + partisipp i passiv. Presens på *-es* finnes ikke, og *-ast* brukes bare etter hjelpeverb.", i: "Etter hjelpeverb (*må, skal, kan, bør*) kan vi bruke passiv på **-ast** på nynorsk.", v: "*ble* heter **vart** eller **blei** på nynorsk.", e: "Eiendomsordet står etter substantivet og retter seg etter kjønn og tall. *Hennes* er **hennar**, *deres* er **deira** eller **dykkar**.", g: "Nynorsk unngår s-genitiv av vanlige substantiv. Vi skriver *hytta til naboen*, *naboen si hytte* eller *taket på huset*.", t: "Dette tidsuttrykket har sin egen form på nynorsk." };
 const TIDO = R(`mandag|måndag\ntirsdag|tysdag\nlørdag|laurdag\ni morgen|i morgon\nhver dag|kvar dag\nen uke|ei veke\nnoen ganger|nokre gonger\nto år siden|to år sidan\ntidlig|tidleg\nforrige uke|førre veke\nfortsatt|framleis\nhennes|hennar\nble|vart\nneste gang|neste gong\nen kveld|ein kveld\nom høsten|om hausten\nom sommeren|om sommaren\nmorgenen|morgonen`);
 // aktiv | bygg | feilbrikker
@@ -229,13 +237,14 @@ ferdighet({
     { t: "**S-genitiv** (*naboens hytte*) unngår vi. Skriv *hytta til naboen* eller *naboen si hytte*.", f: linjer([[X("naboens hytte", "hytta til naboen")], [X("husets tak", "taket på huset")]]) },
     { t: "**Tidsuttrykk** må du lære utenat. Her er de du får mest bruk for.", f: F.tabell([["Bokmål", "Nynorsk"], ["i morgen", "i morgon"], ["hver dag", "kvar dag"], ["for to år siden", "for to år sidan"], ["tirsdag, lørdag", "tysdag, laurdag"]]) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     const t = r.tall();
     if (n <= 2 && t < .25) { const l = r.trekk(TIDO, 4); return { type: "par", sp: "Finn parene: bokmål og nynorsk.", par: l, hint: "Begynn med dem du er sikker på.", losning: { t: "Slik hører de sammen:", f: F.tabell([["Bokmål", "Nynorsk"], ...l]) } }; }
     if (n >= 3 && t < .25) { const x = r.av(PASNN); return { type: "bygg", sp: `Gjør setningen passiv på nynorsk: **${x[0]}**`, svar: x[1], ekstra: x[2], skille: " ", hint: "*Blir* i nåtid, *vart* i fortid, og så partisippet.", losning: { t: x[1][1] === "blir" ? N4R.p : "Setningen står i preteritum. Da bruker vi **vart** (eller **blei**) + partisipp. *Ble* er bokmål, og *blir* er presens.", f: linjer([[x[0]], [[x[1].join(" "), "gronn"]]]) } }; }
-    const x = r.av(NN4.filter(y => n > 2 || "eptv".includes(y[1])));
+    if (n > 2 && r.sjanse(.12)) { const x = r.av(GEN9); return { type: "tekst", sp: `Skriv setningen på god nynorsk, uten *-s* på den som eier.\n*${x[0]}*`, svar: x.slice(1), fast: true, haand: false, hint: "Bruk *til*, *på* eller *i*, eller skriv *si* eller *sin* etter eieren.", losning: { t: "På nynorsk: **" + x[1] + "**\n" + N4R.g } }; }
+    const x = r.av(NN4.filter(y => n > 2 && t < .7 || y[1] !== "g").filter(y => n > 2 || "eptv".includes(y[1])));
     return fyll1(r, n, [x[0], N4R[x[1]]], { sp: x[1] === "g" ? "Hva er **best** nynorsk?" : "Velg riktig nynorsk form.", rett: "Noe er ikke riktig nynorsk. Rett setningen.", hint: { p: "Passiv på nynorsk har to ord.", i: "Det står et hjelpeverb foran.", v: "Skjedde det før eller nå? Hva heter *ble* på nynorsk?", e: "Hvilket kjønn har substantivet, og er det entall eller flertall?", g: "Nynorsk unngår *-s* for å vise hvem som eier.", t: "Hvilket ord er bokmål?" }[x[1]] });
-  },
+  }, [n4nye, n4nye.slice(3)]),
   rask: r => { const x = r.av(TIDO); return { q: x[0], svar: x[1], feil: ulikt([x[0], ...andre(r, TIDO.map(y => y[1]), x[1], 2)], x[1]) }; }
 });
 
@@ -258,14 +267,14 @@ ferdighet({
     { t: "I **1885** ble de to skriftspråkene likestilt. I **1929** fikk de navnene *bokmål* og *nynorsk*.", f: tidslinje([[6, "1814", "rod", "over"], [35, "1885", "gronn", "under"], [54, "1929", "bla", "over"]], { naa: 94 }) },
     { t: "Norsk har alltid **lånt ord**: *betale* og *språk* fra lavtysk, *paraply* fra fransk, *jobb* og *podkast* fra engelsk.", f: F.tabell([["Lavtysk", "Fransk", "Engelsk"], ["betale", "paraply", "jobb"], ["språk", "sjåfør", "teip"]]) }
   ],
-  oppgave(n, r) {
+  oppgave: (n, r) => tungt(n, r, () => {
     const t = r.tall();
     if (t < .3) return klass(r, n, HIST, HISTN, { sp: x => `Når passer dette?\n*${x}*`, finn: k => `Hva hører til **${["norrøn tid", "dansketida", "1800-tallet", "1900-tallet eller vår tid"][k]}**?`, sort: "Når skjedde det?", antall: 1, hint: "Norrøn tid er vikingtid og middelalder. Dansketida varte fram til 1814." });
     if (t < .55) return klass(r, n, AASEN, ["Ivar Aasen", "Knud Knudsen"], { sp: x => `Hvem passer dette til?\n*${x}*`, finn: k => `Hva passer til **${["Ivar Aasen", "Knud Knudsen"][k]}**?`, sort: "Aasen eller Knudsen?", hint: "Aasen arbeidet med dialektene, Knudsen med dansken." });
     if (t < .8) return klass(r, n, LAAN, ["Lavtysk", "Fransk", "Engelsk"], { sp: x => `Hvilket språk har norsk lånt ordet **${x}** fra?`, finn: k => `Hvilket ord er lånt fra **${["lavtysk", "fransk", "engelsk"][k]}**?`, sort: "Hvor kommer lånordene fra?", hint: "Hansakjøpmenn: handel og hverdag. Fransk: mote og finhet. Engelsk: sport, arbeid og teknikk." });
     const l = r.trekk(AAR, n < 3 ? 3 : 4).sort((a, b) => a[0] - b[0]), los = { t: "Slik kommer hendelsene etter hverandre:", f: F.tabell([["År", "Hendelse"], ...l]) };
     return r.sjanse(.5) ? { type: "rekke", sp: "Sett hendelsene i rekkefølge, den eldste først.", svar: l.map(x => x[1]), hint: "Begynn med grunnloven, hvis den er med.", losning: los } : { type: "par", sp: "Hvilket år hører til hendelsen?", par: l, hint: "Den tidligste hendelsen hører til det laveste årstallet.", losning: los };
-  }
+  }, pas9(SPRP))
 });
 
 const SJD9 = ["Innledningen har en tydelig problemstilling", "Jeg har argumenter for begge sider", "Jeg veier argumentene mot hverandre", "Konklusjonen svarer på problemstillingen", "Språket er klart og saklig"], SJK9 = ["Jeg holder den samme synsvinkelen hele veien", "Teksten har et frampek eller et tilbakeblikk", "Jeg viser følelser gjennom handling og sansing", "Hver replikk har sin egen linje", "Slutten er ikke forklart i hjel"];
@@ -399,6 +408,28 @@ const setmaskin = (bank, bare) => (r, n) => SETM[r.av((bare || SETPLAN)[n])](r, 
 // FRI SKRIVING med fem grader: minst antall ord øker, og hver grad har egne krav. krav[n] = [[krav, punkt i sjekklisten], …]
 const FRIMIN = [, 40, 50, 60, 70, 75], nord = s => (s.match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length;
 const frig = (r, n, bank, krav, sjekk) => { const l = bank.filter(x => nord(x.eks) >= FRIMIN[n]), x = r.av(l.length > 7 ? l : bank), k = r.av(krav[n][x.ty] || krav[n]); return { type: "fri", sp: `${x.sp}\n**Ekstra krav til teksten din:** ${k[0]}`, sjekk: [...r.trekk(x.sjekk || sjekk, 3), k[1]], eksempel: x.eks, min: Math.min(FRIMIN[n], nord(x.eks)), start: x.start }; };
+/* ==================== Grad 4 og 5: hele avsnitt i stedet for løse setninger ==================== */
+// Grad 4 og 5 får for det meste de nye oppgavene. nye: [[grad 4-funksjoner], [grad 5-funksjoner]], hver er f(r, n)
+const tungt = (n, r, gammel, [fire, fem], a = [.4, .1]) => n < 4 || r.sjanse(a[n - 4]) ? gammel() : r.av(n < 5 ? fire : fem)(r, n);
+// «Tittel|tekst med [riktig|feil|kode]». K: kode → regelen. Setninger kan skilles med « / » når tegnene er det det handler om.
+const AVRE = /\[([^|\]]+)\|([^|\]]+)\|([a-z])\]/g, avst = s => [...s.matchAll(AVRE)].map(m => [m[1], m[2], m[3]]);
+const avb = t => L(t).map(l => { const i = l.indexOf("|"), tx = l.slice(i + 1); return { tit: l.slice(0, i), tx, st: avst(tx) }; });
+const avinn = (s, v, f = (a, b) => b) => { let k = -1; return s.replace(AVRE, (_, a, b) => v.includes(++k) ? f(a, b) : a).replace(/ \/ /g, " "); };
+const avset = x => x.tx.includes(" / ") ? x.tx.split(" / ") : x.tx.split(/(?<=[.!?]) (?=[A-ZÆØÅ\[«–])/);
+const avlos = (st, K) => [{ t: "Slik skal det være:", f: F.tabell([["Ikke", "Men"], ...st.map(s => [`{graa:${s[1]}}`, `{gronn:${s[0]}}`])]) }, ...[...new Set(st.map(s => s[2]))].slice(0, 3).map(k => ({ t: K[k] }))];
+const alleNr = x => x.st.map((_, i) => i), i4 = (r, l, a) => r.trekk(l, Math.min(a, l.length)).sort((p, q) => p - q);
+const AVM = {
+  fyll: (r, n, x, K, o) => { const v = i4(r, alleNr(x), 6); return { type: "fyll", sp: `Velg det som er riktig.\n**${x.tit}**`, tekst: avinn(x.tx, v, (a, b) => `[${a}|${b}]`), hint: o.hint, losning: avlos(v.map(i => x.st[i]), K) }; },
+  merk: (r, n, x, K, o) => { const v = i4(r, alleNr(x).filter(i => !/ /.test(x.st[i][1])), n > 4 ? 4 : r.hel(2, 3)); return { type: "merk", sp: `Teksten har **${tallord(v.length)} feil** (${o.hva}). Trykk på dem.\n**${x.tit}**`, tekst: avinn(x.tx, v, (a, b) => `[${b}]`), hint: o.hint, losning: avlos(v.map(i => x.st[i]), K) }; },
+  tell: (r, n, x, K, o) => { const v = i4(r, alleNr(x), r.hel(1, 5)); return { type: "tall", sp: `Hvor mange feil er det i teksten? Se etter **${o.hva}**.`, fig: bokser([[x.tit, avinn(x.tx, v), "graa"]]), svar: v.length, hint: `Det er mellom én og fem. ${o.hint}`, losning: avlos(v.map(i => x.st[i]), K) }; },
+  rett: (r, n, x, K, o) => { const s = avset(x), l = s.map((y, i) => avst(y).length > 1 ? y : s[i + 1] ? `${y} ${s[i + 1]}` : "").filter(y => y && avst(y).length > 1 && avst(y).length < 5 && avinn(y, []).length < 150), y = r.av(l), st = avst(y), v = i4(r, st.map((_, i) => i), n > 4 ? 3 : 2); return { type: "tekst", sp: `${stor(tallord(v.length))} steder er feil. Rett teksten.`, start: avinn(y, v), svar: avinn(y, []), noye: true, haand: false, ...(o.tegn ? { tegn: o.tegn } : {}), hint: o.hint, losning: avlos(v.map(i => st[i]), K) }; },
+  setning: (r, n, x, K, o) => { const s = avset(x), v = i4(r, s.map((_, i) => i).filter(i => avst(s[i]).length), n > 4 ? 3 : 2); return { type: "merk", sp: `**${stor(tallord(v.length))} setninger** har feil (${o.hva}). Trykk på dem.\n**${x.tit}**`, biter: s.map((y, i) => avinn(y, v.includes(i) ? [r.hel(0, avst(y).length - 1)] : [])), svar: v, hint: o.hint, losning: avlos(v.flatMap(i => avst(s[i])), K) }; },
+  regel: (r, n, x, K) => { const s = r.av(x.st.filter(y => K[y[2]])), a = Object.keys(K).filter(k => k !== s[2]); return V(`I teksten **${x.tit}** skal det stå *${s[0]}*, ikke *${s[1]}*. Hvorfor?`, K[s[2]], r.trekk(a, 2).map(k => K[k]), avlos([s], K), { fig: bokser([["", avinn(x.tx, [], a => a), "graa"]]), hint: "Finn stedet i teksten, og se på ordene rundt." }); }
+};
+const avm = (bank, K, o, ...slag) => slag.map(s => (r, n) => AVM[s](r, n, r.av(bank), K, o));
+// Korte tekster med spørsmål, fra lett til vanskelig: «== Tittel», teksten, «? spørsmål|riktig|feil|feil|forklaring»
+const pasb = t => t.trim().split(/^== /m).filter(Boolean).map(b => { const l = b.trim().split("\n"); return { tit: l[0], tx: l.slice(1).filter(x => !x.startsWith("? ")).join("\n").trim(), q: l.filter(x => x.startsWith("? ")).map(x => x.slice(2).split("|").map(y => y.replace(/\\n/g, "\n"))) }; });
+const pasm = (bank, hint) => (r, n) => { const x = r.av(bank), m = n > 4 ? x.q.slice(1) : x.q.slice(0, -1); return { passasje: { tittel: x.tit, tekst: x.tx }, deler: r.trekk(m, 2).map(q => V(q[0], q[1], q.slice(2, -1), q[q.length - 1], { hint })) }; };
 /* ==================== Rettskriving og grammatikk ==================== */
 const G5 = x => [, x, x, x, x, x];
 /* ---------- Komma ----------  «,f» er et komma med regel f, «^2» er et sted der det er fristende, men galt å sette komma (regel 2) */
@@ -937,423 +968,6 @@ ferdighet({
   ],
   oppgave: (n, r) => graderV([[hktell, hyb(["valg"]), ppb(["valg"])], [hkmangler, lim, hyb(["valg", "sorter"]), ppb(["valg", "sorter"])], [hyb(["finn", "sorter"]), bru, hkmangler, ppb(["finn"]), lim], [bru, ppb(["sorter", "alle"]), hkfeil, hyb(["alle", "par"])], [bru, ppb(["alle", "ute"]), hyb(["alle", "sorter", "par"]), hkfeil]])(n, r)
 });
-/* ==================== Nynorsk ==================== */
-/* ---------- Norske ord i stedet for an-, be-, -het og -else ---------- */
-const ORDREG = {
-  b: ["Ord med be-", "Mange ord med **be-** har et eget ord på nynorsk: *begynnelse* → **byrjing**, *begrunnelse* → **grunngjeving**.", "Hvilket norsk ord betyr det samme?"],
-  h: ["-het blir -leik, -dom, -semd eller -heit", "Endelsen **-het** finnes ikke på nynorsk. Den blir *-leik, -dom, -semd* eller *-heit*, og noen ord er helt nye: *sannhet* → **sanning**.", "Kan ordet ende på *-leik, -dom* eller *-semd*?"],
-  e: ["-else blir -ing, -nad eller -sle", "Endelsen **-else** blir som regel **-ing** på nynorsk: *opplevelse* → **oppleving**. Noen få har helt egne former: *avgjørelse* → **avgjerd**.", "Kan ordet ende på *-ing*?"],
-  k: ["Eget ord på nynorsk", "Ordet har sin egen form på nynorsk. Slike ord må du lære.", "Har du sett ordet i en nynorsk tekst før?"]
-};
-const ORDB9 = sbank(`
-Vi hadde ei fin [oppleving|opplevelse] på fjellet.|e|opplevelse
-Dette er ei viktig [hending|hendelse] i historia.|e|hendelse
-Eg er sikker på at han seier [sanninga|sannheten].|h|sannhet
-Dei gifta seg av [kjærleik|kjærlighet].|h|kjærlighet
-Fuglen gir oss ei kjensle av [fridom|frihet].|h|frihet
-Ho har ein alvorleg [sjukdom|sykdom].|k|sykdom
-Det skjedde ei [ulykke|ulykkelse] i svingen.|k||Ordet er likt på bokmål og nynorsk. Ikke alle ord er ulike! (*Ulukke* er også riktig.)
-Ho har ein god [eigenskap|egenskap].|k|egenskap
-Dette er [byrjinga|begynnelsen] på noko nytt.|e|begynnelse
-Ho [skildra|beskrev] utsikta for oss.|b|beskrive|Verbet *beskrive* kan brukes på nynorsk, men da heter fortida *beskreiv*. **Skildre** er et godt nynorsk ord.
-Det var ei stor [overrasking|overraskelse].|e|overraskelse
-Snøen låg, og [stilla|stillheten] var total.|h|stillhet
-# 2
-Forskarane gjorde ei [oppdaging|oppdagelse].|e|oppdagelse
-Styret la fram [grunngjevinga|begrunnelsen] i går.|b|begrunnelse
-Dei opna ei ny [utstilling|utstillelse] om steinalderen.|e||Her har både bokmål og nynorsk **-ing**.
-Det er ein [føresetnad|forutsetning] at alle får vere med.|k|forutsetning
-[Einsemda|Ensomheten] var det verste.|h|ensomhet
-Politiet set i gang ei [undersøking|undersøkelse].|e|undersøkelse
-[Tryggleiken|Sikkerheten] til barna kjem først.|h|sikkerhet
-Leiaren har stor [påverknad|påvirkning] på laget.|k|påvirkning
-Dette er ei god [skildring|beskrivelse] av byen.|b|beskrivelse
-Det er ein stor [likskap|likhet] mellom søskena.|h|likhet
-Dei kom fram til [semje|enighet] etter to timar.|h|enighet
-Eg har høyrt den [forteljinga|fortellingen] før.|k|fortelling
-# 3
-[Merksemda|Oppmerksomheten] gjorde henne flau.|h|oppmerksomhet
-Han tok ei [avgjerd|avgjørelse] med ein gong.|e|avgjørelse
-Det finst ingen [løyndomar|hemmeligheter] her.|h|hemmelighet
-[Utfordringa|Utfordringen] er å få alle med.|e|utfordring|Ord på *-ing* er hunkjønn på nynorsk: *ei utfordring – utfordringa*.
-Eg har stor [vørdnad|ærbødighet] for arbeidet deira.|h|ærbødighet|*Vørdnad* betyr *stor respekt*. Mange nynorske substantiv ender på **-nad**.
-Det var rein [dumskap|dumhet] å gå på isen.|h|dumhet
-Toget har ein [fart|hastighet] på 200 kilometer i timen.|h|hastighet
-Alle har [rett|rettighet] til å bli høyrde.|h|rettighet
-Krigen førte til stor [liding|lidelse].|e|lidelse
-Vi trong [kunnskapane|kunnskapene] hennar.|k|kunnskap|*Kunnskap* er hankjønn, og da heter det **-ane** i bestemt flertall.
-[Dugleiken|Dyktigheten] hennar imponerte alle.|h|dyktighet
-Det er ei [plage|plagelse] med all støyen.|e|plage|Enkle ord er ofte best: **plage** er likt på bokmål og nynorsk.`, ORDREG);
-const AVLE = medGrad(`
-0|sannhet|sanning
-1|kjærlighet|kjærleik
-1|sikkerhet|tryggleik
-1|størrelse|storleik
-2|frihet|fridom
-2|sykdom|sjukdom
-2|ungdom|ungdom
-3|ensomhet|einsemd
-3|oppmerksomhet|merksemd
-0|opplevelse|oppleving
-0|undersøkelse|undersøking
-0|hendelse|hending
-2|visdom|visdom
-1|godhet|godleik
-# 2
-0|overraskelse|overrasking
-0|utvikling|utvikling
-4|forskjell|skilnad
-4|påvirkning|påverknad
-4|søknad|søknad
-2|barndom|barndom
-2|rikdom|rikdom
-3|sparsomhet|sparsemd`, ([k, bm, nn]) => ({ k: +k, bm, nn }));
-const AVN = ["-ing", "-leik", "-dom", "-semd", "-nad"], ORDP = R(`forskjell|skilnad|1\nmulighet|moglegheit\nsannhet|sanning\nkjærlighet|kjærleik\nfrihet|fridom\nensomhet|einsemd\nsikkerhet|tryggleik\noppmerksomhet|merksemd\nopplevelse|oppleving\nundersøkelse|undersøking\nhendelse|hending\nbegynnelse|byrjing\nanledning|høve|1\nanbefale|tilrå|1\nbekrefte|stadfeste|1\nbevegelse|rørsle|1\nbegrunnelse|grunngjeving\nstørrelse|storleik|1\navgjørelse|avgjerd\nforutsetning|føresetnad\npåvirkning|påverknad\nsykdom|sjukdom\nhemmelighet|løyndom\nformål|føremål|1`);
-const ORDK = ORDP.filter(x => !x[2]);
-const avsort = (r, n) => { const g = r.trekk([0, 1, 2, 3, 4], n > 3 ? 4 : 3).sort((a, b) => a - b), l = paaGrad(AVLE, n, 40), m = g.flatMap(k => r.trekk(l.filter(x => x.k === k), 2)); return { type: "sorter", sp: "Ordene står på bokmål. Hvilken **endelse** får de på nynorsk?", kurver: g.map(k => AVN[k]), ting: m.map(x => [x.bm, g.indexOf(x.k)]), hint: "Prøv å si ordet på nynorsk med hver endelse.", losning: { t: "Slik blir ordene:", f: F.tabell([["Bokmål", "Nynorsk"], ...m.map(x => [x.bm, `{gronn:${x.nn}}`])]) } }; };
-const avskriv = (r, n) => { const x = r.av(ORDK); return { type: "tekst", sp: `Skriv et godt **nynorsk** ord for **${x[0]}**.`, svar: [x[1], ...({ moglegheit: ["mogelegheit", "høve"], byrjing: ["starten", "start", "opphav"], grunngjeving: ["grunngiving"], avgjerd: ["avgjersle"], fridom: ["fridomen"], "skilnad": ["ulikskap"], tryggleik: ["sikkerheit"], oppleving: [], stadfeste: ["bekrefte"], "høve": ["sjanse"], undersøking: ["gransking"], "tilrå": ["rå til"], "løyndom": ["hemmelegheit"], hending: ["hendelse"], "føremål": ["formål"], storleik: ["storleiken"], merksemd: ["merksemda"] }[x[1]] || [])], haand: false, hint: `Ordet begynner på *${x[1].slice(0, 2)}-*.`, losning: { t: `**${stor(x[0])}** er **${x[1]}** på nynorsk.`, f: setn([X(x[0], x[1])]) } }; };
-ferdighet({
-  id: "s9-nynorsk-ord", fag: "skriving", trinn: 9, kap: "Nynorsk", navn: "Gode nynorske ord", ikon: "-leik", om: "Skilnad, kjærleik og høve i stedet for bokmålsord.",
-  forklar: () => [
-    { t: "Nynorsk bygger på dialektene. Derfor har språket ofte **egne ord** der bokmål har ord fra tysk og dansk.", f: F.tabell([["Bokmål", "Nynorsk"], ["forskjell", "skilnad"], ["anledning", "høve"], ["bevegelse", "rørsle"]]) },
-    { t: "Endelsen **-het** finnes ikke. Den blir **-leik, -dom, -semd** eller **-heit**.", f: linjer([[X("kjærlighet", "kjærleik")], [X("frihet", "fridom")], [X("ensomhet", "einsemd")], [X("mulighet", "moglegheit")]], { s: 19 }) },
-    { t: "Endelsen **-else** blir som regel **-ing**. Slike ord er hunkjønn: *ei oppleving – opplevinga*.", f: linjer([[X("opplevelse", "oppleving")], [X("undersøkelse", "undersøking")], [X("hendelse", "hending")]], { s: 19 }) },
-    { t: "Kan du bruke et **verb**? Det er ofte den enkleste løsningen, og den mest nynorske.", f: setn([X("Vi foretok en undersøkelse.", "Vi undersøkte saka.")]) },
-    { t: "Noen bokmålslignende ord er **også** lov: *forskjell, anledning, anbefale, størrelse* står i nynorskordboka. Men *skilnad, høve, tilrå* og *storleik* gir bedre flyt.", f: linjer([[["forskjell", "graa", "lov"], ["skilnad", "gronn", "godt valg"]], [["anledning", "graa", "lov"], ["høve", "gronn", "godt valg"]]], { p: .8 }) },
-    { t: "**Vanlig feil:** å tro at alle ord må være ulike. *Ulykke, ungdom, søknad, lys* og *språk* er like på bokmål og nynorsk.", f: F.brikker(["ungdom", "søknad", "språk"], { s: 22 }) }
-  ],
-  oppgave: (n, r) => graderV([[a => smaskin(a, 1, ORDB9, { nn: true, uten: ["par"] }), parTo("Finn parene: bokmål og nynorsk.", ORDP.slice(0, 14).map(x => x.slice(0, 2)), ["Bokmål", "Nynorsk"])], [a => smaskin(a, 2, ORDB9, { nn: true, uten: ["par"] }), avsort, parTo("Finn parene: bokmål og nynorsk.", ORDP.map(x => x.slice(0, 2)), ["Bokmål", "Nynorsk"])], [a => smaskin(a, 3, ORDB9, { nn: true, uten: ["hvorfor", "par"] }), a => smaskin(a, 3, ORDB9, { nn: true, uten: ["par"] }), avsort], [a => smaskin(a, 4, ORDB9, { nn: true, uten: ["par"] }), avskriv, avsort], [a => smaskin(a, 5, ORDB9, { nn: true, uten: ["par"] }), avskriv]])(n, r),
-  rask: r => { const x = r.av(ORDP), f = r.trekk(ulikt(ORDP.map(y => y[1]), x[1]), 2); return { q: x[0], svar: x[1], feil: [...(x[2] ? [] : [x[0]]), ...f].slice(0, 3) }; }
-});
-
-/* ---------- Samsvar: adjektiv og partisipp ---------- */
-const SAMN = ["Vanlig: – / -t / -e", "På -leg: ingen -t", "På -en: -en / -e / -ne", "Uregelrett"], SAMB = {
-  bank: medGrad(`
-0|fin|fin|fint|fine
-0|stor|stor|stort|store
-0|rød|raud|raudt|raude
-0|lang|lang|langt|lange
-0|varm|varm|varmt|varme
-1|vanskelig|vanskeleg|vanskeleg|vanskelege
-1|vanlig|vanleg|vanleg|vanlege
-1|farlig|farleg|farleg|farlege
-1|hyggelig|hyggeleg|hyggeleg|hyggelege
-2|åpen|open|ope/opent|opne
-2|voksen|vaksen|vakse|vaksne
-3|liten|liten|lite|små
-3|gammel|gammal|gammalt|gamle
-3|blå|blå|blått|blå/blåe
-# 2
-0|hvit|kvit|kvitt|kvite
-0|høy|høg|høgt|høge
-0|dyp|djup|djupt|djupe
-0|sjuk|sjuk|sjukt|sjuke
-1|tydelig|tydeleg|tydeleg|tydelege
-1|ærlig|ærleg|ærleg|ærlege
-2|skriven (skrevet)|skriven|skrive|skrivne
-2|komen (kommet)|komen|kome|komne
-2|stolen (stjålet)|stolen|stole|stolne
-2|funnen (funnet)|funnen|funne|funne
-3|ny|ny|nytt|nye
-3|egen|eigen|eige|eigne
-3|dum|dum|dumt|dumme
-# 3
-0|frisk|frisk|friskt|friske
-0|god|god|godt|gode
-1|herlig|herleg|herleg|herlege
-1|skikkelig|skikkeleg|skikkeleg|skikkelege
-2|broten (brutt)|broten|brote|brotne
-2|frosen (frossen)|frosen|frose|frosne
-2|bunden (bundet)|bunden|bunde|bundne/bunde
-2|boren (båret)|boren|bore|borne
-3|annen|annan|anna|andre
-3|sann|sann|sant|sanne`, ([k, bm, a, b, c]) => ({ k: +k, bm: bm.replace(/^\S+ \((\S+)\)$/, "$1"), ord: a, f: [a, b, c].map(y => y.split("/")) })),
-  kol: ["hankjønn", "intetkjønn", "flertall"], N: SAMN, spor: x => [1, 2], hint: "Se på substantivet: Er det *ein, ei, eit* eller flere?",
-  sp: [x => `Dette er ein ___ ting.`, x => ({ kome: "Brevet er endeleg ___.", stole: "Biletet er ___.", funne: "Sporet er ___.", bore: "Barnet vart ___ inn.", bunde: "Tauet er ___ fast.", frose: "Vatnet er ___.", brote: "Glaset er ___.", skrive: "Brevet er ___ for hand." }[x.f[1][0]] || `Dette er eit ___ døme.`), x => ({ komne: "Gjestene er endeleg ___.", stolne: "Bileta er ___.", funne: "Spora er ___.", borne: "Barna vart ___ inn.", bundne: "Taua er ___ fast.", frosne: "Vatna er ___.", brotne: "Glasa er ___.", skrivne: "Breva er ___ for hand." }[x.f[2][0]] || `Dette er to ___ døme.`)],
-  regel: x => ["De fleste adjektiv får **-t** i intetkjønn og **-e** i flertall.", "Adjektiv på **-leg** får **ikke** *-t* i intetkjønn: *eit vanskeleg ord*. I flertall får de **-e**.", "Ord på **-en** mister *n* i intetkjønn (*ope, skrive*) og får **-ne** i flertall (*opne, skrivne*). Det gjelder også partisipp av sterke verb etter *er* og *blir*.", "Dette ordet har sitt eget mønster og må læres."][x.k],
-  falsk: (x, i) => { const [a, b, c] = x.f.map(y => y[0]); return i === 1 ? [x.k === 1 ? a + "t" : x.k === 2 ? a + "t" : a, c, x.k === 1 ? a.replace(/eg$/, "ig") : x.k === 2 ? b + "t" : "", x.k === 3 ? a + "et" : ""] : i === 2 ? [a, b, x.k === 1 ? a.replace(/leg$/, "lige") : "", x.k === 2 ? a + "e" : a + "er"] : [b, c]; },
-  sort: "Hvilket mønster følger ordet på nynorsk?", sorthint: "Ender ordet på *-leg* eller *-en*?"
-};
-const SAMREG = { l: ["-leg uten -t", "Adjektiv på **-leg** får ikke *-t* i intetkjønn: *eit farleg dyr*.", "Hvordan ender adjektivet?"], t: ["Intetkjønn: -t", "I **intetkjønn** får de fleste adjektiv **-t**: *huset er stort*.", "Er substantivet *eit*-ord?"], f: ["Flertall: -e", "I **flertall** får adjektivet **-e**.", "Er det én eller flere?"], p: ["Sterke partisipp bøyes", "Partisipp av **sterke verb** retter seg etter substantivet når det står etter *er, var* eller *blir*: *boka er skriven, brevet er skrive, bøkene er skrivne*.", "Er substantivet *ein, ei, eit* eller flere?"], h: ["Etter har: ingen bøyning", "Etter **har** og **hadde** bøyes partisippet aldri. Det har samme form som i intetkjønn: *Eg har skrive.*", "Står det *har* eller *er* foran?"] };
-const SAMS = sbank(`
-Dette er eit [farleg|farlig|farlegt] dyr.|l
-Huset er [stort|stor|store].|t
-Bøkene er [gamle|gammal|gammalt].|f
-Eg har eit [vanskeleg|vanskelig|vanskelegt] spørsmål.|l
-Skoa mine er [nye|ny|nytt].|f
-Eplet er [raudt|raud|raude].|t
-Eg har [skrive|skriven|skrivne] eit brev.|h
-Dørene er [opne|open|ope].|f
-Vatnet er [kaldt|kald|kalde].|t
-Det var eit [hyggeleg|hyggelig|hyggelegt] møte.|l
-Dei har [kome|komen|komne] heim.|h
-Vindauget er [ope|open|opne].|t||*Open* heter **ope** (eller *opent*) i intetkjønn.
-# 2
-Boka er [skriven|skrive|skrivne] av ei ung jente.|p
-Brevet er [skrive|skriven|skrevet] for hand.|p
-Breva er [skrivne|skriven|skrive] på nynorsk.|p
-Sykkelen min er [stolen|stole|stjålet].|p
-Gjestene er [komne|komen|kome].|p
-Han er endeleg [komen|kome|komne] heim.|p
-Nøkkelen er [funnen|funne|funnet].|p
-Ho har [funne|funnen|funnet] nøkkelen.|h
-Dette er eit [vanleg|vanlig|vanlegt] problem.|l
-Tjuven har [stole|stolen|stjålet] sykkelen.|h
-# 3
-Songen vart [sungen|sunge|sunget] av heile koret.|p
-Alle songane vart [sungne|sungen|sunge].|p
-Isen er [broten|brote|brutt] opp.|p
-Dei har [brote|broten|brotne] reglane.|h
-Avtalen er [broten|brote|brutt].|p
-Løfta er [brotne|broten|brote].|p
-Kjøtet er [frose|frosen|frosne].|p
-Hendene mine er heilt [frosne|frosen|frose].|p
-Det er eit [tydeleg|tydelig|tydelegt] teikn.|l
-Hunden er [bunden|bunde|bundet] til treet.|p
-Hundane er [bundne|bunden|bundet] til treet.|p`, SAMREG);
-ferdighet({
-  id: "s9-nynorsk-samsvar", fag: "skriving", trinn: 9, kap: "Nynorsk", navn: "Samsvar på nynorsk", ikon: "-e -ne", om: "Boka er skriven, brevet er skrive, bøkene er skrivne.",
-  forklar: () => [
-    { t: "**Adjektivet** retter seg etter substantivet, som på bokmål: ingen endelse, **-t** eller **-e**.", f: linjer([["ein", ["fin", "bla"], "dag"], ["eit", ["fin{rod:t}", "gronn"], "hus"], ["to", ["fin{rod:e}", "lilla"], "hus"]], { s: 19 }) },
-    { t: "Adjektiv på **-leg** får **ikke** *-t* i intetkjønn.", f: linjer([["eit", X("farlegt", "farleg"), "dyr"], ["to", ["farleg{rod:e}", "lilla"], "dyr"]], { s: 19 }) },
-    { t: "Ord på **-en** mister *n* i intetkjønn og får **-ne** i flertall.", f: F.tabell([["", "open", "skriven"], ["ein / ei", "open", "skriven"], ["eit", "ope", "skrive"], ["fleire", "opne", "skrivne"]]) },
-    { t: "Her er nynorsk ulik bokmål: **Partisipp av sterke verb** bøyes også etter *er* og *blir*. Det må med!", f: linjer([["Boka er", ["skriven", "bla", "ei bok"], "."], ["Brevet er", ["skrive", "gronn", "eit brev"], "."], ["Bøkene er", ["skrivne", "lilla", "fleire"], "."]], { p: 1, s: 18 }) },
-    { t: "**Vanlig feil:** å bøye etter *har*. Etter **har** er formen alltid den samme: *Eg har skrive boka. Eg har skrive bøkene.*", f: setn(["Eg har", X("skrivne", "skrive"), "bøkene."]) },
-    { t: "Partisipp av **svake** verb, som *kjøpt* og *gløymt*, kan du velge om du vil bøye etter *er*: *Dei er kjøpt* eller *Dei er kjøpte*. Begge er riktige.", f: linjer([["Billettane er", ["kjøpt", "gronn"], "/", ["kjøpte", "gronn"], "."]]) }
-  ],
-  oppgave: (n, r) => graderV([[tabmaskin(SAMB, G5(["valg", "sorter"])), a => smaskin(a, 1, SAMS, { nn: true })], [tabmaskin(SAMB), a => smaskin(a, 2, SAMS, { nn: true })], [tabmaskin(SAMB, G5(["feilrute", "skriv", "flere"])), a => smaskin(a, 3, SAMS, { nn: true })], [tabmaskin(SAMB, G5(["skriv", "flere"])), a => smaskin(a, 4, SAMS, { nn: true }), a => smaskin(a, 4, SAMS, { nn: true })], [a => smaskin(a, 5, SAMS, { nn: true }), a => smaskin(a, 5, SAMS, { nn: true }), tabmaskin(SAMB, G5(["skriv"]))]])(n, r)
-});
-
-/* ---------- Uregelrette substantiv og verb ---------- */
-const URS = {
-  bank: medGrad(`
-0|en mann|mann|mannen|menn|mennene|mannar/mannane
-1|ei bok|bok|boka|bøker|bøkene|bokar/bøkane
-1|en hånd|hand|handa|hender|hendene|handar/hendane
-1|ei natt|natt|natta|netter|nettene|nattar/nettane
-0|en fot|fot|foten|føter|føtene|fotar/føtane
-0|en far|far|faren|fedrar|fedrane|fedrer/fedrene
-1|ei mor|mor|mora|mødrer|mødrene|mødrar/mødrane
-0|en bror|bror|broren|brør|brørne|brorar/brørane
-1|ei søster|søster|søstera|søstrer|søstrene|søstrar/søstrane
-1|ei datter|dotter|dottera|døtrer|døtrene|dottrar/døtrane
-2|et øye|auge|auget|auge|auga|augar/augane
-0|en sommer|sommar|sommaren|somrar|somrane|sommarar/sommarane
-# 2
-0|en vinter|vinter|vinteren|vintrar|vintrane|vinterar/vinterane
-0|en finger|finger|fingeren|fingrar|fingrane|fingerar/fingerane
-1|ei tann|tann|tanna|tenner|tennene|tannar/tennane
-1|ei tå|tå|tåa|tær|tærne|tærar/tærane
-1|ei ku|ku|kua|kyr|kyrne|kuar/kyrane
-0|en ting|ting|tingen|ting|tinga|tingar/tingane
-0|en feil|feil|feilen|feil|feila|feilar/feilane
-0|en bonde|bonde|bonden|bønder|bøndene|bondar/bøndane
-1|ei rot|rot|rota|røter|røtene|røtar/røtane
-0|en sønn|son|sonen|søner|sønene|sonar/sønane
-1|ei gås|gås|gåsa|gjæser|gjæsene|gåsar/gjæsane
-2|et tre|tre|treet|tre|trea|treer/treene/treane`, ([k, bm, a, b, c, d, g]) => ({ k: +k, bm, ord: ["ein ", "ei ", "eit "][+k] + a, f: [[a], [b], [c], [d]], g: g.split("/") })).filter(x => x),
-  kol: ["ubestemt entall", "bestemt entall", "ubestemt flertall", "bestemt flertall"], N: ["Hankjønn", "Hunkjønn", "Intetkjønn"], spor: () => [2, 3], hint: "Skifter ordet vokal i flertall?",
-  sp: [x => `Eg ser ${x.ord.split(" ")[0]} ___.`, x => `Sjå på ${x.k === 2 ? "det" : "den"} ___!`, x => "Eg ser fleire ___.", x => "Sjå på dei ___!"],
-  regel: x => { const [a, , c] = x.f.map(y => y[0]); return c === a ? `*${stor(x.ord)}* er likt i entall og flertall, og bestemt flertall ender på **-a**.` : /[æøåeyo]/.test(c[1] || "") && c.slice(0, 2) !== a.slice(0, 2) || c.replace(/[^aeiouyæøå]/g, "")[0] !== a.replace(/[^aeiouyæøå]/g, "")[0] ? `*${stor(x.ord)}* **skifter vokal** i flertall: *${a} – ${c}*.` : `*${stor(x.ord)}* mister en vokal i flertall: *${a} – ${c}*.`; },
-  falsk: (x, i) => i === 2 ? [x.g[0], x.f[3][0], x.f[0][0] === x.f[2][0] || /^(son|tå|bok)$/.test(x.f[0][0]) ? "" : x.f[0][0] + "er"] : [x.g[1], x.f[2][0] === x.f[0][0] ? x.g[2] : x.f[2][0], /^(son|tå|bok)$/.test(x.f[0][0]) ? "" : x.f[0][0] + "ene"],
-  sort: "Hvilket kjønn har ordet på nynorsk?", sorthint: "Heter det *ein, ei* eller *eit*?"
-};
-const URV = {
-  bank: medGrad(`
-0|være|vere|er|var|vore
-0|gjøre|gjere|gjer|gjorde|gjort
-0|si|seie|seier|sa|sagt
-0|vite|vite|veit|visste|visst
-0|gå|gå|går|gjekk|gått
-0|få|få|får|fekk|fått
-0|se|sjå|ser|såg|sett
-0|komme|kome|kjem|kom|kome/komme
-0|spørre|spørje|spør|spurde|spurt
-0|legge|leggje|legg|la|lagt
-0|stå|stå|står|stod|stått
-0|dra|dra|drar/dreg|drog|dradd/dratt/drege
-# 2
-0|ligge|liggje|ligg|låg|lege
-0|sitte|sitje|sit|sat|sete
-0|le|le|ler|lo|ledd/lett
-0|gi|gje|gjev/gir|gav|gjeve/gitt
-0|slå|slå|slår|slo|slege/slått
-0|velge|velje|vel|valde|valt
-0|telle|telje|tel|talde|talt
-0|selge|selje|sel|selde|selt
-0|sette|setje|set|sette|sett
-0|ta|ta|tar/tek|tok|tatt/teke
-0|skjære|skjere|skjer|skar|skore
-0|bære|bere|ber|bar|bore`, ([k, bm, inf, a, b, c]) => ({ k: 0, bm: "å " + bm, ord: "å " + inf, bmi: bm, f: [a, b, c].map(y => y.split("/")) })),
-  kol: ["presens", "preteritum", "presens perfektum"], N: ["Uregelrett"], spor: () => [0, 1, 2], hint: "Prøv setningen i nåtid (*no*), fortid (*i går*) og med *har*.",
-  sp: [() => "No ___ eg.", () => "I går ___ eg.", () => "Eg har ___."],
-  regel: x => `*${stor(x.ord)}* har egne former som må læres: **${x.f.map(y => y[0]).join(" – ")}**.`,
-  falsk: (x, i) => ({ vere: [["ær", "verer"], ["værte", "vore"], ["vært", "vart"]], gjere: [["gjør", "gjerar"], ["gjore", "gjør"], ["gjorde", "gjør"]], seie: [["sier", "seiar"], ["sagde", "seiet"], ["seiet", "sa"]], vite: [["vet", "vitar"], ["vissa", "vitte"], ["visste", "vitt"]], "gå": [["gåar", "gjenger"], ["gikk", "gjikk"], ["gjekk", "gåtte"]], "få": [["fåar", "fåer"], ["fikk", "fåtte"], ["fekk", "fåtte"]], "sjå": [["sjåar", "sjår"], ["så", "sjådde"], ["såg", "sjådd"]], kome: [["kommer", "komar"], ["kjem", "komde"], ["kommet", "kjem"]], "spørje": [["spørrer", "spørjer"], ["spurte", "spørja"], ["spurde", "spørt"]], leggje: [["legger", "leggjer"], ["legte", "lagde"], ["leggja", "ligge"]], "stå": [["ståar", "stårer"], ["stådde", "sto"], ["stod", "stådd"]], dra: [["draer", "dragar"], ["dradde", "drar"], ["drog", "draga"]], liggje: [["ligger", "liggjer"], ["lå", "ligga"], ["ligget", "låg"]], sitje: [["sitter", "sitjer"], ["satt", "sitta"], ["sittet", "sat"]], le: [["lear", "leer"], ["ledde", "lea"], ["lo", "leet"]], gje: [["giver", "gjevar"], ["ga", "gjevde"], ["gav", "gjevet"]], "slå": [["slåar", "slåer"], ["slådde", "slår"], ["slo", "slådd"]], velje: [["velger", "veljer"], ["valgte", "velja"], ["valgt", "valde"]], telje: [["teller", "teljer"], ["telte", "telja"], ["talde", "telja"]], selje: [["selger", "seljer"], ["solgte", "selja"], ["solgt", "selde"]], setje: [["setter", "setjer"], ["satte", "setja"], ["satt", "setja"]], ta: [["tager", "taar"], ["tadde", "tar"], ["tok", "tatte"]], skjere: [["skjærer", "skjerar"], ["skjerte", "skjera"], ["skåret", "skar"]], bere: [["berer", "berar"], ["berte", "bera"], ["båret", "bar"]] }[x.ord.slice(2)] || [[], [], []])[i]
-};
-ferdighet({
-  id: "s9-nynorsk-uregel", fag: "skriving", trinn: 9, kap: "Nynorsk", navn: "Uregelrette ord på nynorsk", ikon: "bøker", om: "Menn, hender, bøker, visste og gjekk.",
-  forklar: () => [
-    { t: "De vanligste ordene i språket er ofte **uregelrette**. Vi bruker dem så mye at de gamle formene har overlevd.", f: F.tabell([["Entall", "Flertall"], ["ein mann", "fleire menn"], ["ei hand", "fleire hender"], ["ei bok", "fleire bøker"], ["ein fot", "fleire føter"]]) },
-    { t: "I mange ord **skifter vokalen** i flertall. Bestemt form får da som regel **-ene**: *bøkene, hendene*.", f: linjer([[["bok", "bla"], "→", ["b{rod:ø}ker", "gronn"], "→", ["bøkene", "gronn"]], [["natt", "bla"], "→", ["n{rod:e}tter", "gronn"], "→", ["nettene", "gronn"]]], { p: 1 }) },
-    { t: "Ord på **-er** og **-ar** mister en vokal: *sommar – somrar*, *finger – fingrar*, *vinter – vintrar*.", f: linjer([[X("sommarar", "somrar")], [X("fingerar", "fingrar")]], { s: 19 }) },
-    { t: "Disse **verbene** trenger du hver eneste dag. Lær rekkene som en regle.", f: F.tabell([["No", "I går", "Eg har"], ["er", "var", "vore"], ["gjer", "gjorde", "gjort"], ["veit", "visste", "visst"], ["går", "gjekk", "gått"], ["seier", "sa", "sagt"]]) },
-    { t: "**Vanlig feil:** å legge til *-er* i presens der nynorsk ikke har endelse: *kommer, ligger, spørrer*.", f: linjer([["Eg", X("kommer", "kjem"), "i morgon."], ["Boka", X("ligger", "ligg"), "der."], ["Ho", X("spørrer", "spør"), "alltid."]]) }
-  ],
-  oppgave: (n, r) => (r.sjanse(.5) ? tabmaskin(URS, [, ["valg", "valg", "par"], ["valg", "rekke", "form"], ["rekke", "feilrute", "skriv", "flere"], ["skriv", "flere", "feilrute"], ["skriv", "skriv", "flere"]]) : tabmaskin(URV, [, ["valg", "valg", "par"], ["valg", "rekke"], ["rekke", "feilrute", "skriv", "flere"], ["skriv", "flere", "feilrute"], ["skriv", "skriv", "flere"]]))(r, n),
-  rask: r => { const B = r.sjanse(.5) ? URS : URV, x = r.av(B.bank), i = r.av(B.spor(x)); return { q: B === URS ? `${x.ord} → fleire${i === 3 ? " (bestemt)" : ""}` : `${x.ord}: ${["no …", "i går …", "eg har …"][i]}`, svar: x.f[i][0], feil: gale(B, x, i).slice(0, 2).concat(gale(B, x, i).length < 2 ? [x.f[0][0] + "ane"] : []) }; }
-});
-
-/* ---------- Bindeord på nynorsk ---------- */
-const BIREG = {
-  v: ["Vilkår", "*Hvis* heter **dersom**, **viss** eller **om** på nynorsk.", "Er noe et krav for at noe annet skal skje?"],
-  m: ["Motsetning", "*Selv om* heter **sjølv om**, og *til tross for* heter **trass i** (*til tross for* er også lov). *Likevel* er likt.", "Står de to delene mot hverandre?"],
-  t: ["Tid", "*Siden* heter **sidan**, *fremdeles* heter **framleis**, *etter hvert* heter **etter kvart** og *hver gang* heter **kvar gong**. *Mens* kan hete **medan**.", "Handler det om når noe skjer?"],
-  a: ["Årsak og følge", "*Derfor* kan hete **derfor** eller **difor**, og *fordi* er likt. *På grunn av* er også likt.", "Hva er årsaken, og hva er følgen?"],
-  d: ["Eksempel og tillegg", "*Blant annet* heter **mellom anna**, *for eksempel* kan hete **til dømes**, og *dessuten* heter **dessutan**.", "Kommer det et eksempel eller noe i tillegg?"],
-  s: ["Andre småord", "De vanligste småordene må du kunne: *bare* → **berre**, *fra* → **frå**, *sammen* → **saman**, *uten* → **utan**, *hvor* → **kvar**.", "Hvilket ord ville du sett i en nynorsk avis?"]
-};
-const BIND9 = sbank(`
-Du kan bli med [dersom|hvis] du vil.|v|hvis
-Vi gjekk ut [sjølv om|selv om] det regna.|m|selv om
-Eg er heime [frå|fra] klokka tre.|s|fra
-Ho likar [berre|bare] raude eple.|s|bare
-Hunden låg [mellom|mellan] sofaen og bordet.|s||**Mellom** er likt på bokmål og nynorsk.
-Eg har budd her [sidan|siden] eg var liten.|t|siden
-Dei selde mykje, [mellom anna|blant annet] brød og ost.|d|blant annet
-Turen var lang. [Dessutan|Dessuten] regna det.|d|dessuten
-[Viss|Hvis] du spør, får du svar.|v|hvis
-Ho kom [likevel|likavel], heldigvis.|m||**Likevel** er likt på bokmål og nynorsk.
-Vi må snakke [saman|sammen] om dette.|s|sammen
-Vi gjekk [gjennom|gjennem] skogen.|s||**Gjennom** er likt på bokmål og nynorsk.
-# 2
-Eg tek bussen [i staden for|i stedet for] bilen.|d|i stedet for|*I stedet for* heter **i staden for** på nynorsk.
-Ho er den einaste [utanom|utenom] meg som veit det.|s|utenom
-Vi har ikkje sett han [sidan|siden] i fjor.|t|siden
-Ho er [nemleg|nemlig] veldig flink til å teikne.|a|nemlig|*Nemlig* heter **nemleg**, fordi *-lig* blir **-leg**.
-Dei er flinke, [begge|beggje] to.|s||**Begge** er likt på bokmål og nynorsk.
-[Medan|Imedens] dei andre sov, skreiv ho ferdig.|t|mens
-Eg har [verken|hverken] sett eller høyrt han.|s|hverken|*Hverken* skrives **verken** på nynorsk.
-# 3
-Han sa det høgt, [slik at|således at] alle høyrde det.|a|slik at
-[Heller ikkje|Heller ikke] i dag fekk vi svar.|s|heller ikke
-Prisen aukar. [Følgjeleg|Følgelig] kjøper færre varene.|a|følgelig
-Det er [framleis|fremdeles] kaldt ute.|t|fremdeles
-[Etter kvart|Etter hvert] vart det stille.|t|etter hvert
-Vi kan møtast [kvar som helst|hvor som helst].|s|hvor som helst
-[Kvar gong|Hver gang] det snør, blir han glad.|t|hver gang
-[Uansett kva|Uansett hva] som skjer, held vi saman.|v|uansett hva
-[På den eine sida|På den ene siden] er det billig.|m|på den ene siden
-Laget vann, [sjølv utan|selv uten] kapteinen.|m|selv uten
-Ho gjekk [utan å|uten å] seie noko.|s|uten å
-Eg fann alt [bortsett frå|bortsett fra] nøkkelen.|s|bortsett fra
-Ho er [i alle fall|i hvert fall] trygg no.|m|i hvert fall`, BIREG);
-// Hvilket bindeord gir mening? relasjon | setning med [riktig|galt|galt], alt på nynorsk
-const BIMEN = sbank(`
-Det regna heile dagen. [Likevel|Difor|Til dømes] gjekk vi på tur.|m
-Bussen var full. [Difor|Likevel|Til dømes] måtte vi gå.|a
-Mange dyr søv om vinteren, [til dømes|sjølv om|difor] bjørnen.|d
-[Sjølv om|Fordi|Dersom] eg øvde mykje, fekk eg det ikkje til.|m
-[Dersom|Sjølv om|Medan] du skundar deg, rekk du bussen.|v
-Eg blir heime [fordi|sjølv om|dersom] eg er sjuk.|a
-[Medan|Dersom|Slik at] mor laga mat, dekte eg bordet i går.|t
-Ho las høgt [slik at|sjølv om|fordi] alle kunne høyre det.|a
-# 2
-Hytta er lita. [Dessutan|Likevel|Til dømes] manglar ho straum.|d
-Han var trøytt, men [likevel|difor|til dømes] sprang han heile vegen.|m
-[Etter at|Dersom|Sjølv om] vi hadde ete, gjekk vi ut i sola.|t
-Broren min elskar fisk. Eg, [derimot|difor|til dømes], held meg til pasta.|m
-[Trass i|På grunn av|Til dømes] stormen kom båten fram i tide.|m
-[På grunn av|Trass i|Til dømes] stormen låg båten i hamn i tre dagar.|a
-Du får låne boka [dersom|sjølv om|slik at] du lovar å ta vare på henne.|v
-Vi kan spare straum på mange måtar. Vi kan [mellom anna|likevel|derimot] dusje kortare.|d`, Object.fromEntries(Object.entries(BIREG).map(([k, v]) => [k, [v[0], { v: "Den ene setningen er et **vilkår** for den andre.", m: "Setningene står i **motsetning** til hverandre.", t: "Setningene henger sammen i **tid**.", a: "Den ene setningen er **årsaken** til den andre.", d: "Den andre setningen gir et **eksempel** eller et **tillegg**.", s: "" }[k], "Les begge setningene. Hvordan henger de sammen?"]])));
-const bimen = b => (r, n) => smaskin(r, n, BIMEN, { nn: true, velg: "Teksten er på nynorsk. Hvilket bindeord gir mening?", velgAlle: "Teksten er på nynorsk. Hvilket bindeord gir mening i hver setning?", hvilken: "I hvilken tekst passer bindeordet?", flere: "I hvilke tekster passer bindeordet?", finnFeil: "I én av tekstene passer ikke bindeordet. Hvilken?", sorter: "Hvilken sammenheng viser bindeordet?", bare: G5(b) });
-const BIP = R(`hvis|dersom\nselv om|sjølv om\nsiden|sidan\nblant annet|mellom anna\nfor eksempel|til dømes\ndessuten|dessutan\ntil tross for|trass i\ni stedet for|i staden for\nfra|frå\nbare|berre\nsammen|saman\nuten|utan\nnemlig|nemleg\nfremdeles|framleis\nhver gang|kvar gong\netter hvert|etter kvart\nunntatt|unnateke`);
-ferdighet({
-  id: "s9-nynorsk-binding", fag: "skriving", trinn: 9, kap: "Nynorsk", navn: "Bindeord på nynorsk", ikon: "og så", om: "Dersom, sjølv om, sidan og mellom anna.",
-  forklar: () => [
-    { t: "Bindeord og småord står i nesten hver setning. Et eneste *hvis* eller *selv om* avslører at teksten egentlig er tenkt på bokmål.", f: F.tabell([["Bokmål", "Nynorsk"], ["hvis", "dersom, viss, om"], ["selv om", "sjølv om"], ["siden", "sidan"], ["fremdeles", "framleis"]]) },
-    { t: "Noen faste uttrykk er helt ulike.", f: linjer([[X("blant annet", "mellom anna")], [X("til tross for", "trass i")], [X("i stedet for", "i staden for")]], { s: 19 }) },
-    { t: "Andre er **helt like**: *fordi, likevel, derimot, derfor, etter at, først, både … og*. Ikke lag nye former av dem!", f: F.brikker(["fordi", "likevel", "derimot"], { s: 22 }) },
-    { t: "Som på bokmål må bindeordet passe til **meningen**. *Difor* viser en følge. *Likevel* viser en motsetning.", f: linjer([["Det regna.", ["Difor", "bla", "følge"], "vart vi heime."], ["Det regna.", ["Likevel", "oransje", "motsetning"], "gjekk vi ut."]], { p: 1 }) },
-    { t: "**Vanlig feil:** å starte med *Hvis*. Skriv *Dersom* eller *Viss*, og husk komma etter leddsetningen.", f: setn([X("Hvis", "Dersom"), "du vil", K, "kan du bli med."]) }
-  ],
-  oppgave: (n, r) => graderV([[a => smaskin(a, 1, BIND9, { nn: true }), parTo("Finn parene: bokmål og nynorsk.", BIP, ["Bokmål", "Nynorsk"]), bimen(["velg"])], [a => smaskin(a, 2, BIND9, { nn: true, uten: ["sorter"] }), bimen(["velg", "sorter"])], [a => smaskin(a, 3, BIND9, { nn: true, uten: ["hvorfor"] }), bimen(["flere", "finnFeil", "tekst3"])], [a => smaskin(a, 4, BIND9, { nn: true, uten: ["sorter"] }), bimen(["flere", "sorter"])], [a => smaskin(a, 5, BIND9, { nn: true }), a => smaskin(a, 5, BIND9, { nn: true }), bimen(["tekst3", "finnFeil"])]])(n, r),
-  rask: r => { const x = r.av(BIP); return { q: x[0], svar: x[1], feil: r.trekk(ulikt(BIP.map(y => y[1]), x[1]), 2) }; }
-});
-
-/* ---------- Rett hele tekster på nynorsk ---------- */
-// «Tittel|tekst med [riktig|feil|kode]» der koden er v (verb), s (substantiv), p (pronomen), m (småord), a (adjektiv), o (ordvalg)
-const TFEIL = { v: "Verb", s: "Substantiv", p: "Pronomen", m: "Småord", a: "Adjektiv", o: "Ordvalg" };
-const tekb = t => medGrad(t, ([tit, tx], l) => { const st = [...tx.matchAll(/\[([^|\]]+)\|([^|\]]+)\|([a-z])\]/g)].map(m => [m[1], m[2], m[3]]); if (st.length < 6 || st.some(s => !TFEIL[s[2]])) throw new Error("Feil i teksten: " + l); return { tit, tx, st }; });
-const tfLos = (x, i) => ({ t: "Slik skal det være:", f: F.tabell([["Ikke", "Men", "Hva slags feil"], ...i.map(j => [`{graa:${x.st[j][1]}}`, `{gronn:${x.st[j][0]}}`, TFEIL[x.st[j][2]]])]) });
-const enord = x => x.st.map((s, i) => / /.test(s[1]) ? -1 : i).filter(i => i >= 0), tfig = (x, v) => bokser([[x.tit, medFeil(x.tx, v), "graa"]]);
-const TEKM = {
-  fyll: (r, n, l) => { const x = r.av(l), v = r.trekk(x.st.map((_, i) => i), [, 4, 5, 5, 6, 7][n]); let k = -1; return { type: "fyll", sp: `Velg de **nynorske** ordene.\n**${x.tit}**`, tekst: x.tx.replace(/\[([^|\]]+)\|([^|\]]+)\|[a-z]\]/g, (_, a, b) => v.includes(++k) ? `[${a}|${b}]` : a), hint: "Hvilket av ordene kunne stått i en bokmålstekst?", losning: tfLos(x, v.sort((a, b) => a - b)) }; },
-  merk: (r, n, l) => { const x = r.av(l), v = r.trekk(enord(x), [, 1, 2, 3, 4, 5][n]).sort((a, b) => a - b); let k = -1; return { type: "merk", sp: `Teksten skal være på nynorsk, men ${v.length > 1 ? tallord(v.length) + " ord" : "ett ord"} er ikke det. Trykk på ${v.length > 1 ? "dem" : "det"}.\n**${x.tit}**`, tekst: x.tx.replace(/\[([^|\]]+)\|([^|\]]+)\|[a-z]\]/g, (_, a, b) => v.includes(++k) ? `[${b}]` : a), hint: n > 3 ? "Les tre ganger: Se først på verbene, så på substantivene og til slutt på småordene." : `Se særlig etter ${ulikt(v.map(i => TFEIL[x.st[i][2]].toLowerCase())).join(" og ")}.`, losning: tfLos(x, v) }; },
-  bytt: (r, n, l) => { const x = r.av(l), i = r.av(enord(x)), s = x.st[i], e = x.st.filter(y => y[2] === s[2] && y[0].toLowerCase() !== s[0].toLowerCase()), f = r.trekk(ulikt((e.length > 1 ? e : x.st).map(y => y[0].toLowerCase()), s[0].toLowerCase(), s[1].toLowerCase()), 2); return V(`I teksten står det **${s[1]}**. Hva skal det stå på nynorsk?`, s[0], f.map(y => y.toLowerCase()), tfLos(x, [i]), { fig: tfig(x, [i]), hint: "Finn ordet i teksten. Hva betyr det?" }); },
-  tell: (r, n, l) => { const x = r.av(l), a = r.hel(1, 4), v = r.trekk(x.st.map((_, i) => i), a).sort((p, q) => p - q); return { type: "tall", sp: "Hvor mange **steder** i teksten er det skrevet bokmål i stedet for nynorsk?", fig: tfig(x, v), svar: a, hint: "Det er mellom ett og fire steder. Les setning for setning.", losning: tfLos(x, v) }; },
-  slag: (r, n, l) => { const g = r.trekk(Object.keys(TFEIL), 3), a = l.flatMap(x => x.st), ting = g.flatMap((k, i) => r.trekk([...new Map(a.filter(s => s[2] === k).map(s => [s[1].toLowerCase(), s])).values()], 2).map(s => [s, i])); return { type: "sorter", sp: "Dette er bokmål i en nynorsktekst. Hva slags **feil** er det?", kurver: g.map(k => TFEIL[k]), ting: ting.map(([s, i]) => [s[1].toLowerCase(), i]), hint: g.includes("o") ? "*Ordvalg* er ord som heter noe helt annet på nynorsk, som *muligheten* og *moglegheita*." : "Hva slags ord er det? Substantiv kan du sette *en, ei* eller *et* foran.", losning: { t: "Slik heter det på nynorsk:", f: F.tabell([["Bokmål", "Nynorsk", "Slag"], ...ting.map(([s]) => [s[1].toLowerCase(), `{gronn:${s[0].toLowerCase()}}`, TFEIL[s[2]]])]) } }; },
-  rett: (r, n, l) => { const x = r.av(l), del = x.tx.split(/(?<=[.!?]) (?=[A-ZÆØÅ\[«–])/).filter(s => { const k = (s.match(/\[/g) || []).length; return k > 1 && k < 5 && hel(s).length < 110; }); if (!del.length) return TEKM.merk(r, n, l); const s = r.av(del), st = [...s.matchAll(/\[([^|\]]+)\|([^|\]]+)\|([a-z])\]/g)].map(m => [m[1], m[2], m[3]]), v = r.trekk(st.map((_, i) => i), Math.min(n > 4 ? 4 : 2, st.length)).sort((a, b) => a - b); return { type: "tekst", sp: `Rett setningen så alt blir nynorsk. ${stor(tallord(v.length))} steder er feil.`, start: medFeil(s, v), svar: hel(s), noye: true, hint: "Se etter bokmålsord og bokmålsendelser.", losning: tfLos({ st }, v) }; }
-};
-const TEKPLAN = [, ["bytt", "fyll", "merk"], ["fyll", "merk", "slag"], ["merk", "tell", "fyll", "slag"], ["merk", "tell", "rett"], ["merk", "rett", "tell"]];
-const tekmaskin = (bank, bare) => (r, n) => TEKM[r.av((bare || TEKPLAN)[n])](r, n, paaGrad(bank, n, 8));
-const TEKB9 = tekb(`
-Den nye naboen|[Eg|Jeg|p] møtte den nye naboen i går. [Ho|Hun|p] [heiter|heter|v] Selma og er [frå|fra|m] Bodø. Familien [kjem|kommer|v] til å bu her i to år. Ho spurde om eg [visste|viste|v] kvar butikken var. No [veit|vet|v] eg at ho har to [brør|brødre|s]. Det er [berre|bare|m] éin ting eg [ikkje|ikke|m] fekk spurt om.
-Middag for heile klassen|Vi skulle lage mat til heile klassen. Først kjøpte vi [grønsaker|grønnsaker|s] og ris. [Korleis|Hvordan|m] deler ein ein lauk utan å grine? Ingen [visste|viste|v] det. [Kvar|Hvor|m] var saltet? Til slutt fann Omar det i [lomma|lommen|s] si. Maten [vart|ble|v] god, og [lærarane|lærerne|s] ville ha meir. Eg trur [dei|de|p] var svoltne.
-Ein tur på fjellet|Laurdag [gjekk|gikk|v] vi på tur. Vi [såg|så|v] to [elgar|elger|s] og ei ørn. Stien var bratt, og [steinane|steinene|s] var våte. [Ho|Hun|p] som gjekk fremst, sa at vi [ikkje|ikke|m] måtte skunde oss. På toppen åt vi [appelsinar|appelsiner|s]. Det er den [finaste|fineste|a] turen eg har vore på.
-Kvifor eg spelar trommer|Folk spør ofte [kvifor|hvorfor|m] eg [spelar|spiller|v] trommer. Eg [veit|vet|v] det [ikkje|ikke|m] heilt sjølv. Kanskje er det lyden. Kanskje er det at hendene får [gjere|gjøre|v] [noko|noe|p] medan hovudet kviler. Naboen [seier|sier|v] at han har vent seg til bråket. Det trur [eg|jeg|p] så gjerne.
-Biblioteket|Biblioteket er den beste staden i byen. Der er det stille og varmt. Ingen spør [kva|hva|p] du [gjer|gjør|v]. Dei [tilsette|ansatte|o] kjenner namnet mitt. [Dei|De|p] finn alltid [noko|noe|p] eg [ikkje|ikke|m] visste at eg ville lese. I går lånte eg tre [romanar|romaner|s] og to [teikneseriar|tegneserier|s].
-Hunden som forsvann|Hunden vår [heiter|heter|v] Balder. Ein kveld kom han [ikkje|ikke|m] [heim|hjem|m]. Vi leita i fleire [timar|timer|s]. [Kvar|Hvor|m] kunne han vere? Til slutt høyrde vi ein lyd [frå|fra|m] garasjen. Der sat han og [fraus|frøs|v]. [Auga|Øynene|s] hans lyste i mørket. Eg har aldri [vore|vært|v] så glad.
-# 2
-Dagen utan straum|Straumen [forsvann|forsvant|v] klokka fem. Heile gata [vart|ble|v] mørk. Vi fann fram [lykter|løkter|s] og eit gammalt sjakkbrett. Mor las høgt [frå|fra|m] ei bok, og vi [sat|satt|v] tett [saman|sammen|m] i sofaen. [Etter kvart|Etter hvert|m] vart det kaldt. Likevel var det ein av dei beste [kveldane|kveldene|s] på lenge.
-Sommarjobben|I sommar [arbeidde|arbeidet|v] eg i ein gardsbutikk. Det [vanskelegaste|vanskeligste|a] var å hugse alle [prisane|prisene|s]. [Kundane|Kundene|s] var [hyggelege|hyggelige|a], og [nokre|noen|p] kom kvar einaste dag. Eg har lært at jordbær [toler|tåler|v] lite. Til slutt fekk [eg|jeg|p] løn og ein pose gulrøter på kjøpet.
-Ei uventa pakke|På trappa låg det ein pakke [utan|uten|m] namn. Eg visste [ikkje|ikke|m] [kven|hvem|p] som hadde sendt han. Inni låg det ei bok og eit kort. «Denne bør du lese før du [seier|sier|v] nei», stod det. Eg har spurt alle kusinene mine, men [dei|de|p] [berre|bare|m] ler. No har eg [lese|lest|v] halve boka.
-Sykkelen som vart stolen|Sykkelen min vart [stolen|stjålet|v] på fredag. Han var [raud|rød|a] og heilt ny. Eg hadde låst han, men låsen var [broten|brutt|v]. Politiet [skreiv|skrev|v] ned alt eg sa. Dei meinte at [moglegheita|muligheten|o] for å finne han var lita. To [dagar|dager|s] etterpå ringde [nokon|noen|p] på døra. Der stod sykkelen!
-# 3
-Skulen i framtida|Korleis blir skulen om femti år? [Nokre|Noen|p] trur at [elevane|elevene|s] kjem til å vere [heime|hjemme|m]. Eg trur vi treng [kvarandre|hverandre|p] for å lære. Ei [undersøking|undersøkelse|o] frå skulen vår viser det same: [Dei|De|p] fleste ville sakne friminutta mest. [Moglegheitene|Mulighetene|o] blir fleire, men eg håpar [klasserommet|klasseværelset|s] består.
-Det vanskelege valet|Eg måtte [velje|velge|v] mellom musikk og idrett. Det var eit [vanskeleg|vanskelig|a] val, for eg liker begge delar. [Rådgjevaren|Rådgiveren|s] sa at eg skulle høyre på meg [sjølv|selv|p]. Men [kva|hva|p] [gjer|gjør|v] du når du vil to ting samtidig? Eg valde musikk, og det har eg aldri [angra|angret|v] på. Fotballen har eg [framleis|fremdeles|m] på fritida.
-Då snøen kom|I natt kom den første snøen. Han låg [kvit|hvit|a] og urørt over [hustaka|hustakene|s]. Barna sprang ut utan [vottar|votter|s], og hundane [vart|ble|v] heilt ville. Klokka åtte var vegen framleis sperra. Bussen [stod|sto|v] fast i bakken. [Nokre|Noen|p] kom ikkje på jobb i tide, men dei [smilte|smilet|v] likevel.
-Eit brev til meg sjølv|Hei, du som er tjue år! Eg håpar at du [framleis|fremdeles|m] syng [kvar|hver|p] dag. Har du [slutta|sluttet|v] å bite negler? No er eg femten og lurer på alt. [Kjærleiken|Kjærligheten|o] verkar komplisert. Vennskap er det viktigaste eg har. [Sei|Si|v] til meg at det går bra. [Eg|Jeg|p] gler meg til å møte deg.
-Bandøving|Vi øver kvar onsdag i kjellaren til bestefar. Trommene står ved sida av fryseboksen, og [gitarane|gitarene|s] heng på veggen. [Songaren|Sangeren|s] vår er alltid for sein. Då [spelar|spiller|v] vi [berre|bare|m] litt for oss sjølve. [Songane|Sangene|s] er [vanskelege|vanskelige|a], men vi har [laga|laget|v] dei sjølve. [Kven|Hvem|p] [veit|vet|v] kva det blir til?`);
-ferdighet({
-  id: "s9-nynorsk-rett", fag: "skriving", trinn: 9, kap: "Nynorsk", navn: "Rett en nynorsktekst", ikon: "nn ✓", om: "Finn bokmålsordene som har sneket seg inn.",
-  forklar: () => [
-    { t: "Alle blander litt når de skriver sidemål. Det viktige er å **oppdage** det når du leser gjennom.", f: bokser([["Utkast", "{rod:Jeg} møtte naboen i går. Ho {rod:heter} Selma.", "rod"], ["Rettet", "{gronn:Eg} møtte naboen i går. Ho {gronn:heiter} Selma.", "gronn"]]) },
-    { t: "Les teksten **tre ganger**, og se etter én ting om gangen. Da finner du mye mer enn når du ser etter alt på en gang.", f: bokser([["1. Verb", "kjem, gjer, veit, vart, spelar", "bla"], ["2. Substantiv", "timar, dagane, jentene, husa", "oransje"], ["3. Pronomen og småord", "eg, dei, noko, ikkje, berre, frå", "gronn"]]) },
-    { t: "Sjekk til slutt **ordvalget**. Ord på *-het* og *-else* er som regel bokmål.", f: linjer([[X("muligheten", "moglegheita")], [X("undersøkelse", "undersøking")], [X("kjærligheten", "kjærleiken")]], { s: 19 }) },
-    { t: "**Vanlig feil:** å stole på at det «ser rett ut». *Viste* og *visste* finnes begge på nynorsk, men betyr ulike ting. Les hele setningen.", f: setn(["Ingen", X("viste", "visste"), "kvar saltet var."]) }
-  ],
-  oppgave: (n, r) => tekmaskin(TEKB9)(r, n)
-});
-
-/* ---------- Skriv på nynorsk ---------- */
-const NNSJ9 = ["Pronomena er nynorske: eg, ho, dei, dykk", "Verba har rett form: kjem, gjer, vart, skreiv", "Substantiva har rett ending: gutane, jentene, husa", "Bindeorda er nynorske: dersom, sjølv om, sidan", "Eg har unngått ord på -het og -else", "Eg har slått opp orda eg var usikker på"];
-const NNFRI9 = R(`
-Skriv ein **nyheitsartikkel** på **nynorsk** om noko som har skjedd på skulen (du kan dikte).|**Geit tok bussen til skulen**\\n\\nEi geit gjekk om bord i skulebussen på Haugen onsdag morgon. Ho vart med heilt til skuleporten.\\n\\n– Ho stod heilt roleg i midtgangen, seier Leila Nordli i 9A.\\n\\nSjåføren oppdaga den nye passasjeren først då ho byrja å ete på ein ryggsekk. Han stoppa bussen, men geita ville ikkje ut.\\n\\nRektor ringde til bonden, som kom og henta ho ein time seinare. Ingen vart skadde, men to matpakkar og ei mattebok er borte.\\n\\nBonden lovar å reparere gjerdet før helga.
-**Drøft** på **nynorsk**: Bør mobilen vere forboden heile skuledagen?|Mange skular samlar inn mobilane om morgonen. Er det ein god idé?\\n\\nPå den eine sida blir det rolegare i timane. Vi snakkar meir saman i friminutta, og ingen treng vere redd for å bli filma. Det er eit sterkt argument.\\n\\nPå den andre sida er mobilen òg eit verktøy. Vi brukar han til å ta bilete, slå opp ord og gi beskjed heim. Dessutan må vi lære å styre oss sjølve.\\n\\nEg meiner at mobilen bør liggje i sekken, men at læraren kan seie frå når vi treng han.
-Skriv ein **monolog** på **nynorsk**. Ein person prøver å overtyde seg sjølv om noko.|Eg er ikkje nervøs. Det er berre ein prøve. Eg har øvd i tre veker, og eg kan alt utanåt. Nesten alt.\\n\\nKva om eg gløymer namnet mitt? Nei, no tullar du. Ingen gløymer namnet sitt.\\n\\nPust inn. Pust ut. Dei andre ser rolege ut. Kanskje dei òg sit og ser på alle andre og tenkjer det same?\\n\\nDet er ein fin tanke. Tjue menneske som er redde på kvar sin stol, og som alle trur at dei er åleine.\\n\\nGreitt. No snur eg arket.
-Skriv **same hendinga to gonger** på **nynorsk**, frå to ulike synsvinklar.|Guten på benken såg på meg heile tida. Eg gøymde meg bak boka og las den same linja fem gonger. Kva ville han? Hadde eg noko i andletet?\\n\\n*\\n\\nHo har den boka eg har leitt etter i to månader. Skal eg spørje? Ho ser sint ut. Eg kan ikkje berre gå bort og seie hei.\\n\\nEg prøver å lese tittelen ein gong til, berre for å vere sikker. Då lyfter ho boka endå høgare. Eg ser ned i asfalten og håpar at bussen kjem snart.
-Skriv ein **reportasje** eller eit **intervju** på **nynorsk** med ein du kjenner (byt gjerne namn).|Klokka er halv seks. Byen søv, men på bakeriet er det fullt lys.\\n\\n– Eg har alltid vore morgonfugl, seier Josef og stryk mjøl av hendene.\\n\\nHan har baka brød i tjueto år. Han lærte faget av onkelen sin, som sa at deigen må få tid. Josef gløymde det berre éin gong. Då fekk han 200 brød som var harde som stein.\\n\\nKva er det beste med jobben?\\n\\n– Lukta når eg opnar omnen. Og den første kunden. Ho kjem klokka sju kvar einaste dag, i all slags vêr.
-Skriv ei **forteljing** på **nynorsk** med eit **frampeik**. Noko lite i starten skal bli viktig til slutt.|– Ta med snora, sa bestemor.\\n\\nMina lo. Kva skulle dei med ei snor på bærtur? Ho la det i lomma for å vere snill.\\n\\nMyra låg stille og raud i sola. Molte etter molte. Dei gjekk lenger og lenger ut, og ingen såg på klokka.\\n\\nSå sokk den eine støvelen til bestemor. Ho drog, men myra heldt fast.\\n\\nMina kjende noko mjukt mot fingrane nede i lomma. Ho knytte snora rundt det næraste treet og gav den andre enden til bestemor.\\n\\n– Kva var det eg sa? smilte ho.
-Skriv eit **lesarinnlegg** på **nynorsk** om noko du vil endre der du bur.|**Gi oss ein plass å vere**\\n\\nKvar fredag ser eg det same: ungdom som står under taket på bensinstasjonen fordi dei ikkje har nokon annan stad å gå.\\n\\nKommunen seier at det finst mange tilbod. Det er sant dersom du spelar fotball. Kva med alle oss andre?\\n\\nVi treng ikkje eit nytt bygg. Biblioteket står tomt kvar kveld. Lat dørene vere opne til klokka ti på fredagar, og lat oss ungdommar hjelpe til med vaktene. Det kostar lite, og det kan bety mykje.\\n\\nPolitikarar: Kom og sjå sjølve!
-Skriv på **nynorsk** om **eit val** du eller ein annan har teke. Få med både kva som skjedde, og kva du tenkjer no.|I sjuande klasse slutta eg på handball. Alle vart overraska, for eg var ikkje dårleg.\\n\\nSanninga var at eg hadde vondt i magen før kvar kamp. Eg sa at kneet var problemet. Det var lettare å skulde på det.\\n\\nNo veit eg at eg kunne ha snakka med trenaren. Kanskje hadde vi funne ei løysing. Men eg angrar ikkje. Då eg fekk tid, byrja eg å teikne, og det gjer eg framleis kvar dag.\\n\\nAv og til må ein gi slepp på noko for å finne noko anna.
-Skriv ein **fagtekst** på **nynorsk** der du forklarer korleis noko verkar.|**Kvifor flyt isen?**\\n\\nDei fleste stoff trekkjer seg saman når dei frys, men vatn er annleis. Når vatn blir til is, tek det større plass. Difor er isen lettare enn vatnet rundt og flyt på toppen.\\n\\nDette er viktig for livet i innsjøane. Dersom isen hadde sokke, ville sjøen ha frose frå botnen og opp. Då hadde ikkje fisken overlevd vinteren.\\n\\nDu kan prøve det sjølv: Fyll ei plastflaske heilt med vatn og legg ho i frysaren. Neste dag har flaska bula ut, fordi isen treng meir plass.`).map(x => ({ sp: x[0], eks: x[1].replace(/\\n/g, "\n") }));
-const NNKRAV9 = [,
-  [["Bruk orda **dersom** og **ikkje**.", "Eg har brukt dersom og ikkje"], ["Bruk minst tre av verba **kjem, gjer, seier, veit, er**.", "Eg har minst tre av verba"], ["Bruk orda **frå, noko** og **berre**.", "Eg har brukt frå, noko og berre"]],
-  [["Bruk **sjølv om** og **sidan** minst éin gong kvar.", "Eg har brukt sjølv om og sidan"], ["Bruk minst to uregelrette substantiv i fleirtal, til dømes *menn, hender, bøker*.", "Eg har minst to uregelrette substantiv i fleirtal"], ["Bruk minst tre adjektiv, og eitt av dei på **-leg**.", "Eg har minst tre adjektiv og eitt på -leg"]],
-  [["Bruk minst tre **sterke verb** i fortid, til dømes *vart, fann, skreiv*.", "Eg har minst tre sterke verb i fortid"], ["Bruk minst to av uttrykka **mellom anna, til dømes, trass i, i staden for**.", "Eg har brukt minst to av uttrykka"], ["Bruk minst eitt **partisipp som er bøygd**, til dømes *boka er skriven*.", "Eg har bøygd eit partisipp"]],
-  [["Bruk minst to særnynorske ord som *skilnad, høve, løyndom* eller *framleis*.", "Eg har minst to særnynorske ord"], ["La minst to setningar byrje med ei **leddsetning**, og hugs komma.", "To setningar byrjar med ei leddsetning"], ["Skriv minst to **replikkar eller sitat**.", "Eg har minst to replikkar eller sitat"]],
-  [["Unngå alle ord på **-het, -else** og **be-**. Finn nynorske ord i staden.", "Eg har ingen ord på -het, -else eller be-"], ["Bruk **verb** i staden for tunge substantiv: *undersøkje*, ikkje *føreta ei undersøking*.", "Eg har brukt verb i staden for tunge substantiv"], ["Bruk minst éin **metafor eller ei samanlikning** som passar på nynorsk.", "Eg har ein metafor eller ei samanlikning"]]];
-ferdighet({
-  id: "s9-nynorsk-skriv", fag: "skriving", trinn: 9, kap: "Nynorsk", navn: "Skriv på nynorsk", ikon: "nn", om: "Nyhet, drøfting, monolog og fortelling på sidemålet.", uprovd: true, lang: true, antall: 1, faa: 8,
-  forklar: () => [
-    { t: "På ungdomsskolen skal du kunne skrive **ulike sjangrer** på sidemålet. Sjangeren er den samme. Det er bare språket som skifter.", f: F.brikker(["nyhet", "drøfting", "monolog", "fortelling"], { s: 19 }) },
-    { t: "**Tenk på nynorsk fra starten.** Skriver du først på bokmål og oversetter, blir teksten stiv. Skriv heller enklere setninger.", f: linjer([[X("Det ble foretatt en undersøkelse.", "Vi undersøkte det.")]], { s: 19 }) },
-    { t: "Lag din egen **feilliste**. Hvilke tre ord blir oftest feil hos deg? Se etter dem først.", f: bokser([["Mi liste", "1. kommer → kjem\n2. hvis → dersom\n3. noen → nokon, nokre", "gul"]]) },
-    { t: "**Vanlig feil:** å bruke bare korte, trygge ord. Våg å slå opp! Ett nytt ord i hver tekst gir deg et stort ordforråd på et år.", f: setn([["skilnad", "gronn"], ["løyndom", "bla"], ["framleis", "lilla"]]) }
-  ],
-  oppgave: (n, r) => frig(r, n, NNFRI9, NNKRAV9, NNSJ9)
-});
 const KRAV9 = [,
   { d: [["Skriv minst ett argument **for** og ett **mot**.", "Jeg har minst ett argument for og ett mot"], ["Bruk uttrykkene **på den ene siden** og **på den andre siden**.", "Jeg har brukt på den ene siden og på den andre siden"], ["Still **problemstillingen** som et spørsmål i innledningen.", "Innledningen stiller et spørsmål"]],
     k: [["Bruk minst én **replikk** eller én direkte **tanke**.", "Jeg har minst én replikk eller tanke"], ["Skriv hva personen **ser og hører**.", "Jeg har skrevet hva personen ser og hører"], ["Hold deg til **én** kort hendelse.", "Teksten handler om én kort hendelse"]] },
@@ -1365,4 +979,287 @@ const KRAV9 = [,
     k: [["La et **symbol** eller et motiv komme igjen minst to ganger.", "Et motiv kommer igjen minst to ganger"], ["Bruk **indirekte tale** eller tanke minst én gang.", "Jeg har brukt indirekte tale eller tanke"], ["La leseren forstå noe viktig **mellom linjene**.", "Noe viktig står mellom linjene"]] },
   { d: [["Avslutt med en konklusjon som **nyanserer**: Når gjelder den, og når gjelder den ikke?", "Konklusjonen sier når den gjelder og ikke gjelder"], ["Skill tydelig mellom **fakta, vurderinger og verdier**.", "Jeg skiller mellom fakta, vurderinger og verdier"], ["Finn et **dilemma** i saken, og forklar hvorfor det ikke finnes et enkelt svar.", "Jeg har forklart et dilemma"]],
     k: [["La fortelleren **vite mer eller mindre** enn leseren, og bruk det.", "Forskjellen mellom hva fortelleren og leseren vet, er viktig"], ["Bryt **tidsrekkefølgen** minst én gang uten at leseren går seg vill.", "Jeg bryter tidsrekkefølgen én gang"], ["La siste setning gi den **første** setningen ny mening.", "Slutten gir starten ny mening"]] }];
+/* ---------- Virkemidler i hele tekster ---------- */
+const VIRP = pasb(`
+== Bussen som aldri kommer
+Klokka er 07.42. Det regner. Tre elever står på holdeplassen, og ingen buss er i sikte. Slik var det i går. Slik var det i forrige uke.
+
+Jeg har kjørt buss i denne kommunen i elleve år, så jeg vet at det ikke er sjåførene det er noe galt med. Ruta er lagt opp til å ta 20 minutter. Den tar 31.
+
+Hvor lenge skal vi la som om dette går av seg selv?
+? Hvilket virkemiddel er *Slik var det i går. Slik var det i forrige uke*?|Gjentakelse|Overdrivelse|Tretall|To setninger begynner likt. Det får fram at problemet kommer igjen.
+? Hvordan bygger skribenten **etos**?|Ved å fortelle om elleve år som sjåfør|Ved å skrive at det regner|Ved å stille et spørsmål til slutt|Erfaringen gjør at vi stoler på det skribenten sier.
+? Hvilken setning er **logos**?|Ruta er lagt opp til å ta 20 minutter. Den tar 31.|Det regner.|Hvor lenge skal vi la som om dette går av seg selv?|To tall som kan sjekkes, viser nøyaktig hva som er galt.
+? Hvorfor begynner teksten med **klokkeslettet og regnet**?|Leseren skal se scenen for seg og få sympati med elevene|Leseren skal lære å lese av klokka|Skribenten vil bevise hvor mye det regner|En konkret scene vekker følelser. Det er patos, selv om setningene er korte og nøkterne.
+? Hva er virkningen av **spørsmålet til slutt**?|Leseren svarer inni seg at noe må gjøres nå|Skribenten vet ikke hva som er galt|Leseren får vite når bussen kommer|Et retorisk spørsmål overlater konklusjonen til leseren.
+== Til dere som går ut i dag
+Kjære avgangselever!
+
+For tre år siden kom dere hit med for store sekker og for små stemmer. I dag er det omvendt. Dere har lært å spørre, å krangle og å si unnskyld.
+
+Jeg skal ikke si at resten av livet blir lett. Det blir det ikke. Men dere har noe som ikke står på vitnemålet: Dere har hverandre.
+? Hvilket virkemiddel er *å spørre, å krangle og å si unnskyld*?|Tretall|Retorisk spørsmål|Overdrivelse|Tre ledd på rad gir rytme.
+? Hva er **kontrasten** i *for store sekker og for små stemmer*?|Stor mot liten|Ung mot gammel|Skole mot fritid|Motsetningen viser hvor usikre elevene var. *I dag er det omvendt.*
+? Hvilken **appellform** er sterkest i talen?|Patos, for den vekker minner og fellesskap|Logos, for den bygger på tall|Etos, for taleren viser til utdanningen sin|Det er ingen tall her, og taleren sier lite om seg selv. Følelsene bærer talen.
+? Hvorfor sier taleren *Det blir det ikke*?|Ærligheten gjør at vi stoler mer på resten|Taleren vil skremme elevene|Setningen er en overdrivelse|Å innrømme noe ubehagelig bygger troverdighet.
+? Hvorfor står *Dere har hverandre* **helt til slutt**?|Det viktigste får mest vekt når det kommer sist|Fordi det er minst viktig|Fordi navnet på skolen skal stå sist|Talen har bygd opp til dette. Kolon og kort setning gir ekstra trykk.
+== La biblioteket leve
+Tenk deg en gutt på ti år. Hjemme er det trangt og bråkete. På biblioteket er det en stol med navnet hans på. Ikke på ordentlig, men han vet hvilken det er.
+
+I fjor lånte innbyggerne her 48 000 bøker. Det er åtte bøker per person. Likevel vil kommunen stenge to dager i uka for å spare penger.
+
+Å stenge et bibliotek er som å slukke lyset og kalle det strømsparing.
+? Hvilken **appellform** er det i første avsnitt?|Patos|Logos|Etos|Vi får møte ett barn, og vi føler med ham.
+? Hva gjør skribenten med tallet 48 000?|Regner det om, så leseren skjønner hvor mye det er|Overdriver det for å være morsom|Skjuler det midt i en lang setning|*Åtte bøker per person* er lettere å forstå enn et stort tall.
+? Hva er *som å slukke lyset og kalle det strømsparing*?|En sammenligning|Et tretall|Et retorisk spørsmål|*Som* binder de to tingene sammen. Bildet sier at kommunen mister det den skulle ta vare på.
+? Hvorfor står *Ikke på ordentlig, men han vet hvilken det er* der?|Den gjør gutten levende og viser hva stedet betyr|Den retter en skrivefeil|Den gir en saklig opplysning om stoler|Detaljen er liten og troverdig. Derfor virker den på følelsene.
+? Hvilken setning ville gjort teksten **svakere**?|Alle som er for forslaget, hater barn.|Biblioteket har også leksehjelp på torsdager.|To dager i uka blir 104 dager i året.|Påstanden er et angrep på personer, og leseren slutter å stole på skribenten.
+== Mobilfri middag
+Vi har prøvd det i fire uker nå. Mobilene ligger i en skål i gangen. Middagen varer i tjue minutter, og ingen har dødd.
+
+Den første uka var stille. Den andre uka begynte lillebror å fortelle om skolen. Den tredje uka lo vi så mye at naboen banket i veggen.
+
+Prøv én kveld. Prøv én uke. Hva har du egentlig å tape?
+? Hva slags humor er *ingen har dødd*?|Overdrivelse|Gjentakelse|Kontrast mellom nå og før|Ingen trodde vel at noen skulle dø. Overdrivelsen ler av frykten for å legge bort mobilen.
+? Hvordan er andre avsnitt bygd opp?|Med gjentakelse: Den første uka, den andre uka, den tredje uka|Med et retorisk spørsmål i hver setning|Med tall fra en undersøkelse|Setningene begynner likt, og for hver uke blir det bedre.
+? Hvordan bygger skribenten **etos**?|Ved å ha prøvd det selv|Ved å vise til en forsker|Ved å snakke høyt|*Vi har prøvd det i fire uker nå.* Egen erfaring gir troverdighet.
+? Hvorfor ber skribenten først om **én kveld**?|Et lite skritt er lettere å si ja til|Én kveld er nok til å forandre alt|Skribenten tror ikke på forslaget sitt|Oppfordringen vokser fra én kveld til én uke. Da virker den overkommelig.
+? Hva mangler hvis skribenten vil styrke **logos**?|Tall eller forskning om familier som gjør det samme|En morsommere avslutning|Flere utropstegn|Én familie er et eksempel, ikke et bevis.`);
+
+/* ---------- Drøfting: korte elevtekster ---------- */
+const DROP = pasb(`
+== Skoleuniform
+Bør norske skoler innføre uniform?
+
+På den ene siden kan uniform gjøre forskjellene mindre synlige. Ingen kan se hvem som har råd til dyre merker. På den andre siden finnes det mange andre måter å vise penger på, som mobil og sekk.
+
+Klær er også en måte å vise hvem man er. For noen betyr det mye, særlig i ungdomsårene. Spørsmålet er derfor om likheten er verdt det vi mister.
+? Hva er **problemstillingen**?|Bør norske skoler innføre uniform?|Klær er en måte å vise hvem man er.|Ingen kan se hvem som har råd til dyre merker.|Problemstillingen er et åpent spørsmål som kan besvares på flere måter.
+? Hvilken rolle har setningen om **mobil og sekk**?|Den svekker argumentet om at uniform gjør alle like|Den styrker argumentet for uniform|Den er konklusjonen|Den sier at forskjellene fortsatt vil synes. Da er argumentet for uniform mindre verdt.
+? Hvilken setning er en **avveiing**?|Spørsmålet er derfor om likheten er verdt det vi mister.|Ingen kan se hvem som har råd til dyre merker.|Klær er også en måte å vise hvem man er.|Den setter likhet og frihet opp mot hverandre.
+? Hva mangler teksten for å være **ferdig**?|En konklusjon som bygger på avveiingen|Et sitat fra en kjendis|Et avsnitt om hvordan uniformer blir sydd|Leseren venter på et svar: ja, nei eller *ja, hvis …*
+? Hvilken **konklusjon** passer best?|Uniform løser altså bare en del av problemet, og prisen er høy for dem klærne betyr mye for.|Uniform er teit, og alle er enige om det.|Alle skoler i verden bør ha samme uniform fra i morgen.|Konklusjonen bygger på begge sidene i drøftingen.
+== Karakterer i gym
+Skal elever få karakter i kroppsøving?
+
+For det første får elevene karakter i andre fag, så det virker rettferdig. For det andre kan en karakter få flere til å møte opp og prøve.
+
+For det tredje viser karakteren at faget er viktig. Derfor bør vi beholde karakterene.
+? Hvor mange argumenter har teksten **for** karakterer?|Tre|Ett|To|*For det første*, *for det andre* og *for det tredje* viser tre argumenter for samme side.
+? Hva er **svakheten** ved teksten som drøfting?|Den viser bare den ene siden|Den har ingen konklusjon|Den mangler problemstilling|Alle argumentene er for. Da er teksten argumenterende, ikke drøftende.
+? Hvilket argument ville gjort teksten til en **drøfting**?|Samtidig kan karakteren gjøre at noen gruer seg og beveger seg mindre.|Karakterer gir dessuten faget høyere status.|Kroppsøving er et fag på alle skoler.|Teksten trenger et argument mot. *Samtidig* viser at vi ser saken fra en annen side.
+? Hvor bør et **motargument** stå?|Før konklusjonen, så det kan veies|Etter konklusjonen|I overskriften|Konklusjonen må bygge på begge sider. Da må begge være nevnt først.
+? Hvordan kan påstanden *Derfor bør vi beholde karakterene* gjøres mer **nyansert**?|Karakterene kan beholdes, så lenge innsatsen teller mye.|Karakterene må absolutt beholdes for alltid.|Karakterene er bra.|*Så lenge* setter en betingelse. Nyansering viser når noe gjelder.
+== Dyrehager
+Er det riktig å holde ville dyr i dyrehage?
+
+Dyrehager kan redde arter som holder på å dø ut. Noen arter er til og med satt ut i naturen igjen. Samtidig lever de fleste dyr i dyrehager hele livet bak gjerder, også de som ikke er truet.
+
+Her må man skille mellom ulike dyrehager. En park som arbeider med truede arter, kan ha en god grunn. En park som bare viser fram dyr for moro skyld, har det ikke.
+? Hvilket ord viser at skribenten **skifter side**?|Samtidig|Noen|Her|*Samtidig* viser at det finnes noe som taler imot det som nettopp ble sagt.
+? Hva er hovedgrepet i **siste avsnitt**?|Å dele spørsmålet i to tilfeller|Å gjenta innledningen|Å angripe dem som er uenige|*Skille mellom* er en god måte å nyansere på. Svaret er ikke det samme for alle dyrehager.
+? Hvilken påstand trenger mest en **kilde**?|Noen arter er til og med satt ut i naturen igjen.|Er det riktig å holde ville dyr i dyrehage?|Her må man skille mellom ulike dyrehager.|Påstanden er et faktum som leseren kan ville sjekke.
+? Hvilket spørsmål ville gitt en **dypere** drøfting?|Hva er viktigst: at arten overlever, eller at hvert dyr har det bra?|Hvilket dyr er det søteste?|Hvor mye koster en billett?|Spørsmålet setter to verdier opp mot hverandre.
+? Er teksten **mot** dyrehager?|Nei, den mener svaret avhenger av hva parken gjør|Ja, den vil stenge alle|Nei, den mener alle er bra|Konklusjonen er *det kommer an på*, og den sier hva det kommer an på.
+== Lekser i helga
+Mange skoler har sluttet med lekser i helga. Er det lurt?
+
+De som er for helgelekser, sier at elevene får bedre tid. De som er mot, sier at alle trenger fri. Begge har rett.
+
+Noen elever har trening og kamper hele helga. Andre har aldri tid i ukedagene. Kanskje er det viktigste at eleven selv kan velge når leksene blir gjort.
+? Hvilke to sider blir **satt opp mot hverandre**?|Bedre tid mot behovet for fri|Trening mot musikk|Lærere mot foreldre|De for vil ha tid, de mot vil ha fri.
+? Hva er **problemet** med setningen *Begge har rett*?|Den stopper drøftingen uten å si hvorfor eller når|Den er for lang|Den er et personangrep|I en drøfting må du vise når det ene veier tyngst, og når det andre gjør det.
+? Hva slags forslag er det i **siste setning**?|En løsning som tar hensyn til begge sider|Et argument mot alle lekser|En opplysning om trening|Fleksible lekser gir både tid og fri.
+? Hvorfor er ordet *Kanskje* **greit** her?|Skribenten foreslår noe som ikke er bevist|Skribenten har ikke tenkt gjennom saken|Ordet gjør teksten morsom|I en drøfting er det ærlig å vise hvor sikker du er.
+? Hvordan kan innledningen bli **mer presis**?|Si hvilke elever det gjelder, for eksempel ungdomsskoleelever|Bruke store bokstaver|Ta bort spørsmålet|Svaret kan være ulikt for en seksåring og en femtenåring.`);
+
+/* ---------- Klart språk: tunge beskjeder ---------- */
+const KLAP = pasb(`
+== Brev fra kommunen
+Det vises til Deres henvendelse vedrørende manglende gatebelysning. Kommunen vil foreta en vurdering av saken. Utbedring vil bli iverksatt så snart det foreligger tilgjengelige ressurser. Eventuelle spørsmål kan rettes til undertegnede.
+? Hva handler brevet om?|Gatelys som mangler|En regning som ikke er betalt|En vei som skal stenges|*Manglende gatebelysning* betyr at det mangler gatelys.
+? Hvordan kan *foreta en vurdering av saken* sies klarere?|vurdere saken|gjennomføre en saksvurdering|la vurderingen skje|Bruk verbet. Da forsvinner tre ord.
+? Hva betyr *iverksatt*?|satt i gang|stoppet|betalt|*Iverksette* er kanselliord for *begynne* eller *sette i gang*.
+? Hvilken utgave av tredje setning er klar og **sier det samme**?|Vi setter opp lys så snart vi har folk og penger til det.|Vi setter opp lys på mandag.|Lysene blir ikke satt opp.|Meningen er at det skjer når kommunen har ressurser. Ingen dato er lovet.
+? Hva er den **viktigste** opplysningen som mangler?|Når innbyggeren kan vente seg et svar|Hvem som fant opp gatelyset|Hvor mange gatelys kommunen har|Klart språk handler også om å gi leseren det hen trenger å vite.
+== Lapp på vaskerommet
+Samtlige brukere anmodes om å påse at maskinene tømmes umiddelbart etter endt vask. Gjenglemt tøy vil bli fjernet uten nærmere varsel. Manglende etterlevelse kan medføre tap av vasketid.
+? Hva må du gjøre?|Tømme maskinen med en gang vasken er ferdig|Vaske maskinen etter bruk|Melde fra når du vil vaske|*Umiddelbart etter endt vask* betyr med en gang vasken er ferdig.
+? Hva betyr *samtlige brukere anmodes om*?|alle blir bedt om|noen får lov til|ingen trenger å|*Samtlige* er *alle*, og *anmode* er *be*.
+? Hvilken utgave er klar og **høflig**?|Husk å tømme maskinen når vasken er ferdig. Da slipper andre å vente.|Tøm maskinen, ellers!|Det henstilles til tømming av maskiner.|Den sier hva du skal gjøre, og hvorfor. Den truer ikke.
+? Hva skjer hvis du **ikke følger reglene**?|Du kan miste vasketida di|Du må betale for en ny maskin|Du får et brev hjem|*Manglende etterlevelse* er å ikke følge reglene. *Medføre tap av* er å miste.
+? Hva er best som **overskrift** på lappen?|Tøm maskinen når du er ferdig|Informasjon|Vedrørende bruk av vaskerom|En god overskrift sier det viktigste, så leseren skjønner det på et øyeblikk.
+== Vedtak om skoletur
+Det er besluttet at gjennomføringen av skoleturen utsettes som følge av værforholdene. Ny dato vil bli kommunisert på et senere tidspunkt. Medbrakt mat kan inntas på skolens område.
+? Hva er **hovedbeskjeden**?|Turen blir utsatt på grunn av været|Turen er avlyst for godt|Turen går som planlagt|*Utsettes* betyr at den kommer senere, ikke at den er avlyst.
+? Hvem har bestemt det?|Det står ikke|Elevene|Været|*Det er besluttet* skjuler hvem som har gjort det. Klart språk sier *rektor har bestemt*.
+? Hvordan kan *kommunisert på et senere tidspunkt* sies klarere?|Vi sier fra senere.|Kommunikasjon vil skje.|Vi har glemt datoen.|Bruk et vanlig verb og fortell hvem som gjør det.
+? Hvordan kan siste setning skrives til **elevene**?|Dere kan spise maten dere har med, på skolen.|Inntak av mat er tillatt.|Maten kan inntas.|Snakk direkte til leseren med *dere*, og bruk *spise* i stedet for *innta*.
+? Hvilken rekkefølge er best i en **klar beskjed**?|Det viktigste først, så grunnen, så det praktiske|Grunnen først, så alt det andre|Det praktiske først, så det viktigste til slutt|Mange leser bare begynnelsen. Der må det viktigste stå.
+== Elevsvaret
+Når det gjelder spørsmålet om hvorvidt mobbing er et problem, så er det på mange måter slik at det i stor grad kan sies å være et problem i forhold til trivselen til elevene.
+? Hva **mener** eleven?|Mobbing gjør at elever trives dårligere|Mobbing er ikke et problem|Det er vanskelig å si hva mobbing er|Bak alle fyllordene er det én enkel påstand.
+? Hva er et annet ord for *hvorvidt*?|om|hvis ikke|derfor|*Hvorvidt* er et stivt ord for *om*.
+? Hvilken setning er klar og **sier det samme**?|Mobbing gjør at elever trives dårligere.|Mobbing er kanskje litt dumt.|Mobbing er det største problemet i verden.|Den beholder påstanden og fjerner fyllordene.
+? Hvilke ord er bare **fyll**?|på mange måter|mobbing|trivselen|*På mange måter* sier ingenting nytt. Setningen betyr det samme uten.
+? Hvorfor skriver noen slik?|De tror at lange setninger virker kloke|De vil spare plass|De vil at alle skal forstå|Lange omveier kan skjule at vi er usikre. Den som kan stoffet, kan si det enkelt.`);
+
+/* ---------- Synsvinkel i korte utdrag ---------- */
+const SYNP = pasb(`
+== Nøkkelen
+Mina hørte skrittene i trappa og holdt pusten. Ett trinn. To. Det måtte være far. Han pleide å stoppe på det tredje, der det knirket.
+
+Det knirket ikke.
+
+Hun slo av lampa og la nøkkelen under teppet.
+? Hvem ser vi historien **gjennom**?|Mina|Faren|En forteller som vet alt|Vi hører det Mina hører, og vet bare det hun tror.
+? Hva slags **synsvinkel** er dette?|Tredjeperson, én person|Førsteperson|Allvitende|Det står *hun*, men vi er bare inne i hodet til Mina.
+? Hva er **frampeket** i teksten?|At det ikke knirker på det tredje trinnet|At Mina hører skritt|At det er en lampe i rommet|Når det vante uteblir, aner vi at det ikke er far som kommer.
+? Hvilken setning ville **brutt synsvinkelen**?|Mannen i trappa var redd for å bli oppdaget.|Hjertet hennes banket så høyt at hun var sikker på at det hørtes.|Hvem var det?|Mina kan ikke vite hva mannen i trappa føler.
+? Hvordan blir andre setning i **førsteperson**?|Ett trinn. To. Det måtte være far, tenkte jeg.|Ett trinn. To. Far var på vei opp for å hente nøkkelen.|Ett trinn. To. Mina tenkte på far.|Med *jeg* er vi enda tettere på, men vi får fortsatt ikke vite mer enn hun vet.
+== Bordet ved vinduet
+Han bestilte kaffe til dem begge. Hun drakk ikke kaffe lenger, men sa ingenting. Han så at hun hadde klippet håret, men sa ingenting om det heller.
+
+Ved nabobordet satt en eldre mann og tenkte at de to måtte være veldig forelsket. De sa jo ikke et ord.
+? Hvor mange personers **tanker** får vi vite noe om?|Tre|En|To|Vi vet hva hun, han og mannen ved nabobordet tenker eller legger merke til.
+? Hva kaller vi en slik **synsvinkel**?|Allvitende|Førsteperson|Tredjeperson, én person|Fortelleren kan gå inn i hodet på alle.
+? Hva er det **leseren** vet, som mannen ved nabobordet ikke vet?|At de to skjuler ting for hverandre|At de to er forelsket|At kaffen er kald|Han misforstår stillheten. Avstanden mellom det han tror og det vi vet, er ironisk.
+? Hva ville leseren **mistet** hvis alt ble fortalt gjennom ham som bestilte?|At hun ikke drikker kaffe lenger|At han bestilte kaffe|At de satt ved et bord|Han vet ikke at hun har sluttet. Det må en allvitende forteller si.
+? Hvorfor gjentas *sa ingenting*?|Det viser at begge tier om det viktige|Forfatteren har glemt at det alt er skrevet|Det viser at kafeen er stille|Gjentakelsen binder dem sammen: De gjør det samme uten å vite det.
+== Da vi flyttet
+Jeg var ni år og syntes det var spennende med flyttebil. Jeg fikk sitte foran. Mor smilte hele veien, enda så rød hun var i øynene. Hun sa det var pollen.
+
+I dag er jeg eldre enn hun var den gangen. Det var ikke pollen i november.
+? Hva slags **synsvinkel** er dette?|Førsteperson|Tredjeperson, én person|Allvitende|Fortelleren er *jeg* og er selv med i historien.
+? Hva forstår den **voksne** fortelleren som barnet ikke forsto?|At mor hadde grått|At flyttebilen var stor|At mor var allergisk|*Det var ikke pollen i november* viser at han eller hun har skjønt det senere.
+? Hvilket fortellergrep er teksten bygd på?|Tilbakeblikk|Frampek|Replikk|En voksen ser tilbake på noe som skjedde i barndommen.
+? Hvorfor virker det sterkt å bruke **barnets** synsvinkel først?|Leseren skjønner mer enn barnet gjør|Barnet forklarer alt riktig|Barnet vet hva alle tenker|Vi ser de røde øynene og trekker slutningen før fortelleren gjør det.
+? Hvordan ville scenen vært i **mors** synsvinkel?|Vi ville visst hvorfor hun gråt, og hva hun prøvde å skjule|Vi ville visst nøyaktig det samme|Vi ville bare fått vite om flyttebilen|Når synsvinkelen skifter, forandrer det hva leseren får vite.
+== Siste ferge
+De rakk ferga med to minutters margin. Oda lo og kastet sekken på dekket. Bak dem la mannskapet på plass kjettingen.
+
+– Når går den tilbake? spurte Emil.
+
+– I morgen, sa Oda.
+
+Ingen av dem hadde sett at sekken var lettere enn da de gikk hjemmefra.
+? Hva er **frampeket**?|Den siste setningen om sekken|At Oda ler|At ferga går i morgen|Vi får et hint om at noe mangler, før personene oppdager det.
+? Hvilken synsvinkel har **siste setning**?|Allvitende|Førsteperson|Bare Oda|*Ingen av dem hadde sett* kan bare en forteller som vet mer enn dem, si.
+? Hvilken **forventning** får leseren?|At de kommer til å savne noe viktig på øya|At ferga snur|At Emil skal kjøpe en ny sekk med en gang|Sekken er lettere, og det går ingen ferge før neste dag.
+? Hvordan forsterker replikken *I morgen* spenningen?|De kan ikke snu før neste dag|Den viser at Oda er sint|Den forklarer hva som mangler|Frampeket blir verre når veien tilbake er stengt.
+? Hvordan kunne siste setning vært skrevet i **Emils** synsvinkel, og fortsatt vært et frampek?|Emil syntes sekken landet med en underlig lett lyd, men tenkte ikke mer på det.|Emil visste at matpakken og nøklene lå igjen hjemme.|Oda var redd for at Emil skulle merke noe.|Han legger merke til noe, men forstår det ikke. Da vet leseren mer enn ham.`);
+
+/* ---------- Sitat: kilden og det eleven skrev ---------- */
+const SITP = pasb(`
+== Kilden om skilpadder
+**Kilden (Lie, 2018, s. 24):**
+Skilpadder finner tilbake til stranda der de ble født. Forskerne tror at de bruker jordas magnetfelt som kart.
+
+**Eleven skriver:**
+Ifølge Lie (2018) finner skilpadder tilbake til stranda der de ble født. De «bruker jordas magnetfelt som kart» (s. 24).
+? Hvilken setning er en **parafrase**?|Den første, for den bruker egne ord og har kilde|Den andre, for den har hermetegn|Ingen av dem|En parafrase gjengir innholdet uten hermetegn, men med kilde.
+? Eleven har gjort en **innholdsfeil**. Hvilken?|Forskerne *tror* det, men eleven skriver det som et faktum|Eleven har feil årstall|Eleven har glemt sidetallet|Kilden er forsiktig: *Forskerne tror*. Eleven gjorde påstanden sikrere enn den er.
+? Hvordan bør siste setning **rettes**?|Forskerne tror at de «bruker jordas magnetfelt som kart» (s. 24).|De bruker jordas magnetfelt som kart.|De «bruker et magnetisk kart» (s. 24).|Ta med forbeholdet, og behold ordene i sitatet nøyaktig.
+? Den første setningen er svært **lik** kilden. Hva er lurest?|Sette den i hermetegn eller skrive den mer om|La den stå uten kilde|Bytte ut *stranda* med *stedet*|Når ordene er nesten de samme, er det et sitat. Å bytte ett ord er ikke nok.
+? Hva må stå i **kildelista**?|Hele boka til Lie, med forfatter, år, tittel og forlag|Bare side 24|Bare ordet *Lie*|I teksten holder det med navn, år og side. I lista må leseren kunne finne boka.
+== Kilden om skjermtid
+**Kilden (Nguyen, 2021, s. 9):**
+Det finnes ikke ett tall som passer for alle. Hva ungdom gjør på skjermen, betyr mer enn hvor lenge de gjør det.
+
+**Eleven skriver:**
+Forsker Nguyen mener at ungdom kan bruke skjerm så lenge de vil: «Det finnes ikke ett tall […] hvor lenge de gjør det» (2021, s. 9).
+? Hva betyr tegnet **[…]**?|At noe er tatt bort fra sitatet|At eleven er i tvil|At sitatet er slutt|Leseren skal se at noe er sløyfet.
+? Hva er galt med **sitatet**?|Meningen er forandret fordi for mye er tatt bort|Det mangler hermetegn|Det mangler årstall|Det viktigste, *hva ungdom gjør*, er borte.
+? Er *så lenge de vil* en **riktig gjengivelse**?|Nei, kilden sier at innholdet betyr mer enn tida|Ja, det er akkurat det kilden sier|Ja, for eleven har oppgitt kilde|Å oppgi kilde hjelper ikke når innholdet er feil.
+? Hvilket sitat gir et **ærlig bilde** av kilden?|«Hva ungdom gjør på skjermen, betyr mer enn hvor lenge de gjør det»|«ett tall som passer for alle»|«hvor lenge de gjør det»|Sitatet er helt og tar med hovedpoenget.
+? Når er det **lov** å bruke […]?|Når du tar bort noe som ikke forandrer meningen|Når kilden er uenig med deg|Når sitatet er på et annet språk|Forkorting skal gjøre sitatet kortere, ikke si noe annet.
+== Kilden om stillhet
+**Kilden (Utsi, 2015, s. 70):**
+Hun lærte meg at stillhet også er et svar.
+
+**Eleven skriver:**
+I boka fant jeg en setning jeg har tenkt mye på: «Hun [bestemoren] lærte meg at stillhet også er et svar» (Utsi, 2015, s. 70). Jeg er enig i dette, for noen ganger sier vi mest når vi tier.
+? Hvorfor står *bestemoren* i **klammer**?|Eleven har lagt til en forklaring i sitatet|Ordet er feilstavet i kilden|Ordet skal ikke leses|Klammene viser at ordet ikke står i kilden, men er satt inn av eleven.
+? Hva er elevens **egen tanke**?|At vi noen ganger sier mest når vi tier|At stillhet også er et svar|At bestemoren lærte bort noe|Det som kommer etter kilden, er elevens egne ord og mening.
+? Hva gjør eleven **bra** etter sitatet?|Kommenterer det i stedet for å la det stå alene|Gjentar det med store bokstaver|Bytter emne|Et sitat trenger en forklaring: Hvorfor er det med?
+? Hvordan kunne samme innhold vært **parafrasert**?|Utsi (2015) skriver at det å tie også kan være en måte å svare på.|Stillhet er bra.|«Stillhet er et svar» (Utsi, 2015).|Parafrasen har egne ord og kilde, og meningen er den samme.
+? Hva ville skjedd uten **[bestemoren]**?|Leseren ville ikke visst hvem *hun* er|Sitatet ville vært ulovlig|Sidetallet ville blitt feil|Når et sitat blir tatt ut av teksten, kan pronomen miste det de peker på.
+== Kilden om ord
+**Kilden (Solheim, 2020, s. 3):**
+Dialekter dør ikke. De skifter klær.
+
+**Eleven skriver:**
+Dialekter dør ikke, de skifter bare klær. Det betyr at dialektene forandrer seg i stedet for å bli borte. Et eksempel er at mange unge blander inn engelske ord.
+
+**Kildeliste:**
+Solheim, Anna (2020). *Språk på vandring*. Granbar forlag.
+? Hva er **problemet** i første setning?|Den er nesten ordrett fra Solheim, men mangler hermetegn og henvisning|Den er for kort|Den er feil om dialekter|Leseren tror at eleven har funnet på bildet selv.
+? Er det nok at Solheim står i **kildelista**?|Nei, leseren må også se hvor i teksten kilden er brukt|Ja, kildelista er det eneste som teller|Ja, hvis eleven bare har én kilde|Uten henvisning i teksten vet ingen hva som er Solheims og hva som er elevens.
+? Hvilken **retting** er best?|«Dialekter dør ikke. De skifter klær» (Solheim, 2020, s. 3).|«Dialekter dør ikke, de skifter bare klær» (Solheim, 2020, s. 3).|Dialekter dør ikke (kilde: nettet).|Sitatet må være helt likt kilden. Der står det ikke *bare*, og det er to setninger.
+? Hvilken del er elevens **eget arbeid**?|Forklaringen og eksemplet med engelske ord|Bildet med klærne|Kildelista|Eleven tolker bildet og finner et eksempel. Det er god bruk av en kilde.
+? Hva kaller vi det å bruke andres formuleringer som om de var **dine egne**?|Plagiat|Parafrase|Anafor|Det gjelder også når du har glemt å oppgi kilden, og ikke bare når du gjør det med vilje.`);
+
+/* ---------- Språkhistorie: korte fagtekster ---------- */
+const SPRP = pasb(`
+== Fra norrønt til dansk
+I middelalderen skrev folk i Norge norrønt. Språket hadde fire kasus, så et substantiv fikk ulik endelse etter hvilken rolle det hadde i setningen.
+
+I 1349 kom svartedauden. Mange av dem som kunne skrive, døde. Senere kom Norge i union med Danmark. På 1500-tallet kom Bibelen på dansk, og etter hvert ble også lovene skrevet på dansk.
+
+Folk flest snakket dialektene sine som før. Det var skriften som skiftet.
+? Hva var **norrønt**?|Skriftspråket i Norge i middelalderen|En dialekt i Danmark|Et språk Ivar Aasen laget|Norrønt ble brukt i Norge og på Island i middelalderen.
+? Hvorfor gjorde **svartedauden** at skriftspråket ble svekket?|Mange av dem som kunne skrive, døde|Alle bøker ble brent|Folk sluttet å snakke sammen|Få kunne skrive fra før. Da de ble borte, var det vanskelig å føre tradisjonen videre.
+? Hva betyr det at språket hadde **fire kasus**?|Substantivet hadde ulik form etter rollen i setningen|Det fantes fire dialekter|Verbene hadde fire tider|I dag viser skriftspråket rollen mest med rekkefølgen. Pronomen som *jeg/meg* har igjen noe av dette.
+? Hva mener teksten med *Det var skriften som skiftet*?|Folk skrev dansk, men snakket fortsatt norske dialekter|Folk byttet fra runer til tall|Dialektene ble borte|Skrift og tale er to ulike ting. Dansketida endret først og fremst skriften.
+? Hvorfor fikk **Bibelen på dansk** så stor betydning?|Mange møtte skriftspråket nettopp i kirken|Den ble oversatt til alle dialekter|Den ble bare lest i Danmark|Kirken nådde alle. Derfor ble dansk språket for det høytidelige og skriftlige.
+== To menn og ett problem
+I 1814 fikk Norge egen grunnlov, men skriftspråket var fortsatt dansk. Hva skulle man gjøre?
+
+Ivar Aasen reiste landet rundt på 1840-tallet og samlet ord fra dialektene. Av dem laget han et nytt skriftspråk, landsmålet.
+
+Knud Knudsen var lærer og ville gå en annen vei. Han ville gjøre dansk mer norsk, litt etter litt, etter uttalen til folk med utdanning.
+? Hvem laget **landsmålet**?|Ivar Aasen|Knud Knudsen|Grunnlovsforsamlingen|Aasen bygde landsmålet på dialektene. I dag heter det nynorsk.
+? Hva var **forskjellen** på de to løsningene?|Aasen bygde nytt på dialektene, Knudsen forandret dansk gradvis|Aasen ville beholde dansk, Knudsen ville skrive norrønt|Aasen ville ha ett språk, Knudsen ville ha tre|Den ene begynte med dialektene, den andre med det danske skriftspråket.
+? Hvilket språk i dag kommer fra **Knudsens** vei?|Bokmål|Nynorsk|Norrønt|Dansk ble fornorsket trinn for trinn. Resultatet heter bokmål.
+? Hvorfor var 1814 et **vendepunkt** for språket?|Et eget land gjorde at mange også ønsket et eget skriftspråk|Da ble dansk forbudt|Da begynte folk å snakke norsk|Språket ble en del av spørsmålet om hva som var norsk.
+? Hva ville vært et godt **motargument** mot Aasens løsning på den tida?|De som kunne lese, var vant til dansk|Ingen snakket dialekt|Dialektene fantes bare i byene|Et nytt skriftspråk krever at folk lærer det. Det var et vanlig argument for å gå gradvis fram.
+== Likestilt
+I 1885 bestemte Stortinget at landsmål og dansk-norsk skulle være likestilte språk i skole og administrasjon. I 1929 fikk de navnene nynorsk og bokmål.
+
+En stund var målet at de to skulle smelte sammen til ett språk, samnorsk. Mange protesterte, særlig på 1950-tallet. Foreldre rettet til og med i skolebøkene til barna. I 2002 ble samnorsk endelig gitt opp.
+
+I dag sier språkloven at nynorsk og bokmål er likeverdige.
+? Hva skjedde i **1885**?|De to skriftspråkene ble likestilt|Samnorsk ble innført|Språkene fikk navnene bokmål og nynorsk|Navnene kom først i 1929.
+? Hva var **samnorsk**?|Et mål om å slå de to skriftspråkene sammen|En dialekt på Østlandet|Et annet navn på dansk|Tanken var at språkene skulle nærme seg hverandre til de ble ett.
+? Hvorfor **rettet foreldre** i skolebøkene?|De var mot formene som skulle føre språkene sammen|De fant mange skrivefeil|De ville ha bøkene på engelsk|Bøkene hadde former som mange syntes var fremmede. Rettingen var en protest.
+? Hva er forskjellen på *likestilt* i loven og **like mye brukt**?|Språkene har samme rett, men flere bruker bokmål|Det er ingen forskjell|Språkene er like mye brukt, men har ulik rett|Loven handler om rettigheter. De fleste elever har bokmål som hovedmål.
+? Hvilken følge har likestillingen for **deg som elev**?|Du skal lære å skrive både bokmål og nynorsk|Du kan bare lese bøker på hovedmålet ditt|Du må snakke bokmål på skolen|Hovedmål og sidemål er en følge av at språkene er likeverdige.
+== Lånte ord
+Språk låner av hverandre. På 1300- og 1400-tallet handlet Norge mye med tyske kjøpmenn. Da kom ord som *betale*, *snakke* og *bruke* inn fra lavtysk.
+
+På 1700-tallet var fransk på moten blant de rike. Vi fikk *paraply*, *sjalu* og *garasje*. Det siste kom riktignok ikke før bilen.
+
+I dag er det engelsk som gir oss flest nye ord. Noen får norsk skrivemåte, som *teip* og *streik*. Andre får en avløser: *nettbrett* i stedet for *tablet*.
+? Hvilket språk kommer ordet *betale* fra?|Lavtysk|Fransk|Engelsk|Ordet kom med handelen mellom Norge og de tyske kjøpmennene.
+? Hvorfor låner språk ord?|Fordi folk møtes gjennom handel, makt, mote og teknologi|Fordi det er forbudt å lage nye ord|Fordi gamle ord blir borte av seg selv|Lånordene forteller hvem vi har hatt kontakt med.
+? Hva er et **avløserord**?|Et norsk ord som tar plassen til et lånord|Et ord som er lånt to ganger|Et ord som ingen bruker lenger|*Nettbrett* avløser *tablet*.
+? Hva skiller *teip* fra *tablet*?|*Teip* er lånt, men skrevet på norsk vis|*Teip* er et norrønt ord|*Teip* er et avløserord|Ordet er engelsk, men har fått skrivemåte etter norsk uttale.
+? Hvilken **påstand** støtter teksten?|Det er ikke noe nytt at norsk låner ord|Engelsk er det første språket vi har lånt fra|Lånord bør forbys|Teksten viser lån gjennom flere hundre år.`);
+
+/* ---------- Nynorsk 4: hele setninger med passiv, eiendomsord og tidsuttrykk ---------- */
+const N4SET = setb(`
+Boka mi ble funnet på bussen.|Boka mi [vart|ble] [funnen|funnet] på bussen.|vart=blei
+Brevet ble skrevet for to år siden.|Brevet [vart|ble] [skrive|skrevet] for to år [sidan|siden].|vart=blei
+Hytta til naboen skal males i sommer.|Hytta til naboen skal [målast|males] i [sommar|sommer].
+Bilen hennes må repareres.|Bilen [hennar|hennes] må [reparerast|repareres].
+Døra må ikke åpnes før i morgen.|Døra må [ikkje|ikke] [opnast|åpnes] før i [morgon|morgen].
+Jeg har mistet nøkkelen min.|[Eg|Jeg] har [mista|mistet] nøkkelen min.
+Prøven ble rettet av læreren vår.|Prøva [vart|ble] [retta|rettet] av [læraren|læreren] vår.|vart=blei
+Søsteren hans kommer hjem om en uke.|[Søstera|Søsteren] hans [kjem|kommer] [heim|hjem] om [ei|en] [veke|uke].|søstera=systera
+For tre dager siden var alle vinduene åpne.|For tre [dagar|dager] [sidan|siden] var alle [vindauga|vinduene] [opne|åpne].
+Kampen ble stoppet fordi det regnet.|Kampen [vart|ble] [stoppa|stoppet] fordi det [regna|regnet].|vart=blei
+Kakene ble spist opp av gjestene.|Kakene [vart|ble] [etne|spist] opp av gjestene.|vart=blei
+Frokosten blir laget av faren min.|[Frukosten|Frokosten] blir [laga|laget] av faren min.|blir=vert
+Pakkene kan hentes hver dag.|Pakkene kan [hentast|hentes] [kvar|hver] dag.`);
+const n4nye = ["fyll", "merk", "bygg", "rett", "skriv"].map(m => (r, n) => SETM[m](r, n, N4SET)), pas9 = b => { const f = pasm(b, "Gå tilbake til teksten, og finn stedet spørsmålet gjelder."); return [[f], [f]]; };
 }

@@ -234,6 +234,7 @@ ferdighet({
     const x = r.av(RETT), i = r.hel(0, 5 - Math.min(n + 1, 5)), del = x.s.slice(i, i + Math.min(n + 1, 5)), alle = rLos(del.join(" ")), t = r.tall();
     if (n < 3 && t < .4) return { type: "fyll", sp: `**${x.t}**\nVelg de riktige ordene.`, tekst: rTil(del.join(" "), "[$2|$1]"), hint: "Si ordene høyt, og tenk på reglene du kan.", losning: alle };
     if (t < .62) return { type: "merk", sp: `**${x.t}**\nTrykk på ${alle.length === 1 ? "feilen" : `de ${["", "", "to", "tre", "fire", "fem", "seks"][alle.length]} skrivefeilene`} i teksten.`, tekst: rTil(del.join(" "), "[$1]"), hint: "Les sakte, ett ord om gangen.", losning: alle };
+    if (n > 3) { const k = n - 2, m = x.s.filter(y => /\{/.test(y)), j = r.hel(0, m.length - k), s = m.slice(j, j + k).join(" "), l = rLos(s), a = l.length; if (n > 4 && r.sjanse(.3)) { const v = r.trekk([0, 1, 2], r.hel(1, 3)), d = m.slice(j, j + k), y = d.filter((_, i) => v.includes(i)).join(" "), b = rLos(y).length; return V(`Hvor mange **skrivefeil** er det i teksten?\n*${d.map((z, i) => v.includes(i) ? rFeil(z) : rRett(z)).join(" ")}*`, `${b}`, [b - 1, b + 1, b + 2].map(String), rLos(y), { hint: "Les ett ord om gangen, og noter underveis." }); } return { type: "tekst", sp: `Rett teksten. Det er ${["", "én feil", "to feil", "tre feil", "fire feil", "fem feil", "seks feil"][a]}.`, start: rFeil(s), svar: rRett(s), noye: true, hint: "Ta én setning om gangen.", losning: l }; }
     const s = r.av(x.s.filter(y => /\{/.test(y))); return { type: "tekst", sp: "Rett skrivefeilen i setningen.", start: rFeil(s), svar: rRett(s), noye: true, hint: "Det er ett ord som er feil.", losning: rLos(s) };
   }
 });
@@ -469,6 +470,28 @@ const setmaskin = (bank, bare) => (r, n) => SETM[r.av((bare || SETPLAN)[n])](r, 
 // FRI SKRIVING med fem grader: minst antall ord øker, og hver grad har egne krav. krav[n] = [[krav, punkt i sjekklisten], …]
 const FRIMIN = [, 40, 50, 60, 70, 75], nord = s => (s.match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length;
 const frig = (r, n, bank, krav, sjekk) => { const l = bank.filter(x => nord(x.eks) >= FRIMIN[n]), x = r.av(l.length > 7 ? l : bank), k = r.av(krav[n][x.ty] || krav[n]); return { type: "fri", sp: `${x.sp}\n**Ekstra krav til teksten din:** ${k[0]}`, sjekk: [...r.trekk(x.sjekk || sjekk, 3), k[1]], eksempel: x.eks, min: Math.min(FRIMIN[n], nord(x.eks)), start: x.start }; };
+/* ==================== Grad 4 og 5: hele avsnitt i stedet for løse setninger ==================== */
+// Grad 4 og 5 får for det meste de nye oppgavene. nye: [[grad 4-funksjoner], [grad 5-funksjoner]], hver er f(r, n)
+const tungt = (n, r, gammel, [fire, fem], a = [.4, .1]) => n < 4 || r.sjanse(a[n - 4]) ? gammel() : r.av(n < 5 ? fire : fem)(r, n);
+// «Tittel|tekst med [riktig|feil|kode]». K: kode → regelen. Setninger kan skilles med « / » når tegnene er det det handler om.
+const AVRE = /\[([^|\]]+)\|([^|\]]+)\|([a-z])\]/g, avst = s => [...s.matchAll(AVRE)].map(m => [m[1], m[2], m[3]]);
+const avb = t => L(t).map(l => { const i = l.indexOf("|"), tx = l.slice(i + 1); return { tit: l.slice(0, i), tx, st: avst(tx) }; });
+const avinn = (s, v, f = (a, b) => b) => { let k = -1; return s.replace(AVRE, (_, a, b) => v.includes(++k) ? f(a, b) : a).replace(/ \/ /g, " "); };
+const avset = x => x.tx.includes(" / ") ? x.tx.split(" / ") : x.tx.split(/(?<=[.!?]) (?=[A-ZÆØÅ\[«–])/);
+const avlos = (st, K) => [{ t: "Slik skal det være:", f: F.tabell([["Ikke", "Men"], ...st.map(s => [`{graa:${s[1]}}`, `{gronn:${s[0]}}`])]) }, ...[...new Set(st.map(s => s[2]))].slice(0, 3).map(k => ({ t: K[k] }))];
+const alleNr = x => x.st.map((_, i) => i), i4 = (r, l, a) => r.trekk(l, Math.min(a, l.length)).sort((p, q) => p - q);
+const AVM = {
+  fyll: (r, n, x, K, o) => { const v = i4(r, alleNr(x), 6); return { type: "fyll", sp: `Velg det som er riktig.\n**${x.tit}**`, tekst: avinn(x.tx, v, (a, b) => `[${a}|${b}]`), hint: o.hint, losning: avlos(v.map(i => x.st[i]), K) }; },
+  merk: (r, n, x, K, o) => { const v = i4(r, alleNr(x).filter(i => !/ /.test(x.st[i][1])), n > 4 ? 4 : r.hel(2, 3)); return { type: "merk", sp: `Teksten har **${tallord(v.length)} feil** (${o.hva}). Trykk på dem.\n**${x.tit}**`, tekst: avinn(x.tx, v, (a, b) => `[${b}]`), hint: o.hint, losning: avlos(v.map(i => x.st[i]), K) }; },
+  tell: (r, n, x, K, o) => { const v = i4(r, alleNr(x), r.hel(1, 5)); return { type: "tall", sp: `Hvor mange feil er det i teksten? Se etter **${o.hva}**.`, fig: bokser([[x.tit, avinn(x.tx, v), "graa"]]), svar: v.length, hint: `Det er mellom én og fem. ${o.hint}`, losning: avlos(v.map(i => x.st[i]), K) }; },
+  rett: (r, n, x, K, o) => { const s = avset(x), l = s.map((y, i) => avst(y).length > 1 ? y : s[i + 1] ? `${y} ${s[i + 1]}` : "").filter(y => y && avst(y).length > 1 && avst(y).length < 5 && avinn(y, []).length < 150), y = r.av(l), st = avst(y), v = i4(r, st.map((_, i) => i), n > 4 ? 3 : 2); return { type: "tekst", sp: `${stor(tallord(v.length))} steder er feil. Rett teksten.`, start: avinn(y, v), svar: avinn(y, []), noye: true, haand: false, ...(o.tegn ? { tegn: o.tegn } : {}), hint: o.hint, losning: avlos(v.map(i => st[i]), K) }; },
+  setning: (r, n, x, K, o) => { const s = avset(x), v = i4(r, s.map((_, i) => i).filter(i => avst(s[i]).length), n > 4 ? 3 : 2); return { type: "merk", sp: `**${stor(tallord(v.length))} setninger** har feil (${o.hva}). Trykk på dem.\n**${x.tit}**`, biter: s.map((y, i) => avinn(y, v.includes(i) ? [r.hel(0, avst(y).length - 1)] : [])), svar: v, hint: o.hint, losning: avlos(v.flatMap(i => avst(s[i])), K) }; },
+  regel: (r, n, x, K) => { const s = r.av(x.st.filter(y => K[y[2]])), a = Object.keys(K).filter(k => k !== s[2]); return V(`I teksten **${x.tit}** skal det stå *${s[0]}*, ikke *${s[1]}*. Hvorfor?`, K[s[2]], r.trekk(a, 2).map(k => K[k]), avlos([s], K), { fig: bokser([["", avinn(x.tx, [], a => a), "graa"]]), hint: "Finn stedet i teksten, og se på ordene rundt." }); }
+};
+const avm = (bank, K, o, ...slag) => slag.map(s => (r, n) => AVM[s](r, n, r.av(bank), K, o));
+// Korte tekster med spørsmål, fra lett til vanskelig: «== Tittel», teksten, «? spørsmål|riktig|feil|feil|forklaring»
+const pasb = t => t.trim().split(/^== /m).filter(Boolean).map(b => { const l = b.trim().split("\n"); return { tit: l[0], tx: l.slice(1).filter(x => !x.startsWith("? ")).join("\n").trim(), q: l.filter(x => x.startsWith("? ")).map(x => x.slice(2).split("|").map(y => y.replace(/\\n/g, "\n"))) }; });
+const pasm = (bank, hint) => (r, n) => { const x = r.av(bank), m = n > 4 ? x.q.slice(1) : x.q.slice(0, -1); return { passasje: { tittel: x.tit, tekst: x.tx }, deler: r.trekk(m, 2).map(q => V(q[0], q[1], q.slice(2, -1), q[q.length - 1], { hint })) }; };
 const G5 = x => [, x, x, x, x, x];                                                     // samme måter å spørre på i alle gradene
 /* ==================== Tekst og argumentasjon ==================== */
 /* ---------- Bruke kilder ---------- */
