@@ -17,8 +17,8 @@ plan("engelsk", 11, {
     "forklare hvordan engelsk ble et verdensspråk, og hvordan historien preger samfunnene i dag"
   ],
   ikke: [
-    ["Bygge om setninger med omvendt ordstilling og utbrytning for å legge trykk på noe", 12],
-    ["Sammenligne varianter av engelsk, som skotsk, indisk og australsk engelsk", 12],
+    ["Bruke omvendt ordstilling og utbrytning bevisst i egne fagtekster", 12],
+    ["Gå dypere i varianter av engelsk, som skotsk, indisk og australsk engelsk", 12],
     ["Lese og bruke fagtekster fra økonomi, naturvitenskap og jus", 12],
     ["Lese dikt og prosa i lys av de litterære epokene", 13],
     ["Lese Shakespeare i original språkdrakt", 13],

@@ -19,9 +19,9 @@ plan("lesing", 3, {
     ["Å lese lengre tekster på nynorsk.", 4],
     ["Å skille fakta fra meninger i aviser og reklame.", 4],
     ["Å sammenligne to tekster om det samme.", 4],
-    ["Å finne temaet i dikt og noveller, og forklare virkemidler.", 5],
-    ["Å lese svenske og danske tekster.", 5],
-    ["Å sjekke om kilder er til å stole på, og bruke flere kilder.", 5]
+    ["Å finne temaet i dikt og fortellinger, og forklare virkemidler.", 6],
+    ["Å lese svenske og danske tekster.", 6],
+    ["Å vurdere om kilder er til å stole på, og bruke flere kilder.", 7]
   ],
   uten: {},
   kap: [

@@ -22,10 +22,9 @@ plan("matte", 12, {
     ["Integrasjon, areal under grafer og omdreiningslegemer", 13],
     ["Trigonometriske funksjoner og vinkler i radianer", 13],
     ["Følger, rekker og rekursive formler", 13],
-    ["Vektorer, linjer og plan i rommet", 13],
-    ["Kurver med krum parameterframstilling, som sirkler og kuler", 13],
-    ["Induksjonsbevis", 13],
-    ["Differensiallikninger", 13]
+    ["Vektorer, linjer, plan og kuler i rommet", 13],
+    ["Parameterframstilling av sirkler og ellipser, og lengden av en kurve", 13],
+    ["Induksjonsbevis", 13]
   ],
   kap: [
     { navn: "Grenseverdier", kurs: "R1 S1", om: "Hva nærmer funksjonen seg, og hva kan vi bruke svaret til?", ferd: {

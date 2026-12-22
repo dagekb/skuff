@@ -6,7 +6,7 @@ plan("matte", 12, {
   laere: [
     "Finne grenseverdier, og avgjøre om en funksjon er kontinuerlig",
     "Forklare forskjellen på gjennomsnittlig og momentan vekstfart, og derivere de vanligste funksjonene",
-    "Bruke derivasjon til å finne størst overskudd, lavest kostnad og beste pris",
+    "Bruke derivasjon til å drøfte funksjoner, og til å finne størst overskudd, lavest kostnad og beste pris",
     "Regne med potenser og logaritmer, og bruke dem på renter, priser og befolkning",
     "Lage modeller av datasett fra samfunnet, og vurdere om de er til å stole på",
     "Telle antall muligheter med og uten rekkefølge, og med og uten tilbakelegging",
@@ -15,7 +15,7 @@ plan("matte", 12, {
     "Sette opp fordelingen til en stokastisk variabel, og finne hva du kan vente i det lange løp",
     "Bruke binomisk og hypergeometrisk fordeling, og velge den som passer",
     "Simulere tilfeldige forsøk i Python, og vurdere hvor sikkert svaret er",
-    "Skrive resonnementer kort og presist med symboler"
+    "Skrive resonnementer og enkle bevis kort og presist med symboler"
   ],
   ikke: [
     ["Varians og standardavvik til en stokastisk variabel", 13],

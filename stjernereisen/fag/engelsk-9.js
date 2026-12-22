@@ -836,16 +836,16 @@ I [had never seen|have never seen|never see] snow before I came to Norway. | eve
 After he [had eaten|has eaten|eats], he went for a walk. | for | (eat) = ate
 The house was quiet. Everybody [had gone|has gone|goes] to bed. | for | (go)
 By the time the police arrived, the thief [had disappeared|has disappeared|disappears]. | by | (disappear)
-He told me that he [had forgotten|has forgot|forgets] my name. | rap | (forget) = forgot
+He told me that he [had forgotten|has forgot|forget] my name. | rap | (forget) = forgot
 We [had already eaten|have already eaten|already eat] when she called. | for | (already, eat) = had eaten already / already ate
-I realised that I [had left|have left|leave] my phone on the bus. | rap | (leave) = left
+When I got home, I realised that I [had left|have left|leave] my phone on the bus. | rap | (leave) = left
 [Had you met|Have you met|Do you met] him before the party? | for | (you, meet) = Did you meet
 The ground was wet because it [had rained|has rained|rains] all night. | for | (rain) = had been raining / rained
 They [hadn't finished|haven't finished|didn't finished] when the bell rang. | for | (not finish)
 It was the best meal I [had ever had|has ever had|ever have]. | ever | (ever, have) = ever had / have ever had
 He [had been waiting|has been waiting|is waiting] for an hour when the bus finally came. | ving | (wait) = had waited
 She [had worked|has worked|works] there for ten years before she quit. | for | (work) = had been working / worked
-No one knew where he [had hidden|has hid|hides] the key. | rap | (hide) = hid
+No one knew where he [had hidden|has hid|hide] the key. | rap | (hide) = hid
 As soon as I [had closed|have closed|close] the door, I heard a scream. | for | (close) = closed
 I [had finished|have finished|finish] the book before I saw the film, so I knew the ending. | for | (finish) = finished
 The cake was gone. Somebody [had eaten|has eaten|eats] it. | for | (eat) = ate / must have eaten

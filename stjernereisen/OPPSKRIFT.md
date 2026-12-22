@@ -63,7 +63,7 @@ Felles felt: `sp` (spørsmålet, må være med), `fig` (figur over svaret), `lyd
 | `sorter` | `kurver: [2–4 navn]`, `ting: [[tekst, kurvnummer], …]` 3–10 |
 | `fyll` | `tekst: "Jeg [har|hadde|ha] en [hund]."` Første er riktig, resten er feil. Bare ett alternativ: eleven skriver selv. Finnes det flere riktige svar da, settes `godta: [["I am"], [], …]`, én liste per hull |
 | `merk` | `tekst: "Den [store] hunden løp [fort]."` (trykk på ordene i klammer), eller `biter: [setninger]` + `svar: [nummer fra 0]`, `mono: true` for kodelinjer. `godta: ["ord"]`: ord som ikke er med i fasiten, men som ikke regnes som feil |
-| `tallinje` | `fra`, `til`, `steg` (streker), `vis` (hvilke som får tall), `snapp` (hvor nøyaktig), `svar`, `tol` |
+| `tallinje` | `fra`, `til`, `steg` (streker), `vis` (avstanden mellom strekene som får tall, for eksempel 10), `snapp` (hvor nøyaktig), `svar`, `tol` |
 | `plott` | `x: [fra, til]`, `y: [fra, til]`, `svar: [[x, y], …]` eller `paa: x => 2 * x + 1` med `antall`. `linje: true`, `graf: {f: […]}` |
 | `uttrykk` | `svar: "2x+3"` (alt som er matematisk likt, godtas), `vars: "x"`, `form: "faktorisert"/"utvidet"/"enkel"`, `foran: "$f'(x)=$"`, `konstant: true` (+ C) |
 | `losninger` | `svar: ["2", "-3"]` (uttrykk; tom liste = ingen løsning), `navn: "x"`, `tol` |

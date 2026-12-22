@@ -192,25 +192,25 @@ const SAMT = lagSam({
   svar: `1#I've got a new bike!#Cool! What colour is it?#I've got a cold.|Goodbye, bike.|It's Monday.#viser at du er interessert, og stiller et spørsmål tilbake.#1
 1#I love drawing.#Me too! What do you draw?#No, thank you.|I'm from Norway.|Yes, it is.#{en:Me too!} betyr «Jeg også!»#1
 1#I don't like horror films.#Me neither. They're scary.#Me too, I love them.|Yes, please.|You're welcome.#{en:Me neither} betyr «Ikke jeg heller». Det sier vi når den andre har sagt noe med «ikke».#2
-1#What did you do at the weekend?#I went swimming with my dad.#I'm going to be ten.|I like it, thanks.|It's on Saturday.#Spørsmålet handler om helga som *var*.#3
+1#What did you do at the weekend?#I went swimming with my dad.#I'm going to swim on Saturday.|I like it, thanks.|It's a long week.#Spørsmålet handler om helga som *var*.#3
 1#Do you want to join us?#Yes, I'd love to!#Yes, I am.|No, it isn't.|I joined yesterday.#{en:Join us} betyr «bli med oss».#4
-2#My dog is ill today.#Oh no, I'm sorry to hear that.#Great! Well done!|Me too, I like dogs.|You're welcome.#sier vi når noen forteller noe trist.#5
-2#I came first in the race!#Well done! You must be proud.#Oh dear, poor you.|Hurry up!|I don't think so.#{en:Well done!} betyr «Bra jobba!»#6
+2#My dog is ill today.#Oh no, I'm sorry to hear that.#Great! Well done! He must be happy.|Me too, I like dogs.|You're welcome.#sier vi når noen forteller noe trist.#5
+2#I came first in the race!#Well done! You must be proud.#Oh dear, poor you. Does it hurt?|Hurry up!|I don't think so.#{en:Well done!} betyr «Bra jobba!»#6
 2#I think this game is boring.#Shall we try another one?#Yes, it's a game.|I'm bored of you.|It's nine o'clock.#kommer med et forslag i stedet for å bli sur.#7
-2#What's your favourite sport?#I like handball best. What about you?#Yes, I do.|It's a ball.|No, I'm not.#svarer og sender spørsmålet tilbake med {en:What about you?}#8
+2#What's your favourite sport?#I like handball best. What about you?#Yes, I do. I play it every single day.|It's a ball.|No, I'm not.#svarer og sender spørsmålet tilbake med {en:What about you?}#8
 2#Can I say something?#Of course. Go ahead.#No, it's my turn for ever.|Yes, you're something.|I said nothing yesterday.#{en:Go ahead} betyr «Vær så god» eller «Bare snakk i vei».#9
 3#Guess what! We're getting a kitten!#Really? What are you going to call it?#Yes, I guess.|It's a cat.|I had fish for dinner.#{en:Really?} betyr «Er det sant?» og viser at du hører etter.#10
-3#I think summer is better than winter.#I see what you mean, but I prefer winter.#You're wrong. Be quiet.|Summer is in June.|I prefer, thank you.#sier at du er uenig på en vennlig måte.#11
-3#Sorry, were you talking to me?#Yes, I asked if you want to play.#No, I'm not sorry.|Yes, I can talk.|I was in Spain.#forteller hva du sa, siden den andre ikke hørte det.#12
-3#I'm a bit nervous about the play tonight.#You'll be great. I'll clap for you!#Yes, it's a play.|You should be. It's hard.|I'm nervous of plays.#er vennlig og gir mot.#13
+3#I think summer is better than winter.#I see what you mean, but I prefer winter.#You're wrong. Everybody knows summer is best.|Summer is in June.|I prefer, thank you.#sier at du er uenig på en vennlig måte.#11
+3#Sorry, were you talking to me?#Yes, I asked if you want to play.#No, I'm not sorry.|Yes, I can talk in two languages.|I was in Spain.#forteller hva du sa, siden den andre ikke hørte det.#12
+3#I'm a bit nervous about the play tonight.#You'll be great. I'll clap for you!#Yes, it's a play.|You should be. It's a very hard play.|I'm nervous of plays.#er vennlig og gir mot.#13
 3#Anyway, I have to go now. My mum is waiting.#OK, talk to you later!#No, you don't have a mum.|Who is waiting for what?|Nice to meet you.#{en:Anyway, I have to go} er en høflig måte å avslutte på. Da sier du ha det.#14
-4#I've never tried skiing.#You should! It's great fun. I can show you.#Never again.|I've tried it never.|Yes, you have.#gir et råd og tilbyr hjelp.#15
+4#I've never tried skiing.#You should! It's great fun. I can show you.#Never again.|I've tried it never.|Yes, please. It was very good yesterday.#gir et råd og tilbyr hjelp.#15
 4#Would you rather have a dragon or a robot?#A dragon, because I want to fly. And you?#Yes, I would.|I rather a lot.|Neither is a robot.#velger, sier hvorfor med {en:because} og spør tilbake.#16
-4#My brother broke my model plane.#That's a pity. Can you fix it?#Good for him!|Planes are fast.|That's a pretty.#{en:That's a pity} betyr «Så synd».#17
-4#I'm sorry I shouted at you.#That's OK. Let's be friends again.#You're welcome to shout.|I'm fine, how old are you?|Yes, I shouted it.#godtar unnskyldningen.#18
+4#My brother broke my model plane.#That's a pity. Can you fix it?#Good for him! He must be very happy.|Planes are fast.|That's a pretty.#{en:That's a pity} betyr «Så synd».#17
+4#I'm sorry I shouted at you.#That's OK. Let's be friends again.#You're welcome to shout at me every day.|I'm fine, how old are you?|Yes, I shouted it.#godtar unnskyldningen.#18
 5#In my opinion, homework should be shorter.#Good point. But it helps me remember.#My opinion is long.|Shorter than who?|In my opinion, yes it is.#{en:Good point} betyr «Godt poeng». Så kan du si hva du selv mener.#19
-5#You look a bit quiet today. Is everything all right?#Not really. I had an argument with my best friend.#Yes, it's all right-handed.|Quiet, please.|I look with my eyes.#er ærlig og forteller hva som er galt.#20
-5#Speaking of holidays, where are you going this summer?#We're going to visit my aunt in Bergen.#I speak Norwegian.|This summer is a holiday.|I went there last year.#{en:Speaking of …} bruker vi når vi vil over på noe som ligner. Spørsmålet handler om sommeren som *kommer*.#21`,
+5#You look a bit quiet today. Is everything all right?#Not really. I had an argument with my best friend.#Yes, everything is on the right side of my desk.|Quiet, please.|I look with my eyes.#er ærlig og forteller hva som er galt.#20
+5#Speaking of holidays, where are you going this summer?#We're going to visit my aunt in Bergen.#I speak Norwegian.|This summer is a holiday.|We went to my aunt in Bergen last summer.#{en:Speaking of …} bruker vi når vi vil over på noe som ligner. Spørsmålet handler om sommeren som *kommer*.#21`,
   fraser: `1#Me [too|two|to]!#Jeg også!
 1#What [about|at|around] you?#Hva med deg?
 1#That sounds [fun|sun|run]!#Det høres gøy ut!
@@ -231,14 +231,14 @@ const SAMT = lagSam({
 5#Could you [explain|expect|explode] the rules again?#Kan du forklare reglene en gang til?
 5#I've [changed|charged|chased] my mind.#Jeg har ombestemt meg.
 5#It was nice [talking|taking|walking] to you.#Det var hyggelig å snakke med deg.`,
-  sit: `2#Vennen din forteller om helga. Du vil vise at du er interessert.#Really? What happened then?#Stop talking, please.|I had pasta for lunch.#er et oppfølgingsspørsmål. Det viser at du lytter.
+  sit: `2#Vennen din forteller om helga. Du vil vise at du er interessert.#Really? What happened then?#Stop talking, please.|My weekend was much better than yours.#er et oppfølgingsspørsmål. Det viser at du lytter.
 2#To andre leker, og du vil være med.#Can I join in?#Give me that ball!|Go away!#betyr «Kan jeg bli med?»
-3#Du er uenig, men vil være vennlig.#I'm not sure I agree. I think it's too big.#That's stupid.|You're always wrong.#betyr «Jeg er ikke sikker på om jeg er enig».
+3#Du er uenig, men vil være vennlig.#I'm not sure I agree. I think it's too big.#That's stupid.|You're always wrong. Nobody agrees with you.#betyr «Jeg er ikke sikker på om jeg er enig».
 3#En i gruppa har ikke sagt noe ennå. Du vil at alle skal få snakke.#What do you think, Amir?#Amir, you never talk.|Nobody asked Amir.#inviterer en annen inn i samtalen. Det er en fin samtaleregel.
 3#Dere begynte å snakke samtidig.#Sorry, you go first.#Quiet! I'm talking!|I go, you sorry.#lar den andre få ordet.
 4#Du må gå, men vil avslutte samtalen på en fin måte.#I have to go now, but it was nice talking to you.#Bye. You talk too much.|I'm going to be nice.#sier at du må gå, og at det var hyggelig.
-4#Vennen din har mistet favorittlua si og er lei seg.#Oh no! Shall I help you look for it?#It was an ugly hat anyway.|I have two hats.#viser at du bryr deg, og tilbyr hjelp.
-4#Du kom til å si noe som gjorde vennen din lei seg.#I'm sorry. I didn't mean to hurt you.#It was only a joke.|You're welcome.#er en ordentlig unnskyldning.
+4#Vennen din har mistet favorittlua si og er lei seg.#Oh no! Shall I help you look for it?#It was an ugly hat anyway. Forget about it!|I have two hats.#viser at du bryr deg, og tilbyr hjelp.
+4#Du kom til å si noe som gjorde vennen din lei seg.#I'm sorry. I didn't mean to hurt you.#It was only a joke. Don't be such a baby!|You're welcome.#er en ordentlig unnskyldning.
 5#Du forstod ikke helt hva den andre mente.#Do you mean that we should start again?#Whatever.|You are not clear, so I'm leaving.#sjekker om du har forstått riktig.
 5#Du vil bytte tema på en naturlig måte.#By the way, did you see the snow this morning?#Snow. Now.|Stop. New thing.#{en:By the way} betyr «forresten».`,
   dialog: `2#Etter helga#Hi, B! How was your weekend?#It was great! I went to the zoo.#Really? What did you like best?#The penguins. They walked right past me!#Wow! I love penguins, too.
@@ -287,23 +287,23 @@ const menyOpp = k => r => {
   return r.av({ 1: [pris, pris, billig], 2: [pris, billig, to2], 3: [to2, billig, to2], 4: [to2, bestill, igjen], 5: [igjen, bestill, igjen] }[k])();
 };
 const BUTIKK = lagSam({
-  svar: `1#Can I help you?#Yes, please. I'm looking for a cap.#You're welcome.|I'm nine years old.|No, it's a cap.#{en:Can I help you?} er det de som jobber i butikken, sier først.#1
+  svar: `1#Can I help you?#Yes, please. I'm looking for a cap.#You're welcome.|Yes, I can help you with your homework.|No, it's a cap.#{en:Can I help you?} er det de som jobber i butikken, sier først.#1
 1#How much is this ball?#It's four pounds.#It's four years old.|It's blue and white.|It's on Friday.#{en:How much} spør om prisen.#2
 1#Anything else?#No, that's all, thank you.#No, I'm not.|Yes, it is.|I'm nine.#{en:Anything else?} betyr «Noe annet?»#3
-1#Here you are.#Thank you very much!#Here I am.|You are here.|How much is me?#Når du får noe, sier du takk.#4
+1#Here you are.#Thank you very much!#Here I am, by the door.|You are here.|How much is me?#Når du får noe, sier du takk.#4
 2#What would you like to drink?#Apple juice, please.#A sandwich, please.|I drink every day.|Yes, I would.#{en:Drink} betyr «drikke», så svaret må være noe å drikke.#5
 2#What size are you?#I'm a medium.#I'm nine years old.|It's too expensive.|I'm in Norway.#{en:Size} betyr «størrelse». {en:Medium} er middels.#6
 2#Would you like milk in your tea?#Yes, please. Just a little.#Yes, I would tea.|No, I'm a coffee.|It's in the cup.#{en:Just a little} betyr «bare litt».#7
-2#Can I try it on?#Of course. The changing room is over there.#Of course. It's in the bag of chips.|No, it's Monday.|Yes, you can fly.#{en:Try on} er å prøve klær. {en:Changing room} er prøverom.#8
-3#Is this bag too expensive?#Yes, a bit. Have you got a cheaper one?#Yes, it's very cheap.|No, it's on Monday.|It's a bag.#{en:Expensive} er dyr, og {en:cheaper} er billigere.#9
+2#Can I try it on?#Of course. The changing room is over there.#Of course. It's in the bag with the chips.|No, it's Monday.|Yes, you can fly.#{en:Try on} er å prøve klær. {en:Changing room} er prøverom.#8
+3#Is this bag too expensive?#Yes, a bit. Have you got a cheaper one?#Yes, it's very cheap. I'll take two!|No, it's on Monday.|It's a bag.#{en:Expensive} er dyr, og {en:cheaper} er billigere.#9
 3#Do these shoes fit?#No, they're too small.#No, they're too green.|Yes, they're feet.|Yes, it fits a shoe.#{en:Fit} betyr «passe» i størrelse.#10
 3#Is it for here or to take away?#To take away, please.#It's Tuesday.|I'm here.|Take it easy.#{en:Take away} betyr at du tar maten med deg.#11
 3#Would you like to pay by card?#No, I'll pay in cash.#Yes, I like cards.|No, I'll pay tomorrow, bye.|It's a birthday card.#{en:Cash} er kontanter, altså sedler og mynter.#12
-4#I'm afraid we're out of strawberry ice cream.#That's OK. I'll have vanilla instead.#Don't be afraid.|Let's go outside.|Strawberries are red.#{en:We're out of …} betyr «vi er tomme for». {en:Instead} betyr «i stedet».#13
+4#I'm afraid we're out of strawberry ice cream.#That's OK. I'll have vanilla instead.#Don't be afraid. It's only ice cream.|Let's go outside.|Strawberries are red.#{en:We're out of …} betyr «vi er tomme for». {en:Instead} betyr «i stedet».#13
 4#Excuse me, this isn't what I ordered.#I'm so sorry. I'll change it for you.#You're welcome.|Yes, it's in order.|Excuse you.#{en:Ordered} betyr «bestilte». Da må det byttes.#14
-4#Could I have the bill, please?#Certainly. I'll be right back with it.#Bill isn't here today.|Yes, he can.|It's a nice name.#{en:The bill} er regningen. Det er ikke en person her!#15
+4#Could I have the bill, please?#Certainly. I'll be right back with it.#Bill isn't here today. He is on holiday.|Yes, he can.|It's a nice name.#{en:The bill} er regningen. Det er ikke en person her!#15
 5#Do you have any allergies?#Yes, I can't eat nuts.#Yes, I like nuts.|No, I'm not hungry.|I have two, thank you.#{en:Allergies} er allergier. Da sier du hva du ikke tåler.#16
-5#There's a hole in this jumper. Can I have my money back?#Have you got the receipt?#Have you got a jumper?|Yes, it's warm.|No, it's my money.#{en:Receipt} betyr «kvittering».#17`,
+5#There's a hole in this jumper. Can I have my money back?#Have you got the receipt?#Have you got a jumper?|Yes, it's very warm and soft.|No, it's my money.#{en:Receipt} betyr «kvittering».#17`,
   fraser: `1#How [much|many|long] is it?#Hvor mye koster det?
 1#Can I [have|has|hat] a glass of water, please?#Kan jeg få et glass vann, takk?
 1#Here you [are|is|am].#Vær så god.
@@ -425,14 +425,14 @@ Musikken er for høy.#høy (om lyd)#loud#tall|hay#{en:Tall} bruker vi om mennesk
 const overOpp = r => { const x = r.av(OVER); return { type: "valg", sp: `En oversetter på nettet gir flere forslag. Hvilket passer for **${x[1]}** her?\n«${x[0]}»`, svar: x[2], feil: L(x[3]), sprak: "en", hint: "Slå opp hvert forslag den andre veien. Hva betyr det på norsk?", losning: x[4] }; };
 const NVETT = R(`2#Du leser engelsk på nettet og vil høre hvordan et ord uttales. Hva gjør du?#Trykker på høyttaleren i nettordboka#Gjetter og går videre|Skriver ordet baklengs|Spør i en åpen gruppe med fremmede#De fleste ordbøkene på nettet har en høyttalerknapp ved ordet.
 3#En oversetter gir deg en rar setning. Hva er lurt?#Slå opp de viktigste ordene i en ordbok og sjekke#Bruke setningen uten å lese den|Tro at den alltid har rett|Slette hele teksten din#Oversettere kan velge feil betydning. Du må sjekke om det gir mening.
-1#Noen du ikke kjenner, skriver: {en:Hi! What is your address?} Hva gjør du?#Svarer ikke, og forteller det til en voksen#Skriver adressen|Sender bilde av huset|Spør om adressen deres#Du skal aldri gi adresse, passord eller telefonnummer til fremmede på nettet.
+1#Noen du ikke kjenner, skriver: {en:Hi! What is your address?} Hva gjør du?#Svarer ikke, og forteller det til en voksen#Skriver adressen|Sender bilde av huset|Spør om adressen deres, så det blir rettferdig#Du skal aldri gi adresse, passord eller telefonnummer til fremmede på nettet.
 3#Du vil finne ut mer om pandaer på engelsk. Hvilket søk er best?#{en:giant panda food facts}#{en:animal}|{en:black and white}|{en:hello panda please}#Bruk to til fire ord som sier akkurat hva du lurer på.
 4#Du skal bruke et bilde fra nettet i en presentasjon. Hva må du gjøre?#Sjekke at du har lov, og skrive hvem som har laget det#Si at du har laget det selv|Ingenting|Skrive navnet på læreren#Den som har laget bildet, bestemmer over det. Vi oppgir alltid kilden.
 1#Hvordan begynner du en e-post til en engelsk venn?#{en:Hi Oliver,}#{en:Goodbye Oliver,}|{en:Best wishes,}|{en:From me,}#Først en hilsen, så teksten, og til slutt navnet ditt.
 2#Hvordan kan du avslutte en vennlig e-post?#{en:Best wishes, Nora}#{en:Dear Nora,}|{en:Once upon a time}|{en:Hello again}#{en:Best wishes} betyr «vennlig hilsen».
 1#Du er blitt sint for noe noen skrev. Hva er lurt?#Vente litt, og snakke med noen før du svarer#Svare med en gang med STORE bokstaver|Dele det med alle|Skrive noe enda verre#Skriver du med bare store bokstaver, føles det som om du roper.
 2#Hva er {en:subject} i en e-post?#Emnet: noen få ord om hva e-posten handler om#Navnet på den som får den|Et vedlegg|Passordet#{en:Subject} fyller du ut øverst, for eksempel {en:My birthday party}.
-5#Du finner to nettsider som sier forskjellige ting om isbjørner. Hva gjør du?#Sjekker en tredje kilde, for eksempel et leksikon#Velger den med finest farger|Velger den som er kortest|Tror på begge#Alle kan skrive på nettet. Det er lurt å sammenligne flere kilder.
+5#Du finner to nettsider som sier forskjellige ting om isbjørner. Hva gjør du?#Sjekker en tredje kilde, for eksempel et leksikon#Velger den som har flest bilder og finest farger|Velger den som er kortest|Tror på begge#Alle kan skrive på nettet. Det er lurt å sammenligne flere kilder.
 3#Hva betyr {en:BTW} i en melding?#{en:By the way} (forresten)#{en:Big top winner}|{en:Back to work}|{en:Bring the wood}#Folk forkorter vanlige uttrykk når de skriver meldinger.
 4#Du skal svare på en engelsk e-post som har tre spørsmål. Hva er viktigst?#Å svare på alle tre spørsmålene#Å bruke mange emojier|Å skrive minst en side|Å svare på det letteste#Les e-posten en gang til før du svarer, så ingen spørsmål blir glemt.`);
 const vettOpp = k => r => { const x = r.av(NVETT.filter(y => Math.abs(y[0] - k) < 2)); return { type: "valg", sp: x[1], svar: x[2], feil: L(x[3]), hint: "Hva er tryggest, og hva hjelper deg mest?", losning: x[4] }; };
@@ -484,7 +484,7 @@ We are going to wear the green shirts. Bring water and a warm jacket.
 If you can't come, reply to this email before Friday.
 Coach Amy`, q: [
     Qe("When must the players be at the pitch?", "At half past ten", "At half past eleven|At half past nine|On Friday", "Kampen begynner 11.30, og de skal komme en time før: 10.30."),
-    Qn("Hva skal du gjøre hvis du ikke kan komme?", "Svare på e-posten før fredag", "Ringe på lørdag|Komme uansett|Kjøpe grønn drakt", "{en:Reply} betyr «svare»."),
+    Qn("Hva skal du gjøre hvis du ikke kan komme?", "Svare på e-posten før fredag", "Ringe til treneren på lørdag|Komme uansett|Kjøpe grønn drakt", "{en:Reply} betyr «svare»."),
     Qn("Hva er {en:a pitch} her?", "En fotballbane", "En trøye|En ball|Et lag", "Spillerne skal møtes der før kampen, så det må være banen."),
     FV("Hva skal spillerne ta med?", "water|a warm jacket", "a green ball|an email", "{en:Bring water and a warm jacket.}")] }
 ];

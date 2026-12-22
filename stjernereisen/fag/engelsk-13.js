@@ -527,8 +527,8 @@ The author's use of images [is|are|being] striking. | samsvar
 [In conclusion|To finally conclude at the end|In final conclusion at the end], the play is about power. | dobbel
 What the critics disliked [was|were|have been] the ending. | samsvar
 `, FEILB = feilbank(FEILT, FEILR, "Find the subject. Then ask what each word refers to.", { sp: "Choose the correct alternative.", sp3: "Choose the correct alternative in all three sentences." });
-// Setningene som bare kan rettes på én måte, og de som godtar flere preposisjoner
-const FEILS = feilbank(FEILT.split("\n").filter(l => !/\| (dingle|dobbel|komma)$/.test(l)).join("\n"), FEILR, "Find the subject. Then ask what each word refers to."), rettFeil = (r, n) => { const o = FEILS.rett(r, n), s = [].concat(o.svar)[0]; return s.includes("different from") ? { ...o, svar: [s, s.replace("different from", "different to"), s.replace("different from", "different than")] } : o; };
+// Setningene som bare kan rettes på én måte, med den første feilen i hver
+const FEILS = feilbank(FEILT.split("\n").filter(l => !/\| (dingle|dobbel|komma)$/.test(l)).map(l => l.replace(/\[([^|\]]+\|[^|\]]+)\|[^\]]*\]/, "[$1]")).join("\n"), FEILR, "Find the subject. Then ask what each word refers to."), rettFeil = (r, n) => { const o = FEILS.rett(r, n), s = [].concat(o.svar)[0]; return s.includes("different from") ? { ...o, svar: [s, s.replace("different from", "different to"), s.replace("different from", "different than")] } : o; };
 const DING = R(`
 Having read the letter, the truth became clear to him. | Having read the letter, he saw the truth.
 Published in 1847, the first readers were shocked by the novel. | Published in 1847, the novel shocked its first readers.

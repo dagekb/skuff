@@ -18,12 +18,12 @@ plan("lesing", 4, {
     "Fortelle om noen av språkene og dialektene i Norge, og om ord som har reist."
   ],
   ikke: [
-    ["Å lese romaner og noveller og forklare virkemidlene i dem.", 5],
-    ["Å lese svenske og danske tekster.", 5],
-    ["Å finne og sammenligne mange kilder til en egen fagtekst.", 5],
+    ["Å lese svenske og danske tekster.", 6],
+    ["Å lese romaner og noveller og forklare virkemidlene i dem.", 7],
+    ["Å finne og sammenligne mange kilder til en egen fagtekst.", 7],
     ["Å skrive egne tekster på sidemålet.", 7],
-    ["Å analysere hvordan reklame og sosiale medier påvirker oss.", 8],
-    ["Å lese norrøne sagaer og eldre norsk litteratur.", 9]
+    ["Å forklare hvordan reklame og sosiale medier påvirker oss.", 7],
+    ["Å lese norrøne sagaer og eldre norsk litteratur.", 10]
   ],
   uten: {},
   kap: [

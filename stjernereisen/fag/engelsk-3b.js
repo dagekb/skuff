@@ -447,7 +447,7 @@ const plassFig = (p, e, anim = false) => { const boks = (x, c = "oransje") => `<
   return F.svg(300, 146, `<g transform="translate(0 -43)">${gulv + T0[p]}</g>`, { alt: "Et dyr og en eske eller et bord", maks: 340 }); };
 const plassSetn = (p, dyr) => `The ${dyr} is ${p} the ${p === "under" ? "table" : p === "between" ? "boxes" : "box"}.`;
 const DYR3 = R("🐱#cat#katten\n🐶#dog#hunden\n🐰#rabbit#kaninen\n🐸#frog#frosken\n🐥#chick#kyllingen\n🐭#mouse#musa\n🐻#bear#bjørnen\n🐧#penguin#pingvinen\n🦊#fox#reven\n🐼#panda#pandaen");
-const plassOpp = k => r => { const U = k < 2 ? PLASS.filter(x => !/behind|front/.test(x[0])) : PLASS, x = r.av(U), d = r.av(DYR3), nær = { on: ["in", "under"], in: ["on", "behind"], under: ["on", "in"], behind: ["in front of", "next to"], "in front of": ["behind", "on"], "next to": ["between", "on"], between: ["on", "under"] }[x[0]], fig = plassFig(x[0], d[0]), los = `${stor1(d[2])} er ${x[1]} ${x[0] === "under" ? "bordet" : x[0] === "between" ? "eskene" : "eska"}: ${en(plassSetn(x[0], d[1]))}`;
+const plassOpp = k => r => { const U = k < 2 ? PLASS.filter(x => !/behind|front/.test(x[0])) : PLASS, x = r.av(U), d = r.av(DYR3), nær = { on: ["in", "under"], in: ["on", "behind"], under: ["on", "next to"], behind: ["in front of", "next to"], "in front of": ["behind", "on"], "next to": ["between", "on"], between: ["on", "behind"] }[x[0]], fig = plassFig(x[0], d[0]), los = `${stor1(d[2])} er ${x[1]} ${x[0] === "under" ? "bordet" : x[0] === "between" ? "eskene" : "eska"}: ${en(plassSetn(x[0], d[1]))}`;
   return k < 3 || r.sjanse(.3) ? { type: "valg", sp: en(`Where is the ${d[1]}?`), fig, svar: stor1(x[0]) + " the " + (x[0] === "under" ? "table" : x[0] === "between" ? "boxes" : "box") + ".", feil: nær.map(y => stor1(y) + " the " + (x[0] === "under" ? "table" : x[0] === "between" ? "boxes" : "box") + "."), sprak: "en", hint: "{en:Where} betyr «hvor».", losning: los } : k < 4 ? { type: "bygg", sp: `Hvor er ${d[2]}? Bygg setningen.`, fig, svar: plassSetn(x[0], d[1]).split(" "), ekstra: r.trekk(["on", "in", "under", "behind"].filter(y => y !== x[0]), 2), skille: " ", sprak: "en", hint: `«${stor1(x[1])}» heter ${en(x[0])}.`, losning: los } : { type: "tekst", sp: `Hvor er ${d[2]}? Skriv hele setningen. Begynn med ${en(`The ${d[1]} is`)}`, fig, svar: [plassSetn(x[0], d[1]), ...(x[0] === "in" ? [`The ${d[1]} is inside the box.`] : x[0] === "on" ? [`The ${d[1]} is on top of the box.`] : x[0] === "next to" ? [`The ${d[1]} is beside the box.`, `The ${d[1]} is by the box.`] : x[0] === "between" ? [`The ${d[1]} is between the two boxes.`, `The ${d[1]} is between two boxes.`] : [])], sprak: "en", hint: `«${stor1(x[1])}» heter ${en(x[0])}. Bruk {en:the}, og ordet ${en(x[0] === "under" ? "table" : x[0] === "between" ? "boxes" : "box")}.`, losning: los }; };
 ferdighet({
   id: "e3-prep", fag: "engelsk", trinn: 3, kap: SE, navn: "Hvor er den?", ikon: "📦", om: "in, on, under, behind, between og andre små ord.",
@@ -647,13 +647,13 @@ He has a white spot on his shell, and he loves strawberries.
 Please call Ella: 555 0142`, q: [
     Qn("Hvorfor er plakaten laget?", "Skilpadda er borte.", "Noen vil selge en skilpadde.|Noen har mistet jordbær.|Det er loppemarked.", "{en:Lost} betyr «mistet» eller «borte»."),
     Qe("What is on his shell?", "A white spot", "A strawberry|A name|A green leaf", "Det står {en:He has a white spot on his shell.}"),
-    Qn("Hva er morsomt med navnet Speedy?", "Det betyr «den raske», men skilpadda er treg.", "Det betyr «den grønne».|Det er et navn på en by.|Det betyr «jordbær».", "{en:Speed} betyr «fart». Og {en:slow} betyr «treg»!"),
+    Qn("Hva er morsomt med navnet Speedy?", "Det betyr «den raske», men skilpadda er treg.", "Det betyr «den grønne», men skilpadda er brun.|Det er et navn på en by.|Det betyr «jordbær».", "{en:Speed} betyr «fart». Og {en:slow} betyr «treg»!"),
     Qe("When did he walk out of the garden?", "On Sunday", "On Monday|Today|At night", "Det står {en:on Sunday}.")] },
   { t: "The little robot", e: "🤖", x: `Bip is a little robot. He lives in a school. Every night he cleans the floor. One night he finds a red mitten under a table.
 "Who are you?" asks Bip. The mitten doesn't answer.
 "You are shy," says Bip. "I am shy, too."
 He puts the mitten on the teacher's desk and draws a heart next to it.`, q: [
-    Qe("What does Bip do every night?", "He cleans the floor.", "He draws hearts.|He sleeps.|He reads books.", "{en:Every night he cleans the floor.}"),
+    Qe("What does Bip do every night?", "He cleans the floor.", "He draws hearts on the desks.|He sleeps.|He reads books.", "{en:Every night he cleans the floor.}"),
     Qn("Hvorfor svarer ikke votten?", "En vott kan ikke snakke.", "Den er sint.|Den sover.|Den snakker bare norsk.", "Bip tror at votten er sjenert, men *vi* vet at votter ikke kan snakke. Det er det som er morsomt!"),
     Qn("Hva betyr {en:shy}?", "Sjenert", "Sint|Sulten|Rød", "Den som ikke tør svare, er kanskje sjenert. Det er det Bip tror."),
     RK("Hva skjer først, og hva skjer etterpå?", "Bip cleans the floor.|Bip finds a mitten.|Bip talks to the mitten.|Bip draws a heart.", "Følg fortellingen fra begynnelsen.")] },
@@ -677,14 +677,14 @@ A cat also uses its whiskers to check a small hole. If the whiskers touch both s
 A girl with a yellow scarf comes over.
 "Do you like marbles?" she asks. "I have twenty, but nobody to play with."
 Ben smiles. "I love marbles!"`, q: [
-    Qn("Hvordan tror du Ben har det først i friminuttet?", "Han er alene og litt usikker.", "Han er sint på jenta.|Han er kjempeglad.|Han er syk.", "Han kjenner ingen og står alene ved veggen."),
+    Qn("Hvordan tror du Ben har det først i friminuttet?", "Han er alene og litt usikker.", "Han er sint på jenta med det gule skjerfet.|Han er kjempeglad.|Han er syk.", "Han kjenner ingen og står alene ved veggen."),
     Qe("What does the girl ask him?", "Do you like marbles?", "What's your name?|Do you like my scarf?|Are you new here?", "Hun spør {en:Do you like marbles?} {en:Marbles} er klinkekuler."),
     Qe("How many marbles has the girl got?", "Twenty", "Twelve|Two|None", "Hun sier {en:I have twenty.}"),
-    Qn("Hva kommer nok til å skje etterpå?", "De leker sammen med klinkekuler.", "Ben går hjem.|Jenta gir bort skjerfet.|De begynner å krangle.", "Ben smiler og sier at han elsker klinkekuler. Da leker de nok sammen.")] },
+    Qn("Hva kommer nok til å skje etterpå?", "De leker sammen med klinkekuler.", "Ben går hjem.|Jenta gir bort skjerfet.|De begynner å krangle om klinkekulene.", "Ben smiler og sier at han elsker klinkekuler. Da leker de nok sammen.")] },
   { t: "The moon", e: "🌕", x: `The moon goes around the Earth. It takes about a month.
 There is no air on the moon, and there is no weather. So there is no wind and no rain.
 The first people walked on the moon in 1969. Their footprints are still there today, because no wind can blow them away!`, q: [
-    Qn("Hvorfor er fotsporene der fortsatt?", "Det er ingen vind som kan blåse dem bort.", "Noen passer på dem.|De er malt på.|Det snør der hele tiden.", "Det står {en:no wind can blow them away}."),
+    Qn("Hvorfor er fotsporene der fortsatt?", "Det er ingen vind som kan blåse dem bort.", "Noen passer på dem.|De er malt på.|Regnet på månen har gjort dem harde.", "Det står {en:no wind can blow them away}."),
     Qe("How long does it take the moon to go around the Earth?", "About a month", "About a day|About a year|About an hour", "{en:It takes about a month}: det tar omtrent en måned."),
     FV("Hva finnes *ikke* på månen?", "wind|rain|air", "footprints", "Det er ingen luft, og da blir det ikke vind og regn heller."),
     Qn("Hva betyr {en:footprints}?", "Fotspor", "Føtter|Bilder|Steiner", "{en:Foot} er fot, og {en:print} er avtrykk eller merke.")] },
@@ -705,7 +705,7 @@ Grandma answers: "It is not a frog. It is a flower!"
 Grandma needs new glasses, too.`, q: [
     Qn("Hva ville bestemor sende?", "En blomst", "En frosk|Et hjerte|Et par briller", "Bestemor sier {en:It is a flower!}"),
     Qe("What did Tom see in the message?", "A frog", "A flower|A phone|Glasses", "Tom spør {en:Why did you send a frog?}"),
-    Qn("Hvorfor trenger bestemor nye briller?", "Hun ser ikke forskjell på en frosk og en blomst.", "Brillene er knust.|Hun har mistet dem.|Tom har lånt dem.", "Hun trodde at frosken var en blomst. Da ser hun nok dårlig!"),
+    Qn("Hvorfor trenger bestemor nye briller?", "Hun ser ikke forskjell på en frosk og en blomst.", "Brillene er knust.|Hun mistet dem da hun kjøpte den nye telefonen.|Tom har lånt dem.", "Hun trodde at frosken var en blomst. Da ser hun nok dårlig!"),
     Qn("Hva betyr {en:message}?", "Melding", "Massasje|Telefon|Bilde", "Det er noe hun sender med telefonen: en melding.")] },
   { t: "The library is a quiet place", e: "📚", x: `Library rules
 • Please be quiet.
@@ -735,7 +735,7 @@ Best wishes, Sofia`, q: [
     Qe("How many questions does Sofia ask?", "Three", "Nine|One|Thirty", "Hun skriver {en:I have three questions.}"),
     Qn("Hva vil Sofia låne?", "Hagen til kongen", "Krona til kongen|Et esel|Senga til kongen", "{en:Can I borrow your garden?} betyr «Kan jeg låne hagen din?»"),
     Qn("Hva betyr {en:heavy}?", "Tung", "Fin|Dyr|Gammel", "Hun lurer på krona. Gull veier mye, så hun spør om den er tung."),
-    Qe("Why must the king answer soon?", "Her birthday is on Saturday.", "She is leaving.|The donkey is ill.|She is only nine.", "{en:Please answer soon. My birthday is on Saturday!}")] },
+    Qe("Why must the king answer soon?", "Her birthday is on Saturday.", "She is leaving.|The donkey is ill.|She is only nine years old.", "{en:Please answer soon. My birthday is on Saturday!}")] },
   { t: "Night in the tent", e: "⛺", x: `Kofi and his mum were in a tent in the forest. It was dark. Suddenly they heard a noise. Crunch, crunch, crunch!
 "Is it a bear?" whispered Kofi.
 Mum took the torch and opened the tent very slowly.

@@ -71,8 +71,8 @@ Til slutt kom ei lita mus. «Du?» sa katten. «Du er jo så liten!»
 
 Musa tok tak i halen til katten. De dro alle sammen. Og *plopp!* Der kom nepa!
 R: Hvem kom når? | bestefar | bestemor | hunden | katten | musa // Hver gang er det en som er mindre.
-V: Hvorfor løsnet nepa til slutt? | Alle dro samtidig, og musa ga det lille ekstra | Musa var sterkest | Bestefar brukte spade // Uten den siste, lille hjelpen gikk det ikke. // Klarte musa det alene?
-V: Hva vil fortellingen si? | Også den minste kan være viktig | Neper er farlige | Mus bør holde seg unna // Katten trodde ikke at musa kunne hjelpe. // Hvem trodde ingen på?
+V: Hvorfor løsnet nepa til slutt? | Alle dro samtidig, og musa ga det lille ekstra | Musa var sterkere enn alle de andre til sammen | Bestefar brukte spade // Uten den siste, lille hjelpen gikk det ikke. // Klarte musa det alene?
+V: Hva vil fortellingen si? | Også den minste kan være viktig | Neper er farlige | Mus bør holde seg unna store grønnsaker // Katten trodde ikke at musa kunne hjelpe. // Hvem trodde ingen på?
 J: Kommer fortellingen fra Russland? | Ja // Det står i overskriften.
 ## Nordavinden og sola (Hellas) | 🌬️ | 1.5
 Nordavinden og sola kranglet om hvem som var sterkest. Da kom det en mann gående med en tykk kappe.
@@ -83,9 +83,9 @@ Nordavinden blåste alt den kunne. Men jo mer den blåste, jo hardere holdt mann
 
 Så var det solas tur. Hun skinte, først litt, så litt til. Mannen knappet opp. Han tørket panna. Til slutt tok han av seg kappa og hang den over armen.
 V: Hva kranglet de om? | hvem som var sterkest | hvem som eide kappa | været i morgen // Det står i den første setningen.
-V: Hva gjorde mannen da nordavinden blåste? | Holdt hardere på kappa | Tok av seg kappa | Løp hjem // Jo mer vind, jo hardere holdt han.
-V: Hvordan vant sola? | Den gjorde ham varm, så han selv tok av kappa | Den rev kappa av ham | Den blåste hardere // Han ville det selv! // Hvem var det som bestemte at kappa skulle av?
-V: Hva kan vi lære? | Vennlighet virker ofte bedre enn makt | Man må alltid ha kappe | Vind er bedre enn sol // Den gamle greske fabelen blir fortalt i mange land. // Hvem fikk det til, den harde eller den milde?
+V: Hva gjorde mannen da nordavinden blåste? | Holdt hardere på kappa | Tok av seg kappa med en gang | Løp hjem // Jo mer vind, jo hardere holdt han.
+V: Hvordan vant sola? | Hun gjorde ham varm, så han selv tok av kappa | Hun rev kappa av ham | Hun blåste enda hardere enn nordavinden gjorde // Han ville det selv! // Hvem var det som bestemte at kappa skulle av?
+V: Hva kan vi lære? | Vennlighet virker ofte bedre enn makt | Man må alltid ha på seg kappe når det blåser | Vind er bedre enn sol // Den gamle greske fabelen blir fortalt i mange land. // Hvem fikk det til, den harde eller den milde?
 ## Nøkkelen under lykta (Tyrkia) | 🔑 | 2
 *I Tyrkia og mange andre land forteller folk vitser om en mann som heter Nasreddin Hodsja. Ingen vet om han er klok eller dum. Kanskje begge deler.*
 
@@ -104,7 +104,7 @@ De lette lenge. «Er du sikker på at du mistet den her?» spurte naboen.
 «Fordi det er mye lysere her!»
 V: Hvor mistet Nasreddin nøkkelen? | i kjelleren | under lykta | hos naboen // Han sier det selv til slutt.
 V: Hvorfor lette han under lykta? | Det var lyst der | Han så nøkkelen der | Naboen ba ham om det // «Fordi det er mye lysere her!»
-V: Hva er dumt med det? | Nøkkelen er jo et annet sted | Lykta er for varm | Det er natt // Det hjelper ikke med lys hvis man leter på feil sted. // Kommer han til å finne den der?
+V: Hva er dumt med det? | Nøkkelen er jo et annet sted | Lykta er altfor varm å stå under | Det er natt // Det hjelper ikke med lys hvis man leter på feil sted. // Kommer han til å finne den der?
 V: Hva kan fortellingen egentlig handle om? | At vi ofte velger det som er lett, i stedet for det som er riktig | At man må ha ekstranøkkel | At naboer er dumme // Det er lettere å lete der det er lyst. // Har du noen gang gjort det enkleste i stedet for det riktige?
 ## Gryta som fikk barn (Tyrkia) | 🍲 | 2.5
 Nasreddin lånte ei stor gryte av naboen. Dagen etter leverte han den tilbake. Oppi lå det ei bitte lita gryte.
@@ -125,8 +125,8 @@ En uke senere lånte Nasreddin den store gryta igjen. Denne gangen kom han ikke 
 
 «Så rart», sa Nasreddin. «Du trodde jo på at den fikk barn.»
 V: Hva lå oppi gryta da naboen fikk den tilbake? | ei lita gryte | mat | en nøkkel // Nasreddin sa at det var barnet til gryta.
-V: Hvorfor sa ikke naboen imot første gang? | Han tjente ei gryte på det | Han trodde på det | Han hørte det ikke // «Naboen visste godt at gryter ikke får barn.» // Hva fikk han hvis han holdt munn?
-V: Hvorfor kan ikke naboen klage til slutt? | Han har alt gått med på noe som ikke kan være sant | Gryta var gammel | Han likte ikke gryta // Har man sagt ja til en løgn som lønner seg, er det vanskelig å si nei til neste. // Hva gikk han med på uka før?
+V: Hvorfor sa ikke naboen imot første gang? | Han tjente ei gryte på det | Han trodde på det, for han var ikke så smart | Han hørte det ikke // «Naboen visste godt at gryter ikke får barn.» // Hva fikk han hvis han holdt munn?
+V: Hvorfor kan ikke naboen klage til slutt? | Han har alt gått med på noe som ikke kan være sant | Han fikk jo mange gryter og var fornøyd med byttet | Han likte ikke gryta // Har man sagt ja til en løgn som lønner seg, er det vanskelig å si nei til neste. // Hva gikk han med på uka før?
 R: Sett det i rekkefølge. | Nasreddin låner gryta. | Naboen får to gryter. | Nasreddin låner gryta igjen. | Gryta «dør». // Fellen blir satt i den første halvdelen.
 V: Hvem er lurest? | Nasreddin | naboen | gryta // Han planla det fra starten.
 ## Suppe på en stein (mange land i Europa) | 🥣 | 3
@@ -145,9 +145,9 @@ Om kvelden satt hele landsbyen rundt gryta. «Tenk», sa de, «så god suppe på
 Den reisende tørket av steinen, la den i lomma og gikk videre.
 V: Hva sa folk i landsbyen først? | at de ikke hadde noe | at hun var velkommen | at de likte suppe // «Vi har ingenting», sa alle.
 V: Hva ga suppa smak? | alt folk hentet hjemme | steinen | lufta // Salt, gulrøtter, løk og kjøtt! // Hva hadde vært igjen hvis folk ikke hadde hentet noe?
-V: Hvorfor tok hun vare på steinen? | Hun ville gjøre det samme i neste landsby | Den var av gull | Hun samlet på steiner // Trikset virker igjen og igjen. // Hvor går hun nå?
+V: Hvorfor tok hun vare på steinen? | Hun ville gjøre det samme i neste landsby | Den var laget av rent gull | Hun samlet på steiner // Trikset virker igjen og igjen. // Hvor går hun nå?
 V: Hva hadde folk **mer** av enn de sa? | mat | steiner | gryter // «Noen hadde visst litt kjøtt likevel.»
-V: Hva kan vi lære? | Når alle bidrar litt, blir det nok til alle | Man skal aldri dele mat | Stein er sunt // Hver av dem ga bare litt. // Hvor mye ga hver enkelt?
+V: Hva kan vi lære? | Når alle bidrar litt, blir det nok til alle | Man skal aldri dele maten sin med fremmede | Stein er sunt // Hver av dem ga bare litt. // Hvor mye ga hver enkelt?
 ## De som kjente på elefanten (India) | 🐘 | 3.5
 En elefant kom til byen en natt uten måne. Seks venner ville så gjerne vite hva en elefant var. De gikk inn i det mørke skuret og kjente seg fram.
 
@@ -162,10 +162,10 @@ De kranglet hele natta. Alle hadde kjent det med sine egne hender, og alle var h
 
 Da sola kom, ble det stille.
 P: Hva trodde de? | snabelen = en slange | øret = en vifte | beinet = en trestamme | halen = et tau // Hver av dem kjente på én del.
-V: Hvorfor var de uenige? | De hadde kjent på hver sin del | De var uvenner | Noen av dem løy // Alle hadde litt rett, men ingen hadde hele svaret. // Kjente de på det samme stedet?
-V: Hvorfor ble det stille da sola kom? | De så hele elefanten | De sovnet | Elefanten gikk // Nå så de at alle hadde rett, og at alle tok feil. // Hva kan man gjøre i lys som man ikke kan i mørket?
-V: Hva burde de ha gjort? | lagt sammen det de hadde funnet | ropt høyere | kjent på bare snabelen // Slange foran, vifter på siden, trestammer under … Til sammen blir det en elefant! // Hvordan kunne seks små svar blitt til ett stort?
-V: Når kan **du** få bruk for denne fortellingen? | Når to krangler om noe de har sett ulike deler av | Når du skal kjøpe et tau | Når det er sol // Ofte har begge litt rett. // Tenk på en krangel i friminuttet.
+V: Hvorfor var de uenige? | De hadde kjent på hver sin del | De var uvenner fra før av | Noen av dem løy // Alle hadde litt rett, men ingen hadde hele svaret. // Kjente de på det samme stedet?
+V: Hvorfor ble det stille da sola kom? | De så hele elefanten | De sovnet | Elefanten gikk sin vei // Nå så de at alle hadde rett, og at alle tok feil. // Hva kan man gjøre i lys som man ikke kan i mørket?
+V: Hva burde de ha gjort? | lagt sammen det de hadde funnet | ropt høyere, så alle hørte hvem som hadde rett | kjent på bare snabelen // Slange foran, vifter på siden, trestammer under … Til sammen blir det en elefant! // Hvordan kunne seks små svar blitt til ett stort?
+V: Når kan **du** få bruk for denne fortellingen? | Når to krangler om noe de har sett ulike deler av | Når du skal kjøpe et tau som er langt og sterkt nok | Når det er sol // Ofte har begge litt rett. // Tenk på en krangel i friminuttet.
 ## Anansi og alle historiene (Ghana) | 🕷️ | 4
 *Edderkoppen Anansi er kjent i hele Vest-Afrika. Han er liten, lat og fryktelig lur.*
 
@@ -183,10 +183,10 @@ Himmelguden så på krukka. Den summet. «Konger har prøvd og ikke klart det»,
 
 Anansi åpnet kista, og historiene fløy ut over hele verden. Denne var en av dem.
 V: Hvem eide historiene først? | himmelguden | Anansi | vepsene // Nyame hadde låst dem i en kiste.
-V: Hvorfor helte Anansi vann over seg selv? | For å lure vepsene til å tro at det regnet | Han var varm | Han var redd for vepsene // Han laget sitt eget regn! // Hva skulle vepsene tro?
+V: Hvorfor helte Anansi vann over seg selv? | For å lure vepsene til å tro at det regnet | Han var varm | Han var redd for at vepsene skulle stikke ham // Han laget sitt eget regn! // Hva skulle vepsene tro?
 V: Hvordan vant Anansi? | med list | med styrke | med penger // Å bruke **list** er å være lur. // Var han sterkere enn vepsene?
-V: Hva mener fortellingen med «Denne var en av dem»? | At du nettopp har lest en historie fra kista | At vepsene var i kista | At det er slutt på historier // Slutten vender seg rett til deg. // Hva er det du holder på med akkurat nå?
-V: Hvem får til noe kongene ikke klarte? | en liten edderkopp | en stor løve | en ung prins // I mange eventyr er det den lille som er lurest. // Hvem ville du ha satset på før du leste slutten?
+V: Hva mener fortellingen med «Denne var en av dem»? | At du nettopp har lest en historie fra kista | At vepsene fortsatt ligger nede i kista | At det er slutt på historier // Slutten vender seg rett til deg. // Hva er det du holder på med akkurat nå?
+V: Hvem får til noe kongene ikke klarte? | en liten edderkopp | en stor og sterk løve | en ung prins // I mange eventyr er det den lille som er lurest. // Hvem ville du ha satset på før du leste slutten?
 ## Stallo og jenta på isen (samisk) | ⛸️ | 4
 *Stallo er en skikkelse i mange samiske fortellinger. Han er stor, sterk og farlig, men ikke særlig smart. Denne fortellingen er ny, men Stallo er gammel.*
 
@@ -205,10 +205,10 @@ Stallo satte seg med et brak. Han var svett etter å ha løpt, og isen var kald.
 «Jeg vant!» ropte Stallo og ville reise seg. Men buksebaken hadde frosset fast.
 
 «Ja», sa Elle, som alt var nesten hjemme. «Nå er du og isen like sterke.»
-V: Hva slags skikkelse er Stallo? | stor og sterk, men ikke smart | liten og lur | snill og klok // Det står i innledningen.
-V: Hva lurte Elle ham til? | å sitte stille på isen | å svømme | å løpe om kapp // Hun gjorde det om til en konkurranse.
-V: Hvorfor frøs buksebaken fast? | Han var svett, og isen var kald | Han hadde lim på buksa | Isen sprakk // Vann fryser til is. Svetten var vann. // Hva skjer med noe vått når det er kaldt nok?
-V: Hvorfor visste Elle at Stallo ville si ja? | Han måtte alltid vise at han var sterkest | Han var trøtt | Han likte stjerner // Hun brukte skrytet hans mot ham. // Hva er det første Stallo sier om seg selv?
+V: Hva slags skikkelse er Stallo? | stor og sterk, men ikke smart | liten og lur, og nesten usynlig | snill og klok // Det står i innledningen.
+V: Hva lurte Elle ham til? | å sitte stille på isen | å svømme over innsjøen | å løpe om kapp // Hun gjorde det om til en konkurranse.
+V: Hvorfor frøs buksebaken fast? | Han var svett, og isen var kald | Han hadde fått lim på buksa si | Isen sprakk // Vann fryser til is. Svetten var vann. // Hva skjer med noe vått når det er kaldt nok?
+V: Hvorfor visste Elle at Stallo ville si ja? | Han måtte alltid vise at han var sterkest | Han var trøtt og ville ha en plass å sove | Han likte stjerner // Hun brukte skrytet hans mot ham. // Hva er det første Stallo sier om seg selv?
 V: Hvem ligner Elle på fra andre fortellinger du har lest her? | Anansi, som også vinner med list | nordavinden, som blåser hardt | naboen til Nasreddin // Den lille og lure vinner over den store i eventyr fra hele verden. // Hvem vinner uten å være sterk?
 ## Mannen som mistet hesten (Kina) | 🐎 | 4.5
 En gammel bonde bodde ved grensa. En dag løp hesten hans bort.
@@ -234,7 +234,7 @@ Så ble det krig. Alle de unge mennene måtte dra. Bare sønnen med det brukne b
 Naboene kom bort til gjerdet. De så på bonden. Denne gangen sa de ingenting.
 R: Sett det i rekkefølge. | Hesten løper bort. | Hesten kommer tilbake med en til. | Sønnen brekker beinet. | Sønnen slipper å dra i krigen. // Hver ting fører til den neste.
 V: Hva mener bonden med «Hvem vet?» | Man kan ikke vite om noe er bra eller dårlig før senere | Han har ikke hørt etter | Han bryr seg ikke om sønnen // Det som så ut som en ulykke, ble til lykke, og omvendt. // Hvordan gikk det hver gang naboene var sikre?
-V: Hvorfor sa naboene ingenting til slutt? | De hadde lært å vente med å dømme | De var sinte | De hadde reist // Tre ganger hadde de tatt feil. // Hva pleide de å rope?
+V: Hvorfor sa naboene ingenting til slutt? | De hadde lært å vente med å dømme | De var sinte fordi bonden hadde hatt rett | De hadde reist // Tre ganger hadde de tatt feil. // Hva pleide de å rope?
 S: Hva så det ut som **først**? | lykke: hesten kommer med en venn | ulykke: hesten løper bort; sønnen brekker beinet // Hver av dem ble til det motsatte. // Hva sa naboene hver gang?
 V: Hva er det som går igjen (gjentas)? | «Hvem vet?» | «Så ble det krig.» | «Alle måtte dra.» // Gjentakelsen gjør at vi venter på den neste gangen også. // Hva sier bonden hver gang?
 ## Nordlyset i gamle fortellinger | 🌌 | 5
@@ -251,8 +251,8 @@ P: Hvem fortalte hva? | Finland = en rev lager gnister | inuitter = ånder spill
 S: Hva er dette? | det forskerne vet: små deler fra sola treffer lufta | det folk har fortalt: reven feier med halen; åndene spiller ball // Forklaringen fra forskerne er målt og prøvd. // Hva kan sjekkes med instrumenter?
 V: Hva betyr det finske ordet *revontulet*? | reveild | nordavind | hvalross // Det står i den andre delen.
 V: Hvorfor er det en **rev** i den finske og en **hvalross** hos inuittene? | De brukte dyr de kjente der de bodde | De hadde sett det på film | De likte ikke bjørner // Fortellinger blir laget av det folk har rundt seg. // Hvor finnes det hvalross?
-V: Hva mener forfatteren om dem som fortalte dette? | At de var kloke og brukte det de kjente | At de var dumme | At de løy // «Var folk dumme som trodde slikt? Nei.» // Forfatteren stiller et spørsmål. Hva er svaret?
-V: Hvorfor passet det å si til barna at de ikke skulle erte nordlyset? | Da ble de forsiktige ute i mørket | Da ble nordlyset større | Da lærte de å plystre // Skumle fortellinger kan være gode råd i forkledning. // Hva kan være farlig ute en mørk vinterkveld?
+V: Hva mener forfatteren om dem som fortalte dette? | At de var kloke og brukte det de kjente | At de var dumme som trodde på slikt | At de løy // «Var folk dumme som trodde slikt? Nei.» // Forfatteren stiller et spørsmål. Hva er svaret?
+V: Hvorfor passet det å si til barna at de ikke skulle erte nordlyset? | Da ble de forsiktige ute i mørket | Da ble nordlyset enda større og finere | Da lærte de å plystre // Skumle fortellinger kan være gode råd i forkledning. // Hva kan være farlig ute en mørk vinterkveld?
 `);
 const LAND4 = [["Anansi", "en lur edderkopp fra Ghana"], ["Nasreddin Hodsja", "en klok og rar mann fra Tyrkia"], ["Stallo", "en stor og dum skikkelse i samiske fortellinger"], ["Askeladden", "den yngste broren i norske eventyr"], ["huldra", "ei vakker kvinne med kuhale i norske sagn"], ["nøkken", "et vesen i vannet i norske sagn"]];
 ferdighet({
@@ -284,7 +284,7 @@ Det venter på vinden.
 Det danser sist.
 V: Hva gjør bladene i diktet? | danser og ler | sover | synger om våren // Det står i de to første linjene.
 V: Hvilket ord rimer på **kvist**? | sist | vinden | ned // Kvist og sist har samme lyd på slutten.
-V: Kan blader le på ordentlig? | Nei, dikteren lar dem gjøre som mennesker | Ja, om høsten | Ja, når det blåser // Når ting oppfører seg som mennesker, kaller vi det **besjeling**. // Hvem pleier å le og rope?
+V: Kan blader le på ordentlig? | Nei, dikteren lar dem gjøre som mennesker | Ja, men bare om høsten når de er tørre | Ja, når det blåser // Når ting oppfører seg som mennesker, kaller vi det **besjeling**. // Hvem pleier å le og rope?
 V: Hvordan er det siste bladet, tror du? | tålmodig | sint | sulten // «Det venter på vinden.» // Hva gjør det mens de andre danser?
 ## Vaffel-refrenget | 🧇 | 1.5
 *Vers 1*
@@ -302,10 +302,10 @@ votten er våt og klam.
 *Refreng*
 Men det lukter vafler, vafler, vafler,
 hele veien fram!
-V: Hva er et **refreng**? | den delen av en sang som kommer igjen | den første linja | navnet på den som synger // Refrenget kommer etter hvert vers.
+V: Hva er et **refreng**? | den delen av en sang som kommer igjen | den første linja i alle sanger | navnet på den som synger // Refrenget kommer etter hvert vers.
 V: Hvilket ord rimer på **dam**? | fram | borte | vafler // Dam, klam og fram rimer på hverandre.
 V: Hva er forskjellen på versene og refrenget? | versene er triste, refrenget er glad | versene er om mat, refrenget er om vær | det er ingen forskjell // I versene er alt vått. I refrenget lukter det vafler. // Hva skjer i vers 1 og 2? Hva skjer i refrenget?
-V: Hvorfor står **vafler** tre ganger etter hverandre? | Det gir rytme og gjør at vi husker det | Det er en skrivefeil | De skal spise tre // Gjentakelse er et vanlig triks i sanger. // Hva fester seg i hodet når du synger?
+V: Hvorfor står **vafler** tre ganger etter hverandre? | Det gir rytme og gjør at vi husker det | Det er en skrivefeil som ingen har rettet | De skal spise tre // Gjentakelse er et vanlig triks i sanger. // Hva fester seg i hodet når du synger?
 M: Trykk på linja som hører til **refrenget**. | Klokka er tre, og regnet det høljer | *hele veien fram! | votten er våt og klam // Bare refrenget kommer to ganger.
 ## Bestemors hender | 🖐️ | 2
 Bestemors hender er kart.
@@ -318,11 +318,11 @@ de har strøket meg over kinn.
 Når jeg er redd, tar kartet tak
 og leder meg hele veien inn.
 V: Hva blir hendene sammenlignet med? | et kart | en kniv | et golv // «Bestemors hender er kart.»
-V: Hva er de blå **elvene**? | blodårene på hendene | vann hun har sølt | maling // Årene er blå og slynger seg som elver på et kart. // Se på hånda til en gammel person, eller din egen.
+V: Hva er de blå **elvene**? | blodårene på hendene | vann hun har sølt på bordet | maling // Årene er blå og slynger seg som elver på et kart. // Se på hånda til en gammel person, eller din egen.
 V: Hvilke ord rimer? | kinn og inn | ved og mai | kart og tak // Kinn – inn. Og dem – hjem!
 V: Hva føler barnet for bestemor? | trygghet | sinne | frykt // «Når jeg er redd, tar kartet tak …» // Hva gjør hendene når barnet er redd?
-V: Hvorfor passer det med et kart? | Rynkene ligner veier, og hun viser vei | Bestemor er av papir | Hun jobber med kart // Bildet passer på to måter: Det **ser** likt ut, og det **gjør** det samme. // Hva bruker vi et kart til?
-## Fluene i vinduet | 🪰 | 2.5
+V: Hvorfor passer det med et kart? | Rynkene ligner veier, og hun viser vei | Bestemor tegner kart når hun er på jobben | Bestemor er av papir // Bildet passer på to måter: Det **ser** likt ut, og det **gjør** det samme. // Hva bruker vi et kart til?
+## Flua i vinduet | 🪰 | 2.5
 Bzzz, sier flua. *Dunk.*
 Bzzz, sier flua. *Dunk.*
 Den ser hele himmelen.
@@ -334,9 +334,9 @@ Bzzz …
 Så stille det ble.
 V: Hva slags ord er *bzzz* og *dunk*? | lydord | spørreord | farger // De høres ut som det de betyr.
 V: Hvorfor sier flua *dunk*? | Den flyr i ruta | Den banker på | Den hopper // «Den forstår ikke glass.»
-V: Rimer diktet? | Nei, dikt trenger ikke å rime | Ja, hele tida | Ja, men bare på slutten // Dikt kan ha rytme, lyder og bilder i stedet. // Les ordene sist på linjene.
-V: Hva skjer etter *bzzz …* med tre prikker? | Flua flyr ut og blir borte | Flua sovner på bordet | Vinduet blir lukket // Lyden blir svakere og svakere. Så er det stille. // Hvorfor ble det stille?
-V: Hvordan føler den som snakker det til slutt, tror du? | Kanskje savner hun flua litt | Hun er sint på flua | Hun er redd // «Så stille det ble» kan være både deilig og litt tomt. // Hvordan er det når noe som bråker, blir borte?
+V: Rimer diktet? | Nei, dikt trenger ikke å rime | Ja, hver linje rimer på den neste | Ja, men bare på slutten // Dikt kan ha rytme, lyder og bilder i stedet. // Les ordene sist på linjene.
+V: Hva skjer etter *bzzz …* med tre prikker? | Flua flyr ut og blir borte | Flua sovner på bordet ved siden av koppen | Vinduet blir lukket // Lyden blir svakere og svakere. Så er det stille. // Hvorfor ble det stille?
+V: Hvordan føler den som snakker det til slutt, tror du? | Kanskje savner hun flua litt | Hun er fortsatt sint på flua | Hun er redd // «Så stille det ble» kan være både deilig og litt tomt. // Hvordan er det når noe som bråker, blir borte?
 ## Fotballsko i størrelse 34 | 👟 | 3
 De var for små i mai.
 Jeg sa det ikke til noen.
@@ -354,11 +354,11 @@ Han løp ut uten å knytte.
 
 Ja.
 Jeg vet det.
-V: Hvorfor sa ikke jeg-personen at skoene var for små? | Hun ville ikke miste dem | Hun merket det ikke | Hun ville ha pølser // Skoene var fulle av minner. // Hva skjer når noen får vite at skoene dine er for små?
+V: Hvorfor sa ikke jeg-personen at skoene var for små? | Hun ville ikke miste dem | Hun merket det ikke før mamma sa det | Hun ville ha pølser // Skoene var fulle av minner. // Hva skjer når noen får vite at skoene dine er for små?
 V: Hva sammenligner dikteren tærne med? | pølser i boks | gress | hagl // «Tærne lå krøllet **som** pølser i boks.» Ordet **som** viser en sammenligning.
-V: Hva mener dikteren med at «skoene husket»? | At de minner henne om det hun har opplevd | At det er datamaskin i dem | At de lukter // Sko kan ikke huske. Men hun husker når hun ser på dem. // Hvem er det egentlig som husker?
+V: Hva mener dikteren med at «skoene husket»? | At de minner henne om det hun har opplevd | At det er små datamaskiner inni sålene på skoene | At de lukter // Sko kan ikke huske. Men hun husker når hun ser på dem. // Hvem er det egentlig som husker?
 F: Hva husker «skoene»? | et mål | en dag med hagl | et rop || en bursdag | ei hytte // Se på de fire korte linjene.
-V: Hvilken følelse er det i de to siste linjene? | stolt og litt trist på én gang | bare sint | kjedelig // Hun er glad for at broren liker dem, men det var hennes. // Hvorfor er linjene så korte, tror du?
+V: Hvilken følelse er det i de to siste linjene? | stolt og litt trist på én gang | bare sint på dem som kjøpte skoene | kjedelig // Hun er glad for at broren liker dem, men det var hennes. // Hvorfor er linjene så korte, tror du?
 ## Vinteren pakker | 🧳 | 3.5
 Vinteren pakker kofferten.
 Først legger den ned mørket,
@@ -377,7 +377,7 @@ På trappa snur den seg.
 «Vi sees i november.»
 V: Hva handler diktet om? | at det blir vår | en ferie i Syden | et tyveri // Når vinteren drar, kommer våren.
 V: Hva slags virkemiddel er det at vinteren pakker koffert? | besjeling | rim | fakta // Vinteren oppfører seg som et menneske. Det kaller vi **besjeling**.
-V: Hva kan «snøfonna under senga» være i virkeligheten? | en flekk med snø som ligger igjen i skyggen | en kald madrass | en isbjørn // Om våren ligger det ofte igjen snø der sola ikke når. // Hvor ligger snøen lengst om våren?
+V: Hva kan «snøfonna under senga» være i virkeligheten? | en flekk med snø som ligger igjen i skyggen | en kald madrass som noen har lagt fra seg ute | en isbjørn // Om våren ligger det ofte igjen snø der sola ikke når. // Hvor ligger snøen lengst om våren?
 V: Hvordan er stemningen mellom vinteren og våren? | vennlig og høflig | sint og bråkete | redd // Våren holder døra, og vinteren takker for lånet. // Hva gjør våren for vinteren?
 V: Hva er det vinteren har **lånt**? | landet, helt til neste vinter | kofferten | døra // Årstidene bytter på å ha det. I november kommer vinteren igjen. // Hva er det årstidene bytter på å ha?
 ## Ord er små båter | ⛵ | 4
@@ -396,9 +396,9 @@ Pass på hva du laster.
 Du er havnesjef
 i din egen munn.
 V: Hva blir ord sammenlignet med? | båter | havner | tirsdager // «Ord er små båter …»
-V: Hva kan være et ord som «går på et skjær»? | noe du sa, som såret noen | et ord på engelsk | et navn // «Dem skulle jeg gjerne hatt igjen» betyr at jeg angrer. // Hvilke ord skulle du ønske at du ikke hadde sagt?
-V: Hva betyr «Du er havnesjef i din egen munn»? | Du bestemmer hva du sier | Du må pusse tennene | Du skal jobbe på båt // En havnesjef bestemmer hvilke båter som får dra. // Hva gjør en havnesjef?
-V: Hva slags ord «driver rundt i årevis»? | noe noen sa for lenge siden, som plutselig hjelper | ord ingen har hørt | ord som er skrevet feil // Et godt råd kan komme til nytte mange år senere. // Har noen sagt noe til deg som du husker ennå?
+V: Hva kan være et ord som «går på et skjær»? | noe du sa, som såret noen | et ord på engelsk som er vanskelig å si | et navn // «Dem skulle jeg gjerne hatt igjen» betyr at jeg angrer. // Hvilke ord skulle du ønske at du ikke hadde sagt?
+V: Hva betyr «Du er havnesjef i din egen munn»? | Du bestemmer hva du sier | Du må pusse tennene hver kveld | Du skal jobbe på båt // En havnesjef bestemmer hvilke båter som får dra. // Hva gjør en havnesjef?
+V: Hva slags ord «driver rundt i årevis»? | noe noen sa for lenge siden, som plutselig hjelper | ord ingen har hørt, fordi de er så gamle | ord som er skrevet feil // Et godt råd kan komme til nytte mange år senere. // Har noen sagt noe til deg som du husker ennå?
 P: Hva står bildene for? | båten = ordet | skjæret = noe som går galt | havnesjefen = den som snakker // Et bilde i et dikt som er med hele veien, holder fast ved det samme. // Bytt ut hvert bilde med noe fra virkeligheten.
 ## Heisen (et dikt om å vente) | 🛗 | 4.5
 4
@@ -425,7 +425,7 @@ V: Hva betyr tallene i diktet? | hvilken etasje heisen er i | hvor gammel hun er
 V: Hva har jeg-personen øvd på? | å si hei | å kjøre heis | å strikke // «Jeg har øvd på dette i heisen …»
 V: Hva er overraskelsen på slutten? | Den andre sier akkurat det jeg-personen hadde tenkt å si | Heisen stopper | Det er feil etasje // Kanskje har hun øvd, hun også! // Hvem sier «Fin genser»?
 V: Hvorfor er det så mye luft mellom linjene? | Det føles som å vente | Papiret var stort | Dikteren glemte ordene // Formen på diktet hjelper oss å **kjenne** ventingen. // Hvor lang tid går det mellom etasjene?
-V: Hva sier diktet om å være sjenert? | Den andre er kanskje like nervøs som deg | Man bør ta trappa | Man skal aldri snakke først // Begge ville si det samme. // Hva kan den andre ha gjort i **sin** heis?
+V: Hva sier diktet om å være sjenert? | Den andre er kanskje like nervøs som deg | Man bør ta trappa i stedet for heisen | Man skal aldri snakke først // Begge ville si det samme. // Hva kan den andre ha gjort i **sin** heis?
 ## Spørsmål til et tre | 🌳 | 5
 Teller du ringene dine,
 eller gjør du som meg
@@ -443,13 +443,13 @@ Vinden går gjennom krona.
 Det er ikke et svar.
 Det er ikke *ikke* et svar.
 V: Hvem er det som spør? | et barn, eller en som husker å leke | en fugl | vinden // «… eller gjør du som meg og glemmer hvor gammel du er når du leker?»
-V: Hva er «ringene»? | årringene inni stammen | ringer av gull | fugler som flyr // Et tre får én ring for hvert år. // Hva forteller ringene i et tre?
+V: Hva er «ringene»? | årringene inni stammen | ringer av gull som henger på greinene | fugler som flyr // Et tre får én ring for hvert år. // Hva forteller ringene i et tre?
 V: Hva er diktet bygd opp av? | spørsmål | en oppskrift | rim // Spørsmål er en fin måte å få leseren til å tenke på.
 V: Hva betyr «Det er ikke **ikke** et svar»? | Kanskje svarer treet likevel, på sin måte | Treet sa nei | Dikteren skrev ordet to ganger ved en feil // Når noe ikke er **ikke** et svar, kan det være et svar likevel. // Hva kan suset i bladene bety?
-V: Hva må man være for at en fugl skal tro at man er «hjemme» for den? | stille og tålmodig som et tre | høy og sterk | flink til å synge // Da ligner man på treet. // Hvor bor fuglen?
+V: Hva må man være for at en fugl skal tro at man er «hjemme» for den? | stille og tålmodig som et tre | høy og sterk som en fjellvegg | flink til å synge // Da ligner man på treet. // Hvor bor fuglen?
 `);
 const LIGN4 = linjer(`Han er sterk som ___.|en bjørn|en blomst|en fjær
-Hun er rask som ___.|et lyn|en snegle|en stein
+Hun er rask som ___.|et lyn|en snegl|en stein
 Det var stille som ___.|i graven|på en kamp|i en bjørnehule med trommer
 Jeg er sulten som ___.|en ulv|en stol|et teppe
 Huden var myk som ___.|silke|grus|bark
@@ -458,11 +458,11 @@ Det var mørkt som ___.|i en sekk|i en lampe|i en snøhaug i sola
 Hun var glad som ___.|en lerke|en murstein|et regnskap
 Rommet var kaldt som ___.|is|suppe|ull
 Hendene var harde som ___.|stein|smør|dun`);
-const BESJ4 = [["besjeling", ["Månen myste gjennom gardinen.", "Trappa klaget da vi gikk på den.", "Vekkerklokka skrek på meg.", "Vinden hvisket i gresset.", "Skoene ventet tålmodig i gangen.", "Sola gjemte seg bak en sky."]], ["sammenligning", ["Snøen lå som et teppe.", "Han sov som en stein.", "Øynene lyste som stjerner.", "Håret var som en eksplosjon.", "Hun svømte som en fisk.", "Stemmen var myk som smør."]], ["gjentakelse", ["Aldri, aldri, aldri mer!", "Jeg ventet. Og ventet. Og ventet.", "Regn på taket, regn på veien, regn på meg."]], ["lydord", ["Plask! Dråpene sa plipp, plopp.", "Klirr, sa glasset.", "Knas, knas, sa snøen."]]];
+const BESJ4 = [["besjeling", ["Månen myste gjennom gardinen.", "Trappa klaget da vi gikk på den.", "Vekkerklokka skrek på meg.", "Vinden hvisket i gresset.", "Skoene ventet tålmodig i gangen.", "Sola gjemte seg bak en sky."]], ["sammenligning", ["Snøen lå som et teppe.", "Han sov som en stein.", "Øynene lyste som stjerner.", "Håret var som en eksplosjon.", "Hun svømte som en fisk.", "Stemmen var myk som smør."]], ["gjentakelse", ["Aldri, aldri, aldri mer!", "Jeg ventet. Og ventet. Og ventet.", "Regn på taket, regn på veien, regn på meg."]], ["lydord", ["Plask! Der lå jeg i dammen.", "Klirr! Der gikk vinduet.", "Det smalt og knitret i peisen."]]];
 ferdighet({
   id: "l4-dikt", fag: "lesing", trinn: 4, kap: "Dikt, teater og bøker", navn: "Dikt og sanger", ikon: "🎶", om: "Et dikt sier mye med få ord. Finn bildene og rytmen.",
   forklar: () => [
-    { t: "Et dikt har få ord og mye luft. Hver linje heter en **verselinje**, og en gruppe linjer heter en **strofe**.", f: side([["Bladene danser,"], "bladene ler,", " ", ["ett blir igjen"], "på den øverste grein."], { p: .8 }) },
+    { t: "Et dikt har få ord og mye luft. Hver linje heter en **verselinje**, og en gruppe linjer heter en **strofe**.", f: side([["Bladene danser,"], "bladene ler,", " ", ["ett blir igjen"], "på den øverste kvist."], { p: .8 }) },
     { t: "**Sammenligning:** Dikteren sier at noe er **som** noe annet. Da ser du det for deg.", f: kort([["👣", "tær"], ["🌭", [["som pølser", "rod"]]]], { s: 22 }) },
     { t: "**Besjeling:** Ting og dyr gjør som mennesker. Månen smiler, og trappa klager.", f: snakk([["🌙", "God natt! Jeg passer på."]]) },
     { t: "Sanger har ofte **vers** og **refreng**. Refrenget er det samme hver gang. Derfor husker du det!", f: kort([["🎵", "vers"], ["🎶", [["refreng", "rod"]]], ["🎵", "vers"], ["🎶", [["refreng", "rod"]]]], { s: 19, p: .7 }) },
@@ -495,7 +495,7 @@ const TEATER4 = tekster(`
 V: Hvor mange roller står det øverst? | tre | to | fire // Anna, Kim og konduktøren.
 V: Hva er det i esken? | en katt | bøker | billetter // Esken sier «Mjau!».
 V: Hvordan skal Anna si «Sitt stille!»? | lavt | høyt | syngende // Det står *(hvisker)* foran replikken.
-V: Hvorfor er slutten morsom? | Vi vet at det er en katt, men Kim later som noe annet | Konduktøren er en katt | Bøkene er tunge // Bøker sier ikke mjau! // Hva vet du som konduktøren ikke vet?
+V: Hvorfor er slutten morsom? | Vi vet at det er en katt, men Kim later som noe annet | Konduktøren har glemt å telle hvor mange dyr som er om bord | Bøkene er tunge // Bøker sier ikke mjau! // Hva vet du som konduktøren ikke vet?
 M: Trykk på det som **ikke** skal sies høyt på scenen. | Billetter, takk! | *(Esken rører på seg.) | Det er ikke meg. | Bøker. // Det i parentes forteller hva vi skal **se**. Det kalles en **sceneanvisning**.
 ## Kongen har hikke | 🤴 | 2
 **Roller:** KONGEN, TJENEREN, LEGEN, KOKKEN
@@ -513,7 +513,7 @@ M: Trykk på det som **ikke** skal sies høyt på scenen. | Billetter, takk! | *
 
 **TJENEREN:** Hikken er borte!
 **KOKKEN:** Bra. Kaka står på bordet. Jeg løy.
-V: Hva er problemet til kongen? | Han har hikke og skal holde tale | Han er sulten | Han har mistet krona // Det kommer fram i den første replikken.
+V: Hva er problemet til kongen? | Han har hikke og skal holde tale | Han er sulten før en stor fest | Han har mistet krona // Det kommer fram i den første replikken.
 V: Hvordan ble hikken borte? | Han ble skremt | Han holdt pusten | Han spiste kake // Han ble så forskrekket at hikken forsvant.
 V: Mistet kokken kaka? | Nei, det var et triks | Ja, hele kaka | Ja, men bare litt // «Bra. Kaka står på bordet. Jeg løy.» // Les den siste replikken.
 V: Hvem løste problemet? | kokken | legen | tjeneren // Legens råd virket ikke.
@@ -544,32 +544,32 @@ P: Hvem sier hva? | kongen = «En, to – hikk!» | legen = «Hold pusten og tel
 V: Hvem mistet nok busslappen? | Tobias | Samira | bussjåføren // Han kjente etter i lommene og fant den ikke.
 V: Hvorfor sitter Samira på benken? | Det er litt stille hjemme | Hun venter på bussen | Hun har mistet nøkkelen // Hun bor rett ved siden av og skal ikke ta bussen.
 V: Hva gjør Tobias når bussen kommer? | Han blir sittende | Han går på | Han løper hjem // Det står i den siste sceneanvisningen.
-V: Hvorfor gjør han det? | Han skjønner at Samira trenger selskap | Han har ikke lapp | Han liker vind // Han har lappen i hånda, men lar bussen gå. // Hva hadde Samira nettopp sagt?
+V: Hvorfor gjør han det? | Han skjønner at Samira trenger selskap | Han har mistet lappen og kommer ikke inn | Han liker vind // Han har lappen i hånda, men lar bussen gå. // Hva hadde Samira nettopp sagt?
 V: Hva betyr *(Pause.)*? | Skuespillerne skal være stille en stund | Publikum skal gå ut | Stykket er slutt // Stillhet kan fortelle like mye som ord. // Hva skjer på scenen når ingen snakker?
-V: Hvorfor ser Samira ned på skoene sine? | Det er vanskelig å si det hun skal si | Skolissene er løse | Hun har fått nye sko // Kroppen røper følelsene. // Hva gjør du når du skal si noe litt trist?
+V: Hvorfor ser Samira ned på skoene sine? | Det er vanskelig å si det hun skal si | Hun har fått nye sko som hun vil vise fram | Skolissene er løse // Kroppen røper følelsene. // Hva gjør du når du skal si noe litt trist?
 ## Rettssaken mot ulven | 🐺 | 4
 **Roller:** DOMMEREN (en ugle), ULVEN, DEN TREDJE GRISEN, VITNET (ei skjære)
 
 *(Uglen banker med klubba.)*
 
 **DOMMEREN:** Ulven er tiltalt for å ha blåst ned to hus. Hva sier du til det?
-**ULVEN:** Jeg var forkjølet. *(Nyser.)*
-**DEN TREDJE GRISEN:** Forkjølet! Han banket på og sa at han ville komme inn og ta oss!
-**ULVEN:** Jeg sa at jeg ville komme inn og ta **en kopp te**. De slo igjen døra før jeg fikk snakke ferdig.
+**ULVEN:** Jeg øvde på tuba. *(Løfter opp en bulkete tuba.)*
+**DEN TREDJE GRISEN:** Tuba! Han banket på og sa at han ville komme inn og ta oss!
+**ULVEN:** Jeg sa at jeg ville komme inn og ta **en låt**. De slo igjen døra før jeg fikk snakke ferdig.
 **DOMMEREN:** Er det noen vitner?
-**VITNET:** Jeg så alt. Først kom han med en tekopp. Så nøs han. Så falt huset. Det var bygd av strå, da. Hvem bygger hus av **strå**?
+**VITNET:** Jeg så alt. Først kom han med en tuba. Så kom det en lang, dyp tone. Så falt huset. Det var bygd av strå, da. Hvem bygger hus av **strå**?
 
 *(Uro i salen.)*
 
 **DEN TREDJE GRISEN:** Og den store gryta på peisen min? Den han falt oppi?
-**ULVEN** *(lavt):* Jeg lette etter tevannet.
+**ULVEN** *(lavt):* Jeg lette etter et sted med god klang.
 **DOMMEREN** *(tenker lenge):* Retten må ta en pause.
-V: Hva er ulven tiltalt for? | å ha blåst ned to hus | å ha stjålet te | å ha spist skjæra // Dommeren sier det i den første replikken.
-V: Hvorfor sier ulven at huset falt? | Han nøs | Han dyttet det | Det var storm // Han sier at han var forkjølet.
+V: Hva er ulven tiltalt for? | å ha blåst ned to hus | å ha stjålet en tuba | å ha spist skjæra // Dommeren sier det i den første replikken.
+V: Hvorfor falt huset, hvis vi skal tro ulven? | Han spilte tuba | Han dyttet det | Det var storm // Han sier at han øvde på tuba.
 V: Hvilket eventyr bygger stykket på? | De tre små grisene | Rødhette | Gullhår // Strå, blåse ned hus og griser! // Hvilket eventyr har hus av strå?
 V: Hvem er mest nøytral i saken? | dommeren | grisen | ulven // Dommeren skal høre på begge sider. // Hvem har ikke noe å vinne på å lyve?
-V: Vet vi til slutt hvem som har rett? | Nei, vi må gjøre oss opp en mening selv | Ja, ulven | Ja, grisen // «Retten må ta en pause.» Forfatteren lar det være åpent. // Hva sier dommeren til slutt?
-F: Hva støtter ulvens forklaring? | Vitnet så en tekopp | Huset var av strå || Han falt i gryta på peisen | Han ville inn // Et **bevis** er noe som gjør forklaringen mer sannsynlig. // Hva sa skjæra?
+V: Vet vi til slutt hvem som har rett? | Nei, vi må gjøre oss opp en mening selv | Ja, ulven, for han fikk snakke lengst til slutt | Ja, grisen // «Retten må ta en pause.» Forfatteren lar det være åpent. // Hva sier dommeren til slutt?
+F: Hva støtter ulvens forklaring? | Vitnet så en tuba | Huset var av strå || Han falt i gryta på peisen | Han ville inn // Et **bevis** er noe som gjør forklaringen mer sannsynlig. // Hva sa skjæra?
 ## Generalprøven | 🎭 | 4.5
 **Roller:** LÆREREN, OLIVIA, MAGNUS, JIN
 
@@ -591,12 +591,12 @@ F: Hva støtter ulvens forklaring? | Vitnet så en tekopp | Huset var av strå |
 
 **LÆREREN:** Fra begynnelsen. Steinen har den første replikken.
 V: Hva er Olivias rolle fra starten av? | en stein | en astronaut | månen // «Jeg har vært stein i tre uker.»
-V: Hva mener Olivia når hun snakker om salatbollen? | Hvis vi kan late som at det er en hjelm, kan en stein snakke | Magnus burde ta den av | Hun er sulten // På teater kan alt være noe annet. // Hva er salatbollen egentlig på scenen?
-V: Hvem får Olivia det som hun vil av? | læreren | Magnus | Jin // Hun skriver om stykket. // Hva skriver læreren, tror du?
-V: Hva betyr «en scene inni scenen»? | Skuespillerne spiller folk som øver på et skuespill | Det er to teatre | De er på månen // Rollene har egne roller!
-V: Hva er en **generalprøve**? | den siste øvingen før forestillingen | en prøve i matte | premien for beste skuespiller // Da øver man på alt, med kostymer og lys. // Hva har Magnus og Olivia på seg?
-V: Hvordan støtter Jin Olivia? | Jin sier at steinen er viktig | Jin ler høyt | Jin vil være stein selv // «Uten stein, ingen måne.»
-## Et vindu, to hus | 🏠 | 5
+V: Hva mener Olivia når hun snakker om salatbollen? | Hvis vi kan late som at det er en hjelm, kan en stein snakke | Magnus burde ta den av, for bollen trengs til salat etter forestillingen | Hun er sulten // På teater kan alt være noe annet. // Hva er salatbollen egentlig på scenen?
+V: Hvem sørger for at Olivia får det som hun vil? | læreren | Magnus | Jin // Hun skriver om stykket. // Hva skriver læreren, tror du?
+V: Hva betyr «en scene inni scenen»? | Skuespillerne spiller folk som øver på et skuespill | Det er to teatre i samme by som spiller samtidig | De er på månen // Rollene har egne roller!
+V: Hva er en **generalprøve**? | den siste øvingen før forestillingen | en vanskelig prøve i matte | premien for beste skuespiller // Da øver man på alt, med kostymer og lys. // Hva har Magnus og Olivia på seg?
+V: Hvordan støtter Jin Olivia? | Jin sier at steinen er viktig | Jin ler høyt så ingen hører feilen | Jin vil være stein selv // «Uten stein, ingen måne.»
+## To hus, to middager | 🏠 | 5
 **Roller:** FAR, NOOR (9), MOR (stemme på telefonen)
 
 *(Noor pakker sekken på gulvet. Far rører i ei gryte.)*
@@ -621,10 +621,10 @@ V: Hvordan støtter Jin Olivia? | Jin sier at steinen er viktig | Jin ler høyt 
 *(De spiser rett fra gryta.)*
 V: Hvor skal Noor den dagen? | til mor | til bestefar | på ferie // Noor pakker sekken, og mor lager middag.
 V: Hvorfor har Noor to tannbørster? | Noor bor to steder | Den ene er ødelagt | Den ene er til bestefar // «Jeg har én der og én her.»
-V: Hvorfor legger far på lokket? | Han tror at maten hans ikke lenger trengs | Maten er ferdig | Han er sint på mor // Han sier «Lasagne er godt», men han sier det lavt. // Hva hadde han håpet på?
-V: Hvordan løser Noor det? | Begge får lage mat, bare på hver sin dag | Noor spiser ingenting | Noor sier at lasagne er best // Ingen blir lei seg. // Hva spør Noor mor om?
-V: Mener Noor at maten er vond? | Nei, det er en kjærlig spøk | Ja, den må kastes | Ja, derfor går Noor // Noor finner to skjeer og spiser rett fra gryta. // Hva gjør Noor etterpå?
-V: Hvor finner vi det viktigste i dette stykket? | i det de **gjør** mens de snakker | i det mor sier | i oppskriften // Lokket, blikket og de to skjeene forteller hva de føler. // Se på det som står i parentes.
+V: Hvorfor legger far på lokket? | Han tror at maten hans ikke lenger trengs | Maten er ferdig og må holde seg varm lenge | Han er sint på mor // Han sier «Lasagne er godt», men han sier det lavt. // Hva hadde han håpet på?
+V: Hvordan løser Noor det? | Begge får lage mat, bare på hver sin dag | Noor spiser ingenting før de blir enige igjen | Noor sier at lasagne er best // Ingen blir lei seg. // Hva spør Noor mor om?
+V: Mener Noor at maten er vond? | Nei, det er en kjærlig spøk | Ja, den må kastes med en gang | Ja, derfor går Noor // Noor finner to skjeer og spiser rett fra gryta. // Hva gjør Noor etterpå?
+V: Hvor finner vi det viktigste i dette stykket? | i det de **gjør** mens de snakker | i oppskriften som henger på kjøleskapet | i det mor sier // Lokket, blikket og de to skjeene forteller hva de føler. // Se på det som står i parentes.
 ## Reklamepause i romskipet | 🚀 | 2.5
 **Roller:** KAPTEINEN, ROBOTEN PLING, STEMMEN
 
@@ -641,9 +641,9 @@ V: Hvor finner vi det viktigste i dette stykket? | i det de **gjør** mens de sn
 *(Smell. Lyset går. Stille.)*
 
 **STEMMEN** *(i mørket):* Stjernevask. Fjerner alle flekker.
-V: Hva er faren i stykket? | Romskipet skal kollidere | Romdraktene er skitne | Roboten er sulten // Kapteinen spør hvor lenge det er til de kolliderer.
-V: Hvorfor kan ikke kapteinen skru av reklamen? | Han har gratisversjonen | Knappen er borte | Han liker den // «Du har valgt gratisversjonen, kaptein.»
-V: Hva gjør stykket narr av? | at reklame kommer når det passer dårligst | at romfart er farlig | at roboter er dumme // Har du opplevd det når du ser på noe spennende? // Når kommer reklamen?
+V: Hva er faren i stykket? | Romskipet skal kollidere | Romdraktene er skitne | Roboten er sulten og sint // Kapteinen spør hvor lenge det er til de kolliderer.
+V: Hvorfor kan ikke kapteinen skru av reklamen? | Han har gratisversjonen | Han liker den | Knappen er blitt borte // «Du har valgt gratisversjonen, kaptein.»
+V: Hva gjør stykket narr av? | at reklame kommer når det passer dårligst | at romfart er både farlig, dyrt og vanskelig | at roboter er dumme // Har du opplevd det når du ser på noe spennende? // Når kommer reklamen?
 V: Hvordan vet vi hva som skjer til slutt? | Vi hører et smell, og lyset går | Kapteinen forteller det | Det står på en plakat // På teater kan lyd og lys fortelle.
 S: Hva er det? | noen sier det: «Skru av! Nå!»; «Tretti sekunder.» | sceneanvisning: Røde lys blinker; Alarmen går // Sceneanvisninger står i parentes og blir ikke sagt høyt.
 `);
@@ -675,7 +675,7 @@ const BOKOM4 = tekster(`
 ## «Hunden som kunne lese» | 🐶 | 1
 **Av Sofie, 9 år**
 
-Boka handler om hunden Pelle. Han lærer å lese av ei gammel dame. Det er hemmelig, og bare Ida vet det.
+Boka handler om hunden Pelle. Han lærer å lese av ei gammel dame som heter Ida. Det er hemmelig, og bare hun vet det.
 
 Jeg lo høyt da Pelle leste matseddelen på restauranten! Tegningene er fine. Boka er lett å lese, og kapitlene er korte.
 
@@ -699,7 +699,7 @@ Les den hvis du lurer på noe. Du kan hoppe rundt og lese det du vil først.
 V: Hva slags bok er det? | en faktabok | et eventyr | en krim // «Dette er en faktabok.»
 V: Hva finner du bak i boka? | en ordliste | et spill | en tegneserie // Den forklarer de vanskelige ordene.
 V: Hva savnet Elias? | mer om haier i Norge | flere bilder | en hund // Det er grunnen til at den ikke fikk en sekser, kanskje.
-V: Hvorfor kan man «hoppe rundt» i denne boka? | Faktabøker trenger ikke å leses fra start til slutt | Sidene er løse | Boka er kort // I en fortelling må du lese i rekkefølge. I en faktabok kan du velge. // Hva skjer hvis du hopper rundt i en krim?
+V: Hvorfor kan man «hoppe rundt» i denne boka? | Faktabøker trenger ikke å leses fra start til slutt | Sidene er løse, så de kan ligge i feil rekkefølge | Boka er kort // I en fortelling må du lese i rekkefølge. I en faktabok kan du velge. // Hva skjer hvis du hopper rundt i en krim?
 ## «Tretten trinn ned» | 🕯️ | 2.5
 **Av Ingeborg, 4B**
 
@@ -712,9 +712,9 @@ Forfatteren er flink til å stoppe akkurat når det er mest spennende. Da **må*
 Er du lettskremt, bør du kanskje lese den om dagen.
 
 **Terningkast 6** 🎲
-V: Hva er mystisk i boka? | Trappa får et trinn til noen netter | Huset er nytt | Tvillingene er usynlige // Tolv trinn, men noen netter tretten.
+V: Hva er mystisk i boka? | Trappa får et trinn til noen netter | Huset er helt nytt, men ser gammelt ut | Tvillingene er usynlige // Tolv trinn, men noen netter tretten.
 V: Angrer Ingeborg egentlig på at hun leste boka? | Nei, hun mener at den var skikkelig skummel | Ja, hun ga den en ener | Ja, hun ble ikke ferdig // Hun ga den en sekser! // Hvilket terningkast fikk den?
-V: Hvorfor røper hun ikke slutten? | Da blir det ikke spennende for andre | Hun husker den ikke | Hun likte den ikke // En god bokomtale gir lyst til å lese, men tar ikke fra deg overraskelsen. // Hvordan ville det vært å vite det før du begynte?
+V: Hvorfor røper hun ikke slutten? | Da blir det ikke spennende for andre | Hun husker den ikke | Hun ble ikke ferdig med å lese boka // En god bokomtale gir lyst til å lese, men tar ikke fra deg overraskelsen. // Hvordan ville det vært å vite det før du begynte?
 V: Hvem bør **ikke** lese boka på kvelden? | den som er lettskremt | den som liker krim | den som har tvillingsøsken // Det står nesten til slutt.
 ## «Dikt for deg som ikke liker dikt» | 🎶 | 3
 **Av Yonas, 4A**
@@ -728,10 +728,10 @@ Jeg skjønte ikke alle. Men det gjorde ikke noe, for noen av dem likte jeg uten 
 Boka er tynn. Du kan lese ett dikt mens du venter på bussen.
 
 **Terningkast:** Jeg vet ikke. Jeg har lest den tre ganger.
-V: Hvorfor lånte Yonas boka? | Tittelen passet på ham | Læreren sa det | Den var tykk // Han liker ikke dikt, og boka er for dem som ikke liker dikt.
+V: Hvorfor lånte Yonas boka? | Tittelen passet på ham | Læreren sa at han måtte | Den var tykk // Han liker ikke dikt, og boka er for dem som ikke liker dikt.
 V: Hva mener Yonas **egentlig** om boka? | Han liker den bedre enn han hadde trodd | Den er dårlig | Den er for lang // Han har lest den tre ganger! // Hvor mange ganger leser man noe man ikke liker?
 V: Må man forstå alt for å like det, ifølge Yonas? | Nei | Ja | Bare hvis det rimer // «… noen av dem likte jeg uten å vite hvorfor.»
-V: Når passer det å lese ett dikt, ifølge omtalen? | når du venter på bussen | når du spiser | før du sover // Boka er tynn, og diktene er korte.
+V: Når passer det å lese ett dikt, ifølge omtalen? | når du venter på bussen | når du skal lære noe utenat | før du sover // Boka er tynn, og diktene er korte.
 ## «Kaptein Lunsj redder verden» | 🦸 | 3.5
 **To omtaler av samme bok**
 
@@ -742,7 +742,7 @@ S: Hvem mener hva? | Mille: den er smart og tullete | Ulrik: historien henger ik
 V: Hva gjør Ulrik for å vise at han har rett? | Han viser til sidetall | Han roper | Han spør Mille // «På side 12 … og på side 14 …» Da kan andre sjekke det. // Hvordan kan du sjekke det han påstår?
 V: Hva slags bok er det? | en tegneserie | en faktabok | en diktsamling // Mille skriver det.
 V: Du er opptatt av at alt må være logisk. Hvem bør du høre på? | Ulrik | Mille | ingen av dem // Han legger merke til feil i historien. // Hvem av dem bryr seg om at ting henger sammen?
-V: Kan begge ha rett? | Ja, det kommer an på hva man synes er viktig | Nei, bare én kan ha rett | Nei, terningkastet må være likt // En omtale er en **mening** med grunner. // Er en bokomtale fakta eller mening?
+V: Kan begge ha rett? | Ja, det kommer an på hva man synes er viktig | Nei, terningkastet må være likt for alle som leser | Nei, bare én kan ha rett // En omtale er en **mening** med grunner. // Er en bokomtale fakta eller mening?
 ## «Brevene i låven» | ✉️ | 4.5
 **Av Hedvig, 10 år**
 
@@ -755,10 +755,10 @@ Forfatteren forklarer aldri hva Arn føler. Hun skriver at han lar være å spis
 Jeg gråt på side 112. Det er lov.
 
 **Terningkast 6, men spør en voksen om å lese den samtidig. Du får lyst til å snakke om den.**
-V: Hvorfor bør man holde ut til side 30? | Da begynner det spennende | Da er boka slutt | Da kommer det en drage // Da finner Arn det første brevet.
+V: Hvorfor bør man holde ut til side 30? | Da begynner det spennende | Da er boka slutt | Da kommer det en drage inn i boka // Da finner Arn det første brevet.
 V: Hvordan viser forfatteren følelser i boka? | gjennom det Arn gjør | gjennom tegninger | ved å skrive «han var trist» // «… at han lar være å spise, eller at han går den lange veien hjem.» // Hva kan det bety at noen går den lange veien hjem?
 V: Hvorfor gjemte jenta i brevene seg, tror du? | Det var krig i 1944 | Hun lekte gjemsel | Hun hadde ødelagt noe // I 1944 var det krig i Norge og store deler av verden. // Hva skjedde i Norge i 1944?
-V: Hvorfor skriver Hedvig «Det er lov»? | Så ingen skal skamme seg over å gråte av en bok | Fordi det står i boka | Fordi hun er streng // Hun er vennlig mot leseren. // Hvem snakker hun til?
+V: Hvorfor skriver Hedvig «Det er lov»? | Så ingen skal skamme seg over å gråte av en bok | Fordi det står inni boka at man må gråte | Fordi hun er streng // Hun er vennlig mot leseren. // Hvem snakker hun til?
 V: Hvorfor bør en voksen lese den samtidig? | Man får lyst til å snakke om den | Skriften er for liten | Den er på et annet språk // Noen bøker trenger man å dele.
 ## «Hvor mange kilo er en sky?» | ☁️ | 4
 **Av Johannes, 4B**
@@ -771,10 +771,10 @@ Hver side stiller et spørsmål, og når du blar om, får du svaret. En vanlig, 
 Så: Bruk den til å bli nysgjerrig, men sjekk tallene et annet sted også.
 
 **Terningkast 4**
-V: Hvordan er boka bygd opp? | spørsmål på én side og svar på den neste | som en lang fortelling | bare bilder // Det står i den første setningen.
-V: Hva er problemet med tallet på planeter? | Boka er gammel, og vi vet mer nå | Forfatteren løy | Planetene er borte // Forskerne finner nye hele tida. // Når er boka fra?
-V: Hva gjorde Johannes som var lurt? | Han sjekket et annet sted | Han kastet boka | Han regnet det ut selv // To kilder er bedre enn én. // Hvordan fant han ut at tallet var gammelt?
-V: Hva er et **register**? | en liste bak i boka som viser hvor alt står | forsida | en rekke med spørsmål // Der står ordene fra A til Å med sidetall.
+V: Hvordan er boka bygd opp? | spørsmål på én side og svar på den neste | som en lang fortelling med en helt og en skurk | bare bilder // Det står i den første setningen.
+V: Hva er problemet med tallet på planeter? | Boka er gammel, og vi vet mer nå | Forfatteren løy om hvor mange det var | Planetene er borte // Forskerne finner nye hele tida. // Når er boka fra?
+V: Hva gjorde Johannes som var lurt? | Han sjekket et annet sted | Han kastet boka og skrev noe annet | Han regnet det ut selv // To kilder er bedre enn én. // Hvordan fant han ut at tallet var gammelt?
+V: Hva er et **register**? | en liste bak i boka som viser hvor alt står | en rekke med vanskelige spørsmål på første side | forsida // Der står ordene fra A til Å med sidetall.
 F: Hva liker Johannes ved boka? | korte svar | gode bilder | registeret || at den er fra 2009 | at den er tykk // Se under **Bra**.
 `);
 const BAK4 = linjer(`«Klokka tolv ringer telefonen. Det er ingen der. Klokka tolv neste natt ringer den igjen …»|grøsser
@@ -787,7 +787,7 @@ const BAK4 = linjer(`«Klokka tolv ringer telefonen. Det er ingen der. Klokka to
 «Små tekster med mye luft. Noen rimer. Noen gjør ikke det.»|diktsamling
 «Slik ble gutten fra fiskeværet en verdenskjent musiker. En sann historie om et liv.»|biografi
 «Steg for steg: 40 middager barn kan lage selv.»|kokebok`);
-const LESERE4 = [["Emma vil lære hvordan hjertet virker.", "faktabok"], ["Ali liker å løse mysterier.", "krim"], ["Sara vil le sammen med bestefar.", "vitsebok"], ["Lars vil grøsse litt.", "grøsser"], ["Mina drømmer om å bo i verdensrommet.", "science fiction"], ["Tor vil vite hvordan livet til en kjent person har vært.", "biografi"], ["Hana vil lage middag selv.", "kokebok"], ["Emil elsker drager og trolldom.", "fantasy"], ["Nora vil lese om hvordan barn hadde det for lenge siden.", "historisk fortelling"], ["Kim vil ha noe kort som kan leses på bussen.", "diktsamling"]];
+const LESERE4 = [["Emma lurer på hvorfor noen fjell kan sprute ild.", "faktabok"], ["Ali liker å løse mysterier.", "krim"], ["Sara vil le sammen med bestefar.", "vitsebok"], ["Lars vil grøsse litt.", "grøsser"], ["Mina drømmer om å bo i verdensrommet.", "science fiction"], ["Tor vil vite hvordan livet til en kjent person har vært.", "biografi"], ["Hana vil lage middag selv.", "kokebok"], ["Emil elsker drager og trolldom.", "fantasy"], ["Nora vil lese om hvordan barn hadde det for lenge siden.", "historisk fortelling"], ["Kim liker rim, rytme og få ord på hver side.", "diktsamling"]];
 ferdighet({
   id: "l4-bok", fag: "lesing", trinn: 4, kap: "Dikt, teater og bøker", navn: "Velg bok og les omtaler", ikon: "📚", om: "Hvilken bok er noe for deg? Bruk baksida, sjangeren og andres omtaler.",
   forklar: () => [
@@ -837,9 +837,9 @@ V: Hva tror katten? | at hun eier huset | at hun er en hund | at far er en katt 
 V: Hvor la katten seg til slutt? | i eska | i senga | i stolen // «Så la ho seg i eska som senga kom i.»
 V: Hva betyr **ho**? | hun | han | hva // **Ho** er hun på nynorsk.
 P: Finn ordene som betyr det samme. | syster = søster | namn = navn | noko = noe | eska = esken // Til venstre står det nynorsk.
-V: Hvorfor heter katten Dronninga? | Hun oppfører seg som om hun bestemmer | Hun har krone | Hun bor i et slott // Navnet passer til oppførselen. // Hva gjør hun når far setter seg?
-## Kvifor får vi gåsehud? | 🪿 | 2.5
-Når du frys, kjem det små prikkar på armane dine. Det kallar vi **gåsehud**, fordi huda liknar på ei gås utan fjør.
+V: Hvorfor heter katten Dronninga? | Hun oppfører seg som om hun bestemmer | Hun har fått ei lita krone av gull | Hun bor i et slott // Navnet passer til oppførselen. // Hva gjør hun når far setter seg?
+## Kvifor får vi gåsehud? | 🥶 | 2.5
+Når du frys, kjem det små prikkar på armane dine. Det kallar vi **gåsehud**, fordi huda di liknar på huda til ei gås utan fjør.
 
 Kvart hår på kroppen har ein bitte liten muskel. Når det blir kaldt, dreg muskelen seg saman, og håret reiser seg.
 
@@ -848,7 +848,7 @@ For dyr med mykje pels er dette lurt. Når håra står rett opp, blir det meir l
 Vi menneske har så lite hår at det ikkje hjelper oss stort. Men kroppen gjer det likevel, akkurat som han gjorde for lenge, lenge sidan.
 V: Når får vi gåsehud? | når vi fryser | når vi spiser | når vi er sultne // «Når du frys …»
 V: Hva gjør den lille muskelen? | Den reiser håret | Den varmer blodet | Den lager prikker med farge // «… dreg muskelen seg saman, og håret reiser seg.»
-V: Hvorfor er dette lurt for dyr med pels? | Lufta i pelsen holder på varmen | Da ser de penere ut | Da kan de løpe fortere // Mer luft i pelsen er som en ekstra genser.
+V: Hvorfor er dette lurt for dyr med pels? | Lufta i pelsen holder på varmen | Da ser de større og penere ut for venner | Da kan de løpe fortere // Mer luft i pelsen er som en ekstra genser.
 V: Hva betyr **kvifor**? | hvorfor | hvordan | hvem // Spørreord på **hv** begynner ofte med **k** på nynorsk.
 P: Hva er det samme på bokmål? | ikkje = ikke | mykje = mye | menneske = mennesker | sidan = siden // Les setningen høyt der ordet står. // Se hvordan ordet blir brukt i teksten.
 ## Bygda utan nett | 📵 | 3
@@ -865,8 +865,8 @@ Niande dagen kom nettet tilbake. Det plinga i alle lommer på ein gong. Folk las
 «Skal vi ta eit parti til?» spurde Ingrid.
 V: Hvorfor var det ikke nett? | Mobilmasta falt ned | Telefonene var ødelagt | Det var ferie // Det står i den første setningen.
 R: Hva skjedde når? | Alle var sure. | Naboen spurte om klokka. | Det var kø på biblioteket. | Nettet kom tilbake. // Første, andre, femte og niande dagen.
-V: Hva lærte folk på disse dagene? | At de kunne ha det fint sammen uten nett | At nett er farlig | At master må males // De banket på hos hverandre og spilte sjakk. // Hva gjorde de på den femte dagen?
-V: Hva mener Ingrid med «eit parti til»? | en runde til med sjakk | en fest til | en ny telefon // Et parti er et spill i sjakk.
+V: Hva lærte folk på disse dagene? | At de kunne ha det fint sammen uten nett | At nett er farlig | At det tar tid å male ei mast som er høy // De banket på hos hverandre og spilte sjakk. // Hva gjorde de på den femte dagen?
+V: Hva mener Ingrid med «eit parti til»? | en runde til med sjakk | en ny fest med alle naboene | en ny telefon // Et parti er et spill i sjakk.
 P: Hva er det samme på bokmål? | tysdag = tirsdag | korleis = hvordan | nokon = noen | niande = niende // Ordene ligner, men ikke helt.
 ## Brev til framtida | 📮 | 3.5
 Kjære du som les dette!
@@ -882,7 +882,7 @@ Eg skulle ønskje du kunne svare. Men viss du les dette, har du på ein måte al
 Helsing Trygve
 V: Når skal kista åpnes? | om hundre år | om ni år | i morgen // «Kista skal ikkje opnast før om hundre år.»
 V: Hva har Trygve lagt ved? | en tegning, en kjeks og en sokk | brunost og snø | et bilde av skolen // «Eg har lagt ved ei teikning, ein kjeks og ein sokk.»
-V: Hva mener han med at leseren «på ein måte alt har gjort det»? | At noen leser brevet, er et svar i seg selv | At leseren har skrevet tilbake | At kjeksen er spist // Leser noen det, vet vi at det kom fram! // Hva må ha skjedd for at noen kan lese brevet?
+V: Hva mener han med at leseren «på ein måte alt har gjort det»? | At noen leser brevet, er et svar i seg selv | At leseren alt har skrevet et langt brev tilbake | At kjeksen er spist // Leser noen det, vet vi at det kom fram! // Hva må ha skjedd for at noen kan lese brevet?
 V: Hva betyr **framleis**? | fortsatt | framover | fremmed // «Finst det framleis snø?» = Finnes det fortsatt snø?
 P: Hva er det samme på bokmål? | skulen = skolen | teikning = tegning | viss = hvis | helsing = hilsen // Prøv å si begge høyt.
 ## Tre små dikt | 🌱 | 4
@@ -902,9 +902,9 @@ Mørket kjem ikkje.
 Det er ljoset
 som går heim.
 V: Hva er «eit nytt ark» i det første diktet? | bakken dekket av snø | en bok | et blad fra et tre // Alt er hvitt og tomt som et ark ingen har skrevet på. // Hva er hvitt og tomt etter at det har snødd?
-V: Hva føler jeg-personen for broren? | Er glad i ham, selv om han er irriterende | Vil ikke se ham | Er redd for ham // «… at eg ventar på deg.» // Hva gjør jeg-personen uten å merke det?
+V: Hva føler jeg-personen for broren? | Er glad i ham, selv om han er irriterende | Vil ikke se ham mer før han blir større | Er redd for ham // «… at eg ventar på deg.» // Hva gjør jeg-personen uten å merke det?
 V: Hva betyr **ljoset**? | lyset | lydene | lua // Det er lyset som går hjem når det blir mørkt.
-V: Hva er overraskende i det siste diktet? | Det er ikke mørket som kommer, men lyset som drar | Det blir aldri kveld | Lyset er redd // Dikteren snur på det vi pleier å si. // Hva pleier vi å si om mørket?
+V: Hva er overraskende i det siste diktet? | Det er ikke mørket som kommer, men lyset som drar | Lyset er redd for mørket og gjemmer seg bak fjellet | Det blir aldri kveld // Dikteren snur på det vi pleier å si. // Hva pleier vi å si om mørket?
 P: Hva er det samme på bokmål? | verda = verden | kven = hvem | dei = de | heim = hjem // Alle ordene står i diktene.
 ## Er det lov å lyge litt? | 🤥 | 4.5
 **To elevar svarar på same spørsmål**
@@ -914,7 +914,7 @@ P: Hva er det samme på bokmål? | verda = verden | kven = hvem | dei = de | hei
 **Jon:** Av og til. Eg fekk ei gåve eg ikkje likte, og eg sa at ho var fin. Kven blir gladare av at eg seier det motsette? Men ein skal aldri lyge for å sleppe unna noko ein har gjort.
 S: Hvem mener hva? | Marte: små løgner gjør store lettere; man kan finne noe sant å si | Jon: det kan være snilt å lyge litt // Begge har grunner for det de mener.
 V: Løy Marte til tanta si? | Nei, genseren var varm, selv om hun kanskje ikke syntes den var fin | Ja, genseren var kald | Ja, hun hadde ingen genser // Hun valgte noe som var sant. // Hva sa hun **ikke** om genseren?
-V: Hva er de enige om? | At man ikke skal lyge for å slippe unna noe | At gaver er dumme | At tanter ikke tåler sannheten // Marte sier nei til løgner, og Jon sier nei til akkurat den slags. // Hva sier Jon i den siste setningen?
+V: Hva er de enige om? | At man ikke skal lyge for å slippe unna noe | At gaver er dumme | At tanter ikke tåler å høre sannheten // Marte sier nei til løgner, og Jon sier nei til akkurat den slags. // Hva sier Jon i den siste setningen?
 V: Hva betyr **motsette**? | motsatte | fortsette | omtrentlige // Bokmål: «det motsatte».
 P: Hva er det samme på bokmål? | gåve = gave | seie = si | gong = gang | sleppe = slippe // Les setningen med bokmålsordet i stedet.
 ## Ordet som manglar | 🔎 | 5
@@ -922,13 +922,13 @@ På norsk har vi eit ord for han som er gift med dottera di: *svigerson*. Vi har
 
 Men kva heiter det når du går inn i eit rom og ikkje hugsar kva du skulle der? Kva heiter lukta i lufta rett før det snør? Kva kallar du ein ven du berre har møtt éin gong?
 
-Språket er ikkje ferdig. Det har det aldri vore. For hundre år sidan fanst ikkje *kjøleskap*, og for femti år sidan sa ingen *selfie* om eit foto. Nokon måtte seie orda først. Dei høyrdest sikkert rare ut.
+Språket er ikkje ferdig. Det har det aldri vore. For to hundre år sidan fanst ikkje *kjøleskap*, og for femti år sidan sa ingen *selfie* om eit foto. Nokon måtte seie orda først. Dei høyrdest sikkert rare ut.
 
 Så: Finn på eit ord. Bruk det i ei veke. Kanskje står det i ordboka når du blir gammal.
 V: Hva er **overmorgon**? | dagen etter i morgen | svært tidlig om morgenen | i går // Er det mandag i dag, er overmorgen onsdag.
-V: Hva mener forfatteren med «Språket er ikkje ferdig»? | Det kommer hele tida nye ord | Ordboka har skrivefeil | Vi snakker for lite // Nye ting og tanker trenger nye ord. // Hvilke eksempler gir forfatteren?
+V: Hva mener forfatteren med «Språket er ikkje ferdig»? | Det kommer hele tida nye ord | Ordboka har mange skrivefeil | Vi snakker for lite // Nye ting og tanker trenger nye ord. // Hvilke eksempler gir forfatteren?
 V: Hvorfor fantes ikke ordet *kjøleskap* for lenge siden? | Folk hadde ikke kjøleskap | Det var forbudt | Ingen kunne skrive // Ordet kom sammen med tingen. // Hva kom først, tingen eller ordet?
-V: Hva vil forfatteren at du skal gjøre? | finne på et ord og bruke det | lære ordboka utenat | slutte å bruke gamle ord // Det står i den siste delen.
+V: Hva vil forfatteren at du skal gjøre? | finne på et ord og bruke det | lære hele ordboka utenat | slutte å bruke gamle ord // Det står i den siste delen.
 P: Hva er det samme på bokmål? | hugsar = husker | berre = bare | veke = uke | gammal = gammel // Alle står i teksten.
 `);
 const NN4 = linjer(`jeg|eg
@@ -988,7 +988,7 @@ ferdighet({
     if (k === 0) { const v = r.trekk(l, n < 2 ? 3 : 4); return { type: "par", sp: "Hvilke ord betyr det samme? Bokmål til venstre, nynorsk til høyre.", par: v.map(x => x.slice()), hint: "Si ordene høyt. Hvilke høres like ut?", losning: v.map(x => `${x[0]} = **${x[1]}**`).join(" · ") }; }
     if (k === 1) { const [b, nn] = r.av(l); return { type: "valg", sp: `Hva heter **${nn}** på bokmål?`, svar: b, feil: r.trekk(NN4.filter(x => x[0] !== b), 3).map(x => x[0]), hint: "Si ordet høyt, og prøv det i en setning.", losning: `**${stor1(nn)}** på nynorsk er **${b}** på bokmål.` }; }
     if (k === 2) { const x = r.av(NNOVER4); return { type: "valg", sp: "Hvordan skriver vi dette på **nynorsk**?", fig: storT(x[0], 26), svar: x[1], feil: n < 3 ? [x[3]] : [x[2], x[3]], hint: "Se på hvert ord for seg. Er **alle** ordene på nynorsk?", losning: `På nynorsk: **${x[1]}** De andre er feil eller blander inn bokmål.` }; }
-    if (k === 3) { const [b, nn] = r.av(l); return { type: "tekst", sp: `Hva heter **${nn}** på bokmål?`, svar: b, haand: false, hint: "Prøv ordet i en setning.", losning: `**${stor1(nn)}** på nynorsk er **${b}** på bokmål.` }; }
+    if (k === 3) { const [b, nn] = r.av(l), og4 = { kvar: ["hver"], heim: ["heim"], byrje: ["starte", "byrje"], skilnad: ["skilnad", "ulikhet"], mjølk: ["mjølk"] }[nn] || []; return { type: "tekst", sp: `Hva heter **${nn}** på bokmål?`, svar: [b, ...og4], haand: false, hint: "Prøv ordet i en setning.", losning: `**${stor1(nn)}** på nynorsk er **${b}** på bokmål.` }; }
     const g = r.trekk(REGL4, 2), t = g.flatMap((x, i) => r.trekk(x[1], 2).map(y => [y, i])); return { type: "sorter", sp: "Hvilken regel viser eksemplene?", kurver: g.map(x => x[0]), ting: r.bland(t), hint: "Se hva som er forandret fra det første ordet til det andre.", losning: g.map((x, i) => `${x[0]}: ${t.filter(y => y[1] === i).map(y => y[0]).join(", ")}`).join("\n") };
   }
 });
@@ -1015,11 +1015,11 @@ Mange tror at samisk er ett språk. Men det er flere! I Norge er **nordsamisk**,
 På nordsamisk kan du si *bures* når du møter noen. *Giitu* betyr takk.
 
 I gamle dager fikk ikke samiske barn lov til å bruke språket sitt på skolen. Mange mistet det. I dag har samiske barn rett til å lære samisk, og nye barnebøker, sanger og tv-programmer kommer hvert år.
-V: Hva betyr **urfolk** i teksten? | folk som bodde her før landet fikk grenser | folk som bor i skogen | folk som er veldig gamle // Det står rett etter ordet.
+V: Hva betyr **urfolk** i teksten? | folk som bodde her før landet fikk grenser | folk som er veldig gamle og bor for seg selv i skogen | folk som liker klokker // Det står rett etter ordet.
 V: Hvor mange samiske språk nevner teksten i Norge? | tre | ett | ti // Nordsamisk, lulesamisk og sørsamisk.
 P: Hva betyr ordene? | bures = hei | giitu = takk // Begge er nordsamisk.
-V: Hvorfor mistet mange samer språket sitt? | De fikk ikke bruke det på skolen | De glemte det med vilje | De flyttet til byen // «I gamle dager fikk ikke samiske barn lov …»
-V: Hvorfor er det viktig med nye barnebøker på samisk? | Språket lever når barn bruker det | Bøker er billige | Da slipper man å lære norsk // Et språk trenger folk som leser, synger og snakker det. // Hva skjer med et språk ingen barn lærer?
+V: Hvorfor mistet mange samer språket sitt? | De fikk ikke bruke det på skolen | De glemte det med vilje, for det var tungvint | De flyttet til byen // «I gamle dager fikk ikke samiske barn lov …»
+V: Hvorfor er det viktig med nye barnebøker på samisk? | Språket lever når barn bruker det | Da slipper barna å lære seg norsk | Bøker er billige // Et språk trenger folk som leser, synger og snakker det. // Hva skjer med et språk ingen barn lærer?
 ## Å snakke med hendene | 🤟 | 2.5
 Norsk tegnspråk er et eget språk. Det er ikke norsk med hendene! Det har sin egen grammatikk, og ordene kommer i en annen rekkefølge.
 
@@ -1031,7 +1031,7 @@ Du kan fortelle vitser, skrive dikt og krangle på tegnspråk. Og du kan snakke 
 V: Hva stemmer? | Tegnspråk er et eget språk | Tegnspråk er norsk med hendene | Tegnspråk er bare gjetting // Det har sin egen grammatikk.
 V: Hva kan løftede øyebryn bety? | at det er et spørsmål | at man er sulten | at samtalen er slutt // Ansiktet er en del av språket.
 J: Er tegnspråk likt over hele verden? | Nei // Norsk og amerikansk tegnspråk er forskjellige.
-V: Hva kan du gjøre på tegnspråk som er vanskelig når du snakker? | snakke med mat i munnen | fortelle vitser | krangle // Det er slutten på teksten, og den er litt morsom. // Hva bruker du munnen til når du spiser?
+V: Hva kan du gjøre på tegnspråk som er vanskelig når du snakker? | snakke med mat i munnen | fortelle vitser til venner | krangle // Det er slutten på teksten, og den er litt morsom. // Hva bruker du munnen til når du spiser?
 M: Trykk på setningen som retter på noe **mange tror**. | Ansiktet er like viktig. | *Det stemmer ikke. Norsk og amerikansk tegnspråk er forskjellige. | Du kan fortelle vitser, skrive dikt og krangle på tegnspråk. // Rett før står det «Mange tror at …». // Se etter en setning som sier imot.
 ## Ordene som reiste | 🧳 | 3
 Ord reiser. De følger med folk, varer og sanger over havet.
@@ -1043,9 +1043,9 @@ Men norske ord har også reist ut. Engelskmenn sier **ski**, **fjord** og **slal
 Når et ord kommer til Norge, blir det ofte skrevet på norsk. *Chauffeur* ble **sjåfør**, og *juice* kan du skrive **jus**. Da er det nesten umulig å se at det er født et annet sted.
 P: Hvor kommer ordene fra? | kiosk = tyrkisk | kajakk = grønlandsk | sauna = finsk | robot = tsjekkisk // Det står i den andre delen.
 V: Hvilke ord har reist **fra** Norge? | ski og fjord | sauna og kiosk | robot og anorakk // Engelsk har lånt dem fra norsk.
-V: Hvordan har **sjåfør** forandret seg? | Det er skrevet på norsk måte | Det betyr noe annet | Det er blitt lengre // På fransk skrives det *chauffeur*.
-V: Hvorfor låner vi ord? | Vi får nye ting som trenger navn | Norske ord er slitt | Det er en regel // Kom kajakken fra Grønland, kom ordet med på lasset. // Hva kom til Norge samtidig med ordet kajakk?
-V: Hva mener forfatteren med at et ord er «født et annet sted»? | at det kommer fra et annet språk | at det er feil | at bare babyer bruker det // Forfatteren snakker om ord som om de var mennesker. // Hvilket virkemiddel er det når ting får liv?
+V: Hvordan har **sjåfør** forandret seg? | Det er skrevet på norsk måte | Det betyr noe helt annet i dag | Det er blitt lengre // På fransk skrives det *chauffeur*.
+V: Hvorfor låner vi ord? | Vi får nye ting som trenger navn | Norske ord er utslitt og må kastes | Det er en regel // Kom kajakken fra Grønland, kom ordet med på lasset. // Hva kom til Norge samtidig med ordet kajakk?
+V: Hva mener forfatteren med at et ord er «født et annet sted»? | at det kommer fra et annet språk | at det er feil | at bare babyer bruker det når de prater // Forfatteren snakker om ord som om de var mennesker. // Hvilket virkemiddel er det når ting får liv?
 ## Bestemors ord | 👵 | 3.5
 Bestemor sier *fjernsyn*. Mamma sier *tv*. Jeg sier at jeg skal *se på noe*.
 
@@ -1060,7 +1060,7 @@ Jeg har begynt å samle på bestemors ord. I går sa jeg *spasere* i friminuttet
 Bestemor sa at det var **nice**.
 P: Hvem sier hva? | bestemor = fjernsyn | mamma = kult | jeg = nice // Tre generasjoner, tre måter å snakke på.
 V: Hva betyr *å spasere*? | å gå tur | å se på tv | å kjøre bil // Det står i teksten.
-V: Hva mener mamma med at ordene «bytter klær»? | Vi sier det samme med nye ord | Vi må vaske klærne | Ord blir skrevet på stoff // *Gildt*, *kult* og *nice* betyr det samme. // Hva har de tre ordene til felles?
+V: Hva mener mamma med at ordene «bytter klær»? | Vi sier det samme med nye ord | Vi må vaske klærne før vi snakker | Ord blir skrevet på stoff // *Gildt*, *kult* og *nice* betyr det samme. // Hva har de tre ordene til felles?
 V: Hvorfor er slutten morsom? | Bestemor bruker barnas ord | Bestemor sier noe på fransk | Klassen slutter å gå // Nå har de byttet ord! // Hvem pleide å si **nice**?
 V: Hva viser fortellingen om språk? | Det forandrer seg hele tida, og gamle ord kan få nytt liv | Det er likt for alle | Gamle ord er feil // Både nye og gamle ord kan være i bruk. // Hva skjedde med ordet *spasere*?
 ## Hvorfor snakker vi forskjellig? | 🗺️ | 4
@@ -1068,13 +1068,13 @@ Norge er et langt land med høye fjell. Før i tida var det vanskelig å reise. 
 
 Det finnes mange ord for «jeg»: *jeg, eg, e, æ, æg, i, je, jæ*. Det er ganske mye for ett lite land!
 
-I mange land må alle snakke likt på tv og i skolen. Slik er det ikke i Norge. Her leser folk nyhetene på dialekten sin, og statsråder snakker som de gjør hjemme.
+I mange land er det vanlig at alle snakker likt på tv og i skolen. Slik er det ikke i Norge. Her leser folk nyhetene på dialekten sin, og statsråder snakker som de gjør hjemme.
 
 I dag flytter vi mer og hører hverandre på nettet. Da blir noen dialekter likere. Men ingen er mer riktig enn andre. Dialekten din forteller litt om hvor du kommer fra, eller hvem du er glad i.
-V: Hvorfor ble det så mange dialekter i Norge? | Fjell og lange avstander skilte folk | Kongen bestemte det | Folk var uvenner // Folk møttes sjelden, og da utviklet hver plass sin egen måte.
-V: Hva er spesielt med Norge? | Folk bruker dialekten sin også på tv og i jobben | Alle snakker likt | Ingen forstår hverandre // Det står i den tredje delen.
-V: Hvorfor blir noen dialekter likere i dag? | Vi flytter mer og hører hverandre oftere | Fjellene er borte | Skolen forbyr dialekt // Når folk møtes, låner de ord av hverandre.
-V: Hvordan kan dialekten fortelle «hvem du er glad i»? | Vi snakker ofte som dem vi er mye sammen med | Man velger dialekt av en liste | Dialekten er skrevet ned av foreldre // Du lærer å snakke av familie og venner. // Hvem lærte du å snakke av?
+V: Hvorfor ble det så mange dialekter i Norge? | Fjell og lange avstander skilte folk | Kongen bestemte hvordan hver bygd skulle snakke | Folk var uvenner // Folk møttes sjelden, og da utviklet hver plass sin egen måte.
+V: Hva er spesielt med Norge? | Folk bruker dialekten sin også på tv og i jobben | Alle snakker likt når de er på jobb eller på tv | Ingen forstår hverandre // Det står i den tredje delen.
+V: Hvorfor blir noen dialekter likere i dag? | Vi flytter mer og hører hverandre oftere | Skolen forbyr dialekter i friminuttet og i timen | Fjellene er borte // Når folk møtes, låner de ord av hverandre.
+V: Hvordan kan dialekten fortelle «hvem du er glad i»? | Vi snakker ofte som dem vi er mye sammen med | Man velger dialekt av en lang liste når man begynner på skolen | Dialekten er skrevet ned av foreldre // Du lærer å snakke av familie og venner. // Hvem lærte du å snakke av?
 F: Hvilke ord betyr **jeg**? | æ | eg | je || dæ | kor // Se i den andre delen.
 ## Kan et språk dø? | 🕯️ | 5
 Det finnes rundt sju tusen språk i verden. Omtrent halvparten av dem kan bli borte før dette hundreåret er slutt.
@@ -1088,9 +1088,9 @@ Heldigvis kan det snu. På New Zealand begynte noen besteforeldre på 1980-talle
 Språk er som bål. De dør ikke av å bli brukt. De dør av at ingen legger på mer ved.
 V: Hvor mange språk finnes det omtrent? | sju tusen | sytti | sju hundre // Det står i den første setningen.
 R: Hvordan dør et språk? | Barna slutter å bruke det. | Bare de gamle kan det. | Én person er igjen. | Ingen snakker det. // Det skjer sakte, steg for steg.
-V: Hva blir borte **sammen med** språket? | sanger, vitser og navn på planter | menneskene | alle bøkene i verden // Forfatteren gir flere eksempler.
-V: Hva gjorde besteforeldrene på New Zealand som var så lurt? | De begynte med de minste barna | De skrev en lang ordbok | De forbød engelsk // Når barna kan språket, lever det videre. // Hvem må lære et språk for at det skal leve lenge?
-V: Hva betyr det å «legge på mer ved»? | å bruke språket og lære det bort | å tenne bål | å skrive et brev // Forfatteren sammenligner språk med bål. // Hva er «veden» når bålet er et språk?
+V: Hva blir borte **sammen med** språket? | sanger, vitser og navn på planter | alle menneskene som snakket det | alle bøkene i verden // Forfatteren gir flere eksempler.
+V: Hva gjorde besteforeldrene på New Zealand som var så lurt? | De begynte med de minste barna | De skrev en lang ordbok | De forbød barna å snakke engelsk // Når barna kan språket, lever det videre. // Hvem må lære et språk for at det skal leve lenge?
+V: Hva betyr det å «legge på mer ved»? | å bruke språket og lære det bort | å skrive et brev | å tenne bål når man møtes ute // Forfatteren sammenligner språk med bål. // Hva er «veden» når bålet er et språk?
 V: Hvilket spørsmål stiller forfatteren for å svare på det selv? | Hvorfor er det så ille? | Hvor bor du? | Hvem er eldst? // Et slikt spørsmål får leseren til å tenke før svaret kommer.
 `);
 const LAANORD4 = [["kajakk", "grønlandsk"], ["sauna", "finsk"], ["pizza", "italiensk"], ["taco", "spansk"], ["sushi", "japansk"], ["tsunami", "japansk"], ["robot", "tsjekkisk"], ["yoghurt", "tyrkisk"], ["karate", "japansk"], ["spagetti", "italiensk"], ["anorakk", "grønlandsk"], ["kiosk", "tyrkisk"]];
@@ -1135,7 +1135,7 @@ Du skal finne ut hva et blad handler om.|lese baksida og bla litt|0
 Du skal montere en hylle.|lese nøye, steg for steg|2
 Du skal finne hvem som vant kampen i går.|lete etter ett svar|1
 Du skal lære en replikk utenat.|lese nøye og ta notater|2
-Du skal velge en film av en lang liste.|lese baksida og bla litt|0`);
+Du skal velge ei bok til sommerferien.|lese baksida og bla litt|0`);
 const PROBL4 = linjer(`Du møter et ord du ikke kjenner: «Fjellet var **snaut**. Ikke et tre så langt vi så.»|Se om resten av setningen forklarer det|Slutt å lese|Hopp over hele sida
 Du har lest en hel side, men husker ingenting.|Les den om igjen, og stopp etter hvert avsnitt|Les fortere|Bla om og håp på det beste
 Teksten har en tabell.|Les overskriftene i tabellen først|Hopp over tabellen|Les bare det nederste tallet
@@ -1147,7 +1147,7 @@ Du har gjettet at boka handler om en katt, men så kommer det en rakett.|Lag en 
 Du mister tråden fordi noen bråker.|Gå tilbake til det siste du husker|Les videre som om ingenting har skjedd|Begynn på ei ny bok
 Du skal svare på et spørsmål om teksten.|Finn ord fra spørsmålet igjen i teksten|Skriv det første du tenker på|Svar det samme som sist`);
 // Avsnitt der noen få ord (i klammer) er nøkkelordene
-const NOKK4 = linjer(`Om [vinteren] ligger [pinnsvinet] i hi. Da er det veldig, veldig stille.
+const NOKK4 = linjer(`[Pinnsvinet] ligger i [hi]. Der er det veldig, veldig stille.
 En [vulkan] er et fjell som kan spy ut varm [lava].
 I [1814] fikk Norge sin egen [grunnlov].
 [Bier] lager [honning] av nektar fra blomster.
@@ -1187,7 +1187,7 @@ Kjøp i dag, og få **gratis** lisser!
 Bare 499 kr
 V: Hva vil den som har laget teksten? | selge sko | lære deg å løpe | gi bort sko // Det er en **reklame**.
 V: Hva får du gratis? | lisser | sko | løpetrening // «… få **gratis** lisser!»
-V: Blir man raskest i klassen av nye sko? | Nei, det er noe de sier for å selge | Ja, alltid | Ja, hvis de er røde // Hva om alle i klassen kjøper dem? Alle kan ikke være raskest! // Hva hvis **alle** kjøper dem?
+V: Blir man raskest i klassen av nye sko? | Nei, det er noe de sier for å selge | Ja, men bare hvis skoene er røde og nye | Ja, alltid // Hva om alle i klassen kjøper dem? Alle kan ikke være raskest! // Hva hvis **alle** kjøper dem?
 V: Hvorfor står det «Kjøp i dag»? | De vil at du skal bestemme deg fort | Butikken er bare åpen i dag | Skoene blir dårlige i morgen // Når det haster, tenker vi ikke så godt. // Hva rekker du ikke når du må skynde deg?
 ## Pålegget Søtsmør | 🍞 | 2
 **SØTSMØR: starten på en super dag!**
@@ -1201,9 +1201,9 @@ Gi barna det beste. Gi dem Søtsmør.
 ★ *Vi spurte fem barn. 60 % sukker.*
 V: Hva er Søtsmør? | et pålegg | en drikk | et såpemerke // Det står i overskriften.
 V: Hvor mange barn ble spurt? | fem | tusen | alle // Det står med liten skrift nederst. // Følg stjerna nedover.
-V: Hvorfor er noe av teksten liten og nederst? | De vil helst at du ikke skal legge merke til det | Det var ikke plass | Det er det morsomste // Der står det at det er mye sukker, og at de bare spurte fem. // Er det noe der som ikke høres så bra ut?
+V: Hvorfor er noe av teksten liten og nederst? | De vil helst at du ikke skal legge merke til det | Det var ikke plass, for bildet av varen ble så stort | Det er det morsomste // Der står det at det er mye sukker, og at de bare spurte fem. // Er det noe der som ikke høres så bra ut?
 V: Hvem er det «Gi barna det beste» er skrevet til? | foreldre | barn | nøtter // Reklamen vil at foreldre skal tenke at gode foreldre kjøper dette. // Hvem er det som gir barna mat?
-V: Hva vil du ha om morgenen, ifølge reklamen? | en super dag | mer sukker | fem barn // De selger en **følelse**, ikke bare et pålegg. // Hva lover overskriften?
+V: Hva får du hvis du spiser Søtsmør, ifølge reklamen? | en super dag | rene tenner | fem venner // De selger en **følelse**, ikke bare et pålegg. // Hva lover overskriften?
 S: Hva lokker, og hva er opplysninger? | lokker: super dag; det beste | opplysninger: 60 % sukker; vi spurte fem barn // Opplysninger kan sjekkes. // Hva kan du måle eller telle?
 ## Glittersåpa Prinsesse eller Pirat? | 🧴 | 2.5
 **Til JENTER: Prinsessesåpe.** Rosa. Lukter jordbær. 49 kr.
@@ -1214,7 +1214,7 @@ S: Hva lokker, og hva er opplysninger? | lokker: super dag; det beste | opplysni
 V: Hva er forskjellen på de to såpene? | farge, lukt og pris | den ene vasker bedre | den ene er til hår // Innholdet er ellers likt. // Sammenlign det som står nederst.
 V: Hvem har bestemt at jordbær er for jenter? | de som lager reklamen | alle jenter | legene // Alle kan like jordbær, og alle kan like hav! // Finnes det en regel for hvem som får lukte jordbær?
 V: Hvilken såpe er dyrest? | prinsessesåpa | piratsåpa | de koster det samme // 49 kr er mer enn 39 kr.
-V: Hva tjener firmaet på å lage to utgaver? | Familier kan ende med å kjøpe begge | De sparer farge | De slipper å lage reklame // Én såpe hadde holdt til alle. // Hva gjør en familie med en gutt og ei jente?
+V: Hva tjener firmaet på å lage to utgaver? | Familier kan ende med å kjøpe begge | De sparer farge når de lager to slag | De slipper å lage reklame // Én såpe hadde holdt til alle. // Hva gjør en familie med en gutt og ei jente?
 V: Hva er lurt å se på når du skal velge? | innholdet og prisen | fargen på flaska | hvem det står på forsida // Da ser du at de er nesten helt like.
 ## Meld deg inn i Superklubben! | 🎁 | 3
 **GRATIS gave til alle nye medlemmer!**
@@ -1226,8 +1226,8 @@ Alle vennene dine er med alt!
 *Medlemskap koster 0 kr den første måneden og 199 kr hver måned etter det.*
 V: Hvor mye koster det etter den første måneden? | 199 kr i måneden | ingenting | 0 kr i året // Det står med liten skrift.
 V: Hva er det du egentlig betaler med for gaven? | opplysninger om deg selv, og senere penger | ingenting | en gave tilbake // Navn, adresse og bursdag er verdt mye for dem som vil selge deg noe. // Hva må du skrive inn?
-V: Kan de vite at «alle vennene dine er med alt»? | Nei, de vet ikke hvem vennene dine er | Ja, de har spurt dem | Ja, det står jo der // Det er et triks: Ingen vil være utenfor. // Hvordan skulle de ha funnet ut det?
-V: Hva bør du gjøre? | snakke med en voksen før du skriver inn noe | skrive inn alt med en gang | bruke adressen til naboen // Du skal aldri gi fra deg opplysninger på nettet uten å spørre. // Hvem bør vite om det?
+V: Kan de vite at «alle vennene dine er med alt»? | Nei, de vet ikke hvem vennene dine er | Ja, de har spurt hver eneste venn | Ja, det står jo der // Det er et triks: Ingen vil være utenfor. // Hvordan skulle de ha funnet ut det?
+V: Hva bør du gjøre? | snakke med en voksen før du skriver inn noe | skrive inn alt fort, før tida går ut | bruke adressen til naboen // Du skal aldri gi fra deg opplysninger på nettet uten å spørre. // Hvem bør vite om det?
 M: Trykk på setningen som gjør at gaven **ikke** er gratis likevel. | Bare skriv inn navn og adresse. | Alle vennene dine er med alt! | *Medlemskap koster 0 kr den første måneden og 199 kr hver måned etter det. // Etter en måned blir det dyrt.
 ## En video fra Leo | 📱 | 3.5
 *«Heisann, folkens! I dag skal jeg vise dere rommet mitt. Se på denne lampa, da! Den har 16 farger, og jeg sover SÅ mye bedre. Jeg elsker den. Lenke under videoen! Husk koden LEO10, så får dere 10 %. Og så skal vi se på hamsteren min …»*
@@ -1236,7 +1236,7 @@ M: Trykk på setningen som gjør at gaven **ikke** er gratis likevel. | Bare skr
 V: Hva handler videoen om, tror du først? | rommet til Leo | lamper i verden | søvn // Han sier at han skal vise rommet sitt.
 V: Hva er det **egentlig**? | reklame | en nyhet | et eventyr // Det står nederst, med små bokstaver. // Hvem har betalt for videoen?
 V: Hvorfor får Leo en egen kode? | Lampeland kan se hvor mange han får til å kjøpe | Han er glad i tall | Koden skrur på lampa // Ofte får han penger for hver lampe som blir solgt. // Hva kan firmaet telle når noen bruker koden?
-V: Hvorfor virker slik reklame så godt? | Det føles som et råd fra en venn | Lampa er best i verden | Hamsteren er søt // Vi stoler mer på folk vi synes vi kjenner. // Hvordan snakker Leo til dem som ser på?
+V: Hvorfor virker slik reklame så godt? | Det føles som et råd fra en venn | Lampa er den beste i hele verden | Hamsteren er søt // Vi stoler mer på folk vi synes vi kjenner. // Hvordan snakker Leo til dem som ser på?
 V: Hva **må** stå på en slik video? | at det er reklame | hva hamsteren heter | hvor Leo bor // Reglene i Norge sier at reklame skal være tydelig merket.
 ## Plakaten på bussen | 🚌 | 4
 **Hva skal du gjøre med de to timene?**
@@ -1247,8 +1247,8 @@ Se ut av vinduet. Snakk med den ved siden av deg. Tell røde hus.
 
 *Hilsen Folkehelsegruppa. Vi selger ingenting.*
 V: Hva vil denne plakaten? | få deg til å legge bort skjermen litt | selge deg et vindu | få deg til å gå av bussen // Den foreslår ting å gjøre i stedet.
-V: Hvordan er den **ulik** vanlig reklame? | De tjener ikke penger på det | Den har tekst | Den henger på en buss // «Vi selger ingenting.» Dette kalles ofte **opplysning** eller en kampanje. // Les den siste linja.
-V: Hvordan er den **lik** vanlig reklame? | Den prøver å få deg til å gjøre noe | Den har en pris | Den gir deg en rabattkode // Den bruker spørsmål og korte setninger for å fange deg. // Hva har all reklame til felles?
+V: Hvordan er den **ulik** vanlig reklame? | De tjener ikke penger på det | Den har både tekst og bilde på seg | Den henger på en buss // «Vi selger ingenting.» Dette kalles ofte **opplysning** eller en kampanje. // Les den siste linja.
+V: Hvordan er den **lik** vanlig reklame? | Den prøver å få deg til å gjøre noe | Den gir deg en rabattkode til butikken | Den har en pris // Den bruker spørsmål og korte setninger for å fange deg. // Hva har all reklame til felles?
 V: Hvorfor begynner den med et spørsmål? | Da begynner du å tenke | De vet ikke svaret | Alle plakater må ha spørsmål // Hodet ditt prøver å svare med en gang. // Hva skjedde i hodet ditt da du leste det?
 F: Hvilke råd gir plakaten? | Tell røde hus | Snakk med noen || Kjøp en ny skjerm | Sov på bussen // Se i den tredje delen.
 ## Vannflaska Fjell | 🏔️ | 4.5
@@ -1261,7 +1261,7 @@ Et glass Fjell er som å stå på toppen og puste inn morgenen.
 💧 100 % vann
 
 *29 kr. Tappet på fabrikken i Lillevik fra kommunens vannledning.*
-V: Hvor kommer vannet egentlig fra? | den samme ledningen som vannet i springen | toppen av et fjell | en dyp dal // «… fra kommunens vannledning.» // Les det med liten skrift.
+V: Hvor kommer vannet egentlig fra? | den samme ledningen som vannet i springen | en kilde på toppen av et høyt fjell | en dyp dal // «… fra kommunens vannledning.» // Les det med liten skrift.
 V: Hva er rart med å skryte av «0 kalorier»? | Alt vann har 0 kalorier | Vann har mange kalorier | Kalorier er farlig // De får det vanlige til å høres spesielt ut. // Hvor mange kalorier er det i vann fra springen?
 V: Hva er det reklamen **egentlig** selger? | en følelse av natur | et fjell | noe du ikke har hjemme // Fjell, morgen og hjerte. Men i flaska er det vanlig vann. // Hvilke ord får deg til å føle noe?
 V: Hva kan du drikke i stedet, nesten gratis? | vann fra springen | saft | melk // Vannet i springen i Norge er godt og trygt de aller fleste steder.
@@ -1286,7 +1286,7 @@ Den nye, forbedrede utgaven!|Nytt høres bedre ut
 Fotballstjernen bruker den hver dag!|Vi vil ligne på dem vi ser opp til
 Få en gave når du kjøper to!|Vi blir glade for noe ekstra
 Smaken av bestemors kjøkken.|Gode minner`);
-const RORD4 = linjer(`Prøv den [deilige] nye isen i dag!|deilige
+const RORD4 = linjer(`Prøv den [deilige] isen med jordbær.|deilige
 Kjøp den [fantastiske] sekken med tre rom.|fantastiske
 Verdens [beste] pølse koster 30 kroner.|beste
 Den [magiske] kosten er 120 centimeter lang.|magiske
@@ -1320,7 +1320,7 @@ const KTING4 = [["🏫", "skolen"], ["⛪", "kirka"], ["🏥", "sykehuset"], ["�
 const under4 = (t, ...l) => `<div style="width:100%;display:grid;gap:10px;justify-items:center"><div style="font-weight:800;font-size:18px;text-align:center">${T(t)}</div>${l.map(x => `<div style="width:100%;display:grid;justify-items:center">${x}</div>`).join("")}</div>`;
 const kart4 = (p, { vei } = {}) => { const S = 58, X = 34, Y = 30; let ut = ""; for (let i = 0; i < 4; i++) { ut += F.tx(X + i * S + S / 2, 20, "ABCD"[i], { s: 17 }) + F.tx(16, Y + i * S + S / 2 + 6, i + 1, { s: 17 }); for (let j = 0; j < 4; j++) ut += `<rect x="${X + j * S}" y="${Y + i * S}" width="${S}" height="${S}" fill="var(--felt)" stroke="${FARGE.ink}" stroke-width="1.5"/>`; } p.forEach(([e, k, l], i) => { ut += A.inn(`<text x="${X + k * S + S / 2}" y="${Y + l * S + 41}" font-size="34" text-anchor="middle">${e}</text>`, .1 + i * .08); }); const kx = X + 4 * S + 34; ut += F.linje(kx, 118, kx, 62, { b: 3, pil: true }) + F.tx(kx, 50, "N", { s: 18, f: "rod" }); return F.svg(kx + 24, Y + 4 * S + 6, ut, { maks: 360, alt: "Kart med ruter: " + p.map(([e, k, l]) => e + " i " + "ABCD"[k] + (l + 1)).join(", ") }); };
 const DIA4 = [["Hvordan kommer 4B til skolen?", "elever", ["går", "sykler", "buss", "bil"], "elever"], ["Hva liker 4A best?", "stemmer", ["fotball", "dans", "svømming", "sjakk"], "stemmer"], ["Bøker lånt på biblioteket", "bøker", ["mandag", "tirsdag", "onsdag", "torsdag"], "bøker"], ["Dager med regn", "dager", ["mars", "april", "mai", "juni"], "dager"], ["Fugler ved foringsbrettet", "fugler", ["meis", "spurv", "trost", "skjære"], "fugler"], ["Vafler solgt på basaren", "vafler", ["1. trinn", "2. trinn", "3. trinn", "4. trinn"], "vafler"]];
-const TID4 = [["Livet til oldemor Borghild", [["1932", "Hun blir født på ei øy."], ["1940", "Hun begynner på skolen."], ["1951", "Hun flytter til byen."], ["1956", "Hun får det første barnet."], ["1999", "Hun lærer å bruke datamaskin."]]], ["Historien til skolen vår", [["1905", "Skolen åpner med ett klasserom."], ["1923", "Det kommer strøm."], ["1958", "Gymsalen blir bygd."], ["1987", "Skolen brenner og blir bygd opp igjen."], ["2015", "Alle får nye pulter."]]], ["Fotballaget Fjellkameratene", [["1948", "Laget blir startet av to brødre."], ["1961", "De får gressbane."], ["1979", "Jentelaget starter."], ["1994", "De vinner sin første pokal."], ["2020", "De får ny tribune."]]], ["Butikken på hjørnet", [["1919", "Butikken åpner."], ["1947", "De får kjøleskap."], ["1970", "Kundene tar varene selv."], ["1996", "De begynner å selge pizza."], ["2018", "De tar bort kassa."]]]];
+const TID4 = [["Livet til oldemor Borghild", [["1932", "Hun blir født på ei øy."], ["1939", "Hun begynner på skolen."], ["1951", "Hun flytter til byen."], ["1956", "Hun får det første barnet."], ["1999", "Hun lærer å bruke datamaskin."]]], ["Historien til skolen vår", [["1905", "Skolen åpner med ett klasserom."], ["1923", "Det kommer strøm."], ["1958", "Gymsalen blir bygd."], ["1987", "Skolen brenner og blir bygd opp igjen."], ["2015", "Alle får nye pulter."]]], ["Fotballaget Fjellkameratene", [["1948", "Laget blir startet av to brødre."], ["1961", "De får gressbane."], ["1979", "Jentelaget starter."], ["1994", "De vinner sin første pokal."], ["2020", "De får ny tribune."]]], ["Butikken på hjørnet", [["1919", "Butikken åpner."], ["1947", "De får kjøleskap."], ["1970", "Kundene tar varene selv."], ["1996", "De begynner å selge pizza."], ["2018", "De tar bort kassa."]]]];
 const tid4 = l => { const w = 74; return F.svg(l.length * w + 20, 76, A.voks(`<rect x="12" y="34" width="${l.length * w - 4}" height="6" rx="3" fill="${FARGE.ink}"/>`, "hoyre", .1, .8) + l.map((x, i) => A.inn(`<circle cx="${12 + i * w + w / 2}" cy="37" r="11" fill="${fv(["rod", "bla", "gronn", "oransje", "lilla"][i % 5])}" stroke="${FARGE.ink}" stroke-width="2.5"/>` + F.tx(12 + i * w + w / 2, 68, x[0], { s: 17 }), .3 + i * .15)).join(""), { maks: 460 }); };
 ferdighet({
   id: "l4-diagram", fag: "lesing", trinn: 4, kap: "Fakta og nyheter", navn: "Kart, diagram og tidslinje", ikon: "🗺️", om: "Noen tekster har nesten ingen ord. Lær å lese dem likevel.",
@@ -1358,7 +1358,7 @@ ferdighet({
 });
 
 /* ---------- Ord med ulik styrke ---------- */
-const SKALA4 = ["iskald|kald|kjølig|lunken|varm|glohet", "bitte liten|liten|middels|stor|enorm", "hvisket|snakket|ropte|brølte", "krøp|gikk|løp|raste", "misfornøyd|sur|sint|rasende", "aldri|sjelden|av og til|ofte|alltid", "grusom|dårlig|grei|god|fantastisk", "småsulten|sulten|skrubbsulten", "småregn|regn|styrtregn", "fnise|le|skrike av latter", "ingen|noen få|mange|alle", "lyserød|rød|mørkerød", "bris|vind|storm|orkan", "bekymret|redd|livredd"].map(deler);
+const SKALA4 = ["iskald|kald|kjølig|lunken|varm|glohet", "bitte liten|liten|middels|stor|enorm", "hvisket|snakket|ropte|brølte", "krøp|gikk|løp|raste", "misfornøyd|sur|sint|rasende", "aldri|sjelden|av og til|ofte|alltid", "grusom|dårlig|grei|god|fantastisk", "småsulten|sulten|skrubbsulten", "småregn|regn|styrtregn", "fnise|le|skrike av latter", "ingen|noen få|mange|alle", "lyserød|rød|mørkerød", "bris|kuling|storm|orkan", "bekymret|redd|livredd"].map(deler);
 // Ord for å gå, si, se: hva slags bilde får du?
 const BILDE4 = linjer(`Tyven ___ langs veggen.|snek seg|marsjerte|danset
 Soldatene ___ i takt.|marsjerte|ruslet|snek seg
@@ -1400,7 +1400,7 @@ ferdighet({
     if (k === 1) { const x = r.av(vindu(BILDE4, n, .75)); return { type: "valg", sp: "Hvilket ord gir det beste bildet her?", fig: storT(x[0].replace("___", "_____"), 24), svar: x[1], feil: [x[2], x[3]], hint: "Lag en film i hodet. Hvordan beveger de seg, eller hvordan høres det ut?", losning: x[0].replace("___", `**${x[1]}**`) }; }
     if (k === 2) { const g = r.trekk(SOM4, 2), t = g.flatMap((x, i) => r.trekk(x[1], n < 2 ? 2 : 3).map(y => [y, i])); return { type: "sorter", sp: "Hvilket ord betyr de nesten det samme som?", kurver: g.map(x => x[0]), ting: r.bland(t), hint: "Prøv ordet i en setning: «Jeg er så ___.»", losning: g.map((x, i) => `**${x[0]}**: ${t.filter(y => y[1] === i).map(y => y[0]).join(", ")}`).join("\n") }; }
     if (k === 3) { const l = r.trekk(TONE4, 3); if (r.sjanse(.5)) return { type: "sorter", sp: "Er ordet mest ment som ros eller som kritikk?", kurver: ["ros", "kritikk"], ting: r.bland(l.flatMap(x => [[x[0], 0], [x[1], 1]])), hint: "Ville du blitt glad hvis noen sa det om deg?", losning: l.map(x => `**${x[0]}** er pent sagt. **${stor1(x[1])}** er nesten det samme, men sagt stygt.`).join("\n") }; return { type: "par", sp: "Finn ordene som betyr nesten det samme. Til venstre er det sagt snilt, til høyre strengt.", par: l.map(x => x.slice()), hint: "Hvordan ville en som ikke likte personen, sagt det?", losning: l.map(x => `${x[0]} – ${x[1]}`).join("\n") }; }
-    const s = r.av(SKALA4.filter(x => x.length > 3)), i = r.hel(1, s.length - 2); return { type: "valg", sp: `Hvilket ord ligger **mellom** «${s[i - 1]}» og «${s[i + 1]}»?`, svar: s[i], feil: s.filter((_, q) => Math.abs(q - i) > 1).concat(["purpur", "nesten"]).slice(0, 2), hint: "Se for deg en stige med alle ordene på.", losning: `${s.join(" → ")}` };
+    const s = r.av(SKALA4.filter(x => x.length > 3)), i = r.hel(1, s.length - 2); return { type: "valg", sp: `Hvilket ord ligger **mellom** «${s[i - 1]}» og «${s[i + 1]}»?`, svar: s[i], feil: r.trekk(s.filter((_, q) => Math.abs(q - i) > 1), 2), hint: "Se for deg en stige med alle ordene på.", losning: `${s.join(" → ")}` };
   }
 });
 }

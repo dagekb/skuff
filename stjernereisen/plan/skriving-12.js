@@ -7,6 +7,7 @@ plan("skriving", 12, {
     "Skrive en litterær artikkel med tese, belegg og tolkning",
     "Sammenligne en eldre og en nyere tekst",
     "Sette en tekst inn i tida den ble skrevet i",
+    "Prøve sagastil, eventyrstil, folkevisestil og romantisk stil selv",
     "Skille mellom å gjøre rede for noe og å drøfte det",
     "Bruke sitater som en del av dine egne setninger",
     "Gjøre rede for den retoriske situasjonen i en sakprosatekst",

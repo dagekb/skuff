@@ -17,7 +17,7 @@ plan("lesing", 5, {
     "Forstå noen dialekter og vite at alle er like gode",
     "Si samiske navn riktigere og kjenne noen samiske ord"
   ],
-  ikke: [["Lese svenske og danske tekster", 6], ["Skille fakta fra meninger og oppdage ladede ord", 6], ["Lese lengre fortellinger og gamle myter", 6], ["Vurdere om en kilde er til å stole på", 7], ["Finne argumenter og se hvordan reklame virker", 7], ["Tolke noveller og symboler", 8]],
+  ikke: [["Lese svenske og danske tekster", 6], ["Oppdage ladede ord og overskrifter som lokker", 6], ["Lese lengre fortellinger og gamle myter", 6], ["Vurdere om en kilde er til å stole på", 7], ["Finne argumenter og se hvordan reklame virker", 7], ["Lese lengre noveller og tolke metaforer", 7], ["Forklare hva symboler betyr", 8]],
   uten: {},
   kap: [
     { navn: "Lesestrategier", om: "Triks som gjør det lettere å lese, forstå og huske.", ferd: { "l5-strategier": "KM14185", "l5-lesemaate": "KM14185", "l5-nyeord": "KM14185", "l5-orddeler": "KM14185 KM14177", "l5-nokkelord": "KM14185", "l5-finnfram": "KM14173 KM14185" } },

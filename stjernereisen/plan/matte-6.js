@@ -21,10 +21,11 @@ plan("matte", 6, {
   ikke: [
     ["Regne pluss og minus med tall under null", 7],
     ["Regne med prosent på flere måter, og bytte raskt mellom brøk, desimaltall og prosent", 7],
+    ["Regne ut hvor mange prosent noe har økt eller minket", 7],
     ["Finne arealet av en sirkel", 7],
     ["Regne med vinkler der linjer krysser hverandre, og bevise hvorfor vinkelsummen er 180°", 7],
-    ["Skrive og forenkle uttrykk med bokstaver", 8],
-    ["Løse likninger med parenteser og med den ukjente på begge sider", 8],
+    ["Trekke sammen uttrykk med bokstaver", 7],
+    ["Løse likninger med brøk og parenteser", 8],
     ["Finne formlikhet, og bruke Pytagoras", 9],
     ["Volum og overflate av pyramide, kjegle og kule", 9]
   ],

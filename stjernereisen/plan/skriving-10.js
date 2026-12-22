@@ -19,7 +19,7 @@ plan("skriving", 10, {
     "Planlegge og bruke tida godt på en skriftlig eksamen"
   ],
   ikke: [
-    ["Skrive retoriske analyser av den retoriske situasjonen", 11],
+    ["Skrive retoriske analyser", 11],
     ["Skrive om språket i en tekst med fagord fra grammatikken", 11],
     ["Skrive litterære artikler der du sammenligner tekster", 12],
     ["Forklare hvordan norrønt ble til norsk", 12],

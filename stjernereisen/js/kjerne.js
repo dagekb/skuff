@@ -113,7 +113,7 @@ function tallord(n) {
 const escT = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const FARGER = { rod: "var(--rod)", bla: "var(--bla)", gronn: "var(--gronn)", oransje: "var(--oransje)", lilla: "var(--lilla)", rosa: "var(--rosa)", turkis: "var(--turkis)", graa: "var(--svak)" };
 // Tall og enhet, og korte regnestykker, skal ikke brytes over to linjer: «6 m», «10 − 8».
-const holdSammen = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(^|[\s«(*])-(?=[a-zæøå])/g, "$1-\u2060").replace(/(^|[\s«(*])([a-zæøå])-(?=[a-zæøå]{1,3}(?![a-zæøå]))/g, "$1$2-\u2060").replace(/\d[\d,]*(?: [+−·:×] \d[\d,]*)+/g, m => m.length < 15 ? m.replace(/ /g, "\u00a0") : m).replace(/= (?=[−\d])/g, "=\u00a0")
+const holdSammen = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(^|[\s«(*])-(?=[a-zæøå])/g, "$1-\u2060").replace(/(^|[\s«(*])([a-zæøå])-(?=[a-zæøå]{1,3}(?![a-zæøå]))/g, "$1$2-\u2060").replace(/(?:\d[\d,]*|__+)(?: [+−·:×] (?:\d[\d,]*|__+))+(?: = (?:−?\d[\d,]*|__+))?/g, m => m.length < 17 ? m.replace(/ /g, "\u00a0") : m.replace(/ ([+−·:×]) /g, " $1\u00a0")).replace(/= (?=[−\d])/g, "=\u00a0")
   .replace(/(\d) (?=(?:mm|cm|dm|m|km|mil|mg|g|hg|kg|tonn|ml|cl|dl|l|liter|kr|kroner|min|timer|%|°C?|km\/t|m\/s|W|kW|kWh|MB|GB|Mbit)(?:[²³]|(?![a-zæøåA-ZÆØÅ])))/g, "$1\u00a0");
 function T(s) {
   if (s === undefined || s === null) return "";
@@ -151,9 +151,9 @@ const brokTale = (t, n) => { const d = DELNAVN[n]; return !d || !/^\d{1,3}$/.tes
 function tale(s) {
   const retning = /[↑↓←]/.test(s) && !/\$/.test(s);
   return String(s == null ? "" : s).replace(/\\\*/g, " ganger ").replace(/\\\$/g, " ").replace(/\$([^$]+)\$/g, (m, t) => " " + taleFormel(t) + " ").replace(/\{[a-z]+:([^{}]*)\}/g, "$1").replace(/\*+/g, "")
-    .replace(/<[^>]*>/g, " ").replace(/_{2,}/g, " tom plass ").replace(/−/g, " minus ")
-    .replace(/(^|[^\d/,.])(\d{1,3})\/(\d{1,4})(?![\d/])/g, (m, f, t, n) => f + (brokTale(t, n) || t + " delt på " + n)).replace(/[↑↓←→]/g, p => retning ? { "↑": " opp, ", "↓": " ned, ", "←": " til venstre, ", "→": " til høyre, " }[p] : " … ").replace(/(\d)\s*·\s*(\d)/g, "$1 ganger $2").replace(/(\d)\s*\+\s*(\d)/g, "$1 pluss $2")
-    .replace(/(\d)\s:\s(\d)/g, "$1 delt på $2").replace(/=/g, " er lik ").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").replace(/\s+/g, " ").trim();
+    .replace(/([\d_)]) < (?=[\d_(])/g, "$1 er mindre enn ").replace(/([\d_)]) > (?=[\d_(])/g, "$1 er større enn ").replace(/<[^>]*>/g, " ").replace(/_{2,}/g, " tom plass ").replace(/−/g, " minus ")
+    .replace(/(^|[^\d/,.])(\d{1,3})\/(\d{1,4})(?![\d/])/g, (m, f, t, n) => f + (brokTale(t, n) || t + " delt på " + n)).replace(/[↑↓←→]/g, p => retning ? { "↑": " opp, ", "↓": " ned, ", "←": " til venstre, ", "→": " til høyre, " }[p] : " … ").replace(/(\d|tom plass|\))\s*·\s*(?=\d|tom plass|\()/g, "$1 ganger ").replace(/(\d|tom plass|\))\s*\+\s*(?=\d|tom plass|\()/g, "$1 pluss ")
+    .replace(/(\d|tom plass|\))\s+:\s+(?=\d|tom plass|\()/g, "$1 delt på ").replace(/=/g, " er lik ").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").replace(/\s+/g, " ").trim();
 }
 
 // Deler teksten i norske og engelske biter, så hver bit kan leses med riktig stemme: «{en:cat} betyr katt» -> [{t: "cat", en: true}, {t: "betyr katt"}]

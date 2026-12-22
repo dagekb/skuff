@@ -1,12 +1,13 @@
 /* Prøver alle oppgavene i Stjernereisen uten nettleser.
      node stjernereisen/test.js                  alle filene i fag/
-     node stjernereisen/test.js matte-5         bare én fil
+     node stjernereisen/test.js matte-5 matte-5b  bare disse filene
      node stjernereisen/test.js matte-2 --vis m2-hopp   skriver ut eksempler på oppgaver
    For hver ferdighet lages mange oppgaver på hvert nivå (1–5), og hver av dem sjekkes med sjekkOppgave() i js/typer.js. */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 for (const f of ["kjerne", "figurer", "tegninger", "typer"]) vm.runInThisContext(fs.readFileSync(path.join(__dirname, "js", f + ".js"), "utf8"), { filename: f + ".js" });
-const arg = process.argv.slice(2), vis = arg.includes("--vis") ? arg[arg.indexOf("--vis") + 1] : null, bare = arg.find((a, i) => !a.startsWith("--") && arg[i - 1] !== "--vis"), PR = 40;
-const filer = fs.readdirSync(path.join(__dirname, "fag")).filter(f => f.endsWith(".js") && (!bare || f === bare || f === bare + ".js"));
+const arg = process.argv.slice(2), vis = arg.includes("--vis") ? arg[arg.indexOf("--vis") + 1] : null, bare = arg.filter((a, i) => !a.startsWith("--") && arg[i - 1] !== "--vis").map(a => a.replace(/\.js$/, "")), PR = 40;
+const filer = fs.readdirSync(path.join(__dirname, "fag")).filter(f => f.endsWith(".js") && (!bare.length || bare.includes(f.slice(0, -3))));
+if (!filer.length) { console.log("Fant ingen fil i fag/ med det navnet: " + bare.join(", ")); process.exit(1); }
 let feil = 0, antall = 0; const meld = (id, m) => { feil++; if (feil <= 80) console.log(`✗ ${id}: ${m}`); };
 // Vanlig tekst inne i en formel (F.steg eller $…$) blir uleselig: bruk \\text{…}. Fargevariabler må finnes i stilfilene, ellers blir feltet svart
 const formler = new Map(), mt0 = MT; globalThis.MT = (q, b) => { const r = String(q).replace(/\\(text|farge|mathbb)\s*\{[^{}]*\}/g, " ").replace(/\\[a-zA-Z]+/g, " "), o = r.match(/[a-zæøå]{4,}/i); if (o && !/^[A-ZÆØÅ]+$/.test(o[0]) && !(o[0].length < 5 && /[A-Z]/.test(o[0]))) formler.set(q, o[0]); return mt0(q, b); };
@@ -29,7 +30,7 @@ for (const fil of filer) {
     for (let n = 1; n <= 5; n++) for (let i = 0; i < PR; i++) {
       const fro = n * 1000 + i; let o; antall++;
       try { o = f.oppgave(n, tilfeldig(fro)); } catch (e) { meld(f.id, `nivå ${n}, frø ${fro}: ${e.message}`); break; }
-      const l = sjekkOppgave(o); for (const q of [o, ...(o.deler || [])]) { if (q.fig !== undefined && q.fig !== null && q.fig !== false && typeof q.fig !== "string") l.push("fig er ikke en ferdig figur"); const g = ukjentFarge(q.fig) || [].concat(q.losning || []).map(x => ukjentFarge(x && x.f)).find(Boolean); if (g) l.push(`fargen «${g}» finnes ikke`); } for (const q of Array.isArray(o.deler) ? o.deler : [o]) if (q.type === "fri" && q.min) { const antall = (String(q.eksempel).match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length; if (antall < q.min) l.push(`eksempelet har ${antall} ord, men eleven må skrive minst ${q.min}`); }
+      const l = sjekkOppgave(o); for (const q of [o, ...(Array.isArray(o.deler) ? o.deler : [])]) { if (q.fig !== undefined && q.fig !== null && q.fig !== false && typeof q.fig !== "string") l.push("fig er ikke en ferdig figur"); const g = ukjentFarge(q.fig) || [].concat(q.losning || []).map(x => ukjentFarge(x && x.f)).find(Boolean); if (g) l.push(`fargen «${g}» finnes ikke`); } for (const q of Array.isArray(o.deler) ? o.deler : [o]) if (q.type === "fri" && q.min) { const antall = (String(q.eksempel).match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length; if (antall < q.min) l.push(`eksempelet har ${antall} ord, men eleven må skrive minst ${q.min}`); }
       if (l.length) { meld(f.id, `nivå ${n}, frø ${fro}: ${l.slice(0, 3).join("; ")}`); break; }
       (Array.isArray(o.deler) ? o.deler : [o]).forEach(d => typer.add(d.type)); unike.add(JSON.stringify([o.sp, o.svar, o.tekst, o.fig, o.par, o.ord, o.biter, o.ting, o.riktige, o.passasje && (typeof o.passasje.tekst === "string" ? o.passasje.tekst : o.passasje.tittel)]));
     }

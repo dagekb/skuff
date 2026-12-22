@@ -5,7 +5,7 @@ const STR = "#1d1a2f", tx = F.tx, r1 = x => Math.round(x * 10) / 10, stor = s =>
 // Bytter beskrivelsen av en figur, så den ikke røper svaret for den som bruker skjermleser
 const medAlt = (s, t) => s.replace(/aria-label="[^"]*"/, `aria-label="${t}"`);
 const emo = (e, x, y, s = 40) => `<text x="${r1(x)}" y="${r1(y + s * .36)}" font-size="${r1(s)}" text-anchor="middle">${e}</text>`;
-const rute = (x, y, b, h, f, { rx = 8, w = 3, st = "" } = {}) => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(b)}" height="${r1(h)}" rx="${rx}" fill="${FARGE[f] || f}" stroke="${STR}" stroke-width="${w}" ${st}/>`;
+const rute = (x, y, b, h, f, { rx = 8, w = 3, st = "" } = {}) => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(b)}" height="${r1(h)}" rx="${rx}" fill="${FARGE[f] || f}" stroke="${f === "var(--kort)" ? FARGE.ink : STR}" stroke-width="${w}" ${st}/>`;
 const prikk = (x, y, r, f = "rod") => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${FARGE[f] || f}" stroke="${STR}" stroke-width="2.5"/>`;
 const rekke = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i), telle = (a, b) => rekke(b === undefined ? 1 : a, b === undefined ? a : b).join(", ");
 const NAVN = ["Amir", "Nora", "Leila", "Jonas", "Sofia", "Emeka", "Mei", "Oskar", "Fatima", "Ravdna", "Elias", "Zofia", "Samir", "Ingrid", "Tuan", "Lea", "Yusuf", "Maja", "Aksel", "Priya", "Noor", "Mikkel", "Ánte", "Hanna"];

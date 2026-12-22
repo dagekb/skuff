@@ -1018,7 +1018,7 @@ ferd({ id: "e10-kilder", kap: "Skrive", navn: "Using sources in a text", ikon: "
 const FORM10 = ombank(`I saw your ad for the job. | I am writing in response to your advertisement for the position. | I'm writing because of that ad of yours. | I saw your ad, and I want that job so much that I can't sleep! || <In response to> og <position> er vanlige i søknader.
 I'm good with people. | I have strong communication skills. | I'm super good with people. | People like me a lot. || Søknader bruker ofte <skills>.
 I've worked in a shop before. | I have previous experience of working in a shop. = I have previous experience of shop work. | I've been in a lot of shops, so I know how it works. | I did some shop stuff. || <Previous experience> = tidligere erfaring.
-I can start on 1 July. | I am available from 1 July. | I'm free from 1 July, so call me! | 1 July is cool. || <Available> = tilgjengelig.
+I can start on 1 July. | I am available from 1 July. | 1 July works for me, so call me! | 1 July is cool. || <Available> = tilgjengelig.
 Call me if you want to know more. | Please do not hesitate to contact me if you need further information. | Just give me a ring any time if there's more stuff you want to know, OK? | Call me, OK? || <Please do not hesitate to contact me> er en fast avslutning.
 We're sorry about the mess. | We apologise for the inconvenience. | We're so sorry for the mess, guys. | Sorry about that! || <Apologise for the inconvenience> = beklage ulempene.
 The boss said no. | The manager declined the request. = The request was declined by the manager. | The boss wasn't having it. | The boss just said no way, end of story. || <Decline> er formelt for <say no>.

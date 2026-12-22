@@ -262,7 +262,7 @@ ferd({ id: "e8-uttale", kap: "Snakke og lytte", navn: "Sounds and stress", ikon:
     { t: "Hvert ord har én stavelse med **trykk**. Legges trykket feil, kan ordet bli vanskelig å forstå.", f: linjer([["com", ["PU", "rod"], "ter"], ["ho", ["TEL", "rod"]], [["PHO", "rod"], "tograph → pho", ["TO", "rod"], "graphy"]]) }
   ], oppgave: grader([[UT.horpar, UT.rim, UT.stum, UT.trykk], [UT.horpar, UT.rim, UT.stum, UT.trykk, LYDGR.sorter(2)], [UT.rimpar, UT.trykk, UT.horpar, UT.stum, LYDGR.sorter(2)], [UT.rimpar, UT.trykk, LYDGR.hvilke, UT.horpar, LYDGR.sorter(3, 3)], [UT.rimpar, UT.trykk, LYDGR.hvilke, LYDGR.sorter(4, 2), UT.stum]]) });
 
-const LY8 = lytt(`Hi, it's Dad. I'm running late, so please start making dinner. The pasta is in the cupboard. | Hva skal barnet gjøre? | Begynne å lage middag | Vente med å spise | Handle pasta | Hente faren || <Please start making dinner> er oppfordringen. Pastaen er alt i skapet (<cupboard>).
+const LY8 = lytt(`Hi, it's Dad. I'm running late, so please start making dinner. The pasta is in the cupboard. | Hva skal barnet gjøre? | Begynne å lage middag | Vente med maten til han kommer | Handle pasta | Hente faren || <Please start making dinner> er oppfordringen. Pastaen er alt i skapet (<cupboard>).
 Attention, please. The train to Manchester will leave from platform nine, not platform four. | Hvor går toget fra? | Spor 9 | Spor 4 | Spor 5 | Spor 13 || <Not platform four>: Sporet er endret til 9.
 The library closes at six on weekdays, but on Saturdays we close at two. | Når stenger biblioteket på en onsdag? | Klokka seks | Klokka to | Klokka fire | Det er stengt || <Weekdays> er mandag til fredag.
 Tomorrow will start cloudy, but in the afternoon the sun will come out. | Hvordan blir været i morgen ettermiddag? | Sol | Regn | Overskyet | Snø || <In the afternoon the sun will come out.> Skyene er bare om morgenen.
@@ -319,11 +319,11 @@ ferd({ id: "e8-lytt", kap: "Snakke og lytte", navn: "Listen for what matters", i
 const SAMT = samtaler(`@ Du møter en ny elev.
 Lee: Hi, I'm Lee. I've just moved here from Cardiff.
 Du: …
-= Welcome! How do you like it here so far? | OK. | I don't know Cardiff. || Et oppfølgingsspørsmål viser interesse og holder samtalen i gang.
+= Welcome! How do you like it here so far? | OK. | Cardiff? I don't know it, and I don't care. || Et oppfølgingsspørsmål viser interesse og holder samtalen i gang.
 @ Venninnen din virker lei seg.
 Ada: I didn't get into the band.
 Du: …
-= Oh, I'm sorry to hear that. Do you want to talk about it? | Well, I did! | So what? || Vis først at du bryr deg, og spør så.
+= Oh, I'm sorry to hear that. Do you want to talk about it? | Really? I did, and it was the easiest audition of my life! | So what? || Vis først at du bryr deg, og spør så.
 @ Du forstår ikke hva læreren sier.
 Mr Hill: You have to paraphrase the quotation.
 Du: …
@@ -335,15 +335,15 @@ Du: …
 @ En venn skryter av tegningen din.
 Tom: Wow, that drawing is amazing!
 Du: …
-= Thanks! That's kind of you to say. | No, it isn't. | I know. || På engelsk er det vanlig å takke for et kompliment, ikke å si imot.
+= Thanks! That's kind of you to say. | No, it isn't. You don't know anything about art. | I know. || På engelsk er det vanlig å takke for et kompliment, ikke å si imot.
 @ Du må avbryte to voksne.
 Mrs Khan: … and then we went to the market.
 Du: …
-= Sorry to interrupt, but there's a phone call for you. | Hey! Phone! | You talk too long. || <Sorry to interrupt, but …> er den høflige måten å avbryte på.
+= Sorry to interrupt, but there's a phone call for you. | Hey! Phone! | You two talk too much. Somebody wants you on the phone. || <Sorry to interrupt, but …> er den høflige måten å avbryte på.
 @ Dere diskuterer film.
 Mia: I think it was the best film of the year.
 Du: …
-= Really? I thought it was a bit slow. What did you like about it? | You're wrong. | I didn't watched it good. || Du er uenig, forteller hvorfor og spør videre.
+= Really? I thought it was a bit slow. What did you like about it? | You're wrong. Everybody with good taste knows that it was boring. | I didn't watched it good. || Du er uenig, forteller hvorfor og spør videre.
 @ Du vil avslutte en samtale på en hyggelig måte.
 Ben: … and that's how I learned to surf.
 Du: …
@@ -351,7 +351,7 @@ Du: …
 @ Noen byr deg på mat du ikke liker.
 Host: Would you like some more fish soup?
 Du: …
-= No, thank you. I'm full, but it was very nice of you to make it. | No. I don't like it. | Yuck! || <No, thank you> pluss en vennlig grunn.
+= No, thank you. I'm full, but it was very nice of you to make it. | No. I don't like it, and I don't understand how anybody can eat it. | Yuck! || <No, thank you> pluss en vennlig grunn.
 @ En gruppe planlegger et prosjekt.
 Zoe: So, who wants to make the poster?
 Du: …
@@ -359,7 +359,7 @@ Du: …
 @ Du har gjort en feil.
 Coach: You were half an hour late today.
 Du: …
-= I'm really sorry. I missed the bus, but it won't happen again. | It wasn't my fault. | Yes, and? || En god unnskyldning har tre deler: beklage, forklare kort og love bedring.
+= I'm really sorry. I missed the bus, but it won't happen again. | It wasn't my fault. The training starts far too early anyway. | Yes, and? || En god unnskyldning har tre deler: beklage, forklare kort og love bedring.
 @ Noen snakker veldig fort i telefonen.
 Man: Yeahthethingisweneedtoknowbythree …
 Du: …
@@ -367,11 +367,11 @@ Du: …
 @ Du vil at noen skal utdype.
 Noah: Social media can be good for teenagers.
 Du: …
-= What do you mean by 'good'? Can you give an example? | Yes. | No, it can't. End of story. || Å spørre om et eksempel får samtalen videre og gjør at du forstår bedre.
+= What do you mean by 'good'? Can you give an example? | Yes. | No, it can't. Everybody knows that, so end of story. || Å spørre om et eksempel får samtalen videre og gjør at du forstår bedre.
 @ Dere er uenige, men du ser poenget.
 Iris: If we start later, we'll finish later too.
 Du: …
-= That's a good point, but wouldn't everybody be more awake? | You never understand anything. | Good point. I am right. || <That's a good point, but …> viser at du har lyttet før du argumenterer.`);
+= That's a good point, but wouldn't everybody be more awake? | You never understand anything, so let me explain it again. | Good point. I am right. || <That's a good point, but …> viser at du har lyttet før du argumenterer.`);
 const SAMR = samtaler2(`@ På kafé.
 Waiter: Hi there! What can I get you?
 Ella: A hot chocolate, please.
@@ -456,7 +456,7 @@ There was a long silence.
 ? What sport does Nadia do? | volleyball | football | handball | tennis || Første avsnitt: <after volleyball practice>.
 ? What was **not** in the bag she opened? | a water bottle | a towel | football boots | half a banana || Hun lette etter flaska si, men fant andre ting.
 T Whose bag did Nadia take home? (one name) | Emil / Emil's / Emil Lund / Emil Lund's || Navnet på teipen er E. Lund, og hun ringer Emil.
-? How did Nadia find out whose bag it was? | There was a name inside one of the boots. | Emil called her. | Her brother knew the boots. | She remembered his face. || Det var en teipbit med navnet <E. Lund> i den ene støvelen.
+? How did Nadia find out whose bag it was? | There was a name inside one of the boots. | Emil called her. | Her brother knew who had boots that size. | She remembered his face. || Det var en teipbit med navnet <E. Lund> i den ene støvelen.
 O enormous | kjempestore | gamle | skitne | dyre || <Enormous> er sterkere enn <big>.
 ? Why did the mix-up happen? | Two bags looked the same. | Emil wanted to play a trick. | Nadia opened the wrong door. | Her brother changed the bags. || Teksten sier det ikke rett ut, men begge hadde en svart bag på samme buss.
 ? What do we understand from Emil's last words? | He has opened her bag and wondered about the knee pads. | He is angry with Nadia. | He plays volleyball himself. | He has lost his phone. || <So that's what they are> viser at han har sett tingene i bagen hennes og lurt på hva de var.
@@ -478,7 +478,7 @@ Marcus was quiet for a moment. "Well," he said, "from now on, you don't have to 
 ? How many goals did the other team score? | none | one | three | ten || Kampen endte 1–0 til laget til Yusuf.
 S Yusuf had played a lot before he came to this team. | True || Han sier <I played every day>.
 ? What does "showing off" mean here? | trying to impress people | leaving early | telling lies about others | making mistakes || Folk syntes han skrøt av seg selv.
-? Why did Yusuf answer "A little"? | He was afraid that people would think he was boasting. | He had forgotten how much he had played. | He did not understand the question. | He wanted to trick the other team. || Han forklarer det mot slutten: Folk hadde sagt at han skrøt.
+? Why did Yusuf answer "A little"? | He was afraid that people would think he was boasting. | He had forgotten how much he had played in his old town. | He did not understand the question. | He wanted to trick the other team. || Han forklarer det mot slutten: Folk hadde sagt at han skrøt.
 M Which sentence compares Yusuf to an animal? | In the first ten minutes he saved three shots. / The third one was impossible: he flew across the goal like a cat. / The whole team stared at him. | 1 || <Like a cat> er en sammenligning (<simile>).
 ? What does Marcus mean by "Just keep flying"? | Keep playing the way you do. | You should travel by plane. | Jump higher next time. | Stop talking to people. || Han viser til hvordan Yusuf fløy over målet, og at han kan være seg selv her.
 # Grandad's Coat
@@ -524,7 +524,7 @@ Fifteen minutes later, Jo's mother arrived in her slippers. The woman waved from
 ? Why couldn't Jo call home herself? | Her phone had no power. | She had forgotten the number. | She didn't have any money. | Her mother was asleep. || <Her phone was dead.>
 ? What did Jo ask the woman for? | her phone | a lift | her raincoat | the plant || <Could I borrow your phone instead?>
 ? What does "Brilliant" mean in this text? | Jo is annoyed and means the opposite. | Jo is happy. | The lights are bright. | The bus is new. || Det er ironi: Hun sier det motsatte av det hun mener. Hun sparker jo til en stein.
-? Why did Jo say no to the lift? | She followed good advice about strangers. | She didn't like the car. | She lived too far away. | The plant took up too much space. || Hun tenkte på alt moren hadde sagt om fremmede og biler.
+? Why did Jo say no to the lift? | She followed good advice about strangers. | She didn't like the car. | She lived too far away. | The plant took up too much space in the car. || Hun tenkte på alt moren hadde sagt om fremmede og biler.
 M Which sentence shows that the woman agreed with Jo's choice? | "It isn't coming, is it?" said the woman. / "I live by the church in Alby." / "I would have been worried if you'd said yes." | 2 || Kvinnen synes det var riktig å si nei.
 ? What do the slippers tell us about Jo's mother? | She left home in a hurry. | She is very old. | She doesn't own any shoes. | She was on her way to a party. || Hun tok seg ikke tid til å skifte sko, for hun var bekymret.
 # The Lighthouse Keeper's Rule
@@ -547,10 +547,10 @@ When he came down, his aunt was standing in the kitchen in her dressing gown.
 "I know," she said, and gave him a cup of cocoa. "The rule was never about the switch. It was about knowing when."
 ? What was Finn not allowed to do? | touch a switch | climb the stairs | use the boat | go outside at night || <Don't touch the brass switch.>
 ? What was the weather like on the fourth night? | foggy | stormy | snowy | clear || <The fog was so thick that he couldn't see his own hands.>
-? What did Finn see in the light? | a boat close to the rocks | his aunt in the water | a whale | an empty beach || <A small boat, only metres from the rocks.>
+? What did Finn see in the light? | a boat close to the rocks | his aunt swimming in the water | a whale | an empty beach || <A small boat, only metres from the rocks.>
 O swept | gled, sveipte | sluknet | falt | varmet || Lyset gikk i en bue over vannet, som når man feier.
 R Put the events in the right order. | Finn hears an engine stop. / He runs up the stairs. / He turns on the light. / The boat turns away. / His aunt makes cocoa. || Følg handlingen fra båten kommer, til Finn er nede på kjøkkenet igjen.
-? Was Aunt Vera angry? | No, she thought he had made the right choice. | Yes, because he had broken the rule. | Yes, because he had woken her up. | We can't know; she wasn't there. || Hun gir ham kakao og sier at regelen handlet om å vite når.
+? Was Aunt Vera angry? | No, she thought he had made the right choice. | Yes, because he had broken the rule. | Yes, because he had woken her up with the light. | We can't know; she wasn't there. || Hun gir ham kakao og sier at regelen handlet om å vite når.
 ? What is the best summary of the message? | Sometimes you must think for yourself, even if there is a rule. | Rules are always wrong. | Never visit a lighthouse. | Children should always do as they are told. || Regelen skulle lære Finn å bruke hodet, ikke å adlyde blindt.
 # Audition
 There were forty-two chairs in the corridor, and on every chair sat somebody who could sing better than me. I was sure of that.
@@ -572,7 +572,7 @@ I nodded.
 I laughed. And because I was already laughing, my voice was there, and I just let it carry on into the first line.
 ? What is the narrator about to do? | sing for a jury | play the piano | take a language test | visit a doctor || En <audition> er en prøve for å få en rolle eller plass. Fortelleren skal synge.
 ? Which number does the narrator have? | 31 | 42 | 19 | 87 || <Chair number thirty-one>. Det var 42 stoler i alt.
-? How does the narrator feel in the corridor? | nervous and less talented than the others | bored and tired | proud and ready | angry with the girl || <Somebody who could sing better than me. I was sure of that.>
+? How does the narrator feel in the corridor? | nervous and less talented than the others | bored and tired | proud and sure of being the best singer | angry with the girl || <Somebody who could sing better than me. I was sure of that.>
 O humming | nynne | rope | hviske | skrive || Å synge uten ord, med lukket munn.
 ? What happened when the narrator first tried to sing? | No sound came out. | The jury laughed. | The piano broke. | The words were in Italian. || <I opened my mouth, and nothing came out.>
 ? Why does the man tell the story about 1987? | to help the narrator relax | to show that he is famous | because he wants a new piano | to make the narrator leave || Når han forteller om sin egen tabbe, blir det mindre farlig å gjøre feil.
@@ -618,11 +618,11 @@ I felt my face grow hot. My grandmother comes from there. Her family has followe
 I added number sixty-five.
 ? What was the pupils' task? | to find the mistake on an old map | to draw a new map | to measure all the rivers | to write about whales || <Find the mistake.>
 ? How many points were on the list when it was first handed in? | 64 | 65 | 1650 | about a thousand || <A list with sixty-four points>. Nummer 65 kom til etterpå.
-? What does the comparison with toast tell us? | The coast was drawn badly. | The map was brown. | The teacher was hungry. | The paper was burnt. || Kysten så ut som en brødskive noen hadde tatt en bit av: Formen var helt feil.
+? What does the comparison with toast tell us? | The coast was drawn badly. | The map was brown. | The teacher had not had breakfast. | The paper was burnt. || Kysten så ut som en brødskive noen hadde tatt en bit av: Formen var helt feil.
 ? Which people does the grandmother most likely belong to? | the Sámi | the Māori | the Vikings | the Scottish || Teksten nevner det ytterste nord i Norge og en familie som har fulgt reinen gjennom generasjoner.
 ? Why did the narrator's face grow hot? | The narrator had missed something close to home. | The classroom was warm. | The teacher shouted. | The narrator had cheated. || Fortelleren skammer seg litt, for det handlet om egen familie.
-? What does Mr Osei mean by "one that is missing people"? | A map can be wrong by leaving somebody out. | Some people get lost without maps. | The class had too few pupils. | The map-maker was lonely. || Feilen er ikke noe som er tegnet galt, men noen som ikke er tatt med.
-? What was point number sixty-five? | that people did live in the north | that whales have no teeth | that the ship had three masts | that Norway is an island || Det siste punktet må være den feilen læreren nettopp viste: <Nobody lives here>.
+? What does Mr Osei mean by "one that is missing people"? | A map can be wrong by leaving somebody out. | Some people get lost if they don't have a map. | The class had too few pupils. | The map-maker was lonely. || Feilen er ikke noe som er tegnet galt, men noen som ikke er tatt med.
+? What was point number sixty-five? | that people did live in the north | that whales have no teeth | that the ship had three masts | that the coast of Norway was too long || Det siste punktet må være den feilen læreren nettopp viste: <Nobody lives here>.
 # Silence
 The school had a new rule: one day a year without talking. Not a word from eight to three. No messages either. The money we collected would go to a school for deaf children in Kenya.
 
@@ -646,7 +646,7 @@ It was the first thing I'd said all day, and probably the best.
 F Which things did the narrator notice during the day? | Amir's hands shook. ; Thea ignored the girl next to her. ; The teacher stood by the window. | Thea was talking to Amir. ; The bell was broken. || Alle tre står i avsnittet som begynner med <So we looked instead>.
 ? What does the narrator discover about listening? | We often plan our answer instead of listening. | Listening is boring. | It is easier to listen to music. | Nobody ever listens. || <You stop planning what to say while the other person is still talking.>
 M Which sentence contains a simile? | Everybody talked at once. / The noise broke over us like a wave. / I went over to Amir. | 1 || <Like a wave> sammenligner lyden med en bølge.
-? Why does Amir look surprised? | He isn't used to people asking how he is. | He didn't know the bell had rung. | He can't hear the question. | He thought the narrator was angry. || <Nobody ever asks me that.>
+? Why does Amir look surprised? | He isn't used to people asking how he is. | He didn't know the bell had rung. | He can't hear the question. | He thought the narrator was angry with him. || <Nobody ever asks me that.>
 ? What is the story mainly about? | noticing how other people are | how difficult rules are | school in Kenya | losing your voice || Stillheten gjorde at fortelleren så de andre, og det førte til et viktig spørsmål.`);
 const LITORD = PAR(parbank(`narrator = the person who tells the story || Fortelleren er ikke alltid den samme som forfatteren.
 character = a person in a story || Hovedpersonen heter <the main character>.
@@ -691,9 +691,9 @@ The idea is simple. It is often said that an electric drill is used for only a f
 Members usually pay a small amount each month. Some libraries also have a "repair café" where volunteers help you to fix broken things instead of throwing them away.
 
 There are some problems. Things get broken or come back late, and somebody has to check and clean everything. But people who use these libraries say that they get something extra: they get to know their neighbours.
-? What can you do at a library of things? | borrow tools and equipment | buy cheap books | sell old clothes | learn to drive || <Lends out tools, tents, musical instruments …>
-? Why does the writer mention the electric drill? | It is a thing people own, but hardly ever use. | It is expensive to repair. | It is dangerous for children. | It is the most popular thing to borrow. || <Used for only a few minutes in its whole life.>
-? What happens at a repair café? | You get help to fix broken things. | You drink coffee in a shop. | You buy new things. | You pay for repairs. || <Volunteers help you to fix broken things.>
+? What can you do at a library of things? | borrow tools and equipment | buy old tools and tents cheaply | sell old clothes | learn to drive || <Lends out tools, tents, musical instruments …>
+? Why does the writer mention the electric drill? | It is a thing people own, but hardly ever use. | It is expensive to repair. | It is dangerous for children. | It is the thing that most people want to borrow. || <Used for only a few minutes in its whole life.>
+? What happens at a repair café? | You get help to fix broken things. | You drink coffee in a shop. | You buy new things. | You pay somebody to repair things. || <Volunteers help you to fix broken things.>
 O volunteers | frivillige | ansatte | kunder | håndverkere || De hjelper uten å få betalt.
 F Which problems does the text mention? | Things get broken. ; Things come back late. ; Everything has to be cleaned. | Nobody wants to be a member. ; The libraries are too small. || Alle tre står i siste avsnitt.
 S Membership is always free. | False || <Members usually pay a small amount each month.>
@@ -712,9 +712,9 @@ WHAT HAPPENS TO THE RUBBISH? We sort it and count it. The numbers are sent to sc
 AFTERWARDS: Free soup and live music from noon. The person who finds the strangest object wins a prize. (Last year's winner: a set of false teeth.)
 
 If the wind is too strong, the event will be moved to 13 May. Check our website the evening before.
-? What kind of text is this? | a notice about an event | a letter to a friend | a scientific report | a short story || Den sier hva som skal skje, når og hvor, og ber folk komme.
+? What kind of text is this? | a notice about an event | a letter to a friend | a scientific report about plastic | a short story || Den sier hva som skal skje, når og hvor, og ber folk komme.
 ? What do you **not** have to bring? | gloves | warm clothes | waterproof shoes | a water bottle || <We give you gloves and bags.>
-? Can a ten-year-old come alone? | No, a child that age needs an adult. | Yes, everybody can come. | Yes, but only after noon. | The text doesn't say. || <Children under twelve must bring an adult.>
+? Can a ten-year-old come alone? | No, a child that age needs an adult. | Yes, everybody can come. | Yes, but only to the concert after noon. | The text doesn't say. || <Children under twelve must bring an adult.>
 ? Why do they count the rubbish? | Scientists use the numbers. | They want to sell it. | They want to know who worked hardest. | It is part of the music show. || <The numbers are sent to scientists who study plastic in the sea.>
 ? When should you check the website? | on Saturday evening | on Sunday at noon | on 13 May | a week before || Søndag 6. mai er dagen, og kvelden før er en lørdag.
 ? Why does the notice mention the false teeth? | to be funny and make people curious | to warn people | because somebody has lost them | to show that the beach is dangerous || Det er en morsom detalj som skal friste folk til å komme.
@@ -730,8 +730,8 @@ Some schools in the USA have started to begin the day later. Several studies sho
 
 You may not be able to change your school's timetable. But you can put your phone in another room.
 ? How many hours should a teenager sleep? | eight to ten | six to seven | at least twelve | exactly seven || <Between eight and ten hours>.
-? What does the brain do while you sleep? | It sorts what you have learned. | It switches off. | It moves the body clock. | It gets smaller. || <Goes through the things you have learned and decides what to keep>.
-? What is the best way to prepare for a test, according to the text? | Study, and then get enough sleep. | Study all night. | Sleep instead of studying. | Get up at five and study. || <If you study for a test and then sleep well, you will remember more.>
+? What does the brain do while you sleep? | It sorts what you have learned. | It switches off so that you can rest. | It moves the body clock. | It gets smaller. || <Goes through the things you have learned and decides what to keep>.
+? What is the best way to prepare for a test, according to the text? | Study, and then get enough sleep. | Study all night. | Sleep instead of studying. | Stay up late and study two hours more. || <If you study for a test and then sleep well, you will remember more.>
 F Which reasons does the text give for going to bed late? | the body clock ; light from screens ; messages and videos | too much homework ; noisy neighbours || Avsnitt tre nevner biologi og skjerm. || Finn avsnittet som begynner med <So why …?>
 S Schools in Norway have started to begin later. | No info || Teksten nevner bare skoler i USA.
 ? What does "far from switched off" mean? | very active | turned off | a long way away | tired || <Far from> betyr «langt ifra»: Hjernen er alt annet enn avslått.
@@ -746,7 +746,7 @@ The solution was dramatic: move the town centre about three kilometres to the ea
 Not everybody is happy. Some people miss their old streets, and the rents are higher in the new buildings. Others, like many Sámi reindeer herders, say that the mine takes more and more of the land their animals need.
 
 A building can be moved. Moving memories is harder.
-? Why does the town have to move? | The ground is moving because of the mine. | The sea is rising. | There are too many people. | The church was too heavy. || <The deeper the miners dig, the more the ground above them moves.>
+? Why does the town have to move? | The ground is moving because of the mine. | The sea is rising. | There are too many people and too few houses. | The church was too heavy. || <The deeper the miners dig, the more the ground above them moves.>
 ? What do they get from the mine? | iron | gold | coal | oil || <One of the biggest iron mines in the world>.
 ? How long did it take to move the church? | two days | two hours | a hundred years | three weeks || <The journey took two days.>
 F Who has a negative opinion about something in the text? | people who miss their old streets ; people with higher rents ; Sámi reindeer herders | the people who watched the church ; the miners || Nest siste avsnitt nevner alle tre.
@@ -783,12 +783,12 @@ Before you share a photo, ask three questions.
 
 AI-made pictures are getting harder to spot. Strange hands and unreadable signs used to give them away, but not always any more. That makes the three questions more important than ever.
 ? What is wrong with the shark photo? | It isn't real. | It is too old. | It is too small. | It is dangerous to look at. || <It is also completely fake.>
-? Why do such pictures spread so fast? | They make people feel strong emotions. | They are beautiful. | They are short. | Newspapers pay for them. || <They spread fast because they make us feel something.>
-? What can a reverse image search tell you? | where a photo has been used before | who your friends are | how many people like it | how to make a fake photo || <You can see where a picture has been used before.>
+? Why do such pictures spread so fast? | They make people feel strong emotions. | They are beautiful. | They are short. | Newspapers pay people to share them. || <They spread fast because they make us feel something.>
+? What can a reverse image search tell you? | where a photo has been used before | who your friends are | how many people like it | how to make a fake photo look real || <You can see where a picture has been used before.>
 ? Why is a news agency usually safer than "TruthEagle77"? | It has a name and a reputation to protect. | It has more followers. | It never makes mistakes. | It has better cameras. || <Has more to lose by lying>.
 O give them away | avsløre dem | gi dem bort | selge dem | skjule dem || <Give something away> kan bety å gi bort, men her betyr det å avsløre.
-? According to the text, can a real photo still be misleading? | Yes, if it comes from another time or place. | No, real photos are always true. | Yes, but only at night. | The text doesn't say. || <Often it is real, but from another place and another year.>
-? What is the writer's main point? | Stop and check before you share. | Never look at photos online. | Sharks are dangerous. | AI should be forbidden. || De tre spørsmålene er hoveddelen av teksten, og rådet er å stille dem **før** man deler.
+? According to the text, can a real photo still be misleading? | Yes, if it comes from another time or place. | No, a real photo always shows what happened. | Yes, but only at night. | The text doesn't say. || <Often it is real, but from another place and another year.>
+? What is the writer's main point? | Stop and check before you share. | Never trust any photo you see online. | Sharks are dangerous. | AI should be forbidden. || De tre spørsmålene er hoveddelen av teksten, og rådet er å stille dem **før** man deler.
 # One Bottle, Two Prices
 A bottle of water costs 12 kroner in one shop and 32 kroner in another, only ten minutes away by train. It's the same water. So why do people pay more?
 
@@ -799,9 +799,9 @@ Shops use other tricks as well. The most expensive products are placed at eye le
 None of this is illegal. But tricks only work as long as we don't see them. Next time you are thirsty at a station, look down at the bottom shelf. Or, even better, bring a bottle and find a tap.
 ? What is the difference between the two bottles? | only the price | the taste | the size | the colour || <It's the same water.>
 ? How much more does the expensive bottle cost? | 20 kroner | 12 kroner | 32 kroner | 44 kroner || 32 − 12 = 20 kroner.
-? What is a "captive market"? | a place where customers have little choice | a shop in a prison | a market for animals | a place with low rents || <You can't easily go somewhere else.>
+? What is a "captive market"? | a place where customers have little choice | a shop in a prison | a market where animals are bought and sold | a place with low rents || <You can't easily go somewhere else.>
 F Which tricks does the text mention? | expensive products at eye level ; offers such as 3 for 2 ; prices ending in 99 | free samples ; loud music || Tredje avsnitt. || Finn avsnittet om <tricks>.
-? Why does 99 feel much cheaper than 100? | We notice the first number first. | It is much cheaper. | It is an odd number. | It is easier to pay. || <We read the first number first>: Vi ser 9 og ikke 1, og da virker prisen mye lavere enn den er.
+? Why does 99 feel much cheaper than 100? | We notice the first number first. | It is much cheaper. | It is an odd number. | It is easier to pay without coins. || <We read the first number first>: Vi ser 9 og ikke 1, og da virker prisen mye lavere enn den er.
 S The writer thinks that these tricks should be illegal. | No info || Forfatteren sier at de ikke er ulovlige, men ikke om de **burde** være det.
 ? Which sentence sums up the writer's advice? | Know the tricks, and plan ahead. | Never buy water. | Always buy the most expensive bottle. | Work in a shop. || <Tricks only work as long as we don't see them>, og <bring a bottle>.`);
 const LESTEK = PAR(parbank(`skim = read quickly to find the main idea || Få overblikk.
@@ -990,22 +990,22 @@ Independence Day in the USA = 4 July, with parades and fireworks || Til minne om
 Hogmanay = the Scottish New Year celebration || Mange synger <Auld Lang Syne>.
 an eisteddfod = a Welsh festival of music and poetry || Der konkurrerer man på walisisk.
 the Outback = the dry, thinly populated inland of Australia || Noen barn der får undervisning på nett fordi skolen er så langt unna.`), { par: ["Koble ordet til riktig beskrivelse.", ""], a: ["Hva beskrives her?", ""], b: ["Hva er dette?", ""] });
-const VSPM = spm(`N Hvilke fire land utgjør Storbritannia (<the United Kingdom>)? | England, Skottland, Wales og Nord-Irland | England, Skottland, Wales og Irland | England, Irland, Island og Wales | Bare England || Republikken Irland er et eget land.
+const VSPM = spm(`N Hvilke fire land utgjør Storbritannia (<the United Kingdom>)? | England, Skottland, Wales og Nord-Irland | England, Skottland, Wales og hele Irland | England, Irland, Island og Wales | Bare England || Republikken Irland er et eget land.
 N Hva er <Great Britain>? | Øya med England, Skottland og Wales | Hele Storbritannia med Nord-Irland | Et annet navn på London | England og Irland || <Great Britain> er øya. <The United Kingdom> har også med Nord-Irland. På norsk kaller vi ofte hele landet Storbritannia.
-N Hvorfor er engelsk et av språkene i India? | India var lenge under britisk styre | India ligger nær England | Inderne valgte det i 1990 | De har ikke egne språk || Britene styrte India fram til 1947. India har hundrevis av egne språk, og 22 av dem er nevnt i grunnloven.
+N Hvorfor er engelsk et av språkene i India? | India var lenge under britisk styre | India ligger nær England | Inderne valgte det i 1990 | Inderne har aldri hatt egne språk || Britene styrte India fram til 1947. India har hundrevis av egne språk, og 22 av dem er nevnt i grunnloven.
 N Hvor mange stater er det i USA? | 50 | 13 | 25 | 100 || Femti stater. De tretten stripene i flagget står for de første koloniene.
 N Hvilket språk i tillegg til engelsk er offisielt i hele Canada? | Fransk | Spansk | Tysk | Portugisisk || De fleste fransktalende bor i provinsen Quebec.
-N Hvorfor er det sommer i Australia i desember? | Landet ligger på den sørlige halvkule | Landet ligger ved ekvator | Der er det alltid sommer | De bruker en annen kalender || Når den sørlige halvkulen heller mot sola, er det sommer der og vinter her.
+N Hvorfor er det sommer i Australia i desember? | Landet ligger på den sørlige halvkule | Landet ligger ved ekvator | Der er det alltid sommer | De bruker en annen kalender enn oss || Når den sørlige halvkulen heller mot sola, er det sommer der og vinter her.
 f Hvilke land har engelsk som et offisielt språk? | Ireland ; Kenya ; Jamaica | Brazil ; Japan ; Sweden || Mange land i Afrika, Asia og Karibia har engelsk ved siden av andre språk.
 f I hvilke av disse landene snakker de fleste engelsk som første språk? | Australia ; New Zealand ; the USA | India ; Nigeria ; Kenya || I India, Nigeria og Kenya er engelsk viktig, men de fleste har et annet morsmål.
 B Du skal hilse på en familie i Skottland. Hvilken setning er **ikke** lur? | So, you're from England! | It's lovely to be here in Scotland. | Could you tell me about this area? || Mange skotter, walisere og nordirer reagerer på å bli kalt engelske. <British> eller <Scottish> er riktig.
 N Hva er typisk for en vanlig britisk skoledag? | Mange bruker skoleuniform | Alle får fri på fredager | Skolen begynner klokka elleve | Elevene bor på skolen || Skoleuniform er vanlig i Storbritannia, Irland, Australia og mange andre land. Bare noen få går på internatskole.
-N I USA kjører man på høyre side. Hvor kjører man på **venstre** side? | I Storbritannia, Australia og India | I Canada | I Norge | I Mexico || Også i Irland, New Zealand, Kenya og Jamaica kjører man på venstre side.
+N I USA kjører man på høyre side. Hvor kjører man på **venstre** side? | I Storbritannia, Australia og India | I Canada, Mexico, Brasil og Argentina | I Norge | I Spania || Også i Irland, New Zealand, Kenya og Jamaica kjører man på venstre side.
 N Hvorfor finnes det så mange dialekter av engelsk? | Språket har utviklet seg på hvert sitt sted og blandet seg med andre språk | Folk lærer ikke ordentlig engelsk | De vil være uenige | Alle skriver det forskjellig || Alle språk forandrer seg. Ingen variant er mer «ekte» enn en annen.
 N En nordmann sier: «Alle amerikanere er slik.» Hva er problemet? | Det er en stereotypi om mer enn 330 millioner mennesker | Setningen mangler verb | USA har få innbyggere | Det er alltid riktig || Folk i samme land er like ulike som folk i Norge. Spør heller den du møter.
 B Hvilken setning unngår en stereotypi? | Some people in Australia live far from the coast, but most live in cities. | All Australians surf. | Australians have kangaroos in the garden. || Ordene <some> og <most> gjør setningen mer nøyaktig.
 N Stemmer dette? <Around half of the world's countries use English as an official language.> | Nei, det er færre | Ja, omtrent halvparten | Ja, enda flere || Det er om lag seksti land, altså rundt en tredel av verdens nesten to hundre land.
-N Hva er <Welsh>? | Et keltisk språk i Wales | En dialekt av engelsk | En rett med ost | Et fjell || Walisisk er et eget språk, og er i slekt med irsk og skotsk-gælisk.`);
+N Hva er <Welsh>? | Et keltisk språk i Wales | En dialekt av engelsk i Wales | En rett med ost | Et fjell || Walisisk er et eget språk, og er i slekt med irsk og skotsk-gælisk.`);
 const VTEKST = tekster(`# Three Postcards
 **Dublin, 17 March.** Dear Gran! The whole city is green today. It's St Patrick's Day, and we stood in the rain for two hours to watch the parade. A man on stilts waved to me. The street signs here are in two languages, so now I know a word of Irish: *sráid*. It means "street". Love, Selma
 
@@ -1029,7 +1029,7 @@ S Selma, Oda and Elias go to the same school. | No info || Kortene er sendt til 
 ? How many languages does Kwame mention? | two and a mixture | one | four | none || Twi hjemme, engelsk på skolen og en blanding med vennene.
 ? What do people burn at Up Helly Aa? | a wooden ship | two shoes | a uniform | a house || <They carry torches … and burn a wooden ship.>
 S Aroha speaks perfect Māori. | False || Hun svarer <as well as I can>, altså så godt hun klarer.
-? Why does Maisie's brother mention Vikings? | Shetland once belonged to Norway. | They are watching a film. | He wants to go to Ghana. | They live in Oslo. || Shetland var norsk fram til 1400-tallet, og det norrøne merkes ennå i navn og skikker.
+? Why does Maisie's brother mention Vikings? | Shetland once belonged to Norway. | They are watching a film about Vikings. | He wants to go to Ghana. | They live in Oslo. || Shetland var norsk fram til 1400-tallet, og det norrøne merkes ennå i navn og skikker.
 ? What do all three texts have in common? | They show how English lives side by side with other traditions. | They are about winter. | They are about religion. | They say that school is boring. || Māori, twi og minnene om vikingtiden lever sammen med engelsk.
 # Lunch Around the World
 What do people eat at school?
@@ -1046,7 +1046,7 @@ And in Norway? Many foreigners are surprised when they see our *matpakke*. "Is t
 ? What is a tiffin? | a lunch box | a kind of rice | a school | a pastry || <A round metal box with several layers.>
 ? Which lunch is a hot pastry? | the patty | the tiffin | the packed lunch | the taco || <A hot, yellow pastry>.
 O crisps | potetgull | knekkebrød | skorper | kjeks || I USA heter det <chips>. På britisk engelsk er <chips> pommes frites.
-? Why are tacos common in Texas? | Many families there come from Mexico. | They are cheap. | They are easy to carry. | The teachers like them. || <Many families there have roots in Mexico.>
+? Why are tacos common in Texas? | Many families there come from Mexico. | They are the cheapest food in the canteen. | They are easy to carry. | The teachers like them. || <Many families there have roots in Mexico.>
 ? What did the exchange student think at first? | that the Norwegian lunch was very simple | that it was too expensive | that it was delicious | that it was strange to eat at school || <"Is that it?"> betyr «Er det alt?».
 ? What does the greaseproof paper tell us? | She had learned to like the Norwegian packed lunch. | She had forgotten her lunch. | She wanted to paint. | She had been cold. || Hun tok med matpapir hjem, så hun ville nok lage matpakke selv.
 # A School Without Walls
@@ -1064,7 +1064,7 @@ A few times a year, the whole class meets in town for a week. The first day can 
 S The pupils never meet the rest of the class. | False || De møtes i byen en uke noen ganger i året.
 O everyday life | hverdag | ferie | fritid | natt || <Everyday> skrives i ett ord når det beskriver noe vanlig.
 ? Why can't these children go to an ordinary school every day? | The distances are too great. | Their parents don't like schools. | There are no teachers in Australia. | They have to look after the trains. || Nærmeste by kan være fem timer unna med bil.
-? How has the school changed since 1951? | The internet has taken the place of the radio. | The pupils have stopped working at home. | All the pupils have moved to town. | There are no teachers any more. || <Back then> og <today> viser at to tider blir sammenlignet.
+? How has the school changed since 1951? | The internet has taken the place of the radio. | The pupils have stopped doing their work at home. | All the pupils have moved to town. | There are no teachers any more. || <Back then> og <today> viser at to tider blir sammenlignet.
 ? Why can the first day in town be strange? | The children know each other well, but have hardly ever stood in the same room. | Nobody is allowed to speak. | The teacher has a new voice. | Everybody is too tall for the classroom. || Når man bare har møttes på nett, kjenner man stemmene, men ikke hvor høye de andre er.
 # How You Dey?
 If you walk through a market in Lagos, Nigeria, you may hear somebody call: "How you dey?" It means "How are you?" A good answer is "I dey fine".
@@ -1079,7 +1079,7 @@ In 2017, the BBC started a news service in Pidgin. You can hear it in songs, in 
 ? What does "How you dey?" mean? | How are you? | Where are you going? | What is your name? | How old are you? || <It means "How are you?">
 ? What is the official language of Nigeria? | English | Pidgin | Portuguese | French || <English is the official one.>
 S Nigerian Pidgin has its own grammar. | True || <The grammar is different>, og <it has its own rules>.
-? When is Pidgin especially useful? | when people have different mother tongues | when pupils write an exam | when people travel to Portugal | when somebody reads a law || Eksempelet i teksten er en sjåfør og en passasjer med ulike morsmål.
+? When is Pidgin especially useful? | when people have different mother tongues | when pupils write an important exam at school | when people travel to Portugal | when somebody reads a law || Eksempelet i teksten er en sjåfør og en passasjer med ulike morsmål.
 O share | har felles | deler ut | kjøper | glemmer || <Share> kan bety å dele noe ut, men her er det noe de har sammen.
 ? Why do some parents and teachers dislike Pidgin? | They are afraid that it will influence the pupils' English. | They think it is too difficult. | They want pupils to learn Portuguese. | They have never heard it. || <They worry that pupils will mix the two in an exam.>
 ? What does the writer mean by the last sentence? | "Broken" is the wrong word for a language so many people use. | Pidgin should be repaired. | The BBC made a mistake. | Pidgin is only a joke. || Forfatteren setter <broken> i anførselstegn og viser at språket virker godt.`);
@@ -1206,7 +1206,7 @@ He unfolds it and reads slowly: "*Mushrooms 2: Under the Ground*."
 
 Everybody looks at Kaja.
 ? What kind of film does Ella want to see? | a funny one | a scary one | a sad one | a true one || <Ella wants a comedy>, for hun trenger å le.
-? How do they choose a film in the end? | They pull a title out of a hat. | They ask Ella's parents. | They let Leo decide. | They watch all of them. || Alle skriver en tittel, og lillebroren trekker én.
+? How do they choose a film in the end? | They pull a title out of a hat. | They ask Ella's parents to choose. | They let Leo decide. | They watch all of them. || Alle skriver en tittel, og lillebroren trekker én.
 ? What are horror films made of, according to Idris? | music and bad light | monsters and blood | real danger | good stories || <It's only music and bad light.>
 ? What did the others think of the first mushroom film? | They didn't like it. | They loved it. | They have never seen it. | They thought it was too short. || <Not in a good way> viser at de ikke likte den.
 S It is true that Leo doesn't mind what they watch. | False || Han **sier** det, men han har sagt nei til seks filmer.
@@ -1226,7 +1226,7 @@ But don't leave early. The last ten minutes are quiet, and almost nothing is sai
 ? What does the reviewer dislike? | the length of the film | the music | the actors | the ending || <The film is half an hour too long.>
 ? Which part made people laugh? | the scene with the sheep | the third time the truck broke down | the last ten minutes | the songs || <The scene with the sheep made the whole cinema laugh.>
 M Which sentence is a joke by the reviewer? | The two actors are excellent. / By the third time I wanted to get out and walk. / The music fits perfectly. | 1 || Publikum sitter jo ikke i bilen. Det er en morsom måte å si at filmen er for lang på.
-? Why were people looking for their tissues? | The ending was sad or touching. | Many had a cold. | The cinema was dirty. | The popcorn was salty. || Folk gråt litt. Anmelderen sier det ikke rett ut.
+? Why were people looking for their tissues? | The ending was sad or touching. | Many people had caught a cold. | The cinema was dirty. | The popcorn was salty. || Folk gråt litt. Anmelderen sier det ikke rett ut.
 ? What does the reviewer recommend? | See it, and stay until the end. | Wait until it is shorter. | Don't see it. | Only watch the beginning. || Fire av fem, og <don't leave early>.
 # Game On
 My little brother learned English from a farm. Not a real one. It was in a game, and the chickens had names like Sir Clucksalot.
@@ -1242,7 +1242,7 @@ Then he said, very slowly: "Do you have a map in your inventory?"
 ? Why did he need to understand the shopkeeper? | to get a tractor | to sell the chickens | to find the station | to win a prize || <To get a tractor he had to understand the shopkeeper.>
 ? How many words were on the teacher's list? | 214 | 7 | 60 | 1000 || <There were 214 of them.>
 O harvest | høste inn, avling | kjøre | bygge | plante || Det bonden gjør om høsten.
-? What is the writer's opinion about gaming? | It can teach you a lot, but not everything. | It makes people stupid. | It should replace school. | It is only for small children. || <Of course, a game can't teach you everything.>
+? What is the writer's opinion about gaming? | It can teach you a lot, but not everything. | It makes people stupid. | It should replace school. | It teaches you more than school ever can. || <Of course, a game can't teach you everything.>
 ? Why is the last line funny? | He uses a gaming word in a real situation. | He is rude to the tourist. | He doesn't know any English. | The tourist has lost his bag. || <Inventory> er lista over ting en spillfigur har med seg. Han bruker spillspråk om veska til turisten.
 # Where Hip-Hop Was Born
 On 11 August 1973 there was a party in an ordinary block of flats in the Bronx, New York. A teenager called Cindy Campbell wanted to earn money for new school clothes, so she rented a room and asked her brother to play records.
@@ -1253,7 +1253,7 @@ While the beat was going, somebody shouted rhymes into the microphone. Others da
 
 The Bronx was one of the poorest parts of the city, and most of the young people had no money for instruments. They used what they had: records, voices and bodies. Fifty years later, hip-hop is one of the biggest kinds of music in the world.
 ? Why did Cindy hold a party? | to earn money for clothes | to celebrate her birthday | to sell records | to meet her brother || <Wanted to earn money for new school clothes>.
-? What did Clive use two copies of the same record for? | to make the best part last longer | in case one was broken | to play louder | to sell one of them || Han hoppet fram og tilbake mellom dem.
+? What did Clive use two copies of the same record for? | to make the best part last longer | in case one of them broke at the party | to play louder | to sell one of them || Han hoppet fram og tilbake mellom dem.
 ? Where did the family come from? | Jamaica | Africa | California | London || <The family had come from Jamaica.>
 R Put the ideas in the order they come in the text. | A sister needs money. / A brother gets a new idea with records. / People start to rhyme over the beat. / Hip-hop becomes a world culture. || Teksten følger tiden.
 O tradition | tradisjon | oppfinnelse | handel | konkurranse || Ordet er nesten likt på norsk.
@@ -1271,9 +1271,9 @@ And the price? Three years later, the half-destroyed picture was sold again. Thi
 
 Was it a joke about art and money? If so, who was laughing?
 ? What does Banksy use to work fast? | stencils | a camera | a computer | real flowers || <Stencils: sheets of card with holes cut in them.>
-? What happened when the picture was sold in 2018? | It was partly shredded. | It was stolen. | It was painted over. | The police came. || <The picture began to slide down through a hidden shredder.>
+? What happened when the picture was sold in 2018? | It was partly shredded. | It was stolen from the frame. | It was painted over. | The police came. || <The picture began to slide down through a hidden shredder.>
 S The picture lost its value when it was shredded. | False || Først kostet det omtrent én million pund, tre år etter 18,6 millioner.
-? What does "there is usually a sting" mean? | The pictures also have a serious message. | The paint hurts your eyes. | There are bees in the pictures. | The pictures are dangerous to touch. || <Sting> er brodd. Bildene er morsomme, men stikker litt.
+? What does "there is usually a sting" mean? | The pictures also have a serious message. | The paint hurts your eyes if you stand too close. | There are bees in the pictures. | The pictures are dangerous to touch. || <Sting> er brodd. Bildene er morsomme, men stikker litt.
 ? What could the man with the flowers mean? | Peace instead of violence. | He is late for a wedding. | Flowers are heavy. | He is a gardener. || Man venter en stein i hånda på en demonstrant. Blomster snur bildet på hodet.
 ? What does the last question make the reader think about? | whether the art world turned the joke into money | whether the frame was too heavy | whether Banksy is a woman | whether pictures should be framed || Kanskje ville Banksy le av pengejaget, men så ble bildet enda dyrere.
 # Four Minutes and Thirty-Three Seconds
@@ -1303,13 +1303,13 @@ const KSPM = spm(`N Hva er en <spoiler>? | Noe som røper en viktig del av handl
 B Hvilken setning passer i en anmeldelse uten å røpe for mye? | The ending will surprise you. | In the end, the butler did it. | She wakes up, and it was all a dream. || Du kan si **at** noe overrasker, uten å si **hva**.
 B Du liker ikke ei bok. Hvilken setning er mest nyttig for andre? | The story is slow, and I never got to know the characters. | It's so bad. | Boring!!! || En god kritikk sier **hva** som ikke fungerer.
 N Hva er forskjellen på <a novel> og en norsk «novelle»? | <A novel> er en roman, og en novelle heter <a short story> | De betyr det samme | <A novel> er alltid sann | En novelle er lengst || En klassisk falsk venn!
-N Hva er blues? | Musikk skapt av svarte amerikanere i sørstatene | En dans fra Skottland | En type maling | Engelsk hoffmusikk || Blues vokste fram på slutten av 1800-tallet og ble grunnlaget for både jazz og rock.
+N Hva er blues? | Musikk skapt av svarte amerikanere i sørstatene | En dans som innvandrere tok med seg fra Skottland | En type maling | Engelsk hoffmusikk || Blues vokste fram på slutten av 1800-tallet og ble grunnlaget for både jazz og rock.
 N Hvem skrev «Romeo og Julie»? | William Shakespeare | Charles Dickens | Mary Shelley | Mark Twain || Shakespeare levde i England fra 1564 til 1616.
 N Hvem skrev romanen «Frankenstein»? | Mary Shelley | William Shakespeare | Agatha Christie | Jane Austen || Hun begynte på den da hun var 18 år gammel. Boka kom i 1818.
 B <I always get butterflies in my stomach before a concert.> What does the speaker mean? | I get nervous. | I get hungry. | I feel ill. | I love insects. || Et bilde på den kriblende følelsen i magen.
 B <Break a leg!> When do people say this? | before somebody goes on stage | after an accident | when they are angry | at the doctor's || Det betyr «Lykke til!» i teaterverdenen.
 B <That song is stuck in my head.> What does it mean? | I can't stop thinking about it. | I have a headache. | I hate music. | I have forgotten it. || På norsk sier vi at sangen «har satt seg på hjernen».
-B <The band is on fire tonight!> What does it mean? | They are playing very well. | They are in danger. | The room is hot. | They are angry. || <On fire> om noen som er i kjempeform.
+B <The band is on fire tonight!> What does it mean? | They are playing very well. | They are in danger on the stage. | The room is hot. | They are angry. || <On fire> om noen som er i kjempeform.
 f Hva forteller man gjerne i en anmeldelse? | what kind of film or book it is ; what works and what doesn't ; whether you recommend it | exactly how it ends ; what you had for dinner || Leseren vil vite om det er noe for dem.
 g Fullfør anmeldelsen. | The game is [set|sat|sitting] in a future city. The [graphics|graphs|grammar] are beautiful, but the [plot|plant|plate] is hard to follow. I would [recommend|remember|remind] it to players who love puzzles. || <Set in> = har handling fra, <graphics> = grafikk, <plot> = handling, <recommend> = anbefale.
 g Fullfør anmeldelsen. | The singer has a [powerful|power|powered] voice, and the [lyrics|lyric|letters] are clever. Unfortunately, all the songs [sound|hear|listen] the same after a while. || <Powerful> er adjektivet, <lyrics> er sangteksten, og <sound the same> = høres like ut.

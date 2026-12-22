@@ -5,7 +5,7 @@ const STR = "#1d1a2f", tx = F.tx, r1 = x => Math.round(x * 10) / 10, stor = s =>
 // Bytter beskrivelsen av en figur, så den ikke røper svaret for den som bruker skjermleser
 const medAlt = (s, t) => s.replace(/aria-label="[^"]*"/, `aria-label="${t}"`);
 const emo = (e, x, y, s = 40) => `<text x="${r1(x)}" y="${r1(y + s * .36)}" font-size="${r1(s)}" text-anchor="middle">${e}</text>`;
-const rute = (x, y, b, h, f, { rx = 8, w = 3, st = "" } = {}) => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(b)}" height="${r1(h)}" rx="${rx}" fill="${FARGE[f] || f}" stroke="${STR}" stroke-width="${w}" ${st}/>`;
+const rute = (x, y, b, h, f, { rx = 8, w = 3, st = "" } = {}) => `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(b)}" height="${r1(h)}" rx="${rx}" fill="${FARGE[f] || f}" stroke="${f === "var(--kort)" ? FARGE.ink : STR}" stroke-width="${w}" ${st}/>`;
 const prikk = (x, y, r, f = "rod") => `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r}" fill="${FARGE[f] || f}" stroke="${STR}" stroke-width="2.5"/>`;
 const rekke = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i), telle = (a, b) => rekke(b === undefined ? 1 : a, b === undefined ? a : b).join(", ");
 // n tall på rad med svaret på et tilfeldig sted, så svaret ikke alltid er i midten
@@ -815,12 +815,12 @@ ferdighet({
 const HIST = [
   { e: "🐦", en: "fugl", fl: "fugler", be: "fuglene", hv: "i treet", sit: "sitter", inn: ["kommer flygende", "kommer flygende"], ut: ["flyr bort", "flyr bort"] },
   { e: "🐸", en: "frosk", fl: "frosker", be: "froskene", hv: "på steinen", sit: "sitter", inn: ["hopper opp", "hopper opp"], ut: ["hopper i vannet", "hopper i vannet"] },
-  { e: "🐟", en: "fisk", fl: "fisker", be: "fiskene", hv: "i vannet", sit: "svømmer", inn: ["svømmer bort til dem", "svømmer bort til dem"], ut: ["svømmer sin vei", "svømmer sin vei"] },
-  { e: "🐰", en: "kanin", fl: "kaniner", be: "kaninene", hv: "på gresset", sit: "leker", inn: ["hopper bort til dem", "hopper bort til dem"], ut: ["hopper hjem", "hopper hjem"] },
+  { e: "🐟", en: "fisk", fl: "fisker", be: "fiskene", hv: "i vannet", sit: "svømmer", inn: ["kommer svømmende", "kommer svømmende"], ut: ["svømmer sin vei", "svømmer sin vei"] },
+  { e: "🐰", en: "kanin", fl: "kaniner", be: "kaninene", hv: "på gresset", sit: "leker", inn: ["kommer hoppende", "kommer hoppende"], ut: ["hopper hjem", "hopper hjem"] },
   { e: "🚗", en: "bil", fl: "biler", be: "bilene", hv: "på plassen", sit: "står", inn: ["kjører inn", "kjører inn"], ut: ["kjører bort", "kjører bort"] },
   { e: "🐝", en: "bie", fl: "bier", be: "biene", hv: "på blomsten", sit: "sitter", inn: ["kommer flygende", "kommer flygende"], ut: ["flyr hjem", "flyr hjem"] },
   { e: "🦆", en: "and", fl: "ender", be: "endene", hv: "i dammen", sit: "svømmer", inn: ["kommer svømmende", "kommer svømmende"], ut: ["går på land", "går på land"] },
-  { e: "🧒", en: "barn", fl: "barn", be: "barna", k: "et", hv: "i sandkassa", sit: "leker", inn: ["kommer bort til dem", "kommer bort til dem"], ut: ["går inn", "går inn"] }
+  { e: "🧒", en: "barn", fl: "barn", be: "barna", k: "et", hv: "i sandkassa", sit: "leker", inn: ["kommer og vil leke", "kommer og vil leke"], ut: ["går inn", "går inn"] }
 ];
 const hA = (h, n) => n === 1 ? `${h.k === "et" ? "Ett" : "Én"} ${h.en}` : `${n} ${h.fl}`, NT = n => n === 1 ? "én" : String(n), nyTil = (h, b) => b === 1 ? (h.k === "et" ? "ett" : "én") : String(b);
 // Slik ser det ut når noen kommer: de nye glir inn fra høyre

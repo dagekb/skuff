@@ -80,6 +80,8 @@ const heltEngelsk = t => { t = String(t || "").trim(); if (!t.startsWith("{en:")
 const HJ = (o, nb, en) => typeof document !== "undefined" && document.documentElement.dataset.stil === "ren" && heltEngelsk(o.sp) ? en : nb;
 const medEnhet = (v, e) => e ? (/^kr/.test(e) && Math.abs(v * 10 - Math.round(v * 10)) < 1e-9 && !Number.isInteger(v) ? tall(v) + "0" : tall(v)) + (/^[°.,;:!?]/.test(e) ? "" : "\u00a0") + T(e) : tall(v);
 // Ord på elleve bokstaver eller mer får litt mindre skrift i to spalter på mobil, så de ikke deles midt i
+// Bare et bilde (emoji), uten bokstaver, tall eller tegn
+const bareBilde = x => typeof x === "string" && /\p{Extended_Pictographic}/u.test(x) && !/[\p{L}\d$]/u.test(x);
 const trangt = l => l.some(x => typeof x === "string" && /[A-Za-zÆØÅæøåÀ-ÿ]{11}/.test(x)) ? " trang" : "";
 const verdi0 = s => Array.isArray(s) ? Math.min(...s) : s;
 TYPER.tall = {
@@ -147,6 +149,7 @@ TYPER.tekst = {
         const g = ordne(naa(), krav(o)), ok = l.some(x => ordne(x, krav(o)) === g); if (ok) return { ok, gitt: g };
         const s = l.map(x => ordne(x, krav(o))).sort((a, b) => avstand(a, g) - avstand(b, g))[0]; let m;
         if (o.noye && ordne(s) === ordne(g)) m = s.toLowerCase() === g.toLowerCase() ? "Nesten! Se på store og små bokstaver." : "Ordene er riktige. Se på tegnene.";
+        else if ((m = ordhjelp(naa(), g, s))) ;
         else if (avstand(s, g) === 1 && s.length > 2) m = g.length < s.length ? "Nesten! Det mangler en bokstav eller et tegn." : g.length > s.length ? "Nesten! Det er en bokstav eller et tegn for mye." : "Nesten! Én bokstav er feil.";
         return { ok: false, gitt: g, melding: m };
       },
@@ -154,6 +157,12 @@ TYPER.tekst = {
     };
   }
 };
+// I en hel setning sies det hvilket ord som ikke stemmer med det nærmeste riktige svaret
+function ordhjelp(raa, g, s) {
+  const a = g.split(" "), b = s.split(" "), R = raa.trim().split(/\s+/), delAv = (k, l) => { let i = 0; for (const x of l) if (x === k[i]) i++; return i === k.length; }; if (b.length < 3 || R.length !== a.length) return "";
+  if (a.length === b.length) { const u = a.map((x, i) => i).filter(i => a[i] !== b[i]), O = u.map(i => R[i].replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, "")); if (O.some(x => !x)) return ""; if ([...a].sort().join(" ") === [...b].sort().join(" ")) return "Ordene er riktige. Se på rekkefølgen."; return u.length === 1 ? `Nesten! Se en gang til på ordet «${O[0]}».` : u.length === 2 && b.length > 4 ? `Nesten! Se en gang til på «${O[0]}» og «${O[1]}».` : ""; }
+  return a.length === b.length - 1 && delAv(a, b) ? "Nesten! Det mangler ett ord." : a.length === b.length + 1 && delAv(b, a) ? "Nesten! Det er ett ord for mye." : "";
+}
 function avstand(a, b) { const d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const q = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = q; } } return d[b.length]; }
 
 /* ---------- Skriv for hånd ----------  ord, spor: følg strekene. Uten håndskrift bygges ordet av brikker. */
@@ -174,7 +183,7 @@ TYPER.bygg = {
   fasit: o => T(o.svar.join(o.skille || "")),
   bygg(el, o, api) {
     const b = stokk([...o.svar, ...(o.ekstra || [])]), lagt = [], felt = E("div", "byggfelt"), bank = E("div", "bank"); el.append(felt, bank); if (o.skille) felt.classList.add("ord");
-    const br = i => { const k = E("button", "brikke", T(b[i])); return k; };
+    const bilder = b.every(x => bareBilde(x)), br = i => E("button", "brikke" + (bilder ? " bilde" : ""), T(b[i])); bank.classList.toggle("bilder", bilder);
     const tegn = () => { felt.innerHTML = lagt.length ? "" : `<span class="tomt">${o.tomt ? T(o.tomt) : o.svar.length < 2 || new Set(o.svar.map(nk)).size > 1 ? HJ(o, "Trykk på brikkene i riktig rekkefølge", "Tap the tiles in the right order") : HJ(o, "Trykk på brikkene du trenger", "Tap the tiles you need")}</span>`; lagt.forEach((i, p) => { const k = br(i); k.onclick = () => { lagt.splice(p, 1); PLING.trykk(); tegn(); }; felt.append(k); }); bank.innerHTML = ""; b.forEach((_, i) => { const k = br(i); if (lagt.includes(i)) { k.disabled = true; k.classList.add("brukt"); } k.onclick = () => { lagt.push(i); PLING.trykk(); if (o.lyd !== undefined || o.siBrikke) SI(b[i]); tegn(); }; bank.append(k); }); api.endret(); };
     tegn(); const naa = () => lagt.map(i => b[i]).join(o.skille || ""), tett = x => ordne(x, true).replace(/\s+/g, ""), rette = [o.svar.join(o.skille || ""), ...(o.ogsaa || [])].map(tett);   // mellomrom teller ikke
     return {
@@ -229,7 +238,7 @@ TYPER.sorter = {
   bygg(el, o, api) {
     const l = stokk(o.ting), lyd = bildelyd(o, l.map(t => t[0])), hvor = l.map(() => -1), topp = E("div", "sortkort"), rad = E("div", "kurver"); el.append(topp, rad);
     const kb = o.kurver.map((k, j) => { const d = E("div", "kurv"), b = E("button", "kurvkn", T(k)), i = E("div", "kurvi"); b.onclick = () => { const n = hvor.indexOf(-1); if (n < 0) return; hvor[n] = j; tegn(); lyd.si(hvor.indexOf(-1)) || PLING.trykk(); }; d.append(b, i); rad.append(d); return i; });
-    const tegn = () => { const n = hvor.indexOf(-1); topp.innerHTML = n < 0 ? `<span class="tomt">Alt er sortert. Trykk på et kort for å flytte det.</span>` : `<div class="sortnaa${lyd.ord[n] ? " medlyd" : ""}${/[A-Za-zÆØÅæøå0-9]/.test(String(l[n][0]).replace(/<[^>]*>/g, "")) ? "" : " bare"}"><div>${visBit(l[n][0])}</div></div><small>${l.filter((_, i) => hvor[i] < 0).length} igjen</small>`; const kort = topp.querySelector(".medlyd"); if (kort) { kort.setAttribute("role", "button"); kort.setAttribute("aria-label", "Hør ordet"); kort.onclick = () => lyd.si(n); } kb.forEach((d, j) => { d.innerHTML = ""; l.forEach((t, i) => { if (hvor[i] !== j) return; const b = E("button", "brikke liten", visBit(t[0])); b.onclick = () => { hvor[i] = -1; PLING.trykk(); tegn(); }; b.dataset.i = i; d.append(b); }); }); api.endret(); }; tegn();
+    const tegn = () => { const n = hvor.indexOf(-1); topp.innerHTML = n < 0 ? `<span class="tomt">Alt er sortert. Trykk på et kort for å flytte det.</span>` : `<div class="sortnaa${lyd.ord[n] ? " medlyd" : ""}${l[n][0].f || bareBilde(l[n][0]) ? " bare" : ""}"><div>${visBit(l[n][0])}</div></div><small>${l.filter((_, i) => hvor[i] < 0).length} igjen</small>`; const kort = topp.querySelector(".medlyd"); if (kort) { kort.setAttribute("role", "button"); kort.setAttribute("aria-label", "Hør ordet"); kort.onclick = () => lyd.si(n); } kb.forEach((d, j) => { d.innerHTML = ""; l.forEach((t, i) => { if (hvor[i] !== j) return; const b = E("button", "brikke liten", visBit(t[0])); b.onclick = () => { hvor[i] = -1; PLING.trykk(); tegn(); }; b.dataset.i = i; d.append(b); }); }); api.endret(); }; tegn();
     return {
       klar: () => !hvor.includes(-1),
       sjekk() { const g = l.filter((t, i) => hvor[i] !== t[1]).length; return { ok: !g, melding: g ? `${g === 1 ? "Ett kort ligger" : g + " kort ligger"} i feil kurv.` : undefined }; },
@@ -288,14 +297,15 @@ function draI(el, ved) {
 /* ---------- Plasser på tallinja ----------  svar, fra, til, steg (strekene), vis (hvilke tall som står), snapp, tol */
 const linjetall = (o, v) => o.fmt && o.fmt(v) || tall(v);
 TYPER.tallinje = {
-  gyldig: o => { const f = []; if (![o.svar, o.fra, o.til].every(x => typeof x === "number" && isFinite(x))) return ["svar, fra og til må være tall"]; if (o.svar < o.fra || o.svar > o.til) f.push("svaret er utenfor linja"); const s = o.snapp || o.steg || 1; if (o.tol === undefined && Math.abs((o.svar - o.fra) / s - Math.round((o.svar - o.fra) / s)) > 1e-6) f.push("svaret treffer ikke et steg på " + s); if ((o.til - o.fra) / (o.steg || 1) > 100) f.push("for mange streker"); return f; },
+  gyldig: o => { const f = []; if (![o.svar, o.fra, o.til].every(x => typeof x === "number" && isFinite(x))) return ["svar, fra og til må være tall"]; if (o.svar < o.fra || o.svar > o.til) f.push("svaret er utenfor linja"); if (o.vis !== undefined && !(o.vis > 0)) f.push("vis er avstanden mellom tallene på linja, for eksempel 10"); const s = o.snapp || o.steg || 1; if (o.tol === undefined && Math.abs((o.svar - o.fra) / s - Math.round((o.svar - o.fra) / s)) > 1e-6) f.push("svaret treffer ikke et steg på " + s); if ((o.til - o.fra) / (o.steg || 1) > 100) f.push("for mange streker"); return f; },
   fasit: o => F.tallinje({ fra: o.fra, til: o.til, steg: o.steg || 1, vis: o.vis, merk: [[o.svar, "gronn", linjetall(o, o.svar)]], fmt: o.fmt }),
   bygg(el, o, api) {
     const s = o.snapp || o.steg || 1, d = E("div", "dra"); let v = null; el.append(d);
     const tegn = (m = []) => { d.innerHTML = F.tallinje({ fra: o.fra, til: o.til, steg: o.steg || 1, vis: o.vis, fmt: o.fmt, merk: [...(o.merk || []), ...(v === null ? [] : [[v, "rod"]]), ...m], d: -9 }); }; tegn();
     draI(d, ([x]) => { const w = 460, ma = F.tallinjemarg({ fra: o.fra, til: o.til, steg: o.steg || 1, vis: o.vis, fmt: o.fmt }), r = o.fra + (x - ma) / (w - 2 * ma) * (o.til - o.fra); v = Math.max(o.fra, Math.min(o.til, Math.round(Math.round((r - o.fra) / s) * s * 1e6 + o.fra * 1e6) / 1e6)); tegn(); api.endret(); });
-    el.append(E("p", "liten", "Trykk på linja, eller dra prikken."));
-    return { klar: () => v !== null, sjekk: () => ({ ok: Math.abs(v - o.svar) <= (o.tol === undefined ? 1e-6 : o.tol), gitt: linjetall(o, v), melding: v < o.svar ? "Tallet ligger lenger til høyre." : "Tallet ligger lenger til venstre." }), laas(ok) { d.dataset.laast = 1; if (!ok || v !== o.svar) tegn([[o.svar, "gronn", linjetall(o, o.svar)]]); } };
+    const mange = (o.til - o.fra) / s > 15; if (mange) { const r = E("div", "steg1"); [["◀", -1, "Ett steg til venstre"], ["▶", 1, "Ett steg til høyre"]].forEach(([t, k, n]) => { const b = E("button", "brikke liten", t); b.setAttribute("aria-label", n); b.onclick = () => { v = v === null ? (k > 0 ? o.fra : o.til) : Math.max(o.fra, Math.min(o.til, Math.round((v + k * s) * 1e6) / 1e6)); PLING.trykk(); tegn(); api.endret(); }; r.append(b); }); el.append(r); }
+    el.append(E("p", "liten", "Trykk på linja, eller dra prikken." + (mange ? " Pilene flytter ett steg." : "")));
+    return { klar: () => v !== null, sjekk: () => ({ ok: Math.abs(v - o.svar) <= (o.tol === undefined ? 1e-6 : o.tol), gitt: linjetall(o, v), melding: v < o.svar ? "Tallet ligger lenger til høyre." : "Tallet ligger lenger til venstre." }), laas(ok) { d.dataset.laast = 1; el.querySelectorAll(".steg1 button").forEach(b => { b.disabled = true; }); if (!ok || v !== o.svar) tegn([[o.svar, "gronn", linjetall(o, o.svar)]]); } };
   }
 };
 

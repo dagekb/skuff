@@ -173,7 +173,7 @@ dialog::backdrop{background:#0b0820b3}
 .bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
 .brikke{min-height:52px;min-width:52px;padding:6px 14px;border:var(--bk) solid var(--kant);border-radius:calc(14px*var(--rk));background:var(--f);color:#fff;font-weight:var(--fet);font-size:22px;box-shadow:var(--sk4)}
 .brikke:active:not(:disabled){transform:translateY(3px);box-shadow:none}
-.brikke.liten{min-height:46px;font-size:17px;background:var(--felt);color:var(--ink)}.brikke.liten[aria-pressed=true]{background:var(--f);color:#fff}
+.brikke.liten{min-height:48px;font-size:17px;background:var(--felt);color:var(--ink)}.brikke.liten[aria-pressed=true]{background:var(--f);color:#fff}
 .brikke.brukt{opacity:.15}
 .brikke[aria-pressed=true]{background:var(--gul);color:var(--gult)}
 .byggfelt{min-height:74px;padding:9px;border:var(--bk) dashed var(--svak);border-radius:calc(18px*var(--rk));display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-items:center}.byggfelt.ord{gap:8px}
@@ -211,7 +211,7 @@ dialog::backdrop{background:#0b0820b3}
 .fork-bunn{display:flex;align-items:center;gap:8px}.fork-prikker{flex:1;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.fork-prikker i{width:9px;height:9px;border-radius:50%;background:var(--svak);opacity:.35}.fork-prikker i.pa{opacity:1;background:var(--f)}
 .fork-bunn .knapp{min-width:104px}
 .ftabb{overflow-x:auto}
-.ftab{border-collapse:collapse;margin:6px auto;font-weight:700}.ftab td,.ftab th{border:2px solid var(--kant);padding:6px 12px;text-align:center}.ftab th{background:color-mix(in srgb,var(--l) 42%,var(--kort))}.ftab td{background:var(--felt)}
+.ftab{border-collapse:collapse;margin:6px auto;font-weight:700}.ftab td,.ftab th{border:2px solid var(--kant);padding:6px 12px;text-align:center}.ftab th{background:color-mix(in srgb,var(--l) 42%,var(--kort))}.ftab td{background:var(--felt)}:root[data-tema="mork"] .ftab:not(.fark) th{background:color-mix(in srgb,var(--l) 28%,var(--kort))}
 @media(max-width:480px){.valg.kort.trang .valgk{font-size:17px;padding:8px}.ftab{font-size:.88em}.ftab td,.ftab th{padding:5px 7px}}
 .oversikt{width:100%;font-size:15px}.oversikt td,.oversikt th{padding:4px 6px}
 .fsteg{overflow-x:auto}.fsteg>div{display:flex;flex-direction:column;align-items:safe center;padding:4px 0;font-size:23px;text-align:center}.fsteg math.stor{display:inline math}.fsteg small{font-size:16px;color:var(--svak);font-weight:600}
@@ -300,3 +300,7 @@ math:has(mfrac){margin-block:3px}
 .en{white-space:normal}
 /* Chromium legger for mye luft etter rottegnet. rotluft() i app.js måler det og retter det opp der det trengs. */
 msqrt{margin-right:var(--rotluft,0)}
+/* Bilder på brikker og kort skal synes: lys bunn og store bilder */
+.brikke.bilde{background:var(--kort);color:var(--ink);font-size:34px;padding:4px 10px;min-width:60px;min-height:58px}.steg1{display:flex;justify-content:center;gap:14px;margin:4px 0 2px}.steg1 .brikke{min-width:64px;font-size:20px}
+/* Tre bildekort i to kolonner: det siste midt under */
+@media(max-width:480px){.valg.fig:not(.bred)>.valgk:nth-child(3):last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 5px);min-width:130px}}

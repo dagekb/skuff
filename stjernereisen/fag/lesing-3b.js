@@ -198,18 +198,18 @@ ferdighet({
 
 /* ---------- Hva skjer nå? ---------- */
 // Tekst med * foran sporet|hva skjer|feil|feil
-const NESTE3 = linjer(`Himmelen ble mørk. / *Det rumlet langt borte. / Vi tok sakene våre og løp mot hytta.|Det blir tordenvær|Det blir sol|Det blir jul
+const NESTE3 = linjer(`Himmelen ble mørk. / *Det rumlet langt borte. / Vi tok sakene våre og løp mot hytta.|Det blir tordenvær|Det blir sol resten av dagen|Det blir jul
 Kaka sto i ovnen. / Klokka ringte og ringte. / *Men Ida satt med musikk på ørene.|Kaka blir brent|Kaka blir spist av Ida|Kaka blir rå
-*Ballen trillet ned bakken mot elva. / Leo så en annen vei. / Han lette etter jakka si.|Ballen havner i elva|Ballen sprekker|Leo scorer mål
-Sjakkbrettet var stilt opp. / *Katten hoppet opp på bordet. / Den strakte seg.|Brikkene faller ned|Katten vinner|Bordet knekker
+*Ballen trillet ned bakken mot elva. / Leo så en annen vei. / Han lette etter jakka si.|Ballen havner i elva|Ballen sprekker|Leo scorer mål med en gang
+Sjakkbrettet var stilt opp. / *Katten hoppet opp på bordet. / Den strakte seg.|Brikkene faller ned|Katten vinner i sjakk|Bordet knekker
 Mor hadde gjemt gaven i skapet. / *Døra sto litt på gløtt. / Isak kom inn for å hente jakka si.|Isak ser gaven|Mor glemmer bursdagen|Skapet er tomt
 *Isen på vannet var tynn og full av sprekker. / «Vent!» ropte farfar. / Hunden stoppet og snudde.|De går en annen vei|De går på skøyter|De bader
 Emma satte seg bakerst i bussen. / Hun var så trøtt etter turen. / *Øynene falt igjen.|Hun kjører forbi stoppet sitt|Hun begynner å synge|Hun går av med en gang
-Alle hadde fått hver sin replikk. / *Yusuf hadde ikke fått øvd på sin. / Nå gikk teppet opp.|Yusuf husker ikke hva han skal si|Yusuf synger falskt|Alle går hjem
+Alle hadde fått hver sin replikk. / *Yusuf hadde ikke fått øvd på sin. / Nå gikk teppet opp.|Yusuf husker ikke hva han skal si|Yusuf synger falskt så alle må le|Alle går hjem
 *Steinen under foten til Mari vippet. / Hun hadde sekken full av egg. / Bekken var ikke dyp, men den var våt.|Mari sklir uti|Mari finner gull|Mari går på vannet
 Trollet telte: «Tre, to, én …» / *Reven hadde byttet ut gullet i sekken med stein. / Nå åpnet trollet sekken.|Trollet blir lurt og sint|Trollet blir rikt|Reven får straff med en gang
 «Bare én til», sa Oskar. / *Han hadde alt spist ti boller, og magen laget en rar lyd. / Men det var jo så godt.|Oskar får vondt i magen|Oskar blir sulten|Oskar baker flere boller
-*Den lille fuglen hadde øvd på å slå med vingene hele uka. / Nå satt den helt ytterst på kanten av reiret. / Mora ropte på den fra greina ved siden av.|Den flyr for første gang|Den legger et egg|Den sovner i reiret
+*Den lille fuglen hadde øvd på å slå med vingene hele uka. / Nå satt den helt ytterst på kanten av reiret. / Mora ropte på den fra greina ved siden av.|Den flyr for første gang|Den legger et egg|Den sovner i reiret igjen
 De gikk og gikk. / *Etter en time så Lise de samme tre steinene en gang til. / «Har ikke vi vært her før?» spurte hun.|De skjønner at de går i ring|De er snart hjemme|De bygger et hus av steinene
 Bilen hostet to ganger. / *Den lille nåla pekte helt ned på null. / Det var langt til nærmeste tettsted.|Bilen stopper|Bilen kjører fortere|Bilen blir vasket
 Hver kveld la Karim en brødbit på steinen. / Hver morgen var den borte. / *I dag la han seg på magen bak busken med kikkert.|Han får se hvem som tar brødet|Han spiser brødet selv|Han glemmer brødet
@@ -221,11 +221,11 @@ Det sto en liten lapp på kakefatet: «Til gjestene!» / *Da mamma kom inn, var 
 const TITTEL3 = linjer(`Den hemmelige tunnelen under skolen|en spennende fortelling om noen som finner noe skjult|en faktabok om kaniner|en kokebok
 Alt om hai|en faktabok om dyr i havet|et eventyr om en prinsesse|en bok med vitser
 Bak selv! 50 boller og brød|en kokebok|en krimfortelling|en diktsamling
-Hun som snakket med stjernene|en fortelling om ei jente og verdensrommet|en bok om bilmotorer|et kart
+Hun som snakket med stjernene|en fortelling om ei jente og verdensrommet|en bok om hvordan man reparerer bilmotorer|et kart
 Verdens rareste rekorder|en faktabok med korte, morsomme fakta|en trist fortelling|en bok med sanger
 Spøkelset som var redd for barn|en morsom fortelling|en bok om hagearbeid|en ordbok
 Tegn hunder på fem minutter|en bok som lærer deg å tegne|en fortelling om en syk hund|en bok om å telle til fem
-Hvem tok klokka?|en krim der du kan gjette hvem tyven er|en bok som lærer deg klokka|en bok om bjørner
+Hvem tok klokka?|en krim der du kan gjette hvem tyven er|en bok som lærer deg å stille og lese av klokka|en bok om bjørner
 Riket bak speilet|en fantasifortelling|en bok om møbler|en bok om å pusse vinduer
 Slik levde vikingene|en faktabok om historie|en bok om romfart|en tegneserie om en and
 Nora og den grusomme mandagen|en fortelling fra hverdagen der alt går galt|en almanakk|en bok om vær
@@ -281,7 +281,7 @@ Da sprakk steinen, og ut hoppet en bitte liten drage som passet akkurat i hånda
 V: Hva fikk prinsessen den tredje dagen? | en stein | et brød | et teppe // Først brød, så teppe og til slutt steinen.
 V: Hvorfor var det vanskelig å si takk? | Hun var ikke vant til det | Hun kunne ikke snakke | Hun hadde vondt i tennene // Hun «sa aldri takk». Det første ordet var det verste! // Hva står det om prinsessen i den første setningen?
 V: Hva var det i steinen? | en liten drage | en ring | ingenting // Steinen sprakk, og ut hoppet en liten drage.
-V: Hva vil eventyret lære oss? | Det lønner seg å være takknemlig | Man må samle på steiner | Prinsesser er farlige // Det gode skjer først når hun sier takk. // Hva måtte hun gjøre før steinen sprakk?
+V: Hva vil eventyret lære oss? | Det lønner seg å være takknemlig | Man må samle på steiner hele livet | Prinsesser er farlige // Det gode skjer først når hun sier takk. // Hva måtte hun gjøre før steinen sprakk?
 P: Hva fikk hun når? | første dag = brød | andre dag = teppe | tredje dag = stein // Tretallet igjen! Tre dager og tre gaver.
 ## Trollet som telte feil | 🧌 | 2
 Det var en gang tre søstre som skulle over en bro. Under broen bodde et troll.
@@ -298,8 +298,8 @@ Den yngste het Liv, og hun var lur. Hun gikk over broen **baklengs**.
 
 «To minus én», mumlet trollet. «Det blir … én.» Så satte det seg ned for å vente på nummer tre. Der sitter det visst ennå.
 V: Hvem ville trollet spise? | Den tredje | Den eldste | Alle sammen // «Jeg spiser den tredje som går over!»
-V: Hvordan lurte Liv trollet? | Hun gikk baklengs og fikk det til å telle feil | Hun slo det med en kjepp | Hun ga det en bolle // Trollet trodde at hun gikk **fra** det, og trakk fra én.
-V: Hva er vanlig for troll i eventyr? | De er store, men lette å lure | De er små og kloke | De er snille mot alle // Trollet er sterkt, men helten er smartest. // Hvem vinner oftest i eventyr, trollet eller den lure?
+V: Hvordan lurte Liv trollet? | Hun gikk baklengs og fikk det til å telle feil | Hun slo det med en kjepp | Hun ga det en bolle så det glemte å telle // Trollet trodde at hun gikk **fra** det, og trakk fra én.
+V: Hva er vanlig for troll i eventyr? | De er store, men lette å lure | De er små og kloke | De er snille mot alle de møter // Trollet er sterkt, men helten er smartest. // Hvem vinner oftest i eventyr, trollet eller den lure?
 V: Hvem av søstrene er helten? | Den yngste | Den eldste | Den mellomste // I eventyr er det ofte den minste eller yngste som klarer det. // Hvem fant på løsningen?
 T: Hva het den yngste søsteren? | Liv // Hun het **Liv**, og hun var lur.
 U: Fullfør det som er typisk for eventyr. | Det er [tre/åtte] søsken. Den [yngste/eldste] klarer det til slutt. Under broen bor et [troll/tog]. // Dette går igjen i mange eventyr.
@@ -316,7 +316,7 @@ Mannen turte ikke å svare. I stedet satte han fløyta til munnen og spilte. Ton
 
 «Vi gir deg gjerne kua», sa de, «om du spiller for oss hver søndag.»
 R: Hva hadde mannen? Sett det i rekkefølge. | ei ku | en gris | ei høne | ei fløyte // Hver gang byttet han til noe mindre.
-V: Hvorfor turte ikke mannen å svare kona? | Han hadde gjort et dårlig bytte | Han hadde mistet stemmen | Han var sint på henne // Ei ku er verdt mye mer enn ei fløyte. // Er ei fløyte verdt like mye som ei ku?
+V: Hvorfor turte ikke mannen å svare kona? | Han hadde gjort et dårlig bytte | Han hadde mistet stemmen i skogen | Han var sint på henne // Ei ku er verdt mye mer enn ei fløyte. // Er ei fløyte verdt like mye som ei ku?
 V: Hva fikk han til slutt? | ei ku | en gris | mange penger // Folk ga ham ei ku for at han skulle spille.
 V: Hva synes du passer best som overskrift på siste del? | Det gikk bra likevel | Mannen blir fattig | Kona reiser // Det så ut som et dårlig bytte, men fløyta ga dem alt de trengte. // Hvordan ender det?
 V: Hvor mange ganger byttet mannen? | tre | to | fire // Ku → gris → høne → fløyte. Tre bytter! // Tell hver gang han gir fra seg noe og får noe annet.
@@ -335,9 +335,9 @@ Bak den lå en kilde, og ved kilden satt en sliten kvinne. «Hele landet er tør
 
 Da hoppet kilden opp som en fontene, og snart rant det vann i alle brønner i landet.
 P: Hva var bak dørene? | den første = en konge på en haug av gull | den andre = barn som hadde glemt navnet sitt | den tredje = en kilde // Les én del om gangen.
-V: Hvorfor valgte Aslak den tredje døra? | Han skulle hente vann, ikke gull | Han så ikke de andre | Den var penest // Han husket hva han egentlig skulle. // Hva sier Aslak når kvinnen spør?
-V: Hvorfor er de to første dørene farlige? | Du får noe, men mister noe viktigere | Det bor troll bak dem | De er låst // Kongen er ensom, og barna har glemt hvem de er. // Hvordan har kongen og barna det?
-V: Hva skjedde med landet til slutt? | Brønnene ble fulle av vann | Alle ble rike | Alle ble unge // «Snart rant det vann i alle brønner i landet.»
+V: Hvorfor valgte Aslak den tredje døra? | Han skulle hente vann, ikke gull | Han så ikke de andre | Den var penest og lettest å åpne // Han husket hva han egentlig skulle. // Hva sier Aslak når kvinnen spør?
+V: Hvorfor er de to første dørene farlige? | Du får noe, men mister noe viktigere | Det bor troll bak dem | De er låst, og ingen har nøkkelen // Kongen er ensom, og barna har glemt hvem de er. // Hvordan har kongen og barna det?
+V: Hva skjedde med landet til slutt? | Brønnene ble fulle av vann | Alle ble rike | Alle ble unge og sterke igjen // «Snart rant det vann i alle brønner i landet.»
 V: Hvilket ord passer best om Aslak? | beskjeden | grådig | redd // Han vil ikke ha mer enn det han trenger. // Tok Aslak noe til seg selv?
 M: Trykk på det som er **umulig i virkeligheten**. | Aslak skulle hente vann. | *På bunnen av brønnen var det tre dører. | Døra var liten og skjev. | Brønnen var tørr. // I eventyr finnes det magi. // Hva kan bare skje i eventyr?
 ## Ulven som mistet skyggen | 🐺 | 3.5
@@ -359,7 +359,7 @@ Heksa sydde skyggen fast. Og nå, når månen er oppe, kan du høre ulven synge.
 V: Hvorfor ville ulven bli kvitt skyggen? | Han var redd for den | Den var for liten | Heksa ville ha den // Den var stor og svart, og den løp like fort som ham.
 F: Hva ble vanskelig uten skygge? | Mora kjente ham ikke igjen | Vennene snudde seg bort | Ungene fikk ikke ligge i skyggen || Han kunne ikke løpe | Han frøs // Tre ting gikk galt. Tretallet igjen!
 V: Hva lærte ulven? | Det han var redd for, var en del av ham selv | Man må aldri gå til en heks | Skygger er farlige // Uten skyggen var han ikke seg selv. // Hva sier ulven som er pent om skyggen?
-V: Hva prøver eventyret å forklare? | Hvorfor ulver uler mot månen | Hvorfor heksa har saks | Hvorfor sola er varm // «Når månen er oppe, kan du høre ulven synge.» // Hva pleier vi å si at ulver gjør når det er fullmåne?
+V: Hva prøver eventyret å forklare? | Hvorfor ulver uler mot månen | Hvorfor heksa har saks | Hvorfor sola er varm om sommeren // «Når månen er oppe, kan du høre ulven synge.» // Hva pleier vi å si at ulver gjør når det er fullmåne?
 R: Sett det i rekkefølge. | Heksa klipper av skyggen. | Mora kjenner ham ikke igjen. | Ulven sier noe pent om skyggen. | Heksa syr den fast. // Først mister han den, så angrer han, og så får han den tilbake.
 ## Dronningen som samlet på stillhet | 🤫 | 4
 Dronningen i Nordriket samlet på stillhet. Hun hadde den på krukker i kjelleren: stillheten etter snøfall, stillheten før tordenvær og stillheten i en tom kirke.
@@ -378,9 +378,9 @@ I kjelleren sprakk krukkene, én etter én. Og siden den dagen har det vært sti
 R: Hva forbød dronningen? Sett det i rekkefølge. | trommer | hunder | latter // Først trommer, så hunder og til slutt latter.
 V: Hva var det som hørtes ensomt ut? | Hjertet til dronningen | Tromma | Vinden // «Hun hørte sitt eget hjerte. Det hørtes ensomt ut.»
 V: Hvorfor var latteren «rusten»? | Hun hadde ikke ledd på lenge | Hun var forkjølet | Hun hadde drukket rustent vann // Noe som ikke blir brukt på lenge, ruster. Slik var det med latteren også. // Hva skjer med en sykkel som aldri blir brukt?
-V: Hvilke tre forbudte ting hadde jenta med seg? | en hund, ei tromme og noe å le av | en katt, en kake og en krukke | tre valper // Hun hadde alt det dronningen hadde forbudt. // Hva hadde dronningen forbudt?
-V: Hvorfor sprakk krukkene? | Stillheten var ikke til å samle på lenger | Jenta kastet stein på dem | Det var jordskjelv // Da dronningen lo, var det slutt på tvangen. // Hva skjedde rett før de sprakk?
-V: Er stillhet alltid dårlig i eventyret? | Nei, den er fin når noen trenger den | Ja, alltid | Nei, den er alltid best // Les den siste setningen. // Hva står det i den aller siste setningen?
+V: Hvilke tre forbudte ting hadde jenta med seg? | en hund, ei tromme og noe å le av | en katt, en kake og en gammel krukke | tre valper // Hun hadde alt det dronningen hadde forbudt. // Hva hadde dronningen forbudt?
+V: Hvorfor sprakk krukkene? | Stillheten var ikke til å samle på lenger | Jenta kastet stein på dem da ingen så på | Det var jordskjelv // Da dronningen lo, var det slutt på tvangen. // Hva skjedde rett før de sprakk?
+V: Er stillhet alltid dårlig i eventyret? | Nei, den er fin når noen trenger den | Ja, ingen liker noen gang stillhet | Nei, den er alltid best // Les den siste setningen. // Hva står det i den aller siste setningen?
 ## Skomakeren og den fjerde natta | 👞 | 5
 Alle kjenner eventyr der noe skjer tre ganger. Dette handler om den fjerde.
 
@@ -398,10 +398,10 @@ Fuglen var stille lenge. «Jeg har bodd hos en konge, en kjøpmann og en general
 
 Så la den hodet under vingen og sovnet i hånda hans. Den la aldri flere egg. Men den ble.
 V: Hva var annerledes med skomakeren? | Han brydde seg også da han ikke fikk noe igjen | Han var rikere enn de andre | Han trodde ikke på eventyr // De andre passet på fuglen bare så lenge det kom egg. // Hvorfor satt han oppe den fjerde natta?
-V: Hvorfor sier kona at det er slutt? | Hun vet at tretallet er vanlig i eventyr | Hun er lei av fuglen | Fuglen har reist // «I eventyr er det alltid tre.»
+V: Hvorfor sier kona at det er slutt? | Hun vet at tretallet er vanlig i eventyr | Hun er lei av fuglen og vil ha fred i huset | Fuglen har reist // «I eventyr er det alltid tre.»
 V: Hva mener fuglen med «i tre netter»? | De andre sluttet å bry seg da det var slutt på eggene | De andre sov i tre netter | Den liker tallet tre // Etter tre netter kom det ingen flere egg, og da var de ikke snille lenger. // Hva hendte etter den tredje natta hos de andre?
 V: Hva betyr den siste setningen, «Men den ble»? | Fuglen flyttet ikke | Fuglen ble til noe annet | Fuglen ble syk // Å bli kan bety å **ikke dra**. Det var den egentlige gaven. // Hva er det motsatte av å reise?
-V: Hva slags eventyr er dette? | Et som leker med reglene for eventyr | Et helt vanlig eventyr | En faktatekst om fugler // Forfatteren vet at vi venter tre, og så skjer det noe den fjerde natta. // Hva sier de to første setningene?
+V: Hva slags eventyr er dette? | Et som leker med reglene for eventyr | Et helt vanlig eventyr | En faktatekst om hvordan fugler lever // Forfatteren vet at vi venter tre, og så skjer det noe den fjerde natta. // Hva sier de to første setningene?
 S: Hvem gjør hva? | skomakeren: sitter oppe; er urolig for hosten | kona: sier at det er slutt // Se på hvem som snakker og handler.
 `);
 const EVTREKK3 = L3a("Det var en gang en konge som hadde tre døtre.;Trollet sprakk da sola rant.;Snipp, snapp, snute, så er eventyret ute.;Reven kunne snakke og hadde en plan.;Den yngste broren klarte det de andre ikke klarte.;Han fikk prinsessen og halve riket.;Den tredje natta gikk døra opp av seg selv.;Heksa ga henne en gryte som aldri ble tom.;Og så levde de lykkelig alle sine dager.;Langt, langt borte sto det et slott av gull."), IKKEEV3 = L3a("Elgen veier omtrent like mye som en hest.;Sett ovnen på 200 grader.;Bussen går klokka 14.30.;Oslo er hovedstaden i Norge.;Til salgs: rød sykkel, lite brukt.;Hei, mamma! Jeg er hos Emil.;Kampen endte 3–1 til gjestene.;Husk innesko og matpakke på mandag.;I morgen blir det regn på Vestlandet.;Bland mel, sukker og egg.");
@@ -435,7 +435,7 @@ Jeg er på butikken. Kommer hjem klokka fire. Det står suppe i kjøleskapet. Hu
 Klem fra mamma
 V: Hvem har skrevet lappen? | mamma | Ella | katten // Navnet til den som skriver, står nederst.
 V: Hvem er lappen til? | Ella | mamma | naboen // Den begynner med «Hei, Ella!».
-V: Hva skal Ella gjøre? | Gi vann til katten | Lage suppe | Gå på butikken // «Husk å gi vann til katten.»
+V: Hva skal Ella gjøre? | Gi vann til katten | Lage suppe | Gå på butikken etter melk // «Husk å gi vann til katten.»
 V: Hvor er mamma nå? | På butikken | På jobb | I stua // Det står i den første setningen etter hilsenen.
 U: Fullfør setningen. | Mamma kommer hjem klokka [fire/fem/tre], og maten står i [kjøleskapet/ovnen/sekken]. // Begge svarene står på lappen.
 ## Bursdag! | 🎈 | 1.5
@@ -497,7 +497,7 @@ Hilsen Iver, 7 år
 PS: Pus sover ved puta. Hun er snill.
 V: Hvorfor er det ingen tann under puta? | Iver har svelget den | Pus har tatt den | Iver har solgt den // Han tror den er i magen hans.
 V: Hva har Iver lagt ved i stedet? | en tegning av tanna | et eple | penger // Så tannfeen kan se at den var fin.
-V: Hvorfor skriver han at tanna ikke hadde hull? | For å vise at det var en god tann | Fordi han er tannlege | Fordi han vil ha en ny // Han håper at tannfeen skal bli fornøyd likevel. // Hva håper Iver at tannfeen tenker?
+V: Hvorfor skriver han at tanna ikke hadde hull? | For å vise at det var en god tann | Fordi han er tannlege | Fordi han håper å få en ny tann // Han håper at tannfeen skal bli fornøyd likevel. // Hva håper Iver at tannfeen tenker?
 V: Hvorfor forteller han om Pus til slutt? | Så tannfeen ikke skal bli redd | Så tannfeen kan mate henne | Fordi Pus har mistet en tann // «Hun er snill.» En katt kan jo være skummel for en liten fe! // Hvordan er det å møte en katt hvis man er veldig liten?
 V: Hva betyr PS? | Noe man kommer på etter at brevet er ferdig | Navnet på katten | På skolen // PS står etter hilsenen og er en liten tilføyelse.
 M: Trykk på setningen der Iver **spør om en tjeneste**. | Jeg har dessverre ingen tann til deg i dag. | Den hadde ingen hull! | *Men kan du i så fall skrive et svar? | Hun er snill. // En tjeneste er noe du ber noen om å gjøre for deg.
@@ -513,10 +513,10 @@ Kanskje du har mine? De har en liten stjerne under den venstre hælen.
 Unnskyld, og ha en fin dag!
 
 Selma
-V: Hvorfor tok Selma feil? | Skøytene var helt like | Hun ville bytte | Det var mørkt // «De er helt like!»
-V: Hvordan kan den andre kjenne igjen skøytene til Selma? | Det er en stjerne under hælen | De er røde | De har nummer 14 // Under den venstre hælen er det en liten stjerne.
+V: Hvorfor tok Selma feil? | Skøytene var helt like | Hun ville bytte | Det var mørkt i garderoben // «De er helt like!»
+V: Hvordan kan den andre kjenne igjen skøytene til Selma? | Det er en stjerne under hælen | De er røde med hvite lisser | De har nummer 14 // Under den venstre hælen er det en liten stjerne.
 V: Hva mener hun med at tærne er «sure på meg»? | Det gjorde vondt fordi skøytene var for små | Tærne lukter | Hun er sint på tærne // Skøytene passet ikke, og da klemmer det. // Hvordan kjennes det når skoene er for små?
-V: Hvorfor skriver hun ikke navnet på den hun skriver til? | Hun vet ikke hvem det er | Hun har glemt å hilse | Det er en hemmelighet // Hun skriver «Til den som eier de svarte skøytene». // Hva står det helt øverst?
+V: Hvorfor skriver hun ikke navnet på den hun skriver til? | Hun vet ikke hvem det er | Hun har glemt hvordan man hilser | Det er en hemmelighet // Hun skriver «Til den som eier de svarte skøytene». // Hva står det helt øverst?
 V: Hvilket ord passer om Selma? | ærlig | slurvete og sur | redd // Hun sier fra selv, tørker skøytene og ber om unnskyldning. // Hva kunne hun ha gjort i stedet for å skrive lappen?
 U: Fullfør. | Skøytene henger på knagg nummer [14/3/12]. Selma har [tørket/vasket/slipt] dem. // Les den andre delen av lappen.
 ## Til den som bor her i framtida | 🏠 | 4
@@ -533,12 +533,12 @@ Det er tre ting du bør vite:
 Jeg vet ikke hvem du er. Kanskje er du ikke født ennå. Kan du passe på rommet mitt? Det er det beste i hele huset, for sola kommer inn her først.
 
 Hilsen Jamal
-V: Hvem er brevet til? | Den som flytter inn etterpå | Naboen i nummer seks | Vennen til Jamal // «Til den som bor her i framtida.»
+V: Hvem er brevet til? | Den som flytter inn etterpå | Naboen i nummer seks | Vennen til Jamal på den nye skolen // «Til den som bor her i framtida.»
 V: Hvorfor gjemte han brevet? | Så bare en som bor der og ser nøye etter, skulle finne det | Fordi det var stygt skrevet | Fordi han skammet seg // «Da har du gode øyne», skriver han. // Hvem kunne ha funnet det hvis det lå på bordet?
 P: Hva er rådet? | trinn nummer tre = hopp over det | epletreet = vent litt | naboen = si hei først // Se på lista med tre punkter.
-V: Hvordan har Jamal det nok med å flytte? | Han er litt trist, for han er glad i huset | Han gleder seg til å slippe unna | Han bryr seg ikke // Han kjenner hvert trinn og vil at noen skal passe på rommet. // Hva sier han om rommet sitt?
-V: Hva kan vi lære av punkt 3? | Folk kan være annerledes enn de virker | Man må aldri snakke med naboer | Kjeks er usunt // Naboen virker streng, men hun er snill. // Hvordan virker naboen, og hvordan er hun egentlig?
-V: Hva mener han med at epletreet «bruker litt tid»? | Det blomstrer senere enn andre trær | Det har en klokke | Det vokser fort // Det ser dødt ut om våren, men det er det ikke. // Hva skjer med treet litt senere på året?
+V: Hvordan har Jamal det nok med å flytte? | Han er litt trist, for han er glad i huset | Han gleder seg til å slippe unna det gamle huset | Han bryr seg ikke // Han kjenner hvert trinn og vil at noen skal passe på rommet. // Hva sier han om rommet sitt?
+V: Hva kan vi lære av punkt 3? | Folk kan være annerledes enn de virker | Man må aldri snakke med naboer man ikke kjenner | Kjeks er usunt // Naboen virker streng, men hun er snill. // Hvordan virker naboen, og hvordan er hun egentlig?
+V: Hva mener han med at epletreet «bruker litt tid»? | Det blomstrer senere enn andre trær | Det har en klokke | Det vokser fortere enn de andre trærne // Det ser dødt ut om våren, men det er det ikke. // Hva skjer med treet litt senere på året?
 ## Svar fra kommunen | 📨 | 5
 Emne: Svar på ønske om ny klatrevegg
 
@@ -562,16 +562,16 @@ R: Hvordan er brevet bygd opp? | Hun takker for brevet. | Hun forklarer at det i
 M: Trykk på setningen som viser at brevet fra klassen **virket**, selv om svaret var nei. | Møtet er åpent for alle. | *Vi skal sende noen for å se på det allerede neste uke. | Den koster mer enn hele beløpet vi har til lekeplasser. // Klassen fortalte noe kommunen ikke visste, og nå blir det gjort noe. // Hva skjer som ikke hadde skjedd uten brevet?
 `);
 // Melding|godt svar|dårlig svar|dårlig svar
-const SVAR3 = linjer(`Kan du kjøpe melk på vei hjem?|Ja, jeg er på butikken om ti minutter.|Melk er hvitt.|Gratulerer med dagen!
+const SVAR3 = linjer(`Kan du kjøpe melk på vei hjem?|Ja, jeg er på butikken om ti minutter.|Melk er hvitt, og den kommer fra kua.|Gratulerer med dagen!
 Jeg er syk og kan ikke komme i dag.|Så synd! God bedring!|Flott, da ses vi klokka tre!|Hvilken farge har den?
-Hvor møtes vi?|Ved flaggstanga klokka fire.|Ja, gjerne!|Jeg heter Emil.
-Jeg mistet kosekaninen min på bussen.|Å nei! Skal vi ringe til busselskapet?|Bussen er blå.|Så bra! Ha det gøy!
+Hvor møtes vi?|Ved flaggstanga klokka fire.|Ja, det har jeg veldig lyst til!|Jeg heter Emil.
+Jeg mistet kosekaninen min på bussen.|Å nei! Skal vi ringe til busselskapet?|Bussen er blå og har plass til femti.|Så bra! Ha det gøy!
 Takk for sist! Det var kjempegøy.|Ja, vi må gjøre det igjen snart!|Hvem er du sint på?|Det var synd.
-Kan jeg låne sykkelen din i morgen?|Ja, men husk å låse den.|Sykkel har to hjul.|Klokka er halv åtte.
+Kan jeg låne sykkelen din i morgen?|Ja, men husk å låse den.|Sykkel har to hjul.|Klokka er snart halv åtte.
 Du glemte lua di her.|Tusen takk! Jeg henter den i morgen.|Jeg liker suppe.|Nei takk, jeg er mett.
-Jeg vant konkurransen!|Gratulerer! Så flink du er!|God bedring.|Ha en trist dag.
-Beklager at jeg var sur i går.|Det går fint. Takk for at du sier det.|I går var det tirsdag.|Kan du kjøpe brød?
-Når begynner filmen?|Klokka seks. Vær der litt før.|Den handler om en hest.|Med tog.
+Jeg vant konkurransen!|Gratulerer! Så flink du er!|God bedring! Hils moren din.|Ha en trist dag.
+Beklager at jeg var sur i går.|Det går fint. Takk for at du sier det.|I går var det tirsdag.|Kan du kjøpe brød på vei hjem i dag?
+Når begynner filmen?|Klokka seks. Vær der litt før.|Den handler om en hest som rømmer.|Med tog.
 Bestefar har falt og er på sykehuset.|Så leit å høre. Hvordan går det med ham?|Hurra!|Hvor kjøpte du den?
 Hva slags kake liker du best?|Sjokoladekake, helt klart!|Klokka fem.|Ja.`);
 const HILS3 = [L3a("Hei, bestemor!;Heisann, Ali!;Klem fra Lea;Ses i morgen!;Glad i deg!;Hallo, alle sammen!"), L3a("Til rektor;Med vennlig hilsen;Til kommunen;På forhånd takk for svar;Vi viser til brevet deres;Til den det gjelder")];
@@ -645,7 +645,8 @@ ferdighet({
   ],
   oppgave(n, r) {
     const k = r.av([[0, 0, 0, 1], [0, 1, 1, 2], [1, 2, 2, 3], [2, 3, 3, 4], [2, 3, 4, 4]][n - 1]);
-    if (k === 3) { const [t, ting, q, s, a, b, h] = r.av(IRONI3); return r.sjanse(.3) ? { type: "valg", sp: `${t} Sier bildet og teksten det samme?`, fig: scene(ting), valg: ["Ja", "Nei"], svar: "Nei", hint: "Les teksten, og let etter noe på bildet som ikke passer.", losning: h } : { type: "valg", sp: `${t} ${q}`, fig: scene(ting), svar: s, feil: [a, b], hint: "Stol på bildet. Hva ser du der?", losning: h }; }
+    if (k === 3 && r.sjanse(.35)) { const ja = r.sjanse(.5), B = r.av(BTEKST3.filter(x => !/^(Musa|Snømannen)/.test(x[1]))), x = r.av(IRONI3.filter(y => !/^Leo/.test(y[0]))); return { type: "valg", sp: `${ja ? B[1] : x[0]} Passer bildet og teksten sammen?`, fig: scene(ja ? B[0] : x[1]), valg: ["Ja", "Nei"], svar: ja ? "Ja" : "Nei", hint: "Les teksten, og let etter noe på bildet som ikke passer.", losning: ja ? "**Ja.** Ingenting på bildet sier noe annet enn teksten." : `**Nei.** ${x[6]}` }; }
+    if (k === 3) { const [t, ting, q, s, a, b, h] = r.av(IRONI3); return { type: "valg", sp: `${t} ${q}`, fig: scene(ting), svar: s, feil: [a, b], hint: "Stol på bildet. Hva ser du der?", losning: h }; }
     if (k === 4) { const [ting, bra, lite, galt] = r.av(BTEKST3), q = r.sjanse(.6); return q ? { type: "valg", sp: "Hvilken bildetekst forteller **mest** og passer til bildet?", fig: scene(ting), svar: bra, feil: [lite, galt], hint: "En god bildetekst forteller noe du ikke kan se. Men den må stemme!", losning: `*${bra}* Den stemmer med bildet og forteller noe mer enn vi ser. «${lite}» er riktig, men sier nesten ingenting.` } : { type: "sorter", sp: "Passer bildeteksten til bildet?", fig: scene(ting), kurver: ["passer", "passer ikke"], ting: [[bra, 0], [lite, 0], [galt, 1]], hint: "Sjekk hvert ord mot bildet.", losning: `«${galt}» stemmer ikke med det vi ser.` }; }
     const c = lagScene(r), l = sceneT(c);
     if (k === 0) { const kk = r.trekk([0, 1, 2, 3, 4], n < 2 ? 2 : 3), f = kk.map(x => sceneT(byttScene(r, c, x)).join(" ")); return { type: "valg", sp: "Hvilken tekst passer til bildet?", fig: visScene(c), svar: l.join(" "), feil: f, hint: "Sjekk én ting om gangen: været, dyret, stedet og antallet.", losning: `Alt i denne teksten stemmer: *${l.join(" ")}*` }; }
@@ -849,7 +850,7 @@ V: Hvor bor farfar? | på Voss | i Oslo | på hytta // «Farfar til Eline bur p�
 V: Hva sammenligner farfar nynorsk og bokmål med? | to par sko | to telefoner | to hytter // «Som to par sko. Du kjem fram i begge.»
 V: Hva mener farfar med at «du kjem fram i begge»? | Begge er like bra å skrive på | Man må ha på seg sko | Nynorsk er for lange turer // Folk forstår deg uansett hvilket av dem du bruker. // Hva er viktigst når du skriver til noen?
 S: Hvem skriver hva? | farfar: ei veke; korleis | Eline: en uke; hvordan // Farfar skriver nynorsk, og Eline skriver bokmål. // Hva heter «uke» på nynorsk?
-V: Hvorfor sier Eline **eg** av og til? | Hun prøver å snakke litt som farfar | Hun har glemt å snakke norsk | Farfar har bestemt det // Hun vil kjenne hvordan det er. // Hvem er det som sier «eg» i teksten?
+V: Hvorfor sier Eline **eg** av og til? | Hun prøver å snakke litt som farfar | Hun har glemt hvordan man snakker norsk | Farfar har bestemt det // Hun vil kjenne hvordan det er. // Hvem er det som sier «eg» i teksten?
 `);
 ferdighet({
   id: "l3-nynorsk", fag: "lesing", trinn: 3, kap: "Språk rundt oss", navn: "Nynorsk: de første ordene", ikon: "eg", om: "Eg, ikkje og kva: les norsk på en ny måte.",
@@ -865,7 +866,7 @@ ferdighet({
     const k = r.av([[0, 0, 1], [0, 1, 1], [1, 1, 2, 3], [1, 2, 2, 3], [1, 2, 3, 3]][n - 1]), l = vindu(NNORD3, n, .55);
     if (k === 0) { const v = r.trekk(l, n < 2 ? 3 : 4); return { type: "par", sp: "Hvilke ord betyr det samme? Bokmål til venstre, nynorsk til høyre.", par: v, hint: "Si ordene høyt. De høres ofte litt like ut.", losning: v.map(x => `${x[0]} = **${x[1]}**`).join(" · ") }; }
     if (k === 2) { const t = r.av(NNFYLL3), [a] = /\[([^|]+)/.exec(t).slice(1); return { type: "fyll", sp: "Skriv det på **nynorsk**. Hvilket ord passer?", tekst: t, hint: "Ett av ordene er bokmål, og ett passer ikke i setningen.", losning: `På nynorsk: *${t.replace(/\[([^|]+)\|[^\]]+\]/, "**$1**")}*` }; }
-    if (k === 3) { const [b, nn] = r.av(l); return r.sjanse(.5) ? { type: "tekst", sp: `Hva heter **${nn}** på bokmål?`, svar: b, haand: false, hint: "Si ordet høyt, og bruk det i en setning.", losning: `**${stor1(nn)}** på nynorsk er **${b}** på bokmål.` } : { type: "valg", sp: `Hva heter **${b}** på nynorsk?`, svar: nn, feil: andre(r, NNORD3, 3, x => x[0] === b).map(x => x[1]), hint: "Hvilket ord ligner mest?", losning: `**${stor1(b)}** på bokmål er **${nn}** på nynorsk.` }; }
+    if (k === 3) { const [b, nn] = r.av(l); return r.sjanse(.5) ? { type: "tekst", sp: `Hva heter **${nn}** på bokmål?`, svar: [b, ...({ kvar: ["hver"], dei: ["dem"], heim: ["heim"], heime: ["heime"], høg: ["høg"], byrje: ["starte", "byrje"], mjølk: ["mjølk"] }[nn] || [])], haand: false, hint: "Si ordet høyt, og bruk det i en setning.", losning: `**${stor1(nn)}** på nynorsk er **${b}** på bokmål.` } : { type: "valg", sp: `Hva heter **${b}** på nynorsk?`, svar: nn, feil: andre(r, NNORD3, 3, x => x[0] === b).map(x => x[1]), hint: "Hvilket ord ligner mest?", losning: `**${stor1(b)}** på bokmål er **${nn}** på nynorsk.` }; }
     const [a, s, x, y] = r.av(vindu(NNSET3, n, .6)); return { type: "valg", sp: "Dette er nynorsk. Hva betyr setningen?", fig: storT(a, 26), svar: s, feil: [x, y], hint: "Finn ordene du kjenner igjen først.", losning: `*${a}* = *${s}*` };
   }
 });
@@ -899,8 +900,8 @@ Emil tenkte seg om. «Hva sier katten din, da?»
 «Mjau», sa Oda. «Akkurat som din.»
 V: Hva betyr «æ»? | jeg | du | katt // Oda forklarer det selv: «Det betyr jeg.»
 V: Hvor kommer Oda fra? | Tromsø | Oslo | Bergen // «Oda flyttet fra Tromsø til Oslo.»
-V: Hva er morsomt til slutt? | Katter snakker likt overalt | Katten kan snakke norsk | Emil har ikke katt // Mennesker har dialekter, men mjau er mjau! // Hva spør Emil om?
-V: Hvorfor spurte Emil «Hva sa du?» | Han hadde ikke hørt ordet før | Han var sint | Han hørte dårlig // Når vi hører et nytt ord, er det lurt å spørre. // Hvordan snakker folk der Emil bor?
+V: Hva er morsomt til slutt? | Katter snakker likt overalt | Katten kan snakke mange språk | Emil har ikke katt // Mennesker har dialekter, men mjau er mjau! // Hva spør Emil om?
+V: Hvorfor spurte Emil «Hva sa du?» | Han hadde ikke hørt ordet før | Han var sint på den som spurte | Han hørte dårlig // Når vi hører et nytt ord, er det lurt å spørre. // Hvordan snakker folk der Emil bor?
 ## Tante Sigrun og potetene | 🥔 | 2
 Tante Sigrun er fra Voss. Når hun er på besøk, lærer vi nye ord.
 
@@ -912,8 +913,8 @@ Tante lo så hun måtte sette seg. «Jordeple er poteter!» sa hun.
 
 Vi fikk eplekake til dessert.
 V: Hva er jordeple? | poteter | epler | gulrøtter // Tante forklarer det til slutt.
-V: Hvorfor kan man kalle poteten et «jordeple»? | Den er rund og vokser i jorda | Den smaker eple | Den vokser på trær // Jord + eple. Det er egentlig et fint navn! // Hvor vokser poteter?
-V: Hvorfor lo tante? | Barnet hadde misforstått på en søt måte | Barnet hadde falt | Maten var brent // Hun lo ikke for å være slem.
+V: Hvorfor kan man kalle poteten et «jordeple»? | Den er rund og vokser i jorda | Den smaker akkurat som et eple | Den vokser på trær // Jord + eple. Det er egentlig et fint navn! // Hvor vokser poteter?
+V: Hvorfor lo tante? | Barnet hadde misforstått på en søt måte | Barnet hadde sølt mat på den fine duken | Maten var brent // Hun lo ikke for å være slem.
 V: Hva tror du de laget av eplene? | eplekake | potetmos | suppe // «Vi fikk eplekake til dessert.»
 U: Fullfør. | Tante ville ha [poteter/epler], men fikk [epler/poteter]. // Ordet betydde noe annet enn barnet trodde.
 ## Elleve språk i 3B | 🌍 | 3
@@ -930,9 +931,9 @@ Det ble stille. Så sa lille Kaja: «Jeg snakker røverspråket med storesøster
 Læreren tenkte seg om. Så skrev hun det opp hun også.
 V: Hvor mange språk ble det på lista? | elleve | ti | ni // Ti ekte språk, og så røverspråket. // Hva skrev læreren opp helt til slutt?
 V: Hvem snakker tegnspråk? | Jonas og mamma | Kaja og storesøster | Læreren // «Mamma og jeg snakker tegnspråk.»
-V: Hvordan snakker man tegnspråk? | Med hender, ansikt og kropp | Ved å hviske | Ved å tegne på papir // Tegnspråk er et helt språk med egne ord og regler. // Hvilket ord ligger inni «tegnspråk»?
+V: Hvordan snakker man tegnspråk? | Med hender, ansikt og kropp | Ved å hviske | Ved å tegne bokstaver på papir // Tegnspråk er et helt språk med egne ord og regler. // Hvilket ord ligger inni «tegnspråk»?
 V: Hvorfor måtte læreren tenke seg om? | Røverspråket er en språklek, ikke et vanlig språk | Hun kunne ikke skrive det | Hun likte ikke Kaja // Men det var hyggelig av henne å ta det med. // Er røverspråket et språk som noen har som morsmål?
-V: Hva viser teksten? | Det finnes mange språk i en klasse | Alle må snakke likt | Norsk er vanskelig // Lista ble lang! // Hva kunne en annen klasse ha på lista si?
+V: Hva viser teksten? | Det finnes mange språk i en klasse | Alle må snakke likt | Norsk er vanskeligere enn alle andre språk // Lista ble lang! // Hva kunne en annen klasse ha på lista si?
 ## Den nye på laget | ⚽ | 4
 «Ka du heite?» spurte den nye gutten på håndballaget.
 
@@ -948,7 +949,7 @@ Trym hadde hørt det. Han klødde seg i nakken. «Du», sa han. «Unnskyld for d
 
 Gutten smilte. «Isak», sa han.
 V: Hva betyr «Ka du heite?» | Hva heter du? | Liker du kake? | Hvor bor du? // **Ka** betyr hva.
-V: Hvorfor sluttet Isak å snakke? | Noen lo av måten han snakket på | Han var sliten | Han hadde vondt i halsen // Det gjør vondt når noen ler av stemmen din. // Hva gjorde de andre rett før han ble stille?
+V: Hvorfor sluttet Isak å snakke? | Noen lo av måten han snakket på | Han var sliten | Han hadde vondt i halsen den dagen // Det gjør vondt når noen ler av stemmen din. // Hva gjorde de andre rett før han ble stille?
 V: Hvordan hjalp Leah? | Hun fortalte at bestemora snakker på samme måte | Hun kjeftet på Trym | Hun ga ham en kake // Da skjønte Isak at han ikke var alene.
 V: Hvorfor sier Trym «Ka du heite?» til slutt? | For å være vennlig og vise at det er greit | For å erte ham mer | Fordi han kommer fra Bodø // Først sier han unnskyld. // Hva sier Trym rett før?
 V: Hva mener Isak med at han «høres ut som en på tv»? | At det ikke er ekte for ham | At han vil bli skuespiller | At han snakker for høyt // Dialekten hans er en del av hvem han er. // Hvordan er det å snakke på en måte som ikke er din egen?
@@ -962,10 +963,10 @@ Eller tenk på leken der én skal løpe etter de andre og røre ved dem. Noen ka
 Derfor er det lurt å spørre når du er på et nytt sted: «Hva heter det hos deg?» Da får du et nytt ord, og kanskje en ny venn.
 
 Dialekter er ikke gale eller riktige. De forteller hvor vi kommer fra.
-V: Hva er skalken? | den første skiva på brødet | midten av brødet | smøret // Det står i den andre delen.
-V: Hva er sisten, har'n og tikken? | tre navn på samme lek | tre ulike leker | tre navn på brød // Én løper etter de andre og prøver å ta dem.
+V: Hva er skalken? | den første skiva på brødet | den myke midten av brødet | smøret // Det står i den andre delen.
+V: Hva er sisten, har'n og tikken? | tre navn på samme lek | tre ulike leker med ball | tre navn på brød // Én løper etter de andre og prøver å ta dem.
 P: Hva er det samme? | skalk = endestykke | sisten = tikken // To ord kan være navn på den samme tingen. // Hvilke ord handler om brød?
-V: Hva er forfatteren mest opptatt av? | At alle måter å snakke på er like gode | At alle bør si skalk | At brød er sunt // Les de to siste setningene. // Hva står det helt til slutt?
+V: Hva er forfatteren mest opptatt av? | At alle måter å snakke på er like gode | At alle bør slutte å si ulike ord for skalk | At brød er sunt // Les de to siste setningene. // Hva står det helt til slutt?
 V: Hva er lurt når du ikke forstår et ord? | Spørre hva det betyr | Le av det | Late som ingenting // «Hva heter det hos deg?»
 `);
 ferdighet({
@@ -1016,7 +1017,7 @@ ferdighet({
   id: "l3-hei", fag: "lesing", trinn: 3, kap: "Språk rundt oss", navn: "Hei på ti språk", ikon: "🌍", om: "Hej, hello, bures og hola: finn ord som ligner på våre.",
   forklar: () => [
     { t: "Folk hilser over hele verden, men ordene er forskjellige.", f: snakk([["🧒", "Hei!"], ["👧", "Hola!"], ["👦", "Bures!"], ["👩", "Hej!"]], { p: .8 }) },
-    { t: "Noen språk er i **slekt**. Norsk, svensk og dansk er som søsken. Engelsk og tysk er søskenbarn.", f: F.tabell([["norsk", "svensk", "dansk", "engelsk", "tysk"], ["katt", "katt", "kat", "cat", "Katze"], ["bok", "bok", "bog", "book", "Buch"]]) },
+    { t: "Noen språk er i **slekt**. Norsk, svensk og dansk er som søsken. Engelsk og tysk er søskenbarn.", f: F.tabell([["språk", "🐱", "📕"], ["norsk", "katt", "bok"], ["svensk", "katt", "bok"], ["dansk", "kat", "bog"], ["engelsk", "cat", "book"], ["tysk", "Katze", "Buch"]]) },
     { t: "Derfor kan du ofte **gjette** hva et ord betyr. Hvilket dyr er en «mouse»?", f: kort([["🐭", "mus"], "=", ["🐭", [["mouse", "rod"]]], "=", ["🐭", [["Maus", "bla"]]]], { s: 22 }) },
     { t: "Andre språk er ikke i slekt med norsk. **Samisk** og **finsk** ligner på hverandre. Se på tallet tre!", f: F.tabell([["norsk", "finsk", "nordsamisk"], ["tre", "kolme", "golbma"], ["to", "kaksi", "guokte"]]) },
     { t: "Pass på: Noen ord **lurer** deg! På polsk betyr «tak» **ja**, men på dansk betyr «tak» **takk**.", f: kort([["🇵🇱", "tak = ja"], ["🇩🇰", "tak = takk"]], { s: 20 }) }
