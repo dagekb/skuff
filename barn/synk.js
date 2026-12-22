@@ -129,9 +129,11 @@ const SYNK = (() => {
     try {
       const p = pakke(sistePakke);
       if (sistePakke && kanon(p.deler) === kanon(sistePakke.deler)) { sett("ok"); return; }
+      const body = JSON.stringify({ versjon: meta.versjon || 0, data: p });
+      // keepalive: sendingen fullføres selv om siden lukkes (nettleserne tillater det opp til 64 kB).
       const r = await fetch(API + "&gjor=lagre", {
         method: "POST", credentials: "include", cache: "no-store", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ versjon: meta.versjon || 0, data: p })
+        body, keepalive: document.visibilityState === "hidden" && body.length < 60000
       });
       const d = await r.json().catch(() => null);
       if (r.ok && d && d.ok) { meta.versjon = d.versjon; sistePakke = p; skrivMeta(); sett("ok"); }
@@ -152,12 +154,13 @@ const SYNK = (() => {
     addEventListener("pointerdown", () => { rort = true; }, { once: true, capture: true });
     sett("henter");
     runde();
-    setInterval(() => { if (document.visibilityState === "visible" && sjekkEndringer() && (status === "ok" || status === "feil")) send(); }, 8000);
+    setInterval(() => { if (document.visibilityState === "visible" && sjekkEndringer() && (status === "ok" || status === "feil")) send(); }, 5000);
     document.addEventListener("visibilitychange", () => {
       if (status === "ute" || status === "av") { if (document.visibilityState === "visible") runde(); return; }
       if (document.visibilityState === "visible") runde();
       else if (sjekkEndringer()) send();
     });
+    addEventListener("pagehide", () => { if (status === "ok" && sjekkEndringer()) send(); });
   }
   start();
   return { status: () => status, navn: () => meta.navn || "", oppdater: runde, innlogging: () => API + "&gjor=logginn", _flett: flett };
