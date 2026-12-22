@@ -9,7 +9,7 @@
 const ringSvg = (a, tekst, s = 58) => `<span class="ringen" style="--a:${klem(a, 0, 1)};--s:${s}px"><b>${tekst}</b></span>`;
 const strekene = (o, av) => `<span class="gradstrek" role="img" aria-label="${[1, 2, 3, 4, 5].map(i => `Grad ${i}: ${o.av ? Math.floor(o.g[i] / o.av * 100) : 0} prosent`).join(", ")}">${[1, 2, 3, 4, 5].map(i => `<i style="--a:${o.av ? o.g[i] / o.av : 0}"></i>`).join("")}</span>`;
 // Merket på en ferdighet. Lange merker (0,5 > 0,45) får mindre skrift, så de får plass
-const ikonet = (f, k = "") => { const t = f.ikon || FAG[f.fag].ikon, n = /\p{Extended_Pictographic}/u.test(t) ? 1 : [...t].reduce((n, c) => n + (/[¼-¾⅐-⅞]/.test(c) ? 1.8 : /[ .,:;|·i]/.test(c) ? .5 : 1), 0); return `<span class="fi${k}${n > 6 ? " mini" : n > 4 ? " smaa" : n > 3 ? " halv" : ""}" aria-hidden="true">${t}</span>`; };
+const ikonet = (f, k = "") => { const t = f.ikon || FAG[f.fag].ikon, n = /\p{Extended_Pictographic}/u.test(t) ? 1 : [...t].reduce((n, c) => n + (/[¼-¾⅐-⅞]/.test(c) ? 1.8 : /[ .,:;|·i]/.test(c) ? .5 : /[→←↔∞⇒MW]/.test(c) ? 1.5 : /[A-ZÆØÅ]/.test(c) ? 1.15 : 1), 0); return `<span class="fi${k}${n > 6 ? " mini" : n > 4 ? " smaa" : n > 3 ? " halv" : ""}" aria-hidden="true">${t}</span>`; };
 const prosent = a => a > 0 && a < .01 ? "under 1 %" : Math.floor(a * 100) + " %";
 const fagMed = t => FAGLISTE.filter(f => omraade(f, t).length);
 const figurInni = () => { try { if (!window.FIGUR) return ""; const f = SKATT.profil().figur; return f ? FIGUR.svg(f, { storrelse: 100 }).replace(/^[^]*?<svg[^>]*>/, "").replace(/<\/svg>[^]*$/, "") : ""; } catch (e) { return ""; } };
