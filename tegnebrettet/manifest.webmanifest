@@ -4,7 +4,7 @@
   "description": "Tegn, mal, fargelegg og lag bildebøker og tegnefilm.",
   "lang": "nb",
   "start_url": "/tegnebrettet/",
-  "scope": "/tegnebrettet/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#cbbcff",
   "theme_color": "#cbbcff",
