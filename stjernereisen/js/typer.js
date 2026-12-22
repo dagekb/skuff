@@ -9,6 +9,14 @@
    sjekk() svarer { ok, gitt, melding }. «gitt» slås opp i o.hvis for en egen kommentar til akkurat den feilen.
    Beskrivelsen av feltene står i OPPSKRIFT.md.
    ============================================================ */
+// Kommentaren til akkurat det svaret. Passer ikke skrivemåten, sammenliknes verdien: 5/2, 2,5 og 2 1/2 er samme feil, og 0,3846 er 5/13.
+function hvisFor(h, gitt) {
+  if (!h || gitt === undefined || gitt === null) return "";
+  if (h[gitt]) return h[gitt];
+  const v = lesTall(String(gitt)); if (!isFinite(v)) return "";
+  const k = Object.keys(h).find(k => { const q = lesTall(k), d = (/[,.](\d+)$/.exec(k) || ["", ""])[1].length; return isFinite(q) && Math.abs(q - v) <= (d > 1 ? .501 * 10 ** -d : 1e-9); });
+  return k === undefined ? "" : h[k];
+}
 const TYPER = {};
 const E = (tag, klasse, html) => { const e = document.createElement(tag); if (klasse) e.className = klasse; if (html !== undefined) e.innerHTML = html; if (tag === "button") e.type = "button"; return e; };
 // Flere svar etter hverandre i fasiten: tekst med komma, figurer på rad.

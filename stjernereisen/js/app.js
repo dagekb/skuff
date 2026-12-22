@@ -189,7 +189,7 @@ function startOkt(v) {
     if (r.ok) return dom(true, r);
     if (r.nesten && ++nesten < 4) { PLING.feil(); return melding(r.melding); }
     if (v.prove) return dom(false, r);
-    forsok++; if (forsok === 1) { PLING.feil(); if (ctrl.feil) ctrl.feil(); const m = (o.hvis && o.hvis[r.gitt]) || r.melding; melding(m || o.hint || TROST[nr % TROST.length], m && o.hint); api_endre(); const s = felt.querySelector(".svar"); s.classList.remove("rist"); void s.offsetWidth; s.classList.add("rist"); if (ctrl.straks && felt.querySelectorAll(".valgk:not(:disabled)").length < 2) dom(false, r); return; }
+    forsok++; if (forsok === 1) { PLING.feil(); if (ctrl.feil) ctrl.feil(); const m = hvisFor(o.hvis, r.gitt) || r.melding; melding(m || o.hint || TROST[nr % TROST.length], m && o.hint); api_endre(); const s = felt.querySelector(".svar"); s.classList.remove("rist"); void s.offsetWidth; s.classList.add("rist"); if (ctrl.straks && felt.querySelectorAll(".valgk:not(:disabled)").length < 2) dom(false, r); return; }
     dom(false, r);
   }
   const api_endre = () => { const b = fot.querySelector(".hoved"); if (b && ctrl) b.disabled = !ctrl.klar(); };
