@@ -40,7 +40,8 @@ function nyTilstand() {
       prisniva: "vanlig",
       dagPris: [null, null, null, null, null, null, null], // per ukedag, null = bruk prisniva
       naeringsmal: "standard",
-      personer: 1,    // antall personer, halve steg (1,5 = voksen + barn)
+      personer: 1,    // antall personer til vanlig, halve steg
+      barnTillegg: null, // legges til på dager barnet er her (fra Livsplanleggeren). null = ikke spurt ennå
       kcalMal: 2000,  // minste antall kcal per dag planleggeren skal treffe
       dessertDager: [false, false, false, false, false, false, false], // dessert per ukedag
       aktiveDager: [true, true, true, true, true, true, true], // dager det skal planlegges for
@@ -53,7 +54,9 @@ function nyTilstand() {
     },
     weeks: {},        // "2026-U32" -> { days: [ {frokost,middag,kvelds} x7 ], checked: {} }
     custom: [],       // egne oppskrifter
-    overrides: {}     // oppskrift-id -> { fjernet: [ingrediens-id, ...] }
+    overrides: {},    // oppskrift-id -> { fjernet: [ingrediens-id, ...] }
+    lager: [],        // det som er i kjøleskap, fryser og skap (se lager.js)
+    basis: {}         // ingrediens-id -> minste mengde man alltid vil ha hjemme
   };
 }
 
@@ -96,6 +99,7 @@ function migrer(st) {
     st.settings.aktiveDager = [true, true, true, true, true, true, true];
   }
   if (!st.overrides) st.overrides = {};
+  if (st.settings && !(st.settings.barnTillegg >= 0 && st.settings.barnTillegg !== null)) st.settings.barnTillegg = null;
   // Eldgammelt format het frokost/lunsj/middag – kjennetegnes ved at «kvelds»
   // mangler helt. Nyere planer HAR lunsj som eget måltid og skal ikke røres.
   for (const key in st.weeks || {}) {
@@ -112,6 +116,7 @@ function migrer(st) {
     // egne kveldsretter kan også brukes til lunsj
     if (r.slots.includes("kvelds") && !r.slots.includes("lunsj")) r.slots.push("lunsj");
   });
+  LAGER.migrer(st);
   st.versjon = 2;
   return st;
 }
@@ -138,22 +143,23 @@ function dessertPaa(dagIndex) {
 }
 
 /* Skal det planlegges mat for denne ukedagen? (false = ikke hjemme) */
-function dagAktiv(dagIndex) {
+function dagAktiv(dagIndex, mon) {
   if (state.settings.aktiveDager && state.settings.aktiveDager[dagIndex] === false) return false;
-  return !borteILivsplan(dagIndex);
+  return !borteILivsplan(dagIndex, mon);
 }
 
 /* Livsplan (skuff.no/livsplan) vet hvilke datoer man er borte og har barnet.
-   En bortedag kan likevel planlegges her («Planlegg denne dagen likevel»). */
-function livsplanStatus(i) {
-  return typeof LIVSPLAN !== "undefined" ? LIVSPLAN.status(dagDato(visMandag, i)) : { barn: false, borte: false, navn: "" };
+   En bortedag kan likevel planlegges her («Planlegg denne dagen likevel»).
+   mon er mandagen i uken det gjelder. Uten den gjelder det uken som vises. */
+function livsplanStatus(i, mon) {
+  return typeof LIVSPLAN !== "undefined" ? LIVSPLAN.status(dagDato(mon || visMandag, i)) : { barn: false, borte: false, navn: "" };
 }
-function borteILivsplan(i) {
-  const uke = state.weeks[ukeKey(visMandag)];
+function borteILivsplan(i, mon) {
+  const uke = state.weeks[ukeKey(mon || visMandag)];
   if (uke && uke.days && uke.days[i] && uke.days[i].likevel) return false;
-  return livsplanStatus(i).borte;
+  return livsplanStatus(i, mon).borte;
 }
-function barnILivsplan(i) { return livsplanStatus(i).barn; }
+function barnILivsplan(i, mon) { return livsplanStatus(i, mon).barn; }
 function antallAktiveDager() {
   let n = 0;
   for (let i = 0; i < 7; i++) if (dagAktiv(i)) n++;
@@ -161,8 +167,8 @@ function antallAktiveDager() {
 }
 
 /* Teller en dag med i pris/næring/handleliste? (hjemme og ikke slettet) */
-function dagTellesMed(uke, i) {
-  return dagAktiv(i) && !(uke.days[i] && uke.days[i].slettet);
+function dagTellesMed(uke, i, mon) {
+  return dagAktiv(i, mon) && !(uke.days[i] && uke.days[i].slettet);
 }
 function antallPlanlagte(uke) {
   let n = 0;
@@ -182,9 +188,17 @@ function dagPrisFor(dagIndex) {
   return (state.settings.dagPris && state.settings.dagPris[dagIndex]) || state.settings.prisniva;
 }
 
-/* Antall personer (mengder og priser skaleres, næring er per person) */
-function PERS() { return state.settings.personer > 0 ? state.settings.personer : 1; }
-function fmtPersoner() { return String(PERS()).replace(".", ","); }
+/* Antall personer (mengder og priser skaleres, næring er per person).
+   Uten dag: det vanlige antallet. Med dag (0 = mandag): følger kalenderen, altså
+   pluss tillegget når barnet er her, eller tallet man har satt for akkurat den dagen. */
+function PERS(i, mon) {
+  const fast = state.settings.personer > 0 ? state.settings.personer : 1;
+  if (i === undefined || i === null) return fast;
+  const uke = state.weeks[ukeKey(mon || visMandag)], dag = uke && uke.days && uke.days[i];
+  if (dag && dag.pers > 0) return dag.pers;
+  return fast + (state.settings.barnTillegg > 0 && barnILivsplan(i, mon) ? state.settings.barnTillegg : 0);
+}
+function fmtPersoner(p) { return String(p === undefined ? PERS() : p).replace(".", ","); }
 
 /* Effektive ingredienser for en oppskrift, etter brukerens tilpasninger */
 function ingFor(r) {
@@ -205,10 +219,10 @@ try {
 if (!state.settings) state = nyTilstand();
 state = migrer(state);
 
-function lagre() { localStorage.setItem(LS_KEY, JSON.stringify(state)); SKY.endret(); }
+function lagre() { LAGER.tomCache(); localStorage.setItem(LS_KEY, JSON.stringify(state)); SKY.endret(); }
 
 /* Fanen huskes mellom økter */
-const FANER = ["ukeplan", "handleliste", "oppskrifter", "matvarer", "innstillinger"];
+const FANER = ["ukeplan", "handleliste", "lager", "oppskrifter", "matvarer", "innstillinger"];
 let aktivFane = FANER.includes(state.fane) ? state.fane : "ukeplan";
 /* Uken som vises huskes mellom økter (lagret som "2026-08-03") */
 function datoNokkel(d) {
@@ -260,7 +274,8 @@ function esc(s) {
 function fmtPris(p) { return Math.round(p) + " kr"; }
 function fmtMengde(q, enhet) {
   let n = enhet === "g" ? Math.round(q) : Math.round(q * 100) / 100;
-  return String(n).replace(".", ",") + " " + enhet;
+  const flere = { skive: "skiver", pakke: "pakker", boks: "bokser", skje: "skjeer", pose: "poser" };
+  return String(n).replace(".", ",") + " " + (n > 1 && flere[enhet] || enhet);
 }
 function mandag(d) {
   const dt = new Date(d);
@@ -288,8 +303,8 @@ function dagDato(mon, i) { const d = new Date(mon); d.setDate(d.getDate() + i); 
 function alleOppskrifter() { return OPPSKRIFTER.concat(state.custom); }
 function oppskrift(id) { return alleOppskrifter().find(r => r.id === id) || null; }
 
-function prisFor(r) {
-  return ingFor(r).reduce((s, [id, q]) => s + (INGREDIENSER[id] ? INGREDIENSER[id].pris * q : 0), 0) * PERS();
+function prisFor(r, pers) {
+  return ingFor(r).reduce((s, [id, q]) => s + (INGREDIENSER[id] ? INGREDIENSER[id].pris * q : 0), 0) * (pers || PERS());
 }
 function naeringFor(r) {
   const n = {};
@@ -314,13 +329,13 @@ function drikkeNaering() {
   }
   return n;
 }
-function drikkePrisPerDag() {
+function drikkePrisPerDag(pers) {
   let s = 0;
   for (const id in state.settings.drikke || {}) {
     const ing = INGREDIENSER[id];
     if (ing) s += ing.pris * state.settings.drikke[id];
   }
-  return s * PERS();
+  return s * (pers || PERS());
 }
 
 /* Hvitelistet = tillat retten selv om den har mislikte ingredienser */
@@ -402,6 +417,9 @@ function tierFor(r, slot) {
 
 /* ---------------- Planlegging ---------------- */
 
+/* Slås på bare mens en uke eller dag lages. «Bytt» viser rettene fra lageret for seg. */
+let lagerFoerst = false;
+
 function kandidater(slot, used, unntatt, type, prisOver, dagIndex) {
   const s = state.settings;
   const prisniva = prisOver || s.prisniva;
@@ -423,6 +441,12 @@ function kandidater(slot, used, unntatt, type, prisOver, dagIndex) {
     const lett = pool.filter(r => vanskelighet(r).navn !== "Avansert");
     if (enkel.length >= 5) pool = enkel;
     else if (lett.length >= 5) pool = lett;
+  }
+
+  // Når en uke lages, kommer retter som bruker det som snart går ut i matlageret, først (se lager.js).
+  if (lagerFoerst) {
+    const fraLager = LAGER.utvalg(pool, used, dagIndex, slot);
+    if (fraLager) return fraLager;
   }
 
   // Middager bygges på det som er på tilbud i uken (se tilbud.js), uansett prisnivå.
@@ -502,6 +526,10 @@ function velgFlere(cands, dagN, antall, dagKcal) {
 function velg(cands, dagN, dagKcal) { return velgFlere(cands, dagN, 1, dagKcal)[0] || null; }
 
 function genererDag(used, dagIndex) {
+  lagerFoerst = true;
+  try { return lagDag(used, dagIndex); } finally { lagerFoerst = false; }
+}
+function lagDag(used, dagIndex) {
   if (!dagAktiv(dagIndex)) return {};
   if (state.settings.naeringsmal === "blandet") {
     const nivaer = ["standard", "hoy", "maks"];
@@ -579,9 +607,13 @@ function brukteIUke(uke, unntattDag, unntattSlot) {
 }
 
 function genererUke() {
-  const key = ukeKey(visMandag);
+  const key = ukeKey(visMandag), gammel = state.weeks[key];
   const used = new Set();
-  state.weeks[key] = { days: Array.from({ length: 7 }, (_, i) => genererDag(used, i)), checked: {} };
+  // Det som er laget, rester på planen og antall personer beholdes når uken lages på nytt.
+  const fast = i => gammel && gammel.days && gammel.days[i];
+  for (let i = 0; i < 7; i++) if (fast(i)) for (const s of SLOTS) if (LAGER.erLaget(fast(i), s) || LAGER.fraLager(fast(i), s)) used.add(fast(i)[s]);
+  used.delete(null); used.delete(undefined);
+  state.weeks[key] = { days: Array.from({ length: 7 }, (_, i) => LAGER.behold(fast(i), genererDag(used, i))), checked: {} };
   lagre(); render();
 }
 
@@ -722,9 +754,7 @@ function genererDagNr(i) {
   if (!uke || !dagAktiv(i)) return;
   const used = new Set();
   uke.days.forEach((d, j) => { if (j !== i) for (const s of SLOTS) if (d[s]) used.add(d[s]); });
-  const likevel = uke.days[i] && uke.days[i].likevel;
-  uke.days[i] = genererDag(used, i);
-  if (likevel) uke.days[i].likevel = true;
+  uke.days[i] = LAGER.behold(uke.days[i], genererDag(used, i));
   lagre(); render();
 }
 
@@ -733,6 +763,7 @@ function slettDag(i) {
   const uke = hentUke(ukeKey(visMandag));
   if (!uke) return;
   for (const s of SLOTS) uke.days[i][s] = null;
+  delete uke.days[i].fra;
   uke.days[i].slettet = true;
   lagre(); render();
   visToast(DAGNAVN[i] + " er tømt. Bruk «Planlegg dagen» for å fylle den igjen.");
@@ -895,7 +926,7 @@ function fordeltUtvalg(pool, dagN, dagKcal, type) {
 }
 
 function tegnBytt() {
-  const { i, slot } = byttKtx;
+  const { i, slot } = byttKtx, pers = PERS(i);
   // dessertplassen har bare dessertretter; ellers kan man velge fritt
   const valgbare = slot === "dessert" ? ["dessert"]
     : ["vanlig", "smoothie", "egg", "brodskive", "lett"];
@@ -915,8 +946,9 @@ function tegnBytt() {
     return `<button class="forslag-kort" onclick="velgByttRett('${r.id}')">
       <span class="fk-navn">${erFavoritt(r.id) ? "⭐ " : ""}${TYPEIKON[r.type]} ${esc(r.navn)}</span>
       <span class="fk-ing">${esc(hovedIng)}</span>
-      ${TILBUD.varerI(r).length ? `<span class="fk-tilbud">🏷️ På tilbud: ${esc(TILBUD.varerI(r).map(x => INGREDIENSER[x].navn).join(", "))}${TILBUD.sparTekst(TILBUD.sparRett(r)) ? " · 💰 " + TILBUD.sparTekst(TILBUD.sparRett(r)) : ""}</span>` : ""}
-      <span class="fk-meta"><span class="fk-pris">≈ ${fmtPris(prisFor(r))}</span>
+      ${TILBUD.varerI(r).length ? `<span class="fk-tilbud">🏷️ På tilbud: ${esc(TILBUD.varerI(r).map(x => INGREDIENSER[x].navn).join(", "))}${TILBUD.sparTekst(TILBUD.sparRett(r, null, pers)) ? " · 💰 " + TILBUD.sparTekst(TILBUD.sparRett(r, null, pers)) : ""}</span>` : ""}
+      ${LAGER_UI.harLinje(r, pers)}
+      <span class="fk-meta"><span class="fk-pris">≈ ${fmtPris(prisFor(r, pers))}</span>
       <span class="fk-dekning">⚡ ${Math.round(energiFor(r))} kcal</span>
       <span class="fk-dekning">+${gevinst} % dekning</span>
       <span class="fk-dekning">${vanskelighet(r).ikon} ${vanskelighet(r).navn}</span></span>
@@ -948,6 +980,7 @@ function tegnBytt() {
       <h3>Prisnivå</h3>
       <div class="typevalg-gruppe">${prisChips}</div>
     </div>
+    ${LAGER_UI.byttDel(i, slot)}
     ${forslagHTML}
     <div class="modal-knapper">
       <button onclick="lukkModal()">Avbryt</button>
@@ -962,6 +995,7 @@ function velgByttRett(id) {
   const r = oppskrift(id);
   if (!uke || !r) return;
   uke.days[i][slot] = id;
+  if (uke.days[i].fra) delete uke.days[i].fra[slot];
   lagre(); render(); lukkModal();
   visToast("Måltidet er byttet til «" + r.navn + "».");
 }
@@ -976,9 +1010,11 @@ function ryddUke() {
   uke.days.forEach((dag, i) => {
     if (!dagAktiv(i) || dag.slettet) {
       for (const slot of SLOTS) dag[slot] = null;
+      delete dag.fra;
       return;
     }
     for (const slot of SLOTS) {
+      if (LAGER.fraLager(dag, slot) || LAGER.erLaget(dag, slot)) continue;
       if (slot === "dessert" && !dessertPaa(i)) { dag.dessert = null; continue; }
       if (typeFor(i, slot) === "ingen") { dag[slot] = null; continue; }
       const r = oppskrift(dag[slot]);
@@ -1093,11 +1129,34 @@ function dekning(n) {
   const keys = Object.keys(NAERINGSSTOFF);
   return Math.round(keys.reduce((s, k) => s + Math.min(100, n[k] || 0), 0) / keys.length);
 }
-function dagPris(dag) {
+function dagPris(dag, pers) {
   return SLOTS.reduce((s, slot) => {
     const r = oppskrift(dag[slot]);
-    return s + (r ? prisFor(r) : 0);
-  }, drikkePrisPerDag());
+    // Rester er alt betalt den dagen de ble laget.
+    return s + (r && !LAGER.fraLager(dag, slot) ? prisFor(r, pers) : 0);
+  }, drikkePrisPerDag(pers));
+}
+
+/* Alt som trengs til måltidene i en uke: ingrediens-id -> mengde.
+   valg.fraDag: bare fra den ukedagen. valg.bareIgjen: ikke det som alt er laget. */
+function ukeBehov(uke, mon, valg) {
+  const v = valg || {}, map = {};
+  let drikkere = 0;   // personer ganger dager
+  uke.days.forEach((d, i) => {
+    if (i < (v.fraDag || 0) || !dagTellesMed(uke, i, mon)) return;
+    const p = PERS(i, mon);
+    for (const slot of SLOTS) {
+      const r = oppskrift(d[slot]);
+      if (!r || LAGER.fraLager(d, slot) || (v.bareIgjen && LAGER.erLaget(d, slot))) continue;
+      for (const [id, q] of ingFor(r)) map[id] = (map[id] || 0) + q * p;
+    }
+    if (!(v.bareIgjen && d.laget && d.laget._drikke)) drikkere += p;
+  });
+  // ekstra porsjoner som skal i fryseren (storkok)
+  for (const x of STORKOK.ekstra(uke)) for (const [id, q] of ingFor(oppskrift(x.rett))) map[id] = (map[id] || 0) + q * x.pers;
+  // fast daglig drikke for dagene som er planlagt
+  if (drikkere) for (const id in state.settings.drikke || {}) map[id] = (map[id] || 0) + state.settings.drikke[id] * drikkere;
+  return map;
 }
 
 /* Formater absolutt mengde av et næringsstoff ut fra %-dekning */
@@ -1127,12 +1186,14 @@ function naeringBarer(n) {
 const app = document.getElementById("app");
 
 function render() {
+  LAGER.tomCache();
   document.querySelectorAll(".fane").forEach(b =>
     b.classList.toggle("aktiv", b.dataset.fane === aktivFane));
   if (aktivFane === "ukeplan") renderUkeplan();
   else if (aktivFane === "handleliste") renderHandleliste();
   else if (aktivFane === "oppskrifter") renderOppskrifter();
   else if (aktivFane === "matvarer") renderMatvarer();
+  else if (aktivFane === "lager") LAGER_UI.renderLager();
   else renderInnstillinger();
 }
 
@@ -1155,12 +1216,15 @@ function renderUkeplan() {
       <button onclick="nesteUke()" title="Neste uke">▶</button>
     </div>
     <div class="verktoy-hoyre">
-      <span class="nivaamerke">👥 ${fmtPersoner()} pers · 💰 ${PRISNIVA[state.settings.prisniva]}</span>
+      <span class="nivaamerke">👥 ${persSpenn()} pers · 💰 ${PRISNIVA[state.settings.prisniva]}</span>
+      ${uke && !LAGER.erForbi(visMandag) ? `<button onclick="STORKOK.start()" title="Lag flere middager i én økt">🍲 Storkok</button>` : ""}
       <button class="primar" onclick="bekreftGenererUke()">${uke ? "🔄 Generer uken på nytt" : "✨ Generer denne uken"}</button>
     </div>
   </section>`;
 
+  html += LAGER_UI.ukekort();
   html += TILBUD.ukeboks();
+  html += STORKOK.kortlinje();
 
   if (!uke) {
     html += `<div class="tomt">
@@ -1172,7 +1236,7 @@ function renderUkeplan() {
   }
 
   const aktive = Math.max(1, antallPlanlagte(uke));
-  const ukePris = uke.days.reduce((s, d, i) => s + (dagTellesMed(uke, i) ? dagPris(d) : 0), 0);
+  const ukePris = uke.days.reduce((s, d, i) => s + (dagTellesMed(uke, i) ? dagPris(d, PERS(i)) : 0), 0);
   // Prisen huskes på uken, så Pengeplanleggeren kan sammenligne med det man faktisk brukte på mat.
   if (uke.pris !== Math.round(ukePris)) { uke.pris = Math.round(ukePris); localStorage.setItem(LS_KEY, JSON.stringify(state)); }
   const matUke = typeof PENGER !== "undefined" ? PENGER.matUke() : null;
@@ -1239,37 +1303,42 @@ function renderUkeplan() {
       return;
     }
     const n = dagNaering(dag);
-    const dk = dekning(n);
+    const dk = dekning(n), pers = PERS(i);
     html += `
-    <article class="dagkort">
+    <article class="dagkort ${LAGER.iso(dato) === LAGER.iso(LAGER.iDag()) ? "er-idag" : ""}">
       <header class="daghode">
         <h3>${DAGNAVN[i]} <span class="dato">${datoStr(dato)}</span>${barnILivsplan(i) ? ` <span class="barnchip" title="Du har ${esc(livsplanStatus(i).navn)} denne dagen (fra Livsplan)">👧 ${esc(livsplanStatus(i).navn)}</span>` : ""}</h3>
         <div class="daghode-hoyre">
-          <span class="dagpris">≈ ${fmtPris(dagPris(dag))}</span>
+          <button class="perschip ${dag.pers ? "egen" : ""}" onclick="visDagPersoner(${i})" title="Antall personer denne dagen. Trykk for å endre." aria-label="${fmtPersoner(pers)} personer, trykk for å endre">👥 ${fmtPersoner(pers)}</button>
+          <span class="dagpris">≈ ${fmtPris(dagPris(dag, pers))}</span>
           <button class="ikonknapp" onclick="visGenererDag(${i})" title="Generer hele dagen på nytt">🔄</button>
           <button class="ikonknapp" onclick="slettDag(${i})" title="Tøm hele dagen">🗑️</button>
         </div>
       </header>`;
     for (const slot of SLOTS) {
-      if (slot === "dessert" && !dessertPaa(i)) continue;
       const r = oppskrift(dag[slot]);
-      if (!r && typeFor(i, slot) === "ingen") continue;
+      const rester = LAGER.fraLager(dag, slot), laget = LAGER.erLaget(dag, slot);
+      if (!rester && !laget && !r && slot === "dessert" && !dessertPaa(i)) continue;
+      if (!rester && !r && typeFor(i, slot) === "ingen") continue;
+      if (rester || laget) { html += LAGER_UI.ferdigMaaltid(i, slot, r, rester, laget); continue; }
       const advarsler = r ? mislikteI(r) : [];
       html += `
       <div class="maaltid ${advarsler.length ? "med-advarsel" : ""}">
         <div class="m-topp">
           <span class="m-slot">${TYPEIKON[r ? r.type : typeFor(i, slot)]} ${SLOTNAVN[slot]}</span>
-          ${r ? `<span class="m-pris">≈ ${fmtPris(prisFor(r))}</span>` : ""}
+          ${r ? `<span class="m-pris">≈ ${fmtPris(prisFor(r, pers))}</span>` : ""}
         </div>
         ${r ? `
-        <button class="m-navn" onclick="visOppskrift('${r.id}')">${erFavoritt(r.id) ? "⭐ " : ""}${esc(r.navn)}</button>
-        ${slot === "middag" ? TILBUD.linje(r) : ""}
+        <button class="m-navn" onclick="visOppskrift('${r.id}', ${i}, '${slot}')">${erFavoritt(r.id) ? "⭐ " : ""}${esc(r.navn)}</button>
+        ${LAGER_UI.maaltidLinje(i, slot)}
+        ${slot === "middag" ? TILBUD.linje(r, pers) : ""}
         ${advarsler.length ? `<p class="m-advarsel">⚠️ Inneholder noe du ikke liker: ${esc(advarsler.join(", "))}
           <button class="lenkeknapp" onclick="hvitelist('${r.id}')">Tillat likevel</button></p>` : ""}
         <div class="m-knapper">
-          <button class="m-oppskrift" onclick="visOppskrift('${r.id}')" title="Se oppskrift">📖 Oppskrift</button>
+          <button onclick="KOKK.start('${r.id}', { i: ${i}, slot: '${slot}' })" title="Lag retten steg for steg">👩‍🍳 Lag</button>
+          <button onclick="LAGER_UI.visLaget(${i}, '${slot}')" title="Maten er laget: trekk ingrediensene fra matlageret">✓ Laget</button>
           <button onclick="visBytt(${i}, '${slot}')" title="Bytt til en annen rett">🔄 Bytt</button>
-          <button onclick="visLikerIkke('${r.id}')" title="Fjern retten for godt og bytt">🚫 Liker ikke</button>
+          <button class="m-liker" onclick="visLikerIkke('${r.id}')" title="Fjern retten for godt og bytt" aria-label="Liker ikke">🚫<span class="m-likertekst"> Liker ikke</span></button>
         </div>` : `
         <p class="m-mangler">Ingen rett tilgjengelig – sjekk blokkeringer/mislikte ingredienser.</p>
         <div class="m-knapper"><button onclick="visBytt(${i}, '${slot}')">🔄 Velg rett</button></div>`}
@@ -1287,6 +1356,44 @@ function renderUkeplan() {
 
   html += `</section>`;
   app.innerHTML = html;
+}
+
+/* «1» eller «1–1,5» når antallet varierer gjennom uken */
+function persSpenn() {
+  const uke = hentUke(ukeKey(visMandag)), alle = [];
+  for (let i = 0; i < 7; i++) if (uke ? dagTellesMed(uke, i) : dagAktiv(i)) alle.push(PERS(i));
+  if (!alle.length) return fmtPersoner();
+  const lav = Math.min(...alle), hoy = Math.max(...alle);
+  return lav === hoy ? fmtPersoner(lav) : fmtPersoner(lav) + "–" + fmtPersoner(hoy);
+}
+
+/* Eget antall personer for én dag, for eksempel når det kommer gjester */
+function visDagPersoner(i) {
+  const uke = hentUke(ukeKey(visMandag));
+  if (!uke) return;
+  const dag = uke.days[i], p = PERS(i), st = livsplanStatus(i);
+  document.getElementById("modal-innhold").innerHTML = `
+    <h2>👥 Hvor mange spiser på ${DAGNAVN[i].toLowerCase()}?</h2>
+    <p>Mengder, pris og handleliste følger dette tallet.</p>
+    <div class="teller stor">
+      <button onclick="settDagPersoner(${i}, ${p - 0.5})" aria-label="Færre" ${p <= 0.5 ? "disabled" : ""}>−</button>
+      <output>${fmtPersoner(p)}</output>
+      <button onclick="settDagPersoner(${i}, ${p + 0.5})" aria-label="Flere">+</button>
+    </div>
+    <p class="liten">${dag.pers ? "Dette tallet gjelder bare denne dagen."
+      : st.barn && state.settings.barnTillegg > 0 ? `Vanlig antall (${fmtPersoner()}) pluss ${fmtPersoner(state.settings.barnTillegg)} fordi ${esc(st.navn)} er her.`
+      : "Dette er det vanlige antallet fra innstillingene."}</p>
+    <div class="modal-knapper">
+      ${dag.pers ? `<button onclick="settDagPersoner(${i}, 0)">↩️ Følg kalenderen</button>` : ""}
+      <button class="primar" onclick="lukkModal()">Ferdig</button>
+    </div>`;
+  document.getElementById("modal-overlay").hidden = false;
+}
+function settDagPersoner(i, p) {
+  const uke = hentUke(ukeKey(visMandag));
+  if (!uke) return;
+  if (p > 0) uke.days[i].pers = Math.min(20, Math.round(p * 2) / 2); else delete uke.days[i].pers;
+  lagre(); render(); visDagPersoner(i);
 }
 
 function forrigeUke() { visMandag = dagDato(visMandag, -7); huskUke(); render(); }
@@ -1318,29 +1425,20 @@ function renderHandleliste() {
     app.innerHTML = html;
     return;
   }
+  const hl = LAGER.handleliste(uke, visMandag);
+  html += LAGER_UI.listetopp(hl);
   html += TILBUD.butikkboks(uke);
 
-  const map = {};
-  uke.days.forEach((d, i) => {
-    if (!dagTellesMed(uke, i)) return;
-    for (const slot of SLOTS) {
-      const r = oppskrift(d[slot]);
-      if (!r) continue;
-      for (const [id, q] of ingFor(r)) map[id] = (map[id] || 0) + q * PERS();
-    }
-  });
-  // fast daglig drikke × antall planlagte dager
-  for (const id in state.settings.drikke || {}) {
-    map[id] = (map[id] || 0) + state.settings.drikke[id] * antallPlanlagte(uke) * PERS();
-  }
-
-  const grupper = {};
-  let total = 0;
-  for (const id in map) {
-    const ing = INGREDIENSER[id];
+  const grupper = {}, harAlt = [];
+  let total = 0, igjen = 0;
+  for (const id in hl.hele) if (INGREDIENSER[id]) total += INGREDIENSER[id].pris * hl.hele[id];
+  for (const id in hl.rader) {
+    const ing = INGREDIENSER[id], rad = hl.rader[id];
     if (!ing) continue;
-    (grupper[ing.kat] = grupper[ing.kat] || []).push({ id, q: map[id], ing });
-    total += ing.pris * map[id];
+    rad.ing = ing;
+    if (!rad.krysset && rad.kjop <= 0) { harAlt.push(rad); continue; }
+    if (!rad.krysset) igjen += ing.pris * rad.kjop;
+    (grupper[ing.kat] = grupper[ing.kat] || []).push(rad);
   }
 
   html += `<section class="handleliste">`;
@@ -1350,23 +1448,26 @@ function renderHandleliste() {
     grupper[kat].sort((a, b) => a.ing.navn.localeCompare(b.ing.navn, "nb"));
     html += `<div class="hl-gruppe"><h3>${kat}</h3><ul>`;
     for (const rad of grupper[kat]) {
-      const kryss = uke.checked && uke.checked[rad.id];
       const mislikt = state.settings.dislikes.includes(rad.id);
-      html += `<li class="${kryss ? "krysset" : ""}">
-        <input type="checkbox" ${kryss ? "checked" : ""} onchange="kryssAv('${rad.id}')">
+      const q = rad.krysset ? rad.behov || rad.kjop : rad.kjop;
+      html += `<li class="${rad.krysset ? "krysset" : ""}">
+        <input type="checkbox" id="hl-${rad.id}" ${rad.krysset ? "checked" : ""} onchange="kryssAv('${rad.id}')" aria-label="${esc(rad.ing.navn)}">
         <button class="hl-navn mv-lenke" onclick="visMatvare('${rad.id}')" title="Se bilde og info">${esc(rad.ing.navn)}</button>
         ${TILBUD.merke(rad.id)}
-        <span class="hl-mengde">${fmtMengde(rad.q, rad.ing.enhet)}</span>
-        <span class="hl-pris">≈ ${fmtPris(rad.ing.pris * rad.q)}</span>
+        <span class="hl-mengde">${q > 0 ? fmtMengde(q, rad.ing.enhet) : ""}</span>
+        <span class="hl-pris">${q > 0 ? "≈ " + fmtPris(rad.ing.pris * q) : ""}</span>
         ${mislikt
           ? `<span class="hl-misliktmerke" title="Ligger i «ting jeg ikke liker»">🚫</span>`
-          : `<button class="hl-mislik" onclick="leggTilMislikt('${rad.id}')" title="Liker ikke – legg i «ting jeg ikke liker»">🚫</button>`}
+          : `<button class="hl-mislik" onclick="leggTilMislikt('${rad.id}')" title="Liker ikke – legg i «ting jeg ikke liker»" aria-label="Liker ikke ${esc(rad.ing.navn)}">🚫</button>`}
+        ${LAGER_UI.radInfo(rad)}
       </li>`;
     }
     html += `</ul></div>`;
   }
+  html += LAGER_UI.harAltBoks(harAlt);
   html += `
     <div class="hl-total">Estimert totalpris for uken: <strong>${fmtPris(total)}</strong>
+    ${LAGER.iBruk() && Math.round(igjen) !== Math.round(total) ? `<br>Igjen å kjøpe: <strong>${fmtPris(igjen)}</strong>` : ""}
     <p class="liten">Prisene er estimater basert på mengden som brukes i oppskriftene.</p></div>
   </section>`;
   app.innerHTML = html;
@@ -1375,29 +1476,22 @@ function renderHandleliste() {
 function kryssAv(id) {
   const uke = hentUke(ukeKey(visMandag));
   if (!uke) return;
-  uke.checked = uke.checked || {};
-  uke.checked[id] = !uke.checked[id];
+  const v = LAGER.kryss(id, uke, visMandag);
   lagre(); render();
+  // Nettleseren mister fokus når listen tegnes på nytt. Da virker ikke tastaturet videre.
+  const felt = document.getElementById("hl-" + id);
+  if (felt) felt.focus({ preventScroll: true });
+  if (v) visToast(`${LAGER.STEDIKON[v.sted]} ${v.navn} (${VARER.mengde(v.mengde, v.enhet)}) er lagt i lageret`, "Endre", () => LAGER_UI.visVare(v.id));
 }
 
 function kopierListe() {
   const uke = hentUke(ukeKey(visMandag));
   if (!uke) return;
-  const map = {};
-  uke.days.forEach((d, i) => {
-    if (!dagTellesMed(uke, i)) return;
-    for (const slot of SLOTS) {
-      const r = oppskrift(d[slot]);
-      if (!r) continue;
-      for (const [id, q] of ingFor(r)) map[id] = (map[id] || 0) + q * PERS();
-    }
-  });
-  for (const id in state.settings.drikke || {}) {
-    map[id] = (map[id] || 0) + state.settings.drikke[id] * antallPlanlagte(uke) * PERS();
-  }
-  const linjer = Object.keys(map)
-    .map(id => ({ ing: INGREDIENSER[id], q: map[id] }))
-    .filter(x => x.ing)
+  // Bare det som faktisk må kjøpes. Uten varer i lageret er det hele listen.
+  const rader = LAGER.handleliste(uke, visMandag).rader;
+  const linjer = Object.keys(rader)
+    .map(id => ({ ing: INGREDIENSER[id], q: rader[id].krysset && rader[id].kjopt ? 0 : rader[id].kjop }))
+    .filter(x => x.ing && x.q > 0)
     .sort((a, b) => (a.ing.kat + a.ing.navn).localeCompare(b.ing.kat + b.ing.navn, "nb"))
     .map(x => `${x.ing.navn}: ${fmtMengde(x.q, x.ing.enhet)}`);
   const { uke: ukeNr } = ukeInfo(visMandag);
@@ -1641,6 +1735,7 @@ function renderInnstillinger() {
   let html = `
   <section class="innstillinger">
     ${TILBUD.innstillingsboks()}
+    ${LAGER_UI.innstillingsboks()}
 
     <div class="inn-boks bred">
       <h3>🍽️ Måltidstyper</h3>
@@ -1665,16 +1760,22 @@ function renderInnstillinger() {
 
     <div class="inn-boks">
       <h3>👥 Antall personer</h3>
-      <p class="liten">Mengder og priser skaleres etter dette. Halve steg er lov –
-         f.eks. 1,5 for en voksen og et barn.</p>
+      <p class="liten">Så mange spiser til vanlig. Mengder, priser og handleliste følger tallet. Halve steg er lov.</p>
       <div class="skjemarad">
         <button onclick="endrePersoner(-0.5)">−</button>
         <input type="number" id="personer-felt" step="0.5" min="0.5" max="20"
                value="${PERS()}" onchange="settPersoner(this.value)" style="width:90px">
         <button onclick="endrePersoner(0.5)">+</button>
-        <span class="liten">personer</span>
+        <span class="liten">personer til vanlig</span>
       </div>
-      <p class="liten">Næringsdekningen vises alltid per person.</p>
+      <h3>👧 Når barnet er her</h3>
+      <p class="liten">Legges til de dagene Livsplanleggeren sier at barnet er hos deg, så listen er riktig dag for dag.
+         Det passer når tallet over bare gjelder deg.</p>
+      <div class="typevalg-gruppe">
+        ${[0, 0.5, 1, 1.5, 2].map(x => `<label class="typevalg ${(s.barnTillegg || 0) === x ? "valgt" : ""}">
+          <input type="radio" name="barntillegg" ${(s.barnTillegg || 0) === x ? "checked" : ""} onchange="settBarnTillegg(${x})"> ${x ? "+ " + fmtPersoner(x) : "Ingenting"}</label>`).join("")}
+      </div>
+      <p class="liten">Får du gjester en dag, trykker du på 👥 på dagen i ukeplanen. Næringsdekningen vises alltid per person.</p>
     </div>
 
     <div class="inn-boks">
@@ -1822,6 +1923,7 @@ function byttTilType(i, slot) {
   if (!uke) return;
   const r = oppskrift(uke.days[i][slot]);
   const type = typeFor(i, slot);
+  if (LAGER.fraLager(uke.days[i], slot) || LAGER.erLaget(uke.days[i], slot)) return;
   if (type === "ingen") { uke.days[i][slot] = null; return; }
   if (r && (r.type === type || (type === "lett" && LETTE_TYPER.includes(r.type)))) return;
   const used = brukteIUke(uke, i, slot);
@@ -1856,6 +1958,10 @@ function settPersoner(v) {
   lagre(); render();
 }
 function endrePersoner(d) { settPersoner(PERS() + d); }
+function settBarnTillegg(x) {
+  state.settings.barnTillegg = x;
+  lagre(); render();
+}
 
 function settButikk(b) {
   if (!BUTIKKER[b]) return;
@@ -1881,9 +1987,10 @@ function settDagAktiv(i, paa) {
     if (paa) {
       const used = new Set();
       uke.days.forEach((d, j) => { if (j !== i) for (const s of SLOTS) if (d[s]) used.add(d[s]); });
-      uke.days[i] = genererDag(used, i);
+      uke.days[i] = LAGER.behold(uke.days[i], genererDag(used, i));
     } else {
       for (const s of SLOTS) uke.days[i][s] = null;
+      delete uke.days[i].fra;
     }
   }
   lagre(); render();
@@ -1938,9 +2045,16 @@ function nullstillAlt() {
 
 /* ---- Modal (oppskriftsvisning) ---- */
 
-function visOppskrift(id) {
+/* i og slot sier hvilket måltid i planen det gjelder, så mengdene følger den dagen. */
+let oppKtx = null;
+function visOppskrift(id, i, slot, nyttPers) {
   const r = oppskrift(id);
   if (!r) return;
+  // Tegnes den samme oppskriften på nytt (favoritt, fjernet ingrediens), beholdes måltidet og antallet.
+  const samme = i === undefined && oppKtx && oppKtx.id === id && !document.getElementById("modal-overlay").hidden;
+  if (!samme) oppKtx = { id, i, slot, pers: PERS(i) };
+  if (nyttPers) oppKtx.pers = Math.max(0.5, Math.min(20, nyttPers));
+  const pers = oppKtx.pers, iPlan = oppKtx.slot ? `{ i: ${oppKtx.i}, slot: '${oppKtx.slot}', pers: ${pers} }` : `{ pers: ${pers} }`;
   const n = naeringFor(r);
   const blokkert = state.settings.blocked.includes(r.id);
   const o = state.overrides[r.id];
@@ -1951,25 +2065,36 @@ function visOppskrift(id) {
     <p class="modal-meta">
       <span class="merke">${TYPENAVN[r.type]}</span>
       <span class="merke">${r.slots.map(s => SLOTNAVN[s]).join(", ")}</span>
-      <span class="merke pris">≈ ${fmtPris(prisFor(r))} for ${fmtPersoner()} pers</span>
+      <span class="merke pris">≈ ${fmtPris(prisFor(r, pers))} for ${fmtPersoner(pers)} pers</span>
       <span class="merke">⚡ ${Math.round(energiFor(r))} kcal per porsjon</span>
       <span class="merke">${vanskelighet(r).ikon} ${vanskelighet(r).navn}</span>
       ${erTilpasset(r) ? `<span class="merke gulm">✂️ Tilpasset</span>` : ""}
       ${harMisliktIngrediens(r) && erHvitelistet(r.id) ? `<span class="merke gronnm">✔️ Tillatt likevel</span>` : ""}
     </p>
+    <div class="opp-lag">
+      <button class="primar" onclick="lukkModal(); KOKK.start('${r.id}', ${iPlan})">👩‍🍳 Lag steg for steg</button>
+      <button onclick="LAGER_UI.visLagetRett('${r.id}', ${iPlan})">✓ Laget</button>
+    </div>
+    ${LAGER_UI.harLinje(r, pers)}
     <div class="modal-kolonner">
       <div>
-        <h3>Ingredienser <span class="liten">(for ${fmtPersoner()} personer)</span></h3>
+        <h3>Ingredienser</h3>
+        <div class="teller">
+          <button onclick="visOppskrift('${r.id}', undefined, undefined, ${pers - 0.5})" aria-label="Færre personer" ${pers <= 0.5 ? "disabled" : ""}>−</button>
+          <output>${fmtPersoner(pers)} ${pers === 1 ? "person" : "personer"}</output>
+          <button onclick="visOppskrift('${r.id}', undefined, undefined, ${pers + 0.5})" aria-label="Flere personer">+</button>
+        </div>
         <ul class="ing-liste">
           ${r.ing.map(([iid, q]) => {
             const ing = INGREDIENSER[iid];
             if (!ing) return "";
             const erFjernet = fjernet.includes(iid);
             return `<li class="${erFjernet ? "ing-fjernet" : ""}">
-              <span>${fmtMengde(q * PERS(), ing.enhet)}</span>
+              <span>${fmtMengde(q * pers, ing.enhet)}</span>
               <button class="mv-lenke" onclick="visMatvare('${iid}')" title="Se bilde og info">${esc(ing.navn)}</button>
               ${erFjernet ? "" : TILBUD.merke(iid)}
-              <span class="ing-pris">${erFjernet ? "" : fmtPris(ing.pris * q * PERS())}</span>
+              ${erFjernet ? "" : LAGER_UI.ingMerke(iid, q * pers)}
+              <span class="ing-pris">${erFjernet ? "" : fmtPris(ing.pris * q * pers)}</span>
               ${erFjernet
                 ? `<button class="ing-knapp" onclick="angreIngrediens('${r.id}','${iid}')" title="Ta ingrediensen inn igjen">↩️</button>`
                 : `<button class="ing-knapp" onclick="fjernIngrediens('${r.id}','${iid}')" title="Ta vekk fra denne oppskriften">✕</button>`}
@@ -2033,7 +2158,7 @@ function tilbakestillOppskrift(rid) {
   lagre(); render(); visOppskrift(rid);
 }
 
-function lukkModal() { document.getElementById("modal-overlay").hidden = true; }
+function lukkModal() { document.getElementById("modal-overlay").hidden = true; LAGER_UI.lukket(); }
 
 /* ---- Matvarer-fanen: oversikt over alle ingrediensene ---- */
 
@@ -2172,16 +2297,28 @@ function lukkMatvare() { document.getElementById("matvare-overlay").hidden = tru
 
 /* ---- Toast ---- */
 
-function visToast(tekst) {
+/* knapp og gjor er valgfrie: «Angre» eller «Endre» rett i meldingen */
+let toastTid = null;
+function visToast(tekst, knapp, gjor) {
   let t = document.getElementById("toast");
   if (!t) {
     t = document.createElement("div");
     t.id = "toast";
+    t.setAttribute("role", "status");
     document.body.appendChild(t);
   }
   t.textContent = tekst;
+  t.classList.toggle("med-knapp", !!knapp);
+  if (knapp) {
+    const k = document.createElement("button");
+    k.type = "button";
+    k.textContent = knapp;
+    k.onclick = () => { t.classList.remove("vis"); gjor(); };
+    t.appendChild(k);
+  }
   t.classList.add("vis");
-  setTimeout(() => t.classList.remove("vis"), 2500);
+  clearTimeout(toastTid);
+  toastTid = setTimeout(() => t.classList.remove("vis"), knapp ? 6000 : 2500);
 }
 
 /* ---- Oppstart ---- */
@@ -2201,7 +2338,7 @@ document.getElementById("matvare-overlay").addEventListener("click", e => {
   if (e.target.id === "matvare-overlay") lukkMatvare();
 });
 document.addEventListener("keydown", e => {
-  if (e.key !== "Escape") return;
+  if (e.key !== "Escape" || document.querySelector(".fullskjerm")) return;
   if (!document.getElementById("matvare-overlay").hidden) lukkMatvare();
   else lukkModal();
 });
@@ -2212,6 +2349,8 @@ document.addEventListener("keydown", e => {
 const vareFraLenke = new URLSearchParams(location.search).get("vare");
 // Fra Livsplan: /matplan/?oppskrift=id åpner oppskriften.
 const oppskriftFraLenke = new URLSearchParams(location.search).get("oppskrift");
+// /matplan/?kokk=id åpner kokkemodus, /matplan/?fane=lager åpner matlageret.
+const kokkFraLenke = new URLSearchParams(location.search).get("kokk");
 // Fra Livsplanleggeren: ?uke=2026-12-07 viser den uken (og lager den hvis den mangler), ?fane=handleliste åpner handlelisten.
 const lenkeUke = new URLSearchParams(location.search).get("uke");
 const lenkeFane = new URLSearchParams(location.search).get("fane");
@@ -2220,12 +2359,18 @@ if (FANER.includes(lenkeFane)) aktivFane = lenkeFane;
 if (lenkeUke || lenkeFane) history.replaceState(null, "", location.pathname);
 if (hentUke(ukeKey(visMandag))) render();
 else app.innerHTML = `<div class="tomt"><p>🏷️ Henter ukens tilbud …</p></div>`;
+KOKK.init();
 SKY.start();
 // Tall fra Pengeplanleggeren (matbudsjettet) hentes fra databasen hvis de ikke er på denne enheten.
 if (typeof PENGER !== "undefined") PENGER.hent().then(nytt => { if (nytt) render(); });
 SKY.klar(() => TILBUD.klar(() => {
+  LAGER_UI.oppstart();
   if (!hentUke(ukeKey(visMandag))) genererUke();
   else render();
+  if (kokkFraLenke && oppskrift(kokkFraLenke)) {
+    KOKK.start(kokkFraLenke, KOKK.finnMaaltid(kokkFraLenke));
+    history.replaceState(null, "", location.pathname);
+  }
   // Fra tilbudssiden: /matplan/?vare=kjottdeig viser middager med den varen.
   if (vareFraLenke && INGREDIENSER[vareFraLenke]) {
     if (aktivFane !== "ukeplan") { aktivFane = "ukeplan"; render(); }

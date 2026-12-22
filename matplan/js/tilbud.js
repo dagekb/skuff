@@ -191,11 +191,12 @@ const TILBUD = (() => {
     const a = andel(t);
     return { kr: INGREDIENSER[id].pris * mengde * (a == null ? ANTATT : a), t, antatt: a == null };
   }
-  function sparRett(r, mon) {
+  // pers: antall personer den dagen retten lages (ellers det vanlige antallet).
+  function sparRett(r, mon, pers) {
     let kr = 0;
     for (const [id, q] of ingFor(r)) {
       const l = forVare(id, mon);
-      if (l.length) kr += sparPaVare(id, q * PERS(), l).kr;
+      if (l.length) kr += sparPaVare(id, q * (pers || PERS()), l).kr;
     }
     return kr;
   }
@@ -206,9 +207,10 @@ const TILBUD = (() => {
     const map = {};
     uke.days.forEach((d, i) => {
       if (!dagTellesMed(uke, i)) return;
+      const p = PERS(i);
       for (const slot of SLOTS) {
-        const r = oppskrift(d[slot]);
-        if (r) for (const [id, q] of ingFor(r)) map[id] = (map[id] || 0) + q * PERS();
+        const r = !LAGER.fraLager(d, slot) && oppskrift(d[slot]);
+        if (r) for (const [id, q] of ingFor(r)) map[id] = (map[id] || 0) + q * p;
       }
     });
     return map;
@@ -221,13 +223,13 @@ const TILBUD = (() => {
   }
 
   // Linje under et måltid: «🏷️ Kjøttdeig: Joker 59,90 · Løk: Kiwi 9,90»
-  function linje(r) {
+  function linje(r, pers) {
     if (!r) return "";
     const ids = varerI(r);
     if (!ids.length) return "";
     const hoved = ids.filter(id => erHoved(r, id));
     const rekke = hoved.concat(ids.filter(id => !hoved.includes(id))).slice(0, 3);
-    const spar = sparTekst(sparRett(r));
+    const spar = sparTekst(sparRett(r, null, pers));
     const navn = rekke.map(id => INGREDIENSER[id].navn.replace(/\s*\(.*?\)/, "").toLowerCase());
     const tekst = navn.join(", ").replace(/^./, c => c.toUpperCase()) + (ids.length > 3 ? " m.m." : "");
     return `<p class="m-tilbud">🏷️ ${esc(tekst)} på tilbud${spar ? ` · <span class="m-spar">${spar}</span>` : ""}</p>`;
@@ -264,8 +266,8 @@ const TILBUD = (() => {
       const total = ukeSpar(uke);
       let kupp = null;
       uke.days.forEach((d, i) => {
-        const r = dagTellesMed(uke, i) && oppskrift(d.middag);
-        if (r) { const kr = sparRett(r); if (!kupp || kr > kupp.kr) kupp = { r, kr, i }; }
+        const r = dagTellesMed(uke, i) && !LAGER.fraLager(d, "middag") && oppskrift(d.middag);
+        if (r) { const kr = sparRett(r, null, PERS(i)); if (!kupp || kr > kupp.kr) kupp = { r, kr, i }; }
       });
       if (total >= 5) spar = `<p class="tb-spar">💰 Du sparer ca. <strong>${Math.round(total)} kr</strong> denne uken</p>`;
       if (kupp && kupp.kr >= 10) spar += `<p class="tb-kupp">🏆 Ukens kupp: <button class="lenkeknapp" onclick="visOppskrift('${kupp.r.id}')">${esc(kupp.r.navn)}</button>
@@ -304,6 +306,11 @@ const TILBUD = (() => {
   // For ukens handleliste: hva man sparer i hver butikk, og i de to butikkene som sammen gir mest.
   function butikkvalg(uke) {
     const map = mengder(uke), kart = forUke(visMandag), per = {};
+    // Er matlageret i bruk, teller bare det som må kjøpes.
+    if (LAGER.iBruk()) {
+      const kjop = LAGER.maaKjopes(uke, visMandag);
+      for (const id in map) { map[id] = Math.min(map[id], kjop[id] || 0); if (!(map[id] > 0)) delete map[id]; }
+    }
     for (const id in map) {
       const l = kart[id];
       if (!l) continue;
@@ -555,6 +562,7 @@ const TILBUD = (() => {
     const dag = state.weeks[key].days[i];
     delete dag.slettet;
     dag.middag = id;
+    if (dag.fra) delete dag.fra.middag;
     lagre(); render(); lukkModal();
     visToast("«" + r.navn + "» er lagt på " + DAGNAVN[i].toLowerCase() + ".");
   }
@@ -579,7 +587,7 @@ const TILBUD = (() => {
   last();
 
   return {
-    klar, paa, forUke, forVare, harUke, varerI, hovedvarer, middagsutvalg, erMiddag,
+    klar, paa, alle: () => aktive ? aktive.tilbud || [] : [], forUke, forVare, harUke, varerI, hovedvarer, middagsutvalg, erMiddag,
     linje, merke, ukeboks, innstillingsboks, visValg, velgKjede, slaPaa,
     sparRett, sparTekst, butikkboks, velgRute, tilHandlelisten, brukRute,
     visMiddager, velgVare, andreForslag, leggPaa, matvaredel

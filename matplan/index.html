@@ -15,7 +15,8 @@
 <meta name="theme-color" content="#2e7d4f">
 <script src="/livsplanleggeren/js/lilla.js?v=2"></script>
 <script src="/livsplanleggeren/js/laas.js?v=1"></script>
-<link rel="stylesheet" href="css/style.css?v=32">
+<link rel="stylesheet" href="css/style.css?v=33">
+<link rel="stylesheet" href="css/lager.css?v=1">
 <link rel="stylesheet" href="/livsplanleggeren/css/lilla.css?v=2">
 </head>
 <body>
@@ -27,7 +28,7 @@
       <div>
         <a class="tilbake" href="/livsplanleggeren/">← Livsplanleggeren</a>
         <h1>MatPlan</h1>
-        <p class="slagord">Planlegger alle måltidene dine – så slipper du</p>
+        <p class="slagord">Planlegger maten, husker hva du har og lager den sammen med deg</p>
       </div>
       <button class="tema" type="button" data-temabryter hidden aria-label="Bytt mellom lyst og mørkt">
         <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -37,6 +38,7 @@
     <nav id="hovedmeny">
       <button class="fane aktiv" data-fane="ukeplan"><span class="f-ikon">📅</span> <span class="f-tekst">Ukeplan</span></button>
       <button class="fane" data-fane="handleliste"><span class="f-ikon">🛒</span> <span class="f-tekst">Handleliste</span></button>
+      <button class="fane" data-fane="lager"><span class="f-ikon">🧊</span> <span class="f-tekst">Lager</span></button>
       <button class="fane" data-fane="oppskrifter"><span class="f-ikon">📖</span> <span class="f-tekst">Oppskrifter</span></button>
       <button class="fane" data-fane="matvarer"><span class="f-ikon">🥕</span> <span class="f-tekst">Matvarer</span></button>
       <button class="fane" data-fane="innstillinger"><span class="f-ikon">⚙️</span> <span class="f-tekst">Innstillinger</span></button>
@@ -67,12 +69,20 @@
 
 <script src="js/data.js?v=28"></script>
 <script src="js/tilbudsord.js?v=28"></script>
-<script src="js/tilbud.js?v=29"></script>
+<script src="js/varer.js?v=1"></script>
+<script src="js/lager.js?v=1"></script>
+<script src="js/tilbud.js?v=30"></script>
 <script src="js/lagring.js?v=30"></script>
 <script src="/livsplanleggeren/js/kalender.js?v=2"></script>
 <script src="/pengeplan/js/penger.js?v=3"></script>
-<script src="js/app.js?v=31"></script>
-<script src="/livsplanleggeren/js/konto.js?v=3"></script>
-<script src="/livsplanleggeren/js/meny.js?v=7"></script>
+<script src="js/lager-ui.js?v=1"></script>
+<script src="js/strekkode.js?v=1"></script>
+<script src="js/reise.js?v=1"></script>
+<script src="js/kokk.js?v=1"></script>
+<script src="js/storkok.js?v=1"></script>
+<script src="js/app.js?v=32"></script>
+<script src="/livsplanleggeren/js/varsling.js?v=1"></script>
+<script src="/livsplanleggeren/js/konto.js?v=4"></script>
+<script src="/livsplanleggeren/js/meny.js?v=8"></script>
 </body>
 </html>
