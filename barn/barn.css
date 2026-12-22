@@ -44,6 +44,7 @@ svg text{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800}
 .rund:disabled{opacity:.35;cursor:default}
 .rund.les,#les{background:var(--gul);color:var(--blekk)}
 @media (max-width:520px){.merkenavn b{display:none}.topp{gap:8px;padding:10px 12px 4px}}
+@media (max-width:359px){.topp{gap:5px;padding:10px 8px 4px}.topp .rund{width:44px;height:44px}.topp .merkenavn svg{width:30px;height:30px}.topp .saldo{padding-left:8px;padding-right:10px}}
 
 /* Menyen: nederst, og ved siden av når det er bredt nok */
 #nav{position:fixed;z-index:20;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:var(--flate);border-top:3px solid var(--strek)}

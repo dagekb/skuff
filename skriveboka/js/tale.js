@@ -10,11 +10,12 @@ const TALE = (() => {
     document.documentElement.classList.toggle("uten-tale", !stemme);
   }
   if (finnes) { finn(); speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", finn); setTimeout(finn, 800); } else document.documentElement.classList.add("uten-tale");
+  // Av seg selv leser den bare når stemmen er på (/stemme.js). tving = noen har trykket på en lytteknapp.
   // Bokstaver leses med navnet sitt, og tegn med ord.
   const rens = t => String(t).replace(/«|»/g, "").replace(/^[-–]\s*/, "").replace(/\s+/g, " ").trim();
   function si(tekst, { sakte = false, tving = false, etter } = {}) {
     sist = tekst;
-    if (!stemme || (!tving && !S.innst.tale) || !tekst) { if (etter) setTimeout(etter, 50); return false; }
+    if (!stemme || (!tving && !STEMME.paa()) || !tekst) { if (etter) setTimeout(etter, 50); return false; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(rens(tekst)); u.voice = stemme; u.lang = stemme.lang; u.rate = (+S.innst.fart || 0.9) * (sakte ? 0.6 : 1); u.pitch = 1.05;
     let brukt = false; const ferdig = () => { if (!brukt) { brukt = true; if (etter) etter(); } };

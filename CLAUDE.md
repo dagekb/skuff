@@ -39,6 +39,15 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   og legg inn `<button data-temabryter hidden>` hvis siden skal ha egen bryter.
 - Ønskelisten har sitt eget tema (informasjonskapsel på onskeliste.skuff.no) og bruker ikke denne filen.
 
+## Stemmen som leser høyt
+- `stemme.js` i roten er én bryter for alle sidene (eieren ba om den 22. desember 2026: «Nå maser ho altfor mye»). Valget ligger i
+  localStorage `skuff-stemme` (`paa`/`av`, per enhet) og er AV fra start.
+- Regelen: alt som leses uten at noen har bedt om det (oppgaver, forklaringer, ros, diktat, ord når man velger et bilde), leses bare når
+  `STEMME.paa()` er sann. Trykk på en lytteknapp leser alltid. Lag aldri en egen innstilling for dette på en side.
+- Nye sider som snakker: last `/stemme.js?v=1` i `<head>` etter `/tema.js`. Knappen legger seg foran temaknappen. Er toppen skjult i
+  en økt, legges `STEMME.knapp("ikon")` i toppen av økta. Matplan har den bare i kokkemodus (`data-uten-knapp` på skriptet).
+  Hendelsen `stemme` på `document` sier fra når valget endres. Animasjoner må ikke vente på stemmen når den er av.
+
 ## Bokstaver (skuff.no/bokstaver/)
 - Navnevelger for puffete 3D-bokstaver i fire skrifter. `bokstavnavn.js`, `stiler.json` og mappene `<stil>/`
   er laget av skriptet `bokstaver/lag_bokstaver.py` i det private repoet `dagekb/bastal` og skal ikke redigeres for hånd her.
@@ -426,7 +435,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Netter: `STED` leser `LIVSPLAN.status()`, ellers en kopi eller dager voksne legger inn. Bare hvor barnet er, kopieres; aldri avtaler
   eller annet fra Livsplan. Tonen er nøytral: to like fine farger, navn de voksne velger, og ingenting som setter hjemmene opp mot
   hverandre. Det barnet velger i følelseshjulet, lagres ikke.
-- All tekst fra bruker eller lagring escapes. Nye tekster til barnet: korte, enkle ord og alltid «les høyt». `/spill/?fra=barn` gjør at
+- All tekst fra bruker eller lagring escapes. Nye tekster til barnet: korte, enkle ord og alltid en «les høyt»-knapp. `/spill/?fra=barn` gjør at
   Spill fører tilbake hit.
 
 ## Stjernereisen (skuff.no/stjernereisen/)
@@ -442,7 +451,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Fremgang i localStorage `skuff-stjernereisen-v1`: `p[id]` = { s stjerner, r riktige, f feil, m meteor, h «nivå,boks,sist,neste» }.
   Repetisjon med økende mellomrom velger oppgavene i «Dagens reise». Planetmester (10 oppgaver, 8 riktige) åpner neste planet, og
   plasseringsprøven finner startplaneten. Mynter fra `SKATT` med kilden `stjernereisen`, høyst 40 per dag for enkeltsvar.
-- Tekster til de yngste leses høyt. Står svaret i spørsmålet når det leses, brukes `les`. Håndskrift kommer fra Skrivebokas `HAND`
+- På «For voksne» skriver feltene til `S.innst`, aldri til en kopi: `lesS()` lager et nytt `S` ved hver lagring.
+- Tekstene kan leses høyt (`/stemme.js`). Står svaret i spørsmålet når det leses, brukes `les`. Håndskrift kommer fra Skrivebokas `HAND`
   (`haandfelt()` i `typer.js`). Fikk barnet vist bokstaven underveis, teller ikke svaret som riktig på første forsøk (`hjelp`).
 - Egne tegninger oppå en graf må bruke `F.grafmaal()`, så de treffer rutenettet. Uttrykk med `form: "faktorisert"/"enkel"/"utvidet"` må være
   helt ferdige for å godtas (`formOk()` i `typer.js`).

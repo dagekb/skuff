@@ -50,7 +50,7 @@
   const kan = () => { let m = 0; BOK.alle.forEach((l, i) => { if (st(l.id)) m = i; }); const t = BOK.laert(S.alle === true ? BOK.alle.length - 1 : m); return (t.length >= 3 ? t : ["B4", "A4", "G4"]).sort((a, b) => LYD.midi(a) - LYD.midi(b)); };
 
   /* ---------- Opplesing ---------- */
-  const auto = () => S.vis.les !== false;
+  const auto = () => STEMME.paa();   // felles bryter for alle sidene (/stemme.js). tving = noen trykket på en lytteknapp
   function si(t, tving) { if (lytter || !LYD.kanLese) return; if (tving || auto()) LYD.les(String(t).replace(/«|»/g, "").replace(/♯/g, "iss")); }
 
   function kontekst(ferdig) {
@@ -122,7 +122,6 @@
     const t = e.target.closest("[data-l]"); if (t) { LYD.start(); const i = +t.dataset.l; if (!apen(i)) { t.classList.remove("bad"); void t.offsetWidth; t.classList.add("bad"); si("Den er låst ennå. Gjør den forrige først."); return; } location.hash = "l/" + BOK.alle[i].id; return; }
     const s = e.target.closest("[data-sys]"); if (s) { S.system = s.dataset.sys; lagre(); vis(); return; }
     if (e.target.closest("[data-voksne]")) return port(); if (e.target.closest("[data-les]")) { LYD.start(); return lesSiden(); }
-    if (e.target.closest("[data-auto]")) { S.vis.les = !auto(); lagre(); const b = e.target.closest("[data-auto]"); b.setAttribute("aria-pressed", auto()); if (!auto()) LYD.tiStille(); }
   });
   document.addEventListener("click", e => { if (e.target.closest("a.big,.tile,.vk")) LYD.start(); }, true);
 
@@ -132,7 +131,7 @@
     const slutt = () => { if (sc) { sc.stopp(); sc = null; } };
     function steg() {
       slutt(); const [n, p, t] = l.steg[k], tekst = typeof t === "function" ? t(S.system) : t; aktiv();
-      rot.innerHTML = `<div class="steg">${topp(l.t, LYD.kanLese ? `<button type="button" class="pill" data-auto aria-pressed="${auto()}">Les for meg</button>` : "")}<div class="sc2"><div class="scene"></div><div><div class="si">${TEGN.figur(k % 2 ? "damp" : "pip")}<p aria-live="polite">${tekst}</p>${lesKnapp()}</div>
+      rot.innerHTML = `<div class="steg">${topp(l.t)}<div class="sc2"><div class="scene"></div><div><div class="si">${TEGN.figur(k % 2 ? "damp" : "pip")}<p aria-live="polite">${tekst}</p>${lesKnapp()}</div>
         <div class="rad midt" data-lydrad hidden><button type="button" class="big alt" data-lyd>${IKON.spill} Hør</button></div><div class="prikker" aria-label="Steg ${k + 1} av ${l.steg.length}">${l.steg.map((_, i) => `<i class="${i === k ? "paa" : i < k ? "gjort" : ""}"></i>`).join("")}</div>
         <div class="nav">${k ? `<button type="button" class="big alt" data-til="-1">${IKON.tilbake} Tilbake</button>` : `<button type="button" class="big alt" data-til="99">Hopp til øvingen</button>`}<button type="button" class="big" data-til="1">${k === l.steg.length - 1 ? "Nå øver vi!" : "Videre"} ${IKON.frem}</button></div></div></div></div>`;
       sc = SCENE.vis($(".scene"), n, p, S.system);

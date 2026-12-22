@@ -4,7 +4,7 @@ const SIDER = (() => {
   // Miniatyren ligger som JPEG i databasen. Adressene gjenbrukes til bildet er endret.
   function mini(m) { const k = m.id + m.endret; if (!minier.has(m.id) || minier.get(m.id).k !== k) { if (minier.has(m.id)) URL.revokeObjectURL(minier.get(m.id).u); minier.set(m.id, { k, u: URL.createObjectURL(new Blob([m.mini], { type: "image/jpeg" })) }); } return minier.get(m.id).u; }
   const TEMA = `<button class="rund" type="button" data-temabryter hidden><svg class="ik maane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="ik sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>`;
-  const topp = (tittel, ikon, til = "#", ord = "Hjem") => `<div class="topp"><a class="tilbake" href="${til}">${IKONER.svg("venstre")}<span>${ord}</span></a>${tittel ? `<h1>${ikon ? IKONER.svg(ikon) : ""}<span>${tittel}</span></h1>` : "<span></span>"}${TEMA}</div>`;
+  const topp = (tittel, ikon, til = "#", ord = "Hjem") => `<div class="topp"><a class="tilbake" href="${til}">${IKONER.svg("venstre")}<span>${ord}</span></a>${tittel ? `<h1>${ikon ? IKONER.svg(ikon) : ""}<span>${tittel}</span></h1>` : "<span></span>"}<span class="topphoyre">${STEMME.knapp()}${TEMA}</span></div>`;
   const temaNaa = () => { // tema.js setter knappene når siden lastes. Knapper som lages etterpå, må settes her.
     const mork = document.documentElement.dataset.tema ? document.documentElement.dataset.tema === "mork" : matchMedia("(prefers-color-scheme: dark)").matches;
     document.querySelectorAll("[data-temabryter]").forEach(b => { b.hidden = false; b.setAttribute("aria-pressed", mork); b.setAttribute("aria-label", mork ? "Bytt til lyst tema" : "Bytt til mørkt tema"); });
@@ -14,7 +14,7 @@ const SIDER = (() => {
   async function hjem() {
     const alle = (await LAGER.alle()).filter(m => m.mini && !m.bok), siste = alle[0], ide = dagensIde(), gjort = les("tegnebrett-dagens", null) === dagNokkel();
     const kort = (href, ik, navn, tekst, c) => `<a class="kort" href="${href}" style="--c:${c}"><span class="e">${IKONER.svg(ik)}</span><span class="t"><b>${navn}</b><span>${tekst}</span></span></a>`;
-    $("s-hjem").innerHTML = `<div class="topp"><nav class="veier" aria-label="Tilbake"><a class="tilbake" href="/barn/">${IKONER.svg("venstre")}<span>Barnas side</span></a></nav>${TEMA}</div>
+    $("s-hjem").innerHTML = `<div class="topp"><nav class="veier" aria-label="Tilbake"><a class="tilbake" href="/barn/">${IKONER.svg("venstre")}<span>Barnas side</span></a></nav><span class="topphoyre">${STEMME.knapp()}${TEMA}</span></div>
       <div class="helt"><div class="h-art" aria-hidden="true">${heltebilde()}</div><div class="h-tekst"><h1 class="stor">Tegnebrettet</h1><p class="lead">Tegn, mal og lag historier.</p><button type="button" class="knapp svaer" id="h-ny">${IKONER.svg("blyant")}<span>Tegn!</span></button></div></div>
       <div class="to">${siste ? `<a class="stort fortsett" href="${siste.slag === "bok" ? "#bok/" : "#tegn/"}${esc(siste.id)}"><span class="mini" style="background-image:url(${mini(siste)})"></span><span class="t"><small>Fortsett</small><b>${esc(siste.navn || siste.oppdrag || "Tegningen din")}</b></span>${IKONER.svg("hoyre")}</a>` : ""}
       <div class="stort dagens">${IKONER.svg("ide")}<span class="t"><small>Dagens oppdrag</small><b>${esc(ide)}</b></span><button type="button" class="rund" id="h-les" aria-label="Les oppdraget høyt">${IKONER.svg("les")}</button><button type="button" class="knapp ${gjort ? "gronn" : ""}" id="h-dagens">${gjort ? "Gjort!" : "Tegn det"}</button></div></div>
@@ -170,7 +170,7 @@ const SIDER = (() => {
     });
     // Fargene: trykk velger, hold leser navnet
     let hold = 0, holdt = false; const fp = $("fargepanel");
-    fp.addEventListener("pointerdown", e => { const b = e.target.closest("[data-f]"); holdt = false; clearTimeout(hold); if (b) hold = setTimeout(() => { holdt = true; const n = fargenavn(b.dataset.f); TALE.si(n); brod(n, "farger"); }, 420); });
+    fp.addEventListener("pointerdown", e => { const b = e.target.closest("[data-f]"); holdt = false; clearTimeout(hold); if (b) hold = setTimeout(() => { holdt = true; const n = fargenavn(b.dataset.f); if (STEMME.paa()) TALE.si(n); brod(n, "farger"); }, 420); });
     for (const n of ["pointerup", "pointercancel", "pointerleave"]) fp.addEventListener(n, () => clearTimeout(hold));
     fp.addEventListener("contextmenu", e => e.preventDefault());
     fp.addEventListener("click", e => {

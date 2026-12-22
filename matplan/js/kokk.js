@@ -229,7 +229,7 @@ const KOKK = (() => {
       visToast(k.side <= [].concat(r.steg).length ? `Fortsetter på steg ${k.side}.` : "Du var nesten ferdig.");
     } else {
       k = { id, mon: mon ? LAGER.iso(mon) : null, i: iUke ? o.i : null, slot: o.slot || null, pers: o.pers || (iUke ? PERS(o.i, mon) : PERS(iDag, mandag(LAGER.iDag()))), side: 0,
-        barn: iUke ? !!barnILivsplan(o.i, mon) : !!barnILivsplan(iDag, mandag(LAGER.iDag())), les: false, kryss: [] };
+        barn: iUke ? !!barnILivsplan(o.i, mon) : !!barnILivsplan(iDag, mandag(LAGER.iDag())), kryss: [] };
     }
     apne();
   }
@@ -287,7 +287,7 @@ const KOKK = (() => {
     if (ny === k.side) return;
     retning = d; k.side = ny;
     stille(); husk(); tegn();
-    if (k.les) les();
+    if (STEMME.paa()) les();
   }
   function tegn() {
     const b = document.getElementById("kokk"), r = k && oppskrift(k.id);
@@ -298,7 +298,7 @@ const KOKK = (() => {
       <header class="kk-topp">
         <button class="kk-ikon" onclick="KOKK.lukk()" aria-label="Lukk kokkemodus">✕</button>
         <div class="kk-tittel"><strong>${esc(r.navn)}</strong><span>${tittel}</span></div>
-        ${"speechSynthesis" in window ? `<button class="kk-ikon ${k.les ? "paa" : ""}" onclick="KOKK.lesBryter()" aria-pressed="${k.les}" aria-label="Les høyt" title="Les stegene høyt">🔊</button>` : ""}
+        ${"speechSynthesis" in window ? `<button class="kk-ikon ${STEMME.paa() ? "paa" : ""}" onclick="KOKK.lesBryter()" aria-pressed="${STEMME.paa()}" aria-label="Les stegene høyt" title="Les stegene høyt">🔊</button>` : ""}
         <button class="kk-ikon ${k.barn ? "paa" : ""}" onclick="KOKK.barnBryter()" aria-pressed="${k.barn}" aria-label="Barnekokk" title="Barnekokk: hva barnet kan hjelpe med">👧</button>
       </header>
       <div class="kk-frem" aria-hidden="true">${Array.from({ length: n + 2 }, (_, i) => `<i class="${i < s ? "gjort" : i === s ? "naa" : ""}"></i>`).join("")}</div>
@@ -388,7 +388,8 @@ const KOKK = (() => {
   /* ---------- Les høyt ---------- */
 
   function stille() { if ("speechSynthesis" in window) speechSynthesis.cancel(); }
-  function lesBryter() { k.les = !k.les; husk(); tegn(); if (k.les) les(); else stille(); }
+  // Samme bryter som på resten av skuff.no (/stemme.js)
+  function lesBryter() { STEMME.sett(!STEMME.paa(), true); tegn(); if (STEMME.paa()) les(); else stille(); }
   function taletekst(s) {
     return s.replace(/(\d)\s*[-–]\s*(\d)/g, "$1 til $2").replace(/\bca\.?\s/gi, "cirka ").replace(/\bdl\b/g, "desiliter").replace(/\bss\b/g, "spiseskjeer").replace(/\bts\b/g, "teskjeer").replace(/(\d) l\b/g, "$1 liter").replace(/(\d) g\b/g, "$1 gram")
       .replace(/\bmin\b\.?/g, "minutter").replace(/\bevt\./g, "eventuelt").replace(/\bstk\b/g, "").replace(/°/g, " grader");
@@ -432,7 +433,7 @@ const KOKK = (() => {
     let ringer = false;
     tider.forEach(t => {
       if (naa < t.slutt) return;
-      if (!t.ringt) { t.ringt = true; t.sist = 0; lagreTider(); tegnTider(); if (k && k.les && "speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(`${t.navn}. Tiden er ute.`); u.lang = "nb-NO"; speechSynthesis.speak(u); } }
+      if (!t.ringt) { t.ringt = true; t.sist = 0; lagreTider(); tegnTider(); if (k && STEMME.paa() && "speechSynthesis" in window) { const u = new SpeechSynthesisUtterance(`${t.navn}. Tiden er ute.`); u.lang = "nb-NO"; speechSynthesis.speak(u); } }
       // Ringer hvert tredje sekund, men gir seg etter to minutter.
       if (naa - t.slutt < 12e4) ringer = true;
     });

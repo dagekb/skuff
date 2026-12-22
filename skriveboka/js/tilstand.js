@@ -5,7 +5,7 @@ const NOKKEL = "skuff-skrivebok-v1", MINE = "skuff-skrivebok-mine-v1";
 const STANDARD = () => ({
   v: 1, nullstilt: 0, navn: "", egne: "", ord: {}, bokst: {}, okter: {}, ant: 0, riktige: 0, merker: {}, diplom: {}, dager: [], forklart: {}, niva: 1,
   // penn: skriv med penn/finger (ellers tastatur). likt: store og små bokstaver teller likt. vinkel: hvor skrått arket ligger.
-  innst: { streng: "vanlig", likt: false, store: false, venstre: false, vinkel: "0", lyd: true, tale: true, fart: "0.9", start: "korte", alt: false, penn: true, tast: "abc" }
+  innst: { streng: "vanlig", likt: false, store: false, venstre: false, vinkel: "0", lyd: true, fart: "0.9", start: "korte", alt: false, penn: true, tast: "abc" }
 });
 function lesS() {
   const d = STANDARD(), obj = x => !!x && typeof x === "object" && !Array.isArray(x), m = les(MINE, null), l = les(NOKKEL, null);

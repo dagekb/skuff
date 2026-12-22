@@ -39,7 +39,7 @@ function spillFigur(boks) { const inn = boks.innerHTML; boks.innerHTML = ""; voi
 
 function FORKLAR(el, steg, { ferdig, knapp = "Nå prøver jeg!", les = false, tittel = "" } = {}) {
   steg = (Array.isArray(steg) ? steg : [steg]).map(s => typeof s === "string" ? { t: s } : s).filter(Boolean);
-  let i = 0, lytter = les && LYD.kanLese;
+  let i = 0; const lytter = () => les && LYD.kanLese && STEMME.paa();
   el.innerHTML = `<div class="fork">
     ${tittel ? `<p class="fork-tittel">${T(tittel)}</p>` : ""}
     <button class="fork-fig" type="button" aria-label="Spill av animasjonen på nytt"></button>
@@ -53,19 +53,19 @@ function FORKLAR(el, steg, { ferdig, knapp = "Nå prøver jeg!", les = false, ti
     </div></div>`;
   const q = s => el.querySelector(s), fig = q(".fork-fig"), tekst = q(".fork-t"), fram = q(".f-fram"), bak = q(".f-bak"), lk = q(".f-les");
   lk.hidden = !(window.LYD && LYD.kanLese);
-  const snakk = () => { if (lytter) SI(steg[i].les || steg[i].t); };
+  const snakk = alltid => { if (alltid || lytter()) SI(steg[i].les || steg[i].t); };
   function vis() {
     const s = steg[i];
     fig.hidden = !s.f; fig.innerHTML = s.f || ""; q(".f-igjen").hidden = !s.f || roBevegelse();
     tekst.innerHTML = T(s.t); tekst.classList.remove("inn"); void tekst.offsetWidth; tekst.classList.add("inn");
     bak.disabled = !i; bak.hidden = steg.length < 2; fram.textContent = i < steg.length - 1 ? "Neste" : knapp; fram.hidden = i === steg.length - 1 && !ferdig;
     el.querySelectorAll(".fork-prikker i").forEach((p, j) => p.classList.toggle("pa", j <= i));
-    lk.setAttribute("aria-pressed", lytter); snakk();
+    TI(); snakk();
   }
   fram.onclick = () => { if (i < steg.length - 1) { i++; PLING.trykk(); vis(); } else { TI(); if (ferdig) ferdig(); } };
   bak.onclick = () => { if (i) { i--; vis(); } };
   q(".f-igjen").onclick = fig.onclick = () => { spillFigur(fig); snakk(); };
-  lk.onclick = () => { lytter = !lytter; lk.setAttribute("aria-pressed", lytter); if (lytter) snakk(); else TI(); };
+  lk.onclick = () => snakk(true);
   vis();
   return { fokus: () => fram.focus({ preventScroll: true }) };
 }

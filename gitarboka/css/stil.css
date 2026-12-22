@@ -67,6 +67,11 @@ p{margin:0 0 8px}
   .ovtittel.en{display:none}
 }
 
+.stemmekn.bareliten{display:none}
+@media (max-width:939px){.topp .stemmekn{padding:0;width:44px}.topp .stemme-tekst{display:none}}
+/* Toppen med bryteren er skjult inne i leksjoner og sanger på telefon */
+@media (max-width:719px){body[data-side=leksjon] .stemmekn.bareliten,body[data-side=sang] .stemmekn.bareliten{display:inline-flex}}
+
 /* ---------- Boka ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:center;padding:4px 0 18px}
 .hero svg.spiller{width:100%;height:auto;display:block;max-height:340px}

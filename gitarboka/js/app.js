@@ -63,7 +63,7 @@ const BOK = (() => {
     rydd = SIDER[d[0]](v, ...d.slice(1)) || null; window.scrollTo(0, 0);
     if (S.innst.start !== true) velkommen();
   }
-  const topp = (tilbake, tekst, liten, tittel, ekstra = "") => `<div class="bar"><a class="pill" href="#${tilbake}">← ${tekst}</a><div class="bt"><p class="small">${liten}</p><h2>${tittel}</h2></div>${ekstra}</div>`;
+  const topp = (tilbake, tekst, liten, tittel, ekstra = "") => `<div class="bar"><a class="pill" href="#${tilbake}">← ${tekst}</a><div class="bt"><p class="small">${liten}</p><h2>${tittel}</h2></div>${STEMME.knapp("ikon bareliten")}${ekstra}</div>`;
   const stjerner = n => `<span class="ts" role="img" aria-label="${n} av 3 stjerner">${[1, 2, 3].map(i => `<b class="${i <= n ? "on" : ""}">★</b>`).join("")}</span>`;
 
   const SIDER = {
@@ -100,7 +100,7 @@ const BOK = (() => {
         if (n) a.append(knapp("←", "big alt smal", () => vis(n - 1, true))); a.append(knapp("↺ Vis igjen", "big alt", () => { tist(); LYD.start(); sp(true); }), knapp(n === l.steg.length - 1 ? "Nå vil jeg prøve! →" : "Neste →", "big", () => { LYD.start(); vis(n + 1, true); }));
         if (a.firstChild.textContent === "←") a.firstChild.setAttribute("aria-label", "Forrige");
         // Stemmen først, så bildet med lyd. Første side leses når barnet har trykket på noe (nettleseren krever det).
-        const lest = S.innst.lesSelv !== false && LYD.kanLese && (bruker || navigator.userActivation && navigator.userActivation.hasBeenActive);
+        const lest = STEMME.paa() && LYD.kanLese && (bruker || navigator.userActivation && navigator.userActivation.hasBeenActive);
         if (lest) { sp(false); si(t, () => { if (st === n && inn.isConnected && $("scene")) sp(true); }); } else sp(!!LYD.kontekst() || !!bruker);
       }
       function ove(n) {
@@ -168,7 +168,7 @@ const BOK = (() => {
       const min = Math.floor(Object.values(S.tid).reduce((a, x) => a + (+x || 0), 0) / 60), n = LEKSJONER.filter(l => stj(l.id)).length;
       v.innerHTML = topp("bok", "Boka", "Innstillinger og tips", "For voksne") + `
         <div class="box"><h3>Fremgang</h3><p>${n} av ${LEKSJONER.length} leksjoner, ${sumStj()} stjerner, ${min} minutter øving og ${alleGrep().length} akkorder.</p><label class="tog"><input type="checkbox" id="vAlt"> Lås opp alle leksjonene</label><p class="small">Fint for deg som kan litt fra før. Stjernene blir som de er.</p></div>
-        <div class="box"><h3>Den som spiller</h3><label class="fld"><span>Navn (vises i boka, på plakaten og på diplomet)</span><input id="vNavn" maxlength="30" autocomplete="off"></label><label class="tog"><input type="checkbox" id="vVenstre"> Venstrehendt (alle tegningene speiles)</label><label class="tog"><input type="checkbox" id="vLes"> Les forklaringene høyt av seg selv</label></div>
+        <div class="box"><h3>Den som spiller</h3><label class="fld"><span>Navn (vises i boka, på plakaten og på diplomet)</span><input id="vNavn" maxlength="30" autocomplete="off"></label><label class="tog"><input type="checkbox" id="vVenstre"> Venstrehendt (alle tegningene speiles)</label><div class="fld"><span>Stemmen som leser høyt. Er den av, leser den bare når noen trykker på 🔊. Valget gjelder alle sidene på denne enheten.</span>${STEMME.knapp()}</div></div>
         <div class="box"><h3>Premier</h3><p class="small">Skriv en premie for hvert kapittel. Den vises i boka og sammen med medaljen.</p>${KAPITLER.map((k, i) => `<label class="fld"><span>${i + 1}. ${k.t}</span><input data-p="${k.id}" maxlength="60" placeholder="For eksempel: velge fredagsfilmen"></label>`).join("")}</div>
         <div class="box"><h3>Tips</h3><ul class="tips">
           <li><b>Riktig størrelse:</b> 5–6 år passer ofte til en ½-gitar, 7–9 år til en ¾. Nylonstrenger er mykest for fingrene. Da bruker man like gjerne tommelen som plekter.</li>
@@ -182,8 +182,8 @@ const BOK = (() => {
           <li>På norsk heter den sjuende tonen <b>H</b>. I engelske sangbøker står det B.</li></ul></div>
         <div class="box"><h3>Start på nytt</h3><p class="small">Sletter stjerner, rekorder, dagbok og innstillinger i Gitarboka. Myntene i skattkista beholdes.</p><button type="button" class="pill" id="vNull">Nullstill Gitarboka</button><p class="small">Alt lagres i denne nettleseren. Er en voksen logget inn på Livsplanleggeren, følger fremgangen med til de andre enhetene.</p></div>
         <p class="bunn"><a href="/">Til forsiden av skuff.no</a></p>`;
-      $("vAlt").checked = !!S.innst.alt; $("vVenstre").checked = !!S.innst.venstre; $("vLes").checked = S.innst.lesSelv !== false; $("vNavn").value = S.navn;
-      $("vAlt").onchange = e => settInnst("alt", e.target.checked); $("vVenstre").onchange = e => settInnst("venstre", e.target.checked); $("vLes").onchange = e => settInnst("lesSelv", e.target.checked); $("vNavn").oninput = e => { S.navn = e.target.value.trim(); lagre(); };
+      $("vAlt").checked = !!S.innst.alt; $("vVenstre").checked = !!S.innst.venstre; $("vNavn").value = S.navn;
+      $("vAlt").onchange = e => settInnst("alt", e.target.checked); $("vVenstre").onchange = e => settInnst("venstre", e.target.checked); $("vNavn").oninput = e => { S.navn = e.target.value.trim(); lagre(); };
       v.querySelectorAll("[data-p]").forEach(i => { i.value = S.premier[i.dataset.p] || ""; i.oninput = () => { S.premier[i.dataset.p] = i.value.trim(); lagre(); }; });
       let steg = 0; $("vNull").onclick = e => { if (!steg) { steg = 1; e.target.textContent = "Trykk en gang til for å slette alt"; e.target.classList.add("fare"); setTimeout(() => { if (e.target.isConnected && steg) { steg = 0; e.target.textContent = "Nullstill Gitarboka"; e.target.classList.remove("fare"); } }, 5000); return; } localStorage.setItem(NOKKEL, JSON.stringify({ nullstilt: Date.now(), innst: { start: true, venstre: !!S.innst.venstre } })); S = les(); beskjed("Gitarboka er nullstilt."); gaa("bok"); };
     }

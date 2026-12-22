@@ -59,7 +59,7 @@ const OVELSER = {
   },
   diktat(o, K) {
     if (!TALE.kan()) return OVELSER.bilde(o, K);
-    K.lytt(o.ord); K.boble("Hør ordet, og skriv det.", { etter: () => setTimeout(() => TALE.si(o.ord, { tving: true }), 250) });
+    K.lytt(o.ord); K.boble("Hør ordet, og skriv det.", { etter: () => setTimeout(() => TALE.si(o.ord), 250) });
     K.felt(F(o.ord), { hemmelig: true, etter: () => K.bilde(o.bilde) });
   },
   mangler(o, K) {
@@ -102,7 +102,7 @@ const OVELSER = {
   lydvalg(o, K) {
     const m = o.ord.match(o.lyd.m); if (!m) return OVELSER.mangler(o, K);
     const riktig = m[0], i0 = m.index, ord = F(o.ord), hull = [...riktig].map((_, i) => i0 + i); let bom = 0;
-    K.bilde(o.bilde, "", o.ord); K.boble("Hva mangler? Hør på ordet.", { etter: () => setTimeout(() => TALE.si(o.ord, { tving: true }), 200) });
+    K.bilde(o.bilde, "", o.ord); K.boble("Hva mangler? Hør på ordet.", { etter: () => setTimeout(() => TALE.si(o.ord), 200) });
     const vis = el("div", "lukeord", K.arbeid, skrift(F(o.ord.slice(0, i0)), 1.3) + `<span class="hull">?</span>` + skrift(F(o.ord.slice(i0 + riktig.length)), 1.3)), rad = el("div", "valgord", K.arbeid);
     bland([riktig].concat(o.lyd.v.filter(x => x !== riktig).slice(0, 2))).forEach(w => { const k = knapp("ordkort", rad, skrift(F(w), 1), () => {
       if (w !== riktig) { bom++; LYD.nesten(); k.disabled = true; K.humor("tenk", 900); K.boble("Den lyden skrives på en annen måte her."); return; }
@@ -173,7 +173,7 @@ const OVELSER = {
     if (!v) return OVELSER.stokksetning(o, K);
     const andre = bland(SETNINGER.flatMap(s => s.t.slice(0, -1).split(" ")).filter(w => /^[a-zæøå]{3,8}$/.test(w) && w !== v.w && Math.abs(w.length - v.w.length) < 3 && !ord.includes(w))).slice(0, 2); let bom = 0;
     const rad = el("div", "setning", K.arbeid, ord.map((w, i) => { const s = i === ord.length - 1 ? o.s.s : ""; return i === v.i ? `<span class="ord hull">?</span>` + (s ? `<span class="ord">${skrift(s, .85)}</span>` : "") : `<span class="ord">${skrift(w + s, .85)}</span>`; }).join("")), valg = el("div", "valgord", K.arbeid);
-    K.boble("Hvilket ord mangler?", { etter: () => setTimeout(() => TALE.si(t, { tving: S.innst.tale }), 200) });
+    K.boble("Hvilket ord mangler?", { etter: () => setTimeout(() => TALE.si(t), 200) });
     bland([v.w].concat(andre)).forEach(w => { const k = knapp("ordkort", valg, skrift(w, .85), () => {
       if (w !== v.w) { bom++; LYD.nesten(); k.disabled = true; K.boble("Les setningen med det ordet. Passer det?"); return; }
       LYD.riktig(); valg.remove(); K.boble("Ja! Skriv ordet."); K.felt(w, { hemmelig: true, bom, alltidLiten: true, tekst: t });
@@ -182,11 +182,11 @@ const OVELSER = {
   },
   skrivsetning(o, K) {
     K.bilde(o.s.b, "", ""); el("div", "setning modellset", K.arbeid, o.s.t.split(" ").map(w => `<span class="ord">${skrift(w, .8)}</span>`).join(""));
-    K.boble("Skriv setningen. Husk mellomrom.", { etter: () => setTimeout(() => TALE.si(o.s.t, { tving: S.innst.tale }), 200) }); K.linje(o.s.t);
+    K.boble("Skriv setningen. Husk mellomrom.", { etter: () => setTimeout(() => TALE.si(o.s.t), 200) }); K.linje(o.s.t);
   },
   diktatsetning(o, K) {
     if (!TALE.kan()) return OVELSER.skrivsetning(o, K);
-    K.lytt(o.s.t); K.boble("Hør setningen, og skriv den.", { etter: () => setTimeout(() => TALE.si(o.s.t, { tving: true, sakte: false }), 250) });
+    K.lytt(o.s.t); K.boble("Hør setningen, og skriv den.", { etter: () => setTimeout(() => TALE.si(o.s.t), 250) });
     const kikk = el("div", "setning modellset", K.arbeid, o.s.t.split(" ").map(w => `<span class="ord">${skrift(w, .8)}</span>`).join("")); kikk.hidden = true;
     K.linje(o.s.t, { kikk: () => { kikk.hidden = !kikk.hidden; if (!kikk.hidden) setTimeout(() => kikk.hidden = true, 4000); } });
   },
@@ -208,11 +208,11 @@ const OVELSER = {
     K.felt(String(o.n), { hemmelig: true, tall: true, tekst: tallord(o.n) });
   },
   tallord(o, K) {
-    el("div", "bigtall", K.modell, skrift(String(o.n), 1)); K.boble("Skriv tallet med bokstaver.", { etter: () => setTimeout(() => TALE.si(tallord(o.n), { tving: S.innst.tale }), 200) });
+    el("div", "bigtall", K.modell, skrift(String(o.n), 1)); K.boble("Skriv tallet med bokstaver.", { etter: () => setTimeout(() => TALE.si(tallord(o.n)), 200) });
     if (o.vink) el("div", "modellord", K.modell, skrift(F(tallord(o.n)), 1)); K.felt(F(tallord(o.n)), { hemmelig: !o.vink });
   },
   talldiktat(o, K) {
-    const t = tallord(o.n); K.lytt(t); el("div", "modellord", K.modell, skrift(t, .9)); K.boble("Skriv tallet med siffer.", { etter: () => setTimeout(() => TALE.si(t, { tving: S.innst.tale }), 200) });
+    const t = tallord(o.n); K.lytt(t); el("div", "modellord", K.modell, skrift(t, .9)); K.boble("Skriv tallet med siffer.", { etter: () => setTimeout(() => TALE.si(t), 200) });
     K.felt(String(o.n), { hemmelig: true, tall: true, tekst: t });
   },
   klokke(o, K) {

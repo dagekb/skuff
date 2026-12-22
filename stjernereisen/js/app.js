@@ -22,7 +22,7 @@ function lesS() {
   let d = {}; try { d = objekt(JSON.parse(localStorage.getItem(NOKKEL))); } catch (e) {}
   for (const k of ["p", "mestre", "tekster", "dager", "innst"]) d[k] = objekt(d[k]);
   d.v = 1; if (typeof d.start !== "string" || !/^\d+,\d+,\d+$/.test(d.start)) d.start = ""; if (typeof d.rakett !== "string") d.rakett = "0,0,0,0";
-  S = d; VALG.lyd = S.innst.lyd !== false; VALG.les = S.innst.les || "auto"; VALG.haand = S.innst.haand !== false;
+  S = d; VALG.lyd = S.innst.lyd !== false; VALG.haand = S.innst.haand !== false;
 }
 function lagre() { try { localStorage.setItem(NOKKEL, JSON.stringify(S)); } catch (e) {} }
 const P = id => S.p[id] || { s: 0, r: 0, f: 0 };
@@ -99,7 +99,7 @@ function plassering(fag) {
 /* ---------- Kartet ---------- */
 function kart() {
   toppen(); const naa = FAGLISTE.map(her), hvor = Math.max(...naa), idag = S.dager[DAG()] || 0, maal = dagsmaal(), a = Math.min(1, idag / maal), nv = navn();
-  app.innerHTML = `<section class="kort reisekort"><div class="ring" style="--a:${a}"><span>${idag >= maal ? "✓" : idag}</span></div><div><h2>${nv ? `Hei, ${escT(nv)}!` : "Hei, astronaut!"}</h2><p>${idag >= maal ? "Dagens mål er nådd!" : `${maal - idag} riktige svar igjen til dagens mål`}</p></div><a class="knapp stor" href="#reise">🚀 Dagens reise</a></section>
+  app.innerHTML = `<section class="kort reisekort"><div class="ring" style="--a:${a}"><span>${idag >= maal ? "✓" : idag}</span></div><div><h2>${nv ? `Hei, ${escT(nv)}!` : "Hei, astronaut!"}</h2><p>${idag >= maal ? "Dagens mål er nådd!" : `${maal - idag} riktige svar igjen til dagens mål`}</p></div><a class="knapp stor" href="#reise">🚀 Dagens reise</a>${STEMME.knapp("ikon")}</section>
     <div class="kart" role="list">${TRINN.map((t, i) => {
       const o = FAGLISTE.map(f => omr(f, i)), er = FAGLISTE.some(f => apen(f, i) && omraade(f, i).length), alle = FAGLISTE.every(f => mester(f, i) || !omraade(f, i).length);
       return `<a role="listitem" class="stopp${er ? "" : " stengt"}${i === hvor ? " her" : ""}" href="#planet/${i}" style="--i:${i}" aria-label="${t.planet}, ${t.navn}${er ? "" : ", låst"}">
@@ -123,7 +123,8 @@ function planet(t, fag) {
   app.querySelectorAll(".fk").forEach(b => b.onclick = () => ferdighetsboks(FERD[b.dataset.id], er));
 }
 const forklaringFor = f => { try { const s = typeof f.forklar === "function" ? f.forklar() : f.forklar; return (Array.isArray(s) ? s : [s]).filter(Boolean); } catch (e) { console.error(f.id, e); return [{ t: f.om || f.navn }]; } };
-const lesNaa = f => VALG.les === "ja" || VALG.les === "auto" && f.trinn <= 2;
+// Leser siden av seg selv? Bryteren for stemmen er felles for hele skuff.no (/stemme.js).
+const lesNaa = () => STEMME.paa();
 
 function boks(html, klasse = "") { const d = $("#boks"); d.className = klasse; d.innerHTML = `<button class="lukk" type="button" aria-label="Lukk">✕</button><div class="binni">${html}</div>`; d.querySelector(".lukk").onclick = () => d.close(); d.onclose = () => TI(); if (!d.open) d.showModal(); d.scrollTop = 0; return d.querySelector(".binni"); }
 function ferdighetsboks(f, er = true) {
@@ -147,7 +148,7 @@ function lagOppgave(f, n) {   // -> liste med oppgaver (en tekst med spørsmål 
 }
 function startOkt(v) {
   document.body.classList.add("i-okt"); let ko = [], nr = 0, rett = 0, stoppet = false, naa = null, ctrl = null, forsok = 0, nesten = 0, laast = false, forrige = ""; const sett = new Set();
-  app.innerHTML = `<div class="okt" style="--f:${v.farge}"><header class="ohode"><button class="rund" id="o-ut" type="button" aria-label="Avslutt">✕</button><div class="fremdrift" role="progressbar" aria-label="Fremdrift"><i></i></div><button class="rund" id="o-fork" type="button" aria-label="Se forklaringen" title="Forklaring">📘</button></header><p class="otittel"></p><div class="ofelt"></div><footer class="ofot"></footer></div>`;
+  app.innerHTML = `<div class="okt" style="--f:${v.farge}"><header class="ohode"><button class="rund" id="o-ut" type="button" aria-label="Avslutt">✕</button><div class="fremdrift" role="progressbar" aria-label="Fremdrift"><i></i></div>${STEMME.knapp("ikon")}<button class="rund" id="o-fork" type="button" aria-label="Se forklaringen" title="Forklaring">📘</button></header><p class="otittel"></p><div class="ofelt"></div><footer class="ofot"></footer></div>`;
   const felt = $(".ofelt"), fot = $(".ofot"), strek = $(".fremdrift i");
   $("#o-ut").onclick = () => { if (nr === 0 || v.prove && !nr) return history.length > 1 ? history.back() : gaa(""); const d = boks(`<div class="midt"><h2>Vil du avslutte?</h2><p>Det du har klart så langt, er lagret.</p><div class="fbkn"><button class="knapp" id="b-nei">Fortsett</button><button class="knapp lys" id="b-ja">Avslutt</button></div></div>`); d.querySelector("#b-nei").onclick = () => $("#boks").close(); d.querySelector("#b-ja").onclick = () => { $("#boks").close(); gaa(v.tilbake || ""); }; };
   $("#o-fork").onclick = () => { if (!naa) return; const x = boks(`<div class="fb-fork"></div>`, "bred"); FORKLAR(x.firstChild, forklaringFor(naa.f), { tittel: naa.f.navn, les: lesNaa(naa.f), knapp: "Tilbake til oppgaven", ferdig: () => $("#boks").close() }); };
@@ -176,7 +177,7 @@ function startOkt(v) {
       <div class="opg"><div class="sprad">${LYD.kanLese ? `<button class="rund liten" id="o-les" type="button" aria-label="Les oppgaven høyt">🔊</button>` : ""}<h2 class="sp">${T(o.sp)}</h2></div>${o.lyd ? `<button class="lydkn" id="o-lyd" type="button">🔊 <span>Hør</span></button>` : ""}${o.fig ? `<div class="ofig">${o.fig}</div>` : ""}<div class="svar"></div></div><div class="etter" aria-live="polite"></div>`;
     felt.classList.remove("inn"); void felt.offsetWidth; felt.classList.add("inn"); $(".okt").classList.toggle("todelt", !!o.passasje);
     const l = $("#o-les"), ly = $("#o-lyd"), lp = $("#o-lesp"); if (l) l.onclick = () => SI(o.les || o.sp); if (ly) ly.onclick = () => SI(o.lyd); if (lp) lp.onclick = () => SI(o.passasje.tekst);
-    const auto = lesNaa(f) && !o.passasje; if (o.lyd) { if (auto) SI(o.les || o.sp, () => { if (!stoppet && naa.o === o && !laast) SI(o.lyd); }); else SI(o.lyd); } else if (auto) SI(o.les || o.sp);
+    const auto = lesNaa(f) && !o.passasje; if (o.lyd) { if (auto) SI(o.les || o.sp, () => { if (!stoppet && naa.o === o && !laast) SI(o.lyd); }); } else if (auto) SI(o.les || o.sp);
     const fl = felt.querySelector(".svar"); let klar = false;
     const api = { endret: () => { if (!ctrl || laast) return; klar = ctrl.klar(); const b = fot.querySelector(".hoved"); if (b) b.disabled = !klar; }, svar: () => svar(), sjekk: () => { if (ctrl && ctrl.klar() && !laast) svar(); } };
     ctrl = null; const c = TYPER[o.type].bygg(fl, o, api); ctrl = c;
@@ -206,7 +207,7 @@ function startOkt(v) {
     const h = $("#o-hvf"); if (h) h.onclick = () => { h.disabled = true; e.innerHTML = `<div class="kort fasit"><div class="forkl"></div></div>`; FORKLAR(e.querySelector(".forkl"), o.losning, { les: lesNaa(naa.f) }); e.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
     fot.querySelector(".hoved").onclick = neste; if (!ok) requestAnimationFrame(() => e.scrollIntoView({ block: "nearest", behavior: roBevegelse() ? "auto" : "smooth" }));
   }
-  if (v.intro) { felt.innerHTML = `<div class="kort nyf"><div></div></div>`; $(".otittel").innerHTML = T(v.tittel); FORKLAR(felt.querySelector(".nyf div"), [v.intro], { les: VALG.les !== "nei" && Math.max(...FAGLISTE.map(startTrinn)) <= 2, knapp: "Start", ferdig: neste }); } else neste();
+  if (v.intro) { felt.innerHTML = `<div class="kort nyf"><div></div></div>`; $(".otittel").innerHTML = T(v.tittel); FORKLAR(felt.querySelector(".nyf div"), [v.intro], { les: STEMME.paa(), knapp: "Start", ferdig: neste }); } else neste();
 }
 // En mynt per riktige svar på første forsøk, men høyst 40 om dagen herfra.
 function mynterFor() { const k = "sr-mynt-" + DAG(); let n = 0; try { n = +localStorage.getItem(k) || 0; if (n >= 40) return; for (const x of Object.keys(localStorage)) if (x.startsWith("sr-mynt-") && x !== k) localStorage.removeItem(x); localStorage.setItem(k, n + 1); } catch (e) {} mynter(1); }
@@ -313,10 +314,11 @@ function voksen() {
       <div class="ftabb"><table class="ftab oversikt"><tr><th>Trinn</th>${FAGLISTE.map(f => `<th>${FAG[f].navn}</th>`).join("")}</tr>${TRINN.map((t, i) => `<tr><td>${t.navn}</td>${FAGLISTE.map(f => { const o = omr(f, i); return `<td>${o.l.length ? `${o.ferdig}/${o.l.length}${mester(f, i) ? " 👑" : ""}` : "–"}</td>`; }).join("")}</tr>`).join("")}</table></div></section>
     <section class="kort"><h2>Vanskelig akkurat nå</h2>${strev.length ? `<ul class="strev">${strev.map(x => `<li><a href="#planet/${x.f.trinn}/${x.f.fag}">${T(x.f.navn)}</a> <small>${FAG[x.f.fag].navn}, ${TRINN[x.f.trinn].navn}: ${x.p.f} feil av ${x.p.r + x.p.f}</small></li>`).join("")}</ul>` : "<p>Ingenting skiller seg ut. Her kommer ferdigheter der minst en tredel av svarene er feil.</p>"}</section>
     <section class="kort"><h2>Startplanet</h2><p>Alt til og med trinnet etter startplaneten er åpent. Resten åpner seg etter hvert.</p>${FAGLISTE.map(f => `<label class="irad"><span>${FAG[f].ikon} ${FAG[f].navn}</span><select data-start="${f}" class="skrivefelt">${TRINN.map((t, i) => `<option value="${i}" ${startTrinn(f) === i ? "selected" : ""}>${t.navn}</option>`).join("")}</select></label>`).join("")}<label class="irad"><span>Åpne alle planetene</span><input type="checkbox" data-b="apent" ${I.apent ? "checked" : ""}></label></section>
-    <section class="kort"><h2>Innstillinger</h2><label class="irad"><span>Navn</span><input id="v-navn" class="skrivefelt" maxlength="20" value="${escT(navn())}"></label><label class="irad"><span>Les oppgavene høyt</span>${valg("les", [["auto", "Til og med 2. trinn"], ["ja", "Alltid"], ["nei", "Bare når man trykker"]], I.les || "auto")}</label><label class="irad"><span>Dagens mål (riktige svar)</span>${valg("maal", [5, 10, 15, 20, 30, 40].map(x => [x, x]), dagsmaal())}</label><label class="irad"><span>Skriv ord for hånd når det går</span><input type="checkbox" data-b="haand" ${I.haand !== false ? "checked" : ""}></label><label class="irad"><span>Lydeffekter</span><input type="checkbox" data-b="lyd" ${I.lyd !== false ? "checked" : ""}></label></section>
+    <section class="kort"><h2>Innstillinger</h2><label class="irad"><span>Navn</span><input id="v-navn" class="skrivefelt" maxlength="20" value="${escT(navn())}"></label><div class="irad"><span>Stemmen som leser høyt<small> (gjelder alle sidene på denne enheten)</small></span>${STEMME.knapp()}</div><label class="irad"><span>Dagens mål (riktige svar)</span>${valg("maal", [5, 10, 15, 20, 30, 40].map(x => [x, x]), dagsmaal())}</label><label class="irad"><span>Skriv ord for hånd når det går</span><input type="checkbox" data-b="haand" ${I.haand !== false ? "checked" : ""}></label><label class="irad"><span>Lydeffekter</span><input type="checkbox" data-b="lyd" ${I.lyd !== false ? "checked" : ""}></label></section>
     <section class="kort"><h2>Lagring</h2><p id="v-synk"></p><button class="knapp lys" id="v-null">Nullstill hele reisen</button></section>`;
   const sy = () => { const e = $("#v-synk"); if (!e) return; const s = window.SYNK ? SYNK.status() : "av"; e.innerHTML = { ok: `Fremgangen lagres på alle enhetene${window.SYNK && SYNK.navn && SYNK.navn() ? " (innlogget som " + escT(SYNK.navn()) + ")" : ""}.`, henter: "Henter fremgangen …", ute: `Fremgangen ligger bare på denne enheten. <a href="${window.SYNK ? SYNK.innlogging() : "#"}">Logg inn</a> for å ha den med på alle enhetene.`, feil: "Får ikke kontakt med lagringen akkurat nå. Alt er lagret på enheten.", av: "Fremgangen ligger bare på denne enheten." }[s]; }; sy(); document.addEventListener("synk-status", sy);
-  app.onchange = e => { const x = e.target; if (x.dataset.start) settStart(x.dataset.start, +x.value); else if (x.dataset.i) I[x.dataset.i] = x.value; else if (x.dataset.b) I[x.dataset.b] = x.checked; else if (x.id === "v-navn") { try { SKATT.settProfil({ navn: x.value.trim() }); } catch (q) {} } else return; lagre(); lesS(); };
+  // lesS() lager et nytt S hver gang: skriv alltid til S.innst her, ikke til I fra tegningen
+  app.onchange = e => { const x = e.target; if (x.dataset.start) settStart(x.dataset.start, +x.value); else if (x.dataset.i) S.innst[x.dataset.i] = x.value; else if (x.dataset.b) S.innst[x.dataset.b] = x.checked; else if (x.id === "v-navn") { try { SKATT.settProfil({ navn: x.value.trim() }); } catch (q) {} } else return; lagre(); lesS(); };
   $("#v-null").onclick = e => { const b = e.target; if (!b.dataset.s) { b.dataset.s = 1; b.textContent = "Er du sikker? Trykk igjen, så slettes alle stjernene"; return; } S = { v: 1, nullstilt: Date.now(), p: {}, mestre: {}, tekster: {}, dager: {}, innst: S.innst, start: "", rakett: "0,0,0,0" }; lagre(); lesS(); gaa(""); };
 }
 

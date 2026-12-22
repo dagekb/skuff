@@ -79,7 +79,7 @@ function settValg(del, nytt) { endre(d => { d.valg[del] = merk(Object.assign({},
 const ENHET = (() => {
   let v = {};
   try { v = JSON.parse(localStorage.getItem("skuff-barn-enhet")) || {}; } catch (e) {}
-  return { tale: v.tale !== false, lyd: v.lyd !== false, sett(k, x) { this[k] = x; try { localStorage.setItem("skuff-barn-enhet", JSON.stringify({ tale: this.tale, lyd: this.lyd })); } catch (e) {} } };
+  return { lyd: v.lyd !== false, sett(k, x) { this[k] = x; try { localStorage.setItem("skuff-barn-enhet", JSON.stringify({ lyd: this.lyd })); } catch (e) {} } };
 })();
 
 const navnet = () => { const n = SKATT.profil().navn; return typeof n === "string" ? n.trim().slice(0, 30) : ""; };
@@ -93,8 +93,9 @@ function finnStemme() {
   } catch (e) {}
 }
 if ("speechSynthesis" in window) { finnStemme(); try { speechSynthesis.addEventListener("voiceschanged", finnStemme); } catch (e) {} }
+// Av seg selv bare når stemmen er på (/stemme.js). Lytteknappene leser alltid.
 function si(tekst, alltid) {
-  if (!("speechSynthesis" in window) || (!ENHET.tale && !alltid) || !tekst) return;
+  if (!("speechSynthesis" in window) || (!STEMME.paa() && !alltid) || !tekst) return;
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(String(tekst));

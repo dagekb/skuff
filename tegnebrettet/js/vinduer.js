@@ -112,7 +112,7 @@ const VINDU = (() => {
       k0.lastChild.textContent = fargenavn(a); k1.lastChild.textContent = fargenavn(b);
       g.style.setProperty("--a", a); g.style.setProperty("--b", b); g.style.setProperty("--c", ut()); g.style.setProperty("--t", t / 100);
       d.querySelector(".blir").innerHTML = `${esc(fargenavn(a))} + ${esc(fargenavn(b))} = <b>${esc(fargenavn(ut()))}</b>`;
-      if (ror) { g.classList.remove("ror"); void g.offsetWidth; g.classList.add("ror"); LYD.plopp(); clearTimeout(d._t); d._t = setTimeout(() => TALE.si(`${fargenavn(a)} og ${fargenavn(b)} blir ${fargenavn(ut())}`), 900); }
+      if (ror) { g.classList.remove("ror"); void g.offsetWidth; g.classList.add("ror"); LYD.plopp(); clearTimeout(d._t); d._t = setTimeout(() => STEMME.paa() && TALE.si(`${fargenavn(a)} og ${fargenavn(b)} blir ${fargenavn(ut())}`), 900); }
     }
     d.addEventListener("click", e => {
       const k = e.target.closest(".bolle"), f = e.target.closest("[data-f]");

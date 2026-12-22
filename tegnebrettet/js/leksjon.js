@@ -14,14 +14,14 @@ const LEKSJON = (() => {
     meta = m; const id = m.leksjon; L = id ? LEKSJONER.find(l => l.id === id) : null;
     $("leksjon").hidden = !L; $("mal").replaceChildren(); cancelAnimationFrame(rf);
     if (!L) return;
-    steg = Math.min(m.lsteg || 0, L.steg.length); tegn();
+    steg = Math.min(m.lsteg || 0, L.steg.length); tegn(); snakk();
   }
   function lukk() { cancelAnimationFrame(rf); L = null; meta = null; $("leksjon").hidden = true; $("leksjon").innerHTML = ""; }
   const tekst = () => steg < L.steg.length ? L.steg[steg].t : "Nå er den ferdig! Fargelegg den akkurat som du vil.";
   function tegn() {
     const siste = steg >= L.steg.length;
     $("leksjon").innerHTML = `<div class="l-bilde">${siste ? svg(L, { farget: true }) : svg(L, { n: steg + 1, nytt: steg })}</div>
-      <div class="l-midt"><div class="l-topp"><b>${esc(L.navn)}</b><span class="l-tall">${siste ? "Ferdig" : `${steg + 1} av ${L.steg.length}`}</span></div><div class="l-prikker">${L.steg.map((_, i) => `<i class="${i < steg ? "f" : i === steg ? "n" : ""}"></i>`).join("")}</div>
+      <div class="l-midt"><div class="l-topp"><b>${esc(L.navn)}</b><span class="l-tall">${siste ? "Ferdig" : `${steg + 1} av ${L.steg.length}`}</span>${STEMME.knapp("ikon l-stemme")}</div><div class="l-prikker">${L.steg.map((_, i) => `<i class="${i < steg ? "f" : i === steg ? "n" : ""}"></i>`).join("")}</div>
       <p class="l-tekst">${esc(tekst())}</p><div class="l-valg"><button type="button" class="rund liten" data-l="les" aria-label="Les høyt">${IKONER.svg("les")}</button><button type="button" class="rund liten" data-l="igjen" aria-label="Vis streken en gang til">${IKONER.svg("igjen")}</button><button type="button" class="brikke" data-l="mal" aria-pressed="${!!INNST.mal}">${IKONER.svg("mal")}<span>Mal på arket</span></button></div></div>
       <div class="l-kn"><button type="button" class="knapp alt" data-l="bak" ${steg ? "" : "disabled"} aria-label="Forrige steg">${IKONER.svg("venstre")}</button><button type="button" class="knapp ${siste ? "gronn" : ""}" data-l="fram">${siste ? "Ferdig!" : `<span>Neste</span>${IKONER.svg("hoyre")}`}</button></div>`;
     mal(); if (!siste) spill();
@@ -52,7 +52,8 @@ const LEKSJON = (() => {
       if (i < l.length) rf = requestAnimationFrame(neste); else for (const x of steder) x.h.remove();
     })(sist);
   }
-  function gaa(n) { steg = klem(n, 0, L.steg.length); if (meta) { meta.lsteg = steg; } tegnetSiden = 0; LYD.trykk(); tegn(); if (steg === L.steg.length) LYD.fin(); }
+  function gaa(n) { steg = klem(n, 0, L.steg.length); if (meta) { meta.lsteg = steg; } tegnetSiden = 0; LYD.trykk(); tegn(); if (steg === L.steg.length) LYD.fin(); snakk(); }
+  const snakk = () => { if (STEMME.paa()) TALE.si(tekst()); };   // av seg selv bare når stemmen er på
   function hendelser() {
     $("leksjon").addEventListener("click", e => {
       if (!L) return; if (e.target.closest(".l-bilde")) { spill(); return; }

@@ -140,7 +140,7 @@ function visTavle() {
   const pl = pennelinje($("tPanel"), a, { farger: KRITT, tast() { S.innst.penn = !S.innst.penn; lagre(); tastatur2(); pl.merk(); }, tom() { $("tLest").innerHTML = ""; ta && ta.nullstill(); } });
   function tastatur2() { if (tast) { tast.slutt(); tast = null; } $("tTast").innerHTML = ""; if (S.innst.penn) return; ta = tastArk(a, { endret: lagreT }); tast = tastatur($("tTast"), { setning: true, tegn: ta.skriv, slett: ta.slett, ferdig: ta.linje }); knapp("pill nylinje", $("tTast"), "↵ Ny linje", ta.linje); }
   tastatur2(); $("tLes").onclick = () => visLest($("tLest"), a, lesArk(a), () => a.merk());
-  let sist = ""; $("tIde").onclick = () => { let i; do i = trekk(IDEER); while (i === sist); sist = i; $("tOm").hidden = false; $("tOm").textContent = i; TALE.si(i, { tving: true }); };
+  let sist = ""; $("tIde").onclick = () => { let i; do i = trekk(IDEER); while (i === sist); sist = i; $("tOm").hidden = false; $("tOm").textContent = i; TALE.si(i); };
   _rydd.push(() => { a.slutt(); if (tast) tast.slutt(); });
 }
 

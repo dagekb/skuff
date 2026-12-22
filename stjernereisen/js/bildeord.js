@@ -20,8 +20,8 @@ const bildeord = (x, o = {}) => {
   const s = JSON.stringify([o.losning, o.hint, o.sp]).toLowerCase(), t = b.l.filter(w => new RegExp(`(^|[^a-zæøå])${w}([^a-zæøå]|$)`).test(s));
   return t.length === 1 ? t[0] : b.tvil ? "" : b.l[0];
 };
-// Sier ordet når man trykker på bildet. Bare for de yngste (samme valg som «les høyt»), og bare når enheten kan lese.
+// Sier ordet når man trykker på bildet. Bare for de yngste (når stemmen er på), og bare når enheten kan lese.
 const bildelyd = (o, l) => {
-  const paa = window.LYD && LYD.kanLese && (VALG.les === "ja" || VALG.les === "auto" && (o.trinn || 0) <= 2), ord = l.map(x => paa ? bildeord(x, o) : "");
+  const paa = window.LYD && LYD.kanLese && STEMME.paa() && (o.trinn || 0) <= 2, ord = l.map(x => paa ? bildeord(x, o) : "");
   return { noen: ord.some(Boolean), ord, si: i => { if (ord[i]) SI(ord[i]); return !!ord[i]; }, tekst: el => { if (ord.some(Boolean)) el.append(E("p", "liten bildehint", "🔊 Trykk på et bilde for å høre ordet.")); } };
 };
