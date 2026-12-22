@@ -108,3 +108,10 @@ html.lilla #toast { border: 0; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 :root.lilla.lilla .lpl-meny { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 /* Kort fra resten av appen som ligger inne i et dashbordkort, skal ikke ha egen ramme */
 html.lilla .db .db-kort > .kort { background: none; border: 0; box-shadow: none; border-radius: 0; padding: 0; margin: 0; }
+/* Små telefoner: tittelen gjør plass til knappene, så siden ikke kan dras sidelengs */
+@media (max-width: 345px) {
+  html.lilla .topp { gap: 6px; }
+  html.lilla .topp > *:first-child { min-width: 0; }
+  html.lilla .topp h1 { font-size: 1.45rem; overflow-wrap: anywhere; }
+  html.lilla .topp .lpl-hode-knapper { gap: 4px; }
+}
