@@ -51,10 +51,11 @@ TYPER.flervalg = {
   gyldig: o => { const f = [], l = [...(o.riktige || []), ...(o.feil || [])]; if (!o.riktige || !o.riktige.length) f.push("riktige mangler"); if (!o.feil || !o.feil.length) f.push("feil mangler"); if (l.length > 9) f.push("for mange valg"); if (!l.every(erTekst)) f.push("tomt valg"); if (!ulike(l)) f.push("like valg: " + l.map(nk).join(" / ")); return f; },
   fasit: o => visListe(o.riktige),
   bygg(el, o, api) {
-    const l = stokk([...o.riktige, ...o.feil]), r = new Set(o.riktige.map(nk)), pa = new Set(), fig = l.some(x => x && x.f), boks = E("div", "valg fler" + (fig ? " fig" : l.every(x => nk(x).length <= 12) ? " kort" : ""));
+    const l = stokk([...o.riktige, ...o.feil]), r = new Set(o.riktige.map(nk)), pa = new Set(), fig = l.some(x => x && x.f), lyd = bildelyd(o, l), boks = E("div", "valg fler" + (fig ? " fig" : l.every(x => nk(x).length <= 12) ? " kort" : ""));
     el.append(boks);
-    const kn = l.map((x, i) => { const b = E("button", "valgk", visBit(x)); b.setAttribute("aria-pressed", "false"); b.onclick = () => { pa.has(i) ? pa.delete(i) : pa.add(i); b.setAttribute("aria-pressed", pa.has(i)); PLING.trykk(); api.endret(); }; boks.append(b); return b; });
+    const kn = l.map((x, i) => { const b = E("button", "valgk", visBit(x)); b.setAttribute("aria-pressed", "false"); b.onclick = () => { pa.has(i) ? pa.delete(i) : pa.add(i); b.setAttribute("aria-pressed", pa.has(i)); lyd.si(i) || PLING.trykk(); api.endret(); }; boks.append(b); return b; });
     if (!/\balle\b/i.test(o.sp || "")) el.append(E("p", "liten", "Trykk på alle som passer."));
+    lyd.tekst(el);
     return {
       klar: () => pa.size > 0,
       sjekk() { const mangler = l.filter((x, i) => r.has(nk(x)) && !pa.has(i)).length, gale = [...pa].filter(i => !r.has(nk(l[i]))).length; return { ok: !mangler && !gale, melding: gale ? (gale === 1 ? "Ett av dem du valgte, passer ikke." : `${gale} av dem du valgte, passer ikke.`) : `Du har funnet noen, men det mangler ${mangler === 1 ? "én" : mangler} til.` }; },
@@ -180,8 +181,8 @@ TYPER.rekke = {
   gyldig: o => !Array.isArray(o.svar) || o.svar.length < 3 || o.svar.length > 8 ? ["svar må ha 3–8 ting"] : !o.svar.every(erTekst) ? ["tom ting"] : ulike(o.svar) ? [] : ["to like ting: " + o.svar.map(nk).join(" / ")],
   fasit: o => o.liggende || o.svar.some(x => x && x.f && !x.t) ? visListe(o.svar, " → ") : `<ol class="fasitliste">${o.svar.map(x => `<li>${visBit(x)}</li>`).join("")}</ol>`,
   bygg(el, o, api) {
-    let l; do l = stokk(o.svar); while (l.every((x, i) => x === o.svar[i])); const valgt = [], boks = E("div", "rekke" + (o.liggende ? " liggende" : "")); el.append(boks);
-    const kn = l.map((x, i) => { const b = E("button", "rekkek", `<i></i><span>${visBit(x)}</span>`); b.onclick = () => { const p = valgt.indexOf(i); if (p >= 0) valgt.splice(p); else valgt.push(i); if (valgt.length === l.length - 1 && p < 0) valgt.push(l.findIndex((_, j) => !valgt.includes(j))); PLING.trykk(); tegn(); }; boks.append(b); return b; });
+    let l; do l = stokk(o.svar); while (l.every((x, i) => x === o.svar[i])); const lyd = bildelyd(o, l), valgt = [], boks = E("div", "rekke" + (o.liggende ? " liggende" : "")); el.append(boks);
+    const kn = l.map((x, i) => { const b = E("button", "rekkek", `<i></i><span>${visBit(x)}</span>`); b.onclick = () => { const p = valgt.indexOf(i); if (p >= 0) valgt.splice(p); else valgt.push(i); if (valgt.length === l.length - 1 && p < 0) valgt.push(l.findIndex((_, j) => !valgt.includes(j))); lyd.si(i) || PLING.trykk(); tegn(); }; boks.append(b); return b; });
     const tegn = () => { kn.forEach((b, i) => { const p = valgt.indexOf(i); b.firstChild.textContent = p < 0 ? "" : p + 1; b.classList.toggle("pa", p >= 0); }); api.endret(); }; tegn();
     return {
       klar: () => valgt.length === l.length,
@@ -197,7 +198,9 @@ TYPER.par = {
   fasit: o => `<ul class="fasitliste par">${o.par.map(p => `<li>${visListe(p, " ↔ ")}</li>`).join("")}</ul>`,
   bygg(el, o, api) {
     const V = stokk(o.par), H = stokk(o.par), til = V.map(() => -1), boks = E("div", "par"), kv = E("div"), kh = E("div"); let a = 0; boks.append(kv, kh); el.append(boks);
-    const lag = (p, i, side, hvor) => { const b = E("button", "parkn", `<span>${visBit(p[side])}</span><i></i>`); hvor.append(b); b.onclick = () => { PLING.trykk(); if (!side) { a = i; } else { const gml = til.indexOf(i); if (gml >= 0) til[gml] = -1; if (a < 0) a = til.indexOf(-1); til[a] = i; const n = til.findIndex((x, j) => x < 0 && j > a); a = n >= 0 ? n : til.indexOf(-1); } tegn(); }; return b; };
+    // Skal ordet leses og kobles til bildet, sier bildet ingenting: da ville det røpet svaret.
+    const lyder = [V, H].map((R, s) => { const y = bildelyd(o, R.map(p => p[s])); return R.some((p, i) => y.ord[i] && nk(p[1 - s]).replace(/\*/g, "").toLowerCase() === y.ord[i]) ? bildelyd(o, []) : y; });
+    const lag = (p, i, side, hvor) => { const b = E("button", "parkn", `<span>${visBit(p[side])}</span><i></i>`); hvor.append(b); b.onclick = () => { lyder[side].si(i) || PLING.trykk(); if (!side) { a = i; } else { const gml = til.indexOf(i); if (gml >= 0) til[gml] = -1; if (a < 0) a = til.indexOf(-1); til[a] = i; const n = til.findIndex((x, j) => x < 0 && j > a); a = n >= 0 ? n : til.indexOf(-1); } tegn(); }; return b; };
     const bv = V.map((p, i) => lag(p, i, 0, kv)), bh = H.map((p, i) => lag(p, i, 1, kh));
     const tegn = () => { bv.forEach((b, i) => { b.classList.toggle("aktiv", i === a); b.dataset.p = til[i] >= 0 ? i + 1 : ""; b.lastChild.textContent = til[i] >= 0 ? i + 1 : ""; }); bh.forEach((b, i) => { const p = til.indexOf(i); b.dataset.p = p >= 0 ? p + 1 : ""; b.lastChild.textContent = p >= 0 ? p + 1 : ""; }); api.endret(); }; tegn();
     const rett = i => til[i] >= 0 && nk(H[til[i]][1]) === nk(V[i][1]);
@@ -215,9 +218,9 @@ TYPER.sorter = {
   gyldig: o => { const f = []; if (!Array.isArray(o.kurver) || o.kurver.length < 2 || o.kurver.length > 4) return ["kurver må være 2–4"]; if (!Array.isArray(o.ting) || o.ting.length < 3 || o.ting.length > 10) return ["ting må være 3–10"]; o.ting.forEach(t => { if (!erTekst(t[0]) || !Number.isInteger(t[1]) || t[1] < 0 || t[1] >= o.kurver.length) f.push("ugyldig ting " + JSON.stringify(t)); }); if (!ulike(o.ting.map(t => t[0]))) f.push("to like ting"); return f; },
   fasit: o => `<ul class="fasitliste">${o.kurver.map((k, i) => `<li><b>${T(k)}${/[?!:]$/.test(k) ? "" : ":"}</b> ${visListe(o.ting.filter(t => t[1] === i).map(t => t[0])) || "ingen"}</li>`).join("")}</ul>`,
   bygg(el, o, api) {
-    const l = stokk(o.ting), hvor = l.map(() => -1), topp = E("div", "sortkort"), rad = E("div", "kurver"); el.append(topp, rad);
-    const kb = o.kurver.map((k, j) => { const d = E("div", "kurv"), b = E("button", "kurvkn", T(k)), i = E("div", "kurvi"); b.onclick = () => { const n = hvor.indexOf(-1); if (n < 0) return; hvor[n] = j; PLING.trykk(); tegn(); }; d.append(b, i); rad.append(d); return i; });
-    const tegn = () => { const n = hvor.indexOf(-1); topp.innerHTML = n < 0 ? `<span class="tomt">Alt er sortert. Trykk på et kort for å flytte det.</span>` : `<div class="sortnaa">${visBit(l[n][0])}</div><small>${l.filter((_, i) => hvor[i] < 0).length} igjen</small>`; kb.forEach((d, j) => { d.innerHTML = ""; l.forEach((t, i) => { if (hvor[i] !== j) return; const b = E("button", "brikke liten", visBit(t[0])); b.onclick = () => { hvor[i] = -1; PLING.trykk(); tegn(); }; b.dataset.i = i; d.append(b); }); }); api.endret(); }; tegn();
+    const l = stokk(o.ting), lyd = bildelyd(o, l.map(t => t[0])), hvor = l.map(() => -1), topp = E("div", "sortkort"), rad = E("div", "kurver"); el.append(topp, rad);
+    const kb = o.kurver.map((k, j) => { const d = E("div", "kurv"), b = E("button", "kurvkn", T(k)), i = E("div", "kurvi"); b.onclick = () => { const n = hvor.indexOf(-1); if (n < 0) return; hvor[n] = j; tegn(); lyd.si(hvor.indexOf(-1)) || PLING.trykk(); }; d.append(b, i); rad.append(d); return i; });
+    const tegn = () => { const n = hvor.indexOf(-1); topp.innerHTML = n < 0 ? `<span class="tomt">Alt er sortert. Trykk på et kort for å flytte det.</span>` : `<div class="sortnaa${lyd.ord[n] ? " medlyd" : ""}">${visBit(l[n][0])}</div><small>${l.filter((_, i) => hvor[i] < 0).length} igjen</small>`; const kort = topp.querySelector(".medlyd"); if (kort) { kort.setAttribute("role", "button"); kort.setAttribute("aria-label", "Hør ordet"); kort.onclick = () => lyd.si(n); } kb.forEach((d, j) => { d.innerHTML = ""; l.forEach((t, i) => { if (hvor[i] !== j) return; const b = E("button", "brikke liten", visBit(t[0])); b.onclick = () => { hvor[i] = -1; PLING.trykk(); tegn(); }; b.dataset.i = i; d.append(b); }); }); api.endret(); }; tegn();
     return {
       klar: () => !hvor.includes(-1),
       sjekk() { const g = l.filter((t, i) => hvor[i] !== t[1]).length; return { ok: !g, melding: g ? `${g === 1 ? "Ett kort ligger" : g + " kort ligger"} i feil kurv.` : undefined }; },

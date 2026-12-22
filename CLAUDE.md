@@ -436,7 +436,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   animert forklaring (`forklar`), oppgaver på fem nivåer laget med tilfeldighet (`oppgave(n, r)`) og løsning med tallene i oppgaven.
   Id-ene er faste: endres de, mister barnet stjernene. Kjør `node stjernereisen/test.js` etter hver endring (200 oppgaver per ferdighet).
 - `js/kjerne.js` (tilfeldighet, `T()` for tekst og formler, uttrykk), `js/figurer.js` (`F` figurer som SVG, `A` animasjoner),
-  `js/typer.js` (`TYPER`, 20 oppgavetyper med `gyldig`, `fasit`, `bygg`), `js/forklar.js` (forklaringsspilleren, lyd, opplesing),
+  `js/typer.js` (`TYPER`, 20 oppgavetyper med `gyldig`, `fasit`, `bygg`), `js/bildeord.js` (ordet til hvert bilde: trykk på bildet sier
+  det for de yngste, men ikke når ordet skal leses), `js/forklar.js` (forklaringsspilleren, lyd, opplesing),
   `js/tegninger.js` (planeter, rakett, mannskap) og `js/app.js` (skjermene og fremgangen).
 - Fremgang i localStorage `skuff-stjernereisen-v1`: `p[id]` = { s stjerner, r riktige, f feil, m meteor, h «nivå,boks,sist,neste» }.
   Repetisjon med økende mellomrom velger oppgavene i «Dagens reise». Planetmester (10 oppgaver, 8 riktige) åpner neste planet, og
