@@ -54,6 +54,7 @@ TYPER.flervalg = {
     const l = stokk([...o.riktige, ...o.feil]), r = new Set(o.riktige.map(nk)), pa = new Set(), fig = l.some(x => x && x.f), boks = E("div", "valg fler" + (fig ? " fig" : l.every(x => nk(x).length <= 12) ? " kort" : ""));
     el.append(boks);
     const kn = l.map((x, i) => { const b = E("button", "valgk", visBit(x)); b.setAttribute("aria-pressed", "false"); b.onclick = () => { pa.has(i) ? pa.delete(i) : pa.add(i); b.setAttribute("aria-pressed", pa.has(i)); PLING.trykk(); api.endret(); }; boks.append(b); return b; });
+    if (!/\balle\b/i.test(o.sp || "")) el.append(E("p", "liten", "Trykk på alle som passer."));
     return {
       klar: () => pa.size > 0,
       sjekk() { const mangler = l.filter((x, i) => r.has(nk(x)) && !pa.has(i)).length, gale = [...pa].filter(i => !r.has(nk(l[i]))).length; return { ok: !mangler && !gale, melding: gale ? (gale === 1 ? "Ett av dem du valgte, passer ikke." : `${gale} av dem du valgte, passer ikke.`) : `Du har funnet noen, men det mangler ${mangler === 1 ? "én" : mangler} til.` }; },
@@ -85,7 +86,7 @@ TYPER.tall = {
     const stor = !br && (o.trinn === undefined || o.trinn >= 5 || !Number.isInteger(o.svar) || o.svar < 0 || o.komma);
     const minus = o.minus || o.trinn === undefined || o.trinn >= 7 || verdi0(o.svar) < 0, pm = ["-", "±"];
     if (stor && minus) tastatur(el, ["1", "2", "3", "⌫", "4", "5", "6", pm, "7", "8", "9", ",", "0"], inn, "tallt fire");
-    else tastatur(el, ["1", "2", "3", "4", "5", "6", "7", "8", "9", ...(stor ? [","] : br && minus ? [pm] : []), "0", "⌫"], inn, "tallt" + (stor || br && minus ? "" : " liten"));
+    else tastatur(el, ["1", "2", "3", "4", "5", "6", "7", "8", "9", ...(stor ? [","] : minus ? [pm] : []), "0", "⌫"], inn, "tallt" + (stor || minus ? "" : " liten"));
     tegn();
     const les = () => br ? v.map(lesTall) : lesTall(v[0]), verdi = x => br ? (n === 3 ? Math.sign(x[0] || 1) * (Math.abs(x[0]) + x[1] / x[2]) : x[0] / x[1]) : x;
     return {
@@ -107,7 +108,7 @@ function haandfelt(el, ord, hemmelig, api) {
   const h = HAND.felt(el, { ord, hemmelig, storliten: hemmelig ? "likt" : "skill", ved: (t, x) => { r = x; api.endret(); }, ferdig: x => { r = x; api.endret(); if (x.riktig && !sendt) { sendt = true; setTimeout(() => el.isConnected && api.svar(), 350); } } });
   return {
     klar: () => !!r && r.perTegn.some(x => x.lest), tast(k) { if (/^[a-zæøå0-9]$/i.test(k)) h.skriv(k); else if (k === "Backspace") h.slett(); },
-    sjekk() { if (h.ruter.some(q => q.streker.length && !q.status)) h.sjekk(); r = h.resultat(); const hjelp = r.perTegn.some(x => x.forsok > 2); if (r.riktig) return { ok: true, hjelp, gitt: ord }; const feil = r.perTegn.filter(x => x.lest && !x.riktig).length; return { ok: false, nesten: true, gitt: r.tekst, melding: feil ? "Én av bokstavene er ikke riktig ennå. Skriv den en gang til." : "Skriv én bokstav i hver rute." }; },
+    sjekk() { if (h.ruter.some(q => q.streker.length && !q.status)) h.sjekk(); r = h.resultat(); const hjelp = r.perTegn.some(x => x.forsok > 2); if (r.riktig) return { ok: true, hjelp, gitt: ord }; const feil = r.perTegn.filter(x => x.lest && !x.riktig).length; return { ok: false, nesten: true, gitt: r.tekst, melding: /^\d+$/.test(ord) ? (feil ? "Ett av tallene er ikke riktig ennå. Skriv det en gang til." : "Skriv ett tall i hver rute.") : feil ? "Én av bokstavene er ikke riktig ennå. Skriv den en gang til." : "Skriv én bokstav i hver rute." }; },
     laas() { h.slutt(); }
   };
 }
