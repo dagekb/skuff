@@ -139,7 +139,7 @@ ferdighet({
   oppgave: lydOppgave("forst", FORST0)
 });
 ferdighet({
-  id: "l0-siste-lyd", fag: "lesing", trinn: 0, kap: "Lytt og lek", navn: "Den siste lyden", ikon: "🔚", om: "Hør hva ordet slutter med.",
+  id: "l0-siste-lyd", fag: "lesing", trinn: 0, kap: "Lytt og lek", navn: "Den siste lyden", ikon: "🏁", om: "Hør hva ordet slutter med.",
   forklar: () => [
     { t: "Den **siste** lyden er den du hører til slutt i ordet.", f: snakk([["🧒", "Hussssss!"]]) },
     { t: "Hu{rod:s} og i{rod:s}. De slutter med samme lyd.", les: "Hus og is. De slutter med samme lyd.", f: kort([["🏠", ["hu", ["s", "rod"]]], ["🍦", ["i", ["s", "rod"]]]]) },

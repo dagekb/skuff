@@ -242,7 +242,7 @@ const REKT = [
   ["Et omkved er den delen av visa alle kan.", "Forsangeren tok seg av strofene.", "De andre stemte i når omkvedet kom.", "Slik ble også den som ikke kunne teksten, en del av sangen.", "I dag gjør refrenget på en konsert den samme jobben."],
   ["Romantikerne lette etter det opprinnelige.", "De trodde at det fantes langt fra byen.", "Derfor reiste diktere og malere til fjells.", "Der møtte de bønder som undret seg over besøket.", "For dem var fossen først og fremst et sted å sette kverna."],
   ["Komma kan virke som en liten sak.", "Men les setningen «vent ikke gå».", "Uten komma vet vi ikke om vi skal vente eller gå.", "Ett tegn avgjør altså meningen.", "Det er grunn nok til å lære reglene."],
-  ["Holberg skrev komediene sine på dansk.", "Selv kom han fra Bergen.", "Begge land har derfor villet eie ham.", "Spørsmålet hadde neppe opptatt ham selv.", "På hans tid var Danmark og Norge under samme konge."]
+  ["Holberg kom fra Bergen, men skrev komediene sine i København.", "Både Norge og Danmark har derfor villet eie ham.", "Selv var han neppe opptatt av den krangelen.", "På hans tid hadde nemlig de to landene samme konge.", "Først da de skilte lag i 1814, ble det viktig hvem han tilhørte."]
 ];
 ferd({
   id: "s12-tekstbinding", fag: "skriving", trinn: 12, kap: "Stil og sammenheng", navn: "Disposisjon og tekstbinding", ikon: "→", om: "Bindeord, pekeord og avsnitt som henger sammen.",
@@ -524,7 +524,7 @@ const SITV = [   // spørsmål, svar, feil, hvorfor
 const SITBY = [   // riktig rekkefølge på bitene, distraktorer, hvorfor, kilden
   [["Hun er alene", "«i Skoven", "hver Dag»", "(s. 14)."], ["i skogen", "hver dag»"], "Skriv ordene slik de står i kilden: «i Skoven hver Dag».", ["s. 14", "Hun gik i Skoven hver Dag."]],
   [["Natta er", "«lang", "[…]", "og uden Ende»", "(s. 3)."], ["(–)", "og uten ende»"], "Utelatelsen vises med […].", ["s. 3", "Natten var lang og kold og uden Ende."]],
-  [["Dikteren spør:", "«Hvem er du,", "/", "som banker?»", "(s. 7)."], ["som banket?»", "|"], "Skråstreken viser linjeskiftet i diktet.", ["s. 7", "Hvem er du,<br>som banker?"]],
+  [["Dikteren spør:", "«Hvem er du,", "/", "som banker?»", "(s. 7)."], ["som banket?»", "|"], "Skråstreken viser linjeskiftet i diktet.", ["s. 7", "Hvem er du,\nsom banker?"]],
   [["Faren tier.", "«Han", "[Lars]", "svarte ikke»", "(s. 88)."], ["(Lars)", "svarte aldri»"], "Tilføyelsen står i hakeklammer.", ["s. 88", "Han svarte ikke."]],
   [["Fortelleren kaller", "kjærligheten", "«et Lys", "uden Skygge»", "(s. 62)."], ["«et lys", "uten skygge»"], "Skrivemåten i kilden beholdes.", ["s. 62", "Kjærlighed er et Lys uden Skygge."]],
   [["Huset er dødt:", "Det ligger", "«stille", "som en Grav»", "(s. 40)."], ["«Stille", "som en grav»"], "Sitatet er flettet inn i din egen setning, så det begynner med liten bokstav. «Grav» beholder stor bokstav.", ["s. 40", "Huset laa stille som en Grav."]]

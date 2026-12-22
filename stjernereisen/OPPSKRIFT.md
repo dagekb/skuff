@@ -88,6 +88,12 @@ Farger: `rod bla gronn oransje lilla rosa gul turkis graa brun ink`. Bruk bare d
 `node stjernereisen/test.js matte-5` lager 200 oppgaver av hver ferdighet og sjekker dem. `--vis <id>` skriver ut eksempler. Testen finner
 ikke faglige feil: regn og les gjennom selv. I matte til og med 2. trinn leses også svarene høyt når de er ord.
 
+Testen kan heller ikke se at brikkene i en `bygg`-oppgave gir mer enn én riktig setning: før opp alle i `ogsaa`, særlig når «ikke», «endelig» eller
+«egentlig» er en egen brikke. I `rekke` med setninger trengs bindeord («derfor», «den krangelen»), ellers finnes det fort flere gode rekkefølger.
+
+`node stjernereisen/lengde-test.js lesing-9` viser hvor ofte det riktige svaret er klart lengst. Da kan det gjettes uten å lese. Rundt 20–35 % er
+som det skal være: gjør gale svar lengre og mer fristende (typiske misforståelser), eller kort ned det riktige.
+
 Skal noe tegnes oppå `F.graf(o)`: `const { X, Y } = F.grafmaal(o)` gjør om fra koordinater til plass i figuren (margen til venstre varierer).
 
 ## Engelsk

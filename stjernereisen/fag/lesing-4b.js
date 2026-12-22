@@ -662,7 +662,7 @@ ferdighet({
     { t: "Først står det hvem som er med. Det er **rollene**. Så står navnet foran det personen sier. Det er **replikken**.", f: side([["ANNA:"], "Hva er det i esken?", ["KIM:"], "Ingenting!"], { p: .7 }) },
     { t: "Det som står i parentes, skal ikke sies høyt. Det er en **sceneanvisning**. Den sier hva du skal gjøre, eller hvordan du skal si det.", f: side(["KIM ", ["(gjemmer esken bak ryggen):"], "Ingenting!"]) },
     { t: "Se forskjellen! De samme ordene kan bety noe helt nytt når **måten** er ny.", f: snakk([["😄", "Så fint!"], ["😒", "Så fint …"]]) },
-    { t: "Vanlig feil: å hoppe over parentesene. Da går du glipp av halve historien! Les stykket sammen med noen, og ta hver deres rolle.", f: kort([["🧒", "Anna"], ["👧", "Kim"], ["🙌", [["spill!", "rod"]]]], { s: 23 }) }
+    { t: "Vanlig feil: å hoppe over parentesene. Da går du glipp av halve historien! Les stykket sammen med noen, og ta hver deres rolle.", f: kort([["👧", "Anna"], ["🧒", "Kim"], ["🙌", [["spill!", "rod"]]]], { s: 23 }) }
   ],
   oppgave(n, r) {
     if (r.sjanse([.3, .3, .2, .15, .12][n - 1])) { const x = r.av(REPL4); return { type: "valg", sp: "Hvordan ville du sagt denne replikken?", fig: storT(`«${x[0]}»`, 26), svar: x[1], feil: [x[2], x[3]], hint: "Se for deg det som skjer. Hvordan har personen det?", losning: `Denne passer best å si slik: **${x[1]}**. Prøv selv!` }; }
@@ -980,7 +980,7 @@ ferdighet({
     { t: "Det finnes **mønstre**. Ord på **hv** begynner ofte med **k** på nynorsk.", f: F.tabell([["Bokmål", "Nynorsk"], ["hva", "kva"], ["hvem", "kven"], ["hvorfor", "kvifor"], ["hvordan", "korleis"]]) },
     { t: "**En** heter **ein**, og mange verb blir kortere: *kommer* → *kjem*, *leser* → *les*.", f: F.tabell([["Bokmål", "Nynorsk"], ["en katt kommer", "ein katt kjem"], ["jeg leser", "eg les"]]) },
     { t: "Møter du et ord du ikke kjenner? Les **hele** setningen høyt. Tenk: Hvem snakker slik? Kanskje har du hørt det på Vestlandet eller på tv.", f: snakk([["👧", "Korleis har du det?"], ["🧒", "Hvordan jeg har det? Bra!"]]) },
-    { t: "Vanlig feil: å stoppe ved hvert eneste ord. Les videre! Når du har forstått resten, forstår du ofte det vanskelige ordet også.", f: side(["Finst det", ["framleis"], "snø der du bur?"], { p: .9 }) }
+    { t: "Vanlig feil: å stoppe ved hvert eneste ord. Les videre! Når du har forstått resten, forstår du ofte det vanskelige ordet også.", f: setn(["Finst det ", ["framleis", "rod"], " snø"], 26) + setn(["der du bur?"], 26) }
   ],
   oppgave(n, r) {
     if (r.sjanse([.3, .35, .4, .4, .45][n - 1])) return lesG(NYN4, n, r, { b: .5 });

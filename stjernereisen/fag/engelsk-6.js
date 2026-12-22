@@ -876,11 +876,11 @@ const SAM6 = samtaler(`
 @ Du er på kafé i Edinburgh og vil bestille.
 Waiter: Hi there! What can I get you?
 You: …
-= I'd like a hot chocolate, please. | I want hot chocolate now. | Give me the hot chocolate. || <I'd like …, please> er den vanlige høflige måten å bestille på.
+= I'd like a hot chocolate, please. | I want a hot chocolate, and I want it now. | Give me the hot chocolate. || <I'd like …, please> er den vanlige høflige måten å bestille på.
 @ Du finner en genser du liker, men den er for liten.
 You: …
 Shop assistant: Of course. I'll go and check.
-= Excuse me, do you have this in a bigger size? | This jumper is bad. Get another. | Why is it so small? || <Do you have this in …?> brukes når du vil ha en annen størrelse eller farge.
+= Do you have this in a bigger size? | This jumper is bad. Get another. | Why is it so small? || <Do you have this in …?> brukes når du vil ha en annen størrelse eller farge.
 @ Du har spist på restaurant og vil betale.
 You: …
 Waiter: Certainly. Would you like to pay by card?
@@ -888,7 +888,7 @@ Waiter: Certainly. Would you like to pay by card?
 @ En turist spør deg om veien i Bergen.
 Tourist: Excuse me, how do I get to the harbour?
 You: …
-= Go straight ahead, and then take the second street on the left. | It is somewhere down there, by the sea. | The harbour has many boats and a fish market. || Gi korte steg: <go straight ahead>, <take the second street on the left>.
+= Take the second street on the left. | It is somewhere down there, by the sea. | The harbour has many boats and a fish market. || Gi korte steg: <go straight ahead>, <take the second street on the left>.
 @ Du vil at faren til vennen din skal kjøre litt roligere.
 You: …
 Mr Khan: Oh, sorry! Of course.
@@ -896,7 +896,7 @@ Mr Khan: Oh, sorry! Of course.
 @ Suppa di er helt kald.
 Waiter: Is everything all right?
 You: …
-= I'm sorry, but my soup is a bit cold. Could you heat it up, please? | This soup is disgusting! Who made it? | Everything is all right, but the soup is a disaster. || Du kan klage og være hyggelig samtidig. <A bit> gjør kritikken mildere.
+= I'm sorry, but my soup is a bit cold. | This soup is disgusting! Who made it? | Everything is all right, but the soup is a disaster. || Du kan klage og være hyggelig samtidig. <A bit> gjør kritikken mildere.
 @ Du ringer og vil snakke med Priya.
 Man: Hello?
 You: …
@@ -904,7 +904,7 @@ You: …
 @ Billettøren finner ikke bestillingen din.
 Conductor: I'm sorry, I can't find your name on the list.
 You: …
-= That's strange. Could you check again, please? It's Lie, L-I-E. | You need new glasses. Look at the list again! | My name is not a list. My name is Lie. || Hold deg rolig, og gi mer informasjon. Å stave navnet er ofte lurt.
+= Could you check again, please? It's L-I-E. | You need new glasses. Look at the list again! | My name is not a list. My name is Lie. || Hold deg rolig, og gi mer informasjon. Å stave navnet er ofte lurt.
 @ Noen sitter på plassen du har billett til.
 You: …
 Woman: Oh, I'm so sorry! You're right.
@@ -912,11 +912,11 @@ Woman: Oh, I'm so sorry! You're right.
 @ Vertsmoren byr deg på mer mat, men du er mett.
 Mrs Evans: Would you like some more pie?
 You: …
-= No, thank you. It was delicious, but I'm full. | No. Take it away. I can't look at it. | No, I'm not liking pie so much. || Si takk, si noe hyggelig og forklar kort.
+= No, thank you. It was good, but I'm full. | No. Take it away. I can't look at it. | No, I'm not liking pie so much. || Si takk, si noe hyggelig og forklar kort.
 @ Du skal hilse på rektoren på en skole i Irland.
 Head teacher: Good morning. Welcome to our school.
 You: …
-= Good morning. Thank you for having us. | Hiya! What's up? How are things? | Morning. Nice hair. I like it. || Til voksne du ikke kjenner, bruker du en mer formell tone.
+= Good morning. Thank you for having us. | Hiya! What's up? How are things, mate? | Morning. Nice hair. I like it. || Til voksne du ikke kjenner, bruker du en mer formell tone.
 @ Du vil prøve en jakke i butikken.
 You: …
 Shop assistant: Sure! The changing rooms are over there.
@@ -924,11 +924,11 @@ Shop assistant: Sure! The changing rooms are over there.
 @ Du forstår ikke prisen selgeren sier.
 Seller: That'll be fourteen ninety-nine.
 You: …
-= Sorry, was that fourteen or forty? | What? Can't you speak clearly? | Do you have a number? || Spør om akkurat det du er usikker på. <Fourteen> og <forty> er lette å blande.
+= Sorry, was that fourteen or forty? | What? Can't you speak more clearly? | Do you have a number? || Spør om akkurat det du er usikker på. <Fourteen> og <forty> er lette å blande.
 @ Vennen din sier noe du er uenig i.
 Omar: This is the most boring film ever made.
 You: …
-= Really? I actually liked it. What didn't you like about it? | No, you are boring. Why do you watch films? | I don't care. Can we talk about me now? || Si din egen mening, og vis at du vil høre den andres.
+= Really? I liked it. What was so boring? | No, you are boring. Why do you watch films? | I don't care. Can we talk about me now? || Si din egen mening, og vis at du vil høre den andres.
 @ Du må avbryte to voksne som snakker sammen.
 You: …
 Teacher: Yes, what is it?
@@ -944,15 +944,15 @@ You: …
 @ Selgeren spør om du trenger hjelp, men du vil bare se.
 Shop assistant: Can I help you with anything?
 You: …
-= No, thanks. I'm just looking. | No, I can walk by myself. | I look good, thank you. || <I'm just looking> er det folk sier når de bare titter.
+= No, thanks. I'm just looking. | No, thanks. I can walk by myself. | I look good, thank you. || <I'm just looking> er det folk sier når de bare titter.
 @ Du skal takke for gaven fra tanten i Canada.
 Aunt Kate: Did you get my present?
 You: …
-= Yes, I did! Thank you so much. The scarf is lovely and warm. | Yes. It was in a box. | Yes, but I wanted money or a new phone. || Si takk, og fortell hva du liker ved gaven.
+= Yes, thank you! The scarf is so warm. | Yes. It was in a box. | Yes, but I wanted money or a new phone. || Si takk, og fortell hva du liker ved gaven.
 @ Du skal si nei til å dele nummeret ditt med noen du ikke kjenner.
 Stranger online: Hey, what's your phone number?
 You: …
-= Sorry, I don't share that with people I don't know. | It's 555 1234. What's yours? | Why not? I'll send it to you now! || Du kan være høflig og bestemt på en gang. Du skylder ingen en forklaring.
+= Sorry, I don't share my number. | It's 555 1234. What's yours? | Why not? I'll send it to you now! || Du kan være høflig og bestemt på en gang. Du skylder ingen en forklaring.
 `);
 const REK6 = samtaler2(`
 @ På kafeen.
@@ -1007,7 +1007,7 @@ Aisha: Yes, here it is.
 Shop assistant: Thank you. Would you like a new pair, or your money back?
 Aisha: A new pair, please.
 `);
-const TONE = R(`Give me a glass of water.|Could I have a glass of water, please?|Can I water a glass?|I water, please.\nWhat?|Sorry, could you repeat that, please?|Repeat you, please?|Say what, please?\nOpen the window.|Could you open the window, please?|Can the window open me, please?|You open the window, right?\nI want to pay.|Could I have the bill, please?|Money now, please?|Am I paid, please?\nMove your bag.|Would you mind moving your bag?|Would your bag mind you?|Do you have a bag to move, or what?\nWhere's the toilet?|Excuse me, could you tell me where the toilet is?|Excuse me, are you the toilet?|You must tell me the toilet, please.\nI don't want any more.|No, thank you. I've had enough.|No more, stop it, please.|Enough is enough, thank you.\nYou're wrong.|I'm not sure that's right.|I'm right, please.|Sorry, but you know nothing.\nBe quiet!|Could you please be a little quieter?|Could you please shut it?|You are loud, thank you.\nWait!|Could you wait a moment, please?|Can you wait me, please?|I wait you, please.\nTell me the time.|Could you tell me what time it is, please?|Do you have a clock, or what?|Time me, please.\nHelp me with this.|Would you be able to help me with this?|You will help, please and thanks.|Are you help, please?`);
+const TONE = R(`Give me a glass of water.|Could I have a glass of water, please?|Can I water a glass?|I water, please.\nWhat?|Sorry, could you repeat that, please?|Repeat you, please?|Say what, please?\nOpen the window.|Could you open the window, please?|Can the window open me, please?|You open the window, right?\nI want to pay.|Could I have the bill, please?|Money now, please?|Am I paid, please?\nMove your bag.|Would you mind moving your bag?|Would your bag mind you?|Do you have a bag to move, or what?\nWhere's the toilet?|Excuse me, could you tell me where the toilet is?|Excuse me, are you the toilet?|You must tell me where the toilet is, please.\nI don't want any more.|No, thank you. I've had enough.|No more, stop it, please.|Enough is enough, thank you.\nYou're wrong.|I'm not sure that's right.|I'm right, please.|Sorry, but you know nothing.\nBe quiet!|Could you please be a little quieter?|Could you please shut up for a while?|You are loud, thank you.\nWait!|Could you wait a moment, please?|Can you wait me, please?|I wait you, please.\nTell me the time.|Could you tell me what time it is, please?|Do you have a clock, or what?|Time me, please.\nHelp me with this.|Could you help me with this, please?|You will help, please and thanks.|Are you help, please?`);
 const HB = byggbank(`
 Could / I / have / the bill, / please?|must, paying|Kan jeg få regningen?
 I'd / like / a cup of tea, / please.|want, will|Jeg vil gjerne ha en kopp te.
@@ -1206,8 +1206,8 @@ They looked at the ticket. They looked at each other. Then the woman in the tick
 
 Omar smiled at the girl. "You take the ticket," he said. "I'm good at carrying things."
 ? How many tickets were left? | one | two | none || <There was only one ticket left>
-? Who had saved money for the concert? | both Omar and the girl | only Omar | only the girl || <So had the girl next to him> betyr at hun også hadde spart.
-? What did the woman in the ticket office offer? | a way to hear the concert without a ticket | a free ticket | money for carrying drums || Den som hjelper til, kan stå ved scenen. Jobben er ikke betalt.
+? Who had saved money for the concert? | both of them | only Omar | only the girl || <So had the girl next to him> betyr at hun også hadde spart.
+? What did the woman in the ticket office offer? | a job without pay | a free ticket | money for carrying drums || Den som hjelper til, kan stå ved scenen. Jobben er ikke betalt.
 ? How did Omar see the concert? | from next to the stage | from a seat | on TV || Han bar trommene og fikk stå rett ved scenen.
 O queue | kø | klokke | kjøkken || Folk som venter på billetter, står i kø.
 ? What kind of person is Omar? | kind | greedy | shy || Han lar jenta få billetten.
@@ -1219,10 +1219,10 @@ Every spring, Ella and Grandpa planted sunflowers. This year, Grandpa's back hur
 On Saturday, Grandpa heard voices outside. Ella was there with her whole class. Some of them had never held a spade before. One boy planted three seeds upside down.
 
 "Can a seed be upside down?" laughed Grandpa. He opened the window and started to shout: "Not so deep! More water over there!" He shouted all afternoon. When it got dark, he was so tired that he fell asleep in the chair, with a big smile on his face.
-? Why didn't Grandpa plant the sunflowers this year? | He had problems with his back. | He didn't like flowers. | It was still winter. || <Grandpa's back hurt too much>
+? Why didn't Grandpa plant the sunflowers this year? | His back hurt. | He didn't like flowers. | It was still winter. || <Grandpa's back hurt too much>
 ? Who came to the garden on Saturday? | Ella and her class | Ella and her parents | the neighbours || <Ella was there with her whole class.>
-? Did the pupils know a lot about gardening? | No, some of them had never tried it before. | Yes, they were experts. | The text doesn't say. || <Some of them had never held a spade before.>
-? Why did Grandpa shout from the window? | He wanted to help. | He was angry. | He was afraid. || Han ga råd: <Not so deep! More water over there!> Han var glad.
+? Did the pupils know a lot about gardening? | No, not all of them. | Yes, they were experts. | The text doesn't say. || <Some of them had never held a spade before.>
+? Why did Grandpa shout from the window? | He wanted to help. | He was angry with them. | He was afraid. || Han ga råd: <Not so deep! More water over there!> Han var glad.
 O spade | spade | frø | hagestol || <Spade> er nesten likt på norsk. Den graver du med.
 M Trykk på setningen som viser at Grandpa var lei seg i starten. | He sat on a chair by the window and looked out at the empty garden. / Some of them had never held a spade before. / He shouted all afternoon. | 0 || Han sitter stille og ser på den tomme hagen. Da skjønner vi hvordan han har det.
 # The new girl
@@ -1253,12 +1253,12 @@ The three friends had been in the cabin for two days. The snow was up to the win
 "Writing a letter," said Mei.
 
 They walked for two hours, back and forth, back and forth. When they were finished, their legs were shaking. The next morning they heard a sound from the sky. The pilot had read all four letters.
-? What was the problem? | A child was ill, and the medicine was far away. | They had no food. | The cabin was on fire. || <Leo's little sister had a fever, and the medicine was in the car>
-? What did Mei mean by "writing a letter"? | walking to make big letters in the snow | writing with a pen | sending a text || De gikk fram og tilbake på jordet, så det ble bokstaver i snøen.
+? What was the problem? | A child needed medicine. | They had no food. | The cabin was on fire. || <Leo's little sister had a fever, and the medicine was in the car>
+? What did Mei mean by "writing a letter"? | making letters in the snow | writing it with a pen | sending a text || De gikk fram og tilbake på jordet, så det ble bokstaver i snøen.
 ? What did the friends probably write? | HELP | SNOW TODAY | HELLO THERE || <The pilot had read all four letters.> <HELP> har fire bokstaver, og det var hjelp de trengte.
 ? What made the sound from the sky? | a plane or a helicopter | thunder | a bird || Det var en pilot der. Da må det være et fly eller et helikopter.
 O signal | dekning | trafikklys | plystring || En telefon uten <signal> har ikke dekning.
-? Why were their legs shaking? | They had walked for a long time in deep snow. | They were afraid of the pilot. | They were dancing. || De hadde gått i to timer i dyp snø.
+? Why were their legs shaking? | They were very tired. | They were afraid of the pilot. | They were dancing. || De hadde gått i to timer i dyp snø.
 # Two left shoes
 Kofi got new running shoes from his uncle in Ghana. They were bright green, and they were the most beautiful shoes he had ever seen. There was just one problem. Both of them were for the left foot.
 
@@ -1267,10 +1267,10 @@ Kofi got new running shoes from his uncle in Ghana. They were bright green, and 
 The next Sunday, his uncle called. "Put them on! Let me see!" he said. Kofi held up one shoe, then the other. His uncle was silent. Then he disappeared from the screen. When he came back, he was holding up two bright green shoes. For the right foot.
 
 "So that's why my left foot hurts!" he said. They both laughed until they cried.
-? What was wrong with the shoes? | They were both for the left foot. | They were too big. | They were the wrong colour. || <Both of them were for the left foot.>
+? What was wrong with the shoes? | Both were left shoes. | They were too big. | They were the wrong colour. || <Both of them were for the left foot.>
 ? Why didn't Kofi want to tell his uncle? | He didn't want to make him sad. | He was angry with him. | He didn't have a phone. || <He was so happy when he sent them.>
 ? Where was the other pair? | at his uncle's house | in the shop | in Kofi's room || Onkelen hadde to sko til høyre fot. De to parene var blandet.
-? What had the uncle been doing with his shoes? | wearing them, although one didn't fit | selling them | hiding them || <So that's why my left foot hurts!> Han hadde gått med en høyresko på venstre fot.
+? What had the uncle been doing with his shoes? | wearing them | selling them | hiding them || <So that's why my left foot hurts!> Han hadde gått med en høyresko på venstre fot.
 O bright | knallsterk, lys | bred | brukt || <Bright green> er en sterk og klar grønnfarge.
 ? How did the uncle and Kofi talk? | in a video call | by letter | face to face || Han forsvant <from the screen>. Da er det en videosamtale.
 # The key to number nine
@@ -1283,7 +1283,7 @@ Aisha looked up. One curtain moved. In the window stood an old man with paint on
 "I can't walk far any more," he called. "But somebody should see them."
 ? What did Aisha do when she found the key? | She put it through the letter box. | She opened the door. | She threw it away. || <She put it through the letter box and ran.>
 ? Who had put the key on the street? | the old man | Aisha | a thief || <I'm trying to give it to you.> Det var mannen i huset.
-? What did the old man want? | He wanted someone to see his paintings. | He wanted to sell the house. | He wanted his key back. || <But somebody should see them.> <Them> er alle maleriene på veggene.
+? What did the old man want? | He wanted to show his art. | He wanted to sell the house. | He wanted his key back. || <But somebody should see them.> <Them> er alle maleriene på veggene.
 ? Why did people think that nobody lived there? | The house looked empty. | The man had told them. | There was a sign. || Høyt gress og lukkede gardiner. Men det bodde en mann der.
 O ceiling | tak (inne i et rom) | gulv | vindu || <From the floor to the ceiling>: fra gulvet til taket. Taket utenpå huset heter <roof>.
 ? Why couldn't the man take his pictures out to people? | He couldn't walk far. | He was afraid of Aisha. | He had lost the key. || <I can't walk far any more>
@@ -1301,9 +1301,9 @@ Noah nearly dropped the book. "You can't say no! You're a machine!"
 Noah was so angry that he did all the exercises himself, just to show him. It took an hour. When he was finished, Robbie looked at the page and then at Noah.
 
 "Fifty-six," said Noah, before anybody could ask.
-? What was special about this Robbie? | He refused to do something. | He could cook. | He was very old. || Robbies sa alltid ja, men denne sa nei.
+? What was special about this Robbie? | He could say no. | He could cook. | He was very old. || Robbies sa alltid ja, men denne sa nei.
 ? Why did Robbie say no? | He wanted Noah to learn. | He was broken. | He didn't know the answer. || <I am made to help you.> Han mente at det beste var at Noah lærte det selv.
-? What does "Fifty-six" at the end tell us? | Noah has learned the answer. | Noah is 56 years old. | There are 56 exercises. || Sju ganger åtte er femtiseks. Nå kan han det uten å spørre.
+? What does "Fifty-six" at the end tell us? | Noah knows the answer. | Noah is 56 years old. | There are 56 exercises. || Sju ganger åtte er femtiseks. Nå kan han det uten å spørre.
 ? How did Noah feel when he did the exercises? | angry | bored | happy || <Noah was so angry that he did all the exercises himself>
 S The story is about something that has really happened. | No || Den foregår i år 2090. Det er en oppdiktet framtidsfortelling, <science fiction>.
 ? Which sentence says what the story is about? | Real help is not always a yes. | Robots are dangerous. | Maths is useless. || Robotens nei hjalp Noah mer enn enda et ja.
@@ -1319,7 +1319,7 @@ The door opened. Miss Reed stood there with her head a little to one side. Behin
 "Do what?" said Nora. Her face was red.
 
 "I have thirty high voices," said Miss Reed. "I've been listening for a low one all morning."
-? Why didn't Nora get a place at first? | There were enough singers. | She sang badly. | She was too late. || <We have enough singers this year.>
+? Why didn't Nora get a place at first? | The choir was full. | She sang badly. | She was too late. || <We have enough singers this year.>
 ? What was special about the way Nora sang? | She sang low notes. | She sang very loudly. | She sang in another language. || <She sang the low notes that nobody else was singing.>
 ? What will probably happen next? | Nora will join the choir. | Nora will go home. | The choir will stop. || Miss Reed har lett etter en lav stemme hele morgenen. Nå har hun funnet en.
 ? Why was Nora's face red? | She felt embarrassed. | She had run a long way. | It was very hot. || Hun trodde nok at hun hadde gjort noe galt.
@@ -1337,7 +1337,7 @@ Her father laughed. But that night, Priya heard him walking around outside, knoc
 It took all nine families, eleven days and every rope on the island. When the house finally floated across the water, the lamp in the kitchen was still on. "I didn't want it to be afraid of the dark," said Priya.
 ? What was happening to the island? | The sea was taking the land. | It was getting bigger. | People were building new houses. || <The sea was eating the island.> Det er et bilde: Havet tok land hver vinter.
 ? How many families had left since Priya was born? | thirty-one | nine | forty || Fra førti til ni: 40 − 9 = 31.
-? What did the father do after Priya's question? | He began to think about it. | He forgot it. | He became angry. || Først lo han, men så gikk han ute om natta og banket på veggene. Om morgenen lå det en tegning der.
+? What did the father do after Priya's question? | He thought about it. | He forgot it. | He became angry with her. || Først lo han, men så gikk han ute om natta og banket på veggene. Om morgenen lå det en tegning der.
 ? How did they move the house? | on two boats | on a truck | with a helicopter || <a house on top of two boats>
 O rope | tau | spade | fjær || De trengte tau for å dra huset.
 ? Who did Priya think could be afraid of the dark? | the house | her father | the boats || <I didn't want it to be afraid of the dark> – <it> er huset.
@@ -1352,9 +1352,9 @@ He quickly closed the book. "I have to," he said. "You get better every week. I'
 
 Maya went to bed and couldn't sleep. Not because she was sad. She was busy thinking about which notebook to buy.
 ? Why did Maya think her brother won? | because he was older | because he cheated | because he had more time || <It's only because he's older>
-? Why did her brother write notes? | He was afraid that she would beat him. | He wanted to write a book. | His teacher told him to. || <You get better every week. I'm terrified.>
+? Why did her brother write notes? | He was afraid to lose. | He wanted to write a book. | His teacher told him to. || <You get better every week. I'm terrified.>
 ? What was he doing alone in the kitchen? | playing through old games | eating | doing homework || Han flyttet både de hvite og de svarte brikkene.
-? What is Maya going to do now? | write notes about the games, too | stop playing chess | tell their parents || Hun tenker på hvilken notatbok hun skal kjøpe.
+? What is Maya going to do now? | write her own notes | stop playing chess | tell their parents || Hun tenker på hvilken notatbok hun skal kjøpe.
 O terrified | livredd | terrassert | overrasket || <Terrified> er mye sterkere enn <afraid>.
 ? What did Maya learn that evening? | Being good at something takes work. | Her brother was a bad player. | Chess is for older people. || Broren vant ikke bare fordi han var eldre. Han jobbet for det.
 # The photograph
@@ -1365,7 +1365,7 @@ She never said more than that. When people asked, she got up and made tea.
 This summer, Leo was in that country for a football tournament. After the last match, his coach gave them two free hours. Leo had a copy of the photo in his pocket. He showed it to a baker, to a taxi driver and to a woman with a dog. They all shook their heads. The two hours were almost over when a small boy pulled his jacket. "Blue door," he said, and pointed.
 
 The door was green now. But the old man who opened it had very big ears.
-? Why didn't Grandma say more about the photo? | It was hard for her to talk about it. | She had forgotten everything. | She didn't like tea. || Hun reiste seg og laget te når folk spurte. Det er en måte å slippe unna på.
+? Why didn't Grandma say more about the photo? | It was hard for her. | She had forgotten everything. | She didn't like tea. || Hun reiste seg og laget te når folk spurte. Det er en måte å slippe unna på.
 ? Who recognised the place? | a small boy | a baker | a taxi driver || <a small boy pulled his jacket. "Blue door," he said>
 ? Who is probably the old man? | Grandma's brother | Leo's coach | a stranger || De store ørene går igjen i familien. Barna på bildet var Grandma og brødrene hennes.
 ? What had changed about the door? | It had a new colour. | It was gone. | It was smaller. || <The door was green now.>
@@ -1382,11 +1382,11 @@ He could shout for help. People were kind. Instead, he stood quite still and bre
 
 "No problem at all," said Ben.
 ? What can't Ben do? | see | hear | smell || <since he lost his sight> betyr at han har mistet synet.
-? How did he find the bakery today? | He followed the smell of bread. | He counted the steps. | He asked for help. || <fresh bread> luktet litt til venstre.
+? How did he find the bakery today? | He used his nose. | He counted the steps. | He asked for help. || <fresh bread> luktet litt til venstre.
 ? What was the new thing by the wall? | a bench | a car | a tree || <They've put a new bench out there.>
 ? How many steps did he usually take along the wall? | twenty | nineteen | thirty-one || <Twenty along the wall.> I dag stoppet han etter nitten.
 S It was easy for Ben to find the bakery today. | No || Han sier <No problem at all>, men vi vet at det ikke var så lett.
-? Why do you think Ben says "No problem at all"? | He is proud that he managed it himself. | He didn't notice the bench. | He is angry with the baker. || Han klarte det uten å rope om hjelp, og det er han nok stolt av.
+? Why do you think Ben says "No problem at all"? | He is proud of himself. | He didn't notice the bench. | He is angry with the baker. || Han klarte det uten å rope om hjelp, og det er han nok stolt av.
 O sight | syn | side | lyd || <Sight> hører til <see>.
 `));
 
@@ -1420,7 +1420,7 @@ In 1845, a disease attacked the potatoes. They turned black in the ground. The d
 This is one of the reasons why more than thirty million Americans today say that their family comes from Ireland. That is several times more than the number of people who live in Ireland itself.
 ? What did many poor families eat? | potatoes | bread | fish || <they ate potatoes for breakfast, lunch and dinner>
 ? What happened in 1845? | A disease destroyed the potatoes. | Potatoes came to Ireland. | There was a war. || <a disease attacked the potatoes>
-? Why did so many people leave Ireland? | There was not enough food. | They wanted a holiday. | The ships were cheap. || Potetene råtnet i flere av årene, og folk sultet.
+? Why did so many people leave Ireland? | There was not enough food. | They wanted a holiday. | The ships were cheap and fast. || Potetene råtnet i flere av årene, og folk sultet.
 ? What can we still see today because of this? | Many Americans have Irish families. | Nobody eats potatoes in Ireland. | Ireland has no farmers. || <more than thirty million Americans today say that their family comes from Ireland>
 O disease | sykdom | desember | insekt || Potetene ble svarte. De var syke.
 S More people lived in Ireland in 1840 than in 1850. | Yes || Mange døde eller reiste i årene etter 1845, så det ble færre.
@@ -1442,7 +1442,7 @@ At the end of the 1700s, scientists in Britain got a strange parcel from Austral
 But the platypus is real. It lives by rivers in eastern Australia and Tasmania. It lays eggs, but feeds its babies with milk. When it swims, it closes its eyes, ears and nose. It finds its food by feeling the weak electricity from small animals in the water.
 
 And that is not all. The male has a sharp, venomous point on each back leg.
-? Why did the scientists think it was a joke? | The animal looked like a mix of different animals. | The parcel was empty. | The letter was funny. || Pels som en muldvarp, hale som en bever og nebb som en and.
+? Why did the scientists think it was a joke? | The animal was so odd. | The parcel was empty. | The letter was funny. || Pels som en muldvarp, hale som en bever og nebb som en and.
 ? What was the scientist looking for when he looked for "stitches"? | signs that someone had sewn the animal | food | eggs || <Stitches> er sting. Han trodde noen hadde sydd sammen to dyr.
 ? How does the platypus find food under water? | It feels electricity. | It uses its eyes. | It smells the food. || <It finds its food by feeling the weak electricity>
 F What is true about the platypus? | It lays eggs. ; It gives its babies milk. | It lives in Europe. ; It is a fish. || Den legger egg **og** gir melk. Det er svært uvanlig.
@@ -1469,7 +1469,7 @@ Most of these jokes were soon forgotten. But in 1840, a man called Martin Van Bu
 ? What do most experts think "OK" was short for? | "oll korrect" | "Old King" | "only kidding" || <"All correct" became "oll korrect", and then "O.K.">
 ? Why did the young people write "oll korrect"? | as a joke | because they couldn't spell | because their teacher told them to || <thought it was funny to spell words wrong>
 ? How did Van Buren help the word? | His friends used it in the election. | He wrote it in a book. | He invented it. || <His friends started "OK clubs" to help him win.>
-? What does "He lost, but the word won" mean? | The word became popular, but he didn't become president again. | He won the election. | He forgot the word. || Han tapte valget, men ordet lever ennå.
+? What does "He lost, but the word won" mean? | The word is still used. | He won the election easily. | He forgot the word. || Han tapte valget, men ordet lever ennå.
 S Everybody has always agreed on where "OK" comes from. | No || <There have been many ideas.>
 O experts | eksperter, fagfolk | utskrifter | utlendinger || Folk som kan mye om språk.
 # The longest night
@@ -1516,7 +1516,7 @@ When Mary was about twelve, they found the skeleton of a huge sea animal. It was
 Mary taught herself to read about science. She found many more important fossils, and famous scientists came to ask her questions. But because she was a woman, she could not join their society, and they often forgot to write her name when they wrote about her discoveries. Today, visitors to the Natural History Museum in London can see her fossils, with her name next to them.
 ? How did Mary and her brother earn money? | They sold fossils. | They worked in a museum. | They were fishermen. || <looked for fossils in the cliffs and sold them to tourists>
 ? How old was Mary when the big skeleton was found? | about twelve | about five | about twenty || <When Mary was about twelve>
-? What was unfair? | Others didn't say that she had made the discoveries. | She got too much money. | She had to go to school. || <they often forgot to write her name>
+? What was unfair? | Others forgot to name her. | She got too much money. | She had to go to school. || <they often forgot to write her name>
 ? What does the last sentence show? | Mary now gets the honour she deserves. | Nobody remembers Mary. | The fossils are lost. || Nå står navnet hennes ved siden av funnene.
 O cliffs | klipper | klipp (hår) | klippfisk || Bratte fjellvegger ved kysten.
 O taught herself | lærte seg selv | lærte bort til andre | gikk på skole || <Teach> – <taught>. <Herself> betyr «seg selv».
@@ -1645,12 +1645,12 @@ ferdighet({
 /* ---------- Skrive og forbedre ---------- */
 const BEDRE = R(`Hvilken versjon er bedre? Vennen din sa: «Fortell mer om hvordan det så ut.»|The old house had broken windows, and the garden was full of weeds.|The house was a house. It was old.|There was a house. I saw it.|Detaljer gjør at leseren ser det for seg.
 Tilbakemeldingen var: «Du begynner alle setningene med <I>.» Hvilken versjon er best?|In the morning I packed my bag. After breakfast, Dad drove me to the station.|I got up. I packed my bag. I ate. I went to the station.|I got up and I packed and I ate and I went.|Når setningene starter ulikt, flyter teksten bedre.
-Tilbakemeldingen var: «Husk en slutt.» Hvilken setning kan avslutte en fortelling om en hund som ble borte?|That night, Rex slept in my bed, and I didn't complain.|Rex is a dog, and dogs have four legs.|We looked behind the shop.|Slutten viser hvordan det gikk.
+Tilbakemeldingen var: «Husk en slutt.» Hvilken setning kan avslutte en fortelling om en hund som ble borte?|That night, Rex slept in my bed.|Rex is a dog, and dogs have four legs.|We looked behind the shop.|Slutten viser hvordan det gikk.
 Du skal skrive til rektoren om et sykkelstativ. Hvilken start passer best?|Dear Ms Hill, I am writing to ask for a new bike rack.|Hey! We need a rack. Now.|Once upon a time there was a bike.|Si hvem du skriver til, og hvorfor du skriver, med en gang.
 Tilbakemeldingen var: «Hvorfor mener du det?» Hvilken setning svarer på det?|School should start later, because many pupils are tired in the morning.|School should start later. Yes, it should!|School starts at half past eight.|En mening trenger en grunn. <Because> hjelper deg.
-Vennen din sa: «Du bruker <nice> fire ganger.» Hvilken versjon er bedre?|We had a lovely day. The food was delicious, and the people were friendly.|We had a nice day with nice food and nice people. It was nice.|Nice day, nice food, nice, nice.|Bytt ut ord du bruker for ofte.
+Vennen din sa: «Du bruker <nice> fire ganger.» Hvilken versjon er bedre?|We had a lovely day. The food was delicious and the people friendly.|We had a nice day with nice food and nice people. It was nice.|Nice day, nice food, nice, nice.|Bytt ut ord du bruker for ofte.
 Hvilken overskrift gir mest lyst til å lese?|The night the river disappeared|A text about a river|My text|En god overskrift vekker nysgjerrighet, uten å røpe alt.
-Læreren skrev: «Del teksten i avsnitt.» Når er det lurt å begynne på et nytt avsnitt?|når du begynner på noe nytt: et nytt tema, sted eller tidspunkt|etter hver setning|når linja er full|Ett avsnitt handler om én ting.
+Læreren skrev: «Del teksten i avsnitt.» Når er det lurt å begynne på et nytt avsnitt?|når du begynner på noe nytt|etter hver setning|når linja er full eller siden er slutt|Ett avsnitt handler om én ting.
 Tilbakemeldingen var: «Jeg skjønner ikke hvem som er <he>.» Hvilken versjon er klarere?|Leo met Omar at the station. Omar was carrying a big box.|Leo met Omar at the station. He was carrying a big box.|He met him at the station, and he was carrying it.|Når det er to gutter, må du skrive navnet én gang til.
 Hvilken setning passer **ikke** i en tekst om hvorfor man bør sykle til skolen?|My grandmother makes the best soup.|Cycling makes you strong and healthy.|It is good for the air when fewer people drive.|Alt i teksten skal støtte det du vil si.`);
 const AVS = [
@@ -1733,11 +1733,11 @@ const TRSAM = samtaler(`
 @ Liam i Edinburgh spør om 17. mai.
 Liam: What do you do on your national day?
 You: …
-= We walk in a parade, wave flags and eat a lot of ice cream. | We are Norwegian, and we live in Norway. | It is a day in the month of May. || Fortell hva dere **gjør**. Det var det han spurte om.
+= We walk in a parade and eat ice cream. | We are Norwegian, and we live in Norway. | It is a day in the month of May. || Fortell hva dere **gjør**. Det var det han spurte om.
 @ Ava i USA inviterer deg til Thanksgiving.
 Ava: Would you like to come to our Thanksgiving dinner?
 You: …
-= I'd love to! Can I bring anything? | What a strange day. | Do I have to say thanks? || <Can I bring anything?> er en hyggelig ting å spørre om når du er bedt på middag.
+= I'd love to! Can I bring anything? | What a strange day. | Do I have to say thanks all day? || <Can I bring anything?> er en hyggelig ting å spørre om når du er bedt på middag.
 @ Vennen din fra London, Bilal, feirer id.
 Bilal: Tomorrow is Eid. We're all going to my grandparents' house.
 You: …
@@ -1757,7 +1757,7 @@ You: …
 @ Dere spiser hos Fergus i Skottland, og du får haggis.
 Fergus: Have you tried haggis before?
 You: …
-= No, never. What is it made of? | Yuck! | Is it a dog? || <What is it made of?> betyr «Hva er det laget av?». Haggis lages av innmat fra sau, havre og krydder.
+= No, never. What is it made of? | Yuck! | Is it a dog with a funny name? || <What is it made of?> betyr «Hva er det laget av?». Haggis lages av innmat fra sau, havre og krydder.
 @ Tyler lurer på hvorfor du ikke har skoleuniform.
 Tyler: Don't you wear a uniform at school?
 You: …
@@ -1801,17 +1801,17 @@ bakeri|A bakery's own website|When are we open?|written by the bakery|updated th
 const side = x => F.ark(e(`<${x.tekst}>\n\n<${stor(x.hvem)}. ${stor(x.naar)}.>`), { tittel: `{en:${x.tit}}`, farge: "bla" });
 const FAKTM = R(`The Thames runs through London.|f\nLondon is the most exciting city in the world.|m\nA blue whale is bigger than an elephant.|f\nWhales are more interesting than elephants.|m\nThe film lasts two hours.|f\nThe film was far too long.|m\nThere are eleven players in a football team.|f\nFootball is a boring sport.|m\nIreland is an island.|f\nIreland has the most beautiful nature in Europe.|m\nWater freezes at zero degrees.|f\nWinter is the best time of the year.|m\nThe book has 240 pages.|f\nEverybody should read this book.|m\nCanberra is the capital of Australia.|f\nIt would be wonderful to live in Australia.|m\nChocolate is made from cocoa beans.|f\nDark chocolate tastes better than milk chocolate.|m\nThe school has 300 pupils.|f\nThe school should have a bigger playground.|m`);
 const VKILDE = R(`You want to know when the swimming pool opens tomorrow.|the pool's own website|a book about swimming|a friend who went there two years ago|Bassenget selv vet det best, og siden er oppdatert.
-You are writing about how volcanoes work.|a science website made by a university|a film about a volcano monster|an advert for trips to a volcano|Fagfolk ved et universitet forklarer hvordan det virker.
-You want to know what children in your class think about homework.|ask the pupils in your class|read a book from 1950|look at a map|Vil du vite hva noen mener, må du spørre dem.
-You want to know what it was like to go to school sixty years ago.|interview someone who went to school then|look at the school's website today|ask a five-year-old|En som var der, kan fortelle. Spør gjerne flere.
-You want to know if a new game is fun.|read reviews from several players|read only what the maker says|look at the price|De som lager spillet, vil selge det. Flere spillere gir et bedre bilde.
+You are writing about how volcanoes work.|a science website made by a university|an exciting film about a volcano monster|an advert for trips to a volcano|Fagfolk ved et universitet forklarer hvordan det virker.
+You want to know what children in your class think about homework.|ask the pupils in your class|read a school book from 1950|look at a map|Vil du vite hva noen mener, må du spørre dem.
+You want to know what it was like to go to school sixty years ago.|interview someone who went to school then|look at the school's website today|ask a five-year-old about school today|En som var der, kan fortelle. Spør gjerne flere.
+You want to know if a new game is fun.|read reviews from several players|read only what the game maker says|look at the price|De som lager spillet, vil selge det. Flere spillere gir et bedre bilde.
 You need the height of the highest mountain in Scotland.|an encyclopedia|a poem about mountains|a comment under a video|Et leksikon har slike fakta, og de er kontrollert.
 You read something shocking about an animal, and want to know if it is true.|check if other good sources say the same|share it quickly|count how many likes it has|Står det samme flere steder, uavhengig av hverandre, er sjansen større for at det stemmer.
-You want to know what the weather will be like on Saturday.|today's weather forecast|last year's calendar|a painting of the sun|Været endrer seg, så du trenger noe helt nytt.`);
+You want to know what the weather will be like on Saturday.|today's weather forecast|last year's calendar|a nice painting of the sun|Været endrer seg, så du trenger noe helt nytt.`);
 const KSP = R(`Who wrote it?|Hvem har skrevet det?\nWhen was it written?|Når ble det skrevet?\nWhy was it written?|Hvorfor ble det skrevet?\nWhere do the facts come from?|Hvor kommer opplysningene fra?\nDo other sources say the same?|Sier andre kilder det samme?\nIs it a fact or an opinion?|Er det fakta eller en mening?\nIs someone trying to sell me something?|Prøver noen å selge meg noe?`);
 const KI = {
   vurder: (r, n) => { const x = r.av(vindu(NETT, n, 6)); return { ...V(`Du finner dette på nettet: <${x.hvor}>. Hva tenker du?`, x.k === "god" ? "Dette virker til å stole på." : "Dette må jeg være skeptisk til.", [x.k === "god" ? "Dette må jeg være skeptisk til." : "Dette virker til å stole på."], [{ t: x.h }, { t: "Sjekk alltid: **hvem**, **når** og **hvorfor**." }], { hint: "Hvem står bak? Når ble det laget? Vil de selge noe?" }), fig: side(x) }; },
-  hvorfor: (r, n) => { const x = r.av(vindu(NETT, n, 6)); return { ...V(`<${x.hvor}>. Hva er den beste begrunnelsen for å ${x.k === "god" ? "stole på" : "være skeptisk til"} dette?`, x.h, r.trekk(["Teksten er kort og lett å lese.", "Siden har fine farger.", "Jeg har aldri sett siden før.", "Det står på engelsk.", "Overskriften er spennende."], 2), x.h, { hint: "Farger og lengde sier ingenting om det er sant." }), fig: side(x) }; },
+  hvorfor: (r, n) => { const x = r.av(vindu(NETT, n, 6)); return { ...V(`<${x.hvor}>. Hva er den beste begrunnelsen for å ${x.k === "god" ? "stole på" : "være skeptisk til"} dette?`, x.h, r.trekk(["Teksten er kort, lett å lese og uten vanskelige ord.", "Siden har fine farger.", "Jeg har aldri sett siden før.", "Det står på engelsk, og det forstår folk i mange land.", "Overskriften er spennende og gir lyst til å lese mer."], 2), x.h, { hint: "Farger og lengde sier ingenting om det er sant." }), fig: side(x) }; },
   fakta: (r, n) => { const a = r.trekk(FAKTM.filter(x => x[1] === "f"), 3), b = r.trekk(FAKTM.filter(x => x[1] === "m"), 3); return SO("<Fact or opinion?> Sorter setningene.", ["{en:Fact}", "{en:Opinion}"], [...a.map(x => [x[0], 0]), ...b.map(x => [x[0], 1])], [{ t: "Fakta kan **sjekkes**. En mening kan andre være uenige i." }, { t: `Meninger: <${b.map(x => x[0]).join(" ")}>` }], { ...EN, hint: "Kan du sjekke det i et leksikon? Da er det fakta. Ord som <best>, <boring> og <should> viser en mening." }); },
   velg: (r, n) => { const x = r.av(vindu(VKILDE, n, 6)); return V(`<${x[0]}>\n\nHvilken kilde er best?`, stor(x[1]), [stor(x[2]), stor(x[3])], x[4], { ...EN, hint: "Hvem vet dette best, og er det nytt nok?" }); },
   sporsmal: (r, n) => { const l = r.trekk(KSP, 4); return PA("Gode spørsmål til en kilde. Koble engelsk og norsk.", l.map(x => [`<${x[0]}>`, x[1]]), l.map(x => ({ t: `<${x[0]}> – ${x[1]}` })), { hint: "Spørreordene avslører mye: <who, when, why, where>." }); },

@@ -174,7 +174,7 @@ const STN = ["i – ei – i", "y – au – o", "i – a – u", "e – a – o
 0|gripe|gripe|grip|greip|gripe|griper|grep|grepet|ho|sjansen
 0|drive|drive|driv|dreiv|drive|driver|drev|drevet|han|ein butikk
 1|bryte|bryte|bryt|braut|brote|bryter|brøt|brutt|ho|avtalen
-1|fly|flyge|flyg|flaug|floge|flyger|fløy|fløyet|fuglen|sørover
+1|fly|flyge|flyg/flyr|flaug|floge|flyger|fløy|fløyet|fuglen|sørover
 1|skyte|skyte|skyt|skaut|skote|skyter|skjøt|skutt|ho|på mål
 1|krype|krype|kryp|kraup|krope|kryper|krøp|krøpet|katten|under bordet
 2|drikke|drikke|drikk|drakk|drukke|drikker|drikte|drukket|ho|vatn
@@ -205,7 +205,7 @@ const STN = ["i – ei – i", "y – au – o", "i – a – u", "e – a – o
 0|svikte|svike|svik|sveik|svike|sviker|svek|sveket|han|venen sin
 1|ryke|ryke|ryk|rauk|roke|ryker|røk|røket|tauet|på midten
 5|gråte|gråte|græt|gret|gråte|gråter|gråt|grått|barnet|høgt
-5|fare (reise)|fare|fer|for|fare|farer|farte|fart|ho|til Bergen
+5|fare (reise)|fare|fer|for/fór|fare|farer|farte|fart|ho|til Bergen
 5|grave|grave|grev|grov|grave|graver|gravde|gravd|hunden|i hagen`, ([k, bm, inf, a, b, c, g1, g2, g3, hv, hva]) => ({ k: +k, hv, hva, bm: "å " + bm, ord: "å " + inf, f: [a, b, c].map(y => y.split("/")), g: [g1, g2, g3] })),
   kol: ["presens", "preteritum", "presens perfektum"], N: STN, spor: () => [0, 1, 2], hint: "Hvilket mønster følger verbet? Prøv med *no*, *i går* og *har*.",
   sp: [x => `No ___ ${x.hv} ${x.hva}.`, x => `I går ___ ${x.hv} ${x.hva}.`, x => `${stor(x.hv)} har ___ ${x.hva}.`],
@@ -253,7 +253,7 @@ ferdighet({
   id: "s10-nynorsk-sterke", fag: "skriving", trinn: 10, kap: "Nynorsk", navn: "Mønstrene i sterke verb", ikon: "i ei i", om: "Bit, beit, bite og fem mønstre til.",
   forklar: () => [
     { t: "Sterke verb ser kaotiske ut, men de følger **mønstre**. Kan du ett verb i gruppa, kan du som regel resten.", f: F.tabell([["Mønster", "Eksempel"], ["i – ei – i", "bite – {gronn:beit} – bite"], ["y – au – o", "bryte – {gronn:braut} – brote"], ["i – a – u", "drikke – {gronn:drakk} – drukke"], ["e – a – o", "bere – {gronn:bar} – bore"], ["e/i – a/å – e", "lese – {gronn:las} – lese"]]) },
-    { t: "**Presens** har aldri endelse. Det er den vanligste feilen å skrive *-er*.", f: linjer([["Ho", X("skriver", "skriv")], ["Han", X("drikker", "drikk")], ["Dei", X("leser", "les")]], { s: 20 }) },
+    { t: "**Presens** har ingen endelse. Den vanligste feilen er å skrive *-er*. (Korte verb som *gå, sjå* og *få* får likevel *-r*: *går, ser, får*.)", f: linjer([["Ho", X("skriver", "skriv")], ["Han", X("drikker", "drikk")], ["Dei", X("leser", "les")]], { s: 20 }) },
     { t: "Noen verb får **ny vokal i presens**. De er få, men du bruker dem hele tida.", f: F.tabell([["Infinitiv", "Presens"], ["halde", "{rod:held}"], ["sove", "{rod:søv}"], ["kome", "{rod:kjem}"], ["gråte", "{rod:græt}"]]) },
     { t: "Etter **har** ender verbet på **-e**: *har skrive, har brote*. Bokmålsendelsen *-et* finnes ikke her.", f: linjer([["Eg har", X("skrevet", "skrive")], ["Eg har", X("funnet", "funne")]], { s: 20 }) },
     { t: "Etter **er** og **blir/vart** retter partisippet seg etter subjektet.", f: linjer([["Sykkelen vart", ["stolen", "bla", "hankjønn"], "."], ["Brevet er", ["skrive", "gronn", "intetkjønn"], "."], ["Vindauga er", ["brotne", "lilla", "flertall"], "."]], { p: 1, s: 18 }) }
@@ -313,7 +313,7 @@ Eg har ikkje sett [nokon|noen] av dei før.|n|noen
 Kvar elev får sin [eigen|egen|eige] plass.|g|egen
 Vi har [ingen|inga|inkje] pengar att.|n|ingen|*Ingen* brukes med hankjønn og flertall: *ingen pengar*.
 Det er [inga|intet|inkje] skam å snu.|n||*Skam* er hunkjønn: *inga skam*. (*Ingen skam* er også lov.)
-Barna fekk [kvar|hver|kvart] si bolle.|k||*Bolle* er her hunkjønn: *kvar si bolle*.
+Barna fekk [kvar|hver|kvart] sin bolle.|k||*Bolle* er hankjønn: *kvar sin bolle*, men *kvart sitt eple*.
 [Dette|Denne|Desse] biletet er teke her.|d|dette
 Eg likte den [andre|annan|anna] filmen betre.|a|andre`, DETR);
 ferdighet({
@@ -445,7 +445,7 @@ const STILB = medGrad(`
 # 2
 0|Læraren gav ei forklaring av oppgåva.|Læraren kom med ei forklaring av oppgåva.|Læraren forklarte oppgåva.
 0|Innsamlinga av flasker hadde start i mai.|Vi starta innsamlinga av flasker i mai.|Vi begynte å samle flasker i mai.
-0|Han har planar om flytting til Bergen.|Han har ein plan om flytting til Bergen.|Han vil flytte til Bergen.
+0|Han har planar om flytting til Bergen.|Han har ein plan om flytting til Bergen.|Han planlegg å flytte til Bergen.
 1|Det vart ropt av mange då målet kom.|Av mange vart det ropt då målet kom.|Mange ropte då målet kom.
 1|Boka blir lesen av heile klassen.|Det er heile klassen boka blir lesen av.|Heile klassen les boka.
 2|Bokas slutt er trist.|Bokas sin slutt er trist.|Slutten på boka er trist.
@@ -475,7 +475,7 @@ Kampen vart avlyst [grunna] regn.|på grunn av|1
 # 3
 Ho likte ikkje [filmens] slutt, men musikken var fin.|slutten på filmen|0
 Vi vil [anskaffe] nye stolar til klasserommet.|kjøpe|1
-Vi har [betydeleg] fleire bøker enn før.|mange|1
+Vi har [betydeleg] fleire bøker enn før.|langt|1
 Eg hugsar [forfattarens] første bok.|den første boka til forfattaren|0
 Dårleg vêr kan [medføre] at turen blir avlyst.|gjere|1
 Alle likte [forslagets] siste punkt.|det siste punktet i forslaget|0`, ([s, i, k]) => ({ s, i, k: +k }));
@@ -486,7 +486,7 @@ bokas slutt|slutten på boka/boka sin slutt/slutten i boka/slutten av boka
 lagets trenar|trenaren til laget/laget sin trenar/trenaren på laget/trenaren for laget
 byens gater|gatene i byen/byen sine gater/gatene til byen
 jentas sykkel|sykkelen til jenta/jenta sin sykkel
-gutens jakke|jakka til guten/guten si jakke/jakken til guten/guten sin jakke
+gutens jakke|jakka til guten/guten si jakke
 barnets namn|namnet til barnet/barnet sitt namn/namnet på barnet
 elevens svar|svaret til eleven/eleven sitt svar/svaret frå eleven
 diktets tema|temaet i diktet/diktet sitt tema/temaet til diktet/temaet for diktet
@@ -501,8 +501,8 @@ Brevet vart skrive av ei ung jente.|Ei ung jente skreiv brevet.|ei ung jente
 Vindauget vart knust av ein fotball.|Ein fotball knuste vindauget.|ein fotball
 Kampen vart vunnen av heimelaget.|Heimelaget vann kampen.|heimelaget
 Nøkkelen vart funnen av Amina.|Amina fann nøkkelen.|Amina
-Båten vart broten opp av bølgjene.|Bølgjene braut opp båten.|bølgjene
-Songen vart sungen av eit barnekor.|Eit barnekor song songen.|eit barnekor`, ([p, a, h]) => ({ p, a, h }));
+Båten vart broten opp av bølgjene.|Bølgjene braut opp båten./Bølgjene braut båten opp.|bølgjene
+Songen vart sungen av eit barnekor.|Eit barnekor song songen.|eit barnekor`, ([p, a, h]) => ({ p, a: a.split("/"), h }));
 // tung setning | god, samme mening | lett, men annen mening | lett, men annen mening
 const MEINB = L(`
 Det vart gjort framlegg frå elevrådet om lengre friminutt.|Elevrådet foreslo lengre friminutt.|Elevrådet fekk lengre friminutt.|Elevrådet ville korte ned friminutta.
@@ -514,7 +514,7 @@ Det er ei utbreidd oppfatning at boka er for lang.|Mange meiner at boka er for l
 Ein reduksjon i talet på bilar vil medføre betring av lufta.|Lufta blir betre dersom det blir færre bilar.|Det er blitt færre bilar, og lufta er betre.|Lufta blir betre av nye bilar.
 Det føreligg ingen opplysningar om årsaka til brannen.|Vi veit ikkje kvifor det brann.|Vi veit ikkje kven som tende på.|Brannen hadde inga årsak.`).map(l => l.split("|"));
 const stil = {
-  velg: (r, n) => { const x = r.av(paaGrad(STILB, n, 12)); return V("Setningene sier det samme. Hvilken er **best nynorsk**?", x.god, [x.tung, x.mel], stLos(x), { hint: "Hvilken er kortest og klarest?", hvis: { [x.tung]: STILH[x.k], [x.mel]: STILH[x.k] } }); },
+  velg: (r, n) => { const x = r.av(paaGrad(STILB, n, 12)); return V("Setningene sier det samme. Hvilken er **best nynorsk**?", x.god, [x.tung, x.mel], stLos(x), { hint: "Hvilken kunne du sagt høyt til en venn?", hvis: { [x.tung]: STILH[x.k], [x.mel]: STILH[x.k] } }); },
   grep: (r, n) => { const x = r.av(paaGrad(STILB, n, 12)); return V("Setningen er skrevet om. Hvilket **grep** er brukt?", STILN[x.k], STILN.filter((_, k) => k !== x.k), stLos(x), { fig: linjer([[X(x.tung, x.god)]], { s: 17 }), valg: STILN, hint: "Se på hva som er borte i den nye setningen." }); },
   sorter: (r, n) => { const l = r.trekk(paaGrad(STILB, n, 12), 6); return { type: "sorter", sp: "Er setningen **tung** eller **lett** nynorsk?", kurver: ["Tung", "Lett"], ting: l.map((x, i) => i < 3 ? [r.sjanse(.5) ? x.tung : x.mel, 0] : [x.god, 1]), hint: "Kunne du sagt setningen høyt til en venn?", losning: l.slice(0, 3).map(stLos) }; },
   par: (r, n) => { const l = r.trekk(paaGrad(STILB, n, 12), 4); return { type: "par", sp: "Finn den lette utgaven av hver tunge setning.", par: l.map(x => [x.tung, x.god]), hint: "Hva handler setningen om?", losning: l.slice(0, 3).map(stLos) }; },
@@ -522,7 +522,7 @@ const stil = {
   flere: (r, n) => { const l = r.trekk(paaGrad(STILB, n, 12), 5), k = r.hel(2, 3); return { type: "flervalg", sp: "Hvilke setninger er **lett og god** nynorsk?", riktige: l.slice(0, k).map(x => x.god), feil: l.slice(k).map(x => r.sjanse(.5) ? x.tung : x.mel), hint: "Se etter *-s*, passiv og lange substantiv.", losning: l.slice(k).map(stLos) }; },
   bygg: (r, n) => { const x = r.av(paaGrad(STILB, n, 12).filter(y => y.god.split(" ").length < 9 && !/,/.test(y.god))), b = x.god.split(" "), u = x.tung.replace(/[.,]/g, "").split(" ").filter(w => !b.some(v => v.replace(/[.,]/g, "").toLowerCase() === w.toLowerCase())); return { type: "bygg", sp: `Gjør setningen **lettere**. Du skal ikke bruke alle bitene.\n*${x.tung}*`, svar: b, ekstra: r.trekk(ulikt(u), Math.min(3, 13 - b.length)), skille: " ", hint: `Grepet er: ${STILN[x.k].toLowerCase()}.`, losning: stLos(x) }; },
   gen: (r) => { const x = r.av(GENB); return { type: "tekst", sp: `Skriv om uten **-s** på nynorsk.\n**${x.q}** → ?`, svar: x.a, haand: false, hint: "Begynn med det som blir eid, i bestemt form. Bruk *til, i* eller *på*.", losning: { t: `*${x.a[0]}*. Du kan også skrive *${x.a[1]}*.` } }; },
-  aktiv: (r) => { const x = r.av(AKTB); return { type: "tekst", sp: `Skriv setningen om til **aktiv** på nynorsk. Begynn med *${x.h}*.\n*${x.p}*`, svar: x.a, haand: false, hint: "Hva gjorde den eller de som står etter *av*? Verbet skal stå i preteritum.", losning: { t: "Den som gjør noe, blir **subjekt**, og verbet står alene uten *vart*.", f: linjer([[X(x.p, x.a)]], { s: 17 }) } }; },
+  aktiv: (r) => { const x = r.av(AKTB); return { type: "tekst", sp: `Skriv setningen om til **aktiv** på nynorsk. Begynn med *${x.h}*.\n*${x.p}*`, svar: x.a, haand: false, hint: "Hva gjorde den eller de som står etter *av*? Verbet skal stå i preteritum.", losning: { t: "Den som gjør noe, blir **subjekt**, og verbet står alene uten *vart*.", f: linjer([[X(x.p, x.a[0])]], { s: 17 }) } }; },
   mening: (r) => { const x = r.av(MEINB); return V(`Hvilken omskriving er lettere **og** sier det samme?\n*${x[0]}*`, x[1], x.slice(2), { t: `*${x[1]}* sier det samme med færre og enklere ord. De andre er lette, men **endrer meningen**.` }, { hint: "Les den tunge setningen sakte. Hvem gjør hva?" }); }
 };
 ferdighet({
@@ -592,7 +592,7 @@ Skriv ein **fagtekst** på **nynorsk** om noko du kan mykje om.|**Kvifor gjespar
 Skriv ein kort **tale** på **nynorsk** til klassen på den siste skuledagen.|Kjære klasse!\\n\\nFor tre år sidan sat vi i dette rommet og kjende nesten ingen. Eg hugsar at eg gjekk feil og hamna i ein mattetime for niande klasse. Ingen sa noko. Dei berre flytta seg, så eg fekk plass.\\n\\nSlik har det vore sidan. De har flytta dykk litt, så det vart plass til fleire. Vi har krangla, vi har ledd, og vi har overlevd fire vikarar på éi veke.\\n\\nNo går vi kvar vår veg. Eg ber dykk om éin ting: Hald fram med å flytte dykk litt.\\n\\nTakk for alt!
 Skriv ein **reflekterande tekst** på **nynorsk**: *Når er ein modig?*|Då eg var liten, trudde eg at modige folk ikkje var redde. Dei hoppa frå tiaren og lo.\\n\\nNo er eg ikkje så sikker. I fjor las ei jente i klassen eit dikt ho hadde skrive sjølv. Hendene hennar skalv så mykje at arket rasla. Alle høyrde det. Ho las likevel, heilt til siste linje.\\n\\nVar ho redd? Ja, tydeleg. Var ho modig? Eg har aldri sett nokon modigare.\\n\\nKanskje er mot ikkje det motsette av frykt. Kanskje er det å la frykta sitje på, men ikkje la ho køyre bilen.
 Skriv eit **portrettintervju** på **nynorsk** med ein du har dikta opp eller kjenner (byt gjerne namn).|Astrid Li (81) har nettopp kome opp av sjøen. Det er januar.\\n\\n– Fire grader i dag. Nesten lunkent, seier ho og vrir opp badedrakta.\\n\\nHo har bada kvar morgon i tretti år. Det begynte då mannen hennar døydde.\\n\\n– Eg orka ikkje å stå opp. Så fann eg ut at dersom eg kom meg ut i vatnet, kunne ikkje resten av dagen bli verre, seier ho og ler.\\n\\nNo er dei elleve som møtest på brygga. Den yngste er seksten. Han kom for å teste grensene sine, og vart verande for kaffien.
-Skriv ei **bokmelding** eller **filmmelding** på **nynorsk**. Du kan dikte opp verket.|**Stille, spennande og litt for lang**\\n\\n«Fyret» handlar om tre søsken som må klare seg åleine på ei øy ein heil vinter. Forfattaren skriv enkelt, men kvar setning har noko under seg.\\n\\nDet beste er skildringane. Eg fraus på fingrane då eg las om stormen i kapittel fire. Personane er òg truverdige. Dei krangler om bagatellar, slik søsken gjer.\\n\\nMidtdelen er likevel for lang. Der skjer det lite, og eg byrja å telje sider.\\n\\nEg tilrår boka til alle som likar det stille meir enn det brutale.`).map(x => ({ sp: x[0], eks: x[1].replace(/\\n/g, "\n") }));
+Skriv ei **bokmelding** eller **filmmelding** på **nynorsk**. Du kan dikte opp verket.|**Stille, spennande og litt for lang**\\n\\n«Fyret» handlar om tre søsken som må klare seg åleine på ei øy ein heil vinter. Forfattaren skriv enkelt, men kvar setning har noko under seg.\\n\\nDet beste er skildringane. Eg fraus på fingrane då eg las om stormen i kapittel fire. Personane er òg truverdige. Dei kranglar om bagatellar, slik søsken gjer.\\n\\nMidtdelen er likevel for lang. Der skjer det lite, og eg byrja å telje sider.\\n\\nEg tilrår boka til alle som likar det stille meir enn det brutale.`).map(x => ({ sp: x[0], eks: x[1].replace(/\\n/g, "\n") }));
 const NNKRAV10 = [,
   [["Bruk minst fire av orda **ikkje, noko, frå, korleis, kvifor, berre**.", "Eg har brukt minst fire av orda"], ["Bruk minst tre **sterke verb** i presens, til dømes *skriv, les, finn, søv*.", "Eg har tre sterke verb i presens"]],
   [["Vel **e- eller a-infinitiv**, og hald på valet.", "Infinitivane har same ending"], ["Bruk både **nokon** og **nokre**, og både **kvar** og **kvart**.", "Eg har brukt nokon, nokre, kvar og kvart rett"]],

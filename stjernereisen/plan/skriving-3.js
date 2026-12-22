@@ -21,7 +21,7 @@ plan("skriving", 3, {
     ["Å sette komma mellom to setninger.", 4],
     ["Å skrive replikker i en fortelling med riktige tegn.", 4],
     ["Å skrive en fagtekst med overskrifter.", 4],
-    ["Å skrive med alle fingrene på tastaturet.", 4],
+    ["Å skrive på tastatur med begge hendene.", 4],
     ["Å dele setninger i subjekt og verbal.", 5]
   ],
   uten: {},

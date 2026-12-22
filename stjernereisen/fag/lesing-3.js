@@ -182,7 +182,7 @@ ferdighet({
     { t: "Å lese med **flyt** er å lese slik vi snakker. Ikke ett og ett ord, som en robot.", f: snakk([["🤖", "Jeg. Vil. Ha. Pizza."], ["🧒", "Jeg vil ha pizza!"]]) },
     { t: "Les ord som hører sammen, i ett drag. Ta en liten pause mellom gruppene.", f: F.svg(330, 84, A.inn(`<rect x="8" y="8" width="150" height="34" rx="9" fill="${FARGE.bla}" opacity=".25"/>` + F.tx(83, 32, "Da vi kom fram,", { s: 18 }), .2) + A.inn(`<rect x="172" y="42" width="150" height="34" rx="9" fill="${FARGE.gronn}" opacity=".25"/>` + F.tx(247, 66, "var det mørkt.", { s: 18 }), 1.3)) },
     { t: "Tegnene forteller hvor du skal puste. **Komma** er en liten pause. **Punktum** er en lengre pause.", f: F.brikker([",", ".", "?", "!"], { s: 34 }) },
-    { t: "Hva **sier** teksten? La stemmen passe til. «Hysj, babyen sover!» kan du ikke rope!", f: snakk([["😠", "HYSJ! BABYEN SOVER!"], ["👶", "Uææææ!"]]) },
+    { t: "Hva **sier** teksten? La stemmen passe til. «Hysj, babyen sover!» kan du ikke rope!", f: snakk([["😠", "HYSJ!!! BABYEN SOVER!!!"], ["👶", "Uææææ!"]], { m: 12 }) },
     { t: "Triks: Les den samme teksten **tre ganger**. Første gang leser du riktig, andre gang fort, tredje gang flott.", f: F.brikker(["riktig", "fort", "flott"], { s: 22 }) }
   ],
   oppgave(n, r) {
@@ -878,7 +878,7 @@ ferdighet({
     { t: "Lag **film i hodet** mens du leser. Hvordan ser det ut? Hvilke lyder hører du?", f: kort([["📖"], "→", ["🧠"], "→", ["🎬"]]) },
     { t: "Stopp av og til og spør: Hva tror jeg skjer **nå**? Det er lov å ta feil!", f: snakk([["🧒", "Er det en bjørn?"], ["👨", "Nei, det er bare meg!"]]) },
     { t: "Se på hva folk **gjør**, ikke bare hva de sier. «Det er ikke bjørner her», sier Mathias, og drar soveposen opp til nesa.", f: side(["«Det er ikke bjørner her», sa han.", ["Men han dro soveposen opp til nesa."]], { d: 1 }) },
-    { t: "Husker du ikke et svar? Gå **tilbake** i teksten. Gode lesere gjør det hele tida.", f: em("🔙") }
+    { t: "Husker du ikke et svar? Gå **tilbake** i teksten. Gode lesere gjør det hele tida.", f: em("↩️") }
   ],
   oppgave: (n, r) => lesG(FORTELLING3, n, r)
 });
@@ -994,7 +994,7 @@ ferdighet({
   forklar: () => [
     { t: "Eple, pære og banan er ulike ting. Men vi har ett ord som passer på alle: **frukt**.", f: kort([["🍎", "eple"], ["🍐", "pære"], ["🍌", "banan"]]) + setn([["frukt", "rod"]], 34) },
     { t: "Det ordet kalles et **overbegrep**. Tenk på det som en kurv med et navn på.", f: em("🧺") },
-    { t: "Hvorfor er det lurt? Når du leser «vi trenger **verktøy**», vet du at det kan være hammer, sag og mye annet.", f: kort([["🔨", "hammer"], ["🪚", "sag"], ["🔧", "nøkkel"]]) },
+    { t: "Hvorfor er det lurt? Når du leser «vi trenger **verktøy**», vet du at det kan være hammer, sag og mye annet.", f: kort([["🔨", " hammer "], ["🪚", "sag"], ["🔧", "nøkkel"]]) },
     { t: "Triks: Sett inn i setningen «En … er en slags …». **En spurv er en slags fugl.** Det stemmer!", f: snakk([["🐦", "Jeg er en slags fugl."], ["🍌", "Jeg er en slags fugl!"], ["🐦", "Nei, du er ikke det."]]) }
   ],
   oppgave(n, r) {

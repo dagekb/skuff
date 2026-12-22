@@ -289,7 +289,7 @@ M4(KRA, { id: "m4-regnearter", navn: "Slik henger regneartene sammen", ikon: "�
 /* ---------- Baklengs ---------- */
 // En kjede med regnesteg: tall i ruter og regnetegn over pilene. bak: tegnene under pilene, den andre veien
 const kjede = (t, op, { bak, d = .2 } = {}) => { const w = 62, g = 54, B = t.length * w + op.length * g + 12, y = 46; let u = ""; t.forEach((q, i) => { const x = 6 + i * (w + g); u += A.inn(rute(x, y, w, 44, q === "?" ? "var(--kort)" : i ? "gronn" : "bla", { rx: 11, op: q === "?" ? 1 : .9, k: "ink" }) + F.tx(x + w / 2, y + 30, q, { s: 22, f: q === "?" ? "rod" : "#fff" }), d + i * .5); }); op.forEach((o, i) => { const x1 = 6 + w + i * (w + g) - 14, x2 = x1 + g + 28; u += A.vis(F.bue(x1, y - 4, x2, y - 4, 16) + F.tx((x1 + x2) / 2, 18, o, { s: 18, f: "rod" }), d + .3 + i * .5); if (bak && bak[i]) u += A.vis(bueNed(x2, y + 48, x1, y + 48, 16) + F.tx((x1 + x2) / 2, y + 84, bak[i], { s: 18, f: "lilla" }), d + op.length * .5 + .8 + (op.length - 1 - i) * .7); }); return F.svg(B, bak ? 136 : 96, u, { alt: "En kjede med regnesteg", maks: B * 1.2 }); };
-M4(KRA, { id: "m4-baklengs", navn: "Tenk på et tall", ikon: "🔙", om: "Gå baklengs og finn tallet noen startet med.",
+M4(KRA, { id: "m4-baklengs", navn: "Tenk på et tall", ikon: "↩️", om: "Gå baklengs og finn tallet noen startet med.",
   forklar: () => [
     L("«Jeg tenker på et tall. Jeg ganger det med 3 og legger til 4. Nå har jeg 19.» Hvilket tall var det? Tegn det som en **kjede** der starten er ukjent.", kjede(["?", "?", "19"], ["· 3", "+ 4"])),
     L("Nå går vi **baklengs** fra 19. Det siste som skjedde, var + 4. Da gjør vi det motsatte: 19 − 4 = {gronn:15}.", kjede(["?", "15", "19"], ["· 3", "+ 4"], { bak: ["", "− 4"] })),

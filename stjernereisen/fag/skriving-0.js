@@ -288,7 +288,7 @@ ferdighet({
 const SISTE = L("sol|☀️;mus|🐭;hus|🏠;bil|🚗;pil|🏹;rev|🦊;ulv|🐺;hest|🐴;fisk|🐟;gris|🐷;løk|🧅;bok|📖;fot|🦶;båt|⛵;dør|🚪;mur|🧱;nål|🪡;lås|🔒;is|🍦;lys|🕯️;telt|⛺;melk|🥛;saks|✂️;ost|🧀;kost|🧹;krok|🪝;stol|🪑;arm|💪|Hånda sitter på en arm.;ark|📄|Jeg tegner på et ark.;heks|🧙‍♀️;robot|🤖;tomat|🍅;potet|🥔;kanin|🐰;banan|🍌;gitar|🎸;sitron|🍋;elefant|🐘;ku|🐄;ski|🎿;fly|✈️;sko|👟;tre|🌳");
 const sisteAv = w => [...w[0]].pop(), sisteFig = w => lyder(w[0], w[1], { f: [...w[0]].map((_, i, a) => i === a.length - 1 ? "rod" : undefined) });
 ferdighet({
-  id: "s0-siste-bokstav", fag: "skriving", trinn: 0, kap: "Lyd og bokstav", navn: "Siste bokstav i ordet", ikon: "🔚", om: "Hør hva ordet slutter på, og skriv bokstaven.",
+  id: "s0-siste-bokstav", fag: "skriving", trinn: 0, kap: "Lyd og bokstav", navn: "Siste bokstav i ordet", ikon: "🏁", om: "Hør hva ordet slutter på, og skriv bokstaven.",
   forklar: () => [
     { t: "Når vi skriver et ord, må vi få med **alle** lydene. Også den siste!", f: sisteFig(["sol", "☀️"]) },
     { t: "Si ordet sakte, og stopp på slutten: bi-**l**. Hva gjør tunga?", les: "Si ordet sakte, og stopp på slutten. Bil. Hva gjør tunga?", f: sisteFig(["bil", "🚗"]) },

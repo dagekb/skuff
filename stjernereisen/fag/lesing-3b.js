@@ -116,7 +116,7 @@ ferdighet({
   forklar: () => [
     { t: "Noen ord er så små at vi hopper over dem. Men de **bestemmer** hva setningen betyr!", f: snakk([["🧒", "Hunden er farlig?!"], ["👵", "Nei! Hunden er IKKE farlig."]]) },
     { t: "Ordet **ikke** snur alt på hodet. Derfor må du lese hvert lite ord.", f: setn(["Suppa er ", ["ikke", "rod"], " varm."], 28) },
-    { t: "**Før** og **etter** forteller hva som skjedde først. Her vasket Mina hendene **først**, enda det står sist.", f: side(["Mina spiste", ["etter at"], "hun hadde vasket hendene."], { d: .8 }) },
+    { t: "**Før** og **etter** forteller hva som skjedde først. Her vasket Mina hendene **først**, enda det står sist.", f: setn(["Mina spiste ", ["etter at", "rod"]], 26) + setn(["hun hadde vasket hendene."], 26) },
     { t: "**Bare** og **nesten** er lure. «Ali rakk **nesten** bussen» betyr at bussen kjørte fra ham!", f: kort([["🏃", "nesten"], "→", ["🚌", [["borte!", "rod"]]]], { s: 22 }) },
     { t: "Vanlig feil: å gjette på hva det står. Triks: Legg stemmen på det lille ordet når du leser.", f: setn([["Bare", "rod"], " Noor kunne danse."], 26) }
   ],
@@ -180,8 +180,8 @@ const pek = t => t.replace(/\[([^\]]+)\]/g, "$1");
 ferdighet({
   id: "l3-hvemer", fag: "lesing", trinn: 3, kap: "Finn og forstå", navn: "Hvem er «han» og «den»?", ikon: "👉", om: "Følg pekeordene, så mister du ikke tråden.",
   forklar: () => [
-    { t: "Det blir kjedelig å skrive navnet hver gang. Derfor bruker vi små **pekeord**: han, hun, den, det, de.", f: side(["Omar har en hund.", ["Omar"], "går tur med", ["hunden"], "hver dag."], { d: .5, p: .8 }) },
-    { t: "Slik blir det bedre! **Han** peker på Omar, og **den** peker på hunden.", f: side(["Omar har en hund.", ["Han"], "går tur med", ["den"], "hver dag."], { d: .5, p: .8 }) },
+    { t: "Det blir kjedelig å skrive navnet hver gang. Derfor bruker vi små **pekeord**: han, hun, den, det, de.", f: setn(["Omar har en hund."], 26) + setn([["Omar", "rod"], " går tur med"], 26) + setn([["hunden", "bla"], " hver dag."], 26) },
+    { t: "Slik blir det bedre! **Han** peker på Omar, og **den** peker på hunden.", f: setn(["Omar har en hund."], 26) + setn([["Han", "rod"], " går tur med"], 26) + setn([["den", "bla"], " hver dag."], 26) },
     { t: "**Han** og **hun** peker oftest på mennesker. **Den** og **det** peker på dyr eller ting. **De** peker på flere.", f: F.tabell([["Ord", "Peker på"], ["han, ham", "👨 en mann eller gutt"], ["hun, henne", "👩 ei dame eller jente"], ["den, det", "🐶 🏠 et dyr eller en ting"], ["de, dem", "👨‍👩‍👧 flere"]]) },
     { t: "Triks: Bytt ut pekeordet med navnet. Gir det mening? Da har du funnet den riktige.", f: kort([["👉", "den"], "→", ["🐶", [["hunden", "rod"]]], "→", ["👍", "ja!"]], { s: 22 }) },
     { t: "Pass på: Noen ganger er det to å velge mellom. «Emil hjalp Tor fordi **han** hadde brukket armen.» Hvem trengte hjelp? **Tor!**", f: kort([["🤕", [["Tor", "rod"]]], "←", ["🤝", "Emil"]], { s: 24 }) }
@@ -791,7 +791,7 @@ V: Hvorfor er de inne? | Det regner mye | De er syke | De har prøve // «I dag 
 P: Hva betyr ordene? | berre = bare | mykje = mye | skulen = skolen // Ordene ligner, men er skrevet litt annerledes.
 V: Hvor høyt blir tårnet? | Høyere enn læreren | Like høyt som skolen | Lavere enn Olav // «Det blir høgare enn læraren.» // Finn ordet **høgare**.
 V: Er læreren en mann eller en kvinne? | en kvinne | en mann | det står ikke // «Kva er det? spør **ho**.» Ho betyr hun. // Hva heter «hun» på nynorsk?
-## Brevet frå havet | 🍾 | 2.5
+## Brevet frå havet | 📜 | 2.5
 Mari gjekk langs stranda. Då såg ho ei flaske mellom steinane. Inni låg det eit brev.
 
 *Hei! Eg heiter Jónas og bur på Island. Eg kasta denne flaska i sjøen den dagen eg fylte åtte år. Kven er du? Kvar bur du? Skriv til meg!*

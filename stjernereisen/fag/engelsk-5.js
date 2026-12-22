@@ -621,7 +621,7 @@ const DO = {
   til: (r, n) => { const q = r.av(SUBJ.filter(x => x.s !== "I")), v = r.av(vindu(VB, n)), o = r.av(v.o), t = r.av(NAAR), d = q.t ? "Does" : "Do", s = q.s.replace(/^(You|We|They|He|She|My|Our)\b/, liten); return TE(`Gjør setningen om til et spørsmål.\n\n<${q.s} ${formN(v, q)} ${o} ${t}.>`, [s, s.replace(/^(my|our) /, "your ")].map(z => `${d} ${z} ${v.v} ${o} ${t}?`), [{ t: `Sett <${d}> først: <${d} ${s} ${v.v} ${o} ${t}?>` }, { t: q.t ? `<Does> tar s-en, så <${v.s}> blir til <${v.v}>.` : "Resten av setningen er helt lik." }], { ...EN, hint: "Begynn med <Do> eller <Does>. Verbet skal stå i grunnform." }); },
   nei: (r, n) => { const q = r.av(SUBJ), v = r.av(vindu(VB, n)), o = r.av(v.o), t = r.av(NAAR), d = q.t ? "doesn't" : "don't"; return TE(`Skriv at det **ikke** er slik.\n\n<${q.s} ${formN(v, q)} ${o} ${t}.>`, `${q.s} ${d} ${v.v} ${o} ${t}.`, [{ t: `<${d}> kommer foran verbet: <${q.s} ${d} ${v.v} ${o} ${t}.>` }, ...(q.t ? [{ t: `<doesn't> tar s-en, så <${v.s}> blir til <${v.v}>.` }] : [])], { ...EN, hint: "Bruk <don't> eller <doesn't> og verbet i grunnform." }); },
   fyll: (r, n) => { const q = r.av(SUBJ.filter(x => x.s !== "I")), v = r.av(vindu(VB, n)), o = r.av(v.o), a = q.t ? "Does" : "Do", s = q.s.replace(/^(You|We|They|He|She|My|Our)\b/, liten); return FY("<Do> eller <does>?", `[${a}|${q.t ? "Do" : "Does"}|${q.t ? "Is" : "Are"}] ${s} ${v.v} ${o}?`, [{ t: `<${q.s}>: ${q.t ? "én person (<he/she/it>) bruker <does>" : "bruker <do>"}. <${a} ${s} ${v.v} ${o}?>` }], { hint: "<he/she/it>: <does>. Ellers: <do>." }); },
-  svar: (r, n) => { const q = r.av([["Do you", "I", "do", "don't"], ["Does she", "she", "does", "doesn't"], ["Does your dad", "he", "does", "doesn't"], ["Do they", "they", "do", "don't"], ["Do your friends", "they", "do", "don't"], ["Does Mei", "she", "does", "doesn't"], ["Are you", "I", "am", "'m not"], ["Is Omar", "he", "is", "isn't"], ["Can they", "they", "can", "can't"]]), be = /^(Are|Is)/.test(q[0]), kan = /^Can/.test(q[0]), h = be ? r.av(["at home", "tired", "ready"]) : r.av(["play tennis", "speak English", "live near here", "like fish"].map(x => x)), ja = r.sjanse(.5); const sv = ja ? `Yes, ${q[1]} ${q[2]}.` : q[3][0] === "'" ? `No, ${q[1]}'m not.` : `No, ${q[1]} ${q[3]}.`; const g = [ja ? `Yes, ${q[1]} ${be ? "do" : "am"}.` : `No, ${q[1]} not.`, `${ja ? "Yes" : "No"}, ${q[1] === "I" ? "you" : "I"} ${ja ? q[2] : q[1] === "I" ? be ? "isn't" : q[3] : be ? "isn't" : q[3]}.`, ja ? `Yes, ${q[1]} ${kan ? "does" : "can"}.` : `No, ${q[1]} ${kan ? "doesn't" : "can't"}.`]; return V(`Velg det korte svaret som passer.\n\n<${q[0]} ${h}?> (${ja ? "ja" : "nei"})`, sv, g.filter((x, i) => x !== sv && g.indexOf(x) === i), [{ t: `Korte svar bruker samme hjelpeverb som spørsmålet: <${q[0]} …?> – <${sv}>` }], { ...EN, hint: "Hvilket ord begynner spørsmålet med? Det går igjen i svaret." }); },
+  svar: (r, n) => { const q = r.av([["Do you", "I", "do", "don't"], ["Does she", "she", "does", "doesn't"], ["Does your dad", "he", "does", "doesn't"], ["Do they", "they", "do", "don't"], ["Do your friends", "they", "do", "don't"], ["Does Mei", "she", "does", "doesn't"], ["Are you", "I", "am", "'m not"], ["Is Omar", "he", "is", "isn't"], ["Can they", "they", "can", "can't"]]), be = /^(Are|Is)/.test(q[0]), kan = /^Can/.test(q[0]), h = be ? r.av(["at home", "tired", "ready"]) : r.av(["play tennis", "speak English", "live near here", "like fish"].map(x => x)), ja = r.sjanse(.5); const sv = ja ? `Yes, ${q[1]} ${q[2]}.` : q[3][0] === "'" ? `No, ${q[1]}'m not.` : `No, ${q[1]} ${q[3]}.`; const g = [ja ? `Yes, ${q[1]} ${be ? "do" : "am"}.` : `No, ${q[1]} ${q[3] === "doesn't" ? "do " : ""}not.`, `${ja ? "Yes" : "No"}, ${q[1] === "I" ? "you" : "I"} ${ja ? q[2] : q[1] === "I" ? be ? "isn't" : q[3] : be ? "isn't" : q[3]}.`, ja ? `Yes, ${q[1]} ${kan ? "does" : "can"}.` : `No, ${q[1]} ${kan ? "doesn't" : "can't"}.`]; return V(`Velg det korte svaret som passer.\n\n<${q[0]} ${h}?> (${ja ? "ja" : "nei"})`, sv, g.filter((x, i) => x !== sv && g.indexOf(x) === i), [{ t: `Korte svar bruker samme hjelpeverb som spørsmålet: <${q[0]} …?> – <${sv}>` }], { ...EN, hint: "Hvilket ord begynner spørsmålet med? Det går igjen i svaret." }); },
   hv: (r, n) => { const x = r.av(R(`Where do you live?|In Bergen.|Hvor\nWhen do you get up?|At seven o'clock.|Når\nWhat do you have for lunch?|Bread and cheese.|Hva\nWho do you sit next to?|Omar.|Hvem\nWhy do you like football?|Because it's fun.|Hvorfor\nHow often do you train?|Twice a week.|Hvor ofte\nHow many brothers do you have?|Two.|Hvor mange\nWhere does she work?|At the hospital.|Hvor\nWhen does the shop open?|At nine.|Når\nWhat does he do after school?|He plays chess.|Hva\nWhy does she take the bus?|Because it's far to walk.|Hvorfor\nHow often does it snow here?|Two or three times a year.|Hvor ofte`)), a = x[0].split(" ").slice(0, /^How/.test(x[0]) ? 2 : 1).join(" "), resten = x[0].slice(a.length); return FY(`Hvilket spørreord passer til svaret?`, `[${a}|${andre(r, HV.map(y => y[0]), a, 3).join("|")}]${resten}\n– ${x[1]}`, [{ t: `<${a}> betyr «${x[2].toLowerCase()}». Svaret <${x[1]}> passer til det.` }], { hint: "Se på svaret først: Er det et sted, en tid, en grunn eller et antall?" }); },
   bygg: byggSetn(byggbank(`
 Do / you / like / cats?|Are, liking|Liker du katter?
@@ -984,11 +984,11 @@ const SAM5 = samtaler(`
 @ Du møter en ny gutt på leirskolen.
 Sam: Hi! I'm Sam. What's your name?
 You: …
-= Hi, Sam! I'm Noah. Nice to meet you. | I'm fine, thank you. And you? | You are Sam, and it's nice. || Når noen presenterer seg, sier du navnet ditt og <Nice to meet you>.
+= Hi, Sam! I'm Noah. Nice to meet you. | I'm fine, thank you. How are you, Sam? | You are Sam, and it's nice. || Når noen presenterer seg, sier du navnet ditt og <Nice to meet you>.
 @ Noen spør hvordan det går.
 Mei: Hi! How are you?
 You: …
-= I'm fine, thanks. And you? | I'm eleven years old. | How do you do it? || <How are you?> betyr «hvordan går det?». Det er hyggelig å spørre tilbake: <And you?>
+= I'm fine, thanks. And you? | I'm eleven years old. And you? | How do you do it? || <How are you?> betyr «hvordan går det?». Det er hyggelig å spørre tilbake: <And you?>
 @ Du takker for hjelpen, og Zoe svarer.
 You: Thank you for helping me!
 Zoe: …
@@ -1004,7 +1004,7 @@ You: …
 @ Du hørte ikke hva hun sa.
 Aisha: We're meeting at the gate at ten.
 You: …
-= Sorry, could you say that again, please? | What? | Say it. || <Could you say that again, please?> er høflig når du ikke hørte eller forsto.
+= Sorry, could you say that again, please? | What? | Say it one more time, and not so fast! || <Could you say that again, please?> er høflig når du ikke hørte eller forsto.
 @ Det er kveld, og du skal legge deg.
 Dad: It's late. Time for bed.
 You: …
@@ -1016,11 +1016,11 @@ You: …
 @ Du vil spørre om en fremmed på gata kan hjelpe deg.
 You: …
 Woman: Yes, of course. It's just round the corner.
-= Excuse me, do you know where the library is? | Hey you! Library? | I'm sorry, you are the library? || <Excuse me> bruker vi for å få noen til å høre på oss. <I'm sorry> er for å si unnskyld.
+= Excuse me, do you know where the library is? | Hey you! Library? | I'm sorry, but are you the library or not? || <Excuse me> bruker vi for å få noen til å høre på oss. <I'm sorry> er for å si unnskyld.
 @ Leo spør om du vil være med på kino.
 Leo: Do you want to come to the cinema with us tonight?
 You: …
-= I'd love to, but I have to do my homework. | No, I don't want to be with you. | I love you, but I have homework. || Når man sier nei til en invitasjon, er det vennlig å si hvorfor: <I'd love to, but …>
+= I'd love to, but I have to do my homework. | No, I don't want to be with you. | I love you, but I must do my homework. || Når man sier nei til en invitasjon, er det vennlig å si hvorfor: <I'd love to, but …>
 @ Nora forteller at hun har vært syk.
 Nora: I was ill all weekend.
 You: …
@@ -1036,7 +1036,7 @@ Mrs Hill: Hello, dear! Lovely weather today, isn't it?
 @ Du vil låne en blyant av læreren.
 You: …
 Teacher: Yes, here you are.
-= Could I borrow a pencil, please? | Can you borrow me a pencil? | Give me a pencil, will you? || <Could I …, please?> er høflig. <borrow> er å få låne av noen.
+= Could I borrow a pencil, please? | Can you borrow me a pencil? | Give me your pencil now, will you? || <Could I …, please?> er høflig. <borrow> er å få låne av noen.
 @ Omar skryter av tegningen din.
 Omar: Your drawing is amazing!
 You: …
@@ -1048,7 +1048,7 @@ You: …
 @ Du forstår ikke et ord læreren bruker.
 Teacher: Please hand in your essay by Friday.
 You: …
-= Excuse me, what does "essay" mean? | What is mean essay? | I don't like your word. || <What does … mean?> spør om hva et ord betyr.
+= Excuse me, what does "essay" mean? | What is mean essay? | I don't like the word "essay" at all. || <What does … mean?> spør om hva et ord betyr.
 @ Liam spør hva du liker.
 Liam: I'm really into basketball. What about you?
 You: …
@@ -1056,7 +1056,7 @@ You: …
 @ Bestemor kommer hjem fra butikken med tunge poser.
 Grandma: These bags are so heavy.
 You: …
-= Would you like me to carry them for you? | Why do you buy so much food? | Do you like to carry heavy bags? || <Would you like me to …?> betyr «Vil du at jeg skal …?». Det er en høflig måte å tilby hjelp på.
+= Would you like me to carry them for you? | Why do you buy so much food? | Do you like to carry so many heavy bags? || <Would you like me to …?> betyr «Vil du at jeg skal …?». Det er en høflig måte å tilby hjelp på.
 @ Du skal svare på telefonen hjemme.
 Caller: Hello. Can I speak to your mum, please?
 You: …
@@ -1064,7 +1064,7 @@ You: …
 @ Aisha er lei seg etter kampen.
 Aisha: We lost again. I played terribly.
 You: …
-= Never mind. You did your best, and that last pass was great. | Yes, you did. You should stop playing. | I won once, and I played very well. || <Never mind> betyr «det gjør ikke noe». Et vennlig og ærlig ord hjelper.
+= Never mind. That last pass was great! | Yes, you did. You should stop playing. | I won once, and I played very well. || <Never mind> betyr «det gjør ikke noe». Et vennlig og ærlig ord hjelper.
 @ Du er uenig med Sam.
 Sam: I think cats are better than dogs.
 You: …
@@ -1411,10 +1411,10 @@ Her parents talk on the phone. On Saturday, Nora's grandfather comes. He has an 
 
 Nora and Grandpa work all afternoon. In the evening, the bike is yellow with black spots. "Now I have a bike in both homes," Nora laughs, "and this one is a leopard!"
 ? How many bikes does Nora have at the beginning? | one | two | none || <But she only has one bike.>
-? What is Nora's problem? | Her bike is often in the other home. | Her bike is too small. | She can't ride a bike. || <It is always in the wrong place>
+? What is Nora's problem? | Her bike is often in the other home. | Her bike is too small for her now. | She can't ride a bike. || <It is always in the wrong place>
 ? Who had the blue bike before? | Nora's mum | Nora's dad | Nora's friend || <It was your mum's when she was your age>
 ? What do Nora and Grandpa do? | They paint the bike. | They buy a new bike. | They sell the old bike. || <It needs some new paint.> Om kvelden er sykkelen gul med svarte flekker.
-? Why does she call the bike a leopard? | It is yellow with black spots. | It is very fast. | It can bite. || En leopard er gul med svarte flekker.
+? Why does she call the bike a leopard? | It is yellow with black spots. | It is as fast as a leopard. | It can bite. || En leopard er gul med svarte flekker.
 O paint | maling | pedal | bremser || Sykkelen får en ny farge. <Paint> er maling.
 # The goalkeeper
 "We need a goalkeeper," says the coach. Everyone looks down at their shoes. Nobody wants to stand in the goal.
@@ -1424,7 +1424,7 @@ O paint | maling | pedal | bremser || Sykkelen får en ny farge. <Paint> er mali
 In the first five minutes the ball goes past her twice. Some of the other players look at each other. Aisha's face gets hot, but she doesn't give up. She stops the next ball. Then she stops another one.
 
 Now the score is 2–2, and there is one minute left. A tall girl shoots. The ball flies towards the corner. Aisha jumps. She feels it touch her fingers, and then she hears her whole team shouting her name.
-? Why does everyone look at their shoes? | They don't want to be the goalkeeper. | Their shoes are dirty. | They are tired. || <Nobody wants to stand in the goal.> De håper at treneren ikke skal se på dem.
+? Why does everyone look at their shoes? | Nobody wants to be the goalkeeper. | Their shoes are dirty and wet. | They are tired. || <Nobody wants to stand in the goal.> De håper at treneren ikke skal se på dem.
 ? How many goals does the other team score in the first minutes? | two | one | none || <the ball goes past her twice>: to ganger.
 ? How does Aisha feel after five minutes? | embarrassed, but she keeps trying | proud and happy | bored and tired || <Aisha's face gets hot, but she doesn't give up.> Når man blir varm i ansiktet, er man ofte flau.
 ? What happens at the end? | Aisha saves the ball. | The tall girl scores. | Aisha leaves the team. || Hun tar borti ballen, og laget roper navnet hennes. De er glade!
@@ -1443,8 +1443,8 @@ Then Lily tastes hers. "Yuck!" she shouts. "It tastes like the sea!"
 
 Everybody starts laughing. Half an hour later they are all eating bread and jam.
 ? What mistake do Sam and Lily make? | They use too much salt. | They forget the eggs. | They burn the pancakes. || De bruker en hel kopp salt. Lily sier at det smaker som havet.
-? Why does Mum drink a whole glass of water? | The pancakes are very salty. | She is always thirsty. | The pancakes are hot. || Salt mat gjør oss tørste.
-? Why does nobody say a word? | They don't want to make the children sad. | They are asleep. | They are too angry to talk. || Foreldrene vil være snille. Det står ikke, men vi forstår det.
+? Why does Mum drink a whole glass of water? | The pancakes are very salty. | She is always thirsty. | The pancakes are much too hot. || Salt mat gjør oss tørste.
+? Why does nobody say a word? | They want to be kind. | They are asleep. | They are too angry to talk. || Foreldrene vil være snille. Det står ikke, men vi forstår det.
 ? What do they eat in the end? | bread and jam | pancakes | fish || <Half an hour later they are all eating bread and jam.>
 S The pancakes look bad. | No || <The pancakes look perfect.> De **ser** fine ut, men smaker ille.
 O taste | å smake | å teste | å hate || <Then Lily tastes hers> betyr at hun smaker på sin.
@@ -1462,8 +1462,8 @@ Scratch, scratch. Something moved outside. The boys could see a small shadow on 
 "I told you," said Kofi. "Nothing to be afraid of." But he let Biscuit sleep right next to him all night.
 ? Where was the tent? | in Ben's garden | in the forest | on the beach || <in a tent in Ben's garden>
 ? What made the scratching sound? | a dog | the wind | a bear || <It was Biscuit, Ben's dog>
-? Was Kofi afraid? | Yes, a little. His voice was not steady. | No, not at all. | We can't know anything about it. || <his voice was not very steady> viser at han var litt redd, selv om han ikke sa det.
-? Why did Kofi let Biscuit sleep next to him? | He felt safer that way. | Biscuit was ill. | Ben told him to. || Kofi var nok mer redd enn han ville si. Det var trygt å ha hunden der.
+? Was Kofi afraid? | Yes, a little. | No, not at all. | We can't know anything about it. || <his voice was not very steady> viser at han var litt redd, selv om han ikke sa det.
+? Why did Kofi let Biscuit sleep next to him? | He felt safer that way. | Biscuit was ill. | Ben told him to do it. || Kofi var nok mer redd enn han ville si. Det var trygt å ha hunden der.
 O whispered | hvisket | ropte | plystret || Det var stille og litt skummelt. Da hvisker man.
 O torch | lommelykt | tennkule | telt || De skrur av <the torch>, og da blir det mørkt. På amerikansk heter det <flashlight>.
 # The map in the book
@@ -1477,7 +1477,7 @@ Priya thought for a long time. Then she put her favourite pencil in the box, wro
 ? What fell out of the book? | a map | a letter from a friend | some money || <a yellow piece of paper fell out. It was a map of the library!>
 ? Where was the box? | behind the books on shelf nine | in a book about birds | under a table || <She walked to shelf nine and put her hand behind the books.>
 ? What did Priya put in the box? | a pencil | a book | a bird || <she put her favourite pencil in the box>
-? Why did she choose a boring book for the map? | So it would take time before someone found it. | Because she liked boring books. | Because it was the only book there. || Få låner en kjedelig bok. Da blir kartet godt gjemt. Det må vi tenke oss til.
+? Why did she choose a boring book for the map? | So it would be hard to find. | Because she liked boring books. | Because it was the only book there. || Få låner en kjedelig bok. Da blir kartet godt gjemt. Det må vi tenke oss til.
 R Sett hendelsene i rekkefølge. | Priya found an old book. / A map fell out. / She found a tin box. / She hid the map in another book. || Se på rekkefølgen i avsnittene.
 O dusty | støvete | tung | fargerik || Boka sto bakerst og var gammel. Da blir den støvete.
 # Runner number 45
@@ -1507,9 +1507,9 @@ Zoe knew all the parts, because she had listened every day for weeks. Very quiet
 
 Afterwards the king came over to Zoe. "Best tree ever," he said.
 ? What was Zoe's part in the play? | a tree | a king | a queen || <She was a tree.>
-? What was the king's problem? | He couldn't remember his words. | He lost his crown. | He was too late. || <He had forgotten his words.>
+? What was the king's problem? | He forgot his words. | He lost his crown. | He was too late. || <He had forgotten his words.>
 ? How did Zoe help him? | She whispered his line to him. | She found his crown. | She said the words to the audience. || <the tree whispered: "Where is my crown?"> Så ropte kongen den samme replikken.
-? Why did Zoe know the king's words? | She had listened to them many times. | She had written the play. | She had been the king last year. || <she had listened every day for weeks>
+? Why did Zoe know the king's words? | She had listened every day. | She had written the play. | She had been the king last year. || <she had listened every day for weeks>
 O part | rolle | del av kroppen | fest || I et skuespill er <part> en rolle. Ordet kan også bety «del», men det passer ikke her.
 ? What does the story show? | Even a small part can be important. | You must always be a king. | It's easy to be a tree. || Zoe hadde den minste rollen, men hun reddet hele stykket.
 # The voice on the radio
@@ -1541,7 +1541,7 @@ Mei lived in the north. Tom lived in the south. Every day they sat on each side 
 
 By the end of the summer, the stones reached above the water. On the first of September, Mei's father saw a boy from the south drinking juice in his kitchen. He opened his mouth to say something. Then he looked at the wet shoes by the door, and he went to find some biscuits instead.
 ? Why didn't the two villages talk to each other? | Nobody remembered the reason. | They spoke different languages. | The river was too wide. || <Nobody remembered why.>
-? What were Mei and Tom really doing? | making a way to cross the river | trying to hit fish | having a competition || Steinene nådde til slutt over vannet. Da kunne de gå over.
+? What were Mei and Tom really doing? | building a way across | trying to hit fish | having a competition || Steinene nådde til slutt over vannet. Da kunne de gå over.
 ? How did Tom get to Mei's house? | He walked on the stones. | He swam. | He came by boat. || Skoene var våte, og steinene var høye nok til å gå på.
 ? What does it mean that Mei's father went to find biscuits? | Tom was welcome. | He was hungry. | He was angry with Mei. || Han kunne ha blitt sint, men hentet kjeks til gjesten i stedet.
 S "They started it" was said on both sides of the river. | Yes || Både de i nord og de i sør sa det. Det er litt av poenget.
@@ -1569,7 +1569,7 @@ N Hvorfor må blåhvalen opp til overflaten? | for å puste | for å spise | for
 ? What does a blue whale eat? | krill | big fish | plants || <The biggest animal eats some of the smallest: krill.>
 S A blue whale is a fish. | No || <they are not fish>
 O breathe | puste | drikke | bade || Hvalen trenger luft (<air>). <Breathe> er å puste.
-? How big are krill? | a few centimetres | a few metres | as big as a bus || <Krill are only a few centimetres long.>
+? How big are krill? | a few centimetres | a few metres | as long as a bus || <Krill are only a few centimetres long.>
 # Life as a sloth
 Sloths are the slowest mammals in the world. They live in the forests of Central and South America, and they spend almost all their time in the trees. They eat leaves, sleep and hang upside down.
 
@@ -1577,9 +1577,9 @@ About once a week, a sloth climbs down to the ground. Why? To go to the toilet!
 
 Sloths move so slowly that small green plants, called algae, grow in their fur. That is useful, because a green sloth is hard to see in a green tree.
 N Hvor bor dovendyr? | i Mellom- og Sør-Amerika | i Afrika | i Australia || <the forests of Central and South America>
-N Hvor ofte klatrer de ned på bakken? | omtrent én gang i uka | hver dag | én gang i året || <About once a week>
+N Hvor ofte klatrer de ned på bakken? | omtrent én gang i uka | hver dag | omtrent én gang i året || <About once a week>
 ? Why do sloths climb down? | to go to the toilet | to find food | to play || <To go to the toilet!>
-? Why is it useful to be green? | It is harder for others to see the sloth. | It makes the sloth faster. | It tastes good. || <a green sloth is hard to see in a green tree>
+? Why is it useful to be green? | It is harder to see. | It makes the sloth faster. | It tastes good. || <a green sloth is hard to see in a green tree>
 O upside down | opp ned | ned på bakken | inne i treet || Dovendyr henger med hodet ned.
 ? What grows in the sloth's fur? | algae | leaves | flowers || <small green plants, called algae>
 # Big Ben
@@ -1605,14 +1605,14 @@ F In which countries do most pupils wear a uniform? | Ireland ; Australia | Norw
 ? Why doesn't the boy like uniforms? | Everybody looks the same. | They are too expensive. | He doesn't like the tie. || <In a uniform, we all look the same.>
 O tie | slips | bukse | skolesekk || <Tie> er slips. Det hører til klærne som er nevnt.
 S A uniform is better than your own clothes. | The text doesn't say || Teksten gir begge sider ordet, men sier ikke selv hva som er best.
-? What does "their own clothes" mean? | clothes they choose themselves | clothes from the school | old clothes || <Own> betyr «egne».
+? What does "their own clothes" mean? | clothes they choose themselves | clothes from the school | old clothes from their parents || <Own> betyr «egne».
 # From bean to bar
 Chocolate comes from a tree. The cacao tree grows in hot, wet places near the equator. Its fruits are full of beans, and the beans taste bitter.
 
 More than a thousand years ago, the Maya people in Central America made a drink from cacao. It wasn't sweet like hot chocolate today. They often mixed it with chilli!
 
 Chocolate came to Europe in the 1500s, and people started to add sugar. For a long time, chocolate was only a drink. The first modern chocolate bar was made in England in 1847.
-? Where do cacao trees grow? | in hot, wet places | in cold places | in dry deserts || <The cacao tree grows in hot, wet places near the equator.>
+? Where do cacao trees grow? | in hot, wet places | in cold, dark places | in dry deserts || <The cacao tree grows in hot, wet places near the equator.>
 ? What did the Maya people put in their chocolate drink? | chilli | sugar | milk || <They often mixed it with chilli!>
 ? When was the first modern chocolate bar made? | in 1847 | in 1500 | a thousand years ago || <The first modern chocolate bar was made in England in 1847.>
 R Hva kom først? Sett i rekkefølge. | The Maya people drink cacao. / Chocolate comes to Europe. / The first modern chocolate bar is made. || For over tusen år siden, så 1500-tallet, så 1847.
@@ -1625,7 +1625,7 @@ The Moon is about 384,000 kilometres away. It took the astronauts more than thre
 
 There is no wind and no rain on the Moon. That is why the footprints from 1969 are probably still there. You weigh less on the Moon, too. If you weigh 42 kilos on Earth, it feels like 7 kilos on the Moon!
 ? How many people have walked on the Moon in total? | twelve | eleven | two || Armstrong var den første, og <eleven other people> har gjort det siden: 1 + 11 = 12.
-? How long did the trip to the Moon take? | more than three days | a few hours | about a month || <more than three days>
+? How long did the trip to the Moon take? | more than three days | a few hours | about half a month || <more than three days>
 ? Why are the footprints probably still there? | There is no wind or rain. | Somebody looks after them. | They are made of stone. || <There is no wind and no rain on the Moon. That is why …>
 S You feel lighter on the Moon. | Yes || <You weigh less on the Moon>
 O footprints | fotspor | fotballsko | føtter || <Foot> er fot, og <print> er et avtrykk.
@@ -1660,8 +1660,8 @@ In the 1950s, some surfers in California had a problem. On days without waves, t
 The first wheels were made of metal or clay, and a small stone could throw you off the board. In the 1970s, softer plastic wheels made skateboards much safer and faster.
 
 One dry summer in the 1970s, many people in California had to empty their swimming pools. The skaters jumped over the fences and learned to ride on the curved walls! Today, many skateparks look like empty pools. In 2021, skateboarding was an Olympic sport for the first time.
-? Why did the surfers start skateboarding? | They needed something to do when there were no waves. | They were afraid of water. | They wanted to win a medal. || <On days without waves, they had nothing to do.>
-? What was wrong with the first wheels? | A small stone could make you fall. | They were too soft. | They were too expensive. || <a small stone could throw you off the board>
+? Why did the surfers start skateboarding? | There were days without waves. | They were afraid of water. | They wanted to win a medal. || <On days without waves, they had nothing to do.>
+? What was wrong with the first wheels? | They were not safe. | They were too soft. | They were too expensive. || <a small stone could throw you off the board>
 ? Why were the swimming pools empty? | It was a dry summer. | Nobody liked swimming. | The skaters emptied them. || <One dry summer … many people in California had to empty their swimming pools.>
 T When was skateboarding an Olympic sport for the first time? Write the year. | 2021 / in 2021 || <In 2021, skateboarding was an Olympic sport for the first time.>
 O curved | buet | bratt | ødelagt || Veggene i et basseng kan være runde, altså buede.
@@ -1673,7 +1673,7 @@ A red kangaroo leaves the pouch for good when it is about eight months old. But 
 
 Kangaroos live in Australia. They use their strong tail for balance when they jump, and a red kangaroo can jump about eight metres in one leap. But there is one thing they find very difficult: moving backwards.
 ? What is a "joey"? | a baby kangaroo | a mother kangaroo | a pocket || <A baby kangaroo is called a joey.>
-? What does the joey do first, right after it is born? | It climbs into the pouch. | It jumps eight metres. | It opens its eyes. || <it climbs all alone through its mother's fur and into her pouch>
+? What does the joey do first, right after it is born? | It climbs into the pouch. | It jumps about eight metres. | It opens its eyes. || <it climbs all alone through its mother's fur and into her pouch>
 O pouch | pung på magen | pels på ryggen | hule i bakken || Ungen klatrer inn i den og drikker melk der. Det er pungen til moren.
 ? What do kangaroos use their tail for? | balance | digging | fighting || <They use their strong tail for balance when they jump>
 ? What is difficult for a kangaroo? | moving backwards | jumping | climbing into a pouch || <one thing they find very difficult: moving backwards>
@@ -1689,7 +1689,7 @@ S Everyone agrees that the story about the cards is true. | No || <We don't know
 S The Earl was the first person to put food between bread. | No || <he was not the first person>
 O nobleman | adelsmann | snill mann | kokk || <Earl> er en adelstittel, omtrent som «jarl».
 ? What did his friends say? | "The same as Sandwich!" | "One sandwich, please." | "Stop eating!" || <His friends began to order "the same as Sandwich!">
-? What are the two meanings of "Sandwich" in the first lines? | a town and a type of food | a man and a game | a town and a card game || <the name of a town … also the name of a type of food>
+? What are the two meanings of "Sandwich" in the first lines? | a town and a type of food | a man and a game | a famous town and a card game || <the name of a town … also the name of a type of food>
 # Talking with your hands
 There are more than a hundred sign languages in the world. They are real languages with their own grammar, and they are not the same everywhere. A deaf person from London uses British Sign Language, but a deaf person from New York uses American Sign Language. If they meet, they can't understand everything the other one signs, although they both read English!
 
@@ -1697,7 +1697,7 @@ In sign language, you use your hands, but your face is just as important. If you
 
 Babies with deaf parents learn to sign at about the same age as other babies learn to talk. They even "babble" with their hands, just like other babies say "ba-ba-ba".
 ? What is the main point of the first paragraph? | There are many different sign languages. | Sign language is easy to learn. | All deaf people live in London or New York. || Avsnittet handler om at det finnes mange tegnspråk, og at de er ulike.
-? How can you make a sentence into a question? | by lifting your eyebrows | by closing your eyes | by speaking louder || <If you lift your eyebrows, a sentence can become a question.>
+? How can you make a sentence into a question? | by lifting your eyebrows | by closing both your eyes | by speaking louder || <If you lift your eyebrows, a sentence can become a question.>
 S British and American Sign Language are the same. | No || De to kan ikke forstå alt den andre sier.
 O deaf | døv | død | stille || <Deaf> betyr døv. <Dead> betyr død. Se på bokstavene!
 O babble | bable | boble | brøle || Babyer sier «ba-ba-ba». På norsk sier vi også bable.
@@ -2060,7 +2060,7 @@ ferdighet({
 
 /* ---------- Engelsk i hverdagen ---------- */
 const SKILT = R(`
-Game over. Try again?|Spillet er slutt. Vil du prøve en gang til?|Spillet starter på nytt om litt.|Du har vunnet! Vil du ha en premie?|i et spill
+Game over. Try again?|Spillet er slutt. Vil du prøve en gang til?|Spillet starter på nytt om litt.|Du har vunnet! Vil du hente premien din nå?|i et spill
 Exit|utgang|inngang|billetter|på en vegg
 Push|dytt|dra|ikke åpne|på en dør
 Pull|dra|dytt|lukk|på en dør
@@ -2068,21 +2068,21 @@ Closed|stengt|åpent|for kaldt|på en butikkdør
 Low battery|Det er lite strøm igjen.|Batteriet er for gammelt.|Batteriet er fullt.|på en skjerm
 Sale! 50% off|Halv pris på varene.|Alt koster 50 kroner.|Butikken er stengt halve dagen.|i et vindu
 No entry|ingen adgang|ingen utgang|gratis inngang|på et skilt
-Loading …|Siden eller spillet lastes inn.|Du har tapt.|Lyden er av.|på en skjerm
-Out of order|i ustand, virker ikke|ute av butikken|bestill her|på en automat
+Loading …|Noe blir lastet inn.|Du har tapt spillet.|Lyden er av.|på en skjerm
+Out of order|virker ikke|ute av butikken|bestill her|på en automat
 New message|ny melding|nytt passord|ny meny|på en skjerm
 Wet floor|vått gulv|hvit dør|varmt gulv|på et skilt
 Sold out|utsolgt|på salg|solgt ute|på en plakat
-Save changes?|Vil du lagre endringene?|Vil du bytte penger?|Vil du slette alt?|på en skjerm
+Save changes?|Vil du lagre endringene?|Vil du bytte penger?|Vil du slette alt du har skrevet?|på en skjerm
 Keep off the grass|Ikke gå på gresset.|Klipp gresset.|Ta vare på glasset.|på et skilt
 Press any key to continue|Trykk på en tast for å fortsette.|Finn nøkkelen for å komme videre.|Pressen kommer snart.|på en skjerm
 Mind your head|Pass på hodet.|Bruk hodet.|Ta av deg hatten.|over en lav dør
-Do not feed the animals|Ikke gi mat til dyrene.|Dyrene er mette.|Husk å mate dyrene.|i en dyrepark
+Do not feed the animals|Ikke gi mat til dyrene.|Dyrene er mette.|Husk å mate dyrene hver dag.|i en dyrepark
 Handle with care|Behandle forsiktig.|Hold i håndtaket.|Ta den med deg.|på en pakke
 Password must have at least 8 characters|Passordet må ha minst åtte tegn.|Passordet må ha åtte personer.|Passordet kan ha høyst åtte tegn.|på en skjerm
 Best before 12 March|best før 12. mars|best etter 12. mars|laget 12. mars|på en matvare
 Keep out of reach of children|Oppbevares utilgjengelig for barn.|Bare for barn.|Ha den nær barna.|på en flaske
-No service today due to bad weather|Ingen avganger i dag på grunn av dårlig vær.|Ingen betjening på grunn av sykdom.|Været er for varmt i dag.|på en ferge
+No service today due to bad weather|Ingen avganger på grunn av dårlig vær.|Ingen betjening på grunn av sykdom.|Været er for varmt i dag.|på en ferge
 Please queue here|Still deg i kø her.|Snakk her.|Betal her.|i en butikk
 Your account will be deleted if you do not log in within 30 days|Kontoen blir slettet hvis du ikke logger inn innen 30 dager.|Kontoen blir slettet om 30 minutter.|Du kan ikke logge inn på 30 dager.|i en e-post
 Free admission for children under 12|Gratis inngang for barn under 12 år.|Barn under 12 år kommer ikke inn.|Alle over 12 kommer gratis inn.|på en plakat
@@ -2090,12 +2090,12 @@ Free admission for children under 12|Gratis inngang for barn under 12 år.|Barn 
 const STRAT5 = R(`
 Du leser en melding fra et spill og forstår alt bortsett fra ett ord.|Se på resten av setningen og gjett.|Slå av spillet.|Trykk på en tilfeldig knapp.|Ofte forklarer resten av setningen det ene ordet.
 Du snakker med en turist og husker ikke ordet for «paraply».|Forklar: <the thing you use when it rains>.|Slutt å snakke.|Si ordet høyere på norsk.|Når du mangler et ord, kan du forklare det med andre ord.
-Du vil lære flere engelske ord av musikk. Hva er lurt?|Les teksten til sanger du liker, og finn tre nye ord.|Hør på den så lavt som mulig.|Hør bare på sanger uten tekst.|Når du ser og hører ordene samtidig, husker du dem bedre.
+Du vil lære flere engelske ord av musikk. Hva er lurt?|Les teksten mens du hører på.|Hør på den så lavt som mulig.|Hør bare på sanger uten tekst.|Når du ser og hører ordene samtidig, husker du dem bedre.
 Noen snakker veldig fort på engelsk.|Si: <Could you speak a bit more slowly, please?>|Late som om du forstår alt.|Gå din vei.|Det er høflig og helt vanlig å be om at noen snakker saktere.
 Du skal huske ti nye gloser til fredag. Hva virker best?|Øve litt hver dag.|Øve en time rett før prøven.|Skrive dem én gang.|Litt øving mange ganger gjør at ordene sitter lenger.
-Du er redd for å si noe feil på engelsk.|Prøv likevel. Folk forstår deg selv om du gjør feil.|Vent til du kan alt.|Snakk bare med deg selv.|Alle som lærer et språk, gjør feil. Det er slik man blir bedre.
-Du ser en engelsk film med norsk tekst. Hvordan kan du lære mer?|Bytt til engelsk tekst en stund.|Slå av lyden.|Se bare på bildene.|Da ser du ordene du hører.
-Du har skrevet en engelsk tekst. Hva gjør du før du leverer?|Leser gjennom og ser etter feil du pleier å gjøre.|Leverer med en gang.|Skriver den om til norsk.|De fleste finner flere feil når de leser en gang til, sakte.
+Du er redd for å si noe feil på engelsk.|Prøv likevel.|Vent til du kan alt.|Snakk bare med deg selv.|Alle som lærer et språk, gjør feil. Det er slik man blir bedre.
+Du ser en engelsk film med norsk tekst. Hvordan kan du lære mer?|Bytt til engelsk tekst.|Slå av lyden.|Se bare på bildene i filmen.|Da ser du ordene du hører.
+Du har skrevet en engelsk tekst. Hva gjør du før du leverer?|Leser gjennom og retter feil.|Leverer med en gang.|Skriver hele teksten om til norsk.|De fleste finner flere feil når de leser en gang til, sakte.
 En bruksanvisning finnes bare på engelsk.|Se på bildene og finn ordene du kjenner først.|Kast bruksanvisningen.|Gjett alt uten å lese.|Bilder og kjente ord gir deg det meste. Resten kan du slå opp.
 `);
 const LAANEORD = R(`fair play|ærlig spill\nweekend|helg\nbabysitter|barnevakt\ncomeback|å komme tilbake\noffline|uten nett\nupdate|oppdatering\nplayer|spiller\nlevel|nivå\nscore|poengsum\nskills|ferdigheter\nbackup|sikkerhetskopi\ndownload|laste ned\nstream|strømme\nlive|direkte\nfake|falsk\nhighscore|rekord\nsupport|hjelp, støtte\ndeadline|frist`);

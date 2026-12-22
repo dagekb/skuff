@@ -96,7 +96,8 @@ TYPER.tall = {
     const tegn = () => { felt.forEach((f, i) => { f.textContent = v[i].replace("-", "−") || ""; f.classList.toggle("aktiv", i === a); }); api.endret(); };
     const inn = k => { if (k === "⌫") { if (!v[a] && a) a--; else v[a] = v[a].slice(0, -1); } else if (k === "-") v[a] = v[a].startsWith("-") ? v[a].slice(1) : "-" + v[a]; else if (k === ",") { if (!v[a].includes(",")) v[a] = (v[a] || "0") + ","; } else if (v[a].length < 12) v[a] += k; tegn(); };
     const stor = !br && (o.trinn === undefined || o.trinn >= 5 || !Number.isInteger(o.svar) || o.svar < 0 || o.komma);
-    const minus = o.minus || o.trinn === undefined || o.trinn >= 7 || verdi0(o.svar) < 0, pm = ["-", "±"];
+    // ±-tasten skal ikke røpe at svaret er negativt: den vises også når oppgaven bare handler om noe som kan bli negativt
+    const minus = o.minus || o.trinn === undefined || o.trinn >= 6 || verdi0(o.svar) < 0 || /negativ|under null|minusgrad|temperatur|°|(^|[\s(«=,$*])[−-]\d/.test(o.sp || ""), pm = ["-", "±"];
     if (stor && minus) tastatur(el, ["1", "2", "3", "⌫", "4", "5", "6", pm, "7", "8", "9", ",", "0"], inn, "tallt fire");
     else tastatur(el, ["1", "2", "3", "4", "5", "6", "7", "8", "9", ...(stor ? [","] : minus ? [pm] : []), "0", "⌫"], inn, "tallt" + (stor || minus ? "" : " liten"));
     tegn();
