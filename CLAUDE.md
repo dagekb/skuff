@@ -441,7 +441,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Fremgang i localStorage `skuff-stjernereisen-v1`: `p[id]` = { s stjerner, r riktige, f feil, m meteor, h «nivå,boks,sist,neste» }.
   Repetisjon med økende mellomrom velger oppgavene i «Dagens reise». Planetmester (10 oppgaver, 8 riktige) åpner neste planet, og
   plasseringsprøven finner startplaneten. Mynter fra `SKATT` med kilden `stjernereisen`, høyst 40 per dag for enkeltsvar.
-- Tekster til de yngste leses høyt. Står svaret i spørsmålet når det leses, brukes `les`. Håndskrift kommer fra Skrivebokas `HAND`.
+- Tekster til de yngste leses høyt. Står svaret i spørsmålet når det leses, brukes `les`. Håndskrift kommer fra Skrivebokas `HAND`
+  (`haandfelt()` i `typer.js`). Fikk barnet vist bokstaven underveis, teller ikke svaret som riktig på første forsøk (`hjelp`).
+- Egne tegninger oppå en graf må bruke `F.grafmaal()`, så de treffer rutenettet. Uttrykk med `form: "faktorisert"/"enkel"/"utvidet"` må være
+  helt ferdige for å godtas (`formOk()` i `typer.js`).
 - Alle tekster er egne. Eldre sitater bare når de er falt i det fri og ordlyden er sikker.
 
 ## Tegnebrettet (skuff.no/tegnebrettet/)
@@ -466,6 +469,23 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Safari på iPad har lite lerretminne: hold arket på høyst 2360 x 1640, og ikke øk antall lag (`maksLag()`) uten å prøve på en iPad.
   `ctx.filter` og `OffscreenCanvas` brukes ikke.
 
+## Skriveboka (skuff.no/skriveboka/)
+- Barnet skriver for hånd med finger eller Apple Pencil, og siden leser det (eieren ba om det 22. desember 2026). Kapitlene går fra
+  bokstaver og korte ord til setninger, tall og klokka. I tillegg finnes Skriv selv (brev, lister, historie) og en tavle.
+- `js/handskrift.js` (`HAND`) er selvstendig og brukes også av Stjernereisen: ikke endre `TEGN`, `vis`, `spor`, `felt` eller `les`.
+  `HAND.TEGN` er malene (streker, rekkefølge). Endres de, må gjenkjenningen måles på nytt. Den er målt på forvrengte og
+  egne varianter og på voksen håndskrift, ikke på barneskrift. Sammenhengende skrift kan ikke leses.
+- Klassiske skript i denne rekkefølgen: `handskrift.js`, `bilder.js`, `ord.js` (kapitler, ord og setninger), `figur.js` (Krusedull og
+  klistremerker), `tilstand.js` (lagring), `tale.js`, `tastatur.js`, `ovelser.js` (`OVELSER`, én funksjon per type), `bok.js` (kart, økter,
+  voksensiden), `skriv.js` (tavle og Skriv selv, starter siden). `/barn/synk.js` lastes sist. Øk `?v=` ved endringer, også i
+  `stjernereisen/index.html` når `handskrift.js` endres.
+- Arkene i `KAPITLER` har faste id-er: endres de, mistes stjernene.
+- Lagring i localStorage: `skuff-skrivebok-v1` (fremgang og valg, synkes), `skuff-skrivebok-mine-v1` (navn, egne ord og øvingen på dem) og
+  `skuff-skrivebok-verk-v1` (tekstene fra Skriv selv). De to siste skal aldri synkes, for siden lover at navn og egne ord bare
+  ligger på enheten. Valg som er tall (`vinkel`, `fart`), lagres som tekst fordi synken velger det høyeste tallet.
+- Mynter fra `SKATT` med kilden `Skriveboka`: 2 per ny stjerne, 15 per kapittel, 1 per dag for øving og 3 per dag for Skriv selv.
+- Feil er ufarlig: vis bokstaven og la barnet prøve igjen. Uten norsk stemme byttes diktat ut med bilder.
+
 ## Gitarboka (skuff.no/gitarboka/)
 - Gitarkurs for barn og voksne nybegynnere (eieren ba om det 22. desember 2026): 11 kapitler, 98 leksjoner, 31 sanger og åtte verktøy.
   Hver leksjon har animerte forklaringssteg og én eller flere øvelser. Alt kan fullføres på skjermen; mikrofonen er et valg.
@@ -487,6 +507,27 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Mynter (`SKATT`, kilde `gitar`): 5 per ny leksjon, 1 per stjerne, 2 per ny sang, 15 per medalje, 50 for diplomet og 3 for en dag med
   minst fem minutter øving. Hver gis bare én gang.
 - Lenker til `/barn/`. Lenken til forsiden av skuff.no står bare under «For voksne» (bak et regnestykke).
+
+## Fløyteboka (skuff.no/floyteboka/)
+- Kurs i sopranblokkfløyte for barn (eieren ba om det 22. desember 2026): 11 kapitler, 103 leksjoner, 46 sanger og 33 egne øvelser.
+  Hver leksjon har animerte steg med opplesing, så øving, så stjerner. Alt kan fullføres uten fløyte og mikrofon («Jeg klarte det»).
+- Tonehøyde: overalt i koden brukes NOTERT tone (C4 = lav C, B4 = første H, D6 = høyest). Fløyta klinger en oktav høyere, og bare `KLANG`
+  i `js/hjelp.js` regner om mot `LYD` og mikrofonen.
+- Klassiske skript i denne rekkefølgen: `grep.js` (`GREP`: grep som ti tegn, tommel, 1–5, 6a, 6b, 7a, 7b med 1/0/h, barokk først og tysk
+  etter; kildene står øverst), `sanger.js` (`SANG`), `tegning.js` (`TEGN`: fløyte, hender, figurer, klistremerker), `hjelp.js`, `scener.js`
+  (`SCENE.vis`, animasjonene), `bok.js` (`BOK`, leksjonene), `ovelse.js` (`OVING`: spill med, lytt, skjermfløyte), `spill.js` (`SPILL`:
+  pust, rytme, hermegåsa, notekort m.m.) og `app.js`. Adresser: `#l/<leksjon>`, `#s/<sang>`, `#v/<verktøy>`.
+- Leksjonene har fast `id`: endres den, mistes stjernene. En leksjon skal bare bruke toner som er lært til og med den (`BOK.laert(i)`).
+  Sangtekster er egne eller falt i det fri, og opphavet står i `o`.
+- Grepene er sjekket mot Yamaha og Woodwind Fingering Guide. Endres et grep, må det sjekkes mot en grepstabell for begge systemer.
+- Grepene under notene settes inn i SVG-en fra `NOTER` etterpå (`noteark` i `ovelse.js`). Endres tab-linjene i `/musikk/noter.js`, må den
+  følge med. Tonefargene er `GREP.farge()`, men `GREP.noteFarge()` på notepapir, ellers blir gult og mørkeblått borte.
+- Lytting: tonenavnet teller, men i kapitlet med høye toner kreves riktig oktav. Lyd lagres eller sendes aldri, og siden leser ikke høyt
+  mens den lytter.
+- Lagring i localStorage `skuff-floytebok-v1`: `p[id]` stjerner, `medalje`, `premier`, `ovd[dato][enhet]` sekunder øvd, `best`, `vis`,
+  `system` (barokk/tysk). Fremgang er tall som bare øker, og nullstilling setter `nullstilt`. Mynter med kilden `floyte`: 5 per ny
+  leksjon, 1 per ny stjerne, 10 per medalje, 3 for ti minutter øving på en dag og 1 per spill og dag.
+- Øk `?v=` i `index.html` ved endringer i `css/` eller `js/`.
 
 ## Pianoboka (skuff.no/pianoboka/)
 - Interaktiv pianobok for små barn, laget som en side i Claude og lagt ut her 21. desember 2026 etter ønske fra eieren.
