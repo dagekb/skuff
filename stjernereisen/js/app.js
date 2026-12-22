@@ -195,7 +195,7 @@ function startOkt(v) {
   const api_endre = () => { const b = fot.querySelector(".hoved"); if (b && ctrl) b.disabled = !ctrl.klar(); };
   function melding(t, hint) { const e = felt.querySelector(".etter"); e.innerHTML = `<div class="hint feil">${T(t)}${hint ? `<br><small>💡 ${T(hint)}</small>` : ""}</div>`; if (lesNaa(naa.f)) SI(t); e.scrollIntoView({ block: "nearest", behavior: roBevegelse() ? "auto" : "smooth" }); }
   function dom(ok, r) {
-    laast = true; TI(); const o = naa.o, forste = ok && forsok === 0; if (ctrl.laas) ctrl.laas(ok); nr++; if (forste) rett++;
+    laast = true; TI(); const o = naa.o, forste = ok && forsok === 0 && !(r && r.hjelp); if (ctrl.laas) ctrl.laas(ok); nr++; if (forste) rett++;
     noter(naa.f, forste); if (v.svart) v.svart(naa, forste); lagre(); if (forste && !v.prove) mynterFor();
     strek.style.width = (v.antall ? nr / v.antall * 100 : Math.min(92, nr * 7)) + "%"; const e = felt.querySelector(".etter"), fri = TYPER[o.type].fri;
     if (ok) { PLING.riktig(); gnist(felt.querySelector(".svar")); e.innerHTML = fri ? `<div class="kort eks"><b>Teksten er lagret under «Tekstene».</b><p>Slik kan den også skrives:</p><p class="sitat">${T(o.eksempel)}</p></div>` : ""; }

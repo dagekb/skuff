@@ -87,6 +87,17 @@ TYPER.tall = {
 /* ---------- Skriv et ord eller en setning ----------  svar: tekst eller liste; noye: store bokstaver og tegn teller; start: tekst som skal rettes */
 const harHand = () => !!(window.HAND && HAND.felt && HAND.spor);
 const HAANDORD = /^[a-zæøå]{1,9}$/i;
+// Skriverutene fra Skriveboka, én per bokstav. Hver bokstav sjekkes når den er skrevet, og en bokstav som ikke ble riktig, kan skrives på nytt.
+// Vises riktig bokstav (etter to feil i samme rute), teller ikke svaret som riktig på første forsøk (hjelp).
+function haandfelt(el, ord, hemmelig, api) {
+  let r = null, sendt = false;
+  const h = HAND.felt(el, { ord, hemmelig, storliten: hemmelig ? "likt" : "skill", ved: (t, x) => { r = x; api.endret(); }, ferdig: x => { r = x; api.endret(); if (x.riktig && !sendt) { sendt = true; setTimeout(() => el.isConnected && api.svar(), 350); } } });
+  return {
+    klar: () => !!r && r.perTegn.some(x => x.lest), tast(k) { if (/^[a-zæøå0-9]$/i.test(k)) h.skriv(k); else if (k === "Backspace") h.slett(); },
+    sjekk() { if (h.ruter.some(q => q.streker.length && !q.status)) h.sjekk(); r = h.resultat(); const hjelp = r.perTegn.some(x => x.forsok > 2); if (r.riktig) return { ok: true, hjelp, gitt: ord }; const feil = r.perTegn.filter(x => x.lest && !x.riktig).length; return { ok: false, nesten: true, gitt: r.tekst, melding: feil ? "Én av bokstavene er ikke riktig ennå. Skriv den en gang til." : "Skriv én bokstav i hver rute." }; },
+    laas() { h.slutt(); }
+  };
+}
 TYPER.tekst = {
   gyldig: o => { const f = [], l = [].concat(o.svar); if (!l.length || !l.every(x => typeof x === "string" && x.trim())) f.push("svar mangler"); if (o.start && l.some(x => ordne(x, o.noye) === ordne(o.start, o.noye))) f.push("teksten er riktig fra før: " + o.start); return f; },
   fasit: o => T([].concat(o.svar)[0]),
@@ -95,7 +106,7 @@ TYPER.tekst = {
     const kan = harHand() && !o.start && !o.noye && o.haand !== false && HAANDORD.test(l[0]);
     function tegn() {
       boks.innerHTML = ""; hf = null; inp = null;
-      if (modus === "haand") { const d = E("div", "haandboks"); boks.append(d); lest = ""; hf = HAND.felt(d, { ord: l[0], ruter: true, les: true, ved: r => { lest = r && r.tekst !== undefined ? r.tekst : typeof r === "string" ? r : ""; api.endret(); }, ferdig: r => { lest = r && r.tekst !== undefined ? r.tekst : typeof r === "string" ? r : lest; api.endret(); } }); }
+      if (modus === "haand") { const d = E("div", "haandboks"); boks.append(d); lest = ""; hf = haandfelt(d, l[0], true, api); }
       else { inp = E(o.start || l[0].length > 40 ? "textarea" : "input", "skrivefelt"); Object.assign(inp, { value: o.start || "", spellcheck: false, autocomplete: "off" }); for (const [k, v] of [["autocapitalize", "none"], ["autocorrect", "off"], ["aria-label", "Svaret ditt"], ["lang", "nb"], ["enterkeyhint", "done"]]) inp.setAttribute(k, v); if (inp.tagName === "TEXTAREA") inp.rows = 2; else inp.placeholder = o.plass || "Skriv her"; inp.oninput = api.endret; inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); api.sjekk(); } }; boks.append(inp); if (matchMedia("(pointer:fine)").matches) inp.focus({ preventScroll: true }); }
       if (kan) { const b = E("button", "bytt", modus === "haand" ? "⌨️ Bruk tastaturet" : "✍️ Skriv for hånd"); b.onclick = () => { modus = modus === "haand" ? "tast" : "haand"; tegn(); api.endret(); }; boks.append(b); }
       if (!inp || o.tegn === undefined) return;
@@ -104,15 +115,17 @@ TYPER.tekst = {
     tegn();
     const naa = () => inp ? inp.value : lest;
     return {
-      klar: () => naa().trim() !== "" && !(o.start && naa() === o.start),
+      klar: () => hf ? hf.klar() : naa().trim() !== "" && !(o.start && naa() === o.start),
+      tast(k) { if (hf) hf.tast(k); },
       sjekk() {
+        if (hf) return hf.sjekk();
         const g = ordne(naa(), o.noye), ok = l.some(x => ordne(x, o.noye) === g); if (ok) return { ok, gitt: g };
         const s = l.map(x => ordne(x, o.noye)).sort((a, b) => avstand(a, g) - avstand(b, g))[0]; let m;
         if (o.noye && ordne(s) === ordne(g)) m = s.toLowerCase() === g.toLowerCase() ? "Nesten! Se på store og små bokstaver." : "Ordene er riktige. Se på tegnene.";
         else if (avstand(s, g) === 1 && s.length > 2) m = g.length < s.length ? "Nesten! Det mangler en bokstav eller et tegn." : g.length > s.length ? "Nesten! Det er en bokstav eller et tegn for mye." : "Nesten! Én bokstav er feil.";
         return { ok: false, gitt: g, melding: m };
       },
-      laas(ok) { if (inp) { inp.disabled = true; inp.classList.add(ok ? "riktig" : "feil"); } else if (hf && hf.laas) hf.laas(); el.querySelectorAll(".bytt,.taster").forEach(b => b.hidden = true); }
+      laas(ok) { if (inp) { inp.disabled = true; inp.classList.add(ok ? "riktig" : "feil"); } else if (hf) hf.laas(); el.querySelectorAll(".bytt,.taster").forEach(b => b.hidden = true); }
     };
   }
 };
@@ -124,13 +137,9 @@ TYPER.haand = {
   fasit: o => T(o.ord),
   bygg(el, o, api) {
     if (!harHand()) { const c = TYPER.bygg.bygg(el, { svar: [...o.ord], ekstra: stokk([..."aeosltrnm"].filter(x => !o.ord.includes(x))).slice(0, 2) }, api); return c; }
-    const d = E("div", "haandboks"); el.append(d); let r = null;
-    const h = o.spor ? HAND.spor(d, o.ord, { ferdig: x => { r = { riktig: true, ...x }; r.riktig = true; api.endret(); api.svar(); } })
-      : HAND.felt(d, { ord: o.ord, ruter: true, les: true, ved: x => { r = x; api.endret(); }, ferdig: x => { r = x; api.endret(); } });
-    return {
-      klar: () => !!r && (o.spor || r.fullt !== false), sjekk: () => o.spor ? { ok: true } : { ok: !!(r && (r.riktig || r.tekst === o.ord)), gitt: r && r.tekst, melding: r && r.melding || (r && r.tekst ? `Jeg leser «${r.tekst}».` : undefined) },
-      laas() { if (h && h.laas) h.laas(); }, feil() { if (h && h.igjen) h.igjen(); }
-    };
+    const d = E("div", "haandboks"); el.append(d); if (!o.spor) return haandfelt(d, o.ord, !!o.lyd, api);
+    let ferdig = false; const h = HAND.spor(d, o.ord, { ferdig: () => { ferdig = true; api.endret(); setTimeout(() => d.isConnected && api.svar(), 350); } });
+    return { klar: () => ferdig, sjekk: () => ({ ok: true }), laas() { h.stopp(); } };
   }
 };
 
