@@ -1,0 +1,304 @@
+/* ============================================================
+   Stjernereisen: kjernen
+
+   Register over ferdigheter, tilfeldige tall, tekst og formler.
+   Alt her virker også i Node, så test.js kan prøve alle oppgavene.
+
+   Hver fagfil (fag/*.js) kaller ferdighet({...}). Se OPPSKRIFT.md.
+   ============================================================ */
+const FAG = {
+  lesing:   { id: "lesing",   navn: "Lesing",   farge: "#ff7a59", lys: "#ffe1d8", ikon: "📖" },
+  skriving: { id: "skriving", navn: "Skriving", farge: "#1fb5a8", lys: "#d3f3ef", ikon: "✏️" },
+  matte:    { id: "matte",    navn: "Matte",    farge: "#6b5cff", lys: "#e4e0ff", ikon: "🔢" }
+};
+const FAGLISTE = ["lesing", "skriving", "matte"];
+
+// Ett trinn på skolen er én planet. Fargene brukes til å tegne planeten, [hav, land, sky/ring].
+const TRINN = [
+  { navn: "Førskole",  planet: "Månen Mimre",  f: ["#f3e9c9", "#d9c89a", "#fff7de"], form: "krater" },
+  { navn: "1. trinn",  planet: "Bokstavia",    f: ["#ffb347", "#ff7f50", "#fff0c9"], form: "flekk" },
+  { navn: "2. trinn",  planet: "Grønnlyng",    f: ["#7ed957", "#2f9e44", "#e3ffd6"], form: "flekk" },
+  { navn: "3. trinn",  planet: "Vannverden",   f: ["#5ab0ff", "#1c6fd1", "#dff0ff"], form: "bolge" },
+  { navn: "4. trinn",  planet: "Rosenkule",    f: ["#ff9ec7", "#d6488c", "#ffe6f1"], form: "stripe" },
+  { navn: "5. trinn",  planet: "Ringeria",     f: ["#ffd23f", "#e08a00", "#ff7a59"], form: "ring" },
+  { navn: "6. trinn",  planet: "Isfjell",      f: ["#c9f2ff", "#6cc6e8", "#ffffff"], form: "krater" },
+  { navn: "7. trinn",  planet: "Glødstein",    f: ["#ff6b4a", "#a61e2b", "#ffd23f"], form: "sprekk" },
+  { navn: "8. trinn",  planet: "Lillavind",    f: ["#b18cff", "#6b3fd4", "#efe5ff"], form: "stripe" },
+  { navn: "9. trinn",  planet: "Smaragd",      f: ["#2ed3a5", "#087f6b", "#c9ffef"], form: "ring" },
+  { navn: "10. trinn", planet: "Kobberkrona",  f: ["#e39a5c", "#8a4b1f", "#ffe3c2"], form: "krater" },
+  { navn: "VG1",       planet: "Tvillingsol",  f: ["#ffe066", "#ff922b", "#fff9db"], form: "sprekk" },
+  { navn: "VG2",       planet: "Midnattsblå",  f: ["#4c5fd7", "#1b2470", "#9fb0ff"], form: "ring" },
+  { navn: "VG3",       planet: "Verdens ende", f: ["#22223b", "#ff4fa3", "#7df9ff"], form: "bolge" }
+];
+
+const FERDIGHETER = [], FERD = {};
+/* { id, fag, trinn (0–13), kap, navn, ikon, om, forklar: [steg] eller () => [steg], oppgave(n, r), rask } */
+function ferdighet(f) {
+  if (FERD[f.id]) throw new Error("Samme id to ganger: " + f.id);
+  f.nr = FERDIGHETER.length;
+  FERDIGHETER.push(f); FERD[f.id] = f;
+}
+const omraade = (fag, trinn) => FERDIGHETER.filter(f => f.fag === fag && f.trinn === trinn);
+function kapitler(fag, trinn) {
+  const ut = [];
+  omraade(fag, trinn).forEach(f => { let k = ut.find(x => x.navn === f.kap); if (!k) ut.push(k = { navn: f.kap, l: [] }); k.l.push(f); });
+  return ut;
+}
+
+/* ---------- Tilfeldighet ---------- */
+// Samme frø gir samme oppgave, så en feil kan gjenskapes: r = tilfeldig(123)
+function tilfeldig(fro) {
+  let a = (fro === undefined ? Math.floor(Math.random() * 4294967296) : fro) >>> 0;
+  const neste = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const r = {
+    tall: neste,
+    hel: (lav, hoy) => lav + Math.floor(neste() * (hoy - lav + 1)),                    // helt tall, begge ender med
+    ikke0: (lav, hoy) => { let x; do x = r.hel(lav, hoy); while (x === 0); return x; },
+    des: (lav, hoy, d = 1) => Math.round((lav + neste() * (hoy - lav)) * 10 ** d) / 10 ** d,
+    av: l => l[Math.floor(neste() * l.length)],
+    sjanse: p => neste() < p,
+    bland: l => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(neste() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; },
+    trekk: (l, n) => r.bland(l).slice(0, n),                                            // n forskjellige fra listen
+    // Riktig svar pluss n-1 troverdige feil. «feil» er typiske feilsvar (brukes først), resten lages i nærheten.
+    valgTall: (svar, n = 4, feil = [], { min = -Infinity, steg = 1, vis = x => tall(x) } = {}) => {
+      const ut = [svar], rund = x => Math.round(x * 1e6) / 1e6;
+      for (const x of feil) if (ut.length < n && isFinite(x) && x >= min && !ut.includes(rund(x)) && !ut.some(y => vis(y) === vis(x))) ut.push(rund(x));
+      for (let k = 1, v = 0; ut.length < n && v < 400; v++) { const x = rund(svar + (neste() < .5 ? -1 : 1) * steg * r.hel(1, 2 + k)); if (x >= min && !ut.some(y => vis(y) === vis(x))) ut.push(x); if (v % 8 === 7) k++; }
+      return r.bland(ut).map(vis);
+    }
+  };
+  return r;
+}
+
+/* ---------- Tall på norsk ---------- */
+// 12345.5 -> «12 345,5». Avrundes til høyst seks desimaler (eller d).
+function tall(x, d) {
+  if (typeof x !== "number") return String(x);
+  let s = d === undefined ? String(Math.round(x * 1e6) / 1e6) : x.toFixed(d);
+  if (/e/.test(s)) s = x.toFixed(6).replace(/0+$/, "");
+  let [h, des] = s.replace("-", "").split(".");
+  if (h.length > 4) h = h.replace(/\B(?=(\d{3})+$)/g, "\u00a0");
+  return (x < 0 && /[1-9]/.test(s) ? "−" : "") + h + (des ? "," + des : "");
+}
+// «1 234,5», «−3», «1/2», «2 1/3» -> tall (NaN hvis det ikke går)
+function lesTall(s) {
+  s = String(s).trim().replace(/[−–]/g, "-").replace(/\u00a0/g, " ").replace(",", ".");
+  let m;
+  if ((m = /^(-?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/.exec(s))) { const v = (+(m[2] || 0)) + m[3] / m[4]; return m[1] ? -v : v; }
+  s = s.replace(/\s+(?=\d{3}(\D|$))/g, "");
+  return /^-?(\d+\.?\d*|\.\d+)$/.test(s) ? +s : NaN;
+}
+const sfd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+const mfm = (a, b) => Math.abs(a * b) / sfd(a, b);
+const forkort = (t, n) => { const g = sfd(t, n) || 1; if (n < 0) { t = -t; n = -n; } return [t / g, n / g]; };
+const TALLORD = ["null", "en", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti", "elleve", "tolv", "tretten", "fjorten", "femten", "seksten", "sytten", "atten", "nitten"];
+function tallord(n) {
+  const T = ["", "", "tjue", "tretti", "førti", "femti", "seksti", "sytti", "åtti", "nitti"];
+  if (n < 0) return "minus " + tallord(-n);
+  if (n < 20) return TALLORD[n];
+  if (n < 100) return T[Math.floor(n / 10)] + (n % 10 ? TALLORD[n % 10] : "");
+  if (n < 1000) return (n < 200 ? "ett" : TALLORD[Math.floor(n / 100)]) + " hundre" + (n % 100 ? " og " + tallord(n % 100) : "");
+  if (n < 1e6) { const t = Math.floor(n / 1000), k = n % 1000; return (t === 1 ? "ett" : tallord(t)) + " tusen" + (k ? (k < 100 ? " og " : " ") + tallord(k) : ""); }
+  return tall(n);
+}
+
+/* ---------- Tekst: T("**fet** {rod:ord} $\\frac{1}{2}$") -> HTML ---------- */
+const escT = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const FARGER = { rod: "var(--rod)", bla: "var(--bla)", gronn: "var(--gronn)", oransje: "var(--oransje)", lilla: "var(--lilla)", rosa: "var(--rosa)", graa: "var(--svak)" };
+function T(s) {
+  if (s === undefined || s === null) return "";
+  return String(s).split(/(\$[^$]+\$)/).map(d => {
+    if (/^\$[^$]+\$$/.test(d)) return MT(d.slice(1, -1));
+    return escT(d).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
+      .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`).replace(/\n/g, "<br>");
+  }).join("");
+}
+// Teksten slik den skal leses høyt
+function tale(s) {
+  return String(s == null ? "" : s).replace(/\$([^$]+)\$/g, (m, t) => " " + taleFormel(t) + " ").replace(/\{[a-z]+:([^{}]*)\}/g, "$1").replace(/\*+/g, "")
+    .replace(/<[^>]*>/g, " ").replace(/_{2,}/g, " tom plass ").replace(/−/g, " minus ").replace(/(\d)\s*·\s*(\d)/g, "$1 ganger $2").replace(/(\d)\s*\+\s*(\d)/g, "$1 pluss $2")
+    .replace(/(\d) : (\d)/g, "$1 delt på $2").replace(/=/g, " er lik ").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").replace(/\s+/g, " ").trim();
+}
+
+/* ---------- Formler: MT("\\frac{x^2}{3}") -> MathML ----------
+   En liten del av TeX: \frac \sqrt[n]{} ^ _ \cdot \times \pm \leq \geq \neq \approx \infty greske bokstaver \int \sum \lim \to
+   \vec \overline \left( \right) \binom{n}{k} \text{…} \farge{rod}{…} \vek{a\\b} \cases{a & b\\c & d} \Rightarrow \Leftrightarrow
+   \in \notin \cup \cap \subset \emptyset \mathbb{R} \sin \cos \tan \ln \log \lg \quad \, \% ° og ' for derivert. */
+const TEGN = { cdot: "·", times: "×", div: ":", pm: "±", mp: "∓", leq: "≤", le: "≤", geq: "≥", ge: "≥", neq: "≠", ne: "≠", approx: "≈", infty: "∞", to: "→", rightarrow: "→", Rightarrow: "⇒", Leftrightarrow: "⇔",
+  leftarrow: "←", in: "∈", notin: "∉", cup: "∪", cap: "∩", subset: "⊂", emptyset: "∅", angle: "∠", perp: "⊥", parallel: "∥", ldots: "…", dots: "…", sim: "∼", prime: "′", lt: "<", gt: ">", land: "∧", lor: "∨", circ: "∘", mid: "|" };
+const GRESK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", theta: "θ", lambda: "λ", mu: "μ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", phi: "φ", varphi: "φ", omega: "ω", Delta: "Δ", Sigma: "Σ", Omega: "Ω", Phi: "Φ" };
+const FUNK = ["sin", "cos", "tan", "ln", "log", "lg", "lim", "max", "min", "exp", "sfd", "mfm", "arcsin", "arccos", "arctan"];
+function texTokens(s) {
+  const ut = []; let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (c === "\\") {
+      const m = /^\\([a-zA-Z]+|.)/.exec(s.slice(i)); i += m[0].length;
+      ut.push(m[1] === "\\" ? { t: "linje" } : { t: "k", v: m[1] });
+      if ((m[1] === "text" || m[1] === "mathbb" || m[1] === "farge") && s[i] === "{") { let j = i + 1, d = 1; while (j < s.length && d) { if (s[j] === "{") d++; if (s[j] === "}") d--; j++; } ut[ut.length - 1].arg = s.slice(i + 1, j - 1); i = j; }
+    } else if (/\s/.test(c)) i++;
+    else if (/[0-9]/.test(c)) { const m = /^\d+(?:[  ]\d{3})*(?:[,.]\d+)?/.exec(s.slice(i)); ut.push({ t: "n", v: m[0] }); i += m[0].length; }
+    else if ("{}^_&[]".includes(c)) { ut.push({ t: c }); i++; }
+    else { const cp = String.fromCodePoint(s.codePointAt(i)); ut.push({ t: /[a-zA-ZæøåÆØÅ]/.test(cp) ? "i" : "o", v: cp }); i += cp.length; }
+  }
+  return ut;
+}
+function texTre(s) {
+  const tk = texTokens(s); let p = 0;
+  function gruppe(slutt) {   // til }, ], & eller slutt
+    const l = [];
+    while (p < tk.length && !slutt.includes(tk[p].t)) l.push(ledd());
+    return { t: "rad", l };
+  }
+  function arg() { if (tk[p] && tk[p].t === "{") { p++; const g = gruppe(["}"]); p++; return g; } return p < tk.length ? atom() : { t: "rad", l: [] }; }
+  function tabell() { p++; const r = [[]]; while (p < tk.length && tk[p].t !== "}") { r[r.length - 1].push(gruppe(["}", "&", "linje"])); if (tk[p] && tk[p].t === "&") p++; else if (tk[p] && tk[p].t === "linje") { p++; r.push([]); } } p++; return r; }
+  function atom() {
+    const x = tk[p++];
+    if (x.t === "{") { const g = gruppe(["}"]); p++; return g; }
+    if (x.t === "[" || x.t === "]") return { t: "o", v: x.t };
+    if (x.t !== "k") return x;
+    switch (x.v) {
+      case "frac": case "dfrac": case "tfrac": { const a = arg(); return { t: "frac", a, b: arg() }; }
+      case "binom": { const a = arg(); return { t: "binom", a, b: arg() }; }
+      case "sqrt": { let n = null; if (tk[p] && tk[p].t === "[") { p++; n = gruppe(["]"]); p++; } return { t: "sqrt", n, a: arg() }; }
+      case "vec": return { t: "over", v: "→", a: arg() };
+      case "overline": case "bar": return { t: "over", v: "¯", a: arg() };
+      case "text": return { t: "tekst", v: x.arg };
+      case "mathbb": return { t: "i", v: { R: "ℝ", N: "ℕ", Z: "ℤ", Q: "ℚ", L: "𝕃" }[x.arg] || x.arg };
+      case "farge": return { t: "farge", f: x.arg, a: arg() };
+      case "vek": return { t: "vek", r: tabell() };
+      case "cases": return { t: "cases", r: tabell() };
+      case "left": case "right": { const y = tk[p++] || { v: "" }; return { t: "gj", v: y.v === "." ? "" : y.v || y.t }; }
+      case "quad": return { t: "rom", v: "1em" };
+      case ",": case ";": case " ": return { t: "rom", v: ".2em" };
+      case "%": return { t: "o", v: "%" }; case "{": case "}": return { t: "o", v: x.v };
+      case "int": return { t: "stor", v: "∫" }; case "sum": return { t: "stor", v: "∑" }; case "prod": return { t: "stor", v: "∏" };
+    }
+    if (FUNK.includes(x.v)) return { t: x.v === "lim" ? "lim" : "fn", v: x.v };
+    if (GRESK[x.v]) return { t: "i", v: GRESK[x.v] };
+    if (TEGN[x.v]) return { t: "o", v: TEGN[x.v] };
+    throw new Error("Ukjent i formel: \\" + x.v + " i " + s);
+  }
+  function ledd() {
+    const a = atom(); let opp = null, ned = null;
+    while (tk[p] && (tk[p].t === "^" || tk[p].t === "_")) { const h = tk[p++].t; if (h === "^") opp = arg(); else ned = arg(); }
+    return opp || ned ? { t: "skript", a, opp, ned } : a;
+  }
+  const g = gruppe([]);
+  if (p < tk.length) throw new Error("Formelen går ikke opp: " + s);
+  return g;
+}
+function MT(s, blokk) {
+  const m = x => {
+    switch (x.t) {
+      case "rad": return `<mrow>${x.l.map(m).join("")}</mrow>`;
+      case "n": return `<mn>${escT(x.v)}</mn>`;
+      case "i": return `<mi>${escT(x.v)}</mi>`;
+      case "fn": case "lim": return `<mi>${x.v}</mi>`;
+      case "o": { const v = { "-": "−", "*": "·", "'": "′" }[x.v] || x.v; return /[()[\]|{}]/.test(v) ? `<mo stretchy="false">${escT(v)}</mo>` : /[,;]/.test(v) ? `<mo separator="true">${v}</mo>` : `<mo>${escT(v)}</mo>`; }
+      case "gj": return x.v ? `<mo stretchy="true">${escT(x.v)}</mo>` : "";
+      case "frac": return `<mfrac>${m(x.a)}${m(x.b)}</mfrac>`;
+      case "binom": return `<mrow><mo stretchy="true">(</mo><mfrac linethickness="0">${m(x.a)}${m(x.b)}</mfrac><mo stretchy="true">)</mo></mrow>`;
+      case "sqrt": return x.n ? `<mroot>${m(x.a)}${m(x.n)}</mroot>` : `<msqrt>${m(x.a)}</msqrt>`;
+      case "over": return `<mover accent="true">${m(x.a)}<mo stretchy="${x.v === "→" && x.a.l && x.a.l.length > 1 || x.v === "¯" ? "true" : "false"}">${x.v}</mo></mover>`;
+      case "tekst": return `<mtext>${escT(x.v).replace(/^ | $/g, "&nbsp;")}</mtext>`;
+      case "farge": return `<mrow style="color:${FARGER[x.f] || x.f}">${m(x.a)}</mrow>`;
+      case "vek": return `<mrow><mo stretchy="true">[</mo><mtable>${x.r.map(r => `<mtr>${r.map(c => `<mtd>${m(c)}</mtd>`).join("")}</mtr>`).join("")}</mtable><mo stretchy="true">]</mo></mrow>`;
+      case "cases": return `<mrow><mo stretchy="true">{</mo><mtable columnalign="left">${x.r.map(r => `<mtr>${r.map(c => `<mtd style="text-align:left">${m(c)}</mtd>`).join("")}</mtr>`).join("")}</mtable></mrow>`;
+      case "stor": return `<mo ${x.v === "∫" ? `stretchy="true"` : `largeop="true"`}>${x.v}</mo>`;
+      case "rom": return `<mspace width="${x.v}"/>`;
+      case "skript": {
+        const a = m(x.a), u = ["lim"].includes(x.a.t) || x.a.t === "stor" && x.a.v !== "∫";
+        if (x.opp && x.ned) return u ? `<munderover>${a}${m(x.ned)}${m(x.opp)}</munderover>` : `<msubsup>${a}${m(x.ned)}${m(x.opp)}</msubsup>`;
+        return x.opp ? `<${u ? "mover" : "msup"}>${a}${m(x.opp)}</${u ? "mover" : "msup"}>` : `<${u ? "munder" : "msub"}>${a}${m(x.ned)}</${u ? "munder" : "msub"}>`;
+      }
+    }
+    return "";
+  };
+  return `<math${blokk ? ` display="block" class="stor"` : ""}>${m(texTre(s))}</math>`;
+}
+function taleFormel(s) {
+  const o = { "+": " pluss ", "-": " minus ", "−": " minus ", "·": " ganger ", "×": " ganger ", ":": " delt på ", "=": " er lik ", "<": " er mindre enn ", ">": " er større enn ", "≤": " er mindre enn eller lik ", "≥": " er større enn eller lik ",
+    "≠": " er ikke lik ", "≈": " er omtrent ", "→": " går mot ", "⇒": " altså ", "±": " pluss minus ", "′": " derivert ", "'": " derivert ", "∞": " uendelig ", "(": " parentes ", ")": " parentes slutt ", "%": " prosent ", "°": " grader ", "∈": " er med i ", "/": " delt på " };
+  const g = { "π": "pi", "α": "alfa", "β": "beta", "θ": "teta", "μ": "my", "σ": "sigma", "Δ": "delta", "λ": "lambda" };
+  const w = x => {
+    if (!x) return "";
+    switch (x.t) {
+      case "rad": return x.l.map(w).join(" "); case "n": return x.v; case "i": return g[x.v] || x.v; case "tekst": return x.v;
+      case "fn": return { ln: "l n", lg: "l g", sin: "sinus", cos: "kosinus", tan: "tangens" }[x.v] || x.v; case "lim": return "grensen";
+      case "o": case "gj": return o[x.v] || " "; case "frac": return w(x.a) + " delt på " + w(x.b); case "sqrt": return (x.n ? w(x.n) + ". roten av " : "roten av ") + w(x.a);
+      case "binom": return w(x.a) + " over " + w(x.b); case "over": return (x.v === "→" ? "vektor " : "") + w(x.a); case "farge": return w(x.a); case "stor": return x.v === "∫" ? "integralet" : "summen";
+      case "vek": case "cases": return x.r.map(r => r.map(w).join(" ")).join(", ");
+      case "skript": { const e = w(x.opp).trim(); return w(x.a) + (x.ned ? " " + w(x.ned) : "") + (x.opp ? (x.a.t === "stor" ? " til " + e : e === "2" ? " i andre" : e === "3" ? " i tredje" : " opphøyd i " + e) : ""); }
+    }
+    return "";
+  };
+  try { return w(texTre(s)).replace(/\s+/g, " ").trim(); } catch (e) { return ""; }
+}
+
+/* ---------- Uttrykk eleven skriver: «2x+3», «(x+1)/x», «sqrt(2)», «3e^(2x)», «ln x» ---------- */
+function lesUttrykk(s) {
+  s = String(s).replace(/\s+/g, "").replace(/[−–]/g, "-").replace(/[·×]/g, "*").replace(/:/g, "/").replace(/(\d),(\d)/g, "$1.$2").replace(/²/g, "^2").replace(/³/g, "^3").replace(/√\(/g, "sqrt(").replace(/√([\w.]+)/g, "sqrt($1)").replace(/π/g, "pi");
+  let p = 0;
+  const feil = m => { throw new Error(m || "Jeg forstår ikke uttrykket."); };
+  function sum_() { let a = prod(); while (s[p] === "+" || s[p] === "-") { const o = s[p++]; a = { o, a, b: prod() }; } return a; }
+  function prod() {
+    let a = neg();
+    for (;;) {
+      if (s[p] === "*" || s[p] === "/") { const o = s[p++]; a = { o, a, b: neg() }; }
+      else if (p < s.length && /[a-zA-Z0-9(.]/.test(s[p])) a = { o: "*", a, b: pot(), stille: true };
+      else return a;
+    }
+  }
+  function neg() { if (s[p] === "-") { p++; return { o: "neg", a: neg() }; } if (s[p] === "+") p++; return pot(); }
+  function pot() { const a = atom(); if (s[p] === "^") { p++; return { o: "^", a, b: s[p] === "-" ? neg() : pot() }; } return a; }
+  function atom() {
+    let m = /^\d*\.?\d+/.exec(s.slice(p));
+    if (m && m[0]) { p += m[0].length; return { n: +m[0] }; }
+    if (s[p] === "(") { p++; const a = sum_(); if (s[p] !== ")") feil("Det mangler en parentes."); p++; return a; }
+    m = /^(arcsin|arccos|arctan|sqrt|sin|cos|tan|ln|lg|log|pi)/.exec(s.slice(p));
+    if (m) { p += m[0].length; if (m[0] === "pi") return { v: "pi" }; let a; if (s[p] === "(") { p++; a = sum_(); if (s[p] !== ")") feil("Det mangler en parentes."); p++; } else a = pot(); return { f: m[0], a }; }
+    if (/[a-zA-Z]/.test(s[p] || "")) return { v: s[p++] };
+    feil(p >= s.length ? "Uttrykket er ikke ferdig." : undefined);
+  }
+  if (!s) feil("Skriv et svar.");
+  const t = sum_();
+  if (p < s.length) feil(s[p] === ")" ? "Det er en parentes for mye." : undefined);
+  return t;
+}
+function regn(t, v = {}) {
+  if ("n" in t) return t.n;
+  if ("v" in t) return t.v === "pi" ? Math.PI : t.v in v ? v[t.v] : t.v === "e" ? Math.E : NaN;
+  if (t.f) { const x = regn(t.a, v); return { sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, ln: Math.log, lg: Math.log10, log: Math.log10, arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan }[t.f](x); }
+  const a = regn(t.a, v); if (t.o === "neg") return -a; const b = regn(t.b, v);
+  switch (t.o) { case "+": return a + b; case "-": return a - b; case "*": return a * b; case "/": return a / b; case "^": { if (a < 0 && t.b.o === "/" && "n" in t.b.b && t.b.b.n % 2) return Math.sign(Math.pow(-1, regn(t.b.a, v))) * Math.pow(-a, b); return Math.pow(a, b); } }
+}
+const variabler = t => "v" in t ? (t.v === "pi" || t.v === "e" ? [] : [t.v]) : "n" in t ? [] : [...new Set([...(t.a ? variabler(t.a) : []), ...(t.b ? variabler(t.b) : [])])];
+// Er to uttrykk like? Prøver med mange tall. (Kaster feil hvis det eleven skrev ikke kan leses.)
+function likeUttrykk(a, b) {
+  const x = typeof a === "string" ? lesUttrykk(a) : a, y = typeof b === "string" ? lesUttrykk(b) : b, vs = [...new Set([...variabler(x), ...variabler(y)])];
+  let ok = 0, r = tilfeldig(4711);
+  for (let i = 0; i < 60 && ok < 14; i++) {
+    const v = {}; vs.forEach(n => { v[n] = i % 2 ? r.tall() * 4 + .13 : (r.tall() - .5) * 9; });
+    const p = regn(x, v), q = regn(y, v);
+    if (!isFinite(p) && !isFinite(q)) continue;
+    if (!isFinite(p) || !isFinite(q)) { if (i % 2) return false; continue; }   // ulik definisjonsmengde for negative tall godtas (ln x, √x)
+    if (Math.abs(p - q) > 1e-7 * Math.max(1, Math.abs(p), Math.abs(q))) return false;
+    ok++;
+  }
+  return ok >= (vs.length ? 4 : 1);
+}
+// Uttrykket som formel, til forhåndsvisning mens man skriver
+function uttrykkTex(t, inni) {
+  if ("n" in t) return String(t.n).replace(".", ",");
+  if ("v" in t) return t.v === "pi" ? "\\pi" : t.v;
+  if (t.f) return t.f === "sqrt" ? `\\sqrt{${uttrykkTex(t.a)}}` : `\\${t.f}(${uttrykkTex(t.a)})`;
+  const P = x => `(${uttrykkTex(x)})`, s = x => x.o === "+" || x.o === "-" || x.o === "neg";
+  if (t.o === "neg") return "-" + (s(t.a) ? P(t.a) : uttrykkTex(t.a));
+  if (t.o === "/") return `\\frac{${uttrykkTex(t.a)}}{${uttrykkTex(t.b)}}`;
+  if (t.o === "^") return (t.a.o || t.a.f ? P(t.a) : uttrykkTex(t.a)) + `^{${uttrykkTex(t.b)}}`;
+  if (t.o === "*") { const v = s(t.a) && t.a.o !== "neg" ? P(t.a) : uttrykkTex(t.a), h = s(t.b) ? P(t.b) : uttrykkTex(t.b); return v + (t.stille && !/^\d/.test(h) ? "" : "\\cdot ") + h; }
+  return uttrykkTex(t.a) + t.o + (t.o === "-" && (t.b.o === "+" || t.b.o === "-") || t.b.o === "neg" ? P(t.b) : uttrykkTex(t.b));
+}
+
+if (typeof window === "undefined") Object.assign(globalThis, { FAG, FAGLISTE, TRINN, FERDIGHETER, FERD, ferdighet, omraade, kapitler, tilfeldig, tall, lesTall, sfd, mfm, forkort, TALLORD, tallord, escT, FARGER, T, tale, MT, texTre, taleFormel, lesUttrykk, regn, variabler, likeUttrykk, uttrykkTex });
