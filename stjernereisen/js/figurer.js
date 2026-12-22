@@ -48,7 +48,7 @@ const F = {
   ord: (deler, { s = 54, anim = false, under } = {}) => {
     const l = (typeof deler === "string" ? [[deler]] : deler.map(d => Array.isArray(d) ? d : [d])), br = t => [...t].reduce((n, c) => n + (/[ijlt.,!'|]/i.test(c) ? .34 : /[mwæ]/i.test(c) ? .88 : c === " " ? .3 : /[A-ZÆØÅ]/.test(c) ? .66 : .56), 0) * s;
     let x = 14, ut = "";
-    l.forEach(([t, f], i) => { const w = br(t), g = `<text x="${rd(x)}" y="${rd(s * 1.05)}" font-size="${s}" font-weight="800" fill="${fv(f)}" textLength="${rd(w)}" lengthAdjust="spacingAndGlyphs" style="white-space:pre">${escT(t)}</text>`; ut += anim ? A.inn(g, i * .45) : g; x += w + 1; });
+    l.forEach(([t, f], i) => { const w = br(t), g = `<text x="${rd(x)}" y="${rd(s * 1.05)}" font-size="${s}" font-weight="800" fill="${fv(f)}" textLength="${rd(w)}" lengthAdjust="spacingAndGlyphs" style="white-space:pre" xml:space="preserve">${escT(t)}</text>`; ut += anim ? A.inn(g, i * .45) : g; x += w + 1; });
     if (under) ut += `<text x="${rd(x / 2 + 7)}" y="${rd(s * 1.05 + 32)}" font-size="20" font-weight="600" text-anchor="middle" fill="var(--svak)">${escT(under)}</text>`;
     return F.svg(x + 14, s * 1.4 + (under ? 30 : 0), ut, { alt: l.map(d => d[0]).join(""), maks: Math.min(560, x + 14) });
   },
@@ -136,14 +136,14 @@ const F = {
     }
     const H = form === "sirkel" ? s + 16 : hele * 58 + 8;
     if (tekst) { ut += F.tx(B + 24, H / 2 - 6, t, { s: 26, f }) + F.linje(B + 8, H / 2 + 2, B + 40, H / 2 + 2, { b: 3 }) + F.tx(B + 24, H / 2 + 28, n, { s: 26 }); B += 48; }
-    return F.svg(B, H, ut, { alt: t > n ? `${t} deler av størrelse 1 delt på ${n}` : `${t} av ${n} deler`, maks: B * 1.25 });
+    return F.svg(B, H, ut, { alt: tekst ? `Brøken ${t}/${n} som figur` : `En figur delt i ${n} like store deler`, maks: B * 1.25 });
   },
   klokke: (t, m, { s = 170, tallv = true, d = .2, anim = true, siffer = false } = {}) => {
-    const c = s / 2, vt = (t % 12) * 30 + m / 2, vm = m * 6; let ut = `<circle cx="${c}" cy="${c}" r="${c - 5}" fill="var(--kort)" stroke="#1d1a2f" stroke-width="5"/>`;
+    const c = s / 2, vt = (t % 12) * 30 + m / 2, vm = m * 6; let ut = `<circle cx="${c}" cy="${c}" r="${c - 5}" fill="var(--kort)" stroke="${FARGE.ink}" stroke-width="5"/>`;
     for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30, r1 = c - 9, r2 = c - (i % 5 ? 13 : 18); ut += `<line x1="${rd(c + r1 * Math.sin(a))}" y1="${rd(c - r1 * Math.cos(a))}" x2="${rd(c + r2 * Math.sin(a))}" y2="${rd(c - r2 * Math.cos(a))}" stroke="${FARGE.ink}" stroke-width="${i % 5 ? 1 : 3}"/>`; }
     if (tallv) for (let i = 1; i <= 12; i++) ut += F.tx(c + (c - 31) * Math.sin(i * Math.PI / 6), c - (c - 31) * Math.cos(i * Math.PI / 6) + 6.5, i, { s: 18 });
     const viser = (l, b, f, v) => { const g = `<line x1="${c}" y1="${c}" x2="${c}" y2="${rd(c - l)}" stroke="${fv(f)}" stroke-width="${b}" stroke-linecap="round"/>`; return anim ? A.snu(g, { fra: 0, til: v, x: c, y: c, d, v: 1.3 }) : `<g transform="rotate(${v} ${c} ${c})">${g}</g>`; };
-    ut += viser(c * .5, 8, "bla", vt) + viser(c * .74, 5, "rod", vm) + `<circle cx="${c}" cy="${c}" r="6" fill="#1d1a2f"/>`;
+    ut += viser(c * .5, 8, "bla", vt) + viser(c * .74, 5, "rod", vm) + `<circle cx="${c}" cy="${c}" r="6" fill="${FARGE.ink}"/>`;
     if (siffer) ut += F.tx(c, s + 28, String(t).padStart(2, "0") + ":" + String(m).padStart(2, "0"), { s: 26 });
     return F.svg(s, s + (siffer ? 36 : 0), ut, { alt: siffer ? `Klokka ${t}:${m}` : "En klokke", maks: s * 1.2 });
   },
@@ -161,7 +161,7 @@ const F = {
   },
   // Skålvekt: venstre og høyre er tekst, eller lister med tekst (brikker). helling: -1 venstre tyngst, 0 balanse, 1 høyre tyngst
   vekt: (v, h, { helling = 0, d = .2 } = {}) => {
-    const br = (l, cx) => { l = Array.isArray(l) ? l : [l]; const w = l.map(t => Math.max(34, String(t).length * 13 + 14)), tot = w.reduce((a, b) => a + b + 4, -4); let x = cx - tot / 2; return l.map((t, i) => { const g = `<rect x="${rd(x)}" y="58" width="${w[i]}" height="34" rx="8" fill="${/[a-z]/i.test(t) ? FARGE.lilla : FARGE.oransje}" stroke="#1d1a2f" stroke-width="2.5"/><text x="${rd(x + w[i] / 2)}" y="82" font-size="19" font-weight="800" text-anchor="middle" fill="#fff">${escT(t)}</text>`; x += w[i] + 4; return A.inn(g, d + i * .15); }).join(""); };
+    const br = (l, cx) => { l = Array.isArray(l) ? l : [l]; const w0 = l.map(t => Math.max(34, String(t).length * 13 + 14)), k = Math.min(1, 164 / w0.reduce((a, b) => a + b + 4, -4)), w = w0.map(q => rd(q * k)), tot = w.reduce((a, b) => a + b + 4, -4); let x = cx - tot / 2; return l.map((t, i) => { const g = `<rect x="${rd(x)}" y="58" width="${w[i]}" height="34" rx="8" fill="${/[a-z]/i.test(t) ? FARGE.lilla : FARGE.oransje}" stroke="#1d1a2f" stroke-width="2.5"/><text x="${rd(x + w[i] / 2)}" y="${rd(75 + 7 * k)}" font-size="${rd(19 * k)}" font-weight="800" text-anchor="middle" fill="#fff">${escT(t)}</text>`; x += w[i] + 4; return A.inn(g, d + i * .15); }).join(""); };
     const skaal = cx => `<path d="M${cx - 78} 93h156q-14 24-78 24t-78-24z" fill="#cfd3dc" stroke="#1d1a2f" stroke-width="2.5"/>`;
     return F.svg(420, 180, `<path d="M210 118v48M160 170h100" stroke="${FARGE.ink}" stroke-width="7" stroke-linecap="round"/>` + `<g class="a-snu" style="--fra:0deg;--til:${helling * 7}deg;transform-origin:210px 120px;--d:.6s;--v:1s"><path d="M100 120h220" stroke="${FARGE.ink}" stroke-width="6" stroke-linecap="round"/>${skaal(105)}${skaal(315)}${br(v, 105)}${br(h, 315)}</g><circle cx="210" cy="120" r="8" fill="${FARGE.rod}" stroke="#1d1a2f" stroke-width="2.5"/>`, { alt: "Skålvekt", maks: 480 });
   },
@@ -209,7 +209,7 @@ const F = {
     tekst.forEach(t => { ut += F.tx(X(t.x), Y(t.y), t.t, { s: t.s || 15, f: t.farge || "ink" }); });
     return F.svg(b, h, ut, { alt: "Koordinatsystem", maks: b * 1.35 });
   },
-  tabell: (rader, { topp = true, d = 0 } = {}) => `<table class="ftab">${rader.map((r, i) => `<tr class="a-vis" style="--d:${rd(d + i * .15)}s;--v:.4s">${r.map(c => `<${topp && !i ? "th" : "td"}>${T(c)}</${topp && !i ? "th" : "td"}>`).join("")}</tr>`).join("")}</table>`,
+  tabell: (rader, { topp = true, d = 0 } = {}) => `<div class="ftabb"><table class="ftab">${rader.map((r, i) => `<tr class="a-vis" style="--d:${rd(d + i * .15)}s;--v:.4s">${r.map(c => `<${topp && !i ? "th" : "td"}>${T(c)}</${topp && !i ? "th" : "td"}>`).join("")}</tr>`).join("")}</table></div>`,
   // Regning linje for linje, der hver linje kommer etter den forrige: F.steg(["2x+3=11", ["2x=8", "trekk fra 3 på begge sider"], "x=4"])
   steg: (l, { d = .2, pause = 1 } = {}) => `<div class="fsteg">${l.map((x, i) => { const [f, t] = Array.isArray(x) ? x : [x]; return `<div class="a-vis" style="--d:${rd(d + i * pause)}s;--v:.5s"><span>${delFormel(f).map((q, j) => MT(j ? "{}" + q : q, true)).join("<wbr>")}</span>${t ? `<small>${T(t)}</small>` : ""}</div>`; }).join("")}</div>`,
 
@@ -220,7 +220,7 @@ const F = {
     p.forEach((q, i) => {
       const n = p[(i + 1) % p.length], fr = p[(i - 1 + p.length) % p.length], l = Math.hypot(q[0] - cx, q[1] - cy) || 1;
       if (q[2]) ut += F.tx(q[0] + (q[0] - cx) / l * 17, q[1] + (q[1] - cy) / l * 17 + 6, q[2], { s: 18 });
-      if (sider[i]) { const mx = (q[0] + n[0]) / 2, my = (q[1] + n[1]) / 2, nl = Math.hypot(n[0] - q[0], n[1] - q[1]) || 1; let nx = (n[1] - q[1]) / nl, ny = -(n[0] - q[0]) / nl; if ((mx + nx - cx) ** 2 + (my + ny - cy) ** 2 < (mx - cx) ** 2 + (my - cy) ** 2) { nx = -nx; ny = -ny; } ut += A.inn(F.tx(mx + nx * (12 + String(sider[i]).length * 3.4 * Math.abs(nx)), my + ny * 14 + 6, sider[i], { s: 17, f: "rod" }), d + .9 + i * .2); }
+      if (sider[i]) { const mx = (q[0] + n[0]) / 2, my = (q[1] + n[1]) / 2, nl = Math.hypot(n[0] - q[0], n[1] - q[1]) || 1; let nx = (n[1] - q[1]) / nl, ny = -(n[0] - q[0]) / nl; if ((mx + nx - cx) ** 2 + (my + ny - cy) ** 2 < (mx - cx) ** 2 + (my - cy) ** 2) { nx = -nx; ny = -ny; } const av = String(sider[i]).length * 4.6 * Math.abs(nx) + 7 * Math.abs(ny) + 7; ut += A.inn(F.tx(mx + nx * av, my + ny * av + 6, sider[i], { s: 17, f: "rod" }), d + .9 + i * .2); }
       if (vinkler[i]) { const v1 = Math.atan2(n[1] - q[1], n[0] - q[0]), v2 = Math.atan2(fr[1] - q[1], fr[0] - q[0]); let dv = v2 - v1; while (dv > Math.PI) dv -= 2 * Math.PI; while (dv < -Math.PI) dv += 2 * Math.PI; const m = v1 + dv / 2, R = 24, pt = (v, r) => `${rd(q[0] + r * Math.cos(v))} ${rd(q[1] + r * Math.sin(v))}`;
         ut += A.inn(String(vinkler[i]) === "90" ? `<path d="M${pt(v1, 15)}L${rd(q[0] + 15 * Math.cos(v1) + 15 * Math.cos(v2))} ${rd(q[1] + 15 * Math.sin(v1) + 15 * Math.sin(v2))}L${pt(v2, 15)}" fill="none" stroke="${FARGE.oransje}" stroke-width="2.6"/>` : `<path d="M${pt(v1, R)}A${R} ${R} 0 0 ${dv > 0 ? 1 : 0} ${pt(v2, R)}" fill="none" stroke="${FARGE.oransje}" stroke-width="2.6"/>` + F.tx(q[0] + 42 * Math.cos(m), q[1] + 42 * Math.sin(m) + 5, vinkler[i], { s: 15, f: "oransje" }), d + 1.2 + i * .2); }
     });

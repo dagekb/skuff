@@ -12,7 +12,7 @@
 const TYPER = {};
 const E = (tag, klasse, html) => { const e = document.createElement(tag); if (klasse) e.className = klasse; if (html !== undefined) e.innerHTML = html; if (tag === "button") e.type = "button"; return e; };
 // Flere svar etter hverandre i fasiten: tekst med komma, figurer på rad.
-const visListe = (l, skille = ", ") => l.some(x => x && x.f) ? `<span class="fasitrad">${l.map(x => `<span class="fasitbit">${visBit(x)}</span>`).join(skille.trim() === "," ? "" : `<b>${skille}</b>`)}</span>` : l.map(visBit).join(skille);
+const visListe = (l, skille = ", ") => l.some(x => x && x.f) ? `<span class="fasitrad">${l.map(x => `<span class="fasitbit">${visBit(x)}</span>`).join(skille.trim() === "," ? "" : `<b>${skille}</b>`)}</span>` : l.map((x, i) => visBit(x) + (i === l.length - 1 ? "" : skille === ", " && /[.!?]»?$/.test(nk(x)) ? " " : skille)).join("");
 const visBit = x => x && typeof x === "object" ? (x.f || "") + (x.t ? `<span>${T(x.t)}</span>` : "") : T(typeof x === "number" ? tall(x) : x);
 const nk = x => typeof x === "object" && x ? JSON.stringify(x) : typeof x === "number" ? tall(x) : String(x);
 const ulike = l => new Set(l.map(nk)).size === l.length;
@@ -25,7 +25,7 @@ TYPER.valg = {
   gyldig: o => { const f = [], l = o.valg || [o.svar, ...(o.feil || [])]; if (!erTekst(o.svar)) f.push("svar mangler"); if (l.length < 2) f.push("for få valg"); if (l.length > 6) f.push("for mange valg"); if (!l.every(erTekst)) f.push("tomt valg"); if (!ulike(l)) f.push("like valg: " + l.map(nk).join(" / ")); if (o.valg && !o.valg.some(x => nk(x) === nk(o.svar))) f.push("svaret er ikke blant valgene"); return f; },
   fasit: o => visBit(o.svar),
   bygg(el, o, api) {
-    const l = o.valg || stokk([o.svar, ...o.feil]), fig = l.some(x => x && x.f), kort = !fig && l.every(x => nk(x).replace(/\\(lor|approx|Rightarrow|leq|geq|neq|cdot|to|pm|cup|cap|in)\b/g, "= ").replace(/\$|\\[a-z]+/gi, "").length <= 12); let valgt = -1;
+    const l = o.valg || stokk([o.svar, ...o.feil]), fig = l.some(x => x && x.f), kort = !fig && l.every(x => nk(x).replace(/\\(lor|approx|Rightarrow|leq|geq|neq|cdot|to|pm|cup|cap|in)\b/g, "= ").replace(/\$|\\[a-z]+/gi, "").length <= 12 && !/[^\s$]{11}/.test(nk(x).replace(/\$[^$]*\$/g, ""))); let valgt = -1;
     const boks = E("div", "valg" + (fig ? " fig" : kort ? " kort" : "")); el.append(boks);
     const kn = l.map((x, i) => { const b = E("button", "valgk", visBit(x)); b.onclick = () => { valgt = i; api.svar(); }; boks.append(b); return b; });
     return {
@@ -75,7 +75,7 @@ TYPER.tall = {
     const tegn = () => { felt.forEach((f, i) => { f.textContent = v[i].replace("-", "−") || ""; f.classList.toggle("aktiv", i === a); }); api.endret(); };
     const inn = k => { if (k === "⌫") { if (!v[a] && a) a--; else v[a] = v[a].slice(0, -1); } else if (k === "-") v[a] = v[a].startsWith("-") ? v[a].slice(1) : "-" + v[a]; else if (k === ",") { if (!v[a].includes(",")) v[a] = (v[a] || "0") + ","; } else if (v[a].length < 12) v[a] += k; tegn(); };
     const stor = !br && (o.trinn === undefined || o.trinn >= 5 || !Number.isInteger(o.svar) || o.svar < 0 || o.komma);
-    const minus = o.trinn === undefined || o.trinn >= 7 || verdi0(o.svar) < 0, pm = ["-", "±"];
+    const minus = o.minus || o.trinn === undefined || o.trinn >= 7 || verdi0(o.svar) < 0, pm = ["-", "±"];
     if (stor && minus) tastatur(el, ["1", "2", "3", "⌫", "4", "5", "6", pm, "7", "8", "9", ",", "0"], inn, "tallt fire");
     else tastatur(el, ["1", "2", "3", "4", "5", "6", "7", "8", "9", ...(stor ? [","] : br && minus ? [pm] : []), "0", "⌫"], inn, "tallt" + (stor || br && minus ? "" : " liten"));
     tegn();
@@ -203,7 +203,7 @@ TYPER.par = {
 /* ---------- Sorter i kurver ----------  kurver: [navn], ting: [[tekst, kurvnummer], …] */
 TYPER.sorter = {
   gyldig: o => { const f = []; if (!Array.isArray(o.kurver) || o.kurver.length < 2 || o.kurver.length > 4) return ["kurver må være 2–4"]; if (!Array.isArray(o.ting) || o.ting.length < 3 || o.ting.length > 10) return ["ting må være 3–10"]; o.ting.forEach(t => { if (!erTekst(t[0]) || !Number.isInteger(t[1]) || t[1] < 0 || t[1] >= o.kurver.length) f.push("ugyldig ting " + JSON.stringify(t)); }); if (!ulike(o.ting.map(t => t[0]))) f.push("to like ting"); return f; },
-  fasit: o => `<ul class="fasitliste">${o.kurver.map((k, i) => `<li><b>${T(k)}:</b> ${visListe(o.ting.filter(t => t[1] === i).map(t => t[0])) || "ingen"}</li>`).join("")}</ul>`,
+  fasit: o => `<ul class="fasitliste">${o.kurver.map((k, i) => `<li><b>${T(k)}${/[?!:]$/.test(k) ? "" : ":"}</b> ${visListe(o.ting.filter(t => t[1] === i).map(t => t[0])) || "ingen"}</li>`).join("")}</ul>`,
   bygg(el, o, api) {
     const l = stokk(o.ting), hvor = l.map(() => -1), topp = E("div", "sortkort"), rad = E("div", "kurver"); el.append(topp, rad);
     const kb = o.kurver.map((k, j) => { const d = E("div", "kurv"), b = E("button", "kurvkn", T(k)), i = E("div", "kurvi"); b.onclick = () => { const n = hvor.indexOf(-1); if (n < 0) return; hvor[n] = j; PLING.trykk(); tegn(); }; d.append(b, i); rad.append(d); return i; });
@@ -242,7 +242,7 @@ TYPER.merk = {
   gyldig: o => { const f = []; if (o.biter && (!Array.isArray(o.svar) || !o.svar.length || o.svar.some(i => !o.biter[i]))) f.push("svar skal være nummer i biter"); const b = merkBiter(o), r = b.filter(x => x.r).length; if (!r) f.push("ingenting er merket som riktig"); if (r === b.filter(x => x.o || x.s).length) f.push("alt er riktig"); return f; },
   fasit: o => o.biter ? o.svar.map(i => T(o.biter[i])).join("<br>") : merkBiter(o).map(b => b.r ? `<b class="gr">${escT(b.t)}</b>` : escT(b.t)).join(""),
   bygg(el, o, api) {
-    const b = merkBiter(o), n = b.filter(x => x.r).length, pa = new Set(), p = E("div", "merktekst" + (o.biter ? " setn" : "")); el.append(p); if (o.visAntall !== false && !o.biter) el.append(E("p", "liten", n === 1 ? "Finn ett ord." : `Finn ${tallord(n)}.`));
+    const b = merkBiter(o), n = b.filter(x => x.r).length, pa = new Set(), p = E("div", "merktekst" + (o.biter ? " setn" : "")); el.append(p); if (o.visAntall !== false && !o.biter) el.append(E("p", "liten", b.every(x => !x.r || /^[a-zæøå]$/i.test(x.t)) ? (n === 1 ? "Finn én bokstav." : `Finn ${tallord(n)} bokstaver.`) : n === 1 ? "Finn ett ord." : `Finn ${tallord(n)}.`));
     const kn = b.map((x, i) => { if (!x.o && !x.s) { p.append(document.createTextNode(x.t)); return null; } const k = E("button", "merko", x.s ? T(x.t) : escT(x.t)); k.setAttribute("aria-pressed", "false"); k.onclick = () => { if (pa.has(i)) pa.delete(i); else { if (n === 1) { pa.forEach(j => kn[j].setAttribute("aria-pressed", "false")); pa.clear(); } pa.add(i); } k.setAttribute("aria-pressed", pa.has(i)); PLING.trykk(); api.endret(); }; p.append(k); if (x.s) p.append(document.createTextNode(" ")); return k; });
     return {
       klar: () => pa.size > 0,

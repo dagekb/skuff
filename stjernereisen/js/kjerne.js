@@ -35,6 +35,8 @@ const FERDIGHETER = [], FERD = {};
 /* { id, fag, trinn (0–13), kap, navn, ikon, om, forklar: [steg] eller () => [steg], oppgave(n, r), rask } */
 function ferdighet(f) {
   if (FERD[f.id]) throw new Error("Samme id to ganger: " + f.id);
+  // Er noen av svarene negative, skal ±-knappen være med i alle oppgavene, ellers røper den fortegnet
+  if (f.fag === "matte" && f.trinn < 7) f.minus = /negativ|kode$/.test(f.id);
   f.nr = FERDIGHETER.length;
   FERDIGHETER.push(f); FERD[f.id] = f;
 }
@@ -106,7 +108,7 @@ function tallord(n) {
 const escT = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const FARGER = { rod: "var(--rod)", bla: "var(--bla)", gronn: "var(--gronn)", oransje: "var(--oransje)", lilla: "var(--lilla)", rosa: "var(--rosa)", graa: "var(--svak)" };
 // Tall og enhet, og korte regnestykker, skal ikke brytes over to linjer: «6 m», «10 − 8».
-const holdSammen = s => s.replace(/\d[\d,]*(?: [+−·:×] \d[\d,]*)+/g, m => m.length < 15 ? m.replace(/ /g, "\u00a0") : m).replace(/= (?=[−\d])/g, "=\u00a0")
+const holdSammen = s => s.replace(/(^|[\s«(*])-(?=[a-zæøå])/g, "$1-\u2060").replace(/(^|[\s«(*])([a-zæøå])-(?=[a-zæøå]{1,3}(?![a-zæøå]))/g, "$1$2-\u2060").replace(/\d[\d,]*(?: [+−·:×] \d[\d,]*)+/g, m => m.length < 15 ? m.replace(/ /g, "\u00a0") : m).replace(/= (?=[−\d])/g, "=\u00a0")
   .replace(/(\d) (?=(?:mm|cm|dm|m|km|mil|mg|g|hg|kg|tonn|ml|cl|dl|l|liter|kr|kroner|min|timer|%|°C?|km\/t|m\/s)(?:[²³]|(?![a-zæøåA-ZÆØÅ])))/g, "$1\u00a0");
 function T(s) {
   if (s === undefined || s === null) return "";
@@ -137,10 +139,15 @@ function delFormel(s) {
   return d === 0 ? ut : [s];
 }
 // Teksten slik den skal leses høyt
+// 3/8 leses «3 åttedeler», 1/2 «en halv»
+const DELNAVN = { 2: "halv", 3: "tredel", 4: "firedel", 5: "femdel", 6: "seksdel", 7: "sjudel", 8: "åttedel", 9: "nidel", 10: "tidel", 11: "ellevedel", 12: "tolvdel", 15: "femtendel", 16: "sekstendel", 20: "tjuedel", 25: "tjuefemdel", 50: "femtidel", 100: "hundredel", 1000: "tusendel" };
+const brokTale = (t, n) => { const d = DELNAVN[n]; return !d || !/^\d{1,3}$/.test(t) ? "" : +t === 1 ? "en " + d : t + " " + (d === "halv" ? "halve" : d + "er"); };
 function tale(s) {
+  const retning = /[↑↓←]/.test(s) && !/\$/.test(s);
   return String(s == null ? "" : s).replace(/\$([^$]+)\$/g, (m, t) => " " + taleFormel(t) + " ").replace(/\{[a-z]+:([^{}]*)\}/g, "$1").replace(/\*+/g, "")
-    .replace(/<[^>]*>/g, " ").replace(/_{2,}/g, " tom plass ").replace(/−/g, " minus ").replace(/(\d)\s*·\s*(\d)/g, "$1 ganger $2").replace(/(\d)\s*\+\s*(\d)/g, "$1 pluss $2")
-    .replace(/(\d) : (\d)/g, "$1 delt på $2").replace(/=/g, " er lik ").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").replace(/\s+/g, " ").trim();
+    .replace(/<[^>]*>/g, " ").replace(/_{2,}/g, " tom plass ").replace(/−/g, " minus ")
+    .replace(/(^|[^\d/,.])(\d{1,3})\/(\d{1,4})(?![\d/])/g, (m, f, t, n) => f + (brokTale(t, n) || t + " delt på " + n)).replace(/[↑↓←→]/g, p => retning ? { "↑": " opp, ", "↓": " ned, ", "←": " til venstre, ", "→": " til høyre, " }[p] : " … ").replace(/(\d)\s*·\s*(\d)/g, "$1 ganger $2").replace(/(\d)\s*\+\s*(\d)/g, "$1 pluss $2")
+    .replace(/(\d)\s:\s(\d)/g, "$1 delt på $2").replace(/=/g, " er lik ").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").replace(/\s+/g, " ").trim();
 }
 
 /* ---------- Formler: MT("\\frac{x^2}{3}") -> MathML ----------
@@ -258,7 +265,7 @@ function taleFormel(s) {
     switch (x.t) {
       case "rad": return x.l.map(w).join(" "); case "n": return x.v; case "i": return g[x.v] || x.v; case "tekst": return x.v;
       case "fn": return { ln: "l n", lg: "l g", sin: "sinus", cos: "kosinus", tan: "tangens" }[x.v] || x.v; case "lim": return "grensen";
-      case "o": case "gj": return o[x.v] || " "; case "frac": return w(x.a) + " delt på " + w(x.b); case "sqrt": return (x.n ? w(x.n) + ". roten av " : "roten av ") + w(x.a);
+      case "o": case "gj": return o[x.v] || " "; case "frac": { const t = w(x.a).trim(), n = w(x.b).trim(); return brokTale(t, n) || t + " delt på " + n; } case "sqrt": return (x.n ? w(x.n) + ". roten av " : "roten av ") + w(x.a);
       case "binom": return w(x.a) + " over " + w(x.b); case "over": return (x.v === "→" ? "vektor " : "") + w(x.a); case "farge": return w(x.a); case "stor": return x.v === "∫" ? "integralet" : "summen";
       case "vek": case "cases": return x.r.map(r => r.map(w).join(" ")).join(", ");
       case "skript": { const e = w(x.opp).trim(); return w(x.a) + (x.ned ? " " + w(x.ned) : "") + (x.opp ? (x.a.t === "stor" ? " til " + e : e === "2" ? " i andre" : e === "3" ? " i tredje" : " opphøyd i " + e) : ""); }

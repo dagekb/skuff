@@ -162,7 +162,7 @@ function startOkt(v) {
     if (!ko.length) {
       let g = null, l = null; for (let i = 0; i < 12 && !l; i++) { g = v.antall && nr >= v.antall ? null : v.neste(nr, rett); if (!g) break; for (let k = 0; k < 5; k++) { l = lagOppgave(g.f, g.n); if (!l) break; const nok = JSON.stringify([l[0].sp, l[0].svar, l[0].tekst, l[0].fig && l[0].fig.length]); if (!sett.has(nok) || k === 4) { sett.add(nok); break; } } }
       if (!g || !l) { naa = null; return v.ferdig({ nr, rett }); }
-      ko = l.map(o => ({ ...g, o: { trinn: g.f.trinn, ...o } }));
+      ko = l.map(o => ({ ...g, o: { trinn: g.f.trinn, minus: g.f.minus, ...o } }));
     }
     naa = ko.shift(); const nyF = !v.prove && naa.f.id !== forrige && !P(naa.f.id).r && !P(naa.f.id).f && v.forklarNye !== false; forrige = naa.f.id;
     strek.style.width = (v.antall ? nr / v.antall * 100 : Math.min(92, nr * 7)) + "%"; if (v.farger) $(".okt").style.setProperty("--f", FAG[naa.f.fag].farge);
@@ -175,7 +175,7 @@ function startOkt(v) {
       <div class="opg"><div class="sprad">${LYD.kanLese ? `<button class="rund liten" id="o-les" type="button" aria-label="Les oppgaven høyt">🔊</button>` : ""}<h2 class="sp">${T(o.sp)}</h2></div>${o.lyd ? `<button class="lydkn" id="o-lyd" type="button">🔊 <span>Hør</span></button>` : ""}${o.fig ? `<div class="ofig">${o.fig}</div>` : ""}<div class="svar"></div></div><div class="etter" aria-live="polite"></div>`;
     felt.classList.remove("inn"); void felt.offsetWidth; felt.classList.add("inn"); $(".okt").classList.toggle("todelt", !!o.passasje);
     const l = $("#o-les"), ly = $("#o-lyd"), lp = $("#o-lesp"); if (l) l.onclick = () => SI(o.les || o.sp); if (ly) ly.onclick = () => SI(o.lyd); if (lp) lp.onclick = () => SI(o.passasje.tekst);
-    const auto = lesNaa(f) && !o.passasje; if (o.lyd) { if (auto) SI(o.sp, () => { if (!stoppet && naa.o === o && !laast) SI(o.lyd); }); else SI(o.lyd); } else if (auto) SI(o.les || o.sp);
+    const auto = lesNaa(f) && !o.passasje; if (o.lyd) { if (auto) SI(o.les || o.sp, () => { if (!stoppet && naa.o === o && !laast) SI(o.lyd); }); else SI(o.lyd); } else if (auto) SI(o.les || o.sp);
     const fl = felt.querySelector(".svar"); let klar = false;
     const api = { endret: () => { if (!ctrl || laast) return; klar = ctrl.klar(); const b = fot.querySelector(".hoved"); if (b) b.disabled = !klar; }, svar: () => svar(), sjekk: () => { if (ctrl && ctrl.klar() && !laast) svar(); } };
     ctrl = null; const c = TYPER[o.type].bygg(fl, o, api); ctrl = c;
