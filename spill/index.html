@@ -58,8 +58,11 @@ main{max-width:720px}
 
 <script src="/spill/felles.js"></script>
 <script>
+// Kommer barnet fra Barnas side (/spill/?fra=barn), går tilbakelenken dit og ikke til forsiden av skuff.no.
 {
-
+  let fra = /[?&]fra=barn\b/.test(location.search);
+  try { if (fra) sessionStorage.setItem("spill-fra-barn", "1"); else fra = !!sessionStorage.getItem("spill-fra-barn"); } catch (e) {}
+  if (fra) { const a = document.querySelector("#topp .tilbake"); a.href = "/barn/"; a.textContent = "← Barnas side"; }
 }
 </script>
 </body>
