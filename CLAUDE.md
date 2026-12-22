@@ -466,6 +466,28 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Safari på iPad har lite lerretminne: hold arket på høyst 2360 x 1640, og ikke øk antall lag (`maksLag()`) uten å prøve på en iPad.
   `ctx.filter` og `OffscreenCanvas` brukes ikke.
 
+## Gitarboka (skuff.no/gitarboka/)
+- Gitarkurs for barn og voksne nybegynnere (eieren ba om det 22. desember 2026): 11 kapitler, 98 leksjoner, 31 sanger og åtte verktøy.
+  Hver leksjon har animerte forklaringssteg og én eller flere øvelser. Alt kan fullføres på skjermen; mikrofonen er et valg.
+- Klassiske skript med felles globale navn, i denne rekkefølgen (etter `/musikk/lyd.js`, `/musikk/noter.js` og `/barn/skatt.js`):
+  `js/grep.js` (`GREP`: akkordgrep og toner), `sanger.js` (`SANGER`: melodier, akkorder, slagmønstre, opphav), `hals.js` (`HALS`,
+  `DIAGRAM`, `SLAGFELT`, `HB`), `tegn.js` (figurer og deler), `scener.js` (`SCENER`: animasjonene), `bok.js` (`KAPITLER`, `LEKSJONER`),
+  `ovelser.js` (`OVELSE`, `MIK`, `MOTOR`), `verktoy.js` og `app.js` (ruter, lagring, belønning, «For voksne»). `/barn/synk.js` sist.
+  Øk `?v=` i `index.html` ved endringer.
+- Streng 1 er lys E. Halsen vises slik den som spiller ser den (tykkeste streng nederst, som i tab), slagfeltet er sett forfra
+  (tykkeste øverst). `HB.venstre()` speiler alt for venstrehendte. Tonen heter H, og B er halvtonen under.
+- Leksjonene og sangene har faste id-er: endres de, mistes stjernene. En ny leksjon legges i `bok.js` med `steg` (tekst + scene) og `ov`.
+  Nye sanger skal være falt i det fri, med opphav i `opph`.
+- Øvelsene svarer med `c.ferdig(stjerner)`. `OVELSE.start()` gir en funksjon som rydder opp, og etter den teller ikke svaret lenger.
+  `HALS` og `SLAGFELT` tegnes etter bredden på elementet, som derfor må være synlig når de lages.
+- Marker noter med klassen `naa her`, ikke `naa` alene (`noter.js` ruller da hele siden).
+- Lytting: enkelttoner høres godt, akkorder bare omtrent («ser ut til å mangle»). Lyden lagres eller sendes aldri.
+- Lagring: localStorage `skuff-gitarbok-v1` (`p` stjerner per leksjon, `sanger`, `rekord`, `tid` per dag, `grep` med oddetall = «kan»,
+  `premier`, `egen` sang, `innst`, `navn`, `nullstilt`). Tall skal bare øke, så `synk.js` kan flette.
+- Mynter (`SKATT`, kilde `gitar`): 5 per ny leksjon, 1 per stjerne, 2 per ny sang, 15 per medalje, 50 for diplomet og 3 for en dag med
+  minst fem minutter øving. Hver gis bare én gang.
+- Lenker til `/barn/`. Lenken til forsiden av skuff.no står bare under «For voksne» (bak et regnestykke).
+
 ## Pianoboka (skuff.no/pianoboka/)
 - Interaktiv pianobok for små barn, laget som en side i Claude og lagt ut her 21. desember 2026 etter ønske fra eieren.
   Alt ligger i `pianoboka/index.html`. Fire kapitler (bli kjent, høyre hånd, venstre hånd, to hender) med leksjoner i `BOOK`
