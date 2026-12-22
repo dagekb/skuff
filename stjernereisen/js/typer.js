@@ -114,7 +114,8 @@ function haandfelt(el, ord, hemmelig, api) {
 }
 TYPER.tekst = {
   gyldig: o => { const f = [], l = [].concat(o.svar); if (!l.length || !l.every(x => typeof x === "string" && x.trim())) f.push("svar mangler"); if (o.start && l.some(x => ordne(x, o.noye) === ordne(o.start, o.noye))) f.push("teksten er riktig fra før: " + o.start); return f; },
-  fasit: o => T([].concat(o.svar)[0]),
+  // Korte svar med flere godkjente former (kasta/kastet): vis høyst to av de andre også, fra 5. trinn.
+  fasit: o => { const l = [].concat(o.svar), a = (o.trinn || 0) >= 5 && l[0].length <= 24 ? l.slice(1).filter((x, i, m) => { const b = y => ordne(y).toLowerCase().replace(/[^a-zæøåéèôóò]/g, ""), q = b(x), f = b(l[0]); return x.length <= 24 && !/\d/.test(x) && !q.includes(f) && !f.includes(q) && m.findIndex(y => b(y) === q) === i; }).slice(0, 2) : []; return T(l[0]) + (a.length ? ` <small class="ogsaa">(også riktig: ${a.map(x => T(x.replace(/\.$/, ""))).join(" eller ")})</small>` : ""); },
   bygg(el, o, api) {
     const l = [].concat(o.svar), boks = E("div", "tekstboks"); el.append(boks); let modus = VALG.haand && harHand() && !o.start && !o.noye && o.haand !== false && HAANDORD.test(l[0]) ? "haand" : "tast", inp, hf, lest = "";
     const kan = harHand() && !o.start && !o.noye && o.haand !== false && HAANDORD.test(l[0]);

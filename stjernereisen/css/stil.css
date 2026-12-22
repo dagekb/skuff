@@ -127,7 +127,7 @@ dialog::backdrop{background:#0b0820b3}
 .hint{background:#fff3cd;color:#3b2f05;border:3px solid var(--kant);border-radius:16px;padding:10px 14px;animation:opp .3s}
 .hint.feil{background:#ffe1c4;color:#4a2200}
 @keyframes opp{from{transform:translateY(14px);opacity:0}}
-.fasitl{font-size:20px}.fasitl>span{font-weight:800;color:var(--gronn)}
+.fasitl{font-size:20px}.ogsaa{font-size:.8em;font-weight:600;color:var(--ink)}.fasitl>span{font-weight:800;color:var(--gronn)}
 .fasitrad{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;vertical-align:middle}.fasitbit{display:inline-block;max-width:104px;min-width:40px;text-align:center}.fasitbit .fig{max-height:96px}.fasitliste li{margin:4px 0}.fasitliste{margin:6px 0;padding-left:26px;font-weight:700}.fasitliste.par{list-style:none;padding-left:0}
 .eks .sitat{border-left:5px solid var(--ok);padding-left:12px}
 .ofot{position:sticky;bottom:0;margin:0 -14px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--rom) 22%);z-index:6}
