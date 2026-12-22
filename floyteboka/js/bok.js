@@ -178,7 +178,7 @@ const BOK = (() => {
         ["skala", { n: ["C4", "D4", "E4", "F4", "G4"] }, "Andungene går opp trappen, ett trinn av gangen."]], sang("ender")),
       L("k5-stjerne", "Stjernesangen", [
         ["bytte", { a: "C4", b: "G4" }, "Fra C til G: hele høyre hånd løfter seg på likt."]], sang("stjerne")),
-      L("k5-lisa", "Lisa gikk til skolen", [
+      L("k5-lisa", "Lille Hans", [
         ["bytte", { a: "G4", b: "E4" }, "G og E er naboer med ett trinn mellom. 4 og 5 ned."]], sang("lisa")),
       L("k5-kort", "De lave notene", [
         ["note", { n: ["C4", "D4", "E4", "F4"] }, "Se på hvor notene bor. C har egen strek."]], { type: "kort", toner: ["C4", "D4", "E4", "F4", "G4"], slag: "begge", runder: 10 }),
