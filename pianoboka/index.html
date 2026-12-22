@@ -30,6 +30,8 @@ h2{font-size:clamp(24px,5vw,32px);line-height:1.08;margin:0;font-weight:800}
 .big.teal{background:var(--teal)}
 .pill{min-height:44px;padding:4px 16px;border-radius:99px;border:3px solid var(--line);background:var(--card);font-weight:700}
 @keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes lys{50%{filter:brightness(1.12);box-shadow:0 0 0 4px #ffd23f,0 0 22px 8px #ffd23f}}
+@keyframes hopp{50%{transform:translateY(-10px)}}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .topp{display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:0 auto;padding:10px 16px 0}
@@ -88,15 +90,16 @@ h2{font-size:clamp(24px,5vw,32px);line-height:1.08;margin:0;font-weight:800}
 .face{flex:none;display:flex}
 .face svg{width:60px;height:60px}
 .say p{margin:0;flex:1;font-size:18px;font-weight:600}
-.track{display:flex;gap:6px;overflow-x:auto;padding:24px 10px 12px;background:var(--card);border:3px solid var(--line);border-radius:20px;scroll-behavior:smooth;min-height:84px;align-items:flex-start}
+.track{position:relative;display:flex;gap:6px;overflow-x:auto;padding:24px 10px 12px;background:var(--card);border:3px solid var(--line);border-radius:20px;scroll-behavior:smooth;min-height:84px;align-items:flex-start}
 .lh{flex:none;position:sticky;left:-10px;z-index:3;background:var(--card);display:flex;flex-direction:column;gap:10px;padding:0 8px 0 10px;margin:-8px 0 -8px -10px;padding-block:8px}
 .lh svg{width:44px;height:44px;display:block}
 .col{flex:none;display:flex;flex-direction:column;gap:10px;width:calc(var(--w) * 42px);min-width:34px;transition:opacity .2s}
 .nb{position:relative;display:grid;place-items:center;height:44px;width:100%;border-radius:22px;background:var(--c);border:3px solid var(--line);color:#1d1a2f;font-weight:800;font-size:20px;transition:transform .15s}
 .nb i{position:absolute;top:-10px;right:-6px;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--line);font:800 13px/18px "Baloo 2",sans-serif;text-align:center;color:#1d1a2f}
-.nb.blk{background:#2b2740;color:#fff}
 .nb.empty{visibility:hidden}
-.nb.ok::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;background:#1fb5a8;border-radius:19px;color:#fff}
+.fb{flex:none;position:relative;display:grid;place-items:center;width:76px;height:60px;background:#fff;border:3px solid var(--line);border-radius:14px}
+.fb svg{width:58px;height:46px;display:block}
+.fb.ok::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;background:#1fb5a8;border-radius:10px;color:#fff;font-weight:800;font-size:30px}
 .col.cur .nb:not(.empty){transform:scale(1.18);box-shadow:0 0 0 4px #fff,0 0 0 7px var(--line)}
 .col.done{opacity:.3}
 .prog{margin:8px 4px 10px;font-weight:700;color:var(--soft)}
@@ -113,7 +116,12 @@ h2{font-size:clamp(24px,5vw,32px);line-height:1.08;margin:0;font-weight:800}
 .kw[data-f=""]::before,.kk[data-f=""]::before{display:none}
 .kk.want{background:#ff4f3b}
 .hint{box-shadow:inset 0 0 0 6px #ffd23f}
-.kk.hint{background:#ffd23f}
+.kk.hint,.kk.finn{background:#ffd23f}
+.kw.finn{background:color-mix(in srgb,var(--c) 45%,#fff)}
+.finn{animation:lys 1.1s ease-in-out infinite}
+.kk.hint{box-shadow:0 0 0 5px #fff,0 0 0 9px #ff4f3b}
+.peker::after{content:"👇";position:absolute;bottom:14%;left:50%;translate:-50% 0;font-size:clamp(22px,4.6vw,40px);line-height:1;filter:drop-shadow(0 0 1px #1d1a2f) drop-shadow(0 0 1px #1d1a2f) drop-shadow(0 2px 1px #1d1a2f);animation:hopp .8s ease-in-out infinite;pointer-events:none}
+.kw.peker::after{bottom:30%}
 .kw.found::before{content:"★";position:absolute;top:8px;left:50%;translate:-50% 0;color:#f5a400;font-size:28px;line-height:1}
 .kk.found{background:#1fb5a8}
 .kw.down{background:#e4e2ee}
@@ -258,14 +266,17 @@ h2{font-size:clamp(24px,5vw,32px);line-height:1.08;margin:0;font-weight:800}
 {
 /* ============ INNHOLD – endre boka her ============
    Hver leksjon har en fast id (ikke endre den, ellers mistes stjernene).
-   find: tangenter barnet skal finne.  notes: tonene i rekkefølge.
+   find: tangenter barnet skal finne (de lyser til de er funnet). hva/mik/feil: tekstene i «Spill nå».  notes: tonene i rekkefølge.
    "E4:2" = lang tone, "C4:.5" = kort tone, "C3+E4" = to tangenter samtidig.
    Oktav 3 = venstre hånd (bjørnen), oktav 4 og opp = høyre hånd (fuglen). */
 const BOOK=[
  {t:'Bli kjent med pianoet',m:'Bronsemedalje',mc:'#d98a4e',c:'#ffd23f',ls:[
-  {id:'hoyt-lavt',t:'Høyt og lavt',range:['C3','C5'],find:['C3','C5'],say:'Bjørnen brummer lavt helt til venstre. Fuglen synger høyt helt til høyre. Trykk på den aller laveste og den aller høyeste hvite tangenten!'},
-  {id:'tvillinger',t:'Svarte tvillinger',range:['C3','B4'],find:['C#3','D#3','C#4','D#4'],say:'Noen svarte tangenter står to og to, som tvillinger. Finn alle de svarte tvillingene!'},
-  {id:'finn-c',t:'Finn den røde C',range:['C3','C5'],find:['C3','C4','C5'],say:'C er rød. Den bor rett til venstre for de svarte tvillingene. Finn alle de røde C-ene!'}]},
+  {id:'hoyt-lavt',t:'Høyt og lavt',range:['C3','C5'],find:['C3','C5'],dyr:{C3:'bear',C5:'chick'},say:'Bjørnen brummer lavt helt til venstre. Fuglen synger høyt helt til høyre. Trykk på den aller laveste og den aller høyeste hvite tangenten! De lyser.',
+   hva:rest=>rest[0]==='C3'?'den laveste tangenten, helt til venstre':'den høyeste tangenten, helt til høyre',mik:'en lav C og en høy C',feil:()=>'Den er i midten.'},
+  {id:'tvillinger',t:'Svarte tvillinger',range:['C3','B4'],find:['C#3','D#3','C#4','D#4'],say:'Noen svarte tangenter står to og to, som tvillinger. De lyser gult. Trykk på alle de svarte tvillingene!',
+   hva:()=>'de svarte tvillingene som lyser gult',mik:'de svarte tvillingene',feil:n=>n.includes('#')?'Den har to søsken. Tvillinger står bare to og to.':'Den er hvit. Tvillingene er svarte.'},
+  {id:'finn-c',t:'Finn den røde C',range:['C3','C5'],find:['C3','C4','C5'],say:'C er rød. Den bor rett til venstre for de svarte tvillingene. Trykk på alle de røde C-ene som lyser!',
+   hva:()=>'de røde C-ene som lyser',mik:'de røde C-ene',feil:n=>`Det var ${fargeNavn(n)}. C er rød.`}]},
  {t:'Høyre hånd – fuglen',m:'Sølvmedalje',mc:'#c9d1dc',c:'#5ab0ff',ls:[
   {id:'tommel',t:'Tommelen sier hei',range:['C4','G4'],notes:'C4 C4 C4 C4:2',say:'Legg høyre hånd på tangentene. Tommelen er finger 1, og den bor på den røde C-en. Spill fire ganger – den siste er lang!'},
   {id:'opp-ned',t:'Opp og ned',range:['C4','G4'],notes:'C4 D4 C4 D4 C4 D4 C4:2',say:'Tommelen og pekefingeren går på tur: rød C, oransje D, rød C, oransje D.'},
@@ -432,31 +443,41 @@ function open(i){
  }
  restart();
 }
+// Et lite utsnitt av pianoet (C, D og E) med tangenten barnet leter etter i farge. I «Høyt og lavt» er det bjørnen og fuglen.
+function finnBilde(n){
+ const l=L[LI];if(l.dyr)return l.dyr[n]==='bear'?BEAR():BIRD();
+ const m=midi(n)%12,sv=(x,k)=>`<rect x="${x}" y="2" width="11" height="24" rx="2" fill="${m===k?'#ffd23f':'#1d1a2f'}" stroke="#1d1a2f" stroke-width="2"/>`;
+ return `<svg viewBox="0 0 56 44" aria-hidden="true">${[0,2,4].map((k,i)=>`<rect x="${2+i*17.3}" y="2" width="17.3" height="40" rx="3" fill="${m===k?COL.C:'#fff'}" stroke="#1d1a2f" stroke-width="2"/>`).join('')}${sv(13.8,1)}${sv(31.1,3)}</svg>`;
+}
 function renderTargets(){
  const l=L[LI];
- track.innerHTML=l.find.map(n=>`<div class="col" style="--w:1.3"><span class="nb${n.includes('#')?' blk':''}${found.has(n)?' ok':''}" style="--c:${COL[n[0]]}">${n.includes('#')?'':lab(n[0])}</span></div>`).join('');
+ track.innerHTML=l.find.map(n=>`<div class="fb${found.has(n)?' ok':''}">${finnBilde(n)}</div>`).join('');
  $('prog').textContent=`${found.size} av ${l.find.length} funnet`;
  visNaa();
 }
+// Noteraden følger tonen man er på. Til starten hopper den rett tilbake, og en gang til i neste bilde: en rulling som er
+// i gang når sangen stoppes, kan ellers dra raden litt videre.
+function rull(x){
+ if(x>0){track.scrollTo({left:x});return}
+ const start=()=>track.scrollTo({left:0,behavior:'instant'});start();requestAnimationFrame(()=>{if(!cur)start()});
+}
 function update(){
- kb.querySelectorAll('.want').forEach(k=>k.classList.remove('want'));
- if(L[LI].find)return;
+ kb.querySelectorAll('.want,.finn').forEach(k=>k.classList.remove('want','finn','peker'));
+ if(L[LI].find){L[LI].find.filter(n=>!found.has(n)).forEach((n,i)=>{const k=keyEl(n);if(k){k.classList.add('finn');if(!i)k.classList.add('peker')}});return}
  if(cur<steps.length)steps[cur].n.forEach(n=>{const k=keyEl(n);if(k){k.classList.add('want');k.dataset.f=FING[n]||''}});
  const cols=track.querySelectorAll('.col');
  cols.forEach((c,k)=>{c.classList.toggle('cur',k===cur);c.classList.toggle('done',k<cur)});
- const c=cols[Math.min(cur,cols.length-1)];if(c)track.scrollTo({left:c.offsetLeft-track.clientWidth/3});
+ const c=cols[Math.min(cur,cols.length-1)];rull(cur&&c?c.offsetLeft-track.clientWidth/3:0);
  $('prog').textContent=`${Math.min(cur,steps.length)} av ${steps.length} toner`;
  visNaa();
 }
 // «Spill nå»: tonen (eller tonene) barnet skal spille, med farge, navn og finger.
 const tnavn=n=>lab(n[0])+(n.includes('#')?'♯':'');
 const fargeNavn=n=>n.includes('#')?`${tnavn(n)} (svart)`:`${lab(n[0])} (${CNAME[n[0]]})`;
-// Finn-leksjonene: hva som mangler. Med mikrofonen sies tonene med navn, fordi et ekte piano har mange av hver.
+// Finn-leksjonene: hvilke tangenter som mangler, sagt slik at det kan følges uten å lese forklaringen øverst.
 function finnTekst(){
  const l=L[LI],rest=l.find.filter(n=>!found.has(n));if(!rest.length)return 'Alle funnet!';
- const kl=[...new Set(rest.map(kls))];
- return M.paa?`Spill ${kl.map(fargeNavn).join(' eller ')} på pianoet (${found.size} av ${l.find.length} funnet)`
-  :`Finn ${rest.length===l.find.length?'tangentene':'resten'} (${found.size} av ${l.find.length})`;
+ return M.paa?`Spill ${l.mik} på pianoet`:`Trykk på ${l.hva(rest)}`;
 }
 const boble=x=>`<span class="nb2${x.includes('#')?' blk':''}" style="--c:${COL[x[0]]}">${tnavn(x)}${FING[x]?`<i>${FING[x]}</i>`:''}</span>`;
 function visNaa(tekst,kl){
@@ -464,7 +485,7 @@ function visNaa(tekst,kl){
  if(kl){void nk.offsetWidth;nk.classList.add(kl)}
  let need;
  if(l.find){need=l.find.filter(n=>!found.has(n));
-  nn.innerHTML=!need.length?'<span class="nb2">★</span>':M.paa?[...new Set(need.map(kls))].map(x=>boble(x+'0')).join(''):'<span class="nb2">?</span>';
+  nn.innerHTML=need.length?`<span class="fb">${finnBilde(need[0])}</span>`:'<span class="nb2">★</span>';
   $('naaT').textContent=tekst||finnTekst();return}
  if(cur>=steps.length){nn.innerHTML='<span class="nb2">★</span>';$('naaT').textContent=tekst||'Ferdig!';return}
  need=steps[cur].n;const n=need[0];
@@ -491,16 +512,17 @@ function stegFerdig(mik){
  else visNaa(`Bra! Nå ${need.filter(x=>!hit.has(x)).map(fargeNavn).join(' og ')} også, samtidig.`);
 }
 function sjekk(n,mik){
+ if(demoOn&&!mik&&L[LI].find)stopDemo();
  if(demoOn||!$('ov').hidden||view!=='lesson')return;
  const l=L[LI];
  if(l.find){
   // Fra mikrofonen teller tonenavnet: den nærmeste av de samme tonene som ikke er funnet ennå.
   const lik=l.find.filter(x=>mik?kls(x)===kls(n):x===n),ny=lik.filter(x=>!found.has(x)).sort((a,b)=>Math.abs(midi(a)-midi(n))-Math.abs(midi(b)-midi(n)));
-  if(ny.length){found.add(ny[0]);const k=keyEl(ny[0]);if(k)k.classList.add('found');renderTargets();
+  if(ny.length){found.add(ny[0]);const k=keyEl(ny[0]);if(k)k.classList.add('found');renderTargets();update();
    if(found.size===l.find.length){visNaa('Ja! Alle funnet!','ja');setTimeout(()=>finish(3),500)}
-   else visNaa(`Ja! ${fargeNavn(n)} var riktig. ${finnTekst()}`,'ja')}
-  else if(lik.length)visNaa(`${fargeNavn(n)} har du allerede funnet. ${finnTekst()}`,'nei');
-  else if(mik)visNaa(`Det var ${fargeNavn(n)}. ${finnTekst()}`,'nei');
+   else visNaa(`Ja! ${finnTekst()}`,'ja')}
+  else if(lik.length)visNaa(`Den har du funnet. ${finnTekst()}`,'nei');
+  else{if(!mik)bad(n);visNaa(`${mik&&l.dyr?`Det var ${fargeNavn(n)}.`:l.feil(n)} ${finnTekst()}`,'nei')}
   return;
  }
  if(cur>=steps.length)return;
@@ -607,11 +629,18 @@ function mikRunde(){
 }
 $('mik').onclick=()=>M.paa?mikAv():mikPaa();
 if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))$('mik').hidden=true;
-function hint(){
- const l=L[LI];l.find.filter(n=>!found.has(n)).forEach(n=>{const k=keyEl(n);if(k){k.classList.add('hint');setTimeout(()=>k.classList.remove('hint'),1600)}});
+// «Vis meg» i finn-leksjonene: tangentene som mangler, lyser og klinger én for én. Det teller ikke som funnet.
+function visFinn(){
+ if(demoOn){stopDemo();return}
+ audio();demoOn=true;$('demo').textContent='■ Stopp';
+ const rest=L[LI].find.filter(n=>!found.has(n));let k=0;
+ const step=()=>{if(!demoOn)return;kb.querySelectorAll('.finn,.hint').forEach(e=>e.classList.remove('finn','peker','hint'));
+  if(k>=rest.length){stopDemo();return}
+  const n=rest[k++],e=keyEl(n);if(e)e.classList.add('hint');tone(n,.7);demoT=setTimeout(step,850)};
+ step();
 }
 function demo(){
- const l=L[LI];if(l.find){hint();return}
+ const l=L[LI];if(l.find){visFinn();return}
  if(demoOn){stopDemo();return}
  audio();demoOn=true;$('demo').textContent='■ Stopp';cur=0;hit.clear();
  let k=0;
@@ -621,7 +650,9 @@ function demo(){
 }
 function stopDemo(quiet){
  const was=demoOn;demoOn=false;clearTimeout(demoT);
- if(!quiet&&was){$('demo').textContent='▶ Hør sangen';restart()}
+ if(quiet||!was)return;
+ if(L[LI].find){$('demo').textContent='Vis meg';kb.querySelectorAll('.hint').forEach(k=>k.classList.remove('hint'));update();return}
+ $('demo').textContent='▶ Hør sangen';restart()
 }
 
 /* ============ Belønning ============ */
