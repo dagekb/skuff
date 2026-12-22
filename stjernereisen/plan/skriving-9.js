@@ -7,7 +7,7 @@ plan("skriving", 9, {
     "Sette komma riktig, også rundt leddsetninger og innskudd",
     "Kjenne igjen leddsetninger og variere hvordan setningene begynner",
     "Skrive klart, uten tunge ord og unødig passiv",
-    "Bruke språklige virkemidler med vilje",
+    "Kjenne igjen etos, patos og logos, og bruke språklige virkemidler med vilje",
     "Drøfte en sak fra flere sider og vise til kilder",
     "Skrive nyheter, og fortelle fra ulike synsvinkler",
     "Velge bilder, utsnitt og form som passer til teksten",
@@ -18,12 +18,12 @@ plan("skriving", 9, {
     "Finne og rette bokmålsformer i egne nynorsktekster"
   ],
   ikke: [
-    ["Retorikk: etos, patos og logos i en debatt", 10],
+    ["Debatt: svare saklig på motargumenter og overbevise", 10],
     ["Tolke en novelle eller et dikt skriftlig", 10],
     ["De valgfrie formene på nynorsk", 10],
     ["Vurdere og bearbeide lange tekster selv", 10],
-    ["Skrive tolkninger av hele romaner", 11],
-    ["Norrønt språk og urnordisk", 12]
+    ["Skrive en retorisk analyse av en tekst", 11],
+    ["Sammenligne norsk med norrønt", 12]
   ],
   uten: {},
   kap: [

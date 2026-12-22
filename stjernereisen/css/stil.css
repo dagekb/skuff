@@ -212,7 +212,7 @@ dialog::backdrop{background:#0b0820b3}
 .fork-bunn .knapp{min-width:104px}
 .ftabb{overflow-x:auto}
 .ftab{border-collapse:collapse;margin:6px auto;font-weight:700}.ftab td,.ftab th{border:2px solid var(--kant);padding:6px 12px;text-align:center}.ftab th{background:color-mix(in srgb,var(--l) 42%,var(--kort))}.ftab td{background:var(--felt)}:root[data-tema="mork"] .ftab:not(.fark) th{background:color-mix(in srgb,var(--l) 28%,var(--kort))}
-@media(max-width:480px){.valg.kort.trang .valgk{font-size:17px;padding:8px}.ftab{font-size:.88em}.ftab td,.ftab th{padding:5px 7px}}
+@media(max-width:480px){.valg.kort.trang .valgk{font-size:17px;padding:8px}.ftab{font-size:.88em;-webkit-hyphens:auto;hyphens:auto}.ftab td,.ftab th{padding:5px 7px}}
 .oversikt{width:100%;font-size:15px}.oversikt td,.oversikt th{padding:4px 6px}
 .fsteg{overflow-x:auto}.fsteg>div{display:flex;flex-direction:column;align-items:safe center;padding:4px 0;font-size:23px;text-align:center}.fsteg math.stor{display:inline math}.fsteg small{font-size:16px;color:var(--svak);font-weight:600}
 @font-face{font-family:"Skuff Matte";src:url("../fonter/stix-math.woff2") format("woff2");font-display:swap}
@@ -304,3 +304,6 @@ msqrt{margin-right:var(--rotluft,0)}
 .brikke.bilde{background:var(--kort);color:var(--ink);font-size:34px;padding:4px 10px;min-width:60px;min-height:58px}.steg1{display:flex;justify-content:center;gap:14px;margin:4px 0 2px}.steg1 .brikke{min-width:64px;font-size:20px}
 /* Tre bildekort i to kolonner: det siste midt under */
 @media(max-width:480px){.valg.fig:not(.bred)>.valgk:nth-child(3):last-child{grid-column:1/-1;justify-self:center;width:calc(50% - 5px);min-width:130px}}
+/* Lange navn på kurvene skal ikke deles midt i ordet på mobil */
+@media(max-width:480px){.kurvkn.lang1{font-size:15px}.kurvkn.lang2{font-size:12.5px}}
+.ofig{overflow-wrap:break-word}

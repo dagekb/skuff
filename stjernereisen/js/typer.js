@@ -238,7 +238,7 @@ TYPER.sorter = {
   fasit: o => `<ul class="fasitliste">${o.kurver.map((k, i) => `<li><b>${T(k)}${/[?!:]$/.test(k) ? "" : ":"}</b> ${visListe(o.ting.filter(t => t[1] === i).map(t => t[0]), o.ting.some(t => /, /.test(t[0])) ? "; " : ", ") || "ingen"}</li>`).join("")}</ul>`,
   bygg(el, o, api) {
     const l = stokk(o.ting), lyd = bildelyd(o, l.map(t => t[0])), hvor = l.map(() => -1), topp = E("div", "sortkort"), rad = E("div", "kurver"); el.append(topp, rad);
-    const kb = o.kurver.map((k, j) => { const d = E("div", "kurv"), b = E("button", "kurvkn", T(k)), i = E("div", "kurvi"); b.onclick = () => { const n = hvor.indexOf(-1); if (n < 0) return; hvor[n] = j; tegn(); lyd.si(hvor.indexOf(-1)) || PLING.trykk(); }; d.append(b, i); rad.append(d); return i; });
+    const kb = o.kurver.map((k, j) => { const n = Math.max(...String(k).replace(/\{en:|[}*]/g, "").split(/[\s\/\u00ad-]+/).map(w => w.length)), d = E("div", "kurv"), b = E("button", "kurvkn" + (n > 15 ? " lang2" : n > 12 ? " lang1" : ""), T(k)), i = E("div", "kurvi"); b.onclick = () => { const n = hvor.indexOf(-1); if (n < 0) return; hvor[n] = j; tegn(); lyd.si(hvor.indexOf(-1)) || PLING.trykk(); }; d.append(b, i); rad.append(d); return i; });
     const tegn = () => { const n = hvor.indexOf(-1); topp.innerHTML = n < 0 ? `<span class="tomt">Alt er sortert. Trykk på et kort for å flytte det.</span>` : `<div class="sortnaa${lyd.ord[n] ? " medlyd" : ""}${l[n][0].f || bareBilde(l[n][0]) ? " bare" : ""}"><div>${visBit(l[n][0])}</div></div><small>${l.filter((_, i) => hvor[i] < 0).length} igjen</small>`; const kort = topp.querySelector(".medlyd"); if (kort) { kort.setAttribute("role", "button"); kort.setAttribute("aria-label", "Hør ordet"); kort.onclick = () => lyd.si(n); } kb.forEach((d, j) => { d.innerHTML = ""; l.forEach((t, i) => { if (hvor[i] !== j) return; const b = E("button", "brikke liten", visBit(t[0])); b.onclick = () => { hvor[i] = -1; PLING.trykk(); tegn(); }; b.dataset.i = i; d.append(b); }); }); api.endret(); }; tegn();
     return {
       klar: () => !hvor.includes(-1),
@@ -447,6 +447,19 @@ if (typeof window === "undefined") Object.assign(globalThis, { TYPER, sjekkOppga
 
 /* ---------- Plass på smale skjermer ----------
    En lang formel kan ikke brytes. Får den ikke plass i en knapp, brukes først én kolonne, så mindre skrift (aldri under 70 %). */
+// Utregninger og tabeller som er bredere enn kortet på mobil, får litt mindre skrift (minst 70 %). Er det ikke nok, kan de rulles.
+function passFig(rot = document) {
+  rot.querySelectorAll(".fsteg:not([data-pass]),.ftabb:not([data-pass])").forEach(e => {
+    if (!e.clientWidth) return; e.dataset.pass = 1; if (e.scrollWidth <= e.clientWidth + 1) return;
+    const l = e.matches(".fsteg") ? [...e.children] : [...e.querySelectorAll("table")], px = l.map(x => parseFloat(getComputedStyle(x).fontSize)), sm = [...e.querySelectorAll("small")], spx = sm.map(x => parseFloat(getComputedStyle(x).fontSize));
+    for (let k = .94; k > .69 && e.scrollWidth > e.clientWidth + 1; k -= .06) { l.forEach((x, i) => { x.style.fontSize = rd(px[i] * k) + "px"; }); sm.forEach((x, i) => { x.style.fontSize = rd(Math.max(13, spx[i] * k)) + "px"; }); }
+  });
+}
+if (typeof MutationObserver === "function" && typeof document !== "undefined" && document.documentElement) {
+  let venter = false; const kjor = () => { venter = false; passFig(); };
+  new MutationObserver(() => { if (!venter) { venter = true; requestAnimationFrame(kjor); } }).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.fonts) document.fonts.ready.then(() => { document.querySelectorAll("[data-pass]").forEach(e => e.removeAttribute("data-pass")); passFig(); });
+}
 function passInn(el) {
   const kn = [...el.querySelectorAll("button.valgk, button.parkn, button.rekkek, button.brikke")]; if (!kn.length || !el.isConnected) return;
   const over = b => { const h = b.getBoundingClientRect().right, s = getComputedStyle(b), kant = h - parseFloat(s.paddingRight) / 2; return !!h && (b.scrollWidth > b.clientWidth + 1 || [...b.querySelectorAll("math")].some(m => m.getBoundingClientRect().right > kant)); };

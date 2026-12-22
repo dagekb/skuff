@@ -12,7 +12,9 @@ const ord = (d, v) => typeof d === "string" ? F.ord(d, v) : F.ord(d.flatMap(x =>
 // Omtrentlig bredde på en tekst med skriftstørrelse s
 const bredde = (t, s) => [...t].reduce((a, c) => a + (c === " " ? .26 : /[ijl.,:;!'|]/.test(c) ? .31 : /[rtf()-]/.test(c) ? .39 : /[mwMWæÆ…]/.test(c) ? .95 : c.codePointAt(0) > 9000 ? 1.25 : /[A-ZØÅ]/.test(c) ? .73 : /[\d«»]/.test(c) ? .65 : .6), 0) * s;
 // Tekst på et ark, linje for linje. {farge:ord} gir farge. d: tid mellom linjene
-const biter = s => s.split(/(\{[a-z]+:[^}]*\})/).map(x => { const m = /^\{([a-z]+):([^}]*)\}$/.exec(x); return m ? `<tspan fill="${FARGE[m[1]]}">${escT(m[2])}</tspan>` : escT(x); }).join("");
+// Farge på tekst som skal leses: css-variablene har god kontrast på kortet i begge temaer
+const lesf = f => f === "graa" ? "var(--svak)" : /^(rod|bla|gronn|oransje|lilla|rosa|turkis)$/.test(f) ? `var(--${f})` : FARGE[f];
+const biter = s => s.split(/(\{[a-z]+:[^}]*\})/).map(x => { const m = /^\{([a-z]+):([^}]*)\}$/.exec(x); return m ? `<tspan fill="${lesf(m[1])}">${escT(m[2])}</tspan>` : escT(x); }).join("");
 // Lange linjer deles, så skriften ikke blir liten på mobil. Fargen følger med over linjeskiftet
 const brekk = (x, s, m) => { const l = [""], ren = q => q.replace(/\{[a-z]+:|\}/g, ""); if (bredde(ren(x), s) <= m) return [x]; x.split(" ").forEach(w => { const p = l[l.length - 1]; p && bredde(ren(p + " " + w), s) > m ? l.push(w) : l[l.length - 1] = p ? p + " " + w : w; }); let a = null; return l.map(q => { const y = a ? `{${a}:${q}` : q, i = y.lastIndexOf("{"); a = i >= 0 && !y.slice(i).includes("}") ? /\{(\w+)/.exec(y.slice(i))[1] : null; return a ? y + "}" : y; }); };
 const ark = (l, { s = 19, d = .5, ramme = true } = {}) => {
@@ -23,18 +25,18 @@ const ark = (l, { s = 19, d = .5, ramme = true } = {}) => {
 // Feil over, strøket ut, og riktig under
 const rett = (feil, ok, s = 26) => {
   s = Math.max(s, 20); const x = brekk(feil, s, 280), y = brekk(ok, s, 280), b = Math.max(...[...x, ...y].map(q => bredde(q, s))) + 64, h = s * 1.35, y0 = s * 1.25 + (x.length - 1) * h + s * 1.5;
-  return F.svg(b, y0 + (y.length - 1) * h + s * .65, F.tx(20, s * 1.25, "✗", { s, f: "rod" }) + x.map((q, i) => F.tx(44, s * 1.25 + i * h, q, { s, f: "rod", a: "start" })).join("") + A.tegn(x.map((q, i) => F.linje(40, s * .95 + i * h, 46 + bredde(q, s), s * .95 + i * h, { f: "rod", b: 3.5 })).join(""), .7, .5) + A.inn(F.tx(20, y0, "✓", { s, f: "gronn" }) + y.map((q, i) => F.tx(44, y0 + i * h, q, { s, f: "gronn", a: "start" })).join(""), 1.4), { alt: `Feil: ${feil}. Riktig: ${ok}.`, maks: Math.min(520, b * 1.2) });
+  return F.svg(b, y0 + (y.length - 1) * h + s * .65, F.tx(20, s * 1.25, "✗", { s, f: lesf("rod") }) + x.map((q, i) => F.tx(44, s * 1.25 + i * h, q, { s, f: lesf("rod"), a: "start" })).join("") + A.tegn(x.map((q, i) => F.linje(40, s * .95 + i * h, 46 + bredde(q, s), s * .95 + i * h, { f: "rod", b: 3.5 })).join(""), .7, .5) + A.inn(F.tx(20, y0, "✓", { s, f: lesf("gronn") }) + y.map((q, i) => F.tx(44, y0 + i * h, q, { s, f: lesf("gronn"), a: "start" })).join(""), 1.4), { alt: `Feil: ${feil}. Riktig: ${ok}.`, maks: Math.min(520, b * 1.2) });
 };
 // Ord som legges i kasser: kasser([["en", ["hund", "bil"]], ["et", ["hus"]]])
 const kasser = (l, { s = 19 } = {}) => {
-  const w = Math.max(104, Math.min(150, Math.max(...l.map(k => Math.max(k[0].length * 10, ...k[1].map(x => bredde(x, s))))) + 22)), h = 48 + Math.max(...l.map(k => k[1].length)) * 27; let ut = "", n = 0;
-  l.forEach(([t, o], i) => { const x = 4 + i * (w + 10), f = FARGE[FREK[i]]; ut += `<rect x="${x}" y="4" width="${w}" height="${h}" rx="14" fill="${f}" fill-opacity=".14" stroke="${f}" stroke-width="3"/>` + F.tx(x + w / 2, 28, t, { s: Math.min(18, (w - 12) / t.length * 1.8), f: FREK[i] }); o.forEach((q, j) => { ut += A.flytt(A.vis(F.tx(x + w / 2, 54 + j * 27, q, { s }), .3 + n * .35, .2), { fra: [0, -30], d: .3 + n++ * .35, v: .4 }); }); });
+  const w = Math.max(l.length > 3 ? 84 : 104, Math.min(150, Math.max(...l.map(k => Math.max(k[0].length * 10, ...k[1].map(x => bredde(x, s))))) + (l.length > 3 ? 14 : 22))), h = 48 + Math.max(...l.map(k => k[1].length)) * 27; let ut = "", n = 0;
+  l.forEach(([t, o], i) => { const x = 4 + i * (w + 10), f = FARGE[FREK[i]]; ut += `<rect x="${x}" y="4" width="${w}" height="${h}" rx="14" fill="${f}" fill-opacity=".14" stroke="${f}" stroke-width="3"/>` + F.tx(x + w / 2, 28, t, { s: Math.min(18, (w - 12) / t.length * 1.8), f: lesf(FREK[i]) }); o.forEach((q, j) => { ut += A.flytt(A.vis(F.tx(x + w / 2, 54 + j * 27, q, { s }), .3 + n * .35, .2), { fra: [0, -30], d: .3 + n++ * .35, v: .4 }); }); });
   return F.svg(l.length * (w + 10), h + 10, ut, { alt: l.map(k => k[0] + ": " + k[1].join(", ")).join(". "), maks: l.length * (w + 10) * 1.15 });
 };
 // Snakkeboble
 const boble = (t, e = "🙂", s = 20) => { const b = Math.max(90, bredde(t, s) + 36); return F.svg(b + 74, 88, `<text x="32" y="74" font-size="50" text-anchor="middle">${e}</text>` + A.inn(`<path d="M80 6h${rd(b - 20)}q12 0 12 12v28q0 12-12 12H92L72 70l4-14q-8-2-8-10V18q0-12 12-12z" fill="var(--kort)" stroke="var(--ink)" stroke-width="2.6"/>` + F.tx(68 + b / 2 + 2, 39, t, { s }), .3), { alt: t, maks: Math.min(520, (b + 74) * 1.15) }); };
 // Tidslinje med fortid og nåtid
-const tid = (f, n, e = "") => F.svg(330, 118, F.linje(14, 62, 318, 62, { pil: true }) + A.inn(`<circle cx="80" cy="62" r="9" fill="${FARGE.oransje}" stroke="#1d1a2f" stroke-width="2.5"/>` + F.tx(80, 38, f, { s: 22, f: "oransje" }) + F.tx(80, 92, "I går", { s: 16 }), .3) + A.inn(`<circle cx="236" cy="62" r="9" fill="${FARGE.gronn}" stroke="#1d1a2f" stroke-width="2.5"/>` + F.tx(236, 38, n, { s: 22, f: "gronn" }) + F.tx(236, 92, "Nå", { s: 16 }), 1.1) + (e ? A.flytt(`<text x="236" y="112" font-size="22" text-anchor="middle">${e}</text>`, { fra: [-156, 0], d: .3, v: 1 }) : ""), { alt: `I går: ${f}. Nå: ${n}.`, maks: 380 });
+const tid = (f, n, e = "", u = ["I går", "Nå"]) => F.svg(330, e ? 126 : 104, F.linje(14, 62, 318, 62, { pil: true }) + A.inn(`<circle cx="80" cy="62" r="9" fill="${FARGE.oransje}" stroke="#1d1a2f" stroke-width="2.5"/>` + F.tx(80, 38, f, { s: 22, f: lesf("oransje") }) + F.tx(80, 92, u[0], { s: 16 }), .3) + A.inn(`<circle cx="236" cy="62" r="9" fill="${FARGE.gronn}" stroke="#1d1a2f" stroke-width="2.5"/>` + F.tx(236, 38, n, { s: 22, f: lesf("gronn") }) + F.tx(236, 92, u[1], { s: 16 }), 1.1) + (e && u[1] !== "Nå" ? A.inn(`<text x="80" y="118" font-size="22" text-anchor="middle">${e}</text>`, .5) : e ? A.flytt(`<text x="236" y="118" font-size="22" text-anchor="middle">${e}</text>`, { fra: [-156, 0], d: .3, v: 1 }) : ""), { alt: `${u[0]}: ${f}. ${u[1]}: ${n}.`, maks: 380 });
 const tab = F.tabell;
 // Fire ord på rad der bare én rekkefølge er mulig når det første ordet er gitt.
 const nabo = (a, b) => a.length === b.length && [...a].filter((c, i) => c !== b[i]).length === 1;
@@ -142,7 +144,7 @@ ferdighet({
   ],
   oppgave(n, r) {
     const VAN = AB.filter(x => ["ny", "gammel", "grønn", "hvit", "svart", "lett", "liten", "billig", "trygg", "nydelig"].includes(x[0])), a = r.av(n < 3 ? AB.filter(x => !["liten", "svart", "lett", "billig", "nydelig"].includes(x[0])) : n > 4 ? VAN : AB), k = r.hel(0, 2), et = k === 1 || k === 2 && r.sjanse(.5), w = r.av(et ? ANT : ANE), foran = ["en", "et", r.av(["to", "tre", "mange"])][k], bak = k === 2 ? w[1] : w[0], sv = a[k], fe = [...new Set([a[0], a[1], a[2]])].filter(x => x !== sv), los = [{ t: `${["Etter **en**", "Etter **et**", "I flertall"][k]} heter det **${sv}**.`, f: tab([["en / ei", "et", "flere"], a]) }], hint = `Si «${foran} … ${bak}» høyt.`;
-    if (n < 3) return { type: r.sjanse(.5) ? "valg" : "fyll", sp: "Hvilken form passer?", fig: bilde(k === 2 ? `${w[2]} ${w[2]}` : w[2], 56), tekst: `${foran} [${sv}|${fe.join("|")}] ${bak}`, svar: sv, feil: fe, hint, losning: los };
+    if (n < 3) { const o = { sp: "Hvilken form passer?", fig: bilde(k === 2 ? `${w[2]} ${w[2]}` : w[2], 56), hint, losning: los }; return r.sjanse(.5) ? { ...o, type: "valg", sp: `Hvilken form passer? **${foran} … ${bak}**`, svar: sv, feil: fe } : { ...o, type: "fyll", tekst: `${foran} [${sv}|${fe.join("|")}] ${bak}` }; }
     if (n === 3 || r.sjanse(n < 5 ? .4 : .2)) return { type: "tekst", sp: `Skriv riktig form av **${a[0]}**: ${foran} … ${bak}`, fig: bilde(k === 2 ? `${w[2]} ${w[2]}` : w[2], 56), svar: sv, hint, losning: los, haand: false };
     const [x, y, z] = r.trekk(n > 4 ? VAN : AB, 3), p = r.av(ANE), q = r.av(ANT), s = r.av(ANE.filter(o => o !== p)); return { type: "fyll", sp: "Skriv adjektivene i riktig form.", tekst: `en [${x[0]}] (${x[0]}) ${p[0]}, et [${y[1]}] (${y[0]}) ${q[0]} og to [${z[2]}] (${z[0]}) ${s[1]}`, svar: x[0] + y[0] + z[0], hint: "Se på det lille ordet foran: en, et eller to.", losning: [{ t: `En **${x[0]}** ${p[0]}, et **${y[1]}** ${q[0]} og to **${z[2]}** ${s[1]}.`, f: tab([["en / ei", "et", "flere"], x, y, z]) }] };
   },
@@ -192,7 +194,7 @@ ferdighet({
   id: "s3-da-naar", fag: "skriving", trinn: 3, kap: K3C, navn: "Da eller når?", ikon: "da/når", om: "Den gang da, hver gang når.",
   forklar: () => [
     { t: "**Da** og **når** forteller begge om tid. Men de kan ikke byttes om.", f: F.brikker(["da", "når"], { s: 40, farger: ["oransje", "gronn"] }) },
-    { t: "**Da** bruker vi om noe som skjedde **én gang** før: **Da** jeg var fire år, fikk jeg en lillebror.", f: tid("da", "nå", "👶") },
+    { t: "**Da** bruker vi om noe som skjedde **én gang** før: **Da** jeg var fire år, fikk jeg en lillebror.", f: tid("da", "når", "👶", ["før", "senere"]) },
     { t: "**Når** bruker vi om noe som skjer **hver gang**, eller som skal skje senere: **Når** det regner, blir vi våte.", f: bilde("🌧️ 🌧️ 🌧️", 50) },
     { t: "Huskeregelen: **Den gang da, hver gang når.** Si den høyt tre ganger!", f: ark(["{oransje:Den} gang {oransje:da},", "{gronn:hver} gang {gronn:når}."], { s: 26 }) },
     { t: "Vanlig feil: å skrive **når** om noe som er over og bare hendte én gang.", f: rett("Når jeg ble født …", "Da jeg ble født …", 21) }

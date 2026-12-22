@@ -17,7 +17,7 @@ plan("skriving", 8, {
     "Skrive hele setninger og korte tekster på nynorsk"
   ],
   ikke: [
-    ["Alle kommareglene samlet, og leddsetninger", 9],
+    ["Alle kommareglene samlet, og variere med leddsetninger", 9],
     ["Drøfte en sak fra flere sider", 9],
     ["Bruke sitater og vise til kilder", 9],
     ["Hvorfor Norge har to skriftspråk", 9],
