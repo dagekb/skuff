@@ -169,6 +169,30 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   enklere middager da. `/matplan/?oppskrift=<id>` åpner oppskriften, `?uke=YYYY-MM-DD` viser en uke og
   `?fane=handleliste` åpner handlelisten (lenkes fra påminnelsene).
 
+- Matlageret (eieren ba om en enklere mathverdag 22. desember 2026): fanen «🧊 Lager». `state.lager` = [{id, ing, navn, mengde, enhet,
+  sted: kjol/frys/skap, dato, aapnet, lagt, slag: vare/rest/porsjon, rett}], `state.basis` = {ing: minste mengde}, `state.strekkoder` =
+  lærte koder. `migrer()` tåler at feltene mangler. `js/varer.js` har sted, holdbarhet og pakke per matvare (anslag, og skal merkes som
+  det), `js/lager.js` logikken og `js/lager-ui.js` visningen.
+  - `LAGER.simuler()` går gjennom uken dag for dag og er den ene kilden til handlelisten («har 4 dl, kjøp 6 dl»), «mangler», «brukes
+    torsdag» og tining. Med tomt lager skal plan, priser og handleliste være helt som uten matlageret.
+  - Kryss i handlelisten legger varen i lageret. «✓ Laget» trekker ingrediensene fra og spør om rester. `LAGER.ta()` før en endring og
+    `LAGER.ferdig(tekst)` etter gir «Angre». Brytere i `settings`: `lagerInn`, `lagerPakker`, `lagerTrekk`, `lagerForst`, `lagerAuto`.
+  - `days[i].laget[slot]` og `days[i].fra[slot]` (mat som alt er laget: `{id, navn, rett}`, `rett` null for en rest uten oppskrift)
+    gjelder bare når de passer med `days[i][slot]`, for Livsplanleggeren kan bytte middagen. Bruk `erLaget()` og `fraLager()`, og
+    `middagFraMatplan()` i Livsplanleggeren.
+  - `js/lagerdata.js` (`LAGERDATA.les/utloper/frysemiddager`) er for andre sider og leser bare. Ikke endre navnene.
+- Personer per dag: `PERS(i, mon)` = `days[i].pers`, ellers vanlig antall pluss `settings.barnTillegg` på dager med barnet (null = ikke spurt
+  ennå). Alt som regner mengder, pris eller sparing, må bruke den med dag.
+- Strekkode (`js/strekkode.js`): BarcodeDetector, ellers ZXing fra jsDelivr når kameraet åpnes. Oppslag: lært, tilbudsdataene, Open Food
+  Facts (bare strekkoden sendes), ellers skriver man selv.
+- Reise (`js/reise.js`): borte to dager eller mer i Livsplanleggeren gir hva som går ut, middager før avreise og frysing, og en
+  hjemkomstkurv fra dagen før hjemkomst. Kurven er en del av handlelisten.
+- Kokkemodus (`js/kokk.js`, `?kokk=<id>`): steg, tidtakere funnet i teksten, opplesing og barnekokk (hva barnet kan gjøre, og hva en
+  voksen må ta). Økten ligger i localStorage `matplan_kokk`, tidtakerne i `matplan_tider`. Mengder i stegteksten er for én person og
+  skaleres (`skaler`). Tidtakerne ringer bare mens siden er åpen, og det skal stå der.
+- Storkok (`js/storkok.js`): to eller tre middager i én økt med tidslinje, felles kutting og porsjoner til fryseren (`uke.storkok`).
+  Tidene er anslag og skal kalles det. `?fane=lager` åpner lageret.
+
 ## Livsplanleggeren (skuff.no/livsplanleggeren/)
 - Livsplanleggeren er hovedsiden, og Matplan (`/matplan/`) og Pengeplanleggeren (`/pengeplan/`) er delene for mat og penger.
   `js/meny.js` legger samme meny nederst på alle tre (I dag, Uke, Oppgaver, Mat, Penger, Mer) med antall påminnelser
@@ -250,6 +274,45 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Matplan (enkle retter på dager med barnet). Laster `/matplan/js/data.js` først når det trengs; ikke bruk de globale navnene
   derfra (`OPPSKRIFTER`, `INGREDIENSER`, `SLOTS` osv.) i Livsplanleggeren. «Legg i Matplan» skriver i `matplan_v1` og setter
   `matplan_sky.ulagret`.
+
+- Autopilot (`autopilot-bank.js`, `autopilot.js`, `autopilot-side.js`, fanen `#autopilot`; eieren ba om mer automatikk 22. desember 2026):
+  regler «Når … så …» i `state.regler` = { id, navn, ikon, paa, fra, naar, vilkar, gjor }. Utløserne står i `AP_UTLOSERE` (reise, barnet,
+  ukedag, dato, måned, vær, mat som går ut, manglende matplan, lenge siden, avtale). Handlingene er oppgave, liste, husk og rutine.
+  80 ferdige regler ligger i `APBANK` og får id `m-<mal>`. En publisert mal skal ikke bytte id.
+  - `apKjor()` gir hver hendelse en fast nøkkel i `state.autoLogg` (`<regel>|<hendelse>`), så ingenting lages to ganger, og det som er
+    slettet, ikke kommer tilbake. Flyttes en reise, følger urørte oppgaver med; avlyses den, fjernes de. Det brukeren har endret, røres aldri.
+  - Kjøres fra `render()` via `apPlanlegg()`, bare når `SKY` er «ok» eller «lagrer», ikke mens man skriver, og bare når `apSignatur()` er
+    ny. Loggen holdes i 100 dager (210 for sesongregler), høyst 400 rader. Høyst 120 regler.
+  - Oppgavene er vanlige oppgaver med `auto` og eventuelt `dag` (står på akkurat den dagen, også når man er borte). `lagPlan()` lar dem
+    vike for egne oppgaver til dagen før fristen. Endres fristen, slettes `dag`. Sjekklister ligger i `state.sjekklister`, rutiner for én
+    dag i `state.autoRutiner[dato]`.
+- Reise (`reise.js`, fanen `#reise`): sammenhengende «borte»-dager blir reiser (`synkReiser()`, `reiserNaa()`), detaljene ligger i
+  `state.reiser`. Kalenderen bestemmer alltid datoene. Pakklisten regnes ut av netter, type, vær og barn (`pakkGrupper()`).
+  `state.reiseInnst` husker «alltid med» og det som aldri skal foreslås. Været på reisemålet ligger i sessionStorage
+  `livsplan_vaer_reise`. Kortet på «I dag» vises fra tre dager før.
+- Overlevering (`overlevering.js`, fanen `#overlevering`): `ovHendelser()` finner når barnet kommer og drar («drar» er den siste dagen
+  barnet er merket). `state.overlev` = { faste, aldri, ok, notater }.
+- «✨ Planlegg uken for meg» (`ukeplan.js`): dialog med hele uken på én skjerm. «Uke N er planlagt» setter samme `state.gjennomgang` som
+  ukesgjennomgangen; ikke lag et eget system ved siden av.
+- Rekkefølgen i `index.html`: `reise.js` før `autopilot.js`, og begge før `overlevering.js`, `autopilot-side.js` og `ukeplan.js`.
+  `css/autopilot.css` før `lilla.css`. Prefikser på navnene: `ap` autopilot, `re`/`pakk`/`koffert` reise, `ov` overlevering, `up` ukeplan.
+- Kalenderabonnement og morgenbrev (`js/varsling.js` + `webhotell/onskeliste/kalender.php`): nettleseren lager en ferdig «feed»
+  (hendelser, og innhold per dag i 21 dager) og sender den når noe er endret (8 s etter siste endring, ellers høyst hver sjette time).
+  Tjenesten gjør den til en .ics telefonen abonnerer på, og til en e-post om morgenen. Alt er av fra starten, og feeden slettes når begge
+  er av. `VARSLING.kort()` gir kortene i Innstillinger, `VARSLING.endret()` kalles i `lagre()`. Lastes også på Matplan, der den bare
+  sender middagene og det som skal tines (`gjor=middager`).
+  - Hendelser: `{t, id, d, til (siste dag), kl, min, s, b, sted, l}` med t = middag, avtale, bursdag, reise, barn, oppgave eller frist.
+    Id-en må være stabil, for den blir UID i kalenderen. Lenker er bare stier på skuff.no. Dager: `v` (vær), `frys`, `ut`, `husk`, `mf`
+    (middagsforslag). Nye felt må inn i `kv_les_hendelse()`/`kv_les_dag()`, ellers fjernes de.
+  - Tabeller `kv_brukere` og `kv_feed`, skjemanummer `kv_skjema` i `ol_meta`. Nøklene i adressene er 160 biter, regnet ut av
+    databasepassordet og et salt. Bare saltet og SHA-256 lagres. Byttes databasepassordet, må kalenderen legges til på nytt.
+  - Brevet sendes bare til kontoens e-postadresse, og først når den er bekreftet fra innboksen. Endres adressen, må den bekreftes på
+    nytt. Adressene skal aldri i svar, logger eller på GitHub. Avmelding står i hvert brev (`List-Unsubscribe`, også ett trykk).
+  - `.github/workflows/morgenbrev.yml` kaller `kalender.php?gjor=send` hver time om morgenen (nøkkel: `DB_PASSWORD`). Tjenesten avgjør i
+    norsk tid hvem som skal ha brev. `brev_sist` settes i én spørring før sending, så ingen får to brev samme dag. Planen regnes som
+    gammel etter 3 dager, og brevet tar pause etter 14.
+  - Den hemmelige kalenderadressen lagres aldri på enheten. Lokal test: `test_naa` (tidspunkt), `vaer_url`, `epost_logg`,
+    `varsel_opphav` og `skuff_url` i `_config.php`. Siden bruker port 8099 lokalt.
 
 ## Pengeplanleggeren (skuff.no/pengeplan/)
 - Man legger inn forrige måneds transaksjoner, og siden viser hva pengene gikk til, faste trekk, utvikling, budsjett og sparetips.
@@ -339,6 +402,48 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (iOS spør om lov ved start), med trykk som reserve.
 - Innholdet skal passe for barn: ingen flaue eller skumle spørsmål og oppdrag, og ingen kjente figurer med opphavsrett.
 
+## Barnas side (skuff.no/barn/)
+- Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og
+  Skatter, og «For voksne» bak et gangestykke (åpent i 5 min). Lenker aldri til voksensider. Barnet omtales nøytralt som «barnet»;
+  navnet finnes bare i dataene (`SKATT.profil().navn`).
+- Klassiske skript med felles globale navn, i denne rekkefølgen: `skatt.js`, `figur.js` (`FIGUR.svg(figur, {uttrykk, storrelse})`, brukes
+  også av Stjernereisen: ikke endre navn eller format), `ikoner.js` (`IKON`), `ting.js` (`TING`), Livsplanleggerens `kalender.js`,
+  `kjerne.js`, `hjem.js`, `dag.js`, `tid.js`, `netter.js`, `skatter.js`, `voksne.js`, `start.js`, `synk.js`. Fanene er adresser (`#hjem`,
+  `#dag`, `#klokke`, `#netter`, `#skatter/<del>`, `#voksne/<del>`). Knapper bruker `data-a` (`HANDLING`) og felt `data-c` (`ENDRING`).
+- Mynter: `skatt.js` (`SKATT`) er felles for alle lærespillene. `SKATT.gi(antall, kilde, nøkkel)` gir mynter én gang per nøkkel,
+  `SKATT.bruk()`/`SKATT.angre()` for kjøp. `KILDER` i `skatter.js` kobler kildenavnene til medaljer og oversikt: et nytt lærespill må inn
+  der, på Hjem (`hjem.js`) og i `NOKLER` i `synk.js`.
+- Synk: `synk.js` lagrer alle lærespillene i `lager.php?app=barn` når en voksen er logget inn med ønskeliste-brukeren. To enheter flettes:
+  høyeste tall vinner, lister legges sammen, for tekst og valg vinner det som er endret sist, og høyeste `nullstilt` vinner over alt.
+  Lærespill må derfor lagre slik at tall bare øker, og sette `nullstilt: Date.now()` når noe tømmes. En side som tåler nye data uten å
+  lastes på nytt, setter `window.SYNK_NYTT = f(nøkler)`. Lastes sist på hver side.
+- Lagring her: `skuff-mindag-v1` (planer, fremgang, premier, bestillinger, rom, klistremerker), `skuff-skatt-v1` (mynter og kjøp),
+  `skuff-barn-enhet` (lyd og tale per enhet) og `skuff-barn-livsplan` (sist kopierte dager). Alt en voksen endrer, må gå gjennom
+  `merk(o)`, og det som slettes, blir `{slettet: true}`, ellers kommer det tilbake fra en annen enhet. Les med `levende()`.
+- Mynter fra Min dag gis én gang per kort og dag, med grense per dag. Kjøp heter `figur:<del>`, `rom:<ting>`, `romvalg:<rom>` og
+  `premie:<id>`. Fjernes en ting fra butikken, mister barnet den. Klistremerker kommer ved faste grenser, aldri ved tilfeldig trekning.
+  Premier bestilles av barnet og godkjennes av en voksen; «Ikke nå» gir myntene tilbake.
+- Netter: `STED` leser `LIVSPLAN.status()`, ellers en kopi eller dager voksne legger inn. Bare hvor barnet er, kopieres; aldri avtaler
+  eller annet fra Livsplan. Tonen er nøytral: to like fine farger, navn de voksne velger, og ingenting som setter hjemmene opp mot
+  hverandre. Det barnet velger i følelseshjulet, lagres ikke.
+- All tekst fra bruker eller lagring escapes. Nye tekster til barnet: korte, enkle ord og alltid «les høyt». `/spill/?fra=barn` gjør at
+  Spill fører tilbake hit.
+
+## Stjernereisen (skuff.no/stjernereisen/)
+- Læringsspill i lesing, skriving og matte fra førskole til VG3 (eieren ba om det 22. desember 2026: «alt må ha forklaring, og gjerne
+  animasjoner»). 14 planeter (`TRINN` i `js/kjerne.js`: 0 førskole, 1–10, 11–13 = VG1–VG3), tre fag på hver, og ferdigheter i kapitler.
+- Innholdet ligger i `fag/*.js` som kall på `ferdighet({...})`, og lages etter `OPPSKRIFT.md` (les den først). Hver ferdighet har
+  animert forklaring (`forklar`), oppgaver på fem nivåer laget med tilfeldighet (`oppgave(n, r)`) og løsning med tallene i oppgaven.
+  Id-ene er faste: endres de, mister barnet stjernene. Kjør `node stjernereisen/test.js` etter hver endring (200 oppgaver per ferdighet).
+- `js/kjerne.js` (tilfeldighet, `T()` for tekst og formler, uttrykk), `js/figurer.js` (`F` figurer som SVG, `A` animasjoner),
+  `js/typer.js` (`TYPER`, 20 oppgavetyper med `gyldig`, `fasit`, `bygg`), `js/forklar.js` (forklaringsspilleren, lyd, opplesing),
+  `js/tegninger.js` (planeter, rakett, mannskap) og `js/app.js` (skjermene og fremgangen).
+- Fremgang i localStorage `skuff-stjernereisen-v1`: `p[id]` = { s stjerner, r riktige, f feil, m meteor, h «nivå,boks,sist,neste» }.
+  Repetisjon med økende mellomrom velger oppgavene i «Dagens reise». Planetmester (10 oppgaver, 8 riktige) åpner neste planet, og
+  plasseringsprøven finner startplaneten. Mynter fra `SKATT` med kilden `stjernereisen`, høyst 40 per dag for enkeltsvar.
+- Tekster til de yngste leses høyt. Står svaret i spørsmålet når det leses, brukes `les`. Håndskrift kommer fra Skrivebokas `HAND`.
+- Alle tekster er egne. Eldre sitater bare når de er falt i det fri og ordlyden er sikker.
+
 ## Pianoboka (skuff.no/pianoboka/)
 - Interaktiv pianobok for små barn, laget som en side i Claude og lagt ut her 21. desember 2026 etter ønske fra eieren.
   Alt ligger i `pianoboka/index.html`. Fire kapitler (bli kjent, høyre hånd, venstre hånd, to hender) med leksjoner i `BOOK`
@@ -346,6 +451,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   medaljer, premier som de voksne skriver inn, og diplom. Lyden lages med Web Audio, «Les høyt» med talesyntese.
 - Hver leksjon har en fast `id`: endres den, mistes stjernene. Fremgang, navn og premier lagres bare i nettleseren
   (localStorage `skuff-pianobok-v1`). «For voksne» er bak et lite regnestykke.
+- Hver ny stjerne gir tre mynter i `SKATT` (kilde `piano`), og `/barn/synk.js` lagrer fremgangen. Tilbakelenken går til `/barn/`.
 - Har sitt eget fargeoppsett (`light-dark()`), som følger `/tema.js` via `data-tema`. Bruker skriften Baloo 2 som Spill.
   Sangene er gamle folketoner og Beethoven (fritt), med enkle egne arrangementer.
 - «Spill nå» over tangentene viser notene som skal spilles (farge, finger, hånd), og en pil står over noten man er på.
