@@ -167,7 +167,7 @@ function texTokens(s) {
       ut.push(m[1] === "\\" ? { t: "linje" } : { t: "k", v: m[1] });
       if ((m[1] === "text" || m[1] === "mathbb" || m[1] === "farge") && s[i] === "{") { let j = i + 1, d = 1; while (j < s.length && d) { if (s[j] === "{") d++; if (s[j] === "}") d--; j++; } ut[ut.length - 1].arg = s.slice(i + 1, j - 1); i = j; }
     } else if (/\s/.test(c)) i++;
-    else if (/[0-9]/.test(c)) { const m = /^\d+(?:[  ]\d{3})*(?:[,.]\d+)?/.exec(s.slice(i)); ut.push({ t: "n", v: m[0] }); i += m[0].length; }
+    else if (/[0-9]/.test(c)) { const m = /^\d+(?:[ \u00a0\u202f]\d{3})*(?:[,.]\d+)?/.exec(s.slice(i)); ut.push({ t: "n", v: m[0] }); i += m[0].length; }
     else if ("{}^_&[]".includes(c)) { ut.push({ t: c }); i++; }
     else { const cp = String.fromCodePoint(s.codePointAt(i)); ut.push({ t: /[a-zA-ZæøåÆØÅ]/.test(cp) ? "i" : "o", v: cp }); i += cp.length; }
   }
