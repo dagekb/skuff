@@ -118,7 +118,7 @@ dialog::backdrop{background:#0b0820b3}
 @keyframes glid{from{transform:translateX(30px);opacity:0}}
 .opg{background:var(--kort);border:3px solid var(--kant);border-radius:22px;padding:16px;box-shadow:0 5px 0 #0006}
 .sprad{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}.sp{flex:1;font-size:22px;line-height:1.35;margin:4px 0 10px;font-weight:700;overflow-wrap:anywhere}
-.ofig{display:flex;justify-content:center;margin:6px 0 12px;overflow-x:auto}
+.ofig{display:flex;justify-content:center;justify-content:safe center;margin:6px 0 12px;overflow-x:auto}
 .ofig>*{flex:0 1 auto}
 .fig{display:block;width:100%;height:auto;margin:0 auto;font-family:"Baloo 2",system-ui,sans-serif;overflow:visible;max-height:44dvh}
 .lydkn{display:flex;margin:2px auto 14px;align-items:center;gap:10px;min-height:64px;padding:8px 26px;border-radius:99px;border:3px solid var(--kant);background:#ffd23f;color:#1d1a2f;font-weight:800;font-size:22px;box-shadow:0 4px 0 #0005}

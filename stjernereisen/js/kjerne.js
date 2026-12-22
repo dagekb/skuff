@@ -115,7 +115,7 @@ function T(s) {
   const formler = [], t = String(s).replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
   return holdSammen(escT(t)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
     .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`).replace(/\n/g, "<br>")
-    .replace(/\uE000(\d+)\uE001([.,:;!?)»]*)/g, (_, i, tegn) => { const l = formler[i]; return tegn ? [...l.slice(0, -1), `<span class="fm">${l[l.length - 1]}${tegn}</span>`].join("<wbr>") : l.join("<wbr>"); });
+    .replace(/([(«]?)\uE000(\d+)\uE001([.,:;!?)»]*)/g, (_, foran, i, tegn) => { const l = formler[i], n = l.length - 1; return l.map((x, k) => { const a = k ? "" : foran, b = k === n ? tegn : ""; return a || b ? `<span class="fm">${a}${x}${b}</span>` : x; }).join("<wbr>"); });
 }
 // Lange formler deles foran =, ⇒ og +/− på ytterste nivå, så linjen kan brytes på en smal skjerm.
 function delFormel(s) {
@@ -224,6 +224,7 @@ function MT(s, blokk) {
   const rad = l => l.map((q, i) => {
     const f = l[i - 1], nest = l[i + 1];
     if (q.t === "o" && /^[-−+±]$/.test(q.v)) { const apen = f && f.v === "|" && l.slice(0, i).filter(z => z.t === "o" && z.v === "|").length % 2; if (!f || apen || f.t === "o" && !/^[)\]|!%°'′]$/.test(f.v)) return `<mo form="prefix" lspace="0" rspace="0">${q.v === "-" ? "−" : q.v}</mo>`; }
+    if (q.t === "o" && q.v === "|" && f && nest && l.filter(z => z.t === "o" && z.v === "|").length === 1) return `<mo stretchy="false" lspace=".22em" rspace=".22em">|</mo>`;   // P(A|B), ikke tallverdi
     if (q.t === "o" && q.v === ":") return `<mo lspace=".22em" rspace=".22em">:</mo>`;
     if (erFn(q)) return (f && (["n", "i", "skript", "frac", "sqrt"].includes(f.t) || f.v === ")") && !erFn(f) ? LUFT : "") + m(q) + (nest && nest.t !== "o" && nest.t !== "rom" && nest.t !== "gj" ? LUFT : "");
     return m(q);
