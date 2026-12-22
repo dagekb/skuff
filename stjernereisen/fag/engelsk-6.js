@@ -147,7 +147,7 @@ The plane takes [off|up|on] in ten minutes.|off
 How long does it [take|use|need]?|tar
 We [missed|lost|dropped] the bus by one minute.|mist
 I [lost|missed|dropped off] my passport somewhere in the airport.|tapt
-The [trip|travel|drive] to Dublin was great.|trip
+The [trip|travel|travels] to Dublin was great.|trip
 We are going [on|to|at] holiday tomorrow.|hol
 Can you tell me the [way|road|street] to the station?|vei
 We stayed [at|by|on] a small hotel near the sea.|at
@@ -378,7 +378,7 @@ wonderful|vidunderlig|wonder|What a [wonderful|wonder|wondering] day! I will nev
 homeless|hjemløs|home|After the fire, the family was [homeless|homely|home].|less
 writer|forfatter|write|The [writer|write|writing] of this book lives in Wales.|er
 runner|løper|run|The first [runner|run|running] crossed the line.|er
-unlock|å låse opp|lock|I need the key to [unlock|lock up|locker] the door.|un
+unlock|å låse opp|lock|I need the key to [unlock|unlocked|locker] the door.|un
 painful|smertefull|pain|My broken toe is very [painful|painless|pain].|ful
 endless|endeløs|end|The road seemed [endless|ending|ended]. We walked for hours.|less
 unfair|urettferdig|fair|He got two cakes and I got none. That's [unfair|fairness|fairly]!|un
@@ -1659,7 +1659,7 @@ const AVS = [
 ];
 const RETT6 = bank(`
 Yesterday we [went|goed|go] to my cousin's house.|tid
-My brother and [I|i|me] are in the same team.|I
+She gave [me|I|my] a big hug.|pron
 She [doesn't|don't|not] like fish.|enig
 There [were|was|are] many people there last night.|tid
 I have [a|an|one] dog called Max.|a
@@ -1672,9 +1672,9 @@ We played [football|the football|a football] all day.|art
 I'm good [at|in|on] drawing.|prep
 She has [two brothers|two brother|two brotheres].|fl
 I [don't know|know not|don't knows] the answer.|enig
-On [Monday|monday|Mondag] we have PE.|I
+We have PE [on|in|at] Mondays.|prep
 Then we [saw|seed|see] a big fox, and it ran away.|tid
-`, { tid: "Fortellingen er i fortid, så verbet må også stå i fortid.", I: "Stor bokstav: <I>, navn, ukedager og måneder.", enig: "Sjekk at verbet passer til personen: <he walks, they are, she doesn't>.", a: "<a> foran konsonantlyd og <an> foran vokallyd.", prep: "Preposisjonen er en annen enn på norsk. Lær hele uttrykket.", er: "Alder: <I am eleven>.", art: "Ingen <the> foran idretter.", fl: "Flertall: <two brothers>." }, "Les setningen høyt. Hva skurrer?");
+`, { tid: "Fortellingen er i fortid, så verbet må også stå i fortid.", pron: "Etter verbet står objektet: <me, him, her, us, them>.", enig: "Sjekk at verbet passer til personen: <he walks, they are, she doesn't>.", a: "<a> foran konsonantlyd og <an> foran vokallyd.", prep: "Preposisjonen er en annen enn på norsk. Lær hele uttrykket.", er: "Alder: <I am eleven>.", art: "Ingen <the> foran idretter.", fl: "Flertall: <two brothers>." }, "Les setningen høyt. Hva skurrer?");
 const FRI6 = [
   { sp: "Skriv en e-post til et hotell. Spør om to ting du vil vite før dere kommer.", sjekk: ["Har du en høflig hilsen i starten og på slutten?", "Har du brukt <Could you …?> eller <I would like to …>?", "Har du stilt to tydelige spørsmål?"], min: 35, eksempel: "Dear Sir or Madam, My family has booked two rooms for the first week of July. I would like to ask two questions. Do you have a swimming pool? And could you tell me how far it is to the beach? Thank you for your help. Best regards, Nora Berg" },
   { sp: "Fortell om en gang noe gikk helt galt, men endte bra (det kan være oppdiktet).", sjekk: ["Er teksten i fortid?", "Har du brukt bindeord som <first, suddenly, but, finally>?", "Har du sjekket at uregelrette verb er riktige?"], min: 50, eksempel: "Last summer we went camping by a lake. First, Dad forgot the food. Then it started to rain, and the tent fell down on us. We were wet and hungry, but we couldn't stop laughing. Suddenly we heard a car. It was a woman from the farm next door. She gave us hot soup and let us sleep in her barn. In the morning we saw four tiny kittens in the hay. It was the best trip ever." },
@@ -1697,5 +1697,182 @@ ferdighet({
     { t: "**Lag din egen sjekkliste** av feil du pleier å gjøre. Tre punkter er nok.", f: feilrett([["My brother like football.", "My brother likes football."], ["Yesterday we go home.", "Yesterday we went home."]]) }
   ],
   oppgave: grader([[SK6.bedre, SK6.avsnitt, B.velg(RETT6), SK6.fri], [SK6.bedre, SK6.avsnitt, B.finn(RETT6), SK6.fri], [SK6.bedre, SK6.avsnitt, B.rett(RETT6), SK6.fri], [SK6.bedre, B.rett(RETT6), SK6.avsnitt, SK6.fri], [B.rett(RETT6), SK6.bedre, B.flere(RETT6), SK6.fri, SK6.fri]])
+});
+/* ---------- Høytider og tradisjoner ----------  navn | hvor | når | hva folk gjør | forklaring på engelsk */
+const HOY = R(`
+Thanksgiving|the USA|in November|have a big family dinner, often with turkey|Families meet to say thank you for the good things in the past year.
+Halloween|Ireland, the UK and the USA|on 31 October|dress up and carve pumpkins|It has its roots in an old Celtic festival called Samhain.
+Bonfire Night|the UK|on 5 November|light big fires and watch fireworks|It is about a plan to blow up the king and Parliament in 1605, which failed.
+St Patrick's Day|Ireland|on 17 March|wear green and watch parades|It is named after the patron saint of Ireland.
+Burns Night|Scotland|on 25 January|eat haggis and read poems|It celebrates the poet Robert Burns, who wrote "Auld Lang Syne".
+Pancake Day|the UK|in February or March|eat pancakes with lemon and sugar|It is the last day before Lent, the forty days before Easter.
+Boxing Day|the UK|on 26 December|relax, visit family or watch football|It is the day after Christmas Day.
+Independence Day|the USA|on 4 July|have picnics and watch fireworks|The country said in 1776 that it was free from Britain.
+Canada Day|Canada|on 1 July|have parties and wear red and white|It is the country's national day.
+Anzac Day|Australia and New Zealand|on 25 April|meet early in the morning to remember soldiers|It is a quiet day to remember those who died in war.
+Waitangi Day|New Zealand|on 6 February|remember an agreement between the Māori and the British|The agreement was signed in 1840.
+Diwali|India, and many families in the UK|in October or November|light small lamps and share sweets|It is called the festival of lights.
+`).map(([t, hvor, naar, hva, om]) => ({ t, hvor, naar, hva, om }));
+const TRFAKTA = R(`In Australia, Christmas is in the middle of the summer.|Yes|Australia ligger på den sørlige halvkulen, så desember er sommer.
+Norway and the Sami people have important days on 17 May and 6 February.|Yes|17. mai er grunnlovsdagen, og 6. februar er samenes nasjonaldag.
+Canada celebrates Thanksgiving in October.|Yes|Canada feirer den andre mandagen i oktober, og USA den fjerde torsdagen i november.
+Christmas crackers are something you eat.|No|<A Christmas cracker> er en papirrull to personer drar i. Det smeller, og inni ligger en papirkrone og en liten gave.
+In the UK, most children open their presents on 25 December.|Yes|I Norge er det vanlig på julaften, 24. desember.
+Many pupils in the UK wear a school uniform.|Yes|I Norge er det uvanlig.
+Pumpkins were used for Halloween in Ireland long before people in America did it.|No|I Irland brukte de neper (<turnips>). I Amerika var gresskar lettere å få tak i.
+6 February is a special day in both New Zealand and Sápmi.|Yes|Waitangi Day på New Zealand og samenes nasjonaldag er samme dato.
+Everybody in the USA celebrates Christmas.|No|Folk har ulike religioner og tradisjoner. Mange feirer for eksempel hanukka, id eller ingen av delene.
+"Boxing Day" is about the sport boxing.|No|Navnet kommer trolig av esker (<boxes>) med gaver til tjenestefolk og fattige.
+In Britain, tea can also mean an evening meal.|Yes|I deler av landet sier de <tea> om middagen.
+The Māori have their own New Year, called Matariki.|Yes|Matariki er stjernehopen Pleiadene. New Zealand har hatt en egen fridag for det siden 2022.`);
+const TRSAM = samtaler(`
+@ Liam i Edinburgh spør om 17. mai.
+Liam: What do you do on your national day?
+You: …
+= We walk in a parade, wave flags and eat a lot of ice cream. | We are Norwegian. | It is a day in Norway. || Fortell hva dere **gjør**. Det var det han spurte om.
+@ Ava i USA inviterer deg til Thanksgiving.
+Ava: Would you like to come to our Thanksgiving dinner?
+You: …
+= I'd love to! Can I bring anything? | What a strange day. | Do I have to say thanks? || <Can I bring anything?> er en hyggelig ting å spørre om når du er bedt på middag.
+@ Vennen din fra London, Bilal, feirer id.
+Bilal: Tomorrow is Eid. We're all going to my grandparents' house.
+You: …
+= Eid Mubarak! What do you usually eat? | But it isn't Christmas! | Why don't you have a normal party? || <Eid Mubarak> er en vanlig hilsen. Et nysgjerrig spørsmål viser respekt.
+@ Mia fra Australia forteller om jula.
+Mia: On Christmas Day we usually go to the beach.
+You: …
+= That sounds great! It's cold and dark here in December. | That's wrong. Christmas is in winter. | You should buy some snow. || Når noe er annerledes, er det ikke feil. Fortell gjerne hvordan det er hos deg.
+@ Du skal forklare hva brunost er.
+Emily: What is that brown thing on your bread?
+You: …
+= It's a kind of cheese. It tastes a bit like caramel. Would you like to try? | It's brown. | You wouldn't understand. || <It's a kind of …> og <It tastes a bit like …> er gode setninger når du skal forklare noe.
+@ Ngaire fra New Zealand spør om samene.
+Ngaire: Do you know anything about the Sami people?
+You: …
+= Yes, they are an indigenous people. Their national day is 6 February. | No, and I don't care. | They are people from Samoa. || <Indigenous people> betyr urfolk. Samene bor i Norge, Sverige, Finland og Russland.
+@ Dere spiser hos Fergus i Skottland, og du får haggis.
+Fergus: Have you tried haggis before?
+You: …
+= No, never. What is it made of? | Yuck! | Is it a dog? || <What is it made of?> betyr «Hva er det laget av?». Haggis lages av innmat fra sau, havre og krydder.
+@ Tyler lurer på hvorfor du ikke har skoleuniform.
+Tyler: Don't you wear a uniform at school?
+You: …
+= No, we wear our own clothes. What do you think of your uniform? | Uniforms are stupid. | I am not a policeman. || Svar, og spør tilbake uten å dømme.
+`);
+const tk = [["Thanksgiving", "🦃"], ["Halloween", "🎃"], ["Bonfire Night", "🎆"], ["St Patrick's Day", "☘️"], ["Pancake Day", "🥞"], ["Diwali", "🪔"], ["Canada Day", "🍁"]];
+const HO = {
+  hva: (r, n) => { const x = r.av(vindu(HOY, n, 6)); return V(`What do many people do on <${x.t}> (${x.hvor})?`.replace(/^What do many people do on <(.+?)> \((.+)\)\?$/, "<What do many people do on $1 in $2?>").replace("in the USA?", "in the USA?"), stor(x.hva) + ".", andre(r, HOY.filter(y => !(/firework/.test(x.hva) && /firework/.test(y.hva))).map(y => stor(y.hva) + "."), stor(x.hva) + "."), [{ t: `<On ${x.t}, many people ${x.hva}.>` }, { t: `<${x.om}>` }], { ...EN, hint: "Se på navnet på dagen. Gir det deg et spor?" }); },
+  naar: (r, n) => { const l = r.trekk(vindu(HOY, n, 7), 4); return PA("Koble dagen til datoen eller måneden.", l.map(x => [x.t, x.naar]), l.map(x => ({ t: `<${x.t}> – <${x.naar}>` })), { ...EN, hint: "Begynn med dem du er sikker på." }); },
+  hvem: (r, n) => { const x = r.av(vindu(HOY, n, 7)); return V(`<${x.om}>\n\nHvilken dag er det?`, x.t, andre(r, HOY.map(y => y.t), x.t), [{ t: `<${x.t}: ${x.om}>` }, { t: `Feires i <${x.hvor}>, <${x.naar}>.` }], { ...EN, hint: "Se etter årstall, navn eller nøkkelord i teksten." }); },
+  sant: (r, n) => { const x = r.av(vindu(TRFAKTA, n, 7)); return V(`<${x[0]}>\n\nEr det riktig?`, x[1] === "Yes" ? "Ja" : "Nei", [x[1] === "Yes" ? "Nei" : "Ja"], x[2], { hint: "Tenk på hvor i verden landet ligger, og hva du har hørt før." }); },
+  lik: (r, n) => { const g = [["Vanlig i Norge", ["celebrate the national day on 17 May", "open presents on 24 December", "wear a bunad", "light a bonfire on Midsummer's Eve"]], ["Vanlig i Storbritannia", ["light a bonfire on 5 November", "open presents on 25 December", "wear a school uniform", "pull Christmas crackers"]], ["Vanlig i USA", ["have a turkey dinner in November", "celebrate the national day on 4 July", "go to high school", "ride in a yellow school bus"]]], k = r.trekk([0, 1, 2], n < 4 ? 2 : 3), l = k.flatMap((i, j) => r.trekk(g[i][1], n < 4 ? 3 : 2).map(t => [t, j])); return SO("Hvor er dette mest vanlig?", k.map(i => g[i][0]), l, [{ t: "Dette er vanlige skikker, men folk gjør det forskjellig i alle land." }, ...k.map((i, j) => ({ t: `**${g[i][0]}:** <${l.filter(x => x[1] === j).map(x => x[0]).join("; ")}>` }))], { ...EN, hint: "Datoene er gode spor." }); },
+  fyll: (r, n) => { const x = r.av(vindu(HOY, n, 7)), w = x.naar.split(" ")[0], f = ["on", "in", "at"].filter(y => y !== w); return FY("Hvilken preposisjon passer?", `People celebrate ${x.t} [${w}|${f.join("|")}] ${x.naar.slice(w.length + 1)}.`, [{ t: `<${x.t}> – <${x.naar}>` }, { t: "Dato: <on>. Måned: <in>." }], { hint: "Er det en bestemt dato eller en måned?" }); }
+};
+ferdighet({
+  ...T6, id: "e6-tradisjoner", kap: "Språk og verden", navn: "Traditions and everyday life", ikon: "🎆", om: "Høytider og hverdag i engelskspråklige land og i Norge.",
+  forklar: () => [
+    { t: "Hver høytid har en historie. Når du kjenner den, skjønner du hvorfor folk gjør som de gjør.", f: tab([["Dag", "Hva folk gjør"], ["🎃 <Halloween>", "kler seg ut"], ["🎆 <Bonfire Night>", "tenner bål"], ["🥞 <Pancake Day>", "spiser pannekaker"]]) },
+    { t: "Samme dag kan være ulik i ulike land. <Thanksgiving> er i november i USA, men i oktober i Canada. Lenger nord er innhøstingen ferdig tidligere.", f: tidslinje([[28, "Canada: October", "rod"], [68, "the USA: November", "bla"]], { naa: 98, lapp: "" }) },
+    { t: "Når du forteller om noe norsk, må du ofte **forklare** det. Da er disse gode å kunne:", f: linjer([[["It's a kind of", "bla"], "cheese."], [["It tastes a bit like", "gronn"], "caramel."], [["We usually", "oransje"], "eat it on bread."]]) },
+    { t: "**Vanlig feil:** Å si «alle i England …». Ingen gjør alt likt. Bruk <many people> eller <most people>.", f: feilrett([["All English people drink tea.", "Many people in England drink tea."]]) }
+  ],
+  oppgave: grader([[HO.hva, HO.sant, HO.naar, replikk(TRSAM)], [HO.hva, HO.sant, HO.naar, HO.lik, replikk(TRSAM)], [HO.hvem, HO.sant, HO.lik, replikk(TRSAM), HO.fyll, HO.naar], [HO.hvem, HO.lik, HO.sant, replikk(TRSAM), HO.naar], [HO.hvem, HO.lik, HO.naar, HO.sant, replikk(TRSAM)]])
+});
+
+/* ---------- Kilder ----------  adresse | tittel | hvem | når | tekst */
+const NETT = R(`
+museum|Natural history museum|What did dinosaurs eat?|written by the museum's scientists|updated this year|Some dinosaurs ate plants, and others ate meat. We can tell from their teeth.|god|Fagfolk ved et museum har skrevet det, og siden er oppdatert.
+blogg|A blog called "Cool Dino Facts!!!"|Dinosaurs could fly to the Moon|nobody has signed it|no date|I read somewhere that T. rex could fly. It's 100% true, trust me!!!|svak|Ingen har skrevet under, det er ingen dato, og forfatteren har bare «lest det et sted».
+butikk|A shop that sells vitamins|You need ten vitamin pills every day|written by the shop|updated last week|Children who don't take our pills are always tired. Buy three boxes today!|svak|Butikken tjener penger på at du tror på dette.
+helse|The national health service|How much sleep do children need?|written by doctors|updated last month|Most children between 6 and 12 need between 9 and 12 hours of sleep.|god|Leger har skrevet det, og de prøver ikke å selge noe.
+avis|A national newspaper|New library opens in York|written by a journalist, with her name|published yesterday|More than 300 people came to the opening on Saturday, the city council says.|god|Journalisten står med navn, og hun forteller hvor tallet kommer fra.
+forum|A comment in a game forum|How to get free coins|written by "xX_dragon_Xx"|two years ago|Just send me your password and I'll fix it for you.|svak|Dette er et forsøk på å lure deg. Gi aldri bort passordet ditt.
+leksikon|An online encyclopedia|Mount Everest|written by many people, with a list of sources|updated this month|Mount Everest is 8,849 metres high.|god|Teksten har kildeliste, så du kan sjekke opplysningen.
+video|A short video with music|This fruit makes you smarter in one day|no name|no date|Scientists are shocked! Share this before they remove it!|svak|Store ord, ingen navn og «del dette!» er klassiske varselsignaler.
+fan|A fan page for a football club|Our team is the best in the world|written by a fan called Tom|updated today|Nobody plays better than us. Everyone knows that.|svak|Det er en mening, ikke fakta. En fan er ikke nøytral.
+romfart|A space agency|How long does it take to fly to the Moon?|written by the agency|updated this year|The first astronauts who landed there needed about three days.|god|De som har gjort jobben selv, vet hvor lang tid det tar.
+gammel|A travel guide from 1998|Prices in London|written by a travel writer|published in 1998|A bus ticket costs less than one pound.|svak|Den var kanskje riktig i 1998, men prisene er for gamle nå.
+bakeri|A bakery's own website|When are we open?|written by the bakery|updated this week|We are open from 7 to 4, Monday to Saturday.|god|Ingen vet bedre når bakeriet er åpent, enn bakeriet selv.
+`).map(([id, hvor, tit, hvem, naar, tekst, k, h]) => ({ id, hvor, tit, hvem, naar, tekst, k, h }));
+const side = x => F.ark(e(`<${x.tekst}>\n\n<${stor(x.hvem)}. ${stor(x.naar)}.>`), { tittel: `{en:${x.tit}}`, farge: "bla" });
+const FAKTM = R(`The Thames runs through London.|f\nLondon is the most exciting city in the world.|m\nA blue whale is bigger than an elephant.|f\nWhales are more interesting than elephants.|m\nThe film lasts two hours.|f\nThe film was far too long.|m\nThere are eleven players in a football team.|f\nFootball is a boring sport.|m\nIreland is an island.|f\nIreland has the most beautiful nature in Europe.|m\nWater freezes at zero degrees.|f\nWinter is the best time of the year.|m\nThe book has 240 pages.|f\nEverybody should read this book.|m\nCanberra is the capital of Australia.|f\nIt would be wonderful to live in Australia.|m\nChocolate is made from cocoa beans.|f\nDark chocolate tastes better than milk chocolate.|m\nThe school has 300 pupils.|f\nThe school should have a bigger playground.|m`);
+const VKILDE = R(`You want to know when the swimming pool opens tomorrow.|the pool's own website|a book about swimming|a friend who went there two years ago|Bassenget selv vet det best, og siden er oppdatert.
+You are writing about how volcanoes work.|a science website made by a university|a film about a volcano monster|an advert for trips to a volcano|Fagfolk ved et universitet forklarer hvordan det virker.
+You want to know what children in your class think about homework.|ask the pupils in your class|read a book from 1950|look at a map|Vil du vite hva noen mener, må du spørre dem.
+You want to know what it was like to go to school sixty years ago.|interview someone who went to school then|look at the school's website today|ask a five-year-old|En som var der, kan fortelle. Spør gjerne flere.
+You want to know if a new game is fun.|read reviews from several players|read only what the maker says|look at the price|De som lager spillet, vil selge det. Flere spillere gir et bedre bilde.
+You need the height of the highest mountain in Scotland.|an encyclopedia|a poem about mountains|a comment under a video|Et leksikon har slike fakta, og de er kontrollert.
+You read something shocking about an animal, and want to know if it is true.|check if other good sources say the same|share it quickly|count how many likes it has|Står det samme flere steder, uavhengig av hverandre, er sjansen større for at det stemmer.
+You want to know what the weather will be like on Saturday.|today's weather forecast|last year's calendar|a painting of the sun|Været endrer seg, så du trenger noe helt nytt.`);
+const KSP = R(`Who wrote it?|Hvem har skrevet det?\nWhen was it written?|Når ble det skrevet?\nWhy was it written?|Hvorfor ble det skrevet?\nWhere do the facts come from?|Hvor kommer opplysningene fra?\nDo other sources say the same?|Sier andre kilder det samme?\nIs it a fact or an opinion?|Er det fakta eller en mening?\nIs someone trying to sell me something?|Prøver noen å selge meg noe?`);
+const KI = {
+  vurder: (r, n) => { const x = r.av(vindu(NETT, n, 6)); return { ...V(`Du finner dette på nettet: <${x.hvor}>. Hva tenker du?`, x.k === "god" ? "Dette virker til å stole på." : "Dette må jeg være skeptisk til.", [x.k === "god" ? "Dette må jeg være skeptisk til." : "Dette virker til å stole på."], [{ t: x.h }, { t: "Sjekk alltid: **hvem**, **når** og **hvorfor**." }], { hint: "Hvem står bak? Når ble det laget? Vil de selge noe?" }), fig: side(x) }; },
+  hvorfor: (r, n) => { const x = r.av(vindu(NETT, n, 6)); return { ...V(`<${x.hvor}>. Hva er den beste begrunnelsen for å ${x.k === "god" ? "stole på" : "være skeptisk til"} dette?`, x.h, r.trekk(["Teksten er kort og lett å lese.", "Siden har fine farger.", "Jeg har aldri sett siden før.", "Det står på engelsk.", "Overskriften er spennende."], 2), x.h, { hint: "Farger og lengde sier ingenting om det er sant." }), fig: side(x) }; },
+  fakta: (r, n) => { const a = r.trekk(FAKTM.filter(x => x[1] === "f"), 3), b = r.trekk(FAKTM.filter(x => x[1] === "m"), 3); return SO("<Fact or opinion?> Sorter setningene.", ["{en:Fact}", "{en:Opinion}"], [...a.map(x => [x[0], 0]), ...b.map(x => [x[0], 1])], [{ t: "Fakta kan **sjekkes**. En mening kan andre være uenige i." }, { t: `Meninger: <${b.map(x => x[0]).join(" ")}>` }], { ...EN, hint: "Kan du sjekke det i et leksikon? Da er det fakta. Ord som <best>, <boring> og <should> viser en mening." }); },
+  velg: (r, n) => { const x = r.av(vindu(VKILDE, n, 6)); return V(`<${x[0]}>\n\nHvilken kilde er best?`, stor(x[1]), [stor(x[2]), stor(x[3])], x[4], { ...EN, hint: "Hvem vet dette best, og er det nytt nok?" }); },
+  sporsmal: (r, n) => { const l = r.trekk(KSP, 4); return PA("Gode spørsmål til en kilde. Koble engelsk og norsk.", l.map(x => [`<${x[0]}>`, x[1]]), l.map(x => ({ t: `<${x[0]}> – ${x[1]}` })), { hint: "Spørreordene avslører mye: <who, when, why, where>." }); },
+  tegn: (r, n) => { const x = r.trekk(NETT.filter(y => y.k === "god"), 1)[0], b = r.trekk(NETT.filter(y => y.k === "svak"), 2); return V("Du skal skrive en faktatekst. Hvilken side ville du brukt?", `${x.tit} (${liten(x.hvor)})`, b.map(y => `${y.tit} (${liten(y.hvor)})`), [{ t: x.h }, ...b.map(y => ({ t: `<${y.tit}>: ${y.h}` }))], { ...EN, hint: "Hvem står bak siden, og hva vil de?" }); }
+};
+ferdighet({
+  ...T6, id: "e6-kilder", kap: "Språk og verden", navn: "Can I trust it?", ikon: "🔍", om: "Finn ut hvem som står bak en nettside, og skill fakta fra meninger.",
+  forklar: () => [
+    { t: "På nettet kan **hvem som helst** skrive hva som helst. Derfor stiller gode lesere tre spørsmål før de stoler på noe.", f: bokser([["Who?", "Hvem har skrevet det? Kan de noe om dette?", "bla"], ["When?", "Når ble det skrevet? Er det gammelt?", "oransje"], ["Why?", "Vil de forklare, selge eller overtale?", "gronn"]]) },
+    { t: "Se på denne siden. Ingen navn, ingen dato, store ord og mange utropstegn. Da ringer varselklokka!", f: side(NETT[1]) },
+    { t: "En **fact** kan sjekkes. En **opinion** er noe noen mener. Begge deler er lov, men du må vite hva du leser.", f: spalter([["Fact", "bla", ["<The film lasts two hours.>"]], ["Opinion", "oransje", ["<The film was far too long.>"]]]) },
+    { t: "**Vanlig feil:** Å tro at noe er sant fordi mange har delt det. Finn heller **én god kilde til** som sier det samme." }
+  ],
+  oppgave: grader([[KI.vurder, KI.fakta, KI.sporsmal, KI.velg], [KI.vurder, KI.fakta, KI.velg, KI.hvorfor], [KI.hvorfor, KI.fakta, KI.velg, KI.tegn, KI.vurder], [KI.hvorfor, KI.tegn, KI.velg, KI.fakta, KI.vurder], [KI.hvorfor, KI.tegn, KI.velg, KI.fakta]])
+});
+
+/* ---------- Riktig ord ----------  norsk ord: engelsk|betydning|setning med […] / … */
+const TOB = `
+lys: light|lampe, dagslys|Turn off the [light|candle], please. / candle|stearinlys|We lit a [candle|light] on the cake.
+gift: poison|noe farlig å svelge|Rat [poison|married] is dangerous for dogs, too. / married|har ektefelle|My uncle is [married|poison] to a nurse.
+skatt: treasure|gull og edelstener|The pirates buried the [treasure|tax] on the island. / tax|penger til staten|Grown-ups pay [tax|treasure] on the money they earn.
+stemme: voice|det du snakker med|She has a beautiful singing [voice|vote]. / vote|si hva man velger|You must be eighteen to [vote|voice] in Norway.
+blad: leaf|på et tre|A yellow [leaf|magazine] fell from the tree. / magazine|til å lese i|I read a [magazine|leaf] about horses at the dentist's.
+får: sheep|dyr med ull|The farmer has fifty [sheep|get]. / get|mottar|I always [get|sheep] a book for my birthday.
+lag: team|gruppe som spiller sammen|Our [team|layer] won the cup. / layer|noe som ligger oppå noe annet|A thick [layer|team] of snow covered the car.
+regning: bill|noe du skal betale|Could we have the [bill|maths], please? / maths|skolefag|We had [maths|bill] in the first lesson.
+tur: trip|reise|We went on a [trip|turn] to Bergen. / turn|når du skal gjøre noe|It's your [turn|trip] to throw the dice.
+drage: dragon|dyr i eventyr|The [dragon|kite] breathed fire. / kite|leke du flyr med|It's windy, so let's fly a [kite|dragon].
+rett: right|riktig|You were [right|dish] about the weather. / dish|mat som serveres|My favourite [dish|right] is fish soup.
+bønner: beans|mat|We had [beans|prayers] on toast. / prayers|ord til en gud|They said their [prayers|beans] before dinner.
+kran: tap|der vannet kommer ut|Drink water from the [tap|crane]. / crane|stor løftemaskin|The [crane|tap] lifted the boat out of the water.
+låne: borrow|få låne av noen|Can I [borrow|lend] your pen? / lend|låne ut til noen|Could you [lend|borrow] me your pen?
+tid: time|det klokka viser|I don't have much [time|tense] today. / tense|bøying av verb|The past [tense|time] of "go" is "went".
+fjær: feather|på en fugl|I found a white [feather|spring] on the beach. / spring|metallspiral|There is a small [spring|feather] inside the pen.
+`.trim().split("\n").map(l => { const i = l.indexOf(":"); return { no: l.slice(0, i), b: l.slice(i + 1).split(" / ").map(x => { const [en, bet, s] = x.split("|").length > 3 ? [x.split("|")[0], x.split("|")[1], x.split("|").slice(2).join("|")] : x.split("|"); return { en: en.trim(), bet, s }; }) }; });
+const KOLL = R(`make|a mistake|gjøre en feil\nmake|breakfast|lage frokost\nmake|a phone call|ta en telefon\nmake|friends|få venner\nmake|a plan|legge en plan\nmake|noise|bråke\ndo|your homework|gjøre lekser\ndo|the shopping|handle\ndo|the washing-up|ta oppvasken\ndo|a puzzle|legge puslespill\ndo|your best|gjøre ditt beste\ntake|a photo|ta et bilde\ntake|a shower|ta en dusj\ntake|the bus|ta bussen\nhave|a good time|ha det gøy\nhave|a cold|være forkjølet\nplay|the drums|spille trommer\ntell|the truth|si sannheten\ntell|a joke|fortelle en vits\ntell|a lie|lyve\npay|attention|følge med\nride|a bike|sykle`);
+const PROG = R(`Jeg har det bra.|I'm fine.|I have it good.|<I'm fine> er det folk sier. Ord for ord blir det rart på engelsk.
+Hva heter du?|What's your name?|What do you hate?|«Heter» og <hate> ligner, men <hate> betyr å hate!
+Det er synd at du er syk.|It's a pity that you are ill.|It's a sin that you are ill.|«Synd» kan være <a pity> (så dumt) eller <a sin> (noe galt mot en gud).
+Kan du ta av deg skoene?|Can you take off your shoes?|Can you take of you the shoes?|«Ta av seg» er <take off>.
+Jeg har lyst på is.|I'd like some ice cream.|I have light on ice.|«Lyst» er ikke <light> her. «Å ha lyst på» er <would like>.
+Han har rett.|He is right.|He has a dish.|«Å ha rett» heter <to be right>.
+Jeg gleder meg til ferien.|I'm looking forward to the holidays.|I am happy me to the holidays.|<Look forward to> er et fast uttrykk.
+Hun går i sjette klasse.|She is in sixth grade.|She walks in sixth class.|«Å gå i» en klasse er <to be in>. I England teller de fra <Year 1>, så sjette klasse svarer omtrent til <Year 7>.
+Lykke til!|Good luck!|Happiness to!|Faste uttrykk kan ikke oversettes ord for ord.
+Det er min tur.|It's my turn.|It's my trip.|«Tur» er <turn> når det er du som skal gjøre noe, og <trip> når du reiser.
+Vi rekker bussen.|We'll catch the bus.|We reach out the bus.|Å rekke bussen er <catch the bus>. Å miste den er <miss the bus>.
+Kan jeg få vite hvorfor?|Can I ask why?|Can I get white why?|Et program kan velge feil ord når det tar ett og ett. Se på hele setningen.`);
+const OB6 = {
+  velg: (r, n) => { const o = r.av(vindu(TOB, n)), x = r.av(o.b); return FY(`Ordet «${o.no}» har flere oversettelser. Hvilken passer her?`, x.s, [{ t: `«${stor(o.no)}» som i «${x.bet}» heter <${x.en}>.` }, { t: `«${stor(o.no)}» som i «${o.b.find(y => y !== x).bet}» heter <${o.b.find(y => y !== x).en}>.` }], { hint: "Hva handler setningen om? Slå gjerne opp begge ordene i hodet." }); },
+  bet: (r, n) => { const o = r.av(vindu(TOB, n)), x = r.av(o.b), y = o.b.find(z => z !== x); return { ...V(`Du slår opp «${o.no}». Hvilket ord skal du bruke når du mener «${x.bet}»?`, x.en, [y.en], [{ t: `<${x.en}> = ${o.no} (${x.bet}). <${y.en}> = ${o.no} (${y.bet}).` }], { ...EN, hint: "Les forklaringen i parentes i ordboka. Den er der for å hjelpe deg." }), fig: F.ark(r.bland(o.b).map((z, i) => `${i + 1}. {en:${z.en}} (${z.bet})`).join("\n"), { tittel: o.no, farge: "gronn" }) }; },
+  koll: (r, n) => { const x = r.av(vindu(KOLL, n)), f = ["make", "do", "take", "have", "tell", "play"].filter(v => v !== x[0] && !(x[1] === "a phone call" && v === "take") && !(x[1] === "breakfast" && v === "have") && !(x[1] === "a shower" && v === "have") && !(x[1] === "a plan" && v === "have") && !(x[1] === "friends" && v === "have") && !(x[1] === "a puzzle") && !(x[1] === "a photo" && v === "have") && !(x[1] === "a joke" && v === "make") && !(x[1] === "a bike")), g = f.length > 1 ? r.trekk(f, 2) : ["say", "go"]; return FY(`Hvilket verb hører sammen med uttrykket? («${x[2]}»)`, `[${x[0]}|${g.join("|")}] ${x[1]}`, [{ t: `<${x[0]} ${x[1]}> = ${x[2]}.` }, { t: "Slike faste par må læres sammen. Slår du opp substantivet i en god ordbok, står verbet i eksemplene." }], { hint: "Si uttrykket høyt. Hva har du hørt før?" }); },
+  kollPar: (r, n) => { const f = r.bland([...new Set(KOLL.map(x => x[0]))]).filter(v => v !== "have").slice(0, 4), l = f.map(v => r.av(KOLL.filter(x => x[0] === v && !["a phone call", "breakfast", "a puzzle", "a joke", "a plan", "friends", "the bus"].includes(x[1])))); return PA("Hvilke ord hører sammen?", l.map(x => [x[0], x[1]]), l.map(x => ({ t: `<${x[0]} ${x[1]}> = ${x[2]}` })), { ...EN, hint: "Prøv dem høyt etter hverandre." }); },
+  prog: (r, n) => { const x = r.av(vindu(PROG, n, 7)); return V(`Hvordan sier du «${x[0]}» på engelsk?`, x[1], [x[2]], [{ t: x[3] }, { t: "Oversettelsesprogrammer er mye bedre enn før, men les alltid gjennom og sjekk om det gir mening." }], { ...EN, hint: "Oversett **meningen**, ikke ett og ett ord." }); },
+  sett: (r, n) => { const o = r.av(vindu(TOB, n)), x = r.av(o.b), s = x.s.replace(/\[([^|]+)\|[^\]]+\]/, "____"); return TE(`Skriv ordet som mangler. Det betyr «${o.no}».\n\n<${s}>`, x.en, [{ t: `<${s.replace("____", x.en)}>` }, { t: `Ikke <${o.b.find(y => y !== x).en}>, for det betyr «${o.no}» som i «${o.b.find(y => y !== x).bet}».` }], { ...EN, hint: `Tenk på «${x.bet}». Ordet begynner på **${x.en[0]}** og har ${x.en.length} bokstaver.` }); }
+};
+ferdighet({
+  ...T6, id: "e6-ordbok", kap: "Språk og verden", navn: "The right word", ikon: "📚", om: "Velg riktig oversettelse, og bruk ordbok og oversettelsesprogram med hodet.",
+  forklar: () => [
+    { t: "Ett norsk ord kan ha flere engelske. Ordboka viser alle, men det er **du** som må velge.", f: F.ark("1. {en:light} (lampe, dagslys)\n2. {en:candle} (stearinlys)", { tittel: "lys", farge: "gronn" }) },
+    { t: "Slik velger du: Les forklaringen i parentes, og prøv ordet i setningen din. Er du usikker, så slå opp **motsatt vei**, fra engelsk til norsk.", f: bokser([["1", "Slå opp det norske ordet", "bla"], ["2", "Velg etter meningen i setningen", "oransje"], ["3", "Sjekk ved å slå opp det engelske ordet", "gronn"]]) },
+    { t: "Noen ord hører sammen i **faste par**. På norsk «gjør» vi både lekser og feil, men på engelsk skilles det.", f: linjer([[["do", "bla"], "your homework"], [["make", "rod"], "a mistake"], [["take", "gronn"], "a photo"]]) },
+    { t: "**Vanlig feil:** Å oversette ord for ord. «Lykke til» blir ikke <Happiness to>. Oversett meningen: <Good luck!>" }
+  ],
+  oppgave: grader([[OB6.velg, OB6.bet, OB6.koll, OB6.prog], [OB6.velg, OB6.bet, OB6.koll, OB6.prog], [OB6.velg, OB6.sett, OB6.koll, OB6.prog, OB6.kollPar], [OB6.sett, OB6.velg, OB6.kollPar, OB6.koll, OB6.prog], [OB6.sett, OB6.koll, OB6.sett, OB6.kollPar]]),
+  rask: (r, n) => { const x = r.av(KOLL.filter(y => ["a mistake", "noise", "your homework", "your best", "the truth", "a lie", "the bus", "a good time", "the drums", "the shopping", "the washing-up"].includes(y[1]))); return { q: `<… ${x[1]}>`, svar: x[0], feil: r.trekk(["make", "do", "take", "have", "tell", "play"].filter(v => v !== x[0]), 2) }; }
 });
 }

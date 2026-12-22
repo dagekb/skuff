@@ -14,7 +14,7 @@ const jevnt = (r, l, k, grupper, per) => grupper.flatMap(g => r.trekk(l.filter(x
 const former = t => Object.fromEntries(R(t).map(([a, b]) => [a, b.split("/")]));
 const GODTA = {
   bm: former(`hjem|heim\nhjemme|heime\nglem|gløm\nglemte|glømte\nglemt|glømt\noverrasket|overraska\nbodd|budd\nbodde|budde\ntrodd|trudd\ntrodde|trudde\nhåndskrevne|handskrevne\nhvit|kvit\nhvitt|kvitt\nhvite|kvite\ngammel|gammal\ngammelt|gammalt\nhøy|høg\nlille|vesle\ntrøtt|trett\ntror|trur\nsynes|syns\novenfor|ovafor\nverken|hverken\nstekes|steikes\nmøblene|møbla\ntordnet|tordna\njobbet|jobba\nintervjuet|intervjua\nskolegård|skolegard\ndataspill|dataspell\nvennskapsbånd|vennskapsband\nregnbue|regnboge\nhvis|viss`),
-  nn: former(`vere|vera\ngjere|gjera\nseie|seia\nauge|augo\nauga|augo\nvindauge|vindaugo\nvindauga|vindaugo\ntenkjer|tenker\nkvifor|korfor\nfrå|ifrå\nde|dokker\ndykkar|dokkar\nmoglegheiter|mogelegheiter\nvart|blei\ngonger|gongar\nkome|komme\nsteikjer|steiker\nsøstera|systera\nspela|spelt\ngammal|gamal\nsommar|sumar\nhenne|ho\nbilete|bilde\nbileta|bilda`)
+  nn: former(`vere|vera\ngjere|gjera\nseie|seia\nauge|augo\nauga|augo\nvindauge|vindaugo\nvindauga|vindaugo\ntenkjer|tenker\nkvifor|korfor\nfrå|ifrå\nde|dokker\ndykkar|dokkar\nmoglegheiter|mogelegheiter\nvart|blei\ngonger|gongar\nkome|komme\nsteikjer|steiker\nsøstera|systera\nspela|spelt\ngammal|gamal\nsommar|sumar\nhenne|ho\nno|nå\nenno|ennå\nmedan|mens\nbyrje|byrja/begynne/begynna\ntreng|trenger\nblei|vart\nhjelpe|hjelpa\nnokre|nokon\nmogeleg|mogleg\nmogleg|mogeleg\ndykk|dokker\ndersom|om/viss\nviss|dersom/om\nogså|òg\nbilete|bilde\nbileta|bilda`)
 };
 const orda = s => s.split(/([A-Za-zÆØÅæøåé-]+)/), godta = (o, m) => {
   if (o.deler) return { ...o, deler: o.deler.map(d => godta(d, m)) };
@@ -34,7 +34,7 @@ const setn = (l, { d = .2, p = .5, s = 20 } = {}) => { let n = d - p; return `<d
 // Flere setninger under hverandre, som kommer etter tur
 const linjer = (l, { d = .2, p = .7, s = 18 } = {}) => l.map((x, i) => `<div ${an("vis", d + i * p)}">${setn(x, { d: d + i * p + .2, s })}</div>`).join("");
 // Bokser under hverandre: [[tittel, tekst, farge], …], til oppbygging av tekster
-const bokser = (l, { d = .2, p = .7 } = {}) => l.map(([a, b, f = "bla"], i) => `<div ${an("vis", d + i * p, .6)}text-align:left;margin:7px auto;max-width:520px;padding:8px 12px;border-radius:12px;border-left:8px solid ${hx(f)};background:${hx(f)}22;font-size:16px;line-height:1.4"><b>${T(a)}</b>${b ? "<br>" + T(b) : ""}</div>`).join("");
+const bokser = (l, { d = .2, p = .7 } = {}) => `<div style="flex:1 1 100%;max-width:520px;margin:0 auto">${l.map(([a, b, f = "bla"], i) => `<div ${an("vis", d + i * p, .6)}text-align:left;margin:7px auto;max-width:520px;padding:8px 12px;border-radius:12px;border-left:8px solid ${hx(f)};background:${hx(f)}22;font-size:16px;line-height:1.4"><b>${T(a)}</b>${b ? "<br>" + T(b) : ""}</div>`).join("")}</div>`;
 const boble = (_, t, d = .2) => `<div ${an("inn", d)}margin:6px auto;max-width:520px;text-align:center"><span style="display:inline-block;border:2px solid var(--ink);border-radius:12px;padding:7px 14px;font-weight:700;font-size:18px;text-align:left">${T(t)}</span></div>`;
 const pilord = (a, b, f = "gronn") => F.tabell([[a, "→", b]], { topp: false });
 
@@ -197,7 +197,8 @@ ferdighet({
   oppgave(n, r) {
     const x = r.av(PARTI.filter(y => n > 2 || "lsp".includes(y[1]) && (n > 1 || y[1] !== "p"))), hint = { l: "Er noen eller noe på et sted, eller blir noe plassert?", s: "Er noen i ro, eller blir noe plassert?", p: "Hvilken form kommer etter *har*?", h: "Hvilken form kommer etter *kunne, skulle, må*?", a: "Ordet beskriver et substantiv i bestemt form." }[x[1]], los = y => ({ t: PREG[y[1]], f: setn([hel(y[0])], { s: 18 }) });
     if (n >= 3 && r.sjanse(.25)) return flere(r, PARTI.map(y => [y[0], PREG[y[1]]]), "Hvilke setninger er riktige?", "Kjenn etter på hvert verb: Hva heter det etter *har*?");
-    if (n === 2 && r.sjanse(.3)) { const s = r.sjanse(.5); return { type: "sorter", sp: "Hvilket verb hører formen til?", kurver: s ? ["å sitte", "å sette"] : ["å ligge", "å legge"], ting: s ? [["har sittet", 0], ["satte i går", 1], ["sitter nå", 0], ["setter nå", 1]] : [["lå i går", 0], ["har ligget", 0], ["la i går", 1], ["har lagt", 1], ["legger nå", 1], ["ligger nå", 0]], hint: "Lag en kort setning med hver form.", losning: PREG[s ? "s" : "l"] }; }
+    if (n === 1 && r.sjanse(.35)) { const a = /\[([^\]]+)\]/.exec(x[0])[1].split("|"), s = a.map(y => x[0].replace(/\[[^\]]+\]/, y)); return V("Hvilken setning er riktig?", s[0], s.slice(1), los(x), { hint }); }
+    if (n <= 2 && r.sjanse(.2)) { const s = r.sjanse(.5); return { type: "sorter", sp: "Hvilket verb hører formen til?", kurver: s ? ["å sitte", "å sette"] : ["å ligge", "å legge"], ting: s ? [["har sittet", 0], ["satte i går", 1], ["sitter nå", 0], ["setter nå", 1]] : [["lå i går", 0], ["har ligget", 0], ["la i går", 1], ["har lagt", 1], ["legger nå", 1], ["ligger nå", 0]], hint: "Lag en kort setning med hver form.", losning: PREG[s ? "s" : "l"] }; }
     return { ...fyll1(r, n, x, { hint, rett: "Rett verbfeilen i setningen.", sp: "Velg riktig verbform." }), losning: los(x) };
   }
 });
@@ -363,7 +364,7 @@ ferdighet({
     { t: "Bland **replikk, handling og skildring**. Ny person snakker? Ny linje!", f: linjer([["– Er det mer ris? spurte Ella."], ["– Den står rett foran deg."]], { p: 1 }) },
     { t: "Slutt litt **før** leseren forventer det. Den siste setningen skal henge igjen i hodet.", f: boble("💭", "Hva sto det i brevet?") }
   ],
-  oppgave: (n, r) => fri(r, n, FRI8)
+  oppgave: (n, r) => frig(r, n, FRI8, KRAV8, SJ8)
 });
 
 /* ============================================================
@@ -373,27 +374,30 @@ ferdighet({
 const delt = l => l.split(/\|(?![^[\]]*\])/).map(x => x.trim()), FARG = ["bla", "gronn", "rod", "oransje", "lilla", "rosa", "graa"];
 // Radene i en bank går fra lett til vanskelig. «# 3» på egen linje: radene under brukes fra grad 3.
 const medGrad = (t, lag) => { let fra = 1; return L(t).flatMap(l => { const m = /^#\s*(\d)$/.exec(l); if (m) { fra = +m[1]; return []; } return [{ fra, ...lag(delt(l), l) }]; }); };
-const paaGrad = (l, n, min = 14) => { const a = l.filter(x => x.fra <= n), b = a.filter(x => x.fra >= n - 1); return b.length >= min ? b : a; };
+const paaGrad = (l, n, min = 14) => { const a = l.filter(x => x.fra <= n); for (let k = n - 1; k > 1; k--) { const b = a.filter(x => x.fra >= k); if (b.length >= min) return b; } return a; };
 
 // SETNINGSBANK: «Ho [kjem|kommer] i morgon.|kode|stikkord». Første i klammen er riktig, resten er feil. regler[kode] = [kort navn, forklaring, hint].
 // Stikkordet (ordet på bokmål, infinitiv o.l.) vises når eleven skal skrive ordet selv. Et fjerde felt er en egen forklaring for akkurat den setningen.
 const sbank = (t, regler) => medGrad(t, ([s, k, ord, egen], l) => { if (!regler[k] || !/\[[^\]|]*\|/.test(s)) throw new Error("Feil i setningsbanken: " + l); return { s, k, ord, kort: regler[k][0], hvorfor: egen || regler[k][1], hint: regler[k][2] }; });
 const rettOrd = s => /\[([^|\]]+)/.exec(s)[1], galeOrd = s => /\[([^\]]+)\]/.exec(s)[1].split("|").slice(1), medOrd = (s, o) => s.replace(/\[[^\]]+\]/, o).replace(/ {2,}/g, " "), galt = (r, x) => medOrd(x.s, r.av(galeOrd(x.s)));
 const visRett = x => setn([medOrd(x.s, `{gronn:${rettOrd(x.s).replace(/[{}]/g, "")}}`)], { s: 18 }), sLos = (x, mer) => ({ t: mer ? `*${hel(x.s)}*\n${x.hvorfor}` : x.hvorfor, f: mer ? undefined : visRett(x) });
+const lav = x => { const o = rettOrd(x.s); return /^[a-zæøå]/.test(x.ord) ? o[0].toLowerCase() + o.slice(1) : o; };
+// Trekker setninger, men aldri den samme setningen to ganger
+const trekkU = (r, l, k) => { const ut = []; for (const x of r.bland(l)) if (ut.length < k && !ut.some(y => hel(y.s) === hel(x.s))) ut.push(x); return ut; };
 const SM = {
   velg: (r, n, l, o) => { const x = r.av(l); return { type: "fyll", sp: o.velg, tekst: x.s, hint: x.hint || o.hint, losning: sLos(x) }; },
   hvilken: (r, n, l, o) => { const x = r.av(l), f = galeOrd(x.s).map(y => medOrd(x.s, y)), mer = f.length > 1 ? [] : r.trekk(l.filter(y => y !== x && y.s !== x.s), 2).map(y => galt(r, y)); return V(o.hvilken, hel(x.s), ulikt([...f, ...mer], hel(x.s)).slice(0, 3), sLos(x), { hint: o.hint || x.hint }); },
-  flere: (r, n, l, o) => { const a = n > 3 ? r.hel(1, 3) : 2, m = r.trekk(l, n > 3 ? 5 : 4); return { type: "flervalg", sp: o.flere, riktige: m.slice(0, a).map(x => hel(x.s)), feil: m.slice(a).map(x => galt(r, x)), hint: o.hint || "Ta én setning om gangen, og finn regelen som gjelder.", losning: m.slice(a).map(x => sLos(x, true)) }; },
-  finnFeil: (r, n, l, o) => { const m = r.trekk(l, 4), x = m[0]; return V(o.finnFeil, galt(r, x), m.slice(1).map(y => hel(y.s)), sLos(x), { hint: o.hint || "Tre av setningene er riktige. Les dem én for én." }); },
+  flere: (r, n, l, o) => { const a = n > 3 ? r.hel(1, 3) : 2, m = trekkU(r, l, n > 3 ? 5 : 4); return { type: "flervalg", sp: o.flere, riktige: m.slice(0, a).map(x => hel(x.s)), feil: m.slice(a).map(x => galt(r, x)), hint: o.hint || "Ta én setning om gangen, og finn regelen som gjelder.", losning: m.slice(a).map(x => sLos(x, true)) }; },
+  finnFeil: (r, n, l, o) => { const m = trekkU(r, l, 4), x = m[0]; return V(o.finnFeil, galt(r, x), m.slice(1).map(y => hel(y.s)), sLos(x), { hint: o.hint || "Tre av setningene er riktige. Les dem én for én." }); },
   hvorfor: (r, n, l, o) => { const k = ulikt(l.map(x => x.kort)); if (k.length < 3) return SM.finnFeil(r, n, l, o); const x = r.av(l); return V(`Hvorfor skal det stå **${rettOrd(x.s)}** her?\n*${hel(x.s)}*`, x.kort, r.trekk(ulikt(k, x.kort), 3), sLos(x), { hint: o.hint || "Prøv å si regelen med dine egne ord først." }); },
-  sorter: (r, n, l, o) => { const k = r.trekk(ulikt(l.map(x => x.k)).filter(q => l.filter(x => x.k === q).length > 1), n > 3 ? 3 : 2); if (k.length < 2) return SM.hvilken(r, n, l, o); const m = k.flatMap(q => r.trekk(l.filter(x => x.k === q), 2)); return { type: "sorter", sp: o.sorter, kurver: k.map(q => l.find(x => x.k === q).kort), ting: m.map(x => [hel(x.s), k.indexOf(x.k)]), hint: o.hint || "Finn ordet regelen handler om i hver setning.", losning: m.map(x => sLos(x, true)) }; },
+  sorter: (r, n, l0, o) => { const l = l0.filter(x => !x.flereR), k = r.trekk(ulikt(l.map(x => x.k)).filter(q => l.filter(x => x.k === q).length > 1), n > 3 ? 3 : 2); if (k.length < 2) return SM.hvilken(r, n, l0, o); const m = k.flatMap(q => trekkU(r, l.filter(x => x.k === q), 2)); return { type: "sorter", sp: o.sorter, kurver: k.map(q => l.find(x => x.k === q).kort), ting: m.map(x => [hel(x.s), k.indexOf(x.k)]), hint: o.hint || "Finn ordet regelen handler om i hver setning.", losning: m.map(x => sLos(x, true)) }; },
   skriv: (r, n, l, o) => { const x = r.av(l.filter(y => y.ord)); return { type: "tekst", sp: `${o.skriv}\n*${medOrd(x.s, "___")}*\n(${x.ord})`, svar: rettOrd(x.s), haand: false, hint: x.hint || o.hint, losning: sLos(x) }; },
   rett: (r, n, l, o) => { const x = r.av(l); return { type: "tekst", sp: o.rett, start: galt(r, x), svar: hel(x.s), noye: true, hint: x.hint || o.hint, losning: sLos(x) }; },
-  rett2: (r, n, l, o) => { const m = r.trekk(l.filter(x => x.s.length < 75), 2); return { type: "tekst", sp: o.rett2, start: m.map(x => galt(r, x)).join(" "), svar: m.map(x => hel(x.s)).join(" "), noye: true, hint: o.hint || "Rett én setning om gangen.", losning: m.map(x => sLos(x, true)) }; },
+  rett2: (r, n, l, o) => { const m = trekkU(r, l.filter(x => x.s.length < 75), 2); return { type: "tekst", sp: o.rett2, start: m.map(x => galt(r, x)).join(" "), svar: m.map(x => hel(x.s)).join(" "), noye: true, hint: o.hint || "Rett én setning om gangen.", losning: m.map(x => sLos(x, true)) }; },
   merk: (r, n, l, o) => { const q = l.filter(x => /^[A-Za-zÆØÅæøåé0-9-]+$/.test(galeOrd(x.s)[0]) && !/^-|-$/.test(galeOrd(x.s)[0])); if (q.length < 6) return SM.finnFeil(r, n, l, o); const a = n > 4 ? 2 : 1, m = r.trekk(q, n > 4 ? 4 : 3); return { type: "merk", sp: a > 1 ? o.merk2 : o.merk, tekst: r.bland(m.map((x, i) => i < a ? medOrd(x.s, `[${galeOrd(x.s)[0]}]`) : hel(x.s))).join(" "), hint: o.hint || "Les sakte, ett ord om gangen.", losning: m.slice(0, a).map(x => sLos(x, true)) }; },
-  tekst3: (r, n, l, o) => { const m = r.trekk(l, 3); return { type: "fyll", sp: o.velgAlle, tekst: m.map(x => x.s).join("\n"), hint: o.hint || "Ta én setning om gangen.", losning: m.map(x => sLos(x, true)) }; },
-  antall: (r, n, l, o) => { const m = r.trekk(l, 5), a = r.hel(1, 4), s = r.bland(m.map((x, i) => ({ x, ok: i < a, t: i < a ? hel(x.s) : galt(r, x) }))); return { type: "tall", sp: o.antall, fig: F.tabell(s.map((y, i) => [`${i + 1}`, y.t]), { topp: false }), svar: a, hint: "Gå gjennom setningene én for én.", losning: [{ t: `${a === 1 ? "Én setning er" : tallord(a)[0].toUpperCase() + tallord(a).slice(1) + " setninger er"} helt riktig${a === 1 ? "" : "e"}. Her er de som må rettes:` }, ...s.filter(y => !y.ok).map(y => sLos(y.x, true))] }; },
-  par: (r, n, l, o) => { const m = []; r.bland(l.filter(y => y.ord && !/^å /.test(y.ord))).forEach(y => { if (m.length < 4 && !m.some(z => z.ord === y.ord || rettOrd(z.s) === rettOrd(y.s))) m.push(y); }); return m.length < 3 ? SM.velg(r, n, l, o) : { type: "par", sp: o.par, par: m.map(x => [x.ord, rettOrd(x.s)]), hint: "Begynn med dem du er sikker på.", losning: { t: "Slik hører de sammen:", f: F.tabell(m.map(x => [x.ord, `{gronn:${rettOrd(x.s)}}`]), { topp: false }) } }; }
+  tekst3: (r, n, l, o) => { const m = trekkU(r, l, 3); return { type: "fyll", sp: o.velgAlle, tekst: m.map(x => x.s).join("\n"), hint: o.hint || "Ta én setning om gangen.", losning: m.map(x => sLos(x, true)) }; },
+  antall: (r, n, l, o) => { const m = trekkU(r, l, 5), a = r.hel(1, 4), s = r.bland(m.map((x, i) => ({ x, ok: i < a, t: i < a ? hel(x.s) : galt(r, x) }))); return { type: "tall", sp: o.antall, fig: F.tabell(s.map((y, i) => [`${i + 1}`, y.t]), { topp: false }), svar: a, hint: "Gå gjennom setningene én for én.", losning: [{ t: `${a === 1 ? "Én setning er" : tallord(a)[0].toUpperCase() + tallord(a).slice(1) + " setninger er"} helt riktig${a === 1 ? "" : "e"}. Her er de som må rettes:` }, ...s.filter(y => !y.ok).map(y => sLos(y.x, true))] }; },
+  par: (r, n, l, o) => { const m = []; r.bland(l.filter(y => y.ord && !/^å /.test(y.ord))).forEach(y => { if (m.length < 4 && !m.some(z => z.ord === y.ord || rettOrd(z.s) === rettOrd(y.s))) m.push(y); }); return m.length < 3 ? SM.velg(r, n, l, o) : { type: "par", sp: o.par, par: m.map(x => [x.ord, lav(x)]), hint: "Begynn med dem du er sikker på.", losning: { t: "Slik hører de sammen:", f: F.tabell(m.map(x => [x.ord, `{gronn:${lav(x)}}`]), { topp: false }) } }; }
 };
 const SPLAN = [, ["velg", "velg", "hvilken", "par"], ["velg", "hvilken", "sorter", "par", "finnFeil"], ["velg", "flere", "finnFeil", "hvorfor", "skriv", "tekst3"], ["rett", "merk", "flere", "skriv", "sorter"], ["merk", "rett2", "tekst3", "antall", "skriv", "rett"]];
 const STD = { velg: "Velg riktig ord.", velgAlle: "Velg riktig ord i hver setning.", hvilken: "Hvilken setning er riktig?", flere: "Hvilke setninger er riktige?", finnFeil: "Én av setningene har en feil. Hvilken?", rett: "Det er én feil i setningen. Rett den.", rett2: "Det er én feil i hver setning. Rett begge.", merk: "Ett ord er feil. Trykk på det.", merk2: "To ord er feil. Trykk på begge.", antall: "Hvor mange av setningene er helt riktige?", sorter: "Hvilken regel viser setningen?", skriv: "Skriv ordet som mangler.", par: "Finn parene." };
@@ -411,7 +415,7 @@ const GM = {
   sorter: (r, n, l, N, o) => { const g = r.trekk(ulikt(l.map(x => x.k)), n > 3 ? 4 : n > 2 ? 3 : 2).sort((a, b) => a - b), m = g.flatMap(k => r.trekk(l.filter(x => x.k === k), g.length > 2 ? 2 : 3)); return { type: "sorter", sp: o.sort, kurver: g.map(k => N[k]), ting: m.map(x => [x.t, g.indexOf(x.k)]), hint: o.hint, losning: m.slice(0, 6).map(x => gLos(x, N)) }; },
   finn: (r, n, l, N, o) => { const x = r.av(l), f = r.trekk(l.filter(y => y.k !== x.k), 3); return V(`Hva er **${o.en[x.k]}**?`, x.t, f.map(y => y.t), x.hvorfor, { hint: o.hint, hvis: Object.fromEntries(f.map(y => [y.t, `Dette er **${o.en[y.k]}**. ${y.hvorfor}`])) }); },
   alle: (r, n, l, N, o) => { const x = r.av(l), a = r.trekk(l.filter(y => y.k === x.k), r.hel(2, 3)), f = r.trekk(l.filter(y => y.k !== x.k), 5 - a.length); return { type: "flervalg", sp: `Velg alle som er **${o.en[x.k]}**.`, riktige: a.map(y => y.t), feil: f.map(y => y.t), hint: o.hint, losning: [...a, ...f].map(y => gLos(y, N)) }; },
-  ute: (r, n, l, N, o) => { const store = l.filter(y => l.filter(z => z.k === y.k).length > 2), a = r.av(store), x = r.av(l.filter(y => y.k !== a.k)), m = r.trekk(l.filter(y => y.k === a.k), 3); return V(`Tre av disse er **${o.en[a.k]}**. Hvilken er det **ikke**?`, x.t, m.map(y => y.t), [gLos(x, N), ...m.map(y => gLos(y, N))], { hint: o.hint }); },
+  ute: (r, n, l, N, o) => { const store = l.filter(y => l.filter(z => z.k === y.k).length > 2), a = r.av(store), x = r.av(l.filter(y => y.k !== a.k)), m = r.trekk(l.filter(y => y.k === a.k), 3); return V(`Tre av disse er av samme slag: **${o.en[a.k]}**. Hvilken skiller seg ut?`, x.t, m.map(y => y.t), [gLos(x, N), ...m.map(y => gLos(y, N))], { hint: o.hint }); },
   par: (r, n, l, N, o) => { const g = r.trekk(ulikt(l.map(x => x.k)), 5), m = g.map(k => r.av(l.filter(x => x.k === k))); return g.length < 3 ? GM.valg(r, n, l, N, o) : { type: "par", sp: o.par, par: m.map(x => [x.t, N[x.k]]), hint: o.hint, losning: m.map(x => gLos(x, N)) }; }
 };
 const GPLAN = [, ["valg", "valg", "sorter"], ["valg", "sorter", "finn"], ["finn", "sorter", "valg", "par"], ["alle", "finn", "sorter"], ["alle", "ute", "sorter", "ute"]];
@@ -470,7 +474,7 @@ const setmaskin = (bank, bare) => (r, n) => SETM[r.av((bare || SETPLAN)[n])](r, 
 
 // FRI SKRIVING med fem grader: minst antall ord øker, og hver grad har egne krav. krav[n] = [[krav, punkt i sjekklisten], …]
 const FRIMIN = [, 40, 50, 60, 70, 75], nord = s => (s.match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length;
-const frig = (r, n, bank, krav, sjekk) => { const l = bank.filter(x => nord(x.eks) >= FRIMIN[n]), x = r.av(l.length > 5 ? l : bank), k = r.av(krav[n]); return { type: "fri", sp: `${x.sp}\n**Ekstra krav til teksten din:** ${k[0]}`, sjekk: [...r.trekk(x.sjekk || sjekk, 3), k[1]], eksempel: x.eks, min: Math.min(FRIMIN[n], nord(x.eks)), start: x.start }; };
+const frig = (r, n, bank, krav, sjekk) => { const l = bank.filter(x => nord(x.eks) >= FRIMIN[n]), x = r.av(l.length > 7 ? l : bank), k = r.av(krav[n]); return { type: "fri", sp: `${x.sp}\n**Ekstra krav til teksten din:** ${k[0]}`, sjekk: [...r.trekk(x.sjekk || sjekk, 3), k[1]], eksempel: x.eks, min: Math.min(FRIMIN[n], nord(x.eks)), start: x.start }; };
 
 /* ==================== Rettskriving ==================== */
 /* ---------- Ett ord eller flere? ---------- */
@@ -523,7 +527,7 @@ Ta med [norsk- og mattebøkene|norsk og mattebøkene] i morgen.|b||Ordet *bøken
 Hun underviser i engelsk. Hun er [engelsklærer|engelsk lærer].|s|engelsk + lærer|En *engelsklærer* underviser i engelsk. En *engelsk lærer* er en lærer fra England.
 Læreren min kommer fra London. Hun er en [engelsk lærer|engelsklærer].|a|engelsk + lærer|En *engelsk lærer* er en lærer fra England. En *engelsklærer* underviser i engelsk.
 Vi er sju søsken, så vi er en [stor familie|storfamilie].|a|stor + familie|En *stor familie* har mange medlemmer. I en *storfamilie* bor flere generasjoner sammen.
-Besteforeldre, foreldre og barn bor sammen som en [storfamilie|stor familie].|s|stor + familie|I en *storfamilie* bor flere generasjoner sammen. En *stor familie* har bare mange medlemmer.
+Besteforeldre, foreldre og barn under samme tak kaller vi en [storfamilie|stor familie].|s|stor + familie|I en *storfamilie* bor flere generasjoner sammen. En *stor familie* har bare mange medlemmer.
 Vi plukket [blåbær|blå bær] i skogen og kokte syltetøy.|s|blå + bær|*Blåbær* er navnet på bæret. Flere andre bær er også blå.
 Jakka kostet mye i den [dyre butikken|dyrebutikken].|a|dyre + butikken|En *dyr butikk* har høye priser. En *dyrebutikk* selger ting til dyr.
 Kattemat kjøper vi i [dyrebutikken|dyre butikken].|s|dyre + butikken|En *dyrebutikk* selger ting til dyr. En *dyr butikk* har høye priser.
@@ -601,10 +605,11 @@ Kveldens [vert|vært|verdt] ønsket oss velkommen.|h|den som tar imot gjester
 Hun skrev [grammatikken|gramatikken|grammattikken] på en uke.|d|læren om språket
 De satte ned en [kommisjon|komisjon|kommision] på ti medlemmer.|a|et utvalg
 Det var en stor [suksess|suksses|sukksess].|d|noe som gikk veldig bra
-Han spiste av en gammel [tallerken|talerken|tallerkenn].|d|et fat|To l-er, én r og én k: *tallerken*.
+Han spiste av en gammel [tallerken|talerken|tallerkenn].|d|et fat
 [Opposisjonen|Oposisjonen|Oppositionen] stemte mot forslaget.|a|motstanderne
 Vi må finne et [kompromiss|kompromis|komprommiss].|d|en mellomløsning
 Boka gir et godt [psykologisk|sykologisk|psykolojisk] bilde av krigen.|l|om sinnet`, FREMREG);
+FREMB.forEach(x => { const o = rettOrd(x.s).toLowerCase(), d = [...o.matchAll(/([bcdfghjklmnpqrstvwxz])\1/g)].map(m => `*${m[0]}*`); if (x.k === "d") x.hvorfor = `I **${o}** er ${d.join(" og ")} dobbel. De andre konsonantene er enkle.`; if (x.k === "e") x.hvorfor = `I **${o}** er ingen av konsonantene doble.`; });
 const FREMORD = R(`konsekvens|følge\nargument|begrunnelse\nkompromiss|mellomløsning\neventuell|mulig\naktuell|viktig akkurat nå\npermanent|varig\nmidlertidig|for en kort tid\nkonkret|som kan tas og føles på\nabstrakt|som bare finnes i tankene\nkonflikt|strid\nillustrasjon|bilde som forklarer\nalternativ|en annen mulighet\nidentisk|helt lik\nmotivasjon|lyst til å gjøre noe\nkritisk|som vurderer og stiller spørsmål\ndefinisjon|nøyaktig forklaring av et ord\nautomatisk|av seg selv\nillegal|ulovlig\nintens|svært sterk\nnøytral|som ikke tar parti\noptimist|en som tror det går bra\nsymbol|noe som står for noe annet\npresis|nøyaktig\nrelevant|som har med saken å gjøre`);
 const FREMSETN = R(`Det er ikke [relevant|identisk|intens|permanent] hva hun hadde på seg.\nDe to bildene er helt [identiske|konkrete|abstrakte|kritiske].\nHva blir [konsekvensene|symbolene|illustrasjonene|optimistene] hvis isen smelter?\nHan har ikke fast jobb, bare en [midlertidig|permanent|automatisk|illegal] stilling.\nVi trenger et [konkret|abstrakt|nøytralt|intenst] eksempel, ikke bare store ord.\nDommeren må være [nøytral|aktuell|identisk|abstrakt].\nBegge måtte gi seg litt før de fant et [kompromiss|symbol|argument|alternativene].\nDua er et [symbol|argument|kompromiss|alternativ] på fred.\nDøra åpner seg [automatisk|konkret|relevant|kritisk] når du kommer.\nHva er det beste [argumentet|symbolet|bildet|unntaket] for forslaget?\nSmerten var kort, men [intens|permanent|eventuell|nøytral].\nHun er [optimist|konflikt|symbol|definisjon] og tror alltid at det ordner seg.`);
 const fremmening = (r, n) => { const x = r.av(FREMORD), f = r.trekk(FREMORD.filter(y => y !== x), 3), los = `**${stor(x[0])}** betyr *${x[1]}*.`; return n < 3 || r.sjanse(.4) ? V(`Hva betyr **${x[0]}**?`, x[1], f.map(y => y[1]), los, { hint: "Har du sett ordet i en setning? Hva kunne det ha stått der i stedet?" }) : V(`Hvilket fremmedord betyr *${x[1]}*?`, x[0], f.map(y => y[0]), los, { hint: "Prøv hvert ord i en setning." }); };
@@ -706,7 +711,7 @@ To/D unge/A jenter/S satt/V på/R trappa/S
 Vinden/S blåste/V kraftig/- fra/R nord/S
 Hvis/U du/P fryser,/V kan/V du/P låne/V min/D jakke/S
 Denne/D filmen/S er/V kort,/A men/K spennende/A`).map(l => l.split(" ").map(x => x.split("/"))), OMK = { S: 0, V: 1, A: 2, P: 3, D: 4, B: 5, R: 6, K: 7, U: 8 }, OMFL = ["substantivene", "verbene", "adjektivene", "pronomenene", "determinativene", "adverbene", "preposisjonene", "konjunksjonene", "subjunksjonene"], OMEN = ["substantivet", "verbet", "adjektivet", "pronomenet", "determinativet", "adverbet", "preposisjonen", "konjunksjonen", "subjunksjonen"];
-const okMerk = (r, n) => { const l = r.av(OMERK), k = r.av(ulikt(l.map(x => x[1]), "-").filter(c => n > 2 || "SVAPR".includes(c))), a = l.filter(x => x[1] === k), s = l.map(x => x[1] === k ? x[0].replace(/^[^,]+/, "[$&]") : x[0]).join(" ") + "."; return { type: "merk", sp: `Trykk på ${a.length > 1 ? `alle ${OMFL[OMK[k]]} (${tallord(a.length)} stykker)` : OMEN[OMK[k]]} i setningen.`, tekst: s, hint: OKLREG[OMK[k]], losning: { t: `${stor(OKLE[OMK[k]])} her er **${a.map(x => x[0].replace(",", "")).join(", ")}**. ${OKLREG[OMK[k]]}`, f: setn(l.map(x => x[1] === k ? [x[0].replace(",", ""), FARG[OMK[k] % 6]] : x[0]), { s: 17 }) } }; };
+const okMerk = (r, n) => { const l = r.av(OMERK), k = r.av(ulikt(l.map(x => x[1]), "-").filter(c => n > 2 || "SVAPR".includes(c))), a = l.filter(x => x[1] === k), s = l.map(x => x[1] === k ? x[0].replace(/^[^,]+/, "[$&]") : x[0]).join(" ") + "."; return { type: "merk", sp: `Trykk på ${a.length > 1 ? `alle ${OMFL[OMK[k]]} (${tallord(a.length)} stykker)` : OMEN[OMK[k]]} i setningen.`, tekst: s, hint: OKLREG[OMK[k]], losning: { t: `${a.length > 1 ? stor(OMFL[OMK[k]]) : stor(OMEN[OMK[k]])} her er **${a.map(x => x[0].replace(",", "").toLowerCase()).join(", ")}**. ${OKLREG[OMK[k]]}`, f: setn(l.map(x => x[1] === k ? [x[0].replace(",", ""), FARG[OMK[k] % 6]] : x[0]), { s: 17 }) } }; };
 const okTo = (r, n) => { const x = r.av(TOROLL), s = r.sjanse(.5), [a, ka, b, kb] = s ? [x.a, x.ka, x.b, x.kb] : [x.b, x.kb, x.a, x.ka], los = [{ t: `*${a}*\n**${OKL[ka]}.** ${OKLREG[ka]}` }, { t: `*${b}*\n**${OKL[kb]}.** ${OKLREG[kb]}` }]; return r.sjanse(.5) ? V(`Ordet *${x.ord}* står i begge setningene. I hvilken er det **${OKLE[ka]}**?`, a, [b], los, { hint: OKLREG[ka] }) : V(`Hvilken ordklasse har det uthevede ordet?\n${a}`, OKL[ka], ulikt([OKL[kb], ...r.trekk(OKL.filter((_, i) => i !== ka && i !== kb), 2)], OKL[ka]), los, { hint: `Pass på: *${x.ord}* kan ha flere roller. Hva gjør ordet akkurat her?` }); };
 const okLag = (r, n) => { const k = r.av([0, 1, 2, 5, 6]), l = OKLB.filter(x => x.k === k && x.fra < 3), x = r.av(l), o = /\*\*([^*]+)\*\*/.exec(x.t)[1], y = r.trekk(OKLB.filter(z => z.k === k && z !== x), 1)[0], f = r.trekk(OKLB.filter(z => z.k !== k), 3), w = z => /\*\*([^*]+)\*\*/.exec(z.t)[1].toLowerCase(); return V(`Hvilket ord hører til samme ordklasse som *${o.toLowerCase()}* i denne setningen?\n${x.t}`, `*${w(y)}* i «${y.t.replace(/\*\*/g, "")}»`, ulikt(f.map(z => `*${w(z)}* i «${z.t.replace(/\*\*/g, "")}»`), `*${w(y)}* i «${y.t.replace(/\*\*/g, "")}»`), [{ t: `Begge er **${OKLE[k]}**. ${OKLREG[k]}` }], { hint: OKLREG[k] }); };
 const okg = (r, n, b) => gmaskin(r, n, OKLB, OKL, { bare: b, en: OKLE, sp: t => `Hvilken ordklasse har det uthevede ordet?\n${t}`, sort: "Hvilken ordklasse har det uthevede ordet?", par: "Hvilken ordklasse har det uthevede ordet?", hint: "Hva gjør ordet i akkurat denne setningen?" });
@@ -772,13 +777,13 @@ A:Til bursdagen|V:ga|S:vi|I:henne|D:en sykkelhjelm
 D:Det spørsmålet|V:har|S:ingen|V:stilt|I:meg|A:før
 S:Svømming|V:er|P:god trening
 S:Å lyve|V:er|P:vanskelig
-S:At du kom|V:gledet|D:alle
+S:At du kom,|V:gledet|D:alle
 S:Hun|V:sa|D:at hun ville slutte
-A:Da klokka ringte|V:våknet|S:alle
-S:Boka som lå der|V:var|P:min`, (p, l) => { const d = p.map(x => [x[0], x.slice(2)]); return { d, s: stor(d.map(x => x[1]).join(" ")) + "." }; });
-const leddF = x => setn(x.d.map(([k, t]) => [t, LEDDF[k], LEDDN[k].toLowerCase()]), { s: 17 }), leddLos = (x, k) => [{ t: LEDDR[k] || "Slik er setningen bygd:", f: leddF(x) }], uth = (x, i) => stor(x.d.map((y, j) => j === i ? `**${y[1]}**` : y[1]).join(" ")).replace(/^\*\*(.)/, (_, c) => "**" + c.toUpperCase()) + ".";
+A:Da klokka ringte,|V:våknet|S:alle
+S:Boka som lå der,|V:var|P:min`, (p, l) => { const d = p.map(x => [x[0], x.slice(2)]); return { d, s: stor(d.map(x => x[1]).join(" ")) + "." }; });
+const leddF = x => setn(x.d.map(([k, t]) => [t.replace(/,$/, ""), LEDDF[k], LEDDN[k].toLowerCase()]), { s: 17 }), leddLos = (x, k) => [{ t: LEDDR[k] || "Slik er setningen bygd:", f: leddF(x) }], uth = (x, i) => stor(x.d.map((y, j) => j === i ? `**${y[1]}**` : y[1]).join(" ")).replace(/^\*\*(.)/, (_, c) => "**" + c.toUpperCase()) + ".";
 const lvalg = (r, n) => { const x = r.av(paaGrad(LEDDB, n, 8)), i = r.hel(0, x.d.length - 1), k = x.d[i][0], a = n < 3 ? "SVDA" : "SVDIPA"; return V(`Hvilket ledd er det uthevede?\n${uth(x, i)}`, LEDDN[k], r.trekk([...a].filter(c => c !== k), 3).map(c => LEDDN[c]), leddLos(x, k), { hint: "Finn verbalet først. Spør så: Hvem? Hva? Når? Hvor?" }); };
-const lmerk = (r, n) => { const x = r.av(paaGrad(LEDDB, n, 8)), g = ulikt(x.d.map(y => y[0])).filter(c => n > 2 || c !== "A" || x.d.filter(y => y[0] === "A").length === 1), k = r.av(g), sv = x.d.map((y, i) => y[0] === k ? i : -1).filter(i => i >= 0); return { type: "merk", sp: `Trykk på ${k === "V" && sv.length > 1 ? "begge delene av verbalet" : sv.length > 1 ? "adverbialene" : { S: "subjektet", V: "verbalet", D: "det direkte objektet", I: "det indirekte objektet", P: "subjektspredikativet", A: "adverbialet" }[k]}.`, biter: x.d.map((y, i) => (i ? y[1] : stor(y[1])) + (i === x.d.length - 1 ? "." : "")), svar: sv, hint: LEDDR[k], losning: leddLos(x, k) }; };
+const lmerk = (r, n) => { const x = r.av(paaGrad(LEDDB, n, 8)), g = ulikt(x.d.map(y => y[0])).filter(c => n < 4 || c !== "V").filter(c => n > 2 || c !== "A" || x.d.filter(y => y[0] === "A").length === 1), k = r.av(g), sv = x.d.map((y, i) => y[0] === k ? i : -1).filter(i => i >= 0); return { type: "merk", sp: `Trykk på ${k === "V" && sv.length > 1 ? "begge delene av verbalet" : sv.length > 1 ? "adverbialene" : { S: "subjektet", V: "verbalet", D: "det direkte objektet", I: "det indirekte objektet", P: "subjektspredikativet", A: "adverbialet" }[k]}.`, biter: x.d.map((y, i) => (i ? y[1] : stor(y[1])) + (i === x.d.length - 1 ? "." : "")), svar: sv, hint: LEDDR[k], losning: leddLos(x, k) }; };
 const lpar = (r, n) => { const x = r.av(paaGrad(LEDDB, n, 8).filter(y => new Set(y.d.map(z => z[0])).size === y.d.length && y.d.length > 2)); return { type: "par", sp: "Hvilket ledd er hver del av setningen?", par: x.d.map((y, i) => [i ? y[1] : stor(y[1]), LEDDN[y[0]]]), hint: "Begynn med verbalet, og finn så subjektet.", losning: leddLos(x) }; };
 const lmonster = (r, n) => { const m = x => x.d.map(y => LEDDN[y[0]].toLowerCase()).join(" – "), l = LEDDB.filter(x => new Set(x.d.map(z => z[0])).size === x.d.length), x = r.av(l.filter(y => y.d.length > (n > 3 ? 3 : 2) || y.fra > 2)), f = r.trekk(l.filter(y => m(y) !== m(x)), 3); return r.sjanse(.5) ? V(`Hvilken setning har dette mønsteret?\n**${m(x)}**`, x.s, f.map(y => y.s), leddLos(x), { hint: "Finn verbalet i hver setning, og se hva som står foran det.", hvis: Object.fromEntries(f.map(y => [y.s, `Den har mønsteret *${m(y)}*.`])) }) : V(`Hvilket mønster har setningen?\n*${x.s}*`, stor(m(x)), ulikt(f.map(y => stor(m(y))), stor(m(x))), leddLos(x), { hint: "Del opp setningen, og ta ett ledd om gangen." }); };
 const lsporr = (r, n) => { const l = LEDDB.filter(x => x.fra <= 3 && x.d.some(y => y[0] === "D")), x = r.av(l), v = x.d.filter(y => y[0] === "V").map(y => y[1]).join(" "), k = r.av(["S", "D"]), t = x.d.find(y => y[0] === k)[1], a = x.d.filter(y => y[0] !== k && y[0] !== "V").map(y => y[1]); return V(`*${x.s}*\nDu spør: **${k === "S" ? `Hvem eller hva ${v}?` : `Hva eller hvem er det handlingen går ut over?`}** Hva er svaret, og hvilket ledd er det?`, `${stor(t)}: ${LEDDN[k].toLowerCase()}`, ulikt([`${stor(t)}: ${LEDDN[k === "S" ? "D" : "S"].toLowerCase()}`, `${stor(a[0])}: ${LEDDN[k].toLowerCase()}`, `${stor(v)}: verbal`], `${stor(t)}: ${LEDDN[k].toLowerCase()}`), leddLos(x, k), { hint: "Sett svaret inn i setningen og se om det stemmer." }); };
@@ -832,27 +837,27 @@ const TBIND = medGrad(`
 2|Isen var tynn. [Derfor|Likevel|For eksempel] måtte skøyteløpet avlyses.
 2|Bussen sto fast i køen. [Dermed|Likevel|Dessuten] kom vi for sent.
 3|Først kutter du løken. [Deretter|Derfor|Likevel] steker du den i smør.
-3|Hun låste døra. [Etterpå|Likevel|For eksempel] la hun nøkkelen under steinen.
+3|Hun låste døra. [Etterpå|Derimot|For eksempel] la hun nøkkelen under steinen.
 4|Mange dyr går i dvale. Pinnsvinet, [for eksempel|derimot|derfor], sover til april.
 4|Vi kan spare strøm på enkle måter. [For eksempel|Likevel|Deretter] kan vi slukke lyset i tomme rom.
 5|Turen var bratt, våt og kald. [Kort sagt|For eksempel|Samtidig] frister den ikke til gjentakelse.
 5|Maten var god, prisen lav og betjeningen hyggelig. [Alt i alt|Likevel|Derimot] er kafeen verdt et besøk.
 # 2
 0|Biblioteket låner ut bøker. Det låner [også|likevel|derfor] ut ski og telt.
-1|[Selv om|Fordi|Etter at] det regnet, spilte de hele kampen ute.
+1|[Selv om|Fordi|Slik at] det regnet, spilte de hele kampen ute.
 1|Han hadde øvd i ukevis. [Allikevel|Derfor|I tillegg] glemte han teksten da han sto på scenen.
 2|[På grunn av|Til tross for|I stedet for] tåke er alle fly innstilt.
 2|Prisen på kakao har steget. [Følgelig|Likevel|For eksempel] blir sjokoladen dyrere.
-3|[Mens|Fordi|Selv om] far lagde maten, dekket vi bordet.
+3|Hun pusset tennene. [Deretter|Likevel|Derimot] la hun seg.
 4|Flere idretter krever lite utstyr. [Blant annet|Derimot|Dermed] kan du løpe med et par gode sko.
-5|Tallene peker samme vei i alle landene. Det er [altså|likevel|dessuten] ingen tilfeldighet.
+5|Tallene peker samme vei i alle landene. Det er [altså|likevel|derimot] ingen tilfeldighet.
 # 3
 1|På den ene siden er strømmen fornybar. [På den andre siden|I tillegg|Derfor] krever vindmøllene mye plass.
 1|[Til tross for|På grunn av|I likhet med] den lange køen var stemningen god.
 2|Elva gikk over sine bredder, [noe som førte til|til tross for|i motsetning til] at skolen måtte stenge.
-0|Forslaget er dyrt. [Ikke minst|Til tross for det|Dermed] tar det lang tid å gjennomføre.
-3|[Så snart|Selv om|Fordi] resultatet var klart, brøt jubelen løs.
-5|[Som vi har sett|For eksempel|Derimot], er det mange grunner til at språk endrer seg.`, ([k, s]) => ({ k: +k, s, kort: RELN[+k], hvorfor: `Setningene henger sammen med **${RELN[+k].toLowerCase()}**. Slike bindeord er ${RELH[+k]}.`, hint: "Hva er forholdet mellom det som står før, og det som kommer etter?" }));
+0|Forslaget er dyrt. [Dessuten|Til tross for det|Derimot] tar det lang tid å gjennomføre.
+3|[Så snart|Selv om|Til tross for at] resultatet var klart, brøt jubelen løs.
+5|Språk endrer seg når folk flytter, og når unge vil skille seg ut. [Som vi har sett,|For eksempel|Derimot] er det altså flere grunner.`, ([k, s]) => ({ k: +k, s, kort: RELN[+k], hvorfor: `Setningene henger sammen med **${RELN[+k].toLowerCase()}**. Slike bindeord er ${RELH[+k]}.`, hint: "Hva er forholdet mellom det som står før, og det som kommer etter?" }));
 // Setninger som bare kan stå i én rekkefølge
 const TBREK = R(`
 Ved elva sto det en gammel mølle.|Den hadde stått tom i femti år.|En dag flyttet det likevel noen inn.|De nye eierne var to søstre fra byen.
@@ -874,7 +879,7 @@ Mor og datter reiste sammen, og hun hadde med kartet.|Mor og datter reiste samme
 const tbref = (r, n) => { const x = r.av(paaGrad(TBREF, n, 7)).x, o = /\*\*([^*]+)\*\*/.exec(x[0])[1]; return V(`Hva viser **${o.toLowerCase()}** til?\n${x[0].replace(/\*\*/g, m => m)}`, x[1], x.slice(2), { t: `**${o}** peker tilbake på *${x[1]}*. Slik slipper vi å gjenta oss, og setningene henger sammen.`, f: setn([x[0].split("**")[0], [o, "oransje", "= " + x[1]], x[0].split("**")[2]], { s: 17 }) }, { hint: "Bytt ut ordet med hvert av svarene, og se hva som gir mening." }); };
 const tbrekke = r => { const x = r.av(TBREK); return { type: "rekke", sp: "Sett setningene i rekkefølge så teksten henger sammen.", svar: x, hint: "Se etter ord som peker tilbake: *den, disse, likevel, der, til slutt*.", losning: { t: "Småordene viser vei. Hver setning peker tilbake på den før:", f: linjer(x.map(y => [y]), { s: 16, p: .4 }) } }; };
 const tbuklar = (r, n) => { const x = r.av(TBUKL); return r.sjanse(n > 4 ? .8 : .5) ? V(`Setningen er uklar:\n*${x[0]}*\nHvilken omskriving gjør den tydelig?`, x[1], [x[2], x[3]], { t: `${x[4]} Her er det bedre å gjenta ordet: **${x[1]}**` }, { hint: "Kan noe fortsatt bety to ting?" }) : V(`Hva er problemet med denne setningen?\n*${x[0]}*`, x[4], r.trekk(TBUKL.filter(y => y !== x).map(y => y[4]).concat(["Setningen mangler et verb.", "Setningen er for kort."]), 2), { t: `${x[4]} Slik blir den tydelig: **${x[1]}**` }, { hint: "Hvem eller hva peker småordet på?" }); };
-const TBG = { velg: "Velg bindeordet som passer best.", velgAlle: "Velg bindeordet som passer best i hver setning.", hvilken: "Hvilket bindeord gir best sammenheng?", flere: "I hvilke tekster passer bindeordet?", finnFeil: "I én av tekstene passer bindeordet dårlig. Hvilken?", sorter: "Hvilken sammenheng viser bindeordet?", antall: "I hvor mange av tekstene passer bindeordet?" };
+const TBG = { velg: "Velg bindeordet som passer best.", velgAlle: "Velg bindeordet som passer best i hver setning.", hvilken: "Hvilket bindeord gir best sammenheng?", flere: "I hvilke tekster passer bindeordet?", finnFeil: "I én av tekstene passer bindeordet dårlig. Hvilken?", sorter: "Hvilken sammenheng viser bindeordet?", antall: "I hvor mange av tekstene passer bindeordet?", hint: "Hva er forholdet mellom det som står før, og det som kommer etter?" };
 const tbbind = b => (r, n) => smaskin(r, n, TBIND, { ...TBG, bare: G5(b) });
 ferdighet({
   id: "s8-tekstbinding", fag: "skriving", trinn: 8, kap: "Skrive tekster", navn: "Tekstbinding", ikon: "→", om: "Få setningene til å henge sammen.",
@@ -1234,10 +1239,10 @@ Vi snakker om været.|Vi [snakkar|snakker] om [vêret|været].|vêret=veret
 Hvor kommer du fra?|[Kvar|Hvor] [kjem|kommer] du [frå|fra]?
 Jeg har en bror og ei søster.|[Eg|Jeg] har [ein|en] bror og ei søster.
 Hun liker ikke melk.|[Ho|Hun] likar [ikkje|ikke] [mjølk|melk].|likar=liker
-Det er kaldt i dag, men hun fryser ikke.|Det er kaldt i dag, men [ho|hun] [frys|fryser] [ikkje|ikke].
-Hvor er mora di?|[Kvar|Hvor] er [mora|moren] di?
+Det er kaldt i dag, men hun fryser ikke.|Det er kaldt i dag, men [ho|hun] frys [ikkje|ikke].
+Hva vil dere gjøre?|[Kva|Hva] vil [de|dere] [gjere|gjøre]?|de=dokker
 # 2
-Jeg skal hjem nå.|[Eg|Jeg] skal [heim|hjem] [no|nå].
+Jeg skal hjem nå.|[Eg|Jeg] skal [heim|hjem] no.
 Han sier at han ikke har tid.|Han [seier|sier] at han [ikkje|ikke] har tid.
 De snakket om det i går.|[Dei|De] [snakka|snakket] om det i går.
 Hvorfor kom du så sent?|[Kvifor|Hvorfor] kom du så [seint|sent]?
@@ -1253,17 +1258,17 @@ Hun ble glad for gaven.|[Ho|Hun] [vart|ble] glad for [gåva|gaven].|vart=blei
 Hvorfor ringte du ikke?|[Kvifor|Hvorfor] [ringde|ringte] du [ikkje|ikke]?
 # 3
 Jeg husker ikke hva hun sa.|[Eg|Jeg] [hugsar|husker] [ikkje|ikke] [kva|hva] [ho|hun] sa.
-Bildene henger på veggen i stua.|[Bileta|Bildene] [heng|henger] på veggen i stova.|stova=stoga/stua
+Bildene fra turen er fine.|[Bileta|Bildene] [frå|fra] turen er fine.
 Hver morgen spiser jeg et eple.|[Kvar|Hver] [morgon|morgen] [et|spiser] [eg|jeg] [eit|et] eple.
 Vi må snakke sammen om fremtiden.|Vi må snakke [saman|sammen] om [framtida|fremtiden].|snakke=snakka
 Hvis det regner, blir vi hjemme.|[Dersom|Hvis] det regnar, blir vi [heime|hjemme].|dersom=viss/om,regnar=regner
 Jeg synes at filmen var spennende.|[Eg|Jeg] [synest|synes] at filmen var [spennande|spennende].
 Vi hadde bare en time igjen.|Vi hadde [berre|bare] [ein|en] time igjen.|igjen=att
-Han leste avisa mens han ventet.|Han [las|leste] avisa [medan|mens] han [venta|ventet].
+Han leste avisa mens han ventet.|Han [las|leste] avisa medan han [venta|ventet].
 Mange mennesker bor alene.|Mange [menneske|mennesker] [bur|bor] [åleine|alene].|åleine=aleine
 Hun ble syk og måtte gå tidlig.|[Ho|Hun] [vart|ble] [sjuk|syk] og måtte gå [tidleg|tidlig].|vart=blei
 Vi trenger ikke flere stoler.|Vi treng [ikkje|ikke] [fleire|flere] [stolar|stoler].
-Læreren sa at vi ikke kunne gå ennå.|[Læraren|Læreren] sa at vi [ikkje|ikke] kunne gå [enno|ennå].
+Læreren sa at vi ikke kunne gå ennå.|[Læraren|Læreren] sa at vi [ikkje|ikke] kunne gå enno.
 Det var bare noen få mennesker der.|Det var [berre|bare] nokre få [menneske|mennesker] der.|nokre=nokon`);
 ferdighet({
   id: "s8-nynorsk-setning", fag: "skriving", trinn: 8, kap: "Nynorsk", navn: "Hele setninger på nynorsk", ikon: "bm→nn", om: "Fra bokmål til nynorsk, ord for ord.",
@@ -1278,7 +1283,7 @@ ferdighet({
 });
 
 /* ---------- Skriv på nynorsk ---------- */
-const NNSJ = ["Pronomena er nynorske: eg, ho, dei, dykk", "Verba har riktig endelse: kasta, kjem, veit", "Substantiva er bøyd rett: gutane, jentene, husa", "Småorda er nynorske: ikkje, noko, berre, frå", "Eg har slått opp orda eg var usikker på"];
+const NNSJ = ["Pronomena er nynorske: eg, ho, dei, dykk", "Verba har rett ending: kasta, kjem, veit", "Substantiva har rett ending: gutane, jentene, husa", "Småorda er nynorske: ikkje, noko, berre, frå", "Eg har slått opp orda eg var usikker på"];
 const NNFRI8 = R(`
 Skriv på **nynorsk** om **ein vanleg dag** i livet ditt.|Klokka sju ringjer alarmen. Eg slår han av og ligg litt til. Så høyrer eg at nokon tek dusjen før meg, slik det alltid er.\\n\\nTil frukost et eg to brødskiver medan eg les nyheiter på telefonen. Bussen går tjue over sju, og eg spring nesten alltid dei siste metrane.\\n\\nPå skulen har vi seks timar. Eg likar best naturfag, for der får vi gjere noko med hendene. Etter skulen trenar eg, eller så er eg saman med vener. Om kvelden gjer eg lekser og høyrer på musikk.
 Skriv på **nynorsk** om **ein stad du likar godt**.|Nede ved elva ligg det ein stor, flat stein. Der sit eg ofte når eg vil vere for meg sjølv.\\n\\nOm våren er vatnet brunt og fort, men i august er det så klart at eg ser fisken. Då legg eg meg på magen og ser ned i djupet. Det luktar gras og varm stein.\\n\\nEg har aldri vist staden til nokon andre enn syster mi. Ho seier at det berre er ein stein. For meg er det den beste staden i heile bygda, og eg kjem til å sakne han når vi flyttar.
@@ -1288,7 +1293,7 @@ Skriv ei **forteljing** på **nynorsk** som byrjar slik: *Døra sto open.*|Døra
 Skriv på **nynorsk** kva du **meiner om lekser**. Grunngi meininga di.|Eg meiner at vi bør ha lekser, men mindre enn i dag. Når eg øver litt kvar dag, hugsar eg meir. Det gjeld særleg i språk og matematikk.\\n\\nProblemet er at alle lærarane gir lekser på same tid. Nokre veker har vi tre prøver og ei innlevering. Då blir det for mykje, og mange gjer berre det mest nødvendige.\\n\\nNokon seier at ein lærer nok på skulen. Det kan vere rett for dei som skjønar alt med ein gong, men dei fleste av oss treng å øve. Derfor bør lærarane snakke saman og fordele leksene betre.
 Skriv på **nynorsk** om **ei oppleving frå ein ferie eller ein helgetur**.|I fjor sommar gjekk vi frå hytte til hytte i fjellet. Den tredje dagen kom skodda.\\n\\nVi såg ikkje meir enn ti meter framfor oss. Mor hadde kart og kompass, og far gjekk fremst og leita etter dei raude T-ane. Ingen sa så mykje. Eg høyrde berre støvlane våre mot steinane.\\n\\nEtter to timar ropte far. Han hadde funne hytta! Vi hadde gått nesten rett inn i veggen. Den kvelden smakte pannekakene betre enn nokon gong, og vi lo av at vi hadde vore redde.
 Skriv ei **oppskrift eller ei bruksrettleiing** på **nynorsk**. Forklar noko du kan.|Slik lappar du ein sykkelslange:\\n\\nTa av hjulet og dra ut slangen. Pump han opp litt og hald han under vatn. Der det kjem bobler, er holet. Set eit merke med penn.\\n\\nTørk slangen godt. Puss staden lett med sandpapir, og smør på eit tynt lag med lim. Vent i fem minutt. Dette er det viktigaste steget, og mange gløymer det.\\n\\nPress lappen hardt mot limet. Pump opp litt luft og sjekk at det er tett. Legg så slangen tilbake i dekket og set på hjulet.
-Skriv på **nynorsk** om **ein ting du ikkje vil miste**.|På skrivebordet mitt ligg ei gammal klokke. Ho går ikkje lenger, og glaset er sprukke. Likevel er ho det finaste eg eig.\\n\\nKlokka var oldefar sin. Han hadde ho på seg då han kom til Noreg med båt, berre atten år gammal. Bestefar fekk ho etter han, og no er ho mi.\\n\\nEg har tenkt på å reparere ho. Men så ser eg på visarane, som har stoppa på ti over fire, og lurer på kva som hende akkurat då. Eg trur eg let ho vere som ho er.`).map(x => ({ sp: x[0], eks: x[1].replace(/\\n/g, "\n") }));
+Skriv på **nynorsk** om **ein ting du ikkje vil miste**.|På skrivebordet mitt ligg ei gammal klokke. Ho går ikkje lenger, og glaset har ei sprekk. Likevel er ho det finaste eg eig.\\n\\nKlokka var oldefar sin. Han hadde ho på seg då han kom til Noreg med båt, berre atten år gammal. Bestefar fekk ho etter han, og no er ho mi.\\n\\nEg har tenkt på å reparere ho. Men så ser eg på visarane, som har stoppa på ti over fire, og lurer på kva som hende akkurat då. Eg trur eg let ho vere som ho er.`).map(x => ({ sp: x[0], eks: x[1].replace(/\\n/g, "\n") }));
 const NNKRAV8 = [,
   [["Bruk orda **eg, ikkje** og **veit**.", "Eg har brukt eg, ikkje og veit"], ["Bruk orda **ho, dei** og **noko**.", "Eg har brukt ho, dei og noko"], ["Bruk minst tre verb på **-ar**, til dømes *snakkar*.", "Eg har minst tre verb på -ar"]],
   [["Bruk minst to verb med **-a** i fortid, til dømes *kasta*.", "Eg har minst to verb med -a i fortid"], ["Bruk minst tre substantiv i fleirtal, til dømes *gutar* eller *jenter*.", "Eg har minst tre substantiv i fleirtal"], ["Bruk orda **frå, no** og **berre**.", "Eg har brukt frå, no og berre"]],
@@ -1305,4 +1310,11 @@ ferdighet({
   ],
   oppgave: (n, r) => frig(r, n, NNFRI8, NNKRAV8, NNSJ)
 });
+
+const KRAV8 = [,
+  [["Bruk minst én **replikk**.", "Jeg har minst én replikk"], ["Skriv minst to ting hovedpersonen **ser eller hører**.", "Jeg har skrevet hva personen ser eller hører"], ["Bruk minst tre **avsnitt**.", "Teksten har minst tre avsnitt"]],
+  [["La de første setningene gå **rett inn i handlingen**.", "Teksten begynner midt i handlingen"], ["Bruk minst tre **presise verb** i stedet for *gikk* og *sa*.", "Jeg har minst tre presise verb"], ["La en **lukt eller en lyd** være viktig.", "Jeg har brukt en lukt eller en lyd"]],
+  [["Vis en **følelse** uten å si hvilken det er.", "Jeg viser en følelse uten å nevne den"], ["Bruk både en **scene** og et kort **referat**.", "Jeg har både scene og referat"], ["Skriv minst fire **replikker** med riktig linjeskift.", "Jeg har minst fire replikker med ny linje for hver"]],
+  [["Gi en liten **ting** en viktig rolle.", "En ting har en viktig rolle"], ["Bruk et kort **tilbakeblikk** på to eller tre setninger.", "Jeg har et kort tilbakeblikk"], ["Bruk **setningslengden** til å skape spenning: korte setninger når det haster.", "Jeg har brukt korte setninger der det haster"]],
+  [["La leseren forstå noe som **hovedpersonen ikke skjønner** selv.", "Leseren forstår mer enn hovedpersonen"], ["La **slutten** vise tilbake til noe fra den første setningen.", "Slutten viser tilbake til starten"], ["Bruk minst ett **semikolon eller én tankestrek** på riktig måte.", "Jeg har brukt semikolon eller tankestrek riktig"]]];
 }

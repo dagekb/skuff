@@ -25,9 +25,11 @@ plan("lesing", 3, {
   ],
   uten: {},
   kap: [
-    { navn: "Les med flyt", om: "Stemmen følger tegnene: opp, ned, pause.", ferd: { "l3-flyt": "KM14164", "l3-dialog": "KM14164 KM14158", "l3-dikt": "KM14153 KM14158" } },
-    { navn: "Finn og forstå", om: "Noen svar står i teksten. Andre må du tenke deg til.", ferd: { "l3-finn": "KM14164", "l3-mellom": "KM14164", "l3-fortelling": "KM14153 KM14164" } },
+    { navn: "Les med flyt", om: "Stemmen følger tegnene, og små ord styrer meningen.", ferd: { "l3-flyt": "KM14164", "l3-dialog": "KM14164 KM14158", "l3-smaaord": "KM14164", "l3-hvemer": "KM14164 KM14159" } },
+    { navn: "Finn og forstå", om: "Noen svar står i teksten. Andre må du tenke deg til.", ferd: { "l3-finn": "KM14153 KM14164", "l3-mellom": "KM14164", "l3-gjett": "KM14164" } },
+    { navn: "Fortellinger og dikt", om: "Troll, pirater, rim og tretallet.", ferd: { "l3-fortelling": "KM14153 KM14164", "l3-eventyr": "KM14153", "l3-dikt": "KM14153 KM14158" } },
     { navn: "Ordlageret", om: "Flere ord gjør alt du leser lettere.", ferd: { "l3-overbegrep": "KM14164", "l3-ord": "KM14164", "l3-tvetydig": "KM14162" } },
-    { navn: "Tekster i hverdagen", om: "Oppskrifter, tabeller og plakater: tekster du får bruk for.", ferd: { "l3-oppskrift": "KM14164", "l3-tabell": "KM14164 KM14155" } }
+    { navn: "Tekster i hverdagen", om: "Oppskrifter, meldinger, bilder og bøker: tekster du får bruk for.", ferd: { "l3-oppskrift": "KM14164", "l3-tabell": "KM14164 KM14155", "l3-melding": "KM14160 KM14167", "l3-bilde": "KM14155", "l3-bibliotek": "KM14166" } },
+    { navn: "Språk rundt oss", om: "Nynorsk, dialekter og hilsener fra andre land.", ferd: { "l3-nynorsk": "KM14153 KM14161", "l3-dialekt": "KM14165 KM14160", "l3-hei": "KM14168 KM14165" } }
   ]
 });

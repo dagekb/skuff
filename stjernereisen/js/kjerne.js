@@ -167,7 +167,7 @@ const TEGN = { cdot: "·", times: "×", div: ":", pm: "±", mp: "∓", leq: "≤
   leftarrow: "←", Leftarrow: "⇐", langle: "⟨", rangle: "⟩", in: "∈", notin: "∉", cup: "∪", cap: "∩", subset: "⊂", emptyset: "∅", angle: "∠", perp: "⊥", parallel: "∥", ldots: "…", dots: "…", sim: "∼", prime: "′", lt: "<", gt: ">", land: "∧", lor: "∨", circ: "∘", mid: "|" };
 const GRESK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", theta: "θ", lambda: "λ", mu: "μ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", phi: "φ", varphi: "φ", omega: "ω", Delta: "Δ", Sigma: "Σ", Omega: "Ω", Phi: "Φ" };
 const FUNK = ["sin", "cos", "tan", "ln", "log", "lg", "lim", "max", "min", "exp", "sfd", "mfm", "arcsin", "arccos", "arctan"];
-function texTokens(s) {
+function texTokens(s) { s = s.replace(/(\d)\{,\}(?=\d)/g, "$1,");   // LaTeX-vanen 0{,}5 er bare et komma
   const ut = []; let i = 0;
   while (i < s.length) {
     const c = s[i];
@@ -207,7 +207,9 @@ function texTre(s) {
       case "farge": return { t: "farge", f: x.arg, a: arg() };
       case "vek": return { t: "vek", r: tabell() };
       case "cases": return { t: "cases", r: tabell() };
-      case "left": case "right": { const y = tk[p++] || { v: "" }; return { t: "gj", v: y.v === "." ? "" : y.v || y.t }; }
+      // Alt mellom \\left og \\right er én gruppe, så en potens etter parentesen gjelder hele, og parentesene blir like høye
+      case "left": { const gj = () => { const y = tk[p++] || { v: "" }; return { t: "gj", v: y.v === "." ? "" : y.v || y.t }; }, l = [gj()]; while (p < tk.length && !(tk[p].t === "k" && tk[p].v === "right")) l.push(ledd()); if (p < tk.length) { p++; l.push(gj()); } return { t: "rad", l }; }
+      case "right": { const y = tk[p++] || { v: "" }; return { t: "gj", v: y.v === "." ? "" : y.v || y.t }; }
       case "quad": return { t: "rom", v: "1em" };
       case ",": case ";": case " ": return { t: "rom", v: ".2em" };
       case "%": return { t: "o", v: "%" }; case "{": case "}": return { t: "o", v: x.v };
@@ -249,7 +251,7 @@ function MT(s, blokk) {
       case "frac": return `<mfrac>${m(x.a)}${m(x.b)}</mfrac>`;
       case "binom": return `<mrow><mo stretchy="true">(</mo><mfrac linethickness="0">${m(x.a)}${m(x.b)}</mfrac><mo stretchy="true">)</mo></mrow>`;
       case "sqrt": return x.n ? `<mroot>${m(x.a)}${m(x.n)}</mroot>` : `<msqrt>${m(x.a)}</msqrt>`;
-      case "over": return `<mover accent="true">${m(x.a)}<mo stretchy="${x.v === "→" && x.a.l && x.a.l.length > 1 || x.v === "¯" ? "true" : "false"}">${x.v}</mo></mover>`;
+      case "over": if (x.v === "¯") return `<mrow class="strek">${m(x.a)}</mrow>`; return `<mover accent="true">${m(x.a)}<mo stretchy="${x.v === "→" && x.a.l && x.a.l.length > 1 || x.v === "¯" ? "true" : "false"}">${x.v}</mo></mover>`;
       case "tekst": return `<mtext>${escT(x.v).replace(/^ | $/g, "&nbsp;")}</mtext>`;
       case "farge": return `<mrow style="color:${FARGER[x.f] || x.f}">${m(x.a)}</mrow>`;
       case "vek": return `<mrow><mo stretchy="true">[</mo><mtable>${x.r.map(r => `<mtr>${r.map(c => `<mtd>${m(c)}</mtd>`).join("")}</mtr>`).join("")}</mtable><mo stretchy="true">]</mo></mrow>`;

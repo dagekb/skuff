@@ -5,7 +5,8 @@
 const nb = s => typeof s === "string" ? s.replace(/(\d) (?=(\d{3}(?!\d)|%|kr|km|cm|dm|mm|dl|kg|m)(?![a-zæøå]))/g, "$1\u00a0").replace(/(^|[^\d,])1 : (?=\d)/g, "$11\u00a0:\u00a0").replace(/\((−?\d+), (?=−?\d+\))/g, "($1,\u00a0").replace(/π ≈ (?=\d)/g, "π\u00a0≈\u00a0") : Array.isArray(s) ? s.map(nb) : s && s.t ? { ...s, t: nb(s.t) } : s;
 // hvis-forklaringer som treffer fasiten, tas ut
 const ulikSvar = o => { const l = Object.entries(o.hvis).filter(([k, v]) => v && (o.type === "tall" ? /\d/.test(k) && !(typeof o.svar === "number" && Math.abs((lesTall(k) ?? NaN) - o.svar) <= (o.tol || 0) + 1e-9) : k !== o.svar)); return l.length ? Object.fromEntries(l) : undefined; };
-let K; const lag = (trinn, kap) => (id, navn, ikon, om, forklar, oppgave, rask) => ferdighet({ id, fag: "matte", trinn, kap, navn, ikon, om, forklar: () => forklar().map(([t, f]) => ({ t: nb(t), f })), oppgave: (n, r) => { const o = oppgave(n, r); return { ...o, sp: nb(o.sp), hint: nb(o.hint), losning: nb(o.losning), ...(o.hvis ? { hvis: ulikSvar(o) } : {}) }; }, ...(rask ? { rask } : {}) });
+const pynt = o => ({ ...o, sp: nb(o.sp), hint: nb(o.hint), losning: nb(o.losning), ...(o.hvis ? { hvis: ulikSvar(o) } : {}) });
+let K; const lag = (trinn, kap) => (id, navn, ikon, om, forklar, oppgave, rask) => ferdighet({ id, fag: "matte", trinn, kap, navn, ikon, om, forklar: () => forklar().map(([t, f]) => ({ t: nb(t), f })), oppgave: (n, r) => pynt(oppgave(n, r)), ...(rask ? { rask } : {}) });
 const M = s => "$" + s + "$", fr = (t, n) => `\\frac{${t}}{${n}}`, br = (t, n) => M(fr(t, n)), bl = (h, t, n) => M(h + "\\," + fr(t, n));
 const av = (x, d = 0) => Math.round(+(x * 10 ** d).toFixed(6)) / 10 ** d;            // avrunding uten flyttallsfeil
 const pot10 = k => 10 ** k, sum = l => l.reduce((a, b) => a + b, 0);
@@ -41,6 +42,8 @@ const OP = { "·": (x, y) => x * y, ":": (x, y) => x / y, "+": (x, y) => x + y, 
 const regnSteg = (u, enkel) => { const l = [u]; let s = enkel ? u.replace(/[()]/g, "") : u; while (/[·:+−]/.test(s)) { const p = /\(([^()]*)\)/.exec(s), d = p ? p[1] : s, m = !enkel && /(\d+) ([·:]) (\d+)/.exec(d) || /(\d+) ([·:+−]) (\d+)/.exec(d), v = OP[m[2]](+m[1], +m[3]); if (v < 0 || !Number.isInteger(v)) return null; const ny = d.replace(m[0], v); s = p ? s.replace(p[0], /[·:+−]/.test(ny) ? `(${ny})` : ny) : ny; l.push(s); } return l; };
 // Oppgavene på hver grad: velgAv(["a b", "b c", …], { a(n, r) {…}, … }). Står et navn to ganger, kommer det oftere
 const velgAv = (grader, f) => { const g = grader.map(x => x.split(" ")); g.flat().forEach(x => { if (!f[x]) throw new Error("Finner ikke oppgaven " + x); }); return (n, r) => f[r.av(g[n - 1])](n, r); };
+// Flere oppgaver til en ferdighet som finnes: del er andelen nye på hver grad
+const mer = (id, del, grader, f) => { const F0 = FERD[id], for0 = F0.oppgave, ny = velgAv(grader, f); F0.oppgave = (n, r) => r.sjanse(del[n - 1]) ? pynt(ny(n, r)) : for0(n, r); };
 const des = (r, lo, hi, d = 1) => { const k = 10 ** d; let x; do x = r.hel(Math.round(lo * k), Math.round(hi * k)); while (d && x % 10 === 0); return x / k; };   // tall med akkurat d desimaler
 const desim = x => (tall(x).split(",")[1] || "").length, stor1 = s => s[0].toUpperCase() + s.slice(1), ant = (n, en, fl) => `${tall(n)} ${n === 1 ? en : fl}`;
 // Oppstilling med komma: stilt("+", ["3,45", "1,80"], "5,25"). Alle tallene har like mange desimaler

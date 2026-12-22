@@ -276,15 +276,16 @@ function draI(el, ved) {
 }
 
 /* ---------- Plasser på tallinja ----------  svar, fra, til, steg (strekene), vis (hvilke tall som står), snapp, tol */
+const linjetall = (o, v) => o.fmt && o.fmt(v) || tall(v);
 TYPER.tallinje = {
   gyldig: o => { const f = []; if (![o.svar, o.fra, o.til].every(x => typeof x === "number" && isFinite(x))) return ["svar, fra og til må være tall"]; if (o.svar < o.fra || o.svar > o.til) f.push("svaret er utenfor linja"); const s = o.snapp || o.steg || 1; if (o.tol === undefined && Math.abs((o.svar - o.fra) / s - Math.round((o.svar - o.fra) / s)) > 1e-6) f.push("svaret treffer ikke et steg på " + s); if ((o.til - o.fra) / (o.steg || 1) > 100) f.push("for mange streker"); return f; },
-  fasit: o => F.tallinje({ fra: o.fra, til: o.til, steg: o.steg || 1, vis: o.vis, merk: [[o.svar, "gronn", tall(o.svar)]], fmt: o.fmt }),
+  fasit: o => F.tallinje({ fra: o.fra, til: o.til, steg: o.steg || 1, vis: o.vis, merk: [[o.svar, "gronn", linjetall(o, o.svar)]], fmt: o.fmt }),
   bygg(el, o, api) {
     const s = o.snapp || o.steg || 1, d = E("div", "dra"); let v = null; el.append(d);
     const tegn = (m = []) => { d.innerHTML = F.tallinje({ fra: o.fra, til: o.til, steg: o.steg || 1, vis: o.vis, fmt: o.fmt, merk: [...(o.merk || []), ...(v === null ? [] : [[v, "rod"]]), ...m], d: -9 }); }; tegn();
-    draI(d, ([x]) => { const w = 460, r = o.fra + (x - 24) / (w - 48) * (o.til - o.fra); v = Math.max(o.fra, Math.min(o.til, Math.round(Math.round((r - o.fra) / s) * s * 1e6 + o.fra * 1e6) / 1e6)); tegn(); api.endret(); });
+    draI(d, ([x]) => { const w = 460, ma = F.tallinjemarg({ fra: o.fra, til: o.til, steg: o.steg || 1, vis: o.vis, fmt: o.fmt }), r = o.fra + (x - ma) / (w - 2 * ma) * (o.til - o.fra); v = Math.max(o.fra, Math.min(o.til, Math.round(Math.round((r - o.fra) / s) * s * 1e6 + o.fra * 1e6) / 1e6)); tegn(); api.endret(); });
     el.append(E("p", "liten", "Trykk på linja, eller dra prikken."));
-    return { klar: () => v !== null, sjekk: () => ({ ok: Math.abs(v - o.svar) <= (o.tol === undefined ? 1e-6 : o.tol), gitt: tall(v), melding: v < o.svar ? "Tallet ligger lenger til høyre." : "Tallet ligger lenger til venstre." }), laas(ok) { d.dataset.laast = 1; if (!ok || v !== o.svar) tegn([[o.svar, "gronn", tall(o.svar)]]); } };
+    return { klar: () => v !== null, sjekk: () => ({ ok: Math.abs(v - o.svar) <= (o.tol === undefined ? 1e-6 : o.tol), gitt: linjetall(o, v), melding: v < o.svar ? "Tallet ligger lenger til høyre." : "Tallet ligger lenger til venstre." }), laas(ok) { d.dataset.laast = 1; if (!ok || v !== o.svar) tegn([[o.svar, "gronn", linjetall(o, o.svar)]]); } };
   }
 };
 

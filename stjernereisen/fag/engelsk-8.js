@@ -150,11 +150,11 @@ const lytt = tekst => { const l = L(tekst).map(x => { const [a, h] = del(x, "||"
 const diktat = tekst => { const l = L(tekst); return (r, n) => { const s = r.av(vindu(l, n)); return TE(sp("diktat", n), s, `<${s}>`, { ...EN, ...hor(s, `Uten lyd: Skriv setningen med ordene i riktig rekkefølge: <${tilfeldig(s.length * 7).bland(s.replace(/[.?!,]/g, "").split(" ")).join(" / ")}>`), hint: "Hør én gang for å forstå, og én gang til mens du skriver." }); }; };
 /* ---------- Par som kan blandes fritt ----------  «a = b || forklaring» */
 const parbank = tekst => L(tekst).map(x => { const [p, h = ""] = del(x, "||"), i = p.indexOf(" = "); if (i < 0) throw new Error("Par: " + x); return { a: p.slice(0, i).trim(), b: p.slice(i + 3).trim(), h }; });
-const PAR = (l, q, hint) => {   // q: { par, a, b } = [norsk, engelsk]. «a» spør etter a når b er gitt
-  const Q = (k, n) => q[k][+eng(n)], los = x => [{ t: `<${x.a}>: <${x.b}>` }, ...(x.h ? [{ t: x.h }] : [])], W = n => vindu(l, n, 12);
-  return { par: k => (r, n) => { const v = []; r.bland(W(n)).forEach(x => { if (v.length < k && !v.some(y => y.a === x.a || y.b === x.b)) v.push(x); }); return PA(Q("par", n), v.map(x => [x.a, x.b]), v.map(x => ({ t: `<${x.a}>: <${x.b}>` })), { ...EN, hint: hint || HINT.P }); },
-    b: (r, n) => { const x = r.av(W(n)); return V(`${Q("b", n)}\n\n<${x.a}>`, x.b, andre(r, W(n).filter(y => y.a !== x.a).map(y => y.b), x.b), los(x), { ...EN, hint: hint || HINT.V }); },
-    a: (r, n) => { const x = r.av(W(n)); return V(`${Q("a", n)}\n\n<${x.b}>`, x.a, andre(r, W(n).filter(y => y.b !== x.b).map(y => y.a), x.a), los(x), { ...EN, hint: hint || HINT.V }); } };
+const PAR = (l, q, hint, norsk = "") => {   // q: { par, a, b } = [norsk, engelsk]. «a» spør etter a når b er gitt. norsk: "a" eller "b" når den siden er på norsk
+  const Q = (k, n) => q[k][+eng(n)], A = s => norsk === "a" ? s : `<${s}>`, Bb = s => norsk === "b" ? s : `<${s}>`, los = x => [{ t: `${A(x.a)}: ${Bb(x.b)}` }, ...(x.h ? [{ t: x.h }] : [])], W = n => vindu(l, n, 12);
+  return { par: k => (r, n) => { const v = []; r.bland(W(n)).forEach(x => { if (v.length < k && !v.some(y => y.a === x.a || y.b === x.b)) v.push(x); }); return PA(Q("par", n), v.map(x => norsk ? [A(x.a), Bb(x.b)] : [x.a, x.b]), v.map(x => ({ t: `${A(x.a)}: ${Bb(x.b)}` })), { ...(norsk ? {} : EN), hint: hint || HINT.P }); },
+    b: (r, n) => { const x = r.av(W(n)); return V(`${Q("b", n)}\n\n${A(x.a)}`, x.b, andre(r, W(n).filter(y => y.a !== x.a).map(y => y.b), x.b), los(x), { ...(norsk === "b" ? {} : EN), hint: hint || HINT.V }); },
+    a: (r, n) => { const x = r.av(W(n)); return V(`${Q("a", n)}\n\n${Bb(x.b)}`, x.a, andre(r, W(n).filter(y => y.b !== x.b).map(y => y.a), x.a), los(x), { ...(norsk === "a" ? {} : EN), hint: hint || HINT.V }); } };
 };
 /* ---------- Grupper ----------  «navn | ting ; ting ; ting || forklaring». Sorter, og «hvilke hører til …» */
 const gruppebank = tekst => L(tekst).map(x => { const [p, h = ""] = del(x, "||"), [navn, l] = del(p); return { navn, o: l.split(" ; ").map(y => y.trim()), h }; });
@@ -756,7 +756,7 @@ ferd({ id: "e8-perfektum", kap: "Verb og tid", navn: "Have you ever …?", ikon:
   forklar: () => [
     { t: "**Vanlig fortid** er en lukket dør: Tidspunktet er over. **Have + partisipp** er en bro fram til nå.", f: tidslinje([[12, "I lost it in May", "rod", "over"], [38, "I have lived here for ten years", "gronn", "under", 32]], { naa: 72 }) },
     { t: "Ser du et ferdig tidspunkt, som <yesterday>, <in 2019> eller <ago>, må det være vanlig fortid.", f: feilrett([["I have seen it yesterday.", "I saw it yesterday."], ["She has moved here in 2019.", "She moved here in 2019."]]) },
-    { t: "Norsk sier «Jeg bor her siden 2015» eller «har bodd». Engelsk må ha <have>: Det startet før og varer ennå.", f: linjer([["I", ["have lived", "gronn"], "here", ["since", "oransje", "når det startet"], "2015."], ["I", ["have lived", "gronn"], "here", ["for", "bla", "hvor lenge"], "ten years."]]) },
+    { t: "Noe som startet før og varer ennå, trenger <have>. Pass på: <I live here since 2015> er feil. Bruk <since> om **når** det startet, og <for> om **hvor lenge**.", f: linjer([["I", ["have lived", "gronn"], "here", ["since", "oransje", "når det startet"], "2015."], ["I", ["have lived", "gronn"], "here", ["for", "bla", "hvor lenge"], "ten years."]]) },
     { t: "Etter <have> og <has> kommer **tredje form** av verbet.", f: tab([["Grunnform", "Fortid", "Etter <have>"], ["<go>", "<went>", "<gone>"], ["<see>", "<saw>", "<seen>"], ["<write>", "<wrote>", "<written>"], ["<break>", "<broke>", "<broken>"]]) }
   ], oppgave: grader([[B.fyll(PERF), PERFG.sorter(2), FORSINCE.sorter(2), B.velg(PERF)], [B.fyll(PERF), PERFG.hvilke, FORSINCE.sorter(2, 4), B.finn(PERF), B.velg(PERF)], [B.fylle(PERF), B.skriv(PERF), FORSINCE.hvilke, B.finn(PERF), B.velg(PERF)], [B.skriv(PERF), B.flere(PERF), B.rett(PERF), B.fylle(PERF, 3)], [B.skriv(PERF), B.rett(PERF), B.flere(PERF), B.rett(PERF)]]) });
 
@@ -1106,7 +1106,7 @@ successful|succesful,successfull|vellykket
 restaurant|restaurent,resturant|restaurant
 a lot|alot,allot|mye`).map(x => x.split("|"));
 const stavevalg = (r, n) => { const [ok, f, no] = r.av(vindu(STAVE, n, 14)); return V(`Hvordan staves ordet for «${no}»?`, ok, f.split(","), `<${ok}> betyr **${no}**.${/ei|ie/.test(ok) ? " Regelen <i before e, except after c> hjelper ofte (<believe>, men <receive>). <Weird> er et unntak." : ""}`, { ...EN, hint: "Se for deg ordet, og si det sakte." }); };
-const stavehor = (r, n) => { const [ok, , no] = r.av(vindu(STAVE, n, 14)); return TE("Lytt, og skriv ordet du hører.", ok, `<${ok}> betyr **${no}**.`, { ...EN, ...hor(ok, `Skriv på engelsk: ${no} (${ok[0]}…)`), hint: `Ordet betyr «${no}» og har ${ok.replace(" ", "").length} bokstaver.` }); };
+const stavehor = (r, n) => { const [ok, , no] = r.av(vindu(STAVE, n, 14)); return TE(`Lytt, og skriv ordet du hører. Det betyr «${no}».`, ok, `<${ok}> betyr **${no}**.`, { ...EN, ...hor(ok, `Skriv på engelsk: ${no} (${ok[0]}…)`), hint: `Ordet begynner på **${ok[0]}** og har ${ok.replace(" ", "").length} bokstaver.` }); };
 ferd({ id: "e8-rettskriving", kap: "Setninger og rettskriving", navn: "Commonly confused words", ikon: "its", om: "There, their, they're og andre ord som blandes.",
   forklar: () => [
     { t: "Noen ord uttales likt, men skrives ulikt. Stavekontrollen finner dem ikke, for alle er ekte ord.", f: bokser([["there", "der: <over there>", "bla"], ["their", "deres: <their house>", "oransje"], ["they're", "de er: <they're late>", "gronn"]]) },

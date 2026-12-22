@@ -712,7 +712,7 @@ ferd({
     { t: "Du kan også variere **starten**. Begynner alle setningene med <I> eller <The>, høres teksten ut som en liste.", f: tab([["Start med …", "Eksempel"], ["tid eller sted", "<In 1912, the ship sailed.>"], ["leddsetning", "<Although it was dark, …>"], ["-ing", "<Smiling, she left the room.>"], ["perfektum partisipp", "<Built in 1890, the bridge …>"]]) },
     { t: "Vanlig feil: Når setningen begynner med -ing eller et partisipp, må det handle om **subjektet** etterpå. Ellers blir det rart.", f: feilrett([["Walking to school, the rain started.", "Walking to school, I got caught in the rain."]]) }
   ]
-}, [[STYP.hvilken, "12"], [STYP.sorter, "123"], [STYP.finn, "123"], [STYP.alle, "234"],
+}, [[STYP.hvilken, "12"], [STYP.sorter, "123"], [STYP.finn, "123"], [STYP.alle, "2345"], [STYP.par, "45"],
   [(r, n) => { const x = r.av(vindu(SLA, n, 7)); return BY(`Combine into one sentence.¶¶${x.sp}`, x.s, n > 1 ? x.x : [], `One way to combine them: ${x.s.join(" ")}`, { hint: `Begin with "${x.s[0]}".` }); }, "12345"],
   [(r, n) => { const x = r.av(vindu(SLA, n, 7).filter(x => !/^(She has|I met)/.test(x.s[0]))), f = r.trekk(SLA.filter(y => y !== x && !/^(She has|I met)/.test(y.s[0])), 3); return V(`Two sentences have become one. Which beginning is missing? ¤ ${x.sp}¶¶____ ${x.s.slice(1).join(" ")}`, x.s[0], f.map(y => y.s[0]), `The whole sentence: ${x.s.join(" ")}`, { hint: "The new sentence must mean the same as the two sentences above." }); }, "2345"]
 ], `

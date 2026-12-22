@@ -18,9 +18,13 @@ const NUMMER = ["", "første", "andre", "tredje", "fjerde", "femte", "sjette", "
 const medHint = d => ({ ...d, hint: typeof d.hint === "number" ? `Se en gang til i ${NUMMER[d.hint]} avsnitt.` : d.hint || ({ rekke: "Finn det som skjer først i teksten. Gå så nedover, avsnitt for avsnitt.", par: "Ta det du er sikrest på først. Finn så resten igjen i teksten.", sorter: "Finn hver ting igjen i teksten før du legger den i en kurv.", merk: "Les alle setningene før du velger. Hvilken svarer på akkurat det du blir spurt om?", flervalg: "Sjekk hvert svar mot teksten, ett om gangen.", tall: "Let etter tallene i teksten. Se hva hvert av dem handler om.", tekst: "Let i teksten etter ord som ligner på ordene i spørsmålet." }[d.type] || (/«/.test(JSON.stringify(d.losning)) ? "Svaret står i teksten. Let etter ord som ligner på ordene i spørsmålet." : "Svaret står ikke rett ut. Hvilke spor finner du i teksten?")) });
 const lesing = (o, tekster) => ferdighet({ fag: "lesing", lang: true, faa: Math.min(12, tekster.length), ...o, oppgave(n, r) { if (o.ekstra && r.sjanse(o.andel || .3)) return o.ekstra(r, n); let t = vindu(tekster, n, r, o.bredde); if (typeof t === "function") t = t(r, n); return { passasje: { tittel: t.t, tekst: t.x, fig: t.f }, deler: t.q.map(medHint) }; } });
 
+// Som ferdighet(), men oppgaver uten hint får et som passer til typen
+const VINK = { par: "Ta det du er sikrest på først. Da blir det færre igjen å velge mellom.", tekst: "Si ordet høyt for deg selv før du skriver.", sorter: "Ta én ting om gangen. Hva kjennetegner den?", flervalg: "Vurder hvert svar for seg. Det kan være flere riktige.", valg: "Stryk først de svarene du er sikker på er feil.", merk: "Les alt før du trykker.", rekke: "Finn det som må stå først, og det som må stå sist.", fyll: "Les hele setningen med hvert av ordene." };
+const nyFerd = o => ferdighet({ ...o, oppgave: (n, r) => { const d = o.oppgave(n, r); return d.passasje || d.hint ? d : { ...d, hint: VINK[d.type] }; } });
+
 /* Begreper: L = [[eksempel, gruppenummer, hvorfor], …], K = navnene på gruppene. Gir fire slags oppgaver av samme liste. */
-const begrep = (K, L, { sp = "Hva er dette?", hint, sitat = true, flere, ett } = {}) => {
-  const s = t => sitat && t[0] !== "–" ? `«${t}»` : t, hvorfor = x => `${s(x[0])}${/[.!?][»)]?$/.test(s(x[0])) ? " " : ": "}**${K[x[1]]}**. ${x[2] || ""}`.trim(), rens = t => s(t).replace(/[{}]/g, ""), lite = k => K[k][0].toLowerCase() + K[k].slice(1);
+const begrep = (K, L, { sp = "Hva er dette?", hint, sitat = true, flere, ett, navn } = {}) => {
+  const s = t => sitat && t[0] !== "–" ? `«${t}»` : t, hvorfor = x => `${s(x[0])}${/[.!?][»)]?$/.test(s(x[0])) ? " " : ": "}**${K[x[1]]}**. ${x[2] || ""}`.trim(), rens = t => s(t).replace(/[{}]/g, ""), lite = k => navn ? K[k] : K[k][0].toLowerCase() + K[k].slice(1);
   const B = {
     valg: (r, l = L) => { const x = r.av(l); return { type: "valg", sp: `${sp}\n\n{lilla:${rens(x[0])}}`, valg: K, svar: K[x[1]], losning: hvorfor(x), hint }; },
     sorter: (r, m = 6, l = L) => { const ut = []; K.forEach((_, i) => ut.push(...r.trekk(l.filter(x => x[1] === i), 1))); r.bland(l).forEach(x => { if (ut.length < m && !ut.includes(x)) ut.push(x); }); return { type: "sorter", sp: "Sorter eksemplene.", kurver: K, ting: r.bland(ut).map(x => [x[0], x[1]]), losning: ut.map(x => ({ t: hvorfor(x) })).slice(0, 8), hint }; },
@@ -29,7 +33,7 @@ const begrep = (K, L, { sp = "Hva er dette?", hint, sitat = true, flere, ett } =
     ut: (r, l = L) => { const x = r.av(l), k = r.av(K.map((_, i) => i).filter(i => i !== x[1] && l.filter(y => y[1] === i).length > 2)), a = r.trekk(l.filter(y => y[1] === k), 3); return { type: "valg", sp: "Tre av disse hører sammen. Hvilken er annerledes?", svar: x[0], feil: a.map(y => y[0]), losning: [{ t: hvorfor(x) }, { t: `De tre andre er alle **${lite(k)}**.` }], hint: hint || "Finn først ut hva hver av dem er." }; },
     grunn: (r, l = L) => { const m = l.filter(y => y[2]), x = r.av(m), f = ulikeAv(r, m.filter(y => y[1] !== x[1]), x, 2, y => y[2]); return { type: "valg", sp: `Svaret her er **${lite(x[1])}**. Hva er den beste begrunnelsen?\n\n{lilla:${rens(x[0])}}`, svar: x[2], feil: f, losning: hvorfor(x), hint: "Begrunnelsen må passe til akkurat dette eksemplet." }; },
     // En blanding som passer til vanskelighetsgraden
-    av: (r, n, l = L) => { const k = r.av([["valg", "valg", "ett"], ["valg", "ett", "sorter"], ["valg", "ett", "sorter", "flere"], ["sorter", "flere", "ut", "grunn"], ["flere", "ut", "grunn", "sorter"]][n - 1]); return k === "sorter" ? B.sorter(r, Math.max(K.length + 1, n + 3), l) : k === "flere" ? B.flere(r, undefined, l) : B[k](r, l); }
+    av: (r, n, l = L) => { let k = r.av([["valg", "valg", "ett"], ["valg", "ett", "sorter"], ["valg", "ett", "sorter", "flere"], ["sorter", "flere", "ut", "grunn"], ["flere", "ut", "grunn", "sorter"]][n - 1]); if (navn && k === "grunn") k = "ett"; return k === "sorter" ? B.sorter(r, Math.max(K.length + 1, n + 3), l) : k === "flere" ? B.flere(r, undefined, l) : B[k](r, l); }
   };
   return B;
 };
@@ -92,21 +96,21 @@ const TID = begrep(["Før lesing", "Under lesing", "Etter lesing"], [
   ["Jeg tenker over hva jeg lærte av teksten.", 2, "Man ser tilbake på det man har lest."], ["Jeg sammenligner slutten med det jeg gjettet på forhånd.", 2, "Slutten kommer til sist."], ["Jeg lager et tankekart over hele teksten.", 2, "Hele teksten må være lest."]
 ], { sp: "Når bruker man denne lesestrategien?", hint: "Tenk deg at du sitter med teksten. Har du begynt? Er du midt i? Er du ferdig?", flere: "Hvilke strategier bruker man {}?" });
 const OPPS = [   // [tittel, tekst, beste oppsummering, for smal, feil]
-  ["Maur", "Maur er små, men de er sterke. En maur kan bære mange ganger sin egen vekt. Maurene i en tue hjelper hverandre også. Noen henter mat, noen passer på eggene, og noen vokter inngangen.", "Maur er sterke, og de samarbeider om jobbene i tua.", "Noen maur passer på eggene.", "Maur er de største insektene i skogen."],
-  ["Regnbuen", "For å se en regnbue trenger du to ting: sol og regn. Sola må skinne bak deg, og regnet må falle foran deg. Da blir lyset delt i mange farger inne i vanndråpene.", "Vi ser regnbuen når sola skinner bak oss på regn som er foran oss.", "Sola må være bak deg.", "Regnbuen kommer bare når regnet har sluttet for lenge siden."],
-  ["Papir", "Gammelt papir kan bli til nytt. Først blir papiret løst opp i vann til en grøt. Så blir blekket vasket ut, og grøten blir presset flat og tørket. Slik trenger vi å hogge færre trær.", "Gammelt papir kan bli til nytt papir, og det sparer trær.", "Blekket blir vasket ut.", "Papir kan bare brukes én gang."],
+  ["Maur", "Maur er små, men de er sterke. En maur kan bære mange ganger sin egen vekt. Maurene i en tue hjelper hverandre også. Noen henter mat, noen passer på eggene, og noen vokter inngangen.", "Maur er sterke, og de samarbeider om jobbene i tua.", "Noen maur passer på eggene mens andre henter mat.", "Maur er de største insektene i skogen."],
+  ["Regnbuen", "For å se en regnbue trenger du to ting: sol og regn. Sola må skinne bak deg, og regnet må falle foran deg. Da blir lyset delt i mange farger inne i vanndråpene.", "Vi ser regnbuen når sola skinner bak oss på regn som er foran oss.", "Lyset blir delt i farger inne i vanndråpene.", "Regnbuen kommer bare når regnet har sluttet for lenge siden."],
+  ["Papir", "Gammelt papir kan bli til nytt. Først blir papiret løst opp i vann til en grøt. Så blir blekket vasket ut, og grøten blir presset flat og tørket. Slik trenger vi å hogge færre trær.", "Gammelt papir kan bli til nytt papir, og det sparer trær.", "Blekket blir vasket ut når papiret er løst opp.", "Papir kan bare brukes én gang."],
   ["Pinnsvinet", "Pinnsvinet har flere tusen pigger på ryggen. Når det blir redd, ruller det seg sammen til en ball med piggene ut. Da er det vanskelig for reven å bite.", "Pinnsvinet bruker piggene til å beskytte seg.", "Pinnsvinet har pigger på ryggen.", "Pinnsvinet angriper reven med piggene."],
-  ["Hvalen", "Hvalen lever i havet, men den er ikke en fisk. Den puster med lunger og må opp til overflaten for å få luft. Hvalungene drikker melk fra moren, akkurat som andre pattedyr.", "Hvalen er et pattedyr selv om den lever i havet.", "Hvalen må opp for å puste.", "Hvalen er en fisk som drikker melk."],
-  ["Sykkelhjelmen", "Hodet er tungt og treffer ofte bakken når man faller på sykkel. En hjelm har et tykt lag som tar imot slaget. Hjelmen må sitte stramt og rett for å virke.", "Sykkelhjelmen beskytter hodet når den sitter riktig.", "Hodet er tungt.", "Man faller sjeldnere når man bruker hjelm."],
-  ["Kompasset", "Nåla i et kompass er en liten magnet. Jorda virker også som en stor magnet. Derfor snur nåla seg så den peker mot nord. Sjøfolk har brukt kompasset i flere hundre år for å finne veien.", "Kompassnåla peker mot nord, og det hjelper folk å finne veien.", "Nåla er liten.", "Kompasset ble funnet opp for noen få år siden."],
-  ["Blodet", "Hjertet pumper blodet rundt i hele kroppen. Blodet frakter oksygen og næring ut til musklene. På veien tilbake tar det med seg avfall som kroppen ikke trenger.", "Blodet frakter det kroppen trenger, og tar med seg avfall tilbake.", "Hjertet pumper.", "Blodet ligger stille i musklene."],
-  ["Ugla", "Ugla jakter om natten. Den har store øyne som ser godt i mørket, og den hører selv en mus under snøen. Fjærene er så myke at den flyr nesten uten lyd.", "Ugla har et godt syn, god hørsel og stille vinger, og derfor er den flink til å jakte om natten.", "Ugla har myke fjær.", "Ugla sover om natten og jakter om dagen."],
-  ["Bier og blomster", "Når ei bie henter søt saft i en blomst, fester det seg støv fra blomsten på kroppen. Støvet følger med til neste blomst. Der kan det bli til frø. Uten biene ville vi hatt mindre frukt og bær.", "Biene flytter støv mellom blomstene, og det hjelper oss å få frukt og bær.", "Biene henter søt saft.", "Biene spiser opp frøene til blomstene."],
-  ["Bronsealderen", "For lenge siden laget folk verktøy av stein. Så lærte de å smelte kobber og tinn sammen til bronse. Bronse kunne formes til skarpe økser og fine smykker, og når noe ble ødelagt, kunne det smeltes om.", "Bronse var bedre enn stein på flere måter, fordi den kunne formes og smeltes om.", "Folk laget smykker.", "Folk sluttet å bruke verktøy da de fikk bronse."],
-  ["Tidevannet", "To ganger i døgnet stiger havet, og to ganger synker det. Det er mest månen som trekker i vannet. Når vannet er lavt, kan man gå på steder som ellers ligger under vann.", "Havet stiger og synker fordi månen trekker i vannet.", "Man kan gå langs stranda.", "Havet stiger bare når det regner mye."]
+  ["Hvalen", "Hvalen lever i havet, men den er ikke en fisk. Den puster med lunger og må opp til overflaten for å få luft. Hvalungene drikker melk fra moren, akkurat som andre pattedyr.", "Hvalen er et pattedyr selv om den lever i havet.", "Hvalen må opp til overflaten for å få luft.", "Hvalen er en fisk som drikker melk."],
+  ["Sykkelhjelmen", "Hodet er tungt og treffer ofte bakken når man faller på sykkel. En hjelm har et tykt lag som tar imot slaget. Hjelmen må sitte stramt og rett for å virke.", "Sykkelhjelmen beskytter hodet når den sitter riktig.", "Hodet er tungt og treffer ofte bakken først.", "Man faller sjeldnere når man bruker hjelm."],
+  ["Kompasset", "Nåla i et kompass er en liten magnet. Jorda virker også som en stor magnet. Derfor snur nåla seg så den peker mot nord. Sjøfolk har brukt kompasset i flere hundre år for å finne veien.", "Kompassnåla peker mot nord, og det hjelper folk å finne veien.", "Nåla i kompasset er en liten magnet som kan snu seg.", "Kompasset ble funnet opp for noen få år siden av sjøfolk."],
+  ["Blodet", "Hjertet pumper blodet rundt i hele kroppen. Blodet frakter oksygen og næring ut til musklene. På veien tilbake tar det med seg avfall som kroppen ikke trenger.", "Blodet frakter det kroppen trenger, og tar med seg avfall tilbake.", "Hjertet pumper blodet ut til musklene i armer og bein.", "Blodet ligger stille i musklene."],
+  ["Ugla", "Ugla jakter om natten. Den har store øyne som ser godt i mørket, og den hører selv en mus under snøen. Fjærene er så myke at den flyr nesten uten lyd.", "Ugla ser, hører og flyr på en måte som gjør den god til å jakte om natten.", "Ugla har så myke fjær at den flyr nesten uten lyd over snøen.", "Ugla sover om natten og jakter om dagen."],
+  ["Bier og blomster", "Når ei bie henter søt saft i en blomst, fester det seg støv fra blomsten på kroppen. Støvet følger med til neste blomst. Der kan det bli til frø. Uten biene ville vi hatt mindre frukt og bær.", "Biene flytter støv mellom blomstene, og det hjelper oss å få frukt og bær.", "Biene får støv på kroppen når de henter søt saft i en blomst.", "Biene spiser opp frøene til blomstene."],
+  ["Bronsealderen", "For lenge siden laget folk verktøy av stein. Så lærte de å smelte kobber og tinn sammen til bronse. Bronse kunne formes til skarpe økser og fine smykker, og når noe ble ødelagt, kunne det smeltes om.", "Bronse var bedre enn stein fordi den kunne formes og smeltes om.", "Folk laget fine smykker av bronse for lenge siden.", "Folk sluttet å bruke verktøy da de fikk bronse."],
+  ["Tidevannet", "To ganger i døgnet stiger havet, og to ganger synker det. Det er mest månen som trekker i vannet. Når vannet er lavt, kan man gå på steder som ellers ligger under vann.", "Havet stiger og synker fordi månen trekker i vannet.", "Når vannet er lavt, kan man gå langs stranda.", "Havet stiger bare når det regner mye."]
 ];
-ferdighet({
-  id: "l5-strategier", fag: "lesing", trinn: 5, kap: "Lesestrategier og fakta", navn: "Les med plan", ikon: "🧭", om: "Bruk overskriften, still spørsmål og oppsummer.",
+nyFerd({
+  id: "l5-strategier", fag: "lesing", trinn: 5, kap: "Lesestrategier", navn: "Les med plan", ikon: "🧭", om: "Bruk overskriften, still spørsmål og oppsummer.",
   forklar: () => [
     { t: "En **lesestrategi** er en plan for lesingen. Når du leser med en plan, husker du mer, fordi hodet leter etter noe i stedet for bare å gli over ordene.", f: flyt([["Før", "bla", "Se på overskriften. Still spørsmål."], ["Under", "oransje", "Stopp opp. Skjønner jeg dette?"], ["Etter", "gronn", "Oppsummer med egne ord."]]) },
     { t: "**Før:** Overskriften er et løfte om hva som kommer. Her kan du gjette at teksten handler om hvordan et dyr klarer seg i kulda.", f: ark("", "[Slik overlever reven vinteren|gul|overskrift]\nReven får tykk pels om høsten …") },
@@ -115,7 +119,8 @@ ferdighet({
     { t: "**Vanlig feil:** Å velge en oppsummering bare fordi den er sann. Spør heller: «Dekker denne hele teksten?»" }
   ],
   oppgave(n, r) {
-    const hva = n <= 2 ? r.av(["tittel", "tittel", "tid", "spm"]) : r.av(["spm", "tid2", "opps", "opps", "tittel2"]);
+    const hva = r.av([["tittel", "tittel", "tid"], ["tittel", "tid", "spm"], ["spm", "tid2", "opps"], ["opps", "tid2", "tittel2", "galt"], ["opps", "galt", "galt", "tittel2"]][n - 1]);
+    if (hva === "galt") { const [t, x, a, b, c] = r.av(OPPS), i = r.hel(0, 2), k = ["Den er god", "Den er for smal", "Den stemmer ikke"]; return { type: "valg", sp: `En elev har oppsummert teksten slik: «${[a, b, c][i]}» Hva synes du?\n\n{lilla:${t}.} ${x}`, valg: k, svar: k[i], hint: "Sjekk først om den er sann. Sjekk så om den dekker hele teksten.", losning: [{ t: [`Den er god, for den får med det viktigste i hele teksten.`, `Den er sann, men den tar bare med én liten del. Bedre: «${a}»`, `Teksten sier noe annet. Bedre: «${a}»`][i] }] }; }
     if (hva === "tid") return TID.valg(r);
     if (hva === "tid2") return r.sjanse(.6) ? TID.sorter(r, 6) : TID.flere(r);
     if (hva === "opps") { const [t, x, a, b, c] = r.av(OPPS); return { type: "valg", sp: `Hvilken setning oppsummerer teksten best?\n\n{lilla:${t}.} ${x}`, svar: a, feil: [b, c], hint: "Oppsummeringen skal passe til hele teksten, ikke bare én setning.", losning: [{ t: `«${a}» får med det viktigste i hele teksten.` }, { t: `«${b}» er bare en liten detalj, og «${c}» stemmer ikke med teksten.` }], hvis: { [b]: "Det er sant, men det er bare en liten del av teksten.", [c]: "Les en gang til. Det står ikke i teksten." } }; }
@@ -147,8 +152,8 @@ const NYE = [   // setning (ordet i **), betydning, feil, ledetråden i setninge
   ["Læreren ba oss **konsentrere** oss, så vi la bort mobilene og ble stille.", "samle tankene om én ting", ["snakke sammen", "ta en pause"], "la bort mobilene og ble stille"], ["Broren min er **beskjeden** og skryter aldri av medaljene sine.", "vil ikke gjøre seg viktig", ["er redd for sport", "liker å bli sett"], "skryter aldri"],
   ["De to søstrene er **uadskillelige** og gjør absolutt alt sammen.", "alltid sammen", ["alltid uenige", "helt like av utseende"], "gjør absolutt alt sammen"], ["Det var et **lurvete** teppe med hull og løse tråder.", "stygt og ustelt", ["mykt og nytt", "dyrt og fint"], "hull og løse tråder"]
 ].map(([s, b, f, l]) => ({ s, o: /\*\*(.+?)\*\*/.exec(s)[1], b, f, l }));
-ferdighet({
-  id: "l5-nyeord", fag: "lesing", trinn: 5, kap: "Lesestrategier og fakta", navn: "Nye ord i sammenheng", ikon: "🔎", om: "Bruk setningen rundt til å forstå et nytt ord.",
+nyFerd({
+  id: "l5-nyeord", fag: "lesing", trinn: 5, kap: "Lesestrategier", navn: "Nye ord i sammenheng", ikon: "🔎", om: "Bruk setningen rundt til å forstå et nytt ord.",
   forklar: () => [
     { t: "Når du møter et ord du ikke kan, trenger du ikke alltid slå det opp. Ordene **rundt** er ledetråder.", f: ark("", "Brua var [skrøpelig|rod|?], og vi [våget ikke å gå over|gul|ledetråd].") },
     { t: "Tenk som en detektiv: Hvorfor våget de ikke å gå over? Fordi brua kunne falle ned. Da må **skrøpelig** bety {gronn:svak og i dårlig stand}.", f: flyt([["skrøpelig = ?", "rod"], ["De våget ikke å gå over", "oransje"], ["svak, i dårlig stand", "gronn"]]) },
@@ -157,10 +162,10 @@ ferdighet({
     { t: "**Vanlig feil:** Å gjette ut fra hva ordet *ligner* på. «Sky» kan være noe på himmelen, men en katt som er sky, er redd for folk. Setningen bestemmer." }
   ],
   oppgave(n, r) {
-    const lett = NYE.slice(0, n <= 2 ? 24 : NYE.length), x = r.av(lett), hint = "Hva forteller resten av setningen?";
+    const lett = NYE.slice(...[[0, 24], [0, 30], [6, 40], [12, 60], [18, 60]][n - 1]), x = r.av(lett), hint = "Hva forteller resten av setningen?";
     const los = y => `Ledetråden er «${y.l}». Da må **${y.o}** bety: ${y.b}.`;
-    if (n >= 3 && r.sjanse(.35)) { const l = r.trekk(lett, n === 5 ? 5 : 4); return P("Les setningene. Finn betydningen av ordene med fet skrift.", l.map(y => [y.s, y.b]), l.map(y => ({ t: los(y) })), "Ta den du er sikrest på først."); }
-    if (n >= 3 && r.sjanse(.4)) { const f = ulikeAv(r, NYE, x, 3, y => y.o); return V(`Hvilket ord mangler? Det betyr «${x.b}».\n\n{lilla:${x.s.replace(/\*\*.+?\*\*/, "____")}}`, x.o, f, los(x), "Prøv ordene i setningen, og husk hva ordet skal bety."); }
+    if (n >= 3 && r.sjanse(n / 10)) { const l = r.trekk(lett, n === 5 ? 5 : 4); return P("Les setningene. Finn betydningen av ordene med fet skrift.", l.map(y => [y.s, y.b]), l.map(y => ({ t: los(y) })), "Ta den du er sikrest på først."); }
+    if (n >= 2 && r.sjanse(n / 8)) { const f = ulikeAv(r, NYE, x, 3, y => y.o); return V(`Hvilket ord mangler? Det betyr «${x.b}».\n\n{lilla:${x.s.replace(/\*\*.+?\*\*/, "____")}}`, x.o, f, los(x), "Prøv ordene i setningen, og husk hva ordet skal bety."); }
     return V(`Hva betyr **${x.o}** her?\n\n${x.s}`, x.b, x.f, [{ t: los(x), f: ark("", x.s.replace(/\*\*(.+?)\*\*/, "[$1|rod]").replace(x.l, "[" + x.l + "|gul]")) }], hint);
   }
 });
@@ -179,8 +184,8 @@ const SAMM = [   // sammensatt ord, siste ledd (hva det er), forklaring, feil
   ["vinterferie", "ferie om vinteren", ["en vinter med mye ferie", "en vinter uten skole"]], ["skolegård", "gården eller plassen ved en skole", ["en skole på landet", "en skole for bønder"]], ["postkasse", "en kasse til post", ["post som ligger i ei eske", "post formet som en kasse"]], ["kassebil", "en bil med form som en kasse", ["en kasse til biler", "en kasse som ligger i en bil"]], ["sjøfugl", "en fugl som lever ved sjøen", ["en sjø med mange fugler", "en sjø formet som en fugl"]], ["ullgenser", "en genser av ull", ["ull fra en genser", "ull som er lagt på en genser"]],
   ["lekeplass", "en plass til å leke på", ["en lek om plass", "en lek der man bytter plass"]], ["brannbil", "en bil for dem som slokker brann", ["en brann i en bil", "en brann på veien"]], ["bilbrann", "en brann i en bil", ["en bil for dem som slokker brann", "en bil som er rød"]], ["bordtennis", "tennis som spilles på et bord", ["et bord til å spise på", "et bord av tennisballer"]], ["tennisbord", "et bord til tennis", ["tennis uten bord", "tennis på gresset"]], ["fotballkamp", "en kamp i fotball", ["en fotball som brukes i kamp", "en ball som slåss"]]
 ];
-ferdighet({
-  id: "l5-orddeler", fag: "lesing", trinn: 5, kap: "Lesestrategier og fakta", navn: "Se inni ordet", ikon: "u-", om: "Forstavelser, endelser og sammensatte ord avslører hva ordet betyr.",
+nyFerd({
+  id: "l5-orddeler", fag: "lesing", trinn: 5, kap: "Lesestrategier", navn: "Se inni ordet", ikon: "u-", om: "Forstavelser, endelser og sammensatte ord avslører hva ordet betyr.",
   forklar: () => [
     { t: "Lange ord er ofte bygd av kortere deler. Kjenner du delene, kan du forstå ordet selv om du aldri har sett det før.", f: ordbygg([["u", "rod"], ["vennlig", "bla"]], "u betyr «ikke»: ikke vennlig") },
     { t: "En **forstavelse** står først og endrer betydningen. **u-** = ikke, **mis-** = feil eller dårlig, **gjen-** = på nytt, **sam-** = sammen.", f: F.tabell([["Foran", "Betyr", "Eksempel"], ["u-", "ikke", "utrygg"], ["mis-", "feil", "misforstå"], ["gjen-", "på nytt", "gjenbruke"], ["sam-", "sammen", "samarbeide"]]) },
@@ -190,7 +195,7 @@ ferdighet({
   ],
   oppgave(n, r) {
     const x = r.av(FORL), y = r.av(SAMM), del = `**${x[2][0]}** + **${x[2][1]}** = **${x[1]}**, og det betyr «${x[0]}».`;
-    const k = r.av(n <= 2 ? ["ord", "ord", "samm"] : ["ord", "bygg", "samm", "par", "skriv"]);
+    const k = r.av([["ord", "samm"], ["ord", "samm", "bygg"], ["ord", "samm", "bygg", "par"], ["skriv", "bygg", "par", "samm"], ["skriv", "skriv", "bygg", "par"]][n - 1]);
     if (k === "ord") return V(`Hvilket ord betyr «${x[0]}»?`, x[1], x[3], del, "Tenk på hva forstavelsen eller endelsen betyr.");
     if (k === "bygg") return { type: "bygg", sp: `Bygg ordet som betyr «${x[0]}».`, svar: x[2], ekstra: r.trekk(["u", "mis", "gjen", "løs", "bar", "full", "het", "sam", "rik"].filter(d => !x[2].includes(d) && !(/^(rik|full)$/.test(d) && /^(rik|full)$/.test(x[2][1]))), 3), hint: "Forstavelser står først, endelser står sist.", losning: del };
     if (k === "par") { const l = r.trekk(FORL, 5); return P("Finn ordet som passer til forklaringen.", l.map(z => [z[0], z[1]]), l.map(z => ({ t: `${z[2].join(" + ")} = **${z[1]}** (${z[0]})` }))); }
@@ -201,7 +206,7 @@ ferdighet({
 });
 
 lesing({
-  id: "l5-fakta", trinn: 5, kap: "Lesestrategier og fakta", navn: "Faktatekst med tall", ikon: "📊", om: "Les teksten og tabellen sammen.",
+  id: "l5-fakta", trinn: 5, kap: "Fakta og sammensatte tekster", navn: "Faktatekst med tall", ikon: "📊", om: "Les teksten og tabellen sammen.",
   forklar: () => [
     { t: "En **faktatekst** forklarer hvordan noe er. Ofte står noe i teksten og noe i en **tabell** eller et **diagram**. Du må lese begge deler for å få med alt.", f: F.tabell([["Fjell", "Høyde"], ["Galdhøpiggen", "2469 m"], ["Gaustatoppen", "1883 m"]]) },
     { t: "I en tabell leser du **overskriften i kolonnen** først. Så finner du raden, og går bortover til tallet.", f: F.svg(300, 130, A.vis(`<rect x="10" y="10" width="140" height="34" fill="${FARGE.bla}" opacity=".25"/><rect x="150" y="10" width="140" height="34" fill="${FARGE.bla}" opacity=".25"/>`) + [0, 1, 2, 3].map(i => F.linje(10, 10 + i * 36, 290, 10 + i * 36, { b: 2 })).join("") + F.linje(10, 10, 10, 118, { b: 2 }) + F.linje(150, 10, 150, 118, { b: 2 }) + F.linje(290, 10, 290, 118, { b: 2 }) + F.tx(80, 34, "Dyr", { s: 17 }) + F.tx(220, 34, "Søvn", { s: 17 }) + F.tx(80, 70, "Ku", { s: 17 }) + F.tx(220, 70, "4 timer", { s: 17 }) + F.tx(80, 106, "Katt", { s: 17, f: "rod" }) + F.tx(220, 106, "13 timer", { s: 17, f: "rod" }) + A.flytt(`<text x="24" y="106" font-size="20">👉</text>`, { fra: [0, 0], til: [128, 0], d: .8, v: 1.4 }), { alt: "Finger som følger raden til katt bort til 13 timer", maks: 380 }) },
@@ -276,8 +281,8 @@ const PM = begrep(["Person", "Miljø"], [
 const BYTT = [   // skriv om fra jeg-forteller til hun-forteller
   ["Jeg mistet nøkkelen min i snøen.", "[Hun|Jeg|Vi] mistet nøkkelen [sin|min|vår] i snøen."], ["Jeg ringte til faren min da jeg kom hjem.", "[Hun|Jeg|Vi] ringte til faren [sin|min|vår] da [hun|jeg|vi] kom hjem."], ["Læreren så på meg og sa navnet mitt.", "Læreren så på [henne|meg|oss] og sa navnet [hennes|mitt|vårt]."], ["Jeg frøs på hendene mine, og ingen hjalp meg.", "[Hun|Jeg|Vi] frøs på hendene [sine|mine|våre], og ingen hjalp [henne|meg|oss]."], ["Broren min lånte sykkelen min.", "Broren [hennes|min|vår] lånte sykkelen [hennes|min|vår]."], ["Jeg pakket sekken min før jeg la meg.", "[Hun|Jeg|Vi] pakket sekken [sin|min|vår] før [hun|jeg|vi] la seg."], ["Hunden fulgte etter meg helt til skolen.", "Hunden fulgte etter [henne|meg|oss] helt til skolen."], ["Jeg hørte at noen ropte på meg.", "[Hun|Jeg|Vi] hørte at noen ropte på [henne|meg|oss]."]
 ];
-ferdighet({
-  id: "l5-forteller", fag: "lesing", trinn: 5, kap: "Fortellinger og språkbilder", navn: "Hvem forteller?", ikon: "🗣️", om: "Forteller, personer og miljø i en fortelling.",
+nyFerd({
+  id: "l5-forteller", fag: "lesing", trinn: 5, kap: "Fortellinger", navn: "Hvem forteller?", ikon: "🗣️", om: "Forteller, personer og miljø i en fortelling.",
   forklar: () => [
     { t: "Alle fortellinger har en **forteller**. Det er stemmen som forteller historien. Fortelleren er ikke det samme som forfatteren.", f: prat([["👧", "Jeg løp mot døra.", "jeg-forteller"], ["👁️", "Hun løp mot døra.", "hun-forteller"]]) },
     { t: "En **jeg-forteller** er med i historien. Vi får vite det denne personen ser, tenker og føler. Se etter {rod:jeg, meg, min} og {rod:vi}.", f: ark("", "[Jeg|rod] hørte et brak. Hjertet [mitt|rod] hamret, og ingen så [meg|rod].") },
@@ -293,7 +298,7 @@ ferdighet({
 });
 
 lesing({
-  id: "l5-fortelling", trinn: 5, kap: "Fortellinger og språkbilder", navn: "Les en fortelling", ikon: "📕", om: "Personer, miljø og det som skjer.",
+  id: "l5-fortelling", trinn: 5, kap: "Fortellinger", navn: "Les en fortelling", ikon: "📕", om: "Personer, miljø og det som skjer.",
   forklar: () => [
     { t: "En **fortelling** har personer, et sted og noe som skjer. Oftest er det et **problem** som må løses. Det er problemet som gjør at vi vil lese videre.", f: kurve() },
     { t: "Finn ut **hvem** det handler om, og **hvor** og **når** det skjer. Det står nesten alltid i begynnelsen.", f: ark("Hytta", "[Aron|rosa|hvem] våknet [på hytta|gronn|hvor] [midt på natta|bla|når].") },
@@ -348,8 +353,8 @@ const ERLIK = begrep(["Sammenligning", "Ikke sammenligning"], [
   ["Hun jobber som lærer.", 1, "Hun *er* lærer. Ingenting blir sammenlignet."], ["Det er han som har tatt boka.", 1, "«Som» peker bare på hvem det er."], ["Jenta som bor her, heter Amina.", 1, "«Som» forteller hvilken jente."], ["Som barn bodde jeg i Tromsø.", 1, "Det betyr «da jeg var barn»."], ["Jeg liker dyr som hunder og katter.", 1, "«Som» gir eksempler på dyr."], ["Bussen som går klokka åtte, er full.", 1, "«Som» forteller hvilken buss."], ["Sett deg der, så kommer jeg.", 1, "Her er det verken «som» eller noe bilde."], ["Han ble valgt som leder.", 1, "Han *er* lederen. Det er ikke et bilde."], ["Alle som vil, kan bli med.", 1, "«Som» forteller hvem som kan bli med."], ["Vi brukte kassa som bord.", 1, "Kassa ble virkelig brukt som bord."]
 ], { sp: "Er dette en sammenligning?", hint: "Blir noe beskrevet ved at det ligner på noe helt annet?", flere: "Velg alle setningene som er en **{}**.", sitat: false });
 const FINNLIKN = [["Natta var svart. Månen hang", "som en ostebit", "over taket, og ingen snakket."], ["Elva brølte", "som et sultent dyr", "da snøen smeltet i fjellet."], ["Gutten sto", "stiv som en stokk", "foran klassen og ventet."], ["Bladene danset", "som små ballerinaer", "ned fra det gamle treet."], ["Bestefar snorket", "som en motorsag", "hele natta, og ingen fikk sove."], ["Regnet slo mot ruta", "som tusen små hammere", "mens vi satt inne."], ["Hun smilte", "som ei sol", "da døra gikk opp."], ["Trærne sto", "som soldater på rekke", "langs den lange veien."]];
-ferdighet({
-  id: "l5-sammenligning", fag: "lesing", trinn: 5, kap: "Fortellinger og språkbilder", navn: "Sammenligninger", ikon: "🐺", om: "Sulten som en ulv: språk som lager bilder.",
+nyFerd({
+  id: "l5-sammenligning", fag: "lesing", trinn: 5, kap: "Dikt og ordlek", navn: "Sammenligninger", ikon: "🐺", om: "Sulten som en ulv: språk som lager bilder.",
   forklar: () => [
     { t: "En **sammenligning** sier at noe **ligner** på noe annet. Da får leseren et bilde i hodet.", f: ark("", "Jeg er [sulten|bla|det vi beskriver] [som|gul|bindeord] [en ulv|rod|bildet].") },
     { t: "Hvorfor virker det? Alle vet at en ulv kan spise mye. Når vi låner ulven, trenger vi ikke forklare hvor sultne vi er.", f: flyt([["🐺 en ulv spiser grådig", "rod"], ["jeg vil også spise grådig", "bla"], ["jeg er VELDIG sulten", "gronn"]]) },
@@ -358,7 +363,7 @@ ferdighet({
     { t: "**Triks:** Spør: «Er det virkelig sånn, eller ligner det bare?» Ligner det bare, er det en sammenligning." }
   ],
   oppgave(n, r) {
-    const x = r.av(LIKN), k = r.av(n <= 2 ? ["slutt", "slutt", "bet", "er"] : ["er2", "bet", "par", "finn", "erf"]), s = `${x[0]} ${x[1]}`;
+    const x = r.av(LIKN), k = r.av([["slutt", "slutt", "er"], ["slutt", "bet", "er"], ["bet", "er2", "finn"], ["par", "er2", "finn", "erf"], ["par", "finn", "erf"]][n - 1]), s = `${x[0]} ${x[1]}`;
     if (k === "slutt") return V(`Hvilken slutt passer?\n\n{lilla:${x[4]} ${x[0]} …}`, x[1], x[3], `Uttrykket er «${s}», og det betyr **${x[2]}**. De andre bildene passer ikke til betydningen.`, `Hva er kjent for å være ${x[0].split(" ")[0]}?`);
     if (k === "bet") return V(`Hva betyr det?\n\n{lilla:${x[4]} ${s}.}`, x[2], ulikeAv(r, LIKN, x, 2, y => y[2]), `«${s[0].toUpperCase() + s.slice(1)}» betyr **${x[2]}**. Bildet gjør beskrivelsen sterkere.`);
     if (k === "er") return ERLIK.valg(r); if (k === "er2") return ERLIK.sorter(r, 6); if (k === "erf") return ERLIK.flere(r, 0);
@@ -379,10 +384,18 @@ const NNS5 = [   // nynorsk setning, riktig bokmål, feil
 const NNT5 = [   // korte tekster
   ["Eg heiter Odd og er ti år. Eg bur på ein gard saman med mor, far og tre søsken. Kvar morgon hjelper eg til i fjøset før eg går på skulen.", "Hva gjør Odd før han går på skolen?", "Han hjelper til i fjøset.", ["Han gjør lekser.", "Han leker med søsknene."], "«Kvar morgon hjelper eg til i fjøset før eg går på skulen.»"], ["Katten vår er heilt kvit, men han har eit svart øyre. Om natta sit han i vindauget og ser på månen. Han vil ikkje sove før mor har sagt god natt.", "Hvordan ser katten ut?", "Hvit med ett svart øre", ["Svart med hvite øyne", "Helt hvit over alt"], "«Katten vår er heilt kvit, men han har eit svart øyre.»"],
   ["I dag er det tysdag. På tysdagar har me symjing. Eg gløymde badebuksa heime, så eg måtte sitje på benken heile timen.", "Hvorfor satt barnet på benken?", "Det hadde glemt badebuksa.", ["Det var sykt.", "Det kunne ikke svømme."], "«Eg gløymde badebuksa heime.» *Gløymde* betyr glemte."], ["Om hausten plukkar me bær i skogen. Farmor kjenner alle stadene, men ho seier aldri til nokon kvar dei er. «Det er ein løyndom», seier ho.", "Hva vil ikke farmor fortelle?", "Hvor bærene er", ["Hva bærene heter", "Hvem som har plukket bærene"], "Farmor «seier aldri til nokon kvar dei er». *Kvar* betyr hvor, og *løyndom* betyr hemmelighet."],
-  ["Det var ein gong ein liten stein som drøymde om å flyge. Kvar dag spurde han fuglane: «Kan de lære meg det?» Ein dag kom det eit barn og kasta han langt utover vatnet.", "Hvordan fikk steinen fly?", "Et barn kastet den.", ["Fuglene bar den.", "Den fikk vinger."], "«Ein dag kom det eit barn og kasta han langt utover vatnet.»"], ["Broren min et ikkje fisk. Han seier at fisken ser på han med eitt auge. I går laga far fiskekaker, og då åt han fem. «Desse har ikkje auge», sa han.", "Hvorfor spiste broren fiskekaker?", "De har ikke øyne.", ["Han liker fisk.", "Han fikk ikke noe annet."], "Broren sier: «Desse har ikkje auge.» *Auge* betyr øye eller øyne."]
+  ["Det var ein gong ein liten stein som drøymde om å flyge. Kvar dag spurde han fuglane: «Kan de lære meg det?» Ein dag kom det eit barn og kasta han langt utover vatnet.", "Hvordan fikk steinen fly?", "Et barn kastet den.", ["Fuglene bar den.", "Den fikk vinger."], "«Ein dag kom det eit barn og kasta han langt utover vatnet.»"], ["Broren min et ikkje fisk. Han seier at fisken ser på han med eitt auge. I går laga far fiskekaker, og då åt han fem. «Desse har ikkje auge», sa han.", "Hvorfor spiste broren fiskekaker?", "De har ikke øyne.", ["Han liker fisk.", "Han fikk ikke noe annet."], "Broren sier: «Desse har ikkje auge.» *Auge* betyr øye eller øyne."],
+  ["Kjære dagbok! I dag tapte me 6–0. Eg stod i mål. Då eg kom heim, spurde bestefar korleis det gjekk. «Eg redda femten skot», sa eg. Han vart kjempestolt. Eg sa ikkje noko om dei seks andre.", "Hvorfor ble bestefar stolt?", "Han hørte bare om skuddene som ble reddet.", ["Han trodde at laget hadde vunnet 6–0.", "Han hadde sett kampen fra tribunen."], "«Eg redda femten skot», sa eg. … Eg sa ikkje noko om dei seks andre."],
+  ["Visste du at ein blekksprut har tre hjarte? To av dei pumpar blod til gjellene. Det tredje sender blodet rundt i resten av kroppen. Blodet er blått.", "Hva gjør det tredje hjertet?", "Det sender blodet rundt i resten av kroppen.", ["Det pumper blod bare til gjellene.", "Det gjør at blodet blir blått."], "«Det tredje sender blodet rundt i resten av kroppen.»"],
+  ["OPPSLAG: Nokon har gløymt ein raud paraply på biblioteket. Eigaren kan hente han i skranken før fredag. Etter det gjev me han til loppemarknaden.", "Hva skjer med paraplyen på lørdag?", "Den går til loppemarkedet.", ["Den blir hentet av eieren.", "Den ligger fortsatt i skranken."], "«Etter det gjev me han til loppemarknaden.» *Han* er paraplyen."],
+  ["Naboen vår har høner. Kvar gong ei høne legg eit egg, ropar ho så høgt at heile gata får vite det. «Slik burde me òg gjere når me har gjort leksene», seier syster mi.", "Hva synes søsteren?", "Vi burde rope når vi er ferdige med leksene.", ["Hønene burde være stillere om morgenen.", "Naboen burde gi bort alle eggene."], "«Slik burde me òg gjere når me har gjort leksene». *Òg* betyr også."],
+  ["Det snødde heile natta. Om morgonen var bilen til far borte. «Nokon har stole han!» ropa far. Då peika eg på ein stor, kvit haug med to speglar.", "Hvor var bilen?", "Under snøen", ["Hos en tyv", "På verkstedet"], "Haugen hadde «to speglar». *Speglar* betyr speil, og de sitter på bilen."],
+  ["Slik lagar du graut til ein: Ha to desiliter havregryn og fire desiliter vatn i ein kjele. Kok i fire minutt, og rør heile tida. Dryss kanel over til slutt.", "Når skal du ha på kanel?", "Helt til slutt", ["Før vannet", "Mens grøten koker"], "«Dryss kanel over til slutt.»"],
+  ["Eg er redd for høgder. Likevel klatra eg opp i treet i går, for der sat det ein liten kattunge og skalv. No sit me her begge to. Katten er ikkje redd lenger. Det er eg.", "Hva er problemet nå?", "Den som klatret, tør ikke å komme ned.", ["Katten har klatret enda høyere opp.", "Treet er i ferd med å velte."], "«Katten er ikkje redd lenger. Det er eg.»"],
+  ["På skulen vår vel me eit elevråd kvar haust. I år var det berre éin som ville vere leiar: Tiril. Ho fekk 140 røyster. Då spurde ho rektor: «Kan eg få vite kven dei seks andre er?»", "Hva betyr spørsmålet til Tiril?", "Hun vil vite hvem som ikke stemte på henne.", ["Hun vil vite hvem som er med i rådet.", "Hun vil ha seks nye elever på skolen."], "Hun fikk 140 stemmer (*røyster*). Seks stemte altså ikke på henne."]
 ];
-ferdighet({
-  id: "l5-nynorsk", fag: "lesing", trinn: 5, kap: "Nynorsk", navn: "Nynorsk: vanlige ord", ikon: "nn", om: "Kjenn igjen de vanligste nynorske ordene.",
+nyFerd({
+  id: "l5-nynorsk", fag: "lesing", trinn: 5, kap: "Språk i Norge", navn: "Nynorsk: vanlige ord", ikon: "nn", om: "Kjenn igjen de vanligste nynorske ordene.",
   forklar: () => [
     { t: "Norsk har **to skriftspråk**: bokmål og nynorsk. De ligner så mye på hverandre at du kan lese begge når du kjenner noen få vanlige ord.", f: spalter([["Bokmål", "bla", ["Jeg vet ikke."]], ["Nynorsk", "gronn", ["Eg veit ikkje."]]]) },
     { t: "Spørreordene begynner ofte med **hv-** på bokmål og **kv-** på nynorsk.", f: F.tabell([["Bokmål", "Nynorsk"], ["hva", "kva"], ["hvem", "kven"], ["hvorfor", "kvifor"], ["hvordan", "korleis"]]) },
@@ -391,7 +404,7 @@ ferdighet({
     { t: "**Vanlig feil:** Ord som ligner på noe annet. **No** betyr {gronn:nå}, ikke nei. **De** betyr {gronn:dere} på nynorsk, mens **dei** betyr de.", f: F.tabell([["Nynorsk", "Betyr"], ["no", "nå"], ["de", "dere"], ["dei", "de"]]) }
   ],
   oppgave(n, r) {
-    const x = r.av(NN5.slice(0, n <= 2 ? 26 : 99)), k = r.av(n <= 2 ? ["ord", "ord", "par", "set"] : ["set", "set", "par", "tekst", "tekst", "skriv"]);
+    const x = r.av(NN5.slice(0, n <= 2 ? 26 : 99)), k = r.av([["ord", "ord", "par"], ["ord", "par", "set"], ["set", "par", "tekst"], ["set", "tekst", "tekst", "skriv"], ["tekst", "tekst", "skriv"]][n - 1]);
     if (k === "ord") return V(`Hva betyr det nynorske ordet **${x[0]}**?`, x[1], ulikeAv(r, NN5, x, 3, y => y[1]), `**${x[0]}** på nynorsk er **${x[1]}** på bokmål.`, "Si ordet høyt. Hvilket ord ligner det på?");
     if (k === "par") { const l = r.trekk(NN5, n > 3 ? 6 : 4); return P("Finn ordet på bokmål.", l, l.map(y => ({ t: `**${y[0]}** = ${y[1]}` }))); }
     if (k === "skriv") return TE(`Skriv ordet **${x[0]}** på bokmål.`, x[0] === "byrje" ? ["begynne", "starte"] : x[1], `**${x[0]}** på nynorsk er **${x[1]}** på bokmål.`);
@@ -485,8 +498,8 @@ ferdighet({
     { t: "**Vanlig feil:** Å skrive av hele setninger. Da jobber hånda, men ikke hodet. Tenk først, og skriv så to til fem ord." }
   ],
   oppgave(n, r) {
-    const l = AVS.slice(Math.round((n - 1) / 4 * (AVS.length - 7)), Math.round((n - 1) / 4 * (AVS.length - 7)) + 7), x = r.av(l), [ov, t, nk, ik, no, dn, fo, te] = x, vis = `{lilla:${t}}`;
-    let k = r.av([["ov", "ov", "nk", "nk"], ["ov", "nk", "te", "no"], ["nk", "te", "no", "ov"], ["nk", "te", "no", "no", "par"], ["te", "no", "nk", "par"]][n - 1]); if (k === "te" && te < 0) k = "no";
+    const l = AVS.slice(Math.round((n - 1) / 4 * (AVS.length - 9)), Math.round((n - 1) / 4 * (AVS.length - 9)) + 9), x = r.av(l), [ov, t, nk, ik, no, dn, fo, te] = x, vis = `{lilla:${t}}`;
+    let k = r.av([["ov", "nk", "no", "nk", "ov"], ["ov", "nk", "te", "no"], ["nk", "te", "no", "ov"], ["nk", "te", "no", "no", "par"], ["te", "no", "nk", "par"]][n - 1]); if (k === "te" && te < 0) k = "no";
     if (k === "ov") return V(`Hvilken overskrift passer best?\n\n${vis}`, ov, fo, `Overskriften må passe til hele avsnittet. Nøkkelordene er **${nk.join(", ")}**, og «${ov}» handler om akkurat det.`, "Hva handler *alle* setningene om, ikke bare én av dem?");
     if (k === "nk") return FV(`Velg de tre viktigste nøkkelordene.\n\n${vis}`, nk, ik, `Med **${nk.join(", ")}** kan du fortelle hva avsnittet handler om. Ordene *${ik.join(", ")}* kunne stått i hvilken som helst tekst.`, "Hvilke ord måtte du hatt med for å fortelle dette til en venn?");
     if (k === "no") return V(`Du skal skrive et kort notat til dette avsnittet. Hvilket er best?\n\n${vis}`, no, dn, [{ t: `«${no}» har med det viktigste.` }, { t: "De andre er enten feil eller bare løse detaljer. Sjekk dem mot teksten." }], "Et godt notat er sant, kort og har med det viktigste.");

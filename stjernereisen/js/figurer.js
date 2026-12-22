@@ -31,7 +31,7 @@ const A = {
 
 const F = {
   svg: (b, h, inni, { alt = "", maks } = {}) => `<svg viewBox="0 0 ${rd(b)} ${rd(h)}" class="fig" style="max-width:${maks || Math.max(b, 160)}px" ${alt ? `role="img" aria-label="${escT(alt)}"` : `aria-hidden="true"`}>${inni}</svg>`,
-  tx: (x, y, t, { s = 20, f = "ink", a = "middle", v = 700, k = "" } = {}) => `<text x="${rd(x)}" y="${rd(y)}" font-size="${s}" font-weight="${v}" text-anchor="${a}" fill="${fv(f)}" class="${k}">${escT(t)}</text>`,
+  tx: (x, y, t, { s = 20, f = "ink", a = "middle", v = 700, k = "" } = {}) => `<text x="${rd(x)}" y="${rd(y)}" font-size="${s}" font-weight="${v}" text-anchor="${a}" fill="${fv(f)}" class="${k}">${escT(typeof t === "number" ? tall(t) : t)}</text>`,
   linje: (x1, y1, x2, y2, { f = "ink", b = 3, stiplet = false, pil = false } = {}) => {
     let p = "";
     if (pil) { const v = Math.atan2(y2 - y1, x2 - x1), l = 7 + b * 1.8, q = w => `${rd(x2 - l * Math.cos(v + w))} ${rd(y2 - l * Math.sin(v + w))}`; p = `<path d="M${rd(x2)} ${rd(y2)}L${q(.45)}L${q(-.45)}z" fill="${fv(f)}"/>`; }
@@ -67,8 +67,10 @@ const F = {
 
   /* ---- Tall ---- */
   // merk: [tall eller [tall, farge, tekst]], hopp: [[fra, til, "+3", farge]], vis: hvert hvilket tall som skrives, skjul: [tall som vises som ?]
+  // Margen på hver side: 24, men mer når tallene i endene er lange («500 000»)
+  tallinjemarg: ({ fra = 0, til = 10, steg = 1, vis = steg, fmt = tall }) => Math.max(24, ...[fra, til].filter(v => Math.abs(v / vis - Math.round(v / vis)) < 1e-6).map(v => Math.ceil(String(fmt(v)).replace(/[{}$]|\w+:/g, "").length * 4.6 + 3))),
   tallinje: ({ fra = 0, til = 10, steg = 1, vis = steg, merk = [], hopp = [], skjul = [], b = 460, fmt = tall, d = .3 } = {}) => {
-    const x = v => 24 + (v - fra) / (til - fra) * (b - 48), y = hopp.length ? 96 : 46; let ut = F.linje(10, y, b - 8, y, { pil: true });
+    const ma = F.tallinjemarg({ fra, til, steg, vis, fmt }), x = v => ma + (v - fra) / (til - fra) * (b - 2 * ma), y = hopp.length ? 96 : 46; let ut = F.linje(10, y, b - 8, y, { pil: true });
     const n = Math.round((til - fra) / steg);
     for (let i = 0; i <= n; i++) { const v = Math.round((fra + i * steg) * 1e6) / 1e6, stor = Math.abs(v / vis - Math.round(v / vis)) < 1e-6; ut += F.linje(x(v), y - (stor ? 9 : 5), x(v), y + (stor ? 9 : 5), { b: 2.5 }); if (stor) ut += F.tx(x(v), y + 30, skjul.includes(v) ? "?" : fmt(v), { s: n / (vis / steg) > 14 ? 13 : 17, f: skjul.includes(v) ? "rod" : "ink" }); }
     hopp.forEach(([p, q, t, f], i) => { const h = Math.min(62, 26 + Math.abs(x(q) - x(p)) * .35); ut += A.tegn(F.bue(x(p), y - 10, x(q), y - 10, h, { f: f || "rod", pil: false }), d + i * .7, .6) + A.vis(F.bue(x(p), y - 10, x(q), y - 10, h, { f: f || "rod" }) + (t ? F.tx((x(p) + x(q)) / 2, y - 16 - h * .5, t, { s: 17, f: f || "rod" }) : ""), d + .5 + i * .7, .2); });
@@ -118,7 +120,7 @@ const F = {
     ut += F.tx(24, 108, op === "x" ? "·" : op === "-" ? "−" : "+", { s: 32, f: "rod" }) + F.linje(14, 120, cx(0) + 20, 120);
     for (let i = 0; i < Math.min(n, steg); i++) {
       let x = lant[i] || 0; const y = br[i] || 0; let sum;
-      if (op === "-") { if (x < y) { let j = i + 1; while (lant[j] === 0) { lant[j] = 9; ut += A.vis(F.linje(cx(j) - 11, 66, cx(j) + 11, 52, { f: "rod", b: 3 }) + F.tx(cx(j), 34, 9, { s: 19, f: "rod" }), t); j++; } lant[j]--; ut += A.vis(F.linje(cx(j) - 11, 66, cx(j) + 11, 52, { f: "rod", b: 3 }) + F.tx(cx(j), 34, lant[j], { s: 19, f: "rod" }) + F.tx(cx(i), 34, "+10", { s: 14, f: "rod" }), t); t += .8; x += 10; } sum = x - y; }
+      if (op === "-") { if (x < y) { let j = i + 1; while (lant[j] === 0) { lant[j] = 9; ut += A.vis(F.linje(cx(j) - 11, 66, cx(j) + 11, 52, { f: "rod", b: 3 }) + F.tx(cx(j), 34, 9, { s: 19, f: "rod" }), t); j++; } lant[j]--; ut += A.vis(F.linje(cx(j) - 11, 66, cx(j) + 11, 52, { f: "rod", b: 3 }) + F.tx(cx(j), 34, lant[j], { s: 19, f: "rod" }) + F.tx(cx(i), i && lant[i] !== A1[A1.length - 1 - i] ? 14 : 34, "+10", { s: 14, f: "rod" }), t); t += .8; x += 10; } sum = x - y; }
       else { sum = (op === "x" ? x * B1[0] : x + y) + mente; mente = Math.floor(sum / 10); if (i >= S.length) break; }
       const siste = i >= S.length; if (siste && op === "-") break;
       ut += A.puls(`<rect x="${cx(i) - 15}" y="42" width="30" height="${op === "x" ? 34 : 72}" rx="8" fill="${FARGE.gul}" opacity=".0" class="glo"/>`, t, 1);
@@ -141,9 +143,9 @@ const F = {
   klokke: (t, m, { s = 170, tallv = true, d = .2, anim = true, siffer = false } = {}) => {
     const c = s / 2, vt = (t % 12) * 30 + m / 2, vm = m * 6; let ut = `<circle cx="${c}" cy="${c}" r="${c - 5}" fill="var(--kort)" stroke="${FARGE.ink}" stroke-width="5"/>`;
     for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30, r1 = c - 9, r2 = c - (i % 5 ? 13 : 18); ut += `<line x1="${rd(c + r1 * Math.sin(a))}" y1="${rd(c - r1 * Math.cos(a))}" x2="${rd(c + r2 * Math.sin(a))}" y2="${rd(c - r2 * Math.cos(a))}" stroke="${FARGE.ink}" stroke-width="${i % 5 ? 1 : 3}"/>`; }
-    if (tallv) for (let i = 1; i <= 12; i++) ut += F.tx(c + (c - 31) * Math.sin(i * Math.PI / 6), c - (c - 31) * Math.cos(i * Math.PI / 6) + 6.5, i, { s: 18 });
     const viser = (l, b, f, v) => { const g = `<line x1="${c}" y1="${c}" x2="${c}" y2="${rd(c - l)}" stroke="${fv(f)}" stroke-width="${b}" stroke-linecap="round"/>`; return anim ? A.snu(g, { fra: 0, til: v, x: c, y: c, d, v: 1.3 }) : `<g transform="rotate(${v} ${c} ${c})">${g}</g>`; };
     ut += viser(c * .5, 8, "bla", vt) + viser(c * .74, 5, "rod", vm) + `<circle cx="${c}" cy="${c}" r="6" fill="${FARGE.ink}"/>`;
+    if (tallv) for (let i = 1; i <= 12; i++) ut += F.tx(c + (c - 31) * Math.sin(i * Math.PI / 6), c - (c - 31) * Math.cos(i * Math.PI / 6) + 6.5, i, { s: 18 }).replace("<text ", `<text paint-order="stroke" stroke="var(--kort)" stroke-width="4" stroke-linejoin="round" `);
     if (siffer) ut += F.tx(c, s + 28, String(t).padStart(2, "0") + ":" + String(m).padStart(2, "0"), { s: 26 });
     return F.svg(s, s + (siffer ? 36 : 0), ut, { alt: siffer ? `Klokka ${t}:${m}` : "En klokke", maks: s * 1.2 });
   },
@@ -192,7 +194,7 @@ const F = {
     const M = F.grafmaal({ x, y, b, h, steg, stegY, tallvis }), { m, ml, X, Y } = M; h = M.h;
     const klem = v => Math.max(y[0] - (y[1] - y[0]), Math.min(y[1] + (y[1] - y[0]), v)), id = "k" + Math.abs([...JSON.stringify([x, y, b, h])].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7)); let ut = "";
     const x0 = Math.min(Math.max(0, x[0]), x[1]), y0 = Math.min(Math.max(0, y[0]), y[1]), nX = Math.round((x[1] - x[0]) / steg), hopp = nX > 14 ? Math.ceil(nX / 10) : 1, nY = Math.round((y[1] - y[0]) / stegY), hoppY = nY > 14 ? Math.ceil(nY / 8) : 1;
-    for (let i = Math.ceil(x[0] / steg - 1e-9); i * steg <= x[1] + 1e-9; i++) { const v = i * steg; if (rute) ut += `<path d="M${rd(X(v))} ${m}V${h - m}" stroke="${FARGE.ink}" stroke-width=".8" opacity=".16"/>`; if (tallvis && i && i % hopp === 0) ut += F.tx(X(v), Math.min(h - 2, Y(y0) + 15), tall(v), { s: 11.5, v: 600 }); }
+    for (let i = Math.ceil(x[0] / steg - 1e-9); i * steg <= x[1] + 1e-9; i++) { const v = i * steg; if (rute) ut += `<path d="M${rd(X(v))} ${m}V${h - m}" stroke="${FARGE.ink}" stroke-width=".8" opacity=".16"/>`; if (tallvis && i && i % hopp === 0) ut += F.tx(X(v), Math.min(h - 2, Y(y0) + 16.5), tall(v), { s: 11.5, v: 600 }); }
     for (let i = Math.ceil(y[0] / stegY - 1e-9); i * stegY <= y[1] + 1e-9; i++) { const v = i * stegY; if (rute) ut += `<path d="M${rd(ml)} ${rd(Y(v))}H${b - m}" stroke="${FARGE.ink}" stroke-width=".8" opacity=".16"/>`; if (tallvis && i && i % hoppY === 0) ut += F.tx(X(x0) - 5, Y(v) + 4, tall(v), { s: 11.5, a: "end", v: 600 }); }
     ut += F.linje(ml - 10, Y(y0), b - 4, Y(y0), { b: 2, pil: true }) + F.linje(X(x0), h - 4, X(x0), 4, { b: 2, pil: true }) + F.tx(b - 8, Y(y0) - 8, xnavn, { s: 14, a: "end" }) + F.tx(X(x0) + 10, 15, ynavn, { s: 14, a: "start" });
     const bane = (fn, fra, til) => { let s = "", inne = false, py = null; const N = 240; for (let i = 0; i <= N; i++) { const vx = fra + (til - fra) * i / N, vy = fn(vx), ok = isFinite(vy) && vy <= y[1] + (y[1] - y[0]) && vy >= y[0] - (y[1] - y[0]); if (ok && inne && Math.abs(vy - py) > (y[1] - y[0])) inne = false; if (ok) { s += (inne ? "L" : "M") + rd(X(vx)) + " " + rd(Y(vy)); py = vy; } inne = ok; } return s; };
