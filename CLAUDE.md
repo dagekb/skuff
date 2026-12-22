@@ -572,28 +572,29 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Øk `?v=` i `index.html` ved endringer i `css/` eller `js/`.
 
 ## Pianoboka (skuff.no/pianoboka/)
-- Interaktiv pianobok for små barn, laget som en side i Claude og lagt ut her 21. desember 2026 etter ønske fra eieren.
-  Alt ligger i `pianoboka/index.html`. Fire kapitler (bli kjent, høyre hånd, venstre hånd, to hender) med leksjoner i `BOOK`
-  øverst i skriptet: fargede noter (C rød, D oransje … H rosa), tangenter som lyser, fingernummer, stjerner, dyreklistremerker,
-  medaljer, premier som de voksne skriver inn, og diplom. Lyden lages med Web Audio, «Les høyt» med talesyntese.
-- Hver leksjon har en fast `id`: endres den, mistes stjernene. Fremgang, navn og premier lagres bare i nettleseren
-  (localStorage `skuff-pianobok-v1`). «For voksne» er bak et lite regnestykke.
-- Hver ny stjerne gir tre mynter i `SKATT` (kilde `piano`), og `/barn/synk.js` lagrer fremgangen. Tilbakelenken går til `/barn/`.
-- Har sitt eget fargeoppsett (`light-dark()`), som følger `/tema.js` via `data-tema`. Bruker skriften Baloo 2 som Spill.
-  Sangene er gamle folketoner og Beethoven (fritt), med enkle egne arrangementer.
-- «Spill nå» over tangentene viser notene som skal spilles (farge, finger, hånd), og en pil står over noten man er på.
-  Leksjonen går ikke videre før riktig tone er spilt; feil tone gir «Det var X. Prøv Y!».
-  I finn-leksjonene lyser tangentene som skal finnes til de er funnet (eieren syntes de var vanskelige å se, 22. desember 2026).
-  `hva`, `mik` og `feil` i `BOOK` er tekstene der, og «Vis meg» spiller dem én for én.
-- Noteraden skal alltid starte helt til venstre (`rull()`). `.track` må ha `position: relative`, ellers regnes `offsetLeft` fra siden.
-- Lytting (eieren ba om det 21. desember 2026, som et valg): «🎤 Lytt til pianoet» slår på mikrofonen og hører på et ekte
-  piano (`mikPaa`/`mikRunde`, YIN for tonehøyden, `M`). Bare tonenavnet sjekkes, ikke oktaven. To toner samtidig sjekkes
-  ved å se etter grunntonen til den andre i spekteret (`mikAkkord`, vindu `M.akkordTil`). Skjermtangentene virker alltid,
-  og mikrofonen slås av når man går ut av leksjonen. Lyden lagres eller sendes aldri noe sted.
-  I finn-leksjonene teller også tonenavnet fra mikrofonen (nærmeste tone som ikke er funnet), og «Spill nå» sier da
-  hvilke toner som mangler. En feil tone må høres i ti bilder før den teller (en riktig i tre), og `M.stemt` lærer hvor
-  mye pianoet er stemt opp eller ned. Tangentene på skjermen viser alltid hele oktaven (C til H), og en tone utenfor
-  lyser på samme tone i nærmeste oktav som vises.
+- Pianokurs for barn, fra første tone til enkle klassiske stykker. Lagt ut 21. desember 2026 og bygd ut 22. desember 2026 (eieren: «Pianoboka må ha
+  masse mere leksjoner. Iværtfall 10 ganger så mange»): 20 kapitler, 287 leksjoner og 150 sangoppslag. Hver leksjon har animerte steg, så øvelse,
+  så stjerner og et eget klistremerke. Kapittelprøven («Kan jeg dette?») har ingen forklaring og er alltid åpen, og to stjerner på den åpner neste
+  kapittel.
+- Klassiske skript med felles globale navn, i denne rekkefølgen (etter `/barn/skatt.js`): `musikk.js` (`MUSIKK`, `PIANO`, `TALE`), `sanger.js` (`SANGER`),
+  `tegn.js` (`TEGN`: figurer, hender, klistremerker), `klaver.js` (`KLAVER`), `noteark.js` (`ARK`), `lytt.js` (`LYTT`, mikrofonen),
+  `ovelser.js` (`OVELSE`: spill, takt og rytme), `leker.js` (de andre øvelsene), `scener.js` (`SCENER`, animasjonene), `bok.js`/`bok2.js`/`bok3.js`
+  (`BOK`, leksjonene), `verktoy.js` og `app.js` (sider, lagring, belønning). `/barn/synk.js` sist. Øk `?v=` i `index.html` ved endringer.
+- Leksjonene og sangene har faste id-er: endres de, mistes stjernene. De 17 første leksjonene står i `GAMLE` i `app.js`, som sørger for at
+  gammel fremgang fortsatt gjelder. En ny leksjon er `lek(id, tittel, lærer, steg, øvelse)`; «lærer» sier hvilke toner og tegn som er nye, og
+  ingenting skal brukes før det er lært. En sang må finnes i `sanger.js`, ellers stopper leksjonen.
+- Toner skrives `C4@1:2` (tone@finger:slag), og B i koden er tonen som heter H på norsk. Nye sanger skal være falt i det fri, med opphav i `o`.
+- Eierens krav: tangentene, «Spill nå» og notene skal være synlige samtidig uten å rulle, og tangentene som skal finnes eller spilles, skal
+  lyse tydelig. Noter i G-nøkkel (og F-nøkkel ved to hender) skal alltid være med fra kapittel 2. Notene starter helt til venstre og følger med;
+  rullingen styres av `rull()` i `noteark.js`, ikke av nettleseren. På små skjermer skjules fargeraden når et ark med to hender blir for smått.
+- Lange sanger øves i deler. Alle delene hver for seg gir høyst to stjerner, hele sangen gir tre.
+- Lytting: enkelttoner og to toner høres godt, akkorder bare omtrent. Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»
+  finnes alltid. Lyden lagres eller sendes aldri.
+- Lagring i localStorage `skuff-pianobok-v1`: `p[id]` stjerner, `med`, `prem` og `dipl` per kapittel, `sanger`, `rekord`, `tid[dato][enhet]`
+  sekunder øvd, `egne` melodier, `innst`, `all` (alt låst opp). `md`, `rw` og `dd` er fra den gamle siden og leses fortsatt. Tall skal bare øke;
+  innstillinger som er tall, lagres som tekst fordi synken velger det høyeste tallet. Nullstilling setter `nullstilt`.
+- Mynter (`SKATT`, kilde `piano`): 3 per ny stjerne, med nøkkelen `<id>:<stjerne>`.
+- «For voksne» (bak et regnestykke): premier per kapittel, øvelogg, råd, og «Lås opp alt».
 
 ## Spill 18+ (skuff.no/spill/18-pluss/)
 - Drikkeleker for voksne, med egen portal. Lenkes fra forsiden av skuff.no, men aldri fra barneportalen `/spill/`.
