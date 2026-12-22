@@ -83,16 +83,16 @@ function velkommen() {
 // Tre oppgaver per trinn. Går det bra, prøver vi neste trinn.
 function plassering(fag) {
   if (!FAG[fag]) return gaa("");
-  let t = Math.max(0, Math.min(startTrinn(fag), 12)), rett = 0, nr = 0, opp = null; const brukt = new Set();
+  let t = Math.max(0, Math.min(startTrinn(fag), 12)), rett = 0, nr = 0, opp = null; const brukt = new Set(), bestaatt = () => nr > 0 && rett >= nr * .6;   // 2 av 3, 3 av 4: en tekst kan ha to spørsmål
   const ferdig = til => { til = klem(til, 0, 13); settStart(fag, til); lagre(); slutt({ tittel: "Startplaneten er funnet!", fig: planetSvg(til, { s: 150 }), tekst: `I ${FAG[fag].navn.toLowerCase()} starter du på **${TRINN[til].planet}** (${TRINN[til].navn}).`, knapper: [["Til planeten", `planet/${til}/${fag}`], ["Til kartet", ""]] }); };
   startOkt({
-    tittel: "Finn startplaneten: " + FAG[fag].navn, farge: FAG[fag].farge, antall: 0, prove: true, vetIkke: true,
+    tittel: "Finn startplaneten: " + FAG[fag].navn, farge: FAG[fag].farge, antall: 0, prove: true, vetIkke: true, maksDeler: 2,
     intro: { t: `Nå får du noen oppgaver i ${FAG[fag].navn.toLowerCase()}. De blir vanskeligere og vanskeligere, så det er helt meningen at du skal støte på noe du ikke kan. Trykk på «Vet ikke» når du er usikker.`, f: rakettSvg(S.rakett, { s: 120 }) },
     neste() {
-      if (nr === 3) { const bra = rett >= 2; if (bra) { if (opp === false) return null; opp = true; t++; } else { if (opp === true) return null; opp = false; if (t === 0) return null; t--; } nr = 0; rett = 0; if (t > 13) return null; }
+      if (nr >= 3) { if (bestaatt()) { if (opp === false) return null; opp = true; t++; } else { if (opp === true) return null; opp = false; if (t === 0) return null; t--; } nr = 0; rett = 0; if (t > 13) return null; }
       const l = omraade(fag, t).filter(f => !f.uprovd); if (!l.length) return null; const ny = l.filter(f => !brukt.has(f.id)), f = tilfeldig().av(ny.length ? ny : l); brukt.add(f.id); return { f, n: 3 };
     },
-    svart(x, ok) { nr++; if (ok) rett++; }, ferdig: () => ferdig(opp === false ? (rett >= 2 ? t + 1 : t) : t)
+    svart(x, ok) { nr++; if (ok) rett++; }, ferdig: () => ferdig(opp === false && bestaatt() ? t + 1 : t)
   });
 }
 
@@ -162,6 +162,7 @@ function startOkt(v) {
     if (!ko.length) {
       let g = null, l = null; for (let i = 0; i < 12 && !l; i++) { g = v.antall && nr >= v.antall ? null : v.neste(nr, rett); if (!g) break; for (let k = 0; k < 5; k++) { l = lagOppgave(g.f, g.n); if (!l) break; const nok = JSON.stringify([l[0].sp, l[0].svar, l[0].tekst, l[0].fig && l[0].fig.length]); if (!sett.has(nok) || k === 4) { sett.add(nok); break; } } }
       if (!g || !l) { naa = null; return v.ferdig({ nr, rett }); }
+      if (v.maksDeler) l = l.slice(0, v.maksDeler);
       ko = l.map(o => ({ ...g, o: { trinn: g.f.trinn, minus: g.f.minus, ...o } }));
     }
     naa = ko.shift(); const nyF = !v.prove && naa.f.id !== forrige && !P(naa.f.id).r && !P(naa.f.id).f && v.forklarNye !== false; forrige = naa.f.id;
@@ -314,7 +315,7 @@ function voksen() {
     <section class="kort"><h2>Startplanet</h2><p>Alt til og med trinnet etter startplaneten er åpent. Resten åpner seg etter hvert.</p>${FAGLISTE.map(f => `<label class="irad"><span>${FAG[f].ikon} ${FAG[f].navn}</span><select data-start="${f}" class="skrivefelt">${TRINN.map((t, i) => `<option value="${i}" ${startTrinn(f) === i ? "selected" : ""}>${t.navn}</option>`).join("")}</select></label>`).join("")}<label class="irad"><span>Åpne alle planetene</span><input type="checkbox" data-b="apent" ${I.apent ? "checked" : ""}></label></section>
     <section class="kort"><h2>Innstillinger</h2><label class="irad"><span>Navn</span><input id="v-navn" class="skrivefelt" maxlength="20" value="${escT(navn())}"></label><label class="irad"><span>Les oppgavene høyt</span>${valg("les", [["auto", "Til og med 2. trinn"], ["ja", "Alltid"], ["nei", "Bare når man trykker"]], I.les || "auto")}</label><label class="irad"><span>Dagens mål (riktige svar)</span>${valg("maal", [5, 10, 15, 20, 30, 40].map(x => [x, x]), dagsmaal())}</label><label class="irad"><span>Skriv ord for hånd når det går</span><input type="checkbox" data-b="haand" ${I.haand !== false ? "checked" : ""}></label><label class="irad"><span>Lydeffekter</span><input type="checkbox" data-b="lyd" ${I.lyd !== false ? "checked" : ""}></label></section>
     <section class="kort"><h2>Lagring</h2><p id="v-synk"></p><button class="knapp lys" id="v-null">Nullstill hele reisen</button></section>`;
-  const sy = () => { const e = $("#v-synk"); if (!e) return; const s = window.SYNK ? SYNK.status() : "av"; e.innerHTML = { ok: `Fremgangen lagres på alle enhetene${SYNK.navn && SYNK.navn() ? " (innlogget som " + escT(SYNK.navn()) + ")" : ""}.`, henter: "Henter fremgangen …", ute: `Fremgangen ligger bare på denne enheten. <a href="${window.SYNK ? SYNK.innlogging() : "#"}">Logg inn</a> for å ha den med på alle enhetene.`, feil: "Får ikke kontakt med lagringen akkurat nå. Alt er lagret på enheten.", av: "Fremgangen ligger bare på denne enheten." }[s]; }; sy(); document.addEventListener("synk-status", sy);
+  const sy = () => { const e = $("#v-synk"); if (!e) return; const s = window.SYNK ? SYNK.status() : "av"; e.innerHTML = { ok: `Fremgangen lagres på alle enhetene${window.SYNK && SYNK.navn && SYNK.navn() ? " (innlogget som " + escT(SYNK.navn()) + ")" : ""}.`, henter: "Henter fremgangen …", ute: `Fremgangen ligger bare på denne enheten. <a href="${window.SYNK ? SYNK.innlogging() : "#"}">Logg inn</a> for å ha den med på alle enhetene.`, feil: "Får ikke kontakt med lagringen akkurat nå. Alt er lagret på enheten.", av: "Fremgangen ligger bare på denne enheten." }[s]; }; sy(); document.addEventListener("synk-status", sy);
   app.onchange = e => { const x = e.target; if (x.dataset.start) settStart(x.dataset.start, +x.value); else if (x.dataset.i) I[x.dataset.i] = x.value; else if (x.dataset.b) I[x.dataset.b] = x.checked; else if (x.id === "v-navn") { try { SKATT.settProfil({ navn: x.value.trim() }); } catch (q) {} } else return; lagre(); lesS(); };
   $("#v-null").onclick = e => { const b = e.target; if (!b.dataset.s) { b.dataset.s = 1; b.textContent = "Er du sikker? Trykk igjen, så slettes alle stjernene"; return; } S = { v: 1, nullstilt: Date.now(), p: {}, mestre: {}, tekster: {}, dager: {}, innst: S.innst, start: "", rakett: "0,0,0,0" }; lagre(); lesS(); gaa(""); };
 }
