@@ -8,11 +8,21 @@
    ============================================================ */
 const VALG = { les: "auto", lyd: true };          // settes av app.js fra innstillingene
 
-const SI = (tekst, ferdig) => {
-  if (!window.LYD || !LYD.kanLese) { if (ferdig) ferdig(); return; }
-  LYD.les(tale(tekst), { fart: .92, ferdig });
+// Norske og engelske biter leses etter hverandre med hver sin stemme. SI("Hva betyr {en:cat}?"), eller SI(tekst, ferdig, true) når alt er engelsk.
+const STEMMER = {}; const finnStemmer = () => { try { const l = speechSynthesis.getVoices(), f = (...r) => r.reduce((v, x) => v || l.find(s => x.test(s.lang)), null) || null; STEMMER.nb = f(/^(nb|no)/i, /^nn/i); STEMMER.en = f(/^en[-_]GB/i, /^en[-_](US|IE|AU)/i, /^en/i); } catch (e) {} };
+if (typeof window !== "undefined" && "speechSynthesis" in window) { finnStemmer(); try { speechSynthesis.addEventListener("voiceschanged", finnStemmer); } catch (e) {} }
+let siNr = 0;
+const SI = (tekst, ferdig, en = false) => {
+  const nr = ++siNr; if (!window.LYD || !LYD.kanLese) { if (ferdig) ferdig(); return; }
+  const d = taleDeler(tekst, en).map(x => ({ ...x, t: x.t.replace(/^[\s.,;:!?)»]+/, "") })).filter(x => /[\p{L}\p{N}]/u.test(x.t)); if (!d.length) { if (ferdig) ferdig(); return; }
+  try {
+    speechSynthesis.cancel(); finnStemmer();
+    d.forEach((x, i) => { const u = new SpeechSynthesisUtterance(x.t), v = STEMMER[x.en ? "en" : "nb"]; u.lang = x.en ? "en-GB" : "nb-NO"; if (v) u.voice = v; u.rate = x.en ? .85 : .92; if (i === d.length - 1 && ferdig) u.onend = () => { if (nr === siNr) ferdig(); }; speechSynthesis.speak(u); });
+  } catch (e) { if (ferdig) ferdig(); }
 };
-const TI = () => { if (window.LYD) LYD.tiStille(); };
+// Engelske ord i teksten kan trykkes på og høres
+if (typeof document !== "undefined") document.addEventListener("click", e => { const x = e.target.closest && e.target.closest(".en"); if (x && !e.target.closest("button,a,label,summary") && window.LYD && LYD.kanLese) SI(x.textContent, null, true); });
+const TI = () => { siNr++; if (window.LYD) LYD.tiStille(); };
 
 const PLING = (() => {
   const toner = (l, { type = "triangle", styrke = .16 } = {}) => {
@@ -56,7 +66,8 @@ function FORKLAR(el, steg, { ferdig, knapp = "Nå prøver jeg!", les = false, ti
   const snakk = alltid => { if (alltid || lytter()) SI(steg[i].les || steg[i].t); };
   function vis() {
     const s = steg[i];
-    fig.hidden = !s.f; fig.innerHTML = s.f || ""; q(".f-igjen").hidden = !s.f || roBevegelse();
+    // «Slik ser det ut:» skal stå over figuren
+    fig.hidden = !s.f; if (/:\s*$/.test(s.t || "")) tekst.after(fig); else tekst.before(fig); fig.innerHTML = s.f || ""; q(".f-igjen").hidden = !s.f || roBevegelse();
     tekst.innerHTML = T(s.t); tekst.classList.remove("inn"); void tekst.offsetWidth; tekst.classList.add("inn");
     bak.disabled = !i; bak.hidden = steg.length < 2; fram.textContent = i < steg.length - 1 ? "Neste" : knapp; fram.hidden = i === steg.length - 1 && !ferdig;
     el.querySelectorAll(".fork-prikker i").forEach((p, j) => p.classList.toggle("pa", j <= i));
