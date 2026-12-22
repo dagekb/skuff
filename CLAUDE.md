@@ -339,6 +339,25 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (iOS spør om lov ved start), med trykk som reserve.
 - Innholdet skal passe for barn: ingen flaue eller skumle spørsmål og oppdrag, og ingen kjente figurer med opphavsrett.
 
+## Stjernereisen (skuff.no/stjernereisen/)
+- Læringsspill i lesing, skriving og matte fra førskole til VG3 (eieren ba om det 22. desember 2026: «alt må ha forklaring, og gjerne
+  animasjoner»). 14 planeter (`TRINN` i `js/kjerne.js`: 0 førskole, 1–10, 11–13 = VG1–VG3), tre fag på hver, og ferdigheter i kapitler.
+- Innholdet ligger i `fag/*.js` som kall på `ferdighet({...})`, og lages etter `OPPSKRIFT.md` (les den først). Hver ferdighet har
+  animert forklaring (`forklar`), oppgaver på fem nivåer laget med tilfeldighet (`oppgave(n, r)`) og løsning med tallene i oppgaven.
+  Id-ene er faste: endres de, mister barnet stjernene. Kjør `node stjernereisen/test.js` etter hver endring (200 oppgaver per ferdighet).
+- `js/kjerne.js` (tilfeldighet, `T()` for tekst og formler, uttrykk), `js/figurer.js` (`F` figurer som SVG, `A` animasjoner),
+  `js/typer.js` (`TYPER`, 20 oppgavetyper med `gyldig`, `fasit`, `bygg`), `js/bildeord.js` (ordet til hvert bilde: trykk på bildet sier
+  det for de yngste, men ikke når ordet skal leses), `js/forklar.js` (forklaringsspilleren, lyd, opplesing),
+  `js/tegninger.js` (planeter, rakett, mannskap) og `js/app.js` (skjermene og fremgangen).
+- Fremgang i localStorage `skuff-stjernereisen-v1`: `p[id]` = { s stjerner, r riktige, f feil, m meteor, h «nivå,boks,sist,neste» }.
+  Repetisjon med økende mellomrom velger oppgavene i «Dagens reise». Planetmester (10 oppgaver, 8 riktige) åpner neste planet, og
+  plasseringsprøven finner startplaneten. Mynter fra `SKATT` med kilden `stjernereisen`, høyst 40 per dag for enkeltsvar.
+- Tekster til de yngste leses høyt. Står svaret i spørsmålet når det leses, brukes `les`. Håndskrift kommer fra Skrivebokas `HAND`
+  (`haandfelt()` i `typer.js`). Fikk barnet vist bokstaven underveis, teller ikke svaret som riktig på første forsøk (`hjelp`).
+- Egne tegninger oppå en graf må bruke `F.grafmaal()`, så de treffer rutenettet. Uttrykk med `form: "faktorisert"/"enkel"/"utvidet"` må være
+  helt ferdige for å godtas (`formOk()` i `typer.js`).
+- Alle tekster er egne. Eldre sitater bare når de er falt i det fri og ordlyden er sikker.
+
 ## Pianoboka (skuff.no/pianoboka/)
 - Interaktiv pianobok for små barn, laget som en side i Claude og lagt ut her 21. desember 2026 etter ønske fra eieren.
   Alt ligger i `pianoboka/index.html`. Fire kapitler (bli kjent, høyre hånd, venstre hånd, to hender) med leksjoner i `BOOK`
