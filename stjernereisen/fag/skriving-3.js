@@ -10,7 +10,7 @@ const bilde = (e, s = 84) => { const l = String(e).split(" "); return F.svg(l.le
 // Som F.ord, men mellomrom blir egne biter (ellers strekkes bokstavene)
 const ord = (d, v) => typeof d === "string" ? F.ord(d, v) : F.ord(d.flatMap(x => { const [t, f] = Array.isArray(x) ? x : [x]; return t.split(/(\s+)/).filter(q => q).map(q => [q, f]); }), v);
 // Omtrentlig bredde på en tekst med skriftstørrelse s
-const bredde = (t, s) => [...t].reduce((a, c) => a + (c === " " ? .26 : /[ijl.,:;!'|]/.test(c) ? .29 : /[rtf()-]/.test(c) ? .38 : /[mwMW]/.test(c) ? .86 : c.codePointAt(0) > 9000 ? 1.25 : /[A-ZÆØÅ]/.test(c) ? .66 : .56), 0) * s;
+const bredde = (t, s) => [...t].reduce((a, c) => a + (c === " " ? .26 : /[ijl.,:;!'|]/.test(c) ? .31 : /[rtf()-]/.test(c) ? .39 : /[mwMWæÆ…]/.test(c) ? .95 : c.codePointAt(0) > 9000 ? 1.25 : /[A-ZØÅ]/.test(c) ? .73 : /[\d«»]/.test(c) ? .65 : .6), 0) * s;
 // Tekst på et ark, linje for linje. {farge:ord} gir farge. d: tid mellom linjene
 const biter = s => s.split(/(\{[a-z]+:[^}]*\})/).map(x => { const m = /^\{([a-z]+):([^}]*)\}$/.exec(x); return m ? `<tspan fill="${FARGE[m[1]]}">${escT(m[2])}</tspan>` : escT(x); }).join("");
 // Lange linjer deles, så skriften ikke blir liten på mobil. Fargen følger med over linjeskiftet

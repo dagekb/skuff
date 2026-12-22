@@ -163,9 +163,9 @@ I called the airport. An hour later I stood in front of an old man with *my* sui
 He laughed. "I knit for the hospital. For the ones who are born too early. My granddaughter helps me." Then he looked at me for a moment. "Do you know how to knit?"
 
 I didn't. But I do now.
-? What was the problem? | The narrator took the wrong suitcase. | The narrator missed the plane. | The narrator lost some socks. || <I took the first one I saw.>
-? Who are the socks for? | babies who are born too early | the man's grandchildren | whales || <For the ones who are born too early.>
-? Why do we know that the man had opened the other suitcase? | He knew about the pyjamas. | He had lost the key. | He wore the socks. || <I looked inside. You have very funny pyjamas.>
+? What was the problem? | The narrator took the wrong suitcase. | The narrator missed the plane. | The narrator lost some socks at the airport. || <I took the first one I saw.>
+? Who are the socks for? | babies who are born too early | the man's grandchildren at home | whales || <For the ones who are born too early.>
+? Why do we know that the man had opened the other suitcase? | He knew about the pyjamas. | He had lost the key. | He was wearing the socks. || <I looked inside. You have very funny pyjamas.>
 ? What does the last line tell us? | The narrator learned to knit. | The narrator hates knitting. | The narrator bought new pyjamas. || <I didn't. But I do now.> = Jeg kunne ikke strikke, men nå kan jeg.
 O knitted | strikkede | knyttede | knuste || Sokker som er strikket. <Knit> uttales uten k.
 ? Who tells the story? | the person who took the wrong suitcase | the old man | someone at the airport || Fortelleren sier <I>, altså den som tok feil koffert.
@@ -181,10 +181,10 @@ O knitted | strikkede | knyttede | knuste || Sokker som er strikket. <Knit> utta
 **Sunday.** My hands hurt. I can't stop smiling. The coach says that I can be a striker again next week.
 
 I told her I need to think about it.
-? Why did the narrator become goalkeeper? | The usual goalkeeper was injured. | She asked for it. | She was a bad striker. || <Our goalkeeper has broken her finger.>
-? What helped her most? | the advice about looking at the foot | new gloves | her grandmother || <Don't look at the ball. Look at the foot.> Etter det slapp hun inn bare fire.
+? Why did the narrator become goalkeeper? | The goalkeeper was hurt. | She asked for it. | She was a bad striker. || <Our goalkeeper has broken her finger.>
+? What helped her most? | the advice about the foot | new gloves | playing with her grandmother || <Don't look at the ball. Look at the foot.> Etter det slapp hun inn bare fire.
 ? What happened in the last two minutes of the match? | She saved the penalty. | She scored a goal. | She broke her finger. || Det står ikke rett ut, men hendene gjør vondt, og hun kan ikke slutte å smile.
-? What does "My legs felt like spaghetti" mean? | She was so nervous that she felt weak. | She was hungry. | She had run too far. || Det er en **sammenligning**: beina føltes myke og svake.
+? What does "My legs felt like spaghetti" mean? | She was very nervous. | She was hungry. | She had run too far. || Det er en **sammenligning**: beina føltes myke og svake.
 ? How has the narrator changed? | She may want to stay in goal. | She wants to stop playing football. | She is angry with the coach. || På mandag sa hun nei. Nå må hun <think about it>.
 O striker | spiss | keeper | dommer || <I score goals.> Spissen er den som skal score.
 # Two of everything
@@ -198,11 +198,11 @@ At half past nine the doorbell rang. Mum stood outside in her raincoat, with Bea
 
 I'm twelve now, and I don't need a bear to sleep. But he still travels with me every Friday. I think he likes it.
 ? How does the narrator feel about having two homes? | It is normal and mostly fine. | It is terrible. | The narrator wants to move. || <I wish they wouldn't> (gjøre et trist ansikt). Fortelleren har det fint begge steder.
-? What is different at Mum's house? | They can't use phones at the table. | They eat on the floor. | There is always music. || <a rule about phones at the table>
+? What is different at Mum's house? | They can't use phones at the table. | They eat on the floor during matches. | There is always music. || <a rule about phones at the table>
 ? Why did Mum come at half past nine? | to bring Bear | to pick up the narrator | to watch a match || <with Bear under her arm>
 ? What does it tell us that Dad made her a cup of tea? | The parents are kind to each other. | The parents don't speak. | Mum was very thirsty. || En liten handling viser at de kommer godt overens.
 O grumpy | gretten | grønn | gammel || En <grumpy cat> er en sur katt.
-? What does the narrator really mean by "I think he likes it"? | The narrator likes having the bear with them. | The bear can talk. | The bear is tired of travelling. || Det er nok fortelleren selv som liker det, men det er litt flaut å si når man er tolv.
+? What does the narrator really mean by "I think he likes it"? | The narrator likes having the bear with them. | The bear can talk. | The bear gets tired of travelling every Friday. || Det er nok fortelleren selv som liker det, men det er litt flaut å si når man er tolv.
 # Room 14
 The hotel had thirteen rooms. That is what the sign said, and that is what the woman at the desk told us. So when I woke up in the middle of the night and saw a door with the number 14 on it, I rubbed my eyes.
 
@@ -235,10 +235,10 @@ The next evening there were nine children on the floor. On the fifth evening the
 On the seventh day the power came back. People went home to their screens. Zara sighed and picked up the sign.
 
 There was a queue outside.
-? Why did Zara close the library? | Nobody used it any more. | She was ill. | There was a fire. || <Nobody had borrowed a book for eleven days.>
+? Why did Zara close the library? | Nobody used it any more. | She was ill. | There was a fire in the town. || <Nobody had borrowed a book for eleven days.>
 ? What did the girl mean by "stories that work without electricity"? | books | radio plays | films || Bøker trenger ikke strøm.
 ? What happened when Zara lost her voice? | The girl read instead. | Everybody went home. | They began to sing. || <the girl took the book out of her hands and read on>
-? What does the last sentence show? | People still wanted books after the power came back. | People were angry. | The shops were closed. || En kø utenfor biblioteket, selv om strømmen var tilbake.
+? What does the last sentence show? | People still wanted books. | People were angry. | The shops were still closed. || En kø utenfor biblioteket, selv om strømmen var tilbake.
 O sighed | sukket | sang | signerte || Hun trodde at alt var som før igjen.
 ? What is the story mainly about? | People may forget what is valuable until they need it. | Storms are dangerous. | Old people should not work. || Temaet er at bøker og fellesskap fortsatt har verdi.
 # The boy who sold rain
@@ -255,8 +255,8 @@ When the last story had been told, the boy opened the blue bottle. It was empty.
 The first drop fell on his nose.
 ? What did the boy want for the rain? | true stories | money | bread || <One story from each of you. It must be true>
 ? What happened to the people when they told their stories? | They began to talk to each other. | They became angry. | They left the village. || <They were talking to each other.>
-? Why is the story of the two brothers important? | They may become friends again. | They were rich. | They stole the bottle. || De fortalte den samme historien fra hver sin side. Da kan de begynne å forstå hverandre.
-? What kind of text is this? | a fairy tale with a message | a news article | a diary || <A long time ago, in a village …> er en typisk eventyrstart.
+? Why is the story of the two brothers important? | They may become friends again. | They were rich. | They stole the bottle from the boy. || De fortalte den samme historien fra hver sin side. Da kan de begynne å forstå hverandre.
+? What kind of text is this? | a fairy tale with a message | a news article about the weather | a diary || <A long time ago, in a village …> er en typisk eventyrstart.
 ? What does "dry" mean in the boy's last words? | There was no warmth or talk between people. | The clothes were not wet. | The bread was old. || Ordet har **to** betydninger: Det manglet regn, og det manglet varme mellom folk.
 S There was water in the blue bottle. | No || <It was always empty>
 # Message from Mars
@@ -269,11 +269,11 @@ I'm the only one awake in the station. The other five sleep in their cold beds, 
 This morning there was a message from my little brother. He held something up to the camera. It was a flower pot. "I'm growing potatoes, too," he said. "They're the same kind as yours. I'll say good morning to mine every day at eight. If you do it at the same time, then we're doing it together. OK?"
 
 I looked at the clock. It was two minutes to eight.
-? Why can't the narrator have a normal conversation with Earth? | The messages take a long time. | The camera is broken. | Nobody wants to talk. || <It takes about twelve minutes for my words to reach Earth>
+? Why can't the narrator have a normal conversation with Earth? | The messages take a long time. | The camera doesn't always work. | Nobody wants to talk. || <It takes about twelve minutes for my words to reach Earth>
 ? What are the other five people doing? | sleeping | growing potatoes | walking outside || <The other five sleep in their cold beds>
-? Is the narrator really fine? | Probably not. The narrator is lonely. | Yes, everything is perfect. | The narrator is very ill. || <I always say that I'm fine> og at hen snakker med potetene, tyder på at hen er ensom.
-? What is the brother's idea? | They can do the same thing at the same time. | He will travel to Mars. | He will send potatoes. || <If you do it at the same time, then we're doing it together.>
-? What will probably happen after the last sentence? | The narrator will say good morning to the potatoes. | The narrator will go to sleep. | The narrator will call the police. || Klokka er to minutter på åtte. Da skal de si god morgen sammen.
+? Is the narrator really fine? | Probably not. The narrator is lonely. | Yes, everything is perfect on Mars. | The narrator is very ill. || <I always say that I'm fine> og at hen snakker med potetene, tyder på at hen er ensom.
+? What is the brother's idea? | They can do the same thing at the same time. | He will travel to Mars. | He will send potatoes with the next rocket. || <If you do it at the same time, then we're doing it together.>
+? What will probably happen after the last sentence? | The narrator will talk to the potatoes. | The narrator will go back to sleep. | The narrator will call the police. || Klokka er to minutter på åtte. Da skal de si god morgen sammen.
 T How many minutes must the narrator wait, at least, for an answer from Earth? | 24 / twenty-four / 24 minutes / twenty-four minutes || Tolv minutter dit og tolv minutter tilbake: 24.
 # A very polite burglar
 Mrs Bird was eighty-one, and she was reading in bed when she heard someone in the kitchen. She put on her dressing gown and went downstairs.
@@ -311,8 +311,8 @@ Sam looked at his bicycle for a long time. I had expected him to say "It's OK," 
 He was right. It wasn't OK. But the next day, he had put his bike next to mine.
 ? What had the narrator done? | said something mean about Sam | stolen Sam's bike | stepped on Sam's foot || <What I said about you was mean>
 ? What does the part about the heavy shoes mean? | Don't make excuses when you say sorry. | Buy lighter shoes. | Sam had hurt his foot. || Det er et **bilde**: Den som har gjort noe galt, skal ikke begynne med unnskyldninger.
-? Why had the narrator said it? | to be liked by the others | because it was true | because Sam had asked || <I wanted the others to like me>
-? What does the narrator do that makes the apology a good one? | tells the truth and takes the blame | gives Sam a present | writes eleven letters || Hen sier hva som var galt, hvorfor, og har rettet det opp hos de andre.
+? Why had the narrator said it? | to be liked by the others | because it was true | because Sam had asked for it || <I wanted the others to like me>
+? What does the narrator do that makes the apology a good one? | tells the truth and takes the blame | gives Sam a present and a long letter | writes eleven letters || Hen sier hva som var galt, hvorfor, og har rettet det opp hos de andre.
 ? What does the last sentence suggest? | They may become friends again. | Sam has moved away. | Someone has stolen the bikes. || Sam satte sykkelen ved siden av. Det er et stille tegn.
 S Sam said that everything was OK. | No || <It isn't OK,> sa han. Men han sa også takk.
 # Forty seconds
@@ -327,12 +327,12 @@ I'm twelve. I was only going to visit my aunt. I looked at the numbers above the
 Forty seconds later the lift began to move again. I have never in my life seen two people talk so fast. At the eighth floor, the doors opened. At the end of the corridor, music was playing.
 
 One of them got out.
-? Why was the woman in the lift? | She needed some air before her wedding. | She was going home. | She was looking for Thomas. || <I came down here to breathe.>
-? What do the man and the woman have in common? | They knew each other a long time ago. | They are brother and sister. | They live on the eighth floor. || <I used to know the bride> – og hun kjenner igjen ham: <Thomas?>
+? Why was the woman in the lift? | She needed some air. | She was going home. | She was looking for Thomas. || <I came down here to breathe.>
+? What do the man and the woman have in common? | They knew each other years ago. | They are brother and sister. | They live on the eighth floor. || <I used to know the bride> – og hun kjenner igjen ham: <Thomas?>
 ? What does the narrator do? | keeps quiet and watches | asks them questions | calls for help || <tried to be invisible>
 ? What do we NOT get to know? | who got out of the lift | where the wedding was | how old the narrator is || <One of them got out.> Forfatteren lar oss lure. Det kalles en **åpen slutt**.
 O pale | blek | full | glad || Først ble hun hvit i ansiktet, så rød.
-? Why do you think the writer ends the story like this? | so that the reader must imagine what happened | because the writer forgot the ending | because the story is true || En åpen slutt får deg til å tenke videre selv.
+? Why do you think the writer ends the story like this? | so that the reader must imagine the rest | because the writer forgot the ending | because the story is true || En åpen slutt får deg til å tenke videre selv.
 # What the river took
 In our village we don't say that somebody has moved away. We say that the river took them. It isn't as sad as it sounds. The river runs past the last house and out into the world, and that is where the young people go.
 
@@ -342,7 +342,7 @@ This year, the river wants me. I have a place at a school in the city, a room wi
 
 She put the tin box into my hands. "I know them by heart," she said. "And you should know what it looks like when people miss home, so that you don't think there's something wrong with you when it happens."
 ? What does "the river took them" mean in this village? | They have moved away. | They have gone swimming. | They have gone fishing. || <In our village we don't say that somebody has moved away. We say that the river took them.>
-? Why is the narrator leaving? | to go to school in the city | to find the uncle | to work on a boat || <I have a place at a school in the city>
+? Why is the narrator leaving? | to go to school in the city | to find the uncle in Canada | to work on a boat || <I have a place at a school in the city>
 ? What is in the tin box? | letters from people who left | biscuits | money || <keeps all the letters in a tin box>
 O know them by heart | kan dem utenat | har dem i hjertet av boksen | har glemt dem || <By heart> = utenat.
 ? Why does Grandmother give the box to the narrator? | It will help when the narrator misses home. | She needs more space. | She doesn't like the letters. || Brevene viser at alle savner hjemme. Da føler man seg ikke rar.
@@ -357,11 +357,11 @@ Last week my mother had her final language exam. She wouldn't let me come. When 
 I didn't know what to say. In any language.
 
 "Go outside and play," said my mother. "I can take it from here."
-? Why did the narrator become the "voice" of the family? | The narrator learned the language first. | The narrator spoke very loudly. | The parents were ill. || <I learned the language first. Children do.>
+? Why did the narrator become the "voice" of the family? | The narrator learned the language first. | The narrator spoke louder than the others. | The parents were ill. || <I learned the language first. Children do.>
 ? Why did the narrator not translate what the man on the bus said? | to protect the mother | because the bus was noisy | because it was a joke || Det var noe stygt, og barnet ville skåne moren.
 ? What did the teacher really say? | The narrator needed more time to play. | The narrator was the best in maths. | The narrator was often late. || <my teacher said that I was tired and needed more time to play>
-? What did the mother show when she came home? | that she had understood more than the narrator thought | that she had failed the exam | that she was angry || <I have known for a long time what the man on the bus said.>
-? What does "I can take it from here" mean? | You don't have to carry this any more. | I will take the bus. | Give me your books. || Nå overtar moren ansvaret, så barnet kan få være barn.
+? What did the mother show when she came home? | that she had understood the whole time | that she had failed the final exam | that she was angry || <I have known for a long time what the man on the bus said.>
+? What does "I can take it from here" mean? | You don't have to carry this any more. | I will take the bus to work from here. | Give me your books. || Nå overtar moren ansvaret, så barnet kan få være barn.
 ? What is the best way to describe the narrator's feelings about the job? | proud, but it was also heavy | only fun | only boring || Hen klarte en viktig jobb, men det var mye ansvar for en på ni–ti år.
 `));
 
@@ -397,13 +397,13 @@ The wind is passing by.
 O trembling | skjelvende | trommende | syngende || Bladene henger og skjelver når vinden kommer.
 ? Which two words rhyme in the last verse? | I and by | wind and heads | trees and leaves || <Neither you nor I – The wind is passing by>
 ? Which line comes in both verses? | Who has seen the wind? | Neither you nor I | The wind is passing by. || Når en linje gjentas, blir den viktig. Det kalles **gjentakelse**.
-N Trærne «bøyer hodet». Hva mener dikteren? | Toppene bøyer seg i vinden. | Trærne er triste. | Trærne sover. || Dikteren lar trærne oppføre seg som mennesker.
+N Trærne «bøyer hodet». Hva mener dikteren? | Toppene bøyer seg i vinden. | Trærne er triste. | Trærne er trøtte og vil sove. || Dikteren lar trærne oppføre seg som mennesker.
 # The Swing (Robert Louis Stevenson, 1885)
 How do you like to go up in a swing,
 Up in the air so blue?
 Oh, I do think it the pleasantest thing
 Ever a child can do!
-? What is the poem about? | going up in a swing | flying a plane | singing a song || <go up in a swing>
+? What is the poem about? | going up in a swing | flying in a small plane | singing a song || <go up in a swing>
 ? How does the speaker feel about it? | It is the nicest thing a child can do. | It is a bit scary. | It is boring. || <the pleasantest thing ever a child can do>
 ? Which word rhymes with "blue"? | do | thing | air || <blue – do>
 ? Which word rhymes with "swing"? | thing | think | up || <swing – thing>
@@ -459,7 +459,7 @@ I'd fit in the mouth of a child or a king.
 If I were a word, I'd be *welcome*. Come in.
 ? What word does the speaker want to be? | welcome | never | home || <I'd be welcome.>
 ? Which words does the speaker NOT want to be? | never, no and get out | child and king | small and kitchen || <I wouldn't be never or no or get out.>
-? What does "I'd fit in the mouth of a child or a king" mean? | Everyone can use the word. | The word is very long. | Kings eat a lot. || Ordet passer for alle, uansett hvem de er.
+? What does "I'd fit in the mouth of a child or a king" mean? | Everyone can use the word. | The word is very long. | Kings eat a lot, and so do children. || Ordet passer for alle, uansett hvem de er.
 ? What feeling does the poem give? | warmth | fear | anger || Kjøkkenlukt, sko av og noen som venter på deg.
 O untied | knyttet opp | uryddige | utslitte || <Un-> gjør det motsatte: <tie> = knyte, <untie> = knyte opp.
 N «<If I were> …» handler om noe som ikke er virkelig. Hva betyr det? | Hvis jeg var … | Da jeg var … | Når jeg blir … || Når vi tenker oss noe som ikke er sant, bruker engelsk ofte <were>: <If I were you …>
@@ -504,10 +504,10 @@ For a long time, people believed that we yawn to get more oxygen. That sounds cl
 A newer idea is that yawning cools down the brain. A big yawn pulls in air and moves blood around in your head, a bit like opening a window in a hot room.
 
 And why is it so easy to catch a yawn from others? Scientists think that it has something to do with empathy, which is our ability to feel what others feel. You are more likely to yawn with your best friend than with a stranger.
-? What did people use to believe about yawning? | It gives us more oxygen. | It cools the brain. | It makes us sleep. || <people believed that we yawn to get more oxygen>
-? How do we know that the old idea was wrong? | Extra oxygen didn't stop people from yawning. | People stopped yawning. | Nobody has tested it. || <People who were given extra oxygen yawned just as much as before.>
+? What did people use to believe about yawning? | It gives us more oxygen. | It cools the brain. | It makes us sleep better. || <people believed that we yawn to get more oxygen>
+? How do we know that the old idea was wrong? | Extra oxygen didn't help. | People stopped yawning. | Nobody has tested it. || <People who were given extra oxygen yawned just as much as before.>
 ? What is "opening a window in a hot room" an example of? | a comparison | a scientific test | a joke || Forfatteren sammenligner hjernen med et varmt rom, så det blir lettere å forstå.
-O empathy | evnen til å føle det andre føler | evnen til å gjespe | en sykdom || Det forklares i teksten: <our ability to feel what others feel>.
+O empathy | evnen til å føle det andre føler | evnen til å gjespe | en sykdom som gjør at du gjesper || Det forklares i teksten: <our ability to feel what others feel>.
 ? Who are you most likely to "catch" a yawn from? | your best friend | a stranger | a scientist || <more likely to yawn with your best friend than with a stranger>
 S Scientists know exactly why we yawn. | No || Ord som <a newer idea is> og <Scientists think> viser at de ikke er helt sikre.
 # The accident that saved millions
@@ -519,9 +519,9 @@ Other people would have thrown the dish away. Fleming said, "That's funny," as t
 
 It took more than ten years, and the hard work of many other scientists, before it became a medicine that could be used. Since then it has saved millions of lives. Not bad for a man who didn't do the washing-up.
 ? What had Fleming forgotten to do? | wash the dishes | go on holiday | lock the door || <some small dishes with bacteria that he had forgotten to wash>
-? What was special about the area around the mould? | The bacteria were dead. | It was blue. | It smelled good. || <around the mould, all the bacteria were dead>
+? What was special about the area around the mould? | The bacteria were dead. | It was blue. | It smelled like old bread. || <around the mould, all the bacteria were dead>
 O mould | mugg | form | muld (jord) || <the blue-green stuff you find on old bread>
-? Did Fleming make the medicine alone? | No, many others worked on it for years. | Yes, in one night. | Yes, but it took ten years. || <the hard work of many other scientists>
+? Did Fleming make the medicine alone? | No, many others worked on it for years. | Yes, in one night. | Yes, but it took him more than ten years. || <the hard work of many other scientists>
 ? What is the tone of the last sentence? | humorous | angry | sad || Forfatteren spøker med at rotet til Fleming ble til noe bra.
 R Sett i riktig rekkefølge. | Fleming goes on holiday. / He finds a strange dish. / He calls it penicillin. / It becomes a medicine. || Følg teksten avsnitt for avsnitt.
 # The parrot who kept a secret
@@ -533,7 +533,7 @@ Some parrots do more than copy. An African grey parrot called Alex was trained f
 
 So be careful what you say if you have a parrot. It may not tell your secret on purpose, but it might tell it loudly.
 ? What would be strange about "Hiya, Gary!"? | Nobody in the family has talked about a Gary. | Parrots can't say names. | The phone is broken. || <nobody in your family has ever talked about anyone called Gary>. Kanskje har søsteren en hemmelig venn?
-? Why do parrots copy people? | They see them as their group. | They are bored. | They want food. || <A parrot who lives with people sees the people as its group.>
+? Why do parrots copy people? | They see them as their group. | They are bored. | They want more food from people. || <A parrot who lives with people sees the people as its group.>
 ? What could Alex do that was special? | name colours, shapes and numbers | use a phone | read books || <He could name colours, shapes and numbers up to six.>
 O on purpose | med vilje | på purpur | til slutt || Papegøyen røper det ikke **med vilje**.
 ? What is the main idea of the second paragraph? | why parrots copy sounds | how to buy a parrot | what microwaves sound like || Avsnittet forklarer hvorfor papegøyer hermer.
@@ -547,11 +547,11 @@ Louis began to work on it. He was only twelve. Three years later, he had a syste
 
 The teachers were not interested at first, and for a while the system was not allowed at the school. The pupils used it in secret. They didn't need anyone to tell them that it was better. Today, about two hundred years later, braille is used all over the world. Have you noticed the small dots on medicine boxes and in lifts?
 ? How did Louis become blind? | He had an accident. | He was born blind. | He looked at the sun. || <he hurt his eye in his father's workshop>
-? What was the problem with the old books? | They were heavy and slow to read. | They were too small. | They were written in secret. || <heavy, expensive and very slow to read>
+? What was the problem with the old books? | They were slow to read. | They were too small. | They were written in secret. || <heavy, expensive and very slow to read>
 ? What was the problem with Barbier's system? | It was too complicated. | It had no dots. | It was too big for a book. || <It was clever, but too complicated.>
 T How old was Louis when his system was ready? | 15 / fifteen || Han var tolv da han begynte, og systemet var klart tre år senere.
 O raised | opphøyde | gamle | malte || Prikker som stikker litt opp, så man kan kjenne dem.
-? What does the fourth paragraph show? | The pupils knew what worked best for them. | The teachers were always right. | The system was too difficult. || Elevene brukte det i hemmelighet, fordi det var bedre.
+? What does the fourth paragraph show? | The pupils knew what worked best for them. | The teachers were always right. | The system was too difficult for the pupils. || Elevene brukte det i hemmelighet, fordi det var bedre.
 # The bridge that grows
 On a hot summer day, the Forth Bridge in Scotland is longer than on a cold winter day. It isn't magic. It's physics.
 
@@ -560,9 +560,9 @@ Steel, like most materials, gets a little bigger when it is warm and a little sm
 If they hadn't thought of this, the bridge could bend or break. That is why long bridges have special gaps, called expansion joints. When you drive over them, you hear a sound: ba-dunk, ba-dunk. Railway tracks used to have small gaps for the same reason.
 
 The same thing happens to the Eiffel Tower in Paris. In summer, it can be up to fifteen centimetres taller than in winter. So if you want to climb as high as possible, go in July.
-? Why does the bridge get longer in summer? | Steel grows when it is warm. | People build more of it. | The water rises. || <Steel … gets a little bigger when it is warm>
+? Why does the bridge get longer in summer? | Steel grows when it is warm. | People build more of it in summer. | The water rises. || <Steel … gets a little bigger when it is warm>
 ? Why do long bridges have gaps? | to give the steel space to grow | to save money | to make music || Uten mellomrom ville brua bøye seg eller brekke.
-? What does the sound "ba-dunk" come from? | cars driving over the gaps | the engine | the wind || <When you drive over them, you hear a sound>
+? What does the sound "ba-dunk" come from? | cars driving over the gaps | the engine | the wind under the bridge || <When you drive over them, you hear a sound>
 O gaps | mellomrom | gaver | gjester || Små åpninger der stålet kan utvide seg.
 ? What is the main purpose of the text? | to explain something | to sell a trip to Paris | to tell a sad story || Teksten forklarer hvorfor broer og tårn forandrer lengde.
 S The Eiffel Tower is taller in winter than in summer. | No || Om sommeren kan det være opptil 15 cm høyere.
@@ -574,9 +574,9 @@ Children who find reading difficult can read to Biscuit for ten minutes a day. H
 Of course, not everybody thinks that it is a good idea. Some pupils are allergic, and others are afraid of dogs. And a dog needs breaks, water and someone who is responsible for him.
 
 In my opinion, more schools should try it. The school with Biscuit has solved the problems in a simple way: He has his own room, and nobody has to go there. When children start to enjoy reading, it is worth some dog hair on the carpet.
-? What is Biscuit's job? | to listen to children read | to guard the school | to do tricks || <His job is to listen.>
+? What is Biscuit's job? | to listen to children read | to guard the school | to do tricks for the children || <His job is to listen.>
 ? Why do the children like to read to him? | He doesn't laugh at them or correct them. | He gives them biscuits. | He can read, too. || <He never laughs, he never corrects them>
-? Which arguments AGAINST the idea does the writer mention? | allergies and fear of dogs | the price of books | too much homework || Forfatteren tar med motargumenter. Da blir teksten mer troverdig.
+? Which arguments AGAINST the idea does the writer mention? | allergies and fear of dogs | the price of new books and dog food | too much homework || Forfatteren tar med motargumenter. Da blir teksten mer troverdig.
 ? Which part is the writer's opinion? | more schools should try it | Biscuit has his own room | Some pupils are allergic || <In my opinion> viser at det er en mening. De andre kan sjekkes.
 O worth | verdt | varmt | verre || <It is worth some dog hair on the carpet>: Det er verdt litt hundehår.
 ? What does the writer do in the last paragraph? | gives an opinion and answers the arguments against | tells a joke about cats | asks for money || Først meningen, så en løsning på problemene, til slutt en konklusjon.
@@ -591,7 +591,7 @@ In the end, the Supreme Court decided that the bus law was against the constitut
 ? What did Rosa Parks refuse to do? | give up her seat | pay for her ticket | leave her job || <The driver told Rosa Parks to stand up. She said no.>
 ? What did the people of Montgomery do to protest? | They stopped using the buses. | They bought their own buses. | They moved away. || <decided to stop using the buses until the rule was changed>
 ? How long did the protest last? | more than a year | nine months | one day || 381 dager er litt mer enn ett år (365 dager).
-? What did Rosa Parks mean by "tired of giving in"? | She didn't want to accept unfair rules any more. | Her feet hurt. | She wanted to sleep. || <Give in> = gi etter. Hun var lei av å finne seg i urett.
+? What did Rosa Parks mean by "tired of giving in"? | She was tired of unfair rules. | Her feet hurt. | She wanted to go home and sleep. || <Give in> = gi etter. Hun var lei av å finne seg i urett.
 ? Why does the writer mention Claudette Colvin? | to show that several people fought against the rule | because she drove the bus | because she was a judge || Det var mange som kjempet, ikke bare den mest kjente.
 O arrested | arrestert | overrasket | hjulpet || Politiet tok henne med.
 # A plastic problem
@@ -602,12 +602,12 @@ Many people think it is an island of rubbish that you can walk on. It isn't. Mos
 Sun and waves break plastic into tiny bits, but it doesn't disappear. Fish and birds eat it because it looks like food.
 
 What can we do? The best thing is to stop the plastic before it reaches the sea. Much of it comes from fishing gear, and much of it is carried there by rivers. One man can't clean the ocean. But most of us can pick up a bottle.
-? How did Charles Moore find the plastic? | He sailed through it on his way home. | He was looking for it. | He saw it from a plane. || <took a short cut across the Pacific Ocean on his way home>
+? How did Charles Moore find the plastic? | He sailed through it. | He was looking for it. | He saw it from a plane. || <took a short cut across the Pacific Ocean on his way home>
 ? What do many people get wrong? | They think it is an island. | They think it is in the Atlantic. | They think it is new. || <Many people think it is an island of rubbish that you can walk on. It isn't.>
-? Why is it hard to clean up? | Most of the pieces are very small. | It is too deep. | It is not allowed. || <Most of the pieces are smaller than a fingernail>
+? Why is it hard to clean up? | The pieces are very small. | It is too deep. | It is not allowed by law. || <Most of the pieces are smaller than a fingernail>
 O short cut | snarvei | hårklipp | kort tur || En kortere vei hjem.
 ? Why do fish and birds eat plastic? | It looks like food. | It tastes good. | They are thirsty. || <because it looks like food>
-? What does the last sentence mean? | Small actions matter, too. | Bottles are heavy. | Only sailors can help. || Ingen kan gjøre alt, men alle kan gjøre litt.
+? What does the last sentence mean? | Small actions matter, too. | Bottles are heavy. | Only sailors can help us. || Ingen kan gjøre alt, men alle kan gjøre litt.
 # How do you measure happiness?
 Every year, thousands of people in more than 140 countries are asked the same question: Imagine a ladder with steps from 0 to 10. The top is the best possible life for you. Which step are you standing on?
 
@@ -616,8 +616,8 @@ The answers become a list of the "happiest" countries. The Nordic countries usua
 That is perhaps the point. The question is not about how often you laugh, but how satisfied you are with your life. People who have someone to call when they are in trouble, who trust others and who feel free to choose, often answer with a high number. Money helps too, especially if you have very little.
 
 But be careful with lists like this. Can a whole country really be put on one step of a ladder? Behind the number eight there are people who say three.
-? What are people asked to do? | say which step of a ladder they are on | count how often they laugh | choose the best country || <Which step are you standing on?>
-? Why were many Finns surprised? | They don't think they look very happy. | They had never heard of the list. | They wanted to be last. || <We don't even smile on the bus!>
+? What are people asked to do? | choose a step on a ladder | count how often they laugh | choose the best country || <Which step are you standing on?>
+? Why were many Finns surprised? | They don't think they look very happy. | They had never heard of the list before. | They wanted to be last. || <We don't even smile on the bus!>
 ? What does the list really measure? | how satisfied people are with their lives | how much people smile | how rich people are || <how satisfied you are with your life>
 F What often goes together with a high number? | trusting others ; having someone to call | smiling on the bus ; living far away || Se i tredje avsnitt.
 O satisfied | fornøyd | mett | overrasket || <Satisfied with your life> = fornøyd med livet.
@@ -635,7 +635,7 @@ The code was secret until 1968, and it was not until 2001 that the first twenty-
 ? What is "bitter" about the story? | They had been punished for the language that later helped. | The code didn't work. | The food was bad. || <schools where they were punished for speaking Navajo>
 O submarine | ubåt | dykker | havfrue || <Iron fish> – en jernfisk er et godt navn på en ubåt!
 ? How long did it take before the first twenty-nine got their gold medals? | almost sixty years | ten years | one year || Fra 1942 til 2001 er 59 år.
-N Hva har dette til felles med samisk historie i Norge? | Barn fikk ikke bruke språket sitt på skolen. | Samene laget en kode i krigen. | Samisk ble forbudt i 2001. || Under fornorskingen fikk samiske barn lenge ikke bruke samisk på skolen.
+N Hva har dette til felles med samisk historie i Norge? | Barn fikk ikke bruke språket på skolen. | Samene laget en hemmelig kode i krigen. | Samisk ble forbudt i 2001. || Under fornorskingen fikk samiske barn lenge ikke bruke samisk på skolen.
 # The race that nobody won
 In 1910, two teams set out for a place where no human had ever been: the South Pole. One was led by the Norwegian Roald Amundsen, the other by the Briton Robert Falcon Scott.
 
@@ -644,7 +644,7 @@ Amundsen had learned from the Netsilik Inuit in Canada. He wore clothes made of 
 On 14 December 1911, Amundsen and four others reached the Pole. Scott's team arrived 34 days later and found a Norwegian flag. "Great God! This is an awful place," Scott wrote in his diary. On the way back, all five men in his group lost their lives.
 
 For a long time, Scott was a greater hero in Britain than Amundsen. Today, many people ask other questions. Why did it matter so much to be first? And why do we so seldom hear about the Inuit, who taught Amundsen how to stay alive?
-? What did Amundsen learn from the Inuit? | how to dress and travel in the cold | how to use ponies | how to draw maps || Pelsklær og hundespann lærte han av netsilik-inuittene.
+? What did Amundsen learn from the Inuit? | how to dress and travel in the cold | how to use ponies and motor sledges | how to draw maps || Pelsklær og hundespann lærte han av netsilik-inuittene.
 ? Who reached the South Pole first? | Amundsen's team | Scott's team | the Inuit || <On 14 December 1911, Amundsen and four others reached the Pole.>
 ? What did Scott find when he arrived? | a Norwegian flag | a house made of ice | a group of Inuit || <found a Norwegian flag>
 ? What does the title mean? | It ended in tragedy, and maybe it shouldn't have been a race. | The race was stopped. | Both teams came at the same time. || Amundsen kom først, men Scotts gruppe døde. Forfatteren spør om det egentlig var noe å vinne.
@@ -658,10 +658,10 @@ Boredom feels unpleasant, and that is exactly why we have it. It is the brain's 
 When nothing happens, your thoughts begin to walk by themselves. They visit yesterday, next summer and that strange dream you had. That is often when good ideas turn up. In the shower, for example, where you can't bring your phone.
 
 I'm not saying that you should copy phone books. But next time you wait for the bus, try to leave your phone in your pocket. It will be boring. That's the whole point.
-? What do most people do when they get bored? | They pick up their phone. | They go for a walk. | They copy numbers. || <you pick up your phone before you have even noticed>
-? What did the experiment show? | Being bored first made people more creative. | Phone books are interesting. | Plastic cups are useful. || <they came up with more creative ideas>
-? What does "your thoughts begin to walk by themselves" mean? | You start to think freely. | You go for a walk. | You fall asleep. || Et bilde på at tankene får vandre fritt.
-? Why does the writer mention the shower? | You can't use your phone there. | It is boring to be clean. | Water makes you creative. || <where you can't bring your phone>
+? What do most people do when they get bored? | They pick up their phone. | They go for a walk. | They copy numbers from a book. || <you pick up your phone before you have even noticed>
+? What did the experiment show? | Boredom can make you creative. | Phone books are interesting. | Plastic cups are useful. || <they came up with more creative ideas>
+? What does "your thoughts begin to walk by themselves" mean? | You start to think freely. | You go for a walk by yourself. | You fall asleep. || Et bilde på at tankene får vandre fritt.
+? Why does the writer mention the shower? | You can't use your phone there. | It is boring to be clean. | Water makes people more creative. || <where you can't bring your phone>
 O unpleasant | ubehagelig | uvanlig | ulovlig || <Un-> + <pleasant> (behagelig).
 ? What does the writer want the reader to do? | wait without the phone sometimes | throw the phone away | copy a phone book || <try to leave your phone in your pocket>
 `));
@@ -669,46 +669,46 @@ O unpleasant | ubehagelig | uvanlig | ulovlig || <Un-> + <pleasant> (behagelig).
 const GJEN = tekster(`
 # The lost phone
 Ella was on the train to Trondheim when she found a phone under her seat. It was ringing. "Hello?" she said. An old man answered. He was calling his own phone from a café at the last station, and he sounded worried. All the pictures of his late wife were on it. Ella got off at the next station, took a train back and gave him the phone. She was two hours late for her cousin's birthday, but nobody was angry when they heard why.
-? What is the best summary? | Ella found an old man's phone on the train and travelled back to give it to him. | Ella went to a birthday party in Trondheim with her cousin. | An old man sat in a café and drank coffee. || En oppsummering skal ha med **hvem**, **hva som skjedde** og **hvordan det gikk**.
-? Which detail can you leave out of a short summary? | The phone was under her seat. | Ella found a phone. | She gave it back. || Hvor telefonen lå, er ikke viktig for å skjønne historien.
+? What is the best summary? | Ella found an old man's phone and travelled back to give it to him. | Ella went to a birthday party in Trondheim with her cousin. | An old man sat in a café and looked at pictures of his late wife. || En oppsummering skal ha med **hvem**, **hva som skjedde** og **hvordan det gikk**.
+? Which detail can you leave out of a short summary? | The phone was under her seat. | Ella found a phone on the train. | She gave it back. || Hvor telefonen lå, er ikke viktig for å skjønne historien.
 R Gjenfortell i riktig rekkefølge. | Ella finds a phone on the train. / The owner calls. / She takes a train back. / She arrives late at a birthday. || Hva skjedde først? Følg handlingen.
-? You tell the story to a friend. How can you begin? | Did you hear what happened to Ella on the train? | Dear Sir or Madam, | The end. || Til en venn kan du starte med et spørsmål som vekker nysgjerrighet.
+? You tell the story to a friend. How can you begin? | Did you hear what happened to Ella on the train? | Dear Sir or Madam, | And so they all lived happily ever after. The end. || Til en venn kan du starte med et spørsmål som vekker nysgjerrighet.
 # How honey is made
 Honey begins with a flower. A bee visits a flower and drinks nectar, a sweet liquid, which it carries home in a special stomach. In the hive, the nectar is passed from bee to bee, and it slowly changes. Then the bees put it into small wax cells. It is still thin like water, so the bees beat their wings to make a warm wind that dries it. When the honey is thick enough, they close each cell with a lid of wax. One bee makes only about one twelfth of a teaspoon of honey in her whole life.
-? What is the best summary? | Bees collect nectar from flowers, and in the hive they turn it into honey. | Bees are sweet insects that love tea. | Honey is yellow, and many people like it on bread. || Hovedsaken er **hvordan** nektar blir til honning.
+? What is the best summary? | Bees collect nectar from flowers and turn it into honey in the hive. | Bees are sweet insects that love tea. | Honey is yellow and sweet, and many people like it on bread or in tea. || Hovedsaken er **hvordan** nektar blir til honning.
 R Forklar i riktig rekkefølge. | A bee drinks nectar from a flower. / The nectar is passed from bee to bee. / The bees dry it with their wings. / They close the cells with wax. || Se etter <then> og <when> i teksten.
-? You explain it to a six-year-old. What is best? | Bees fetch sweet juice from flowers and turn it into honey at home. | Nectar is transformed into honey by means of evaporation. | It's complicated. || Til små barn: korte setninger og kjente ord.
+? You explain it to a six-year-old. What is best? | Bees fetch sweet juice from flowers and turn it into honey. | Nectar is transformed into honey by means of evaporation. | It's complicated. || Til små barn: korte setninger og kjente ord.
 N Hvilken opplysning er et tall det er lurt å sjekke før du bruker den? | en tolvdels teskje per bie | at bier har vinger | at honning er søt || Tall bør alltid sjekkes i en kilde til.
 # The new rule
 From next Monday, all bicycles must be parked behind the school, not in front of it. The reason is that the fire engine needs the space if something happens. Last month, 43 bicycles were blocking the main door during a fire drill. Bikes that are left in front of the school will be moved to the gym, and their owners must collect them after half past three. New racks with a roof will be ready in April.
-? What is the best summary? | Bikes must be parked behind the school from Monday, so that the fire engine can get through. | There was a fire at the school last month. | The school will get a new gym in April. || Ta med **hva**, **når** og **hvorfor**.
-? Your friend was ill. What is most important to tell? | Park your bike behind the school from Monday. | There were 43 bicycles. | The racks will have a roof. || Det viktigste er det vennen må **gjøre**.
+? What is the best summary? | From Monday, bikes must be parked behind the school, because of the fire engine. | There was a fire at the school last month, and 43 bicycles were blocking the door. | The school will get a new gym in April. || Ta med **hva**, **når** og **hvorfor**.
+? Your friend was ill. What is most important to tell? | Park your bike behind the school from Monday. | There were 43 bicycles in front of the main door. | The racks will have a roof. || Det viktigste er det vennen må **gjøre**.
 F Which facts can you leave out in a short message? | 43 bicycles were in the way ; the racks will have a roof | the rule starts on Monday ; the bikes go behind the school || Spør deg selv: Hva må mottakeren vite?
 N Hva betyr <a fire drill> her? | en brannøvelse | en brannbil | et bor || Man øver på hva man skal gjøre hvis det brenner.
 # Maya's choice
 Maya had practised for the violin competition for a whole year. The same morning, her little brother broke his arm. Dad was at sea, so Mum had to take the little boy to the hospital. "Go to the competition," said Mum. "Aunt Lily will take you." In the car, Maya thought about how scared her brother had looked. "Can we turn round?" she asked. At the hospital, she played for her brother, very softly. A nurse opened the door so that the other children could hear, too.
-? What is the best summary? | Maya gives up a competition to play for her injured brother. | Maya wins a violin competition. | A nurse plays the violin at a hospital. || Vendepunktet er at hun ber tanta snu bilen.
+? What is the best summary? | Maya gives up a competition to play for her injured brother. | Maya wins a violin competition. | A nurse plays the violin for sick children at a hospital. || Vendepunktet er at hun ber tanta snu bilen.
 ? What is the theme? | choosing what matters most | learning to drive | being afraid of hospitals || Handlingen er det som skjer. Temaet er det den **handler om**.
 R Gjenfortell i riktig rekkefølge. | Maya practises for a year. / Her brother breaks his arm. / She asks her aunt to turn round. / She plays at the hospital. || Start med bakgrunnen.
 ? How would the brother tell the story? | I was scared, but then I heard a violin. | I practised for a year. | I drove Maya to the hospital. || Når du bytter forteller, må du tenke på hva **den** personen vet og føler.
 # The town that turned off its lights
 Every spring, millions of birds fly over the USA at night. They find their way with the help of the stars. But strong lights from tall buildings confuse them, and many crash into the windows. In several cities, people have therefore started to turn off lights they don't need during the weeks when most birds pass. In Chicago, scientists counted the dead birds outside one large building for many years. On nights when half of the windows were dark, far fewer birds died.
-? What is the best summary? | City lights confuse birds that fly at night, so some cities turn lights off to save them. | Chicago is a large city with many windows. | Birds like to look at the stars. || Problem + løsning. Det er kjernen i teksten.
+? What is the best summary? | City lights confuse birds at night, so some cities turn them off. | Chicago is a large city with many tall buildings and many windows. | Birds like to look at the stars. || Problem + løsning. Det er kjernen i teksten.
 ? Which sentence says the same in other words? | Birds get lost because of bright buildings. | Birds build their nests in tall buildings. | Bright buildings are beautiful. || <Strong lights … confuse them> = de blir forvirret og finner ikke veien.
 R Sett i rekkefølge: problem, grunn, løsning, resultat. | Many birds crash into windows. / Strong lights confuse them. / Cities turn off lights. / Fewer birds die. || Slik er mange sakprosatekster bygget.
 N Hvorfor nevner teksten Chicago? | Som bevis på at tiltaket virker | Fordi forfatteren bor der | Fordi det er mange stjerner der || Eksempelet støtter hovedsaken. I en kort oppsummering kan du kutte det.
 # The interview
 "I didn't choose climbing," says Kofi Mensah, 13. "It chose me." When he was five, he climbed onto the roof of his grandmother's house and couldn't get down. "She didn't shout. She just said, 'You found a way up. Now find the way down.' It took me an hour." Today he trains four days a week. He has fallen many times, and he is still nervous before every climb. "People think that brave means not afraid," he says. "I think it means that you're afraid and you look for the next hold anyway."
-? What is the best summary? | Kofi, 13, talks about how he started climbing and what courage means to him. | Kofi's grandmother was angry because he climbed onto the roof. | Kofi is never afraid when he climbs. || Et intervju oppsummeres med **hvem** og **hva det handler om**.
+? What is the best summary? | Kofi, 13, talks about how he started climbing and what courage means to him. | Kofi's grandmother was angry because he climbed onto the roof of her house. | Kofi is never afraid when he climbs. || Et intervju oppsummeres med **hvem** og **hva det handler om**.
 ? How can you retell what Kofi said about being brave? | He said that you can be brave and afraid at the same time. | He said that brave people are never afraid. | He said that he is not brave. || Når du gjenforteller, bruker du <He said that …>, og meningen må være den samme.
-? What did the grandmother mean? | You can solve this yourself. | I can't see you. | Never climb again. || <You found a way up. Now find the way down.>
+? What did the grandmother mean? | You can solve this yourself. | I can't see you. | Never climb up there again. || <You found a way up. Now find the way down.>
 ? Which headline fits best? | "Brave means afraid, but climbing anyway" | Boy falls from roof | How to build a house || Overskriften skal treffe hovedsaken og vekke nysgjerrighet.
 # Water from fog
 In some dry places near the sea, it almost never rains, but there is a lot of fog. People in Chile and Morocco have learned to catch it. They hang up large nets on the mountains. When the wind blows the fog through the nets, tiny drops stick to the threads, grow bigger and run down into a pipe. There are no engines, and it needs no electricity. A large net can give hundreds of litres on a good day. Then girls and women, who often had to walk for hours to fetch water, get time for other things, such as school.
-? What is the best summary? | In dry places, people catch water from fog with big nets, and this makes life easier. | It never rains in Chile and Morocco. | Fishermen use large nets to catch fish. || Ta med **metoden** og **hvorfor den er viktig**.
+? What is the best summary? | In dry places, people catch fog with nets, and it makes life easier. | It never rains in Chile and Morocco. | Fishermen in Chile and Morocco use large nets to catch fish in the fog. || Ta med **metoden** og **hvorfor den er viktig**.
 ? Which sentence says the same in other words? | The system works without power. | The system is very noisy. | The system is only for engineers. || <There are no engines, and it needs no electricity.>
 R Forklar i riktig rekkefølge. | The wind blows fog through the net. / Tiny drops stick to the threads. / The drops grow bigger. / The water runs into a pipe. || Følg vanndråpen fra lufta til røret.
-N Hva er virkningen for jenter og kvinner, ifølge teksten? | De får tid til andre ting, som skole. | De må gå lenger. | De får jobb som fiskere. || <get time for other things, such as school>
+N Hva er virkningen for jenter og kvinner, ifølge teksten? | De får tid til andre ting, som skole. | De må gå enda lenger for å hente vann. | De får jobb som fiskere. || <get time for other things, such as school>
 # A letter in a bottle
 In 2011, two brothers were walking on a beach in Scotland when they found a green bottle. Inside there was a letter in Portuguese. They couldn't read a word of it, so they took it to school, where a girl in the older brother's class had a grandmother from Brazil. The letter was written by a fisherman's daughter. "If you find this," it said, "tell me what your sea looks like." It had no year, only an address. The brothers wrote back and put in a photo of a grey, stormy sea. Seven weeks later they got an answer. "I am sixty-one now," it said. "Thank you. I always wondered."
 ? What is the best summary? | Two brothers find an old letter in a bottle, answer it and hear from the woman who wrote it. | Two brothers learn Portuguese at school. | A fisherman loses his bottle on a beach. || Ta med begynnelsen, vendepunktet og slutten.
@@ -716,20 +716,20 @@ In 2011, two brothers were walking on a beach in Scotland when they found a gree
 R Gjenfortell i riktig rekkefølge. | A fisherman's daughter writes a letter. / The brothers find the bottle. / Someone helps them to read it. / They get an answer. || Det som skjedde aller først, fortelles ikke først i teksten!
 ? Which detail is important if you want to keep the surprise for the end? | Don't tell her age too early. | Say that the bottle was green. | Say that the sea was stormy. || En god forteller sparer overraskelsen til slutten.
 `);
-const PARAF = R(`The film was so boring that I nearly fell asleep.|I almost slept because the film wasn't interesting.|I slept well after an exciting film.|I was too tired to go to the cinema.
+const PARAF = R(`The film was so boring that I nearly fell asleep.|I almost slept because the film wasn't interesting.|I slept well after an exciting film.|I was too tired to go to the cinema with my friends.
 She couldn't have done it without her friends.|Her friends helped her to manage it.|She did it all alone.|Her friends couldn't do it.
-It took them ages to find the hotel.|They looked for the hotel for a long time.|The hotel was very old.|They found the hotel at once.
+It took them ages to find the hotel.|They looked for the hotel for a long time.|The hotel was very old.|They found the hotel after a few minutes.
 Only a few people came to the meeting.|Not many people came to the meeting.|A lot of people came to the meeting.|Nobody came to the meeting.
 The match was cancelled because of the storm.|There was no match, because the weather was too bad.|They played in the storm.|The storm came after the match.
 He is not as patient as his sister.|His sister is more patient than he is.|He is more patient than his sister.|They are equally patient.
-The shop had run out of milk.|There was no milk left in the shop.|Someone ran out with the milk.|The shop never sells milk.
+The shop had run out of milk.|There was no milk left in the shop.|Someone ran out of the shop with the milk.|The shop never sells milk.
 I would rather walk than take the bus.|I prefer walking to taking the bus.|I missed the bus, so I walked.|I like the bus better than walking.
 Hardly anyone knew the answer.|Almost nobody knew the answer.|Everybody knew the answer.|The answer was hard to spell.
 She finally gave up.|In the end, she stopped trying.|She gave us a present at last.|She stood up in the end.
 The price has gone up twice this year.|It has become more expensive two times this year.|It costs half as much now.|It has become cheaper this year.
 You can't miss it.|It's very easy to find.|You mustn't be late.|You won't feel sad about it.
-He kept his promise.|He did what he had said he would do.|He forgot what he had promised.|He didn't tell anyone.
-We ought to leave soon.|We should go in a few minutes.|We left a short time ago.|We don't want to leave.`);
+He kept his promise.|He did what he had said he would do.|He forgot what he had promised to do.|He didn't tell anyone.
+We ought to leave soon.|We should go in a few minutes.|We left the place a short time ago.|We don't want to leave.`);
 const GJ = {
   paraf: (r, n) => { const x = r.av(vindu(PARAF, n)); return V(`Hvilken setning sier det samme med andre ord?\n\n<${x[0]}>`, x[1], x.slice(2), [{ t: `<${x[0]}>` }, { t: `Det betyr det samme som <${x[1]}>` }], { ...EN, hint: "Se på hele meningen, ikke på enkeltord som går igjen." }); }
 };
@@ -774,9 +774,9 @@ We couldn't sleep [because of|because|so] the noise.|grunn2
 It is both useful [and|or|but] fun.|both
 `, { start: "<First of all> = for det første, når du starter.", mot: "<However, on the other hand> varsler en motsetning.", mer: "<In addition> = i tillegg. Du legger til et argument av samme slag.", eks: "<For example> innleder et eksempel.", slutt: "<In conclusion> = til slutt, når du oppsummerer.", andre: "<Some … others …> = noen … andre …", derfor: "<Therefore> = derfor. Det viser et resultat.", grunn: "<Because> + en hel setning (med verb).", grunn2: "<Because of> + et substantiv (uten verb).", selvom: "<Although> = selv om. Det binder to setninger sammen.", both: "<Both … and …> = både … og …" }, "Hvordan henger de to delene sammen: tillegg, motsetning, grunn, eksempel eller slutt?");
 const DELN = ["mening (<topic sentence>)", "grunn (<reason>)", "eksempel (<example>)", "avslutning (<conclusion>)"].map(e);
-const STY = R(`Dogs are great because they get you out of the house every day.|Dogs are great because they are the best.|Dogs are great, everyone knows that.|Den første gir en grunn som kan forklares og sjekkes. De andre gjentar bare påstanden.
-We need a new bus stop. Today, twenty children have to cross a busy road.|We need a new bus stop. The old one is so ugly!|We need a new bus stop, and we need it now!|Et konkret problem overbeviser mer enn utropstegn.
-The pool should be open on Sundays, when families have time to go together.|The pool should be open on Sundays because I say so.|The pool should be open on Sundays, or we will be very angry.|Argumentet gjelder mange, ikke bare den som skriver.
+const STY = R(`Dogs are great because they get you out of the house every day.|Dogs are great because they are the best.|Dogs are great, and everyone who disagrees is completely wrong.|Den første gir en grunn som kan forklares og sjekkes. De andre gjentar bare påstanden.
+We need a new bus stop. Today, twenty children have to cross a busy road.|We need a new bus stop. The old one is so ugly!|We need a new bus stop, and we need it now! Everybody I know agrees!!!|Et konkret problem overbeviser mer enn utropstegn.
+The pool should be open on Sundays, when families have time to go together.|The pool should be open on Sundays because I say so, and I am always right.|The pool should be open on Sundays, or we will be very angry.|Argumentet gjelder mange, ikke bare den som skriver.
 Reading aloud is useful. In our class, seven of ten said that it made them more confident.|Reading aloud is useful, because it is useful to read aloud.|Reading aloud is useful, and only silly people disagree.|Et tall fra en undersøkelse er et godt eksempel. Å kalle andre dumme svekker deg.
 I understand that a new hall is expensive, but we can share the cost with the sports club.|It isn't expensive at all. Money doesn't matter.|If you think it's expensive, you're wrong.|Forfatteren svarer på et motargument med en **løsning**.
 We should have a longer break, because it takes ten minutes just to get dressed in winter.|We should have a longer break. Please, please, please!|We should have a longer break because breaks are breaks.|Et konkret, sant eksempel fra hverdagen er sterkt.
@@ -801,16 +801,16 @@ ferdighet({
 
 /* ---------- Bearbeide etter tilbakemelding ----------  tilbakemelding | bedre | feil | feil | hvorfor */
 const TILB = R(`
-Show, don't tell. How do we see that he is nervous?|His hands were shaking, and he dropped the key twice.|He was very, very nervous.|He was nervous because he was nervous.|I stedet for å **si** hvordan han har det, viser du hva han gjør.
-You use "said" in every line. Can you vary it?|"Run!" shouted Mei. "I can't," whispered Leo.|"Run!" said Mei. "I can't," said Leo.|"Run!" Mei. "I can't," Leo.|<Shouted> og <whispered> forteller oss også **hvordan** det blir sagt.
+Show, don't tell. How do we see that he is nervous?|His hands were shaking, and he dropped the key twice.|He was very, very nervous.|He was very nervous, more nervous than he had ever been.|I stedet for å **si** hvordan han har det, viser du hva han gjør.
+You use "said" in every line. Can you vary it?|"Run!" shouted Mei. "I can't," whispered Leo.|"Run!" said Mei. "I can't do it," said Leo.|"Run!" Mei. "I can't," Leo.|<Shouted> og <whispered> forteller oss også **hvordan** det blir sagt.
 The beginning is a bit slow. Start in the middle of the action!|The door slammed behind us, and the light went out.|My name is Leo, I am twelve, and I have brown hair.|This is a story about a door.|En start midt i handlingen drar leseren rett inn.
 You jump between past and present. Choose one.|She opened the box and looked inside.|She opened the box and looks inside.|She opens the box and looked inside.|Hold deg til én tid når du forteller. Her er begge verbene i fortid.
 This sentence is too long. Can you split it?|We took the bus to the lake. Then we swam until it got dark.|We took the bus to the lake and we swam and it got dark and we went home and we ate and we slept.|We bus lake swam dark.|Et punktum gir leseren en pust i bakken.
-Too many short sentences. Can you join some of them?|When the rain stopped, we ran outside and jumped in the puddles.|The rain stopped. We ran. We went outside. We jumped.|The rain stopped we ran outside we jumped.|Bruk <when> og <and> for å binde sammen. Men husk tegnene!
-I don't understand why she left. Can you explain?|She left because she had promised to call her grandmother at six.|She left. She just left.|She left, and then she was gone.|Nå får vi grunnen: <because …>.
+Too many short sentences. Can you join some of them?|When the rain stopped, we ran outside and jumped in the puddles.|The rain stopped. We ran. We went outside. We jumped.|The rain stopped we ran outside we jumped in the puddles it was fun.|Bruk <when> og <and> for å binde sammen. Men husk tegnene!
+I don't understand why she left. Can you explain?|She left because she had promised to call her grandmother at six.|She left. She just left.|She left, and then she was gone, and nobody ever saw her again.|Nå får vi grunnen: <because …>.
 "Nice" doesn't tell me much. Find a more precise word.|The soup was hot and spicy.|The soup was very nice.|The soup was nice, nice, nice.|<Hot and spicy> lar oss nesten smake suppa.
 Your ending comes too suddenly. What did he learn?|After that day, Omar never laughed at anyone's accent again.|And then it was over. The end.|Omar had a blue jacket.|Slutten viser hva som har forandret seg.
-This is a formal letter. Look at the tone.|Could you please let me know when the hall is free?|Hey, when's the hall free?|Tell me when the hall is free!!!|Høflig og rolig passer i et formelt brev.
+This is a formal letter. Look at the tone.|Could you please let me know when the hall is free?|Hey, when's the hall free? We wanna play there, OK?|Tell me when the hall is free!!!|Høflig og rolig passer i et formelt brev.
 You repeat the same information twice.|The lake is deep and full of fish.|The lake is deep. It is a deep lake, and the water is deep.|The lake lake is deep.|Si det én gang, og legg heller til noe nytt.
 Who is "they"? I get confused.|The twins waved to the neighbours, and the neighbours waved back.|They waved to them, and they waved back.|They waved, and them, too.|Når to grupper er med, må du bruke navn eller substantiv.
 `);
@@ -841,7 +841,7 @@ const BE = {
   bytt: (r, n) => { const x = r.av(vindu(BYTT, n, 7)); return V(`<${x.s}>\n\nHvilket ord er mer presist enn <${x.w}> og beholder meningen?`, x.a, x.f, [{ t: `<${x.s.replace(x.w, x.a)}>` }, { t: `<${stor(x.a)}> sier det samme som <${x.w}>, men tydeligere.` }], { ...EN, hint: "Sett ordet inn i setningen. Betyr den fortsatt det samme, bare sterkere?" }); },
   finn: (r, n) => { const x = r.av(vindu(UTK, n, 7)); return { type: "merk", sp: "Du leser korrektur på et utkast. Trykk på feilen.", tekst: x.s, ...EN, losning: [{ t: `<${x.f}> → <${x.a}>. ${x.h}` }], hint: "Les én setning om gangen. Sjekk verbene først." }; },
   skriv: (r, n) => { const x = r.av(vindu(UTK, n, 7)); return TE(`Det er én feil i utkastet. Skriv det som skal stå **i stedet for** feilen.\n\n<${x.s.replace(/[[\]]/g, "")}>`, x.alle, [{ t: `<${x.f}> → <${x.a}>. ${x.h}` }], { ...EN, hint: `Feilen er i setning nummer ${tallord(x.s.slice(0, x.s.indexOf("[")).split(/[.!?] /).length)}.` }); },
-  god: (r, n) => { const l = R(`I like the way you describe the storm. Could you tell us more about how Leo feels?|It's not very good. Can you write another one?|It's good. Is it long?|Den sier hva som er bra, og foreslår **én** konkret ting.\nYour reasons are clear. Maybe you can add an example in paragraph two?|I don't like it. Why did you write about this?|Perfect! Don't change anything!|Konkret, vennlig og lett å gjøre noe med.\nThe ending surprised me! I got a bit lost in the middle, though. Who is Sam?|You should write better. Don't you agree?|It's OK, I guess. I have read better texts.|Leseren forteller hvor hen falt av. Det er nyttig for den som skriver.\nGreat title! Check the verbs in the first paragraph. Some are in the present tense.|There are lots of mistakes in this text. Find them!|Your handwriting is ugly, so I stopped reading.|Den sier akkurat **hvor** og **hva** du skal se etter.\nI could almost smell the kitchen. What if you started with that sentence?|Why did you write about a kitchen?|My text is better. Do you want to read it?|Ros + et forslag. Da får den som skriver, lyst til å fortsette.`), x = r.av(l); return V("Hvilken tilbakemelding er mest til hjelp for den som har skrevet?", x[0], [x[1], x[2]], [{ t: `<${x[0]}>` }, { t: x[3] }], { ...EN, hint: "Hvilken kan du gjøre noe med etterpå?" }); }
+  god: (r, n) => { const l = R(`I like the way you describe the storm. Could you tell us more about how Leo feels?|It's not very good. Can you write another one?|It's good. Is it long?|Den sier hva som er bra, og foreslår **én** konkret ting.\nYour reasons are clear. Maybe you can add an example in paragraph two?|I don't like it. Why did you write about this and not about football?|Perfect! Don't change anything!|Konkret, vennlig og lett å gjøre noe med.\nThe ending surprised me! I got a bit lost in the middle, though. Who is Sam?|You should write better. Don't you agree?|It's OK, I guess. I have read better texts.|Leseren forteller hvor hen falt av. Det er nyttig for den som skriver.\nGreat title! Check the verbs in the first paragraph. Some are in the present tense.|There are lots of mistakes in this text. Find them!|Your handwriting is ugly, so I stopped reading.|Den sier akkurat **hvor** og **hva** du skal se etter.\nI could almost smell the kitchen. What if you started with that sentence?|Why did you write about a kitchen?|My text is better. Do you want to read it?|Ros + et forslag. Da får den som skriver, lyst til å fortsette.`), x = r.av(l); return V("Hvilken tilbakemelding er mest til hjelp for den som har skrevet?", x[0], [x[1], x[2]], [{ t: `<${x[0]}>` }, { t: x[3] }], { ...EN, hint: "Hvilken kan du gjøre noe med etterpå?" }); }
 };
 ferdighet({
   ...T7, id: "e7-bearbeid", kap: "Skrive og bli bedre", navn: "From draft to final text", ikon: "🛠️", om: "Bruk tilbakemeldinger, finn feil og velg bedre ord.",
@@ -884,14 +884,14 @@ ferdighet({
 const KILD7 = R(`
 You want to know what the Sámi national day means to Sámi people.|an interview with a Sámi writer|a travel blog written after a weekend in the north|an advertisement for winter jackets|Den som har opplevd det selv, vet mest. Det kalles en **førstehåndskilde**.
 You want to know if a new phone is good.|a test by a magazine that compared ten phones|the company that sells it|a famous person who was paid to say that it is great|De som tjener penger på telefonen, er ikke nøytrale.
-You want to know how many people live in New Zealand.|New Zealand's official statistics|a geography book from 1985|a comment under a video|Offisielle tall som er nye, er det beste her. Boka er for gammel.
-You want to know what happened in a football match.|a match report with quotes from both teams|a post by an angry fan|a rumour from a friend of a friend|Rapporten viser begge sider. En sint fan ser det bare fra sin side.
-You want to know if a picture of a pink dolphin is real.|a fact-checking website or a marine biologist|the person who shared it|the number of likes|Antall likerklikk sier hvor mange som liker noe, ikke om det er sant.
+You want to know how many people live in New Zealand.|New Zealand's official statistics|an old geography book from 1985|a comment under a video|Offisielle tall som er nye, er det beste her. Boka er for gammel.
+You want to know what happened in a football match.|a match report that quotes both teams|a post by an angry fan|a rumour from a friend of a friend|Rapporten viser begge sider. En sint fan ser det bare fra sin side.
+You want to know if a picture of a pink dolphin is real.|a fact-checking website|the person who shared it|the number of likes|Antall likerklikk sier hvor mange som liker noe, ikke om det er sant.
 You want to know how to help someone who has fainted.|the Red Cross|a scene from an action film|a chatbot that gives no sources|Når det gjelder helse, må du bruke kilder med fagfolk.
 You want to know what school was like in Britain in 1950.|letters and interviews with people who went to school then|a fantasy film about a school|a story your classmate made up|Brev og intervjuer fra tiden er førstehåndskilder.
 You want to know what a law says.|the government's own website|a joke on social media|a film about a police officer|Gå til den som lager loven.
 You want to know the opening hours of a museum today.|the museum's website|an old brochure|a review from three years ago|Nærmest kilden og nyest mulig.
-You want to know what other people thought about a book.|several reviews by different readers|the text on the back of the book|the writer's mother|Baksiden er reklame. Flere ulike lesere gir et riktigere bilde.
+You want to know what other people thought about a book.|reviews by several readers|the text on the back of the book|the writer's mother|Baksiden er reklame. Flere ulike lesere gir et riktigere bilde.
 `);
 const PAR7 = [
   ["Two texts about sharks", "Sharks attack thousands of people every week! Never go swimming!", "sharksRscary.example", "About 60 to 70 unprovoked shark bites are recorded in the whole world in a normal year.", "a university museum", 1, "Den andre teksten har tall, og et universitet står bak. Den første bruker utropstegn og skremsler."],
@@ -903,11 +903,11 @@ const PAR7 = [
 ].map(([t, a, ak, b, bk, i, h]) => ({ t, x: [[a, ak], [b, bk]], i, h }));
 const VARS = R(`The headline is written in capital letters with five exclamation marks.|1\nThe text says who wrote it and when.|0\nNo other website says the same.|1\nThere is a list of sources at the end.|0\nIt says "Share this before they delete it!"|1\nThe writer has talked to people who disagree.|0\nThe web address is almost like a famous newspaper's, but one letter is wrong.|1\nThe facts are the same in an encyclopedia.|0\nThe hands in the picture have seven fingers.|1\nMistakes are corrected, and the page says so.|0\nYou must pay or give your password to read the "secret".|1\nThe writer explains how they found the numbers.|0`);
 const SOK = R(`Hvor gammel kan en skilpadde bli?|how old can a tortoise get|turtle|please tell me something about old animals, thank you|Korte, presise ord. <Tortoise> er landskilpadde.
-Hva spiser folk til frokost i India?|typical breakfast in India|India|why is food good|Søket har med **både** land og måltid.
+Hva spiser folk til frokost i India?|typical breakfast in India|India|why is breakfast good for you|Søket har med **både** land og måltid.
 Hvordan var det å være barn i London under krigen?|children in London during World War II|war|London today|Ta med hvem, hvor og når.
 Hvorfor feirer man Bonfire Night?|why do people celebrate Bonfire Night|fire|night in Britain|Et spørsmål med det riktige navnet gir best treff.
 Hvor mange språk snakkes i Sør-Afrika?|official languages in South Africa|South Africa animals|languages|Smalt nok, men ikke for smalt.
-Hvordan lages papir av gamle aviser?|how to recycle newspaper into paper|newspaper today|paper planes|<Recycle> er nøkkelordet.`);
+Hvordan lages papir av gamle aviser?|how to recycle newspaper into paper|newspaper today|how to make paper planes from newspaper|<Recycle> er nøkkelordet.`);
 const OMSK = R(`The kiwi is a bird that can't fly. It sleeps during the day and hunts at night.|Kiwis can't fly. They are awake at night and look for food then.|The kiwi is a bird that can't fly. It sleeps during the day and hunts at night. (without a source)|Kiwis fly at night and sleep on the ground.|Samme innhold med **dine** ord. Å kopiere uten å si hvor det er fra, er plagiat.
 In 1893, New Zealand became the first self-governing country where all women could vote in national elections.|Women in New Zealand got the right to vote in 1893, before women in any other self-governing country.|In 1893, New Zealand became the first self-governing country where all women could vote in national elections. By me.|Women in New Zealand couldn't vote in 1893.|Årstall og fakta må være riktige, men setningen skal være din egen.
 The Great Barrier Reef is so large that it can be seen from space.|You can see the Great Barrier Reef from space, because it is so big.|The Great Barrier Reef is so large that it can be seen from space. I wrote this.|The Great Barrier Reef is in space.|Bytt rekkefølge og ord, men behold meningen.
@@ -939,9 +939,9 @@ Māori are the indigenous people of New Zealand, which is called *Aotearoa* in t
 "Kia ora" means hello, and many New Zealanders use it every day, whether they are Māori or not. When Māori greet each other in the traditional way, they press their noses together. It is called a *hongi*, and it means that you share the same breath.
 
 For a long time, children were punished if they spoke Māori at school. In the 1980s, grandparents started "language nests", where small children heard only Māori. In 1987 it became an official language.
-? What does "Aotearoa" mean? | It is the Māori name for New Zealand. | It is a kind of canoe. | It is a greeting. || <New Zealand, which is called Aotearoa in their language>
-? What is a hongi? | a greeting where you press noses together | a dance | a boat || <they press their noses together>
-? What were the "language nests"? | places where small children heard only Māori | nests for birds | schools for grandparents || <where small children heard only Māori>
+? What does "Aotearoa" mean? | It is the Māori name for New Zealand. | It is a kind of canoe. | It is a greeting used by all Māori. || <New Zealand, which is called Aotearoa in their language>
+? What is a hongi? | a greeting where you press noses together | a dance where you shout and stamp your feet | a boat || <they press their noses together>
+? What were the "language nests"? | places where small children heard only Māori | nests for birds | schools where grandparents learned English || <where small children heard only Māori>
 S Only Māori people say "Kia ora". | No || <many New Zealanders use it every day, whether they are Māori or not>
 O ancestors | forfedre og formødre | naboer | barnebarn || De som levde før oss i samme slekt.
 # Matariki: a new year in the stars
@@ -961,11 +961,11 @@ Aboriginal people have lived in Australia for at least 50,000 years, perhaps muc
 There isn't just one Aboriginal people. When the Europeans came to live there in 1788, more than 250 different languages were spoken in Australia. Many have disappeared, but today young people in several places are learning the language of their great-grandparents again.
 
 Their stories tell how the land was made, where to find water and how people should live together. Some of them describe how the sea rose and covered the coast. Some scientists think that these stories may be memories of something that really happened more than 7,000 years ago.
-? How long have Aboriginal people lived in Australia? | at least 50,000 years | since 1788 | about 700 years || <for at least 50,000 years, perhaps much longer>
+? How long have Aboriginal people lived in Australia? | at least 50,000 years | since 1788 | for about 700 years || <for at least 50,000 years, perhaps much longer>
 S All Aboriginal people spoke the same language. | No || <more than 250 different languages>
 ? What are the stories used for? | to teach people about the land and how to live | only to make children sleep | to sell things || <where to find water and how people should live together>
-? What do scientists think about the stories of the rising sea? | They may be true memories. | They are jokes. | They are from a film. || <may be memories of something that really happened>. <May> viser at de ikke er helt sikre.
-N Hvordan kunne historiene overleve så lenge uten bøker? | De ble fortalt videre fra voksne til barn. | De ble gravd ned. | De ble sendt til Europa. || Det kalles **muntlig tradisjon**. Eventyrene våre og joiken er også overlevert slik.
+? What do scientists think about the stories of the rising sea? | They may be true memories. | They are jokes. | They come from an old film. || <may be memories of something that really happened>. <May> viser at de ikke er helt sikre.
+N Hvordan kunne historiene overleve så lenge uten bøker? | De ble fortalt videre fra voksne til barn. | De ble gravd ned. | De ble skrevet ned og sendt til Europa. || Det kalles **muntlig tradisjon**. Eventyrene våre og joiken er også overlevert slik.
 # Uluru: please don't climb
 In the middle of Australia, a huge red rock rises 348 metres above the flat desert. The Anangu people, who have lived there for thousands of years, call it *Uluru*. It is a sacred place for them.
 
@@ -984,8 +984,8 @@ Older books often use the word "Eskimo". Most Inuit in Canada don't like it, bec
 
 Kayak and igloo are words that English, and Norwegian, have borrowed from the Inuit. Nobody in Nunavut lives in an igloo today. They have houses, schools and TikTok like everyone else. But many still know how to build one, and on a hunting trip in a storm that can save your life.
 ? What does "Nunavut" mean? | our land | people | snow house || <The name means "our land">
-? Why should we say Inuit and not "Eskimo"? | It is their own word for themselves. | It is shorter. | It is an English word. || <Inuit is their own word>. Folk bør få bestemme hva de selv vil kalles.
-? How do people travel between the towns? | by plane, boat or snowmobile | by train | by bus || <There are almost no roads between the towns>
+? Why should we say Inuit and not "Eskimo"? | It is their own word for themselves. | It is much easier to say in English. | It is an English word. || <Inuit is their own word>. Folk bør få bestemme hva de selv vil kalles.
+? How do people travel between the towns? | by plane, boat or snowmobile | by train | by bus on long, straight roads || <There are almost no roads between the towns>
 S People in Nunavut live in igloos today. | No || <Nobody in Nunavut lives in an igloo today.>
 F Which words come from the Inuit? | kayak ; igloo | tent ; storm || <Kayak and igloo are words that English … have borrowed>
 # The orange shirt
@@ -996,9 +996,9 @@ For more than a hundred years, indigenous children in Canada were sent to such s
 When Phyllis Webstad grew up, she told her story. Today, on 30 September, people all over Canada wear orange shirts. On the shirts it says: *Every Child Matters.*
 ? Why was the shirt special to Phyllis? | It was a present from her grandmother. | It was very expensive. | Everybody had one. || <got a new orange shirt from her grandmother>
 ? What happened on her first day at school? | Her clothes were taken away. | She got a new shirt. | She learned her own language. || <the school took her clothes away>
-? Why do people wear orange on 30 September? | to remember the children and show that they matter | because it is autumn | to support a hockey team || <Every Child Matters>
-N Hva likner dette på i norsk historie? | fornorskingen, der samiske og kvenske barn ikke fikk bruke språket sitt på skolen | da alle fikk gratis skolebøker | da Norge fikk fjernsyn || Også i Norge har myndighetene bedt om unnskyldning for uretten mot samene og kvenene.
-O a boarding school | en skole der man også bor | en skole på en båt | en skole for snekkere || Barna bodde der, langt fra familien.
+? Why do people wear orange on 30 September? | to remember the children | because it is autumn | to support a hockey team || <Every Child Matters>
+N Hva likner dette på i norsk historie? | fornorskingen av samer og kvener | da alle fikk gratis skolebøker | da Norge fikk fjernsyn || Samiske og kvenske barn fikk ikke bruke språket sitt på skolen. Også i Norge har myndighetene bedt om unnskyldning.
+O a boarding school | en skole der man også bor | en skole om bord på en båt | en skole for snekkere || Barna bodde der, langt fra familien.
 # Sequoyah's talking leaves
 In the early 1800s, a Cherokee man called Sequoyah saw that white people could send messages on paper. Some Cherokee called the papers "talking leaves". Sequoyah couldn't read or write in any language, but he decided to find a way to write Cherokee.
 
@@ -1007,7 +1007,7 @@ First he tried to make one sign for each word, but there were far too many. Then
 After 1821 thousands of Cherokee learned to read in a short time, and in 1828 they started their own newspaper. Today you can write Cherokee on your phone.
 ? What were the "talking leaves"? | papers with writing | leaves from a tree | small birds || <send messages on paper. Some Cherokee called the papers "talking leaves".>
 ? What was his best idea? | one sign for each syllable | one sign for each word | using English letters only || <one sign for each syllable, such as "ga" or "li">
-? How did Ayoka help him? | She showed that the system worked. | She drew the signs. | She started a newspaper. || <they stood far apart and sent each other messages>
+? How did Ayoka help him? | She showed that the system worked. | She drew the signs. | She started a newspaper in Cherokee. || <they stood far apart and sent each other messages>
 O a syllable | en stavelse | et symbol | en setning || Stavelser er bitene du klapper når du deler opp et ord.
 R Sett i riktig rekkefølge. | He tries one sign for each word. / He tries one sign for each syllable. / He teaches his daughter to read. / A newspaper is started. || Se etter <first>, <then> og årstallene.
 # Buorre beaivi! The Sámi
@@ -1018,18 +1018,18 @@ Many people think that all Sámi keep reindeer. In fact, only a small part of th
 On 6 February, the Sámi celebrate their national day. It is in memory of a large meeting in Trondheim in 1917, where Sámi from Norway and Sweden met to work together. Many wear the *gákti*, the traditional clothes, which can tell you where a person comes from. You may also hear *joik*, a special kind of singing. You don't joik about somebody, people say. You joik *them*.
 ? In how many countries do the Sámi traditionally live? | four | one | two || <Norway, Sweden, Finland and Russia>
 S Most Sámi keep reindeer. | No || <In fact, only a small part of them do.>
-? What happened in 1917? | a big Sámi meeting in Trondheim | the first joik was written | the border was moved || <a large meeting in Trondheim in 1917>
-? What can a gákti tell you? | where a person comes from | how old a person is | what time it is || <which can tell you where a person comes from>
+? What happened in 1917? | a big Sámi meeting in Trondheim | the first joik was written down | the border was moved || <a large meeting in Trondheim in 1917>
+? What can a gákti tell you? | where a person comes from | how old a person is | how many reindeer a person has || <which can tell you where a person comes from>
 N Hvorfor er samene et **urfolk**? | De bodde i området før grensene ble trukket, og har egen kultur og egne språk. | De bor i nord. | De har mange reinsdyr. || Det er slik med maorier, aboriginske folk, inuitter og samer: De var der først, før statene ble til.
 `);
 const UFOLK = R(`Māori|New Zealand|maorier\nInuit|Canada, Greenland and Alaska|inuitter\nCherokee and Navajo|the USA|to av mange folk\nAboriginal peoples and Torres Strait Islanders|Australia|urfolk i Australia\nSámi|Norway, Sweden, Finland and Russia|samer`);
 const ULAAN = R(`kayak|Inuit languages|kajakk\nboomerang|an Aboriginal language|bumerang\nkangaroo|an Aboriginal language|kenguru\nkiwi|Māori|kiwi\nmoose|a Native American language|elg\nCanada|an Iroquoian word for "village"|landet Canada\ntundra|Sámi (through Russian)|tundra\nhaka|Māori|en dans med tramping og rop\nskunk|a Native American language|stinkdyr\nchocolate|Nahuatl, in Mexico (through Spanish)|sjokolade`);
 const RESP = R(`You take a photo of a man in traditional clothes at a festival. What is best?|Ask him first.|Take it secretly.|Tell him to dance.|Folk er ikke turistattraksjoner. Spør, akkurat som du selv ville likt å bli spurt.
-You want to dress up as "an Indian" at a party. What should you think about?|It can hurt people when their culture is used as a costume.|Feathers are expensive.|It might rain.|Fjærpryden er noe man må gjøre seg fortjent til hos noen av folkene. Da blir det sårende som morsomt kostyme.
-A friend says that all Sámi people have reindeer. What can you answer?|Actually, most Sámi have other jobs.|Yes, all of them.|Nobody knows.|De fleste samer driver ikke med rein.
-You don't know what a group of people want to be called. What do you do?|Find out which name they use themselves.|Make up a name.|Use the oldest book you can find.|Navnet folk bruker om seg selv, er det tryggeste.
+You want to dress up as "an Indian" at a party. What should you think about?|It can hurt people when their culture is used as a costume.|It is fine as long as the costume looks really expensive.|It might rain.|Fjærpryden er noe man må gjøre seg fortjent til hos noen av folkene. Da blir det sårende som morsomt kostyme.
+A friend says that all Sámi people have reindeer. What can you answer?|Actually, most Sámi have other jobs.|Yes, all Sámi people live from reindeer.|Nobody knows.|De fleste samer driver ikke med rein.
+You don't know what a group of people want to be called. What do you do?|Find out which name they use themselves.|Make up a name.|Use the name from the oldest book you can find.|Navnet folk bruker om seg selv, er det tryggeste.
 You read that "the Aboriginal language" has a word for snow. What is strange about that sentence?|There isn't just one Aboriginal language.|Languages don't have words for weather.|Snow is not a word.|Det var over 250 språk i Australia, ikke ett.
-You are going to write about the Māori. What makes your text better?|using Māori writers and websites as sources, too|using only films|writing that they lived long ago|Maorier lever i dag, og de forteller best om seg selv.`);
+You are going to write about the Māori. What makes your text better?|using Māori writers as sources, too|using only films|writing that they lived long ago|Maorier lever i dag, og de forteller best om seg selv.`);
 const UR = {
   hvor: (r, n) => { const l = r.trekk(UFOLK, n < 3 ? 4 : 5); return PA("Koble folkene til landene de hører til i.", l.map(x => [x[0], x[1]]), l.map(x => ({ t: `<${x[0]}>: <${x[1]}> (${x[2]})` })), { ...EN, hint: "Begynn med det folket du kjenner best." }); },
   ord: (r, n) => { const x = r.av(vindu(ULAAN, n, 6)), f = r.trekk([...new Set(ULAAN.map(y => y[1]))].filter(y => y !== x[1] && !(/Iroq|Native|Nahuatl|Inuit/.test(y) && /Iroq|Native|Nahuatl|Inuit/.test(x[1]))), 2); return V(`Hvor kommer ordet <${x[0]}> fra?`, x[1], f, [{ t: `<${stor(x[0])}> (${x[2]}) kommer fra <${x[1]}>.` }, { t: "Når folk møtes, låner de ord for dyr, ting og steder de ikke har sett før." }], { ...EN, hint: "Hvor i verden finnes dette dyret, stedet eller denne tingen?" }); },
@@ -1051,26 +1051,26 @@ const LIV = tekster(`
 # Amara, 12, Lagos (Nigeria)
 "At home we speak Yoruba, at school we speak English, and in the street everybody speaks Pidgin. If I tell a joke, I choose the language that makes it funniest. Nigeria has more than 500 languages, so we need English to understand each other. People from other countries sometimes ask me why my English is so good. I tell them that it's mine, too."
 ? Why do Nigerians need English? | because there are so many languages in the country | because nobody speaks Yoruba | because it is a small country || <Nigeria has more than 500 languages, so we need English to understand each other.>
-? What does Amara mean by "it's mine, too"? | English belongs to everyone who grows up with it. | She has bought it. | She doesn't like the question about jokes. || Engelsk tilhører ikke bare Storbritannia og USA.
+? What does Amara mean by "it's mine, too"? | English belongs to all who grow up with it. | She has bought it. | She doesn't like the question about jokes. || Engelsk tilhører ikke bare Storbritannia og USA.
 ? How does she choose a language for a joke? | She uses the one that makes it funniest. | She always uses English. | She asks her teacher. || <I choose the language that makes it funniest>
 # Cian, 13, Galway (Ireland)
 "Most people in Ireland speak English every day. But I go to a school where everything is in Irish, even maths. My great-grandmother spoke Irish all her life. My granddad understands it, but he never uses it. My mum learned it at school and forgot it. So when I call my great-grandmother, we talk about the hens and the weather, and Mum just stands there and smiles. I feel like a bridge."
 ? What is special about Cian's school? | All the lessons are in Irish. | It is only for grandparents. | They keep hens there. || <a school where everything is in Irish, even maths>
-? Why does Cian feel like a bridge? | He connects the oldest and the youngest in the family. | He is very tall. | He lives near a river. || Han og oldemoren snakker språket som falt bort hos dem imellom.
+? Why does Cian feel like a bridge? | He connects old and young in the family. | He is very tall. | He lives between a river and a big lake. || Han og oldemoren snakker språket som falt bort hos dem imellom.
 ? Which language do most people in Ireland use every day? | English | Irish | French || <Most people in Ireland speak English every day.>
 # Priya, 12, Leicester (England)
 "I'm British, and I'm Indian. People ask me which one I am *most*. That's like asking if you like your left foot or your right foot best. On Fridays we eat fish and chips. On Sundays Grandma makes dosas for the whole family. At Diwali, the festival of lights, the streets near us are so full that the buses can't get through. I play the tabla, and I support a rugby team that always loses."
 ? What does Priya think about the question "which one are you most?" | You don't have to choose. | It's a very good question. | She is most Indian. || <That's like asking if you like your left foot or your right foot best.> Man trenger begge!
-? What is Diwali? | the festival of lights | a kind of food | a rugby team || <Diwali, the festival of lights>
+? What is Diwali? | the festival of lights | a kind of food from India | a rugby team || <Diwali, the festival of lights>
 ? What does this text show? | A person can belong to several cultures. | Rugby is popular in India. | Fish and chips is healthy. || Identitet er sammensatt.
 # Jack, 13, a sheep station (Australia)
 "My nearest neighbour lives 60 kilometres away. For six years, I went to School of the Air. I sat at the kitchen table, and my teacher was 400 kilometres away, on a screen. Three times a year we all met and slept in tents. My best mates are people I have only met nine or ten times. Now I'm at a boarding school in town. There are 300 of us, and it's so noisy that I can't hear myself think. I miss my dog."
-? What was School of the Air? | school at home with a teacher on a screen | a school for pilots | a summer camp || <I sat at the kitchen table, and my teacher was 400 kilometres away, on a screen.>
-? What does Jack find hard about his new school? | It is noisy, and he misses home. | The lessons are boring. | He has no teacher. || <it's so noisy that I can't hear myself think. I miss my dog.>
+? What was School of the Air? | school at home on a screen | a school for young pilots | a summer camp || <I sat at the kitchen table, and my teacher was 400 kilometres away, on a screen.>
+? What does Jack find hard about his new school? | It is noisy, and he misses home. | The lessons are boring. | He has no friends or teachers there. || <it's so noisy that I can't hear myself think. I miss my dog.>
 N Hva betyr <mates> på australsk (og britisk) engelsk? | venner | matvarer | naboer || <Mate> = kompis, venn. Ikke mat!
 # Sofie, 12, Bodø (Norway)
 "I have never lived in an English-speaking country, but I use English every day. I play games with a girl in Poland and a boy in Brazil. None of us is perfect, and nobody cares. I learned the word 'stubborn' because they called me that. I knit from English patterns, and I sing in English in the shower. When I'm angry, though, it all comes out in Norwegian, with a lot of northern dialect."
-? What does Sofie use English for? | games, knitting patterns and singing | only homework | talking to her parents || Hun bruker det til ting hun liker, ikke bare på skolen.
+? What does Sofie use English for? | games, knitting patterns and singing | homework and tests, but nothing else | talking to her parents || Hun bruker det til ting hun liker, ikke bare på skolen.
 ? How did she learn the word "stubborn"? | Her friends used it about her. | She read it in a school book. | Her teacher taught her. || <because they called me that>. <Stubborn> = sta.
 ? What is the message about making mistakes? | You can communicate well without being perfect. | You should wait until you are perfect. | Only people from England speak well. || <None of us is perfect, and nobody cares.>
 # Thandi, 13, Durban (South Africa)
@@ -1081,7 +1081,7 @@ N Hva betyr <mates> på australsk (og britisk) engelsk? | venner | matvarer | na
 `);
 const FORKN = R(`17. mai|Our national day. Children walk in a parade with flags, and many wear a bunad.|A quiet day when all the children stay at home and nobody is allowed to eat ice cream.|The last day of school, when pupils get their books.|Den feirer Grunnloven fra 1814.
 dugnad|When neighbours or a club do a job together for free.|A kind of fish soup that people eat at Christmas.|When you get a day off work, but still get paid by your boss.|Det finnes ikke ett engelsk ord for det, så du må forklare.
-matpakke|A simple packed lunch, usually slices of bread with something on them.|A big box of food that a shop brings to your door.|A bag for your gym clothes and your towel.|<Packed lunch> er det nærmeste.
+matpakke|A simple packed lunch, usually slices of bread.|A big box of food that a shop brings to your door.|A bag for your gym clothes and your towel.|<Packed lunch> er det nærmeste.
 allemannsretten|The right to walk and camp in nature, even on land you don't own.|The right to drive your car everywhere, even in the forest.|A rule that says you must go skiing on Sundays.|Retten gjelder utmark, og du må ta hensyn og rydde etter deg.
 brunost|A sweet, brown cheese that many people put on bread or waffles.|An old cheese that has gone bad, so nobody can eat it.|A chocolate cake that many Norwegian families bake for birthday parties.|Den er brun fordi myse kokes lenge, så melkesukkeret blir til karamell.
 joik|A traditional Sámi way of singing, often about a person, an animal or a place.|A Sámi dish made of reindeer meat, potatoes and onions, often eaten in the cold winter.|A long walk in the mountains with a dog.|Joiken er en gammel tradisjon hos samene, og den er fortsatt levende.

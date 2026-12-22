@@ -485,6 +485,11 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Engelsk står i `{en:…}` og leses med engelsk stemme (`SI()`). Alt med `lyd` må kunne løses uten stemme (`lydtekst`).
 - Tekstene kan leses høyt (`/stemme.js`). Står svaret i spørsmålet når det leses, brukes `les`. Håndskrift kommer fra Skrivebokas `HAND`
   (`haandfelt()` i `typer.js`). Fikk barnet vist bokstaven underveis, teller ikke svaret som riktig på første forsøk (`hjelp`).
+- `test.js` tar flere filer og finner formfeil, ikke faglige feil. `node stjernereisen/lengde-test.js <filer>` viser hvor ofte det riktige svaret er
+  klart lengst, så det kan gjettes (mål: 20–35 %). Alt innhold er lest og regnet over av en kontrollør til; gjør det også med nytt innhold.
+- I skriveoppgaver (`tekst`) teller komma bare når oppgaven har `noye` eller `start`, eller når spørsmålet nevner komma (`krav()` i `typer.js`).
+  Feil i en setning får hjelp om hvilket ord det gjelder (`ordhjelp()`). `passInn()` gjør svar med lange formler smalere, så de får plass på mobil.
+- Bruk ikke emojier fra 2022 eller senere (elg, gås, rosa hjerte …), for de mangler på eldre iPad-er.
 - Egne tegninger oppå en graf må bruke `F.grafmaal()`, så de treffer rutenettet. Uttrykk med `form: "faktorisert"/"enkel"/"utvidet"` må være
   helt ferdige for å godtas (`formOk()` i `typer.js`).
 - Alle tekster er egne. Eldre sitater bare når de er falt i det fri og ordlyden er sikker.

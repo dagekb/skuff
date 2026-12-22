@@ -1516,7 +1516,7 @@ When Mary was about twelve, they found the skeleton of a huge sea animal. It was
 Mary taught herself to read about science. She found many more important fossils, and famous scientists came to ask her questions. But because she was a woman, she could not join their society, and they often forgot to write her name when they wrote about her discoveries. Today, visitors to the Natural History Museum in London can see her fossils, with her name next to them.
 ? How did Mary and her brother earn money? | They sold fossils. | They worked in a museum. | They were fishermen. || <looked for fossils in the cliffs and sold them to tourists>
 ? How old was Mary when the big skeleton was found? | about twelve | about five | about twenty || <When Mary was about twelve>
-? What was unfair? | Others forgot to name her. | She got too much money. | She had to go to school. || <they often forgot to write her name>
+? What was unfair? | Others didn't mention her. | She got too much money. | She had to go to school. || <they often forgot to write her name>
 ? What does the last sentence show? | Mary now gets the honour she deserves. | Nobody remembers Mary. | The fossils are lost. || Nå står navnet hennes ved siden av funnene.
 O cliffs | klipper | klipp (hår) | klippfisk || Bratte fjellvegger ved kysten.
 O taught herself | lærte seg selv | lærte bort til andre | gikk på skole || <Teach> – <taught>. <Herself> betyr «seg selv».

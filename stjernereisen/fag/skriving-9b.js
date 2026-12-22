@@ -14,7 +14,7 @@ const jevnt = (r, l, k, grupper, per) => grupper.flatMap(g => r.trekk(l.filter(x
 const former = t => Object.fromEntries(R(t).map(([a, b]) => [a, b.split("/")]));
 const GODTA = {
   bm: former(`hjem|heim\nhjemme|heime\nglem|gløm\nglemte|glømte\nglemt|glømt\noverrasket|overraska\nbodd|budd\nbodde|budde\ntrodd|trudd\ntrodde|trudde\nhåndskrevne|handskrevne\nhvit|kvit\nhvitt|kvitt\nhvite|kvite\ngammel|gammal\ngammelt|gammalt\nhøy|høg\nlille|vesle\ntrøtt|trett\ntror|trur\nsynes|syns\novenfor|ovafor\nverken|hverken\nstekes|steikes\nmøblene|møbla\ntordnet|tordna\njobbet|jobba\nintervjuet|intervjua\nskolegård|skolegard\ndataspill|dataspell\nvennskapsbånd|vennskapsband\nregnbue|regnboge\nhvis|viss`),
-  nn: former(`vere|vera\ngjere|gjera\nseie|seia\nauge|augo\nauga|augo\nvindauge|vindaugo\nvindauga|vindaugo\ntenkjer|tenker\nkvifor|korfor\nfrå|ifrå\nde|dokker\ndykkar|dokkar\nmoglegheiter|mogelegheiter\nvart|blei\ngonger|gongar\nkome|komme\nsteikjer|steiker\nsøstera|systera\nspela|spelt\ngammal|gamal\nsommar|sumar\nhenne|ho\nno|nå\nenno|ennå\nvi|me\nmedan|mens\nbyrje|byrja/begynne/begynna\ntreng|trenger\nblei|vart\nhjelpe|hjelpa\nnokre|nokon\nmogeleg|mogleg\nmogleg|mogeleg\ndykk|dokker\ndersom|om/viss\nviss|dersom/om\nogså|òg\nbilete|bilde\nbileta|bilda`)
+  nn: former(`vere|vera\ngjere|gjera\nseie|seia\nauge|augo\nauga|augo\nvindauge|vindaugo\nvindauga|vindaugo\ntenkjer|tenker\nkvifor|korfor\nfrå|ifrå\nde|dokker\ndykkar|dokkar\nmoglegheiter|mogelegheiter\nvart|blei\ngonger|gongar\nkome|komme\nsteikjer|steiker\nsøstera|systera\nspela|spelt\ngammal|gamal\nsommar|sumar\nhenne|ho\nno|nå\nenno|ennå\nvi|me\nmedan|mens\nbyrje|byrja/begynne/begynna\ntreng|trenger\nblei|vart\nhjelpe|hjelpa\nnokre|nokon\nmogeleg|mogleg\nmogleg|mogeleg\ndykk|dokker\ndersom|om/viss\nviss|dersom/om\nogså|òg\nbilete|bilde\nbileta|bilda\ntryggleiken|sikkerheita\nsemje|einigheit\ndumskap|dumheit\ndugleiken|dyktigheita\nløyndomar|løyndommar/hemmelegheiter\nfart|hastigheit\nskildring|beskriving\nskildra|beskreiv\npåverknad|påverking\nbyrjinga|begynninga/starten\ngrunngjevinga|grunngivinga\navgjerd|avgjersle\nfølgjeleg|følgeleg\nframleis|enno/ennå`)
 };
 const orda = s => s.split(/([A-Za-zÆØÅæøåé-]+)/), godta = (o, m) => {
   if (o.deler) return { ...o, deler: o.deler.map(d => godta(d, m)) };
@@ -77,6 +77,9 @@ const sbank = (t, regler) => medGrad(t, ([s, k, ord, egen], l) => { if (!regler[
 const rettOrd = s => /\[([^|\]]+)/.exec(s)[1], galeOrd = s => /\[([^\]]+)\]/.exec(s)[1].split("|").slice(1), medOrd = (s, o) => s.replace(/\[[^\]]+\]/, o).replace(/ {2,}/g, " "), galt = (r, x) => medOrd(x.s, r.av(galeOrd(x.s)));
 const visRett = x => setn([medOrd(x.s, `{gronn:${rettOrd(x.s).replace(/[{}]/g, "")}}`)], { s: 18 }), sLos = (x, mer) => ({ t: mer ? `*${hel(x.s)}*\n${x.hvorfor}` : x.hvorfor, f: mer ? undefined : visRett(x) });
 const lav = x => { const o = rettOrd(x.s); return /^[a-zæøå]/.test(x.ord) ? o[0].toLowerCase() + o.slice(1) : o; };
+// Faste uttrykk som har flere lovlige former på nynorsk. De godtas når eleven skriver selv.
+const ALTF = { "mellom anna": ["blant anna"], "i alle fall": ["iallfall"], "kvar som helst": ["kor som helst"] };
+const alleO = x => [rettOrd(x.s), ...(ALTF[rettOrd(x.s)] || [])], alleS = x => alleO(x).map(o => medOrd(x.s, o));
 // Trekker setninger, men aldri den samme setningen to ganger
 const trekkU = (r, l, k) => { const ut = []; for (const x of r.bland(l)) if (ut.length < k && !ut.some(y => hel(y.s) === hel(x.s))) ut.push(x); return ut; };
 const SM = {
@@ -86,9 +89,9 @@ const SM = {
   finnFeil: (r, n, l, o) => { const m = trekkU(r, l, 4), x = m[0]; return V(o.finnFeil, galt(r, x), m.slice(1).map(y => hel(y.s)), sLos(x), { hint: o.hint || "Tre av setningene er riktige. Les dem én for én." }); },
   hvorfor: (r, n, l, o) => { const k = ulikt(l.map(x => x.kort)); if (k.length < 3) return SM.finnFeil(r, n, l, o); const x = r.av(l); return V(`Hvorfor skal det stå **${rettOrd(x.s)}** her?\n*${hel(x.s)}*`, x.kort, r.trekk(ulikt(k, x.kort), 3), sLos(x), { hint: o.hint || "Prøv å si regelen med dine egne ord først." }); },
   sorter: (r, n, l0, o) => { const l = l0.filter(x => !x.flereR), k = r.trekk(ulikt(l.map(x => x.k)).filter(q => l.filter(x => x.k === q).length > 1), n > 3 ? 3 : 2); if (k.length < 2) return SM.hvilken(r, n, l0, o); const m = k.flatMap(q => trekkU(r, l.filter(x => x.k === q), 2)); return { type: "sorter", sp: o.sorter, kurver: k.map(q => l.find(x => x.k === q).kort), ting: m.map(x => [hel(x.s), k.indexOf(x.k)]), hint: o.hint || "Finn ordet regelen handler om i hver setning.", losning: m.map(x => sLos(x, true)) }; },
-  skriv: (r, n, l, o) => { const x = r.av(l.filter(y => y.ord)); return { type: "tekst", sp: `${o.skriv}\n*${medOrd(x.s, "___")}*\n(${x.ord})`, svar: rettOrd(x.s), haand: false, hint: x.hint || o.hint, losning: sLos(x) }; },
-  rett: (r, n, l, o) => { const x = r.av(l); return { type: "tekst", sp: o.rett, start: galt(r, x), svar: hel(x.s), noye: true, hint: x.hint || o.hint, losning: sLos(x) }; },
-  rett2: (r, n, l, o) => { const m = trekkU(r, l.filter(x => x.s.length < 75), 2); return { type: "tekst", sp: o.rett2, start: m.map(x => galt(r, x)).join(" "), svar: m.map(x => hel(x.s)).join(" "), noye: true, hint: o.hint || "Rett én setning om gangen.", losning: m.map(x => sLos(x, true)) }; },
+  skriv: (r, n, l, o) => { const x = r.av(l.filter(y => y.ord)); return { type: "tekst", sp: `${o.skriv}\n*${medOrd(x.s, "___")}*\n(${x.ord})`, svar: alleO(x), haand: false, hint: x.hint || o.hint, losning: sLos(x) }; },
+  rett: (r, n, l, o) => { const x = r.av(l); return { type: "tekst", sp: o.rett, start: galt(r, x), svar: alleS(x), noye: true, hint: x.hint || o.hint, losning: sLos(x) }; },
+  rett2: (r, n, l, o) => { const m = trekkU(r, l.filter(x => x.s.length < 75), 2); return { type: "tekst", sp: o.rett2, start: m.map(x => galt(r, x)).join(" "), svar: m.map(alleS).reduce((a, b) => a.flatMap(y => b.map(z => `${y} ${z}`))), noye: true, hint: o.hint || "Rett én setning om gangen.", losning: m.map(x => sLos(x, true)) }; },
   merk: (r, n, l, o) => { const q = l.filter(x => /^[A-Za-zÆØÅæøåé0-9-]+$/.test(galeOrd(x.s)[0]) && !/^-|-$/.test(galeOrd(x.s)[0])); if (q.length < 6) return SM.finnFeil(r, n, l, o); const a = n > 4 ? 2 : 1, m = r.trekk(q, n > 4 ? 4 : 3); return { type: "merk", sp: a > 1 ? o.merk2 : o.merk, tekst: r.bland(m.map((x, i) => i < a ? medOrd(x.s, `[${galeOrd(x.s)[0]}]`) : hel(x.s))).join(" "), hint: o.hint || "Les sakte, ett ord om gangen.", losning: m.slice(0, a).map(x => sLos(x, true)) }; },
   tekst3: (r, n, l, o) => { const m = trekkU(r, l, 3); return { type: "fyll", sp: o.velgAlle, tekst: m.map(x => x.s).join("\n"), hint: o.hint || "Ta én setning om gangen.", losning: m.map(x => sLos(x, true)) }; },
   antall: (r, n, l, o) => { const m = trekkU(r, l, 5), a = r.hel(1, 4), s = r.bland(m.map((x, i) => ({ x, ok: i < a, t: i < a ? hel(x.s) : galt(r, x) }))); return { type: "tall", sp: o.antall, fig: F.tabell(s.map((y, i) => [`${i + 1}`, y.t]), { topp: false }), svar: a, hint: "Gå gjennom setningene én for én.", losning: [{ t: `${a === 1 ? "Én setning er" : tallord(a)[0].toUpperCase() + tallord(a).slice(1) + " setninger er"} helt riktig${a === 1 ? "" : "e"}. Her er de som må rettes:` }, ...s.filter(y => !y.ok).map(y => sLos(y.x, true))] }; },
@@ -176,9 +179,9 @@ const G5 = x => [, x, x, x, x, x];
 /* ---------- Norske ord i stedet for an-, be-, -het og -else ---------- */
 const ORDREG = {
   b: ["Ord med be-", "Mange ord med **be-** har et eget ord på nynorsk: *begynnelse* → **byrjing**, *begrunnelse* → **grunngjeving**.", "Hvilket norsk ord betyr det samme?"],
-  h: ["-het blir -leik, -dom, -semd eller -heit", "Endelsen **-het** finnes ikke på nynorsk. Den blir *-leik, -dom, -semd* eller *-heit*, og noen ord er helt nye: *sannhet* → **sanning**.", "Kan ordet ende på *-leik, -dom* eller *-semd*?"],
-  e: ["-else blir -ing, -nad eller -sle", "Endelsen **-else** blir som regel **-ing** på nynorsk: *opplevelse* → **oppleving**. Noen få har helt egne former: *avgjørelse* → **avgjerd**.", "Kan ordet ende på *-ing*?"],
-  k: ["Eget ord på nynorsk", "Ordet har sin egen form på nynorsk. Slike ord må du lære.", "Har du sett ordet i en nynorsk tekst før?"]
+  h: ["-het finnes ikke på nynorsk", "Endelsen **-het** finnes ikke på nynorsk. Den blir *-leik, -dom, -semd* eller *-heit*, og noen ord er helt nye: *sannhet* → **sanning**.", "Kan ordet ende på *-leik, -dom* eller *-semd*?"],
+  e: ["-else blir oftest -ing", "Endelsen **-else** blir som regel **-ing** på nynorsk: *opplevelse* → **oppleving**. Noen få har helt egne former: *avgjørelse* → **avgjerd**.", "Kan ordet ende på *-ing*?"],
+  k: ["Ingen fast regel: Ordet må læres", "Ordet har sin egen form på nynorsk. Slike ord må du lære.", "Har du sett ordet i en nynorsk tekst før?"]
 };
 const ORDB9 = sbank(`
 Vi hadde ei fin [oppleving|opplevelse] på fjellet.|e|opplevelse
@@ -196,7 +199,7 @@ Snøen låg, og [stilla|stillheten] var total.|h|stillhet
 # 2
 Forskarane gjorde ei [oppdaging|oppdagelse].|e|oppdagelse
 Styret la fram [grunngjevinga|begrunnelsen] i går.|b|begrunnelse
-Dei opna ei ny [utstilling|utstillelse] om steinalderen.|e||Her har både bokmål og nynorsk **-ing**.
+Dei opna ei ny [utstilling|utstillelse] om steinalderen.|k||Her har både bokmål og nynorsk **-ing**.
 Det er ein [føresetnad|forutsetning] at alle får vere med.|k|forutsetning
 [Einsemda|Ensomheten] var det verste.|h|ensomhet
 Politiet set i gang ei [undersøking|undersøkelse].|e|undersøkelse
@@ -208,17 +211,17 @@ Dei kom fram til [semje|enighet] etter to timar.|h|enighet
 Eg har høyrt den [forteljinga|fortellingen] før.|k|fortelling
 # 3
 [Merksemda|Oppmerksomheten] gjorde henne flau.|h|oppmerksomhet
-Han tok ei [avgjerd|avgjørelse] med ein gong.|e|avgjørelse
+Han tok ei [avgjerd|avgjørelse] med ein gong.|k|avgjørelse|*Avgjørelse* heter **avgjerd** på nynorsk. Det er i slekt med verbet *avgjere*.
 Det finst ingen [løyndomar|hemmeligheter] her.|h|hemmelighet
-[Utfordringa|Utfordringen] er å få alle med.|e|utfordring|Ord på *-ing* er hunkjønn på nynorsk: *ei utfordring – utfordringa*.
+[Utfordringa|Utfordringen] er å få alle med.|k|utfordring|Ord på *-ing* er hunkjønn på nynorsk: *ei utfordring – utfordringa*.
 Eg har stor [vørdnad|ærbødighet] for arbeidet deira.|h|ærbødighet|*Vørdnad* betyr *stor respekt*. Mange nynorske substantiv ender på **-nad**.
 Det var rein [dumskap|dumhet] å gå på isen.|h|dumhet
-Toget har ein [fart|hastighet] på 200 kilometer i timen.|h|hastighet
-Alle har [rett|rettighet] til å bli høyrde.|h|rettighet
+Toget har ein [fart|hastighet] på 200 kilometer i timen.|h|hastighet|*Hastighet* blir ganske enkelt **fart**. Endelsen *-het* finnes ikke på nynorsk.
+Alle har [rett|rettighet] til å bli høyrde.|h|rettighet|Her er det nok med det korte ordet **rett**. Endelsen *-het* finnes ikke på nynorsk.
 Krigen førte til stor [liding|lidelse].|e|lidelse
 Vi trong [kunnskapane|kunnskapene] hennar.|k|kunnskap|*Kunnskap* er hankjønn, og da heter det **-ane** i bestemt flertall.
 [Dugleiken|Dyktigheten] hennar imponerte alle.|h|dyktighet
-Det er ei [plage|plagelse] med all støyen.|e|plage|Enkle ord er ofte best: **plage** er likt på bokmål og nynorsk.`, ORDREG);
+Det er ei [plage|plagelse] med all støyen.|k|plage|Enkle ord er ofte best: **plage** er likt på bokmål og nynorsk.`, ORDREG);
 const AVLE = medGrad(`
 0|sannhet|sanning
 1|kjærlighet|kjærleik
@@ -238,7 +241,7 @@ const AVLE = medGrad(`
 0|overraskelse|overrasking
 0|utvikling|utvikling
 4|forskjell|skilnad
-4|påvirkning|påverknad
+4|forutsetning|føresetnad
 4|søknad|søknad
 2|barndom|barndom
 2|rikdom|rikdom
@@ -246,7 +249,7 @@ const AVLE = medGrad(`
 const AVN = ["-ing", "-leik", "-dom", "-semd", "-nad"], ORDP = R(`forskjell|skilnad|1\nmulighet|moglegheit\nsannhet|sanning\nkjærlighet|kjærleik\nfrihet|fridom\nensomhet|einsemd\nsikkerhet|tryggleik\noppmerksomhet|merksemd\nopplevelse|oppleving\nundersøkelse|undersøking\nhendelse|hending\nbegynnelse|byrjing\nanledning|høve|1\nanbefale|tilrå|1\nbekrefte|stadfeste|1\nbevegelse|rørsle|1\nbegrunnelse|grunngjeving\nstørrelse|storleik|1\navgjørelse|avgjerd\nforutsetning|føresetnad\npåvirkning|påverknad\nsykdom|sjukdom\nhemmelighet|løyndom\nformål|føremål|1`);
 const ORDK = ORDP.filter(x => !x[2]);
 const avsort = (r, n) => { const g = r.trekk([0, 1, 2, 3, 4], n > 3 ? 4 : 3).sort((a, b) => a - b), l = paaGrad(AVLE, n, 40), m = g.flatMap(k => r.trekk(l.filter(x => x.k === k), 2)); return { type: "sorter", sp: "Ordene står på bokmål. Hvilken **endelse** får de på nynorsk?", kurver: g.map(k => AVN[k]), ting: m.map(x => [x.bm, g.indexOf(x.k)]), hint: "Prøv å si ordet på nynorsk med hver endelse.", losning: { t: "Slik blir ordene:", f: F.tabell([["Bokmål", "Nynorsk"], ...m.map(x => [x.bm, `{gronn:${x.nn}}`])]) } }; };
-const avskriv = (r, n) => { const x = r.av(ORDK); return { type: "tekst", sp: `Skriv et godt **nynorsk** ord for **${x[0]}**.`, svar: [x[1], ...({ moglegheit: ["mogelegheit", "høve"], byrjing: ["starten", "start", "opphav"], grunngjeving: ["grunngiving"], avgjerd: ["avgjersle"], fridom: ["fridomen"], "skilnad": ["ulikskap"], tryggleik: ["sikkerheit"], oppleving: [], stadfeste: ["bekrefte"], "høve": ["sjanse"], undersøking: ["gransking"], "tilrå": ["rå til"], "løyndom": ["hemmelegheit"], hending: ["hendelse"], "føremål": ["formål"], storleik: ["storleiken"], merksemd: ["merksemda"] }[x[1]] || [])], haand: false, hint: `Ordet begynner på *${x[1].slice(0, 2)}-*.`, losning: { t: `**${stor(x[0])}** er **${x[1]}** på nynorsk.`, f: setn([X(x[0], x[1])]) } }; };
+const avskriv = (r, n) => { const x = r.av(ORDK); return { type: "tekst", sp: `Skriv et godt **nynorsk** ord for **${x[0]}**.`, svar: [x[1], ...({ moglegheit: ["mogelegheit", "høve"], byrjing: ["byrjinga", "begynning", "starten", "start", "opphav"], grunngjeving: ["grunngiving"], "påverknad": ["påverking"], "føresetnad": ["vilkår"], sjukdom: ["sjuke"], avgjerd: ["avgjersle"], fridom: ["fridomen"], "skilnad": ["ulikskap"], tryggleik: ["sikkerheit"], oppleving: [], stadfeste: ["bekrefte"], "høve": ["sjanse"], undersøking: ["gransking"], "tilrå": ["rå til"], "løyndom": ["hemmelegheit"], hending: ["hendinga"], "føremål": ["formål"], storleik: ["storleiken"], merksemd: ["merksemda"] }[x[1]] || [])], haand: false, hint: `Ordet begynner på *${x[1].slice(0, 2)}-*.`, losning: { t: `**${stor(x[0])}** er **${x[1]}** på nynorsk.`, f: setn([X(x[0], x[1])]) } }; };
 ferdighet({
   id: "s9-nynorsk-ord", fag: "skriving", trinn: 9, kap: "Nynorsk", navn: "Gode nynorske ord", ikon: "-leik", om: "Skilnad, kjærleik og høve i stedet for bokmålsord.",
   forklar: () => [
@@ -441,7 +444,7 @@ ferdighet({
 /* ---------- Bindeord på nynorsk ---------- */
 const BIREG = {
   v: ["Vilkår", "*Hvis* heter **dersom**, **viss** eller **om** på nynorsk.", "Er noe et krav for at noe annet skal skje?"],
-  m: ["Motsetning", "*Selv om* heter **sjølv om**, og *til tross for* heter **trass i** (*til tross for* er også lov). *Likevel* er likt.", "Står de to delene mot hverandre?"],
+  m: ["Motsetning", "*Selv om* heter **sjølv om**, og *til tross for* heter **trass i**. *Likevel* er likt.", "Står de to delene mot hverandre?"],
   t: ["Tid", "*Siden* heter **sidan**, *fremdeles* heter **framleis**, *etter hvert* heter **etter kvart** og *hver gang* heter **kvar gong**. *Mens* kan hete **medan**.", "Handler det om når noe skjer?"],
   a: ["Årsak og følge", "*Derfor* kan hete **derfor** eller **difor**, og *fordi* er likt. *På grunn av* er også likt.", "Hva er årsaken, og hva er følgen?"],
   d: ["Eksempel og tillegg", "*Blant annet* heter **mellom anna**, *for eksempel* kan hete **til dømes**, og *dessuten* heter **dessutan**.", "Kommer det et eksempel eller noe i tillegg?"],
@@ -461,7 +464,7 @@ Ho kom [likevel|likavel], heldigvis.|m||**Likevel** er likt på bokmål og nynor
 Vi må snakke [saman|sammen] om dette.|s|sammen
 Vi gjekk [gjennom|gjennem] skogen.|s||**Gjennom** er likt på bokmål og nynorsk.
 # 2
-Eg tek bussen [i staden for|i stedet for] bilen.|d|i stedet for|*I stedet for* heter **i staden for** på nynorsk.
+Eg tek bussen [i staden for|i stedet for] bilen.|s|i stedet for|*I stedet for* heter **i staden for** på nynorsk.
 Ho er den einaste [utanom|utenom] meg som veit det.|s|utenom
 Vi har ikkje sett han [sidan|siden] i fjor.|t|siden
 Ho er [nemleg|nemlig] veldig flink til å teikne.|a|nemlig|*Nemlig* heter **nemleg**, fordi *-lig* blir **-leg**.
@@ -476,12 +479,12 @@ Det er [framleis|fremdeles] kaldt ute.|t|fremdeles
 [Etter kvart|Etter hvert] vart det stille.|t|etter hvert
 Vi kan møtast [kvar som helst|hvor som helst].|s|hvor som helst
 [Kvar gong|Hver gang] det snør, blir han glad.|t|hver gang
-[Uansett kva|Uansett hva] som skjer, held vi saman.|v|uansett hva
-[På den eine sida|På den ene siden] er det billig.|m|på den ene siden
-Laget vann, [sjølv utan|selv uten] kapteinen.|m|selv uten
+[Uansett kva|Uansett hva] som skjer, held vi saman.|s|uansett hva|*Hva* heter **kva** på nynorsk. *Uansett* er likt.
+[På den eine sida|På den ene siden] er det billig.|m|på den ene siden|*Den ene siden* heter **den eine sida** på nynorsk. Uttrykket varsler at det kommer en motsetning.
+Laget vann, [sjølv utan|selv uten] kapteinen.|m|selv uten|*Selv* heter **sjølv**, og *uten* heter **utan** på nynorsk.
 Ho gjekk [utan å|uten å] seie noko.|s|uten å
 Eg fann alt [bortsett frå|bortsett fra] nøkkelen.|s|bortsett fra
-Ho er [i alle fall|i hvert fall] trygg no.|m|i hvert fall`, BIREG);
+Ho er [i alle fall|i hvert fall] trygg no.|s|i hvert fall|*I hvert fall* heter **i alle fall** på nynorsk.`, BIREG);
 // Hvilket bindeord gir mening? relasjon | setning med [riktig|galt|galt], alt på nynorsk
 const BIMEN = sbank(`
 Det regna heile dagen. [Likevel|Difor|Til dømes] gjekk vi på tur.|m
@@ -489,13 +492,13 @@ Bussen var full. [Difor|Likevel|Til dømes] måtte vi gå.|a
 Mange dyr søv om vinteren, [til dømes|sjølv om|difor] bjørnen.|d
 [Sjølv om|Fordi|Dersom] eg øvde mykje, fekk eg det ikkje til.|m
 [Dersom|Sjølv om|Medan] du skundar deg, rekk du bussen.|v
-Eg blir heime [fordi|sjølv om|dersom] eg er sjuk.|a
-[Medan|Dersom|Slik at] mor laga mat, dekte eg bordet i går.|t
-Ho las høgt [slik at|sjølv om|fordi] alle kunne høyre det.|a
+Eg blei heime i går [fordi|sjølv om|dersom] eg var sjuk.|a
+[Medan|Dersom|Slik at] far laga mat, dekte eg bordet i går.|t
+Eg skreiv namnet mitt i boka, [slik at|sjølv om|til dømes] ho ikkje skulle bli borte.|a
 # 2
 Hytta er lita. [Dessutan|Likevel|Til dømes] manglar ho straum.|d
 Han var trøytt, men [likevel|difor|til dømes] sprang han heile vegen.|m
-[Etter at|Dersom|Sjølv om] vi hadde ete, gjekk vi ut i sola.|t
+[Etter at|Dersom|Slik at] vi hadde ete, gjekk vi ut i sola.|t
 Broren min elskar fisk. Eg, [derimot|difor|til dømes], held meg til pasta.|m
 [Trass i|På grunn av|Til dømes] stormen kom båten fram i tide.|m
 [På grunn av|Trass i|Til dømes] stormen låg båten i hamn i tre dagar.|a

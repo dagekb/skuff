@@ -833,15 +833,15 @@ Emily: Yes, we moved here last week. It's a bit strange, but everyone is kind.
 @ Samtalen holder på å stoppe.
 Ben: I play ice hockey.
 You: …
-= Cool! How long have you played? | OK. Is that all? | I don't. Can we go now? || Et **oppfølgingsspørsmål** holder samtalen i gang. Spørsmål med <how> og <why> gir lengre svar enn ja og nei.
+= Cool! How long have you played? | OK. Is that all? | I don't. Can we go and get some food now? || Et **oppfølgingsspørsmål** holder samtalen i gang. Spørsmål med <how> og <why> gir lengre svar enn ja og nei.
 @ Du er uenig, men vil være grei.
 Aisha: I think zoos should be closed.
 You: …
-= I see what you mean, but some zoos help endangered animals. | That's wrong. You don't know anything about animals. | Stop it! Zoos are fun, so I'm right. || <I see what you mean, but …> viser at du har lyttet, før du sier din egen mening.
+= I see what you mean, but some zoos help endangered animals. | That's wrong. You don't know anything about wild animals. | Stop it! Zoos are fun, so I'm right. || <I see what you mean, but …> viser at du har lyttet, før du sier din egen mening.
 @ Du må gå, men vil ikke være uhøflig.
 Omar: … and then we went to the lake, and then …
 You: …
-= That sounds great! Sorry, I have to run, but tell me more tomorrow. | Stop talking now. I don't want to hear any more. | I'm leaving. This is boring, and I'm hungry. || Slik avslutter du fint: Si noe hyggelig, forklar at du må gå, og nevn neste gang.
+= That sounds great! I have to run, but tell me more tomorrow. | Stop talking now. I don't want to hear any more. | I'm leaving. This is boring, I'm hungry, and you never stop. || Slik avslutter du fint: Si noe hyggelig, forklar at du må gå, og nevn neste gang.
 @ Du skjønte ikke et ord vennen din brukte.
 Skye: My brother is really stubborn.
 You: …
@@ -849,7 +849,7 @@ You: …
 @ Dere snakker om klima.
 Leo: I don't think one person can change anything.
 You: …
-= Maybe not alone, but many people together can. What do you think we could do? | I don't care about it. Can we talk about football? | You're wrong. Why do you always say things like that? || Si din mening, gi en grunn, og spør tilbake.
+= Maybe not alone, but together we can. What do you think we could do? | I don't care about it. Can we talk about football? | You're wrong. Why do you always say things like that? || Si din mening, gi en grunn, og spør tilbake.
 @ Vennen din forteller noe trist.
 Nora: My grandpa is in hospital.
 You: …
@@ -865,7 +865,7 @@ You: …
 @ Du vil dra en stille person med i samtalen.
 Kofi: … and that's why I love science fiction.
 You: …
-= What about you, Ella? What do you like to read? | Why don't you ever say anything, Ella? | Shall we talk without Ella? || <What about you?> slipper en ny person inn i samtalen.
+= What about you, Ella? What do you like to read? | Why don't you ever say anything, Ella? Are you asleep? | Shall we talk without Ella? || <What about you?> slipper en ny person inn i samtalen.
 @ Dere er flere som skal bestemme noe sammen.
 Sam: Should we do the project about bees or whales?
 You: …
@@ -873,11 +873,11 @@ You: …
 @ Du har misforstått, og vil rydde opp.
 Priya: No, I said Thursday, not Tuesday.
 You: …
-= Oh, I got it wrong. So we're meeting on Thursday at six, right? | No, you said Tuesday! Why don't you listen? | Thursday? Can't you make up your mind? || Gjenta det du nå har forstått. Da er dere sikre på at dere mener det samme.
+= Oh, I got it wrong. So we're meeting on Thursday at six, right? | No, you said Tuesday! Why don't you ever listen to yourself? | Thursday? Can't you make up your mind? || Gjenta det du nå har forstått. Da er dere sikre på at dere mener det samme.
 @ Du skal forklare hvorfor du ikke spiser kjøtt.
 Tom: Why don't you eat the chicken?
 You: …
-= I'm a vegetarian, but the vegetables are delicious! | Because it's a chicken. It has wings. | Why do you eat it? That's horrible. || Forklar kort og vennlig. Man kan være uenige om mat uten å kritisere hverandre.
+= I'm a vegetarian, but the vegetables are delicious! | Because it's a chicken. It has wings. | Why do you eat it? That's horrible. Poor little chicken! || Forklar kort og vennlig. Man kan være uenige om mat uten å kritisere hverandre.
 @ Noen på nettet vil møte deg.
 Player99: You're nice! Let's meet at the station. Don't tell your parents.
 You: …
@@ -924,12 +924,12 @@ const FASE = [["Starte", ["Hi! Is this seat free?", "Have you been here before?"
 const OPPF = R(`I've just started playing the cello.|What made you choose the cello?|I have a bike.|Is it?
 My family comes from Somalia.|Have you ever been there?|My family comes from a house.|Do you?
 I read a really strange book last week.|What was it about?|I read, too, sometimes.|Is it raining?
-We're moving to another town in August.|How do you feel about that?|August is after July.|Is August a month?
-I built my own computer.|Wow, was it difficult?|I have a computer.|What is a computer?
+We're moving to another town in August.|How do you feel about that?|August comes after July and before September.|Is August a month?
+I built my own computer.|Wow, was it difficult?|I have a computer in my room.|What is a computer?
 I volunteer at a dog shelter on Saturdays.|What do you do there?|Saturday is my favourite day.|Is it Saturday today?
 I don't really like football.|What do you like to do instead?|Football is a sport.|Do you like football?
 I slept in a tent in the garden last night.|Weren't you cold?|I sleep in a bed.|What is a garden?
-My sister wants to become an astronaut.|What does she need to study for that?|My sister is nine.|Are you an astronaut?
+My sister wants to become an astronaut.|What does she need to study for that?|My sister is nine years old and has a bike.|Are you an astronaut?
 I speak three languages.|Which ones do you speak?|Languages are hard.|Do you speak a language?`);
 const MEN = bank(`
 In my [opinion|meaning], school should start later.|men||view
@@ -964,16 +964,16 @@ ferdighet({
 /* ---------- Tilpasse språket til mottakeren ----------  uformelt | nøytralt eller formelt | norsk */
 const FORM = R(`Hi!|Good morning.|hilsen\nSee ya!|Goodbye.|avskjed\nThanks a lot!|Thank you very much.|takk\nWhat's up?|How are you?|spørre hvordan det går\nCheers, Omar|Yours sincerely, Omar Khan|slutt på en melding\nHey Ben,|Dear Mr Hill,|start på en melding\nCan you help me?|Could you please help me?|be om hjelp\nSorry!|I apologise for this.|unnskyldning\nI wanna know …|I would like to know …|si at du vil vite noe\nNo problem!|You're welcome.|svare på takk\nkids|children|barn\nawesome|excellent|kjempebra\nI can't come.|Unfortunately, I am unable to come.|si at du ikke kan\nGimme a sec.|Please wait a moment.|be noen vente\nWrite back soon!|I look forward to hearing from you.|be om svar`);
 const MOTT = R(`
-Du skriver til en hotellsjef for å få tilbake en genser du glemte.|Dear Sir or Madam, I believe I left a blue jumper in room 12 last weekend. Could you please check if you have found it?|Hey! Room 12 here. I left my jumper. Can u send it???|My jumper is blue, and I like it very much. It was a gift from my grandma.|Hotellsjefen kjenner deg ikke. Vær høflig, og ta med det sjefen trenger å vite: hva, hvor og når.
+Du skriver til en hotellsjef for å få tilbake en genser du glemte.|Dear Sir or Madam, I left a blue jumper in room 12 last weekend. Could you please look for it?|Hey! Room 12 here. I left my jumper. Can u send it???|My jumper is blue, and I like it very much. It was a gift from my grandma, and I miss it every day.|Hotellsjefen kjenner deg ikke. Vær høflig, og ta med det sjefen trenger å vite: hva, hvor og når.
 Du sender melding til bestevennen din om kino.|Hey! Wanna see a film tonight? Starts at 7.|Dear Mr Omar Khan, I am writing to invite you to the cinema.|To whom it may concern: There is a film.|Til en venn kan du være kort og uformell. Et formelt brev ville virket rart.
-Du skriver til en forfatter du liker.|Dear Ms Evans, I have just finished your book, and I loved the ending. May I ask you two questions?|Yo! Ur book was ok. Can u answer me?|Your book has 212 pages.|Vær høflig, fortell hva du likte, og si hvorfor du skriver.
-Du skriver takkekort til tanten din i Skottland.|Dear Auntie Fiona, Thank you so much for the lovely scarf! I wear it every day. Love, Ella|Dear Sir or Madam, I have received one scarf. Yours faithfully, Ella Berg|Scarf ok. Bye.|Til familie er du varm og personlig: <Love, Ella>.
-Du søker om å få hjelpe til på et dyresenter.|I am twelve years old, and I would like to help on Saturdays. I have looked after my neighbour's dog for two years.|I want to pet dogs. When can I come?|Dogs are the best animals in the world!!!|Fortell hvem du er, hva du kan, og hva du ønsker.
+Du skriver til en forfatter du liker.|Dear Ms Evans, I have just finished your book, and I loved the ending. May I ask you two questions?|Yo! Ur book was ok. Can u answer me?|Dear Ms Evans, Your book has 212 pages and a green cover. It is written in English. That was all.|Vær høflig, fortell hva du likte, og si hvorfor du skriver.
+Du skriver takkekort til tanten din i Skottland.|Dear Auntie Fiona, Thanks for the lovely scarf! I wear it every day. Love, Ella|Dear Sir or Madam, I have received one scarf. Yours faithfully, Ella Berg|Scarf ok. Bye.|Til familie er du varm og personlig: <Love, Ella>.
+Du søker om å få hjelpe til på et dyresenter.|I am twelve, and I would like to help on Saturdays. I have looked after my neighbour's dog for two years.|I want to pet dogs. When can I come?|Dogs are the best animals in the world!!! Big dogs, small dogs, brown dogs: I love them all, every day.|Fortell hvem du er, hva du kan, og hva du ønsker.
 Du legger igjen en lapp til familien på kjøkkenet.|Gone to Leo's. Back at 6. Love, Mei|Dear family, I am writing to inform you that I have left the house.|I was here, but now I am not here.|En lapp skal være kort. Hvor er du, og når kommer du?
 Du skal klage på et spill som ikke virker.|I bought this game on 3 May, but it stops after five minutes. I would like a refund, please.|This game is rubbish, and so are you!|I like games. My favourite is chess.|Du får lettere hjelp når du er saklig og sier hva du vil: <a refund> er å få pengene tilbake.
-Du skriver til rektoren for å foreslå noe.|Dear Ms Hill, I am writing on behalf of class 7B. We would like to suggest a book swap in the library.|Hi! Book swap. Good idea, right?|We are bored in the library, so do something.|Si hvem du skriver for, og hva du foreslår. <On behalf of> betyr «på vegne av».
-Du svarer en fremmed som har rettet på engelsken din på nettet.|Thanks for the help! I'm still learning.|Mind your own business!!!|Your English is bad, too.|Rolig og vennlig er alltid lurt på nettet. Mange lærer engelsk, akkurat som du.
-Du skriver manus til et rollespill der dronninga kommer på besøk.|Welcome, Your Majesty. Please take a seat.|Hey, Queen! Grab a chair.|Sit down, lady.|En dronning tiltales <Your Majesty>. Svært formelt.
+Du skriver til rektoren for å foreslå noe.|Dear Ms Hill, I am writing on behalf of class 7B. We would like to suggest a book swap in the library.|Hi! Book swap. Good idea, right?|Hey Ms Hill! The library is boring, lol. We want a book swap. Can u fix it before Friday? Thx! 7B|Si hvem du skriver for, og hva du foreslår. <On behalf of> betyr «på vegne av».
+Du svarer en fremmed som har rettet på engelsken din på nettet.|Thanks for the help! I'm still learning.|Mind your own business!!!|Your English is bad, too. Who asked you, anyway?|Rolig og vennlig er alltid lurt på nettet. Mange lærer engelsk, akkurat som du.
+Du skriver manus til et rollespill der dronninga kommer på besøk.|Welcome, Your Majesty. Please take a seat.|Hey, Queen! Grab a chair and make yourself at home.|Sit down, lady.|En dronning tiltales <Your Majesty>. Svært formelt.
 `);
 const TEGNK = R(`lol|laughing out loud: jeg ler\nbtw|by the way: forresten\nidk|I don't know: jeg vet ikke\nbrb|be right back: straks tilbake\ncu|see you: ses\nasap|as soon as possible: så snart som mulig\nthx|thanks: takk\nfyi|for your information: til orientering\nnvm|never mind: glem det\nafk|away from keyboard: borte fra tastaturet`);
 const UFORM = /^(See ya|What's up|Cheers|Hey|I wanna|awesome|Gimme|Write back)/, FORMELT = /^(Thank you|Yours|Dear|Could|I apol|I would|Unfort|Please wait|I look)/;
@@ -1013,18 +1013,18 @@ Welcome back to Brain Snacks, the podcast for curious people. Today's question i
 @ En klassekamerat holder presentasjon
 Hi everyone. I'm going to talk about sign language. Many people think that there is only one sign language in the world, but there are more than a hundred. A deaf person from Norway and a deaf person from Britain can't automatically understand each other.
 ? What is the talk about? | sign language | English grammar | famous people || <I'm going to talk about sign language.>
-? What do many people get wrong? | They think there is only one sign language. | They think it is easy. | They think it is new. || <Many people think that there is only one>
+? What do many people get wrong? | They think there is only one sign language. | They think you can learn it in only a few days. | They think it is new. || <Many people think that there is only one>
 ? How many sign languages are there? | more than a hundred | exactly one | about ten || <there are more than a hundred>
 @ En beskjed fra kapteinen
 This is your captain speaking. We have some bad weather ahead of us, so please go back to your seats and fasten your seat belts. It may get a little bumpy, but there is no danger. We will serve hot drinks when we are through it.
-? What should the passengers do now? | sit down and put on their seat belts | order hot drinks | look out of the window || <go back to your seats and fasten your seat belts>
+? What should the passengers do now? | sit down and put on their seat belts | order hot drinks before the bad weather comes | look out of the window || <go back to your seats and fasten your seat belts>
 ? Is it dangerous? | No, only uncomfortable. | Yes, very. | The captain doesn't know. || <there is no danger>
-? What does "bumpy" mean here? | The plane will shake. | It will be cold. | It will be quiet. || Uvær får flyet til å riste.
+? What does "bumpy" mean here? | The plane will shake. | It will be cold in the plane. | It will be quiet. || Uvær får flyet til å riste.
 @ Et intervju med en ung kokk
 I started cooking when I was nine, because my dad always burned the food. At first I made pancakes for my little brothers. Last month I cooked for eighty people at a wedding. The secret? Taste everything, and clean as you go.
 ? Why did she start cooking? | Her dad's food was burned. | She wanted to earn money. | Her school told her to. || <because my dad always burned the food>
 ? What did she do last month? | cooked at a wedding | got married | opened a restaurant || <I cooked for eighty people at a wedding>
-? What advice does she give? | Taste the food and tidy up while you work. | Always make pancakes. | Never cook alone. || <Taste everything, and clean as you go.>
+? What advice does she give? | Taste the food and tidy up while you work. | Always make pancakes. | Never let your dad cook alone in the kitchen. || <Taste everything, and clean as you go.>
 @ Sportsnyheter
 It was a dramatic evening at Hill Park. The home team were two goals down at half-time, but they never gave up. With only one minute left, seventeen-year-old Amina Yusuf scored her third goal. The final score: four–three.
 ? What was the score at half-time like? | The home team were losing. | The home team were winning. | It was equal. || <two goals down at half-time>
@@ -1034,7 +1034,7 @@ It was a dramatic evening at Hill Park. The home team were two goals down at hal
 OK, so the bus leaves at ten past eight, but it takes almost an hour. If we take the train at half past, we'll be there at nine, too. And there's Wi-Fi on the train. It costs two pounds more, though. Hmm, let's save the money and take the bus.
 ? How will they travel? | by bus | by train | by car || <let's … take the bus>
 ? What is better about the train? | It leaves later and has Wi-Fi. | It is cheaper. | It is empty. || Toget går kvart… nei, halv ni og har nett, men koster mer.
-? Why don't they choose the train? | It is more expensive. | It is slower. | It is full. || <It costs two pounds more>
+? Why don't they choose the train? | It is more expensive. | It is slower. | It is full in the morning. || <It costs two pounds more>
 @ En guide på en gård på New Zealand
 There are more than four times as many sheep as people in New Zealand. In the 1980s there were more than twenty for every person! This dog here is called Moss. He understands more than thirty different whistles, and he can move two hundred sheep without barking once.
 ? What was different in the 1980s? | There were many more sheep per person. | There were no dogs. | There were more people than sheep. || <more than twenty for every person>
@@ -1042,19 +1042,19 @@ There are more than four times as many sheep as people in New Zealand. In the 19
 ? What is special about the way Moss works? | He doesn't bark. | He sleeps all day. | He is afraid of sheep. || <without barking once>
 @ En klage på telefonen
 I ordered a pair of size 38 shoes from you two weeks ago. Yesterday I finally got a parcel. The box says 38, but inside there's one 38 and one 39. I don't want my money back. I'd just like to be able to walk straight.
-? What is wrong? | The shoes are two different sizes. | The shoes are too expensive. | The parcel never came. || <one 38 and one 39>
+? What is wrong? | The shoes are two different sizes. | The shoes are more expensive than last year. | The parcel never came. || <one 38 and one 39>
 ? What does the customer want? | a pair of shoes that fit | the money back | a new box || <I don't want my money back.>
 ? How does the customer sound? | annoyed, but with some humour | very sad | extremely happy || <I'd just like to be able to walk straight> er en spøk.
 @ En værmelder forklarer
 People often ask me why I was wrong. Well, a forecast is not a promise. When I say there's a seventy per cent chance of rain, it also means that three times out of ten it will stay dry. So don't throw away your umbrella, but don't cancel your picnic either.
 ? What does the weather forecaster want people to understand? | A forecast is about chances. | A forecast is always right. | Nobody should have picnics. || <a forecast is not a promise>
 ? How often will it stay dry with a 70% chance of rain? | three times out of ten | seven times out of ten | never || Hundre minus sytti er tretti prosent: tre av ti.
-? What should you do about the picnic? | plan it, but bring an umbrella | cancel it | move it to next year || <don't throw away your umbrella, but don't cancel your picnic either>
+? What should you do about the picnic? | plan it, but bring an umbrella | cancel it, because it will rain | move it to next year || <don't throw away your umbrella, but don't cancel your picnic either>
 @ En eldre dame forteller om barndommen
 When I was your age, we had one telephone in the whole street. It was in Mrs Brown's house. If somebody called you, she would run out into the street and shout your name. Of course, she knew everybody's secrets. We were very polite to Mrs Brown.
 ? How many telephones were there in the street? | one | none | one in every house || <we had one telephone in the whole street>
-? Why did Mrs Brown know everybody's secrets? | People talked on the phone in her house. | She read their letters. | She was a police officer. || Alle samtalene foregikk hjemme hos henne.
-? Why were people so polite to her? | She knew a lot about them. | She was very old. | She gave them sweets. || Hun kjente alle hemmelighetene deres.
+? Why did Mrs Brown know everybody's secrets? | People talked on the phone in her house. | She opened and read everybody's letters. | She was a police officer. || Alle samtalene foregikk hjemme hos henne.
+? Why were people so polite to her? | She knew a lot about them. | She was very old and very rich. | She gave them sweets. || Hun kjente alle hemmelighetene deres.
 @ En åpningstale på en skole
 Some of you have practised for this evening for months. Some of you started yesterday. I won't ask for names. What I do know is that everybody behind this curtain is nervous, and that's a good sign. It means you care.
 ? Where are they? | at a school show | at a football match | in a shop || <behind this curtain> og <practised for this evening> tyder på en forestilling.
@@ -1064,7 +1064,7 @@ Some of you have practised for this evening for months. Some of you started yest
 Before you post a picture of a friend, ask yourself three things. Did they say yes? Would I be happy if it was me? And would I show it to their grandmother? If the answer to one of them is no, don't post it. It takes one second to share and years to forget.
 ? What is the advice about? | sharing pictures of others | taking better photos | visiting your grandmother || <Before you post a picture of a friend>
 ? When should you not post the picture? | if one of the answers is no | if it is a good photo | if it is evening || <If the answer to one of them is no, don't post it.>
-? What does the last sentence mean? | It's easy to share, but hard to undo. | Sharing takes a long time. | People forget quickly. || <one second to share and years to forget>
+? What does the last sentence mean? | It's easy to share, but hard to undo. | Sharing takes longer than people think. | People forget quickly. || <one second to share and years to forget>
 `.replace("Toget går kvart… nei, halv ni og har nett, men koster mer.", "Toget går senere (<half past> = halv ni) og har nett, men koster mer."));
 const DIK7 = L(`
 We have already seen that film twice.
@@ -1095,7 +1095,7 @@ I can't believe it! We actually won!|glad og overrasket|sint|kjeder seg|<Actuall
 Well, I suppose we could go to the museum.|ikke særlig begeistret|jublende glad|rasende|<I suppose> betyr «jeg antar». Det høres ikke ut som førstevalget.
 How many times do I have to tell you?|irritert|takknemlig|nysgjerrig|Det er ikke et ekte spørsmål. Personen har sagt det mange ganger før.
 Did you hear that? There's something in the attic.|litt redd|stolt|sulten|Noen hører en uventet lyd.
-No, no, it's fine. I like cold soup.|prøver å være høflig|sint og høylytt|kjempeglad|Personen vil ikke lage bråk, selv om suppa er kald.
+No, no, it's fine. I like cold soup.|prøver å være høflig|vil klage høylytt på maten|kjempeglad|Personen vil ikke lage bråk, selv om suppa er kald.
 You did this all by yourself? It's wonderful!|imponert|skuffet|trøtt|<All by yourself> = helt alene.
 I'm so sorry. I should have called you.|angrer|er stolt|er sulten|<I should have> = jeg burde ha.
 Are we there yet?|utålmodig|fornøyd med alt|overrasket|Det er det barn spør om på lange bilturer.
