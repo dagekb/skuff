@@ -541,6 +541,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Sangene er gamle folketoner og Beethoven (fritt), med enkle egne arrangementer.
 - «Spill nå» over tangentene viser notene som skal spilles (farge, finger, hånd), og en pil står over noten man er på.
   Leksjonen går ikke videre før riktig tone er spilt; feil tone gir «Det var X. Prøv Y!».
+  I finn-leksjonene lyser tangentene som skal finnes til de er funnet (eieren syntes de var vanskelige å se, 22. desember 2026).
+  `hva`, `mik` og `feil` i `BOOK` er tekstene der, og «Vis meg» spiller dem én for én.
+- Noteraden skal alltid starte helt til venstre (`rull()`). `.track` må ha `position: relative`, ellers regnes `offsetLeft` fra siden.
 - Lytting (eieren ba om det 21. desember 2026, som et valg): «🎤 Lytt til pianoet» slår på mikrofonen og hører på et ekte
   piano (`mikPaa`/`mikRunde`, YIN for tonehøyden, `M`). Bare tonenavnet sjekkes, ikke oktaven. To toner samtidig sjekkes
   ved å se etter grunntonen til den andre i spekteret (`mikAkkord`, vindu `M.akkordTil`). Skjermtangentene virker alltid,

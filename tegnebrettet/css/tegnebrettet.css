@@ -113,7 +113,7 @@ body.i-tegning{overflow:hidden;position:fixed;inset:0;overscroll-behavior:none}
 .vk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:3px solid transparent;border-radius:16px;background:var(--flis);color:#1d1a2f;font-weight:700;font-size:14px;line-height:1.05;padding:3px 2px;min-width:62px;height:62px;flex:none}
 .vk .ik{width:34px;height:34px}
 .vk[aria-pressed=true]{background:var(--gul);border-color:var(--line);box-shadow:0 3px 0 var(--skygge)}
-#verktoy{display:flex;gap:6px;padding:6px var(--p) 8px;background:var(--panel);overflow-x:auto;scrollbar-width:none}
+#verktoy{position:relative;display:flex;gap:6px;padding:6px var(--p) 8px;background:var(--panel);overflow-x:auto;scrollbar-width:none}
 #verktoy::-webkit-scrollbar,#fargepanel::-webkit-scrollbar{display:none}
 #fargepanel{display:flex;align-items:center;gap:8px;padding:7px var(--p) 2px;background:var(--panel);border-top:3px solid var(--line);overflow-x:auto;scrollbar-width:none}
 .paler{display:contents}
@@ -190,7 +190,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 
 /* Filmstripen */
 #filmstripe{display:flex;gap:8px;align-items:center;padding:7px var(--p);background:var(--panel);border-top:3px solid var(--line)}
-.fs-kn{display:flex;gap:6px;flex:none}.fs-bilder{flex:1;display:flex;gap:8px;overflow-x:auto;padding:4px;scrollbar-width:none}
+.fs-kn{display:flex;gap:6px;flex:none}.fs-bilder{position:relative;flex:1;display:flex;gap:8px;overflow-x:auto;padding:4px;scrollbar-width:none}
 .fs-b{position:relative;flex:none;height:64px;aspect-ratio:4/3;padding:0;border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;color:#1d1a2f}.fs-b canvas{width:100%;height:100%;display:block}
 .fs-b b{position:absolute;left:3px;bottom:0;font-size:14px;font-weight:800;text-shadow:0 0 3px #fff,0 0 3px #fff}.fs-b[aria-pressed=true]{outline:5px solid var(--gul);outline-offset:0}
 .fs-ny{display:grid;place-items:center;align-content:center;font-weight:700;font-size:14px;line-height:1;background:var(--flis)}
