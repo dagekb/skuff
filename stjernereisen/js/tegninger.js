@@ -51,5 +51,5 @@ function vesenSvg(trinn, fag, { s = 90, skygge = false } = {}) {
 }
 
 const STJERNE = (pa, s = 22) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" class="stj${pa ? " pa" : ""}" aria-hidden="true"><path d="M12 2.500l2.900 6.100 6.700.8-4.900 4.600 1.300 6.600L12 17.300 6 20.600 7.300 14 2.400 9.400l6.700-.8z"/></svg>`;
-const stjerner = (n, s) => `<span class="stjr" role="img" aria-label="${n} av 3 stjerner">${[1, 2, 3].map(i => STJERNE(i <= n, s)).join("")}</span>`;
+const stjerner = (n, s) => `<span class="stjr" role="img" aria-label="${n} av 5 stjerner">${[1, 2, 3, 4, 5].map(i => STJERNE(i <= n, s)).join("")}</span>`;
 if (typeof window === "undefined") Object.assign(globalThis, { planetSvg, rakettSvg, vesenSvg, vesen, RAKETT, STJERNE, stjerner });

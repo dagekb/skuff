@@ -1,7 +1,7 @@
 /* Prøver alle oppgavene i Stjernereisen uten nettleser.
      node stjernereisen/test.js                  alle filene i fag/
-     node stjernereisen/test.js matte-0-4        bare én fil
-     node stjernereisen/test.js matte-0-4 --vis m2-ganging   skriver ut eksempler på oppgaver
+     node stjernereisen/test.js matte-5         bare én fil
+     node stjernereisen/test.js matte-2 --vis m2-hopp   skriver ut eksempler på oppgaver
    For hver ferdighet lages mange oppgaver på hvert nivå (1–5), og hver av dem sjekkes med sjekkOppgave() i js/typer.js. */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 for (const f of ["kjerne", "figurer", "tegninger", "typer"]) vm.runInThisContext(fs.readFileSync(path.join(__dirname, "js", f + ".js"), "utf8"), { filename: f + ".js" });

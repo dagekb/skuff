@@ -1,14 +1,15 @@
 # Slik lages innholdet i Stjernereisen
 
-Innholdet ligger i `fag/*.js`, én fil per fag og trinngruppe. En fil er bare en rekke kall på `ferdighet({...})`, inni `{ … }`
+Innholdet ligger i `fag/<fag>-<trinn>.js` (for eksempel `fag/matte-5.js`), og planen for trinnet i `plan/<fag>-<trinn>.js`. Fagene er
+matte, lesing, skriving og engelsk. En fil er bare en rekke kall på `ferdighet({...})`, inni `{ … }`
 så hjelpefunksjonene i filen ikke kolliderer med andre filer. Alt må virke uten nettleser (ingen `document`/`window`).
 
 ```js
 {
 const ferdig = 1;           // egne hjelpere og ordlister er greit her inne
 ferdighet({
-  id: "m2-ganging-5",       // unik og FAST: endres den, mister barnet stjernene. m/l/s + trinn + navn, små bokstaver
-  fag: "matte",             // "matte" | "lesing" | "skriving"
+  id: "m2-ganging-5",       // unik og FAST: endres den, mister barnet stjernene. m/l/s/e + trinn + navn, små bokstaver
+  fag: "matte",             // "matte" | "lesing" | "skriving" | "engelsk"
   trinn: 3,                 // 0 førskole, 1–10, 11 = VG1, 12 = VG2, 13 = VG3
   kap: "Gangetabellen",     // kapittel. Ferdigheter med samme kapittel samles
   navn: "Femgangen", ikon: "5·", om: "Tell med fem og finn svaret.",   // ikon: emoji eller høyst 4 tegn
@@ -19,16 +20,19 @@ ferdighet({
 }
 ```
 
-Valgfrie felt på ferdigheten: `antall` (oppgaver i en økt, standard 8), `lang: true` (lange tekster eller fri skriving: holdes utenfor
+Valgfrie felt på ferdigheten: `krever: ["matte-8"]` (andre filer som må være lastet), `per` (riktige svar i hvert oppdrag, standard 10; bare
+for lange skriveoppgaver o.l.), `lang: true` (lange tekster eller fri skriving: holdes utenfor
 «Dagens reise»), `uprovd: true` (ikke med i Planetmester og plassering; bruk for `fri` og `haand`), `faa: 6` (hvis færre ulike oppgaver
 enn testen krever, er riktig), `sekunder` (tid per meteor, standard 11).
 
-## Nivåene
+## De fem vanskelighetsgradene
+Hver ferdighet har fem oppdrag, ett per nivå n: **1 Start, 2 Øve, 3 Trygg, 4 Sterk, 5 Ekspert**. Hvert oppdrag er 10 riktige svar, like mye på
+hver grad. Derfor må `oppgave(n, r)` gi MANGE ulike oppgaver på HVER grad, og gradene må kjennes forskjellige.
 Nivå 1 skal nesten alle klare rett etter forklaringen. Nivå 3 er det man skal kunne på trinnet. Nivå 5 er en skikkelig utfordring på samme
 trinn. La nivået styre tall, lengde, oppgavetype og om figuren er med. En ferdighet bør bruke 2–4 oppgavetyper, ikke bare `valg`.
 
 ## Teksten
-`T()` tolker: `**fet**`, `*kursiv*`, `{rod:farget}` (rod bla gronn oransje lilla rosa graa), linjeskift og formler `$\frac{1}{2}$`.
+`T()` tolker: `**fet**`, `*kursiv*`, `{en:engelsk tekst}` (leses med engelsk stemme), `{rod:farget}` (rod bla gronn oransje lilla rosa graa), linjeskift og formler `$\frac{1}{2}$`.
 I JavaScript-strenger må `\` dobles: `"$\\frac{1}{2}$"`, eller bruk String.raw. Formlene kan: `\frac \sqrt[n]{} ^ _ \cdot \leq \geq \neq
 \approx \pm \infty \pi` (greske bokstaver) `\int_{a}^{b} \sum \lim_{x \to 2} \vec{a} \overline{} \binom{n}{k} \text{…} \farge{rod}{…} \vek{1 \\ 2}
 \cases{a & b \\ c & d} \Rightarrow \Leftrightarrow \lor \in \cup \cap \mathbb{R} \sin \cos \tan \ln \lg \quad`. Desimaltegn er komma, gangetegn `·`.
@@ -75,12 +79,23 @@ I uttrykk som eleven skriver (`uttrykk`, `losninger`) brukes `*` eller ingenting
 ## Figurene
 Se `js/figurer.js` (hver figur har en kommentar med feltene): `F.ord F.brikker F.emoji F.tallinje F.tiramme F.tierstaver F.rutenett F.areal
 F.oppstilling F.brok F.klokke F.penger F.vekt F.soyler F.sektor F.graf F.tabell F.steg F.mangekant F.sirkel F.rom F.enhetssirkel F.valgtre F.venn`,
+`F.kode F.regneark F.chat F.ark` (HTML: programkode, regneark, samtale og tekstark),
 eller egne med `F.svg(bredde, høyde, innhold)` og `F.tx F.linje F.bue F.smil`. `F.steg(["2x+3=11", ["2x=8", "trekk fra 3"], "x=4"])` viser en
 utregning linje for linje. Animasjon: `A.inn A.ut A.vis A.flytt A.puls A.rist A.voks A.snu A.tegn A.rekke` (sekunder: d = når, v = hvor lenge).
 Farger: `rod bla gronn oransje lilla rosa gul turkis graa brun ink`. En figur i spørsmålet må aldri røpe svaret (husk alt-teksten og `navn`).
 
 ## Prøving
-`node stjernereisen/test.js matte-0-4` lager 200 oppgaver av hver ferdighet og sjekker dem. `--vis <id>` skriver ut eksempler. Testen finner
+`node stjernereisen/test.js matte-5` lager 200 oppgaver av hver ferdighet og sjekker dem. `--vis <id>` skriver ut eksempler. Testen finner
 ikke faglige feil: regn og les gjennom selv.
 
 Skal noe tegnes oppå `F.graf(o)`: `const { X, Y } = F.grafmaal(o)` gjør om fra koordinater til plass i figuren (margen til venstre varierer).
+
+## Engelsk
+Alt som er engelsk i `sp`, `hint`, `losning`, `lyd` og forklaringene, står i `{en:…}`: «Hva betyr `{en:cat}`?». Da blir det lest med engelsk
+stemme, og eleven kan trykke på det for å høre det. Merket kan ikke inneholde krøllparenteser eller andre merker. Er svarene, valgene, brikkene
+eller teksten som skal fylles ut engelske, settes `sprak: "en"` på oppgaven (og i `passasje`), så siden vet det. `lyd: "{en:The dog is big.}"`
+gir en «Hør»-knapp. Noen enheter har ingen stemme: oppgaver med `lyd` må ha `lydtekst` når de ikke kan løses uten å høre, og da vises den.
+
+## Planen for et trinn
+Se `js/plan.js` (formatet) og `plan/maal.js` (kompetansemålene fra Udir). `node stjernereisen/plan-test.js matte-5 --mal` sjekker at hvert mål
+øves i minst to ferdigheter, at det er nok ulike oppgaver på hver grad, og at ferdigheten spør på flere måter.

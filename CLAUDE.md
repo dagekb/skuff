@@ -438,20 +438,38 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - All tekst fra bruker eller lagring escapes. Nye tekster til barnet: korte, enkle ord og alltid en «les høyt»-knapp. `/spill/?fra=barn` gjør at
   Spill fører tilbake hit.
 
-## Stjernereisen (skuff.no/stjernereisen/)
-- Læringsspill i lesing, skriving og matte fra førskole til VG3 (eieren ba om det 22. desember 2026: «alt må ha forklaring, og gjerne
-  animasjoner»). 14 planeter (`TRINN` i `js/kjerne.js`: 0 førskole, 1–10, 11–13 = VG1–VG3), tre fag på hver, og ferdigheter i kapitler.
-- Innholdet ligger i `fag/*.js` som kall på `ferdighet({...})`, og lages etter `OPPSKRIFT.md` (les den først). Hver ferdighet har
-  animert forklaring (`forklar`), oppgaver på fem nivåer laget med tilfeldighet (`oppgave(n, r)`) og løsning med tallene i oppgaven.
-  Id-ene er faste: endres de, mister barnet stjernene. Kjør `node stjernereisen/test.js` etter hver endring (200 oppgaver per ferdighet).
+## Stjernereisen, læringsportalen (skuff.no/stjernereisen/)
+- Lærested fra førskole til VG3 i lesing, skriving, matte og engelsk (eieren ba om det 22. desember 2026: «man skal kunne lære alt inne her», og
+  «vi skal utvide senere»). 14 trinn (`TRINN` i `js/kjerne.js`: 0 førskole, 1–10, 11–13 = VG1–VG3). Hvert fag på hvert trinn har fem
+  vanskelighetsgrader (`GRADER` i `js/plan.js`: Start, Øve, Trygg, Sterk, Ekspert) med like mange oppgaver: hver ferdighet har ett oppdrag
+  per grad, og et oppdrag er 10 riktige svar på første forsøk.
+- Innholdet ligger i `fag/<fag>-<trinn>.js` (delt i `…b.js` når den er stor, og per kurs på VG: `matte-11-1p.js`) som kall på
+  `ferdighet({...})`, laget etter `OPPSKRIFT.md` (les den først). Planen i `plan/<fag>-<trinn>.js` bestemmer kapitler, rekkefølge, hvilke kompetansemål hver
+  ferdighet øver på, og hva som står på siden «Hva skal jeg lære?» (`laere`, `ikke` = kommer senere, `uten` = kan ikke øves her). Matte på VG
+  har én plan per kurs (`kurs: "R1"`). `plan/maal.js` er kompetansemålene fra Udir, ordrett, med kilde. Endres læreplanene, må de hentes på nytt.
+- Id-ene på ferdighetene er faste: endres de, mister barnet stjernene. Etter hver endring i `fag/` eller `plan/`: kjør
+  `node stjernereisen/test.js <fil>` (200 oppgaver per ferdighet), `node stjernereisen/plan-test.js <fag>-<trinn>` (dekker målene, nok ulike oppgaver
+  per grad) og til slutt `node stjernereisen/lag-indeks.js`. Den lager `plan/indeks.js`, som er det eneste siden laster ved start; oppgavene
+  i `fag/` hentes når de trengs (`hentFor()`). Uten ny indeks vises ikke endringene.
+- Nytt fag: legg det SIST i `FAG` og `FAGLISTE` (rekkefølgen er lagret i `S.start` for de tre første fagene; nye bruker `S.startx`), gi det en farge
+  `--fag-<id>` i begge stilfilene, og lag `fag/` og `plan/`. Resten av siden følger med av seg selv.
 - `js/kjerne.js` (tilfeldighet, `T()` for tekst og formler, uttrykk), `js/figurer.js` (`F` figurer som SVG, `A` animasjoner),
   `js/typer.js` (`TYPER`, 20 oppgavetyper med `gyldig`, `fasit`, `bygg`), `js/bildeord.js` (ordet til hvert bilde: trykk på bildet sier
-  det for de yngste, men ikke når ordet skal leses), `js/forklar.js` (forklaringsspilleren, lyd, opplesing),
-  `js/tegninger.js` (planeter, rakett, mannskap) og `js/app.js` (skjermene og fremgangen).
-- Fremgang i localStorage `skuff-stjernereisen-v1`: `p[id]` = { s stjerner, r riktige, f feil, m meteor, h «nivå,boks,sist,neste» }.
-  Repetisjon med økende mellomrom velger oppgavene i «Dagens reise». Planetmester (10 oppgaver, 8 riktige) åpner neste planet, og
-  plasseringsprøven finner startplaneten. Mynter fra `SKATT` med kilden `stjernereisen`, høyst 40 per dag for enkeltsvar.
-- På «For voksne» skriver feltene til `S.innst`, aldri til en kopi: `lesS()` lager et nytt `S` ved hver lagring.
+  det for de yngste, men ikke når ordet skal leses), `js/forklar.js` (forklaringsspilleren, lyd, opplesing med norsk og engelsk stemme),
+  `js/tegninger.js` (planeter, rakett, mannskap), `js/app.js` (tilstand, fremgang, utseende, ruten), `js/okt.js` (øktene) og `js/sider.js` (sidene).
+  Øk `?v=` i `index.html` ved endringer i `js/` og `css/`.
+- Utseendet følger trinnet ELEVEN går på (`klasse()`), ikke trinnet det øves på (eieren: «En 13-åring vil ikkje like det samme designet»): `lek` 0–4
+  (`css/stil.css`, verdensrommet), `toff` 5–7 (kontrollrom) og `ren` 8–VG3 (`css/alder.css`; voksent, uten figurer, konfetti, romvesener og synlige mynter,
+  og alt er åpent). `data-stil` settes på `<html>`, ordene som skiller stilene, står i `STILER` i `app.js` (`O("prove")`), og farger er variabler.
+  Kan velges for hånd i Innstillinger (`S.innst.stil`). Prøv alltid nye sider i alle tre, i lyst og mørkt tema.
+- Fremgang i localStorage `skuff-stjernereisen-v1`: `p[id]` = { o: {"1": 10, "2": 4} riktige per grad, r, f, m rekord i hurtigtrening, h
+  «–,boks,sist,neste» repetisjon, s stjerner fra før det ble fem grader (skrives aldri lenger, men grad 1 til s regnes som gjort) }.
+  `prover["matte-5:2"]` er bestått prøve på en grad (åpner neste grad for alt), `mestre["matte-5"]` er grad 3 (Planetmester), og `aapnet[fag]` er
+  høyeste åpnede trinn, som aldri går ned. Tall må bare øke, så `synk.js` kan flette; det som kan gå ned, lagres som tekst. `S.start` må
+  alltid være tre tall. Neste trinn åpner når 60 % av grad 1–3 er gjort, eller med prøven på grad 3.
+- Mynter fra `SKATT` med kilden `stjernereisen`: høyst 40 per dag for enkeltsvar, 5–9 per ferdig oppdrag og litt for prøvene.
+- På «For voksne»/«Innstillinger» skriver feltene til `S.innst`, aldri til en kopi: `lesS()` lager et nytt `S` ved hver lagring.
+- Engelsk står i `{en:…}` og leses med engelsk stemme (`SI()`). Alt med `lyd` må kunne løses uten stemme (`lydtekst`).
 - Tekstene kan leses høyt (`/stemme.js`). Står svaret i spørsmålet når det leses, brukes `les`. Håndskrift kommer fra Skrivebokas `HAND`
   (`haandfelt()` i `typer.js`). Fikk barnet vist bokstaven underveis, teller ikke svaret som riktig på første forsøk (`hjelp`).
 - Egne tegninger oppå en graf må bruke `F.grafmaal()`, så de treffer rutenettet. Uttrykk med `form: "faktorisert"/"enkel"/"utvidet"` må være

@@ -9,9 +9,10 @@
 const FAG = {
   lesing:   { id: "lesing",   navn: "Lesing",   farge: "#ff7a59", lys: "#ffe1d8", ikon: "📖" },
   skriving: { id: "skriving", navn: "Skriving", farge: "#1fb5a8", lys: "#d3f3ef", ikon: "✏️" },
-  matte:    { id: "matte",    navn: "Matte",    farge: "#6b5cff", lys: "#e4e0ff", ikon: "🔢" }
+  matte:    { id: "matte",    navn: "Matte",    farge: "#6b5cff", lys: "#e4e0ff", ikon: "🔢" },
+  engelsk:  { id: "engelsk",  navn: "Engelsk",  farge: "#e0408a", lys: "#ffdcec", ikon: "💬" }
 };
-const FAGLISTE = ["lesing", "skriving", "matte"];
+const FAGLISTE = ["lesing", "skriving", "matte", "engelsk"];   // nye fag legges til SIST: rekkefølgen brukes i lagret fremgang
 
 // Ett trinn på skolen er én planet. Fargene brukes til å tegne planeten, [hav, land, sky/ring].
 const TRINN = [
@@ -34,13 +35,17 @@ const TRINN = [
 const FERDIGHETER = [], FERD = {};
 /* { id, fag, trinn (0–13), kap, navn, ikon, om, forklar: [steg] eller () => [steg], oppgave(n, r), rask } */
 function ferdighet(f) {
-  if (FERD[f.id]) throw new Error("Samme id to ganger: " + f.id);
   // Er noen av svarene negative, skal ±-knappen være med i alle oppgavene, ellers røper den fortegnet
   if (f.fag === "matte" && f.trinn < 7) f.minus = /negativ|kode$/.test(f.id);
-  f.nr = FERDIGHETER.length;
+  const kjent = FERD[f.id]; if (kjent && kjent.oppgave) throw new Error("Samme id to ganger: " + f.id);
+  // På siden finnes ferdigheten alt i plan/indeks.js (navn, trinn, kapittel). Da fylles bare innholdet på.
+  if (kjent) { const { fag, trinn, kap, ...rest } = f; Object.assign(kjent, rest); return; }
+  omraadeHurtig = {}; f.nr = FERDIGHETER.length;
   FERDIGHETER.push(f); FERD[f.id] = f;
 }
-const omraade = (fag, trinn) => FERDIGHETER.filter(f => f.fag === fag && f.trinn === trinn);
+// Ferdighetene i et fag på et trinn. På videregående kan man velge kurs (1P, 1T, R1 …), se kursFor() i app.js.
+let kursFor = () => "", omraadeHurtig = {};
+const omraade = (fag, trinn) => { const k = kursFor(fag, trinn), n = fag + trinn + k; return omraadeHurtig[n] || (omraadeHurtig[n] = FERDIGHETER.filter(f => f.fag === fag && f.trinn === trinn && (!k || !f.kurs || f.kurs.split(" ").includes(k)))); };
 function kapitler(fag, trinn) {
   const ut = [];
   omraade(fag, trinn).forEach(f => { let k = ut.find(x => x.navn === f.kap); if (!k) ut.push(k = { navn: f.kap, l: [] }); k.l.push(f); });
@@ -114,7 +119,8 @@ function T(s) {
   if (s === undefined || s === null) return "";
   const formler = [], t = String(s).replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
   return holdSammen(escT(t)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
-    .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`).replace(/\n/g, "<br>")
+    .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`)
+    .replace(/\{en:([^{}]*)\}/g, '<span lang="en" class="en">$1</span>').replace(/\n/g, "<br>")
     .replace(/([(«]?)\uE000(\d+)\uE001([.,:;!?)»]*)/g, (_, foran, i, tegn) => { const l = formler[i], n = l.length - 1; return l.map((x, k) => { const a = k ? "" : foran, b = k === n ? tegn : ""; return a || b ? `<span class="fm">${a}${x}${b}</span>` : x; }).join("<wbr>"); });
 }
 // Lange formler deles foran =, ⇒ og +/− på ytterste nivå, så linjen kan brytes på en smal skjerm.
@@ -149,6 +155,9 @@ function tale(s) {
     .replace(/(^|[^\d/,.])(\d{1,3})\/(\d{1,4})(?![\d/])/g, (m, f, t, n) => f + (brokTale(t, n) || t + " delt på " + n)).replace(/[↑↓←→]/g, p => retning ? { "↑": " opp, ", "↓": " ned, ", "←": " til venstre, ", "→": " til høyre, " }[p] : " … ").replace(/(\d)\s*·\s*(\d)/g, "$1 ganger $2").replace(/(\d)\s*\+\s*(\d)/g, "$1 pluss $2")
     .replace(/(\d)\s:\s(\d)/g, "$1 delt på $2").replace(/=/g, " er lik ").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").replace(/\s+/g, " ").trim();
 }
+
+// Deler teksten i norske og engelske biter, så hver bit kan leses med riktig stemme: «{en:cat} betyr katt» -> [{t: "cat", en: true}, {t: "betyr katt"}]
+const taleDeler = (s, en = false) => String(s == null ? "" : s).split(/(\{en:[^{}]*\})/).map(b => /^\{en:/.test(b) ? { t: b.slice(4, -1).replace(/\*+|_{2,}/g, " ").trim(), en: true } : { t: en ? b.replace(/\{[a-z]+:([^{}]*)\}/g, "$1").replace(/\*+/g, "").replace(/_{2,}/g, " blank ").trim() : tale(b), en }).filter(x => /[A-Za-zÆØÅæøå0-9]/.test(x.t));
 
 /* ---------- Formler: MT("\\frac{x^2}{3}") -> MathML ----------
    En liten del av TeX: \frac \sqrt[n]{} ^ _ \cdot \times \pm \leq \geq \neq \approx \infty greske bokstaver \int \sum \lim \to
@@ -341,4 +350,4 @@ function uttrykkTex(t, inni) {
   return uttrykkTex(t.a) + t.o + (t.o === "-" && (t.b.o === "+" || t.b.o === "-") || t.b.o === "neg" ? P(t.b) : uttrykkTex(t.b));
 }
 
-if (typeof window === "undefined") Object.assign(globalThis, { FAG, FAGLISTE, TRINN, FERDIGHETER, FERD, ferdighet, omraade, kapitler, tilfeldig, tall, lesTall, sfd, mfm, forkort, TALLORD, tallord, escT, FARGER, T, tale, MT, texTre, taleFormel, lesUttrykk, regn, variabler, likeUttrykk, uttrykkTex });
+if (typeof window === "undefined") Object.assign(globalThis, { FAG, FAGLISTE, TRINN, FERDIGHETER, FERD, ferdighet, omraade, kapitler, tilfeldig, tall, lesTall, sfd, mfm, forkort, TALLORD, tallord, escT, FARGER, T, tale, taleDeler, MT, texTre, taleFormel, lesUttrykk, regn, variabler, likeUttrykk, uttrykkTex });
