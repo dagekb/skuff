@@ -58,11 +58,11 @@ Felles felt: `sp` (spørsmålet, må være med), `fig` (figur over svaret), `lyd
 | `tekst` | `svar`: ord/setning eller liste med godtatte. `noye: true` når store bokstaver og tegn teller. `start`: feil tekst som skal rettes. `tegn: ["é"]` ekstra taster |
 | `haand` | `ord` (1–9 bokstaver/sifre, skrives med finger eller Apple Pencil). `spor: true` følger strekene |
 | `bygg` | `svar: [biter i rekkefølge]`, `ekstra: []`, `skille: " "` for ord til setning (standard ""), `ogsaa: ["annen riktig rekkefølge"]` |
-| `rekke` | `svar: [3–8 i riktig rekkefølge]`, `liggende: true` |
+| `rekke` | `svar: [3–8 i riktig rekkefølge]`, `liggende: true`, `mono: true` for kodelinjer |
 | `par` | `par: [[venstre, høyre], …]` 2–6 par |
 | `sorter` | `kurver: [2–4 navn]`, `ting: [[tekst, kurvnummer], …]` 3–10 |
 | `fyll` | `tekst: "Jeg [har|hadde|ha] en [hund]."` Første er riktig, resten er feil. Bare ett alternativ: eleven skriver selv |
-| `merk` | `tekst: "Den [store] hunden løp [fort]."` (trykk på ordene i klammer), eller `biter: [setninger]` + `svar: [nummer fra 0]` |
+| `merk` | `tekst: "Den [store] hunden løp [fort]."` (trykk på ordene i klammer), eller `biter: [setninger]` + `svar: [nummer fra 0]`, `mono: true` for kodelinjer |
 | `tallinje` | `fra`, `til`, `steg` (streker), `vis` (hvilke som får tall), `snapp` (hvor nøyaktig), `svar`, `tol` |
 | `plott` | `x: [fra, til]`, `y: [fra, til]`, `svar: [[x, y], …]` eller `paa: x => 2 * x + 1` med `antall`. `linje: true`, `graf: {f: […]}` |
 | `uttrykk` | `svar: "2x+3"` (alt som er matematisk likt, godtas), `vars: "x"`, `form: "faktorisert"/"utvidet"/"enkel"`, `foran: "$f'(x)=$"`, `konstant: true` (+ C) |
@@ -81,7 +81,7 @@ Se `js/figurer.js` (hver figur har en kommentar med feltene): `F.ord F.brikker F
 F.oppstilling F.brok F.klokke F.penger F.vekt F.soyler F.sektor F.graf F.tabell F.steg F.mangekant F.sirkel F.rom F.enhetssirkel F.valgtre F.venn`,
 `F.kode F.regneark F.chat F.ark` (HTML: programkode, regneark, samtale og tekstark),
 eller egne med `F.svg(bredde, høyde, innhold)` og `F.tx F.linje F.bue F.smil`. `F.steg(["2x+3=11", ["2x=8", "trekk fra 3"], "x=4"])` viser en
-utregning linje for linje. Animasjon: `A.inn A.ut A.vis A.flytt A.puls A.rist A.voks A.snu A.tegn A.rekke` (sekunder: d = når, v = hvor lenge).
+utregning linje for linje. Linjene i `F.steg` er formler: vanlig tekst må stå i `\\text{…}`, eller som den lille forklaringen ved siden av. Animasjon: `A.inn A.ut A.vis A.flytt A.puls A.rist A.voks A.snu A.tegn A.rekke` (sekunder: d = når, v = hvor lenge).
 Farger: `rod bla gronn oransje lilla rosa gul turkis graa brun ink`. En figur i spørsmålet må aldri røpe svaret (husk alt-teksten og `navn`).
 
 ## Prøving

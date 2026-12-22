@@ -183,11 +183,11 @@ ferd({
 12K Sort by word class. | Noun: movement ; kindness ; equality | Adjective: harmful ; famous ; reliable || "-ment", "-ness" and "-ity" make nouns. "-ful", "-ous" and "-able" make adjectives.
 23K Sort by word class. | Verb: widen ; simplify ; criticise | Noun: width ; simplicity ; criticism || "-en", "-ify" and "-ise" make verbs.
 3m Find the word that has the wrong form. | The [importancy] of clean water cannot be overestimated. || The noun is "importance". Not every word can take every ending.
-4m Find the word that has the wrong form. | Her [argumentation's] main weakness is that it ignores history, although the [describement] of the war is excellent. || "Describement" does not exist. The noun is "description".
+4m Find the word that has the wrong form. | Her argument's main weakness is that it ignores history, although the [describement] of the war is excellent. || "Describement" does not exist. The noun is "description".
 4W Turn the verb into a noun: begin with "The". | The company decided to close the factory. It shocked the town. | The company's decision to close the factory shocked the town. / The decision to close the factory shocked the town. || "Decide" becomes "decision", and two sentences become one. >> The decision to …
 5? Which version is best in an essay that should be easy to read? | We compared the two novels and found three differences. | A comparison of the two novels was made, resulting in the finding of three differences. | The making of a comparison between the novels led to findings of differences. | Comparison was undertaken with regard to the novels and differences. || Nominalisation is useful only when it makes the text shorter or connects ideas.
 5F Which sentences use nominalisation in a good way? | The invention of the printing press changed Europe. ; This refusal had consequences for the whole region. | The doing of homework is something that is done by many. ; There was a happening of an accident on the road. || In the good ones, the noun sums up an event that the sentence then says something about.
-`.replace("[argumentation's] main", "argument's main"), 2);
+`, 2);
 /* ---------- Nyanser ---------- */
 const LADN = R(`
 slim | thin | skinny | body shape
@@ -449,10 +449,9 @@ ferd({
 4W Rewrite the sentence so that it begins with "Only then". | He understood only then what had happened. | Only then did he understand what had happened. || "Did he understand": auxiliary, subject, main verb.
 4W Rewrite the sentence so that it begins with "It was". | The ending disappointed the critics. | It was the ending that disappointed the critics. / It was the ending which disappointed the critics. || Now the ending is in the spotlight.
 5W Rewrite the sentence so that it begins with "What". | The lack of evidence worries the judge. | What worries the judge is the lack of evidence. || The most important part has been moved to the end, where it gets the most weight.
-5W Rewrite the sentence so that it begins with "Not until". | We heard the whole story in court, and not before. | Not until we were in court did we hear the whole story. / Not until court did we hear the whole story. / Not until we came to court did we hear the whole story. || The inversion comes in the main clause: "did we hear". For example: "Not until we were in court did we hear the whole story."
 45? Which sentence begins correctly? | Yesterday the committee published its report. | Yesterday published the committee its report. | Yesterday did the committee publish its report. | Yesterday has the committee published its report. || Ordinary time phrases do not cause inversion in English.
 45? Which version is most likely to be remembered by an audience? | We asked for work, and they gave us words. | We wanted to have jobs, but we were only given a lot of talk by them. | There was a wish for jobs on our part, and the result was talk. | Jobs were asked for, and what was received was a large amount of words. || Two short, parallel halves, and the strongest contrast at the end: work – words.
-`.replace(/^5W Rewrite the sentence so that it begins with "Not until".*$/m, ""), 4);
+`, 4);
 /* ---------- Tegnsetting ---------- */
 const TEGNS = feilbank(`
 There was only one problem[:|;|,] the missing key. | kolon
@@ -619,8 +618,8 @@ ferd({
 45W Make the sentence active. Begin with "The council". | The old theatre was sold by the council. | The council sold the old theatre. || The active version is shorter, and we see who is responsible.
 45W Remove the unnecessary words: replace "in order to" with one word. | They moved in order to find work. | They moved to find work. || "To" is enough.
 5? A politician says, "Mistakes were made." What does the passive do here? | It admits the mistakes without saying who made them. | It explains in detail how the mistakes were made. | It places the blame clearly on the politician. | It says that there were in fact no mistakes. || It is a famous way of apologising without taking responsibility.
-5K Formal or informal? | Formal: obtain ; assist ; consequently ; purchase | Informal: get ; help out ; so ; buy || Latin and French words are often more formal than the Germanic ones. "Help" and "buy" also work in formal texts, but they are more neutral.
-`.replace("Formal: obtain ; assist ; consequently ; purchase | Informal: get ; help out ; so ; buy || Latin and French words are often more formal than the Germanic ones. \"Help\" and \"buy\" also work in formal texts, but they are more neutral.", "Formal: obtain ; assist ; consequently ; insufficient | Informal: get hold of ; give a hand ; no way ; loads of || Many formal words come from Latin and French. Informal English often uses short words in fixed phrases."), 3);
+5K Formal or informal? | Formal: obtain ; assist ; consequently ; insufficient | Informal: get hold of ; give a hand ; no way ; loads of || Many formal words come from Latin and French. Informal English often uses short words in fixed phrases.
+`, 3);
 /* ============================================================ READING ============================================================ */
 const FORT = eksbank({ "first-person narrator": "a character in the story tells it: I or we", "third-person limited": "he, she or they, but we only know the thoughts of one person", "omniscient narrator": "the narrator stands outside and knows what everybody thinks", "stream of consciousness": "we follow thoughts as they come, without order or full sentences", "second-person narrator": "the story is told to a you" }, `
 I never told my brother that I had read his letters. | first-person narrator | "I" takes part in the story
@@ -978,4 +977,224 @@ Each singing what belongs to him or her and to none else
 :F Which features are typical of Whitman's style here? | lists ; repeated sentence patterns ; everyday subjects | a strict rhyme scheme ; very short lines || "The … singing … as he …" is repeated like a chorus.
 `)
 }, [[FORM.defOrd, "123"], [FORM.ordDef, "234"], [FORM.hull, "123"], [FORM.par, "345"], [FORM.skriv, "45"]]);
+/* ---------- Fagtekster ---------- */
+const DELAR = eksbank({ aim: "what the study wants to find out", method: "how it was done", result: "what they found", discussion: "what the results may mean, and their limits" }, `
+The purpose of this study was to find out whether music affects concentration. | aim | "the purpose"
+Sixty students solved the same task, half of them in silence. | method | how the study was carried out
+Those who worked in silence made 20 per cent fewer mistakes. | result | a finding, without interpretation
+The effect may be weaker for people who are used to working with music. | discussion | "may": the writers interpret and limit
+We wanted to know why bees avoid certain fields. | aim | the question behind the study
+The temperature was measured every hour for thirty days. | method | the procedure
+No difference was found between the two groups. | result | also no difference is a result
+Since only one school took part, the findings cannot be generalised. | discussion | a limitation
+This article examines how advertising influences children's choice of food. | aim | "examines"
+Participants filled in a questionnaire before and after the course. | method | how the data were collected
+On average, reaction time increased by 0.3 seconds. | result | a figure
+Further research with a larger sample is needed. | discussion | typical of the last paragraph
+`, { hva: "part of a research article", spm: "Which part of a research article does this come from?", finn: "Which sentence belongs to this part: #?", sort: "Sort the sentences.", hint: "Is it a question, a procedure, a finding or an interpretation?" });
+ferd({
+  id: "e12-fagtekst", kap: "Reading", navn: "Texts from other subjects", ikon: "Fig.", om: "Les om medisin, økonomi, psykologi og statistikk på engelsk.", lang: true, andel: .25, rask: DELAR.rask,
+  hint: "Find the main claim in the first or last paragraph, and the evidence in between.",
+  forklar: () => [
+    { t: "Fagtekster leses ikke fra første til siste ord. Les **tittel, innledning og avslutning** først. Da vet du hva du skal se etter.", f: bokser([["1 Skim", "Tittel, sammendrag, overskrifter, figurer", "bla"], ["2 Spør", "Hva vil jeg vite?", "gronn"], ["3 Les nøye", "Bare delene som svarer på spørsmålet", "lilla"]]) },
+    { t: "Forskningsartikler har nesten alltid samme oppbygging.", f: tab([["Del", "Spørsmål"], ["<Introduction>", "Hva vil de finne ut?"], ["<Method>", "Hvordan gjorde de det?"], ["<Results>", "Hva fant de?"], ["<Discussion>", "Hva betyr det?"]]) },
+    { t: "Pass på forskjellen mellom **sammenheng** (<correlation>) og **årsak** (<causation>). At to ting følges ad, beviser ikke at den ene skaper den andre.", f: linjer([[["ice cream", "bla", "øker om sommeren"], "↔", ["drowning", "rod", "øker om sommeren"]], ["←", ["summer", "oransje", "den egentlige årsaken"], "→"]]) },
+    { t: "Møter du et ukjent ord, se om teksten **forklarer det selv**: etter komma, i parentes eller med <that is>.", f: ark("Bacteria can become **resistant**, that is, able to survive the medicine.") }
+  ],
+  tekster: tekster(`
+# History of medicine: The Pump on Broad Street
+In late August 1854, people in Soho in London began to die of cholera. Within ten days about five hundred were dead.
+
+Most doctors believed that the disease was spread by *miasma*, that is, bad air. John Snow, a physician, suspected the water. He went from door to door and marked the deaths on a map. The deaths clustered around one public water pump in Broad Street.
+
+Even the exceptions supported his idea. Workers at a nearby brewery were hardly affected; they drank beer. A woman who lived far away had died; she had the water sent to her because she liked the taste.
+
+Snow persuaded the local authorities to remove the handle of the pump. By then the outbreak was already slowing down, so we cannot say for certain that this stopped it. But his way of thinking changed medicine. He is often called one of the fathers of epidemiology, the study of how diseases spread.
+:? What did most doctors believe at the time? | Cholera came from bad air. | Cholera came from the water. | Cholera came from beer. | Cholera came from a map. || They called the bad air "miasma".
+:? Why are the brewery workers important to Snow's argument? | They did not drink from the pump, and few of them fell ill. | They were the first people in the area who died of cholera. | They told him where he could find the best map of London. | They believed that the bad air came from the brewery. || Exceptions that fit the theory make it stronger.
+:? What caution does the text express? | Removing the handle may not have ended the outbreak. | The map of the deaths may have been wrong. | The disease may not have been cholera after all. | The woman may have died of something else. || The outbreak "was already slowing down".
+:? What is "epidemiology"? | the study of how diseases spread | the study of water in large cities | the study of old maps and streets | the study of bad air || The text explains the term after the comma.
+:? What was new about Snow's method? | He looked for a pattern in where people had died. | He tested a new medicine on people who were ill. | He asked other doctors to vote on the cause. | He built a new pump in another street. || Today we would call it data visualisation.
+# Economics: The Price of a Free Evening
+Economists have an expression that annoys other people: "There is no such thing as a free lunch." They mean that every choice has a cost, even when no money changes hands.
+
+Suppose you spend a Saturday evening playing a game that costs nothing. What did it cost you? The answer is whatever you would otherwise have done: the shift at the café, the film with a friend, eight hours of sleep. Economists call this the *opportunity cost*: the value of the best alternative that you gave up.
+
+The idea explains things that otherwise seem strange. Why do many people stay at school when unemployment is high? Because the opportunity cost of studying is lower: there are few jobs to give up. Why do busy lawyers pay others to paint their houses, even if they are good painters? Because an hour with a brush costs them an hour of legal work.
+:? What is opportunity cost? | the value of the best alternative you give up | the price of a ticket to a special event | the money you save by staying at home | the cost of trying to find a better job || Only the best alternative counts, not all of them.
+:? What does "There is no such thing as a free lunch" mean? | Everything has a cost, even if you pay nothing. | Restaurants should not give away free food. | You should always bring your own lunch. | Economists are often invited to lunch. || The cost can be time, or something else you could have done.
+:? Why do more people study when unemployment is high? | They give up less by studying. | Schools become cheaper. | They have more money. | Employers demand it. || If there are no jobs anyway, the alternative is worth less.
+:? What does the example of the lawyer show? | It can pay to buy services you could do yourself. | Lawyers are usually bad at painting houses. | Painting a house is more valuable than legal work. | Lawyers ought to work fewer hours a week. || An hour of legal work is worth more than the painter costs.
+:? Which of these is an example of opportunity cost? | the concert you missed because you worked | the ticket you bought for the concert | the money you earned at work | the bus that took you to work || It is what you gave up, not what you paid.
+# Statistics: The Missing Planes
+During the Second World War the American military wanted to protect its bombers with more armour. Armour is heavy, so it could not cover everything. The officers studied the planes that came back and counted the bullet holes. There were many in the wings and the body, but few in the engines. The conclusion seemed obvious: put the armour where the holes are.
+
+The statistician Abraham Wald saw it differently. The officers had only looked at the planes that *returned*. A plane with holes in the wings could evidently still fly. The planes that were hit in the engine were missing from the data, because they had been lost. The armour, Wald argued, should go where the holes were not.
+
+The mistake is called *survivorship bias*. We make it all the time. We hear about the famous founders who left university without a degree, but never about the thousands who did the same and failed.
+:? What did the officers want to do at first? | put armour where they saw the most holes | put armour only around the engines | build planes without any armour at all | stop sending bombers to Europe || It seemed logical, but it was wrong.
+:? Why were there few holes in the engines of the planes they studied? | Planes that were hit there did not come back. | The enemy never aimed at the engines. | The engines were already well protected. | The officers had forgotten to count them. || The most important data were missing.
+:? What is survivorship bias? | drawing conclusions only from those who made it | believing that everybody has the same chance | being afraid of data that you do not understand | counting the same thing twice by mistake || We forget those who are not there to be counted.
+:? How does the example of the founders fit the pattern? | We only see the few who succeeded. | They had also been pilots in the war. | They protected their companies well. | We know exactly how many failed. || The failures do not become famous, so they are missing from our "data".
+:? "This building is from 1700. They built better in those days." What would Wald say? | We only see the old buildings that have survived. | It must have been built by a statistician. | Old buildings have fewer holes than new ones. | It proves that modern houses are badly built. || The bad houses from 1700 fell down long ago.
+# Biology: An Arms Race We May Lose
+When Alexander Fleming received the Nobel Prize in 1945 for the discovery of penicillin, he used his lecture to give a warning. If people took too little of the medicine, he said, the bacteria would learn to resist it.
+
+"Learn" is not quite the right word, since bacteria do not think. What happens is natural selection. In any large population of bacteria a few may, by chance, have a mutation that helps them to survive the drug. When the medicine kills the others, the survivors have more space and food, and they multiply. Every time we use an antibiotic, we give the resistant ones an advantage.
+
+This is why doctors do not give antibiotics for a cold. Colds are caused by viruses, and antibiotics have no effect on them. The pill does not help the patient, but it does help the resistant bacteria.
+:? What did Fleming warn about in 1945? | that bacteria could become resistant | that penicillin was poisonous | that the medicine would be too expensive | that viruses were more dangerous || He saw the problem at the very beginning.
+:? Why does the writer comment on the word "learn"? | It suggests that bacteria can think. | It is too difficult for the readers. | Fleming never used the word. | It is an American expression. || The change takes place through natural selection, not learning.
+:? How does resistance spread, according to the text? | The survivors multiply when the others die. | The bacteria copy each other's behaviour. | The medicine changes into a poison. | The patient's body becomes weaker. || Those with a lucky mutation get more room and food.
+:? Why do antibiotics not work against colds? | Colds are caused by viruses. | Colds last for too short a time. | Colds are caused by resistant bacteria. | Colds are not a real illness. || Antibiotics attack bacteria, not viruses.
+:? What does the title "An Arms Race We May Lose" compare medicine to? | a competition between two military powers | a race between athletes at the Olympics | a fight between a doctor and a patient | a game where nobody knows the rules || We make new weapons, and the bacteria "answer" with new defences.
+:M Which sentence explains the mechanism behind resistance? | This is why doctors do not give antibiotics for a cold. / When the medicine kills the others, the survivors have more space and food, and they multiply. / He used his lecture to give a warning. | 1 || It explains how, not only that.
+# Psychology: The Shape of Forgetting
+In the 1880s the German psychologist Hermann Ebbinghaus carried out an experiment with only one participant: himself. He learned long lists of meaningless syllables, such as *zof* and *wub*, and tested how much he remembered after different periods of time.
+
+The result is known as the forgetting curve. Most of what we forget disappears quickly, within the first hours and days. What is left after that fades more slowly.
+
+He also found something more encouraging. Each time he went back to a list, it took less time to learn it again, and the curve became flatter. Several short sessions spread over days were better than one long session. Psychologists now call this the *spacing effect*, and it has been confirmed in hundreds of studies. Even so, most students still prefer to study everything the night before.
+:? What was unusual about Ebbinghaus' experiment? | He tested only himself. | He tested only children. | He did not write anything down. | He used only real words. || A sample of one would normally be a weakness, but later studies have confirmed the findings.
+:? What does the forgetting curve show? | We forget most in the beginning, then more slowly. | We forget nothing until several weeks have passed. | We forget at the same speed all the time. | We forget more slowly the less we have slept. || The curve falls steeply first and then levels out.
+:? What is the spacing effect? | Short sessions over time work better than one long one. | Students who sit far apart learn more than others. | Large spaces between words make them easier to read. | Long sessions the night before give the best results. || It is one of the best documented findings in the psychology of learning.
+:? Why did he use meaningless syllables? | so that earlier knowledge would not help him | because he did not know enough real words | because they were easier to pronounce | so that nobody else could copy the study || If the words meant something, some would be easier to remember than others.
+:? What is the tone of the last sentence? | gently ironic | deeply worried | angry | formal and neutral || We know what works, and we do the opposite.
+# Geography: Why Cities Are Hotter
+On a warm summer night the centre of a large city can be several degrees warmer than the countryside around it. Geographers call this the *urban heat island*.
+
+There are several causes. Dark surfaces such as asphalt absorb sunlight during the day and give off heat at night. Tall buildings trap warm air between them. Cars, factories and air conditioners add heat of their own. And there are fewer trees. Trees do not only give shade; they also release water vapour, which cools the air.
+
+The heat is not evenly distributed. Studies of American cities have shown that poorer neighbourhoods often have fewer trees and higher temperatures than richer ones in the same city. A map of heat is often also a map of income. That makes the question of where to plant trees a question of justice as well.
+:? What is an urban heat island? | a city that is warmer than its surroundings | an island with a warm climate and few people | a park in the middle of a large town | a map that shows the temperature || The difference is often greatest at night.
+:? Why does asphalt make cities warmer? | It stores heat and releases it later. | It blocks the wind from the sea. | It produces water vapour at night. | It reflects all the sunlight. || Dark surfaces absorb more of the sunlight than light ones.
+:F In what ways do trees cool the city? | They give shade. ; They release water vapour. | They trap warm air. ; They absorb the noise. || The water vapour takes heat from the air, just as sweat cools your skin.
+:? "A map of heat is often also a map of income." What does this mean? | Poorer areas tend to be warmer. | Rich people move to warm countries. | Maps are expensive to produce. | Warm areas earn more money. || Fewer trees and more asphalt are often found where people have the least money.
+:? How does the text move? | from a natural phenomenon to a political question | from a personal story to a scientific law | from the present to the distant past | from a solution to a description of the problem || It ends with justice: Who gets the shade?
+# Law: Innocent Until Proven Guilty
+In most democratic countries a person accused of a crime is presumed innocent. The accused does not have to prove anything. The burden of proof lies with the prosecution, that is, the side that brings the case on behalf of the state.
+
+In English-speaking countries the standard in criminal cases is high: guilt must be proved "beyond reasonable doubt". It is not enough that the accused is *probably* guilty. In civil cases, for example between two neighbours, the standard is lower. There it is enough that one version is more likely than the other.
+
+The consequence is uncomfortable: some guilty people go free. The English judge William Blackstone defended this in the 1760s. It is better, he wrote, that ten guilty persons escape than that one innocent suffer.
+:? Who has the burden of proof in a criminal case? | the prosecution | the accused | the witness | the jury || The state must prove that the accused is guilty.
+:? When is it enough that something is more likely than not? | in civil cases | in criminal cases | in all cases | in no cases || Two neighbours who disagree about a fence, for instance.
+:? What does "beyond reasonable doubt" demand? | very strong evidence | one good witness | a confession from the accused | that nobody asks any questions || "Probably guilty" is not enough.
+:? What was Blackstone's point? | Punishing the innocent is worse than letting the guilty go. | Ten witnesses are always better than one in a court. | Guilty people will sooner or later be punished anyway. | Judges ought to be stricter with those who are accused. || Every system makes mistakes. The question is which mistakes we prefer.
+:? What is the function of "that is" in the first paragraph? | It introduces an explanation of a term. | It introduces an objection. | It introduces a quotation. | It introduces a conclusion. || "The prosecution, that is, the side that brings the case …"
+# Media studies: The Invisible Editor
+In a newspaper an editor decides what goes on the front page. In a social media feed the decision is made by an algorithm, a set of rules that a computer follows.
+
+The algorithm does not ask what is true or important. In many cases it asks what is likely to keep you there. It registers what you stop at, what you like and what you share, and then it gives you more of it.
+
+Researchers disagree about the consequences. Some have warned of *filter bubbles*, in which people never meet views other than their own. Others have found that most people do meet opposing views online, but that these are often shown in their angriest form. In both cases there is a problem: the picture we get of the people we disagree with is not one they would recognise.
+:? What does the algorithm in the text try to do? | keep users on the platform | find the most truthful news | write articles for newspapers | protect users from angry people || It "asks what is likely to keep you there".
+:? What is a filter bubble? | a situation where you only meet your own views | a program that removes viruses from a computer | a group of researchers who disagree | a front page that is designed by an editor || The term was popularised in 2011 by the activist Eli Pariser.
+:? What do the two groups of researchers disagree about? | whether people meet opposing views online | whether algorithms actually exist | whether newspapers have editors | whether social media should be free || One group fears bubbles. The other finds that we do meet the others, but often at their worst.
+:? What do both views have in common? | We get a distorted picture of our opponents. | We should stop using social media altogether. | Newspapers are better than social media. | People have become angrier than before. || "The picture … is not one they would recognise."
+:? Why is the title "The Invisible Editor" fitting? | Someone chooses for us, but we do not notice it. | Newspaper editors have become harder to find. | The algorithm was invented by an editor. | The editor of the text is anonymous. || The algorithm does the job of an editor without being seen.
+`)
+}, [[DELAR.hvilken, "123"], [DELAR.sorter, "2345"], [DELAR.alle, "45"], [DELAR.par, "234"], [DELAR.finn, "12"]], `
+12P Match the signal with what follows. | for instance = an example ; that is = an explanation ; however = an objection ; consequently = a result || These small words are the road signs of academic texts.
+34? You need one fact from a 30-page report. What do you do? | use the table of contents and the search function | read every page carefully from the beginning | read only the last page and hope for the best | ask someone else to read the whole report || Scanning: you search for one particular thing.
+45R Put the parts of a scientific article in the usual order. | Abstract / Introduction / Method / Results / Discussion / References || The abstract is a short summary that comes first.
+5? A study finds that people who own books live longer. Which conclusion is justified? | There is a link, but we do not know the cause. | Buying books will make you live longer. | People who live long become interested in books. | The study must have been done incorrectly. || Perhaps education or income explains both.
+`, 2);
+/* ---------- Retorikk ---------- */
+const VIRK = eksbank({ anaphora: "the same words at the beginning of several sentences", tricolon: "three parallel parts in a row", antithesis: "opposites placed in the same structure", "rhetorical question": "a question that does not expect an answer", "direct address": "the speaker talks straight to the audience: you, friends, my fellow citizens", metaphor: "one thing is described as another", understatement: "saying less than you mean" }, `
+We will not wait. We will not whisper. We will not go home. | anaphora | "We will not" begins every sentence
+We need courage, patience and hope. | tricolon | three nouns in a row
+They promised us bridges and gave us walls. | antithesis | promised – gave, bridges – walls
+How many more winters must we wait? | rhetorical question | nobody expects a number
+You, in the back row, will be running this country one day. | direct address | the speaker points someone out
+Our schools are the engine room of democracy. | metaphor | schools are called an engine room
+Losing the house, the job and the car in one week was not ideal. | understatement | "not ideal" is far too weak
+It was here we met. It was here we fought. It was here we forgave. | anaphora | "It was here we" three times
+A government of excuses, a budget of holes, a plan of smoke. | tricolon | three parallel phrases
+Not a gift from the few, but a right for the many. | antithesis | gift – right, few – many
+Is that the kind of town we want to be? | rhetorical question | the answer is meant to be no
+Friends, look at the person sitting next to you. | direct address | the audience is spoken to directly
+Doubt is the rust that eats the machine from inside. | metaphor | doubt is called rust
+The Titanic had a small problem with ice. | understatement | the ship sank
+Some call it silence. Some call it peace. Some call it giving up. | anaphora | "Some call it" three times
+You have been told to be realistic. You have been told to be quiet. | direct address | "you" speaks to the audience
+`, { hva: "rhetorical device", sort: "Sort the examples by device.", hint: "Look for repetition, opposites, threes and questions." });
+ferd({
+  id: "e12-retorikk", kap: "Reading", navn: "Speeches and rhetoric", ikon: "×3", om: "Hvordan taler virker: gjentakelse, tretall, kontrast og tillit.", lang: true, andel: .5, rask: VIRK.rask,
+  hint: "Read it aloud. Where does your voice rise?",
+  forklar: () => [
+    { t: "En tale skal **høres**, ikke leses. Lytteren kan ikke bla tilbake. Derfor bruker gode talere gjentakelser, korte setninger og tydelige bilder.", f: linjer([[["We will not wait.", "bla"]], [["We will not whisper.", "bla"]], [["We will not go home.", "rod", "det sterkeste sist"]]]) },
+    { t: "**Tretallsregelen** (<tricolon>): Tre ledd føles helt. To er for lite, fire er en liste.", f: bokser([["Trapp", "Sett det sterkeste leddet til slutt: <for our town, for our children, for our future>", "bla"]]) },
+    { t: "**Antitese** stiller motsetninger opp i samme form. Da blir forskjellen lett å høre.", f: spalter([["<promised us>", "gronn", ["<bridges>"]], ["<gave us>", "rod", ["<walls>"]]]) },
+    { t: "Når du analyserer en tale, spør du alltid etter **situasjonen**: Hvem taler til hvem, når, og hva vil taleren oppnå? Det kalles <the rhetorical situation>.", f: tab([["Spørsmål", "Eksempel"], ["<speaker>", "elevrådsleder"], ["<audience>", "bekymrede foreldre"], ["<purpose>", "få støtte til et forslag"], ["<occasion>", "etter en ulykke ved skolen"]]) },
+    { t: "Vanlig feil: å lage en liste over virkemidler. Navnet på virkemiddelet er bare begynnelsen. Forklar **hva det gjør** med tilhørerne.", f: feilrett([["The speaker uses anaphora.", "By repeating \"We will not\", the speaker turns a tired crowd into one voice."]]) }
+  ],
+  tekster: tekster(`
+# Speech to the parents, spring meeting
+Good evening. My name is Priya, and I am head of the student council. I am also the girl who was standing at the crossing on the third of March.
+
+You have read about it. A boy, a car, a broken leg. "It could have been worse," the paper said. It could. Next time it will be.
+
+I am not here to blame the driver. I am not here to blame the council. I am here because four hundred of us cross that road twice a day, and because we have asked for a light three times. The first time we were told that it was being considered. The second time we were told that it was expensive. The third time we were not told anything.
+
+A traffic light costs money. I know that. But look at the person sitting next to you, and tell me what their child is worth.
+
+We do not need your sympathy. We need your signature. The list is by the door.
+:? What does Priya want the parents to do? | sign a petition for a traffic light | drive their children to school | pay for a new light themselves | forgive the driver of the car || "We need your signature. The list is by the door."
+:? How does she build ethos in the first paragraph? | She has a role, and she was there herself. | She is older and wiser than the audience. | She refers to several research reports. | She apologises for being so nervous. || Head of the student council and an eyewitness.
+:? "It could have been worse. … It could. Next time it will be." What is the effect? | She turns a comforting phrase into a warning. | She agrees with the newspaper completely. | She makes the audience laugh at the driver. | She shows that she cannot predict the future. || Three short sentences, and the comfort has gone.
+:? How does she describe the council's three answers? | from politeness to silence | from anger to understanding | from a no to a clear yes | from a letter to a visit || "Being considered", "expensive" and then nothing at all.
+:? Which device is "We do not need your sympathy. We need your signature"? | antithesis | understatement | rhetorical question | simile || Sympathy against signature: feelings against action. The s-sounds also help us to remember it.
+:F Which appeals does she use? | ethos ; pathos ; logos | none of them || Her role and experience (ethos), "what their child is worth" (pathos), and four hundred students twice a day (logos).
+# Farewell to the ferry
+Friends. Neighbours. Those of you who are only here for the sausages.
+
+For sixty-one years the ferry has crossed this fjord. It has carried cows and coffins, brides and bicycles. It carried me when I was three days old, and I am told that I complained all the way.
+
+Tomorrow the bridge opens. The bridge is faster. The bridge is cheaper. The bridge does not stop for fog, and it does not stop for coffee. I voted for the bridge.
+
+But nobody has ever fallen in love on a bridge at ninety kilometres an hour.
+
+So before we cut the ribbon and drive into the future, I would like us to stand still for one minute and listen. That sound is the engine. My father used to say that you could set your watch by it. You couldn't. It was always late. And we were always glad to see it.
+:? What is the occasion? | the last day of a ferry | the opening of a sausage shop | a wedding on a boat | the speaker's birthday || "Tomorrow the bridge opens."
+:? What is the speaker's attitude to the bridge? | It is sensible, but something is lost. | It is a terrible mistake for the area. | It is ugly and much too expensive. | It is perfect, and the ferry was useless. || "I voted for the bridge. But …"
+:? What does "cows and coffins, brides and bicycles" show? | The ferry has been a part of all of life. | The ferry was mainly used for animals. | The ferry was dirty and overloaded. | The ferry was used only on special days. || From birth to death, from work to celebration. Note the alliteration: c–c, b–b.
+:? Why does the speaker mention the sausages? | Humour makes the audience relax and listen. | The speaker is hungry and wants to finish. | The sausages are the real reason for the speech. | The speaker is angry at those who are eating. || A joke at the beginning creates contact and builds ethos.
+:? How does the speaker turn the ending? | from "always late" to "always glad to see it" | from "glad to see it" to "never on time" | from the bridge to the price of coffee | from the father to the speaker's children || A fault becomes a declaration of love.
+:? Which device is used in "The bridge is faster. The bridge is cheaper."? | anaphora | antithesis | understatement | rhetorical question || The same beginning in several sentences makes the list of advantages sound almost mechanical.
+# The candidate
+My opponent has been in politics for twenty-six years. Twenty-six years! And what do we have to show for it? A hospital without doctors. A railway without trains. A promise without a date.
+
+He says that I have no experience. He is right. I have no experience of losing other people's money. I have no experience of answering a question with another question.
+
+What I do have is a job. I have worked nights at that hospital for eleven years. I know what the corridor smells like at four in the morning, and I know the names of those who lie there.
+
+They will tell you that nothing can be done. They will tell you that it's complicated. It is complicated. So is a human heart, and we operate on those.
+:? What is the speaker's profession? | hospital worker | train driver | professional politician | teacher || "I have worked nights at that hospital for eleven years."
+:? What is the pattern in "A hospital without doctors. A railway without trains. A promise without a date."? | tricolon with a surprising last part | a rhetorical question with an answer | a metaphor followed by an explanation | an understatement about hospitals || Two concrete things and then something abstract, which hits the opponent personally.
+:? How does the speaker handle the criticism about experience? | admits it and turns it into an advantage | denies it and becomes angry | ignores it and changes the subject | blames the hospital and its leaders || "He is right. I have no experience of losing other people's money."
+:? What is the comparison with the heart meant to show? | that difficult things can be done | that politics is dangerous to your health | that the opponent has a weak heart | that doctors should lead the country || "It is complicated. So is a human heart, and we operate on those."
+:? What should a critical listener ask for? | what the candidate actually plans to do | how old the candidate is | what the corridor smells like | why the opponent is not present || The speech is strong on feelings and criticism, but it contains no concrete proposals.
+:? Which appeal does the third paragraph mainly build? | ethos | logos | neither of them | statistics || Experience from the ward makes her credible on this issue.
+# To those who left early
+I want to say something about the people who are not here tonight.
+
+When we started this choir there were forty of us. Tonight we are twenty-two, and we have just sung for a full house, and I am so proud that I could burst. But I keep seeing the empty places.
+
+Some moved. Some had children. Some stopped coming, and we never asked why. I think about that. We were very good at saying "You're always welcome". We were less good at picking up the phone.
+
+So here is my toast. Not to those who won tonight. You have had your applause. Here is to those who sang the first note and never heard the last one. And here is to the phone. It's not that heavy.
+:? What is the occasion of the speech? | a celebration after a successful concert | the first rehearsal of a new choir | the funeral of an old member | a meeting about money || "We have just sung for a full house", and the speaker is giving a toast.
+:? What does the speaker regret? | that they did not contact those who disappeared | that the concert did not go as planned | that there were too many in the choir at first | that some of the members could not sing || "We never asked why."
+:? What does "It's not that heavy" mean? | It is easy to call someone. | The phone is a new model. | The choir should buy phones. | It is hard to lift an old phone. || An understatement with a sting: we could have done it.
+:? What is unusual about the toast? | It honours those who are not present. | It is given before the concert begins. | It is given by someone outside the choir. | It is sung by the whole choir. || The expected toast would be to the singers of the evening.
+:? What does the contrast between "the first note" and "the last one" do? | It reminds us who made the success possible. | It explains how a piece of music is built up. | It shows that the concert was too long. | It criticises the audience for coming late. || Those who began are also part of the result.
+`)
+}, [[VIRK.hvilken, "123"], [VIRK.finn, "123"], [VIRK.sorter, "2345"], [VIRK.alle, "45"], [VIRK.par, "345"], [VIRK.def, "4"]], `
+23? What makes the last item in a tricolon special? | It is usually the strongest or the most surprising. | It is usually shorter and less important than the others. | It always has to rhyme with the first item in the list. | It should be a question that the audience can answer. || The listener expects the third part, so that is where you place your point.
+34R Order the items so that the tricolon builds up. | for our street, / for our city, / for our planet || From small to large. The climax comes at the end.
+34R Order the items so that the tricolon builds up. | They took our time, / they took our land, / they took our names. || The loss becomes more and more personal.
+45? What is the best analytical sentence? | The repeated "They told us" makes the broken promises sound like a list of charges. | The speech has a lot of repetition in it, and repetition is a rhetorical device. | The speaker says "They told us" three times in the second paragraph of the speech. | The speech is effective because it is very good and has many devices in it. || It names the device, quotes it and explains the effect.
+45P Match the part of the rhetorical situation with the question. | speaker = Who is talking, and why should we trust them? ; audience = Who is listening, and what do they already believe? ; purpose = What does the speaker want to achieve? ; occasion = Why is this being said now? || The same words can work well in one situation and badly in another.
+`, 3);
 }

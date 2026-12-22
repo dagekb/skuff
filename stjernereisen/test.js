@@ -8,8 +8,12 @@ for (const f of ["kjerne", "figurer", "tegninger", "typer"]) vm.runInThisContext
 const arg = process.argv.slice(2), vis = arg.includes("--vis") ? arg[arg.indexOf("--vis") + 1] : null, bare = arg.find((a, i) => !a.startsWith("--") && arg[i - 1] !== "--vis"), PR = 40;
 const filer = fs.readdirSync(path.join(__dirname, "fag")).filter(f => f.endsWith(".js") && (!bare || f === bare || f === bare + ".js"));
 let feil = 0, antall = 0; const meld = (id, m) => { feil++; if (feil <= 80) console.log(`✗ ${id}: ${m}`); };
+// Vanlig tekst inne i en formel (F.steg eller $…$) blir uleselig: bruk \\text{…}. Fargevariabler må finnes i stilfilene, ellers blir feltet svart
+const formler = new Map(), mt0 = MT; globalThis.MT = (q, b) => { const r = String(q).replace(/\\(text|farge|mathbb)\s*\{[^{}]*\}/g, " ").replace(/\\[a-zA-Z]+/g, " "), o = r.match(/[a-zæøå]{4,}/i); if (o && !/^[A-ZÆØÅ]+$/.test(o[0]) && !(o[0].length < 5 && /[A-Z]/.test(o[0]))) formler.set(q, o[0]); return mt0(q, b); };
+const css = ["stil", "alder"].map(f => fs.readFileSync(path.join(__dirname, "css", f + ".css"), "utf8")).join(""), motor = ["figurer", "typer", "tegninger", "app"].map(f => fs.readFileSync(path.join(__dirname, "js", f + ".js"), "utf8")).join("");
 for (const fil of filer) {
   const for0 = FERDIGHETER.length, t0 = Date.now();
+  formler.clear(); for (const v of new Set([...fs.readFileSync(path.join(__dirname, "fag", fil), "utf8").matchAll(/var\((--[a-z0-9-]*[a-z0-9])[,)]/g)].map(m => m[1]))) if (!css.includes(v + ":") && !motor.includes(v + ":") && !/^--(d|v|c|f)$/.test(v)) meld(fil, `fargen ${v} finnes ikke (bruk --ink, --kort, --felt, --kant, --svak eller FARGE)`);
   try { vm.runInThisContext(fs.readFileSync(path.join(__dirname, "fag", fil), "utf8"), { filename: fil }); } catch (e) { meld(fil, "filen kan ikke lastes: " + (e.stack || e).split("\n").slice(0, 3).join(" ")); continue; }
   for (const f of FERDIGHETER.slice(for0)) {
     for (const k of ["id", "fag", "kap", "navn", "ikon", "om"]) if (typeof f[k] !== "string" || !f[k]) meld(f.id, k + " mangler");
@@ -30,6 +34,7 @@ for (const fil of filer) {
     if (f.rask) try { for (let i = 0; i < 60; i++) { const q = f.rask(tilfeldig(i), 1 + i % 5), l = [q.svar, ...(q.feil || [])]; if (!erTekst(q.q) || l.length < 3 || l.length > 4 || !l.every(erTekst) || !ulike(l)) { meld(f.id, `rask, frø ${i}: ${JSON.stringify(q)}`); break; } T(typeof q.q === "string" ? q.q : ""); } } catch (e) { meld(f.id, "rask feiler: " + e.message); }
     if (vis === f.id) { console.log(`\n=== ${f.id} · ${f.navn} (${[...typer].join(", ")}), ${unike.size} ulike`); for (let n = 1; n <= 5; n++) for (let i = 0; i < 2; i++) { const o = f.oppgave(n, tilfeldig(n * 77 + i)); (Array.isArray(o.deler) ? o.deler : [o]).forEach(d => { const { fig, ...r } = d; console.log(`  [${n}]`, JSON.stringify({ ...r, fig: fig ? "<figur>" : undefined }, (k, v) => typeof v === "function" ? "ƒ" : k === "f" && typeof v === "string" && v[0] === "<" ? "<figur>" : v).slice(0, 700)); }); } }
   }
+  [...formler].slice(0, 5).forEach(([q, o]) => meld(fil, `vanlig tekst i en formel: «${o}» i ${q.slice(0, 70)}. Bruk \\text{…}`));
   const nye = FERDIGHETER.slice(for0), per = {}; nye.forEach(f => { const k = f.fag + " " + f.trinn; per[k] = (per[k] || 0) + 1; }); console.log(`${fil}: ${nye.length} ferdigheter på ${Date.now() - t0} ms  (${Object.entries(per).map(([k, v]) => k + ": " + v).join(", ")})`);
 }
 console.log(feil ? `\n${feil} feil` : `\nAlt i orden: ${FERDIGHETER.length} ferdigheter, ${antall} oppgaver prøvd.`); process.exitCode = feil ? 1 : 0;

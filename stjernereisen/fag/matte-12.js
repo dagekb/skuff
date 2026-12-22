@@ -60,11 +60,13 @@ const hv = (h, svar, tol = 0) => { const v = Array.isArray(svar) ? (svar.length 
 // Korte former: tl = tallsvar (d desimaler: avrundes), vl = valg, rg = sorter i riktig/gal, tr = tegn et utvalg av påstander
 const tl = (sp, svar, losning, m = {}) => { const { d, ...q } = m, s = d === undefined ? { svar } : ta(svar, d); return { type: "tall", sp, ...s, losning, ...q, ...(q.hvis ? { hvis: hv(q.hvis, s.svar, s.tol) } : {}) }; };
 const vl = (sp, svar, feil, losning, m = {}) => ({ type: "valg", sp, svar, feil: ulik(svar, feil, m.antall || 3), losning, ...m });
-const rg = (r, sp, sanne, gale, losning, m = {}) => { const a = r.hel(1, 3), k = m.antall || 4, x = Math.min(sanne.length, Math.max(k - gale.length, a)); return { type: "sorter", sp, kurver: ["Riktig", "Gal"], ting: r.bland([...r.trekk(sanne, x).map(t => [t, 0]), ...r.trekk(gale, k - x).map(t => [t, 1])]), losning, ...m }; };
+const rg = (r, sp, sanne, gale, losning, m = {}) => { const a = r.hel(1, 3), k = m.antall || 4, x = Math.min(sanne.length, Math.max(k - gale.length, a)); return { type: "sorter", sp, kurver: ["Riktig", "Galt"], ting: r.bland([...r.trekk(sanne, x).map(t => [t, 0]), ...r.trekk(gale, k - x).map(t => [t, 1])]), losning, ...m }; };
 const nam = r => r.av(["Amina", "Jonas", "Thuy", "Mikkel", "Samira", "Oskar", "Leyla", "Ingrid", "Daniel", "Zofia", "Kofi", "Ravi", "Emma", "Yusuf", "Nora", "Aksel", "Mina", "Elias"]);
 const navn2 = r => { const a = nam(r); let b; do b = nam(r); while (b === a); return [a, b]; };
 const krt = (x, d = 0) => tall(rnd(x, d)) + " kr", pst = (x, d = 1) => tall(rnd(x, d)) + " %";
 const NY = (id, kap, navn, ikon, om) => ({ id: "m12-" + id, fag: "matte", trinn: 12, kap, navn, ikon, om });
+// Nedtrekk med tall i «fyll»: riktig svar først, så to feil som er ulike svaret og hverandre
+const ned = (s, ...f) => { const l = [...new Set([...f, s + 1, s + 2].filter(x => x !== s))].slice(0, 2); return `[${[s, ...l].map(x => tall(x)).join("|")}]`; };
 
 /* ---------- Derivasjon ---------- */
 {

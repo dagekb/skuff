@@ -23,7 +23,7 @@ plan("matte", 1, {
     ["Kvart over og kvart på", 2],
     ["Måle i centimeter, meter og kilogram", 2],
     ["Dele rettferdig og regne med like grupper", 2],
-    ["Tallene over 100", 2],
+    ["Tallene fra 100 til 1000", 3],
     ["Gangetabellen", 3],
     ["Sette tallene under hverandre og regne med minnetall", 3]
   ],

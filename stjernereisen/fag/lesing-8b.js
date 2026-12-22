@@ -20,7 +20,7 @@ const vindu = (l, n, r, b = 4) => { const k = Math.round((n - 1) / 4 * Math.max(
 // Spørsmålene til en tekst går fra det som står der, til det man må tolke. Graden bestemmer hvilke fire som blir med.
 const utvalg = (q, n, r, m = 4) => q.length <= m ? q.map(medTips) : q.map((x, i) => [x, i, Math.abs(i / (q.length - 1) - (n - 1) / 4) + r.tall() * .55]).sort((a, b) => a[2] - b[2]).slice(0, m).sort((a, b) => a[1] - b[1]).map(x => medTips(x[0]));
 // tekster: [{ t: tittel, x: tekst, f: figur, q: [spørsmål] }] eller funksjoner (r, n) som lager en slik. ekstra: (r, n) => korte oppgaver innimellom
-const lesing = (o, tekster) => ferdighet({ fag: "lesing", lang: true, faa: Math.min(12, tekster.length), ...o, oppgave(n, r) { if (o.ekstra && r.sjanse(n < 3 ? .3 : .2)) return o.ekstra(r, n); let t = vindu(tekster, n, r); if (typeof t === "function") t = t(r, n); return { passasje: { tittel: t.t, tekst: t.x, fig: t.f }, deler: utvalg(t.q, n, r) }; } });
+const lesing = (o, tekster) => ferdighet({ fag: "lesing", lang: true, faa: Math.min(12, tekster.length), ...o, oppgave(n, r) { if (o.ekstra && r.sjanse(n < 3 ? .3 : .2)) return o.ekstra(r, n); let t = vindu(tekster, n, r); if (typeof t === "function") t = t(r, n); return { passasje: { tittel: t.t, tekst: t.x, fig: typeof t.f === "function" ? t.f() : t.f }, deler: utvalg(t.q, n, r) }; } });
 
 /* Begreper: L = [[eksempel, gruppenummer, hvorfor, 2 hvis det er vanskelig], …], K = navnene på gruppene, def = hva hver gruppe betyr.
    Gir sju slags oppgaver av samme liste. ov(r, n) velger en som passer til graden. */

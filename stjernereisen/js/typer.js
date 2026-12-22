@@ -34,7 +34,7 @@ TYPER.valg = {
   fasit: o => visBit(o.svar),
   bygg(el, o, api) {
     const l = o.valg || stokk([o.svar, ...o.feil]), fig = l.some(x => x && x.f), kort = !fig && l.every(x => nk(x).replace(/\\(lor|approx|Rightarrow|leq|geq|neq|cdot|to|pm|cup|cap|in)\b/g, "= ").replace(/\$|\\[a-z]+/gi, "").length <= 12 && !/[^\s$]{11}/.test(nk(x).replace(/\$[^$]*\$/g, ""))); let valgt = -1;
-    const boks = E("div", "valg" + (fig ? " fig" : kort ? " kort" : "")); el.append(boks);
+    const boks = E("div", "valg" + (fig ? " fig" + (l.some(x => x && /class="(ftabb|fkode)/.test(x.f)) ? " bred" : "") : kort ? " kort" : "")); el.append(boks);
     const kn = l.map((x, i) => { const b = E("button", "valgk", visBit(x)); b.onclick = () => { valgt = i; api.svar(); }; boks.append(b); return b; });
     return {
       klar: () => valgt >= 0, straks: true,
@@ -51,7 +51,7 @@ TYPER.flervalg = {
   gyldig: o => { const f = [], l = [...(o.riktige || []), ...(o.feil || [])]; if (!o.riktige || !o.riktige.length) f.push("riktige mangler"); if (!o.feil || !o.feil.length) f.push("feil mangler"); if (l.length > 9) f.push("for mange valg"); if (!l.every(erTekst)) f.push("tomt valg"); if (!ulike(l)) f.push("like valg: " + l.map(nk).join(" / ")); return f; },
   fasit: o => visListe(o.riktige),
   bygg(el, o, api) {
-    const l = stokk([...o.riktige, ...o.feil]), r = new Set(o.riktige.map(nk)), pa = new Set(), fig = l.some(x => x && x.f), lyd = bildelyd(o, l), boks = E("div", "valg fler" + (fig ? " fig" : l.every(x => nk(x).length <= 12) ? " kort" : ""));
+    const l = stokk([...o.riktige, ...o.feil]), r = new Set(o.riktige.map(nk)), pa = new Set(), fig = l.some(x => x && x.f), lyd = bildelyd(o, l), boks = E("div", "valg fler" + (fig ? " fig" + (l.some(x => x && /class="(ftabb|fkode)/.test(x.f)) ? " bred" : "") : l.every(x => nk(x).length <= 12) ? " kort" : ""));
     el.append(boks);
     const kn = l.map((x, i) => { const b = E("button", "valgk", visBit(x)); b.setAttribute("aria-pressed", "false"); b.onclick = () => { pa.has(i) ? pa.delete(i) : pa.add(i); b.setAttribute("aria-pressed", pa.has(i)); lyd.si(i) || PLING.trykk(); api.endret(); }; boks.append(b); return b; });
     if (!/\balle\b/i.test(o.sp || "")) el.append(E("p", "liten", "Trykk på alle som passer."));
@@ -181,7 +181,7 @@ TYPER.rekke = {
   gyldig: o => !Array.isArray(o.svar) || o.svar.length < 3 || o.svar.length > 8 ? ["svar må ha 3–8 ting"] : !o.svar.every(erTekst) ? ["tom ting"] : ulike(o.svar) ? [] : ["to like ting: " + o.svar.map(nk).join(" / ")],
   fasit: o => o.liggende || o.svar.some(x => x && x.f && !x.t) ? visListe(o.svar, " → ") : `<ol class="fasitliste">${o.svar.map(x => `<li>${visBit(x)}</li>`).join("")}</ol>`,
   bygg(el, o, api) {
-    let l; do l = stokk(o.svar); while (l.every((x, i) => x === o.svar[i])); const lyd = bildelyd(o, l), valgt = [], boks = E("div", "rekke" + (o.liggende ? " liggende" : "")); el.append(boks);
+    let l; do l = stokk(o.svar); while (l.every((x, i) => x === o.svar[i])); const lyd = bildelyd(o, l), valgt = [], boks = E("div", "rekke" + (o.liggende ? " liggende" : "") + (o.mono ? " mono" : "")); el.append(boks);
     const kn = l.map((x, i) => { const b = E("button", "rekkek", `<i></i><span>${visBit(x)}</span>`); b.onclick = () => { const p = valgt.indexOf(i); if (p >= 0) valgt.splice(p); else valgt.push(i); if (valgt.length === l.length - 1 && p < 0) valgt.push(l.findIndex((_, j) => !valgt.includes(j))); lyd.si(i) || PLING.trykk(); tegn(); }; boks.append(b); return b; });
     const tegn = () => { kn.forEach((b, i) => { const p = valgt.indexOf(i); b.firstChild.textContent = p < 0 ? "" : p + 1; b.classList.toggle("pa", p >= 0); }); api.endret(); }; tegn();
     return {
@@ -255,7 +255,7 @@ TYPER.merk = {
   gyldig: o => { const f = []; if (o.biter && (!Array.isArray(o.svar) || !o.svar.length || o.svar.some(i => !o.biter[i]))) f.push("svar skal være nummer i biter"); const b = merkBiter(o), r = b.filter(x => x.r).length; if (!r) f.push("ingenting er merket som riktig"); if (r === b.filter(x => x.o || x.s).length) f.push("alt er riktig"); return f; },
   fasit: o => o.biter ? o.svar.map(i => T(o.biter[i])).join("<br>") : merkBiter(o).map(b => b.r ? `<b class="gr">${escT(b.t)}</b>` : escT(b.t)).join(""),
   bygg(el, o, api) {
-    const b = merkBiter(o), n = b.filter(x => x.r).length, pa = new Set(), p = E("div", "merktekst" + (o.biter ? " setn" : "")); el.append(p); if (o.visAntall !== false && !o.biter) el.append(E("p", "liten", b.every(x => !x.r || /^[a-zæøå]$/i.test(x.t)) ? (n === 1 ? "Finn én bokstav." : `Finn ${tallord(n)} bokstaver.`) : n === 1 ? "Finn ett ord." : `Finn ${tallord(n)}.`));
+    const b = merkBiter(o), n = b.filter(x => x.r).length, pa = new Set(), p = E("div", "merktekst" + (o.biter ? " setn" : "") + (o.mono ? " mono" : "")); el.append(p); if (o.visAntall !== false && !o.biter) el.append(E("p", "liten", b.every(x => !x.r || /^[a-zæøå]$/i.test(x.t)) ? (n === 1 ? "Finn én bokstav." : `Finn ${tallord(n)} bokstaver.`) : n === 1 ? "Finn ett ord." : `Finn ${tallord(n)}.`));
     const kn = b.map((x, i) => { if (!x.o && !x.s) { p.append(document.createTextNode(x.t)); return null; } const k = E("button", "merko", x.s ? T(x.t) : escT(x.t)); k.setAttribute("aria-pressed", "false"); k.onclick = () => { if (pa.has(i)) pa.delete(i); else { if (n === 1) { pa.forEach(j => kn[j].setAttribute("aria-pressed", "false")); pa.clear(); } pa.add(i); } k.setAttribute("aria-pressed", pa.has(i)); PLING.trykk(); api.endret(); }; p.append(k); if (x.s) p.append(document.createTextNode(" ")); return k; });
     return {
       klar: () => pa.size > 0,

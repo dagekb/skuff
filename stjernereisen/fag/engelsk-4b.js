@@ -247,6 +247,44 @@ ferdighet({
   oppgave: (n, r) => r.av({ 1: [klHva, klSorter(1), klFinn(1), klHva], 2: [klPron, klSorter(2), klFinn(2), klNavn], 3: [klFinn(3), klFyll(3), klSorter(3), klPron, klNavn], 4: [klFinn(4), klFyll(4), klDobbel, klSorter(4)], 5: [klDobbel, klSorter(5), klFinn(5), klFyll(5)] }[n])(r)
 });
 
+/* ---------- Ordjakt: ordklasser i små tekster ---------- */
+// tekst med merker # hva pronomenene viser til (pronomen=svar)
+const KTXT = R(`The s:girl v:has a a:new s:kite. p:It v:is a:red. p:She v:runs on the a:long s:beach.#It=the kite|She=the girl
+The s:dog v:finds a a:big s:bone. p:He v:takes p:it into the s:garden.#He=the dog|it=the bone
+A a:grey s:mouse v:lives in the s:kitchen. p:She v:eats s:cheese and v:sleeps in an a:old s:shoe.#She=the mouse
+p:We v:build a a:small s:boat. The s:boat v:sinks in the s:lake, but p:we v:laugh.#
+The s:king v:wears a a:heavy s:crown. p:It v:hurts, so p:he v:sits on p:it.#It=the crown|he=the king
+The s:teacher v:opens the s:window. A a:little s:bird v:flies in and v:sings a a:beautiful s:song.#
+p:They v:walk through the a:dark s:forest. A a:strange s:sound v:comes from the s:trees.#
+The a:old s:farmer v:drives a a:yellow s:tractor. The s:cows v:watch p:him.#him=the farmer
+p:I v:have a a:loud s:clock. p:It v:wakes p:me and the s:neighbours.#It=the clock
+The a:hungry s:bear v:smells s:honey. The s:bees v:are a:angry. p:They v:chase p:him to the s:river.#They=the bees|him=the bear
+The s:moon v:is a:full. A a:white s:owl v:sits on the s:roof and v:looks at p:us.#
+p:You v:open the a:green s:door. Behind p:it p:you v:see a a:tiny s:room with a a:blue s:lamp.#it=the door
+The s:children v:paint a a:huge s:picture. p:They v:give p:it to the a:new s:baker.#They=the children|it=the picture
+The a:clever s:fox v:takes an s:egg. The s:hens v:see p:her and v:shout.#her=the fox
+The a:brave s:sailor v:climbs the a:tall s:mast. p:She v:sees a a:green s:island.#She=the sailor
+The a:warm s:bread v:smells a:good. p:We v:cut p:it and v:share p:it with the s:birds.#it=the bread`);
+const KFL = { s: "substantivene", v: "verbene", a: "adjektivene", p: "pronomenene" }, KFLU = { s: "substantiv", v: "verb", a: "adjektiv", p: "pronomen" }, ktRen = d => d.map(y => y.o + y.z).join(" ");
+const joMerk = k => r => { const q = r.av(k < 2 ? ["s", "a"] : k < 3 ? ["s", "a", "v"] : ["s", "v", "a", "p"]), x = r.av(KTXT.filter(y => y[0].split(q + ":").length > 2 && (k > 2 || y[0].split(q + ":").length < 5))), d = ksDel(x[0]), a = d.filter(y => y.k === q); return { type: "merk", sp: `Finn alle ${KFL[q]} i teksten.`, tekst: d.map(y => (y.k === q ? `[${y.o}]` : y.o) + y.z).join(" "), sprak: "en", hint: `${KLASSE[q][0]}: ${KLASSE[q][2]}. Det er ${tallord(a.length)} av dem.`, losning: `${stor1(KFL[q])} er ${og(a.map(y => en(y.o)))}.` }; };
+const joTell = r => { const q = r.av(["s", "v", "a", "p"]), x = r.av(KTXT.filter(y => y[0].includes(q + ":"))), d = ksDel(x[0]), a = d.filter(y => y.k === q); return { type: "tall", sp: `Hvor mange ${KFLU[q]} er det i teksten?${a.some((y, i) => a.findIndex(z => z.o.toLowerCase() === y.o.toLowerCase()) < i) ? " (Står et ord to ganger, teller du det to ganger.)" : ""}`, fig: F.ark(en(ktRen(d))), svar: a.length, hint: `${KLASSE[q][0]}: ${KLASSE[q][2]}. Les ett og ett ord.`, losning: `${og(a.map(y => en(y.o)))}. Det er ${a.length}.` }; };
+const joSort = k => r => { const x = r.av(KTXT), d = ksDel(x[0]).filter(y => y.k), g = (k < 3 ? ["s", "v"] : ["s", "v", "a"]).filter(q => d.some(y => y.k === q)), l = g.flatMap((q, i) => r.trekk([...new Set(d.filter(y => y.k === q).map(y => y.o.toLowerCase()))], k < 3 ? 3 : 2).map(o => [o, i])); return { type: "sorter", sp: "Ordene er hentet fra teksten. Sorter dem.", fig: F.ark(en(ktRen(ksDel(x[0])))), kurver: g.map(q => KLASSE[q][0]), ting: r.bland(l), sprak: "en", hint: g.map(q => `${KLASSE[q][0]}: ${KLASSE[q][2]}.`).join(" "), losning: g.map((q, i) => `**${KLASSE[q][0]}:** ${l.filter(y => y[1] === i).map(y => en(y[0])).join(", ")}`).join("\n") }; };
+const joBeskriv = r => { const x = r.av(KTXT), d = ksDel(x[0]), p = d.map((y, i) => [y, d[i + 1]]).filter(([y, z]) => y.k === "a" && !y.z && z && z.k === "s"); if (!p.length) return joSort(3)(r); const [a, s] = r.av(p), f = [...new Set(d.filter(y => y.k && y !== a && y !== s && y.o.toLowerCase() !== s.o).map(y => y.o.toLowerCase()))]; return { type: "valg", sp: `Hvilket adjektiv beskriver ${en(s.o)} i teksten?`, fig: F.ark(en(ktRen(d))), svar: a.o, feil: r.trekk(f, 3), sprak: "en", hint: "Finn ordet i teksten. På engelsk står adjektivet ofte rett foran substantivet.", losning: `Det står ${en(a.o + " " + s.o)}. ${en(a.o)} forteller hvordan ${en("the " + s.o)} er.` }; };
+const joRef = r => { const x = r.av(KTXT.filter(y => y[1])), [p, sv] = r.av(L(x[1])).split("="), d = ksDel(x[0]), f = [...new Set(d.filter(y => y.k === "s").map(y => "the " + y.o))].filter(y => y !== sv); return { type: "valg", sp: `Hvem eller hva er ${en(p)} i teksten?`, fig: F.ark(en(ktRen(d))), svar: sv, feil: r.trekk(f, 3), sprak: "en", hint: "Et pronomen står i stedet for et ord som er nevnt før. Prøv å bytte det ut.", losning: `${en(stor1(p))} står i stedet for ${en(sv)}.` }; };
+const joUt = r => { const [q, u] = r.trekk(["s", "v", "a"], 2), l = r.trekk(KORD[q], 3).map(y => y[0]), x = r.av(KORD[u]); return { type: "valg", sp: "Tre av ordene er samme ordklasse. Hvilket ord hører *ikke* hjemme?", svar: x[0], feil: l, sprak: "en", hint: "Hva betyr ordene? Er de ting, noe man gjør, eller noe som beskriver?", losning: `${en(x[0])} er ${KFLU[u]}. ${og(l.map(en))} er ${KFLU[q]}.` }; };
+ferdighet({
+  id: "e4-ordjakt", fag: "engelsk", trinn: 4, kap: SE, navn: "Ordjakt i teksten", ikon: "🔦", om: "Finn substantivene, verbene, adjektivene og pronomenene i små tekster.",
+  forklar: () => [
+    { t: "Nå kan du ordklassene. Kan du finne dem i en *hel tekst* også?", f: F.ark(en("The dog finds a big bone. He takes it into the garden."), { farge: "bla" }) },
+    { t: "Finn **verbene** først. Spør: *Hva gjør de?* Hunden {en:finds}, og så {en:takes} han det med seg.", f: setn(["The dog ", ["finds", "rod"], " a bone. He ", ["takes", "rod"], " it."], 24) },
+    { t: "Finn så **substantivene**. Foran dem står det ofte {en:a, an} eller {en:the}. Det er et godt spor!", f: setn(["the ", ["dog", "bla"], ", a big ", ["bone", "bla"], ", the ", ["garden", "bla"]], 24) },
+    { t: "**Adjektivene** står gjerne mellom {en:a/the} og substantivet: {en:a big bone}.", f: F.brikker(["a", "big", "bone"], { farger: ["graa", "oransje", "bla"] }) },
+    { t: "Husk at {en:is, are} og {en:has} også er verb, selv om ingen «gjør» noe. Det er lett å glemme dem!", f: setn(["The moon ", ["is", "rod"], " full."], 32) },
+    { t: "**Pronomenene** peker tilbake på noe som er nevnt før. {en:He} er hunden, og {en:it} er beinet.", f: kort([["🐶", [["He", "lilla"]]], ["🦴", [["it", "lilla"]]]]) }
+  ],
+  oppgave: (n, r) => r.av({ 1: [joMerk(1), joSort(1), joUt, joBeskriv], 2: [joMerk(2), joSort(2), joUt, joBeskriv, joRef], 3: [joMerk(3), joSort(3), joRef, joBeskriv, joTell], 4: [joMerk(4), joTell, joRef, joSort(4)], 5: [joMerk(5), joMerk(5), joTell, joRef] }[n])(r)
+});
+
 /* ---------- Presens med -s, have og has ---------- */
 const HARS = R(`She [likes|like|liking] cats.#Hun liker katter.#{en:She} er én person. Da får verbet **-s**.
 He [plays|play|playing] football.#Han spiller fotball.#{en:He} er én person. Da får verbet **-s**.
@@ -780,5 +818,761 @@ ferdighet({
     { t: "Pass på når ordet *ligner* på et norsk ord. {en:Trip} kan bety «tur», men i {en:You could trip and fall} betyr det «snuble». Setningen bestemmer!", f: setn(["You could ", ["trip", "rod"], " and fall."], 28) }
   ],
   oppgave: (n, r) => r.av({ 1: [smh(1), tull, tull, deler(1)], 2: [smh(2), tull, deler(2), smh(2)], 3: [smh(3), deler(3), syn, sporO], 4: [smh(4), smh(4), deler(4), syn, sporO], 5: [smh(5), smh(5), deler(5), sporO] }[n])(r)
+});
+
+/* ---------- Fortellinger ---------- */
+const LES4 = [
+  { t: "The cat on the bus", e: "🐈🚌", x: `Every morning a grey cat waits at the bus stop. When the bus comes, she jumps on and sits by the window.
+The driver knows her well. "Good morning, Smoky," he says.
+Smoky gets off at the fish market. She never pays for her ticket!`, q: [
+    Qe("Where does the cat sit?", "By the window", "Next to the driver|Under a seat|On the roof", "Det står {en:she jumps on and sits by the window}."),
+    Qn("Hvor går Smoky av bussen?", "Ved fisketorget", "Ved skolen|Hjemme|Ved sjøen", "{en:Gets off} betyr «går av», og {en:fish market} er et sted der de selger fisk."),
+    Qn("Hvorfor drar hun dit, tror du?", "Hun liker fisk.", "Hun jobber der.|Hun skal møte sjåføren.|Hun har gått seg bort.", "Katter liker fisk. Teksten sier det ikke rett ut, men vi kan tenke oss til det."),
+    JN("Does Smoky buy a ticket?", false, "{en:She never pays for her ticket!} {en:Never} betyr «aldri»."),
+    FY("Hva passer?", "Smoky is a [grey|green|new] cat. She takes the bus every [morning|evening|week].", "{en:Every morning a grey cat waits at the bus stop.}")] },
+  { t: "One rabbit, two homes", e: "🐰🏠🏠", x: `Lily has a rabbit called Biscuit. Lily lives with Mum one week and with Dad the next week, and Biscuit always comes too.
+At Mum's flat, Biscuit sleeps in the kitchen. At Dad's house, he has a big garden.
+"Which home does he like best?" asks Ben.
+Lily thinks for a moment. "He likes the one with me in it," she says.`, q: [
+    Qe("Who is Biscuit?", "Lily's rabbit", "Lily's brother|A kind of cake|Dad's dog", "{en:Lily has a rabbit called Biscuit.}"),
+    Qn("Hvor er Biscuit når Lily er hos pappa?", "Sammen med Lily", "Hos mamma|Hos Ben|Alene i leiligheten", "{en:Biscuit always comes too.} {en:Always} betyr «alltid», og {en:too} betyr «også»."),
+    { type: "sorter", sp: "Hva hører til hvor?", kurver: ["Hos mamma", "Hos pappa"], ting: [["a flat", 0], ["the kitchen", 0], ["a house", 1], ["a big garden", 1]], sprak: "en", hint: HT, losning: "Mamma har leilighet ({en:flat}), og der sover Biscuit på kjøkkenet. Pappa har hus med stor hage." },
+    Qn("Hva mener Lily med svaret sitt?", "Biscuit er fornøyd når han er sammen med henne.", "Biscuit vil bare bo i hagen.|Biscuit vil helst bo hos Ben.|Biscuit trenger et nytt bur.", "{en:The one with me in it} betyr «det hjemmet der jeg er»."),] },
+  { t: "The very small giant", e: "🧌", x: `Once there was a giant called Bob. He was the smallest giant in the world. He was no taller than a chair!
+The other giants laughed at him. "You can't pull up trees," they said. "You can't throw rocks!"
+One day the giants' baby fell into a deep, narrow hole. The big giants couldn't get down to him, but Bob could.
+After that, nobody laughed at Bob again.`, q: [
+    Qe("How tall is Bob?", "Like a chair", "Like a tree|Like a house|Like a mountain", "{en:He was no taller than a chair!}"),
+    Qn("Hvorfor var det bare Bob som kunne hjelpe?", "Hullet var smalt, og Bob var liten.", "Bob var sterkest.|De andre sov.|Bob hadde en stige.", "{en:Narrow} betyr «smalt». De store kjempene fikk ikke plass."),
+    Qe("What did the other giants do first?", "They laughed at Bob.", "They helped Bob.|They fell into a hole.|They threw Bob.", "{en:The other giants laughed at him.}"),
+    Qn("Hva kan vi lære av fortellingen?", "Det kan være bra å være annerledes.", "Man må ikke gå ut alene.|Store folk er dumme.|Man bør dra opp trær.", "Det de lo av, ble til slutt det som reddet babyen."),
+    FY("Fortid! Hva passer?", "The baby [fell|falls|fall] into a hole, and Bob [went|goes|go] down to him.", "Historien har skjedd, så vi bruker fortid.")] },
+  { t: "Nobody wants the green pear", e: "🍐", x: `There was a green pear on the table.
+"I don't want it," said Mum. "It's too hard."
+"I don't want it," said Tom. "It's too sour."
+"I don't want it," said the parrot. "It's too green!"
+The pear waited one day, two days, three days. It became soft, sweet and yellow.
+"Oh!" said Mum. "Yum!" said Tom. But the parrot was faster.`, q: [
+    { type: "par", sp: "Hvem sa hva om pæra?", par: [["Mum", "It's too hard."], ["Tom", "It's too sour."], ["The parrot", "It's too green!"]], sprak: "en", hint: HT, losning: "{en:Hard} er hard, {en:sour} er sur, og {en:green} er grønn." },
+    Qe("Why did the pear change?", "It became ripe after three days.", "Tom painted it.|It was very cold.|Mum cooked it.", "{en:Ripe} betyr «moden». Pæra ble myk, søt og gul da den fikk ligge."),
+    Qn("Hvem spiste pæra til slutt?", "Papegøyen", "Tom|Mamma|Ingen", "{en:The parrot was faster}: Papegøyen var raskere enn de andre."),
+    Qn("Hva er det motsatte av {en:hard} i teksten?", "soft", "sour|sweet|yellow", "Først var pæra {en:hard}, og så ble den {en:soft}, altså myk.", { sprak: "en" }),] },
+  { t: "The crow and the jug", e: "🐦‍⬛🏺", x: `This is a very old story from Greece.
+A thirsty crow found a jug with a little water at the bottom. He put his beak inside, but he couldn't reach the water.
+The crow thought for a while. Then he picked up a small stone and dropped it into the jug. He dropped another, and another.
+Slowly the water came up. At last the crow could drink.`, q: [
+    RK("Sett det som skjer, i rekkefølge.", "The crow finds a jug.|He can't reach the water.|He drops stones into the jug.|The crow can drink.", "Først finner han mugga, så når han ikke vannet, så slipper han steiner oppi, og til slutt kan han drikke."),
+    Qe("What was the crow's problem?", "He couldn't reach the water.", "The jug was empty.|He was hungry.|He had no stones.", "{en:He couldn't reach the water}: Han nådde ikke ned til vannet."),
+    Qn("Hvorfor steg vannet?", "Steinene tok plass i mugga.", "Det begynte å regne.|Kråka helte i mer vann.|Mugga ble mindre.", "Når steinene ligger i bunnen, må vannet flytte seg oppover."),
+    Qe("Which word describes the crow best?", "Clever", "Lazy|Angry|Shy", "Han *tenkte* og fant en løsning. {en:Clever} betyr «smart».")] },
+  { t: "A new friend", e: "👋", x: `Yara came to our class in October. She spoke Arabic, and she only knew three words of English: "hello", "thank you" and "football".
+At break she stood alone by the wall. I didn't know what to say, so I pointed at the ball. "Football?" I asked.
+Yara smiled. She was the best goalkeeper we had ever seen!
+Now she knows hundreds of English words, and I know ten words of Arabic.`, q: [
+    FV("Hvilke engelske ord kunne Yara da hun kom?", "hello|thank you|football", "goalkeeper|goodbye|ball", "{en:She only knew three words of English.} De står rett etterpå."),
+    Qn("Hvordan spurte fortelleren om hun ville være med?", "Pekte på ballen og sa ett ord", "Skrev en lapp|Snakket arabisk|Spurte læreren", "{en:I pointed at the ball.} {en:Point} betyr «peke»."),
+    Qe("What was Yara very good at?", "Keeping goal", "Writing|Standing still|Speaking English", "{en:She was the best goalkeeper}: Hun var den beste målvakta."),
+    Qn("Hva har fortelleren lært?", "Litt arabisk", "Å stå i mål|Å være stille|Hundre arabiske ord", "{en:I know ten words of Arabic.} Begge har lært noe!")] },
+  { t: "Breakfast for a dragon", e: "🐉🥣", x: `"What do dragons eat for breakfast?" asked Ella.
+The little dragon on her windowsill sneezed. Her curtain caught fire.
+"Not curtains!" said Ella, and she poured a glass of water over the flames.
+She tried toast. The dragon turned it black. She tried milk. It boiled.
+Then she gave him three red chillies. The dragon purred like a kitten and fell asleep on her pillow.`, q: [
+    RK("Hva prøvde Ella? Sett tingene i rekkefølge.", "toast|milk|chillies", "Først ristet brød, så melk, og til slutt chili."),
+    Qn("Hva skjedde med gardina?", "Den tok fyr.", "Den falt ned.|Den ble våt av melk.|Dragen spiste den.", "{en:Caught fire} betyr «tok fyr». {en:Flames} er flammer."),
+    Qe("How did the dragon feel in the end?", "Happy and sleepy", "Angry|Hungry|Scared", "Han {en:purred like a kitten} (malte som en kattunge) og sovnet."),
+    Qn("Hva betyr {en:it boiled}?", "Den kokte.", "Den frøs til is.|Den smakte godt.|Den ble borte.", "Dragen er glovarm, så melka begynte å koke.")] },
+  { t: "The goat who ate the homework", e: "🐐📄", x: `"Where is your homework, Jack?" asked Miss Green.
+"A goat ate it," said Jack. The whole class laughed.
+"Really, Jack? A goat?"
+"Yes, Miss. It came in through the kitchen door. First it ate my homework. Then it ate Dad's newspaper and half a chair."
+Just then there was a noise in the corridor. The door opened slowly, and a goat looked in. It had a page of the newspaper in its mouth.`, q: [
+    Qe("Did the class believe Jack?", "No, they laughed.", "Yes, they were scared.|Yes, they had seen the goat.|No, they were asleep.", "{en:The whole class laughed.} De trodde det var tull."),
+    FV("Hva hadde geita spist?", "Jack's homework|a newspaper|half a chair", "a kitchen door|Miss Green's bag", "Alt står i svaret til Jack."),
+    Qn("Hvordan fikk læreren vite at Jack snakket sant?", "Geita kom inn i klasserommet.", "Pappa ringte.|Jack fant leksa.|Læreren så geita hjemme hos Jack.", "Til slutt kikker geita inn døra med en avisside i munnen."),
+    Qn("Hva betyr {en:corridor}?", "Gang", "Kjeller|Skap|Skolegård", "Lyden kommer fra {en:the corridor}, og så åpnes døra. Det må være rett utenfor.")] },
+  { t: "The lion and the mouse", e: "🦁🐭", x: `This is another old story from Greece.
+A lion caught a little mouse. "Please let me go!" said the mouse. "One day I will help you."
+The lion laughed. How could a mouse help a lion? But he was in a good mood, so he let her go.
+A week later the lion was caught in a hunter's net. He roared and pulled, but the ropes were too strong.
+The mouse heard him. She chewed through the ropes with her tiny teeth, and the lion was free.`, q: [
+    Qe("Why did the lion laugh?", "He thought a mouse was too small to help.", "The mouse told a joke.|The mouse danced.|He was caught in a net.", "{en:How could a mouse help a lion?} Han trodde ikke på det."),
+    RK("Sett det som skjer, i rekkefølge.", "The lion catches the mouse.|The lion lets her go.|The lion is caught in a net.|The mouse chews the ropes.", "Først er musa fanget, så er det løven."),
+    Qn("Hva betyr {en:chewed through}?", "Gnagde over", "Hoppet over|Klippet av med saks|Bandt sammen", "Hun brukte tennene: {en:with her tiny teeth}."),
+    Qn("Hva kan vi lære av fabelen?", "Små venner kan også være til stor hjelp.", "Mus er farlige.|Løver bør ikke le.|Man må aldri gå i skogen.", "Den store og sterke trengte hjelp av den lille.")] },
+  { t: "The lost mitten", e: "🧤📔", x: `Monday. I have lost one of my red mittens. Grandma made them for me. I am so sad.
+Tuesday. I looked in the bus, the library and the playground. No mitten.
+Wednesday. It is minus ten today. One hand is warm, and one hand is in my pocket.
+Thursday. I saw it! It is on top of the fence by the school. Someone has put it there so that I can find it.
+Friday. A little bird was sleeping in it. I think I will wait until spring.`, q: [
+    Qn("Hva slags tekst er dette?", "Ei dagbok", "En oppskrift|Et eventyr|Et skilt", "Den som forteller, skriver litt hver dag: {en:Monday, Tuesday …}"),
+    SK("{en:When did the writer find the mitten?} Skriv dagen på engelsk.", "Thursday|On Thursday|On Thursday.", "{en:Thursday. I saw it!}"),
+    Qn("Hvorfor tar ikke barnet med seg votten på fredag?", "En fugl sover i den.", "Den er for liten.|Den er våt.|Den tilhører noen andre.", "{en:A little bird was sleeping in it.} Barnet vil vente til våren."),
+    Qe("Who made the mittens?", "Grandma", "The school|A bird|The writer", "{en:Grandma made them for me.}"),
+    Qn("Hva slags person er dette, tror du?", "En som er snill mot dyr", "En som hater vinteren|En som aldri leter|En som er sint på bestemor", "Barnet lar fuglen få beholde votten selv om det er kaldt.")] },
+  { t: "The library at night", e: "📚🌙", x: `When the last person has gone home and the lights are off, the books begin to talk.
+"I'm the heaviest," says the dictionary. "I know every word."
+"I'm the funniest," says the joke book. "Nobody laughs at you!"
+"I'm the sweetest," says the cookbook, and it opens at the page with chocolate cake.
+A thin little book at the bottom says nothing. But every morning it is gone, because the children always choose it first.`, q: [
+    { type: "par", sp: "Hvilken bok sier hva?", par: [["the dictionary", "I'm the heaviest."], ["the joke book", "I'm the funniest."], ["the cookbook", "I'm the sweetest."]], sprak: "en", hint: HT, losning: "Ordboka er tyngst, vitseboka er morsomst, og kokeboka er søtest." },
+    Qe("When do the books talk?", "At night, when everybody has gone home", "In the morning|When the children are there|On Sundays only", "{en:When the last person has gone home and the lights are off}."),
+    Qn("Hvorfor er den tynne boka borte om morgenen?", "Barna låner den først.", "Den er flau.|Noen har kastet den.|Den går en tur.", "{en:The children always choose it first.}"),
+    Qn("Hvorfor sier den tynne boka ingenting, tror du?", "Den trenger ikke å skryte.", "Den kan ikke engelsk.|Den sover.|Den er redd for ordboka.", "Alle de andre skryter, men det er den stille boka barna velger.")] },
+  { t: "The boy who collected sounds", e: "👂🫙", x: `Some people collect stamps. Kofi collects sounds. He keeps them in glass jars on a shelf.
+There is rain on a tent, a cat drinking milk, and the last bell before the summer holiday.
+One evening his baby sister couldn't sleep. Mum sang. Dad walked up and down. Nothing helped.
+Kofi took down a small blue jar and opened the lid. Out came the sound of the sea.
+The baby closed her eyes. "I'll have to go back to the beach for a new one," Kofi whispered.`, q: [
+    Qe("What does Kofi collect?", "Sounds", "Stamps|Jars of jam|Shells", "{en:Some people collect stamps. Kofi collects sounds.}"),
+    FV("Hvilke lyder har Kofi på hylla?", "rain on a tent|a cat drinking milk|a school bell", "a dog barking|a train", "De tre lydene står i andre avsnitt."),
+    Qe("What helped the baby?", "The sound of the sea", "Mum's song|Warm milk|A walk with Dad", "Den blå krukka hadde lyden av havet i seg."),
+    Qn("Hvorfor må Kofi tilbake til stranda?", "Han har brukt opp lyden.", "Han har glemt krukka der.|Søsteren vil bade.|Han vil samle skjell.", "Lyden slapp ut da han åpnet krukka, så nå trenger han en ny.")] },
+  { t: "Stone soup", e: "🪨🍲", x: `This is an old folk tale. People tell it in many countries.
+A hungry traveller came to a village. "We have no food," said the people, and they closed their doors.
+"Then I'll make stone soup for everyone," said the traveller. She put a stone in a big pot of water. "Mmm! It only needs a carrot."
+A man found a carrot. A girl ran home for potatoes. Soon there were onions, beans and herbs in the pot.
+That evening the whole village ate together. "And all from a stone!" they said.`, q: [
+    Qn("Hva sa folk da den reisende kom?", "At de ikke hadde mat", "At hun var velkommen|At de var mette|At suppa var klar", "{en:We have no food}, sa de, og lukket dørene."),
+    Qn("Folk sa {en:We have no food}. Var det sant?", "Nei, de hadde mat hjemme.", "Ja, landsbyen var tom for mat.|Ja, de hadde bare steiner.|Nei, de hadde bare kaker.", "Senere kom de med gulrot, poteter, løk og bønner. Da hadde de mat likevel."),
+    FV("Hva havnet i gryta?", "a stone|a carrot|potatoes|onions", "fish|bread", "Se på avsnittet med mannen og jenta."),
+    Qe("What is the story about?", "Sharing", "Losing something|Being the strongest|How to find stones", "{en:Sharing} betyr «å dele». Da alle ga litt, ble det nok til alle."),
+    Qn("Hva var så lurt med steinen?", "Hun fikk alle til å gi litt hver.", "Hun fant en magisk stein.|Hun stjal maten.|Hun kjøpte grønnsaker.", "Steinen smakte ingenting! Det var alt det andre som gjorde suppa god.")] },
+  { t: "One wish too many", e: "🧞💧", x: `Zara found an old bottle on the beach. When she opened it, a very small genie climbed out. He yawned.
+"You get three wishes. Be quick, I'm tired."
+"I wish for a dog!" said Zara. Woof! There was a dog.
+"I wish that he could talk!" said Zara.
+"Finally!" said the dog. "I have so much to tell you. First of all, sand is terrible. And why is the sea so wet? And who are you? And when is lunch?"
+He talked for three hours. Zara looked at the genie. "I still have one wish, don't I?"`, q: [
+    RK("Sett det som skjer, i rekkefølge.", "Zara opens a bottle.|A dog appears.|The dog starts to talk.|Zara thinks about her last wish.", "Først kommer ånden, så hunden, og så begynner hunden å snakke."),
+    Qe("How many wishes has Zara used?", "Two", "One|Three|None", "Hun har ønsket seg en hund og at han kunne snakke. Hun har ett ønske igjen."),
+    Qn("Hva kommer Zara til å ønske seg nå, tror du?", "At hunden slutter å snakke", "Enda en hund|Mer sand|At det blir lunsj for ånden", "Hunden har snakket i tre timer. Tittelen, {en:One wish too many}, er også et spor."),
+    Qn("Hva betyr {en:he yawned}?", "Han gjespet.", "Han nøs.|Han lo.|Han vinket.", "Ånden sier at han er trøtt: {en:I'm tired.}")] },
+  { t: "The slowest runner", e: "🏃🥉", x: `Sam was always last. Last at school, last on the stairs, last in every race.
+On sports day he ran as fast as he could, but soon he was alone on the track. Then he saw Amir, the fastest boy in the class. Amir was sitting on the grass and holding his foot.
+Sam stopped. He put Amir's arm around his shoulders, and together they walked to the finish line.
+They were last. But nobody had ever heard such loud cheering.
+"Being last is not so bad," said Amir. "The view is good," said Sam.`, q: [
+    Qe("Why was Amir sitting on the grass?", "He had hurt his foot.", "He was lazy.|He had finished the race.|He was waiting for Sam.", "Han {en:was holding his foot}. Da har han vondt i foten."),
+    Qe("What did Sam do?", "He helped Amir to the finish line.", "He ran past Amir.|He won the race.|He went home.", "{en:Together they walked to the finish line.}"),
+    Qn("Hvorfor jublet folk så høyt?", "De syntes Sam gjorde noe fint.", "De trodde Sam vant.|De ville hjem.|Løpet var over i tide.", "De kom sist, men Sam stoppet for å hjelpe."),
+    Qn("Hva betyr {en:the view}?", "Utsikten", "Premien|Farten|Været", "Når man er bakerst, ser man alle de andre. Sam lager en vits!")] },
+  { t: "The bridge troll's birthday", e: "🌉🧌🎂", x: `Under the old bridge lived a troll. Whenever somebody crossed, he shouted, "Who's that on my bridge?" Everyone ran away.
+One Tuesday a girl stopped. "It's Ivy," she said. "Why do you always shout?"
+Nobody had ever asked him that before. "I like visitors," the troll mumbled, "but they never stay."
+"Maybe you could try hello," said Ivy.
+Next day a sign hung on the bridge: HELLO. IT IS MY BIRTHDAY ON SATURDAY. PLEASE BRING CAKE.
+On Saturday there was a queue all the way to the church.`, q: [
+    Qe("Why did people run away?", "The troll shouted.", "The bridge was broken.|Ivy scared them.|There was no cake.", "Han ropte {en:Who's that on my bridge?}, og folk ble redde."),
+    Qn("Hva ville trollet egentlig?", "Ha besøk", "Være alene|Skremme folk|Flytte", "{en:I like visitors, but they never stay.}"),
+    Qe("What was Ivy's advice?", "Say hello", "Shout louder|Bake a cake|Close the bridge", "{en:Maybe you could try hello.} {en:Advice} betyr «råd»."),
+    Qn("Kom det mange på bursdagen?", "Ja, det var en lang kø.", "Nei, bare Ivy kom.|Nei, ingen torde.|Det står ikke noe om det.", "{en:A queue all the way to the church}: en kø helt til kirka.")] },
+  { t: "Message in a bottle", e: "🍾🌊", x: `Dear finder,
+My name is Erin, and I am ten years old. I live on an island in Scotland with 60 people and 900 sheep. I threw this bottle into the sea on the 4th of March.
+Please write to me and tell me where you found it!
+Best wishes, Erin
+
+Dear Erin,
+I found your bottle on the 20th of August. I was walking my dog on a beach in the north of Norway. My dog wanted to eat the letter, so one corner is missing. Sorry!
+We have more reindeer than people here. Do you want to be pen friends?
+Best wishes, Aslak`, q: [
+    Qe("Where did Aslak find the bottle?", "On a beach in Norway", "On an island in Scotland|In a shop|On a boat", "{en:On a beach in the north of Norway.}"),
+    Qn("Omtrent hvor lenge var flaska i havet?", "Fem–seks måneder", "En uke|Seksten dager|Over et år", "Fra 4. mars til 20. august er det mellom fem og seks måneder."),
+    FY("Hva passer?", "There are more [sheep|people|reindeer] than [people|sheep|dogs] on Erin's island.", "Det er 900 sauer og 60 mennesker på øya."),
+    Qn("Hvorfor mangler det et hjørne av brevet?", "Hunden bet av det.", "Det ble ødelagt av vannet.|Erin rev det av.|Et reinsdyr spiste det.", "{en:My dog wanted to eat the letter, so one corner is missing.}"),
+    Qn("Hva har Erin og Aslak til felles?", "De bor steder der det er flere dyr enn folk.", "De har begge hund.|De bor i samme land.|De er begge ti år.", "Erin har 900 sauer rundt seg, og Aslak skriver at de har flere reinsdyr enn folk.")] },
+  { t: "The shadow", e: "🌇👤", x: `One evening my shadow didn't follow me home.
+I walked back and found it at the skatepark. It was doing a trick that I'm too scared to try.
+"Come on," I said. "It's late."
+My shadow shook its head and rolled down the ramp once more. It didn't fall.
+So I borrowed a board. My knees were shaking. I went down slowly, then a little faster. When I reached the bottom, my shadow was back under my feet, right where it belongs.`, q: [
+    Qe("Where was the shadow?", "At the skatepark", "At home|In the forest|At school", "{en:I walked back and found it at the skatepark.}"),
+    Qn("Hvordan føler fortelleren seg før turen ned?", "Redd", "Sint|Trøtt|Sulten", "{en:My knees were shaking}: Knærne skalv. Det gjør de ofte når man er redd."),
+    RK("Sett det som skjer, i rekkefølge.", "The shadow stays behind.|The writer finds it at the skatepark.|The writer borrows a board.|The shadow comes back.", "Skyggen kommer tilbake først når fortelleren har turt å prøve."),
+    Qn("Hva handler historien egentlig om?", "Å tørre noe man er redd for", "Å komme hjem for sent|Å miste brettet sitt|Å være uvenner", "Skyggen gjør det fortelleren *ikke* tør. Når fortelleren prøver selv, er skyggen på plass igjen.")] },
+  { t: "Grandad's shed", e: "🛖🔧", x: `Grandad's shed is full of broken things: clocks without hands, a radio with no sound and a chair with three legs.
+"Why don't you throw them away?" I asked.
+"Broken is not the same as finished," said Grandad, and he gave me a screwdriver.
+All winter we worked in the shed on Sundays. By April the radio could sing again, and the chair could stand.
+This summer I broke my arm. "Well," said Grandad with a smile, "you know what I always say."`, q: [
+    { type: "par", sp: "Hva er galt med tingene?", par: [["the clocks", "They have no hands."], ["the radio", "It has no sound."], ["the chair", "It has only three legs."]], sprak: "en", hint: HT, losning: "{en:Hands} på ei klokke er viserne. {en:Without} betyr «uten»." },
+    Qn("Hva betyr {en:hands} når det handler om ei klokke?", "Viserne", "Hendene|Tallene|Glasset", "Et ord kan ha flere betydninger. Ei klokke har ikke hender, men visere!"),
+    Qe("When did they work in the shed?", "On Sundays in the winter", "Every day in the summer|On Saturdays|At night", "{en:All winter we worked in the shed on Sundays.}"),
+    Qn("Hva er det bestefar *alltid sier*?", "At noe som er ødelagt, kan bli bra igjen", "At man skal kaste gamle ting|At man må være forsiktig|At radioen er for høy", "{en:Broken is not the same as finished.} Det gjelder også en brukket arm!")] }
+];
+ferdighet({
+  id: "e4-les", fag: "engelsk", trinn: 4, kap: SF, navn: "Fortellinger på engelsk", ikon: "📚", om: "Korte fortellinger med drager, geiter, gamle fabler og litt å tenke på.", lang: true,
+  forklar: () => [
+    { t: "Når du leser ei fortelling på engelsk, kan du begynne med tre spørsmål: **Hvem? Hvor? Hva skjer?**", f: punkter(["Who?", "Where?", "What happens?"]) },
+    { t: "Les hele teksten først. Du trenger ikke å stoppe ved hvert nye ord.", f: F.ark(en("Every morning a grey cat waits at the bus stop. When the bus comes, she jumps on …"), { tittel: "The cat on the bus" }) },
+    { t: "Noen svar står *rett i teksten*. Da finner du stedet og leser det en gang til.", f: setn(["She sits ", ["by the window", "gronn"], "."], 28) },
+    { t: "Andre svar må du *tenke deg til*. Smoky går av ved fisketorget. Teksten sier ikke hvorfor, men du vet hva katter liker!", f: kort([["🐈", ["cat"]], "+", ["🐟", ["fish market"]], "→", ["😋", ["…!"]]], { s: 19 }) },
+    { t: "En vanlig feil er å velge et svar bare fordi du *kjenner igjen et ord* fra teksten. Sjekk at hele svaret stemmer.", f: F.tabell([[en("The boy fell into the river."), "Hvem falt?"], [en("The girl saw it."), "Ikke hun!"]]) },
+    { t: "Noen av fortellingene er **fabler**: gamle historier om dyr som lærer oss noe. De finnes på nesten alle språk.", f: em("🦁🐭") }
+  ],
+  oppgave: (n, r) => lesT(LES4, n, r, n < 3 ? 3 : 4, .42)
+});
+
+/* ---------- Fakta og hverdagstekster ---------- */
+const FAKTA4 = [
+  { t: "The Blue Kettle Café", e: "🫖🍰", x: `Tomato soup with bread   £4.50
+Cheese sandwich   £3.80
+Baked potato with beans   £5.20
+Carrot cake   £2.90
+Tea   £1.80
+Hot chocolate   £2.40
+
+Children eat for half price on Wednesdays.
+Please tell us if you have an allergy.`, q: [
+    Qe("What is the cheapest thing on the menu?", "Tea", "Carrot cake|Hot chocolate|Cheese sandwich", "{en:Cheapest} betyr «billigst». Te koster £1.80, og det er minst."),
+    { type: "tall", sp: "Hvor mange pund koster gulrotkake og varm sjokolade til sammen?", svar: 5.3, enhet: "£", hint: "Finn {en:carrot cake} og {en:hot chocolate} på menyen, og legg sammen.", losning: "£2.90 + £2.40 = £5.30" },
+    Qn("Når er det lurt for barn å spise her?", "På onsdager", "På søndager|Om morgenen|På tirsdager", "{en:Children eat for half price on Wednesdays}: halv pris på onsdager."),
+    Qn("Du tåler ikke nøtter. Hva ber kafeen deg om?", "Å si fra", "Å gå et annet sted|Å ta med egen mat|Å betale mer", "{en:Please tell us if you have an allergy.}")] },
+  { t: "Today at the zoo", e: "🐧🦓", x: `10.00   Meet the keepers at the gate
+11.30   Feeding time: penguins
+13.00   Elephant bath
+14.15   Feeding time: lions
+15.30   Reptile talk (Can you hold a snake?)
+17.00   The zoo closes
+
+Please don't feed the animals. Don't knock on the glass.`, q: [
+    { type: "klokke", sp: "Når får pingvinene mat? Still klokka.", svar: [11, 30], steg: 15, hint: "{en:Feeding time} betyr «matetid».", losning: "Det står {en:11.30 Feeding time: penguins}." },
+    Qn("Hva kan du lære om klokka halv fire?", "Krypdyr", "Elefanter|Fugler|Løver", "Halv fire er 15.30. {en:Reptile} betyr «krypdyr», for eksempel slanger."),
+    FV("Hva får du *ikke* lov til?", "feed the animals|knock on the glass", "hold a snake|talk to the keepers", "{en:Please don't feed …} og {en:Don't knock …}"),
+    Qe("How long is the zoo open after the elephant bath?", "Four hours", "Two hours|One hour|Seven hours", "Badet begynner 13.00, og dyreparken stenger 17.00. Det er fire timer.")] },
+  { t: "Lost and found", e: "🧣🔍", x: `FOUND in the school hall:
+- one blue umbrella with white dots
+- a pair of glasses in a green case
+- a lunch box with a very old sandwich
+- one football boot, size 34
+
+Ask Mr Khan in room 12. He is there every day from 8.30 to 9.
+On Friday we will give the rest to charity. (Not the sandwich.)`, q: [
+    Qe("Where can you get your things back?", "In room 12", "In the school hall|At the shop|In the library", "{en:Ask Mr Khan in room 12.}"),
+    Qn("Hva er funnet?", "Briller, en paraply, en matboks og en fotballsko", "Briller, ei lue og to fotballsko|En paraply, en jakke og et eple|Et par votter og ei bok", "{en:Glasses} er briller, og {en:one football boot} er *én* fotballsko."),
+    Qn("Hva skjer med tingene på fredag?", "De blir gitt bort.", "De blir kastet.|De blir solgt på skolen.|De blir liggende.", "{en:Charity} er å gi til noen som trenger det."),
+    Qn("Hva er vitsen i den siste setningen?", "Ingen vil ha det gamle smørbrødet.", "Smørbrødet er det beste.|Herr Khan er sulten.|Smørbrødet er dyrt.", "{en:Not the sandwich} betyr at de ikke gir bort det gamle smørbrødet.")] },
+  { t: "The weather this weekend", e: "🌦️", x: `Friday evening: Heavy rain and strong wind in the west. Stay at home if you can!
+Saturday: The rain stops in the morning. Cloudy, 12 degrees.
+Sunday: Sunny and warm, 19 degrees. A perfect day for the beach, but remember your sun cream.
+Monday: Fog in the morning. Drive carefully.`, q: [
+    Qn("Du vil på stranda. Hvilken dag velger du?", "Søndag", "Fredag|Lørdag|Mandag", "{en:Sunday: Sunny and warm … A perfect day for the beach.}"),
+    FY("Hva passer?", "It is [cloudy|sunny|snowy] on Saturday and [foggy|sunny|windy] on Monday morning.", "Lørdag: {en:cloudy}. Mandag: {en:fog in the morning}."),
+    Qe("How warm is it on Saturday?", "12 degrees", "19 degrees|7 degrees|2 degrees", "{en:Saturday: … Cloudy, 12 degrees.}"),
+    Qn("Hvorfor må man kjøre forsiktig på mandag?", "Det er tåke.", "Det er is på veien.|Det regner kraftig.|Sola blender.", "{en:Fog} betyr «tåke». Da ser man ikke så langt.")] },
+  { t: "Grow a bean in a jar", e: "🫘🌱", x: `You need: a glass jar, kitchen paper, water and one dry bean.
+1. Fold the paper and put it inside the jar.
+2. Pour in a little water, so that the paper is wet.
+3. Put the bean between the paper and the glass.
+4. Place the jar by a window. Keep the paper wet.
+After a few days you can see a small root. It always grows down, even if you turn the jar upside down!`, q: [
+    RK("Sett det du gjør, i rekkefølge.", "Fold the paper.|Pour in water.|Put in the bean.|Place the jar by a window.", "Følg tallene i oppskriften."),
+    FV("Hva trenger du?", "a jar|paper|water|a bean", "soil|a spoon", "Du trenger ikke jord ({en:soil}) for å få bønna til å spire."),
+    Qn("Hvor skal bønna ligge?", "Mellom papiret og glasset", "Under glasset|I ei potte med jord|Oppå lokket", "{en:Between the paper and the glass.} Da kan du se den vokse!"),
+    Qe("Which way does the root grow?", "Down", "Up|Towards the window|It doesn't grow", "{en:It always grows down.} Roten vet hvor «ned» er.")] },
+  { t: "Animals that never meet", e: "🐻‍❄️🐧", x: `In cartoons, polar bears and penguins are sometimes friends. In real life they never meet.
+Polar bears live in the Arctic, in the far north. You can find them on Svalbard, for example.
+Wild penguins live in the south. Many live in Antarctica, but some live in warmer places like South Africa.
+So why don't polar bears eat penguins? Because they live at opposite ends of the Earth!`, q: [
+    { type: "sorter", sp: "Hva passer til hvilket dyr?", kurver: ["🐻‍❄️ Polar bears", "🐧 Penguins"], ting: [["the Arctic", 0], ["Svalbard", 0], ["Antarctica", 1], ["South Africa", 1]], sprak: "en", hint: HT, losning: "Isbjørnen lever i nord: i Arktis og på Svalbard. Pingvinene lever i sør: i Antarktis og Sør-Afrika." },
+    Qe("Why don't polar bears eat penguins?", "They live far away from each other.", "Penguins are too fast.|They are good friends.|Polar bears only eat plants.", "{en:They live at opposite ends of the Earth!}"),
+    Qn("Hva betyr {en:in real life}?", "I virkeligheten", "I en tegneserie|På Nordpolen|I gamle dager", "Det er det motsatte av {en:in cartoons}, altså i tegneserier."),
+    JN("Do all penguins live in cold places?", false, "{en:Some live in warmer places like South Africa.}")] },
+  { t: "Busy bees", e: "🐝🍯", x: `A honeybee is small, but she works hard. On one trip she can visit 50 to 100 flowers.
+When she finds a good place, she flies home and dances! The dance tells the other bees where the flowers are.
+One bee makes less than a teaspoon of honey in her whole life. So a jar of honey is the work of many, many bees.
+Bees also help plants to make fruit. Without them we would have fewer apples and strawberries.`, q: [
+    Qe("Why does the bee dance?", "To tell the others where the flowers are", "To keep warm|To scare birds|Because she is happy", "{en:The dance tells the other bees where the flowers are.}"),
+    Qn("Hvor mye honning lager ei bie i løpet av livet?", "Mindre enn ei teskje", "Et helt glass|Femti teskjeer|Ingenting", "{en:Less than a teaspoon} betyr «mindre enn ei teskje»."),
+    Qn("Hvorfor er biene viktige for oss?", "De hjelper plantene med å lage frukt.", "De spiser epler.|De vanner blomstene.|De passer på dyrene.", "{en:Bees also help plants to make fruit.}"),
+    FY("Hva passer?", "On one trip a bee can visit up to [100|5|1,000] flowers.", "{en:50 to 100 flowers} på én tur.")] },
+  { t: "Talent show!", e: "🎤🎪", x: `Can you sing, juggle or burp the alphabet?
+The school talent show is on Friday the 14th of March at 6 p.m. in the gym.
+You can be alone or in a group, but no more than five people. You have three minutes.
+Write your name on the list outside the office before the 7th of March.
+Tickets: £1 at the door. All the money goes to new library books.`, q: [
+    Qn("Når må du melde deg på?", "Før 7. mars", "Samme dag som showet|Før 14. april|Klokka seks", "{en:Write your name on the list … before the 7th of March.}"),
+    Qe("How many people can be in a group?", "Five or fewer", "Six|As many as you like|Only one", "{en:No more than five people} betyr «ikke mer enn fem»."),
+    Qn("Hva skal pengene brukes til?", "Nye bøker", "Premier|Mat|En ny gymsal", "{en:All the money goes to new library books.}"),
+    Qe("When does the show start?", "At six in the evening", "At six in the morning|At three o'clock|At five o'clock", "{en:6 p.m.} er klokka seks om kvelden.")] },
+  { t: "Why is the sea salty?", e: "🌊🧂", x: `Have you ever tasted sea water? It is very salty!
+When it rains, the water runs over rocks and picks up tiny bits of salt. Rivers carry the salt to the sea.
+The sun warms the sea, and some of the water rises into the air. But the salt can't fly! It stays in the sea.
+This has happened for millions of years, so there is a lot of salt in the sea today.`, q: [
+    RK("Hvordan havner saltet i havet? Sett det i rekkefølge.", "Rain falls on rocks.|The water picks up salt.|Rivers carry it to the sea.|The salt stays in the sea.", "Regnet tar med seg salt fra steinene, og elvene frakter det ut."),
+    Qn("Hvorfor blir ikke saltet borte?", "Bare vannet stiger opp i lufta.", "Fiskene passer på det.|Det er for kaldt.|Det synker inn i steinene.", "Sola varmer vannet, så noe av det stiger. Saltet blir igjen."),
+    Qn("Hva betyr {en:tiny bits}?", "Bitte små biter", "Store steiner|Lange elver|Mye vann", "{en:Tiny} betyr «bitte liten»."),
+    Qe("How long have the rivers carried salt to the sea?", "For millions of years", "For a hundred years|Since last year|For one day", "{en:This has happened for millions of years.}")] },
+  { t: "Email from the school kitchen", e: "🍽️📧", x: `Subject: New lunch menu
+Dear pupils,
+Next week we start with a new menu. You asked for less soup and more fruit, and we listened!
+Monday: pasta. Tuesday: fish and rice. Wednesday: vegetable soup (sorry, we still love soup). Thursday: chicken wraps. Friday: YOU decide!
+Send us your idea for Friday before tomorrow at noon. It must be healthy, and it must have at least one vegetable.
+Best wishes, Rosa and Bill`, q: [
+    Qe("Who wrote the email?", "The people who make the food", "The pupils|The head teacher|A farmer", "Den er fra skolekjøkkenet, og Rosa og Bill har skrevet under."),
+    Qn("Hva hadde elevene bedt om?", "Mindre suppe og mer frukt", "Mer suppe|Pizza hver dag|Lengre friminutt", "{en:You asked for less soup and more fruit.}"),
+    FV("Hva må matideen til fredag være?", "healthy|with a vegetable", "sweet|cheap", "{en:It must be healthy, and it must have at least one vegetable.}"),
+    Qn("Når er fristen for å sende inn forslag?", "Klokka tolv i morgen", "På fredag|I kveld|Neste uke", "{en:Before tomorrow at noon.} {en:Noon} er klokka tolv midt på dagen.")] },
+  { t: "The slowest animal", e: "🦥", x: `The sloth lives high up in the trees in Central and South America. It is one of the slowest animals in the world.
+A sloth eats leaves, and leaves don't give much energy. That is why it moves so slowly.
+Tiny green plants called algae grow in its fur. They make the sloth look green, so it is hard to see among the leaves. Clever!
+On the ground a sloth can hardly walk, but in water it is a good swimmer.`, q: [
+    Qn("Hvorfor er dovendyret så tregt?", "Maten gir lite energi.", "Det er alltid trøtt av å svømme.|Det er for tungt.|Det er redd for å falle.", "{en:Leaves don't give much energy. That is why it moves so slowly.}"),
+    Qe("What makes the sloth look green?", "Algae in its fur", "The leaves it eats|Green eyes|Green paint", "{en:Tiny green plants called algae grow in its fur.}"),
+    Qn("Hvorfor er det lurt for dovendyret å være litt grønt?", "Da er det vanskelig å få øye på.", "Da blir det varmere.|Da blir det raskere.|Da smaker bladene bedre.", "{en:It is hard to see among the leaves.} Rovdyr finner det ikke så lett."),
+    FY("Hva passer?", "The sloth is a good [swimmer|walker|jumper], but it can hardly [walk|swim|eat] on the ground.", "{en:Can hardly} betyr «kan nesten ikke».")] },
+  { t: "Book review: The Moon Dog", e: "🌙🐕⭐⭐⭐⭐", x: `The Moon Dog is about Ada, who finds a silver dog in her garden. The dog comes from the moon, and it wants to go home.
+I liked this book because it is exciting and a little sad. My favourite character is Ada's grandad. He builds a rocket out of an old bath!
+I didn't like the beginning. It was too slow, and nothing happened for twenty pages.
+I give it four stars out of five. Read it if you like space and animals.
+Written by Noah, 10`, q: [
+    Qn("Hva slags tekst er dette?", "En bokanmeldelse", "Ei oppskrift|En nyhet|Et brev til Ada", "{en:Review} betyr «anmeldelse». Noah skriver hva han synes om boka."),
+    { type: "sorter", sp: "Hva likte Noah, og hva likte han ikke?", kurver: ["👍 Likte", "👎 Likte ikke"], ting: [["It is exciting.", 0], ["Grandad builds a rocket.", 0], ["It is a little sad.", 0], ["The beginning is slow.", 1]], sprak: "en", hint: "Let etter {en:I liked} og {en:I didn't like}.", losning: "Han likte at den er spennende og litt trist, og han likte bestefaren. Begynnelsen var for treg." },
+    Qe("What does the dog want?", "To go home to the moon", "To live with Ada|A new bath|To find a friend", "{en:The dog comes from the moon, and it wants to go home.}"),
+    Qn("Hvem bør lese boka, ifølge Noah?", "De som liker verdensrommet og dyr", "De som liker matematikk|Alle under fem år|De som liker trege bøker", "{en:Read it if you like space and animals.}")] },
+  { t: "Interview with a baker", e: "🥖👩‍🍳", x: `Q: When do you get up?
+A: At three o'clock in the morning! The bread must be ready before people go to work.
+Q: Isn't that hard?
+A: It was at first. Now I love it. The town is quiet, and I can watch the sun rise.
+Q: What is the most difficult thing to bake?
+A: Croissants. They need three days if you want to do it properly.
+Q: Do you eat a lot of cake?
+A: No! I work with cake all day. When I come home, I want soup.`, q: [
+    Qn("Hvorfor må bakeren stå opp så tidlig?", "Brødet må være klart før folk skal på jobb.", "Bakeren får ikke sove.|Det er for varmt om dagen.|Butikken stenger klokka seks.", "{en:The bread must be ready before people go to work.}"),
+    Qe("What does the baker like about the early mornings?", "It is quiet.", "The shop is full.|There is free cake.|It is cold.", "{en:The town is quiet, and I can watch the sun rise.}"),
+    Qe("What does the baker want after work?", "Soup", "Cake|Croissants|Bread", "{en:When I come home, I want soup.}"),
+    Qn("Hva betyr {en:do it properly}?", "Gjøre det skikkelig", "Gjøre det fort|La være|Gjøre det om natta", "Croissanter trenger tre dager hvis de skal bli *skikkelig* gode.")] },
+  { t: "The northern lights", e: "🌌💚", x: `On clear winter nights in the north, green light sometimes dances across the sky. These are the northern lights.
+The light begins with the sun. The sun sends out tiny particles, and some of them hit the air high above us. Then the air glows.
+Green is the most common colour, but the lights can also be pink, purple or red.
+Long ago people had many stories about them. In some places children were told not to wave at the lights, or the lights would come and take them!`, q: [
+    Qn("Når er det lettest å se nordlys?", "På klare vinternetter", "På solfylte dager|Når det regner|Midt på sommeren", "{en:On clear winter nights in the north.} Det må være mørkt og klart."),
+    Qe("Where does the light begin?", "With the sun", "With the moon|In the sea|On the ground", "{en:The light begins with the sun.}"),
+    Qe("Which colour is most common?", "Green", "Pink|Red|Purple", "{en:Green is the most common colour.}"),
+    Qn("Hva fikk barn høre i gamle dager?", "At de ikke måtte vinke til nordlyset", "At de skulle telle lysene|At de måtte synge|At nordlyset var farlig for øynene", "{en:Children were told not to wave at the lights.}")] },
+  { t: "For sale and wanted", e: "🏷️", x: `FOR SALE: Red bike for ages 8–11. New tyres, old bell. £25. Call Nina after 5 p.m.
+FREE: Three kittens, two black and one white. They need a home with a garden. Ask at number 9.
+WANTED: Somebody who can teach me the drums. I can teach you chess. My neighbours say please hurry. Oliver, flat 4
+FOR SALE: 200 comics. £15 for all of them or 10p each. My mum says I must choose between the comics and my bed.`, q: [
+    { type: "par", sp: "Hvem bør svare på hvilken annonse?", par: [["En som vil ha et kjæledyr", en("Three kittens")], ["En som kan spille trommer", en("Oliver, flat 4")], ["En som har vokst fra sykkelen sin", en("Red bike")]], hint: "{en:Wanted} betyr «ønskes».", losning: "Kattungene trenger et hjem, Oliver vil lære trommer, og Nina selger en sykkel." },
+    { type: "tall", sp: "Hvor mange pund sparer du hvis du kjøper *alle* tegneseriene samlet, og ikke én og én?", svar: 5, enhet: "£", hint: "10p er ti pence. Det er 100 pence i et pund. Hva koster 200 blader à 10p?", losning: "200 · 10p = 2000p = £20. Alle samlet koster £15. Du sparer £5." },
+    Qn("Hva får den som lærer Oliver å spille trommer?", "Sjakktimer", "En sykkel|Femten pund|En kattunge", "{en:I can teach you chess.}"),
+    Qn("Hvorfor må tegneseriene selges?", "Det er ikke plass til dem.", "De er kjedelige.|Selgeren skal flytte.|De er ødelagte.", "Mamma sier at selgeren må velge mellom bladene og senga si.")] },
+  { t: "How to be a good pen friend", e: "✉️🌍", x: `Many children learn English by writing to a pen friend. Here are five tips:
+1. Tell your friend about ordinary things. Your lunch may be exciting to somebody on the other side of the world!
+2. Always ask a question. Then it is easier to answer.
+3. Don't be afraid of mistakes. Your friend is learning, too.
+4. Never write your address, your password or your phone number without asking an adult.
+5. Be patient. A good letter takes time.`, q: [
+    Qn("Hvorfor skal du alltid stille et spørsmål?", "Da er det lettere å svare.", "Da blir brevet kortere.|Da får du flere frimerker.|Da slipper du å skrive selv.", "{en:Always ask a question. Then it is easier to answer.}"),
+    FV("Hva skal du *ikke* skrive uten å spørre en voksen?", "your address|your password|your phone number", "what you eat|a question", "Dette er tips nummer 4."),
+    Qn("Hva betyr {en:be patient}?", "Vær tålmodig", "Vær syk|Vær rask|Vær morsom", "{en:A good letter takes time.} Da må du vente."),
+    Qe("What does tip 3 say?", "It's OK to make mistakes.", "Never make mistakes.|Write very fast.|Only write in your own language.", "{en:Don't be afraid of mistakes.}")] },
+  { t: "A city under the ground", e: "🐜🏙️", x: `An ants' nest is like a city. There are roads, bedrooms, a nursery for the babies and rooms full of food.
+Every ant has a job. Some look for food, some clean, and some look after the eggs.
+Ants can carry things that are many times heavier than themselves. If you could do the same, you could lift a cow!
+They don't have ears like we do. Instead, they feel the ground shake with their feet. And they talk with smells. When an ant finds sugar, it leaves a trail of smell all the way home, so the others can follow it.`, q: [
+    { type: "par", sp: "Hva hører sammen?", par: [["a nursery", "a room for babies"], ["a trail", "something you can follow"], ["a nest", "a home for ants"]], sprak: "en", hint: "Let etter ordene i teksten, og se hva som står rundt dem.", losning: "{en:Nursery} er et rom for de små, {en:trail} er et spor, og {en:nest} er bolet til maurene." },
+    Qn("Hvordan forteller en maur at den har funnet sukker?", "Den lager et spor av lukt.", "Den roper.|Den danser.|Den banker med beina.", "{en:It leaves a trail of smell all the way home.}"),
+    Qe("How do ants hear?", "They feel the ground shake.", "With big ears|With their eyes|They ask each other.", "{en:They feel the ground shake with their feet.}"),
+    Qn("Hvorfor sammenligner teksten maurtua med en by?", "Alle har en jobb, og det finnes veier og rom.", "Det bor mennesker der.|Den er bygd av hus.|Det er butikker der.", "Første og andre avsnitt forklarer hva som ligner.")] },
+  { t: "Sunshine in the shade", e: "🏔️🪞☀️", x: `In the town of Rjukan in Norway the mountains are so high that the sun can't reach the town in winter. For almost six months, people lived in the shade.
+In 2013 they found a solution. They put three big mirrors on top of the mountain. The mirrors turn with the sun and send the light down to the square.
+Now people can sit in the sunshine in the middle of winter and drink hot chocolate.
+A man had this idea already in 1913. It took a hundred years before it came true!`, q: [
+    Qn("Hva var problemet i byen?", "Sola nådde ikke ned om vinteren.", "Det var for varmt om sommeren.|Det regnet hele tida.|Fjellene raste.", "{en:The mountains are so high that the sun can't reach the town in winter.}"),
+    Qe("What did they put on the mountain?", "Three mirrors", "Three lamps|A big window|A new sun", "{en:They put three big mirrors on top of the mountain.} {en:Mirror} betyr «speil»."),
+    Qn("Hvor lang tid gikk det fra ideen kom, til speilene var på plass?", "Hundre år", "Seks måneder|Tretten år|Tre år", "Fra 1913 til 2013 er det hundre år."),
+    Qn("Hva betyr {en:it came true}?", "Det ble virkelighet.", "Det ble glemt.|Det ble dyrt.|Det ble feil.", "Ideen fra 1913 ble til noe ekte i 2013."),
+    Qn("Hva betyr {en:the square} her?", "Torget", "Kvadratet|Fjelltoppen|Skolen", "{en:Square} kan bety både «firkant» og «torg». Folk sitter der og drikker sjokolade, så det må være torget.")] }
+];
+ferdighet({
+  id: "e4-fakta", fag: "engelsk", trinn: 4, kap: SF, navn: "Fakta, skilt og menyer", ikon: "🗞️", om: "Les det folk leser hver dag: menyer, programmer, værmeldinger, e-poster og faktatekster.", lang: true,
+  forklar: () => [
+    { t: "Ikke alt vi leser er fortellinger! Skilt, menyer, værmeldinger og oppskrifter er også tekster.", f: em("🗺️🍽️🌦️📧") },
+    { t: "Se først på *formen*. Er det en liste med priser? Da er det en meny. Er det klokkeslett? Da er det et program.", f: F.tabell([[en("Tomato soup"), "£4.50"], [en("Carrot cake"), "£2.90"], [en("Tea"), "£1.80"]]) },
+    { t: "I slike tekster trenger du ikke å lese alt. **Let** etter akkurat det du lurer på: et tall, en dag eller et navn.", f: F.ark("11.30   " + en("Feeding time: penguins") + "\n14.15   " + en("Feeding time: lions"), { tittel: en("Today at the zoo") }) },
+    { t: "I en **faktatekst** bør du lese saktere. Se etter ord som forklarer: {en:because} (fordi), {en:so} (så) og {en:that is why} (det er derfor).", f: setn(["Leaves don't give much energy. ", ["That is why", "rod"], " it is slow."], 21) },
+    { t: "Pass på! {en:Before the 7th} er ikke det samme som {en:on the 7th}. Små ord bestemmer mye.", f: F.tabell([[en("before"), "før"], [en("after"), "etter"], [en("at least"), "minst"], [en("no more than"), "ikke mer enn"]]) }
+  ],
+  oppgave: (n, r) => lesT(FAKTA4, n, r, n < 3 ? 3 : 4, .42)
+});
+
+/* ---------- Lytt ---------- */
+// Et lite romvesen med valgfri farge, øyne, armer og horn
+const vesen = (f, oy, ar, ho) => { const W = 150, y0 = 34, arm = (i, v) => { const h = 78 + i * 18, s = v ? -1 : 1, x = 75 + s * 38; return `<path d="M${x} ${h} q${s * 12} ${-4 - i * 2} ${s * 24} 6" fill="none" stroke="${FARGE[f]}" stroke-width="9" stroke-linecap="round"/><circle cx="${x + s * 25}" cy="${h + 7}" r="5.5" fill="${FARGE[f]}"/>`; }; return F.svg(W, 158, `${Array.from({ length: ho }, (_, i) => { const x = 75 + (i - (ho - 1) / 2) * 20; return `<path d="M${x - 6} ${y0 + 10} L${x} 8 L${x + 6} ${y0 + 10} Z" fill="${FARGE.gul}" stroke="#1d1a2f" stroke-width="2.5" stroke-linejoin="round"/>`; }).join("")}${Array.from({ length: ar }, (_, i) => arm(i >> 1, i % 2)).join("")}<rect x="54" y="126" width="14" height="24" rx="6" fill="${FARGE[f]}"/><rect x="82" y="126" width="14" height="24" rx="6" fill="${FARGE[f]}"/><rect x="33" y="${y0}" width="84" height="100" rx="38" fill="${FARGE[f]}" stroke="#1d1a2f" stroke-width="2.5"/>${Array.from({ length: oy }, (_, i) => { const x = 75 + (i - (oy - 1) / 2) * 19; return `<circle cx="${x}" cy="66" r="8.5" fill="#fff" stroke="#1d1a2f" stroke-width="2"/><circle cx="${x}" cy="67" r="3.6" fill="#1d1a2f"/>`; }).join("")}<path d="M58 96 q17 16 34 0" fill="none" stroke="#1d1a2f" stroke-width="3" stroke-linecap="round"/>`, { maks: 140, alt: "Et romvesen" }); };
+const VF = R("green#gronn#grønt\nblue#bla#blått\npurple#lilla#lilla\norange#oransje#oransje\npink#rosa#rosa"), ant = (n, a, b) => `${eTall(n)} ${n === 1 ? a : b}`;
+const lyttVesen = k => r => { const c = r.av(VF), c2 = r.av(VF.filter(x => x !== c)), oy = r.hel(1, 4), ar = r.hel(2, 6), ho = r.hel(1, 3), an2 = (v, l, h) => r.av([v - 1, v + 1].filter(x => x >= l && x <= h)), T1 = k < 3 ? `My alien is ${c[0]}. It has ${ant(oy, "eye", "eyes")} and ${ant(ar, "arm", "arms")}.` : `This is my friend from space. It has ${ant(ar, "arm", "arms")}, ${ant(oy, "eye", "eyes")} and ${ant(ho, "horn", "horns")}. It is not ${c2[0]}. It is ${c[0]}.`, H = k < 3 ? 0 : ho, v = [[c, an2(oy, 1, 4), ar, H], [c, oy, an2(ar, 2, 6), H], k < 3 ? [c2, oy, ar, H] : r.av([[c2, oy, ar, H], [c, oy, ar, an2(ho, 1, 3)]])]; return { type: "valg", sp: "Lytt. Hvilket romvesen er det?", ...lytt(T1), svar: { f: vesen(c[1], oy, ar, H) }, feil: v.slice(0, k < 2 ? 2 : 3).map(x => ({ f: vesen(x[0][1], x[1], x[2], x[3]) })), hint: `{en:Eyes} er øyne, og {en:arms} er armer.${k < 3 ? "" : " {en:Horns} er horn."} Tell nøye!`, losning: `${en(T1)} Romvesenet er ${c[2]} med ${og([`${oy} ${oy > 1 ? "øyne" : "øye"}`, `${ar} armer`, ...(k < 3 ? [] : [`${ho} horn`])])}.` }; };
+// Beskjed over høyttaler: tog, spor og tid
+const lyttTog = k => r => { const st = r.av(["Redhill Bay", "Foxbridge", "Mossford", "Applecombe", "Greenwick", "Sandy Cove"]), sp0 = r.hel(2, 12), t = r.hel(7, 11), m = r.av(k < 4 ? [15, 30, 45] : [5, 10, 20, 25, 35, 40, 50, 55]), ny = r.av([1, 2, 3, 4, 5, 6, 7, 8, 9].filter(x => x !== sp0)), sent = r.av([5, 10, 15, 20]), tid = `${eTall(t)} ${m === 5 ? "oh five" : eTall(m)}`, T1 = k < 4 ? `The train to ${st} leaves from platform ${eTall(sp0)} at ${tid}.` : `Attention, please! The ${tid} train to ${st} does not leave from platform ${eTall(sp0)} today. It leaves from platform ${eTall(ny)}. The train is ${eTall(sent)} minutes late.`; if (k < 4 && r.sjanse(.5)) return { type: "klokke", sp: `Du er på togstasjonen. Når går toget til ${st}?`, ...lytt(T1), svar: [t, m], steg: 15, hint: "Lytt etter tallene helt til slutt: først timen, så minuttene.", losning: `${en(T1)} Toget går ${t}.${String(m).padStart(2, "0")}.` }; const hv = k >= 4 && r.sjanse(.5); return { type: "tall", sp: hv ? "Hvor mange minutter forsinket er toget?" : "Hvilken plattform går toget fra?", ...lytt(T1), svar: hv ? sent : k < 4 ? sp0 : ny, hint: hv ? "{en:Late} betyr «sen, forsinket»." : k < 4 ? "Tallet kommer rett etter {en:platform}." : "Du hører to plattformer. Lytt etter {en:not}!", losning: `${en(T1)} ${hv ? `Toget er ${sent} minutter forsinket.` : `Toget går fra plattform ${k < 4 ? sp0 : ny}.`}` }; };
+const LYTT4 = R(`Hello, Mia. This is Grandma. I have made too many buns. Can you come and eat some?#Hvorfor ringer bestemor?#Hun har bakt for mange boller.#Hun er syk.|Hun vil låne en bolle.|Hun har glemt oppskriften.#{en:Too many buns} betyr «for mange boller».
+Good morning, class. Please open your books at page thirty-two.#Hvilken side skal dere slå opp på?#32#23|30|22#{en:Thirty-two} er 32.
+I have a cat and a fish. I want a dog, but Dad says no.#Hvilke kjæledyr har jenta?#En katt og en fisk#En katt og en hund|Bare en hund|En fisk og en hund#Hun *ønsker* seg en hund ({en:I want}), men hun *har* katt og fisk.
+It's half past seven. Hurry up, or you will miss the bus!#Hva må du gjøre?#Skynde deg#Vente|Gå og legge deg|Ringe bussen#{en:Hurry up} betyr «skynd deg», og {en:miss the bus} er å komme for sent til bussen.
+Can I pay by card? No, sorry. Only cash today.#Hvordan kan man betale?#Bare med kontanter#Bare med kort|Med kort eller mobil|Det er gratis#{en:Only cash} betyr «bare kontanter», altså mynter og sedler.
+The library closes in ten minutes. Please bring your books to the desk.#Hva skal skje om ti minutter?#Biblioteket stenger.#Biblioteket åpner.|Det blir høytlesing.|Bøkene blir solgt.#{en:Closes} betyr «stenger».
+I like the blue shoes, but they are too small. I'll take the brown ones.#Hvilke sko kjøper han?#De brune#De blå|Begge parene|Ingen#De blå er for små. {en:I'll take the brown ones}: Han tar de brune.
+My brother is twelve, my sister is seven, and I am in the middle.#Hvor gammel kan den som snakker, være?#Ni#Tolv|Fem|Fjorten#{en:In the middle} betyr «i midten». Da er alderen mellom sju og tolv.
+We went camping last weekend. It rained the whole time, but it was still fun.#Hvordan var turen?#Våt, men gøy#Tørr og kjedelig|Våt og kjedelig|Solrik og gøy#{en:It rained the whole time, but it was still fun.}
+Please take off your shoes and leave them by the door.#Hva skal du gjøre med skoene?#Sette dem ved døra#Ta dem på|Bære dem med deg|Vaske dem#{en:Take off} betyr «ta av», og {en:by the door} betyr «ved døra».
+The match was very close. We scored in the last minute and won three–two.#Hvordan gikk kampen?#De vant 3–2.#De tapte 3–2.|Den endte 2–2.|De vant 3–0.#{en:Won} er fortid av {en:win}, altså «vant».
+You can have the red one or the green one, but not both.#Hvor mange kan du få?#Én#To|Ingen|Så mange du vil#{en:Not both} betyr «ikke begge».
+First turn left, then go straight on. The museum is next to the church.#Hvor ligger museet?#Ved siden av kirka#Bak kirka|Rett over gata for skolen|Til venstre for parken#{en:Next to} betyr «ved siden av».
+I was going to bake a cake, but we had no eggs, so I made biscuits instead.#Hva lagde hun?#Kjeks#Kake|Egg|Ingenting#{en:Instead} betyr «i stedet». Hun hadde ikke egg til kaka.
+Do you want to come to the cinema on Saturday? I'd love to, but I'm visiting my dad then.#Kommer vennen på kino?#Nei, vennen skal til pappaen sin.#Ja, på lørdag.|Ja, men på søndag.|Nei, vennen er syk.#{en:I'd love to, but …} er en høflig måte å si nei på.
+Remember your swimsuit and a towel tomorrow. You don't need any food.#Hva skal dere i morgen, tror du?#Svømme#Gå på ski|Lage mat|Dra på kino#{en:Swimsuit} er badedrakt eller badebukse, og {en:towel} er håndkle.
+It isn't Tom's bike. Tom's bike has a basket. This one belongs to Zara.#Hvem eier sykkelen?#Zara#Tom|Ingen vet det|Begge to#{en:Belongs to} betyr «tilhører».
+When I was little, I was afraid of dogs. Now I have three!#Hva har endret seg?#Hun liker hunder nå.#Hun er blitt redd for hunder.|Hun har solgt hundene.|Hun vil ha katt.#{en:When I was little} betyr «da jeg var liten». {en:Now} betyr «nå».
+If it rains tomorrow, the sports day will be on Thursday instead.#Når er idrettsdagen hvis det er *sol* i morgen?#I morgen#På torsdag|Den blir avlyst|Neste uke#{en:If it rains} betyr «hvis det regner». Bare da blir den flyttet til torsdag.
+There were ten biscuits in the box this morning. Now there are only two, and the dog looks very happy.#Hva har skjedd?#Hunden har spist åtte kjeks.#Hunden har spist to kjeks.|Hunden har bakt kjeks.|Noen har kjøpt flere kjeks.#Ti minus to er åtte. Og hunden ser fornøyd ut!
+I don't mind snakes, and spiders are fine. But please keep that chicken away from me!#Hva er han redd for?#Høner#Slanger|Edderkopper|Alt#{en:I don't mind} betyr «det gjør meg ikke noe». {en:Chicken} er ei høne.
+Everybody in my family plays an instrument except Dad. He plays football.#Hvem i familien spiller *ikke* et instrument?#Pappa#Mamma|Alle|Ingen#{en:Except Dad} betyr «unntatt pappa».
+You should have told me earlier! I have already bought the tickets.#Hvorfor er hun litt oppgitt?#Hun fikk vite det for sent.#Hun mistet billettene.|Hun er for tidlig ute.|Billettene var utsolgt.#{en:Earlier} betyr «tidligere», og {en:already bought} betyr «allerede kjøpt».
+Grandad says he is seventy in the head, but only seven in the legs.#Hva synes bestefar om beina sine?#At de er spreke#At de er gamle|At de er for korte|At de gjør vondt#{en:Only seven in the legs}: Han mener at beina er som på en sjuåring.
+Leave your bags here. We'll come back for them after the film.#Når skal de hente sekkene?#Etter filmen#Før filmen|I morgen|Med en gang#{en:After the film} betyr «etter filmen».
+The doctor says I can go back to school on Wednesday if my cough is gone.#Hva må til for at gutten kan gå på skolen på onsdag?#At hosten er borte#At legen kommer|At det er sol|At han tar bussen#{en:If my cough is gone} betyr «hvis hosten min er borte».`);
+const lytt4 = k => r => { const x = r.av(vindu(LYTT4, k, .42)); return { type: "valg", sp: `Lytt. ${x[1]}`, ...lytt(x[0]), svar: x[2], feil: L(x[3]), hint: "Lytt en gang til. Hvilke ord kjenner du igjen fra spørsmålet?", losning: `${en(x[0])}\n${x[4]}` }; };
+// Hør et spørsmål, velg det som passer å svare
+const SVAR4 = R(`Where is the bathroom?#It's upstairs, on the left.#It's half past three.|Yes, I have one.|I take a bath.
+How old is your sister?#She's six.#She's fine, thanks.|She's called Ivy.|She's at school.
+What time does the film start?#At seven o'clock.#On Friday and Saturday.|It's very funny.|Two hours.
+Would you like some more soup?#No, thank you. I'm full.#Yes, I like you.|It's in the bowl.|I made it yesterday.
+Whose jacket is this?#I think it's Leo's.#It's cold outside.|It's in the hall.|It costs twenty pounds.
+How was your weekend?#Great! We went skiing.#On Saturday and Sunday.|I'm nine.|It is next week.
+Can you help me carry this box?#Of course. Where do you want it?#It's a box.|No, I can't see it.|You're welcome.
+Why are you late?#I missed the bus.#At nine o'clock.|Yes, I am.|By bus, please.
+How do you get to school?#I usually walk.#At half past eight.|I like maths.|It's a big school.
+What's the matter?#I've lost my key.#It's Monday.|That's my mother.|I'm from Norway.
+How much are these apples?#One pound for six.#There are ten.|They're red and sweet.|I like apples.
+What does your dad look like?#He's tall, and he has a beard.#He likes football.|He's at work.|He's very well, thanks.
+Shall we play outside?#Good idea! I'll get my boots.#Yes, I played.|It's in the garden.|Outside is green.
+Did you enjoy the party?#Yes, the cake was amazing!#It's on Saturday.|Yes, please.|I'm coming at five.`);
+const lyttSvar = r => { const x = r.av(SVAR4); return { type: "valg", sp: "Lytt til spørsmålet. Hva passer det å svare?", ...lytt(x[0]), svar: x[1], feil: L(x[2]), sprak: "en", hint: "Lytt etter det første ordet: Er det {en:where, when, who, why, how} eller noe annet?", losning: `${en(x[0])} – ${en(x[1])}` }; };
+const DIKT4 = R(`I have a new blue bike.#Jeg har en ny, blå sykkel.
+She likes milk and bread.#Hun liker melk og brød.
+We can play in the park.#Vi kan leke i parken.
+My brother is nine years old.#Broren min er ni år.
+There are three birds in the tree.#Det er tre fugler i treet.
+He went to school by bus.#Han dro til skolen med buss.
+It is cold and windy today.#Det er kaldt og vindfullt i dag.
+Where is your green book?#Hvor er den grønne boka di?
+They are eating lunch now.#De spiser lunsj nå.
+I can see the moon at night.#Jeg kan se månen om natta.
+My teacher tells good stories.#Læreren min forteller gode historier.
+Please close the door.#Lukk døra, er du snill.`);
+const lyttDikt = r => { const x = r.av(DIKT4), b = x[0].split(" "); return r.sjanse(.5) ? { type: "tekst", sp: "Lytt, og skriv hele setningen.", ...lytt(x[0], `Skriv på engelsk: «${x[1]}»`), svar: [x[0]], sprak: "en", hint: `Setningen betyr: «${x[1]}» Den har ${eNo(b.length)} ord.`, losning: en(x[0]) } : { type: "bygg", sp: "Lytt, og bygg setningen.", ...lytt(x[0], `Bygg setningen: «${x[1]}»`), svar: b, skille: " ", ekstra: r.trekk(["the", "are", "is", "a", "not", "in"].filter(y => !b.includes(y)), 2), sprak: "en", hint: `Setningen betyr: «${x[1]}»`, losning: `${en(x[0])} («${x[1]}»)` }; };
+const eNo = n => ["null", "ett", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti"][n];
+const HLYTT = R(`I woke up early.|I packed my bag.|I took the train.|I saw the sea.
+We drew a map.|We walked to the big oak.|We dug a deep hole.|We found an old tin box.
+Tom heard a noise.|He opened the window.|A bird flew in.|It landed on his head.
+Ivy planted a seed.|She watered it every day.|A sunflower grew.|It was taller than the house.
+The alarm rang at six.|Dad burnt the toast.|We ran to the bus.|It was Sunday!
+The teacher lost her glasses.|We looked under every table.|We looked in the cupboard.|They were on her head.
+A dog followed me home.|Mum called the number on its collar.|A boy came to our door.|The dog jumped into his arms.`);
+const lyttHist = r => { const l = L(r.av(HLYTT).join("|")); return { type: "rekke", sp: "Lytt til historien, og sett bitene i riktig rekkefølge.", ...lytt(l.join(" "), "Les bitene. Hvilken rekkefølge gir en god historie?"), svar: l, sprak: "en", hint: "Hva skjer aller først? Lytt gjerne en gang til.", losning: l.map((x, i) => `${i + 1}. ${en(x)}`).join("\n") }; };
+ferdighet({
+  id: "e4-lytt", fag: "engelsk", trinn: 4, kap: SF, navn: "Spiss ørene", ikon: "👂", om: "Forstå beskjeder, samtaler og små historier du hører.",
+  forklar: () => [
+    { t: "Når noen snakker engelsk, går det ofte fort. Det er helt vanlig å ikke få med seg alt første gang!", f: em("👂💨") },
+    { t: "Les spørsmålet først. Skal du finne et **tall**, et **sted** eller en **grunn**? Da vet du hva du lytter etter.", f: F.tabell([["Spørsmålet", "Lytt etter"], ["Hvor …?", en("in, on, next to")], ["Når …?", en("at, on, before")], ["Hvorfor …?", en("because, so")]]) },
+    { t: "Pass på ordene som *snur* meningen: {en:not, but, instead} og {en:except}. {en:I like the blue shoes, **but** …} Da kommer det noe viktig etterpå!".replace(/\*\*/g, ""), f: setn(["I like it, ", ["but", "rod"], " it's too small."], 26) },
+    { t: "I samtaler får du ofte et svar som ikke er rett fram. {en:I'd love to, but …} er en høflig måte å si *nei* på.", f: chat([["Ben", "Do you want to play?"], ["Lily", "I'd love to, but I'm ill today."]]) },
+    { t: "Hvis du møter noen og ikke forstår, kan du alltid si: {en:Sorry, can you say that again, please?} Det er slik man lærer.", f: F.ark(en("Sorry, can you say that again, please?"), { farge: "bla" }) }
+  ],
+  oppgave: (n, r) => r.av({ 1: [lyttVesen(1), lytt4(1), lyttSvar, lytt4(1)], 2: [lyttVesen(2), lytt4(2), lyttSvar, lyttTog(2)], 3: [lyttVesen(3), lytt4(3), lyttSvar, lyttTog(3), lyttHist], 4: [lytt4(4), lytt4(4), lyttTog(4), lyttHist, lyttDikt], 5: [lytt4(5), lytt4(5), lyttDikt, lyttDikt, lyttTog(5)] }[n])(r)
+});
+
+/* ============================================================
+   VERDEN OG DEG
+   ============================================================ */
+/* ---------- Land der de snakker engelsk ---------- */
+// navn på engelsk # norsk # flagg # hovedstad # penger # noe typisk (gåte) # kjennetegn på norsk
+const LAND4 = R(`the United Kingdom#Storbritannia#🇬🇧#London#pounds#Red buses, tea with milk and a king.#røde busser, te med melk og en konge
+Ireland#Irland#🇮🇪#Dublin#euros#A green island with a harp on its coins.#ei grønn øy med en harpe på myntene
+the United States#USA#🇺🇸#Washington, D.C.#dollars#Yellow school buses and fifty stars on the flag.#gule skolebusser og femti stjerner i flagget
+Canada#Canada#🇨🇦#Ottawa#dollars#Ice hockey, maple syrup and a red leaf on the flag.#ishockey, lønnesirup og et rødt blad i flagget
+Australia#Australia#🇦🇺#Canberra#dollars#Kangaroos, koalas and Christmas on the beach.#kenguruer, koalaer og jul på stranda
+New Zealand#New Zealand#🇳🇿#Wellington#dollars#Lots of sheep, and a bird that can't fly: the kiwi.#mange sauer og kiwien, en fugl som ikke kan fly
+South Africa#Sør-Afrika#🇿🇦##rand#Twelve official languages, and lions and penguins in the same country.#tolv offisielle språk, og både løver og pingviner
+India#India#🇮🇳#New Delhi#rupees#Tigers, cricket and many, many languages.#tigre, cricket og veldig mange språk
+Jamaica#Jamaica#🇯🇲#Kingston#dollars#A sunny island where reggae music comes from.#ei solrik øy der reggaemusikken kommer fra
+Kenya#Kenya#🇰🇪#Nairobi#shillings#Fast runners, and wild elephants and giraffes.#raske løpere, og ville elefanter og sjiraffer`);
+const HVD4 = R(`Hvilken side av veien kjører de på i Storbritannia?#Venstre side#Høyre side|Midt på|Det er ikke lov å kjøre bil#De kjører på venstre side i Storbritannia, og også i for eksempel Irland, Australia og India.
+Du skal gå over gata i London. Hvilken vei bør du se *først*?#Til høyre#Til venstre|Opp|Bakover#Bilene kjører på venstre side, så de nærmeste kommer fra høyre.
+Hva har mange elever på seg i britiske skoler?#Skoleuniform#Badetøy|Hatt og slips av gull|Bunad#{en:School uniform} er vanlig i Storbritannia, Irland, Australia og flere andre land.
+Hva kaller de gulrotkake, tebrød og små smørbrød om ettermiddagen i England?#{en:Afternoon tea}#{en:Midnight snack}|{en:Breakfast}|{en:Brunch}#{en:Afternoon tea} er te med noe godt til. Noen gjør det til en liten fest.
+Hvilken idrett med ball, balltre og hvite klær er veldig populær i England, India og Australia?#{en:Cricket}#{en:Skiing}|{en:Ice hockey}|{en:Handball}#En {en:cricket}-kamp kan vare i fem dager!
+Hva betyr det når noen i Storbritannia spør {en:How are you?}#Det er en vanlig hilsen. Svar gjerne kort.#De vil vite alt om helsa di.|De vil vite navnet ditt.|De er lege.#Et vanlig svar er {en:I'm fine, thanks. And you?}
+Hvilke to ord bruker britene veldig ofte?#{en:please} og {en:sorry}#{en:snow} og {en:ice}|{en:king} og {en:queen}|{en:left} og {en:right}#Det regnes som høflig å si {en:please, thank you} og {en:sorry} ofte.
+Hvilket nummer ringer du i Storbritannia hvis det haster og noen trenger hjelp?#999#911|113|123#I Storbritannia er nødnummeret 999. 112 virker også der. I USA er det 911.
+Hvilket nummer ringer man i USA hvis det haster og noen trenger hjelp?#911#999|113|110#I USA og Canada er nødnummeret 911.
+Hva gjør mange barn i USA om sommeren?#Drar på {en:summer camp}#Går på skole til klokka åtte|Står på ski|Feirer jul#{en:Summer camp} er en leir der barn bor, leker og lærer noe nytt. Sommerferien er omtrent ti uker lang mange steder.
+Når er det sommer i Australia?#I desember, januar og februar#I juni, juli og august|Hele året|I mars og april#Australia ligger på den sørlige halvkula. Der er det sommer når vi har vinter.
+Hvilket urfolk bodde i New Zealand før europeerne kom?#Maoriene#Samene|Inuittene|Vikingene#{en:Māori} er også et offisielt språk i New Zealand. {en:Kia ora!} betyr «hei».
+Hva heter urfolket i nordlige Norge?#Samene#Maoriene|Aboriginene|Inuittene#Samene er Norges urfolk. På engelsk heter de {en:the Sami}. 6. februar er samenes dag.
+Hvilket språk ser du på skilt i Wales, i tillegg til engelsk?#Walisisk#Norsk|Spansk|Japansk#I Wales er skiltene på både engelsk og walisisk ({en:Welsh}).
+Hvor mange mennesker i verden kan snakke engelsk, omtrent?#Over en milliard#Omtrent fem millioner|Omtrent ti tusen|Alle#De fleste av dem har *lært* engelsk i tillegg til et annet språk. Akkurat som deg!
+Du er i USA. Hva heter mynten som er verdt ett hundredels dollar?#{en:A cent}#{en:A penny pound}|{en:A krone}|{en:A euro}#Det er 100 {en:cents} i en dollar.
+Du er på besøk hos en familie i England. De tar ikke av seg skoene inne. Hva gjør du?#Ser hva de andre gjør, eller spør#Ler av dem|Sier at de gjør feil|Går hjem#Vaner er forskjellige fra hjem til hjem. {en:Should I take off my shoes?} er et fint spørsmål.
+Hva kan være uvant for en engelsk elev som kommer til en norsk skole?#At elevene kaller læreren ved fornavn#At læreren kan lese|At det er bøker der|At skolen har dører#I England sier elevene ofte {en:Miss, Sir} eller {en:Mr} og etternavnet til læreren.`);
+// norsk # britisk # amerikansk
+const UKUS = R(`heis#lift#elevator
+høst#autumn#fall
+leilighet#flat#apartment
+godteri#sweets#candy
+søppel#rubbish#trash
+kjeks#biscuit#cookie
+film#film#movie
+fotball#football#soccer
+bukse#trousers#pants
+viskelær#rubber#eraser
+fortau#pavement#sidewalk
+ferie#holiday#vacation
+pommes frites#chips#fries
+kø#queue#line
+butikk#shop#store
+farge#colour#color
+favoritt#favourite#favorite
+mamma#mum#mom
+grå#grey#gray
+pysjamas#pyjamas#pajamas`);
+const brand = l => l[2] + " " + stor1(l[0].replace(/^the /, ""));
+const laGaate = r => { const x = r.av(LAND4), afr = /Kenya|South Africa/, nær = r.trekk(LAND4.filter(y => y !== x && !(afr.test(x[0]) && afr.test(y[0]))), 3); return { type: "valg", sp: `${r.sjanse(.5) ? "Hvilket land er dette?" : en("Which country is this?")}`, fig: F.ark(en(x[5])), svar: brand(x), feil: nær.map(brand), sprak: "en", hint: `På norsk: ${x[6]}.`, losning: `Det er ${x[1]}: ${x[6]}.` }; };
+const laPar = r => { const l = r.trekk(LAND4.filter(y => y[0] !== stor1(y[1]) && y[0] !== "New Zealand"), 4); return { type: "par", sp: "Hva heter landet på engelsk?", par: l.map(y => [y[1], y[0]]), hint: "Si det norske navnet høyt. Hvilket ligner?", losning: l.map(y => `${y[1]}: ${en(y[0])}`).join("\n") }; };
+const laBy = r => { const l = LAND4.filter(y => y[3]), x = r.av(l), i = r.sjanse(.5); return i ? { type: "valg", sp: `Hva er hovedstaden i ${x[1]}?`, svar: x[3], feil: r.trekk(l.filter(y => y !== x), 3).map(y => y[3]), sprak: "en", hint: `Tenk på ${x[6]}. Hovedstaden begynner på ${x[3][0]}.`, losning: `${en("The capital of " + x[0] + " is " + x[3])}. {en:Capital} betyr «hovedstad».` } : { type: "par", sp: "Finn hovedstaden.", par: r.trekk(l, 4).map(y => [y[2] + " " + y[1], y[3]]), hint: "Ta de du kjenner, først.", losning: "{en:Capital} betyr «hovedstad»." }; };
+const laPenger = r => { const g = r.trekk([["pounds", ["the United Kingdom"]], ["dollars", ["the United States", "Canada", "Australia", "New Zealand"]], ["euros", ["Ireland"]], ["rupees", ["India"]], ["kroner", ["Norway"]]], 1)[0], ok = r.av(g[1]); return { type: "valg", sp: `Hva betaler de med i ${{ "the United Kingdom": "Storbritannia", "the United States": "USA", Ireland: "Irland", Norway: "Norge" }[ok] || ok}?`, svar: g[0], feil: r.trekk(["pounds", "dollars", "euros", "rupees", "kroner"].filter(y => y !== g[0]), 3), sprak: "en", hint: "Se for deg sedlene og myntene.", losning: `${en(`In ${ok} people pay with ${g[0]}.`)}` }; };
+const laHv = k => r => { const x = r.av(k < 3 ? HVD4.slice(0, 11) : HVD4); return { type: "valg", sp: x[0], svar: x[1], feil: L(x[2]), hint: "Tenk på hva du har sett, hørt eller lest.", losning: x[3] }; };
+const laUk = k => r => { const x = r.av(UKUS); if (k < 4 || r.sjanse(.4)) { if (r.sjanse(.5)) { const l = r.trekk(UKUS, 4); return { type: "par", sp: "Britisk og amerikansk engelsk: Hva betyr det samme?", par: l.map(y => ["🇬🇧 " + y[1], "🇺🇸 " + y[2]]), sprak: "en", hint: "Noen er nesten like. Andre er helt ulike ord.", losning: l.map(y => `${en(y[1])} = ${en(y[2])} (${y[0]})`).join("\n") }; } const i = r.hel(1, 2), a = r.trekk(UKUS.filter(y => y !== x), 2); return { type: "valg", sp: /farge|favoritt|grå|pysj|mamma/.test(x[0]) ? `Hvordan skriver de «${x[0]}» i ${i === 1 ? "Storbritannia" : "USA"}?` : `Hvilket ord for «${x[0]}» er vanligst i ${i === 1 ? "Storbritannia" : "USA"}?`, svar: x[i], feil: [x[3 - i], ...a.map(y => y[i])], sprak: "en", hint: "To av ordene betyr det samme. Hvilket av dem hører til i det landet?", losning: `🇬🇧 ${en(x[1])}, 🇺🇸 ${en(x[2])}` }; } const l = r.trekk(UKUS, 3); return { type: "sorter", sp: "Britisk eller amerikansk?", kurver: ["🇬🇧 Britisk", "🇺🇸 Amerikansk"], ting: r.bland(l.flatMap(y => [[y[1], 0], [y[2], 1]])), sprak: "en", hint: `Ordene hører sammen to og to: ${og(l.map(y => y[0]))}.`, losning: l.map(y => `${y[0]}: 🇬🇧 ${en(y[1])}, 🇺🇸 ${en(y[2])}`).join("\n") }; };
+// Fortell om Norge på engelsk: riktig forklaring til hva
+const NORGE = R(`matpakke#A simple lunch, often bread with cheese, that you bring from home.#A place where you buy food.|A bag of sweets.|A hot dinner at school.
+bunad#Traditional clothes that people wear on special days.#A kind of boat.|A warm soup.|A winter sport.
+brunost#Brown cheese that tastes a little sweet.#A brown bear.|Dark chocolate cake.|A kind of bread.
+søttende mai#Norway's national day. Children walk in parades and eat ice cream.#The first day of the summer holiday.|A day when everybody goes skiing.|The day before Christmas.
+hytte#A small house in the mountains or by the sea.#A hat made of wool.|A big hotel in the city.|A tent for one person.
+påske på fjellet#Going skiing and eating oranges in the Easter holiday.#Swimming in the sea in July.|A party in the city in winter.|A film about Easter.
+midnattssol#In the north the sun doesn't go down at night in summer.#A lamp for dark evenings.|The sun is very small in winter.|A song about the moon.
+fjord#A long, deep arm of the sea between mountains.#A small lake in a forest.|A river under the ground.|A car from the west coast.
+lefse#Soft, thin and flat bread, often with butter and sugar.#A fish from the north.|A kind of wool.|A glass of milk.
+lussekatt#A yellow bun that people eat on the 13th of December.#A black cat in a story.|A cold drink in the summer.|A doll made of paper.
+dugnad#People work together for free to clean or fix something.#A game with a ball.|A kind of bus.|A day when you sleep late.
+barnetog#Schoolchildren walk together with flags and music.#A small train in the zoo.|A bus to school.|A race for babies.
+friluftsliv#Spending time outside in nature, in all kinds of weather.#Playing computer games.|Flying to another country.|Sleeping all day.`);
+const laNorge = r => { const x = r.av(NORGE); return r.sjanse(.6) ? { type: "valg", sp: `En engelsk venn spør: Hva er «${x[0] === "søttende mai" ? "17. mai" : x[0]}»? Hva svarer du?`, svar: x[1], feil: L(x[2]), sprak: "en", hint: "Let etter ett ord i hvert svar som du kjenner.", losning: en(x[1]) } : { type: "valg", sp: "Hva er det som blir forklart på engelsk?", fig: F.ark(en(x[1])), svar: stor1(x[0]).replace("Søttende mai", "17. mai"), feil: r.trekk(NORGE.filter(y => y !== x && !(/søtt|barnetog/.test(x[0]) && /søtt|barnetog/.test(y[0]))), 3).map(y => stor1(y[0]).replace("Søttende mai", "17. mai")), hint: "Hvilke ord kjenner du igjen i forklaringen?", losning: `${en(x[1])}` }; };
+const laSkoledag = [
+  { t: "Lunch around the world", e: "🥪🍛", x: `Ruby, Australia: "We eat outside. We must wear a hat when we play in the sun. No hat, no play!"
+Arjun, India: "My lunch box has three floors: rice, vegetables and flat bread. I share it with my friends."
+Jack, England: "I have a hot lunch at school. On Fridays it's fish and chips."
+Ingrid, Norway: "I bring a packed lunch from home. It's bread with brown cheese."`, q: [
+    { type: "par", sp: "Hvem spiser hva?", par: [["Arjun", "rice and vegetables"], ["Jack", "fish and chips on Fridays"], ["Ingrid", "bread with brown cheese"]], sprak: "en", hint: HT, losning: "Finn navnet, og les det som står rett etter." },
+    Qn("Hvorfor må Ruby ha hatt?", "Sola er sterk.", "Det er kaldt.|Det er skoleuniform.|Det er karneval.", "{en:We must wear a hat when we play in the sun.}"),
+    Qn("Hva betyr {en:three floors} om matboksen?", "At den har tre etasjer", "At den ligger på gulvet|At den er tre år gammel|At den er til tre personer", "{en:Floor} er gulv eller etasje. Matboksen har tre lag oppå hverandre."),
+    Qe("Who gets hot food from the school?", "Jack", "Ruby|Arjun|Ingrid", "{en:I have a hot lunch at school.}")] },
+  { t: "Two schools", e: "🏫🏫", x: `Hanna moved from Norway to England last year. "In England I wear a uniform: a grey skirt and a red jumper," she says. "It's strange, but I never have to think about what to wear!"
+In her old school, everybody went outside at break, even in the rain. In her new school they stay inside when it rains.
+"In Norway I called my teacher Lars. Here I say Mr Patel. Once I called him Mum by mistake. That happens in every country!"`, q: [
+    { type: "sorter", sp: "Hvor er det slik?", kurver: ["🇳🇴 Den norske skolen", "🇬🇧 Den engelske skolen"], ting: [["a uniform", 1], ["outside in the rain", 0], ["Mr Patel", 1], ["Lars", 0]], sprak: "en", hint: HT, losning: "I Norge gikk alle ut selv om det regnet, og læreren het Lars. I England har Hanna uniform og sier {en:Mr Patel}." },
+    Qn("Hva liker Hanna med uniformen?", "Hun slipper å tenke på hva hun skal ha på seg.", "Den er varm.|Den er blå.|Den er norsk.", "{en:I never have to think about what to wear!}"),
+    Qn("Hva betyr {en:by mistake}?", "Ved en feil", "Med vilje|For moro skyld|Hver dag", "Hun mente ikke å kalle læreren {en:Mum}. Det glapp ut!"),
+    Qn("Hva mener Hanna skjer i alle land?", "At noen kaller læreren «mamma»", "At det regner i friminuttet|At alle har uniform|At læreren heter Lars", "{en:That happens in every country!}")] },
+  { t: "A letter from Jamaica", e: "🇯🇲🥁", x: `Hi Oscar,
+Greetings from Jamaica! It is 30 degrees today, and it is January.
+You asked about our language. At school we speak and write English. At home and with friends I speak Patois. It has many English words, but it sounds very different. "Mi deh yah" means "I'm here" or "I'm fine".
+Do you speak like your books, or do you have a dialect, too?
+Your friend, Shanice`, q: [
+    Qe("When does Shanice speak Patois?", "At home and with friends", "Only at school|Never|When she writes to Oscar", "{en:At home and with friends I speak Patois.}"),
+    Qn("Hva er rart for en nordmann i brevet?", "At det er 30 grader i januar", "At hun går på skole|At hun har venner|At hun skriver brev", "I Norge er det vinter i januar. På Jamaica er det varmt hele året."),
+    Qn("Hva lurer Shanice på?", "Om Oscar har en dialekt", "Om Oscar liker bøker|Om Oscar kan svømme|Om Oscar vil flytte", "{en:Do you speak like your books, or do you have a dialect, too?}"),
+    Qn("Hvor bor Shanice?", "På Jamaica", "I England|I Norge|I Australia", "{en:Greetings from Jamaica!}")] },
+  { t: "Kia ora!", e: "🇳🇿🥝", x: `Did you know that "kiwi" has three meanings in New Zealand?
+First, it is a brown bird with a long beak. It can't fly, and it sleeps during the day.
+Second, people from New Zealand call themselves Kiwis.
+And third, it is a fruit, but in New Zealand they usually say kiwifruit. If you say "I ate a kiwi", people may look at you in a funny way!
+The word comes from the Māori language, and so does the greeting "Kia ora".`, q: [
+    FV("Hva kan {en:kiwi} bety?", "a bird|a person from New Zealand|a fruit", "a greeting|a language", "Teksten nevner tre betydninger: {en:First … Second … And third …}"),
+    Qn("Hvorfor kan folk se rart på deg hvis du sier {en:I ate a kiwi}?", "De kan tro at du har spist en fugl.", "Kiwi er giftig.|Ingen liker kiwi.|De forstår ikke engelsk.", "{en:Kiwi} er først og fremst fuglen i New Zealand."),
+    Qe("When does the bird sleep?", "During the day", "At night|All winter|Never", "{en:It sleeps during the day.}"),
+    Qn("Hvilket språk kommer ordet {en:kiwi} fra?", "Maori", "Engelsk|Norsk|Fransk", "{en:The word comes from the Māori language.}")] }
+];
+const laLes = r => lesT(laSkoledag, 3, r, 4, 1);
+ferdighet({
+  id: "e4-land", fag: "engelsk", trinn: 4, kap: SG, navn: "Jorda rundt på engelsk", ikon: "🌍", om: "Land der de snakker engelsk, og hvordan de lever der. Og hva kan du fortelle om Norge?",
+  forklar: () => [
+    { t: "Engelsk snakkes i *veldig* mange land. I noen er det det vanligste språket, og i andre bruker folk engelsk sammen med flere språk.", f: em("🇬🇧🇮🇪🇺🇸🇨🇦"), },
+    { t: "Folk lever ikke likt selv om de snakker samme språk. I Australia feirer mange jul på *stranda*, for der er det sommer i desember!", f: kort([["🎅", ["December"]], "+", ["🏖️", ["beach"]]]) },
+    { t: "Også språket er litt forskjellig. En heis er {en:a lift} i London og {en:an elevator} i New York. Begge er riktige!", f: F.tabell([["🇬🇧", "🇺🇸"], [en("lift"), en("elevator")], [en("autumn"), en("fall")], [en("sweets"), en("candy")]]) },
+    { t: "I Storbritannia kjører de på **venstre** side. Se til *høyre* først når du skal over gata!", f: em("👀➡️🚗") },
+    { t: "Folk er forskjellige i alle land, så ikke alle briter drikker te, og ikke alle nordmenn går på ski! Når du møter noen, er det best å *spørre*.", f: chat([["You", "Do you like tea?"], ["Jack", "No, I hate it! Do you ski?"], ["You", "I always fall!"]]) }
+  ],
+  oppgave: (n, r) => r.av({ 1: [laGaate, laHv(1), laPar, laGaate, laPenger], 2: [laGaate, laHv(2), laUk(2), laPenger, laNorge], 3: [laBy, laHv(3), laUk(3), laNorge, laGaate], 4: [laLes, laUk(4), laHv(4), laNorge, laBy], 5: [laLes, laLes, laNorge, laUk(5), laHv(5)] }[n])(r)
+});
+
+/* ---------- Ord på reise ---------- */
+// ord # norsk # språk # hva det betød eller hvorfor # bilde
+const REISE4 = R(`robot#robot#tsjekkisk#Ordet ble brukt i et tsjekkisk teaterstykke for rundt hundre år siden. Det kommer av et ord for hardt arbeid.#🤖
+karate#karate#japansk#På japansk betyr det «tom hånd». Du kjemper uten våpen.#🥋
+emoji#emoji#japansk#På japansk er det satt sammen av «bilde» og «skrifttegn».#😀
+sushi#sushi#japansk#Ris med for eksempel fisk er en japansk rett.#🍣
+origami#origami#japansk#Det betyr «å brette papir».#🦢
+tsunami#tsunami#japansk#Det er satt sammen av «havn» og «bølge».#🌊
+kindergarten#barnehage#tysk#På tysk betyr det «barnehage», akkurat som på norsk.#🧒
+hamburger#hamburger#tysk#Det betyr «fra byen Hamburg».#🍔
+sauna#badstue#finsk#Badstuer er veldig vanlige i Finland.#🧖
+yoghurt#yoghurt#tyrkisk#Ordet har å gjøre med å bli tykk.#🥣
+ski#ski#norsk#Engelsk har lånt ordet av oss!#🎿
+fjord#fjord#norsk#Engelsk har lånt ordet av oss!#🏞️
+slalom#slalåm#norsk#Det kommer av «sla» (skrå bakke) og «låm» (spor).#⛷️
+shampoo#sjampo#hindi#Det kommer av et ord for å massere.#🧴
+pyjamas#pysjamas#hindi#Der betyr det omtrent «klær til beina».#🛌
+bungalow#bungalow#hindi#Det betydde et hus fra Bengal.#🏡
+pizza#pizza#italiensk#Mange matord kommer fra Italia.#🍕
+spaghetti#spagetti#italiensk#Det betyr «små snorer».#🍝
+piano#piano#italiensk#På italiensk kan {en:piano} også bety «svakt». Pianoet kan spille både svakt og sterkt.#🎹
+umbrella#paraply#italiensk#Det kommer av et ord som betyr «liten skygge».#☂️
+ballet#ballett#fransk#Mange ord om dans kommer fra fransk.#🩰
+restaurant#restaurant#fransk#Ordet er det samme på mange språk.#🍽️
+kangaroo#kenguru#et aboriginsk språk i Australia#Det kommer fra språket til et urfolk i Australia.#🦘
+koala#koala#et aboriginsk språk i Australia#Det kommer fra språket til et urfolk i Australia.#🐨
+chocolate#sjokolade#nahuatl i Mexico#Aztekerne snakket nahuatl. De drakk sjokolade!#🍫
+tomato#tomat#nahuatl i Mexico#Tomaten kom til Europa fra Amerika.#🍅
+guitar#gitar#spansk#Ordet har reist fra gresk, via spansk.#🎸
+mosquito#mygg#spansk#Det betyr «liten flue».#🦟
+sofa#sofa#arabisk#Det var først en benk med puter.#🛋️
+giraffe#sjiraff#arabisk#Det arabiske ordet er omtrent {en:zarafa}.#🦒`);
+const SPRAAK = ["japansk", "tysk", "finsk", "tyrkisk", "norsk", "hindi", "italiensk", "fransk", "spansk", "arabisk", "nahuatl i Mexico", "et aboriginsk språk i Australia"];
+const oFra = r => { const x = r.av(REISE4), k = r.trekk(SPRAAK.filter(y => y !== x[2] && !(x[0] === "guitar" && /arab/.test(y)) && !(x[0] === "sofa" && /tyrk|fransk|italiensk/.test(y)) && !(x[0] === "giraffe" && /fransk|italiensk/.test(y)) && !(/ballet/.test(x[0]) && y === "italiensk") && !(x[0] === "chocolate" && y === "spansk") && !(x[0] === "tomato" && y === "spansk") && !(x[0] === "pyjamas" && /arab|tyrk/.test(y))), 3); return { type: "valg", sp: `Hvilket språk har engelsk fått ordet ${en(x[0])} fra?`, fig: em(x[4]), svar: stor1(x[2]), feil: k.map(stor1), hint: "Hvor i verden er tingen vanlig, eller hvor ble den først kjent?", losning: `${en(stor1(x[0]))} kommer fra ${x[2]}. ${x[3]}` }; };
+const oNorsk = r => { const l = r.trekk(REISE4.filter(x => x[0] !== x[1]), 4); return { type: "par", sp: "Ordene ligner! Finn det norske ordet.", par: l.map(x => [en(x[0]), x[1]]), hint: "Si det engelske ordet høyt. Hvilket norsk ord ligner?", losning: l.map(x => `${en(x[0])} = ${x[1]} (fra ${x[2]})`).join("\n") }; };
+const oHvorfor = r => { const x = r.av(R(`karate#tom hånd#lang pinne|rød jakke|stor fot#japansk
+origami#å brette papir#å male bilder|å drikke te|å gå tur#japansk
+spaghetti#små snorer#varm suppe|rød saus|store fat#italiensk
+umbrella#liten skygge#stor regnbue|våt hatt|lang stokk#italiensk
+mosquito#liten flue#stor fugl|varm natt|lang nese#spansk
+hamburger#fra byen Hamburg#kjøtt av skinke|rundt brød|fra en kafé#tysk
+kindergarten#barnehage#kjøkkenhage|barnebok|leketøysbutikk#tysk
+tsunami#havnebølge#stor vind|dyp grop|varmt hav#japansk
+shampoo#å massere#å bade|å tørke håret|å klippe seg#hindi`)); return { type: "valg", sp: `Ordet ${en(x[0])} kommer fra ${x[3]}. Hva betydde det der?`, svar: stor1(x[1]), feil: L(x[2]).map(stor1), hint: "Tenk på hvordan tingen ser ut, eller hva man gjør med den.", losning: `På ${x[3]} betyr det omtrent «${x[1]}».` }; };
+// norsk # engelsk # tysk # svensk # nederlandsk
+const SLEKT4 = R(`hus#house#Haus#hus#huis
+vann#water#Wasser#vatten#water
+mor#mother#Mutter#mor, moder#moeder
+finger#finger#Finger#finger#vinger
+fisk#fish#Fisch#fisk#vis
+sommer#summer#Sommer#sommar#zomer
+bok#book#Buch#bok#boek
+eple#apple#Apfel#äpple#appel
+sol#sun#Sonne#sol#zon
+arm#arm#Arm#arm#arm
+natt#night#Nacht#natt#nacht
+melk#milk#Milch#mjölk#melk
+katt#cat#Katze#katt#kat
+grønn#green#grün#grön#groen
+ni#nine#neun#nio#negen
+navn#name#Name#namn#naam
+stein#stone#Stein#sten#steen
+snø#snow#Schnee#snö#sneeuw`);
+const oSlekt = r => { const x = r.av(SLEKT4), rx = r.hel(0, 1), a = r.trekk(SLEKT4.filter(y => y !== x), 3); return rx ? { type: "valg", sp: "Ord i samme «familie» ligner. Hva betyr ordene?", fig: F.tabell([["Tysk", x[2]], ["Svensk", x[3]], ["Nederlandsk", x[4]]]), svar: x[1], feil: a.map(y => y[1]), sprak: "en", hint: "Les ordene høyt. Hvilket norsk eller engelsk ord ligner?", losning: `De betyr «${x[0]}», på engelsk ${en(x[1])}. Språkene er i slekt!` } : (() => { const l = r.trekk(SLEKT4, 4); return { type: "par", sp: "Hvilket tysk ord hører til det engelske?", par: l.map(y => [en(y[1]), y[2]]), hint: "Se på første bokstav, og si ordene høyt.", losning: l.map(y => `${en(y[1])} = ${y[2]} = ${y[0]}`).join("\n") }; })(); };
+const VIK = R(`wing#vinge#wing|tail|beak
+root#rot#root|leaf|branch
+skin#skinn#skin|hair|bone
+skirt#skjorte#skirt|shoe|hat
+knife#kniv#knife|spoon|cup
+window#vindauga («vindøye»)#window|door|wall
+leg#legg#leg|arm|ear
+husband#husbond#husband|uncle|friend
+Thursday#Torsdag, dagen til guden Tor#Thursday|Tuesday|Saturday
+Friday#Fredag, dagen til en norrøn gudinne#Friday|Monday|Sunday
+cake#kake#cake|bread|soup
+ugly#uggelig, skummel#ugly|pretty|funny`);
+const oVik = r => { const x = r.av(VIK); return /day$/.test(x[0]) ? { type: "valg", sp: `Hvilken dag er oppkalt etter ${/Tor,|Tor$/.test(x[1]) ? "guden **Tor**" : "gudinnen **Frigg** eller **Frøya**"}?`, svar: x[0], feil: L(x[2]).slice(1), sprak: "en", hint: "Hva heter dagen på norsk? Si dagene på engelsk høyt.", losning: `${en(x[0])} er ${x[1].split(",")[0].toLowerCase()} på norsk. Engelsk brukte et lignende gudenavn.` } : { type: "valg", sp: `Vikingene tok med seg ord til England. Hvilket engelsk ord er i slekt med «${x[1]}»?`, svar: x[0], feil: L(x[2]).filter(y => y !== x[0]), sprak: "en", hint: "Hvilket ord ligner mest?", losning: `${en(x[0])} har samme opphav som «${x[1]}»${x[0] === "skirt" ? ", men i dag betyr det «skjørt»" : ""}. For over tusen år siden bodde det mange fra Norden i England.` }; };
+const NOYT = R(`computer#datamaskin
+weekend#helg
+team#lag
+quiz#spørrelek
+smoothie#fruktdrikk
+keeper#målvakt
+skateboard#rullebrett
+sandwich#smørbrød
+email#e-post
+baby#spedbarn
+online#på nett`);
+const oLaan = r => { const x = r.av(NOYT), l = r.trekk(NOYT, 4); return r.sjanse(.5) ? { type: "par", sp: "Vi låner mange ord fra engelsk. Finn det norske ordet som betyr det samme.", par: l.map(y => [en(y[0]), y[1]]), hint: "Hva ville du sagt hvis du ikke fikk bruke det engelske ordet?", losning: l.map(y => `${en(y[0])} – ${y[1]}`).join("\n") } : { type: "valg", sp: `Hvilket norsk ord kan du bruke i stedet for ${en(x[0])}?`, svar: stor1(x[1]), feil: r.trekk(NOYT.filter(y => y !== x), 3).map(y => stor1(y[1])), hint: "Hva slags ting er det?", losning: `${en(stor1(x[0]))} er det samme som ${x[1]}.` }; };
+const LUMSK4 = R(`I got a gift from my aunt.#Gift betyr «gave» på engelsk.#gift#gave#gift (farlig stoff)|ekteskap|god kake
+He is a chef in a big hotel.#Sjef heter {en:boss} på engelsk.#chef#kokk#sjef|gjest|vaskehjelp
+The rabbit is in the barn.#Barn heter {en:children} på engelsk.#barn#låve#barn|bur|skog
+Please wait. I'll be there eventually.#Eventuelt heter {en:possibly} på engelsk.#eventually#til slutt#eventuelt|aldri|med en gang
+She has a pain in her back.#Bekk heter {en:stream}, og bak heter {en:behind}.#back#rygg#bak|bekk|sekk
+What a nice blanket!#Blank heter {en:shiny} på engelsk.#blanket#teppe#blankt ark|flagg|bord
+The boys are in the hall.#Hal heter {en:slippery} på engelsk.#hall#gang eller sal#glatt is|hall av speil|hull
+I sat on a stool.#Stol heter {en:chair}. En {en:stool} har ikke ryggstøtte.#stool#krakk#stol|sofa|stige
+The fabric is soft.#Fabrikk heter {en:factory} på engelsk.#fabric#stoff#fabrikk|farge|fjær`).filter(x => x[2] !== "hall");
+const oLumsk = r => { const x = r.av(LUMSK4); return { type: "valg", sp: `Pass på, dette ordet er en lurendreier! Hva betyr ${en(x[2])}?`, fig: F.ark(en(x[0])), svar: stor1(x[3]), feil: L(x[4]).map(stor1), hint: "Ordet ligner på et norsk ord, men det betyr noe annet. Se på setningen.", losning: `${en(stor1(x[2]))} betyr «${x[3]}». ${x[1].replace(/^Gift betyr «gave» på engelsk\.$/, "På norsk er gift noe farlig, så ikke bland dem!")}` }; };
+ferdighet({
+  id: "e4-ordreise", fag: "engelsk", trinn: 4, kap: SG, navn: "Ord på reise", ikon: "🧳", om: "Ord reiser fra språk til språk. Hvor kommer robot, sjampo og kenguru fra?",
+  forklar: () => [
+    { t: "Ord kan reise! Når folk møtes, handler og flytter, tar de med seg ord fra sitt eget språk.", f: em("🧳🌍💬") },
+    { t: "Engelsk har lånt ord fra hele verden. {en:Karate} er japansk, {en:sauna} er finsk, og {en:ski} er **norsk**!", f: kort([["🥋", ["karate"]], ["🧖", ["sauna"]], ["🎿", ["ski"]]]) },
+    { t: "Vikingene tok med seg ord til England for over tusen år siden. {en:Window} er egentlig «vindauga», altså *vind-øye*. Det var et hull i taket eller veggen.", f: kort([["💨", ["wind"]], "+", ["👁️", ["øye"]], "→", ["🪟", [["window", "rod"]]]]) },
+    { t: "Noen språk er i **slekt**, akkurat som mennesker. Norsk, engelsk, tysk, svensk og nederlandsk har samme «oldemor». Derfor ligner ordene.", f: F.tabell([["Norsk", "hus"], ["Engelsk", en("house")], ["Tysk", "Haus"], ["Nederlandsk", "huis"]]) },
+    { t: "Pass på lurendreierne! {en:Gift} ligner på et norsk ord, men betyr «gave».", f: kort([["🎁", [["gift", "gronn"]]], ["☠️", [["poison", "rod"]]]]) }
+  ],
+  oppgave: (n, r) => r.av({ 1: [oNorsk, oFra, oLaan, oSlekt], 2: [oFra, oLaan, oVik, oNorsk, oSlekt], 3: [oFra, oHvorfor, oSlekt, oLumsk, oVik], 4: [oFra, oHvorfor, oLumsk, oSlekt], 5: [oFra, oLumsk, oHvorfor, oVik] }[n])(r)
+});
+
+/* ---------- Skriv selv ---------- */
+// bilde # hva du skal skrive om # nyttige ord # fire setninger som eksempel
+const SKR4 = R(`🌞#en vanlig dag i livet ditt#get up, breakfast, after school, go to bed#I get up at seven o'clock.#After breakfast I walk to school with my brother.#In the afternoon I play football.#I go to bed at nine.
+🧑‍🤝‍🧑#en venn eller en i familien#is called, tall, funny, likes#My cousin is called Amir.#He is ten, and he is very funny.#He likes chess and spicy food.#We always laugh when we are together.
+🏘️#stedet der du bor#village, city, near, there is#I live in a small village.#There is a shop and a football pitch.#My school is near the river.#In winter we have a lot of snow.
+🍲#en rett du kan lage, eller vil lære å lage#cut, mix, put, delicious#I can make tomato soup.#First, I cut the onions and tomatoes.#Then I put everything in a big pot.#It is delicious with bread.
+🦉#et dyr du vet noe om#lives, eats, can, has#The owl lives in the forest.#It has big eyes and soft wings.#It can turn its head almost all the way around.#It eats mice at night.
+⛄#den beste årstiden#favourite, because, weather, wear#My favourite season is winter.#I like it because we can go skiing.#The weather is cold, so I wear a thick jumper.#In the evening we drink hot chocolate.
+🎮#noe du er god til, og noe du vil bli bedre til#good at, better, practise, want to#I am good at drawing dragons.#I want to be better at swimming.#I practise every Tuesday.#My dad helps me.
+🏖️#den siste ferien din#went, saw, ate, was#Last summer we went to my grandma's house.#We saw a fox in the garden.#I ate ice cream every day.#It was the best holiday ever.
+👩‍🚀#det du vil bli når du blir stor#want to be, because, work, help#I want to be a vet when I grow up.#I like animals, and I want to help them.#A vet must know a lot about medicine.#Maybe I will have my own dog, too.
+🏠#rommet ditt, eller drømmerommet ditt#bed, window, wall, next to#My dream room is in a tree.#There is a round window next to my bed.#I have a slide instead of stairs.#On the wall there is a map of the stars.
+🎂#en feiring i familien din#celebrate, food, guests, sing#In my family we celebrate Eid.#We wear nice clothes and visit our cousins.#There is a lot of good food.#The children get presents.
+🤖#en oppfinnelse du skulle ønske fantes#invention, can, help, button#My invention is a homework hat.#When I press the button, it helps me to think.#It can also play music.#It can't do my homework for me.
+😡#noe som gjør deg glad, og noe som gjør deg sint#happy, angry, when, because#I am happy when I play with my dog.#I am angry when people are unfair.#Then I go for a walk.#After that I feel better.
+📚#ei bok, en film eller en serie du liker#about, main character, exciting, ending#I like a book about a girl and a wolf.#The main character is brave and a bit shy.#It is exciting because they get lost.#The ending made me cry.
+🌍#et land du vil besøke#visit, want to see, people speak, food#I want to visit New Zealand.#I want to see a real kiwi.#People speak English and Māori there.#It is very far away, so I must sleep on the plane.
+🧘#hva du gjør når du er lei deg#sad, talk to, listen, feel better#When I am sad, I talk to my mum.#Sometimes I listen to quiet music.#My cat sits on my lap.#Then I feel better.`);
+const MELD4 = R(`📧#en e-post til en brevvenn i Irland. Fortell om skolen din, og still to spørsmål#Subject: Hello from Norway! Dear Liam, I am ten years old, and I am in Year 5. My school has two hundred pupils and a big playground. We often have lessons outside. My favourite subject is art. What is your favourite subject? Do you wear a uniform? Best wishes, Hanna
+🎉#en invitasjon til en klassefest. Fortell når, hvor og hva dere skal gjøre#Dear parents and friends, please come to our class party on Friday the 12th of June at six o'clock. The party is in the school garden. We will sing three songs and play games. Please bring something to eat. We hope to see you! Class 4B
+🐕#en plakat om en hund som er blitt borte. Beskriv hunden, og fortell hva folk skal gjøre#Lost dog! Our dog Muffin ran away on Sunday. She is small and brown with white ears. She is very friendly, but she is afraid of bikes. If you see her, please don't run after her. Call us, and we will come at once. Thank you!
+🙏#en melding der du sier unnskyld til en venn#Dear Zara, I am sorry that I was angry yesterday. It was not your fault that we lost the game. I was tired and hungry, but that is not a good excuse. Do you want to play again tomorrow? I will bring biscuits. Your friend, Noah
+📋#regler for klasserommet ditt, minst fem#Our classroom rules: 1. Be kind to everybody. 2. Raise your hand when you want to speak. 3. Listen when others are talking. 4. Tidy up before you go home. 5. Don't eat in the reading corner. If you forget a rule, just try again!
+🏪#en meny til din egen kafé, med navn, retter, priser og en liten beskjed#Welcome to The Hungry Troll! Pancakes with blueberries, £3. Hot soup with bread, £4. Fish cakes and potatoes, £6. Apple juice, £1. We are open from ten to five every day except Mondays. If you are not hungry when you come, you will be when you see our cakes!
+⭐#en anmeldelse av noe du har lest, sett eller spilt#My review: I have read a funny book about a boy and a goat. The goat eats everything, even the boy's bed. I liked it because the pictures are great, and I laughed on every page. The ending was a little too fast. I give it four stars out of five.
+🗺️#en veibeskrivelse fra skolen til et sted du liker#Go out of the school gate and turn left. Walk past the shop and cross the street. Then go straight on until you see a red house. Turn right after the house. The skatepark is behind the trees. It takes about ten minutes to walk there.
+💬#en samtale mellom to som møtes for første gang#Hi! What's your name? – I'm Ella. What's yours? – I'm Kofi. Are you new here? – Yes, we moved here last week. – Do you like football? – Not really, but I love chess. – Me too! Shall we play at lunch? – Great, see you there!
+🎁#et takkebrev til noen som har hjulpet deg#Dear Mrs Hill, thank you for helping me when I fell off my bike. You gave me a plaster and a glass of water, and you called my dad. My knee is much better now. My bike is fine, too. I have made a drawing for you. Best wishes, Tom
+🇳🇴#en tekst til en turist om hva man bør gjøre i Norge#Welcome to Norway! You should walk in the mountains, but remember good shoes and a warm jumper. Try brown cheese, even if it looks strange. In summer the evenings are very long and light. In winter you can go skiing. People are friendly, but some of us are a bit shy.
+📰#en nyhet om noe rart som skjedde på skolen#Goat visits school! Yesterday a goat walked into Oak Hill School during a maths lesson. It ate two books and a pencil case. Nobody was hurt, but the children laughed for an hour. The headteacher gave the goat an apple and called the farmer. Today there is a new sign on the door: No goats.`);
+const HIST4 = R(`🔦#The lights went out, and somebody knocked on the window.#The lights went out, and somebody knocked on the window. I held my breath. We live on the third floor! I took my torch and opened the curtain. Outside sat an owl with a small letter in its beak. "Wrong address," said the owl when it saw me. It flew away, but it dropped the letter. Now I have a map to a place that doesn't exist.
+🏝️#When I woke up, my bed was floating on the sea.#When I woke up, my bed was floating on the sea. My cat sat on my pillow and looked very angry. I used my blanket as a sail, and the wind took us to a small island. There we met a crab who sold hot chocolate. "One sock, please," he said. I paid with my left sock. Then the wind turned and blew us home.
+🐘#Nobody believed me when I said there was an elephant in our garage.#Nobody believed me when I said there was an elephant in our garage. "Very funny," said Dad, and he went out to get the car. A minute later he came back. He was wet from head to toe. "There is an elephant in our garage," he said. We gave her all our apples and called the zoo. They came with a big lorry, and she waved goodbye with her trunk.
+⏳#I found a watch that could stop time.#I found a watch that could stop time. I tried it at school, right before the test. Everybody stood as still as stones. I had time to read the whole book! But it was lonely when nobody could laugh at my jokes. So I started time again and gave the watch to my teacher. She has never been late since.
+🧙#The new neighbour had a hat, a broom and eleven cats.#The new neighbour had a hat, a broom and eleven cats. We were sure that she was a witch. My sister and I hid behind the fence and watched her. She used the broom to sweep the stairs. She used the hat to keep the sun out of her eyes. How boring! But when it got dark, all the cats began to sing.
+📦#A big box stood outside our door, and it was breathing.#A big box stood outside our door, and it was breathing. There was no name on it, only the words THIS WAY UP. I put my ear to the side. Somebody inside was humming a song. I opened the lid slowly. It was my grandad! He had travelled all the way from Scotland because he wanted to surprise me. "I need tea," he said.
+🌲#In the middle of the forest there was a red telephone box, and the phone was ringing.#In the middle of the forest there was a red telephone box, and the phone was ringing. I looked around, but I was alone. So I answered it. "Hello, this is the forest," said a deep voice. "Somebody left a plastic bag by the river. Can you help me?" I found the bag and took it home. The next day the phone box was gone, but there were strawberries on my stairs.
+🧊#The snowman I built yesterday was standing in the kitchen.#The snowman I built yesterday was standing in the kitchen. "It's freezing outside," he said, and he opened the fridge. I told him that it was warm in here and that he would melt. He thought about it for a while. Then he climbed into the freezer, between the peas and the ice cream. He still lives there. In July he comes out to play for five minutes.
+🎻#The old violin could only play one song, but it was magic.#The old violin could only play one song, but it was magic. Everybody who heard it began to tell the truth. The baker said that his bread was from yesterday. My brother said that he had eaten my chocolate. The mayor said that she was afraid of ducks. We laughed a lot that day. Then I put the violin back in its case, just to be safe.
+🐟#My goldfish looked at me and said, "We need to talk."#My goldfish looked at me and said, "We need to talk." I dropped my toast. "It's about the castle in my bowl," said the fish. "It's too small, and it is pink." So we went to the shop together. I carried him in a jar. He chose a blue castle with a tower. Since then he hasn't said a word, but he smiles every morning.`);
+const MAL4 = { 1: ["Skriv **to** setninger på engelsk om", 2, 7], 2: ["Skriv **tre** setninger på engelsk om", 3, 12], 3: ["Skriv en liten tekst (minst **fire** setninger) på engelsk om", 4, 18] };
+ferdighet({
+  id: "e4-skriv", fag: "engelsk", trinn: 4, kap: SG, navn: "Skriv din egen tekst", ikon: "🖊️", om: "Fortell om deg selv, skriv e-poster og finn på historier på engelsk.", lang: true, uprovd: true, unike: 10,
+  forklar: () => [
+    { t: "Når du skal skrive, begynner du med **ideene**, ikke med skrivereglene. Hva vil du fortelle? Skriv noen stikkord først.", f: punkter(["my cousin Amir", "funny, ten years old", "chess + spicy food"]) },
+    { t: "Lag *en setning* av hvert stikkord. Korte setninger er helt fint!", f: F.ark(en("My cousin is called Amir. He is ten. He is funny. He likes chess."), { farge: "bla" }) },
+    { t: "Bind så noen av setningene sammen med {en:and, but, because} eller {en:so}. Da blir teksten finere å lese.", f: setn(["He is ten, ", ["and", "rod"], " he is very funny."], 25) },
+    { t: "Vis rekkefølgen med små ord: {en:first, then, after that, in the end}.", f: F.brikker(["First", "Then", "In the end"], { farger: ["bla", "gronn", "oransje"] }) },
+    { t: "Fortell gjerne hva du **synes**: {en:I think …} (jeg synes), {en:My favourite … is …}. Det er *din* tekst!", f: chat([["You", "I think the ending was too sad."], ["Ella", "Really? I loved it!"]]) },
+    { t: "Les til slutt høyt for deg selv. Hører du at noe mangler? Sjekk {en:he/she + -s}, stor {en:I} og punktum.", f: F.tabell([["Sjekk", "Eksempel"], ["**-s** etter {en:he, she, it}", en("She likes")], ["stor {en:I}", en("and I like")], ["fortid", en("Yesterday we went")]]) }
+  ],
+  oppgave(n, r) {
+    const sj = ["Hver setning begynner med stor bokstav og slutter med punktum, spørsmålstegn eller utropstegn.", "Ordet {en:I} har stor bokstav."], s3 = "Verbet har **-s** når jeg skriver om {en:he, she} eller {en:it}.";
+    if (n < 4) { const x = r.av(SKR4), [m, ant2, min] = MAL4[n]; return { type: "fri", sp: `${m} ${x[1]}.\nDu kan bruke: ${x[2].split(", ").map(en).join(", ")}`, fig: em(x[0]), sjekk: [...sj, ...(n > 1 ? [s3] : []), ...(n > 2 ? ["Jeg har bundet sammen minst to setninger med {en:and, but, because} eller {en:so}."] : [])], eksempel: en(x.slice(3, 3 + ant2).join(" ")), min }; }
+    if (n === 4) { const x = r.av(MELD4); return { type: "fri", sp: `Skriv ${x[1]}. Skriv på engelsk.`, fig: em(x[0]), sjekk: ["Den som leser, får vite alt det viktigste.", ...sj.slice(0, 1), s3, "Jeg har lest teksten høyt for meg selv."], eksempel: en(x[2]), min: 30 }; }
+    const x = r.av(HIST4); return { type: "fri", sp: `Historien begynner slik. Skriv resten!\n${en(x[1])}`, fig: em(x[0]), start: x[1] + " ", sjekk: ["Historien har en begynnelse, noe som skjer, og en slutt.", "Jeg bruker fortid, for eksempel {en:was, went} og {en:said}.", "Jeg har brukt minst to av ordene {en:first, then, suddenly, but, because, in the end}.", sj[0]], eksempel: en(x[2]), min: 45 };
+  }
 });
 }

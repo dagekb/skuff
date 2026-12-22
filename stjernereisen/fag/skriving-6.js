@@ -242,7 +242,7 @@ function friG(r, n, bank, { hel = "teksten", krav, sjekk1 = "Leseren skjønner h
   const l = n === 5 && krav ? bank.filter(krav.kan) : bank, x = r.av(l), a = x.eks.split("\n\n"), lang = s => antOrd(s) >= 9, foran = lang(a[0]) ? 1 : 2, bak = lang(a[a.length - 1]) ? 1 : 2, oppdrag = x.sp.replace(/ Skriv en argumenterende tekst\.$/, "");
   if (n === 1 && r.sjanse(.5)) { const e = a.slice(0, foran).join("\n\n"); return { type: "fri", sp: `Tenk deg denne oppgaven: *${oppdrag.replace(/\*/g, "")}*\nSkriv bare **åpningen**, én til tre setninger.`, sjekk: [sjekk1, "Den første setningen gir lyst til å lese mer", TEGNP], eksempel: e, min: 8 }; }
   if (n === 1) { const e = a.slice(-bak).join("\n\n"); return { type: "fri", sp: `Denne teksten mangler slutten:\n*${a.slice(0, -bak).join("\n").replace(/\*/g, "")}*\nSkriv **avslutningen**, én til tre setninger.`, sjekk: ["Slutten passer til resten av teksten", "Leseren merker at teksten er ferdig", TEGNP], eksempel: e, min: 8 }; }
-  if (n === 2) { const s = a.slice(0, foran).join("\n\n"); return { type: "fri", sp: `${x.sp}\nBegynnelsen er ferdig. **Skriv videre** med minst to avsnitt til.`, sjekk: x.sjekk, eksempel: x.eks, start: s + "\n\n", min: antOrd(s) + 20 }; }
+  if (n === 2) { const s = a.slice(0, foran).join("\n\n"); return { type: "fri", sp: `${x.sp}\nBegynnelsen er ferdig. **Skriv videre** med minst to avsnitt til.`, sjekk: x.sjekk, eksempel: x.eks, start: s + "\n\n", min: Math.min(antOrd(s) + 20, Math.floor(antOrd(x.eks) * .9)) }; }
   if (n === 3) return { type: "fri", sp: x.sp, sjekk: x.sjekk, eksempel: x.eks, min: x.min };
   if (n === 4) return { type: "fri", sp: `Her er et **utkast** til denne oppgaven: *${oppdrag.replace(/\*/g, "")}*\nUtkastet mangler avsnitt, komma, punktum og stor bokstav. **Rett det**, og gjør minst én setning bedre.`, sjekk: ["Hver setning har stor bokstav og punktum", "Teksten er delt i avsnitt", "Komma er på plass", `Minst én setning i ${hel} er blitt bedre enn før`], eksempel: x.eks, start: a.join(" ").replace(/[.,]/g, "").replace(/([a-zæøå!?»]) ([A-ZÆØÅ])(?=[a-zæøå]* )/g, (_, p, b) => `${p} ${b.toLowerCase()}`).replace(/^./, b => b.toLowerCase()), min: Math.floor(antOrd(x.eks) * .85) };
   const k = krav.lag(x); return { type: "fri", sp: `${x.sp}\n**Ekstra krav:** ${k.sp}`, sjekk: [...x.sjekk.slice(0, 4), k.sjekk], eksempel: x.eks, min: Math.floor(antOrd(x.eks) * .85) };
@@ -573,6 +573,7 @@ Bandet fikk instrumentene [sine|deres] tilbake etter turen.|s\nKongen og dronnin
 const SINT = ["Eieren er subjektet: *sin*", "Eieren er en annen: *hans/hennes/deres*"];
 const SINK = R(`sykkel|sin|en\nhus|sitt|et\nsko|sine|flere\nhund|sin|en\nkart|sitt|et\nski|sine|flere\ngitar|sin|en\ntelt|sitt|et\nvenner|sine|flere\nlag|sitt|et\nrekord|sin|en\nbriller|sine|flere\nrom|sitt|et\nplan|sin|en\nstemme|sin|en\nbøker|sine|flere`);
 const SINNAVN = ["Hun leter etter", "Han viste oss", "Laget var stolt av", "De snakket om", "Naboen ryddet"];
+const sinFyll = (r, n, x, hint) => fyll1(r, n, x, { hint, sp: x[2] === 0 ? "Den som er **subjektet**, eier tingen. Velg riktig ord." : "Velg riktig ord.", rett: "Eierordet er feil. Rett det." });
 ferdighet({
   id: "s6-pronomen", fag: "skriving", trinn: 6, kap: "Grammatikk", navn: "Sin, hans eller hennes", ikon: "sin", om: "Hvem eier hva? Ett lite ord avgjør.",
   forklar: () => [
@@ -586,11 +587,11 @@ ferdighet({
     const t = r.tall(), hint = "Hvem eier tingen? Er det den som gjør noe i setningen?";
     if (n === 1 && t < .45) { const x = r.av(SINK), p = r.av(SINNAVN); return V(`Hvilket ord passer?\n${p} ___ **${x[0]}**.`, x[1], ulikt(["sin", "sitt", "sine"], x[1]), `Det er ${x[2] === "flere" ? "flere ting" : `**${x[2]}** ${x[0]}`}. Da heter det *${x[1]}*.`, { hint: "Er det *en*, *et* eller flere?" }); }
     if (n <= 2 && t < (n === 1 ? .7 : .4)) { const l = jevnt(r, SINB, 2, [0, 1], 3), kort = x => hel(x[0]); return { type: "sorter", sp: "Hvem er eieren?", kurver: SINT, ting: l.map(x => [kort(x), x[2]]), hint, losning: l.map(x => ({ t: `*${kort(x)}*\n${x[1]}` })).slice(0, 4) }; }
-    if (n <= 2) return fyll1(r, n, r.av(SINB.filter(x => n > 1 || x[2] !== 2)), { hint });
+    if (n <= 2) return sinFyll(r, n, r.av(SINB.filter(x => n > 1 || x[2] !== 2)), hint);
     if (n === 3 && t < .3) { const x = r.av(SINB.filter(y => y[2] === 2)); return V(`Hvorfor er det riktig å skrive **${rettOrd(x[0])}** her?\n*${hel(x[0])}*`, "Ordet er en del av subjektet", ["Eieren er subjektet i setningen", "Det handler om mer enn én ting"], { t: x[1], f: visHel(x[0]) }, { hint: "Finn verbalet, og spør hvem som gjør det." }); }
     if (n === 4 && t < .3 || n === 5 && t < .35) return finnFeil(r, SINB.filter(x => !/deres\|/.test(x[0])), 2, 1, { bare: x => x[2], sp: "Trykk på de to eierordene som er **feil**.", hint: "Let etter *sin, hans, hennes* og de andre eierordene." });
     if (n >= 4 && t < .55) { const a = r.trekk(SINB, 2), b = r.trekk(SINB.filter(x => x[2] && !a.includes(x)), 2); return { type: "flervalg", sp: "Hvilke setninger er riktige?", riktige: a.map(x => hel(x[0])), feil: b.map(x => gal(x[0])), hint: "Se på hvem som eier, og på om ordet står i subjektet.", losning: b.map(x => ({ t: `${hel(x[0])}\n${x[1]}` })) }; }
-    return fyll1(r, n, r.av(SINB.filter(x => n < 4 || x[2])), { hint, rett: "Eierordet er feil. Rett det." });
+    return sinFyll(r, n, r.av(SINB.filter(x => n < 4 || x[2])), hint);
   },
   rask: r => { const x = r.av(SINK), p = r.av(SINNAVN); return { q: `${p} ___ ${x[0]}`, svar: x[1], feil: ulikt(["sin", "sitt", "sine"], x[1]) }; }
 });
