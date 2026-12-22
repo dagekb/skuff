@@ -1,0 +1,46 @@
+# Sender morgenbrevet fra Livsplanleggeren (skuff.no/livsplanleggeren).
+#
+# Webhotellet har ingen klokke vi kan bruke, så GitHub banker på hver time om morgenen. Tjenesten
+# (webhotell/onskeliste/kalender.php) avgjør selv hvem som skal ha brev nå, i norsk tid, og sender
+# aldri to brev samme dag. Derfor gjør det ingenting om en kjøring kommer for sent eller to ganger.
+#
+# Man velger klokkeslett fra 05 til 09. Det er 04–08 UTC om vinteren og 03–07 UTC om sommeren. Kjøringen
+# går et kvarter før hver hele time, og den siste er reserve hvis GitHub hopper over en.
+#
+# Adressene finnes bare i databasen. Svaret i loggen inneholder bare antall.
+name: Send morgenbrevet
+
+on:
+  schedule:
+    - cron: '47 2-8 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: morgenbrev
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Be tjenesten sende dagens brev
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          if [ -z "$DB_PASSWORD" ]; then echo "Hemmeligheten DB_PASSWORD mangler, så ingen brev sendes."; exit 0; fi
+          python3 -c "import json, os; json.dump({'nokkel': os.environ['DB_PASSWORD'].strip()}, open('/tmp/nokkel.json', 'w'))"
+          k=000
+          for forsok in 1 2 3; do
+            k=$(curl -s -o /tmp/svar.json -w '%{http_code}' --max-time 280 -H 'Content-Type: application/json' \
+                  --data-binary @/tmp/nokkel.json 'https://onskeliste.skuff.no/kalender.php?gjor=send') || true
+            case "$k" in 000|500|502|503|504) echo "Tjenesten svarte ikke (HTTP $k), forsøk $forsok."; sleep 20 ;; *) break ;; esac
+            # Kom kallet fram uten at svaret kom tilbake, er brevene alt merket som sendt, så et nytt forsøk er trygt.
+          done
+          rm -f /tmp/nokkel.json
+          if [ "$k" = "404" ]; then echo "::notice::kalender.php er ikke lagt ut på webhotellet ennå. Ingen brev er sendt."; exit 0; fi
+          [ "$k" = "200" ] || { echo "::error::Morgenbrevet ble ikke sendt (HTTP $k)."; head -c 300 /tmp/svar.json 2>/dev/null; exit 1; }
+          head -c 300 /tmp/svar.json; echo
+          if grep -q '"feilet":[1-9]' /tmp/svar.json; then echo "::error::Noen brev ble ikke sendt. De prøves igjen neste time."; exit 1; fi

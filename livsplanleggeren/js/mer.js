@@ -191,7 +191,7 @@ function innstEkstra() {
     <p class="svak liten">Påminnelsen om bankfilene kommer når en ny måned har begynt, så sant du bruker Pengeplanleggeren.</p>
   </section>
   <section class="kort">
-    <h2>Til kalenderen på telefonen</h2>
+    <h2>Kalenderfil (én gang)</h2>
     <p class="svak">Last ned planen for ukene framover, avtalene og bursdagene som en kalenderfil, og åpne den for å legge alt inn i Kalender-appen.</p>
     <div class="knapper"><button type="button" class="knapp" data-a="ics">📅 Last ned kalenderfil</button></div>
   </section>

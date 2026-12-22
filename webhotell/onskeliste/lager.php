@@ -1,5 +1,6 @@
 <?php
-// Felles lagring for sider på skuff.no som lagrer alt som én JSON per bruker (Livsplan og Pengeplanleggeren).
+// Felles lagring for sider på skuff.no som lagrer alt som én JSON per bruker (Livsplan, Pengeplanleggeren og
+// fremgangen i barnas lærespill, der en voksen er logget inn).
 // Samme oppbygging som matplan.php, men med appen som parameter. Man logger inn med ønskeliste-brukeren.
 //
 //   GET  ?app=livsplan&gjor=hent      { innlogget, navn, versjon, data }
@@ -16,7 +17,7 @@ const OL = true;
 require __DIR__ . '/app/lib.php';
 require __DIR__ . '/app/skjema.php';
 
-const SK_APPER = ['livsplan', 'penger'];
+const SK_APPER = ['livsplan', 'penger', 'barn'];
 const SK_OPPHAV = ['https://skuff.no', 'https://www.skuff.no'];
 const SK_MAKS_BYTE = 2000000;
 
@@ -26,7 +27,7 @@ header('Referrer-Policy: no-referrer');
 header('Cache-Control: no-store');
 
 // Siden på skuff.no. Lokalt kan adressen settes med skuff_url i _config.php.
-const SK_SIDER = ['livsplan' => 'livsplanleggeren', 'penger' => 'pengeplan'];
+const SK_SIDER = ['livsplan' => 'livsplanleggeren', 'penger' => 'pengeplan', 'barn' => 'barn'];
 function sk_side(string $app): string { return rtrim((string)(cfg('skuff_url') ?: 'https://skuff.no'), '/') . '/' . (SK_SIDER[$app] ?? $app) . '/'; }
 
 function sk_tabeller(): void {

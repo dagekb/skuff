@@ -108,7 +108,7 @@ function upMiddager(n) {
   if (mat.status !== "klar") { if (mat.status !== "feil") upTimere.push(setTimeout(() => upMiddager(n + 1), 400)); return; }
   const mp = matplan();
   upDialog.querySelectorAll(".up-middag").forEach(p => {
-    const f = matplanDag(fraIso(p.dataset.dag), mp), r = f && f.dag && !f.dag.slettet ? oppskriftMedId(f.dag.middag, mp) : null;
+    const f = matplanDag(fraIso(p.dataset.dag), mp), r = f ? middagFraMatplan(f.dag, mp) : null;
     if (r) p.textContent = "🍽️ " + r.navn;
   });
 }

@@ -311,7 +311,7 @@ function lagPlan() {
   const rekkefolge = (a, b) => (a.frist || "9999").localeCompare(b.frist || "9999") ||
     (b.viktig ? 1 : 0) - (a.viktig ? 1 : 0) || (a.laget || 0) - (b.laget || 0);
   // Det autopiloten har lagt inn, viker for det man selv har skrevet, til dagen før fristen.
-  const viker = o => o.auto && !o.viktig;
+  const viker = o => !!o.auto && !o.viktig;
   const haster = o => o.frist && LIVSPLAN.dagerMellom(start, fraIso(o.frist)) <= (viker(o) ? 1 : 3);
   aktive.sort(rekkefolge);
   // Først det som haster, så uteoppgavene (de trenger de fine dagene), og til slutt det som gjøres inne.
@@ -400,6 +400,14 @@ function matplanDag(d, mp) {
   const u = mp && mp.weeks && mp.weeks[ukeNokkel(d)];
   return u && Array.isArray(u.days) ? { uke: u, dag: u.days[(d.getDay() + 6) % 7] || null } : null;
 }
+// Middagen fra Matplan en dag: { navn, r (oppskriften, null for en rest uten oppskrift), rest } eller null.
+// dag.fra (mat som alt er laget og ligger i lageret) gjelder bare så lenge den passer med dag.middag.
+function middagFraMatplan(dag, mp) {
+  if (!dag || dag.slettet) return null;
+  const f = dag.fra && dag.fra.middag, rest = !!f && (f.rett || null) === (dag.middag || null), r = oppskriftMedId(dag.middag, mp) || null;
+  const navn = (rest && f.navn) || (r && r.navn);
+  return navn ? { navn: String(navn), r, rest } : null;
+}
 function oppskriftMedId(id, mp) {
   if (!id || typeof OPPSKRIFTER === "undefined") return null;
   return OPPSKRIFTER.find(r => r.id === id) || ((mp && mp.custom) || []).find(r => r.id === id) || null;
@@ -481,8 +489,14 @@ function middagskort(dg) {
   } else {
     const mp = matplan();
     const fra = matplanDag(dg.d, mp);
-    const planlagt = fra && fra.dag && !fra.dag.slettet ? oppskriftMedId(fra.dag.middag, mp) : null;
-    if (planlagt) {
+    const mid = fra && middagFraMatplan(fra.dag, mp), planlagt = mid && !mid.rest ? mid.r : null;
+    if (mid && mid.rest) {
+      inn = `
+        <p class="m-kilde">Fra Matplan</p>
+        <h3>${esc(mid.navn)}</h3>
+        <p class="svak">🧊 Alt laget. Det er bare å varme opp.</p>
+        <div class="knapper">${mid.r ? `<a class="knapp" href="/matplan/?oppskrift=${encodeURIComponent(mid.r.id)}">📖 Oppskriften</a>` : ""}<a class="knapp" href="/matplan/?fane=lager">🧊 Matlageret</a></div>`;
+    } else if (planlagt) {
       const v = vanskelig(planlagt);
       inn = `
         <p class="m-kilde">Fra Matplan</p>
@@ -521,6 +535,7 @@ function leggIMatplan(dIso, id) {
   fra.uke.days[i] = fra.uke.days[i] || {};
   fra.uke.days[i].middag = id;
   delete fra.uke.days[i].slettet;
+  if (fra.uke.days[i].fra) delete fra.uke.days[i].fra.middag;
   localStorage.setItem("matplan_v1", JSON.stringify(mp));
   // Matplan lagrer endringen i databasen neste gang den åpnes.
   try {
@@ -738,7 +753,7 @@ function visUke() {
     `<p class="ingress">Planen til og med søndag ${kortDato(plan.dager[plan.dager.length - 1].d)}. Den endrer seg når været, oppgavene, avtalene eller dagene dine endrer seg. Trykk 👧 eller 🧳 for å markere en dag.</p>${vaerMelding()}<div class="dager">`;
   plan.dager.forEach((dg, i) => {
     const fra = mp ? matplanDag(dg.d, mp) : null;
-    const middag = fra && fra.dag && !fra.dag.slettet ? oppskriftMedId(fra.dag.middag, mp) : null;
+    const middag = fra ? middagFraMatplan(fra.dag, mp) : null;
     const helg = dg.d.getDay() === 0 || dg.d.getDay() === 6;
     const avt = typeof avtalerFor === "function" ? avtalerFor(dg.d) : [];
     const energi = ENERGI[(state.dager[dg.iso] || {}).energi];

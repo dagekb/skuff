@@ -317,8 +317,8 @@ function dbDagen(dg, plan) {
     <button type="button" class="db-sjekk" data-a="ferdig" data-id="${o.id}" aria-label="Ferdig: ${esc(o.tekst)}"></button>
     <span class="db-tekst">${esc(o.tekst)}<small>${oppgaveMeta(o)}${tross ? ' · <span class="rod">fristen nærmer seg, uansett vær</span>' : ""}</small></span>
     <button type="button" class="db-hopp" data-a="hopp" data-id="${o.id}" title="Ikke i dag" aria-label="Ikke i dag: ${esc(o.tekst)}">↷</button></li>` }));
-  const mp = matplan(), fra = matplanDag(dg.d, mp), r = fra && fra.dag && !fra.dag.slettet ? oppskriftMedId(fra.dag.middag, mp) : null;
-  if (r) del.kveld.push({ t: 1080, html: `<li class="db-linje"><span class="db-tid">🍽️</span><span class="db-tekst">${esc(r.navn)}<small>Middag fra Matplan</small></span></li>` });
+  const mp = matplan(), fra = matplanDag(dg.d, mp), r = fra ? middagFraMatplan(fra.dag, mp) : null;
+  if (r) del.kveld.push({ t: 1080, html: `<li class="db-linje"><span class="db-tid">🍽️</span><span class="db-tekst">${esc(r.navn)}<small>${r.rest ? "Middag, alt laget" : "Middag fra Matplan"}</small></span></li>` });
   const har = DEL_AV_DAGEN.filter(([k]) => del[k].length);
   // Som på den gamle «I dag»: tomt, borte, og «Har du tid til mer?»
   let ekstra = "";
