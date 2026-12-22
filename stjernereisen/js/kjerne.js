@@ -105,19 +105,23 @@ function tallord(n) {
 /* ---------- Tekst: T("**fet** {rod:ord} $\\frac{1}{2}$") -> HTML ---------- */
 const escT = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const FARGER = { rod: "var(--rod)", bla: "var(--bla)", gronn: "var(--gronn)", oransje: "var(--oransje)", lilla: "var(--lilla)", rosa: "var(--rosa)", graa: "var(--svak)" };
+// Tall og enhet, og korte regnestykker, skal ikke brytes over to linjer: «6 m», «10 − 8».
+const holdSammen = s => s.replace(/\d[\d,]*(?: [+−·:×] \d[\d,]*)+/g, m => m.length < 15 ? m.replace(/ /g, "\u00a0") : m).replace(/= (?=[−\d])/g, "=\u00a0")
+  .replace(/(\d) (?=(?:mm|cm|dm|m|km|mil|mg|g|hg|kg|tonn|ml|cl|dl|l|liter|kr|kroner|min|timer|%|°C?|km\/t|m\/s)(?:[²³]|(?![a-zæøåA-ZÆØÅ])))/g, "$1\u00a0");
 function T(s) {
   if (s === undefined || s === null) return "";
-  const formler = [], t = String(s).replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x)).join("<wbr>")); return "\uE000" + (formler.length - 1) + "\uE001"; });
-  return escT(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
+  const formler = [], t = String(s).replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
+  return holdSammen(escT(t)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
     .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`).replace(/\n/g, "<br>")
-    .replace(/\uE000(\d+)\uE001/g, (_, i) => formler[i]);
+    .replace(/\uE000(\d+)\uE001([.,:;!?)»]*)/g, (_, i, tegn) => { const l = formler[i]; return tegn ? [...l.slice(0, -1), `<span class="fm">${l[l.length - 1]}${tegn}</span>`].join("<wbr>") : l.join("<wbr>"); });
 }
 // Lange formler deles foran =, ⇒ og +/− på ytterste nivå, så linjen kan brytes på en smal skjerm.
 function delFormel(s) {
   if (s.length < 22 || /\\(left|right|quad)/.test(s)) return [s];
   const ut = []; let d = 0, naa = "", lik = 0;
   const brytt = () => { ut.push(naa); naa = ""; };
-  for (const x of s.match(/\\[A-Za-z]+|\\.|[^\\]/g) || []) {
+  const biter = s.match(/\\[A-Za-z]+|\\.|[^\\]/g) || [];
+  for (const [i, x] of biter.entries()) {
     if (d === 0 && naa.trim()) {
       if (/^\\(Rightarrow|Leftrightarrow|lor)$/.test(x)) { brytt(); lik = 0; }
       else if (x === "\\approx" || (x === "=" && lik > 0)) brytt();
@@ -127,6 +131,7 @@ function delFormel(s) {
     if (/^[({[]$/.test(x)) d++; else if (/^[)}\]]$/.test(x)) d--;
     if (d < 0) return [s];
     naa += x;
+    if (x === "," && d === 1 && s.length > 45 && naa.length > 12 && !(/\d/.test(biter[i - 1]) && /\d/.test(biter[i + 1]))) brytt(); // «3,14» deles aldri
   }
   ut.push(naa);
   return d === 0 ? ut : [s];
@@ -143,7 +148,7 @@ function tale(s) {
    \vec \overline \left( \right) \binom{n}{k} \text{…} \farge{rod}{…} \vek{a\\b} \cases{a & b\\c & d} \Rightarrow \Leftrightarrow
    \in \notin \cup \cap \subset \emptyset \mathbb{R} \sin \cos \tan \ln \log \lg \quad \, \% ° og ' for derivert. */
 const TEGN = { cdot: "·", times: "×", div: ":", pm: "±", mp: "∓", leq: "≤", le: "≤", geq: "≥", ge: "≥", neq: "≠", ne: "≠", approx: "≈", infty: "∞", to: "→", rightarrow: "→", Rightarrow: "⇒", Leftrightarrow: "⇔",
-  leftarrow: "←", in: "∈", notin: "∉", cup: "∪", cap: "∩", subset: "⊂", emptyset: "∅", angle: "∠", perp: "⊥", parallel: "∥", ldots: "…", dots: "…", sim: "∼", prime: "′", lt: "<", gt: ">", land: "∧", lor: "∨", circ: "∘", mid: "|" };
+  leftarrow: "←", Leftarrow: "⇐", langle: "⟨", rangle: "⟩", in: "∈", notin: "∉", cup: "∪", cap: "∩", subset: "⊂", emptyset: "∅", angle: "∠", perp: "⊥", parallel: "∥", ldots: "…", dots: "…", sim: "∼", prime: "′", lt: "<", gt: ">", land: "∧", lor: "∨", circ: "∘", mid: "|" };
 const GRESK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", theta: "θ", lambda: "λ", mu: "μ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", phi: "φ", varphi: "φ", omega: "ω", Delta: "Δ", Sigma: "Σ", Omega: "Ω", Phi: "Φ" };
 const FUNK = ["sin", "cos", "tan", "ln", "log", "lg", "lim", "max", "min", "exp", "sfd", "mfm", "arcsin", "arccos", "arctan"];
 function texTokens(s) {
@@ -207,10 +212,18 @@ function texTre(s) {
   return g;
 }
 function MT(s, blokk) {
+  const LUFT = '<mspace width=".17em"/>', erFn = q => q && (q.t === "fn" || q.t === "skript" && q.a.t === "fn");
+  // Et fortegn (først, eller rett etter et annet tegn) skal stå tett inntil tallet, «:» får luft som et regnetegn, og «ln x» og «2 sin x» får litt luft.
+  const rad = l => l.map((q, i) => {
+    const f = l[i - 1], nest = l[i + 1];
+    if (q.t === "o" && /^[-−+±]$/.test(q.v)) { const apen = f && f.v === "|" && l.slice(0, i).filter(z => z.t === "o" && z.v === "|").length % 2; if (!f || apen || f.t === "o" && !/^[)\]|!%°'′]$/.test(f.v)) return `<mo form="prefix" lspace="0" rspace="0">${q.v === "-" ? "−" : q.v}</mo>`; }
+    if (q.t === "o" && q.v === ":") return `<mo lspace=".22em" rspace=".22em">:</mo>`;
+    if (erFn(q)) return (f && (["n", "i", "skript", "frac", "sqrt"].includes(f.t) || f.v === ")") && !erFn(f) ? LUFT : "") + m(q) + (nest && nest.t !== "o" && nest.t !== "rom" && nest.t !== "gj" ? LUFT : "");
+    return m(q);
+  }).join("");
   const m = x => {
     switch (x.t) {
-      // Et fortegn (først, eller rett etter et annet tegn) skal stå tett inntil tallet. «:» får luft som et vanlig regnetegn.
-      case "rad": return `<mrow>${x.l.map((q, i) => { if (q.t === "o" && /^[-−+±]$/.test(q.v)) { const f = x.l[i - 1], apen = f && f.v === "|" && x.l.slice(0, i).filter(z => z.t === "o" && z.v === "|").length % 2; if (!f || apen || f.t === "o" && !/^[)\]|!%°'′]$/.test(f.v)) return `<mo form="prefix" lspace="0" rspace="0">${q.v === "-" ? "−" : q.v}</mo>`; } return q.t === "o" && q.v === ":" ? `<mo lspace=".22em" rspace=".22em">:</mo>` : m(q); }).join("")}</mrow>`;
+      case "rad": return `<mrow>${rad(x.l)}</mrow>`;
       case "n": return `<mn>${escT(x.v)}</mn>`;
       case "i": return `<mi>${escT(x.v)}</mi>`;
       case "fn": case "lim": return `<mi>${x.v}</mi>`;

@@ -146,7 +146,7 @@ function lagOppgave(f, n) {   // -> liste med oppgaver (en tekst med spørsmål 
   return null;
 }
 function startOkt(v) {
-  document.body.classList.add("i-okt"); let ko = [], nr = 0, rett = 0, stoppet = false, naa = null, ctrl = null, forsok = 0, laast = false, forrige = ""; const sett = new Set();
+  document.body.classList.add("i-okt"); let ko = [], nr = 0, rett = 0, stoppet = false, naa = null, ctrl = null, forsok = 0, nesten = 0, laast = false, forrige = ""; const sett = new Set();
   app.innerHTML = `<div class="okt" style="--f:${v.farge}"><header class="ohode"><button class="rund" id="o-ut" type="button" aria-label="Avslutt">✕</button><div class="fremdrift" role="progressbar" aria-label="Fremdrift"><i></i></div><button class="rund" id="o-fork" type="button" aria-label="Se forklaringen" title="Forklaring">📘</button></header><p class="otittel"></p><div class="ofelt"></div><footer class="ofot"></footer></div>`;
   const felt = $(".ofelt"), fot = $(".ofot"), strek = $(".fremdrift i");
   $("#o-ut").onclick = () => { if (nr === 0 || v.prove && !nr) return history.length > 1 ? history.back() : gaa(""); const d = boks(`<div class="midt"><h2>Vil du avslutte?</h2><p>Det du har klart så langt, er lagret.</p><div class="fbkn"><button class="knapp" id="b-nei">Fortsett</button><button class="knapp lys" id="b-ja">Avslutt</button></div></div>`); d.querySelector("#b-nei").onclick = () => $("#boks").close(); d.querySelector("#b-ja").onclick = () => { $("#boks").close(); gaa(v.tilbake || ""); }; };
@@ -157,7 +157,7 @@ function startOkt(v) {
   okt = { stopp() { stoppet = true; document.removeEventListener("keydown", tast); } };
 
   function neste() {
-    if (stoppet) return; TI(); laast = false; forsok = 0; ctrl = null;
+    if (stoppet) return; TI(); laast = false; forsok = nesten = 0; ctrl = null;
     if (v.antall && nr >= v.antall) ko = [];
     if (!ko.length) {
       let g = null, l = null; for (let i = 0; i < 12 && !l; i++) { g = v.antall && nr >= v.antall ? null : v.neste(nr, rett); if (!g) break; for (let k = 0; k < 5; k++) { l = lagOppgave(g.f, g.n); if (!l) break; const nok = JSON.stringify([l[0].sp, l[0].svar, l[0].tekst, l[0].fig && l[0].fig.length]); if (!sett.has(nok) || k === 4) { sett.add(nok); break; } } }
@@ -187,7 +187,7 @@ function startOkt(v) {
   function svar() {
     if (laast || !ctrl) return; const r = ctrl.sjekk(), o = naa.o; if (TYPER[o.type].fri) { const t = Date.now().toString(36); S.tekster[t] = { t: r.tekst.slice(0, 6000), sp: tale(o.sp).slice(0, 200), d: DAG(), f: naa.f.id }; lagre(); return dom(true); }
     if (r.ok) return dom(true, r);
-    if (r.nesten && forsok < 3) { PLING.feil(); return melding(r.melding); }
+    if (r.nesten && ++nesten < 4) { PLING.feil(); return melding(r.melding); }
     if (v.prove) return dom(false, r);
     forsok++; if (forsok === 1) { PLING.feil(); if (ctrl.feil) ctrl.feil(); const m = (o.hvis && o.hvis[r.gitt]) || r.melding; melding(m || o.hint || TROST[nr % TROST.length], m && o.hint); api_endre(); const s = felt.querySelector(".svar"); s.classList.remove("rist"); void s.offsetWidth; s.classList.add("rist"); if (ctrl.straks && felt.querySelectorAll(".valgk:not(:disabled)").length < 2) dom(false, r); return; }
     dom(false, r);

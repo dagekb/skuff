@@ -39,7 +39,7 @@ const F = {
   },
   bue: (x1, y1, x2, y2, hoyde, { f = "rod", b = 3, pil = true } = {}) => {
     const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - hoyde, r = x2 > x1 ? 1 : -1;
-    return `<path d="M${rd(x1)} ${rd(y1)}Q${rd(mx)} ${rd(my)} ${rd(x2)} ${rd(y2)}" fill="none" stroke="${fv(f)}" stroke-width="${b}" stroke-linecap="round"/>` + (pil ? `<path d="M${rd(x2)} ${rd(y2)}l${-9 * r} -4 5 -7z" fill="${fv(f)}"/>` : "");
+    return `<path d="M${rd(x1)} ${rd(y1)}Q${rd(mx)} ${rd(my)} ${rd(x2)} ${rd(y2)}" fill="none" stroke="${fv(f)}" stroke-width="${b}" stroke-linecap="round"/>` + (pil ? `<path d="M${rd(x2)} ${rd(y2)}l${-9 * r} -4 ${5 * r} -7z" fill="${fv(f)}"/>` : "");
   },
   smil: (x, y, r = 14, f = "gul") => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${fv(f)}" stroke="#1d1a2f" stroke-width="2.5"/><circle cx="${-r * .35}" cy="${-r * .15}" r="${r * .13}" fill="#1d1a2f"/><circle cx="${r * .35}" cy="${-r * .15}" r="${r * .13}" fill="#1d1a2f"/><path d="M${-r * .4} ${r * .3}Q0 ${r * .75} ${r * .4} ${r * .3}" fill="none" stroke="#1d1a2f" stroke-width="2.5" stroke-linecap="round"/></g>`,
 
@@ -48,7 +48,7 @@ const F = {
   ord: (deler, { s = 54, anim = false, under } = {}) => {
     const l = (typeof deler === "string" ? [[deler]] : deler.map(d => Array.isArray(d) ? d : [d])), br = t => [...t].reduce((n, c) => n + (/[ijlt.,!'|]/i.test(c) ? .34 : /[mwæ]/i.test(c) ? .88 : c === " " ? .3 : /[A-ZÆØÅ]/.test(c) ? .66 : .56), 0) * s;
     let x = 14, ut = "";
-    l.forEach(([t, f], i) => { const w = br(t), g = `<text x="${rd(x)}" y="${rd(s * 1.05)}" font-size="${s}" font-weight="800" fill="${fv(f)}" textLength="${rd(w)}" lengthAdjust="spacingAndGlyphs">${escT(t)}</text>`; ut += anim ? A.inn(g, i * .45) : g; x += w + 1; });
+    l.forEach(([t, f], i) => { const w = br(t), g = `<text x="${rd(x)}" y="${rd(s * 1.05)}" font-size="${s}" font-weight="800" fill="${fv(f)}" textLength="${rd(w)}" lengthAdjust="spacingAndGlyphs" style="white-space:pre">${escT(t)}</text>`; ut += anim ? A.inn(g, i * .45) : g; x += w + 1; });
     if (under) ut += `<text x="${rd(x / 2 + 7)}" y="${rd(s * 1.05 + 32)}" font-size="20" font-weight="600" text-anchor="middle" fill="var(--svak)">${escT(under)}</text>`;
     return F.svg(x + 14, s * 1.4 + (under ? 30 : 0), ut, { alt: l.map(d => d[0]).join(""), maks: Math.min(560, x + 14) });
   },
@@ -131,8 +131,8 @@ const F = {
   brok: (t, n, { form = "sirkel", f = "rod", d = .2, tekst = true, s = 120 } = {}) => {
     let ut = "", hele = Math.max(1, Math.ceil(t / n)), B = 0;
     for (let k = 0; k < hele; k++) {
-      if (form === "sirkel") { const cx = 8 + s / 2 + k * (s + 14), cy = 8 + s / 2; for (let i = 0; i < n; i++) { const v = j => -Math.PI / 2 + j / n * 2 * Math.PI, p = j => `${rd(cx + s / 2 * Math.cos(v(j)))} ${rd(cy + s / 2 * Math.sin(v(j)))}`, D = n === 1 ? `M${cx - s / 2} ${cy}a${s / 2} ${s / 2} 0 1 0 ${s} 0a${s / 2} ${s / 2} 0 1 0 ${-s} 0` : `M${cx} ${cy}L${p(i)}A${s / 2} ${s / 2} 0 ${1 / n > .5 ? 1 : 0} 1 ${p(i + 1)}z`; ut += `<path d="${D}" fill="var(--kort)" stroke="#1d1a2f" stroke-width="2.5"/>`; if (k * n + i < t) ut += A.inn(`<path d="${D}" fill="${fv(f)}" stroke="#1d1a2f" stroke-width="2.5"/>`, d + (k * n + i) * .22); } B = cx + s / 2 + 8; }
-      else { const w = Math.max(200, n * 26), x0 = 8, y0 = 8 + k * 58; for (let i = 0; i < n; i++) { const r = fl => `<rect x="${rd(x0 + i * w / n)}" y="${y0}" width="${rd(w / n)}" height="46" fill="${fl}" stroke="#1d1a2f" stroke-width="2.5"/>`; ut += r("var(--kort)"); if (k * n + i < t) ut += A.inn(r(fv(f)), d + (k * n + i) * .22); } B = w + 16; }
+      if (form === "sirkel") { const cx = 8 + s / 2 + k * (s + 14), cy = 8 + s / 2; for (let i = 0; i < n; i++) { const v = j => -Math.PI / 2 + j / n * 2 * Math.PI, p = j => `${rd(cx + s / 2 * Math.cos(v(j)))} ${rd(cy + s / 2 * Math.sin(v(j)))}`, D = n === 1 ? `M${cx - s / 2} ${cy}a${s / 2} ${s / 2} 0 1 0 ${s} 0a${s / 2} ${s / 2} 0 1 0 ${-s} 0` : `M${cx} ${cy}L${p(i)}A${s / 2} ${s / 2} 0 ${1 / n > .5 ? 1 : 0} 1 ${p(i + 1)}z`; ut += `<path d="${D}" fill="var(--kort)" stroke="${FARGE.ink}" stroke-width="2.5"/>`; if (k * n + i < t) ut += A.inn(`<path d="${D}" fill="${fv(f)}" stroke="${FARGE.ink}" stroke-width="2.5"/>`, d + (k * n + i) * .22); } B = cx + s / 2 + 8; }
+      else { const w = Math.max(200, n * 26), x0 = 8, y0 = 8 + k * 58; for (let i = 0; i < n; i++) { const r = fl => `<rect x="${rd(x0 + i * w / n)}" y="${y0}" width="${rd(w / n)}" height="46" fill="${fl}" stroke="${FARGE.ink}" stroke-width="2.5"/>`; ut += r("var(--kort)"); if (k * n + i < t) ut += A.inn(r(fv(f)), d + (k * n + i) * .22); } B = w + 16; }
     }
     const H = form === "sirkel" ? s + 16 : hele * 58 + 8;
     if (tekst) { ut += F.tx(B + 24, H / 2 - 6, t, { s: 26, f }) + F.linje(B + 8, H / 2 + 2, B + 40, H / 2 + 2, { b: 3 }) + F.tx(B + 24, H / 2 + 28, n, { s: 26 }); B += 48; }
@@ -149,9 +149,14 @@ const F = {
   },
   // Norske mynter og sedler: F.penger([100, 20, 5, 1])
   penger: (l, { d = .1 } = {}) => {
-    let x = 6, y = 6, h = 0, B = 0, ut = "";
-    l.forEach((v, i) => { const seddel = v >= 50, w = seddel ? 98 : { 1: 40, 5: 50, 10: 46, 20: 54 }[v] || 46, hh = seddel ? 50 : w; if (x + w > 430) { x = 6; y += h + 8; h = 0; } const f = { 1: "#cfd3dc", 5: "#cfd3dc", 10: "#e8c15a", 20: "#e8c15a", 50: "#8fd19e", 100: "#ff9d8a", 200: "#8fc3f5", 500: "#f5c98f", 1000: "#cbb3f0" }[v];
-      ut += A.inn((seddel ? `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" fill="${f}" stroke="#1d1a2f" stroke-width="2.5"/><circle cx="${x + w - 20}" cy="${y + 25}" r="11" fill="#fff" opacity=".5"/>` : `<circle cx="${x + w / 2}" cy="${y + w / 2}" r="${w / 2 - 1.5}" fill="${f}" stroke="#1d1a2f" stroke-width="2.5"/>${v === 1 || v === 5 ? `<circle cx="${x + w / 2}" cy="${y + w / 2}" r="4" fill="var(--kort)" stroke="#1d1a2f" stroke-width="1.5"/>` : ""}`) + `<text x="${seddel ? x + 34 : x + w / 2}" y="${y + (seddel ? 33 : v === 1 || v === 5 ? w / 2 - 6 : w / 2 + 6)}" font-size="${v === 1 || v === 5 ? 14 : 19}" font-weight="800" text-anchor="middle" fill="#1d1a2f">${v}</text>`, d + i * .15); x += w + 8; h = Math.max(h, hh); B = Math.max(B, x); });
+    let x = 6, y = 6, h = 0, B = 0, ut = ""; const S = { 1: "#cfd3dc", 5: "#cfd3dc", 10: "#e8c15a", 20: "#e8c15a", 50: "#8fd19e", 100: "#ff9d8a", 200: "#8fc3f5", 500: "#f5c98f", 1000: "#cbb3f0" };
+    const tx = (v, x, y, s) => `<text x="${rd(x)}" y="${rd(y)}" font-size="${rd(s)}" font-weight="800" text-anchor="middle" fill="#1d1a2f">${v}</text>`;
+    l.forEach((v, i) => {
+      const seddel = v >= 50, w = seddel ? 104 : { 1: 48, 5: 58, 10: 53, 20: 61 }[v] || 53, hh = seddel ? 54 : w, c = w / 2, R = c - 1.5; if (x + w > 430) { x = 6; y += h + 8; h = 0; }
+      ut += A.inn(seddel ? `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" fill="${S[v]}" stroke="#1d1a2f" stroke-width="2.5"/><circle cx="${x + w - 20}" cy="${y + 27}" r="11" fill="#fff" opacity=".5"/>` + tx(v, x + 38, y + 35, v > 999 ? 21 : 24)
+        : `<circle cx="${x + c}" cy="${y + c}" r="${R}" fill="${S[v]}" stroke="#1d1a2f" stroke-width="2.5"/>` + (v < 10 ? `<circle cx="${x + c}" cy="${rd(y + c + R * .5)}" r="${rd(R * .18)}" fill="var(--kort)" stroke="#7d8296" stroke-width="2"/>` : "") + tx(v, x + c, y + c + R * (v < 10 ? .12 : .3), R * (v < 10 ? .98 : .88)), d + i * .15);
+      x += w + 8; h = Math.max(h, hh); B = Math.max(B, x);
+    });
     return F.svg(B, y + h + 6, ut, { alt: "Penger", maks: Math.min(520, B * 1.2) });
   },
   // Skålvekt: venstre og høyre er tekst, eller lister med tekst (brikker). helling: -1 venstre tyngst, 0 balanse, 1 høyre tyngst

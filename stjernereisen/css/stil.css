@@ -128,7 +128,7 @@ dialog::backdrop{background:#0b0820b3}
 .hint.feil{background:#ffe1c4;color:#4a2200}
 @keyframes opp{from{transform:translateY(14px);opacity:0}}
 .fasitl{font-size:20px}.fasitl>span{font-weight:800;color:var(--gronn)}
-.fasitliste{margin:6px 0;padding-left:26px;font-weight:700}.fasitliste.par{list-style:none;padding-left:0}
+.fasitrad{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;vertical-align:middle}.fasitbit{display:inline-block;max-width:104px;min-width:40px;text-align:center}.fasitbit .fig{max-height:96px}.fasitliste li{margin:4px 0}.fasitliste{margin:6px 0;padding-left:26px;font-weight:700}.fasitliste.par{list-style:none;padding-left:0}
 .eks .sitat{border-left:5px solid var(--ok);padding-left:12px}
 .ofot{position:sticky;bottom:0;margin:0 -14px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--rom) 22%);z-index:6}
 .fotinn{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
@@ -277,3 +277,4 @@ mtable{border-spacing:0}
 @media print{body{background:#fff}.ikkeskriv,.topp,.bunn,.skatt-fly{display:none!important}#app{padding:0}}
 
 @media (max-width:400px){.fsteg>div{font-size:20px}}
+.fm{white-space:nowrap}

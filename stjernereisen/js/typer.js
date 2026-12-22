@@ -11,19 +11,21 @@
    ============================================================ */
 const TYPER = {};
 const E = (tag, klasse, html) => { const e = document.createElement(tag); if (klasse) e.className = klasse; if (html !== undefined) e.innerHTML = html; if (tag === "button") e.type = "button"; return e; };
+// Flere svar etter hverandre i fasiten: tekst med komma, figurer på rad.
+const visListe = (l, skille = ", ") => l.some(x => x && x.f) ? `<span class="fasitrad">${l.map(x => `<span class="fasitbit">${visBit(x)}</span>`).join(skille.trim() === "," ? "" : `<b>${skille}</b>`)}</span>` : l.map(visBit).join(skille);
 const visBit = x => x && typeof x === "object" ? (x.f || "") + (x.t ? `<span>${T(x.t)}</span>` : "") : T(typeof x === "number" ? tall(x) : x);
 const nk = x => typeof x === "object" && x ? JSON.stringify(x) : typeof x === "number" ? tall(x) : String(x);
 const ulike = l => new Set(l.map(nk)).size === l.length;
 const erTekst = x => typeof x === "string" && x.trim() !== "" || typeof x === "number" && isFinite(x) || x && typeof x === "object" && (x.f || x.t);
 const stokk = l => tilfeldig().bland(l);
-const ordne = (s, noye) => { s = String(s).normalize("NFC").replace(/[’´`]/g, "'").replace(/[“”«»]/g, '"').replace(/\s+/g, " ").trim(); return noye ? s : s.toLowerCase().replace(/[.!?]+$/, "").trim(); };
+const ordne = (s, noye) => { s = String(s).normalize("NFC").replace(/[’´`]/g, "'").replace(/[“”«»]/g, '"').replace(/−/g, "-").replace(/\s+/g, " ").trim(); return noye ? s : s.toLowerCase().replace(/–/g, "-").replace(/[.!?]+$/, "").trim(); };
 
 /* ---------- Velg ett svar ----------  svar + feil (stokkes), eller valg (fast rekkefølge) + svar */
 TYPER.valg = {
   gyldig: o => { const f = [], l = o.valg || [o.svar, ...(o.feil || [])]; if (!erTekst(o.svar)) f.push("svar mangler"); if (l.length < 2) f.push("for få valg"); if (l.length > 6) f.push("for mange valg"); if (!l.every(erTekst)) f.push("tomt valg"); if (!ulike(l)) f.push("like valg: " + l.map(nk).join(" / ")); if (o.valg && !o.valg.some(x => nk(x) === nk(o.svar))) f.push("svaret er ikke blant valgene"); return f; },
   fasit: o => visBit(o.svar),
   bygg(el, o, api) {
-    const l = o.valg || stokk([o.svar, ...o.feil]), fig = l.some(x => x && x.f), kort = !fig && l.every(x => nk(x).replace(/\$|\\[a-z]+/g, "").length <= 12); let valgt = -1;
+    const l = o.valg || stokk([o.svar, ...o.feil]), fig = l.some(x => x && x.f), kort = !fig && l.every(x => nk(x).replace(/\\(lor|approx|Rightarrow|leq|geq|neq|cdot|to|pm|cup|cap|in)\b/g, "= ").replace(/\$|\\[a-z]+/gi, "").length <= 12); let valgt = -1;
     const boks = E("div", "valg" + (fig ? " fig" : kort ? " kort" : "")); el.append(boks);
     const kn = l.map((x, i) => { const b = E("button", "valgk", visBit(x)); b.onclick = () => { valgt = i; api.svar(); }; boks.append(b); return b; });
     return {
@@ -39,7 +41,7 @@ TYPER.valg = {
 /* ---------- Velg alle som passer ----------  riktige, feil */
 TYPER.flervalg = {
   gyldig: o => { const f = [], l = [...(o.riktige || []), ...(o.feil || [])]; if (!o.riktige || !o.riktige.length) f.push("riktige mangler"); if (!o.feil || !o.feil.length) f.push("feil mangler"); if (l.length > 9) f.push("for mange valg"); if (!l.every(erTekst)) f.push("tomt valg"); if (!ulike(l)) f.push("like valg: " + l.map(nk).join(" / ")); return f; },
-  fasit: o => o.riktige.map(visBit).join(", "),
+  fasit: o => visListe(o.riktige),
   bygg(el, o, api) {
     const l = stokk([...o.riktige, ...o.feil]), r = new Set(o.riktige.map(nk)), pa = new Set(), fig = l.some(x => x && x.f), boks = E("div", "valg fler" + (fig ? " fig" : l.every(x => nk(x).length <= 12) ? " kort" : ""));
     el.append(boks);
@@ -139,7 +141,7 @@ TYPER.haand = {
   gyldig: o => typeof o.ord === "string" && /^[A-Za-zÆØÅæøå0-9]{1,9}$/.test(o.ord) ? [] : ["ord kan bare ha 1–9 bokstaver eller sifre: " + o.ord],
   fasit: o => T(o.ord),
   bygg(el, o, api) {
-    if (!harHand()) { const c = TYPER.bygg.bygg(el, { svar: [...o.ord], ekstra: stokk([..."aeosltrnm"].filter(x => !o.ord.includes(x))).slice(0, 2) }, api); return c; }
+    if (!harHand()) { const c = TYPER.bygg.bygg(el, { svar: [...o.ord], ekstra: stokk([...(/^\d+$/.test(o.ord) ? "0123456789" : "aeosltrnm")].filter(x => !o.ord.includes(x))).slice(0, 2) }, api); return c; }
     const d = E("div", "haandboks"); el.append(d); if (!o.spor) return haandfelt(d, o.ord, !!o.lyd, api);
     let ferdig = false; const h = HAND.spor(d, o.ord, { ferdig: () => { ferdig = true; api.endret(); setTimeout(() => d.isConnected && api.svar(), 350); } });
     return { klar: () => ferdig, sjekk: () => ({ ok: true }), laas() { h.stopp(); } };
@@ -166,7 +168,7 @@ TYPER.bygg = {
 /* ---------- Sett i rekkefølge ----------  svar: [i riktig rekkefølge], liggende */
 TYPER.rekke = {
   gyldig: o => !Array.isArray(o.svar) || o.svar.length < 3 || o.svar.length > 8 ? ["svar må ha 3–8 ting"] : !o.svar.every(erTekst) ? ["tom ting"] : ulike(o.svar) ? [] : ["to like ting: " + o.svar.map(nk).join(" / ")],
-  fasit: o => o.liggende ? o.svar.map(visBit).join(" → ") : `<ol class="fasitliste">${o.svar.map(x => `<li>${visBit(x)}</li>`).join("")}</ol>`,
+  fasit: o => o.liggende || o.svar.some(x => x && x.f && !x.t) ? visListe(o.svar, " → ") : `<ol class="fasitliste">${o.svar.map(x => `<li>${visBit(x)}</li>`).join("")}</ol>`,
   bygg(el, o, api) {
     let l; do l = stokk(o.svar); while (l.every((x, i) => x === o.svar[i])); const valgt = [], boks = E("div", "rekke" + (o.liggende ? " liggende" : "")); el.append(boks);
     const kn = l.map((x, i) => { const b = E("button", "rekkek", `<i></i><span>${visBit(x)}</span>`); b.onclick = () => { const p = valgt.indexOf(i); if (p >= 0) valgt.splice(p); else valgt.push(i); if (valgt.length === l.length - 1 && p < 0) valgt.push(l.findIndex((_, j) => !valgt.includes(j))); PLING.trykk(); tegn(); }; boks.append(b); return b; });
@@ -182,7 +184,7 @@ TYPER.rekke = {
 /* ---------- Finn par ----------  par: [[venstre, høyre], …] */
 TYPER.par = {
   gyldig: o => { const f = []; if (!Array.isArray(o.par) || o.par.length < 2 || o.par.length > 6) return ["par må ha 2–6 par"]; if (!o.par.every(p => p.length === 2 && erTekst(p[0]) && erTekst(p[1]))) f.push("tomt i par"); if (!ulike(o.par.map(p => p[0]))) f.push("to like til venstre: " + o.par.map(p => nk(p[0])).join(" / ")); return f; },
-  fasit: o => `<ul class="fasitliste par">${o.par.map(p => `<li>${visBit(p[0])} <b>↔</b> ${visBit(p[1])}</li>`).join("")}</ul>`,
+  fasit: o => `<ul class="fasitliste par">${o.par.map(p => `<li>${visListe(p, " ↔ ")}</li>`).join("")}</ul>`,
   bygg(el, o, api) {
     const V = stokk(o.par), H = stokk(o.par), til = V.map(() => -1), boks = E("div", "par"), kv = E("div"), kh = E("div"); let a = 0; boks.append(kv, kh); el.append(boks);
     const lag = (p, i, side, hvor) => { const b = E("button", "parkn", `<span>${visBit(p[side])}</span><i></i>`); hvor.append(b); b.onclick = () => { PLING.trykk(); if (!side) { a = i; } else { const gml = til.indexOf(i); if (gml >= 0) til[gml] = -1; if (a < 0) a = til.indexOf(-1); til[a] = i; const n = til.findIndex((x, j) => x < 0 && j > a); a = n >= 0 ? n : til.indexOf(-1); } tegn(); }; return b; };
@@ -201,7 +203,7 @@ TYPER.par = {
 /* ---------- Sorter i kurver ----------  kurver: [navn], ting: [[tekst, kurvnummer], …] */
 TYPER.sorter = {
   gyldig: o => { const f = []; if (!Array.isArray(o.kurver) || o.kurver.length < 2 || o.kurver.length > 4) return ["kurver må være 2–4"]; if (!Array.isArray(o.ting) || o.ting.length < 3 || o.ting.length > 10) return ["ting må være 3–10"]; o.ting.forEach(t => { if (!erTekst(t[0]) || !Number.isInteger(t[1]) || t[1] < 0 || t[1] >= o.kurver.length) f.push("ugyldig ting " + JSON.stringify(t)); }); if (!ulike(o.ting.map(t => t[0]))) f.push("to like ting"); return f; },
-  fasit: o => `<ul class="fasitliste">${o.kurver.map((k, i) => `<li><b>${T(k)}:</b> ${o.ting.filter(t => t[1] === i).map(t => visBit(t[0])).join(", ") || "ingen"}</li>`).join("")}</ul>`,
+  fasit: o => `<ul class="fasitliste">${o.kurver.map((k, i) => `<li><b>${T(k)}:</b> ${visListe(o.ting.filter(t => t[1] === i).map(t => t[0])) || "ingen"}</li>`).join("")}</ul>`,
   bygg(el, o, api) {
     const l = stokk(o.ting), hvor = l.map(() => -1), topp = E("div", "sortkort"), rad = E("div", "kurver"); el.append(topp, rad);
     const kb = o.kurver.map((k, j) => { const d = E("div", "kurv"), b = E("button", "kurvkn", T(k)), i = E("div", "kurvi"); b.onclick = () => { const n = hvor.indexOf(-1); if (n < 0) return; hvor[n] = j; PLING.trykk(); tegn(); }; d.append(b, i); rad.append(d); return i; });
@@ -276,7 +278,7 @@ TYPER.tallinje = {
 /* ---------- Tegn punkter ----------  svar: [[x, y], …] eller paa: x => y med antall; x, y: [fra, til]; linje; graf: valg til F.graf */
 TYPER.plott = {
   gyldig: o => { const f = [], X = o.x || [-5, 5], Y = o.y || [-5, 5], s = o.steg || 1; if (o.paa) { let n = 0; for (let x = X[0]; x <= X[1]; x += s) { const y = o.paa(x); if (isFinite(y) && y >= Y[0] && y <= Y[1] && Math.abs(y / (o.stegY || s) - Math.round(y / (o.stegY || s))) < 1e-9) n++; } if (n < (o.antall || 2)) f.push("grafen treffer for få rutepunkter: " + n); } else if (!Array.isArray(o.svar) || !o.svar.length) f.push("svar mangler"); else o.svar.forEach(([x, y]) => { if (!(x >= X[0] && x <= X[1] && y >= Y[0] && y <= Y[1])) f.push(`punktet (${x}, ${y}) er utenfor`); if (Math.abs(x / s - Math.round(x / s)) > 1e-9 || Math.abs(y / (o.stegY || s) - Math.round(y / (o.stegY || s))) > 1e-9) f.push(`punktet (${x}, ${y}) ligger ikke i et rutekryss`); }); return f; },
-  fasit: o => F.graf({ x: o.x || [-5, 5], y: o.y || [-5, 5], steg: o.steg || 1, stegY: o.stegY, ...(o.graf || {}), f: [...((o.graf || {}).f || []), ...(o.paa ? [{ f: o.paa, farge: "gronn", d: 0 }] : [])], punkt: o.paa ? [] : o.svar.map(p => ({ x: p[0], y: p[1], navn: `(${tall(p[0])}, ${tall(p[1])})`, farge: "gronn", d: 0 })), linje: o.linje && !o.paa ? [{ x1: o.svar[0][0], y1: o.svar[0][1], x2: o.svar[1][0], y2: o.svar[1][1] }] : [] }),
+  fasit: o => F.graf({ x: o.x || [-5, 5], y: o.y || [-5, 5], steg: o.steg || 1, stegY: o.stegY, ...(o.graf || {}), f: [...((o.graf || {}).f || []), ...(o.paa ? [{ f: o.paa, farge: "gronn", d: 0 }] : [])], punkt: o.paa ? [] : [...((o.graf || {}).punkt || []).map(q => ({ ...q, d: 0 })), ...o.svar.map(p => ({ x: p[0], y: p[1], navn: `(${tall(p[0])}, ${tall(p[1])})`, farge: "gronn", d: 0 }))], linje: o.linje && !o.paa ? [{ x1: o.svar[0][0], y1: o.svar[0][1], x2: o.svar[1][0], y2: o.svar[1][1] }] : [] }),
   bygg(el, o, api) {
     const X = o.x || [-5, 5], Y = o.y || [-5, 5], s = o.steg || 1, sy = o.stegY || s, n = o.paa ? o.antall || 2 : o.svar.length, M = F.grafmaal({ ...(o.graf || {}), x: X, y: Y, b: 360, h: undefined, steg: s, stegY: sy }), { b, h, ml, m } = M, p = [], d = E("div", "dra plott"); el.append(d);
     const tegn = (ekstra = {}) => { const l = []; if (o.linje && p.length > 1) { const [q, r] = [p[0], p[p.length - 1]]; if (q[0] !== r[0]) { const a = (r[1] - q[1]) / (r[0] - q[0]), c = q[1] - a * q[0]; l.push({ x1: X[0], y1: a * X[0] + c, x2: X[1], y2: a * X[1] + c, farge: "bla" }); } } d.innerHTML = F.graf({ x: X, y: Y, b, h, steg: s, stegY: sy, ...(o.graf || {}), f: [...((o.graf || {}).f || []).map(g => ({ ...g, anim: false })), ...(ekstra.f || [])], linje: [...((o.graf || {}).linje || []), ...l], punkt: [...((o.graf || {}).punkt || []).map(q => ({ ...q, d: -9 })), ...p.map((q, i) => ({ x: q[0], y: q[1], d: -9, farge: "rod", navn: (o.navn || [])[i] })), ...(ekstra.p || [])] }); }; tegn();
@@ -290,10 +292,20 @@ TYPER.plott = {
 /* ---------- Skriv et uttrykk ----------  svar: "2x+3"; vars: "x"; form: "faktorisert" | "utvidet"; konstant: +C godtas og kreves; foran: "f'(x) =" */
 const ledd = t => t.o === "+" || t.o === "-" ? [...ledd(t.a), ...ledd(t.b)] : [t];
 const harParentesSum = t => t && typeof t === "object" && ((t.o === "*" || t.o === "^") && [t.a, t.b].some(x => x && (x.o === "+" || x.o === "-") && variabler(x).length) || harParentesSum(t.a) || harParentesSum(t.b));
+const blader = t => t.a === undefined ? 1 : blader(t.a) + (t.b ? blader(t.b) : 0);
+// Faktorene i et uttrykk: 2(x+1)^2 -> [2, x+1, x+1]
+const faktorer = t => t.o === "neg" ? faktorer(t.a) : t.o === "*" ? [...faktorer(t.a), ...faktorer(t.b)] : t.o === "^" && Number.isInteger(t.b.n) && t.b.n > 0 && t.b.n < 9 ? Array(t.b.n).fill(faktorer(t.a)).flat() : [t];
+// Tallet som går opp i alle leddene i en sum: 3x+6 -> 3
+const fellesTall = t => { const l = ledd(t); if (l.length < 2) return 1; const v = Object.fromEntries(variabler(t).map(x => [x, 1])), k = l.map(x => Math.abs(regn(x, v))); return k.every(x => Number.isInteger(x) && x > 0) ? k.reduce(sfd) : 1; };
 function formOk(t, form, fasit) {
-  if (form === "faktorisert") { const x = t.o === "neg" ? t.a : t; return x.o === "*" || x.o === "^" ? true : "Uttrykket er riktig, men det skal faktoriseres (skrives som et produkt)."; }
-  if (form === "utvidet") return harParentesSum(t) ? "Uttrykket er riktig, men gang ut parentesene." : ledd(t).length > ledd(lesUttrykk(fasit)).length ? "Riktig så langt, men du kan trekke sammen mer." : true;
-  if (form === "enkel") return JSON.stringify(t).length > JSON.stringify(lesUttrykk(fasit)).length * 1.6 + 30 ? "Riktig verdi, men skriv det enklere." : true;
+  const F0 = lesUttrykk(fasit);
+  if (form === "faktorisert") {
+    const x = t.o === "neg" ? t.a : t; if (x.o !== "*" && x.o !== "^") return "Uttrykket er riktig, men det skal faktoriseres (skrives som et produkt).";
+    const f = faktorer(t), g = faktorer(F0), n = l => l.filter(q => variabler(q).length).length, s = l => l.reduce((a, q) => a * fellesTall(q), 1);
+    return n(f) < n(g) || s(f) > s(g) ? "Riktig så langt, men du kan faktorisere mer." : true;
+  }
+  if (form === "utvidet") return harParentesSum(t) ? "Uttrykket er riktig, men gang ut parentesene." : ledd(t).length > ledd(F0).length ? "Riktig så langt, men du kan trekke sammen mer." : true;
+  if (form === "enkel") return ledd(t).length > ledd(F0).length || blader(t) > blader(F0) + 2 ? "Riktig verdi, men skriv det enklere." : true;
   return true;
 }
 TYPER.uttrykk = {
@@ -303,7 +315,7 @@ TYPER.uttrykk = {
     const vs = o.vars || variabler(lesUttrykk(o.svar)).join("") || "", boks = E("div", "uttrykk", `${o.foran ? `<span class="enhet">${T(o.foran)}</span>` : ""}<input class="skrivefelt" inputmode="none" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Svaret ditt" placeholder="Skriv uttrykket">`), forh = E("div", "forh"), inp = boks.querySelector("input"); el.append(boks, forh);
     const vis = () => { try { forh.innerHTML = inp.value.trim() ? MT(uttrykkTex(lesUttrykk(renset().replace(/\+C$/, ""))) + (/\+C$/.test(renset()) ? "+C" : ""), true) : ""; forh.classList.remove("rar"); } catch (e) { forh.classList.add("rar"); } api.endret(); }, renset = () => inp.value.replace(/\s/g, "");
     const inn = k => { if (k === "⌫") { const a = inp.selectionStart, b = inp.selectionEnd; if (a !== b) inp.setRangeText("", a, b, "end"); else if (a) inp.setRangeText("", a - 1, a, "end"); } else { inp.setRangeText(k, inp.selectionStart, inp.selectionEnd, "end"); } vis(); };
-    const avansert = (o.trinn || 0) >= 11, rad = ["7", "8", "9", "+", "-", "⌫", "4", "5", "6", ["*", "·"], ["/", "÷"], ["^", "xⁿ"], "1", "2", "3", "(", ")", ["√(", "√"], "0", ",", ...[...vs], ...(o.konstant ? ["C"] : []), ...(avansert ? ["e", "π", ["ln(", "ln"], ["sin(", "sin"], ["cos(", "cos"]] : o.pi ? ["π"] : [])];
+    const avansert = (o.trinn || 0) >= 11, rad = ["7", "8", "9", "+", "-", "⌫", "4", "5", "6", ["*", "·"], ["/", "÷"], ["^", "xⁿ"], "1", "2", "3", "(", ")", ["√(", "√"], "0", ",", ...[...vs], ...(o.konstant ? ["C"] : []), ...(avansert ? ["e", "π", ["ln(", "ln"], ["lg(", "lg"], ["sin(", "sin"], ["cos(", "cos"]] : o.pi ? ["π"] : [])];
     tastatur(el, rad, inn, "uttr"); inp.oninput = vis; inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); api.sjekk(); } }; if (matchMedia("(pointer:fine)").matches) inp.focus({ preventScroll: true });
     return {
       klar: () => inp.value.trim() !== "" && !forh.classList.contains("rar"),
