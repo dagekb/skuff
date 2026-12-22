@@ -1159,10 +1159,10 @@ Skilpadder finner tilbake til stranda der de ble født. Forskerne tror at de bru
 **Eleven skriver:**
 Ifølge Lie (2018) finner skilpadder tilbake til stranda der de ble født. De «bruker jordas magnetfelt som kart» (s. 24).
 ? Hvilken setning er **ment** som en parafrase?|Den første, for den har kilde, men ikke hermetegn|Den andre, for den har både hermetegn og sidetall|Ingen av dem, for begge har kilde|En parafrase gjengir innholdet med egne ord, uten hermetegn, men med kilde. Om ordene er *egne nok* her, er en annen sak.
-? Eleven har gjort en **innholdsfeil**. Hvilken?|Forskerne *tror* det, men eleven skriver det som et faktum|Eleven har feil årstall|Eleven har glemt sidetallet|Kilden er forsiktig: *Forskerne tror*. Eleven gjorde påstanden sikrere enn den er.
-? Hvordan bør siste setning **rettes**?|Forskerne tror at de «bruker jordas magnetfelt som kart» (s. 24).|De bruker jordas magnetfelt som kart.|De «bruker et magnetisk kart» (s. 24).|Ta med forbeholdet, og behold ordene i sitatet nøyaktig.
-? Den første setningen er svært **lik** kilden. Hva er lurest?|Sette den i hermetegn eller skrive den mer om|La den stå uten kilde|Bytte ut *stranda* med *stedet*|Når ordene er nesten de samme, er det et sitat. Å bytte ett ord er ikke nok.
-? Hva må stå i **kildelista**?|Hele boka til Lie, med forfatter, år, tittel og forlag|Bare side 24|Bare ordet *Lie*|I teksten holder det med navn, år og side. I lista må leseren kunne finne boka.
+? Eleven har gjort en **innholdsfeil**. Hvilken?|Forskerne *tror* det, men eleven skriver det som et faktum|Eleven skriver at de bruker et kart, men det står ikke i kilden|Eleven har glemt sidetallet|Kilden er forsiktig: *Forskerne tror*. Eleven gjorde påstanden sikrere enn den er.
+? Hvordan bør siste setning **rettes**?|Forskerne tror at de «bruker jordas magnetfelt som kart» (s. 24).|Forskerne vet at de «bruker jordas magnetfelt som kart» (s. 24).|De «bruker et magnetisk kart» (s. 24).|Ta med forbeholdet, og behold ordene i sitatet nøyaktig.
+? Den første setningen er svært **lik** kilden. Hva er lurest?|Sette den i hermetegn eller skrive den mer om|La den stå uten kilde|Bytte ut *stranda* med *stedet* og la resten stå|Når ordene er nesten de samme, er det et sitat. Å bytte ett ord er ikke nok.
+? Hva må stå i **kildelista**?|Hele boka til Lie, med forfatter, år, tittel og forlag|Bare navnet på forfatteren og sidetallet du har brukt|Bare ordet *Lie*|I teksten holder det med navn, år og side. I lista må leseren kunne finne boka.
 == Kilden om skjermtid
 **Kilden (Nguyen, 2021, s. 9):**
 Det finnes ikke ett tall som passer for alle. Hva ungdom gjør på skjermen, betyr mer enn hvor lenge de gjør det.
@@ -1170,10 +1170,10 @@ Det finnes ikke ett tall som passer for alle. Hva ungdom gjør på skjermen, bet
 **Eleven skriver:**
 Forsker Nguyen mener at ungdom kan bruke skjerm så lenge de vil: «Det finnes ikke ett tall […] hvor lenge de gjør det» (2021, s. 9).
 ? Hva betyr tegnet **[…]**?|At noe er tatt bort fra sitatet|At eleven er i tvil|At sitatet er slutt|Leseren skal se at noe er sløyfet.
-? Hva er galt med **sitatet**?|Meningen er forandret fordi for mye er tatt bort|Det mangler hermetegn|Det mangler årstall|Det viktigste, *hva ungdom gjør*, er borte.
-? Er *så lenge de vil* en **riktig gjengivelse**?|Nei, kilden sier at innholdet betyr mer enn tida|Ja, det er akkurat det kilden sier|Ja, for eleven har oppgitt kilde|Å oppgi kilde hjelper ikke når innholdet er feil.
-? Hvilket sitat gir et **ærlig bilde** av kilden?|«Hva ungdom gjør på skjermen, betyr mer enn hvor lenge de gjør det»|«ett tall som passer for alle»|«hvor lenge de gjør det»|Sitatet er helt og tar med hovedpoenget.
-? Når er det **lov** å bruke […]?|Når du tar bort noe som ikke forandrer meningen|Når kilden er uenig med deg|Når sitatet er på et annet språk|Forkorting skal gjøre sitatet kortere, ikke si noe annet.
+? Hva er galt med **sitatet**?|Meningen er forandret fordi for mye er tatt bort|Eleven har glemt å sette hermetegn rundt ordene|Det mangler årstall|Det viktigste, *hva ungdom gjør*, er borte.
+? Er *så lenge de vil* en **riktig gjengivelse**?|Nei, kilden sier at innholdet betyr mer enn tida|Ja, det er akkurat det kilden sier|Ja, for eleven har oppgitt både forfatter, år og side|Å oppgi kilde hjelper ikke når innholdet er feil.
+? Hvilket sitat gir et **ærlig bilde** av kilden?|«Hva ungdom gjør på skjermen, betyr mer enn hvor lenge de gjør det»|«Det finnes […] ett tall som passer for alle […] hvor lenge de gjør det»|«hvor lenge de gjør det»|Sitatet er helt og tar med hovedpoenget.
+? Når er det **lov** å bruke […]?|Når du tar bort noe som ikke forandrer meningen|Når kilden skriver noe som ikke passer med det du mener|Når sitatet er på et annet språk|Forkorting skal gjøre sitatet kortere, ikke si noe annet.
 == Kilden om stillhet
 **Kilden (Utsi, 2015, s. 70):**
 Hun lærte meg at stillhet også er et svar.
@@ -1197,7 +1197,7 @@ Solheim, Anna (2020). *Språk på vandring*. Granbar forlag.
 ? Hva er **problemet** i første setning?|Den er nesten ordrett fra Solheim, men mangler hermetegn og henvisning|Den er for kort til å stå alene i et avsnitt|Den sier det motsatte av det kilden sier|Leseren tror at eleven har funnet på bildet selv.
 ? Er det nok at Solheim står i **kildelista**?|Nei, leseren må også se hvor i teksten kilden er brukt|Ja, kildelista er det eneste som teller|Ja, hvis eleven bare har én kilde|Uten henvisning i teksten vet ingen hva som er Solheims og hva som er elevens.
 ? Hvilken **retting** er best?|«Dialekter dør ikke. De skifter klær» (Solheim, 2020, s. 3).|«Dialekter dør ikke, de skifter bare klær» (Solheim, 2020, s. 3).|Dialekter dør ikke (kilde: nettet).|Sitatet må være helt likt kilden. Der står det ikke *bare*, og det er to setninger.
-? Hvilken del er elevens **eget arbeid**?|Forklaringen og eksemplet med engelske ord|Bildet med klærne|Kildelista|Eleven tolker bildet og finner et eksempel. Det er god bruk av en kilde.
+? Hvilken del er elevens **eget arbeid**?|Forklaringen og eksemplet med engelske ord|Tanken om at dialekter bare skifter klær|Kildelista|Eleven tolker bildet og finner et eksempel. Det er god bruk av en kilde.
 ? Hva kaller vi det å bruke andres formuleringer som om de var **dine egne**?|Plagiat|Parafrase|Anafor|Det gjelder også når du har glemt å oppgi kilden, og ikke bare når du gjør det med vilje.`);
 
 /* ---------- Språkhistorie: korte fagtekster ---------- */
