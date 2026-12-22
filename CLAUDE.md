@@ -412,7 +412,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Innholdet skal passe for barn: ingen flaue eller skumle spørsmål og oppdrag, og ingen kjente figurer med opphavsrett.
 
 ### Puslespill (skuff.no/spill/puslespill/)
-- Eieren ba om det 22. desember 2026 («med flere nivåer», under Spill): tolv nivåer fra 4 til ca. 500 brikker (`NIVAA` i `js/app.js`), egne
+- Eieren ba om det 22. desember 2026 («med flere nivåer», under Spill): tolv nivåer fra 4 til ca. 500 brikker (`NIVAA` i `js/app.js`), 30 egne
   bilder, egne foto og tegninger fra Tegnebrettet. Nivåsiden er `#<bilde-id>`.
 - `js/motor.js` (`PUSLE`) er selvstendig: ett lerret med bordet og skuffen (nederst på stående skjerm, til høyre på liggende). Alt måles i
   bildets egne punkter, og en brikke ligger riktig når gruppen har x = y = r = 0. Formen på brikkene kommer av frøet (`fro`) og må ikke endres,
