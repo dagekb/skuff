@@ -11,6 +11,8 @@
 const FARGE = { rod: "#ff5a45", bla: "#3b82f6", gronn: "#22a559", oransje: "#ff9a1f", lilla: "#8b5cf6", rosa: "#ec4899", gul: "#ffd23f", turkis: "#1fb5a8", graa: "#9a96b0", brun: "#a56a3a", ink: "var(--ink)", papir: "var(--kort)" };
 const FREK = ["rod", "bla", "gronn", "oransje", "lilla", "turkis", "rosa", "gul"];
 const fv = f => FARGE[f] || f || FARGE.ink;
+// Farget tekst: mørkere på lyse kort (--t-… i stil.css), ellers vanlig farge
+const tf = f => /^(rod|bla|gronn|oransje|lilla|rosa|turkis|graa|gul|brun)$/.test(f) ? `var(--t-${f},${FARGE[f]})` : fv(f);
 const rd = x => Math.round(x * 100) / 100;
 
 const A = {
@@ -31,7 +33,7 @@ const A = {
 
 const F = {
   svg: (b, h, inni, { alt = "", maks } = {}) => `<svg viewBox="0 0 ${rd(b)} ${rd(h)}" class="fig" style="max-width:${maks || Math.max(b, 160)}px" ${alt ? `role="img" aria-label="${escT(alt)}"` : `aria-hidden="true"`}>${inni}</svg>`,
-  tx: (x, y, t, { s = 20, f = "ink", a = "middle", v = 700, k = "" } = {}) => `<text x="${rd(x)}" y="${rd(y)}" font-size="${s}" font-weight="${v}" text-anchor="${a}" fill="${fv(f)}" class="${k}">${escT(typeof t === "number" ? tall(t) : t)}</text>`,
+  tx: (x, y, t, { s = 20, f = "ink", a = "middle", v = 700, k = "" } = {}) => `<text x="${rd(x)}" y="${rd(y)}" font-size="${s}" font-weight="${v}" text-anchor="${a}" fill="${tf(f)}" class="${k}">${escT(typeof t === "number" ? tall(t) : t)}</text>`,
   linje: (x1, y1, x2, y2, { f = "ink", b = 3, stiplet = false, pil = false } = {}) => {
     let p = "";
     if (pil) { const v = Math.atan2(y2 - y1, x2 - x1), l = 7 + b * 1.8, q = w => `${rd(x2 - l * Math.cos(v + w))} ${rd(y2 - l * Math.sin(v + w))}`; p = `<path d="M${rd(x2)} ${rd(y2)}L${q(.45)}L${q(-.45)}z" fill="${fv(f)}"/>`; }

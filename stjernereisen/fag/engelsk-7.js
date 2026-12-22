@@ -685,7 +685,7 @@ He asked [if I was hungry|if was I hungry|was I hungry if].|ind||whether I was h
 I [really like|like really] this song.|midt
 We [have already eaten|have eaten already the|already have eat] lunch.|midt||already have eaten/have eaten/=We have eaten lunch already./=We have already eaten the lunch.
 She gave [him the book|the book him|him to the book].|io||the book to him
-She gave [the book to him|to him the book it|the book him].|io||him the book/it to him
+She gave [the book to him|to him the book it|the book for him].|io||him the book/it to him
 First [we visited|visited we] the castle.|v2||=We visited the castle first./=We first visited the castle.
 I wonder [why the door is open|why is the door open|why open is the door].|ind
 They [play tennis every Friday|play every Friday tennis|every Friday play tennis they].|ordn||=Every Friday they play tennis.

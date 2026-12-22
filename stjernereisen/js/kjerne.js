@@ -113,11 +113,13 @@ function tallord(n) {
 const escT = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const FARGER = { rod: "var(--rod)", bla: "var(--bla)", gronn: "var(--gronn)", oransje: "var(--oransje)", lilla: "var(--lilla)", rosa: "var(--rosa)", turkis: "var(--turkis)", graa: "var(--svak)" };
 // Tall og enhet, og korte regnestykker, skal ikke brytes over to linjer: «6 m», «10 − 8».
-const holdSammen = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(^|[\s«(*])-(?=[a-zæøå])/g, "$1-\u2060").replace(/(^|[\s«(*])([a-zæøå])-(?=[a-zæøå]{1,3}(?![a-zæøå]))/g, "$1$2-\u2060").replace(/(?:\d[\d,]*|__+)(?: [+−·:×] (?:\d[\d,]*|__+))+(?: = (?:−?\d[\d,]*|__+))?/g, m => m.length < 17 ? m.replace(/ /g, "\u00a0") : m.replace(/ ([+−·:×]) /g, " $1\u00a0")).replace(/= (?=[−\d])/g, "=\u00a0")
+const holdSammen = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/(^|[\s«(*])-(?=[a-zæøå])/g, "$1-\u2060").replace(/(^|[\s«(*])([a-zæøåA-ZÆØÅ])-(?=[a-zæøå]{1,8}(?![a-zæøå]))/g, "$1$2-\u2060").replace(/(?:\d[\d,]*|__+)(?: [+−·:×] (?:\d[\d,]*|__+))+(?: = (?:−?\d[\d,]*|__+))?/g, m => m.length < 17 ? m.replace(/ /g, "\u00a0") : m.replace(/ ([+−·:×]) /g, " $1\u00a0")).replace(/= (?=[−\d])/g, "=\u00a0")
   .replace(/(\d) (?=(?:mm|cm|dm|m|km|mil|mg|g|hg|kg|tonn|ml|cl|dl|l|liter|kr|kroner|min|timer|%|°C?|km\/t|m\/s|W|kW|kWh|MB|GB|Mbit)(?:[²³]|(?![a-zæøåA-ZÆØÅ])))/g, "$1\u00a0");
+// Regnearkformler («=B2*$C$1») skal vises som de er: * og $ er ikke tegn for kursiv og formel der.
+const arkformel = s => s.replace(/=(?=\S*[A-Z]\$?\d)[A-ZÆØÅ0-9$(](?:[A-ZÆØÅ0-9$().:;,+\-/]|\\[*$]|\*(?=[A-ZÆØÅ0-9$(]))*/g, m => m.replace(/\\?([*$])/g, "\\$1"));
 function T(s) {
   if (s === undefined || s === null) return "";
-  const formler = [], t = String(s).replace(/\\\*/g, "\uE002").replace(/\\\$/g, "\uE003").replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
+  const formler = [], t = arkformel(String(s)).replace(/\\\*/g, "\uE002").replace(/\\\$/g, "\uE003").replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
   return holdSammen(escT(t)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
     .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|turkis|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`)
     .replace(/\{en:([^{}]*)\}/g, (m, t, i, h) => `<span lang="en" class="en${i + m.length - h.length || i ? /[«>“"]$/.test(h.slice(0, i)) ? "" : " ord" : ""}">${t}</span>`).replace(/\n/g, "<br>")
@@ -126,18 +128,21 @@ function T(s) {
 // Lange formler deles foran =, ⇒ og +/− på ytterste nivå, så linjen kan brytes på en smal skjerm.
 function delFormel(s) {
   if (s.length < 22 || /\\(left|right|quad)/.test(s)) return [s];
-  const ut = []; let d = 0, naa = "", lik = 0;
+  const ut = []; let d = 0, naa = "", lik = 0, strek = false; // strek: inne i |…|
   const brytt = () => { ut.push(naa); naa = ""; };
   const biter = s.match(/\\[A-Za-z]+|\\.|[^\\]/g) || [];
+  // Venstresiden av en likning deles ikke når den er kort nok til å stå på én linje
+  let forste = -1, v = 0; { let n = 0; for (let i = 0; i < biter.length && forste < 0; i++) { if (/^[({[]$/.test(biter[i])) n++; else if (/^[)}\]]$/.test(biter[i])) n--; else if (biter[i] === "=" && n === 0) forste = i; } v = biter.slice(0, Math.max(0, forste)).join("").replace(/\\[A-Za-z]+/g, "x").replace(/[{}^_\s]/g, "").length; if (v > 15) forste = -1; }
   for (const [i, x] of biter.entries()) {
-    if (d === 0 && naa.trim()) {
+    if (d === 0 && !strek && naa.trim()) {
       if (/^\\(Rightarrow|Leftrightarrow|lor)$/.test(x)) { brytt(); lik = 0; }
-      else if (x === "\\approx" || (x === "=" && lik > 0)) brytt();
-      else if ((x === "+" || x === "-") && naa.length > 13 && !/[=+\-^_(,]\s*$|\\(cdot|to|pm|Rightarrow|Leftrightarrow|lor|approx|leq|geq|neq)\s*$/.test(naa)) brytt();
+      else if (x === "\\approx" || (x === "=" && (lik > 0 || (i === forste && v > 7)))) brytt();
+      else if ((x === "+" || x === "-") && i > forste && naa.length > 13 && !/[=+\-^_(,]\s*$|\\(cdot|to|pm|Rightarrow|Leftrightarrow|lor|approx|leq|geq|neq)\s*$/.test(naa)) brytt();
     }
     if (x === "=" && d === 0) lik++;
     if (/^[({[]$/.test(x)) d++; else if (/^[)}\]]$/.test(x)) d--;
     if (d < 0) return [s];
+    if (x === "|" && d === 0) strek = !strek && biter.indexOf("|", i + 1) > 0;
     naa += x;
     if (x === "," && d === 1 && s.length > 45 && naa.length > 12 && !(/\d/.test(biter[i - 1]) && /\d/.test(biter[i + 1]))) brytt(); // «3,14» deles aldri
   }
@@ -150,7 +155,7 @@ const DELNAVN = { 2: "halv", 3: "tredel", 4: "firedel", 5: "femdel", 6: "seksdel
 const brokTale = (t, n) => { const d = DELNAVN[n]; return !d || !/^\d{1,3}$/.test(t) ? "" : +t === 1 ? "en " + d : t + " " + (d === "halv" ? "halve" : d + "er"); };
 function tale(s) {
   const retning = /[↑↓←]/.test(s) && !/\$/.test(s);
-  return String(s == null ? "" : s).replace(/\\\*/g, " ganger ").replace(/\\\$/g, " ").replace(/\$([^$]+)\$/g, (m, t) => " " + taleFormel(t) + " ").replace(/\{[a-z]+:([^{}]*)\}/g, "$1").replace(/\*+/g, "")
+  return arkformel(String(s == null ? "" : s)).replace(/\\\*/g, " ganger ").replace(/\\\$/g, " ").replace(/\$([^$]+)\$/g, (m, t) => " " + taleFormel(t) + " ").replace(/\{[a-z]+:([^{}]*)\}/g, "$1").replace(/\*+/g, "")
     .replace(/([\d_)]) < (?=[\d_(])/g, "$1 er mindre enn ").replace(/([\d_)]) > (?=[\d_(])/g, "$1 er større enn ").replace(/<[^>]*>/g, " ").replace(/_{2,}/g, " tom plass ").replace(/−/g, " minus ")
     .replace(/(^|[^\d/,.])(\d{1,3})\/(\d{1,4})(?![\d/])/g, (m, f, t, n) => f + (brokTale(t, n) || t + " delt på " + n)).replace(/[↑↓←→]/g, p => retning ? { "↑": " opp, ", "↓": " ned, ", "←": " til venstre, ", "→": " til høyre, " }[p] : " … ").replace(/(\d|tom plass|\))\s*·\s*(?=\d|tom plass|\()/g, "$1 ganger ").replace(/(\d|tom plass|\))\s*\+\s*(?=\d|tom plass|\()/g, "$1 pluss ")
     .replace(/(\d|tom plass|\))\s+:\s+(?=\d|tom plass|\()/g, "$1 delt på ").replace(/=/g, " er lik ").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").replace(/\s+/g, " ").trim();
@@ -298,7 +303,7 @@ function taleFormel(s) {
 
 /* ---------- Uttrykk eleven skriver: «2x+3», «(x+1)/x», «sqrt(2)», «3e^(2x)», «ln x» ---------- */
 function lesUttrykk(s) {
-  s = String(s).replace(/\s+/g, "").replace(/[−–]/g, "-").replace(/[·×]/g, "*").replace(/:/g, "/").replace(/(\d),(\d)/g, "$1.$2").replace(/²/g, "^2").replace(/³/g, "^3").replace(/√\(/g, "sqrt(").replace(/√([\w.]+)/g, "sqrt($1)").replace(/π/g, "pi");
+  s = String(s).replace(/\s+/g, "").replace(/[−–]/g, "-").replace(/[·×]/g, "*").replace(/:/g, "/").replace(/(\d),(\d)/g, "$1.$2").replace(/²/g, "^2").replace(/³/g, "^3").replace(/√\(/g, "sqrt(").replace(/√(\d+(?:\.\d+)?|[a-zA-Z])/g, "sqrt($1)").replace(/π/g, "pi");
   let p = 0;
   const feil = m => { throw new Error(m || "Jeg forstår ikke uttrykket."); };
   function sum_() { let a = prod(); while (s[p] === "+" || s[p] === "-") { const o = s[p++]; a = { o, a, b: prod() }; } return a; }
@@ -317,7 +322,10 @@ function lesUttrykk(s) {
     if (m && m[0]) { p += m[0].length; return { n: +m[0] }; }
     if (s[p] === "(") { p++; const a = sum_(); if (s[p] !== ")") feil("Det mangler en parentes."); p++; return a; }
     m = /^(arcsin|arccos|arctan|sqrt|sin|cos|tan|ln|lg|log|pi)/.exec(s.slice(p));
-    if (m) { p += m[0].length; if (m[0] === "pi") return { v: "pi" }; let a; if (s[p] === "(") { p++; a = sum_(); if (s[p] !== ")") feil("Det mangler en parentes."); p++; } else a = pot(); return { f: m[0], a }; }
+    if (m) { p += m[0].length; if (m[0] === "pi") return { v: "pi" }; let a, h = null;
+      if (s[p] === "^" && m[0] !== "sqrt") { const e = /^\^(\d+|\((\d+)\))/.exec(s.slice(p)); if (!e) feil(`Skriv (${m[0]}(…))^n.`); h = +(e[2] || e[1]); p += e[0].length; } // sin²(x) betyr (sin(x))²
+      if (s[p] === "(") { p++; a = sum_(); if (s[p] !== ")") feil("Det mangler en parentes."); p++; } else { a = pot(); if (a.n !== undefined && m[0] !== "sqrt") for (const r of [/^pi/, /^(?!pi|arc|sqrt|sin|cos|tan|ln|lg|log)[a-zA-Z]/]) if (r.test(s.slice(p))) a = { o: "*", a, b: pot(), stille: true }; } // sin2x betyr sin(2x)
+      const u = { f: m[0], a }; return h === null ? u : { o: "^", a: u, b: { n: h } }; }
     if (/[a-zA-Z]/.test(s[p] || "")) return { v: s[p++] };
     feil(p >= s.length ? "Uttrykket er ikke ferdig." : undefined);
   }

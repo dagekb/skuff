@@ -823,15 +823,15 @@ Samisk er et eget språk og ikke en norsk dialekt.|1|De samiske språkene er i s
 Slang kan vise hvem man hører sammen med.|1|Grupper lager ofte sine egne ord, og det gir samhold.\nNorsk har to skriftspråk, bokmål og nynorsk.|1|De er likestilte, og elevene lærer begge på skolen.
 Nye ord blant unge ødelegger språket.|0|Språket har alltid fått nye ord. Det betyr at det lever.\nSvensk er en norsk dialekt.|0|Svensk er et eget språk, men det er i nær slekt med norsk.\nFolk med dialekt er mindre smarte.|0|Dialekten sier noe om hvor du har bodd, ikke om hva du kan.\nÉn dialekt er riktigere enn de andre.|0|Alle dialekter har sine egne regler. Ingen er mer riktig enn andre.\nDen som flytter, må legge om dialekten.|0|Det velger man selv. Noen gjør det, andre ikke.\nDen som blander inn ord fra et annet språk, kan ikke norsk.|0|Mange kan flere språk og velger ord etter hvem de snakker med.\nNynorsk er en dialekt.|0|Nynorsk er et *skriftspråk*. En dialekt er noe vi *snakker*.\nDialekten viser hvordan du er som person.|0|Den viser hvor du har bodd, ikke om du er snill, morsom eller modig.`).map(x => [x[0], 1 - +x[1], x[2]]);
 const DSIT = R(`
-Leah flytter til en ny by. Noen hermer etter måten hun snakker på.|Hermingen kan gjøre at hun skjuler en del av seg selv.|Det er bare et kompliment.|Hun bør lære seg å snakke riktig.
-Aron snakker nordsamisk med bestemor og norsk på skolen.|Han har to språk, og begge er en del av ham.|Han må velge ett av dem.|Da kan han ikke bli god i norsk.
-Ella bruker andre ord med vennene enn i en jobbsamtale.|Hun tilpasser språket til dem hun snakker med.|Hun later som hun er en annen.|Hun er usikker på norsk.
+Leah flytter til en ny by. Noen hermer etter måten hun snakker på.|Hermingen kan gjøre at hun skjuler en del av seg selv.|Det er bare et kompliment, så hun bør ikke bry seg om det.|Hun bør lære seg å snakke riktig.
+Aron snakker nordsamisk med bestemor og norsk på skolen.|Han har to språk, og begge er en del av ham.|Han må velge ett av dem, ellers blir han forvirret.|Da kan han ikke bli god i norsk.
+Ella bruker andre ord med vennene enn i en jobbsamtale.|Hun tilpasser språket til dem hun snakker med.|Hun later som hun er en annen enn den hun egentlig er.|Hun er usikker på norsk.
 Bestefar sier «fire og tjue», og barnebarnet sier «tjuefire».|Språket forandrer seg fra den ene generasjonen til den neste.|Bestefar kan ikke telle.|En av dem kommer fra et annet land.
-Jonas flyttet som fireåring. Nå snakker han som klassen, men sier «æ» til mamma.|Han hører til to steder og bruker begge talemålene.|Han klarer ikke å bestemme seg.|Han prøver å lure noen.
-Noor snakker arabisk med foreldrene og norsk med søsknene.|Hun kan flere språk, og hvert av dem har sin plass.|Hun burde slutte med det ene.|Da lærer hun aldri godt norsk.
+Jonas flyttet som fireåring. Nå snakker han som klassen, men sier «æ» til mamma.|Han hører til to steder og bruker begge talemålene.|Han bør bestemme seg for én dialekt og holde på den.|Han prøver å lure noen.
+Noor snakker arabisk med foreldrene og norsk med søsknene.|Hun kan flere språk, og hvert av dem har sin plass.|Hun burde slutte med det ene.|Når hun bruker to språk, lærer hun aldri godt norsk.
 En tegnspråklig elev forteller en vits, og hele gjengen ler.|Tegnspråk er et fullt språk, også når man skal være morsom.|Tegnspråk kan bare brukes til korte beskjeder.|De andre later som de skjønner den.
-Tante bruker ord fra bygda som ingen andre i familien kan.|Ordene viser hvor hun kommer fra, og de kan forsvinne hvis ingen bruker dem.|Ordene er feil, siden de ikke står i alle bøker.|Hun finner på dem for å være spesiell.
-En klasse skriver nynorsk på skolen, men alle snakker dialekten sin.|Det vi skriver og det vi snakker, er to forskjellige ting.|De snakker feil, siden de skriver nynorsk.|De må snart slutte med dialekt.
+Tante bruker ord fra bygda som ingen andre i familien kan.|Ordene hører til bygda og kan forsvinne hvis ingen bruker dem.|Ordene er feil, siden ingen av de andre i familien forstår dem.|Hun finner på dem for å være spesiell.
+En klasse skriver nynorsk på skolen, men alle snakker dialekten sin.|Det vi skriver og det vi snakker, er to forskjellige ting.|De snakker feil, siden de ikke uttaler ordene slik de skriver dem.|De må snart slutte med dialekt.
 En programleder på TV bruker dialekten sin.|Da får seerne høre at mange måter å snakke på er like gode.|Det er en feil som noen burde ha rettet.|Programlederen kan ikke bokmål.`);
 const visDial = x => bokser(x.map((s, i) => [LDEL[i], s, LDELF[i]]), { p: .4 });
 ferdighet({

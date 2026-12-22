@@ -275,16 +275,16 @@ aisle = isle
 allowed = aloud`), { par: ["Koble ordene som uttales likt.", "<Match the words that sound the same.>"], a: ["Hvilket ord uttales likt?", "<Which word sounds the same?>"], b: ["Hvilket ord uttales likt?", "<Which word sounds the same?>"] }, "Si ordene høyt. Skrivemåten er ulik, men lyden er lik.");
 const TRY2 = L(`re-CORD|(verb) to save sound or film|RE-cord|(noun) the best result ever
 pre-SENT|(verb) to show something to an audience|PRE-sent|(noun) a gift
-ob-JECT|(verb) to say that you disagree|OB-ject|(noun) a thing
+ob-JECT|(verb) to say that you disagree|OB-ject|(noun) a thing that you can see
 pro-DUCE|(verb) to make something|PRO-duce|(noun) fruit and vegetables
-con-DUCT|(verb) to lead an orchestra|CON-duct|(noun) behaviour
+con-DUCT|(verb) to lead an orchestra|CON-duct|(noun) somebody's behaviour
 in-CREASE|(verb) to become more|IN-crease|(noun) a rise in number
 per-MIT|(verb) to allow|PER-mit|(noun) an official paper that allows something
 re-BEL|(verb) to fight against rules|RE-bel|(noun) a person who fights against rules
 ex-PORT|(verb) to sell to other countries|EX-port|(noun) something sold to other countries
 con-TRAST|(verb) to compare and show differences|CON-trast|(noun) a clear difference
 in-SULT|(verb) to say something rude to somebody|IN-sult|(noun) a rude remark
-pro-TEST|(verb) to march or shout against something in public|PRO-test|(noun) a demonstration`).map(x => { const [v, vb, s, sb] = x.split("|"); return { v, vb, s, sb }; });
+pro-TEST|(verb) to march or shout against something|PRO-test|(noun) a march or meeting against something`).map(x => { const [v, vb, s, sb] = x.split("|"); return { v, vb, s, sb }; });
 const UT9 = {
   vs: (r, n) => { const x = r.av(vindu(TRY2, n, 8)), verb = r.sjanse(.5); return V([`Hva betyr ordet når trykket ligger på **${verb ? "siste" : "første"}** stavelse?`, `<What does the word mean when the stress is on the ${verb ? "last" : "first"} syllable?>`][+eng(n)] + `\n\n<${verb ? x.v : x.s}>`, (verb ? x.vb : x.sb).replace(/^\(\w+\) /, ""), [(verb ? x.sb : x.vb).replace(/^\(\w+\) /, ""), ...r.trekk(TRY2.filter(y => y !== x), 1).map(y => (verb ? y.vb : y.sb).replace(/^\(\w+\) /, ""))], [{ t: `<${x.s}> ${x.sb.startsWith("(noun)") ? "(substantiv)" : ""}: <${x.sb.replace(/^\(\w+\) /, "")}>` }, { t: `<${x.v}> (verb): <${x.vb.replace(/^\(\w+\) /, "")}>` }, { t: "Mange ord med to stavelser har trykk **først** som substantiv og **sist** som verb." }], { ...EN, hint: "Substantiv har ofte trykk først, verb sist." }); },
   vspar: k => (r, n) => { const l = r.trekk(vindu(TRY2, n, 8), k).flatMap(x => [r.sjanse(.5) ? [x.v, x.vb] : [x.s, x.sb]]); return PA(["Se på trykket, og koble til riktig betydning.", "<Look at the stress and match the meaning.>"][+eng(n)], l, l.map(x => ({ t: `<${x[0]}>: <${x[1]}>` })), { ...EN, hint: "Trykk først: ofte substantiv. Trykk sist: ofte verb." }); },
@@ -307,8 +307,8 @@ He explained it in [plain|plane] English. | h
 He is the [heir|air] to the throne. | h
 We [rode|road] our bikes to the lake. | h`, { h: "Ordene uttales likt, men skrives og betyr ulikt. De kalles <homophones>." }, "Begge uttales likt. Hvilket betyr det som passer her?");
 const HOLY = (r, n) => { const x = r.av(vindu(HOMOS, n)), f = feilene(x.s)[0]; return V(["Lytt til setningen. Hvilket ord er det?", "<Listen to the sentence. Which word is it?>"][+eng(n)], rett1(x.s), [f], vis(x), { ...EN, ...hor(hel(x.s), `<${medFeil(x.s, "____")}>`), hint: x.hint }); };
-const TUNG = spm(`N Hvorfor sier mange nordmenn <wery> i stedet for <very>? | De runder leppene som ved w | De glemmer r-en | De legger trykket feil | Ordet er nytt || Når man har øvd mye på w, bruker man den fort for mye. V lages med tennene mot underleppa.
-N Hva gjør tunga når du sier <th> i <three>? | Den ligger lett mellom tennene | Den ligger flatt i bunnen | Den trykkes mot ganen | Den rulles bakover || La lufta sive ut mellom tunga og tennene.
+const TUNG = spm(`N Hvorfor sier mange nordmenn <wery> i stedet for <very>? | De runder leppene som ved w | De glemmer r-en | De legger trykket på siste stavelse | Ordet er nytt || Når man har øvd mye på w, bruker man den fort for mye. V lages med tennene mot underleppa.
+N Hva gjør tunga når du sier <th> i <three>? | Den ligger lett mellom tennene | Den ligger flatt i bunnen | Den trykkes hardt mot ganen | Den rulles bakover mot halsen || La lufta sive ut mellom tunga og tennene.
 N Hvilken lyd mangler i norsk, men er vanlig i <zoo, please, was>? | stemt s, som surrer | sj-lyden, som i <ski> | kj-lyden | lang o || Legg fingrene på halsen: Den skal vibrere når du sier <zoo>.
 N Hvor ligger trykket i de fleste ord som slutter på <-tion>? | på stavelsen rett foran -tion | på -tion | alltid på den første stavelsen | på siste stavelse || <in-for-MA-tion, e-du-CA-tion, com-pe-TI-tion>
 B Which pair of words does **not** sound the same? | live (verb) – leave | sea – see | son – sun || <Live> har kort i, <leave> har lang.
@@ -1092,7 +1092,7 @@ article = informs readers and has a headline || Artikkel.
 argumentative text = tries to convince the reader with reasons || Argumenterende tekst.
 diary entry = describes the writer's own day and feelings || Dagbokinnlegg.
 job application = explains why you are right for a position || Jobbsøknad.
-instructions = tell the reader what to do, step by step || Bruksanvisning.
+instruction manual = tells the reader what to do, step by step || Bruksanvisning.
 letter to the editor = gives a reader's opinion in a newspaper || Leserinnlegg.
 short story = creates a small world with characters and a conflict || Novelle.`), { par: ["Koble sjangeren til beskrivelsen.", "<Match each text type with its description.>"], a: ["Hvilken sjanger er dette?", "<Which text type is this?>"], b: ["Hva kjennetegner sjangeren?", "<What does this text type do?>"] }, "Hvem er leseren, og hva skal teksten få til?");
 const SJE9 = GR(gruppebank(`Letter of complaint | I am writing to express my disappointment with the service. ; Unfortunately, the zip broke after two days. ; I would like a full refund. ; I look forward to your reply. || Formelt, saklig og med et tydelig krav.
@@ -1100,13 +1100,13 @@ Speech | Dear friends, ; Let me tell you why we are here today. ; Can we do bett
 Review | The plot is thin, but the acting is superb. ; I give it four out of five stars. ; The second half drags a little. ; Fans of crime novels will love it. || Beskriver og vurderer.
 Instructions | Unplug the machine before you clean it. ; Next, attach the wheels to the frame. ; Do not use hot water. ; Repeat until the surface is smooth. || Korte setninger i imperativ.`), { sorter: ["Hvilken tekst kommer setningene fra? Sorter.", "<Which text do these sentences come from? Sort.>"], hvilke: ["Hvilke setninger kommer fra «#»?", "<Which sentences come from a '#'?>"] }, "Se på tonen: Hvem snakker, og til hvem?");
 const FORMO = ombank(`I want my money back. | I would like to request a refund. = I would like a refund. | Give me a refund right now. | I wanna have my money back, please. || Formelle ønsker: <I would like to …>.
-Your shop is awful. | I was disappointed with the service in your shop. | Your shop is really, really awful. | You guys have an awful shop. || Beskriv hva som skjedde og hva du synes, uten å skjelle ut.
-Tell me when you open. | Could you please inform me of your opening hours? = Could you please tell me when you open? | You must tell me when you open. | When do you guys open? || Spørsmål med <could you please> er høflige.
-Sorry, I can't come. | Unfortunately, I will not be able to attend. = Unfortunately, I am unable to attend. | Sorry, but no. | I can't come, OK? || <Unfortunately> og <attend> hever tonen.
-I got your letter. | Thank you for your letter of 3 May. | I got that letter of yours. | Got it! || I formelle brev viser man ofte til dato.
+Your shop is awful. | I was disappointed with the service in your shop. = I was really disappointed with the service in your shop. | Your shop is really, really awful. | You guys have an awful shop, and I'm never coming back! || Beskriv hva som skjedde og hva du synes, uten å skjelle ut.
+Tell me when you open. | Could you please inform me of your opening hours? = Could you please tell me when you open? = Could you please tell me your opening hours? | You must tell me when you open, and I need it today. | When do you guys open? || Spørsmål med <could you please> er høflige.
+Sorry, I can't come. | Unfortunately, I will not be able to attend. = Unfortunately, I am unable to attend. | Sorry, but there's no way, so have fun without me! | I can't come, OK? || <Unfortunately> og <attend> hever tonen.
+I got your letter. | Thank you for your letter of 3 May. | I got that letter of yours. | Hi there, got your letter, thanks a lot! || I formelle brev viser man ofte til dato.
 I think I'd be great at this job. | I believe that I am well suited to this position. | I'd totally rock this job. | This job is made for me, trust me. || <Position> er formelt for <job>, og <I believe> er roligere enn <I'd be great>.
-Lots of kids have bad teeth. | A large number of children have dental problems. | Loads of kids have got rotten teeth. | Kids and teeth, what a mess. || <A large number of children> er formelt, <lots of kids> er uformelt.
-We've got to do something about this! | Action needs to be taken. | We gotta do something! | Do something, people! || Passiv gjør teksten mer formell og mindre personlig.
+Lots of kids have bad teeth. | A large number of children have dental problems. | Loads of kids have got rotten teeth, and it's so gross. | Kids and teeth, what a mess. || <A large number of children> er formelt, <lots of kids> er uformelt.
+We've got to do something about this! | Action needs to be taken. | We gotta do something about this right now! | Do something, people! || Passiv gjør teksten mer formell og mindre personlig.
 What do you think? | I would be interested to hear your opinion. = I would like to hear your opinion. | So, what's up with that? | Whaddaya think? || En høflig, formell omskriving.
 Write back soon! | I look forward to hearing from you. | Hurry up and answer! | Can't wait for your reply, bye! || Standardavslutning i formelle brev.`);
 const FORMQ = OM(FORMO, { velg: ["Hvilken setning passer i en formell e-post?", "<Which sentence fits in a formal email?>"], bygg: ["Bygg en mer formell utgave.", "<Build a more formal version.>"], skriv: ["", ""] }, "Ingen slang, ingen utrop, hele setninger.");

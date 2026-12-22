@@ -257,7 +257,9 @@ TYPER.fyll = {
   bygg(el, o, api) {
     const deler = fyllDeler(o.tekst), hull = deler.filter(d => d.valg), svar = hull.map(() => ""), p = E("div", "fylltekst"), bank = E("div", "bank"); el.append(p, bank); hull.forEach(h => { h.l = stokk(h.valg); }); let a = 0, k = 0; const kn = [];
     deler.forEach(d => { if (!d.valg) { p.append(E("span", "", T(d.t))); return; } const i = k++; let b; if (d.valg.length === 1) { b = E("input", "hull skriv"); b.style.width = Math.max(3, d.valg[0].length + 1) + "ch"; for (const [q, v] of [["autocapitalize", "none"], ["autocorrect", "off"], ["spellcheck", "false"], ["autocomplete", "off"], ["aria-label", "Tomt felt " + (i + 1)]]) b.setAttribute(q, v); b.oninput = () => { svar[i] = b.value; api.endret(); }; b.onfocus = () => { a = i; tegn(); }; b.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); api.sjekk(); } }; } else { b = E("button", "hull"); b.setAttribute("aria-label", "Tomt felt " + (i + 1)); b.onclick = () => { a = i; tegn(); }; } kn.push(b); p.append(b); });
-    kn.forEach(b => { const n = b.nextSibling, t = n && n.firstChild && n.firstChild.nodeType === 3 ? n.firstChild : null, m = t && t.data.match(/^[.,;:!?»)]+/); if (m) { const s = E("span", "fast"); p.insertBefore(s, b); s.append(b, m[0]); t.data = t.data.slice(m[0].length); } });
+    // Tegn og orddeler som står inntil feltet, følger med det til neste linje: «beine▢», «▢.»
+    kn.forEach(b => { const n = b.nextSibling, q = b.previousSibling, t = n && n.firstChild && n.firstChild.nodeType === 3 ? n.firstChild : null, u = q && q.tagName === "SPAN" && q.className !== "fast" && q.lastChild && q.lastChild.nodeType === 3 ? q.lastChild : null, m = t && (t.data.match(/^[^\s]{1,10}(?=\s|$)/) || t.data.match(/^[.,;:!?»)]+/)), f = u && u.data.match(/(?:^|\s)([^\s]{1,10})$/); if (!m && !f) return;
+      const s = E("span", "fast"); p.insertBefore(s, b); if (f) { s.append(f[1]); u.data = u.data.slice(0, -f[1].length); } s.append(b); if (m) { s.append(m[0]); t.data = t.data.slice(m[0].length); } });
     const tegn = () => { kn.forEach((b, i) => { b.classList.toggle("aktiv", i === a && !b.disabled); if (b.tagName === "BUTTON") b.innerHTML = svar[i] ? T(svar[i]) : "&nbsp;"; }); bank.innerHTML = ""; const h = hull[a]; if (h && h.l.length > 1) h.l.forEach(x => { const b = E("button", "brikke", T(x)); b.setAttribute("aria-pressed", svar[a] === x); b.onclick = () => { svar[a] = x; PLING.trykk(); const n = svar.findIndex((s, j) => !s && hull[j].l.length > 1); if (n >= 0) a = n; tegn(); }; bank.append(b); }); api.endret(); }; tegn();
     const ok1 = i => hull[i].valg.length === 1 ? [hull[i].valg[0], ...((o.godta || [])[i] || [])].some(x => ordne(svar[i], o.noye) === ordne(x, o.noye)) : svar[i] === hull[i].valg[0];
     return {
@@ -332,6 +334,12 @@ const blader = t => t.a === undefined ? 1 : blader(t.a) + (t.b ? blader(t.b) : 0
 const faktorer = t => t.o === "neg" ? faktorer(t.a) : t.o === "*" ? [...faktorer(t.a), ...faktorer(t.b)] : t.o === "^" && Number.isInteger(t.b.n) && t.b.n > 0 && t.b.n < 9 ? Array(t.b.n).fill(faktorer(t.a)).flat() : [t];
 // Tallet som går opp i alle leddene i en sum: 3x+6 -> 3
 const fellesTall = t => { const l = ledd(t); if (l.length < 2) return 1; const v = Object.fromEntries(variabler(t).map(x => [x, 1])), k = l.map(x => Math.abs(regn(x, v))); return k.every(x => Number.isInteger(x) && x > 0) ? k.reduce(sfd) : 1; };
+// En brøk med hele tall som kan forkortes: 6/4 eller 4x/6
+const koeff = t => t.n !== undefined ? t.n : t.o === "neg" ? koeff(t.a) : t.o === "*" ? koeff(t.a) * koeff(t.b) : fellesTall(t);
+const ukortet = t => { if (!t || typeof t !== "object") return false; if (t.o === "/") { const a = koeff(t.a), b = koeff(t.b); let u = Math.abs(a), v = Math.abs(b); if (Number.isInteger(u) && Number.isInteger(v) && u && v) { while (v) [u, v] = [v, u % v]; if (u > 1) return true; } } return ukortet(t.a) || ukortet(t.b); };
+// Har eleven bare skrevet av uttrykket som står i oppgaven?
+const nakenTex = s => String(s).replace(/\\(?:left|right|cdot|[,;! ])|[\s{}()\\]/g, "");
+const avskrift = (g, sp, svar) => { const n = nakenTex(uttrykkTex(lesUttrykk(g))); return n !== nakenTex(uttrykkTex(lesUttrykk(svar))) && (String(sp).match(/\$[^$]+\$/g) || []).some(x => nakenTex(x.slice(1, -1)) === n); };
 function formOk(t, form, fasit) {
   const F0 = lesUttrykk(fasit);
   if (form === "faktorisert") {
@@ -340,6 +348,7 @@ function formOk(t, form, fasit) {
     return n(f) < n(g) || s(f) > s(g) ? "Riktig så langt, men du kan faktorisere mer." : true;
   }
   if (form === "utvidet") return harParentesSum(t) ? "Uttrykket er riktig, men gang ut parentesene." : ledd(t).length > ledd(F0).length ? "Riktig så langt, men du kan trekke sammen mer." : true;
+  if (form === "enkel" && ukortet(t)) return "Riktig verdi, men brøken kan forkortes.";
   if (form === "enkel") return ledd(t).length > ledd(F0).length || blader(t) > blader(F0) + 2 ? "Riktig verdi, men skriv det enklere." : true;
   return true;
 }
@@ -354,7 +363,7 @@ TYPER.uttrykk = {
     tastatur(el, rad, inn, "uttr"); inp.oninput = vis; inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); api.sjekk(); } }; if (matchMedia("(pointer:fine)").matches) inp.focus({ preventScroll: true });
     return {
       klar: () => inp.value.trim() !== "" && !forh.classList.contains("rar"),
-      sjekk() { let g = renset(); if (o.konstant) { if (!/\+C$/i.test(g)) { let nesten = false; try { nesten = likeUttrykk(g, o.svar); } catch (e) {} return { ok: false, nesten, melding: nesten ? "Nesten! Husk integrasjonskonstanten: + C." : "Husk også + C til slutt." }; } g = g.replace(/\+C$/i, ""); } try { let ok = likeUttrykk(g, o.svar) || (o.ogsaa || []).some(x => likeUttrykk(g, x)); if (o.konstant && !ok) { const d = lesUttrykk(`(${g})-(${o.svar})`), v = variabler(d)[0] || "x", a = [1.3, 2.1, 3.7].map(x => regn(d, { [v]: x })); ok = a.every(isFinite) && Math.max(...a) - Math.min(...a) < 1e-7; } if (ok) { const f = formOk(lesUttrykk(g), o.form, o.svar); if (f !== true) return { ok: false, nesten: true, melding: f }; } return { ok, gitt: g }; } catch (e) { return { ok: false, nesten: true, melding: e.message }; } },
+      sjekk() { let g = renset(); if (o.konstant) { if (!/\+C$/i.test(g)) { let nesten = false; try { nesten = likeUttrykk(g, o.svar); } catch (e) {} return { ok: false, nesten, melding: nesten ? "Nesten! Husk integrasjonskonstanten: + C." : "Husk også + C til slutt." }; } g = g.replace(/\+C$/i, ""); } try { let ok = likeUttrykk(g, o.svar) || (o.ogsaa || []).some(x => likeUttrykk(g, x)); if (o.konstant && !ok) { const d = lesUttrykk(`(${g})-(${o.svar})`), v = variabler(d)[0] || "x", a = [1.3, 2.1, 3.7].map(x => regn(d, { [v]: x })); ok = a.every(isFinite) && Math.max(...a) - Math.min(...a) < 1e-7; } if (ok) { const f = avskrift(g, o.sp, o.svar) ? "Det er uttrykket fra oppgaven. Nå skal du regne det om." : formOk(lesUttrykk(g), o.form, o.svar); if (f !== true) return { ok: false, nesten: true, melding: f }; } return { ok, gitt: g }; } catch (e) { return { ok: false, nesten: true, melding: e.message }; } },
       laas(ok) { inp.disabled = true; inp.classList.add(ok ? "riktig" : "feil"); el.querySelector(".taster").hidden = true; }
     };
   }

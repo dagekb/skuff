@@ -307,3 +307,7 @@ msqrt{margin-right:var(--rotluft,0)}
 /* Lange navn på kurvene skal ikke deles midt i ordet på mobil */
 @media(max-width:480px){.kurvkn.lang1{font-size:15px}.kurvkn.lang2{font-size:12.5px}}
 .ofig{overflow-wrap:break-word}
+/* Farget tekst i figurer. I mørkt tema brukes figurfargene som de er */
+:root{--t-rod:#d92d1c;--t-bla:#1d5fd6;--t-gronn:#13803f;--t-oransje:#b85c00;--t-lilla:#6a3fd6;--t-rosa:#c2257a;--t-turkis:#0b7a73;--t-graa:#6a6580;--t-gul:#8a6a00;--t-brun:#7d4a22}
+:root[data-tema="mork"]{--t-rod:initial;--t-bla:initial;--t-gronn:initial;--t-oransje:initial;--t-lilla:initial;--t-rosa:initial;--t-turkis:initial;--t-graa:initial;--t-gul:initial;--t-brun:initial}
+@media(prefers-color-scheme:dark){:root:not([data-tema="lys"]){--t-rod:initial;--t-bla:initial;--t-gronn:initial;--t-oransje:initial;--t-lilla:initial;--t-rosa:initial;--t-turkis:initial;--t-graa:initial;--t-gul:initial;--t-brun:initial}}

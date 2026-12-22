@@ -240,14 +240,14 @@ Nouns: things | timetable, calculator, locker, textbook, rucksack, certificate
 Nouns: people | pupil, teacher, classmate, head teacher, librarian, caretaker`,
   [B.fyll(kollSkole), B.velg(kollSkole), B.finn(kollSkole)]);
 
-const RAAD = spm(`B En venn sier: <I have a headache.> Hva er et godt råd? | You should drink some water and rest. | You should run a marathon. | You must to call a dentist. || <Should> brukes til råd, og etter <should> og <must> kommer verbet uten <to>.
+const RAAD = spm(`B En venn sier: <I have a headache.> Hva er et godt råd? | You should drink some water and rest. | You should run a marathon this afternoon. | You must to call a dentist. || <Should> brukes til råd, og etter <should> og <must> kommer verbet uten <to>.
 B Du har vondt i magen. Hva sier du? | I have a stomach ache. | I have pain in the stomach head. | My stomach makes evil. || <Ache> settes etter kroppsdelen: <headache, stomach ache, toothache>.
 B Hvordan spør du høflig hva som er galt? | What's the matter? | What is wrong in your head? | Why are you like that? || <What's the matter?> er en vennlig måte å spørre på. <What is wrong with you?> kan høres frekt ut.
 N Du ser skiltet <Accident and Emergency (A&E)> på et sykehus i Storbritannia. Hva er det? | Akuttmottaket | Kafeen | Utgangen | Apoteket || <Accident> er ulykke, og <emergency> er nødstilfelle.
 N På pakken står det <Take one tablet twice a day>. Hvor mange tabletter blir det på en uke? | 14 | 7 | 2 | 21 || <Twice a day> er to ganger om dagen: 2 · 7 = 14.
 N På flasken står det <Do not take on an empty stomach>. Når skal du ta medisinen? | Etter at du har spist | Før frokost | Bare om natten | Når du er sulten || <An empty stomach> er en tom mage. Du skal altså ha spist først.
 B Legen spør: <How long have you had this cough?> Hva passer som svar? | For about a week. | Since a week. | It is very long. || <For> + hvor lenge det har vart: <for a week>. <Since> brukes med et starttidspunkt: <since Monday>.
-B Du vil ringe etter hjelp og må si hvor du er. Hva sier du? | There's been an accident near the bridge on Mill Road. | It happened something at a place. | I am standing here. || Den som skal hjelpe, må vite hva som har skjedd og nøyaktig hvor.
+B Du vil ringe etter hjelp og må si hvor du er. Hva sier du? | There's been an accident near the bridge on Mill Road. | It happened something very bad at a place with a road. | I am standing here. || Den som skal hjelpe, må vite hva som har skjedd og nøyaktig hvor.
 N Legen sier: <You'll be back on your feet in no time.> Hva mener legen? | Du blir snart frisk. | Du må gå på føttene hele dagen. | Du har ikke tid til å stå. | Du har vondt i føttene. || Uttrykket <be back on your feet> betyr å bli frisk igjen, og <in no time> betyr veldig snart.
 B Hvilken setning er mest nøyaktig når du skal forklare en plage til legen? | I've had a sharp pain in my left knee since Tuesday. | My knee is bad. | I don't feel good at all. || Den første sier hva slags smerte det er, hvor den er og hvor lenge den har vart.`);
 gloser({ id: "e8-helse", kap: "Ord og uttrykk", navn: "Health and the body", ikon: "Hlth", om: "Fortell hva som er galt, og forstå råd og beskjeder.",
@@ -351,13 +351,13 @@ Landscape | valley, shore, forest, desert, meadow, cliff, hill
 Clean energy | wind power, solar power, hydropower, wave power
 What we can do | recycle, reuse, reduce, protect, save, repair`, [natPar.par(4), natPar.b, natPar.a]);
 
-const TEKTIPS = spm(`N Du får meldingen <Your password is about to expire.> Hva betyr det? | Passordet slutter snart å gjelde. | Passordet er for kort. | Noen har stjålet passordet. | Passordet er riktig. || <Expire> betyr å gå ut, som en frist eller en billett.
-B Hva er det sterkeste rådet om passord? | Use a long password, and don't use the same one everywhere. | Use your birthday, so you remember it. | Share your password with a good friend. || Et langt passord er vanskelig å gjette. Brukes det flere steder, kan ett datainnbrudd åpne alt.
+const TEKTIPS = spm(`N Du får meldingen <Your password is about to expire.> Hva betyr det? | Passordet slutter snart å gjelde. | Passordet er for kort. | Noen har stjålet passordet ditt på nettet. | Passordet er riktig. || <Expire> betyr å gå ut, som en frist eller en billett.
+B Hva er det sterkeste rådet om passord? | Use a long password, and don't use the same one everywhere. | Use your birthday, so you remember it. | Share your password with a good friend, so you don't forget it. || Et langt passord er vanskelig å gjette. Brukes det flere steder, kan ett datainnbrudd åpne alt.
 N En app ber om <access to your location>. Hva vil den vite? | Hvor du er | Hvem du er sammen med | Hva du liker | Hvor gammel du er || <Location> betyr sted eller plassering.
-B Du vil be om hjelp fordi wifi ikke virker. Hva sier du? | The wifi isn't working. Could you help me? | The wifi doesn't go. Help! | The wifi is not on the way. || Ting <work> eller <don't work>. «Går» kan ikke oversettes med <go> her.
+B Du vil be om hjelp fordi wifi ikke virker. Hva sier du? | The wifi isn't working. Could you help me? | The wifi doesn't go today. Can you make it go? | The wifi is not on the way. || Ting <work> eller <don't work>. «Går» kan ikke oversettes med <go> her.
 f Hva kan være tegn på at en e-post er falsk? | It asks for your password. ; It says you must act within ten minutes. ; The address looks strange. | It starts with your name. ; It has a full stop. || Svindlere vil at du skal skynde deg og gi fra deg opplysninger. || Hva ønsker en svindler at du skal gjøre?
-N Knappen sier <Subscribe>. Hva skjer når du trykker? | Du begynner å følge eller abonnere. | Du logger ut. | Du sletter kontoen. | Du skriver under et brev. || <Subscribe> betyr å abonnere. Tegner man abonnement, kan det koste penger.
-B Hvilken setning er en høflig kommentar på nettet? | I see your point, but I don't agree. | Only an idiot would write that. | Delete your account. || Man kan være uenig i det noen sier, uten å angripe personen.
+N Knappen sier <Subscribe>. Hva skjer når du trykker? | Du begynner å følge eller abonnere. | Du logger ut. | Du sletter kontoen. | Du skriver under på et brev til eieren av siden. || <Subscribe> betyr å abonnere. Tegner man abonnement, kan det koste penger.
+B Hvilken setning er en høflig kommentar på nettet? | I see your point, but I don't agree. | Only an idiot would write something like that. | Delete your account. || Man kan være uenig i det noen sier, uten å angripe personen.
 N <Your storage is almost full.> Hva bør du gjøre? | Slette noe du ikke trenger | Lade telefonen | Bytte passord | Slå på lyden || <Storage> er lagringsplass.
 B Hva betyr det å <back up> bildene dine? | to save an extra copy of them | to turn them around | to delete them | to send them back || <Back up> er å lage en sikkerhetskopi. Da har du bildene selv om telefonen blir borte.
 N I vilkårene står det <We may share your data with third parties.> Hvem er <third parties>? | Andre selskaper | Personer over 30 år | De tre første brukerne | Politiet || <Third party> er noen andre enn deg og selskapet du har avtalen med.`);

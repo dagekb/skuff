@@ -341,15 +341,15 @@ const MATKJOP = samtaler(`
 @ Du er på en kafé og vil ha en kopp te.
 Waiter: Hello! What would you like?
 You: …
-= I'd like a cup of tea, please. | I want a cup of tea now. | Give me one tea, fast. || <I'd like …, please> er den høflige måten å bestille på.
+= I'd like a cup of tea, please. | I want a cup of tea, and I want it now. | Give me one tea, fast. || <I'd like …, please> er den høflige måten å bestille på.
 @ Kelneren spør om du vil ha noe å drikke.
 Waiter: Would you like something to drink?
 You: …
-= Yes, please. A glass of water. | Yes, I drink every day. | No, I am not a drink. || Når noen spør <Would you like …?>, svarer du <Yes, please> eller <No, thank you>.
+= Yes, please. A glass of water. | Yes, I drink water and milk every day. | No, I am not a drink. || Når noen spør <Would you like …?>, svarer du <Yes, please> eller <No, thank you>.
 @ Du er mett og vil ikke ha mer kake.
 Aunt: Would you like some more cake?
 You: …
-= No, thank you. I'm full. | No. I don't like you. | Yes, I am fine. || <I'm full> betyr «jeg er mett». Med <thank you> blir det høflig.
+= No, thank you. I'm full. | No. I don't like you or your cake. | Yes, I am fine. || <I'm full> betyr «jeg er mett». Med <thank you> blir det høflig.
 @ Du vil betale på restauranten.
 Waiter: Was everything OK?
 You: …
@@ -357,11 +357,11 @@ You: …
 @ Du tåler ikke nøtter.
 Waiter: Are you ready to order?
 You: …
-= Are there any nuts in the soup? I'm allergic. | I am nuts. | Do you like nuts in soup? || <Are there any … in …?> spør om noe er i maten. <I'm allergic (to nuts)> betyr at du ikke tåler det.
+= Are there any nuts in the soup? I'm allergic. | I am nuts. | Do you like nuts in your soup? I like them a lot. || <Are there any … in …?> spør om noe er i maten. <I'm allergic (to nuts)> betyr at du ikke tåler det.
 @ Du vil vite prisen på et eple.
 Shop assistant: Can I help you?
 You: …
-= Yes, please. How much is this apple? | Yes. How many is this apple? | How old is this apple? || Pris spør vi om med <How much …?>
+= Yes, please. How much is this apple? | Yes, please. How many is this apple? | How old is this apple? || Pris spør vi om med <How much …?>
 @ Noen byr på en matrett du aldri har smakt.
 Friend: Would you like to try some curry?
 You: …
@@ -2024,7 +2024,7 @@ Seller: …
 @ Maja viser vennen fra Canada en brødskive med brunost.
 Liam: Is this chocolate?
 Maja: …
-= No, it's brown cheese. It's sweet. Try it! | No, it's an old cheese. Don't look. | Yes, it's a chocolate bar. || Brunost er en norsk tradisjon mange utlendinger ikke kjenner. Forklar kort, og by på en smak.
+= No, it's brown cheese. It's sweet. Try it! | No, it's an old cheese. Don't look at it, please. | Yes, it's a chocolate bar. || Brunost er en norsk tradisjon mange utlendinger ikke kjenner. Forklar kort, og by på en smak.
 @ Emily fra England lurer på hvorfor alle går i tog 17. mai.
 Emily: Why is everybody wearing special clothes today?
 You: …
@@ -2032,7 +2032,7 @@ You: …
 @ Priya i India feirer noe i dag.
 Priya: Happy Diwali! There are lights everywhere here.
 You: …
-= Happy Diwali! How does your family celebrate? | What is wrong with your lamps? | Merry Christmas, Priya! || <Diwali> er lysfesten som feires av mange i India og i Norge. Det er hyggelig å ønske tilbake og spørre.
+= Happy Diwali! How does your family celebrate? | What is wrong with your lamps? Why are they all on? | Merry Christmas, Priya! || <Diwali> er lysfesten som feires av mange i India og i Norge. Det er hyggelig å ønske tilbake og spørre.
 @ Du er på skole i Skottland, og alle har skoleuniform.
 Isla: Don't you wear a uniform at home?
 You: …

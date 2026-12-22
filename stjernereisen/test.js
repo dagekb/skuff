@@ -1,11 +1,12 @@
 /* Prøver alle oppgavene i Stjernereisen uten nettleser.
      node stjernereisen/test.js                  alle filene i fag/
      node stjernereisen/test.js matte-5 matte-5b  bare disse filene
+     node stjernereisen/test.js matte-5 --antall 500   500 oppgaver per grad i stedet for 40 (finner det som sjelden trekkes)
      node stjernereisen/test.js matte-2 --vis m2-hopp   skriver ut eksempler på oppgaver
    For hver ferdighet lages mange oppgaver på hvert nivå (1–5), og hver av dem sjekkes med sjekkOppgave() i js/typer.js. */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 for (const f of ["kjerne", "figurer", "tegninger", "typer"]) vm.runInThisContext(fs.readFileSync(path.join(__dirname, "js", f + ".js"), "utf8"), { filename: f + ".js" });
-const arg = process.argv.slice(2), vis = arg.includes("--vis") ? arg[arg.indexOf("--vis") + 1] : null, bare = arg.filter((a, i) => !a.startsWith("--") && arg[i - 1] !== "--vis").map(a => a.replace(/\.js$/, "")), PR = 40;
+const arg = process.argv.slice(2), vis = arg.includes("--vis") ? arg[arg.indexOf("--vis") + 1] : null, bare = arg.filter((a, i) => !a.startsWith("--") && !["--vis", "--antall"].includes(arg[i - 1])).map(a => a.replace(/\.js$/, "")), PR = arg.includes("--antall") ? +arg[arg.indexOf("--antall") + 1] : 40;
 const filer = fs.readdirSync(path.join(__dirname, "fag")).filter(f => f.endsWith(".js") && (!bare.length || bare.includes(f.slice(0, -3))));
 if (!filer.length) { console.log("Fant ingen fil i fag/ med det navnet: " + bare.join(", ")); process.exit(1); }
 let feil = 0, antall = 0; const meld = (id, m) => { feil++; if (feil <= 80) console.log(`✗ ${id}: ${m}`); };

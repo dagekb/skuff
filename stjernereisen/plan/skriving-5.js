@@ -20,10 +20,10 @@ plan("skriving", 5, {
     ["Objekt og adverbial i setningen", 6],
     ["Presens perfektum og preteritum perfektum: *har gjort* og *hadde gjort*", 6],
     ["Språklige bilder som metafor og besjeling", 6],
-    ["Å skrive nynorsk", 6],
+    ["Skrive små tekster på nynorsk", 7],
     ["Komma sammen med leddsetninger", 6],
     ["Aktiv og passiv", 7],
-    ["En argumenterende tekst med motargument, og en kildeliste", 7]
+    ["En lengre argumenterende tekst som svarer på motargumenter, og en kildeliste", 7]
   ],
   uten: {},
   kap: [

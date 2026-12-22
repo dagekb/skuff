@@ -176,10 +176,31 @@ const NYE = [   // setning (ordet i **), betydning, feil, ledetråden i setninge
   ["Vi har **rikelig** med mat, så du kan ta så mye du vil.", "mer enn nok", ["altfor lite", "akkurat nok til én"], "ta så mye du vil"], ["Butikken **reduserte** prisen fra 200 til 100 kroner.", "gjorde den mindre", ["gjorde den større", "holdt den hemmelig"], "fra 200 til 100"],
   ["Valpen var **ustyrlig** og hoppet på alt og alle.", "umulig å holde rolig", ["trøtt og lydig hele dagen", "syk og stille"], "hoppet på alt og alle"], ["Han **angret** på at han hadde løyet, og ba om unnskyldning.", "ønsket at han ikke hadde gjort det", ["var stolt av det han hadde sagt", "glemte det med en gang"], "ba om unnskyldning"],
   ["Brevet var **anonymt**, for det sto ikke noe navn på det.", "uten navn på den som skrev", ["skrevet på et annet språk", "veldig kort"], "det sto ikke noe navn"], ["Planten **visnet** fordi ingen hadde vannet den på flere uker.", "tørket inn og ble slapp", ["vokste fort og ble høy", "fikk nye blomster"], "ingen hadde vannet den"],
-  ["Laget var **overlegent** og vant 12–0.", "mye bedre enn de andre", ["ganske uheldig", "akkurat like godt som de andre"], "vant 12–0"], ["Vi **skimtet** ei hytte gjennom tåka.", "så så vidt", ["bygde", "hørte tydelig"], "gjennom tåka"],
+  ["Laget var **overlegent** og vant 12–0.", "mye bedre enn de andre", ["ganske uheldig", "akkurat like godt som de andre"], "vant 12–0"], ["Vi **skimtet** ei hytte gjennom tåka.", "så bare så vidt", ["bygde", "hørte tydelig"], "gjennom tåka"],
   ["Læreren ba oss **konsentrere** oss, så vi la bort mobilene og ble stille.", "samle tankene om én ting", ["snakke sammen to og to", "ta en pause"], "la bort mobilene og ble stille"], ["Broren min er **beskjeden** og skryter aldri av medaljene sine.", "vil ikke gjøre seg viktig", ["er redd for sport", "liker at alle ser på ham"], "skryter aldri"],
   ["De to søstrene er **uadskillelige** og gjør absolutt alt sammen.", "alltid sammen", ["alltid uenige", "helt like av utseende"], "gjør absolutt alt sammen"], ["Det var et **lurvete** teppe med hull og løse tråder.", "stygt og ustelt", ["mykt og nytt", "dyrt og fint"], "hull og løse tråder"]
 ].map(([s, b, f, l]) => ({ s, o: /\*\*(.+?)\*\*/.exec(s)[1], b, f, l }));
+// Ordklassen, så feilsvarene passer inn i setningen: v = verb i fortid, i = verb i infinitiv, s = substantiv, ellers adjektiv
+const NKL = { nølte: "v", roste: "v", protesterte: "v", overdrev: "v", snek: "v", reduserte: "v", angret: "v", visnet: "v", skimtet: "v", ransonere: "i", improvisere: "i", konsentrere: "i", avling: "s", spor: "s", tyrann: "s", fåtall: "s" };
+const NAER = [["slitt", "lurvete", "skrøpelig"], ["sky", "beskjeden"], ["ufremkommelig", "stupbratt"]];   // ligner så mye at de ikke står som svar på samme oppgave
+const nyeFeil = (r, x) => ulikeAv(r, NYE.filter(y => NKL[y.o] === NKL[x.o] && !NAER.some(g => g.includes(x.o) && g.includes(y.o))), x, 3, y => y.o);
+// Samme ord med flere betydninger: ordet, betydningen, setningen, en ny setning med samme betydning, to med en annen
+const FLER = [
+  ["grunn", "ikke dyp", "Elva var **grunn** der vi gikk over.", "Bukta er så grunn at båten skraper i bunnen.", ["Læreren hadde en god grunn til å vente litt.", "Kampen ble avlyst på grunn av uværet."]],
+  ["sky", "redd for folk", "Katten var **sky** og gjemte seg.", "Rådyret er sky og løper når noen kommer.", ["En mørk sky la seg foran sola.", "Det var ikke en sky å se hele dagen."]],
+  ["spor", "merke etter noen som har vært der", "Politiet fant et **spor** i hagen.", "Vi fulgte et spor etter elg i snøen.", ["Toget til Bergen går fra spor 3.", "Sangen har ett spor med trommer og ett med bass."]],
+  ["levende", "så godt at det virker ekte", "Han fortalte **levende** om turen.", "Hun beskrev stormen så levende at vi nesten frøs.", ["Krabben i bøtta var fortsatt levende.", "Alt levende på jorda trenger vann."]],
+  ["tung", "trist og vanskelig", "Det var en **tung** beskjed å få.", "Avskjeden på flyplassen ble en tung stund.", ["Kofferten var så tung at hjulene knakk.", "Døra er tung, så du må dytte hardt."]],
+  ["skarp", "rask til å tenke", "Detektiven er **skarp**.", "Oldemor er skarp og gjennomskuer alle triks.", ["Kniven er skarp, så pass fingrene.", "Kjør sakte, for det kommer en skarp sving."]],
+  ["lett", "ikke vanskelig", "Prøven var **lett**.", "Den første gåten var så lett at alle klarte den.", ["Sekken er lett nå som matpakka er spist.", "Ta med en lett jakke i tilfelle det blåser."]],
+  ["kald", "uvennlig", "Han var **kald** mot alle på laget.", "Stemmen hennes var kald da hun ba oss gå.", ["Suppa var kald da vi endelig fikk spise.", "Det var en kald morgen med is på rutene."]],
+  ["rett", "mat som er laget", "Kokken fant på en ny **rett**.", "Lapskaus er en rett som metter godt.", ["Alle barn har rett til å gå på skole.", "Gå rett fram til du ser den gule kirka."]],
+  ["mål", "noe man vil klare", "Hun har et **mål** om å lære ti sanger.", "Klassens mål er å lese hundre bøker før jul.", ["Vi trenger ett mål til for å vinne kampen.", "Snekkeren tok mål av vinduet før han saget."]],
+  ["hard", "streng", "Treneren var **hard** mot laget.", "Dronninga var hard og tilga aldri noen.", ["Stolen var så hard at jeg satt på jakka mi.", "Brødskiva var hard etter tre dager i sekken."]],
+  ["fyr", "mann eller gutt", "Han er en morsom **fyr**.", "Naboen er en rar fyr som prater med hageslangen.", ["Skipet så lyset fra et fyr ute på holmen.", "Har du fyr, så kan vi tenne bålet nå."]],
+  ["bank", "sted som passer på penger", "Hun jobber i en **bank**.", "Han fikk låne penger i en bank til å kjøpe hus.", ["Plutselig hørte vi et bank på døra.", "Teppet trenger et skikkelig bank på snora."]],
+  ["blad", "del av en plante", "Et gult **blad** falt ned.", "Larven spiste hull i hvert eneste blad.", ["Bestefar leser i et blad om traktorer.", "Kniven har et smalt blad av stål."]]
+];
 nyFerd({
   id: "l5-nyeord", fag: "lesing", trinn: 5, kap: "Lesestrategier", navn: "Nye ord i sammenheng", ikon: "🔎", om: "Bruk setningen rundt til å forstå et nytt ord.",
   forklar: () => [
@@ -192,8 +213,9 @@ nyFerd({
   oppgave(n, r) {
     const lett = NYE.slice(...[[0, 24], [0, 30], [6, 40], [12, 60], [18, 60]][n - 1]), x = r.av(lett), hint = "Hva forteller resten av setningen?";
     const los = y => `Ledetråden er «${y.l}». Da må **${y.o}** bety: ${y.b}.`;
+    if (n === 5 && r.sjanse(.45)) { const [o, b, s, ja, nei] = r.av(FLER); return V(`I hvilken setning betyr **${o}** det samme som her?\n\n{lilla:${s}}`, ja, nei, [{ t: `I den lilla setningen betyr **${o}**: ${b}.` }, { t: `Det samme betyr ordet i «${ja}» I de andre setningene betyr det noe annet.` }], "Si med egne ord hva ordet betyr i den lilla setningen. Prøv forklaringen din i hver av de andre."); }
     if (n >= 3 && r.sjanse(n / 10)) { const l = r.trekk(lett, n === 5 ? 5 : 4); return P("Les setningene. Finn betydningen av ordene med fet skrift.", l.map(y => [y.s, y.b]), l.map(y => ({ t: los(y) })), "Ta den du er sikrest på først."); }
-    if (n >= 2 && r.sjanse(n / 8)) { const f = ulikeAv(r, NYE, x, 3, y => y.o); return V(`Hvilket ord mangler? Det betyr «${x.b}».\n\n{lilla:${x.s.replace(/\*\*.+?\*\*/, "____")}}`, x.o, f, los(x), "Prøv ordene i setningen, og husk hva ordet skal bety."); }
+    if (n >= 2 && r.sjanse(n / 8)) { const f = nyeFeil(r, x); return V(`Hvilket ord mangler? Det betyr «${x.b}».\n\n{lilla:${x.s.replace(/\*\*.+?\*\*/, "____")}}`, x.o, f, los(x), "Prøv ordene i setningen, og husk hva ordet skal bety."); }
     return V(`Hva betyr **${x.o}** her?\n\n${x.s}`, x.b, x.f, [{ t: los(x), f: ark("", x.s.replace(/\*\*(.+?)\*\*/, "[$1|rod]").replace(x.l, "[" + x.l + "|gul]")) }], hint);
   }
 });
