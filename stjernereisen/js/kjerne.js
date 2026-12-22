@@ -108,10 +108,29 @@ const FARGER = { rod: "var(--rod)", bla: "var(--bla)", gronn: "var(--gronn)", or
 function T(s) {
   if (s === undefined || s === null) return "";
   return String(s).split(/(\$[^$]+\$)/).map(d => {
-    if (/^\$[^$]+\$$/.test(d)) return MT(d.slice(1, -1));
+    if (/^\$[^$]+\$$/.test(d)) return delFormel(d.slice(1, -1)).map((x, i) => MT(i ? "{}" + x : x)).join("<wbr>");
     return escT(d).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
       .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`).replace(/\n/g, "<br>");
   }).join("");
+}
+// Lange formler deles foran =, ⇒ og +/− på ytterste nivå, så linjen kan brytes på en smal skjerm.
+function delFormel(s) {
+  if (s.length < 22 || /\\(cases|vek|left|right|quad)/.test(s)) return [s];
+  const ut = []; let d = 0, naa = "", lik = 0;
+  const brytt = () => { ut.push(naa); naa = ""; };
+  for (const x of s.match(/\\[A-Za-z]+|\\.|[^\\]/g) || []) {
+    if (d === 0 && naa.trim()) {
+      if (/^\\(Rightarrow|Leftrightarrow|lor)$/.test(x)) { brytt(); lik = 0; }
+      else if (x === "\\approx" || (x === "=" && lik > 0)) brytt();
+      else if ((x === "+" || x === "-") && naa.length > 13 && !/[=+\-^_(,]\s*$|\\(cdot|to|pm|Rightarrow|Leftrightarrow|lor|approx|leq|geq|neq)\s*$/.test(naa)) brytt();
+    }
+    if (x === "=" && d === 0) lik++;
+    if (/^[({[]$/.test(x)) d++; else if (/^[)}\]]$/.test(x)) d--;
+    if (d < 0) return [s];
+    naa += x;
+  }
+  ut.push(naa);
+  return d === 0 ? ut : [s];
 }
 // Teksten slik den skal leses høyt
 function tale(s) {

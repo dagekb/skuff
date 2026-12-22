@@ -198,7 +198,7 @@ const F = {
   },
   tabell: (rader, { topp = true, d = 0 } = {}) => `<table class="ftab">${rader.map((r, i) => `<tr class="a-vis" style="--d:${rd(d + i * .15)}s;--v:.4s">${r.map(c => `<${topp && !i ? "th" : "td"}>${T(c)}</${topp && !i ? "th" : "td"}>`).join("")}</tr>`).join("")}</table>`,
   // Regning linje for linje, der hver linje kommer etter den forrige: F.steg(["2x+3=11", ["2x=8", "trekk fra 3 på begge sider"], "x=4"])
-  steg: (l, { d = .2, pause = 1 } = {}) => `<div class="fsteg">${l.map((x, i) => { const [f, t] = Array.isArray(x) ? x : [x]; return `<div class="a-vis" style="--d:${rd(d + i * pause)}s;--v:.5s"><span>${MT(f, true)}</span>${t ? `<small>${T(t)}</small>` : ""}</div>`; }).join("")}</div>`,
+  steg: (l, { d = .2, pause = 1 } = {}) => `<div class="fsteg">${l.map((x, i) => { const [f, t] = Array.isArray(x) ? x : [x]; return `<div class="a-vis" style="--d:${rd(d + i * pause)}s;--v:.5s"><span>${delFormel(f).map((q, j) => MT(j ? "{}" + q : q, true)).join("<wbr>")}</span>${t ? `<small>${T(t)}</small>` : ""}</div>`; }).join("")}</div>`,
 
   /* ---- Geometri ---- */
   // Mangekant fra hjørner [[x,y,"A"], …] i en rute b x h. sider: tekst på hver side, vinkler: tekst i hvert hjørne ("90" gir rett vinkel-tegn)

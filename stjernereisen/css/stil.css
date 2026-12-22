@@ -211,7 +211,7 @@ dialog::backdrop{background:#0b0820b3}
 .ftabb{overflow-x:auto}
 .ftab{border-collapse:collapse;margin:6px auto;font-weight:700}.ftab td,.ftab th{border:2px solid var(--kant);padding:6px 12px;text-align:center}.ftab th{background:var(--l);color:#1d1a2f}.ftab td{background:var(--felt)}
 .oversikt{width:100%;font-size:15px}.oversikt td,.oversikt th{padding:4px 6px}
-.fsteg>div{display:flex;flex-direction:column;align-items:center;padding:4px 0;font-size:23px}.fsteg small{font-size:16px;color:var(--svak);font-weight:600}
+.fsteg{overflow-x:auto}.fsteg>div{display:flex;flex-direction:column;align-items:center;padding:4px 0;font-size:23px;text-align:center}.fsteg math.stor{display:inline math}.fsteg small{font-size:16px;color:var(--svak);font-weight:600}
 math{math-style:normal;font-size:1.08em;font-family:"STIX Two Math","Latin Modern Math","Cambria Math",math}
 math.stor{font-size:1.2em}
 mtable{border-spacing:0}
