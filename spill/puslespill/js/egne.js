@@ -1,0 +1,21 @@
+// Egne bilder: foto fra enheten og tegninger fra Tegnebrettet. De ligger bare i nettleseren (IndexedDB) og sendes aldri noe sted.
+const EGNE = (() => {
+  const NAVN = "skuff-puslespill"; let apning = null;
+  function db() { return apning = apning || new Promise((ja, nei) => { if (!window.indexedDB) return nei(new Error("ingen lagring")); const r = indexedDB.open(NAVN, 1); r.onupgradeneeded = () => r.result.createObjectStore("bilder", { keyPath: "id" }); r.onsuccess = () => { const d = r.result; d.onclose = () => { apning = null; }; d.onversionchange = () => { d.close(); apning = null; }; ja(d); }; r.onerror = () => nei(r.error); r.onblocked = () => nei(new Error("blokkert")); }).catch(e => { apning = null; throw e; }); }
+  async function kjor(modus, f, igjen = true) { const d = await db(); try { return await new Promise((ja, nei) => { const t = d.transaction("bilder", modus), r = f(t.objectStore("bilder")); t.oncomplete = () => ja(r && r.result); t.onerror = t.onabort = () => nei(t.error || new Error("avbrutt")); }); } catch (e) { apning = null; if (igjen && e && e.name === "InvalidStateError") return kjor(modus, f, false); throw e; } }
+  const alle = async () => { try { return (await kjor("readonly", b => b.getAll()) || []).sort((a, b) => b.laget - a.laget); } catch (e) { return []; } }, hent = id => kjor("readonly", b => b.get(id)), slett = id => kjor("readwrite", b => b.delete(id));
+  const bilde = u => new Promise((ja, nei) => { const i = new Image(); i.onload = () => ja(i); i.onerror = () => nei(new Error("Bildet kan ikke leses.")); i.src = u; });
+  const jpg = (kilde, maks, q) => { const w = kilde.naturalWidth || kilde.width, h = kilde.naturalHeight || kilde.height, s = Math.min(1, maks / Math.max(w, h)), c = document.createElement("canvas"); c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s)); const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = "high"; x.drawImage(kilde, 0, 0, c.width, c.height); return new Promise((ja, nei) => c.toBlob(b => { c.width = 0; b ? b.arrayBuffer().then(ja, nei) : nei(new Error("Bildet kan ikke leses.")); }, "image/jpeg", q)); };
+  // Svært brede eller høye bilder beskjæres til høyst 2:1, så brikkene ikke blir for smale
+  function beskjaer(k) { const w = k.naturalWidth || k.width, h = k.naturalHeight || k.height, f = w / h; if (f <= 2 && f >= .5) return k; const b = f > 2 ? h * 2 : w, e = f > 2 ? h : w * 2, c = document.createElement("canvas"); c.width = b; c.height = e; c.getContext("2d").drawImage(k, (w - b) / 2, (h - e) / 2, b, e, 0, 0, b, e); return c; }
+  async function leggTil(kilde, navn, slag) { const k = beskjaer(kilde), o = { id: "mitt-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), navn, slag, laget: Date.now(), jpg: await jpg(k, 2000, .88), mini: await jpg(k, 480, .8) }; await kjor("readwrite", b => b.put(o)); return o; }
+  async function fraFil(fil, navn) { const u = URL.createObjectURL(fil); try { return await leggTil(await bilde(u), navn, "foto"); } finally { setTimeout(() => URL.revokeObjectURL(u), 1000); } }
+
+  // Tegnebrettets egne skript lastes i en skjult ramme, så navnene derfra ikke kolliderer med navnene her
+  let ramme = null;
+  function tegnebrett() { return ramme = ramme || new Promise((ja, nei) => { const f = document.createElement("iframe"); f.hidden = true; f.title = "Tegnebrettet"; f.srcdoc = "<!doctype html><meta charset=utf-8>" + ["hjelp", "pensler", "stempler", "fyll", "motor", "lager", "leksjoner", "fargelegg"].map(n => `<script src="/tegnebrettet/js/${n}.js"><\/script>`).join(""); f.onload = () => { try { const L = f.contentWindow.eval("LAGER"); L ? ja(L) : nei(new Error("ingen")); } catch (e) { ramme = null; nei(e); } }; document.body.appendChild(f); }); }
+  const tegninger = async () => (await (await tegnebrett()).alle()).filter(m => m.mini && m.slag !== "bok" && m.slag !== "film" && !m.bok);
+  async function fraTegning(m) { const c = await (await tegnebrett()).bilde(m, 2000); if (!c) throw new Error("Tegningen kan ikke åpnes."); return leggTil(c, m.navn || "Tegningen min", "tegning"); }
+  const url = b => URL.createObjectURL(new Blob([b], { type: "image/jpeg" }));
+  return { alle, hent, slett, fraFil, tegninger, fraTegning, url, bilde };
+})();

@@ -20,7 +20,7 @@ const SYNK = (() => {
   const EGEN = /(^|\.)skuff\.no$/.test(location.hostname);
   const API = (EGEN ? "https://onskeliste.skuff.no" : "http://" + location.hostname + ":8099") + "/lager.php?app=barn";
   const NOKLER = ["skuff-skatt-v1", "skuff-stjernereisen-v1", "skuff-skrivebok-v1", "skuff-pianobok-v1", "skuff-gitarbok-v1",
-    "skuff-floytebok-v1", "skuff-mindag-v1"];
+    "skuff-floytebok-v1", "skuff-mindag-v1", "skuff-puslespill-v1"];
   const META = "skuff-synk";   // { bruker, versjon, sett: {nøkkel: teksten slik den var sist}, tid: {nøkkel: sist endret her} }
   let meta = lesMeta(), status = "av", sender = false, rort = false, sistePakke = null;
 

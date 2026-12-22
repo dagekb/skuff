@@ -400,7 +400,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Spill (skuff.no/spill/)
 - Spillportal for familien, alt på én mobil. `spill/index.html` er portalen med kort til hvert spill.
 - Spillene: `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
-  `reaksjon/`, `skattejakt/` og `kjenner-du-meg/` (210 samtalekort for familien). Legges et spill til, må det også inn i portalen.
+  `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien) og `puslespill/`. Legges et spill til, må det også inn i portalen.
 - Felles filer: `spill/felles.css` (farger, knapper, kort; hvert spill setter `--bg` og `--aksent`), `spill/felles.js`
   (`$`, `esc`, `les`/`skriv` for localStorage, `bland`, `trekk`, `vis()` for skjermer, lyd med `PIP`, `konfetti()`,
   `vaaken()` som holder skjermen på, dialoger og `spillerliste()`) og `spill/ord.js` (1000 ord i 34 kategorier,
@@ -410,6 +410,19 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Stopp-dans lager musikken selv med Web Audio (ingen lydfiler). Hva er jeg? bruker `deviceorientation`
   (iOS spør om lov ved start), med trykk som reserve.
 - Innholdet skal passe for barn: ingen flaue eller skumle spørsmål og oppdrag, og ingen kjente figurer med opphavsrett.
+
+### Puslespill (skuff.no/spill/puslespill/)
+- Eieren ba om det 22. desember 2026 («med flere nivåer», under Spill): tolv nivåer fra 4 til ca. 500 brikker (`NIVAA` i `js/app.js`), 30 egne
+  bilder, egne foto og tegninger fra Tegnebrettet. Nivåsiden er `#<bilde-id>`.
+- `js/motor.js` (`PUSLE`) er selvstendig: ett lerret med bordet og skuffen (nederst på stående skjerm, til høyre på liggende). Alt måles i
+  bildets egne punkter, og en brikke ligger riktig når gruppen har x = y = r = 0. Formen på brikkene kommer av frøet (`fro`) og må ikke endres,
+  ellers passer ikke puslespill som er i gang. Flere fingre kan dra hver sin brikke, to fingre på tomt bord zoomer, og det virker med tastatur.
+- Bildene tegnes som SVG med kode i `lag/bilder-*.js` og lagres som WebP i `bilder/` med `node spill/puslespill/lag/lag.js [id]`, som også skriver
+  `bilder/liste.js` (øk `?v=` på den i `index.html`). Siden laster aldri `lag/`. Id-ene er faste: endres de, mistes fremgangen.
+- Lagring: localStorage `skuff-puslespill-v1` (`ferdig["<bilde>:<nivå>"]` = { n ganger, b minus beste tid i sekunder, u uten hjelp, s snudde brikker };
+  synkes av `/barn/synk.js`, der høyeste tall vinner, derfor er tiden negativ), `skuff-puslespill-paagar` (puslespill i gang, høyst 12, bare på
+  enheten) og IndexedDB `skuff-puslespill` (egne bilder, som aldri sendes noe sted). Tegnebrettets skript lastes i en skjult ramme (`js/egne.js`).
+- Mynter (`SKATT`, kilde `puslespill`): første gang for hvert bilde og nivå, 2 til 20, høyst 30 om dagen.
 
 ## Barnas side (skuff.no/barn/)
 - Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og
