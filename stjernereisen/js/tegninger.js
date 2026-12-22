@@ -36,7 +36,7 @@ function rakettSvg(valg = "0,0,0,0", { s = 90, flamme = true, figur } = {}) {
 
 /* ---------- Romvesen ----------  ett for hver Planetmester (trinn og fag) */
 const VESENNAVN = [["Zi", "Blo", "Kra", "Pip", "Mu", "Fli", "Gro", "Ny", "Ta", "Skvi", "Dub", "Ro", "Vim", "Xo"], ["zi", "bli", "go", "lu", "ppe", "mo", "ffi", "ra", "ki", "do", "nu", "sa", "tti", "vo"], ["", "x", "n", "s", "p", "bo", "", "la", "r", "", "nk", "m", "", "z"]];
-function vesen(trinn, fag) { const k = FAGLISTE.indexOf(fag), fro = trinn * 131 + k * 17 + 11, r = tilfeldig(fro + 3); return { navn: (VESENNAVN[0][(trinn + k * 5) % 14] + r.av(VESENNAVN[1]) + r.av(VESENNAVN[2])).replace(/(.)\1\1/g, "$1$1"), fro }; }
+function vesen(trinn, fag) { const k = FAGLISTE.indexOf(fag), fro = trinn * 131 + k * 22 + 11, r = tilfeldig(fro + 3); return { navn: (VESENNAVN[0][(trinn + k * 5) % 14] + r.av(VESENNAVN[1]) + r.av(VESENNAVN[2])).replace(/(.)\1\1/g, "$1$1"), fro }; }
 function vesenSvg(trinn, fag, { s = 90, skygge = false } = {}) {
   const r = tilfeldig(vesen(trinn, fag).fro + 1000), f = [FAG[fag].farge, TRINN[trinn].f[0], TRINN[trinn].f[1]][r.hel(0, 2)], f2 = r.av(["#ffd23f", "#7df9ff", "#ff9ec7", "#b8f28a", "#ffffff"]), kr = r.hel(0, 5), S = `stroke="${STREK}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`;
   const kropp = ["M50 24C76 24 84 50 82 74 81 92 66 96 50 96S19 92 18 74C16 50 24 24 50 24z", "M24 40q0-14 14-14h24q14 0 14 14v40q0 14-14 14H38q-14 0-14-14z", "M50 22L86 84q4 12-10 12H24q-14 0-10-12z", "M50 28c20 0 22 14 18 26 18 4 18 42-18 42S14 58 32 54C28 42 30 28 50 28z", "M20 62a30 32 0 0 1 60 0v30l-10-8-10 10-10-10-10 10-10-10-10 8z", "M50 20c10 12 34 16 34 44 0 20-16 32-34 32S16 84 16 64c0-28 24-32 34-44z"][kr];
