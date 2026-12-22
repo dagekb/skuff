@@ -2,7 +2,7 @@
 {
 /* ---------- Hjelpere ---------- */
 // Fast mellomrom i «10 000», «25 %» og «5 cm», så de ikke deles over to linjer
-const nb = s => typeof s === "string" ? s.replace(/(\d) (?=(\d{3}(?!\d)|%|kr|km|cm|dm|mm|dl|kg|m)(?![a-zæøå]))/g, "$1\u00a0").replace(/(^|[^\d,])1 : (?=\d)/g, "$11\u00a0:\u00a0").replace(/\((−?\d+), (?=−?\d+\))/g, "($1,\u00a0") : Array.isArray(s) ? s.map(nb) : s && s.t ? { ...s, t: nb(s.t) } : s;
+const nb = s => typeof s === "string" ? s.replace(/(\d) (?=(\d{3}(?!\d)|%|kr|km|cm|dm|mm|dl|kg|m)(?![a-zæøå]))/g, "$1\u00a0").replace(/(^|[^\d,])1 : (?=\d)/g, "$11\u00a0:\u00a0").replace(/\((−?\d+), (?=−?\d+\))/g, "($1,\u00a0").replace(/π ≈ (?=\d)/g, "π\u00a0≈\u00a0") : Array.isArray(s) ? s.map(nb) : s && s.t ? { ...s, t: nb(s.t) } : s;
 // hvis-forklaringer som treffer fasiten, tas ut
 const ulikSvar = o => { const l = Object.entries(o.hvis).filter(([k, v]) => v && (o.type === "tall" ? /\d/.test(k) && !(typeof o.svar === "number" && Math.abs((lesTall(k) ?? NaN) - o.svar) <= (o.tol || 0) + 1e-9) : k !== o.svar)); return l.length ? Object.fromEntries(l) : undefined; };
 let K; const lag = (trinn, kap) => (id, navn, ikon, om, forklar, oppgave, rask) => ferdighet({ id, fag: "matte", trinn, kap, navn, ikon, om, forklar: () => forklar().map(([t, f]) => ({ t: nb(t), f })), oppgave: (n, r) => { const o = oppgave(n, r); return { ...o, sp: nb(o.sp), hint: nb(o.hint), losning: nb(o.losning), ...(o.hvis ? { hvis: ulikSvar(o) } : {}) }; }, ...(rask ? { rask } : {}) });
@@ -46,10 +46,11 @@ const desim = x => (tall(x).split(",")[1] || "").length, stor1 = s => s[0].toUpp
 // Oppstilling med komma: stilt("+", ["3,45", "1,80"], "5,25"). Alle tallene har like mange desimaler
 const stilt = (op, l, svar, d = .4) => { const D = (svar.split(",")[1] || "").length, L = l.map(x => x.replace(/\u00a0/g, "")), n = Math.max(...L.map(x => x.length), svar.length), b = 66 + n * 22, x = k => b - 22 - (!D || k < D ? k * 23 : k === D ? D * 23 - 5 : (k - 1) * 23 + 11), rad = (s, y, f, a) => [...s].reverse().map((c, k) => { const t = F.tx(x(k), y, c, { s: 30, f }); return a ? A.inn(t, d + k * .4) : t; }).join(""); return F.svg(b, 40 + l.length * 38, L.map((s, i) => rad(s, 32 + i * 38)).join("") + F.tx(18, 32 + (l.length - 1) * 38, op, { s: 30, f: "rod" }) + F.linje(8, 6 + l.length * 38, b - 6, 6 + l.length * 38) + rad(svar.replace(/\u00a0/g, ""), l.length * 38 + 34, "gronn", 1), { alt: "Oppstilling", maks: b * 1.4 }); };
 const en = n => n === 1 ? "én" : tallord(n), Vare = v => v[0].toUpperCase() + v.slice(1);
+const inniSvg = s => s.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
 /* ============================================================ DESIMALTALL ============================================================ */
 K = lag(6, "Desimaltall i posisjonssystemet");
 const PNAVN = { 2: ["hundrer", "hundrere"], 1: ["tier", "tiere"], 0: ["ener", "enere"], "-1": ["tidel", "tideler"], "-2": ["hundredel", "hundredeler"], "-3": ["tusendel", "tusendeler"] }, plassN = (n, k) => `${tall(n)} ${PNAVN[k][n === 1 ? 0 : 1]}`;
-const sifferPaa = (x, k) => Math.floor(+(x / 10 ** k).toFixed(6)) % 10, inniSvg = s => s.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+const sifferPaa = (x, k) => Math.floor(+(x / 10 ** k).toFixed(6)) % 10;
 // Posisjonstabell med sifrene i x. merk: plassen som lyser (0 enere, -1 tideler, -2 hundredeler …). des: minst så mange desimaler
 const postab = (x, { merk, des: dd = 0, d = .2 } = {}) => { const D = Math.max(dd, desim(x)), topp = Math.max(0, Math.floor(Math.log10(Math.max(1, x)) + 1e-9)), l = Array.from({ length: topp + 1 + D }, (_, i) => topp - i), w = 86; let ut = "";
   l.forEach((k, i) => { const f = ["bla", "gronn", "lilla", "rod", "oransje", "turkis"][k > 0 ? 5 - k + 1 : -k] || "bla"; ut += `<rect x="${6 + i * w}" y="6" width="${w - 4}" height="28" rx="6" fill="${fv(f)}"/>` + F.tx(6 + i * w + w / 2 - 2, 25, PNAVN[k][1], { s: 13, f: "#fff" }) + `<rect x="${6 + i * w}" y="38" width="${w - 4}" height="52" rx="6" fill="${k === merk ? FARGE.gul : KORT}" stroke="${k === merk ? INK : fv(f)}" stroke-width="2.4"/>` + A.inn(F.tx(6 + i * w + w / 2 - 2, 76, sifferPaa(x, k), { s: 34, f: k === merk ? INK : "ink" }), d + i * .3); });

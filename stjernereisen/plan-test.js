@@ -9,6 +9,7 @@ const arg = process.argv.slice(2), bare = arg.find(a => !a.startsWith("--")), PR
 for (const f of fs.readdirSync(path.join(__dirname, "fag")).filter(f => f.endsWith(".js"))) try { last("fag/" + f); } catch (e) { meld(f, "kan ikke lastes: " + e.message); }
 for (const f of fs.readdirSync(path.join(__dirname, "plan")).filter(f => f.endsWith(".js") && !["maal.js", "indeks.js"].includes(f))) try { last("plan/" + f); } catch (e) { meld(f, "kan ikke lastes: " + e.message); }
 const eier = {}; for (const [k, p] of Object.entries(PLAN)) p.kap.forEach(x => Object.keys(x.ferd).forEach(id => { if (eier[id]) meld(k, `${id} står også i ${eier[id]}`); eier[id] = k; }));
+if (bare && !PLAN[bare]) meld(bare, `finnes ikke: mangler plan/${bare}.js`);
 brukPlanene();
 // Et mål kan øves i flere fag og på flere trinn: «etter 4. trinn» dekkes av 3. og 4. trinn, og norsk av både lesing og skriving
 const mal = {}; for (const p of Object.values(PLAN)) p.kap.forEach(x => Object.entries(x.ferd).forEach(([id, m]) => m.split(/\s+/).filter(Boolean).forEach(q => (mal[q] = mal[q] || []).push(id))));

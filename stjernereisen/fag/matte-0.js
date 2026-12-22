@@ -400,7 +400,6 @@ ferdighet({
   sekunder: 14,
   rask: r => { const a = r.hel(0, 5), s = 5 - a; return { q: r.sjanse(.5) ? `${a} + ? = 5` : `? + ${a} = 5`, svar: String(s), feil: r.valgTall(s, 4, [a, s + 1], { min: 0 }).filter(x => x !== String(s)) }; }
 });
-
 /* ================= Flere små skritt i førskolen ================= */
 const JA = { f: F.svg(90, 66, emo("👍", 45, 33, 48), { alt: "", maks: 100 }), t: "Ja" }, NEI = { f: F.svg(90, 66, emo("👎", 45, 33, 48), { alt: "", maks: 100 }), t: "Nei" };
 // Tar bort meldinger som treffer det riktige svaret
@@ -526,7 +525,6 @@ ferdighet({
     const a = r.hel(2, 5), b = r.hel(1, 5), s = a + b, h = r.av(HUD); return { type: "tall", svar: s, sp: r.sjanse(.5) ? "Hvor mange fingre er oppe **til sammen**?" : "To hender! Hvor mange fingre viser de **i alt**?", fig: F.svg(230, 110, haandInni(a, 4, h, true) + haandInni(b, 122, h), { alt: "To hender", maks: 320 }), hint: "Tell den første hånda, og tell videre på den andre.", hvis: rydd0({ [a]: "Det er bare den første hånda.", [b]: "Det er bare den andre hånda." }, s), losning: { t: `Den første viser ${a}. Vi teller videre: ${telle(a + 1, s)}. Det er **${s}** til sammen.`, f: stav(a, b, 0, { tekst: true, s: 32 }) } };
   }
 });
-
 /* ---------- Plassering ---------- */
 // Dyr med bestemt form, til spørsmål om hvem som er hvor
 const HVEM = [["🐱", "katten"], ["🐶", "hunden"], ["🐸", "frosken"], ["🐰", "kaninen"], ["🐻", "bjørnen"], ["🐷", "grisen"], ["🐵", "apen"], ["🦊", "reven"], ["🐭", "musa"], ["🐼", "pandaen"], ["🐯", "tigeren"], ["🐮", "kua"]].map(([e, b]) => ({ e, b }));
@@ -632,7 +630,6 @@ ferdighet({
     const mangler = ["sirkel", "trekant", "kvadrat", "stjerne"].filter(z => !fins.includes(z) && !(z === "kvadrat" && fins.includes("rektangel"))), M = r.av(mangler), brukes = r.trekk(fins, Math.min(3, fins.length)); return { type: "valg", sp: `Hvilken form er **ikke** med i ${navn}?`, fig: bildeAv(b), svar: fk(M, { f: "gul" }), feil: brukes.map(z => fk(z, { f: "gul" })).concat(brukes.length < 2 ? [fk(brukes[0], { f: "bla" })] : []), hint: "Let etter én form om gangen.", losning: { t: `${stor(navn)} har ingen slik form. Den er laget av ${ogListe(fins.map(z => ({ sirkel: "sirkler", trekant: "trekanter", kvadrat: "kvadrater", rektangel: "rektangler" }[z])))}.`, f: bildeAv(b, { d: .2 }) } };
   }
 });
-
 /* ---------- Puslespill ---------- */
 // En brikke er en liste med ruter [x, y]. Brikkene skal ikke snus når de legges på plass
 const BRIKKER = [[[0, 0]], [[0, 0], [1, 0]], [[0, 0], [0, 1]], [[0, 0], [1, 0], [2, 0]], [[0, 0], [0, 1], [0, 2]], [[0, 0], [1, 0], [0, 1]], [[0, 0], [1, 0], [1, 1]], [[0, 0], [0, 1], [1, 1]], [[1, 0], [0, 1], [1, 1]], [[0, 0], [1, 0], [0, 1], [1, 1]], [[0, 0], [0, 1], [0, 2], [1, 2]], [[0, 0], [1, 0], [2, 0], [1, 1]], [[1, 0], [0, 1], [1, 1], [2, 1]], [[0, 0], [1, 0], [1, 1], [2, 1]]];
@@ -719,7 +716,6 @@ ferdighet({
     const st = r.hel(1, 3), K = r.hel(2, 6), slutt = st + K; return { type: "tall", svar: K, sp: `Se nøye! Hvor mange klosser **lang** er pinnen?`, fig: F.svg(310, 92, `<g transform="translate(${st * 30} 0)">${MAAL.tog[1](K * 30, f)}</g>` + rekke(0, Math.min(9, slutt + 1) - 1).map(i => rute(10 + i * 30, 46, 30, 28, "bla", { rx: 4, w: 2.5 })).join(""), { alt: "En pinne som ikke begynner ved første kloss", maks: 440 }), hint: "Tell bare klossene som er rett under pinnen.", hvis: rydd0({ [slutt]: "Du begynte å telle for tidlig. Pinnen begynner lenger ut.", [Math.min(9, slutt + 1)]: "Det er alle klossene. Tell bare dem under pinnen." }, K), losning: { t: `Pinnen dekker **${K}** klosser. Klossene ved siden av teller ikke.`, f: F.svg(310, 92, `<g transform="translate(${st * 30} 0)">${MAAL.tog[1](K * 30, f)}</g>` + rekke(0, Math.min(9, slutt + 1) - 1).map(i => { const inne = i >= st && i < slutt; return rute(10 + i * 30, 46, 30, 28, inne ? "gronn" : "graa", { rx: 4, w: 2.5 }) + (inne ? A.inn(tx(25 + i * 30, 67, i - st + 1, { s: 19, f: "#fff" }), .3 + (i - st) * .35) : ""); }).join(""), { alt: "Klossene under pinnen er telt", maks: 440 }) } };
   }
 });
-
 /* ---------- Tungt og lett ---------- */
 // Skålvekt med bilder. hell: -1 venstre er tyngst, 1 høyre er tyngst
 const vekt = (v, h, hell, { alt = "En skålvekt", maks = 330, anim = true, kloss } = {}) => { const s = medAlt(F.vekt([], [], { helling: hell }), alt), a = hell * 7 * Math.PI / 180, plass = (l, x) => l.map((e, i) => { const X0 = x + (i % 3 - (Math.min(l.length, 3) - 1) / 2) * (l.length > 1 ? 30 : 0), Y0 = 62 - Math.floor(i / 3) * 30, dx = X0 - 210, dy = Y0 - 120, X = 210 + dx * Math.cos(a) - dy * Math.sin(a), Y = 120 + dx * Math.sin(a) + dy * Math.cos(a), g = e.startsWith("#") ? rute(X - 13, Y + 8, 26, 26, e.slice(1), { rx: 4, w: 2.5 }) : emo(e, X, Y + (l.length > 1 ? 14 : 4), l.length > 1 ? 30 : 52); return anim ? A.inn(g, .5 + i * .1) : g; }).join(""); return s.replace("</svg>", plass(v, 105) + plass(h, 315) + "</svg>").replace(/max-width:[\d.]+px/, `max-width:${maks}px`); };

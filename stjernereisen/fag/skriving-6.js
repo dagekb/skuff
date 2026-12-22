@@ -207,8 +207,8 @@ function klass(r, n, bank, navn, { sp, hint, finn = k => `Hvilken er **${navn[k]
 // Bank med rader [setning med [riktig|feil], hvorfor]. n >= 4: rett en setning med feil i stedet for å velge.
 const hel = s => s.replace(/\[([^|\]]+)[^\]]*\]/g, "$1"), gal = s => s.replace(/\[[^|\]]+\|([^|\]]+)[^\]]*\]/g, "$1");
 function fyll1(r, n, x, { sp = "Velg riktig ord.", hint, rett = "Rett feilen i setningen.", fra = 4, f } = {}) {
-  const losning = { t: x[1], f: setn([hel(x[0])], { s: 18 }) };
-  return n >= fra && r.sjanse(.6) ? { type: "tekst", sp: rett, start: gal(x[0]), svar: hel(x[0]), noye: true, hint, losning } : { type: "fyll", sp, tekst: x[0], hint, losning };
+  const losning = { t: x[1], f: visHel(x[0]) };
+  return n >= fra && r.sjanse(n > fra ? 1 : .75) ? { type: "tekst", sp: rett, start: gal(x[0]), svar: hel(x[0]), noye: true, hint, losning } : { type: "fyll", sp, tekst: x[0], hint, losning };
 }
 // Flere setninger på en gang: hvilke er riktige?
 const flere = (r, bank, sp, hint, a = 2, b = 2) => { const l = r.trekk(bank, a + b); return { type: "flervalg", sp, riktige: l.slice(0, a).map(x => hel(x[0])), feil: l.slice(a).map(x => gal(x[0])), hint, losning: l.slice(a).map(x => ({ t: `${hel(x[0])}\n${x[1]}` })) }; };
@@ -230,6 +230,23 @@ const kommaOppg = (r, n, x, los, hint, tell) => {
   if (n === "valg") return V("Hvilken setning har riktig komma?", x, kommaFeil(r, x), los, { hint });
   const k = (x.match(/,/g) || []).length; return { type: "tekst", sp: tell ? `Det mangler **${["", "ett", "to", "tre"][k]}** komma i setningen. Sett ${k > 1 ? "dem" : "det"} inn.` : "Sett inn komma der det mangler.", start: utenKomma(x), svar: x, noye: true, tegn: [","], hint, losning: los };
 };
+
+/* ---------- Flere oppgavemaskiner ---------- */
+const rettOrd = s => /\[([^|\]]+)/.exec(s)[1], galOrd = s => /\[[^|\]]+\|([^|\]]+)/.exec(s)[1];
+const visHel = s => setn(hel(s) === s ? [s] : s.split(/(\[[^\]]+\])/).filter(x => x.trim()).map(x => x[0] === "[" ? [rettOrd(x), "gronn"] : x.trim()), { s: 18, p: .3 });
+// To eller tre setninger etter hverandre: finn ordene som er skrevet feil. Noen av setningene er riktige.
+const finnFeil = (r, bank, a, b, { sp = "Trykk på alle ordene som er skrevet feil.", hint } = {}) => { const l = r.trekk(bank.filter(x => !/ /.test(galOrd(x[0])) && !/ /.test(rettOrd(x[0]))), a + b), f = l.slice(0, a); return { type: "merk", sp, tekst: r.bland(l.map((x, i) => i < a ? x[0].replace(/\[[^|\]]+\|([^|\]]+)[^\]]*\]/, "[$1]") : hel(x[0]))).join(" "), hint, losning: f.map(x => ({ t: `Det skal stå **${rettOrd(x[0])}**, ikke «${galOrd(x[0])}». ${x[1]}` })) }; };
+/* ---------- Skriv selv i fem grader ----------  1: bare åpningen eller slutten, 2: skriv videre, 3: hele teksten, 4: rett og bearbeid, 5: hele teksten med krav */
+const antOrd = s => (s.match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length, TEGNP = "Stor bokstav, punktum og komma er på plass";
+function friG(r, n, bank, { hel = "teksten", krav, sjekk1 = "Leseren skjønner hva teksten handler om" }) {
+  const l = n === 5 && krav ? bank.filter(krav.kan) : bank, x = r.av(l), a = x.eks.split("\n\n"), lang = s => antOrd(s) >= 9, foran = lang(a[0]) ? 1 : 2, bak = lang(a[a.length - 1]) ? 1 : 2, oppdrag = x.sp.replace(/ Skriv en argumenterende tekst\.$/, "");
+  if (n === 1 && r.sjanse(.5)) { const e = a.slice(0, foran).join("\n\n"); return { type: "fri", sp: `Tenk deg denne oppgaven: *${oppdrag.replace(/\*/g, "")}*\nSkriv bare **åpningen**, én til tre setninger.`, sjekk: [sjekk1, "Den første setningen gir lyst til å lese mer", TEGNP], eksempel: e, min: 8 }; }
+  if (n === 1) { const e = a.slice(-bak).join("\n\n"); return { type: "fri", sp: `Denne teksten mangler slutten:\n*${a.slice(0, -bak).join("\n").replace(/\*/g, "")}*\nSkriv **avslutningen**, én til tre setninger.`, sjekk: ["Slutten passer til resten av teksten", "Leseren merker at teksten er ferdig", TEGNP], eksempel: e, min: 8 }; }
+  if (n === 2) { const s = a.slice(0, foran).join("\n\n"); return { type: "fri", sp: `${x.sp}\nBegynnelsen er ferdig. **Skriv videre** med minst to avsnitt til.`, sjekk: x.sjekk, eksempel: x.eks, start: s + "\n\n", min: antOrd(s) + 20 }; }
+  if (n === 3) return { type: "fri", sp: x.sp, sjekk: x.sjekk, eksempel: x.eks, min: x.min };
+  if (n === 4) return { type: "fri", sp: `Her er et **utkast** til denne oppgaven: *${oppdrag.replace(/\*/g, "")}*\nUtkastet mangler avsnitt, komma, punktum og stor bokstav. **Rett det**, og gjør minst én setning bedre.`, sjekk: ["Hver setning har stor bokstav og punktum", "Teksten er delt i avsnitt", "Komma er på plass", `Minst én setning i ${hel} er blitt bedre enn før`], eksempel: x.eks, start: a.join(" ").replace(/[.,]/g, "").replace(/([a-zæøå!?»]) ([A-ZÆØÅ])(?=[a-zæøå]* )/g, (_, p, b) => `${p} ${b.toLowerCase()}`).replace(/^./, b => b.toLowerCase()), min: Math.floor(antOrd(x.eks) * .85) };
+  const k = krav.lag(x); return { type: "fri", sp: `${x.sp}\n**Ekstra krav:** ${k.sp}`, sjekk: [...x.sjekk.slice(0, 4), k.sjekk], eksempel: x.eks, min: Math.floor(antOrd(x.eks) * .85) };
+}
 
 /* ==================== 6. trinn ==================== */
 // Adverbialer etter hva de svarer på
@@ -538,5 +555,125 @@ ferdighet({
     const y = r.av(NN1B); return { type: "bygg", sp: `Skriv på nynorsk: **${y.b}**`, svar: y.n, ekstra: y.f, skille: " ", hint: "Noen av brikkene er på bokmål. Ikke bruk dem.", losning: { t: "Slik blir setningen på nynorsk:", f: linjer([[y.b], [[y.n.join(" "), "gronn"]]]) } };
   },
   rask: r => { const x = r.av(NN1.filter(y => y.n[0].length < 14)); return { q: x.b, svar: x.n[0], feil: [x.b, ...andre(r, NN1.filter(y => /^å/.test(y.b) === /^å/.test(x.b)).map(y => y.n[0]), x.n[0], 2)] }; }
+});
+
+/* ---------- Sin, hans, hennes, deres ----------  setning med [riktig|feil] | hvorfor */
+const SINR = { s: "**Sin/si/sitt/sine** peker tilbake på **subjektet i samme setning**. Eieren er den som gjør noe.", h: "Eieren er **en annen** enn subjektet. Da bruker vi *hans, hennes* eller *deres*.", i: "Ordet står **i selve subjektet**. Der kan vi aldri bruke *sin*." };
+const SINB = R(`
+Emma vasket sykkelen [sin|hennes]. Den var hennes egen.|s\nAmir lånte sykkelen til Jo. Så kjørte Amir på sykkelen [hans|sin].|h\nJonas og broren [hans|sin] fisker i elva.|i\nPiloten sjekket flyet [sitt|hans] før start.|s\nLaget feiret seieren [sin|deres] i garderoben.|s\nMina besøkte Ida og klappet hunden [hennes|sin]. Det var Idas hund.|h\nKokken og lærlingen [hans|sin] lager suppe.|i\nTrommeslageren mistet stikkene [sine|hans] på scenen.|s
+Astronauten ringte familien [sin|hennes] fra romstasjonen.|s\nPer ropte på Ali. Per hadde funnet lua [hans|sin].|h\nHun og søstera [hennes|si] bygger en robot.|i\nKeeperen tok av seg hanskene [sine|hans].|s\nDe pakket ut av teltet [sitt|deres] og gikk videre.|s\nVi møtte tvillingene og hunden [deres|sin].|h\nFotografen og kameraet [hennes|sitt] havnet i vannet.|i\nBøndene slapp ut sauene [sine|deres] i mai.|s
+Oskar vant løpet, og treneren [hans|sin] jublet.|i\nLæreren ga Sara boka [hennes|si]. Sara hadde glemt den.|h\nSkiløperen smurte skiene [sine|hans] selv.|s\nHunden gjemte beinet [sitt|dets] bak skjulet.|s\nTuva hjalp naboen med å male huset [hans|sitt]. Naboen var glad for hjelpen.|h\nForfatteren skriver om barndommen [sin|hennes].|s\nIben og bestemor [hennes|si] spiller sjakk.|i\nPolitiet fant tyven og bilen [hans|sin].|h
+Bandet fikk instrumentene [sine|deres] tilbake etter turen.|s\nKongen og dronninga [hans|si] vinket.|i`.replace("De pakket ut av teltet [sitt|deres] og gikk videre.", "De pakket sammen teltet [sitt|deres] og gikk videre.")).map(x => [x[0], SINR[x[1]], "shi".indexOf(x[1])]);
+const SINT = ["Eieren er subjektet: *sin*", "Eieren er en annen: *hans/hennes/deres*"];
+const SINK = R(`sykkel|sin|en\nhus|sitt|et\nsko|sine|flere\nhund|sin|en\nkart|sitt|et\nski|sine|flere\ngitar|sin|en\ntelt|sitt|et\nvenner|sine|flere\nlag|sitt|et\nrekord|sin|en\nbriller|sine|flere\nrom|sitt|et\nplan|sin|en\nstemme|sin|en\nbøker|sine|flere`);
+const SINNAVN = ["Hun leter etter", "Han viste oss", "Laget var stolt av", "De snakket om", "Naboen ryddet"];
+ferdighet({
+  id: "s6-pronomen", fag: "skriving", trinn: 6, kap: "Grammatikk", navn: "Sin, hans eller hennes", ikon: "sin", om: "Hvem eier hva? Ett lite ord avgjør.",
+  forklar: () => [
+    { t: "Hvem sin sykkel er det? *Amir lånte **sin** sykkel* og *Amir lånte **hans** sykkel* betyr to helt ulike ting.", f: bokser([["Amir lånte sykkelen sin.", "Sykkelen er Amirs egen.", "gronn"], ["Amir lånte sykkelen hans.", "Sykkelen tilhører en annen, for eksempel Jo.", "oransje"]]) },
+    { t: "**Sin** peker tilbake på **subjektet** i samme setning, den som gjør noe.", f: setn([["Piloten", "bla", "subjekt"], "sjekket flyet", ["sitt", "gronn", "pilotens"], "."]) },
+    { t: "Ordet retter seg etter **tingen**, ikke etter eieren: *sykkelen sin, huset sitt, skoene sine*.", f: F.tabell([["en", "et", "flere"], ["sykkelen {gronn:sin}", "huset {gronn:sitt}", "skoene {gronn:sine}"]]) },
+    { t: "**Vanlig feil:** *Jonas og broren sin fisker.* Her er broren selv en del av subjektet. Da må det være *broren **hans***.", f: setn([["Jonas og broren", "bla", "subjekt"], X("sin", "hans"), "fisker i elva."]) },
+    { t: "**Test:** Kan du sette inn ordet *egen*? *Piloten sjekket sitt **eget** fly.* Går det, er det riktig med *sin, sitt* eller *sine*.", f: setn(["Emma vasket", ["sin egen", "gronn"], "sykkel."]) }
+  ],
+  oppgave(n, r) {
+    const t = r.tall(), hint = "Hvem eier tingen? Er det den som gjør noe i setningen?";
+    if (n === 1 && t < .45) { const x = r.av(SINK), p = r.av(SINNAVN); return V(`Hvilket ord passer?\n${p} ___ egne${x[2] === "en" ? " **" : " **"}${x[0]}**`.replace(" egne", ""), x[1], ulikt(["sin", "sitt", "sine"], x[1]), `Det er ${x[2] === "flere" ? "flere ting" : `**${x[2]}** ${x[0]}`}. Da heter det *${x[1]}*.`, { hint: "Er det *en*, *et* eller flere?" }); }
+    if (n <= 2 && t < (n === 1 ? .7 : .4)) { const l = jevnt(r, SINB, 2, [0, 1], 3), kort = x => hel(x[0]); return { type: "sorter", sp: "Hvem er eieren?", kurver: SINT, ting: l.map(x => [kort(x), x[2]]), hint, losning: l.map(x => ({ t: `*${kort(x)}*\n${x[1]}` })).slice(0, 4) }; }
+    if (n <= 2) return fyll1(r, n, r.av(SINB.filter(x => n > 1 || x[2] !== 2)), { hint });
+    if (n === 3 && t < .3) { const x = r.av(SINB.filter(y => y[2] === 2)); return V(`Hvorfor er det riktig å skrive **${rettOrd(x[0])}** her?\n*${hel(x[0])}*`, "Ordet er en del av subjektet", ["Eieren er subjektet i setningen", "Det handler om mer enn én ting"], { t: x[1], f: visHel(x[0]) }, { hint: "Finn verbalet, og spør hvem som gjør det." }); }
+    if (n === 4 && t < .3 || n === 5 && t < .35) return finnFeil(r, SINB.filter(x => !/deres\|/.test(x[0])), 2, 1, { sp: "Trykk på de to eierordene som er **feil**.", hint: "Let etter *sin, hans, hennes* og de andre eierordene." });
+    if (n >= 4 && t < .55) return flere(r, SINB, "Hvilke setninger er riktige?", "Se på hvem som eier, og på om ordet står i subjektet.");
+    return fyll1(r, n, r.av(SINB.filter(x => n < 5 || x[2])), { hint, rett: "Eierordet er feil. Rett det." });
+  },
+  rask: r => { const x = r.av(SINB); return { q: x[0].replace(/\[[^\]]+\]/, "___"), svar: rettOrd(x[0]), feil: [galOrd(x[0])] }; }
+});
+
+/* ---------- Varier setningsstarten ----------  ledd med | : subjekt | verbal | resten uten adverbial | adverbial */
+const VSTART = R(`
+vi|slo opp|teltet|etter en lang dag\nhun|fant|et fossil|bak steinen\nMina|spiller|trommer|hver torsdag\nroboten|stoppet||plutselig\nlaget|vant|finalen|i ekstraomgangene\nforskerne|oppdaget|en ny art|i 2019\nelva|fryser||om vinteren\nbandet|øver||i den gamle garasjen\nJonas|lager|taco|på fredager\nkatta|lå||under trappa
+dykkerne|så|et vrak|på tretti meters dyp\nhan|glemte|passordet|til slutt\nraketten|forsvant||etter to minutter\nde|bygde|en flåte|ved vannet\nIda|skrev|sangen|på én kveld\npublikum|jublet||etter siste låt\nbestefar|reparerer|sykler|i kjelleren\ntoget|sto||i tunnelen`).map(([s, v, o, a]) => ({ s, v, o, a }));
+const vsA = x => `${stor(x.s)} ${x.v}${x.o ? " " + x.o : ""} ${x.a}.`, vsDel = x => x.v.split(" "), vsB = x => `${stor(x.a)} ${vsDel(x)[0]} ${x.s}${vsDel(x)[1] ? " " + vsDel(x)[1] : ""}${x.o ? " " + x.o : ""}.`, vsF = x => `${stor(x.a)} ${x.s} ${x.v}${x.o ? " " + x.o : ""}.`;
+const visV2 = x => linjer([[[stor(x.s), "bla", "1"], [x.v, "rod", "2"], x.o, [x.a, "oransje"], "."].filter(Boolean), [[stor(x.a), "oransje", "1"], [vsDel(x)[0], "rod", "2"], [x.s, "bla"], [vsDel(x)[1], x.o].filter(Boolean).join(" "), "."].filter(Boolean)]);
+const VARIER = R(`
+Vi pakket sekkene. Vi tok bussen. Vi gikk til toppen.|Vi pakket sekkene. Så tok vi bussen. Etter to timer sto vi på toppen.\nJeg våknet. Jeg hørte en lyd. Jeg gikk til vinduet.|Jeg våknet. Utenfor hørte jeg en lyd. Forsiktig gikk jeg til vinduet.\nHun løp. Hun snublet. Hun kom seg opp igjen.|Hun løp. Ved siste sving snublet hun. Heldigvis kom hun seg opp igjen.\nHunden snuste. Hunden gravde. Hunden fant beinet.|Hunden snuste. Bak skjulet gravde den. Til slutt fant den beinet.\nDe lette lenge. De ga opp. De så et lys.|De lette lenge. Ved midnatt ga de opp. Da så de et lys.\nVi bygde en båt. Vi satte den på vannet. Vi sank.|Vi bygde en båt. På lørdag satte vi den på vannet. To minutter senere sank vi.\nHan trente. Han tapte. Han trente mer.|Han trente. Likevel tapte han. Neste dag trente han enda mer.\nJeg kjøpte frø. Jeg sådde dem. Jeg ventet.|Jeg kjøpte frø. I mai sådde jeg dem. Så ventet jeg.`);
+ferdighet({
+  id: "s6-setningsstart", fag: "skriving", trinn: 6, kap: "Tekst", navn: "Varier setningsstarten", ikon: "↔️", om: "Slipp å begynne hver setning med jeg, vi eller så.",
+  forklar: () => [
+    { t: "*Vi pakket. Vi tok bussen. Vi gikk.* Teksten humper av gårde fordi alle setningene **begynner likt**.", f: bokser([["Likt hver gang", VARIER[0][0], "rod"], ["Variert", VARIER[0][1], "gronn"]]) },
+    { t: "Du kan flytte et annet ledd fram. Ta for eksempel **når** eller **hvor** først: *Etter en lang dag …*", f: visV2(VSTART[0]) },
+    { t: "Men **verbet må stå på plass nummer to**! Når noe annet kommer først, flytter subjektet seg til etter verbet.", f: F.tabell([["1", "2", "3"], ["Hun", "{rod:fant}", "et fossil"], ["Bak steinen", "{rod:fant}", "hun"]]) },
+    { t: "**Vanlig feil:** *Bak steinen hun fant et fossil.* Da har verbet havnet på plass tre.", f: setn(["Bak steinen", X("hun fant", "fant hun"), "et fossil."]) },
+    { t: "Ikke flytt på *alle* setningene. Poenget er å **veksle**. Les høyt, så hører du rytmen.", f: boble("🥁", "Kort. Litt lengre setning. Kort.") }
+  ],
+  oppgave(n, r) {
+    const x = r.av(VSTART), t = r.tall(), los = { t: "Verbet står på plass nummer to, uansett hva som kommer først.", f: visV2(x) }, hint = "Hvilket ord må komme rett etter det første leddet?";
+    if (n === 1 && t < .5 || n === 2 && t < .25) return V(`Setningen skal begynne med **${stor(x.a)}**. Hva blir riktig?`, vsB(x), [vsF(x), `${stor(x.a)}${x.o ? " " + x.o : ""} ${x.s} ${x.v}.`], los, { hint });
+    if (n === 1 || n === 2 && t < .45) { const s = t < .75 || n === 2; return s ? { type: "merk", sp: "Trykk på **verbet** (plass nummer to).", biter: n === 1 ? [stor(x.s), vsDel(x)[0], ...[vsDel(x)[1], x.o].filter(Boolean), x.a + "."] : [stor(x.a), vsDel(x)[0], x.s + (vsDel(x)[1] || x.o ? "" : "."), ...(vsDel(x)[1] || x.o ? [[vsDel(x)[1], x.o].filter(Boolean).join(" ") + "."] : [])], svar: [1], hint: "Hvilket ord sier hva som skjer?", losning: los } : V("Hvilken tekst har **variert** setningsstart?", ...(y => [y[1], [y[0], r.av(VARIER.filter(z => z !== y))[0]]])(r.av(VARIER)), "Setningene begynner på ulike måter. Det gir bedre rytme.", { hint: "Se på det første ordet i hver setning." }); }
+    if (n <= 4 && t < (n === 2 ? 1 : n === 3 ? .5 : .2)) return { type: "bygg", sp: `Bygg setningen. Begynn med **${stor(x.a)}**.`, svar: [stor(x.a), vsDel(x)[0], x.s, ...[vsDel(x)[1], x.o].filter(Boolean)], slutt: ".", hint, losning: los };
+    if (n === 3 && t < .7 || n === 4 && t < .35) { const l = r.trekk(VSTART, 4); return { type: "flervalg", sp: "Hvilke setninger er riktig bygd?", riktige: [vsB(l[0]), vsA(l[1])], feil: [vsF(l[2]), vsF(l[3])], hint: "Verbet må stå på plass nummer to.", losning: [l[2], l[3]].map(y => ({ t: `*${vsF(y)}* er feil.`, f: visV2(y) })) }; }
+    if (n >= 4 && t < (n === 4 ? .55 : .3)) { const y = r.av(VARIER), a = y[1].split(". ").map(z => z.replace(/\.$/, "") + "."); return { type: "merk", sp: "Trykk på setningene som begynner med **noe annet enn subjektet**.", biter: [...a, ...r.av(VARIER.filter(z => z !== y))[0].split(". ").slice(0, 2).map(z => z.replace(/\.$/, "") + ".")], svar: [1, 2], hint: "Hvilket ord kommer rett før verbet?", losning: `I disse setningene står subjektet **etter** verbet: *${a[1]}* og *${a[2]}*` }; }
+    if (n === 5 && t < .55) { const y = r.av(VSTART.filter(z => z !== x)); return { type: "tekst", sp: `Setningen er bygd feil. Skriv den riktig.`, start: vsF(y), svar: vsB(y), noye: true, hint, losning: { t: "Verbet må stå på plass nummer to.", f: visV2(y) } }; }
+    return { type: "tekst", sp: `Skriv setningen på nytt, og begynn med **${stor(x.a)}**.\n*${vsA(x)}*`, svar: vsB(x), noye: n === 5, hint: "Verbet på plass to, og så subjektet.", losning: los };
+  }
+});
+
+/* ---------- Dialog ----------  tegnsetting i replikker: riktig | feil 1 | feil 2 | hvorfor */
+const REPL = R(`
+«Kom inn», sa hun.|«Kom inn», Sa hun.|«Kom inn,» sa hun.|Kommaet står **etter** det siste anførselstegnet, og *sa* får liten bokstav.\n«Hvor er kartet?» spurte Ali.|«Hvor er kartet?», spurte Ali.|«Hvor er kartet» spurte Ali?|Etter spørsmålstegn trengs det **ikke** komma, og *spurte* får liten bokstav.\n«Pass deg!» ropte Mina.|«Pass deg!», ropte Mina.|«Pass deg»! ropte Mina.|Utropstegnet hører til replikken og står **inni** anførselstegnene. Da trengs det ikke komma.\nHan sa: «Vi snur nå.»|Han sa: «vi snur nå.»|Han sa, Vi snur nå.|Etter kolon begynner replikken med **stor bokstav**.\n– Jeg er klar, sa piloten.|– Jeg er klar. Sa piloten.|Jeg er klar – sa piloten.|Med tankestrek trengs ingen anførselstegn. Det er komma før *sa*.\n– Er du sikker? hvisket Ida.|– Er du sikker?, hvisket Ida.|– Er du sikker hvisket Ida?|Spørsmålstegnet hører til replikken. Etter det kommer det ikke komma.
+«Jeg tror», sa hun, «at vi har gått feil.»|«Jeg tror», sa hun, «At vi har gått feil.»|«Jeg tror, sa hun, at vi har gått feil.»|Når replikken deles midt i en setning, fortsetter den med **liten bokstav**.\n«Stopp!» sa vakta. «Hvem der?»|«Stopp!» sa vakta, «hvem der?»|«Stopp!» Sa vakta. «hvem der?»|Etter *sa vakta* er setningen ferdig. Den nye replikken er en ny setning og får stor bokstav.\n«Det snør», sa Jo.|«Det snør.», sa Jo.|«Det snør.» Sa Jo.|Punktumet blir borte når det kommer *sa Jo* etter. I stedet setter vi komma.\nBestemor lo og sa: «Prøv igjen.»|Bestemor lo og sa: «prøv igjen.»|Bestemor lo og sa «Prøv igjen.|Etter kolon begynner replikken med stor bokstav, og den må ha tegn på begge sider.\n– Vi vant! jublet laget.|– Vi vant!, jublet laget.|– Vi vant, Jublet laget!|Etter utropstegn kommer det ikke komma, og *jublet* får liten bokstav.\n«Ja», svarte han kort.|«Ja» svarte han, kort.|«Ja», Svarte han kort.|Det skal være komma mellom replikken og *svarte*.`);
+// Replikker i rekkefølge, to som snakker sammen
+const SAMT = R(`
+– Hører du det?|– Hører hva?|– Noen går på taket.|– Det er bare vinden.\n– Har du nøkkelen?|– Jeg trodde du hadde den.|– Da er vi låst ute.|– Vi får prøve vinduet.\n– Hvor mange meter er det ned?|– Omtrent fem.|– Du først, da.|– Greit, men du følger etter!\n– Hva heter hunden din?|– Den heter Kaptein.|– Så rart navn!|– Den bestemmer alt hjemme.\n– Får jeg være med på laget?|– Har du spilt før?|– Bare i garasjen.|– Det holder lenge. Kom!\n– Kan du holde en hemmelighet?|– Selvfølgelig.|– Jeg har funnet et kart.|– Et kart over hva?\n– Er vi framme snart?|– Om ti minutter.|– Det sa du for ti minutter siden.|– Ja, og det stemmer fortsatt.\n– Hvorfor er du så blid?|– Jeg fikk svaret i dag.|– Og hva sto det?|– At jeg har kommet inn!`);
+const INQ = R(`«Jeg gjorde det ikke», ___ han og så i gulvet.|mumlet|brølte,jublet|Han ser i gulvet, så han snakker lavt.\n«Endelig ferie!» ___ hele klassen.|jublet|hvisket,innrømmet|Alle er glade, og det står utropstegn.\n«Hysj! Den sover», ___ Tiril.|hvisket|ropte,jublet|Hun vil at det skal være stille.\n«Er det noen der?» ___ hun ut i mørket.|ropte|innrømmet,svarte|Hun vil at noen langt unna skal høre det.\n«Det var jeg som tapte telefonen», ___ Leo til slutt.|innrømmet|spurte,jublet|Han sier noe som er vanskelig å si.\n«Hvor lenge varer det?» ___ Sara.|spurte|svarte,påsto|Det er et spørsmål.\n«Omtrent en time», ___ vakta.|svarte|spurte,jublet|Vakta gir svar på et spørsmål.\n«Aldri i livet!» ___ kapteinen så masta ristet.|brølte|hvisket,mumlet|Masta rister, så det må være høyt.`);
+ferdighet({
+  id: "s6-dialog", fag: "skriving", trinn: 6, kap: "Tekst", navn: "Dialog som lever", ikon: "🗨️", om: "Ny linje, riktig tegn, og hvordan det blir sagt.",
+  forklar: () => [
+    { t: "Dialog får teksten til å **leve**. Vi hører personene selv. Hver gang en **ny person** snakker, begynner du på **ny linje**.", f: linjer([[["– Hører du det?", "bla", "Kaja"]], [["– Hører hva?", "oransje", "Omar"]], [["– Noen går på taket.", "bla", "Kaja"]]]) },
+    { t: "Du kan bruke **anførselstegn** (« ») eller **tankestrek** (–). Begge er riktige, men velg **én** av dem i hele teksten.", f: linjer([[["«Kom inn», sa hun.", "gronn"]], [["– Kom inn, sa hun.", "gronn"]]]) },
+    { t: "Kommaet står **etter** det siste anførselstegnet: *«Kom inn», sa hun.* Etter **?** og **!** trengs ikke komma. Og *sa* får liten bokstav.", f: linjer([[["«Kom inn»", "bla"], K, "sa hun."], [["«Hvor er kartet?»", "bla"], "spurte Ali."]]) },
+    { t: "Velg verb som forteller **hvordan** det blir sagt: *hvisket, mumlet, jublet, innrømmet*. Men bruk *sa* av og til også, så det ikke blir for mye.", f: setn(["«Det var meg»,", X("sa", "innrømmet"), "Leo."]) },
+    { t: "**Vanlig feil:** å la folk si alt mulig som ikke betyr noe. *Hei. Hei. Hvordan går det? Bra.* Gå rett til det som er viktig!", f: bokser([["Tomt", "– Hei. – Hei. – Går det bra? – Ja.", "rod"], ["Viktig", "– Har du nøkkelen? – Jeg trodde du hadde den.", "gronn"]]) }
+  ],
+  oppgave(n, r) {
+    const x = r.av(REPL.filter((_, i) => n > 2 || i < 6)), t = r.tall(), hint = "Se på tegnet rett før *sa*, og på den første bokstaven etter.", los = { t: x[3], f: linjer([[[x[0], "gronn"]]]) };
+    if (n <= 2 && t < .4 || n === 3 && t < .35) return V("Hvilken linje er riktig skrevet?", x[0], [x[1], x[2]], los, { hint });
+    if (n <= 3 && t < .65) { const y = r.av(INQ); return V(`Hvilket verb passer best?\n*${y[0]}*`, y[1], y[2].split(","), y[3], { hint: "Hvordan tror du det høres ut?" }); }
+    if (n <= 3 || n === 4 && t < .3) { const y = r.av(SAMT), k = r.hel(0, 1); return n === 1 || k ? { type: "rekke", sp: "Sett replikkene i riktig rekkefølge.", svar: n === 1 ? y.slice(0, 3) : y, hint: "Hvilken replikk svarer på en annen?", losning: { t: "De to snakker annenhver gang:", f: linjer(y.map((z, i) => [[z, i % 2 ? "oransje" : "bla"]])) } } : V(`To personer snakker sammen. Hva passer best til slutt?\n${y.slice(0, 3).join("\n")}`, y[3], r.trekk(SAMT.filter(z => z !== y), 2).map(z => z[3]), { t: "Svaret henger sammen med replikken foran.", f: linjer(y.map((z, i) => [[z, i % 2 ? "oransje" : "bla"]])) }, { hint: "Hva handler samtalen om?" }); }
+    if (n === 4 && t < .55 || n === 5 && t < .2) { const l = r.trekk(REPL, 4); return { type: "flervalg", sp: "Hvilke linjer har riktige tegn?", riktige: [l[0][0], l[1][0]], feil: [l[2][1], l[3][r.hel(1, 2)]], hint, losning: [l[2], l[3]].map(y => ({ t: `Riktig: **${y[0]}**\n${y[3]}` })) }; }
+    if (n === 5 && t < .5) { const y = r.av(SAMT), z = r.av(SAMT.filter(q => q !== y)), k = r.hel(1, 2), l = [...y]; l.splice(k, 0, z[r.hel(0, 1) ? 3 : 2]); return { type: "merk", sp: "Én replikk hører ikke hjemme i samtalen. Hvilken?", biter: l, svar: [k], hint: "Les samtalen høyt med to stemmer.", losning: { t: "Slik henger samtalen sammen:", f: linjer(y.map((q, i) => [[q, i % 2 ? "oransje" : "bla"]])) } }; }
+    const f = r.hel(1, 2); return { type: "tekst", sp: "Rett tegnene og bokstavene i linjen.", start: x[f], svar: [x[0], x[0].replace(/–/g, "-")], noye: true, hint, losning: los };
+  }
+});
+
+/* ---------- Stor bokstav og forkortelser ----------  setning | 0 navn, 1 språk/folk, 2 tid, 3 forkortelse | hvorfor */
+const STORR = ["**Navn** på personer, steder, bøker og bedrifter får stor bokstav.", "Navn på **land og byer** får stor bokstav, men **språk, folk og adjektiv** får liten: *Norge*, men *norsk* og *en nordmann*.", "**Dager, måneder, høytider og årstider** får liten bokstav på norsk: *mandag, mai, jul, vinter*.", ""];
+const STORB = R(`
+Vi drar til [Frankrike|frankrike] i sommer.|0\nKusina mi heter [Synnøve|synnøve].|0\nElva [Glomma|glomma] er den lengste i Norge.|0\nHar du vært i [Tromsø|tromsø]?|0\nMånen til jorda har ikke noe navn, men [Titan|titan] er en måne ved Saturn.|0\nTurneringa [Vintercupen|vintercupen] starter i dag.|0
+Hun lærer [spansk|Spansk] på kveldstid.|1\nTreneren er [svensk|Svensk].|1\nJeg liker [italiensk|Italiensk] mat.|1\nTo [nordmenn|Nordmenn] nådde toppen først.|1\nVi har [engelsk|Engelsk] i andre time.|1\nBoka er oversatt til [samisk|Samisk].|1\nEn [danske|Danske] vant løpet.|1
+Kampen er på [mandag|Mandag].|2\nHun er født i [mars|Mars].|2\nVi feirer [jul|Jul] på hytta.|2\nI [august|August] begynner skolen.|2\nSnøen kom tidlig i [vinter|Vinter].|2\nVi møtes hver [tirsdag|Tirsdag].|2\nI [påsken|Påsken] gikk vi på ski.|2`).map(x => [x[0], STORR[+x[1]], +x[1]]);
+const FORK = R(`f.eks.|for eksempel|feks,f. eks\nbl.a.|blant annet|bla,bl a\nosv.|og så videre|o.s.v,og sv.\nca.|cirka|ca,c.a.\nkl.|klokka|kl,k.l.\ndvs.|det vil si|d.v.s,dvs\nnr.|nummer|nr,n.r.\nmvh.|med vennlig hilsen|m.v.h,mvh,x\nt.o.m.|til og med|tom,t. om\npga.|på grunn av|pga,p.g.a`).filter(x => x[0] !== "mvh.").map(([f, b, x]) => ({ f, b, x: x.split(",") }));
+const FORKUT = R(`km|kilometer\nkg|kilogram\ncm|centimeter\nkr|kroner\nmin|minutter\nml|milliliter`);
+const FORKS = R(`Ta med noe varmt, [f.eks.|feks] ullsokker.|*f.eks.* har punktum etter begge delene, for det er to ord: *for eksempel*.\nVi trenger tau, spader, lykter [osv.|osv]|*osv.* får ett punktum til slutt.\nToget går [kl.|kl] 15.40.|*kl.* får punktum fordi ordet er kuttet: *klokka*.\nTurneringa har [ca.|ca] 200 deltakere.|*ca.* får punktum fordi ordet er kuttet: *cirka*.\nKampen ble avlyst [pga.|pga] torden.|*pga.* får ett punktum til slutt.\nDyrene i parken er [bl.a.|bla] ulv og gaupe.|*bl.a.* har punktum etter begge delene: *blant annet*.\nSkiltet står ved hus [nr.|nr] 12.|*nr.* får punktum fordi ordet er kuttet: *nummer*.\nRingen veier 5 [g|g.] og er av sølv.|Måleenheter får **ikke** punktum: *g, kg, km, cm*.\nLøypa er 4 [km|km.] lang.|Måleenheter får **ikke** punktum: *km, kg, cm*.\nPlanken måler 80 [cm|cm.] på langsida.|Måleenheter får **ikke** punktum: *cm, km, kg*.`);
+ferdighet({
+  id: "s6-stor-bokstav", fag: "skriving", trinn: 6, kap: "Rettskriving", navn: "Stor bokstav og forkortelser", ikon: "Aa", om: "Norge, men norsk. Og f.eks., osv. og kl.",
+  forklar: () => [
+    { t: "**Navn** får stor bokstav: *Tromsø, Glomma, Synnøve*. Men det finnes noen feller, særlig for den som også skriver engelsk.", f: linjer([[["Tromsø", "bla", "by"], ["Glomma", "bla", "elv"], ["Synnøve", "bla", "person"]]]) },
+    { t: "**Land** får stor bokstav, men **språk, folk og adjektiv** får liten: *Norge – norsk – en nordmann*.", f: F.tabell([["Landet", "Språket", "Folket"], ["{rod:N}orge", "norsk", "nordmenn"], ["{rod:S}pania", "spansk", "spanjoler"]]) },
+    { t: "**Dager, måneder og høytider** får liten bokstav på norsk. På engelsk skriver man *Monday* og *May*, og det lurer mange!", f: linjer([[X("Mandag", "mandag"), X("Mai", "mai"), X("Jul", "jul")]]) },
+    { t: "**Forkortelser** er ord vi kutter for å spare plass. De får som regel punktum: *f.eks.* (for eksempel), *bl.a.* (blant annet), *osv.* (og så videre).", f: linjer([[["f", "bla", "for"], ".", ["eks", "bla", "eksempel"], "."], [["bl", "bla", "blant"], ".", ["a", "bla", "annet"], "."]]) },
+    { t: "**Måleenheter** får ikke punktum: *5 km, 2 kg, 30 cm*. Og i en fortelling er det best å skrive hele ordet.", f: linjer([[X("5 km.", "5 km"), "til toppen"]]) }
+  ],
+  oppgave(n, r) {
+    const t = r.tall(), hint = "Er det et navn, et språk eller en dag?";
+    if (n === 1 && t < .5 || n === 2 && t < .35) { const l = jevnt(r, STORB, 2, [0, 1, 2], 2), o = x => { const a = rettOrd(x[0]); return a; }; return n === 1 && t < .25 ? { type: "sorter", sp: "Stor eller liten forbokstav?", kurver: ["Stor", "Liten"], ting: l.map(x => [o(x).toUpperCase(), x[2] ? 1 : 0]).filter((x, i, a) => a.findIndex(y => y[0] === x[0]) === i), hint, losning: l.map(x => ({ t: `**${o(x)}**: ${x[1]}` })) } : fyll1(r, n, r.av(STORB), { hint }); }
+    if (n <= 3 && t < .7) { const l = r.trekk(FORK, 4), x = l[0], y = r.hel(0, 2); return y === 0 ? { type: "par", sp: "Hva betyr forkortelsene?", par: l.map(z => [z.f, z.b]), hint: "Bokstavene er tatt fra starten av ordene.", losning: l.map(z => ({ t: `**${z.f}** = ${z.b}` })) } : V(y === 1 ? `Hvordan forkorter vi **${x.b}**?` : `Hva betyr **${x.f}**?`, y === 1 ? x.f : x.b, y === 1 ? x.x : l.slice(1).map(z => z.b), `**${x.f}** betyr *${x.b}*.`, { hint: y === 1 ? "Hvor mange ord er det? Hvor skal punktumene stå?" : "Bokstavene er tatt fra starten av ordene." }); }
+    if (n <= 3) return fyll1(r, n, r.av(n === 1 ? STORB : STORB.concat(FORKS)), { hint: "Er det et navn, en dag eller en forkortelse?" });
+    if (n === 5 && t < .4) return finnFeil(r, STORB, r.hel(2, 3), 1, { sp: "Trykk på ordene som har **feil forbokstav**.", hint: "Se etter både store bokstaver som skulle vært små, og omvendt." });
+    if (n === 4 && t < .3) return flere(r, STORB, "Hvilke setninger er riktig skrevet?", hint);
+    if (n === 4 && t < .5) { const x = r.av(FORK); return { type: "tekst", sp: `Skriv forkortelsen for **${x.b}**.`, svar: x.f, noye: true, haand: false, hint: "Husk punktum!", losning: `**${x.f}** er kort for *${x.b}*.` }; }
+    return fyll1(r, 5, r.av(STORB.concat(FORKS.filter(x => !/osv/.test(x[0])))), { hint: "Se på forbokstaver og punktum.", rett: "Én forbokstav eller forkortelse er feil. Rett den." });
+  },
+  rask: r => { const x = r.av(STORB); return { q: x[0].replace(/\[[^\]]+\]/, "___"), svar: rettOrd(x[0]), feil: [galOrd(x[0])] }; }
 });
 }
