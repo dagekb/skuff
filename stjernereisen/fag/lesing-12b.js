@@ -55,7 +55,7 @@ const valgL = (r, l, { sp, hint } = {}) => { const [t, a, f, h] = r.av(l); retur
 
 /* Flere byggeklosser for blandede oppgaver */
 const velg = (n, r, l) => r.av(l[n])();
-const lesT2 = (l, n, r) => { const m = l.length, a = Math.floor((n - 1) * (m - 4) / 4), t = r.av(l.slice(a, a + 4)), k = n < 2 ? 3 : n < 4 ? 4 : 5; return { passasje: { tittel: t.t, tekst: t.x, fig: t.f }, deler: (n > 3 ? t.q.slice(-k) : t.q.slice(0, k)).map(Q) }; };
+const lesT2 = (l, n, r) => { const m = l.length, a = Math.floor((n - 1) * (m - 4) / 4), t = r.av(l.slice(a, a + 4)), k = n < 2 ? 3 : n < 4 ? 4 : 5; return { passasje: { tittel: t.t, tekst: t.x, fig: typeof t.f === "function" ? t.f() : t.f }, deler: (n > 3 ? t.q.slice(-k) : t.q.slice(0, k)).map(Q) }; };
 // Påstander: [påstand, forklaring]. S stemmer, U stemmer ikke. om = « om norrøn litteratur»
 const sann = (r, S, U, om, hint, k = 4) => { const s = r.av(S), f = r.trekk(U, k - 1); return { type: "valg", sp: `Hvilken påstand${om} stemmer?`, svar: s[0], feil: f.map(x => x[0]), hint, hvis: Object.fromEntries(f), losning: [{ t: s[1], f: ark([["Stemmer", s[0], "gronn"]]) }, { t: "Derfor er de andre feil:", f: ark(f.map(x => [x[0], x[1], "graa"]), { p: .4 }) }] }; };
 const usann = (r, S, U, om, hint, k = 4) => { const u = r.av(U), f = r.trekk(S, k - 1); return { type: "valg", sp: `Hvilken påstand${om} er **feil**?`, svar: u[0], feil: f.map(x => x[0]), hint, hvis: Object.fromEntries(f.map(x => [x[0], `Denne stemmer. ${x[1]}`])), losning: [{ t: u[1], f: ark([["Feil", u[0], "rod"]]) }, { t: "De andre stemmer:", f: ark(f.map(x => ["", x[0], "gronn"]), { p: .4 }) }] }; };

@@ -20,9 +20,9 @@ plan("engelsk", 4, {
   ],
   ikke: [
     ["Dele en lengre tekst inn i avsnitt på engelsk", 6],
-    ["Har gjort: I have seen, she has eaten", 6],
+    ["Har gjort: I have seen, she has eaten", 7],
     ["Setningsledd: subjekt, verbal og objekt på engelsk", 7],
-    ["Vurdere om en kilde på nettet er til å stole på, på engelsk", 7],
+    ["Vurdere om en nettside på engelsk er til å stole på", 6],
     ["Historien til landene der de snakker engelsk", 8],
     ["Lese hele bøker og skrive om dem på engelsk", 7]
   ],

@@ -38,8 +38,8 @@ const F = {
     return `<line x1="${rd(x1)}" y1="${rd(y1)}" x2="${rd(x2)}" y2="${rd(y2)}" stroke="${fv(f)}" stroke-width="${b}" stroke-linecap="round" ${stiplet ? `stroke-dasharray="${b * 2.4} ${b * 2.4}"` : ""}/>${p}`;
   },
   bue: (x1, y1, x2, y2, hoyde, { f = "rod", b = 3, pil = true } = {}) => {
-    const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - hoyde, r = x2 > x1 ? 1 : -1;
-    return `<path d="M${rd(x1)} ${rd(y1)}Q${rd(mx)} ${rd(my)} ${rd(x2)} ${rd(y2)}" fill="none" stroke="${fv(f)}" stroke-width="${b}" stroke-linecap="round"/>` + (pil ? `<path d="M${rd(x2)} ${rd(y2)}l${-9 * r} -4 ${5 * r} -7z" fill="${fv(f)}"/>` : "");
+    const mx = (x1 + x2) / 2, my = Math.min(y1, y2) - hoyde, v = Math.atan2(y2 - my, x2 - mx), sp = (u, l) => `${rd(x2 - l * Math.cos(v + u))} ${rd(y2 - l * Math.sin(v + u))}`;
+    return `<path d="M${rd(x1)} ${rd(y1)}Q${rd(mx)} ${rd(my)} ${rd(x2)} ${rd(y2)}" fill="none" stroke="${fv(f)}" stroke-width="${b}" stroke-linecap="round"/>` + (pil ? `<path d="M${rd(x2)} ${rd(y2)}L${sp(.42, 12)}L${sp(-.42, 12)}z" fill="${fv(f)}"/>` : "");
   },
   smil: (x, y, r = 14, f = "gul") => `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${fv(f)}" stroke="#1d1a2f" stroke-width="2.5"/><circle cx="${-r * .35}" cy="${-r * .15}" r="${r * .13}" fill="#1d1a2f"/><circle cx="${r * .35}" cy="${-r * .15}" r="${r * .13}" fill="#1d1a2f"/><path d="M${-r * .4} ${r * .3}Q0 ${r * .75} ${r * .4} ${r * .3}" fill="none" stroke="#1d1a2f" stroke-width="2.5" stroke-linecap="round"/></g>`,
 
@@ -141,11 +141,11 @@ const F = {
     return F.svg(B, H, ut, { alt: tekst ? `Brøken ${t}/${n} som figur` : `En figur delt i ${n} like store deler`, maks: B * 1.25 });
   },
   klokke: (t, m, { s = 170, tallv = true, d = .2, anim = true, siffer = false } = {}) => {
-    const c = s / 2, vt = (t % 12) * 30 + m / 2, vm = m * 6; let ut = `<circle cx="${c}" cy="${c}" r="${c - 5}" fill="var(--kort)" stroke="${FARGE.ink}" stroke-width="5"/>`;
-    for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30, r1 = c - 9, r2 = c - (i % 5 ? 13 : 18); ut += `<line x1="${rd(c + r1 * Math.sin(a))}" y1="${rd(c - r1 * Math.cos(a))}" x2="${rd(c + r2 * Math.sin(a))}" y2="${rd(c - r2 * Math.cos(a))}" stroke="${FARGE.ink}" stroke-width="${i % 5 ? 1 : 3}"/>`; }
+    const c = s / 2, k = Math.min(1, s / 170), vt = (t % 12) * 30 + m / 2, vm = m * 6; let ut = `<circle cx="${c}" cy="${c}" r="${c - 5}" fill="var(--kort)" stroke="${FARGE.ink}" stroke-width="${rd(5 * k)}"/>`;
+    for (let i = 0; i < 60; i++) { const a = i * Math.PI / 30, r1 = c - 5 - 4 * k, r2 = c - 5 - (i % 5 ? 8 : 13) * k; ut += `<line x1="${rd(c + r1 * Math.sin(a))}" y1="${rd(c - r1 * Math.cos(a))}" x2="${rd(c + r2 * Math.sin(a))}" y2="${rd(c - r2 * Math.cos(a))}" stroke="${FARGE.ink}" stroke-width="${i % 5 ? 1 : 3}"/>`; }
     const viser = (l, b, f, v) => { const g = `<line x1="${c}" y1="${c}" x2="${c}" y2="${rd(c - l)}" stroke="${fv(f)}" stroke-width="${b}" stroke-linecap="round"/>`; return anim ? A.snu(g, { fra: 0, til: v, x: c, y: c, d, v: 1.3 }) : `<g transform="rotate(${v} ${c} ${c})">${g}</g>`; };
-    ut += viser(c * .5, 8, "bla", vt) + viser(c * .74, 5, "rod", vm) + `<circle cx="${c}" cy="${c}" r="6" fill="${FARGE.ink}"/>`;
-    if (tallv) for (let i = 1; i <= 12; i++) ut += F.tx(c + (c - 31) * Math.sin(i * Math.PI / 6), c - (c - 31) * Math.cos(i * Math.PI / 6) + 6.5, i, { s: 18 }).replace("<text ", `<text paint-order="stroke" stroke="var(--kort)" stroke-width="4" stroke-linejoin="round" `);
+    ut += viser(c * .5, rd(8 * k), "bla", vt) + viser(c * .74, rd(5 * k), "rod", vm) + `<circle cx="${c}" cy="${c}" r="${rd(6 * k)}" fill="${FARGE.ink}"/>`;
+    if (tallv) for (let i = 1; i <= 12; i++) ut += F.tx(c + (c - 5 - 26 * k) * Math.sin(i * Math.PI / 6), c - (c - 5 - 26 * k) * Math.cos(i * Math.PI / 6) + 6.5 * k, i, { s: rd(18 * k) }).replace("<text ", `<text paint-order="stroke" stroke="var(--kort)" stroke-width="4" stroke-linejoin="round" `);
     if (siffer) ut += F.tx(c, s + 28, String(t).padStart(2, "0") + ":" + String(m).padStart(2, "0"), { s: 26 });
     return F.svg(s, s + (siffer ? 36 : 0), ut, { alt: siffer ? `Klokka ${t}:${m}` : "En klokke", maks: s * 1.2 });
   },

@@ -14,12 +14,14 @@ plan("matte", 5, {
     "Regne ut sjansen for noe i spill, og se om et spill er rettferdig",
     "Bruke formler i regneark, og lage budsjett og regnskap",
     "Regne ut hvor lenge noe varer, lese rutetabeller og regne med dager og tidssoner",
-    "Lage programmer med variabler, vilkår og løkker, og finne feil i dem"
+    "Lage programmer med variabler, vilkår og løkker, og finne feil i dem",
+    "Øve på mer som er nyttig å kunne: tall under null, vinkler, omkrets og areal, måleenheter og gjennomsnitt"
   ],
   ikke: [
-    ["Gange og dele brøk med brøk", 7],
+    ["Gange og dele brøk med brøk", 6],
     ["Regne med desimaltall i gange- og delestykker med flere desimaler", 6],
-    ["Regne ut prosent av alle slags tall, og prosentvis endring", 7],
+    ["Regne ut prosent av alle slags tall, og hva noe koster med rabatt", 6],
+    ["Regne ut hvor mange prosent noe har økt eller minket", 7],
     ["Regne pluss og minus med negative tall", 7],
     ["Volum og overflate av figurer", 6],
     ["Likninger med brøk og parenteser", 8]

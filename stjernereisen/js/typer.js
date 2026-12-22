@@ -72,10 +72,12 @@ function tastatur(el, taster, ved, klasse = "") {
 }
 
 /* ---------- Skriv et tall ----------  svar: tall, [teller, nevner] eller [hel, teller, nevner]; enhet, foran, tol, forkortet */
+// Tall med enhet: «130°» uten mellomrom, og kroner med ører skrives «80,50 kr»
+const medEnhet = (v, e) => e ? (/^kr/.test(e) && Math.abs(v * 10 - Math.round(v * 10)) < 1e-9 && !Number.isInteger(v) ? tall(v) + "0" : tall(v)) + (e === "°" ? "" : "\u00a0") + T(e) : tall(v);
 const verdi0 = s => Array.isArray(s) ? Math.min(...s) : s;
 TYPER.tall = {
   gyldig: o => { const f = [], s = o.svar; if (Array.isArray(s)) { if (!s.every(Number.isInteger) || s.length < 2 || s.length > 3 || s[s.length - 1] < 1) f.push("ugyldig brøk " + JSON.stringify(s)); if (o.forkortet && sfd(s[s.length - 2], s[s.length - 1]) !== 1) f.push("fasiten er ikke forkortet: " + s); if (s.length === 3 && s[1] >= s[2]) f.push("blandet tall med for stor brøk"); } else { if (typeof s !== "number" || !isFinite(s)) f.push("svar er ikke et tall: " + s); else if (o.tol === undefined && Math.abs(s * 1e4 - Math.round(s * 1e4)) > 1e-6) f.push("svaret har for mange desimaler (" + s + "), avrund eller sett tol"); } return f; },
-  fasit: o => Array.isArray(o.svar) ? MT((o.svar.length === 3 ? o.svar[0] + "\\," : "") + `\\frac{${o.svar[o.svar.length - 2]}}{${o.svar[o.svar.length - 1]}}`) + (o.enhet ? " " + T(o.enhet) : "") : (o.foran ? T(o.foran) + " " : "") + tall(o.svar) + (o.enhet ? " " + T(o.enhet) : ""),
+  fasit: o => Array.isArray(o.svar) ? MT((o.svar.length === 3 ? o.svar[0] + "\\," : "") + `\\frac{${o.svar[o.svar.length - 2]}}{${o.svar[o.svar.length - 1]}}`) + (o.enhet ? " " + T(o.enhet) : "") : (o.foran ? T(o.foran) + " " : "") + medEnhet(o.svar, o.enhet),
   bygg(el, o, api) {
     const br = Array.isArray(o.svar), n = br ? o.svar.length : 1, v = Array(n).fill(""); let a = 0;
     const rad = E("div", "tallrad"); if (o.foran) rad.append(E("span", "enhet", T(o.foran)));
@@ -220,7 +222,7 @@ TYPER.sorter = {
   bygg(el, o, api) {
     const l = stokk(o.ting), lyd = bildelyd(o, l.map(t => t[0])), hvor = l.map(() => -1), topp = E("div", "sortkort"), rad = E("div", "kurver"); el.append(topp, rad);
     const kb = o.kurver.map((k, j) => { const d = E("div", "kurv"), b = E("button", "kurvkn", T(k)), i = E("div", "kurvi"); b.onclick = () => { const n = hvor.indexOf(-1); if (n < 0) return; hvor[n] = j; tegn(); lyd.si(hvor.indexOf(-1)) || PLING.trykk(); }; d.append(b, i); rad.append(d); return i; });
-    const tegn = () => { const n = hvor.indexOf(-1); topp.innerHTML = n < 0 ? `<span class="tomt">Alt er sortert. Trykk på et kort for å flytte det.</span>` : `<div class="sortnaa${lyd.ord[n] ? " medlyd" : ""}"><div>${visBit(l[n][0])}</div></div><small>${l.filter((_, i) => hvor[i] < 0).length} igjen</small>`; const kort = topp.querySelector(".medlyd"); if (kort) { kort.setAttribute("role", "button"); kort.setAttribute("aria-label", "Hør ordet"); kort.onclick = () => lyd.si(n); } kb.forEach((d, j) => { d.innerHTML = ""; l.forEach((t, i) => { if (hvor[i] !== j) return; const b = E("button", "brikke liten", visBit(t[0])); b.onclick = () => { hvor[i] = -1; PLING.trykk(); tegn(); }; b.dataset.i = i; d.append(b); }); }); api.endret(); }; tegn();
+    const tegn = () => { const n = hvor.indexOf(-1); topp.innerHTML = n < 0 ? `<span class="tomt">Alt er sortert. Trykk på et kort for å flytte det.</span>` : `<div class="sortnaa${lyd.ord[n] ? " medlyd" : ""}${/[A-Za-zÆØÅæøå0-9]/.test(String(l[n][0]).replace(/<[^>]*>/g, "")) ? "" : " bare"}"><div>${visBit(l[n][0])}</div></div><small>${l.filter((_, i) => hvor[i] < 0).length} igjen</small>`; const kort = topp.querySelector(".medlyd"); if (kort) { kort.setAttribute("role", "button"); kort.setAttribute("aria-label", "Hør ordet"); kort.onclick = () => lyd.si(n); } kb.forEach((d, j) => { d.innerHTML = ""; l.forEach((t, i) => { if (hvor[i] !== j) return; const b = E("button", "brikke liten", visBit(t[0])); b.onclick = () => { hvor[i] = -1; PLING.trykk(); tegn(); }; b.dataset.i = i; d.append(b); }); }); api.endret(); }; tegn();
     return {
       klar: () => !hvor.includes(-1),
       sjekk() { const g = l.filter((t, i) => hvor[i] !== t[1]).length; return { ok: !g, melding: g ? `${g === 1 ? "Ett kort ligger" : g + " kort ligger"} i feil kurv.` : undefined }; },
@@ -230,16 +232,16 @@ TYPER.sorter = {
   }
 };
 
-/* ---------- Fyll inn ----------  tekst: "Jeg [har|hadde|ha] en [hund]." Første er riktig. Bare ett alternativ: man skriver selv. */
+/* ---------- Fyll inn ----------  tekst: "Jeg [har|hadde|ha] en [hund]." Første er riktig. Bare ett alternativ: man skriver selv, og godta: [["I am"], …] gir flere riktige svar per hull. */
 const fyllDeler = t => String(t).split(/(\[[^\]]+\])/).filter(x => x !== "").map(x => x[0] === "[" ? { valg: x.slice(1, -1).split("|") } : { t: x });
 TYPER.fyll = {
-  gyldig: o => { const f = [], g = fyllDeler(o.tekst || "").filter(d => d.valg); if (!g.length) f.push("ingen hull i teksten: " + o.tekst); g.forEach(d => { if (d.valg.some(x => !x.trim())) f.push("tomt valg i " + d.valg.join("|")); if (!ulike(d.valg)) f.push("like valg i " + d.valg.join("|")); }); if (g.length > 8) f.push("for mange hull"); return f; },
+  gyldig: o => { const f = [], g = fyllDeler(o.tekst || "").filter(d => d.valg); if (!g.length) f.push("ingen hull i teksten: " + o.tekst); g.forEach(d => { if (d.valg.some(x => !x.trim())) f.push("tomt valg i " + d.valg.join("|")); if (!ulike(d.valg)) f.push("like valg i " + d.valg.join("|")); }); if (g.length > 8) f.push("for mange hull"); if (o.godta && (!Array.isArray(o.godta) || o.godta.length > g.length || o.godta.some((x, i) => x && (!Array.isArray(x) || (x.length && g[i].valg.length > 1))))) f.push("godta skal være én liste per hull, og bare for hull man skriver i selv"); return f; },
   fasit: o => fyllDeler(o.tekst).map(d => d.valg ? `<b class="gr">${T(d.valg[0])}</b>` : T(d.t)).join(""),
   bygg(el, o, api) {
     const deler = fyllDeler(o.tekst), hull = deler.filter(d => d.valg), svar = hull.map(() => ""), p = E("div", "fylltekst"), bank = E("div", "bank"); el.append(p, bank); hull.forEach(h => { h.l = stokk(h.valg); }); let a = 0, k = 0; const kn = [];
     deler.forEach(d => { if (!d.valg) { p.append(E("span", "", T(d.t))); return; } const i = k++; let b; if (d.valg.length === 1) { b = E("input", "hull skriv"); b.style.width = Math.max(3, d.valg[0].length + 1) + "ch"; for (const [q, v] of [["autocapitalize", "none"], ["autocorrect", "off"], ["spellcheck", "false"], ["autocomplete", "off"], ["aria-label", "Tomt felt " + (i + 1)]]) b.setAttribute(q, v); b.oninput = () => { svar[i] = b.value; api.endret(); }; b.onfocus = () => { a = i; tegn(); }; b.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); api.sjekk(); } }; } else { b = E("button", "hull"); b.setAttribute("aria-label", "Tomt felt " + (i + 1)); b.onclick = () => { a = i; tegn(); }; } kn.push(b); p.append(b); });
     const tegn = () => { kn.forEach((b, i) => { b.classList.toggle("aktiv", i === a && !b.disabled); if (b.tagName === "BUTTON") b.innerHTML = svar[i] ? T(svar[i]) : "&nbsp;"; }); bank.innerHTML = ""; const h = hull[a]; if (h && h.l.length > 1) h.l.forEach(x => { const b = E("button", "brikke", T(x)); b.setAttribute("aria-pressed", svar[a] === x); b.onclick = () => { svar[a] = x; PLING.trykk(); const n = svar.findIndex((s, j) => !s && hull[j].l.length > 1); if (n >= 0) a = n; tegn(); }; bank.append(b); }); api.endret(); }; tegn();
-    const ok1 = i => hull[i].valg.length === 1 ? ordne(svar[i], o.noye) === ordne(hull[i].valg[0], o.noye) : svar[i] === hull[i].valg[0];
+    const ok1 = i => hull[i].valg.length === 1 ? [hull[i].valg[0], ...((o.godta || [])[i] || [])].some(x => ordne(svar[i], o.noye) === ordne(x, o.noye)) : svar[i] === hull[i].valg[0];
     return {
       klar: () => svar.every(s => s.trim()),
       sjekk() { const g = hull.filter((_, i) => !ok1(i)).length; return { ok: !g, gitt: svar.join("|"), melding: g && hull.length > 1 ? `${g === 1 ? "Ett felt er" : g + " felt er"} feil.` : undefined }; },
@@ -402,7 +404,7 @@ TYPER.fri = {
   gyldig: o => { const f = []; if (!Array.isArray(o.sjekk) || o.sjekk.length < 2 || !o.sjekk.every(x => typeof x === "string")) f.push("sjekk må ha minst to punkter"); if (typeof o.eksempel !== "string" || o.eksempel.length < 10) f.push("eksempel mangler"); return f; },
   fasit: o => T(o.eksempel), fri: true,
   bygg(el, o, api) {
-    const min = o.min || 5, ta = E("textarea", "skrivefelt stor"); Object.assign(ta, { rows: min > 40 ? 9 : 5, value: o.start || "", placeholder: "Skriv her …", lang: "nb" }); ta.setAttribute("aria-label", "Teksten din"); const tel = E("p", "liten"), sj = E("div", "sjekkliste"); el.append(ta, tel, sj); ta.onkeydown = e => e.stopPropagation();
+    const min = o.min || 5, ta = E("textarea", "skrivefelt stor"); Object.assign(ta, { rows: min > 40 ? 9 : 5, value: o.start || "", placeholder: "Skriv her …", lang: o.sprak === "en" ? "en" : "nb" }); ta.setAttribute("aria-label", "Teksten din"); const tel = E("p", "liten"), sj = E("div", "sjekkliste"); el.append(ta, tel, sj); ta.onkeydown = e => e.stopPropagation();
     const ord = () => (ta.value.match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length; sj.innerHTML = `<b>Sjekk teksten din før du er ferdig:</b>` + o.sjekk.map(x => `<label><input type="checkbox"><span>${T(x)}</span></label>`).join("");
     const tegn = () => { tel.textContent = ord() < min ? `${ord()} av minst ${min} ord` : `${ord()} ord`; api.endret(); }; ta.oninput = tegn; sj.onchange = tegn; tegn();
     return { klar: () => ord() >= min && [...sj.querySelectorAll("input")].every(i => i.checked), sjekk: () => ({ ok: true, tekst: ta.value.trim() }), laas() { ta.disabled = true; sj.hidden = true; } };

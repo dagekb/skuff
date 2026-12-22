@@ -28,7 +28,7 @@ for (const fil of filer) {
       try { o = f.oppgave(n, tilfeldig(fro)); } catch (e) { meld(f.id, `nivå ${n}, frø ${fro}: ${e.message}`); break; }
       const l = sjekkOppgave(o); for (const q of Array.isArray(o.deler) ? o.deler : [o]) if (q.type === "fri" && q.min) { const antall = (String(q.eksempel).match(/[A-Za-zÆØÅæøåÀ-ÿ0-9]+/g) || []).length; if (antall < q.min) l.push(`eksempelet har ${antall} ord, men eleven må skrive minst ${q.min}`); }
       if (l.length) { meld(f.id, `nivå ${n}, frø ${fro}: ${l.slice(0, 3).join("; ")}`); break; }
-      (Array.isArray(o.deler) ? o.deler : [o]).forEach(d => typer.add(d.type)); unike.add(JSON.stringify([o.sp, o.svar, o.tekst, o.fig, o.par, o.ord, o.ting, o.riktige, o.passasje && o.passasje.tittel]));
+      (Array.isArray(o.deler) ? o.deler : [o]).forEach(d => typer.add(d.type)); unike.add(JSON.stringify([o.sp, o.svar, o.tekst, o.fig, o.par, o.ord, o.ting, o.riktige, o.passasje && (typeof o.passasje.tekst === "string" ? o.passasje.tekst : o.passasje.tittel)]));
     }
     const krav = f.faa || (f.fag === "matte" ? 25 : 12); if (unike.size < krav && antall) meld(f.id, `bare ${unike.size} ulike oppgaver (minst ${krav})`);
     if (f.rask) try { for (let i = 0; i < 60; i++) { const q = f.rask(tilfeldig(i), 1 + i % 5), l = [q.svar, ...(q.feil || [])]; if (!erTekst(q.q) || l.length < 3 || l.length > 4 || !l.every(erTekst) || !ulike(l)) { meld(f.id, `rask, frø ${i}: ${JSON.stringify(q)}`); break; } T(typeof q.q === "string" ? q.q : ""); } } catch (e) { meld(f.id, "rask feiler: " + e.message); }

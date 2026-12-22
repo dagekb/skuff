@@ -73,7 +73,7 @@ Som lege i tjue år har jeg sett hva røyking gjør med kroppen.|0\nJeg har selv
 Tenk på eleven som står alene i hvert eneste friminutt.|1\nForestill deg at det var din bestemor som lå der.|1\nDette er plassen der vi lekte, lo og slo oss.|1\nIngen barn fortjener å gråte seg i søvn.|1\nKjenn etter hvordan det føles å bli glemt.|1
 Tre av fire elever svarte ja, så forslaget har klart flertall.|2\nNår farten går ned, blir bremselengden kortere og ulykkene færre.|2\nDet koster 200 kroner per elev. For 300 elever blir det 60 000 kroner.|2\nMålingene viser at lufta er renere på dager uten biler.|2\nSparer du én liter om dagen, blir det 365 liter i året.|2`).map(x => [x[0], +x[1], ["Skribenten viser at vi kan stole på den som snakker. Det er **etos**.", "Skribenten vil vekke følelser. Det er **patos**.", "Skribenten bruker fakta, tall og fornuft. Det er **logos**."][+x[1]]]);
 ferdighet({
-  id: "s9-virkemidler", fag: "skriving", trinn: 9, kap: "Tekst", navn: "Retoriske virkemidler", ikon: "📣", om: "Grep som får leseren med seg.",
+  id: "s9-virkemidler", fag: "skriving", trinn: 9, kap: "Skrive tekster", navn: "Retoriske virkemidler", ikon: "( ! )", om: "Grep som får leseren med seg.",
   forklar: () => [
     { t: "**Retorikk** er kunsten å overbevise. Du kan påvirke på tre måter: med {bla:etos} (tillit), {rosa:patos} (følelser) og {gronn:logos} (fornuft).", f: bokser([["Etos", "Stol på meg, jeg kan dette.", "bla"], ["Patos", "Kjenn etter hvordan det føles.", "rosa"], ["Logos", "Se på tallene.", "gronn"]]) },
     { t: "Et **retorisk spørsmål** venter ikke på svar. Leseren svarer inni seg, helst det du ønsker.", f: boble("📣", "Er det virkelig slik vi vil ha det?") },
@@ -103,7 +103,7 @@ Bør skolen starte senere om morgenen?|0|Det finnes gode argumenter for begge si
 Hvor mange fylker har Norge?|1|Svaret kan slås opp. Det er ingenting å drøfte.\nNår ble Norge selvstendig fra Danmark?|1|Svaret er et årstall. Det er ingenting å drøfte.\nHva heter hovedstaden i Finland?|1|Svaret kan slås opp. Det er ingenting å drøfte.\nHvor høy er Galdhøpiggen?|1|Svaret er et tall. Det er ingenting å drøfte.\nHvem skrev «Et dukkehjem»?|1|Svaret er et navn. Det er ingenting å drøfte.
 Skoledagen er altfor lang.|2|Den slår fast en mening og spør ikke om noe.\nAlle burde lære å spille et instrument.|2|Den slår fast en mening og spør ikke om noe.\nSosiale medier ødelegger ungdom.|2|Den har alt bestemt svaret.\nDyrehager er grusomme.|2|Den har alt bestemt svaret.\nDet er best å bo i by.|2|Den slår fast en mening og spør ikke om noe.`).map(x => [x[0], +x[1], x[2]]);
 ferdighet({
-  id: "s9-drofting", fag: "skriving", trinn: 9, kap: "Tekst", navn: "Å drøfte", ikon: "⚖️", om: "Se saken fra flere sider før du konkluderer.",
+  id: "s9-drofting", fag: "skriving", trinn: 9, kap: "Skrive tekster", navn: "Å drøfte", ikon: "+ / –", om: "Se saken fra flere sider før du konkluderer.",
   forklar: () => [
     { t: "I en **argumenterende** tekst vil du *overbevise*. I en **drøftende** tekst vil du *undersøke*. Du ser saken fra flere sider før du svarer.", f: F.vekt(["for"], ["mot"], { helling: 0 }) },
     { t: "Alt begynner med en **problemstilling**: et åpent spørsmål uten fasit. *Hvor mange fylker har Norge?* kan slås opp. *Bør skolen starte senere?* kan drøftes.", f: bokser([["Kan slås opp ✘", PROBL[5][0], "graa"], ["Kan drøftes ✔", PROBL[0][0], "gronn"]]) },
@@ -144,7 +144,7 @@ En økning i antallet elever har funnet sted ved skolen.|Skolen har fått flere 
 Det er av stor betydning at hjelm benyttes under sykling.|Det er viktig å bruke hjelm når du sykler.|Det er viktig å sykle når du bruker hjelm.|Bruk hjelm, ellers går det skeis!
 Det ble uttrykt misnøye med maten fra elevenes side.|Elevene klaget på maten.|Elevene roste maten.|Elevene syntes maten var helt pyton.`);
 ferdighet({
-  id: "s9-klart-spraak", fag: "skriving", trinn: 9, kap: "Tekst", navn: "Klart og presist språk", ikon: "🔍", om: "Si det enkelt, og si akkurat det du mener.",
+  id: "s9-klart-spraak", fag: "skriving", trinn: 9, kap: "Skrive tekster", navn: "Klart og presist språk", ikon: "A a", om: "Si det enkelt, og si akkurat det du mener.",
   forklar: () => [
     { t: "Mange tror at vanskelige ord virker kloke. Det er omvendt: Den som kan stoffet, kan si det **enkelt**.", f: setn([X("på det nåværende tidspunkt", "nå")]) },
     { t: "**Gjør substantiv om til verb.** *Foreta en vurdering av* er bare *vurdere*. Setningen blir kortere og får mer fart.", f: linjer([[X("foreta en vurdering av", "vurdere")], [X("ta en beslutning om", "bestemme")], [X("ha en påvirkning på", "påvirke")]]) },
@@ -170,7 +170,7 @@ Hun la merke til at redningsvesten manglet, men tenkte ikke mer på det.|0|Det e
 Fem år tidligere hadde de sittet på den samme benken.|1|Teksten hopper bakover i tid.\nHun husket den dagen han lærte henne å svømme.|1|Et minne tar oss tilbake.\nDa han var liten, hadde huset vært fullt av latter.|1|*Da han var liten* tar oss tilbake.\nLukta av tjære brakte ham tilbake til sommeren på Senja.|1|Lukta vekker et minne fra før.\nDen gangen hadde mor fortsatt langt hår.|1|*Den gangen* viser til noe som er over.
 Hun åpner døra og går rett inn på kjøkkenet.|2|Det skjer her og nå i fortellingen.\nHan setter seg på huk og klør hunden bak øret.|2|Det skjer her og nå i fortellingen.\nBussen stopper, og to eldre damer går av.|2|Det skjer her og nå, og ingenting er varslet.\nHun heller te i to kopper.|2|Det skjer her og nå i fortellingen.\nRegnet slutter, og han slår sammen paraplyen.|2|Det skjer her og nå i fortellingen.`).map(x => [x[0], +x[1], x[2]]);
 ferdighet({
-  id: "s9-synsvinkel", fag: "skriving", trinn: 9, kap: "Tekst", navn: "Synsvinkel og frampek", ikon: "👁️", om: "Hvem ser, og hva får leseren ane?",
+  id: "s9-synsvinkel", fag: "skriving", trinn: 9, kap: "Skrive tekster", navn: "Synsvinkel og frampek", ikon: "jeg", om: "Hvem ser, og hva får leseren ane?",
   forklar: () => [
     { t: "**Synsvinkel** er *hvem* leseren får se historien gjennom. Valget bestemmer hva leseren får vite.", f: bokser([["Førsteperson", "«Jeg låste døra.» Vi er inni jeg-personen.", "rod"], ["Tredjeperson, én person", "«Hun lurte på …» Vi følger bare henne.", "bla"], ["Allvitende", "«Begge angret.» Fortelleren vet alt.", "lilla"]]) },
     { t: "**Prøv:** Skriv den samme scenen fra to ulike personer. Den ene ser en tyv, den andre ser en venn som henter jakka si.", f: boble("👵🏻", "Noen bryter seg inn!") + boble("🧑🏾", "Endelig fant jeg jakka mi.", 1.2) },
@@ -190,7 +190,7 @@ const SITK = R(`
 Du skriver av to setninger og bruker hermetegn og kilde.|0|Hermetegn viser at ordene er lånt, og kilden viser hvor de er fra.\nDu gjengir en forskers tanke med egne ord og oppgir kilden.|0|Det er en parafrase, og den skal ha kilde.\nDu sløyfer noen ord i et sitat og viser det med […].|0|Da ser leseren at noe er tatt ut.\nDu forklarer et ord inni sitatet med klammer: «Den [fabrikken] ble lagt ned».|0|Klammene viser at ordet er ditt.\nDu setter alle bøkene du har brukt, i kildelista.|0|Da kan leseren finne dem igjen.
 Du skriver av et avsnitt og bytter ut tre ord.|1|Det er fortsatt den andres tekst. Uten kilde er det plagiat.\nDu bruker en venns tekst og sier at den er din.|1|Det er plagiat, også når vennen sier ja.\nDu endrer et sitat så det passer bedre, uten å vise det.|1|Et sitat skal gjengis nøyaktig.\nDu har hermetegn, men skriver ikke hvem som har sagt det.|1|Leseren må få vite hvem ordene tilhører.\nDu lar en KI-tjeneste skrive teksten og leverer den som din egen.|1|Du må si fra hva du har brukt, og følge reglene på skolen.`).map(x => [x[0], +x[1], x[2]]);
 ferdighet({
-  id: "s9-sitat", fag: "skriving", trinn: 9, kap: "Tekst", navn: "Sitat og kildeliste", ikon: "❝", om: "Lån ord på en ærlig måte.",
+  id: "s9-sitat", fag: "skriving", trinn: 9, kap: "Skrive tekster", navn: "Sitat og kildeliste", ikon: "❝", om: "Lån ord på en ærlig måte.",
   forklar: () => [
     { t: "Et **sitat** er ord du låner *nøyaktig* slik de står. Det skal ha hermetegn og kilde, gjerne med sidetall.", f: setn([["«Søvn er viktig for hukommelsen»", "bla", "nøyaktige ord"], ["(Berg, 2019, s. 14)", "oransje", "kilde"], "."]) },
     { t: "En **parafrase** er innholdet sagt med *dine* ord. Da trenger du ikke hermetegn, men du trenger fortsatt kilde.", f: setn(["Berg (2019) forklarer at vi husker bedre når vi sover nok."]) },
@@ -233,7 +233,7 @@ ferdighet({
     if (n <= 2 && t < .25) { const l = r.trekk(TIDO, 4); return { type: "par", sp: "Finn parene: bokmål og nynorsk.", par: l, hint: "Begynn med dem du er sikker på.", losning: { t: "Slik hører de sammen:", f: F.tabell([["Bokmål", "Nynorsk"], ...l]) } }; }
     if (n >= 3 && t < .25) { const x = r.av(PASNN); return { type: "bygg", sp: `Gjør setningen passiv på nynorsk: **${x[0]}**`, svar: x[1], ekstra: x[2], skille: " ", hint: "*Blir* i nåtid, *vart* i fortid, og så partisippet.", losning: { t: x[1][1] === "blir" ? N4R.p : "Setningen står i preteritum. Da bruker vi **vart** (eller **blei**) + partisipp. *Ble* er bokmål, og *blir* er presens.", f: linjer([[x[0]], [[x[1].join(" "), "gronn"]]]) } }; }
     const x = r.av(NN4.filter(y => n > 2 || "eptv".includes(y[1])));
-    return fyll1(r, n, [x[0], N4R[x[1]]], { sp: "Velg riktig nynorsk form.", rett: "Noe er ikke riktig nynorsk. Rett setningen.", hint: { p: "Passiv på nynorsk har to ord.", i: "Det står et hjelpeverb foran.", v: "Skjedde det før eller nå? Hva heter *ble* på nynorsk?", e: "Hvilket kjønn har substantivet, og er det entall eller flertall?", g: "Nynorsk unngår *-s* for å vise hvem som eier.", t: "Hvilket ord er bokmål?" }[x[1]] });
+    return fyll1(r, n, [x[0], N4R[x[1]]], { sp: x[1] === "g" ? "Hva er **best** nynorsk?" : "Velg riktig nynorsk form.", rett: "Noe er ikke riktig nynorsk. Rett setningen.", hint: { p: "Passiv på nynorsk har to ord.", i: "Det står et hjelpeverb foran.", v: "Skjedde det før eller nå? Hva heter *ble* på nynorsk?", e: "Hvilket kjønn har substantivet, og er det entall eller flertall?", g: "Nynorsk unngår *-s* for å vise hvem som eier.", t: "Hvilket ord er bokmål?" }[x[1]] });
   },
   rask: r => { const x = r.av(TIDO); return { q: x[0], svar: x[1], feil: ulikt([x[0], ...andre(r, TIDO.map(y => y[1]), x[1], 2)], x[1]) }; }
 });
@@ -246,10 +246,10 @@ Ivar Aasen reiste rundt og samlet dialekter.|2|Han begynte på den store reisen 
 Skriftspråkene fikk navnene bokmål og nynorsk.|3|Stortinget vedtok navnene i 1929.\nEngelske ord strømmer inn gjennom data og musikk.|3|Særlig etter andre verdenskrig har engelsk påvirket norsk.\nMålet om å slå sammen de to skriftspråkene ble oppgitt.|3|Politikken for *samnorsk* ble avsluttet i 2002.\nSpråkloven slår fast at bokmål og nynorsk er likeverdige.|3|Loven trådte i kraft i 2022.`).map(x => [x[0], +x[1], x[2]]);
 const AASEN = R(`Reiste rundt i landet og samlet ord og dialekter.|0|Aasen gikk og reiste over store deler av landet fra 1842.\nLaget landsmålet, som i dag heter nynorsk.|0|Landsmålet bygde på dialektene.\nVille bygge et nytt skriftspråk på dialektene.|0|Aasen lette etter det dialektene hadde felles.\nGa ut både grammatikk og ordbok over folkespråket.|0|Grammatikken kom i 1848 og ordboka i 1850.\nVokste opp på en liten gård på Sunnmøre.|0|Aasen var født i Ørsta i 1813.
 Ville fornorske dansken gradvis.|1|Knudsen ville endre skriftspråket litt etter litt.\nEr blitt kalt bokmålets far.|1|Arbeidet hans førte fram mot dagens bokmål.\nTok utgangspunkt i talen til utdannede folk i byene.|1|Knudsen kalte det den landsgyldige uttalen.\nVar lærer og ville at skrivemåten skulle ligne på uttalen.|1|Knudsen så hvor vanskelig dansk skrift var for elevene.\nForeslo norske ord som kunne erstatte fremmedord.|1|Knudsen ga ut en stor ordbok med slike forslag.`).map(x => [x[0], +x[1], x[2]]);
-const LAAN = R(`betale|0\narbeid|0\nspråk|0\nborger|0\nfrokost|0\nbukse|0\nkrig|0\nbegynne|0\nsnakke|0\nsmake|0\nsjåfør|1\nparaply|1\nbillett|1\nparfyme|1\ngarasje|1\nrestaurant|1\nsjalu|1\nbalkong|1\njobb|2\nstreik|2\nteip|2\nkeeper|2\npodkast|2\nstress|2\njogge|2\ntrikk|2`).map(x => [x[0], +x[1], ["Ordet kom fra **lavtysk** i middelalderen, da hansakjøpmennene handlet i Norge.", "Ordet kom fra **fransk**, som lenge var motespråket i Europa.", "Ordet kom fra **engelsk**, slik mange ord har gjort de siste 150 årene."][+x[1]]]);
+const LAAN = R(`betale|0\narbeid|0\nspråk|0\nborger|0\nfrokost|0\nbukse|0\nkrig|0\nbegynne|0\nsnakke|0\nsmake|0\nsjåfør|1\nparaply|1\nbillett|1\nparfyme|1\ngarasje|1\nrestaurant|1\nsjalu|1\nbalkong|1\njobb|2\nstreik|2\nteip|2\nkeeper|2\npodkast|2\nstress|2\njogge|2`).map(x => [x[0], +x[1], ["Ordet kom fra **lavtysk** i middelalderen, da hansakjøpmennene handlet i Norge.", "Ordet kom fra **fransk**, som lenge var motespråket i Europa.", "Ordet kom fra **engelsk**, slik mange ord har gjort de siste 150 årene."][+x[1]]]);
 const AAR = R(`1814|Norge får sin egen grunnlov\n1842|Ivar Aasen begynner å samle dialekter\n1885|Landsmål og dansk-norsk blir likestilt\n1929|Navnene bokmål og nynorsk blir vedtatt\n2002|Samnorsk er ikke lenger et mål\n2022|Språkloven trer i kraft`);
 ferdighet({
-  id: "s9-spraakhistorie", fag: "skriving", trinn: 9, kap: "Nynorsk", navn: "Hvorfor har vi to skriftspråk?", ikon: "📜", om: "Fra runer til bokmål og nynorsk.",
+  id: "s9-spraakhistorie", fag: "skriving", trinn: 9, kap: "Nynorsk", navn: "Hvorfor har vi to skriftspråk?", ikon: "år", om: "Fra runer til bokmål og nynorsk.",
   forklar: () => [
     { t: "For tusen år siden snakket folk her **norrønt**. De skrev med runer, og senere med latinske bokstaver. Islandsk ligner fortsatt mye på norrønt.", f: F.brikker(["ᚠ", "ᚢ", "ᚦ", "ᚬ", "ᚱ", "ᚴ"], { s: 30 }) },
     { t: "Etter svartedauden kom Norge i union med **Danmark**. Skriftspråket ble dansk, men folk fortsatte å snakke dialektene sine.", f: linjer([[["Skrift: dansk", "rod"], ["Tale: norske dialekter", "bla"]]]) },
@@ -277,16 +277,16 @@ k|Skriv den **samme scenen to ganger**, fra to ulike personers synsvinkel.|Manne
 k|Skriv en fortelling med minst ett **frampek**. Noe lite i starten skal bli viktig til slutt.|– Ta med fløyta, sa far.\\n\\n– Vi skal bare ut en time, sa Kaja og la den igjen på bordet.\\n\\nFjellet var varmt og stille. De fulgte røde merker, og så fulgte de en rev, og så fulgte de ingenting.\\n\\nTåka kom uten en lyd. Først ble trærne borte, så broren hennes.\\n\\n– Emil? ropte hun. Stemmen falt rett ned foran føttene hennes.\\n\\nHun lukket øynene og så kjøkkenbordet for seg. Koppene. Brødsmulene. Den lille, oransje fløyta.
 k|Skriv en tekst der et **tilbakeblikk** forklarer hvorfor hovedpersonen handler som han eller hun gjør.|Aron bar alltid et ekstra par votter i sekken. Klassen lo av det.\\n\\nDe visste ikke om bussen som hadde stått fast på fjellet da han var seks. Om vinduene som frøs til. Om den fremmede dama som dro av seg vottene sine og tredde dem over hendene hans, uten et ord.\\n\\nNå sto den nye gutten ved porten og blåste på fingrene. Ingen hadde sagt noe til ham hele dagen. Aron åpnet sekken.
 k|Skriv en tekst med en **jeg-forteller leseren ikke kan stole helt på**.|La meg si det med en gang: Jeg rørte ikke kaka.\\n\\nJa, jeg var på kjøkkenet. Alle kan gå på et kjøkken. Og smulene på genseren kom fra i går, det kan hvem som helst se.\\n\\nMor spurte hvorfor stolen sto inntil skapet. Det er et merkelig spørsmål. Stoler må jo stå et sted.\\n\\nHunden ser skyldig ut, synes jeg. Den gjemmer seg under sofaen. Der ligger forresten fatet også, hvis noen skulle lete.
-k|Skriv en monolog der noen prøver å **overbevise seg selv** om noe.|Jeg gruer meg ikke. Ikke i det hele tatt. Det er bare en scene. Planker. Noen lamper. Folk sitter jo i stoler hver dag, det er ikke noe farlig med dem.\\n\\nOg jeg kan teksten. Jeg kan den i søvne. Jeg sa den til katten i går, og katten gikk ikke før halvveis.\\n\\nEr det så varmt her inne? Nei. Det er helt vanlig varmt.\\n\\nHvis jeg glemmer noe, sier jeg bare det neste. Det første ordet er. Det første ordet.\\n\\nJeg gruer meg ikke.`).map(x => ({ sp: x[1], eks: x[2].replace(/\\n/g, "\n"), min: x[0] === "d" ? 90 : 70, sjekk: x[0] === "d" ? SJD9 : /frampek/.test(x[1]) ? SJK9 : SJK9.map(y => /frampek/.test(y) ? "Jeg løser akkurat den utfordringen oppgaven gir" : y) }));
+k|Skriv en monolog der noen prøver å **overbevise seg selv** om noe.|Jeg gruer meg ikke. Ikke i det hele tatt. Det er bare en scene. Planker. Noen lamper. Folk sitter jo i stoler hver dag, det er ikke noe farlig med dem.\\n\\nOg jeg kan teksten. Jeg kan den i søvne. Jeg sa den til katten i går, og katten gikk ikke før halvveis.\\n\\nEr det så varmt her inne? Nei. Det er helt vanlig varmt.\\n\\nHvis jeg glemmer noe, sier jeg bare det neste. Det første ordet er. Det første ordet.\\n\\nJeg gruer meg ikke.`).map(x => ({ ty: x[0], sp: x[1], eks: x[2].replace(/\\n/g, "\n"), min: x[0] === "d" ? 90 : 70, sjekk: x[0] === "d" ? SJD9 : /frampek/.test(x[1]) ? SJK9 : SJK9.map(y => /frampek/.test(y) ? "Jeg løser akkurat den utfordringen oppgaven gir" : y) }));
 ferdighet({
-  id: "s9-skriv", fag: "skriving", trinn: 9, kap: "Tekst", navn: "Skriv: drøfting eller fortelling", ikon: "✍️", om: "To måter å utforske noe på.", uprovd: true, lang: true, antall: 1, faa: 8,
+  id: "s9-skriv", fag: "skriving", trinn: 9, kap: "Skrive tekster", navn: "Skriv: drøfting eller fortelling", ikon: "¶¶", om: "To måter å utforske noe på.", uprovd: true, lang: true, antall: 1, faa: 8,
   forklar: () => [
     { t: "Her får du enten en **drøfting** eller en **kreativ** oppgave. Les bestillingen nøye. Hva blir du bedt om å gjøre?", f: bokser([["Drøft", "Se saken fra flere sider og vei dem mot hverandre", "bla"], ["Skriv en fortelling", "Lag personer, sted og et øyeblikk som betyr noe", "rosa"]]) },
     { t: "**Til drøftingen:** Lag to spalter, for og mot. Finn så ut hva som *veier tyngst*, og hvorfor.", f: visD(DROFT[4]) },
     { t: "**Til fortellingen:** Velg synsvinkel før du begynner. Skriv den første setningen tre ganger, og bruk den beste.", f: linjer([[["Hun var redd.", "graa", "1"]], [["Hun telte skrittene bak seg.", "bla", "2"]], [["Det var ett skritt for mye.", "gronn", "3"]]]) },
     { t: "Les teksten **høyt** når du er ferdig. Der du snubler, vil leseren også snuble.", f: boble("👂", "Hørtes det bra ut?") }
   ],
-  oppgave: (n, r) => fri(r, n, FRI9)
+  oppgave: (n, r) => frig(r, n, FRI9, KRAV9)
 });
 
 /* ============================================================
@@ -337,11 +337,11 @@ const GM = {
   sorter: (r, n, l, N, o) => { const g = r.trekk(ulikt(l.map(x => x.k)), n > 3 ? 4 : n > 2 ? 3 : 2).sort((a, b) => a - b), m = g.flatMap(k => r.trekk(l.filter(x => x.k === k), g.length > 2 ? 2 : 3)); return { type: "sorter", sp: o.sort, kurver: g.map(k => N[k]), ting: m.map(x => [x.t, g.indexOf(x.k)]), hint: o.hint, losning: m.slice(0, 6).map(x => gLos(x, N)) }; },
   finn: (r, n, l, N, o) => { const x = r.av(l), f = r.trekk(l.filter(y => y.k !== x.k), 3); return V(`Hva er **${o.en[x.k]}**?`, x.t, f.map(y => y.t), x.hvorfor, { hint: o.hint, hvis: Object.fromEntries(f.map(y => [y.t, `Dette er **${o.en[y.k]}**. ${y.hvorfor}`])) }); },
   alle: (r, n, l, N, o) => { const x = r.av(l), a = r.trekk(l.filter(y => y.k === x.k), r.hel(2, 3)), f = r.trekk(l.filter(y => y.k !== x.k), 5 - a.length); return { type: "flervalg", sp: `Velg alle som er **${o.en[x.k]}**.`, riktige: a.map(y => y.t), feil: f.map(y => y.t), hint: o.hint, losning: [...a, ...f].map(y => gLos(y, N)) }; },
-  ute: (r, n, l, N, o) => { const store = l.filter(y => l.filter(z => z.k === y.k).length > 2), a = r.av(store), x = r.av(l.filter(y => y.k !== a.k)), m = r.trekk(l.filter(y => y.k === a.k), 3); return V(`Tre av disse er av samme slag: **${o.en[a.k]}**. Hvilken skiller seg ut?`, x.t, m.map(y => y.t), [gLos(x, N), ...m.map(y => gLos(y, N))], { hint: o.hint }); },
+  ute: (r, n, l, N, o) => { const store = l.filter(y => l.filter(z => z.k === y.k).length > 2); if (!store.length) return GM.finn(r, n, l, N, o); const a = r.av(store), x = r.av(l.filter(y => y.k !== a.k)), m = r.trekk(l.filter(y => y.k === a.k), 3); return V(`Tre av disse er av samme slag: **${o.en[a.k]}**. Hvilken skiller seg ut?`, x.t, m.map(y => y.t), [gLos(x, N), ...m.map(y => gLos(y, N))], { hint: o.hint }); },
   par: (r, n, l, N, o) => { const g = r.trekk(ulikt(l.map(x => x.k)), 5), m = g.map(k => r.av(l.filter(x => x.k === k))); return g.length < 3 ? GM.valg(r, n, l, N, o) : { type: "par", sp: o.par, par: m.map(x => [x.t, N[x.k]]), hint: o.hint, losning: m.map(x => gLos(x, N)) }; }
 };
 const GPLAN = [, ["valg", "valg", "sorter"], ["valg", "sorter", "finn"], ["finn", "sorter", "valg", "par"], ["alle", "finn", "sorter"], ["alle", "ute", "sorter", "ute"]];
-function gmaskin(r, n, bank, N, { uten = [], bare, sort = "Hvor hører de hjemme?", par = "Hva hører sammen?", en = N.map(x => x.toLowerCase()), ...o }) { const l = paaGrad(bank, n, 12), k = (bare ? bare[n] : GPLAN[n]).filter(x => !uten.includes(x)); return GM[r.av(k)](r, n, l, N, { sort, par, en, ...o }); }
+function gmaskin(r, n, bank, N, { uten = [], bare, sort = "Hvor hører de hjemme?", par = "Hva hører sammen?", en = N.map(x => x.toLowerCase()), ...o }) { const l = paaGrad(bank, n, Math.max(12, 4 * N.length)), k = (bare ? bare[n] : GPLAN[n]).filter(x => !uten.includes(x)); return GM[r.av(k)](r, n, l, N, { sort, par, en, ...o }); }
 
 // TEKSTBANK: tekster som alle har de samme delene i samme rekkefølge. deler = [navn, …]. x = [emne, del 1, del 2, …, ett innslag som ikke passer (hvis fremmed)]
 const visDeler = (x, N) => bokser(N.map((a, i) => [a, x[i + 1], FARG[i % 6]]), { p: .4 });
@@ -364,13 +364,14 @@ const parTo = (sp, bank, topp, hint = "Begynn med dem du er sikker på.") => (r,
 // BØYNINGSTABELL. B = { bank: [{ ord, bm, f: [[former i første kolonne], …], k: klasse }], kol: [navn], sp: [(x) => setning med ___], N: [klassenavn], hvilken: «Hva slags verb», regel(x), falsk(x, i) => gale former, ukjent: i => sann når kolonnen ikke skal spørres om }
 const tabF = (B, x) => F.tabell(B.kol.map((k, i) => [k, `{gronn:${x.f[i].join(" / ")}}`]), { topp: false }), tabL = (B, x) => ({ t: B.regel(x), f: tabF(B, x) });
 const gale = (B, x, i) => ulikt(B.falsk(x, i).filter(y => y && !x.f[i].includes(y)));
+const obm = x => `**${x.ord}**` + (x.bm === x.ord ? "" : ` (${x.bm})`);
 const TABM = {
-  valg: (r, n, l, B) => { const x = r.av(l), i = r.av(B.spor(x)); return V(`**${x.ord}** (${x.bm}) på nynorsk:\n*${B.sp[i](x)}*`, x.f[i][0], r.trekk(gale(B, x, i), n < 2 ? 2 : 3), tabL(B, x), { hint: B.hint }); },
-  skriv: (r, n, l, B) => { const x = r.av(l), i = r.av(B.spor(x)); return { type: "tekst", sp: `Skriv riktig nynorsk form av **${x.ord}** (${x.bm}).\n*${B.sp[i](x)}*`, svar: x.f[i], haand: false, hint: B.hint, losning: tabL(B, x) }; },
+  valg: (r, n, l, B) => { const x = r.av(l), i = r.av(B.spor(x)); return V(`${obm(x)} på nynorsk:\n*${B.sp[i](x)}*`, x.f[i][0], r.trekk(gale(B, x, i), n < 2 ? 2 : 3), tabL(B, x), { hint: B.hint }); },
+  skriv: (r, n, l, B) => { const x = r.av(l), i = r.av(B.spor(x)); return { type: "tekst", sp: `Skriv riktig nynorsk form av ${obm(x)}.\n*${B.sp[i](x)}*`, svar: x.f[i], haand: false, hint: B.hint, losning: tabL(B, x) }; },
   sorter: (r, n, l, B) => { const g = r.trekk(ulikt(l.map(x => x.k)).filter(k => l.filter(x => x.k === k).length > 2), n > 2 ? 4 : 3).sort((a, b) => a - b), m = g.flatMap(k => r.trekk(l.filter(x => x.k === k), g.length > 3 ? 2 : 3)); return { type: "sorter", sp: B.sort, kurver: g.map(k => B.N[k]), ting: m.map(x => [x.ord, g.indexOf(x.k)]), hint: B.sorthint, losning: g.map(k => tabL(B, m.find(x => x.k === k))) }; },
-  par: (r, n, l, B) => { const x = r.av(l.filter(y => new Set(y.f.map(z => z[0])).size === y.f.length)) || l[0]; return new Set(x.f.map(z => z[0])).size < x.f.length ? TABM.valg(r, n, l, B) : { type: "par", sp: `Finn riktig form av **${x.ord}** (${x.bm}) på nynorsk.`, par: B.kol.map((k, i) => [k, x.f[i][0]]), hint: B.hint, losning: tabL(B, x) }; },
+  par: (r, n, l, B) => { const x = r.av(l.filter(y => new Set(y.f.map(z => z[0])).size === y.f.length)) || l[0]; return new Set(x.f.map(z => z[0])).size < x.f.length ? TABM.valg(r, n, l, B) : { type: "par", sp: `Finn riktig form av ${obm(x)} på nynorsk.`, par: B.kol.map((k, i) => [k, x.f[i][0]]), hint: B.hint, losning: tabL(B, x) }; },
   rekke: (r, n, l, B) => { const x = r.av(l), s = f => f.join(" – "), ok = x.f.map(y => y[0]), g = []; for (let q = 0; q < 12 && g.length < 3; q++) { const i = r.av(B.spor(x)), y = r.av(gale(B, x, i)); if (y) { const z = s(ok.map((a, j) => j === i ? y : a)); if (!g.includes(z)) g.push(z); } } return V(`Hvilken rekke er riktig nynorsk?\n(${B.kol.join(" – ")})`, s(ok), g, tabL(B, x), { hint: B.hint }); },
-  feilrute: (r, n, l, B) => { const x = r.av(l), i = r.av(B.spor(x)), y = r.av(gale(B, x, i)); return { type: "merk", sp: `Én av formene av **${x.ord}** (${x.bm}) er ikke riktig nynorsk. Trykk på den.`, biter: B.kol.map((k, j) => `${k}: ${j === i ? y : x.f[j][0]}`), svar: [i], hint: B.hint, losning: tabL(B, x) }; },
+  feilrute: (r, n, l, B) => { const x = r.av(l), i = r.av(B.spor(x)), y = r.av(gale(B, x, i)); return { type: "merk", sp: `Én av formene av ${obm(x)} er ikke riktig nynorsk. Trykk på den.`, biter: B.kol.map((k, j) => `${k}: ${j === i ? y : x.f[j][0]}`), svar: [i], hint: B.hint, losning: tabL(B, x) }; },
   flere: (r, n, l, B) => { const m = r.trekk(l, 5), a = r.hel(2, 3), f = m.map((x, j) => { const i = r.av(B.spor(x)); return [x, j < a ? B.sp[i](x).replace("___", x.f[i][0]) : B.sp[i](x).replace("___", r.av(gale(B, x, i)))]; }); return { type: "flervalg", sp: "Hvilke setninger er riktig nynorsk?", riktige: ulikt(f.slice(0, a).map(y => y[1])), feil: ulikt(f.slice(a).map(y => y[1])), hint: B.hint, losning: f.slice(a).map(y => tabL(B, y[0])) }; },
   form: (r, n, l, B) => { const x = r.av(l), i = r.hel(0, B.kol.length - 1); return x.f.some((y, j) => j !== i && y.includes(x.f[i][0])) ? TABM.valg(r, n, l, B) : V(`Hvilken form av **${x.ord}** er *${x.f[i][0]}*?`, stor(B.kol[i]), ulikt(B.kol, B.kol[i]).map(stor), tabL(B, x), { hint: "Sett ordet inn i en setning." }); }
 };
@@ -1020,7 +1021,7 @@ ferdighet({
     { t: "Noen bokmålslignende ord er **også** lov: *forskjell, anledning, anbefale, størrelse* står i nynorskordboka. Men *skilnad, høve, tilrå* og *storleik* gir bedre flyt.", f: linjer([[["forskjell", "graa", "lov"], ["skilnad", "gronn", "godt valg"]], [["anledning", "graa", "lov"], ["høve", "gronn", "godt valg"]]], { p: .8 }) },
     { t: "**Vanlig feil:** å tro at alle ord må være ulike. *Ulykke, ungdom, søknad, lys* og *språk* er like på bokmål og nynorsk.", f: F.brikker(["ungdom", "søknad", "språk"], { s: 22 }) }
   ],
-  oppgave: (n, r) => graderV([[a => smaskin(a, 1, ORDB9, { nn: true }), parTo("Finn parene: bokmål og nynorsk.", ORDP.slice(0, 14).map(x => x.slice(0, 2)), ["Bokmål", "Nynorsk"])], [a => smaskin(a, 2, ORDB9, { nn: true }), avsort, parTo("Finn parene: bokmål og nynorsk.", ORDP.map(x => x.slice(0, 2)), ["Bokmål", "Nynorsk"])], [a => smaskin(a, 3, ORDB9, { nn: true, uten: ["hvorfor"] }), a => smaskin(a, 3, ORDB9, { nn: true }), avsort], [a => smaskin(a, 4, ORDB9, { nn: true }), avskriv, avsort], [a => smaskin(a, 5, ORDB9, { nn: true }), avskriv]])(n, r),
+  oppgave: (n, r) => graderV([[a => smaskin(a, 1, ORDB9, { nn: true, uten: ["par"] }), parTo("Finn parene: bokmål og nynorsk.", ORDP.slice(0, 14).map(x => x.slice(0, 2)), ["Bokmål", "Nynorsk"])], [a => smaskin(a, 2, ORDB9, { nn: true, uten: ["par"] }), avsort, parTo("Finn parene: bokmål og nynorsk.", ORDP.map(x => x.slice(0, 2)), ["Bokmål", "Nynorsk"])], [a => smaskin(a, 3, ORDB9, { nn: true, uten: ["hvorfor", "par"] }), a => smaskin(a, 3, ORDB9, { nn: true, uten: ["par"] }), avsort], [a => smaskin(a, 4, ORDB9, { nn: true, uten: ["par"] }), avskriv, avsort], [a => smaskin(a, 5, ORDB9, { nn: true, uten: ["par"] }), avskriv]])(n, r),
   rask: r => { const x = r.av(ORDP), f = r.trekk(ulikt(ORDP.map(y => y[1]), x[1]), 2); return { q: x[0], svar: x[1], feil: [...(x[2] ? [] : [x[0]]), ...f].slice(0, 3) }; }
 });
 
@@ -1037,7 +1038,7 @@ const SAMN = ["Vanlig: – / -t / -e", "På -leg: ingen -t", "På -en: -en / -e 
 1|farlig|farleg|farleg|farlege
 1|hyggelig|hyggeleg|hyggeleg|hyggelege
 2|åpen|open|ope/opent|opne
-2|voksen|vaksen|vakse/vaksent|vaksne
+2|voksen|vaksen|vakse|vaksne
 3|liten|liten|lite|små
 3|gammel|gammal|gammalt|gamle
 3|blå|blå|blått|blå/blåe
@@ -1056,16 +1057,16 @@ const SAMN = ["Vanlig: – / -t / -e", "På -leg: ingen -t", "På -en: -en / -e 
 3|egen|eigen|eige|eigne
 3|dum|dum|dumt|dumme
 # 3
-0|norsk|norsk|norsk|norske
+0|frisk|frisk|friskt|friske
 0|god|god|godt|gode
-1|redelig|redeleg|redeleg|redelege
+1|herlig|herleg|herleg|herlege
 1|skikkelig|skikkeleg|skikkeleg|skikkelege
 2|broten (brutt)|broten|brote|brotne
 2|frosen (frossen)|frosen|frose|frosne
 2|bunden (bundet)|bunden|bunde|bundne/bunde
 2|boren (båret)|boren|bore|borne
 3|annen|annan|anna|andre
-3|sann|sann|sant|sanne`, ([k, bm, a, b, c]) => ({ k: +k, bm: bm.replace(/^\w+ \((\w+)\)$/, "$1"), ord: a, f: [a, b, c].map(y => y.split("/")) })),
+3|sann|sann|sant|sanne`, ([k, bm, a, b, c]) => ({ k: +k, bm: bm.replace(/^\S+ \((\S+)\)$/, "$1"), ord: a, f: [a, b, c].map(y => y.split("/")) })),
   kol: ["hankjønn", "intetkjønn", "flertall"], N: SAMN, spor: x => [1, 2], hint: "Se på substantivet: Er det *ein, ei, eit* eller flere?",
   sp: [x => `Dette er ein ___ ting.`, x => ({ kome: "Brevet er endeleg ___.", stole: "Biletet er ___.", funne: "Sporet er ___.", bore: "Barnet vart ___ inn.", bunde: "Tauet er ___ fast.", frose: "Vatnet er ___.", brote: "Glaset er ___.", skrive: "Brevet er ___ for hand." }[x.f[1][0]] || `Dette er eit ___ døme.`), x => ({ komne: "Gjestene er endeleg ___.", stolne: "Bileta er ___.", funne: "Spora er ___.", borne: "Barna vart ___ inn.", bundne: "Taua er ___ fast.", frosne: "Vatna er ___.", brotne: "Glasa er ___.", skrivne: "Breva er ___ for hand." }[x.f[2][0]] || `Dette er to ___ døme.`)],
   regel: x => ["De fleste adjektiv får **-t** i intetkjønn og **-e** i flertall.", "Adjektiv på **-leg** får **ikke** *-t* i intetkjønn: *eit vanskeleg ord*. I flertall får de **-e**.", "Ord på **-en** mister *n* i intetkjønn (*ope, skrive*) og får **-ne** i flertall (*opne, skrivne*). Det gjelder også partisipp av sterke verb etter *er* og *blir*.", "Dette ordet har sitt eget mønster og må læres."][x.k],
@@ -1096,7 +1097,7 @@ Han er endeleg [komen|kome|komne] heim.|p
 Nøkkelen er [funnen|funne|funnet].|p
 Ho har [funne|funnen|funnet] nøkkelen.|h
 Dette er eit [vanleg|vanlig|vanlegt] problem.|l
-Tyven har [stole|stolen|stjålet] sykkelen.|h
+Tjuven har [stole|stolen|stjålet] sykkelen.|h
 # 3
 Songen vart [sungen|sunge|sunget] av heile koret.|p
 Alle songane vart [sungne|sungen|sunge].|p
@@ -1130,8 +1131,8 @@ const URS = {
 1|en hånd|hand|handa|hender|hendene|handar/hendane
 1|ei natt|natt|natta|netter|nettene|nattar/nettane
 0|en fot|fot|foten|føter|føtene|fotar/føtane
-0|en far|far|faren|fedrar|fedrane|farar/fedrene
-1|ei mor|mor|mora|mødrer|mødrene|morar/mødrane
+0|en far|far|faren|fedrar|fedrane|fedrer/fedrene
+1|ei mor|mor|mora|mødrer|mødrene|mødrar/mødrane
 0|en bror|bror|broren|brør|brørne|brorar/brørane
 1|ei søster|søster|søstera|søstrer|søstrene|søstrar/søstrane
 1|ei datter|dotter|dottera|døtrer|døtrene|dottrar/døtrane
@@ -1141,19 +1142,19 @@ const URS = {
 0|en vinter|vinter|vinteren|vintrar|vintrane|vinterar/vinterane
 0|en finger|finger|fingeren|fingrar|fingrane|fingerar/fingerane
 1|ei tann|tann|tanna|tenner|tennene|tannar/tennane
-1|ei tå|tå|tåa|tær|tærne|tåar/tærane
+1|ei tå|tå|tåa|tær|tærne|tærar/tærane
 1|ei ku|ku|kua|kyr|kyrne|kuar/kyrane
 0|en ting|ting|tingen|ting|tinga|tingar/tingane
 0|en feil|feil|feilen|feil|feila|feilar/feilane
 0|en bonde|bonde|bonden|bønder|bøndene|bondar/bøndane
-1|ei rot|rot|rota|røter|røtene|rotar/røtane
+1|ei rot|rot|rota|røter|røtene|røtar/røtane
 0|en sønn|son|sonen|søner|sønene|sonar/sønane
 1|ei gås|gås|gåsa|gjæser|gjæsene|gåsar/gjæsane
-2|et tre|tre|treet|tre|trea|trear/treene`, ([k, bm, a, b, c, d, g]) => ({ k: +k, bm, ord: ["ein ", "ei ", "eit "][+k] + a, f: [[a], [b], [c], [d]], g: g.split("/") })).filter(x => x),
+2|et tre|tre|treet|tre|trea|treer/treene/treane`, ([k, bm, a, b, c, d, g]) => ({ k: +k, bm, ord: ["ein ", "ei ", "eit "][+k] + a, f: [[a], [b], [c], [d]], g: g.split("/") })).filter(x => x),
   kol: ["ubestemt entall", "bestemt entall", "ubestemt flertall", "bestemt flertall"], N: ["Hankjønn", "Hunkjønn", "Intetkjønn"], spor: () => [2, 3], hint: "Skifter ordet vokal i flertall?",
   sp: [x => `Eg ser ${x.ord.split(" ")[0]} ___.`, x => `Sjå på ${x.k === 2 ? "det" : "den"} ___!`, x => "Eg ser fleire ___.", x => "Sjå på dei ___!"],
   regel: x => { const [a, , c] = x.f.map(y => y[0]); return c === a ? `*${stor(x.ord)}* er likt i entall og flertall, og bestemt flertall ender på **-a**.` : /[æøåeyo]/.test(c[1] || "") && c.slice(0, 2) !== a.slice(0, 2) || c.replace(/[^aeiouyæøå]/g, "")[0] !== a.replace(/[^aeiouyæøå]/g, "")[0] ? `*${stor(x.ord)}* **skifter vokal** i flertall: *${a} – ${c}*.` : `*${stor(x.ord)}* mister en vokal i flertall: *${a} – ${c}*.`; },
-  falsk: (x, i) => i === 2 ? [x.g[0], x.f[3][0], x.f[0][0] === x.f[2][0] ? "" : x.f[0][0] + "er"] : [x.g[1], x.f[2][0] === x.f[0][0] ? "" : x.f[2][0], x.f[0][0] + "ene"],
+  falsk: (x, i) => i === 2 ? [x.g[0], x.f[3][0], x.f[0][0] === x.f[2][0] || /^(son|tå|bok)$/.test(x.f[0][0]) ? "" : x.f[0][0] + "er"] : [x.g[1], x.f[2][0] === x.f[0][0] ? x.g[2] : x.f[2][0], /^(son|tå|bok)$/.test(x.f[0][0]) ? "" : x.f[0][0] + "ene"],
   sort: "Hvilket kjønn har ordet på nynorsk?", sorthint: "Heter det *ein, ei* eller *eit*?"
 };
 const URV = {
@@ -1186,7 +1187,7 @@ const URV = {
   kol: ["presens", "preteritum", "presens perfektum"], N: ["Uregelrett"], spor: () => [0, 1, 2], hint: "Prøv setningen i nåtid (*no*), fortid (*i går*) og med *har*.",
   sp: [() => "No ___ eg.", () => "I går ___ eg.", () => "Eg har ___."],
   regel: x => `*${stor(x.ord)}* har egne former som må læres: **${x.f.map(y => y[0]).join(" – ")}**.`,
-  falsk: (x, i) => ({ vere: [["ær", "verer"], ["vart", "verte"], ["vært", "vera"]], gjere: [["gjør", "gjerar"], ["gjore", "gjør"], ["gjorde", "gjør"]], seie: [["sier", "seiar"], ["sagde", "seiet"], ["seiet", "sa"]], vite: [["vet", "vitar"], ["vissa", "vitte"], ["visste", "vitt"]], "gå": [["gjeng", "gåar"], ["gikk", "gådde"], ["gjekk", "gådd"]], "få": [["fåar", "fekk"], ["fikk", "fådde"], ["fekk", "fådd"]], "sjå": [["sjåar", "såg"], ["så", "sjådde"], ["såg", "sjådd"]], kome: [["kommer", "komar"], ["kjem", "komde"], ["kommet", "kjem"]], "spørje": [["spørrer", "spørjer"], ["spurte", "spørja"], ["spurde", "spørt"]], leggje: [["legger", "leggjer"], ["legte", "lagde"], ["leggja", "ligge"]], "stå": [["ståar", "stod"], ["stådde", "sto"], ["stod", "stådd"]], dra: [["drog", "dragar"], ["dradde", "drar"], ["drog", "draga"]], liggje: [["ligger", "liggjer"], ["lå", "ligga"], ["ligget", "låg"]], sitje: [["sitter", "sitjer"], ["satt", "sitta"], ["sittet", "sat"]], le: [["lear", "lo"], ["ledde", "lea"], ["lo", "leet"]], gje: [["gjer", "gjevar"], ["gikk", "gjevde"], ["gav", "gjevet"]], "slå": [["slåar", "slo"], ["slådde", "slår"], ["slo", "slådd"]], velje: [["velger", "veljer"], ["valgte", "velja"], ["valgt", "valde"]], telje: [["teller", "teljer"], ["talte", "telja"], ["talde", "telja"]], selje: [["selger", "seljer"], ["solgte", "selja"], ["solgt", "selde"]], setje: [["setter", "setjer"], ["satte", "setja"], ["satt", "setja"]], ta: [["tok", "taar"], ["tadde", "tar"], ["tok", "tatte"]], skjere: [["skjærer", "skjerar"], ["skjerte", "skjera"], ["skåret", "skar"]], bere: [["bærer", "berar"], ["berte", "bera"], ["båret", "bar"]] }[x.ord.slice(2)] || [[], [], []])[i]
+  falsk: (x, i) => ({ vere: [["ær", "verer"], ["værte", "vore"], ["vært", "vart"]], gjere: [["gjør", "gjerar"], ["gjore", "gjør"], ["gjorde", "gjør"]], seie: [["sier", "seiar"], ["sagde", "seiet"], ["seiet", "sa"]], vite: [["vet", "vitar"], ["vissa", "vitte"], ["visste", "vitt"]], "gå": [["gåar", "gjenger"], ["gikk", "gjikk"], ["gjekk", "gåtte"]], "få": [["fåar", "fåer"], ["fikk", "fåtte"], ["fekk", "fåtte"]], "sjå": [["sjåar", "sjår"], ["så", "sjådde"], ["såg", "sjådd"]], kome: [["kommer", "komar"], ["kjem", "komde"], ["kommet", "kjem"]], "spørje": [["spørrer", "spørjer"], ["spurte", "spørja"], ["spurde", "spørt"]], leggje: [["legger", "leggjer"], ["legte", "lagde"], ["leggja", "ligge"]], "stå": [["ståar", "stårer"], ["stådde", "sto"], ["stod", "stådd"]], dra: [["draer", "dragar"], ["dradde", "drar"], ["drog", "draga"]], liggje: [["ligger", "liggjer"], ["lå", "ligga"], ["ligget", "låg"]], sitje: [["sitter", "sitjer"], ["satt", "sitta"], ["sittet", "sat"]], le: [["lear", "leer"], ["ledde", "lea"], ["lo", "leet"]], gje: [["giver", "gjevar"], ["ga", "gjevde"], ["gav", "gjevet"]], "slå": [["slåar", "slåer"], ["slådde", "slår"], ["slo", "slådd"]], velje: [["velger", "veljer"], ["valgte", "velja"], ["valgt", "valde"]], telje: [["teller", "teljer"], ["telte", "telja"], ["talde", "telja"]], selje: [["selger", "seljer"], ["solgte", "selja"], ["solgt", "selde"]], setje: [["setter", "setjer"], ["satte", "setja"], ["satt", "setja"]], ta: [["tager", "taar"], ["tadde", "tar"], ["tok", "tatte"]], skjere: [["skjærer", "skjerar"], ["skjerte", "skjera"], ["skåret", "skar"]], bere: [["berer", "berar"], ["berte", "bera"], ["båret", "bar"]] }[x.ord.slice(2)] || [[], [], []])[i]
 };
 ferdighet({
   id: "s9-nynorsk-uregel", fag: "skriving", trinn: 9, kap: "Nynorsk", navn: "Uregelrette ord på nynorsk", ikon: "bøker", om: "Menn, hender, bøker, visste og gjekk.",
@@ -1205,10 +1206,10 @@ ferdighet({
 const BIREG = {
   v: ["Vilkår", "*Hvis* heter **dersom**, **viss** eller **om** på nynorsk.", "Er noe et krav for at noe annet skal skje?"],
   m: ["Motsetning", "*Selv om* heter **sjølv om**, og *til tross for* heter **trass i** (*til tross for* er også lov). *Likevel* er likt.", "Står de to delene mot hverandre?"],
-  t: ["Tid", "*Siden* heter **sidan**, *før* og *etter at* er like, og *mens* kan hete **medan** eller *mens*.", "Handler det om når noe skjer?"],
+  t: ["Tid", "*Siden* heter **sidan**, *fremdeles* heter **framleis**, *etter hvert* heter **etter kvart** og *hver gang* heter **kvar gong**. *Mens* kan hete **medan**.", "Handler det om når noe skjer?"],
   a: ["Årsak og følge", "*Derfor* kan hete **derfor** eller **difor**, og *fordi* er likt. *På grunn av* er også likt.", "Hva er årsaken, og hva er følgen?"],
   d: ["Eksempel og tillegg", "*Blant annet* heter **mellom anna**, *for eksempel* kan hete **til dømes**, og *dessuten* heter **dessutan**.", "Kommer det et eksempel eller noe i tillegg?"],
-  s: ["Andre småord", "Småord som *også, bare, mellom, gjennom, fra* og *nesten* har egne former: **også (òg), berre, mellom, gjennom, frå, nesten**.", "Hvilket ord ville du sett i en nynorsk avis?"]
+  s: ["Andre småord", "De vanligste småordene må du kunne: *bare* → **berre**, *fra* → **frå**, *sammen* → **saman**, *uten* → **utan**, *hvor* → **kvar**.", "Hvilket ord ville du sett i en nynorsk avis?"]
 };
 const BIND9 = sbank(`
 Du kan bli med [dersom|hvis] du vil.|v|hvis
@@ -1230,7 +1231,7 @@ Vi har ikkje sett han [sidan|siden] i fjor.|t|siden
 Ho er [nemleg|nemlig] veldig flink til å teikne.|a|nemlig|*Nemlig* heter **nemleg**, fordi *-lig* blir **-leg**.
 Dei er flinke, [begge|beggje] to.|s||**Begge** er likt på bokmål og nynorsk.
 [Medan|Imedens] dei andre sov, skreiv ho ferdig.|t|mens
-Eg har [verken|hverken] sett eller høyrt han.|s|hverken
+Eg har [verken|hverken] sett eller høyrt han.|s|hverken|*Hverken* skrives **verken** på nynorsk.
 # 3
 Han sa det høgt, [slik at|således at] alle høyrde det.|a|slik at
 [Heller ikkje|Heller ikke] i dag fekk vi svar.|s|heller ikke
@@ -1352,4 +1353,15 @@ ferdighet({
   ],
   oppgave: (n, r) => frig(r, n, NNFRI9, NNKRAV9, NNSJ9)
 });
+const KRAV9 = [,
+  { d: [["Skriv minst ett argument **for** og ett **mot**.", "Jeg har minst ett argument for og ett mot"], ["Bruk uttrykkene **på den ene siden** og **på den andre siden**.", "Jeg har brukt på den ene siden og på den andre siden"], ["Still **problemstillingen** som et spørsmål i innledningen.", "Innledningen stiller et spørsmål"]],
+    k: [["Bruk minst én **replikk** eller én direkte **tanke**.", "Jeg har minst én replikk eller tanke"], ["Skriv hva personen **ser og hører**.", "Jeg har skrevet hva personen ser og hører"], ["Hold deg til **én** kort hendelse.", "Teksten handler om én kort hendelse"]] },
+  { d: [["Gi et **konkret eksempel** til hvert argument.", "Hvert argument har et konkret eksempel"], ["Bruk minst tre **bindeord** som viser sammenheng, for eksempel *derfor, likevel* og *dessuten*.", "Jeg har brukt minst tre bindeord"], ["Lag ett **avsnitt** for hvert argument, med en temasetning først.", "Hvert avsnitt begynner med en temasetning"]],
+    k: [["Begynn **midt i** handlingen.", "Teksten begynner midt i handlingen"], ["Bruk minst én **sammenligning** som er din egen.", "Jeg har minst én sammenligning"], ["Bruk en **gjenstand** som er viktig for personen.", "En gjenstand er viktig i teksten"]] },
+  { d: [["**Vei** argumentene: Forklar hvilket som er sterkest, og hvorfor.", "Jeg forklarer hvilket argument som er sterkest"], ["Få med hvordan saken ser ut for minst **to ulike grupper**.", "Jeg har med to gruppers syn"], ["Vis hvor du ville hentet en **opplysning** fra, for eksempel *Ifølge …*", "Jeg viser hvor en opplysning kommer fra"]],
+    k: [["Vis en **følelse** uten å si hvilken det er.", "Jeg viser en følelse uten å nevne den"], ["Bruk både **korte og lange** setninger, og la de korte komme når det haster.", "Jeg varierer setningslengden"], ["La **stedet** eller været skape stemning.", "Stedet eller været skaper stemning"]] },
+  { d: [["Ta med **et motargument du synes er vanskelig**, og svar på det.", "Jeg svarer på et vanskelig motargument"], ["Drøft både **kort sikt og lang sikt**.", "Jeg har drøftet kort og lang sikt"], ["Skriv helt uten *jeg synes* og *jeg mener*.", "Jeg har skrevet uten jeg synes og jeg mener"]],
+    k: [["La et **symbol** eller et motiv komme igjen minst to ganger.", "Et motiv kommer igjen minst to ganger"], ["Bruk **indirekte tale** eller tanke minst én gang.", "Jeg har brukt indirekte tale eller tanke"], ["La leseren forstå noe viktig **mellom linjene**.", "Noe viktig står mellom linjene"]] },
+  { d: [["Avslutt med en konklusjon som **nyanserer**: Når gjelder den, og når gjelder den ikke?", "Konklusjonen sier når den gjelder og ikke gjelder"], ["Skill tydelig mellom **fakta, vurderinger og verdier**.", "Jeg skiller mellom fakta, vurderinger og verdier"], ["Finn et **dilemma** i saken, og forklar hvorfor det ikke finnes et enkelt svar.", "Jeg har forklart et dilemma"]],
+    k: [["La fortelleren **vite mer eller mindre** enn leseren, og bruk det.", "Forskjellen mellom hva fortelleren og leseren vet, er viktig"], ["Bryt **tidsrekkefølgen** minst én gang uten at leseren går seg vill.", "Jeg bryter tidsrekkefølgen én gang"], ["La siste setning gi den **første** setningen ny mening.", "Slutten gir starten ny mening"]] }];
 }

@@ -27,7 +27,7 @@ const lyder = (l, e = "", { f = [], hull = -1 } = {}) => {
   return F.svg(x, 104, ut, { alt: l.map((t, i) => i === hull ? "?" : t).join(" "), maks: Math.min(520, x * 1.15) });
 };
 // Omtrentlig bredde på en tekst med skriftstørrelse s
-const bredde = (t, s) => [...t].reduce((a, c) => a + (c === " " ? .26 : /[ijl.,:;!'|]/.test(c) ? .29 : /[rtf()-]/.test(c) ? .38 : /[mwMW]/.test(c) ? .86 : c.codePointAt(0) > 9000 ? 1.25 : /[A-ZÆØÅ]/.test(c) ? .66 : .56), 0) * s;
+const bredde = (t, s) => [...t].reduce((a, c) => a + (c === " " ? .26 : /[ijl.,:;!'|]/.test(c) ? .29 : /[rtf()-]/.test(c) ? .38 : /[mwMW]/.test(c) ? .88 : c === "…" ? 1 : c.codePointAt(0) > 9000 ? 1.25 : /[A-ZÆØÅ]/.test(c) ? .69 : .585), 0) * s;
 // Tekst på et ark, linje for linje. {farge:ord} gir farge. d: tid mellom linjene
 const biter = s => s.split(/(\{[a-z]+:[^}]*\})/).map(x => { const m = /^\{([a-z]+):([^}]*)\}$/.exec(x); return m ? `<tspan fill="${FARGE[m[1]]}">${escT(m[2])}</tspan>` : escT(x); }).join("");
 const ark = (l, { s = 19, d = .5, ramme = true } = {}) => {
@@ -344,7 +344,7 @@ ferdighet({
 });
 
 /* ---------- Diftonger ---------- */
-const DIFS = L("bein|🦴;geit|🐐;stein|🪨;speil|🪞;seil|⛵|Båten har et hvitt seil.;rein|🦌|En rein har gevir på hodet.;hei|👋;vei|🛣️;feie|🧹|Jeg må feie gulvet.;leire|🏺|Vi lager en kopp av leire.;øy|🏝️;høy|🌾|Hesten spiser høy.;øye|👁️;gøy|🎢|Det er gøy på tivoli.;støy|📢|Slutt med den støyen! For mye støy.;sau|🐑;tau|🪢;maur|🐜;pause|⏸️;haug|🍂|Vi hopper i en haug med løv.;restaurant|🍽️|Vi spiste på restaurant.;dinosaur|🦕;hai|🦈;pai|🥧;mai|🇳🇴|I mai går vi i tog.").map(w => [...w.slice(0, 2), w[2] || "", /ei|øy|au|ai/.exec(w[0])[0]]);
+const DIFS = L("bein|🦴;geit|🐐;stein|🪨;speil|🪞;seil|⛵|Båten har et hvitt seil.;rein|🦌|En rein har gevir på hodet.;hei|👋;vei|🛣️;feie|🧹|Jeg må feie gulvet.;leire|🏺|Vi lager en kopp av leire.;øy|🏝️;høy|🌾|Hesten spiser høy.;øye|👁️;gøy|🎢|Det er gøy på tivoli.;støy|📢|Lytt! Det er mye støy her inne.;sau|🐑;tau|🪢;maur|🐜;pause|⏸️;haug|🍂|Vi hopper i en haug med løv.;restaurant|🍽️|Vi spiste på restaurant.;dinosaur|🦕;hai|🦈;pai|🥧;mai|🇳🇴|I mai går vi i tog.").map(w => [...w.slice(0, 2), w[2] || "", /ei|øy|au|ai/.exec(w[0])[0]]);
 const DFEIL = { ei: ["æi", "ai"], øy: ["øi", "oy"], au: ["æu", "av"], ai: ["æi", "ei"] }, DHV = { ei: "Vi hører nesten «æi», men skriver **ei**.", øy: "Vi hører nesten «øi», men skriver **øy**.", au: "Vi hører nesten «æu», men skriver **au**.", ai: "Noen få ord har **ai**: hai, mai, pai. Dem må vi huske." };
 const difBit = w => { const i = w[0].indexOf(w[3]); return [...w[0].slice(0, i), w[3], ...w[0].slice(i + 2)]; };
 ferdighet({

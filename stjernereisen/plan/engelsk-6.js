@@ -24,7 +24,7 @@ plan("engelsk", 6, {
     ["Tegnsetting når noen snakker i en tekst", 7],
     ["Skrive tekster der du argumenterer for en mening, i flere avsnitt", 7],
     ["Mer om urfolk og historie i den engelskspråklige verden", 7],
-    ["Passiv: {en:The book was written by …}", 8]
+    ["Passiv: {en:The book was written by …}", 9]
   ],
   kap: [
     { navn: "Ord for verden", om: "Reise, natur, helse, spill og ordfamilier.", ferd: { "e6-reise": "KM13357 KM13358", "e6-natur": "KM13357 KM13361", "e6-helse": "KM13357 KM13358", "e6-spill": "KM13357 KM13368", "e6-ordfamilier": "KM13360 KM13359 KM13361" } },

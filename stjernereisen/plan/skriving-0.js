@@ -16,8 +16,8 @@ plan("skriving", 0, {
   ],
   ikke: [
     ["Å skrive hele setninger med mellomrom og punktum.", 1],
-    ["Ord med flere konsonanter etter hverandre, som blomst.", 1],
-    ["Ord som ikke skrives slik de høres ut, som jeg og hjul.", 1],
+    ["Lange ord med mange konsonanter etter hverandre, som blomst.", 1],
+    ["Ord som ikke skrives slik de høres ut, som jeg og det.", 1],
     ["Dobbel konsonant, som i katt og ball.", 2],
     ["Å skrive helt riktig. Nå er det fint å skrive slik det høres ut.", 2]
   ],

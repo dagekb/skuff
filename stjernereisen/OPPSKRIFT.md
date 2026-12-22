@@ -32,7 +32,7 @@ Nivå 1 skal nesten alle klare rett etter forklaringen. Nivå 3 er det man skal 
 trinn. La nivået styre tall, lengde, oppgavetype og om figuren er med. En ferdighet bør bruke 2–4 oppgavetyper, ikke bare `valg`.
 
 ## Teksten
-`T()` tolker: `**fet**`, `*kursiv*`, `{en:engelsk tekst}` (leses med engelsk stemme), `{rod:farget}` (rod bla gronn oransje lilla rosa graa), linjeskift og formler `$\frac{1}{2}$`.
+`T()` tolker: `**fet**`, `*kursiv*`, `{en:engelsk tekst}` (leses med engelsk stemme), `{rod:farget}` (rod bla gronn oransje lilla rosa turkis graa), linjeskift og formler `$\frac{1}{2}$`. Skal stjerne eller dollartegn vises som de er (regneark, kode), skrives `\\*` og `\\$` i JS-teksten: `"=B2\\*1,02"`.
 I JavaScript-strenger må `\` dobles: `"$\\frac{1}{2}$"`, eller bruk String.raw. Formlene kan: `\frac \sqrt[n]{} ^ _ \cdot \leq \geq \neq
 \approx \pm \infty \pi` (greske bokstaver) `\int_{a}^{b} \sum \lim_{x \to 2} \vec{a} \overline{} \binom{n}{k} \text{…} \farge{rod}{…} \vek{1 \\ 2}
 \cases{a & b \\ c & d} \Rightarrow \Leftrightarrow \lor \in \cup \cap \mathbb{R} \sin \cos \tan \ln \lg \quad`. Desimaltegn er komma, gangetegn `·`.
@@ -61,7 +61,7 @@ Felles felt: `sp` (spørsmålet, må være med), `fig` (figur over svaret), `lyd
 | `rekke` | `svar: [3–8 i riktig rekkefølge]`, `liggende: true`, `mono: true` for kodelinjer |
 | `par` | `par: [[venstre, høyre], …]` 2–6 par |
 | `sorter` | `kurver: [2–4 navn]`, `ting: [[tekst, kurvnummer], …]` 3–10 |
-| `fyll` | `tekst: "Jeg [har|hadde|ha] en [hund]."` Første er riktig, resten er feil. Bare ett alternativ: eleven skriver selv |
+| `fyll` | `tekst: "Jeg [har|hadde|ha] en [hund]."` Første er riktig, resten er feil. Bare ett alternativ: eleven skriver selv. Finnes det flere riktige svar da, settes `godta: [["I am"], [], …]`, én liste per hull |
 | `merk` | `tekst: "Den [store] hunden løp [fort]."` (trykk på ordene i klammer), eller `biter: [setninger]` + `svar: [nummer fra 0]`, `mono: true` for kodelinjer |
 | `tallinje` | `fra`, `til`, `steg` (streker), `vis` (hvilke som får tall), `snapp` (hvor nøyaktig), `svar`, `tol` |
 | `plott` | `x: [fra, til]`, `y: [fra, til]`, `svar: [[x, y], …]` eller `paa: x => 2 * x + 1` med `antall`. `linje: true`, `graf: {f: […]}` |

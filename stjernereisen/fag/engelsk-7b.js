@@ -549,9 +549,9 @@ O raised | opphøyde | gamle | malte || Prikker som stikker litt opp, så man ka
 # The bridge that grows
 On a hot summer day, the Forth Bridge in Scotland is longer than on a cold winter day. It isn't magic. It's physics.
 
-Steel, like most materials, gets a little bigger when it is warm and a little smaller when it is cold. You can't see it on a spoon. But on a bridge that is two and a half kilometres long, it can be about a metre in all!
+Steel, like most materials, gets a little bigger when it is warm and a little smaller when it is cold. You can't see it on a spoon. But the steel part of this bridge is more than one and a half kilometres long. The engineers made room for it to grow by 42 centimetres!
 
-If the engineers hadn't thought of this, the bridge would bend or break. That is why long bridges have special gaps, called expansion joints. When you drive over them, you hear a sound: ba-dunk, ba-dunk. Railway tracks used to have small gaps for the same reason.
+If they hadn't thought of this, the bridge could bend or break. That is why long bridges have special gaps, called expansion joints. When you drive over them, you hear a sound: ba-dunk, ba-dunk. Railway tracks used to have small gaps for the same reason.
 
 The same thing happens to the Eiffel Tower in Paris. In summer, it can be up to fifteen centimetres taller than in winter. So if you want to climb as high as possible, go in July.
 ? Why does the bridge get longer in summer? | Steel grows when it is warm. | People build more of it. | The water rises. || <Steel … gets a little bigger when it is warm>
@@ -617,14 +617,14 @@ F What often goes together with a high number? | trusting others ; having someon
 O satisfied | fornøyd | mett | overrasket || <Satisfied with your life> = fornøyd med livet.
 ? What does the writer want us to remember about the list? | An average hides big differences. | The list is always right. | Nobody should ask such questions. || <Behind the number eight there are people who say three.> Et gjennomsnitt skjuler forskjeller.
 # The code talkers
-During the Second World War, the American forces had a problem. Every time they made a secret code, the enemy broke it. Then a man called Philip Johnston, who had grown up on a Navajo reservation, had an idea. Why not use a language that almost nobody else in the world could understand?
+During the Second World War, the American forces had a problem. The enemy often managed to break their secret codes. Then a man called Philip Johnston, who had grown up on a Navajo reservation, had an idea. Why not use a language that almost nobody else in the world could understand?
 
-In 1942, twenty-nine young Navajo men made a code based on their own language. There were no Navajo words for things like tanks and submarines, so they used animals. A tank was a "turtle", and a submarine was an "iron fish". A message that took a machine half an hour could now be sent and understood in twenty seconds. The enemy never broke the code.
+In 1942, twenty-nine young Navajo men made a code based on their own language. There were no Navajo words for things like tanks and submarines, so they used animals. A tank was a "turtle", and a submarine was an "iron fish". A short message that took a machine half an hour could now be sent and understood in twenty seconds. The enemy never broke the code.
 
 There is something bitter in this story. Many of these men had gone to schools where they were punished for speaking Navajo. The language that others had tried to take away from them helped to win the war.
 
 The code was secret until 1968, and it was not until 2001 that the first twenty-nine were given gold medals. Only five of them were still alive.
-? What was the problem? | The enemy could read their messages. | They had no radios. | They didn't have enough soldiers. || <Every time they made a secret code, the enemy broke it.>
+? What was the problem? | The enemy could read their messages. | They had no radios. | They didn't have enough soldiers. || <The enemy often managed to break their secret codes.>
 ? Why did they use animal names? | Navajo had no words for modern weapons. | The soldiers liked animals. | The enemy was afraid of turtles. || <There were no Navajo words for things like tanks and submarines>
 ? What is "bitter" about the story? | They had been punished for the language that later helped. | The code didn't work. | The food was bad. || <schools where they were punished for speaking Navajo>
 O submarine | ubåt | dykker | havfrue || <Iron fish> – en jernfisk er et godt navn på en ubåt!
@@ -863,15 +863,16 @@ const FRI7 = [
   { sp: "Skriv en fortelling som begynner slik: <The letter had been under the floor for sixty years.>", start: "The letter had been under the floor for sixty years. ", sjekk: ["Skjer det noe uventet?", "Har du med minst én replikk med riktige anførselstegn?", "Er hele fortellingen i fortid?"], min: 70, eksempel: "The letter had been under the floor for sixty years. We found it when Dad was repairing the kitchen. The paper was yellow, and the ink was almost gone. \"Read it,\" whispered my sister.\n\nIt was a recipe for an apple cake, and at the bottom somebody had written: \"To the next person who lives here. This is the best thing about this house. Please bake it.\"\n\nSo we did. The whole house smelled of cinnamon. When the cake was finished, Dad took a clean piece of paper and copied the recipe. Before he put the last board back, he put both letters under the floor." },
   { sp: "Skriv om hvem du er. Hva har gjort deg til den du er: folk, steder, språk, ting du liker? Du bestemmer selv hva du vil ha med.", sjekk: ["Har du med minst to ting som er viktige for deg, og sagt hvorfor?", "Har du brukt et eksempel, ikke bare en liste?", "Har du lest gjennom og byttet ut minst ett ord med et mer presist?"], min: 60, eksempel: "I am a mix of many things. From my grandfather I got my big ears and my love for old radios. From my mother I got two languages, and I dream in both of them. I live in a small town where the wind never stops, so I have learned to shout and to laugh at the weather. I'm shy with new people, but not when I have a saxophone in my hands. My best friend says that I am slow. I say that I'm careful. I don't know what I want to become, but I know that there will be music in it." }
 ];
+const FRI7F = (r, n) => ({ type: "fri", ...r.av(vindu(FRI7, n, 3, .5)), ...EN });
 ferdighet({
-  ...T7, id: "e7-skriv", kap: "Skrive og bli bedre", navn: "Your own texts", ikon: "✍️", om: "Skriv til en venn, til en trener og til verden. Vurder teksten din etterpå.", lang: true, uprovd: true, per: 3,
+  ...T7, id: "e7-skriv", kap: "Skrive og bli bedre", navn: "Your own texts", ikon: "✍️", om: "Skriv til en venn, til en trener og til verden. Vurder teksten din etterpå.", lang: true, uprovd: true, per: 5,
   forklar: () => [
     { t: "Før du skriver, svar på tre spørsmål: **Hvem** skriver du til? **Hva** vil du at de skal vite, føle eller gjøre? **Hvordan** bør teksten se ut?", f: bokser([["Hvem?", "Venn, trener, alle", "bla"], ["Hva?", "Fortelle, spørre, overbevise", "gronn"], ["Hvordan?", "Melding, brev, fortelling", "oransje"]]) },
     { t: "Lag en liten plan med stikkord. Fire ord er nok til å komme i gang, og da slipper du å stirre på et tomt ark.", f: arket("1. letter – floor\n2. recipe\n3. we bake\n4. two letters back", { tittel: "Plan" }) },
     { t: "Mangler du et ord? Skriv det på en annen måte, eller slå det opp i en ordbok. Skriv helst <a small bird> enn å stoppe helt fordi du ikke vet hva «meis» heter." },
     { t: "Når du er ferdig: Vent litt, les høyt, og sammenlign med sjekklista. Teksten får du se ved siden av et eksempel, men det finnes mange gode svar. Ditt skal være **ditt**." }
   ],
-  oppgave: (n, r) => ({ type: "fri", ...r.av(vindu(FRI7, n, 3, .5)), ...EN })
+  oppgave: grader([[FRI7F, BE.bytt, ME.sterk, BE.tilb], [FRI7F, BE.tilb, ME.rekke, BE.bytt], [FRI7F, FRI7F, BE.tilb, ME.rekke, BE.skriv], [FRI7F, FRI7F, BE.tilb, BE.skriv, B.rett(RETT7)], [FRI7F, FRI7F, BE.skriv, B.rett(RETT7)]])
 });
 /* ---------- Kilder ----------  hva du vil vite | best | dårligere | dårligst | hvorfor */
 const KILD7 = R(`
@@ -964,21 +965,21 @@ In the middle of Australia, a huge red rock rises 348 metres above the flat dese
 
 For many years, tourists climbed the rock. The Anangu put up a sign: "Please don't climb." They explained that it was against their law and that they felt responsible when people got hurt. Some visitors listened. Many didn't.
 
-In 1985 the land was given back to the Anangu, who now run the national park together with the government. In October 2019, climbing was finally forbidden. "It is not a playground," said one of the leaders. Visitors can still walk around the rock with a guide and hear some of its stories. Not all of them, though. Some are only for the Anangu.
+In 1985 the land was given back to the Anangu, who now run the national park together with the government. In October 2019, climbing was finally forbidden. "It is an extremely important place, not a playground," said one of the leaders. Visitors can still walk around the rock with a guide and hear some of its stories. Not all of them, though. Some are only for the Anangu.
 ? What is Uluru to the Anangu? | a sacred place | a playground | a hotel || <It is a sacred place for them.>
 F Why did the Anangu ask people not to climb? | It was against their law. ; They felt responsible if anyone was hurt. | They wanted to sell tickets. ; The rock was too small. || Begge grunnene står i andre avsnitt.
 ? What happened in 2019? | Climbing was forbidden. | The rock was painted. | The land was sold. || <In October 2019, climbing was finally forbidden.>
 O sacred | hellig | hemmelig | skummel || Et sted som er svært viktig i troen og kulturen til noen.
 ? What can visitors learn from this text? | Ask what a place means to the people who live there. | Always climb early in the morning. | Rocks are dangerous. || Respekt handler om å lytte til dem som hører til på stedet.
 # Life in Nunavut
-Nunavut is the largest and most northern territory in Canada. The name means "our land" in Inuktitut, the language of the Inuit who live there. It is about five times as big as Norway, but only around 40,000 people live there. There are no roads between the towns, so people travel by plane, boat or snowmobile.
+Nunavut is the largest and most northern territory in Canada. The name means "our land" in Inuktitut, the language of the Inuit who live there. It is more than five times as big as Norway, but only around 40,000 people live there. There are almost no roads between the towns, so people travel by plane, boat or snowmobile.
 
 Older books often use the word "Eskimo". Most Inuit in Canada don't like it, because other people gave them that name. *Inuit* is their own word, and it simply means "people".
 
 Kayak and igloo are words that English, and Norwegian, have borrowed from the Inuit. Nobody in Nunavut lives in an igloo today. They have houses, schools and TikTok like everyone else. But many still know how to build one, and on a hunting trip in a storm that can save your life.
 ? What does "Nunavut" mean? | our land | people | snow house || <The name means "our land">
 ? Why should we say Inuit and not "Eskimo"? | It is their own word for themselves. | It is shorter. | It is an English word. || <Inuit is their own word>. Folk bør få bestemme hva de selv vil kalles.
-? How do people travel between the towns? | by plane, boat or snowmobile | by train | by bus || <There are no roads between the towns>
+? How do people travel between the towns? | by plane, boat or snowmobile | by train | by bus || <There are almost no roads between the towns>
 S People in Nunavut live in igloos today. | No || <Nobody in Nunavut lives in an igloo today.>
 F Which words come from the Inuit? | kayak ; igloo | tent ; storm || <Kayak and igloo are words that English … have borrowed>
 # The orange shirt
@@ -1032,7 +1033,7 @@ ferdighet({
   ...T7, id: "e7-urfolk", kap: "Verden på engelsk", navn: "Indigenous peoples", ikon: "🌏", om: "Maorier, aboriginere, inuitter, cherokeser og samer: språk, tradisjoner og historie.", lang: true,
   forklar: () => [
     { t: "Et **urfolk** (<an indigenous people>) bodde i et område før dagens stater ble til, og har egen kultur og egne språk. Samene er urfolk i Norge.", f: tab([["Folk", "Hvor"], ["<Māori>", "New Zealand"], ["<Inuit>", "Canada, Grønland, Alaska"], ["<Sámi>", "Norge, Sverige, Finland, Russland"]]) },
-    { t: "Mange har noe vondt til felles: Barna fikk ikke bruke språket sitt på skolen. I dag jobber folk for å få språkene **tilbake**.", f: tidslinje([[8, "Språket brukes", "gronn"], [42, "Forbudt på skolen", "rod"], [76, "Læres på nytt", "bla"]], { naa: 96, lapp: "" }) },
+    { t: "Mange har noe vondt til felles: Barna fikk ikke bruke språket sitt på skolen. I dag jobber folk for å få språkene **tilbake**.", f: tidslinje([[12, "Brukes fritt", "gronn"], [48, "Forbudt", "rod"], [82, "Læres på nytt", "bla"]], { naa: 98, lapp: "" }) },
     { t: "Bruk navnet folk bruker **om seg selv**: <Inuit>, ikke «eskimo», og <Sámi>, ikke «lapp». Og husk at de lever i dag, med mobil og fotballtrening." },
     { t: "**Vanlig feil:** Å si «indianerne» om alle. I USA er det over 570 anerkjente stammer og folk, med ulike språk. Bruk det riktige navnet når du kan: <Cherokee, Navajo, Lakota>." }
   ],
@@ -1113,7 +1114,7 @@ const ID7 = {
 ferdighet({
   ...T7, id: "e7-identitet", kap: "Verden på engelsk", navn: "English and me", ikon: "🪞", om: "Hvem er vi, hva hører vi til i, og hva bruker du engelsk til?", lang: true,
   forklar: () => [
-    { t: "**Identitet** er svaret på «Hvem er jeg?». Språk, familie, steder, tro, musikk og fotballag kan alle være med. Ingen har bare én bit.", f: brik([["family", "bla"], ["languages", "gronn"], ["places", "oransje"], ["music", "lilla"], ["friends", "rod"]]) },
+    { t: "**Identitet** er svaret på «Hvem er jeg?». Språk, familie, steder, tro, musikk og fotballag kan alle være med. Ingen har bare én bit.", f: linjer([[["family", "bla"], ["languages", "gronn"], ["places", "oransje"]], [["music", "lilla"], ["friends", "rod"], ["ME", "gul", "alt sammen"]]]) },
     { t: "Engelsk er ikke bare språket til Storbritannia og USA. For mange er det **ett av flere** språk. Flere snakker engelsk som andrespråk enn som morsmål!", f: tab([["Land", "Noen av språkene"], ["Nigeria", "<English, Yoruba, Igbo, Hausa>"], ["Irland", "<Irish, English>"], ["Kenya", "<Swahili, English>"]]) },
     { t: "Noen ord lar seg ikke oversette, som «dugnad» og «koselig». Da **forklarer** du: Hva er det, når skjer det, og hvordan føles det?", f: prat("Guest: What's a dugnad?\nYou: It's when people meet to do a job together for free. Then we eat waffles!") },
     { t: "Du blir bedre av å bruke engelsk til noe **du** bryr deg om: spill, strikking, sanger, oppskrifter. Feil er en del av veien." }
@@ -1125,14 +1126,12 @@ ferdighet({
 const HVWH = R(`hvit|white\nhval|whale\nhvete|wheat\nhva|what\nhvor|where\nhjul|wheel`);
 const TTH = R(`ting|thing\ntre (tallet)|three\ntynn|thin\ntykk|thick\ntorn|thorn\ntenke|think\ntakke|thank\ntusen|thousand\nbad|bath\nnord|north\njord|earth\nsør|south\nbror|brother`);
 const EIO = R(`stein|stone\nbein (i kroppen)|bone\nheim (nynorsk)|home\ngeit|goat\neik|oak\nreip|rope\nbåt|boat\nvei|way\nråd (som i trussel)|road`).filter(x => !/vei|råd/.test(x[0]));
-const KCH = R(`kirke|church\nkylling|chicken\nkjele|kettle\nkinn|chin\nost|cheese\nkull|coal\nmelk|milk\nbok|book\nkake|cake`).filter(x => /kirke|kylling/.test(x[0]));
 const VIK = R(`window|vindauga (vind + øye)|vindu\nhusband|húsbóndi (husbonde)|ektemann\negg|egg|egg\nknife|knífr|kniv\nsky|ský (som betydde «sky»)|himmel\nugly|uggligr (skremmende)|stygg\nskin|skinn|hud\nskirt|skyrta (skjorte)|skjørt\nanger|angr (sorg)|sinne\ncake|kaka|kake\nthey|þeir|de\nlaw|lǫg (lov)|lov\ntake|taka|ta\nget|geta|få`);
 const IENG = R(`jobb|job\ntøff|tough\nkul|cool\nbaby|baby\nteam|team\nsnacks|snacks\nsjekke|check\nstreame|stream\ngamer|gamer\nkeeper|goalkeeper\ncornflakes|cornflakes\nslogan|slogan`);
 const FNO = R(`ski|Norwegian\nfjord|Norwegian\nslalom|Norwegian\ntungsten|Swedish\nombudsman|Swedish\nkindergarten|German\nballet|French\npiano|Italian\nyoghurt|Turkish\npyjamas|Hindi and Urdu\nrobot|Czech\nsauna|Finnish\nkaraoke|Japanese\nalgebra|Arabic\ncoffee|Arabic, through Turkish\nketchup|probably Chinese\ntattoo|Polynesian languages\nshampoo|Hindi\ngeyser|Icelandic\nmosquito|Spanish`);
-const FALSK7 = R(`eventually|til slutt|eventuelt|possibly\nactual|virkelig, faktisk|aktuell|relevant\ngift|gave|gift (ektepar)|married\nsky|himmel|sky|cloud\nchef|kokk|sjef|boss\nart|kunst|art (dyreart)|species\nbarn|låve|barn|child\nsensible|fornuftig|sensibel (følsom)|sensitive\nnovel|roman|novelle|short story\nbrand|merke|brann|fire\nfabric|stoff|fabrikk|factory\ngymnasium|gymsal|gymnas|upper secondary school\nbranch|gren, avdeling|bransje|industry\noffer|tilby, tilbud|offer|victim\nmarmalade|syltetøy av appelsin|marmelade (all slags)|jam`).filter(x => x[0] !== "marmalade" && x[0] !== "gymnasium");
+const FALSK7 = R(`eventually|til slutt|eventuelt|possibly\nactual|virkelig, faktisk|aktuell|relevant\ngift|gave|gift (ektepar)|married\nsky|himmel|sky (på himmelen)|cloud\nchef|kokk|sjef|boss\nart|kunst|art (dyreart)|species\nbarn|låve|barn (et menneske)|child\nsensible|fornuftig|sensibel (følsom)|sensitive\nnovel|roman|novelle|short story\nbrand|merke|brann|fire\nfabric|stoff|fabrikk|factory\ngymnasium|gymsal|gymnas|upper secondary school\nbranch|gren, avdeling|bransje|industry\noffer|tilby, tilbud|offer (i en ulykke)|victim\nmarmalade|syltetøy av appelsin|marmelade (all slags)|jam`).filter(x => x[0] !== "marmalade" && x[0] !== "gymnasium");
 const SLEKT3 = R(`house|hus|Haus|casa\nwater|vann|Wasser|agua\nmother|mor|Mutter|madre\nnight|natt|Nacht|noche\nnew|ny|neu|nuevo\nhand|hånd|Hand|mano\nbread|brød|Brot|pan\ngood|god|gut|bueno\nmilk|melk|Milch|leche\nfish|fisk|Fisch|pescado\nbook|bok|Buch|libro\nsun|sol|Sonne|sol\napple|eple|Apfel|manzana`).filter(x => x[0] !== "sun");
 const LAT = R(`family|familie|familia|famille\nmusic|musikk|música|musique\nhospital|hospital (sykehus)|hospital|hôpital\nproblem|problem|problema|problème\nanimal|dyr|animal|animal\nfruit|frukt|fruta|fruit\ntemperature|temperatur|temperatura|température\nhistory|historie|historia|histoire`);
-const byn = R(`Whitby|by (landsby, gård)\nDerby|by (landsby, gård)\nGrimsby|Grims by\nScunthorpe|torp (liten gård)\nLowestoft|toft (tomt)`);
 const monster = [["<hv-> på norsk er ofte <wh-> på engelsk", HVWH.slice(0, 5)], ["<t> på norsk er ofte <th> på engelsk", TTH.slice(0, 8)], ["<ei> på norsk er ofte en o-lyd (<o, oa>) på engelsk", EIO.filter(x => x[0] !== "båt")]].map(([a, l]) => [a.replace(/<(hv-|t|ei)>/, "«$1»"), l]);
 const SP7 = {
   monster: (r, n) => { const [m, l] = r.av(monster), a = r.trekk(l, 3), x = a[2]; return TE(`Finn mønsteret:\n\n${a.slice(0, 2).map(y => `${y[0]} → <${y[1]}>`).join("\n")}\n${x[0]} → ?`, x[1], [{ t: `${stor(m)}.` }, { t: `${x[0]} → <${x[1]}>` }], { ...EN, hint: `${stor(m)}.` }); },

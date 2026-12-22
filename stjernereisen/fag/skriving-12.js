@@ -70,11 +70,12 @@ const fri = (id, trinn, navn, om, steg, l) => ferd({ id, fag: "skriving", trinn,
 
 /* Punktum bare når forklaringen ikke alt slutter med tegn */
 const pkt = s => /[.?!]$/.test(s) ? s : s + ".";
+const forkl = k => `**${k[0]}** ${/^(at|å) /.test(k[1]) ? "betyr" : "er"} ${pkt(k[1])}`;
 /* Klassebank: K = [[navn, forklaring], …] og l = [[tekst, klassenummer, hvorfor], …]. Fire måter å spørre på samme bank */
-const kEn = (r, l, K, { sp, hint, foran = "" }) => { const x = r.av(l), k = K[x[1]]; return { type: "valg", sp, fig: sitat(foran + x[0]), les: sp + " " + x[0], valg: K.map(q => q[0]), svar: k[0], hint, hvis: Object.fromEntries(K.filter(q => q !== k).map(q => [q[0], `**${q[0]}** er ${pkt(q[1])} Det passer ikke her.`])), losning: [{ t: x[2], f: ark([[k[0], x[0], "gronn"]]) }, `**${k[0]}** er ${pkt(k[1])}`] }; };
-const kSort = (r, l, K, { sp, hint, m = 2, k = 4 }) => { const v = r.trekk(K.map((_, i) => i).filter(i => l.filter(x => x[1] === i).length >= m), Math.min(k, 4)).sort((a, b) => a - b), t = v.flatMap(i => r.trekk(l.filter(x => x[1] === i), m)); return { type: "sorter", sp, kurver: v.map(i => K[i][0]), ting: t.map(x => [x[0], v.indexOf(x[1])]), hint, losning: v.map((i, j) => ({ t: `**${K[i][0]}** er ${pkt(K[i][1])}`, f: ark(t.filter(x => x[1] === i).map(x => [x[2], x[0], FL[j]])) })) }; };
+const kEn = (r, l, K, { sp, hint, foran = "" }) => { const x = r.av(l), k = K[x[1]]; return { type: "valg", sp, fig: sitat(foran + x[0]), les: sp + " " + x[0], valg: K.map(q => q[0]), svar: k[0], hint, hvis: Object.fromEntries(K.filter(q => q !== k).map(q => [q[0], `${forkl(q)} Det passer ikke her.`])), losning: [{ t: x[2], f: ark([[k[0], x[0], "gronn"]]) }, `${forkl(k)}`] }; };
+const kSort = (r, l, K, { sp, hint, m = 2, k = 4 }) => { const v = r.trekk(K.map((_, i) => i).filter(i => l.filter(x => x[1] === i).length >= m), Math.min(k, 4)).sort((a, b) => a - b), t = v.flatMap(i => r.trekk(l.filter(x => x[1] === i), m)); return { type: "sorter", sp, kurver: v.map(i => K[i][0]), ting: t.map(x => [x[0], v.indexOf(x[1])]), hint, losning: v.map((i, j) => ({ t: `${forkl(K[i])}`, f: ark(t.filter(x => x[1] === i).map(x => [x[2], x[0], FL[j]])) })) }; };
 const kFinn = (r, l, K, i, { sp, hint, m = 3 }) => { const x = r.av(l.filter(y => y[1] === i)), f = r.trekk(l.filter(y => y[1] !== i), m); return { type: "valg", sp, svar: x[0], feil: f.map(y => y[0]), hint, hvis: Object.fromEntries(f.map(y => [y[0], y[2]])), losning: { t: x[2], f: ark([[K[i][0], x[0], "gronn"], ...f.map(y => [K[y[1]][0], y[0], "graa"])], { p: .3 }) } }; };
-const kAlle = (r, l, K, i, { sp, hint, a = 0, b = 3 }) => { const x = r.trekk(l.filter(y => y[1] === i), a || r.hel(2, 3)), f = r.trekk(l.filter(y => y[1] !== i), b); return { type: "flervalg", sp, riktige: x.map(y => y[0]), feil: f.map(y => y[0]), hint, losning: [{ t: `**${K[i][0]}** er ${pkt(K[i][1])}`, f: ark(x.map(y => [y[2], y[0], "gronn"])) }, { t: "De andre passer ikke:", f: ark(f.map(y => [y[2], y[0], "graa"])) }] }; };
+const kAlle = (r, l, K, i, { sp, hint, a = 0, b = 3 }) => { const x = r.trekk(l.filter(y => y[1] === i), a || r.hel(2, 3)), f = r.trekk(l.filter(y => y[1] !== i), b); return { type: "flervalg", sp, riktige: x.map(y => y[0]), feil: f.map(y => y[0]), hint, losning: [{ t: `${forkl(K[i])}`, f: ark(x.map(y => [y[2], y[0], "gronn"])) }, { t: "De andre passer ikke:", f: ark(f.map(y => [y[2], y[0], "graa"])) }] }; };
 /* Par av [før, etter, hvorfor] */
 const FE = x => ark([["Før", x[0], "rod"], ["Etter", x[1], "gronn"]]);
 const pBest = (r, l, { sp, hint, m = 2 }) => { const x = r.av(l), f = r.trekk(l.filter(y => y !== x), m - 1); return { type: "valg", sp, svar: x[1], feil: [x[0], ...f.map(y => y[0])], hint, hvis: Object.fromEntries([[x[0], x[2]], ...f.map(y => [y[0], y[2]])]), losning: { t: x[2], f: FE(x) } }; };
@@ -169,7 +170,7 @@ const SML = [   // A, B, likhet, forskjell, [ting som ikke stemmer]
   ["Vise: «Hun kom ikke til dansen, / hun kom ikke til kveld.»", "Låttekst: «Du leste meldingen 21.04 / jeg så de to blå hakene»", "Begge handler om å vente på en som ikke svarer.", "Visa viser fraværet gjennom en dans, låten gjennom en telefon.", ["Begge er bygd opp av spørsmål.", "Låten er skrevet før visa."]],
   ["Saga: «Han sa ingenting. Men de så at han ble rød i ansiktet, og så hvit.»", "Roman: «Sinnet slo opp i ham som en flamme, og han hatet dem alle.»", "Begge viser en mann som blir sint.", "Sagaen viser sinnet utenfra, romanen forteller det innenfra.", ["Begge bruker en simile.", "I sagaen er mannen glad, i romanen er han sint."]],
   ["Eventyr: «Prinsessen kunne ingen få til å tie.»", "Novelle: «I den familien var det Ane som snakket. De andre sørget for at hun hadde rett.»", "Begge har en kvinne som snakker mye og bestemmer.", "Eventyret overdriver åpent, novellen bruker ironi.", ["Begge begynner med «det var en gang».", "Novellen har en konge, eventyret har det ikke."]],
-  ["Reiseskildring fra 1700-tallet: «Fjellene er stygge og til ingen nytte.»", "Reiseskildring fra 1800-tallet: «Fjellene er mektige og hever sjelen.»", "Begge forteller hva fjellene gjør med den som reiser.", "Den første spør hva fjellet kan brukes til, den andre hva det får oss til å føle.", ["Begge beundrer fjellene.", "Den første er mer opptatt av følelser enn den andre."]],
+  ["Reiseskildring fra 1700-tallet: «Fjellene er stygge og til ingen nytte.»", "Reiseskildring fra 1800-tallet: «Fjellene er mektige og hever sjelen.»", "Begge feller en dom over fjellene.", "Den første spør hva fjellet kan brukes til, den andre hva det får oss til å føle.", ["Begge beundrer fjellene.", "Den første er mer opptatt av følelser enn den andre."]],
   ["Manual: «Hold inne knappen i tre sekunder.»", "Reklame: «Tre sekunder. Så er hele verden din.»", "Begge forteller at det tar tre sekunder å slå på produktet.", "Manualen vil at du skal gjøre det riktig, reklamen vil at du skal kjøpe.", ["Begge bruker imperativ.", "Manualen overdriver, mens reklamen er nøktern."]],
   ["Dikt på nynorsk: «Garden ligg att. Ingen kallar kyrne heim.»", "Avisnotis: «Det siste gårdsbruket i dalen ble lagt ned i går.»", "Begge forteller at en gård er blitt lagt ned.", "Diktet får oss til å kjenne tomheten, notisen gir en opplysning.", ["Begge oppgir når det skjedde.", "Notisen har flere bilder enn diktet."]],
   ["Novelleåpning: «Jeg visste at brevet ville komme. Likevel lot jeg det ligge i tre dager.»", "Novelleåpning: «Hun visste at brevet ville komme. Likevel lot hun det ligge i tre dager.»", "Begge handler om et brev som ikke blir åpnet med en gang.", "Den første har førstepersonsforteller, den andre tredjeperson.", ["Den første er fortalt i nåtid, den andre i fortid.", "I den første åpnes brevet samme dag."]],
@@ -334,7 +335,7 @@ const OMS = [   // bokmål, nynorsk, [feil], forklaring, [andre riktige svar]
   ["De har funnet en gammel ring.", "Dei har funne ein gammal ring.", ["Dei har funnet ein gammal ring.", "De har funne ein gammal ring.", "Dei har funne ein gammel ring."], "«Finne» er sterkt: *finn – fann – har funne*. «Ring» er hankjønn.", ["Dei har funne ein gamal ring."]],
   ["Hvem sier at det er farlig?", "Kven seier at det er farleg?", ["Kven sier at det er farleg?", "Hvem seier at det er farleg?", "Kven seier at det er farlig?"], "*Hvem* heter *kven*, *sier* heter *seier*, og *-lig* blir *-leg*."],
   ["Hun drakk vann og spiste brød.", "Ho drakk vatn og åt brød.", ["Ho drakk vann og åt brød.", "Hun drakk vatn og åt brød.", "Ho drakk vatn og spiste brød."], "«Vann» heter *vatn*. «Ete» er sterkt: *et – åt – har ete*."],
-  ["Vennene mine bor i byen.", "Venene mine bur i byen.", ["Vennane mine bur i byen.", "Venene mine bor i byen.", "Vennene mine bor i byen."], "«Ven» heter *vener, venene* i flertall, og «bu» heter *bur* i presens.", ["Vennene mine bur i byen."]],
+  ["Vennene mine bor i byen.", "Venene mine bur i byen.", ["Venene min bur i byen.", "Venene mine bor i byen.", "Vennene mine bor i byen."], "«Ven» heter *vener, venene* i flertall, og «bu» heter *bur* i presens.", ["Vennene mine bur i byen.", "Vennane mine bur i byen.", "Venane mine bur i byen."]],
   ["Bøkene ligger på bordet.", "Bøkene ligg på bordet.", ["Bøkane ligg på bordet.", "Bøkene ligger på bordet.", "Bøkene liggar på bordet."], "«Ligge» er sterkt og har ingen endelse i presens: *ligg*."],
   ["Jeg har aldri sett så mange fugler.", "Eg har aldri sett så mange fuglar.", ["Eg har aldri sett så mange fugler.", "Jeg har aldri sett så mange fuglar.", "Eg har aldri set så mange fuglar."], "«Fugl» er hankjønn: *fuglar*."],
   ["Han spurte om de ville være med.", "Han spurde om dei ville vere med.", ["Han spurde om de ville vere med.", "Han spurte om dei ville være med.", "Han spurde om dei ville være med."], "«Spørje» heter *spør – spurde – har spurt*, og «være» heter *vere*.", ["Han spurde om dei ville bli med.", "Han spurte om dei ville vere med."]],
@@ -361,7 +362,7 @@ const OMM = [   // nynorsk med bokmålsfeil i [], forklaring
   ["Han ville [gjøre] det [selv], utan hjelp frå nokon.", "Rett form: *gjere* og *sjølv*."],
   ["Songen handlar om [ensomhet] og [kjærlighet].", "Rett form: *einsemd* og *kjærleik*."],
   ["Dei to [språkene] har mange like ord, men ulik [bøyning].", "Rett form: *språka* og *bøying*."],
-  ["Dei [solgte] huset og flytta til ein mindre [leilighet].", "Rett form: *selde* og *leilegheit* (hunkjønn: *ei mindre leilegheit*)."],
+  ["Dei [solgte] huset og flytta til ei mindre [leilighet].", "Rett form: *selde* og *leilegheit*."],
   ["[Setningene] er korte, og dei fleste [mangler] verb.", "Rett form: *setningane* og *manglar*."],
   ["Det er [vanskelig] å seie kva ho [mener] med diktet.", "Rett form: *vanskeleg* og *meiner*."],
   ["Alle fekk eit brev med dei nye [reglene], men [ingen av dem] svarte.", "Rett form: *reglane* og *ingen av dei*."],
@@ -450,7 +451,7 @@ const RDB = [
 ];
 const RDR = [["Argument for", "en grunn til å si ja til påstanden"], ["Motargument", "en grunn til å si nei til påstanden"], ["Avveining", "en setning som sammenligner hvor mye argumentene veier"], ["Konklusjon", "svaret drøftingen ender med"]];
 const RDS = [   // sak, [for, mot, avveining, konklusjon]
-  ["Alle elever bør lese en saga i original oversettelse.", ["Sagaene viser hvor romankunsten vår kommer fra.", "Slektstavlene får mange til å gi opp etter to sider.", "Tapet av leselyst er alvorlig, men det kan avhjelpes med et godt utvalg.", "Alle bør derfor lese en saga, men i utdrag."]],
+  ["Alle elever bør lese en hel saga.", ["Sagaene viser hvor romankunsten vår kommer fra.", "Slektstavlene får mange til å gi opp etter to sider.", "Tapet av leselyst er alvorlig, men det kan avhjelpes med et godt utvalg.", "Alle bør derfor lese en saga, men i utdrag."]],
   ["Holbergs komedier bør skrives om til moderne norsk.", ["Da ler publikum av replikkene, ikke av skrivemåten.", "Rytmen og ordspillene blir borte når språket byttes ut.", "Forståelsen veier tyngst på scenen, mens originalen veier tyngst i en bok.", "Stykkene bør altså moderniseres på teatret, men ikke i samlede verker."]],
   ["Vi kan stole på det sagaene forteller.", ["Mange steder og slekter i sagaene finnes også i andre kilder.", "De fleste ble skrevet ned lenge etter hendelsene.", "Navn og steder er lettere å bevare enn samtaler ord for ord.", "Vi kan altså stole på rammen, men neppe på replikkene."]],
   ["Asbjørnsen og Moe hadde rett til å forandre eventyrene.", ["Uten forandringene ville få i byene ha lest dem.", "Fortellerne fikk ikke vite at ordene deres ble byttet ut.", "At eventyrene ble reddet, teller mer enn at hvert ord er likt.", "De hadde derfor gode grunner, men burde ha gjort det tydeligere."]],
@@ -604,7 +605,7 @@ ferd({
   oppgave(n, r) {
     const h = "Hvem taler, hvem skal påvirkes, hva ønskes, hva har skjedd, og hvor står teksten?", D = ["avsender", "mottakere", "formål", "anledning"], alt = x => ark([["Teksten", x[0], "graa"], ...D.map((d, j) => [stor(d), stor(x[j + 1]) + ".", ["bla", "oransje", "lilla", "rosa"][j]])]);
     if (n === 1) return r.sjanse(.7) ? kEn(r, RSB, RSK, { sp: "Hvilken del av den retoriske situasjonen gjelder setningen?", hint: h }) : kFinn(r, RSB, RSK, ...(i => [i, { sp: `Hvilken setning beskriver denne delen av situasjonen: **${RSK[i][0].toLowerCase()}**?`, hint: h }])(r.hel(0, 4)));
-    if (n === 2) return r.sjanse(.6) ? kSort(r, RSB, RSK, { sp: "Hvilken del av den retoriske situasjonen gjelder setningene?", hint: h, k: 3 }) : (x => ({ type: "valg", sp: "Hvem er teksten først og fremst skrevet til?", fig: sitat(x[0]), svar: x[2], feil: r.trekk(RSS.filter(y => y !== x), 3).map(y => y[2]), hint: "Hvem blir tiltalt, og hvem kan gjøre det avsenderen ønsker?", losning: { t: "Hele situasjonen:", f: alt(x) } }))(r.av(RSS));
+    if (n === 2) return r.sjanse(.6) ? kSort(r, RSB, RSK, { sp: "Hvilken del av den retoriske situasjonen gjelder setningene?", hint: h, k: 3 }) : (x => ({ type: "valg", sp: "Hvem er teksten først og fremst skrevet til?", fig: sitat(x[0]), svar: x[2], feil: r.trekk(RSS.filter(y => y !== x && !(/kommunen|politikerne/.test(y[2]) && /kommunen|politikerne/.test(x[2]))), 3).map(y => y[2]), hint: "Hvem blir tiltalt, og hvem kan gjøre det avsenderen ønsker?", losning: { t: "Hele situasjonen:", f: alt(x) } }))(r.av(RSS));
     if (n === 3) { if (r.sjanse(.6)) { const x = r.av(RSS), i = r.av([0, 2, 3]); return { type: "valg", sp: `Hva er **${["avsenderen", "", "formålet", "anledningen"][i]}** her?`, fig: sitat(x[0]), svar: x[i + 1], feil: [...D.map((_, j) => j).filter(j => j !== i && j !== 1).map(j => x[j + 1]), r.av(RSS.filter(y => y !== x))[i + 1]], hint: ["Hvem står bak teksten?", "", "Hva vil avsenderen at noen skal gjøre eller føle?", "Hva har nettopp skjedd, eller hva skal snart skje?"][i], losning: { t: "Hele situasjonen:", f: alt(x) } }; } return spm(r, RSH.map(x => [x[1], x[2], x[3], x[4], x[0]]), { hint: "Se etter tiltaleord, tidsuttrykk og oppfordringer." }); }
     if (n === 4) return r.sjanse(.5) ? spm(r, RSV.map(x => ["Hvilket valg passer best i situasjonen?", x[1], x[2], x[3], x[0]]), { hint: "Hva trenger mottakerne akkurat her?" }) : (x => ({ type: "par", sp: "Koble delen av situasjonen til det som gjelder denne teksten.", fig: sitat(x[0]), par: D.map((d, j) => [stor(d), stor(x[j + 1])]), hint: "Formålet er noe avsenderen ønsker. Anledningen er noe som har skjedd eller skal skje.", losning: { t: "Hele situasjonen:", f: alt(x) } }))(r.av(RSS));
     if (r.sjanse(.4)) { const l = r.trekk(RSV, 3); return { type: "par", sp: "Koble situasjonen til valget som passer best.", par: l.map(y => [y[0], y[1]]), hint: "Se på mottakerne og anledningen.", losning: l.map(y => ({ t: y[3], f: ark([["Situasjon", y[0], "bla"], ["Valg", y[1], "gronn"]]) })) }; }
@@ -638,11 +639,9 @@ const NYG = [   // fra svakest til sterkest
   ["Enkelte eventyr har en kvinnelig helt.", "Noen eventyr har en kvinnelig helt.", "Mange eventyr har en kvinnelig helt.", "Alle eventyrene i boka har en kvinnelig helt."],
   ["Funnet utelukker ikke en sammenheng.", "Funnet kan tyde på en sammenheng.", "Funnet tyder sterkt på en sammenheng.", "Funnet beviser en sammenheng."],
   ["Fortelleren er sjelden ironisk.", "Fortelleren er av og til ironisk.", "Fortelleren er ofte ironisk.", "Fortelleren er alltid ironisk."],
-  ["Man kunne ønske seg et tydeligere svar.", "Man bør få et tydeligere svar.", "Man må få et tydeligere svar.", "Man har rett på et tydeligere svar etter loven."],
   ["Kritikken er ikke helt uten grunn.", "Kritikken er delvis berettiget.", "Kritikken er i hovedsak berettiget.", "Kritikken er fullt ut berettiget."],
-  ["Få vil være uenige i alt.", "Noen vil være enige.", "De fleste vil være enige.", "Ingen kan være uenig."],
   ["Det er en svak forskjell mellom utgavene.", "Det er en merkbar forskjell mellom utgavene.", "Det er en tydelig forskjell mellom utgavene.", "Det er en enorm forskjell mellom utgavene."]
-].filter((_, i) => i !== 6 && i !== 4);
+];
 const NYF = [
   ["Tre av fire spurte svarte ja. Resultatet [tyder på|beviser|avkrefter|garanterer] at forslaget har støtte.", "En undersøkelse *tyder på* noe. Den beviser det ikke."],
   ["Visa finnes i mange versjoner. Den [må|kan umulig|bør|vil] derfor ha vært populær.", "«Må ha vært» er en slutning med godt grunnlag."],
@@ -692,7 +691,7 @@ const DIM = [   // skriftlig, muntlig, hvorfor
   ["En gjennomgang av tre virkemidler følger.", "Jeg skal vise dere tre ting: bildene, rytmen og tausheten.", "Fortell hva som kommer, med ord lytteren kan feste seg ved."],
   ["Avslutningsvis kan det konkluderes med at tolkningen er mulig.", "Så hva svarer vi? Jeg mener at tolkningen holder.", "En muntlig konklusjon kan være direkte og ha et tydelig «jeg»."],
   ["Det henvises til figur 3.", "Se på den røde linjen på skjermen.", "Pek på det publikum skal se."],
-  ["Førstnevnte forfatter er mer samfunnskritisk enn sistnevnte.", "Collett kritiserer samfunnet. Welhaven gjør det sjeldnere i diktene sine.", "Bruk navnene. Lytteren kan ikke bla tilbake."],
+  ["Førstnevnte person er mer åpen om sorgen enn sistnevnte.", "Mari snakker om sorgen. Broren hennes skjuler den.", "Bruk navnene. Lytteren kan ikke bla tilbake."],
   ["Diktsamlingens mottakelse var preget av uenighet.", "Noen elsket diktene. Andre lo av dem.", "Verb og korte setninger er lettere å følge."],
   ["Begrepet «besjeling» defineres som overføring av menneskelige egenskaper.", "Når fjellet puster i diktet, kaller vi det besjeling.", "Begynn med eksemplet, og gi så begrepet."],
   ["Problemstillingen lyder som følger: Hvorfor ble Aasens prosjekt omstridt?", "Hvorfor ble folk så sinte på en mann som samlet ord?", "Et enkelt spørsmål gjør lytteren nysgjerrig."],
@@ -735,9 +734,9 @@ ferd({
 /* ---------- Skrive om språktrekk ---------- */
 const SPT = [   // trekk, norsk, det andre språket, språknavn, fagbeskrivelse, [feil]
   ["konsonanter", "bok, gate, løpe", "bog, gade, løbe", "dansk", "Dansk har bløte konsonanter (b, d, g) etter vokal der norsk har harde (p, t, k).", ["Dansk har harde konsonanter der norsk har bløte.", "Dansk mangler konsonanter etter vokal.", "Dansk har flere stavelser enn norsk."]],
-  ["bestemthet", "den store bilen", "den store bil", "dansk", "Norsk har dobbel bestemmelse, mens dansk bare markerer bestemt form foran substantivet.", ["Dansk har dobbel bestemmelse, mens norsk har enkel.", "Norsk mangler bestemt form.", "Dansk setter adjektivet etter substantivet."]],
+  ["bestemthet", "den store bilen", "den store bil", "dansk", "Når det står et adjektiv foran, har norsk dobbel bestemmelse, mens dansk bare har artikkelen «den».", ["Dansk har dobbel bestemmelse, mens norsk har enkel.", "Norsk mangler bestemt form.", "Dansk setter adjektivet etter substantivet."]],
   ["flertall", "flere biler", "flera bilar", "svensk", "Svensk har beholdt -ar i flertall av hankjønnsord som «bil», slik nynorsk også har.", ["Svensk mangler flertallsendelser.", "Svensk har -er der norsk har -ar.", "Svensk og bokmål har samme endelse her."]],
-  ["diftonger", "stein, øy, laus", "sten, ö, lös", "svensk", "Svensk har enkel vokal der norsk talemål og nynorsk har beholdt diftongen.", ["Svensk har diftong der norsk har enkel vokal.", "Svensk har lånt ordene fra engelsk.", "Norsk har mistet diftongene."]],
+  ["diftonger", "stein, øy, laus", "sten, ö, lös", "svensk", "Svensk har enkel vokal der nynorsk og mange norske dialekter har beholdt diftongen.", ["Svensk har diftong der norsk har enkel vokal.", "Svensk har lånt ordene fra engelsk.", "Norsk har mistet diftongene."]],
   ["spørreord", "hva, hvem, hvor", "vad, vem, var", "svensk", "Svensk skriver spørreordene med v, mens bokmål har den stumme h-en i skrift.", ["Svensk uttaler h-en i spørreordene.", "Bokmål har kv- i spørreordene.", "Svensk har lånt spørreordene fra tysk."]],
   ["kasus", "hest – hest", "hestr – hest", "norrønt", "Norrønt skilte mellom nominativ og akkusativ med endelser. I norsk er formene falt sammen.", ["Norsk har fått flere kasus enn norrønt.", "Norrønt hadde ingen bøyning av substantiv.", "Norsk skiller mellom kasus med trykk."]],
   ["verbbøying", "jeg er, du er, han er", "ek em, þú ert, hann er", "norrønt", "Norrønt bøyde verbet etter person, mens norsk har én form i presens.", ["Norsk bøyer verbet etter person.", "Norrønt hadde bare én form av «være».", "Norrønt manglet personlige pronomen."]],
@@ -774,11 +773,317 @@ ferd({
   oppgave(n, r) {
     const h = "Er det en lyd, en endelse, rekkefølgen på ordene eller selve ordet som er annerledes?", x = r.av(SPT), fig = tab([["Språk", "Eksempel"], ["norsk", x[1]], [x[3], x[2]]]), los = { t: x[4], f: fig };
     if (n === 1) return r.sjanse(.6) ? kEn(r, SPTB, SPTE, { sp: "Hvilket nivå i språket gjelder setningen?", hint: h }) : { type: "valg", sp: "Hvilket språk er sammenlignet med norsk her?", fig: sitat(`${x[1]} → ${x[2]}`), les: `Hvilket språk er sammenlignet med norsk her? ${x[1]}, ${x[2]}`, svar: stor(x[3]), valg: ["Dansk", "Svensk", "Norrønt"], hint: "Se etter ä og ö, bløte konsonanter eller gamle endelser.", losning: los };
+    if (n === 2 && r.sjanse(.5)) return kFinn(r, SPTB, SPTE, ...(i => [i, { sp: `Hvilken setning gjelder dette nivået: **${SPTE[i][0].toLowerCase()}**?`, hint: h }])(r.hel(0, 3)));
     if (n === 2) return { type: "valg", sp: "Hvilken beskrivelse av forskjellen er riktig?", fig, les: `Hvilken beskrivelse av forskjellen er riktig? Norsk: ${x[1]}. ${stor(x[3])}: ${x[2]}`, svar: x[4], feil: r.trekk(x[5], r.hel(2, 3)), hint: h, losning: los };
     if (n === 3) return r.sjanse(.6) ? kSort(r, SPTB, SPTE, { sp: "Hvilket nivå i språket gjelder setningene?", hint: h }) : rekk(r, SPA, { sp: "Bygg avsnittet: påstand, eksempel, forklaring, sammenheng.", hint: "Eksemplet inneholder språkprøver. Sammenhengen løfter blikket.", navn: ["Påstand", "Eksempel", "Forklaring", "Sammenheng"] });
     if (n === 4) { const l = r.trekk(SPT, 4); return { type: "par", sp: "Koble eksemplet til fagbeskrivelsen.", par: l.map(y => [`${y[1]} / ${y[2]}`, y[4]]), hint: h, losning: { t: "Mønstrene:", f: ark(l.map(y => [`${y[1]} / ${y[2]} (${y[3]})`, y[4]])) } }; }
     if (r.sjanse(.5)) { const a = r.av(SPA), i = r.hel(0, 3), N = ["påstanden", "eksemplet", "forklaringen", "sammenhengen"]; return { type: "valg", sp: `Avsnittet mangler ${N[i]}. Hvilken setning passer?`, fig: sitat(a.map((s, j) => j === i ? "______" : s).join(" ")), svar: a[i], feil: r.trekk(SPA.filter(y => y !== a), 3).map(y => y[i]), hint: "Setningen må gjelde det samme språktrekket som resten.", losning: { t: "Hele avsnittet:", f: ark(a.map((t, j) => [["Påstand", "Eksempel", "Forklaring", "Sammenheng"][j], t])) } }; }
     const l = r.trekk(SPT, 4); return { type: "flervalg", sp: "Hvilke beskrivelser av språktrekkene er riktige?", riktige: l.slice(0, 2).map(y => y[4]), feil: l.slice(2).map(y => r.av(y[5])).concat(r.av(l[0][5])), hint: "Tenk på ett eksempel til hver påstand.", losning: l.map(y => ({ t: y[4], f: tab([["Språk", "Eksempel"], ["norsk", y[1]], [y[3], y[2]]]) })) };
+  }
+});
+
+/* ---------- Aktivt og verbalt språk ---------- */
+const AKK = [["Aktiv", "at den som gjør noe, er subjekt i setningen"], ["Bli-passiv", "passiv med «bli» og perfektum partisipp"], ["S-passiv", "passiv med -s på verbet"]];
+const AKB = [
+  ["Asbjørnsen samlet eventyr.", 0, "Asbjørnsen gjør noe og er subjekt."], ["Fortelleren skjuler noe for oss.", 0, "Fortelleren er subjekt og den som handler."], ["Komedien latterliggjør de rike.", 0, "Komedien er subjekt."], ["Vi leser diktet på en ny måte i dag.", 0, "«Vi» er den som leser."], ["Dikteren gjentar linjen fire ganger.", 0, "Dikteren er subjekt."], ["Publikum lo av baronen.", 0, "Publikum er den som ler."],
+  ["Eventyrene ble samlet av Asbjørnsen.", 1, "«Ble samlet» er bli-passiv. Asbjørnsen er flyttet bak «av»."], ["Diktet ble trykt i en avis.", 1, "«Ble trykt» er bli-passiv. Vi får ikke vite hvem som trykte det."], ["Brevet blir aldri åpnet.", 1, "«Blir åpnet» er bli-passiv i presens."], ["Boka er blitt oversatt to ganger.", 1, "«Er blitt oversatt» er bli-passiv."], ["Hun ble giftet bort som attenåring.", 1, "«Ble giftet bort» viser at andre bestemte."], ["Linjen blir gjentatt fire ganger.", 1, "«Blir gjentatt» er bli-passiv."],
+  ["Diktet leses ofte på skolen.", 2, "«Leses» er presens med -s."], ["Visa synges i kor.", 2, "«Synges» er s-passiv."], ["Navnet nevnes bare én gang.", 2, "«Nevnes» er s-passiv."], ["Kildene skal oppgis til slutt.", 2, "«Oppgis» er s-passiv etter hjelpeverbet «skal»."], ["Døra kan ikke åpnes innenfra.", 2, "«Åpnes» er s-passiv etter hjelpeverbet «kan»."], ["Stykket spilles fortsatt.", 2, "«Spilles» er s-passiv."]
+];
+const AKP = [   // tungt, lett, hvorfor, andre riktige
+  ["Det ble foretatt en innsamling av eventyr.", "De samlet inn eventyr.", "Verbet «samle» var gjemt i substantivet «innsamling»."],
+  ["Forfatteren gir uttrykk for en kritikk av presten.", "Forfatteren kritiserer presten.", "«Gi uttrykk for en kritikk» er det samme som «kritisere»."],
+  ["Det skjer en endring i stemningen.", "Stemningen endrer seg.", "Subjektet er det som faktisk endrer seg."],
+  ["Diktet inneholder en skildring av havet.", "Diktet skildrer havet.", "«Skildre» rommer hele uttrykket."],
+  ["Forfatteren foretar en sammenligning av de to brødrene.", "Forfatteren sammenligner de to brødrene.", "«Foreta en sammenligning» er «sammenligne»."],
+  ["Bruken av gjentakelse fører til en forsterking av uroen.", "Gjentakelsene forsterker uroen.", "To tunge substantiver er blitt til ett verb."],
+  ["Det foregår en utvikling hos hovedpersonen.", "Hovedpersonen utvikler seg.", "Den som utvikler seg, blir subjekt."],
+  ["Kommunen har tatt en beslutning om stenging av biblioteket.", "Kommunen har bestemt seg for å stenge biblioteket.", "«Beslutning» og «stenging» er blitt til verb."],
+  ["Romanen fikk en dårlig mottakelse blant kritikerne.", "Kritikerne likte ikke romanen.", "Nå ser vi hvem som gjorde hva."],
+  ["Avslutningen gir rom for tolkning.", "Avslutningen kan tolkes på flere måter.", "Verbet «tolkes» er mer presist enn «gir rom for tolkning»."],
+  ["Hun er i besittelse av et gammelt brev.", "Hun har et gammelt brev.", "«Være i besittelse av» betyr «ha»."],
+  ["Gjennomføringen av intervjuene ble gjort av elevene.", "Elevene intervjuet dem.", "«Gjøre en gjennomføring» er å si det samme to ganger."],
+  ["Det er en mangel på samsvar mellom ordene og handlingene hans.", "Ordene og handlingene hans stemmer ikke overens.", "Setningen har fått et tydelig subjekt."],
+  ["Fortelleren kommer med en advarsel til leseren.", "Fortelleren advarer leseren.", "«Komme med en advarsel» er «advare»."]
+];
+const AKG = [["Passiv passer", "når den som handler, er ukjent, uviktig eller selvsagt"], ["Aktiv er bedre", "når leseren trenger å vite hvem som handler"]];
+const AKGB = [
+  ["Stavkirken ble bygd på 1100-tallet.", 0, "Vi vet ikke hvem som bygde den, og kirken er det viktige."], ["Håndskriftet ble skadet i en brann.", 0, "Håndskriftet er emnet. Brannen har ingen som handler."], ["Grunnloven ble vedtatt i mai 1814.", 0, "Loven er emnet, og leseren vet at det var en forsamling."], ["Gjerningsmannen ble aldri funnet.", 0, "Hvem som lette, er selvsagt."], ["Han ble født i Bergen.", 0, "«Bli født» er den vanlige uttrykksmåten."], ["Boka er blitt oversatt til tolv språk.", 0, "Oversetterne er mange og uviktige i sammenhengen."],
+  ["Det ble bestemt at skolen skal legges ned.", 1, "Leseren vil vite hvem som bestemte."], ["Det blir hevdet at sagaene er sanne.", 1, "Hvem hevder det? Uten avsender kan vi ikke vurdere påstanden."], ["Feil ble begått.", 1, "Setningen skjuler hvem som har ansvaret."], ["I denne artikkelen blir det undersøkt om diktet er politisk.", 1, "Skriv heller «Jeg undersøker» eller «Artikkelen undersøker»."], ["Diktet ble lest av meg to ganger.", 1, "«Jeg leste diktet to ganger» er kortere og klarere."], ["Det ble ropt noe stygt etter henne.", 1, "Skal leseren forstå konflikten, må vi vite hvem som ropte."]
+];
+const AKO = [   // aktiv -> passiv, svar, feil, hvorfor
+  ["Fremmede åpnet brevet.", "Brevet ble åpnet av fremmede.", ["Brevet åpnet fremmede.", "Fremmede ble åpnet av brevet.", "Brevet har åpnet fremmede."], "Objektet «brevet» blir subjekt, og verbet får «ble» + partisipp."],
+  ["Menigheten synger salmen hver jul.", "Salmen blir sunget av menigheten hver jul.", ["Menigheten blir sunget hver jul.", "Salmen synger menigheten hver jul.", "Salmen har menigheten hver jul."], "Presens i aktiv blir til «blir» + partisipp."],
+  ["Kritikerne har rost romanen.", "Romanen er blitt rost av kritikerne.", ["Kritikerne er blitt rost av romanen.", "Romanen har rost kritikerne.", "Romanen blir roset kritikerne."], "Perfektum blir til «er blitt» + partisipp."],
+  ["Man skal oppgi alle kilder.", "Alle kilder skal oppgis.", ["Alle kilder skal oppgi.", "Alle kilder oppgir man skal.", "Man skal oppgis alle kilder."], "Etter hjelpeverb brukes ofte s-passiv: *skal oppgis*."],
+  ["Faren giftet henne bort.", "Hun ble giftet bort av faren.", ["Faren ble giftet bort av henne.", "Henne ble giftet bort av faren.", "Hun giftet bort faren."], "Objektsformen «henne» blir til subjektsformen «hun»."],
+  ["Folk leste avisa høyt på kjøkkenet.", "Avisa ble lest høyt på kjøkkenet.", ["Avisa leste høyt på kjøkkenet.", "Kjøkkenet ble lest høyt i avisa.", "Avisa blir lese høyt på kjøkkenet."], "Når den som handler, er «folk», kan «av folk» utelates."],
+  ["Presten skrev ned visene.", "Visene ble skrevet ned av presten.", ["Presten ble skrevet ned av visene.", "Visene skrev ned presten.", "Visene ble skrivt ned av presten."], "Partisippet av «skrive» er «skrevet»."],
+  ["Vi kan tolke slutten på to måter.", "Slutten kan tolkes på to måter.", ["Slutten kan tolke på to måter.", "To måter kan tolkes på slutten.", "Slutten kan tolket på to måter."], "Etter «kan» står s-passiv: *kan tolkes*."],
+  ["En ukjent mann malte portrettet.", "Portrettet ble malt av en ukjent mann.", ["Portrettet malte en ukjent mann.", "En ukjent mann ble malt av portrettet.", "Portrettet er en ukjent mann."], "Meningen er den samme, men portrettet er blitt emnet."],
+  ["Sensuren stanset boka.", "Boka ble stanset av sensuren.", ["Sensuren ble stanset av boka.", "Boka stanset sensuren.", "Boka stanses sensuren."], "Boka var objekt og er nå subjekt."]
+];
+ferd({
+  id: "s12-aktiv", fag: "skriving", trinn: 12, kap: "Språkarbeid", navn: "Aktivt og verbalt språk", ikon: "S → V", om: "Finn verbet som gjemmer seg, og vit når passiv er riktig.",
+  forklar: () => [
+    { t: "I en **aktiv** setning er den som handler, subjekt. I en **passiv** setning er det som blir gjort noe med, subjekt.", f: F.svg(340, 150, A.inn(boks(6, 10, 120, 42, "Presten", "bla"), .2) + A.inn(boks(134, 10, 80, 42, "skrev", "oransje"), .5) + A.inn(boks(222, 10, 112, 42, "visene", "gronn"), .8) + A.inn(boks(6, 98, 100, 42, "Visene", "gronn"), 1.5) + A.inn(boks(114, 98, 116, 42, "ble skrevet", "oransje"), 1.8) + A.inn(boks(238, 98, 96, 42, "av presten", "bla", 15), 2.1) + A.vis(F.linje(260, 56, 80, 94, { pil: true }), 2.6)) },
+    { t: "**Substantivsyken** er å gjøre verb om til substantiver: *foreta en undersøkelse av* i stedet for *undersøke*. Teksten blir lengre og sier mindre.", f: ark([["Tungt", AKP[5][0], "rod"], ["Lett", AKP[5][1], "gronn"]]) },
+    { t: "Slik finner du verbet: Se etter ord på **-ing, -else** og **-sjon**. Spør: Hvem gjør dette? La svaret bli subjekt.", f: ark([["Ordet", "en sammenlign**ing**", "graa"], ["Hvem gjør det?", "Forfatteren.", "bla"], ["Ny setning", "Forfatteren **sammenligner** de to brødrene.", "gronn"]]) },
+    { t: "Passiv er **ikke feil**. Den passer når den som handler, er ukjent eller uviktig. Den passer dårlig når den skjuler et ansvar.", f: ark([["Passer", AKGB[0][0], "gronn"], ["Skjuler noe", AKGB[8][0], "rod"]]) },
+    "**Vanlig feil:** å bytte ut alle passiver mekanisk. Spør heller hva avsnittet handler om. Handler det om stavkirken, bør stavkirken være subjekt."
+  ],
+  oppgave(n, r) {
+    const h = "Hvem er subjekt? Er det den som gjør noe, eller det som blir gjort noe med?", h2 = "Finn substantivet som egentlig er et verb.";
+    if (n === 1) return r.sjanse(.6) ? kEn(r, AKB, AKK, { sp: "Er setningen aktiv eller passiv?", hint: h }) : pBest(r, AKP, { sp: "Hvilken setning er lettest og klarest?", hint: h2 });
+    if (n === 2) return r.sjanse(.6) ? kSort(r, AKB, AKK, { sp: "Aktiv, bli-passiv eller s-passiv?", hint: h }) : spm(r, AKO.map(x => ["Gjør setningen passiv, med samme betydning.", x[1], x[2], x[3], x[0]]), { hint: "Objektet i den aktive setningen blir subjekt." });
+    if (n === 3) return r.sjanse(.5) ? pPar(r, AKP, { sp: "Koble den tunge setningen til den lette.", hint: h2 }) : kEn(r, AKGB, AKG, { sp: "Passer passiv her, eller bør setningen gjøres aktiv?", hint: "Trenger leseren å vite hvem som handlet?" });
+    if (n === 4) return r.sjanse(.5) ? kSort(r, AKGB, AKG, { sp: "Passer passiv her, eller er aktiv bedre?", hint: "Trenger leseren å vite hvem som handlet?", m: 3 }) : pSort(r, AKP, { sp: "Er setningen verbal og lett, eller tung av substantiver?", hint: h2, kurver: ["Verbal og lett", "Tung"] });
+    if (r.sjanse(.4)) return { type: "bygg", ...(x => ({ sp: "Bygg en verbal og lett setning med samme innhold.", fig: sitat(x[0]), les: "Bygg en verbal og lett setning med samme innhold. " + x[0], svar: x[1].replace(/\.$/, "").split(" "), ekstra: x[0].replace(/\.$/, "").split(" ").filter(w => /(ing|else|sjon|sel|foretar|foretatt|inneholder)$/.test(w) && !x[1].includes(w)).slice(0, 3), hint: h2, losning: { t: x[2], f: FE(x) } }))(r.av(AKP.filter(y => y[1].split(" ").length <= 9 && new Set(y[1].toLowerCase().split(" ")).size === y[1].split(" ").length))) };
+    return r.sjanse(.5) ? kAlle(r, AKGB, AKG, 1, { sp: "I hvilke setninger bør vi få vite **hvem** som handler?", hint: "Hvor skjuler passiven noe leseren trenger?" }) : (l => ({ type: "flervalg", sp: "Hvilke setninger er verbale og lette?", riktige: l.slice(0, 2).map(y => y[1]), feil: l.slice(2).map(y => y[0]), hint: h2, losning: l.slice(2).map(y => ({ t: y[2], f: FE(y) })) }))(r.trekk(AKP, 5));
+  }
+});
+
+/* ---------- Tilbakemeldinger ---------- */
+const TBK = [["Innhold", "om påstandene er riktige, relevante og begrunnet"], ["Struktur", "om delene kommer i en rekkefølge leseren kan følge"], ["Språk", "ordvalg, setningsbygning og rettskriving"], ["Kilder", "om opplysninger er belagt og oppgitt riktig"]];
+const TBB = [
+  ["Du påstår at Aasen var alene om ideen, men det var flere som tenkte likt.", 0, "Kommentaren gjelder om påstanden er riktig."], ["Avsnittet om forfatterens barndom forklarer ingenting i diktet.", 0, "Kommentaren gjelder relevans."], ["Du sier at slutten er åpen, men ikke hvorfor.", 0, "Påstanden mangler begrunnelse."], ["Her svarer du på noe annet enn det problemstillingen spør om.", 0, "Kommentaren gjelder om innholdet er relevant."],
+  ["Konklusjonen kommer alt i andre avsnitt.", 1, "Kommentaren gjelder rekkefølgen."], ["Avsnitt tre har to temaer. Del det i to.", 1, "Kommentaren gjelder avsnittsinndelingen."], ["Jeg savner en overgang mellom Holberg og Wessel.", 1, "Kommentaren gjelder sammenhengen mellom delene."], ["Definisjonen bør stå før du bruker begrepet.", 1, "Kommentaren gjelder rekkefølgen."],
+  ["Ordet «ting» går igjen ni ganger. Finn mer presise ord.", 2, "Kommentaren gjelder ordvalget."], ["Setningen på fem linjer bør deles.", 2, "Kommentaren gjelder setningsbygningen."], ["Husk komma etter en leddsetning som står først.", 2, "Kommentaren gjelder tegnsetting."], ["Du veksler mellom «boka» og «boken».", 2, "Kommentaren gjelder konsekvent språk."],
+  ["Hvor har du årstallet fra?", 3, "Kommentaren etterlyser belegg."], ["Sitatet i avsnitt to mangler sidetall.", 3, "Kommentaren gjelder henvisningen."], ["Nettsiden er en reklame. Finnes det en bedre kilde?", 3, "Kommentaren gjelder kvaliteten på kilden."], ["Boka du viser til, står ikke i kildelista.", 3, "Kommentaren gjelder sammenhengen mellom tekst og kildeliste."]
+];
+const TBG = [   // lite nyttig, nyttig, hvorfor
+  ["Bra jobba!", "Innledningen er god fordi spørsmålet ditt gjør meg nysgjerrig.", "Forklar hva som er bra, og hvorfor. Da kan skribenten gjøre det igjen."],
+  ["Dette var rotete.", "Avsnitt to og tre sier det samme. Kan du slå dem sammen?", "Den nyttige kommentaren peker på et sted og foreslår en endring."],
+  ["Skriv bedre.", "Bytt ut «ting» i avsnitt fire med det du faktisk mener.", "«Bedre» kan ikke gjøres. Et bytte kan."],
+  ["Jeg er uenig med deg.", "Jeg blir ikke overbevist, for eksemplet handler om eventyr og ikke om sagaer.", "Uenigheten har fått en begrunnelse skribenten kan bruke."],
+  ["Flott språk!", "Setningen «døra ble stående og tenke» er presis og morsom.", "Rosen peker på et konkret sted."],
+  ["Du må ha flere kilder.", "Påstanden om at alle leste Bibelen, trenger en kilde.", "Skribenten får vite *hvor* kilden trengs."],
+  ["Slutten er kjedelig.", "Slutten gjentar innledningen. Hva fant du ut underveis?", "Et spørsmål hjelper skribenten å finne løsningen selv."],
+  ["For langt.", "Du kan stryke avsnittet om reisen, for det svarer ikke på problemstillingen.", "Forslaget sier hva som kan bort, og hvorfor."],
+  ["Du har mange feil.", "Du skriver «og» foran infinitiv tre steder. Se på avsnitt ett, tre og fem.", "Ett mønster er lettere å rette enn «mange feil»."],
+  ["Litt vanskelig å forstå.", "Jeg falt av da du brukte «metrikk» uten å forklare det.", "Leseren forteller nøyaktig hvor forståelsen stoppet."],
+  ["Dette avsnittet er unødvendig.", "Hva skal avsnittet om klærne vise? Kan du knytte det til temaet status?", "Skribenten får en mulighet til å gjøre avsnittet nødvendig."],
+  ["Prøv igjen.", "Behold tesen, men finn ett sitat som viser at hun angrer.", "Skribenten får vite hva som kan stå, og hva som må legges til."]
+];
+const TBT = [   // kommentar, god bruk, dårlige, hvorfor
+  ["«Jeg skjønner ikke hvorfor du har med avsnittet om forfatterens reiser.»", "Knytte reisene til temaet i diktet, eller stryke avsnittet", ["Gjøre avsnittet lengre", "Flytte avsnittet til en fotnote uten å endre det", "Svare at læreren tok feil"], "Kommentaren gjelder relevans. Enten må relevansen bli synlig, eller så må avsnittet bort."],
+  ["«Påstanden om at sagaene er sanne, er for sterk.»", "Avgrense påstanden: hva er bekreftet, og hva er det ikke?", ["Skrive «helt sanne» for å være tydeligere", "Stryke hele temaet", "Skrive påstanden med kursiv"], "Du kan beholde poenget hvis du sier det du kan vise."],
+  ["«Fin tekst, men jeg fant ikke svaret på problemstillingen.»", "Skrive en konklusjon som svarer direkte på spørsmålet", ["Bytte ut tittelen", "Legge til en illustrasjon", "Skrive en lengre innledning"], "Svaret mangler. Da må det skrives, ikke pyntes på."],
+  ["«Du har tre sitater på rad i avsnitt to.»", "Velge det beste sitatet og kommentere det grundig", ["Legge til et fjerde sitat", "Gjøre sitatene kortere uten å si noe om dem", "Flytte alle til slutten"], "Ett sitat med kommentar gjør mer enn tre uten."],
+  ["«Avsnitt fire er det beste. Resten er mer overfladisk.»", "Undersøke hva avsnitt fire gjør, og gjøre det samme i de andre", ["Stryke avsnitt fire, så teksten blir jevn", "Flytte avsnitt fire først og ikke endre noe annet", "Skrive avsnitt fire enda lengre"], "Ros er også informasjon. Bruk det som virker, flere steder."],
+  ["To medelever er uenige om innledningen din.", "Finne ut hva hver av dem reagerer på, og velge selv", ["Skrive to innledninger", "Følge den som kom først", "Se bort fra begge"], "Du eier teksten. Tilbakemeldinger er råd, ikke ordre."],
+  ["«Språket er muntlig noen steder.»", "Lese teksten høyt og finne ord som «liksom», «skikkelig» og «greier»", ["Bytte ut alle korte ord med lange", "Skrive om hele teksten til passiv", "Be om å få vite karakteren"], "Finn stedene først. Å gjøre alt tungt løser ikke problemet."],
+  ["«Du bruker ordet ironi, men mener du ikke overdrivelse?»", "Slå opp begge begrepene og rette alle stedene", ["Bytte ut ordet med «humor»", "Stryke eksemplet", "Skrive «ironi eller overdrivelse»"], "Feil fagbegrep må rettes med det riktige, og du må forstå forskjellen."]
+];
+const TBR = ["Kontroller at teksten svarer på problemstillingen", "Flytt, slå sammen eller stryk avsnitt", "Styrk begrunnelser og belegg i hvert avsnitt", "Gjør setningene klare og varierte", "Rett rettskriving og tegnsetting"];
+const TBP = [["Les teksten én gang uten å kommentere", "Fortell hva du har forstått at teksten vil si", "Si hva som fungerer, og hvorfor", "Pek på det viktigste som kan bli bedre", "Foreslå én konkret endring"], ["Les alle kommentarene uten å forsvare deg", "Spør om det du ikke forstår", "Velg hvilke råd du vil følge", "Gjør de store endringene først", "Les korrektur til slutt"]];
+ferd({
+  id: "s12-respons", fag: "skriving", trinn: 12, kap: "Språkarbeid", navn: "Gi og bruke tilbakemeldinger", ikon: "↻", om: "Konkrete råd om andres tekster, og en plan for å gjøre din egen bedre.",
+  forklar: () => [
+    { t: "En god tilbakemelding peker på et **sted**, sier hva som **skjer** med leseren der, og foreslår gjerne et **neste steg**.", f: ark([["Lite nyttig", TBG[1][0], "rod"], ["Nyttig", TBG[1][1], "gronn"]]) },
+    { t: "Rett **de store tingene først**. Det er bortkastet å pusse kommaene i et avsnitt du kanskje skal stryke.", f: tid(TBR.map((x, i) => [String(i + 1), x]), { p: .4 }) },
+    { t: "Når du får kommentarer, er det ditt valg hva du vil følge. Men spør deg alltid: **Hvilket problem har leseren oppdaget?** Problemet kan være ekte selv om forslaget er dårlig.", f: ark([["Kommentar", TBT[0][0], "bla"], ["Problemet", "Avsnittet mangler en tydelig forbindelse til temaet.", "oransje"], ["Tiltak", TBT[0][1] + ".", "gronn"]]) },
+    "**Ros er også informasjon.** Når noen sier hva som virker, vet du hva du skal gjøre mer av.",
+    "**Vanlig feil:** å svare på kommentarene i stedet for i teksten. Må du forklare hva du mente, er det forklaringen som skulle ha stått der."
+  ],
+  oppgave(n, r) {
+    const h = "Gjelder kommentaren det som blir sagt, rekkefølgen, ordene eller belegget?";
+    if (n === 1) return r.sjanse(.55) ? kEn(r, TBB, TBK, { sp: "Hva gjelder kommentaren?", hint: h }) : pBest(r, TBG, { sp: "Hvilken tilbakemelding er mest nyttig?", hint: "Hvilken kan skribenten gjøre noe med?" });
+    if (n === 2) return r.sjanse(.6) ? kSort(r, TBB, TBK, { sp: "Hva gjelder kommentarene?", hint: h, k: 3 }) : pPar(r, TBG, { sp: "Koble den vage kommentaren til en bedre utgave.", hint: "Hva kan den vage kommentaren ha handlet om?", k: 3 });
+    if (n === 3) return r.sjanse(.4) ? pSort(r, TBG, { sp: "Kan skribenten bruke kommentaren til noe?", hint: "Peker den på et sted eller en endring?", kurver: ["Nyttig", "Lite nyttig"] }) : r.sjanse(.5) ? spm(r, TBT.map(x => ["Hvordan bruker du kommentaren best?", x[1], x[2], x[3], x[0]]), { hint: "Hvilket problem har leseren oppdaget?" }) : (l => ({ type: "rekke", sp: l === TBR ? "Sett arbeidet med å forbedre en tekst i en god rekkefølge." : l === TBP[0] ? "Du skal gi en medelev tilbakemelding. Sett stegene i rekkefølge." : "Du har fått kommentarer. Sett stegene i rekkefølge.", svar: l, hint: "Det store kommer før det lille.", losning: { t: "En rekkefølge som sparer arbeid:", f: tid(l.map((x, i) => [String(i + 1), x]), { p: .3 }) } }))(r.av([TBR, ...TBP]));
+    if (n === 4) return r.sjanse(.5) ? kSort(r, TBB, TBK, { sp: "Hva gjelder kommentarene?", hint: h }) : (l => ({ type: "par", sp: "Koble kommentaren til det beste tiltaket.", par: l.map(y => [y[0], y[1]]), hint: "Hvilket problem har leseren oppdaget?", losning: l.map(y => ({ t: y[3], f: ark([["Kommentar", y[0], "bla"], ["Tiltak", y[1], "gronn"]]) })) }))(r.trekk(TBT, 4));
+    if (r.sjanse(.5)) { const l = r.trekk(TBG, 5); return { type: "flervalg", sp: "Hvilke tilbakemeldinger kan skribenten bruke til noe?", riktige: l.slice(0, 2).map(y => y[1]), feil: l.slice(2).map(y => y[0]), hint: "Se etter et sted i teksten og et forslag.", losning: l.slice(2).map(y => ({ t: y[2], f: ark([["Vag", y[0], "rod"], ["Bedre", y[1], "gronn"]]) })) }; }
+    const v = r.trekk([0, 1, 2, 3], 3).sort((a, b) => (a === 3 ? .5 : a) - (b === 3 ? .5 : b)), i = r.hel(0, 1), a = r.av(TBB.filter(y => y[1] === i)), f = [r.av(TBB.filter(y => y[1] === 2)), r.av(TBB.filter(y => y[1] === 2 && y !== a)), r.av(TBB.filter(y => y[1] === 3))].filter((y, j, q) => q.indexOf(y) === j); return { type: "valg", sp: "Du har fått alle disse kommentarene. Hvilken bør du ta tak i **først**?", svar: a[0], feil: f.map(y => y[0]), hint: "Hvilken endring kan gjøre de andre kommentarene overflødige?", losning: { t: `Kommentaren gjelder ${i ? "strukturen" : "innholdet"}. Den kan føre til at hele avsnitt endres eller forsvinner. Språk og henvisninger retter du etterpå.`, f: ark([["Først", a[0], "gronn"], ...f.map(y => ["Etterpå", y[0], "graa"])], { p: .3 }) } };
+  }
+});
+
+/* ---------- Verb og samsvar på nynorsk ---------- */
+const NVK = [["A-verb", "verb med -a eller -ar i bøyningen: *kasta, kastar, kasta*"], ["E-verb", "verb med -er i presens og -te eller -de i preteritum: *lyser, lyste*"], ["Sterkt verb", "verb uten endelse i presens og med vokalskifte: *skriv, skreiv*"]];
+const NVV = [   // infinitiv, presens, preteritum, perfektum partisipp, klasse
+  ["kaste", "kastar", "kasta", "kasta", 0], ["vente", "ventar", "venta", "venta", 0], ["snakke", "snakkar", "snakka", "snakka", 0], ["danse", "dansar", "dansa", "dansa", 0], ["arbeide", "arbeider", "arbeidde", "arbeidd", 1], ["lyse", "lyser", "lyste", "lyst", 1], ["reise", "reiser", "reiste", "reist", 1], ["dømme", "dømmer", "dømde", "dømt", 1], ["høyre", "høyrer", "høyrde", "høyrt", 1], ["kjenne", "kjenner", "kjende", "kjent", 1],
+  ["skrive", "skriv", "skreiv", "skrive", 2], ["lese", "les", "las", "lese", 2], ["finne", "finn", "fann", "funne", 2], ["kome", "kjem", "kom", "kome", 2], ["ete", "et", "åt", "ete", 2], ["drikke", "drikk", "drakk", "drukke", 2], ["syngje", "syng", "song", "sunge", 2], ["halde", "held", "heldt", "halde", 2], ["bere", "ber", "bar", "bore", 2], ["bryte", "bryt", "braut", "brote", 2], ["sove", "søv", "sov", "sove", 2]
+];
+const NVF = [   // fyllsetninger: [riktig|feil…]
+  ["Ho [les|leser|lesar|lesa] avisa kvar morgon.", "«Lese» er sterkt og har ingen endelse i presens: *les*."],
+  ["Bussen [kjem|kommer|komer|kommar] klokka åtte.", "«Kome» heter *kjem* i presens."],
+  ["Han [skreiv|skrev|skriva|skrivde] tre brev i går.", "«Skrive» er sterkt: *skriv – skreiv – har skrive*."],
+  ["Vi har [funne|funnet|finna|funni] ei løysing.", "Sterke verb ender på *-e* etter «har»: *funne*."],
+  ["Dei [heldt|holdt|haldte|heldde] fast ved planen.", "«Halde» heter *heldt* i preteritum."],
+  ["Eg har [lese|lest|lesa|leset] romanen to gonger.", "Sterke verb ender på *-e* etter «har»: *lese*."],
+  ["Isen [braut|brøt|brytte|brøyt] under føtene hans.", "«Bryte» heter *braut* i preteritum."],
+  ["Koret [song|sang|syngde|sungte] heile kvelden.", "«Syngje» heter *song* i preteritum."],
+  ["Ho har [bore|båret|bærd|bera] sekken heile vegen.", "«Bere» heter *bore* etter «har»."],
+  ["Dei [ventar|venter|vent|ventur] på svar.", "«Vente» er et a-verb og får *-ar* i presens."],
+  ["Han [drakk|drikkte|drakka|drukka] opp kaffien.", "«Drikke» er sterkt: *drikk – drakk – har drukke*."],
+  ["Læraren [snakkar|snakker|snakk|snakkur] om romantikken.", "«Snakke» er et a-verb og får *-ar* i presens."],
+  ["Kva [et|eter|spiser|etar] du til frukost?", "«Ete» er sterkt og har ingen endelse i presens: *et*."],
+  ["Dei [dansa|danset|danste|dansade] til langt på natt.", "A-verb ender på *-a* i preteritum."]
+];
+const NSM = [   // samsvarsbøyning
+  ["Boka er [skriven|skrive|skrivne|skrevet] på 1800-talet.", "«Boka» er hunkjønn. Etter «er» får sterke verb *-en* i hankjønn og hunkjønn."],
+  ["Brevet er [skrive|skriven|skrivne|skrevet] med blyant.", "«Brevet» er intetkjønn. Da heter det *skrive*."],
+  ["Songane er [skrivne|skrive|skriven|skrevne] av ein ukjend diktar.", "«Songane» er flertall. Da heter det *skrivne*."],
+  ["Nøkkelen er [funnen|funne|funnet|finna].", "«Nøkkelen» er hankjønn: *funnen*."],
+  ["Pengane vart aldri [funne|funnen|funnet|funnene].", "«Pengane» er flertall: *funne*."],
+  ["Lovnaden er [broten|brote|brutt|brotne].", "«Lovnaden» er hankjønn: *broten*."],
+  ["Løftet er [brote|broten|brutt|brotne].", "«Løftet» er intetkjønn: *brote*."],
+  ["Reglane er [brotne|brote|broten|brutte].", "«Reglane» er flertall: *brotne*."],
+  ["Visa er [komen|kome|kommet|komne] frå Danmark.", "«Visa» er hunkjønn, og «kome» får *-en* etter «er»: *komen*."],
+  ["Gjestene er [komne|kome|komen|kommet].", "«Gjestene» er flertall: *komne*."],
+  ["Toget er [kome|komen|komne|kommet].", "«Toget» er intetkjønn: *kome*."],
+  ["Diktet er [lese|lesen|lesne|lest] av mange.", "«Diktet» er intetkjønn: *lese*."],
+  ["Døra er [stengd|stengt|stengde|stenga].", "«Døra» er hunkjønn: *stengd*. I intetkjønn heter det *stengt*, og i flertall *stengde*."],
+  ["Vindauget er [stengt|stengd|stengde|stenga].", "«Vindauget» er intetkjønn: *stengt*."],
+  ["Butikkane er [stengde|stengt|stengd|stenga].", "«Butikkane» er flertall: *stengde*."]
+];
+const NPR = [   // pronomen for ting + eiendomsord
+  ["Eg las boka. [Ho|Den|Det|Dei] var spennande.", "«Boka» er hunkjønn og heter *ho* på nynorsk."],
+  ["Kvar er nykelen? [Han|Den|Det|Ho] låg på bordet.", "«Nykelen» er hankjønn og heter *han*."],
+  ["Eg fann brevet. [Det|Han|Ho|Den] var gammalt.", "«Brevet» er intetkjønn og heter *det*."],
+  ["Hytta er lita, men [ho|den|han|det] har fin utsikt.", "«Hytta» er hunkjønn: *ho*."],
+  ["Romanen er lang, men [han|den|ho|det] er lett å lese.", "«Romanen» er hankjønn: *han*."],
+  ["Visa er gammal. Kven dikta [henne|den|han|ho seg]?", "«Visa» er hunkjønn. Som objekt kan du skrive *henne* eller *ho*."],
+  ["Døra knirkar. Du må smørje [ho|den|han|det].", "«Døra» er hunkjønn. *Ho* kan også brukes som objekt."],
+  ["Talen var god, men [han|den|ho|det] var for lang.", "«Talen» er hankjønn: *han*."],
+  ["Eg liker [boka mi|min bok|bok min|mi boka].", "På nynorsk står eiendomsordet vanligvis etter substantivet."],
+  ["[Huset til Kari|Karis hus|Kari sitt huset|Hus Karis] ligg ved sjøen.", "Nynorsk bruker helst «til» i stedet for s-genitiv."]
+];
+ferd({
+  id: "s12-nynorsk-boying", fag: "skriving", trinn: 12, kap: "Sidemål", navn: "Verb og samsvar på nynorsk", ikon: "skriv", om: "Sterke og svake verb, *boka er skriven*, og *ho* om ting.",
+  forklar: () => [
+    { t: "Den tryggeste veien til god nynorsk er å kunne **verbene**. Det er tre hovedgrupper.", f: tab([["Gruppe", "Presens", "Preteritum", "Har …"], ["a-verb", "kastar", "kasta", "kasta"], ["e-verb", "lyser", "lyste", "lyst"], ["sterke", "skriv", "skreiv", "skrive"]]) },
+    { t: "**Sterke verb har ingen endelse i presens.** Skriver du *leser* eller *skriver* på nynorsk, synes det med en gang.", f: ark([["Feil", "Ho leser avisa.", "rod"], ["Riktig", "Ho **les** avisa.", "gronn"]]) },
+    { t: "Etter **vere** og **verte/bli** retter partisippet av sterke verb seg etter subjektet. Etter **ha** er det alltid lik: *har skrive*.", f: tab([["Subjekt", "Partisipp"], ["Songen er", "skriven"], ["Boka er", "skriven"], ["Brevet er", "skrive"], ["Bøkene er", "skrivne"]]) },
+    { t: "Ting har også kjønn. Viser du tilbake til *boka*, skriver du **ho**. Viser du til *romanen*, skriver du **han**.", f: ark([["Hankjønn", "Romanen er lang, men **han** er god.", "bla"], ["Hunkjønn", "Boka er lang, men **ho** er god.", "rod"], ["Intetkjønn", "Diktet er langt, men **det** er godt.", "gronn"]]) },
+    "**Triks:** Er du i tvil om et verb er sterkt, sett det i preteritum. Endrer vokalen seg (*skriv – skreiv, finn – fann*), er det sterkt."
+  ],
+  oppgave(n, r) {
+    const h = "Er verbet sterkt? Da har det ingen endelse i presens.", h2 = "Finn kjønnet og tallet til subjektet.", F4 = ["infinitiv", "presens", "preteritum", "etter «har»"];
+    if (n === 1) { const v = r.av(NVV); return r.sjanse(.5) ? { type: "valg", sp: `Hva slags verb er **${v[0]}** på nynorsk?`, fig: tab([["Presens", "Preteritum"], [v[1], v[2]]]), valg: NVK.map(k => k[0]), svar: NVK[v[4]][0], hint: "Se på endelsen i presens, og på om vokalen endrer seg.", losning: { t: `**${NVK[v[4]][0]}** er ${NVK[v[4]][1]}.`, f: tab([["Presens", "Preteritum", "Har …"], [v[1], v[2], v[3]]]) } } : riktigF(r, NVF.slice(0, 5), { sp: "Velg riktig nynorskform.", hint: h }); }
+    if (n === 2) return r.sjanse(.5) ? riktigF(r, NVF, { sp: "Velg riktig nynorskform.", hint: h }) : riktigF(r, NPR, { sp: "Velg det som er riktig og vanlig på nynorsk.", hint: "Hvilket kjønn har substantivet?" });
+    if (n === 3) return r.sjanse(.5) ? (l => ({ type: "sorter", sp: "Hvilken gruppe hører verbet til på nynorsk?", kurver: NVK.map(k => k[0]), ting: l.map(v => [v[1], v[4]]), hint: "Alle ordene står i presens. Hva slutter de på?", losning: { t: "Bøyningen viser gruppen:", f: tab([["Presens", "Preteritum", "Gruppe"], ...l.map(v => [v[1], v[2], NVK[v[4]][0].toLowerCase()])]) } }))([0, 1, 2].flatMap(k => r.trekk(NVV.filter(v => v[4] === k), 2))) : riktigF(r, NSM, { sp: "Velg partisippet som passer til subjektet.", hint: h2 });
+    if (n === 4) { const v = r.av(NVV), i = r.hel(1, 3); return { type: "tekst", sp: `Skriv verbet **${v[0]}** på nynorsk.`, fig: tab([["Form", "Verb"], ...F4.map((f, j) => [f, j === i ? "?" : v[j]])]), les: `Skriv verbet ${v[0]} på nynorsk: ${F4[i]}`, svar: v[i], noye: true, hint: `Formen er **${F4[i]}**, og verbet er et ${NVK[v[4]][0].toLowerCase()}.`, losning: { t: `**${NVK[v[4]][0]}** er ${NVK[v[4]][1]}.`, f: tab([["Form", "Verb"], ...F4.map((f, j) => [f, v[j]])]) } }; }
+    if (r.sjanse(.5)) { const g = r.av([[["Songen", "Boka", "Brevet", "Bøkene"], ["skriven", "skriven", "skrive", "skrivne"], "skrive"], [["Nykelen", "Hytta", "Barnet", "Skoa"], ["funnen", "funnen", "funne", "funne"], "finne"], [["Bilen", "Avisa", "Toget", "Gjestene"], ["komen", "komen", "kome", "komne"], "kome"], [["Porten", "Døra", "Vindauget", "Butikkane"], ["stengd", "stengd", "stengt", "stengde"], "stengje"], [["Avtalen", "Lova", "Løftet", "Reglane"], ["broten", "broten", "brote", "brotne"], "bryte"], [["Salmen", "Visa", "Refrenget", "Songane"], ["sungen", "sungen", "sunge", "sungne"], "syngje"]]), a = r.trekk([0, 1, 2, 3], 3).sort(); const alt = [...new Set(g[1])]; return { type: "fyll", sp: `Sett inn riktig form av **${g[2]}**.`, tekst: a.map(j => `${g[0][j]} er [${[g[1][j], ...alt.filter(q => q !== g[1][j])].join("|")}].`).join(" "), hint: "Finn kjønn og tall på subjektet i hver setning.", losning: { t: "Partisippet retter seg etter subjektet:", f: tab([["Subjekt", "Partisipp"], ...g[0].map((q, j) => [`${q} er`, g[1][j]])]) } }; }
+    return { type: "merk", ...(x => ({ sp: "To av verbene har feil form på nynorsk. Trykk på dem.", tekst: x[0], hint: h, losning: { t: x[1], f: ark([["", x[0].replace(/\[([^\]]+)\]/g, "~~$1~~").replace(/~~/g, "**"), "rod"]]) } }))(r.av(NVM)) };
+  }
+});
+const NVM = [
+  ["Ho kjem inn, ser på bordet og [leser] brevet. Så [skriver] ho eit svar.", "Rett form: *les* og *skriv*. Begge er sterke verb."],
+  ["Songen er [skrevet] av ein lærar, og koret [sang] han første gong i 1890.", "Rett form: *skriven* og *song*."],
+  ["Eg har [lest] boka, og eg [synes] ho er betre enn filmen.", "Rett form: *lese* og *synest*."],
+  ["Barna [sover] når vi kjem, og ingen har [hørt] bilen.", "Rett form: *søv* og *høyrt*."],
+  ["Reglane vart [brutt], og styret [holdt] eit nytt møte.", "Rett form: *brotne* og *heldt*."],
+  ["Diktaren [bærer] på ein løyndom, men han [forteller] det til hunden.", "Rett form: *ber* og *fortel*."],
+  ["Mora [ventet] lenge, men sonen [kommer] aldri heim.", "Rett form: *venta* og *kjem*."],
+  ["Hunden [spiste] opp brevet, og ingen har [funnet] restane.", "Rett form: *åt* og *funne*."],
+  ["I dag [snakker] vi om romantikken. I går [snakket] vi om barokken.", "Rett form: *snakkar* og *snakka*."],
+  ["Ho [skrev] visa på ein kveld, og alle [sang] med på refrenget.", "Rett form: *skreiv* og *song*."],
+  ["Han [drikker] kaffi og [spiser] brødskiva si.", "Rett form: *drikk* og *et*."]
+];
+
+/* ---------- Tegn som styrer lesningen ---------- */
+const TGK = [["Kolon", "tegnet som sier «her kommer det»: forklaring, liste eller sitat"], ["Semikolon", "tegnet mellom to helsetninger som hører tett sammen"], ["Tankestrek", "tegnet foran et tillegg eller en overraskelse"], ["Bindestrek", "tegnet inni ord og mellom orddeler"]];
+const TGB = [   // tekst med __ der tegnet står
+  ["Diktet har ett tema__ savn.", 0, "Det som kommer etter, forklarer «ett tema»."], ["Faren sa det rett ut__ «Du må reise.»", 0, "Kolon innleder et sitat."], ["Tre ting går igjen__ snø, stillhet og låste dører.", 0, "Kolon innleder en liste."], ["Svaret er enkelt__ Hun ville ikke.", 0, "Kolon varsler forklaringen."], ["Sagaen er tydelig på ett punkt__ Æren går foran livet.", 0, "Det som kommer etter, sier hva punktet er."],
+  ["Holberg skrev komedier__ Wergeland skrev dikt.", 1, "To helsetninger settes opp mot hverandre uten bindeord."], ["Den ene broren reiser__ den andre blir.", 1, "To selvstendige setninger som hører tett sammen."], ["Vinden økte__ ingen sa noe.", 1, "To helsetninger. Semikolon er svakere enn punktum og sterkere enn komma."], ["Novellen er kort__ virkningen er stor.", 1, "To helsetninger som danner en kontrast."], ["Publikum lo__ kritikerne tidde.", 1, "To helsetninger som står mot hverandre."],
+  ["Han åpnet esken__ og den var tom.", 2, "Tankestreken lager en pause før overraskelsen."], ["Alle visste det__ alle unntatt henne.", 2, "Tankestreken innleder et tillegg som snur setningen."], ["Hun hadde ventet i tretti år__ forgjeves.", 2, "Tankestreken gir tyngde til det siste ordet."], ["Brevet kom fram__ sju år for sent.", 2, "Tankestreken setter av et poeng til slutt."], ["Han kunne alt om hester__ trodde han.", 2, "Tankestreken setter av en kommentar fra fortelleren."],
+  ["Hun studerer 1800__tallet.", 3, "Bindestrek mellom tall og ord."], ["De leser både dikt__ og romansamlinger.", 3, "Bindestreken erstatter den felles delen «samlinger»."], ["Han er med i EU__debatten.", 3, "Bindestrek etter en forkortelse."], ["Det var en ikke__voldelig protest.", 3, "Bindestreken holder sammen et sammensatt ord med «ikke»."], ["Hun samler på LP__plater.", 3, "Bindestrek etter en forkortelse."]
+].map(([a, b, c]) => [a.replace("__", " ▢ ").replace("1800 ▢ tallet", "1800▢tallet").replace(/(EU|LP|ikke) ▢ /, "$1▢").replace("dikt ▢ og", "dikt▢ og"), b, c]);
+const TGP = [   // galt, riktig, hvorfor, andre riktige
+  ["Diktet har to motiver, havet og døra.", "Diktet har to motiver: havet og døra.", "Det som kommer etter, forklarer «to motiver». Da passer kolon."],
+  ["Han var sytten hun var tolv.", "Han var sytten; hun var tolv.", "To helsetninger må skilles.", ["Han var sytten, hun var tolv.", "Han var sytten. Hun var tolv.", "Han var sytten, og hun var tolv.", "Han var sytten – hun var tolv.", "Han var sytten, men hun var tolv."]],
+  ["Romanen er fra 1800 tallet.", "Romanen er fra 1800-tallet.", "Tall og ord bindes sammen med bindestrek."],
+  ["Når diktet er slutt begynner stillheten.", "Når diktet er slutt, begynner stillheten.", "Sett komma etter en leddsetning som står først."],
+  ["Mannen, som bor i huset er redd.", "Mannen som bor i huset, er redd.", "Leddsetningen er nødvendig. Da settes komma bare etter den.", ["Mannen, som bor i huset, er redd."]],
+  ["Hun spurte hvem som ringte?", "Hun spurte hvem som ringte.", "Et indirekte spørsmål slutter med punktum."],
+  ["Forfatteren skriver at, natta er lang.", "Forfatteren skriver at natta er lang.", "Det skal ikke være komma etter «at».", ["Forfatteren skriver at «natta er lang»."]],
+  ["Nei jeg tror ikke det.", "Nei, jeg tror ikke det.", "Svarord som «ja» og «nei» skilles ut med komma."],
+  ["Hun likte dikt noveller og romaner.", "Hun likte dikt, noveller og romaner.", "Sett komma mellom leddene i en oppramsing, men ikke foran «og»."],
+  ["Eventyret er kort men skummelt.", "Eventyret er kort, men skummelt.", "Det skal alltid være komma foran «men»."],
+  ["Kan du komme Jonas?", "Kan du komme, Jonas?", "Navnet på den du snakker til, skilles ut med komma."],
+  ["Åsne Dahl lærer og forfatter, leder møtet.", "Åsne Dahl, lærer og forfatter, leder møtet.", "Et innskutt tillegg må ha komma på begge sider.", ["Åsne Dahl – lærer og forfatter – leder møtet."]],
+  ["Hvis du tier samtykker du.", "Hvis du tier, samtykker du.", "Sett komma etter en leddsetning som står først."],
+  ["Han leste brevet og hun så ut av vinduet.", "Han leste brevet, og hun så ut av vinduet.", "Sett komma mellom to helsetninger som er bundet sammen med «og»."]
+];
+const TGM = [   // betydningsforskjell
+  ["Hva betyr beskjeden «Vent, ikke gå»?", "Du skal bli der du er", ["Du skal gå med en gang", "Du skal gå først og vente etterpå", "Ingen venter på deg"], "Kommaet står foran «ikke». Da hører «ikke» sammen med «gå». Flytter du kommaet, blir meningen motsatt: *Vent ikke, gå*."],
+  ["Hva betyr setningen «Elevene, som hadde lest boka, fikk godteri»?", "Alle elevene hadde lest boka og fikk godteri", ["Bare noen av elevene fikk godteri", "Ingen av elevene hadde lest boka", "Elevene spiste mens de leste"], "Komma på begge sider gjør leddsetningen til en ekstraopplysning om alle."],
+  ["Hva betyr setningen «Elevene som hadde lest boka, fikk godteri»?", "Bare de som hadde lest boka, fikk godteri", ["Alle elevene hadde lest boka", "Alle elevene fikk godteri", "De som fikk godteri, måtte lese boka"], "Uten komma foran «som» peker leddsetningen ut hvilke elever det gjelder."],
+  ["Hva gjør anførselstegnene i setningen: Han ble tatt imot av «vennene» sine?", "De viser at det ikke var ekte venner", ["De viser at ordet er et navn", "De gjør ordet viktigere", "De viser at noen snakker"], "Anførselstegn kan markere avstand eller ironi."],
+  ["Hva gjør tankestreken i setningen: Hun fikk alt hun ønsket seg – nesten?", "Den lager en pause som gjør «nesten» viktig", ["Den viser at setningen er feil", "Den binder sammen to ord", "Den innleder et sitat"], "Leseren tror først at alt er bra. Så kommer korreksjonen."],
+  ["Hva gjør de tre prikkene i replikken: «Jeg har noe å si deg …»?", "De viser at noe er usagt", ["De viser at replikken er slettet", "De betyr det samme som punktum", "De viser at to snakker samtidig"], "Tre prikker lar setningen dø ut, og leseren fyller inn resten."],
+  ["Hva er forskjellen på «dikt- og visesamling» og «dikt og visesamling»?", "I den første er begge samlinger", ["Ingenting, tegnet er bare pynt", "I den første er det bare ett dikt", "I den andre er begge samlinger"], "Bindestreken viser at «samling» er utelatt: *diktsamling og visesamling*."]
+];
+ferd({
+  id: "s12-tegn", fag: "skriving", trinn: 12, kap: "Språkarbeid", navn: "Tegn som styrer lesningen", ikon: ": ; –", om: "Kolon, semikolon, tankestrek og de kommaene som endrer meningen.",
+  forklar: () => [
+    { t: "Tegn er **trafikkskilt**. De forteller leseren når det er stopp, når det bare er en pause, og når det kommer noe viktig.", f: tab([["Tegn", "Sier til leseren"], [".", "Stopp helt."], [";", "Stopp, men dette hører sammen."], [":", "Her kommer det."], ["–", "Vent … nå!"], [",", "Ta en liten pause."]]) },
+    { t: "**Kolon** ser framover. Det som kommer etter, er forklaringen, lista eller sitatet du nettopp har varslet.", f: ark([["Varsel", "Diktet har to motiver", "bla"], ["Kolon", ":", "oransje"], ["Det varslede", "havet og døra.", "gronn"]]) },
+    { t: "**Semikolon** krever en helsetning på begge sider. Prøv å bytte det ut med punktum. Går ikke det, er semikolon feil.", f: ark([["Riktig", "Den ene broren reiser; den andre blir.", "gronn"], ["Feil", "Den ene broren reiser; hvis han tør.", "rod"]]) },
+    { t: "Kommaet kan endre meningen. Uten komma foran *som* velger setningen ut noen. Med komma gjelder den alle.", f: ark([["Bare noen", "Elevene som hadde lest boka, fikk godteri.", "bla"], ["Alle", "Elevene, som hadde lest boka, fikk godteri.", "oransje"]]) },
+    "**Tankestrek** (–) har mellomrom på begge sider. **Bindestrek** (-) har det ikke. Bruk tankestreken sjelden, ellers mister den kraften."
+  ],
+  oppgave(n, r) {
+    const h = "To likestilte helsetninger får semikolon. Et tillegg eller en overraskelse får tankestrek. En varslet forklaring får kolon.";
+    if (n === 1) return r.sjanse(.6) ? kEn(r, TGB, TGK, { sp: "Hvilket tegn passer best i ruta?", hint: h }) : pBest(r, TGP, { sp: "Hvilken setning har riktig tegnsetting?", hint: "Les setningen høyt. Hvor stopper du?" });
+    if (n === 2) return r.sjanse(.6) ? kSort(r, TGB, TGK, { sp: "Hvilket tegn passer best i ruta?", hint: h, k: 3 }) : pBest(r, TGP, { sp: "Hvilken setning har riktig tegnsetting?", hint: "Let etter leddsetninger, oppramsinger og helsetninger.", m: 3 });
+    if (n === 3) return r.sjanse(.4) ? spm(r, TGM, { hint: "Les setningen med en tydelig pause der tegnet står." }) : pRett(r, TGP.filter(x => !/;/.test(x[1])), { sp: "Det mangler et tegn, eller et tegn står feil. Rett setningen.", hint: x => x[2] });
+    if (n === 4) return r.sjanse(.5) ? kSort(r, TGB, TGK, { sp: "Hvilket tegn passer best i ruta?", hint: h }) : pSort(r, TGP, { sp: "Er tegnsettingen riktig?", hint: "Sjekk komma, kolon, bindestrek og punktum.", kurver: ["Riktig", "Må rettes"] });
+    if (r.sjanse(.5)) { const l = r.trekk(TGP, 5); return { type: "flervalg", sp: "Hvilke setninger har **riktig** tegnsetting?", riktige: l.slice(0, 2).map(y => y[1]), feil: l.slice(2).map(y => y[0]), hint: "Let etter leddsetninger, oppramsinger og helsetninger.", losning: l.slice(2).map(y => ({ t: y[2], f: FE(y) })) }; }
+    return r.sjanse(.5) ? spm(r, TGM, { hint: "Les setningen med en tydelig pause der tegnet står." }) : { type: "sorter", ...(l => ({ sp: "Kan det stå semikolon i ruta?", kurver: ["Ja", "Nei"], ting: l.map(y => [y[0], y[1] === 1 ? 0 : 1]), hint: "Står det en helsetning på begge sider, og er de likestilte?", losning: { t: "Semikolon står mellom to helsetninger som hører tett sammen. Slik er de andre:", f: ark(l.filter(y => y[1] !== 1).map(y => [TGK[y[1]][0] + ". " + y[2], y[0]])) } }))([...r.trekk(TGB.filter(y => y[1] === 1), 3), ...r.trekk(TGB.filter(y => y[1] !== 1 && !/ingen sa|Hun ville ikke|Æren går/.test(y[0])), 3)]) };
+  }
+});
+
+/* ---------- Skrive i gammel stil ---------- */
+const STK = [["Sagastil", "nøktern og knapp: handling, replikk og ingen forklaring av følelser"], ["Eventyrstil", "muntlig fortellerstemme, formler, tretall og typiske figurer"], ["Folkevisestil", "strofer med rim eller omkved, faste vendinger og sprang i handlingen"], ["Romantisk stil", "følelser, utrop og en natur som har sjel"]];
+const STB = [
+  ["Ketil het en mann. Han var sønn av Orm. Han var høy og talte lite.", 0, "Personen presenteres med navn, ætt og kjennetegn."], ["«Dårlig vær i dag», sa Orm. Han dro spydet ut av skoen.", 0, "Underdrivelsen er typisk for sagaen."], ["Hun svarte ikke, men de så at hun ble rød, og så hvit.", 0, "Følelsen vises utenfra, og fortelleren kommenterer ikke."], ["Det ble talt mye om dette på tinget. Så gikk vinteren.", 0, "Tida går med en kort, nøktern setning."],
+  ["Så gikk han langt og lenger enn langt, og til slutt kom han til en liten, grå kone.", 1, "«Langt og lenger enn langt» er en eventyrformel."], ["Den tredje natta var det Tyrihans sin tur. Han hadde verken sverd eller vett, sa brødrene.", 1, "Tretallet og den undervurderte yngstemann hører til eventyret."], ["Trollet fikk slikt hastverk at det snublet i sitt eget skjegg.", 1, "Trollet er en typisk figur, og tonen er munter."], ["Og er de ikke døde, så lever de der ennå.", 1, "Dette er en avslutningsformel."],
+  ["Liti Kjersti gikk seg til brønnen hen / – så stilt faller duggen –", 2, "Linjen har rytme og blir fulgt av et omkved."], ["Han sadlet sin ganger så rød / og red gjennom skogen, den dype", 2, "«Ganger så rød» er en fast vending i visene."], ["Den første de møtte, var bruden så hvit, / den andre de møtte, var døden", 2, "Parallelle linjer og et brått sprang."], ["Hun kastet sin ring i det dypeste vann / – i lunden der dansen den går –", 2, "Omkvedet står for seg selv mellom tankestreker."],
+  ["O fjell! Du løfter min tanke mot stjernene!", 3, "Utrop og besjelet natur er typisk for romantikken."], ["Skogen hvisket navnet mitt, og jeg var ett med alt som lever.", 3, "Jeget smelter sammen med naturen."], ["Hvor stille er natta, hvor uendelig min lengsel!", 3, "Følelsen blir ropt ut, og natta speiler den."], ["I fossens brus hører jeg folkets eldste stemme.", 3, "Naturen og nasjonen smelter sammen."]
+];
+const STP = [   // moderne setning, saga-versjon, hvorfor
+  ["Han ble rasende og hatet broren sin.", "Han sa ingenting, men tok hendene bort fra bordet.", "Sagaen viser følelsen gjennom det folk gjør."],
+  ["Det var en forferdelig blodig kamp med mange tragiske dødsfall.", "Der falt ni menn.", "Sagaen teller og lar leseren reagere."],
+  ["Hun var verdens vakreste kvinne, syntes jeg.", "Hun ble regnet for den vakreste på øya.", "Sagaen gjengir hva folk mente, ikke hva fortelleren synes."],
+  ["«Au, dette gjør utrolig vondt!» ropte han.", "«Den traff», sa han og satte seg.", "Helten i sagaen underdriver."],
+  ["Tida gikk, og de tenkte ofte på det som hadde skjedd.", "Nå var alt rolig i to vintre.", "Tida måles nøkternt, uten å gå inn i tankene."],
+  ["Gunnhild, som er hovedpersonen her, var litt av en dame.", "Gunnhild het en kvinne. Hun var datter av Tore og var ikke lett å be.", "Personen presenteres med navn, ætt og en kort karakteristikk."],
+  ["Han var egentlig redd, men ville ikke vise det.", "Folk la merke til at han sjekket døra to ganger.", "Redselen blir synlig i en handling."],
+  ["Dette var starten på en konflikt som skulle vare i mange år.", "Mange sa siden at det hadde vært bedre om båten ble liggende på land.", "Sagaen varsler om det som kommer, med en kort bemerkning."],
+  ["De diskuterte lenge og ble endelig enige om en god løsning.", "De talte om saken til kvelden og skiltes som venner.", "Resultatet oppsummeres kort."],
+  ["Moren ble knust av sorg da sønnen døde.", "Moren la klærne hans i kista og låste den.", "Sorgen vises i det hun gjør."],
+  ["Det var ganske urettferdig, synes jeg.", "Mange mente at dommen var hard.", "Fortelleren holder sin egen mening utenfor."],
+  ["Han var kjempesterk og kunne løfte nesten hva som helst.", "Han bar en okse over elva og klaget ikke over vekten.", "En hendelse viser styrken bedre enn et adjektiv."]
+];
+const STF = [   // avsnitt i sagastil med ett stilbrudd: [setninger], nr, hvorfor, slag brudd (f føler, m moderne, e egen mening, s annen gammel stil)
+  [["Torgrim het en mann.", "Han bodde på en gård ved fjorden.", "Han var liksom litt deprimert.", "En kveld kom det tre menn til gården."], 2, "«Liksom» og «deprimert» er moderne, og sagaen setter ikke ord på følelsene.", "fm"],
+  [["De møttes ved elva.", "«Du er sen», sa Asgeir.", "Hjertet hans hamret av angst og lengsel.", "Så trakk han sverdet."], 2, "Sagaen går ikke inn i hjertet på personene.", "f"],
+  [["Om våren dro Unn til tinget.", "Hun la fram saken sin og talte godt.", "Lovmannen ga henne rett.", "Dette var et viktig skritt for likestillingen."], 3, "Kommentaren er skrevet av en moderne forteller.", "me"],
+  [["Skuta gikk til havs med tolv mann.", "O, du evige hav, hvor du kaller!", "Den tredje dagen fikk de storm.", "Fire av dem kom i land."], 1, "Utropet til havet er romantisk stil.", "s"],
+  [["Det var en gang en konge som hadde tre sønner.", "Han styrte over tre bygder.", "Han var rettferdig, men rask til sinne.", "Om vinteren kom det en islending til gården."], 0, "«Det var en gang» er en eventyrformel.", "s"],
+  [["Kåre svarte ikke på hilsenen.", "Folk merket seg det.", "Etter min mening var det uhøflig.", "Om høsten brant låven hans."], 2, "Sagafortelleren gir ikke sin egen mening.", "e"],
+  [["Da de kom fram, var gården tom.", "Det lå en øks på bordet.", "Ups, tenkte Hauk.", "De red hjem uten å si noe."], 2, "Utropet er moderne, og vi får vite hva han tenker.", "mf"],
+  [["Gro het en kvinne på Nes.", "Hun hadde makt over vinden, sa folk.", "Skogen gråt da hun gikk forbi, og jeg gråt med den.", "Hun giftet seg to ganger."], 2, "Den gråtende skogen og «jeg» hører til romantikken.", "sf"],
+  [["Bjarne og Torstein delte arven.", "Bjarne fikk skipet og Torstein gården.", "Verdiene ble estimert til cirka 400 000 kroner.", "Torstein syntes ikke om det, og det ble kjølig mellom dem."], 2, "Tallet og ordet «estimert» er moderne sakprosa.", "m"],
+  [["Ingen ville sitte ved siden av Skarde.", "Han så på de tomme plassene.", "«Her er det god plass», sa han.", "Han led av sosial ekskludering."], 3, "Forklaringen bruker et moderne faguttrykk. Replikken har alt sagt det.", "me"]
+];
+ferd({
+  id: "s12-stilart", fag: "skriving", trinn: 12, kap: "Tekst og tid", navn: "Skrive i gammel stil", ikon: "Þ ð", om: "Saga, eventyr, folkevise og romantikk: kjenn trekkene, og prøv dem selv.",
+  forklar: () => [
+    { t: "Den beste måten å forstå en stil på er å **prøve den**. Da merker du hva den gjør lett å si, og hva den nekter deg å si.", f: tab([["Stil", "Kjennetegn"], ["saga", "handling, replikk, underdrivelse"], ["eventyr", "formler, tretall, troll"], ["folkevise", "omkved, faste vendinger"], ["romantikk", "utrop, besjelet natur"]]) },
+    { t: "**Sagaen** viser, men forklarer ikke. Skriv det et kamera kunne ha sett og hørt.", f: ark([["Moderne", STP[0][0], "graa"], ["Sagastil", STP[0][1], "gronn"]]) },
+    { t: "Samme hendelse, fire stiler: En mann ser elva gå over breddene.", f: ark([["Saga", "Elva steg. «Vi bør flytte sauene», sa Orm.", "bla"], ["Eventyr", "Elva ble så stor, så stor at selv trollet måtte løfte på skjørtene.", "oransje"], ["Folkevise", "Og elva den steg, og elva den sang / – så tungt faller regnet –", "lilla"], ["Romantikk", "O ville elv! Du er min egen uro!", "gronn"]]) },
+    "**Vanlig feil:** å tro at gammel stil betyr gamle ord. Et *fordum* her og et *hin* der hjelper lite hvis fortelleren forklarer følelsene likevel.",
+    "**Bruk det i fagartikkelen:** Når du har prøvd å skrive en saga selv, er det lettere å forklare hva fortelleren *lar være* å si."
+  ],
+  oppgave(n, r) {
+    const h = "Er det nøkternt, muntlig med formler, sunget, eller fullt av følelser?";
+    if (n === 1) return r.sjanse(.5) ? kEn(r, STB, STK, { sp: "Hvilken stil er dette skrevet i?", hint: h }) : pBest(r, STP, { sp: "Hvilken setning er skrevet i **sagastil**?", hint: "Sagaen viser det man kan se og høre." });
+    if (n === 2) return kSort(r, STB, STK, { sp: "Hvilken stil er linjene skrevet i?", hint: h, k: r.hel(3, 4) });
+    if (n === 3) return r.sjanse(.5) ? pPar(r, STP, { sp: "Koble den moderne setningen til sagaversjonen.", hint: "Hva ville sagaen vist i stedet for å forklare?" }) : finnS(r, STF, { sp: "Avsnittet er skrevet i sagastil, men én setning bryter stilen. Hvilken?", hint: "Hvem forklarer, føler eller mener noe?" });
+    if (n === 4) return r.sjanse(.5) ? pSort(r, STP, { sp: "Er setningen i sagastil, eller er den moderne?", hint: "Får vi vite hva noen føler eller mener, er det neppe saga.", kurver: ["Sagastil", "Moderne"] }) : kAlle(r, STB, STK, ...(i => [i, { sp: `Hvilke linjer er skrevet i **${STK[i][0].toLowerCase()}**?`, hint: h, b: 4 }])(r.hel(0, 3)));
+    if (r.sjanse(.5)) { const x = r.av(STP), o = r.trekk(STP.filter(y => y !== x), 1)[0]; return { type: "valg", sp: "Du skal skrive setningen om til sagastil. Hvilken endring er best?", fig: sitat(x[0]), svar: x[1], feil: ["Bytte ut to ord med gamle ord, men beholde forklaringen", o[1], "Legge til «O, skjebne!» foran setningen"], hvis: { "Bytte ut to ord med gamle ord, men beholde forklaringen": "Det er ikke ordene, men fortellerholdningen som gjør sagaen.", "Legge til «O, skjebne!» foran setningen": "Utrop hører til romantikken.", [o[1]]: "Setningen er i sagastil, men handler om noe annet." }, hint: "Innholdet må være det samme, men vist utenfra.", losning: { t: x[2], f: ark([["Moderne", x[0], "graa"], ["Sagastil", x[1], "gronn"]]) } }; }
+    const x = r.av(STF); return { type: "valg", sp: `Hvorfor bryter den merkede setningen med sagastilen?`, fig: sitat(x[0].map((s, i) => i === x[1] ? `**${s}**` : s).join(" ")), svar: x[2], feil: r.trekk(STF.filter(y => ![...x[3]].some(b => y[3].includes(b))).map(y => y[2]), 3), hint: "Se på akkurat de ordene som står i setningen.", losning: { t: x[2], f: ark([["Stilbrudd", x[0][x[1]], "rod"]]) } };
   }
 });
 

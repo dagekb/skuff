@@ -109,19 +109,19 @@ function tallord(n) {
   return tall(n);
 }
 
-/* ---------- Tekst: T("**fet** {rod:ord} $\\frac{1}{2}$") -> HTML ---------- */
+/* ---------- Tekst: T("**fet** {rod:ord} $\\frac{1}{2}$") -> HTML. \\* og \\$ gir vanlige tegn: T("=B2\\*1,02") ---------- */
 const escT = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const FARGER = { rod: "var(--rod)", bla: "var(--bla)", gronn: "var(--gronn)", oransje: "var(--oransje)", lilla: "var(--lilla)", rosa: "var(--rosa)", graa: "var(--svak)" };
+const FARGER = { rod: "var(--rod)", bla: "var(--bla)", gronn: "var(--gronn)", oransje: "var(--oransje)", lilla: "var(--lilla)", rosa: "var(--rosa)", turkis: "var(--turkis)", graa: "var(--svak)" };
 // Tall og enhet, og korte regnestykker, skal ikke brytes over to linjer: «6 m», «10 − 8».
 const holdSammen = s => s.replace(/(^|[\s«(*])-(?=[a-zæøå])/g, "$1-\u2060").replace(/(^|[\s«(*])([a-zæøå])-(?=[a-zæøå]{1,3}(?![a-zæøå]))/g, "$1$2-\u2060").replace(/\d[\d,]*(?: [+−·:×] \d[\d,]*)+/g, m => m.length < 15 ? m.replace(/ /g, "\u00a0") : m).replace(/= (?=[−\d])/g, "=\u00a0")
   .replace(/(\d) (?=(?:mm|cm|dm|m|km|mil|mg|g|hg|kg|tonn|ml|cl|dl|l|liter|kr|kroner|min|timer|%|°C?|km\/t|m\/s)(?:[²³]|(?![a-zæøåA-ZÆØÅ])))/g, "$1\u00a0");
 function T(s) {
   if (s === undefined || s === null) return "";
-  const formler = [], t = String(s).replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
+  const formler = [], t = String(s).replace(/\\\*/g, "\uE002").replace(/\\\$/g, "\uE003").replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
   return holdSammen(escT(t)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
-    .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`)
+    .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|turkis|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`)
     .replace(/\{en:([^{}]*)\}/g, '<span lang="en" class="en">$1</span>').replace(/\n/g, "<br>")
-    .replace(/([(«]?)\uE000(\d+)\uE001([.,:;!?)»]*)/g, (_, foran, i, tegn) => { const l = formler[i], n = l.length - 1; return l.map((x, k) => { const a = k ? "" : foran, b = k === n ? tegn : ""; return a || b ? `<span class="fm">${a}${x}${b}</span>` : x; }).join("<wbr>"); });
+    .replace(/([(«]?)\uE000(\d+)\uE001([.,:;!?)»]*)/g, (_, foran, i, tegn) => { const l = formler[i], n = l.length - 1; return l.map((x, k) => { const a = k ? "" : foran, b = k === n ? tegn : ""; return a || b ? `<span class="fm">${a}${x}${b}</span>` : x; }).join("<wbr>"); }).replace(/\uE002/g, "*").replace(/\uE003/g, "$");
 }
 // Lange formler deles foran =, ⇒ og +/− på ytterste nivå, så linjen kan brytes på en smal skjerm.
 function delFormel(s) {
@@ -150,7 +150,7 @@ const DELNAVN = { 2: "halv", 3: "tredel", 4: "firedel", 5: "femdel", 6: "seksdel
 const brokTale = (t, n) => { const d = DELNAVN[n]; return !d || !/^\d{1,3}$/.test(t) ? "" : +t === 1 ? "en " + d : t + " " + (d === "halv" ? "halve" : d + "er"); };
 function tale(s) {
   const retning = /[↑↓←]/.test(s) && !/\$/.test(s);
-  return String(s == null ? "" : s).replace(/\$([^$]+)\$/g, (m, t) => " " + taleFormel(t) + " ").replace(/\{[a-z]+:([^{}]*)\}/g, "$1").replace(/\*+/g, "")
+  return String(s == null ? "" : s).replace(/\\\*/g, " ganger ").replace(/\\\$/g, " ").replace(/\$([^$]+)\$/g, (m, t) => " " + taleFormel(t) + " ").replace(/\{[a-z]+:([^{}]*)\}/g, "$1").replace(/\*+/g, "")
     .replace(/<[^>]*>/g, " ").replace(/_{2,}/g, " tom plass ").replace(/−/g, " minus ")
     .replace(/(^|[^\d/,.])(\d{1,3})\/(\d{1,4})(?![\d/])/g, (m, f, t, n) => f + (brokTale(t, n) || t + " delt på " + n)).replace(/[↑↓←→]/g, p => retning ? { "↑": " opp, ", "↓": " ned, ", "←": " til venstre, ", "→": " til høyre, " }[p] : " … ").replace(/(\d)\s*·\s*(\d)/g, "$1 ganger $2").replace(/(\d)\s*\+\s*(\d)/g, "$1 pluss $2")
     .replace(/(\d)\s:\s(\d)/g, "$1 delt på $2").replace(/=/g, " er lik ").replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, "").replace(/\s+/g, " ").trim();

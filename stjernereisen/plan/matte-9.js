@@ -1,7 +1,7 @@
 /* Planen for matte, 9. trinn. Formatet står i js/plan.js. Ferdighetene ligger i fag/matte-9.js, fag/matte-9b.js og fag/matte-9c.js. */
 plan("matte", 9, {
   sett: ["matte-9"],
-  kort: "Dette året handler mye om figurer og data. Du lærer formlikhet, Pytagoras, volum og overflate, og du lærer å se når tall og diagrammer lurer deg. Du regner på sjanser og lar datamaskinen kaste terningen.",
+  kort: "Dette året handler mye om figurer og data. Du lærer formlikhet, Pytagoras, volum og overflate, og du lærer å se når tall og diagrammer lurer deg. Du regner på sjanser og lar datamaskinen kaste terningen. Til slutt får du en forsmak på algebraen, funksjonene og økonomien på 10. trinn.",
   laere: [
     "Regne med sammensatte enheter som km/t, kr/kg, g/cm³ og liter per mil, og gjøre om mellom dem",
     "Beskrive trekanter, firkanter og andre figurer med egenskapene deres",
@@ -16,14 +16,13 @@ plan("matte", 9, {
     "Vise hvordan de samme tallene kan brukes til å støtte ulike syn",
     "Regne ut sannsynlighet i spill og i statistikk, med valgtre og krysstabell",
     "Simulere tilfeldige forsøk i Python og rette programmer som svarer feil",
-    "Få en god start på algebra, funksjoner og renter, som du møter igjen på 10. trinn"
+    "Få en forsmak på 10. trinn: kvadratsetninger, likningssett, rette linjer, vekstfaktor, sparing og lån"
   ],
   ikke: [
-    ["Kvadratsetningene som regnestrategi", 10],
-    ["Likningssett brukt på praktiske situasjoner", 10],
+    ["Mer om kvadratsetninger, likningssett, modeller, sparing og lån, som du bare får en forsmak på i år", 10],
+    ["Bevise med bokstaver at noe alltid stemmer", 10],
     ["Andregradsfunksjoner, brøkfunksjoner og eksponentialfunksjoner", 10],
-    ["Renter på sparing, lån og kredittkjøp", 10],
-    ["Å lage og vurdere matematiske modeller", 10],
+    ["Budsjett i regneark og skatt av lønn", 10],
     ["Sinus, cosinus og tangens i trekanter", 11],
     ["Standardavvik som mål på spredning", 12]
   ],
@@ -46,10 +45,10 @@ plan("matte", 9, {
       "m9-sannsyn": "KM13315", "m9-kombinatorikk": "KM13315", "m9-valgtre": "KM13315", "m9-krysstabell": "KM13315", "m9-store-tall": "KM13315 KM13311" } },
     { navn: "Simulering", om: "Bruk Python til å gjøre et forsøk tusenvis av ganger.", ferd: {
       "m9-simulering": "KM13311", "m9-simulering-feil": "KM13311 KM13315" } },
-    { navn: "Algebra på vei mot 10. trinn", om: "Parenteser, faktorisering, ulikheter og to ukjente. Fint å kunne før neste år.", ferd: {
+    { navn: "Algebra på vei mot 10. trinn", om: "En forsmak på 10. trinn: parenteser, kvadratsetninger, faktorisering og likningssett. Ulikhetene er repetisjon fra 8. trinn.", ferd: {
       "m9-parenteser": "", "m9-kvadratsetninger": "", "m9-faktorisering": "", "m9-likningssett": "", "m9-ulikheter": "" } },
-    { navn: "Funksjoner på vei mot 10. trinn", om: "Rette linjer, stigning og enkle modeller.", ferd: {
+    { navn: "Funksjoner på vei mot 10. trinn", om: "En forsmak på 10. trinn: stigningstall og enkle modeller med de rette linjene du kjenner fra 8. trinn.", ferd: {
       "m9-proporsjonal": "", "m9-stigningstall": "", "m9-modeller": "" } },
-    { navn: "Penger over tid", om: "Vekstfaktor, renter og lån.", ferd: { "m9-vekstfaktor": "", "m9-laan": "" } }
+    { navn: "Penger på vei mot 10. trinn", om: "En forsmak på 10. trinn: vekstfaktor, renter, sparing og lån.", ferd: { "m9-vekstfaktor": "", "m9-laan": "" } }
   ]
 });

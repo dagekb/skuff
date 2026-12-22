@@ -26,7 +26,7 @@ const lik = (x, d = 0) => { const y = rund(x, d); return (Math.abs(y - x) < 1e-9
 const RUNDAV = ["Rund av til et helt tall.", "Rund av til én desimal.", "Rund av til to desimaler.", "Rund av til tre desimaler."];
 const ta = (sp, v, d, losning, m = {}) => { const y = rund(v, d); return tl(Math.abs(y - v) < 1e-7 ? sp : `${sp} ${m.enhet === "kr" && !d ? "Rund av til hele kroner." : RUNDAV[d]}`, y, losning, { tol: .6 * 10 ** -d, ...m }); };   // svar med d desimaler
 const st = (t, ...l) => ({ t, f: F.steg(l) });                                                 // løsning: en setning og utregningen linje for linje
-const hv = (...l) => Object.fromEntries(l.filter(x => isFinite(x[0])).map(([x, t, d = 0]) => [tall(rund(x, d)), t]));      // egne meldinger til vanlige feil: hv([tall, tekst, desimaler], …)
+const hv = (...l) => Object.fromEntries(l.filter(x => isFinite(x[0])).map(([x, t, d = [0, 1, 2].find(i => Math.abs(rund(x, i) - x) < 1e-9) || 0]) => [tall(rund(x, d)), t]));      // egne meldinger til vanlige feil: hv([tall, tekst, desimaler], …)
 const srt = (sp, kurver, ting, losning, m) => ({ type: "sorter", sp, kurver, ting, losning, ...m });
 const fvg = (sp, riktige, feil, losning, m) => ({ type: "flervalg", sp, riktige, feil, losning, ...m });
 const stor = s => s[0].toUpperCase() + s.slice(1), NAVN = ["Amina", "Jonas", "Sara", "Emil", "Leila", "Oskar", "Thea", "Mikkel", "Ingrid", "Yusuf", "Nora", "Henrik", "Maja", "Filip", "Hanna", "Adrian", "Selma", "Elias"];
@@ -69,7 +69,7 @@ const RA = F.regneark, VARR = [["Skruer", 2], ["Planker", 89], ["Maling", 349], 
 ferdighet({
   id: "m11p-regneark", ...P1("Variabler, formler og regneark"), navn: "Formler i regneark", ikon: "=B2", om: "Celler, kopiering, faste referanser og funksjoner.",
   forklar: () => celler([
-    { t: "I et **regneark** har hver celle et navn, som B2: kolonne B, rad 2. En formel starter alltid med **=**. Da regner arket ut svaret, og svaret endres av seg selv når tallene endres.", f: RA([["Vare", "Stk", "Pris", "Sum"], ["Planker", "6", "89", "=B2*C2"], ["Maling", "2", "349", "=B3*C3"], ["I alt", "", "", "=SUMMER(D2:D3)"]], { merk: ["D2", "D3", "D4"], d: .3 }) },
+    { t: "I et **regneark** har hver celle et navn, som B2: kolonne B, rad 2. En formel starter alltid med **=**. Da regner arket ut svaret, og svaret endres av seg selv når tallene endres.", f: RA([["Vare", "Stk", "Pris", "Sum"], ["Bord", "6", "89", "=B2*C2"], ["Lakk", "2", "349", "=B3*C3"], ["I alt", "", "", "=SUMMER(D2:D3)"]], { merk: ["D2", "D3", "D4"], d: .3 }) },
     { t: "Når du **kopierer** en formel nedover, følger radnumrene med. =B2*C2 blir =B3*C3 i raden under. Derfor trenger du bare å skrive formelen én gang, selv om listen har tusen rader.", f: RA([["Antall", "Pris", "Sum"], ["6", "89", "=A2*B2"], ["2", "349", "=A3*B3"], ["9", "25", "=A4*B4"]], { merk: ["C2", "C3", "C4"], d: .3 }) },
     { t: "Noen ganger skal en referanse **ikke** flytte seg, for eksempel når timelønna står i én celle. Da setter du et dollartegn foran radnummeret: B$1. Raden er låst, og alle formlene bruker den samme cella.", f: RA([["Timelønn", "210"], ["Timer", "Lønn"], ["7", "=A3*B$1"], ["5", "=A4*B$1"], ["8", "=A5*B$1"]], { merk: ["B1", "B3", "B4", "B5"], d: .3 }) },
     { t: "**Prosentvis endring** fra B2 til C2 er =(C2−B2)/B2. Uten parentesen deler arket bare B2 på B2 og trekker 1 fra C2. Regneark følger de samme reglene for rekkefølge som du gjør.", f: RA([["Vare", "Før", "Nå", "Endring"], ["Strøm", "80", "100", "=(C2−B2)/B2"], ["", "", "Svar:", "25 %"]], { merk: ["D2", "D3"], d: .3 }) },

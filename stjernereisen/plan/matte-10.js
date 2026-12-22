@@ -19,7 +19,8 @@ plan("matte", 10, {
     ["Logaritmer og eksponentiallikninger som løses ved regning", 11],
     ["Rasjonale uttrykk og polynomdivisjon i full bredde", 11],
     ["Trigonometri: sinus, cosinus og tangens", 11],
-    ["Grenseverdier og derivasjon", 12],
+    ["Momentan vekstfart og derivasjon", 11],
+    ["Grenseverdier", 12],
     ["Vektorer", 12],
     ["Integrasjon", 13]
   ],

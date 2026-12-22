@@ -21,7 +21,7 @@ plan("engelsk", 1, {
     ["Lese små fortellinger på engelsk", 2],
     ["Skrive hele setninger på engelsk", 2],
     ["Ord som in, on, under og behind", 2],
-    ["Fortelle om noe som har skjedd før", 3],
+    ["Fortelle om noe som har skjedd før", 4],
     ["Regler for hvordan engelske setninger bygges", 3]
   ],
   kap: [
