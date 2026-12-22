@@ -314,3 +314,4 @@ msqrt{margin-right:var(--rotluft,0)}
 .parkn{hyphens:auto}
 @media (max-width:345px){.topp{gap:3px;padding:8px 7px}.topp a.hjem{font-size:14px}.pille{padding:4px 6px;font-size:15px}.diplom h1{font-size:30px}.skilt{font-size:15px;padding-left:9px;padding-right:9px}.stopp{transform:translateX(calc(sin(var(--i)*1.15)*24vw))}}
 .fk b{hyphens:auto;overflow-wrap:break-word;min-width:0}
+.otittel small{white-space:nowrap;flex:none}.otittel>span:first-child{min-width:0}
