@@ -141,7 +141,7 @@ Den som har flest når haugen er tom eller ingen kan ta mer på tre runder, vinn
     O(3, `Hvilket tall er det? a) ${fr(2, 3)} av tallet er 14. b) ${fr(4, 5)} av tallet er 36. c) ${fr(3, 10)} av tallet er 21.`, "a) 21 b) 45 c) 70"),
     O(4, `En bok er på 180 sider. Mehmet leste ${fr(1, 4)} på lørdag og ${fr(2, 5)} på søndag. a) Hvor mange sider er lest? b) Hvor stor del av boka er igjen?`, `a) 45 + 72 = 117 sider b) 63 av 180 sider er igjen. ${M(FR(63, 180) + "=" + FR(7, 20))}`),
     O(4, `Finn feilen. «${fr(3, 5)} av 45 er 75, for 45 : 3 = 15 og 15 · 5 = 75.»`, `Teller og nevner er byttet om. ${fr(3, 5)} er mindre enn en hel, så svaret må bli mindre enn 45. Riktig: 45 : 5 = 9, og 3 · 9 = 27.`),
-    O(5, `En kake er delt mellom fire venner. Lea tok ${fr(1, 3)}. Omar tok ${fr(1, 4)} av det som var igjen. Så tok Nils ${fr(1, 3)} av det som var igjen da, og Kim fikk resten. Hvem fikk mest? Tegn kaka som 12 like biter.`, `Lea 4 biter. Da er det 8 igjen, og Omar tar 2. Da er det 6 igjen, og Nils tar 2. Kim får 4. Lea og Kim fikk like mye, og mest.`)
+    O(5, `En kake er delt mellom fire venner. Lea tok ${fr(1, 3)}. Hassan tok ${fr(1, 4)} av det som var igjen. Så tok Nils ${fr(1, 3)} av det som var igjen da, og Kim fikk resten. Hvem fikk mest? Tegn kaka som 12 like biter.`, `Lea 4 biter. Da er det 8 igjen, og Hassan tar 2. Da er det 6 igjen, og Nils tar 2. Kim får 4. Lea og Kim fikk like mye, og mest.`)
   ] },
 
   { navn: "Oppgaver med brøk", ferd: ["m5-brok-tekst"], km: "KM13269 KM13267", antall: 1, inn: [

@@ -411,7 +411,7 @@ Skal du regne med tall på hver side av null, går du innom null. Det er en tryg
 
 **Samme side av null:** Finn forskjellen på avstandene til null.`, navn: "Avstand mellom to tall" },
     { tenk: "Loggen er på dag −60 i dag. Laget møtes hver sjette dag. Hvilke dager møtes de de fire neste gangene? Hvilket nummer har det møtet som er på selve oppskytingsdagen?", svar: "Dag −54, −48, −42 og −36. Fra −60 til 0 er det 60 dager, og 60 : 6 = 10. Det er altså det tiende møtet etter det første." },
-    { visste: "Den laveste temperaturen som er målt i Norge, er −51,4 °C, i Karasjok 1. januar 1886. Da Anders Celsius laget skalaen sin i 1742, satte han forresten 100 der vannet fryser, og 0 der det koker. Etter at han døde, ble den snudd. Ellers ville vi badet i 74 grader og gått på ski i 110." },
+    { visste: "Den laveste lufttemperaturen som er målt på bakken, er −89,2 °C, på forskningsstasjonen Vostok i Antarktis i juli 1983. Så kaldt blir det aldri der Fuglekongen skal. Da Anders Celsius laget skalaen sin i 1742, satte han forresten 100 der vannet fryser, og 0 der det koker. Etter at han døde, ble den snudd. Ellers ville vi badet i 74 grader og gått på ski i 110." },
     { gjor: `Tegn ei tallinje fra −10 til 10, og sett en brikke på 0. Dere trenger to terninger i hver sin farge, for eksempel rød og blå.
 
 - **Rød** terning er varme: Gå så mange steg mot høyre.

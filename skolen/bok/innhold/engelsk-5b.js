@@ -1,8 +1,6 @@
 /* Engelsk 5, kapittel 2. Tegningene og hjelperne kommer fra engelsk-5.js (BOKER["engelsk-5"].verktoy()). */
 BOKER["engelsk-5"].mer = [...(BOKER["engelsk-5"].mer || []), () => {
-  const { FJORD, LYSVANN, GUL, FAG, GRONN, MORK, GRAA, ROD, TRE, p, s, c, el, r, g, tx, fig, byste, figur, klapp, kamera, bom, morris, fjord, brygge, Les, Spm, pratDel, skilt, klar, O, W, ut } = BOKER["engelsk-5"].verktoy();
-  const boblen = (x, y, k = 1) => [[0, 0, 13], [26, -14, 9], [-22, -20, 10], [8, -38, 7], [-8, -58, 5], [30, -48, 5]].map(([a, b, q]) => c(x + a * k, y + b * k, q * k, "#cfe8ec", 'fill-opacity=".85" stroke="#fff" stroke-width="2"')).join("");
-  const maake = (x, y, k = 1) => g(x, y, k, p("M-26 -14C-10 -30 12 -26 22 -12C12 2 -14 4 -34 -4Z", "#fff") + p("M-30 -10C-14 -22 4 -20 8 -10C-4 0 -20 0 -30 -10Z", "#9aa7b5") + c(22, -22, 9, "#fff") + p("M29 -23L44 -18L29 -17Z", GUL) + c(24, -24, 2, MORK) + s("M-4 2V12M6 2V12", GUL, 3));
+  const { FJORD, LYSVANN, GUL, FAG, GRONN, MORK, GRAA, ROD, TRE, p, s, c, el, r, g, tx, fig, byste, figur, klapp, kamera, bom, morris, fjord, brygge, boblen, maake, Les, Spm, pratDel, skilt, klar, O, W, ut } = BOKER["engelsk-5"].verktoy();
   const aapning = () => fig(1000, 520, fjord(1000, 520, 250) + c(130, 70, 34, "#fff3c9") + g(700, 356, .62, morris({ stovler: false })) + p("M520 340C600 330 760 332 860 344V380H520Z", FJORD) + s("M540 344q18 -8 36 0t36 0M700 346q18 -8 36 0t36 0", LYSVANN, 4) + boblen(560, 318, .8)
     + brygge(-20, 410, 1040, 6) + r(-20, 414, 1040, 110, "#6f4a2c") + r(-20, 396, 1040, 24, TRE) + s("M-20 450H1020M-20 486H1020", "#5a3a20", 4)
     + g(430, 408, .98, figur("amara", { h: [44, -190], munn: "o" })) + g(476, 200, .9, r(-11, -8, 22, 30, GUL, 5) + s("M-9 -8Q0 -24 9 -8M-13 -8H13M-13 22H13", MORK, 4)) + g(268, 408, .9, kamera()) + g(212, 410, .92, figur("anjali", { h: [40, -150] })) + g(90, 410, .92, figur("andre", { v: [30, -196], h: [44, -206] })) + g(150, 214, 1, bom(196, -76)) + g(640, 412, .96, figur("theo", { v: [-26, -118], h: [26, -118] })) + g(592, 268, .34, klapp(["4", "9", "1"], { aapen: 20 })) + g(800, 412, .92, figur("dot", { v: [-52, -196], munn: "ler" })) + p("M744 222L684 194V276L744 248Z", "#f6f1e6") + r(742, 218, 15, 34, ROD, 4) + g(930, 412, .96, figur("elle", { v: [-12, -190], h: [12, -190], oye: "lukket" })) + r(912, 204, 15, 26, MORK, 5) + r(933, 204, 15, 26, MORK, 5), "Et filmopptak på en brygge. En jente i blå jakke løfter ei lykt. I vannet foran henne er det et grønt monster, og bak monsteret stiger det bobler. Rundt henne står folk med kamera, mikrofon, klappbrett og ropert.", 1000);
@@ -161,10 +159,10 @@ BOKER["engelsk-5"].mer = [...(BOKER["engelsk-5"].mer || []), () => {
 
       This morning I **hurried** down to the pier. Dolly **was** half full of water again! And there **was** something new. The seat in the middle **was** cracked.
 
-      I think somebody **used** our boat in the night. Somebody very, very heavy. But who **climbs** into a rowing boat in the dark, and what **does** he do there?
+      I think somebody **used** our boat in the night. Somebody very, very heavy. But who climbs into a rowing boat in the dark?
 
       PS: The boat **smelled** of fish. But it is a fishing boat, so that's OK.`, "empty = tømme; bucket = bøtte; plank = bordplanke; interested = interessert; decide = bestemme seg; tie = knyte fast; touch = ta på; dry = tørr; nothing = ingenting; seat = sete, benk; cracked = sprukket; heavy = tung; smell of = lukte av"),
-    Spm(["Hvordan vet Ebbe at båten ikke lekker?", "Han sjekket hver planke og fant ikke noe hull. Bunnen var også tørr til klokka ti om kvelden."], ["Hva tror han har skjedd?", "At noen som er veldig tung, har vært i båten om natta."], ["Nesten alle verbene er i fortid. Hvilke to er ikke det i setningen om den mørke natta, og hvorfor?", "<climbs> og <does>. Han spør hva slags noen som pleier å gjøre slikt."]),
+    Spm(["Hvordan vet Ebbe at båten ikke lekker?", "Han sjekket hver planke og fant ikke noe hull. Bunnen var også tørr til klokka ti om kvelden."], ["Hva tror han har skjedd?", "At noen som er veldig tung, har vært i båten om natta."], ["Hva er nytt ved båten fredag morgen?", "Benken i midten er sprukket."]),
     { tenk: "Hvem eller hva kan det være? Skriv gjettet ditt på engelsk, med ett bevis fra tekstene så langt. Du får vite svaret i kapittel 5.", linjer: 3, svar: "Her finnes det ikke noe fasitsvar ennå. For eksempel: <I think it is a big animal, because the boat smelled of fish.>" },
     "### Én form for alle\n\nEtter all bryet med <-s> i presens kommer det en god nyhet. I fortid er verbet likt for **alle**: <I waited, she waited, they waited>. De fleste verb får bare <-ed>.",
     { tab: [["Hva slags ord", "Hva du gjør", "Eksempel"], ["De fleste", "legg til <-ed>", "<look → looked>"], ["Slutter på e", "legg til <-d>", "<use → used, decide → decided>"], ["Konsonant + y", "<-ied>", "<empty → emptied, hurry → hurried>"], ["Kort vokal + én konsonant", "doble, så <-ed>", "<stop → stopped, drop → dropped>"]], t: "Mønstrene er de samme som for <-s> og <-ing>. Lærer du dem én gang, får du dem tre ganger." },
@@ -203,6 +201,6 @@ BOKER["engelsk-5"].mer = [...(BOKER["engelsk-5"].mer || []), () => {
   "Ferdig: <-ed> for alle. <Was> for én, <were> for flere og for <you>.",
   "Nei i fortid: <didn't> + grunnform. <It didn't rain.>",
   "Skrivemåten følger samme mønster i alle tre: stum e faller bort eller får bare <-d>, kort vokal gir dobbel konsonant, og y blir til i."
-], samf: klar(2, ["What do you usually do after school?", "Look out of the window. What is happening?", "Ask a friend three questions with “do” or “does”.", "What did you do yesterday? Say four things.", "How many times was Dolly full of water this week?"]) }
+], samf: klar(2, ["What do you usually do after school?", "Look out of the window. What is happening?", "Ask a friend three questions with “do” or “does”.", "What did you do yesterday? Say four things.", "Ebbe looked at Dolly on Friday morning. What was wrong?"]) }
   ]);
 }];

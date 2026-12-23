@@ -66,11 +66,11 @@ Rabbi Josjua reiste seg. «Den er ikke i himmelen», sa han, og det var et sitat
 
 Lenge etterpå spurte noen hva Gud gjorde da. Han lo, var svaret. «Barna mine har vunnet over meg», sa han.` },
     { f: treTegn(), t: "**Hvilket av de tre tegnene ville du blitt mest imponert av? Er det et argument?**" },
-    `Her slutter historien når folk forteller den for moro skyld. Men i Talmud fortsetter den. De andre stemte, og så stengte de Eliezer ute fra fellesskapet fordi han ikke ville gi seg. Han gråt da han fikk vite det. Den som fortalte det videre, syntes tydelig at de hadde gått for langt. De hadde flertallet. Hadde de rett til å være harde?`,
-    `### Hele Toraen på én fot
-En utålmodig mann kom en dag til lærerne i Jerusalem. «Lær meg hele Toraen mens jeg står på én fot!» sa han. Den første læreren jaget ham. Den andre het **Hillel**. Han svarte: «Det som er vondt for deg, skal du ikke gjøre mot andre. Det er hele Toraen. Resten er forklaring. Gå og lær.»
+    `Her slutter historien når folk forteller den for moro skyld. Men i Talmud fortsetter den. De andre stemte, og så stengte de Eliezer ute fra fellesskapet fordi han ikke ville gi seg. Han gråt da han fikk vite det. Fortellingen sier at det fikk vonde følger. De hadde flertallet. Men hadde de rett til å være så harde?`,
+    `### Hillels regel
+Kanskje kjenner du fortellingen om den utålmodige mannen som ville lære hele Toraen mens han sto på ett bein. Læreren **Hillel** svarte: «Det som er vondt for deg, skal du ikke gjøre mot andre. Resten er forklaring. Gå og lær.»
 
-Hillel levde litt før Jesus. Du kjenner igjen tanken: Den kalles **den gylne regel**, og den finnes i mange religioner og livssyn.`,
+Hillel levde litt før Jesus. Tanken kalles **den gylne regel**, og den finnes i mange religioner og livssyn. Men ordene er ikke helt like, og det kan bety mer enn du tror.`,
     { eks: "Jesus sa: «Alt dere vil at andre skal gjøre mot dere, skal dere gjøre mot dem.» Hillel sa: «Det som er vondt for deg, skal du ikke gjøre mot andre.» Er det samme regel?", los: ["**Finn det som er likt.** Begge ber deg bruke deg selv som mål.", "**Finn det som er ulikt.** Jesus sier hva du skal *gjøre*. Hillel sier hva du skal *la være*.", "**Prøv regelen på noe.** Minh sitter alene på bussen. Etter Hillel må du ikke plage ham. Etter Jesus bør du kanskje sette deg der.", "**Prøv omvendt.** Yusuf elsker å bli overrasket. Sindre hater det. Skal Yusuf overraske Sindre? Etter Hillel kan han stoppe og spørre: Hva er vondt for *ham*?", "**Konklusjon:** De ligner mye, men de kan gi litt ulike råd."], navn: "Å sammenligne to regler" }
   ], oppg: [
     { grad: 1, sp: `Skriv ordet.\na) avtalen mellom Gud og folket\nb) bønnen som begynner med «Hør, Israel!»\nc) den lille lua\nd) de ti som trengs`, svar: `a) pakten b) Sjema c) kippa d) minjan` },

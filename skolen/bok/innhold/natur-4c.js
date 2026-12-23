@@ -1,6 +1,6 @@
 /* Naturfag 4, kapittel 3: Ned fjellet. Skjelett, ledd og muskler, og kroppens ytre forsvar. Tegnesakene kommer fra natur-4.js */
 BOKER["natur-4"].mer = [...(BOKER["natur-4"].mer || []), () => {
-const { S, P, C, E, R, G, lem, TX, N, fig, scene, klipp, person, FOLK, strek, lapp, pil, buepil, lys, ruter, p, ny, hd, dyr, d, bilde, himmel, fjell, stein, tust, bjork, telt, stripe, dagbok, melding, koble, spor, VANN, VANNM, GRESS, STEIN } = BOKER["natur-4"].v();
+const { S, P, C, E, R, G, lem, TX, N, fig, scene, klipp, person, FOLK, strek, lapp, pil, buepil, lys, ruter, p, ny, hd, dyr, d, bilde, himmel, fjell, stein, tust, bjork, telt, stripe, dagbok, melding, koble, spor, gaatetavle, VANN, VANNM, GRESS, STEIN } = BOKER["natur-4"].v();
 const gjerde = (x1, x2, y, h = 70) => [...Array(Math.round((x2 - x1) / 54) + 1)].map((_, i) => R(x1 + i * 54 - 4, y - h, 8, h + 6, "#a9764e", 2, 2.2)).join("") + [.25, .55, .85].map(k => strek(`M${x1} ${rd(y - h * k)}H${x2}`, "#7a5c38", 3.4)).join("");
 /* Kapittelbildet: Reinvatnet */
 const bilde3 = () => scene(1000, 580, himmel(1000, 580, "#bfe3f5", "#f4fafc") + fjell(200, 260, 460, 220) + fjell(760, 260, 520, 230, "#98a0b5") + P("M0 240Q240 220 500 246T1000 236V580H0Z", "#b4c591", 2.6) + P("M0 300C160 280 420 286 560 300S860 320 1000 306V372C800 392 600 372 420 380S120 372 0 384Z", VANN, 2.6) + [[90, 330, 70], [300, 346, 90], [560, 334, 80], [820, 350, 80]].map(([x, y, b]) => lys(`M${x} ${y}q${b / 4} -6 ${b / 2} 0t${b / 2} 0`, 4)).join("") + P("M0 382Q300 366 560 380T1000 368V580H0Z", "#a2bb7e", 2.6)
@@ -79,5 +79,6 @@ return [
       { grad: 5, sp: "En festning har murer, vaktposter og soldater. Skriv en forklaring til en på sju år der kroppen er en festning. Hva er muren, hva er vollgraven, og hvem er soldatene? Skriv også én ting der sammenlikningen ikke passer.", linjer: 7, svar: "For eksempel: Muren er huden. Vollgraven er slimet, tårene og magesyren som stopper dem som prøver å snike seg inn. Soldatene er de hvite blodcellene inni kroppen. Det som ikke passer: En mur blir ikke hel av seg selv, men det gjør huden. Og i kroppen bor det også mange snille bakterier." }
     ] }
   ],
+  samf: gaatetavle(3),
   sam: ["**Skjelettet** holder kroppen oppe, beskytter organene og lager blod. Knokler møtes i **ledd**.", "**Muskler** kan bare dra. De er festet til knoklene med **sener** og jobber i par: biceps bøyer albuen, triceps strekker den.", "Musklene blir sterkere av at vi bruker dem, og så hviler.", "Det **ytre forsvaret** stopper mikrober: hud, slim, tårer, spytt, magesyre og gode bakterier.", "Et sår blør, størkner, får skorpe og gror. Skyll det rent, og la skorpen være i fred.", "Håndvask, søvn og **vaksiner** hjelper forsvaret."] }
 ]; }];

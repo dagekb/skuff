@@ -240,7 +240,7 @@ Oddny Vik vil ikke ha klumpen våt, så de legger den i en tett plastpose og kle
 
 ### Vis det til andre
 
-Et funn er ikke ferdig før andre kan kontrollere det. Når du presenterer en undersøkelse, bør leseren finne svar på seks ting: Hva lurte du på? Hva trodde du? Hva gjorde du? Hva målte du? Hva betyr det? Hva kan være feil? En tabell gir orden på tallene, og et diagram gjør det lett å sammenligne.`,
+Et funn er ikke ferdig før andre kan kontrollere det. Når du presenterer en undersøkelse, bør leseren finne svar på seks ting: Hva lurte du på? Hva trodde du? Hva gjorde du? Hva målte du? Hva betyr det? Hva kan være feil? En tabell gir orden på tallene, og et diagram gjør det lett å sammenligne. Før noe blir trykt i et forskningstidsskrift, leser andre forskere arbeidet og leter etter feil.`,
     { f: F.flyt(["Spørsmål", "Hypotese", "Framgangsmåte", "Resultat", "Konklusjon", "Feilkilder"], { farger: ["bla", "lilla", "oransje", "gronn", "rod", "graa"], d: -1 }), t: "Seks deler i en god rapport." },
     NOTAT(1, "Skiltet sier slagg. Tettheten er rundt 7,8 kg per liter, og slagg ligger rundt 3. **Skiltet stemmer ikke.** M.F. hadde rett i at vi burde se etter.\n\nMen vi vet ennå ikke hva klumpen er. Kanskje er det en klump jern fra det samme bruket? Da er bare halve skiltet feil."),
     { feil: "Mange tror at tunge ting synker og lette ting flyter.", rett: "Et skip på 50 000 tonn flyter, og en binders på ett gram synker. Det er tettheten som avgjør. Skipet er fullt av luft, så hele skipet sett under ett er mindre tett enn vannet." },

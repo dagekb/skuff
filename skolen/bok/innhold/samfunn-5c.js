@@ -14,7 +14,7 @@ V.abc = () => {
 // Akvedukt med vannrenne
 V.akvedukt = () => {
   const bue = (x, y, b, h) => `<path d="M${x} ${y + h}V${y + b / 2}a${b / 2} ${b / 2} 0 0 1 ${b} 0V${y + h}Z" fill="#cfe3ee"/>`;
-  return F.svg(580, 214, `<rect width="580" height="214" rx="8" fill="#cfe3ee"/><path d="M0 120Q60 60 130 96L130 214H0Z" fill="#8fae6b"/><path d="M0 190Q150 170 300 188T580 178V214H0Z" fill="#a9c084"/><path d="M84 62L480 72V196H84Z" fill="#d8b982" stroke="${G}" stroke-width="2"/>` + Array.from({ length: 9 }, (_, i) => bue(96 + i * 43, 82, 31, 40)).join("") + Array.from({ length: 9 }, (_, i) => bue(96 + i * 43, 136, 31, 62)).join("") + `<path d="M84 128H480" stroke="${G}" stroke-width="1.500"/><path d="M40 56L486 67" stroke="${FARGE.bla}" stroke-width="9"/><path d="M40 50L486 61" stroke="${G}" stroke-width="1.500"/><path d="M486 66q14 4 14 24v60" stroke="${FARGE.bla}" stroke-width="6" fill="none"/><path d="M486 178h76v-46l-38 -20l-38 20z" fill="#c4693a" stroke="${G}" stroke-width="2"/><path d="M516 178v-24h16v24z" fill="#5a3a16"/><circle cx="60" cy="172" r="5" fill="#8a5a3a"/><path d="M55 196l3 -20h5l3 20z" fill="${FARGE.rod}"/>` + F.tx(46, 34, "kilde i fjellet", { s: 15, a: "start", f: "bla" }) + F.tx(290, 48, "renna heller bare litt", { s: 15 }) + F.tx(524, 100, "byen", { s: 15 }), { maks: 540, alt: "En akvedukt: en lang bro med to rader buer. Øverst renner vannet fra en kilde i fjellet ned til byen." });
+  return F.svg(580, 214, `<rect width="580" height="214" rx="8" fill="#cfe3ee"/><path d="M0 120Q60 60 130 96L130 214H0Z" fill="#8fae6b"/><path d="M0 190Q150 170 300 188T580 178V214H0Z" fill="#a9c084"/><path d="M84 62L480 72V196H84Z" fill="#d8b982" stroke="${G}" stroke-width="2"/>` + Array.from({ length: 9 }, (_, i) => bue(96 + i * 43, 82, 31, 40)).join("") + Array.from({ length: 9 }, (_, i) => bue(96 + i * 43, 136, 31, 62)).join("") + `<path d="M84 128H480" stroke="${G}" stroke-width="1.500"/><path d="M40 56L486 67" stroke="${FARGE.bla}" stroke-width="9"/><path d="M40 50L486 61" stroke="${G}" stroke-width="1.500"/><path d="M486 66q14 4 14 24v60" stroke="${FARGE.bla}" stroke-width="6" fill="none"/><path d="M486 178h76v-46l-38 -20l-38 20z" fill="#c4693a" stroke="${G}" stroke-width="2"/><path d="M516 178v-24h16v24z" fill="#5a3a16"/><circle cx="60" cy="172" r="5" fill="#8a5a3a"/><path d="M55 196l3 -20h5l3 20z" fill="${FARGE.rod}"/>` + F.tx(46, 34, "kilde i fjellet", { s: 15, a: "start", f: "bla" }) + F.tx(300, 42, "renna heller bare litt", { s: 15 }) + F.tx(524, 100, "byen", { s: 15 }), { maks: 540, alt: "En akvedukt: en lang bro med to rader buer. Øverst renner vannet fra en kilde i fjellet ned til byen." });
 };
 // Romerriket rundt 117: en omtrentlig grense, klippet mot kysten. Provinsene øst for Eufrat ble gitt opp allerede året etter og er ikke med.
 V.romerkart = () => {
@@ -41,12 +41,12 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
   /* ---------- 4A ---------- */
   { navn: "Aten: byen som stemte", ferd: ["sf5-hellas"], km: "KM14695 KM14697", inn: [
     `For 2500 år siden fantes det ikke noe land som het Hellas. Det var hundrevis av små **bystater**, og hver av dem hadde egen hær, egne penger og egne lover. Høye fjell og mange øyer skilte dem fra hverandre. Likevel snakket de gresk alle sammen, trodde på de samme gudene og møttes til idrettsleker i **Olympia**.`,
-    { f: F.kart("europa", { d: -1, utsnitt: [34.6, 19, 41.6, 29.5], punkt: [["Aten", 37.98, 23.73, "bla", "h"], ["Sparta", 37.07, 22.43, "rod", "h"], ["Olympia", 37.64, 21.63, "oransje", "v"], ["Theben", 38.32, 23.32, "graa", "h"]], tekst: [["Egeerhavet", 39.2, 25.2, "bla", 12]] }), t: "Hellas er fullt av fjell, bukter og øyer. Byen Theben her er en annen enn Theben i Egypt." },
+    { f: F.kart("europa", { d: -1, utsnitt: [34.6, 19, 41.6, 29.5], punkt: [["Aten", 37.98, 23.73, "bla", "h"], ["Sparta", 37.07, 22.43, "rod", "h"], ["Olympia", 37.64, 21.63, "oransje", "v"], ["Theben", 38.32, 23.32, "graa", "v"]], tekst: [["Egeerhavet", 39.2, 25.2, "bla", 12]] }), t: "Hellas er fullt av fjell, bukter og øyer. Byen Theben her er en annen enn Theben i Egypt." },
     { tab: [["", "Aten", "Sparta"], ["Hvem styrte?", "Borgerne stemte over sakene.", "To konger, et råd av gamle menn og en forsamling."], ["Skole", "Gutter i rike familier lærte å lese, regne og spille lyre.", "Gutter flyttet i kaserne da de var sju år."], ["Kvinner", "Holdt seg mest hjemme og eide lite selv.", "Trente idrett og kunne eie jord."], ["Hvem dyrket maten?", "Bønder og slaver.", "**Heloter**, ufrie folk som bodde på jorda og ikke fikk flytte."], ["Kjent for", "skip, handel, teater og filosofi", "den beste hæren i Hellas"]], t: "To bystater. Det meste vi vet om Sparta, er skrevet av folk fra andre byer." },
     `### Et nytt styre
     I Aten hadde rike familier kranglet om makten i mange år. I **508 f.Kr.** fikk byen et nytt styre. Grekerne kalte det **demokrati**, av *demos* (folk) og *kratos* (makt).
 
-    Omtrent hver tiende dag gikk borgerne opp på en høyde i byen. Der sto de tett i tett, hørte på taler og rakk opp hånda. De stemte om skatt, krig, skip og veier. Dette kalles **direkte demokrati**, fordi alle borgerne stemte selv.`,
+    Omtrent førti ganger i året gikk borgerne opp på en høyde i byen. Der sto de tett i tett, hørte på taler og rakk opp hånda. De stemte om skatt, krig, skip og veier. Dette kalles **direkte demokrati**, fordi alle borgerne stemte selv.`,
     { f: F.flyt(["Et råd på 500 menn lager et forslag", "Borgerne møtes på høyden", "Den som vil, holder tale for eller mot", "Alle rekker opp hånda", "Flertallet bestemmer"], { d: -1 }), t: "Slik ble en lov til i Aten." },
     `De 500 i rådet ble ikke valgt. De ble **trukket ut**, omtrent som i et lotteri, og måtte gi seg etter ett år. Atenerne mente at valg ga makten til dem som var rike og flinke til å snakke. Med loddtrekning kunne hvem som helst få plassen.
 
@@ -66,7 +66,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     `### Hvor mye kunne vanlige folk bestemme?
     Nå har du møtt flere samfunn. Vi kan sammenligne dem ved å stille ett spørsmål: Hva kunne en vanlig person gjøre for å påvirke?`,
     { tab: [["Samfunn", "Hvem bestemte?", "Kunne vanlige folk påvirke?"], ["Egypt, 1150 f.Kr.", "farao", "Nesten ikke. Men da arbeiderne i Deir el-Medina ikke fikk lønna si i korn, la de ned arbeidet og satte seg ved templet. Det er den første streiken vi vet om, og de fikk korn."], ["Sparta, 450 f.Kr.", "to konger og et råd", "Litt. Når rådet skulle ha nye menn, ropte forsamlingen. Den som fikk høyest rop, vant."], ["Aten, 450 f.Kr.", "borgerne", "Mye for borgerne. Ingenting for de andre."], ["Norge, 2026", "Stortinget, som folk velger", "Alle borgere over 18 år kan stemme. Alle kan si meningen sin, skrive til politikere og demonstrere, også barn."]], t: "Hvem kan påvirke?" },
-    `I Norge stemmer vi sjelden over én og én sak. Vi **velger noen** som gjør det for oss. Det kalles **representativt demokrati**. Fem millioner mennesker får ikke plass på en høyde.`,
+    `I Norge stemmer vi sjelden over én og én sak. Vi **velger noen** som gjør det for oss. Det kalles **representativt demokrati**. Fem og en halv million mennesker får ikke plass på en høyde.`,
     { f: F.tidslinje([[-508, "Aten: borgerne stemmer selv", "bla"], [1000, "Tinget: frie menn møtes i Norge", "oransje"], [1814, "Norge får en grunnlov", "gronn"], [1913, "Kvinner får stemme på lik linje med menn", "rod"]], {}), t: "Noen steg på veien til demokratiet vi har. De to siste får du vite mer om senere." }
   ], oppg: [
     { grad: 1, sp: "Hvem fikk stemme i Aten? Skriv ja eller nei.\n\na) en fri mann med foreldre fra Aten\n\nb) kona hans\n\nc) en slave i huset\n\nd) en kjøpmann som hadde flyttet til byen", svar: "a) ja. b) nei. c) nei. d) nei." },
@@ -170,7 +170,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     Romerne skrev tall med bokstaver.`,
     { tab: [["I", "V", "X", "L", "C", "D", "M"], ["1", "5", "10", "50", "100", "500", "1000"]], t: "De sju tegnene." },
     { regel: "Legg sammen fra venstre. Men står et **mindre** tegn rett foran et **større**, trekker du det fra: IV er $5 - 1 = 4$, IX er $10 - 1 = 9$, og CM er $1000 - 100 = 900$.", navn: "Slik leser du romertall" },
-    { eks: "På lista på kontoret så vi når skolen kjøpte kartet: MCMXCVI. Hvilket år er det?", los: ["**M** er 1000.", "**CM** er $1000 - 100 = 900$.", "**XC** er $100 - 10 = 90$.", "**VI** er $5 + 1 = 6$.", "**Legg sammen:** $1000 + 900 + 90 + 6 = 1996$. Det stemmer."] },
+    { eks: "Skolen kjøpte kartet i MCMXCVI, hvis vi skriver det slik en romer ville ha gjort. Hvilket år er det?", los: ["**M** er 1000.", "**CM** er $1000 - 100 = 900$.", "**XC** er $100 - 10 = 90$.", "**VI** er $5 + 1 = 6$.", "**Legg sammen:** $1000 + 900 + 90 + 6 = 1996$. Det stemmer med lista på kontoret."] },
     { tenk: "Hva betyr MMIV, som står helt til høyre nederst på veggkartet?", svar: "MM er 2000, og IV er 4. Det er 2004." },
     `### Nye tanker i et gammelt rike
     I en av provinsene i øst levde **Jesus**. Etter hans død spredte kristendommen seg langs romernes veier og skip. I perioder ble de kristne forfulgt, fordi de ikke ville ofre til keiseren og gudene. I **313** fikk de lov til å tro fritt, og på slutten av 300-tallet ble kristendommen den offisielle troen i riket.
@@ -202,6 +202,8 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     Så syntes vi at øya ble så fin at det var synd om ingen så den. I et friminutt klatret Frida opp på en stol og tegnet den på veggkartet. Lars holdt stolen. Jeg sto vakt. Arket skrev vi på maskin hjemme hos meg og la det i leksikonet.
 
     Vi veddet om hvor lang tid det ville ta før noen oppdaget det. Lars trodde to dager. Jeg trodde en uke. Det tok tjueto år.
+
+    Pynten nederst laget vi også, med navnene og årstallet. Men tallet helt til venstre har ikke jeg tegnet. Det så jeg først da dere fant det.
 
     Noen av feilene laget vi med vilje, som ‘79 f.Kr.’. Andre visste vi ikke var feil. Jeg syntes bare at ‘innlandsstat’ var et fint ord.
 
