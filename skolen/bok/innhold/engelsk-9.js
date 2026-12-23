@@ -61,10 +61,10 @@ const verktoy = () => {
 
   /* ---------- Tavla og servietten ---------- */
   // Tavla ved enden av vogna
-  const tavle = (n, sted = "") => fig(900, 190, r(0, 0, 900, 190, "#dfe5e8") + r(12, 12, 876, 166, HVIT, 10, `stroke="#8e9ba2" stroke-width="5"`) + tx(44, 60, "TRAIN 1 · THE CANADIAN", { s: 28, a: "start", v: 800, f: BLAA }) + tx(44, 100, sted, { s: 25, a: "start", v: 550, f: BLEKK }) + tx(44, 152, "Minutes late:", { s: 34, a: "start", v: 700, f: BLEKK }) + tx(300, 158, String(n), { s: 62, a: "start", v: 800, f: n > 90 ? "#b5301f" : BLAA, font: SERIF }) + g(800, 142, 1, r(-60, 0, 120, 14, "#8e9ba2", 4) + r(-34, -10, 56, 11, "#b5301f", 5) + r(20, -9, 14, 9, "#3a3a3a", 3)), `Tavla om bord. ${sted}. Minutter for sent: ${n}.`, 620);
+  const tavle = (n, sted = "", tog = 1) => fig(900, 190, r(0, 0, 900, 190, "#dfe5e8") + r(12, 12, 876, 166, HVIT, 10, `stroke="#8e9ba2" stroke-width="5"`) + tx(44, 60, `TRAIN ${tog} · THE CANADIAN`, { s: 28, a: "start", v: 800, f: BLAA }) + tx(44, 100, sted, { s: 25, a: "start", v: 550, f: BLEKK }) + tx(44, 152, "Minutes late:", { s: 34, a: "start", v: 700, f: BLEKK }) + tx(300, 158, String(n), { s: 62, a: "start", v: 800, f: n > 90 ? "#b5301f" : BLAA, font: SERIF }) + g(800, 142, 1, r(-60, 0, 120, 14, "#8e9ba2", 4) + r(-34, -10, 56, 11, "#b5301f", 5) + r(20, -9, 14, 9, "#3a3a3a", 3)), `Tavla om bord. ${sted}. Minutter for sent: ${n}.`, 620);
   // Arvids serviett: forsinkelsen, punkt for punkt, og streken ved 90
   const PKT = [["Toronto", 0, 0, "Sun"], ["Capreol", 7.95, 40], ["", 19.75, 60, "Mon"], ["stuck", 24.17, 325], ["Sioux Lookout", 28, 325], ["Winnipeg", 35.58, 305], ["", 37.58, 215, "Tue"], ["Saskatoon", 51.92, 180], ["Edmonton", 61.92, 150], ["", 64.07, 66, "Wed"], ["Jasper", 70.58, 200], ["", 73.58, 95], ["stuck again", 78.9, 130], ["", 82.5, 345], ["Kamloops", 84.13, 345, "Thu"], ["", 88.08, 279], ["", 91.2, 234], ["Vancouver", 98.65, 94]];
-  const serviett = (n, { alt = "" } = {}) => { const X = t => 74 + t * 7.9, Y = m => 300 - m * .66, l = PKT.slice(0, n), hand = `font-family="'Kildeserif',Georgia,serif" font-style="italic"`; return fig(900, 360, r(0, 0, 900, 360, "#fdfcf8") + [...Array(18)].map((_, i) => [...Array(7)].map((_, j) => c(26 + i * 50, 28 + j * 51, 2.2, "#ebe7dc")).join("")).join("") + s("M74 40V300H862", "#5a6872", 4) + [100, 200, 300].map(m => s(`M68 ${Y(m)}H80`, "#5a6872", 4) + tx(60, Y(m) + 7, String(m), { s: 20, a: "end", v: 600, f: GRAA })).join("") + tx(60, 306, "0", { s: 20, a: "end", v: 600, f: GRAA }) + s(`M74 ${Y(90)}H862`, "#b5301f", 4, 'stroke-dasharray="14 9"') + tx(X(28), Y(90) - 10, "90", { s: 26, a: "middle", f: "#b5301f", v: 800 }) + [["Sunday", 0], ["Monday", 14.08], ["Tuesday", 37], ["Wednesday", 61.6], ["Thursday", 83.33]].map(([d, t], i) => (i ? s(`M${X(t)} 300V312`, GRAA, 3) : "") + tx(X(t) + 6, 332, d, { s: 20, a: "start", v: 600, f: GRAA })).join("") + s("M" + l.map(q => `${rd(X(q[1]))} ${rd(Y(q[2]))}`).join("L"), BLAA, 6) + l.map(q => c(X(q[1]), Y(q[2]), 7, BLAA)).join("") + l.filter(q => q[0] && q[0] !== "Toronto").map(q => { const M = { Capreol: [10, 22, "start"], stuck: [-14, 4, "end"], "Sioux Lookout": [4, -18, "start"], Winnipeg: [14, 6, "start"], Saskatoon: [2, -18, "middle"], Edmonton: [-10, 34, "end"], Jasper: [2, -18, "middle"], "stuck again": [-16, 51, "middle"], Kamloops: [-4, -18, "middle"], Vancouver: [-4, 34, "end"] }[q[0]] || [0, -18, "middle"]; return tx(X(q[1]) + M[0], Y(q[2]) + M[1], q[0], { s: 21, v: 600, f: BLEKK, a: M[2], font: SERIF }); }).join("") + g(846, 316, 1, ""), alt || `Arvids tegning på servietten: hvor mange minutter toget har vært for sent, fra Toronto til ${[...l].reverse().find(q => q[0])[0]}. Siste punkt: ${l[l.length - 1][2]} minutter. En rød strek står ved 90.`); };
+  const serviett = (n, { alt = "" } = {}) => { const X = t => 74 + t * 7.9, Y = m => 300 - m * .66, l = PKT.slice(0, n), hand = `font-family="'Kildeserif',Georgia,serif" font-style="italic"`; return fig(900, 360, r(0, 0, 900, 360, "#fdfcf8") + [...Array(18)].map((_, i) => [...Array(7)].map((_, j) => c(26 + i * 50, 28 + j * 51, 2.2, "#ebe7dc")).join("")).join("") + s("M74 40V300H862", "#5a6872", 4) + [100, 200, 300].map(m => s(`M68 ${Y(m)}H80`, "#5a6872", 4) + tx(60, Y(m) + 7, String(m), { s: 20, a: "end", v: 600, f: GRAA })).join("") + tx(60, 306, "0", { s: 20, a: "end", v: 600, f: GRAA }) + s(`M74 ${Y(90)}H862`, "#b5301f", 4, 'stroke-dasharray="14 9"') + tx(X(28), Y(90) - 10, "90", { s: 26, a: "middle", f: "#b5301f", v: 800 }) + [["Sunday", 0], ["Monday", 14.08], ["Tuesday", 37], ["Wednesday", 61.6], ["Thursday", 83.33]].map(([d, t], i) => (i ? s(`M${X(t)} 300V312`, GRAA, 3) : "") + tx(X(t) + 6, 332, d, { s: 20, a: "start", v: 600, f: GRAA })).join("") + s("M" + l.map(q => `${rd(X(q[1]))} ${rd(Y(q[2]))}`).join("L"), BLAA, 6) + l.map(q => c(X(q[1]), Y(q[2]), 7, BLAA)).join("") + l.filter(q => q[0] && q[0] !== "Toronto").map(q => { const M = { Capreol: [10, 22, "start"], stuck: [-14, 4, "end"], "Sioux Lookout": [4, -18, "start"], Winnipeg: [14, 6, "start"], Saskatoon: [2, -18, "middle"], Edmonton: [-10, 34, "end"], Jasper: [2, -18, "middle"], "stuck again": [-16, 51, "middle"], Kamloops: [-4, -18, "middle"], Vancouver: [0, 54, "end"] }[q[0]] || [0, -18, "middle"]; return tx(X(q[1]) + M[0], Y(q[2]) + M[1], q[0], { s: 21, v: 600, f: BLEKK, a: M[2], font: SERIF }); }).join("") + g(846, 316, 1, ""), alt || `Arvids tegning på servietten: hvor mange minutter toget har vært for sent, fra Toronto til ${[...l].reverse().find(q => q[0])[0]}. Siste punkt: ${l[l.length - 1][2]} minutter. En rød strek står ved 90.`); };
 
   /* ---------- Ruta ---------- */
   const STED = [["Toronto", 43.65, -79.38], ["Capreol", 46.71, -80.92], ["Sioux Lookout", 50.1, -91.92], ["Winnipeg", 49.89, -97.13], ["Saskatoon", 52.13, -106.67], ["Edmonton", 53.55, -113.49], ["Jasper", 52.87, -118.08], ["Kamloops", 50.67, -120.33], ["Vancouver", 49.27, -123.1]];
@@ -141,7 +141,7 @@ announcement = kunngjøring
 annoyed = irritert
 anyway = uansett, nåja
 apartment = leilighet (amerikansk)
-apologise for = unnskylde /ø-PÅLL-ø-djaiz/
+apologise for = be om unnskyldning for /ø-PÅLL-ø-djaiz/
 apology = unnskyldning /ø-PÅLL-ø-dji/
 application = søknad
 apply for = søke på
@@ -554,10 +554,8 @@ sigh = sukk /sai/
 silence = stillhet
 simile = sammenlikning med «som» /SIMM-ili/
 simply = rett og slett
-skinny = mager
 sled = slede
 sleeve = erme
-slim = slank
 snowshoe = truge
 solve = løse
 source = kilde /sååss/

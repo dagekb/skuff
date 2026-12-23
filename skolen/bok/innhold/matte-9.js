@@ -155,8 +155,34 @@ const stolper = (l, { b = 360, h = 190, topp } = {}) => { const M = topp || Math
 /* ---------- Oppgaver ---------- */
 const O = (grad, sp, svar, mer = {}) => ({ grad, sp, svar, ...mer });
 const abc = (inn, ...l) => inn + "\n\n" + l.map((x, i) => `${"abcdefgh"[i]}) ${x}`).join("\n\n"), svar = (...l) => l.map((x, i) => `**${"abcdefgh"[i]})** ${x}`).join("\n");
+/* ---------- Forsiden ---------- */
+// Mappa på et skrivebord: et sjøkart, et gammelt bilde av «Terna» og et stempel. Ingen kurs og ingen strøm er tegnet inn, for den gåten skal leseren løse selv
+const forside = () => {
+  const p = (d, f, s = "none", w = 2, m = "") => `<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${m}/>`, r = (x, y, b, h, f, m = "") => `<rect x="${x}" y="${y}" width="${b}" height="${h}" fill="${f}" ${m}/>`, t = (x, y, s, o = "") => `<text x="${x}" y="${y}" font-family="var(--bhode)" font-weight="700" ${o}>${s}</text>`;
+  let u = r(0, 0, 400, 400, "#5a3d2b"); for (let i = 0; i < 9; i++) u += r(0, i * 46 + 43, 400, 3, "#4a3123") + p(`M${(i * 97) % 260} ${i * 46 + 20}q60 ${i % 2 ? 7 : -7} 150 0`, "none", "#664733", 2);
+  // Mappa
+  u += `<g transform="rotate(-3 200 200)">` + r(36, 66, 340, 300, "#000", `fill-opacity=".28" rx="5"`) + p("M30 62V44q0-7 7-7h112q6 0 8 6l5 19z", "#cfa765") + r(30, 60, 340, 300, "#dcb878", `rx="5"`) + p("M30 74H370", "none", "#c49b58", 2) + r(48, 41, 88, 24, "#f7f1e1", `rx="2"`) + t(92, 60, "214", `font-size="20" fill="#33261c" text-anchor="middle" letter-spacing="2"`) + `</g>`;
+  // Sjøkartet
+  const rose = (x, y, q) => { let s = `<circle cx="${x}" cy="${y}" r="${q}" fill="none" stroke="#7a4b6d" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${q - 9}" fill="none" stroke="#7a4b6d" stroke-width="1"/>`; for (let g = 0; g < 360; g += 10) { const a = g * Math.PI / 180, i = g % 30 ? q - 5 : q - 9; s += p(`M${n1(x + q * Math.sin(a))} ${n1(y - q * Math.cos(a))}L${n1(x + i * Math.sin(a))} ${n1(y - i * Math.cos(a))}`, "none", "#7a4b6d", 1.2); } for (let g = 0; g < 360; g += 90) { const a = g * Math.PI / 180, e = (v, l) => `${n1(x + l * Math.sin(a + v))} ${n1(y - l * Math.cos(a + v))}`; s += p(`M${e(0, q - 11)}L${e(.6, 9)}L${x} ${y}z`, "#7a4b6d") + p(`M${e(0, q - 11)}L${e(-.6, 9)}L${x} ${y}z`, "#f4eeda", "#7a4b6d", 1); } return s + t(x, y - q - 5, "N", `font-size="15" fill="#7a4b6d" text-anchor="middle"`); };
+  let k = r(4, 6, 300, 250, "#000", `fill-opacity=".25"`) + r(0, 0, 300, 250, "#f4eeda") + r(9, 9, 282, 232, "#cfe4ec");
+  k += `<g clip-path="url(#m9kart)">` + p("M96 0Q112 34 150 44T196 92T238 128T262 176T300 206V0z", "#e2f0f3") + p("M128 0Q140 24 170 30T214 74T256 108T282 156T300 170V0z", "#eef6f5");
+  for (let i = 1; i < 6; i++) k += p(`M${i * 50} 0V250`, "none", "#9fbecb", .8) + p(`M0 ${i * 42}H300`, "none", "#9fbecb", .8);
+  k += p("M166 0L172 12L186 14L190 27L204 30L210 44L224 48L228 64L243 72L247 90L262 98L268 116L282 124L286 142L300 150V0z", "#ecd49a", "#6d5836", 1.8) + p("M206 14Q222 22 234 40M236 12Q252 24 264 50M262 14Q274 26 284 48", "none", "#cbb074", 1.4);
+  [[60, 40, 48], [112, 34, 31], [152, 150, 40], [160, 190, 55], [26, 70, 57], [76, 74, 62], [178, 118, 27], [262, 186, 9]].forEach(([x, y, n]) => { k += t(x, y, n, `font-size="10.5" fill="#6d8f9e" font-weight="500" text-anchor="middle"`); });
+  k += rose(216, 172, 32) + `</g>` + r(9, 9, 282, 232, "none", `stroke="#6d5836" stroke-width="1.6"`);
+  k += `<circle cx="198" cy="33" r="5" fill="#c1263b"/><g transform="translate(84 -34) scale(.8)">` + p("M52 170l5-13h12l5 13z", "#8b8578") + p("M57 157l2-24h8l2 24z", "#fff", "#8b2331", 1.4) + p("M58 149h10M59 141h8", "none", "#c1263b", 4) + r(58, 125, 10, 8, "#f2c14e", `stroke="#8b2331" stroke-width="1.2"`) + p("M56 125h14l-7-8z", "#8b2331") + p("M56 127L26 117V135zM70 127L100 117V135z", "#f2c14e", "none", 0, `fill-opacity=".75"`) + "</g>";
+  u += `<defs><clipPath id="m9kart"><rect x="9" y="9" width="282" height="232"/></clipPath><clipPath id="m9foto"><rect x="9" y="9" width="142" height="118"/></clipPath></defs><g transform="translate(66 92) rotate(2)">` + k + `</g>`;
+  // Bildet av båten
+  let b = r(4, 5, 160, 152, "#000", `fill-opacity=".3"`) + r(0, 0, 160, 152, "#f5f3ee") + `<g clip-path="url(#m9foto)">` + r(9, 9, 142, 118, "#c9c8c4") + p("M9 40Q40 30 74 38T151 30V62H9z", "#d8d7d3") + p("M9 84L30 78L52 82L84 74L118 81L151 76V92H9z", "#a5a49f") + r(9, 88, 142, 40, "#7c7c79");
+  b += `<g transform="rotate(7 82 96)">` + p("M84 20V98", "none", "#3c3b39", 2.4) + p("M87 22Q118 58 124 91L87 92z", "#f7f6f2", "#5a5956", 1.2) + p("M81 30Q66 64 48 93L81 92z", "#eceae5", "#5a5956", 1.2) + t(103, 78, "17", `font-size="15" fill="#3c3b39" text-anchor="middle"`) + p("M44 97H134L127 111Q124 114 118 114H62Q52 113 44 97z", "#efeeea", "#3c3b39", 1.6) + p("M46 101H132", "none", "#5a5956", 1.6) + `<circle cx="121" cy="86" r="4.6" fill="#4a4946"/>` + p("M114 98Q115 91 121 91T128 98z", "#5f5e5b") + `</g>`;
+  b += p("M9 112Q28 104 46 112T84 112T122 112T160 112V130H9z", "#6b6b68") + p("M20 121q10-5 20 0M66 122q12-6 24 0M112 120q10-5 20 0", "none", "#a9a8a4", 1.6) + `</g>` + t(80, 144, "«Terna», 1959", `font-size="12.5" fill="#4d4a44" text-anchor="middle" font-weight="500"`);
+  u += `<g transform="translate(20 214) rotate(-7)">` + b + p("M128 -13V24Q128 31 134 31T140 24V-7Q140 -17 131 -17T122 -7V18", "none", "#8d939b", 3.4) + `</g>`;
+  // Stempelet
+  u += `<g transform="translate(280 346) rotate(-7)" opacity=".88"><rect x="-92" y="-25" width="184" height="44" rx="5" fill="none" stroke="#b3202f" stroke-width="4.5"/>` + t(0, 8, "STRØKET", `font-size="32" fill="#b3202f" text-anchor="middle" letter-spacing="3"`) + `</g>`;
+  return F.svg(400, 400, `<g clip-path="url(#m9alt)">${u}</g><defs><clipPath id="m9alt"><rect width="400" height="400"/></clipPath></defs>`, { alt: "En mappe merket 214 på et skrivebord, med et sjøkart, et gammelt bilde av seilbåten Terna og et rødt stempel der det står STRØKET" });
+};
 const hj = { D, K, n1, tx, L, R, C, P, svg, inni, maal, graf, geo, linje, intervall, felt, stang, NM, kart, kompass, stiplet, ROM, rom, boks, prikker, tregren, venn, akse, kurve, bilag, dobbel, maskin, kode, ark, tabell, stolper, O, abc, svar };
-bok("matte-9", { navn: "Matte 9", under: "Mappe 214", fag: ["matte"], trinn: 9, sett: ["matte-9"], hj,
+bok("matte-9", { navn: "Matte 9", under: "Mappe 214", fag: ["matte"], trinn: 9, sett: ["matte-9"], hj, forside,
   om: D`Sommeren 1959 kom en sekstenåring i mål etter ti timer alene i en seilbåt, og ble strøket av lista. Hun hadde ikke rundet fyret, sa juryen. De hadde et kart og en klokke som beviste det. Nå ligger papirene foran deg: tolv bilag i en mappe, og du skal finne ut hvem som regnet riktig.
 
   For å klare det trenger du det du lærer på 9. trinn: fart og andre sammensatte enheter, formlikhet, Pytagoras, volum, statistikk, sannsynlighet og simulering. Du finner ut hvorfor reglene er sanne, før de står i ramme, og du får en forsmak på algebraen, funksjonene og økonomien på 10. trinn.
@@ -349,7 +375,7 @@ bok("matte-9", { navn: "Matte 9", under: "Mappe 214", fag: ["matte"], trinn: 9, 
       O(5, D`Snarveien «del på 3,6» gjelder bare km/t og m/s. Lag en tilsvarende snarvei mellom L/min og m³/t, og en mellom knop og m/s. Vis hvor tallene kommer fra.`, D`1 L/min er 60 L per time $=0,06$ m³/t: gang med 0,06. 1 knop er 1852 m på 3600 s: $1852:3600\approx 0,514$, så gang med 0,514 (omtrent halvparten).`)
     ] },
 /* ---------------------------------------------------------------- 1C */
-  { navn: "Pris, lønn og forbruk", ferd: ["m9-pris"], antall: [1, 0, 1, 1, 0], inn: [
+  { navn: "Pris, lønn og forbruk", ferd: ["m9-pris"], antall: [1, 0, 0, 1, 0], inn: [
       D`Regattaen i 1959 kostet 5 kroner å være med på. Var det mye? Vi vet ikke før vi sammenlikner med noe, for eksempel hva folk tjente i timen. Mange av valgene du tar med penger, handler om å finne prisen *per* noe: per kilo, per time, per kilometer eller per gang.
 
       **Enhetsprisen** er prisen delt på mengden. Enheten forteller deg igjen hva du skal dele: I kr/kg står kronene øverst.`,
@@ -418,7 +444,7 @@ bok("matte-9", { navn: "Matte 9", under: "Mappe 214", fag: ["matte"], trinn: 9, 
       O(3, D`Lyden går omtrent 340 m/s. Du ser et lyn og hører tordenen 6 sekunder etter. Hvor langt unna slo det ned? Hvorfor kan du regne som om du så lynet med en gang?`, D`$340\cdot 6=2040$ m, altså omtrent 2 km. Lyset går 300 000 km i sekundet, så det bruker så godt som ingen tid på 2 km.`),
       O(3, D`Et tre binder omtrent 20 kg CO₂ i året. En bil slipper ut 1,2 kg CO₂ per mil og kjører 12 000 km i året. Hvor mange trær må til for å binde det samme?`, D`1200 mil gir 1440 kg. $1440:20=72$ trær. (Tallet for treet er et grovt anslag og varierer med treslag og alder.)`),
       O(4, D`Hodan kjører til hytta, 180 km. Halve *strekningen* går i 60 km/t og resten i 90 km/t. Broren hennes kjører samme vei, men i 60 km/t i halve *tiden* og 90 km/t i resten. Hvem kommer først fram? Vis det ved å regne.`, D`Hodan: $90:60+90:90=2,5$ t. Broren har gjennomsnittsfarten 75 km/t og bruker $180:75=2,4$ t. Han er 6 minutter raskere, for han kjører lenger i høy fart.`),
-      O(4, D`En krone av «gull» veier 965 g og har volum 60 cm³. Gull har massetetthet 19,3 g/cm³ og sølv 10,5 g/cm³. Hva ville kronen veid i rent gull? Hvor mange gram gull mangler?`, D`$19,3\cdot 60=1158$ g. Den er 193 g for lett, så den er ikke av rent gull. (Det er ikke det samme som at det mangler 193 g gull, for det er byttet ut med noe annet: Er resten sølv, er $193:(19,3-10,5)\approx 22$ cm³ byttet.)`),
+      O(4, D`En krone av «gull» veier 965 g og har volum 60 cm³. Gull har massetetthet 19,3 g/cm³ og sølv 10,5 g/cm³. Hvor mye for lett er kronen? Hvor mange kubikkcentimeter er byttet ut, hvis resten er sølv?`, D`I rent gull ville den veid $19,3\cdot 60=1158$ g, så den er 193 g for lett. For hver kubikkcentimeter som er byttet ut med sølv, blir kronen $19,3-10,5=8,8$ g lettere. $193:8,8\approx 22$ cm³ er byttet, litt over en tredel av kronen.`),
       O(5, D`To elever går fra hver sin ende av en 9 km lang vei. Den ene går i 5 km/t og den andre i 4 km/t. En hund løper fram og tilbake mellom dem i 12 km/t til de møtes. Hvor langt løper hunden? Finn en måte som slipper alle de små turene.`, D`Elevene nærmer seg hverandre med $5+4=9$ km/t og møtes etter 1 time. Da har hunden løpt i 1 time: 12 km.`),
       O(5, D`Finn en påstand med en sammensatt enhet i en avis, på en matvare eller i en reklame. Skriv hva enheten betyr, regn den om til en annen, og vurder om tallet er rimelig.`, D`Åpen oppgave. En god besvarelse sier hva som er delt på hva, viser omregningen og sammenlikner med noe kjent.`)
     ] }

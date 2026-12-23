@@ -117,7 +117,7 @@ ferdighet({
 const KP = "Sannsynlighet";
 // Svar som brøk: godtar alle brøker med samme verdi, og forkorter i løsningen
 const kort = (t, m) => { const g = sfd(t, m) || 1; return t === 0 ? "0" : m / g === 1 ? String(t / g) : fr(t / g, m / g); }, likn = (t, m) => fr(t, m) + (sfd(t, m) > 1 ? "=" + kort(t, m) : "");
-const BR = (sp, t, m, hint, losning, hvis = [], mer = {}) => ({ type: "tall", sp, svar: [t, m], hint, losning, ...(hvis.length ? { hvis: Object.fromEntries(hvis.filter(([a, b]) => a * m !== t * b).map(([a, b, x]) => [a + "/" + b, x])) } : {}), ...mer });
+const BR = (sp, t, m, hint, losning, hvis = [], mer = {}) => ({ type: "tall", sp, svar: [t / (sfd(t, m) || 1), m / (sfd(t, m) || 1)], hint, losning, ...(hvis.length ? { hvis: Object.fromEntries(hvis.filter(([a, b]) => a * m !== t * b).map(([a, b, x]) => [a + "/" + b, x])) } : {}), ...mer });
 const TO = (() => { const l = []; for (let a = 1; a < 7; a++) for (let b = 1; b < 7; b++) l.push([a, b]); return l; })(), antSum = s => TO.filter(([a, b]) => a + b === s).length;
 // Tabell over summen av to terninger; merk(a, b) farger rutene
 const toTab = (merk = () => false, vis = (a, b) => a + b) => F.svg(250, 234, [...Array(7)].flatMap((_, i) => [...Array(7)].map((_, j) => { if (!i && !j) return ""; const x = 6 + j * 34, y = 4 + i * 32, k = i && j; return `<rect x="${x}" y="${y}" width="34" height="32" fill="${k ? merk(i, j) ? FARGE.gul : "var(--kort)" : FARGE.bla}" fill-opacity="${k ? 1 : .28}" stroke="${FARGE.graa}" stroke-width="1"/>` + F.tx(x + 17, y + 22, k ? vis(i, j) : i || j, { s: k ? 15 : 16, f: k && merk(i, j) ? "#1d1a2f" : "ink" }); })).join(""), { alt: "Summen av to terninger", maks: 300 });

@@ -20,7 +20,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
     D`Elleve tall på en linje. De ser ikke ut til å si noe særlig. Slik er det med de fleste data: Først når du ordner dem, regner ut noen få nøkkeltall og tegner dem, begynner de å fortelle. I dette kapitlet lærer du å beskrive en bunke tall med to spørsmål: Hvor er midten? Og hvor spredt er de?`],
   del: [
 /* ---------------------------------------------------------------- 6A */
-  { navn: "Sentralmål", ferd: ["m9-sentralmaal"], antall: [1, 1, 0, 1, 1], inn: [
+  { navn: "Sentralmål", ferd: ["m9-sentralmaal"], antall: [1, 1, 0, 1, 0], inn: [
       D`Et **sentralmål** er ett tall som skal stå for alle. Du kjenner tre fra før.
 
       - **Gjennomsnittet** er summen delt på antallet. Det er det hver ville fått hvis alt ble delt likt.
@@ -57,7 +57,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`Et fly har plass til 180. I år er gjennomsnittet 153 passasjerer. Selskapet sier at de kunne klart seg med et fly for 160. Hvilke tall ville du bedt om før du svarte?`, D`Fordelingen, ikke bare gjennomsnittet: medianen, det største tallet og hvor mange turer som hadde over 160. Er halvparten av turene helt fulle og resten halvtomme, må mange stå igjen på bakken med det lille flyet.`)
     ] },
 /* ---------------------------------------------------------------- 6B */
-  { navn: "Spredningsmål", ferd: ["m9-spredning"], antall: [1, 0, 1, 0, 1], inn: [
+  { navn: "Spredningsmål", ferd: ["m9-spredning"], antall: [1, 0, 1, 0, 0], inn: [
       D`To busser er notert med forsinkelse i minutter åtte dager på rad:`,
       { tab: [["Buss", "Forsinkelser, sortert", "Snitt"], ["Linje 1", "3, 4, 4, 5, 5, 5, 6, 8", "5"], ["Linje 2", "0, 0, 1, 2, 3, 8, 11, 15", "5"]] },
       D`Begge er i gjennomsnitt fem minutter for seine. Likevel er de helt ulike å være passasjer på. Linje 1 kan du planlegge etter. Linje 2 kan du ikke stole på. Forskjellen er **spredningen**, og et sentralmål sier ingenting om den.
@@ -126,7 +126,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(3, D`Boksplottene viser tiden to personer bruker på samme sudokutype, 40 ganger hver. Hvem er vanligvis raskest? Hvem har den beste enkelttiden? Omtrent hvor mange av tidene til A er under 8 minutter? Hvem ville du satset på hvis det gjelder å bli ferdig innen 14 minutter?`, D`B er vanligvis raskest (median 10 mot 11). A har den beste tiden (4 mot 7 minutter). Omtrent 10 av tidene til A er under 8, en firedel av 40. B har øvre kvartil 12 og klarer 14 minutter mer enn tre av fire ganger. A har øvre kvartil 15 og klarer det sjeldnere.`, { f: boks([["A", [4, 8, 11, 15, 22], "bla"], ["B", [7, 9, 10, 12, 18], "oransje"]], 0, 25, 5, { enhet: "minutter" }), bred: true }),
       O(3, D`Et boksplott viser svømmetidene til 48 personer. Nedre kvartil er 62 sekunder og øvre kvartil 80 sekunder. Omtrent hvor mange svømte på mellom 62 og 80 sekunder? Hvor mange brukte mer enn 80?`, D`Omtrent 24, den midterste halvdelen. Omtrent 12.`),
       O(4, D`Lag et tallsett med åtte tall som passer til boksplottet 2, 4, 9, 11, 20 (minst, nedre kvartil, median, øvre kvartil, størst). Finnes det flere?`, D`For eksempel 2, 4, 4, 8, 10, 10, 12, 20. Ja, mange. Boksplottet bestemmer ikke alle tallene.`),
-      O(4, D`Fyrjournalen er tegnet med juryens klokke. Hvordan ville boksplottet sett ut hvis klokka på fyret gikk 60 minutter feil? Hva ville vært likt?`, D`Hele figuren ville flyttet seg 60 minutter langs tallinja. Boksen, strekene og alle bredder ville vært nøyaktig de samme. Derfor kan du ikke oppdage en slik feil ved å se på spredningen.`),
+      O(4, D`Fyrjournalen er tegnet med juryens klokke. Hvordan ville boksplottet sett ut hvis fyrvokteren hadde skrevet alle tidene ti minutter for sent? Hva ville vært likt?`, D`Hele figuren ville flyttet seg ti minutter langs tallinja. Boksen, strekene og alle bredder ville vært nøyaktig de samme. Derfor kan du ikke oppdage en slik feil ved å se på spredningen.`),
       O(5, D`To skoler vil vise at de har de beste resultatene. Den ene viser gjennomsnittet, den andre et boksplott. Hva kan skjules i et gjennomsnitt, og hva kan skjules i et boksplott? Lag et eksempel på hver.`, D`Gjennomsnittet skjuler spredningen: 3, 3, 3, 3 og 1, 1, 5, 5 er like. Boksplottet skjuler hvor mange som er målt, og om det er to klumper: 1, 1, 1, 1, 9, 9, 9, 9 får en boks fra 1 til 9, enda ingen ligger i midten.`)
     ] },
 /* ---------------------------------------------------------------- 6D */

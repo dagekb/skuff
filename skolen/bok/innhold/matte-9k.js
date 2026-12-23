@@ -49,7 +49,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`$y$ er proporsjonal med $x$, og $z$ er omvendt proporsjonal med $y$. Hva er sammenhengen mellom $z$ og $x$? Bevis det.`, D`$y=kx$ og $z=\frac{m}{y}=\frac{m}{kx}$. Da er $z\cdot x=\frac{m}{k}$, som er et fast tall. De er omvendt proporsjonale.`)
     ] },
 /* ---------------------------------------------------------------- 11B */
-  { navn: "Stigningstall og to punkter", ferd: ["m9-stigningstall"], antall: [0, 1, 1, 1, 1], inn: [
+  { navn: "Stigningstall og to punkter", ferd: ["m9-stigningstall"], antall: [0, 1, 1, 0, 0], inn: [
       D`I $y=ax+b$ sier $a$ hvor mye $y$ endrer seg når $x$ øker med 1. Det kalles **stigningstallet**. $b$ er **konstantleddet**, verdien av $y$ når $x=0$. Har du formelen, er det lett å tegne linja. Nå skal vi motsatt vei: fra linja til formelen.`,
       { f: graf({ x: [-1, 8], y: [-2, 12], b: 330, h: 330, steg: 1, stegY: 1, f: [{ f: x => 2 * x - 1, farge: "bla" }], linje: [{ x1: 2, y1: 3, x2: 6, y2: 3, farge: "oransje" }, { x1: 6, y1: 3, x2: 6, y2: 11, farge: "rod" }], punkt: [{ x: 2, y: 3, farge: "ink" }, { x: 6, y: 11, farge: "ink" }] }, M => tx(M.X(4), M.Y(3) + 34 - 16, "4 bort", { s: 15.5, f: "oransje" }) + tx(M.X(6) + 8, M.Y(7) + 5, "8 opp", { s: 15.5, f: "rod", a: "start" })), t: D`Fra $(2,3)$ til $(6,11)$ er det 4 bort og 8 opp. Da er det 2 opp for hver 1 bort.` },
       { regel: D`Går en linje gjennom $(x_1,y_1)$ og $(x_2,y_2)$, er stigningstallet
@@ -87,7 +87,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`En trekant har hjørnene $A=(0,0)$, $\;B=(4,2)$ og $C=(3,4)$. Vis på to måter at den er rettvinklet, med stigningstall og med Pytagoras.`, D`$AB$ har stigning $\frac{1}{2}$ og $BC$ har $\frac{2}{-1}=-2$. Produktet er −1. $AB^2=20$, $\;BC^2=5$ og $AC^2=25$, og $20+5=25$.`)
     ] },
 /* ---------------------------------------------------------------- 11C */
-  { navn: "Lineære modeller", ferd: ["m9-modeller"], antall: [1, 0, 1, 1, 0], inn: [
+  { navn: "Lineære modeller", ferd: ["m9-modeller"], antall: [1, 0, 1, 0, 0], inn: [
       D`En **modell** er en forenklet beskrivelse av noe virkelig. Endrer noe seg like mye hver gang, passer en rett linje. Da er $b$ verdien ved start, og $a$ endringen for hver enhet. En tank med 900 liter som lekker 12 liter i timen, har $V=900-12t$. Her er stigningstallet negativt, og det er riktig, for det blir mindre vann i tanken.
 
       I virkeligheten ligger målinger sjelden på en helt rett linje. Punktene under viser hvor stor andel av befolkningen som leste papiravis en vanlig dag. $x$ er antall år etter 2016.`,

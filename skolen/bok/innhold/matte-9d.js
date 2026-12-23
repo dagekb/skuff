@@ -28,7 +28,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
     D`Hvor mye er tjuetre pøser? Og hvor dypt ville vannet stått i bunnen av båten? For å svare må vi regne ut volumet av noe som verken er en eske eller en sylinder. Vi begynner enkelt og bygger opp formlene én etter én. Ingen av dem skal du måtte tro på uten å ha sett hvorfor.`],
   del: [
 /* ---------------------------------------------------------------- 4A */
-  { navn: "Prisme og pyramide", ferd: ["m9-prisme"], antall: [1, 1, 0, 1, 0], inn: [
+  { navn: "Prisme og pyramide", ferd: ["m9-prisme"], antall: [0, 1, 0, 1, 0], inn: [
       D`Et **prisme** har samme form hele veien. Skjærer du det i skiver på tvers, blir alle skivene like. Volumet er derfor arealet av én skive, **grunnflata** $G$, ganget med hvor langt prismet er. Den lengden kaller vi høyden $h$, også når prismet ligger på siden.`,
       { rad: [{ f: rom([ROM.telt(3, 2, 6, { k: 24, t: ["b", "h", ""] })], { maks: 250 }), t: "Liggende prisme: Grunnflata er trekanten foran." }, { f: STABEL(false), t: "Tolv like skiver." }, { f: STABEL(true), t: "Skjøvet på skrå: like mye papir." }] },
       D`En stabel med ark viser noe nyttig. Skyver du den på skrå, endrer formen seg, men volumet er det samme, for det er de samme arkene. Slik er det alltid: *Har to figurer like store skiver i alle høyder, har de like stort volum.* Denne ideen kommer til å gi oss både kjeglen og kula.
@@ -42,7 +42,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       { regel: D`Prisme: $\;V=G\cdot h\qquad$ Pyramide: $\;V=\frac{G\cdot h}{3}$
 
         Høyden måles alltid vinkelrett på grunnflata.`, navn: "Volum av prisme og pyramide" },
-      { eks: D`I bunnen av «Terna» samler vannet seg i en renne. Den ligner et liggende prisme, der trekanten har spissen ned. Vannflata var 60 cm bred, vannet 20 cm dypt på det dypeste, og rennen 3 m lang. Hvor mange pøser på 8 liter er det?`, f: rom([ROM.telt(6, 2, 15, { k: 17, t: ["60 cm", "20", "3 m"], ned: true, f: "turkis" })], { maks: 400, alt: "Vannet i bunnen av båten som et trekantet prisme" }), los: [
+      { eks: D`I bunnen av «Terna» samler vannet seg i en renne. Den ligner et liggende prisme, der trekanten har spissen ned. Ingen målte vannet den dagen, men si at vannflata var 60 cm bred, at vannet var 20 cm dypt på det dypeste, og at rennen var 3 m lang. Hvor mange pøser på 8 liter er det?`, f: rom([ROM.telt(6, 2, 15, { k: 17, t: ["60 cm", "20", "3 m"], ned: true, f: "turkis" })], { maks: 400, alt: "Vannet i bunnen av båten som et trekantet prisme" }), los: [
         D`Alle mål i desimeter: 6 dm, 2 dm og 30 dm. Da kommer svaret rett i liter, for 1 dm³ er 1 liter.`,
         D`Grunnflata er trekanten: $G=\frac{6\cdot 2}{2}=6$ dm².`,
         D`Volumet: $V=6\cdot 30=180$ dm³ = 180 liter.`,
@@ -92,7 +92,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(2, D`En hermetikkboks har diameter 8 cm og høyde 11 cm. Hvor mange desiliter rommer den?`, D`$\pi\cdot 16\cdot 11\approx 553$ cm³, altså omtrent 5,5 dL.`),
       O(2, D`Sand faller fra et transportbånd og legger seg som en kjegle med radius 3 m og høyde 2 m. Sanden veier 1,6 tonn per kubikkmeter. Hvor tung er haugen?`, D`$\frac{\pi\cdot 9\cdot 2}{3}\approx 18,8$ m³, og $18,8\cdot 1,6\approx 30$ tonn.`),
       O(3, D`Et glass er en sylinder med diameter 6 cm. Du heller i 2 dL. Hvor høyt står vannet?`, D`2 dL er 200 cm³. $h=\frac{200}{\pi\cdot 9}\approx 7,1$ cm.`),
-      O(3, D`En fortøyningsbøye er en kule med diameter 40 cm. Den er av plast og veier 3 kg. Hvor mange kilo sjøvann må den presse unna for å bli holdt helt under vann, og omtrent hvor mye kan den bære? (Sjøvann: 1,03 kg per liter.)`, D`$\frac{4}{3}\pi\cdot 2^3\approx 33,5$ dm³. Det er $33,5\cdot 1,03\approx 34,5$ kg sjøvann. Den bærer omtrent $34,5-3\approx 31$ kg før den går under.`),
+      O(3, D`En fortøyningsbøye er en kule med diameter 40 cm. Den er av plast og veier 3 kg. Hvor mange kilo sjøvann skyver den unna når den er helt under vann? Omtrent hvor mye kan den da bære? (Sjøvann: 1,03 kg per liter.)`, D`$\frac{4}{3}\pi\cdot 2^3\approx 33,5$ dm³. Det er $33,5\cdot 1,03\approx 34,5$ kg sjøvann. Den bærer omtrent $34,5-3\approx 31$ kg før den går under.`),
       O(4, D`Tre tennisballer ligger akkurat i et sylinderformet rør. Radien i hver ball er 3,3 cm. Hvor stor del av røret er luft? Trenger du radien for å svare?`, D`Røret er $\pi r^2\cdot 6r=6\pi r^3$, og ballene er $3\cdot \frac{4}{3}\pi r^3=4\pi r^3$. Lufta er $\frac{2}{6}=\frac{1}{3}$. Radien forkortes bort.`),
       O(4, D`Et kremmerhus er 12 cm høyt og fylles med saft til halv høyde. Hvor stor del av kremmerhuset er fylt? Tegn, og bruk formlikhet.`, D`Den fylte delen er en formlik kjegle med halv radius og halv høyde. $\frac{1}{2}\cdot \frac{1}{2}\cdot \frac{1}{2}=\frac{1}{8}$, altså 12,5 %.`),
       O(5, D`Du skal lage et mål på nøyaktig 1 liter. Finn mål for en sylinder, en kjegle og en kule som alle rommer 1 liter. Hvilken av dem ville du laget på et verksted, og hvilken av dem er vanskeligst å fylle nøyaktig? Begrunn.`, D`For eksempel: sylinder med radius 5 cm og høyde $\frac{1000}{25\pi}\approx 12,7$ cm, kjegle med radius 6 cm og høyde $\frac{3000}{36\pi}\approx 26,5$ cm, kule med radius omtrent 6,2 cm ($\frac{4}{3}\pi\cdot 6,2^3\approx 998$). Vide åpninger gir størst feil, for en millimeter for mye er da mye vann. Kjeglen med spissen ned er videst på toppen.`)
@@ -191,7 +191,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       D`### Protokollen, linje 4
       Sand skriver i notatet: *Tjuetre pøser er umulig i en så liten båt.*
 
-      180 liter vann får plass i en renne som er 60 cm bred og 20 cm dyp. Det veier omtrent 185 kg, mindre enn tre voksne. Målebrevet sier at båten har en fortrengning på 1,4 m³. Det er volumet av vannet den skyver unna, så den veier omtrent $1,4\cdot 1030\approx 1440$ kg. 185 kg mer er ubehagelig og farlig hvis det fortsetter, men det senker den ikke. Å øse med en gang var riktig, og tidspunktet i loggen passer med at hun holdt orden også da.
+      Går vi ut fra målene i 4A, trenger ikke vannet å stå dypere enn 20 cm i bunnen for å bli 180 liter. Det veier omtrent 185 kg, mindre enn tre voksne. Målebrevet sier at båten har en fortrengning på 1,4 m³. Det er volumet av vannet den skyver unna, så den veier omtrent $1,4\cdot 1030\approx 1440$ kg. 185 kg mer er ubehagelig og farlig hvis det fortsetter, men det senker den ikke. Å øse med en gang var riktig, og tidspunktet i loggen passer med at hun holdt orden også da.
 
       Skriv *holder ikke*. Sand har brukt øyemål, og øyet er dårlig på volum. Hvor dårlig ser du i neste kapittel.
 

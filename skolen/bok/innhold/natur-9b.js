@@ -39,6 +39,14 @@ const kokepunkt = () => { const l = [["metan", 1, -162], ["etan", 2, -89], ["pro
 const taarn = () => { const l = [["gass", "1–4 C", "#dfeaf3"], ["bensin", "5–12 C", "#f8e3a8"], ["parafin", "10–16 C", "#f2c879"], ["diesel", "14–20 C", "#d99b4a"], ["tungolje, asfalt", "over 20 C", "#5a4a3c"]]; return fig(560, 330, R(150, 10, 130, 300, "#e9edf0", 34, 3) + l.map(([n, c, f], i) => { const y = 24 + i * 57; return R(156, y + 6, 118, 44, f, 4, 1.6) + pil(280, y + 28, 330, y + 28, S, 3) + TX(342, y + 25, n, { s: 18, a: "start" }) + TX(342, y + 46, c, { s: 16, a: "start", v: 500 }); }).join("") + pil(60, 288, 146, 288, S, 4) + TX(78, 262, "varm\nråolje", { s: 17 }).replace(/y="262"/, 'y="246"').replace(/y="282.4"/, 'y="268"') + TX(134, 40, "kaldest", { s: 17, a: "end", f: BLA }) + TX(134, 210, "varmest", { s: 17, a: "end", f: ROD }) + pil(110, 190, 110, 60, GRA, 2.6), "Et høyt tårn der varm råolje kommer inn nederst. Lette stoffer som gass og bensin tas ut øverst, der det er kaldest. Parafin og diesel kommer ut lenger ned, og tungolje og asfalt nederst", 500); };
 const pulkkarbon = () => fig(640, 262, strek("M10 226H630", "#7ea4b8", 2.4) + P("M150 220C132 200 136 182 152 178H470C492 180 510 198 520 214C508 222 496 224 470 224H170Z", "#d8472f", 3.4) + P("M156 178V104H466V178Z", "#e9b949", 3.4) + R(176, 122, 74, 48, "#fff", 4, 2) + TX(213, 152, "smør", { s: 17 }) + R(264, 122, 84, 48, "#fff", 4, 2) + TX(306, 152, "sukker", { s: 17 }) + R(364, 118, 34, 54, "#f1c0b5", 5, 2) + R(374, 108, 14, 10, S, 2, 0) + R(410, 118, 34, 54, "#f1c0b5", 5, 2) + R(420, 108, 14, 10, S, 2, 0) + strek("M213 120L172 62M306 120L306 62M404 104L446 62M486 206L560 170M160 110L96 128", S, 2) + TX(172, 50, "fett", { s: 18 }) + TX(306, 50, "karbohydrat", { s: 18 }) + TX(452, 50, "heptan", { s: 18 }) + TX(566, 160, "polyeten", { s: 18 }) + TX(62, 148, "nylon", { s: 18 }), "En pulk med smør, sukker og brenselsflasker. Pekere viser at smør er fett, sukker er karbohydrat, brenselet er heptan, pulken er av polyeten og trekket av nylon", 620);
 
+/* ---------- Oppsummering: de tre bindingene, og to reaksjoner ---------- */
+const trebind = () => { const atom = (x, y, t, f = "#dbe7f3") => C(x, y, 19, f, 2.2) + TX(x, y + 6, t, { s: 17 }), el = (x, y) => C(x, y, 4.5, BLA, 1.4), ORJ = "#fff7df", linje = (y, v, h, n) => R(0, y, 268, 38, ORJ, 7, 2) + TX(134, y + 25, v, { s: 17 }) + pil(274, y + 19, 308, y + 19, S, 2.6) + R(314, y, 306, 38, "#eef3f6", 7, 2) + TX(467, y + 25, h, { s: 17 });
+  return fig(620, 282, TX(97, 18, "ionebinding", { s: 18, v: 700 }) + TX(310, 18, "kovalent binding", { s: 18, v: 700 }) + TX(523, 18, "metallbinding", { s: 18, v: 700 })
+    + atom(52, 66, "Na⁺", "#f6d3cc") + atom(142, 66, "Cl⁻") + pil(76, 66, 119, 66, ROD, 2.6) + el(97, 53) + TX(97, 114, "elektroner flyttes", { s: 17, v: 500 })
+    + C(284, 66, 30, "#dbe7f3", 2.2, S, 'fill-opacity=".7"') + C(336, 66, 30, "#dbe7f3", 2.2, S, 'fill-opacity=".7"') + TX(274, 72, "H", { s: 18 }) + TX(346, 72, "H", { s: 18 }) + el(310, 59) + el(310, 74) + TX(310, 116, "elektronpar deles", { s: 17, v: 500 })
+    + [0, 1, 2].map(i => C(479 + i * 44, 50, 13, "#d5dade", 2) + TX(479 + i * 44, 56, "+", { s: 17 }) + C(479 + i * 44, 84, 13, "#d5dade", 2) + TX(479 + i * 44, 90, "+", { s: 17 })).join("") + [[501, 60], [545, 47], [501, 88], [546, 78], [458, 68], [589, 66]].map(([x, y]) => el(x, y)).join("") + TX(523, 116, "elektroner går fritt", { s: 17, v: 500 })
+    + linje(142, "hydrokarbon + nok oksygen", "karbondioksid + vann") + linje(190, "hydrokarbon + lite oksygen", "karbonmonoksid, sot og vann") + linje(238, "syre + base", "salt + vann"), "Oppsummering. Tre bindinger: I ionebinding flyttes elektroner, i kovalent binding deles elektronpar, og i metallbinding går elektronene fritt. Tre reaksjoner: Hydrokarbon og nok oksygen gir karbondioksid og vann. Med lite oksygen dannes karbonmonoksid, sot og vann. Syre og base gir salt og vann", 600); };
+
 BOKER["natur-9"].mer = [...(BOKER["natur-9"].mer || []), () => [
 
 /* ==================== 2 BINDINGER, FLAMMER OG SYRER ==================== */
@@ -232,11 +240,11 @@ Stoffer med bare karbon og hydrogen heter **hydrokarboner**. Er alle bindingene 
     { eks: "Alkaner har formelen CₙH₂ₙ₊₂. Finn formelen for heptan, og forklar hvor tallet 2 på slutten kommer fra.", los: ["Hept betyr 7 karbonatomer.", "Hydrogen: $2\\cdot 7+2=16$. Formelen er **C₇H₁₆**, den samme som vi brukte i likningen.", "Hvert karbonatom i kjeden har to hydrogenatomer, ett opp og ett ned. I tillegg får de to endene ett hver. Det er de to ekstra."] },
     `### Hvorfor gassboksen ble hjemme
 
-På vanlige teltturer bruker mange en boks med gass, en blanding av butan og propan. Hvorfor drar de med seg flasker med flytende brensel i stedet?`,
-    { f: kokepunkt(), t: "Kokepunktet til de sju minste alkanene. Under linja koker de lett i kulda. Over den er de væsker." },
-    `Jo lengre kjede, jo flere steder kan to molekyler dra i hverandre. Da trengs det mer varme for å skille dem, og **kokepunktet** blir høyere. Butan koker ved −1 °C. I et telt med −25 °C blir butanet bare liggende som væske i bunnen av boksen, og flammen dør. Propan ville virket, men krever tykke, tunge flasker. Heptan er flytende hele tiden, og en liten pumpe på flaska presser det fram.
+På vanlige teltturer bruker mange en boks med gass, en blanding av butan og propan. Hvorfor drar de med seg flasker med flytende brensel i stedet?
 
-### Fra havbunn til brenselsflaske
+Jo lengre kjede, jo flere steder kan to molekyler dra i hverandre. Da trengs det mer varme for å skille dem, og **kokepunktet** blir høyere. Butan koker ved −1 °C. I et telt med −25 °C blir butanet bare liggende som væske i bunnen av boksen, og flammen dør. Propan ville virket, men krever tykke, tunge flasker. Heptan er flytende hele tiden, og en liten pumpe på flaska presser det fram.`,
+    { f: kokepunkt(), t: "Kokepunktet til de sju minste alkanene. Under linja koker de lett i kulda. Over den er de væsker." },
+    `### Fra havbunn til brenselsflaske
 
 Heptanet kommer fra **olje**. For mange millioner år siden sank døde alger og andre småorganismer til bunns i havet, der det var lite oksygen. De ble dekket av leire og sand. Trykk og varme gjorde dem om til en blanding av hundrevis av hydrokarboner.
 
@@ -283,6 +291,8 @@ Kjemi blir lettere når du merker hvilket språk du snakker. Ta Heddas brenner. 
 - **Symbolene:** C₇H₁₆ + 11 O₂ → 7 CO₂ + 8 H₂O.
 - **Tallene:** 100 gram heptan, 352 gram oksygen og omtrent 4500 kJ varme.
 
+Prøv det samme på salt i vann. Du ser at kornene blir borte. Partiklene er ioner som slipper gitteret og svømmer hver for seg. Symbolene er NaCl → Na⁺ + Cl⁻. Og tallet er 36: Så mange gram får plass i 100 gram vann ved 20 °C.
+
 En oppgave gir deg ofte ett av språkene og spør på et annet. «Forklar hvorfor flammen blir gul» begynner med det du ser, og svaret ligger hos partiklene. «Hvor mye karbondioksid blir det?» begynner med symbolene og ender i tallene. Står du fast, skriver du de fire punktene på en lapp og fyller ut dem du kan. Som regel er det da bare ett som mangler. Det gjelder også når du leser om kjemi andre steder. En avis som skriver om «giftig røyk», har gitt deg det første språket. Spør etter de tre andre: Hvilke stoffer er det, hva reagerte de med, og hvor mye var det?`,
     { les: "Basens bok", av: "Florø, lørdag 9. mai", tekst: "Vinden løyer i natt, sier varselet.\n\nBrensel: Amir har veid flaskene. 8,0 liter. Fra nå av smelter de bare, de koker ikke. Vannet blir lunkent, og kaffen blir vond. Da holder det med 0,5 liter om dagen.\n\nDe har 372 kilometer igjen. Jeg får ikke sove før jeg har regnet på det." },
     `Hvorfor sparer det brensel å la være å koke? Du har regnet på det selv: 376 kJ mot 794 kJ for hver kilo snø. De halverer likevel ikke forbruket. Brenneren må fortsatt varmes opp hver gang, og maten trenger noe som er varmere enn lunkent.
@@ -301,6 +311,7 @@ Så legger du lappen i boka. Den neste morgenen skjer det noe som gjør at brens
     { grad: 5, sp: "Du får tre umerkede flasker med klare væsker: saltvann, sukkervann og fortynnet eddik. Planlegg hvordan du finner ut hva som er hva uten å lukte eller smake. Skriv hva du gjør, hva du venter å se, og hvordan stoffenes oppbygning forklarer resultatene.", svar: "For eksempel: Mål pH med indikator. Eddiken er sur, fordi eddiksyre gir fra seg hydrogenioner. De to andre er omtrent nøytrale. Mål så motstanden i de to som er igjen. Saltvannet leder strøm fordi det har frie ioner. Sukkervannet leder nesten ikke, fordi sukkermolekylene er hele og uten ladning. En annen måte er å dampe inn litt av hver: Salt blir igjen som harde krystaller, sukker blir seigt og brunt." }
   ] }
   ],
+  samf: trebind(),
   sam: ["Atomer binder seg for å få fullt ytterskall. Elektroner kan flyttes (ionebinding), deles (kovalent binding) eller være frie (metallbinding).", "Bindingen bestemmer egenskapene: smeltepunkt, om stoffet leder strøm, og om det sprekker eller bøyes.", "Fullstendig forbrenning av hydrokarboner gir karbondioksid og vann. Massen er bevart.", "For lite oksygen gir karbonmonoksid, som er giftig. Alle ut, og ring 113 hvis noen er sløve.", "Syrer gir fra seg H⁺. Lav pH er surt, og hvert trinn er en tidobling.", "Syre + base gir salt + vann.", "Karbon lager fire bindinger og kan danne kjeder, ringer og polymerer.", "Lengre kjeder har høyere kokepunkt."]
 }
 ]];

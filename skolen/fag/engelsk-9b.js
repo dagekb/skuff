@@ -132,7 +132,7 @@ const lesSp = (linje, tekst) => {
     case "M": return { type: "merk", sp: q, biter: D(x[0], " / "), svar: x[1].split(",").map(Number), losning: los, ...EN, ...mer };
     case "R": return RE(q, D(x[0], " / "), los, { ...EN, ...mer });
     case "T": return TE(q, D(x[0], " / "), los, { ...EN, ...mer });
-    case "O": return V(TRN === 10 ? `<What does "${sp0}" mean in the text?>` : `Hva betyr <${sp0}> i teksten?`, x[0], x.slice(1), los, { ...(TRN === 10 ? EN : {}), ...mer });
+    case "O": return V(TRN === 10 ? `<What does "${sp0}" mean in the text?>` : `Hva betyr «<${sp0}>» i teksten?`, x[0], x.slice(1), los, { ...(TRN === 10 ? EN : {}), ...mer });
     case "S": { const sv = { True: TF[0], False: TF[1], "No info": TF[2] }[x[0]]; if (!sv) throw new Error("S: " + linje); const Q = tekst ? SP.stemmer : SP.sant; return { type: "valg", sp: `${TRN === 8 ? Q[0] : Q[1]}\n\n<${sp0}>`, valg: tekst ? TF : TF.slice(0, 2), svar: sv, losning: los, ...EN, ...mer }; }
     case "P": return PA(q, D(x[0], " / ").map(p => D(p, " = ")), los, { ...EN, ...mer });
     case "G": return FY(q, x[0], los, mer);
@@ -714,7 +714,7 @@ O wear yourself out | slite deg ut | kle på deg | skade noen | gi deg selv tid 
 ? What are "would-be rescuers"? | people who tried to save somebody | lifeguards with a lot of training | people who will become lifeguards | people who refuse to help || =<Would-be> = who wanted to be. They tried to help, but got into trouble themselves.
 ? How is the text built up to help the reader? | short, numbered instructions with the reason for each | a long story with a surprise | questions without answers | arguments for and against || =In an emergency you need short steps, and you remember them better when you know why.
 # Nine Months Earlier
-In 1955, in Montgomery, Alabama, black passengers had to sit at the back of the bus. If it was full, they had to give up their seats to white people.
+In 1955, in Montgomery, Alabama, Black passengers had to sit at the back of the bus. If it was full, they had to give up their seats to white people.
 
 You may have heard of Rosa Parks, who refused on 1 December. Fewer people have heard of Claudette Colvin. Nine months earlier, on 2 March, she did the same thing. She was fifteen.
 
@@ -822,7 +822,7 @@ M Which sentence should have a source? | I think that zoos can be useful. / Almo
 M Which sentence is copied from a source without credit? The rest is in the pupil's own voice. | I have always been interested in bees. / The Western honey bee exhibits a complex system of eusocial behaviour. / That's why I wanted to find out more about how they live. | 1 || =The sudden change of style gives it away. Use quotation marks and name the source, or write it in your own words.
 S If a photo is real, the story it is used with must be true. | False || =Real photos are often used with the wrong place or date.
 S It is fine to use a source you disagree with, as long as you present it fairly. | True || =Showing the other side makes your text more trustworthy.
-G Complete the source reference. | [According to|After|Following by] the report from 2022, the number of wolves has [increased|raised|grown up]. [However|Because|Although], the report [points out|points at|points up] that the figures are uncertain. || <According to> = ifølge, <increase> = øke, <however> = imidlertid, <point out> = påpeke.
+G Complete the source reference. | [According to|After what|Following by] the report from 2022, the number of wolves has [increased|raised|grown up]. [However|Because|Although], the report [points out|points at|points up] that the figures are uncertain. || <According to> = ifølge, <increase> = øke, <however> = imidlertid, <point out> = påpeke.
 G Complete the text about sources. | A [reliable|relying|reliability] source has a clear [author|editorial|audience] and gives [evidence|evident|event] for what it claims. || <Reliable> = pålitelig, <author> = forfatter, <evidence> = bevis.`);
 const PARA = ombank(`Honey bees can fly up to ten kilometres to find food. | In search of food, a honey bee may travel as far as ten kilometres. | Honey bees can fly up to ten kilometres to find meals. | Honey bees can fly up to a hundred kilometres. || =A good paraphrase has the same meaning, but new words **and** a new structure.
 The castle was destroyed by fire in 1692. | In 1692, a fire burnt the castle to the ground. | The castle was destroyed by a fire in 1692. | The castle was built after a fire in 1692. || =The second is almost copied. The third has changed the facts.
@@ -929,24 +929,24 @@ Mrs Hughes came to my wedding. She sat at the front.
 ? What is meant by "You can't stand in line for help"? | People in grief may not manage to ask. | There are too many people in the shop. | Help is expensive. | The bus is full. || =He uses the queue as an image: waiting politely for your turn doesn't work when you are sad.
 ? What does the text say about culture? | Both sides can learn from each other. | British culture is the best. | People should stay at home. | Queues should be forbidden. || =He learned to queue, and she learned what it means when somebody just rings the bell.
 # The Biggest Classroom
-Tilly is ten and lives on a cattle farm in the middle of Australia. Her nearest neighbour is ninety kilometres away, and the nearest town is five hours away by car. So Tilly doesn't go to school. School comes to her.
+Ruby is ten and lives on a cattle farm in the middle of Australia. Her nearest neighbour is ninety kilometres away, and the nearest town is five hours away by car. So Ruby doesn't go to school. School comes to her.
 
 It's called the School of the Air. It started in 1951, when teachers in Alice Springs began to give lessons by radio to children who lived far from everything. Written work was sent by post, and it could take weeks to get an answer.
 
-Today the lessons come by satellite. Tilly can see her teacher and her classmates on a screen, and they can see her dog.
+Today the lessons come by satellite. Ruby can see her teacher and her classmates on a screen, and they can see her dog.
 
-"People think it must be lonely," says Tilly. "But I know everybody in my class. I just don't know how tall they are."
+"People think it must be lonely," says Ruby. "But I know everybody in my class. I just don't know how tall they are."
 
 Once a year the pupils travel to Alice Springs and spend a week together in the same building. They swim, play team games and stand in line for lunch.
 
-"It's brilliant," says Tilly. "But it's so *loud*. And nobody let me bring the dog."
-? How far away is Tilly's nearest neighbour? | ninety kilometres | nine kilometres | nineteen kilometres | nine hundred kilometres || =<Her nearest neighbour is ninety kilometres away.>
+"It's brilliant," says Ruby. "But it's so *loud*. And nobody let me bring the dog."
+? How far away is Ruby's nearest neighbour? | ninety kilometres | nine kilometres | nineteen kilometres | nine hundred kilometres || =<Her nearest neighbour is ninety kilometres away.>
 ? How were the lessons given in 1951? | by radio | by satellite | by phone | on television || =<Teachers in Alice Springs began to give lessons by radio.>
 ? What does "School comes to her" mean? | She has her lessons at home. | Her teacher lives on the farm. | A bus picks her up. | They are building a school next door. || =The lessons are sent to the farm by satellite.
-? What do the pupils do once a year? | They meet in Alice Springs. | They get a new teacher. | They visit Tilly's farm. | They have a month without lessons. || =<Once a year the pupils travel to Alice Springs and spend a week together.>
+? What do the pupils do once a year? | They meet in Alice Springs. | They get a new teacher. | They visit Ruby's farm. | They have a month without lessons. || =<Once a year the pupils travel to Alice Springs and spend a week together.>
 ? What does "I just don't know how tall they are" tell us? | They know each other well, but only through a screen. | She has never talked to them. | Her classmates are unusually tall. | She has forgotten what they look like. || =The joke shows both how close they are and how far apart.
-? How does Tilly feel about the week in Alice Springs? | She loves it, but it isn't what she is used to. | She hates every minute, because the others are so loud. | She wants to move there. | She finds it boring. || =<It's brilliant. But it's so loud.>
-? What does the text show about ways of life? | What feels normal depends on where you live. | Life on a farm is always lonely. | City children learn more. | You can't make friends online. || =For Tilly, a quiet room with a dog is an ordinary classroom, and a crowd of children is something special.`);
+? How does Ruby feel about the week in Alice Springs? | She loves it, but it isn't what she is used to. | She hates every minute, because the others are so loud. | She wants to move there. | She finds it boring. || =<It's brilliant. But it's so loud.>
+? What does the text show about ways of life? | What feels normal depends on where you live. | Life on a farm is always lonely. | City children learn more. | You can't make friends online. || =For Ruby, a quiet room with a dog is an ordinary classroom, and a crowd of children is something special.`);
 const levT = (r, n) => { const x = r.av(LEVT); return { passasje: { tittel: x.tittel, tekst: x.x, ...EN }, deler: velgSp(r, x.q, n, 3) }; };
 ferd({ id: "e9-levesett", kap: "Engelsk i verden", navn: "Ways of life", ikon: "Life", om: "Hverdag, høflighet og mangfold i engelskspråklige land.",
   forklar: () => [
@@ -1098,7 +1098,7 @@ short story = creates a small world with characters and a conflict || Novelle.`)
 const SJE9 = GR(gruppebank(`Letter of complaint | I am writing to express my disappointment with the service. ; Unfortunately, the zip broke after two days. ; I would like a full refund. ; I look forward to your reply. || Formelt, saklig og med et tydelig krav.
 Speech | Dear friends, ; Let me tell you why we are here today. ; Can we do better? Yes, we can. ; Thank you for listening. || Henvender seg direkte til tilhørerne.
 Review | The plot is thin, but the acting is superb. ; I give it four out of five stars. ; The second half drags a little. ; Fans of crime novels will love it. || Beskriver og vurderer.
-Instructions | Unplug the machine before you clean it. ; Next, attach the wheels to the frame. ; Do not use hot water. ; Repeat until the surface is smooth. || Korte setninger i imperativ.`), { sorter: ["Hvilken tekst kommer setningene fra? Sorter.", "<Which text do these sentences come from? Sort.>"], hvilke: ["Hvilke setninger kommer fra «#»?", "<Which sentences come from a '#'?>"] }, "Se på tonen: Hvem snakker, og til hvem?");
+Instructions | Unplug the machine before you clean it. ; Next, attach the wheels to the frame. ; Do not use hot water. ; Repeat until the surface is smooth. || Korte setninger i imperativ.`), { sorter: ["Hvilken tekst kommer setningene fra? Sorter.", "<Which text do these sentences come from? Sort.>"], hvilke: ["Hvilke setninger kommer fra «#»?", "<Which sentences fit the text type '#'?>"] }, "Se på tonen: Hvem snakker, og til hvem?");
 const FORMO = ombank(`I want my money back. | I would like to request a refund. = I would like a refund. | Give me a refund right now. | I wanna have my money back, please. || Formelle ønsker: <I would like to …>.
 Your shop is awful. | I was disappointed with the service in your shop. = I was really disappointed with the service in your shop. | Your shop is really, really awful. | You guys have an awful shop, and I'm never coming back! || Beskriv hva som skjedde og hva du synes, uten å skjelle ut.
 Tell me when you open. | Could you please inform me of your opening hours? = Could you please tell me when you open? = Could you please tell me your opening hours? | You must tell me when you open, and I need it today. | When do you guys open? || Spørsmål med <could you please> er høflige.
@@ -1116,7 +1116,7 @@ R Put the paragraph in order. | Libraries are more important than ever. / For on
 R Put the review in order. | "Under the Ice" is a graphic novel about two climbers who get lost in a storm. / The drawings are stunning, especially the ones without words. / The dialogue, however, is sometimes a bit stiff. / Still, I read it in one evening and forgot to eat. / I recommend it to anyone who likes adventure. || Presentasjon, det gode, det mindre gode, inntrykk og anbefaling.
 B What is a "topic sentence"? | the sentence that tells what the paragraph is about | a sentence without a verb | the title | the last and longest sentence in the text, where you conclude || Den kommer oftest først i avsnittet.
 B What is a counter-argument? | an argument against your own opinion | a second argument for your opinion | a list of numbers | a joke at the end || Ved å nevne og svare på motargumentet virker du mer troverdig.
-B Which opening makes you want to read on? | On the day I turned fifteen, I was arrested. | This text is about my birthday. | I am going to write about a day in my life. | My name is Leo, and this is my text. || En god åpning vekker et spørsmål: Hvorfor?
+B Which opening makes you want to read on? | On the day I turned fifteen, I was arrested. | This text is about my birthday. | I am going to write about a day in my life. | My name is Adam, and this is my text. || En god åpning vekker et spørsmål: Hvorfor?
 B Which ending suits an argumentative text? | For these reasons, I believe that the bus should be free for everyone under 18. | Buses are red in London. | The end. | That was all I had to say about buses, and I hope that you enjoyed reading my text. || Avslutningen samler trådene og gjentar standpunktet med nye ord.
 M One sentence is too informal for this letter to a company. Tap it. | Thank you for your quick reply. / The new charger works perfectly. / But the cable you guys sent is a total joke. / I would be grateful if you could send me a new one. | 2 || <You guys> og <a total joke> passer ikke. Bedre: <Unfortunately, the cable is damaged.>
 M Which sentence is the counter-argument? | School uniforms save time in the morning. / They also make it harder to see who has expensive clothes. / Some people argue that uniforms take away our freedom. / However, we can show who we are in other ways. | 2 || <Some people argue that …> introduserer det motsatte synet, og <however> svarer på det.

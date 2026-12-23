@@ -63,7 +63,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`Fra 2015 til 2025 økte prisene med faktoren 1,377. Hvor mange prosent ble det i året, hvis økningen var like stor hvert år? Prøv deg fram med kalkulator: $1,03^{10}$, $\;1,035^{10}$ og videre.`, D`$1,03^{10}\approx 1,344$ er for lite, og $1,035^{10}\approx 1,411$ er for mye. $1,0325^{10}\approx 1,377$, altså omtrent 3,3 %. Å dele 37,7 % på 10 gir 3,8 %, som er for mye.`)
     ] },
 /* ---------------------------------------------------------------- 12B */
-  { navn: "Sparing og lån", ferd: ["m9-laan"], antall: [1, 1, 0, 1, 1], inn: [
+  { navn: "Sparing og lån", ferd: ["m9-laan"], antall: [1, 1, 0, 0, 1], inn: [
       D`**Rente** er leie for penger. Setter du penger i banken, leier banken dem av deg. Låner du, er det du som betaler leien. Rentesatsen gjelder for ett år hvis ikke noe annet står.
 
       Setter du inn 10 000 kr til 5 %, har du 10 500 kr etter ett år. Året etter får du rente av *hele* beløpet, altså også av renten fra i fjor. Det kalles **renters rente**. Hvert år ganger du med 1,05.`,

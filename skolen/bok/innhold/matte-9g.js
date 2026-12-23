@@ -25,7 +25,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
 /* ---------------------------------------------------------------- 7A */
   { navn: "Kan du stole på tallene?", ferd: ["m9-utvalg"], antall: [1, 1, 0, 1, 1], inn: [
       D`Du kan sjelden spørre alle. Derfor spør du noen få, et **utvalg**, og lar dem svare for hele gruppen. Det kan gå svært bra. En skje suppe er nok til å vite hvordan gryta smaker, *hvis du har rørt om først*.`,
-      { rad: [{ f: UTV([3, 9, 13, 21, 28, 38, 45, 53, 64, 71, 78, 95], "96 prikker der 12 tilfeldige er spurt"), t: "Tilfeldig utvalg: 12 er spurt, og 4 av dem er røde." }, { f: UTV([32, 33, 34, 35, 48, 49, 50, 51, 64, 65, 66, 67], "96 prikker der 12 i samme hjørne er spurt"), t: "De tolv nærmeste er spurt. Ingen er røde." }] },
+      { rad: [{ f: UTV([3, 9, 13, 21, 28, 38, 45, 53, 64, 71, 78, 90], "96 prikker der 12 tilfeldige er spurt"), t: "Tilfeldig utvalg: 12 er spurt, og 4 av dem er røde." }, { f: UTV([32, 33, 34, 35, 48, 49, 50, 51, 64, 65, 66, 67], "96 prikker der 12 i samme hjørne er spurt"), t: "De tolv nærmeste er spurt. Ingen er røde." }] },
       D`En tredel av alle er røde. Det tilfeldige utvalget treffer omtrent. Det andre bommer helt, enda det er like stort. Å spørre flere hjelper ikke hvis du spør på feil sted.`,
       { regel: D`Før du stoler på en undersøkelse, spør:
 
@@ -47,7 +47,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
         D`Vi vet bare hvem som *omkom*. For å vite om vesten hjelper, må vi vite hvor mange som falt i vannet med vest og overlevde.`,
         D`Tenk deg at 80 % av dem som er på sjøen, bruker vest. Hjalp den ikke, skulle vi ventet at 80 % av de omkomne hadde på vest, altså 32. Det var 10.`,
         D`Tallet peker altså motsatt vei. Hvor stor virkningen er, kan vi ikke regne ut før vi kjenner den ekte andelen som bruker vest.`] },
-      { feil: D`Når det selges mye is, drukner det flere. Altså er is farlig for svømmere.`, rett: D`At to ting følger hverandre, betyr ikke at den ene er *årsaken* til den andre. Begge øker når det er varmt. Let alltid etter noe tredje.` }
+      { feil: D`De dagene det selges mest is, blir flest solbrent. Altså er is farlig for huden.`, rett: D`At to ting følger hverandre, betyr ikke at den ene er *årsaken* til den andre. Begge øker når sola skinner. Let alltid etter noe tredje.` }
     ], oppg: [
       O(1, D`Du vil vite hvor mye elevene på skolen leser. Hvem bør du spørre? a) de som er på biblioteket b) klassen din c) femti elever trukket fra hele elevlista. Begrunn.`, D`c. På biblioteket finner du dem som leser mest, og klassen din er like gammel og har kanskje en ivrig norsklærer.`),
       O(2, D`Andelen som har bok som fritidslesing en vanlig dag, var 25 % i 2016 og 26 % i 2025 (SSB). Skriv endringen både i prosentpoeng og prosent. Er det grunnlag for overskriften «Boka er tilbake»?`, D`1 prosentpoeng, altså 4 %. Nei. Tallene har ligget mellom 21 og 26 hele tiden, så en så liten endring kan være tilfeldig.`, {}),
@@ -77,7 +77,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       Ingen av de to diagrammene under har kuttet akse eller feil tall. De viser antall drepte i trafikken i Norge.`,
       { f: kurve([["", VEI.slice(19, 22), "rod"]], { x: [2020, 2022], y: [0, 120], steg: 1, stegY: 40, b: 400, h: 200 }), t: "Drepte i veitrafikkulykker 2020–2022. Kilde: SSB, tabell 06752." },
       { f: kurve([["", VEI, "rod"]], { x: [2001, 2025], y: [0, 350], steg: 4, stegY: 50, b: 460, h: 230 }), t: "Drepte i veitrafikkulykker 2001–2025. Kilde: SSB, tabell 06752." },
-      D`Den første viser en økning på 45 % fra 2021 til 2022, og den er sann. Den andre viser at tallet er mer enn halvert på 25 år, og det er også sant. Den som bare får se den første, tror at utviklingen er et annet sted enn den er. Se også at tallene hopper opp og ned fra år til år. Små tall gjør det. Ett år alene sier lite.`,
+      D`Den første viser en økning på 45 % fra 2021 til 2022, og den er sann. Den andre viser at tallet er mer enn halvert siden 2001, og det er også sant. Den som bare får se den første, tror at utviklingen er et annet sted enn den er. Se også at tallene hopper opp og ned fra år til år. Små tall gjør det. Ett år alene sier lite.`,
       { feil: D`Butikken har hatt 500, 900, 1200 og 1300 kunder til sammen etter fire uker, så det går stadig bedre.`, rett: D`Regn ut hver uke: 500, 400, 300 og 100. Det går stadig dårligere. Tallet «til sammen» vokser likevel, for det kan ikke gjøre noe annet.` },
       { tenk: D`Når er det riktig å kutte aksen i et linjediagram?`, svar: D`Når små endringer betyr mye og 0 ikke er et naturlig sted å begynne, for eksempel kroppstemperatur eller havnivå. En feberkurve fra 0 til 40 °C ville sett flat ut enten du var frisk eller svært syk. Merk aksen tydelig.` }
     ], oppg: [
@@ -91,7 +91,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`Finn et diagram i en avis, en reklame eller på nett. Prøv det mot lista i ramma. Tegn det om så det blir mer ærlig, eller forklar hvorfor det er bra som det er.`, D`Åpen oppgave. Ta med kilden, og skriv hva som er forskjellig på det du *så* først og det tallene sier.`)
     ] },
 /* ---------------------------------------------------------------- 7C */
-  { navn: "Samme tall, ulike historier", ferd: ["m9-synspunkt"], antall: [1, 0, 1, 0, 1], inn: [
+  { navn: "Samme tall, ulike historier", ferd: ["m9-synspunkt"], antall: [1, 0, 1, 0, 0], inn: [
       D`Du trenger ikke lyve for å få folk til å tro noe. Det holder å velge. Se på tre måter å bruke tallene for trafikkdrepte på:`,
       { tab: [["Overskrift", "Regnestykket", "Hvem kan ha skrevet den?"], ["«Flere dør på veiene»", "Fra 87 i 2024 til 106 i 2025: opp 22 %", "noen som vil ha flere kontroller"], ["«Tryggere enn noen gang?»", "Fra 275 i 2001 til 106 i 2025: ned 61 %", "noen som mener at tiltakene virker"], ["«Omtrent som før»", "108 i 2018, 110 i 2023, 106 i 2025", "noen som mener at utviklingen har stoppet opp"]], t: "Kilde for tallene: SSB, tabell 06752." },
       D`Alle tre er regnet riktig. De svarer bare på hvert sitt spørsmål. Den midterste har et spørsmålstegn, og det er lurt av den som skrev den, for i 2021 var tallet 80.

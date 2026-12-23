@@ -92,7 +92,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
 
       Som regel blir ikke rota et helt tall. Er katetene 4 cm og 7 cm, er hypotenusen $\sqrt{16+49}=\sqrt{65}\approx 8,1$ cm. Vent med å runde av til slutten.`,
       { feil: D`Katetene er 3 og 4. Hypotenusen er $\sqrt{3^2+4^2}=3+4=7$.`, rett: D`Rota av en sum er ikke summen av røttene. Regn ut det som står under rottegnet først: $\sqrt{9+16}=\sqrt{25}=5$. Trekantulikheten sier fra: 3, 4 og 7 er ikke en trekant.` },
-      { visste: D`Setningen var kjent lenge før Pytagoras levde i Hellas på 500-tallet f.Kr. På en leirtavle fra Babylonia, laget omtrent 1800 f.Kr., står det rader med tall som passer i rettvinklede trekanter, blant dem 119 og 169. Den siste siden er da 120.` }
+      { visste: D`Setningen var kjent lenge før den greske tenkeren Pytagoras levde på 500-tallet f.Kr. På en leirtavle fra Babylonia, som er nesten 4000 år gammel, står det rader med tall som passer i rettvinklede trekanter, blant dem 119 og 169. Den siste siden er da 120.` }
     ], oppg: [
       O(1, D`Finn hypotenusen når katetene er a) 5 og 12, b) 9 og 12, c) 1 og 2.`, D`a) 13 b) 15 c) $\sqrt{5}\approx 2,24$`),
       O(2, D`Hypotenusen er 25 cm og den ene kateten 7 cm. Finn den andre kateten og arealet.`, D`$\sqrt{625-49}=\sqrt{576}=24$ cm. Arealet er $\frac{7\cdot 24}{2}=84$ cm².`),
@@ -104,7 +104,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`Velg to hele tall $m$ og $n$ der $m$ er størst. Regn ut $m^2-n^2$, $\;2mn$ og $m^2+n^2$. Undersøk med minst fire valg hva slags trekanter du får. Hvilke valg gir 7, 24, 25? Kan du lage en trekant der alle sidene er partall?`, D`Alle blir rettvinklede: $(2,1)$ gir 3, 4, 5, $\;(3,2)$ gir 5, 12, 13, $\;(4,1)$ gir 15, 8, 17. $m=4$ og $n=3$ gir 7, 24, 25. Partall: for eksempel $(3,1)$, som gir 8, 6, 10.`)
     ] },
 /* ---------------------------------------------------------------- 3C */
-  { navn: "Pytagoras i praksis", ferd: ["m9-pytagoras-praksis"], antall: [0, 1, 1, 0, 1], inn: [
+  { navn: "Pytagoras i praksis", ferd: ["m9-pytagoras-praksis"], antall: [0, 1, 0, 0, 1], inn: [
       D`Pytagoras er nyttig når du kan måle to lengder, men ikke den tredje. Kunsten er å finne den rettvinklede trekanten. Den er sjelden tegnet for deg. Let etter ting som er loddrette mot bakken, rutenett, kanter på skjermer og bygninger, og retninger som nord og øst.`,
       D`### Er vinkelen rett?
       Når en grunnmur skal bli rettvinklet, bruker håndverkere 3-4-5-regelen. De måler 3 m langs den ene kanten og 4 m langs den andre. Er avstanden mellom merkene 5 m, er hjørnet rett. Med 6, 8 og 10 meter blir det enda mer nøyaktig, for da betyr små målefeil mindre.`,

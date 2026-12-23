@@ -110,7 +110,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`I kapittel 3 undersøkte du trekanter med sidene $m^2-n^2$, $\;2mn$ og $m^2+n^2$. Bevis at de alltid er rettvinklede. Finn så en med hypotenusen 29.`, D`Kateter: $(m^2-n^2)^2+(2mn)^2=m^4+2m^2n^2+n^4$. Hypotenus: $(m^2+n^2)^2$ er det samme. $m=5$ og $n=2$ gir 21, 20 og 29.`)
     ] },
 /* ---------------------------------------------------------------- 10C */
-  { navn: "Faktorisering", ferd: ["m9-faktorisering"], antall: [0, 1, 1, 1, 0], inn: [
+  { navn: "Faktorisering", ferd: ["m9-faktorisering"], antall: [0, 1, 1, 0, 0], inn: [
       D`Å **faktorisere** er å gjøre et uttrykk om til et gangestykke. Nå er arealet kjent, og du skal finne sidene. Det er vanskeligere enn å gange ut, på samme måte som det er lettere å blande maling enn å skille den. Til gjengjeld kan du alltid kontrollere: Gang ut igjen. Får du ikke det du startet med, er det noe galt.
 
       Prøv disse tre, i denne rekkefølgen:
@@ -119,6 +119,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       2. **To kvadrater med minus mellom.** $x^2-49=(x+7)(x-7)$
       3. **Sum og produkt.** $x^2+7x+12$ er litt mer arbeid.`,
       { f: felt([4, 3], [4, 4], ["x²", "?", "?", "12"], { navnB: ["x", "?"], navnH: ["x", "?"], k: 25, ky: 23, alt: "Rektangel med feltene x i andre, 12 og to ukjente" }), t: D`De to ukjente feltene skal være $7x$ til sammen, og tallene på sidene skal gi 12 når de ganges.` },
+      D`Kall de to ukjente tallene $m$ og $n$, og gang ut: $(x+m)(x+n)=x^2+nx+mx+mn=x^2+(m+n)x+mn$. Tallet foran $x$ er altså *summen* av dem, og tallet til slutt er *produktet*. Leter du etter faktorene, må du finne to tall som passer til begge.`,
       { regel: D`$x^2+px+q=(x+m)(x+n)$ når
 
         $$m+n=p \quad \text{og} \quad m\cdot n=q$$
@@ -155,7 +156,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`Lag en andregradslikning som har løsningene 2 og −6. Lag så en som bare har løsningen 4.`, D`$(x-2)(x+6)=0$, altså $x^2+4x-12=0$. $(x-4)^2=0$, altså $x^2-8x+16=0$.`)
     ] },
 /* ---------------------------------------------------------------- 10D */
-  { navn: "Likningssett", ferd: ["m9-likningssett"], antall: [0, 0, 1, 1, 0], inn: [
+  { navn: "Likningssett", ferd: ["m9-likningssett"], antall: [0, 0, 1, 0, 0], inn: [
       D`I en kiosk betaler én gjest 110 kr for to toast og en juice. Den neste betaler 70 kr for en toast og en juice. Hva koster hver av dem? Se hva som skiller de to bestillingene:`,
       { f: stang([{ d: [[4, "toast", "oransje"], [4, "toast", "oransje"], [3, "juice", "bla"]], navn: "110 kr" }, { d: [[4, "toast", "oransje"], [3, "juice", "bla"]], navn: "70 kr" }]), t: "Forskjellen er én toast. Den må koste 40 kr, og da koster juicen 30 kr." },
       D`Du har løst et **likningssett**: to likninger som skal stemme på samme tid. Med $t$ og $j$ ser det slik ut:
@@ -198,7 +199,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`Tre venner veier koffertene sine to og to. Ada og Bo har 10 kg, Bo og Celine 13 kg, og Ada og Celine 11 kg. Hvor mye veier hver? Finn en metode som er raskere enn innsetting.`, D`Legg sammen alle tre: Hver koffert er med to ganger, så alle veier $34:2=17$ kg. Celine $17-10=7$, Ada $17-13=4$, Bo $17-11=6$.`)
     ] },
 /* ---------------------------------------------------------------- 10E */
-  { navn: "Ulikheter", ferd: ["m9-ulikheter"], antall: [1, 0, 1, 0, 1], inn: [
+  { navn: "Ulikheter", ferd: ["m9-ulikheter"], antall: [1, 0, 1, 0, 0], inn: [
       D`En ulikhet løses som en likning, med ett unntak. Du kan legge til, trekke fra, gange og dele på begge sider, men ganger eller deler du med et *negativt* tall, må tegnet snus. Hvorfor?
 
       Å gange med $-1$ er å speile tallinja om null. Da bytter høyre og venstre plass. 2 er mindre enn 5, men $-2$ er *større* enn $-5$. To kuldegrader er varmere enn fem.`,

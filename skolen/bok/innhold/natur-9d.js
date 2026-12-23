@@ -77,7 +77,7 @@ Det er *dosen* som teller, altså styrke ganger tid. Ved 85 dB kan øret tåle r
   ], oppg: [
     { grad: 1, sp: "Hva endrer seg når du\n\na) skrur opp lyden på høyttaleren\n\nb) går fra en dyp til en lys tone\n\nVelg mellom amplitude og frekvens.", svar: "a) amplituden, b) frekvensen" },
     { grad: 2, sp: "En tone har frekvensen 440 Hz. Lydfarten er 340 m/s. Hvor lang er bølgen?", svar: "340 : 440 ≈ 0,77 m" },
-    { grad: 3, sp: "Du roper mot en fjellvegg og hører ekkoet 1,2 sekunder senere. Lydfarten er 340 m/s. Hvor langt unna er veggen? Vennen din får det dobbelte. Hva har vennen glemt?", svar: "Lyden har gått 340 · 1,2 = 408 m, fram og tilbake. Veggen er 408 : 2 = 204 m unna. Vennen glemte at lyden gikk strekningen to ganger." },
+    { grad: 3, sp: "Ekkoloddet på en båt sender ned én lydpuls og får to ekko: et svakt etter 0,12 s og et sterkt etter 0,20 s. Lydfarten i vann er 1500 m/s. Hvor dypt er det, og hva kan det svake ekkoet komme fra?", svar: "Bunnen: 1500 · 0,20 = 300 m fram og tilbake, altså 150 m dypt. Det svake: 1500 · 0,12 = 180 m, altså noe som er 90 m nede. Det kan være en fiskestim." },
     { grad: 4, sp: "I filmer hører vi eksplosjoner i verdensrommet. Forklar for regissøren hvorfor det er feil, og hva astronauter inne i en romstasjon likevel ville merket hvis noe traff veggen utenfra.", svar: "Lyd er partikler som dytter på naboene. I verdensrommet er det nesten ingen partikler, så ingenting kan bære bølgen. Men stasjonen er av metall og er full av luft. Et treff ville satt veggen i vibrasjon, og vibrasjonen ville gått gjennom metallet og ut i lufta inne. Da ville de hørt et smell." },
     { grad: 5, sp: "Forskerne målte at kollapsen i snøen løp 30 m/s, mens lyd i luft går over 300 m/s. En som står 600 meter unna, legger øret mot snøen. Hvilke to ting merker vedkommende, og med hvor lang tid imellom? Forklar hvorfor kollapsen er så mye tregere enn lyden. (Bruk 315 m/s for lyden.)", svar: "Først lyden gjennom lufta etter 600 : 315 ≈ 1,9 s, så kollapsen etter 600 : 30 = 20 s, omtrent 18 sekunder senere. (Lyd gjennom isen kommer enda før lufta, for is leder lyd raskere.) Lyd er et dytt som går videre fra partikkel til partikkel. Kollapsen må vente på at hvert stykke snø skal bøye seg og brekke det svake laget foran seg før det neste kan falle, og det tar lengre tid." }
   ] },
@@ -118,7 +118,7 @@ Slik er det med alle ting: **Fargen vi ser, er den tingen ikke har slukt.** Telt
 ### Øyet, og hva snøen gjør med det
 
 Øyet er en mottaker for lys. **Hornhinnen** og **linsen** bryter lyset så det samles på **netthinnen** bakerst. Der sitter to slags celler: **staver**, som virker i svakt lys, og **tapper**, som ser farger. De gjør lyset om til nervesignaler.`,
-    { f: F.bilde("oye", { navn: true, anim: false, maks: 600 }), t: "Øyet i snitt. Bildet på netthinnen er opp ned, og hjernen snur det." },
+    { f: F.bilde("oye", { navn: true, anim: false, maks: 400 }), t: "Øyet i snitt. Bildet på netthinnen er opp ned, og hjernen snur det." },
     `Nysnø kan kaste tilbake opptil 80 prosent av UV-strålingen. Øynene får den altså både ovenfra og nedenfra, og den er sterkere i høyden. Hornhinnen kan bli solbrent. Det merkes ikke før 6–12 timer senere, og da kjennes det som sand under øyelokkene. Det heter **snøblindhet** og går som regel over på et døgn eller to.
 
 Folk i Arktis har løst problemet i minst tusen år. Snøbriller av tre eller bein med en smal spalte slipper inn akkurat nok lys til å se, og nesten ingen UV.`,

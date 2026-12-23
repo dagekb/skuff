@@ -29,7 +29,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
     D`De to båtene har nesten nøyaktig samme form. Den ene er en forstørrelse av den andre. Spørsmålet i kapitlet er hva «halvannen gang så stor» egentlig betyr. Svaret er at det ikke betyr noe som helst før du har sagt *hva* du måler.`],
   del: [
 /* ---------------------------------------------------------------- 5A */
-  { navn: "Når lengdene endres: areal", ferd: ["m9-endre-areal"], antall: [1, 1, 0, 1, 0], inn: [
+  { navn: "Når lengdene endres: areal", ferd: ["m9-endre-areal"], antall: [1, 0, 0, 1, 0], inn: [
       D`Et kvadrat med side 1 har arealet 1. Gjør siden tre ganger så lang. Hvor stort blir arealet?`,
       { rad: [{ f: RUTER(), t: "Side 1, 2 og 3." }, { f: TREK4(), t: "Trekanten med dobbelt så lange sider har plass til fire." }] },
       D`Ikke tre, men ni. Figuren blir tre ganger så bred *og* tre ganger så høy, og $3\cdot 3=9$. Det gjelder ikke bare kvadrater. Alle flater kan dekkes av små ruter, og når alle lengder ganges med 3, blir hver liten rute til ni. Det spiller ingen rolle om flata er en sirkel, en trekant eller et kart over Finnmark.`,
@@ -78,9 +78,9 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
         D`Dobles bredden, dobles radien. Radien er i andre potens, så volumet blir $2^2=4$ ganger så stort.`,
         D`C rommer dobbelt så mye som B. De fleste tipper B, for vi legger mest merke til høyden. Når noen sier at det er «bortimot fullt», er det lurt å måle.`] },
       D`### Hvorfor det ikke finnes kjemper
-      Forstørr et menneske ti ganger i alle retninger. Vekten blir tusen ganger så stor, men beina er bare hundre ganger så tykke målt i tverrsnitt. Hver kvadratcentimeter bein må bære ti ganger så mye, og kjempen ville brukket beina på det første skrittet. Galilei forklarte dette i 1638. Derfor har elefanter tykke bein og edderkopper tynne.
+      Forstørr et menneske ti ganger i alle retninger. Vekten blir tusen ganger så stor, men beina er bare hundre ganger så tykke målt i tverrsnitt. Hver kvadratcentimeter bein må bære ti ganger så mye, og kjempen ville trolig brukket beina på det første skrittet. Galilei skrev om dette i 1638. Derfor har elefanter tykke bein og edderkopper tynne.
 
-      Det virker andre veien også. Små ting har mye overflate for hvert gram. En kopp kaffe blir kald på en halvtime, mens en full tank holder varmen i dagevis. En mus må spise nesten hele tiden for å erstatte varmen som går ut gjennom huden.`,
+      Det virker andre veien også. Små ting har mye overflate for hvert gram. En kopp kaffe blir kald på en halvtime, mens en full tank holder varmen i dagevis. En mus må spise ofte og mye, i forhold til vekten, for å erstatte varmen som går ut gjennom huden.`,
       { tab: [["Kant", "Overflate", "Volum", "Overflate per volum"], ["1 cm", "6 cm²", "1 cm³", "6"], ["2 cm", "24 cm²", "8 cm³", "3"], ["10 cm", "600 cm²", "1000 cm³", "0,6"]], t: "Jo større terningen er, desto mindre overflate har den i forhold til volumet." },
       { feil: D`Den nye tanken er 50 % større i alle mål, så den rommer 50 % mer.`, rett: D`$1,5^3=3,375$. Den rommer 237,5 % mer, altså mer enn tre ganger så mye som før.` }
     ], oppg: [
@@ -94,14 +94,18 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`Hvor mange ganger så stor må kanten i en terning bli for at volumet skal bli dobbelt så stort? Finn svaret med tre desimaler ved å prøve deg fram på kalkulator. Hvorfor er ikke svaret 2 eller $\sqrt{2}$?`, D`$1,26^3\approx 2,0004$ og $1,2599^3\approx 1,9999$, så omtrent 1,260. Med 2 blir volumet 8 ganger så stort, og med $\sqrt{2}$ blir det omtrent 2,83 ganger. Tallet er kubikkrota av 2.`)
     ] },
 /* ---------------------------------------------------------------- 5C */
-  { navn: "Samme omkrets, ulikt areal", ferd: ["m9-fast-omkrets"], antall: [0, 1, 1, 1, 0], inn: [
+  { navn: "Samme omkrets, ulikt areal", ferd: ["m9-fast-omkrets"], antall: [0, 1, 1, 0, 0], inn: [
       D`Du har 24 meter gjerde og skal lage en rektangulær innhegning. Gjerdet er det samme uansett. Er plassen det?`,
       { f: REKT(), t: "Alle fire har omkrets 24. Tallene er arealene." },
       D`Langt ifra. Det smaleste rektangelet har arealet 11, og kvadratet har 36, over tre ganger så mye. Kaller vi den ene siden $x$, må den andre være $12-x$, for de to er halve omkretsen til sammen. Arealet er $x(12-x)$. Et regneark kan prøve alle verdiene på et øyeblikk:`,
       { rad: [{ f: `<div style="font-size:.88em">${ark([["Side", "Areal"], ["1", "=A2*(12-A2)"], ["2", "=A3*(12-A3)"], ["3", "=A4*(12-A4)"]], ["B2"])}</div>`, t: "Kopier formelen nedover." }, { f: kurve([["", Array.from({ length: 13 }, (_, i) => [i, i * (12 - i)]), "bla"]], { x: [0, 12], y: [0, 40], steg: 2, stegY: 10, b: 330, h: 220 }), t: "Arealet er størst når siden er 6." }] },
       D`Grafen ser overbevisende ut, men den beviser ikke at 6 er best. Kanskje 6,1 er litt bedre? Her er et bevis. Begynn med kvadratet på 6 x 6. Alle andre rektangler med omkrets 24 har en side som er litt kortere, $6-d$, og en som er like mye lengre, $6+d$. Klipp en stripe med bredde $d$ av kvadratet og legg den på toppen:`,
       { f: FLYTT(), t: "Stripa er for lang. Den røde biten på d ganger d får ikke plass og må klippes bort." },
-      D`Rektangelet har alltid $d^2$ *mindre* enn kvadratet. Uansett hvilken $d$ du velger, taper du. Kvadratet vinner. Er $d=0,1$, taper du bare 0,01 m², så i praksis gjør det ikke noe om du bommer litt.`,
+      D`Rektangelet har alltid $d^2$ *mindre* enn kvadratet. Uansett hvilken $d$ du velger, taper du. Kvadratet vinner. Er $d=0,1$, taper du bare 0,01 m², så i praksis gjør det ikke noe om du bommer litt.
+
+      Snu spørsmålet: Hvilket rektangel på 36 m² trenger *minst* gjerde? Tenk deg at et annet rektangel klarte seg med under 24 m. Da kunne du ha forstørret det til omkretsen ble 24 m, og arealet ville blitt større enn 36. Men vi har nettopp vist at ingen rektangler med omkrets 24 m har mer enn 36. Altså er det kvadratet som trenger minst.
+
+      Får formen være hva som helst, er det sirkelen som vinner. Folk har trodd det siden oldtiden, men et fullstendig bevis kom først på 1800-tallet. Det er for vanskelig til å stå her, men du kan kontrollere det for de figurene du kjenner.`,
       { regel: D`Av alle rektangler med samme omkrets har **kvadratet** størst areal. Får formen være hva som helst, vinner **sirkelen**.
 
         Motsatt: Av alle rektangler med samme areal har kvadratet *minst* omkrets.`, navn: "Størst plass" },

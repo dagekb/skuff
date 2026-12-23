@@ -132,7 +132,7 @@ const lesSp = (linje, tekst) => {
     case "M": return { type: "merk", sp: q, biter: D(x[0], " / "), svar: x[1].split(",").map(Number), losning: los, ...EN, ...mer };
     case "R": return RE(q, D(x[0], " / "), los, { ...EN, ...mer });
     case "T": return TE(q, D(x[0], " / "), los, { ...EN, ...mer });
-    case "O": return V(TRN === 10 ? `<What does "${sp0}" mean in the text?>` : `Hva betyr <${sp0}> i teksten?`, x[0], x.slice(1), los, { ...(TRN === 10 ? EN : {}), ...mer });
+    case "O": return V(TRN === 10 ? `<What does "${sp0}" mean in the text?>` : `Hva betyr «<${sp0}>» i teksten?`, x[0], x.slice(1), los, { ...(TRN === 10 ? EN : {}), ...mer });
     case "S": { const sv = { True: TF[0], False: TF[1], "No info": TF[2] }[x[0]]; if (!sv) throw new Error("S: " + linje); const Q = tekst ? SP.stemmer : SP.sant; return { type: "valg", sp: `${TRN === 8 ? Q[0] : Q[1]}\n\n<${sp0}>`, valg: tekst ? TF : TF.slice(0, 2), svar: sv, losning: los, ...EN, ...mer }; }
     case "P": return PA(q, D(x[0], " / ").map(p => D(p, " = ")), los, { ...EN, ...mer });
     case "G": return FY(q, x[0], los, mer);
@@ -313,7 +313,7 @@ The show is [broadcast|broadcasted out|sended] live from Belfast. | cast
 Don't believe [everything|every|all what] you read online. | every
 He [subscribes to|subscribes on|abonnes on] three podcasts. | sub
 The film is based [on|of|from] a true story. | based
-[According to|After|By] the article, sales have doubled. | acc`, {
+[According to|After what|By] the article, sales have doubled. | acc`, {
   art: "<An> foran vokallyd: <an interesting article>.", news: "<On the news> = på nyhetene.", newsis: "<News> ser ut som flertall, men er entall: <The news is …>", viral: "<Go viral> = spre seg fort på nett.", wrote: "Tekster skrives: <write a review>.", post: "<Post> er både substantiv og verb.", aimed: "<Aimed at> = rettet mot.", cast: "<Broadcast> er likt i alle former.", every: "«Alt» alene er <everything>. <Every> må ha et substantiv etter seg: <every word>.", sub: "<Subscribe to> = abonnere på.", based: "<Based on> = basert på.", acc: "<According to> = ifølge. Bruk det når du viser til en kilde." }, "Se på det lille ordet etter verbet. Hører de sammen?");
 gloser({ id: "e9-media", kap: "Ord og uttrykk", navn: "Media and advertising", ikon: "Med", om: "Nyheter, reklame og sosiale medier.",
   forklar: () => [
@@ -393,7 +393,7 @@ You have to [run|go|make] a risk sometimes. | run | = take`, {
   make: "<Make> brukes når noe nytt blir til: <make a decision, make a mistake, make a cake>. (Unntaket <make your bed> må du bare lære.)", do: "<Do> brukes om arbeid og oppgaver: <do the dishes, do homework, do a favour>.", take: "Fast uttrykk med <take>: <take a photo, take a break, take place>.", have: "<Have> brukes om opplevelser: <have a good time, have lunch>.", pay: "<Pay attention> = følge med.", tell: "<Tell> har en mottaker eller en historie: <tell me, tell a story, tell the truth>.", heavy: "Det heter <heavy rain>, men <a strong wind>.", strong: "<Strong> brukes om vind, kaffe, aksent og følelser.", catch: "<Catch a cold> = bli forkjølet.", shake: "<Shake hands> = håndhilse.", keep: "<Keep a secret> = holde på en hemmelighet.", set: "<Set the table> = dekke bordet. Briter sier også <lay the table>.", fast: "<Fast food> er et fast begrep.", quick: "<Quick> om noe som tar kort tid: <a quick look>. <Fast> om fart: <a fast car>.", fully: "<Fully aware> = fullt klar over.", highly: "<Highly> brukes foran <unlikely, successful, recommended>.", deeply: "<Deeply> brukes om følelser: <deeply hurt>.", seriously: "<Seriously injured> = alvorlig skadet.", narrow: "<A narrow escape> = så vidt unna.", see: "<See eye to eye> = være enige.", business: "<Go out of business> = gå konkurs, legge ned.", run: "<Run a risk> eller <take a risk> = ta en sjanse." }, "Hvilke to ord pleier å stå sammen? Si uttrykket høyt.");
 const KOLG = GR(gruppebank(`make | a mistake ; friends ; a cake ; a noise ; a promise ; money ; progress ; an excuse || <Make>: Noe nytt blir til.
 do | homework ; the shopping ; a favour ; your best ; research ; the laundry ; damage ; an experiment || <Do>: arbeid, oppgaver og handlinger.
-take | a photo ; a break ; a nap ; a seat ; a risk ; part in something ; a deep breath ; advantage of something || <Take>: mange faste uttrykk som må læres.`), { sorter: ["Hvilket verb hører til? Sorter.", "<Which verb goes with these words? Sort them.>"], hvilke: ["Hva kan stå etter <#>?", "<Which of these go with '#'?>"] }, "Sett verbet foran, og si uttrykket høyt.");
+take | a photo ; a break ; a nap ; a seat ; a risk ; part in something ; a deep breath ; advantage of something || <Take>: mange faste uttrykk som må læres.`), { sorter: ["Hvilket verb hører til? Sorter.", "<Which verb goes with these words? Sort them.>"], hvilke: ["Hvilke lager et fast uttrykk med <#>?", "<Which of these make a fixed expression with '#'?>"] }, "Sett verbet foran, og si uttrykket høyt.");
 const IDIO9 = PAR(parbank(`a piece of cake = something very easy || Ordrett «et kakestykke».
 be over the moon = be extremely happy || Vi sier «i den sjuende himmel».
 cost an arm and a leg = be very expensive || Vi sier «koste skjorta».
@@ -641,7 +641,7 @@ The house [was built|built|was builded] by my great-grandfather. | fortid | (bui
 All the tickets [have been sold|have been selling|have been selled]. | perf | (sell) = were sold / are sold`, {
   naa: "Passiv i presens: <am/is/are> + partisipp.", fortid: "Passiv i fortid: <was/were> + partisipp.", perf: "Passiv i perfektum: <has/have been> + partisipp.", will: "Passiv i framtid: <will be> + partisipp.", modal: "Etter <can, must, should>: <be> + partisipp.", ing: "Noe er i ferd med å bli gjort: <is being> + partisipp." }, "Gjør subjektet noe selv, eller blir det gjort noe med det? Se også etter tidsuttrykk.");
 const PASO = ombank(`Somebody stole my bike. | My bike was stolen. = My bike was stolen by somebody. / My bike was stolen by someone. | My bike stole. | My bike was stole. || <My bike> blir subjekt. <Stole> er fortid, så vi bruker <was> + partisippet <stolen>.
-They grow rice in India. | Rice is grown in India. | Rice grows in India by they. | Rice is growed in India. || Presens: <is> + <grown>.
+They grow rice in India. | Rice is grown in India. = In India, rice is grown. | Rice grows in India by they. | Rice is growed in India. || Presens: <is> + <grown>.
 Shakespeare wrote this play. | This play was written by Shakespeare. | This play wrote Shakespeare. | This play was wrote by Shakespeare. || Den som gjorde det, kommer etter <by>.
 They cleaned the rooms yesterday. | The rooms were cleaned yesterday. = Yesterday the rooms were cleaned. | The rooms was cleaned yesterday. | The rooms cleaned yesterday. || <Rooms> er flertall, så det blir <were>.
 Someone has eaten my sandwich. | My sandwich has been eaten. = My sandwich has been eaten by someone. | My sandwich has eaten. | My sandwich is been eaten. || Perfektum: <has been> + partisipp.
@@ -674,7 +674,7 @@ This is the book [which|who|whose] changed my life. | which | = that
 The man [whose|who|which] car was stolen called the police. | whose
 I know a café [where|which|who] they play live music. | where
 Do you remember the day [when|which|where] we met? | when | = that / –
-The dog [that|who's|where] followed us home was hungry. | which
+The dog [that|who's|where] followed us home was hungry. | which | = which / who
 She is the teacher [who|which|whose] helped me most. | who | = that
 That's the reason [why|which|who] I left early. | why | = that / –
 The boy [whose|who's|which] sister is in my class plays the trumpet. | whose
@@ -690,7 +690,7 @@ A friend [whose|who|who's] parents own a farm invited us. | whose
 Mrs Ali, [who|that|whom she] taught me chemistry, has retired. | ekstra
 Thank you for [what|that|which] you did yesterday. | what
 The hotel [where|which|that] we stayed was next to a waterfall. | where
-Those are the shoes [that|what|who] I want. | which | = –`, {
+Those are the shoes [that|what|who] I want. | which | = which / –`, {
   who: "<Who> (eller <that>) brukes om mennesker.", which: "<Which> eller <that> brukes om ting og dyr.", whose: "<Whose> viser eie: mannen, og **hans** bil.", where: "<Where> brukes om steder når det betyr «der» eller «hvor».", when: "<When> brukes om tid.", why: "<The reason why …> = grunnen til at …", that: "Etter <everything, all, the best …> brukes <that>.", ekstra: "Mellom kommaer er det ekstra opplysninger. Da brukes <who> eller <which>, aldri <that>.", hele: "<Which> kan vise tilbake til hele setningen foran.", what: "<What> betyr «det som»: <what you did> = det du gjorde." }, "Hva viser ordet tilbake til: et menneske, en ting, et sted eller noe noen eier?");
 const RELO = ombank(`I have a friend. She can speak five languages. | I have a friend who can speak five languages. = I have a friend that can speak five languages. | I have a friend which can speak five languages. | I have a friend who she can speak five languages. || <She> forsvinner når <who> kommer inn.
 We bought a house. It has a red roof. | We bought a house which has a red roof. = We bought a house that has a red roof. / We bought a house with a red roof. | We bought a house who has a red roof. | We bought a house which it has a red roof. || <It> forsvinner når <which> kommer inn.
@@ -703,9 +703,9 @@ Here are the photos. I took them in Wales. | Here are the photos I took in Wales
 My uncle is a pilot. He lives in Perth. | My uncle, who lives in Perth, is a pilot. = My uncle, who is a pilot, lives in Perth. | My uncle, that lives in Perth, is a pilot. | My uncle, which lives in Perth, is a pilot. || Ekstra opplysninger får komma på begge sider.
 The bus was late. That was annoying. | The bus was late, which was annoying. | The bus was late, that was annoying. | The bus was late, what was annoying. || <Which> viser til hele setningen.`);
 const RELQ = OM(RELO, { velg: ["Hvilken setning slår dem riktig sammen?", "<Which sentence joins them correctly?>"], bygg: ["Bygg én setning av de to.", "<Build one sentence from the two.>"], skriv: ["Slå setningene sammen til én med et relativord.", "<Join the two sentences using a relative word.>"] }, "Hvilket ord i den andre setningen viser tilbake til noe i den første? Det skal bort.");
-const RELG = GR(gruppebank(`who | the nurse ; my neighbours ; the player ; a scientist ; the twins ; an old friend || Mennesker.
-which | the machine ; a cup ; the window ; an old chair ; the phone ; a pair of skis || Ting.
-where | the village ; a beach ; the room ; the café ; a country ; the corner || Steder der noe skjer.`), { sorter: ["Hva passer etter? <… who sings>, <… which broke> eller <… where we met>?", "<What comes next: … who sings, … which broke, or … where we met?>"], hvilke: ["Hvilke kan stå foran <#>?", "<Which of these can stand before '#'?>"] }, "Er det et menneske, en ting eller et sted?");
+const RELG = GR(gruppebank(`who left early | the nurse ; my neighbours ; the player ; a scientist ; the twins ; an old friend || Mennesker.
+which broke | the machine ; a cup ; the window ; an old chair ; the phone ; a pair of skis || Ting.
+where we met | the village ; a beach ; the room ; the café ; a country ; the corner || Steder der noe skjer.`), { sorter: ["Hva kan stå foran <… who left early>, <… which broke> og <… where we met>?", "<What can come before … who left early, … which broke and … where we met?>"], hvilke: ["Hvilke kan stå foran <#>?", "<Which of these can stand before '#'?>"] }, "Er det et menneske, en ting eller et sted?");
 const UTEN = spm(`f I hvilke setninger kan <that> sløyfes? | The film that we saw was great. ; The shoes that I bought are too small. ; Is this the key that you lost? | The dog that bit me was brown. ; The man that called was my uncle. || Kommer det et nytt subjekt rett etter <that> (<we, I, you>), kan det sløyfes. || Se på ordet etter <that>: Er det et subjekt?
 f Hvilke setninger er riktige uten <who> eller <that>? | The girl I met was nice. ; The song they played was old. ; The food we ate was cold. | The girl lives here is nice. ; The man called you is angry. || <The girl who lives here>: Her er <who> selv subjektet og må være med.
 B <My sister who lives in Bergen is a vet.> What does it mean **without** commas? | I have more than one sister. | I have only one sister. | My sister doesn't live in Bergen. || Uten komma trenger vi opplysningen for å vite **hvilken** søster det er.
@@ -871,7 +871,7 @@ ferd({ id: "e9-pastperfect", kap: "Grammatikk", navn: "What had happened before?
     { t: "Ikke bruk <had> om alt som er lenge siden. Forteller du i rekkefølge, holder vanlig fortid.", f: feilrett([["I had got up and had eaten and had gone out.", "I got up, ate and went out."]]) }
   ], oppgave: grader([[B.fyll(PPF), av(PPR), B.velg(PPF)], [B.fyll(PPF), av(PPR), B.velg(PPF), B.flere(PPF)], [B.skriv(PPF), av(PPR), B.fylle(PPF), B.flere(PPF)], [B.skriv(PPF), av(PPR), B.rett(PPF), B.fylle(PPF)], [B.skriv(PPF), B.rett(PPF), av(PPR), B.flere(PPF)]]) });
 
-const IND = ombank(`"I am tired," said Leo. | Leo said that he was tired. = Leo said he was tired. / Leo said that he is tired. / Leo said he is tired. | Leo said that I was tired. | Leo said me that he was tired. || <I> blir <he>, og <am> blir <was>.
+const IND = ombank(`"I am tired," said Tom. | Tom said that he was tired. = Tom said he was tired. / Tom said that he is tired. / Tom said he is tired. | Tom said that I was tired. | Tom said me that he was tired. || <I> blir <he>, og <am> blir <was>.
 "I like your jacket," she said to me. | She told me that she liked my jacket. = She told me she liked my jacket. / She said that she liked my jacket. / She said she liked my jacket. / She told me that she likes my jacket. / She told me she likes my jacket. / She said that she likes my jacket. / She said she likes my jacket. | She said me that she liked my jacket. | She told me that I liked your jacket. || <Tell> har en mottaker (<told me>). <Say> har det ikke.
 "We live in Oslo," they said. | They said that they lived in Oslo. = They said they lived in Oslo. / They said that they live in Oslo. / They said they live in Oslo. | They said that we live in Oslo. | They told that they lived in Oslo. || <We> blir <they>, og presens blir fortid.
 "I will call you," said Dad. | Dad said that he would call me. = Dad said he would call me. / Dad said that he will call me. / Dad said he will call me. | Dad said that he will called me. | Dad said that I would call him. || <Will> blir <would>.
@@ -918,7 +918,7 @@ now = then
 last week = the week before`), { par: ["Hva blir ordet til i indirekte tale? Koble.", "<What does each word become in reported speech? Match.>"], a: ["Hvilket ord ble sagt i den direkte talen?", "<Which word was used in the direct speech?>"], b: ["Hva blir dette ofte til i indirekte tale?", "<What does this usually become in reported speech?>"] }, "Tenk at du forteller det videre en uke senere.");
 ferd({ id: "e9-indirekte", kap: "Grammatikk", navn: "She said that …", ikon: "“ ”", om: "Fortell videre hva andre har sagt og spurt om.",
   forklar: () => [
-    { t: "Når du forteller videre hva noen sa, står du et annet sted og på et senere tidspunkt. Derfor må flere ord skiftes ut.", f: linjer([[["\"I am tired,\"", "bla"], "said Leo."], ["Leo said that", ["he was tired", "gronn"], "."]]) },
+    { t: "Når du forteller videre hva noen sa, står du et annet sted og på et senere tidspunkt. Derfor må flere ord skiftes ut.", f: linjer([[["\"I am tired,\"", "bla"], "said Tom."], ["Tom said that", ["he was tired", "gronn"], "."]]) },
     { t: "Verbet går ofte **ett steg tilbake** i tid.", f: tab([["Direkte", "Indirekte"], ["<am>", "<was>"], ["<will>", "<would>"], ["<can>", "<could>"], ["<have lost>", "<had lost>"]]) },
     { t: "I spørsmål kommer subjektet **foran** verbet igjen, og <do> forsvinner.", f: feilrett([["She asked me where did I live.", "She asked me where I lived."], ["He asked was I hungry.", "He asked if I was hungry."]]) },
     { t: "<Say> eller <tell>? <Tell> må ha en mottaker.", f: linjer([["She", ["told", "gronn"], ["me", "oransje", "mottaker"], "a secret."], ["She", ["said", "bla"], "that it was late."]]) },

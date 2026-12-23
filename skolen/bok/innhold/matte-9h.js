@@ -25,7 +25,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
     D`Skipperen har erfaring. Fyrvokteren har tall. De kan godt ha rett begge to, for de snakker ikke om det samme. Den ene sier hva som er *vanlig*, den andre hva som er *mulig*. Sannsynlighet er språket for forskjellen.`],
   del: [
 /* ---------------------------------------------------------------- 8A */
-  { navn: "Sannsynlighet i spill", ferd: ["m9-sannsyn"], antall: [0, 1, 1, 1, 1], inn: [
+  { navn: "Sannsynlighet i spill", ferd: ["m9-sannsyn"], antall: [0, 0, 1, 1, 1], inn: [
       D`Er alle utfallene like sannsynlige, kan du telle: gunstige utfall delt på mulige. En slik modell kalles **uniform**. En vanlig terning, en mynt og en god kortstokk er uniforme.`,
       { regel: D`I en uniform modell er
 
@@ -57,7 +57,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`Tre terninger: X har sidene 2, 2, 4, 4, 9, 9. Y har 1, 1, 6, 6, 8, 8. Z har 3, 3, 5, 5, 7, 7. Finn sannsynligheten for at X slår Y, at Y slår Z og at Z slår X. Hva er rart? Hvem bør velge terning først?`, D`Alle tre er $\frac{5}{9}$. X slår Y, Y slår Z, og Z slår X. Det finnes ingen best terning. Du bør la motstanderen velge først og så ta den som slår den.`)
     ] },
 /* ---------------------------------------------------------------- 8B */
-  { navn: "Hvor mange måter?", ferd: ["m9-kombinatorikk"], antall: [1, 1, 1, 0, 0], inn: [
+  { navn: "Hvor mange måter?", ferd: ["m9-kombinatorikk"], antall: [1, 1, 0, 0, 0], inn: [
       D`Før du kan dele på antall mulige, må du vite hvor mange det er. Å skrive opp alle går bra med seks, men ikke med seks tusen.
 
       Du har 2 jakker og 3 par sko. Til hver jakke er det tre valg av sko, så det blir $2\cdot 3=6$ antrekk. Med fire luer i tillegg får hvert av de seks fire utgaver: 24. Slik er det hver gang ett valg følger etter et annet.`,
@@ -121,8 +121,8 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`Hvor mange må være i et rom for at det skal være mer enn 50 % sjanse for at minst to har bursdag samme dag? Regn ut sjansen for at *alle er ulike*: $\frac{365}{365}\cdot \frac{364}{365}\cdot \frac{363}{365}$ og så videre. Bruk regneark eller kalkulator.`, D`23. Da er sjansen for at alle er ulike 0,493, og for minst to like 0,507. Det er færre enn de fleste tror, for det er *par* som teller, og 23 personer gir $\frac{23\cdot 22}{2}=253$ par.`)
     ] },
 /* ---------------------------------------------------------------- 8D */
-  { navn: "Krysstabell og venndiagram", ferd: ["m9-krysstabell"], antall: [1, 0, 0, 1, 1], inn: [
-      D`Ofte er en gruppe delt på to måter samtidig. Da holder en **krysstabell** orden. Radene er den ene delingen, kolonnene den andre, og summene står ytterst. Tabellen viser passasjerene på 1. og 3. klasse da «Titanic» gikk ned i 1912.`,
+  { navn: "Krysstabell og venndiagram", ferd: ["m9-krysstabell"], antall: [1, 0, 0, 1, 0], inn: [
+      D`Ofte er en gruppe delt på to måter samtidig. Da holder en **krysstabell** orden. Radene er den ene delingen, kolonnene den andre, og summene står ytterst. Tabellen viser passasjerene på 1. og 3. klasse da «Titanic» gikk ned i 1912. Bak hvert tall er det mennesker. Granskingen etterpå spurte blant annet om de på 3. klasse hadde fått dårligere hjelp enn de andre.`,
       { tab: [["", "Overlevde", "Omkom", "Sum"], ["1. klasse", "203", "122", "325"], ["3. klasse", "178", "528", "706"], ["Sum", "381", "650", "1031"]], t: "Tall fra den britiske granskingen i 1912. 2. klasse og mannskapet er ikke med." },
       { eks: D`Vi ser på én tilfeldig av disse passasjerene. Hva er sannsynligheten for a) at personen overlevde, b) at en på 1. klasse overlevde, c) at en på 3. klasse overlevde, d) at en som overlevde, reiste på 1. klasse?`, los: [
         D`a) Av alle: $\frac{381}{1031}\approx 0,37$.`,

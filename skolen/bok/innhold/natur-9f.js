@@ -20,6 +20,12 @@ const koffein = () => diagram({ x: [0, 20, 5], y: [0, 100, 25], xn: "timer etter
 /* ---------- Fem prognoser og fem svar ---------- */
 const fasit = () => { const l = [["1  framme", 25, 29, 26, "dag 26"], ["3  batteriet tomt", 21, 24, 22, "dag 22"], ["4  livstegn", 23, 24, 23, "dag 23"], ["5  framme", 25, 28, 26, "dag 26"]], X = d => 190 + (d - 21) * 42; return fig(600, 250, seri(10, i => strek(`M${X(21 + i)} 34V206`, S, 1, 'opacity=".18"') + TX(X(21 + i), 228, 21 + i, { s: 16, v: 500 })) + l.map(([n, a, b, t], i) => { const y = 56 + i * 42; return TX(0, y + 6, n, { s: 17, a: "start" }) + R(X(a), y - 11, X(b) - X(a), 22, ISBLA, 11, 1.8) + C(X(t), y, 8, ROD, 2); }).join("") + TX(X(25.5), 249, "dag på turen", { s: 16 }) + R(190, 4, 34, 18, ISBLA, 9, 1.6) + TX(232, 19, "prognose", { s: 16, a: "start" }) + C(344, 13, 7, ROD, 2) + TX(358, 19, "det som skjedde", { s: 16, a: "start" }), "Fire liggende søyler viser intervallene i prognosene. Et rødt punkt viser det som skjedde. Alle punktene ligger inne i søylene", 580); };
 
+/* ---------- Oppsummering: fra sender til virkning, med tilbakekobling ---------- */
+const kjeden = () => { const X = [0, 160, 320, 480], boks = (x, y, t, f, b = 2) => R(x, y, 148, 50, f, 6, b) + TX(x + 74, y + (t.includes("\n") ? 21 : 31), t, { s: 17 }), rad = (y, f, l) => l.map((t, i) => boks(X[i], y, t, f)).join("") + [0, 1, 2].map(i => pil(X[i] + 149, y + 25, X[i + 1] - 1, y + 25, S, 1.8)).join("");
+  return fig(628, 288, ["sender", "signal", "mottaker", "virkning"].map((t, i) => TX(X[i] + 74, 18, t, { s: 18, v: 700 })).join("") + rad(32, "#dbe7f3", ["nervecelle", "signalstoff\ni spalten", "neste celle", "du trekker til\ndeg hånda"]) + rad(100, "#f7e3b8", ["bukspytt-\nkjertelen", "insulin\ni blodet", "muskler, fett\nog lever", "blodsukkeret\nsynker"])
+    + strek("M554 152V186H74V160", GRONN, 2.6) + pil(74, 170, 74, 152, GRONN, 2.6) + TX(314, 208, "negativ tilbakekobling: Da sendes det mindre insulin", { s: 17, f: GRONN })
+    + strek("M160 238V230H468V238", ROD, 2.4) + TX(314, 262, "Her griper rusmidler, legemidler,\ndoping og miljøgifter inn", { s: 17, f: ROD }), "To kjeder med fire ledd: sender, signal, mottaker og virkning. Den ene er en refleks, den andre er insulin som senker blodsukkeret. En pil går tilbake fra virkningen til senderen. Rusmidler, legemidler, doping og miljøgifter griper inn i signalet og mottakeren", 600); };
+
 BOKER["natur-9"].mer = [...(BOKER["natur-9"].mer || []), () => [
 
 /* ==================== 6 KROPPEN ==================== */
@@ -80,13 +86,13 @@ Hjernen forandrer seg hele livet. Når du øver, blir koblingene mellom cellene 
     `### Nøkler som reiser rundt
 
 Et **hormon** er et signalstoff som lages i en **kjertel**, slippes ut i blodet og når hele kroppen. Men det virker bare på celler som har riktig **mottaker**. Tenk på en nøkkel som sendes til alle dørene i en by. Den åpner bare dem med riktig lås.`,
-    { f: F.bilde("hormoner", { navn: true, anim: false, maks: 440 }), t: "Kjertlene som lager hormoner." },
+    { f: F.bilde("hormoner", { navn: true, anim: false, maks: 390 }), t: "Kjertlene som lager hormoner." },
     `**Insulin** lages i bukspyttkjertelen. Når du har spist, stiger sukkeret i blodet. Insulinet får celler i muskler og fett til å slippe det inn, og leveren til å lagre det. Blir det for lite sukker, kommer et annet hormon, **glukagon**, og ber leveren slippe noe ut igjen. To hormoner drar i hver sin retning, og resultatet er jevnt.
 
 ### Termostaten
 
 Prinsippet heter **negativ tilbakekobling**: Når noe kommer ut av stilling, setter kroppen i gang det som drar det tilbake. Slik styres også temperaturen. Området **hypothalamus** i hjernen måler blodet. Er det for varmt, svetter du. Er det for kaldt, trekker blodårene i huden seg sammen, og du skjelver.`,
-    { f: F.bilde("regulering", { navn: true, anim: false, maks: 620 }), t: "Negativ tilbakekobling. For varm og for kald fører begge tilbake til 37 °C." },
+    { f: F.bilde("regulering", { navn: true, anim: false, maks: 360 }), t: "Negativ tilbakekobling. For varm og for kald fører begge tilbake til 37 °C." },
     `### Hva gikk galt mandag?
 
 Ved diabetes type 1 har immunforsvaret ødelagt cellene som lager insulin. Det er **ingens skyld**, og det skyldes ikke noe man har spist. Amir må selv gjøre jobben til bukspyttkjertelen: måle, regne og tilføre insulin.
@@ -130,7 +136,7 @@ Det er også en liste over det de *ikke* har med. Øverst står alkohol. Det gjo
 ### Fire måter å tulle med et signal
 
 Synapsen har mange steder der et fremmed stoff kan gripe inn. Det kan *ligne* på signalstoffet og feste seg i mottakeren. Det kan *stenge* mottakeren uten å gi signal. Det kan få cellen til å *slippe ut mer*. Eller det kan *hindre oppryddingen*.`,
-    { f: F.bilde("synapserus", { navn: true, anim: false, maks: 620 }), t: "Et rusmiddel som tetter pumpen. Signalstoffet blir liggende i spalten og virker mye lenger." },
+    { f: F.bilde("synapserus", { navn: true, anim: false, maks: 400 }), t: "Et rusmiddel som tetter pumpen. Signalstoffet blir liggende i spalten og virker mye lenger." },
     { tab: [["Stoff", "Hva det gjør i synapsen"], ["Koffein", "stenger mottakeren for stoffet som gjør deg trøtt"], ["Nikotin", "ligner et av kroppens signalstoffer og slår på mottakeren"], ["Alkohol", "styrker signalene som bremser"], ["Kokain", "tetter pumpen som rydder bort dopamin"], ["Cannabis", "ligner stoffer hjernen selv bruker til å dempe signaler"], ["Morfin, heroin", "ligner kroppens egne smertedempere"]], t: "Rusmidler lager ikke noe nytt i hjernen. De bruker låser som allerede er der." },
     `### Hvorfor det kan være vanskelig å slutte
 
@@ -159,11 +165,12 @@ Kroppen bryter ned stoffene i sin egen takt. **Halveringstiden** er tiden det ta
 
 ### Miljøgifter: signaler ingen har bestilt
 
-Noen stoffer brytes så sakte ned at de samler seg opp i levende vesener. De kalles **miljøgifter**. For hvert ledd i næringskjeden blir konsentrasjonen høyere.`,
-    { f: F.bilde("miljogift", { navn: true, anim: false, maks: 620 }), t: "Fra plankton til sel. Dyret på toppen får i seg alt de andre har samlet." },
-    `Få steder merkes det bedre enn her. Det finnes nesten ingen fabrikker på Grønland, men vind og hav frakter stoffene nordover, og isbjørnen står øverst i en lang, fet næringskjede. **Kvikksølv** kan skade nerveceller. **PCB**, som ble brukt i maling og elektrisk utstyr, kan forstyrre hormoner, blant annet ved å ta plassen deres på stoffene som frakter dem i blodet.
+Noen stoffer brytes så sakte ned at de samler seg opp i levende vesener. De kalles **miljøgifter**. For hvert ledd i næringskjeden blir konsentrasjonen høyere.
+
+Få steder merkes det bedre enn her. Det finnes nesten ingen fabrikker på Grønland, men vind og hav frakter stoffene nordover, og isbjørnen står øverst i en lang, fet næringskjede. **Kvikksølv** kan skade nerveceller. **PCB**, som ble brukt i maling og elektrisk utstyr, kan forstyrre hormoner, blant annet ved å ta plassen deres på stoffene som frakter dem i blodet.
 
 Det finnes en god nyhet: PCB er forbudt, og målinger av isbjørn på Svalbard viser at mengden har gått ned siden 1990-tallet. Det tok tid, for stoffet forsvinner sakte. Men internasjonale avtaler virket. For folk flest er sjømat fortsatt sunn mat, og Mattilsynet sier fra om de få stedene og fiskeslagene der man bør være forsiktig.`,
+    { f: F.bilde("miljogift", { navn: true, anim: false, maks: 440 }), t: "Fra plankton til sel. Dyret på toppen får i seg alt de andre har samlet." },
     { regel: "- **Får du ikke kontakt, eller er pusten langsom eller rar:** Ring **113** med en gang. Legg personen på siden hvis hen puster selv. Bli der. Si hva som er tatt, hvis du vet det. Helsepersonell er der for å hjelpe, ikke for å straffe.\n- **Usikker på om noe er giftig:** Giftinformasjonen **22 59 13 00**, hele døgnet.\n- **Vil du snakke med noen?** RUSinfo **915 08 588**, helsesykepleier eller ung.no.\n- **Drikker eller ruser noen hjemme seg?** Det er aldri din skyld eller ditt ansvar. Alarmtelefonen for barn og unge er **116 111**.", navn: "Når det trengs hjelp" },
     { les: "Melding fra isen", av: "fredag 22. mai kl. 20.10", tekst: "Fast grunn under skiene. Stein. 33 km i dag, sum 554. −3 i morges, pluss nå.\n\nDet lukter tang. Vi hadde glemt at ting kan lukte. Brensel igjen: 1,5 liter. Batteri: 9.\n\nVi er framme, Grete. R, A og H." },
     { les: "Basens bok", av: "Florø, fredag 22. mai", tekst: "Dag 26.\n\nSvarte: «Mottatt.» Så satt jeg litt. Så skrev jeg: «Bra.»\n\nTok ned lappen fra kjøleskapet." }
@@ -259,9 +266,10 @@ Den siste er din. Velg noe i ditt eget liv som du kan måle hver dag i tre uker:
     { grad: 3, sp: "Finn fire feil, og rett dem: «Når Amir får føling, har han for mye sukker i blodet. Da skal han ta insulin. Er han bevisstløs, bør vi helle saft i munnen hans. Han fikk sykdommen fordi han spiste for mye sukker som barn.»", svar: "1) Føling kommer av for *lite* sukker. 2) Han skal ha sukker, aldri insulin. 3) En bevisstløs skal ikke ha noe i munnen. Legg ham på siden og ring 113. 4) Type 1 skyldes at immunforsvaret har ødelagt cellene som lager insulin, ikke det han har spist." },
     { grad: 4, sp: "Sammenlign Amirs sporsender og et nervesignal. Hva er sender, signal, kode og mottaker i hver av dem? Nevn én viktig forskjell.", svar: "Sporsenderen: Senderen er apparatet, signalet er radiobølger, koden er bit, mottakeren er satellitten. Nerven: Senderen er en nervecelle, signalet er ioner som strømmer, og så signalstoff i synapsen. Koden er hvor tett signalene kommer, og mottakeren er neste celle. En forskjell: Radio går med lysets hastighet gjennom tomt rom, mens nervesignalet må lages på nytt hele veien og går 100 m/s." },
     { grad: 5, sp: "Hvorfor finnes det mottakere i hjernen for et stoff fra en opiumsvalmue, enda mennesket ikke har utviklet seg sammen med den? Bruk både evolusjon og synapser i svaret.", svar: "Mottakerne finnes fordi kroppen lager sine egne smertedempere (endorfiner), og det har vært en fordel å kunne dempe smerte i en farlig situasjon. Morfin ligner tilfeldigvis nok på dem til å passe i den samme mottakeren. Planten lager trolig stoffet som et forsvar mot dyr som spiser den. Mottakeren er altså ikke laget for morfin. Den er en lås som en fremmed nøkkel også åpner." },
-    { grad: 5, sp: "«En god prognose er en som treffer.» Drøft påstanden med minst to eksempler fra boka.", svar: "Et godt svar sier at det ikke er nok å treffe. Batteriprognosen bommet bare med noen timer, men batteriet stanset også fordi det ble glemt i kulda. Prognosen om ankomst traff, og der stemte også grunnlaget: Farten økte slik modellen sa. En prognose som bommer, kan likevel være god hvis den oppga usikkerhet og viste hvilke forutsetninger som ikke holdt, for da lærer vi noe. Det viktigste er at den kan brukes til å handle riktig, og at den ikke får deg til å slutte å følge med." }
+    { grad: 5, sp: "«En god prognose er en som treffer.» Drøft påstanden med minst to eksempler fra boka.", svar: "Det er ikke nok å treffe. Batteriprognosen bommet bare med timer, men batteriet stanset også fordi det ble glemt i kulda. Prognosen om ankomst traff, og der økte farten slik modellen sa. En prognose som bommer, kan være god hvis den oppga usikkerhet og viser hvilke forutsetninger som sviktet. Den skal hjelpe deg å handle riktig." }
   ] }
   ],
+  samf: kjeden(),
   sam: ["Nervesignalet er elektrisk i cellen og kjemisk i synapsen. Reflekser går via ryggmargen.", "Hormoner lages i kjertler, går med blodet og virker på celler med riktig mottaker.", "Negativ tilbakekobling holder blodsukker og temperatur jevnt.", "Lavt blodsukker: sukker til den som er våken. Bevisstløs: sideleie og 113, ikke noe i munnen.", "Rusmidler, legemidler, doping og miljøgifter griper inn i signaler kroppen allerede har.", "Avhengighet er en sykdom i hjernens tilbakekobling, og det finnes hjelp.", "Bare kondom beskytter både mot graviditet og smitte.", "Samtykke er et ja som er tydelig, frivillig og kan trekkes tilbake.", "Alarmtelefonen for barn og unge: 116 111. Giftinformasjonen: 22 59 13 00. Livsfare: 113."]
 }
 ]];
