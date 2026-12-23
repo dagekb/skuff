@@ -42,7 +42,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       { regel: D`Prisme: $\;V=G\cdot h\qquad$ Pyramide: $\;V=\frac{G\cdot h}{3}$
 
         Høyden måles alltid vinkelrett på grunnflata.`, navn: "Volum av prisme og pyramide" },
-      { eks: D`I bunnen av «Terna» samler vannet seg i en renne som ligner et liggende prisme med en trekant som spiss peker ned. Vannflata var 60 cm bred, vannet 20 cm dypt på det dypeste, og rennen 3 m lang. Hvor mange pøser på 8 liter er det?`, f: rom([ROM.telt(6, 2, 15, { k: 17, t: ["60 cm", "20", "3 m"], ned: true, f: "turkis" })], { maks: 400, alt: "Vannet i bunnen av båten som et trekantet prisme" }), los: [
+      { eks: D`I bunnen av «Terna» samler vannet seg i en renne. Den ligner et liggende prisme, der trekanten har spissen ned. Vannflata var 60 cm bred, vannet 20 cm dypt på det dypeste, og rennen 3 m lang. Hvor mange pøser på 8 liter er det?`, f: rom([ROM.telt(6, 2, 15, { k: 17, t: ["60 cm", "20", "3 m"], ned: true, f: "turkis" })], { maks: 400, alt: "Vannet i bunnen av båten som et trekantet prisme" }), los: [
         D`Alle mål i desimeter: 6 dm, 2 dm og 30 dm. Da kommer svaret rett i liter, for 1 dm³ er 1 liter.`,
         D`Grunnflata er trekanten: $G=\frac{6\cdot 2}{2}=6$ dm².`,
         D`Volumet: $V=6\cdot 30=180$ dm³ = 180 liter.`,
@@ -130,7 +130,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(3, D`Et A4-ark (21 cm x 29,7 cm) kan rulles til et rør på to måter. Hvilket rør rommer mest? Gjett først.`, D`Omkrets 29,7 og høyde 21: $r\approx 4,73$, og $V\approx 1474$ cm³. Omkrets 21 og høyde 29,7: $r\approx 3,34$, og $V\approx 1042$ cm³. Det lave og tykke rommer mest, enda arealet er det samme.`),
       O(4, D`En tank på 2000 liter skal enten være en eske med kvadratisk bunn på 1 m x 1 m, eller en sylinder med diameter 1,2 m. Hvilken trenger minst plate?`, D`Esken er 2 m høy: $O=2\cdot 1+4\cdot 2=10$ m². Sylinderen: $r=0,6$, $\;h=\frac{2}{0,36\pi}\approx 1,77$ m, $\;O=2\pi\cdot 0,36+2\pi\cdot 0,6\cdot 1,77\approx 2,26+6,67\approx 8,9$ m². Sylinderen.`),
       O(4, D`En kakepynter skal dekke en rund kake med diameter 24 cm og høyde 8 cm med marsipan, oppå og på siden. Marsipanen er 3 mm tykk. Hvor mange gram trengs hvis 1 cm³ veier 1,2 g?`, D`Toppen: $144\pi\approx 452$ cm². Siden: $24\pi\cdot 8\approx 603$ cm². I alt 1055 cm². Volumet: $1055\cdot 0,3\approx 317$ cm³, og $317\cdot 1,2\approx 380$ g.`),
-      O(5, D`Finn mål på en eske med volum 1000 cm³ som har overflate nøyaktig 700 cm². Bruk regneark eller prøv deg fram, og skriv ned hvordan du nærmet deg. Finnes det mer enn én?`, D`For eksempel: kvadratisk bunn med side 10 og høyde 10 gir 600, for lite. Side 20 gir høyde 2,5 og overflate 1000, for mye. Side omtrent 15,2 gir høyde omtrent 4,3 og overflate omtrent 725. Side 14,7 gir høyde 4,63 og overflate $\approx 704$. Side omtrent 14,6 treffer. Det finnes uendelig mange, for eksempel også en høy og smal med side omtrent 6,4.`)
+      O(5, D`Finn mål på en eske med volum 1000 cm³ som har overflate nøyaktig 700 cm². Bruk regneark eller prøv deg fram, og skriv ned hvordan du nærmet deg. Finnes det mer enn én?`, D`For eksempel: kvadratisk bunn med side 10 og høyde 10 gir 600, for lite. Side 20 gir høyde 2,5 og overflate 1000, for mye. Side omtrent 15,2 gir høyde omtrent 4,3 og overflate omtrent 725. Side 14,7 gir høyde 4,63 og overflate $\approx 704$. Side omtrent 14,6 treffer. Det finnes uendelig mange, for eksempel også en høy og smal med side omtrent 6,5.`)
     ] },
 /* ---------------------------------------------------------------- 4D */
   { navn: "Overflate av pyramide, kjegle og kule", ferd: ["m9-overflate-spiss"], antall: [1, 1, 0, 0, 0], inn: [
@@ -183,20 +183,21 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
         D`Halvkulene har radius 0,6 m og tar 0,6 m hver av lengden. Sylinderen er $4,2-1,2=3,0$ m lang.`,
         D`To halvkuler er én kule. $V=\pi\cdot 0,6^2\cdot 3+\frac{4}{3}\pi\cdot 0,6^3=1,08\pi+0,288\pi=1,368\pi\approx 4,30$ m³, altså omtrent 4300 liter.`,
         D`Overflaten: $2\pi\cdot 0,6\cdot 3+4\pi\cdot 0,6^2=3,6\pi+1,44\pi=5,04\pi\approx 15,8$ m². Sirklene mellom delene er ikke med, for de er ikke på utsiden.`] },
-      { eks: D`En iskule med radius 3,0 cm ligger på et kjeks som er en kjegle med samme radius og høyde 12 cm. Isen smelter. Renner det over? (Kjekset er tett, og vi regner ikke med at isen krymper.)`, f: rom([ROM.kule(3, { k: 11, t: ["3,0 cm"] }), ROM.kjegle(3, 12, { k: 11, t: ["3,0 cm", "12 cm"] })], { maks: 330, alt: "En kule med radius 3 cm og en kjegle med radius 3 cm og høyde 12 cm" }), los: [
-        D`Kula: $\frac{4}{3}\pi\cdot 3^3=36\pi\approx 113$ cm³.`,
-        D`Kjegla: $\frac{\pi\cdot 3^2\cdot 12}{3}=36\pi$. Den blir *akkurat* full.`,
-        D`Er det tilfeldig? Sett volumene like: $\frac{4}{3}\pi r^3=\frac{1}{3}\pi r^2h$. Del på $\frac{1}{3}\pi r^2$ på begge sider, og du får $h=4r$. Er kjekset fire ganger så høyt som radien, passer det alltid. Ekte is inneholder mye luft, så den fyller mindre.`] },
+      { eks: D`Et lodd til å måle havdybde er støpt i bly. Det er en sylinder med radius 2,0 cm og høyde 6,0 cm, og på toppen sitter en kjegle med samme radius og høyde 3,0 cm. Hvor tungt er det? Hvor stor radius får det hvis blyet smeltes om til en kule? Bly veier 11,3 g/cm³.`, f: rom([ROM.sylinder(2, 6, { k: 15, t: ["2,0", "6,0"] }), ROM.kjegle(2, 3, { k: 15, t: ["2,0", "3,0"] }), ROM.kule(2.76, { k: 15, t: ["r"] })], { navn: ["sylinder", "kjegle", "kule"], maks: 330, alt: "Sylinder og kjegle med radius 2, og en kule med like stort volum som de to til sammen" }), los: [
+        D`Loddet: $\pi\cdot 2^2\cdot 6+\frac{\pi\cdot 2^2\cdot 3}{3}=24\pi+4\pi=28\pi\approx 88$ cm³.`,
+        D`Massen: $88\cdot 11,3\approx 990$ g, altså omtrent en kilo.`,
+        D`Kula skal ha samme volum: $\frac{4}{3}\pi r^3=28\pi$. Del på $\pi$, og gang med $\frac{3}{4}$: $\;r^3=21$, så $r=\sqrt[3]{21}\approx 2,8$ cm.`,
+        D`Se hva som skjer når $\pi$ får stå: Den forkortes bort, og hele oppgaven blir lettere.`] },
       D`### Protokollen, linje 4
-      Juryen sier: *Tjuetre pøser er umulig i en så liten båt.*
+      Sand skriver i notatet: *Tjuetre pøser er umulig i en så liten båt.*
 
       180 liter vann får plass i en renne som er 60 cm bred og 20 cm dyp. Det veier omtrent 185 kg, mindre enn tre voksne. Målebrevet sier at båten har en fortrengning på 1,4 m³. Det er volumet av vannet den skyver unna, så den veier omtrent $1,4\cdot 1030\approx 1440$ kg. 185 kg mer er ubehagelig og farlig hvis det fortsetter, men det senker den ikke. Å øse med en gang var riktig, og tidspunktet i loggen passer med at hun holdt orden også da.
 
       Skriv *holder ikke*. Sand har brukt øyemål, og øyet er dårlig på volum. Hvor dårlig ser du i neste kapittel.
 
-      Legg merke til at Sand har rett i én ting: 180 liter *er* bortimot et badekar. Men et badekar er også mye mindre enn en båt. Begge deler kan være sant samtidig. Et tall blir ikke overraskende stort eller lite før du sammenlikner det med noe, og hva du velger å sammenlikne med, styrer hva leseren tenker. Sand valgte badekaret.
+      Legg merke til at Sand har rett i én ting: 180 liter *er* bortimot et badekar. Men et badekar er også mye mindre enn en båt. Et tall blir ikke stort eller lite før du sammenlikner det med noe, og Sand valgte badekaret.
 
-      Se på framgangsmåten også. Sand skrev ned en konklusjon uten et eneste regnestykke. Du har brukt tre tall fra målebrevet og loggen, og hvem som helst kan regne etter. Det er forskjellen på en påstand og et bevis, og den er viktigere enn hvem som til slutt får rett.
+      Sand skrev ned en konklusjon uten et eneste regnestykke. Du har brukt tre tall fra målebrevet og loggen, og hvem som helst kan regne etter. Det er forskjellen på en påstand og et bevis.
 
       ### Før du begynner
       - Er det volum eller overflate? Rommer eller dekker?

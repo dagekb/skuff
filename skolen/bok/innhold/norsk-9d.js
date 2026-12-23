@@ -18,7 +18,7 @@ const elver = () => ark9(640, 520, tre9(320, 6, 400, 56, "norrønt", "talt og sk
   + pil(165, 62, 100, GRO9) + pil(475, 62, 100, BLA9)
   + tre9(165, 100, 290, 58, "dialektene", "slik folk fortsatte å snakke", GRO9) + tre9(475, 100, 290, 58, "dansk skriftspråk", "etter svartedauden og unionen", BLA9)
   + pil(165, 158, 204, GRO9) + pil(475, 158, 204, BLA9)
-  + tre9(165, 204, 290, 58, "Ivar Aasen", "samler dialektene, 1840-årene", GRO9) + tre9(475, 204, 290, 58, "Knud Knudsen", "gjør dansken norskere, litt om gangen", BLA9)
+  + tre9(165, 204, 290, 58, "Ivar Aasen", "samler dialektene, 1840-årene", GRO9) + tre9(475, 204, 290, 58, "Knud Knudsen", "gjør dansken norskere", BLA9)
   + pil(165, 262, 306, GRO9) + pil(475, 262, 306, BLA9)
   + r9(20, 306, 600, 50, `color-mix(in srgb,${OKR9} 18%,var(--kort))`, 7, `stroke="${OKR9}" stroke-width="2.4"`) + t9(320, 338, "1885: Stortinget likestiller dem", { s: 20, v: 700 })
   + pil(165, 356, 398, GRO9) + pil(475, 356, 398, BLA9)

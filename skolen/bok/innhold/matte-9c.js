@@ -92,7 +92,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
 
       Som regel blir ikke rota et helt tall. Er katetene 4 cm og 7 cm, er hypotenusen $\sqrt{16+49}=\sqrt{65}\approx 8,1$ cm. Vent med å runde av til slutten.`,
       { feil: D`Katetene er 3 og 4. Hypotenusen er $\sqrt{3^2+4^2}=3+4=7$.`, rett: D`Rota av en sum er ikke summen av røttene. Regn ut det som står under rottegnet først: $\sqrt{9+16}=\sqrt{25}=5$. Trekantulikheten sier fra: 3, 4 og 7 er ikke en trekant.` },
-      { visste: D`Setningen var kjent lenge før Pytagoras levde i Hellas på 500-tallet f.Kr. På en leirtavle fra Babylonia, laget omtrent 1800 f.Kr., står det rader med tall som passer i rettvinklede trekanter, blant dem 119, 120 og 169.` }
+      { visste: D`Setningen var kjent lenge før Pytagoras levde i Hellas på 500-tallet f.Kr. På en leirtavle fra Babylonia, laget omtrent 1800 f.Kr., står det rader med tall som passer i rettvinklede trekanter, blant dem 119 og 169. Den siste siden er da 120.` }
     ], oppg: [
       O(1, D`Finn hypotenusen når katetene er a) 5 og 12, b) 9 og 12, c) 1 og 2.`, D`a) 13 b) 15 c) $\sqrt{5}\approx 2,24$`),
       O(2, D`Hypotenusen er 25 cm og den ene kateten 7 cm. Finn den andre kateten og arealet.`, D`$\sqrt{625-49}=\sqrt{576}=24$ cm. Arealet er $\frac{7\cdot 24}{2}=84$ cm².`),
@@ -106,6 +106,8 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
 /* ---------------------------------------------------------------- 3C */
   { navn: "Pytagoras i praksis", ferd: ["m9-pytagoras-praksis"], antall: [0, 1, 1, 0, 1], inn: [
       D`Pytagoras er nyttig når du kan måle to lengder, men ikke den tredje. Kunsten er å finne den rettvinklede trekanten. Den er sjelden tegnet for deg. Let etter ting som er loddrette mot bakken, rutenett, kanter på skjermer og bygninger, og retninger som nord og øst.`,
+      D`### Er vinkelen rett?
+      Når en grunnmur skal bli rettvinklet, bruker håndverkere 3-4-5-regelen. De måler 3 m langs den ene kanten og 4 m langs den andre. Er avstanden mellom merkene 5 m, er hjørnet rett. Med 6, 8 og 10 meter blir det enda mer nøyaktig, for da betyr små målefeil mindre.`,
       { eks: D`En stige er 5,0 m lang. Den skal stå med foten 1,3 m fra veggen. Hvor høyt når den? Hvor mye lavere når den hvis foten sklir ut til 2,0 m?`, f: geo({ p: { A: [0, 0], B: [1.3, 0], C: [1.3, 4.828] }, l: [["AB", "1,3 m"], ["BC", "h", { f: "bla" }], ["AC", "5,0 m", { f: "oransje" }]], v: [["ABC", "90"]], n: { A: "", B: "", C: "" }, b: 170, hoy: 215, kant: 26, ekstra: (X, Y) => L(X(1.3), Y(0), X(1.3), Y(5.3), { b: 4 }) + L(X(-.6), Y(0), X(1.7), Y(0), { b: 3 }), alt: "Stige mot en vegg" }), los: [
         D`Stigen er hypotenusen: $h=\sqrt{5,0^2-1,3^2}=\sqrt{25-1,69}=\sqrt{23,31}\approx 4,8$ m.`,
         D`Med 2,0 m: $\sqrt{25-4}=\sqrt{21}\approx 4,6$ m.`,
@@ -113,10 +115,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       { eks: D`I et koordinatsystem er $A=(-2,1)$ og $B=(4,5)$. Hvor langt er det mellom dem?`, f: graf({ x: [-3, 5], y: [0, 6], b: 330, h: 230, steg: 1, f: [], linje: [{ x1: -2, y1: 1, x2: 4, y2: 5, farge: "rod" }, { x1: -2, y1: 1, x2: 4, y2: 1, farge: "bla" }, { x1: 4, y1: 1, x2: 4, y2: 5, farge: "gronn" }], punkt: [{ x: -2, y: 1, navn: "A" }, { x: 4, y: 5, navn: "B" }] }, M => tx(M.X(1), M.Y(1) + 20, "6", { f: "bla" }) + tx(M.X(4) + 9, M.Y(3) + 5, "4", { f: "gronn", a: "start" })), los: [
         D`Bortover: $4-(-2)=6$. Oppover: $5-1=4$.`,
         D`Avstanden er $\sqrt{6^2+4^2}=\sqrt{52}\approx 7,2$.`] },
-      D`### Er vinkelen rett?
-      Når en grunnmur skal bli rettvinklet, bruker håndverkere 3-4-5-regelen. De måler 3 m langs den ene kanten og 4 m langs den andre. Er avstanden mellom merkene 5 m, er hjørnet rett. Med 6, 8 og 10 meter blir det enda mer nøyaktig, for da betyr små målefeil mindre.
-
-      ### Hvor langt kan du se?
+      D`### Hvor langt kan du se?
       Tilbake til blyantnotatet. Jorda er rund, så havet krummer seg ned bak horisonten. Siktelinja di *streifer* jordoverflaten. Der den treffer, står den vinkelrett på jordradien. Da har vi en rettvinklet trekant på over seks tusen kilometer.`,
       { f: HOR(), t: "Ikke i riktige forhold: I virkeligheten er h noen meter og R er 6371 km." },
       { eks: D`Lykta på Gråskallen står 36 m over havet. Astris øyne var 1,44 m over vannet. På hvor langt hold kunne hun se lykta?`, los: [
@@ -178,7 +177,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
         D`I trekant $ACD$ er sidene 7, 24 og 25. $7^2+24^2=49+576=625=25^2$, så vinkelen ved $D$ er rett.`,
         D`Arealet: $\frac{15\cdot 20}{2}+\frac{7\cdot 24}{2}=150+84=234$ m².`] },
       D`### Protokollen, linje 3
-      Juryen sier: *Fyret kunne ikke ses kl. 11.15.*
+      Sand skriver med blyant: *Fyret kunne ikke ses kl. 11.15.*
 
       Du har regnet ut at lykta kommer over horisonten på 13,9 nautiske mils hold, og loggen sier at det var omtrent så langt igjen. Skriv *holder ikke*.
 

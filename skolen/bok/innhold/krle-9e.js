@@ -90,7 +90,7 @@ return [
     { grad: 5, sp: "Du er dommer i en tenkt sak i dag: Et museum har kjøpt en tromme lovlig i 1890 av en som hadde kjøpt den av en annen. En samisk forening vil ha den tilbake. Skriv dommen: hvem får medhold, hva er de to viktigste grunnene, og hva får den andre parten?", svar: "For eksempel: «Foreningen får tromma. Kjøpet i 1890 var lovlig, men tromma var opprinnelig tatt med tvang, og en urett blir ikke borte av å bli solgt. For det andre betyr den mer for dem den hører til hos. Museet får en kopi, navnet sitt på skiltet og rett til å låne den til en utstilling, hvis foreningen vil.» Man kan også gi museet medhold. Da må man forklare hvorfor tid eller tillit til lovlige kjøp veier tyngst." }
   ] },
 
-  { navn: "Det som ble skrevet ned, og det som ble fortalt videre", ferd: ["kr9-samisk"], km: "KM14614 KM14617", inn: [
+  { navn: "Det som ble skrevet ned, og det som ble fortalt videre", ferd: ["kr9-samisk"], antall: [1, 2, 2, 1, 2], km: "KM14614 KM14617", inn: [
     { f: seddel(6, () => G(2, 0, 1, TING.kule()), { av: "Risten", dato: "8. februar 1993", naar: "når det kommer et barn", alt: "Låneseddel nummer 6: en sølvkule i et vevd bånd. Lånt av Risten 8. februar 1993. Skal leveres tilbake når det kommer et barn." }), t: "Samefolkets dag ble markert for første gang lørdag 6. februar 1993. Mandagen etter tok Risten med kula til 8C for å fortelle." },
     `«Den hang i komsa til moren min, og til meg, og til sønnen min», sa Risten på telefonen. En **komse** er en samisk barnevugge til å bære med seg. Kula klirrer når den rører på seg, så barnet har noe å se på og høre på. Etter gammel tradisjon skal sølvet også verne barnet mot de underjordiske, så de ikke bytter det ut med et av sine egne.
 
@@ -168,6 +168,7 @@ return [
     { grad: 5, sp: "Finn en kort tekst om samisk religion på nettet eller i en eldre bok, og rett den med «rød penn» slik Aud gjorde. Skriv en ny versjon av minst tre setninger, og forklar hva du endret. Husk å si hvor teksten er hentet fra.", svar: "Et godt svar endrer ikke fakta uten kilde, men bytter ut dømmende eller upresise ord, sier hvem og når det gjelder, og skiller mellom det en kilde så, og det den mente. Forklaringen skal vise hvorfor det nye ordet er mer presist, ikke bare penere." }
   ] }
   ],
+  samf: v.hylle(5),
   sam: ["Samene er et **urfolk** i **Sápmi**, som ligger i fire land. Skikker og navn varierte fra område til område.", "I den gamle religionen var naturen full av krefter: **Beaivi** (sola), **Horagállis** (tordenen), **Bieggolmmái** (vinden) og **Máttaráhkká** med døtrene.", "En **sieidi** er et hellig sted der folk la gaver. Samiske kulturminner fra 1917 eller eldre er automatisk fredet.", "**Noaidien** kunne reise mellom verdenene. Tromma heter **goavddis** på nordsamisk og **gievrie** på sørsamisk.", "I 1692 måtte **Anders Poulsen** forklare tromma si i retten. Fra 1716 ledet **Thomas von Westen** misjonen, og hundrevis av trommer ble tatt eller ødelagt.", "**Fornorskingen** varte fra omkring 1850 og langt ut på 1900-tallet. Stortinget vedtok en beklagelse i 2024.", "**Kildekritikk:** Skill mellom det misjonærene *så*, og det de *mente*, og se etter kilder som ikke har hørt på hverandre.", "I dag er samer like ulike som andre i synet på tro. Trommer kommer hjem, og sieidier blir vernet."] }
 ]; }];
 }

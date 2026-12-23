@@ -331,7 +331,7 @@ Modell A og B kan være gode for noen få dager om gangen. Sier vi at trendlinja
 Nær stedet der turen startet, går det moskus. De kom ikke dit selv. I 1962 og 1965 ble 27 unge dyr fanget på Nordøst-Grønland og sluppet fri her i vest, der det var mat i massevis og ingen fiender.
 
 Et slikt problem passer for en modell. Si at bestanden **dobler seg hvert fjerde år**. Da blir 27 til 54, til 108, til 216 … I 1990 sier modellen omtrent 2050 dyr. Det året telte forskere fra fly og anslo bestanden til 2600.`,
-    { f: moskusgraf(), t: "Oransje punkter er forskernes tall. Fra 1990 slutter modellen å passe." },
+    { f: moskusgraf(), t: "Oransje punkter er forskernes tall. Etter 1990 slutter modellen å passe." },
     `Etter 25 år er altså modellen fortsatt ganske god. Seks år senere bommer den grovt. Den sier nær 6000, men tallet hadde stanset på rundt 3000. Hvorfor?
 
 Fordi noe kom til som ikke var med i modellen. I 1988 åpnet det for jakt, og etter hvert ble det felt omtrent like mange dyr som det ble født. Uten jakt ville noe annet ha satt en grense før eller siden. Et område har mat og plass til et visst antall dyr, og det antallet kalles **bæreevnen**. En dobling kan aldri fortsette for alltid.

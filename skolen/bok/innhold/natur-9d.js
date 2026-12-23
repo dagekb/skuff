@@ -184,7 +184,7 @@ Sender og mottaker kan også være på samme sted. Da sender du et signal, vente
   ] },
 
   { navn: "Test deg selv", km: "KM13859 KM13856", inn: [
-    `Oppgavene om bølger ser ulike ut, men nesten alle handler om fart, tid og avstand, eller om hva som skjer på grensen mellom to stoffer. Sjekk alltid tre ting: Hvilken bølge er det? Hvilket stoff går den i? Går den én vei eller fram og tilbake?`,
+    `Oppgavene om bølger ser ulike ut, men nesten alle handler om fart, tid og avstand, eller om hva som skjer på grensen mellom to stoffer. Sjekk alltid tre ting: Hvilken bølge er det? Hvilket stoff går den i? Går den én vei eller fram og tilbake? Et ekko har alltid gått strekningen to ganger.`,
     { tab: [["Bølge", "Fart omtrent", "Trenger stoff?"], ["lyd i luft", "340 m/s", "ja"], ["lyd i vann", "1500 m/s", "ja"], ["lys og radio i luft", "300 000 km/s", "nei"], ["radio i is", "168 000 km/s", "nei"]], t: "Fire farter det er greit å ha i hodet. Lyd går raskere i tette stoffer, lys går saktere." },
     { eks: "Et skip sender en lydpuls og en lyspuls ned i sjøen samtidig. Bunnen ligger 750 meter nede. Hvor lenge er lyden borte, og hvorfor brukes ikke lyset?", navn: "Mønstersvar: tall og forklaring i samme svar", los: ["Lyden går ned og opp: $2\\cdot 750=1500$ m.", "$t=\\frac{s}{v}=\\frac{1500}{1500}=1$ sekund.", "Lyset er mye raskere, men sjøvann sluker det. Etter et par hundre meter er nesten alt borte, også det blå. Det kommer ikke noe tilbake.", "Raskest er ikke alltid best. Signalet må *komme fram*. Derfor bruker ubåter og hvaler lyd."] },
     `### Mandag 18. mai

@@ -134,10 +134,10 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
         D`Overflaten ganges med $k^2\approx 1,59$ og øker med omtrent 59 %.`,
         D`Baklengs må du altså ta *røtter*: kvadratrota når du kjenner arealet, kubikkrota når du kjenner volumet.`] },
       D`### Protokollen, linje 5
-      Juryen sier: *«Havørn» er halvannen gang så stor og halvannen gang så rask.*
+      Sand skriver i avisa: *«Havørn» er halvannen gang så stor og halvannen gang så rask.*
 
       Lengdene først: $9,00:5,76=1,5625$. Så langt er «halvannen gang» et brukbart ord. Men båtene er formlike, og da vet du resten:`,
-      { tab: [["", "Faktor", "Venter", "Målt"], ["Seil", "$1,5625^2\\approx 2,44$", "53,7 m²", "54 m²"], ["Vekt", "$1,5625^3\\approx 3,81$", "5,3 m³", "5,3 m³"]], t: "Terna: 22 m² seil og 1,4 m³ fortrengning." },
+      { tab: [["", "Faktor", "Venter", "Målt"], ["Seil", "$1,5625^2\\approx 2,44$", "53,7 m²", "54 m²"], ["Volum", "$1,5625^3\\approx 3,81$", "5,3 m³", "5,3 m³"]], t: "Terna: 22 m² seil og 1,4 m³ fortrengning." },
       D`«Havørn» har nesten to og en halv gang så stort seil og er nesten fire ganger så tung. Er den da halvannen gang så rask? Skrogfarten følger *kvadratrota* av vannlinja, og $\sqrt{1,5625}=1,25$. En båt som er fire ganger så tung, er altså bare en firedel raskere.
 
       Skriv *holder ikke*. Merk deg tallet 1,25: Bruker «Havørn» 4 timer på en strekning under like gode forhold, skal «Terna» bruke omtrent 5. Du får bruk for det.

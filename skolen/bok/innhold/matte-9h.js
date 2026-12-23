@@ -90,7 +90,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 8C */
   { navn: "Valgtre og flere trekk", ferd: ["m9-valgtre"], antall: [0, 1, 1, 1, 0], inn: [
-      D`En nybegynner treffer blinken på 70 % av skuddene. Hen skyter to ganger. Hva er sjansen for å treffe begge? Tenk deg 100 slike forsøk. I omtrent 70 av dem treffer det første skuddet. I 70 % av *de* treffer også det andre: 49. Sjansen er 0,49. Regnestykket er $0,7\cdot 0,7$.`,
+      D`En ung skiskytter treffer blinken på 70 % av skuddene. Hen skyter to ganger. Hva er sjansen for å treffe begge? Tenk deg 100 slike forsøk. I omtrent 70 av dem treffer det første skuddet. I 70 % av *de* treffer også det andre: 49. Sjansen er 0,49. Regnestykket er $0,7\cdot 0,7$.`,
       { f: tregren([["treff", "0,7", [["treff", "0,7", null, "gronn"], ["bom", "0,3", null, "rod"]], "gronn"], ["bom", "0,3", [["treff", "0,7", null, "gronn"], ["bom", "0,3", null, "rod"]], "rod"]], { slutt: ["0,49", "0,21", "0,21", "0,09"] }), t: "Tallene til høyre er grenene ganget sammen. De blir 1 til sammen." },
       { regel: D`- **Langs** en vei i treet ganger du.
         - **Mellom** ulike veier legger du sammen.

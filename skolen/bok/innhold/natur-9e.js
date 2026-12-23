@@ -168,11 +168,11 @@ Evolusjonsteorien forklarer hvordan livet har *forandret* seg. Den svarer ikke p
 
 Fjellreven finnes i to farger. De fleste er brune om sommeren og hvite om vinteren. Noen få er mørke og blågrå hele året. De kalles **blårev**, og de er samme art.`,
     { f: kullet(), t: "Kullet på bildet. Foreldrene viser ikke hvitt, men de må ha hatt noe å gi videre." },
-    `Mange på Darwins tid trodde at egenskaper blandet seg som maling. Da ville alle forskjeller blitt visket ut etter noen generasjoner. Darwin så selv at det var et problem for teorien hans, men han fant aldri løsningen.
+    `Mange på Darwins tid trodde at egenskaper blandet seg som maling. Da ville alle forskjeller blitt visket ut etter noen generasjoner. Darwin så selv at teorien hans hadde et problem her, men fant aldri løsningen.
 
 ### Oppskriften i cellekjernen
 
-Løsningen er at arv ikke er maling, men *biter*. I nesten hver celle ligger det **DNA**, et langt molekyl som ligner en vridd stige. Trinnene er laget av fire baser: A sitter alltid sammen med T, og G med C. Rekkefølgen av basene er en kode, som bitene i meldingene til Amir, men med fire tegn i stedet for to.
+Løsningen er at arv ikke er maling, men *biter*. I nesten hver celle ligger det **DNA**, et langt molekyl som ligner en vridd stige. Trinnene er laget av fire baser: A sitter alltid sammen med T, og G med C. Rekkefølgen av basene er en kode, som bitene i meldingene til Amir, men med fire tegn.
 
 Et **gen** er en strekning på DNA-et med oppskriften på noe cellen skal lage, oftest et protein. Et menneske har rundt 20 000 gener. DNA-et er kveilet opp i 46 **kromosomer**, fordelt på 23 par. I hvert par er det ene fra mor og det andre fra far. Derfor har du *to utgaver* av de fleste gener.`,
     { f: F.bilde("kromosom", { navn: true, anim: false, maks: 620 }), t: "Fra kromosom til DNA. Strukket ut er DNA-et i én celle omtrent to meter langt." },

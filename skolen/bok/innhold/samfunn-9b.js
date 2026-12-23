@@ -105,12 +105,14 @@ BOKER["samfunn-9"].mer = [...(BOKER["samfunn-9"].mer || []), () => [
     `### Årsaker, igjen
     Det vi lærte om 1914, gjelder her også. Vi leter etter langsiktige årsaker, valg og en utløsende hendelse.
 
-    - **Versailles** hadde etterlatt et sinne nazistene kunne bruke.
-    - **Den økonomiske krisen** gjorde land mer opptatt av seg selv.
-    - **Ideologi:** Hitler ville ha land i øst og mente at krig var et middel som andre.
-    - **Japan** ville ha råvarer og kolonier og angrep Kina for alvor i 1937.
-    - **Ettergivenhet:** Hver gang Tyskland brøt en avtale og ingen gjorde noe, ble neste brudd lettere.
+    - **Versailles** hadde etterlatt et sinne nazistene kunne bruke. Hitler lovte å ta tilbake landet og hæren, og det ville også mange tyskere som ellers ikke likte ham.
+    - **Den økonomiske krisen** gjorde land mer opptatt av seg selv. De stengte ute varer fra andre, og få ville bruke penger på våpen eller på andres problemer.
+    - **Ideologi:** Hitler mente at tyskerne trengte mer land, og at folkene i øst var mindre verdt og måtte vike. Krig var for ham et middel som andre.
+    - **Japan** manglet olje og jern og tok seg til rette. Landet tok Mandsjuria fra Kina i 1931 og angrep resten av Kina i 1937.
+    - **Ettergivenhet:** Tyskland innførte verneplikt i 1935, sendte soldater inn i Rhinland i 1936 og tok Østerrike i mars 1938. Hver gang protesterte de andre på papiret. Da ble neste brudd lettere. Folkeforbundet hadde ingen hær, og USA var aldri medlem.
     - **Splittelse:** I august 1939 ble Hitler og Stalin enige om ikke å angripe hverandre. I en hemmelig del av avtalen delte de Øst-Europa mellom seg.
+
+    De seks svarer på hvert sitt spørsmål. Sinnet og krisen forklarer hvorfor Hitler *fikk* makt. Ideologien forklarer hva han *ville* bruke den til. Ettergivenheten og splittelsen forklarer hvorfor ingen *stanset* ham.
 
     1. september 1939 angrep Tyskland Polen. To dager senere var Storbritannia og Frankrike i krig med Tyskland.`,
     { eks: "Kunne andre verdenskrig ha vært hindret?", los: ["*Velg et tidspunkt.* «Hvis ting hadde vært annerledes» er for vagt. Ta 1936, da tyske soldater gikk inn i Rhinland, der de etter avtalen ikke skulle være.", "*Hva kunne ha vært gjort?* Frankrike hadde en større hær og kunne ha jaget dem ut.", "*Hvorfor ble det ikke gjort?* Franskmennene fryktet en ny storkrig, og britene mente at tyskerne bare gikk inn i sin egen bakhage.", "*Hva kunne ha hendt?* Et nederlag kunne ha svekket Hitler hjemme. Eller det kunne ha gjort ham til helt. Vi vet ikke.", "*Konklusjon med forbehold:* Det var trolig lettere å stoppe ham i 1936 enn i 1939. Men de som valgte, visste ikke hva alternativet ville koste. Vi vet det."] },
@@ -119,7 +121,7 @@ BOKER["samfunn-9"].mer = [...(BOKER["samfunn-9"].mer || []), () => [
     De tre første årene vant Tyskland, Italia og Japan, **aksemaktene**, nesten overalt. Fra slutten av 1942 snudde det. Ved Stalingrad ble en hel tysk hær omringet og måtte gi seg i februar 1943. 6. juni 1944 gikk **de allierte** i land i Normandie i Frankrike. I april 1945 møttes sovjetiske og amerikanske soldater midt i Tyskland. Hitler tok livet sitt, og 8. mai var krigen i Europa over.
 
     I Asia fortsatte den. 6. august slapp et amerikansk fly én bombe over byen Hiroshima. Tre dager etter ble Nagasaki truffet. I Hiroshima døde omtrent 140 000 mennesker før året var over. Japan ga seg.`,
-    { f: H.liggende([["Sovjetunionen", 27, FARGE.rod], ["Kina", 15, FARGE.oransje], ["Polen", 6, FARGE.lilla], ["Tyskland", 6, FARGE.graa], ["Storbritannia", 0.45, FARGE.bla]], { enhet: " mill.", nb: 190 }), t: "Døde i andre verdenskrig, avrundede anslag. I alt døde rundt 70 millioner. Tallene er usikre, særlig for Kina. Langt over halvparten var sivile." },
+    { f: H.liggende([["Sovjetunionen", 27, FARGE.rod], ["Kina", 15, FARGE.oransje], ["Polen", 6, FARGE.lilla], ["Tyskland", 7, FARGE.graa], ["Storbritannia", 0.45, FARGE.bla]], { enhet: " mill.", nb: 190 }), t: "Døde i andre verdenskrig, avrundede anslag. I alt døde rundt 70 millioner. Tallene er usikre, særlig for Kina. Langt over halvparten var sivile." },
     `### Teknologi i fart
     Krigen satte fart på oppfinnelser som ellers kunne ha brukt tiår. Britene hadde bygd **radar** langs kysten og så de tyske flyene før de kom. Matematikere i Bletchley Park brukte maskiner for å knekke tyske koder, et av stegene på veien mot datamaskinen. Penicillin ble laget i store mengder fordi hæren trengte det. Etterpå reddet det barn med lungebetennelse.
 
@@ -128,7 +130,7 @@ BOKER["samfunn-9"].mer = [...(BOKER["samfunn-9"].mer || []), () => [
     Noe av det skjedde i Norge. På Rjukan lagde Norsk Hydro **tungtvann**, som kunne brukes i forsøk med atomkraft. Natt til 28. februar 1943 sprengte en gruppe norske soldater som var trent i Storbritannia, produksjonen uten at noen ble drept. Et år senere ble ferja med resten av tungtvannet senket på Tinnsjå. Da døde 14 nordmenn og 4 tyskere. De som la bomben, visste at sivile kom til å være om bord.`,
     { tenk: "I dag vet vi at tyskerne var langt fra å lage en atombombe. Var det riktig å senke ferja? Hva må du skille mellom når du svarer?", svar: "Mellom det sabotørene visste da, og det vi vet nå. De trodde at tungtvannet kunne gi Hitler et våpen som kunne drepe hundretusener. Med den kunnskapen er det mulig å forsvare valget. Det gjør ikke de 14 mindre døde, og det er lov å mene at de burde ha blitt advart. Et annet spørsmål er om faren kunne ha vært avverget på en annen måte." },
     `### Etterpå
-    Verden hadde sett to verdenskriger på tretti år. I oktober 1945 trådte pakten for **De forente nasjoner**, FN, i kraft. Og i Nürnberg ble nazistiske ledere stilt for en domstol og anklaget for noe det først nå fantes et navn på: forbrytelser mot menneskeheten. Mer om det i kapittel 3 og 4.`
+    Verden hadde sett to verdenskriger på tretti år. I oktober 1945 trådte pakten for **De forente nasjoner**, FN, i kraft. Og i Nürnberg ble nazistiske ledere stilt for retten, blant annet for **forbrytelser mot menneskeheten**: planmessige overgrep mot sivile, også mot landets egne innbyggere. Det hadde ingen internasjonal domstol dømt noen for før. Mer om det i kapittel 3 og 4.`
   ], oppg: [
     { grad: 1, sp: "Hvilket år? a) Tyskland angriper Polen b) Japan angriper USA c) landgangen i Normandie d) atombombene over Japan", svar: "a) 1939 b) 1941 c) 1944 d) 1945" },
     { grad: 2, sp: "Hvorfor er 1941 et bedre svar enn 1939 på spørsmålet «Når ble krigen en *verdenskrig*?» Finn også et argument for 1939.", svar: "I 1941 kom Sovjetunionen og USA med, og krigene i Europa og Asia ble knyttet sammen. For 1939 taler det at Storbritannia og Frankrike hadde kolonier og allierte i flere verdensdeler, så soldater derfra ble med fra starten." },
@@ -153,7 +155,7 @@ BOKER["samfunn-9"].mer = [...(BOKER["samfunn-9"].mer || []), () => [
     `### Hva kunne man gjøre?
     Vi deler gjerne folk i to: de gode som gjorde motstand, og de onde som var med tyskerne. De fleste levde et sted imellom.`,
     { tab: [["Holdning", "Eksempler", "Risiko"], ["Væpnet motstand", "Milorg, sabotasje, Kompani Linge", "Døden, også for andre"], ["Sivil motstand", "Lærere, idrettslag, kirken, illegale aviser", "Fengsel og leir"], ["Tilpasning", "Gå på jobb, holde seg unna, bygge veier for tyskerne", "Liten"], ["Samarbeid", "Melde seg inn i NS, angi naboer, tjene på det", "Straff etterpå"]], t: "Samme person kunne høre hjemme på flere linjer. Sommeren 1941 arbeidet over 100 000 nordmenn på tyske anlegg. Mange av dem trengte lønna." },
-    `**Den sivile motstanden** er kanskje det mest særpregede ved Norge. I februar 1942 bestemte NS at alle lærere måtte bli med i et nytt lærerlag, og at alle mellom 10 og 18 år skulle i NS' ungdomstjeneste. Svaret kom i posten. Rundt 11 000 av landets 14 000 lærere sendte omtrent det samme brevet, der de skrev at de ikke kunne være med på det, «da dette strider mot min samvittighet». Departementet stengte skolene en måned og sa at det manglet brensel. 1100 lærere ble arrestert, og omtrent 650 ble sendt til tvangsarbeid i Kirkenes.
+    `**Den sivile motstanden** er kanskje det mest særpregede ved Norge. I februar 1942 bestemte NS at alle lærere måtte bli med i et nytt lærerlag, og at alle mellom 10 og 18 år skulle i NS' ungdomstjeneste. Svaret kom i posten. Minst 11 000 av landets 14 000 lærere sendte omtrent det samme brevet. Der skrev de at de ikke kunne være med på det, fordi det stred mot samvittigheten deres. Departementet stengte skolene en måned og sa at det manglet brensel. 1100 lærere ble arrestert, og omtrent 650 ble sendt til tvangsarbeid i Kirkenes.
 
     Ingen av dem hadde våpen. De vant: Ungdomstjenesten ble aldri noe av.`,
     { regel: "Mange små nei på samme tid er vanskelig å straffe. Ett alene er lett. Derfor er organisasjoner, som en fagforening, et idrettslag eller en menighet, noe av det første et diktatur prøver å ta kontroll over.", navn: "Hvorfor det virket" },

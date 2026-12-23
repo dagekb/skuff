@@ -87,7 +87,7 @@ return [
     { grad: 5, sp: "Skriv om *Tempelstorm* til et spill som er minst like spennende, men uten stereotypiene. Hvem er folket, hva vil de, og hva må spilleren gjøre? Høyst 150 ord. Forklar etterpå hva du endret, og hvorfor.", svar: "For eksempel kan spilleren være en ung kvinne fra folket som leter etter masker som ble tatt, og må overliste museer og samlere. Folket har navn, språk og uenighet om hva som skal skje med maskene. Forklaringen bør vise at spenningen nå kommer fra et ekte valg, og ikke fra at noen er «ville»." }
   ] },
 
-  { navn: "Det du får se", ferd: ["kr9-kultur"], km: "KM14622 KM14620", inn: [
+  { navn: "Det du får se", ferd: ["kr9-kultur"], antall: [2, 2, 2, 1, 1], km: "KM14622 KM14620", inn: [
     `I låneboka, rett bak Buddha, lå en telling. 9A hadde i to uker i 1999 klippet ut alle avissaker om islam og sortert dem i bunker.`,
     { f: stolper([["Konflikt og kriminalitet", 14, FA.rust, "14"], ["Politikk og debatt", 9, FA.sjo, "9"], ["Høytider og kultur", 5, FA.salvie, "5"], ["Hverdagsliv", 2, FA.oker, "2"]], { venstre: 236, topp: "Antall saker (oppdiktet telling, 30 saker)" }), t: "Hver av sakene kan være helt sann. Det er *utvalget* som gir et skjevt bilde." },
     `Nyheter er det som *avviker*. At noe går bra, er sjelden en sak. «Hundrevis av millioner ba i går og gikk så hjem og spiste» kommer aldri på forsiden, enda det er det vanligste som skjer i islam hver eneste dag. Det er ikke noen skjult plan. Det er slik nyheter virker, og det må leseren vite.

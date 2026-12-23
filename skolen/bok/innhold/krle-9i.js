@@ -77,7 +77,7 @@ return [
     { grad: 5, sp: "Nanak gjorde en idé om til et måltid. Velg en annen idé fra kapitlet, og lag en vane eller en situasjon på skolen som viser den uten at noen må holde tale. Hva kan gå galt?", svar: "For eksempel ubuntu: En klasse får poeng i en konkurranse bare for den som ligger *sist*, så alle må hjelpe hverandre opp. Det som kan gå galt, er at den som er sist, føler seg som et problem. Et godt svar viser både hvordan ideen blir synlig, og en ærlig innvending." }
   ] },
 
-  { navn: "Når forbildet har flekker", ferd: ["kr9-forbilder"], km: "KM14625", inn: [
+  { navn: "Når forbildet har flekker", ferd: ["kr9-forbilder"], antall: [2, 2, 1, 1, 0], km: "KM14625", inn: [
     `Frid hadde lest videre om Gandhi. Hun var ikke glad. «Han skrev stygge ting om svarte i Sør-Afrika», sa hun. «Da han bodde der som ung advokat.»
 
     Det stemmer. Han brukte nedsettende ord om dem og ville ikke at indere skulle bli regnet sammen med dem. Han var dessuten hard mot flere i sin egen familie. Historikere er uenige om hvor mye han forandret seg siden, men tekstene finnes.
@@ -106,7 +106,8 @@ return [
   ], oppg: [
     { grad: 3, sp: "Hva er galt med argumentet «ingen kan bevise at det *ikke* er ekte»? Lag et eksempel som viser det.", svar: "Det flytter jobben fra den som påstår noe, til den som tviler. Da kan man påstå hva som helst. For eksempel: «Det bor en usynlig katt i klasserommet. Ingen kan bevise at den ikke er der.» Den som påstår noe, må vise hvorfor vi bør tro det." },
     { grad: 4, sp: "Bruk *personen*, *handlingen* og *ideen* på Schweitzer eller Gandhi. Hva bør en lærebok ta med?", svar: "For eksempel Schweitzer. Personen: en dyktig og viljesterk mann som også så ned på afrikanere. Handlingen: Han drev et sykehus og hjalp mange tusen syke. Ideen: Alt som lever, har verdi. En lærebok bør ta med alle tre. Uten kritikken blir bildet usant, og uten handlingen og ideen blir det bare en dom." },
-    { grad: 5, sp: "Suttner arbeidet mot krig hele livet, og så kom første verdenskrig. Mislyktes hun? Drøft, og bruk ordene *handling*, *følge* og *idé*.", svar: "Hvis man bare ser på følgene i 1914, mislyktes hun. Men ideen hennes levde videre i arbeidet for avtaler og organisasjoner mellom land, og handlingene hennes kan være riktige selv om målet ikke ble nådd. Man kan også innvende at gode hensikter ikke er nok, og at hun kanskje undervurderte hva som måtte til." }
+    { grad: 5, sp: "Suttner arbeidet mot krig hele livet, og så kom første verdenskrig. Mislyktes hun? Drøft, og bruk ordene *handling*, *følge* og *idé*.", svar: "Hvis man bare ser på følgene i 1914, mislyktes hun. Men ideen hennes levde videre i arbeidet for avtaler og organisasjoner mellom land, og handlingene hennes kan være riktige selv om målet ikke ble nådd. Man kan også innvende at gode hensikter ikke er nok, og at hun kanskje undervurderte hva som måtte til." },
+    { grad: 5, sp: "Skolen din skal få nytt navn etter et menneske. Lag tre krav til personen. Prøv dem på Gandhi, King og Schweitzer, og si hva du gjorde da noen av dem ikke klarte alle kravene.", svar: "For eksempel: Personen må ha gjort noe som hjalp andre, ideen må kunne gjelde for alle, og vi må kunne snakke åpent om feilene. Et krav som «må ha vært god mot alle» stopper trolig alle tre. Da må du enten senke kravet, velge et annet slags navn eller si at et skolenavn hyller *ideen* og ikke hele personen. Alle tre løsningene kan forsvares hvis du sier hvorfor." }
   ] },
 
   { navn: "Test deg selv", inn: [

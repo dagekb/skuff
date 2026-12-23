@@ -9,7 +9,7 @@
    - Fyrjournalen, elleve båter: 13.07 13.10 13.15 13.18 13.24 13.28 13.33 13.37 13.45 13.53 14.00. Minutter etter den første: 0 3 8 11 17 21 26 30 38 46 53. Median 21, kvartiler 8 og 38, gjennomsnitt 23.
    - Havørns egen logg sier 14.07 (sommertid). Med juryens klokke ville Havørn holdt 24 : (187/60) = 7,7 knop, mer enn skrogfarten.
    - Respitt: tid ganger rota av vannlinja delt på 3. Havørn 494 min, Terna 600 · 0,8 = 480 min. Astri vant altså med 14 minutter. Konrad Sand, som ledet juryen, eide Havørn.
-   - Prøveseilasen er lørdag 19. juni 2027. Løsningen skal ikke røpes før 12C. */
+   - Prøveseilasen er lørdag 19. juni 2027. Løsningen skal ikke røpes før 12D. */
 
 {
 const D = String.raw, K = "var(--ink)", n1 = x => Math.round(x * 10) / 10;
@@ -257,7 +257,7 @@ bok("matte-9", { navn: "Matte 9", under: "Mappe 214", fag: ["matte"], trinn: 9, 
     { les: "Bilag 1: Juryens avgjørelse", av: "Tangnes, lørdag 20. juni 1959", tekst: D`Årets seilas gikk fra Tangnes rundt Gråskallen fyr og tilbake. Avstanden til fyret er 24 nautiske mil. «Terna», ført av frøken Astri Vollan (16), strykes av resultatlista.
 
       1. Starten gikk kl. 10.00. Etter fyrvokterens journal rundet et seil fyret kl. 14.00. Nummeret kunne ikke leses på grunn av skodde. Frøken Vollan hevder at det var henne. Det blir 24 nautiske mil på 4 timer. Så fort kan ikke «Terna» seile.
-      2. Loggen hennes viser en kurs som fører båten nesten 7 nautiske mil forbi fyret på feil side.
+      2. Loggen hennes viser en kurs som fører båten nesten 7 nautiske mil fra fyret, på feil side.
       3. I loggen står det at hun startet kl. 09.00 og kom i mål kl. 19.00. Alle på brygga så at det var kl. 10.00 og kl. 20.00.
 
       Loggen kan ikke være sann. *Konrad Sand, regattasjef*` },
@@ -363,7 +363,7 @@ bok("matte-9", { navn: "Matte 9", under: "Mappe 214", fag: ["matte"], trinn: 9, 
       Du kan dele begge veier, men svarene betyr ulike ting. $\frac{51\text{ kr}}{0,75\text{ kg}}$ er kroner per kilo, og da er *lavt* best. $\frac{0,75\text{ kg}}{51\text{ kr}}$ er kilo per krone, og da er *høyt* best. Begge gir samme vinner. Skriv alltid enheten bak tallet, ellers vet du ikke hva du har regnet ut.`,
       { regel: D`- Finn ut hvilken enhet du vil ha. Den sier hva som skal deles på hva.
         - Gjør om til samme enhet *før* du deler (gram til kilo, minutter til timer, kilometer til mil).
-        - Sammenlign bare tall som har samme enhet.`, navn: "Pris per enhet" },
+        - Sammenlikn bare tall som har samme enhet.`, navn: "Pris per enhet" },
       { eks: D`Thea jobber på et lager. Timelønna er 170 kr, og etter kl. 18 får hun 40 % tillegg. En dag jobber hun fra kl. 15.30 til 20.00. Hva tjener hun, og hva blir lønna i snitt per time?`, los: [
         D`Fra 15.30 til 18.00 er 2,5 timer: $2,5\cdot 170=425$ kr.`,
         D`Kveldslønn: $1,40\cdot 170=238$ kr/t. To timer gir $2\cdot 238=476$ kr.`,
@@ -409,7 +409,7 @@ bok("matte-9", { navn: "Matte 9", under: "Mappe 214", fag: ["matte"], trinn: 9, 
       - Finn ut hvilken enhet svaret skal ha. Den viser hva du skal dele på hva.
       - Gjør om til samme enhet før du regner. Minutter blir desimaltall ved å dele på 60.
       - Gjennomsnittsfart er hele strekningen delt på hele tiden.
-      - Er svaret rimelig? Sammenlign med noe du kjenner.`
+      - Er svaret rimelig? Sammenlikn med noe du kjenner.`
     ], oppg: [
       O(1, D`En løper bruker 50 minutter på 10 km. Hva er farten i km/t?`, D`$10:\frac{50}{60}=12$ km/t.`),
       O(1, D`Gjør om 54 km/t til m/s og 2,7 g/cm³ til kg/m³.`, D`15 m/s og 2700 kg/m³.`),

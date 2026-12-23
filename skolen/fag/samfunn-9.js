@@ -152,16 +152,16 @@ samf({
   A: `23 # Koble årstallet til det som skjedde. # 1814 = Norge får grunnlov og union med Sverige|1884 = regjeringen må gå etter riksrett|1898 = menn får allmenn stemmerett|1905 = unionen med Sverige blir oppløst|1913 = kvinner får allmenn stemmerett|1919 = også fattige med støtte får stemme
 34 # Koble personen eller gruppen til det de er kjent for. # Johan Sverdrup = ble statsminister i 1884 med støtte i Stortinget|Christian Michelsen = ledet regjeringen i 1905|Oscar 2. = sa nei til loven om konsulater|Gina Krog = kjempet for stemmerett for kvinner|Haakon 7. = ble valgt til konge etter en folkeavstemning`,
   S: [
-    { g: "123", sp: "Hører dette til 1814, 1905 eller 1913?", k: ["1814", "1905", "1913"], t: `0 # Grunnloven blir skrevet på Eidsvoll
-0 # Norge kommer i union med Sverige
-0 # Unionen med Danmark tar slutt
-1 # Unionen med Sverige blir oppløst
-1 # Haakon 7. blir konge
-1 # Forhandlinger i Karlstad
-1 # Kongen sier nei til egne konsulater
-1 # Kvinner samler underskrifter om unionen
-2 # Kvinner får allmenn stemmerett
-2 # Stortinget sier ja til at alle kvinner kan stemme` },
+    { g: "123", sp: "Når skjedde dette: i 1814, i 1905 eller etter 1905?", sp1: "Når skjedde dette: i 1814, i 1905 eller etter 1905?", k: ["1814", "1905", "Etter 1905"], t: `0 # Grunnloven blir skrevet på Eidsvoll # Eidsvollsmennene ble ferdige i mai 1814
+0 # Norge kommer i union med Sverige # Det skjedde høsten 1814
+0 # Unionen med Danmark tar slutt # Danmark måtte gi fra seg Norge i januar 1814
+1 # Unionen med Sverige blir oppløst # Stortinget vedtok det 7. juni 1905
+1 # Norge og Sverige forhandler i Karlstad # Det var høsten 1905
+1 # Kongen sier nei til egne konsulater # Det var i mai 1905
+1 # Kvinner samler underskrifter om unionen # Det var i august 1905, for bare menn fikk stemme
+2 # Kvinner med en viss inntekt får stemme ved stortingsvalg # Det var i 1907
+2 # Alle kvinner får stemme på lik linje med menn # Det var i 1913
+2 # Også de som har fått fattigstøtte, får stemme # Det var i 1919` },
     { g: "45", sp: "Er dette argumentet for eller mot stemmerett for kvinner? Slik kunne folk argumentere rundt år 1900.", k: ["For", "Mot"], hint: "Hva ville den som sier dette, at Stortinget skulle gjøre?", t: `0 # Den som betaler skatt, bør få være med og bestemme # Det var et argument for: Kvinner betalte også skatt
 0 # Lovene gjelder kvinner like mye som menn # Et argument for, bygd på likhet
 0 # Kvinner har kunnskap om skole og barn som politikken trenger # Et argument for, bygd på nytte for samfunnet

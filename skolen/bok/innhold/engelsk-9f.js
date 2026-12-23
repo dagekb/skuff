@@ -198,7 +198,7 @@ BOKER["engelsk-9"].mer = [...(BOKER["engelsk-9"].mer || []), () => {
 
         “Three hundred and forty-five minus two hundred and forty,” he said. “A hundred and five.”
 
-        Nobody had to look at the red line. Fifteen minutes. After four days and four and a half thousand kilometres, they needed fifteen minutes that didn't exist.
+        Nobody had to look at the red line. Fifteen minutes. After four days and four thousand kilometres, they needed fifteen minutes that didn't exist.
 
         “And that's with a green light all the way to Vancouver,” said Ged. “I've never seen that. Nobody has.”
 

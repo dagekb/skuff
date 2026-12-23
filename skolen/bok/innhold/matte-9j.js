@@ -37,7 +37,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
         $$(a+b)(c+d)=ac+ad+bc+bd$$
 
         Legg sammen like ledd til slutt.`, navn: "Å gange ut to parenteser" },
-      D`Rektanglet virker bare for positive lengder, men regelen gjelder alle tall. Grunnen er at $(c+d)$ er ett tall. Da kan du bruke det du alt vet om å gange inn i en parentes, to ganger på rad:
+      D`Rektangelet virker bare for positive lengder, men regelen gjelder alle tall. Grunnen er at $(c+d)$ er ett tall. Da kan du bruke det du alt vet om å gange inn i en parentes, to ganger på rad:
 
       $$(a+b)(c+d)=a(c+d)+b(c+d)$$
 

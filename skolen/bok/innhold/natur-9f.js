@@ -122,7 +122,7 @@ I puberteten begynner hypofysen å sende hormoner til eggstokkene eller testikle
     { grad: 5, sp: "Skriv hendelsen mandag kveld som en kjede med minst seks ledd, fra en lang skidag til et frosset batteri. Hvor i kjeden kunne den vært brutt? Foreslå én rutine som ikke er avhengig av at noen *husker* den.", svar: "For eksempel: 31 km → musklene tar opp mye sukker → for mye insulin i forhold til behovet → blodsukkeret synker → hjernen vurderer dårlig, og alarmen blir slått av → føling → alle er opptatt av Amir → batteriet blir liggende → det fryser. Kjeden kunne vært brutt ved å spise mer etter en lang dag, la en annen få alarmen også, eller ha en fast plass til batteriet. En rutine som ikke krever hukommelse: Batteriet henger i en snor rundt halsen, så det ikke går an å gå inn i teltet uten det." }
   ] },
 
-  { navn: "Når noe utenfra blander seg inn", ferd: ["nf9-rus"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Når noe utenfra blander seg inn", ferd: ["nf9-rus"], antall: [1, 1, 2, 0, 1], inn: [
     `Medisinkofferten til Hedda veier 1,4 kilo. Hun har en liste over alt i den: smertestillende, antibiotika, øyesalve, insulin i to termoser hos to ulike personer. Alle stoffene i den har én ting felles. De blander seg inn i signalene i kroppen, med vilje.
 
 Det er også en liste over det de *ikke* har med. Øverst står alkohol. Det gjorde det hos Nansen også. I 1888 var brennevin på ekspedisjoner helt vanlig, men han nektet. Du får ingenting i dette livet uten å betale for det, mente han, og stimulerende stoffer må betales tilbake.

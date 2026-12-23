@@ -653,7 +653,7 @@ samf({
 4 # Erfaringene med fossene påvirket hvordan staten styrte oljen. # Staten hadde ingen erfaring med naturressurser da oljen ble funnet.
 5 # Også fornybar energi kan føre til inngrep i naturen. # Fornybar energi påvirker aldri naturen.
 5 # Bærekraft kan kreve at vi veier hensyn mot hverandre. # Bærekraft betyr at naturen aldri kan brukes.`,
-  R: `23 # Sett hendelsene i norsk ressurshistorie i rekkefølge. # Fabrikker bygges ved fossene|Stortinget vedtar regler om hjemfall|Sildebestanden bryter sammen|Oljen på Ekofisk blir funnet|Norge får økonomisk sone på 200 mil|Oljefondet blir opprettet # Fra 1905 til 1990. Silda brøt sammen på slutten av 1960-tallet, og oljen ble funnet i desember 1969.
+  R: `23 # Sett hendelsene i norsk ressurshistorie i rekkefølge. # Fabrikker bygges ved fossene|Stortinget vedtar regler om hjemfall|Sildebestanden bryter sammen|Oljen på Ekofisk blir funnet|Norge får økonomisk sone på 200 mil|Oljefondet blir opprettet # Fra 1905 til 1990. Silda brøt sammen på slutten av 1960-tallet, og oljen på Ekofisk ble funnet høsten 1969.
 45 # Sett leddene i rekkefølge, fra funn til fellesgode. # Selskaper leter etter olje med tillatelse fra staten|De finner olje og bygger plattformer|Oljen blir solgt til andre land|Staten krever inn skatt av overskuddet|Pengene settes i et fond|En liten del brukes på statsbudsjettet hvert år # Slik er en ressurs i havbunnen blitt til fellesgoder.`,
   Y: `1 # Vannkraft er [fornybar|ikke-fornybar|giftig], mens olje er [ikke-fornybar|fornybar|uendelig]. # Vannet kommer tilbake med regnet. Oljen gjør ikke det.
 2 # Oljen på Ekofisk ble funnet i [1969|1905|1814]. I 1990 vedtok Stortinget å lage et [fond|parti|kraftverk] for pengene. # Fondet er statens langsiktige sparing.

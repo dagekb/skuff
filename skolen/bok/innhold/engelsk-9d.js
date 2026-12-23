@@ -10,7 +10,7 @@ BOKER["engelsk-9"].mer = [...(BOKER["engelsk-9"].mer || []), () => {
   // Stemmen opp og ned
   const tone = () => fig(900, 200, r(0, 0, 900, 200, "#f3f6f7") + [["You're tired.", "You know it.", 240, "M110 72C190 60 260 66 300 82S350 116 372 126", [372, 126], BLAA], ["You're tired?", "You're asking.", 660, "M530 112C610 122 680 118 720 102S768 66 790 52", [790, 52], RUST]].map(([a, b, x, d, q, f]) => s(d, f, 8) + c(q[0], q[1], 11, f) + tx(x, 158, a, { s: 28, font: SERIF, v: 600 }) + tx(x, 188, b, { s: 20, v: 550, f: GRAA })).join(""), "Stemmen går ned til slutt i You're tired. Den går opp i You're tired?", 720);
   // Is under overflaten: det som sies og det som menes
-  const under = () => fig(900, 330, r(0, 0, 900, 330, "#dfe9ec") + r(0, 118, 900, 212, "#7fa3b2") + [["Not bad.", "Really good!", 160], ["I'm not thrilled.", "I'm angry.", 450], ["Interesting …", "I don't agree.", 740]].map(([a, b, x], i) => p(`M${x - 92} 118L${x - 50} 58L${x + 14} 40L${x + 74} 70L${x + 96} 118Z`, HVIT) + p(`M${x - 92} 118H${x + 96}L${x + 122} 190L${x + 60} 268L${x - 30} 280L${x - 112} 214Z`, "#cfe0e6") + tx(x, 100, a, { s: 21 }) + tx(x + 2, 190, b, { s: 23, f: FAG })).join("") + s("M0 118H900", "#4f7888", 4) + tx(18, 30, "what you hear", { s: 19, a: "start", v: 600, f: GRAA }) + tx(18, 316, "what you're told", { s: 19, a: "start", v: 600, f: HVIT }), "Tre isfjell. Over vann det som sies: Not bad. I'm not thrilled. Interesting. Under vann det som menes: Really good! I'm angry. I don't agree.", 740);
+  const under = () => fig(900, 330, r(0, 0, 900, 330, "#dfe9ec") + r(0, 118, 900, 212, "#7fa3b2") + [["Not bad.", "Really good!", 160], ["I'm not thrilled.", "I'm angry.", 450], ["Interesting …", "I don't agree.", 740]].map(([a, b, x], i) => p(`M${x - 92} 118L${x - 50} 58L${x + 14} 40L${x + 74} 70L${x + 96} 118Z`, HVIT) + p(`M${x - 92} 118H${x + 96}L${x + 122} 190L${x + 60} 268L${x - 30} 280L${x - 112} 214Z`, "#cfe0e6") + tx(x, 100, a, { s: 21 }) + tx(x + 2, 190, b, { s: 23, f: FAG })).join("") + s("M0 118H900", "#4f7888", 4) + tx(18, 30, "what you hear", { s: 19, a: "start", v: 600, f: GRAA }) + tx(18, 316, "what it means", { s: 19, a: "start", v: 600, f: HVIT }), "Tre isfjell. Over vann det som sies: Not bad. I'm not thrilled. Interesting. Under vann det som menes: Really good! I'm angry. I don't agree.", 740);
   // Skala fra ordre til forslag
   const mykt = () => fig(900, 250, r(0, 0, 900, 250, "#f3f6f7") + [["Open the window.", RUST], ["Open the window, please.", "#c98a3a"], ["Could you open the window?", BLAA], ["I wonder if we could open the window.", GRAN]].map(([t, f], i) => r(30, 20 + i * 54, 370 + i * 148, 44, f, 5) + tx(48, 50 + i * 54, t, { s: 23, a: "start", f: HVIT })).join(""), "Fire måter å be om det samme på, fra ordre til mykt forslag. Jo flere ord, jo mykere.", 720);
   // Samtalen i telefonen: fire trinn
@@ -207,7 +207,7 @@ BOKER["engelsk-9"].mer = [...(BOKER["engelsk-9"].mer || []), () => {
 
         66.
 
-        It was under the line. For the first time since Sunday night, it was under the line.
+        It was under the line. For the first time since Monday morning, it was under the line.
 
         Tilly screamed. Marcus hit the back of a chair with both sticks. Arvid, who hadn't danced since 1994, took Comfort by both hands and turned her round in the corridor until her scarf came off. She threw her head back and laughed with her mouth wide open, and Loretta stood in front of them with her arms in the air, shouting something about safety.
 

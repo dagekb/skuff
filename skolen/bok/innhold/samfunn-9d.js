@@ -1,5 +1,5 @@
 /* Samfunnsfag 9, kapittel 4: Rettigheter og velferd. Tråden og reglene for hva som er funnet på, står i toppen av samfunn-9.js.
-   Tall: SSB (offentlige utgifter 2025: 2692 mrd., pensjoner og stønader 1049 mrd.; personer 20–66 per person 67+: 1946 7,9 · 1967 5,5 · 2026 3,6 · 2050 2,5 i hovedalternativet).
+   Tall: SSB (offentlige utgifter 2025: 2688 mrd., av dem sosial beskyttelse 1049 mrd., som er pensjoner, stønader, eldreomsorg og barnevern; personer 20–66 per person 67+: 1946 7,9 · 1967 5,5 · 2026 3,6 · 2050 2,5 i hovedalternativet).
    Oljefondet 22 014 mrd. kr ved utgangen av 3. kvartal 2026 (NBIM). Oljeproduksjon i mill. Sm³ fra Sokkeldirektoratet/SSB. Alta-saken og Fosen-saken: SNL, HR-2021-1975-S. */
 {
 const H = BOKER["samfunn-9"].h, { LYS, tl, kasse: K, pil: P } = H;
@@ -26,7 +26,7 @@ BOKER["samfunn-9"].mer = [...(BOKER["samfunn-9"].mer || []), () => [
   del: [
   /* ---------- 4A ---------- */
   { navn: "Rettigheter på papiret", ferd: ["sf9-fn"], km: "KM14703", antall: [1, 1, 1, 1, 1], inn: [
-    `10. desember 1948 satt delegater fra 58 land i Paris og skulle stemme over en tekst på 30 artikler. Lederen for arbeidet het Eleanor Roosevelt. Hun var enke etter en amerikansk president og hadde brukt to år på å få folk som var uenige om nesten alt, til å bli enige om ordene.
+    `10. desember 1948 skulle FNs generalforsamling i Paris stemme over en tekst på 30 artikler. FN hadde 58 medlemsland den gangen. Lederen for arbeidet het Eleanor Roosevelt. Hun var enke etter en amerikansk president og hadde brukt to år på å få folk som var uenige om nesten alt, til å bli enige om ordene.
 
     Den første artikkelen lyder på norsk: «Alle mennesker er født frie og med samme menneskeverd og menneskerettigheter. De er utstyrt med fornuft og samvittighet og bør handle mot hverandre i brorskapets ånd.»
 
@@ -35,7 +35,7 @@ BOKER["samfunn-9"].mer = [...(BOKER["samfunn-9"].mer || []), () => [
     En **menneskerettighet** er noe du har fordi du er et menneske. Du trenger ikke å ha fortjent den, og staten kan ikke ta den fra deg fordi den er misfornøyd med deg. Det var svaret på 1930-årene, da en stat hadde brukt lover til å gjøre folk rettsløse.
 
     Men en erklæring er bare et løfte. Ingen kunne gå til retten med den. Derfor laget FN etter hvert **konvensjoner**, avtaler som binder statene. Slik kan en setning fra FN havne i et norsk klasserom:`,
-    { f: vei(), t: "Barnekonvensjonen er den FN-konvensjonen som flest land har sluttet seg til." },
+    { f: vei(), t: "Barnekonvensjonen er den av FNs menneskerettskonvensjoner som flest land har sluttet seg til." },
     { regel: "Kommer en norsk lov i strid med en av konvensjonene i **menneskerettsloven**, går konvensjonen foran. Det betyr at Stortinget har bundet seg selv. Det er uvanlig sterkt, og ikke alle er enige om at det er klokt.", navn: "Når to regler krasjer" },
     `### Et eksempel: likestilling
     Da Randi Lorentzen overtok bakeriet, måtte hun svare på om mannen hennes var enig. Hun hadde ingen mann. Rettigheter på papiret og livet i en gate går sjelden i takt.`,
@@ -70,12 +70,12 @@ BOKER["samfunn-9"].mer = [...(BOKER["samfunn-9"].mer || []), () => [
 
     1. januar 1967 kom **folketrygden**, som samlet ordningene i én lov: pensjonene først og syketrygden fire år senere. En borgerlig regjering la fram loven, og den bygde på planer partiene hadde vært enige om siden 1945.`,
     { f: F.tidslinje([[1911, "Syketrygd", "bla"], [1936, "Alderstrygd", "bla"], [1946, "Barnetrygd", "gronn"], [1967, "Folketrygden", "oransje"], [1993, "Fedrekvote", "gronn"]], { b: 640 }), t: "Noen steg på veien. Ingen satt i 1911 og tegnet en velferdsstat. Den ble til underveis." },
-    `En **velferdsstat** er en stat som tar ansvar for at innbyggerne har trygghet ved sykdom, alder og arbeidsløshet, og for skole og helsehjelp til alle. Det koster. I 2025 brukte stat og kommuner omtrent 2692 milliarder kroner. Av dem gikk 1049 milliarder til pensjoner og stønader, altså nesten 40 øre av hver krone.`,
+    `En **velferdsstat** er en stat som tar ansvar for at innbyggerne har trygghet ved sykdom, alder og arbeidsløshet, og for skole og helsehjelp til alle. Det koster. I 2025 brukte stat, fylker og kommuner omtrent 2688 milliarder kroner. Av dem gikk 1049 milliarder til det SSB kaller sosial beskyttelse: pensjoner, sykepenger og andre stønader, eldreomsorg og barnevern. Det er nesten 40 øre av hver krone.`,
     `### Hvorfor fikk Norge en velferdsstat?
-    - **Arbeiderbevegelsen** krevde det og var stor nok til å få det til.
-    - **Krigen** hadde gjort at mange ville bygge noe sammen. I 1945 gikk partiene til valg med et felles program.
-    - **Økonomien** vokste nesten uten stans fra 1945 til 1973, så det var noe å dele.
-    - **Samarbeid i arbeidslivet:** Staten, LO og arbeidsgiverne forhandler om lønn og regler. Det kalles **trepartssamarbeidet**.
+    - **Arbeiderbevegelsen** krevde det. Den som levde av lønna, sto uten noe hvis han ble syk eller mistet jobben, og ingen kunne spare seg ut av det alene. Arbeiderpartiet styrte landet nesten hele tiden fra 1935 til 1965.
+    - **Kriseårene og krigen** hadde vist at hvem som helst kunne bli rammet, også den som hadde gjort alt riktig. I 1945 gikk partiene til valg med et felles program. Der sto det at trygdene skulle samles, så ingen lenger måtte gå til fattigkassen.
+    - **Økonomien** vokste nesten uten stans fra 1945 til 1973. Da kunne ordningene betales av det landet tjente *mer* for hvert år, uten at noen måtte få mindre enn før.
+    - **Samarbeid i arbeidslivet:** Staten, LO og arbeidsgiverne forhandler om lønn og regler. Det kalles **trepartssamarbeidet**. Fagforeningene kunne være med på lave lønnstillegg hvis staten til gjengjeld ga bedre pensjon eller lengre ferie.
     - **Tillit:** Folk betaler skatt når de tror at andre også gjør det, og at pengene blir brukt fornuftig.
 
     Mange tror at oljen betalte det hele. Se på årstallene. Folketrygden kom i 1967, og oljen ble funnet i 1969.`,
@@ -90,7 +90,7 @@ BOKER["samfunn-9"].mer = [...(BOKER["samfunn-9"].mer || []), () => [
   ], oppg: [
     { grad: 1, sp: "Universell eller behovsprøvd? a) barnetrygd b) fattigstøtte i 1906 c) grunnskole d) alderstrygden fra 1936", svar: "a) universell b) behovsprøvd c) universell d) behovsprøvd" },
     { grad: 2, sp: "Bruk figuren over yrkesaktive og eldre. a) Hvor mye har tallet gått ned fra 1967 til 2026? b) Hvorfor er det for enkelt å si at alle mellom 20 og 66 år «betaler» for dem som er eldre?", svar: "a) Fra 5,5 til 3,6, altså med 1,9 personer. b) Ikke alle mellom 20 og 66 arbeider: Noen studerer, er syke eller hjemme. Mange over 67 arbeider og betaler skatt, og de fleste betaler skatt av pensjonen. Mange eldre passer også barnebarn og gjør frivillig arbeid." },
-    { grad: 3, sp: "Regn ut: Av 2692 milliarder kroner gikk 1049 milliarder til pensjoner og stønader i 2025. a) Hvor mange prosent er det? b) Norge hadde omtrent 5,6 millioner innbyggere. Hvor mye ble brukt til sammen per innbygger?", svar: "a) 1049 : 2692 ≈ 39 prosent. b) 2692 milliarder : 5,6 millioner ≈ 481 000 kroner per innbygger. Det er et gjennomsnitt. Den som er syk eller går på skole, bruker mye mer enn andre det året." },
+    { grad: 3, sp: "Regn ut: Av 2688 milliarder kroner gikk 1049 milliarder til sosial beskyttelse i 2025. a) Hvor mange prosent er det? b) Norge hadde omtrent 5,6 millioner innbyggere. Hvor mye ble brukt til sammen per innbygger?", svar: "a) 1049 : 2688 ≈ 39 prosent. b) 2688 milliarder : 5,6 millioner = 480 000 kroner per innbygger. Det er et gjennomsnitt. Den som er syk eller går på skole, bruker mye mer enn andre det året." },
     { grad: 4, sp: "Både de borgerlige partiene og Arbeiderpartiet ville ha folketrygden i 1966. Finn to grunner til at partier som ellers var uenige, kunne samles om den. Tror du det samme kunne skje i dag? Begrunn.", svar: "Grunner: Den var universell, så alle velgere fikk noe. Økonomien vokste, så ingen måtte miste noe for at andre skulle få. Begge sider hadde vært enige om målet siden 1945. I dag kan det være vanskeligere fordi veksten er lavere og ordninger må endres eller kuttes, men partiene har også i nyere tid laget brede forlik, for eksempel om pensjon." },
     { grad: 5, sp: "Velg én av utfordringene for velferdsstaten. Lag to forslag til løsning som bygger på ulike politiske syn. Forklar hvem som tjener og taper på hvert forslag, og hva som måtte være sant for at det skulle virke.", svar: "Eksempel, mangel på helsepersonell: 1. Høyere lønn og flere studieplasser, betalt med skatt. De ansatte og pasientene tjener, skattebetalerne betaler, og det virker bare hvis flere faktisk vil ta utdanningen. 2. Mer bruk av private og ny teknologi. Den som kan velge, tjener, og det kan gå fortere, men de som ikke klarer å bruke teknologien, kan tape. Det virker bare hvis kvaliteten blir kontrollert. Svaret skal gjøre begge forslagene rimelige." }
   ] },
@@ -145,9 +145,13 @@ BOKER["samfunn-9"].mer = [...(BOKER["samfunn-9"].mer || []), () => [
 
     I 2015 ble FN-landene enige om 17 **bærekraftsmål** som skal nås innen 2030. De dekker alle tre sirklene. Problemet er at målene kan komme i veien for hverandre.`,
     `### Alta
-    Planen fra 1968 var å demme opp Alta-Kautokeinoelva. Den første utgaven ville ha satt hele den samiske bygda Máze under vann. Bygda ble vernet i 1973, men elva skulle fortsatt bygges ut. Både Alta og Kautokeino kommuner sa nei. Reindrift, laks og natur sto mot strøm og arbeidsplasser.
+    Planen fra 1968 var å demme opp Alta-Kautokeinoelva. Den første utgaven ville ha satt hele den samiske bygda Máze under vann. Bygda ble vernet i 1973, men elva skulle fortsatt bygges ut. Både Alta og Kautokeino kommuner sa nei.
 
-    Sommeren 1979 satte folk seg foran gravemaskinene. Å bryte en lov åpent og uten vold, og ta straffen for det, kalles **sivil ulydighet**. I januar 1981 bar flere hundre politifolk demonstrantene bort. Demningen sto ferdig i 1987.`,
+    De som ville bygge, sa at Finnmark trengte mer strøm, at vannkraft er ren, og at utbyggingen ga arbeid i et fylke der mange flyttet. Stortinget hadde bestemt saken i et vanlig vedtak, og da må også de som er uenige, bøye seg. De som var imot, sa at elva var en av de beste lakseelvene i verden, at anleggsveien gikk gjennom områder der reinen kalver, og at samene ikke var blitt spurt om det som skjedde der de levde. Stortinget hadde stort flertall. Men skal et flertall kunne bestemme alt over en minoritet?
+
+    Sommeren 1979 satte folk seg foran gravemaskinene. Å bryte en lov åpent og uten vold, og ta straffen for det, kalles **sivil ulydighet**. I Oslo sultestreiket unge samer utenfor Stortinget. I januar 1981 bar flere hundre politifolk demonstrantene bort. Året etter slo Høyesterett fast at vedtaket var lovlig. Demningen sto ferdig i 1987.
+
+    Motstanderne tapte altså elva. Men underveis satte regjeringen ned et utvalg som skulle finne ut hvilke rettigheter samene hadde. Det førte til sameloven i 1987 og Sametinget i 1989.`,
     `### Fosen
     I 2010 fikk to vindkraftverk på Fosen-halvøya i Trøndelag tillatelse. Til sammen ble det 151 turbiner på fjell der sørsamiske familier har vinterbeite for reinen. Familiene klaget og gikk til retten. Turbinene ble bygd mens saken gikk.
 

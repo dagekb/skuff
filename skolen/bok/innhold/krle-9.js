@@ -292,11 +292,12 @@ return [
     «Foran», sa Nila. «Alltid foran. Man går ikke og setter seg med ryggen til en gjest.»
 
     ### Å ta imot en gjest
-    Mye av det religiøse livet i hinduismen skjer hjemme. Mange har et lite alter i ei hylle, et skap eller et hjørne av stua, med bilder og figurer av en eller flere guder. Å tilbe foran det heter **puja**. Tanken er å ta imot guden slik du tar imot en æret gjest: med lys, vann, blomster, røkelse og noe godt å spise.`,
-    { f: F.bilde("puja", { navn: true, anim: false }), t: "Puja ved et husalter. Hvem som er på bildene, og hva som settes fram, varierer fra familie til familie." },
-    `Maten blir satt fram for guden og deles ut etterpå. Da heter den **prasad**, og den som får den, spiser noe guden har gitt videre. En figur eller et bilde av en gud kalles en **murti**. For mange er den mer enn et bilde: Når den er innviet, er guden til stede i den på en særlig måte. Derfor blir den vasket, kledd på og vist fram. Å se guden og selv bli sett heter **darshan**. For mange er det selve grunnen til å gå i tempelet.
+    Mye av det religiøse livet i hinduismen skjer hjemme. Mange har et lite alter i ei hylle, et skap eller et hjørne av stua, med bilder og figurer av en eller flere guder. Å tilbe foran det heter **puja**. Tanken er å ta imot guden slik du tar imot en æret gjest: med lys, vann, blomster, røkelse og noe godt å spise.
+
+    Maten blir satt fram for guden og deles ut etterpå. Da heter den **prasad**, og den som får den, spiser noe guden har gitt videre. En figur eller et bilde av en gud kalles en **murti**. For mange er den mer enn et bilde: Når den er innviet, er guden til stede i den på en særlig måte. Derfor blir den vasket, kledd på og vist fram. Å se guden og selv bli sett heter **darshan**. For mange er det selve grunnen til å gå i tempelet.
 
     Det forklarer lampen. Den er ikke pynt, og den er ikke selv en gud. Den gjør at gjesten kan ses.`,
+    { f: F.bilde("puja", { navn: true, anim: false }), t: "Puja ved et husalter. Hvem som er på bildene, og hva som settes fram, varierer fra familie til familie." },
     { f: F.bilde("hindutempel", { navn: true, anim: false }), t: "Inne i et hindutempel, en **mandir**. Prestene steller guden gjennom dagen: vekker, vasker, kler på, gir mat og sier god natt. Skoene står igjen ute." },
     `### Hvem er de?
     De tre største retningene samler seg om hver sin gud. **Vishnu** holder verden oppe. Når noe er i ferd med å gå galt, kommer han til jorda i en ny skikkelse, en **avatar**. Krishna og Rama er to av dem. **Shiva** bryter ned det gamle, så noe nytt kan bli til. Gudinnen **Devi** er kraften i alt og har mange navn og former: mild som Parvati, fryktinngytende som Durga.
@@ -317,7 +318,7 @@ return [
     { grad: 5, sp: "Et museum har fått en murti som en gang sto i et tempel. Den er 900 år gammel. En hindu vil legge blomster foran den, men museet har regel om at ingenting skal legges foran gjenstandene. Hva mener du museet bør gjøre? Ta med minst to hensyn.", svar: "For eksempel: Blomster og vann kan skade gjenstanden og andre ting i rommet, og museet skal være likt for alle. Men for den besøkende er dette ikke bare en gjenstand. En mellomløsning kan være et fat ved siden av eller faste tider. Et godt svar spør også hvordan figuren kom til museet, og hvem som bør være med på å bestemme." }
   ] },
 
-  { navn: "Kaste, kritikk og en tempelfest", ferd: ["kr9-hinduisme"], km: "KM14612", inn: [
+  { navn: "Kaste, kritikk og en tempelfest", ferd: ["kr9-hinduisme"], antall: [1, 2, 2, 0, 2], km: "KM14612", inn: [
     `Frid leste i leksikonet mens de ventet på heisen, og spurte hvilken kaste familien Sivakumar hører til.
 
     «Det spør vi ikke om», sa Nila. Hun var ikke sint. «Du kan spørre hva jeg tror. Det er greit. Men det der er et spørsmål som folk har mistet jobber på.»
@@ -348,6 +349,7 @@ return [
   ], oppg: [
     { grad: 3, sp: "Hvorfor sier Nila at man ikke spør om kaste, men at man gjerne kan spørre om tro?", svar: "Tro handler om hva hun selv mener. Kaste sier noe om hvilken gruppe hun er født inn i, og det er blitt brukt til å stenge folk ute fra yrker, ekteskap og steder. Spørsmålet kan derfor oppleves som en sortering av mennesker, også når den som spør, bare er nysgjerrig." },
     { grad: 4, sp: "Ambedkar og Gandhi ville begge ha slutt på «urørligheten», men valgte ulikt. Hva kan man oppnå ved å bli i en religion og endre den innenfra? Hva kan man oppnå ved å gå?", svar: "Den som blir, kan påvirke andre i tradisjonen, bruke tekster de kjenner og respekterer, og vise at det finnes flere måter å lese dem på. Den som går, sier tydelig fra om at noe er alvorlig galt, kan få frihet og verdighet med en gang og kan bygge noe nytt. Begge deler har en pris." },
+    { grad: 4, sp: "En gutt på 16 sier: «Jeg er hindu. Jeg elsker diwali, men jeg tror ikke på gjenfødsel, og jeg har aldri lest Vedaene.» Er han hindu? Svar slik tre ulike personer kunne gjort: en som er mest opptatt av *lære*, en som er mest opptatt av *fellesskap*, og gutten selv.", svar: "Lære: «Han mangler noe viktig, for samsara og karma er kjernen for mange.» Fellesskap: «Selvsagt. Han feirer med familien, og det er slik de fleste blir hinduer.» Gutten: «Det er jeg som vet hvor jeg hører til.» Hinduismen har ingen felles trosbekjennelse og ingen leder som kan avgjøre det, så svaret kommer an på hva man mener med ordet." },
     { grad: 5, sp: "Skriv et kort oppslag (80–120 ord) om hinduismen til en utstilling. Du har ikke lov til å bruke ordet *alle*, og du må ha med minst tre fagord og én person som snakker for seg selv.", svar: "For eksempel: «Hinduismen er et felles navn på mange tradisjoner fra India. Den har ingen grunnlegger. Mange hinduer mener at livet går i ring, samsara, og at handlingene, karma, setter spor. Noen ber til flere guder, andre til én, og mange tenker at gudene er sider av den samme virkeligheten. Hjemme foran alteret tar mange imot guden som en gjest. Det heter puja. ‘Jeg tenner lampen på fredager, fordi mamma gjør det’, sier Nila (43), tannlege.» Sjekk at ditt eget oppslag sier *mange* og *noen*, og at fagordene er forklart." }
   ] },
 

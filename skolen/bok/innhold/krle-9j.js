@@ -22,7 +22,7 @@ return [
     `Ballen og lappen handler om det samme: Hva skylder vi noen, også når ingen kommer og krever det inn? To av de mest leste filosofene i Europa har svart svært ulikt på hvordan man finner ut hva som er rett. Begge svarene er i bruk hver dag, på skolen, på Stortinget og på sykehus. Til daglig bruker de fleste litt av begge uten å merke det.`
   ],
   del: [
-  { navn: "Betales fredag", ferd: ["kr9-kant"], km: "KM14626", inn: [
+  { navn: "Betales fredag", ferd: ["kr9-kant"], antall: [2, 1, 2, 2, 2], km: "KM14626", inn: [
     `«Det er min lapp, ja», sa Magne. Han holdt den langt fra seg for å kunne lese. «Våren 1998. Bilen hadde røket. Hun lånte meg tre hundrelapper.»
 
     «Hvilken fredag?» spurte Ronja.

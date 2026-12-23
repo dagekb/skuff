@@ -37,7 +37,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       { feil: D`En figur med fire like lange sider er et kvadrat.`, rett: D`Det er en rombe. Skyv et kvadrat på skrå, og sidene er like lange, men vinklene er ikke rette lenger. Kvadratet må ha begge deler.` },
       { tenk: D`Du vil kontrollere om en døråpning er et rektangel, men har bare et målebånd. Hva måler du?`, svar: D`Mål først at de motstående sidene er parvis like lange. Da er det et parallellogram. Mål så diagonalene: Er de like lange, er det et rektangel. Snekkere gjør akkurat dette.` }
     ], oppg: [
-      O(1, D`Hvilke navn passer på en firkant med fire rette vinkler og to par like lange sider, der naboSidene er ulike?`.replace("naboSidene", "nabosidene"), D`Rektangel, og dermed også parallellogram og trapes.`),
+      O(1, D`Hvilke navn passer på en firkant med fire rette vinkler og to par like lange sider, der nabosidene er ulike?`, D`Rektangel, og dermed også parallellogram og trapes.`),
       O(2, D`Finn vinkelsummen i en åttekant. Hvor stor er hver vinkel når den er regulær?`, D`$6\cdot 180°=1080°$, og $1080°:8=135°$.`),
       O(2, D`Rett eller galt? Begrunn.`.concat("\n\na) Alle romber er parallellogrammer.\n\nb) Alle parallellogrammer er romber.\n\nc) Noen rektangler er romber.\n\nd) Et trapes kan ha to rette vinkler."), svar(D`Rett. De har to par parallelle sider.`, D`Galt. Sidene kan ha ulik lengde.`, D`Rett. Kvadratene er det.`, D`Rett. Tenk på en vegg under et skråtak.`)),
       O(3, D`Fire av vinklene i en femkant er 95°, 120°, 88° og 130°. Finn den siste.`, D`$540°-433°=107°$.`),
@@ -156,7 +156,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
 
       Du har tegnet det selv, og avstanden stemmer. Tegningen er riktig. Skriv *holder* bak den.
 
-      Men spør hva tegningen viser. Den er ikke laget av noen som så båten. Den er laget av to tall i en skolebok av en logg: kurs 214 og 25 nautiske mil. Den som tegner, går ut fra at de to tallene er alt som trengs for å vite hvor en båt er etter fem timer på havet. Er de det? Skriv spørsmålet i margen, og la det stå.
+      Men spør hva tegningen viser. Den er ikke laget av noen som så båten. Den er laget av to tall i en loggbok: kurs 214 og 25 nautiske mil. Den som tegner, går ut fra at de to tallene er alt som trengs for å vite hvor en båt er etter fem timer på havet. Er de det? Skriv spørsmålet i margen, og la det stå.
 
       Det er en ting til. 214 er et merkelig tall. Hadde noen villet dikte opp en tur til fyret, ville de slått opp retningen i kartet og skrevet 230. Det tar ett minutt. Den som skrev 214, har enten tatt grundig feil, eller hatt en grunn.
 
@@ -167,7 +167,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       - Finn først ut *hvilke* sider som hører sammen. De ligger overfor like store vinkler.
       - Forholdstallet er stor delt på liten når du skal opp, og liten delt på stor når du skal ned.
       - I målestokk er enhetene det som oftest går galt. Gjør om til centimeter først.
-      - Et bevis bruker egenskaper du vet, ikke mål du har lest av.`.replace("i en skolebok av en logg", "i en loggbok")
+      - Et bevis bruker egenskaper du vet, ikke mål du har lest av.`
     ], oppg: [
       O(1, D`Hva er vinkelsummen i en sjukant?`, D`$5\cdot 180°=900°$`),
       O(1, D`Et kart har målestokk 1 : 25 000. Hvor mange meter er 1 cm? Hvor mange kilometer er 14 cm?`, D`250 m og 3,5 km.`),
