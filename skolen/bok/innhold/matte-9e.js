@@ -9,6 +9,14 @@ const PLUSS1 = () => { const s = 108, e = 26, x = 40, y = 10; return svg(230, s 
 // Terninger bygd av små
 const TERN = (n, k = 22) => { const d = .42 * k, e = .32 * k, W = n * (k + d), H = n * (k + e); let u = ""; const y0 = n * e; for (let a = 0; a < n; a++) for (let c = 0; c < n; c++) { u += P(`M${n1(a * k)} ${n1(y0 + c * k)}h${k}v${k}h${-k}z`, "bla", { o: .2, w: 1.2 }) + P(`M${n1(a * k + c * d)} ${n1(y0 - c * e)}h${k}l${n1(d)} ${n1(-e)}h${-k}z`, "bla", { o: .36, w: 1.2 }) + P(`M${n1(n * k + a * d)} ${n1(y0 - a * e + c * k)}l${n1(d)} ${n1(-e)}v${k}l${n1(-d)} ${n1(e)}z`, "bla", { o: .5, w: 1.2 }); } return [W, H, u]; };
 const TERNER = () => { let x = 8, u = ""; const T = [1, 2, 3].map(n => TERN(n)), H = T[2][1]; T.forEach(([w, h, t], i) => { u += `<g transform="translate(${n1(x)} ${n1(H - h + 4)})">${t}</g>` + tx(x + w / 2, H + 26, ["1", "8", "27"][i], { s: 18 }); x += w + 46; }); return svg(x - 34, H + 36, u, "Terninger med side 1, 2 og 3, bygd av 1, 8 og 27 små terninger", 340); };
+// Sammendraget: lengde, areal og volum når alle mål ganges med 1, 2 og 3
+const KKK = () => { const k = 24, X = [104, 196, 330]; let u = "";
+  [["lengder", "ganger k", 48], ["arealer", "ganger k²", 104], ["volumer", "ganger k³", 210]].forEach(([a, b, y]) => { u += F.tx(4, y, a, { s: 15.5, a: "start" }) + F.tx(4, y + 19, b, { s: 15.5, a: "start", f: "bla" }); });
+  [1, 2, 3].forEach((n, i) => { const x = X[i]; u += F.tx(x + n * k / 2, 16, `k = ${n}`, { s: 15.5, f: "bla" });
+    for (let a = 0; a <= n; a++) u += L(x + a * k, 43, x + a * k, 55); u += L(x, 49, x + n * k, 49, { b: 3 }) + F.tx(x + n * k + 12, 55, String(n), { s: 17, a: "start" });
+    for (let a = 0; a < n; a++) for (let c = 0; c < n; c++) u += R(x + a * k, 80 + c * k, k, k, "gronn", { o: .3, w: 1.4 }); u += F.tx(x + n * k + 12, 80 + n * k / 2 + 6, String(n * n), { s: 17, a: "start" });
+    const [w, h, t] = TERN(n, k); u += `<g transform="translate(${x} 172)">${t}</g>` + F.tx(x + w + 10, 172 + h / 2 + 6, String(n ** 3), { s: 17, a: "start" }); });
+  return svg(480, 274, u, "Når k er 1, 2 og 3, blir lengdene 1, 2 og 3 ganger så store, arealene 1, 4 og 9 og volumene 1, 8 og 27", 540); };
 // To glass
 const GLASS = () => rom([ROM.sylinder(1, 3, { k: 26, t: ["", ""] }), ROM.sylinder(1, 6, { k: 26, t: ["", ""] }), ROM.sylinder(2, 3, { k: 26, t: ["", ""] })], { navn: ["A", "B", "C"], maks: 340, alt: "Tre glass: A er lite, B er dobbelt så høyt, C er dobbelt så bredt" });
 // Rektangler med omkrets 24
@@ -168,6 +176,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`Finn to gjenstander hjemme som har samme form, men ulik størrelse: skjeer, gryter, bokser. Mål en lengde på begge, regn ut hva forholdet mellom vektene eller volumene skulle vært, og kontroller med vekt eller vann. Forklar avviket.`, D`Åpen oppgave. Ofte er den store lettere enn regelen sier, fordi tykkelsen på materialet er omtrent lik i begge. Rominnholdet passer som regel bedre enn vekten.`)
     ] }
   ],
+  samf: KKK(),
   sam: [
     D`Ganges alle lengder med $k$, ganges arealer med $k^2$ og volumer med $k^3$.`,
     D`Endres bare noen av målene, ganger du inn hver faktor i formelen. Et mål i andre potens, som radien, teller to ganger.`,

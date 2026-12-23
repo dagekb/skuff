@@ -2,6 +2,12 @@
 {
 const { D, K, n1, tx, L, R, C, P, svg, inni, maal, graf, geo, linje, intervall, felt, stang, NM, kart, kompass, stiplet, ROM, rom, boks, prikker, tregren, venn, akse, kurve, bilag, dobbel, maskin, kode, ark, tabell, stolper, O, abc, svar } = BOKER["matte-9"].hj;
 
+// Sammendraget: navnene på delene i et boksplott
+const NAVNEBOKS = () => { const X = [44, 156, 250, 376, 474], y = 74, kl = (a, b, y, t, f) => L(a, y, b, y, { f }) + L(a, y - 6, a, y + 6, { f }) + L(b, y - 6, b, y + 6, { f }) + tx((a + b) / 2, y + 20, t, { s: 15.5, f });
+  return svg(520, 206, L(X[0], y, X[1], y) + L(X[3], y, X[4], y) + L(X[0], y - 11, X[0], y + 11) + L(X[4], y - 11, X[4], y + 11) + R(X[1], y - 22, X[3] - X[1], 44, "bla", { o: .3 }) + L(X[2], y - 22, X[2], y + 22, { b: 4 })
+    + [["minst"], ["nedre", "kvartil"], ["median"], ["øvre", "kvartil"], ["størst"]].map((t, i) => t.map((q, j) => F.tx(X[i], 40 - (t.length - 1 - j) * 17, q, { s: 15.5 })).join("")).join("")
+    + [0, 1, 2, 3].map(i => tx((X[i] + X[i + 1]) / 2, i % 3 ? y + 5 : y + 24, "en firedel", { s: 14.5, v: 600 })).join("")
+    + kl(X[1], X[3], 126, "kvartilbredde", "gronn") + kl(X[0], X[4], 172, "variasjonsbredde", "oransje"), "Boksplott med navn på delene: minst, nedre kvartil, median, øvre kvartil og størst. Hver del har en firedel av verdiene. Kvartilbredden er boksen, variasjonsbredden er hele bredden", 560); };
 BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
 { navn: "Beskriv data", laer: [
     "Finne gjennomsnitt, median og typetall, også fra en frekvenstabell",
@@ -166,6 +172,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       O(5, D`Finn et datasett som gjelder stedet der du bor, hos SSB, Yr eller kommunen. Lag boksplott for to grupper eller to år, og skriv fem setninger om det: to om midten, to om spredningen og en om hva figuren ikke viser.`, D`Åpen oppgave. Ta med kilde, år og hvor mange tall det er. Den siste setningen er den viktigste.`)
     ] }
   ],
+  samf: NAVNEBOKS(),
   sam: [
     D`Gjennomsnittet er summen delt på antallet. Medianen er tallet i midten når alt er sortert. Typetallet er det det er flest av.`,
     D`Noen få svært store eller små tall flytter gjennomsnittet mye og medianen lite.`,

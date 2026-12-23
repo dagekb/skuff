@@ -17,7 +17,7 @@ return [
 
     Dette brevet er kort.
 
-    Natt til onsdag 17. desember i fjor forliste fiskebåten «Havdis» utenfor Bassevárri. Tre menn omkom: Aksel Moen (23), Tomasz Zielinski (41) og Yusuf Warsame (35). Du vet det sikkert.
+    Natt til onsdag 17. desember i fjor forliste fiskebåten «Havdis» utenfor Bassevárri. Tre menn omkom: Aksel Moen (23), Tomasz Zielinski (41) og Yusuf Hersi (35). Du vet det sikkert.
 
     Torsdag 17. desember er det ett år siden. Kommunen skal holde en markering. Familiene er spurt om hvor. De har svart hver sin ting.
 
@@ -165,7 +165,7 @@ return [
     Mahnaz Rahimi hadde tenkt lenge. «Vi spør hvilket rom som passer for alle», sa hun. «Kanskje det ikke finnes. Kan vi spørre hvilket sted som passer for *dem*?»
 
     Så tok de familiene én for én.`,
-    { f: kort([["Familien Moen", ["Ingen bønn over", "Aksel", "Musikk", "At ungene på laget", "er med"], FA.gul], ["Familien Zielinski", ["En messe", "At noen ber høyt", "Navnet hans uttalt", "riktig"], FA.natt], ["Familien Warsame", ["Å stå ved havet", "At han blir regnet", "med", "Et par ord på somali"], FA.fjord]], { alt: "Tre lister over hva familiene ba om. Familien Moen: ingen bønn over Aksel, musikk, at ungene på laget er med. Familien Zielinski: en messe, at noen ber høyt, navnet hans uttalt riktig. Familien Warsame: å stå ved havet, at han blir regnet med, et par ord på somali." }), t: "Det familiene faktisk ba om. Sammenlign med det folk trodde de ba om." },
+    { f: kort([["Familien Moen", ["Ingen bønn over", "Aksel", "Musikk", "At ungene på laget", "er med"], FA.gul], ["Familien Zielinski", ["En messe", "At noen ber høyt", "Navnet hans uttalt", "riktig"], FA.natt], ["Familien Hersi", ["Å stå ved havet", "At han blir regnet", "med", "Et par ord på somali"], FA.fjord]], { alt: "Tre lister over hva familiene ba om. Familien Moen: ingen bønn over Aksel, musikk, at ungene på laget er med. Familien Zielinski: en messe, at noen ber høyt, navnet hans uttalt riktig. Familien Hersi: å stå ved havet, at han blir regnet med, et par ord på somali." }), t: "Det familiene faktisk ba om. Sammenlign med det folk trodde de ba om." },
     { tenk: "Finnes det en løsning der alle tre får det viktigste, uten at noen må høre på noe de har bedt om å slippe? Prøv før du leser videre.", svar: "For eksempel: Å dele i to. En felles del på kaia med navn, lys, musikk og et øyeblikks stillhet, der hver familie sier noe på sin måte om *sin egen*. Og deretter messe i den katolske kirken for dem som vil. Da ber ingen over Aksel, Tomasz får messen, og alle står der Yusuf er." },
     { regel: "Når dere skal lage noe felles: Spør hva folk *trenger*, ikke hva de *er*. «Katolikk» sier ikke hva Beata vil ha på kaia. Hun vet det selv.", navn: "Verdt å huske" }
   ], oppg: [
@@ -193,13 +193,13 @@ return [
 
     **B** «Det finnes ingen trøst, for døden er slutten på alt.»
 
-    **C** «Aksel Moen, Tomasz Zielinski og Yusuf Warsame gikk ut herfra for et år siden. Vi er her fordi de ikke kom hjem.»
+    **C** «Aksel Moen, Tomasz Zielinski og Yusuf Hersi gikk ut herfra for et år siden. Vi er her fordi de ikke kom hjem.»
 
     **D** «Vi er samlet i dag, uavhengig av tro, livssyn, bakgrunn og bosted, for å markere hendelsen den 17. desember.»` },
     `Hun valgte ett av dem med en gang. «De to første påstår noe jeg ikke vet», sa hun. «Og det siste kunne handlet om et strømbrudd.»`,
     { les: "Fra Elvesund Blad", av: "Fredag 18. desember", tekst: `Rundt sju hundre mennesker sto på kaia i går. Vinden var sterk, og det meste som ble sagt, var vanskelig å høre. Navnene hørte alle.
 
-    Broren til Yusuf Warsame leste på somali. Etterpå sa han på norsk: «Jeg ba. Dere trenger ikke gjøre noe med det.»
+    Broren til Yusuf Hersi leste på somali. Etterpå sa han på norsk: «Jeg ba. Dere trenger ikke gjøre noe med det.»
 
     Fjorten barn fra G10 spilte ball mot veggen på fiskemottaket etterpå, slik de pleide med treneren sin. Det var ikke en del av programmet.` },
     `### Øv til samtalen: når temaet er tungt

@@ -449,6 +449,9 @@ bok("matte-9", { navn: "Matte 9", under: "Mappe 214", fag: ["matte"], trinn: 9, 
       O(5, D`Finn en påstand med en sammensatt enhet i en avis, på en matvare eller i en reklame. Skriv hva enheten betyr, regn den om til en annen, og vurder om tallet er rimelig.`, D`Åpen oppgave. En god besvarelse sier hva som er delt på hva, viser omregningen og sammenlikner med noe kjent.`)
     ] }
   ],
+  samf: svg(520, 144, [["5 knop", 62, 108, 8, "bla"], ["9,26 km/t", 258, 124, 8, "gronn"], ["2,57 m/s", 456, 116, 8, "oransje"], ["2,7 g/cm³", 62, 108, 88, "bla"], ["2,7 kg/L", 258, 124, 88, "gronn"], ["2700 kg/m³", 456, 116, 88, "oransje"]].map(([t, x, b, y, f]) => R(x - b / 2, y, b, 46, f, { r: 4, o: .26 }) + tx(x, y + 29, t, { s: 17.5 })).join("")
+    + L(120, 31, 190, 31, { pil: true }) + tx(154, 22, "· 1,852", { s: 15 }) + L(324, 31, 392, 31, { pil: true }) + tx(357, 22, ": 3,6", { s: 15 })
+    + tx(156, 118, "=", { s: 24 }) + L(324, 111, 392, 111, { pil: true }) + tx(357, 102, "· 1000", { s: 15 }), "5 knop er 9,26 km/t og 2,57 m/s. 2,7 g/cm³ er 2,7 kg/L og 2700 kg/m³", 560),
   sam: [
     D`En sammensatt enhet viser hva som er delt på hva: km/t er kilometer delt på timer.`,
     D`$v=\frac{s}{t}$, $\;s=v\cdot t$ og $t=\frac{s}{v}$. Gjennomsnittsfart er hele strekningen delt på hele tiden.`,

@@ -107,13 +107,13 @@ BOKER["samfunn-10"].mer = [...(BOKER["samfunn-10"].mer || []), () => [
   ] },
   /* ---------- 2C ---------- */
   { navn: "Et nummer på en lapp", km: "KM14705", inn: [
-    { f: K.ting(8), t: "Ting 8: nummeret til Alarmtelefonen for barn og unge.", side: true },
     `Det er den kjedeligste tingen på brettet. Et telefonnummer på en lapp. Likevel kan den være den viktigste i dette kapitlet, for den handler om det som skjer *før*.
 
     Ingen våkner en morgen og er blitt ekstremist. **Radikalisering** er en vei, og den har mange trinn. Politiets sikkerhetstjeneste, PST, skriver i vurderingen sin for 2026 at internett er den viktigste arenaen. De skriver også at mange av de yngste er drevet mer av en søken etter fellesskap enn av ideologien selv.
 
     Det er et vondt funn, men også et nyttig et. Fellesskap kan andre også tilby.`,
     { f: trapp(), t: "Trappen er en modell. Folk hopper over trinn, stopper og snur. De aller fleste som står på det nederste, går aldri videre." },
+    { f: K.ting(8), t: "Ting 8: nummeret til Alarmtelefonen for barn og unge.", side: true },
     `### Hvorfor noen går opp
     Forskere finner ikke én type menneske som blir ekstrem. Men noen ting går igjen:
 

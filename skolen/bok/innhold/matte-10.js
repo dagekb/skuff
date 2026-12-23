@@ -182,7 +182,7 @@ bok("matte-10", { navn: "Matte 10", under: "Lønner det seg?", fag: ["matte"], t
 /* ---------------------------------------------------------------- 1A */
   { navn: "Gange ut og faktorisere", ferd: ["m10-regneregler"], antall: [1, 1, 1, 1, 1], inn: [
       D`Et rektangel er $x+5$ langt og $x+3$ bredt. Du kan regne ut arealet på to måter: gange sidene, eller legge sammen fire biter.`,
-      { f: felt([3.6, 2], [3.6, 1.2], ["x²", "5x", "3x", "15"], { navnB: ["x", "5"], navnH: ["x", "3"], k: 46, alt: "Rektangel med sidene x pluss 5 og x pluss 3, delt i fire felter: x i andre, 5x, 3x og 15" }), t: D`$(x+5)(x+3)=x^2+3x+5x+15=x^2+8x+15$` },
+      { f: felt([3.6, 2], [3.6, 1.2], ["x²", "5x", "3x", "15"], { navnB: ["x", "5"], navnH: ["x", "3"], k: 34, maks: 240, alt: "Rektangel med sidene x pluss 5 og x pluss 3, delt i fire felter: x i andre, 5x, 3x og 15" }), t: D`$(x+5)(x+3)=x^2+3x+5x+15=x^2+8x+15$` },
       D`Å gå fra produktet til summen heter å **gange ut**. Hvert ledd i den ene parentesen møter hvert ledd i den andre, og derfor blir det fire biter. Å gå motsatt vei, fra summen til produktet, heter å **faktorisere**.
 
       ### Minus foran parentesen
@@ -212,10 +212,10 @@ bok("matte-10", { navn: "Matte 10", under: "Lønner det seg?", fag: ["matte"], t
     ], oppg: [
       O(1, abc(D`Gang ut og trekk sammen.`, D`$4(x+3)-2x$`, D`$7-(2x-1)$`, D`$(x+4)(x+2)$`), svar(D`$2x+12$`, D`$8-2x$`, D`$x^2+6x+8$`)),
       O(1, D`Faktoriser: a) $8x+20$ b) $x^2-7x$ c) $12ab-18b$`, D`a) $4(2x+5)$ b) $x(x-7)$ c) $6b(2a-3)$`),
-      O(2, D`Faktoriser: a) $x^2+9x+20$ b) $x^2-9x+20$ c) $x^2+x-20$ d) $x^2-x-20$. Hva skiller de fire?`, D`a) $(x+4)(x+5)$ b) $(x-4)(x-5)$ c) $(x-4)(x+5)$ d) $(x+4)(x-5)$. Er konstanten positiv, har tallene samme fortegn. Er den negativ, har de ulike, og fortegnet foran $x$ sier hvilket som er størst.`),
+      O(2, D`Faktoriser de fire, og finn ut hva som skiller dem: a) $x^2+9x+20$ b) $x^2-9x+20$ c) $x^2+x-20$ d) $x^2-x-20$`, D`a) $(x+4)(x+5)$ b) $(x-4)(x-5)$ c) $(x-4)(x+5)$ d) $(x+4)(x-5)$. Er konstanten positiv, har tallene samme fortegn. Er den negativ, har de ulike, og fortegnet foran $x$ sier hvilket som er størst.`),
       O(2, D`En hage er 9 m bred og 14 m lang. Den blir utvidet med $x$ meter både i lengden og bredden. Skriv det nye arealet uten parenteser.`, D`$(x+9)(x+14)=x^2+23x+126$`),
       O(3, D`Finn feilen, og rett den: $2(x+3)-3(x-1)=2x+6-3x-3=-x+3$. Hvordan kunne du oppdaget den ved å sette inn $x=1$?`, D`$-3\cdot (-1)=+3$. Riktig svar er $-x+9$. Med $x=1$ er oppgaven $2\cdot 4-3\cdot 0=8$, men $-1+3=2$.`),
-      O(3, D`Skriv så enkelt som mulig: $(x+5)(x-3)-(x-1)(x+3)$. Hva forteller svaret deg?`, D`$x^2+2x-15-(x^2+2x-3)=-12$. Forskjellen er alltid 12, uansett hva $x$ er.`),
+      O(3, D`Skriv så enkelt som mulig: $(x+5)(x-3)-(x-1)(x+3)$. Hva forteller svaret deg?`, D`Den første delen er $x^2+2x-15$, den andre $x^2+2x-3$. Svaret er $-12$. Forskjellen er alltid 12, uansett hva $x$ er.`),
       O(4, D`Finn alle hele tall $k$ som gjør at $x^2+kx+18$ kan faktoriseres med hele tall.`, D`Tallparene med produkt 18 er 1 og 18, 2 og 9, 3 og 6, og de samme med minus. $k$ er altså 19, 11, 9, $-19$, $-11$ eller $-9$.`),
       O(4, D`Faktoriser $x^3-4x^2-21x$ helt. For hvilke verdier av $x$ er uttrykket null?`, D`$x(x^2-4x-21)=x(x+3)(x-7)$. Et produkt er null når en av faktorene er null: $x=0$, $x=-3$ eller $x=7$.`),
       O(5, D`Lag et uttrykk med $x^2$, $x$ og et tall som er null akkurat når $x=2$ og når $x=-6$. Finnes det flere?`, D`$(x-2)(x+6)=x^2+4x-12$. Ja: Du kan gange med et hvilket som helst tall utenom null, for eksempel $3x^2+12x-36$.`),
@@ -264,8 +264,8 @@ bok("matte-10", { navn: "Matte 10", under: "Lønner det seg?", fag: ["matte"], t
       O(2, D`Faktoriser: a) $x^2-81$ b) $x^2+18x+81$ c) $x^2-18x+81$ d) $25x^2-1$`, D`a) $(x+9)(x-9)$ b) $(x+9)^2$ c) $(x-9)^2$ d) $(5x+1)(5x-1)$`),
       O(2, D`Hvilket tall mangler? a) $(x+\ldots)^2=x^2+14x+49$ b) $(2x-3)^2=4x^2-\ldots x+9$ c) $x^2+\ldots x+64$ er et kvadrat`, D`a) 7 b) 12 c) 16 (eller $-16$)`),
       O(3, D`Tegn et rektangel som viser hvorfor $(a+b)^2$ og $a^2+b^2$ er like *bare* når $a$ eller $b$ er null.`, D`Forskjellen er de to stripene, $2ab$. De er borte bare hvis den ene siden er null.`, { bred: 1 }),
-      O(3, D`Skriv så enkelt som mulig: $(x+4)^2-(x-4)^2$. Forklar svaret med en tegning av et stort og et lite kvadrat.`, D`$x^2+8x+16-(x^2-8x+16)=16x$. Mellom et kvadrat med side $x+4$ og et med side $x-4$ er det en ramme som er 4 bred. Den kan deles i fire rektangler på $x\cdot 4$.`),
-      O(4, D`Skriv som «kvadrat pluss et tall»: a) $x^2+6x+13$ b) $x^2-10x+21$. Hva er den minste verdien hvert uttrykk kan ha, og for hvilken $x$?`, D`a) $(x+3)^2+4$: minst 4, når $x=-3$. b) $(x-5)^2-4$: minst $-4$, når $x=5$.`),
+      O(3, D`Skriv så enkelt som mulig: $(x+4)^2-(x-4)^2$. Forklar svaret med en tegning av et stort og et lite kvadrat.`, D`$x^2$ og 16 faller bort, og $8x-(-8x)=16x$. Mellom et kvadrat med side $x+4$ og et med side $x-4$ er det en ramme som er 4 bred. Den kan deles i fire rektangler på $x\cdot 4$.`),
+      O(4, D`Skriv som «kvadrat pluss et tall». Finn så den minste verdien uttrykket kan ha, og for hvilken $x$ det skjer: a) $x^2+6x+13$ b) $x^2-10x+21$`, D`a) $(x+3)^2+4$: minst 4, når $x=-3$. b) $(x-5)^2-4$: minst $-4$, når $x=5$.`),
       O(4, D`Khalid måler to kvadratiske plater. Den ene har 10 cm lengre side enn den andre, og arealet er 900 cm² større. Hvor store er de?`, D`$(x+10)^2-x^2=20x+100=900$, så $x=40$. Platene er 40 cm x 40 cm og 50 cm x 50 cm. ($2500-1600=900$.)`),
       O(5, D`Finn en formel for $(a+b+c)^2$. Tegn først et kvadrat delt i ni felter.`, D`$a^2+b^2+c^2+2ab+2ac+2bc$. De tre kvadratene ligger på diagonalen, og hvert av de andre produktene finnes to ganger.`),
       O(5, D`Finn to positive tall med sum 20 som har størst mulig produkt. Sett tallene til $10+d$ og $10-d$, og bevis svaret.`, D`Produktet er $(10+d)(10-d)=100-d^2$. $d^2$ er aldri negativt, så produktet er størst når $d=0$: Begge tallene er 10, og produktet er 100.`)
@@ -278,19 +278,19 @@ bok("matte-10", { navn: "Matte 10", under: "Lønner det seg?", fag: ["matte"], t
       { f: KONJ(["50", "2²", "50", "2", "48"], { b: 24 }), t: "Den gule stripa er 48 lang og 2 bred, og den passer akkurat i enden. Ruta på 2 x 2 blir til overs. (Ikke i riktige forhold.)" },
       D`$$48\cdot 52=(50-2)(50+2)=50^2-2^2=2500-4=2496$$
 
-      Trikset virker når de to tallene ligger *like langt fra et tall som er lett å opphøye i andre*. Kvadratene klarer du med de to andre setningene:`,
+      Trikset virker bare når de to tallene ligger *like langt fra et tall som er lett å opphøye i andre*. Kvadratene klarer du med de to andre setningene:`,
       { eks: D`Regn ut i hodet: a) $52^2$ b) $97^2$ c) $6,1^2$`, los: [
         D`a) $(50+2)^2=2500+200+4=2704$. Det midterste leddet er dobbelt av $50\cdot 2$.`,
         D`b) $(100-3)^2=10\,000-600+9=9409$.`,
         D`c) $(6+0,1)^2=36+1,2+0,01=37,21$.`] },
       { eks: D`Regn ut $51^2-49^2$ uten å finne kvadratene.`, los: [
         D`Konjugatsetningen baklengs: $(51+49)(51-49)=100\cdot 2=200$.`] },
-      D`Hvorfor øve på dette når alle har en kalkulator i lomma? Den ene grunnen er at du oppdager feil. Skal 48 pakker til 52 kroner koste rundt 2500 kroner, og kassa viser 24 960, har noen skrevet et siffer for mye. Den andre er at du blir vant til å se *form* i tall. Det er den samme evnen du trenger når tallene er byttet ut med bokstaver.
+      D`Hvorfor øve på dette når alle har en kalkulator i lomma? Den ene grunnen er at du oppdager feil. Skal 48 pakker til 52 kroner koste rundt 2500 kroner, og kassa viser 24 960, har noen skrevet et siffer for mye. Den andre er at du etter hvert blir vant til å se *form* i tall. Det er den samme evnen du trenger når tallene er byttet ut med bokstaver.
 
       ### Velg etter tallene
       Her er fire regnestykker og fire ulike veier:`,
       { tab: [["Regnestykke", "Omskriving", "Svar"], [D`$19\cdot 21$`, D`$20^2-1$`, "399"], [D`$41^2$`, D`$40^2+80+1$`, "1681"], [D`$98\cdot 25$`, D`$100\cdot 25-50$`, "2450"], [D`$75^2-25^2$`, D`$100\cdot 50$`, "5000"]], t: "Se på tallene før du velger metode." },
-      D`Den tredje raden bruker *ikke* en kvadratsetning. 98 og 25 ligger ikke rundt et felles midttall. Da lønner det seg å bruke at 98 er nesten 100.
+      D`Den tredje raden bruker *ikke* en kvadratsetning. 98 og 25 ligger ikke rundt et felles midttall. Da lønner det seg å bruke at 98 er nesten 100, og å trekke fra to ganger 25 til slutt.
 
       ### Tall som slutter på 5
       $35^2=1225$, $65^2=4225$ og $85^2=7225$. Se på tallene foran 25: $12=3\cdot 4$, $42=6\cdot 7$ og $72=8\cdot 9$. Er det alltid slik? Et tall som slutter på 5, kan skrives $10n+5$:
@@ -311,7 +311,7 @@ bok("matte-10", { navn: "Matte 10", under: "Lønner det seg?", fag: ["matte"], t
       O(2, D`Regn i hodet: a) $5,9\cdot 6,1$ b) $1,02^2$ c) $19,9^2$`, D`a) 35,99 b) 1,0404 c) 396,01`),
       O(3, D`Amira har 40 fliser på 25 cm x 25 cm. Rommet er 1,9 m x 2,1 m. Har hun nok, om vi ser bort fra kapp?`, D`Rommet er $2^2-0,1^2=3,99$ m². Hver flis er $0,0625$ m², og 40 fliser er 2,5 m². Nei. Hun trenger minst 64.`),
       O(3, D`Hvilken metode lønner seg? Velg, og regn ut: a) $32\cdot 28$ b) $32\cdot 25$ c) $32\cdot 32$ d) $32\cdot 99$`, D`a) $900-4=896$ b) $8\cdot 100=800$ c) $900+120+4=1024$ d) $3200-32=3168$. Andre veier er også mulige.`),
-      O(4, D`$43\cdot 47=2021$ og $62\cdot 68=4216$. Begge har samme tier, og enerne har sum 10. Finn regelen, og vis hvorfor den stemmer.`, D`Tieren ganger tieren over gir hundrerne, og produktet av enerne kommer bak: $4\cdot 5=20$ og $3\cdot 7=21$. Bevis: $(10n+a)(10n+10-a)=100n^2+100n+a(10-a)=100n(n+1)+a(10-a)$.`),
+      O(4, D`$43\cdot 47=2021$ og $62\cdot 68=4216$. Begge har samme tier, og enerne har sum 10. Finn regelen, og vis hvorfor den stemmer.`, D`Tieren ganger tieren over gir hundrerne, og produktet av enerne kommer bak: $4\cdot 5=20$ og $3\cdot 7=21$. Bevis: $(10n+a)(10n+10-a)$ blir $100n^2+100n+a(10-a)$, altså $100\cdot n(n+1)+a(10-a)$.`),
       O(4, D`Regn ut $2027^2-2026^2$ i hodet. Hvilket mønster ser du når tallene følger etter hverandre?`, D`$(2027+2026)\cdot 1=4053$. Differansen er summen av de to tallene.`),
       O(5, D`Lag tre regnestykker som ser vonde ut, men som kan regnes i hodet med hver sin kvadratsetning. Bytt med noen, og forklar etterpå hvordan dere kom fram til dem.`, D`For eksempel $397\cdot 403=160\,000-9=159\,991$, $\;103^2=10\,609$ og $998^2=996\,004$.`)
     ] },
@@ -371,6 +371,7 @@ bok("matte-10", { navn: "Matte 10", under: "Lønner det seg?", fag: ["matte"], t
       { feil: D`$\frac{x+8}{8}=x$, for åtterne kan strykes.`, rett: D`Bare *faktorer* kan strykes, ikke ledd. Med $x=8$ er brøken $\frac{16}{8}=2$, ikke 8. Du kan dele den opp: $\frac{x+8}{8}=\frac{x}{8}+1$.` },
       D`### Legge sammen
       Brøker må ha samme nevner før de kan legges sammen. Tenk på biter: $\frac{x}{2}$ er halve og $\frac{x}{3}$ tredeler. Del begge i sjettedeler, så kan du telle dem.`,
+      { f: stang([{ navn: "x", d: [[6, "", "bla"]] }, { navn: "x/2", d: [[1, "", "gul"], [1, "", "gul"], [1, "", "gul"]] }, { navn: "x/3", d: [[1, "", "gronn"], [1, "", "gronn"]] }], { b: 420, h: 26, v: 44, alt: "En stang med lengde x, en halvpart delt i tre sjettedeler og en tredel delt i to sjettedeler" }), t: "Tre sjettedeler og to sjettedeler av x er til sammen fem sjettedeler av x." },
       { eks: D`Skriv som én brøk: a) $\frac{x}{2}+\frac{x}{3}$ b) $\frac{3}{x}-\frac{1}{2x}$ c) $\frac{x+1}{4}-\frac{x-3}{6}$`, los: [
         D`a) Fellesnevner 6: $\frac{3x}{6}+\frac{2x}{6}=\frac{5x}{6}$.`,
         D`b) Fellesnevner $2x$: $\frac{6}{2x}-\frac{1}{2x}=\frac{5}{2x}$.`,

@@ -86,7 +86,7 @@ Tidsuttrykk må læres som hele biter:`,
       { grad: 5, sp: "Skriv en regel eller en instruks på nynorsk (80–120 ord) i to utgaver: først med mye passiv, så med *du* og aktive verb. Hvilken er best, og når ville den andre passet bedre?", svar: "Den aktive utgaven er nesten alltid lettere å følge («Lukk døra» i stedet for " + nn("«Døra skal lukkast»") + "). Passiv kan passe når regelen gjelder alle, eller når det viktige er tingen og ikke personen. Kontroller at *-ast* bare står etter hjelpeverb." }
     ], antall: 1 },
     { navn: "Rett en nynorsktekst", ferd: ["s9-nynorsk-rett"], km: "KM14191 KM14194", inn: [
-      `Noah ville skrive om hva som skjedde med Hanna. Han skrev på nynorsk uten å spørre noen, og det var modig. Her er første utkast. Les det høyt før du leser videre. Hvor stopper du?`,
+      `Noah ville skrive om hva som skjedde med Hanna. Han skrev på nynorsk uten å spørre noen, og det var modig. Her er første utkast. Les det høyt før du leser videre. Hvor stopper du, og hvorfor akkurat der?`,
       { f: boks9(`<b style="display:block;margin-bottom:.4em">Utkast 1</b>` + avsn9(`Kva skjedde med Hanna? Hun reiste til Trondheim og ble elev hos ein fotograf. Sjefen hennes var ein streng mann, men han forstod at ho hadde evner. Bileta hennar vart kjent i heile byen, for ho kunne få barn til å sitje stille.
 
 I 1919 åpnet ho sitt eige atelier. Der tas det bilete av nesten alle i bydelen. Når ho viste fram det eldste biletet sitt, sa ho aldri hvem gutten var.`), { b: 600 }) },
@@ -205,7 +205,7 @@ Intervjuet er skrevet på nynorsk. Slik så Noah etter feil før han leverte:`,
 
 ### Snakk om teksten som om du mener det
 
-Får du en nynorsktekst på en prøve, blir du sjelden spurt om nynorsk. Du blir spurt om hva teksten sier, og hvordan den gjør det. Les den altså som en vanlig tekst først. Svarer du på bokmål, siterer du likevel på nynorsk, for et sitat skal være ordrett: Gudrun sier at det vanskeligste var ${nn("«å vere stille etterpå»")}.
+Får du en nynorsktekst på en prøve, blir du sjelden spurt om nynorsk. Du blir spurt om hva teksten sier, og hvordan den gjør det. Les den altså som en helt vanlig tekst først, uten å lete etter feil. Svarer du på bokmål, siterer du likevel på nynorsk, for et sitat skal være ordrett: Gudrun sier at det vanskeligste var ${nn("«å vere stille etterpå»")}.
 
 Skal du svare på nynorsk, har du en fordel: Teksten er full av ord du kan låne. ${nn("*Kvifor, vanskelegaste, høyrde, visste, av og til*")} står der allerede, riktig stavet. Bruk dem.
 
