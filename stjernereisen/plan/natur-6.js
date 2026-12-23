@@ -22,12 +22,11 @@ plan("natur", 6, {
     "Gi eksempler på forskere og på kunnskap som har forandret seg"
   ],
   ikke: [
-    ["Jordplatene, og hvordan fjellkjeder og havbunn blir til", 7],
-    ["Faremerkene på kjemikalier", 7],
-    ["Elektromagneter og motorer", 7],
-    ["Hvordan organsystemene i kroppen virker sammen", 7],
-    ["Fornybar energi og dilemmaer med ny teknologi", 7],
-    ["Atomer, periodesystemet og kjemiske formler", 8],
+    ["Mer om jordplatene, og bevisene for at de flytter seg", 7],
+    ["Hvordan motorer og generatorer er bygd", 7],
+    ["Flere organsystemer, og hvordan de virker sammen", 7],
+    ["Vanskelige valg om energi og ny teknologi", 7],
+    ["Periodesystemet, og hvordan vi skriver kjemiske reaksjoner", 8],
     ["Evolusjon og naturlig utvalg", 9]
   ],
   uten: {},

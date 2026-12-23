@@ -904,4 +904,124 @@ lag({
   }]],
   V: { Q: 5, I: 2 }
 });
+
+/* ============================== STRÅLING ============================== */
+FIG.uvindeks = () => F.tabell([["UV-indeks", "Nivå", "Råd"], ["1–2", "lav", "trenger som regel ikke beskyttelse"], ["3–5", "moderat", "pause, skygge, klær, solkrem"], ["6–7", "høy", "skygge midt på dagen"], ["8 eller mer", "svært høy", "unngå sola midt på dagen"]]);
+FIG.ozondrivhus = () => F.tabell([["", "Ozonlaget", "Drivhuseffekten"], ["Stanser", "UV-stråling fra sola", "varmestråling fra jorda"], ["Gasser", "ozon (O₃)", "vanndamp, CO₂, metan"], ["Problemet", "KFK bryter ned ozon", "utslipp gir mer CO₂"], ["Følgen", "mer UV ved bakken", "varmere klima"]]);
+const EMSP = [["radiobølger", 3e6, "3 MHz"], ["mikrobølger", 1e10, "10 GHz"], ["infrarød stråling", 3e13, "30 THz"], ["synlig lys", 5.5e14, "550 THz"], ["ultrafiolett stråling", 1e15, "1000 THz"], ["røntgenstråling", 3e18, "3 · 10¹⁸ Hz"], ["gammastråling", 3e20, "3 · 10²⁰ Hz"]];
+lag({
+  id: "nfs-stralingem", kap: "Stråling", navn: "Elektromagnetisk stråling", ikon: "🌈", om: "Sorter strålingstypene etter energi, og forstå UV, ozonlaget og drivhuseffekten.",
+  forklar: () => [
+    { t: "Ordet **stråling** høres farlig ut. Men lyset du leser dette med, er stråling. Varmen fra en ovn er stråling. Spørsmålet er ikke «er det stråling?», men «hvilken stråling, og hvor mye?»." },
+    { t: "Lys, radiobølger og røntgen er det samme fenomenet: **elektromagnetiske bølger**. De går med lysfarten, og skiller seg bare på bølgelengde og frekvens. Trykk deg gjennom spekteret. Hvor liten del av det kan vi se?", f: F.bilde("emspekter", { utforsk: true }) },
+    { t: "Strålingen kommer i små pakker som heter **fotoner**. Jo **høyere frekvens**, jo mer energi har hvert foton. Rødt lys har svake fotoner, UV har sterke. Trykk og sammenlign.", f: F.bilde("foton", { utforsk: true }) },
+    { t: "Er energien i ett foton stor nok, kan det slå et elektron løs fra et atom. Da er strålingen **ioniserende**, og den kan skade DNA. Grensen går i UV-området. Radio, mobil, mikrobølger, varme og synlig lys er **ikke** ioniserende, uansett hvor mange fotoner det er. De kan varme opp, men ikke slå løs elektroner.", f: F.tabell([["Ikke ioniserende", "Ioniserende"], ["radio, mobil, mikrobølger", "røntgen"], ["infrarødt, synlig lys", "gamma"], ["UVA og det meste av UVB (kan likevel skade huden)", "UV med kortest bølgelengde"]]) },
+    { t: "Alt som er varmt, sender ut stråling. Dra i temperaturen. **Varmere** ting stråler mye mer, og toppen flytter seg mot **kortere** bølgelengder. Sola (5800 K) stråler mest i synlig lys. Jorda (288 K) stråler bare infrarødt. Den forskjellen er nøkkelen til drivhuseffekten.", f: F.sim("straling") },
+    { t: "**Drivhuseffekten:** Sollys slipper gjennom atmosfæren og varmer bakken. Bakken sender ut infrarød stråling. Vanndamp, CO₂ og metan tar opp noe av den og sender en del tilbake. Uten den naturlige drivhuseffekten ville det vært omtrent 33 grader kaldere. Mer CO₂ gjør den sterkere.", f: F.bilde("drivhus", { utforsk: true }) },
+    { t: "**Ozonlaget** er noe helt annet. Det ligger 15–35 km oppe og stopper det meste av UV-strålingen. På 1980-tallet ble det tynnere på grunn av KFK-gasser. Montrealprotokollen (1987) forbød dem, og laget er på vei tilbake. Hold de to fra hverandre!", f: FIG.ozondrivhus() },
+    { t: "UV gir D-vitamin, men for mye gir solbrenthet og øker risikoen for hudkreft. Norge er blant landene med flest tilfeller av føflekkreft. Rådene er enkle: pauser, skygge, klær og solkrem når **UV-indeksen** er 3 eller mer. Den som bruker solarium, må være 18 år.", f: FIG.uvindeks() },
+    { t: "**Husk:** Radio → mikro → infrarødt → synlig → UV → røntgen → gamma: kortere bølger og mer energi per foton. Bare de med høyest energi er ioniserende. Ozonlaget stopper UV. Drivhusgassene holder på varmestråling. c = λf." }
+  ],
+  Q: `
+1 # Hva har alle elektromagnetiske bølger til felles i tomt rom? # Farten # Bølgelengden ~ Den går fra kilometer til mindre enn et atom.|Frekvensen|Energien per foton # Alle går 300 000 km/s i tomt rom. # Hva er det samme for radiobølger og lys?
+1 # Hvilken stråling har mest energi per foton? # Gammastråling # Radiobølger ~ De har minst.|Synlig lys|Mikrobølger # Høyest frekvens gir mest energi. # Se på enden av spekteret med korteste bølger.
+1 # Hvilken stråling gir solbrenthet? # Ultrafiolett (UV) # Infrarød ~ Den gir varme, men ikke solbrenthet.|Synlig lys|Radiobølger # Derfor kan du bli brent på en kjølig dag med sol. # Den ligger rett utenfor fiolett.
+1 # Hva brukes infrarød stråling til? # Varmekameraer # Bilder av skjelettet ~ Det er røntgen.|Å drepe kreftceller ~ Det er gjerne gamma eller røntgen.|Radiosendinger # Alt med vanlig temperatur sender ut infrarødt. # Hvilken stråling kjenner du som varme?
+1 # Hvilken gass i ozonlaget stopper UV-stråling? # Ozon (O₃) # Karbondioksid (CO₂) ~ Den er en drivhusgass.|Helium (He)|Metan (CH₄) # Ozon består av tre oksygenatomer. # Navnet på laget sier det.
+2 # Hva betyr det at stråling er **ioniserende**? # Den kan slå elektroner løs fra atomer # Den er laget i et kraftverk ~ Mye ioniserende stråling er naturlig.|Den lyser i mørket|Den gjør alt den treffer radioaktivt ~ Røntgen gjør deg ikke radioaktiv. # Atomet som mister elektronet, blir et ion. # Hva er et ion?
+2 # Hvilken stråling sender kroppen din ut akkurat nå? # Infrarød stråling # Synlig lys ~ Da ville du lyst i mørket.|Røntgenstråling|Ingen, for bare varme ting stråler ~ Alt over det absolutte nullpunktet stråler, og du er 37 °C. # Et varmekamera ser den. # Hva ser et varmekamera?
+2 # Hva er forskjellen på ozonlaget og drivhuseffekten? # Ozonlaget stopper UV fra sola, drivhusgassene fanger varme fra jorda # Ozonlaget fanger varme, drivhusgassene stopper UV ~ Det er omvendt.|Det er to navn på det samme|Ozonlaget er menneskeskapt, drivhuseffekten er naturlig # To ulike problemer med ulike gasser, stråling og løsninger. # Hvilken stråling gjelder hver av dem? # ozondrivhus
+2 # Ved hvilken UV-indeks bør du begynne å beskytte huden? # Når den er 3 eller høyere # Først når den er 8 ~ Da er den svært høy.|Når det er over 25 °C ~ UV følger ikke temperaturen. Det kan være høy UV på en kald dag i påskefjellet.|Bare om sommeren # Snø kan kaste tilbake mye UV, så indeksen kan være høy om våren også. # Se i tabellen. # uvindeks
+2 # Mikrobølgeovnen varmer maten. Blir maten radioaktiv? # Nei, bølgene får bare vannmolekylene til å bevege seg # Ja, men det går over når maten avkjøles|Ja, derfor må den stå i ett minutt|Nei, for det er ikke stråling ~ Det er elektromagnetisk stråling, men den er ikke ioniserende. # Når ovnen slås av, er strålingen borte, akkurat som når du slår av en lampe. # Hva skjer med lyset når du slukker lampa?
+3 # En sterk lommelykt sender ut langt flere fotoner enn et røntgenapparat. Hvorfor kan den likevel ikke ionisere atomer? # Hvert foton har for lite energi # Lyset går for sakte ~ All elektromagnetisk stråling går like fort.|Lyset har for høy frekvens|Fotonene er for få # Ett atom møter ett foton om gangen. Mange svake kan ikke slå seg sammen om jobben. # Er det antallet eller energien per foton som teller?
+3 # Hvorfor slipper sollys gjennom atmosfæren mens mye av varmestrålingen fra jorda blir stoppet? # Drivhusgassene tar opp infrarødt, men nesten ikke synlig lys # Sollyset er raskere enn varmestrålingen ~ De går like fort.|Ozonlaget slipper bare lys inn, ikke ut|Varmestråling har så høy energi at den setter seg fast ~ Infrarødt har mindre energi enn synlig lys. # Jorda og sola stråler ved ulike bølgelengder fordi temperaturene er ulike. # Hvilken bølgelengde har de to typene?
+3 # Hvorfor blir ikke jorda stadig varmere av den naturlige drivhuseffekten? # Jorda stråler like mye ut i rommet som den tar imot # Drivhusgassene slippes ut om natta|Sola tar pauser|Isen på polene tar opp varmen # Temperaturen stiller seg inn der regnskapet går opp. Mer drivhusgass gjør at balansen kommer ved en høyere temperatur. # Hva skjer når energi inn og energi ut er like store?
+3 # En stjerne er blå, en annen er rød. Hva kan du si om overflatetemperaturen? # Den blå er varmest # Den røde er varmest ~ Vi forbinder rødt med varmt, men for stjerner er det omvendt.|De er like varme|Fargen har ingenting med temperatur å gjøre # Høyere temperatur gir stråling med kortere bølgelengde. # Hvor flytter toppen seg når temperaturen øker?
+3 # Hvorfor får du raskere solbrenthet på fjellet i mars enn du kanskje tror? # Snøen kaster tilbake UV, og det er mindre luft over deg # Det er alltid varmere på fjellet|Vinden lager UV-stråling|Ozonlaget finnes ikke over fjell # UV treffer både ovenfra og nedenfra, og temperaturen sier ingenting om UV. # Hva gjør snø med lys?
+4 # Mars har 95 % CO₂ i atmosfæren, men en gjennomsnittstemperatur på omtrent −60 °C. Hva er en god forklaring? # Atmosfæren er så tynn at den fanger lite varme # CO₂ er ikke en drivhusgass på Mars|Mars er nærmere sola enn jorda ~ Mars er lenger unna.|CO₂ kjøler ned planeter # Lufttrykket er under 1 % av jordas. Det er mengden gass som teller, ikke bare prosenten. # Hvor mye luft er det til sammen på Mars?
+4 # Glass slipper gjennom synlig lys, men stopper nesten all UVB. Hva betyr det for deg som sitter i sola bak et vindu? # Du blir varm, men blir ikke lett solbrent # Du blir solbrent, men ikke varm|Du blir verken varm eller solbrent|Du får like mye D-vitamin som ute ~ D-vitamin lages av UVB. # Noe UVA går gjennom og kan påvirke huden over tid, men UVB gir solbrentheten. # Hvilken stråling gir solbrenthet, og hvilken gir varme?
+4 # En dings til 499 kroner «beskytter mot mobilstråling». Hva er den viktigste opplysningen for å vurdere om du trenger den? # Mobilstråling er ikke ioniserende og ligger langt under grenseverdiene # Dingsen er laget i aluminium|Mange kunder er fornøyde ~ Det sier ikke noe om virkningen.|Mobiler sender ut gammastråling ~ Det gjør de ikke. # DSA måler jevnlig. Hvis dingsen virkelig stoppet signalet, ville mobilen dessuten sendt sterkere eller mistet dekningen. # Hva slags stråling er det snakk om, og hvor mye?
+4 # KFK-gasser ble brukt i kjøleskap og spraybokser. Hvorfor virket Montrealprotokollen så godt? # Nesten alle land ble enige, og det fantes erstatninger # Ozonlaget viste seg å være ufarlig å miste|KFK forsvinner fra lufta på noen dager ~ Noen av gassene blir der i over hundre år.|Bare ett land slapp ut KFK # Verdens meteorologiorganisasjon anslo i 2022 at ozonlaget over det meste av jorda er tilbake på 1980-nivå rundt 2040. # Hva må til for at en avtale virker?
+5 # Grafen for hudkreft øker fra 1960 til i dag. Hvilken forklaring må forskerne **også** vurdere, i tillegg til mer soling? # At flere blir gamle, og at flere tilfeller oppdages # At sola er blitt mye varmere|At mobiler er blitt vanligere, så de må være årsaken ~ At to ting øker samtidig, viser ingen årsak.|At kreft smitter mellom mennesker # Derfor justerer forskerne for alder, og sammenligner grupper med ulik soling. # Hva annet har endret seg i samfunnet?
+5 # Modellen med svart legeme sier at jorda ville vært omtrent −18 °C uten drivhusgasser. Målt gjennomsnitt er omtrent +15 °C. Hva kan du slutte av det? # Drivhuseffekten hever temperaturen med omtrent 33 °C # Modellen er feil og bør forkastes ~ Avviket kommer fordi modellen med vilje utelater atmosfæren.|Mennesker har varmet opp jorda med 33 °C ~ Vi har bidratt med omtrent 1,4 °C siden 1850–1900 (WMO 2025).|Målingene er 33 °C feil # Forskjellen mellom modell og virkelighet viser virkningen av det modellen ikke har med. # Hva mangler i modellen?`,
+  P: `
+1 # Synlig lys er elektromagnetisk stråling # All stråling er farlig
+2 # Røntgenbildet gjør deg ikke radioaktiv # Etter et røntgenbilde stråler du i noen timer
+2 # Ozonlaget beskytter mot UV-stråling # Hullet i ozonlaget er årsaken til global oppvarming
+3 # Den naturlige drivhuseffekten er nødvendig for livet på jorda # Drivhuseffekten er noe menneskene har laget
+3 # UV-indeksen kan være høy selv om det er kaldt # Er det kaldt ute, kan du ikke bli solbrent
+4 # Mange fotoner med lav energi kan ikke ionisere et atom # Bare det er nok av dem, kan radiobølger ionisere atomer
+4 # Varme ting kan sende ut synlig lys når de blir varme nok # Bare lamper og sola kan sende ut lys
+5 # At noe er naturlig, sier ikke om det er trygt # Naturlig stråling er ufarlig, mens kunstig stråling er farlig`,
+  B: `
+1 # elektromagnetisk spekter # alle elektromagnetiske bølger ordnet etter bølgelengde
+1 # infrarød stråling # varmestråling med litt lengre bølger enn rødt lys
+1 # ultrafiolett stråling # stråling fra sola som kan gi solbrenthet
+2 # foton # den minste pakken med elektromagnetisk energi
+2 # drivhusgass # en gass som tar opp varmestråling
+2 # ozonlaget # området i atmosfæren som tar opp det meste av UV-strålingen
+3 # ioniserende stråling # stråling med nok energi til å slå elektroner løs fra atomer
+3 # UV-indeks # et tall som viser hvor sterk UV-strålingen fra sola er
+4 # KFK # gasser som bryter ned ozon høyt oppe i atmosfæren
+4 # strålingsbalanse # at jorda sender ut like mye energi som den tar imot`,
+  K: `
+1 # Sett strålingstypene i rekkefølge, den med **lengst** bølgelengde først. # radiobølger|mikrobølger|infrarødt|synlig lys|ultrafiolett|røntgen|gamma
+2 # Sett fargene i rekkefølge, den med **minst** energi per foton først. # rødt|oransje|gult|grønt|blått|fiolett # Rødt lys har lengst bølgelengde og minst energi.
+3 # Slik virker drivhuseffekten. Sett i rekkefølge. # Sollys går gjennom atmosfæren|Bakken tar opp lyset og blir varmere|Bakken sender ut infrarød stråling|Drivhusgassene tar opp en del av den|Noe av varmen sendes tilbake mot bakken`,
+  Y: `
+1 # Jo kortere bølgelengde, jo [høyere|lavere] frekvens og jo [mer|mindre] energi har hvert foton.
+3 # Ozonlaget stopper mye [UV-stråling|varmestråling|radiostråling] fra [sola|jorda]. Drivhusgassene tar opp [varmestråling|UV-stråling|røntgenstråling] fra [jorda|sola].`,
+  S: [{ n: [1, 5], sp: "Kan strålingen ionisere atomer?", k: ["Ioniserende", "Ikke ioniserende"], hint: "Bare strålingen med høyest energi per foton er ioniserende.", t: `
+0 # røntgen hos tannlegen
+0 # gammastråling fra kobolt-60
+0 # stråling fra radon
+0 # gammastråling fra verdensrommet
+1 # wifi
+1 # en mikrobølgeovn
+1 # en varmelampe
+1 # en radiosender
+1 # rødt laserlys # Laserlys kan skade øyet fordi det er konsentrert, men det ioniserer ikke.
+1 # en mobiltelefon` },
+    { n: [2, 5], sp: "Handler dette om ozonlaget eller drivhuseffekten?", k: ["Ozonlaget", "Drivhuseffekten"], hint: "UV fra sola, eller varme fra jorda?", t: `
+0 # KFK-gasser ble forbudt
+0 # Mer UV-stråling når bakken
+0 # Montrealprotokollen fra 1987
+0 # O₃ i 15–35 km høyde
+1 # CO₂ tar opp infrarød stråling
+1 # Metan fra kyr og våtmarker
+1 # Parisavtalen fra 2015
+1 # Gjennomsnittstemperaturen stiger
+1 # Vanndamp holder på varmen om natta` }],
+  I: [{ b: "emspekter", sp: "Hva heter strålingen med spørsmålstegnet?", d: `
+1 # radio # radiobølger # har lengst bølgelengde og brukes til å sende signaler
+1 # synlig # synlig lys # den eneste strålingen øyet ser
+1 # rontgen # røntgenstråling # går gjennom muskler, men stoppes mer av bein
+2 # infra # infrarød stråling # kjennes som varme på huden
+2 # uv # ultrafiolett stråling # gir solbrenthet og lager D-vitamin
+2 # mikro # mikrobølger # får vannmolekyler i mat til å svinge
+2 # gamma # gammastråling # har kortest bølgelengde og kommer fra atomkjerner` },
+    { b: "drivhus", n: [2, 5], sp: "Hva viser spørsmålstegnet?", d: `
+2 # inn # sollys på vei inn # mest synlig lys, som slipper gjennom atmosfæren
+2 # varme # varmestråling fra bakken # infrarød stråling fra jorda
+3 # gass # drivhusgassene # tar opp infrarød stråling
+3 # tilbake # varmestråling tilbake mot jorda # det som gjør bakken varmere enn den ellers ville vært
+3 # reflekt # reflektert sollys # lys som kastes ut igjen av skyer, is og lyse flater` },
+    { b: "ozonlag", n: [2, 4], sp: "Hva viser spørsmålstegnet?", d: `
+2 # ozon # ozonlaget # tar opp det meste av UV-strålingen
+2 # hull # der ozonlaget er tynt # her er ozon brutt ned av KFK-gasser
+3 # mye # mye UV ved bakken # det som skjer under et tynt ozonlag
+3 # lite # lite UV ved bakken # det som skjer under et tykt ozonlag` }],
+  X: [[2, 2, 5, (r, n) => {
+    const x = r.av([["rødt lys", 700], ["oransje lys", 600], ["grønt lys", 530], ["blått lys", 470], ["fiolett lys", 400], ["UVB-stråling", 300], ["UVA-stråling", 350], ["infrarødt lys fra en fjernkontroll", 940]]), l = x[1] * 1e-9, f = 3e8 / l;
+    if (n < 4) { const L = r.av([["en radiosender", r.av([3, 30, 60, 100, 300]), "MHz", 1e6], ["en radar", r.av([3, 6, 10, 15]), "GHz", 1e9], ["trådløst nett", r.av([2.4, 5, 6]), "GHz", 1e9]]), lm = 3e8 / (L[1] * L[3]), cm = lm < 1; return G(`Bølgene fra ${L[0]} har frekvensen ${tall(L[1])} ${L[2]}. Hvor stor er bølgelengden? Bruk c = 3,00 · 10⁸ m/s.${cm ? " Svar i centimeter." : ""}`, cm ? lm * 100 : lm, cm ? "cm" : "m", [["\\lambda=\\frac{c}{f}", "bølgelikningen med lysfarten"], `\\lambda=\\frac{3,00\\cdot 10^{8}\\,\\text{m/s}}{${tpot(L[1] * L[3])}\\,\\text{Hz}}\\approx ${cm ? mf(lm, "m") + "=" + mf(lm * 100, "cm") : mf(lm, "m")}`], { t: "Gjør om frekvensen til hertz.", feil: cm ? [[lm, "Svaret er i meter. Gjør om til centimeter."]] : [], hint: `1 ${L[2]} er ${tall(L[3])} Hz.` }); }
+    const e = Math.floor(Math.log10(f)), m = f / 10 ** e; return G(`${stor1(x[0])} har bølgelengden ${x[1]} nm. Frekvensen er k · 10${e === 14 ? "¹⁴" : "¹⁵"} Hz. Hva er **k**? Bruk c = 3,00 · 10⁸ m/s og 1 nm = 10⁻⁹ m.`, m, undefined, [["f=\\frac{c}{\\lambda}", "bølgelikningen løst for f"], `f=\\frac{3,00\\cdot 10^{8}\\,\\text{m/s}}{${tall(x[1])}\\cdot 10^{-9}\\,\\text{m}}\\approx ${tpot(f)}\\,\\text{Hz}`], { t: "Gjør om nanometer til meter.", hint: "Regn ut f, og skriv svaret på standardform." });
+  }], [1.5, 1, 4, (r, n) => {
+    const [a, b] = r.trekk(EMSP, 2), hoy = a[1] > b[1] ? a : b, lav = hoy === a ? b : a, q = r.hel(0, 2);
+    return { type: "valg", sp: `Sammenlign **${a[0]}** og **${b[0]}**. ${["Hvilken har **mest energi per foton**?", "Hvilken har **lengst bølgelengde**?", "Hvilken har **høyest fart** i tomt rom?"][q]}`, svar: stor1([hoy[0], lav[0], "de går like fort"][q]), feil: q === 2 ? [stor1(a[0]), stor1(b[0])] : [stor1([lav[0], hoy[0]][q]), "De er like"], losning: q === 2 ? "All elektromagnetisk stråling går med lysfarten i tomt rom, 300 000 km/s." : `${stor1(hoy[0])} har høyest frekvens (rundt ${hoy[2]}). Det gir kortest bølgelengde og mest energi per foton.`, hint: "Plasser begge på spekteret fra radio til gamma." };
+  }], [1.5, 2, 5, (r, n) => {
+    if (n > 2 && r.sjanse(.5)) { const A = r.av([.1, .2, .4, .5, .6]); return { type: "valg", sp: `Modellen viser strålingsbalansen. ${A < .3 ? "Tenk deg at isen på jorda smelter, så albedoen (andelen som reflekteres) synker" : "Tenk deg at mer av jorda blir dekket av is, så albedoen (andelen som reflekteres) øker"}. Prøv, og velg riktig.`, fig: F.sim("stralingsbalanse"), svar: A < .3 ? "Temperaturen stiger" : "Temperaturen synker", feil: [A < .3 ? "Temperaturen synker" : "Temperaturen stiger", "Temperaturen er uendret", "Drivhusgassene forsvinner"], losning: A < .3 ? "Lavere albedo betyr at mindre sollys reflekteres. Jorda tar opp mer, og balansen kommer ved en høyere temperatur. Det smelter mer is, og virkningen forsterker seg selv." : "Høyere albedo betyr at mer sollys kastes ut igjen. Jorda tar opp mindre og blir kaldere.", hint: "Dra i albedoen, og se på temperaturen ved bakken." }; }
+    const T = r.av([3500, 4000, 4500, 5000, 6500, 7000, 7500, 8000]), l = SIM.straling.verdi({ T }).topp; return simQ("straling", `En stjerne stråler mest ved ${Math.round(l)} nm. Still inn temperaturen så modellen passer.`, { T: T === 5800 ? 3000 : 5800 }, { T }, "topp", 14, `Toppen ligger ved ${Math.round(l)} nm når overflaten er omtrent ${tall(T)} K. Varmere stjerner har toppen ved kortere bølgelengder.`, { hint: l < 500 ? "Kortere bølgelengde enn sola betyr varmere enn sola." : "Lengre bølgelengde enn sola betyr kaldere enn sola." });
+  }]],
+  V: { Q: 5, I: 2.4 }
+});
 }

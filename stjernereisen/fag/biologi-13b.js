@@ -8,6 +8,7 @@
    R  grad # spørsmål # ledd|i|riktig rekkefølge # forklaring # hint          A  grad # spørsmål # venstre = høyre|venstre = høyre … # forklaring
    Y  grad # tekst med [riktig|feil|feil] # forklaring # hint                 M  grad # spørsmål # setning|*riktig setning|… # forklaring # hint
    S  [{ g: grader, sp, k: kurver, t: «kurvnummer # ting # hvorfor», hint }]   D  [{ g, b: bilde, k: { del: "hva delen gjør" }, o: valg }]
+      I D kan i: [deler] stå for dem man aldri blir bedt om å trykke på, u: { del: [andre] } for dem som ikke kan trykkes når «del» er svaret, og v på samme måte for dem som aldri er feilsvar (når de også er riktige).
    L  [{ g, tittel, tekst, fig, q: linjer som i Q uten grad }]: tekster og forsøk med flere spørsmål      X  [[grader, vekt, (r, n) => oppgave], …] */
 const W = String.raw, rader = s => (s || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => l.split("#").map(x => x.trim())), del = s => (s || "").split("|").map(x => x.trim()).filter(Boolean);
 const stor = s => /^[a-zæøå][A-Z]/.test(s) ? s : s[0].toUpperCase() + s.slice(1), pkt = s => /[.!?»]$/.test(s) ? s : s + ".";
@@ -33,11 +34,11 @@ const bio = o => {
     s: (r, n) => { const s = r.av(med(S, n)), ant = Math.min(8, Math.max(s.k.length + 2, n + 3)), ut = r.bland(s.k.map((_, i) => r.av(s.t.filter(t => t[1] === i)))); for (const t of r.bland(s.t)) if (ut.length < ant && !ut.includes(t)) ut.push(t); return { type: "sorter", sp: s.sp, kurver: s.k, ting: r.bland(ut).map(t => [t[0], t[1]]), hint: s.hint, losning: ut.some(t => t[2]) ? ut.filter(t => t[2]).map(t => ({ t: `**${s.k[t[1]]}**: ${t[0]}. ${pkt(stor(t[2]))}`.replace(/([.!?»])\. /, "$1 ") })) : s.k.map((k, i) => `**${k}**: ${ut.filter(t => t[1] === i).map(t => t[0]).join("; ")}.`).join("\n") }; },
     // Tegningene: trykk på en del, eller si hva delen med spørsmålstegn heter eller gjør
     d: (r, n) => {
-      const x = r.av(med(D, n)), l = Object.keys(x.k), k = r.av(l), nv = delnavn(x.b, k), om = x.k[k], t = r.tall(), los = `**${stor(nv)}**: ${pkt(om)}`, f = r.trekk(l.filter(y => y !== k), 3), fig = () => F.bilde(x.b, { ...x.o, spor: k });
-      if (n < 3 && t < .45) return { type: "trykk", sp: `Finn dette på tegningen, og trykk på det: **${stor(nv)}**`, bilde: x.b, svar: k, ...(x.o ? { o: x.o } : {}), losning: [{ t: los, f: F.bilde(x.b, { ...x.o, navn: [k], lys: [k] }) }] };
-      if (f.length > 1 && (n < 3 ? t < .8 : t < .25)) return { type: "valg", sp: "Hva heter delen med spørsmålstegnet?", fig: fig(), svar: nv, feil: f.map(y => delnavn(x.b, y)), losning: los };
-      if (f.length > 1 && t < .55) return { type: "valg", sp: "Hva passer best om delen med spørsmålstegnet?", fig: fig(), svar: om, feil: f.map(y => x.k[y]), losning: los };
-      return { type: "trykk", sp: `Trykk på delen som passer til beskrivelsen:\n\n«${pkt(om)}»`, bilde: x.b, svar: k, ...(x.o ? { o: x.o } : {}), losning: [{ t: los, f: F.bilde(x.b, { ...x.o, navn: [k], lys: [k] }) }] };
+      const x = r.av(med(D, n)), l = Object.keys(x.k), k = r.av(l), nv = delnavn(x.b, k), om = x.k[k], t = r.tall(), los = `**${stor(nv)}**: ${pkt(om)}`, f = r.trekk(l.filter(y => y !== k && !((x.v || {})[k] || []).includes(y)), 3), fig = () => F.bilde(x.b, { ...x.o, spor: k }), ikke = (x.i || []).includes(k), ut = (x.u || {})[k], bl = ut ? { blant: Object.keys(BILDER[x.b].deler).filter(y => !ut.includes(y)) } : {};
+      if (!ikke && n < 3 && t < .45) return { type: "trykk", sp: `Finn dette på tegningen, og trykk på det: **${stor(nv)}**`, bilde: x.b, svar: k, ...bl, ...(x.o ? { o: x.o } : {}), losning: [{ t: los, f: F.bilde(x.b, { ...x.o, navn: [k], lys: [k] }) }] };
+      if (f.length > 1 && (ikke ? t < .5 : n < 3 ? t < .8 : t < .25)) return { type: "valg", sp: "Hva heter delen med spørsmålstegnet?", fig: fig(), svar: nv, feil: f.map(y => delnavn(x.b, y)), losning: los };
+      if (f.length > 1 && (ikke || t < .55)) return { type: "valg", sp: "Hva passer best om delen med spørsmålstegnet?", fig: fig(), svar: om, feil: f.map(y => x.k[y]), losning: los };
+      return { type: "trykk", sp: `Trykk på delen som passer til beskrivelsen:\n\n«${pkt(om)}»`, bilde: x.b, svar: k, ...bl, ...(x.o ? { o: x.o } : {}), losning: [{ t: los, f: F.bilde(x.b, { ...x.o, navn: [k], lys: [k] }) }] };
     },
     l: (r, n) => { const x = r.av(med(o.L, n)); return { passasje: { tittel: x.tittel, tekst: x.tekst, fig: x.fig && x.fig() }, deler: rader(x.q).map(q => enQ(r, ["0", ...q], o.fig)) }; }
   };
@@ -75,7 +76,7 @@ bio({
   ],
   D: [
     { g: "1234", b: "genregulering", k: { repressor: "Et protein som stenger veien for avlesing", operator: "Bryteren der det stengende proteinet kan sitte", promotor: "Stedet der RNA-polymerasen fester seg", regulator: "Genet som gir det stengende proteinet", laktose: "Får det stengende proteinet til å slippe taket", polymerase: "Leser genene og lager mRNA når veien er fri", enzym: "Bryter ned melkesukkeret" } },
-    { g: "2345", b: "epigenetikk", k: { metyl: "Merke på DNA-et som oftest slår genet av", tett: "Området der genene ikke kan leses", histon: "Proteiner som DNA-et er surret rundt", acetyl: "Merke på histonene som løsner pakkingen", apen: "Området der genet kan leses" } }
+    { g: "2345", b: "epigenetikk", u: { histon: ["tett"], apen: ["histon", "acetyl", "polymerase", "mrna"], tett: ["metyl"] }, k: { metyl: "Merke på DNA-et som oftest slår genet av", tett: "Området der genene ikke kan leses", histon: "Proteiner som DNA-et er surret rundt", acetyl: "Merke på histonene som løsner pakkingen", apen: "Området der genet kan leses" } }
   ],
   Q: `
 1 # Hvorfor er en nervecelle og en hudcelle fra samme person så ulike? # De bruker ulike gener # De har ulikt DNA ~ Nesten alle kroppscellene har det samme DNA-et.|Nervecellen har mistet genene for hud ~ Genene er der, men er slått av.|De kommer fra hver sin forelder # Genregulering bestemmer hvilke gener som er på i hver celletype. # Har de ulik oppskriftsbok, eller bruker de ulike oppskrifter?
@@ -156,8 +157,8 @@ bio({
   ],
   fig: { far: () => F.gel({ spor: [[900, 400], [700, 400], [900, 300], [700, 500]], navn: ["mor", "barn", "mann 1", "mann 2"], stige: -1 }), kon: () => F.gel({ spor: [[1000, 700, 500, 300], [500], [500]], navn: ["stige", "prøve", "kontroll"], stige: 0 }) },
   D: [
-    { g: "123", b: "gel", k: { minus: "DNA-et dyttes bort herfra", pluss: "Trekker det negative DNA-et til seg", bronn: "Her legges prøvene", stor: "De tyngste bitene, som går tregest", liten: "Bitene som kommer lengst", stige: "Målestokken med kjente lengder" } },
-    { g: "45", b: "pcr", k: { skille: "Skjer ved omtrent 95 °C, og hydrogenbindingene brytes", primer: "Skjer ved omtrent 55 °C, og bestemmer hvilket stykke som kopieres", polymerase: "Skjer ved omtrent 72 °C, og nukleotider settes på" } }
+    { g: "123", b: "gel", u: { stor: ["stige"], liten: ["stige"] }, k: { minus: "DNA-et dyttes bort herfra", pluss: "Trekker det negative DNA-et til seg", bronn: "Her legges prøvene", stor: "De tyngste bitene i prøvene, som går tregest", liten: "Bitene i prøvene som kommer lengst", stige: "Målestokken med kjente lengder" } },
+    { g: "45", b: "pcr", u: { primer: ["skille"], polymerase: ["skille"] }, k: { skille: "Skjer ved omtrent 95 °C, og hydrogenbindingene brytes", primer: "Skjer ved omtrent 55 °C, og bestemmer hvilket stykke som kopieres", polymerase: "Skjer ved omtrent 72 °C, og nukleotider settes på" } }
   ],
   Q: `
 1 # Hva brukes PCR til? # Å lage mange kopier av et DNA-stykke # Å sortere DNA etter lengde ~ Det gjør gelelektroforese.|Å lese rekkefølgen av baser ~ Det gjør sekvensering.|Å klippe DNA i biter ~ Det gjør restriksjonsenzymer. # PCR dobler antallet kopier i hver runde. # Kopimaskin.
@@ -228,7 +229,7 @@ bio({
   forklar: () => [
     { t: "Før 1982 ble insulin til folk med diabetes hentet fra bukspyttkjertelen til griser og kyr. Det gikk med tonnevis av kjertler. I dag lages det av **bakterier og gjær** som har fått genet for insulin fra mennesket. Hvordan får man et gen inn i en bakterie?", f: F.bilde("plasmid", { navn: ["plasmid", "gen", "bakterie", "insulin"] }) },
     { t: "Trykk på delene. **1.** Genet og en DNA-ring (**plasmid**) klippes med det *samme* restriksjonsenzymet. Da får de **klebrige ender** som passer sammen. **2.** **Ligase** limer genet inn. **3.** Bakterien tar opp plasmidet og kopierer det hver gang den deler seg. **4.** Bakterien leser genet og lager insulin.", f: F.bilde("plasmid", { utforsk: true }) },
-    { t: "**Hvorfor virker det?** Fordi den genetiske koden er den samme hos alle. Men bakterier kan ikke spleise bort introner. Derfor brukes en kopi laget fra ferdig mRNA med enzymet **revers transkriptase**. Kopien heter **cDNA**. Plasmidet har også en promotor som bakterien kjenner, og et markørgen som viser hvilke bakterier som tok det opp.", f: F.flyt(["mRNA for insulin", "cDNA uten introner", "Inn i plasmid", "Bakterie lager insulin"], { ring: false }) },
+    { t: "**Hvorfor virker det?** Fordi den genetiske koden er nesten den samme hos alt som lever. Men bakterier kan ikke spleise bort introner. Derfor brukes en kopi laget fra ferdig mRNA med enzymet **revers transkriptase**. Kopien heter **cDNA**. Plasmidet har også en promotor som bakterien kjenner, og et markørgen som viser hvilke bakterier som tok det opp.", f: F.flyt(["mRNA for insulin", "cDNA uten introner", "Inn i plasmid", "Bakterie lager insulin"], { ring: false }) },
     { t: "**CRISPR** kommer også fra bakterier. De bruker det som forsvar mot virus. Trykk på delene: **Guide-RNA** er laget for å passe til akkurat det stedet man vil endre, og leder enzymet **Cas9** dit. Cas9 klipper begge trådene. Oppdagelsen ga nobelprisen i kjemi i 2020.", f: F.bilde("crispr", { utforsk: true }) },
     { t: "Så er det cellen selv som reparerer:\n**Endene limes sammen**, ofte med en liten feil. Da virker ikke genet lenger. Genet er **slått av**.\n**Får cellen en mal** med ny DNA-rekkefølge, kan den bli brukt i reparasjonen. Da kan en feil **rettes** eller noe nytt settes inn.\nForskjellen fra genspleising: Man trenger ikke å sette inn fremmed DNA.", f: F.bilde("crispr", { navn: ["kutt", "av", "ny"] }) },
     { t: "**Genterapi** vil si å behandle sykdom ved å endre gener. Den første CRISPR-medisinen ble godkjent i 2023, mot sigdcellesykdom og en arvelig blodsykdom som heter betatalassemi. Blodstamceller hentes ut fra pasienten, endres i laboratoriet og gis tilbake. Bare blodcellene endres, så det **går ikke i arv**." },
@@ -238,8 +239,8 @@ bio({
   ],
   fig: { klebrig: () => F.tabell([["Enzym", "Klipper slik (øverste tråd)", "Ender"], ["1", "G|AATTC", "AATT stikker ut"], ["2", "G|GATCC", "GATC stikker ut"], ["3", "A|GATCT", "GATC stikker ut"]]) },
   D: [
-    { g: "123", b: "plasmid", k: { plasmid: "DNA-ringen som skal frakte genet", saks: "Klipper DNA ved en bestemt rekkefølge", ender: "Gjør at bitene finner hverandre, fordi basene passer", ny: "DNA-ringen etter at ligase har limt", bakterie: "Kopierer ringen hver gang den deler seg", insulin: "Produktet som renses og brukes som medisin" } },
-    { g: "2345", b: "crispr", k: { cas9: "Enzymet som klipper begge trådene", guide: "RNA som finner riktig sted fordi basene passer", pam: "Et kort kjennemerke som må være der for at det skal klippes", av: "Endene limes med en liten feil, så genet ikke virker", ny: "En mal brukes til å rette eller sette inn noe" } }
+    { g: "123", b: "plasmid", u: { ender: ["plasmid"] }, k: { plasmid: "DNA-ringen som skal frakte genet", saks: "Klipper DNA ved en bestemt rekkefølge", ender: "Gjør at bitene finner hverandre, fordi basene passer", ny: "DNA-ringen etter at ligase har limt", bakterie: "Kopierer ringen hver gang den deler seg", insulin: "Produktet som renses og brukes som medisin" } },
+    { g: "2345", b: "crispr", u: { cas9: ["kutt"] }, k: { cas9: "Det store proteinet som klipper begge trådene", guide: "RNA som finner riktig sted fordi basene passer", pam: "Et kort kjennemerke som må være der for at det skal klippes", av: "Endene limes med en liten feil, så genet ikke virker", ny: "En mal brukes til å rette eller sette inn noe" } }
   ],
   Q: `
 1 # Hva er et **plasmid**? # En liten DNA-ring i en bakterie # Et enzym som klipper DNA|En celle uten kjerne|Et protein som leder Cas9 # Bakterier har ofte plasmider i tillegg til kromosomet. De er greie å flytte gener med. # Hvilken form har det?
@@ -335,7 +336,7 @@ const SAKER = [
 bio({
   id: "etikk", navn: "Genteknologi, marked og etikk", ikon: "⚖️", om: "Finn argumentene på begge sider, og skill fakta fra verdier.", tema: "om genteknologi, lov og etikk",
   forklar: () => [
-    { t: "En bedrift har laget en potet som tåler råte. Bonden kan sprøyte mindre. Skal den selges i Norge? Biologien kan fortelle **hva som skjer** når den dyrkes. Den kan ikke alene fortelle om vi **bør** gjøre det. Her skal du lære å finne argumentene, ikke å mene det samme som noen andre." },
+    { t: "En bedrift har laget en potet som tåler sykdommen tørråte. Bonden kan sprøyte mindre. Skal den selges i Norge? Biologien kan fortelle **hva som skjer** når den dyrkes. Den kan ikke alene fortelle om vi **bør** gjøre det. Her skal du lære å finne argumentene, ikke å mene det samme som noen andre." },
     { t: "Først må du skille mellom to slags utsagn:\n**Fakta** kan undersøkes: «Poteten trenger færre sprøytinger.»\n**Verdier** sier hva som er godt eller riktig: «Naturen bør få være i fred.»\nEt argument trenger ofte begge. Er folk uenige, er det nyttig å spørre: Er vi uenige om *fakta* eller om *verdier*?", f: F.tabell([["Utsagn", "Type"], ["Avlingen økte med 8 %", "faktum"], ["Det er galt å ta patent på liv", "verdi"], ["Genet spredte seg 40 m", "faktum"], ["Vi skylder barna våre en rik natur", "verdi"]]) },
     { t: "Så kan du bruke etiske «briller»:\n**Konsekvenser:** Hva blir resultatet, og for hvem?\n**Plikter og rettigheter:** Er det noe vi aldri bør gjøre, eller noe alle har krav på?\n**Rettferdighet:** Hvem får nytten, og hvem bærer risikoen?\n**Naturens egenverdi:** Har planter, dyr og arter verdi i seg selv?" },
     { t: "**Føre var-prinsippet** sier at mangel på sikker kunnskap ikke er grunn til å la være å beskytte seg mot alvorlig og varig skade. Noen mener det gir trygg utvikling. Andre mener det kan stoppe nyttige ting, og at det også har en risiko å *la være*." },
@@ -440,7 +441,7 @@ bio({
     { t: "**Husk:** Skriv kjønnscellene først. Dominant betyr *ikke* vanligst eller best. **Vanlig feil:** 3 : 1 betyr ikke at hvert fjerde barn *må* ha egenskapen. Hvert barn har 25 % sjanse, uansett hva søsknene fikk." }
   ],
   fig: { mus: () => F.krysning("Gg", "Gg", { vis: { GG: "#dddddd", Gg: "#f2c230", gg: "#8a8a99" } }) },
-  D: [{ g: "12", b: "kryss", k: { p: "Generasjonen vi starter med", gam: "Celler med bare ett allel av hvert gen", f1: "Første generasjon avkom, der alle er like", f2: "Andre generasjon, der den skjulte egenskapen dukker opp igjen", vik: "Egenskapen som bare synes når begge allelene er like" } }],
+  D: [{ g: "12", b: "kryss", u: { f2: ["dom", "vik"], vik: ["p"] }, k: { p: "Generasjonen vi starter med", gam: "Celler med bare ett allel av hvert gen", f1: "Første generasjon avkom, der alle er like", f2: "Andre generasjon, der den skjulte egenskapen dukker opp igjen", vik: "Egenskapen som bare synes når begge allelene er like" } }],
   Q: `
 1 # Hva betyr det at et allel er **dominant**? # Ett eksemplar er nok til at egenskapen synes # Det er det vanligste i bestanden ~ Dominante alleler kan være svært sjeldne.|Det er bedre enn det andre|Det må finnes i to eksemplarer ~ Det gjelder recessive alleler. # Dominans handler om hva som synes når allelene er ulike. # Hva skjer hos Aa?
 1 # Hvilken genotype er **heterozygot**? # Aa # AA ~ To like alleler heter homozygot.|aa ~ To like alleler heter homozygot.|A ~ Det er en kjønnscelle, for der er det bare ett allel. # Hetero betyr ulik. Aa har to ulike alleler. # Se etter to ulike.
@@ -517,7 +518,7 @@ bio({
     { t: "**Husk:** Fire like grupper betyr ikke koblet. To store og to små betyr koblet. Rekombinasjonsfrekvens = rekombinanter delt på alle. **Vanlig feil:** Skriv alltid X og Y i kjønnsbundne krysninger, ellers mister du oversikten over hvem som er sønner og døtre." }
   ],
   fig: { bb: () => F.krysning("XBXb", "XBY", {}), kobl: () => F.tabell([["Avkom", "Antall"], ["AaBb", "41"], ["aabb", "39"], ["Aabb", "11"], ["aaBb", "9"]]), rep: () => F.tabell([["Avkom", "Antall"], ["AaBb", "8"], ["aabb", "7"], ["Aabb", "44"], ["aaBb", "41"]]) },
-  D: [{ g: "123", b: "overkrysning", k: { mor: "Det ene kromosomet i paret, arvet fra den ene forelderen", kryss: "Her brekker kromatidene og limes på kryss", allel: "En utgave av et gen, her skrevet med en bokstav", ny: "Rekombinantene: en blanding av begge kromosomene" } }],
+  D: [{ g: "123", b: "overkrysning", i: ["mor", "allel"], k: { mor: "Det ene kromosomet i paret, arvet fra den ene forelderen", kryss: "Her brekker kromatidene og limes på kryss", allel: "En utgave av et gen, her skrevet med en bokstav", ny: "Rekombinantene: en blanding av begge kromosomene" } }],
   Q: W`
 1 # Hva betyr det at to gener er **koblet**? # De ligger på samme kromosom # De gir den samme egenskapen|De finnes bare hos menn|De er alltid dominante # Gener på samme kromosom arves ofte sammen, særlig når de ligger tett. # Hva deler de?
 1 # Hvilket kjønnskromosom får en sønn vanligvis fra faren sin? # Y # X ~ X-kromosomet får han fra moren.|Både X og Y|Ingen av dem # Far gir X til døtrene og Y til sønnene. # Hva gjør at barnet blir en gutt?
@@ -597,7 +598,7 @@ bio({
     { t: "**Et klassisk spørsmål:** Hassans bror har en autosomal recessiv tilstand. Hassan og foreldrene har den ikke. Hva er sjansen for at Hassan er bærer? Foreldrene er Aa × Aa. Vi *vet* at Hassan ikke er aa. Av de tre rutene som er igjen (AA, Aa, Aa), er to bærere: **2 av 3**, ikke 1 av 2.", f: F.krysning("Aa", "Aa", { merk: [0, 1, 2] }) },
     { t: "**Husk:** Uten → med: recessiv. Med → uten: dominant. Datter avgjør om det er autosomalt. Mennesker med arvelige tilstander er mennesker først. Derfor sier vi «en person *med* cystisk fibrose», og mange tilstander kan i dag behandles godt." }
   ],
-  D: [{ g: "12", b: "slektstavle", k: { mann: "Firkant uten farge: en gutt eller mann uten egenskapen", kvinne: "Sirkel uten farge: en jente eller kvinne uten egenskapen", foreldre: "To personer som har fått barn sammen", sosken: "Personer som henger ned fra den samme streken", har: "En person som har egenskapen vi ser på", baerer: "Har allelet, men ikke egenskapen" } }],
+  D: [{ g: "12", b: "slektstavle", i: ["mann", "kvinne", "foreldre", "sosken", "har", "baerer"], v: { mann: ["baerer", "foreldre"], kvinne: ["baerer", "foreldre"], har: ["kvinne", "sosken"], baerer: ["kvinne", "sosken"] }, k: { mann: "Firkant uten farge: en gutt eller mann uten egenskapen", kvinne: "Sirkel uten farge: en jente eller kvinne uten egenskapen", foreldre: "To personer som har fått barn sammen", sosken: "Personer som henger ned fra den samme streken", har: "En person som har egenskapen vi ser på", baerer: "Har allelet, men ikke egenskapen" } }],
   Q: `
 1 # Hva betyr en **firkant** i en stamtavle? # Mann eller gutt # Kvinne eller jente ~ Kvinner tegnes som sirkler.|En som har egenskapen ~ Det vises med farge.|En bærer ~ Det vises med en prikk. # Firkant er mann, sirkel er kvinne. # Den andre formen er en sirkel.
 1 # Hva betyr et **fylt** symbol? # Personen har egenskapen # Personen er bærer uten å ha egenskapen|Personen er en mann|Personen har barn # Fargen viser hvem som har egenskapen vi undersøker. # Hva er det tavla handler om?

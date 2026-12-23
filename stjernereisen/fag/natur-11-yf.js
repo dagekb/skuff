@@ -694,7 +694,7 @@ yf({
     { t: "**Proteiner** er kjeder av aminosyrer. Kroppen tar dem fra hverandre og bygger egne: muskler, hud, hår, enzymer og antistoffer. Det finnes tjue aminosyrer, og ni må vi få ferdige i maten. Kjøtt, fisk, egg og melk har alle ni. Det får du også ved å **kombinere** planter, for eksempel bønner og korn." },
     { t: "**Fett** gir mer enn dobbelt så mye energi per gram som karbohydrater og proteiner. Fett bygger også cellemembraner, og vi trenger det for å ta opp vitamin A, D, E og K. Umettet fett fra fisk, nøtter og planteoljer er bedre for hjertet enn mye mettet fett.", f: F.soyler([["Karbohydrat", 17], ["Protein", 17], ["Fett", 37]], { over: true, enhet: "kJ/g" }) },
     { t: "**Vitaminer og mineraler** trenger vi bare litt av, men uten dem går det galt. Tabellen viser noen du vil møte i yrket.", f: F.tabell([["Stoff", "Jobb", "Finnes i"], ["Vitamin C", "sterkt bindevev, hjelper jernopptak", "paprika, appelsin, poteter"], ["Vitamin D", "tar opp kalsium", "fet fisk, tran, sol på huden"], ["Kalsium", "skjelett og tenner", "melk, ost, brokkoli"], ["Jern", "frakter oksygen i blodet", "kjøtt, bønner, grovt brød"], ["Jod", "stoffskiftet", "hvit fisk, melk"]]) },
-    { t: "Alt skilles ut fra maten på vei gjennom kroppen. Trykk på organene og følg et brød: Munnen begynner med stivelsen, magesekken med proteinene, og i tynntarmen går næringen over i blodet.", f: F.bilde("fordoyelse", { utforsk: true }) },
+    { t: "Næringen tas ut av maten på vei gjennom kroppen. Trykk på organene og følg et brød: Munnen begynner med stivelsen, magesekken med proteinene, og i tynntarmen går næringen over i blodet.", f: F.bilde("fordoyelse", { utforsk: true }) },
     { t: "For noen er helt vanlig mat farlig. Ved **allergi** reagerer immunforsvaret, og en alvorlig reaksjon kan stoppe pusten: ring 113. Ved **cøliaki** skader gluten tarmen. Ved **laktoseintoleranse** mangler enzymet som bryter ned melkesukker. Serveringssteder skal kunne opplyse om 14 bestemte allergener." }
   ],
   Q: `
@@ -796,7 +796,7 @@ yf({
     { t: "Hovedlinjene er enkle: mye grønnsaker, frukt og bær, grove kornprodukter hver dag, fisk til middag to eller tre ganger i uka, og lite av bearbeidet kjøtt, salt og sukker. Vann er den beste tørstedrikken.", f: F.tabell([["Mat", "Råd (Helsedirektoratet)"], ["Frukt, bær, grønt", "5–8 porsjoner per dag"], ["Fisk", "300–450 g per uke"], ["Rødt kjøtt", "høyst 350 g per uke"], ["Grove kornvarer", "hver dag"]]) },
     { t: "**Hvorfor variert?** Ingen matvare har alt. Fisk gir jod og vitamin D, grønnsaker gir vitamin C og fiber, og bønner gir protein og jern. Spiser du mye forskjellig, trenger du ikke regne på det. Det er heller ikke farlig med en kake. Det er vanene over tid som betyr noe." },
     { t: "Mat påvirker også naturen: Den trenger areal, vann og energi. Tallene viser omtrent hvor mye klimagass som slippes ut for hver kilo mat, som gjennomsnitt i **hele verden** (Poore og Nemecek, 2018). Drøvtyggere som storfe og sau slipper ut **metan** når de fordøyer gress.", f: F.soyler([["Storfe", 99], ["Lam", 40], ["Ost", 24], ["Svin", 12], ["Kylling", 10], ["Erter", 1]], { over: true, enhet: "kg CO₂-ekv." }) },
-    { t: "Men ett tall forteller ikke alt. Utslippet varierer mye fra gård til gård, og norsk storfekjøtt ligger som regel lavere enn verdenssnittet. Beitedyr kan lage mat av gress fra steder der det er for bratt eller kaldt til å dyrke korn, og beiting holder landskapet åpent. På den andre siden spiser mange dyr også kraftfôr som kunne gitt mat direkte." },
+    { t: "Men ett tall forteller ikke alt. Tallet for storfe gjelder dyr som bare holdes for kjøttet. Kjøtt fra melkekuer ligger på omtrent en tredel, og norsk storfekjøtt ligger som regel under verdenssnittet. Beitedyr kan lage mat av gress fra steder der det er for bratt eller kaldt til å dyrke korn, og beiting holder landskapet åpent. På den andre siden spiser mange dyr også kraftfôr som kunne gitt mat direkte." },
     { t: "**Matsvinn** er mat vi kunne ha spist, men kaster. I 2024 ble det kartlagt omtrent 407 000 tonn i Norge, eller 73 kg per person (Matvett). Målet er å halvere svinnet innen 2030. Da er både arbeid, areal og energi brukt til ingen nytte. I et storkjøkken er svinnet i tillegg rene penger i søpla.", f: F.flyt(["Planlegg: hvor mange kommer?", "Lagre riktig: eldst først", "Server litt om gangen, fyll på", "Bruk restene trygt neste dag"], { d: 0 }) },
     { t: "«Best før» betyr at varen er best før datoen, men ofte er bra lenge etter: Se, lukt og smak. «**Siste forbruksdag**» er noe annet. Den står på varer som kan bli farlige, som kjøttdeig og fersk kylling. Etter den datoen skal maten ikke spises." },
     { t: "Folk spiser ulikt på grunn av kultur, tro, helse, smak og økonomi. På et sykehjem, i en barnehage eller en kantine skal alle kunne få noe de kan spise. Derfor må du kunne tilpasse, og fortelle hva som er i maten, uten å dømme noen for det de velger." }
@@ -882,5 +882,408 @@ Gass fra drøvtyggere # metan # oksygen|nitrogen|helium
 Lavest utslipp per kilo # erter # storfe|ost|lam
 Mat som kunne vært spist # matsvinn # restavfall|kompost|kraftfôr
 Kaster 5 av 50 kg # 10 % # 5 %|50 %|45 %`
+});
+
+/* ============================== 3. TEKNOLOGI OG BÆREKRAFT ============================== */
+yf({
+  id: "teknologi", kap: "Teknologi og bærekraft", navn: "Teknologi i yrket ditt", ikon: "🤖", om: "Alle programmene. Sensorer, styring, roboter og digitale verktøy: hvordan de virker, og hva de er gode for.",
+  tips: "Hva måler teknologien, hva bestemmer den, og hva gjør den?",
+  F: {
+    sensor: () => F.bilde("sensor", { navn: true }), robot: () => F.bilde("robot", { navn: true }),
+    sloyfe: () => F.flyt(["Sensor måler", "Styring sammenligner", "Motor eller ventil gjør noe"], { ring: true }),
+    robotklipp: () => F.tabell([["", "Traktorklipper", "Robotklipper"], ["Pris", "35 000 kr", "18 000 kr"], ["Energi per sesong", "60 L bensin", "90 kWh strøm"], ["Arbeid per sesong", "50 timer", "8 timer"]])
+  },
+  forklar: () => [
+    { t: "**Teknologi** er alt vi lager for å løse et problem, fra en hammer til en melkerobot. I alle yrker kommer det nye verktøy. Du trenger ikke kunne bygge dem, men du bør kunne forklare **hvordan de virker**, og vurdere om de er verdt det." },
+    { t: "Mye moderne teknologi begynner med en **sensor**. Den gjør om noe i omgivelsene til et elektrisk signal. Trykk på sensorene og tenk på hvor du har sett dem: i stekeovnen, i bilen, på lageret.", f: F.bilde("sensor", { utforsk: true }) },
+    { t: "Signalet går til en **styring**, en liten datamaskin som sammenligner med det som er bestilt. Så sier den fra til noe som **gjør** noe: en motor, en ventil eller et varmeelement. Når resultatet måles på nytt, og runden starter igjen, heter det en **reguleringssløyfe**.", f: F.flyt(["Sensor: 17 °C", "Styring: skal være 21 °C", "Varmen slås på", "Rommet blir varmere"], { ring: true }) },
+    { t: "En robot er det samme satt i system: sensorer, prosessor, motorer og et program. Trykk på delene. Sveiseroboter, melkeroboter og lagerroboter er bygd på samme måte.", f: F.bilde("robot", { utforsk: true }) },
+    { t: "Hvert fag har sin teknologi. Se om du kjenner noen av disse, og finn gjerne flere fra praksisplassen din.", f: F.tabell([["Fag", "Teknologi", "Gjør at"], ["Bygg", "laser og digital modell", "det blir færre feil og kapp"], ["Helse", "pasientvarsling", "hjelpen kommer fortere"], ["Kjøkken", "kjernetermometer og logg", "maten blir trygg"], ["Landbruk", "GPS i traktoren", "gjødsla havner riktig"], ["Frisør", "digital fargevekt", "mindre farge blir kastet"]]) },
+    { t: "Så skal du **vurdere**. En ny maskin kan spare strøm, rygger og materialer. Men den må også produseres, den kan bli ødelagt, og noen kan miste oppgaver de liker. Spør: Hva blir bedre? For hvem? Hva koster det, og hva skjer når den er utslitt?", f: F.tabell([["Side", "Spørsmål"], ["Miljø", "Mindre energi, materialer og avfall?"], ["Folk", "Tryggere jobb? Mister noen noe?"], ["Økonomi", "Hvor lang tid tar det å spare den inn?"]]) },
+    { t: "Et nyttig tall er **tilbakebetalingstid**: hvor lenge det tar før besparelsen har dekket prisen. Koster noe 12 000 kr og sparer 3 000 kr i året, tar det fire år. Varer det i ti år, er resten gevinst.", f: F.steg([R`T=\frac{\text{pris}}{\text{spart per år}}`, R`T=\frac{12\,000\,\text{kr}}{3\,000\,\text{kr/år}}=4\,\text{år}`]) },
+    { t: "Når du **presenterer** en teknologi, holder det med fire deler: Hva er problemet? Hvordan virker løsningen? Hva er fordeler og ulemper? Hva mener du, og hvorfor? Ta med noe folk kan se på, og si hvor du har tallene fra." }
+  ],
+  Q: `
+1 # Hva gjør en **sensor**? # Måler noe og sender et signal # Løfter tunge ting|Lagrer strøm|Holder maskinen på plass # Sensoren er maskinens «sanser». Den gjør varme, lys, trykk eller lyd om til et elektrisk signal.
+1 # Hva er «hjernen» i en robot? # Prosessoren # Batteriet ~ Det gir energien.|Gripearmen|Hjulene # Prosessoren følger programmet og bestemmer hva motorene skal gjøre. # Hvilken del tar bestemmelser? # robot
+1 # Hvilke av disse har en sensor? # Dør som åpner seg selv|Kjøleskap som holder 4 °C # Hammer|Vanlig murskje # Døra merker bevegelse, og kjøleskapet måler temperatur. Hammeren og murskjea må du styre selv.
+12 # Hvilken sensor hjelper bilen med å parkere? # Avstandssensoren # Temperatursensoren|Lyssensoren|Mikrofonen # Den sender ut lyd vi ikke hører, og måler tiden til ekkoet kommer tilbake. # Hva må bilen vite om bilen bak? # sensor
+2 # En stekeovn skal holde 180 °C. Sensoren måler 172 °C. Hva gjør styringen? # Slår på varmen # Slår av varmen|Åpner ovnsdøra|Endrer målet til 172 °C # Styringen sammenligner målt og ønsket temperatur. Er det for kaldt, slås varmen på.
+2 # Hva kalles det når maskinen måler, retter og måler på nytt hele tiden? # Reguleringssløyfe # Kortslutning ~ Det er en elektrisk feil.|Kretskort|Likestrøm # Fordi den går rundt og rundt, kan den holde noe jevnt, for eksempel temperatur eller fart. # Se på pila som går tilbake til start. # sloyfe
+2 # Hvorfor bruker noen frisører en vekt som er koblet til en app når de blander hårfarge? # Så de blander det de trenger, og kaster mindre # Så fargen blir sterkere på kortere tid | For å slippe å bruke hansker når de blander ~ Hansker trengs uansett. | For å veie håret til kunden før klippen # Vekta viser hvor mye som blir til overs, så neste blanding kan bli mindre.
+2 # En robotstøvsuger kjører rett i en glassvegg. Hvilken forklaring er mest sannsynlig? # Lyset fra sensoren gikk gjennom glasset # Glasset er for tungt til at roboten merker det | Roboten har lært at glass ikke er farlig | Batteriet er for lite til å stoppe # Noen avstandssensorer bruker lys. Glass slipper lyset gjennom, så roboten «ser» ikke veggen.
+23 # Tabellen viser to måter å klippe gresset på. Hvor mange timer sparer robotklipperen per sesong? # 42 timer # 8 timer ~ Det er tiden den bruker.|50 timer|58 timer # 50 − 8 = 42 timer. # Trekk det ene fra det andre. # robotklipp
+3 # En bonde bruker GPS og kart så traktoren gir mest gjødsel der jorda trenger det. Hva er en miljøfordel? # Mindre gjødsel renner ut i elva # Traktoren trenger ikke drivstoff | Plantene slipper å bruke sollys | Jorda trenger aldri mer gjødsel # Det plantene ikke tar opp, kan renne ut i vann og gi algevekst. Riktig mengde på riktig sted sparer også penger.
+3 # Et sykehjem får sensorer som varsler når en beboer står opp om natta. Hva er et viktig **motargument** å tenke på? # Det kan føles som overvåkning # Sensorer bruker like mye strøm som en komfyr | Beboerne kan ikke falle hvis de har sensor | Nattevakten blir arbeidsledig samme uke # Trygghet må veies mot privatliv. Derfor må beboeren og de pårørende få vite om det og bli spurt.
+3 # Hvorfor er det lurt å **kalibrere** et kjernetermometer? # For å vite at det viser riktig temperatur # For at det skal bli varmt fortere når du bruker det | For å slippe å vaske det mellom kjøtt og fisk ~ Det må vaskes og desinfiseres uansett. | For at batteriet skal vare i mange år # I isvann skal det vise 0 °C. Viser det 3 °C, kan maten være kaldere enn du tror.
+3 # Et snekkerfirma får fresemaskin som følger tegningen i datamaskinen. Hva blir den største endringen for snekkeren? # Mer planlegging og kontroll, mindre håndkutting # Kunnskap om tre er ikke nødvendig lenger ~ Den trengs for å velge materiale og oppdage feil. | Maskinen finner på møblene helt selv | Alle delene blir like dyre å lage # Fagkunnskapen er like viktig, men brukes på andre steder i arbeidet.
+34 # En butikk får digitale prislapper. Hvilke fordeler er det rimelig å regne med? # Mindre papir|Færre feil i prisene # Maten blir sunnere|Kundene trenger ikke betale # Prisene endres på alle hyllene samtidig. Men lappene har batteri og elektronikk som en dag blir avfall.
+4 # Et bakeri kan kjøpe ny ovn til 60 000 kr som sparer 12 000 kr i strøm per år. Hva mer må du vite før du sier ja? # Hvor lenge ovnen varer # Hva slags farge den har | Hvor mange ovner det finnes i landet | Hvem som bakte det første brødet # Den er spart inn etter fem år. Varer den i 15, er det en god handel. Varer den i fire, er den det ikke.
+4 # Hvorfor kan en maskin som sparer energi, likevel være dårlig for miljøet? # Den må lages, fraktes og kastes en gang # Energi som spares, blir borte for alltid ~ Energi kan ikke bli borte. | Alle nye maskiner bruker mer strøm enn gamle | Den bråker mindre, så folk bruker den aldri # Du må se på hele livsløpet. Bytter du ut noe som virker godt, kan gevinsten bli liten eller borte.
+4 # Hvilket spørsmål handler om **folk**, ikke miljø eller økonomi? # Blir ryggen til de ansatte spart? # Hvor mye strøm går det med? | Hvor fort er den nedbetalt? | Kan metallet gjenvinnes? # En god vurdering har med alle tre sidene: miljø, folk og økonomi.
+45 # En lærling skal presentere en laserskanner for klassen. Hva mangler hvis hen bare viser et bilde og sier at den er «kjempebra»? # Hvordan den virker, ulemper og kilder # Navnet på butikken der den er kjøpt | En sang eller musikk i bakgrunnen | En lang liste over alle som har brukt den # En god presentasjon forklarer og vurderer. «Kjempebra» er en mening uten begrunnelse.
+5 # En kjøkkensjef vil la et program lage bestillingslista. De første ukene bestiller det altfor mye fisk på mandager. Hva er den mest fornuftige forklaringen å undersøke? # Programmet har lært av uker som var annerledes # Programmet liker fisk bedre enn kjøtt | Fisk er alltid dyrest på mandager | Kjøkkensjefen må ha glemt å slå på lyset # Programmer finner mønstre i det de får. Var det festuke i dataene, tror de at det alltid er slik. Et menneske må sjekke.
+5 # Sensoren i et kjølerom sitter rett ved døra. Loggen viser varme topper hele dagen. Hva bør du gjøre først? # Måle inne i rommet med et annet termometer # Kaste all maten med en gang | Sette ned temperaturen til −10 °C for å være sikker ~ Da fryser maten. | Slå av alarmen, for den tar sikkert feil # Kanskje er det bare lufta ved døra som blir varm. Sjekk om maten faktisk er for varm før du velger tiltak.
+5 # To snekkere drøfter om de skal kjøpe et eksoskjelett, et stativ man har på kroppen som avlaster armene. Hvilket argument er best begrunnet? # Vi låner det i to uker og ser om det hjelper oss # Vi kjøper det, for det så tøft ut i videoen | Vi lar være, for bestefar klarte seg uten | Vi kjøper det, for alt som er nytt, er bedre # Å prøve i egen hverdag gir et bedre svar enn både reklame og vane.`,
+  P: `
+1 # En sensor gjør noe målbart om til et signal. # En sensor er det samme som et batteri.
+1 # En robot følger et program. # En robot bestemmer selv hva den har lyst til.
+2 # Styringen sammenligner det som er målt, med det som er ønsket. # Styringen måler temperaturen, og sensoren slår på varmen.
+2 # Teknologi kan være enkel, som en god kniv. # Teknologi er bare ting med strøm.
+3 # Ny teknologi kan løse ett problem og lage et annet. # Ny teknologi er alltid bedre for miljøet.
+3 # Et måleinstrument må sjekkes innimellom. # Et digitalt instrument kan aldri vise feil.
+4 # Tilbakebetalingstid er prisen delt på det du sparer per år. # Tilbakebetalingstid er hvor lenge garantien varer.
+4 # Den som bruker utstyret, ser ofte ulemper andre ikke ser. # Bare den som har laget utstyret, kan vurdere det.
+5 # Et program som har lært av dårlige data, gir dårlige råd. # Et program tar aldri feil, siden det er matematikk.`,
+  B: `
+1 # sensor # del som måler noe og gjør det om til et elektrisk signal # =|sensorer
+1 # robot # maskin som følger et program og utfører oppgaver selv # =
+2 # styring # den delen som sammenligner målingen med det som er bestilt, og bestemmer #
+2 # reguleringssløyfe # måle, sammenligne og rette, om og om igjen #
+3 # kalibrere # å sjekke et instrument mot noe kjent og rette det # =|kalibrering
+3 # automatisering # at maskiner gjør oppgaver uten at noen styrer hele tiden # =
+4 # tilbakebetalingstid # hvor lenge det tar før besparelsen dekker prisen # =
+4 # personvern # retten til å bestemme over opplysninger om deg selv # =`,
+  R: `
+23 # Hva skjer når det blir kaldt i rommet? Sett i rekkefølge. # Temperaturen synker | Sensoren måler 18 °C | Styringen sammenligner med 21 °C | Varmeovnen slås på | Rommet blir varmere # Når sensoren måler 21 °C igjen, slås varmen av.
+45 # Hvordan bør en bedrift innføre et nytt verktøy? Sett i rekkefølge. # Finn ut hva problemet er | Se på flere løsninger | Prøv den beste i liten skala | Spør dem som brukte den | Bestem om alle skal ha den # Den som kjøper først og spør etterpå, får ofte utstyr som blir stående i et skap.`,
+  A: `
+12 # Koble teknologien til yrket. # melkerobot = bonde | digital fargevekt = frisør | kjernetermometer = kokk | feilkodeleser = bilmekaniker | rotasjonslaser = tømrer #
+345 # Koble sensoren til det den brukes til. # trykksensor = veie varer | lyssensor = slå på gatelys | bevegelsessensor = åpne en dør | temperatursensor = styre en kjøledisk | avstandssensor = varsle når bilen rygger #`,
+  Y: `
+12 # En [sensor|motor|bryter] måler temperaturen. Så bestemmer [styringen|kabelen|døra] om varmen skal slås på. # Først måles det, så sammenlignes det, og til slutt skjer det noe.
+45 # Koster en maskin 20 000 kr og sparer 5 000 kr i året, er den spart inn etter [4|15|25] år. Varer den i 3 år, er den [ikke lønnsom|svært lønnsom|gratis]. # 20 000 : 5 000 = 4. Den må vare lenger enn tilbakebetalingstiden for å lønne seg.`,
+  M: `
+34 # Trykk på setningene som er en **ulempe** ved robotklipperen. # Den går på strøm, ikke bensin. | *Den kan skade pinnsvin hvis den går om natta. | Den sparer mange timers arbeid. | *Batteriet må byttes etter noen år. # Mange lar klipperen gå bare om dagen. Da beholder de fordelen og blir kvitt den verste ulempen.`,
+  S: [{ g: "123", sp: "Er dette noe som måler, bestemmer eller gjør noe?", k: ["Måler", "Bestemmer", "Gjør"], hint: "Sanser, hjerne eller muskler?", t: `
+0 # Termometeret i ovnen
+0 # Lyssensoren ute på veggen
+0 # Mikrofonen
+0 # Trykkføleren i vekta
+1 # Prosessoren
+1 # Termostaten som velger av eller på
+1 # Programmet i oppvaskmaskinen
+2 # Motoren i heisen
+2 # Varmeelementet i vannkokeren
+2 # Ventilen som åpner for vann
+2 # Lampa som tennes` },
+    { g: "345", sp: "Hvilken side av bærekraft handler spørsmålet om?", k: ["Miljø", "Folk", "Økonomi"], hint: "Natur og ressurser, mennesker, eller penger?", t: `
+0 # Hvor mye strøm bruker den?
+0 # Kan delene gjenvinnes?
+0 # Lekker den olje til jorda?
+1 # Blir støyen lavere for de ansatte?
+1 # Har beboerne sagt ja?
+1 # Trenger noen ny opplæring? # kan også koste penger, men gjelder først menneskene
+2 # Hva koster service hvert år?
+2 # Når er den spart inn?
+2 # Kan den selges brukt?` }],
+  X: [[12, .8, paaBilde("sensor")], [123, .6, paaBilde("robot")],
+    [345, 1.5, (r, n) => { const t = r.hel(2, 8), a = r.av([1500, 2000, 2500, 4000, 6000, 8000]), p = t * a, hva = r.av(["Et løftebord", "En varmepumpe til lageret", "En robotklipper", "En bedre oppvaskmaskin", "Et avsug med styring", "En ny kompressor"]); if (n > 3 && r.sjanse(.5)) { const L = t + r.hel(2, 6); return regn1(`${hva} koster ${tall(p)} kr og sparer ${tall(a)} kr per år. Utstyret varer i ${L} år. Hvor mye har du spart til sammen når prisen er trukket fra?`, a * L - p, "kr", [R`\text{spart}=${tall(a)}\,\text{kr/år}\cdot ${L}\,\text{år}=${tall(a * L)}\,\text{kr}`, R`${tall(a * L)}-${tall(p)}=${tall(a * L - p)}\,\text{kr}`], { eks: true, feil: [[a * L, "Trekk fra det utstyret kostet."]] }); } return regn1(`${hva} koster ${tall(p)} kr og sparer ${tall(a)} kr per år. Hvor lang er tilbakebetalingstiden?`, t, "år", [R`T=\frac{${tall(p)}\,\text{kr}}{${tall(a)}\,\text{kr/år}}=${t}\,\text{år}`], { eks: true, hint: "Hvor mange ganger går besparelsen opp i prisen?" }); }]],
+  rask: `
+Gjør varme om til et signal # sensor # motor|ventil|batteri
+Hjernen i roboten # prosessor # batteri|skjerm|hjul
+Sjekke et instrument mot noe kjent # kalibrere # komprimere|kombinere|kopiere
+Koster 9 000, sparer 3 000 i året # 3 år # 6 år|12 år|1 år
+Sensor i en dør som åpner seg selv # bevegelse # lyd|trykk i dekk|fuktighet
+Holder temperaturen jevn # reguleringssløyfe # kortslutning|sikring|skjøteledning`
+});
+
+yf({
+  id: "berekraft", kap: "Teknologi og bærekraft", navn: "Bærekraft på jobben", ikon: "♻️", om: "Alle programmene, og mest for håndverk, frisør og salg. Tre dimensjoner, sirkulær økonomi og grønnvasking.",
+  tips: "Se på alle tre sidene: miljø, folk og økonomi. Hva er bevist, og hva er bare fine ord?",
+  F: {
+    sirkel: () => F.bilde("sirkeloko", { navn: true }),
+    merke: () => F.kilde("«Ny kolleksjon! Bevisste valg for en grønnere klode. Laget med omtanke for naturen.»", { slag: "Skilt i en klesbutikk", tittel: "Miljøvennlig genser", tenkt: true }),
+    trapp: () => F.bilde("kildesortering", { navn: true })
+  },
+  forklar: () => [
+    { t: "**Bærekraftig** betyr at vi dekker det vi trenger i dag, uten å ødelegge for dem som kommer etter oss. I arbeidslivet handler det sjelden om å være perfekt. Det handler om å ta et litt bedre valg, mange ganger." },
+    { t: "Bærekraft har **tre dimensjoner** som henger sammen. En salong som bruker miljøvennlig farge, men har ansatte med eksem og går konkurs, er ikke bærekraftig.", f: F.tabell([["Dimensjon", "Handler om", "Eksempel fra jobb"], ["Miljø", "natur, klima, ressurser", "mindre avfall og energi"], ["Sosialt", "helse, rettigheter, trygghet", "ingen skader, ordentlig lønn"], ["Økonomi", "arbeid og inntekt over tid", "bedriften går rundt"]]) },
+    { t: "I en **lineær** økonomi tar vi råvarer, lager ting og kaster dem. I en **sirkulær** økonomi holder vi tingene i bruk så lenge som mulig. Trykk på figuren og se rundene.", f: F.bilde("sirkeloko", { utforsk: true }) },
+    { t: "Rekkefølgen er viktig. Den heter **avfallspyramiden**: Best er å unngå avfall, så ombruk, så gjenvinning. Energiutnyttelse (brenning med varme) kommer etter det, og deponi er siste utvei. En reparert drill er bedre enn en drill som smeltes om.", f: F.flyt(["1. Unngå avfall", "2. Ombruk og reparasjon", "3. Materialgjenvinning", "4. Energiutnyttelse", "5. Deponi"], { d: 0 }) },
+    { t: "**Grønnvasking** er å virke mer miljøvennlig enn man er. Typiske tegn er vage ord («grønn», «naturlig», «bevisst»), bilder av skog, eller at bedriften skryter av én liten ting og tier om resten. I Norge skal slike påstander kunne **dokumenteres**.", f: F.kilde("«Ny kolleksjon! Bevisste valg for en grønnere klode. Laget med omtanke for naturen.»", { slag: "Skilt i en klesbutikk", tittel: "Miljøvennlig genser", tenkt: true }) },
+    { t: "Offisielle merker er til mer hjelp, for der har noen utenfor bedriften kontrollert kravene. **Svanemerket** ser på hele livsløpet til et produkt, og **EU-blomsten** virker på samme måte. **Ø-merket** gjelder økologisk mat. Merkene betyr «bedre enn vanlig», ikke «uten påvirkning»." },
+    { t: "Målene kan komme i **konflikt**. Tykkere emballasje kan gi mindre matsvinn, men mer plast. Produksjon hjemme kan gi trygge jobber, men høyere pris. Da må du si hva som veier tyngst, og hvorfor. Det finnes ofte ikke ett riktig svar, men det finnes godt og dårlig begrunnede svar." }
+  ],
+  Q: `
+1 # Hva er de tre dimensjonene i bærekraft? # Miljø, sosiale forhold og økonomi # Vann, luft og jord | Fortid, nåtid og framtid | Papir, plast og metall # Alle tre må være med. Ellers har vi bare flyttet problemet.
+1 # Hva er **best** i avfallspyramiden? # Å unngå at det blir avfall # Å brenne avfallet ~ Da får vi varme, men råvarene er tapt.|Å gjenvinne materialet|Å legge det på deponi # Det som aldri blir laget, trenger verken energi eller søppelbil.
+1 # Hva betyr **ombruk**? # Å bruke noe om igjen som det er # Å smelte noe om til nye materialer ~ Det er materialgjenvinning.|Å brenne noe for å få varme|Å kaste noe i riktig dunk # En brukt dør som settes inn i et nytt hus, er ombruk. En dør som kvernes til plater, er gjenvinning.
+12 # Hvilken pil i den sirkulære økonomien passer til å bytte batteriet i drillen? # Reparere # Gjenvinne|Lage|Kaste # Når batteriet byttes, kan resten av drillen brukes i mange år til. # Blir drillen den samme etterpå? # sirkel
+2 # Hva er **grønnvasking**? # Å virke mer miljøvennlig enn man er # Å vaske klær med miljøvennlig såpe | Å sortere avfallet i grønne dunker | Å rense vann med alger og planter # Grønnvasking kan lure kunder til å tro at de tar et godt valg. I Norge skal miljøpåstander kunne dokumenteres.
+2 # Hva er det største problemet med dette skiltet? # Det sier ikke hva som er bedre # Det er skrevet på norsk | Det er for kort til å være lovlig | Det nevner prisen for tydelig # «Bevisst» og «omtanke» kan bety hva som helst. Et ærlig skilt sier for eksempel hvor mye av stoffet som er resirkulert. # Hva kan du sjekke? # merke
+2 # Hvem har kontrollert at et svanemerket produkt følger kravene? # Noen utenfor bedriften # Bedriften selv, uten at noen andre ser på det | Kundene som skriver vurderinger på nettet | Ingen, for merket kan alle trykke på varen sin # Offisielle merker har åpne krav og uavhengig kontroll. Det er forskjellen fra et selvlaget grønt blad.
+2 # Hvilke tiltak er **sirkulære**? # Leie ut verktøy|Selge brukte møbler|Bygge med brukt trevirke # Kjøpe nytt når det kommer ny farge # I de tre første holdes tingene i bruk. Det siste gir mer nytt og mer avfall.
+23 # En frisørsalong går over til å fylle sjampo fra store kanner i stedet for å kjøpe små flasker. Hva er den viktigste miljøvirkningen? # Mindre emballasje # Sjampoen vasker bedre | Kundene bruker mer vann ~ Det ville vært en ulempe, og det henger ikke sammen. | Håret vokser fortere # Emballasjen per liter blir mindre når kannen er stor. Å fylle på er også ombruk av flaskene.
+3 # Hvorfor er reparasjon som regel bedre enn materialgjenvinning? # Du sparer energien som gikk med til å lage tingen # Reparerte ting er alltid billigere å selge | Materialgjenvinning er forbudt for de fleste metaller | Verkstedet får mindre arbeid av reparasjon # Ved gjenvinning beholdes materialet, men formen og arbeidet går tapt, og det trengs energi til å lage noe nytt.
+3 # En T-skjorte koster 49 kr. Hvilken dimensjon kan være skjult i den lave prisen? # Lønn og arbeidsforhold for dem som sydde den # At bomull er blitt en gass på veien hit | At butikken har betalt kunden for å ta den | At farger alltid er gratis i andre land # Lav pris kan også komme av store opplag. Men noen må betale for arbeid, miljøkrav og frakt, og det er verdt å spørre.
+3 # Hvorfor er det sosiale en del av bærekraft? # Et samfunn varer ikke hvis folk blir syke eller utnyttet # Fordi folk flest liker å være sosiale på jobb | Fordi det er lettere å måle enn klimagasser | Fordi det gir flere følgere i sosiale medier # Trygt arbeid, rettferdig lønn og utdanning er like viktig for framtida som ren luft.
+3 # En bedrift skriver: «Alle våre poser er nå laget av papir, så vi er bærekraftige.» Hva er den beste innvendingen? # Posene er en liten del av det bedriften gjør # Papir er ikke lov å bruke i butikker | Poser har ingen virkning på noe som helst | Papir er en gass når det blir vått # Hva med varene, frakten, energien og lønnen? Å framheve én liten ting er et vanlig triks.
+34 # Tykkere plast rundt agurken gir mindre matsvinn. Hvordan vurderer du om det er lurt? # Sammenligner miljøkostnaden av plasten og av agurkene som spares # Sier nei, for plast er alltid det dårligste valget uansett hva den brukes til | Sier ja, for mat er viktigere enn alt annet i verden | Lar være å vurdere det, siden det finnes to sider # Å dyrke en agurk krever mye mer energi og vann enn litt plast. Men plasten må samles inn, ellers gjør den skade.
+4 # En møbelsnekker får to forslag: A) stol i heltre som kan pusses og limes, B) billig stol av sponplate som varer i fem år. Hva taler for A i en sirkulær økonomi? # Den kan repareres og brukes mye lenger # Den er lettere å bære opp trappa | Den blir billigst å kjøpe i dag ~ Kanskje ikke. Den dyre kan bli billigst per år. | Den er moderne # Pris per år er et bedre mål: En stol til 3 000 kr som varer i 30 år, koster 100 kr per år.
+4 # En hotellsjef vil la gjestene velge å ikke få skiftet håndklær hver dag. Hvilken innvending kan komme fra renholderne? # Vi kan få færre arbeidstimer # Håndklærne blir ødelagt av å henge | Vannet kommer til å ta slutt i byen | Gjestene kommer til å slutte å dusje # Tiltaket sparer vann og energi, men kan gå ut over inntekten til noen. Da må sjefen tenke på begge deler.
+4 # Hva er en god måte å svare en kunde som spør «Er denne genseren miljøvennlig?» # Si hva du vet, og hva du ikke vet # Si ja, for kunden vil helst høre det | Si at alt i butikken er bærekraftig | Si at det ikke angår kunden # «Den er av 70 % resirkulert polyester, men jeg vet ikke hvor den er sydd» er ærlig og nyttig.
+45 # Et selskap **klimakompenserer**: Det betaler for tiltak andre steder i stedet for å kutte egne utslipp. Hva er et saklig motargument? # Egne utslipp fortsetter, og virkningen er vanskelig å kontrollere # Det er ulovlig å betale for skog i et annet land | Trær tar ikke opp karbondioksid når de er plantet av bedrifter | Det koster penger, og alt som koster penger, er dårlig # Tilhengere sier at pengene gjør nytte der det er billigst å kutte. Begge deler kan være sant, og derfor bør egne kutt komme først.
+5 # En bedrift skryter av 50 % lavere utslipp «per produkt», men lager tre ganger så mange produkter som før. Hva har skjedd med de samlede utslippene? # De har økt med 50 % # De er halvert|De er like store som før|De er blitt borte # 3 · 0,5 = 1,5. Utslippet er en og en halv gang så stort. Spør alltid om tallet gjelder per ting eller til sammen.
+5 # En kommune skal velge mellom å pusse opp en gammel skole og å rive og bygge ny med lavt energibruk. Hva må med i regnestykket? # Utslippene fra materialene i den nye, og energien i den gamle # Bare hvor mye strøm den nye bruker i uka | Bare hvilken av dem som ser finest ut | Bare hvor gammel den gamle er # Å lage betong og stål gir store utslipp med en gang. De skal spares inn gjennom mange år med lavere energibruk.
+5 # Hvilken konklusjon er best begrunnet? # Vi velger brukt inventar fordi det er billigere og sparer råvarer, men sjekker elektrisk utstyr først # Vi velger brukt inventar fordi alt som er gammelt, er bra | Vi velger nytt inventar, for brukt er ekkelt | Vi lar kundene bestemme, så slipper vi å tenke # Den har et valg, to grunner og ett forbehold.`,
+  P: `
+1 # Bærekraft handler om miljø, folk og økonomi. # Bærekraft handler bare om miljø.
+1 # Å bruke ting lenge er sirkulært. # Å kaste ting i riktig dunk er det beste man kan gjøre.
+2 # Ombruk er bedre enn gjenvinning. # Gjenvinning er bedre enn ombruk.
+2 # Miljøpåstander i reklame skal kunne dokumenteres. # Alle kan kalle en vare «miljøvennlig» uten å bevise det.
+3 # Et miljømerke betyr bedre enn vanlig, ikke uten påvirkning. # Et miljømerket produkt har ingen virkning på miljøet.
+3 # Målene i bærekraft kan komme i konflikt. # Det som er bra for miljøet, er alltid billigst også.
+4 # Utslipp per vare kan gå ned mens de samlede utslippene øker. # Går utslipp per vare ned, går de samlede alltid ned.
+4 # Å vente med å kjøpe nytt er ofte et godt tiltak. # Det er alltid best å bytte til nyeste modell.
+5 # En god vurdering sier hva som taler imot også. # En god vurdering skjuler det som taler imot.`,
+  B: `
+1 # bærekraft # å dekke dagens behov uten å ødelegge for dem som kommer etter # =
+1 # ombruk # å bruke en ting om igjen uten å gjøre den om # =
+2 # materialgjenvinning # å gjøre avfall om til nye råvarer # =|gjenvinning
+2 # grønnvasking # å virke mer miljøvennlig enn man er # =
+3 # sirkulær økonomi # å holde ting og materialer i bruk så lenge som mulig #
+3 # lineær økonomi # å ta råvarer, lage, bruke og kaste #
+4 # avfallspyramiden # lista som viser hva som er best å gjøre for å få mindre avfall #
+4 # klimakompensasjon # å betale for kutt et annet sted i stedet for hos seg selv #`,
+  R: `
+12 # Sett avfallspyramiden fra **best** til **dårligst**. # unngå avfall | ombruk | materialgjenvinning | energiutnyttelse | deponi # Jo høyere opp, desto mer av råvarene og energien tas vare på.
+345 # Hvordan sjekker du om en miljøpåstand holder? Sett i rekkefølge. # Finn ut nøyaktig hva som påstås | Se om det finnes tall eller et merke | Sjekk hvem som har kontrollert det | Vurder om det gjelder hele varen eller bare en liten del | Bestem hva du vil si til kunden # Begynn med påstanden. Er den for vag til å sjekkes, er det i seg selv et varsel.`,
+  A: `
+12 # Koble tiltaket til riktig trinn i avfallspyramiden. # kjøpe riktig mengde maling = unngå avfall | selge brukte vinduer = ombruk | smelte om aluminium = materialgjenvinning | brenne restavfall til fjernvarme = energiutnyttelse #
+345 # Koble eksemplet til tegnet på grønnvasking. # «Naturlig» uten forklaring = vagt ord | Et selvlaget grønt blad = falskt merke | Skryter av korken på en engangsflaske = framhever én liten ting | «Fri for et stoff» som er forbudt uansett = skryter av noe alle må | «Verdens grønneste» = kan ikke bevises #`,
+  Y: `
+23 # En drill som blir [reparert|smeltet om|brent], sparer mer enn en som blir [gjenvunnet|lånt bort|vasket]. # Ved reparasjon beholdes både materialet og arbeidet som er lagt i det.
+45 # Halveres utslippet per vare, og antall varer blir firedoblet, blir det samlede utslippet [dobbelt|halvparten|like] så stort. Derfor må du spørre om tallet gjelder [per vare eller totalt|norske kroner eller euro|sommer eller vinter]. # 4 · 0,5 = 2.`,
+  M: `
+34 # Trykk på påstandene som **kan sjekkes**. # Laget med kjærlighet til naturen. | *Stoffet er 80 % resirkulert ull. | Et grønnere valg. | *Skoen har Svanemerket. # Tall og offisielle merker kan kontrolleres. Følelser og vage ord kan ikke det.`,
+  S: [{ g: "123", sp: "Er dette ombruk eller materialgjenvinning?", k: ["Ombruk", "Materialgjenvinning"], hint: "Er tingen den samme etterpå, eller er den gjort om til råvare?", t: `
+0 # Brukte dører i et nytt hus
+0 # Arvede klær
+0 # Pante en ølkasse som fylles på nytt # kassa er den samme
+0 # Selge gammelt skolebord på nett
+1 # Smelte om kobberkabler
+1 # Gamle aviser blir til nytt papir
+1 # Plastflasker blir til fleecestoff
+1 # Glassflasker knuses og blir isolasjon` },
+    { g: "345", sp: "Hvilken dimensjon handler tiltaket **mest** om?", k: ["Miljø", "Sosialt", "Økonomi"], hint: "Hvem eller hva blir hjulpet først?", t: `
+0 # Bytte fra diesel til strøm i truckene
+0 # Sortere ut farlig avfall
+0 # Bruke mindre vann i vaskeriet
+1 # Avsug så ingen puster inn støv
+1 # Lærlinger får lønn og oppfølging
+1 # Sjekke at fabrikken ikke bruker barnearbeid
+2 # Sette av penger til dårlige måneder
+2 # Regne ut pris per brukt år
+2 # Få flere faste kunder` }],
+  X: [[12, .8, paaBilde("sirkeloko", ["linje", "bruke", "rep", "om", "gjen"])], [345, 1.4, r => { const [a, pa, la, b, pb, lb] = r.av([["arbeidssko", [900, 1200, 1500], [3, 4, 5], "billige sko", [400, 500, 600], [1, 2]], ["en drill", [2000, 2400, 3000], [8, 10, 12], "en billig drill", [600, 800, 900], [2, 3]], ["en kontorstol", [3600, 4000, 4800], [10, 12, 16], "en billig stol", [900, 1200], [2, 3, 4]]]), p1 = r.av(pa), l1 = r.av(la), p2 = r.av(pb), l2 = r.av(lb), x1 = p1 / l1, x2 = p2 / l2, d = r.sjanse(.5), [n1, P, L, x] = d ? [a, p1, l1, x1] : [b, p2, l2, x2]; return regn1(`${stor(n1)} koster ${tall(P)} kr og varer i ${L} år. Hva blir prisen per år?`, x, "kr/år", [R`\frac{${tall(P)}\,\text{kr}}{${L}\,\text{år}}=${sg(x)}\,\text{kr/år}`], { n: 2, t: `Del prisen på antall år. Til sammenligning koster ${d ? b : a} som varer i ${d ? l2 : l1} år til ${tall(d ? p2 : p1)} kr, omtrent ${sg(d ? x2 : x1)} kr per år.` }); }]],
+  rask: `
+Best i avfallspyramiden # unngå avfall # deponi|brenning|gjenvinning
+Selge brukte dører # ombruk # gjenvinning|deponi|forbrenning
+Smelte om metall # materialgjenvinning # ombruk|deponi|reparasjon
+Vage miljøord i reklame # grønnvasking # hvitvasking|miljømerking|ombruk
+Ta, lage, bruke, kaste # lineær økonomi # sirkulær økonomi|avfallspyramide|ombruk
+Offisielt nordisk miljømerke # Svanemerket # nøkkelhullet|CE-merket|et grønt blad`
+});
+
+yf({
+  id: "livslop", kap: "Teknologi og bærekraft", navn: "Livsløpet til et produkt", ikon: "👕", om: "Mest for håndverk, design og produktutvikling, for frisør, blomster, interiør og eksponeringsdesign, og for salg, service og reiseliv. Nyttig for alle.",
+  tips: "Følg produktet fra råvare til avfall. Hvor er den største belastningen?",
+  F: {
+    lop: () => F.bilde("livslop", { navn: true }), tskjorte: () => F.tabell([["Fase", "Andel av klimautslippet"], ["Råvarer", "15 %"], ["Produksjon", "55 %"], ["Transport", "5 %"], ["Bruk", "20 %"], ["Avfall", "5 %"]]),
+    komp: () => F.tabell([["", "Engangskopp", "Krus"], ["Å lage én", "10 g CO₂", "500 g CO₂"], ["Vask per gang", "0 g", "2 g CO₂"]])
+  },
+  forklar: () => [
+    { t: "Alt du selger, lager eller bruker, har en historie før det kom til deg, og en framtid etterpå. **Livsløpet** er alle fasene: råvarer, produksjon, transport, bruk og avfall. Trykk på fasene til en T-skjorte.", f: F.bilde("livslop", { utforsk: true }) },
+    { t: "En **livsløpsvurdering** (ofte kalt LCA) regner sammen energi, vann, utslipp og avfall fra alle fasene. Da oppdager man ofte at det mest synlige, som en plastpose, ikke er det viktigste. Tallene i tabellen er et tenkt eksempel for en T-skjorte.", f: F.tabell([["Fase", "Andel av klimautslippet"], ["Råvarer", "15 %"], ["Produksjon", "55 %"], ["Transport", "5 %"], ["Bruk", "20 %"], ["Avfall", "5 %"]]) },
+    { t: "Hvor belastningen er størst, kommer an på produktet. **Ting som bruker energi**, som en bil med bensinmotor eller en hårføner, belaster mest i bruksfasen. **Ting som bare er der**, som klær, møbler og telefoner, belaster mest når de lages. Da hjelper det mest å bruke dem lenge.", f: F.tabell([["Produkt", "Størst belastning", "Beste tiltak"], ["Hårføner", "bruk", "bruke den kortere"], ["Mobil", "produksjon", "beholde den lenger"], ["Trestol", "produksjon og frakt", "reparere den"], ["Bensinbil", "bruk", "kjøre mindre"]]) },
+    { t: "For å sammenligne rettferdig må du se på **samme nytte**, for eksempel én kopp kaffe servert 1 000 ganger. Et krus krever mer å lage enn en engangskopp, men du trenger bare ett. Med tallene her er kruset best når det er brukt mer enn cirka 60 ganger.", f: F.steg([R`\text{engangs: }10\cdot n`, R`\text{krus: }500+2\cdot n`, R`\text{like når }8n=500`, R`n=62{,}5`]) },
+    { t: "**Design** avgjør mye. Et produkt som er skrudd sammen, kan åpnes og repareres. Et som er limt, må kastes. Ett materiale er lettere å gjenvinne enn fem som sitter fast i hverandre. Den som tegner tingen, bestemmer altså over avfallet mange år senere.", f: F.tabell([["Valg i design", "Følge"], ["Skruer i stedet for lim", "kan repareres"], ["Ett materiale", "kan gjenvinnes"], ["Reservedeler", "varer lenger"], ["Tidløst utseende", "folk beholder den"]]) },
+    { t: "Blomster er et godt eksempel på at svaret kan overraske. Roser fra et varmt land må fraktes med fly. Roser fra et drivhus her trenger ikke fly, men mye lys og varme. Hva som er best, kommer an på hvor energien kommer fra og hvordan de er fraktet. Ingen kan svare uten tall." },
+    { t: "Når du vurderer et livsløp selv, gjør du slik: tegn fasene, skriv hva som går inn og hva som kommer ut i hver, marker den største, og foreslå tiltak **der**. Skriv også hva du ikke fant ut." }
+  ],
+  Q: `
+1 # Hva kommer **først** i livsløpet til en T-skjorte? # Råvarene # Butikken|Vasken|Søpla # Bomullen må dyrkes før den kan bli til stoff.
+1 # Hva er en **livsløpsvurdering**? # Å regne sammen belastningen fra råvare til avfall # Å finne ut hvor lenge et menneske lever | Å se hvor mye en vare koster i butikken | Å sjekke om en vare er hel før den selges # Kortnavnet er LCA, etter det engelske navnet.
+1 # Hvilken fase er **vask og tørking** av klær? # Bruk # Produksjon|Avfall|Transport # Alt du gjør mens du eier plagget, hører til bruksfasen. # Hvem gjør dette, og når? # lop
+12 # Hva er det beste du kan gjøre for å minske belastningen fra en mobil? # Bruke den i flere år # Lade den bare om natta|Kjøpe ny når modellen er ny|Kjøpe den i en mindre eske # Det meste av belastningen kommer når telefonen lages. Hvert ekstra år betyr at det må lages færre.
+2 # Hvilken fase bør du begynne med for å kutte mest i utslippet til T-skjorta? # Produksjon # Transport ~ Den er bare 5 %.|Avfall|Bruk # Produksjonen er over halvparten i dette eksemplet. # Finn det største tallet. # tskjorte
+2 # Hva belaster mest for en gammel bensinbil som brukes hver dag? # Drivstoffet i bruksfasen # Lakkeringen på fabrikken|Frakten til butikken|Panten når den vrakes # Bilen brenner drivstoff i mange år. For en elbil er produksjonen en større del av det hele.
+2 # Hvilke designvalg gjør en lampe lettere å reparere? # Skruer|Vanlig lyspære som kan byttes # Lim i alle skjøter|Lyskilde støpt fast i plasten # Kan den åpnes og delen byttes, varer resten lenger.
+23 # Hvorfor er det vanskelig å gjenvinne en jakke av bomull, polyester, metall og lim? # Materialene må skilles fra hverandre først # Metall kan ikke smeltes mer enn én gang ~ Metaller kan smeltes om mange ganger. | Bomull er farlig avfall når den er brukt | Lim blir til gass i vanlig romtemperatur # Blandede materialer krever mye arbeid å skille, og derfor blir de ofte brent.
+3 # Et krus krever 50 ganger så mye utslipp å lage som en pappkopp. Hvorfor kan kruset likevel være best? # Det brukes hundrevis av ganger # Det er tyngre, så det varer kortere tid | Kruset trenger ikke vann når det vaskes | Pappkoppen blir vasket etter bruk # Fordelt på mange ganger bruk blir belastningen per kopp liten. Blir kruset stående i skapet, er det dårligst.
+3 # Du sammenligner en plastbærepose og et handlenett av bomull. Hva må være likt for at det skal bli rettferdig? # Hvor mange handleturer de brukes til # Fargen på dem | Hvor mye de koster i butikken | Hvor gamle kundene er # Et bomullsnett krever mye mer å lage, og må derfor brukes svært mange ganger før det er bedre.
+3 # Hvorfor gir varm vask og tørketrommel større belastning enn kald vask og snor? # Det trengs mer strøm til varme # Vannet blir borte fra jorda når det er varmt | Snora er laget av resirkulert plast | Klærne krymper mer på snor # Å varme vann og drive ut fuktighet krever mye energi. Trommelen sliter også mer på stoffet.
+3 # En florist velger blomster etter sesong. Hva er grunnen? # De trenger mindre ekstra varme og lys # De lukter alltid mer enn andre blomster | De veier ingenting når de fraktes | De kan ikke visne # Blomster som vokser ute, slipper oppvarmet drivhus. Men langtransport med fly kan spise opp gevinsten.
+34 # Et møbelfirma går over fra lim til skruer. Hva kan være en ulempe? # Det kan ta lengre tid å montere # Møbelet kan ikke tas fra hverandre lenger | Alle skruer er farlig avfall | Skruer gjør at treet råtner # Litt høyere pris i dag kan gi lavere pris per år, fordi møbelet kan repareres.
+4 # Med hvor mange ganger bruk blir kruset i tabellen bedre enn engangskoppene? # Etter omtrent 63 ganger # Etter 10 ganger|Etter 500 ganger|Aldri # Per gang spares 10 − 2 = 8 g. 500 : 8 = 62,5, altså fra den 63. gangen. # Hvor mange gram sparer du hver gang? # komp
+4 # Hvorfor kan to ærlige livsløpsvurderinger av samme vare gi ulike svar? # De kan ha regnet med ulik strøm, frakt og levetid # Den ene må ha jukset, for tall er tall | Naturen forandrer seg fra dag til dag | Den ene er skrevet for hånd # Forutsetningene må alltid stå i rapporten. Da kan andre se hva som gjør forskjellen.
+4 # En hårføner på 2 000 W går i 10 minutter per kunde. Hva kutter mest i belastningen fra føneren? # Håndkletørke først, så den går kortere # Kjøpe en ny føner hvert år | Bytte farge på føneren | Selge esken den kom i # Det meste av belastningen er strømmen i bruk. Kortere tid gir direkte mindre energi.
+45 # En kunde vil ha «den mest miljøvennlige» sofaen. Hva er det nyttigste spørsmålet å stille først? # Hvor lenge har du tenkt å bruke den? # Hvilken farge har veggene dine? | Har du råd til den dyreste vi har? | Liker du skogen? # En sofa som brukes i tjue år, slår nesten alltid tre sofaer som brukes i sju.
+5 # Et firma bytter fra glassflasker til lette plastflasker for sjampo. Utslippet fra transport synker. Hva må de også undersøke? # Hva som skjer med flaskene etterpå # Om plast er lettere enn glass ~ Det vet de alt. | Om glass kan brukes til vinduer | Hvilken farge folk liker best # En fase kan bli bedre mens en annen blir verre. Blir plasten samlet inn og gjenvunnet?
+5 # En elev måler hvor mye strøm en vaskemaskin bruker på 30 °C og 60 °C, og får 0,4 kWh og 1,0 kWh. Hva er den beste konklusjonen? # Kald vask sparte 0,6 kWh per vask her # Alle vaskemaskiner sparer nøyaktig 0,6 kWh ~ Bare én maskin er målt. | Klærne ble renere på 60 °C ~ Det ble ikke undersøkt. | Vask har ingen virkning på miljøet # Skriv hva du målte, og for hvilken maskin. Så kan andre prøve på sin.
+5 # En lampe med dårlig lyskilde kan ikke åpnes. Produsenten sier: «Den er 100 % gjenvinnbar.» Hva er det beste svaret? # Reparasjon ville vært bedre, og blir den gjenvunnet i praksis? # Da er det ingen vits i å spare på strømmen lenger | Så bra, da kan jeg kjøpe ny hver måned uten å tenke på det | Gjenvinnbar betyr at den er laget av brukte lamper # «Gjenvinnbar» sier hva som er mulig, ikke hva som skjer. Og ombruk går foran gjenvinning.`,
+  P: `
+1 # Livsløpet går fra råvare til avfall eller gjenvinning. # Livsløpet begynner når du kjøper varen.
+1 # Transport er én av flere faser. # Transport er alltid den største belastningen.
+2 # Klær og møbler belaster mest når de lages. # Klær og møbler belaster mest når de fraktes til butikken.
+2 # En hårføner belaster mest når den brukes. # En hårføner belaster mest når den står i skapet.
+3 # Noe som er dyrt å lage, kan være best hvis det brukes mye. # Det som krever minst å lage, er alltid best.
+3 # Design avgjør om noe kan repareres. # Om noe kan repareres, er bare flaks.
+4 # To produkter må sammenlignes for samme nytte. # To produkter kan sammenlignes stykk for stykk uansett bruk.
+4 # Forutsetningene må stå i en livsløpsvurdering. # Tall fra en livsløpsvurdering gjelder overalt og for alltid.
+5 # «Gjenvinnbar» betyr at det er mulig, ikke at det skjer. # «Gjenvinnbar» betyr at varen er laget av avfall.`,
+  B: `
+1 # råvare # stoffet et produkt lages av, for eksempel bomull eller malm # =|råvarer
+1 # livsløp # alle fasene til et produkt, fra råvare til avfall # =
+2 # bruksfasen # tiden da produktet er hos den som eier det # =
+2 # emballasje # det varen er pakket inn i # =
+3 # levetid # hvor lenge et produkt varer eller blir brukt # =
+3 # reservedel # del du kan kjøpe for å bytte noe som er ødelagt # =|reservedeler
+4 # livsløpsvurdering # utregning av miljøbelastningen fra alle fasene # =|LCA
+4 # forutsetning # noe man har gått ut fra i en utregning # =|forutsetninger`,
+  R: `
+12 # Sett livsløpet til en trestol i rekkefølge. # Treet felles i skogen | Tømmeret sages til planker | Stolen snekres | Stolen fraktes til butikken | Stolen brukes i mange år | Stolen repareres eller kastes # Fra råvare til avfall. Ved reparasjon går den tilbake til «brukes».
+345 # Hvordan gjør du en enkel livsløpsvurdering? Sett i rekkefølge. # Bestem hva du vil sammenligne, og hvor lenge | Tegn fasene | Finn hva som går inn og ut i hver fase | Marker fasen med størst belastning | Foreslå tiltak i den fasen # Et tiltak i en liten fase hjelper lite, uansett hvor synlig det er.`,
+  A: `
+12 # Koble hendelsen til fasen. # bomullen vannes på åkeren = råvarer | stoffet farges = produksjon | skip krysser havet = transport | plagget vaskes = bruk | plagget brennes = avfall #
+345 # Koble produktet til det beste tiltaket. # mobil = beholde den lenger | hårføner = bruke den kortere | engangsbestikk = bytte til vanlig bestikk | sofa = velge en som kan trekkes om | kjøleskap = velge et med lavt strømforbruk #`,
+  Y: `
+23 # Et produkt som er [skrudd|limt|sveiset] sammen, er lettest å reparere. Et produkt av [ett|fem|ti] materiale er lettest å gjenvinne. # Den som designer, bestemmer over avfallet mange år fram.
+45 # Et krus gir 400 g utslipp når det lages, og 2 g per vask. En engangskopp gir 10 g. Kruset er best etter [50|4|400] ganger, for hver gang sparer du [8 g|2 g|10 g]. # 400 : 8 = 50.`,
+  M: `
+45 # Trykk på det som bør stå under **«Dette vet jeg ikke»** i rapporten. # Stolen er av bjørk. | *Vi fant ikke ut hvordan stoffet er farget. | Stolen veier 6 kg. | *Leverandøren svarte ikke på hvor den er laget. # Å skrive hva du ikke fant ut, gjør rapporten mer til å stole på.`,
+  S: [{ g: "123", sp: "Hvilken fase hører hendelsen til?", k: ["Råvarer", "Produksjon", "Bruk", "Avfall"], hint: "Er tingen laget ennå? Er den i bruk?", t: `
+0 # Malm hentes ut av fjellet
+0 # Bomull dyrkes
+0 # Trær felles
+1 # Stoffet farges
+1 # Delene sveises sammen
+1 # Leire brennes til krus
+2 # Genseren vaskes
+2 # Telefonen lades
+2 # Stolen får nytt stoff på setet # den er fortsatt i bruk
+3 # Emballasjen kastes i dunken
+3 # Restene brennes i forbrenningsanlegget` },
+    { g: "345", sp: "Hvor er belastningen vanligvis størst?", k: ["Når det lages", "Når det brukes"], hint: "Trenger tingen strøm eller drivstoff i mange timer?", t: `
+0 # Smykke i gull
+0 # Bokhylle
+0 # Mobiltelefon
+0 # Vase i glass
+1 # Varmtvannstank
+1 # Hårføner i en salong
+1 # Bensinbil som kjøres hver dag
+1 # Fryser fra 1990-tallet` }],
+  X: [[123, 1, paaBilde("livslop")], [345, 1.5, r => { const e = r.av([10, 12, 15, 20]), v = r.av([2, 3, 4, 5]), d = e - v, n = r.av([20, 25, 40, 50, 60, 80]), L = d * n, [ting, eng] = r.av([["Et krus", "engangskopp"], ["En matboks", "engangsboks"], ["En stålflaske", "engangsflaske"], ["En klut av stoff", "engangsklut"]]); return regn1(`${ting} gir ${tall(L)} g CO₂ når det lages, og ${v} g hver gang det vaskes. En ${eng} gir ${e} g hver gang. Etter hvor mange ganger bruk er de like?`.replace("når det lages", /^En/.test(ting) ? "når den lages" : "når det lages").replace("gang det vaskes", ting[1] === "n" ? "gang den vaskes" : "gang det vaskes").replace(/^Et krus(.*)når den/, "Et krus$1når det"), n, "ganger", [R`${tall(L)}+${v}\cdot n=${e}\cdot n`, R`n=\frac{${tall(L)}}{${e}-${v}}=${n}`], { eks: true, hint: "Hvor mange gram sparer du per gang? Hvor mange slike trengs for å dekke det det kostet å lage?", feil: [[L / e, "Husk at vasken også gir litt utslipp hver gang."]] }); }],
+    [234, .8, r => { const t = r.av([800, 1000, 1200, 2000]), p = r.av([15, 20, 40, 55, 60]), f = r.av(["råvarene", "produksjonen", "bruksfasen"]), k = t * p / 100; return regn1(`Et produkt gir ${tall(t)} kg CO₂ gjennom hele livsløpet. ${stor(f)} står for ${p} %. Hvor mange kilo er det?`, k, "kg", [R`${tall(t)}\,\text{kg}\cdot ${tall(p / 100)}=${tall(k)}\,\text{kg}`], { eks: true, hint: `${p} % er det samme som ${tall(p / 100)}.` }); }]],
+  rask: `
+Første fase i livsløpet # råvarer # bruk|transport|avfall
+Klær belaster mest når de # lages # fraktes|brettes|selges
+Bensinbil belaster mest når den # brukes # selges|lakkeres|vaskes
+Gjør et møbel lettere å reparere # skruer # lim|sveis|blandede materialer
+Kortnavn for livsløpsvurdering # LCA # LED|GPS|LPG
+Beste tiltak for en mobil # bruke den lenger # lade den mindre|vaske den|kjøpe ny ofte`
+});
+
+yf({
+  id: "reiseliv", kap: "Teknologi og bærekraft", navn: "Miljø i handel og reiseliv", ikon: "🧳", om: "Salg, service og reiseliv. Transport, emballasje, matsvinn, netthandel og slitasje på naturen.",
+  tips: "Hvem får nytten, hvem får ulempen, og hva kan faktisk gjøres?",
+  F: {
+    fly: () => F.soyler([["Fly", 160], ["Bensinbil alene", 170], ["Buss", 30], ["Tog", 5]], { over: true, enhet: "g/pkm" }),
+    retur: () => F.kilde("«Gratis retur! Bestill tre størrelser og send tilbake det som ikke passer.»", { slag: "Nettbutikk", tittel: "Finn din størrelse", tenkt: true }),
+    vern: () => F.bilde("naturvern", { navn: true })
+  },
+  forklar: () => [
+    { t: "Handel og reiseliv gir mange arbeidsplasser, også i små bygder. Samtidig fraktes det varer og folk, pakkes ut emballasje og kastes mat. Jobben din er ikke å stoppe det, men å kunne si **hva som belaster mest**, og hva som hjelper." },
+    { t: "**Reisen** er ofte den største delen av utslippet til en ferie. En undersøkelse fra 2024 fant at turisme sto for omtrent 9 % av verdens klimautslipp i 2019, og at fly var den største enkeltdelen. Tallene i diagrammet er avrundede eksempler, i gram CO₂ per person per kilometer.", f: F.soyler([["Fly", 160], ["Bensinbil alene", 170], ["Buss", 30], ["Tog", 5]], { over: true, enhet: "g/pkm" }) },
+    { t: "Merk at bilen er regnet med **én** person. Sitter det fire i den, deles utslippet på fire. Lengden teller også: En flytur til den andre siden av jorda gir mye fordi den er lang, ikke bare fordi det er et fly.", f: F.steg([R`\text{utslipp}=\text{tall per km}\cdot\text{lengde}`, R`160\,\text{g/km}\cdot 800\,\text{km}=128\,000\,\text{g}`, R`=128\,\text{kg}`]) },
+    { t: "**Slitasje på naturen:** Når mange går på samme sted, blir jorda tråkket hard, plantene dør og regnet vasker bort bakken. Steintrapper, klopper over myr og skilt samler folk på stien. Trykk på bildet og se hvordan vi kan være ute uten å ødelegge.", f: F.bilde("naturvern", { utforsk: true }) },
+    { t: "I **handel** er det vareflyten som betyr mest: det som produseres, fraktes, returneres og kastes. Gratis retur gjør at noen kjøper tre og sender to tilbake. Mat som går ut på dato er tapt. God vareplassering, eldst fremst, og nedsatt pris før datoen, hjelper.", f: F.flyt(["Ny vare settes bakerst", "Eldst vare står fremst", "Kort dato får lavere pris", "Resten gis bort eller blir dyrefôr"], { d: 0 }) },
+    { t: "**Vertskapet** legger merke til andre ting: Overfylte bygder om sommeren, søppel, høye boligpriser og støy. Men også butikker som overlever, og kultur som blir tatt vare på. I samiske områder er det viktig at reindrift får ro, og at samisk kultur blir fortalt av dem den tilhører." },
+    { t: "Regler kan endre hele næringer. I de vestnorske verdensarvfjordene er det fra 2026 krav om nullutslipp for mindre cruiseskip og ferger. Større skip har fått tid til 2032. Noen sier det går for sakte. Andre sier at havnene trenger inntektene. Når du **drøfter**, må begge sider få plass." }
+  ],
+  Q: `
+1 # Hva er ofte den største delen av klimautslippet fra en ferie langt unna? # Reisen dit # Maten på hotellet|Vask av håndklær|Postkortene # Lange reiser med fly gir mye utslipp. Resten av ferien betyr også noe, men som regel mindre.
+1 # Hvorfor settes nye melkekartonger **bak** de gamle i butikkhylla? # Så de eldste blir solgt først # Så kundene må lete litt lenger | Så de nye holder seg kaldere enn de gamle | Fordi de nye er tyngre # Regelen heter «først inn, først ut». Den gir mindre matsvinn.
+1 # Hvilke tiltak gir mindre slitasje på en populær fjelltur? # Steintrapp|Klopper over myra|Tydelig skilting # Flere snarveier utenfor stien # Når alle går samme vei, og veien tåler det, får naturen rundt være i fred.
+12 # Hvilken av disse gir lavest utslipp per person per kilometer? # Tog # Fly|Bensinbil med én person|Buss # I eksemplet gir toget omtrent 5 g per kilometer. # Finn den laveste søylen. # fly
+2 # Hvilket problem kan gratis retur føre til? # Varer fraktes fram og tilbake # Butikken får for få varer på lager | Klærne blir mindre av å sendes | Kundene betaler mer skatt # Hver runde gir transport og emballasje, og noen varer kan ikke selges som nye igjen. # Hva skjer med de to størrelsene som ikke passer? # retur
+2 # Hva hører **ikke** hjemme i et vernet naturområde? # Fremmede planter fra hagen # Turgåere som følger stien|Fugler som hekker|Døde trær # Fremmede arter kan fortrenge dem som hører til. Døde trær er hjem for mange insekter og sopper. # Hva på bildet fjernes? # vern
+2 # Et hotell vil kutte matsvinn på frokostbuffeten. Hva hjelper mest? # Mindre fat som fylles på oftere # Større tallerkener|Mer brød i kurvene fra klokka seks|Mørkere belysning # Mat som har stått framme, må ofte kastes. Mindre fat betyr mindre igjen når frokosten stenger.
+23 # Hva er **masseturisme**? # Så mange besøkende at stedet ikke tåler det # En reise der alle bor på samme hotell | En tur for folk som liker messer og utstillinger | Reiser som er så billige at ingen vil ha dem # Det gir slitasje, kø og press på vann, boliger og søppelhåndtering.
+3 # Fire personer kjører i samme bensinbil i stedet for å kjøre hver sin. Hva skjer med utslippet per person? # Det blir omtrent en firedel # Det blir fire ganger så stort|Det er det samme|Det blir null # Bilen slipper ut nesten like mye, men det deles på fire.
+3 # Hvorfor kan en vare fra langt unna ha lavere utslipp enn en fra nabobygda? # Produksjonen betyr ofte mer enn frakten # Avstander teller ikke når varen er fraktet over natta | Varer som krysser grenser, regnes ikke med | Nabobygda har alltid dårligere veier # Tomater dyrket ute i sola og fraktet med båt eller bil kan komme bedre ut enn tomater fra et drivhus varmet med gass.
+3 # En butikk selger brød fra i går til halv pris. Hvem tjener på det? # Kunden, butikken og miljøet # Bare miljøet | Bare kunden, for butikken taper alltid penger på det | Ingen, for gammelt brød er farlig # Halv pris er bedre enn ingen pris, og arbeidet og kornet er ikke bortkastet.
+3 # En guide vil ta gjester med for å se rein på nært hold om våren. Hva er viktigst å vite? # Simlene får kalver og må ha ro # Rein er mest kosesyk om våren | Reinen har fri om våren og er ikke på fjellet | Rein er ville dyr uten eiere ~ Tamrein har eiere. Villrein finnes bare i noen fjellområder i Sør-Norge. # Blir simlene skremt, kan kalven miste moren sin. Spør reineierne, og hold avstand.
+34 # Hva er en utfordring for bygda når all turismen kommer i juli? # Vann, vei og renovasjon må tåle toppen # Det blir for mange ledige boliger om sommeren | Butikkene får ikke nok kunder i juli | Naturen er ikke der om sommeren # Bygda må bygge for noen få travle uker. Derfor prøver mange å spre besøkene over året.
+4 # Hva er det beste argumentet **for** at cruiseskip skal få lengre frist til å bli utslippsfrie? # Teknologien for de største skipene er ikke klar # Utslipp fra skip er bra for fjorden | Skip slipper ikke ut noe når de er store | Turister liker lukten av eksos # Motargumentet er at luft og natur i fjorden belastes i flere år til. En drøfting tar med begge.
+4 # En nettbutikk vil slutte med gratis retur. Hvilken virkning er mest sannsynlig? # Færre bestiller flere størrelser på prøve # Alle slutter å handle på nettet | Klærne blir laget av bedre stoff | Postbudet får mer å gjøre # Når noe koster litt, tenker folk seg om. Gode mål og bilder av størrelsene hjelper også.
+4 # En kunde sier: «Papirpose er best, uansett.» Hva er det beste svaret? # Best er den du bruker mange ganger # Ja, papir har ingen miljøkostnad ~ Papir krever både trevirke, vann og energi. | Nei, plast er alltid best | Det spiller ingen rolle, for poser er gratis # Et nett eller en pose du alt har, slår både ny papirpose og ny plastpose.
+45 # En kommune vurderer besøksavgift på en populær topp. Hva er en rimelig innvending? # De med lite penger kan bli stengt ute # Avgifter er ulovlige i alle land i verden | Fjell slites ikke av at folk går på dem | Pengene kan brukes til å lage en bedre sti ~ Det er et argument for avgiften. # Friluftsliv har tradisjon for å være gratis. Tilhengerne vil peke på at stien må vedlikeholdes av noen.
+5 # Et hotell reklamerer: «Vi er klimanøytrale!» Hvilket spørsmål avslører mest? # Hvor mye har dere kuttet selv? # Hvor mange rom har dere? | Hvor gammelt er hotellet? | Hvilken farge har håndklærne? # «Klimanøytral» kan bety at de har betalt for kutt andre steder, mens egne utslipp er de samme.
+5 # Antall gjester øker med 20 %, og utslippet per gjest synker med 10 %. Hva skjer med det samlede utslippet? # Det øker med 8 % # Det synker med 10 %|Det øker med 10 % ~ Prosentene kan ikke bare trekkes fra hverandre.|Det er uendret # 1,20 · 0,90 = 1,08. Totalen øker selv om hver gjest slipper ut mindre.
+5 # Et lite reiselivsfirma har penger til **ett** tiltak. Gjestene kommer med fly og blir i snitt to dager. Hva kutter trolig mest per feriedag? # Få gjestene til å bli lenger # Bytte til tynnere servietter | Kjøpe nye gardiner | Skru av lyset i resepsjonen om dagen # Flyreisen er den samme om de er der i to eller seks dager. Med lengre opphold blir den delt på flere dager.`,
+  P: `
+1 # Eldste vare skal stå fremst i hylla. # Nyeste vare skal stå fremst i hylla.
+1 # Reisen er ofte den største delen av utslippet fra en lang ferie. # Håndklærne er ofte den største delen av utslippet fra en lang ferie.
+2 # Å bli på stien sparer plantene rundt. # Å gå ved siden av stien sparer stien og naturen.
+2 # Buss med mange passasjerer gir lite utslipp per person. # En stor buss gir mer utslipp per person enn å kjøre alene.
+3 # Retur av klær gir ekstra transport. # Retur av klær er helt uten miljøkostnad.
+3 # Turisme kan gi arbeid i små bygder. # Turisme gir bare ulemper for dem som bor der.
+4 # Utslippet per gjest kan synke mens det samlede øker. # Synker utslippet per gjest, synker alltid det samlede også.
+4 # Å spre besøk over året kan minske presset. # Det er best for bygda at alle kommer i samme uke.
+5 # Den som drøfter, må ta med noe som taler imot. # Den som drøfter, må unngå å nevne ulemper.`,
+  B: `
+1 # emballasje # det varene er pakket i # =
+1 # slitasje # at noe blir ødelagt litt etter litt av bruk # =
+2 # masseturisme # så mange besøkende at et sted ikke tåler det # =
+2 # først inn, først ut # å selge de eldste varene før de nyeste #
+3 # personkilometer # én person som reiser én kilometer # =
+3 # vareflyt # veien varene går fra leverandør til kunde # =
+4 # verdensarv # steder som er så spesielle at de skal vernes for hele verden # =
+4 # tålegrense # hvor mye et område kan bære før det blir skadet # =`,
+  R: `
+12 # Hva gjør du med melk som nærmer seg datoen? Sett i rekkefølge. # Sett den fremst i hylla | Sett ned prisen | Gi den til matsentral eller ansatte | Lever resten som matavfall # Først prøver du å få den solgt. Bare det som ikke kan spises, skal bli avfall.
+345 # Hvordan blir en sti ødelagt? Sett i rekkefølge. # Mange går samme vei | Plantene blir tråkket ned og dør | Jorda ligger bar | Regnet vasker bort jorda | Folk går utenfor fordi stien er gjørmete # Da blir stien enda bredere. En steintrapp bryter kjeden.`,
+  A: `
+12 # Koble problemet til tiltaket. # gjørmete sti = steintrapp og klopper | mye matsvinn = mindre fat på buffeten | mange returer = bedre størrelsesguide | full søppelkasse ved utsikten = hyppigere tømming | kø av biler = busser fra en parkeringsplass lenger nede #
+345 # Koble påstanden til den som trolig mener den. # Vi trenger flere gjester om vinteren = hotelleieren | Jeg får ikke parkert ved mitt eget hus = naboen | Kalvingsområdet må være i fred = reineieren | Prisen må ikke bli for høy = gjesten | Stien tåler ikke flere = naturoppsynet #`,
+  Y: `
+23 # Går fire i samme bil, blir utslippet per person omtrent [en firedel|det dobbelte|det samme] av når én kjører alene. Derfor er det lurt å [fylle opp bilen|kjøre fortere|bytte dekk hver uke]. # Bilen slipper ut omtrent like mye uansett.
+45 # Øker antall gjester med 50 % og utslippet per gjest er uendret, øker det samlede utslippet med [50 %|25 %|5 %]. For å unngå det må utslippet per gjest [synke|øke|være likt]. # 1,5 ganger så mange gjester gir 1,5 ganger så stort utslipp.`,
+  M: `
+34 # Trykk på argumentene som støtter **færre** besøkende. # Kafeen får flere ansatte. | *Fuglene får ikke ro til å hekke. | Bussruta blir lønnsom. | *Drikkevannet strekker ikke til i juli. # De to andre støtter at det kommer flere. En drøfting må ha med begge deler.`,
+  S: [{ g: "123", sp: "Hvor i butikken kommer belastningen fra?", k: ["Frakt", "Emballasje", "Svinn"], hint: "Er det noe som kjører, noe som pakkes, eller noe som kastes?", t: `
+0 # Varer flys inn over natta
+0 # Klær sendes i retur
+0 # Halvtom lastebil hver dag
+1 # Plastfolie rundt pallene
+1 # Tre esker utenpå hverandre
+1 # Innpakning av hver kopp for seg
+2 # Brød som blir igjen klokka ti
+2 # Blomster som visner før de selges
+2 # Yoghurt som går ut på dato` },
+    { g: "345", sp: "Hvem får først og fremst nytten av tiltaket?", k: ["Naturen", "De som bor der", "Bedriften"], hint: "Spør hvem som merker det først.", t: `
+0 # Hekkeområdet stenges i mai
+0 # Klopper over myra
+0 # Lupiner graves opp
+1 # Støyen fra bussene flyttes ut av sentrum
+1 # Innbyggerne får egen parkering
+1 # Søppelet hentes hver dag i juli
+2 # Rommene leies ut også i november
+2 # Strømregningen blir lavere med LED
+2 # Mindre mat må kjøpes inn til buffeten` }],
+  L: [{ g: "2345", tittel: "Tre stemmer om utsiktspunktet", tekst: "En bygd har fått et utsiktspunkt som er blitt kjent på nettet. På tre år har besøket økt fra 20 000 til 90 000 per år.\n\nKAFÉEIEREN: «Vi har åtte ansatte nå. Uten turistene hadde vi vært to. Men toalettene tåler ikke mer.»\n\nBONDEN: «Folk parkerer på jordet mitt og lar grindene stå åpne. Jeg vil at de skal komme, bare ikke gjennom fjøset.»\n\nNATUROPPSYNET: «Stien er ti meter bred nå. For tre år siden var den én meter.»", Q: `
+Hvor mye økte besøket på tre år? # Med 70 000 per år # Med 20 000 per år|Med 90 000 per år ~ Det er antallet etterpå. Trekk fra starten.|Med 110 000 per år # 90 000 − 20 000 = 70 000.
+Hva er kaféeieren og bonden enige om? # Turister er velkomne, men noe må ordnes # At stedet bør stenges for alle | At naturoppsynet tar feil om stien | At det er for få som kommer om sommeren # Begge ser nytte, men peker på hvert sitt praktiske problem.
+Hvilket tiltak løser flest av problemene? # Parkering, toaletter og en merket sti # Et stort skilt med «Velkommen» | Flere bilder av utsikten på nettet | Å doble prisen på kaffen # Det tar tak i det alle tre nevner: toaletter, parkering og slitasje.` }],
+  X: [[2345, 1.8, (r, n) => { const [m, g] = r.av([["fly", 160], ["buss", 30], ["bensinbil alene", 170], ["tog", 5]]), k = r.av([100, 200, 300, 400, 500, 800]), x = g * k / 1000; if (n > 3 && r.sjanse(.6)) { const p = r.av([2, 4, 5]), d = r.av([150, 300, 500, 600]), s = 170 * d / 1000; return regn1(`En bensinbil slipper ut 170 g CO₂ per kilometer. ${p} venner deler bil på en tur på ${d} km. Hvor mye blir det per person?`, s / p, "kg", [R`170\,\text{g/km}\cdot ${d}\,\text{km}=${tall(s * 1000)}\,\text{g}=${tall(s)}\,\text{kg}`, R`\frac{${tall(s)}\,\text{kg}}{${p}}=${sg(s / p)}\,\text{kg}`], { feil: [[s, "Det er for hele bilen. Del på antall personer."]] }); } return regn1(`Reise med ${m} gir omtrent ${g} g CO₂ per person per kilometer. Hvor mange kilo blir det på en tur på ${k} km?`, x, "kg", [R`${g}\,\text{g/km}\cdot ${k}\,\text{km}=${tall(g * k)}\,\text{g}`, R`${tall(g * k)}\,\text{g}=${tall(x)}\,\text{kg}`], { eks: true, feil: [[g * k, "Det er i gram. Del på 1000 for å få kilo."]], hint: "Gang utslippet per kilometer med lengden, og gjør om til kilo." }); }], [12, .8, paaBilde("naturvern", ["park", "rein", "myr", "sti", "frem", "insekt"])]],
+  rask: `
+Eldste vare skal stå # fremst # bakerst|nederst|på lageret
+Lavest utslipp per person # tog # fly|bil alene|cruiseskip
+Så mange at stedet ikke tåler det # masseturisme # vareflyt|friluftsliv|verdensarv
+Tiltak mot gjørmete sti # steintrapp # flere snarveier|mindre skilt|bredere sti
+160 g/km i 100 km # 16 kg # 1,6 kg|160 kg|1 600 kg
+Problem med gratis retur # mer transport # færre kunder|høyere lønn|mindre emballasje`
 });
 }

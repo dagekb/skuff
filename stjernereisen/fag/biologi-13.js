@@ -8,6 +8,7 @@
    R  grad # spørsmål # ledd|i|riktig rekkefølge # forklaring # hint          A  grad # spørsmål # venstre = høyre|venstre = høyre … # forklaring
    Y  grad # tekst med [riktig|feil|feil] # forklaring # hint                 M  grad # spørsmål # setning|*riktig setning|… # forklaring # hint
    S  [{ g: grader, sp, k: kurver, t: «kurvnummer # ting # hvorfor», hint }]   D  [{ g, b: bilde, k: { del: "hva delen gjør" }, o: valg }]
+      I D kan i: [deler] stå for dem man aldri blir bedt om å trykke på, u: { del: [andre] } for dem som ikke kan trykkes når «del» er svaret, og v på samme måte for dem som aldri er feilsvar (når de også er riktige).
    L  [{ g, tittel, tekst, fig, q: linjer som i Q uten grad }]: tekster og forsøk med flere spørsmål      X  [[grader, vekt, (r, n) => oppgave], …] */
 const W = String.raw, rader = s => (s || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => l.split("#").map(x => x.trim())), del = s => (s || "").split("|").map(x => x.trim()).filter(Boolean);
 const stor = s => /^[a-zæøå][A-Z]/.test(s) ? s : s[0].toUpperCase() + s.slice(1), pkt = s => /[.!?»]$/.test(s) ? s : s + ".";
@@ -33,11 +34,11 @@ const bio = o => {
     s: (r, n) => { const s = r.av(med(S, n)), ant = Math.min(8, Math.max(s.k.length + 2, n + 3)), ut = r.bland(s.k.map((_, i) => r.av(s.t.filter(t => t[1] === i)))); for (const t of r.bland(s.t)) if (ut.length < ant && !ut.includes(t)) ut.push(t); return { type: "sorter", sp: s.sp, kurver: s.k, ting: r.bland(ut).map(t => [t[0], t[1]]), hint: s.hint, losning: ut.some(t => t[2]) ? ut.filter(t => t[2]).map(t => ({ t: `**${s.k[t[1]]}**: ${t[0]}. ${pkt(stor(t[2]))}`.replace(/([.!?»])\. /, "$1 ") })) : s.k.map((k, i) => `**${k}**: ${ut.filter(t => t[1] === i).map(t => t[0]).join("; ")}.`).join("\n") }; },
     // Tegningene: trykk på en del, eller si hva delen med spørsmålstegn heter eller gjør
     d: (r, n) => {
-      const x = r.av(med(D, n)), l = Object.keys(x.k), k = r.av(l), nv = delnavn(x.b, k), om = x.k[k], t = r.tall(), los = `**${stor(nv)}**: ${pkt(om)}`, f = r.trekk(l.filter(y => y !== k), 3), fig = () => F.bilde(x.b, { ...x.o, spor: k });
-      if (n < 3 && t < .45) return { type: "trykk", sp: `Finn dette på tegningen, og trykk på det: **${stor(nv)}**`, bilde: x.b, svar: k, ...(x.o ? { o: x.o } : {}), losning: [{ t: los, f: F.bilde(x.b, { ...x.o, navn: [k], lys: [k] }) }] };
-      if (f.length > 1 && (n < 3 ? t < .8 : t < .25)) return { type: "valg", sp: "Hva heter delen med spørsmålstegnet?", fig: fig(), svar: nv, feil: f.map(y => delnavn(x.b, y)), losning: los };
-      if (f.length > 1 && t < .55) return { type: "valg", sp: "Hva passer best om delen med spørsmålstegnet?", fig: fig(), svar: om, feil: f.map(y => x.k[y]), losning: los };
-      return { type: "trykk", sp: `Trykk på delen som passer til beskrivelsen:\n\n«${pkt(om)}»`, bilde: x.b, svar: k, ...(x.o ? { o: x.o } : {}), losning: [{ t: los, f: F.bilde(x.b, { ...x.o, navn: [k], lys: [k] }) }] };
+      const x = r.av(med(D, n)), l = Object.keys(x.k), k = r.av(l), nv = delnavn(x.b, k), om = x.k[k], t = r.tall(), los = `**${stor(nv)}**: ${pkt(om)}`, f = r.trekk(l.filter(y => y !== k && !((x.v || {})[k] || []).includes(y)), 3), fig = () => F.bilde(x.b, { ...x.o, spor: k }), ikke = (x.i || []).includes(k), ut = (x.u || {})[k], bl = ut ? { blant: Object.keys(BILDER[x.b].deler).filter(y => !ut.includes(y)) } : {};
+      if (!ikke && n < 3 && t < .45) return { type: "trykk", sp: `Finn dette på tegningen, og trykk på det: **${stor(nv)}**`, bilde: x.b, svar: k, ...bl, ...(x.o ? { o: x.o } : {}), losning: [{ t: los, f: F.bilde(x.b, { ...x.o, navn: [k], lys: [k] }) }] };
+      if (f.length > 1 && (ikke ? t < .5 : n < 3 ? t < .8 : t < .25)) return { type: "valg", sp: "Hva heter delen med spørsmålstegnet?", fig: fig(), svar: nv, feil: f.map(y => delnavn(x.b, y)), losning: los };
+      if (f.length > 1 && (ikke || t < .55)) return { type: "valg", sp: "Hva passer best om delen med spørsmålstegnet?", fig: fig(), svar: om, feil: f.map(y => x.k[y]), losning: los };
+      return { type: "trykk", sp: `Trykk på delen som passer til beskrivelsen:\n\n«${pkt(om)}»`, bilde: x.b, svar: k, ...bl, ...(x.o ? { o: x.o } : {}), losning: [{ t: los, f: F.bilde(x.b, { ...x.o, navn: [k], lys: [k] }) }] };
     },
     l: (r, n) => { const x = r.av(med(o.L, n)); return { passasje: { tittel: x.tittel, tekst: x.tekst, fig: x.fig && x.fig() }, deler: rader(x.q).map(q => enQ(r, ["0", ...q], o.fig)) }; }
   };
@@ -89,7 +90,7 @@ bio({
     { t: "**Hypotesen** er et mulig svar som går an å motbevise: «Lite oksygen gir færre døgnfluelarver.» **Nullhypotesen** (H₀) sier at det ikke er noen sammenheng. Statistikk virker slik: Vi spør hvor sannsynlig dataene er *hvis nullhypotesen er riktig*. Er de svært usannsynlige, forkaster vi den." },
     { t: "I et forsøk har du tre slags variabler:\n**Uavhengig**: det du bestemmer (oksygeninnholdet)\n**Avhengig**: det du måler (antall larver)\n**Kontrollerte**: alt som må være likt (temperatur, størrelsen på prøven, tid på året)\n\nEndrer du to ting på en gang, vet du ikke hvilken av dem som ga virkningen.", f: F.tabell([["Variabel", "I forsøket"], ["Uavhengig", "Oksygen i vannet"], ["Avhengig", "Antall larver"], ["Kontrollert", "Temperatur, areal, dato"]]) },
     { t: "En **kontroll** viser hva som skjer uten det du undersøker. **Gjentak** (replikater) viser hvor mye naturen varierer av seg selv. To bekker er for lite: Den ene kan være spesiell av en grunn du ikke vet om. Med tolv bekker jevner tilfeldighetene seg ut." },
-    { t: "I naturen kan du ofte ikke styre noe, bare observere. Da finner du en **korrelasjon**, at to ting varierer sammen. Det betyr ikke at den ene *forårsaker* den andre. Kanskje utslippet gir både lite oksygen og giftig ammonium, og det er ammoniumet som tar larvene. En slik skjult årsak kalles en **bakenforliggende variabel**.", f: F.flyt(["Utslipp", "Lite oksygen", "Færre larver"]) },
+    { t: "I naturen kan du ofte ikke styre noe, bare observere. Da finner du en **korrelasjon**, at to ting varierer sammen. Det betyr ikke at den ene *forårsaker* den andre. Kanskje utslippet gir både lite oksygen og giftig ammoniakk, og det er ammoniakken som tar larvene. En slik skjult årsak kalles en **bakenforliggende variabel**.", f: F.flyt(["Utslipp", "Lite oksygen", "Færre larver"]) },
     { t: "Til slutt skal du **drøfte**: Svarer dataene på problemstillingen? Hva er usikkert? **Tilfeldige feil** (litt ulik lengde på hvert håvtak) gir spredning og blir mindre viktige med flere gjentak. **Systematiske feil** (en vekt som alltid viser 2 g for mye) flytter alle tallene samme vei, og da hjelper det ikke å gjenta." },
     { t: "**Husk:** En hypotese blir aldri «bevist». Den blir **styrket** eller **svekket**. Et forsøk som ikke ga det du trodde, er ikke mislykket. Det er et resultat." }
   ],
@@ -248,9 +249,9 @@ bio({
   ],
   fig: { kurve: () => energikurve({ merk: "tall" }), hem: () => F.bilde("enzymhemming", { spor: "konk" }), allo: () => F.bilde("enzymhemming", { spor: "allo" }), vei: () => F.flyt(["A", "B", "C", "D"], { ring: false }) },
   D: [
-    { g: "123", b: "enzym", k: { enzym: "Proteinet som får reaksjonen til å gå raskere", sete: "Gropen der stoffet som skal omdannes, passer inn", substrat: "Stoffet enzymet arbeider med", kompleks: "Øyeblikket da stoffet er bundet, og bindingene kan brytes", produkt: "Det som slippes ut når reaksjonen er ferdig" } },
+    { g: "123", b: "enzym", u: { enzym: ["kompleks"], sete: ["enzym", "kompleks"], substrat: ["kompleks"] }, k: { enzym: "Proteinet som får reaksjonen til å gå raskere", sete: "Gropen der stoffet som skal omdannes, passer inn", substrat: "Stoffet enzymet arbeider med", kompleks: "Øyeblikket da stoffet er bundet, og bindingene kan brytes", produkt: "Det som slippes ut når reaksjonen er ferdig" } },
     { g: "345", b: "enzymhemming", k: { konk: "Ligner substratet og tar plassen i det aktive setet", allo: "Fester seg et annet sted og endrer formen på enzymet", vanlig: "Passer i setet og blir omdannet når ingenting er i veien", endret: "Setet har mistet formen, så substratet slipper ikke til" } },
-    { g: "234", b: "atp", k: { atp: "Molekylet med tre fosfatgrupper, klart til å drive arbeid i cellen", adp: "Det som er igjen når den ytterste fosfatgruppen er spaltet av", inn: "Nedbryting av mat, som lader molekylet på nytt", ut: "Sammentrekning av muskler og annet som koster energi" } }
+    { g: "234", b: "atp", u: { atp: ["base", "ribose", "fosfat"], adp: ["base", "ribose", "fosfat"] }, k: { atp: "Molekylet med tre fosfatgrupper, klart til å drive arbeid i cellen", adp: "Det som er igjen når den ytterste fosfatgruppen er spaltet av", inn: "Nedbryting av mat, som lader molekylet på nytt", ut: "Sammentrekning av muskler og annet som koster energi" } }
   ],
   Q: `
 1 # Hva slags stoffer er nesten alle enzymer? # Proteiner # Karbohydrater|Fettstoffer|Mineraler # Enzymer er proteiner med en bestemt form. (Noen få RNA-molekyler kan også virke som enzymer.) # De er bygd av aminosyrer.
@@ -414,19 +415,19 @@ const andeTabell = () => F.tabell([["Trinn", "CO₂", "ATP", "NADH", "FADH₂"],
 bio({
   id: "celleaanding", navn: "Celleåndingen", ikon: "🔋", om: "Følg et glukosemolekyl helt til CO₂, vann og ATP.", tema: "om celleåndingen",
   forklar: () => [
-    { t: "Kroppen din bruker opp og lager på nytt omtrent sin egen vekt i ATP **hver dag**. Likevel har du bare rundt 50–100 gram av det til enhver tid. Batteriene må altså lades hele tiden, og det skjer i **celleåndingen**:\n**C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O**", f: F.bilde("atp", { navn: ["atp", "adp"] }) },
+    { t: "Kroppen din bruker opp og lager på nytt omtrent sin egen vekt i ATP **hver dag**. Likevel har du bare rundt 50–100 gram av det til enhver tid. Batteriene må altså lades hele tiden, og det skjer i **celleåndingen**:\n**C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O**", f: F.bilde("atp", { navn: ["atp", "adp"] }) },
     { t: "**Hvorfor ikke bare brenne sukkeret?** Et bål slipper all energien løs på en gang som varme. Cellen tar den ut i små trinn. Elektronene fra glukosen er energirike, og de fraktes av **NAD⁺** og **FAD**, som blir til **NADH** og **FADH₂**. Tenk på dem som drosjer med elektroner.", f: F.bilde("celleaanding", { navn: true }) },
     { t: "**1. Glykolysen** skjer i cytosolen (væsken utenfor mitokondriet) og trenger ikke oksygen. Glukose med 6 karbonatomer deles i to **pyruvat** med 3 karbonatomer. Det koster 2 ATP og gir 4, altså **2 ATP netto** og 2 NADH.", f: F.flyt(["Glukose (6 C)", "2 pyruvat (3 C)", "2 acetyl-CoA (2 C)", "Krebssyklusen"], { ring: false }) },
     { t: "**2. Inn i mitokondriet.** Trykk på delene, og finn **matriks** og **den indre membranen**. I matriks mister hvert pyruvat ett karbonatom som CO₂. Resten, to karbonatomer, blir festet til koenzym A og heter **acetyl-CoA**.", f: F.bilde("mitokondrie", { utforsk: true }) },
     { t: "**3. Krebssyklusen** går rundt i matriks, to ganger per glukose. Acetyl-CoA settes sammen med et stoff med 4 karbonatomer. På veien rundt slippes karbonet ut som CO₂, og elektronene lastes over på NAD⁺ og FAD. Nå er alt karbonet fra glukosen borte. CO₂-en du puster ut, er altså maten din.", f: andeTabell() },
     { t: "**4. Elektrontransportkjeden** sitter i den indre membranen. NADH og FADH₂ leverer elektronene, som går fra protein til protein mot stadig lavere energi. Energien pumper hydrogenioner (H⁺) ut i mellomrommet. Der hoper de seg opp, som vann bak en demning." },
     { t: "Ionene kan bare komme tilbake gjennom **ATP-syntase**, et protein som snurrer rundt som en turbin og lager ATP. Denne måten kalles **kjemiosmose**. Den gir 26–28 av de til sammen **30–32 ATP** per glukose. (Tallene er anslag. Eldre bøker skriver ofte 36–38.) Helt til slutt tar **oksygenet** imot elektronene og blir til vann. Uten oksygen stopper hele kjeden." },
-    { t: "**Uten oksygen** må cellen få tømt NADH på en annen måte, ellers stopper også glykolysen. Det er poenget med **gjæring**: Pyruvat tar imot elektronene. Muskler og melkesyrebakterier lager **laktat**. Gjær lager **etanol og CO₂**. Det gir bare 2 ATP per glukose, men det går fort.", f: F.tabell([["", "Med oksygen", "Gjæring"], ["ATP per glukose", "30–32", "2"], ["Sluttprodukt", "CO₂ og vann", "laktat, eller etanol og CO₂"], ["Sted", "cytosol og mitokondrie", "cytosol"]]) },
+    { t: "**Uten oksygen** må cellen få tømt NADH på en annen måte, ellers stopper også glykolysen. Det er poenget med **gjæring**: Pyruvat, eller et stoff laget av pyruvat, tar imot elektronene. Muskler og melkesyrebakterier lager **laktat**. Gjær lager **etanol og CO₂**. Det gir bare 2 ATP per glukose, men det går fort.", f: F.tabell([["", "Med oksygen", "Gjæring"], ["ATP per glukose", "30–32", "2"], ["Sluttprodukt", "CO₂ og vann", "laktat, eller etanol og CO₂"], ["Sted", "cytosol og mitokondrie", "cytosol"]]) },
     { t: "**Husk rekkefølgen:** glykolyse, acetyl-CoA, krebssyklus, elektrontransport. **Vanlig feil:** Oksygenet blir *ikke* til CO₂. Det blir til vann. Og planter har også celleånding, hele døgnet." }
   ],
   fig: { mito: () => F.bilde("mitokondrie", { tall: ["mellom", "matriks", "indre"] }), tab: andeTabell },
   D: [
-    { g: "12", b: "mitokondrie", k: { ytre: "Den glatte hinnen ytterst", indre: "Her sitter elektrontransportkjeden", krista: "Folder som gir plass til mange flere proteiner", matriks: "Væsken innerst, der krebssyklusen går", mellom: "Hit pumpes hydrogenionene", dna: "Arvestoff som mitokondriet har selv, og som du har fått fra moren din" } },
+    { g: "12", b: "mitokondrie", u: { indre: ["krista", "mellom"], krista: ["indre"] }, v: { indre: ["krista"], krista: ["indre"] }, k: { ytre: "Den glatte hinnen ytterst", indre: "Her sitter elektrontransportkjeden", krista: "Folder som gir plass til mange flere proteiner", matriks: "Væsken innerst, der krebssyklusen går", mellom: "Hit pumpes hydrogenionene", dna: "Arvestoff som mitokondriet har selv, og som du har fått fra moren din" } },
     { g: "2345", b: "celleaanding", k: { glykolyse: "Skjer utenfor mitokondriet og deler glukosen i to", pyruvat: "To molekyler med tre karbonatomer hver", krebs: "En ring av reaksjoner i matriks der resten av karbonet blir til CO₂", baerere: "Frakter energirike elektroner til den indre membranen", kjede: "Bruker energien i elektronene til å pumpe hydrogenioner", oksygen: "Tar imot elektronene helt til slutt", vann: "Dannes når elektroner og hydrogenioner møter oksygen", co2: "Karbonet fra glukosen forlater cellen som dette" } }
   ],
   Q: W`
@@ -469,7 +470,7 @@ bio({
 2 # krebssyklus # ring av reaksjoner i matriks som gir CO₂ og elektronbærere # krebssyklusen|sitronsyresyklus|sitronsyresyklusen
 3 # acetyl-CoA # molekylet med to karbonatomer som går inn i krebssyklusen
 3 # NADH # bærer som er lastet med elektroner fra glukosen # =
-3 # gjæring # nedbryting av glukose uten oksygen, der pyruvat tar imot elektronene # gjæringen|fermentering
+3 # gjæring # nedbryting av glukose uten oksygen, der elektronene fra NADH ender i pyruvat eller et stoff laget av det # gjæringen|fermentering
 4 # kjemiosmose # at hydrogenioner strømmer gjennom en membran og driver produksjonen av ATP # kjemiosmosen
 4 # ATP-syntase # proteinet som virker som en turbin og setter fosfat på ADP # ATP syntase|ATP-syntasen
 `,
@@ -535,7 +536,7 @@ Tom NADH heter # NAD⁺ # ADP|FADH₂|ATP
 bio({
   id: "fotosyntese", navn: "Fotosyntesen", ikon: "🌿", om: "Fra lys til sukker: lysreaksjonene og Calvinsyklusen.", tema: "om fotosyntesen",
   forklar: () => [
-    { t: "Et stort tre veier mange tonn. Hvor kommer massen fra? De fleste gjetter på jorda. Men et berømt forsøk på 1600-tallet viste at en pil la på seg over 70 kilo på fem år, mens jorda i potta bare mistet knapt 60 gram. **Treet er laget av luft og vann**, satt sammen med energi fra sola.", f: F.flyt(["CO₂ fra lufta", "Vann fra røttene", "Lys", "Sukker og oksygen"], { ring: false }) },
+    { t: "Et stort tre veier mange tonn. Hvor kommer massen fra? De fleste gjetter på jorda. Men et berømt forsøk på 1600-tallet viste at en pil la på seg over 70 kilo på fem år, mens jorda i potta bare mistet knapt 60 gram. **Treet er laget av luft og vann**, satt sammen med energi fra sola.", f: F.flyt(["CO₂ fra lufta og vann fra røttene", "Lyset gir energi", "Sukker og oksygen"], { ring: false }) },
     { t: "Alt skjer i **kloroplasten**. Trykk på delene. I hinnen til **tylakoidene** sitter klorofyllet, og der foregår **lysreaksjonene**. I væsken rundt, **stroma**, foregår **Calvinsyklusen**. De to delene er avhengige av hverandre.", f: F.bilde("kloroplast", { utforsk: true }) },
     { t: "**Lysreaksjonene, del 1.** Lys treffer klorofyllet i **fotosystem II** og løfter et elektron til høy energi. Elektronet blir sendt videre, og hullet må fylles. Det gjør planten ved å **spalte vann**: Elektronene går til klorofyllet, H⁺ blir igjen inne i tylakoiden, og **oksygen** slippes ut. Oksygenet du puster, kommer altså fra vannet, ikke fra CO₂.", f: F.bilde("lysreaksjon", { navn: ["lys", "ps2", "vann", "oksygen"] }) },
     { t: "**Lysreaksjonene, del 2.** Elektronene går gjennom en transportkjede som pumper H⁺ *inn* i tylakoiden. **Fotosystem I** gir dem et nytt løft med lys, og de ender på NADP⁺, som blir til **NADPH**. Samtidig strømmer H⁺ ut gjennom **ATP-syntase** og lager ATP, akkurat som i mitokondriet.", f: F.bilde("lysreaksjon", { navn: ["cyt", "ps1", "nadph", "syntase", "atp", "ioner"] }) },
@@ -547,7 +548,7 @@ bio({
   ],
   fig: { spek: () => graf({ x: [400, 700], y: [0, 110], steg: 50, stegY: 50, tallvis: true, xnavn: "nm", ynavn: "fanget lys", f: [{ f: x => 95 * Math.exp(-((x - 435) ** 2) / 700) + 80 * Math.exp(-((x - 665) ** 2) / 420) + 6, farge: "gronn" }] }), klp: () => F.bilde("kloroplast", { tall: ["tylakoid", "stroma", "stivelse"] }) },
   D: [
-    { g: "12", b: "kloroplast", k: { stroma: "Væsken der Calvinsyklusen foregår", tylakoid: "En flat pose med klorofyll i hinnen", granum: "En stabel med flate poser", lamell: "En hinne som binder stablene sammen", stivelse: "Lager av sukker", ytre: "Den glatte hinnen ytterst" } },
+    { g: "12", b: "kloroplast", i: ["stroma", "tylakoid"], k: { stroma: "Væsken der Calvinsyklusen foregår", tylakoid: "En flat pose med klorofyll i hinnen", granum: "En stabel med flate poser", lamell: "En hinne som binder stablene sammen", stivelse: "Lager av sukker", ytre: "Den glatte hinnen ytterst" } },
     { g: "234", b: "lysreaksjon", k: { ps2: "Her blir vann spaltet når klorofyllet har mistet elektroner", vann: "Gir elektroner, H⁺ og oksygen når det spaltes", oksygen: "Avfallet fra lysreaksjonene, som vi er helt avhengige av", ps1: "Gir elektronene et nytt løft før de når NADP⁺", nadph: "Frakter energirike elektroner til Calvinsyklusen", syntase: "Snurrer når hydrogenioner strømmer ut av tylakoiden", ioner: "Hoper seg opp inne i tylakoiden, som vann bak en demning" } },
     { g: "345", b: "calvin", k: { rubisko: "Fester CO₂ til et stoff med fem karbonatomer", pga: "Det første stabile stoffet etter at CO₂ er festet, seks molekyler med tre karbonatomer", energi: "Kommer fra lysreaksjonene og driver syklusen", sukker: "Den ene av seks som forlater syklusen", rubp: "Startstoffet med fem karbonatomer, som må lages på nytt", co2: "Kommer inn gjennom spalteåpningene, tre per runde på tegningen" } }
   ],
@@ -730,9 +731,9 @@ bio({
   ],
   fig: { ms: () => F.tabell([["Generasjon", "Tungt", "Middels", "Lett"], ["0", "100 %", "0 %", "0 %"], ["1", "0 %", "100 %", "0 %"], ["2", "0 %", "50 %", "50 %"]]) },
   D: [
-    { g: "123", b: "dnabit", k: { fosfat: "Binder sukkermolekylene sammen i ryggraden", sukker: "Deoksyribose, med fem karbonatomer", base: "Den delen av byggesteinen som bærer informasjonen", hbind: "Svake bindinger som holder de to trådene sammen", nukleotid: "Hele byggesteinen med alle de tre delene" } },
+    { g: "123", b: "dnabit", u: { nukleotid: ["fosfat", "sukker", "base"] }, k: { fosfat: "Binder sukkermolekylene sammen i ryggraden", sukker: "Deoksyribose, med fem karbonatomer", base: "Den delen av byggesteinen som bærer informasjonen", hbind: "Svake bindinger som holder de to trådene sammen", nukleotid: "Hele byggesteinen med alle de tre delene" } },
     { g: "345", b: "replikasjon", k: { helikase: "Åpner dobbelspiralen", polymerase: "Setter på nye nukleotider i 3′-enden", lede: "Den nye tråden som lages i ett stykke", fragment: "En kort bit av den tråden som må lages baklengs", primer: "En liten bit RNA som viser hvor byggingen skal starte", ligase: "Limer de korte bitene sammen" } },
-    { g: "12", b: "kromosom", k: { sentromer: "Stedet der de to like halvdelene henger sammen", telomer: "Enden av kromosomet, som beskytter det", histon: "Proteiner som DNA-et er surret rundt", gen: "En strekning med oppskriften på for eksempel ett protein", kromatid: "Den ene av to like halvdeler etter kopieringen" } }
+    { g: "12", b: "kromosom", u: { histon: ["kromatin"] }, k: { sentromer: "Stedet der de to like halvdelene henger sammen", telomer: "Enden av kromosomet, som beskytter det", histon: "Proteiner som DNA-et er surret rundt", gen: "En strekning med oppskriften på for eksempel ett protein", kromatid: "Den ene av to like halvdeler etter kopieringen" } }
   ],
   Q: `
 1 # Hvilke deler består et nukleotid av? # Fosfat, sukker og base # Aminosyre, sukker og base ~ Aminosyrer er byggesteiner i proteiner.|Fosfat, fett og base|To baser og et enzym # Fosfat og sukker danner ryggraden, og basen bærer informasjonen. # Ryggraden har to av delene.
@@ -820,9 +821,9 @@ bio({
     { t: "**Husk:** Transkripsjon i kjernen, translasjon på ribosomet. (Bakterier har ingen kjerne, så der skjer begge deler i cytosolen.) Les alltid fra 5′ til 3′, start ved AUG, og les tre og tre. **Vanlig feil:** Kodontabellen gjelder for **mRNA**, ikke for DNA eller antikodon." }
   ],
   D: [
-    { g: "123", b: "translasjon", k: { kjede: "Aminosyrer som er festet etter hverandre", stor: "Leser mRNA-et og setter sammen aminosyrene", trna: "Frakter riktig aminosyre til ribosomet", antikodon: "Tre baser på fraktemolekylet som passer til mRNA-et", kodon: "Tre baser på mRNA-et som betyr én aminosyre", mrna: "Kopien av oppskriften, som har reist ut av kjernen" } },
+    { g: "123", b: "translasjon", u: { antikodon: ["trna"], kodon: ["mrna"] }, k: { kjede: "Aminosyrer som er festet etter hverandre", stor: "Leser mRNA-et og setter sammen aminosyrene", trna: "Frakter riktig aminosyre til ribosomet", antikodon: "Tre baser på fraktemolekylet som passer til mRNA-et", kodon: "Tre baser på mRNA-et som betyr én aminosyre", mrna: "Kopien av oppskriften, som har reist ut av kjernen" } },
     { g: "234", b: "transkripsjon", k: { polymerase: "Enzymet som åpner spiralen og bygger RNA", kodende: "DNA-tråden som har samme rekkefølge som mRNA-et, med T for U", templat: "DNA-tråden som blir lest", rna: "Den nye tråden som skal ut av kjernen" } },
-    { g: "345", b: "spleising", k: { ekson: "Delene som blir med i det ferdige RNA-et", intron: "Delene som klippes bort", hette: "Merke i 5′-enden som beskytter og hjelper ribosomet", hale: "Rekke med A-er i 3′-enden", pre: "RNA-et slik det er rett etter transkripsjonen" } }
+    { g: "345", b: "spleising", i: ["pre"], u: { ekson: ["pre", "lokke", "mrna"], intron: ["pre", "lokke"], hette: ["pre", "lokke"], hale: ["pre", "lokke"] }, k: { ekson: "Delene som blir med i det ferdige RNA-et", intron: "Delene som klippes bort", hette: "Merke i 5′-enden som beskytter og hjelper ribosomet", hale: "Rekke med A-er i 3′-enden", pre: "RNA-et slik det er rett etter transkripsjonen" } }
   ],
   Q: `
 1 # Hva heter prosessen der DNA skrives av til mRNA? # Transkripsjon # Translasjon ~ Det er når mRNA blir til protein.|Replikasjon ~ Det er når DNA kopieres til DNA.|Spleising ~ Det er når RNA klippes og limes. # Transkripsjon betyr avskrift. # Tenk på det engelske ordet for avskrift, «transcript».
@@ -909,7 +910,7 @@ bio({
   fig: { t21: () => F.bilde("karyotype", { kjonn: "XY", ekstra: 21, alt: "Et kromosomsett" }), x: () => F.bilde("karyotype", { kjonn: "X", alt: "Et kromosomsett" }), xxy: () => F.bilde("karyotype", { kjonn: "XXY", alt: "Et kromosomsett" }), klok: () => graf({ x: [150, 210], y: [0, .5], steg: 10, stegY: .5, tallvis: true, xnavn: "cm", ynavn: "antall", f: [{ f: v => .4 * Math.exp(-((v - 180) ** 2) / 98), farge: "bla" }] }) },
   D: [
     { g: "123", b: "meiosefaser", k: { bytte: "Biter av kromosomene fra mor og far bytter plass", rekke: "Det er tilfeldig hvilken vei hvert par vender", forste: "Hele kromosomer skilles, så antallet halveres", andre: "De to kromatidene skilles, som i vanlig celledeling", fire: "Resultatet: celler med halvt kromosomtall som alle er ulike" } },
-    { g: "2345", b: "overkrysning", k: { kryss: "Her brekker kromatidene og limes sammen på kryss", allel: "En utgave av et gen", ny: "Kromatidene som er en blanding av begge foreldrene" } }
+    { g: "2345", b: "overkrysning", i: ["allel"], k: { kryss: "Her brekker kromatidene og limes sammen på kryss", allel: "En utgave av et gen", ny: "Kromatidene som er en blanding av begge foreldrene" } }
   ],
   Q: `
 1 # Hva er en mutasjon? # En endring i DNA # En sykdom som alltid er farlig ~ De fleste mutasjoner har ingen virkning.|En ny art|En endring som miljøet har bestilt # Mutasjon betyr bare endring i arvestoffet. Den kan være skadelig, nøytral eller nyttig. # Hva er det som endres?

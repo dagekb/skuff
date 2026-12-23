@@ -89,7 +89,7 @@ const divisjon = (P, N) => {
 };
 // Python med linjenummer. ut: det programmet skriver. Alle programmene i boka er kjørt
 const kode = (l, { ut } = {}) => {
-  if (globalThis.KODELISTE) globalThis.KODELISTE.push([l, ut]); const farg = t => escT(t).replace(/(#.*$)|(&quot;.*?&quot;)|\b(def|return|for|in|while|if|elif|else|import|from|and|or|not|True|False|break)\b/g, (m, k, s, o) => k ? `<span style="color:var(--svak);font-weight:500">${k}</span>` : s ? `<span style="color:var(--t-gronn,#167a3e)">${s}</span>` : `<b style="color:var(--fs,#4c3fc4)">${o}</b>`);
+  if (globalThis.KODELISTE) globalThis.KODELISTE.push([l, ut]); const farg = t => escT(t).replace(/\*\*/g, "*<span></span>*").replace(/(#.*$)|(&quot;.*?&quot;)|\b(def|return|for|in|while|if|elif|else|import|from|and|or|not|True|False|break)\b/g, (m, k, s, o) => k ? `<span style="color:var(--svak);font-weight:500">${k}</span>` : s ? `<span style="color:var(--t-gronn,#167a3e)">${s}</span>` : `<b style="color:var(--fs,#4c3fc4)">${o}</b>`);
   return `<div class="fkode" style="background:color-mix(in srgb,var(--ink) 5%,var(--kort));color:var(--ink);border:1px solid var(--strek);border-radius:4px;font-size:.86em;font-weight:500;display:block;width:max-content;max-width:100%;margin-inline:auto"><div class="fk-inn">${l.map((t, i) => `<div><span style="display:inline-block;width:1.7em;margin-right:.9em;text-align:right;color:var(--svak);user-select:none;-webkit-user-select:none">${i + 1}</span>${farg(t) || " "}</div>`).join("")}</div>${ut ? `<div class="fk-ut" style="background:none;border-top:1px solid var(--strek)"><small style="color:var(--svak);font-family:var(--bhode)">Programmet skriver</small>${ut.map(t => `<div>${escT(t) || " "}</div>`).join("")}</div>` : ""}</div>`;
 };
 // CAS-vindu: [["Løs(x^2 = 9)", "$x=-3$ eller $x=3$"], …]
@@ -265,7 +265,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       { grad: 5, sp: D`Et A0-ark har arealet 1 m², og langside delt på kortside er $\sqrt{2}$. Finn kortsiden eksakt, og kontroller med at A0 er 841 mm bredt.`, svar: D`Kortsiden $k$ og langsiden $\sqrt{2}k$ gir $\sqrt{2}k^2=1$, så $k^2=\frac{1}{\sqrt{2}}=2^{-\frac{1}{2}}$ og $k=2^{-\frac{1}{4}}\approx 0,841$ m.` }
     ] },
   { navn: "Test deg selv", km: "KM12756 KM12764", inn: [
-      D`Hvert kapittel slutter med et blandet oppgavesett. Her får du ikke vite hvilken regel som passer, og det er en egen ferdighet å se det selv. Slik er det på prøver og eksamen også. Der er det vanlig med en del uten hjelpemidler og en del med, så oppgavene er merket.
+      D`Hvert kapittel slutter med et blandet oppgavesett. Her får du ikke vite hvilken regel som passer, og det er en egen ferdighet å se det selv. Slik er det på prøver og eksamen også. Der er det vanlig med en del uten hjelpemidler og en del med. Derfor er oppgavene merket.
 
       ### Hvordan se hva du skal gjøre
       Mange oppgaver med potenser og røtter ser vanskelige ut fordi det skjer flere ting på en gang. Still disse spørsmålene i rekkefølge:
@@ -286,7 +286,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
         D`Vi gjør om til år: $\frac{2,4\cdot 10^{12}}{3,15\cdot 10^7}\approx 7,5\cdot 10^4$, altså omtrent 75 000 år. Sonden Voyager 1 har omtrent denne farten.`] },
       { tab: [["Kjennetegn", "Prøv dette"], ["Rot av et stort tall", "Finn det største kvadrattallet som går opp i det"], ["Bokstaver med ulike eksponenter over og under brøkstreken", "Ta én bokstav om gangen, og trekk fra eksponentene"], ["Ulike grunntall, men samme «familie»", D`Skriv alt med det minste grunntallet, som $27=3^3$`], ["Rot i nevneren", "Gang over og under med roten"], ["Sum av tall på standardform", "Gjør tierpotensene like først"]], t: "En liten huskeliste" },
       { tab: [["Når det står …", "… vil oppgaven ha"], ["Regn ut, bestem, finn", "Et svar med mellomregning"], ["Eksakt", "Røtter og brøker, ikke desimaltall"], ["Vis at", "Svaret er gitt. Det er veien dit du får poeng for, så hvert steg må stå der"], ["Forklar, begrunn", "Setninger, gjerne sammen med en figur eller en utregning"], ["Vurder, drøft", "Argumenter for og imot, og en konklusjon"]], t: "Ordene i oppgaven forteller hva slags svar som ventes. De er de samme i hele boka og på eksamen." },
-      D`Regn oppgavene på et ark, med mellomregning. Sammenlign med fasiten til slutt, ikke underveis. Står du fast, går du tilbake til eksemplet som likner mest, og prøver så oppgaven en gang til uten å se.`
+      D`Regn oppgavene på et ark, med mellomregning. Sammenlign med fasiten til slutt, ikke underveis. Står du fast, går du tilbake til eksemplet som likner mest, og prøver så oppgaven en gang til uten å se. Da lærer du mest.`
     ], oppg: [
       { grad: 1, sp: UTEN + D`Regn ut $5^0+2^{-2}+16^{\frac{1}{2}}$.`, svar: D`$1+\frac{1}{4}+4=\frac{21}{4}$, altså 5,25.` },
       { grad: 1, sp: UTEN + D`Skriv 0,00036 på standardform.`, svar: D`$3,6\cdot 10^{-4}$` },
@@ -314,7 +314,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
     "Sette opp enkle formler for størrelser som endrer seg i samme takt"],
   inn: [D`«Boligprisene steg med 8 %.» «Renta gikk opp et halvt prosentpoeng.» «Bilen bruker 0,6 liter per mil.» Slike setninger er små matematiske modeller. De forteller hvordan én størrelse henger sammen med en annen.
 
-  I dette fjellet av tall er det én idé som gjør nesten hele jobben: å gange med én faktor. Den idéen bærer langt. Når du senere møter eksponentialfunksjoner, er det vekstfaktoren herfra som dukker opp igjen.`],
+  Én idé gjør nesten hele jobben i dette kapitlet: å gange med én faktor. Når du senere møter eksponentialfunksjoner, er det vekstfaktoren herfra som dukker opp igjen.`],
   del: [
   { navn: "Prosent og vekstfaktor", ferd: ["m11-vekstfaktor"], inn: [
       D`En jakke koster 800 kr og settes opp 15 %. Du kan finne 15 % av 800, som er 120, og legge til. Det tar to steg. Men tenk på hva du betaler til slutt: hele den gamle prisen (100 %) og 15 % til, altså 115 % av 800 kr. Det er ett steg:
@@ -399,7 +399,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       { grad: 5, sp: D`En løsning på 2 kg inneholder 9 ‰ salt. Hvor mye rent vann må tappes i for at saltinnholdet skal bli 6 ‰?`, svar: D`Saltet veier $2000\cdot 0,009=18$ g. Da må hele løsningen veie $\frac{18}{0,006}=3000$ g. Det må i 1 kg vann.` }
     ] },
   { navn: "Sammensatte enheter", ferd: ["m11-enheter"], inn: [
-      D`I 1999 brant romsonden *Mars Climate Orbiter* opp i atmosfæren til Mars. Et dataprogram oppga skyvekraften i en amerikansk enhet, mens et annet trodde tallet var i den metriske. Regningen var riktig, men enheten var feil. Tall uten enhet er bare halve svaret.`,
+      D`I 1999 mistet NASA romsonden *Mars Climate Orbiter* ved Mars. Den kom for lavt inn og gikk trolig i stykker i atmosfæren. Et dataprogram oppga skyvekraften i en amerikansk enhet, mens et annet trodde tallet var i den metriske. Regningen var riktig, men enheten var feil. Tall uten enhet er bare halve svaret.`,
       { regel: D`En **sammensatt enhet** er bygd av andre enheter. Ordet «per» betyr **delt på**:
 
         $$\text{fart}=\frac{\text{km}}{\text{h}}\qquad\text{tetthet}=\frac{\text{g}}{\text{cm}^3}\qquad\text{literpris}=\frac{\text{kr}}{\text{L}}$$
@@ -444,7 +444,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       1. **Hva er 100 %?** Prosent er alltid *av* noe. Skriv opp hva grunnlaget er, og om du kjenner det. Kjenner du det ikke, må du dele på vekstfaktoren.
       2. **Skjer det én eller flere endringer?** Flere endringer betyr å gange faktorer, aldri å legge sammen prosenter.
       3. **Hvilken enhet skal svaret ha?** Skriv enhetene ved siden av tallene og se hvilke som må forkortes.`,
-      { f: F.svg(440, 150, [[70, "gammel verdi", "bla", 112], [370, "ny verdi", "gronn", 100]].map(([x, t, f, b]) => `<rect x="${x - b / 2}" y="50" width="${b}" height="48" rx="6" fill="${FARGE[f]}" fill-opacity=".22" stroke="${FARGE.ink}" stroke-width="2"/>` + F.tx(x, 80, t, { s: 16 })).join("") + F.linje(132, 62, 314, 62, { pil: true, b: 2.6, f: "rod" }) + F.linje(314, 88, 132, 88, { pil: true, b: 2.6, f: "oransje" }) + F.tx(222, 48, "gang med vekstfaktoren", { s: 16, f: "rod" }) + F.tx(222, 114, "del på vekstfaktoren", { s: 16, f: "oransje" }), { alt: "Fra gammel til ny verdi og tilbake", maks: 440 }), t: "Framover ganger du. Bakover deler du." },
+      { f: F.svg(440, 150, [[72, "gammel verdi", "bla", 132], [374, "ny verdi", "gronn", 100]].map(([x, t, f, b]) => `<rect x="${x - b / 2}" y="50" width="${b}" height="48" rx="6" fill="${FARGE[f]}" fill-opacity=".22" stroke="${FARGE.ink}" stroke-width="2"/>` + F.tx(x, 80, t, { s: 16 })).join("") + F.linje(144, 62, 318, 62, { pil: true, b: 2.6, f: "rod" }) + F.linje(318, 88, 144, 88, { pil: true, b: 2.6, f: "oransje" }) + F.tx(231, 44, "gang med vekstfaktoren", { s: 16, f: "rod" }) + F.tx(231, 114, "del på vekstfaktoren", { s: 16, f: "oransje" }), { alt: "Fra gammel til ny verdi og tilbake", maks: 440 }), t: "Framover ganger du. Bakover deler du." },
       { eks: D`Verdien av en bil faller 18 % det første året og deretter 12 % hvert år. Etter fire år er den verdt 223 500 kr. Hva kostet den som ny?`, navn: "Bakover gjennom flere endringer", los: [
         D`Sett opp historien framover først. La nyprisen være $x$. Ett år med 0,82 og tre år med 0,88 gir $x\cdot 0,82\cdot 0,88^3=223\,500$.`,
         D`Den samlede vekstfaktoren er $0,82\cdot 0,88^3\approx 0,5588$. Bilen har altså mistet omtrent 44 % av verdien.`,
@@ -454,6 +454,8 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
         D`40 mm regn betyr et 40 mm høyt lag vann over hele flaten. Volumet er grunnflate ganger høyde.`,
         D`Bruk samme enhet: 40 mm = 0,040 m. Da er $V=120\,\text{m}^2\cdot 0,040\,\text{m}=4,8\,\text{m}^3$.`,
         D`1 m³ er 1000 liter, så det falt 4800 liter. Det er fint å huske at 1 mm regn alltid er 1 liter per kvadratmeter.`] },
+      { tab: [["Teksten sier", "Regnestykket"], ["«Hvor mye er 12 % av 450?»", D`$450\cdot 0,12$`], ["«Prisen økte med 12 %»", D`$450\cdot 1,12$`], ["«Prisen er 504 kr etter 12 % økning»", D`$\frac{504}{1,12}$`], ["«Hvor mange prosent er 54 av 450?»", D`$\frac{54}{450}$`], ["«Den økte 12 % hvert år i fem år»", D`$450\cdot 1,12^5$`], ["«Den ble tre ganger så stor»", D`$450\cdot 3$, altså 200 % økning`]], t: "Små forskjeller i teksten gir ulike regnestykker." },
+      D`Den siste linja i tabellen lurer mange. Tre ganger så stort er 300 % *av* det gamle, men det er bare 200 % *mer* enn det gamle. Les derfor alltid om det står «av» eller «mer enn». Det samme gjelder nedover: En vare som selges til en tredel av prisen, er satt ned med to tredeler, altså omtrent 67 %. Og ingenting kan falle med mer enn 100 %, for da er det ikke noe igjen.`,
       D`Legg merke til at begge eksemplene starter med å beskrive situasjonen i vanlige ord eller med en enkel likning. Først etterpå kommer tallene. Den vanen sparer deg for de fleste feilene i tekstoppgaver.
 
       En modell med vekstfaktor bygger alltid på en antakelse: at endringen er *like mange prosent* i hver periode. En bil som faller 12 % hvert år, blir aldri verdt null i modellen, men i virkeligheten havner den på skraphaugen en dag. En befolkning som vokser 1 % i året, kan ikke gjøre det i tusen år. Spør derfor hvor langt fram det er rimelig å regne, og skriv det i svaret. Det gir uttelling på eksamen, og det er god vane ellers også.`
@@ -476,5 +478,310 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
     D`Promille er tusendeler: $1\,\%=10\,‰$. **Poeng** er forskjellen mellom to satser, **prosent** er forskjellen målt mot starten.`,
     D`«Per» betyr delt på. Regn med enhetene som med bokstaver, og bruk dem til å kontrollere svaret.`,
     D`Fra km/h til m/s deler du på 3,6. Fra m/s til km/h ganger du med 3,6.`] },
+{ navn: "Likninger og formler", laer: [
+    "Løse likninger av første grad, også med brøker og parenteser",
+    "Forklare hvorfor hvert steg er lov, og hvorfor svaret bør kontrolleres",
+    "Snu på formler slik at en annen størrelse står alene",
+    "Oversette en tekst til en likning"],
+  inn: [D`Rundt år 820 skrev Muhammad ibn Musa al-Khwarizmi i Bagdad en bok om å løse likninger. Ordet *al-jabr* i tittelen betydde omtrent «å gjenopprette», altså å fjerne et ledd som trekkes fra, ved å legge det til på begge sider. Derfra kommer ordet algebra. Navnet hans har gitt oss ordet algoritme.
+
+  Metoden hans er den vi bruker ennå: Gjør det samme på begge sider til den ukjente står alene. I dette kapitlet øver vi på den med brøker og bokstaver, for det er der det pleier å gå galt.`],
+  del: [
+  { navn: "Likninger", ferd: ["m11-likninger"], inn: [
+      D`En **likning** er en påstand om at to uttrykk er like. Den er sann for noen verdier av den ukjente og usann for andre. Å løse likningen er å finne *alle* verdiene som gjør den sann. I $2x+3=11$ er $x=4$ en løsning, for $2\cdot 4+3=11$, og det er den eneste.`,
+      { f: F.vekt(["x", "x", "3"], ["11"], { helling: 0 }), t: D`$2x+3=11$ som en vekt i balanse. Tar vi bort 3 fra begge skålene, er den fremdeles i balanse. Da veier to x-er 8, og én x veier 4.` },
+      { regel: D`Likningen beholder de samme løsningene når vi
+        - legger til eller trekker fra det samme på begge sider
+        - ganger eller deler begge sider med det samme tallet, så lenge det **ikke er null**`, navn: "Det er lov å" },
+      D`Når vi «flytter» et ledd over på den andre siden, er det den første regelen vi bruker. I $5x=2x+12$ trekker vi fra $2x$ på begge sider. Til høyre blir leddet borte, og til venstre dukker det opp med motsatt fortegn: $5x-2x=12$. Leddet har ikke hoppet noe sted. Derfor skifter det fortegn.
+
+      ### Pilene mellom linjene
+      Mellom to likninger som har nøyaktig de samme løsningene, kan vi skrive $\Leftrightarrow$. Tegnet leses «er ekvivalent med» og betyr at vi kan gå begge veier. En enkel pil, $\Rightarrow$, betyr «medfører»: Det øverste gir det nederste, men kanskje ikke omvendt. Som oftest skriver vi bare linjene under hverandre, men tanken om å kunne gå tilbake er det som gjør at metoden virker.`,
+      { eks: D`Løs likningen $3(x-2)-(x-5)=9$.`, los: [
+        D`Løs opp parentesene. Minustegnet foran den andre parentesen gjelder begge leddene: $3x-6-x+5=9$.`,
+        D`Trekk sammen: $2x-1=9$.`,
+        D`Legg til 1 på begge sider og del på 2: $2x=10$, så $x=5$.`,
+        D`Kontroll i den *opprinnelige* likningen: $3\cdot(5-2)-(5-5)=9-0=9$. Det stemmer.`] },
+      { feil: D`$3x-6-(x-5)=3x-6-x-5$`, rett: D`Minus foran en parentes skifter fortegn på **alle** leddene: $-(x-5)=-x+5$. Tenk at du ganger parentesen med $-1$.` },
+      D`### Likninger med brøker
+      Brøker gjør likningen uoversiktlig, men de kan fjernes med ett grep. Ganger vi alle leddene med **fellesnevneren**, går hver nevner opp, og vi står igjen med hele tall.`,
+      { eks: D`Løs likningen $\frac{x}{3}+2=\frac{x-1}{2}$.`, los: [
+        D`Fellesnevneren til 3 og 2 er 6. Gang **hvert** ledd med 6, også 2-tallet: $6\cdot\frac{x}{3}+6\cdot 2=6\cdot\frac{x-1}{2}$.`,
+        D`Forkort: $2x+12=3(x-1)$. Sett parentes rundt telleren, for hele $x-1$ skal ganges med 3.`,
+        D`Løs opp: $2x+12=3x-3$. Trekk fra $2x$ og legg til 3: $15=x$.`,
+        D`Kontroll: Venstre side er $\frac{15}{3}+2=7$. Høyre side er $\frac{14}{2}=7$.`] },
+      { eks: D`Løs likningen $\frac{2x+1}{4}-\frac{x-3}{6}=\frac{x}{3}+1$.`, los: [
+        D`Fellesnevneren er 12. Leddene ganges med 12, og tellerne får parentes: $3(2x+1)-2(x-3)=4x+12$.`,
+        D`Løs opp og pass på minustegnet: $6x+3-2x+6=4x+12$.`,
+        D`Trekk sammen: $4x+9=4x+12$. Trekker vi fra $4x$, får vi $9=12$.`,
+        D`Det er aldri sant, uansett hva $x$ er. Likningen har **ingen løsning**. Regningen er riktig, og det er svaret også.`] },
+      D`En likning av første grad har altså tre mulige utfall. Som regel er det én løsning. Forsvinner den ukjente og det som står igjen er usant, som $9=12$, finnes det ingen. Er det som står igjen alltid sant, som $5=5$, er alle tall løsninger. En slik likning kaller vi en **identitet**, og den møter du igjen i kapittel 5.`,
+      { f: graf({ x: [-3, 7], y: [-1, 8], h: 250, f: [{ f: x => 3 * x - 4, navn: "y = 3x − 4", navnX: 3.5 }, { f: x => .5 * x + 1, navn: "y = ½x + 1", navnX: 5, ved: -1 }], punkt: [{ x: 2, y: 2, farge: "rod" }] }), t: D`Likningen $3x-4=\frac{1}{2}x+1$ sett som to linjer. De er like der linjene krysser, i $x=2$. Er linjene parallelle, finnes det ingen løsning. Er de den samme linja, er alle $x$ løsninger.` },
+      D`### Fra tekst til likning
+      I tekstoppgaver er det å *sette opp* likningen som er jobben. Start alltid med å skrive hva $x$ skal bety. Uttrykk så de andre størrelsene ved hjelp av $x$, og let etter noe i teksten som sier at to ting er like.`,
+      { eks: D`Amir, Berit og Chen deler en premie på 9000 kr. Berit får 500 kr mer enn Amir, og Chen får dobbelt så mye som Berit. Hvor mye får hver?`, los: [
+        D`La $x$ være beløpet Amir får, i kroner. Da får Berit $x+500$ og Chen $2(x+500)$.`,
+        D`«Deler en premie på 9000» betyr at summen er 9000: $x+(x+500)+2(x+500)=9000$.`,
+        D`Løs opp og trekk sammen: $4x+1500=9000$, så $4x=7500$ og $x=1875$.`,
+        D`Amir får 1875 kr, Berit 2375 kr og Chen 4750 kr. Kontroll: $1875+2375+4750=9000$.`] },
+      { tenk: D`Likningen $x^2=5x$ kan se ut som om den løses ved å dele begge sider på $x$. Hva blir svaret da? Hvilken løsning mister du, og hvilken av reglene er brutt?`, svar: D`Du får $x=5$, men $x=0$ passer også, for $0=0$. Vi har ikke lov til å dele på null, og $x$ kan være null. Trekk heller fra $5x$ og faktoriser: $x(x-5)=0$.` }
+    ], oppg: [
+      { grad: 3, sp: D`Finn feilen: $\frac{x}{2}+3=\frac{x}{4}+5$ blir til $2x+3=x+20$. Løs likningen riktig.`, svar: D`Når vi ganger med 4, skal også 3 ganges: $2x+12=x+20$, så $x=8$. Kontroll: $4+3=7$ og $2+5=7$.` },
+      { grad: 4, sp: D`For hvilken verdi av $a$ har likningen $ax+4=2(x+3)$ ingen løsning?`, svar: D`$ax+4=2x+6$ gir $(a-2)x=2$. Når $a=2$, står det $0=2$, og det finnes ingen løsning.` },
+      { grad: 5, sp: D`Et tosifret tall har tverrsummen 11. Bytter vi om sifrene, blir tallet 27 større. Finn tallet.`, svar: D`La tierne være $x$ og enerne $11-x$. Tallet er $10x+(11-x)=9x+11$. Omvendt: $10(11-x)+x=110-9x$. $110-9x=9x+11+27$ gir $18x=72$ og $x=4$. Tallet er 47.` }
+    ] },
+  { navn: "Å snu på formler", km: "KM12755", inn: [
+      D`En **formel** er en likning med flere bokstaver, der hver bokstav står for en størrelse. $s=v\cdot t$ gir strekningen når vi kjenner fart og tid. Men ofte er det farten eller tiden vi vil vite. Da løser vi formelen for den bokstaven, akkurat som om de andre var tall.`,
+      { rad: [
+        { f: F.svg(210, 130, F.tx(105, 30, "s = v · t", { s: 22 }) + F.linje(105, 42, 105, 72, { pil: true, b: 2.4, f: "rod" }) + F.tx(116, 63, "del på v", { s: 15, f: "rod", a: "start" }) + F.tx(105, 100, "t = s : v", { s: 22, f: "bla" }), { alt: "Fra s = v · t til t = s : v", maks: 210 }), t: "Med bokstaver" },
+        { f: F.svg(210, 130, F.tx(105, 30, "150 = 60 · t", { s: 22 }) + F.linje(105, 42, 105, 72, { pil: true, b: 2.4, f: "rod" }) + F.tx(116, 63, "del på 60", { s: 15, f: "rod", a: "start" }) + F.tx(105, 100, "t = 2,5", { s: 22, f: "bla" }), { alt: "Fra 150 = 60 · t til t = 2,5", maks: 210 }), t: "Med tall" }], t: "Stegene er de samme. Med bokstaver blir svaret en formel som virker hver gang." },
+      D`Hvorfor bry seg med bokstavene, når vi kan sette inn tallene først? Fordi vi da slipper å løse en ny likning for hvert eksempel. Snur du formelen én gang, kan du legge den inn i et regneark eller et program og regne ut tusen verdier. Du ser også *hvordan* størrelsene henger sammen: I $t=\frac{s}{v}$ ser vi at dobbel fart gir halv tid.`,
+      { regel: D`1. Fjern brøker ved å gange med nevneren.
+        2. Samle alle leddene med bokstaven du vil ha, på én side.
+        3. Står bokstaven i flere ledd, setter du den utenfor en parentes.
+        4. Del på det som er ganget med bokstaven.`, navn: "Når du skal snu en formel" },
+      { eks: D`Sammenhengen mellom grader fahrenheit og celsius er $F=\frac{9}{5}C+32$. Finn en formel for $C$, og regn om 350 °F.`, los: [
+        D`Trekk fra 32 på begge sider, så leddet med $C$ står alene: $F-32=\frac{9}{5}C$.`,
+        D`Gang med 5 og del på 9: $C=\frac{5(F-32)}{9}$. Parentesen må være med, for hele $F-32$ skal ganges.`,
+        D`$F=350$ gir $C=\frac{5\cdot 318}{9}\approx 177$. En amerikansk oppskrift på 350 °F steker altså på omtrent 175 °C.`] },
+      { eks: D`Arealet av et trapes er $A=\frac{(a+b)\cdot h}{2}$. Finn en formel for $b$.`, los: [
+        D`Gang med 2: $2A=(a+b)\cdot h$.`,
+        D`Del på $h$ før du løser opp parentesen, det er raskest: $\frac{2A}{h}=a+b$.`,
+        D`Trekk fra $a$: $b=\frac{2A}{h}-a$.`,
+        D`Kontroller med tall. Er $a=3$, $b=5$ og $h=4$, er $A=16$. Formelen gir $\frac{32}{4}-3=5$.`] },
+      D`I de to eksemplene sto bokstaven vi lette etter bare ett sted. Når den står flere steder, trenger vi trikset i steg 3. Å sette utenfor parentes er det samme som å trekke sammen $5x+2x=(5+2)x$, bare at tallene er bokstaver.`,
+      { eks: D`To motstander i en strømkrets erstattes av én motstand $R$ når $\frac{1}{R}=\frac{1}{a}+\frac{1}{b}$. Finn en formel for $a$.`, los: [
+        D`Fellesnevneren er $Rab$. Gang hvert ledd med den: $ab=Rb+Ra$.`,
+        D`Nå står $a$ i to ledd. Samle dem på samme side: $ab-Ra=Rb$.`,
+        D`Sett $a$ utenfor: $a(b-R)=Rb$.`,
+        D`Del på parentesen: $a=\frac{Rb}{b-R}$. Det krever at $b\neq R$.`,
+        D`Kontroll: $b=6$ og $R=2$ gir $a=\frac{12}{4}=3$, og $\frac{1}{3}+\frac{1}{6}=\frac{1}{2}$.`] },
+      { feil: D`$ab=Rb+Ra$ gir $a=\frac{Rb+Ra}{b}$.`, rett: D`Hvert steg er lov, men $a$ står fortsatt på begge sider. Da er ikke formelen løst. Bokstaven skal stå **alene på den ene siden og ikke på den andre**.` },
+      D`### Kvadrat og rot i formler
+      Er bokstaven kvadrert, avslutter vi med kvadratrot. Er den under et rottegn, kvadrerer vi begge sider. Husk at de fleste størrelser i praktiske formler er positive, så da holder det med den positive roten.`,
+      { eks: D`En stein som slippes, faller $s=\frac{1}{2}gt^2$ meter på $t$ sekunder, der $g=9,81$ m/s². Finn en formel for $t$. Hvor lang tid bruker den på 20 meter?`, los: [
+        D`Gang med 2 og del på $g$: $t^2=\frac{2s}{g}$.`,
+        D`Ta kvadratroten: $t=\sqrt{\frac{2s}{g}}$. Tiden er positiv, så vi trenger ikke $\pm$.`,
+        D`$s=20$ gir $t=\sqrt{\frac{40}{9,81}}\approx 2,02$ sekunder.`,
+        D`Formelen regner ikke med luftmotstand. For en stein på 20 meter betyr det lite. For et blad er modellen ubrukelig.`] },
+      { tenk: D`Se på $t=\sqrt{\frac{2s}{g}}$. Hvor mange ganger høyere må du slippe steinen fra for at falltiden skal bli dobbelt så lang?`, svar: D`Fire ganger. $\sqrt{\frac{2\cdot 4s}{g}}=2\cdot\sqrt{\frac{2s}{g}}$, for $\sqrt{4}=2$.` }
+    ], oppg: [
+      { grad: 1, sp: D`Løs $U=R\cdot I$ for $I$.`, svar: D`$I=\frac{U}{R}$` },
+      { grad: 2, sp: D`Omkretsen av et rektangel er $O=2a+2b$. Finn en formel for $a$, og bruk den når $O=30$ og $b=6$.`, svar: D`$a=\frac{O-2b}{2}=\frac{O}{2}-b$. Med tallene: $a=15-6=9$.` },
+      { grad: 3, sp: D`Volumet av en kjegle er $V=\frac{\pi r^2h}{3}$. Finn en formel for $r$.`, svar: D`$3V=\pi r^2h$, så $r^2=\frac{3V}{\pi h}$ og $r=\sqrt{\frac{3V}{\pi h}}$.` },
+      { grad: 3, sp: D`Kroppsmasseindeks er $K=\frac{m}{h^2}$. Finn en formel for $h$. Hvilken enhet får $h$ når $K$ er i kg/m² og $m$ i kg?`, svar: D`$h=\sqrt{\frac{m}{K}}$. Enheten er $\sqrt{\text{m}^2}=\text{m}$.` },
+      { grad: 4, sp: D`Løs $S=\frac{a}{1-k}$ for $k$.`, svar: D`$S(1-k)=a$ gir $S-Sk=a$, så $Sk=S-a$ og $k=\frac{S-a}{S}=1-\frac{a}{S}$.` },
+      { grad: 5, sp: D`Løs $y=\frac{x+2}{x-1}$ for $x$. Hvilken verdi kan $y$ aldri få?`, svar: D`$y(x-1)=x+2$ gir $xy-y=x+2$, så $x(y-1)=y+2$ og $x=\frac{y+2}{y-1}$. Nevneren kan ikke være null, så $y\neq 1$.` }
+    ] },
+  { navn: "Test deg selv", km: "KM12762 KM12755", inn: [
+      D`Å løse likninger er et håndverk. Den som har øvd nok, trenger ikke tenke på hvert steg og kan bruke kreftene på det som er vanskelig: å se hvilken likning som skal løses. Derfor er oppgavene her en blanding av rene likninger og situasjoner fra virkeligheten.
+
+      ### En fast arbeidsmåte
+      Lag deg en vane, og følg den hver gang:
+
+      1. **Les hele oppgaven** og finn ut hva det spørres om. Strek under tallene.
+      2. **Skriv «La $x$ være …»** med enhet. Det tar fem sekunder og hindrer de fleste misforståelser.
+      3. **Sett opp likningen** ved å skrive den samme størrelsen på to måter.
+      4. **Løs den**, med ett steg per linje og likhetstegnene under hverandre.
+      5. **Kontroller** ved å sette svaret inn i *teksten*, ikke bare i likningen. Er likningen satt opp feil, hjelper det ikke at den er løst riktig.
+      6. **Svar med en setning** og riktig enhet.`,
+      { eks: D`Et tog kjører fra Oslo mot Trondheim i 100 km/h. En halvtime senere starter en bil fra samme sted langs samme strekning i 80 km/h. Når er toget dobbelt så langt fra Oslo som bilen?`, navn: "Tid, fart og én ukjent", los: [
+        D`La $t$ være antall timer etter at **toget** startet. Da har bilen kjørt i $t-0,5$ timer.`,
+        D`Strekningene er $100t$ og $80(t-0,5)$ kilometer. «Dobbelt så langt» gir $100t=2\cdot 80(t-0,5)$.`,
+        D`Løs opp: $100t=160t-80$. Trekk fra $160t$: $-60t=-80$, så $t=\frac{80}{60}=\frac{4}{3}$.`,
+        D`Det er 1 time og 20 minutter etter at toget startet. Toget er da $133$ km unna, og bilen har kjørt i 50 minutter og er $67$ km unna. Det stemmer.`] },
+      { eks: D`En blanding skal inneholde 40 % jordbær. Du har 600 g av en blanding med 25 % jordbær. Hvor mange gram rene jordbær må du ha i?`, navn: "Blandingsoppgaver", los: [
+        D`La $x$ være antall gram rene jordbær som legges til. Jordbærmengden er størrelsen vi kan skrive på to måter.`,
+        D`Fra før er det $0,25\cdot 600=150$ g jordbær. Etterpå er det $150+x$. Det skal være 40 % av hele blandingen, som veier $600+x$: $150+x=0,40(600+x)$.`,
+        D`Løs opp: $150+x=240+0,40x$. Da er $0,60x=90$ og $x=150$.`,
+        D`Kontroll: 300 g jordbær av 750 g til sammen er $\frac{300}{750}=40\,\%$.`] },
+      { f: F.svg(430, 130, [["før", 0, 150, 600, "600 g"], ["etter", 60, 300, 750, "750 g"]].map(([n, y, j, t, l]) => { const k = .42; return F.tx(52, y + 34, n, { s: 16, a: "end" }) + `<rect x="60" y="${y + 10}" width="${j * k}" height="36" fill="${FARGE.rod}" fill-opacity=".4" stroke="${FARGE.ink}" stroke-width="2"/><rect x="${60 + j * k}" y="${y + 10}" width="${(t - j) * k}" height="36" fill="${FARGE.bla}" fill-opacity=".18" stroke="${FARGE.ink}" stroke-width="2"/>` + F.tx(60 + j * k / 2, y + 34, j + " g", { s: 14.5 }) + F.tx(66 + t * k, y + 34, l, { s: 16, a: "start" }); }).join(""), { alt: "Blandingen før og etter, med jordbær i rødt", maks: 470 }), t: "Det blå feltet er like stort før og etter. Det er bare jordbær som er lagt til, og derfor øker også totalen." },
+      D`Den vanligste feilen i blandingsoppgaver er å skrive $150+x=0,40\cdot 600$, som om totalen ikke forandret seg. En liten tegning som den over avslører det med en gang. Tegn derfor heller én figur for mye enn én for lite.
+
+      Likningene i dette kapitlet har $x$ i første potens. Da holder det alltid å samle $x$-ene på én side. Når $x^2$, $x^3$ eller $2^x$ dukker opp senere, trenger vi nye metoder. Men de tre første punktene på lista er de samme, og kontrollen til slutt er like viktig. Noen av de nye metodene kan til og med gi falske løsninger, og da er kontrollen det eneste som avslører dem.`,
+      { tab: [["Oppgavetype", "Størrelsen som skrives på to måter"], ["To som møtes, eller som tar igjen hverandre", "Strekningen"], ["Blandinger", "Mengden av ett av stoffene"], ["Deling av penger", "Summen"], ["To tilbud som koster det samme", "Prisen"]] }
+    ], oppg: [
+      { grad: 1, sp: UTEN + D`Løs likningen $5x-7=2x+8$.`, svar: D`$3x=15$, så $x=5$.` },
+      { grad: 2, sp: UTEN + D`Løs likningen $\frac{x}{2}-\frac{x}{5}=6$.`, svar: D`Gang med 10: $5x-2x=60$, så $x=20$.` },
+      { grad: 2, sp: UTEN + D`Løs $E=\frac{1}{2}mv^2$ for $v$, når $v>0$.`, svar: D`$v^2=\frac{2E}{m}$, så $v=\sqrt{\frac{2E}{m}}$.` },
+      { grad: 3, sp: UTEN + D`Løs likningen $\frac{x-1}{3}-\frac{2x+1}{6}=\frac{x}{2}$.`, svar: D`Gang med 6: $2x-2-(2x+1)=3x$. Da er $-3=3x$ og $x=-1$.` },
+      { grad: 3, sp: UTEN + D`Moren til Ida er tre ganger så gammel som Ida. Om 12 år er hun dobbelt så gammel. Hvor gammel er Ida?`, svar: D`La Ida være $x$ år. $3x+12=2(x+12)$ gir $x=12$. Moren er 36. Om 12 år er de 24 og 48.` },
+      { grad: 4, sp: MED + D`En telefon koster 40 % mindre enn en annen. Til sammen koster de 13 600 kr. Hva koster hver av dem?`, svar: D`La den dyreste koste $x$. $x+0,60x=13\,600$ gir $x=8500$. Den andre koster 5100 kr.` },
+      { grad: 4, sp: UTEN + D`For hvilke verdier av $k$ er løsningen av $3x-k=x+4$ et positivt tall?`, svar: D`$2x=k+4$, så $x=\frac{k+4}{2}$. Den er positiv når $k>-4$.` },
+      { grad: 5, sp: UTEN + D`To kraner fyller et basseng. Den ene alene bruker 6 timer, den andre 3 timer. Hvor lang tid tar det når begge står på? Begrunn likningen din.`, svar: D`På $t$ timer fyller de $\frac{t}{6}$ og $\frac{t}{3}$ av bassenget. Hele bassenget er 1: $\frac{t}{6}+\frac{t}{3}=1$. Gang med 6: $t+2t=6$, så $t=2$ timer.` },
+      { grad: 5, sp: UTEN + abc(D`Se på likningen $a(x-1)=x+a$.`, D`Løs den for $x$.`, D`Hva skjer når $a=1$?`), svar: svar(D`$ax-a=x+a$ gir $x(a-1)=2a$, så $x=\frac{2a}{a-1}$.`, D`Da står det $x-1=x+1$, altså $-1=1$. Det finnes ingen løsning.`) }
+    ] }
+  ],
+  sam: [
+    D`En likning er en påstand som er sann for noen verdier. Å løse den er å finne alle verdiene.`,
+    D`Gjør det samme på begge sider. Du kan ikke gange eller dele med null.`,
+    D`Brøker: gang **alle** ledd med fellesnevneren, og sett parentes rundt tellerne.`,
+    D`En likning kan ha én løsning, ingen løsning eller være sann for alle tall.`,
+    D`En formel løses som en likning. Står bokstaven i flere ledd, samler du dem og setter den utenfor parentes.`,
+    D`Skriv hva $x$ betyr, og kontroller svaret i teksten.`] },
+{ navn: "Funksjoner og rette linjer", laer: [
+    "Forklare hva en funksjon er, og bruke skrivemåten $f(x)$",
+    "Finne definisjonsmengde og verdimengde fra uttrykk, graf og situasjon",
+    "Finne funksjonsuttrykket til en rett linje og tolke stigningstallet",
+    "Skrive et lite Python-program som lager en verditabell"],
+  inn: [D`Temperaturen gjennom et døgn. Høyden til en ball som er kastet. Prisen på en taxitur. I alle tre tilfellene henger to størrelser sammen: Kjenner du klokkeslettet, tiden eller lengden, er den andre størrelsen bestemt. Funksjoner er språket vi bruker for å beskrive slike sammenhenger, og resten av boka handler mye om dem.
+
+  Den samme funksjonen kan vises på fire måter: med ord, som en tabell, som en graf og som en formel. Den som er god i matematikk, bytter mellom dem hele tiden og velger den som passer best til spørsmålet.`],
+  del: [
+  { navn: "Funksjoner, definisjonsmengde og verdimengde", ferd: ["m11-funksjonsbegrep"], inn: [
+      D`Tenk på en maskin. Du putter inn et tall, maskinen gjør noe med det, og ut kommer et nytt tall. Putter du inn det samme tallet en gang til, kommer det samme ut. Det siste er viktig: En maskin som ga 7 én gang og 9 den neste, ville vært til liten nytte.`,
+      { f: F.svg(440, 130, `<rect x="140" y="30" width="160" height="70" rx="8" fill="${FARGE.bla}" fill-opacity=".2" stroke="${FARGE.ink}" stroke-width="2.4"/>` + F.tx(220, 60, "f", { s: 22, f: "bla" }) + F.tx(220, 86, "kvadrer, trekk fra 3", { s: 14.5, v: 600 }) + F.linje(66, 65, 132, 65, { pil: true, b: 2.6 }) + F.linje(308, 65, 372, 65, { pil: true, b: 2.6 }) + F.tx(44, 72, "4", { s: 24, f: "rod" }) + F.tx(404, 72, "13", { s: 24, f: "gronn" }) + F.tx(44, 112, "inn: x", { s: 15 }) + F.tx(400, 112, "ut: f(x)", { s: 15 }), { alt: "En funksjon som en maskin", maks: 460 }), t: D`Funksjonen $f(x)=x^2-3$ som en maskin. $f(4)=4^2-3=13$.` },
+      { regel: D`En **funksjon** $f$ er en regel som til hver tillatt verdi av $x$ gir **nøyaktig én** verdi $f(x)$.
+
+        $f(x)$ leses «f av x» og kalles **funksjonsverdien**. **Grafen** er alle punktene $(x,\,f(x))$.`, navn: "Funksjon" },
+      D`Parentesen i $f(4)$ betyr altså ikke gange. Den forteller hva som puttes inn. Alt som står i parentesen, skal inn på hver plass der det står $x$, også når det er et helt uttrykk.`,
+      { eks: D`La $f(x)=x^2-3x$. Finn $f(-2)$, $f(a+1)$ og $f(a)+1$.`, los: [
+        D`Sett parentes rundt det du setter inn, særlig når det er negativt: $f(-2)=(-2)^2-3\cdot(-2)=4+6=10$.`,
+        D`$f(a+1)=(a+1)^2-3(a+1)=a^2+2a+1-3a-3=a^2-a-2$.`,
+        D`$f(a)+1=a^2-3a+1$. Det er noe helt annet. I $f(a+1)$ endrer vi det som går **inn** i maskinen. I $f(a)+1$ endrer vi det som kommer **ut**.`] },
+      D`### Å lese en graf i to retninger
+      Grafen kan svare på to slags spørsmål. «Hva er $f(3)$?» betyr at vi kjenner $x$. Start på $x$-aksen, gå loddrett til grafen og så vannrett til $y$-aksen. Svaret er alltid ett tall. «Når er $f(x)=3$?» betyr at vi kjenner $y$. Start på $y$-aksen, gå vannrett og finn alle punktene der du treffer grafen. Da kan det bli flere svar, ett eller ingen.`,
+      { f: graf({ x: [-1, 7], y: [-2, 8], h: 270, f: [{ f: x => .5 * x * x - 3 * x + 4, fra: -1, til: 7, navn: "f", navnX: 6.6, ved: 1 }], linje: [{ x1: 0, y1: 1.5, x2: 5, y2: 1.5, farge: "rod", stiplet: true }, { x1: 1, y1: 0, x2: 1, y2: 1.5, farge: "rod", stiplet: true }, { x1: 5, y1: 0, x2: 5, y2: 1.5, farge: "rod", stiplet: true }], punkt: [{ x: 1, y: 1.5, farge: "rod" }, { x: 5, y: 1.5, farge: "rod" }] }), t: D`$f(5)=1,5$: ett svar. Men $f(x)=1,5$ har to løsninger, $x=1$ og $x=5$.` },
+      { f: (() => { const a = graf({ x: [-3, 4], y: [-3, 4], b: 210, h: 190, f: [{ f: x => .5 * x * x - 2 }], linje: [{ x1: 1.6, y1: -3, x2: 1.6, y2: 4, farge: "gronn", stiplet: true }], punkt: [{ x: 1.6, y: -.72, farge: "gronn" }] }); return a; })(), t: D`**Loddrettprøven:** Kan du trekke en loddrett linje som treffer kurven mer enn én gang, er kurven ikke grafen til en funksjon, for da har én $x$ flere $y$-verdier. Denne kurven består prøven. En sirkel gjør det ikke.` },
+      D`### Hvilke tall er lov?
+      Alle $x$-verdiene som er tillatt, kaller vi **definisjonsmengden**, $D_f$. Det er to grunner til at noen tall ikke er med.
+
+      - **Regningen forbyr det.** Vi kan ikke dele på null, og vi kan ikke ta kvadratroten av et negativt tall. $f(x)=\frac{5}{x-2}$ er ikke definert for $x=2$. $g(x)=\sqrt{x-2}$ krever $x\geq 2$.
+      - **Situasjonen forbyr det.** Er $x$ antall timer siden en tank begynte å lekke, gir ikke $x=-3$ mening, selv om formelen kan regnes ut.
+
+      **Verdimengden**, $V_f$, er alle verdiene som faktisk kommer ut. På grafen kan du tenke deg at lys fra sidene kaster grafen som en skygge inn på $y$-aksen. Definisjonsmengden er på samme måte skyggen på $x$-aksen.`,
+      { f: graf({ x: [-2, 5], y: [-3, 8], h: 290, f: [{ f: x => x * x - 2 * x - 1, fra: -1, til: 4, navn: "f", navnX: 3.6, ved: 1 }], punkt: [{ x: -1, y: 2, farge: "bla" }, { x: 4, y: 7, farge: "bla" }, { x: 1, y: -2, farge: "rod" }] }, M => F.linje(M.X(-1), M.Y(0), M.X(4), M.Y(0), { f: "gronn", b: 6 }) + F.linje(M.X(0), M.Y(-2), M.X(0), M.Y(7), { f: "oransje", b: 6 }) + tx(M.X(2.6), M.Y(0) - 10, "D", { f: "gronn", s: 17 }) + tx(M.X(0) - 24, M.Y(4), "V", { f: "oransje", s: 17 })), t: D`$f(x)=x^2-2x-1$ med $D_f=[-1,\,4]$ (grønt). Den laveste verdien er i bunnpunktet, ikke i et endepunkt. Derfor er $V_f=[-2,\,7]$ (oransje).` },
+      { regel: D`$[a,\,b]$: alle tall fra og med $a$ til og med $b$, altså $a\leq x\leq b$.
+
+        $\langle a,\,b\rangle$: alle tall mellom $a$ og $b$, uten endepunktene, altså $a<x<b$.
+
+        $\langle a,\,b]$ er en blanding. Er det ingen grense, bruker vi $\infty$, som i $[2,\,\rightarrow\rangle$ eller $[2,\,\infty\rangle$. $\mathbb{R}$ er alle reelle tall.`, navn: "Intervaller" },
+      { f: intervall(-4, 6, [[-3, 1, true, false], [3, null, true]]), t: D`$[-3,\,1\rangle$ i blått og $[3,\,\infty\rangle$ i oransje. Fylt sirkel betyr at tallet er med, åpen at det ikke er med.` },
+      { eks: D`Finn definisjonsmengden til $f(x)=\frac{\sqrt{x+4}}{x-1}$.`, los: [
+        D`Roten krever $x+4\geq 0$, altså $x\geq -4$.`,
+        D`Brøken krever $x-1\neq 0$, altså $x\neq 1$.`,
+        D`Begge kravene må være oppfylt: alle tall fra og med $-4$ og oppover, bortsett fra 1. Med intervaller: $D_f=[-4,\,1\rangle\cup\langle 1,\,\infty\rangle$. Tegnet $\cup$ betyr «sammen med».`] },
+      { eks: D`En ball kastes opp, og høyden etter $t$ sekunder er $h(t)=1,8+12t-5t^2$ meter. Ballen treffer bakken etter omtrent 2,5 sekunder. Finn $h(0)$ og $h(1)$, og forklar hva de betyr. Hva er en fornuftig definisjonsmengde?`, los: [
+        D`$h(0)=1,8$. Ballen forlater hånda 1,8 meter over bakken.`,
+        D`$h(1)=1,8+12-5=8,8$. Etter ett sekund er ballen 8,8 meter oppe.`,
+        D`Modellen gjelder fra kastet til ballen lander, altså omtrent $D_h=[0,\,2,5]$. For større $t$ blir $h$ negativ, som om ballen fortsatte ned gjennom bakken. Regningen protesterer ikke, så det må vi gjøre selv.`] },
+      { feil: D`$f(0)=2$ betyr at grafen skjærer $x$-aksen i 2.`, rett: D`$f(0)=2$ betyr at $x=0$ gir $y=2$. Det er punktet $(0,\,2)$ på **$y$-aksen**. Skjæring med $x$-aksen i 2 skrives $f(2)=0$. En slik $x$-verdi kalles et **nullpunkt**.` },
+      { tenk: D`Hvert menneske har én høyde. Er «høyde» en funksjon av «menneske»? Er «menneske» en funksjon av «høyde»?`, svar: D`Den første er en funksjon, for hvert menneske har nøyaktig én høyde (på et gitt tidspunkt). Den andre er det ikke, for mange mennesker er 170 cm.` }
+    ], oppg: [
+      { grad: 2, sp: D`La $f(x)=5-2x$. Løs likningen $f(x)=11$, og regn ut $f(f(1))$.`, svar: D`$5-2x=11$ gir $x=-3$. $f(1)=3$, så $f(f(1))=f(3)=-1$.` },
+      { grad: 4, sp: D`Finn definisjonsmengden og verdimengden til $f(x)=3+\sqrt{x-2}$.`, svar: D`$D_f=[2,\,\infty\rangle$. En rot er aldri negativ, så $V_f=[3,\,\infty\rangle$.` },
+      { grad: 5, sp: D`Skisser en graf som passer til alt dette: $D_f=[-3,\,4]$, $V_f=[-2,\,5]$, $f(0)=3$, og $f$ har nøyaktig to nullpunkter. Forklar hvordan du tenkte.`, linjer: 5, svar: D`Mange svar er riktige. Kontroller at grafen starter i $x=-3$ og slutter i $x=4$, at laveste verdi er $-2$ og høyeste 5, at den går gjennom $(0,\,3)$, og at den treffer $x$-aksen to ganger. Den må også bestå loddrettprøven.` }
+    ] },
+  { navn: "Lineære funksjoner", ferd: ["m11-lineaer"], inn: [
+      D`En drosje koster 95 kr når du setter deg inn, og så 18 kr per kilometer. For hver kilometer øker prisen like mye, enten det er den første eller den tjuende. Slike sammenhenger gir en rett linje, og de kalles **lineære**.
+
+      $$T(x)=18x+95$$
+
+      Tallet 95 er starten, og 18 er økningen per kilometer. Alle lineære funksjoner har den samme oppbygningen.`,
+      { regel: D`En **lineær funksjon** er $f(x)=ax+b$.
+
+        **Stigningstallet** $a$ er endringen i $y$ når $x$ øker med 1. **Konstantleddet** $b$ er verdien når $x=0$, og linja skjærer $y$-aksen i $(0,\,b)$.`, navn: "Lineær funksjon" },
+      D`Hvorfor er $a$ akkurat endringen per steg? Regn ut hvor mye $f$ øker når $x$ øker med 1:
+
+      $$f(x+1)-f(x)=a(x+1)+b-(ax+b)=a$$
+
+      $x$ forsvant! Økningen er den samme uansett hvor vi er på linja, og derfor blir grafen rett. Går vi $\Delta x$ steg bortover, blir endringen $a\cdot\Delta x$. Tegnet $\Delta$ (delta) betyr «endring i». Snur vi på det, får vi formelen for stigningstallet.`,
+      { f: graf({ x: [-1, 6], y: [-1, 9], h: 290, f: [{ f: x => 1.5 * x + 1, navn: "y = 1,5x + 1", navnX: 2, ved: 1 }], linje: [{ x1: 1, y1: 2.5, x2: 5, y2: 2.5, farge: "gronn" }, { x1: 5, y1: 2.5, x2: 5, y2: 8.5, farge: "rod" }, { x1: 0, y1: 1, x2: 1, y2: 1, farge: "gronn" }], punkt: [{ x: 1, y: 2.5 }, { x: 5, y: 8.5 }] }, M => tx(M.X(3), M.Y(2.5) + 20, "Δx = 4", { f: "gronn", s: 16 }) + tx(M.X(5) + 8, M.Y(5.5), "Δy = 6", { f: "rod", s: 16, a: "start" })), t: D`Fra $(1;\,2,5)$ til $(5;\,8,5)$ er $\Delta x=4$ og $\Delta y=6$. Stigningstallet er $\frac{6}{4}=1,5$, og du får det samme med hvilke to punkter du vil.` },
+      { regel: D`Går linja gjennom $(x_1,\,y_1)$ og $(x_2,\,y_2)$, er
+
+        $$a=\frac{\Delta y}{\Delta x}=\frac{y_2-y_1}{x_2-x_1}$$
+
+        Linja med stigningstall $a$ gjennom $(x_1,\,y_1)$ er $\;y-y_1=a(x-x_1)$. Den kalles **ettpunktsformelen**.`, navn: "Stigningstall og ettpunktsformel" },
+      { eks: D`Finn funksjonsuttrykket til linja gjennom $(-2,\,7)$ og $(4,\,-5)$.`, los: [
+        D`Trekk fra i samme rekkefølge oppe og nede: $a=\frac{-5-7}{4-(-2)}=\frac{-12}{6}=-2$.`,
+        D`Stigningstallet er negativt, og det stemmer: Når vi går fra venstre mot høyre, synker $y$ fra 7 til $-5$.`,
+        D`Sett inn i ettpunktsformelen: $y-7=-2(x-(-2))$, altså $y=-2x-4+7=-2x+3$.`,
+        D`Kontroller med punktet du **ikke** brukte: $-2\cdot 4+3=-5$. Riktig.`] },
+      { feil: D`$a=\frac{4-(-2)}{-5-7}=-\frac{1}{2}$`, rett: D`Her er brøken snudd. Endringen i $y$ skal **over** brøkstreken: $a$ svarer på «hvor mye $y$ per $x$». Husk enheten på en modell: kroner per kilometer betyr kroner delt på kilometer.` },
+      D`To linjer er **parallelle** når de har samme stigningstall og ulikt konstantledd. En **vannrett** linje har $a=0$ og likningen $y=b$. En **loddrett** linje har samme $x$ hele veien, for eksempel $x=3$. Den er ikke grafen til en funksjon, og stigningstallet finnes ikke, for $\Delta x=0$ ville stått i nevneren.
+
+      ### Modeller med rette linjer
+      En lineær modell passer når noe endrer seg med *like mye* for hver enhet. Da er arbeidet alltid det samme: Finn ut hva de to tallene betyr, med enhet.`,
+      { eks: D`Et stearinlys er 24 cm langt når det tennes. Etter 3 timer er det 16,5 cm. Lag en modell for lengden $L(t)$, og finn når lyset er brent ned.`, los: [
+        D`To punkter er kjent: $(0;\,24)$ og $(3;\,16,5)$. Stigningstallet er $a=\frac{16,5-24}{3-0}=-2,5$. Lyset blir 2,5 cm kortere per time.`,
+        D`Konstantleddet er startlengden, 24 cm. Modellen er $L(t)=-2,5t+24$.`,
+        D`Lyset er brent ned når $L(t)=0$: $2,5t=24$, så $t=9,6$. Det er 9 timer og 36 minutter.`,
+        D`Modellen gjelder for $D_L=[0;\,9,6]$. Den bygger på at lyset brenner like fort hele tiden, så det må være like tykt over det hele.`] },
+      { eks: D`Et mobilabonnement koster 199 kr i måneden pluss 0,49 kr per minutt. Et annet koster 349 kr med fri ringetid. Når lønner det siste seg?`, los: [
+        D`La $x$ være antall minutter. Kostnadene er $A(x)=0,49x+199$ og $B(x)=349$.`,
+        D`Finn ut når de er like: $0,49x+199=349$ gir $0,49x=150$ og $x\approx 306$.`,
+        D`Ringer du mer enn omtrent 306 minutter i måneden, altså litt over 10 minutter hver dag, lønner det faste abonnementet seg.`] },
+      { f: graf({ x: [0, 600], y: [0, 500], steg: 100, stegY: 100, h: 230, xnavn: "min", ynavn: "kr", f: [{ f: x => .49 * x + 199, navn: "A(x) = 0,49x + 199", navnX: 330, ved: 1 }, { f: () => 349, navn: "B(x) = 349", navnX: 490, ved: -1 }], punkt: [{ x: 306.1, y: 349, farge: "rod" }] }), t: "Til venstre for krysset er A billigst, til høyre er B billigst." },
+      { tenk: D`Punktene $(1,\,3)$, $(3,\,7)$ og $(8,\,17)$ er gitt. Hvordan kan du avgjøre om de ligger på samme linje uten å tegne?`, svar: D`Regn ut stigningstallet mellom to og to. Fra 1 til 3 er det $\frac{4}{2}=2$, og fra 3 til 8 er det $\frac{10}{5}=2$. De er like, så punktene ligger på samme linje, $y=2x+1$.` }
+    ], oppg: [
+      { grad: 2, sp: D`En linje går gjennom $(3,\,1)$ og er parallell med $y=-4x+9$. Finn likningen.`, svar: D`$y-1=-4(x-3)$ gir $y=-4x+13$.` },
+      { grad: 4, sp: D`Lufttemperaturen synker omtrent 6,5 grader per kilometer oppover. Det er 14 grader ved foten av et fjell, 300 moh. Lag en modell for temperaturen $x$ meter over havet. Når passerer vi null grader?`, svar: D`$a=-0,0065$ grader per meter. $T(x)=14-0,0065(x-300)=-0,0065x+15,95$. $T(x)=0$ gir $x\approx 2450$ moh.` },
+      { grad: 5, sp: D`Vis at linja gjennom $(a,\,a^2)$ og $(b,\,b^2)$ har stigningstallet $a+b$ når $a\neq b$.`, svar: D`$\frac{b^2-a^2}{b-a}=\frac{(b-a)(b+a)}{b-a}=a+b$. (Vi bruker konjugatsetningen, se kapittel 5.)` }
+    ] },
+  { navn: "Ditt første program: en verditabell", km: "KM12756", inn: [
+      D`En verditabell er enkel å lage for hånd med fire–fem verdier. Skal du ha hundre, er det en jobb for en datamaskin. Her skriver vi et program i **Python**. Alle programmene i boka er korte nok til å skrives av, og du bør gjøre det. Du lærer mer av å skrive ett program og få det til å virke enn av å lese ti.
+
+      Du trenger et sted å skrive koden, for eksempel et program på PC-en eller en nettside med Python-editor som skolen bruker. Skriv koden, kjør den og sammenlign med utskriften her.`,
+      { f: kode(["def f(x):", "    return x**2 - 2*x - 1", "", "for x in range(-1, 5):", "    print(x, f(x))"], { ut: ["-1 2", "0 -1", "1 -2", "2 -1", "3 2", "4 7"] }), t: D`Verditabell for $f(x)=x^2-2x-1$, den samme funksjonen som tidligere i kapitlet.` },
+      D`### Linje for linje
+      - **Linje 1 og 2** lager funksjonen. **def** betyr «definer», og **return** sier hva som skal komme ut. Én stjerne er gange, og to stjerner etter hverandre er potens. Python forstår ikke $2x$ uten gangetegn.
+      - **Linje 4** er en **løkke**. Den gjør det samme flere ganger, med $x=-1$, $0$, $1$, $2$, $3$ og $4$. Merk at **range(-1, 5)** stopper *før* 5.
+      - **Linje 5** skriver ut $x$ og $f(x)$ ved siden av hverandre.
+
+      **Innrykket** foran linje 2 og 5 er ikke pynt. Det forteller Python hva som hører til funksjonen og løkka. Bruk fire mellomrom. Kolonet på slutten av linje 1 og 4 må også være med.`,
+      { eks: D`Endre programmet så det skriver ut verdiene for $x=0$, $0,5$, $1$ og opp til 3.`, los: [
+        D`**range** kan bare telle med hele tall. Vi lar derfor en teller $i$ gå fra 0 til 6 og regner ut $x$ som halvparten av den.`,
+        { t: D`Funksjonen er den samme. Bare løkka endres:`, f: kode(["def f(x):", "    return x**2 - 2*x - 1", "", "for i in range(7):", "    x = i * 0.5", "    print(x, f(x))"], { ut: ["0.0 -1.0", "0.5 -1.75", "1.0 -2.0", "1.5 -1.75", "2.0 -1.0", "2.5 0.25", "3.0 2.0"] }) },
+        D`Python bruker **punktum** i desimaltall, ikke komma. Skriver du 0,5, tror Python at det er to tall.`,
+        D`Mellom $x=2$ og $x=2,5$ skifter $f$ fortegn. Der må det være et nullpunkt. Å lete etter fortegnsskifter i en tabell er en metode vi bygger videre på i kapittel 14.`] },
+      { feil: D`return 2x + 1`, rett: D`Python svarer med en feilmelding: **SyntaxError**. Det må stå **2\*x + 1**. Les alltid den siste linja i en feilmelding, og se hvilket linjenummer den viser til. Feilen er ofte på linja før.` },
+      D`### Hva er programmet godt for?
+      En graftegner lager fine tabeller og grafer uten at du skriver kode. Hvorfor programmere da? Fordi du kan spørre om ting graftegneren ikke har en knapp for. Her leter vi etter det minste hele tallet $x$ der taxituren $T(x)=18x+95$ blir dyrere enn 500 kr:`,
+      { f: kode(["x = 0", "while 18*x + 95 <= 500:", "    x = x + 1", "print(\"Mer enn 500 kr fra\", x, \"km\")"], { ut: ["Mer enn 500 kr fra 23 km"] }), t: "En løkke som fortsetter så lenge noe er sant." },
+      D`Ordet **while** betyr «så lenge». Programmet starter på 0 og øker $x$ med 1 så lenge prisen er 500 kr eller mindre. Når betingelsen ikke lenger er sann, går det videre til linje 4. Legg merke til linje 3: I matematikk er $x=x+1$ umulig, men i Python betyr likhetstegnet «regn ut det til høyre og lagre det i $x$».
+
+      Vi kan kontrollere med en ulikhet: $18x+95>500$ gir $x>22,5$, og det minste hele tallet er 23.`,
+      { tenk: D`Hva ville skjedd hvis linje 3 manglet i det siste programmet?`, svar: D`$x$ ville vært 0 for alltid, så betingelsen ville alltid vært sann. Programmet stopper aldri. Det kalles en evig løkke, og du må avbryte det selv.` }
+    ], oppg: [
+      { grad: 2, sp: D`Skriv et program som lager en verditabell for $g(x)=3x-7$ for $x=0,\,1,\,2,\,…,\,10$. For hvilken $x$ blir verdien positiv første gang?`, svar: D`Som programmet i teksten, med **return 3\*x - 7** og **range(11)**. $g(2)=-1$ og $g(3)=2$, så det skjer ved $x=3$.` },
+      { grad: 3, sp: D`Et beløp på 1000 kr vokser med 4 % i året. Skriv et program med **while** som finner hvor mange år det tar før beløpet er doblet.`, svar: D`**b = 1000**, **n = 0**, og så **while b < 2000:** med **b = b\*1.04** og **n = n + 1** inni. Skriv ut **n**. Svaret er 18 år.` },
+      { grad: 4, sp: D`Hva skriver programmet ut? Svar uten å kjøre det.`, f: kode(["s = 0", "for i in range(1, 5):", "    s = s + i**2", "print(s)"]), svar: D`Det summerer kvadrattallene $1+4+9+16=30$.` }
+    ] },
+  { navn: "Test deg selv", km: "KM12768 KM12757", inn: [
+      D`I dette kapitlet har det samme innholdet dukket opp i fire drakter: tekst, tabell, graf og formel. Mange oppgaver går ut på å bytte drakt. Tabellen under er en oversikt over hva du leter etter i hver av dem når funksjonen er lineær.`,
+      { tab: [["", "Stigningstallet a", "Konstantleddet b"], ["Tekst", "Prisen per enhet, farten, økningen per år", "Startverdien, fastprisen"], ["Tabell", D`Økningen i $y$ når $x$ øker med 1`, D`Verdien ved $x=0$`], ["Graf", "Hvor mye linja stiger for ett steg bortover", D`Skjæringen med $y$-aksen`], ["Formel", D`Tallet foran $x$`, D`Tallet uten $x$`]], t: "Den samme informasjonen i fire drakter" },
+      { eks: D`Tabellen viser vannstanden i et basseng som tappes. Undersøk om en lineær modell passer, og finn når bassenget er tomt.`, navn: "Fra tabell til modell", f: F.tabell([["Tid (min)", "0", "10", "25", "40"], ["Høyde (cm)", "180", "165", "142,5", "120"]], {}), los: [
+        D`Tidsstegene er ulike, så vi kan ikke bare se på forskjellene. Vi må regne ut endring *per minutt*.`,
+        D`Fra 0 til 10: $\frac{165-180}{10}=-1,5$. Fra 10 til 25: $\frac{142,5-165}{15}=-1,5$. Fra 25 til 40: $\frac{120-142,5}{15}=-1,5$.`,
+        D`Endringen per minutt er den samme hele veien, så en lineær modell passer: $h(t)=-1,5t+180$.`,
+        D`Tomt basseng betyr $h(t)=0$: $t=\frac{180}{1,5}=120$. Bassenget er tomt etter 2 timer, dersom vannet renner like fort hele tiden. I virkeligheten renner det saktere når trykket blir mindre, så dette er nok et litt for lavt anslag.`] },
+      { eks: D`En funksjon er gitt ved $f(x)=\frac{1}{2}x-3$ med $D_f=[-2,\,10]$. Finn nullpunktet og verdimengden. For hvilke $x$ er $f(x)<1$?`, navn: "Alt om én linje", los: [
+        D`Nullpunkt: $\frac{1}{2}x-3=0$ gir $x=6$. Tallet er i definisjonsmengden, så det er et gyldig nullpunkt.`,
+        D`Linja stiger, så den laveste verdien er i venstre endepunkt og den høyeste i høyre: $f(-2)=-4$ og $f(10)=2$. Derfor er $V_f=[-4,\,2]$.`,
+        D`$\frac{1}{2}x-3<1$ gir $\frac{1}{2}x<4$ og $x<8$. Vi må holde oss i definisjonsmengden: $x\in[-2,\,8\rangle$.`] },
+      { f: graf({ x: [-3, 11], y: [-5, 3], h: 220, f: [{ f: x => .5 * x - 3, fra: -2, til: 10, navn: "f", navnX: 9, ved: 1 }], linje: [{ x1: -3, y1: 1, x2: 11, y2: 1, farge: "oransje", stiplet: true }], punkt: [{ x: -2, y: -4 }, { x: 10, y: 2 }, { x: 8, y: 1, hul: true, farge: "rod" }, { x: 6, y: 0, farge: "gronn" }] }, M => tx(M.X(-1.4), M.Y(1) - 7, "y = 1", { f: "oransje", s: 15 })), t: D`Grafen til $f$ i eksemplet. $f(x)<1$ der grafen ligger under den stiplede linja.` },
+      D`Når du tegner en rett linje for hånd, holder det med to punkter, men ta alltid et tredje som kontroll. Ligger ikke alle tre på linje, har du regnet feil et sted. Sett navn på aksene med enhet, og velg en skala der grafen fyller mesteparten av arket. En graf uten navn på aksene kan ikke leses av andre, og på eksamen trekker det ned.`,
+      D`Spør deg også om det er meningsfullt å tegne en sammenhengende linje. Prisen på $x$ konsertbilletter er bare definert for hele tall, så egentlig er grafen en rekke prikker. Vi tegner ofte linja likevel fordi det er enklere å lese, men et svar som «12,7 billetter» må rundes av med omtanke. Har du råd til 12,7 billetter, får du 12. Trenger du 12,7 busser, må du bestille 13.
+
+      Når du har funnet et funksjonsuttrykk, bør du alltid teste det på et tall du kjenner fra før. Sett inn startverdien, eller et av punktene i oppgaven. Det tar ti sekunder, og det avslører både fortegnsfeil og ombyttede tall. Gjør det også når du har brukt et digitalt verktøy, for verktøyet vet ikke hva tallene skulle bety.`
+    ], oppg: [
+      { grad: 1, sp: UTEN + D`La $f(x)=3x^2-x$. Regn ut $f(2)$ og $f(-1)$.`, svar: D`$f(2)=10$ og $f(-1)=4$` },
+      { grad: 1, sp: UTEN + D`Hva er stigningstallet og konstantleddet til $y=\frac{5-2x}{4}$?`, svar: D`$y=-\frac{1}{2}x+\frac{5}{4}$, så $a=-\frac{1}{2}$ og $b=\frac{5}{4}$.` },
+      { grad: 2, sp: UTEN + D`Finn linja gjennom $(2,\,3)$ og $(6,\,1)$. Hvor skjærer den $x$-aksen?`, svar: D`$a=\frac{1-3}{6-2}=-\frac{1}{2}$. $y=-\frac{1}{2}x+4$. Den skjærer $x$-aksen i $x=8$.` },
+      { grad: 2, sp: UTEN + D`Finn definisjonsmengden til $f(x)=\frac{3}{\sqrt{5-x}}$.`, svar: D`Vi trenger $5-x>0$ (null er heller ikke lov, for vi deler på roten). $D_f=\langle\leftarrow,\,5\rangle$, altså $x<5$.` },
+      { grad: 3, sp: UTEN + D`En funksjon $f$ er lineær, $f(1)=4$ og $f(4)=-2$. Finn $f(10)$.`, svar: D`$a=\frac{-2-4}{3}=-2$. Fra 4 til 10 synker $f$ med 12, så $f(10)=-14$.` },
+      { grad: 3, sp: MED + D`En idrettshall kan leies for 1500 kr pluss 450 kr per time, eller for 750 kr per time uten fastpris. Sett opp to modeller, og finn når det første tilbudet er billigst.`, svar: D`$A(x)=450x+1500$ og $B(x)=750x$. De er like når $300x=1500$, altså $x=5$. A er billigst ved leie i mer enn 5 timer.` },
+      { grad: 4, sp: UTEN + D`Trekanten med hjørner i origo, $(a,\,0)$ og $(0,\,b)$ har arealet 12. Hypotenusen ligger på linja $y=-\frac{2}{3}x+b$, der $b>0$. Finn $b$.`, svar: D`Linja skjærer $x$-aksen når $x=\frac{3b}{2}$, så $a=\frac{3b}{2}$. Arealet er $\frac{1}{2}\cdot\frac{3b}{2}\cdot b=\frac{3b^2}{4}=12$. Da er $b^2=16$ og $b=4$.` },
+      { grad: 4, sp: MED + D`Folketallet i Norge var 5 165 802 i 2015 og 5 594 340 i 2025 (1. januar, SSB). Lag en lineær modell, og bruk den til å anslå folketallet i 2026. Sammenlign med det riktige tallet, 5 627 400.`, svar: D`$a=\frac{5\,594\,340-5\,165\,802}{10}\approx 42\,854$ per år. For 2026: $5\,594\,340+42\,854\approx 5\,637\,200$. Det er omtrent 9800 for mye, under 0,2 % feil.` },
+      { grad: 5, sp: UTEN + D`La $f(x)=ax+b$, der $a\neq 0$. Vis at $f\left(\frac{p+q}{2}\right)=\frac{f(p)+f(q)}{2}$ for alle tall $p$ og $q$. Gjelder det også for $g(x)=x^2$?`, linjer: 4, svar: D`Begge sider blir $\frac{a(p+q)}{2}+b$. For $g$ holder det med ett moteksempel: $p=0$, $q=2$ gir $g(1)=1$, mens gjennomsnittet er $\frac{0+4}{2}=2$.` }
+    ] }
+  ],
+  sam: [
+    D`En funksjon gir nøyaktig én verdi ut for hver tillatt verdi inn. Grafen er alle punktene $(x,\,f(x))$.`,
+    D`$D_f$ er alle $x$ som er lov, $V_f$ er alle verdiene som kommer ut. Se opp for null i nevneren og negative tall under roten.`,
+    D`$[a,\,b]$ har med endepunktene, $\langle a,\,b\rangle$ har dem ikke med.`,
+    D`$f(x)=ax+b$: $a=\frac{\Delta y}{\Delta x}$ er endringen per steg, og $b$ er verdien ved $x=0$.`,
+    D`Ettpunktsformelen: $y-y_1=a(x-x_1)$.`,
+    D`I Python lager **def** en funksjon, **for** gjentar et bestemt antall ganger, og **while** gjentar så lenge noe er sant.`] }
 ]);
 }

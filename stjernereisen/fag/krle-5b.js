@@ -41,7 +41,7 @@ const sortO = (t0, n, r) => {
   const ut = t.kurver.flatMap((_, i) => r.trekk(l.filter(x => x.k === i), 1)); for (const x of r.bland(l)) if (ut.length < Math.max(m + 1, n + 3) && !ut.includes(x)) ut.push(x);
   const g = ut.filter(x => x.h).slice(0, 3); return { type: "sorter", sp: t.sort || "Sorter i riktig kurv.", kurver: t.kurver, ting: r.bland(ut).map(x => [x.t, x.k]), hint: t.hint, losning: t.kurver.map((q, i) => `**${q}:** ${ut.filter(x => x.k === i).map(x => x.t).join(" · ")}`).join("\n") + (g.length ? "\n" + g.map(x => punktum(x.h)).join(" ") : "") };
 };
-const santO = (S, n, r) => { const l = r.trekk(S.filter(x => Math.abs(x.n - n) < 2), n < 3 ? 4 : 5), k = r.hel(2, l.length - 1), f = l.slice(k); return { type: "flervalg", sp: "Hvilke påstander stemmer?", riktige: l.slice(0, k).map(x => x.ja), feil: f.map(x => x.nei), hint: "Ta én påstand om gangen. Ett galt ord er nok til at den ikke stemmer.", losning: f.map(x => `«${x.nei}» stemmer ikke. Slik er det: ${x.ja}`).join("\n") }; };
+const santO = (S, n, r) => { const l0 = S.filter(x => Math.abs(x.n - n) < 2), l = r.trekk(l0.length > 5 ? l0 : S.filter(x => Math.abs(x.n - n) < 3), n < 3 ? 4 : 5), k = r.hel(2, l.length - 1), f = l.slice(k); return { type: "flervalg", sp: "Hvilke påstander stemmer?", riktige: l.slice(0, k).map(x => x.ja), feil: f.map(x => x.nei), hint: "Ta én påstand om gangen. Ett galt ord er nok til at den ikke stemmer.", losning: f.map(x => `«${x.nei}» stemmer ikke. Slik er det: ${x.ja}`).join("\n") }; };
 const rekkeO = (K, n, r) => { const [, sp, l, hint, los] = r.av(K.filter(x => x[0].includes(n))), sv = D(l); return { type: "rekke", sp, svar: sv, hint, losning: `${los ? los + "\n" : ""}${sv.map((t, i) => `${i + 1}. ${punktum(t)}`).join("\n")}` }; };
 const fyllO = (L, n, r) => { const [, tekst, los, hint] = r.av(L.filter(x => x[0].includes(n))); return { type: "fyll", sp: "Velg ordene som passer.", tekst, hint: hint || "Les hele setningen med hvert av ordene. Hvilket gir mening?", losning: `${tekst.replace(/\[([^|\]]+)[^\]]*\]/g, "**$1**")}${los ? "\n" + los : ""}` }; };
 // Delene i en tegning: hva heter den, trykk på den, eller finn den ut fra en beskrivelse
@@ -453,6 +453,337 @@ Den døde blir brent # kremasjon # vigsel|dåp|aqiqa
 Lover å følge barnet # fadder # imam|gjest|pilegrim
 Borgerlig, første gang # 1951 # 1736|1814|2017
 Påbudt ved lov # 1736 # 1951|1030|1912`
+});
+
+/* ============================== Å TENKE SOM EN FILOSOF ============================== */
+// Slutninger: [regel, medlem av gruppen, det som følger, en annen med samme egenskap, det som ikke følger, regelen snudd feil vei]
+const SLUTT = [["Alle fisker kan svømme.", "Torsken er en fisk.", "Torsken kan svømme", "Hunden Fant kan svømme.", "Hunden Fant er en fisk", "Alt som kan svømme, er fisker"], ["Alle fugler har fjær.", "Ugla er en fugl.", "Ugla har fjær", "Puta til bestemor har fjær.", "Puta til bestemor er en fugl", "Alt som har fjær, er fugler"], ["Alle i 5A har gul lue.", "Kari går i 5A.", "Kari har gul lue", "Læreren har gul lue.", "Læreren går i 5A", "Alle med gul lue går i 5A"], ["Alle roser trenger vann.", "Blomsten i vasen er en rose.", "Blomsten i vasen trenger vann", "Kaktusen trenger vann.", "Kaktusen er en rose", "Alt som trenger vann, er roser"], ["Alle i sjakklubben liker spill.", "Jon er med i sjakklubben.", "Jon liker spill", "Ine liker spill.", "Ine er med i sjakklubben", "Alle som liker spill, er med i sjakklubben"], ["Alle biler har hjul.", "Taxien er en bil.", "Taxien har hjul", "Sykkelen har hjul.", "Sykkelen er en bil", "Alt som har hjul, er biler"], ["Alle munkene i klosteret står opp tidlig.", "Bror Lars er munk i klosteret.", "Bror Lars står opp tidlig", "Bakeren står opp tidlig.", "Bakeren er munk i klosteret", "Alle som står opp tidlig, er munker"], ["Alle bøkene på hylla er tunge.", "Atlaset står på hylla og er en bok.", "Atlaset er tungt", "Kofferten er tung.", "Kofferten er en bok", "Alt som er tungt, er bøker"], ["Alle dragene i eventyret spytter ild.", "Snork er en drage i eventyret.", "Snork spytter ild", "Vulkanen spytter ild.", "Vulkanen er en drage", "Alt som spytter ild, er drager"], ["Alle planeter er runde.", "Mars er en planet.", "Mars er rund", "Ballen er rund.", "Ballen er en planet", "Alt som er rundt, er planeter"], ["Alle filosofer stiller spørsmål.", "Hypatia var filosof.", "Hypatia stilte spørsmål", "Dommeren stiller spørsmål.", "Dommeren er filosof", "Alle som stiller spørsmål, er filosofer"], ["Alle synagoger er gudshus.", "Huset på hjørnet er en synagoge.", "Huset på hjørnet er et gudshus", "Moskeen er et gudshus.", "Moskeen er en synagoge", "Alle gudshus er synagoger"]];
+const sluttO = (n, r) => {
+  const [regel, med, ja, annen, nei, snudd] = r.av(SLUTT), form = n < 3 ? r.av(["ja", "nei"]) : r.av(["ja", "nei", "nei", "snudd", "snudd"]);
+  if (form === "snudd") return { type: "valg", sp: `**Dette vet du:** ${regel} ${med} ${annen}\n\nHvilken setning kan du være **sikker** på?`, svar: ja, feil: [nei, snudd], hint: "Tegn en ring for gruppen. Hvem vet du at er inni ringen?", losning: `«${ja}» følger av de to første setningene. «${snudd}» er regelen snudd feil vei, og det har ingen sagt.` };
+  return { type: "valg", sp: `**Dette vet du:** ${regel} ${form === "ja" ? med : annen}\n\n**Slutning:** Altså: ${form === "ja" ? ja : nei}.\n\nHolder slutningen?`, valg: ["Ja, det må være slik", "Nei, det kan vi ikke vite"], svar: form === "ja" ? "Ja, det må være slik" : "Nei, det kan vi ikke vite", hint: "Tegn en ring for gruppen. Hvem vet du at er inni ringen?", losning: form === "ja" ? `Når regelen gjelder **alle** i gruppen, gjelder den her også. Slutningen holder.` : `Regelen sier noe om alle i gruppen, men ikke at **bare** de er slik. Derfor holder ikke slutningen.` };
+};
+Object.assign(FIG, {
+  arg: () => F.flyt(["Påstand: Alle bør få prøve seg på laget", "Fordi: Man blir ikke god uten å få øve", "Innvending: Men da kan laget tape"]),
+  skip: () => F.flyt(["Skipet til Theseus seiler i mange år", "Hver planke som råtner, byttes ut", "Til slutt er ingen gamle planker igjen", "Er det fortsatt det samme skipet?"]),
+  apent: () => F.tabell([["Lukket spørsmål", "Åpent spørsmål"], ["Hvor høy er døra?", "Hva er skjønnhet?"], ["Hvem vant kampen?", "Hva er rettferdig?"], ["man kan måle eller slå opp", "man må tenke og begrunne"]]),
+  svane: () => F.kilde("I Europa trodde folk lenge at alle svaner var hvite. I 1697 så nederlandske sjøfolk svarte svaner i Australia.", { slag: "Fra historien" }),
+  prat: () => F.chat([["Ravi", "En god venn er alltid enig med deg."], ["Tuva", "Broren min sa fra da jeg tok feil. Han er en god venn."], ["Ravi", "Ok, da må jeg si det annerledes."]]),
+  regel: () => F.kilde("Regel i klubben: Ingen kjøretøy i parken.", { slag: "plakat", tenkt: true })
+});
+femte({
+  id: "kr5-tenke", navn: "Tenk som en filosof", ikon: "🧠", om: "Påstander, begrunnelser, moteksempler og tankeeksperimenter: verktøyene til filosofene.",
+  forklar: () => [
+    { t: "**Filosofi** er gresk og betyr «kjærlighet til visdom». Filosofer stiller spørsmål som ikke kan slås opp: *Hva er rettferdig? Er alt som er lov, også riktig? Når er jeg den samme?* Du trenger ikke være gammel for å gjøre det. Du trenger **verktøy**.", f: FIG.apent() },
+    { t: "Verktøy 1 er **begrunnelsen**. En *påstand* er noe du mener. Den blir et *argument* når du legger til en grunn: «… fordi …». En god grunn handler om saken og ikke om den som snakker. Den gode filosofen leter også etter *innvendinger* mot seg selv.", f: FIG.arg() },
+    { t: "Verktøy 2 er **moteksempelet**. Hvis noen sier «alle» eller «aldri», trengs det bare *ett* eksempel som ikke passer, så må påstanden endres. Det skjedde med svanene:", f: FIG.svane() },
+    { t: "Verktøy 3 er **definisjonen**: å si nøyaktig hva et ord betyr. Er en rullestol et *kjøretøy*? Er en lekebil det? Mange krangler skyldes at folk bruker det samme ordet om ulike ting.", f: FIG.regel() },
+    { t: "Verktøy 4 er **tankeeksperimentet**. Man finner på en situasjon for å teste en idé. Et av de eldste er 2000 år gammelt og handler om skipet til Theseus. Hva mener du? Og hva om noen bygde et nytt skip av de *gamle* plankene?", f: FIG.skip() },
+    { t: "Platon laget et tankeeksperiment om fanger i en **hule**. De har bare sett skygger hele livet, og tror at skyggene er virkeligheten. Så slipper én fri. Trykk deg gjennom bildet, og tenk: Hva er «skygger» i ditt liv? Kan det være rykter eller filtre på nettet?", f: F.bilde("hule", { utforsk: true }) },
+    { t: "**Husk:** Å skifte mening når du hører en bedre grunn, er ikke å tape. Det er å *lære*. **Vanlig feil:** å si «det er bare min mening» og stoppe der. Filosofien begynner når noen spør: *Hvorfor mener du det?*", f: FIG.prat() }
+  ],
+  DEL: [{ g: "2345", b: "hule", k: "fanger skygger baerere baal fri sol", t: { fanger: "De har bare sett rett fram hele livet.", skygger: "Noen tror at dette er den virkelige verden.", baerere: "De holder opp figurer uten at noen vet det.", baal: "Lyset inne i fjellet kommer herfra.", fri: "En som har fått se mer enn de andre.", sol: "Et bilde på sannheten, langt utenfor mørket." }, hint: "Hva ser de som sitter, og hva ser den som går ut?" }],
+  B: `påstand # noe du sier at er slik
+begrunnelse # en grunn til at du mener noe
+argument # en påstand med en grunn bak
+innvending # en grunn til at noe kanskje er feil
+moteksempel # ett tilfelle som viser at «alle» ikke stemmer
+definisjon # en nøyaktig forklaring på hva et ord betyr
+tankeeksperiment # en oppdiktet situasjon som tester en idé
+filosofi # kjærlighet til visdom
+åpent spørsmål # et spørsmål man må tenke og begrunne for å svare på
+lukket spørsmål # et spørsmål med ett svar som kan slås opp
+å konkludere # å si hva man kommer fram til
+fordom # noe man mener om noen uten å kjenne dem
+å reflektere # å tenke grundig over noe`,
+  Q: `1 # Hvilket spørsmål er **filosofisk**? # Hva er en god venn? # Hvor mange elever går det i klassen?|Hva koster en bolle på butikken?|Når begynner sommerferien i år? # Du kan ikke måle det eller slå det opp. Du må tenke og gi grunner. # Hvilket av dem kan du ikke finne svaret på i en tabell? # apent
+1 # Hva betyr ordet **filosofi**? # Kjærlighet til visdom # Frykt for det ukjente|Læren om stjernene|Kunsten å vinne krangler # Filo er venn eller kjærlighet, og sofia er visdom. # Ordet er satt sammen av to greske ord.
+1 # Hva må du legge til for at en påstand skal bli et **argument**? # En grunn # Et utropstegn|En høyere stemme|Et vanskelig ord # Ordet «fordi» er en god hjelp. # Hvilket ord kommer ofte etter «jeg mener det …»?
+1 # «Alle fugler kan fly.» Hvilket dyr er et **moteksempel**? # Pingvinen # Ørnen ~ Ørnen flyr, så den passer med påstanden.|Flaggermusen ~ Den flyr, men er ikke en fugl.|Haien ~ Haien er ikke en fugl. # Pingvinen er en fugl som ikke kan fly. Da kan det ikke gjelde alle. # Det må være en fugl, og den må ikke kunne fly.
+1 # Hva er et **åpent** spørsmål? # Ett man må tenke over # Ett man svarer ja eller nei på|Ett som bare læreren kan svare på|Ett som står i en gammel bok # «Hva er rettferdig?» er åpent. «Hva heter hovedstaden?» er lukket. # Kan man bli ferdig med det på to sekunder?
+2 # «Vi bør ha lengre friminutt.» Hvilken fortsettelse gjør det til et **godt** argument? # … fordi vi konsentrerer oss bedre etterpå # … fordi alle som er uenige, er teite|… og det mener jeg helt bestemt|… for det har jeg alltid ment # En god grunn handler om saken og kan undersøkes. # Hvilken fortsettelse gir en grunn som kan sjekkes?
+2 # Hvor mange svarte svaner trengs det for å vise at «alle svaner er hvite» er feil? # Én # Omtrent hundre|Flere enn de hvite|Det kan ikke vises # Ett eneste moteksempel er nok når noen sier «alle». # Tenk på hva ordet «alle» lover. # svane
+2 # Parken har regelen på plakaten. Hvilket spørsmål må man svare på **først**? # Hva regner vi som et kjøretøy? # Hvor mange trær er det i parken?|Hvem malte plakaten i parken?|Hva heter han som klipper gresset? # Er en barnevogn et kjøretøy? Uten en definisjon vet ingen hva regelen betyr. # Hvilket ord i regelen kan bety flere ting? # regel
+2 # Hva er et **tankeeksperiment**? # En tenkt situasjon som tester en idé # Et forsøk med væsker og glass|En prøve i hodet på hvor fort man regner|En drøm man har hatt mange ganger # Man trenger ikke gjøre det på ordentlig. Man spør: Hva om? # Hvor foregår et slikt eksperiment?
+2 # Hva spør skipet til Theseus om? # Når noe slutter å være det samme # Hvor fort et skip kan seile|Hvilket tre som er best til planker|Hvem som eide det første skipet # Du kan bruke det på deg selv: Kroppen din skifter ut nesten alt, men du er fortsatt deg. Hvorfor? # Hva er nytt, og hva er gammelt, til slutt? # skip
+3 # «Du kan ikke mene noe om fotball, for du er dårlig i det.» Hva er galt med dette argumentet? # Det går på personen, ikke på saken # Det mangler et vanskelig fagord|Det er for kort til å være et argument|Det handler om fotball og ikke filosofi # En som er dårlig i fotball, kan likevel ha et godt poeng om reglene. # Svarer det på det den andre sa?
+3 # Hva gjør Ravi **riktig** til slutt i chatten? # Han endrer påstanden når den ikke holder # Han gir opp og slutter å snakke|Han holder på det han sa først|Han sier at broren til Tuva ikke er en god venn # Moteksempelet viste at definisjonen ikke var god nok. Da er det klokt å lage en bedre. # Hva sier han i den siste linjen? # prat
+3 # «Alle gjør det, så da er det greit.» Hvorfor er det en **svak** grunn? # Mange kan gjøre noe som er galt # Man kan aldri vite hva andre gjør|Det er bare voksne som kan si det|Greit er ikke et ordentlig ord # Før i tiden syntes mange at slaveri var greit. Antallet gjør det ikke riktig. # Kan flertallet ta feil?
+3 # Hva er en **innvending**? # En grunn til at noe kanskje er feil # En grunn til at noe helt sikkert er riktig|Et spørsmål man ikke får svare på|En avslutning på en lang tale # Den som finner innvendinger mot sin egen mening, blir en bedre tenker. # Hva er den nederste boksen i figuren? # arg
+3 # Hva er det beste **moteksempelet** mot «det er alltid galt å lyve»? # Å si noe som ikke er sant for å redde et liv # Å lyve for å få den største kakebiten|Å si at jorda er flat fordi man tror det|Å fortelle sannheten selv om det er vanskelig # Mange mener at det kan være rett å lyve til en som vil skade noen. Andre holder likevel på at løgn er galt. # Finn et tilfelle der mange ville sagt at løgnen var rett.
+3 # Hva er «skyggene» et bilde på i hulen til Platon? # Det vi tror er sant, uten å ha undersøkt det # Det som skjer når sola går ned om kvelden|Det dyrene ser når de er ute om natten|Det vi vet helt sikkert fordi vi har målt det # Fangene har aldri sett noe annet. Platon ville at vi skulle undersøke og tenke selv. # Hva vet fangene om det de ser?
+4 # Den som slipper ut av hulen, går tilbake og forteller. De andre ler. Hva vil Platon vise? # At det er vanskelig å få folk til å tenke nytt # At man aldri bør hjelpe andre mennesker|At det alltid er tryggest å bli der man er|At fangene har best syn når det er mørkt # Det kan være ubehagelig å høre at det man alltid har trodd, er feil. # Hvordan ville du ha reagert hvis noen sa at alt du ser, er skygger?
+4 # «Hvis vi får lov til å tygge tyggis, kommer alle til å slutte å gjøre lekser.» Hva er svakheten? # Det ene fører ikke nødvendigvis til det andre # Tyggis er ikke nevnt i skolereglene|Lekser er et lukket spørsmål|Påstanden har for få ord # Argumentet hopper over mange steg. Man må vise hvordan det ene fører til det andre. # Hvor mange ting måtte skje på veien?
+4 # Hvilken definisjon av **en stol** er best? # Et møbel som er laget for at én person skal sitte på det # Noe med fire bein ~ Da er et bord og en hund også stoler.|Noe man kan sitte på ~ Da er et gjerde og en stein også stoler.|Et møbel av tre ~ Da er en hylle en stol, mens en plaststol ikke er det. # En god definisjon tar med alt som skal være med, og ikke noe mer. # Prøv å finne moteksempler til hver av dem.
+4 # To elever krangler om hvorvidt dataspill er **sport**. Hva kan hjelpe mest? # Å bli enige om hva de legger i ordet sport # Å spørre hvem som roper høyest|Å telle hvem som har flest venner|Å bestemme seg for å aldri snakke om det igjen # Ofte er folk mindre uenige enn de tror når ordene er klare. # Hvilket verktøy handler om hva ord betyr?
+4 # Hvilket av disse er **både** en påstand og en begrunnelse? # Hunder bør gå i bånd, for noen er redde for dem # Hunder bør gå i bånd uansett hva noen sier|Hvorfor må hunder egentlig gå i bånd?|Noen hunder er små, og andre er store # «For» viser at det kommer en grunn. # Se etter ord som «for», «fordi» og «siden».
+5 # «Ingenting er helt sikkert.» Hva kan en filosof svare? # Er du helt sikker på det? # Hvor gammel er du egentlig?|Det har jeg lest i en bok.|Da slutter vi å snakke sammen. # Påstanden rammer seg selv: Hvis ingenting er sikkert, er heller ikke den det. # Bruk påstanden på seg selv.
+5 # I skip-tankeeksperimentet bygger noen et nytt skip av alle de **gamle** plankene. Hvilket argument sier at dette er det ekte skipet? # Det er laget av akkurat de samme tingene # Det har vært i bruk uten stopp hele tiden|Det har de samme seilerne om bord i dag|Det er finere enn det skipet som ble reparert # Det andre skipet har vært i bruk hele tiden, og det er argumentet for *det*. Filosofer er fortsatt uenige. # Hva er likt mellom det gamle og det nybygde? # skip
+5 # Hva er det **mest** filosofiske du kan gjøre når en venn sier noe du er uenig i? # Spørre hvorfor han mener det # Finne på en grunn til å gå|Si at alle meninger er like gode|Vente til han blir sliten # Da får du vite om grunnen er god. Å si at alle meninger er like gode, stopper tenkningen. # Hvilket svar får samtalen til å gå videre?
+5 # «En handling er god når den gjør folk glade.» Hvilket moteksempel er **sterkest**? # Å lure alle med en hyggelig løgn # Å gi en gave som blir satt pris på|Å bake kake til hele klassen|Å glemme bursdagen til en venn # Folk blir glade, men mange vil likevel si at det var galt. Da er kanskje ikke glede alt som teller. # Finn noe som gjør folk glade, men som likevel virker galt.
+5 # Hva er forskjellen på en **mening** og en **begrunnet** mening? # Den begrunnede kan diskuteres # Den begrunnede er alltid riktig|Meningen er alltid feil|Den begrunnede er alltid lengre # Når grunnene ligger på bordet, kan andre undersøke dem, og du kan finne ut om de holder. # Hva får andre vite når du sier hvorfor?`,
+  T: [{ sp: "Er spørsmålet åpent (filosofisk) eller lukket?", kurver: ["Åpent", "Lukket"], hva: ["er åpne, filosofiske spørsmål", "er lukkede spørsmål"], hint: "Kan du måle det, telle det eller slå det opp? Da er det lukket.", ting: `0 # Hva er et godt liv?
+0 # Kan det være rett å bryte en regel?
+0 # Hva gjør deg til deg?
+0 # Er det mulig å være helt fri?
+0 # Finnes det noe som er vakkert for alle?
+0 # Har dyr rettigheter?
+0 # Kan en datamaskin tenke? # Det er avhengig av hva vi mener med å tenke # 2
+0 # Er det verre å lyve enn å tie? # # 2
+1 # Hvor mange tangenter har et piano?
+1 # Hvem skrev under Grunnloven?
+1 # Hvor langt er det til månen?
+1 # Når ble skolen bygd?
+1 # Hvilken farge har skolebussen?
+1 # Hvor mange suraer har Koranen?
+1 # Hva veier hjernen til et menneske? # Den kan måles, selv om hjernen brukes til å tenke # 2` }, { fra: 2, vekt: 3, sp: "Er dette en god grunn eller en dårlig grunn?", kurver: ["God grunn", "Dårlig grunn"], hva: ["er gode grunner", "er dårlige grunner"], hint: "Handler det om saken, og kan det undersøkes?", ting: `0 # «Sykkelhjelm er lurt, for den beskytter hodet i fall.»
+0 # «Vi bør dele, for da får alle nok.»
+0 # «Jeg tror henne, for tre andre så det samme.»
+0 # «Vi bør vente, for da har vi mer informasjon.»
+0 # «Regelen er urettferdig, for den gjelder bare noen.»
+1 # «Du tar feil, for du har stygge sko.» # Den går på personen
+1 # «Det er riktig, for sånn har vi alltid gjort det.» # Vaner kan være gale # 2
+1 # «Det er sant, for jeg føler det på meg.»
+1 # «Alle andre gjør det, så da kan vi også.» # Flertallet kan ta feil
+1 # «Det er sant fordi det er sant.» # Grunnen er den samme som påstanden
+1 # «Hvis du er vennen min, er du enig med meg.» # Det er press, ikke en grunn # 2` }],
+  S: `1 # Et argument har en grunn. # Et argument er det samme som å rope.
+1 # Filosofi er gresk. # Filosofi er et samisk ord.
+2 # Ett moteksempel er nok mot «alle». # Man trenger hundre moteksempler mot «alle».
+2 # En definisjon forklarer hva et ord betyr. # En definisjon er en slags drøm.
+3 # Det kan være klokt å skifte mening. # Den som skifter mening, har alltid tapt.
+3 # Platon fortalte om fanger i en hule. # Platon bodde i en hule hele livet.
+4 # Et argument skal handle om saken. # Et argument skal handle om hvem som snakker.
+4 # Noen spørsmål har flere gode svar. # Alle spørsmål har nøyaktig ett riktig svar.
+5 # At flertallet mener noe, gjør det ikke riktig. # Det flertallet mener, er alltid riktig.
+5 # Man kan bruke filosofi på hverdagen. # Filosofi er bare for professorer.`,
+  K: `23 # Sett samtalen i riktig rekkefølge. # Ravi sier: En god venn er alltid enig med deg|Tuva kommer med et moteksempel|Ravi ser at påstanden ikke holder|Ravi lager en bedre definisjon # Noe må sies før noen kan være uenig. # Slik kommer man nærmere et godt svar.
+45 # Du skal undersøke påstanden «det er alltid rett å dele». Sett arbeidet i rekkefølge. # Finn ut hva ordene i påstanden betyr|Let etter grunner som støtter den|Let etter et moteksempel|Gjør påstanden mer presis # Begynn med ordene. # Kanskje ender du med: Det er som regel rett å dele når den andre trenger det.`,
+  L: `1 # Noe du mener, er en [påstand|definisjon]. Når du sier hvorfor, gir du en [grunn|gave].
+2 # Hvis noen sier «alle», trenger du bare [ett|hundre] moteksempel for å vise at det er [feil|riktig].
+3 # Når vi forklarer nøyaktig hva et ord betyr, lager vi en [definisjon|innvending]. En tenkt situasjon kalles et [tankeeksperiment|gjenferd].
+45 # Et godt argument handler om [saken|personen]. Den som skifter mening på grunn av en god grunn, har [lært noe|tapt].`,
+  E: [[2, 5, 2.4, sluttO]],
+  RA: `Kjærlighet til visdom # filosofi # biologi|geologi|teologi
+Noe du sier at er slik # påstand # grunn|spørsmål|regel
+«… fordi …» # grunn # påstand|definisjon|ordtak
+Slår ut «alle» # moteksempel # definisjon|gjetning|regel
+Hva et ord betyr # definisjon # innvending|konklusjon|gåte
+Tenkt situasjon # eksperiment # definisjon|fakta|ordtak
+Grunn imot # innvending # definisjon|påstand|gåte
+Kan slås opp # lukket # åpent|filosofisk|evig
+Må begrunnes # åpent # lukket|målbart|gammelt
+Fortalte om hulen # Platon # Moses|Snorre|Luther
+Det du kommer fram til # konklusjon # spørsmål|gjetning|innvending`
+});
+
+/* ============================== SOKRATES ============================== */
+// Jordmormetoden: et svar og fire oppfølgingsspørsmål. [svar, spørsmål som undersøker svaret, spørsmål som ikke gjør det]
+const SOK = [["Å være modig er å aldri være redd.", ["Kan man være redd og modig samtidig?", "Er en som ikke forstår faren, modig?"], ["Hvem er den modigste i klassen?", "Hvorfor sier du noe så dumt?"]], ["En god venn gjør alltid som du vil.", ["Hva om du vil noe som er farlig?", "Kan en god venn si nei?"], ["Hvor mange venner har du?", "Er vennen din gutt eller jente?"]], ["Rettferdig er at alle får like mye.", ["Trenger en på to år like mye mat som en på tolv?", "Hva om den ene har gjort hele arbeidet?"], ["Hvem delte ut maten i går?", "Liker du ikke å dele?"]], ["Å være klok er å vite mye.", ["Kan man vite mye og likevel gjøre dumme ting?", "Er et leksikon klokt?"], ["Hvilken karakter fikk du på prøven?", "Hvor mange bøker har du hjemme?"]], ["Lykke er å få alt man ønsker seg.", ["Har du fått noe du ønsket deg, og likevel vært misfornøyd?", "Kan en som har lite, være lykkelig?"], ["Hva ønsker du deg til jul?", "Hva kostet det siste du kjøpte?"]], ["Å være snill er å si ja til alt.", ["Er det snilt å si ja til noe som skader den andre?", "Kan et nei være snilt?"], ["Hvem sa ja til deg i går?", "Er du ikke snill, da?"]], ["Kunst er noe som er pent.", ["Kan et stygt bilde være kunst?", "Er en solnedgang kunst?"], ["Hvor mange malerier er det på museet?", "Kan du tegne en hest?"]], ["En løgn er å si noe som ikke er sant.", ["Lyver man når man tar feil uten å vite det?", "Er et eventyr en løgn?"], ["Når løy du sist?", "Hvem har den lengste nesen i eventyret?"]], ["Fri er den som ikke har noen regler.", ["Ville du turt å gå over gata uten trafikkregler?", "Kan regler gjøre noen friere?"], ["Hvor mange regler har dere på skolen?", "Når har du fri fra skolen?"]], ["Man eier det man har funnet.", ["Eier du mobilen du finner på bussen?", "Hva om den som mistet den, leter?"], ["Hvor fant du den?", "Hva slags farge har den?"]]];
+const sokO = (n, r) => { const [sv, gode, daarlige] = r.av(SOK), g = r.av(gode), andre = r.trekk(SOK.filter(x => x[0] !== sv), 1)[0]; return { type: "valg", sp: `En elev sier: «${sv}»\n\nHvilket spørsmål ville **Sokrates** stilt?`, svar: g, feil: [...daarlige, ...(n > 2 ? [r.av(["Det er helt riktig, ikke sant?", "Kan du gjenta det litt høyere?", "Har du spurt læreren om lov til å mene det?"])] : [])], hint: "Sokrates prøver om svaret holder i alle tilfeller. Han gjør ikke narr, og han ber ikke bare om fakta.", losning: `«${g}» undersøker om svaret holder. Slik må eleven tenke videre selv. Et annet godt spørsmål er: «${gode.find(x => x !== g)}»` }; };
+const FRIS = [["Skriv en liten samtale der **Sokrates** møter deg i friminuttet. Du sier: «Rettferdig er at alle får like mye.» La Sokrates stille minst to spørsmål, og la deg selv svare.", ["Sokrates stiller minst to spørsmål", "Spørsmålene prøver om svaret holder", "Du endrer eller forbedrer svaret ditt til slutt"], "Jeg: Rettferdig er at alle får like mye.\nSokrates: Trenger en baby like mye mat som deg?\nJeg: Nei, den er jo liten.\nSokrates: Er det da urettferdig at babyen får mindre?\nJeg: Nei. Da er rettferdig kanskje at alle får det de trenger."], ["Velg ett av ordene **mot**, **vennskap** eller **lykke**. Skriv først hva du mener det er. Finn så et eksempel som ikke passer, og skriv et bedre svar.", ["Jeg har skrevet hva jeg mener ordet betyr", "Jeg har funnet et eksempel som ikke passer", "Det nye svaret mitt er bedre enn det første"], "Først mente jeg at mot er å ikke være redd. Men brannfolk er redde, og de går inn likevel. Da er de vel modige? Nå mener jeg at mot er å gjøre det rette selv om man er redd."], ["Sokrates mente at man bør undersøke livet sitt. Skriv ned **tre spørsmål** du kunne stilt deg selv en kveld, og svar på ett av dem.", ["Spørsmålene kan ikke besvares med ja, nei eller et tall", "Jeg har svart på ett av dem", "Jeg har skrevet en grunn med «fordi»"], "Hva var jeg stolt av i dag? Når var jeg ikke helt ærlig? Hva vil jeg gjøre annerledes i morgen? Jeg vil spørre den nye jenta om hun vil være med, fordi jeg så at hun sto alene."]];
+Object.assign(FIG, {
+  soksamtale: () => F.chat([["Sokrates", "Hva er mot?"], ["Laches", "Det er å bli stående i kampen."], ["Sokrates", "Kan man være modig når man er syk, eller til sjøs?"], ["Laches", "Ja, det kan man."], ["Sokrates", "Da må vi lete etter et bedre svar."]]),
+  metode: () => F.flyt(["Still et spørsmål: Hva er mot?", "Hør på svaret", "Finn et tilfelle der svaret ikke passer", "Prøv på nytt med et bedre svar"], { ring: true }),
+  soktid: () => F.tabell([["Når", "Hva"], ["ca. 470 f.Kr.", "Sokrates blir født i Aten"], ["ca. 428 f.Kr.", "eleven Platon blir født"], ["399 f.Kr.", "Sokrates blir dømt og dør"], ["etterpå", "Platon skriver ned samtalene"]]),
+  forsvar: () => F.kilde("Jeg er som en brems som stikker en stor og litt doven hest. Byen trenger noen som vekker den.", { slag: "Fra Forsvarstalen, fritt gjenfortalt", hvem: "Sokrates, slik Platon skrev det ned" }),
+  orakel: () => F.kilde("Den mannen tror at han vet noe, men han vet det ikke. Jeg vet det ikke heller, men jeg tror ikke at jeg vet det.", { slag: "Fra Forsvarstalen, fritt gjenfortalt", hvem: "Sokrates, slik Platon skrev det ned" })
+});
+femte({
+  id: "kr5-sokrates", navn: "Sokrates og de gode spørsmålene", ikon: "❓", lang: true, uprovd: true, om: "Mannen som ikke skrev noe ned, men som likevel fikk hele verden til å tenke.",
+  forklar: () => [
+    { t: "I byen Aten for rundt 2400 år siden gikk en barbeint mann rundt på torget og stilte spørsmål. Han het **Sokrates**. Faren var steinhugger, og moren var jordmor. Han underviste ikke mot betaling, og han skrev ingenting ned. Vi kjenner ham mest gjennom eleven *Platon*.", f: F.filosof("sokrates", { maks: 220, alt: "Tegning av Sokrates" }) },
+    { t: "Sokrates sa at han gjorde det samme som moren sin. En **jordmor** føder ikke barnet selv, men hjelper det fram. Slik hjalp Sokrates *tankene* fram hos andre. Han ga ikke svaret, men spurte til den andre fant det selv. Det kalles **jordmormetoden** eller den sokratiske samtalen.", f: FIG.metode() },
+    { t: "Her er et eksempel. Laches var en modig general, så han burde vel vite hva mot er? Se hvordan Sokrates finner tilfeller der svaret ikke passer:", f: FIG.soksamtale() },
+    { t: "Noen hadde sagt at Sokrates var den klokeste i Aten. Det forsto han ikke. Så han spurte politikere, diktere og håndverkere, og oppdaget at mange *trodde* de visste mer enn de gjorde. Han kom fram til at han var klok på én måte: Han **visste hva han ikke visste**.", f: FIG.orakel() },
+    { t: "Hva mente han om det rette? Sokrates mente at det er *verre å gjøre urett enn å bli utsatt for den*, for da skader du deg selv innvendig. Han trodde også at den som virkelig *forstår* hva som er godt, vil gjøre det. Er du enig? Mange filosofer etter ham har vært uenige.", f: F.bilde("filosofer", { navn: ["sokrates", "platon", "aristoteles"], anim: false }) },
+    { t: "Spørsmålene gjorde noen sinte. I 399 f.Kr. ble han stilt for retten. Han ble anklaget for å ikke tro på byens guder og for å ødelegge ungdommen. Han ble dømt til døden. Vennene ville hjelpe ham å rømme, men han ble. Han mente at det var galt å bryte lovene bare fordi de gikk imot ham.", f: FIG.soktid() },
+    { t: "**Husk:** Å spørre som Sokrates er ikke å være vrang. Du spør fordi du er *nysgjerrig*, og du er villig til å endre din egen mening. **Vanlig feil:** å bruke spørsmål for å gjøre narr av andre. Sokrates mente at det gode livet er et liv man *undersøker*.", f: FIG.forsvar() }
+  ],
+  B: `Sokrates # filosofen som stilte spørsmål på torget i Aten
+Platon # eleven som skrev ned samtalene
+jordmormetoden # å hjelpe andre å finne svaret selv ved å spørre
+Aten # byen i Hellas der Sokrates bodde
+dialog # samtale der man undersøker noe sammen
+definisjon # en nøyaktig forklaring på hva et ord betyr
+moteksempel # et tilfelle der svaret ikke passer
+anklage # å si at noen har gjort noe galt
+urett # noe som er galt mot et menneske
+visdom # å forstå noe viktig om livet`,
+  Q: `1 # Hvordan underviste Sokrates? # Han stilte spørsmål # Han skrev tykke bøker ~ Han skrev ingenting ned.|Han holdt lange foredrag|Han laget prøver til elevene # Han ville at folk skulle tenke selv. # Se på det han gjør i samtalen. # soksamtale
+1 # Hvilken by bodde Sokrates i? # Aten # Roma|Mekka|Paris # Aten er hovedstaden i Hellas i dag også. # Byen er hovedstaden i Hellas.
+1 # Hvem skrev ned samtalene med Sokrates? # Platon # Snorre ~ Snorre skrev om de norske kongene.|Moses|Paulus ~ Paulus skrev brev til de kristne menighetene. # Platon var elev av Sokrates og ble selv en stor filosof. # Det var eleven hans.
+1 # Hvem er dette? # Sokrates # En norsk konge|En romersk keiser|En egyptisk farao # Slik tenker vi oss ham. Han skal ha gått barbeint og i en enkel kappe. # Han var fra Aten og likte å spørre. #  f:sokrates
+1 # Moren til Sokrates hadde et yrke han sammenlignet seg med. Hvilket? # Jordmor # Baker|Vever|Gjeter # Hun hjalp barn til verden. Han hjalp tanker til verden. # Hun hjalp til når noen ble født.
+2 # Hva mente Sokrates med at han var som en **jordmor**? # Han hjalp andre å finne tankene selv # Han kunne mye om små barn og fødsler|Han ga alltid svaret til slutt|Han arbeidet bare om natten # Jordmoren føder ikke barnet. Sokrates ga ikke svaret, men spurte til den andre fant det. # Hvem er det som gjør den største jobben ved en fødsel?
+2 # Hva ble Sokrates anklaget for? # Å ødelegge ungdommen med spørsmålene sine # Å ha stjålet penger fra tempelet i byen|Å ha skrevet en forbudt bok|Å ha rømt fra hæren i en krig # Han ble også anklaget for å ikke tro på byens guder. # Hvem hørte mye på ham?
+2 # Hva var Sokrates sin form for klokskap? # Han visste hva han ikke visste # Han kunne svaret på alle spørsmål|Han hadde lest alle bøkene i Aten|Han hadde reist jorda rundt # Den som tror at han vet alt, slutter å lete. # Les den siste setningen i kilden. # orakel
+2 # Hva skjer når Laches sier at mot er å bli stående i kampen? # Sokrates finner tilfeller der det ikke passer # Sokrates sier at han er helt enig|Sokrates blir sint og går hjem|Sokrates skriver svaret ned i en bok # En syk eller en sjømann kan også være modig. Da må definisjonen bli bedre. # Hva spør Sokrates om etterpå? # soksamtale
+3 # Hvorfor ga ikke Sokrates bare svaret med en gang? # Man forstår best det man finner ut selv # Han var redd for å bli kalt lærer|Han ville at samtalen skulle vare lenge|Han likte å se at andre ble flaue # Et ferdig svar er lett å glemme. Når du har tenkt det selv, vet du også *hvorfor*. # Tenk på noe du har funnet ut på egen hånd.
+3 # Hvilket trinn i metoden kommer etter at man har hørt svaret? # Å finne et tilfelle der det ikke passer # Å gi den andre en karakter|Å slå opp svaret i et leksikon|Å skifte til et helt annet tema # Slik prøver man om svaret er godt nok. # Følg pilene i figuren. # metode
+3 # Hvorfor ville ikke Sokrates rømme? # Han mente at det var galt å bryte loven # Han visste ikke at han var dømt|Han var for gammel til å gå så langt|Han trodde at vennene ville lure ham # Han hadde levd under lovene hele livet. Han mente at han ikke kunne velge dem bort når de gikk imot ham. # Hva mente han om å gjøre urett?
+3 # Hvorfor må vi være litt forsiktige når vi sier «Sokrates sa …»? # Det er Platon og andre som har skrevet det # Det er oversatt fra latin til gresk|Det ble tatt opp på bånd med dårlig lyd|Sokrates har skrevet det på to måter # Vi har ingen tekst fra Sokrates selv. Platon kan ha lagt til egne tanker. # Hvem holdt pennen?
+4 # Sokrates mente at det er verre å **gjøre** urett enn å **bli utsatt** for urett. Hvilken grunn passer? # Den som gjør urett, skader seg selv innvendig # Den som gjør urett, blir alltid tatt|Den som blir utsatt for urett, merker det ikke|Den som gjør urett, får mindre penger # Han mente at det viktigste vi har, er den vi er innerst inne. # Hva skjer med deg selv når du gjør noe du vet er galt?
+4 # Han sammenlignet seg med en **brems** som stikker en doven hest. Hva var hesten? # Byen Aten # Eleven Platon|Moren hans|En ekte hest på torget # Han mente at folk hadde godt av å bli vekket til å tenke, også når det var ubehagelig. # Hvem trenger å våkne? # forsvar
+4 # Hva er forskjellen på en sokratisk samtale og en **krangel**? # Man leter sammen etter et bedre svar # Man snakker høyere og fortere|Man skal helst ikke være enige om noe|Man avgjør det med å stemme til slutt # I en krangel vil man vinne. I en sokratisk samtale kan begge ende med å skifte mening. # Hva er målet med de to?
+4 # «Den som forstår hva som er godt, vil gjøre det.» Hvilken **innvending** er best? # Noen vet at det er galt å lyve, men gjør det likevel # Noen vet ikke hvem Sokrates var, og lever godt|Noen liker kaffe bedre enn te om morgenen|Noen synes at filosofi er et vanskelig fag # Mange filosofer, også Aristoteles, mente at vi noen ganger er for svake til å gjøre det vi vet er rett. # Finn noen som forstår, men ikke gjør det rette.
+5 # Hvordan kan du bruke jordmormetoden når en venn sier: «Jeg er dårlig i alt»? # Spørre: Er det virkelig ingenting du får til? # Si: Slutt å tulle, det er jo ikke sant|Si: Det er jeg også, så da er vi like|Spørre: Hvem har du fått det etter? # Et godt spørsmål kan hjelpe vennen å finne et moteksempel selv. Vær vennlig og hør på svaret. # Hvilket svar hjelper vennen å finne et moteksempel?
+5 # En klassekamerat sier at han bruker «sokratiske spørsmål» når han prøver å gjøre andre flaue. Hva ville Sokrates trolig ment? # Målet er å finne sannheten, ikke å vinne # Det er riktig brukt, for spørsmål skal gjøre vondt|Spørsmål skal bare stilles av de voksne|Han burde heller ha skrevet det ned # Noen i Aten ble nok flaue. Men Sokrates sa at han ville undersøke sine egne meninger like mye som andres. # Hva ville han oppnå med å spørre?
+5 # Sokrates ble dømt av flertallet i retten. Hva kan vi lære om **ytringsfrihet** av det? # Den som spør, kan trenge vern mot flertallet # Den som spør, bør alltid få sin straff|Flertallet vet alltid best hva som er rett|Spørsmål er farligere enn våpen # I dag har vi lover som verner retten til å stille spørsmål, også ubehagelige. # Hvem bestemte, og hvem var alene?
+5 # Hva ville Sokrates trolig svart på: «Kan vi ikke bare spørre en datamaskin om hva som er rett?» # Hvordan kan du vite at svaret er godt? # Hvilken farge har maskinen?|Ja, da slipper vi å tenke mer på det.|Maskiner fantes ikke da jeg levde. # Et svar er ikke nok. Du må kunne undersøke det og forstå grunnene selv. # Hva gjorde han alltid når noen kom med et svar?`,
+  T: [{ sp: "Er spørsmålet sokratisk eller bare ute etter fakta?", kurver: ["Sokratisk", "Faktaspørsmål"], hva: ["er sokratiske spørsmål", "bare spør etter fakta"], hint: "Prøver spørsmålet om en tanke holder? Eller kan det slås opp?", ting: `0 # Gjelder det alltid, eller bare noen ganger?
+0 # Hva mener du med «rettferdig»?
+0 # Kan du komme på et tilfelle der det ikke stemmer?
+0 # Hvorfor mener du det?
+0 # Hva om det var du som ble spurt?
+0 # Hvordan kan du vite det?
+1 # Når ble Aten grunnlagt?
+1 # Hvor mange innbyggere har byen?
+1 # Hva het moren til Sokrates?
+1 # Hvor langt er det til skolen?
+1 # Hvilken dag er det i dag?` }],
+  S: `1 # Sokrates levde i Aten. # Sokrates levde på Island.
+1 # Sokrates stilte mange spørsmål. # Sokrates nektet å snakke med folk.
+2 # Platon var elev av Sokrates. # Sokrates var elev av Platon.
+2 # Sokrates skrev ingen bøker. # Sokrates skrev hundre bøker.
+3 # Sokrates mente at livet bør undersøkes. # Sokrates mente at man ikke bør tenke for mye.
+3 # Sokrates ble dømt til døden. # Sokrates ble valgt til konge.
+4 # Mye av det vi vet om Sokrates, er skrevet av Platon. # Vi har filmopptak av Sokrates.
+4 # Sokrates valgte å bli selv om vennene ville hjelpe ham å rømme. # Sokrates rømte til Norge før dommen falt.
+5 # Sokrates ville heller lide urett enn å gjøre urett. # Sokrates mente at urett er greit når man er sint.
+5 # Spørsmål kan hjelpe noen å tenke selv. # Man kan bare lære av ferdige svar.
+5 # Mange filosofer har vært uenige med Sokrates. # Alle filosofer etter Sokrates har ment det samme som ham.`,
+  K: `23 # Sett samtalen med Laches i rekkefølge. # Sokrates spør hva mot er|Laches sier: Å bli stående i kampen|Sokrates spør om en syk kan være modig|Laches ser at svaret ikke er godt nok|De leter etter et bedre svar # Spørsmålet kommer før svaret. # Slik virker jordmormetoden.
+45 # Sett hendelsene i livet til Sokrates i rekkefølge. # Han vokser opp i Aten|Han stiller spørsmål på torget|Mange blir irritert på ham|Han blir anklaget og dømt|Platon skriver ned samtalene # Begynn med barndommen. # Uten Platon hadde vi visst svært lite om ham.`,
+  L: `1 # Sokrates levde i [Aten|Oslo] for rundt [2400|400] år siden. Han lærte folk å tenke ved å [spørre|tegne].
+2 # Moren til Sokrates var [jordmor|dronning]. Derfor kalles metoden hans [jordmormetoden|legemetoden].
+3 # Sokrates mente at han var klok fordi han visste hva han [ikke visste|hadde glemt].
+45 # Sokrates mente at det er verre å [gjøre|lide] urett enn å [lide|gjøre] den.`,
+  vekt: 6, E: [[1, 5, 4, sokO], [4, 5, 2, (n, r) => { const [sp, sjekk, eks] = r.av(FRIS); return { type: "fri", sp, min: 25, sjekk, eksempel: eks, hint: "Skriv først det første som faller deg inn. Så leter du etter noe som ikke passer." }; }]]
+});
+
+/* ============================== DILEMMAER ============================== */
+// Dilemmaer fra hverdagen med ett argument av hver slag: p regel (plikt), k følge (konsekvens), d hvem vil jeg være (dygd), n den andre (nærhet)
+const DIL = [
+  { t: "Du finner en hundrelapp i garderoben på skolen.", p: "Man skal ikke ta det som ikke er ens eget.", k: "Hvis jeg leverer den, blir den som mistet den, glad.", d: "Jeg vil være en ærlig person.", n: "Tenk på den som leter og er fortvilet nå." },
+  { t: "Vennen din spør om du liker den nye genseren. Du synes den er stygg.", p: "Man skal si sannheten når noen spør.", k: "Hvis jeg sier det rett ut, kan hele dagen bli ødelagt.", d: "Jeg vil være både ærlig og vennlig.", n: "Jeg ser på ansiktet hans at han er nervøs." },
+  { t: "To venner har bursdag på samme dag, og du har sagt ja til den ene.", p: "Et løfte skal holdes.", k: "Hvis jeg går en time i hver fest, blir begge fornøyd.", d: "Jeg vil være en man kan stole på.", n: "Den ene har nesten ingen andre som kommer." },
+  { t: "Du ser at noen skriver av på en prøve.", p: "Det er mot reglene å jukse.", k: "Hvis ingen sier fra, blir resultatene urettferdige.", d: "Jeg vil være modig nok til å gjøre det rette.", n: "Kanskje har hun det vanskelig hjemme og trenger hjelp." },
+  { t: "En ny elev vil være med i leken, men dere er midt i et spill.", p: "Regelen vår er at alle skal få være med.", k: "Hvis vi starter på nytt, tar det bare to minutter.", d: "Jeg vil være en som inkluderer andre.", n: "Han står alene og ser på oss." },
+  { t: "Du har lovet å ikke fortelle en hemmelighet, men vennen din har det farlig.", p: "Man skal holde det man lover.", k: "Hvis jeg ikke sier fra, kan det gå virkelig galt.", d: "Jeg vil være en modig og god venn.", n: "Hun er redd, og det er meg hun har snakket med.", x: "Når noen er i fare, skal du alltid si fra til en voksen du stoler på. Da har du ikke sviktet vennen din." },
+  { t: "Noen har lagt ut et flaut bilde av en i klassen.", p: "Man skal ikke dele bilder uten å spørre.", k: "Hvis jeg deler det, får enda flere se det.", d: "Jeg vil ikke være en som ler av andre.", n: "Hvordan har han det når han ser telefonen i kveld?" },
+  { t: "Familien din skal kaste mat som så vidt er gått ut på dato.", p: "Det er galt å kaste mat som kan spises.", k: "Hvis vi lager suppe av den, sparer vi både penger og miljøet.", d: "Jeg vil være en som ikke sløser.", n: "Naboen har fortalt at de har lite mat denne måneden." },
+  { t: "Laget ditt vinner bare hvis dommeren ikke får vite om en feil.", p: "Regler i spillet gjelder også når ingen ser det.", k: "Hvis det blir oppdaget, slutter folk å stole på laget vårt.", d: "Jeg vil heller tape enn å være en juksemaker.", n: "Det andre laget har trent like hardt som oss." },
+  { t: "Lillesøsteren din vil bli med deg og vennene dine på kino.", p: "Jeg har lovet mamma å passe på henne.", k: "Hvis hun blir med, må vi velge en annen film.", d: "Jeg vil være en det er godt å ha i familien.", n: "Hun har gledet seg til å være sammen med meg." },
+  { t: "Du har ødelagt noe hjemme, og broren din får skylden.", p: "Det er galt å la en uskyldig få skylden.", k: "Hvis jeg sier det nå, blir det mindre bråk enn om det blir oppdaget.", d: "Jeg vil være en som står for det jeg gjør.", n: "Han sitter på rommet og er lei seg for noe han ikke har gjort." },
+  { t: "En du ikke kjenner så godt, blir ertet i bussen.", p: "Man skal si fra når noen blir plaget.", k: "Hvis én sier stopp, slutter de ofte.", d: "Jeg vil være modig.", n: "Hun ser ned i gulvet og sier ingenting." }
+];
+const TM = { p: ["Regler og plikter", "plikt", "pliktetikk"], k: ["Følger", "konsekvens", "konsekvensetikk"], d: ["Hvem jeg vil være", "dygd", "dygdsetikk"], n: ["Den andre", "naerhet", "nærhetsetikk"] };
+const TS = { p: "Hvilke regler eller løfter gjelder?", k: "Hva skjer etterpå, og for hvem?", d: "Hva slags menneske vil jeg være?", n: "Hvordan har den andre det akkurat nå?" };
+const dilO = (n, r) => {
+  const d = r.av(DIL), k = n < 3 ? r.trekk(["p", "k", "d", "n"], 3) : ["p", "k", "d", "n"], a = r.av(k), los = { t: `«${d[a]}» bygger på **${TM[a][0].toLowerCase()}**. Spørsmålet bak er: ${TS[a]}${d.x ? "\n" + d.x : ""}`, f: F.rute("etikk", TM[a][1], { ...ALT, maks: 210 }) }, sit = `{lilla:${d.t}}`;
+  const form = r.av(n < 3 ? ["hvilken", "hvilken", "finn"] : ["hvilken", "finn", "finn", "par", "sorter"]);
+  if (form === "par") return { type: "par", sp: `${sit}\n\nHvilken tenkemåte bygger hvert argument på?`, par: r.trekk(["p", "k", "d", "n"], n > 3 ? 4 : 3).map(x => [d[x], TM[x][0]]), hint: "Let etter ord om regler, om «hvis … så», om «jeg vil være» og om hvordan den andre har det.", losning: ["p", "k", "d", "n"].map(x => `**${TM[x][0]}:** ${d[x]}`).join("\n") };
+  if (form === "sorter") { const e = r.trekk(DIL, 3), par = r.trekk(["p", "k", "d", "n"], 3); return { type: "sorter", sp: "Sorter argumentene etter hva de bygger på. De kommer fra ulike situasjoner.", kurver: par.map(x => TM[x][0]), ting: r.bland(e.slice(0, 2).flatMap(y => par.map((x, i) => [y[x], i]))), hint: "Se etter regler, følger, «jeg vil være» og hvordan den andre har det.", losning: par.map(x => `**${TM[x][0]}:** ${e.slice(0, 2).map(y => y[x]).join(" · ")}`).join("\n") }; }
+  if (form === "finn") return { type: "valg", sp: `${sit}\n\nHvilket argument handler om **${TM[a][0].toLowerCase()}**?`, svar: d[a], feil: k.filter(x => x !== a).map(x => d[x]), hint: `Spørsmålet bak er: ${TS[a]}`, losning: los };
+  return { type: "valg", sp: `${sit}\n\nEn elev tenker: «${d[a]}» Hva er eleven mest opptatt av?`, svar: TM[a][0], valg: k.map(x => TM[x][0]), hint: "Er det en regel, det som skjer etterpå, hva slags menneske man vil være, eller den andre personen?", losning: los };
+};
+Object.assign(FIG, {
+  tre3: () => F.tabell([["Situasjon", "Hva er det?"], ["is eller kake", "bare et valg"], ["en sykkel som står ulåst", "en fristelse"], ["løftet eller vennen", "et dilemma"]]),
+  fire4: () => F.tabell([["Tenkemåte", "Spørsmålet du stiller"], ["regler og plikter", "Hvilke regler eller løfter gjelder?"], ["følger", "Hva skjer etterpå, og for hvem?"], ["hvem jeg vil være", "Hva slags menneske vil jeg være?"], ["den andre", "Hvordan har den andre det?"]]),
+  steg: () => F.flyt(["Hva er problemet?", "Hvem gjelder det?", "Hva kan jeg gjøre?", "Hvilke grunner taler for og imot?", "Velg, og si hvorfor"]),
+  rykte: () => F.chat([["Jo", "Send bildet videre, alle har jo sett det!"], ["Eli", "Nei. Han har ikke sagt ja til det."], ["Ada", "Og tenk hvordan han får det på mandag."]]),
+  heinz: () => F.kilde("En mann har ikke råd til medisinen som kan redde kona. Han har spurt alle om hjelp. Skal han stjele den?", { slag: "Et kjent dilemma", hvem: "etter psykologen Lawrence Kohlberg" })
+});
+femte({
+  id: "kr5-dilemma", navn: "Dilemmaer: hva er rett å gjøre?", ikon: "⚖️", om: "Når to gode ting krasjer: finn grunnene, og se hvilken tenkemåte de bygger på.",
+  forklar: () => [
+    { t: "Et **dilemma** er en situasjon der du må velge, og der det finnes gode grunner på flere sider. Du har lovet å holde på en hemmelighet, men hemmeligheten er farlig. Skal du holde løftet eller si fra? Da trekker to *verdier* i hver sin retning: ærlighet og omsorg.", f: FIG.steg() },
+    { t: "Er alle vanskelige valg dilemmaer? Nei. «Skal jeg ta is eller kake?» er bare et valg. «Skal jeg stjele sykkelen?» er en *fristelse*, for du vet hva som er rett. I et ekte dilemma koster det noe uansett hva du velger.", f: FIG.tre3() },
+    { t: "Filosofer har funnet flere **tenkemåter** som hjelper oss. Trykk på de fire bildene. De voksne navnene er *pliktetikk*, *konsekvensetikk*, *dygdsetikk* og *nærhetsetikk*, men du klarer deg fint med spørsmålene under.", f: F.bilde("etikk", { utforsk: true }) },
+    { t: "Her er de fire spørsmålene samlet. Still alle fire når noe er vanskelig. Ofte ser du noe nytt med hvert av dem.", f: FIG.fire4() },
+    { t: "La oss prøve: Noen vil dele et flaut bilde. *Regel:* Man skal spørre før man deler. *Følge:* Hvis jeg deler, ser enda flere det. *Hvem jeg vil være:* Jeg vil ikke være en som ler av andre. *Den andre:* Hvordan har han det nå? Her peker alle fire samme vei. I et dilemma gjør de ikke det.", f: FIG.rykte() },
+    { t: "Et berømt tankeeksperiment er **vognen på sporet**. Trykk på delene. Hvis du bare ser på følgene, teller du mennesker. Hvis du tenker på plikter, spør du om det er lov å bruke ett menneske for å redde andre. Kloke folk svarer ulikt.", f: F.bilde("trikk", { utforsk: true }) },
+    { t: "**Husk:** I KRLE får du aldri «feil» for meningen din. Du øver på å *begrunne* og på å se hva andre bygger på. **Vanlig feil:** å si «det er bare å …» før du har spurt hvem det gjelder. Og når noen er i fare, skal du alltid si fra til en voksen. Alarmtelefonen er 116 111." }
+  ],
+  DEL: [{ g: "12345", b: "etikk", k: "plikt konsekvens dygd naerhet", former: ["besk", "hva"], t: { plikt: "Hvilken regel gjelder her?", konsekvens: "Hva skjer hvis jeg gjør det, og for hvem?", dygd: "Hva slags menneske vil jeg være?", naerhet: "Hvordan har den andre det?" }, hint: "Se på rødt lys, vekten, øvingen og de to som møtes." }],
+  B: `dilemma # valg der det finnes gode grunner på flere sider
+verdi # noe man synes er viktig, som ærlighet
+konsekvens # det som skjer etterpå
+plikt # noe man må gjøre fordi det er rett
+dygd # en god egenskap man kan øve opp
+samvittighet # stemmen inni deg som sier hva som er rett
+å begrunne # å si hvorfor man mener noe
+fristelse # lyst til å gjøre noe man vet er galt
+omsorg # å bry seg om hvordan andre har det
+lojalitet # å være trofast mot noen
+å inkludere # å la noen få være med
+kompromiss # løsning der begge gir litt`,
+  Q: `1 # Hva er et **dilemma**? # Et vanskelig valg med gode grunner på flere sider # Et valg mellom to slags is på en varm dag|En regel som ingen har lov til å bryte|En krangel som en voksen må stoppe # Uansett hva du velger, er det noe viktig som taper. # Hva gjør valget vanskelig?
+1 # Hvilken av disse er et **dilemma**? # Holde et løfte, eller hjelpe en som trenger deg # Velge blå eller grønn genser i dag|Finne ut hvor mye klokka er|Huske hva hovedstaden i Sverige heter # Her er det to viktige ting som krasjer: løftet og hjelpen. # Hvor er det gode grunner på begge sider?
+1 # Hva er en **konsekvens**? # Det som skjer etterpå # Det man lover på forhånd|Det som står i loven|Det man angrer på # Hvis du sier noe stygt, er en konsekvens at noen blir lei seg. # Tenk «hvis … så …».
+1 # Hva betyr det å **begrunne** meningen sin? # Å si hvorfor # Å si det mange ganger|Å si det høyt|Å si det sist # Når andre får høre grunnen, kan de forstå deg, også når de er uenige. # Hvilket ord kommer etter «fordi»?
+1 # Hvilket nummer har Alarmtelefonen for barn og unge? # 116 111 # 110 ~ 110 er nummeret til brannvesenet.|112 ~ 112 er nummeret til politiet.|113 ~ 113 er nummeret til ambulansen. # Det er gratis å ringe, og noen svarer hele døgnet. # Nummeret har seks sifre.
+2 # Hva er en **verdi** i etikken? # Noe man synes er viktig, som ærlighet # Prisen på en ting i butikken|Tallet på en terning|En regel i matematikk # Ærlighet, vennskap, rettferdighet og frihet er verdier. I et dilemma krasjer ofte to av dem. # Hva er viktig for deg?
+2 # To verdier krasjer: Du har lovet å komme på kamp, men bestefar er blitt syk. Hvilke verdier er det? # Pålitelighet og omsorg # Mot og skjønnhet|Fart og styrke|Rikdom og ære # Løftet handler om å være til å stole på. Besøket handler om å bry seg. # Hva handler løftet om, og hva handler besøket om?
+2 # Hva er forskjellen på en **fristelse** og et **dilemma**? # I en fristelse vet du hva som er rett # I et dilemma er alt lov å gjøre|En fristelse handler bare om mat|Et dilemma varer alltid lenger # Når du har lyst til å ta en kjeks du ikke har lov til å ta, er det en fristelse. # Er du i tvil om hva som er rett, eller bare om hva du vil?
+2 # Hva bør du gjøre **først** når noe er vanskelig? # Finne ut hvem det gjelder # Velge det som er lettest|Spørre hvem som er sterkest|Kaste mynt om det # Når du vet hvem som blir berørt, ser du bedre hva som står på spill. # Se på de første boksene. # steg
+2 # Hvem stiller spørsmålet: «Hva slags menneske vil jeg være?» # Den som tenker på gode egenskaper # Den som teller følger|Den som følger regler|Den som vil bli berømt # Å øve seg på å være ærlig, modig og vennlig kalles dygdsetikk. # Se på tabellen med de fire spørsmålene. # fire4
+3 # Eli og Ada er enige om å ikke dele bildet, men har **ulike** grunner. Hva bygger Ada på? # Hvordan den andre har det # En regel om å spørre først ~ Det er Eli som bygger på regelen.|Hva slags bilde det er|Hvor mange som har sett det # Eli tenker på regelen. Ada tenker på ham på bildet. # Les det Ada skriver. # rykte
+3 # «Det er lov så lenge ingen oppdager det.» Hva er svakheten i tanken? # Det gale skjer også når ingen ser det # Det er alltid noen som oppdager det|Loven gjelder bare om dagen|Tanken er for kort til å diskuteres # Den som ble stjålet fra, har mistet noe uansett om tyven blir tatt. # Hvem blir skadet, selv om det ikke oppdages?
+3 # Hvorfor kan to som er enige om **hva** som er rett, være uenige om **hvorfor**? # De bygger på ulike tenkemåter # En av dem må ha misforstått|De har hver sin skole|De har ikke tenkt seg om # Den ene kan tenke på regler og den andre på følger, og likevel velge det samme. # Se på chatten om bildet. # rykte
+3 # Hva er et godt **kompromiss** når to vil bruke den samme ballen? # De bruker den halve tiden hver # Den sterkeste får den hele tiden|Ingen får bruke den mer i år|Den ene får den og sier ingenting # I et kompromiss gir begge litt, og begge får noe. # Hvem får noe i hvert av forslagene?
+3 # Hva kan **samvittigheten** være til hjelp med? # Den kan si fra når noe kjennes galt # Den vet alltid nøyaktig hva loven sier|Den regner ut hvor mange som blir glade|Den bestemmer hva andre skal mene # Følelsen er et tegn på at du bør stoppe og tenke. Men samvittigheten kan også ta feil. # Hvordan kjennes det når du har gjort noe dumt?
+4 # Noen ville stjålet medisinen for å redde kona. Hvilken tenkemåte bygger «et liv er viktigere enn penger» mest på? # Følger # Regler og plikter ~ En regel om å ikke stjele ville pekt den andre veien.|Hvem jeg vil være|Hvem som bestemmer # Man ser på hva som skjer: Et menneske lever, og butikken taper litt penger. # Hva sammenlignes i argumentet? # heinz
+4 # Hvilket argument **mot** å stjele medisinen handler om følgene? # Hvis alle stjal, ville butikken måtte stenge # Det er forbudt å stjele, uansett hva grunnen er|En ærlig mann stjeler ikke fra andre|Apotekeren har arbeidet hardt med medisinen # Også følgetenkning kan peke i flere retninger. Det kommer an på hvilke følger man tar med. # Finn argumentet med «hvis … så …». # heinz
+4 # Hva er svakheten hvis man **bare** ser på følgene? # Man kan ikke alltid vite hva som skjer # Man glemmer alltid å telle seg selv|Man får aldri lov til å bestemme|Man må kunne mye matematikk # Vi kan gjette på framtiden, men det kan gå annerledes. Derfor er det lurt å bruke flere tenkemåter. # Hva må du vite for å regne ut følgene?
+4 # Hva er svakheten hvis man **bare** følger regler? # Regler kan krasje eller passe dårlig # Regler er alltid laget av slemme folk|Man rekker ikke å lese alle reglene|Regler gjelder bare på skolen # «Hold løfter» og «hjelp den som er i nød» kan kreve hver sin ting. # Hva gjør du når to regler sier det motsatte?
+4 # I vogneksempelet vil mange dra i spaken, men ikke dytte noen foran vognen. Tallet på mennesker er likt. Hva viser det? # At vi ikke bare tenker på antall # At folk ikke kan regne riktig|At spaken er lettere å dra i|At eksempelet er sant # Å bruke et menneske som et middel kjennes annerledes enn å styre vognen. Det er pliktetikken opptatt av. # Hva er annerledes når du må røre et menneske? #  b:trikk
+5 # En regel sier: «Alle skal få like mye tid til prøven.» En elev har lesevansker. Hvilket argument sier at mer tid er **rettferdig**? # Rettferdig er at alle får samme sjanse # Rettferdig er at alle får nøyaktig det samme|Rettferdig er det som er lettest å måle|Rettferdig er det flertallet i klassen vil # Likt og rettferdig er ikke alltid det samme. Noen trenger mer for å stå likt. # Hva er målet med prøven?
+5 # Hvordan kan du best teste om en regel er **god for alle**? # Spørre om jeg ville godtatt den i alle roller # Spørre om jeg selv tjener på den|Se om den er skrevet med fine ord|Se om den er gammel nok # Tenk deg at du ikke vet om du er den som deler ut, eller den som får minst. Ville du fortsatt sagt ja? # Prøv å bytte plass med den som får det verst.
+5 # En venn sier: «Alle meninger er like gode i etikk.» Hvilket svar er best? # Noen meninger har bedre grunner enn andre # Ja, for det finnes ingenting som er galt|Nei, for bare voksne kan ha rett|Ja, for det går ikke an å diskutere # Vi kan være uenige og likevel se at «det er greit å plage noen» har svært dårlige grunner. # Hva ville du sagt om en mening som skader andre?
+5 # Den gylne regel sier: Gjør mot andre det du vil at de skal gjøre mot deg. Hvilken **svakhet** kan den ha? # Andre kan ønske noe annet enn deg # Den er for gammel til å brukes|Den finnes bare i én religion|Den er for lang til å huskes # Du liker kanskje overraskelser, men det gjør ikke alle. Regelen blir bedre når du også spør den andre. # Liker alle det samme som du?`,
+  T: [{ sp: "Hva er dette: et dilemma, en fristelse eller bare et valg?", kurver: ["Dilemma", "Fristelse", "Bare et valg"], hint: "Gode grunner på flere sider? Lyst til noe du vet er galt? Eller betyr det lite?", hva: ["er dilemmaer", "er fristelser", "bare er valg"], ting: `0 # Skal jeg fortelle en farlig hemmelighet jeg har lovet å holde på?
+0 # Skal jeg si noe sårende som er sant?
+0 # Skal jeg hjelpe vennen min eller rekke bursdagen til søsteren min?
+0 # Skal jeg stå opp for én når hele gruppa blir sint på meg?
+0 # Skal vi bruke pengene på klassetur eller gi dem bort? # # 2
+1 # Skal jeg ta en ekstra kjeks når ingen ser det?
+1 # Skal jeg kikke på svarene til naboen?
+1 # Skal jeg skylde på hunden?
+1 # Skal jeg beholde lommeboka jeg fant?
+2 # Skal jeg ha blå eller rød lue?
+2 # Skal vi gå til venstre eller høyre rundt vannet?
+2 # Skal jeg ha pålegg med eller uten agurk?
+2 # Skal jeg lese eller tegne først?` }],
+  S: `1 # Når noen er i fare, skal du si fra til en voksen. # Når noen er i fare, skal du holde det for deg selv.
+1 # Å begrunne er å si hvorfor. # Å begrunne er å rope høyt.
+2 # Ærlighet er en verdi. # Ærlighet er en tenkemåte bare voksne kan bruke.
+1 # I et dilemma finnes det gode grunner på flere sider. # I et dilemma er svaret alltid lett.
+2 # En konsekvens er noe som skjer etterpå. # En konsekvens er en slags kirke.
+3 # To personer kan være enige av ulike grunner. # Folk som er enige, har alltid samme grunn.
+3 # Man kan være uenige og likevel respektere hverandre. # Den som er uenig med deg, er uvennen din.
+4 # Det kan være rett å bryte et løfte når noen er i fare. # Et løfte er viktigere enn livet til en venn.
+4 # Likt og rettferdig er ikke alltid det samme. # Rettferdig betyr alltid nøyaktig likt.
+5 # Konsekvensetikk ser på følgene av en handling. # Konsekvensetikk ser bare på hva som står i loven.
+5 # Kloke mennesker kan svare ulikt på et dilemma. # Alle kloke mennesker svarer likt på et dilemma.`,
+  K: `234 # Hvordan kan du arbeide med et dilemma? Sett i rekkefølge. # Finn ut hva problemet er|Finn ut hvem det gjelder|Tenk ut hva du kan gjøre|Finn grunner for og imot|Velg, og si hvorfor # Man må forstå før man velger. # Den som begynner med å velge, går lett glipp av noe viktig.`,
+  L: `12 # Et [dilemma|leksikon] er et vanskelig valg. Det som skjer etterpå, kalles [konsekvenser|verdier].
+34 # Den som spør «hvilken regel gjelder?», tenker på [plikt|følger]. Den som spør «hva skjer etterpå?», tenker på [følger|plikt].
+5 # Når du øver deg på å være ærlig, øver du på en [dygd|konsekvens]. Når du ser hvordan den andre har det, bygger du på [nærhet|regler].`,
+  vekt: 6, E: [[1, 5, 5, dilO]],
+  RA: `Vanskelig valg # dilemma # fristelse|regel|ordtak
+Det som skjer etterpå # konsekvens # verdi|plikt|dygd
+Noe man må gjøre # plikt # fristelse|følge|verdi
+God egenskap # dygd # regel|fare|dilemma
+Noe som er viktig # verdi # pris|følge|fristelse
+Lyst til noe galt # fristelse # dygd|plikt|omsorg
+Begge gir litt # kompromiss # dilemma|krangel|plikt
+Å si hvorfor # begrunne # befale|gjette|gjenta
+Å være trofast # lojal # gjerrig|nysgjerrig|streng
+Å la noen være med # inkludere # utelate|erte|vinne
+Tenker på regler # pliktetikk # estetikk|matematikk|logikk
+Alarmtelefonen # 116 111 # 110|112|113`
 });
 
 }

@@ -411,7 +411,7 @@ Object.assign(FIG, {
   e9form: () => F.steg(["P=U\\cdot I", "E=P\\cdot t"]), e9eks: () => F.steg(["P=U\\cdot I", "P=230\\text{ V}\\cdot 8\\text{ A}", "P=1840\\text{ W}\\approx 1{,}8\\text{ kW}"]),
   e9kwh: () => F.steg(["2000\\text{ W}=2\\text{ kW}", "30\\text{ min}=0{,}5\\text{ h}", "E=2\\text{ kW}\\cdot 0{,}5\\text{ h}=1\\text{ kWh}"]),
   e9app: () => F.tabell([["Apparat", "Effekt omtrent"], ["mobillader", "20 W"], ["LED-pære", "8 W"], ["PC", "60 W"], ["TV", "100 W"], ["støvsuger", "700 W"], ["vannkoker", "2000 W"], ["dusj (vannet varmes)", "20 000 W"]]),
-  e9virk: () => rad([[F.sankey({ inn: ["strøm", 100], ut: [["lys", 10, true], ["varme", 90]], ting: "lampe" }), "glødepære"], [F.sankey({ inn: ["strøm", 100], ut: [["lys", 40, true], ["varme", 60]], ting: "lampe" }), "LED-pære"]], 270),
+  e9virk: () => F.bilde("virkningsgrad", { utforsk: true }),
   e9graf: () => F.graf({ x: [0, 4], y: [0, 8], steg: 1, stegY: 2, h: 240, xnavn: "Tid (timer)", ynavn: "Energi (kWh)", f: [{ f: x => 2 * x, farge: "rod", navn: "A" }, { f: x => .5 * x, farge: "bla", navn: "B" }] }),
   e9dag: () => F.soyler([["00", 1], ["04", 1], ["08", 4], ["12", 2], ["16", 5], ["20", 3]], { over: true }), e9maler: () => F.bilde("sikring", { spor: "maaler", alt: "Sikringsskap med en del merket med spørsmålstegn" })
 });
@@ -441,7 +441,7 @@ lag({
     { t: "Dra i gliderne og følg med på effekten. Dobler du spenningen, blir også strømmen dobbelt så stor. Da blir effekten **fire** ganger så stor. Prøv med 3 V og 6 V.", f: F.sim("ohm", { u: 3, r: 10 }) },
     { t: "**Energi (E)** er effekt ganger tid: $E=P\\cdot t$. Hjemme måles den i **kilowattimer (kWh)**: 1 kW i 1 time. Eksempel: En vannkoker på 2000 W står på i til sammen 30 minutter.", f: FIG.e9kwh() },
     { t: "Prisen? Koster strømmen 1,50 kr per kWh, koster 4 kWh $4\\cdot 1{,}50=6$ kr.\n\n**Nå svaret på gåten:** En mobil trenger rundt 0,015 kWh per lading. På et år blir det $365\\cdot 0{,}015\\approx 5{,}5$ kWh. En dusj på 20 kW i 10 minutter bruker $20\\cdot \\frac{1}{6}\\approx 3{,}3$ kWh. To dusjer slår altså et helt års lading." },
-    { t: "**Energi forsvinner ikke**, men noe av den blir til varme vi ikke har bruk for. **Virkningsgraden** forteller hvor stor del som er nyttig: nyttig energi delt på tilført energi. En glødepære gir mest varme. En LED-pære gir mer lys av den samme strømmen.", f: FIG.e9virk() },
+    { t: "**Energi forsvinner ikke**, men noe av den blir til varme vi ikke har bruk for. **Virkningsgraden** forteller hvor stor del som er nyttig: nyttig energi delt på tilført energi. De to pærene på tegningen gir **like mye lys**. Hvor mye energi trenger hver av dem?", f: FIG.e9virk() },
     { t: "**Vanlig misforståelse:** kW og kWh er ikke det samme. **kW** er hvor fort (som farten på en bil), **kWh** er hvor mye (som strekningen). En kraftig vannkoker på i to minutter kan bruke mindre energi enn en liten ovn på hele dagen.", f: FIG.e9graf() }
   ],
   Q: `1 # Hvilken enhet måles **effekt** i? # watt # volt|ampere|ohm # Watt (W) er joule per sekund.
@@ -571,7 +571,7 @@ lag({
     { t: "I 1831 fant Michael Faraday ut at det også går andre veien: Når en magnet **beveges** inn og ut av en spole, blir det spenning. Det heter **induksjon**. Spill av. Hva skjer når magneten ligger stille, altså når farten er 0?", f: F.sim("induksjon") },
     { t: "En **generator** er nesten en motor kjørt baklengs. Noe dreier spolen (eller magneten) rundt, og det induseres en spenning. Vann, vind og damp gjør den jobben i kraftverkene.", f: F.bilde("generator", { utforsk: true }) },
     { t: "Spenningen fra en generator skifter retning hele tiden. Det kalles **vekselspenning**. I Norge er det 50 hele svingninger i sekundet, altså **50 Hz**. Et batteri gir **likespenning**, som alltid har samme retning. Sveiv fortere: Hva skjer med frekvensen og toppen?", f: F.sim("vekselgenerator") },
-    { t: "En **transformator** endrer vekselspenningen med to spoler på samme jernkjerne. Flere vindinger ut gir høyere spenning. Har den 1000 vindinger inn og 100 ut, blir spenningen en tidel.", f: FIG.i9trafo() },
+    { t: "En **transformator** endrer vekselspenningen med to spoler på samme jernkjerne: **primærspolen** (inn) og **sekundærspolen** (ut). Flere vindinger ut gir høyere spenning. Har den 1000 vindinger inn og 100 ut, blir spenningen en tidel.", f: FIG.i9trafo() },
     { t: "Høy spenning brukes på lange kraftlinjer, for da blir strømmen liten og varmetapet lite. Nær husene senkes spenningen til 230 V.\n\n**Vanlig misforståelse:** «En magnet ved siden av en spole gir strøm.» Bare når noe **endrer seg**. Uten bevegelse, ingen strøm.", f: FIG.i9nett() }
   ],
   Q: `1 # Hva skjer når to nordpoler kommer nær hverandre? # De frastøter hverandre # De trekker på hverandre|Ingenting|De blir sørpoler # Like poler frastøter hverandre.
@@ -676,5 +676,328 @@ lag({
 1 # linjer # feltlinjene # viser retningen på magnetfeltet
 2 # kompass # kompassnåla # stiller seg langs magnetfeltet` }],
   X: [[3, 1, 5, elmQ], [3, 2, 5, trafoQ], [2, 3, 5, trafoSim], [1.4, 2, 5, HzQ]], V: { I: 2 }
+});
+
+/* ============================== HVOR STRØMMEN KOMMER FRA ============================== */
+Object.assign(FIG, {
+  k9kil: () => F.bilde("energikilder", {}), k9norge: () => F.soyler([["Vann", 90], ["Vind", 9], ["Varme", 1]], { over: true, alt: "Andel av strømmen i Norge" }), k9verden: () => F.soyler([["Kull", 33], ["Gass", 22], ["Vann", 14], ["Kjerne", 9], ["Vind", 9], ["Sol", 9]], { over: true, alt: "Andel av strømmen i verden" }),
+  k9co2: () => F.soyler([["Kull", 820], ["Gass", 490], ["Sol", 48], ["Vann", 24], ["Kjerne", 12], ["Vind", 12]], { over: true, alt: "Utslipp per kilowattime" }),
+  k9kj: () => F.energikjede([["kull", "kjemisk energi"], ["damp", "varme"], ["turbin", "bevegelse"], ["generator", "elektrisk energi"]]), k9vk: () => F.energikjede([["vann", "stillingsenergi"], ["turbin", "bevegelse"], ["generator", "elektrisk energi"]]),
+  k9san: () => F.sankey({ inn: ["kull", 100], ut: [["strøm", 40, true], ["varme", 60]], ting: "generator" }), k9fis: () => F.bilde("fisjon", {}), k9sol: () => F.bilde("solcelle", {}),
+  k9for: () => F.tabell([["Kilde", "Fordel", "Ulempe"], ["Vannkraft", "kan spares i magasin", "endrer vassdrag"], ["Vindkraft", "nesten uten utslipp i drift", "trenger plass og vind"], ["Solkraft", "lite støy, kan stå på tak", "gir lite om vinteren"], ["Kull og gass", "kan skrus opp ved behov", "store utslipp av CO₂"], ["Kjernekraft", "mye strøm på liten plass", "farlig avfall i svært lang tid"]])
+});
+const ENQ = [
+  { n: [1, 5], hva: "Andel av strømproduksjonen i **Norge** i 2025 (Statistisk sentralbyrå, avrundet).", x: ["Kilde", ""], y: ["Andel", "%"], xs: ["vann", "vind", "varme", "sol"], ys: [89.9, 8.6, 1.3, .2], sl: 0, vis: "tabell", regn: false, q: `1 # Hvilken kilde gir mest strøm i Norge? # vann # vind|varme|sol # Norge har fjell, mye nedbør og høye fosser.
+2 # Omtrent hvor stor del av strømmen er fornybar (vann, vind og sol)? # 99 % # 90 %|50 %|9 % # $89{,}9+8{,}6+0{,}2=98{,}7$, altså omtrent 99 %.
+3 # Produksjonen var omtrent **162 TWh**. Omtrent hvor mye kom fra vind? # 14 TWh # 8,6 TWh|140 TWh|1,4 TWh # $162\\cdot 0{,}086\\approx 14$ TWh. # Finn 8,6 % av 162.
+4 # Hva kan føre til at vannkraften gir mindre strøm et år? # lite nedbør # mye snø i fjellet|mange vindstille dager|høy strømpris i utlandet # Uten regn og snø fylles ikke magasinene.
+5 # Kan du ut fra tabellen si at Norge ikke bruker olje og gass? # Nei, tabellen gjelder bare strøm # Ja, for varme er bare 1,3 %|Ja, for alt i Norge går på strøm|Nei, for vannkraft er laget av olje # Biler, skip, fly og industri bruker også energi som ikke er strøm.` },
+  { n: [2, 5], hva: "Andel av strømproduksjonen i **verden** i 2025 (Ember, avrundet).", x: ["Kilde", ""], y: ["Andel", "%"], xs: ["kull", "gass", "vann", "kjerne", "vind", "sol", "annet"], ys: [33, 22, 14, 9, 9, 9, 4], sl: 0, vis: "soyler", regn: false, q: `2 # Hvilken kilde ga mest strøm? # kull # gass|vann|sol # Kull er fortsatt størst, men andelen er på vei ned.
+3 # Omtrent hvor stor del kom fra kull og gass til sammen? # 55 % # 33 %|22 %|75 % # $33+22=55$. Litt over halvparten.
+4 # Hvilken forskjell er størst mellom Norge og verden? # Norge har mye mer vannkraft # Norge har mye mer solkraft|Norge har mye mer kull|Norge har mye mer kjernekraft # I Norge kommer omtrent 90 % fra vann, i verden 14 %.
+5 # Vind, sol og vann gir til sammen omtrent 32 %. Kjernekraft gir 9 %. Hvor stor del er **ikke** fossil, når vi ser bort fra «annet»? # omtrent 41 % # omtrent 32 %|omtrent 55 %|omtrent 23 % # $32+9=41$. Kjernekraft er ikke fornybar, men heller ikke fossil.` },
+  { n: [2, 5], hva: "Omtrentlige utslipp av klimagasser gjennom hele levetiden, også bygging (typiske tall fra FNs klimapanel, 2014).", x: ["Kilde", ""], y: ["Utslipp", "g CO₂ per kWh"], xs: ["kull", "gass", "sol", "vann", "vind"], ys: [820, 490, 48, 24, 12], sl: 0, vis: "tabell", regn: false, q: `2 # Hvilken kilde slipper ut mest per kilowattime? # kull # gass|sol|vind # Kull er nesten bare karbon og gir mest $\\text{CO}_2$ for hver kilowattime.
+3 # Hvorfor er ikke utslippet fra vindkraft null? # Å bygge og frakte turbinene gir utslipp # Turbinene brenner litt gass|Vinden inneholder ekstra mye karbondioksid|Tallet er feil målt # Stål, betong og transport regnes med. Når turbinen går, slipper den nesten ikke ut noe.
+4 # Omtrent hvor mange ganger større er utslippet fra kull enn fra sol? # 17 ganger # 2 ganger|8 ganger|80 ganger # $820:48\\approx 17$.
+5 # En by bruker 100 000 kWh hver dag fra kull og bytter til vind. Omtrent hvor mye går utslippet ned per dag? # 80 tonn # 8 tonn|800 kg|820 tonn # $820-12=808$ g per kWh. Ganger 100 000 blir det omtrent 81 millioner gram, altså rundt 80 tonn. # 1 tonn er 1 million gram.` }
+];
+const krQ = (r, n) => {
+  const v = velg(r, [[n < 4 ? 2 : 1, 1], [n > 1 ? 2 : 0, 2], [n > 2 ? 2 : 0, 3], [n > 1 ? 1.4 : 0, 4], [n > 3 ? 1.6 : 0, 5]]);
+  if (v === 1) { const P = r.av([2, 3, 4, 5, 6, 10, 15, 50, 100]), t = r.hel(2, 24); return regn1(`En ${P < 16 ? "vindturbin" : "turbin i et vannkraftverk"} går med **${P} MW** i **${t} timer**. Hvor mye energi gir den?`, P * t, "MWh", `$E=P\\cdot t=${P}\\cdot ${t}=${P * t}$ MWh. Én MWh er 1000 kWh.`, { hint: "Energi er effekt ganger tid." }); }
+  if (v === 2) { const i = r.av([100, 200, 500, 800, 1000, 1500]), p = r.av([30, 35, 40, 45]), k = r.av(["Et kullkraftverk", "Et gasskraftverk", "Et kjernekraftverk"]), e = i * p / 100; return regn1(`${k} får **${tall(i)} MJ** varme og har virkningsgraden **${p} %**. Hvor mye elektrisk energi gir det?`, e, "MJ", `$${tall(i)}\\cdot ${tall(p / 100)}=${tall(e)}$ MJ. Resten, ${tall(i - e)} MJ, er varme som ofte kjøles bort.`, { hint: "Finn prosenten av den tilførte energien." }); }
+  if (v === 3) { const h = r.av([5, 10, 15, 16, 20]), E = r.av([2, 4, 5, 8, 10, 12]), pr = E * 1e6 / (h * 1000); return Number.isInteger(pr) ? regn1(`Et kraftverk lager **${E} GWh** i året. En familie bruker **${tall(h * 1000)} kWh** i året. Hvor mange familier rekker det til?`, pr, undefined, `${E} GWh er ${tall(E * 1e6)} kWh. $${tall(E * 1e6)}:${tall(h * 1000)}=${tall(pr)}$ familier.`, { hint: "1 GWh er 1 million kWh." }) : krQ(r, n); }
+  if (v === 4) { const A = r.av([10, 20, 30, 40, 50]), s = r.av([100, 200, 500, 800, 1000]), p = 20, P = A * s * p / 100; return regn1(`Solcellene på et tak dekker **${A} m²**. Solstrålingen er **${tall(s)} W per m²**, og virkningsgraden er **20 %**. Hvor stor er effekten?`, P, "W", `Sola gir $${A}\\cdot ${tall(s)}=${tall(A * s)}$ W. 20 % av det er ${tall(P)} W${P >= 1000 ? `, altså ${tall(P / 1000)} kW` : ""}.`, { hint: "Regn først ut hvor mye som treffer hele taket. Ta så 20 %." }); }
+  const D = r.av([40, 60, 80]), k = r.av([2, 2, 3].filter(q => D * q <= 160)); return r.sjanse(.5) ? regn1(`Vindfarten øker fra ${r.av([4, 5])} m/s til ${k === 2 ? "det dobbelte" : "det tredobbelte"}. Effekten i vinden følger vindfarten **i tredje potens**. Hvor mange ganger større blir den?`, k ** 3, undefined, `$${k}^3=${k ** 3}$. Derfor betyr litt mer vind så mye.`, { hint: "Tredje potens av 2 er 2 · 2 · 2." }) : regn1(`Diameteren på en vindturbin blir **${k === 2 ? "dobbelt" : "tre ganger"}** så stor. Hvor mange ganger større blir arealet bladene sveiper over?`, k ** 2, undefined, `Arealet av en sirkel følger radien i andre potens: $${k}^2=${k * k}$.`, { hint: "Tenk på arealet av en sirkel." });
+};
+const vindSim = (r, n) => {
+  const D = r.av([60, 80, 100, 120, 140]), mw = (v, d) => SIM.vindkraft.verdi({ v, D: d }).megawatt, v = r.hel(5, 11), m = rund(Math.floor(mw(v, D) * 20) / 20, 2);
+  if (n < 3 || r.sjanse(.4)) return { type: "sim", sp: `Turbinen er **${D} m** i diameter. Finn den laveste vindfarten som gir **minst ${tall(m)} MW**.`, sim: "vindkraft", start: { v: v > 7 ? 2 : 12, D }, vis: ["v"], maal: { megawatt: [m, mw(v, D) + .0001] }, riktige: { v, D }, losning: `Ved ${v} m/s gir den omtrent ${tall(rund(mw(v, D), 2))} MW. Ved ${v - 1} m/s er det bare ${tall(rund(mw(v - 1, D), 2))} MW.`, hint: "Øk én meter per sekund om gangen, og les av effekten." };
+  const d2 = r.av([80, 100, 120, 140].filter(x => x !== D)), lo = rund(Math.floor(mw(v, d2) * 20) / 20, 2); return { type: "sim", sp: `Vinden er **${v} m/s**. Finn den **minste** turbinen som gir minst **${tall(lo)} MW**.`, sim: "vindkraft", start: { v, D: d2 > 100 ? 40 : 160 }, vis: ["D"], maal: { megawatt: [lo, mw(v, d2) + .0001] }, riktige: { v, D: d2 }, losning: `En rotor på ${d2} m gir omtrent ${tall(rund(mw(v, d2), 2))} MW. Større rotor fanger vind fra et større areal.`, hint: "Prøv en diameter om gangen, fra den minste." };
+};
+lag({
+  id: "nf9-energikilder", kap: "Strøm og energi", navn: "Hvor strømmen kommer fra", ikon: "⚡", om: "Vann, vind, sol, kull og kjernekraft: slik virker de, og hva de gjør med naturen.",
+  forklar: () => [
+    { t: "Trykk på lysbryteren. Et sted i landet må et kraftverk lage **akkurat** den strømmen du bruker, i det samme sekundet. Nettet lagrer nesten ikke strøm. Hvordan gjør kraftverkene det, og hva koster det naturen?" },
+    { t: "**Fornybare** kilder fylles på av naturen like fort som vi bruker dem. **Ikke-fornybare** kilder tar millioner av år å danne, eller finnes bare i begrenset mengde. Trykk på bildene.", f: F.bilde("energikilder", { utforsk: true }) },
+    { t: "I Norge kommer omtrent 90 % av strømmen fra **vannkraft** (2025). Sola fordamper vann, det regner i fjellet, og vannet får **stillingsenergi**. På vei ned blir den til bevegelse. Trykk deg gjennom kraftverket.", f: F.bilde("vannkraftverk", { utforsk: true }) },
+    { t: "**Vindturbiner** gjør bevegelsesenergien i vinden om til strøm. Prøv å doble vindfarten, for eksempel fra 5 til 10 m/s. Effekten blir ikke dobbelt så stor, men **åtte** ganger. Over 12 m/s bremser turbinen seg selv, så den ikke blir ødelagt.", f: F.sim("vindkraft", { v: 5, D: 100 }) },
+    { t: "**Solceller** har ingen turbin. Lyset slår elektroner løs i et tynt lag silisium, og feltet mellom lagene dytter dem én vei. Da går det strøm.", f: F.bilde("solcelle", { utforsk: true }) },
+    { t: "**Varmekraftverk** brenner kull, gass eller bioenergi. Varmen koker vann, og dampen dreier en turbin. Mye av varmen går tapt, ofte rundt 60 %. Kull og gass er dannet av gammelt liv, og når de brennes, slippes det ut $\\text{CO}_2$ som har vært lagret i millioner av år.", f: F.bilde("varmekraft", { utforsk: true }) },
+    { t: "**Kjernekraft** koker også vann, men varmen kommer fra uran. Et nøytron treffer en kjerne, som deler seg. Det heter **fisjon**. Nye nøytroner treffer nye kjerner i en **kjedereaksjon**. Kontrollstaver holder den i sjakk. Det gir nesten ingen klimagasser, men brukt brensel er farlig i svært lang tid.", f: F.bilde("kjernekraftverk", { utforsk: true }) },
+    { t: "Alle kildene har fordeler og ulemper. Hvilke vi bør satse på, er folk uenige om, for vi vektlegger natur, pris, klima og trygghet ulikt. Fakta er felles, valget er politikk.", f: FIG.k9for() },
+    { t: "**Vanlig misforståelse:** «Fornybar betyr uten ulemper.» Nei, fornybar betyr bare at kilden fylles på igjen. Og motsatt: Kjernekraft er ikke fornybar, men har lave utslipp av klimagasser.\n\n**Husk:** energien blir aldri laget av ingenting. Kraftverk **omdanner** den." }
+  ],
+  Q: `1 # Hvor kommer mesteparten av strømmen i Norge fra? # vannkraft # kullkraft|solkraft|kjernekraft # Omtrent 90 % i 2025.
+1 # Hva betyr det at en energikilde er **fornybar**? # Naturen fyller den på igjen # Den har ingen ulemper|Den kan brukes bare én gang|Den er laget av mennesker # Sol, vind og vann tar ikke slutt når vi bruker dem.
+1 # Hvilken av disse er **ikke** fornybar? # kull # vind|sol|vann # Det tar millioner av år å danne kull.
+1 # Hva gjør en **turbin**? # Dreies rundt av vann, vind eller damp # Lagrer strømmen til det blir natt|Kjøler ned vannet i magasinet|Måler strømforbruket i husene # Turbinen dreier generatoren.
+1 # Hva slags energi har vannet i et fjellmagasin? # stillingsenergi # kjernefysisk energi|lydenergi|kjemisk energi # Det ligger høyt og kan falle.
+1 # Hvilken gass slippes ut når kull brennes, og påvirker klimaet mest? # karbondioksid # oksygen|nitrogen|helium # Karbonet i kullet reagerer med oksygen i lufta.
+1 # Hvilket kraftverk har **ingen** turbin? # solcellepark # vannkraftverk|kullkraftverk|vindkraftverk # Lyset gir strøm direkte. #  # k9sol
+2 # Hvilken energikjede passer til et vannkraftverk? # stillingsenergi, bevegelsesenergi, elektrisk energi # kjemisk energi, varme, elektrisk energi|strålingsenergi, kjemisk energi, varme|elektrisk energi, bevegelse, stillingsenergi # Vannet faller, dreier turbinen, og generatoren lager strøm.
+2 # Hva er fordelen med et vannmagasin? # Vannet kan spares til vi trenger strøm # Vannet blir varmere og gir mer energi|Fisken får bedre plass å gyte|Regnet stopper # Vannkraft kan skrus opp og ned raskt. Det er nyttig sammen med vind og sol, som varierer.
+2 # Hva er felles for kullkraft og kjernekraft? # Begge koker vann og bruker damp # Begge slipper ut mye karbondioksid|Begge er fornybare|Begge bruker brann # Varmen lages ulikt, men etterpå er det damp, turbin og generator i begge.
+2 # Hva er **bioenergi**? # energi fra planter og organisk avfall # energi fra gamle, brukte batterier|energi fra bølger|energi fra uran # Ved, flis og biogass er eksempler. Skogen må få vokse opp igjen for at det skal være fornybart.
+2 # Hvilken ulempe har vannkraft for naturen? # Elver får mindre eller ujevn vannføring # Den gir store utslipp av røyk og sot til lufta|Den lager radioaktivt avfall|Den bruker opp vannet på jorda # Fisk og planter i og ved elva påvirkes, og magasiner legger land under vann.
+2 # Hvilken ulempe har vindkraft på land for naturen? # Veier og turbiner deler opp leveområder # Den varmer opp havet|Den gir mye giftig avfall hvert år|Den bruker opp vinden # Dyr, som fugler og reinsdyr, kan bli forstyrret. Derfor er det ofte uenighet om hvor de skal stå.
+2 # Hva er **fossile** energikilder? # kull, olje og gass # vann, vind og sol|uran og plutonium|ved og flis # De er dannet av rester av planter og små organismer over millioner av år.
+3 # Vindfarten går fra 4 til 8 m/s. Hvor mye øker effekten? # åtte ganger # to ganger|fire ganger|tre ganger # Effekten følger vindfarten i tredje potens: $2^3=8$.
+3 # Hvorfor kan ikke et land bare bruke sol og vind uten andre løsninger? # De gir ikke strøm når det er mørkt og stille # De er ikke fornybare|De gir strøm bare til små apparater|De bruker mer energi enn de gir # Batterier, vannmagasiner, kabler til andre land og andre kraftverk kan jevne ut.
+3 # Hvor blir det av mesteparten av energien i kullet i et kullkraftverk? # Den blir til varme som kjøles bort # Den blir til elektrisk energi|Den blir igjen i kullet|Den forsvinner helt # Omtrent 60 % går til omgivelsene som varme. #  # k9san
+3 # Hva skjer ved **fisjon**? # En tung atomkjerne deler seg # To lette kjerner smelter sammen|Elektroner hopper til et annet skall|Uran brenner med oksygen # Når kjernen deler seg, frigjøres mye energi. Det motsatte, fusjon, skjer i sola. #  # k9fis
+3 # Hvorfor trengs **kontrollstaver** i et kjernekraftverk? # De tar opp nøytroner og bremser reaksjonen # De måler temperaturen i det høye kjøletårnet|De gjør vannet radioaktivt|De dreier turbinen # Skyves de inn, går reaksjonen saktere eller stopper.
+3 # Hvor kommer energien i vinden opprinnelig fra? # sola # månen|jordas kjerne|havstrømmene # Sola varmer jorda ujevnt. Luft begynner å bevege seg, og det er vind.
+3 # Hvilken av disse gir energi som **ikke** kommer fra sola? # kjernekraft # vannkraft|bioenergi|vindkraft # Uranet på jorda ble dannet i verdensrommet før solsystemet. De andre drives av sola.
+3 # Hydrogen kalles en **energibærer**, ikke en energikilde. Hvorfor? # Vi må bruke energi for å lage det # Det finnes ikke i naturen|Det kan bare bæres i tanker|Det gir ikke energi når det brukes # Hydrogen lages for eksempel med strøm og vann. Så kan energien brukes senere et annet sted.
+4 # Noen vil bygge vindkraft i et fjellområde. Hva er et **faktaspørsmål** som kan undersøkes? # Hvor mye strøm vil turbinene gi i et år? # Er fjellet vakrere uten turbiner?|Bør vi satse på vind framfor natur?|Er det rettferdig for bygda? # Fakta kan måles. De andre spørsmålene handler om verdier, og der kan folk være uenige.
+4 # Hvorfor er kjernekraft vanskelig å plassere i «bra» eller «dårlig» for miljøet? # Den har lave klimagassutslipp, men gir farlig avfall # Den er både fornybar og fossil på en gang|Den gir svært mye strøm, men bare om sommeren|Ingen vet hvordan den virker # Man må veie ulike hensyn mot hverandre. Det gjør folk forskjellig.
+4 # En familie får solceller på taket. Hvorfor trenger de fortsatt strømnettet? # Cellene gir lite om natten og om vinteren # Cellene gir bare vekselspenning til huset|Solceller virker bare langt mot nord|Solceller kan ikke drive lys # Det trengs strøm også når sola ikke skinner.
+4 # Hva er «pumpekraft»? # Vann pumpes opp og lagres til senere # Vann pumpes ut av huset når det er flom|Vind pumpes inn i en turbin når det er stille|Olje pumpes opp for å lage strøm av den # Strømmen lagres som stillingsenergi. Noe går tapt på veien.
+4 # Hvorfor har dybden ned til turbinen (fallhøyden) så mye å si i vannkraft? # Større høyde gir mer stillingsenergi per liter vann # Vannet blir mye varmere jo høyere det faller|Vannet veier mer når det ligger høyt|Trykket i lufta øker med høyden # Dobbel fallhøyde gir dobbelt så mye energi fra det samme vannet.
+5 # Et land bytter fra kullkraft til gasskraft. Hva er mest presist å si? # Utslippene blir omtrent halvert, men ikke borte # Utslippene forsvinner med en gang|Strømmen blir fornybar, for gass kommer fra naturen|Utslippene blir omtrent dobbelt så store # Kull gir rundt 820 g og gass rundt 490 g per kWh over levetiden. Gass er fortsatt fossil. #  # k9co2
+5 # En turbin på 5 MW ga 17 500 MWh på et år. Hvor mange timer på **full** effekt tilsvarer det? # 3500 timer # 8760 timer|87 500 timer|350 timer # $17\\,500:5=3500$. Et år har 8760 timer, så det er 40 % av det mulige.
+5 # Hvorfor er det **umulig** med et kraftverk som har virkningsgraden 110 %? # Energi kan ikke oppstå av ingenting # Turbinene blir for tunge til å dreie|Strømnettet tåler ikke så mye|Det er forbudt etter norsk lov # Det bryter med energibevaring. Du kan aldri få ut mer enn du putter inn.
+5 # Hvilket utsagn blander fakta og mening? # «Vindkraft gir 9 % av strømmen, og det er alt for lite.» # «Vannkraft ga omtrent 90 % av strømmen i 2025.»|«Kull gir mer CO₂ per kWh enn gass.»|«Solceller virker uten turbin.» # Tallet kan sjekkes. «Alt for lite» er en vurdering.`,
+  P: `1 # Kraftverk omdanner energi # Kraftverk lager energi av ingenting
+1 # Olje, gass og kull er fossile energikilder # Olje er fornybart fordi det kommer fra naturen
+2 # Vannkraft kan reguleres raskt # Vannkraft bruker opp vannet, så det blir borte
+2 # Solceller gir strøm uten turbin # Solceller varmer vann til damp som dreier en turbin
+3 # Kjernekraft er ikke fornybar, men gir lite klimagasser # Kjernekraft slipper ut like mye CO₂ som kullkraft
+3 # Vindkraft har også ulemper for natur og dyr # Fornybar energi har ingen ulemper
+4 # Damp og kjøletårn slipper ut vanndamp # Det hvite over et kjøletårn er giftig røyk
+5 # Dobbel vindfart gir omtrent åtte ganger så stor effekt i vinden # Dobbel vindfart gir dobbelt så stor effekt`,
+  B: `1 # fornybar # fylles på av naturen like fort som vi bruker den
+1 # fossil # dannet av gammelt liv over millioner av år
+1 # vannmagasin # innsjø der vann spares til kraftproduksjon
+2 # solcelle # gjør lys direkte om til strøm
+2 # bioenergi # energi fra planter og organisk avfall
+2 # varmekraftverk # koker vann og bruker damp til å dreie en turbin
+3 # fisjon # en tung atomkjerne deler seg
+3 # kjedereaksjon # én kjerne får flere til å dele seg
+3 # energibærer # lagrer eller frakter energi
+4 # fallhøyde # høydeforskjellen vannet faller ned
+4 # radioaktivt avfall # brukt brensel som sender ut farlig stråling lenge
+4 # jordvarme # varme fra jordas indre`,
+  K: `1 # Følg energien i et vannkraftverk. # sola fordamper vann|regnet fyller magasinet|vannet faller gjennom rør|turbinen dreier rundt|generatoren gir strøm # Det er egentlig solenergi som driver det.
+2 # Hva skjer i et kullkraftverk? # kull brennes|vann koker til damp|dampen dreier turbinen|generatoren lager strøm|dampen kjøles til vann igjen # Vannet brukes om og om igjen.
+3 # Hva skjer i en kjernereaktor? # et nøytron treffer en urankjerne|kjernen deler seg|det frigjøres energi og nye nøytroner|vann varmes opp til damp|dampen dreier turbinen # Kontrollstavene bestemmer hvor mange nøytroner som får fortsette.
+4 # Sorter etter omtrentlig utslipp av klimagasser per kWh, minst først. # vindkraft|solkraft|gasskraft|kullkraft # Omtrent 12, 48, 490 og 820 gram, når også byggingen regnes med.`,
+  Y: `1 # Vann, vind og sol er [fornybare|fossile] kilder, mens kull, olje og gass er [fossile|fornybare]. # Fornybar betyr at naturen fyller på.
+2 # I et vannkraftverk blir [stillingsenergi|kjemisk energi|varme] til bevegelsesenergi og så til [elektrisk energi|lyd|stillingsenergi]. # Energien er den samme hele veien, bortsett fra litt varme.
+3 # I et kjernekraftverk deles [uran|kull|hydrogen] i en prosess som heter [fisjon|forbrenning|fusjon]. # Varmen koker vann.
+3 # Når vindfarten dobles, blir effekten omtrent [åtte|to|fire] ganger så stor. Når diameteren på rotoren dobles, blir den [fire|to|åtte] ganger så stor. # Tredje potens og andre potens.
+4 # Hvor mye strøm et vindkraftverk gir, er et [faktaspørsmål|verdispørsmål]. Om det bør bygges, er et [verdispørsmål|faktaspørsmål]. # Det siste avgjøres politisk.
+5 # Et kullkraftverk med virkningsgraden 40 % gir [40|60|100] MJ strøm og [60|40|0] MJ varme av 100 MJ kull. # Summen er alltid lik det som ble tilført.`,
+  S: [
+    { n: [1, 3], sp: "Fornybar eller ikke-fornybar?", k: ["Fornybar", "Ikke-fornybar"], hint: "Fyller naturen den på like fort som vi bruker den?", t: `0 # vannkraft
+0 # vindkraft
+0 # solenergi
+0 # bølgekraft
+0 # jordvarme
+0 # ved fra skog som plantes på nytt
+1 # kull
+1 # olje
+1 # naturgass
+1 # uran # Uran finnes i begrenset mengde.` },
+    { n: [2, 5], sp: "Hvilket kraftverk passer beskrivelsen til?", k: ["Vannkraft", "Vindkraft", "Kjernekraft", "Kullkraft"], hint: "Hva driver turbinen?", t: `0 # trenger fall og nedbør
+0 # kan spare energien i et magasin
+0 # endrer elver og vassdrag
+1 # gir ingenting på stille dager
+1 # står ofte i åpne områder eller til havs
+1 # har rotorblader
+2 # bruker uran
+2 # gir farlig avfall i svært lang tid
+2 # har kontrollstaver
+3 # brenner fossilt brensel
+3 # slipper ut mest klimagasser per kWh
+3 # gir sot og svovel i røyken hvis den ikke renses` },
+    { n: [3, 5], sp: "Fakta eller mening?", k: ["Fakta som kan sjekkes", "Mening eller verdi"], hint: "Kan vi måle eller regne det ut?", t: `0 # Turbinen ga 12 000 MWh i fjor
+0 # Kull gir mer CO₂ per kWh enn vind
+0 # Magasinet dekker 8 km²
+0 # Reinen brukte området mindre etter byggingen
+1 # Turbinene ødelegger utsikten
+1 # Vi bør tåle høyere strømpris for naturen
+1 # Kjernekraft er for risikabelt
+1 # Arbeidsplasser er viktigere enn urørt natur` }
+  ],
+  I: [{ b: "vannkraftverk", n: [1, 4], sp: "Hva heter delen i vannkraftverket?", d: `1 # magasin # vannmagasinet # lagrer vannet høyt oppe
+1 # dam # demningen # holder vannet tilbake
+1 # turbin # turbinen # dreies rundt av vannet
+2 # gen # generatoren # gjør bevegelse om til strøm
+2 # ror # røret # leder vannet ned til turbinen
+3 # trafo # transformatoren # øker spenningen på strømmen
+3 # luke # inntaket # slipper vannet inn i røret` },
+  { b: "vindturbin", n: [2, 4], sp: "Hva heter delen i vindturbinen?", d: `2 # blad # rotorbladet # fanger energien i vinden
+2 # taarn # tårnet # løfter turbinen opp der det blåser mer
+2 # gen # generatoren # gjør bevegelse om til strøm
+4 # gir # girkassen # gjør langsom rotasjon om til rask
+4 # snu # dreiekransen # snur turbinen mot vinden
+3 # maler # vindmåleren # sier fra om hvor mye det blåser` },
+  { b: "kjernekraftverk", n: [3, 5], sp: "Hva heter delen i kjernekraftverket?", d: `3 # brensel # brenselsstavene # inneholder uranet
+3 # staver # kontrollstavene # tar opp nøytroner og bremser reaksjonen
+3 # turbin # turbinen # dreies av dampen
+4 # damp # dampgeneratoren # overfører varmen til vannet som skal koke
+4 # vegg # inneslutningen # holder radioaktive stoffer inne ved en ulykke
+4 # taarn # kjøletårnet # kvitter seg med varme og slipper ut vanndamp` },
+  { b: "solcelle", n: [3, 5], sp: "Hva heter delen i solcella?", d: `3 # sol # sollyset # gir energien
+3 # elektron # elektronene # går ut i ledningen og gir strøm
+4 # felt # grensesjiktet # har et elektrisk felt som skiller ladningene
+3 # glass # glasset # beskytter cella og slipper lyset gjennom` }],
+  X: [[3.4, 1, 5, krQ], [3, 1, 5, dataQ(ENQ)], [2, 2, 5, vindSim]], V: { I: 3 }
+});
+
+/* ============================== BØLGER OG LYD ============================== */
+// Bølge tegnet som graf: λ i meter bortover, amplitude i cm opp
+const bolgegraf = (L, a, o = {}) => F.graf({ x: [0, o.X || Math.max(4, Math.ceil(L * 2))], y: [-(o.Y || 6), o.Y || 6], steg: o.sx || 1, stegY: 2, h: 220, xnavn: o.xn || "Avstand (m)", ynavn: o.yn || "Utslag (cm)", f: [{ f: x => a * Math.sin(2 * Math.PI * x / L), farge: o.farge || "bla" }] });
+Object.assign(FIG, {
+  l9bol: () => F.bilde("bolge", {}), l9la: () => F.bilde("langs", {}), l9db: () => F.bilde("desibel", { navn: true }), l9ore: () => F.bilde("ore", {}), l9form: () => F.steg(["v=f\\cdot \\lambda", "\\lambda=\\frac{v}{f}", "f=\\frac{v}{\\lambda}"]),
+  l9eks: () => F.steg(["\\lambda=\\frac{v}{f}", "\\lambda=\\frac{340\\text{ m/s}}{170\\text{ Hz}}", "\\lambda=2\\text{ m}"]), l9ekko: () => F.bilde("ekko", {}), l9eko: () => F.steg(["s=v\\cdot t=340\\cdot 2=680\\text{ m}", "\\frac{680}{2}=340\\text{ m}"]),
+  l9to: () => rad([[bolgegraf(2, 4, { X: 6 }), "A"], [bolgegraf(1, 2, { X: 6, farge: "rod" }), "B"]], 270), l9ty: () => F.tabell([["Lydstyrke", "Trygg tid per dag"], ["85 dB", "8 timer"], ["88 dB", "4 timer"], ["91 dB", "2 timer"], ["94 dB", "1 time"], ["97 dB", "30 minutter"], ["100 dB", "15 minutter"]]),
+  l9fart: () => F.soyler([["Luft", 340], ["Vann", 1500], ["Stål", 5000]], { over: true })
+});
+const BFV = [[2, 3], [5, 2], [4, .5], [10, .3], [.5, 6], [.5, 8], [2.5, 2], [20, .1], [4, 1.5], [8, .25], [.25, 12], [5, .4]], LYDF = [[170, 2], [340, 1], [680, .5], [85, 4], [1700, .2], [3400, .1], [34, 10], [850, .4], [68, 5]];
+const bolgQ = (r, n) => {
+  const v = velg(r, [[2.4, 1], [n < 4 ? 1.6 : .8, 2], [n > 1 ? 2.4 : 1, 3], [1.3, 4], [n > 2 ? 1 : .3, 5]]);
+  if (v === 1) { const [f, l] = r.av(BFV), s = rund(f * l, 3), sk = n < 2 ? 1 : r.hel(1, 3); if (sk === 1) return regn1(`En vannbølge har frekvensen **${tall(f)} Hz** og bølgelengden **${tall(l)} m**. Hvor stor er bølgefarten?`, s, "m/s", `$v=f\\cdot \\lambda=${tall(f)}\\cdot ${tall(l)}=${tall(s)}$ m/s.`, { hint: "Bølgefart er frekvens ganger bølgelengde." }); if (sk === 2) return regn1(`En bølge går med **${tall(s)} m/s** og har frekvensen **${tall(f)} Hz**. Hvor lang er bølgelengden?`, l, "m", `$\\lambda=\\frac{v}{f}=\\frac{${tall(s)}}{${tall(f)}}=${tall(l)}$ m.`, { tol: rund(l * .01, 4), hint: "Del farten på frekvensen." }); return regn1(`En bølge går med **${tall(s)} m/s** og har bølgelengden **${tall(l)} m**. Hvor stor er frekvensen?`, f, "Hz", `$f=\\frac{v}{\\lambda}=\\frac{${tall(s)}}{${tall(l)}}=${tall(f)}$ Hz.`, { tol: rund(f * .01, 4), hint: "Del farten på bølgelengden." }); }
+  if (v === 2) { const L = r.av([1, 2, 3, 4]), a = r.hel(1, 5), sk = r.sjanse(.5), fig = bolgegraf(L, a, { X: L < 3 ? 6 : 8, alt: "Bølge" }); return sk ? regn1("Hvor lang er **bølgelengden**?", L, "m", `Mål fra en topp til den neste, eller en hel svingning langs aksen: ${L} m.`, { fig, hint: "Finn avstanden mellom to topper." }) : regn1("Hvor stor er **amplituden**?", a, "cm", `Amplituden måles fra midtlinja (0) og opp til toppen: ${a} cm. Ikke fra bunn til topp.`, { fig, hint: "Mål fra midten til toppen." }); }
+  if (v === 3) { const [f, l] = r.av(LYDF); return n > 2 && r.sjanse(.4) ? regn1(`En lyd i luft har bølgelengden **${tall(l)} m**. Lydfarten er 340 m/s. Hvor stor er frekvensen?`, f, "Hz", `$f=\\frac{v}{\\lambda}=\\frac{340}{${tall(l)}}=${tall(f)}$ Hz.`, { tol: rund(f * .01, 3), hint: "Del lydfarten på bølgelengden." }) : regn1(`En tone har frekvensen **${tall(f)} Hz**. Lydfarten er 340 m/s. Hvor lang er bølgelengden i luft?`, l, "m", `$\\lambda=\\frac{v}{f}=\\frac{340}{${tall(f)}}=${tall(l)}$ m.`, { tol: rund(l * .01, 4), hint: "Del lydfarten på frekvensen." }); }
+  if (v === 4) { const t = r.hel(2, 12), tor = r.sjanse(.5) || n < 3; if (tor) return regn1(`Du ser et lyn, og **${t} sekunder** senere hører du tordenen. Hvor langt unna er lynet? Lydfarten er 340 m/s.`, 340 * t, "m", `$s=v\\cdot t=340\\cdot ${t}=${tall(340 * t)}$ m. Lyset bruker nesten ingen tid.`, { hint: "Strekning er fart ganger tid." }); const e = r.av([.5, 1, 1.5, 2, 3, 4]); return regn1(`Du roper mot en fjellvegg og hører ekkoet etter **${tall(e)} s**. Hvor langt unna er fjellveggen? Lydfarten er 340 m/s.`, 170 * e, "m", `Lyden går $340\\cdot ${tall(e)}=${tall(340 * e)}$ m, men det er fram **og** tilbake. Avstanden er halvparten: ${tall(170 * e)} m.`, { hint: "Lyden må gå både fram og tilbake." }); }
+  const k = r.av([[20, 4], [30, 6], [12, 3], [60, 15], [100, 5], [45, 9], [15, 30], [10, 20], [6, 12]]); return regn1(`En gjenstand svinger **${k[0]}** ganger på **${k[1]} sekunder**. Hvor stor er frekvensen?`, k[0] / k[1], "Hz", `Frekvens er svingninger per sekund: $${k[0]}:${k[1]}=${tall(k[0] / k[1])}$ Hz.`, { hint: "Hvor mange svingninger blir det på ett sekund?" });
+};
+const bolgSim = (r, n) => {
+  if (n < 3) { const opp = r.sjanse(.5), l = r.av([1, 2, 3, 4]), f = 1, v = l; return r.sjanse(.5) ? { type: "sim", sp: `Bølgefarten er **2 m/s**. Still inn frekvensen så bølgelengden blir **${tall(2 / (opp ? 2 : .5))} m**.`, sim: "bolgesim", start: { a: 30, f: 1, v: 2 }, vis: ["f"], maal: { bolgelengde: [2 / (opp ? 2 : .5) - .001, 2 / (opp ? 2 : .5) + .001] }, riktige: { a: 30, f: opp ? 2 : .5, v: 2 }, losning: `$\\lambda=\\frac{v}{f}=\\frac{2}{${opp ? 2 : "0{,}5"}}=${tall(2 / (opp ? 2 : .5))}$ m. Høyere frekvens gir kortere bølger.`, hint: "Hva skjer med bølgelengden når frekvensen øker?" } : { type: "sim", sp: `Frekvensen er **1 Hz**. Still inn farten så bølgelengden blir **${l === 2 ? 5 : l} m**.`, sim: "bolgesim", start: { a: 30, f, v: 2 }, vis: ["v"], maal: { bolgelengde: [(l === 2 ? 5 : l) - .001, (l === 2 ? 5 : l) + .001] }, riktige: { a: 30, f, v: l === 2 ? 5 : l }, losning: `$\\lambda=\\frac{v}{f}=\\frac{${l === 2 ? 5 : l}}{1}=${l === 2 ? 5 : l}$ m.`, hint: "Bølgelengden er farten delt på frekvensen." }; }
+  const f = r.av([.5, 1, 1.5, 2, 2.5, 3, 4]), l = r.av([1, 2, .5, 1.5, 3].filter(x => x * f >= 1 && x * f <= 6 && Number.isInteger(x * f * 2))); if (f === 1 && l * f === 2) return bolgQ(r, n);
+  return { type: "sim", sp: `Lag en bølge med frekvensen **${tall(f)} Hz** og bølgelengden **${tall(l)} m**.`, sim: "bolgesim", start: { a: 30, f: 1, v: 2 }, vis: ["f", "v"], maal: { frekvens: [f, f], bolgelengde: [l - .001, l + .001] }, riktige: { a: 30, f, v: f * l }, losning: `Farten må være $v=f\\cdot \\lambda=${tall(f)}\\cdot ${tall(l)}=${tall(f * l)}$ m/s.`, hint: "Still inn frekvensen først. Regn så ut farten." };
+};
+const loddQ = (r, n) => { const d = r.av([45, 60, 75, 90, 120, 150, 180, 225, 240, 300]), t = rund(2 * d / 1500, 3); return n > 3 && r.sjanse(.5) ? { type: "sim", sp: `Ekkoet kommer tilbake etter **${tall(t)} s**. Lydfarten i sjøvann er 1500 m/s. Still inn dybden.`, sim: "ekkolodd", start: { d: d === 150 ? 60 : d > 150 ? 45 : 270 }, avlesning: false, maal: { dybde: [d, d] }, riktige: { d }, losning: `Lyden går $1500\\cdot ${tall(t)}=${2 * d}$ m fram og tilbake. Dybden er ${d} m.`, hint: "Regn ut hele strekningen, og del på to." } : regn1(`Et ekkolodd sender ut lyd og får ekkoet tilbake etter **${tall(t)} s**. Lydfarten i sjøvann er 1500 m/s. Hvor dypt er det?`, d, "m", `Lyden går $1500\\cdot ${tall(t)}=${2 * d}$ m til sammen. Halvparten er dybden: ${d} m.`, { hint: "Lyden går ned og opp igjen." }); };
+lag({
+  id: "nf9-lyd", kap: "Bølger og signaler", navn: "Bølger og lyd", ikon: "🔊", om: "Hva en bølge er, hvorfor toner er høye og lave, og hvordan du passer på hørselen.",
+  forklar: () => [
+    { t: "Kast en stein i et stille vann der det flyter en and. Bølgene går utover, men anda blir med **opp og ned**, ikke bortover. Vannet flytter seg nesten ikke. Hva er det da som beveger seg? Energien!" },
+    { t: "En **bølge** frakter energi uten å frakte stoffet med seg. Trykk på delene. Tre mål er viktige: **bølgelengden** (fra topp til topp), **amplituden** (fra midten til toppen) og **frekvensen** (hvor mange bølger som passerer hvert sekund).", f: F.bilde("bolge", { utforsk: true }) },
+    { t: "Prøv selv. Hva skjer med bølgelengden når du øker frekvensen, men holder farten? Og hva gjør amplituden med resten?", f: F.sim("bolgesim") },
+    { t: "Alt henger sammen i **bølgeformelen**: $v=f\\cdot \\lambda$. Bølgefarten (v) er frekvensen (f) ganger bølgelengden (λ, uttales «lambda»). Frekvens måles i **hertz (Hz)**, som er svingninger per sekund.", f: FIG.l9form() },
+    { t: "**Regneeksempel.** Hvor lang er bølgen fra en bassgitar på 170 Hz? Lyden går med omtrent 340 m/s i luft. Svar: hele 2 meter! Lyse toner har mye kortere bølger.", f: FIG.l9eks() },
+    { t: "**Lyd** er en langsbølge: Partiklene dyttes fram og tilbake, så noen steder blir det tett (fortetning) og andre steder glissent (fortynning). Derfor trenger lyd et stoff å gå i. I tomt rom er det helt stille. Trykk på delene.", f: F.bilde("lyd", { utforsk: true }) },
+    { t: "**Tonehøyden** bestemmes av frekvensen, **lydstyrken** av amplituden. Prøv å endre én av gangen, og se på bølgen. Et ungt øre hører fra omtrent 20 til 20 000 Hz.", f: F.sim("tone") },
+    { t: "Lyd går ulikt fort i ulike stoffer, og raskest der partiklene sitter tett og stivt sammen. Et **ekko** er lyd som blir kastet tilbake. Hører du ekkoet etter 2 sekunder, har lyden gått 680 m, fram **og** tilbake. Veggen er altså 340 m unna.", f: side(FIG.l9fart(), FIG.l9eko()) },
+    { t: "Lydstyrke måles i **desibel (dB)**. Skalaen er spesiell: 10 dB mer betyr **ti ganger** så mye energi i lyden. Over 85 dB kan lyd skade hvis du hører den lenge. For hver 3 dB ekstra halveres den trygge tiden.", f: FIG.l9db() },
+    { t: "Trykk deg gjennom øret. I sneglehuset sitter tynne **hårceller** som gjør bevegelse om til nervesignaler. De vokser ikke ut igjen. Skrudd musikken ned? Bra. Piping i ørene etter en konsert er et varsel.\n\n**Vanlig misforståelse:** Høy tone er ikke det samme som sterk lyd. En mygg lager høy tone, men svak lyd.", f: F.bilde("ore", { utforsk: true }) }
+  ],
+  Q: `1 # Hva frakter en bølge? # energi # stoffet den går gjennom|bare lyd|bare vann # Stoffet svinger på stedet, mens energien går videre.
+1 # Hva heter avstanden fra en bølgetopp til den neste? # bølgelengde # amplitude|frekvens|bølgefart # Den måles i meter og skrives λ. #  # l9bol
+1 # Hvilken enhet har **frekvens**? # hertz (Hz) # meter (m)|desibel (dB)|sekund (s) # 1 Hz er én svingning per sekund.
+1 # Hva bestemmer om en tone er høy eller lav (lys eller mørk)? # frekvensen # amplituden|lydfarten|avstanden til øret # Høy frekvens gir lys tone.
+1 # Hva bestemmer hvor **sterk** en lyd er? # amplituden # frekvensen|bølgelengden|farten # Store utslag gir sterk lyd.
+1 # Hvorfor er det helt stille i verdensrommet? # Det er ingen partikler som kan svinge # Det er for kaldt for lyd|Lyden går for fort til at vi hører den|Månen demper lyden # Lyd er bevegelse i et stoff.
+1 # Hva måles i **desibel**? # lydstyrke # tonehøyde|bølgelengde|lydfart # 0 dB er omtrent det svakeste vi hører.
+1 # Hvilken del av øret begynner å svinge først når lyden treffer? # trommehinna # sneglehuset|hørselsnerven|ambolten # Så går svingningene videre gjennom de tre små beina.
+2 # Hvor er lydfarten størst? # i stål # i luft|i vann|i tomt rom # I faste stoffer er partiklene bundet stivt sammen, så dyttet går raskt videre. #  # l9fart
+2 # Du ser lynet før du hører tordenen. Hvorfor? # Lys går mye fortere enn lyd # Lyden starter senere enn lynet|Øret er tregere enn øyet|Skyene holder på lyden # Lyset bruker nesten ingen tid. Lyden bruker omtrent tre sekunder per kilometer.
+2 # Hva skiller bølge A fra bølge B? # A har lengre bølger og større amplitude # A har kortere bølger og større amplitude|A har lengre bølger og mindre amplitude|De har samme bølgelengde # A har bølgelengde 2 m og amplitude 4 cm. B har 1 m og 2 cm. # Sammenlign avstanden mellom toppene, og høyden. # l9to
+2 # Hva kalles lyd med høyere frekvens enn vi kan høre? # ultralyd # infralyd|støy|ekko # Ultralyd er over 20 000 Hz. Flaggermus og sykehus bruker den.
+2 # Hva slags bølge er lyd i luft? # langsbølge # tverrbølge|vannbølge|lysbølge # Partiklene svinger i samme retning som lyden går. #  # l9la
+2 # En fløyte og en tuba spiller like sterkt. Hva er forskjellen? # Fløyta har høyere frekvens # Fløyta har større amplitude|Tubaen har høyere frekvens|Lyden fra tubaen går saktere # Lydfarten er den samme for alle toner i lufta. Ellers ville musikk på avstand hørtes rar ut.
+2 # Hva kan skje hvis du hører på svært høy musikk ofte? # Hårcellene i sneglehuset kan bli ødelagt # Trommehinna blir tykkere og hører bedre|Øret vokser|Ingenting, for øret blir vant til det # Skaden kommer gradvis og kan ikke repareres.
+3 # Hvor mange ganger mer energi er det i lyd på 80 dB enn på 60 dB? # 100 ganger # 2 ganger|10 ganger|20 ganger # Hver 10 dB er ti ganger mer: $10\\cdot 10=100$.
+3 # Hvor lenge er 91 dB trygt per dag når 85 dB er trygt i 8 timer? # 2 timer # 8 timer|4 timer|6 timer # Hver 3 dB halverer tiden: 88 dB gir 4 timer, 91 dB gir 2 timer. # Halver tiden for hver tredje desibel.
+3 # Frekvensen dobles, og bølgefarten er den samme. Hva skjer med bølgelengden? # Den halveres # Den dobles|Den er uendret|Den blir fire ganger så lang # $v=f\\cdot \\lambda$. Når f dobles, må λ halveres.
+3 # Hvorfor høres en lyd svakere ut langt unna? # Energien spres over et større område # Lydfarten blir lavere|Frekvensen blir lavere|Lufta slutter å svinge ved kilden # Lyden brer seg som en stadig større kule.
+3 # Hvorfor bruker vi myke stoffer og tepper for å dempe lyd i et rom? # De tar opp lyden i stedet for å kaste den tilbake # De gjør lydfarten større|De endrer frekvensen til ultralyd|De lager en motlyd # Harde vegger reflekterer lyden og gir gjenklang.
+3 # Hva er rekkefølgen for lyden i øret? # trommehinne, små bein, sneglehus, nerve # små bein, trommehinne, nerve, sneglehus|sneglehus, trommehinne, små bein, nerve|nerve, sneglehus, små bein, trommehinne # Først svingninger, så nervesignaler til hjernen. #  # l9ore
+3 # Noen har pipelyd i øret flere dager etter en konsert. Hva er lurt? # Hvile ørene, og snakke med lege eller helsesykepleier # Spille enda høyere for å overdøve lyden|Stikke en bomullspinne langt inn|Vente et år før man gjør noe # Pipelyd (tinnitus) er et tegn på at øret er overbelastet. Neste gang hjelper ørepropper.
+4 # En ambulanse kjører mot deg. Tonen er lysere enn når den kjører bort. Hvorfor? # Bølgene presses tettere sammen foran bilen # Lyden går fortere foran bilen|Sirenen skifter tone når den passerer|Lyden er sterkere og derfor lysere # Det heter **dopplereffekten**. Kortere bølgelengde betyr høyere frekvens.
+4 # Hva er riktig om lyd og lys? # Lys kan gå gjennom tomt rom, lyd kan ikke # Begge trenger luft|Lyd går fortere enn lys i vann|Begge er langsbølger # Lys er en elektromagnetisk bølge og trenger ikke noe stoff.
+4 # Lyden går fra luft til vann. Farten øker, men frekvensen er den samme. Hva skjer med bølgelengden? # Den blir lengre # Den blir kortere|Den er den samme|Den blir null # $\\lambda=\\frac{v}{f}$. Større fart ved samme frekvens gir lengre bølger.
+4 # To elever snakker på 60 dB. Hvorfor er det **ikke** 120 dB til sammen? # Desibelskalaen legges ikke sammen som vanlige tall # Lydene slukker hverandre helt|Øret hører bare én om gangen|Den ene lyden går fortere # Dobbelt så mye lydenergi gir bare omtrent 3 dB mer, altså 63 dB.
+4 # Hvordan kan ultralyd vise et foster i magen? # Lyden kastes tilbake fra overgangen mellom ulike vev # Lyden lyser opp innsiden|Fosteret lager ultralyd selv|Lyden gjør vevet gjennomsiktig # Maskinen måler tiden til ekkoet og regner ut avstanden, akkurat som et ekkolodd.
+5 # Et ekkolodd måler 0,4 s. Lydfarten i sjøvann er 1500 m/s. Hva er dybden? # 300 m # 600 m|3750 m|150 m # $1500\\cdot 0{,}4=600$ m fram og tilbake. Halvparten er 300 m.
+5 # En flaggermus sender ut lyd på 50 000 Hz. Hvor lange er bølgene i luft (340 m/s)? # omtrent 7 mm # omtrent 7 cm|omtrent 15 cm|omtrent 7 m # $\\frac{340}{50\\,000}=0{,}0068$ m, altså 6,8 mm. Korte bølger kan reflekteres fra små insekter.
+5 # Støydempende hodetelefoner sender ut en «motlyd». Hvordan virker det? # Topper i den ene bølgen møter bunner i den andre # Den nye lyden er så sterk at den overdøver støyen|Lyden gjøres om til lys|Støyen får høyere frekvens enn vi kan høre # Når utslagene er like store og motsatte, blir summen nesten null.
+5 # Du sitter 85 m fra en scene. Hvor lenge etter trommeslaget hører du det? # 0,25 s # 4 s|2,5 s|0,085 s # $t=\\frac{s}{v}=\\frac{85}{340}=0{,}25$ s. Derfor kan lyd og bilde virke litt ute av takt.`,
+  P: `1 # Bølger frakter energi # Bølger frakter vannet med seg over havet
+1 # Lyd trenger et stoff å gå i # Lyd går lettest i tomt rom
+2 # Amplituden måles fra midtlinja til toppen # Amplituden måles fra bunnen til toppen
+2 # Høy frekvens gir lys tone # Høy frekvens gir sterk lyd
+3 # Alle toner går like fort i luft # Lyse toner går fortere enn mørke i luft
+3 # 10 dB mer er ti ganger så mye lydenergi # 80 dB er dobbelt så mye lydenergi som 40 dB
+4 # Hårceller i øret vokser ikke ut igjen # Hørselen kommer alltid helt tilbake etter noen dager
+5 # Ekkoet har gått dobbelt så langt som avstanden til veggen # Ekkoet har gått like langt som avstanden til veggen`,
+  B: `1 # bølgelengde # avstanden fra topp til topp
+1 # amplitude # utslaget fra midtlinja til toppen
+1 # frekvens # antall svingninger per sekund
+1 # ekko # lyd som er kastet tilbake
+2 # hertz # enheten for frekvens
+2 # desibel # enheten for lydstyrke
+2 # langsbølge # partiklene svinger i samme retning som bølgen går
+2 # tverrbølge # svinger på tvers av retningen bølgen går
+3 # fortetning # område der partiklene ligger tett
+3 # ultralyd # lyd med frekvens over 20 000 Hz
+3 # infralyd # lyd med frekvens under 20 Hz
+4 # dopplereffekt # tonen endrer seg når kilden beveger seg mot eller fra deg
+4 # tinnitus # pipelyd i øret uten at noe lager lyd
+3 # hårceller # gjør svingninger i sneglehuset om til nervesignaler`,
+  K: `1 # Sorter lydene fra svakest til sterkest. # hvisking|vanlig samtale|tett trafikk|konsert|jetfly på nært hold # Omtrent 30, 60, 80, 105 og 130 dB.
+2 # Følg lyden inn i øret. # øregangen|trommehinna|hammeren, ambolten og stigbøylen|sneglehuset|hørselsnerven # Svingninger blir til nervesignaler i sneglehuset.
+3 # Sorter etter frekvens, lavest først. # infralyd fra et vulkanutbrudd|tubaens dypeste tone|en fløyte|et flaggermusskrik # Under 20 Hz, rundt 40 Hz, rundt 1000 Hz og over 20 000 Hz.
+3 # Sorter etter lydfart, lavest først. # luft|vann|stål # Omtrent 340, 1500 og 5000 m/s.`,
+  Y: `1 # Avstanden mellom to bølgetopper heter [bølgelengde|amplitude|frekvens]. Utslaget fra midten heter [amplitude|frekvens|bølgelengde]. # Den første måles bortover, den andre oppover.
+2 # Lys tone har [høy|lav] frekvens og [korte|lange] bølger. # Farten er den samme for alle toner.
+2 # Lyd er en [langsbølge|tverrbølge]. Partiklene svinger [fram og tilbake|opp og ned|rundt] i retningen lyden går. # Slik blir det tette og glisne områder.
+3 # Bølgefarten er [frekvensen ganger bølgelengden|amplituden ganger frekvensen|bølgelengden delt på tiden for ti bølger]. # $v=f\\cdot \\lambda$.
+4 # Fra 85 til 88 dB halveres den trygge tiden fra 8 til [4|2|6] timer. Ved 94 dB er den [1|3|5] time. # Hver 3 dB halverer tiden.
+5 # Når en lydkilde nærmer seg, hører du [høyere|lavere] frekvens enn den sender ut. Når den fjerner seg, hører du [lavere|høyere]. # Dopplereffekten.`,
+  S: [
+    { n: [1, 4], sp: "Handler det om tonehøyde eller lydstyrke?", k: ["Tonehøyde (frekvens)", "Lydstyrke (amplitude)"], hint: "Lys og mørk, eller sterk og svak?", t: `0 # en mygg har lysere lyd enn en humle
+0 # måles i hertz
+0 # bølgene blir kortere
+0 # strengen på gitaren strammes
+0 # stemmen blir mørkere i puberteten
+1 # du skrur opp volumet
+1 # måles i desibel
+1 # bølgene blir høyere
+1 # du slår hardere på tromma
+1 # du hvisker i stedet for å rope` },
+    { n: [2, 5], sp: "Er lyden trygg å høre på i flere timer?", k: ["Ja", "Nei, det kan skade hørselen"], hint: "Grensen går ved omtrent 85 dB.", t: `0 # hvisking, 30 dB
+0 # samtale, 60 dB
+0 # stille musikk, 55 dB
+0 # oppvaskmaskin, 45 dB
+0 # kontor, 50 dB
+1 # konsert, 100 dB
+1 # motorsag, 105 dB
+1 # musikk på full styrke i ørepropper, 98 dB
+1 # gressklipper, 92 dB
+1 # slagdrill, 100 dB` }
+  ],
+  I: [{ b: "bolge", n: [1, 3], sp: "Hva viser spørsmålstegnet?", d: `1 # topp # bølgetoppen # er det høyeste punktet på bølgen
+1 # bunn # bølgebunnen # er det laveste punktet på bølgen
+1 # bolgelengde # bølgelengden # er avstanden mellom to topper
+2 # amplitude # amplituden # er utslaget fra midtlinja
+2 # likevekt # likevektslinjen # viser hvor overflaten er uten bølger` },
+  { b: "ore", n: [2, 5], sp: "Hva heter delen av øret?", d: `2 # trommehinne # trommehinna # begynner å svinge når lyden treffer
+2 # snegle # sneglehuset # gjør svingninger om til nervesignaler
+2 # nerve # hørselsnerven # sender signalene til hjernen
+3 # hammer # hammeren # sitter fast på trommehinna
+3 # stigboyle # stigbøylen # dytter på væsken i sneglehuset
+4 # buegang # buegangene # hører til balansesansen
+4 # trompet # øretrompeten # jevner ut trykket mellom øret og svelget` },
+  { b: "langs", n: [2, 4], sp: "Hva viser spørsmålstegnet?", d: `2 # fortetning # fortetningen # er der ringene ligger tett
+2 # fortynning # fortynningen # er der ringene ligger langt fra hverandre
+3 # tverr # tverrbølgen # svinger på tvers av retningen den går
+3 # langsb # langsbølgen # svinger i samme retning som den går` }],
+  X: [[7, 1, 5, bolgQ], [2.6, 1, 5, bolgSim], [1.4, 3, 5, loddQ]], V: { I: 2 },
+  rask: `Enheten for frekvens # hertz # meter|desibel|watt
+Enheten for lydstyrke # desibel # hertz|joule|volt
+Fra topp til topp # bølgelengde # amplitude|frekvens|bølgefart
+Fra midten til toppen # amplitude # bølgelengde|frekvens|periode
+Bølgeformelen # v = f · λ # v = f : λ|v = λ : f|v = f + λ
+Lys tone har # høy frekvens # lav frekvens|stor amplitude|lang bølge
+Lydfarten i luft # 340 m/s # 34 m/s|1500 m/s|3400 m/s
+Lyd over 20 000 Hz # ultralyd # infralyd|støy|bass
+Lyd under 20 Hz # infralyd # ultralyd|diskant|ekko
+10 Hz og 2 m gir # 20 m/s # 5 m/s|12 m/s|0,2 m/s
+100 m/s og 50 Hz gir # 2 m # 0,5 m|50 m|5000 m
+Lyd kan ikke gå i # tomt rom # vann|stål|luft
+5 svingninger på 1 s # 5 Hz # 0,2 Hz|1 Hz|50 Hz`
 });
 }

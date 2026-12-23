@@ -179,7 +179,7 @@ const taleDeler = (s, en = false) => String(s == null ? "" : s).split(/(\{en:[^{
    En liten del av TeX: \frac \sqrt[n]{} ^ _ \cdot \times \pm \leq \geq \neq \approx \infty greske bokstaver \int \sum \lim \to
    \vec \overline \left( \right) \binom{n}{k} \text{…} \farge{rod}{…} \vek{a\\b} \cases{a & b\\c & d} \Rightarrow \Leftrightarrow
    \in \notin \cup \cap \subset \emptyset \mathbb{R} \sin \cos \tan \ln \log \lg \quad \, \% ° og ' for derivert. */
-const TEGN = { cdot: "·", times: "×", div: ":", pm: "±", mp: "∓", leq: "≤", le: "≤", geq: "≥", ge: "≥", neq: "≠", ne: "≠", approx: "≈", infty: "∞", to: "→", rightarrow: "→", Rightarrow: "⇒", Leftrightarrow: "⇔",
+const TEGN = { hbar: "ℏ", langle: "⟨", rangle: "⟩", cdot: "·", times: "×", div: ":", pm: "±", mp: "∓", leq: "≤", le: "≤", geq: "≥", ge: "≥", neq: "≠", ne: "≠", approx: "≈", infty: "∞", to: "→", rightarrow: "→", Rightarrow: "⇒", Leftrightarrow: "⇔",
   leftarrow: "←", Leftarrow: "⇐", langle: "⟨", rangle: "⟩", in: "∈", notin: "∉", cup: "∪", cap: "∩", subset: "⊂", emptyset: "∅", angle: "∠", perp: "⊥", parallel: "∥", ldots: "…", dots: "…", sim: "∼", prime: "′", lt: "<", gt: ">", land: "∧", lor: "∨", circ: "∘", mid: "|" };
 const GRESK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", theta: "θ", lambda: "λ", mu: "μ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", phi: "φ", varphi: "φ", omega: "ω", Delta: "Δ", Sigma: "Σ", Omega: "Ω", Phi: "Φ", eta: "η", varepsilon: "ε", vartheta: "ϑ", nu: "ν", kappa: "κ", chi: "χ", psi: "ψ", zeta: "ζ", xi: "ξ", Gamma: "Γ", Lambda: "Λ", Theta: "Θ", Psi: "Ψ" };
 const FUNK = ["sin", "cos", "tan", "ln", "log", "lg", "lim", "max", "min", "exp", "sfd", "mfm", "arcsin", "arccos", "arctan"];
