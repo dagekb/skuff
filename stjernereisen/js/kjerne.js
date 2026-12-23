@@ -126,9 +126,11 @@ const holdSammen = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/
   .replace(/(\d) (?=(?:mm|cm|dm|m|km|mil|mg|g|hg|kg|tonn|ml|cl|dl|l|liter|kr|kroner|min|timer|%|°C?|km\/t|m\/s|W|kW|kWh|MB|GB|Mbit)(?:[²³]|(?![a-zæøåA-ZÆØÅ])))/g, "$1\u00a0");
 // Regnearkformler («=B2*$C$1») skal vises som de er: * og $ er ikke tegn for kursiv og formel der.
 const arkformel = s => s.replace(/=(?=\S*[A-Z]\$?\d)[A-ZÆØÅ0-9$(](?:[A-ZÆØÅ0-9$().:;,+\-/]|\\[*$]|\*(?=[A-ZÆØÅ0-9$(]))*/g, m => m.replace(/\\?([*$])/g, "\\$1"));
+// «f.Kr.» sist i en setning får ikke to punktum, og et sitat i hermetegn får ikke to sett
+const rettTegn = s => s.replace(/(\b[fe]\.\s?Kr|bl\.a|osv|m\.m)\.\.(?!\.)/g, "$1.").replace(/««([^«»]*)»»/g, "«$1»");
 function T(s) {
   if (s === undefined || s === null) return "";
-  const formler = [], t = arkformel(String(s)).replace(/\\\*/g, "\uE002").replace(/\\\$/g, "\uE003").replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
+  const formler = [], t = arkformel(rettTegn(String(s))).replace(/\\\*/g, "\uE002").replace(/\\\$/g, "\uE003").replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
   return holdSammen(escT(t)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
     .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|turkis|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`)
     .replace(/\{en:([^{}]*)\}/g, (m, t, i, h) => `<span lang="en" class="en${i + m.length - h.length || i ? /[«>“"]$/.test(h.slice(0, i)) ? "" : " ord" : ""}">${t}</span>`).replace(/\n/g, "<br>")
@@ -378,4 +380,14 @@ function uttrykkTex(t, inni) {
   return uttrykkTex(t.a) + t.o + (t.o === "-" && (t.b.o === "+" || t.b.o === "-") || t.b.o === "neg" ? P(t.b) : uttrykkTex(t.b));
 }
 
-if (typeof window === "undefined") Object.assign(globalThis, { FAG, FAGLISTE, fagNavn, fagLite, TRINN, FERDIGHETER, FERD, ferdighet, omraade, kapitler, tilfeldig, tall, lesTall, sfd, mfm, forkort, TALLORD, tallord, escT, FARGER, T, tale, taleDeler, MT, texTre, taleFormel, lesUttrykk, regn, variabler, likeUttrykk, uttrykkTex });
+/* ---------- Kjemiske formler ----------
+   kjem("2 H2 + O2 -> 2 H2O") gir «2 H₂ + O₂ → 2 H₂O». Ladning: kjem("SO4^2-") = SO₄²⁻, kjem("Na^+") = Na⁺. Likevekt: <=>. Tilstand skrives rett inn: H2O(l). */
+const SENK = "₀₁₂₃₄₅₆₇₈₉", HEV = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "+": "⁺", "-": "⁻", "−": "⁻" };
+const kjem = s => String(s).replace(/<=>/g, "⇌").replace(/->/g, "→").replace(/\^\{?(\d*[+\-−])\}?/g, (m, x) => [...x].map(c => HEV[c]).join("")).replace(/([A-Za-z)\]])(\d+)/g, (m, a, n) => a + [...n].map(c => SENK[c]).join(""));
+// Atomene i en formel: atomer("Ca(OH)2") = { Ca: 1, O: 2, H: 2 }. Ladningen står i feltet «+»
+function atomer(formel) {
+  const s = String(formel).replace(/\((s|l|g|aq)\)$/, ""), l = /\^\{?(\d*)([+\-−])\}?$/.exec(s), t = l ? s.slice(0, l.index) : s; let i = 0;
+  const les = () => { const ut = {}; while (i < t.length && t[i] !== ")" && t[i] !== "]") { let del; if (t[i] === "(" || t[i] === "[") { i++; del = les(); i++; } else { const m = /^[A-Z][a-z]?/.exec(t.slice(i)); if (!m) throw new Error("ikke en formel: " + formel); i += m[0].length; del = { [m[0]]: 1 }; } const n = /^\d+/.exec(t.slice(i)), k = n ? +n[0] : 1; if (n) i += n[0].length; for (const a in del) ut[a] = (ut[a] || 0) + del[a] * k; } return ut; };
+  const ut = les(); if (l) ut["+"] = (+l[1] || 1) * (l[2] === "+" ? 1 : -1); return ut;
+}
+if (typeof window === "undefined") Object.assign(globalThis, { kjem, atomer, FAG, FAGLISTE, fagNavn, fagLite, TRINN, FERDIGHETER, FERD, ferdighet, omraade, kapitler, tilfeldig, tall, lesTall, sfd, mfm, forkort, TALLORD, tallord, escT, FARGER, T, tale, taleDeler, MT, texTre, taleFormel, lesUttrykk, regn, variabler, likeUttrykk, uttrykkTex });

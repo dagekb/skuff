@@ -8,7 +8,7 @@
 .sidetopp{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .blad{display:flex;gap:14px}.blad a{color:var(--paas);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:16px}
 .phode{flex-wrap:wrap}.phode>div{flex:1 1 150px}.omkn{font-size:17px;min-height:46px}
-.fagvalg{overflow-x:auto;padding-bottom:4px}.fagvalg a{min-width:82px}
+@media (max-width:760px){.fagvalg{grid-template-columns:repeat(var(--fs,3),minmax(0,1fr))}}
 .kursvalg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;color:var(--paa)}
 .kursvalg button{min-height:44px;min-width:58px;padding:4px 14px;border:var(--bk) solid var(--kant);border-radius:99px;background:var(--kort);color:var(--ink);font-weight:var(--fet)}.kursvalg button[aria-pressed=true]{background:var(--gul);color:var(--gult)}
 .ringen{flex:none;width:var(--s,58px);height:var(--s,58px);border-radius:50%;display:grid;place-items:center;font-size:calc(var(--s,58px)*.36);line-height:1;background:radial-gradient(closest-side,var(--rk1,var(--kort)) 76%,transparent 78%),conic-gradient(var(--rf,var(--ok)) calc(var(--a)*360deg),var(--felt) 0)}
@@ -66,7 +66,7 @@
 [data-stil=ren] h1{font-size:30px;letter-spacing:-.015em}[data-stil=ren] h2{font-size:20px}[data-stil=ren] .kap h2{font-size:18px}
 [data-stil=ren] .knapp{font-size:17px;min-height:46px;padding:8px 18px}[data-stil=ren] .knapp.stor{min-height:50px;font-size:18px}[data-stil=ren] .knapp:not(.lys){border-color:transparent}[data-stil=ren] .reisekort .knapp{--f:var(--gul);color:var(--gult)}
 [data-stil=ren] .fi.halv{font-size:15px}[data-stil=ren] .fi.smaa{font-size:12px}[data-stil=ren] .fi.mini{font-size:10px}[data-stil=ren] .fi{background:var(--felt);color:var(--ink);width:42px;height:42px;border:0}[data-stil=ren] .fi:not(.halv,.smaa,.mini){font-size:19px}[data-stil=ren] .fi.stor{width:64px;height:64px}[data-stil=ren] .fi.stor:not(.halv,.smaa,.mini){font-size:28px}[data-stil=ren] .fk{min-height:64px;font-weight:600}[data-stil=ren] .fn b{font-size:16.5px;font-weight:600}[data-stil=ren] .fk.klart .fi{color:#fff}
-[data-stil=ren] .fagvalg a{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 8px;padding:9px 6px}[data-stil=ren] .fagvalg a span{display:none}
+[data-stil=ren] .fagvalg a{padding:9px 4px}[data-stil=ren] .fagvalg a span{display:none}
 [data-stil=ren] .grader button{min-height:76px;font-size:15px;font-weight:600}[data-stil=ren] .sp{font-weight:600;font-size:21px}[data-stil=ren] :is(.valgk,.parkn,.rekkek,.kurvkn){font-weight:500}
 [data-stil=ren] .fremdrift{height:8px;border:0}[data-stil=ren] .rund{border-radius:10px;font-weight:600}[data-stil=ren] .bunn a span{font-size:20px}
 [data-stil=ren] .tallfelt{font-weight:600}[data-stil=ren] .taster button,[data-stil=ren] .brikke{font-weight:600}[data-stil=ren] .merkel{background:var(--f);border:0;border-radius:6px;font-size:14px;font-weight:600}

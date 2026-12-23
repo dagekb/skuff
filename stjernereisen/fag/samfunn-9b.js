@@ -64,7 +64,7 @@ FIG.kommisj = () => kilde("Vi har lyttet til flere hundre mennesker som selv opp
 samf({
   id: "sf9-fornorsking", navn: "Fornorskingen og samenes kamp", ikon: "🧣", om: "Statens politikk, følgene og kampen for språk, land og rettigheter.",
   forklar: () => [
-    { t: "Samene er et **urfolk** i Norge, Sverige, Finland og Russland. **Sápmi** heter området der samene tradisjonelt har levd. Det går på tvers av fire landegrenser. Samene hadde egne språk, næringer og samfunn lenge før grensene ble tegnet.", f: FIG.saf() },
+    { t: "Samene er et **urfolk** i Norge, Sverige, Finland og Russland. **Sápmi** heter området der samene tradisjonelt har levd. Det strekker seg over deler av alle fire landene. Samene hadde egne språk, næringer og samfunn lenge før grensene ble tegnet.", f: FIG.saf() },
     { t: "**Fornorsking** var statens politikk for at samer, kvener og skogfinner skulle legge bort språk og kultur og bli «norske». Den varte i over hundre år, fra midten av 1800-tallet.", f: F.tidslinje([[1851, "Penger til norskopplæring"], [1898, "Norskkrav", "rod"], [1917, "Samisk landsmøte", "gronn"], [1989, "Sametinget åpner", "gronn"], [2024, "Stortinget beklager", "lilla"]], { perioder: [[1851, 1960, "Fornorsking", "graa"]] }) },
     { t: "**Hvordan ble det gjort?** Skolen var det viktigste middelet. Barn måtte bruke norsk, og mange ble sendt til internat langt hjemmefra. Fra 1902 krevde loven at den som kjøpte jord av staten i Finnmark, kunne norsk.", f: spalter([["Skole", "rod", ["Undervisning på norsk", "Internater langt hjemmefra"]], ["Jord", "oransje", ["Bare til dem som kunne norsk"]], ["Holdninger", "graa", ["Samisk ble omtalt som mindre verdt"]]]) },
     { t: "**Hvorfor?** Mange ledere mente at en nasjon skulle ha ett folk og ett språk. Noen fryktet Russland og Finland i nord. Og mange trodde på den gale ideen om at noen folk var mindre utviklet enn andre." },
@@ -96,7 +96,7 @@ samf({
 1 # Hva het kvinnen som var med på å samle samene til landsmøte i 1917? # Elsa Laula Renberg # Fredrikke Marie Qvam ~ Hun kjempet for stemmerett for kvinner.|Karen Platou|Dronning Maud # Elsa Laula Renberg var sørsame og arbeidet for samers rett til land og utdanning.
 1 # Hvilket språk skulle barna bruke på skolen under fornorskingen? # Norsk # Samisk|Finsk|Svensk # Mange barn kunne ikke norsk da de begynte på skolen, og forsto lite av det læreren sa.
 1 # Hva heter det folkevalgte organet for samene i Norge? # Sametinget # Fylkestinget|Lagtinget|Stortinget # Sametinget ligger i Karasjok. Det ble åpnet i 1989.
-1 # Hvor bodde mange av barna som gikk på skole langt hjemmefra? # På internat # På hotell|Hos kongen|I lavvo på skolen # Staten bygde internater i nord. Mange barn så familien sjelden gjennom skoleåret.
+1 # Hvor bodde mange av barna som gikk på skole langt hjemmefra? # På internat # På gårder i Sør-Norge|På sykehus|På skip langs kysten # Staten bygde internater i nord. Mange barn så familien sjelden gjennom skoleåret.
 1 # Hva er et urfolk? # Et folk som var der før dagens stater # Et folk som ikke har eget språk|Et folk som har flyttet til Norge nylig|Et folk som bare lever av jakt # Samene er urfolk i Norge. Urfolk har egne rettigheter i internasjonale avtaler.
 2 # Hva var skolens rolle i fornorskingen? # Den skulle få barn til å gå over til norsk # Den skulle lære norske barn å snakke samisk|Den skulle gi samene lærebøker på eget språk|Den hadde ingen rolle i denne politikken # Skolen nådde alle barn. Derfor ble den det viktigste redskapet for staten.
 2 # Hva krevde reglene om salg av jord i Finnmark fra 1902? # At kjøperen kunne norsk # At kjøperen var same|At kjøperen eide rein|At kjøperen bodde i Oslo # Loven gjorde språket til et vilkår for å få kjøpe jord av staten. Den gjaldt til 1960-tallet.
@@ -178,7 +178,7 @@ samf({
 });
 
 /* ============================== NASJONALE MINORITETER ============================== */
-FIG.fem = () => spalter([["Kvener og norskfinner", "bla", ["Kom fra Finland og Nord-Sverige til Troms og Finnmark"]], ["Jøder", "lilla", ["Har bodd i Norge siden 1800-tallet"]], ["Skogfinner", "gronn", ["Kom til skogene på Østlandet på 1600-tallet"]], ["Romanifolket/​taterne", "oransje", ["Reisende i Norge i flere hundre år"]], ["Rom", "rosa", ["Kom til Norge på 1800-tallet"]]]);
+FIG.fem = () => spalter([["Kvener og norskfinner", "bla", ["Kom fra Finland og Nord-Sverige til Troms og Finnmark"]], ["Jøder", "lilla", ["Har bodd i Norge siden 1800-tallet"]], ["Skogfinner", "gronn", ["Kom til skogene på Østlandet på 1600-tallet"]], ["Romanifolket/​taterne", "oransje", ["Har vært i Norge siden 1500-tallet"]], ["Rom", "rosa", ["Kom til Norge på 1800-tallet"]]]);
 FIG.par2 = () => kilde("Jøder må fremdeles ikke ha adgang til riket.", "lov", "Fritt gjengitt fra Grunnloven § 2", "1814 (opphevet i 1851)");
 FIG.rom34 = () => kilde("Vi hadde norske pass. Likevel stanset de oss på grensen og sa at passene ikke gjaldt for slike som oss.", "intervju", "Fritt fortalt etter det som hendte norske rom i 1934, " + LAGET);
 FIG.kvensk = () => kilde("Mormor kalte det bare «gammelspråket». Først da jeg ble voksen, lærte jeg at det hadde et navn: kvensk.", "intervju", "Kvinne fra Nord-Troms, " + LAGET);
@@ -188,7 +188,7 @@ samf({
   id: "sf9-minoriteter", navn: "Nasjonale minoriteter", ikon: "🧶", om: "Fem grupper, historien deres og rettighetene i dag.",
   forklar: () => [
     { t: "En **nasjonal minoritet** er en gruppe med lang tilknytning til landet og egen kultur, språk eller religion. Norge har fem. Samene regnes i stedet som **urfolk**, og har egne rettigheter.", f: FIG.fem() },
-    { t: "**Kvenene** flyttet fra Finland og Nord-Sverige til Nord-Norge, særlig på 1700- og 1800-tallet. De var fiskere, bønder, smeder og gruvearbeidere. **Kvensk** ble godkjent som eget språk i 2005. Mange kaller seg norskfinner eller lantalaiset.", f: F.kart("norden", { farg: { FI: "bla" }, utsnitt: [62, 12, 71.5, 33], punkt: [STED("Tromsø", "rod", "v"), STED("Vadsø", "rod", "h"), STED("Alta", "rod", "v")] }) },
+    { t: "**Kvenene** flyttet fra Finland ({bla:blått} på kartet) og Nord-Sverige til Nord-Norge, særlig på 1700- og 1800-tallet. De var fiskere, bønder, smeder og gruvearbeidere. **Kvensk** ble godkjent som eget språk i 2005. Mange kaller seg norskfinner eller lantalaiset.", f: F.kart("norden", { farg: { FI: "bla" }, utsnitt: [62, 12, 71.5, 33], punkt: [STED("Tromsø", "rod", "v"), STED("Vadsø", "rod", "h"), STED("Alta", "rod", "v")] }) },
     { t: "**Skogfinnene** drev **svedjebruk**: De brente skog og sådde rug i asken. Finnskogen ved grensen til Sverige har fått navnet sitt etter dem.", f: FIG.svedje() },
     { t: "**Jødene** var stengt ute av landet ved Grunnloven av 1814. Forfatteren **Henrik Wergeland** kjempet for å fjerne forbudet, og det ble opphevet i 1851, seks år etter at han døde. Under holocaust ble en tredel av jødene i Norge deportert, og nesten alle av dem ble drept." },
     { t: "**Romanifolket/taterne og rom** er to ulike grupper. Begge har møtt hard diskriminering fra staten. Barn av romanifolket ble tatt fra foreldrene, og folk ble presset til å slutte å reise. I 1934 ble norske rom nektet å komme hjem til Norge. Mange av dem ble senere drept i holocaust." },
@@ -222,11 +222,11 @@ samf({
 1 # Hva er en minoritet? # En gruppe i mindretall # En gruppe i flertall|Et parti på Stortinget|En gruppe uten rettigheter # Mindretall og flertall sier noe om antall, ikke om verdi.
 2 # Hvor ligger Finnskogen? # Ved grensen til Sverige på Østlandet # Helt nord i Finnmark, ved Ishavet|Ute på kysten av Vestlandet, ved Bergen|På øyene i Lofoten # Navnet kommer av skogfinnene som bosatte seg der på 1600-tallet.
 2 # Hva sto i Grunnloven om jøder fra 1814? # At de ikke hadde adgang til Norge # At de skulle ha egne skoler|At de hadde stemmerett|At de fikk eie jord # Det kalles gjerne «jødeparagrafen». Den ble opphevet i 1851.
-2 # Hva hendte norske rom på grensen i 1934? # De ble nektet å reise hjem til Norge # De fikk egne hus av den norske staten|De fikk stemmerett for første gang|De ble bedt om å bli lærere # De ble stanset på vei gjennom Danmark, selv om de hørte til i Norge. Mange av dem ble senere drept i nazistenes leirer.
+2 # Hva hendte norske rom på grensen i 1934? # De ble nektet å reise hjem til Norge # De fikk egne hus av den norske staten|De fikk stemmerett for første gang|De ble hentet hjem av norske myndigheter # De ble stanset på vei gjennom Danmark, selv om de hørte til i Norge. Mange av dem ble senere drept i nazistenes leirer.
 2 # Hvilket overgrep gikk særlig ut over romanifolket/taterne? # Barn ble tatt fra foreldrene # De ble tvunget til å lære samisk|De ble nektet å arbeide på fabrikk|De måtte flytte til Finland # En organisasjon med støtte fra staten plasserte barna i barnehjem og fosterhjem. Målet var å få slutt på levemåten deres.
 2 # Hvorfor brukes både «romanifolket» og «taterne»? # Folk i gruppen bruker ulike navn på seg selv # Det er to grupper som ikke har noe med hverandre å gjøre|Det ene navnet er dansk|Navnene ble bestemt i Grunnloven i 1814 # Det er god skikk å bruke de navnene folk selv ønsker. Derfor skrives ofte begge.
 2 # Hva skjedde i 1998 for minoritetene i Norge? # Fem grupper fikk status som nasjonale minoriteter # Hver gruppe fikk sitt eget storting|Kvensk ble forbudt i alle skoler|Finnskogen ble en egen stat # Statusen betyr at staten har plikt til å støtte språk og kultur. Året etter sluttet Norge seg til en europeisk avtale om dette.
-2 # Hva er forskjellen på rom og romanifolket/taterne? # De er to grupper med ulik historie i Norge # De er to navn på samme gruppe|Rom er urfolk, og romanifolket er et parti|Rom bor i Italia, og romanifolket i Romania # Romanifolket/taterne har vært i Norge siden 1500-tallet. Rom kom på 1800-tallet. Språkene har noe felles opphav.
+2 # Hva er forskjellen på rom og romanifolket/taterne? # De er to grupper med ulik historie i Norge # De er to navn på samme gruppe|Rom er urfolk, og romanifolket er en nasjonal minoritet|Rom bor i Italia, og romanifolket i Romania # Romanifolket/taterne har vært i Norge siden 1500-tallet. Rom kom på 1800-tallet. Språkene har noe felles opphav.
 2 # Når feires kvenfolkets dag? # 16. mars # 6. februar ~ Det er samenes nasjonaldag.|8. april ~ Det er rom sin internasjonale dag.|17. mai # Dagen markeres i Norge hvert år, med flagg, musikk og kvensk språk.
 3 # Hvorfor ble kvenene sett på som en trussel av staten på 1800-tallet? # Staten fryktet at Finland og Russland ville få makt i nord # De hadde en egen hær i Finnmark|De ville bli en del av Sverige igjen|De hadde kjøpt opp det meste av Oslo # Finland var en del av det russiske riket. At kvener snakket et språk som lignet finsk, var nok til å skape mistro.
 3 # Hva er problemet med stereotypier? # De får oss til å se en gruppe i stedet for et menneske # De gjør at vi lærer mye om enkeltpersoner|De er bare skadelige når de er skrevet ned|De bygger alltid på grundige undersøkelser # Selv positive stereotypier kan være trange. Folk i samme gruppe er like ulike som alle andre.
@@ -265,7 +265,7 @@ samf({
 2 # Skogfinnene drev [svedjebruk|hvalfangst|gruvedrift]. De bosatte seg på [Finnskogen|Svalbard|Jæren] nær grensen til [Sverige|Russland|Danmark]. # De kom på 1600-tallet.
 3 # Å tro at alle i en gruppe er like, er en [stereotypi|kilde|lov]. Når den fører til dårligere behandling, blir det [diskriminering|integrering|statistikk]. # Mennesker i en gruppe er like ulike som alle andre.
 4 # Grunnloven fra 1814 ga [folket|kongen|kirken] mer makt, men stengte [jøder|svensker|bønder] ute. Forbudet ble fjernet i [1851|1905|1945]. # Henrik Wergeland var en av dem som kjempet mot det.`,
-  A: `123 # Koble gruppen til riktig opplysning. # kvener/norskfinner = kom fra Finland og Nord-Sverige til nord i Norge|skogfinner = drev svedjebruk på Østlandet|jøder = var stengt ute av landet til 1851|rom = ble nektet å komme hjem i 1934|romanifolket/​taterne = har reist i Norge siden 1500-tallet
+  A: `123 # Koble gruppen til riktig opplysning. # kvener/norskfinner = kom fra Finland og Nord-Sverige til nord i Norge|skogfinner = drev svedjebruk på Østlandet|jøder = var stengt ute av landet til 1851|rom = ble nektet å komme hjem i 1934|romanifolket/​taterne = har vært i Norge siden 1500-tallet
 45 # Koble tiltaket i dag til det det skal rette opp. # kvensk i barnehage og skole = språktapet etter fornorskingen|historier samlet fra gruppen selv = at bare staten har fortalt|navn på begge språk på skiltene = at stedsnavn ble borte fra kartet|plass i lærebøkene = at mange ikke kjenner historien|møter mellom staten og organisasjonene = at andre bestemte over dem`,
   S: [
     { g: "123", sp: "Hvilken gruppe hører dette mest til?", sp1: "Hvilken gruppe hører dette mest til?", k: ["Kvener/norskfinner", "Skogfinner", "Jøder"], t: `0 # Et språk som ble godkjent i 2005 # Det er kvensk
@@ -297,7 +297,7 @@ samf({
 
 /* ============================== FN OG MENNESKERETTIGHETENE ============================== */
 FIG.fnorg = () => spalter([["General­forsamlingen", "bla", ["Alle 193 land er med", "Ett land, én stemme"]], ["Sikkerhetsrådet", "rod", ["15 land, fem faste", "De faste har vetorett"]], ["Særorganisasjoner", "gronn", ["WHO: helse", "UNICEF: barn", "UNHCR: flyktninger"]]]);
-FIG.vei = () => F.flyt(["Loven brytes", "Saken går for norske domstoler", "Alle norske ankemuligheter er brukt opp", "Klage til domstolen i Strasbourg", "Dom som staten må følge"], { farger: ["rod", "bla", "bla", "lilla", "gronn"] });
+FIG.vei = () => F.flyt(["Staten bryter en rettighet", "Saken går for norske domstoler", "Alle norske ankemuligheter er brukt opp", "Klage til domstolen i Strasbourg", "Dom som staten må følge"], { farger: ["rod", "bla", "bla", "lilla", "gronn"] });
 FIG.barnk = () => kilde("Ved alle handlinger som gjelder barn, skal det tas hensyn til hva som er best for barnet. Barnet skal få si meningen sin i saker som gjelder det.", "lov", "Forenklet etter FNs barnekonvensjon", "1989");
 FIG.stort = () => kilde("Forslaget ville spart kommunen for penger, men måtte endres. Det var i strid med en internasjonal avtale som Norge har skrevet under på.", "avis", "Lokalavis, " + LAGET);
 FIG.fosen = () => kilde("Vindkraftanlegget gjør det mye vanskeligere å drive reindrift i området. Da blir retten til å utøve egen kultur krenket.", "Forenklet dom", "Etter Høyesteretts dom om Fosen, skrevet om til enkelt språk", "2021");
@@ -333,11 +333,11 @@ samf({
   Q: `1 # Hvem har menneskerettigheter? # Alle mennesker # Alle over 18 år|Alle med statsborgerskap|Alle som følger loven # Rettighetene gjelder fra fødselen og kan ikke tas fra noen, heller ikke fra den som har brutt loven.
 1 # Hva er FNs viktigste oppgave? # Å arbeide for fred og samarbeid # Å styre alle verdens land|Å bestemme skatten i Europa|Å arrangere idrett for ungdom # FN ble stiftet i 1945 for å hindre nye kriger og løse problemer i fellesskap.
 1 # Når ble Verdenserklæringen om menneskerettighetene vedtatt? # 1948 # 1814|1918|1989 # Den ble vedtatt 10. desember 1948. Datoen er menneskerettighetsdagen.
-1 # Hvem beskytter barnekonvensjonen? # Alle under 18 år # Alle under 12 år|Bare barn i fattige land|Bare barn uten foreldre # Konvensjonen gjelder alle barn og unge opp til 18 år.
+1 # Hvem gjelder barnekonvensjonen for? # Alle under 18 år # Alle under 12 år|Bare barn i fattige land|Bare barn uten foreldre # Konvensjonen gjelder alle barn og unge opp til 18 år.
 1 # Hvilken rettighet handler om å kunne si meningen sin? # Ytringsfrihet # Religionsfrihet|Rett til helse|Rett til asyl # Ytringsfriheten gjelder også meninger mange er uenige i. Men den dekker ikke trusler.
 1 # Hvor mange land er med i FN? # 193 # 27 ~ Så mange land er med i EU.|50|100 # Nesten alle verdens land er medlemmer.
 1 # Hvem har hovedansvaret for at menneskerettighetene blir fulgt? # Staten # Skolen|Naboen|Avisene # Staten har plikten, og enkeltmennesker har rettighetene.
-1 # Hva het FNs første generalsekretær, som var fra Norge? # Trygve Lie # Fridtjof Nansen ~ Han arbeidet for flyktninger i Folkeforbundet.|Christian Michelsen|Henrik Wergeland # Trygve Lie var generalsekretær fra 1946 til 1952.
+1 # Hva het FNs første generalsekretær, som var fra Norge? # Trygve Lie # Fridtjof Nansen ~ Han arbeidet for flyktninger i Folkeforbundet.|Christian Michelsen|Henrik Wergeland # Trygve Lie ble valgt i 1946 og ledet FN til begynnelsen av 1950-årene.
 2 # Hva betyr det å ha vetorett i Sikkerhetsrådet? # At ett land alene kan stanse et vedtak # At ett land alene kan vedta en lov|At landet slipper å betale til FN|At landet får to stemmer # USA, Russland, Kina, Storbritannia og Frankrike har vetorett.
 2 # Hva er forskjellen på en erklæring og en konvensjon? # Konvensjonen er bindende for landene som er med # Erklæringen er bindende, og konvensjonen er et råd|Erklæringer gjelder bare for barn og unge|Konvensjoner kan bare lages i Europa # Erklæringen fra 1948 er et felles mål. Den er fulgt opp av bindende konvensjoner.
 2 # Hvor ligger Den europeiske menneskerettighetsdomstolen? # Strasbourg # New York ~ Der ligger FNs hovedkvarter.|Haag ~ Der ligger blant annet Den internasjonale straffedomstolen.|Oslo # Domstolen hører til Europarådet, ikke til EU eller FN.
@@ -436,7 +436,7 @@ Si nei til handel # sanksjon # konvensjon|asyl|valg`
 
 /* ============================== VELFERDSSTATEN ============================== */
 FIG.sirkel = () => F.flyt(["Folk arbeider og betaler skatt", "Staten og kommunene betaler for velferd", "Folk får skole, helse og trygghet", "Flere kan arbeide"], { ring: true, farger: ["bla", "lilla", "gronn", "oransje"] });
-FIG.gammel = () => kilde("Da far ble syk, måtte mor gå til fattigkassen. Etterpå fikk de ikke lov til å stemme ved valget.", "brev", "Arbeider, " + LAGET, "omtrent år 1900");
+FIG.gammel = () => kilde("Da far ble syk, måtte mor gå til fattigkassen. Etterpå fikk ikke far lov til å stemme ved valget.", "brev", "Arbeider, " + LAGET, "omtrent år 1900");
 FIG.kommune = () => F.sektor([["Skole og barnehage", 38, "bla"], ["Helse og omsorg", 36, "rod"], ["Veier, vann og bygg", 14, "gronn"], ["Kultur og annet", 12, "oransje"]], {});
 FIG.eldre = () => F.tabell([["En tenkt kommune", "2026", "2046"], ["Innbyggere i arbeid", "6000", "5700"], ["Innbyggere over 80 år", "500", "1000"], ["Ansatte i omsorg som trengs", "400", "800"]]);
 FIG.debatt = () => kilde("Innlegg A: «Alle bør få barnetrygd, også de rike. Da slipper ingen å føle skam.»\nInnlegg B: «Gi pengene bare til dem som trenger dem. Da rekker de lenger.»", "avis", "Debattside, " + LAGET);
@@ -577,7 +577,7 @@ samf({
   id: "sf9-ressurser", navn: "Naturressurser og vekst", ikon: "🛢️", om: "Fisk, fosser og olje: teknologi, rikdom og ansvar.",
   forklar: () => [
     { t: "Folk her i landet har levd av naturen i tusenvis av år. **Teknologi** avgjør hva som blir en **ressurs**. En foss var et vakkert syn og en møllekraft, helt til noen lærte å lage strøm av den.", f: F.tidslinje([[1905, "Fossekraft og industri", "bla"], [1969, "Oljefunn", "brun"], [1977, "200 mils sone", "gronn"], [1990, "Oljefondet", "lilla"]]) },
-    { t: "**Fosser:** Rundt 1905 kom nye industristeder som Rjukan og Odda, med mye utenlandsk kapital. Stortinget laget **konsesjonslover** og regler om **hjemfall**: Etter en viss tid skulle kraftverkene bli statens.", f: F.kart("norge", { punkt: [STED("Rjukan", "rod", "h"), STED("Odda", "rod", "v"), STED("Narvik", "rod", "h")] }) },
+    { t: "**Fosser:** Rundt 1905 kom nye industristeder som Rjukan og Odda, med mye utenlandsk kapital. Stortinget laget **konsesjonslover** og regler om **hjemfall**: Etter en viss tid skulle kraftverkene bli statens.", f: F.kart("norge", { punkt: [STED("Rjukan", "rod", "h"), STED("Odda", "rod", "v")] }) },
     { t: "**Olje:** I 1969 ble det funnet store mengder olje på Ekofisk i Nordsjøen. Norge hentet kunnskap fra utlandet, men staten sikret seg kontroll og det meste av inntektene gjennom skatt og eget selskap. Diagrammet viser oljeproduksjonen.", f: FIG.olje() },
     { t: "**Oljefondet** ble opprettet i 1990. Tanken er at også framtidige generasjoner skal ha glede av pengene, og at norsk økonomi ikke skal bli for avhengig av olje.", f: FIG.fond() },
     { t: "**Fisk:** Silda i Norskehavet forsvant nesten på slutten av 1960-tallet. Nytt utstyr gjorde det mulig å ta mer enn havet tålte, og få regler stanset det. Det tok rundt 20 år før bestanden kom tilbake. I dag bruker Norge **kvoter**.", f: F.flyt(["Ny teknologi", "Større fangster", "Bestanden faller sammen", "Regler og kvoter", "Bestanden vokser igjen"], { farger: ["bla", "oransje", "rod", "lilla", "gronn"] }) },
@@ -800,7 +800,7 @@ samf({
 0 # «Tallene viser at færre deltar i idrettslaget. Hvorfor?» # Innlegget bruker tall og spør om årsaken
 0 # «Jeg er imot dette tilbudet fordi det skiller elevene.» # Meningen har en begrunnelse
 1 # «Sånne folk lyver alltid.» # Innlegget dømmer alle i en gruppe
-1 # «De hører ikke hjemme her.» # Innlegget sier at noen ikke har samme verdi
+1 # «De hører ikke hjemme her.» # Innlegget stenger en hel gruppe ute
 1 # «Alle som tror på det der, er farlige.» # Innlegget dømmer folk ut fra troen
 1 # «Man kjenner dem på lang avstand.» # Innlegget gjør mennesker til en type` }
   ],
@@ -954,12 +954,13 @@ samf({
     { t: "**Hvem fikk ikke være med?** Lenge handlet historiebøkene mest om konger, kriger og kjente menn. Kvinner, arbeidere, samer og minoriteter sto det lite om. Utvalget påvirker hvem vi tror har betydd noe.", f: FIG.museum() },
     { t: "**Framstillinger får følger.** Dolkestøtlegenden i Tyskland påsto at landet tapte første verdenskrig på grunn av forræderi hjemme. Det var feil, men den ble brukt til å skape hat mot jøder og politiske motstandere.", f: F.flyt(["En falsk fortelling om 1918", "Noen får skylden", "Hatet vokser", "Fortellingen brukes til å få makt"], { farger: ["oransje", "rod", "rod", "graa"] }) },
     { t: "**Ord betyr noe.** «Lapp» ble brukt om samer av utenforstående og oppleves nedsettende. «Same» er folkets eget ord. Når ordene endres, er det ofte fordi flere har fått være med og fortelle." },
-    { t: "**Fire spørsmål til enhver framstilling:** Hvem forteller? Når og hvorfor? Hvem mangler? Hvilke kilder bygger den på? Da kan du bruke både gamle bøker, filmer og statuer uten å bli lurt av dem." }
+    { t: "**Fire spørsmål til enhver framstilling:** Hvem forteller? Når og hvorfor? Hvem mangler? Hvilke kilder bygger den på? Prøv spørsmålene på eksemplene i tidslinjen. Da kan du bruke både gamle bøker, filmer og statuer uten å bli lurt av dem.", f: F.tidslinje([[1880, "Gokstadskipet graves ut"], [1906, "Kroning i Nidarosdomen", "lilla"], [1948, "Film om tungtvannet", "oransje"], [1979, "Alta-saken i nyhetene", "gronn"], [2005, "FN vedtar minnedag"], [2023, "Kommisjonens rapport", "rod"]]) }
   ],
-  H: `1849 # Tidlig nasjonalromantikk # unge kunstnere lette etter det typisk norske i musikk og folketro
-1905 # Ny stat trenger fortellinger # vikingtid og gamle konger ble brukt til å samle det nye kongeriket
-1945 # Heltefortellinger # bøker om krigen handlet mest om modige motstandsfolk
-1979 # Alta-saken i nyhetene # protestene gjorde at mange fikk øynene opp for samenes historie
+  H: `1880 # Gokstadskipet graves ut # et vikingskip ble gravd ut i Vestfold, og mange ble stolte av den gamle historien
+1906 # Kroning i Nidarosdomen # det nye kongehuset ble knyttet til middelalderen da Haakon 7. ble kronet i Trondheim
+1948 # Film om tungtvannet # filmen «Kampen om tungtvannet» fortalte om sabotørene under krigen
+1979 # Alta-saken i nyhetene # samer sultestreiket foran Stortinget, og mange fikk øynene opp for samenes historie
+2005 # FN vedtar minnedag # FN gjorde 27. januar til minnedag for ofrene for holocaust
 2012 # Politiet beklager # politiet beklaget sin rolle i arrestasjonene av jøder i 1942
 2023 # Kommisjonens rapport # Sannhets- og forsoningskommisjonen samlet fortellinger om fornorskingen`,
   B: `1 # historiebruk # hvordan fortiden brukes i for eksempel film, taler og museer # historiebruken

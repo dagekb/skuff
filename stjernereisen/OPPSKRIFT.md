@@ -73,6 +73,7 @@ Felles felt: `sp` (spørsmålet, må være med), `fig` (figur over svaret), `lyd
 | `kart` | trykk på kartet: `kart: "europa"`, `svar: "FR"` eller `["NO", "SE"]` (alle skal trykkes på), eller et sted: `punkt: [["Oslo", 59.9, 10.7], …]` (3–8, uten navn på kartet) + `svar: "Oslo"`. Ellers som `F.kart`: `utsnitt`, `rundt`, `farg`, `navn`, `elver`, `tekst`, `linje` |
 | `trykk` | trykk på en del av en tegning: `bilde: "hjerte"`, `svar: "aorta"` eller `["hoyreForkammer", "venstreForkammer"]` (nøklene til delene), `blant: ["aorta", …]` hvis bare noen deler skal kunne trykkes på, `o: { demp: false }` = valg til `F.bilde` |
 | `sim` | still inn en modell: `sim: "kast"`, `start: { v: 15, a: 30 }`, `maal: { rekkevidde: [39, 42] }` (tallene fra `verdi`, minst og størst), `riktige: { v: 20, a: 45 }` (én innstilling som er riktig), `vis: ["v"]` = bare disse gliderne, `avlesning: false` skjuler tallene |
+| `balanser` | reaksjonslikning med pluss og minus: `venstre: ["H2", "O2"]`, `hoyre: ["H2O"]`, `svar: [2, 1, 2]` (minste hele tall), `tell: true` viser atomene på hver side (grad 1–2), `navn: [...]`, `tilstand: ["g", "g", "l"]`, ioner skrives `"Fe^3+"` |
 | `fri` | `sjekk: [2–5 ting å se etter]`, `eksempel`: et godt svar, `min`: antall ord (eksempelet må ha minst like mange), `start` |
 
 Lesetekster: `return { passasje: { tittel, tekst, fig }, deler: [oppgave, oppgave, …] }`. Avsnitt skilles med tom linje. 3–5 spørsmål per tekst. Er teksten på et annet språk, settes `sprak: "en"`, `"sv"`, `"da"` eller `"se"` i `passasje`: bare norsk og engelsk kan leses høyt.
@@ -110,6 +111,8 @@ Tegningene ligger i `tegn/*.js`, og alle står i `tegn/OVERSIKT.md` med deler, v
 - I `forklar` virker `utforsk: true` og `F.sim` som vanlige figurer (`f`). Bruk høyst én av dem i hvert steg, og si hva eleven skal gjøre: «Dra i glideren til kula lander på 40 m. Hva skjer når vinkelen blir større?»
 - I en oppgave skal figuren aldri røpe svaret: ikke `navn: true` når det spørres om en del, og `alt` skal ikke si navnet. Med `spor` og fire navn blir det en `valg`-oppgave, med `trykk` finner eleven delen selv, og med `tall` kan en `rekke`
   eller `par` bruke numrene.
+- `F.soyler([["Navn", 4], …], { over: true })` skriver tallet over hver søyle. Lange navn deles på mellomrommet, så skriften ikke blir for liten.
+- Kjemiske formler skrives med `kjem("2 H2 + O2 -> 2 H2O")`, som gir 2 H₂ + O₂ → 2 H₂O. Ladning: `kjem("SO4^2-")`. Likevekt: `<=>`. `atomer("Ca(OH)2")` teller atomene.
 - Ny tegning: les toppen av `js/bilde.js`, se på `oye` i `tegn/kropp.js`, og kjør `node stjernereisen/tegn-test.js <fil>`. Se alltid på den i nettleseren etterpå.
 - Nytt fag legges sist i `FAG` og `FAGLISTE`. `fagNavn(fag, trinn)` gir navnet (KRLE heter Religion og etikk på VG3, samfunnsfag heter Historie på VG2 og VG3), og `fagHer()` i `js/app.js` sier hvilke fag eleven ser på forsiden.
 

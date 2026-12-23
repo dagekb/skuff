@@ -204,7 +204,7 @@ samf({
   forklar: () => [
     { t: "**Første verdenskrig** varte fra 1914 til 1918. Rundt 40 millioner mennesker ble drept eller såret. For å forstå den må vi skille mellom **utløsende årsak** (gnisten) og **bakenforliggende årsaker** (det som lå klart til å ta fyr).", f: F.tidslinje([[1914, "Skuddene i Sarajevo", "rod"], [1917, "USA går med"], [1918, "Våpenhvile", "gronn"], [1919, "Versailles", "lilla"]], { perioder: [[1914, 1918.9, "Krig", "rod"]] }) },
     { t: "**Det som lå klart:** Stormaktene konkurrerte om kolonier og makt, de bygde store hærer, mange folk ville ha sin egen stat, og landene hadde lovet å hjelpe hverandre i **allianser**.", f: spalter([["Imperialisme", "oransje", ["Kappløp om kolonier og markeder"]], ["Militarisme", "rod", ["Våpenkappløp og ferdige krigsplaner"]], ["Nasjonalisme", "lilla", ["Eget folk først, og egen stat til alle folk"]], ["Allianser", "bla", ["Løfter om hjelp trekker flere med"]]]) },
-    { t: "Europa var delt i to blokker. " + KART + " I 1914 dekket Østerrike-Ungarn mange av dagens land. {bla:Blått}: Frankrike, Russland og Storbritannia. {oransje:Oransje}: Tyskland og Østerrike-Ungarn.", f: FIG.all1() },
+    { t: "Europa var delt i to blokker. " + KART + " I 1914 dekket Østerrike-Ungarn mange av dagens land. {bla:Blått}: Frankrike, Russland og Storbritannia. {oransje:Oransje}: Tyskland og Østerrike-Ungarn. Serbia er gult.", f: FIG.all1() },
     { t: "**Gnisten:** 28. juni 1914 ble den østerriksk-ungarske tronfølgeren skutt i Sarajevo av en ung bosnisk serber. Alliansene gjorde at én konflikt ble til en storkrig på noen få uker.", f: F.flyt(["Østerrike-Ungarn går til krig mot Serbia", "Russland gjør seg klar til å hjelpe Serbia", "Tyskland går til krig mot Russland og Frankrike", "Tyskerne går inn i nøytrale Belgia", "Storbritannia går med"], { farger: ["oransje", "bla", "oransje", "oransje", "bla"] }) },
     { t: "I vest kjørte krigen seg fast i **skyttergraver**. Nye våpen som mitraljøser og gass gjorde angrep svært dødelige. **Norge var nøytralt**, men solgte og fraktet varer. Rundt 2000 norske sjøfolk mistet livet.", f: F.flyt(["Nye våpen gjør angrep dødelige", "Soldatene graver seg ned", "Fronten står stille i årevis", "Vinneren blir den som har mest å sette inn"]) },
     { t: "Krigen sluttet 11. november 1918. I **Versaillestraktaten** måtte Tyskland ta skylden og betale. Fire keiserriker falt, og nye land som Polen og Tsjekkoslovakia kom på kartet. **Pass på:** Freden skapte også misnøye, som andre kunne bruke senere.", f: FIG.vers() }
@@ -304,7 +304,6 @@ samf({
 0 # Russland # Russland støttet Serbia
 0 # Storbritannia # Storbritannia gikk med da Belgia ble angrepet
 0 # Serbia # Serbia ble angrepet av Østerrike-Ungarn
-0 # Belgia # Belgia var nøytralt, men ble angrepet av Tyskland og måtte forsvare seg
 1 # Østerrike-Ungarn # Østerrike-Ungarn var Tysklands nærmeste allierte
 1 # Det osmanske riket # Riket gikk med på tysk side høsten 1914
 2 # Norge # De nordiske landene holdt seg utenfor
@@ -323,12 +322,12 @@ USA gikk med # 1917 # 1914|1919|1941
 Attentatet i 1914 # Sarajevo # Beograd|Wien|Berlin
 Norge i krigen # nøytralt # alliert|okkupert|angriper
 Angrepet, var nøytralt # Belgia # Sverige|Spania|Sveits
-Avtale om hjelp # allianse # koloni|traktat|union
+Avtale om hjelp # allianse # koloni|blokade|union
 Slutt på kampene # våpenhvile # blokade|allianse|attentat
 Sto stille i årevis # vestfronten # Sverige|Karlstad|Nordpolen
 Fredsavtalens navn # Versailles # Karlstad|Potsdam|Genève
 Skulle hindre krig, 1920 # Folkeforbundet # FN|NATO|EU
-Tysk alliert, 1914 # Østerrike # Frankrike|Russland|Belgia
+Tysk alliert, 1914 # Østerrike-Ungarn # Frankrike|Russland|Belgia
 Eget folk, egen stat # nasjonalisme # imperialisme|militarisme|blokade`
 });
 
@@ -379,7 +378,7 @@ samf({
 2 # Hvorfor sier vi oktoberrevolusjonen når den skjedde i november? # Russland brukte en annen kalender # Den varte helt fra oktober til november|Noen skrev feil i en lærebok|Den startet i en by som het Oktober # Den gamle kalenderen lå 13 dager etter vår. 25. oktober i Russland var 7. november hos oss.
 2 # Hva gjorde den nye regjeringen med krigen mot Tyskland? # Den sluttet fred i 1918 # Den sendte dobbelt så mange soldater|Den vant krigen på egen hånd|Den spurte tsaren om råd # Lenin hadde lovt fred. Prisen var at Russland måtte gi fra seg store landområder.
 2 # Hvor lenge fantes Sovjetunionen? # Fra 1922 til 1991 # Fra 1905 til 1917|Fra 1945 til 1968|Fra 1814 til 1905 # Unionen ble opprettet etter borgerkrigen og ble oppløst i 1991.
-2 # Hva var en sovjet? # Et råd av arbeidere og soldater # En russisk mynt|En hær under tsaren|En type fabrikk # Ordet betyr råd. Slagordet «All makt til sovjetene» ga navn til hele unionen.
+2 # Hva var en sovjet? # Et råd av arbeidere og soldater # En russisk mynt|En hær under tsaren|En type fabrikk # Ordet betyr råd. Bolsjevikenes slagord var «All makt til sovjetene», og ordet ble også en del av navnet på Sovjetunionen.
 2 # Hva var en femårsplan? # Statens mål for hva landet skulle produsere # En plan for når tsaren skulle gå av|En avtale om fred med Tyskland|Et valg som ble holdt hvert femte år # Den første startet i 1928. Målet var å bygge ut industrien svært raskt.
 2 # Hva var Gulag? # Et system av fangeleirer # Et russisk parti|En stor jernbane|En fredsavtale # Millioner av mennesker ble sendt til leirer der de måtte arbeide under svært harde forhold.
 2 # Hvor arbeidet de fleste i Russland rundt 1900? # I jordbruket # I store fabrikker|På kontor|I handelsflåten # Fire av fem bodde på landsbygda. Industrien vokste, men mest i noen få byer.
@@ -457,7 +456,7 @@ Leder etter Lenin # Stalin # Nikolaj 2.|Nansen|Mussolini
 Russisk keiser # tsar # sovjet|prest|statsråd
 Råd av arbeidere # sovjet # tsar|union|koloni
 Krig i eget land # borgerkrig # verdenskrig|våpenhvile|blokade
-Leirsystemet # Gulag # Kreml|Versailles|Duma
+Den siste tsaren # Nikolaj 2. # Lenin|Stalin|Napoleon
 Staten styrer økonomien # planøkonomi # frihandel|bytte|marked
 Bare ett parti lovlig # ettpartistat # demokrati|union|kongerike
 Staten stopper aviser # sensur # veto|streik|valg
@@ -529,7 +528,7 @@ samf({
 4 # Hva beskriver kilden? # Svært høy inflasjon # Høy arbeidsledighet|Mangel på korn|Rasjonering i krig # Når prisene stiger fra time til time, mister pengene verdi så fort at lønnen må brukes med en gang. # Hva skjer med prisen på brødet? # lonn
 4 # Hvorfor ville staten at alle skulle ha radio? # For at det samme budskapet skulle nå alle # For at folk skulle høre mange ulike meninger|For at folk skulle lære fremmede språk|For at avisene skulle få flere lesere # Når staten styrer hva som sendes, blir radio et sterkt redskap for propaganda. # Hvem bestemte hva som ble sendt? # radio
 4 # Hvilke propagandagrep finner du i kilden? # Syndebukk og «vi mot dem»|Forenkling av et vanskelig problem|Dyrking av én leder # Flere syn på samme sak|Tall som er lette å kontrollere # Teksten gir noen andre skylden, lover at én mann ordner alt, og kaller kritikere forrædere. Den gir ingen kilder. # Se på hver setning for seg. # feil
-4 # Hva viser diagrammet om fagorganiserte uten arbeid i Norge? # Ledigheten steg kraftig alt i 1921 og var høyest i 1933 # Ledigheten var høyest rett etter krigen, i 1920|Ledigheten var den samme gjennom hele perioden|Ledigheten forsvant helt etter børskrakket i 1929 # Søylene går fra 2 prosent i 1920 til 18 prosent året etter, og 33 prosent i 1933. # Finn den høyeste søylen. Se så på de to første. # norge33
+4 # Hva viser diagrammet om fagorganiserte uten arbeid i Norge? # Ledigheten steg kraftig alt i 1921 og var høyest i 1933 # Ledigheten var høyest rett etter krigen, i 1920|Ledigheten var den samme gjennom hele perioden|Ledigheten forsvant helt etter børskrakket i 1929 # Søylene går fra 2 prosent i 1920 til 18 prosent året etter, og 33 prosent i 1933. Legg merke til at diagrammet hopper over årene 1922 til 1931. # Finn den høyeste søylen. Se så på de to første. # norge33
 4 # Hvorfor endte krisen i Norge med samarbeid, ikke diktatur? # Partiene inngikk avtaler, og få støttet de ytterste partiene # Norge ble ikke rammet av den økonomiske krisen|Kongen overtok makten og forbød partiene|Norge hadde nettopp vunnet første verdenskrig # Kriseforliket ga både arbeidere og bønder noe. Det dempet uroen og styrket tilliten til Stortinget.
 4 # Hvordan henger Versaillestraktaten sammen med nazistenes framgang? # De brukte misnøyen med avtalen til å vinne velgere # De hadde selv skrevet under på avtalen i 1919|Avtalen gjorde det forbudt å stemme på andre partier|Avtalen ga Tyskland penger til valgkampen deres # Løftet om å rive avtalen i stykker traff mange som mente at Tyskland var blitt ydmyket.
 4 # En påstand gjentas hver dag i radio, film og aviser. Ingen får si imot. Hva er den mest sannsynlige virkningen? # Mange begynner å tro på den, selv om den er feil # Alle gjennomskuer den etter kort tid|Påstanden blir sann hvis den gjentas mange ganger|Folk slutter å lytte, og propagandaen mister all makt # Gjentakelse gjør at noe føles kjent, og det kjente virker lettere sant. Derfor er frie medier viktige.
@@ -589,11 +588,11 @@ samf({
   rask: `Børskrakket # 1929 # 1918|1933|1945
 Hitler rikskansler # 1933 # 1923|1929|1939
 Mussolini får makten # 1922 # 1917|1929|1936
-Novemberpogromen # 1938 # 1923|1933|1945
+Avtalen i München # 1938 # 1923|1933|1945
 Får skylden for alt # syndebukk # diktator|velger|dommer
 Prisene stiger # inflasjon # sensur|ledighet|krakk
 Ensidig påvirkning # propaganda # debatt|kilde|forlik
-Hat mot jøder # antisemittisme # nasjonalisme|liberalisme|pasifisme
+Italiensk ideologi # fascisme # liberalisme|sosialisme|pasifisme
 Italias diktator # Mussolini # Franco|Lenin|Quisling
 Spanias diktator # Franco # Mussolini|Stalin|Hitler
 Norsk avtale i 1935 # kriseforliket # Versailles|unionen|konsulatene
@@ -611,7 +610,7 @@ FIG.dod2 = () => F.soyler([["Sovjetunionen", 27], ["Kina", 15], ["Polen", 6], ["
 samf({
   id: "sf9-andre", navn: "Andre verdenskrig", ikon: "🌐", om: "Fra angrepet på Polen til atombombene og FN.",
   forklar: () => [
-    { t: "**Andre verdenskrig** er den største krigen i historien. Mellom 60 og 70 millioner mennesker mistet livet, og de fleste var sivile. Den varte fra 1939 til 1945.", f: F.tidslinje([[1939, "Polen angripes", "rod"], [1941, "Sovjet og USA med"], [1943, "Stalingrad", "oransje"], [1944, "Landgang i Normandie"], [1945, "Freden", "gronn"]]) },
+    { t: "**Andre verdenskrig** er den største krigen i historien. Rundt 70 millioner mennesker mistet livet, og de fleste var sivile. Den varte fra 1939 til 1945.", f: F.tidslinje([[1939, "Polen angripes", "rod"], [1941, "Sovjet og USA med"], [1943, "Stalingrad", "oransje"], [1944, "Landgang i Normandie"], [1945, "Freden", "gronn"]]) },
     { t: "**Hvorfor kom den?** Hitler ville ha mer land og rive Versaillestraktaten i stykker. De andre landene ga lenge etter. I august 1939 lovte Tyskland og Sovjetunionen å ikke angripe hverandre. Da var veien åpen til Polen.", f: F.flyt(["Tyskland ruster opp", "Østerrike og Tsjekkoslovakia blir tatt", "Avtale med Sovjetunionen", "1. september 1939: angrep på Polen", "Storbritannia og Frankrike går til krig"], { farger: ["graa", "oransje", "lilla", "rod", "bla"] }) },
     { t: "I 1940 tok Tyskland Danmark, Norge, Nederland, Belgia og Frankrike på noen få måneder. Kartet viser {rod:Tyskland og Italia}, noen av {oransje:landene de okkuperte}, og {bla:to av de allierte}. " + KART, f: FIG.okk2() },
     { t: "**1941 forandret alt.** Tyskland brøt avtalen og angrep Sovjetunionen. Japan angrep den amerikanske basen Pearl Harbor. Nå hadde aksemaktene to nye stormakter mot seg.", f: spalter([["De allierte", "bla", ["Storbritannia", "Sovjetunionen", "USA", "Kina og mange flere"]], ["Aksemaktene", "rod", ["Tyskland", "Italia", "Japan"]]]) },
@@ -653,7 +652,7 @@ samf({
 2 # Hva var slaget om Storbritannia i 1940? # En luftkrig over England # En invasjon av Skottland|Et valg med mange partier|En kamp om kolonier i Afrika # Tyskland prøvde å knekke landet med fly, men mislyktes. Invasjonen ble aldri noe av.
 2 # Hvilke to land ble angrepet av Tyskland 9. april 1940? # Danmark og Norge # Norge og Sverige|Finland og Island|Danmark og Storbritannia # Danmark ga opp samme dag. I Norge varte kampene i to måneder.
 2 # Hva var Nürnbergprosessen? # Rettssaker mot nazistiske ledere etter krigen # Forhandlingene før krigen startet|Byggingen av Berlinmuren|Et møte der Tyskland ble delt i to # Ledere ble stilt for retten for blant annet krigsforbrytelser og forbrytelser mot menneskeheten.
-2 # Hvor mange land hadde faste plasser i FNs sikkerhetsråd fra 1945? # Fem # Ett|Femten|Femti # USA, Sovjetunionen, Storbritannia, Frankrike og Kina. De fleste var blant krigens vinnere.
+2 # Hvor mange land hadde faste plasser i FNs sikkerhetsråd fra 1945? # Fem # Ett|Femten|Femti # USA, Sovjetunionen, Storbritannia, Frankrike og Kina. Alle fem hørte til de allierte.
 3 # Hvorfor var avtalen med Sovjetunionen viktig for Hitler i 1939? # Han slapp å kjempe på to fronter med en gang # Han fikk Sovjetunionen med på å verne Polen|Han trengte lov fra Stalin til å bli rikskansler|Han fikk alle de norske havnene i bytte # I første verdenskrig måtte Tyskland kjempe både i øst og vest. Avtalen fjernet faren for en stund.
 3 # Hvorfor regnes Stalingrad som et vendepunkt? # Etterpå var Tyskland stort sett på retrett i øst # Etterpå gikk Sovjetunionen ut av krigen|Etterpå ble Tyskland med i de allierte|Etterpå angrep Tyskland Norge og Danmark # Et vendepunkt er der utviklingen snur. Tyskland mistet mange soldater og mye utstyr som var vanskelig å erstatte.
 3 # Hvorfor døde så mange sivile i denne krigen? # Byer ble bombet, og hele folkegrupper ble forfulgt # Sivile måtte kjempe i første rekke ved frontene|Soldatene hadde ikke våpen å forsvare dem med|Krigen foregikk bare i de største hovedstedene # Skillet mellom front og hjem ble visket ut. Folkemord, sult og bombing rammet millioner.
@@ -661,7 +660,7 @@ samf({
 3 # Hvordan påvirket teknologi krigen? # Radar, fly og kodeknusing kunne avgjøre kamper # Teknologien var den samme som i 1814|Ny teknologi gjorde krigen kortere enn den første|Teknologi ble bare brukt av aksemaktene # Radar hjalp britene i 1940, og knuste koder avslørte ubåter. Atombomben viste at teknologi også kan true alt liv.
 3 # Hvorfor gikk Storbritannia og Frankrike til krig i 1939, men ikke i 1938? # De hadde lovt å hjelpe Polen og stolte ikke lenger på Hitler # De hadde fått beskjed fra FN om å gå til krig|De ønsket å ta over Polen og resten av Øst-Europa selv|De visste ikke at Tyskland hadde tatt andre land # Etter at Tyskland brøt løftet fra München og tok resten av de tsjekkiske områdene, var tålmodigheten slutt.
 3 # Hvorfor er 1941 et avgjørende år? # Sovjetunionen og USA kom med mot Tyskland # Frankrike og Norge ble befridd av USA|Tyskland og Japan ga opp samme dag|De allierte delte seg og gikk mot hverandre # Tyskland fikk to stormakter mot seg. De hadde langt flere folk, fabrikker og råvarer.
-3 # Hvorfor ble FN stiftet etter krigen? # Landene ville løse konflikter uten krig # De ville lage en ny hær mot Japan|De ville gi Tyskland flere kolonier|De ville erstatte alle nasjonale regjeringer # To verdenskriger på tretti år viste at det trengtes et sted å samarbeide, med flere medlemmer enn Folkeforbundet.
+3 # Hvorfor ble FN stiftet etter krigen? # Landene ville løse konflikter uten krig # De ville lage en ny hær mot Japan|De ville gi Tyskland flere kolonier|De ville erstatte alle nasjonale regjeringer # To verdenskriger på tretti år viste at det trengtes et sted å samarbeide, og denne gangen var alle stormaktene på seierssiden med fra starten.
 4 # Hva forteller kilden om hvordan krigen påvirket hverdagen? # Folk prøvde å leve som før, tross bombene # Folk flest merket ikke noe til krigen|Alle skoler og arbeidsplasser var stengt|Bombene kom bare om dagen # Familien sover på en stasjon, men moren går på jobb. Kilden viser både frykt og vilje til å holde ut. # Hva gjør moren om morgenen? # by40
 4 # Hvorfor ble mange overrasket over nyheten i kilden? # De to landene hadde helt motsatte ideologier # Landene hadde aldri hørt om hverandre|Avtalen sa at de skulle angripe hverandre|Landene hadde alt vært i krig i mange år # Nazistene så på kommunismen som en hovedfiende. Avtalen var et taktisk valg, og den ble brutt i 1941. # Hva mente nazistene om kommunisme? # pakt
 4 # Hvorfor er et slikt vitne viktig, selv om personen kan huske feil? # Det viser hva hendelsen betydde for mennesker # Vitner husker alltid alle tall riktig|Da trenger vi ikke lese andre kilder|Det viser hvordan bomben ble bygget # Vitner er svake på tall og rekkefølge, men sterke på opplevelse. Derfor bruker vi dem sammen med andre kilder. # Hva kan en tabell over døde ikke fortelle? # hir
@@ -709,7 +708,7 @@ samf({
 1 # Japan # Japan angrep USA i 1941
 2 # Sverige # Sverige var nøytralt og tok imot flyktninger
 2 # Sveits # Sveits var nøytralt gjennom hele krigen
-2 # Spania # Spania deltok ikke offisielt i krigen` },
+2 # Portugal # Portugal var nøytralt gjennom hele krigen` },
     { g: "345", sp: "Årsak til krigen eller følge av krigen?", sp1: "Årsak til krigen eller følge av krigen?", k: ["Årsak", "Følge"], hint: "Skjedde det før 1. september 1939, eller kom det på grunn av krigen?", t: `0 # Misnøye med Versaillestraktaten # Misnøyen ble brukt av nazistene i mellomkrigstiden
 0 # Hitlers ønske om mer land i øst # Dette var en del av nazistenes ideologi
 0 # Stormaktene ga etter i München # Hitler ble sikrere på at ingen ville stanse ham
@@ -731,7 +730,7 @@ Angrepet på Norge # 1940 # 1939|1941|1944
 USA går med # 1941 # 1939|1917|1944
 Landgang i Normandie # 1944 # 1940|1942|1945
 Første land angrepet, 1939 # Polen # Norge|Frankrike|Belgia
-Første atombombe i krig # Hiroshima # Tokyo|Berlin|Stalingrad
+Tyskland angrep i 1941 # Sovjetunionen # Sveits|Sverige|Spania
 Tysk alliert i Asia # Japan # Kina|India|Korea
 Stiftet i 1945 # FN # NATO|EU|WHO
 Britisk statsminister # Churchill # Stalin|Roosevelt|Quisling
@@ -755,7 +754,7 @@ samf({
     { t: "**9. april 1940** angrep Tyskland Norge, selv om landet var nøytralt. Tyskland ville ha havner til ubåter, sikre jernmalmen som ble skipet ut fra Narvik, og komme britene i forkjøpet.", f: F.tidslinje([[1940, "9. april: angrep", "rod"], [1942, "Lærerstriden", "oransje"], [1944, "Finnmark brennes", "graa"], [1945, "8. mai: frigjøring", "gronn"]], { perioder: [[1940.3, 1945.35, "Okkupasjon", "rod"]] }) },
     { t: "**De første dagene:** Skipet Blücher ble senket i Oslofjorden. Det ga kongen, regjeringen og Stortinget tid til å komme seg unna. Kong Haakon nektet å utnevne Quisling til statsminister. I juni reiste kongen og regjeringen til London.", f: F.flyt(["Blücher blir senket", "Konge og storting rekker å flykte", "Kongen sier nei til kravet", "To måneder med kamper", "Kampen fortsetter fra London"], { farger: ["bla", "bla", "gronn", "rod", "bla"] }) },
     { t: "**Hvem styrte?** Den øverste lederen i Norge var tyskeren Josef Terboven. Partiet Nasjonal Samling (NS) var det eneste lovlige, og Quisling ble leder for en regjering i 1942. Den bygde på tysk makt, ikke på valg." , f: F.flyt(["Hitler i Berlin", "Terboven i Oslo", "NS og Quisling", "Folket: ingen valg"], { farger: ["rod", "rod", "oransje", "graa"] }) },
-    { t: "**Motstanden** hadde mange former. Noen drev med våpen og sabotasje, andre sa nei uten vold. I 1942 nektet flertallet av lærerne å melde seg inn i NS sin organisasjon. Rundt 1100 ble arrestert, men NS måtte gi opp planen.", f: spalter([["Uten våpen", "gronn", ["Illegale aviser", "Lærere og prester sier nei", "Hjelp til flyktninger"]], ["Med våpen", "oransje", ["Milorg", "Sabotasje mot tungtvannet", "Krigsseilere holder forsyningene i gang"]]]) },
+    { t: "**Motstanden** hadde mange former. Noen drev med våpen og sabotasje, andre sa nei uten vold. I 1942 nektet flertallet av lærerne å melde seg inn i NS sin organisasjon. Rundt 1100 ble arrestert, men NS måtte gi opp planen.", f: spalter([["Uten våpen", "gronn", ["Illegale aviser", "Lærere og prester sier nei", "Hjelp til flyktninger"]], ["Våpen og krigsinnsats", "oransje", ["Milorg", "Sabotasje mot tungtvannet", "Krigsseilere holder forsyningene i gang"]]]) },
     { t: "**Finnmark og Nord-Troms** ble hardest rammet på slutten. Tyske styrker tvang rundt 50 000 mennesker bort og brente hus, skoler og båter. Mange tusen gjemte seg i huler og gammer gjennom vinteren.", f: F.kart("norge", { farg: { 56: "oransje" }, utsnitt: [66.5, 11, 71.8, 32], punkt: [STED("Tromsø", "rod", "v"), STED("Kirkenes", "rod", "v")], tekst: [["Finnmark", 69.15, 24.6, "ink"]] }) },
     { t: "Etter krigen kom **landssvikoppgjøret**. De som hadde hjulpet okkupanten, ble stilt for retten. Noen ble også behandlet urettferdig uten å ha gjort noe kriminelt, som krigsbarna. I 2000 ba statsministeren dem om unnskyldning på vegne av staten." }
   ],
@@ -825,7 +824,7 @@ samf({
 3 # Norske skip fraktet viktige forsyninger for de allierte. # Norske skip lå trygt i havn gjennom hele krigen.
 3 # Også politi og embetsfolk i Norge utførte ordre fra okkupanten. # Ingen nordmenn samarbeidet med okkupanten.
 3 # Lærerne brukte motstand uten vold. # Lærerne gjorde væpnet opprør mot NS.
-4 # Rundt 5000 nordmenn kjempet frivillig på tysk side. # Ingen nordmenn kjempet på tysk side.
+4 # Flere tusen nordmenn kjempet frivillig på tysk side. # Ingen nordmenn kjempet på tysk side.
 4 # Øst-Finnmark ble frigjort av sovjetiske soldater i 1944. # Øst-Finnmark ble frigjort av svenske soldater i 1940.
 5 # Krigsbarna fikk en offisiell unnskyldning mange tiår etter krigen. # Krigsbarna fikk en offisiell unnskyldning i 1945.
 5 # Rettsoppgjøret etter krigen er blitt både forsvart og kritisert. # Alle historikere er enige om at rettsoppgjøret var feilfritt.`,
@@ -851,7 +850,7 @@ samf({
 1 # Å trene i skogen med Milorg # Milorg var en hemmelig hær
 1 # Å senke en ferge med tungtvann # Det skjedde på Tinnsjøen i 1944
 1 # Å sprenge jernbaneskinner # Det skulle forsinke tyske soldater` },
-    { g: "45", sp: "Hva handler hendelsen mest om?", sp1: "Hva handler dette mest om?", k: ["Motstand", "Overgrep mot sivile", "Oppgjør etter krigen"], t: `0 # Lærere sier nei til NS # Flertallet av lærerne sto sammen i 1942
+    { g: "45", sp: "Hva handler hendelsen mest om?", sp1: "Hva handler dette mest om?", k: ["Motstand", "Overgrep", "Oppgjør etter krigen"], t: `0 # Lærere sier nei til NS # Flertallet av lærerne sto sammen i 1942
 0 # Sabotører går på ski til Vemork # Aksjonen var i februar 1943
 0 # Illegale aviser blir delt i smug # Avisene var forbudt
 1 # Bygda Telavåg blir brent som straff # Straffen rammet folk som ikke hadde gjort noe
@@ -862,7 +861,7 @@ samf({
 2 # Staten ber krigsbarna om unnskyldning # Det kom først i 2000` }
   ],
   X: [
-    [[1, 2, 3, 4, 5], .9, stedK("norge", [["Elverum", 60.88, 11.56], ["Oscarsborg", 59.67, 10.6], ["Telavåg", 60.26, 4.99], "Rjukan", "Narvik", "Tromsø", "Kirkenes"], [["Oscarsborg", "Trykk på festningen som senket skipet Blücher.", "Oscarsborg ligger på en øy i Oslofjorden, ved Drøbak."], ["Elverum", "Trykk på stedet der Stortinget ga regjeringen fullmakt til å styre videre 9. april 1940.", "Elverumsfullmakten gjorde at regjeringen kunne arbeide fra utlandet."], ["Narvik", "Trykk på havnebyen der jernmalmen fra Sverige ble skipet ut.", "Narvik i Nordland var et viktig mål for både Tyskland og de allierte."], ["Rjukan", "Trykk på stedet som ligger nær tungtvannsanlegget på Vemork.", "Vemork ligger like ved Rjukan i Telemark."], ["Tromsø", "Trykk på byen som kongen og regjeringen reiste fra 7. juni 1940.", "Fra Tromsø gikk de om bord i et britisk skip til England."], ["Kirkenes", "Trykk på stedet i øst dit flere hundre lærere ble sendt i 1942.", "Kirkenes ligger ved grensen til Russland."], ["Telavåg", "Trykk på bygda på Vestlandet som ble brent i 1942 som straff.", "Telavåg ligger vest for Bergen. Bygda ble bygd opp igjen etter krigen."]])]
+    [[1, 2, 3, 4, 5], .9, stedK("norge", [["Elverum", 60.88, 11.56], ["Oscarsborg", 59.67, 10.6], ["Telavåg", 60.26, 4.99], "Rjukan", "Narvik", "Tromsø", "Kirkenes"], [["Oscarsborg", "Trykk på festningen som senket skipet Blücher.", "Oscarsborg ligger på en øy i Oslofjorden, ved Drøbak."], ["Elverum", "Trykk på stedet der Stortinget ga regjeringen fullmakt til å styre videre 9. april 1940.", "Elverumsfullmakten gjorde at regjeringen kunne arbeide fra utlandet."], ["Narvik", "Trykk på havnebyen der jernmalmen fra Sverige ble skipet ut.", "Narvik i Nordland var et viktig mål for både Tyskland og de allierte."], ["Rjukan", "Trykk på stedet som ligger nær tungtvannsanlegget på Vemork.", "Vemork ligger like ved Rjukan i Telemark."], ["Tromsø", "Trykk på byen som kongen og regjeringen reiste fra 7. juni 1940.", "Fra Tromsø gikk de om bord i et britisk skip til Storbritannia."], ["Kirkenes", "Trykk på stedet i øst dit flere hundre lærere ble sendt i 1942.", "Kirkenes ligger ved grensen til Russland."], ["Telavåg", "Trykk på bygda på Vestlandet som ble brent i 1942 som straff.", "Telavåg ligger vest for Bergen. Bygda ble bygd opp igjen etter krigen."]])]
   ]
 });
 
@@ -900,11 +899,11 @@ samf({
 3 # avhumanisering # å omtale mennesker som om de ikke er mennesker # dehumanisering|umenneskeliggjøring
 3 # tilskuer # en som ser at noe galt skjer, uten å gripe inn eller si fra # tilskuere|tilskueren
 3 # synagoge # et jødisk gudshus # synagogen|synagoger
-4 # forbrytelser mot menneskeheten # omfattende og planlagte overgrep mot sivile # forbrytelse mot menneskeheten
+4 # forbrytelser mot menneskeheten # omfattende eller planmessige overgrep mot sivile, uansett hvilken gruppe de hører til # forbrytelse mot menneskeheten
 4 # snublestein # en liten minnestein i fortauet utenfor der et offer bodde # snublesteiner|snublesteinen`,
   Q: `1 # Hva var holocaust? # Folkemordet på Europas jøder # En krig mellom Tyskland og USA|En avtale mellom Hitler og Stalin|Et parti i Tyskland # Rundt seks millioner jøder ble drept av nazistene og medhjelperne deres.
 1 # Hva betyr antisemittisme? # Hat mot jøder # Hat mot alle nordmenn|Motstand mot krig|Frykt for sykdom # Antisemittisme er mye eldre enn nazismen, og den finnes dessverre også i dag.
-1 # Hva het skipet som tok 529 jøder fra Oslo i november 1942? # Donau # Blücher ~ Det var det tyske skipet som ble senket 9. april 1940.|Fram|Titanic # Skipet gikk til Stettin. Derfra ble menneskene sendt med tog til Auschwitz.
+1 # Hva het skipet som tok 529 jøder fra Oslo i november 1942? # Donau # Blücher ~ Det var det tyske skipet som ble senket 9. april 1940.|Bismarck|Tirpitz # Skipet gikk til Stettin. Derfra ble menneskene sendt med tog til Auschwitz, en leir i det okkuperte Polen der de fleste ble drept.
 1 # Hvilken dag er den internasjonale minnedagen for ofrene for holocaust? # 27. januar # 8. mai ~ Det er den norske frigjøringsdagen.|17. mai|24. oktober ~ Det er FN-dagen. # 27. januar 1945 kom sovjetiske soldater til leiren Auschwitz.
 1 # Hvilket naboland flyktet mange norske jøder til? # Sverige # Tyskland|Polen|Belgia # Sverige var nøytralt. Over tusen jøder fra Norge kom seg dit, ofte til fots og med hjelp fra andre.
 1 # Hva er et folkemord? # Et forsøk på å utrydde en folkegruppe # Et vanlig slag mellom to hærer|En ulykke med mange døde|En straff etter en rettssak # Ordet ble laget i 1944. Fire år senere vedtok FN at folkemord er en forbrytelse.
@@ -912,7 +911,7 @@ samf({
 2 # Hvem utførte de fleste arrestasjonene av jøder i Norge? # Norsk politi # Den svenske hæren|Britiske soldater|Norske lærere # Norsk politi, statspolitiet og andre nordmenn arresterte på ordre fra okkupanten. I 2012 beklaget politiet det som skjedde.
 2 # Omtrent hvor mange jøder ble deportert fra Norge? # Rundt 770 # Rundt 40|Rundt 7000|Rundt 100 000 # Det var omtrent en tredel av jødene i Norge. Færre enn 40 av de deporterte overlevde.
 2 # Hvilken annen folkegruppe ble også utsatt for folkemord av nazistene? # Rom # Svensker|Italienere|Islendinger # Flere hundre tusen rom ble drept. Deres historie ble lite omtalt i mange år.
-2 # Hva var getto under andre verdenskrig? # Et avstengt område der jøder ble tvunget til å bo # Et feriested for tyske offiserer|En skole for jødiske barn|Et sted der flyktninger fikk trygghet # I gettoene manglet det mat, plass og medisiner. Den største lå i Warszawa.
+2 # Hva var en getto under andre verdenskrig? # Et avstengt område der jøder ble tvunget til å bo # Et område der tyske offiserer bodde|En skole for jødiske barn|Et sted der flyktninger fikk trygghet # I gettoene manglet det mat, plass og medisiner. Den største lå i Warszawa.
 2 # Hva skjedde med de danske jødene i 1943? # De fleste ble fraktet i båt til Sverige # De fleste ble tvunget til å flytte til Norge|De ble soldater i den danske hæren|Ingen av dem ble advart # Rundt 7000 mennesker ble reddet. Mange dansker varslet, skjulte og fraktet dem.
 2 # Hva gikk FN-konvensjonen fra 1948 ut på? # Folkemord er forbudt og skal straffes # Alle land skal ha samme religion|Tyskland skal betale erstatning til Norge|Krig er tillatt hvis FN får beskjed # Konvensjonen sier også at statene skal forebygge folkemord. Den ble vedtatt dagen før menneskerettighetserklæringen.
 2 # Hva er en snublestein? # En minnestein utenfor der et offer bodde # En stein som markerer en grense|En gravstein for soldater|En stein fra et ødelagt gudshus # Steinene har navn og årstall. De finnes i mange byer i Europa, også i Norge.
@@ -935,7 +934,7 @@ samf({
 5 # Hvilket tiltak virker TIDLIGST for å forebygge folkemord? # Å si fra når hets og stempling blir vanlig # Å stille de ansvarlige for retten etterpå|Å bygge minnesmerker over ofrene|Å sende soldater når drapene har startet # Alle tiltakene er viktige, men de kommer på ulike steg. Folkemord starter med ord og utestengelse. # Hvilket steg kommer først?
 5 # I et land må én folkegruppe bære eget merke på klærne. Myndighetene sier at det er for «trygghet». Hva er den beste vurderingen? # Det er et alvorlig faresignal som bør møte protester # Det er greit så lenge ingen er blitt skadet|Det er rimelig hvis flertallet har stemt for det|Det er en intern sak som andre ikke bør mene noe om # Å skille ut en gruppe er et kjent steg mot forfølgelse. Menneskerettighetene gjelder også når et flertall er imot dem.
 5 # Noen på nettet deler innhold som benekter at holocaust skjedde. Hva er den beste måten å møte det på? # Vise til dokumenter og vitner, og rapportere innlegget # Dele innlegget videre med mange utropstegn|Svare at begge sider kan ha rett|Lete til du finner en nettside som sier det samme # Holocaust er en av de best dokumenterte hendelsene i historien. Benektelse er ikke et syn på linje med andre, og slikt innhold bør ikke spres.
-5 # En elev får høre nedsettende ord om religionen sin hver dag. Flere i klassen ser det. Hva er mest til hjelp? # At noen sier fra, og at en voksen får vite det # At eleven skjuler religionen sin for de andre|At alle later som ingenting til det går over|At de andre finner på noe nedsettende tilbake # Ansvaret ligger aldri hos den som blir utsatt. Tilskuere kan gjøre en stor forskjell ved å støtte og si fra.
+5 # En elev får høre nedsettende ord om religionen sin hver dag. Flere i klassen ser det. Hva er mest til hjelp? # At noen sier fra, og at en voksen får vite det # At eleven skjuler religionen sin for de andre|At alle later som ingenting til det går over|At de andre finner på noe nedsettende tilbake # Ansvaret ligger aldri hos den som blir utsatt. Tilskuere kan gjøre en stor forskjell ved å støtte og si fra. Trenger du noen å snakke med, kan du ringe Alarmtelefonen 116 111.
 5 # Hvorfor er forklaringen «Hitler var gal» for enkel? # Den hopper over alle som støttet, utførte eller tidde # Den er for lang til å stå i en lærebok|Den gjør at Hitler får for mye av æren|Den passer bare på det som skjedde i Norge # Folkemordet krevde tusenvis av medhjelpere og mange som lot være å protestere. Det er der vi kan lære noe om forebygging.
 5 # Hvilken bruk av historien om holocaust er mest respektfull? # Å la ofrenes egne fortellinger få plass # Å bruke bilder av ofre i en morsom video|Å sammenligne en streng lærer med nazister|Å lage en konkurranse om hvem som led mest # Lettvinte sammenligninger gjør det som skjedde, mindre. Ofrene var mennesker med navn, familie og framtidsplaner.`,
   P: `1 # Rundt seks millioner jøder ble drept i holocaust. # Holocaust er et annet ord for hele andre verdenskrig.

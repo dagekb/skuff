@@ -521,6 +521,24 @@ TYPER.sim = {
   }
 };
 const simOk = (o, v) => { const x = SIM[o.sim].verdi(v); return Object.entries(o.maal).every(([k, m]) => Array.isArray(m) ? x[k] >= m[0] - 1e-9 && x[k] <= m[1] + 1e-9 : x[k] === m); };
+/* ---------- Balanser en reaksjonslikning ----------
+   venstre: ["H2", "O2"], hoyre: ["H2O"], svar: [2, 1, 2] (de minste hele tallene, i rekkefølge), tell: true viser hvor mange atomer det er på hver side, tilstand: ["g", "g", "l"], navn: ["hydrogen", "oksygen", "vann"] */
+const balSum = (l, k) => { const n = {}; l.forEach((f, i) => { const a = atomer(f); for (const x in a) n[x] = (n[x] || 0) + a[x] * k[i]; }); return n; };
+const balOk = (o, k) => { const v = balSum(o.venstre, k), h = balSum(o.hoyre, k.slice(o.venstre.length)); return [...new Set([...Object.keys(v), ...Object.keys(h)])].every(x => (v[x] || 0) === (h[x] || 0)); };
+TYPER.balanser = {
+  gyldig: o => { const f = []; if (!Array.isArray(o.venstre) || !Array.isArray(o.hoyre) || !Array.isArray(o.svar)) return ["trenger venstre, hoyre og svar"]; if (o.svar.length !== o.venstre.length + o.hoyre.length) return ["like mange tall i svar som stoffer"]; try { if (!balOk(o, o.svar)) f.push("svaret er ikke balansert"); } catch (e) { return [e.message]; } if (o.svar.reduce((a, b) => { while (b) [a, b] = [b, a % b]; return a; }) !== 1) f.push("svaret må være de minste hele tallene"); if (o.svar.some(n => n < 1 || n > 12)) f.push("tallene må være 1–12"); if (o.svar.every(n => n === 1) && !o.lett) f.push("er balansert fra start: sett lett: true hvis det er meningen"); return f; },
+  fasit: o => { const s = (l, d) => l.map((f, i) => (o.svar[i + d] > 1 ? o.svar[i + d] + " " : "") + kjem(f)).join(" + "); return T(`${s(o.venstre, 0)} → ${s(o.hoyre, o.venstre.length)}`); },
+  bygg(el, o, api) {
+    const n = o.venstre.length, alle = [...o.venstre, ...o.hoyre], k = alle.map(() => 1), boks = E("div", "bal"), tabell = E("div", "balt"); let laast = false, rort = false; el.append(boks); if (o.tell) el.append(tabell); const vis = [];
+    const tell = () => { if (!o.tell) return; const v = balSum(o.venstre, k), h = balSum(o.hoyre, k.slice(n)); tabell.innerHTML = Object.keys(v).map(x => `<span class="${v[x] === h[x] ? "lik" : "ulik"}"><b>${x === "+" ? "ladning" : x}</b> ${tall(v[x])} <i aria-label="${v[x] === h[x] ? "er lik" : "er ikke lik"}">${v[x] === h[x] ? "=" : "≠"}</i> ${tall(h[x] || 0)}</span>`).join(""); };
+    alle.forEach((f, i) => {
+      if (i) boks.append(E("span", "balp", i === n ? "→" : "+")); const d = E("div", "bals"), tl = E("b", "", "1"), kn = (t, u, a) => { const b = E("button", "balk", t); b.type = "button"; b.setAttribute("aria-label", a); b.onclick = () => { if (laast) return; const ny = klem(k[i] + u, 1, 12); if (ny === k[i]) return; k[i] = ny; rort = true; tl.textContent = ny; PLING.trykk(); tell(); api.endret(); }; return b; }, fo = E("span", "balf", kjem(f) + (o.tilstand ? `(${o.tilstand[i]})` : ""));
+      d.append(kn("+", 1, "Flere " + ((o.navn || [])[i] || f)), tl, kn("−", -1, "Færre " + ((o.navn || [])[i] || f)), fo); if (o.navn) d.append(E("small", "", o.navn[i])); vis.push(tl); boks.append(d); });
+    tell();
+    return { klar: () => rort || !!o.lett, sjekk() { const ok = alle.every((_, i) => k[i] === o.svar[i]), b = balOk(o, k); if (ok) return { ok, gitt: k.join(",") }; const v = balSum(o.venstre, k), h = balSum(o.hoyre, k.slice(n)), x = Object.keys(v).find(a => v[a] !== h[a]); return { ok, gitt: k.join(","), melding: b ? "Den er balansert, men tallene kan deles på det samme. Bruk de minste hele tallene." : x === "+" ? "Atomene kan stemme, men ladningen er ikke lik på begge sider." : `Tell atomene av ${x}: ${v[x]} til venstre og ${h[x] || 0} til høyre.` }; },
+      laas(ok) { laast = true; boks.querySelectorAll("button").forEach(b => { b.disabled = true; }); if (!ok) { o.svar.forEach((s, i) => { k[i] = s; vis[i].textContent = s; }); tell(); } boks.classList.add("ferdig"); } };
+  }
+};
 if (typeof window === "undefined") Object.assign(globalThis, { TYPER, sjekkOppgave, merkBiter, fyllDeler });
 
 /* ---------- Plass på smale skjermer ----------

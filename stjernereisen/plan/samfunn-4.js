@@ -6,7 +6,7 @@ plan("samfunn", 4, {
     "Finne fylkene, store byer og kjente steder på kartet over Norge",
     "Se forskjell på natur og landskap som mennesker har formet, og finne spor av dem som bodde der før",
     "Fortelle hvordan folk levde og reiste i vikingtiden, og sammenligne med i dag",
-    "Vite hva stavkirkene, svartedauden og Hansaen var",
+    "Vite hva stavkirkene og svartedauden var, og hvorfor tyske kjøpmenn kom til Bergen",
     "Fortelle om samisk språk, kultur og hverdag, før og nå",
     "Forklare hvorfor samene er urfolk, og hva fornorskingen gjorde",
     "Vite hvilke rettigheter alle mennesker og alle barn har, og hvorfor de finnes",
