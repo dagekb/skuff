@@ -478,10 +478,15 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (trykk på et land, fylke eller sted). `fag/kart.js` (11 kart, 174 flagg, land og fylker) lages av `lag-kart.js` og hentes bare når samfunnsfag åpnes; den brukes også av flaggspillet.
   Kildene til kartene står i Innstillinger og skal bli stående (Kartverket krever det). Ingen nåværende politikere, politisk nøytralt, og saklig om vold, holocaust og fornorsking, som er med
   fordi læreplanen krever det. Tekster om overgrep og kropp sier alltid at det aldri er barnets skyld, og viser til Alarmtelefonen 116 111. Tall som endrer seg, skal ha år.
+- Illustrasjoner og modeller (eieren 23. desember 2026: «fokuser på at illustrasjonene blir så gode som mulig»): `tegn/*.js` har bilder (`bilde(id, …)`, vises med `F.bilde`) og modeller man kan
+  stille på (`sim(id, …)`, vises med `F.sim`), laget til naturfag, KRLE, fysikk, kjemi og biologi. Motoren er `js/bilde.js` og `js/sim.js`, og oppgavetypene `trykk`, `sim` og `balanser` bruker dem.
+  `tegn/OVERSIKT.md` lages av `node stjernereisen/tegn-test.js --oversikt`. Testen finner navn som overlapper, tekst utenfor, og filer som overskriver figurer fra andre filer.
+  Planen sier per kapittel hvilke tegnefiler som lastes (`tegn: ["kropp"]`), og `plan-test.js` sier fra når en mangler eller lastes uten å bli brukt. `trykk`-oppgaver og `alt`-tekster skal aldri røpe svaret.
+  Muhammed og andre profeter i islam avbildes aldri. Kroppen tegnes saklig og skjematisk.
 - Nytt fag: legg det SIST i `FAG` og `FAGLISTE` (rekkefølgen er lagret i `S.start` for de tre første fagene; nye bruker `S.startx`), gi det en farge
   `--fag-<id>` i begge stilfilene, og lag `fag/` og `plan/`. Resten av siden følger med av seg selv.
 - `js/kjerne.js` (tilfeldighet, `T()` for tekst og formler, uttrykk), `js/figurer.js` (`F` figurer som SVG, `A` animasjoner),
-  `js/typer.js` (`TYPER`, 20 oppgavetyper med `gyldig`, `fasit`, `bygg`), `js/bildeord.js` (ordet til hvert bilde: trykk på bildet sier
+  `js/typer.js` (`TYPER`, 23 oppgavetyper med `gyldig`, `fasit`, `bygg`), `js/bildeord.js` (ordet til hvert bilde: trykk på bildet sier
   det for de yngste, men ikke når ordet skal leses), `js/forklar.js` (forklaringsspilleren, lyd, opplesing med norsk og engelsk stemme),
   `js/tegninger.js` (planeter, rakett, mannskap), `js/app.js` (tilstand, fremgang, utseende, ruten), `js/okt.js` (øktene) og `js/sider.js` (sidene).
   Øk `?v=` i `index.html` ved endringer i `js/` og `css/`.
