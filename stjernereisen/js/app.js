@@ -59,10 +59,11 @@ const LINJE = d => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" 
 const KNT = k => STIL === "ren" ? { lyd: LINJE('<path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>'), bok: LINJE('<path d="M12 6c-2-1.500-5-2-8-2v14c3 0 6 .5 8 2 2-1.500 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/>'), hint: LINJE('<path d="M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.8.700-1 1.500-1 1.500h-5s-.2-.8-1-1.500z"/>') }[k] : { lyd: "🔊", bok: "📘", hint: "💡" }[k];
 
 /* ---------- Kurs på videregående ---------- */
-const KURS = { 11: ["1P", "1T"], 12: ["2P", "R1", "S1"], 13: ["R2", "S2"] };
-const kursValg = (fag, t) => fag === "matte" && KURS[t] && omraadeAlle(fag, t).some(f => f.kurs) ? KURS[t] : [];
+const KURS = { matte: { 11: ["1P", "1T"], 12: ["2P", "R1", "S1"], 13: ["R2", "S2"] }, samfunn: { 11: ["Geografi", "Samfunnskunnskap"] }, natur: { 11: ["Studieforberedende", "Yrkesfag"] } };
+const kursene = (fag, t) => (KURS[fag] || {})[t] || [], kursNavn = (fag, t) => (fag === "matte" ? "kurs" : "kurs-" + fag) + t;   // hva valget heter i S.innst
+const kursValg = (fag, t) => omraadeAlle(fag, t).some(f => f.kurs) ? kursene(fag, t) : [];
 const omraadeAlle = (fag, t) => FERDIGHETER.filter(f => f.fag === fag && f.trinn === t);
-kursFor = (fag, t) => fag === "matte" && KURS[t] && S && KURS[t].includes(S.innst["kurs" + t]) ? S.innst["kurs" + t] : "";
+kursFor = (fag, t) => S && kursene(fag, t).includes(S.innst[kursNavn(fag, t)]) ? S.innst[kursNavn(fag, t)] : "";
 const nk2 = (fag, t) => fag + "-" + t + (kursFor(fag, t) ? "-" + kursFor(fag, t) : "");
 
 /* ---------- Fremgang ---------- */
@@ -94,7 +95,8 @@ function omr(fag, t) {
 // Et trinn åpner seg når 60 % av grad 1–3 på trinnet før er gjort, eller når man er Planetmester der. I den rene stilen er alt åpent.
 function apen(fag, t) {
   if (S.innst.apent || STIL === "ren" || t <= startTrinn(fag) + 1 || t <= (S.aapnet[fag] || 0)) return true;
-  for (let i = t - 1; i > startTrinn(fag); i--) if (omraade(fag, i).length && !mester(fag, i) && omr(fag, i).kjerne < .6) return false;
+  let vei = false; for (let i = t - 1; i > startTrinn(fag); i--) if (omraade(fag, i).length) { vei = true; if (!mester(fag, i) && omr(fag, i).kjerne < .6) return false; }
+  if (!vei) return false;   // faget begynner lenger oppe (fysikk, kjemi og biologi på VG2): ikke åpent for de yngre
   S.aapnet[fag] = Math.max(S.aapnet[fag] || 0, t); return true;
 }
 // En grad er åpen når den forrige er gjort, eller når prøven på den forrige er bestått
@@ -102,6 +104,9 @@ const gradApen = (f, g) => g === 1 || S.innst.apent || STIL === "ren" || klart(f
 const ferdigGrad = (fag, t, g) => { const o = omr(fag, t); return o.av > 0 && o.g[g] >= o.av; };
 // Graden man er på: den laveste som ikke er ferdig
 const herGrad = (fag, t) => { const o = omr(fag, t); for (let g = 1; g <= 5; g++) if (o.g[g] < o.av && !bestaatt(fag, t, g)) return g; for (let g = 1; g <= 5; g++) if (o.g[g] < o.av) return g; return 5; };
+// Fagene eleven har nå. Fysikk vises ikke for en seksåring, men er alltid å finne under trinnet sitt, og blir med når man har begynt på det
+const fagHer = f => !!omraade(f, klasse()).length && !(f === "natur" && klasse() > 11) || !klasse() && !!omraade(f, 1).length || S.startx[f] !== undefined || Object.keys(S.p).some(id => FERD[id] && FERD[id].fag === f);
+const mineFag = () => FAGLISTE.filter(f => FAGLISTE.indexOf(f) < 3 ? omraadeFinnes(f) : omraadeFinnes(f) && fagHer(f)), omraadeFinnes = f => FERDIGHETER.some(x => x.fag === f);
 // Trinnet man er på i faget nå: det første åpne der grad 1–3 ikke er ferdig
 function her(fag) { for (let t = startTrinn(fag); t < 14; t++) if (omraade(fag, t).length && apen(fag, t) && !mester(fag, t) && omr(fag, t).kjerne < 1) return t; for (let t = 13; t >= 0; t--) if (omraade(fag, t).length && apen(fag, t)) return t; return 0; }
 // Neste oppdrag i faget på trinnet: laveste grad først, i planens rekkefølge. Ett man er i gang med, går foran de andre på samme grad

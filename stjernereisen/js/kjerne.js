@@ -10,9 +10,18 @@ const FAG = {
   lesing:   { id: "lesing",   navn: "Lesing",   farge: "#ff7a59", lys: "#ffe1d8", ikon: "📖" },
   skriving: { id: "skriving", navn: "Skriving", farge: "#1fb5a8", lys: "#d3f3ef", ikon: "✏️" },
   matte:    { id: "matte",    navn: "Matte",    farge: "#6b5cff", lys: "#e4e0ff", ikon: "🔢" },
-  engelsk:  { id: "engelsk",  navn: "Engelsk",  farge: "#e0408a", lys: "#ffdcec", ikon: "💬" }
+  engelsk:  { id: "engelsk",  navn: "Engelsk",  farge: "#e0408a", lys: "#ffdcec", ikon: "💬" },
+  samfunn:  { id: "samfunn",  navn: "Samfunnsfag", farge: "#e0a100", lys: "#fbefcc", ikon: "🌍" },
+  natur:    { id: "natur",    navn: "Naturfag", farge: "#3fae49", lys: "#dcf3dd", ikon: "🌱" },
+  krle:     { id: "krle",     navn: "KRLE",     farge: "#a5673f", lys: "#f3e4d9", ikon: "🕊️" },
+  fysikk:   { id: "fysikk",   navn: "Fysikk",   farge: "#2f86d6", lys: "#d9eafb", ikon: "⚡" },
+  kjemi:    { id: "kjemi",    navn: "Kjemi",    farge: "#a24bc9", lys: "#f0dff8", ikon: "⚗️" },
+  biologi:  { id: "biologi",  navn: "Biologi",  farge: "#7c9a1e", lys: "#ebf2d2", ikon: "🧬" }
 };
-const FAGLISTE = ["lesing", "skriving", "matte", "engelsk"];   // nye fag legges til SIST: rekkefølgen brukes i lagret fremgang
+// Noen fag heter noe annet på videregående. I en setning skrives navnet med liten forbokstav, men ikke forkortelsen KRLE
+const fagNavn = (fag, t) => fag === "krle" && t > 10 ? "Religion og etikk" : fag === "samfunn" && t > 11 ? "Historie" : FAG[fag].navn;
+const fagLite = (fag, t) => { const n = fagNavn(fag, t); return n === "KRLE" ? n : n.toLowerCase(); };
+const FAGLISTE = ["lesing", "skriving", "matte", "engelsk", "samfunn", "natur", "krle", "fysikk", "kjemi", "biologi"];   // nye fag legges til SIST: rekkefølgen brukes i lagret fremgang
 
 // Ett trinn på skolen er én planet. Fargene brukes til å tegne planeten, [hav, land, sky/ring].
 const TRINN = [
@@ -117,9 +126,11 @@ const holdSammen = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, "$1\u00a0").replace(/
   .replace(/(\d) (?=(?:mm|cm|dm|m|km|mil|mg|g|hg|kg|tonn|ml|cl|dl|l|liter|kr|kroner|min|timer|%|°C?|km\/t|m\/s|W|kW|kWh|MB|GB|Mbit)(?:[²³]|(?![a-zæøåA-ZÆØÅ])))/g, "$1\u00a0");
 // Regnearkformler («=B2*$C$1») skal vises som de er: * og $ er ikke tegn for kursiv og formel der.
 const arkformel = s => s.replace(/=(?=\S*[A-Z]\$?\d)[A-ZÆØÅ0-9$(](?:[A-ZÆØÅ0-9$().:;,+\-/]|\\[*$]|\*(?=[A-ZÆØÅ0-9$(]))*/g, m => m.replace(/\\?([*$])/g, "\\$1"));
+// «f.Kr.» sist i en setning får ikke to punktum, og et sitat i hermetegn får ikke to sett
+const rettTegn = s => s.replace(/(\b[fe]\.\s?Kr|bl\.a|osv|m\.m)\.\.(?!\.)/g, "$1.").replace(/««([^«»]*)»»/g, "«$1»");
 function T(s) {
   if (s === undefined || s === null) return "";
-  const formler = [], t = arkformel(String(s)).replace(/\\\*/g, "\uE002").replace(/\\\$/g, "\uE003").replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
+  const formler = [], t = arkformel(rettTegn(String(s))).replace(/\\\*/g, "\uE002").replace(/\\\$/g, "\uE003").replace(/\$([^$]+)\$/g, (_, f) => { formler.push(delFormel(f).map((x, i) => MT(i ? "{}" + x : x))); return "\uE000" + (formler.length - 1) + "\uE001"; });
   return holdSammen(escT(t)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
     .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|turkis|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`)
     .replace(/\{en:([^{}]*)\}/g, (m, t, i, h) => `<span lang="en" class="en${i + m.length - h.length || i ? /[«>“"]$/.test(h.slice(0, i)) ? "" : " ord" : ""}">${t}</span>`).replace(/\n/g, "<br>")
@@ -343,7 +354,7 @@ function regn(t, v = {}) {
 }
 const variabler = t => "v" in t ? (t.v === "pi" || t.v === "e" ? [] : [t.v]) : "n" in t ? [] : [...new Set([...(t.a ? variabler(t.a) : []), ...(t.b ? variabler(t.b) : [])])];
 // Er to uttrykk like? Prøver med mange tall. (Kaster feil hvis det eleven skrev ikke kan leses.)
-function likeUttrykk(a, b) {
+function likeUttrykk(a, b, tol = 0) {   // tol: hvor mye tallene foran x kan avvike når eleven runder av
   const x = typeof a === "string" ? lesUttrykk(a) : a, y = typeof b === "string" ? lesUttrykk(b) : b, vs = [...new Set([...variabler(x), ...variabler(y)])];
   let ok = 0, r = tilfeldig(4711);
   for (let i = 0; i < 60 && ok < 14; i++) {
@@ -351,7 +362,7 @@ function likeUttrykk(a, b) {
     const p = regn(x, v), q = regn(y, v);
     if (!isFinite(p) && !isFinite(q)) continue;
     if (!isFinite(p) || !isFinite(q)) { if (i % 2) return false; continue; }   // ulik definisjonsmengde for negative tall godtas (ln x, √x)
-    if (Math.abs(p - q) > 1e-7 * Math.max(1, Math.abs(p), Math.abs(q))) return false;
+    if (Math.abs(p - q) > 1e-7 * Math.max(1, Math.abs(p), Math.abs(q)) + tol * Math.max(1, ...Object.values(v).map(Math.abs))) return false;
     ok++;
   }
   return ok >= (vs.length ? 4 : 1);
@@ -369,4 +380,14 @@ function uttrykkTex(t, inni) {
   return uttrykkTex(t.a) + t.o + (t.o === "-" && (t.b.o === "+" || t.b.o === "-") || t.b.o === "neg" ? P(t.b) : uttrykkTex(t.b));
 }
 
-if (typeof window === "undefined") Object.assign(globalThis, { FAG, FAGLISTE, TRINN, FERDIGHETER, FERD, ferdighet, omraade, kapitler, tilfeldig, tall, lesTall, sfd, mfm, forkort, TALLORD, tallord, escT, FARGER, T, tale, taleDeler, MT, texTre, taleFormel, lesUttrykk, regn, variabler, likeUttrykk, uttrykkTex });
+/* ---------- Kjemiske formler ----------
+   kjem("2 H2 + O2 -> 2 H2O") gir «2 H₂ + O₂ → 2 H₂O». Ladning: kjem("SO4^2-") = SO₄²⁻, kjem("Na^+") = Na⁺. Likevekt: <=>. Tilstand skrives rett inn: H2O(l). */
+const SENK = "₀₁₂₃₄₅₆₇₈₉", HEV = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹", "+": "⁺", "-": "⁻", "−": "⁻" };
+const kjem = s => String(s).replace(/<=>/g, "⇌").replace(/->/g, "→").replace(/\^\{?(\d*[+\-−])\}?/g, (m, x) => [...x].map(c => HEV[c]).join("")).replace(/([A-Za-z)\]])(\d+)/g, (m, a, n) => a + [...n].map(c => SENK[c]).join(""));
+// Atomene i en formel: atomer("Ca(OH)2") = { Ca: 1, O: 2, H: 2 }. Ladningen står i feltet «+»
+function atomer(formel) {
+  const s = String(formel).replace(/\((s|l|g|aq)\)$/, ""), l = /\^\{?(\d*)([+\-−])\}?$/.exec(s), t = l ? s.slice(0, l.index) : s; let i = 0;
+  const les = () => { const ut = {}; while (i < t.length && t[i] !== ")" && t[i] !== "]") { let del; if (t[i] === "(" || t[i] === "[") { i++; del = les(); i++; } else { const m = /^[A-Z][a-z]?/.exec(t.slice(i)); if (!m) throw new Error("ikke en formel: " + formel); i += m[0].length; del = { [m[0]]: 1 }; } const n = /^\d+/.exec(t.slice(i)), k = n ? +n[0] : 1; if (n) i += n[0].length; for (const a in del) ut[a] = (ut[a] || 0) + del[a] * k; } return ut; };
+  const ut = les(); if (l) ut["+"] = (+l[1] || 1) * (l[2] === "+" ? 1 : -1); return ut;
+}
+if (typeof window === "undefined") Object.assign(globalThis, { kjem, atomer, FAG, FAGLISTE, fagNavn, fagLite, TRINN, FERDIGHETER, FERD, ferdighet, omraade, kapitler, tilfeldig, tall, lesTall, sfd, mfm, forkort, TALLORD, tallord, escT, FARGER, T, tale, taleDeler, MT, texTre, taleFormel, lesUttrykk, regn, variabler, likeUttrykk, uttrykkTex });

@@ -33,7 +33,7 @@ const TEGNING = (() => {
 })();
 
 const STEDER = [
-  { id: "reise", navn: "Stjernereisen", hva: "Les, skriv, regn og lær engelsk i verdensrommet.", kort: "Lese, skrive, regne og engelsk", href: "/stjernereisen/" },
+  { id: "reise", navn: "Stjernereisen", hva: "Les, skriv, regn, lær engelsk og finn ut mer om verden.", kort: "Lese, skrive, regne, engelsk og verden", href: "/stjernereisen/" },
   { id: "skrive", navn: "Skriveboka", hva: "Skriv bokstaver og ord med fingeren.", kort: "Skrive bokstaver", href: "/skriveboka/" },
   { id: "tegne", navn: "Tegnebrettet", hva: "Tegn og mal akkurat det du vil.", kort: "Tegne og male", href: "/tegnebrettet/" },
   { id: "piano", navn: "Pianoboka", hva: "Lær å spille piano med fuglen og bjørnen.", kort: "Spille piano", href: "/pianoboka/" },
