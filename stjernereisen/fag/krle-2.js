@@ -29,7 +29,7 @@ const em = (e, s = 62) => F.svg(92, 84, `<text x="46" y="${rd(42 + s * .36)}" fo
 // Flere bilder på rad: "🧒 🍦"
 const bilder = (s, str = 56, anim = false) => { if (String(s)[0] === "¤") { const k = s.split(" ").map(x => x.slice(1)); return k.length < 2 ? BI(k[0], k[0][0] === "*" ? 300 : 210) : rad(k, { anim, maks: 130 }); } const l = String(s).split(" "); return F.svg(l.length * (str * 1.35) + 12, str * 1.4, l.map((e, i) => { const g = `<text x="${rd(6 + (i + .5) * str * 1.35)}" y="${rd(str * 1.05)}" font-size="${str}" text-anchor="middle">${e}</text>`; return anim ? A.inn(g, i * .5) : g; }).join(""), { maks: l.length * str * 1.5 + 12 }); };
 const erE = t => /\p{Extended_Pictographic}/u.test(t);
-const stor1 = s => s[0].toUpperCase() + s.slice(1);
+const stor1 = s => s[0].toUpperCase() + s.slice(1), liten1 = s => /^(Daniel|Krishna|Gud|Jesus|Josef|Noa|Mia|Emil|Sara|Ali)\b/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
 const og = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " og " + l[l.length - 1];
 const bredde = t => [...t].reduce((s, c) => s + (/[mwæMW]/.test(c) ? 1.5 : /[ijlt.,!' ]/.test(c) ? .6 : 1), 0);
 // Kort med bilde og ord på rad: [["👵", "mormor"], "→", ["👩", ["mamma", "rod"]]]
@@ -130,7 +130,7 @@ const SKL = liste(`
 34|🪷|Hinduer forteller om guden **Brahma**. Hvor satt han da verden ble til?|🪷 i en lotusblomst|🌵 i en kaktus / 🌲 i et grantre|En **lotus** er en vakker blomst som vokser i vann.
 34|🪵|I de gamle norrøne fortellingene ble de første menneskene laget av to trær. Hva het de?|Ask og Embla|Adam og Eva / Rama og Sita|Folk fortalte dette i Norge før landet ble kristent.
 34|🔭|Hva gjør forskere når de vil vite hvordan verden ble til?|Ser på stjernene og måler|Gjetter med lukkede øyne / Spør en konge|Forskere har funnet ut at verdensrommet er nesten 14 milliarder år gammelt.
-34|💭|Mange kristne tror på både skapelsen og det forskerne finner ut. Hvordan kan de det?|De ser på fortellingen som et bilde på Gud.|De har glemt fortellingen. / De har aldri møtt en forsker.|Noen kristne leser fortellingen ord for ord. Andre leser den som et bilde.
+34|💭|Mange kristne tror på både skapelsen og det forskerne finner ut. Hvordan kan de det?|De mener at Gud står bak alt sammen.|De har glemt fortellingen. / De har aldri møtt en forsker.|Noen kristne leser fortellingen ord for ord. Andre leser den som et bilde.
 34|🌅|Hvilken følelse passer til ordene «og Gud så at det var godt»?|@glad|@sint / @redd|Når vi har laget noe fint, blir vi glade.
 34|🎶|Kristne synger ofte om skaperverket. Hva takker de for?|🌍 naturen og livet|🧦 nye sokker / 📺 TV-en|**Skaperverket** er alt som finnes i naturen.
 45|🌍|Kristne, hinduer og gamle nordmenn har ulike fortellinger om starten. Hva er likt?|De svarer på hvor alt kommer fra.|De handler om de samme menneskene. / De er skrevet av samme person.|Alle mennesker har lurt på det samme.
@@ -311,7 +311,7 @@ ferdighet({
       const m = r.hel(2, 5), y = r.hel(3, 7); return { type: "tall", sp: `Josef sparer ${m} sekker korn hvert år i ${y} år. Hvor mange sekker blir det?`, svar: m * y, fig: bilder(Array(m).fill("🌾").join(" "), 44), hint: `Tell ${m} av gangen, ${y} ganger.`, losning: { t: `${Array(y).fill(m).join(" + ")} = **${m * y}** sekker.`, f: em("🌾", 58) } };
     }
     if (n >= 3 && t < [0, 0, .62, .6, .5][n - 1]) { const l = r.trekk([["🎁 kappen", "gaven fra far"], ["🪣 brønnen", "her var Josef alene"], ["🐄 kyrne", "drømmen til kongen"], ["🌾 kornet", "mat i de dårlige årene"], ["🐪 kamelene", "reisen til Egypt"], ["🫂 klemmen", "Josef tilgir"]], n === 3 ? 3 : 4); return PA("Hva hører sammen i fortellingen? Finn par.", l, { t: l.map(x => `${stor1(ren(x[0]))}: ${x[1]}.`).join(" "), f: bilder(l.map(x => x[0].split(" ")[0]).join(" "), 48) }, "Hva skjedde med hver ting?"); }
-    if (n >= 4 && t < [.72, .66][n - 4]) { const l = r.trekk([["Da han fikk kappen", "glad"], ["Da han satt i brønnen", "redd"], ["Da farao ga ham en viktig jobb", "stolt"], ["Da han tenkte på far hjemme", "lei"], ["Da noen løy om ham", "sint"]], n - 1).filter((x, i, a) => !a.slice(0, i).some(y => !ulikt(x[1], y[1]))); return PA("Hva følte Josef kanskje? Finn par.", l.map(x => [x[0], "@" + x[1]]), { t: l.map(x => `${x[0]}: ${FJES[x[1]]}.`).join(" "), f: kort(l.map(x => [fjes(x[1]), FJES[x[1]]]), { s: 18 }) }, "Lat som det var deg."); }
+    if (n >= 4 && t < [.72, .66][n - 4]) { const l = r.trekk([["Han smilte da han fikk kappen", "glad"], ["Han skalv i den mørke brønnen", "redd"], ["Han klarte den viktige jobben hos farao", "stolt"], ["Han gråt fordi han savnet far", "lei"], ["Noen løy om ham. Han trampet i gulvet", "sint"]], n - 1).filter((x, i, a) => !a.slice(0, i).some(y => !ulikt(x[1], y[1]))); return PA("Tenk deg Josef. Hvilken følelse passer? Finn par.", l.map(x => [x[0], "@" + x[1]]), { t: l.map(x => `${x[0]}: ${FJES[x[1]]}.`).join(" "), f: kort(l.map(x => [fjes(x[1]), FJES[x[1]]]), { s: 18 }) }, "Lat som det var deg."); }
     return SP(JOL, n, r, hint);
   }
 });
@@ -414,7 +414,7 @@ const MOL = liste(`
 34|🍖|Mange muslimer spiser ikke kjøtt fra ett bestemt dyr. Hvilket?|gris|høne / ku|Mat som er tillatt, kalles **halal**.
 34|📖|Hvordan behandler muslimer Koranen?|forsiktig og med respekt|som en vanlig leke / som et underlag for kopper|Mange vasker hendene før de tar i den. Den legges gjerne høyt.
 34|🕌|Finnes det moskeer i Norge?|Ja, mange.|Nei, ingen. / Ja, men bare én.|Mange muslimer bor i Norge. Noen moskeer har kuppel og minaret, og andre er i helt vanlige hus.
-34|🤝|Mange muslimer gir noe til dem som har lite. Hvorfor?|Det er en viktig del av troen.|Da slipper de å gå på jobb. / De har kjøpt for mye mat.|Å dele heter **zakat** i islam.
+34|🤝|Mange muslimer gir noe til dem som har lite. Hvorfor?|Det er en viktig del av troen.|Da slipper de å gå på jobb. / De har kjøpt for mye mat.|Den faste gaven til dem som har lite, heter **zakat**.
 34|👋|Mange muslimer hilser med «salam». Hva betyr det?|fred|frokost / fort deg|**Salam aleikum** betyr «fred være med dere».
 34|🗣️|Koranen ble først skrevet på et språk. Hvilket?|arabisk|norsk / engelsk|Mange barn lærer å lese den på **arabisk**.
 45|🕌|Et gammelt verksted er blitt moské. Det har ikke kuppel. Er det en ordentlig moské?|Ja, for folk ber der.|Nei, den må ha kuppel. / Nei, den må være ny.|Det er bruken som gjør et rom til en moské.
@@ -715,7 +715,7 @@ const REL = liste(`
 34|💰|Leo og Sara vasker bilen. Leo jobber hele tiden. Sara ser på telefonen. De får én is hver. Hvorfor synes Leo det er urettferdig?|Han gjorde mest av jobben.|Han liker ikke is. / Han ville ha vasket to biler.|Det kan føles urettferdig når noen lar andre gjøre arbeidet.
 34|🥇|Zara vant fordi dommeren telte feil. Hun merker det. Hva er ærlig?|Si fra om feilen|Holde det hemmelig / Ta med premien fort hjem|Det er modig å være ærlig når vi taper på det.
 34|🤫|Omar lover å ikke fortelle at noen blir slått. Bør han holde det løftet?|Nei, han må si det til en voksen.|Ja, et løfte er alltid et løfte. / Ja, for det angår ikke andre.|Når noen har det vondt, er det alltid riktig å si fra.
-45|💛|Mange religioner og livssyn har en regel som ligner: Vær mot andre som du vil at de skal være mot deg. Hva heter den?|den gylne regel|den strenge regel / den lange regel|**Den gylne regel** finnes hos kristne, jøder, muslimer, hinduer, buddhister og humanister.
+45|💛|Mange religioner og livssyn har en regel som ligner: Vær mot andre som du vil at de skal være mot deg. Hva heter den?|den gylne regelen|den strenge regelen / den lange regelen|**Den gylne regelen** finnes hos kristne, jøder, muslimer, hinduer, buddhister og humanister.
 45|🍎|Ali har plukket epler hele dagen og har ti. Nils kom nettopp og har ingen. Hva kan begge være enige i?|At det er fint om Ali deler|At eplene er Nils sine / At ingen kan spise epler|Ali har jobbet for eplene. Å dele er likevel godt gjort.
 45|🧩|Læreren hjelper Tiril mer enn de andre. Hvorfor kan det være rettferdig?|Tiril trenger mer hjelp.|Tiril er lærerens nabo. / Tiril har den fineste sekken.|Målet er at alle får lære. Da trenger noen mer hjelp.
 45|⚖️|«Alle får én sko hver.» Det er helt likt. Hvorfor er det ikke lurt?|Alle trenger to sko.|Sko er for dyre. / Sko kan ikke deles ut.|Likt er ikke alltid bra. Vi må tenke på hva folk trenger.
@@ -733,7 +733,7 @@ ferdighet({
     { t: "Noen ganger må vi **bytte på**. Da får alle sin tur.", f: snakk([["👧🏿", "Nå har jeg husket. Din tur!"], ["👦🏼", "Takk!"]]) },
     { t: "Noen ganger trenger noen **mer hjelp**. Den som er lav, får låne en krakk. Da kan alle nå opp.", f: kort([["🧍", "når opp"], "+", ["🪜", ["hjelp", "bla"]], "→", ["🙌", ["alle når opp", "gronn"]]]) },
     { t: "Å være **ærlig** er å si det som det er. Det kan være vanskelig, men det kjennes godt etterpå.", f: snakk([["👦🏽", "Det var jeg som knuste koppen."], ["👩🏻", "Takk for at du sa det."]]) },
-    { t: "Mange religioner og livssyn har samme regel: **Vær mot andre som du vil at de skal være mot deg.** Den heter den gylne regel.", f: BI("*gyldenregel", 330) },
+    { t: "Mange religioner og livssyn har samme regel: **Vær mot andre som du vil at de skal være mot deg.** Den heter den gylne regelen.", f: BI("*gyldenregel", 330) },
     { t: "Er noe urettferdig? Da kan du **si fra**. Er det vanskelig alene, henter du en voksen.", f: kort([["🙅", "«Stopp!»"], "→", ["🧑‍🏫", ["hent en voksen", "gronn"]]]) }
   ],
   oppgave(n, r) {
@@ -755,7 +755,7 @@ const UN2 = liste(`
 12|🤔|«Jeg **tror** det blir regn.» Vet hun det helt sikkert?|Nei, hun gjetter.|Ja, hun har bestemt det. / Ja, regnet har ringt henne.|Når vi sier «tror», er vi ikke helt sikre.
 12|🍦|Leo sier: «Jordbæris er best!» Hva er det?|noe Leo synes|noe alle vet / en regel i loven|Hva som er **best**, er noe folk synes ulikt om.
 12|🧊|«Is er frosset vann.» Hva er det?|noe vi vet|noe bare Leo synes / en drøm|Vi kan sjekke det selv: Legg vann i fryseren.
-12|💬|Hva spør vi om når vi vil høre grunnen til noen?|Hvorfor?|Hvor mange? / Når?|Med **hvorfor** får vi høre hva noen tenker.
+12|💬|Noor vil høre **grunnen** din. Hvilket ord spør hun med?|«Hvorfor?»|«Hvor mange?» / «Når?»|Med **hvorfor** får vi høre hva noen tenker.
 12|🦸|Tenk deg at du ble usynlig. Hva er fortsatt galt å gjøre?|Å ta ting fra andre|Å synge en sang alene / Å gå en tur ute|Det gale er like galt, også når ingen ser det.
 12|🤖|En robot sier «Jeg er lei meg». Hva kan vi lure på?|Om den føler noe|Om den er et tre / Om den er på ferie|Folk mener ulike ting om det. Derfor er det fint å undre seg.
 12|⭐|«Kan noen eie en stjerne?» Hva slags spørsmål er det?|et å tenke lenge på|et enkelt regnestykke / en beskjed fra rektor|Slike spørsmål har mennesker tenkt på lenge.

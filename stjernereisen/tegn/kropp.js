@@ -1361,7 +1361,7 @@ bilde("smitte", {
   deler: {
     draaper: ["dråper", [96, 78], [96, 168, "middle"], "Når noen hoster eller nyser, flyr små dråper med virus gjennom lufta."],
     beroring: ["berøring", [286, 92], [304, 168, "middle"], "Virus på hendene havner på dørhåndtak, og derfra på neste hånd."],
-    vask: ["vask hendene", [92, 272], [96, 360, "middle"], "Såpe løser opp fettlaget rundt mange virus og skyller bort bakterier. Vask i 30 sekunder."],
+    vask: ["vask hendene", [92, 272], [96, 360, "middle"], "Såpe løser opp fettlaget rundt mange virus og skyller bort bakterier. Vask i 40–60 sekunder."],
     albue: ["host i albuen", [310, 276], [304, 360, "middle"], "Da kommer ikke dråpene på hendene eller andre folk."]
   },
   tegn: (h, o) => {

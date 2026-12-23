@@ -1,3 +1,11 @@
+Skriftene i denne mappen er lagt ut under SIL Open Font License 1.1 (teksten står under). De er hentet uendret fra @fontsource på npm.
+
+Andika: Copyright (c) 2004-2022 SIL International
+Baloo 2: Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+Schibsted Grotesk: Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk)
+Source Serif 4: Copyright 2014-2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+STIX Two Math (utvalg av tegn): se under
+
 stix-math.woff2 er et utvalg av tegnene i STIX Two Math (hentet fra @fontsource/stix-two-math 5.3.1).
 
 Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)

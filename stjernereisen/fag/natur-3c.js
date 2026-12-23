@@ -51,8 +51,17 @@ const SK = [
   ["bekken", "bekkenet", "den brede knokkelen der beina er festet", "Bekkenet bærer overkroppen, og lårbeina er festet i det.", "Er festet til begge lårbeina"],
   ["overarm", "overarmsbeinet", "knokkelen mellom skulderen og albuen", "Overarmsbeinet går fra skulderen til albuen.", "Går fra skulderen til albuen"],
   ["krageben", "kragebeinet", "den tynne knokkelen mellom halsen og skulderen", "Du kan kjenne kragebeinet rett under huden øverst på brystet.", "Holder skulderen på plass foran"],
-  ["fotben", "fotknoklene", "de mange små knoklene du står på", "Det er 26 knokler i hver fot. Derfor er foten myk og sterk.", "Bærer hele deg når du står"]
+  ["fotben", "fotknoklene", "de mange små knoklene du står på", "Det er 26 knokler i hver fot. Derfor er foten både bøyelig og sterk.", "Bærer hele deg når du står"]
 ];
+// Tekstene når man trykker på knoklene (tegningens egne er for eldre elever)
+const KNOKLER = {
+  kranium: ["hodeskallen", "En hard hjelm rundt hjernen."], kjeve: ["underkjeven", "Den beveger seg når du tygger og snakker."], krageben: ["kragebeinet", "Kjenn øverst på brystet. Det går ut mot skulderen."],
+  skulderblad: ["skulderbladet", "Et flatt bein øverst på ryggen."], ribbein: ["ribbeina", "Et bur rundt hjertet og lungene."], brystben: ["brystbeinet", "Midt foran på brystet. Mange av ribbeina er festet her."],
+  overarm: ["overarmsbeinet", "Går fra skulderen til albuen."], ryggrad: ["ryggraden", "Mange små knokler oppå hverandre. Den holder deg oppreist, og du kan bøye deg."],
+  spolebein: ["spolebeinet", "Én av to knokler i underarmen. Den ligger på tommelsiden."], albuebein: ["albuebeinet", "Én av to knokler i underarmen. Den ligger på lillefingersiden."],
+  bekken: ["bekkenet", "Den brede knokkelen i hoftene. Her er beina dine festet."], laarbein: ["lårbeinet", "Den lengste knokkelen i kroppen."], kneskjel: ["kneskåla", "Et lite skjold foran på kneet."],
+  skinneben: ["skinnebeinet", "Den tykkeste knokkelen i leggen. Kjenn foran på leggen din!"], leggben: ["leggbeinet", "Den tynne knokkelen i leggen."], fotben: ["fotknoklene", "Det er 26 små knokler i hver fot."]
+};
 const skMed = (n) => n < 2 ? SK.filter(x => ["kranium", "ribbein", "ryggrad", "laarbein", "kneskjel", "fotben"].includes(x[0])) : n < 3 ? SK.filter(x => x[0] !== "krageben" && x[0] !== "overarm") : SK;
 const LEDDT = [
   ["kule", "kuleleddet", "leddet i hofta og skulderen", "Et kuleledd kan bevege seg i nesten alle retninger.", "Å svinge armen rundt i en sirkel"],
@@ -60,6 +69,10 @@ const LEDDT = [
   ["drei", "dreieleddet", "leddet øverst i nakken, som lar deg vri hodet", "Et dreieledd lar deg vri hodet fra side til side.", "Å riste på hodet for å si nei"],
   ["sadel", "sadelleddet", "leddet nederst i tommelen", "Sadelleddet gjør at tommelen kan gripe.", "Å gripe rundt en blyant med tommelen"]
 ];
+const LEDDTEKST = {
+  kule: ["kuleledd", "Dette har du i skulderen og hofta. Du kan svinge armen rundt i en sirkel."], hengsel: ["hengselledd", "Dette har du i albuen. Den går fram og tilbake som ei dør."],
+  drei: ["dreieledd", "Dette har du øverst i nakken. Du kan riste på hodet og si nei."], sadel: ["sadelledd", "Dette har du nederst i tommelen. Du kan gripe rundt en blyant."]
+};
 const SKEQ = lesQ(`1 # Hva er skjelettet? # Alle knoklene i kroppen # All huden på kroppen|Alt blodet i kroppen|Alle tennene i munnen # Skjelettet holder kroppen oppe og beskytter det som er inni. # Hva er hardt inni armen din? # 💀
 1 # Hva hadde skjedd hvis du ikke hadde noe skjelett? # Kroppen hadde falt sammen # Kroppen hadde blitt til is|Du hadde kunnet fly|Du hadde blitt usynlig # Knoklene holder deg oppe, omtrent som stengene i et telt. # Hva holder et telt oppe? # ⛺
 1 # Hva kaller vi stedet der to knokler møtes? # Et ledd # En muskel|En sene|En åre # Kne, albue og skulder er ledd. Der kan du bøye deg. # Du har ett i albuen.
@@ -74,14 +87,14 @@ const SKEQ = lesQ(`1 # Hva er skjelettet? # Alle knoklene i kroppen # All huden 
 3 # Hvorfor har en baby flere knokler enn en voksen? # Noen av knoklene vokser sammen seinere # Babyen mister noen når den lærer å gå|Voksne har byttet dem ut med tenner|Babyen har to skjeletter # I hodeskallen til en baby er det mellomrom, så hodet kan vokse. # Hva skjer med to små biter som gror? # 👶
 3 # Hva er brusk? # Noe glatt og litt mykt på endene av knoklene # Den harde kjernen midt inne i knokkelen|En slags muskel i magen|Det du får på huden når det er kaldt # Brusk gjør at knoklene glir lett i leddet. Øret ditt er også av brusk. # Kjenn på øret ditt. # @ledd
 3 # Hva er godt for skjelettet? # Å hoppe, løpe og klatre # Å ligge stille hele dagen|Å drikke mye brus|Å aldri gå ut # Knoklene blir sterkere når de blir brukt. De trenger også god mat og dagslys. # Hva gjør knoklene sterke? # 🏃
-3 # Barnet har vært uheldig, og armen er brukket. Hvorfor får det gips? # Så knokkelen er i ro mens den gror # Så armen holder seg varm om vinteren|Så gipsen kan bli til en ny knokkel|Så musklene i armen vokser fortere # Knokkelen lager nytt bein der den er brukket. Det tar ofte noen uker. # Hva må en brukket knokkel ha?
-4 # Hvorfor er mange knokler hule eller fulle av små hull inni? # Da er de lette og likevel sterke # Da kan det bo luft i dem om natta|Da kan vi fylle dem med mat|Da knekker de lettere når vi faller # Et rør er sterkt selv om det er hult. Inni noen av knoklene lages også blodet. # Hvordan hadde det vært å bære tunge steinben? # @knok
+3 # Isak falt av sykkelen og brakk armen. Hvorfor får han gips? # Så knokkelen er i ro mens den gror # Så armen holder seg varm om vinteren|Så gipsen kan bli til en ny knokkel|Så musklene i armen vokser fortere # Knokkelen lager nytt bein der den er brukket. Det tar ofte noen uker. # Hva må en brukket knokkel ha?
+4 # Hvorfor er mange knokler hule eller fulle av små hull inni? # Da er de lette og likevel sterke # Da kan det bo luft i dem om natta|Da kan vi fylle dem med mat|Da knekker de lettere når vi faller # Et rør er sterkt selv om det er hult. Inni noen av knoklene lager kroppen nytt blod. # Hvordan hadde det vært å bære tunge steinben? # @knok
 4 # Ei høne og et menneske har begge skjelett. Hva har en meitemark? # Ingen knokler # Ett lårbein|En liten hodeskalle|Bare ribbein # Dyr uten ryggrad kaller vi virvelløse dyr. # Hvordan kjennes en meitemark? # @mark
 4 # Krabben har skallet utenpå. Hva er forskjellen fra ditt skjelett? # Skjelettet mitt er inni kroppen # Skjelettet mitt er mykere enn skallet|Skjelettet mitt er bare i ryggen|Skjelettet mitt må byttes hvert år # Krabben og insektene har et ytre skjelett. # Hvor er dine knokler? # @krabbe
 4 # Hvorfor kan skulderen bevege seg på flere måter enn kneet? # Skulderen har et kuleledd # Skulderen har ingen knokler|Skulderen har større muskler|Skulderen er nærmere hodet # Kula kan rulle rundt i skåla. Kneet går nesten bare fram og tilbake. # Prøv å svinge armen rundt. # @ledt
 4 # En sjiraff har like mange virvler i halsen som deg. Hvordan kan halsen være så lang? # Hver virvel er svært lang # Den har dobbelt så mange knokler|Halsen har ingen knokler|Den strekker seg for å bli lang # Både du og sjiraffen har sju halsvirvler. # Like mange, men ikke like store. # @sjir
 5 # Forskere finner et lårbein i jorda. Hva kan de finne ut av det? # Omtrent hvor høyt mennesket var # Hvilken favorittfarge mennesket hadde|Hva mennesket het|Hvilken dag mennesket hadde bursdag # Lårbeinet er omtrent en fjerdedel av høyden. Et langt lårbein tyder på et høyt menneske. # Hva henger sammen med lengden på beina?
-5 # Barnet målte tre venner. De med lengst lårbein var også høyest. Hva kan barnet si? # Det ser ut som en sammenheng, men flere bør måles # Nå er det bevist at det gjelder alle i hele verden|Lårbeinet har ingenting med høyden å gjøre|Høye mennesker har flere lårbein enn lave # Tre er få. Jo flere vi måler, jo sikrere kan vi være. # Er tre personer mange?
+5 # Amina målte lårbeinet på tre venner. De med lengst lårbein var også høyest. Hva kan hun si? # Det ser ut som en sammenheng, men flere bør måles # Nå er det bevist at det gjelder alle i hele verden|Lårbeinet har ingenting med høyden å gjøre|Høye mennesker har flere lårbein enn lave # Tre er få. Jo flere vi måler, jo sikrere kan vi være. # Er tre personer mange?
 5 # Hvorfor er ribbeina laget som et bur og ikke som en hel plate? # Da kan brystet utvide seg når vi puster # Da kan hjertet flytte seg ut når vi løper|Da kan mat komme inn mellom ribbeina|Da blir brystet så hardt som mulig # Buret beskytter og er samtidig bevegelig. Kjenn på sidene mens du puster inn! # Hva skjer med brystet når du puster inn? # @ribb
 5 # En robotarm har ett ledd som bare går fram og tilbake. Hvilken del av kroppen ligner den på? # Albuen # Skulderen|Hofta|Tommelen # Albuen er et hengselledd. # Hvilket ledd virker som ei dør? # 🤖`);
 FIG["💀"] = () => F.bilde("skjelett", { maks: 210, alt: "Et skjelett" }); FIG["@skj"] = FIG["💀"]; FIG["@rygg"] = () => F.bilde("skjelett", { maks: 230, lys: ["ryggrad"], alt: "Et skjelett der ryggraden lyser" }); FIG["@ribb"] = () => F.bilde("skjelett", { maks: 230, lys: ["ribbein"], alt: "Et skjelett der ribbeina lyser" });
@@ -125,9 +138,9 @@ ferdighet({
   forklar: () => [
     { t: "Klem forsiktig på underarmen din. Kjenner du noe hardt? Det er en **knokkel**. Alle knoklene til sammen heter **skjelettet**.", f: F.bilde("skjelett", { maks: 250, lys: ["spolebein", "albuebein"], alt: "Et skjelett der knoklene i underarmen lyser" }) },
     { t: "Skjelettet er som stengene i et telt. Uten stengene faller teltet sammen. Uten skjelettet hadde **du** falt sammen!", f: kort([["🏕️", "telt"], ["🧍", "deg"]]) },
-    { t: "En voksen har litt over **200** knokler. **Trykk på dem**, og finn det samme stedet på din egen kropp.", f: F.bilde("skjelett", { utforsk: true }) },
+    { t: "En voksen har litt over **200** knokler. **Trykk på dem**, og finn det samme stedet på din egen kropp.", f: F.bilde("skjelett", { utforsk: KNOKLER }) },
     { t: "Knokler **beskytter** også. Hodeskallen er en hjelm for hjernen. Ribbeina er et bur rundt hjertet og lungene.", f: F.bilde("skjelett", { maks: 250, lys: ["kranium", "ribbein"], alt: "Et skjelett der hodeskallen og ribbeina lyser" }) },
-    { t: "Der to knokler møtes, er det et **ledd**. Albuen går fram og tilbake som ei dør. Skulderen kan svinge rundt. **Trykk på leddene.**", f: F.bilde("leddtyper", { utforsk: true }) },
+    { t: "Der to knokler møtes, er det et **ledd**. Albuen går fram og tilbake som ei dør. Skulderen kan svinge rundt. **Trykk på leddene.**", f: F.bilde("leddtyper", { utforsk: LEDDTEKST }) },
     { t: "Er knoklene døde som stein? **Nei!** De er levende. De har blodårer, de vokser, og de kan **gro** når de brekker.", f: F.bilde("knokkel", { maks: 330, lys: ["aare"], alt: "En knokkel skåret gjennom, der blodåra lyser" }) },
     { t: "Knoklene blir sterke når du hopper, løper og klatrer. De trenger god mat og dagslys også.", f: kort([["🏃", "løpe"], ["🥛", "god mat"], ["☀️", "dagslys"]]) },
     { t: "**Husk:** Skjelettet **holder deg oppe**, **beskytter** det som er inni, og hjelper deg å **bevege** deg.", f: kort([["🏕️", "holde oppe"], ["⛑️", "beskytte"], ["🤸", "bevege"]]) }
@@ -152,6 +165,18 @@ const MB = [
   ["legg", "leggmuskelen", "muskelen bak på leggen, som løfter hælen", "Leggmuskelen løfter hælen, så du kan gå på tå og hoppe.", "Løfter hælen når du går på tå"],
   ["akilles", "akillessenen", "den tykke senen rett over hælen", "Akillessenen fester leggmuskelen til hælen.", "Fester leggmuskelen til hælen"]
 ];
+// Tekstene når man trykker på musklene (tegningens egne er for eldre elever)
+const FORAN = {
+  ansikt: ["ansiktsmusklene", "Mange små muskler. De hjelper deg å smile, blunke og tygge."], delta: ["skuldermuskelen", "Løfter armen ut til siden."], bryst: ["brystmuskelen", "Hjelper deg å gi en klem."], biceps: ["biceps", "Bøyer armen."],
+  skraa: ["musklene på siden av magen", "Hjelper deg å vri kroppen."], mage: ["magemuskelen", "Hjelper deg opp når du ligger på ryggen."], underarm: ["musklene i underarmen", "Beveger hånda og fingrene. Knip hånda og kjenn!"],
+  innside: ["musklene på innsiden av låret", "Klemmer beina sammen."], skredder: ["skreddermuskelen", "Kroppens lengste muskel. Den går på skrå over hele låret."], laar: ["lårmuskelen", "Strekker kneet når du sparker en ball."],
+  knesene: ["en sene", "Sener er som sterke tau. De fester muskler til knokler."], skinn: ["muskelen foran på leggen", "Løfter foten opp når du går."]
+};
+const BAK = {
+  kappe: ["kappemuskelen", "Trekker skuldrene opp. Prøv selv!"], delta: ["skuldermuskelen", "Løfter armen ut til siden."], skulderblad: ["musklene på skulderbladet", "Hjelper deg å svinge armen."], triceps: ["triceps", "Strekker armen."],
+  rygg: ["ryggmuskelen", "Trekker armene bakover når du ror."], underarm: ["musklene i underarmen", "Bøyer hånda bakover og strekker fingrene."], sete: ["setemuskelen", "Kroppens største muskel. Den hjelper deg opp trapper."],
+  hamstring: ["musklene bak på låret", "Bøyer kneet."], legg: ["leggmuskelen", "Løfter hælen når du går på tå."], akilles: ["akillessenen", "En tykk sene. Den fester leggmuskelen til hælen."]
+};
 const MUQ = lesQ(`1 # Hva gjør musklene? # De får kroppen til å bevege seg # De holder skitt og mikrober ute|De lager lyder om til beskjeder|De bestemmer hvilken øyefarge du får # Hver gang du beveger deg, arbeider muskler. # Hva skjer når du løfter armen? # 💪
 1 # Hva skjer med muskelen når du bruker den mye og ofte? # Den blir sterkere # Den blir borte|Den blir til en knokkel|Den blir blå # Derfor er det bra å leke, klatre og løpe. # Hva skjer når du øver på å klatre? # 🧗
 1 # Hvilke muskler bruker du når du smiler? # Musklene i ansiktet # Musklene i leggen|Musklene i ryggen|Musklene i foten # Du har mange små muskler i ansiktet. # Hvor er smilet ditt? # 😀
@@ -222,8 +247,8 @@ ferdighet({
   id: "nf3-muskler", fag: "natur", trinn: 3, kap: "Kroppen din", navn: "Musklene", ikon: "💪", om: "Hva skjer i kroppen når du beveger deg?",
   forklar: () => [
     { t: "Hold hånda på overarmen din, og bøy armen. Kjenner du at noe blir hardt? Det er en **muskel** som arbeider!", f: em("💪", 66) },
-    { t: "Du har over **600 muskler**. Du bruker dem når du hopper, tygger, puster og smiler. **Trykk på musklene.**", f: F.bilde("muskler", { utforsk: true }) },
-    { t: "Slik ser musklene ut **bakfra**. Den største er den du sitter på. Kjenn også den tykke **senen** over hælen. Sener fester muskler til knokler.", f: F.bilde("musklerbak", { utforsk: true }) },
+    { t: "Du har over **600 muskler**. Du bruker dem når du hopper, tygger, puster og smiler. **Trykk på musklene.**", f: F.bilde("muskler", { utforsk: FORAN }) },
+    { t: "Slik ser musklene ut **bakfra**. Den største er den du sitter på. Kjenn også den tykke **senen** over hælen. Sener fester muskler til knokler.", f: F.bilde("musklerbak", { utforsk: BAK }) },
     { t: "En muskel kan bare **trekke**, ikke dytte. Derfor arbeider de ofte to og to. **Biceps** bøyer armen, og **triceps** strekker den. **Prøv selv!**", f: F.sim("arm") },
     { t: "Noen muskler styrer du selv, som armen. Andre går av seg selv, som **hjertet**. Tenk om du måtte huske å slå med hjertet hele natta!", f: kort([["👋", "styrer selv"], ["❤️", "av seg selv"]]) },
     { t: "Når du løper, trenger musklene mer **oksygen**. Da slår hjertet fortere. **Dra i glideren** og se på pulsen.", f: F.sim("puls", { i: 0, a: 8 }, { vis: ["i"] }) },
@@ -239,9 +264,20 @@ const HU = [
   ["underhud", "underhuden", "laget med fett nederst", "Fettet i underhuden holder på varmen og demper støt.", "Holder på varmen"],
   ["haar", "et hår", "håret som stikker opp av huden", "Hår vokser opp fra lærhuden og kan kjenne at noe kommer nær.", "Kjenner at noe kommer nær huden"],
   ["svette", "svettekjertelen", "den lange, krøllete kjertelen som lager svette", "Svettekjertelen lager svette, som kjøler deg ned.", "Kjøler deg ned når du er varm"],
-  ["blodaare", "blodårer", "de røde og blå rørene med blod", "Blodårene gir huden mat og oksygen.", "Gir huden mat og oksygen"],
+  ["blodaare", "blodårer", "de røde og blå rørene med blod", "Blodårene gir huden mat og oksygen. Blodet er alltid rødt, også der vi tegner blått.", "Gir huden mat og oksygen"],
   ["laerhud", "lærhuden", "det tykke laget i midten", "I lærhuden er det årer, nerver og kjertler.", "Er laget der nervene og kjertlene ligger"]
 ];
+// Tekstene når man trykker på delene (tegningens egne er for eldre elever)
+const HUDEN = {
+  haar: ["et hår", "Det kjenner at noe kommer nær huden."], pore: ["en pore", "Et bitte lite hull der svetten kommer ut."], overhud: ["overhuden", "Det tynne laget ytterst. Det stenger skitt og vann ute."], laerhud: ["lærhuden", "Det tykke laget i midten. Her er det blod, og her kjenner du at noe tar på deg."],
+  underhud: ["underhuden", "Laget med fett. Det holder på varmen og er mykt når du faller."], talg: ["en talgkjertel", "Lager litt fett, så håret og huden holder seg myke."], muskel: ["en bitte liten muskel", "Den drar i håret når du fryser. Da får du gåsehud."],
+  svette: ["en svettekjertel", "Lager svette når du er varm. Svetten kjøler deg ned."], blodaare: ["blodårer", "Her renner blodet. Det gir huden mat og oksygen. Blodet er alltid rødt, også der vi tegner blått."],
+  folelegeme: ["en føler", "Den kjenner når noe tar lett på deg."], trykk: ["en annen føler", "Den kjenner når noe trykker hardt."]
+};
+const VAKTER = {
+  taarer: ["tårer", "Skyller støv ut av øynene."], slim: ["slim", "I nesa og halsen. Slimet er klissete og fanger støv og mikrober."], spytt: ["spytt", "Skyller munnen og tar knekken på noen av mikrobene."], hud: ["huden", "En mur rundt hele deg. Mikrobene kommer ikke gjennom når huden er hel."],
+  syre: ["magesyre", "Den er så sur at de fleste mikrobene i maten dør."], gode: ["gode bakterier", "De bor i tarmen din og hjelper deg. Ikke alle bakterier er farlige!"], mikrober: ["mikrober", "De er så små at vi ikke ser dem. Her er de tegnet mye større."]
+};
 const huMed = n => n < 3 ? HU.filter(x => x[0] !== "laerhud") : HU;
 const FO = [["taarer", "det som skyller støv ut av øynene", "Tårer skyller øynene rene."], ["slim", "slimet som fanger støv i nesa og luftrøret", "Slimet fanger støv og mikrober. Så nyser eller hoster vi det ut, eller svelger det."], ["hud", "muren som stenger mikrober ute", "Huden er en tett mur. Er det hull i den, må såret holdes rent."], ["syre", "magesyra som dreper mikrober i maten", "Magesyra er så sterk at de fleste mikrober dør."], ["spytt", "det som skyller munnen", "Spytt skyller munnen og tar livet av en del bakterier."]];
 const SAAR = ["Såret blør", "Blodet størkner", "Det blir en skorpe", "Skorpa faller av, og det er ny hud"];
@@ -310,8 +346,8 @@ ferdighet({
   id: "nf3-huden", fag: "natur", trinn: 3, kap: "Kroppen din", navn: "Huden", ikon: "🖐️", om: "En mur rundt hele deg, som kjenner og kjøler.",
   forklar: () => [
     { t: "Stryk fingeren over armen din. Hva kjenner du? **Huden** er rundt hele deg. Den er kroppens **største organ**!", f: em("🖐️", 66) },
-    { t: "Huden er tynn, men den har flere **lag**. Her er en liten bit gjort mye større. **Trykk på delene.**", f: F.bilde("hud", { utforsk: true }) },
-    { t: "Huden er en **mur**. Den stenger ute skitt og **mikrober**. Mikrober er så små at vi ikke kan se dem. Noen kan gjøre oss syke.", f: F.bilde("forsvar", { utforsk: true }) },
+    { t: "Huden er tynn, men den har flere **lag**. Her er en liten bit gjort mye større. **Trykk på delene.**", f: F.bilde("hud", { utforsk: HUDEN }) },
+    { t: "Huden er en **mur**. Den stenger ute skitt og **mikrober**. Mikrober er så små at vi ikke kan se dem. Noen kan gjøre oss syke.", f: F.bilde("forsvar", { utforsk: VAKTER }) },
     { t: "Huden **kjenner etter**: varmt, kaldt, mykt, hardt og vondt. Når det gjør vondt, trekker du deg unna. Slik passer huden på deg.", f: kort([["🔥", "varmt"], ["❄️", "kaldt"], ["🌵", "stikker"]]) },
     { t: "Er du varm, **svetter** du. Svetten tar med seg varme når den fordamper. Fryser du, får du **gåsehud**, og fettet under huden holder på varmen.", f: F.bilde("hud", { maks: 320, lys: ["svette", "underhud"], alt: "Huden skåret gjennom. Svettekjertelen og fettlaget lyser" }) },
     { t: "Et sår er et **hull i muren**. Skyll det med rent vann. Blodet størkner, og så kommer en skorpe. Ikke plukk på den! Under den vokser det ny hud.", f: F.bilde("saar", { maks: 330, alt: "Fire bilder av et sår som gror" }) },

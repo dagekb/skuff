@@ -55,7 +55,7 @@ const rekkeO = (K, n, r) => { const [, sp, l, hint, los] = r.av(K.filter(x => +x
 const fyllO = (L, n, r) => { const [, tekst, los, hint] = r.av(L.filter(x => +x[0] === n)); return { type: "fyll", sp: "Velg ordene som passer.", tekst, hint: hint || "Les hele setningen med hvert av ordene. Hvilket gir mening?", losning: `${tekst.replace(/\[([^|\]]+)[^\]]*\]/g, "**$1**")}${los ? "\n" + los : ""}` }; };
 /* Oppgaver om delene i en tegning. P = [[bildet, "del del del", { valg til F.bilde }], …] */
 const bildeO = (P, n, r) => {
-  const [id, s, o = {}] = r.av(P), k = s.split(" "), nv = x => delNavn(id, x), om = x => BILDER[id].deler[x][3], lekk = x => om(x).toLowerCase().includes(nv(x).toLowerCase().replace(/^\d\. /, "").slice(0, 6)), x = r.av(k), form = r.av([["navn", "trykk"], ["navn", "trykk", "tall"], ["trykkom", "om", "tall"], ["trykkom", "om", "tall"], ["trykkom", "om"]][n - 1]);
+  const [id, s, o = {}] = r.av(P), k = s.split(" "), nv = x => delNavn(id, x), om = x => BILDER[id].deler[x][3].replace(/R_f/g, "$R_f$$"), lekk = x => om(x).toLowerCase().includes(nv(x).toLowerCase().replace(/^\d\. /, "").slice(0, 6)), x = r.av(k), form = r.av([["navn", "trykk"], ["navn", "trykk", "tall"], ["trykkom", "om", "tall"], ["trykkom", "om", "tall"], ["trykkom", "om"]][n - 1]);
   const los = { t: `**${stor(nv(x))}**: ${om(x)}`, f: F.bilde(id, { ...o, navn: [x], lys: [x], anim: false }) }, hint = "Tenk på hva delen gjør, og følg prosessen gjennom tegningen fra start til slutt.", andre = r.trekk(k.filter(y => y !== x), 3).map(nv);
   if (form === "tall" && k.length > 3) { const l = r.trekk(k, 4); return { type: "par", sp: "Hvilket tall på tegningen hører til hvilken del?", fig: F.bilde(id, { ...o, tall: l }), par: l.map((y, i) => [String(i + 1), nv(y)]), hint, losning: { t: l.map((y, i) => `**${i + 1}** er ${nv(y)}.`).join("\n"), f: F.bilde(id, { ...o, navn: l, anim: false }) } }; }
   if (form === "om" && !lekk(x)) return { type: "valg", sp: `Hvilken del av tegningen er dette?\n\n{lilla:${om(x)}}`, fig: F.bilde(id, o), svar: nv(x), feil: andre, hint, losning: los };
@@ -73,6 +73,7 @@ const lag = ({ Q, B, T = [], S, K, L, P, E = [], RA, vekt = 7, vP = 2.4, ...f })
   } });
 };
 
+const heltall = x => tall(x, 0);
 /* ============================== REAKSJONSMEKANISMER ============================== */
 // Halogenalkaner: formel # navn # klasse # mekanisme
 const HAL = rader(R`CH3Br # brommetan # metyl # S_N2
@@ -254,10 +255,11 @@ råprodukt # produktet før det er renset`,
 });
 
 /* ============================== RENSING OG RENHET ============================== */
-const LSTOFF = [["KNO3", "kaliumnitrat"], ["KClO3", "kaliumklorat"], ["CuSO4", "kobbersulfat"], ["NH4Cl", "ammoniumklorid"]];
-const omkO = (n, r) => { const [f, navn] = r.av(LSTOFF.filter(x => x[0] !== "KClO3")), hoy = r.av([50, 60, 70, 80]), lav = r.av([10, 20]), a = F.losetall(f, hoy), b = F.losetall(f, lav), v = n < 3 ? 100 : r.av([50, 150, 200, 250]), x = (a - b) * v / 100, fig = F.loselighet([f], { temp: hoy, les: f, punkt: [[lav, b]] }), ds = y => tall(y, y % 1 ? 1 : 0);
+const LSTOFF = [["KNO3", "kaliumnitrat"], ["KCl", "kaliumklorid"], ["NH4Cl", "ammoniumklorid"], ["sukrose", "sukker"]];
+const omkO = (n, r) => { const [f, navn] = r.av(LSTOFF), hoy = r.av([50, 60, 70, 80]), lav = r.av([10, 20]), a = F.losetall(f, hoy), b = F.losetall(f, lav), v = n < 3 ? 100 : r.av([50, 150, 200, 250]), x = (a - b) * v / 100, fig = F.loselighet([f], { temp: hoy, les: f, punkt: [[lav, b]] }), ds = y => tall(y, y % 1 ? 1 : 0);
   if (n >= 4 && r.sjanse(.5)) { const m = rs(a * v / 100, 3); return reg(`${ds(m)} g ${navn} er løst i ${v} g vann ved ${hoy} °C, så løsningen er mettet. Den avkjøles til ${lav} °C, der ${ds(b)} g løses i 100 g vann.\n\nHvor mange prosent av stoffet får vi tilbake som krystaller?`, (m - b * v / 100) / m * 100, 3, "%", [[`\\text{løst ved ${lav} °C: } ${ds(b)}\\text{ g} \\cdot \\frac{${v}}{100} = ${tall(b * v / 100, 2)}\\text{ g}`], [`m(\\text{krystaller}) = ${ds(m)} - ${tall(b * v / 100, 2)} = ${tall(m - b * v / 100, 2)}\\text{ g}`], [`\\frac{${tall(m - b * v / 100, 2)}}{${ds(m)}} \\cdot 100\\,\\% = ${gf((m - b * v / 100) / m * 100, 3)}\\,\\%`]], { tol: .6, hint: "Det som fortsatt er løst i det kalde vannet, får vi ikke tilbake.", fig, t: "Noe går alltid tapt i den kalde løsningen.", kt: "omk2" }); }
   return reg(`En mettet løsning av ${navn} i **${v} g** vann avkjøles fra ${hoy} °C til ${lav} °C. I 100 g vann løses ${ds(a)} g ved ${hoy} °C og ${ds(b)} g ved ${lav} °C.\n\nHvor mye krystalliserer?`, x, 3, "g", [[`m = (${ds(a)} - ${ds(b)})\\text{ g} \\cdot \\frac{${v}}{100}`], [`= ${ds(rs(a - b, 6))}\\text{ g}${v === 100 ? "" : ` \\cdot ${tall(v / 100, 1)} = ${tall(x, 2)}\\text{ g}`}`]], { hel: true, tol: Math.max(.06, x * .006), hint: "Det som ikke lenger får plass i løsningen, blir til krystaller.", feil: [[a * v / 100, "Det er alt som var løst. Noe er fortsatt løst når det er kaldt."], [b * v / 100, "Det er det som fortsatt er løst."]], fig, t: "Differansen mellom det som kan løses varmt og kaldt, faller ut:", kt: "omk1" }); };
+FIG.nacl = () => F.loselighet(["KNO3", "NaCl"], { maks: 160 });
 const SMP = rader(R`benzosyre # 122
 acetanilid # 114
 salisylsyre # 159
@@ -304,7 +306,7 @@ tørkemiddel # vannfritt salt som binder vann i en organisk væske`,
   Q: R`1 # Hva utnytter destillasjon? # ulikt kokepunkt # ulik farge | ulik tetthet | ulikt smeltepunkt # Stoffet med lavest kokepunkt fordamper mest og kommer over først. # Hva må til for at en væske skal bli til damp? # b:destillasjonsoppsett
 1 # Hvordan smelter et urent stoff sammenlignet med det rene? # lavere og over et bredere intervall # høyere og over et bredere intervall | høyere og over et smalere intervall | ved nøyaktig samme temperatur # Urenheter forstyrrer mønsteret i krystallen. # Tenk på salt på en isete vei.
 1 # Hvor er produktet etter sugfiltrering av krystaller? # på filterpapiret # i kolben under | i slangen | i vannstrålen # Væsken (filtratet) går gjennom, og krystallene blir igjen. # Hva slipper gjennom et filter? # b:sugfilter
-1 # Hvorfor er omkrystallisering dårlig egnet for NaCl i vann? # Løseligheten er nesten den samme ved alle temperaturer # NaCl løser seg ikke i vann | NaCl smelter i varmt vann | NaCl reagerer med vannet # Det faller nesten ingenting ut når løsningen kjøles. # Se på kurven til NaCl. # b:krystallisering
+1 # Hvorfor er omkrystallisering dårlig egnet for NaCl i vann? # Løseligheten er nesten den samme ved alle temperaturer # NaCl løser seg ikke i vann | NaCl smelter i varmt vann | NaCl reagerer med vannet # Det faller nesten ingenting ut når løsningen kjøles. # Se på kurven til NaCl. # nacl
 2 # Hvorfor bruker vi så lite varmt løsemiddel som mulig? # Ellers blir for mye av stoffet igjen i løsningen # Ellers koker løsemiddelet over | Ellers løser ikke urenhetene seg | Ellers blir krystallene for store # Jo mer løsemiddel, jo mer stoff er fortsatt løst når det er kaldt. # Hva skjer med stoffet i den kalde væsken?
 2 # Hvorfor skyller vi krystallene med kaldt løsemiddel? # Kaldt løser opp minst av produktet # Kaldt tørker krystallene raskere | Kaldt gjør krystallene større | Kaldt fjerner filterpapiret # Vi vil bare fjerne den urene væsken på overflaten. # Hva skjer hvis vi bruker varmt?
 2 # Hvor skal termometerkulen være i en destillasjon? # ved utløpet til kjøleren # nede i væsken | inne i forlaget | utenfor kolben # Da måler vi temperaturen i den dampen som går over. # Hvilken temperatur er vi interessert i? # b:destillasjonsoppsett
@@ -343,6 +345,7 @@ tørkemiddel # vannfritt salt som binder vann i en organisk væske`,
 });
 
 /* ============================== KROMATOGRAFI ============================== */
+FIG.tusj = () => F.svg(360, 210, (() => { const st = (x, fl) => `<rect x="${x}" y="14" width="66" height="170" rx="5" fill="#fbfaf4" stroke="#b9b39c" stroke-width="1.6"/>` + fl, o = (x, y, f, ry = 11) => `<ellipse cx="${x}" cy="${y}" rx="20" ry="${ry}" fill="${f}" opacity=".82"/>`; return st(50, `<rect x="51" y="168" width="64" height="15" fill="#cfe6f7"/>` + `<circle cx="83" cy="150" r="8" fill="#1d1a2f"/>`) + st(244, `<rect x="245" y="34" width="64" height="149" fill="#cfe6f7" opacity=".8"/>` + o(277, 52, "#2f7fd8") + o(277, 86, "#d8417e", 13) + o(277, 122, "#f0b51d", 12) + `<circle cx="277" cy="150" r="8" fill="#8d8a9c" opacity=".5"/>`) + F.linje(142, 100, 218, 100, { b: 3, pil: true, f: "lilla" }) + F.tx(180, 88, "vannet trekker opp", { s: 13 }) + F.tx(83, 203, "svart prikk", { s: 14 }) + F.tx(277, 203, "tre farger", { s: 14 }); })(), { alt: "En svart prikk med tusj på filterpapir deler seg i blått, rødt og gult når vann trekker opp", maks: 460 });
 const rfPl = r => { const N = r.trekk(["A", "B", "C", "D"], 3).sort(), fr = r.av([5, 8, 10]), alle = []; while (alle.length < 3) { const d = r.hel(fr === 5 ? 3 : 4, fr * 5 - 3) / 5; if (alle.every(x => Math.abs(x - d) >= .16 * fr)) alle.push(d); } return { fr, prover: N.map((x, i) => [x, alle[i]]) }; };
 const rfO = (n, r) => { const p = rfPl(r), [a, da] = r.av(p.prover), rf = da / p.fr; if (n < 3 || r.sjanse(.45)) return reg(`Hva er $R_f$ for stoff **${a}**? Les av avstandene på platen.`, rf, "d2", "", [["R_f = \\frac{\\text{avstanden til flekken}}{\\text{avstanden til væskefronten}}"], [`= \\frac{${tall(da, 1)}\\text{ cm}}{${tall(p.fr, 1)}\\text{ cm}} = ${tall(rf, 2)}`]], { tol: .025, hint: "Mål begge avstandene fra startlinjen.", feil: [[p.fr / da, "Du har snudd brøken. $R_f$ er alltid mellom 0 og 1."]], fig: F.tynnsjikt({ prover: p.prover.map(([x, d]) => [x, [d / p.fr]]), front: p.fr }), kt: "rf" });
   const m = r.trekk(p.prover, 2), navn = m.map(x => x[0]).sort(), par = (x, y) => [x, y].sort().join(" og "), u = p.prover.map(x => x[0]), valg = [par(u[0], u[1]), par(u[0], u[2]), par(u[1], u[2]), `${u.slice(0, 2).join(", ")} og ${u[2]}`]; return { type: "valg", sp: "Hva inneholder prøven **X**?", fig: F.tynnsjikt({ prover: [...p.prover.map(([x, d]) => [x, [d / p.fr]]), ["X", m.map(x => x[1] / p.fr)]], front: p.fr, linjal: false }), valg, svar: par(...navn), hint: "Flekker i samme høyde har samme $R_f$.", losning: `X har to flekker. De er i samme høyde som **${navn[0]}** og **${navn[1]}**.` }; };
@@ -353,14 +356,14 @@ propanon # 4 # C=O-gruppen er polar.
 butan-1-ol # 5 # OH-gruppen gir hydrogenbinding til silikaen.
 etansyre # 6 # Karboksylgruppen binder seg sterkt til silikaen.`).map(([s, p, f]) => [s, +p, f]);
 const polKr = (n, r) => { const l = r.trekk(POLR, 3).sort((a, b) => a[1] - b[1]); return r.sjanse(.5) ? { type: "valg", sp: `Stoffene ${og(l.map(x => x[0]).sort())} settes på en silikaplate. Hvilket går **lengst**?`, valg: r.bland(l.map(x => x[0])), svar: l[0][0], hint: "Silika er polar. Hva fester seg dårligst?", losning: l[0][2] } : { type: "rekke", sp: "En søyle med silika brukes til å skille stoffene. Sett dem i rekkefølgen de kommer ut, **først til sist**.", svar: l.map(x => x[0]), hint: "Det som fester seg dårligst til den polare silikaen, kommer først ut.", losning: "De minst polare følger det organiske løsemiddelet. De mest polare holdes igjen." }; };
-const gcO = (n, r) => { const N = r.trekk(["etanol", "propan-1-ol", "butan-1-ol", "etyletanoat", "toluen"], 3), t = [r.des(1.4, 2.2, 1), r.des(3.1, 4, 1), r.des(5.2, 6.4, 1)], A = [0, 0, 0].map(() => r.hel(6, 30) * 4), h = Math.max(...A), sum = A.reduce((a, b) => a + b), i = r.hel(0, 2), fig = F.kromatogram(N.map((x, j) => [["A", "B", "C"][j], t[j], A[j] / h * 100, .16]), { til: 8, tall: true });
+const gcO = (n, r) => { const GC = ["etanol", "propan-1-ol", "etyletanoat", "butan-1-ol", "toluen"], N = r.trekk(GC, 3).sort((a, b) => GC.indexOf(a) - GC.indexOf(b)), t = [r.des(1.4, 2.2, 1), r.des(3.1, 4, 1), r.des(5.2, 6.4, 1)], A = [0, 0, 0].map(() => r.hel(6, 30) * 4), h = Math.max(...A), sum = A.reduce((a, b) => a + b), i = r.hel(0, 2), fig = F.kromatogram(N.map((x, j) => [["A", "B", "C"][j], t[j], A[j] / h * 100, .16]), { til: 8, tall: true });
   if (n < 3 && r.sjanse(.6)) { const tab = N.map((x, j) => `${x}: ${tall(t[j], 1)} min`).sort().join("\n"); return { type: "valg", sp: `Vi har målt de rene stoffene for seg:\n\n${tab}\n\nHvilket stoff gir toppen **${"ABC"[i]}**?`, fig, svar: N[i], feil: N.filter(x => x !== N[i]), hint: "Les av retensjonstiden til toppen.", losning: `Toppen **${"ABC"[i]}** kommer etter ${tall(t[i], 1)} min, som er retensjonstiden til **${N[i]}**.` }; }
   return reg(`Arealet under toppene er A: ${A[0]}, B: ${A[1]} og C: ${A[2]}. Regn med at detektoren er like følsom for alle. Hvor mange prosent av blandingen er stoff **${"ABC"[i]}**?`, A[i] / sum * 100, 3, "%", [[`\\text{sum} = ${A.join(" + ")} = ${sum}`], [`\\frac{${A[i]}}{${sum}} \\cdot 100\\,\\% = ${gf(A[i] / sum * 100, 3)}\\,\\%`]], { fig, tol: .15, hint: "Del arealet på summen av arealene.", kt: "gc" }); };
 const stdO = (n, r) => { const a = r.hel(12, 48) * 5, c = r.des(.1, .9, 2), A = Math.round(a * c * 10) / 10, l = [.2, .4, .6, .8, 1].map(x => [x, Math.round(a * x)]), sv = A / a; return reg(`Vi måler toppene til kjente løsninger av koffein:\n\n${l.map(([x, y]) => `${tall(x, 1)} g/L gir arealet ${y}`).join("\n")}\n\nEn prøve gir arealet ${tall(A, 1)}. Hva er konsentrasjonen?`, sv, 2, "g/L", [[`\\text{stigningstall} = \\frac{${l[4][1]}}{1,0\\text{ g/L}} = ${a}\\text{ per g/L}`, "arealet er proporsjonalt med konsentrasjonen"], [`c = \\frac{${tall(A, 1)}}{${a}} = ${gf(sv, 2)}\\text{ g/L}`]], { hel: true, tol: .012, hint: "Finn hvor stort arealet er per g/L. Del så arealet til prøven på det.", fig: F.graf({ x: [0, 1.2], y: [0, Math.ceil(a * 1.2 / 50) * 50], steg: .2, stegY: a > 150 ? 50 : 25, h: 210, tallvis: true, xnavn: "g/L", ynavn: "areal", f: [{ f: x => a * x, farge: "bla", fra: 0, til: 1.1 }], punkt: l.map(([x, y]) => ({ x, y })) }), kt: "std" }); };
 lag({
   id: "kj2-kromatografi", navn: "Kromatografi", ikon: "🌈", om: "Skille stoffer i en blanding, og finne ut hva og hvor mye det er av hvert.",
   forklar: () => [
-    { t: "Skriv med svart tusj på et kaffefilter og la vann trekke opp. Det svarte deler seg i blått, rødt og gult! Fargene følger vannet ulikt godt. Det er **kromatografi**, og det kan du trygt prøve hjemme med vann, filter og vannbasert tusj." },
+    { t: "Skriv med svart tusj på et kaffefilter og la vann trekke opp. Det svarte deler seg i blått, rødt og gult! Fargene følger vannet ulikt godt. Det er **kromatografi**, og det kan du trygt prøve hjemme med vann, filter og vannbasert tusj.", f: FIG.tusj() },
     { t: "All kromatografi har to deler. Den **stasjonære fasen** står stille, og den **mobile fasen** beveger seg. Hvert stoff veksler mellom å henge fast og bli dratt med. Det som henger mest fast, går saktest.", f: F.flyt(["blandingen settes på", "noen stoffer følger væsken", "andre henger igjen", "stoffene er skilt"], { farger: ["bla", "gronn", "oransje", "lilla"] }) },
     { t: "**Tynnsjikt** (TLC) er raskest. Platen har et lag silika, som er polart. Polare stoffer fester seg, og upolare går langt. Trykk på delene, og finn ut hvorfor startlinjen må være *over* væsken.", f: F.bilde("tynnsjikt", { utforsk: true }) },
     { t: "Hvor langt et stoff går, avhenger av hvor lenge platen står. Derfor bruker vi **forholdet** $R_f$: avstanden til flekken delt på avstanden til væskefronten. Her har A gått 2,4 cm av 8,0 cm, så $R_f$ = 0,30. Og X må være en blanding av A og B.", f: F.tynnsjikt({ prover: [["A", [.3]], ["B", [.65]], ["X", [.3, .65]]], front: 8 }) },
@@ -420,5 +423,328 @@ standardkurve # graf laget av kjente løsninger, som brukes til å finne en ukje
 4 # GC krever at stoffet kan fordampe # GC passer best for proteiner og sukker`,
   P: [["tynnsjikt", "kar plate front flekk start vaeske"], ["kolonnekromatografi", "mobil sand stasjonar sterk svak bomull kran fraksjoner"], ["gasskromatograf", "gass injektor kolonne ovn detektor kromatogram"]], vP: 2.2, vekt: 5,
   E: [[1, 5, 2.4, rfO], [2, 5, 1.6, polKr], [1, 5, 2, gcO], [3, 5, 1.4, stdO]]
+});
+
+/* ============================== MS, IR OG NMR ============================== */
+// stoff # M # funksjonell gruppe
+const MSS = rader(R`metan # 16 # alkan
+etanol # 46 # alkohol
+propan-1-ol # 60 # alkohol
+propanon # 58 # keton
+propanal # 58 # aldehyd
+etanal # 44 # aldehyd
+etansyre # 60 # karboksylsyre
+etyletanoat # 88 # ester
+butan # 58 # alkan
+heksan # 86 # alkan
+benzen # 78 # aromat
+toluen # 92 # aromat
+karbondioksid # 44 # uorganisk`).map(([s, M, g]) => ({ s, M: +M, g }));
+const BIT = [[15, "CH3"], [17, "OH"], [18, "H2O"], [29, "C2H5"], [31, "CH2OH"], [43, "C3H7"], [45, "COOH"]];
+// Topper som skyldes at en bit er falt av: stoff, M, topp, biten
+const TAP = rader(R`etanol # 46 # 31 # CH3 # C–C-bindingen ved siden av OH-gruppen ryker lett.
+propanon # 58 # 43 # CH3 # Bindingen ved siden av C=O ryker lett.
+propanon # 58 # 15 # C2H3O # Ladningen ble sittende på ~CH3~.
+etansyre # 60 # 43 # OH # OH-gruppen faller av.
+etansyre # 60 # 45 # CH3 # Igjen er ~COOH^+~.
+etyletanoat # 88 # 43 # C2H5O # Bindingen mellom C=O og O ryker.
+butan # 58 # 43 # CH3 # En metylgruppe faller av.
+butan # 58 # 29 # C2H5 # Molekylet deles på midten.
+propan-1-ol # 60 # 31 # C2H5 # Igjen er ~CH2OH^+~.
+heksan # 86 # 57 # C2H5 # En etylgruppe faller av.
+propanal # 58 # 29 # C2H5 # Bindingen ved siden av C=O ryker.
+toluen # 92 # 91 # H # Igjen er et svært stabilt ion, ~C7H7^+~.`);
+const msO = (n, r) => { const k = n < 3 ? r.hel(0, 1) : r.hel(0, 2); if (k === 0) { const x = r.av(MSS.slice(0, 12)); return { type: "tall", sp: "Hva er den molare massen til stoffet, i g/mol?", fig: F.massespektrum(x.s), svar: x.M, enhet: "g/mol", hint: "Molekylionet er hele molekylet, uten ett elektron. Hvor finner du det?", hvis: { [x.s === "toluen" ? "91" : "43"]: "Det er den høyeste toppen eller en bit. Molekylionet står lengst til høyre." }, losning: `Molekylionet $M^+$ er toppen lengst til høyre av de tydelige: *m*/*z* = **${x.M}**.` }; }
+  if (k === 1) { const [s, M, t, b, f] = r.av(TAP.filter(x => x[3] !== "H" || n > 3)), sv = kjem(b); return { type: "valg", sp: `Molekylionet har *m*/*z* = ${M}, og det er en stor topp ved ${t}. Hvilken bit er falt av?`, fig: F.massespektrum(s), svar: sv, feil: r.trekk([...new Set([...BIT.map(y => y[1]), "C2H3O", "C2H5O", "H"])].filter(y => y !== b && !["COOH", "CH2OH", "C3H7"].includes(y)), 3).map(y => kjem(y)), hint: `Regn ut ${M} − ${t}, og finn en gruppe med den massen.`, losning: `${M} − ${t} = ${M - t}, og ${sv} har massen ${M - t}. ${f}` }; }
+  const br = r.sjanse(.5); return { type: "valg", sp: "Spekteret er av et halogenalkan med to topper for molekylionet. Hvilket halogen er det?", fig: F.massespektrum(br ? "brommetan" : "klormetan"), valg: ["fluor", "klor", "brom", "jod"], svar: br ? "brom" : "klor", hint: "Er de to toppene omtrent like høye, eller er den ene tre ganger så høy?", losning: br ? "Toppene ved 94 og 96 er nesten **like høye**. Brom har to isotoper, ⁷⁹Br og ⁸¹Br, og det er omtrent like mye av hver." : "Toppene ved 50 og 52 har forholdet **3 : 1**. Klor har to isotoper, ³⁵Cl og ³⁷Cl, i det forholdet." }; };
+const BAND = rader(R`O–H i alkohol # 3200–3550 # bred
+O–H i karboksylsyre # 2500–3300 # svært bred
+C–H # 2850–3000 # skarp
+C≡N # 2200–2260 # skarp
+C=O # 1680–1750 # sterk
+C=C # 1620–1680 # middels`);
+const irTab = () => F.tabell([["Binding", "Bølgetall (cm⁻¹)", "Form"], ...BAND]);
+const IRS = rader(R`etanol # alkohol # Det brede båndet rundt 3300 er O–H i en alkohol, og det er ikke noe bånd ved 1700.
+etansyre # karboksylsyre # Det svært brede båndet fra 3300 til 2500 sammen med C=O ved 1700 er typisk for en karboksylsyre.
+propanon # keton # Det sterke båndet ved 1715 er C=O, og det er ikke noe O–H-bånd.
+heksan # alkan # Det er bare C–H ved 2900 og litt under 1500.
+heks-1-en # alken # Det skarpe båndet ved 1640 er C=C, og det lille over 3000 er =C–H.
+etannitril # nitril # Det skarpe båndet ved 2250 er C≡N. Der er det nesten ingenting annet.
+etyletanoat # ester # Her er både C=O ved 1740 og sterke C–O-bånd ved 1240 og 1050, men ikke noe O–H.`);
+const irO = (n, r) => { const [s, g, f] = r.av(IRS), fig = F.ir(s, { felt: false }); if (n < 3 || s === "heksan" || r.sjanse(.5)) { const l = r.trekk(IRS.filter(x => x[1] !== g && !(["keton", "ester"].includes(g) && ["keton", "ester"].includes(x[1]))), 3).map(x => x[1]); return { type: "valg", sp: "Hvilken stoffgruppe passer best med IR-spekteret?", fig, svar: g, feil: l, hint: "Se først etter et bredt bånd over 3000, så etter et sterkt bånd ved 1700.", losning: { t: f, f: irTab() } }; }
+  const har = { etanol: ["O–H", "C–H"], etansyre: ["O–H", "C–H", "C=O"], propanon: ["C–H", "C=O"], heksan: ["C–H"], "heks-1-en": ["C–H", "C=C"], etannitril: ["C–H", "C≡N"], etyletanoat: ["C–H", "C=O"] }[s], alle = ["O–H", "C–H", "C=O", "C≡N", "C=C"]; return { type: "flervalg", sp: "Hvilke av disse bindingene viser IR-spekteret?", fig, riktige: har, feil: alle.filter(x => !har.includes(x)), hint: "O–H er bred. C=O ligger ved 1700, C=C ved 1640 og C≡N ved 2250.", losning: { t: f, f: irTab() } }; };
+// stoff # M # formel # signaler: H-antall, form, gruppe
+const NM = { etanol: ["C2H6O", 46, [[3, "triplett", "CH3"], [2, "kvartett", "CH2"], [1, "bred singlett", "OH"]]], etansyre: ["C2H4O2", 60, [[3, "singlett", "CH3"], [1, "bred singlett", "COOH"]]], propansyre: ["C3H6O2", 74, [[3, "triplett", "CH3"], [2, "kvartett", "CH2"], [1, "bred singlett", "COOH"]]], propanon: ["C3H6O", 58, [[6, "singlett", "CH3"]]], etanal: ["C2H4O", 44, [[3, "dublett", "CH3"], [1, "kvartett", "CHO"]]], etyletanoat: ["C4H8O2", 88, [[3, "triplett", "CH3 i etylgruppen"], [3, "singlett", "CH3 ved C=O"], [2, "kvartett", "CH2"]]], metyletanoat: ["C3H6O2", 74, [[3, "singlett", "CH3 ved C=O"], [3, "singlett", "OCH3"]]], "propan-2-ol": ["C3H8O", 60, [[6, "dublett", "CH3"], [1, "septett", "CH"], [1, "bred singlett", "OH"]]], "propan-1-ol": ["C3H8O", 60, [[3, "triplett", "CH3"], [2, "sekstett", "CH2 i midten"], [2, "triplett", "CH2 ved OH"], [1, "bred singlett", "OH"]]], brometan: ["C2H5Br", 109, [[3, "triplett", "CH3"], [2, "kvartett", "CH2"]]], dietyleter: ["C4H10O", 74, [[6, "triplett", "CH3"], [4, "kvartett", "CH2"]]], benzen: ["C6H6", 78, [[6, "singlett", "CH i ringen"]]] };
+const nmrA = (n, r) => { const s = r.av(Object.keys(NM)), x = NM[s]; return { type: "tall", sp: `Hvor mange signaler gir **${s}** i et ¹H-NMR-spekter?`, fig: F.strek(s, { type: "full", navn: true }), svar: x[2].length, hint: "Finn hvor mange *ulike* slags hydrogenatomer det er. De som er like, gir ett felles signal.", losning: { t: `**${x[2].length}** signal${x[2].length > 1 ? "er" : ""}: ${x[2].map(y => y[2].replace(/CH3|CH2/g, z => kjem(z)) + " (" + y[0] + " H)").join(", ")}.`, f: F.nmr(s, { merk: true, integral: false }) } }; };
+// gruppen med stjerne, antall naboer
+const NAB = rader(R`CH3 i brometan, CH3–CH2–Br # 2 # triplett
+CH2 i brometan, CH3–CH2–Br # 3 # kvartett
+CH3 i etanal, CH3–CHO # 1 # dublett
+CHO i etanal, CH3–CHO # 3 # kvartett
+CH3 i propanon, CH3–CO–CH3 # 0 # singlett
+CH3 i etansyre, CH3–COOH # 0 # singlett
+CH2 i propansyre, CH3–CH2–COOH # 3 # kvartett
+CH3 i propansyre, CH3–CH2–COOH # 2 # triplett
+CH3 i propan-2-ol, (CH3)2CH–OH # 1 # dublett
+CH3 i klormetan, CH3–Cl # 0 # singlett
+CH3 i 1,1-dikloretan, CH3–CHCl2 # 1 # dublett
+CHCl2 i 1,1-dikloretan, CH3–CHCl2 # 3 # kvartett
+CH2 ved oksygen i etyletanoat, CH3–COO–CH2–CH3 # 3 # kvartett
+CH3 ved C=O i etyletanoat, CH3–COO–CH2–CH3 # 0 # singlett
+CH2 ved klor i 1-klorpropan, CH3–CH2–CH2–Cl # 2 # triplett`);
+const kjf = t => t.replace(/([A-Za-z)])(\d)/g, (m, a, b) => a + "₀₁₂₃₄₅₆₇₈₉"[b]);
+const splO = (n, r) => { const [t, k, s] = r.av(NAB); return { type: "valg", sp: `Hvordan deler signalet seg for ${kjf(t)}?`, valg: ["singlett", "dublett", "triplett", "kvartett"], svar: s, hint: "Tell hydrogenatomene på karbonatomet ved siden av. Legg til 1.", losning: { t: `Det er **${k === "0" ? "ingen" : k}** H-atom${k === "1" ? "" : "er"} på nabokarbonet. ${k} + 1 = ${+k + 1}, altså en **${s}**.`, f: F.tabell([["H på nabokarbonet", "Signal"], ["0", "singlett (1)"], ["1", "dublett (2)"], ["2", "triplett (3)"], ["3", "kvartett (4)"]]) } }; };
+const IRt = { etanol: "et bredt bånd ved 3350 cm⁻¹", etansyre: "et svært bredt bånd ved 2500–3300 og et sterkt ved 1715 cm⁻¹", propansyre: "et svært bredt bånd ved 2500–3300 og et sterkt ved 1715 cm⁻¹", propanon: "et sterkt bånd ved 1715 cm⁻¹, men ikke noe bredt over 3000", etanal: "et sterkt bånd ved 1730 cm⁻¹, men ikke noe bredt over 3000", etyletanoat: "et sterkt bånd ved 1740 cm⁻¹, men ikke noe bredt over 3000", metyletanoat: "et sterkt bånd ved 1740 cm⁻¹, men ikke noe bredt over 3000", "propan-2-ol": "et bredt bånd ved 3350 cm⁻¹", "propan-1-ol": "et bredt bånd ved 3350 cm⁻¹", dietyleter: "verken et bredt bånd over 3100 eller noe bånd ved 1700 cm⁻¹" };
+const GR = [["etanol", ["metoksymetan", "propan-1-ol", "etansyre"]], ["etansyre", ["propan-1-ol", "propan-2-ol", "metylmetanoat"]], ["propansyre", ["metyletanoat", "dietyleter", "butan-1-ol"]], ["propanon", ["propanal", "butan", "etansyre"]], ["etyletanoat", ["butansyre", "metylpropanoat", "pentan-1-ol"]], ["metyletanoat", ["propansyre", "dietyleter", "butan-1-ol"]], ["propan-2-ol", ["propan-1-ol", "etansyre", "metoksyetan"]], ["propan-1-ol", ["propan-2-ol", "etansyre", "metoksyetan"]], ["dietyleter", ["butan-1-ol", "metyletanoat", "propansyre"]]];
+const gaateO = (n, r) => { const [s, f] = r.av(GR), x = NM[s]; return { type: "valg", sp: `Hvilket stoff er dette?\n\n- Molekylionet har *m*/*z* = **${x[1]}**.\n- IR viser ${IRt[s]}.\n- ¹H-NMR ser slik ut:`, fig: F.nmr(s), svar: s, feil: f, hint: "Bruk massen først, så IR til å finne gruppen, og til slutt NMR til å skille mellom dem som er igjen.", losning: { t: `**${stor(s)}**, ${kjem(x[0])}, har massen ${x[1]}. IR passer med ${{ etanol: "en OH-gruppe", "propan-1-ol": "en OH-gruppe", "propan-2-ol": "en OH-gruppe", etansyre: "en karboksylgruppe", propansyre: "en karboksylgruppe", propanon: "en C=O-gruppe uten O–H", etyletanoat: "en ester", metyletanoat: "en ester", dietyleter: "en eter" }[s]}, og NMR har ${x[2].length} signal${x[2].length > 1 ? "er" : ""}: ${og(x[2].map(y => y[1] + " (" + y[0] + " H)"))}.${s === "etyletanoat" ? " Kvartetten ved 4,1 ppm viser at CH₂ sitter ved oksygen. I metylpropanoat ville den ligget nær 2,3 ppm." : ""}`, f: F.strek(s, { navn: true }) } }; };
+lag({
+  id: "kj2-spektroskopi", navn: "MS, IR og NMR", ikon: "📡", om: "Finne strukturen til et ukjent stoff ved å lese spektre.",
+  forklar: () => [
+    { t: "Politiet finner et hvitt pulver. Hva er det? I kjemien løser vi slike saker med **spektre**. Hvert av dem svarer på sitt spørsmål: **MS** sier hvor tungt molekylet er, **IR** sier hvilke grupper det har, og **NMR** sier hvordan hydrogenatomene sitter.", f: F.tabell([["Metode", "Svarer på"], ["MS", "Hvor tungt er molekylet, og hvilke biter har det?"], ["IR", "Hvilke bindinger og grupper finnes?"], ["NMR", "Hvor mange slags H, og hvem er nabo?"]]) },
+    { t: "I et **massespektrometer** slås et elektron ut av molekylet, så det blir et positivt ion. Et magnetfelt bøyer banen: lette ioner bøyes mest. Slik sorteres de etter *m*/*z*, masse delt på ladning. Trykk på delene.", f: F.bilde("massespektrometer", { utforsk: true }) },
+    { t: "Toppen lengst til høyre er som regel **molekylionet** $M^+$, altså hele molekylet. De andre er biter. Her er etanol: 46 er hele molekylet, og 31 er det som er igjen når $\\text{CH}_3$ (15) er falt av.", f: F.massespektrum("etanol", { biter: true }) },
+    { t: "I **IR** sender vi infrarødt lys gjennom prøven. Bindinger vibrerer som små fjærer, og hver type tar opp lys med sitt **bølgetall**. Der kurven går *ned*, er lyset tatt opp. Det brede båndet ved 3300 røper en alkohol.", f: F.ir("etanol", { merk: true }) },
+    { t: "Du trenger ikke tolke alle båndene. Se etter to ting: et **bredt** bånd over 3000 (O–H) og et **sterkt** bånd ved 1700 (C=O). Har stoffet begge deler, og O–H-båndet er svært bredt, er det en karboksylsyre.", f: F.ir("etansyre", { merk: true }) },
+    { t: "**¹H-NMR** viser hydrogenatomene. *Antall signaler* er antall ulike slags H. *Arealet* viser hvor mange det er av hver. *Skiftet* viser omgivelsene: H nær oksygen havner lenger til venstre.", f: F.nmr("etyletanoat", { merk: true }) },
+    { t: "Signalene deler seg etter naboene: **n + 1**-regelen. Har nabokarbonet to H, blir det tre topper (triplett). Har det tre, blir det fire (kvartett). En triplett og en kvartett sammen betyr nesten alltid en **etylgruppe**. H i OH deler seg vanligvis ikke.", f: F.tabell([["H på nabokarbonet", "Signal"], ["0", "singlett"], ["1", "dublett"], ["2", "triplett"], ["3", "kvartett"]]) },
+    { t: "Husk rekkefølgen: **MS** gir massen, **IR** gir gruppen, og **NMR** skiller dem som er igjen. Ingen av metodene er sikker alene, men sammen gir de nesten alltid ett svar." }
+  ],
+  B: R`molekylion # hele molekylet uten ett elektron, i et massespektrum
+fragment # en bit av molekylet som er brukket av i massespektrometeret
+bølgetall # antall bølger per centimeter, brukt i IR
+fingeravtrykksområdet # delen av IR-spekteret under 1500 cm⁻¹, som er særegen for hvert stoff
+kjemisk skift # hvor på skalaen et NMR-signal ligger, i ppm
+TMS # stoffet som er satt til 0 ppm i NMR
+integral # arealet av et NMR-signal, som viser antall H
+kvartett # signal delt i fire av tre hydrogenatomer på nabokarbonet`,
+  Q: R`1 # Hva forteller toppen lengst til høyre i et massespektrum som regel? # massen til hele molekylet # den største biten som er falt av | hvor mye det er av stoffet | hvor mange H-atomer det har # Det er molekylionet. # Hva er den største biten du kan få? # b:massespektrometer
+1 # Hva måler IR-spektroskopi? # hvilket lys bindingene tar opp # massen til bitene | tiden gjennom kolonnen | hvor mye strøm stoffet leder # Bindingene vibrerer og tar opp infrarødt lys med bestemte bølgetall. # Hva betyr IR?
+1 # Hvor mange signaler gir propanon, ~CH3COCH3~, i ¹H-NMR? # ett # to | tre | seks # De to metylgruppene er helt like, så alle seks H gir samme signal. # Er noen av H-atomene forskjellige?
+1 # Hvilket bånd ser du etter i IR for å finne en C=O-gruppe? # et sterkt bånd ved 1700 cm⁻¹ # et bredt bånd ved 3300 cm⁻¹ | et skarpt bånd ved 2250 cm⁻¹ | et svakt bånd ved 1000 cm⁻¹ # Karbonylgruppen gir et av de sterkeste båndene i IR. # Tenk på 1700.
+2 # Hva betyr det at et NMR-signal er en triplett? # Nabokarbonet har to H # Det er tre H i gruppen | Nabokarbonet har tre H | Det er tre like grupper # n + 1 = 3 gir n = 2. # Bruk n + 1-regelen baklengs.
+2 # Hvorfor bøyes lette ioner mest i magnetfeltet? # Det skal mindre til for å endre retningen # De har større ladning | De beveger seg langsommere | De har flere elektroner # Med samme ladning gir lav masse krappere bane. # Er det lettest å svinge med sykkel eller lastebil? # b:massespektrometer
+2 # Hvorfor må det være vakuum i massespektrometeret? # Ionene må ikke kollidere med luft # Prøven må ikke bli våt | Magneten virker ikke i luft | Lyset må slippe gjennom # Luftmolekyler ville endret banen og ladningen. # Hva kan ligge i veien for ionene?
+2 # Hva brukes TMS til i NMR? # som nullpunkt på skalaen # til å løse opp prøven | til å gjøre signalene høyere | til å fjerne vann # TMS gir ett skarpt signal, som er satt til 0 ppm. # Hva må en skala ha?
+3 # Hvorfor er O–H-båndet i en alkohol bredt? # Hydrogenbindinger gir litt ulike O–H-bindinger # Oksygen er svært tungt | OH-gruppen roterer fort | Alkoholen er blandet med vann # Hvert molekyl har sine naboer, så bindingene vibrerer litt ulikt. # Hva skjer mellom alkoholmolekylene?
+3 # Et massespektrum har $M^+$ ved 60 og en topp ved 45. Hvilken bit er falt av? # ~CH3~ # ~OH~ | ~C2H5~ | ~H2O~ # 60 − 45 = 15, som er massen til en metylgruppe. # Regn ut forskjellen.
+3 # Et stoff med formelen ~C2H6O~ gir bare ett signal i ¹H-NMR. Hva er det? # metoksymetan # etanol | begge gir ett signal | ingen av dem # ~CH3OCH3~ har seks like H. Etanol har tre slags. # Tegn begge isomerene.
+3 # Hvorfor kommer H ved siden av oksygen lenger til venstre i NMR-spekteret? # Oksygen trekker elektroner bort fra dem # Oksygen gjør dem tyngre | Oksygen gir dem flere naboer | Oksygen gjør signalet bredere # Med færre elektroner rundt er de mindre skjermet mot magnetfeltet. # Hva gjør et elektronegativt atom?
+4 # ~C3H6O~ har C=O i IR. Hvordan kan NMR skille propanon fra propanal? # Propanon gir ett signal, propanal tre # Propanon gir tre signaler, propanal ett | Begge gir ett signal, men ulikt areal | Bare propanal synes i NMR # Propanal har i tillegg et signal nær 9,8 ppm fra CHO. # Tell hvor mange slags H hvert stoff har.
+4 # Forbindelsen har $M^+$ ved 94 og 96, like høye. Hva kan vi si? # Den inneholder ett bromatom # Den inneholder ett kloratom | Den er en blanding av to stoffer | Den inneholder to oksygenatomer # Brom har to isotoper med omtrent like stor forekomst. # Hvilket grunnstoff har to like vanlige isotoper?
+4 # En alkohol oksideres til en karboksylsyre. Hvordan ser vi det i IR? # Det kommer et sterkt bånd ved 1700 # Båndet ved 2900 forsvinner | Det kommer et skarpt bånd ved 2250 | Alle båndene forsvinner # C=O er ny. O–H blir samtidig mye bredere. # Hvilken binding er ny i produktet?
+4 # Hvorfor brukes ofte GC og MS sammen? # GC skiller stoffene, og MS sier hva de er # MS skiller stoffene, og GC veier dem | GC gjør molekylene tyngre | MS virker bare på gasser fra GC # Da får hvert stoff i blandingen sitt eget spekter. # Hva er hver av dem god til?
+5 # Et ukjent stoff har masse 74, C=O i IR og to singletter med 3 H hver i NMR. Hva er det? # metyletanoat # propansyre | dietyleter | butan-1-ol # To metylgrupper uten naboer: ~CH3COOCH3~. # Hva betyr to singletter?
+5 # Du skal sjekke om en forestring har gått helt ferdig. Hva ser du etter i IR? # at det brede O–H-båndet er borte # at C=O-båndet er borte | at C–H-båndet er borte | at det kommer et bånd ved 2250 # Både syren og alkoholen har O–H, men esteren har det ikke. C=O finnes både før og etter. # Hvilken binding har reaktantene, men ikke produktet?
+5 # Summen av H i spekteret er i forholdet 3 : 2, men formelen har ti H. Hva betyr det? # Det er 6 H og 4 H # Det er 3 H og 2 H, resten synes ikke | Formelen må være feil | Det er 5 H i hver gruppe # Integralet gir bare *forholdet*. Med ti H blir det 6 og 4, for eksempel i dietyleter. # Hva må forholdet ganges med?`,
+  T: [{ sp: "Hvilken metode svarer på spørsmålet?", kurver: ["MS", "IR", "NMR"], hva: ["MS", "IR", "NMR"], fra: 1, til: 4, enkel: true, hint: "MS gir masse, IR gir grupper, og NMR gir hydrogenatomene.", ting: R`0 # Hva er den molare massen? # Molekylionet viser det # 1
+0 # Er det brom i stoffet? # Isotopene gir to like høye topper # 1
+0 # Hvilke biter brytes molekylet i? # Fragmentene gir hver sin topp # 1
+1 # Finnes det en C=O-gruppe? # Den gir et sterkt bånd ved 1700 # 1
+1 # Er stoffet en alkohol eller en eter? # Alkoholen har et bredt O–H-bånd # 1
+1 # Er det en C≡N-gruppe i molekylet? # Den gir et skarpt bånd ved 2250 # 1
+2 # Hvor mange slags hydrogenatomer er det? # Hvert slag gir et signal # 1
+2 # Hvor mange H har nabokarbonet? # Splittingen viser det # 1
+2 # Er det propan-1-ol eller propan-2-ol? # De har ulikt antall signaler # 1` }],
+  K: R`2 # Hva skjer i et massespektrometer? # stoffet blir til gass | elektroner slås ut | ionene får fart | magnetfeltet bøyer banene | detektoren teller # Ionene må lages før de kan styres.
+3 # Hvordan går du fram for å finne et ukjent stoff? # finn massen fra MS | finn gruppene fra IR | tell signalene i NMR | bruk splitting og areal | sett sammen og kontroller # Begynn med det som gir mest oversikt.`,
+  S: R`1 # Molekylionet har massen til hele molekylet # Den høyeste toppen er alltid hele molekylet
+1 # Like hydrogenatomer gir ett felles signal # Hvert hydrogenatom gir sitt eget signal
+2 # Et bredt bånd ved 3300 tyder på en alkohol # Et bredt bånd ved 3300 tyder på et alkan
+3 # Tre H på nabokarbonet gir en kvartett # Tre H på nabokarbonet gir en triplett
+4 # To like høye M-topper tyder på brom # To like høye M-topper tyder på klor
+5 # Integralet viser forholdet mellom antall H # Integralet viser antall naboer`,
+  P: [["massespektrometer", "prove ionisering akselerasjon magnet lette tunge detektor"]], vP: 1.1, vekt: 5,
+  E: [[1, 5, 2, msO], [1, 5, 1.8, irO], [2, 5, 1.4, nmrA], [2, 5, 1.5, splO], [4, 5, 2.2, gaateO]]
+});
+
+/* ============================== PROTEINER ============================== */
+FIG.zwitter = () => F.svg(372, 218, [["sur løsning", "+1", kjem("H3N^+") + "–CHR–COOH", "rod", 40], ["ved pI", "0", kjem("H3N^+") + "–CHR–" + kjem("COO^-"), "gronn", 110], ["basisk løsning", "−1", kjem("H2N") + "–CHR–" + kjem("COO^-"), "bla", 180]].map(([a, q, f, c, y]) => `<rect x="4" y="${y - 31}" width="364" height="60" rx="12" fill="${fv(c)}" fill-opacity=".14" stroke="${fv(c)}" stroke-width="1.8"/>` + F.tx(16, y - 11, a, { s: 13, a: "start" }) + F.tx(16, y + 16, f, { s: 18, a: "start" }) + `<circle cx="335" cy="${y - 1}" r="19" fill="${fv(c)}" fill-opacity=".3" stroke="${fv(c)}" stroke-width="2"/>` + F.tx(335, y + 5, q, { s: 17 })).join(""), { alt: "En aminosyre har ladning pluss én i sur løsning, null ved det isoelektriske punktet og minus én i basisk løsning", maks: 480 });
+const kjede = (d, f) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path d="${d}" fill="none" stroke="${f}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+FIG.denat = () => F.svg(372, 190, kjede("M30 120C22 60 70 30 92 58S66 112 96 118S146 92 128 60S84 40 100 84S150 140 112 146S58 140 62 100", "#2f74d6") + ["M84 66L110 78", "M80 108L104 98", "M118 116L128 96"].map(d => `<path d="${d}" stroke="${fv("rod")}" stroke-width="3" stroke-dasharray="3 4"/>`).join("") + F.linje(164, 90, 214, 90, { b: 3, pil: true, f: "lilla" }) + F.tx(189, 64, "varme", { s: 13 }) + F.tx(189, 80, "eller pH", { s: 13 }) + kjede("M230 128C246 86 254 150 270 118S286 58 300 90S312 150 328 110S346 60 358 84", "#2f74d6") + F.tx(88, 178, "foldet, virker", { s: 14 }) + F.tx(296, 178, "utfoldet, virker ikke", { s: 14 }), { alt: "Et foldet protein mister formen sin når det varmes eller pH endres mye", maks: 480 });
+const elf = (ladn) => F.svg(372, 130, `<rect x="44" y="34" width="284" height="52" rx="8" fill="${fv("bla")}" fill-opacity=".1" stroke="${fv("bla")}" stroke-width="1.8"/>` + `<circle cx="22" cy="60" r="15" fill="${fv("rod")}"/><circle cx="350" cy="60" r="15" fill="#33415f"/>` + F.tx(22, 66, "+", { s: 20, f: "#fff" }) + F.tx(350, 66, "−", { s: 20, f: "#fff" }) + `<path d="M186 34V86" stroke="#8a8fa3" stroke-width="2" stroke-dasharray="4 4"/>` + F.tx(186, 108, "prøven settes på her", { s: 13 }) + (ladn === undefined ? "" : `<circle cx="${186 + (ladn < 0 ? -78 : ladn > 0 ? 78 : 0)}" cy="60" r="12" fill="${fv("lilla")}"/>` + (ladn ? F.linje(186 + (ladn < 0 ? -16 : 16), 60, 186 + (ladn < 0 ? -58 : 58), 60, { b: 3, pil: true, f: "lilla" }) : "")), { alt: "Gel mellom en positiv og en negativ pol" + (ladn === undefined ? "" : ladn < 0 ? ". Stoffet går mot den positive polen" : ladn > 0 ? ". Stoffet går mot den negative polen" : ". Stoffet står stille"), maks: 480 });
+FIG.elf = () => elf();
+const PI_ = rader(R`glysin # 6.0
+alanin # 6.0
+valin # 6.0
+serin # 5.7
+cystein # 5.1
+histidin # 7.6
+lysin # 9.7
+arginin # 10.8
+asparaginsyre # 2.8
+glutaminsyre # 3.2`).map(([a, b]) => [a, +b]);
+const ladO = (n, r) => { const [a, p] = r.av(PI_), k = r.hel(0, 3), pH = k === 0 ? p : r.av([1, 2, 4, 5, 7, 8, 9, 11, 12, 13].filter(x => Math.abs(x - p) > .8)), L = pH === p ? 0 : pH < p ? 1 : -1, tP = tall(pH, 1);
+  if (n >= 2 && r.sjanse(.5)) return { type: "valg", sp: `${stor(a)} har isoelektrisk punkt ${tall(p, 1)}. Hvor beveger den seg i en elektroforese ved pH ${tP}?`, fig: elf(), valg: ["mot den positive polen", "mot den negative polen", "den står stille"], svar: L > 0 ? "mot den negative polen" : L < 0 ? "mot den positive polen" : "den står stille", hint: "Finn først ladningen. Er pH over eller under pI?", losning: { t: L ? `pH ${tP} er ${L > 0 ? "lavere" : "høyere"} enn pI, så den er mest **${L > 0 ? "positiv" : "negativ"}** og går mot motsatt ladning.` : "Ved pI er ladningen til sammen null, så den **står stille**.", f: elf(L) } };
+  return { type: "valg", sp: `${stor(a)} har isoelektrisk punkt ${tall(p, 1)}. Hvilken ladning har den mest av ved pH ${tP}?`, valg: ["positiv", "null til sammen", "negativ"], svar: L > 0 ? "positiv" : L < 0 ? "negativ" : "null til sammen", hint: "I sur løsning tar aminosyren opp protoner. I basisk gir den fra seg protoner.", losning: { t: L ? `pH ${tP} er ${L > 0 ? "**under** pI: det er mange protoner, og aminosyren tar opp noen. Da blir den **positiv**" : "**over** pI: aminosyren gir fra seg protoner. Da blir den **negativ**"}.` : "pH er lik pI, og da er det like mye pluss som minus.", f: FIG.zwitter() } }; };
+const AS = rader(R`glysin # Gly # 75.07
+alanin # Ala # 89.09
+valin # Val # 117.15
+serin # Ser # 105.09
+fenylalanin # Phe # 165.19
+cystein # Cys # 121.16
+lysin # Lys # 146.19
+leucin # Leu # 131.17`).map(([a, k, m]) => ({ a, k, m: +m }));
+const pepO = (n, r) => { const k = n < 3 ? r.hel(0, 1) : r.hel(0, 3); if (k === 0) { const a = r.hel(5, 95), c = n < 3 ? 1 : r.hel(1, 4), tot = a * c; return { type: "tall", sp: c === 1 ? `Hvor mange vannmolekyler spaltes av når ${a} aminosyrer blir til én kjede?` : `Et protein har ${tot} aminosyrer fordelt på ${c} kjeder. Hvor mange peptidbindinger har det?`, svar: tot - c, hint: "Tegn tre aminosyrer. Hvor mange bindinger er det mellom dem?", hvis: { [heltall(tot)]: "I hver kjede er det én binding færre enn det er aminosyrer." }, losning: { t: c === 1 ? `Det er én binding mellom hvert par av naboer: ${a} − 1 = **${a - 1}**. Hver binding gir ett vannmolekyl.` : `Hver kjede har én binding færre enn aminosyrer: ${tot} − ${c} = **${tot - c}**.`, f: F.bilde("peptidbinding") } }; }
+  if (k === 1) { const l = r.trekk(AS, n < 3 ? 2 : 3), s = l.reduce((a, x) => a + x.m, 0), v = l.length - 1, x = s - v * 18.02; return reg(`${l.map(q => `${stor(q.a)}: ${tall(q.m, 2)} g/mol`).join("\n")}\n\nHva er den molare massen til ${["dipeptidet", "tripeptidet"][v - 1]} **${l.map(q => q.k).join("–")}**? Vann har 18,02 g/mol.`, x, "d2", "g/mol", [[`\\text{sum} = ${l.map(q => tall(q.m, 2)).join(" + ")} = ${tall(s, 2)}`], [`${v === 1 ? "" : v + " \\cdot "}18,02 = ${tall(v * 18.02, 2)}`, `${v === 1 ? "ett vannmolekyl" : "to vannmolekyler"} er spaltet av`], [`M = ${tall(s, 2)} - ${tall(v * 18.02, 2)} = ${tall(x, 2)}\\text{ g/mol}`]], { tol: .03, hint: "Legg sammen, og trekk fra vannet som spaltes av.", feil: [[s, "Du glemte vannet som spaltes av."], ...(v > 1 ? [[s - 18.02, "Det spaltes av ett vannmolekyl per binding."]] : [])], kt: "pep" }); }
+  if (k === 2) { const m = r.hel(3, 5), f = [1, 1, 2, 6, 24, 120][m], l = r.trekk(AS, m).map(x => x.k); return { type: "tall", sp: `Hvor mange ulike kjeder kan lages av ${og(l)} når hver av dem brukes nøyaktig én gang?`, svar: f, hint: "Hvor mange valg er det for den første plassen? Og den neste?", hvis: { [String(m)]: "Det er antall aminosyrer. Tell rekkefølgene.", [String(m ** m)]: "Hver aminosyre kan bare brukes én gang." }, losning: `${Array.from({ length: m }, (_, i) => m - i).join(" · ")} = **${f}**. Gly–Ala er ikke det samme som Ala–Gly, for kjeden har en aminoende og en karboksylende.` }; }
+  const a = r.hel(6, 60) * 10; return reg(`Et protein har ${a} aminosyrer. I snitt bidrar hver av dem med 110 g/mol i kjeden. Omtrent hvor stor er den molare massen?`, a * 110, 2, "g/mol", [[`M \\approx ${a} \\cdot 110\\text{ g/mol} = ${gf(a * 110, 2)}\\text{ g/mol}`]], { hel: true, tol: a * 110 * .03, hint: "Gang antallet med snittet.", kt: "prot" }); };
+const BINDP = rader(R`cystein # cystein # disulfidbinding # SH-gruppene mister hydrogen og danner en ekte binding, S–S. Den er sterkest.
+lysin # asparaginsyre # ionebinding # Lysin er positiv og asparaginsyre negativ ved vanlig pH.
+arginin # glutaminsyre # ionebinding # Arginin er positiv og glutaminsyre negativ ved vanlig pH.
+serin # serin # hydrogenbinding # Begge har en OH-gruppe.
+serin # treonin # hydrogenbinding # Begge har en OH-gruppe.
+valin # fenylalanin # hydrofobe krefter # Begge har upolare sidegrupper som samles inni proteinet, bort fra vannet.
+leucin # valin # hydrofobe krefter # Begge har upolare sidegrupper som samles inni proteinet, bort fra vannet.`);
+const SG = { cystein: "–CH₂–SH", lysin: "–(CH₂)₄–NH₃⁺", asparaginsyre: "–CH₂–COO⁻", arginin: "en lang gruppe med pluss ytterst", glutaminsyre: "–CH₂–CH₂–COO⁻", serin: "–CH₂–OH", treonin: "–CH(OH)–CH₃", valin: "–CH(CH₃)₂", fenylalanin: "–CH₂ med en benzenring", leucin: "–CH₂–CH(CH₃)₂" };
+const bindO = (n, r) => { const [a, b, s, f] = r.av(BINDP); return { type: "valg", sp: `To sidegrupper kommer nær hverandre når kjeden folder seg:\n\n${stor(a)}: ${SG[a]}\n${a === b ? "En til av samme slag" : stor(b) + ": " + SG[b]}\n\nHva holder dem sammen?`, valg: ["disulfidbinding", "ionebinding", "hydrogenbinding", "hydrofobe krefter"], svar: s, hint: "Se på gruppene ytterst: ladning, OH, SH eller bare C og H?", losning: { t: f, f: F.bilde("proteinstruktur", { lys: ["tertiar"] }) } }; };
+lag({
+  id: "kj2-proteiner", navn: "Aminosyrer og proteiner", ikon: "🥚", om: "Hvordan aminosyrer blir til proteiner, og hva som ødelegger formen.",
+  forklar: () => [
+    { t: "Stek et egg, og det blennende gjennomsiktige blir hvitt og fast. Du har ikke tilført noe annet enn varme. Proteinene har mistet **formen** sin. For å skjønne hvordan det går til, må vi se hva de er bygget av.", f: FIG.denat() },
+    { t: "Byggeklossene er **aminosyrer**. Alle har en aminogruppe, en karboksylgruppe og en **sidegruppe** (R). Kroppen bruker 20 ulike, og det er bare sidegruppen som skiller dem.", f: molRad("glysin", "alanin", "serin") },
+    { t: "Aminosyren er både syre og base. Protonet hopper fra COOH til NH₂, så den får pluss og minus på hver sin ende. Det kalles et **zwitterion**. pH bestemmer ladningen. Ved **isoelektrisk punkt** (pI) er den null til sammen.", f: FIG.zwitter() },
+    { t: "Aminosyrer kobles ved **kondensasjon**: karboksylgruppen til den ene og aminogruppen til den neste mister vann, og det dannes en **peptidbinding**. Når vi fordøyer mat, går det motsatt vei: **hydrolyse**. Trykk på delene.", f: F.bilde("peptidbinding", { utforsk: true }) },
+    { t: "Et protein har opptil fire nivåer. Rekkefølgen (**primær**) bestemmer hvordan kjeden folder seg. Hydrogenbindinger gir spiraler og flak (**sekundær**). Sidegruppene trekker kjeden sammen (**tertiær**). Noen har flere kjeder (**kvartær**).", f: F.bilde("proteinstruktur", { utforsk: true }) },
+    { t: "Hva holder formen på plass? **Hydrofobe** grupper gjemmer seg innerst, bort fra vannet. Motsatte ladninger tiltrekker hverandre. OH-grupper lager hydrogenbindinger. To cystein lager en ekte S–S-binding. De fleste kreftene er svake, men det er mange av dem.", f: F.tabell([["Kraft", "Mellom"], ["hydrofobe krefter", "upolare grupper"], ["hydrogenbinding", "for eksempel OH og OH"], ["ionebinding", "+ og −"], ["disulfidbinding", "to cystein"]]) },
+    { t: "**Varme** får kjeden til å riste til bindingene ryker. Endret **pH** fjerner ladninger, så ionebindinger forsvinner. **Alkohol** forstyrrer det upolare innerst. Proteinet **denatureres**. Peptidbindingene er hele, så rekkefølgen er den samme.", f: F.flyt(["foldet protein", "varme, pH eller alkohol", "svake bindinger ryker", "formen er borte", "proteinet virker ikke"], { farger: ["gronn", "gul", "oransje", "rod", "rod"] }) },
+    { t: "Husk: aminosyrer kobles med **peptidbindinger** og avgir vann. Rekkefølgen bestemmer formen, og **formen bestemmer hva proteinet kan gjøre**. Denaturering ødelegger formen, hydrolyse ødelegger kjeden." }
+  ],
+  B: R`aminosyre # molekyl med både en aminogruppe og en karboksylgruppe
+peptidbinding # bindingen mellom to aminosyrer i en kjede
+zwitterion # molekyl med både pluss og minus, men null ladning til sammen
+isoelektrisk punkt # den pH-verdien der ladningen til sammen er null
+primærstruktur # rekkefølgen av aminosyrer i kjeden
+sekundærstruktur # spiraler og flak holdt sammen av hydrogenbindinger
+denaturering # proteinet mister formen, men kjeden er hel
+disulfidbinding # binding mellom svovelatomene i to cystein`,
+  Q: R`1 # Hvilke to grupper har alle aminosyrer? # aminogruppe og karboksylgruppe # hydroksylgruppe og fosfatgruppe | aldehydgruppe og aminogruppe | karboksylgruppe og estergruppe # Navnet sier det: *amino* og *syre*. # Se på ordet aminosyre. # b:peptidbinding
+1 # Hva spaltes av når to aminosyrer kobles sammen? # vann # oksygen | karbondioksid | ammoniakk # Det er en kondensasjon. # Hva pleier å gå av i en kondensasjon? # b:peptidbinding
+1 # Hva skiller de 20 aminosyrene fra hverandre? # sidegruppen # aminogruppen | karboksylgruppen | antall peptidbindinger # Resten av molekylet er likt. # Hva er R i den generelle formelen?
+1 # Hva skjer med et protein når det denatureres? # Det mister formen sin # Kjeden deles i aminosyrer | Rekkefølgen av aminosyrer endres | Det får en ekstra kjede # Peptidbindingene er hele, men de svake bindingene ryker. # Tenk på et stekt egg. # denat
+2 # Hva holder α-heliksen sammen? # hydrogenbindinger mellom peptidbindingene # disulfidbindinger mellom cystein | ionebindinger mellom sidegruppene | peptidbindinger på tvers av spiralen # N–H i én peptidbinding binder seg til C=O lenger ned i kjeden. # Hvilken svak binding er mellom N–H og O=C? # b:proteinstruktur?sekundar
+2 # Hvor finner vi helst upolare sidegrupper i et protein i vann? # inni proteinet # utenpå proteinet | bare i endene av kjeden | i vannet rundt # De skyr vannet og samler seg i midten. # Hvor er det minst vann?
+2 # Hva er forskjellen på hydrolyse og denaturering av et protein? # Hydrolyse bryter peptidbindingene # Denaturering bryter peptidbindingene | Hydrolyse bryter bare hydrogenbindinger | Det er to ord for det samme # Denaturering ødelegger formen, og hydrolyse ødelegger kjeden. # Hva blir igjen etterpå?
+2 # Hvorfor har glysin høyere smeltepunkt (over 230 °C) enn andre stoffer på samme størrelse? # Det består av ioner i fast form # Det har svært mange elektroner | Det har en lang karbonkjede | Det har en dobbeltbinding # Zwitterionene sitter i et gitter med pluss mot minus, nesten som et salt. # Hvilken ladning har endene?
+3 # Hvorfor denatureres et protein når pH endres mye? # Sidegruppene får andre ladninger # Peptidbindingene fordamper | Aminosyrene bytter rekkefølge | Proteinet får flere karbonatomer # Når en gruppe mister ladningen sin, forsvinner ionebindingen den var med i. # Hva gjør protoner med ladde grupper?
+3 # Hvorfor er proteiner minst løselige ved sitt isoelektriske punkt? # De frastøter ikke hverandre og klumper seg # De blir mye tyngre da | De mister alle hydrogenbindinger | De blir spaltet av vannet # Uten ladning til sammen er det ingenting som holder dem fra hverandre. Slik skiller melk seg når den blir sur. # Hva gjør like ladninger med hverandre?
+3 # Hvorfor kan ett bytte av aminosyre ødelegge et protein? # Det kan folde seg annerledes # Kjeden blir alltid kortere | Alle de andre byttes også | Det får dobbelt så stor masse # I sigdcelleanemi er én glutaminsyre byttet med valin i hemoglobin. En ladd gruppe er blitt upolar. # Hva bestemmer formen?
+3 # Hva slags binding ødelegges og lages på nytt når man tar permanent i håret? # disulfidbindinger # peptidbindinger | esterbindinger | ionebindinger mellom metaller # Hårproteinet keratin har mange S–S-bindinger, som holder på formen. # Hår inneholder mye svovel.
+4 # Ceviche er rå fisk i limesaft. Fisken blir hvit og fast uten varme. Hvorfor? # Syren denaturerer proteinene # Syren koker fisken med kjemisk varme | Limesaften fjerner proteinene | Fisken fryser i syren # Lav pH endrer ladningene, så proteinene folder seg ut. Bakterier drepes ikke like sikkert som ved koking. # Hva gjør lav pH med ladde sidegrupper?
+4 # Et protein har pI = 4,7. Hvilken ladning har det i blod med pH 7,4? # negativ # positiv | null | det veksler # pH er over pI, så proteinet har gitt fra seg protoner. Det gjelder albumin i blodet. # Er pH over eller under pI?
+4 # Hvorfor desinfiserer en blanding av 70 % alkohol og vann bedre enn ren alkohol? # Vannet hjelper alkoholen inn i cellen # Vannet drukner bakteriene | Ren alkohol fordamper ikke | Ren alkohol mangler OH-grupper # Ren alkohol gjør at proteinene ytterst størkner fort og stenger veien. Vann gjør også denatureringen lettere. # Hvor må alkoholen for å virke?
+4 # Et enzym fra en varm kilde tåler 90 °C. Hva er mest sannsynlig i det? # flere ionebindinger og S–S-bindinger # færre aminosyrer enn vanlig | bare upolare sidegrupper | ingen tertiærstruktur # Flere bindinger mellom delene av kjeden holder formen på plass ved høy temperatur. # Hva må til for å tåle mer risting?
+5 # Et protein behandles med varme og kjøles. Aktiviteten kommer tilbake. Hva forteller det? # Rekkefølgen inneholder oppskriften på formen # Proteinet ble aldri påvirket av varmen | Varmen laget nye aminosyrer | Peptidbindingene ble brutt og laget igjen # Christian Anfinsen viste dette med et lite enzym, og fikk Nobelprisen i kjemi i 1972. Store proteiner klumper seg ofte i stedet. # Hva var helt hele tiden?
+5 # Et tripeptid hydrolyseres delvis og gir Gly–Ala og Ala–Val. Hva er rekkefølgen? # Gly–Ala–Val # Ala–Gly–Val | Ala–Val–Gly | Val–Ala–Gly # Bitene overlapper i Ala. # Finn det som er felles i de to bitene.
+5 # Du skal skille lysin (pI 9,7) og asparaginsyre (pI 2,8) med elektroforese. Hvilken pH er best? # pH 6 # pH 1 | pH 13 | pH 9,7 # Da er lysin positiv og asparaginsyre negativ, så de går hver sin vei. # Når har de motsatt ladning? # elf`,
+  T: [{ sp: "Hva slags sidegruppe er dette?", kurver: ["Upolar", "Polar uten ladning", "Ladd ved pH 7"], hva: ["upolare", "polare uten ladning", "ladde ved pH 7"], fra: 2, enkel: true, hint: "Bare C og H er upolart. COOH og NH₂ er ladde ved pH 7.", ting: R`0 # ~CH3~ (alanin) # Bare C og H # 1
+0 # ~CH(CH3)2~ (valin) # Bare C og H # 1
+0 # en benzenring på ~CH2~ (fenylalanin) # Bare C og H # 1
+1 # ~CH2OH~ (serin) # OH gir hydrogenbinding # 1
+1 # ~CH(OH)CH3~ (treonin) # OH gir hydrogenbinding # 1
+1 # ~CH2CONH2~ (asparagin) # Amidgruppen er polar, men ikke ladd # 1
+2 # ~CH2COOH~ (asparaginsyre) # Den gir fra seg et proton og blir negativ # 1
+2 # ~CH2CH2COOH~ (glutaminsyre) # Den gir fra seg et proton og blir negativ # 1
+2 # ~CH2CH2CH2CH2NH2~ (lysin) # Den tar opp et proton og blir positiv # 1` }, { sp: "Hva skjer med proteinet?", sort: "Hva fører dette til for proteinet?", kurver: ["Formen endres (denaturering)", "Kjeden deles (hydrolyse)"], hva: ["denaturering", "hydrolyse"], til: 4, enkel: true, hint: "Ryker de svake bindingene, eller peptidbindingene?", ting: R`0 # egg stekes i panna # Varme bryter svake bindinger # 1
+0 # eggehvite piskes til skum # Proteinene foldes ut på overflaten av boblene # 1
+0 # fisk legges i sitronsaft # Lav pH endrer ladningene # 1
+0 # hendene spriteres # Alkoholen denaturerer proteinene i bakteriene # 1
+1 # pepsin virker på kjøtt i magen # Enzymet klipper peptidbindinger # 1
+1 # vaskemiddel med protease fjerner blodflekker # Enzymet klipper proteinet i biter # 1
+1 # protein kokes lenge i sterk syre # Syren er katalysator for hydrolysen # 1
+1 # fersk ananas løser opp gelatin # Enzymet bromelain klipper kjeden # 1` }],
+  K: R`2 # Sett nivåene i rekkefølge, fra det enkleste. # rekkefølgen av aminosyrer | spiraler og flak | hele kjedens form | flere kjeder sammen # Primær betyr først.
+3 # Hva skjer når et egg stekes? # molekylene rister mer | svake bindinger ryker | kjedene folder seg ut | kjedene floker seg i hverandre # Begynn med hva varme er.`,
+  S: R`1 # Peptidbindinger dannes ved kondensasjon # Peptidbindinger dannes ved hydrolyse
+1 # Rekkefølgen av aminosyrer er primærstrukturen # Rekkefølgen av aminosyrer er tertiærstrukturen
+2 # Under pI er aminosyren mest positiv # Under pI er aminosyren mest negativ
+3 # Upolare grupper samles inni proteinet # Upolare grupper sitter helst ytterst mot vannet
+4 # Denaturering lar peptidbindingene være hele # Denaturering bryter peptidbindingene
+5 # Disulfidbindinger er sterkere enn hydrogenbindinger # Hydrogenbindinger er sterkere enn disulfidbindinger`,
+  P: [["peptidbinding", "amino karboksyl side vann peptid"], ["proteinstruktur", "primar sekundar tertiar kvartar"]], vP: 1.5, vekt: 5,
+  E: [[1, 5, 2, ladO], [1, 5, 2, pepO], [2, 5, 1.5, bindO]]
+});
+
+/* ============================== KARBOHYDRATER OG FETT ============================== */
+const SUK = rader(R`glukose # monosakkarid # Én ring med seks karbonatomer
+fruktose # monosakkarid # Én sukkerenhet, som finnes i frukt
+galaktose # monosakkarid # Én sukkerenhet, en del av melkesukker
+deoksyribose # monosakkarid # Én enhet med fem karbonatomer, i DNA
+sukrose # disakkarid # Glukose og fruktose, vanlig sukker
+laktose # disakkarid # Glukose og galaktose, melkesukker
+maltose # disakkarid # To glukoseenheter, maltsukker
+stivelse # polysakkarid # Lange kjeder av α-glukose
+cellulose # polysakkarid # Lange kjeder av β-glukose
+glykogen # polysakkarid # Sterkt forgrenet, lager i lever og muskler`);
+const polyO = (n, r) => { const k = n < 3 ? 0 : r.hel(0, 3); if (k === 0) { const m = r.hel(3, 60); return { type: "tall", sp: r.av([`En kjede har ${m} glukoseenheter. Hvor mange vannmolekyler trengs for å dele den helt opp i glukose?`, `${m} glukosemolekyler kobles til én kjede. Hvor mange vannmolekyler spaltes av?`]), svar: m - 1, hint: "Hvor mange bindinger er det mellom enhetene?", hvis: { [String(m)]: "Det er én binding færre enn det er enheter." }, losning: { t: `Det er ${m} − 1 = **${m - 1}** glykosidbindinger, og hver av dem hører sammen med ett vannmolekyl.`, f: F.bilde("karbohydrat") } }; }
+  if (k === 1) { const m = r.hel(4, 40) * 50, M = m * 162.14; return reg(`I snitt har en stivelseskjede ${m} glukoseenheter. Hver enhet i kjeden er ~C6H10O5~ med 162,14 g/mol. Hva er den molare massen til kjeden? Se bort fra endene.`.replace("~C6H10O5~", kjem("C6H10O5")), M, 3, "g/mol", [[`M = ${m} \\cdot 162,14\\text{ g/mol} = ${gf(M, 3)}\\text{ g/mol}`]], { tol: M * .006, hel: true, hint: "Enheten mangler et vannmolekyl sammenlignet med glukose.", feil: [[m * 180.16, "Du brukte fri glukose. Det er spaltet av ett vannmolekyl per enhet."]], kt: "poly" }); }
+  if (k === 2) { const m = r.des(12, 95, 1), x = m / 162.14 * 180.16; return reg(`${tall(m, 1)} g stivelse hydrolyseres helt til glukose. Hvor mye glukose blir det?\n\n${kjem("C6H10O5")} i kjeden: 162,14 g/mol. Glukose: 180,16 g/mol.`, x, 3, "g", [[`n = \\frac{${tall(m, 1)}\\text{ g}}{162,14\\text{ g/mol}} = ${gf(m / 162.14, 4)}\\text{ mol}`], [`m = ${gf(m / 162.14, 4)} \\cdot 180,16 = ${gf(x, 3)}\\text{ g}`, "vannet er blitt en del av glukosen"]], { hel: true, tol: x * .006, hint: "Hver enhet gir ett glukosemolekyl og tar opp ett vannmolekyl.", feil: [[m, "Husk vannet som tas opp i hydrolysen."]], kt: "stiv" }); }
+  const a = r.hel(3, 5), f = ["", "", "", "tre", "fire", "fem"][a], F0 = (c, h, o) => kjem(`C${c}H${h}O${o}`); return { type: "valg", sp: `${stor(f)} glukosemolekyler, ${kjem("C6H12O6")}, kobles til en kjede. Hva er formelen?`, svar: F0(6 * a, 12 * a - 2 * (a - 1), 6 * a - (a - 1)), feil: [F0(6 * a, 12 * a, 6 * a), F0(6 * a, 12 * a - 2 * a, 6 * a - a), F0(6 * a, 12 * a - 2, 6 * a - 1)], hint: "Gang formelen, og trekk fra ett vannmolekyl for hver binding.", losning: `${a} · ${kjem("C6H12O6")} = ${F0(6 * a, 12 * a, 6 * a)}. Så trekker vi fra ${a - 1} ${kjem("H2O")}: **${F0(6 * a, 12 * a - 2 * (a - 1), 6 * a - (a - 1))}**.` }; };
+const FS = rader(R`palmitinsyre # 16 # 0 # 63
+stearinsyre # 18 # 0 # 69
+oljesyre # 18 # 1 # 13
+linolsyre # 18 # 2 # -5
+α-linolensyre # 18 # 3 # -11
+laurinsyre # 12 # 0 # 44`).map(([s, c, d, t]) => ({ s, c: +c, d: +d, t: +t }));
+const fettO = (n, r) => { if (r.sjanse(.5)) { const l = r.trekk(FS, 3), d = l.reduce((a, x) => a + x.d, 0); return { type: "tall", sp: `Et fettmolekyl har tre fettsyrer:\n\n${l.map(x => `${stor(x.s)}: ${x.d === 0 ? "ingen dobbeltbindinger" : x.d + " dobbeltbinding" + (x.d > 1 ? "er" : "")}`).join("\n")}\n\nHvor mange ${kjem("H2")}-molekyler trengs for å gjøre fettet helt mettet?`, svar: d, hint: "Ett hydrogenmolekyl adderes til hver dobbeltbinding.", losning: { t: `${l.map(x => x.d).join(" + ")} = **${d}**. Hver dobbeltbinding tar opp ett ${kjem("H2")} i en addisjon.`, f: F.bilde("fett") } }; }
+  let l; do { l = r.trekk(FS, 3).sort((a, b) => a.t - b.t); } while (new Set(l.map(x => x.t)).size < 3); return { type: "rekke", sp: `Sett fettsyrene etter smeltepunkt, **lavest først**.\n\n${l.slice().sort((a, b) => a.s < b.s ? -1 : 1).map(x => `${stor(x.s)}: ${x.c} C, ${x.d === 0 ? "ingen C=C" : x.d + " C=C (cis)"}`).join("\n")}`, svar: l.map(x => x.s), hint: "Knekk i kjeden gir dårlig pakking. Lengre kjede gir sterkere krefter.", losning: { t: `${l.map(x => `${stor(x.s)}: ${heltall(x.t)} °C`).join("\n")}\n\nHver cis-dobbeltbinding gir en knekk, så molekylene pakker seg dårligere.`, f: F.bilde("fett") } }; };
+lag({
+  id: "kj2-karbohydrat", navn: "Karbohydrater og fett", ikon: "🍞", om: "Hvorfor brød gir energi, trær står rett opp og olje er flytende.",
+  forklar: () => [
+    { t: "Potet og papir består nesten av det samme: lange kjeder av glukose. Den ene kan du spise deg mett på, den andre går rett gjennom deg. Hele forskjellen er hvilken vei **én** binding peker.", f: F.bilde("karbohydrat") },
+    { t: "Sukker finnes i tre størrelser: **monosakkarider** er én enhet, **disakkarider** er to, og **polysakkarider** er mange. Vanlig sukker er sukrose: glukose og fruktose koblet sammen.", f: F.strek("sukrose", { navn: true }) },
+    { t: "I vann er glukose mest på **ringform**. Når ringen lukkes, kan OH-gruppen på karbonatom 1 havne på to måter: **α** eller **β**. Formene går over i hverandre hele tiden, så lenge glukosen er fri.", f: molRad("alfaglukose", "glukose") },
+    { t: "Enhetene kobles med **glykosidbinding**, og vann spaltes av. Med α-glukose blir kjeden en spiral: **stivelse**. Med β blir den rett: **cellulose**. Rette kjeder ligger tett og holdes sammen av hydrogenbindinger. Slik blir tre sterkt. Trykk på delene.", f: F.bilde("karbohydrat", { utforsk: true }) },
+    { t: "Kroppen deler stivelse med **hydrolyse**: enzymet amylase setter vann inn i bindingene. Amylase passer bare til α-bindinger, så cellulose blir til fiber. Kuer får hjelp av mikrober i vomma.", f: steg([[ktx("C12H22O11 + H2O -> 2 C6H12O6"), "maltose og vann blir til to glukose"]]) },
+    { t: "Noen sukkerarter er **reduserende**: ringen kan åpne seg og få en aldehydgruppe, som kan oksideres. Glukose er det, sukrose ikke, for der er begge de aktive karbonatomene brukt i bindingen. Fehlings væske går fra blå til rødbrun.", f: F.strek("glukosekjede", { navn: true }) },
+    { t: "**Fett** er ikke en polymer, men en ester av glyserol og tre fettsyrer. **Mettede** fettsyrer er rette og pakker seg tett: smør. **Umettede** har knekk: olje. Oksygen i lufta angriper dobbeltbindingene, og da blir fettet harskt.", f: F.bilde("fett", { utforsk: true }) },
+    { t: "Husk: glykosidbinding og esterbinding dannes ved **kondensasjon** og brytes ved **hydrolyse**. **α** gir stivelse, **β** gir cellulose. Cis-dobbeltbindinger gir knekk og lavere smeltepunkt." }
+  ],
+  B: R`monosakkarid # sukker med bare én enhet, for eksempel glukose
+disakkarid # to sukkerenheter koblet sammen
+polysakkarid # lang kjede av sukkerenheter
+glykosidbinding # bindingen mellom to sukkerenheter
+reduserende sukker # sukker som kan oksideres fordi ringen kan åpnes til et aldehyd
+stivelse # lager av glukose i planter, med α-bindinger
+cellulose # bygger opp celleveggen i planter, med β-bindinger
+triglyserid # ester av glyserol og tre fettsyrer`,
+  Q: R`1 # Hva er stivelse bygget av? # glukose # fruktose | aminosyrer | fettsyrer # Stivelse og cellulose består begge bare av glukose. # Hva får du når stivelse fordøyes? # b:karbohydrat
+1 # Hvorfor kan vi ikke fordøye cellulose? # Vi mangler enzymet som bryter β-bindingene # Cellulose inneholder ikke glukose | Cellulose er giftig for kroppen | Cellulose er for lett til å bli i magen # Amylase passer bare til α-bindinger. # Tenk på enzymer og form. # b:karbohydrat
+1 # Hva er fett kjemisk sett? # en ester # et amid | et aldehyd | en eter # Tre fettsyrer er bundet til glyserol. # Hva får du av en syre og en alkohol? # b:fett
+1 # Hva er forskjellen på en mettet og en umettet fettsyre? # Den umettede har minst én dobbeltbinding # Den mettede har flest dobbeltbindinger | Den umettede har ikke noe hydrogen | Den mettede har kortere kjede # Mettet betyr full av hydrogen. # Hva er kjeden mettet med?
+2 # Hvilken test viser stivelse? # jod-kaliumjodidløsning blir blåsvart # Fehlings væske blir rødbrun | bromvann blir fargeløst | lakmus blir rødt # Jod legger seg inne i spiralen. # Hvilken test bruker formen på kjeden?
+2 # Hva skjer i en hydrolyse av sukrose? # Det dannes glukose og fruktose # Det dannes to glukose | Det dannes glukose og galaktose | Det dannes stivelse # Bier gjør dette med nektar. Blandingen er søtere enn sukrosen var. # Hva er sukrose satt sammen av? # s:sukrose
+2 # Hvor lagrer dyr glukose som polysakkarid? # som glykogen i lever og muskler # som cellulose i huden | som stivelse i blodet | som sukrose i beina # Glykogen er sterkt forgrenet, så mange enzymer kan arbeide samtidig. # Hva heter dyrenes stivelse?
+2 # Hvorfor er olivenolje flytende og smør fast ved romtemperatur? # Oljen har flere fettsyrer med knekk # Oljen har lengre fettsyrer | Smør inneholder ikke estere | Smør har flere dobbeltbindinger # Cis-dobbeltbindinger gir knekk, så molekylene pakker seg dårlig. # Hvordan ser en umettet fettsyre ut? # b:fett
+3 # Hvorfor er glykogen mer forgrenet enn stivelse? # Dyr trenger glukosen raskere # Dyr kan ikke lage lange kjeder | Glykogen er laget av β-glukose | Glykogen må være uløselig i vann # Mange ender betyr at mange glukosemolekyler kan klippes av samtidig. # Hvor festes enzymene?
+3 # Hvorfor er sukrose ikke et reduserende sukker? # Ringene kan ikke åpne seg # Det inneholder ikke oksygen | Det har for få karbonatomer | Det er allerede oksidert # Bindingen går mellom de to karbonatomene som ellers kunne blitt til en aldehyd- eller ketongruppe. # Hva må til for å få en aldehydgruppe? # s:sukrose
+3 # Hvorfor er bomull så sterkt? # Rette kjeder holdes sammen av hydrogenbindinger # Kjedene er korte og ligger i spiral | Bomull har S–S-bindinger mellom kjedene | Glukosen er blitt til metallioner # Bomull er nesten ren cellulose. Hver hydrogenbinding er svak, men det er svært mange. # Hva slags form har celluloseskjeden?
+3 # Hvorfor blir brød søtere når du tygger lenge? # Amylase i spyttet bryter ned stivelsen # Brødet slipper ut sukker som var gjemt | Syre i munnen lager sukrose | Tennene knuser glukosen # Det dannes maltose, som smaker søtt. Dette kan du trygt prøve selv. # Hvilket enzym finnes i spytt?
+4 # Margarin ble før laget ved delvis å herde olje med hydrogen. Hva var problemet? # Det ble dannet transfett # Det ble for mange dobbeltbindinger | Fettet ble til protein | Oljen ble flytende igjen # Noen cis-bindinger ble til trans. Det øker risikoen for hjerte- og karsykdom, så mengden er regulert i dag. # Hva kan skje med cis på katalysatoren?
+4 # Laktoseintolerante tåler ofte laktosefri melk. Hva er gjort med melken? # Laktosen er delt i glukose og galaktose # Laktosen er byttet med stivelse | Melken er kokt til laktosen fordampet | Proteinene er tatt ut # Enzymet laktase er tilsatt. Derfor smaker melken litt søtere. # Hva gjør enzymet laktase?
+4 # Hvordan påvirker lav temperatur fettet i membranen til fisk som lever i iskaldt vann? # De har mer umettet fett, som holder seg mykt # De har mer mettet fett, som holder på varmen | Membranen har ikke fett i kulde | Fettet byttes ut med stivelse # Mettet fett ville blitt stivt. Derfor er fet fisk en god kilde til omega-3. # Hva slags fett er flytende i kulde?
+4 # Du varmer stivelse og vann, og det tykner. Hva skjer? # Vann trenger inn mellom kjedene # Stivelsen blir til cellulose | Stivelsen fordamper | Glukosen kobles med esterbindinger # Hydrogenbindingene mellom kjedene brytes, og de binder vann i stedet. Slik lager vi saus. # Hva holder kjedene sammen før de varmes?
+5 # Et ukjent sukker gir ikke utslag med Fehlings væske. Etter koking med syre gir det utslag. Hva kan det være? # sukrose # glukose | fruktose | maltose # Syren hydrolyserer sukrose til glukose og fruktose, som begge er reduserende. # Hva gjør varm syre med en glykosidbinding?
+5 # To poteter står i kjøleskap og i romtemperatur. Den kalde smaker søtere etter noen uker. Hva er en god forklaring? # Enzymer har laget sukker av stivelsen # Kulden har laget ny stivelse | Vannet har fordampet, så stivelsen smaker søtt | Fett er blitt til sukker # Planten bryter ned stivelse i kulde. Sukkeret gir også mørkere farge når poteten stekes. # Hva kan bli til sukker i en potet?
+5 # Forskere vil lage drivstoff av halm. Hvorfor er det vanskeligere enn av mais? # Cellulose er tettpakket og vanskelig å hydrolysere # Halm inneholder ikke karbon | Halm består av fett | Mais inneholder ferdig etanol # Enzymene kommer dårlig til. Fordelen med halm er at den ikke er mat. # Hva er halm laget av?`,
+  T: [{ sp: "Er det et mono-, di- eller polysakkarid?", kurver: ["Monosakkarid", "Disakkarid", "Polysakkarid"], hva: ["monosakkarider", "disakkarider", "polysakkarider"], til: 3, enkel: true, hint: "Én, to eller mange enheter?", ting: SUK.map(([a, b, c]) => `${["monosakkarid", "disakkarid", "polysakkarid"].indexOf(b)} # ${a} # ${c} # 1`).join("\n") }, { sp: "Passer det til stivelse eller cellulose?", kurver: ["Stivelse", "Cellulose"], hva: ["stivelse", "cellulose"], fra: 2, enkel: true, hint: "Tenk på formen til kjeden og hva stoffet brukes til.", ting: R`0 # α-bindinger # Bindingen peker ned fra karbonatom 1 # 1
+0 # spiral # Kjeden krøller seg # 1
+0 # blir blåsvart med jod # Jod legger seg inni spiralen # 1
+0 # energilager i poteter # Planten henter ut glukose når den trenger det # 1
+0 # brytes ned av amylase # Enzymet passer til α-bindinger # 1
+1 # β-bindinger # Annenhver enhet er snudd # 1
+1 # rette kjeder # De ligger tett i fibrer # 1
+1 # celleveggen i planter # Den gjør planten stiv # 1
+1 # fiber i kosten # Vi mangler enzymet # 1
+1 # bomull og papir # Nesten ren cellulose # 1` }],
+  K: R`2 # Hva skjer med stivelsen i brød når du spiser? # amylase i spyttet begynner å dele kjeden | stivelsen deles videre i tynntarmen | maltose deles til glukose | glukose tas opp i blodet # Det starter i munnen.
+4 # Hvordan tester du om en løsning inneholder sukrose? # prøv med Fehlings væske: ikke utslag | varm en ny prøve med litt syre | nøytraliser | prøv igjen med Fehlings væske: utslag # Sukrose må deles først.`,
+  S: R`1 # Cellulose er bygget av glukose # Cellulose er bygget av fettsyrer
+1 # Umettet fett har dobbeltbindinger i kjeden # Mettet fett har dobbeltbindinger i kjeden
+2 # Glykosidbindinger brytes ved hydrolyse # Glykosidbindinger brytes ved addisjon
+3 # Cis-dobbeltbindinger senker smeltepunktet # Cis-dobbeltbindinger øker smeltepunktet
+4 # Sukrose er ikke reduserende # Sukrose er et reduserende sukker
+5 # α- og β-glukose går over i hverandre i vann # α- og β-glukose kan aldri gå over i hverandre`,
+  P: [["karbohydrat", "stivelse alfa enhet cellulose beta snudd"], ["fett", "glyserol ester mettet umettet dobbel"]], vP: 1.6, vekt: 5,
+  E: [[1, 5, 2.2, polyO], [1, 5, 1.8, fettO]]
 });
 }

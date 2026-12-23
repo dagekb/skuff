@@ -446,9 +446,9 @@ lag({
 3 # feilsøking # å finne og rette feil i programmet
 4 # algoritme # nøyaktig oppskrift på hvordan et problem løses
 4 # innrykk # mellomrom som viser hvilke linjer som hører sammen`,
-  K: `1 # Lag et program som koker egg. # legg egget i kjelen|hell i vann|slå på plata|vent til vannet har kokt i 8 minutter|slå av plata
+  K: `1 # Lag et program som koker egg. # hell vann i kjelen|legg egget oppi vannet|slå på plata|vent til vannet har kokt i 8 minutter|slå av plata
 2 # Slik lager du et godt program. # finn ut hva programmet skal gjøre|del oppgaven i små deler|skriv koden for én del|test om den virker|rett feil og ta neste del
-3 # Lag programmet som får lampa til å lyse når det er mørkt. # mål lyset|hvis lyset er under 20:|    slå på lampa|ellers:|    slå av lampa
+3 # Lag programmet som får lampa til å lyse når det er mørkt. # mål lyset|hvis lyset er under 20:|slå på lampa|ellers:|slå av lampa
 4 # Slik finner du en feil. # se hva som går galt|finn linja der det skjer|lag en gjetning om årsaken|endre bare én ting|kjør programmet på nytt`,
   Y: `1 # Et program blir kjørt [linje for linje|baklengs|i tilfeldig rekkefølge].
 2 # For å gjøre det samme mange ganger bruker vi en [løkke|variabel|sensor].
@@ -469,5 +469,258 @@ lag({
 1 # gripearm` }],
   X: [[3, 1, 5, robotkjorQ], [2.8, 1, 5, lokkeQ], [1.2, 3, 5, feilsokQ], [1.2, 1, 5, sensorQ]],
   rask: (r) => { if (r.sjanse(.5)) { const a = r.hel(2, 6), b = r.hel(2, 6), sv = a * b; return { q: `gjenta ${a} ganger: fram ${b}`, svar: String(sv), feil: [...new Set([a + b, sv + a, sv - 1, sv + 1])].filter(x => x !== sv).slice(0, 3).map(String) }; } const k = r.av([["Gjentar kode", "løkke", ["sensor", "skjerm", "batteri"]], ["Boks med en verdi", "variabel", ["løkke", "motor", "feil"]], ["Måler lys", "sensor", ["motor", "løkke", "høyttaler"]], ["Robotens hjerne", "prosessor", ["batteri", "hjul", "skjerm"]], ["Finne feil i koden", "feilsøking", ["fargelegging", "gjentakelse", "lading"]], ["Får hjul til å rulle", "motor", ["mikrofon", "sensor", "skjerm"]], ["Velger mellom to", "hvis/ellers", ["gjenta", "vent", "stopp"]], ["7 < 10 er", "sant", ["usant", "en feil", "en løkke"]], ["12 < 10 er", "usant", ["sant", "en sensor", "en løkke"]], ["Oppskrift på problem", "algoritme", ["batteri", "innrykk", "skjerm"]]]); return { q: k[0], svar: k[1], feil: k[2] }; }
+});
+
+/* ============================== NERVESYSTEMET ============================== */
+const LINJAL = [[5, .1], [10, .14], [15, .17], [20, .2], [25, .23], [30, .25]];
+const linjalFig = () => F.tabell([["Linjalen falt", "Reaksjonstid"], ...LINJAL.map(x => [`${x[0]} cm`, `${tall(x[1])} s`])]);
+const reaksjonQ = (r, n) => {
+  const v = r.hel(1, n < 2 ? 2 : n < 4 ? 3 : 4);
+  if (v === 1) { const [cm, s] = r.av(LINJAL); return { type: "tall", sp: `En venn slipper en linjal, og du griper den så fort du kan. Den falt ${cm} cm. Hva var **reaksjonstiden** din?`, fig: linjalFig(), svar: s, enhet: "s", losning: `Finn ${cm} cm i tabellen. Reaksjonstiden er **${tall(s)}** sekunder.`, hint: "Finn riktig rad i tabellen." }; }
+  if (v === 2) { const [a, b, c] = r.trekk(LINJAL, 3), N = r.trekk(["Amir", "Ella", "Jonas", "Sunniva", "Leah", "Mikkel"], 3), l = [a, b, c], best = l.reduce((p, q) => p[0] < q[0] ? p : q); return { type: "valg", sp: "Tre venner prøver å gripe en linjal som faller. Hvem reagerte **raskest**?", fig: F.tabell([["Navn", "Linjalen falt"], ...N.map((x, i) => [x, `${l[i][0]} cm`])]), valg: N, svar: N[l.indexOf(best)], losning: `${N[l.indexOf(best)]} grep linjalen etter bare ${best[0]} cm. Jo kortere den faller, jo raskere er reaksjonen.`, hint: "Faller linjalen langt eller kort når du er rask?" }; }
+  if (v === 3) { const s = r.hel(10, 20), d = r.trekk([-3, -2, -1, 1, 2, 3], 2), l = [s + d[0], s + d[1], s - d[0] - d[1]].map(x => x); return { type: "tall", sp: `Du prøver tre ganger, og linjalen faller ${og(l.map(x => `${x} cm`))}. Hva er **gjennomsnittet**?`, svar: s, enhet: "cm", losning: `$${l.join("+")}=${3 * s}$. $${3 * s}:3=${s}$ cm. Flere forsøk gir et sikrere svar enn ett.`, hint: "Legg sammen de tre tallene, og del på tre." }; }
+  const a = r.hel(12, 16), b = a + r.hel(4, 9); return { type: "valg", sp: "Elevene testet reaksjonen først i stille klasserom, og så mens en annen snakket til dem. Hva viser tallene?", fig: F.tabell([["Situasjon", "Linjalen falt i snitt"], ["det var stille", `${a} cm`], ["noen snakket", `${b} cm`]]), svar: "De reagerte senere når de ble forstyrret", feil: ["De reagerte raskere når de ble forstyrret", "Det var ingen forskjell på de to", "Linjalen var tyngre når noen snakket"], losning: `Linjalen falt ${b - a} cm lenger når noen snakket. Hjernen måtte dele oppmerksomheten. Derfor er det farlig å bruke mobilen i trafikken.`, hint: "Faller linjalen lenger når man er raskere eller tregere?" };
+};
+/* Situasjoner: refleks eller valgt handling */
+const REF = [["Du tar på en varm kjele og trekker hånda til deg før du rekker å tenke.", 1], ["Du blunker når noe kommer fort mot øyet.", 1], ["Pupillen blir mindre når du ser mot et vindu med sterkt lys.", 1], ["Leggen spretter opp når legen banker rett under kneskåla.", 1], ["Du hoster når du får en brødsmule i halsen.", 1], ["Du trekker foten til deg når du tråkker på en legokloss.", 1], ["Du velger den blå genseren i skapet.", 0], ["Du sparker en ball til en venn på laget.", 0], ["Du rekker opp hånda i timen.", 0], ["Du skriver navnet ditt på et ark.", 0], ["Du bestemmer deg for å gå hjem når det blir mørkt.", 0], ["Du spiller en melodi du har øvd på.", 0]];
+const refleksQ = (r, n) => { const [t, s] = r.av(REF); return { type: "valg", sp: `*${t}*\n\nEr det en **refleks**?`, valg: ["ja, en refleks", "nei, noe hjernen bestemmer"], svar: s ? "ja, en refleks" : "nei, noe hjernen bestemmer", losning: s ? "Ja. En refleks er rask og skjer av seg selv, uten at du velger det. Den beskytter kroppen." : "Nei. Her bestemmer du selv hva du vil gjøre, og hjernen sender beskjed til musklene.", hint: "Skjer det av seg selv, eller velger du det?" }; };
+/* Signalets vei */
+const VEI = [["Du hører navnet ditt og snur deg", ["øret fanger lyden", "nerven sender signal til hjernen", "hjernen kjenner igjen navnet", "hjernen sender beskjed til musklene", "du snur hodet"]], ["Du ser en ball og tar imot den", ["øyet ser ballen", "synsnerven sender signal til hjernen", "hjernen regner ut hvor den lander", "nervene gir musklene beskjed", "hendene griper ballen"]], ["Du lukter røyk og sier fra", ["nesen fanger luktstoffene", "signalet går til hjernen", "hjernen husker at det kan være farlig", "hjernen gir beskjed til munn og bein", "du løper til en voksen og sier fra"]], ["Du tar på noe varmt", ["sansecellene i huden merker varmen", "signalet går til ryggmargen", "ryggmargen sender svar til muskelen", "hånda trekkes bort", "du kjenner at det gjør vondt"]]];
+const veiQ = (r, n) => { const [t, l] = r.av(n < 3 ? VEI.slice(0, 3) : VEI); return { type: "rekke", sp: `${t}. Legg det som skjer, i rekkefølge.`, svar: n < 2 ? [l[0], l[1], l[2], l[4]] : l, losning: t.includes("varmt") ? "Dette er en refleks. Hånda er borte **før** hjernen har kjent smerten, fordi ryggmargen svarer selv." : "Sanse, sende signal, tolke, sende beskjed, gjøre. Alt dette tar bare en brøkdel av et sekund.", hint: "Hva må kroppen merke først?" }; };
+const sovnQ = (r, n) => { const st = r.hel(6, 7), min = r.av([0, 15, 30, 45]), t = r.hel(9, 11), legg = (st + 24 - t), f = h => `${String(h % 24).padStart(2, "0")}.${String(min).padStart(2, "0")}`; return { type: "valg", sp: `Barn mellom 6 og 13 år trenger vanligvis 9 til 11 timer søvn. Du skal opp klokka ${f(st)} og vil sove ${tallord(t)} timer. Når må du **sovne**?`, svar: `klokka ${f(legg)}`, feil: [`klokka ${f(legg + 2)}`, `klokka ${f(legg + 1)}`, `klokka ${f(legg - 2)}`], losning: `${stor1(tallord(t))} timer før ${f(st)} er **${f(legg)}**. Mens du sover, lagrer hjernen det du har lært, og kroppen reparerer seg.`, hint: "Tell bakover fra du skal opp. Gå først til midnatt." }; };
+Object.assign(FIG, { nsys: () => F.bilde("nervesystem", { navn: ["hjerne", "marg", "nerver"] }), ncelle: () => F.bilde("nervecelle", { navn: ["dendritt", "kropp", "akson", "ende"] }), refl: () => F.bilde("refleks", { navn: ["sanse", "marg", "muskel"] }), kart: () => F.bilde("hjernekart", { navn: ["syn", "horsel", "balanse"] }) });
+lag({
+  id: "nf6-nerver", kap: "Hjernen og kroppen", navn: "Hjernen og nervene", ikon: "🧠", om: "Signaler, reflekser og kroppen som samarbeider.",
+  forklar: () => [
+    { t: "Akkurat nå leser du. Øynene ser streker, hjernen gjør dem om til ord, og du puster uten å tenke på det. Alt dette styres av **nervesystemet**, kroppens eget nett av ledninger." },
+    { t: "Nervesystemet har tre hoveddeler: **hjernen**, **ryggmargen** og **nervene** ut til hele kroppen. Noen nerver sender beskjed **inn** om det du sanser. Andre sender beskjed **ut** til musklene. Trykk på delene.", f: F.bilde("nervesystem", { utforsk: true }) },
+    { t: "Nettet er bygd av **nerveceller**. Du har omtrent 86 milliarder av dem i hjernen! Signalet kommer inn i greinene, går gjennom den lange tråden og videre til neste celle. De raskeste signalene går over **100 meter i sekundet**.", f: FIG.ncelle() },
+    { t: "Ulike deler av hjernen gjør ulike jobber, men de samarbeider hele tiden. Trykk på hjernen og finn stedet for syn, hørsel og balanse.", f: F.bilde("hjernekart", { utforsk: true }) },
+    { t: "Noen ganger er det ikke tid til å tenke. Tar du på noe varmt, svarer **ryggmargen** selv, og hånda er borte før du kjenner smerten. Det kalles en **refleks**.", f: FIG.refl() },
+    { t: "Ingen del av kroppen jobber alene. Når du løper, sier hjernen fra til musklene. Musklene trenger oksygen, så du puster fortere, og hjertet slår raskere. Nervene, musklene, lungene og blodet er **ett lag**." },
+    { t: "Når du øver, blir forbindelsene mellom nervecellene sterkere. Derfor går det lettere for hver gang. Hjernen lagrer mye av det du har lært, mens du **sover**. Barn mellom 6 og 13 år trenger vanligvis 9 til 11 timer." },
+    { t: "Hjernen er myk og må beskyttes. Bruk **hjelm** når du sykler og står på ski. Slår du hodet hardt og blir kvalm, svimmel eller rar, skal du stoppe og si fra til en voksen med en gang.\n\n**Husk:** sanser, nerver, hjerne og muskler samarbeider. Reflekser går via ryggmargen. Øving, søvn og hjelm er bra for hjernen." }
+  ],
+  I: [{ b: "nervesystem", n: [1, 3], sp: "Hva heter delen med spørsmålstegnet?", d: `1 # hjerne # hjernen # tolker signaler og bestemmer hva kroppen skal gjøre
+1 # marg # ryggmargen # er hovedveien for signaler og ligger inni ryggraden
+1 # nerver # nervene # går ut til hele kroppen
+3 # isjias # isjiasnerven # er den tykkeste nerven og går ned i beinet` }, { b: "hjernekart", n: [2, 5], sp: "Hva brukes delen med spørsmålstegnet mest til?", d: `2 # syn # syn # ligger helt bakerst i hjernen
+2 # balanse # balanse # ligger nederst bak, i lillehjernen
+3 # horsel # hørsel # ligger på siden, omtrent ved øret
+4 # beveg # bevegelse # styrer musklene på motsatt side av kroppen
+4 # foles # berøring # har størst plass til lepper og fingre
+5 # planer # planer og valg # sitter helt foran og er ikke ferdig utviklet før midt i 20-årene` }, { b: "nervecelle", n: [3, 5], sp: "Hva heter delen av nervecellen med spørsmålstegnet?", d: `3 # kropp # cellekroppen # samler signalene og har cellekjernen inni seg
+3 # akson # aksonet # er den lange tråden som fører signalet videre
+4 # dendritt # dendrittene # er korte greiner som tar imot signaler
+5 # ende # endeknoppene # sender signalet over til neste celle
+5 # myelin # myelinet # er et fettlag som gjør at signalet går fortere` }],
+  Q: `1 # Hva er de tre hoveddelene av nervesystemet? # hjernen, ryggmargen og nervene # hjertet, lungene og blodet|musklene, knoklene og huden|magen, tarmene og leveren # Sammen tar de imot, tolker og sender signaler. # Se på tegningen. # nsys
+1 # Hvor går signalene mellom hjernen og beina? # gjennom ryggmargen # gjennom magen|gjennom håret|gjennom lungene # Ryggmargen ligger trygt inni ryggraden. # Hva er det inni ryggraden?
+1 # Hvorfor skal du bruke hjelm når du sykler? # Den beskytter hjernen hvis du faller # Den gjør at du sykler fortere|Den holder håret på plass|Den gjør at du ser bedre # Hjernen er myk og tåler dårlig harde slag. # Hva er det viktigste inni hodet?
+1 # Hva skjer i hjernen mens du sover? # Den lagrer det du har lært # Den slår seg helt av|Den krymper til en ert|Den glemmer navnet ditt # Hjernen jobber hele natten. Derfor er søvn viktig før en prøve. # Er hjernen noen gang avslått?
+1 # Hvilke av disse styrer kroppen **uten** at du tenker på det? # hjertet slår|du puster mens du sover|maten blir fordøyd # du skriver et brev|du kaster en ball # Hjernestammen passer på det som må virke hele tiden. # Hva gjør kroppen når du sover?
+1 # Hva er en **sans**? # noe som gir hjernen beskjed om verden rundt deg # en sterk muskel som sitter i overarmen|en type mat som gir deg mye energi|et lite bein som sitter inni foten # Syn, hørsel, lukt, smak og følelse er sanser. Vi har også sans for balanse. # Hva bruker du for å merke lys og lyd?
+2 # Hva gjør en nerve som går **inn** til hjernen? # sender beskjed om det du sanser # får musklene til å trekke seg sammen|pumper blodet rundt|lagrer maten # Nerver ut til musklene gir beskjed om å bevege seg. # Hva trenger hjernen å få vite?
+2 # Hvilken del av hjernen er viktigst for **balansen**? # lillehjernen # synsbarken|hjernestammen|pannelappen # Lillehjernen ligger nederst bak. Den gjør bevegelsene jevne. # Se på kartet over hjernen. # kart
+2 # Hva heter cellene som sender signaler i nervesystemet? # nerveceller # blodceller|hudceller|muskelceller # De har greiner og en lang tråd. # Navnet ligner på nerver.
+2 # Hvilken del av hjernen bruker du mest når du **ser**? # den bakerste delen # den forreste delen|lillehjernen|ryggmargen # Synsnervene fører signalene helt bakerst i hjernen. # Se på kartet over hjernen. # kart
+2 # Hva skjer når du øver på noe mange ganger? # Forbindelsene mellom nervecellene blir sterkere # Hjernen blir full og kan ikke lære noe mer|Nervene blir kortere og kortere for hver gang|Hjernen bytter ut de gamle cellene med nye # Det er som en sti i skogen: Jo oftere den brukes, jo lettere er den å gå. # Hvorfor er det lettere å sykle nå enn første gang?
+2 # Du har slått hodet på fotballtrening og er svimmel. Hva gjør du? # stopper å spille og sier fra til en voksen # spiller videre til kampen er helt ferdig|legger deg alene uten å si noe til noen|drikker vann og løper en liten runde # Det kan være en hjernerystelse. En voksen må følge med og kontakte lege. # Hvem kan hjelpe deg å vurdere det?
+3 # Hvorfor går en **refleks** så fort? # Signalet snur i ryggmargen uten å vente på hjernen # Musklene kan tenke selv når det haster veldig|Hjernen er alltid ekstra våken når det er farlig|Signalet går gjennom lufta og ikke gjennom kroppen # Hjernen får beskjed rett etterpå, og da kjenner du smerten. # Hvor snur signalet på tegningen? # refl
+3 # Hva er rett rekkefølge når du fanger en ball? # sanse, tolke, bevege # bevege, sanse, tolke|tolke, bevege, sanse|sanse, bevege, tolke # Øyet sanser, hjernen tolker, og musklene beveger seg. # Hva må skje før hjernen vet om ballen?
+3 # Hva skjer hvis nerven fra foten blir skadet? # Signaler fra foten når ikke fram til hjernen # Foten blir større|Hjernen slutter å virke|Foten lager sine egne signaler til tanken # Da kan foten miste følelsen. Nerver utenfor hjernen kan noen ganger vokse litt ut igjen. # Hva er nervens jobb?
+3 # Hvilke systemer samarbeider når du løper? # nervene|musklene og skjelettet|lungene, hjertet og blodet # bare musklene|neglene og håret # Hjernen gir beskjed, musklene beveger seg, og blodet frakter oksygen dit det trengs. # Hvem gir beskjed, hvem beveger, og hvem frakter?
+3 # Hva er mest nyttig for hjernen din? # søvn, bevegelse og variert mat # å sitte stille hele dagen|å sove tre timer hver natt|å gjøre ti ting på en gang # Hjernen bruker omtrent en femdel av energien i kroppen når du er i ro. # Hva trenger kroppen din?
+3 # Hvorfor kan du kjenne lett berøring bedre med fingertuppene enn med ryggen? # Det er mange flere sanseceller i fingertuppene # Ryggen har ikke nerver i det hele tatt|Fingrene er mye nærmere hjernen enn ryggen er|Huden på ryggen er tynnere og tørrere # Prøv med en venn: Hvor nær hverandre kan to blyantspisser være før det kjennes som én? # Hvor trenger vi å kjenne nøye?
+4 # Et signal går 100 meter i sekundet. Hvor lang tid bruker det på **1 meter** fra tåa til ryggen? # 0,01 sekund # 1 sekund|0,1 sekund|10 sekunder # $1:100=0{,}01$. Det er mye raskere enn et blunk. # Del 1 meter på 100.
+4 # Hva er det farlige ved å se på mobilen mens du sykler? # Hjernen får med seg mindre og reagerer senere # Mobilen gjør sykkelen så tung at den velter|Øynene blir trøtte av å se på sterkt lys|Fingrene blir kalde når du ikke har votter # Hjernen kan ikke følge nøye med på to ting på en gang. # Hva skjer når hjernen må dele oppmerksomheten?
+4 # Venstre side av hjernen styrer mest av … # høyre side av kroppen # venstre side av kroppen|bare hodet|bare beina # Nervene krysser over til motsatt side på veien. # Nervene bytter side.
+4 # Hva er forskjellen på signaler i nerver og signaler med **hormoner**? # Nervesignaler er raske, og hormoner virker saktere og lenger # Hormoner er raske, og nervesignaler er trege|Det er ingen forskjell|Hormoner går i ledninger, og nerver i blodet # Hormoner fraktes med blodet. De styrer blant annet vekst og pubertet. # Hva går fortest: en tekstmelding eller et brev?
+4 # En elev sover sju timer hver natt og er trøtt og sur. Hva er et godt råd? # legge seg tidligere og legge bort skjermen før leggetid # drikke energidrikk om morgenen så trøttheten går over|sove i timene på skolen og være våken om natten|trene hardt helt til det er tid for å legge seg # Energidrikk er ikke bra for barn. Lys og spenning fra skjermen gjør det vanskeligere å sovne. # Hvor mye søvn trengs i den alderen?
+4 # Hvorfor må hjelmen byttes etter et hardt fall? # Materialet inni kan være ødelagt selv om det ikke synes # Den får feil farge når den treffer bakken så hardt|Den blir for liten med en gang du har falt med den|Den har brukt opp alle fallene som den er laget for # Skummet inni blir klemt sammen når det tar støtet. Da beskytter det dårligere neste gang. # Hva gjør skummet når du faller?
+5 # En forsker vil vite om musikk gjør at elever husker bedre. Hva er et **rettferdig** forsøk? # Like grupper får samme oppgave, men bare den ene hører musikk # Den ene gruppen får lett oppgave og musikk, den andre en vanskelig|Alle hører musikk og sier hva de synes om sangen etterpå|Én elev prøver én gang med musikk og husker det meste # Bare musikken skal være forskjellig. Mange elever gjør resultatet sikrere. # Hvor mange ting kan være ulike?
+5 # Hvorfor kan et menneske som har mistet synet, bli ekstra god til å kjenne med fingrene? # Hjernen kan endre seg og bruke plassen på nye måter # Fingrene får små øyne som kan se litt lys og mørke|Nervene i armene blir dobbelt så lange som før|Synet flytter seg fra øynene og ut i huden på hendene # Hjernen er formbar hele livet, og mest når vi er unge. # Hva skjer med hjernen når vi øver?
+5 # Hva er det beste argumentet for at tenåringer bør få **støtte** når de tar viktige valg? # Delen av hjernen som planlegger, er ikke ferdig utviklet # De har ikke fått hele hjernen inn i hodet ennå|De kan ikke lære noe nytt før de er blitt voksne|De har færre sanser og ser dårligere enn voksne # Den modnes helt til midt i 20-årene. Derfor er det lurt å snakke med noen man stoler på. # Hvilken del av hjernen sitter helt foran?
+5 # Hva kan ikke bildet av hjernen med farger vise? # at mange deler samarbeider om nesten alt vi gjør # hvor i hjernen vi finner stedet for synet|hvor balansen og jevne bevegelser blir styrt|at hjernen har ulike deler med ulike jobber # Kartet er en forenkling. Når du leser, brukes syn, språk og hukommelse sammen. # Alle modeller er enklere enn virkeligheten. # kart
+5 # En person har skadet ryggmargen midt på ryggen og kan ikke bevege beina. Hvorfor virker armene som før? # Nervene til armene går ut høyere oppe # Armene trenger ikke nerver for å virke|Armene er mye sterkere enn beina|Ryggmargen går bare til beina # Signalene stopper der skaden er. Det som går ut ovenfor, virker. # Hvor går nervene til armene ut fra ryggmargen? # nsys`,
+  P: `1 # Hjernen styrer kroppen hele døgnet # Hjernen er avslått når du sover
+1 # Nerver frakter signaler # Nerver frakter blod
+2 # Ryggmargen ligger inni ryggraden # Ryggmargen ligger i magen
+2 # Hjernen lærer hele livet # Etter du er ti år, kan ikke hjernen lære mer
+3 # En refleks skjer før du rekker å tenke # En refleks er noe du bestemmer deg for
+3 # Vi bruker hele hjernen # Vi bruker bare ti prosent av hjernen
+4 # Hormoner fraktes med blodet # Hormoner fraktes med nervene
+4 # Hjernen må dele oppmerksomheten når vi gjør to ting # Hjernen kan følge like nøye med på mange ting samtidig
+5 # Hjernen kan bygge nye forbindelser etter en skade # En hjerne som er skadet, kan aldri lære noe nytt
+5 # Kartet over hjernen er en forenkling # Hver tanke bor på nøyaktig ett sted i hjernen`,
+  B: `1 # hjernen # tolker signaler og bestemmer
+1 # nerver # sender signaler i hele kroppen
+2 # ryggmargen # veien for signaler inni ryggraden
+2 # nervecelle # celle som tar imot og sender signaler
+2 # refleks # rask bevegelse uten at du tenker først
+3 # sansecelle # merker lys, lyd, lukt eller berøring
+3 # lillehjernen # passer på balanse og jevne bevegelser
+4 # reaksjonstid # tiden fra du sanser noe til du gjør noe
+4 # hormon # stoff i blodet som gir beskjed til deler av kroppen
+5 # organsystem # organer som samarbeider om en oppgave`,
+  K: `2 # Slik tester du reaksjonstiden med en linjal. # En venn holder linjalen loddrett|Du holder fingrene åpne ved null|Vennen slipper uten å si fra|Du griper så fort du kan|Les av hvor mange centimeter den falt
+3 # Hva skjer når hjernen ber deg løfte en kopp? # Du bestemmer deg for å løfte|Signalet går ned gjennom ryggmargen|Nerven i armen fører det videre|Muskelen trekker seg sammen|Koppen løftes
+4 # Følg signalet gjennom en nervecelle. # Greinene tar imot signalet|Cellekroppen samler signalene|Signalet går gjennom den lange tråden|Endeknoppene sender det til neste celle`,
+  Y: `1 # Hjernen ligger trygt inni [hodeskallen|magen|foten].
+2 # Nerver til musklene gir beskjed om å [bevege seg|smake|lukte].
+3 # I en refleks snur signalet i [ryggmargen|lungene|øret].
+4 # Hjertet slår [fortere|saktere] når du løper, fordi musklene trenger mer [oksygen|salt|lyd].
+5 # Høyre side av hjernen styrer mest av [venstre|høyre] side av kroppen.`,
+  S: [{ n: [1, 5], sp: "Hvilket organsystem hører det til?", k: ["Nervesystemet", "Blodomløpet", "Muskler og skjelett"], antall: 6, t: `0 # hjernen
+0 # ryggmargen
+0 # refleksene
+0 # nerveceller
+1 # hjertet
+1 # blodårene
+1 # pulsen
+1 # røde blodceller
+2 # lårbeinet
+2 # leddene
+2 # biceps i overarmen
+2 # ryggraden` }],
+  X: [[2.2, 1, 5, reaksjonQ], [1.7, 1, 4, refleksQ], [1.6, 1, 5, veiQ], [1.2, 1, 5, sovnQ]],
+  rask: `Styrer hele kroppen # hjernen # magen|håret|huden
+Sender signaler # nerver # blodårer|knokler|negler
+Inni ryggraden # ryggmargen # hjertet|lungene|leveren
+Rask, uten å tenke # refleks # plan|drøm|valg
+Passer på balansen # lillehjernen # magesekken|hjertet|øyelokket
+Merker lyd # øret # øyet|nesen|tunga
+Beskytter hjernen # hodeskallen # ribbeina|kneskåla|huden
+Synet i hjernen er # bakerst # helt foran|på siden|i midten
+Stoff i blodet # hormon # signal|akson|refleks
+Hjernen lagrer når # du sover # du er sint|du fryser|du hopper
+Bevegelse skjer med # muskler # negler|hår|tenner`
+});
+
+/* ============================== PUBERTETEN ============================== */
+const NAVNP = ["Ida", "Omar", "Mari", "Elias", "Thea", "Yusuf", "Ailo", "Nora"];
+/* Situasjoner: grad # hva noen sier # godt svar # dårlige svar # hvorfor */
+const SITU = R(`1 # Alle andre i klassen har begynt å vokse, men ikke jeg. # Kroppen din har sitt eget tempo, og det er helt vanlig # Da er det noe galt med deg, så du må til lege med en gang|Du må ta igjen de andre før det blir sommer|Du kommer nok aldri til å bli voksen # Noen begynner når de er ni, andre når de er fjorten. Lurer du, kan helsesykepleier svare.
+1 # Jeg har fått en stor kvise midt på nesa. # Det får nesten alle, og den går over # Du bør bli hjemme til den er borte|Klem på den så hardt du kan|Det er fordi du er skitten # Kviser kommer av hormoner, ikke av at noen er skitne. Vask forsiktig og la dem være i fred.
+2 # Stemmen min sprakk mens jeg leste høyt. # Det er stemmeskiftet, og det går over av seg selv # Slutt å snakke til du er helt ferdig med å vokse|Du bør hviske hele året så ingen hører det|Da er du blitt syk og må holde deg hjemme # Strupehodet vokser, og stemmen må finne sin nye plass. Det tar ofte noen måneder.
+2 # Jeg fikk mens på skolen og har ikke med bind. # Vi spør læreren eller helsesykepleier, de har ofte bind # Vent til skoledagen er slutt, og ikke si noe til noen|Det må ingen få vite om, verken nå eller senere|Du kan ikke være i timen når du har mens, så gå hjem # Mens er helt naturlig. Voksne på skolen er vant til å hjelpe.
+2 # Jeg synes jeg lukter svette etter gymmen. # Ta en dusj og ta på en ren T-skjorte # Slutt med gym|Spray mye parfyme over svetten|Drikk mindre vann så du ikke svetter # Svetten lukter mer i puberteten. En dusj og rent tøy er nok, og noen bruker deodorant.
+3 # Noen ler av kroppen min i garderoben. # Det er ikke greit, og jeg blir med deg til en voksen # Bare le sammen med dem, så går det sikkert over|Det må du tåle, for sånn er det i alle garderober|Du kan le av kroppen deres neste gang dere har gym # Ingen har lov til å gjøre narr av kroppen din. Voksne på skolen har plikt til å gripe inn.
+3 # Jeg er forelsket, men tør ikke å si det til noen. # Det er lov å holde det for seg selv til du vil fortelle det # Da må du si det høyt foran hele klassen i morgen|Jeg kan fortelle det til alle for deg, så slipper du|Det er altfor tidlig, så det må du slutte med nå # Følelser er dine egne. Du bestemmer hvem som får vite om dem, og når.
+3 # Jeg blir ikke forelsket i noen, slik de andre blir. # Det er like vanlig, og det finnes ingen fasit # Da må du bare velge en i klassen og late som|Da er det nok noe galt med følelsene dine|Det må du love at du aldri sier til noen # Noen blir forelsket tidlig, noen sent, og noen ikke. Alt er like riktig.
+4 # En jeg er sammen med, vil kysse, men jeg har ikke lyst. # Du kan si nei, og det skal respekteres # Du må gjøre det når dere først er blitt sammen|Si ja så det ikke blir pinlig for noen av dere|Du bestemmer bare hvis du er den eldste # Kroppen din er din egen, også når du er glad i noen. Et nei trenger ingen grunn.
+4 # Noen på nettet ber meg sende et bilde av kroppen min. # Ikke send noe, og si fra til en voksen du stoler på # Send ett bilde, så slutter de sikkert å spørre deg|Slett appen, og hold det hemmelig for alle|Send et bilde av noen andre i stedet # Den som spør, gjør noe galt. Det er aldri barnets skyld. Alarmtelefonen for barn og unge svarer på 116 111.
+4 # Jeg er plutselig sint, og fem minutter etterpå lei meg. # Følelsene kan svinge mye nå, og det hjelper å snakke om det # Da har du ødelagt dagen for alle som er rundt deg|Slutt å føle så mye, det er bare å bestemme seg|Du må late som du er glad til det går over # Hormoner, lite søvn og mye nytt på en gang kan gi sterke følelser.
+5 # Jeg har hatt vondt i flere dager hver gang jeg har mens. # Snakk med en voksen, for det finnes god hjelp # Det må alle bare tåle uten å klage til noen|Slutt å bevege deg den uken du har mens|Det er bare noe du tror, det kan ikke gjøre vondt # Varme på magen og bevegelse hjelper mange. Er det så vondt at du mister skole, kan helsesykepleier eller lege hjelpe.
+5 # En voksen har gjort noe mot meg som ikke er greit, og sier at det er en hemmelighet. # Det er riktig å fortelle det til en voksen du stoler på # Når noen sier det er en hemmelighet, må du holde den|Det går over hvis du bare lar være å tenke på det|Du får vente til du er blitt voksen med å si det # Ingen har lov til å be deg holde på en slik hemmelighet. Det er aldri barnets skyld. Ring 116 111 hvis du ikke vet hvem du skal si det til.
+5 # Alle på bildene på nettet har perfekt hud. Det har ikke jeg. # Mange av bildene er redigert, ekte hud har merker og prikker # Da må du også begynne å redigere alle bildene du legger ut|Du bør holde deg inne til huden din er blitt like fin|Da er det noe galt med huden din, og du må til lege # Det du ser på nettet, er ofte plukket ut og endret. Ekte kropper er forskjellige.`).map(([n, p, s, f, h]) => ({ n: +n, p, s, f: D(f), h }));
+const situQ = (r, n) => { const x = r.av(SITU.filter(y => y.n <= n && y.n >= n - 1)); return { type: "valg", sp: `{lilla:«${x.p}»}\n\nHva er et **godt svar** til en venn som sier dette?`, svar: x.s, feil: x.f, losning: `«${x.s}.» ${x.h}`, hint: "Hvilket svar er både sant og vennlig?" }; };
+/* Menskalender */
+const mensQ = (r, n) => {
+  const M = [["januar", 31], ["mars", 31], ["april", 30], ["mai", 31], ["august", 31], ["september", 30], ["oktober", 31], ["november", 30]], [m, dg] = r.av(M), neste = { januar: "februar", mars: "april", april: "mai", mai: "juni", august: "september", september: "oktober", oktober: "november", november: "desember" }[m];
+  if (r.sjanse(.4)) { const d = r.hel(1, 20), l = r.hel(3, 7); return { type: "tall", sp: `${r.av(["Mari", "Thea", "Nora", "Ida"])} skriver i en mensdagbok. Mensen begynte ${d}. ${m} og sluttet ${d + l - 1}. ${m}. Hvor mange **dager** varte den? Tell med både den første og den siste dagen.`, svar: l, enhet: "dager", hvis: { [l - 1]: "Husk å telle med den første dagen også." }, losning: `Fra og med ${d}. til og med ${d + l - 1}. er det **${l}** dager. Mens varer som regel mellom 3 og 8 dager.`, hint: "Tell på fingrene fra den første dagen." }; }
+  const d = r.hel(dg - 20, dg - 4), s = r.hel(25, 30), ny_ = d + s - dg; return { type: "tall", sp: `Mensen begynte ${d}. ${m}. Hos denne jenta går det omtrent ${s} dager fra mens begynner til neste begynner. Omtrent hvilken **dato i ${neste}** kommer den neste? (${stor1(m)} har ${dg} dager.)`, svar: ny_, enhet: `${neste}`, losning: `Fra ${d}. til slutten av ${m} er det ${dg - d} dager. Da er det ${s}−${dg - d} = ${ny_} dager igjen, altså omtrent **${ny_}. ${neste}**. De første årene kommer mensen ofte uregelmessig, og det er helt vanlig.`, hint: `Finn først hvor mange dager det er igjen av ${m}.` };
+};
+/* Ulikt tempo: høyde */
+const tempoQ = (r, n) => {
+  const [a, b, c] = r.trekk(NAVNP, 3), st = [r.hel(137, 142), r.hel(140, 145), r.hel(143, 147)], fas = r.bland([0, 1, 2]), vek = [[8, 6, 3], [5, 9, 6], [4, 5, 9]], rad = [a, b, c].map((nv, i) => { const v = vek[fas[i]], h = [st[i]]; v.forEach(x => h.push(h[h.length - 1] + x)); return [nv, h]; }), fig = F.tabell([["Navn", "11 år", "12 år", "13 år", "14 år"], ...rad.map(([nv, h]) => [nv, ...h.map(x => `${x}`)])]);
+  const i = r.hel(0, 2), k = r.hel(0, 2); if (r.sjanse(.6)) return { type: "tall", sp: `Tabellen viser høyden i centimeter til tre venner. Hvor mange centimeter vokste **${rad[i][0]}** fra ${11 + k} til ${12 + k} år?`, fig, svar: rad[i][1][k + 1] - rad[i][1][k], enhet: "cm", losning: `$${rad[i][1][k + 1]}-${rad[i][1][k]}=${rad[i][1][k + 1] - rad[i][1][k]}$ cm. Alle tre vokser i sitt eget tempo, og alle er helt vanlige.`, hint: "Finn de to tallene i raden, og trekk fra." };
+  const forst = rad[fas.indexOf(0)][0]; return { type: "valg", sp: "Tabellen viser høyden i centimeter til tre venner. Hvem vokste mest **det første året**, fra 11 til 12 år?", fig, valg: [a, b, c], svar: forst, losning: `${forst} vokste 8 cm det året. De to andre vokser mest senere. Det sier ingenting om hvem som blir høyest, eller hvem som er mest «ferdig».`, hint: "Regn ut forskjellen mellom 11 og 12 år for hver av dem." };
+};
+Object.assign(FIG, {
+  kroppen: () => F.bilde("pubertet", { navn: ["stemme", "kviser", "svette"] }), livm: () => F.bilde("livmor", { navn: ["eggstokk", "livmor", "slimhinne"] }), hudf: () => F.bilde("hud", { navn: ["talg", "svette", "pore"] }), folf: () => F.bilde("folelser", {}),
+  start: () => F.tabell([["", "Puberteten begynner vanligvis"], ["jenter", "fra 8 til 13 år"], ["gutter", "fra 9 til 14 år"]])
+});
+lag({
+  id: "nf6-pubertet", kap: "Hjernen og kroppen", navn: "Puberteten", ikon: "🌱", om: "Kroppen og følelsene forandrer seg, og alle har sitt eget tempo.",
+  forklar: () => [
+    { t: "En dag vil kroppen din begynne å forandre seg fra barn til voksen. Kanskje har det begynt, kanskje er det lenge til. Begge deler er **helt riktig**. Denne tiden heter **puberteten**, og alle voksne du kjenner, har vært gjennom den." },
+    { t: "Det starter i hjernen. Den sender ut **hormoner**, små beskjeder som går med blodet. De forteller kroppen at det er tid for å vokse. Når det begynner, varierer mye. Er du usikker på noe, kan du spørre helsesykepleier på skolen.", f: FIG.start() },
+    { t: "Hva skjer? Du vokser fort, du får hår på nye steder, og huden og svetten endrer seg. Mange jenter får bryster og bredere hofter. Mange gutter får dypere stemme og bredere skuldre. Trykk på bildet og les mer.", f: F.bilde("pubertet", { utforsk: true }) },
+    { t: "**Mens** begynner ofte et par år etter at puberteten har startet. Livmoren lager et mykt lag på innsiden hver måned. Når det ikke trengs, kommer det ut som litt blod. Det varer vanligvis 3 til 8 dager. Bind, menstruser eller tamponger tar imot. Alle bør vite om mens, også de som ikke får den.", f: FIG.livm() },
+    { t: "Hos gutter vokser kjønnsorganene, og testiklene begynner å lage sædceller. Strupehodet blir større, så stemmen blir dypere. En stund kan den sprekke midt i en setning. Det går over av seg selv." },
+    { t: "Svettekjertlene og talgkjertlene i huden jobber mer enn før. Derfor kan du lukte mer svette og få **kviser**. En dusj, rene klær og mild vask av ansiktet holder. La kvisene være i fred, så gror de bedre.", f: FIG.hudf() },
+    { t: "**Følelsene** kan også svinge. Du kan bli sint, glad og lei deg på samme dag. Noen blir forelsket, i en gutt eller en jente. Andre blir ikke det. Alt er like fint. Du trenger søvn, mat, venner og litt tid for deg selv.", f: FIG.folf() },
+    { t: "**Kroppen din er din.** Du bestemmer hvem som får klemme deg, og du kan alltid si nei. Ingen har lov til å ta på deg slik du ikke vil, eller be om bilder av kroppen din. Skjer det, er det **aldri din skyld**.\n\nSnakk med en voksen du stoler på, helsesykepleier eller **Alarmtelefonen for barn og unge, 116 111**. Det er gratis å ringe, og noen svarer hele døgnet." }
+  ],
+  I: [{ b: "pubertet", n: [1, 5], sp: "Hvilken forandring viser spørsmålstegnet?", d: `1 # hoyde # at man vokser fort # kan merkes på at buksene blir for korte
+1 # kviser # kviser # kommer når huden lager mer fett
+1 # svette # mer svette # gjør at vi trenger å dusje oftere
+2 # stemme # dypere stemme # kommer når strupehodet vokser
+2 # haar # hår på kroppen # kan komme under armene og på beina
+3 # skuldre # bredere skuldre # er vanligst hos gutter
+3 # hofter # bredere hofter # er vanligst hos jenter` }],
+  Q: `1 # Hva er **puberteten**? # tiden da kroppen forandrer seg fra barn til voksen # en sykdom som går over av seg selv etter en uke|en bestemt dag da alle i klassen fyller tolv år|et nytt fag som man får på ungdomsskolen # Alle voksne har vært gjennom den. Den varer i flere år. # Hva skjer mellom barn og voksen?
+1 # Når begynner puberteten? # på ulike tidspunkt for ulike mennesker # på dagen når du fyller tolv|når du begynner på ungdomsskolen|når de voksne bestemmer det # Noen merker det når de er åtte eller ni, andre når de er tretten eller fjorten. # Er alle like?
+1 # Hvem på skolen er ekspert på kropp og helse, og har **taushetsplikt**? # helsesykepleier # vaktmesteren|elevrådslederen|bussjåføren # Du kan komme innom og spørre om alt, stort og smått. Er du i fare, må de voksne hjelpe deg videre. # Hvem jobber på helsesykepleierkontoret?
+1 # Hvem bestemmer over kroppen din? # du selv # vennene dine|klassen|den som er eldst # Du kan si nei til klem, kiling og berøring, også til noen du er glad i. # Hvem eier kroppen din?
+1 # Hvorfor er det lurt å dusje oftere i puberteten? # Svetten lukter mer enn før # Vann får deg til å vokse|Huden tørker inn uten vann|Da slipper du å spise # Svettekjertlene under armene begynner å virke for fullt. # Hva skjer med svetten?
+1 # Hva kan du gjøre når noe med kroppen bekymrer deg? # snakke med en voksen du stoler på|spørre helsesykepleier # holde det hemmelig for alltid|le av andre som har det slik # Det finnes ingen dumme spørsmål. Det er godt å slippe å bære det alene. # Hvem kan hjelpe?
+2 # Hva setter puberteten i gang? # hormoner # vitaminer i melk|høyt skoleår|nye klær # Hjernen sender beskjed til kjertler som lager hormoner. De går med blodet rundt i kroppen. # Hva sender beskjeder med blodet?
+2 # Hva er **mens**? # at laget i livmoren løsner og kommer ut som litt blod # et sår i magen som må få tid til å gro igjen|en sykdom som smitter fra venn til venn|noe som bare skjer én eneste gang i livet # Det skjer omtrent hver måned og er et tegn på at kroppen virker som den skal. # Se på tegningen av livmoren. # livm
+2 # Hvor lenge varer mens vanligvis? # 3 til 8 dager # en time|en hel måned|et døgn # Det er ulikt fra person til person og fra gang til gang. # Det er kortere enn to uker.
+2 # Hvorfor får mange dypere **stemme**? # strupehodet vokser # de spiser mer|de blir forkjølet|ørene blir større # Stemmebåndene blir lengre og tykkere. Det merkes mest hos gutter, men stemmen til jenter endrer seg også litt. # Hva sitter i halsen? # kroppen
+2 # Hva hjelper mot kviser? # vaske ansiktet forsiktig med mild såpe # klemme på dem med skitne fingre|skrubbe hardt mange ganger om dagen|holde seg unna venner # Hard skrubbing gjør huden irritert. Har du mange og vonde kviser, kan lege eller helsesykepleier hjelpe. # Hva er snilt mot huden?
+2 # Hvor kommer **kviser** fra? # Talgkjertlene lager mer fett, og porene kan bli tette # Man har spist for mye tomat og for lite brød i det siste|Man har blitt smittet av en venn som også har kviser|Man har ikke vasket seg på flere uker, så huden er skitten # Hormonene får talgkjertlene til å jobbe mer. Det skjer nesten alle. # Se på kjertlene i huden. # hudf
+3 # Marie får sin første mens når hun er tolv, og venninnen når hun er femten. Hva er sant? # Begge deler er helt vanlig # Den ene må være syk|Den første er mest voksen|Den siste har gjort noe feil # Kroppen har sitt eget tempo. Har mensen ikke kommet når man er seksten, er det lurt å snakke med lege. # Er alle kropper like?
+3 # Kan man bade, ha gym og være med venner når man har mens? # Ja, man kan gjøre alt man har lyst til # Nei, man må ligge helt i ro i sengen|Nei, det er forbudt på de fleste skoler|Bare hvis det er sommer og godt vær # Mange bruker tampong, menskopp eller egne badetruser når de bader. Noen har vondt og trenger å ta det med ro, og det er også greit. # Er mens en sykdom?
+3 # Hvorfor er det bra at **alle** i klassen lærer om mens? # Da kan alle være gode venner og ingen trenger å skamme seg # Fordi alle i klassen får mens på samme dag i sjette klasse|Fordi det alltid kommer på alle prøver i naturfag|Fordi det er en hemmelighet som bare barn skal kjenne til # Omtrent halvparten av alle mennesker får mens en gang i livet. # Hva gjør kunnskap med erting?
+3 # Hva er mest sant om **forelskelse**? # Man kan bli forelsket i gutter eller jenter, eller ikke i noen # Alle må ha vært forelsket minst én gang før de fyller tolv år|Man kan bare bli forelsket i noen som går i samme klasse|Man må alltid fortelle det til alle, ellers gjelder det ikke # Følelsene dine er dine. Ingen andre kan bestemme hva du skal føle. # Er alle like?
+3 # Hvorfor trenger man ekstra mye søvn og nok mat i puberteten? # Kroppen og hjernen vokser og bygger nytt hele tiden # Da blir man ferdig med hele puberteten på en uke|Mat og søvn får håret til å slutte å vokse|Søvn stopper hormonene så man slipper puberteten # Spis når du er sulten, og prøv å få ni til elleve timer søvn. # Hva trenger noe som vokser?
+3 # En venn vil ikke skifte foran andre i garderoben. Hva gjør du? # respekterer det og lar vennen være i fred # drar bort håndkleet, for det er bare for moro skyld|tar et bilde og viser det til de andre|spør høyt hva som er galt med kroppen # Det er vanlig å ville være mer for seg selv nå. Å ta bilder i garderoben er ikke lov. # Hvordan ville du hatt det selv?
+4 # Hvorfor kan følelsene svinge mer i puberteten? # Både hormonene og hjernen er i stor forandring # Man har glemt hvordan det er å være skikkelig glad|Det er noe man bestemmer seg for selv hver morgen|Hjertet har flyttet på seg og slår på feil side # I tillegg skjer det mye nytt med venner og skole. Det hjelper å snakke med noen. # Hva skjer inni kroppen samtidig?
+4 # Når er en følelse så tung at du bør fortelle det til en voksen? # når den varer lenge eller gjør hverdagen vanskelig # bare når du har feber og ligger i sengen|aldri, for alt går over av seg selv til slutt|først når du er blitt voksen og har flyttet ut # Å være trist en dag er vanlig. Er det tungt i ukevis, skal du få hjelp. Du kan også ringe 116 111. # Går den over, eller blir den værende? # folf
+4 # Hva betyr det at noen gir **samtykke** til en klem? # De vil det selv og kan ombestemme seg når som helst # De sa ikke noe da du spurte, så da er det greit for dem|De sa ja en gang i fjor, så det gjelder alltid|De er venner med deg, så du trenger ikke å spørre # Er du i tvil, så spør. Et nei, eller at noen trekker seg unna, betyr stopp. # Kan man endre mening?
+4 # Noen har delt et bilde av en gutt i klassen uten lov. Hva er riktig å gjøre? # si fra til en voksen og ikke dele det videre # dele det med bare én venn du stoler på|le litt av det, for det var jo bare moro|spørre om det finnes flere slike bilder # Å dele slike bilder uten lov kan være ulovlig. Gutten på bildet har ikke gjort noe galt. # Hva hjelper den som er på bildet?
+4 # Hvorfor bør du spørre helsesykepleier i stedet for å stole på en tilfeldig video om kroppen? # Helsesykepleier har utdanning og kan svare på akkurat det du lurer på # Videoer på nettet er alltid løgn fra første til siste sekund|Helsesykepleier vet alt om alle elevene på skolen fra før|Det er forbudt å se på videoer om kroppen før man er voksen # Mange videoer er laget for å selge noe eller få klikk. Gode nettsider er for eksempel ung.no, som er laget av det offentlige. # Hvem har utdanning i dette?
+4 # Hva er det riktig å si om **bryster**? # De kan vokse i ulik takt, og de blir ulike hos alle # De må være helt like, ellers er noe galt|De vokser ferdig på en uke hos alle jenter|De begynner å vokse samme dag hos alle # Det er vanlig at det er litt ømt når de begynner å vokse. Noen gutter får også litt vekst en stund, og det går som regel over. # Er kropper like?
+5 # En reklame sier at en krem gir «perfekt hud på to dager». Hva bør du tenke? # Hvem tjener på dette, og finnes det bevis? # Alt som står i reklame, er kontrollert av leger|Jeg må ha den kremen med en gang, helst i dag|Det er noe galt med huden min, siden den ikke er perfekt # Hud i puberteten har ofte kviser og merker, og det er helt normalt. Reklamen vil selge. # Hva er målet med reklame?
+5 # Hvorfor er det lurt å skrive **mensdagbok**? # Man kan se mønsteret og vite når den kanskje kommer # Da stopper mensen raskere hver eneste gang|Det er noe skolen har bestemt at alle må gjøre|Da slipper man å bruke bind resten av året # De første årene er det ofte uregelmessig. Dagboka er også nyttig hvis man snakker med lege. # Hva kan man finne ut av datoer?
+5 # To elever er like gamle. Den ene ser ut som en voksen, den andre som et barn. Hva kan vi si om hvem som er mest **moden**? # Ingenting, for utseendet forteller ikke hvordan noen tenker # Den høyeste er alltid mest moden og bør bestemme mest|Den med dypest stemme tenker mest som en voksen|Den minste må få hjelp med alt av de andre # En som ser voksen ut, er fortsatt et barn og skal behandles som det. # Kan du se tanker utenpå?
+5 # Hva bør en god venn gjøre når du forteller at noen har gått over grensene dine? # tro på deg og hjelpe deg å si fra til en voksen # love å aldri si det til noen, uansett hva som skjer|si at du sikkert har misforstått det som skjedde|spørre hvorfor du ikke sa fra med en gang det skjedde # Noen hemmeligheter er for tunge for barn. Da er det riktig å få hjelp av en voksen. Det er aldri barnets skyld. # Hva trenger du aller mest da?
+5 # Hva er en god grunn til at det finnes en egen telefon for barn, **116 111**? # Barn kan trenge å snakke med noen utenfor familien # Barn liker å snakke i telefon mer enn voksne gjør|Den brukes til å bestille time hos frisøren og tannlegen|Voksne i familien har ikke lov til å hjelpe barn # Det koster ingenting, og det svarer voksne som er vant til å hjelpe, hele døgnet. Du trenger ikke være sikker på at det er «alvorlig nok». # Hvem kan du ringe hvis det er vanskelig hjemme?`,
+  P: `1 # Alle har sitt eget tempo i puberteten # Alle begynner i puberteten på samme dag
+1 # Det er lov å si nei til en klem # Man må klemme alle som vil ha en klem
+2 # Kviser er vanlig og går over # Kviser betyr at man er skitten
+2 # Mens er et tegn på at kroppen virker som den skal # Mens er en sykdom
+3 # Man kan ha gym når man har mens # Man må holde seg i ro når man har mens
+3 # Følelser kan svinge mye i puberteten # Sterke følelser betyr at noe er galt med deg
+4 # Man kan ombestemme seg selv om man har sagt ja # Har man sagt ja én gang, må man alltid si ja
+4 # Overgrep er aldri barnets skyld # Barnet har skylden hvis det ikke sa nei
+5 # Mange bilder på nettet er redigert # Bilder på nettet viser hvordan kropper må se ut
+5 # Det er lurt å fortelle om vonde hemmeligheter # En hemmelighet må holdes, også når den er vond`,
+  B: `1 # pubertet # tiden fra barn til voksen
+1 # helsesykepleier # voksen på skolen som kan mye om kropp og helse
+2 # hormon # beskjed som går med blodet
+2 # mens # blod og slimhinne som kommer ut fra livmoren
+2 # stemmeskifte # når stemmen blir dypere
+3 # kvise # tett pore som blir rød eller hoven
+3 # forelskelse # sterk følelse av å like noen veldig godt
+4 # samtykke # at man selv vil og har sagt ja
+4 # taushetsplikt # at en voksen ikke forteller videre uten god grunn
+5 # privatliv # det du selv bestemmer om du vil dele`,
+  K: `2 # Slik steller du huden om kvelden. # vask hendene|fukt ansiktet med lunkent vann|vask forsiktig med mild såpe|skyll godt|klapp tørt med et rent håndkle
+3 # Hva skjer i kroppen når puberteten starter? # Hjernen sender en beskjed|Kjertler lager hormoner|Hormonene går med blodet rundt i kroppen|Kroppen begynner å forandre seg
+4 # Du får en melding på nettet som gjør deg utrygg. # la være å svare|ta vare på meldingen som bevis|vis den til en voksen du stoler på|blokker og rapporter den som sendte den sammen med den voksne
+5 # Du skal snakke med helsesykepleier for første gang. # finn ut når kontoret er åpent|skriv ned det du lurer på|gå dit, gjerne med en venn|fortell med dine egne ord|bli enige om hva som skjer videre`,
+  Y: `1 # Alle begynner i puberteten [til ulik tid|på samme dag|når de er tjue].
+2 # Hormoner fraktes rundt i kroppen med [blodet|lufta|maten].
+3 # De første årene kommer mensen ofte [uregelmessig|hver dag|bare om natten], og det er [vanlig|farlig].
+4 # Et ja til en klem gjelder [bare så lenge du vil|for alltid|for alle vennene].
+5 # Noen som går over grensene dine, har [skylden selv|ingen skyld], og du bør [fortelle det|skjule det].`,
+  S: [{ n: [1, 5], sp: "Hva er vanlig i puberteten, og hva bør du snakke med en voksen om?", k: ["Helt vanlig", "Snakk med en voksen"], t: `0 # få noen kviser
+0 # vokse fort et år
+0 # stemmen sprekker
+0 # være sur en dag uten å vite hvorfor
+0 # få litt ømme bryster som vokser
+0 # få hår under armene
+1 # noen tar på deg slik du ikke vil
+1 # du er trist hver dag i mange uker
+1 # noen ber om bilder av kroppen din
+1 # du har så vondt når du har mens at du ikke kan gå på skolen
+1 # noen gjør narr av kroppen din igjen og igjen
+1 # du klarer ikke å spise eller sove på grunn av bekymringer` }],
+  X: [[3.2, 1, 5, situQ], [1.3, 2, 5, mensQ], [1.3, 1, 5, tempoQ]],
+  hint: "Hva er både sant og vennlig?"
 });
 }
