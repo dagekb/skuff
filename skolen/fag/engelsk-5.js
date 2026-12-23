@@ -146,7 +146,7 @@ gloser({
   forklar: () => [
     { t: "Her er ord du trenger hver dag på skolen. Trykk på de engelske ordene for å høre dem.", f: tab([["Ting", "Steder", "Fag"], ["<ruler> linjal", "<library> bibliotek", "<maths> matte"], ["<rubber> viskelær", "<gym> gymsal", "<science> naturfag"], ["<rucksack> ryggsekk", "<canteen> kantine", "<art> kunst og håndverk"]]) },
     { t: "**To ord for å lære:** <learn> er å lære noe selv. <teach> er å lære bort til andre. På norsk bruker vi samme ord, så her er det lett å bomme.", f: linjer([[["I", "bla"], ["learn", "rod", "lærer selv"], "English."], [["My teacher", "bla"], ["teaches", "gronn", "lærer bort"], "me English."]]) },
-    { t: "**To ord for å låne:** <borrow> er å få låne av noen. <lend> er å låne bort til noen.", f: prat("Leo: Can I borrow your ruler, please?\nMaya: Sure. I can lend you my pen, too.") },
+    { t: "**To ord for å låne:** <borrow> er å få låne av noen. <lend> er å låne bort til noen.", f: prat("Adam: Can I borrow your ruler, please?\nMaya: Sure. I can lend you my pen, too.") },
     { t: "Noen ord er ulike i Storbritannia og USA. Begge er riktige, men hold deg til én av dem i samme tekst.", f: tab([["Britisk", "Amerikansk", "Norsk"], ["<rubber>", "<eraser>", "viskelær"], ["<break>", "<recess>", "friminutt"], ["<maths>", "<math>", "matte"], ["<timetable>", "<schedule>", "timeplan"]]) }
   ]
 }, `
@@ -173,7 +173,7 @@ history|historie|[History|Science|Maths] is about people who lived long ago.|the
 PE/physical education|kroppsøving|We run, jump and climb in [PE|maths|art].|the subject where you move and do sports
 subject|fag|My favourite [subject|desk|break] is science.|something you learn at school, like maths or music
 pupil/student|elev|There are 24 [pupils|subjects|gyms] in my class.|a child who goes to school
-classmate|klassekamerat|Omar is my [classmate|classroom|subject]. We sit next to each other.|someone who is in the same class as you
+classmate|klassekamerat|Karim is my [classmate|classroom|subject]. We sit next to each other.|someone who is in the same class as you
 timetable/schedule|timeplan|Look at the [timetable|playground|scissors] to see when we have music.|a plan that shows when your lessons are
 lesson/class|skoletime|The first [lesson|desk|ruler] starts at half past eight.|the time when you are taught one subject
 learn|å lære (selv)|Many children [learn|teach|borrow] to read when they are six.|to get new knowledge or a new skill
@@ -213,7 +213,7 @@ Maya [is|has|have] eleven years old.|er
 My grandfather [has|is|does] a grey beard.|har
 They [are|have|is] kind and funny.|er
 My aunt [wears|wear|is] glasses.|baer
-Leo [is|has|can] good at listening.|er
+Adam [is|has|can] good at listening.|er
 Aisha [has|is|does] a great sense of humour.|har
 Our dog [is|has|does] three years old.|er
 I [am|have|is] ten years old.|er
@@ -225,7 +225,7 @@ gloser({
     { t: "Når du forteller om noen, kan du si **hvem** det er, **hvordan de ser ut** og **hvordan de er**.", f: spalter([["Hvem?", "bla", ["<my cousin>", "<my best friend>", "<my neighbour>"]], ["Ser ut?", "oransje", ["<tall>", "<curly hair>", "<blue eyes>"]], ["Er?", "gronn", ["<kind>", "<funny>", "<honest>"]]]) },
     { t: "Alder og personlighet bruker <is>. Hår og øyne bruker <has>.", f: linjer([["Sam", ["is", "rod"], "eleven. He", ["is", "rod"], "kind."], ["He", ["has", "bla"], "curly hair and he", ["has", "bla"], "green eyes."]]) },
     { t: "**Vanlig feil:** Å skrive <I have ten years>. På engelsk **er** man ti år, akkurat som på norsk.", f: feilrett([["I have ten years.", "I am ten years old."], ["He have black hair.", "He has black hair."]]) },
-    { t: "Engelsk skiller ikke mellom fetter og kusine: Begge er <cousin>. Og <aunt> er tante, <uncle> er onkel.", f: prat("Nora: Is Omar your brother?\nAisha: No, he's my cousin. His mum is my aunt.") }
+    { t: "Engelsk skiller ikke mellom fetter og kusine: Begge er <cousin>. Og <aunt> er tante, <uncle> er onkel.", f: prat("Nora: Is Karim your brother?\nAisha: No, he's my cousin. His mum is my aunt.") }
   ]
 }, `
 sister|søster|My [sister|brother|uncle] is a girl in my class. We are twins.|a girl who has the same parents as you
@@ -237,13 +237,13 @@ uncle|onkel|My dad's brother is my [uncle|aunt|cousin].|the brother of your moth
 aunt/auntie|tante|My mum's sister is my [aunt|uncle|grandmother].|the sister of your mother or father
 cousin|fetter eller kusine|My uncle's daughter is my [cousin|aunt|sister].|the child of your aunt or uncle
 twins|tvillinger|Ella and Emma are [twins|parents|aunts]. They were born on the same day.|two children born on the same day to the same mother
-kind/nice|snill|Leo is [kind|angry|lazy]. He always helps other people.|nice and helpful to other people
+kind/nice|snill|Adam is [kind|angry|lazy]. He always helps other people.|nice and helpful to other people
 funny|morsom|Zoe is so [funny|shy|tired]. She makes everyone laugh.|making people laugh
 tall|høy (om en person)|My brother is very [tall|short|young]. He can touch the ceiling.|with a long body from head to feet
 curly|krøllete|My hair isn't straight. It's [curly|tall|kind].|with lots of small round shapes, like some people's hair
 hair|hår|She has long, black [hair|eyes|ears].|what grows on your head
 neighbour/neighbor|nabo|Our [neighbour|grandmother|twin] lives in the house next to ours.|someone who lives next to you
-shy|sjenert|Omar is [shy|funny|loud]. He doesn't say much to new people.|a little afraid of talking to new people
+shy|sjenert|Karim is [shy|funny|loud]. He doesn't say much to new people.|a little afraid of talking to new people
 clever/smart|flink og smart|Mei is very [clever|shy|lazy]. She learns new things quickly.|quick to learn and understand things
 lazy|lat|My cat is [lazy|clever|honest]. She sleeps all day.|not wanting to work or move
 brave|modig|The [brave|shy|lazy] girl ran into the cold water to save the dog.|not afraid to do dangerous or difficult things
@@ -280,7 +280,7 @@ We [go|do|play] skating when the lake is frozen.|go
 Kofi [does|goes|plays] gymnastics twice a week.|do
 I want to [go|do|play] climbing this weekend.|go
 Can you [play|make|do] the drums?|inst
-They [do|play|go] athletics in the summer. Omar is good at the long jump.|do
+They [do|play|go] athletics in the summer. Karim is good at the long jump.|do
 Do you want to [play|go|do] table tennis?|play
 Grandma [goes|plays|makes] fishing every Sunday.|go
 Zoe [does|plays|goes] karate, and she has a green belt.|do
@@ -377,7 +377,7 @@ gloser({
     { t: "Måltidene på engelsk heter <breakfast> (frokost), <lunch> (lunsj) og <dinner> (middag).", f: tab([["Når", "Måltid", "Eksempel"], ["<in the morning>", "<breakfast>", "<bread and cheese>"], ["<at noon>", "<lunch>", "<a sandwich>"], ["<in the evening>", "<dinner>", "<fish and potatoes>"]]) },
     { t: "**Pass på:** I Storbritannia er <chips> varme, og det vi kaller potetgull, heter <crisps>. I USA er det annerledes: Der er <chips> potetgull, og det varme heter <fries>.", f: tab([["", "🍟", "potetgull"], ["Storbritannia", "<chips>", "<crisps>"], ["USA", "<fries>", "<chips>"]]) },
     { t: "Når du bestiller mat, er <I want …> litt brått. Si heller <I'd like …, please>.", f: prat("Waiter: What would you like?\nPriya: I'd like the soup, please.\nWaiter: Would you like some bread with it?\nPriya: Yes, please.") },
-    { t: "**Vanlig feil:** <Please> betyr ikke «vær så god». Når du gir noe til noen, sier du <Here you are>. Når noen takker, sier du <You're welcome>.", f: prat("Omar: Here you are.\nElla: Thank you!\nOmar: You're welcome.") }
+    { t: "**Vanlig feil:** <Please> betyr ikke «vær så god». Når du gir noe til noen, sier du <Here you are>. Når noen takker, sier du <You're welcome>.", f: prat("Karim: Here you are.\nElla: Thank you!\nKarim: You're welcome.") }
   ]
 }, `
 bread|brød|I put cheese on my [bread|milk|soup].|food made from flour, water and yeast|🍞
@@ -488,7 +488,7 @@ skate|skates|skating|skated|on the lake;in the park|går på skøyter
 shop|shops|shopping|shopped|for food;for clothes|handler
 jog|jogs|jogging|jogged|in the forest;on the beach|jogger
 `).map(([v, s, ing, ed, o, no]) => ({ v, s, ing, ed, o: o.split(";"), no }));
-const SUBJ = R(`I|0|jeg\nYou|0|du\nWe|0|vi\nThey|0|de\nMy friends|0|vennene mine\nMaya and Leo|0|to personer = de\nHe|1|han\nShe|1|hun\nMy brother|1|broren min = han\nAisha|1|hun\nMy uncle|1|onkelen min = han\nOur neighbour|1|naboen vår = han eller hun`).map(([s, t, no]) => ({ s, t: +t, no }));
+const SUBJ = R(`I|0|jeg\nYou|0|du\nWe|0|vi\nThey|0|de\nMy friends|0|vennene mine\nMaya and Adam|0|to personer = de\nHe|1|han\nShe|1|hun\nMy brother|1|broren min = han\nAisha|1|hun\nMy uncle|1|onkelen min = han\nOur neighbour|1|naboen vår = han eller hun`).map(([s, t, no]) => ({ s, t: +t, no }));
 const NAAR = ["every day", "every morning", "after school", "on Saturdays", "every weekend", "in the evening"];
 const formN = (v, q) => q.t ? v.s : v.v, erS = (v, q) => q.t ? `<${q.s}> er én person (${q.no}), altså <he/she/it>. Da får verbet <-s>: <${v.s}>.` : `<${q.s}> er ikke <he/she/it>. Da får verbet ingen <-s>: <${v.v}>.`;
 const stavS = v => v.s.endsWith("ies") ? `<${v.v}> slutter på konsonant + y. Da blir y til i, og vi legger til <-es>: <${v.s}>.` : v.s === v.v + "es" ? `<${v.v}> slutter på <${/(sh|ch|x|ss|o)$/.exec(v.v)[0]}>. Da legger vi til <-es>: <${v.s}>.` : `Vanligvis legger vi bare til <-s>: <${v.v} – ${v.s}>.`;
@@ -509,7 +509,7 @@ My sister [goes|go|gos] to bed at nine.|es
 She [does|do|dos] her homework before dinner.|es
 The bus [stops|stop|stopping] here every ten minutes.|s
 Water [freezes|freeze|freezing] at zero degrees.|s
-Omar and Sam [play|plays|playing] in the same band.|0
+Karim and Sam [play|plays|playing] in the same band.|0
 The baby [cries|crys|cry] at night.|ies
 Mr Brown [teaches|teachs|teach] maths.|es
 A plane [flies|flys|fly] faster than a bird.|ies
@@ -554,14 +554,14 @@ He [is running|is runing|runing] very fast!|dob
 We [are having|is having|are haveing] lunch at the moment.|e
 Where is Dad? He [is making|makes|is makeing] dinner.|e
 Listen! Somebody [is singing|sings|is sing].|n
-I [am sitting|am siting|sitting] next to Omar.|dob
+I [am sitting|am siting|sitting] next to Karim.|dob
 What [are you doing|do you do|you are doing] right now?|sp
 [Are you listening|Do you listening|You are listen] to me now?|sp
 My sister [isn't sleeping|don't sleeping|doesn't sleeping]. She is reading.|nei
 They [are swimming|are swiming|swim] in the lake right now.|dob
 We usually walk to school, but today we [are taking|take|are takeing] the bus.|naa
 I [play|am playing|playing] tennis every Tuesday.|vane
-Leo always [wears|is wear|wearing] a cap.|vane
+Adam always [wears|is wear|wearing] a cap.|vane
 I [am not watching|not watching|don't watching] TV. You can turn it off.|nei
 She [wants|is wanting|want] a new phone.|til
 I [know|am knowing|knows] the answer!|til
@@ -621,8 +621,8 @@ const DO = {
   til: (r, n) => { const q = r.av(SUBJ.filter(x => x.s !== "I")), v = r.av(vindu(VB, n)), o = r.av(v.o), t = r.av(NAAR), d = q.t ? "Does" : "Do", s = q.s.replace(/^(You|We|They|He|She|My|Our)\b/, liten); return TE(`Gjør setningen om til et spørsmål.\n\n<${q.s} ${formN(v, q)} ${o} ${t}.>`, [s, s.replace(/^(my|our) /, "your ")].map(z => `${d} ${z} ${v.v} ${o} ${t}?`), [{ t: `Sett <${d}> først: <${d} ${s} ${v.v} ${o} ${t}?>` }, { t: q.t ? `<Does> tar s-en, så <${v.s}> blir til <${v.v}>.` : "Resten av setningen er helt lik." }], { ...EN, hint: "Begynn med <Do> eller <Does>. Verbet skal stå i grunnform." }); },
   nei: (r, n) => { const q = r.av(SUBJ), v = r.av(vindu(VB, n)), o = r.av(v.o), t = r.av(NAAR), d = q.t ? "doesn't" : "don't"; return TE(`Skriv at det **ikke** er slik.\n\n<${q.s} ${formN(v, q)} ${o} ${t}.>`, `${q.s} ${d} ${v.v} ${o} ${t}.`, [{ t: `<${d}> kommer foran verbet: <${q.s} ${d} ${v.v} ${o} ${t}.>` }, ...(q.t ? [{ t: `<doesn't> tar s-en, så <${v.s}> blir til <${v.v}>.` }] : [])], { ...EN, hint: "Bruk <don't> eller <doesn't> og verbet i grunnform." }); },
   fyll: (r, n) => { const q = r.av(SUBJ.filter(x => x.s !== "I")), v = r.av(vindu(VB, n)), o = r.av(v.o), a = q.t ? "Does" : "Do", s = q.s.replace(/^(You|We|They|He|She|My|Our)\b/, liten); return FY("<Do> eller <does>?", `[${a}|${q.t ? "Do" : "Does"}|${q.t ? "Is" : "Are"}] ${s} ${v.v} ${o}?`, [{ t: `<${q.s}>: ${q.t ? "én person (<he/she/it>) bruker <does>" : "bruker <do>"}. <${a} ${s} ${v.v} ${o}?>` }], { hint: "<he/she/it>: <does>. Ellers: <do>." }); },
-  svar: (r, n) => { const q = r.av([["Do you", "I", "do", "don't"], ["Does she", "she", "does", "doesn't"], ["Does your dad", "he", "does", "doesn't"], ["Do they", "they", "do", "don't"], ["Do your friends", "they", "do", "don't"], ["Does Mei", "she", "does", "doesn't"], ["Are you", "I", "am", "'m not"], ["Is Omar", "he", "is", "isn't"], ["Can they", "they", "can", "can't"]]), be = /^(Are|Is)/.test(q[0]), kan = /^Can/.test(q[0]), h = be ? r.av(["at home", "tired", "ready"]) : r.av(["play tennis", "speak English", "live near here", "like fish"].map(x => x)), ja = r.sjanse(.5); const sv = ja ? `Yes, ${q[1]} ${q[2]}.` : q[3][0] === "'" ? `No, ${q[1]}'m not.` : `No, ${q[1]} ${q[3]}.`; const g = [ja ? `Yes, ${q[1]} ${be ? "do" : "am"}.` : `No, ${q[1]} ${q[3] === "doesn't" ? "do " : ""}not.`, `${ja ? "Yes" : "No"}, ${q[1] === "I" ? "you" : "I"} ${ja ? q[2] : q[1] === "I" ? be ? "isn't" : q[3] : be ? "isn't" : q[3]}.`, ja ? `Yes, ${q[1]} ${kan ? "does" : "can"}.` : `No, ${q[1]} ${kan ? "doesn't" : "can't"}.`]; return V(`Velg det korte svaret som passer.\n\n<${q[0]} ${h}?> (${ja ? "ja" : "nei"})`, sv, g.filter((x, i) => x !== sv && g.indexOf(x) === i), [{ t: `Korte svar bruker samme hjelpeverb som spørsmålet: <${q[0]} …?> – <${sv}>` }], { ...EN, hint: "Hvilket ord begynner spørsmålet med? Det går igjen i svaret." }); },
-  hv: (r, n) => { const x = r.av(R(`Where do you live?|In Bergen.|Hvor\nWhen do you get up?|At seven o'clock.|Når\nWhat do you have for lunch?|Bread and cheese.|Hva\nWho do you sit next to?|Omar.|Hvem\nWhy do you like football?|Because it's fun.|Hvorfor\nHow often do you train?|Twice a week.|Hvor ofte\nHow many brothers do you have?|Two.|Hvor mange\nWhere does she work?|At the hospital.|Hvor\nWhen does the shop open?|At nine.|Når\nWhat does he do after school?|He plays chess.|Hva\nWhy does she take the bus?|Because it's far to walk.|Hvorfor\nHow often does it snow here?|Two or three times a year.|Hvor ofte`)), a = x[0].split(" ").slice(0, /^How/.test(x[0]) ? 2 : 1).join(" "), resten = x[0].slice(a.length); return FY(`Hvilket spørreord passer til svaret?`, `[${a}|${andre(r, HV.map(y => y[0]), a, 3).join("|")}]${resten}\n– ${x[1]}`, [{ t: `<${a}> betyr «${x[2].toLowerCase()}». Svaret <${x[1]}> passer til det.` }], { hint: "Se på svaret først: Er det et sted, en tid, en grunn eller et antall?" }); },
+  svar: (r, n) => { const q = r.av([["Do you", "I", "do", "don't"], ["Does she", "she", "does", "doesn't"], ["Does your dad", "he", "does", "doesn't"], ["Do they", "they", "do", "don't"], ["Do your friends", "they", "do", "don't"], ["Does Mei", "she", "does", "doesn't"], ["Are you", "I", "am", "'m not"], ["Is Karim", "he", "is", "isn't"], ["Can they", "they", "can", "can't"]]), be = /^(Are|Is)/.test(q[0]), kan = /^Can/.test(q[0]), h = be ? r.av(["at home", "tired", "ready"]) : r.av(["play tennis", "speak English", "live near here", "like fish"].map(x => x)), ja = r.sjanse(.5); const sv = ja ? `Yes, ${q[1]} ${q[2]}.` : q[3][0] === "'" ? `No, ${q[1]}'m not.` : `No, ${q[1]} ${q[3]}.`; const g = [ja ? `Yes, ${q[1]} ${be ? "do" : "am"}.` : `No, ${q[1]} ${q[3] === "doesn't" ? "do " : ""}not.`, `${ja ? "Yes" : "No"}, ${q[1] === "I" ? "you" : "I"} ${ja ? q[2] : q[1] === "I" ? be ? "isn't" : q[3] : be ? "isn't" : q[3]}.`, ja ? `Yes, ${q[1]} ${kan ? "does" : "can"}.` : `No, ${q[1]} ${kan ? "doesn't" : "can't"}.`]; return V(`Velg det korte svaret som passer.\n\n<${q[0]} ${h}?> (${ja ? "ja" : "nei"})`, sv, g.filter((x, i) => x !== sv && g.indexOf(x) === i), [{ t: `Korte svar bruker samme hjelpeverb som spørsmålet: <${q[0]} …?> – <${sv}>` }], { ...EN, hint: "Hvilket ord begynner spørsmålet med? Det går igjen i svaret." }); },
+  hv: (r, n) => { const x = r.av(R(`Where do you live?|In Bergen.|Hvor\nWhen do you get up?|At seven o'clock.|Når\nWhat do you have for lunch?|Bread and cheese.|Hva\nWho do you sit next to?|Karim.|Hvem\nWhy do you like football?|Because it's fun.|Hvorfor\nHow often do you train?|Twice a week.|Hvor ofte\nHow many brothers do you have?|Two.|Hvor mange\nWhere does she work?|At the hospital.|Hvor\nWhen does the shop open?|At nine.|Når\nWhat does he do after school?|He plays chess.|Hva\nWhy does she take the bus?|Because it's far to walk.|Hvorfor\nHow often does it snow here?|Two or three times a year.|Hvor ofte`)), a = x[0].split(" ").slice(0, /^How/.test(x[0]) ? 2 : 1).join(" "), resten = x[0].slice(a.length); return FY(`Hvilket spørreord passer til svaret?`, `[${a}|${andre(r, HV.map(y => y[0]), a, 3).join("|")}]${resten}\n– ${x[1]}`, [{ t: `<${a}> betyr «${x[2].toLowerCase()}». Svaret <${x[1]}> passer til det.` }], { hint: "Se på svaret først: Er det et sted, en tid, en grunn eller et antall?" }); },
   bygg: byggSetn(byggbank(`
 Do / you / like / cats?|Are, liking|Liker du katter?
 Where / do / you / live?|are, living|Hvor bor du?
@@ -636,7 +636,7 @@ Why / do / you / walk / to school?|does, are|Hvorfor går du til fots til skolen
 How often / do / they / train?|does, are|Hvor ofte trener de?
 What / does / this word / mean?|do, means|Hva betyr dette ordet?
 What time / does / he / go / to bed?|do, goes|Når legger han seg?
-Omar and Sam / don't / know / the answer.|doesn't, knows|Omar og Sam vet ikke svaret.
+Karim and Sam / don't / know / the answer.|doesn't, knows|Karim og Sam vet ikke svaret.
 Why / doesn't / she / want / to join us?|don't, wants|Hvorfor vil hun ikke bli med oss?
 `, "Spørsmål: (spørreord) + <do/does> + person + verb. Nekting: person + <don't/doesn't> + verb. Verbet står alltid i grunnform."))
 };
@@ -797,10 +797,10 @@ ferdighet({
 const PRON = R(`I|me|my|mine|jeg, meg, min\nyou|you|your|yours|du, deg, din\nhe|him|his|his|han, ham, hans\nshe|her|her|hers|hun, henne, hennes\nwe|us|our|ours|vi, oss, vår\nthey|them|their|theirs|de, dem, deres`);
 const PB = bank(`
 This is Maya. [She|Her|He] is my friend.|s
-That is Leo. I like [him|he|his].|o
+That is Adam. I like [him|he|his].|o
 [We|Us|Our] are in the same class.|s
 Can you help [me|I|my]?|o
-Omar has a dog. [His|He|Him] dog is called Rex.|e
+Karim has a dog. [His|He|Him] dog is called Rex.|e
 Aisha lost [her|she|hers] keys.|sin
 They live here. This is [their|they|them] house.|e
 Give the ball to [us|we|our], please.|o
@@ -821,12 +821,12 @@ That isn't my jacket. It's [hers|her|she].|a
 Mum loves [her|she|hers] new job.|sin
 The tree has lost all [its|it's|his] leaves.|its
 `, { s: "Den som **gjør** noe, har subjektsformen: <I, he, she, we, they>.", o: "Den som noe gjøres **med** eller **til**, har objektsformen: <me, him, her, us, them>.", e: "Foran det man eier: <my, your, his, her, our, their>.", a: "Når eieordet står alene: <mine, yours, his, hers, ours, theirs>.", sin: "Engelsk har ikke «sin». Er eieren en gutt: <his>. Er eieren ei jente: <her>.", it: "Ting er alltid <it> på engelsk, også når vi sier «den» på norsk.", its: "<its> uten apostrof betyr «dens» eller «sin» om ting og dyr. <it's> betyr <it is>.", its2: "<It's> er kortform av <it is>. <Its> betyr «dens»." }, "Gjør personen noe, skjer det noe med personen, eller eier personen noe?");
-const PN = R(`Maya|she\nOmar|he\nMy mum|she\nMy uncle|he\nThe book|it\nThe phone|it\nMy friends|they\nMaya and I|we\nThe car|it\nNora and Sam|they\nMy grandmother|she\nThe keys|they\nYou and Leo|you\nThe house|it\nMy brother|he\nThe scissors|they\nMy sister and I|we\nThe weather|it`);
+const PN = R(`Maya|she\nKarim|he\nMy mum|she\nMy uncle|he\nThe book|it\nThe phone|it\nMy friends|they\nMaya and I|we\nThe car|it\nNora and Sam|they\nMy grandmother|she\nThe keys|they\nYou and Adam|you\nThe house|it\nMy brother|he\nThe scissors|they\nMy sister and I|we\nThe weather|it`);
 const PO = {
   bytt: (r, n) => { const [a, b] = r.av(PN), v = b === "it" ? ["is", "new"] : b === "he" || b === "she" ? ["is", "here"] : ["are", "here"], c = b === "it" && a === "The weather" ? "nice" : b === "they" && /keys|scissors/.test(a) ? "on the table" : v[1]; return V(`Bytt ut navnet med riktig pronomen.\n\n<${a} ${v[0]} ${c}.>`, `${stor(b)} ${v[0]} ${c}.`, ["he", "she", "it", "they", "we", "you"].filter(x => x !== b).sort((x, y) => (["it", "he", "they"].includes(y) ? 1 : 0) - (["it", "he", "they"].includes(x) ? 1 : 0)).slice(0, 3).map(x => `${stor(x)} ${v[0]} ${c}.`), [{ t: `<${a}> = <${b}>. ${b === "it" ? "En ting er alltid <it>." : b === "we" ? "Jeg og noen andre: <we>." : b === "they" ? "Flere enn én: <they>. Det gjelder ting også." : b === "you" ? "Du og noen andre: <you>." : ""}` }], { ...EN, hint: "Er det én person, flere, eller en ting? Er du selv med?" }); },
   tabell: (r, n) => { const x = r.av(PRON), k = r.hel(1, 3), hva = ["", "objektsformen (<Can you see ___?>)", "eieordet foran noe (<___ dog>)", "eieordet som står alene (<It is ___.>)"][k], alle = PRON.flatMap(y => y.slice(0, 4)); return V(`<${x[0]}>: Hva er ${hva}?`, x[k], [...new Set([...x.slice(0, 4), ...r.bland(alle)])].filter(y => y !== x[k]).slice(0, 3), [{ t: `<${x.slice(0, 4).join(" – ")}> (${x[4]})` }], { ...EN, hint: "Prøv formen i setningen i parentesen." }); },
   par: (r, n) => { const k = r.av([[0, 1], [0, 2], [0, 3]].slice(0, n < 3 ? 2 : 3)), l = r.trekk(PRON, 4); return PA("Koble formene som hører til samme person.", l.map(x => [x[k[0]], x[k[1]]]), l.map(x => ({ t: `<${x.slice(0, 4).join(" – ")}>` })), { ...EN, hint: "<I – me – my – mine>. Hvordan går det for de andre?" }); },
-  sin: (r, n) => { const [navn, m] = r.av([["Leo", "his"], ["Maya", "her"], ["Omar", "his"], ["Aisha", "her"], ["My brother", "his"], ["My aunt", "her"], ["My sister", "her"], ["Mr Hill", "his"], ["Grandpa", "his"], ["Mum", "her"]]), [v, t] = r.av([["washed", "bike"], ["lost", "jacket"], ["found", "phone"], ["forgot", "lunch box"], ["called", "best friend"], ["cleaned", "shoes"], ["painted", "old boat"], ["fed", "cat"]]); return FY("«Sin, si, sitt» finnes ikke på engelsk. Hvem er eieren?", `${navn} ${v} [${m}|${m === "his" ? "her" : "his"}|its] ${t}.`, [{ t: `Eieren er <${navn}>, altså ${m === "his" ? "han: <his>" : "hun: <her>"}. Det er **eieren** som bestemmer, ikke tingen.` }], { hint: "Se på hvem som eier tingen: han eller hun?" }); }
+  sin: (r, n) => { const [navn, m] = r.av([["Adam", "his"], ["Maya", "her"], ["Karim", "his"], ["Aisha", "her"], ["My brother", "his"], ["My aunt", "her"], ["My sister", "her"], ["Mr Hill", "his"], ["Grandpa", "his"], ["Mum", "her"]]), [v, t] = r.av([["washed", "bike"], ["lost", "jacket"], ["found", "phone"], ["forgot", "lunch box"], ["called", "best friend"], ["cleaned", "shoes"], ["painted", "old boat"], ["fed", "cat"]]); return FY("«Sin, si, sitt» finnes ikke på engelsk. Hvem er eieren?", `${navn} ${v} [${m}|${m === "his" ? "her" : "his"}|its] ${t}.`, [{ t: `Eieren er <${navn}>, altså ${m === "his" ? "han: <his>" : "hun: <her>"}. Det er **eieren** som bestemmer, ikke tingen.` }], { hint: "Se på hvem som eier tingen: han eller hun?" }); }
 };
 ferdighet({
   ...T5, id: "e5-pronomen", kap: "Ordene i setningen", navn: "I, me, my, mine", ikon: "👤", om: "Bruk riktig pronomen, også der norsk sier «sin».",
@@ -834,7 +834,7 @@ ferdighet({
     { t: "Pronomen står i stedet for navn. De skifter form etter hvilken jobb de gjør i setningen.", f: tab([["Gjør noe", "Får noe", "Eier + ting", "Eier alene"], ["<I>", "<me>", "<my>", "<mine>"], ["<you>", "<you>", "<your>", "<yours>"], ["<he>", "<him>", "<his>", "<his>"], ["<she>", "<her>", "<her>", "<hers>"], ["<we>", "<us>", "<our>", "<ours>"], ["<they>", "<them>", "<their>", "<theirs>"]]) },
     { t: "Samme person, tre jobber:", f: linjer([[["She", "bla", "gjør noe"], "is my cousin."], ["I like", ["her", "rod", "får noe"], "."], ["This is", ["her", "gronn", "eier noe"], "bike."]]) },
     { t: "**Ting er alltid <it>.** På norsk sier vi «Hvor er boka? Den er her». På engelsk: <Where is the book? It is here.>", f: feilrett([["Where is my phone? He is here.", "Where is my phone? It is here."]]) },
-    { t: "**Engelsk har ikke «sin».** Se på eieren: Er det en gutt, bruker du <his>. Er det ei jente, bruker du <her>.", f: linjer([[["Leo", "bla"], "washed", ["his", "bla"], "bike."], [["Maya", "rosa"], "washed", ["her", "rosa"], "bike."]]) }
+    { t: "**Engelsk har ikke «sin».** Se på eieren: Er det en gutt, bruker du <his>. Er det ei jente, bruker du <her>.", f: linjer([[["Adam", "bla"], "washed", ["his", "bla"], "bike."], [["Maya", "rosa"], "washed", ["her", "rosa"], "bike."]]) }
   ],
   oppgave: grader([[PO.bytt, PO.bytt, B.fyll(PB), PO.par], [PO.bytt, PO.tabell, PO.par, B.fyll(PB), PO.sin], [PO.tabell, PO.sin, B.fyll(PB), B.velg(PB), PO.par], [PO.sin, B.rett(PB), B.finn(PB), B.flere(PB), PO.tabell], [B.rett(PB), B.fylle(PB, 3), B.flere(PB), B.finn(PB), B.fylle(PB, 4)]]),
   rask: (r, n) => { const x = r.av(PRON), k = r.hel(1, n < 3 ? 2 : 3), g = [...new Set([...x.slice(0, 4), ...r.bland(PRON.flatMap(y => y.slice(1, 4)))])].filter(y => y !== x[k]).slice(0, 3); return { q: ["", `<${x[0]}: Look at …>`, `<${x[0]}: … house>`, `<${x[0]}: It's …>`][k], svar: x[k], feil: g }; }
@@ -863,7 +863,7 @@ The bank is [next to|next|next at] the school.|ved|Banken ligger ved siden av sk
 I do my homework [in|on|at] the afternoon.|del|Jeg gjør lekser om ettermiddagen.|during
 We don't work [at|in|on] night.|natt|Vi jobber ikke om natta.
 She was born [in|on|at] 2015.|mnd|Hun ble født i 2015.
-Omar is waiting [at|in|on] the bus stop.|punkt|Omar venter på bussholdeplassen.|by
+Karim is waiting [at|in|on] the bus stop.|punkt|Karim venter på bussholdeplassen.|by
 There is a small park [between|under|in] the school and the library.|mellom|Det ligger en liten park mellom skolen og biblioteket.|in between
 Our flat is [on|in|at] the top floor.|et|Leiligheten vår ligger i øverste etasje.
 We go to the cabin [at|in|to] the weekend.|helg|Vi drar på hytta i helga.|on/for/over/during
@@ -911,7 +911,7 @@ We/S live/V in a small town.|Vi bor i en liten by.
 My best friend/S is/V funny.|Bestevennen min er morsom.
 The red car/S stopped/V suddenly.|Den røde bilen stoppet plutselig.
 She/S is writing/V a letter.|Hun skriver et brev.
-Leo and Sam/S have/V a band.|Leo og Sam har et band.
+Adam and Sam/S have/V a band.|Adam og Sam har et band.
 Yesterday my sister/S baked/V a cake.|I går bakte søsteren min ei kake.
 Every morning the bus/S stops/V here.|Hver morgen stopper bussen her.
 The boy with the blue cap/S scored/V two goals.|Gutten med den blå capsen skåret to mål.
@@ -954,7 +954,7 @@ He [often plays|plays often|often play] chess.|adv
 On Mondays [we have|have we|we has] music.|v2
 [It is raining|Is raining|Raining it is] today.|sub
 Maybe [he is|is he|he] at home.|v2
-After school [Omar goes|goes Omar|Omar go] to the gym.|v2
+After school [Karim goes|goes Karim|Karim go] to the gym.|v2
 [It is|Is|There] cold today.|sub
 We [usually walk|walk usually|usually walks] to school.|adv
 Last year [my family moved|moved my family|my family moving] to Oslo.|v2
@@ -1017,8 +1017,8 @@ You: …
 You: …
 Woman: Yes, of course. It's just round the corner.
 = Excuse me, do you know where the library is? | Hey you! Library? | I'm sorry, but are you the library or not? || <Excuse me> bruker vi for å få noen til å høre på oss. <I'm sorry> er for å si unnskyld.
-@ Leo spør om du vil være med på kino.
-Leo: Do you want to come to the cinema with us tonight?
+@ Adam spør om du vil være med på kino.
+Adam: Do you want to come to the cinema with us tonight?
 You: …
 = I'd love to, but I have to do my homework. | No, I don't want to be with you. | I love you, but I must do my homework. || Når man sier nei til en invitasjon, er det vennlig å si hvorfor: <I'd love to, but …>
 @ Nora forteller at hun har vært syk.
@@ -1037,8 +1037,8 @@ Mrs Hill: Hello, dear! Lovely weather today, isn't it?
 You: …
 Teacher: Yes, here you are.
 = Could I borrow a pencil, please? | Can you borrow me a pencil? | Give me your pencil now, will you? || <Could I …, please?> er høflig. <borrow> er å få låne av noen.
-@ Omar skryter av tegningen din.
-Omar: Your drawing is amazing!
+@ Karim skryter av tegningen din.
+Karim: Your drawing is amazing!
 You: …
 = Thank you! I worked on it for a long time. | No, it's not. Don't look at it! | Yes, please. I would like a drawing. || Når du får et kompliment, sier du <Thank you>. Fortell gjerne litt mer.
 @ Dere skal si ha det på fredag.
@@ -1078,16 +1078,16 @@ Maya: Nice to meet you, Tom. I'm Maya.
 Tom: Nice to meet you, too!
 @ I kiosken.
 Seller: Hello! Can I help you?
-Leo: Yes, please. How much is an ice cream?
+Adam: Yes, please. How much is an ice cream?
 Seller: It's two pounds.
-Leo: OK. One ice cream, please.
+Adam: OK. One ice cream, please.
 Seller: Here you are.
 @ På telefonen.
 Mrs Hill: Hello?
-Omar: Hello, Mrs Hill. This is Omar. Is Sam there?
+Karim: Hello, Mrs Hill. This is Karim. Is Sam there?
 Mrs Hill: No, he isn't. He's at football practice.
-Omar: OK. Can you tell him I called?
-Mrs Hill: Of course. Bye, Omar!
+Karim: OK. Can you tell him I called?
+Mrs Hill: Of course. Bye, Karim!
 @ To venner lager en avtale.
 Ella: Do you want to go swimming on Saturday?
 Kofi: Saturday? Sorry, I can't. I'm visiting my grandmother.
@@ -1123,13 +1123,13 @@ Nora: Oh! How did it happen?
 Sam: I sat on it.
 Nora: Don't worry. It was an old one.
 @ Hjemme hos Aisha.
-Aisha's mum: Would you like to stay for dinner, Leo?
-Leo: Yes, please! What are we having?
+Aisha's mum: Would you like to stay for dinner, Adam?
+Adam: Yes, please! What are we having?
 Aisha's mum: Fish and rice. Do you like fish?
-Leo: I love it. Can I help you set the table?
+Adam: I love it. Can I help you set the table?
 Aisha's mum: That's very kind of you. The plates are over there.
 `);
-const FRASER = R(`How are you?|I'm fine, thanks.\nThank you!|You're welcome.\nWhat's your name?|My name is Omar.\nHow old are you?|I'm eleven.\nI'm sorry I'm late!|Don't worry. We haven't started yet.\nWould you like some tea?|Yes, please. With some milk.\nWhere are you from?|I'm from Norway.\nSee you tomorrow!|Bye! See you!\nCan I help you?|Yes, please. I'm looking for a hat.\nWhat time is it?|It's half past three.\nHow much is it?|It's five pounds.\nHappy birthday!|Thank you! I'm eleven today.\nMay I use your phone?|Of course. Here you are.\nWhat's the matter?|I have a headache.\nHave a nice weekend!|Thanks. You too!\nI have a test tomorrow.|Good luck!\nI don't feel well.|Oh dear. Do you want to lie down?\nDo you mind if I open the window?|No, not at all.`);
+const FRASER = R(`How are you?|I'm fine, thanks.\nThank you!|You're welcome.\nWhat's your name?|My name is Karim.\nHow old are you?|I'm eleven.\nI'm sorry I'm late!|Don't worry. We haven't started yet.\nWould you like some tea?|Yes, please. With some milk.\nWhere are you from?|I'm from Norway.\nSee you tomorrow!|Bye! See you!\nCan I help you?|Yes, please. I'm looking for a hat.\nWhat time is it?|It's half past three.\nHow much is it?|It's five pounds.\nHappy birthday!|Thank you! I'm eleven today.\nMay I use your phone?|Of course. Here you are.\nWhat's the matter?|I have a headache.\nHave a nice weekend!|Thanks. You too!\nI have a test tomorrow.|Good luck!\nI don't feel well.|Oh dear. Do you want to lie down?\nDo you mind if I open the window?|No, not at all.`);
 const HOF5 = R(`Could you help me, please?|0\nHelp me now!|1\nWould you like some more?|0\nEat more.|1\nExcuse me, may I sit here?|0\nMove! I want to sit.|1\nI'm sorry I'm late.|0\nI don't care that I'm late.|1\nCould you say that again, please?|0\nWhat did you say, huh?|1\nI'd like a sandwich, please.|0\nGive me a sandwich.|1\nThank you, that was very kind of you.|0\nIt's about time.|1\nCan I borrow your pen, please?|0\nI'm taking your pen.|1\nNo, thank you. I'm full.|0\nYuck, no!|1\nWould you mind waiting a moment?|0\nJust wait!|1`);
 const parFraser = (r, n) => { const l = r.trekk(vindu(FRASER, n), n < 3 ? 3 : 4); return PA("Koble replikken til svaret som passer.", l.map(x => [x[0], x[1]]), l.map(x => ({ t: `<${x[0]}> – <${x[1]}>` })), { ...EN, hint: "Hvilke spørreord ser du? <How old> spør om alder, og <where> spør om sted." }); };
 const hofSorter = (r, n) => { const a = r.trekk(HOF5.filter(x => x[1] === "0"), n < 4 ? 3 : 4), b = r.trekk(HOF5.filter(x => x[1] === "1"), n < 4 ? 2 : 3); return SO("Hva høres høflig ut, og hva høres brått ut?", ["Høflig", "Brått"], [...a, ...b].map(x => [x[0], +x[1]]), [{ t: "Høflige setninger har ofte <please, could, would, excuse me, thank you> eller <sorry>." }, { t: `Høflig: <${a.map(x => x[0]).join(" ")}>` }], { ...EN, hint: "Se etter <please, could, would> og <sorry>." }); };
@@ -1138,7 +1138,7 @@ const hofSkriv = (r, n) => { const [s, v, h] = r.av(vindu(HOFSKRIV, n)); const l
 ferdighet({
   ...T5, id: "e5-samtale", kap: "Snakke og lytte", navn: "Start a conversation", ikon: "💬", om: "Hils, spør, svar og vær høflig på engelsk.",
   forklar: () => [
-    { t: "En god samtale er som å spille ball: Du tar imot, og så sender du ballen tilbake. Svar på spørsmålet, og still et nytt.", f: prat("Mei: Hi! How are you?\nOmar: I'm fine, thanks. And you?\nMei: Great! What did you do at the weekend?") },
+    { t: "En god samtale er som å spille ball: Du tar imot, og så sender du ballen tilbake. Svar på spørsmålet, og still et nytt.", f: prat("Mei: Hi! How are you?\nKarim: I'm fine, thanks. And you?\nMei: Great! What did you do at the weekend?") },
     { t: "Engelsk har noen faste høflighetsord. De små ordene betyr mye.", f: tab([["Når du …", "sier du"], ["ber om noe", "<please>"], ["gir noe", "<Here you are.>"], ["svarer på takk", "<You're welcome.>"], ["vil ha oppmerksomhet", "<Excuse me, …>"], ["har gjort noe galt", "<I'm sorry.>"]]) },
     { t: "**Forstår du ikke?** Det er helt vanlig. Da kan du be om hjelp på en høflig måte.", f: prat("Guide: The museum closes at a quarter to five.\nNora: Sorry, could you say that again, please?\nGuide: Of course. It closes at 4.45.") },
     { t: "**Vanlig feil:** «Vær så god» heter <Here you are> når du gir noe, og <You're welcome> når noen har takket. <Please> bruker du bare når du **ber** om noe.", f: feilrett([["Thank you! – Please.", "Thank you! – You're welcome."], ["Please, your book.", "Here you are. This is your book."]]) }
@@ -1152,9 +1152,9 @@ const lytteoppg = l => (r, n) => { const x = r.av(vindu(l, n)), q = r.av(x.q); r
 const diktat = l => (r, n) => { const s = r.av(vindu(l, n, 12)); return TE("Lytt, og skriv setningen du hører.", [s, s.replace(/\b(two|five)\b/, w => TALLEN.indexOf(w))], [{ t: `<${s}>` }], { ...EN, ...hor(s, `Kan du ikke høre? Bygg setningen av disse ordene: <${r.bland(s.replace(/[.,!?]/g, "").split(" ")).join(" / ")}>`), hint: `Den har ${tallord(s.split(" ").length)} ord. Hør den så mange ganger du vil.` }); };
 const hvilken = l => (r, n) => { const x = r.av(vindu(l, n)); return V("Lytt. Hvilken setning hører du?", x[0], x.slice(1), [{ t: `Du hørte: <${x[0]}>` }], { ...EN, ...hor(x[0]), hint: "Setningene er nesten like. Se hva som skiller dem, og hør etter akkurat det." }); };
 const LYTT5 = lytte(`
-@ Beskjed på telefonen fra Leo
-Hi, it's Leo. I'm at the park now. Can you bring a football? See you at four o'clock!
-N Hvor er Leo? | i parken | hjemme | på skolen || <I'm at the park now.>
+@ Beskjed på telefonen fra Adam
+Hi, it's Adam. I'm at the park now. Can you bring a football? See you at four o'clock!
+N Hvor er Adam? | i parken | hjemme | på skolen || <I'm at the park now.>
 N Hva skal du ta med? | en fotball | en jakke | mat || <Can you bring a football?>
 N Når skal dere møtes? | klokka fire | klokka fem | klokka to || <See you at four o'clock!>
 @ Læreren gir en beskjed
@@ -1181,11 +1181,11 @@ N Når kommer sola? | etter lunsj | om morgenen | om kvelden || <the sun will co
 Hello, everyone. The big pool closes in fifteen minutes. The small pool is open until seven o'clock.
 N Når stenger det store bassenget? | om femten minutter | om fem minutter | klokka sju || <in fifteen minutes>
 ? How long is the small pool open? | until seven o'clock | until eleven o'clock | for fifteen minutes || <open until seven o'clock>
-@ Omar forteller om helga
+@ Karim forteller om helga
 On Saturday I went to the beach with my cousins. The water was too cold, so we didn't swim. We played volleyball instead.
 ? Why didn't they swim? | The water was too cold. | They can't swim. | It was raining. || <The water was too cold, so we didn't swim.>
 ? What did they do? | They played volleyball. | They went home. | They built a boat. || <We played volleyball instead.>
-? Who was with Omar? | his cousins | his class | his parents || <with my cousins>
+? Who was with Karim? | his cousins | his class | his parents || <with my cousins>
 @ Mamma ringer
 Hi, sweetie. I'm going to be late today. There is some soup in the fridge. Please feed the cat before you go to football practice.
 ? What must you do before football practice? | feed the cat | make soup | clean your room || <Please feed the cat before you go to football practice.>
@@ -1249,7 +1249,7 @@ We like music.
 He can swim.
 They are happy.
 I live in Norway.
-My name is Leo.
+My name is Adam.
 It is cold today.
 We play football.
 She has two brothers.
@@ -1353,7 +1353,7 @@ lesing({
   ...T5, id: "e5-lesing", kap: "Lese og skrive", navn: "Read a story", ikon: "📖", om: "Korte fortellinger med spørsmål.",
   forklar: () => [
     { t: "Se på **tittelen** før du leser. Hva tror du teksten handler om? Da er hjernen klar til å kjenne igjen ord.", f: arket("<Sam looked at the clock. It was half past eight. \"Oh no!\" he shouted, and he ran out of the door with one shoe on.>", { tittel: "Late again" }) },
-    { t: "Møter du et ord du ikke kan, så **les videre**. Setningen rundt forklarer ofte ordet.", f: linjer([["The soup was so", ["spicy", "rod", "?"], "that Leo drank three glasses of water."]]) + `<div ${an("vis", 1.6)}font-weight:700;margin-top:6px">${TT("Han måtte drikke mye vann. <Spicy> må bety sterk!")}</div>` },
+    { t: "Møter du et ord du ikke kan, så **les videre**. Setningen rundt forklarer ofte ordet.", f: linjer([["The soup was so", ["spicy", "rod", "?"], "that Adam drank three glasses of water."]]) + `<div ${an("vis", 1.6)}font-weight:700;margin-top:6px">${TT("Han måtte drikke mye vann. <Spicy> må bety sterk!")}</div>` },
     { t: "Noen svar står rett i teksten. Andre må du finne **mellom linjene**: Se på hva personen gjør og sier.", f: linjer([["Mia smiled and hugged the dog."], [["Mia is happy.", "gronn", "Det står ikke, men vi forstår det"]]]) },
     { t: "Finn alltid beviset i teksten før du svarer. Du kan bla tilbake så mange ganger du vil." }
   ]
@@ -1371,23 +1371,23 @@ N Hvordan er Whiskers? | lat | farlig | redd || <she is very lazy>. <Lazy> betyr
 S Whiskers is black and white. | Yes || <She is black and white>
 O garden | hage | garderobe | garasje || <Garden> er hage. Det er et ord som er lett å blande.
 # The new drums
-Omar gets a drum kit for his birthday. He is very happy. He plays in the morning, he plays after school, and he plays in the evening.
+Karim gets a drum kit for his birthday. He is very happy. He plays in the morning, he plays after school, and he plays in the evening.
 
 His neighbour, Mrs Hill, is not happy. She knocks on the door.
 
-"Omar," she says, "do you like chocolate cake?"
+"Karim," she says, "do you like chocolate cake?"
 
-"Yes, I love it!" says Omar.
+"Yes, I love it!" says Karim.
 
 "Good," says Mrs Hill. "Come to my house every day at five o'clock. You can have cake and tea. But you can't eat cake and play drums at the same time!"
-N Hva får Omar til bursdagen? | trommer | ei kake | en gitar || <Omar gets a drum kit for his birthday.>
-N Hvorfor er ikke Mrs Hill glad? | Omar bråker for mye. | Omar har glemt bursdagen hennes. | Omar har spist kaka hennes. || Han spiller morgen, ettermiddag og kveld. Da får ikke naboen fred.
-? When can Omar come for cake? | at five o'clock | in the morning | at six o'clock || <Come to my house every day at five o'clock.>
+N Hva får Karim til bursdagen? | trommer | ei kake | en gitar || <Karim gets a drum kit for his birthday.>
+N Hvorfor er ikke Mrs Hill glad? | Karim bråker for mye. | Karim har glemt bursdagen hennes. | Karim har spist kaka hennes. || Han spiller morgen, ettermiddag og kveld. Da får ikke naboen fred.
+? When can Karim come for cake? | at five o'clock | in the morning | at six o'clock || <Come to my house every day at five o'clock.>
 N Hvorfor byr Mrs Hill på kake? | Da blir det stille en stund. | Hun har bakt for mye. | Hun vil lære å spille trommer. || Man kan ikke spise kake og spille trommer samtidig. Det er en lur plan!
-? What does Mrs Hill do first? | She knocks on the door. | She shouts at Omar. | She calls the police. || <She knocks on the door.>
-S Mrs Hill is angry and shouts at Omar. | No || Hun er ikke glad, men hun snakker vennlig og byr på kake.
+? What does Mrs Hill do first? | She knocks on the door. | She shouts at Karim. | She calls the police. || <She knocks on the door.>
+S Mrs Hill is angry and shouts at Karim. | No || Hun er ikke glad, men hun snakker vennlig og byr på kake.
 # The wrong bus
-Leo takes the number 7 bus to school every day. Today he is tired, and he is looking at his phone. A bus stops, and he gets on.
+Adam takes the number 7 bus to school every day. Today he is tired, and he is looking at his phone. A bus stops, and he gets on.
 
 After ten minutes he looks out of the window. He can see boats and the sea. "Wait," he thinks, "there is no sea near my school!"
 
@@ -1395,13 +1395,13 @@ He asks the driver, "Excuse me, is this the number 7?"
 
 "No," says the driver, "this is number 17. We're going to the beach."
 
-Leo calls his teacher. Then he looks at the blue sea and smiles. It is a sunny day, and the next bus back is in half an hour.
-N Hvilken buss skulle Leo ha tatt? | nummer 7 | nummer 17 | nummer 10 || <Leo takes the number 7 bus to school every day.>
-? Why does Leo take the wrong bus? | He is looking at his phone. | The driver tells him to. | He wants to go to the beach. || <he is looking at his phone. A bus stops, and he gets on.>
-? What can Leo see from the window? | the sea | his school | a mountain || <He can see boats and the sea.>
-R Sett hendelsene i rekkefølge. | Leo gets on a bus. / He sees the sea. / He talks to the driver. / He calls his teacher. || Først går han på bussen, så ser han havet, så spør han sjåføren, og til slutt ringer han.
-? How does Leo feel at the end? | not too bad | very angry | very afraid || Han ser på havet og smiler. Da er han nok ikke så lei seg.
-? How long must Leo wait for the next bus? | thirty minutes | ten minutes | one hour || <the next bus back is in half an hour>: en halvtime er tretti minutter.
+Adam calls his teacher. Then he looks at the blue sea and smiles. It is a sunny day, and the next bus back is in half an hour.
+N Hvilken buss skulle Adam ha tatt? | nummer 7 | nummer 17 | nummer 10 || <Adam takes the number 7 bus to school every day.>
+? Why does Adam take the wrong bus? | He is looking at his phone. | The driver tells him to. | He wants to go to the beach. || <he is looking at his phone. A bus stops, and he gets on.>
+? What can Adam see from the window? | the sea | his school | a mountain || <He can see boats and the sea.>
+R Sett hendelsene i rekkefølge. | Adam gets on a bus. / He sees the sea. / He talks to the driver. / He calls his teacher. || Først går han på bussen, så ser han havet, så spør han sjåføren, og til slutt ringer han.
+? How does Adam feel at the end? | not too bad | very angry | very afraid || Han ser på havet og smiler. Da er han nok ikke så lei seg.
+? How long must Adam wait for the next bus? | thirty minutes | ten minutes | one hour || <the next bus back is in half an hour>: en halvtime er tretti minutter.
 # Two homes, one bike
 Nora lives with her mum one week and with her dad the next week. She has two beds, two desks and two toothbrushes. But she only has one bike.
 
@@ -1739,7 +1739,7 @@ necessary|neccessary|necesary|neccesary|nødvendig
 // Setninger der bare store bokstaver, tegn eller apostrof er feil: riktig | feil | regel
 const TEGN5 = R(`
 I like dogs.|i like dogs.|I
-Leo and I are friends.|Leo and i are friends.|I
+Adam and I are friends.|Adam and i are friends.|I
 We live in Norway.|we live in norway.|N
 My birthday is in May.|My birthday is in may.|D
 See you on Monday!|See you on monday!|D
@@ -1775,7 +1775,7 @@ const ST = {
 ferdighet({
   ...T5, id: "e5-staving", kap: "Lese og skrive", navn: "Spelling and capital letters", ikon: "✏️", om: "Vanskelige ord, store bokstaver og apostrof.",
   forklar: () => [
-    { t: "Engelsk har flere ord med **stor bokstav** enn norsk: <I>, ukedager, måneder, språk og nasjonaliteter.", f: tab([["Norsk", "Engelsk"], ["Leo og jeg", "<Leo and I>"], ["på mandag i mai", "<on Monday in May>"], ["jeg snakker norsk", "<I speak Norwegian>"]]) },
+    { t: "Engelsk har flere ord med **stor bokstav** enn norsk: <I>, ukedager, måneder, språk og nasjonaliteter.", f: tab([["Norsk", "Engelsk"], ["Adam og jeg", "<Adam and I>"], ["på mandag i mai", "<on Monday in May>"], ["jeg snakker norsk", "<I speak Norwegian>"]]) },
     { t: "**Apostrofen** er et tegn på at noe er borte. Den står akkurat der bokstavene var.", f: linjer([["do n", ["o", "rod", "bort"], "t"], [["don't", "gronn"]], ["it", ["i", "rod", "bort"], "s"], [["it's", "gronn"]]]) },
     { t: "Noen ord må du huske med øynene. Lag en huskeregel!", f: bokser([["because", "<Big Elephants Can Always Understand Small Elephants>", "bla"], ["friend", "<There is an END in friEND.>", "gronn"], ["believe", "<Never beLIEve a LIE.>", "oransje"]]) },
     { t: "**Vanlig feil:** Å skrive ordet slik det høres ut. Skriv det, se på det, og spør: Har jeg sett det slik før?" }
@@ -1809,14 +1809,14 @@ Et postkort|Dear Grandma,|We are in Scotland now. It is rainy, but beautiful.|Th
 En dag på skolen|First we had maths.|Then we had a break and played outside.|After lunch we had music.|Finally, we went home.
 Slik lager du te|First, boil some water.|Then put the tea bag in a cup.|After that, pour the hot water into the cup.|Finally, wait three minutes and take out the tea bag.
 En fortelling|One cold night, Kofi heard a strange sound outside.|He opened the door and saw a small fox in the snow.|The fox looked at him and ran into the forest.|Kofi closed the door and smiled. Nobody would believe him.
-En invitasjon|Dear Omar,|I'm having a birthday party on Friday, and I'd love you to come.|It starts at five o'clock. We are going to have pizza.|Please tell me if you can come. Best wishes, Mei
-En e-post til en ny venn|Hi Sam!|Thank you for your email. It was fun to read about your school.|My school is quite small. There are only eighty pupils.|How many pupils are there in your school? Write soon! Leo
+En invitasjon|Dear Karim,|I'm having a birthday party on Friday, and I'd love you to come.|It starts at five o'clock. We are going to have pizza.|Please tell me if you can come. Best wishes, Mei
+En e-post til en ny venn|Hi Sam!|Thank you for your email. It was fun to read about your school.|My school is quite small. There are only eighty pupils.|How many pupils are there in your school? Write soon! Adam
 En bokanmeldelse|I have just read a book called "The Night Train".|It is about two sisters who find a secret train.|I liked it because it was exciting and a bit scary.|If you like mysteries, you should read it, too.
 Et uhell|Last Saturday I tried to bake bread for the first time.|I forgot the bread because my friend called me.|Suddenly there was smoke in the kitchen.|Dad opened all the windows, and we ordered pizza instead.
 Et leserinnlegg|I think our school needs more bike racks.|Every morning, many pupils have to leave their bikes on the grass.|If we had more racks, the grass would look better and the bikes would be safe.|That is why I hope the head teacher will read this.
 `).map(([t, ...l]) => ({ t, l }));
 const BEST5 = R(`Du skriver til læreren din. Hvilken hilsen passer?|Dear Mrs Brown,|Yo, teacher!|Hey you,|<Dear …> er høflig og passer i brev og e-post til voksne.
-Du skriver en melding til bestevennen din. Hvilken start passer?|Hi, Leo! Guess what happened today!|Dear Sir or Madam,|To whom it may concern,|Til en venn kan du skrive slik du snakker.
+Du skriver en melding til bestevennen din. Hvilken start passer?|Hi, Adam! Guess what happened today!|Dear Sir or Madam,|To whom it may concern,|Til en venn kan du skrive slik du snakker.
 Du skriver et postkort til besteforeldre. Hvilken avslutning passer?|Love from Nora|Bye, whatever.|The end.|<Love from …> er vanlig til familie og nære venner.
 Hvilken setning passer best som start på en fortelling?|One dark evening, the lights went out in the whole town.|My story is about something and it is good.|And then it was finished.|En god start gjør at leseren vil vite mer.
 Hvilken setning forteller mest?|The small, wet dog was shaking under the table.|There was a dog.|The dog was there and it was a dog.|Ord som <small, wet> og <shaking> gjør at vi ser det for oss.
@@ -1826,13 +1826,13 @@ Hvilken overskrift passer til en tekst om hvordan man lager popcorn?|How to make
 Hvilken setning hører **ikke** til i en tekst om hunden din?|My favourite food is pizza.|He is brown and very clever.|He sleeps next to my bed.|Alt i teksten skal handle om temaet. Pizza har ikke noe med hunden å gjøre.
 Hvordan kan du slå sammen <I was cold> og <I put on a jumper>?|I was cold, so I put on a jumper.|I was cold, or I put on a jumper.|I was cold because I put on a jumper.|<so> viser at det andre skjer på grunn av det første.
 Hvilken setning passer i en invitasjon?|I'd love you to come to my party on Saturday.|I went to a party once.|Parties are loud.|En invitasjon må si hva, når og at du vil at den andre skal komme.
-Du skal skrive en beskjed til mamma. Hva mangler i <I'm at Omar's. See you!>?|når du kommer hjem|hvor du er|hvem du er hos|En nyttig beskjed forteller hvor du er **og** når du kommer hjem.`);
+Du skal skrive en beskjed til mamma. Hva mangler i <I'm at Karim's. See you!>?|når du kommer hjem|hvor du er|hvem du er hos|En nyttig beskjed forteller hvor du er **og** når du kommer hjem.`);
 const FRI5 = [
   { sp: "Presenter deg selv på engelsk til en klasse i Irland. Fortell navn, alder, hvor du bor og hva du liker.", sjekk: ["Har du med navn, alder og sted?", "Begynner hver setning med stor bokstav?", "Har <I> stor bokstav overalt?"], min: 20, start: "", eksempel: "Hi! My name is Noah, and I am ten years old. I live in Bergen with my mum and two brothers. It rains a lot here! I like football and comics. What do you like?" },
-  { sp: "Skriv en melding til en venn. Inviter vennen til å gjøre noe sammen på lørdag. Si hva, hvor og når.", sjekk: ["Står det hva, hvor og når?", "Har <Saturday> stor bokstav?", "Er det et spørsmål til vennen, med spørsmålstegn?"], min: 15, eksempel: "Hi, Mei! Do you want to go swimming on Saturday? We can meet at the pool at eleven o'clock. Remember to bring lunch! Omar" },
+  { sp: "Skriv en melding til en venn. Inviter vennen til å gjøre noe sammen på lørdag. Si hva, hvor og når.", sjekk: ["Står det hva, hvor og når?", "Har <Saturday> stor bokstav?", "Er det et spørsmål til vennen, med spørsmålstegn?"], min: 15, eksempel: "Hi, Mei! Do you want to go swimming on Saturday? We can meet at the pool at eleven o'clock. Remember to bring lunch! Karim" },
   { sp: "Beskriv en person du liker (ikke skriv etternavn). Hvordan ser personen ut, og hvordan er han eller hun?", sjekk: ["Har du brukt <is> om hvordan personen er, og <has> om hår og øyne?", "Har verbene <-s> med <he> eller <she>?", "Har du minst to adjektiver?"], min: 25, eksempel: "My cousin is thirteen years old. She is tall and has short, curly hair. She is very funny, and she always helps me with my homework. We play table tennis every Sunday." },
   { sp: "Skriv en huskelapp på engelsk til noen som skal passe et dyr for deg i helga. Hva må de gjøre?", sjekk: ["Kommer det tydelig fram hva de må gjøre?", "Har du skrevet når eller hvor ofte?", "Har du takket for hjelpen?"], min: 20, eksempel: "Dear Mrs Hill! Please feed the cat twice a day. The food is in the blue box in the kitchen. She likes to sleep on the sofa. Give her fresh water every morning. Thank you very much!" },
-  { sp: "Fortell hva du gjorde i går. Skriv i fortid.", sjekk: ["Står verbene i fortid (<played, was, went>)?", "Har du brukt minst to av ordene <first, then, after that, finally>?", "Har du lest teksten høyt for deg selv?"], min: 30, eksempel: "Yesterday I was at school until two o'clock. First, I walked home with Leo. Then we played computer games and had some bread. After that, I practised the piano. Finally, I watched a film with my family." },
+  { sp: "Fortell hva du gjorde i går. Skriv i fortid.", sjekk: ["Står verbene i fortid (<played, was, went>)?", "Har du brukt minst to av ordene <first, then, after that, finally>?", "Har du lest teksten høyt for deg selv?"], min: 30, eksempel: "Yesterday I was at school until two o'clock. First, I walked home with Adam. Then we played computer games and had some bread. After that, I practised the piano. Finally, I watched a film with my family." },
   { sp: "Hva er den beste årstiden? Skriv hva du mener, og gi to grunner.", sjekk: ["Har du sagt hva du mener med en gang?", "Har du to grunner, og minst én <because>?", "Har årstidene liten bokstav (<summer, winter>)?"], min: 30, eksempel: "I think winter is the best season. I like it because I can go skiing every day. It is also nice to come home and drink hot chocolate. Some people think winter is too dark, but I like the stars." },
   { sp: "Skriv en kort fortelling som begynner slik: <When I opened the door, …>", sjekk: ["Skjer det noe spennende eller overraskende?", "Står verbene i fortid?", "Har fortellingen en slutt?"], min: 40, start: "When I opened the door, ", eksempel: "When I opened the door, there was a big box on the stairs. It had my name on it, but there was no letter. I heard a sound from the box. Slowly, I opened it. Inside there was a small robot. \"Hello,\" it said. \"I am your new neighbour. My family is waiting next door. Can I borrow some milk?\"" },
   { sp: "Skriv en e-post til en ny venn i Canada. Fortell om skolen din, og still to spørsmål.", sjekk: ["Har du en hilsen i starten og på slutten?", "Har du stilt to spørsmål med <Do you …?> eller <What …?>", "Har du sjekket at verbet passer til personen?"], min: 45, eksempel: "Hi Zoe! My name is Aisha, and I'm in Year 5 in Norway. There are twenty pupils in my class. School starts at half past eight, and my favourite subject is science. We always go outside in the break, even when it rains. What is your favourite subject? Do you have a lot of snow in Canada? I hope to hear from you soon! Best wishes, Aisha" }
@@ -1845,7 +1845,7 @@ const SK5 = {
 ferdighet({
   ...T5, id: "e5-skriv", kap: "Lese og skrive", navn: "Write your own texts", ikon: "📝", om: "Meldinger, e-poster og små fortellinger.", lang: true, uprovd: true, per: 6,
   forklar: () => [
-    { t: "Før du skriver: **Hvem** skal lese det, og **hva** trenger de å vite? En melding til en venn er annerledes enn en e-post til en lærer.", f: spalter([["Til en venn", "bla", ["<Hi, Leo!>", "<See you!>"]], ["Til en voksen", "gronn", ["<Dear Mrs Brown,>", "<Best wishes, Leo>"]]]) },
+    { t: "Før du skriver: **Hvem** skal lese det, og **hva** trenger de å vite? En melding til en venn er annerledes enn en e-post til en lærer.", f: spalter([["Til en venn", "bla", ["<Hi, Adam!>", "<See you!>"]], ["Til en voksen", "gronn", ["<Dear Mrs Brown,>", "<Best wishes, Adam>"]]]) },
     { t: "Lag en **plan** med tre stikkord. Da vet du alltid hva neste setning skal handle om.", f: bokser([["1. Start", "Hilsen, eller hva teksten handler om", "bla"], ["2. Midten", "To eller tre ting du vil fortelle", "gronn"], ["3. Slutt", "Et spørsmål eller en hilsen", "oransje"]]) },
     { t: "Korte setninger er helt fint. Bind dem sammen med <and, but, because> og <so>, så flyter teksten bedre.", f: linjer([["I was tired.", "I went to bed."], ["I was tired,", ["so", "rod", "derfor"], "I went to bed."]]) },
     { t: "**Les gjennom til slutt.** Se etter tre ting: store bokstaver, verb med <-s>, og punktum. Alle som skriver, gjør feil i første utkast.", f: feilrett([["my sister like dogs and i like cats", "My sister likes dogs, and I like cats."]]) }
@@ -2111,7 +2111,7 @@ ferdighet({
   forklar: () => [
     { t: "Hvor møter du engelsk? I spill, i musikk, på skilt, i apper og på reise. Kanskje kan du mer enn du tror!", f: `<div style="display:grid;gap:8px;max-width:420px;margin:0 auto">${[["Game over. Try again?", "rod"], ["Low battery", "oransje"], ["Sale! 50% off", "gronn"]].map(([t, f], i) => `<div ${an("inn", i * .5)}">${F.ark(`{en:${t}}`, { farge: f })}</div>`).join("")}</div>` },
     { t: "Korte tekster på skilt og skjermer mangler ofte småord. <Wet floor> er kort for <The floor is wet>.", f: linjer([[["Wet floor", "bla", "skiltet"]], ["Be careful!", "The floor is wet."]]) },
-    { t: "Mangler du et ord når du snakker? **Forklar det** med ord du kan.", f: prat("Omar: I need a … hmm … the thing you use when it rains.\nMei: Oh, an umbrella! Here you are.") },
+    { t: "Mangler du et ord når du snakker? **Forklar det** med ord du kan.", f: prat("Karim: I need a … hmm … the thing you use when it rains.\nMei: Oh, an umbrella! Here you are.") },
     { t: "**Vanlig feil:** Å slutte å prøve når man ikke kan alt. Engelsk er et felles språk for mange som har et annet morsmål. De fleste er mest opptatt av å forstå hva du mener." }
   ],
   oppgave: grader([[ME.skilt, ME.skilt, ME.laan, ME.hvor], [ME.skilt, ME.laan, ME.hvor, ME.strat], [ME.skilt, ME.strat, ME.laan, ME.hvor], [ME.skilt, ME.strat, ME.laanS, ME.hvor], [ME.skilt, ME.laanS, ME.hvor, ME.strat]])

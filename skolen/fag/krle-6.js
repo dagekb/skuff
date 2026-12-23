@@ -516,7 +516,7 @@ Ganges # den hellige elven i India`,
 1 # alt er forbundet i brahman
 1 # handlinger får følger i neste liv
 1 # målet er moksha
-1 # Vishnu kommer til jorda når verden trenger det` }, { fra: 3, vekt: 3, sp: "Hinduisme, buddhisme eller begge?", kurver: ["Hinduisme", "Buddhisme", "Begge"], hva: ["hører til hinduismen", "hører til buddhismen", "finnes i begge"], hint: "De to religionene kommer fra samme område og deler noen ord.", ting: `0 # Vedaene
+1 # Vishnu kommer til jorda når verden trenger det` }, { fra: 3, vekt: 3, sp: "Hinduisme, buddhisme eller begge?", kurver: ["Hinduisme", "Buddhisme", "Begge"], hva: ["hører til hinduismen, men ikke til buddhismen", "hører til buddhismen, men ikke til hinduismen", "finnes i både hinduismen og buddhismen"], hint: "De to religionene kommer fra samme område og deler noen ord.", ting: `0 # Vedaene
 0 # troen på en evig sjel, atman
 0 # Ganesha og Lakshmi
 0 # diwali som årets store fest

@@ -43,9 +43,9 @@ En meter er 10 desimeter. Hvor mange kvadratdesimeter er en kvadratmeter? Mange 
 `Både lengden **og** bredden blir delt i ti. Derfor må vi gange med 10 to ganger, altså med **100**. Når det gjelder volum, er det tre retninger. Da blir det 10 · 10 · 10 = **1000**.`,
       { f: trapp([["m²"], ["dm²"], ["cm²"], ["mm²"]], "· 100", ": 100", { alt: "Arealenheter på rad: kvadratmeter, kvadratdesimeter, kvadratcentimeter og kvadratmillimeter, med 100 mellom hver" }), t: "**Areal:** 100 for hvert hopp" },
       { f: trapp([["m³", "1000 liter"], ["dm³", "1 liter"], ["cm³", "1 ml"], ["mm³"]], "· 1000", ": 1000", { alt: "Volumenheter på rad: kubikkmeter, kubikkdesimeter, kubikkcentimeter og kubikkmillimeter, med 1000 mellom hver" }), t: "**Volum:** 1000 for hvert hopp" },
-      { feil: "1 m er 100 cm, så 1 m² er 100 cm².", rett: "1 m² er 100 cm · 100 cm = **10 000 cm²**. På 100 cm² får du bare plass til en ostehøvel." },
+      { feil: "1 m er 100 cm, så 1 m² er 100 cm².", rett: "1 m² er 100 cm · 100 cm = **10 000 cm²**. 100 cm² er bare en rute på 10 cm · 10 cm, som en liten notatlapp." },
       { eks: "Gulvet i billettbua er 2,4 m · 1,5 m. Det skal legges fliser på 30 cm · 30 cm. Hvor mange fliser trengs?", f: riss([[0, 0], [2.4, 0], [2.4, 1.5], [0, 1.5]], { m: 110, rute: .3, sider: ["2,4 m", "1,5 m"], fyll: "gul", o: .4, alt: "Et gulv på 2,4 m ganger 1,5 m delt i fliser på 30 cm" }), los: ["Gjør om til samme enhet: 240 cm · 150 cm.", "**Tell i hver retning:** 240 : 30 = 8 fliser bortover og 150 : 30 = 5 oppover. 8 · 5 = **40 fliser**.", "**Eller regn med areal:** Gulvet er 36 000 cm², og en flis er 900 cm². 36 000 : 900 = 40.", "De to måtene gir samme svar her. Men hadde gulvet vært 2,5 m langt, måtte noen fliser kuttes, og da er den første måten tryggest."] },
-      { regel: "1. Hva skal jeg finne: lengde, areal eller volum?\n\n2. Gjør om til **samme enhet**.\n\n3. Regn, og skriv enheten i svaret.\n\n4. Kan det stemme? Sammenlign med noe du kjenner.", navn: "Fire spørsmål" }
+      { regel: "1. Hva skal jeg finne: lengde, areal eller volum?\n\n2. Gjør om til **samme enhet**.\n\n3. Regn, og skriv enheten i svaret.\n\n4. Kan det stemme? Sammenlign med noe du kjenner.", navn: "Fire steg" }
     ],
     oppg: [
       O(1, "Hvilken enhet passer best?\na) vannet i et badekar\nb) gulvet i klasserommet\nc) tykkelsen på en bok\nd) plassen i en varebil", "a) liter   b) m²   c) mm eller cm   d) m³"),
@@ -58,7 +58,7 @@ En meter er 10 desimeter. Hvor mange kvadratdesimeter er en kvadratmeter? Mange 
       O(5, "Tenk at du deler 1 m² i ruter på 1 mm² og legger alle rutene på en lang rad. Hvor lang blir raden? Del så 1 m³ i terninger på 1 cm³, og stable dem i ett tårn. Hvor høyt blir det?", "1 m² er 1000 · 1000 = 1 000 000 mm². Raden blir 1 000 000 mm = 1000 m = 1 km. 1 m³ er 100 · 100 · 100 = 1 000 000 cm³. Tårnet blir 1 000 000 cm = 10 000 m = 10 km, høyere enn Mount Everest.")
     ] },
 
-  { navn: "Volum av prismer", ferd: ["m6-volum"], km: "KM13280", antall: [1, 1, 0, 1, 1],
+  { navn: "Volum av prismer", ferd: ["m6-volum"], km: "KM13280", antall: [1, 1, 0, 1, 0],
     inn: [
 `**Volum** er hvor stor plass noe tar. Vi måler det i små terninger. Hvor mange terninger på 1 cm³ får plass i en eske som er 5 cm lang, 3 cm bred og 4 cm høy?`,
       { rad: [{ f: kuber(5, 3, 1, { s: 26, farge: () => "oransje", maal: ["5 cm", "3 cm"], alt: "Ett lag med fem ganger tre terninger" }), t: "Ett lag: 5 · 3 = 15" }, { f: kuber(5, 3, 4, { s: 26, farge: i => ["oransje", "gul", "gronn", "turkis"][i], maal: ["5 cm", "3 cm", "4 cm"], alt: "Fire lag med femten terninger i hvert" }), t: "Fire lag: 4 · 15 = 60 cm³" }] },
@@ -90,13 +90,13 @@ En meter er 10 desimeter. Hvor mange kvadratdesimeter er en kvadratmeter? Mange 
 `«120 hva?» er kanskje det nyttigste spørsmålet i hele boka. Et tall uten enhet sier ingenting. Og to tall med **ulik** enhet kan ikke regnes sammen før du har gjort dem om.
 
 Tenk på enheten hele veien. Skriv den på hver linje, ikke bare til slutt. Da ser du med en gang når noe er blandet.`,
-      { eks: "En gangvei på 14 m skal få et lag med grus. Den er 80 cm bred, og laget skal være 4 cm tykt. Hvor mange liter grus trengs?", los: ["Her er det både m og cm, og svaret skal være i liter. En liter er 1 dm³, så la oss gjøre alt om til **dm**.", "14 m = 140 dm, 80 cm = 8 dm og 4 cm = 0,4 dm.", "140 · 8 · 0,4 = 1120 · 0,4 = **448 dm³ = 448 liter**.", "Kontroll i meter: 14 · 0,8 · 0,04 = 0,448 m³. Det er 448 liter.", "Kan det stemme? Et badekar rommer omtrent 150 liter. Tre badekar med grus på 14 meter høres rimelig ut."] },
-      { f: svg(520, 134, G(36, 0, 1, P("M20 92L390 92L446 56L76 56z", "graa", { o: .35, w: 2.4 }) + P("M20 92H390V104H20z", "graa", { o: .6, w: 2.4 }) + P("M390 92L446 56V68L390 104z", "graa", { o: .5, w: 2.4 }) + TX(205, 126, "14 m = 140 dm", { f: "rod", v: 700 }) + TX(430, 92, "80 cm", { s: 14, f: "bla", v: 700, a: "start" })) + TX(10, 110, "4 cm", { s: 14, f: "gronn", v: 700, a: "start" }) + TX(230, 44, "Et langt og flatt prisme (ikke i riktige mål)", { s: 14 }), "Gruslaget som et langt, flatt prisme", 440) },
-      { visste: "I 1999 mistet den amerikanske romfartsorganisasjonen NASA en romsonde på vei inn mot Mars. Ett lag hadde regnet i amerikanske enheter, og et annet trodde tallene var i metriske. Sonden kom altfor lavt og ble ødelagt. Alle hadde regnet riktig. Ingen hadde spurt: «Hva?»", navn: "En dyr feil" },
+      { eks: "En gangvei på 14 m skal få et lag med grus. Den er 80 cm bred, og laget skal være 4 cm tykt. Hvor mange liter grus trengs?", los: ["Her er det både m og cm, og svaret skal være i liter. En liter er 1 dm³, så la oss gjøre alt om til **dm**.", "14 m = 140 dm, 80 cm = 8 dm og 4 cm = 0,4 dm.", "140 · 8 · 0,4 = 1120 · 0,4 = **448 dm³ = 448 liter**.", "Kontroll i meter: 14 · 0,8 · 0,04 = 0,448 m³. Det er 448 liter.", "Kan det stemme? Et badekar rommer omtrent 150 liter. Tre badekar høres rimelig ut."] },
+      { f: svg(520, 88, G(36, -46, 1, P("M20 92L390 92L446 56L76 56z", "graa", { o: .35, w: 2.4 }) + P("M20 92H390V104H20z", "graa", { o: .6, w: 2.4 }) + P("M390 92L446 56V68L390 104z", "graa", { o: .5, w: 2.4 }) + TX(205, 126, "14 m = 140 dm", { s: 18, f: "rod", v: 700 }) + TX(430, 92, "80 cm", { s: 18, f: "bla", v: 700, a: "start" })) + TX(4, 58, "4 cm", { s: 18, f: "gronn", v: 700, a: "start" }) + TX(268, 34, "(ikke i riktige mål)", { s: 17 }), "Gruslaget som et langt, flatt prisme", 400) },
+      { visste: "I 1999 mistet den amerikanske romfartsorganisasjonen NASA en romsonde på vei inn mot Mars. Ett lag hadde regnet i amerikanske enheter, og et annet trodde tallene var i metriske. Sonden kom altfor lavt og ble ødelagt. Begge hadde regnet riktig, hver for seg. Enheten manglet.", navn: "En dyr feil" },
 `Mens dammen fylles, flyter noe opp fra bunnen. Det er et syltetøyglass med skrulokk, helt tett. Inni ligger den siste lappen.
 
-Hodan regner over arket sitt og stryker ut bokstav etter bokstav. A, B, C, D, E, F, G, H. Nå mangler bare én.`,
-      LAPP("J", "I dammen på bane 9", "Under teppet i Sneglehuset skal det ligge et jevnt lag med grus. Det skal være 5 cm tykt og dekke hele gulvet.\n\nStørrelsen på gulvet fant du på bane 7.\n\nJ er hvor mange liter grus du trenger."),
+Hodan har strøket ut bokstav etter bokstav på arket sitt. Nå mangler bare én.`,
+      LAPP("J", "I dammen på bane 9", "Under teppet i Sneglehuset skal det ligge et jevnt lag med grus. Det skal være 5 cm tykt og dekke hele gulvet.\n\nStørrelsen på gulvet fant du på bane 7. J er hvor mange liter grus du trenger."),
       { tenk: "Finn J. Skriv enheten på hver linje.", svar: "G = 12,16 m² og 5 cm = 0,05 m. 12,16 m² · 0,05 m = 0,608 m³ = 608 liter. **J = 608.**" }
     ],
     oppg: [
@@ -107,7 +107,7 @@ Hodan regner over arket sitt og stryker ut bokstav etter bokstav. A, B, C, D, E,
       O(5, "En kran drypper 1 ml annethvert sekund. Tenk at du setter den til å fylle dammen på 1200 liter. Hvor mange døgn tar det?", "1200 liter = 1 200 000 ml. Det tar 2 400 000 sekunder. Et døgn har 24 · 60 · 60 = 86 400 sekunder. 2 400 000 : 86 400 ≈ 27,8 døgn, nesten fire uker.")
     ] }
   ],
-  sam: ["Lengde har én retning, areal to og volum tre. Det ser du på det lille tallet: m, m², m³.", "Areal: 100 for hvert hopp mellom enheter. Volum: 1000 for hvert hopp.", "1 dm³ er 1 liter, og 1 cm³ er 1 ml. 1 m³ er 1000 liter.", "Volumet av et prisme er grunnflate ganger høyde: V = G · h.", "Dobler du alle sidene i en eske, blir volumet 8 ganger så stort.", "Gjør alltid om til samme enhet før du regner, og skriv enheten i svaret."] },
+  sam: ["Det lille tallet viser antall retninger: lengde (m), areal (m²) og volum (m³).", "Areal: 100 for hvert hopp mellom enheter. Volum: 1000 for hvert hopp.", "1 dm³ er 1 liter, og 1 cm³ er 1 ml. 1 m³ er 1000 liter.", "Volumet av et prisme er grunnflate ganger høyde: V = G · h.", "Dobler du alle sidene i en eske, blir volumet 8 ganger så stort.", "Gjør alltid om til samme enhet før du regner, og skriv enheten i svaret."] },
 
 /* ============ 10. SNEGLEHUSET: PROGRAMMERING MED FIGURER ============ */
 { navn: "Programmering med figurer",
@@ -122,7 +122,7 @@ Hodan regner over arket sitt og stryker ut bokstav etter bokstav. A, B, C, D, E,
 
 Språket heter **LOGO**. Det ble laget i USA i 1967, og en av dem som fant det opp, var matematikeren Seymour Papert. Han mente at barn lærer mest når de får **bestemme over** maskinen, ikke omvendt. Skilpadda var først en liten robot med en penn under magen. Den kjørte rundt på et ark på gulvet.
 
-Før du kan bygge banen, må du kunne lese oppskriften. Vi bruker et nyere språk med de samme tankene, slik det skrives i Python.`,
+Før du kan bygge banen, må du kunne lese oppskriften. Vi bruker en nyere måte å skrive på, med de samme tankene. Reglene er fra språket Python, men kommandoene er på norsk.`,
     { snakk: "Hvilke ord i ramma skjønner dere allerede? Hva tror dere **GJENTA** betyr? Hva skjer med tallet VEGG hver gang?", navn: "Gjett før dere lærer" }
   ],
   del: [
@@ -183,7 +183,7 @@ En **funksjon** er en oppskrift med navn. Du skriver den én gang med **def**, o
       { gjor: "Skriv funksjonen **figur(n, s)** i et program som har skilpadde. I Python heter kommandoene **forward**, **right** og **left**, og du starter med **from turtle import \\***. Finnes ingen datamaskin, bruk linjal og gradskive.\n\nFinn tre tall som lager et mønster du synes er pent. Skriv dem ned, så andre kan lage det samme.", navn: "Lag en rose" }
     ],
     oppg: [
-      O(1, "Hva er i i hver av rundene? for i in range(5)", "0, 1, 2, 3 og 4"),
+      O(1, "En løkke begynner slik. Hvilket tall er i boksen **i** i hver av rundene?", "0, 1, 2, 3 og 4", { f: KODE(["for i in range(5):"]) }),
       O(1, "s er 50. Hvor lange blir de to strekene?", "50 og 70", { f: KODE(["s = 50", "fram(s)", "høyre(90)", "fram(s + 20)"]) }),
       O(2, "Spor programmet i en tabell. Hvor lang er hele streken? Hva er s til slutt?", "Strekene er 20, 30, 40, 50 og 60, til sammen 200. s er 70 til slutt.", { f: KODE(["s = 20", "for i in range(5):", "  fram(s)", "  høyre(90)", "  s = s + 10"]) }),
       O(2, "Funksjonen figur(n, s) er den samme som i eksemplet. Hva tegner kallene, og hvor lang er streken?\na) figur(5, 40)\nb) figur(40, 5)\nc) figur(3, 100)", "a) En femkant, 200.\nb) En 40-kant som ligner en sirkel, 200.\nc) En likesidet trekant, 300."),
@@ -198,7 +198,7 @@ En **funksjon** er en oppskrift med navn. Du skriver den én gang med **def**, o
   { navn: "Bygg bane 10", ferd: [], km: "KM13282 KM13281",
     inn: [
 `Nå kan du lese det gamle arket. Sett inn tallene, og se hva ordene betyr.`,
-      { rad: [{ f: KODE(["TIL SNEGL :VEGG", "GJENTA 8 [", "  FRAM :VEGG", "  VENSTRE 90", "  VEGG = VEGG − 40 ]", "SLUTT", "", "SNEGL 400"]), t: "LOGO, 1987" }, { f: KODE(["def snegl(s):", "  for i in range(8):", "    fram(s)", "    venstre(90)", "    s = s - 40", "", "", "snegl(400)"]), t: "Python, i dag" }] },
+      { rad: [{ f: KODE(["TIL SNEGL :VEGG", "GJENTA 8 [", "  FRAM :VEGG", "  VENSTRE 90", "  VEGG = VEGG − 40 ]", "SLUTT", "", "SNEGL 400"]), t: "LOGO, 1987" }, { f: KODE(["def snegl(s):", "  for i in range(8):", "    fram(s)", "    venstre(90)", "    s = s - 40", "", "", "snegl(400)"]), t: "Slik vi skriver det i dag" }] },
 `Det er den samme oppskriften! **TIL** er en funksjon, **GJENTA** er en løkke, og **VEGG** er en variabel. Programmet tegner åtte vegger. Den første er 400 cm, og hver ny vegg er 40 cm kortere. For hver vegg svinger skilpadda mot venstre, altså innover.`,
       { eks: "Spor programmet. Hvor lange blir de åtte veggene, og hvor mange meter planke trengs?", los: ["Lag en tabell. s starter på 400 og blir 40 mindre for hver runde.", "Veggene blir 400, 360, 320, 280, 240, 200, 160 og 120 cm.", "Bruk par: 400 + 120 = 520, 360 + 160 = 520, 320 + 200 = 520 og 280 + 240 = 520.", "4 · 520 = 2080 cm = **20,8 m**."] },
       { f: snegl({ m: 25, marg: [40, 30, 44, 54], maks: 345, rute: true, tall: true, hullet: true, kloss: true, vei: true, mal: ["4,0 m", "3,6 m", "3,2 m", "2,8 m", "2,4 m", "2,0 m", "1,6 m", "1,2 m"], alt: "Sneglehuset sett ovenfra med alle åtte veggene, sju hjørneklosser, hullet i (5, 4) og veien til ballen" }), t: "Bane 10. Én rute er 40 cm. Ballen spretter på de sju klossene og ender i hullet." },
@@ -215,15 +215,15 @@ Fra regnskapet har komiteen 5354,80 kr igjen. Hodan fører opp det som trengs.`,
       O(1, "Hvor lang er\n\na) den tredje veggen?\n\nb) den siste veggen?\n\nc) forskjellen på den første og den siste?", "a) 320 cm   b) 120 cm   c) 280 cm, som er 7 · 40"),
       O(2, "Plankene selges i lengder på 4,8 m. Hvor mange må de kjøpe til 20,8 m hvis det er lov å skjøte? Hvor mye blir til overs?", "20,8 : 4,8 ≈ 4,33, altså 5 planker. 24 − 20,8 = 3,2 m til overs."),
       O(3, "Lag en mindre snegl: Den første veggen er 300 cm, hver ny vegg er 30 cm kortere, og det er 8 vegger. Skriv programmet. Hvor lange er alle veggene til sammen? Hvor bred blir gangen?", "def som før, men s = s − 30 og kallet snegl(300). Vegger: 300, 270, 240, 210, 180, 150, 120, 90, til sammen 1560 cm = 15,6 m. Gangen blir 60 cm."),
-      O(4, "Gangen i Sneglehuset er 80 cm, dobbelt så mye som C. Er det tilfeldig? Se på vegg 3 og vegg 5 på tegningen, og forklar.", "Nei. Vegg 5 går tilbake forbi vegg 3 og er to runder nyere, altså 2 · 40 cm kortere. Derfor er det alltid 2 · C mellom to vegger som ligger ved siden av hverandre."),
+      O(4, "Gangen i Sneglehuset er 80 cm, dobbelt så mye som C. Er det tilfeldig? Se på vegg 1 og vegg 5 på tegningen, og forklar.", "Nei. Skilpadda går opp langs vegg 2 og ned igjen langs vegg 4. Vegg 4 er to vegger senere, altså 2 · 40 = 80 cm kortere. Derfor stopper den 80 cm over vegg 1, og der kommer vegg 5. Slik er det hele veien innover."),
       O(4, "Hva ville skjedd hvis D hadde vært 9? Tegn den niende veggen. Kan banen fortsatt brukes?", "Den niende veggen blir 80 cm (2 ruter) og går fra (4, 4) til (6, 4). Den går rett over hullet i (5, 4), så banen blir ødelagt."),
-      O(5, "Lag en snegl med seks sider rundt i stedet for fire: venstre(60). Prøv med en første vegg på 12 ruter, og la hver ny vegg være 1 rute kortere. Tegn på prikkark, eller bruk linjal og gradskive. Hvor mange vegger er det plass til før gangen blir trang i midten? Skriv programmet.", "def sekssnegl(s): for i in range(11): fram(s), venstre(60), s = s − 1. Med 11 vegger er de 12, 11, 10 … 2 ruter. Hvor mange du vil ha, avhenger av hvor stor plass du trenger rundt hullet.")
+      O(5, "Lag en snegl med seks sider rundt i stedet for fire: venstre(60). La den første veggen være 12 cm, og hver ny vegg 1 cm kortere. Tegn med linjal og gradskive, og skriv programmet. Mål hvor bred gangen blir. Er den like bred overalt?", "def sekssnegl(s): for i in range(10): fram(s), venstre(60), s = s − 1. Kallet er sekssnegl(12). Ti vegger blir 12, 11, 10 … 3 cm. Gangen er omtrent 5,2 cm bred overalt. Vil du ha en smalere gang, må du trekke fra mindre enn 1 cm for hver vegg.")
     ] },
 
   { navn: "Siste slag: Åpningsdagen", ferd: [], km: "KM13281 KM13280",
     inn: [
 `Den andre lørdagen i juni henger det vimpler mellom trærne på Furumo. Køen går helt ned til veien. Borte ved jordet, der det i alle år bare sto et skilt, ligger det nå en grønn spiral med lyse trevegger.`,
-      { f: (() => { const { u } = snegl3(620, 330, { cx: 5, d: 8.5, H: 5.6, f: 425, hor: 16, vegg: .8 }); return svg(620, 330, `<clipPath id="apn"><rect width="620" height="330" rx="12"/></clipPath><g clip-path="url(#apn)"><rect width="620" height="330" fill="#cfe9f7"/><path d="M0 78Q160 46 320 74T620 66V330H0z" fill="#a9d08c"/>` + u + gran(48, 112, .8) + tre(588, 88, 1) + P("M-10 14Q150 52 310 20T640 16", "none", { k: "#1d1a2f", w: 1.8 }) + Array.from({ length: 13 }, (_, i) => { const x = 14 + i * 49, y = 17 + 17 * Math.abs(Math.sin((x + 10) / 100)); return P(`M${x} ${rd(y)}h22l-11 26z`, ["#d8432a", "#f0c33c", "#3b7fc4", "#3f9b5c"][i % 4], { k: "#1d1a2f", w: 1.4 }); }).join("") + "</g>", "Sneglehuset ferdig bygd, med vegger av tre, grønt teppe og flagg med tallet 10, og vimpler over", 600); })(), stor: true },
+      { f: (() => { const { u } = snegl3(620, 296, { cx: 5, d: 8.5, H: 5.6, f: 425, hor: -14, vegg: .8 }); return svg(620, 296, `<clipPath id="apn"><rect width="620" height="296" rx="12"/></clipPath><g clip-path="url(#apn)"><rect width="620" height="296" fill="#cfe9f7"/><path d="M0 62Q160 34 320 60T620 52V296H0z" fill="#a9d08c"/>` + u + gran(48, 96, .8) + tre(588, 78, 1) + P("M-10 14Q150 52 310 20T640 16", "none", { k: "#1d1a2f", w: 1.8 }) + Array.from({ length: 13 }, (_, i) => { const x = 14 + i * 49, y = 17 + 17 * Math.abs(Math.sin((x + 10) / 100)); return P(`M${x} ${rd(y)}h22l-11 26z`, ["#d8432a", "#f0c33c", "#3b7fc4", "#3f9b5c"][i % 4], { k: "#1d1a2f", w: 1.4 }); }).join("") + "</g>", "Sneglehuset ferdig bygd, med vegger av tre, grønt teppe og flagg med tallet 10, og vimpler over", 600); })(), stor: true },
 `En eldre dame med stokk stopper foran banen. Hun sier ingenting på lenge. Så går hun langs den ytterste veggen og teller plankene med stokken.
 
 – Fire meter, sier hun. – Og tre seksti.
@@ -246,17 +246,16 @@ Mathea har brukt 27 slag på de ni første banene. Hun legger ballen på startme
 
 Hver bane lærte deg også en måte å arbeide på. De virker på nesten alle problemer, også dem som ikke ligner på matte.`,
       { tab: [["Når du …", "… kan du prøve"], ["har tall på ulike former", "å skrive dem på samme form"], ["ikke vet om svaret er rimelig", "et overslag først"], ["ikke ser hva som skjer", "å tegne det"], ["kjenner slutten, men ikke starten", "å gå baklengs"], ["ikke kan se det for deg", "å lage en modell"], ["har noe som er likt på to sider", "å bruke symmetri"], ["har noe stort og innviklet", "å dele det opp"], ["ikke vet hvor du skal begynne", "en tabell med små tall"], ["har målt med ulike enheter", "å gjøre om først"]] },
-      { gjor: "Lag din egen minigolfbane. Tegn den på ruteark med mål, og skriv\n\n- hvor mye teppe og hvor mange meter planke den trenger\n- hva den koster\n- hvor hullet er, med koordinater\n- et program som tegner veggene\n\nBytt så ut tre av tallene med bokstaver, og skriv en lapp til hver. La noen andre finne dem.", navn: "Den ellevte banen" }
+      { gjor: "Lag din egen minigolfbane. Tegn den på ruteark med mål, og regn ut hvor mye teppe og planke den trenger, og hva den koster. Skriv koordinatene til hullet og et program som tegner veggene.\n\nBytt så ut tre av tallene med bokstaver, og skriv en lapp til hver. La noen andre finne dem.", navn: "Den ellevte banen" }
     ],
     oppg: [
       O(1, "På åpningsdagen kom det 64 voksne og 118 barn. En voksen betaler 60 kr og et barn 40 kr. Hvor mye fikk de inn?", "64 · 60 + 118 · 40 = 3840 + 4720 = 8560 kr"),
       O(2, "15 % av billettpengene går til vedlikehold. Hvor mange kroner er det av 8560 kr? Hvor mye går til leirskolen?", "10 % er 856 og 5 % er 428, til sammen 1284 kr. Til leirskolen: 7276 kr."),
       O(3, "Leirskolen koster 1450 kr for hver av de 48 elevene. Hvor mange åpningsdager som den første trengs for å samle inn alt? (Bruk 7276 kr per dag.)", "48 · 1450 = 69 600 kr. 69 600 : 7276 ≈ 9,57, altså 10 dager."),
       O(4, "En ny gruppe starter på bane 1 hvert 5. minutt, og den første starter klokka 12.00. Hver bane tar 3 minutter. Når er gruppe nummer 12 ferdig med alle ti banene?", "Gruppe 12 starter 11 · 5 = 55 minutter etter den første, klokka 12.55. Ti baner tar 30 minutter. De er ferdige 13.25."),
-      O(4, "Levi står midt på bane 7 og ser at skyggen av flaggstanga er 3 m lang. Skyggen av en pinne på 1 m er 60 cm i samme øyeblikk. Hvor høy er flaggstanga?", "Skyggen er 60 % av høyden, eller 0,6 m for hver meter. 3 : 0,6 = 5 m."),
-      O(5, "Bokstaven I finnes ikke på arket til Hjørdis. Hun hoppet over den fordi den ligner på tallet 1. Lag en ekstra lapp I som røper noe nytt om Sneglehuset. Svaret skal være **nøyaktig ett tall**, og den som løser den, må bruke minst to kapitler.", "Et eksempel: «I er hvor mange prosent grunnflaten til de sju klossene dekker av teppet.» 7 · 0,32 = 2,24 m². 2,24 : 12,16 ≈ 18,4 %.")
+      O(5, "Bokstaven I finnes ikke på arket til Hjørdis. Hun hoppet over den fordi den ligner på tallet 1. Lag lapp I, som røper noe nytt om Sneglehuset. Man skal måtte bruke minst to kapitler for å finne svaret.", "Et eksempel: «I er hvor mange prosent grunnflaten til de sju klossene dekker av teppet.» 7 · 0,32 = 2,24 m². 2,24 : 12,16 ≈ 18,4 %.")
     ] }
   ],
-  sam: ["Skilpadda gjør nøyaktig det du skriver: fram, høyre og venstre, sett fra dens side.", "I en regulær figur med n hjørner dreier den 360° : n i hvert hjørne.", "En løkke gjentar det som er rykket inn. i starter på 0.", "En variabel er et navn på et tall som kan endre seg. Spor programmet i en tabell når du er i tvil.", "Et vilkår (if og else) lar programmet velge. En funksjon er en oppskrift med navn som du kan bruke igjen.", "Store problemer løses med små verktøy, brukt i riktig rekkefølge."] }
+  sam: ["Skilpadda gjør nøyaktig det du skriver: fram, høyre og venstre, sett fra dens side.", "I en regulær figur med n hjørner dreier den 360° : n i hvert hjørne.", "En løkke gjentar det som er rykket inn. i starter på 0.", "En variabel er et navn på et tall som kan endre seg. Spor den i en tabell.", "Et vilkår (if og else) lar programmet velge. En funksjon er en oppskrift med navn.", "Store problemer løses med små verktøy, brukt i riktig rekkefølge."] }
 ])];
 }

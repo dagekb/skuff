@@ -797,7 +797,7 @@ almisseskål # skål som munker får mat i`,
 1 # Han holdt sin første tale i en dyrepark
 1 # Han lærte Kisa om sorg # # 2
 1 # Han gikk rundt og underviste i mange år
-1 # Munker og nonner fulgte ham` }, { fra: 3, sp: "Er dette buddhisme eller islam?", kurver: ["Buddhisme", "Islam", "Begge"], hva: ["hører til buddhismen", "hører til islam", "finnes i begge"], hint: "Tenk på Gud, på livet etter døden og på hva man gjør.", vekt: 3, ting: `0 # å bli født på nytt
+1 # Munker og nonner fulgte ham` }, { fra: 3, sp: "Er dette buddhisme eller islam?", kurver: ["Buddhisme", "Islam", "Begge"], hva: ["hører til buddhismen, men ikke til islam", "hører til islam, men ikke til buddhismen", "finnes i både buddhismen og islam"], hint: "Tenk på Gud, på livet etter døden og på hva man gjør.", vekt: 3, ting: `0 # å bli født på nytt
 0 # målet er nirvana
 0 # munker og nonner i kloster
 0 # et hjul med åtte eiker som symbol

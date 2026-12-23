@@ -1,4 +1,4 @@
-"""Hjelper til lag-pdf.js. forside: forsiden som lite bilde. steder: hvilken side hvert merke står på. ferdig: bokmerker, tittel og språk."""
+"""Hjelper til lag-pdf.js. forside: forsiden som lite bilde. steder: hvilken side hvert merke står på. tomt og hopp: hvor tomme sidene er nederst. ferdig: bokmerker, tittel og språk."""
 import json, re, sys
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, TextStringObject
@@ -6,6 +6,20 @@ gjor, fil = sys.argv[1:3]
 if gjor == "forside":
     from PIL import Image
     Image.open(fil).convert("RGB").resize((420, 594), Image.LANCZOS).save(sys.argv[3], quality=82, method=6); sys.exit()
+if gjor in ("tomt", "hopp"):  # tomt: hvor stor del av hver av sidene som er tom nederst. hopp: oppgavene som begynner øverst på en side, og hvor tom siden foran er
+    import glob, os, subprocess, tempfile
+    from PIL import Image
+    ut, vis = {}, sys.argv[3:]
+    if gjor == "hopp":
+        tekst = [[l.strip() for l in x.split("\n") if l.strip()][:2] for x in subprocess.run(["pdftotext", "-layout", fil, "-"], check=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL).stdout.decode().split("\f")]
+        forst = {i: m[1] for i, x in enumerate(tekst) if len(x) > 1 and (m := re.match(r"Oppgaver til (\d+[A-Z])$", x[1]))}; vis = [str(i) for i in forst]
+    with tempfile.TemporaryDirectory() as d:
+        for n in vis:
+            subprocess.run(["pdftoppm", "-r", "16", "-gray", "-f", n, "-l", n, fil, f"{d}/{n}"], check=True, stderr=subprocess.DEVNULL)
+            b = Image.open(glob.glob(f"{d}/{n}-*.pgm")[0]); w, h = b.size; topp, bunn = int(h * .075), int(h * .925)
+            rader = [y for y in range(topp, bunn) if min(b.crop((int(w * .07), y, int(w * .93), y + 1)).tobytes()) < 225]
+            ut[n] = 1 - ((rader[-1] if rader else topp) - topp) / (bunn - topp)
+    print(json.dumps({forst[int(n)]: x for n, x in ut.items()} if gjor == "hopp" else ut)); sys.exit()
 r = PdfReader(fil)
 side = {k: r.get_destination_page_number(d) + 1 for k, d in r.named_destinations.items()}
 side = {k.lstrip("/"): v for k, v in side.items()}

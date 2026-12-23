@@ -552,7 +552,7 @@ fordom # noe man mener om noen uten å kjenne dem
 1 # «Det er sant fordi det er sant.» # Grunnen er den samme som påstanden
 1 # «Hvis du er vennen min, er du enig med meg.» # Det er press, ikke en grunn # 2` }],
   S: `1 # Et argument har en grunn. # Et argument er det samme som å rope.
-1 # Filosofi er gresk. # Filosofi er et samisk ord.
+1 # Ordet filosofi er gresk. # Filosofi er et samisk ord.
 2 # Ett moteksempel er nok mot «alle». # Man trenger hundre moteksempler mot «alle».
 2 # En definisjon forklarer hva et ord betyr. # En definisjon er en slags drøm.
 3 # Det kan være klokt å skifte mening. # Den som skifter mening, har alltid tapt.

@@ -38,7 +38,7 @@ I 1951 visste ingen om det var mulig å reise til månen. Mange av de lærde vis
   ],
   del: [
   { navn: "Månen som skifter form", ferd: ["nf6-mane"], antall: 1, km: "KM13835", inn: [
-    `Månen lager ikke lys selv. Den er en kald, grå kule av stein, og lyset vi ser, kommer fra **sola**. Den er omtrent en fjerdedel så bred som jorda. Avstanden er større enn folk flest tror.`,
+    `Månen lager ikke lys selv. Den er en kald, grå kule av stein, og lyset vi ser, kommer fra **sola**. Den er omtrent en fjerdedel så bred som jorda. De mørke flekkene kalles *hav*, men er sletter av lava som stivnet for milliarder av år siden. De runde **kratrene** er merker etter steiner som har truffet månen. Avstanden dit er større enn folk flest tror.`,
     { f: avstand(), t: "Jorda, månen og avstanden mellom dem i riktig målestokk." },
     `Kjører du 100 km i timen uten stopp, er du framme etter fem måneder. Astronautene i 1969 brukte tre dager. Lyset bruker litt over ett sekund.
 
@@ -65,7 +65,7 @@ Månen trekker i jorda og i havet. Vannet på siden mot månen blir trukket litt
     { f: F.bilde("tidevannet", { navn: true, anim: false }) },
     `Høyvann heter **flo**, og lavvann heter **fjære**. Når sola og månen trekker på samme linje, ved nymåne og fullmåne, blir forskjellen størst. Det heter *springflo*.
 
-Kysten bestemmer også mye. I Oslo er forskjellen på flo og fjære rundt 35 cm ved springflo, i Bergen omtrent 1,2 meter og i Kirkenes nesten 3 meter.`,
+Kysten bestemmer også mye. I Oslo er forskjellen på flo og fjære rundt 35 cm ved springflo, i Bergen omtrent 1,2 meter og i Kirkenes 2,7 meter.`,
     { f: tide(), t: "Vannstanden på ett sted gjennom et døgn." },
     { eks: "Bruk grafen. Zahra vil lete etter krabber i fjæra. Når bør hun gå?", los: ["Hun må gå når vannet er lavest. Bunnpunktene på kurven er litt etter kl. 8 og litt etter kl. 20.", "Høyvann er omtrent kl. 2 og litt etter kl. 14. Fra topp til topp er det rundt 12 timer og 25 minutter.", "Forskjellen på høyvann og lavvann er $155-35=120$ cm.", "I morgen kommer lavvannet omtrent 50 minutter senere, for månen har flyttet seg videre i banen sin. Zahra bør sjekke tidevannstabellen, og aldri gå så hun blir fanget når vannet stiger."] },
     { visste: "I april 2026 reiste fire astronauter rundt månen med **Artemis II**. De var 406 771 km fra jorda på det meste. Så langt hjemmefra har ingen mennesker vært før. De landet ikke, men tok bilder av baksida, den siden vi aldri ser herfra. Fotsporene fra 1969 er der trolig fortsatt, for på månen er det verken vind eller regn." },
@@ -83,7 +83,7 @@ Kysten bestemmer også mye. I Oslo er forskjellen på flo og fjære rundt 35 cm 
 
 ### Vann som er flytende
 
-Alt liv vi kjenner, trenger **flytende vann**. Vannet løser opp stoffer og frakter dem rundt, både i ei bakterie og i deg. Is kan ikke gjøre den jobben, og det kan ikke damp heller.
+Alt liv vi kjenner, trenger **flytende vann**. Vannet løser opp stoffer og frakter dem rundt, både i en bakterie og i deg. Is kan ikke gjøre den jobben, og det kan ikke damp heller.
 
 Om vannet er flytende, avhenger mest av temperaturen. Området rundt en stjerne der en planet kan ha flytende vann, kalles **den beboelige sonen**. Er stjernen varm, ligger sonen langt ute. Er den kald, ligger den tett inntil.`,
     { f: F.bilde("livsvilkar", { navn: true, anim: false }), stor: true },
@@ -107,13 +107,13 @@ Dypt inne i jorda er det flytende jern i bevegelse. Det lager et **magnetfelt** 
     { visste: "Nordmannen **Kristian Birkeland** laget nordlys i en glasskasse rundt 1900. Han satte en magnetisk kule i lufttomt rom og sendte små, ladde partikler mot den. Da lyste det i ringer rundt polene på kula. Mange trodde ikke på forklaringen hans. Den ble bekreftet da satellittene kom, femti år etter at han døde." },
     `### Livet forandret lufta
 
-Jorda var ikke alltid slik. For tre milliarder år siden var det nesten ikke oksygen i lufta. Så begynte bakterier i havet å bruke sollys til å lage mat, og **oksygen** ble til overs. Først ble det brukt opp av jern i havet, som rustet. Etter hundrevis av millioner år ble det nok igjen til at dyr kunne puste. Livet trengte jorda, og jorda ble forandret av livet.`,
+Jorda var ikke alltid slik. For tre milliarder år siden var det nesten ikke oksygen i lufta. Så begynte bakterier i havet å bruke sollys til å lage mat, og **oksygen** ble til overs. Først ble det brukt opp av jern i havet, som rustet. Det gikk rundt to milliarder år før det var nok til at dyr kunne puste. Livet trengte jorda, og jorda ble forandret av livet.`,
     { eks: "En ny planet blir oppdaget: Den er like stor som jorda og ligger midt i den beboelige sonen. «Der er det liv!» skriver en nettavis. Hva er galt?", los: ["Finn ut hva vi *vet*: størrelsen og avstanden. Det er to av flere betingelser.", "Finn ut hva vi *ikke* vet: Har den vann? Har den en atmosfære, og hva er den laget av? Har den et magnetfelt?", "Venus ligger nær kanten av den beboelige sonen til sola og er nesten like stor som jorda. Der kan ingenting vi kjenner, leve.", "**Bedre overskrift:** «Ny planet kan ha flytende vann. Nå skal lufta undersøkes.» Ordet *kan* er viktig. Ingen har funnet liv utenfor jorda (2026)."] },
     { feil: "Mange tror at det bare er avstanden til sola som bestemmer hvor varmt det er på en planet.", rett: "Månen har samme avstand til sola som jorda. Der er det over 100 °C om dagen og under −150 °C om natta, for den har ingen atmosfære som jevner ut." },
     { gjor: "**Du trenger:** to like termometre, to like små tallerkener med mørk jord, en stor glassbolle eller et syltetøyglass, og sol eller ei sterk lampe. En voksen ser til lampa.\n\n**Hypotese:** Hvor blir det varmest, og hvor fort blir det kaldt igjen når lyset forsvinner?\n\n1. Legg et termometer på jorda på hver tallerken. Sett glasset opp ned over den ene.\n2. Les av hvert andre minutt i ti minutter med lys på.\n3. Slå av lampa, og les av i ti minutter til.\n\n**Resultat:** Tegn to kurver i samme diagram, og merk av hvor lyset ble slått av.\n\n**Forklaring:** Glasset holder den varme lufta på plass. Atmosfæren virker på en litt annen måte: Gassene tar opp varmestråling og sender noe av den tilbake. Modellen viser *resultatet*, men ikke *måten*.", navn: "Forsøk: et glass med luft rundt" }
   ], oppg: [
     { grad: 1, sp: "Hva er den beboelige sonen?", svar: "Området rundt en stjerne der en planet kan ha flytende vann" },
-    { grad: 2, sp: "Bruk tabellen.\n\na) Omtrent hvor mange grader varmere er det på jorda enn på Mars?\n\nb) Hvilken planet har mest luft over seg?\n\nc) Hvilken har mest is og minst varme?", svar: "a) 15 − (−60) = 75 grader. b) Venus. c) Mars" },
+    { grad: 2, sp: "Bruk tabellen.\n\na) Omtrent hvor mange grader varmere er det på jorda enn på Mars?\n\nb) Hvilken planet har mest luft over seg?\n\nc) Hvilken er kaldest, og hva betyr det for vannet der?", svar: "a) 15 − (−60) = 75 grader. b) Venus. c) Mars. Vannet der er is." },
     { grad: 3, sp: "Forklar hvorfor hver av disse er viktig for livet på jorda:\n\na) atmosfæren\n\nb) magnetfeltet\n\nc) tyngdekraften", svar: "a) Gir oksygen, holder på varmen og stopper farlig stråling og småstein. b) Leder partikler fra sola rundt jorda, så de ikke sliter på atmosfæren og livet. c) Holder på lufta og vannet." },
     { grad: 4, sp: "Noen måner langt ute i solsystemet, som Europa, har et hav under et tykt islag. De er langt utenfor den beboelige sonen. Hvorfor leter forskerne likevel etter liv der?", linjer: 3, svar: "Fordi det trolig er flytende vann under isen, og flytende vann er det alt liv vi kjenner, trenger. Varmen kommer innenfra, ikke fra sola. Den beboelige sonen sier bare hvor vannet kan være flytende på overflata." },
     { grad: 5, sp: "Du skal bygge en base for ti mennesker på Mars. Lag en liste over det jorda gir oss gratis, og som basen må ordne selv. Velg de tre viktigste, og begrunn rekkefølgen.", linjer: 6, svar: "For eksempel: oksygen, lufttrykk, varme, flytende vann, mat og vern mot stråling. En rimelig rekkefølge er trykk og oksygen først (uten det dør man på minutter), så varme (timer), så vann (dager) og mat (uker). Andre rekkefølger er i orden hvis de er godt begrunnet." }
@@ -123,7 +123,7 @@ Jorda var ikke alltid slik. For tre milliarder år siden var det nesten ikke oks
     { f: skilt(110, "Hvordan fjellene ble til", ["Jorda er blitt kaldere og har krympet.", "Da ble den skrukkete som et eple.", "Landene har alltid ligget der de ligger."], ["Hvorfor passer da", "Brasil og Afrika sammen?  M.F."]) },
     `Skiltet er ikke dumt. Mange kjente forskere trodde på **skrukketeorien**, og den forklarer noe. Et eple som tørker, krymper inni, og skallet blir for stort.`,
     { f: epler(), side: true },
-    `Men en god forklaring må passe med *alt* vi ser. Hvorfor ligger fjellkjedene i lange belter og ikke jevnt fordelt, slik som skrukkene på eplet? Hvorfor finnes de samme fossilene i Brasil og i Vest-Afrika, med et hav imellom? Og hvorfor passer kystene sammen som to biter av et puslespill?
+    `Men en god forklaring må passe med *alt* vi ser. Hvorfor ligger fjellkjedene i lange belter og ikke jevnt fordelt, slik som skrukkene på eplet? Hvorfor finnes de samme fossilene i Brasil og sør i Afrika, med et hav imellom? Og hvorfor passer kystene sammen som to biter av et puslespill?
 
 På toppen av Mount Everest, 8849 meter over havet, er det kalkstein med rester av dyr som levde på havbunnen. Noe må ha løftet den. Hva?`,
     `### Jorda inni

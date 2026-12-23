@@ -43,7 +43,7 @@ Tre av klossene er råtne og må lages på nytt. – Da må vi vite nøyaktig hv
   del: [
   { navn: "Trekanter", ferd: ["m6-trekanter"], km: "KM13278", antall: [1, 1, 0, 0, 1],
     inn: [
-`Trekanten er den stiveste figuren som finnes. Skru sammen fire lister til en firkant, og du kan dytte den skjev. Skru sammen tre, og den rikker seg ikke. Derfor er det trekanter i kraner, bruer og hustak.
+`Trekanten er den stiveste av alle mangekanter. Skru sammen fire lister til en firkant med én skrue i hvert hjørne, og du kan dytte den skjev. Skru sammen tre, og den rikker seg ikke. Derfor er det trekanter i kraner, bruer og hustak.
 
 ### Navn etter sidene`,
       { rad: [{ f: form(sss(4, 4, 4), { m: 34, like: [1, 1, 1], alt: "Trekant med tre like sider" }), t: "**likesidet**: tre like sider" }, { f: form(sss(3.2, 4.6, 4.6), { m: 34, like: [0, 1, 1], fyll: "gronn", alt: "Trekant med to like sider" }), t: "**likebeint**: to like sider" }, { f: form(sss(4.6, 2.7, 3.9), { m: 34, fyll: "oransje", alt: "Trekant der alle sidene er ulike" }), t: "**ulikesidet**: ingen like sider" }] },
@@ -92,7 +92,7 @@ Et kvadrat har fire rette vinkler. Da oppfyller det kravet til et rektangel. Det
     oppg: [
       O(1, "Skriv alle navnene som passer på et rektangel med sidene 4 cm og 7 cm.", "Rektangel og parallellogram."),
       O(2, "Hvilke firkanter har\n\na) fire rette vinkler?\n\nb) fire like lange sider?\n\nc) sider som er parallelle to og to?", "a) Rektangel og kvadrat.\nb) Rombe og kvadrat.\nc) Parallellogram, rektangel, rombe og kvadrat."),
-      O(2, "Tegn på ruteark: et parallellogram som ikke er et rektangel, et trapes med én rett vinkel til venstre nede, og en drage. Merk like sider med streker og parallelle sider med piler.", "Sjekk: I parallellogrammet er sidene parallelle to og to. Trapeset har to parallelle sider. Dragen har to par like nabosider."),
+      O(2, "Tegn på ruteark: et parallellogram som ikke er et rektangel, et trapes med to rette vinkler, og en drage. Merk like sider med streker og parallelle sider med piler.", "Sjekk: I parallellogrammet er sidene parallelle to og to. Trapeset har to parallelle sider, og de to rette vinklene ligger ved den samme siden. Dragen har to par like nabosider."),
       O(3, "Sant eller usant? Rett det som er galt.\na) Alle kvadrater er rektangler.\nb) Alle romber er kvadrater.\nc) Et parallellogram kan ha én rett vinkel og tre skjeve.", "a) Sant.\nb) Usant. Bare romber med rette vinkler er kvadrater.\nc) Usant. Er én vinkel rett, er alle fire rette."),
       O(3, "Hvor mange firkanter ser du? Hvilke navn har de? Figuren er et kvadrat delt i fire like kvadrater.", "4 små kvadrater, 4 rektangler (to og to ved siden av hverandre) og 1 stort kvadrat. Til sammen 9.", { f: svg(150, 150, R(10, 10, 130, 130, "bla", { o: .15, w: 3 }) + L(75, 10, 75, 140) + L(10, 75, 140, 75), "Et kvadrat delt i fire", 150) }),
       O(4, "To like trekanter er både likebeinte og rettvinklede. Hvilke firkanter kan du legge av dem? Hva om de er rettvinklede, men ikke likebeinte?", "Likebeinte: kvadrat og parallellogram. Ikke likebeinte: rektangel, to ulike parallellogrammer og en drage."),
@@ -131,13 +131,13 @@ Det er lett å telle galt, for baksiden er skjult. På tegninger er kantene bak 
       O(2, "Hvilken romfigur er jeg?\na) «Jeg har 5 hjørner og 8 kanter.»\nb) «Jeg har én sirkel, én krum flate og én spiss.»\nc) «Alle de 6 flatene mine er like kvadrater.»", "a) firkantet pyramide   b) kjegle   c) kube"),
       O(3, "Finn antall flater, kanter og hjørner i et åttekantet prisme uten å tegne det. Kontroller med Eulers regel.", "Flater 10, kanter 24, hjørner 16. 10 + 16 = 26 og 24 + 2 = 26."),
       O(3, "Hodan bygger en kube av ståltråd. Hver kant er 7 cm. Hvor mye ståltråd trenger hun? Hvor lange blir kantene hvis hun har 1,5 m?", "12 · 7 = 84 cm. 150 : 12 = 12,5 cm."),
-      O(4, "Hvilke romfigurer kan se slik ut?\na) Et kvadrat rett ovenfra og en trekant fra siden\nb) En sirkel rett ovenfra og et rektangel fra siden\nc) En sirkel fra alle kanter", "a) firkantet pyramide   b) sylinder   c) kule"),
+      O(4, "Hvilke romfigurer kan se slik ut?\na) Et kvadrat rett ovenfra og en trekant fra siden\nb) En sirkel rett ovenfra og et rektangel fra siden\nc) En sirkel fra alle kanter", "a) Firkantet pyramide, eller et trekantet prisme som ligger på siden.   b) Sylinder   c) Kule"),
       O(4, "Kapp et hjørne av en kube. Snittet blir en liten trekant. Hvor mange flater, hjørner og kanter har figuren nå? Stemmer Eulers regel?", "Flater: 6 + 1 = 7. Hjørner: ett forsvant og tre nye kom, 8 − 1 + 3 = 10. Kanter: 12 + 3 = 15. 7 + 10 = 17 og 15 + 2 = 17. Det stemmer."),
       O(5, "Et prisme har 30 kanter. Hvilken form har grunnflatene? Lag en regel: Hvor mange flater, kanter og hjørner har et prisme der grunnflatene har n sider? Gjør det samme for pyramider.", "30 : 3 = 10, så grunnflatene er tikanter. Prisme: n + 2 flater, 3 · n kanter og 2 · n hjørner. Pyramide: n + 1 flater, 2 · n kanter og n + 1 hjørner."),
       O(5, "Finnes det en romfigur med bare plane flater og færre enn fire flater? Bygg og prøv med papp. Hvor mange kanter og hjørner har den som har færrest?", "Nei. Det trengs minst fire flater for å lukke et rom. Den trekantede pyramiden har 4 flater, 6 kanter og 4 hjørner.")
     ] },
 
-  { navn: "Brett ut, brett sammen", ferd: ["m6-utbrett"], km: "KM13278", antall: 1,
+  { navn: "Brett ut, brett sammen", ferd: ["m6-utbrett"], km: "KM13278", antall: [1, 1, 1, 1, 0],
     inn: [
 `Klossene på bane 5 skal kles med filt, så ballen spretter mykt. Hodan vil klippe filten i ett stykke for hver kloss. Da må hun vite hvordan klossen ser ut når den er **brettet ut**.
 
@@ -179,13 +179,15 @@ Når figuren er brettet ut, kan du regne ut arealet av hver flate og legge samme
 
 Den råtne klossen midt på banen er hul. Levi rister på den, og noe rasler. Under bunnen er det skrudd fast en lapp i en fyrstikkeske.`,
       LAPP("E", "Inne i en kloss på bane 5", "I hjørnene i Sneglehuset skal det stå klosser, så ballen spretter rundt svingen.\n\nGrunnflaten på en hjørnekloss er en rettvinklet og likebeint trekant.\n\nE er størrelsen på hver av de to spisse vinklene, i grader."),
-      { tenk: "Finn E, og skriv tallet på planen din. Hvilken romfigur er en hjørnekloss? Hvor mange flater har den?", svar: "Trekanten er et halvt kvadrat, så den spisse vinkelen er halvparten av 90°. **E = 45°.** Klossen er et trekantet prisme med 5 flater." }
+      { tenk: "Finn E, og skriv tallet på planen din. Hvilken romfigur er en hjørnekloss? Hvor mange flater har den?", svar: "Trekanten er et halvt kvadrat, så den spisse vinkelen er halvparten av 90°. **E = 45°.** Klossen er et trekantet prisme med 5 flater." },
+      { gjor: "Lag klosser av papp. Tegn utbrettingen av en hjørnekloss: to rettvinklede trekanter der kortsidene er 6 cm, to rektangler på 6 cm · 3 cm, og ett rektangel til den lengste siden. Hvor langt må det siste være? Mål på trekanten.\n\nTegn små limfliker på noen av kantene. Klipp ut, brett og lim. Samarbeid, så dere får åtte klosser. Dem trenger dere i en av oppgavene under.", navn: "Bygg en hjørnekloss" }
     ],
     oppg: [
-      O(1, "Brett et kvadratisk ark på midten én gang. Finn alle måtene som gir to like deler. Hvilke figurer får du?", "To måter gir rektangler, og to (fra hjørne til hjørne) gir trekanter."),
+      O(1, "Brett et kvadratisk ark én gang, slik at de to delene dekker hverandre helt. Finn alle måtene. Hvilke figurer får du?", "To måter gir rektangler, og to (fra hjørne til hjørne) gir trekanter."),
       O(2, "Legg 12 fyrstikker så de blir en kube. Går det i luften? Hva med seks fyrstikker og fire like trekanter?", "En kube har 12 kanter, så det går om du limer. Seks fyrstikker blir en trekantet pyramide: 4 trekanter og 6 kanter."),
       O(3, "Tegn med linjal og gradskive en rettvinklet trekant der de to sidene ved den rette vinkelen begge er 6 cm. Mål den lengste siden og de spisse vinklene.", "Den lengste siden er omtrent 8,5 cm. De spisse vinklene er 45°."),
       O(4, "Du har åtte hjørneklosser som er like trekantede prismer. Hvordan kan du legge to av dem så de blir en firkantet kloss? Hvor mange slike klosser får du av åtte? Kan fire av dem bli et prisme med en stor trekant som grunnflate?", "Legg de lange sidene inntil hverandre, så blir grunnflaten et kvadrat. Åtte klosser blir fire. Ja, fire kan bli en stor trekant med dobbelt så lange sider, akkurat som når en trekant deles i fire like."),
+      O(4, "Fem kvadrater henger sammen side mot side, som i figuren. Den kan brettes til en eske uten lokk. Tegn andre figurer av fem kvadrater på ruteark, og klipp dem ut. Finn tre som kan bli en eske, og tre som ikke kan det.", "Det finnes 12 figurer når de som er dreid eller speilvendt, teller som samme. 8 av dem kan bli en eske. Disse fire kan ikke: fem på rad, en U, en V med like lange bein på 3, og et kvadrat på 2 · 2 med én rute til.", { f: nett([[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]], { s: 30, f: "oransje", alt: "Fem kvadrater formet som et pluss" }) }),
       O(5, "En kube på 3 · 3 · 3 er satt sammen av 27 små kuber. Den males rød utenpå og tas fra hverandre. Hvor mange av de små har 3, 2, 1 og 0 røde sider? Bygg den hvis du kan.", "3 røde: hjørnene, 8. 2 røde: midt på kantene, 12. 1 rød: midt på flatene, 6. 0 røde: den i midten, 1. Til sammen 27.")
     ] }
   ],

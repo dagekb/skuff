@@ -42,7 +42,7 @@ Oppstilling virker alltid. Men mange stykker går fortere i hodet, om du ser på
 **2. Tell oppover.** 6 − 4,35: Hvor langt er det fra 4,35 til 6?`,
       { f: F.tallinje({ fra: 4, til: 6, steg: .1, vis: 1, merk: [[4.35, "rod", ""], [6, "bla", ""]], hopp: [[4.35, 5, "+0,65"], [5, 6, "+1"]], b: 520 }), t: "0,65 + 1 = 1,65. Slik telles vekslepenger tilbake." },
 `**3. Flytt begge like mye.** 8,4 − 3,9: Legg 0,1 til begge. 8,5 − 4 = **4,5**. Avstanden mellom to tall på tallinja er den samme når begge flytter like langt.`,
-      { eks: "Penslene koster 48,50 kr og malerbakken 32,90 kr. Levi betaler med en hundrelapp. Hvor mye skal han ha tilbake?", los: ["Legg sammen: 48,50 + 32,90. Gjør 32,90 til 33 ved å låne 0,10: 48,40 + 33 = 81,40.", "Tell oppover fra 81,40 til 100: 0,60 opp til 82, så 18 opp til 100.", "Levi skal ha **18,60 kr** tilbake.", "Kontroll: 81,40 + 18,60 = 100."] },
+      { eks: "Penslene koster 48,50 kr og malerbakken 32,90 kr. Levi betaler med et gavekort på 100 kr. Hvor mye er igjen på kortet?", los: ["Legg sammen: 48,50 + 32,90. Gjør 32,90 til 33 ved å låne 0,10: 48,40 + 33 = 81,40.", "Tell oppover fra 81,40 til 100: 0,60 opp til 82, så 18 opp til 100.", "Det er **18,60 kr** igjen på kortet.", "Kontroll: 81,40 + 18,60 = 100."] },
       { regel: "Sett komma under komma, og fyll ut med nuller. Regn som med hele tall. Kommaet i svaret står rett under de andre. Se alltid etter en lettere vei i hodet først.", navn: "Pluss og minus" },
       { snakk: "Hvilken strategi ville du valgt her, og hvorfor?\n- 5,99 + 3,46\n- 10 − 7,25\n- 12,6 − 4,8\n- 3,47 + 2,18" }
     ],
@@ -59,9 +59,9 @@ Oppstilling virker alltid. Men mange stykker går fortere i hodet, om du ser på
       O(3, "**Spill for to: Nøyaktig 10.** Start på 0. Bytt på å legge til et tall mellom 0,1 og 1,5 (høyst én desimal). Den som lander **nøyaktig** på 10, vinner. Kommer du over 10, har du tapt. Spill tre ganger. Finnes det et tall du helst vil lande på før 10?", "Ja. Lander du på 8,4, kan den andre bare komme til mellom 8,5 og 9,9. Derfra kan du alltid nå 10, for det mangler fra 0,1 til 1,5.", { bred: true })
     ] },
 
-  { navn: "Gange og dele med 10, 100 og 1000", ferd: ["m6-des-ti"], km: "KM13276 KM13275", antall: [1, 1, 1, 0, 0],
+  { navn: "Gange og dele med 10, 100 og 1000", ferd: ["m6-des-ti"], km: "KM13276 KM13275", antall: 1,
     inn: [
-`På plankene i trelasthandelen står det «48 × 98». Det er millimeter: 48 mm tykk og 98 mm bred. Tegningen til Mathea er i centimeter, og prisen er oppgitt i meter. Skal de tre passe sammen, må noen bytte enhet. Da ganger eller deler vi med 10, 100 eller 1000.
+`På plankene i trelasthandelen står det «48 × 98». Det er millimeter: 48 mm tykk og 98 mm bred. Tegningen til Mathea er i centimeter, og prisen gjelder for én meter. Skal de tre passe sammen, må noen bytte enhet. Da ganger eller deler vi med 10, 100 eller 1000.
 
 ### Hvorfor flytter sifrene seg?
 
@@ -91,7 +91,7 @@ Hva er 6 · 0,1? Det er seks tideler, 0,6. Og 6 : 10 er også 0,6. **Å gange me
       O(3, "Regn ut.\na) 24 · 0,1\nb) 350 · 0,01\nc) 8 : 0,1", "a) 2,4   b) 3,5   c) 80"),
       O(4, "En bunke med 100 like ark er 1,1 cm tykk. Hvor tykt er ett ark, i millimeter? Hvor høy blir en bunke med 1000 ark, i centimeter?", "1,1 cm = 11 mm. 11 mm : 100 = 0,11 mm per ark. 1000 ark er ti ganger så høyt som 100: 11 cm."),
       O(4, "Finn feilen. På en tegning står det at en skrue skal være 0,45 m lang. Levi ler. Hva har den som tegnet, trolig ment? Skriv målet riktig i cm og i mm.", "0,45 m er 45 cm, og det er altfor langt for en skrue. Trolig er den 45 mm, som er 4,5 cm eller 0,045 m."),
-      O(5, "Et tall ganges med 100. Så deles svaret på 1000, og til slutt ganges det med 10. Hva har skjedd med tallet? Lag en egen rekke med minst fire steg som gir det samme, og én som gjør tallet ti ganger mindre.", "Tallet er det samme som før. Kommaet gikk 2 mot høyre, 3 mot venstre og 1 mot høyre: 2 − 3 + 1 = 0. En rekke som gir ti ganger mindre, må ende én plass mot venstre, for eksempel · 10, : 100, · 10, : 10."),
+      O(5, "Et tall ganges med 100. Så deles svaret på 1000, og til slutt ganges det med 10. Hva har skjedd med tallet? Lag en egen rekke med minst fire steg som gir det samme, og én som gjør tallet ti ganger mindre.", "Tallet er det samme som før. Kommaet gikk 2 mot høyre, 3 mot venstre og 1 mot høyre: 2 − 3 + 1 = 0. En egen rekke som gir det samme, kan være · 10, · 100, : 10, : 100. En rekke som gir ti ganger mindre, må ende én plass mot venstre, for eksempel · 10, : 100, · 10, : 10."),
       O(5, "Mathea har en stabel med 24 like planker. Stabelen er 1,152 m høy. Hvilken side av planken (48 mm eller 98 mm) ligger loddrett? Vis hvordan du vet det.", "1,152 m = 1152 mm. 1152 : 24 = 48. Planken ligger flatt, så den er 48 mm høy.")
     ] },
 
@@ -131,11 +131,11 @@ Vi må gange 2,4 med 39,50. Før vi gjør det, ser vi på noe enklere: Hva betyr
       O(3, "Regn i hodet. Skriv hvordan du tenkte.\na) 2,5 · 12\nb) 0,25 · 36\nc) 9 · 1,9", "a) 5 · 6 = 30   b) 36 : 4 = 9   c) 9 · 2 − 9 · 0,1 = 18 − 0,9 = 17,1"),
       O(4, "Hodan skal kjøpe kantlister til bane 2. Banen er 5,6 m lang og 0,9 m bred, og det skal være list på alle fire sidene. Lista koster 28,50 kr per meter.\na) Hvor mange meter list trengs?\nb) Hva koster det?", "a) 5,6 + 0,9 + 5,6 + 0,9 = 13 m   b) 13 · 28,50 = 370,50 kr"),
       O(4, "Finn feilen uten å regne ut nøyaktig. Tre av svarene er feil. Hvilke?\na) 4,9 · 3,1 = 15,19\nb) 0,6 · 21 = 126\nc) 0,9 · 0,9 = 8,1\nd) 12,5 · 0,8 = 100", "b), c) og d) er feil.\nb) Litt over halvparten av 21, altså 12,6.\nc) Må være mindre enn 0,9: 0,81.\nd) Må være mindre enn 12,5: 10.\na) 5 · 3 = 15, så den stemmer."),
-      O(5, "Hvor er regnestykket størst? Bruk sifrene 1, 2, 3 og 4 én gang hver i __,__ · __,__.\na) Finn det største svaret du kan få.\nb) Finn det minste.", "a) 4,1 · 3,2 = 13,12. (4,2 · 3,1 = 13,02 og 4,3 · 2,1 = 9,03.)\nb) 1,3 · 2,4 = 3,12. (1,4 · 2,3 = 3,22.)"),
+      O(5, "Sett inn sifrene 1, 2, 3 og 4 i __,__ · __,__. Bruk hvert siffer én gang.\na) Hva er det største svaret du kan få?\nb) Hva er det minste?", "a) 4,1 · 3,2 = 13,12. (4,2 · 3,1 = 13,02 og 4,3 · 2,1 = 9,03.)\nb) 1,3 · 2,4 = 3,12. (1,4 · 2,3 = 3,22.)"),
       O(5, "Ganger du et tall med seg selv, får du 0,49. Hvilket tall er det? Finn også et tall som ganget med seg selv blir 0,0001.", "0,7 · 0,7 = 0,49, og 0,01 · 0,01 = 0,0001.")
     ] },
 
-  { navn: "Dele med desimaltall", ferd: ["m6-des-dele"], km: "KM13276", antall: 1,
+  { navn: "Dele med desimaltall", ferd: ["m6-des-dele"], km: "KM13276", antall: [1, 1, 1, 1, 0],
     inn: [
 `En list på 7,5 m skal deles i 6 like lange biter. Hvor lang blir hver bit? 6 går opp i 7 én gang, og så er det 1 til rest. Men en meter kan deles videre. Vi veksler: 1 ener og 5 tideler er **15 tideler**. Nå kan vi fortsette.`,
       { eks: "Regn ut 7,5 : 6.", f: deling(["7,50 : 6 = 1,25", "6", "1 5", "1 2", "  30", "  30", "   0"], { strek: [[1, 0, 0], [3, 0, 2], [5, 2, 3]], noter: { 2: "15 tideler. Sett komma i svaret.", 4: "3 tideler til rest er 30 hundredeler." }, alt: "7,50 delt på 6 er 1,25, stilt opp" }), los: ["7 enere delt på 6 er **1** ener. Rest 1.", "1 ener og 5 tideler er 15 tideler. Vi er kommet til tidelene, så nå setter vi **komma i svaret**.", "15 tideler delt på 6 er **2** tideler. Rest 3.", "3 tideler er 30 hundredeler. 30 delt på 6 er **5** hundredeler. Ingen rest.", "Hver bit blir **1,25 m**. Kontroll: 6 · 1,25 = 7,5."] },
@@ -172,7 +172,7 @@ Hvor mange biter på 0,6 m kan vi sage av en planke på 4,5 m? Spørsmålet er: 
 
 Overslaget må ikke være nøyaktig. Det holder at du vet om svaret skal være nær 0,5, nær 5 eller nær 50.`,
       { eks: "Bestillingen til bane 2: 2,4 m planke til 39,50 kr per meter, 13 m list til 28,50 kr per meter og 1,5 kg spiker til 79,80 kr per kg. Kassa viser 3919,50 kr. Kan det stemme?", los: ["Overslag: planke 2 · 40 = 80, list 13 · 30 = 390, og spiker 1,5 · 80 = 120. Til sammen omtrent 590 kr.", "3919,50 er mer enn seks ganger så mye. Noe er galt.", "Regn ut: 94,80 + 370,50 + 119,70 = **585 kr**.", "Hva har skjedd? Trekk planken og spikeren fra kassa: 3919,50 − 94,80 − 119,70 = 3705. Det er 130 · 28,50. Lista er slått inn som 130 m i stedet for 13 m."] },
-      { f: svg(300, 176, P("M20 8H280V160L267 168L254 160L241 168L228 160L215 168L202 160L189 168L176 160L163 168L150 160L137 168L124 160L111 168L98 160L85 168L72 160L59 168L46 160L33 168L20 160z", "var(--kort)", { w: 2.2 }) + TX(150, 32, "KVITTERING", { s: 15, v: 700 }) + [["Planke, 2,4 m", "94,80"], ["List, 130 m", "3705,00"], ["Spiker, 1,5 kg", "119,70"], ["Å betale", "3919,50"]].map(([a, b], i) => TX(36, 60 + i * 25 + (i > 2 ? 8 : 0), a, { s: 15, a: "start", v: i > 2 ? 700 : 400 }) + TX(264, 60 + i * 25 + (i > 2 ? 8 : 0), b, { s: 15, a: "end", v: i > 2 ? 700 : 400, f: i === 1 ? "rod" : undefined })).join("") + L(36, 121, 264, 121, { b: 1.6 }), "Kvittering fra kassa: planke 94,80, list 130 meter 3705,00, spiker 119,70, å betale 3919,50", 270), t: "Én null for mye på linja med list." },
+      { f: svg(300, 176, P("M20 8H280V160L267 168L254 160L241 168L228 160L215 168L202 160L189 168L176 160L163 168L150 160L137 168L124 160L111 168L98 160L85 168L72 160L59 168L46 160L33 168L20 160z", "var(--kort)", { w: 2.2 }) + TX(150, 32, "KVITTERING", { s: 15, v: 700 }) + [["Planke, 2,4 m", "94,80"], ["List, 130 m", "3705,00"], ["Spiker, 1,5 kg", "119,70"], ["Å betale", "3919,50"]].map(([a, b], i) => TX(36, 60 + i * 25 + (i > 2 ? 8 : 0), a, { s: 15, a: "start", v: i > 2 ? 700 : 400 }) + TX(264, 60 + i * 25 + (i > 2 ? 8 : 0), b, { s: 15, a: "end", v: i > 2 ? 700 : 400, f: i === 1 ? "rod" : undefined })).join("") + L(36, 121, 264, 121, { b: 1.6 }), "Kvittering fra kassa: planke 94,80, list 130 meter 3705,00, spiker 119,70, å betale 3919,50", 270), side: true },
 `Hodan sier fra høflig, og mannen i kassa blir glad. Det er lettere å rette en feil med en gang enn to uker etterpå.
 
 Hjemme på bane 2 løfter Levi bort den råtne planken. Under ligger lapp nummer to, pakket i en kakeboks.`,

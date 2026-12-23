@@ -18,7 +18,7 @@ BOKER["matte-6"].mer = [...(BOKER["matte-6"].mer || []), () => rens([
 I avisa finner Levi en annonse: «TEPPEHJØRNET: 30 % PÅ ALT FILT DENNE UKA.» Nå må de regne med deler. Noen er brøker, noen er prosenter, og de betyr det samme oftere enn du tror.`
   ],
   del: [
-  { navn: "Felles nevner", ferd: ["m6-fellesnevner"], km: "KM13277", antall: [0, 1, 1, 1, 1],
+  { navn: "Felles nevner", ferd: ["m6-fellesnevner"], km: "KM13277", antall: 1,
     inn: [
 `Mathea heller sammen to bokser med grønn maling. I den ene er det ${fr(1, 2)} liter igjen, og i den andre ${fr(1, 3)} liter. Hvor mye blir det?
 
@@ -227,11 +227,11 @@ I en ordentlig oppgave står det ikke hvilken regneart du skal bruke. Da hjelper
   { navn: "Siste slag: Tegn det", ferd: [], km: "KM13277",
     inn: [
 `Arbeidsmåten på bane 3 er en blyant. Når det er mange deler av deler i en oppgave, går det fort i surr i hodet. **Tegn en stang**, del den opp, og skriv på det du vet. Tegningen trenger ikke være pen. Den skal bare gjøre at du ser hva som er det hele, og hva som er biten.`,
-      { eks: `Kassa med maling er delt slik: ${fr(1, 2)} er grønn, ${fr(1, 3)} av resten er rød, og de siste 8 boksene er hvite. Hvor mange bokser er det?`, f: svg(560, 120, R(20, 14, 260, 40, "gronn", { o: .6 }) + TX(150, 40, "grønn") + R(280, 14, 87, 40, "rod", { o: .6 }) + TX(323, 40, "rød") + R(367, 14, 173, 40, "var(--kort)") + TX(453, 40, "hvit: 8") + L(453, 14, 453, 22, { b: 1.6 }) + P("M280 66v8H540v-8", "none", { k: "bla" }) + TX(410, 94, "resten, delt i tre like deler", { f: "bla", s: 15 }), "En stang der halvparten er grønn, og den andre halvparten er delt i tre. Én del er rød og to er hvite", 560), los: ["Tegn en stang. Halvparten er grønn.", "Den andre halvparten er «resten». Del den i tre. Én del er rød, og da er to deler hvite.", "To deler er 8 bokser. Én del er 4 bokser.", "Halve stanga er tre deler: 3 · 4 = 12 bokser.", "Hele kassa: 2 · 12 = **24 bokser**. Kontroll: 12 grønne + 4 røde + 8 hvite = 24."] },
-`Uten tegning ville de fleste tatt en tredel av det hele, og da blir det galt. Ordet «resten» flytter det hele. Tegningen husker det for deg.
+      { eks: `Kassa med maling er delt slik: ${fr(1, 2)} er grønn, ${fr(1, 3)} av resten er rød, og de siste 8 boksene er hvite. Hvor mange bokser er det?`, f: svg(560, 136, R(20, 38, 260, 40, "gronn", { o: .6 }) + TX(150, 64, "grønn") + R(280, 38, 87, 40, "rod", { o: .6 }) + TX(323, 64, "rød") + R(367, 38, 87, 40, "var(--kort)") + TX(410, 64, "hvit") + R(454, 38, 86, 40, "var(--kort)") + TX(497, 64, "hvit") + P("M367 30v-8H540v8", "none", { k: "rod" }) + TX(454, 15, "8 bokser", { f: "rod", s: 15 }) + P("M280 86v8H540v-8", "none", { k: "bla" }) + TX(410, 116, "resten, delt i tre like deler", { f: "bla", s: 15 }), "En stang der halvparten er grønn, og den andre halvparten er delt i tre. Én del er rød og to er hvite, 8 bokser til sammen", 480), los: ["Tegn en stang. Halvparten er grønn.", "Den andre halvparten er «resten». Del den i tre. Én del er rød, og da er to deler hvite.", "To deler er 8 bokser, så én del er 4. Halve stanga er tre deler: 3 · 4 = 12 bokser.", "Hele kassa: 2 · 12 = **24 bokser**. Kontroll: 12 grønne + 4 røde + 8 hvite = 24."] },
+`Uten tegning er det lett å ta en tredel av **alt**. Tegningen husker hele tiden ordet «resten» for deg.
 
-Under rekkverket på brua, der malingen var tykkest, sitter lapp nummer tre fast med en tegnestift.`,
-      LAPP("C", "Under rekkverket på bane 3", "Hver ny vegg i Sneglehuset er litt kortere enn den forrige. C er hvor mye.\n\nTa den første veggen, B. Finn 40 % av den.\n\nEn firedel av det du nå har, er C.\n\nSkriv C i **centimeter**."),
+Under rekkverket på brua sitter lapp nummer tre fast med en tegnestift.`,
+      LAPP("C", "Under rekkverket på bane 3", "Hver ny vegg i Sneglehuset er litt kortere enn den forrige. C er hvor mye.\n\nTa den første veggen, B. Finn 40 % av den. En firedel av det du nå har, er C. Skriv C i **centimeter**."),
       { tenk: "Finn C, og skriv tallet på planen din. Hvor mange prosent av den første veggen er C? Hvor lang blir vegg nummer to?", svar: `B er 4 m. 40 % av 4 m er 1,6 m. En firedel av 1,6 m er 0,4 m. **C = 40 cm.** En firedel av 40 % er 10 %, og 10 % av 4 m er 0,4 m. Vegg nummer to blir 4 − 0,4 = 3,6 m.` }
     ],
     oppg: [
@@ -242,6 +242,6 @@ Under rekkverket på brua, der malingen var tykkest, sitter lapp nummer tre fast
       O(5, "En snegle klatrer opp en stolpe på 1 meter. Hver dag kommer den halvveis av det som er **igjen**. Hvor høyt er den etter 1, 2, 3 og 4 dager, i prosent? Når kommer den til toppen?", "50 %, 75 %, 87,5 % og 93,75 %. Den kommer aldri helt til topps etter denne regelen, men etter en uke mangler det mindre enn 1 cm.")
     ] }
   ],
-  sam: ["Skal brøker legges sammen eller trekkes fra, må de ha **samme nevner**. Utvid dem først.", "Gange: teller ganger teller, nevner ganger nevner. Ingen fellesnevner trengs.", "Dele: gang med den **omvendte** av brøken du deler på.", "Prosent betyr hundredeler. Finn 10 % ved å dele på 10 eller 1 % ved å dele på 100, og bygg svaret av det.", "Med 30 % rabatt betaler du 70 %. Rabatten regnes alltid av prisen før.", `${fr(1, 4)}, 0,25 og 25 % er samme andel. Bytt til den formen som er lettest, og tegn en stang når det er mange deler.`] }
+  sam: ["Skal brøker legges sammen eller trekkes fra, må de ha **samme nevner**. Utvid dem først.", "Gange: teller ganger teller, nevner ganger nevner. Ingen fellesnevner trengs.", "Dele: gang med den **omvendte** av brøken du deler på.", "Prosent betyr hundredeler. Finn 10 % eller 1 %, og bygg svaret av det.", "Med 30 % rabatt betaler du 70 %. Rabatten regnes alltid av prisen før.", `${fr(1, 4)}, 0,25 og 25 % er samme andel. Bytt til den formen som er lettest, og tegn en stang når det er mange deler.`] }
 ])];
 }

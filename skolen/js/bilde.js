@@ -58,7 +58,7 @@ function navneplass(B, k) { const [navn, , m] = B.deler[k]; const l = navn.split
      Alt annet sendes videre til tegningen (o). */
 F.bilde = (id, o = {}) => {
   const B = BILDER[id]; if (!B) throw new Error("Ukjent bilde: " + id); const alle = Object.keys(B.deler), ukjent = [].concat(o.navn === true ? [] : o.navn || [], o.tall || [], o.spor || [], o.lys || [], o.utforsk && o.utforsk !== true ? Object.keys(o.utforsk) : []).filter(k => !B.deler[k]); if (ukjent.length) throw new Error(`Bildet ${id} har ikke delen ${ukjent}`);
-  o = { ...o }; for (const k of ["navn", "tall", "lys"]) if (typeof o[k] === "string") o[k] = [o[k]];
+  o = { ...(o.tall ? { nr: false } : {}), ...o }; for (const k of ["navn", "tall", "lys"]) if (typeof o[k] === "string") o[k] = [o[k]];
   const h = bildeHjelp(id.length * 7 + id.charCodeAt(0)); h.anim = o.anim !== false && !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion:reduce)").matches);
   let s = B.tegn(h, o); const [vx, vy, vb, vh] = o.utsnitt || [0, 0, B.b, B.h], natt = B.bunn === "natt", f = natt ? "#fff" : "#1d1a2f", halo = natt ? "#1b1c48" : "#ffffff";
   if (B.bunn) s = `<rect width="${B.b}" height="${B.h}" fill="${h.lin(BUNN[B.bunn])}"/>` + s;

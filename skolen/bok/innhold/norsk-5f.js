@@ -97,7 +97,7 @@ Vil du at leseren skal våkne, må du lage ditt eget. Slik gjør du det: Skriv *
           `Et **dikt** sier mye med få ord. Du ser på siden at det er et dikt: Linjene er korte, og det er luft rundt dem. Noen linjer som hører sammen, kalles et **vers** eller en **strofe**.
 
 Lyset var tent og teppet dratt for da Mattis reiste seg. Han hadde ikke fortalt noen at han skulle.`,
-          { les: "Stamme", av: "Mattis", f: ark5(300, 190, r5(0, 0, 300, 190, "#eef4fb", 10) + p5("M0 160C80 150 200 168 300 156V190H0Z", "#fff") + p5("M140 162C146 120 138 100 142 60C142 40 146 26 150 14C154 30 154 44 156 60C160 100 152 124 162 162Z", TRE2) + p5("M146 92C120 84 104 66 92 44M108 66C96 66 86 62 78 56M154 78C176 70 190 54 202 32M182 58C196 58 208 54 218 46M146 118C126 114 112 104 104 94", "none", TRE2, 7) + p5("M92 44l-4 -16M92 44l-16 -6M202 32l2 -16M202 32l14 -8M78 56l-14 -2M218 46l12 0M104 94l-12 -4", "none", TRE2, 3.500) + F.dyr("dompap", { x: 172, y: 2, b: 56, skygge: false }), 190), t: "Bjørka som er avbildet i hytteboka", dikt: true, tekst: `Jeg stammer.
+          { les: "Stamme", av: "Mattis", dikt: true, tekst: `Jeg stammer.
 Det gjør trærne også.
 
 Uten stamme
@@ -106,6 +106,7 @@ ingen fugl
 som har et sted
 å sitte mens den venter på
 å synge.` },
+          { f: ark5(300, 190, r5(0, 0, 300, 190, "#eef4fb", 10) + p5("M0 160C80 150 200 168 300 156V190H0Z", "#fff") + p5("M140 162C146 120 138 100 142 60C142 40 146 26 150 14C154 30 154 44 156 60C160 100 152 124 162 162Z", TRE2) + p5("M146 92C120 84 104 66 92 44M108 66C96 66 86 62 78 56M154 78C176 70 190 54 202 32M182 58C196 58 208 54 218 46M146 118C126 114 112 104 104 94", "none", TRE2, 7) + p5("M92 44l-4 -16M92 44l-16 -6M202 32l2 -16M202 32l14 -8M78 56l-14 -2M218 46l12 0M104 94l-12 -4", "none", TRE2, 3.500) + F.dyr("dompap", { x: 172, y: 2, b: 56, skygge: false }), 190), t: "Bjørka som er avbildet i hytteboka", side: true },
           `Det er helt greit om du leser det en gang til. Dikt er laget for det. Første gang hører du på lyden. Andre gang spør du: *Hva ser jeg? Hva mener den som snakker?*
 
 *Å stamme* er et verb, og *en stamme* er en del av et tre. Mattis lar de to ordene møtes, og plutselig er det han strever med, det som bærer hele treet. Diktet rimer ikke. Det trenger det ikke. Det har korte linjer, en **gjentakelse** (*ingen … ingen*) og et **bilde**.`,
@@ -297,7 +298,7 @@ Den samme replikken kan bety to ting. Konsulenten sier *Dør!* både først og s
         navn: "Bilder som forteller", km: "KM14183",
         inn: [
           `Da skuespillet var ferdig, tegnet Linh. Neste morgen hang det en tegneserie på døra til utedoen, for der var hun sikker på å få lesere. En tegneserie er en **sammensatt tekst**: Ord og bilder deler på jobben. Les den to ganger. Andre gang holder du for snakkeboblene.`,
-          { f: serie(), t: "«Rypa og lemenet», av Linh. Les fra venstre mot høyre, rad for rad." },
+          { f: serie(), t: "«Rypa og lemenet», av Linh. Les fra venstre mot høyre, rad for rad.", stor: true },
           { tab: [["Virkemiddel", "Hva det gjør"], ["**Rute**", "Ett øyeblikk. Mellom rutene går det tid, og den må du fylle ut selv."], ["**Snakkeboble**", "Spissen peker på den som snakker. Ei boble med små rundinger under er en tanke."], ["**Lydord**", "PLOPP! Formen på bokstavene viser hvor høy og hvor brå lyden er."], ["**Streker**", "Viser fart, støt og overraskelse."], ["**Farge**", "Gir stemning. Hvorfor er rute fire oransje, tror du?"], ["**Utsnitt**", "Hvor nær vi er. Tett på et ansikt ser vi følelser. Langt unna ser vi hvor lite noe er."]], t: "Tegneseriens verktøykasse" },
           `Prøv å fortelle serien bare med ord: *Rypa gikk bort fra lemenet uten å fly.* Det blir ikke like morsomt. Prøv så bare med bilder. Da mister vi *Det sier alle.* Verken ordene eller bildene klarer jobben alene.
 

@@ -8,7 +8,7 @@ const faktortre = (n, { b = 300, alt } = {}) => { let u = "", H = 0; const g = (
 // Prikker i rektangel
 const prikker = (r, k, { s = 22, f = "bla", alt } = {}) => svg(k * s + 8, r * s + 8, [...Array(r * k)].map((_, i) => C(4 + s / 2 + (i % k) * s, 4 + s / 2 + Math.floor(i / k) * s, s * .32, f, { w: 1.4 })).join(""), alt || `${r * k} prikker i ${r} rader med ${k} i hver`, k * s + 8);
 // Tallene 1 til 100 i ruter. merk: tall som får sirkel
-const hundretavle = (merk = [], { s = 34, alt = "Tallene fra 1 til 100 i ti rader", strek = [] } = {}) => { let u = ""; for (let n = 1; n <= 100; n++) { const x = 4 + ((n - 1) % 10) * s, y = 4 + Math.floor((n - 1) / 10) * s; u += R(x, y, s, s, "var(--kort)", { w: 1 }) + (merk.includes(n) ? C(x + s / 2, y + s / 2, s * .41, "gul", { w: 2 }) : "") + TX(x + s / 2, y + s / 2 + 5.5, n, { s: 15, v: merk.includes(n) ? 800 : 500 }); } return svg(10 * s + 8, 10 * s + 8, u, alt, 10 * s + 8); };
+const hundretavle = (merk = [], { s = 34, b = 0, alt = "Tallene fra 1 til 100 i ti rader", strek = [] } = {}) => { let u = ""; for (let n = 1; n <= 100; n++) { const x = 4 + ((n - 1) % 10) * s, y = 4 + Math.floor((n - 1) / 10) * s; u += R(x, y, s, s, "var(--kort)", { w: 1 }) + (merk.includes(n) ? C(x + s / 2, y + s / 2, s * .41, "gul", { w: 2 }) : "") + TX(x + s / 2, y + s / 2 + 5.5, n, { s: 15, v: merk.includes(n) ? 800 : 500 }); } return svg(10 * s + 8, 10 * s + 8, u, alt, b || 10 * s + 8); };
 Object.assign(BOKER["matte-6"].h, { utregn, faktortre, prikker, hundretavle });
 
 BOKER["matte-6"].mer = [...(BOKER["matte-6"].mer || []), () => rens([
@@ -69,7 +69,7 @@ En parentes sier: «Gjør dette først, samme hva.» Den kan endre svaret helt. 
       { feil: "«Alle oddetall er primtall.»", rett: "9 = 3 · 3, 15 = 3 · 5 og 21 = 3 · 7 er oddetall, men ikke primtall. Og 2 er et partall som **er** et primtall. Det er det eneste, for alle andre partall har 2 som faktor." },
 `### Byggeklossene
 
-Alle tall som ikke er primtall, kan deles opp i primtall. Del tallet i to faktorer, og del dem igjen til det bare er primtall nederst. Tegningen kalles et **faktortre**.`,
+Alle hele tall som er større enn 1 og ikke er primtall, kan deles opp i primtall. Del tallet i to faktorer, og del dem igjen til det bare er primtall nederst. Tegningen kalles et **faktortre**.`,
       { eks: "Del 60 opp i primtall på to måter.", f: svg(640, 178, G(0, 0, 1, BOKER["matte-6"].h.faktortre([60, [6, [2], [3]], [10, [2], [5]]], { b: 310 }).replace(/^<svg[^>]*>|<\/svg>$/g, "")) + G(330, 0, 1, BOKER["matte-6"].h.faktortre([60, [4, [2], [2]], [15, [3], [5]]], { b: 310 }).replace(/^<svg[^>]*>|<\/svg>$/g, "")), "To faktortrær for 60. Det ene går via 6 og 10, det andre via 4 og 15. Begge ender i 2, 2, 3 og 5", 620), los: ["60 = 6 · 10, 6 = 2 · 3 og 10 = 2 · 5. Nederst står 2, 3, 2 og 5.", "60 = 4 · 15, 4 = 2 · 2 og 15 = 3 · 5. Nederst står 2, 2, 3 og 5.", "Samme klosser begge gangene: 60 = **2 · 2 · 3 · 5**.", "Slik er det alltid. Hvert tall har bare **ett** sett med primtall."] },
 `### Hva går opp i tallet?
 
@@ -90,7 +90,7 @@ To lamper på Rørleggeren blinker. Den ene blinker hvert 6. sekund, den andre h
       O(1, "Hvilke er primtall? 4, 11, 15, 19, 21, 23, 27, 29", "11, 19, 23 og 29"),
       O(2, "Tegn et faktortre, og skriv tallet som et produkt av primtall.\na) 24\nb) 45\nc) 70", "a) 2 · 2 · 2 · 3   b) 3 · 3 · 5   c) 2 · 5 · 7"),
       O(2, "Går 3 opp i tallet? Svar uten å dele.\na) 471\nb) 1000\nc) 8208", "a) Ja (4 + 7 + 1 = 12)   b) Nei (1)   c) Ja (18). Der går også 9 opp."),
-      O(3, "**Eratosthenes' sil.** Tegn av tavla i ruteboka. Kryss ut 1. Sett ring rundt 2, og kryss ut resten av 2-gangen. Ta så det neste tallet som ikke er krysset ut, sett ring rundt det, og kryss ut resten av gangetabellen til det tallet. Fortsett til 7. Hva er alle tallene som står igjen? Hvor mange er det?", "De er primtallene under 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89 og 97. Det er 25.", { f: BOKER["matte-6"].h.hundretavle([], { s: 30 }), bred: true }),
+      O(3, "**Eratosthenes' sil.** Tegn av tavla i ruteboka. Kryss ut 1. Sett ring rundt 2, og kryss ut resten av 2-gangen. Ta så det neste tallet som ikke er krysset ut, sett ring rundt det, og kryss ut resten av gangetabellen til det tallet. Fortsett til 7. Hva er alle tallene som står igjen? Hvor mange er det?", "De er primtallene under 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89 og 97. Det er 25.", { f: BOKER["matte-6"].h.hundretavle([], { s: 30, b: 250 }), bred: true }),
       O(3, "Tre busser går fra Furumo kl. 9.00. En går hvert 10. minutt, en hvert 15. minutt og en hvert 20. minutt. Når går alle tre samtidig neste gang?", "60 er det første tallet som er med i alle tre gangetabellene. Klokka 10.00."),
       O(4, "Et rektangel har arealet 36 ruter, og sidene er hele tall. Tegn alle som finnes. Hvilket har kortest vei rundt?", "1 · 36, 2 · 18, 3 · 12, 4 · 9 og 6 · 6. Kvadratet 6 · 6 har kortest vei rundt: 24."),
       O(4, "Et tall er mindre enn 60. Det kan deles på 2, 3 og 7. Hva er tallet? Hva er det neste tallet som passer, hvis det kan være større?", "2 · 3 · 7 = 42. Det neste er 84."),
@@ -203,13 +203,18 @@ Hvorfor ikke bare skrive svaret selv? Fordi formelen regner på nytt når noe en
 
 Adil stikker armen inn i det midterste røret på bane 4 for å fjerne en gammel fuglerede. Der inne, tapet fast til rørveggen, sitter lapp nummer fire.`,
       LAPP("D", "Inne i 10-poengsrøret på bane 4", "D er antall vegger i Sneglehuset.\n\n3 · D + 2 · (7 − 4) = 30\n\nHusk rekkefølgen."),
-      { tenk: "Finn D, og skriv tallet på planen din. Alle veggene er 40 cm kortere enn den forrige, og den første er 4 m. Hvor lang er den siste veggen?", svar: "Parentesen er 3, og 2 · 3 = 6. Da er 3 · D + 6 = 30, 3 · D = 24 og **D = 8**. Det er sju steg fra den første til den åttende veggen: 400 − 7 · 40 = 120 cm. Den siste er 1,2 m." }
+      { tenk: "Finn D, og skriv tallet på planen din. Den første veggen er 4 m, og hver ny vegg er 40 cm kortere enn den forrige. Hvor lang er den siste veggen?", svar: "Parentesen er 3, og 2 · 3 = 6. Da er 3 · D + 6 = 30, 3 · D = 24 og **D = 8**. Det er sju steg fra den første til den åttende veggen: 400 − 7 · 40 = 120 cm. Den siste er 1,2 m." },
+      { gjor: "Den ene tenker på et tall og gjør fire ting med det, for eksempel ganger med 3, legger til 5, deler på 2 og trekker fra 1. Skriv ned stegene, men hold starttallet hemmelig. De andre får stegene og det som kom ut til slutt, og går baklengs. Hvem finner tallet først?\n\nPrøv også steget «trekk fra halvparten». Hva er det motsatte av det? Og hvorfor kan ingen gå baklengs når ett av stegene er «gang med 0»?", navn: "Fire steg tilbake" }
     ],
     oppg: [
       O(1, "Jeg tenker på et tall. Jeg dobler det og trekker fra 5. Da får jeg 9. Hva er tallet?", "9 + 5 = 14, og 14 : 2 = 7."),
       O(2, "Skriv 36 som et produkt av primtall. Bruk det til å finne alle faktorene.", "36 = 2 · 2 · 3 · 3. Faktorene er 1, 2, 3, 4, 6, 9, 12, 18 og 36."),
+      O(2, "Bussen kjører fra Furumo. På det første stoppet går halvparten av. På det andre går 5 på, og på det tredje går 3 av. Nå er det 14 passasjerer. Hvor mange var det da bussen startet?", "Baklengs: 14 + 3 = 17, 17 − 5 = 12 og 12 · 2 = 24. Kontroll: 24, 12, 17, 14."),
+      O(3, "Skriv som en likning, og løs den.\na) Et tall ganges med 4. Så trekkes 6 fra, og svaret er 22.\nb) Et tall deles på 3. Så legges 5 til, og svaret er 9.", "a) 4x − 6 = 22. 4x = 28, så x = 7.\nb) x : 3 + 5 = 9. x : 3 = 4, så x = 12."),
       O(3, "Hodan må være på Furumo kl. 16.00. Det er 6 km, og Hodan sykler 15 km/t. Først skal hun lufte hunden i 25 minutter. Når må hun begynne på hundeturen?", "6 : 15 = 0,4 timer = 24 minutter. 24 + 25 = 49 minutter før 16.00 er 15.11."),
+      O(4, "Finn feilen. Et tall ble først ganget med 3, og så ble 2 lagt til. Svaret ble 20. Adil går baklengs: «20 : 3 er omtrent 6,7. Så trekker jeg fra 2 og får 4,7.»", "Han må begynne med det som skjedde **sist**: 20 − 2 = 18, og 18 : 3 = 6. Kontroll: 6 · 3 + 2 = 20."),
       O(4, "To spillere bytter på å ta 1, 2 eller 3 klosser fra en haug på 12. Den som tar den **siste** klossen, vinner. Gå baklengs: Hvor mange klosser vil du at den andre skal ha foran seg? Hvem vinner når begge spiller perfekt?", "Er det 4 igjen til den andre, vinner du uansett hva som skjer. Det samme gjelder 8 og 12. Den som må begynne med 12, taper mot en som alltid fyller opp til 4. Den som spiller som nummer to, vinner."),
+      O(5, "Levi har noen penger. Hver dag bruker han halvparten av det han har, og så 10 kr til. Etter tre dager er det ingenting igjen. Hvor mye hadde han først?", "Baklengs for hver dag: Legg til 10, og doble. 0 blir 20, 20 blir 60, og 60 blir 140. Levi hadde 140 kr."),
       O(5, "I et regneark står det =B2\\*2 i C2, =C2+6 i D2 og =D2/B2 i E2 (skråstreken betyr deling). Hodan skriver 3 i B2 og får 4 i E2.\na) Hva må stå i B2 for at det skal bli 5 i E2?\nb) Hva nærmer tallet i E2 seg når B2 blir veldig stort?", "E2 er (2 · B2 + 6) : B2. Med 3 blir det 12 : 3 = 4.\na) B2 = 2: (4 + 6) : 2 = 5.\nb) Det nærmer seg 2. Med 1000 i B2 er det 2006 : 1000 = 2,006. De 6 betyr mindre og mindre.")
     ] }
   ],

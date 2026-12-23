@@ -5,8 +5,8 @@ const { S, P, C, E, R, G, TX, strek, pil, fig, inn, seri, skilt, NOTAT, diagram,
 const dyr = (id, x, y, b) => inn(F.dyr(id, { b: 100 }), x - b / 2, y - b / 2, b, b);
 // Bestemmelsesnøkkel for smådyr under en stein
 const nokkel = (o = {}) => { const sp = (x, y, b, t) => R(x - b / 2, y - 24, b, 48, "#eaf0ff", 22, 3, "#2459b8") + TX(x, y + 7, t, { s: 18 }), sv = (x, y, t) => TX(x, y, t, { s: 16.5, f: "#b5321b", halo: "#fff" }), l = (a, b, c, d) => strek(`M${a} ${b}L${c} ${d}`, "#7a83a0", 3), d = (id, x, n) => R(x - 58, 214, 116, 118, "#fbf8ef", 12, 2.4) + dyr(id, x, 268, 92) + TX(x, 324, n, { s: 16 });
-  return fig(680, 340, l(340, 32, 130, 118) + l(340, 32, 470, 118) + l(130, 118, 66, 214) + l(130, 118, 196, 214) + l(470, 118, 330, 214) + l(470, 118, 470, 214) + l(470, 118, 612, 214) + sp(340, 30, 190, "Har det bein?") + sp(130, 122, 190, "Har det hus?") + sp(470, 122, 230, "Hvor mange bein?") + sv(214, 84, "nei") + sv(426, 84, "ja") + sv(76, 186, "nei") + sv(190, 186, "ja") + sv(374, 186, "seks") + sv(470, 186, "åtte") + sv(572, 186, "over tretti")
-    + d("meitemark", 66, "meitemark") + d("snegle", 196, "snegl") + d("maur", 330, "maur") + d("edderkopp", 470, "edderkopp") + d("skolopender", 612, "skolopender"), "En bestemmelsesnøkkel. Første spørsmål er om dyret har bein. Nei fører til spørsmålet om det har hus: meitemark eller snegl. Ja fører til hvor mange bein: seks er maur, åtte er edderkopp, over tretti er skolopender", 620); };
+  return fig(680, 340, l(340, 32, 130, 118) + l(340, 32, 470, 118) + l(130, 118, 66, 214) + l(130, 118, 196, 214) + l(470, 118, 330, 214) + l(470, 118, 470, 214) + l(470, 118, 612, 214) + sp(340, 30, 190, "Har det bein?") + sp(130, 122, 190, "Har det hus?") + sp(470, 122, 230, "Hvor mange bein?") + sv(214, 84, "nei") + sv(426, 84, "ja") + sv(76, 186, "nei") + sv(190, 186, "ja") + sv(374, 186, "seks") + sv(470, 186, "åtte") + sv(566, 186, "tretti eller flere")
+    + d("meitemark", 66, "meitemark") + d("snegle", 196, "snegl") + d("maur", 330, "maur") + d("edderkopp", 470, "edderkopp") + d("skolopender", 612, "skolopender"), "En bestemmelsesnøkkel. Første spørsmål er om dyret har bein. Nei fører til spørsmålet om det har hus: meitemark eller snegl. Ja fører til hvor mange bein: seks er maur, åtte er edderkopp, tretti eller flere er skolopender", 620); };
 // Snitt gjennom en lav
 const lavsnitt = () => { const traad = (n, y0, y1, w) => seri(n, i => { const x = 34 + (i * 53) % 380, y = y0 + (i * 37) % (y1 - y0); return strek(`M${x} ${y}c14 ${-10 + (i % 3) * 10} 26 ${8 - (i % 4) * 7} ${36 + (i % 3) * 8} ${(i % 2) * 8 - 4}`, "#c9a56b", w); });
   return fig(660, 262, R(20, 24, 420, 158, "#fdf4df", 6, 0) + R(20, 24, 420, 26, "#d8b06f", 6, 0) + seri(42, i => strek(`M${24 + i * 10} 48V28`, "#a87a37", 2)) + traad(30, 58, 100, 3.4) + seri(24, i => C(40 + (i * 71) % 384, 66 + (i * 29) % 32, 9, "#59b85a", 2) + C(37 + (i * 71) % 384, 63 + (i * 29) % 32, 2.6, "#bdeab0", 0)) + traad(34, 112, 172, 3.4) + P("M20 182C70 176 100 190 160 184C230 178 280 192 340 184C380 180 410 188 440 182V250H20Z", "#9aa0ab", 2.6) + seri(12, i => C(40 + (i * 83) % 390, 206 + (i * 17) % 36, 3 + i % 3, "#7d8492", 0)) + R(20, 24, 420, 226, "none", 6, 3)
@@ -51,7 +51,9 @@ Du kan sortere dyr på mange måter: etter farge, størrelse eller hvor de bor. 
 - **Planter** lager maten sin selv av vann, karbondioksid og sollys.
 - **Dyr** må spise andre levende ting.
 - **Sopp** suger opp næring fra det de vokser i.
-- **Bakterier** har bare én celle, og cellen har ingen kjerne.`,
+- **Bakterier** har bare én celle, og cellen har ingen kjerne.
+
+På figuren er det to til. **Arkeer** har også bare én celle uten kjerne, og mange av dem lever på svært varme eller salte steder. **Protister** er en blandet gruppe med blant annet amøber og mange alger.`,
     { tenk: "Se på figuren. Er soppen nærmest i slekt med plantene eller med dyrene?", svar: "Med dyrene. Greinene til sopp og dyr møtes høyere oppe enn greinen til plantene." },
     `### Dyr med ryggrad
 
@@ -67,7 +69,7 @@ Nesten alle dyrearter mangler ryggrad. Den største gruppa er **leddyrene**. De 
     { f: F.bilde("leddyr", { navn: true, anim: false }), side: true },
     `- **Insekter** har seks bein og kroppen delt i tre: hode, bryst og bakkropp.
 - **Edderkoppdyr** har åtte bein. Flått og midd hører også hit.
-- **Krepsdyr** har minst ti bein hos krabbe, reke og hummer, og de fleste bor i vann. Skrukketrollet er et krepsdyr som har flyttet på land.
+- **Krepsdyr** har ofte ti bein eller flere, og de fleste bor i vann. Krabbe, reke og hummer har ti. Skrukketrollet har fjorten og er et krepsdyr som har flyttet på land.
 - **Mangefotinger** har mange like ledd med bein på hvert.`,
     `### To ord som virker i hele verden
 
@@ -78,19 +80,20 @@ Linné sorterte etter det han kunne se. I dag sammenligner forskere også **arve
 ### Når du ikke vet hva du har funnet
 
 Da bruker du en **bestemmelsesnøkkel**. Den stiller ett spørsmål om gangen, og svaret sender deg videre til det bare er ett navn igjen.`,
-    { f: nokkel(), stor: true, t: "En enkel nøkkel for smådyr du kan finne under en stein." },
+    { f: nokkel(), stor: true, t: "En enkel nøkkel for fem smådyr du kan finne under en stein." },
     { feil: "Mange tror at edderkopper er insekter.", rett: "Tell beina: Edderkoppen har åtte og insektet seks. Edderkoppen har heller ikke vinger eller følehorn. Begge er leddyr, men de hører til hver sin gruppe." },
     { gjor: "**Du trenger:** ti små ting fra pennalet, verktøykassa eller syskrinet, papir og blyant.\n\n**Problem:** Kan en som aldri har sett tingene før, finne riktig navn med nøkkelen din?\n\n1. Finn et spørsmål som deler tingene i to grupper som er omtrent like store. Det må ha svarene ja og nei.\n2. Del hver gruppe på nytt til det er én ting igjen i hver.\n3. Tegn nøkkelen. Skriv navnene på tingene nederst.\n4. La en annen prøve med tre ting. Skriv ned hvor hen gikk feil.\n\n**Forklaring:** «Er den stor?» er et dårlig spørsmål, for folk svarer ulikt. «Er den lengre enn 5 cm?» kan alle svare likt på. Gode kjennetegn kan måles eller telles.", navn: "Undersøkelse: lag en nøkkel som virker" }
   ], oppg: [
     { grad: 1, sp: "Hvilken gruppe av virveldyr hører de til?\n\na) hoggorm\n\nb) padde\n\nc) flaggermus\n\nd) pingvin\n\ne) sild", svar: "a) krypdyr, b) amfibium, c) pattedyr, d) fugl, e) fisk" },
     { grad: 2, sp: "Bruk nøkkelen i kapitlet. Du finner et dyr med åtte bein og et annet uten bein og uten hus. Hva kommer du fram til?", svar: "Edderkopp og meitemark" },
     { grad: 3, sp: "Her er fire latinske navn: *Canis lupus* (ulv), *Lynx lynx* (gaupe), *Canis aureus* (gullsjakal), *Vulpes vulpes* (rødrev).\n\na) Hvilke to er nærmest i slekt?\n\nb) Hvordan kan du se det?", svar: "a) Ulven og gullsjakalen. b) De har det samme første ordet, *Canis*, og hører altså til samme slekt." },
+    { grad: 3, bred: true, sp: "Under steinen sitter det også et skrukketroll. Det har 14 bein.\n\na) Hva skjer når du bruker nøkkelen i kapitlet på det?\n\nb) Tegn den høyre halvdelen av nøkkelen på nytt, så den virker for skrukketrollet også.", linjer: 7, svar: "a) Du stopper ved «Hvor mange bein?», for 14 er ikke et av svarene. Nøkkelen virker bare for de dyrene den er laget for. b) Lag en strek til fra «Hvor mange bein?», med svaret «fjorten», og skriv skrukketroll under." },
     { grad: 4, f: F.artstre(["torsk", { e: "fire bein", g: ["frosk", [["firfisle", "maake"], ["hare", "nise"]]] }]), sp: "Se på slektstreet.\n\na) Hvem er nisa nærmest i slekt med?\n\nb) Er måka nærmest i slekt med firfisla eller med haren?\n\nc) Torsken og nisa har begge finner. Forklar hvorfor de likevel står langt fra hverandre.", svar: "a) Haren. b) Firfisla. c) Finnene har oppstått hver for seg fordi begge lever i vann. Nisa stammer fra dyr med fire bein som levde på land, og det gjør ikke torsken." },
     { grad: 5, sp: "En elev sorterer slik: «dyr som kan fly» (måke, flaggermus, humle) og «dyr som ikke kan fly» (pingvin, hare, maur). Lag en bedre sortering etter slektskap, og forklar hva som var galt med den første.", linjer: 4, svar: "Fugler: måke og pingvin. Pattedyr: flaggermus og hare. Insekter: humle og maur. Å kunne fly har oppstått flere ganger hos dyr som ikke er nære slektninger. Kjennetegn som fjær, melk og antall bein forteller mer om slektskapet." }
   ] },
 
   { navn: "Sopp og bakterier: ryddegjengen", ferd: ["nf6-sopp"], antall: 1, inn: [
-    `Hver høst faller det flere tonn løv og barnåler over en skog så stor som ei fotballbane. Hvor blir det av? Var det ingen som ryddet, ville trærne stått til kvisten i gammelt løv.
+    `I løpet av et år faller det gjerne et tonn eller to med løv, nåler og kvister i en skog så stor som ei fotballbane. Hvor blir det av? Var det ingen som ryddet, ville trærne stått til kvisten i gammelt løv.
 
 Rydderne er **nedbryterne**: sopp, bakterier og smådyr. De spiser det som er dødt, og gjør det om til næring i jorda. Den kan plantene bruke om igjen.`,
     { f: F.bilde("nedbrytere", { navn: true, anim: false }), stor: true },
@@ -100,7 +103,7 @@ Det du plukker i skogen, er bare den delen av soppen som sprer sporer. Resten er
     { f: F.bilde("soppen", { navn: true, anim: false }) },
     `Nå kan vi svare M.F. Det er ikke noe grønt i soppen, for den har ikke **klorofyll** og kan ikke bruke sollyset. Den sender ut stoffer som løser opp maten *utenfor* kroppen, og så suger den næringen inn gjennom trådene. Celleveggene er laget av **kitin**, det samme stoffet som er i skallet til insekter og krabber. Og i stedet for frø lager soppen **sporer**, så små at vinden tar dem.
 
-Flere forskere foreslo at soppen måtte få sin egen gruppe. En av dem var nordmannen **Johan Olav Olsen**, som var så glad i sopp at han tok etternavnet *Sopp*. Han skrev om det allerede på 1880-tallet. Men de fleste lærebøkene holdt på plantene helt til 1960- og 1970-årene. Da forskerne etter hvert kunne lese arvestoffet, viste det seg at soppene er nærmere i slekt med *oss* enn med gresset.`,
+Flere forskere foreslo at soppen måtte få sin egen gruppe. En av dem var nordmannen **Olav Johan Olsen**, som var så glad i sopp at han tok etternavnet *Sopp*. Han skrev om det allerede på 1890-tallet. Men de fleste lærebøkene holdt på plantene helt til 1960- og 1970-årene. Da forskerne etter hvert kunne lese arvestoffet, viste det seg at soppene er nærmere i slekt med *oss* enn med gresset.`,
     { regel: "En sopp er verken plante eller dyr. Den har ikke fotosyntese, suger opp næring gjennom tråder (**mycel**) og sprer seg med **sporer**.", navn: "Sopp" },
     `### Samarbeid under jorda og på stein
 
@@ -113,7 +116,7 @@ En annen slags samarbeid er **lav**. Den ser ut som én plante, men er en sopp o
     NOTAT(3, "Ravna fant flekken: en gulgrønn skorpelav, 3 cm bred. Vokser den høyst 1 mm i året, har den brukt **minst 30 år**.\n\nI skolens gamle protokoll står det: «Høsten 1934. Mottatt tung sten, funnet ved Tindbreen.» Etter det har klumpen ligget inne, og der vokser ikke laven. Da må den ha ligget ute siden senest 1904. Jernbruket startet i 1912.\n\n**Klumpen lå der før bruket fantes.** Feilkilde: Vi vet ikke sikkert om laven vokser like sakte på jern som på stein.", lavtid()),
     `### Bakterier
 
-En **bakterie** er én eneste celle. Legger du tusen på rad, blir rekka omtrent en millimeter lang. I ei teskje hagejord kan det være over hundre millioner.
+En **bakterie** er én eneste celle. Legger du tusen på rad, blir rekka omtrent en millimeter lang. Mange har en lang, tynn tråd som heter **flagell**. Den snurrer som en propell og skyver bakterien framover. I ei teskje hagejord kan det være over hundre millioner.
 
 Bakterier formerer seg ved å dele seg i to. Har de det varmt og har nok mat, kan det ta 20 minutter. Det høres ikke farlig ut, men se hva som skjer når noe dobler seg igjen og igjen:`,
     { tab: [["Timer", "0", "1", "2", "3", "4", "5", "6", "7"], ["Bakterier", "1", "8", "64", "512", "4096", "32 768", "262 144", "2 097 152"]], t: "Fra én bakterie til over to millioner på sju timer." },
@@ -191,17 +194,17 @@ Du kan også gjøre noe der du bor: så ville blomster fra ditt eget område, la
 
 – *Suohpan*, sier hun og peker på lassoen. – Áhkku kastet en i går.
 
-*Áhkku* er bestemor på nordsamisk. Hun bor i Kautokeino, og lassoen hennes er av oransje plast som ikke stivner i kulda. Den i montren er tvunnet av røtter. Redskapet er det samme, og det er i bruk.
+*Áhkku* er bestemor på nordsamisk. Hun bor i Kautokeino, og lassoen hennes er av oransje plast som ikke stivner i kulda. Den i montren er flettet av lær. Redskapet er det samme, og det er i bruk.
 
 ### Is, lys og mørke
 
 **Arktis** er området rundt Nordpolen. Midt i ligger det et hav som for det meste er dekket av is. Om sommeren er sola oppe hele døgnet, og om vinteren er den borte i uker eller måneder. På Svalbard varer mørketida i nesten fire måneder.
 
-Dyra som lever her, er bygd for å holde på varmen. Isbjørnen har et lag med **spekk** som kan være ti centimeter tykt. Fjellreven har små ører og kort snute, så lite varme slipper ut. Reinen har hule hår som er fulle av luft, og hover som blir skarpe om vinteren.
-
-Næringskjeden begynner på et uventet sted: på *undersida* av isen. Der vokser det alger.`,
+Dyra som lever her, er bygd for å holde på varmen. Isbjørnen har et lag med **spekk** som kan være ti centimeter tykt. Fjellreven har små ører og kort snute, så lite varme slipper ut. Reinen har hule hår som er fulle av luft, og hover som blir skarpe om vinteren.`,
+    { feil: "Mange tror at isbjørner spiser pingviner.", rett: "De møtes aldri. Isbjørnen lever i Arktis i nord, og pingvinene lever på den sørlige halvkule. På Svalbard skal folk holde minst 300 meters avstand til isbjørn, og 500 meter om våren (2025)." },
+    `Næringskjeden begynner på et uventet sted: på *undersida* av isen. Der vokser det alger.`,
     { f: F.naeringskjede([["alger", "isalger"], ["dyreplankton", "små krepsdyr"], ["torsk", "polartorsk"], "sel", ["isbjorn", "isbjørn"]]), t: "Pilene går fra den som blir spist, til den som spiser." },
-    `I virkeligheten er det ikke én rekke, men mange som henger sammen. Polartorsken blir også spist av sjøfugl og hval. Grønlandsselen tar gjerne krepsdyr rett fra vannet. Fjellreven følger etter isbjørnen og spiser restene. Tegner du alle pilene, får du et **næringsnett**. Forsvinner ett ledd, merkes det mange andre steder.`,
+    `I virkeligheten er det ikke én rekke, men mange som henger sammen. Polartorsken blir også spist av sjøfugl og hval. Lenger sør jakter spekkhoggere på sild, ofte sammen i flokk. Grønlandsselen tar gjerne krepsdyr rett fra vannet. Fjellreven følger etter isbjørnen og spiser restene. Tegner du alle pilene, får du et **næringsnett**. Forsvinner ett ledd, merkes det mange andre steder.`,
     { tenk: "Hva kan skje med isbjørnen når isen blir borte tidligere om våren? Finn to grunner.", svar: "Isbjørnen jakter på sel fra isen, så den får kortere tid til å jakte. Og når det blir mindre alger under isen, kan det bli mindre mat til krepsdyr, polartorsk og sel." },
     `### Hvorfor blir det varmt så fort i nord?
 
@@ -213,7 +216,7 @@ Hvit snø og is sender mesteparten av sollyset tilbake. Det mørke havet tar opp
 
 Samene er et urfolk som har levd i det nordlige Norge, Sverige, Finland og Russland siden lenge før landegrensene ble tegnet. Noen samer driver med rein. De fleste har andre yrker: De er lærere, fiskere, bønder, forskere og sykepleiere, og bor over hele landet.
 
-I reindriften er året delt i åtte. Overgangene er like viktige som sommer og vinter, for det er da flokken flytter seg.`,
+I reindriften er året delt i åtte. Overgangene er like viktige som sommer og vinter, for det er da flokken flytter seg. Slik finner reinen mat hele året, og plantene der den har vært, får vokse igjen. Kalvene blir født om våren og får eierens merke i øret om sommeren. Om høsten parer reinen seg.`,
     { f: F.bilde("reindrift", { navn: true, anim: false }), stor: true, t: "De åtte årstidene på nordsamisk og norsk." },
     `### Ord som sier om det finnes mat
 
@@ -234,19 +237,20 @@ Ordet *skárta* er en advarsel. Regner det på frossen mark om høsten, kan lave
 Langs kysten på **Vega** har folk i mange hundre år bygd små hus til ærfuglen og holdt vakt mens den ruger. Til gjengjeld får de samle dun når fuglen har reist. Uten vakta tar måker og mink eggene. Vegaøyan ble verdensarv i 2004.
 
 Hvalrossen på Svalbard ble jaktet på i 350 år. Da den ble fredet i 1952, var det omtrent hundre dyr igjen. Se hva som skjedde.`,
-    { f: diagram({ x: [1950, 2020, 10], y: [0, 6000, 1000], xn: "årstall", yn: "antall hvalrosser", serier: [{ p: [[1952, 100], [2006, 2629], [2012, 3886], [2018, 5503]], f: "#8a4a2a", glatt: false }], alt: "Graf over antall hvalrosser på Svalbard: omtrent 100 i 1952, 2629 i 2006, 3886 i 2012 og 5503 i 2018", maks: 330, xt: x => String(x) }), t: "Hvalross på Svalbard etter fredningen. Kilde: Norsk Polarinstitutt (MOSJ)." },
+    { f: diagram({ x: [1950, 2020, 10], y: [0, 6000, 1000], xn: "årstall", yn: "antall hvalrosser", serier: [{ p: [[1952, 100], [2006, 2629], [2012, 3886], [2018, 5503]], f: "#8a4a2a", glatt: false }], alt: "Graf over antall hvalrosser på Svalbard: omtrent 100 i 1952, 2629 i 2006, 3886 i 2012 og 5503 i 2018", maks: 430, xt: x => String(x) }), t: "Hvalross på Svalbard etter fredningen. Kilde: Norsk Polarinstitutt (MOSJ)." },
     { eks: "Hva kan vi lese av grafen over hvalrossen, og hva kan vi ikke vite?", los: ["Vi leser: Fra 1952 til 2018 økte tallet fra omtrent 100 til omtrent 5500.", "Fra 2006 til 2018 er det tre tellinger. Økningen er $5503-2629=2874$ dyr på 12 år, altså rundt 240 i året.", "Mellom 1952 og 2006 finnes det ingen punkter. Den rette streken er bare tegnet for å binde dem sammen. Vi kan ikke vite om det økte jevnt.", "Årsak: Det er rimelig at fredningen er hovedgrunnen. Men forskerne tror at noen dyr også har vandret inn fra russiske øyer i nærheten. Det må stå sammen med tallet."] },
-    { feil: "Mange tror at isbjørner spiser pingviner.", rett: "De møtes aldri. Isbjørnen lever i Arktis i nord, og pingvinene lever på den sørlige halvkule. På Svalbard skal folk holde minst 300 meters avstand til isbjørn, og 500 meter om våren (2025)." },
     { gjor: "**Du trenger:** to like termometre, et hvitt og et svart ark, og ei lampe eller en solrik vinduskarm. En voksen ser til lampa.\n\n**Hypotese:** Hvilket ark tror du blir varmest, og hvorfor?\n\n1. Legg termometrene ved siden av hverandre. Vent til de viser det samme.\n2. Legg det hvite arket over det ene og det svarte over det andre.\n3. Les av hvert andre minutt i ti minutter.\n\n**Resultat:** Tegn to kurver i samme diagram.\n\n**Forklaring:** Bruk ordene *sender tilbake* og *tar opp*. Hva på forsøket ligner på is, og hva ligner på hav? Hva er forskjellig fra virkeligheten?", navn: "Forsøk: hvit is og mørkt hav" },
     { gjor: "**Du trenger:** to tynne plastposer, matfett, teip, en bolle isvann og ei klokke.\n\n1. Smør et tykt lag matfett på innsida av den ene posen. Stikk hånda i den andre posen, og før begge inn i den med fett. Nå er fettet mellom posene.\n2. Ha den andre hånda i to poser uten fett.\n3. Senk begge hendene i isvannet. Ta dem opp når det blir ubehagelig, og aldri senere enn etter ett minutt.\n\n**Forklaring:** Fett leder varme dårlig. Derfor klarer sel, hval og isbjørn seg i vann rundt null grader.", navn: "Forsøk: lån et lag med spekk" }
   ], oppg: [
     { grad: 1, sp: "Hvilket nordsamisk ord passer?\n\na) nysnø\n\nb) hard skare om våren\n\nc) snø som vinden har pakket", svar: "a) vahca, b) cuoŋu, c) čearga" },
-    { grad: 2, sp: "Forklar med egne ord hvorfor det blir varmere når isen på havet smelter. Bruk ordene *hvit*, *mørk*, *sollys* og *varme*.", svar: "Den hvite isen sender mesteparten av sollyset tilbake. Når den smelter, kommer det mørke havet fram. Det tar opp mesteparten av sollyset, og det blir til varme." },
-    { grad: 3, sp: "I november regner det i to dager på en vidde der bakken er frossen. Så blir det kaldt og snør.\n\na) Hvilket snøord passer på laget nærmest bakken?\n\nb) Hva betyr det for reinen?\n\nc) Hva kan den som passer flokken, gjøre?", svar: "a) skárta. b) Maten ligger under is, så den er vanskelig å få tak i. c) For eksempel flytte flokken til et område der det ikke har regnet, eller gi dem fôr." },
+    { grad: 2, sp: "Forklar med egne ord hvorfor det blir varmere når isen på havet smelter. Bruk ordene *hvit*, *mørk*, *sollys* og *varme*.", linjer: 4, svar: "Den hvite isen sender mesteparten av sollyset tilbake. Når den smelter, kommer det mørke havet fram. Det tar opp mesteparten av sollyset, og det blir til varme." },
+    { grad: 3, sp: "I november regner det i to dager på en vidde der bakken er frossen. Så blir det kaldt og snør.\n\na) Hvilket snøord passer på laget nærmest bakken?\n\nb) Hva betyr det for reinen?\n\nc) Hva kan den som passer flokken, gjøre?", linjer: 3, svar: "a) skárta. b) Maten ligger under is, så den er vanskelig å få tak i. c) For eksempel flytte flokken til et område der det ikke har regnet, eller gi dem fôr." },
+    { grad: 3, sp: "Bruk grafen over hvalrossene.\n\na) Omtrent hvor mange var det i 2006?\n\nb) Tallet var 3886 i 2012 og 5503 i 2018. Hvor mange flere var det blitt?\n\nc) Kan vi si hvor mange det var i 1980? Begrunn.", linjer: 2, svar: "a) Omtrent 2600. b) 5503 − 3886 = 1617 flere. c) Nei. Ingen tall fra det året står på grafen, og streken mellom 1952 og 2006 er bare tegnet for å binde punktene sammen." },
+    { grad: 4, sp: "Tegn et næringsnett med isalger, krepsdyr, polartorsk, sjøfugl, sel, isbjørn og fjellrev. Bruk det du har lest om dem.\n\na) Hvor mange piler går ut fra polartorsken?\n\nb) Hva kan skje med de andre hvis det blir lite polartorsk?", linjer: 7, svar: "Piler: isalger → krepsdyr, krepsdyr → polartorsk, krepsdyr → sel, polartorsk → sel, polartorsk → sjøfugl, sel → isbjørn og sel → fjellrev (restene). a) To. b) Sel og sjøfugl får mindre mat, og da kan det bli mindre mat til isbjørn og fjellrev også. Krepsdyrene kan bli flere, for færre spiser dem." },
     { grad: 4, sp: "Lag en tabell med to kolonner: «Forskning med måleinstrumenter» og «Tradisjonell kunnskap». Skriv to styrker ved hver, og ett eksempel på hvordan de kan brukes sammen.", linjer: 5, svar: "For eksempel: Målinger gir nøyaktige tall som kan sammenlignes mellom steder, og instrumenter kan måle døgnet rundt. Tradisjonell kunnskap bygger på mange generasjoners erfaring fra ett bestemt sted, og ser sammenhengen mellom snø, dyr og beite. Sammen: Forskere måler lagene i snøen, og reineiere forteller hvor og når det er farlig for beitet." },
     { grad: 5, sp: "Skriv et nytt skilt til lassoen og melkekoppen. Vis at samisk kultur lever i dag. Lag også tre spørsmål du ville stilt til en som bruker suohpan nå, før du skrev det ferdig.", linjer: 6, svar: "For eksempel: «Suohpan (lasso) og náhppi (melkekopp). Suohpan brukes fortsatt når reinen skal fanges og merkes. I dag er den ofte av plast.» Gode spørsmål handler om bruken i dag: Når bruker du den? Hva har endret seg? Hva vil du at de som besøker museet, skal vite?" }
   ] }
   ],
-  sam: ["Biologer sorterer etter **slektskap**. Hvor et dyr bor, sier lite om hvem det er i slekt med.", "**Virveldyrene** er fisker, amfibier, krypdyr, fugler og pattedyr. **Leddyrene** har skall utenpå og bein med ledd.", "**Sopp** er en egen gruppe. Den har ikke fotosyntese, har **mycel** og sprer seg med **sporer**. **Lav** er en sopp og en alge sammen.", "**Bakterier** har én celle og kan doble seg på 20 minutter når det er varmt. Kulde, varme og rene hender stopper de farlige.", "**Biologisk mangfold** er arter, forskjeller innen arter og naturtyper. Tapt leveområde er den vanligste trusselen.", "Når hvit is blir til mørkt hav, tar jorda opp mer varme. Arktis varmes opp raskest.", "**Tradisjonell kunnskap** og forskning er sterkest sammen."] }
+  sam: ["Biologer sorterer etter **slektskap**. Hvor et dyr bor, sier lite om hvem det er i slekt med.", "**Virveldyrene** er fisker, amfibier, krypdyr, fugler og pattedyr. **Leddyrene** har skall utenpå og bein med ledd.", "**Sopp** er en egen gruppe. Den har ikke fotosyntese, har **mycel** og sprer seg med **sporer**. **Lav** er en sopp og en alge sammen.", "**Bakterier** har én celle og kan doble seg på 20 minutter når det er varmt. Kulde, skikkelig steking og rene hender stopper de farlige.", "**Biologisk mangfold** er arter, forskjeller innen arter og naturtyper. Tapt leveområde er den vanligste trusselen.", "Når hvit is blir til mørkt hav, tar jorda opp mer varme. Arktis varmes opp raskest.", "**Tradisjonell kunnskap** og forskning er sterkest sammen."] }
 ]];
 }

@@ -58,7 +58,7 @@ Det skramlet i oppvaskbaljen. Så ble det stille der ute, og så skramlet det ig
 
 Les siden fra 1958, den Muohta gikk over. Fem ord er uthevet. Ikke spør noen om dem ennå.`,
           { les: "Endelig framme", av: "Fra hytteboka, påsken 1958", tekst: `Skiføret var elendig. Oppå den løse snøen lå det **skare**, så hard at den bar oss, men blank som glass. Nede ved brua hadde vinden bygd ei **fonn** så høy som en låve, og vi måtte grave oss gjennom. Da vi endelig sto i gangen, var vi **lemstre**. Det verket fra nakken og helt ned i tærne. Selv Johan, som ellers er **seig** og kan gå hele dagen uten å klage, la seg rett ned på golvet. Men etter to tallerkener suppe **kviknet** han til og spilte munnspill til klokka to.` },
-          { eks: "Hva er en **fonn**?", los: ["Se på ordene rundt: *vinden hadde bygd*, *så høy som en låve*, *måtte grave oss gjennom*.", "Hva lager vinden av snø, som er høyt, og som man må grave seg gjennom? Det må være en stor haug.", "**Bytt ut og sjekk:** «Vinden hadde bygd *en stor snøhaug* så høy som en låve.» Det gir mening.", "**Svar:** Ei fonn er en stor haug av snø som vinden har samlet."] },
+          { eks: "Hva er ei **fonn**?", los: ["Se på ordene rundt: *vinden hadde bygd*, *så høy som en låve*, *måtte grave oss gjennom*.", "Hva lager vinden av snø, som er høyt, og som man må grave seg gjennom? Det må være en stor haug.", "**Bytt ut og sjekk:** «Vinden hadde bygd *en stor snøhaug* så høy som en låve.» Det gir mening.", "**Svar:** Ei fonn er en stor haug av snø som vinden har samlet."] },
           { regel: "**Tre steg for et nytt ord**\n\n1. **Let** i setningen, og i setningen før og etter.\n2. **Gjett** hva ordet må bety for at det skal passe.\n3. **Bytt ut** ordet med gjettet ditt. Gir det mening, er du trolig på rett vei. Hvis ikke, spør eller slå opp.", navn: "Let, gjett, bytt ut" },
           `### Småordene peker
 Noen små ord sier hva slags ledetråd du har foran deg.`,
@@ -72,7 +72,7 @@ Av og til er et ukjent ord ikke viktig. «På veggen hang en gammel *barometerka
 
 Språket har mange ord for det folk trenger å snakke om. Her er fire slags snø.`,
           { rad: [{ f: snobilde("skare"), t: "**skare:** hardt lag oppå snøen" }, { f: snobilde("fonn"), t: "**fonn:** stor haug vinden har samlet" }, { f: snobilde("fokk"), t: "**snøfokk:** snø som driver i vinden" }, { f: snobilde("kram"), t: "**kram snø:** våt snø som henger sammen" }] },
-          { feil: "Mange tror at et ord betyr det samme som et ord det *ligner* på.", rett: "Å være *lemster* har ikke noe med hamster å gjøre, og en *fonn* er ikke en telefon. Likheten kan være ren tilfeldighet. Setningen bestemmer." }
+          { feil: "Mange tror at et ord betyr det samme som et ord det *ligner* på.", rett: "Å være *lemster* har ikke noe med hamster å gjøre, og ei *fonn* er ikke en telefon. Likheten kan være ren tilfeldighet. Setningen bestemmer." }
         ],
         oppg: [
           O(1, "Bruk siden fra 1958. Finn ledetrådene, og forklar ordet **lemster**.", "Ledetrådene er «det verket fra nakken og helt ned i tærne». Å være lemster er å ha vondt i musklene og leddene, å være støl."),
@@ -80,7 +80,7 @@ Språket har mange ord for det folk trenger å snakke om. Her er fire slags snø
           O(2, "«Hun var *grundig*. Hver skje ble vasket to ganger, og så holdt hun den opp mot lyset.» Hva betyr grundig? Hvilke ord hjalp deg?", "At hun gjør noe nøye og helt ferdig. Ledetrådene er «to ganger» og «holdt den opp mot lyset».", { linjer: 3 }),
           O(3, "Bruk småordet. Hva må det uthevede ordet bety?\n\na) Kista så **skrøpelig** ut, men den tålte at tre voksne satt på den.\n\nb) Vi måtte **rasjonere** sjokoladen, for det var bare én plate igjen til ni personer.", "a) svak, som om den kunne gå i stykker (men viser det motsatte av å tåle mye). b) dele ut litt om gangen (for gir grunnen: det var lite igjen).", { linjer: 4 }),
           O(4, "Ordet **løpe** har flere betydninger. Skriv tre setninger der det betyr tre ulike ting.", "For eksempel: Hunden løper i snøen. Tiden løper fra oss. Nesa løper. / Veien løper langs elva.", { linjer: 4 }),
-          O(5, "Finn på et ord som ikke finnes. Skriv en tekst på fem til sju setninger der ordet er med minst to ganger. La en annen prøve å finne ut hva det betyr, bare ved å lese.", "Du vurderer selv. Fikk den andre til å gjette riktig, hadde du nok ledetråder. Hvis ikke, legg til en setning med *fordi* eller *men*.", { linjer: 8 })
+          O(5, "Finn på et ord som ikke finnes. Skriv en tekst på fem til sju setninger der ordet er med minst to ganger. La en annen prøve å finne ut hva det betyr, bare ved å lese.", "Du vurderer selv. Gjettet den andre riktig, hadde du nok ledetråder. Hvis ikke, legger du til en setning med *fordi* eller *men*.", { linjer: 8 })
         ]
       },
       {
@@ -89,7 +89,7 @@ Språket har mange ord for det folk trenger å snakke om. Her er fire slags snø
           `Hva betyr **uframkommelig**? Du har kanskje aldri sett ordet før. Se inni det: *u* + *framkomme* + *lig*. Veien er slik at du ikke kan komme fram. Så enkelt var det.
 
 Mange lange ord er bygd av kortere biter. Kan du bitene, kan du tusenvis av ord du aldri har lært.`,
-          { f: felt5([["mis", "oransje", "forstavelse"], ["forstå", "bla", "rot"], ["else", "gronn", "endelse"]], "Ordet misforståelse delt i tre: forstavelse, rot og endelse"), t: "Roten er kjernen. Det foran og bak endrer den." },
+          { f: felt5([["mis", "oransje", "forstavelse"], ["forstå", "bla", "rot"], ["else", "gronn", "endelse"]], "Ordet misforståelse delt i tre: forstavelse, rot og endelse"), t: "Roten er kjernen. Det foran og bak endrer den. Her kan selv roten deles én gang til: for- + stå." },
           `### Forstavelser
 En **forstavelse** henger seg på foran. Den endrer *hva* ordet betyr.`,
           { tab: [["Foran", "Betyr", "Eksempler"], ["u-", "ikke, eller noe dårlig", "usikker, uklok, uvær"], ["mis-", "feil, dårlig", "misforstå, mislykkes, mislike"], ["gjen-", "på nytt, tilbake", "gjenbruk, gjenta, gjensyn"], ["sam-", "sammen", "samarbeid, samtale, samboer"], ["for-", "endrer verbet på mange måter", "forsvinne, forstå, forlate"]] },
@@ -111,7 +111,7 @@ Er ordet langt, begynner du likevel bakerst. En *fjellhyttevert* er en vert. For
         oppg: [
           O(1, "Sett sammen, og forklar hva ordet betyr:\n\na) u + modig b) hjelp + løs c) spis + elig", "a) umodig: ikke modig. b) hjelpeløs: uten hjelp, som ikke klarer seg selv (det kommer en e imellom). c) spiselig: som kan spises."),
           O(2, "Hva er forskjellen på en **steinmur** og en **murstein**?", "En steinmur er en mur bygd av stein. En murstein er en stein som brukes til å mure med."),
-          O(3, "Hvilke av ordene har forstavelsen *u-*? *uhell, ull, uro, ute, uenig, ulv, utrygg, uke*", "uhell, uro, uenig og utrygg. (Tar du bort u-en, står det igjen hell, ro, enig og trygg.)"),
+          O(3, "Hvilke av ordene har forstavelsen *u-*? *uhell, ull, uro, ute, uenig, ulv, utrygg, uke*", "uhell, uro, uenig og utrygg. (Tar du bort u-en, står det igjen hell, ro, enig og trygg. *Te* er også et ord, men *ute* har ikke noe med te å gjøre.)"),
           O(4, "Hvor mange nye ord kan du bygge av roten **venn**? Bruk både forstavelser, endelser og sammensetninger. Finn minst seks.", "For eksempel: uvenn, vennskap, vennlig, uvennlig, vennlighet, vennløs, venninne, barndomsvenn, vennebok.", { linjer: 4 }),
           O(4, "En på hytta er «målløs», og en annen har «prisløs» humor. Hvorfor betyr ikke det at den ene mangler et fotballmål, og at den andre er gratis?", "Mål betyr også språk eller stemme, så målløs er å være så overrasket at man ikke får sagt noe. Prisløs betyr så verdifull (eller så morsom) at det ikke går an å sette en pris på det.", { linjer: 4 }),
           O(5, "Lag tre ord som ikke finnes, men som alle likevel vil forstå, for eksempel *sokkeløs* eller *suppebar*. Skriv en setning med hvert av dem.", "For eksempel: Etter vasken var jeg helt sokkeløs. Tallerkenen var så flat at den ikke var suppebar. Muohta er en utrolig snorkerik hund.", { linjer: 5 })
@@ -157,7 +157,7 @@ På engelsk skrives mange slike ord hver for seg: {en:snow storm}, {en:chicken s
 Norsk har to lyder som ligger tett ved hverandre. **Skj-lyden** hører du i *sjø, ski, skjerm*. **Kj-lyden** hører du i *kjole, kino, tjue*. Si *skjære* og *kjære* etter hverandre. I skj-lyden trekker du leppene fram, som når du hysjer på noen. I kj-lyden ligger tunga lenger fram og høyere, og lufta freser som en sint katt.
 
 Mange sier bare skj-lyden i dag, også i ord som *kino* og *kjole*. Det er måten språket forandrer seg på. Men på papiret må forskjellen være med, for *kjære* og *skjære* er fortsatt to ord.`,
-          { tab: [["Kj-lyd", "Skj-lyd"], ["**kj**ære (glad i)", "**skj**ære (med kniv)"], ["**k**inn (på ansiktet)", "**sk**inn (på kroppen, eller på dyr)"], ["**k**ylle, **k**ylling", "**sk**ylle (koppene)"], ["**kj**enne (vite hvem)", "**skj**ønne (forstå)"], ["**ky**ss (på kinnet)", "**sky**ss (med bilen)"]], t: "Én lyd skiller ordene" },
+          { tab: [["Kj-lyd", "Skj-lyd"], ["**kj**ære (glad i)", "**skj**ære (med kniv)"], ["**k**inn (på ansiktet)", "**sk**inn (på kroppen, eller på dyr)"], ["**k**ylling (på gården)", "**sk**ylling (av kopper)"], ["**kj**enne (vite hvem)", "**skj**enne (kjefte)"], ["**ky**ss (på kinnet)", "**sky**ss (med bilen)"]], t: "Én lyd skiller ordene" },
           `### Når trenger du j?
 Lyden er bestemt. Så er spørsmålet hvordan den skrives, og da må du se på **vokalen som kommer etter**.`,
           { regel: "**Foran i og y trengs det ingen j.** Skriv *k* eller *sk*.\n\nkino, kirke, kyst, kyss · ski, skilt, sky, skygge\n\nDet samme gjelder *sk* foran **øy** (og *ei*): skøyte, skei, skeiv.\n\n**Foran de andre vokalene må j-en være med:** kjole, kjøre, kjære · skjorte, skjule, skjære", navn: "Se på vokalen" },
@@ -166,8 +166,8 @@ Lyden er bestemt. Så er spørsmålet hvordan den skrives, og da må du se på *
           `### Skj eller sj?
 Begge skrives foran de samme vokalene, og lyden er helt lik. Her finnes det ingen regel. Heldigvis er det ikke så mange ord, og du kan de fleste alt.`,
           { tab: [["sj", "skj"], ["sjø, sjøl, sjokolade, sjakk, sju, sjelden, sjef, sjal, sjanse, sjørøver", "skje, skjerf, skjerm, skjell, skjema, skjegg, skjorte, skjule, skjønne, skjelve"]], t: "Ord det lønner seg å kunne. Lær dem i små grupper, tre om dagen." },
-          `### Fem ord med tj, og noen gjester
-Bare noen få ord har **tj**: *tjue, tjern, tjukk, tjene, tjære*. Og i ord som er lånt fra andre språk, gjemmer skj-lyden seg i **-sjon** og **-sje**: *stasjon, invitasjon, garasje, bagasje*. I helt nye låneord kan den også skrives på engelsk: *shorts, show*.`,
+          `### Noen få ord med tj, og noen gjester
+Bare noen få ord har **tj**: *tjue, tjern, tjukk, tjene, tjære, tjor*. Og i ord som er lånt fra andre språk, gjemmer skj-lyden seg i **-sjon** og **-sje**: *stasjon, invitasjon, garasje, bagasje*. I helt nye låneord kan den også skrives på engelsk: *shorts, show*.`,
           { feil: "Mange skriver *skjøyter* og *skji*, fordi de hører skj-lyden og husker at den heter «skj».", rett: "Se på vokalen etter lyden: Foran *i*, *y* og *øy* er *sk* nok. Det heter *skøyter* og *ski*." }
         ],
         oppg: [
@@ -225,13 +225,13 @@ Men m har sin egen lov.`,
           `### Er vokalen lang, er det alltid én
 *Lim* har lang i. Derfor heter det *limet* og *limer*, med én m, selv om det er vokal på begge sider. Slik er det også med *krem – kremen* og *time – timer*. *Strøm* har derimot kort vokal, så det blir *strømmen*. Si ordet høyt, og hør etter hver gang.`,
           { eks: "Hvor mange m-er? *Vi svøm_te i det kalde vannet og glem_te håndklærne. Etterpå kom_ de andre og klem_te oss.*", los: ["**svømte**: *å svømme*, men her kommer det en t etter. Én m.", "**glemte**: *å glemme*, men en t etter. Én m.", "**kom**: ordet er slutt. Én m.", "**klemte**: t etter. Én m.", "Her var det én m overalt. Slik er det ofte i fortid."] },
-          { feil: "Mange skriver *hjemm*, *framm* og *komm*, fordi vokalen er kort og alle andre konsonanter da ville vært doble.", rett: "M-loven slår alltid den vanlige regelen. *Hjem, fram, kom, dum, rom*. Aldri to m-er til slutt. Men *hjemme* og *framme* har to, for der er vokalen tilbake." }
+          { feil: "Mange skriver *hjemm*, *framm* og *komm*, fordi vokalen er kort og de fleste andre konsonanter da ville vært doble.", rett: "M-loven slår alltid den vanlige regelen. *Hjem, fram, kom, dum, rom*. Aldri to m-er til slutt. Men *hjemme* og *framme* har to, for der er vokalen tilbake." }
         ],
         oppg: [
           O(1, "Skriv i bestemt form: *et lam, en klem, en stamme, et program*", "lammet, klemmen, stammen, programmet", { linjer: 2 }),
           O(2, "Skriv i fortid: *å glemme, å svømme, å drømme, å stemme*", "glemte, svømte, drømte, stemte", { linjer: 2 }),
           O(3, "Hvorfor heter det *timen* med én m, men *kammen* med to?", "Fordi i-en i *time* er lang, mens a-en i *kam* er kort. Etter lang vokal er det bare én konsonant.", { linjer: 2 }),
-          O(4, "Rett konvolutten på hylla, og skriv tre setninger til den som eier den. Bruk minst fire ord med *mm*.", "Det skal stå «Kommer tilbake etter den». Resten bestemmer du selv, for eksempel: Kjære du som glemte konvolutten! Vi er hjemme på Stormbu, og den ligger i lomma mi. Vi har ikke rom til å ta vare på den. Kommer du snart?", { linjer: 5 }),
+          O(4, "Rett konvolutten på hylla, og skriv tre setninger til den som eier den. Bruk minst fire ord med *mm*.", "Det skal stå «Kommer tilbake etter den». Resten bestemmer du selv, for eksempel: Konvolutten ligger ennå på hylla i det varme rommet. Kommer du snart? Vi drømmer om å få vite hva du har gjemt i den, og alle sammen hilser.", { linjer: 5 }),
           O(5, "Lag en huskeregel om m, som et lite dikt, en tegning eller en tegneseriestripe. Den skal forklare både *kam*, *kammen* og *glemte*.", "Du vurderer selv. Sjekk at regelen virker på alle de tre ordene.", { linjer: 5 })
         ]
       },
@@ -244,7 +244,7 @@ Men m har sin egen lov.`,
 > **Kjennskap** til fjellet er bra å ha.
 
 I begge ordene ligger *kjenne*. I det ene er det blitt én n, i det andre er det fortsatt to. Hvorfor?`,
-          { regel: "**Bøyd ord:** Kommer det en ny konsonant rett etter de to like, faller den ene bort.\n\nkje**nn**e – kje**n**te · try**gg** – try**g**t · vi**ll** – vi**l**t\n\n**Sammensatt ord:** Hver del beholder alt sitt.\n\nkje**nn**skap · tr**ygg**het · vi**ll**mark", navn: "Bøyd eller satt sammen?" },
+          { regel: "**Bøyd ord:** Kommer det en ny konsonant rett etter de to like, faller den ene bort.\n\nkje**nn**e – kje**n**te · try**gg** – try**g**t · vi**ll** – vi**l**t\n\n**Sammensatt ord:** Hver del beholder alt sitt. Det gjelder også foran endelser som *-het* og *-skap*, som lager et nytt ord.\n\nvi**ll**mark · tr**ygg**het · kje**nn**skap", navn: "Bøyd eller satt sammen?" },
           `Tenk på det slik: Når et ord *bøyes*, er det fortsatt ett ord som bare har skiftet klær. Da blir det trangt, og én må gå. Når to ord *settes sammen*, flytter to familier inn i samme hus, og begge tar med seg alt de eier.`,
           { tab: [["Grunnord", "Bøyd: én blir borte", "Satt sammen: begge blir"], ["spille", "spilte", "spillbrett"], ["grønn", "grønt", "grønnsak"], ["vill", "vilt", "villkatt"], ["trygg", "trygt", "trygghet"], ["snill", "snilt", "snillhet"], ["fjell", "", "fjelltur, fjellvett"], ["natt", "", "nattbord"]], t: "Spør: Er dette ett ord i nye klær, eller to som er slått sammen?" },
           { eks: "Én eller to? *fje__sko (l), he__te (l), kje__te (n), ful__t (l)*", los: ["**fjellsko**: fjell + sko. Satt sammen, altså to l-er.", "**helte**: å helle vann, i fortid. Bøyd, altså én l.", "**kjente**: å kjenne, i fortid. Bøyd, altså én n.", "**fullt**: Unntak! Se under."] },
@@ -265,7 +265,7 @@ Hører du etter, er i-en kort i *visste* og lang i *viste*.`,
           O(2, "Skriv i fortid: *å kjenne, å spille, å helle, å begynne*", "kjente, spilte, helte, begynte", { linjer: 2 }),
           O(3, "Visste eller viste?\n\na) Risten ___ dem et bilde av hjemstedet sitt.\n\nb) Ingen ___ hvem den femte var.\n\nc) Idris ___ at trykket ville stige.\n\nd) Kartet ___ en annen vei.", "a) viste b) visste c) visste d) viste"),
           O(4, "Forklar hvorfor det er to t-er i *nattog* og ikke tre, selv om det er *natt* + *tog*.", "Vi skriver aldri tre like konsonanter etter hverandre på norsk. *Natt + tog* skulle hatt tre t-er, men den ene faller bort. Det samme skjer i *busstopp* (buss + stopp).", { linjer: 3 }),
-          O(5, "Lag en diktat på fem setninger for en annen elev. Den skal ha minst tre bøyde ord der en konsonant faller bort, tre sammensatte der begge blir, og ett av unntakene. Skriv fasit også.", "Du vurderer selv. For eksempel: *Vi kjente lukta av grønnsakssuppe. Det var trygt i fjellhytta, og gryta var full. Ingen visste at spillkortene var borte.*", { linjer: 8 })
+          O(5, "Lag en diktat på fem setninger for en annen elev. Den skal ha minst tre bøyde ord der en konsonant faller bort, tre sammensatte der begge blir, og ett av unntakene. Skriv fasit også.", "Du vurderer selv. For eksempel: *Vi kjente lukta av grønnsaksuppe. Det var trygt i fjellhytta. Alle begynte å spise. Etterpå lette vi i skap og skuffer. Ingen visste at spillkortene var borte.* Bøyd: kjente, trygt, begynte. Satt sammen: grønnsaksuppe, fjellhytta, spillkortene. Unntak: visste.", { linjer: 8 })
         ]
       }
     ],
