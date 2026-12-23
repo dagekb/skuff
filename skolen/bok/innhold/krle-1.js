@@ -216,7 +216,9 @@ return [
     { rad: [{ f: TROB("dap", { utsnitt: [80, 90, 236, 180] }), t: "**Dåp.** Kristne familier kan døpe barnet. Presten heller vann på hodet." }, { f: hvisk(), t: "**Vakre ord.** I muslimske familier hvisker en voksen ofte en bønn i babyens øre." }, { f: TROB("navnefest", { utsnitt: [70, 60, 236, 180] }), t: "**Navnefest.** Humanister og andre kan feire navnet med sang og taler." }] },
     { f: TROB("sabbat"), side: true },
     "### Hver fredag\nNoen skikker kommer hver uke. Når sola går ned på fredag, begynner **sabbaten** for jøder. Mange tenner to lys, spiser godt sammen og hviler til lørdag kveld. Da får både folk og oppvaskkoster fri.",
-    { gjor: "Gå på **skikkejakt** hjemme. Hva gjør dere alltid når noen har bursdag? Når noen er syk? På fredag? Når dere sier god natt? Velg én skikk og vis den til en annen.", navn: "Prøv selv: skikkejakt" }
+    { gjor: "Gå på **skikkejakt** hjemme. Hva gjør dere alltid når noen har bursdag? Når noen er syk? På fredag? Når dere sier god natt? Velg én skikk og vis den til en annen.", navn: "Prøv selv: skikkejakt" },
+    { visste: "Mange muslimer samles i moskeen på fredag. Jøder har hviledag på lørdag. Mange kristne går i kirken på søndag. Har du en dag i uka som er annerledes enn de andre?" },
+    { snakk: "Mira sender lykta videre med dette: **Hva er det som gjør et hus til et hjem?** Er det veggene? Lukta? Noen som er der?", navn: "Spørsmålet i Lykteboka" }
   ], oppg: [
     O(1, "Tegn dem du er glad i. De trenger ikke å bo i samme hus, og dyr er også lov.", tegn(420, "Dem jeg er glad i"), "Tegningen din viser hvem som er viktige for deg."),
     O(2, "Hva skjer? Trekk strek fra bildet til riktig setning.", kobl([[[T3("dap"), "dåp"], "Barnet får vann\npå hodet."], [[T3("sabbat"), "sabbat"], "To lys blir tent\nfredag kveld."], [[T3("navn"), "navnefest"], "Alle feirer navnet\ntil barnet."]], [2, 0, 1], { vb: 330 }), "Dåp: Barnet får vann på hodet. Sabbat: To lys blir tent fredag kveld. Navnefest: Alle feirer navnet til barnet."),

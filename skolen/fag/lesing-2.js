@@ -469,7 +469,7 @@ ferdighet({
 });
 
 // gåte, svar, feil, feil, bilde, forklaring
-const GAATE2 = linjer(`Jeg er hvit og kald. Du kan lage en ball av meg, men ikke av gummi.|snø|melk|papir|❄️|Snø er kald, og av den kan vi lage snøballer.
+const GAATE2 = linjer(`Jeg er hvit og kald. Du kan lage en ball av meg og kaste den.|snø|melk|papir|❄️|Snø er kald, og av den kan vi lage snøballer.
 Jeg har mange tenner, men jeg biter aldri. Jeg blir med på badet hver morgen.|en kam|en hai|en vaskeklut|💇|En kam har tenner, men de er bare til å gre håret med.
 Jeg har en hals, men ikke noe hode. Du kan drikke av meg.|en flaske|en sjiraff|en skål|🍼|Den smale delen av en flaske heter flaskehals.
 Jeg går og går, men jeg kommer aldri til døra.|klokka|katten|en turgåer|🕰️|Vi sier at klokka går, men den henger jo bare der!

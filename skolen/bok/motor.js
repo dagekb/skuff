@@ -61,7 +61,7 @@ const BLOKKER = {
   visste: x => boksB("b-visste", x.navn || "Visste du?", bokSide(x, x.visste)),
   gjor: x => boksB("b-gjor", x.navn || "Prøv selv", bokSide(x, x.gjor)),
   snakk: x => boksB("b-gjor", x.navn || "Snakk sammen", bokSide(x, x.snakk)),
-  rad: x => `<figure class="b-rad" style="--n:${x.rad.length}"><div>${x.rad.map(y => `<div>${y.f || y}${y.t ? `<p>${T(y.t)}</p>` : ""}</div>`).join("")}</div>${x.t ? `<figcaption>${T(x.t)}</figcaption>` : ""}</figure>`,
+  rad: x => `<figure class="b-rad" style="--n:${x.rad.length}"><div>${x.rad.map(y => `<div>${y.f || (typeof y === "string" ? y : "")}${y.t ? `<p>${T(y.t)}</p>` : ""}</div>`).join("")}</div>${x.t ? `<figcaption>${T(x.t)}</figcaption>` : ""}</figure>`,
   sim: x => bokFigur(typeof document === "undefined" ? simTegn(x.sim, { ...SIM[x.sim].start, ...(x.o || {}) }, x.tid || 0) + (x.les === false ? "" : `<div class="b-simles">${simLes(x.sim, { ...SIM[x.sim].start, ...(x.o || {}) }, x.tid || 0)}</div>`) : F.sim(x.sim, x.o || {}, { stille: true, ...(x.valg || {}) }), x.t),
   tenk: (x, c) => { const n = c.nr(); c.svar(n, x.svar ? T(x.svar) : ""); return `<div class="b-tenk"><b class="b-nr">${n}</b><div>${bokTekst(x.tenk)}${bokFigur(x.f)}${x.linjer ? pLinjer(x.linjer) : ""}</div></div>`; },
   les: x => `<article class="b-les"><h4>${T(x.les)}</h4>${x.av ? `<p class="b-av">${T(x.av)}</p>` : ""}${bokFigur(x.f, x.t)}${x.dikt ? `<div class="b-dikt">${String(x.tekst).trim().split(/\n\s*\n/).map(v => `<p>${v.split("\n").map(l => T(l.trim())).join("<br>")}</p>`).join("")}</div>` : bokTekst(x.tekst)}</article>`,
@@ -104,7 +104,7 @@ function bokKapittel(b, i) {
       if (egne.length + auto.length) { alle.push([g, egne.concat(auto)]); if (lek) opg += `<div class="b-grad g${g}">${gradTittel(g, stil)}<ol class="b-opgl">${egne.concat(auto).map(o => bokOppgave(o, c)).join("")}</ol></div>`; }
     }
     svar.push({ navn: `${i + 1}${bok} ${d.navn}`, l: denne });
-    return `<section class="b-del" id="${id}"><h3><span>${i + 1}${bok}</span> ${T(d.navn)}</h3>${inn}${opg = lek ? opg : bokSpalter(alle, stil, c), opg ? `<div class="b-oppgaver"><h4 class="b-opgtittel"><span>Oppgaver til ${i + 1}${bok}</span></h4>${stil === "lek" ? `<p class="p-hint">Sett ring rundt svaret når det er flere å velge mellom.</p>` : ""}${opg}</div>` : ""}</section>`;
+    return `<section class="b-del" id="${id}"><h3><span>${i + 1}${bok}</span> ${T(d.navn)}</h3>${inn}${opg = lek ? opg : bokSpalter(alle, stil, c), opg ? `<div class="b-oppgaver"><h4 class="b-opgtittel"><span>Oppgaver til ${i + 1}${bok}</span></h4>${stil === "lek" && /class="p-(valg|biter|ring)\b/.test(opg) ? `<p class="p-hint">Sett ring rundt svaret når det er flere å velge mellom.</p>` : ""}${opg}</div>` : ""}</section>`;
   }).join("");
   denne = [];
   const h = `<section class="b-kap" id="${b.id}-${i + 1}" style="page:kap${i + 1}"><header class="b-kaph"><p class="b-kapnr">Kapittel ${i + 1}</p><h2>${T(K.navn)}</h2>${K.f ? `<div class="b-kapf">${K.f}</div>` : ""}${K.laer && K.laer.length ? `<div class="b-laer"><h5>Dette skal du lære</h5><ul>${K.laer.map(x => `<li>${T(x)}</li>`).join("")}</ul></div>` : ""}</header>${(K.inn || []).map(x => bokBlokk(x, c)).join("")}${deler}${K.sam && K.sam.length ? `<section class="b-sam"><h3>Sammendrag</h3><ul>${K.sam.map(x => `<li>${T(x)}</li>`).join("")}</ul></section>` : ""}</section>`;
@@ -145,7 +145,7 @@ function bokHele(b) {
 <section class="b-foran"><h2 class="b-h">Innhold</h2>${bokInnhold(b)}</section>
 <section class="b-foran b-bruk"><h2 class="b-h">Slik bruker du boka</h2>${bokTekst(b.bruk || BRUK[stil])}<div class="b-grader">${GRADNAVN[stil].map((n, i) => `<p class="g${i + 1}"><span class="b-prikker">${"<i></i>".repeat(i + 1)}</span><b>${n}</b> ${["Rett etter forklaringen", "Vanlige oppgaver", "Dette skal du kunne på trinnet", "Sammensatte oppgaver", "Tenk selv og finn veien"][i]}</p>`).join("")}</div></section>
 ${K.map((_, i) => bokKapittel(b, i).h).join("\n")}
-<section class="b-bak b-fasitd" id="${b.id}-fasit"><h2 class="b-h">Fasit</h2><p class="b-liten">I oppgaver der du skriver selv, står det et eksempel eller ingenting. Vis svaret til en voksen eller en medelev.</p><div class="b-fasitl">${bokFasit(b)}</div></section>
+<section class="b-bak b-fasitd" id="${b.id}-fasit"><h2 class="b-h">Fasit</h2><p class="b-liten">I oppgaver der du skriver selv, står det et eksempel eller ingenting. ${b.trinn < 5 ? "Vis fram svaret, og fortell om det." : "Vis svaret til en voksen eller en medelev."}</p><div class="b-fasitl">${bokFasit(b)}</div></section>
 ${Object.keys(b.ord).length ? `<section class="b-bak" id="${b.id}-ord"><h2 class="b-h">Ordliste</h2>${bokOrd(b)}</section>` : ""}
 ${b.sett.length ? `<section class="b-bak" id="${b.id}-maal"><h2 class="b-h">Kompetansemålene</h2><p class="b-liten">Læreplanen er laget av Utdanningsdirektoratet (LK20). Her ser du hvor i boka du øver på hvert mål.</p>${bokMaalH(b)}</section>` : ""}
 <section class="b-baksiden ${stil}"><div>${b.om ? bokTekst(b.om) : ""}<p class="b-merke">Les boka, øv mer og prøv modellene på skuff.no/skolen</p></div></section></main>`;

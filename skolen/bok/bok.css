@@ -86,7 +86,7 @@
 .b-grader p{display:flex;align-items:center;gap:.7em;margin:.35em 0!important}.b-grader .b-prikker{width:58px}.b-grader b{font-family:var(--bhode);min-width:4.5em}
 
 .p-ring{list-style:none;padding:0!important;margin:.3em 0!important}.p-ring.rad{display:flex;flex-wrap:wrap;gap:.35em .6em}.p-ring li{margin:0!important;padding:.1em .75em;border:1.3px solid var(--strek);border-radius:2em}.p-ring.liste li{width:max-content;max-width:100%;border-radius:1em;margin:.35em 0!important}
-.p-par.strek i{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--f);vertical-align:.12em}.p-par.strek td:last-child i{margin-right:.7em}.p-par.strek td{padding:.42em 0}.p-par.strek td:first-child{width:36%}.p-par.strek .p-mell{width:26%}
+.p-par.strek i{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--f);vertical-align:.12em}.p-par.strek td:last-child{position:relative;padding-left:1.2em}.p-par.strek td:last-child i{position:absolute;left:0;top:.95em}.p-par.strek td{padding:.42em 0}.p-par.strek td:first-child{width:36%}.p-par.strek .p-mell{width:26%}
 .lek .p-strek{height:1.75em;vertical-align:-.2em}.lek .p-linjer i{height:2.5em}.lek[data-trinn="0"] .p-linjer i,.lek[data-trinn="1"] .p-linjer i{height:3em}
 
 /* Forsiden: måles i sin egen bredde, så den er lik i bokhylla og på papir */
