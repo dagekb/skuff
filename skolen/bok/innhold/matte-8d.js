@@ -166,9 +166,9 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
         D`For $n=96$: $\frac{96\cdot 95}{2}=48\cdot 95=4560$ håndtrykk. Kontroll med $n=5$: $\frac{5\cdot 4}{2}=10$.`,
         D`Med to sekunder per håndtrykk, og 48 par som hilser samtidig, tar det likevel bare et par hundre sekunder. Men noen må holde orden på køen.`] },
       D`### Fem grep når du leter etter en regel
-      1. **Gjør det mindre.** 96 er uoversiktlig. 2, 3 og 4 er det ikke.
-      2. **Lag en tabell**, og se på hvor mye det øker.
-      3. **Tegn.** Hva kommer til fra den ene figuren til den neste?
+      1. **Gjør det mindre.** 96 er uoversiktlig. 2, 3 og 4 er det ikke, og du kan telle etter.
+      2. **Lag en tabell**, og se på hvor mye det øker fra ett ledd til det neste.
+      3. **Tegn.** Hva kommer til fra den ene figuren til den neste, og hva er likt i alle?
       4. **Tell på to måter.** Får du samme formel, er du antakelig på rett spor.
       5. **Prøv å velte regelen.** Test den på et tall du ikke brukte da du fant den.
 

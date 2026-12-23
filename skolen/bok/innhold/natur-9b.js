@@ -39,3 +39,123 @@ const taarn = () => { const l = [["gass", "1–4 C", "#dfeaf3"], ["bensin", "5�
 const pulkkarbon = () => fig(640, 262, strek("M10 226H630", "#7ea4b8", 2.4) + P("M150 220C132 200 136 182 152 178H470C492 180 510 198 520 214C508 222 496 224 470 224H170Z", "#d8472f", 3.4) + P("M156 178V104H466V178Z", "#e9b949", 3.4) + R(176, 122, 74, 48, "#fff", 4, 2) + TX(213, 152, "smør", { s: 17 }) + R(264, 122, 84, 48, "#fff", 4, 2) + TX(306, 152, "sukker", { s: 17 }) + R(364, 118, 34, 54, "#f1c0b5", 5, 2) + R(374, 108, 14, 10, S, 2, 0) + R(410, 118, 34, 54, "#f1c0b5", 5, 2) + R(420, 108, 14, 10, S, 2, 0) + strek("M213 120L172 62M306 120L306 62M404 104L446 62M486 206L560 170M160 110L96 128", S, 2) + TX(172, 50, "fett", { s: 18 }) + TX(306, 50, "karbohydrat", { s: 18 }) + TX(452, 50, "heptan", { s: 18 }) + TX(566, 160, "polyeten", { s: 18 }) + TX(62, 148, "nylon", { s: 18 }), "En pulk med smør, sukker og brenselsflasker. Pekere viser at smør er fett, sukker er karbohydrat, brenselet er heptan, pulken er av polyeten og trekket av nylon", 620);
 
 BOKER["natur-9"].mer = [...(BOKER["natur-9"].mer || []), () => [
+
+/* ==================== 2 BINDINGER, FLAMMER OG SYRER ==================== */
+{ navn: "Bindinger, flammer og syrer", f: uvaer(),
+  laer: ["forklare hvorfor atomer binder seg til hverandre, og hva bindingen gjør med stoffet", "skrive reaksjonslikninger for forbrenning og gjøre rede for hvor massen tar veien", "forklare hvorfor kullos er farlig, og hva du gjør hvis noen blir dårlig", "bruke pH-skalaen og forklare hva syrer og baser gjør med hverandre", "kjenne igjen alkaner, alkoholer og andre stoffer som er bygd av karbon"],
+  inn: [
+    `Kaffekoppen gikk til Amir. De var framme ved DYE-2 på dag 11, torsdag 7. mai klokka 14, og det var det han hadde sagt.
+
+DYE-2 er en radarstasjon fra den kalde krigen. Rundt 1960 bygde USA den midt ute på isen for å oppdage fly fra nord. Den står på søyler som kunne jekkes opp etter hvert som snøen la seg rundt dem. I 1988 ble den stengt og forlatt. Nå står den der med dører som slår i vinden, 182 kilometer fra kanten.
+
+De satte opp teltet på lesiden. Om kvelden falt lufttrykket.`,
+    { tab: [["Dag", "Gått (km)", "Til sammen (km)", "Kl. 6 (°C)"], ["9, tirsdag", "22", "145", "−19"], ["10, onsdag", "24", "169", "−23"], ["11, torsdag", "13", "182", "−18"], ["12, fredag", "0", "182", "−9"], ["13, lørdag", "0", "182", "−12"]], t: "Dag 9 til 13. De to siste dagene blåser det full storm." },
+    { les: "Basens bok", av: "Florø, onsdag 6. mai", tekst: "Dårlige nyheter fra kjøkkenavdelingen. Korken på en av brenselsflaskene har ikke vært skrudd til. 1,5 liter har rent ut i snøen bak pulken, og ingen merket det før det luktet bensin av soveposene.\n\nDe startet med 16 liter. Ti dager har kostet 5,5. Og så dette.\n\n16 − 5,5 − 1,5 = 9 liter. Jeg har skrevet tallet med rødt." },
+    `Brenselet er viktigere enn maten. Uten det blir snø aldri til vann, og uten vann går ingen langt. Tallet 9 skal følge oss gjennom hele kapitlet, for til slutt må Grete vite om det er nok.
+
+For å svare trenger hun kjemi. Hun må vite hva som egentlig skjer når noe brenner, hvor mye varme det gir, og hvor den blir av. Og alt begynner med noe enda mer grunnleggende: hvorfor atomer i det hele tatt holder sammen.`
+  ],
+  del: [
+  { navn: "Hvorfor atomer holder sammen", ferd: ["nf9-bindinger"], antall: [1, 1, 2, 1, 1], inn: [
+    `Fredag blåser det så hardt at de ikke kan stå oppreist. I teltet ligger det som trengs til middag: en pose salt, en pose sukker, en kasserolle av aluminium og en haug med snø.
+
+Salt og sukker ser nesten like ut. Begge er hvite korn. Begge løser seg i vann. Men saltvann leder strøm, og det gjør ikke sukkervann. Sukker smelter og blir brunt på bunnen av kasserollen, mens saltet ligger der uten å bry seg. Og kasserollen kan du bulke med knyttneven, men et saltkorn går i stykker.
+
+Hva er forskjellen? Alt er bygd av atomer. Det som skiller dem, er hvordan atomene **holder fast i hverandre**.
+
+### Det ytterste skallet bestemmer
+
+Elektronene i et atom ligger i skall utenfor kjernen, og bare det ytterste skallet møter andre atomer. Edelgassene har fullt ytterskall. De reagerer nesten aldri med noe. Alle andre atomer blir mer stabile hvis de også får åtte elektroner ytterst (de aller minste nøyer seg med to). Det kalles **åtteregelen**, og det finnes tre måter å oppnå det på: gi bort, dele eller slippe løs.
+
+### Ionebinding: elektroner flyttes
+
+Magnesium har skallene 2, 8, 2. De to ytterste elektronene er lette å gi fra seg. Oksygen har 2, 6 og mangler to. Møtes de, flytter elektronene over.`,
+    { f: alkoksid(), t: "Magnesium gir fra seg to elektroner, og oksygen tar imot dem. Begge får åtte ytterst." },
+    `Nå har begge fullt ytterskall. Men magnesium har mistet to minusladninger og er blitt et ion med ladningen 2+. Oksygen har fått to og er blitt 2−. Pluss og minus trekker på hverandre, og *det* er bindingen.
+
+Du trenger ikke tegne skallene hver gang. Gruppen i periodesystemet sier hvilken ladning ionet får.`,
+    { tab: [["Gruppe", "Ytterst", "Ionet", "Eksempel"], ["1", "1", "1+", "Na⁺"], ["2", "2", "2+", "Mg²⁺"], ["13", "3", "3+", "Al³⁺"], ["16", "6", "2−", "O²⁻"], ["17", "7", "1−", "Cl⁻"]], t: "Metallene gir bort. Ikke-metallene tar imot til de har åtte." },
+    { eks: "Kalsium står i gruppe 2 og klor i gruppe 17. Hva er formelen for saltet, og hva heter det?", los: ["Kalsium gir fra seg to elektroner og blir $\\text{Ca}^{2+}$.", "Klor tar imot ett elektron og blir $\\text{Cl}^-$.", "Et salt må til sammen ha ladningen null. Det trengs to kloridioner for hvert kalsiumion: $2-1-1=0$.", "Formelen er **CaCl₂**. Metallet nevnes først, og ikke-metallet får endelsen *-id*: **kalsiumklorid**."] },
+    `Et ion trekker ikke bare på ett annet ion. Det trekker på alle med motsatt ladning, i alle retninger. Derfor stabler de seg i et fast mønster, et **iongitter**. Å rive det fra hverandre krever mye energi. Vanlig salt smelter først ved 801 °C, og kasserollen kommer ikke i nærheten.
+
+Mønsteret forklarer også hvorfor salt er sprøtt. Se hva som skjer når laget øverst får et slag:`,
+    { f: gitterslag(), t: "Et slag flytter ett lag i saltet, og like ladninger havner overfor hverandre. I metallet holder de frie elektronene lagene sammen." },
+    { feil: "«Salt består av NaCl-molekyler.»", rett: "Det finnes ingen par i et saltkorn. Hvert natriumion har seks kloridioner rundt seg, og omvendt. Formelen NaCl sier bare at det er like mange av hvert slag." },
+    { visste: "I 1913 sendte Lawrence Bragg og faren William røntgenstråler gjennom et saltkorn. Strålene kom ut i et mønster av prikker, og fra det regnet de ut hvor ionene satt: som rutene på et sjakkbrett, uten et eneste molekyl. Ikke alle likte det. Så sent som i 1927 skrev kjemikeren Henry Armstrong et sint innlegg i tidsskriftet Nature med tittelen «Poor Common Salt!». Bragg hadde rett. Han fikk nobelprisen i 1915, 25 år gammel.", navn: "Hvordan vet vi det?" },
+    `### Kovalent binding: elektroner deles
+
+Når to ikke-metaller møtes, vil begge *ha* elektroner. Ingen vil gi bort. Løsningen er å eie et elektronpar **sammen**. Da teller paret med i begge skallene. Slik blir **molekyler** til.`,
+    { rad: [{ f: F.lewis("vann", { prikker: true }), t: "vann" }, { f: F.lewis("karbondioksid", { prikker: true }), t: "karbondioksid" }, { f: F.lewis("nitrogen", { prikker: true }), t: "nitrogen" }], t: "To prikker mellom atomene er ett felles elektronpar. Vann har enkeltbindinger, karbondioksid har dobbeltbindinger, og nitrogen har en trippelbinding." },
+    `Bindingene *inne* i molekylet er sterke. Men *mellom* molekylene er det bare svake krefter, og det er dem du må overvinne for å smelte stoffet. Når is smelter, holder vannmolekylene seg hele. De slipper bare taket i naboene. Derfor har stoffer av små molekyler lave smelte- og kokepunkter, og mange av dem er gasser.
+
+Molekyler har heller ingen ladning. Løser du sukker i vann, svømmer det rundt hele, nøytrale molekyler. Da er det ingenting som kan frakte strøm.
+
+### Metallbinding: elektronene slipper løs
+
+I et metall gir alle atomene fra seg de ytterste elektronene, men det er ingen som tar imot. Elektronene driver fritt mellom metallionene, som en sjø. Alle ionene holdes fast av den samme sjøen.
+
+Frie elektroner kan flytte seg, og derfor leder metaller **strøm**. De frakter også energi raskt videre, og derfor leder de **varme**. Får du bar hud mot aluminium i 25 minusgrader, fryser fuktigheten på huden fast på et øyeblikk. Metallet er ikke kaldere enn snøen ved siden av. Det trekker bare varmen ut av fingeren mye raskere.`,
+    { tab: [["Binding", "Elektronene", "Leder strøm", "Slag"], ["Ione (NaCl)", "flyttes", "smeltet eller løst", "sprekker"], ["Kovalent (sukker)", "deles i par", "nei", "smuldrer"], ["Metall (Al)", "er frie", "ja", "bøyes"]], t: "Tre måter å binde på, og hva de fører til. Grafitt er et unntak: kovalent binding, men leder strøm." },
+    { tenk: "Fast salt leder ikke strøm, men saltvann gjør det. Hva har forandret seg? Ionene er jo de samme.", svar: "I fast salt sitter ionene fast i gitteret. I vann er de skilt fra hverandre og kan bevege seg. Strøm er ladninger som flytter seg." },
+    { gjor: "**Du trenger:** salt, sukker, natron og potetmel, åtte små glass, vann, eddik, teskje, lupe og et multimeter med motstandsmåling. Få noen til å blande opp rekkefølgen, så du ikke vet hva som er hva.\n\n1. Se på kornene i lupe. Hvilke har rette kanter?\n2. Rør en halv teskje av hvert stoff i et halvt glass vann. Hva løser seg?\n3. Hold målepinnene like langt fra hverandre i hvert glass. Hvor er motstanden lavest?\n4. Ha en halv teskje av hvert tørt stoff i et nytt glass, og drypp på litt eddik. Hva bruser?\n5. Bestem hva som er hva. Begrunn med minst to observasjoner for hvert stoff.\n\n**Sikkerhet:** Smak aldri på stoffer i et forsøk, heller ikke når du tror du vet hva det er. Bruk bare multimeteret, ikke noe annet strømuttak.", navn: "Forsøk: Fire hvite stoffer" }
+  ], oppg: [
+    { grad: 1, sp: "Hvilken slags binding er det i\n\na) kobber\n\nb) karbondioksid\n\nc) kaliumklorid", svar: "a) metallbinding, b) kovalent binding, c) ionebinding" },
+    { grad: 2, sp: "Finn formelen og navnet på saltet som dannes av\n\na) litium og fluor\n\nb) magnesium og klor\n\nc) natrium og oksygen", svar: "a) LiF, litiumfluorid. b) MgCl₂, magnesiumklorid. c) Na₂O, natriumoksid." },
+    { grad: 3, sp: "Aluminium og oksygen danner et salt. Finn formelen, og vis at ladningen blir null.", svar: "Al₂O₃, aluminiumoksid. To aluminiumioner gir $2\\cdot 3=6$ pluss, og tre oksidioner gir $3\\cdot 2=6$ minus. Til sammen blir det null." },
+    { grad: 3, sp: "Et ukjent stoff smelter ved 146 °C, leder ikke strøm når det er løst i vann, og smuldrer når du slår på det. Hvilken binding har det trolig? Bruk alle tre opplysningene.", svar: "Kovalent binding. Lavt smeltepunkt tyder på svake krefter mellom molekyler. At løsningen ikke leder, betyr at det ikke er ioner i den. Metaller ville blitt bøyd og ledet strøm." },
+    { grad: 4, sp: "En kniv av keramikk kan være skarpere enn en stålkniv, men den går i stykker hvis du mister den i gulvet. Mange keramiske stoffer er bygd av ioner. Forklar forskjellen på de to knivene med det du vet om gitteret og elektronene.", svar: "I stålet kan lagene med metallioner gli litt fordi de frie elektronene holder dem sammen hele tiden. Stålet får en bulk. I keramikken er det ingen frie elektroner. Når et lag forskyves, kommer like ladninger overfor hverandre og støter fra, og stoffet sprekker." },
+    { grad: 5, sp: "Kalium og klor danner et salt med smeltepunkt 770 °C. Kalsium og oksygen danner et med smeltepunkt over 2500 °C. Begge har iongitter. Foreslå en forklaring på den store forskjellen, og si hvordan du kunne testet den.", svar: "Kalium og klorid har ladningene 1+ og 1−, mens kalsium og oksid har 2+ og 2−. Større ladninger trekker sterkere på hverandre, så det trengs mer energi for å rive gitteret fra hverandre. Du kan teste det ved å se i en tabell om andre salter med doble ladninger, som MgO, også smelter ved mye høyere temperatur enn salter med enkle, som NaCl og LiF." }
+  ] },
+
+  { navn: "Flammen og det den etterlater", ferd: ["nf9-forbrenning"], antall: [1, 1, 2, 1, 1], inn: [
+    `Lørdag morgen er teltet snødd ned til mønet. Hedda har fyrt opp brenneren for å smelte snø. Etter en time har Amir vondt i hodet. Så sier Ragnhild at hun også har det. Så kjenner Hedda det selv.
+
+«Alle ut», sier hun. «Nå.»
+
+Hun hadde forstått hva flammen holdt på med. For å se det hun så, må vi følge atomene.
+
+### Det er dampen som brenner
+
+**Forbrenning** er en kjemisk reaksjon der et stoff reagerer raskt med oksygen og avgir varme og lys. Brenselet på turen er nesten rent **heptan**, en væske som ligner bensin. Men det er ikke væsken som brenner. Det er dampen over den.
+
+Det merker de hver morgen. Under omtrent −4 °C gir heptan så lite damp at den ikke lar seg tenne. Derfor må brenneren varmes opp først. De tenner litt tennpasta under den, røret blir varmt, og heptanet som renner gjennom, blir til gass. Etter det holder flammen seg i gang med sin egen varme.
+
+### Hvor blir massen av?
+
+Heptan er bygd av karbon og hydrogen. Når det er nok oksygen, blir alt karbonet til karbondioksid og alt hydrogenet til vann. Det heter **fullstendig forbrenning**.`,
+    { eks: "Lag en balansert reaksjonslikning for fullstendig forbrenning av heptan, C₇H₁₆.", los: ["Skriv stoffene: C₇H₁₆ + O₂ → CO₂ + H₂O.", "Karbon først: 7 til venstre, så det må bli **7 CO₂**.", "Så hydrogen: 16 til venstre, og hvert vannmolekyl har 2. Det blir **8 H₂O**.", "Oksygen til slutt: Høyre side har $7\\cdot 2+8\\cdot 1=22$ atomer. Det er **11 O₂**.", "C₇H₁₆ + 11 O₂ → 7 CO₂ + 8 H₂O. Tell over en gang til: 7 C, 16 H og 22 O på begge sider."] },
+    `Grete lurte på hvor de fem og en halv literne var blitt av. De er ikke borte. Atomene er like mange som før, men de henger sammen på en ny måte, og nesten alle svever nå rundt i lufta over Grønland.`,
+    { f: masse(), t: "100 gram heptan trenger 352 gram oksygen. Produktene veier mer enn brenselet, fordi oksygenet er med." },
+    { regel: "**Massen er bevart:** Reaktantene veier alltid like mye som produktene. Atomene blir verken borte eller til, de bytter bare partnere.", navn: "Massebevaring" },
+    `### Hvorfor det blir varmt
+
+Å rive molekyler fra hverandre *koster* energi. Når atomene binder seg på nytt, blir det *frigitt* energi. I karbondioksid og vann sitter atomene fastere sammen enn i heptan og oksygen. Derfor får vi mer tilbake enn vi betalte, og resten merker vi som varme. Gnisten i starten er bare betalingen for de første molekylene.
+
+Én liter heptan veier 0,68 kilo og gir omtrent 30 MJ (megajoule). Er det mye? Se hva snøen krever.`,
+    { eks: "Hvor mye energi går med for å gjøre 1 kg snø på −20 °C til kokende vann?", los: ["Varme snøen til 0 °C: 2,1 kJ per grad gir $2,1\\cdot 20=42$ kJ.", "Smelte den: 334 kJ. Temperaturen står på 0 °C hele tiden mens det skjer.", "Varme vannet fra 0 til 100 °C: 4,18 kJ per grad gir $4,18\\cdot 100=418$ kJ.", "Til sammen: $42+334+418=794$ kJ. Mer enn halvparten går til det siste leddet. Skal du bare drikke vannet, holder det med $42+334=376$ kJ."] },
+    `Legg merke til tallet i midten. Å *smelte* snøen koster nesten like mye som å koke opp vannet etterpå. Det er grunnen til at brenselet er så dyrebart: Hver slurk vann må først rives løs fra et gitter av is.`,
+    { feil: "«Sprit gir mer varme enn noe annet i forhold til vekten.» Det skrev Fridtjof Nansen etter Grønlandsferden i 1888.", rett: "Etanol, som er det kjemiske navnet på sprit, gir omtrent 27 MJ per kilo. Parafin gir omtrent 43 og heptan 45. Etanolmolekylet inneholder alt et oksygenatom, så det er på en måte litt brent fra før. Nansen brukte parafin på den neste store ferden." },
+    `### For lite oksygen
+
+I teltet hadde snøen tettet luftingen. Flammen brukte opp oksygenet raskere enn det kom nytt inn. Da får ikke alt karbonet to oksygenatomer hver. Noe får bare ett og blir **karbonmonoksid**, CO, også kalt kullos. Noe får ingen og blir **sot**. Dette er **ufullstendig forbrenning**.`,
+    { f: flammer(), t: "Gul flamme og sot er et varsel. Men CO kan også dannes uten at flammen blir gul." },
+    `Karbonmonoksid har ingen farge og ingen lukt. Det farlige er at gassen ligner på oksygen for de røde blodcellene. Den setter seg på de samme plassene i **hemoglobinet**, og den sitter omtrent 200 ganger sterkere. Blodet strømmer som før, men det frakter ikke oksygen. Hjernen merker det først.`,
+    { f: blodceller(), t: "Forenklet: Plassene er opptatt, og oksygenet slipper ikke til." },
+    { regel: "**Tegn:** hodepine, svimmelhet, kvalme, tretthet. Ekstra mistenkelig når *flere* i samme rom får det samtidig, og når det går over i frisk luft.\n\n**Gjør dette:** Få alle ut i frisk luft uten å bli lenge inne selv. Er noen sløve, forvirrede eller bevisstløse, ring **113**. Er plagene milde, ring Giftinformasjonen, **22 59 13 00**.\n\n**Unngå det:** Bruk aldri grill, primus eller aggregat i telt, bobil, båt eller hus uten lufting. En CO-varsler koster lite.", navn: "Kullos" },
+    { les: "Basens bok", av: "Florø, lørdag 9. mai", tekst: "Hodepine hos alle tre i dag tidlig. Hedda fikk dem ut i stormen med en gang. Etter en halvtime var de bedre, etter tre timer bra. De har gravd ut luftingen og laget en regel: Den som fyrer, sitter ved åpningen.\n\nJeg spurte hvordan hun kunne vite det så fort. «Tre ulike kropper får ikke hodepine på samme klokkeslett av tilfeldigheter», skrev hun.\n\nDet er visst det de kaller en felles årsak." },
+    `Hvorfor går det så langsomt over? CO slipper taket bare litt etter litt mens du puster frisk luft. Derfor får de som er hardt rammet, rent oksygen på sykehus. Da går det flere ganger raskere.
+
+### Betydningen av en flamme
+
+Mennesker har brukt ild i flere hundre tusen år, til varme, lys og mat som er lettere å fordøye. I dag kommer rundt 80 prosent av energien verden bruker, fra å brenne kull, olje og gass. Det driver biler, skip og kraftverk. Det slipper også ut karbondioksid, og mengden i lufta er mer enn 50 prosent høyere enn før industrien begynte. Hva det gjør med klimaet, kommer i Naturfag 10.
+
+Kroppen din gjør det samme uten flamme. I **celleåndingen** reagerer glukose med oksygen og blir til karbondioksid og vann, i mange små steg som gir fra seg litt energi om gangen. Tre kropper i et telt er tre langsomme bål.`,
+    { gjor: "**Du trenger:** fire telys, tre glass i ulik størrelse, en kald metallskje, stoppeklokke, desilitermål og et underlag som tåler varme. **Gjør det sammen med en voksen.**\n\n1. Mål hvor mye vann hvert glass rommer. Tørk dem godt.\n2. Tenn tre lys. Sett glassene over samtidig, og ta tiden til hvert lys slukker. Gjør det tre ganger.\n3. Tegn en graf: volum på den ene aksen, tid på den andre.\n4. Hold skjeen noen centimeter over det fjerde lyset i to sekunder. Hva ser du på metallet?\n\n**Forklar:** Hvorfor er det duggen som viser at det dannes vann? Slukker lyset når *alt* oksygenet er brukt opp? (Nei. En stearinflamme gir seg når det er rundt 15 prosent igjen.)\n\n**Sikkerhet:** Samle langt hår, og hold papir og klær unna. Glassene blir varme. Brannskader kjøles i 20 minutter med lunkent, rennende vann.", navn: "Forsøk: Lys under glass" }
+  ], oppg: [
+    { grad: 1, sp: "Hvilke stoffer dannes ved\n\na) fullstendig forbrenning av bensin\n\nb) ufullstendig forbrenning av bensin", svar: "a) Karbondioksid og vann. b) Karbonmonoksid, sot (karbon) og vann, i tillegg til litt karbondioksid." },
+    { grad: 2, sp: "Balanser likningene:\n\na) CH₄ + O₂ → CO₂ + H₂O\n\nb) C₂H₄ + O₂ → CO₂ + H₂O\n\nc) C₄H₁₀ + O₂ → CO₂ + H₂O", svar: "a) CH₄ + 2 O₂ → CO₂ + 2 H₂O\n\nb) C₂H₄ + 3 O₂ → 2 CO₂ + 2 H₂O\n\nc) 2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O" },
+    { grad: 3, sp: "I figuren gir 100 g heptan 308 g karbondioksid. Hvor mye karbondioksid slipper ekspedisjonen ut når de brenner 0,55 liter på en dag? Én liter veier 0,68 kg.", svar: "0,55 · 0,68 = 0,374 kg heptan, altså 374 g. 3,74 · 308 g ≈ 1150 g. Det blir omtrent 1,15 kg karbondioksid om dagen." },
+    { grad: 4, sp: "Fire venner sover i en hytte med vedovn. Om natta våkner den ene med hodepine og kvalme. En annen er vanskelig å vekke. Skriv hva de bør gjøre, i riktig rekkefølge, og begrunn hvert steg.", svar: "1. Få alle ut, eller i det minste åpne dører og vinduer på veien ut. Luften inne kan være farlig, og den som hjelper, puster også. 2. Ring 113 med en gang, for den som er vanskelig å vekke, kan ha alvorlig forgiftning. Si at dere mistenker kullos. 3. Hold dem våkne og varme ute, og følg med på pusten. 4. Ikke gå inn igjen før noen har sjekket ovnen og luftet. Grunnen til mistanken er at flere er dårlige samtidig i et rom med ild." },
+    { grad: 5, sp: "Grete leser et råd på nettet: «Bruk mindre vann i kasserollen, så går det mindre energi til spille.» Et annet sier: «Fyll kasserollen helt opp.» Hvem har rett? Drøft med det du vet om energi, varmetap og hvor lenge brenneren står på.", svar: "Snøen trenger like mye energi per kilo uansett. Men hver gang brenneren startes, går det med energi til å varme brenneren og kasserollen, og varme forsvinner ut i lufta. En full kasserolle fordeler dette tapet på mer vann, så brenselet per liter blir mindre. Samtidig tar en full kasserolle lengre tid, og noe varme tapes så lenge den står der. Rådet om å fylle opp er best når de uansett trenger vannet. Å varme mer enn de trenger, er sløsing." },
+    { grad: 5, sp: "En klasse setter et telys i et fat med vann og setter et glass over. Lyset slukker, og vannet stiger inn i glasset. En gruppe skriver: «Vannet stiger fordi oksygenet blir borte.» Finn det som er galt med forklaringen, og foreslå en bedre. Hvordan kunne de testet hvem som har rett?", svar: "Oksygenet blir ikke bare borte. For det meste blir det til karbondioksid og vanndamp, som også er gasser. Vannet stiger mest *etter* at lyset er slukket. Da kjøles den varme lufta i glasset, trekker seg sammen, og vanndampen blir til vann. Lufttrykket utenfor presser vannet inn. De kan teste det ved å bruke flere lys: Oksygenmengden i glasset er den samme, men lufta blir varmere. Stiger vannet mer med flere lys, er det temperaturen som betyr mest." }
+  ] },

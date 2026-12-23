@@ -244,7 +244,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
   ] }
   ],
   sam: ["Identitet er både hvordan du ser deg selv, og hvordan andre ser deg. Den har mange deler og endrer seg.", "Stereotypi, fordom og diskriminering henger sammen. Mangfold gir både muligheter og uenighet.", "Samtykke er et frivillig ja. Blir du utsatt for noe, er det ikke din feil, og det finnes hjelp på 116 111.", "Et budsjett er en plan, et regnskap er det som skjedde. Inflasjon gjør penger mindre verdt over tid.", "Levestandard er hva du har råd til, livskvalitet hvordan du har det.", "Digitale spor kan settes sammen til et bilde av deg. Du har rett til innsyn, retting og sletting.", "Personvern gjelder opplysninger om deg. Opphavsrett gjelder det du har laget, og varer i 70 år etter dødsåret.", "En god mening bygger på kilder, veier motargumentene og sier hva den ikke vet."],
-  samf: `<div style="width:100%">${vegg()}${aarene()}</div>`
+  samf: `<div style="display:grid;gap:.6em;width:100%;max-height:none">${vegg()}${aarene()}</div>`
 }
 ]];
 }

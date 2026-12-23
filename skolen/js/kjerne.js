@@ -291,7 +291,9 @@ function MT(s, blokk) {
     }
     return "";
   };
-  return `<math${blokk ? ` display="block" class="stor"` : ""}>${m(texTre(s))}</math>`;
+  // Står det bare ord på linja («karbondioksid + vann»), gir ikke nettleseren luft rundt regnetegnene av seg selv
+  let h = m(texTre(s)); if (!/<m[in]>/.test(h)) h = h.replace(/<\/mtext>(<mo>[+−=→⇌<>·:][^<]*<\/mo>)(?=<mtext>)/g, '</mtext><mspace width=".26em"/>$1<mspace width=".26em"/>');
+  return `<math${blokk ? ` display="block" class="stor"` : ""}>${h}</math>`;
 }
 function taleFormel(s) {
   const o = { "+": " pluss ", "-": " minus ", "−": " minus ", "·": " ganger ", "×": " ganger ", ":": " delt på ", "=": " er lik ", "<": " er mindre enn ", ">": " er større enn ", "≤": " er mindre enn eller lik ", "≥": " er større enn eller lik ",

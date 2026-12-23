@@ -206,6 +206,7 @@ comfortable = behagelig /KAMF-tøbøl/
 company = selskap
 complain = klage
 complete = fullstendig
+compulsory = obligatorisk /køm-PALL-sø-ri/
 conclusion = konklusjon
 cool = kjølig, kul
 copy = kopiere, skrive av
