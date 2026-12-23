@@ -1,7 +1,7 @@
 /* KRLE 7, kapittel 6: barndom og samliv, i et bryllup på Hellberg. Eieren sov her fredag 4. juni, men vertskapet er uenige om dagen. */
 {
 BOKER["krle-7"].mer = [...(BOKER["krle-7"].mer || []), () => {
-const { S, FA, G, P, L, C, El, R, TX, TL, HAND, INK, fig, slump, mork, byste, portrett, dagskort, aas, snitt, skog, hus, laave, bjork, aapning, himmel, strek, kortrad, logg } = BOKER["krle-7"].v();
+const { skisse, dagslutt, S, FA, G, P, L, C, El, R, TX, TL, HAND, INK, fig, slump, mork, byste, portrett, dagskort, aas, snitt, skog, hus, laave, bjork, aapning, himmel, strek, kortrad, logg } = BOKER["krle-7"].v();
 const brud = { hud: "#f4d6bd", haar: "#b9793c", fris: "bolle", klaer: "#fffdf6", munn: "ler" }, gom = { hud: "#c99468", haar: "#1f1a18", fris: "kort", klaer: "#22303c", munn: "ler", skjegg: "#1f1a18" };
 const vimpler = () => L("M0 40Q250 110 500 46Q750 110 1000 40", S, 3) + [...Array(19)].map((_, i) => { const x = 40 + i * 51, u = x < 500 ? x / 500 : (x - 500) / 500, y = 42 + 64 * 4 * u * (1 - u) * .92; return P(`M${x - 12} ${y}H${x + 12}L${x} ${y + 26}Z`, [FA.rust, FA.oker, FA.fjord, FA.mose, FA.plomme][i % 5], 1.6); }).join("");
 const bordet = () => himmel("#b9d6d8", "#f6e7c4") + aas(176, 50, "#8fae8d", 8) + skog(178, 20, 260, 9, .55, 4) + G(120, 232, .92, laave(0, 0, 1)) + G(880, 232, 1, hus(0, 0, 1)) + aas(236, 20, "#8aa65c", 5) + vimpler() + [["ellen", 96], ["hubert", 186], ["hawra", 276], ["brage", 366], [brud, 466], [gom, 556], ["vy", 650], ["wiktor", 740], ["turid", 830], ["hallvard", 916]].map(([n, x]) => G(x, 262, .52, byste(n))).join("") + P("M30 258H970L990 326H10Z", "#fffdf6") + snitt(40, 266, 920, 50, 30, 6, "#d9d3c2", 2.4) + [90, 180, 270, 360, 460, 560, 660, 750, 840, 920].map((x, i) => El(x, 276, 24, 6, ["#c9d9dc", "#ecd9b0"][i % 2], 1.6)).join("") + G(510, 268, 1, P("M-26 0H26V-18H-26ZM-18 -18H18V-34H-18ZM-10 -34H10V-48H-10Z", "#f7e3e0") + C(0, -52, 4, FA.rust)) + [220, 410, 610, 800].map(x => G(x, 270, .8, P("M-7 0L-9 -26H9L7 0Z", FA.fjord) + L("M-4 -26L-10 -44M0 -26V-50M5 -26L12 -42", "#4c7040", 3) + C(-10, -46, 5, FA.oker) + C(0, -52, 5, FA.rust) + C(12, -44, 5, FA.plomme))).join("");
@@ -83,7 +83,7 @@ En **vigsel** er seremonien der to blir gift. I nikah inngår de to en avtale, o
     { f: bryllup(), t: "Seks måter å gifte seg på. Alle har løfter, og alle har noen som ser på. Hver av dem finnes i mange utgaver." },
     `### Hva er et ekteskap?
 Her er de som tror på det samme, ofte uenige.`,
-    { tab: [["Tradisjon", "Et vanlig syn", "Skilsmisse"], ["Den katolske kirken", "Et **sakrament**, en hellig handling. Det varer livet ut.", "Kirken oppløser ikke et gyldig ekteskap."], ["Den norske kirke", "En god ordning Gud har gitt menneskene.", "Tillatt. Man kan gifte seg igjen."], ["Islam", "En avtale med hellig verdi. Mange kaller det halve religionen.", "Tillatt, men noe man bør prøve å unngå."], ["Jødedom", "En avtale, skrevet i en egen kontrakt.", "Tillatt, med et eget skilsmissebrev."], ["Buddhisme", "Mest en sak mellom de to og samfunnet.", "Få religiøse regler."], ["Humanisme", "Et løfte mellom to frie mennesker.", "Tillatt."]] },
+    { tab: [["Tradi\u00adsjon", "Et vanlig syn", "Skilsmisse"], ["Den katolske kirken", "Et **sakrament**, en hellig handling. Det varer livet ut.", "Kirken oppløser ikke et gyldig ekteskap."], ["Den norske kirke", "En god ordning Gud har gitt men\u00adneskene.", "Tillatt. Man kan gifte seg igjen."], ["Islam", "En avtale med hellig verdi. Mange kaller det halve religionen.", "Tillatt, men noe man bør prøve å unngå."], ["Jødedom", "En avtale, skrevet i en egen kontrakt.", "Tillatt, med et eget skilsmisse\u00adbrev."], ["Budd\u00adhisme", "Mest en sak mellom de to og sam\u00adfunnet.", "Få religiøse regler."], ["Human\u00adisme", "Et løfte mellom to frie men\u00adnesker.", "Tillatt."]] },
     `### To av samme kjønn
 «Vi giftet oss i januar 2009», sa Turid. «Det var den første måneden det var lov.»
 
@@ -112,9 +112,9 @@ Rundt bordet på Hellberg satt det til slutt femten familier. Ingen av dem var h
 ], sam: [
   "Synet på barndom har endret seg. I dag har barn rett til å bli hørt, og ingen har lov til å slå dem.",
   "Barn har ulike oppgaver i ulike tradisjoner. Ved det jødiske påskemåltidet begynner fortellingen med et spørsmål fra det yngste barnet.",
-  "Katolikker regner ekteskapet som et sakrament. I islam og jødedommen er det en avtale. I et humanistisk bryllup lover paret noe til hverandre foran dem de er glad i.",
+  "Katolikker regner ekteskapet som et sakrament. I islam og jødedommen er det en avtale. I et humanistisk bryllup gir paret hverandre løfter.",
   "Folk er uenige om vigsel av to av samme kjønn, også innenfor samme religion. Loven i Norge er lik for alle voksne par.",
   "Et arrangert ekteskap er lov når begge kan si nei. Et tvangsekteskap er forbudt."
-], samf: logg(6, "44 → 33 km", ["Hun sov på Hellberg. 33 er også et av tallene.", "Turid: fredag. Ellen: mandag. (Begge dager fisk.)", "Jorid: mandag! Hawra: Hvordan vet du det?", "Bare 10 mangler. Det er Tautra.", "Støvel i døra. Fire etasjer kake."]) };
+], samf: dagslutt(6, "44 → 33 km", ["Hun sov på Hellberg. 33 er også et av tallene.", "Turid: fredag. Ellen: mandag. (Begge dager fisk.)", "Jorid: mandag! Hawra: Hvordan vet du det?", "Bare 10 mangler. Det er Tautra.", "Støvel i døra. Fire etasjer kake."]) };
 return [kap6]; }];
 }

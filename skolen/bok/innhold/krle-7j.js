@@ -1,7 +1,7 @@
 /* KRLE 7, kapittel 10: hjemme hos Torbjørg. Livet, døden og håpet, å si hva du tenker, og repetisjon med brevet. */
 {
 BOKER["krle-7"].mer = [...(BOKER["krle-7"].mer || []), () => {
-const { S, FA, G, P, L, C, El, R, TX, TL, HAND, INK, fig, slump, mork, byste, dagskort, gaar, flokk, aas, snitt, skog, bjork, stein, scene, aapning, himmel, strek, soyler, milstein, logg } = BOKER["krle-7"].v();
+const { skisse, dagslutt, S, FA, G, P, L, C, El, R, TX, TL, HAND, INK, fig, slump, mork, byste, dagskort, gaar, flokk, aas, snitt, skog, bjork, stein, scene, aapning, himmel, strek, soyler, milstein, logg } = BOKER["krle-7"].v();
 const vindu = (x, y, b, h) => R(x, y, b, h, "#fffdf6", 2, 2.2) + R(x + 5, y + 5, b - 10, h - 10, "#8fb6bf") + P(`M${x + 5} ${y + h - 5}L${x + b * .55} ${y + 5}H${x + b * .8}L${x + b * .3} ${y + h - 5}Z`, "#ffffff55") + L(`M${x + b / 2} ${y + 4}V${y + h - 4}M${x + 4} ${y + h * .45}H${x + b - 4}`, "#fffdf6", 4);
 const tunet = () => himmel("#bcd6dd", "#f8e8c6") + C(150, 66, 26, "#fff2c0") + strek(300, 60, 1.2) + strek(430, 34, .8) + aas(176, 44, "#93aaa4", 31) + R(0, 172, 1000, 90, FA.fjord) + snitt(0, 178, 1000, 70, 60, 8, "#ffffff66") + P("M-10 236Q240 214 470 226T1010 218V344H-10Z", "#a3bb74") + P("M-10 340Q200 286 420 282Q560 282 640 296L650 318Q540 306 430 310Q250 316 130 344Z", "#d8c8a0")
   + R(610, 118, 300, 176, "#e7c25a", 0, 2.4) + [136, 154, 172, 190, 208, 226, 244, 262, 280].map(y => L(`M611 ${y}H909`, "#c9a23f", 1.8)).join("") + P("M588 124L640 38H880L932 124Z", "#8d4a38", 2.4) + [58, 78, 98].map(y => L(`M${628 - (y - 58) * .6} ${y}H${892 + (y - 58) * .6}`, "#73392b", 2)).join("") + R(812, 10, 30, 42, "#b9694c", 0, 2.2) + vindu(630, 156, 62, 58) + vindu(822, 156, 62, 58) + L("M626 218H696M818 218H888", "#fffdf6", 6)
@@ -183,6 +183,6 @@ Eivor hadde kopiert den bakerste siden i loggboka til alle. Det var lista over s
   "Levekår er det du har rundt deg, og levesett er måten du lever på. Ingen har valgt hvor de er født.",
   "Et godt svar har en mening, en grunn, gjerne et eksempel og et svar på en innvending.",
   "Kritiser tanken, og vær vennlig mot mennesket. «Jeg vet ikke ennå» er et helt svar."
-], samf: logg(10, "Framme", ["Hva gjorde pilegrimene da de var framme? De gikk hjem.", "Hvem sin er steinen? Oddruns. Og dørens.", "Dørstopperen er på plass. Det trekker.", "Lag 4 melder seg ferdig. Vi kom sist."]) };
+], samf: dagslutt(10, "Framme", ["Hva gjorde pilegrimene da de var framme? De gikk hjem.", "Hvem sin er steinen? Oddruns. Og dørens.", "Dørstopperen er på plass. Det trekker.", "Lag 4 melder seg ferdig. Vi kom sist."]) };
 return [kap10]; }];
 }
