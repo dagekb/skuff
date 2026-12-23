@@ -42,12 +42,12 @@ return [
     "Hver dag tar du **valg**. Gå eller bli kjørt? Lys av eller på? Nytt eller brukt? Et valg som skader naturen lite, kaller vi **miljøvennlig**.",
     { gjor: "**Lag vimpler av noe gammelt.** Finn et plagg som er for lite eller ødelagt. Spør en voksen først! Klipp trekanter, og fest dem på ei snor. Kan dere pynte til en hel fest uten å kjøpe noe?", f: vimpelmal(), bred: true },
     { tab: [["I stedet for å …", "… kan du"], ["kjøpe nye ski", "låne eller kjøpe brukt"], ["kaste buksa med hull", "sy på en lapp"], ["bli kjørt en kort tur", "gå, sykle eller trille"], ["ta en ny plastpose", "ha med et nett"], ["la vannet renne", "skru av mens du pusser tennene"]] },
-    "### Hvor kommer genseren fra?\nAlle ting har en historie. Noen dyrker bomull. Noen lager tøy og syr. Et skip frakter genseren til Norge. Alt dette bruker vann, jord og energi. Jo **lenger** du bruker genseren, jo færre nye må lages.",
-    { f: bilde("livslop", { tall: ["raavare", "prod", "frakt", "bruk", "ombruk", "avfall"] }), t: "1 Bomull vokser. 2 Genseren sys. 3 Den fraktes. 4 Du bruker den. 5 Noen andre bruker den. 6 Den kastes." },
+    "### Hvor kommer T-skjorta fra?\nAlle ting har en historie. Noen dyrker bomull. Noen lager tøy og syr. Et skip frakter T-skjorta til Norge. Alt dette bruker vann, jord og energi. Jo **lenger** du bruker T-skjorta, jo færre nye må lages.",
+    { f: bilde("livslop", { tall: ["raavare", "prod", "frakt", "bruk", "ombruk", "avfall"] }), t: "1 Bomull vokser. 2 T-skjorta sys. 3 Den fraktes. 4 Du bruker den. 5 Noen andre bruker den. 6 Den kastes." },
     "### Plast i havet\nSelma kjenner dette godt. Plast som havner i havet, forsvinner ikke. Den går i stykker til mindre og mindre biter. Fugler, fisk og seler kan tro at det er mat, eller sette seg fast.",
     { eks: "Klassen til Mira ryddet den samme stranda tre ganger. Hjalp det? De telte hver gang.", f: F.soyler([["april", 28], ["mai", 15], ["juni", 7]], { over: true }), los: ["I april fant de 28 ting. I juni fant de 7.", "28 − 7 = 21. Det var **21 færre** ting i juni.", "Ja, det ser ut til å hjelpe. Fordi de **telte**, kan de vise det til andre."] },
-    { gjor: "**Et tiltak der du bor.** Velg noe dere vil gjøre sammen:\n\n- rydde en park, en strand eller skoleveien\n- lage en byttedag for leker og klær\n- så blomster til humlene\n- henge opp en fuglekasse\n\nTell **før** og **etter**. Bruk hansker når dere rydder. Ligger det glass, sprøyter eller batterier der, tar dere ikke på det. **Hent en voksen.**", f: telletabell([["🗑️", "Vi telte"], ["📅", "Dato"]], ["Før", "Etter"]), bred: true },
-    { regel: "Bruk det du har. Lån, bytt og reparer. Ta med søppelet hjem. Én hjelper litt. Mange hjelper mye." }
+    { regel: "Bruk det du har. Lån, bytt og reparer. Ta med søppelet hjem. Én hjelper litt. Mange hjelper mye." },
+    { gjor: "**Et tiltak der du bor.** Velg noe dere vil gjøre sammen:\n\n- rydde en park, en strand eller skoleveien\n- lage en byttedag for leker og klær\n- så blomster til humlene\n- henge opp en fuglekasse\n\nTell **før** og **etter**. Bruk hansker når dere rydder. Ligger det glass, sprøyter eller batterier der, tar dere ikke på det. **Hent en voksen.**", f: telletabell([["🗑️", "Vi telte"], ["📅", "Dato"]], ["Før", "Etter"]), bred: true }
   ], oppg: [
     { grad: 1, sp: "Hvilke valg er bra for naturen? Sett kryss.", f: kort([["🚲", "sykle"], ["💡", "la lyset stå på"], ["🪡", "reparere"], ["📚", "låne bøker"]], { rute: true, h: 270, s: 28 }), svar: "Sykle, reparere og låne bøker." },
     { grad: 2, sp: "Skriv eller tegn tre ting hjemme som du bruker om igjen.", f: felt(["1", "2", "3"], { h: 260 }), svar: "For eksempel: syltetøyglass til perler, esker til leker og handlenett." },
@@ -55,7 +55,7 @@ return [
     { grad: 4, sp: "Hvorfor er det lurt å telle søppelet både før og etter at klassen rydder?", linjer: 2, svar: "Da vet vi om det hjalp. Vi kan vise tallene til andre i stedet for bare å tro." },
     { grad: 5, sp: "Dere vil at færre skal bli kjørt til skolen. Hva kan dere gjøre? Hvordan finner dere ut om det virket?", linjer: 4, svar: "For eksempel: Lage gågrupper som møtes på et trygt sted. Telle biler ved skolen en uke før og en uke etter. Tellingen må være til samme tid hver dag." }
   ] },
-  { navn: "Søppel som blir til noe", ferd: ["nf2-sortering"], km: "KM13815 KM13809", antall: 1, inn: [
+  { navn: "Søppel som blir til noe", ferd: ["nf2-sortering"], km: "KM13815 KM13809", antall: [1, 1, 1, 1, 0], inn: [
     "Husker du pinnen i jorda? I september grov barna ned et epleskrott, et blad, et papir og et plastlokk. Nå henter Mira spaden. Hva tror du de finner?",
     { f: gravd(), t: "Under jorda i september og i juni." },
     "Epleskrottet er borte! Bare noen kjerner er igjen. Av bladet er det bare tynne tråder. Papiret er blitt til små biter. Men plastlokket er **helt likt**. Det kan ligge der i mange, mange år.",
@@ -63,16 +63,16 @@ return [
     { f: bilde("kompost", { navn: ["gront", "brunt", "dyr", "jord"] }), t: "En kompost. Øverst ligger det nye, og nederst er jorda ferdig." },
     { gjor: "**Meitemarkglasset.** Legg fuktig jord og sand lagvis i et stort glass. Legg blader på toppen og tre eller fire meitemarker oppi. Lag små lufthull i lokket. **Voksen med.** Sett glasset mørkt og kjølig, og hold jorda fuktig. Se etter to uker. Slipp så markene ut der du fant dem.", f: markglass(), bred: true },
     "### Hver ting i sin dunk\nVi sorterer etter hva tingen er **laget av**. Papir kan bli nytt papir. Glass og metall kan **smeltes** og bli til nye ting. Da trenger vi å hente mindre fra naturen. Dunkene kan være litt ulike der du bor.",
-    { regel: "Batterier, maling og lyspærer er **farlig avfall**. De skal aldri i vanlig søppel. Gi dem til en voksen, som leverer dem på riktig sted. Har noen svelget et batteri, ringer dere **113** med en gang.", navn: "Pass på" },
+    { regel: "Batterier, maling og neglelakk er **farlig avfall**. De skal aldri i vanlig søppel. Gi dem til en voksen, som leverer dem på riktig sted. Har noen svelget et batteri, ringer dere **113** med en gang.", navn: "Pass på" },
     { f: bilde("kildesortering", { navn: true }), t: "Hvor skal tingene?" },
     { feil: "Noen tror at vi kan kaste så mye vi vil, bare vi sorterer.", rett: "Det tar også energi å lage nye ting av gamle. Det aller beste er å kaste mindre." },
     { f: trapp(), t: "Begynn nederst. Den største hylla hjelper mest." }
   ], oppg: [
     { grad: 1, sp: "Hvor skal det? Tegn strek til riktig dunk.", f: kasser(["🍌", "📰", "🥫", "🍎", "🫙", "📦"], [["Mat"], ["Papir"], ["Glass og metall"]], { h: 420, s: 32 }), svar: "Mat: bananskall og eple. Papir: avis og pappeske. Glass og metall: boks og syltetøyglass." },
     { grad: 2, sp: "Hva kan det bli til? Tegn strek.", f: strek([["t@avis", "t@toalett-\npapir"], ["t@brusboks", "t@sykkel"], ["t@potetskall", "t@jord"]], [2, 0, 1], { h: 370, s: 34 }), svar: "Avis: toalettpapir. Brusboks: sykkel. Potetskall: jord." },
-    { grad: 3, sp: "Finn fem ting i et søppelspann hjemme eller på skolen. Hva er de laget av? Lå noe i feil dunk?", linjer: 4, svar: "For eksempel: melkekartong (papp), agurkbit (mat), yoghurtbeger (plast), serviett (papir), tegning (papir). Tegningen lå i restavfallet, men hører til papir." },
-    { grad: 4, sp: "Lag et nytt forsøk: Hva går fortest over til jord, et salatblad eller en pinne? Hvordan vil du gjøre det?", linjer: 3, svar: "Jeg graver ned begge på samme sted, like dypt og på samme dag. Jeg graver dem opp hver måned og tegner. Jeg tror salaten blir borte først, for den er myk og våt." },
-    { grad: 5, sp: "Finn på noe nyttig du kan lage av søppel. Tegn det, og skriv hva det er laget av.", f: felt(["Min gjenbruksting"], { h: 420 }), linjer: 1, svar: "For eksempel: en fuglemater av en melkekartong med to hull og en pinne." }
+    { grad: 3, sp: "Finn fem ting i et søppelspann hjemme eller på skolen. Hva er de laget av? Lå noe i feil dunk?", linjer: 4, svar: "For eksempel: melkekartong (papp), agurkbit (mat), beger (plast), boks (metall) og tegning (papir). Tegningen lå i feil dunk." },
+    { grad: 4, sp: "Lag et nytt forsøk: Hva går fortest over til jord, et salatblad eller en pinne? Hvordan vil du gjøre det?", linjer: 3, svar: "Jeg graver ned begge like dypt på samme sted og dag. Jeg ser på dem hver måned. Jeg tror salaten blir borte først, for den er myk." },
+    { grad: 5, sp: "Finn på noe nyttig du kan lage av søppel. Tegn det, og skriv hva det er laget av.", f: felt(["Min gjenbruksting"], { h: 340 }), linjer: 1, svar: "For eksempel: en fuglemater av en melkekartong med to hull og en pinne." }
   ] },
   { navn: "Festen", ferd: [], km: "KM13807 KM13808 KM13812 KM13815", inn: [
     "Bare noen timer igjen. Ti potter. Én uke uten vann. Mira går fram og tilbake. «Vi trenger et mye større glass», sier hun. «Et kjempeglass!»",
@@ -94,11 +94,11 @@ return [
     { grad: 1, sp: "Hva betyr det at et drivhus er våkent? Sett ring rundt tre ord: spirer · sover · surrer · fryser · drypper", svar: "spirer, surrer og drypper" },
     { grad: 2, sp: "Se på tabellen for hele året. Hvilken måned var det kaldest ute? Når var det flest grønne planter?", linjer: 1, svar: "Kaldest i januar. Flest grønne planter i juni.", },
     { grad: 2, sp: "Sjekk tallene i tabellen din med fasiten. Hvor mange av de 21 tallene ble rett?", svar: "Tallene står i denne rekkefølgen (ute, inne, grønne planter): " + LOGG.map(([m, u, n]) => `${m}: ${minus(u)}, ${minus(n)}, ${GRONNE[m]}`).join(". ") + "." },
-    { grad: 3, sp: "Er det alltid varmere inne i drivhuset enn ute? Bruk tallene fra tabellen, og forklar hvorfor.", linjer: 3, svar: "Ja, hver måned. For eksempel var det 14 grader ute og 24 grader inne i mai. Sola varmer opp det som er inne, og glasset holder på den varme lufta." },
-    { grad: 4, sp: "Ti potter trenger ett glass vann hver, hver dag i sju dager. Hvor mange glass må det være i badekaret?", linjer: 1, svar: "70 glass. Ti glass om dagen i sju dager: 10 + 10 + 10 + 10 + 10 + 10 + 10 = 70" },
-    { grad: 4, sp: "Hva var den største feilen med Plaskomat nummer 2? Hva lærte barna av den?", linjer: 2, svar: "Den var av glass og sprakk i frosten. De lærte at vann blir større når det fryser, og at plast tåler det bedre." },
-    { grad: 5, sp: "Hva fant Una på bladet? Skriv eller tegn hva som skjer med den lille kula fram til neste sommer.", linjer: 5, svar: "Et egg fra en svalestjert. Det blir en larve som spiser kvann. Larven blir en puppe om høsten. Den sover hele vinteren og blir en ny svalestjert til våren." },
-    { grad: 5, sp: "Hva lurer du på nå? Skriv ditt eget spørsmål, og lag en plan for hvordan du kan finne svaret i sommer.", linjer: 5, svar: "Ditt eget spørsmål. Sjekk: Kan du måle eller telle? Er forsøket rettferdig?" }
+    { grad: 3, sp: "Er det alltid varmere inne i drivhuset enn ute? Bruk tallene fra tabellen, og forklar hvorfor.", linjer: 3, svar: "Ja, hver måned. I mai var det 14 grader ute og 24 inne. Sola varmer, og glasset holder på varmen." },
+    { grad: 4, sp: "Ti potter trenger ett glass vann hver, hver dag i sju dager. Hvor mange glass må det være i badekaret?", linjer: 1, svar: "70 glass: ti glass om dagen i sju dager." },
+    { grad: 4, sp: "Hva var den største feilen med Plaskomat nummer 2? Hva lærte barna av den?", linjer: 2, svar: "Den var av glass og sprakk i frosten. Is tar større plass enn vann, og plast tåler det bedre." },
+    { grad: 5, sp: "Hva fant Una på bladet? Skriv eller tegn hva som skjer med den lille kula fram til neste sommer.", linjer: 5, svar: "Et egg fra en svalestjert. Det blir larve, så puppe som sover om vinteren, og ny svalestjert til våren." },
+    { grad: 5, sp: "Hva lurer du på nå? Skriv ditt eget spørsmål, og lag en plan for hvordan du kan finne svaret i sommer.", linjer: 5, svar: "Sjekk: Kan du måle eller telle? Er forsøket rettferdig?" }
   ] }
   ],
   sam: ["Et **miljøvennlig** valg skader naturen lite. Bruk lenge, lån, bytt og reparer.", "Kast mindre. Bruk det om igjen. Sorter det som blir igjen.", "Meitemark, sopp og bakterier lager matrester og løv om til **jord**. Plast kan de ikke spise.", "Batterier og maling er **farlig avfall** og skal leveres av en voksen.", "Vannet i Plaskomaten må stå høyere enn potta.", "Lure, gjette, prøve, feile og prøve igjen: Slik blir ideer bedre."] }

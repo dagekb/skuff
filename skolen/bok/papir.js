@@ -22,7 +22,7 @@ function papirSp(o) {
   let s = String(o.sp || "");
   if (o.lyd || /\b(lytt|hør|listen|hear)\b/i.test(s.replace(/hører (sammen|til|hjemme)/gi, ""))) return null;
   const b = [
-    [/\bTrykk på linja der\b/g, "Sett et kryss på linja der"], [/\bTrykk på (dem|bildene|setningene|ordene|tallene|delene|hendelsene) i riktig rekkefølge/g, "Sett $1 i riktig rekkefølge"], [/\bTrykk på tallene i rekkefølge/g, "Sett tallene i rekkefølge"], [/\bTrykk i rekkefølge/g, "Sett i rekkefølge"],
+    [/\bTrykk på linja der\b/g, "Sett et kryss på linja der"], [/\bTrykk der\b/g, "Sett et kryss der"], [/\bTrykk på (dem|bildene|setningene|ordene|tallene|delene|hendelsene) i riktig rekkefølge/g, "Sett $1 i riktig rekkefølge"], [/\bTrykk på tallene i rekkefølge/g, "Sett tallene i rekkefølge"], [/\bTrykk i rekkefølge/g, "Sett i rekkefølge"],
     [/\bTrykk på det som skjer/g, "Finn det som skjer"], [/\b[Tt]rykk på(?![a-zæøå])/g, m => m[0] === "T" ? "Finn" : "finn"], [/\bTap (on )?/g, "Find "], [/\btap (on )?/g, "find "], [/\bPress\b/g, "Find"],
     [/\bi riktig kurv\b/g, "i riktig gruppe"], [/\briktig kurv\b/g, "riktig gruppe"], [/\bdra (dem|ordene|kortene|bitene|tingene) (til|i)\b/gi, "skriv dem i"], [/\bDra /g, "Flytt "],
     [/\bStill klokka\b/gi, m => m[0] === "S" ? "Tegn viserne på klokka" : "tegn viserne på klokka"], [/\b([Bb])ygg (den|det)\b/g, (m, x, y) => (x === "B" ? "Skriv " : "skriv ") + y], [/\b([Bb])ygg /g, (m, x) => (x === "B" ? "Lag" : "lag") + " "], [/\bav brikkene\b/g, "av bitene"], [/\bmed brikkene\b/g, "med bitene"],
@@ -43,7 +43,7 @@ const pRing = l => `<ul class="p-ring ${Math.max(...l.map(pLen)) <= 18 ? "rad" :
 
 const PAPIR = {
   valg(o, r, t) { const l = o.valg ? o.valg.slice() : r.bland([o.svar, ...o.feil]), i = l.findIndex(x => nk(x) === nk(o.svar)); if (pUten(l, t)) return [pRing(l), visBit(o.svar)]; return [pValg(l, i => `<b>${BOKST[i]}</b>`), `<b>${BOKST[i]}</b>${pBare(o.svar) ? "" : ") " + visBit(o.svar && o.svar.f ? o.svar.t : o.svar)}`]; },
-  flervalg(o, r, t) { const l = r.bland([...o.riktige, ...o.feil]), ok = l.map((x, i) => o.riktige.some(y => nk(y) === nk(x)) ? i : -1).filter(i => i >= 0); if (pUten(l, t)) return [pRing(l) + `<p class="p-hint">Flere er riktige.</p>`, ok.map(i => visBit(l[i])).join(", ")]; return [pValg(l, i => `<b>${BOKST[i]}</b>`) + `<p class="p-hint">Flere svar er riktige.</p>`, ok.map(i => `<b>${BOKST[i]}</b>`).join(", ")]; },
+  flervalg(o, r, t) { const l = r.bland([...o.riktige, ...o.feil]), ok = l.map((x, i) => o.riktige.some(y => nk(y) === nk(x)) ? i : -1).filter(i => i >= 0); if (pUten(l, t)) return [pRing(l) + `<p class="p-hint">Flere er riktige.</p>`, visListe(ok.map(i => l[i]))]; return [pValg(l, i => `<b>${BOKST[i]}</b>`) + `<p class="p-hint">Flere svar er riktige.</p>`, ok.map(i => `<b>${BOKST[i]}</b>`).join(", ")]; },
   tall: o => [`<p class="p-svar">${o.foran ? T(o.foran) + " " : ""}${Array.isArray(o.svar) ? pSkriv(8) : pSkriv(Math.max(6, String(o.svar).length + 3))}${o.enhet ? " " + T(o.enhet) : ""}</p>`, TYPER.tall.fasit(o)],
   tekst(o) { const s = String([].concat(o.svar)[0]); return [(o.start ? `<p class="p-rett">${T(o.start)}</p>` : "") + `<p class="p-svar">${s.length <= 22 && !o.start ? pSkriv(Math.max(12, s.length * 1.5)) : pLinjer(Math.ceil(s.length / 55) + (s.length > 30 ? 1 : 0))}</p>`, T(s)]; },
   uttrykk: o => [`<p class="p-svar">${o.foran ? T(o.foran) + " " : ""}${pSkriv(18)}</p>`, TYPER.uttrykk.fasit(o)],

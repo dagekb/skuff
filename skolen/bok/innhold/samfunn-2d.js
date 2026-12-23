@@ -52,7 +52,7 @@ return [
   inn: [
     "I natt kom det snø, og i dag er det fest på tomta. Datoen er 6. februar. Áhkku har fyrt opp bålet før alle andre sto opp.",
     { snakk: "- Hvilket flagg er heist? Hva ser du på det?\n- Hvem har pyntet seg? Hva er det i gryta?\n- Hva prøver Una å treffe med tauet?\n- Én sover seg gjennom hele festen. Hvem?", navn: "Let i bildet" },
-    { les: "Én stor suppe", tekst: "«Hvor mange kommer?» spør Leo.\n\n«Fem», sier áhkku. «Kanskje seks.»\n\nÁhkku har laget **bidos**. Det er en suppe med reinkjøtt, poteter og gulrøtter.\n\nKlokka fire kommer Arne. Så kommer Grete og Linh og hele familien til Omar. Så kommer bussjåføren med åtte kopper i en pose. Til slutt må Mira hente flere skåler hjemme hos mamma. Og hjemme hos pappa.\n\n«Femtitre», teller Una. «Det er rart. Ingen står bare og går forbi lenger.»\n\n«Folk stopper der det er varmt», sier áhkku.\n\n«Men de har ikke noe å sitte på», sier Omar." },
+    { les: "Én stor suppe", tekst: "«Hvor mange kommer?» spør Leo.\n\n«Fem», sier áhkku. «Kanskje seks.»\n\nÁhkku har laget **bidos**. Det er en suppe med reinkjøtt, poteter og gulrøtter.\n\nKlokka fire kommer Arne. Så kommer Grete og Linh og hele familien til Omar. Så kommer bussjåføren med åtte kopper i en pose. Til slutt må Mira hente flere skåler hjemme hos mamma. Og hjemme hos pappa.\n\n«Femtitre», teller Una. «Det er rart. Ingen går bare forbi lenger.»\n\n«Folk stopper der det er varmt», sier áhkku.\n\n«Men de har ikke noe å sitte på», sier Omar." },
   ],
   del: [
 { navn: "Bures!", ferd: ["sf2-samer"], antall: 1, inn: [
@@ -77,15 +77,17 @@ return [
     O(2, "Hva betyr ordet? Trekk strek.", kobl([["bussá", "☀️"], ["beaivi", "❄️"], ["muohta", "💧"], ["čáhci", "🐱"]], [3, 0, 1, 2], { h: 104, vb: 320, hb: 200, s: 46 }), "Bussá er katt, beaivi er sol, muohta er snø, og čáhci er vann."),
     O(3, "Stemmer det? Sett kryss.", jaNei([["", "Sápmi ligger i fire land."], ["", "Alle samer har rein."], ["", "Det finnes flere samiske språk."], ["", "Kofta er lik overalt."]], { h: 84 }), "Ja, nei, ja, nei"),
     O(4, "Regn på nordsamisk! Okta er 1, guokte er 2, golbma er 3, njeallje er 4, og vihtta er 5.\n- okta + guokte = …\n- golbma + okta = …\n- vihtta − guokte = …", "", "Golbma (3), njeallje (4) og golbma (3)"),
-    O(5, "En same som er lege, blir spurt: «Hvor mange rein har du?» Hva tenkte han som spurte? Hva kunne han ha spurt om i stedet?", "", "Han trodde at alle samer har rein. Han kunne ha spurt om det samme som han spør andre om: «Hva liker du å gjøre? Hvor vokste du opp?»"),
+    O(5, "En same som er lege, blir spurt: «Hvor mange rein har du?» Hva trodde den som spurte? Finn på et bedre spørsmål.", "", "At alle samer har rein. Et bedre spørsmål er noe du kan spørre hvem som helst om: «Hva liker du å gjøre? Hvor vokste du opp?»"),
   ] },
 { navn: "Ordene som kom tilbake", km: "KM14728", antall: 0, inn: [
     "Áhkku vokste opp ved en fjord i Finnmark. Familien fisket torsk og hadde sauer og ei ku. Samer som bor ved kysten og fjordene, kalles **sjøsamer**. Hjemme snakket de samisk.",
     "Men på skolen fikk ikke barna lov til å snakke samisk. De som bestemte i Norge, ville at alle skulle snakke bare norsk. Det kaller vi **fornorsking**. Det varte i mer enn hundre år.",
     { snakk: "Tenk at du kommer på skolen, og ingen vil høre på språket ditt. Du får ikke bruke ordene mamma bruker.\n\n- Hvordan ville du ha hatt det?\n- Hva ville du ha savnet mest?", navn: "Tenk deg inn i det" },
     "Mange foreldre sluttet å snakke samisk med barna sine. De ville at barna skulle få det lettere. Slik ble det stille i mange hus.",
-    { les: "Kurset på kjøkkenet", f: kjokkenkurs(), tekst: "Hver onsdag er det samiskkurs på kjøkkenet til áhkku. Elevene er voksne. Læreren er áhkku. Una er hjelpelærer, og hun er streng.\n\n«Mu namma lea Grete», sier Grete.\n\n«Fint», sier Una.\n\n«Mu namma lea sild», sier Selma.\n\n«Nei», sier Una." },
-    { les: "En hel setning", f: isakord(), tekst: "Isak er fisker. Han er 58 år og same. Men han kan ikke samisk.\n\n«Mamma kunne det», sier han. «Hun sa det aldri til meg. En gang spurte jeg hvorfor. Da begynte hun å vaske opp.»\n\nHan øver lenge på arket. Så reiser han seg.\n\n«Mu namma lea Isak.»\n\nDet er tre ord og et navn. Han sier det én gang til. Så tar han på seg jakka.\n\n«Går du alt?» spør Una.\n\n«Jeg må ringe mamma», sier Isak." },
+    { f: kjokkenkurs(), t: "Onsdag hjemme hos áhkku" },
+    { les: "Kurset på kjøkkenet", tekst: "Hver onsdag er det samiskkurs på kjøkkenet til áhkku. Elevene er voksne. Læreren er áhkku. Una er hjelpelærer, og hun er streng.\n\n«Mu namma lea Grete», sier Grete.\n\n«Fint», sier Una.\n\n«Mu namma lea sild», sier Selma.\n\n«Nei», sier Una." },
+    { f: isakord(), t: "Så er det Isak sin tur." },
+    { les: "En hel setning", tekst: "Isak er fisker. Han er 58 år og same. Men han kan ikke samisk.\n\n«Mamma kunne det», sier han. «Hun sa det aldri til meg. En gang spurte jeg hvorfor. Da begynte hun å vaske opp.»\n\nHan øver lenge på arket. Så reiser han seg.\n\n«Mu namma lea Isak.»\n\nDet er tre ord og et navn. Han sier det én gang til. Så tar han på seg jakka.\n\n«Går du alt?» spør Una.\n\n«Jeg må ringe mamma», sier Isak." },
     { tenk: "Hvorfor tror du Isak ville ringe mamma med en gang?", svar: "Kanskje ville han si setningen til henne. Språket hører sammen med folk vi er glad i. Kanskje svarte hun på samisk, for første gang på lenge." },
     "I dag har samiske barn rett til å lære samisk på skolen. I 2024 sa Stortinget unnskyld for fornorskingen. Stortinget er de som bestemmer lovene i Norge.",
     { feil: "Samisk er et gammelt språk som ingen bruker lenger.", rett: "Samisk er på TV, på mobilen, i filmer og i sanger. Mange lærer det nå, både barn og voksne." },
@@ -109,7 +111,7 @@ return [
     "**Jeanette er fra romanifolket.** Noen sier også **tatere**. «Slekta mi reiste fra sted til sted, med hest og vogn, og med båt langs kysten. De solgte kniver og annet de hadde laget selv. Jeg bor i rekkehus. Men når det blir vår, kribler det i føttene mine.»",
     "**Luka er rom.** «Hjemme snakker vi **romanes**. Mange tror at rom og romanifolket er det samme, siden navnene ligner. Det er to forskjellige folk. Og nei, jeg kan ikke trylle. Men jeg kan redde straffer.»",
     { rad: [{ f: fem(4), t: "**Hanna** er tannlege." }, { f: lite(R(20, 176, 260, 16, "#c98f55", 4) + strek("M46 192V246M254 192V246", S, 8) + [[116], [184]].map(([x]) => R(x - 9, 118, 18, 46, "#fffdf5", 3) + P(`M${x - 18} 176L${x - 10} 162H${x + 10}L${x + 18} 176Z`, "#d9a441") + P(`M${x} 88C${x + 10} 102 ${x + 7} 114 ${x} 114C${x - 7} 114 ${x - 10} 102 ${x} 88Z`, "#ffb03a", 2)).join("") + G(236, 174, 1, P("M-32 0C-34 -18 -20 -26 -8 -22C0 -30 14 -28 20 -20C32 -20 34 -6 30 0Z", "#c9813a") + strek("M-20 -4q4 -10 10 -14M-4 -2q4 -12 10 -16M12 -2q4 -8 8 -12", "#8a5228", 3)), "#33406b", "To tente lys og et brød på et bord"), t: "Fredag kveld hjemme hos Hanna" }] },
-    "**Hanna er jøde.** «Hver fredag når det blir mørkt, tenner vi to lys og spiser et langt måltid sammen. Da begynner **sabbaten**, hviledagen. Noen jøder er religiøse, og andre er det ikke. Synagogen er huset der vi møtes. Det er en i Oslo og en i Trondheim.»",
+    "**Hanna er jøde.** «Hver fredag når det blir mørkt, tenner vi to lys og spiser et langt måltid sammen. Da begynner **sabbaten**, hviledagen. Noen jøder er religiøse, og andre er det ikke. Synagogen er huset der vi møtes. Det er én i Oslo og én i Trondheim.»",
     { regel: "Vi kan ikke se på folk hvilket folk de hører til. Og ingen trenger å fortelle om hele folket sitt. Eila forteller bare om **Eila**.", navn: "Husk" },
     "Norge har ikke alltid vært snilt mot disse folkene. Noen fikk ikke bruke språket sitt. Noen fikk ikke bo der de ville, eller ble jaget bort. Det var urett, og de som styrer landet, har sagt unnskyld. I dag har de fem folkene rett til å ta vare på språket og kulturen sin.",
     { gjor: "Alle i familien, eller alle i klassen, skriver **en setning om seg selv** på en lapp, uten navn: «Jeg er redd for høner.» «Jeg har bodd i tre land.» Legg lappene i en lue. Trekk én, les den, og gjett hvem det er. Hva visste dere ikke fra før?", navn: "Hvem er det?" },
@@ -122,7 +124,7 @@ return [
   ] },
 { navn: "Velkommen-skiltet", ferd: ["sf2-folk"], antall: 1, inn: [
     "Dagen etter festen har noen satt opp en plate ved gjerdet. Det er Omar som har funnet på det: Alle i gata skal skrive **hei** på det språket de snakker hjemme.",
-    { f: velkomst(), t: "Skiltet på tomta. Hvor mange av ordene kan du si? Har du et ord som mangler?" },
+    { f: velkomst(), t: "Skiltet på tomta. Hvor mange av ordene kan du si? Kan du hei på et språk som mangler?" },
     { tab: [["Hei på …", "Slik skriver vi det"], ["nordsamisk", "Bures"], ["sørsamisk", "Buaregh"], ["kvensk", "Hyvvää päivää"], ["polsk", "Dzień dobry"], ["arabisk", "Marhaba"], ["vietnamesisk", "Xin chào"], ["somali", "Salaan"], ["ukrainsk", "Pryvit"], ["spansk", "Hola"], ["kurdisk", "Rojbaş"]], t: "Noen av språkene skriver med andre bokstaver. Her er ordene skrevet med våre." },
     { visste: "Folk som ikke hører, kan bruke **tegnspråk**. Det er et ordentlig språk, med tegn for alt fra «hei» til «dinosaur»." },
     "Noen familier har alltid bodd i Havna. Andre flyttet hit for å arbeide, for å bo sammen med noen de er glad i, eller fordi det var krig der de bodde.",

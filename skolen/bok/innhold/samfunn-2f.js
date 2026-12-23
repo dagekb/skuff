@@ -62,7 +62,8 @@ return [
     { les: "Haugen snorker", tekst: "Kim sitter helt stille ved løvhaugen. Der har Kim sittet lenge.\n\n«Kom og rydd!» roper Leo. «Vi kan ta den haugen også.»\n\n«Hysj», sier Kim.\n\nLeo stopper.\n\n«Den **puster**», hvisker Kim.\n\nDe ser på haugen. Et blad løfter seg. Så legger det seg igjen. Opp. Ned. Opp. Ned.\n\n«Vi rører ingenting», sier Una. «Vi kommer tilbake når det blir mørkt.»" },
     { f: natt(), t: "Klokka halv ti om kvelden. Odd passer på litt lenger borte." },
     { les: "Den som ingen spurte", av: "Les selv", tekst: "Det er et **pinnsvin**.\n\nDet snuser. Det fnyser.\n\nDet går rett forbi skoen til Omar.\n\n«Tomta var aldri tom», hvisker Kim.\n\n«Nei», sier Selma. «Jeg spurte dere i august.»" },
-    { gjor: "Pinnsvinet har vært med hele tida! Bla tilbake til det store bildet først i hvert kapittel, og finn det. I ett av bildene er det et **annet** pinnsvin. Hvilket bilde er det, og hvorfor kan det ikke være det samme?", navn: "Bla tilbake" },
+    { gjor: "Pinnsvinet har vært med hele tida! Bla tilbake til det store bildet først i hvert kapittel, og finn det.", navn: "Bla tilbake" },
+    { tenk: "I ett av de store bildene er det et **annet** pinnsvin. Hvilket bilde er det, og hvorfor kan det ikke være det samme?", svar: "Bildet fra 1946, først i kapittel 3. Pinnsvin lever bare noen få år. Kanskje er det tippoldemora til pinnsvinet på tomta." },
     "### Hva trenger et pinnsvin?",
     "Pinnsvinet sover hele vinteren og våkner om våren. Det sover om dagen og leter etter mat om natta. Det er færre pinnsvin i Norge enn før. Mange hager er blitt så ryddige at de ikke finner noe sted å bo.",
     { f: behov(), t: "Pinnsvinets ønskeliste" },
@@ -105,7 +106,7 @@ return [
     O(4, "Hvem kan gjøre hva? Skriv **barn**, **familie** eller **kommune**.\n- bygge en trygg sykkelvei\n- spise opp maten på tallerkenen\n- velge toget i ferien\n- kjøpe busser som går på strøm", "", "Sykkelvei og busser: kommunen (eller andre som styrer). Spise opp maten: barn, og alle andre også. Toget: familien."),
     O(5, "«Det hjelper ikke at jeg sykler, for jeg er bare én», sier Jonas. «Alt er din skyld hvis du kjører bil», sier Sara. Hva er feil med det **begge** sier?", "", "Jonas glemmer at mange som gjør litt, blir mye. Sara gir én person skylden for noe alle er med på, og som de som styrer, har mest ansvar for. Noen må også kjøre bil fordi de bor langt unna eller ikke kan gå."),
   ] },
-{ navn: "Huska som har reist", ferd: ["sf2-varer"], antall: 1, inn: [
+{ navn: "Huska som har reist", ferd: ["sf2-varer"], antall: [1, 1, 1, 1, 0], inn: [
     "Barna trenger ei huske, men de har nesten ingen penger. «Vent litt», sier Arne og går inn i garasjen. Han kommer ut med et gammelt bildekk.",
     { f: dekkhuske(), t: "Huska er ferdig. En voksen har sjekket at den henger trygt." },
     "«Hvor kommer dekket fra?» spør Linh. «Fra bilen min», sier Arne. Men det er ikke hele svaret.",

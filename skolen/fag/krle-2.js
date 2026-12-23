@@ -200,7 +200,7 @@ const NOL = liste(`
 45|🌈|Etter noe vanskelig kan det komme noe godt. Hva i fortellingen om Noa viser det?|regnbuen|regnet / hammeren|Mange tenker på **håp** når de ser en regnbue.
 45|🔭|Hva kan forskere si om en regnbue?|Den kommer når sola skinner på regndråper.|Den er malt på himmelen med kost. / Den er en bro som man kan gå på.|En forsker forklarer **hvordan** den blir til. En troende kan i tillegg tenke på hva den **betyr**. Begge deler går an.
 45|🕊️|Hvorfor sendte Noa ut en fugl i stedet for å åpne døra?|Fuglen kunne lete langt borte.|Døra var malt i feil farge. / Fuglen ville på ferie.|Det kunne være vann rett utenfor døra. Duen kunne fly og se.
-45|🧒🏿|Sara lover å mate kaninen til Ali. Hun glemmer det. Hva kan hun lære av fortellingen om Noa?|Å passe på dyr er et ansvar.|Kaniner kan svømme. / Dyr klarer seg alltid selv.|Noa tok vare på dyrene hver eneste dag.
+45|🐇|Sara lover å mate kaninen til Ali. Hun glemmer det. Hva kan hun lære av fortellingen om Noa?|Å passe på dyr er et ansvar.|Kaniner kan svømme. / Dyr klarer seg alltid selv.|Noa tok vare på dyrene hver eneste dag.
 45|🤝|Hvilken setning er et **løfte**?|«Jeg skal hjelpe deg i morgen.»|«Jeg hjalp deg på mandag i forrige uke.» / «Kan du hjelpe meg i morgen?»|Et løfte handler om noe vi skal gjøre.
 45|📚|Fortellingen om en stor flom finnes hos mange folk i verden. Hva kan det vise?|Flom har vært viktig og skummelt for mange.|Alle folk har eid den samme båten. / Ingen har noen gang sett regn.|Folk har opplevd store flommer og fortalt om dem.
 `);

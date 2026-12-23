@@ -44,7 +44,7 @@ function bokTekst(s) {
     if (/^\s*(\$\$[^$]+\$\$\s*)+$/.test(a)) return a.match(/\$\$[^$]+\$\$/g).map(x => `<div class="b-formel">${MT(x.slice(2, -2).trim(), true)}</div>`).join("");
     if (/^### /.test(l[0])) return `<h4>${T(l[0].slice(4))}</h4>` + (l.length > 1 ? bokTekst(l.slice(1).join("\n")) : "");
     const i = l.findIndex(x => /^(- |\d+\. )/.test(x));
-    if (i >= 0 && l.slice(i).every(x => /^(- |\d+\. )/.test(x))) { const ol = /^\d/.test(l[i]), start = ol ? parseInt(l[i], 10) : 1; return (i ? `<p>${T(l.slice(0, i).join(" "))}</p>` : "") + `<${ol ? "ol" + (start > 1 ? ` start="${start}"` : "") : "ul"}>${l.slice(i).map(x => `<li>${T(x.replace(/^(- |\d+\. )/, ""))}</li>`).join("")}</${ol ? "ol" : "ul"}>`; }
+    if (i >= 0 && l.slice(i).every(x => /^(- |\d+\. )/.test(x)) && !(i === l.length - 1 && /^\d+\. [a-zæøå]/.test(l[i]))) { /* «15. april» alene er ikke en liste */ const ol = /^\d/.test(l[i]), start = ol ? parseInt(l[i], 10) : 1; return (i ? `<p>${T(l.slice(0, i).join(" "))}</p>` : "") + `<${ol ? "ol" + (start > 1 ? ` start="${start}"` : "") : "ul"}>${l.slice(i).map(x => `<li>${T(x.replace(/^(- |\d+\. )/, ""))}</li>`).join("")}</${ol ? "ol" : "ul"}>`; }
     if (l.every(x => /^> /.test(x))) return `<blockquote>${l.map(x => T(x.slice(2))).join("<br>")}</blockquote>`;
     const m = /^([a-h])\) ([\s\S]*)$/.exec(l.join(" ")); if (m) return `<p class="b-abc"><b>${m[1]}</b><span>${T(m[2])}</span></p>`;
     return `<p>${T(l.join(" "))}</p>`;
@@ -76,7 +76,7 @@ function bokBlokk(x, c) {
 }
 // Et kapittel som HTML, med alle svarene til fasiten
 // Fra 5. trinn står oppgavene i to spalter gjennom hele delen. En oppgave går over begge spaltene bare når den trenger det
-const abc = s => { s = String(s); if (!/(^|[.:?!]\s+|\n\s*)a\) [\s\S]*\sb\) /.test(s)) return s; let k = -1; return s.replace(/(^|\s)([a-h])\) /g, (m, f, c, i) => { const nr = c.charCodeAt(0) - 97; if (nr !== k + 1 || !nr && !/(^|[.:?!\n]\s*)$/.test(s.slice(0, i))) return m; k = nr; return `\n\n${c}) `; }).trim(); };
+const abc = s => { s = String(s); if (!/(^|[.:?!][*»)]*\s+|\n\s*)a\) [\s\S]*\sb\) /.test(s)) return s; let k = -1; return s.replace(/(^|\s)([a-h])\) /g, (m, f, c, i) => { const nr = c.charCodeAt(0) - 97; if (nr !== k + 1 || !nr && !/(^|[.:?!\n][*»)]*\s*)$/.test(s.slice(0, i))) return m; k = nr; return `\n\n${c}) `; }).trim(); };
 const trengerBredde = (h, kart) => {
   for (const [, b, x] of h.matchAll(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/g)) { if (!kart && +b > 440 || (kart || +b > 250) && b / x > 1.75) return true; break; }
   for (const [, t] of h.matchAll(/<table([\s\S]*?)<\/table>/g)) { const r = /<tr[\s\S]*?<\/tr>/.exec(t), n = r ? (r[0].match(/<t[hd]/g) || []).length : 0; if (n >= 4 && t.replace(/<[^>]*>/g, "").length > n * 6 || n >= 7) return true; }

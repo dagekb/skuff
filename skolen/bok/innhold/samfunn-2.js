@@ -176,6 +176,8 @@ const globus = () => scene(1000, 400, rekt(0, 0, 1000, 400, "#eaf3fb") + G(250, 
 const appelsin = () => fig(300, 240, C(84, 96, 58, "#f59a2a") + strek("M84 42q10 -10 18 -8M50 70q24 20 60 -2M40 112q40 24 88 0", "#d97f14", 3) + rk(0, 4).map(i => P(`M${168 + i * 26} 222C${148 + i * 26} 190 ${152 + i * 26} 160 ${168 + i * 26} 136C${184 + i * 26} 160 ${188 + i * 26} 190 ${168 + i * 26} 222Z`, "#f59a2a", 2.4)).join(""), "En appelsin og et flatt appelsinskall", 260);
 const storrelser = () => ["🌍", () => G(0, 34, .54, hus({ farge: "#ffcf5a" })), "🏙️", () => kartbit(F.kart("norge"), -44, -44, 88, 88), () => R(-44, -14, 88, 28, "#8d93a3", 2, 2.6) + strek("M-38 0H38", "#fff", 4, 'stroke-dasharray="14 10"')];
 /* ---------- Oppgavefigurer i kapittel 1 ---------- */
+const mindre = (s, m) => s.replace(/max-width:\d+px/, "max-width:" + m + "px");
+const maurrumpe = () => scene(1000, 330, rekt(0, 0, 1000, 330, "#cdeaf7") + rekt(0, 180, 1000, 150, "#a4cf85") + strek("M0 180H1000", S, 2) + hoygress([[90, 250], [900, 240, 1.1], [760, 300]]) + P("M360 306C380 210 440 180 500 180C560 180 620 210 640 306Z", "#a5764a", 3) + rk(0, 13).map(i => strek(`M${390 + (i * 53) % 220} ${226 + (i * 29) % 70}l14 -6`, "#7a5230", 3)).join("") + G(500, 206, .84, selma({ munn: "o", v: [-60, -110], h: [60, -110] })) + rk(0, 11).map(i => EM(330 + (i * 97) % 350, 210 + (i * 41) % 100, "🐜", 24)).join("") + G(180, 312, 1.1, pp("una", { munn: "ler", se: 3 })) + boble(620, 24, 130, 66, "AU!", { s: 40, til: [-40, 44] }), "Selma har satt seg på ei maurtue og roper au. Una ler.");
 const skiltstort = () => scene(1000, 400, rekt(0, 0, 1000, 400, "#cdeaf7") + G(900, 70, .8, sky()) + rekt(0, 320, 1000, 80, "#a4cf85") + strek("M0 320H1000", S, 2) + hoygress([[60, 372, 1.2], [160, 384], [900, 376, 1.2], [820, 388]]) + plakat(150, 20, 700, 300, ["LEDIG TOMT", "", "Hva skal den bli?", "Send forslag til", "kommunen før 1. april."], { s: 44, lh: 50, stolpe: 70, v: 700 }), "Skiltet på tomta: Ledig tomt. Hva skal den bli? Send forslag til kommunen før 1. april.");
 const tomrose = () => ark(1000, 420, G(500, 210, 1, rose(96, { t: false })) + [[500, 52], [674, 210], [500, 368], [326, 210]].map(([x, y]) => R(x - 34, y - 34, 68, 68, "#fff", 10, 2.8)).join(""), "Ei kompassrose med fire tomme ruter");
 const greia = () => scene(1000, 420, rekt(0, 0, 1000, 420, "#cdeaf7") + rekt(0, 250, 1000, 170, "#a4cf85") + G(200, 270, 1.5, buske()) + G(820, 274, 1.7, buske("#5fae58")) + G(500, 360, 2.1, pumpe()) + G(416, 376, 1.3, buske("#5fae58")) + G(590, 380, 1.2, buske("#6fb95f")) + hoygress([[300, 390, 1.3], [700, 396, 1.4], [100, 380, 1.3], [900, 386, 1.3]]) + G(180, 404, 1.06, pp("una", { munn: "o", se: 2, h: [44, -92] })) + G(800, 404, 1.06, pp("mira", { munn: "o", se: -2, v: [-40, -96] })), "Una og Mira ser på en høy, rusten ting i buskene. Den har en tut på den ene siden og en lang arm på den andre.");
@@ -184,7 +186,7 @@ const norgekart = () => nkart("norge", {}, [["Tromsø", 69.65, 18.96], ["Trondhe
 const norgetall = () => nkart("norge", {}, [["1", 69.65, 18.96, "", "sirkel"], ["2", 63.43, 10.4, "", "sirkel"], ["3", 60.39, 5.32, "", "sirkel"], ["4", 59.91, 10.75, "", "sirkel"]], { s: 40, alt: "Kart over Norge med tallene 1 til 4 ved fire byer" });
 const nordenkart = () => nkart("norden", { farg: { NO: "rod", SE: "gul", FI: "bla", DK: "gronn", IS: "lilla" } }, [["Norge", 61, 8.6, S, "tekst"], ["Sverige", 63, 16, S, "tekst"], ["Finland", 63, 27, S, "tekst"], ["Danmark", 55.6, 8, S, "tekst"], ["Island", 65, -19, S, "tekst"]], { s: 34, alt: "Kart over Norden: Norge, Sverige, Finland, Danmark og Island" });
 return { ...FF, rd, FA, rk, TL, rekt, strek, graa, U, pp, hodet, portrett, baby, FOL, fjes, planker, lokt, koffert, benk, skiltstang, buske, fugl, sykkel, bil, forstorr, vindu, bord, stol, sofa, seng, komfyr, lampe, plante, tomat, bilderamme, gryte, rom, lite, kobl, parvalg, hd, hdr, huske, sklie, flg, stang, smaa, snoefall,
-  pinn, lovhaug, pumpe, PUMPENY, PUMPERUST, hoygress, epletre, gjerde, plakat, TID, tomt, SKILT, skiltbildet, plate, rose, ovtre, ovpumpe, ovstein, ovbusk, ovtue, ovskilt, ovhus, TING, rutepos, tomtkart, navnpaa, solkart, regla, kartbit, naal, gjerdekart, praten, hvemvet, byer, DELER, delfarge, verdensdeler, havkart, nalkart, globus, appelsin, storrelser, slump, verdenspunkt, skiltstort, tomrose, greia, tegnforkl, norgetall, norgekart, nordenkart, nkart };
+  pinn, lovhaug, pumpe, PUMPENY, PUMPERUST, hoygress, epletre, gjerde, plakat, TID, tomt, SKILT, skiltbildet, plate, rose, ovtre, ovpumpe, ovstein, ovbusk, ovtue, ovskilt, ovhus, TING, rutepos, tomtkart, navnpaa, solkart, regla, kartbit, naal, gjerdekart, praten, hvemvet, byer, DELER, delfarge, verdensdeler, havkart, nalkart, globus, appelsin, storrelser, slump, verdenspunkt, skiltstort, mindre, maurrumpe, tomrose, greia, tegnforkl, norgetall, norgekart, nordenkart, nkart };
 }
 // Oppgaver: vanskelighetsgrad, spørsmål, figur og fasit
 const O = (grad, sp, f, svar) => ({ grad, sp, f, svar });
@@ -195,6 +197,8 @@ bok("samfunn-2", {
   ord: {
     "barnekonvensjonen": "En avtale mellom nesten alle land i verden om rettighetene til barn.",
     "demokrati": "Når folk er med og bestemmer, for eksempel ved å stemme.",
+    "dokumentere": "Å samle bevis som andre kan se på, for eksempel bilder og tall.",
+    "dugnad": "Når mange hjelper hverandre med en jobb uten å få betalt.",
     "elevråd": "Elever som er valgt for å si fra til skolen om det klassene mener.",
     "faktum": "Noe vi kan sjekke om stemmer.",
     "flertall": "Mer enn halvparten. Av ti er seks et flertall.",
@@ -209,11 +213,12 @@ bok("samfunn-2", {
     "kompromiss": "En løsning der alle får litt, og ingen får alt.",
     "kulturminne": "Et spor etter folk som levde før oss, som et gammelt hus eller en brønn.",
     "mening": "Det noen synes. Andre kan synes noe annet.",
+    "mindretall": "De som er færre enn halvparten.",
     "nasjonal minoritet": "En gruppe som har bodd i Norge i mer enn hundre år, og som har sin egen kultur.",
     "oldemor": "Mora til en besteforelder.",
     "rettighet": "Noe du har krav på. Ingen har lov til å ta det fra deg.",
     "samer": "Urfolket i Norge. Samene bor i Norge, Sverige, Finland og Russland.",
-    "sápmi": "Området der samene har bodd fra gammelt av, på tvers av fire land.",
+    "Sápmi": "Området der samene har bodd fra gammelt av, på tvers av fire land.",
     "stemme": "Å velge det du vil ha, slik at vi kan telle hva flest vil.",
     "stedsnavn": "Navnet på et sted. Det kan fortelle hva som var der før.",
     "tegnforklaring": "En liste som sier hva tegnene på et kart betyr.",
@@ -224,13 +229,14 @@ bok("samfunn-2", {
   },
   forside: () => v().skiltbildet()
 }, () => {
-const V = v(), { S, FA, P, C, E, R, G, TX, EM, ark, scene, tegn, bilder, jaNei, bilde, kobl, parvalg, hd, hdr, skiltbildet, skiltstort, plate, praten, hvemvet, greia, regla, tomrose, tomtkart, navnpaa, solkart, tegnforkl, gjerdekart, byer, norgetall, norgekart, nordenkart, verdensdeler, havkart, nalkart, globus, appelsin, storrelser, flg, hus } = V;
+const V = v(), { S, FA, P, C, E, R, G, TX, EM, ark, scene, tegn, bilder, jaNei, bilde, kobl, parvalg, hd, hdr, skiltbildet, skiltstort, mindre, maurrumpe, plate, praten, hvemvet, greia, regla, tomrose, tomtkart, navnpaa, solkart, tegnforkl, gjerdekart, byer, norgetall, norgekart, nordenkart, verdensdeler, havkart, nalkart, globus, appelsin, storrelser, flg, hus } = V;
 return [
 { navn: "Skiltet på tomta", f: skiltbildet(), laer: ["å stille spørsmål som får folk til å fortelle", "å finne veien med kart og himmelretninger", "hvor Norge er, og hvordan verden er delt inn"],
   inn: [
     "Midt i Havnegata, mellom huset til Arne og blokka, er det et hull i rekka av hus. Der ligger det ei **tomt**. Ei tomt er et stykke jord der det går an å bygge noe. Men her har ingen bygd noe. Her er det bare gress som kiler på knærne, et gammelt epletre og noe rustent som ingen vet hva er.",
     { snakk: "- Hva har folk mistet i gresset?\n- Hvem sitter på taket?\n- Hva tror du den rustne greia er?\n- Ett dyr har gjemt seg. Finner du det? Det har gjemt seg først i **alle** kapitlene i boka!", navn: "Let i bildet" },
-    { les: "Fem forslag på fem sekunder", tekst: "En morgen i august står det et skilt på tomta. Det var ikke der i går.\n\nLeo leser høyt. Det går sakte, for ordene er lange.\n\n«Fotballbane!» roper han.\n\n«Hage!» roper Mira.\n\n«Lekeplass!» roper Omar. «En der alle kan leke. Også jeg.»\n\n«Et sted med bål», sier Una. «Og benker.»\n\nSelma retter på lua. «Svømmebasseng», sier hun. «Med sjøvann.»\n\nDa blir det helt stille. Så begynner alle å snakke på én gang.\n\nOppe på taket galer hanen Hugo. Han er sikkert uenig, han også.", f: skiltstort() },
+    { les: "Fem forslag på fem sekunder", tekst: "En morgen i august står det et skilt på tomta. Det var ikke der i går.\n\nLeo leser høyt. Det går sakte, for ordene er lange.\n\n«Fotballbane!» roper han.\n\n«Hage!» roper Mira.\n\n«Lekeplass!» roper Omar. «En der alle kan leke. Også jeg.»\n\n«Et sted med bål», sier Una. «Og benker.»\n\nSelma retter på lua. «Svømmebasseng», sier hun. «Med sjøvann.»\n\nDa blir det helt stille. Så begynner alle å snakke på én gang.\n\nOppe på taket galer hanen Hugo. Han er sikkert uenig, han også." },
+    { f: skiltstort() },
     "Det er **kommunen** som har satt opp skiltet. En kommune er et område som styrer mye selv. Kommunen har ansvar for skoler, veier, parker og lekeplasser. Også du bor i en kommune. Vet du hva den heter?",
     { tenk: "Hva ville du ha gjort med tomta? Husk svaret ditt. Kanskje mener du noe annet når boka er slutt!" },
   ],
@@ -258,7 +264,7 @@ return [
     O(4, "Se på den rustne greia. Hva ser den ut til å være laget for? Lag ett spørsmål med **hva**, ett med **hvordan** og ett med **hvorfor**.", greia(), "For eksempel: Hva ble den brukt til? Hvordan virker armen på siden? Hvorfor er det ingen som bruker den nå? Svaret kommer senere i boka."),
     O(5, "Tenk på en som er mye eldre enn deg. Lag fem spørsmål. Sett en stjerne ved det du **tror** gir lengst svar. Spør, og sjekk om du hadde rett.", "", "Alle svar er gode. Ofte er det spørsmålene med «hvordan» og «hvorfor» som gir de lengste svarene. Noen ganger blir vi overrasket."),
   ] },
-{ navn: "Nå øver små venner", ferd: ["sf2-himmel"], antall: 1, inn: [
+{ navn: "Nå øver små venner", ferd: ["sf2-himmel"], antall: [1, 1, 0, 1, 1], inn: [
     "Ei dame i gul vest kommer syklende nedover Havnegata. Under armen har hun et papir som er rullet sammen. «Ingeborg fra kommunen», sier hun. «Er det dere som har spørsmål?»",
     "Papiret er et **kart** over tomta. Et kart er en tegning av et sted, sett rett ovenfra.",
     { f: tomtkart({ ekstra: navnpaa() }), t: "Tomta sett fra lufta. Hvor er skogen? Hvor bor Arne?" },
@@ -267,24 +273,27 @@ return [
     "Nord, øst, sør og vest er **himmelretninger**. Se på kompassrosa oppe i hjørnet av kartet. Den viser hvilken vei de går. Begynn øverst, gå rundt samme vei som klokka, og si: «**N**å **ø**ver **s**må **v**enner!»",
     { f: regla(), t: "De første bokstavene er N, Ø, S og V." },
     { eks: "Hvordan går vi fra skiltet til epletreet?", f: tomtkart({ vei: [[2, 3], [4, 3], [4, 1]], rosa: true }), los: ["Sett fingeren på skiltet.", "Treet er lenger til høyre på kartet. Det er **øst**. Gå **2 ruter mot øst**.", "Treet er også lenger opp på kartet. Det er **nord**. Gå **2 ruter mot nord**.", "Framme! Hjemveien er motsatt: 2 ruter mot **sør**, og så 2 ruter mot **vest**."] },
+    "Et kart har ofte en **tegnforklaring**. Den sier hva de små tegnene betyr. Finner du alle seks på kartet?",
+    { f: tegnforkl(), t: "Tegnforklaringen til kartet over tomta" },
     { feil: "Nord er rett fram. Når jeg snur meg, flytter nord seg også.", rett: "Høyre og venstre flytter seg når du snur deg. Nord gjør ikke det. Nord er alltid på samme sted." },
     "### Sola er et kompass",
     { rad: [{ f: solkart("morgen"), t: "**Om morgenen** står sola i øst. Skyggen peker mot vest." }, { f: solkart("dag"), t: "**Midt på dagen** står sola i sør. Skyggen peker mot nord." }, { f: solkart("kveld"), t: "**Om kvelden** står sola i vest. Skyggen peker mot øst." }] },
     { tenk: "Blokka står øst for tomta. Når på dagen ligger den store skyggen fra blokka over gresset?", svar: "Om morgenen. Da står sola i øst, bak blokka, og skyggen peker mot vest, rett inn over tomta." },
     { visste: "Nåla i et kompass er en liten magnet. Jorda er også en magnet, en kjempestor en. Derfor peker nåla alltid mot nord." },
     { les: "Skatten på tomta", av: "Les selv", tekst: "Una gir Selma en lapp.\n\n**Stå ved steinen.**\n**Gå 2 ruter mot vest.**\n**Gå 2 ruter mot nord.**\n\nSelma går. Hun teller høyt.\n\n«Her er det!» roper hun, og så setter hun seg.\n\n«AU!»\n\n«Ja», sier Una. «Der bor det noen.»" },
+    { f: maurrumpe(), t: "Hvem er det som bor her?" },
     { gjor: "Gå ut midt på dagen når sola skinner. Snu ryggen til sola. Nå peker nesa og skyggen din mot **nord**! Legg en pil av pinner på bakken. Hva ligger nord for huset ditt? Hva ligger sør?", navn: "Finn nord hjemme" },
   ], oppg: [
     O(1, "Skriv N, Ø, S og V i rutene. Husk regla!", tomrose(), "Øverst N, til høyre Ø, nederst S og til venstre V"),
-    O(2, "Følg veien med fingeren. Hva finner du?\n- Stå ved den rustne greia. Gå 3 ruter mot øst.\n- Stå ved skiltet. Gå 2 ruter mot vest.\n- Stå ved steinen. Gå 1 rute mot nord og 1 rute mot vest.", tomtkart(), "Epletreet, bringebærbusken og epletreet én gang til"),
+    O(2, "Følg veien med fingeren. Hva finner du?\n- Stå ved den rustne greia. Gå 3 ruter mot øst.\n- Stå ved skiltet. Gå 2 ruter mot vest.\n- Stå ved steinen. Gå 1 rute mot nord og 1 rute mot vest.", mindre(tomtkart(), 380), "Epletreet, bringebærbusken og epletreet én gang til"),
     { grad: 3, sp: "Selma står ved bringebærbusken og vil til steinen. Skriv eller si veien. Bruk kartet over.", linjer: 1, svar: "5 ruter mot øst og 1 rute mot nord" },
-    O(4, "Hvor på tomta bør det stå en benk, hvis noen vil sitte i sola **om morgenen**? Sett kryss på kartet, og forklar.", tomtkart({ ruter: false }), "Langt mot vest, ved huset til Arne. Om morgenen ligger skyggen fra blokka over den østlige delen."),
+    O(4, "Noen vil sitte på en benk i sola **om morgenen**. Hvor på tomta bør benken stå? Se på kartet, og forklar.", "", "Langt mot vest, ved huset til Arne. Om morgenen ligger skyggen fra blokka over den østlige delen."),
     O(5, "Lag din egen skattejakt til en venn. Velg et sted på kartet der skatten er. Skriv tre linjer: hvor vennen skal starte, og hvor mange ruter det er mot nord, sør, øst eller vest.", "", "Prøv den selv først. Kommer du til riktig rute, virker den."),
   ] },
 { navn: "Norge på gjerdet", ferd: ["sf2-norge"], antall: 1, inn: [
     "Ingeborg har med to kart til. De er store som dører. «Alle i gata skal få si hva de mener om tomta», sier hun. «Da må vi vite hvem som bor her.» Barna henger kartene på gjerdet. Mira finner fram en eske med nåler.",
     { f: gjerdekart(), t: "Alle som går forbi, får sette ei nål der de kommer fra." },
-    "Det ene kartet viser **Norge**. Norge er langt og smalt, med hav på den ene siden og naboland på den andre.",
+    "Det ene kartet viser **Norge**. Norge er langt og smalt, med hav på den ene siden og naboland på den andre. Den lengste elva heter Glomma.",
     { f: norgekart(), t: "Fire nåler i Norge" },
     "Odd setter nåla si i **Bergen**. Den byen ligger i vest. Berit setter sin i **Trondheim**, omtrent midt i landet. Søstera til áhkku bor i **Tromsø**, langt mot nord. Læreren er født i **Oslo**. Oslo er **hovedstaden** i Norge.",
     { rad: byer().slice(0, 2) },
@@ -292,7 +301,7 @@ return [
     { feil: "Nord er opp, så i Nord-Norge er det oppoverbakke hele veien.", rett: "Nord er en retning, ikke opp i lufta. Nord er bare øverst på **kartet**." },
     { visste: "Norge er så langt at hvis vi kunne snu det rundt på den sørligste spissen, ville det rekke nesten helt til Roma i Italia!" },
     "### Naboene til Norge",
-    "**Sverige**, **Finland** og **Russland** ligger øst for Norge. Dit kan du gå på bena. Til **Danmark** må du over havet mot sør. Norge, Sverige, Danmark, Finland og Island kaller vi **Norden**.",
+    "**Sverige**, **Finland** og **Russland** ligger øst for Norge. Der går grensen gjennom skog, fjell og elver. Til **Danmark** må du over havet mot sør. Norge, Sverige, Danmark, Finland og Island kaller vi **Norden**.",
     { f: nordenkart(), t: "Landene i Norden" },
     { tenk: "Hvilken by er nærmest Oslo: Stockholm i Sverige eller Tromsø i Norge?", svar: "Stockholm! Til Tromsø er det nesten tre ganger så langt. Så langt er Norge." },
     { les: "Den siste nåla", av: "Les selv", tekst: "Arne står lenge med nåla.\n\n«Jeg har ikke flyttet», sier han. «Jeg bor der jeg ble født.»\n\n«Da skal nåla stå **her**», sier Una.\n\nHun setter den i Havna.\n\nÉn nål kan være kort reist og like viktig." },
@@ -303,20 +312,21 @@ return [
     O(4, "Bussjåføren skal kjøre fra Bergen til Oslo, så til Trondheim og til slutt til Tromsø. Hvilken himmelretning kjører bussen mest i hver gang? Bruk kartet med tallene.", "", "Fra Bergen til Oslo: øst. Fra Oslo til Trondheim: nord. Fra Trondheim til Tromsø: nord, og litt øst."),
     O(5, "Ada, Per og Sami bor i Bergen, Trondheim og Tromsø. Ada bor lenger nord enn Per. Sami bor lenger sør enn Per. Hvem bor hvor?", "", "Ada bor i Tromsø, Per i Trondheim og Sami i Bergen. Per må være i midten."),
   ] },
-{ navn: "Hele verden på gjerdet", ferd: ["sf2-verden"], antall: 1, inn: [
+{ navn: "Hele verden på gjerdet", ferd: ["sf2-verden"], antall: [1, 1, 1, 1, 0], inn: [
     "Det andre kartet viser hele **verden**. Landene ligger i **verdensdeler**. Vi pleier å si at det er sju: Europa, Asia, Afrika, Nord-Amerika, Sør-Amerika, Oseania og Antarktis. Antarktis er land som er dekket av is, helt i sør. Det er så langt sør at det ikke fikk plass på kartet vårt.",
-    { f: verdensdeler(), t: "Seks av de sju verdensdelene. Norge ligger øverst i Europa." },
-    "Nålene kommer på plass. Farfar til Omar vokste opp i **Syria**, og bà vokste opp i **Vietnam**. Begge landene ligger i Asia. Mams til Ella er født i **Ghana** i Afrika. Bussjåføren er født i **Chile** i Sør-Amerika. Læreren har ei søster i **Australia**. Det ligger i Oseania.",
-    { f: nalkart(), t: "Nålene fra Havnegata. Men hva gjør den ene ute i havet?" },
+    { f: mindre(verdensdeler(), 580), t: "Seks av de sju verdensdelene. Norge ligger øverst i Europa." },
+    "Farfar til Omar vokste opp i **Syria**, og bà vokste opp i **Vietnam**. Begge landene ligger i Asia. Mams til Ella er født i **Ghana** i Afrika. Bussjåføren er født i **Chile** i Sør-Amerika. Læreren har ei søster i **Australia**. Det ligger i Oseania.",
+    { f: mindre(nalkart(), 580), t: "Nålene fra Havnegata. Men hva gjør den ene ute i havet?" },
     { les: "Nåla til Selma", tekst: "Selma går fram og tilbake foran kartet. Alle de andre nålene står på land.\n\n«Hvor er du fra?» spør Omar.\n\n«Derfra.» Selma peker midt i det blå.\n\n«Men der er det jo ingenting», sier Leo.\n\n«Ingenting?» Selma blir så forbauset at lua sklir ned over øynene. «Der er tangskogen der jeg lærte å svømme. Der er steinen der mormor sang. Der er **silda**!»\n\nLeo ser på kartet én gang til. Det er mye blått på det. Det er mye mer blått enn av alt annet.\n\n«Unnskyld», sier han. «Jeg trodde det var tomt.»\n\nSelma setter nåla si midt i havet. Så blir hun stående og se bort på tomta med det høye gresset.\n\n«Er dere sikre på at **den** er tom?» spør hun." },
-    { feil: "Afrika er et land.", rett: "Afrika er en **verdensdel** med over 50 land. Ghana, Kenya og Marokko er tre av dem." },
+    { feil: "Afrika er et land.", rett: "Afrika er en **verdensdel** med over 50 land. Ghana er ett av dem. Nigeria er et annet, og der ligger storbyen Lagos." },
     "### De store havene",
-    "**Atlanterhavet** ligger mellom Europa og Amerika. **Stillehavet** er størst av alle. **Indiahavet** ligger mellom Afrika og Australia.",
-    { f: havkart(), t: "Tre store hav" },
+    "**Atlanterhavet** ligger mellom Europa og Amerika. **Stillehavet** er størst av alle. **Indiahavet** ligger mellom Afrika og Australia. Rundt Nordpolen ligger **Nordishavet**, som er dekket av is om vinteren.",
+    { f: mindre(havkart(), 580), t: "Tre store hav" },
     { visste: "Tenk deg at du deler hele jorda i ti like store biter. Da er sju av dem hav!" },
     "### Rund jord, flatt kart",
     { f: globus(), t: "En globus er rund, slik jorda er. Et kart er flatt, så det får plass på et gjerde." },
     { gjor: "Tegn to eller tre land på en appelsin med tusj. Skrell den så hele skallet henger sammen. Prøv å legge skallet helt flatt. Hva skjer med landene? Derfor er det vanskelig å lage kart over hele jorda.", f: appelsin(), navn: "Skrell verden" },
+    { gjor: "Nå skal du få din egen tomt å tenke på!\n\n- Finn et sted i nærheten av der du bor som er kjedelig, eller som ingen bruker: et hjørne av skolegården, en plass bak blokka, en bit gress.\n- Tegn et kart over stedet, sett rett ovenfra. Hva er i nord, sør, øst og vest?\n- Skriv tre spørsmål om stedet. Begynn med **hva**, **hvem** og **hvorfor**.", navn: "Din plass: steg 1" },
   ], oppg: [
     O(1, "Hva er minst, og hva er størst? Skriv tallene 1 til 5 i rutene.", bilder(["🌍", () => G(0, 34, .54, hus({ farge: "#ffcf5a" })), "🏙️", ...storrelser().slice(3)], { h: 210, under: "rute", s: 1.15 }), "Huset 1, gata 2, byen 3, Norge 4 og jorda 5"),
     O(2, "I hvilken verdensdel ligger landet? Sett ring. Bruk kartet med nålene.", parvalg([["", ["Vietnam", "Asia", "Europa"]], ["", ["Ghana", "Oseania", "Afrika"]], ["", ["Chile", "Sør-Amerika", "Asia"]], ["", ["Norge", "Afrika", "Europa"]]].map(([p, [a, b, c]]) => [() => TX(0, 12, a, { s: 32 }), [b, c]]), { h: 92, s: 36 }), "Vietnam: Asia. Ghana: Afrika. Chile: Sør-Amerika. Norge: Europa."),
