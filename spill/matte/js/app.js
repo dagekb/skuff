@@ -20,7 +20,7 @@ const utregning = t => slikt(t) === medSvar(t) ? "" : `<p class="slik">${pynt(sl
 /* ---------- Forsiden ---------- */
 const stjerner = n => `<span class="stj" aria-label="${n} av 3 stjerner">${[1, 2, 3].map(i => `<i class="${i <= n ? "paa" : ""}">★</i>`).join("")}</span>`;
 function forside() {
-  runde = null; const kort = n => `<button class="nivaa" data-nivaa="${n.id}"><span class="e" aria-hidden="true">${n.ikon}</span><span class="t"><b>${n.navn}</b><span>${n.om}</span>${stjerner(S.s[n.id] || 0)}</span></button>`;
+  TIMER.stopp(); runde = null; const kort = n => `<button class="nivaa" data-nivaa="${n.id}"><span class="e" aria-hidden="true">${n.ikon}</span><span class="t"><b>${n.navn}</b><span>${n.om}</span>${stjerner(S.s[n.id] || 0)}</span></button>`;
   $("nivaaer").innerHTML = NIVAAER.filter(n => !n.tema).map(kort).join(""); $("deler").innerHTML = NIVAAER.filter(n => n.tema).map(kort).join(""); $("bokantall").textContent = `${samlet()} av 100 ruter`; $("bokstrek").style.width = samlet() + "%"; vis("s-oppsett");
 }
 
@@ -29,9 +29,9 @@ function forside() {
 const vekt = t => { const k = tabellrute(t); return !k ? 1 : 1 + (S.ok[k] ? 0 : 2) + Math.max(0, (S.feil[k] || 0) - (S.ok[k] || 0)) * 1.5; };
 function start(id, liste) { const n = NIVAAER.find(x => x.id === id); runde = { n, liste: liste || lagRunde(n, PER, vekt), i: 0, poeng: 0, bom: [], ny: 0, ov: !!liste, svart: false }; lyd(); vis("s-spill"); sporsmal(); }
 function sporsmal() {
-  const r = runde, k = r.liste[r.i], n = r.n; Object.assign(r, { k, svart: false, hint: [], feil: [], fjernet: [], tekst: {}, verdt: FULL, valg: n.skriv ? null : lagSvar(k, n.valg) });
+  const r = runde, k = r.liste[r.i], n = r.n; Object.assign(r, { k, svart: false, ute: 0, hint: [], feil: [], fjernet: [], tekst: {}, verdt: FULL, valg: n.skriv ? null : lagSvar(k, n.valg) });
   $("prikker").innerHTML = r.liste.map((x, i) => `<i class="${i < r.i ? (r.bom.includes(x) ? "bom" : "ok") : i === r.i ? "naa" : ""}"></i>`).join(""); $("prikker").setAttribute("aria-label", `Stykke ${r.i + 1} av ${r.liste.length}`); $("poeng").textContent = r.poeng; $("tavle").innerHTML = tavle(k); $("sporsmal").textContent = sporsmalet(k); $("svar").innerHTML = ""; $("svar").hidden = true; $("hint").hidden = false; tegnValg(); tegnHint(); scrollTo(0, 0);
-  if (n.skriv) $("skriv").focus({ preventScroll: true }); lesSporsmal();
+  if (n.skriv) $("skriv").focus({ preventScroll: true }); lesSporsmal(); TIMER.start(() => svar(null, true));
 }
 const opplest = (t, valg) => { const s = uttale(t); return (t.includes("x") ? `Hva er x når ${s}?` : t.includes("?") ? s + "?" : `Hva er ${s.replace(/^./, c => c.toLowerCase())}?`) + (valg ? " " + valg.join(", ").replace(/, ([^,]*)$/, " eller $1") + "?" : ""); };
 const lesSporsmal = alltid => { const r = runde; if (r) si(opplest(r.k, r.valg && r.valg.filter(x => !r.fjernet.includes(x) && !r.feil.includes(x))), alltid); };
@@ -53,17 +53,18 @@ function tegnHint() {
 }
 function brukHint(id) { const r = runde, h = HINT[id]; if (!r || r.svart || r.hint.includes(id) || !h.kan(r)) return; r.tekst[id] = h.tekst(r.k); r.hint.push(id); if (h.gjor) h.gjor(r); r.verdt = Math.max(1, r.verdt - 1); tone(520, 0, .1, .12, "triangle"); if (id === "fjern") tegnValg(); tegnHint(); if (!h.html) si(uttale(r.tekst[id])); }
 
-/* ---------- Svaret ----------  Feil én gang: prøv igjen for ett poeng. Feil to ganger: svaret vises. */
+/* ---------- Svaret ----------  Feil én gang: prøv igjen for ett poeng. Feil to ganger, eller tiden er ute: svaret vises. */
 // Teller for gangetabellen. Svarer med hvor mange nye ruter det ble (7 · 8 og 8 · 7 er det samme stykket).
 function tell(t, ok) { const k = tabellrute(t), for_ = samlet(); if (!k) return 0; const o = S[ok ? "ok" : "feil"]; o[k] = (o[k] || 0) + 1; lagre(); if (ok) mynter(); return samlet() - for_; }
-function svar(x) {
+function svar(x, ute) {
   const r = runde; if (!r || r.svart) return; const rett = fasit(r.k), ok = x === rett;
-  if (!ok) { r.feil.push(x); r.verdt = 1; if (!r.bom.includes(r.k)) { r.bom.push(r.k); tell(r.k, false); } PIP.pass(); vibrer(80); if (r.feil.length < 2 && (!r.valg || r.valg.length - r.fjernet.length - r.feil.length > 1)) { tegnValg(); tegnHint(); const b = $("tavle"); b.classList.remove("rist"); void b.offsetWidth; b.classList.add("rist"); if (!r.valg) $("skriv").focus({ preventScroll: true }); return; } }
-  r.svart = true; const p = ok ? r.verdt : 0; r.poeng += p; if (ok) { PIP.riktig(); if (!r.feil.length) r.ny += tell(r.k, true); }
+  if (!ok) { if (!ute) r.feil.push(x); r.verdt = 1; if (!r.bom.includes(r.k)) { r.bom.push(r.k); tell(r.k, false); } PIP.pass(); vibrer(80); if (!ute && r.feil.length < 2 && (!r.valg || r.valg.length - r.fjernet.length - r.feil.length > 1)) { tegnValg(); tegnHint(); const b = $("tavle"); b.classList.remove("rist"); void b.offsetWidth; b.classList.add("rist"); if (!r.valg) $("skriv").focus({ preventScroll: true }); return; } }
+  TIMER.stopp(); r.svart = true; r.ute = ute ? Date.now() : 0; const p = ok ? r.verdt : 0; r.poeng += p; if (ok) { PIP.riktig(); if (!r.feil.length) r.ny += tell(r.k, true); }
   tegnValg(); $("tavle").innerHTML = tavle(r.k, true); $("hint").hidden = true; $("poeng").textContent = r.poeng; const s = $("svar"), siste = r.i + 1 >= r.liste.length; s.hidden = false; s.className = "box svar " + (ok ? "ok" : "bom");
-  s.innerHTML = `<div class="rad1"><p class="dom">${ok ? "Riktig!" : `Svaret er ${rett}`}${p ? ` <b>+${p}</b>` : ""}</p><button class="big teal" id="neste">${siste ? "Se resultatet" : "Neste"}</button></div>${ok && !r.hint.length && !r.feil.length ? utregning(r.k) : forklart(r.k)}`; $("neste").focus({ preventScroll: true }); const b = s.getBoundingClientRect(); if (b.top + 90 > innerHeight) s.scrollIntoView({ block: "nearest", behavior: rolig() ? "auto" : "smooth" }); si(ok ? "Riktig!" : "Svaret er " + rett);
+  s.innerHTML = `<div class="rad1"><p class="dom">${ok ? "Riktig!" : `${ute ? "Tida gikk ut. " : ""}Svaret er ${rett}`}${p ? ` <b>+${p}</b>` : ""}</p><button class="big teal" id="neste">${siste ? "Se resultatet" : "Neste"}</button></div>${ok && !r.hint.length && !r.feil.length ? utregning(r.k) : forklart(r.k)}`; $("neste").focus({ preventScroll: true }); const b = s.getBoundingClientRect(); if (b.top + 90 > innerHeight) s.scrollIntoView({ block: "nearest", behavior: rolig() ? "auto" : "smooth" }); si(ok ? "Riktig!" : (ute ? "Tida gikk ut. " : "") + "Svaret er " + rett);
 }
-function neste() { const r = runde; if (!r || !r.svart) return; r.i++; if (r.i < r.liste.length) sporsmal(); else slutt(); }
+// Et trykk på et svar i det tiden går ut, skal ikke hoppe rett til neste stykke
+function neste() { const r = runde; if (!r || !r.svart || Date.now() - r.ute < 700) return; r.i++; if (r.i < r.liste.length) sporsmal(); else slutt(); }
 const mynter = () => { if (typeof SKATT === "undefined") return; const n = Math.floor(samlet() / 10); let sum = 0; for (let i = 1; i <= n; i++) sum += SKATT.gi(5, "matte", "matte-ruter-" + i * 10) || 0; if (runde) runde.mynt = (runde.mynt || 0) + sum; };
 function slutt() {
   const r = runde, maks = r.liste.length * FULL, andel = r.poeng / maks, st = andel >= .9 ? 3 : andel >= .65 ? 2 : andel >= .35 ? 1 : 0, rekord = !r.ov && r.poeng > (S.r[r.n.id] || 0) && S.r[r.n.id] > 0; let m = r.mynt || 0;
@@ -87,7 +88,7 @@ document.addEventListener("click", e => { const b = e.target.closest("button"); 
 document.addEventListener("submit", e => { if (e.target.id !== "skjema") return; e.preventDefault(); const t = $("skriv").value.replace(/\s/g, ""); if (!/^\d+$/.test(t)) { $("skriv").value = ""; return $("skriv").focus(); } svar(+t); });
 document.addEventListener("keydown", e => { if (e.target.matches("input") || e.ctrlKey || e.metaKey || $("stykkedlg").open || !$("s-spill").classList.contains("on")) return; const r = runde, x = r && r.valg && !r.svart ? r.valg[+e.key - 1] : undefined; if (x !== undefined && !r.feil.includes(x) && !r.fjernet.includes(x)) svar(x); });
 window.SYNK_NYTT = () => { lesAlt(); if (!runde && $("s-oppsett").classList.contains("on")) forside(); };
-forside();
+TIMER.oppsett({ spill: "matte", paa: s => `${s} sekunder på hvert stykke. Går tida ut, får du se svaret.` }); forside();
 
 /* ---------- Flere spillere ----------  Rommene, poengene og tegningen er i /spill/rom.js. Der velger man alltid mellom fire svar, også på Mattemester. */
 ROM.start({

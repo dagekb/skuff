@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/spill/felles.css">
-<link rel="stylesheet" href="/spill/quiz.css?v=1">
+<link rel="stylesheet" href="/spill/quiz.css?v=2">
 <link rel="stylesheet" href="css/stil.css?v=1">
 <style>
 :root{--bg:#b9a7ff;--aksent:#ff4f3b}
@@ -35,6 +35,7 @@
 <section class="screen on" id="s-oppsett">
   <div class="modus" id="modus"></div>
   <div class="modusdel" id="m-alene">
+  <div class="tidvalg" id="tidvalg"></div>
   <div class="nivaaer" id="nivaaer"></div>
   <button class="bokk" id="bokknapp"><b>✖️ Gangetabellen min</b><span id="bokantall"></span><span class="l" aria-hidden="true"><i id="bokstrek"></i></span></button>
   <h2 class="del">Én ting om gangen</h2>
@@ -48,6 +49,7 @@
   <div class="brett">
     <div class="visboks" id="tavle"></div>
     <div class="svarfelt">
+      <div class="tid" id="tid" hidden><span class="l"><i id="tidstrek"></i></span><b id="tidsek" role="timer" aria-label="Sekunder igjen"></b></div>
       <div class="spm"><h2 id="sporsmal"></h2><button class="chip" id="hor" aria-label="Les stykket og svarene høyt">🔊</button></div>
       <div id="valg"></div>
       <div class="hint" id="hint"><p class="small"><b>Trenger du et hint?</b> <span id="verdt"></span>. Hvert hint koster ett.</p><div class="chips" id="hintknapper"></div><div id="hinttekst" aria-live="polite"></div></div>
@@ -78,7 +80,8 @@
 <script src="/barn/skatt.js?v=1"></script>
 <script src="js/oppgaver.js?v=1"></script>
 <script src="/spill/rom.js?v=1"></script>
-<script src="js/app.js?v=1"></script>
+<script src="/spill/timer.js?v=1"></script>
+<script src="js/app.js?v=2"></script>
 <script src="/barn/synk.js?v=4"></script>
 </body>
 </html>

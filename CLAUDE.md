@@ -431,6 +431,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   i 12 sekunder, og den som laster siden på nytt, kommer inn igjen. Delt lenke: `?rom=<kode>`. En kode til et annet spill sender videre dit.
 - Ingen innlogging. Bare kallenavn, figur og svar lagres. Rommet slettes når alle har gått ut, ellers når det har stått ubrukt i tre timer og noen lager et nytt.
   Navn og figur huskes på enheten i `spill-meg`. Riktige svar i et rom teller også i flaggboka og gangetabellen.
+- Timer når man spiller alene (eieren ba om den 23. desember 2026): `spill/timer.js` (`TIMER`) med Av, 10, 20, 30 eller 60 sekunder på hver oppgave, av fra start og husket
+  per spill på enheten (`flagg-timer`, `matte-timer`). Går tiden ut, vises svaret, og oppgaven teller som bom. Rommene har sin egen klokke.
 - Lokalt bruker siden `http://<vert>:8099/spillrom.php`, med `varsel_opphav` i `_config.php`.
 
 ### Puslespill (skuff.no/spill/puslespill/)
