@@ -1,11 +1,11 @@
 /* Lager bok/liste.js, som bokhylla leser: node skolen/bok/lag-liste.js
    Kjør etter alle endringer i bok/innhold/, og etter lag-pdf.js --ferdig (som skriver sidetall i pdf.json og forsidene i forsider/).
-   --publiser tar bare med bøkene som har ferdig PDF. Bruk det når sidene skal ut på nettet mens andre bøker fortsatt skrives. */
+   --publiser tar bare med bøkene som har ferdig PDF. Bruk det når sidene skal ut på nettet mens andre bøker fortsatt skrives. --ingen gir en tom liste, og da viser Skolen ingen lenker til lærebøker. */
 const fs = require("fs"), path = require("path"), crypto = require("crypto"), last = require("./last"), her = f => path.join(__dirname, f), hash = f => crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex").slice(0, 8);
 const tall = fs.existsSync(her("pdf.json")) ? JSON.parse(fs.readFileSync(her("pdf.json"), "utf8")) : {}, ut = [];
 const bare = process.argv.includes("--publiser");
 for (const id of last.liste()) {
-  if (bare && !tall[id]) continue;
+  if (bare && !tall[id] || process.argv.includes("--ingen")) continue;
   let b; try { b = last(id); } catch (e) { console.log(`Hopper over ${id}, som ikke kan leses ennå: ${e.message}`); continue; }
   const K = bokKap(b), filer = fs.readdirSync(her("innhold")).filter(f => new RegExp(`^${id}[b-e]?\\.js$`).test(f)).sort((a, c) => a.length - c.length || (a < c ? -1 : 1)), tekst = filer.map(f => fs.readFileSync(her("innhold/" + f), "utf8")).join("\n");
   const planene = new Set(K.flatMap(k => k.del.flatMap(d => (d.ferd || []).flatMap(x => (FERD[x].tegn || []).map(t => t === "kart" ? "kart" : "tegn/" + t)))));
