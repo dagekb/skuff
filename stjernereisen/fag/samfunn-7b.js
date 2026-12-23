@@ -119,7 +119,7 @@ kommunestyret # de folkevalgte i en kommune`,
 3 # Hva skjer hvis Stortinget vedtar mistillit mot regjeringen? # Regjeringen må gå av # Stortinget må gå av|Kongen må gå av|Det blir valg dagen etter # Regjeringen kan bare styre så lenge flertallet på Stortinget godtar den. I Norge kan det ikke bli nytt stortingsvalg før de fire årene er gått. # Hvem er det de ikke har tillit til?
 3 # Kommunen vil legge ned et bibliotek. Hvem bør du skrive til? # Politikerne i kommunestyret # Statsministeren på kontoret sitt|Dommerne i Høyesterett|Generalsekretæren i FN # Biblioteket er kommunens ansvar. Da er det kommunestyret som bestemmer. # Hvem bestemmer over biblioteket der du bor?
 3 # Hvorfor slår flere partier seg ofte sammen i Norge? # Ett parti får sjelden flertall alene # Loven sier at alle må være enige|Ingen partier har egne meninger|Det er ikke plass til alle partiene # Når partier styrer sammen, kalles det en koalisjon. Da må alle gi og ta. # Hvor mange mandater trengs for flertall?
-3 # Kan statsministeren bestemme hvem som skal i fengsel? # Nei, det er bare domstolene som dømmer # Ja, hvis politiet er enig med ham|Ja, men bare når det er krise|Nei, det er kongen som bestemmer det # Slik er makten delt. Politikere skal ikke bestemme over dommerne. # Hvem har den dømmende makten? # tredelt
+3 # Kan statsministeren bestemme hvem som skal i fengsel? # Nei, det er bare domstolene som dømmer # Ja, hvis politiet er enig i det|Ja, men bare når det er krise|Nei, det er kongen som bestemmer det # Slik er makten delt. Politikere skal ikke bestemme over dommerne. # Hvem har den dømmende makten? # tredelt
 3 # Hva er sperregrensen på 4 prosent? # Partier over grensen kan få utjevningsmandater # Partier må ha minst fire medlemmer for å stille|Bare 4 prosent av folket får lov til å stemme|Alle partier må gi fra seg 4 prosent av stemmene # Et parti under grensen kan likevel vinne mandater direkte i et valgdistrikt. # Den handler om de 19 ekstra plassene.
 4 # Regjeringen vil bygge en ny vei, men Stortinget sier nei til pengene. Hva skjer? # Veien blir ikke bygd nå # Regjeringen bygger den likevel|Domstolene betaler for veien|Kongen bestemmer hvem som vinner # Stortinget bestemmer over pengene. Regjeringen må overbevise flertallet eller endre planen. # Hvem bestemmer over statsbudsjettet?
 4 # Hvorfor har Finnmark flere representanter enn folketallet alene skulle tilsi? # Store områder med få folk skal også bli hørt # Folk i Finnmark stemmer to ganger hver|Finnmark har flest innbyggere i Norge|Det var en feil som ingen har oppdaget # I Norge teller både antall mennesker og hvor stort distriktet er. Noen synes det er rettferdig, andre at hver stemme burde telle helt likt. # Hvem ville ellers bestemt nesten alt?
@@ -228,7 +228,7 @@ dom # det en domstol bestemmer`,
 4 # Gutten skrev dette etter å ha møtt eieren av jakka. Hva har han lært? # Hvordan det var for henne # Hvordan man slipper unna|At jakker er dyre å kjøpe|At tyveri er lov under 15 # I konfliktrådet får den som gjorde noe galt, høre hva det førte til. Det gjør at mange ikke gjør det igjen. # Hva skriver han om henne? # gutt
 4 # Hva er en fordel med konfliktrådet sammenlignet med en bot? # Den som ble rammet, får svar og en unnskyldning # Den som gjorde det, slipper å tenke mer på saken|Det blir alltid bestemt at begge har like mye skyld|Det koster mye mer og tar derfor lengre tid # Bot kan være riktig i noen saker, men den gir ikke offeret noen forklaring. # Hva trenger den som ble rammet?
 4 # Reglene i kommunen gjelder også for ordføreren. Hvorfor er det viktig? # Alle skal være like for loven # Ordføreren er strengere enn andre|Ordføreren har laget alle lovene|Ordføreren bor i kommunen selv # Kan de mektige bryte lover uten straff, mister folk tilliten. # Hva hvis den som styrer, slapp unna?
-4 # Hva er et eksempel på at en **norm** har endret seg i Norge? # Før var det vanlig å røyke på kafé, nå synes folk det er rart # Før måtte alle stoppe på rødt lys, nå er det valgfritt|Før var det forbudt å stjele, nå er det bare uhøflig|Før gikk barn på skole, nå er det ingen som gjør det # Røyking inne ble også forbudt i 2004. Lover og normer påvirker hverandre. # Hva reagerer folk på i dag som var helt vanlig for femti år siden?
+4 # Hva er et eksempel på at en **norm** har endret seg i Norge? # Før var det vanlig å røyke på kafé, nå synes folk det er rart # Før måtte alle stoppe på rødt lys, nå er det valgfritt|Før var det forbudt å stjele, nå er det bare uhøflig|Før gikk barn på skole, nå er det ingen som gjør det # Røyking på kafeer og restauranter ble forbudt i 2004. Lover og normer påvirker hverandre. # Hva reagerer folk på i dag som var helt vanlig for femti år siden?
 4 # En venn har tatt noe i butikken og ber deg holde tett. Hva er en god måte å tenke på? # Jeg kan være en venn og likevel si at det var galt # Venner må alltid dekke over hverandre, uansett sak|Det er bare butikkens problem, så jeg glemmer det|Jeg bør legge det ut på nettet så alle får vite det # Du kan hjelpe vennen med å si fra selv, eller snakke med en voksen. Å henge noen ut gjør det verre. # Hva hjelper vennen din på lang sikt?
 5 # Et land har en lov som sier at bare menn kan gå på skole. Kvinner åpner en hemmelig skole. Hva viser det? # At en lov kan være urettferdig # At alle lover er rettferdige|At normer er sterkere enn lover|At kvinner ikke bryr seg om skole # Lovlig og riktig er ikke alltid det samme. Mange av lovene våre er blitt bedre fordi noen protesterte. # Hva sier menneskerettighetene om skole?
 5 # Klassen vil lage en regel om bursdager, fordi noen aldri blir bedt. Hvilken regel virker best? # Inviter alle, eller bare noen få, og ikke del ut kort i klassen # Det er forbudt for alle i klassen å feire bursdag noen gang|Bare den som har fått en invitasjon, må gi en invitasjon tilbake|Alle kan gjøre som de vil, så lenge ingen voksne får vite om det # En god regel løser problemet, er mulig å følge og er rettferdig. # Hvilken regel løser problemet uten å skape et nytt?
@@ -277,13 +277,13 @@ dom # det en domstol bestemmer`,
 5 # En konsekvens kan være at andre mister tilliten til deg. # Den eneste konsekvensen av et lovbrudd er fengsel.`,
   K: `2 # Noen stjeler en sykkel. Sett i rekkefølge. # Eieren anmelder tyveriet|Politiet undersøker saken|Den mistenkte møter i retten|Dommeren bestemmer straffen # Hvem må si fra først?
 3 # Et møte i konfliktrådet. Sett i rekkefølge. # Begge sier ja til å møtes|Begge forteller hva som skjedde|De blir enige om hvordan det skal gjøres godt igjen|Avtalen blir skrevet under og fulgt # Det er frivillig. Hva må de si ja til først? # En megler hjelper dem hele veien.
-4 # Hvordan kan en norm bli til en lov? Sett i rekkefølge. # Folk begynner å reagere på røyking inne|Forskere viser at røyken er farlig for andre|Stortinget diskuterer et forbud|Røyking på kafé blir forbudt # Først endrer folks meninger seg. # Forbudet mot røyking på serveringssteder kom i 2004.
+4 # Hvordan kan en norm bli til en lov? Sett i rekkefølge. # Forskere viser at røyken også skader andre|Flere og flere reagerer når noen røyker inne|Stortinget diskuterer et forbud|Røyking på kafé blir forbudt # Det begynner med ny kunnskap. # Forbudet mot røyking på serveringssteder kom i 2004.
 5 # Klassen skal lage en god regel. Sett arbeidet i rekkefølge. # Finne ut hva problemet er|Høre hva alle mener|Skrive en tydelig regel|Prøve regelen en måned|Endre den hvis den ikke virker # Hva må dere vite før dere skriver noe? # Lover blir laget på nesten samme måte.`,
   L: `1 # En [lov|norm] er vedtatt av Stortinget. En [norm|lov] er ikke skrevet ned. # Begge sier noe om hvordan vi bør oppføre oss.
 2 # Politiet [etterforsker|dømmer], og domstolen [dømmer|etterforsker]. # Det er viktig at ikke den samme gjør begge deler.
 3 # Alle regnes som [uskyldige|skyldige] til det motsatte er [bevist|påstått]. # Et rykte er ikke nok.
 4 # En bot går til [staten|offeret], mens erstatning går til [offeret|staten]. # Den ene er straff, den andre skal dekke skaden.
-5 # En lov er [rettferdig|billig] når den gjelder [likt|ulikt] for alle, og når den er [kjent|hemmelig] på forhånd. # Ellers kan ingen stole på den.`
+5 # En god lov gjelder [likt|ulikt] for alle, er [kjent|hemmelig] på forhånd og [beskytter|skremmer] folk. # Ellers kan ingen stole på den.`
 });
 
 /* ============================== SAMENE: HISTORIE OG RETTIGHETER ============================== */
@@ -330,12 +330,12 @@ revitalisering # å få et truet språk til å leve igjen`,
 3 # Hvorfor sluttet mange samiske foreldre å snakke samisk med barna? # De ville spare dem for å bli straffet og plaget # De syntes at norsk hørtes finere ut enn samisk|De hadde glemt språket etter en lang reise|De fikk betalt av skolen for hver norske setning # Foreldrene gjorde det av omsorg. Likevel ble resultatet at språket forsvant i mange familier. # Hva hadde de selv opplevd på skolen? # skole1905
 3 # Hva handlet Alta-saken om? # Protester mot å bygge ut en elv # En krangel om hvor Sametinget skulle ligge|Et forslag om å flytte byen Alta til Finland|Et møte om samefolkets dag og flagget # Utbyggingen truet reinbeite og laks. Noen sultestreiket foran Stortinget i 1979. # Byen har navn etter noe som renner der.
 3 # Hva ble **resultatet** av Alta-saken? # Kraftverket kom, men samene fikk flere rettigheter # Kraftverket ble stoppet, og elva ble vernet|Alle samer flyttet fra Finnmark til Sverige|Norge gikk ut av FN etter protestene # Saken gjorde at mange fikk øynene opp for samiske rettigheter. Få år senere kom sameloven og Sametinget. # Man kan tape en sak og likevel vinne noe viktig.
-3 # Hva sier Grunnloven om samene? # Staten skal legge til rette for samisk språk og kultur # Samene skal styre over hele landet hver sommer|Samene skal lære norsk før de kan stemme|Staten kan ikke bestemme noe nord for Trondheim # Paragrafen kom inn i 1988 og står i dag i § 108. # Hva var det staten ødela før, og må ta vare på nå?
+3 # Hva sier Grunnloven om samene? # Staten skal legge til rette for samisk språk og kultur # Alle elever i Norge skal lære samisk på skolen|Samene skal lære norsk før de kan stemme|Staten kan ikke bestemme noe nord for Trondheim # Paragrafen kom inn i 1988 og står i dag i § 108. # Hva var det staten ødela før, og må ta vare på nå?
 3 # Hvem kan stemme ved valget til Sametinget? # Samer over 18 år som står i manntallet # Alle som bor i Finnmark og er over 18|Bare samer som driver med rein|Alle som kan snakke samisk flytende # Man må selv melde seg inn i Sametingets valgmanntall. Mange gjør det ikke, så lista viser ikke hvor mange samer det er. # Man må både være same og ha meldt seg på en liste.
-3 # Hvorfor sier vi at samene er **ett folk i fire land**? # Grensene ble trukket tvers gjennom området deres # De flyttet til fire land for å finne arbeid|Det finnes fire forskjellige samiske konger|De har fire ulike pass som de kan velge mellom # Da grensene kom på 1700- og 1800-tallet, levde samene der allerede. # Hva kom først: folket eller grensene? # sapmi
+3 # Hvorfor sier vi at samene er **ett folk i fire land**? # Grensene ble trukket tvers gjennom området deres # De flyttet til fire land for å finne arbeid|Det finnes fire samiske land med egne grenser|De har fire ulike pass som de kan velge mellom # Da grensene kom på 1700- og 1800-tallet, levde samene der allerede. # Hva kom først: folket eller grensene? # sapmi
 4 # Kvinnen forteller om skolen rundt 1930. Hva viser kilden **best**? # Hvordan fornorskingen virket i en familie # Hvor mange samer som gikk på internatskole|Hvem på Stortinget som laget reglene|Hvor mange samiske språk som finnes # En personlig fortelling viser følger av en politikk. For å vite hvor mange det gjaldt, trengs andre kilder. # Handler hun om tall, lover eller sin egen familie? # skole1905
 4 # Regelen fra 1898 og fortellingen fra rundt 1930 handler om det samme. Hva kan du lære av å bruke begge? # Både hva staten bestemte, og hvordan det føltes # At den nyeste kilden alltid er den eneste riktige|At regler på papir aldri blir fulgt av lærere|At begge er skrevet av den samme personen # Lover og regler forteller hva som skulle skje. Folk forteller hva som skjedde. # Hvem snakker i den ene, og hvem i den andre? # instruks
-4 # Hvorfor er det viktig at Stortinget beklaget fornorskingen i 2024? # Staten tar ansvar for uretten # Da blir alt som skjedde, borte|Da må samene betale mindre skatt|Da får alle samisk som første språk # En unnskyldning endrer ikke fortiden, men den kan gi tillit. Mange mener at det også må følges av handling, for eksempel mer språkopplæring. # Hvem var det som hadde gjort noe galt?
+4 # Hvorfor er det viktig at Stortinget beklaget fornorskingen i 2024? # Staten tar ansvar for uretten # Da blir alt som skjedde, borte|Da slipper staten å gjøre noe mer|Da får alle samisk som første språk # En unnskyldning endrer ikke fortiden, men den kan gi tillit. Mange mener at det også må følges av handling, for eksempel mer språkopplæring. # Hvem var det som hadde gjort noe galt?
 4 # Et vindkraftverk skal bygges der en familie har reinbeite. Hvilke hensyn står mot hverandre? # Ren energi og retten til å drive med rein # Retten til å stemme og retten til å lese|Turisme i fjellet og fiske langs kysten|Norsk språk i skolen og samisk språk i skolen # Slike saker har gått helt til Høyesterett. I 2021 slo retten fast at to vindparker på Fosen brøt med rettighetene til reineierne. # Hva får samfunnet, og hva mister familien?
 4 # Noen sier: «Alle samer har rein og bor i lavvo.» Hva er det **beste** svaret? # Det er en fordom. Samer lever på mange måter # Det er riktig, for det så jeg på et postkort|Det var riktig før, men nå er det ingen samer igjen|Det er riktig i Norge, men ikke i Sverige # Lavvoen brukes på tur og ved feiringer. De fleste samer bor i vanlige hus og har andre yrker. # Kan du si at alle i en gruppe gjør det samme?
 5 # Ei jente i Bergen har samisk mor og vil lære samisk på skolen. Hva stemmer? # Hun har rett til det, også i Bergen # Hun må flytte til Karasjok for å få det|Hun må vente til hun har fylt 18 år|Hun kan bare få det hvis hele klassen vil # Samiske elever har rett til opplæring i samisk i hele landet. Ofte skjer det med fjernundervisning på nett. # Gjelder retten bare i Finnmark?
@@ -348,14 +348,14 @@ revitalisering # å få et truet språk til å leve igjen`,
 0 # Man må bruke norsk for å kjøpe jord # Slik var det i Finnmark fra 1902
 0 # Barn blir sendt på internat langt hjemmefra
 0 # Lærere får ekstra lønn når elevene lærer norsk
-0 # Skolebøkene sier at samisk er mindre verdt
+0 # Barn får høre at samisk er mindre verdt enn norsk
 1 # Barnehage der alle snakker samisk
 1 # TV-serier på samisk
 1 # Skilt med både norsk og samisk navn
 1 # Sametinget gir støtte til samiske bøker
 1 # Apper som lærer deg sørsamisk
 1 # Elever får samisk som fag på skolen
-1 # Artister joiker på store scener # 2` }],
+1 # Artister joiker på store scener # # 2` }],
   S: `1 # Samene er et urfolk. # Samene kom til Norge på 1900-tallet.
 1 # Sápmi ligger i fire land. # Sápmi er en by i Finnmark.
 2 # Det finnes flere samiske språk. # Alle samer snakker nøyaktig samme språk.
@@ -382,7 +382,7 @@ revitalisering # å få et truet språk til å leve igjen`,
 /* ============================== NASJONALE MINORITETER ============================== */
 const MINO = ["Kvener/norskfinner", "Skogfinner", "Jøder", "Romanifolket/tatere", "Rom"];
 Object.assign(FIG, {
-  minokart: () => F.kart("norge", { punkt: [STED("Vadsø"), STED("Trondheim", "bla"), STED("Oslo", "bla"), [60.75, 12.4, "", "gronn"]], d: 0 }),
+  minokart: () => F.kart("norge", { punkt: [STED("Vadsø"), STED("Trondheim", "bla"), STED("Oslo", "bla"), ["Finnskogen", 60.7, 12.3, "gronn"]], d: 0 }),
   par1814: () => F.kilde("Jøder er fremdeles utelukket fra adgang til riket.", { slag: "lov", tittel: "Fra Grunnloven, 1814", hvem: "omskrevet til moderne norsk. Fjernet i 1851." }),
   sara: () => F.kilde("Bestemor lærte meg å si navnet mitt på kvensk. Mamma forstår bare noen få ord. Nå har jeg kvensk på skolen, og bestemor gråt første gang jeg skrev et kort til henne.", { slag: "intervju", hvem: "elev, 12 år, i Nord-Troms (oppdiktet)" })
 });
@@ -419,52 +419,52 @@ diskriminering # å bli behandlet dårligere på grunn av hvem man er`,
 2 # Hvem kjempet for at jøder skulle få komme til Norge? # Dikteren Henrik Wergeland # Kong Harald Hårfagre|Polfareren Roald Amundsen|Maleren Edvard Munch # Wergeland skrev dikt og forslag til Stortinget. Han døde i 1845 og fikk ikke oppleve at forbudet ble fjernet i 1851. # Han feires også 17. mai.
 2 # Hva heter språket til rom? # Romanes # Rumensk|Romersk|Kvensk # Romanes er i slekt med språk i India, for rom har røtter derfra. Romani er språket til romanifolket/taterne. # Det begynner med navnet på gruppen.
 2 # Hva var typiske yrker for romanifolket/taterne tidligere? # Håndverk og handel på reise # Bankarbeid i de store byene|Arbeid i oljeindustrien|Gruvedrift på Svalbard # De solgte og reparerte ting, lagde kniver og kar, og handlet med hester. Folk på gårdene trengte dem. # De reiste fra gård til gård. Hva trengte folk der?
-3 # Hvorfor ble mange barn av romanifolket tatt fra foreldrene sine? # Staten mente at levemåten deres var feil # Foreldrene ønsket at de skulle bo på barnehjem|Barna ville heller gå på skole i en stor by|Det var en regel som gjaldt alle barn i Norge # Dette var urett, og staten har beklaget. I dag vet vi at det skadet familiene i flere generasjoner. # Hvem bestemte hva som var «riktig» måte å leve på?
+3 # Hvorfor ble mange barn av romanifolket tatt fra foreldrene sine? # Staten mente at levemåten deres var feil # Det var for få leger på stedene der de bodde|Det var krig, og barna måtte i trygghet|Det var en regel som gjaldt alle barn i Norge # Dette var urett, og staten har beklaget. I dag vet vi at det skadet familiene i flere generasjoner. # Hvem bestemte hva som var «riktig» måte å leve på?
 3 # Hva har kvener, skogfinner og samer til felles i historien? # Alle ble utsatt for fornorsking # Alle kom til Norge i 1814|Alle snakker romanes|Alle bodde i Oslo # Barna måtte snakke norsk på skolen, og språkene ble brukt av stadig færre. Stortinget beklaget dette i 2024. # Hva skjedde med språkene deres på skolen?
 3 # Hvorfor må en gruppe ha bodd lenge i landet for å være nasjonal minoritet? # Den er en del av landets historie # Den må ha rukket å bygge egne byer|Bare gamle mennesker kan være med|Man må ha glemt sitt gamle språk # Norge regner omtrent hundre år. Folk som har kommet senere, har også rettigheter, men er ikke nasjonal minoritet. # Hva betyr det at de var med på å bygge landet?
 3 # Hva er en rettighet de nasjonale minoritetene har i dag? # Å ta vare på språket og kulturen sin # Å slippe å følge norske lover|Å få to stemmer hver ved valg|Å bestemme over alle andre skoler # Norge har skrevet under på en europeisk avtale om dette. Rettighetene gjør at alle får samme mulighet til å være seg selv. # Hva var det de ble nektet før?
 3 # Hvorfor bruker vi ofte **to navn**, som «kvener/norskfinner»? # Folk i gruppen foretrekker ulike navn # Det ene navnet er bare for barn|Ingen vet hva gruppen egentlig heter|Det ene navnet er en skrivefeil # Det er god skikk å bruke de navnene folk selv vil ha. # Hvem bør få bestemme hva en gruppe skal kalles?
-3 # Hva skjedde med norske rom i 1934? # De ble nektet å reise hjem til Norge # De fikk sitt eget språk på skolen|De ble bedt om å synge på slottet|De flyttet til Finnmark for å fiske # Mange av dem ble siden drept under krigen. I 2015 beklaget den norske regjeringen. # De var på vei hjem og kom til grensen.
+3 # Hva skjedde med norske rom i 1934? # De ble nektet å reise hjem til Norge # De fikk sitt eget språk på skolen|De fikk hvert sitt hus av staten|De flyttet til Finnmark for å fiske # Mange av dem ble siden drept under krigen. I 2015 beklaget den norske regjeringen. # De var på vei hjem og kom til grensen.
 4 # Eleven forteller om kvensk. Hva viser det at mor bare kan noen få ord? # At språket nesten forsvant på én generasjon # At mor ikke er interessert i språk|At kvensk er for vanskelig for voksne|At bestemor ikke ville lære det bort # Fornorskingen gjorde at mange sluttet å snakke kvensk med barna. Nå kan språket komme tilbake. # Hvem kan språket: bestemor, mor eller barnet? # sara
 4 # Hvorfor bygger noen museer og lager festivaler om minoritetene? # Så historien blir kjent og kulturen holdes levende # Så folk kan se hvordan alle i gruppen ser ut i dag|Så ingen trenger å snakke om det på skolen lenger|Så gruppene kan bo inne på museet hele året # Eksempler er Finnskogdagene og de jødiske museene i Oslo og Trondheim. # Hva skjer med en historie ingen forteller?
 4 # En i klassen sier: «Jøder er rike alle sammen.» Hva er galt med setningen? # Den sier det samme om alle i en gruppe # Den er sann, men litt uhøflig å si høyt|Den mangler et tall på hvor rike de er|Den burde handlet om et annet land # Dette er en gammel fordom som har vært brukt til å spre hat. Folk i en gruppe er like forskjellige som i klassen din. # Kan alle i en gruppe være helt like?
-4 # Hvorfor var det mulig å behandle disse gruppene så urettferdig? # Mange trodde på fordommer og sa ikke fra # Gruppene hadde bedt om å bli behandlet slik|Det fantes ingen lover i Norge på den tiden|De var så mange at de kunne ta over landet # Når flertallet ser ned på en gruppe, kan urett bli til lov. Derfor er det viktig å kjenne historien. # Hva må til for at mange godtar urett?
+4 # Hvorfor var det mulig å behandle disse gruppene så urettferdig? # Mange trodde på fordommer og sa ikke fra # Ingen i Norge visste at gruppene fantes|Det fantes ingen lover i Norge på den tiden|De var så mange at de kunne ta over landet # Når flertallet ser ned på en gruppe, kan urett bli til lov. Derfor er det viktig å kjenne historien. # Hva må til for at mange godtar urett?
 4 # Hva er forskjellen på et **urfolk** og en **nasjonal minoritet**? # Urfolk levde her før statens grenser ble trukket # Urfolk er alltid færre enn hundre mennesker|Nasjonale minoriteter har ingen rettigheter|Det er ingen forskjell, bare to ord for det samme # Samene er urfolk i Norge. Nasjonale minoriteter har også lang historie her, men kom eller fikk sin plass etter at staten Norge var dannet. # Hva kom først: folket eller staten?
-5 # En klasse skal lage en utstilling om rom. Hva bør de gjøre? # Bruke kilder laget av rom selv, og spørre dem # Finne de morsomste ryktene på nettet|Bare skrive om det som har gått galt|Kle seg ut slik de tror at rom ser ut # Den som er fortalt om, bør selv få fortelle. Ellers kan man lett spre fordommer uten å mene det. # Hvem vet mest om hvordan det er å være rom?
+5 # En klasse skal lage en utstilling om rom. Hva bør de gjøre? # Bruke kilder laget av rom selv, og spørre dem # Bruke det første de finner på nettet|Bare skrive om det som har gått galt|Kle seg ut slik de tror at rom ser ut # Den som er fortalt om, bør selv få fortelle. Ellers kan man lett spre fordommer uten å mene det. # Hvem vet mest om hvordan det er å være rom?
 5 # Staten sier unnskyld for noe som skjedde for 80 år siden. Noen mener det er unødvendig. Hva er et godt argument **for** å si unnskyld? # Familiene bærer fortsatt følgene med seg # Alle som gjorde det, lever fortsatt i dag|Da kan vi slutte å lære om det på skolen|Det koster ingenting og gjelder ingen nå # Mistet språk, savn og mistillit går i arv. En unnskyldning sier at uretten var virkelig. # Hvem kan kjenne på dette i dag?
-5 # Hvilket tiltak er **best** for å bevare kvensk? # Tilby kvensk i barnehage og skole # Trykke én kvensk bok og låse den inne|Be de gamle om å snakke saktere|Sette opp et skilt om at språket er dødt # Språk overlever når barn bruker dem sammen med andre. # Hvilket tiltak gir flest unge som snakker språket?
+5 # Hvilket tiltak er **best** for å bevare kvensk? # Tilby kvensk i barnehage og skole # Trykke én kvensk bok og låse den inne|Be de gamle om å snakke saktere|Sette opp et skilt om at språket fantes før # Språk overlever når barn bruker dem sammen med andre. # Hvilket tiltak gir flest unge som snakker språket?
 5 # Hva kan dagens samfunn lære av hvordan minoritetene ble behandlet? # Å spørre hvem som ikke blir hørt nå # At problemet er løst for godt|At flertallet alltid har rett til slutt|At det er best at alle blir helt like # Historien gjentar seg sjelden helt likt. Men vi kan kjenne igjen mønstre: rykter, skam og egne regler for noen. # Hvilket svar handler om å bruke historien i dag?
 5 # Amalie har tatersk slekt, men har ikke fortalt det i klassen. En venn finner det ut. Hva bør vennen gjøre? # La Amalie selv bestemme hvem som skal få vite det # Fortelle det til alle, for det er jo spennende|Spørre henne høyt i timen foran alle elevene|Slutte å være sammen med henne en stund # Å høre til en minoritet er noe å være stolt av, men det er hennes historie å fortelle. # Hvem eier historien om Amalie?`,
   T: [{ sp: "Hvilken gruppe hører dette til?", utvalg: 3, kurver: MINO, hva: ["knyttet til kvener/norskfinner", "knyttet til skogfinner", "knyttet til jøder", "knyttet til romanifolket/tatere", "knyttet til rom"], hint: "Tenk på språk, sted og historie. Er du usikker, ta det du er sikrest på først.", ting: `0 # språket kvensk
 0 # kom til Troms og Finnmark fra områder i dagens Finland og Nord-Sverige
 0 # feirer folkedagen sin 16. mars
 0 # språket ble godkjent i 2005
-0 # laget store bakerovner og badstuer i Nord-Norge # 2
+0 # laget store bakerovner og badstuer i Nord-Norge # # 2
 1 # svedjebruk med rug i asken
 1 # bosatte seg på Finnskogen
 1 # kom til skogene på Østlandet på 1600-tallet
 1 # bodde i røykstuer uten pipe
-1 # retten motti, laget av mel og flesk # 2
+1 # retten motti, laget av mel og flesk # # 2
 2 # synagogene i Oslo og Trondheim
 2 # var stengt ute av Grunnloven til 1851
 2 # hviledag fra fredag kveld til lørdag kveld
 2 # feirer hanukka med lys
-2 # hebraisk brukes i bønner og sanger # 2
+2 # hebraisk brukes i bønner og sanger # # 2
 3 # språket romani
 3 # reiste rundt med håndverk og handel i Norge i flere hundre år
 3 # mange barn ble tatt fra foreldrene av norske myndigheter
 3 # navnet reisende er også mye brukt
-3 # staten beklaget i 1998 # 2
+3 # staten beklaget i 1998 # # 2
 4 # språket romanes
 4 # ble nektet å komme hjem til Norge i 1934
 4 # kom til Norge på 1800-tallet, mange fra dagens Romania
-4 # regjeringen beklaget i 2015 # 2` }, { fra: 3, sp: "Er dette en fordom eller en opplysning som kan sjekkes?", kurver: ["Fordom", "Opplysning"], hva: ["en fordom", "en opplysning som kan sjekkes"], hint: "En fordom sier at alle i en gruppe er like. En opplysning kan du slå opp.", ting: `0 # Alle i den gruppen er late
+4 # regjeringen beklaget i 2015 # # 2` }, { fra: 3, sp: "Er dette en fordom eller en opplysning som kan sjekkes?", kurver: ["Fordom", "Opplysning"], hva: ["en fordom", "en opplysning som kan sjekkes"], hint: "En fordom sier at alle i en gruppe er like. En opplysning kan du slå opp.", ting: `0 # Alle i den gruppen er late
 0 # Slike folk kan man ikke stole på
 0 # Alle jøder er rike
 0 # De som reiser rundt, vil ikke gå på skole
 0 # Folk fra den slekta er født til å synge
 1 # Kvensk ble godkjent som språk i 2005
-1 # Det finnes synagoger i Oslo og Trondheim # 2
+1 # Det finnes synagoger i Oslo og Trondheim # # 2
 1 # Norge har fem nasjonale minoriteter
 1 # Forbudet mot jøder ble fjernet i 1851
 1 # Skogfinnene kom til Finnskogen på 1600-tallet
@@ -502,7 +502,7 @@ lag({
   id: "sf7-likestilling", navn: "Likeverd og likestilling", ikon: "🤝", om: "Like rettigheter og muligheter for alle, og hva vi kan gjøre mot fordommer.",
   forklar: () => [
     { t: "**Likeverd** betyr at alle mennesker er like mye verdt. **Likestilling** betyr at alle har de samme rettighetene og mulighetene, uansett kjønn, hudfarge, tro, funksjonsevne eller hvem de er glad i. Vi trenger ikke å være like for å være likeverdige." },
-    { t: "Rettighetene måtte **vinnes**. På 1800-tallet kunne ikke kvinner studere eller stemme. Gina Krog og mange andre skrev, holdt taler og samlet underskrifter. I 1905 samlet kvinner rundt 250 000 underskrifter på få uker.", f: F.tidslinje([[1882, "Artium"], [1913, "Stemmerett"], [1978, "Lov"], [2009, "Ekteskapslov"]]) },
+    { t: "Rettighetene måtte **vinnes**. Fram til 1880-årene fikk ikke kvinner studere, og de fikk ikke stemme ved stortingsvalg. Gina Krog og mange andre skrev, holdt taler og samlet underskrifter. I 1905 samlet kvinner nesten 280 000 underskrifter på under tre uker.", f: F.tidslinje([[1882, "Artium"], [1913, "Stemmerett"], [1978, "Lov"], [2009, "Ekteskapslov"]]) },
     { t: "Et demokrati blir bedre når **alle slags mennesker** er med og bestemmer. Tallene viser hvor mange av hundre på Stortinget som var kvinner.", f: FIG.storting() },
     { t: "**Fra tanke til handling:** En *fordom* er en mening om en hel gruppe uten å kjenne folk. Blir noen behandlet dårligere på grunn av den, er det *diskriminering*. Er det på grunn av hudfarge eller opphav, kalles det *rasisme*. Diskriminering er forbudt i Norge.", f: F.flyt(["Fordom: «Slike folk er late»", "Handling: Hun får ikke jobben", "Følge: Hun får dårligere råd", "Fordommen virker sann for noen"], { ring: true }) },
     { t: "**Hva kan du gjøre?** Si «det der er ikke greit», still deg ved siden av den det gjelder, spør om det går bra etterpå, og fortell det til en voksen. Vanlig feil: å tro at likt alltid er rettferdig. Den som sitter i rullestol, trenger en rampe for å få *samme* mulighet som de andre." }
@@ -551,7 +551,7 @@ inkludere # å sørge for at alle får være med`,
 0 # En mann får ikke jobb i barnehage fordi han er mann
 0 # To menn blir nektet å leie et rom på hotellet fordi de er kjærester
 0 # En som bruker hijab, får ikke komme på jobbintervju
-0 # En kvinne blir ikke spurt om å bli leder fordi hun er gravid # 2
+0 # En kvinne blir ikke spurt om å bli leder fordi hun er gravid # # 2
 1 # En elev som er blind, får lengre tid på prøven
 1 # De minste barna får komme først i matkøen
 1 # Rullestolbrukere får parkere nærmest døra
@@ -612,13 +612,13 @@ homofil # en som blir forelsket i noen av samme kjønn
 heterofil # en som blir forelsket i noen av det andre kjønnet
 bifil # en som kan bli forelsket i flere kjønn
 kjønnsuttrykk # hvordan man viser seg med klær, hår og stil
-legning # hvem man blir forelsket i og tiltrukket av
+seksuell orientering # hvem man blir forelsket i og tiltrukket av
 flerspråklig # en som bruker flere språk i hverdagen
 subkultur # gruppe med egen stil, musikk eller interesse
 Pride # feiring av retten til å være glad i den man vil`,
   Q: `1 # Hva betyr **identitet**? # Hvem du er # Hvor høy du er|Hva du heter til etternavn|Hvor mange venner du har # Identiteten er summen av alt som gjør deg til deg. # Hvilket spørsmål svarer ordet på? # idhjul
 1 # Hva betyr det å ha **tilhørighet**? # Å kjenne at man hører til # Å eie mange ting|Å gjøre alt alene|Å bestemme over andre # Man kan høre til i en familie, en klasse, et lag, en bygd eller en nettgruppe. # Hør på ordet: til-hør-ighet.
-1 # Hva er en **homofil** person? # En som blir forelsket i noen av samme kjønn # En som har mange venner av samme kjønn|En som ikke liker å danse på fest|En som ikke vil ha barn # Hvem man blir forelsket i, er noe man kjenner, ikke noe man velger. # Det handler om hvem man blir forelsket i.
+1 # Hva er en **homofil** person? # En som blir forelsket i noen av samme kjønn # En som har mange venner av samme kjønn|En som ikke liker å danse på fest|En som ikke har tid til kjæreste # Hvem man blir forelsket i, er noe man kjenner, ikke noe man velger. # Det handler om hvem man blir forelsket i.
 1 # Hva er **mangfold**? # At folk er forskjellige # At folk har mange penger|At alle er enige|At alle har samme hobby # Mangfold kan handle om språk, tro, familier, evner og interesser. # Hva betyr «mange»?
 1 # Hvem bestemmer hvilken stil du skal ha? # Du selv # Den mest populære i klassen|Reklamen på mobilen|Den som er eldst # Andre kan ha en mening, men det er din kropp og dine klær. # Hvem er det som skal ha på klærne?
 1 # Hvilken familie er en vanlig familie i Norge? # Alle disse kan være det # Ett barn med to mammaer|Fire søsken med pappa|To barn som bor hos besteforeldre # Familier ser ut på mange måter. Det viktigste er at noen tar vare på deg. # Se om mer enn ett svar er riktig.
@@ -650,13 +650,13 @@ Pride # feiring av retten til å være glad i den man vil`,
 0 # «Hva synes du?»
 0 # Nye blir spurt om de vil være med
 0 # Man kan ha andre venner også
-0 # Noen sier unnskyld når de har gått for langt # 2
+0 # Noen sier unnskyld når de har gått for langt # # 2
 1 # «Er du pingle, eller?»
 1 # «Alle andre har gjort det»
 1 # Du må sende bilde for å bli med i gruppen
 1 # «Hvis du er med henne, er du ute»
 1 # Folk stirrer når noen har feil sko
-1 # Man må le av vitser man ikke liker # 2
+1 # Man må le av vitser man ikke liker # # 2
 1 # Du får ikke lov til å si nei` }],
   S: `1 # Familier kan se ut på mange måter. # En familie må ha en mor, en far og to barn.
 1 # Du kan ha flere språk og likevel føle deg hjemme i Norge. # Man må bare kunne ett språk for å høre til i Norge.
@@ -690,8 +690,8 @@ lag({
     { t: "En **grense** er skillet mellom det som er greit og ikke greit for deg. Du har grenser for kroppen, for følelser, for hva du vil snakke om, og for bilder av deg. De kan være annerledes enn hos vennene dine, og de kan endre seg fra dag til dag.", f: F.tabell([["Slags grense", "Eksempel"], ["kropp", "jeg vil ikke ha klem nå"], ["følelser", "jeg vil ikke snakke om det"], ["bilder", "ikke legg ut det bildet"], ["ting", "spør før du låner"]]) },
     { t: "**Samtykke** er et ja som er frivillig. Man må ha lov til å si nei, forstå hva man sier ja til, og kunne ombestemme seg. Stillhet er ikke et ja. Et ja man blir mast eller skremt til, er heller ikke et ja.", f: FIG.klem() },
     { t: "Kroppen sier ofte fra først: en klump i magen, en stemme som blir stille, eller et steg bakover. **Se etter tegn hos andre**, og spør hvis du er usikker: «Er dette greit for deg?»" },
-    { t: "**Loven beskytter barn.** I Norge er den seksuelle lavalderen 16 år. Den er laget for å verne barn og unge. Det er heller ikke lov å dele private bilder av andre uten at de har sagt ja. Når en voksen eller eldre person bryter grensene til et barn, er det alltid den voksne som har ansvaret." },
-    { t: "Hvis noen har brutt en grense, er det **aldri** feilen til den det gikk ut over, uansett hva som skjedde før. Det er aldri for sent å fortelle det, og det finnes voksne som kan hjelpe. Hjelper ikke den første, så gå til en til.", f: FIG.hjelpere() }
+    { t: "**Loven beskytter barn.** I Norge er den seksuelle lavalderen 16 år. Den er laget for å verne barn og unge. Det er heller ikke lov å dele private bilder av andre uten at de har sagt ja. Når en voksen eller en som er eldre, bryter grensene til et barn, er det alltid den andre som har ansvaret, aldri barnet." },
+    { t: "Hvis noen har brutt en grense, er det **aldri** feilen til den det gikk ut over, uansett hva som skjedde før. Det er aldri for sent å fortelle det, og det finnes voksne som kan hjelpe. Hjelper ikke den første, så gå til en til. Alarmtelefonen for barn og unge, **116 111**, er gratis og svarer hele døgnet.", f: FIG.hjelpere() }
   ],
   B: `grense # skillet mellom det som er greit og ikke greit for deg
 samtykke # et frivillig ja
@@ -700,7 +700,7 @@ privat # noe som bare angår deg selv
 seksuell lavalder # aldersgrense som skal beskytte barn og unge
 taushetsplikt # voksne på jobb kan ikke fortelle alt videre
 helsesykepleier # voksen på skolen du kan snakke med om alt
-overgrep # når noen bryter grensene til en annen alvorlig
+overgrep # når noen bryter grensene til en annen på en alvorlig måte
 tillit # å kunne stole på noen
 hemmelighet # noe få vet. De vonde skal man slippe å bære alene`,
   Q: `1 # Hva betyr **samtykke**? # Et frivillig ja # Et løfte om å tie|Et forbud mot klem|En lang samtale # Et ja teller bare når man også kunne sagt nei. # Hva må du ha fått før du klemmer noen?
@@ -722,7 +722,7 @@ hemmelighet # noe få vet. De vonde skal man slippe å bære alene`,
 3 # Hvorfor kan folk ha **ulike** grenser i samme situasjon? # De har ulike erfaringer og følelser # Noen har rett, og resten tar feil|Bare voksne har egentlig grenser|Grenser bestemmes av hvor høy man er # En synes kiling er gøy, en annen hater det. Begge har rett for seg selv. # Er alle like?
 3 # Hva bør skje hvis den første voksne man forteller det til, ikke hjelper? # Man kan gå til en annen voksen # Da er det ikke noe å fortelle|Da må man vente til man er 18|Da må man ordne opp helt alene # Det er dessverre ikke alle voksne som forstår med en gang. Noen vil hjelpe. Alarmtelefonen svarer alltid. # Finnes det flere voksne enn én? # hjelpere
 4 # En venn forteller deg at noen har gjort noe vondt mot henne. Hva er det beste du kan **si**? # «Så bra at du sa det. Det er ikke din feil.» # «Er du helt sikker på at det skjedde?»|«Hvorfor sa du ikke fra med en gang?»|«Jeg lover å aldri si det til noen voksne.» # Å bli trodd betyr mye. Fortell at dere trenger en voksen til å hjelpe, for det er for stort til å bære alene. # Hvilket svar gir trygghet, og hvilke gir skyld?
-4 # Hvorfor er det siste løftet, «jeg skal aldri si det til en voksen», vanskelig å holde når en venn er i fare? # Vennen trenger hjelp som bare voksne kan gi # Alle hemmeligheter blir kjent til slutt likevel|Det er ulovlig å love noe til en venn|Voksne vet alltid alt fra før av # Man er en god venn når man henter hjelp, også om vennen blir sint først. # Hva er viktigst: løftet eller tryggheten?
+4 # Hvorfor er løftet «jeg skal aldri si det til en voksen» vanskelig å holde når en venn er i fare? # Vennen trenger hjelp som bare voksne kan gi # Alle hemmeligheter blir kjent til slutt likevel|Det er ulovlig å love noe til en venn|Voksne vet alltid alt fra før av # Man er en god venn når man henter hjelp, også om vennen blir sint først. # Hva er viktigst: løftet eller tryggheten?
 4 # Hvorfor venter mange lenge med å fortelle at noen har brutt grensene deres? # De kan være redde, skamme seg eller tro at ingen tror dem # Det betyr at det ikke var så farlig det som skjedde|De har som regel glemt det og kommer på det igjen|Det er bestemt i loven at man må vente i ett år # Å vente betyr ikke at det ikke er sant. Det er aldri for sent å fortelle. # Hva kan gjøre det vanskelig å snakke?
 4 # En gruppe har det gøy med kiling og bryting. En av dem blir stille og ser ned. Hva er god dømmekraft? # Stoppe og spørre om det går bra # Fortsette til han sier nei tydelig|Le, så han skjønner at det er en lek|Si at han må tåle det når han er med # En lek er bare lek så lenge alle synes at det er gøy. # Hva sier kroppen hans?
 4 # Hvorfor er det straffbart å dele private bilder av andre? # Det kan skade den som er på bildet # Det bruker for mye av mobildataene|Det er fordi bildene ofte er uklare|Det er bare forbudt for voksne å gjøre det # Når et bilde først er delt, er det vanskelig å få det tilbake. Loven beskytter den det gjelder, og alle under 18 har ekstra vern. # Hvem går det ut over? # bilde
@@ -826,7 +826,7 @@ aldersgrense # hvor gammel du må være for å bruke noe`,
 3 # Hvilken handling bryter en **lov**, ikke bare en norm? # Å sende trusler til noen # Å svare «ok» på en lang melding|Å skrive med store bokstaver|Å glemme å si gratulerer # Trusler er straffbare, også på nett. De andre kan være uhøflige, men er ikke forbudt. # Hva kunne politiet gjort noe med?
 3 # Hva er lurt å sjekke først når du ser et utrolig bilde? # Hvem som har lagt det ut, og om andre skriver om det # Hvor mange hjerter og kommentarer det har fått|Om fargene på bildet er klare og fine|Om det ligner på noe du har sett i en film # Hvis en isbjørn gikk på et kjøpesenter, ville alle avisene skrevet om det. # Hva vet du om den som deler? # kibilde
 3 # Hvorfor er det lurt å ta skjermbilde av stygge meldinger før du blokkerer noen? # Da har du bevis å vise til en voksen # Da får den andre et varsel om å slutte|Da blir meldingen borte fra nettet|Da kan du sende dem videre til hele klassen # Å dele dem med klassen gjør det verre. Vis dem til en voksen, skolen eller politiet. # Hva trenger de som skal hjelpe deg?
-4 # Appen fra spørsmålet gir flest poeng til **delinger**. Hva slags innhold vil folk da lage mer av? # Det som får folk til å reagere og sende videre # Det som er grundig, langt og litt vanskelig|Det som bare vennene deres har bruk for|Det som handler om skolen og leksene deres # Reglene i algoritmen former hva folk lager. Slik påvirker den oss uten at vi ser det. # Hva får deg til å sende noe til en venn?
+4 # En app gir flest poeng til **delinger** når den velger hva folk får se. Hva slags innhold vil folk da lage mer av? # Det som får folk til å reagere og sende videre # Det som er grundig, langt og litt vanskelig|Det som bare vennene deres har bruk for|Det som handler om skolen og leksene deres # Reglene i algoritmen former hva folk lager. Slik påvirker den oss uten at vi ser det. # Hva får deg til å sende noe til en venn?
 4 # Eira får bare treningsvideoer og begynner å mislike kroppen sin. Hva er et godt råd? # Trykke «ikke interessert», følge andre ting og snakke med noen # Se enda flere, så blir hun vant til å se dem|Lage en egen video der hun sier at hun er stygg|Tro på videoene, siden så mange har likt dem # Mye er redigert eller laget for å selge noe. Man kan lære opp algoritmen ved å velge annerledes. # Hvordan lærer appen hva hun vil se?
 4 # Hvilke tegn tyder på at innlegget om isbjørnen er falskt? # Ukjent og ny konto, utrop og press om å dele fort # At det står «Bergen», for byen ligger på Vestlandet|At det handler om et dyr som finnes i virkeligheten|At innlegget er kort og skrevet på norsk # Det finnes ingen isbjørner på fastlandet i Norge. Og den som ber deg dele «før det blir slettet», vil at du ikke skal tenke. # Se på hvem som skriver, og hvordan. # kibilde
 4 # Sara skriver til Ola i stedet for å tie. Hvorfor er det nyttig? # Den som blir hetset, ser at noen er på hennes side # Sara får flere følgere og blir mer kjent i appen|Da blir Ola så sint at han må slutte på skolen|Da slipper de voksne å bry seg om nettet # Når noen sier rolig fra, endrer normen seg i hele gruppen. # Hvordan kjennes det når alle er stille? # kommentar
@@ -993,7 +993,7 @@ Object.assign(FIG, {
 // Oppdiktede undersøkelser: hvilken konklusjon passer med tallene?
 const UNDERS = [["Hva gjør du oftest etter skolen?", ["Idrett", "Gaming", "Lesing", "Venner"]], ["Hvordan kommer du til skolen?", ["Går", "Sykler", "Buss", "Bil"]], ["Hva spiser du til frokost?", ["Brød", "Yoghurt", "Grøt", "Ingenting"]], ["Hvor leser du mest?", ["Bok", "Mobil", "Avis", "Lesebrett"]], ["Hvilken ferie liker du best?", ["Sommer", "Jul", "Vinter", "Høst"]], ["Hvor hører du nyheter?", ["TV", "Mobil", "Radio", "Familie"]]];
 const dataO = (n, r) => {
-  const [sp, kat] = r.av(UNDERS), sum = r.av([20, 24, 25, 30, 40, 50]); let v; for (let i = 0; i < 300; i++) { const a = r.hel(2, sum - 8), b = r.hel(2, sum - 6), c = r.hel(1, sum - 4), d = sum - a - b - c; v = [a, b, c, d]; if (d > 0 && new Set(v).size === 4 && Math.max(...v) < sum * .8) break; v = 0; } if (!v) v = [9, 6, 3, 2];
+  const [sp, kat] = r.av(UNDERS), sum = r.av([20, 22, 24, 25, 28, 30]); let v; for (let i = 0; i < 300; i++) { const a = r.hel(2, sum - 8), b = r.hel(2, sum - 6), c = r.hel(1, sum - 4), d = sum - a - b - c; v = [a, b, c, d]; if (d > 0 && new Set(v).size === 4 && Math.max(...v) < sum * .8) break; v = 0; } if (!v) v = [9, 6, 3, 2];
   const S = v.reduce((a, b) => a + b, 0), o = kat.map((k, i) => [k, v[i]]).sort((a, b) => b[1] - a[1]), fig = F.soyler(kat.map((k, i) => [k, v[i], ["bla", "oransje", "gronn", "lilla"][i]]), {}), intro = `En klasse spurte: «${sp}» Diagrammet viser svarene.`;
   const k = r.av(n < 3 ? ["flest", "antall", "forskjell"] : ["konkl", "konkl", "halv", "forskjell"]), halv = o[0][1] * 2 > S;
   if (k === "antall") return { type: "tall", sp: `${intro} Hvor mange svarte i alt?`, fig, svar: S, hint: "Legg sammen alle søylene.", losning: `${v.join(" + ")} = **${S}**` };
