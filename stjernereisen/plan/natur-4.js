@@ -25,10 +25,10 @@ plan("natur", 4, {
   ikke: [
     ["Partikler, og hvorfor stoffer smelter og koker", 5],
     ["Næringsnett og hele grupper av dyr og planter", 5],
-    ["Puberteten og det som skjer da", 5],
-    ["Strømkretser og elektromagneter", 6],
+    ["Celler, magneter og strøm", 5],
+    ["Puberteten og det som skjer da", 6],
     ["Hvordan fjell og landskap blir formet", 6],
-    ["Celler og immunforsvaret inni kroppen", 8]
+    ["Immunforsvaret inni kroppen", 10]
   ],
   uten: {},
   kap: [

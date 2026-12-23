@@ -107,7 +107,7 @@ const andreFjes = (r, k, n) => { const ut = []; r.bland(Object.keys(FJES)).forEa
 /* ============================================================
    FORTELLINGER FRA BIBELEN
    ============================================================ */
-const DAG = [["lys og mørke", "Gud sa: «Bli lys!» Lyset og mørket ble til dag og natt.", "☀️", "lyset"], ["himmel og hav", "Himmelen kom over havet.", "☁️", "himmelen"], ["jord og planter", "Jorda ble tørr. Gress, blomster og trær vokste fram.", "🌳", "trærne"], ["sol, måne og stjerner", "Sola lyser om dagen. Månen og stjernene lyser om natta.", "🌙", "månen"], ["fisker og fugler", "Havet ble fullt av fisk, og lufta ble full av fugler.", "🐟", "fiskene"], ["dyr og mennesker", "Dyrene på land kom. Til slutt kom menneskene.", "🐘", "elefanten"], ["hvile", "Alt var ferdig. Gud så at det var godt, og hvilte.", "😌", "hviledagen"]];
+const DAG = [["lys og mørke", "Gud sa: «Bli lys!» Lyset og mørket ble til dag og natt.", "☀️", "lyset"], ["himmel og hav", "Himmelen kom over havet.", "☁️", "himmelen"], ["jord og planter", "Jorda ble tørr. Gress, blomster og trær vokste fram.", "🌳", "trærne"], ["sol, måne og stjerner", "Sola lyser om dagen. Månen og stjernene lyser om natta.", "🌙", "månen"], ["fisker og fugler", "Havet ble fullt av fisk, og lufta ble full av fugler.", "🐟", "fiskene"], ["dyr og mennesker", "Dyrene på land kom. Til slutt kom menneskene.", "🐘", "elefanten"], ["hvile", "Alt var ferdig og godt. Da hvilte Gud.", "😌", "hviledagen"]];
 const TALLO = ["første", "andre", "tredje", "fjerde", "femte", "sjette", "sjuende"];
 const DTING = [["☀️ sola", 3], ["🌙 månen", 3], ["⭐ stjernene", 3], ["🌳 trærne", 2], ["🌷 blomstene", 2], ["🌿 gresset", 2], ["🍎 frukttrærne", 2], ["🐟 fiskene", 4], ["🐳 hvalen", 4], ["🦅 ørnen", 4], ["🦜 papegøyen", 4], ["🦁 løven", 5], ["🐘 elefanten", 5], ["🐑 sauen", 5], ["👫 menneskene", 5]];
 const SKL = liste(`
@@ -122,23 +122,23 @@ const SKL = liste(`
 12|🌳|Hvor bodde Adam og Eva først?|🌳 i en vakker hage|🏰 i et slott / 🧊 på en isbre|Hagen heter **Edens hage**. Der var det trær med god frukt.
 12|7️⃣|Hvor mange dager er det i fortellingen?|sju|to / hundre|Seks dager med å skape, og én dag med hvile. Det er **sju**, som i en uke.
 23|🗓️|Hva har vi i dag som ligner på de sju dagene?|En uke med sju dager|En måned med tretti dager / Et år med fire årstider|Seks dager og en hviledag blir en **uke**.
-23|🛋️|Hvilken dag er mange kristnes hviledag?|søndag|tirsdag / torsdag|Mange kristne hviler på **søndag**. Jøder hviler på lørdag.
+23|🛋️|Hvilken dag er mange kristnes hviledag?|søndag|tirsdag / torsdag|Mange kristne hviler på **søndag**, dagen da de tror at Jesus ble levende igjen. Mange jøder hviler på lørdag.
 23|¤skapelsen:d3|Hva måtte komme før dyrene, så de hadde noe å spise?|🌿 plantene|🏠 husene / 🚗 bilene|Plantene kom på den tredje dagen. Dyrene på land kom på den sjette.
 23|🤲|Hva ba Gud menneskene om å gjøre med jorda?|🌱 Ta vare på den|🗑️ Kaste søppel på den / 🙈 Glemme den|Bibelen forteller at menneskene fikk ansvar for dyr og planter.
 23|✡️|Hvem har også denne fortellingen i sin hellige bok?|jøder|buddhister / hinduer|Fortellingen står først i **Toraen**, boka til jødene.
 23|🌍|Hva betyr det å **skape** noe?|Å lage noe nytt|Å gjemme noe bort / Å låne noe av andre|Du kan også skape: en tegning, en sang eller et sandslott.
-34|🪷|Hinduer forteller om guden **Brahma**. Hvor satt han da verden ble til?|🪷 i en lotusblomst|🌵 i en kaktus / 🌲 i et grantre|En **lotus** er en vakker blomst som vokser i vann.
+34|🪷|Mange hinduer forteller om guden **Brahma**. Hvor satt han da verden ble til?|🪷 i en lotusblomst|🌵 i en kaktus / 🌲 i et grantre|En **lotus** er en vakker blomst som vokser i vann.
 34|🪵|I de gamle norrøne fortellingene ble de første menneskene laget av to trær. Hva het de?|Ask og Embla|Adam og Eva / Rama og Sita|Folk fortalte dette i Norge før landet ble kristent.
 34|🔭|Hva gjør forskere når de vil vite hvordan verden ble til?|Ser på stjernene og måler|Gjetter med lukkede øyne / Spør en konge|Forskere har funnet ut at verdensrommet er nesten 14 milliarder år gammelt.
 34|💭|Mange kristne tror på både skapelsen og det forskerne finner ut. Hvordan kan de det?|De mener at Gud står bak alt sammen.|De har glemt fortellingen. / De har aldri møtt en forsker.|Noen kristne leser fortellingen ord for ord. Andre leser den som et bilde.
-34|🌅|Hvilken følelse passer til ordene «og Gud så at det var godt»?|@glad|@sint / @redd|Når vi har laget noe fint, blir vi glade.
+34|🌅|Bibelen forteller: «Gud så at det var godt.» Hvilken følelse passer til det?|@glad|@sint / @redd|Når vi har laget noe fint, blir vi glade.
 34|🎶|Kristne synger ofte om skaperverket. Hva takker de for?|🌍 naturen og livet|🧦 nye sokker / 📺 TV-en|**Skaperverket** er alt som finnes i naturen.
-45|🌍|Kristne, hinduer og gamle nordmenn har ulike fortellinger om starten. Hva er likt?|De svarer på hvor alt kommer fra.|De handler om de samme menneskene. / De er skrevet av samme person.|Alle mennesker har lurt på det samme.
+45|🌍|Kristne, hinduer og folk i vikingtiden har ulike fortellinger om starten. Hva er likt?|De svarer på hvor alt kommer fra.|De handler om de samme menneskene. / De er skrevet av samme person.|Mennesker har alltid lurt på det.
 45|🧒🏽|Kim sier: «Jeg tror ikke på Gud. Jeg tror på det forskerne sier.» Hva er fint å svare?|«Fortell! Hva sier de?»|«Da kan vi ikke leke.» / «Det er forbudt.»|Vi kan være nysgjerrige på det andre tenker.
 45|☀️|Lyset kom på den første dagen, men sola på den fjerde. Hva kan vi gjøre når noe i en fortelling er rart?|Undre oss og spørre|Rive ut siden / Le av dem som forteller|Folk har undret seg over dette i mange hundre år.
-45|🛋️|Hvorfor tror du jøder og kristne har en egen **hviledag**?|Gud hvilte på den sjuende dagen.|Butikkene hadde ikke mer mat. / Det regnet alltid den dagen.|Hviledagen minner om skapelsen.
+45|🛋️|Hvorfor tror du jøder og kristne har en egen **hviledag**?|I fortellingen hvilte Gud på den sjuende dagen.|Butikkene hadde ikke mer mat. / Det regnet alltid den dagen, så ingen kunne jobbe ute.|Hviledagen minner dem om skapelsen.
 45|🌱|Hvis noen tror at jorda er en gave fra Gud, hva blir viktig da?|Å passe på den|Å bruke den opp / Å selge den|En gave tar vi godt vare på.
-45|🖼️|Emil har laget en tegning i mange timer. Noen skrur den sammen til en ball. Hvordan ligner det på å ødelegge naturen?|Noe fint som noen er glad i, blir borte.|Begge deler gjør papir billigere. / Begge deler er lett å fikse igjen.|Mange troende sier at naturen er laget av Gud. Derfor blir de lei seg når den ødelegges.
+45|🖼️|Emil har laget en tegning i mange timer. Noen krøller den sammen. Hvordan ligner det på å ødelegge naturen?|Noe fint som noen er glad i, blir borte.|Begge deler gjør papir billigere. / Begge deler er lett å fikse igjen.|Mange troende sier at naturen er laget av Gud. Derfor blir de lei seg når den ødelegges.
 45|📜|I hvilken rekkefølge kom dette i fortellingen i Bibelen?|lys, planter, mennesker|mennesker, lys, planter / planter, mennesker, lys|Lyset kom først. Menneskene kom på den sjette dagen.
 45|🧡|Bibelen sier at mennesket er skapt i Guds bilde. Hva tenker mange kristne da?|Alle er like mye verdt.|Alle ser helt like ut. / Bare konger er viktige.|Derfor skal vi behandle alle godt.`);
 tips(SKL, [[/dag/, "Tell deg gjennom ukedagene i fortellingen."], [/svare|gjøre når/, "Hva er vennlig og nysgjerrig?"]]);
@@ -146,12 +146,12 @@ ferdighet({
   id: "kr2-skapelsen", fag: "krle", trinn: 2, kap: "Fortellinger fra Bibelen", navn: "Hvordan verden ble til", ikon: "🌍", om: "Sju dager i Bibelen, og litt om hva andre forteller.",
   forklar: () => [
     { t: "Hvor kommer alt fra? Mennesker har alltid lurt på det. **Bibelen** begynner med en fortelling om det.", f: bilder("🌌 🌍 🤔", 56, true) },
-    { t: "Først var det helt mørkt. Så sa Gud: «Bli **lys**!» Det var den første dagen.", f: BI("skapelsen:d1", 260) },
+    { t: "Bibelen forteller: Først var det helt mørkt. Så sa Gud: «Bli **lys**!» Det var den første dagen.", f: BI("skapelsen:d1", 260) },
     { t: "Så kom **himmel og hav**, så **jord og planter**, og så **sol, måne og stjerner**.", f: rad([["skapelsen:d2", "2. dag"], ["skapelsen:d3", "3. dag"], ["skapelsen:d4", "4. dag"]]) },
     { t: "Så kom **fisker og fugler**. Til slutt kom **dyrene og menneskene**.", f: rad([["skapelsen:d5", "5. dag"], ["skapelsen:d6", "6. dag"]]) },
-    { t: "På den sjuende dagen **hvilte** Gud. Gud så at alt var godt.", f: BI("skapelsen:d7", 260) },
-    { t: "**Trykk** på bildene, og hør om hver dag.", f: F.bilde("skapelsen", { utforsk: true }) },
-    { t: "Andre forteller noe annet. Hinduer forteller om guden **Brahma** i en lotusblomst. Vikingene fortalte om **Ask og Embla**.", f: kort([["🪷", "Brahma"], ["🪵", "Ask, Embla"]], { s: 19 }) },
+    { t: "Gud så at alt var godt. På den sjuende dagen **hvilte** Gud.", f: BI("skapelsen:d7", 260) },
+    { t: "**Trykk** på bildene, og hør om hver dag.", f: F.bilde("skapelsen", { utforsk: { d1: ["første dag", "Gud sa: «Bli lys!» Og det ble lys."], d2: ["andre dag", "Himmelen kom over havet."], d3: ["tredje dag", "Jorda ble tørr, og plantene vokste."], d4: ["fjerde dag", "Sola, månen og stjernene kom."], d5: ["femte dag", "Fisker svømte, og fugler fløy."], d6: ["sjette dag", "Dyrene og menneskene kom."], d7: ["sjuende dag", "Alt var ferdig. Da hvilte Gud."] } }) },
+    { t: "Andre forteller noe annet. Mange hinduer forteller om guden **Brahma** i en lotusblomst. Vikingene fortalte om **Ask og Embla**.", f: kort([["🪷", "Brahma"], ["🪵", "Ask, Embla"]], { s: 19 }) },
     { t: "**Forskere** ser på stjernene. De har funnet ut at verdensrommet er nesten 14 milliarder år gammelt.", f: bilder("🔭 ✨ 🌌", 56, true) }
   ],
   oppgave(n, r) {
@@ -165,7 +165,7 @@ ferdighet({
       return V(r, etter ? `I fortellingen: Hva kom rett **etter** ${DAG[j][0]}?` : `Hva kom på den **${TALLO[q]}** dagen?`, DAG[q][0], ut.map(k => DAG[k][0]), los, "Tell deg gjennom fortellingen fra starten.");
     }
     if (n >= 2 && t < [0, .62, .62, .6, .36][n - 1]) { const par = r.av([[3, 2], [4, 5], [2, 4], [3, 4], [2, 5]]), k = r.bland(par), A = r.trekk(DTING.filter(x => x[1] === k[0]), n < 3 ? 2 : 3), B = r.trekk(DTING.filter(x => x[1] === k[1]), 2); return SO(r, "Når kom det, i fortellingen i Bibelen?", k.map(q => `${TALLO[q]} dag`), r.bland([...A.map(x => [x[0], 0]), ...B.map(x => [x[0], 1])]), { t: k.map(q => `På den ${TALLO[q]} dagen kom ${DAG[q][0]}.`).join(" "), f: uke(k) }, "Hva hører til jorda, himmelen, havet og lufta?"); }
-    if (n === 5 && t < .52) { const l = r.trekk([["¤=kristendom kristne", "Gud skapte verden på seks dager og hvilte"], ["¤=hinduisme hinduer", "Brahma satt i en lotusblomst"], ["🪓 vikingene", "de første menneskene var to trær"], ["🔭 forskere", "verdensrommet er nesten 14 milliarder år"]], 4); return PA("Hvem forteller hva om starten? Finn par.", l, { t: "Folk har svart ulikt på spørsmålet om hvor alt kommer fra. Vi kan lære om alle svarene.", f: em("🌍", 58) }, "Begynn med dem som måler og ser på stjernene."); }
+    if (n === 5 && t < .52) { const l = r.trekk([["¤=kristendom kristne", "Gud skapte verden på seks dager og hvilte"], ["¤=hinduisme hinduer", "Brahma satt i en lotusblomst"], ["🪓 vikingene", "de første menneskene ble laget av to trær"], ["🔭 forskere", "verdensrommet er nesten 14 milliarder år"]], 4); return PA("Hvem forteller hva om starten? Finn par.", l, { t: "Folk har svart ulikt på spørsmålet om hvor alt kommer fra. Vi kan lære om alle svarene.", f: em("🌍", 58) }, "Begynn med dem som måler og ser på stjernene."); }
     return SP(SKL, n, r, hint);
   }
 });
@@ -173,30 +173,30 @@ ferdighet({
 const NOL = liste(`
 12|¤noa.ark|Hva het den store båten til Noa?|arken|kano / ferge|Båten heter **Noas ark**.
 12|¤noa.par|Hvor mange kom det av hvert dyr?|to|ti / null|Bibelen forteller at det kom **to** av hvert dyr.
-12|🌧️|Hvorfor trengte Noa en båt?|🌊 Det kom en stor flom|🎣 Han ville fiske / 🏁 Han skulle delta i et løp|Det regnet så mye at vannet steg over alt.
-12|¤noa.due|Hvilken fugl fløy ut for å lete etter land?|🕊️ en due|🐧 en pingvin / 🦚 en påfugl|Noa sendte ut en **due**.
-12|🕊️|Hva hadde duen med seg i nebbet?|🌿 en grein|🐟 en fisk / 🍓 et jordbær|Duen kom med et blad fra et **oliventre**. Da visste Noa at det fantes land.
-12|🌤️|Hva kom på himmelen til slutt?|🌈 en regnbue|🎆 fyrverkeri / 🎈 ballonger|Regnbuen er tegnet på et løfte fra Gud.
-12|🌧️|Hvor lenge regnet det?|40 dager og 40 netter|bare en liten formiddag / hundre dager og en time|Det regnet lenge og lenge!
-12|🐘|Hvem var med i båten sammen med dyrene?|🫂 familien til Noa|👮 politiet / 🧑‍🚀 en astronaut|Noa, kona og sønnene med konene sine var med.
-12|🔨|Hva var arken bygd av?|🪵 tre|🧊 is / 📄 papir|Noa bygde båten av **tre**.
+12|🌧️|Hvorfor trengte Noa en båt?|🌊 Det kom en stor flom|🎣 Han ville fiske / 🏁 Han skulle delta i et løp|Bibelen forteller at det regnet så mye at vannet dekket alt.
+12|¤noa.due|Hvilken fugl fløy ut for å lete etter land?|🕊️ en due|🐧 en pingvin / 🦚 en påfugl|Bibelen forteller at Noa sendte ut en **due**.
+12|🕊️|Hva hadde duen til Noa med seg i nebbet?|🌿 en grein|🐟 en fisk / 🍓 et jordbær|Duen kom med et blad fra et **oliventre**. Da visste Noa at det fantes land.
+12|🌤️|Hva kom på himmelen til slutt i fortellingen om Noa?|🌈 en regnbue|🎆 fyrverkeri / 🎈 ballonger|Bibelen forteller at regnbuen er tegnet på et løfte fra Gud.
+12|🌧️|Hvor lenge regnet det i fortellingen om Noa?|40 dager og 40 netter|bare en liten formiddag / hundre dager og en time|Bibelen forteller at det regnet i **40** dager og 40 netter.
+12|🐘|Hvem var med i Noas båt sammen med dyrene?|🫂 familien til Noa|👮 politiet / 🧑‍🚀 en astronaut|Noa, kona og sønnene med konene sine var med.
+12|🔨|Hva var arken til Noa bygd av?|🪵 tre|🧊 is / 📄 papir|Noa bygde båten av **tre**.
 12|¤noa.ark|Hvem ba Noa om å bygge en båt, i fortellingen?|Gud|naboen / et av dyrene|Bibelen forteller at **Gud** snakket til Noa.
-12|🌈|Dyrene fikk gå ut på land igjen. Hva følte de kanskje?|@glad|@sint / @redd|Endelig kunne de løpe fritt!
-23|🌈|Hva er regnbuen et tegn på i fortellingen?|Et løfte fra Gud|At det er bursdag / At det blir snø|Gud lovet at det aldri skulle komme en slik flom igjen.
-23|🕊️|Første gang kom duen tilbake uten noe. Hva betydde det?|Det var vann overalt.|Duen var trøtt av å fly. / Duen likte ikke Noa.|Duen fant ikke noe tørt sted å sitte.
+12|🌈|Dyrene i arken fikk gå ut på land igjen. Hva følte de kanskje?|@glad|@sint / @redd|Endelig kunne de løpe fritt!
+23|🌈|Hva er regnbuen et tegn på i fortellingen om Noa?|Et løfte fra Gud|At det er bursdag / At det blir snø|Bibelen forteller at Gud lovet at det aldri skulle komme en slik flom igjen.
+23|🕊️|Første gang kom duen tilbake til Noa uten noe. Hva betydde det?|Det var vann overalt.|Duen var trøtt av å fly. / Duen likte ikke Noa.|Duen fant ikke noe tørt sted å sitte.
 23|🕊️|Til slutt kom duen ikke tilbake. Hva skjønte Noa da?|Den hadde funnet et sted å bo.|Den var sint på Noa og familien. / Den hadde glemt hvor arken var hen.|Da var det tørt land. Snart kunne alle gå ut.
-23|¤noa.ark|Hvor stoppet arken da vannet sank?|⛰️ på et fjell|🏙️ i en by / 🏖️ på en strand|Bibelen forteller at den ble stående på fjellet **Ararat**.
+23|¤noa.ark|Hvor stoppet arken da vannet sank?|⛰️ på et fjell|🏙️ i en by / 🏖️ på en strand|Bibelen forteller at den stoppet på fjellene i **Ararat**.
 23|😂|Noen har fortalt videre at naboene lo av Noa da han bygde båt på land. Hva kan han ha følt?|@lei|@glad / @trott|Det er vondt når andre ler av oss.
 23|👷|Det tok lang tid å bygge arken. Hvordan var Noa?|tålmodig|utålmodig / lat|**Tålmodig** er å holde på lenge uten å gi opp.
-23|🐾|Hvorfor kom det to av hvert dyr, og ikke bare ett?|De skulle få unger.|De skulle løpe om kapp. / De var redde for å være store.|Slik kunne det bli mange dyr igjen etterpå.
-23|✡️|Hvem forteller også om Noa, i tillegg til kristne?|jøder og muslimer|bare folk i Norge / vikinger og troll|Fortellingen finnes i Toraen, Bibelen og Koranen. I Koranen heter han **Nuh**.
+23|🐾|Hvorfor kom det to av hvert dyr til Noa, og ikke bare ett?|De skulle få unger.|De skulle løpe om kapp. / De var redde for å være store.|Slik kunne det bli mange dyr igjen etterpå.
+23|✡️|Hvem forteller også om Noa, i tillegg til kristne?|jøder og muslimer|bare folk i Norge / buddhister|Fortellingen finnes i Toraen, Bibelen og Koranen. I Koranen heter han **Nuh**.
 34|🕊️|I dag er duen et tegn på noe mange ønsker seg. Hva?|fred|krig / regn|En hvit due med en grein er et **fredstegn**.
-34|🛶|Familien var inne i arken i mange måneder. Hva måtte de gjøre hver dag?|Gi dyrene mat og vann|Male taket på arken / Gå på butikken|De hadde ansvar for dyrene.
-34|⛈️|Det stormet, og båten gynget. Hva følte de som var inne?|@redd|@stolt / @glad|En stor storm kan være skummel. De måtte holde sammen.
+34|🛶|Noa og familien var i arken i mange måneder. Hva måtte de gjøre hver dag?|Gi dyrene mat og vann|Male taket på arken / Gå på butikken|De hadde ansvar for dyrene.
+34|⛈️|Vannet steg, og arken til Noa gynget. Hva følte de som var inne?|@redd|@stolt / @glad|En stor flom er skummel. De måtte holde sammen.
 34|🙏|Hva gjorde Noa da han kom ut på land?|Han takket Gud.|Han solgte båten. / Han klaget på maten.|Bibelen forteller at Noa bygde et alter og takket.
 34|📖|Fortellingen sier at folk var slemme mot hverandre før flommen. Hvordan var Noa?|Han prøvde å gjøre rett.|Han var den slemmeste av alle. / Han brydde seg bare om seg selv.|Bibelen kaller Noa rettferdig.
 34|🌈|Hva er et **løfte**?|Noe vi sier og så holder|Noe vi sier for moro skyld / Noe vi glemmer fort|Når vi lover noe, skal andre kunne stole på det.
-45|🐘|Hva kan fortellingen om Noa lære oss om dyrene?|At vi har ansvar for dem|At de helst vil bo i båt / At bare store dyr er viktige|Både elefanter og mus fikk plass.
+45|🐘|Hva kan vi lære om dyr av fortellingen om Noa?|At vi har ansvar for dem|At de helst vil bo i båt / At bare store dyr er viktige|Både elefanter og mus fikk plass.
 45|🌈|Etter noe vanskelig kan det komme noe godt. Hva i fortellingen viser det?|regnbuen|regnet / hammeren|Mange tenker på **håp** når de ser en regnbue.
 45|🔭|Hva kan forskere si om en regnbue?|Den kommer når sola skinner på regndråper.|Den er malt på himmelen med kost. / Den er en bro som man kan gå på.|En forsker forklarer **hvordan** den blir til. En troende kan i tillegg tenke på hva den **betyr**. Begge deler går an.
 45|🕊️|Hvorfor sendte Noa ut en fugl i stedet for å åpne døra?|Fuglen kunne lete langt borte.|Døra var malt i feil farge. / Fuglen ville på ferie.|Det kunne være vann rett utenfor døra. Duen kunne fly og se.
@@ -214,11 +214,11 @@ ferdighet({
   forklar: () => [
     { t: "Bibelen forteller om **Noa**. Folk var slemme mot hverandre, men Noa prøvde å gjøre det som var rett.", f: bilder("🔨 🪵 🌊", 56, true) },
     { t: "Gud ba Noa bygge en stor båt, for det skulle komme en flom. Båten heter **arken**.", f: BI("*noa", 330, { lys: ["ark"], navn: ["ark"] }) },
-    { t: "Dyrene kom **to og to**. Elefanter og mus, løver og sauer. Alle fikk plass.", f: bilder("🐘 🐘 🦁 🦁 🐑 🐑", 44, true) },
+    { t: "Bibelen forteller at dyrene kom **to og to**. Elefanter og mus, løver og sauer. Alle fikk plass.", f: bilder("🐘 🐘 🦁 🦁 🐑 🐑", 44, true) },
     { t: "Så regnet det i **40 dager**. Vannet steg, og arken fløt.", f: kort([["🌧️", "40 dager"], "→", ["🌊", ["flom", "bla"]]], { s: 20 }) },
     { t: "Noa sendte ut en **due**. Den kom tilbake med en grein. Da visste han at det fantes land!", f: BI("noa.due", 250) },
     { t: "Alle gikk ut på land. På himmelen sto en **regnbue**. Det var tegnet på Guds løfte: aldri mer en slik flom.", f: BI("noa.bue", 300) },
-    { t: "**Trykk** på bildet og finn duen, dyrene og regnbuen.", f: F.bilde("noa", { utforsk: true }) },
+    { t: "**Trykk** på bildet og finn duen, dyrene og regnbuen.", f: F.bilde("noa", { utforsk: { ark: ["arken", "Den store båten som Noa bygde av tre."], regnbue: ["regnbuen", "Tegnet på løftet fra Gud."], due: ["duen", "Den kom med en grein. Da fantes det land!"], par: ["to og to", "Det kom to av hvert dyr."], fjell: ["fjellet", "Her stoppet arken da vannet sank."] } }) },
     { t: "Også jøder og muslimer forteller om Noa. Fortellingen er veldig gammel.", f: bilder("⛪ 🕍 🕌", 56, true) }
   ],
   oppgave(n, r) {
@@ -226,7 +226,7 @@ ferdighet({
     if (n <= 3 && t < [.22, .16, .1][n - 1]) { if (n === 1) { const x = r.av(NOTR); return TR("noa", x[0], `Trykk på **${x[1]}**.`, x[2], "Se både på himmelen, vannet og land.", { o: { demp: false } }); } const x = r.av(NOTR2); return TR("noa", x[0], `Trykk på **${x[1]}**.`, NOTR.find(q => q[0] === x[0])[2], "Tenk på fortellingen.", { o: { demp: false } }); }
     if (t < [.48, .36, .34, .3, .3][n - 1]) {
       const k = n < 3 ? r.hel(2, 4) : r.hel(3, 6), d = r.trekk(DYR2, k), bl = s => bilder(s.join(" "), k > 4 ? 40 : 52);
-      if (n === 1) return { type: "tall", sp: `Det kommer **to** av hvert dyr. Her er ${tallord(k)} slags dyr. Hvor mange dyr går om bord?`, svar: 2 * k, fig: bl(d), hint: "Tell hvert dyr to ganger.", losning: { t: `${Array(k).fill(2).join(" + ")} = **${2 * k}** dyr.`, f: bilder(d.flatMap(x => [x, x]).slice(0, 8).join(" "), 32) } };
+      if (n === 1) return { type: "tall", sp: `I fortellingen om Noa kommer det **to** av hvert dyr. Her er ${tallord(k)} slags dyr. Hvor mange dyr går om bord?`, svar: 2 * k, fig: bl(d), hint: "Tell hvert dyr to ganger.", losning: { t: `${Array(k).fill(2).join(" + ")} = **${2 * k}** dyr.`, f: bilder(d.flatMap(x => [x, x]).slice(0, 8).join(" "), 32) } };
       if (n === 2) { const s = r.bland([...d, ...d]), i = r.hel(0, s.length - 1), borte = s[i], rest = s.filter((_, j) => j !== i); return V(r, "Dyrene skal gå to og to. Hvilket dyr mangler vennen sin?", borte, r.trekk(d.filter(x => x !== borte), Math.min(2, k - 1)).concat(k === 2 ? [r.av(DYR2.filter(x => !d.includes(x)))] : []), { t: `Alle de andre er to. ${borte} er alene.`, f: bilder(`${borte} ${borte}`) }, "Finn to og to som er like.", { fig: bilder(rest.join(" "), rest.length > 5 ? 38 : 48), les: "Dyrene skal gå to og to. Hvilket dyr mangler vennen sin?" }); }
       if (n === 3) return { type: "tall", sp: `**${2 * k} dyr** går om bord, to av hvert slag. Hvor mange slags dyr er det?`, svar: k, fig: bilder(d.slice(0, 2).flatMap(x => [x, x]).join(" ") + " …", 38), hint: "Del dyrene i par.", losning: { t: `${2 * k} dyr blir **${k}** par. Det er ${k} slags dyr.`, f: bl(d) } };
       if (n === 4) { const u = r.hel(10, 35); return { type: "tall", sp: `Det regner i 40 dager. Nå har det regnet i ${u} dager. Hvor mange dager er det igjen?`, svar: 40 - u, fig: bilder("🌧️ 🛶", 54), hint: `Tell fra ${u} og opp til 40.`, losning: { t: `40 − ${u} = **${40 - u}** dager igjen.`, f: em("🌧️", 58) } }; }
@@ -239,7 +239,7 @@ ferdighet({
 });
 
 // Josef er også en profet i islam (Yusuf) og tegnes derfor aldri. Her er tingene i fortellingen: kappen, brønnen, neket og drømmene.
-const kappe = (o = 1) => { const f = ["#e4572e", "#f2b134", "#3fae49", "#2f86d6", "#8b5cf6"], K = "#1d1a2f"; return `<g opacity="${o}"><path d="M46 22L74 22L112 52L98 72L84 60V132H36V60L22 72L8 52Z" fill="#fff" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>${[0, 1, 2, 3, 4].map(i => `<path d="M36 ${62 + i * 14}H84V${76 + i * 14}H36Z" fill="${f[i]}"/>`).join("")}<path d="M46 22L74 22L112 52L98 72L84 60H36L22 72L8 52Z" fill="${f[4]}"/><path d="M14 57L52 27M106 57L68 27" stroke="${f[1]}" stroke-width="6" fill="none"/><path d="M50 22q10 14 20 0" fill="#f3e4d9" stroke="${K}" stroke-width="3"/><path d="M46 22L74 22L112 52L98 72L84 60V132H36V60L22 72L8 52Z" fill="none" stroke="${K}" stroke-width="3" stroke-linejoin="round"/></g>`; };
+const kappe = (o = 1) => { const f = ["#e4572e", "#f2b134", "#3fae49", "#2f86d6", "#8b5cf6", "#e4572e"], K = "#1d1a2f", b = y => (y - 62) * .2, om = "M46 20H74L90 30L115 86L99 94L84 62L99 137H21L36 62L21 94L5 86L30 30Z"; return `<g opacity="${o}"><path d="${om}" fill="${f[4]}"/>${f.map((q, i) => { const y = 62 + i * 12.5, z = y + 12.5; return `<path d="M${36 - b(y)} ${y}H${84 + b(y)}L${84 + b(z)} ${z}H${36 - b(z)}Z" fill="${q}"/>`; }).join("")}<path d="M12 71L28 79M92 79L108 71" stroke="${f[1]}" stroke-width="6"/><path d="M34 58H86" stroke="${f[1]}" stroke-width="6"/><path d="M50 20Q60 32 70 20L60 60Z" fill="#f3e4d9" stroke="${K}" stroke-width="2.500" stroke-linejoin="round"/><path d="M60 60V137" stroke="${K}" stroke-width="2.500"/><path d="${om}" fill="none" stroke="${K}" stroke-width="3" stroke-linejoin="round"/></g>`; };
 const nek = (x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${[-14, -7, 0, 7, 14].map(d => `<path d="M${d / 3} 0Q${d / 2} -26 ${d} -50" stroke="#c98a1b" stroke-width="4" fill="none"/><ellipse cx="${d * 1.06}" cy="-56" rx="4.500" ry="10" transform="rotate(${d} ${d} -56)" fill="#f2b134" stroke="#9a6410" stroke-width="1.500"/>`).join("")}<path d="M-9 -20H9" stroke="#a5522b" stroke-width="6" stroke-linecap="round"/><path d="M-10 0L-4 -20H4L10 0Z" fill="#d9a441"/></g>`;
 const JOB = {
   kappe: ["den fine kappen", () => F.svg(120, 140, kappe(), { maks: 120, alt: "En kappe i mange farger" })],
@@ -254,22 +254,22 @@ const JOK0 = Object.keys(JOB); JOK0.forEach(k => { EGNE["jo." + k] = JOB[k][1]; 
 const JOK = JOK0, jo = k => ({ f: JOB[k][1](), t: JOB[k][0] });
 const JOH = { kappe: "Far ga Josef en fin kappe. Brødrene ble sjalu.", drom: "Josef drømte at kornet til brødrene bøyde seg for hans.", bronn: "Brødrene kastet Josef ned i en tom brønn.", kamel: "Josef ble solgt og tatt med til Egypt.", kyr: "Kongen drømte om feite og magre kyr, og Josef forsto drømmen.", lager: "Josef samlet korn i de gode årene.", tilgi: "Brødrene kom for å kjøpe korn, og Josef tilga dem." };
 const JOL = liste(`
-12|🎁|Hva fikk Josef av faren sin?|¤jo.kappe en fin kappe|👑 en krone / 🐎 en hest|Faren til Josef ga ham en ekstra fin kappe.
+12|🎁|Hva fikk Josef av faren sin?|¤jo.kappe en fin kappe|👑 en krone / 🐎 en hest|Bibelen forteller at far ga Josef en ekstra fin kappe.
 12|¤jo.kappe|Brødrene så den fine kappen til Josef. Hva følte de?|@sint|@glad / @trott|De var **sjalu**. De ville også bli sett av far.
-12|😠|Hvor kastet brødrene Josef?|¤jo.bronn i en tom brønn|🌊 i havet / 🌳 opp i et tre|Det var ikke vann i brønnen.
+12|😠|Hvor kastet brødrene Josef?|¤jo.bronn i en tom brønn|🌊 i havet / 🌳 opp i et tre|Bibelen forteller at brønnen var tom. Det var ikke vann i den.
 12|¤jo.bronn|Hva følte Josef da han satt nede i brønnen?|@redd|@glad / @stolt|Han var alene i mørket.
-12|🐪|Hvor ble Josef tatt med?|🏜️ til Egypt|🏔️ til Norge / 🧊 til Nordpolen|Noen handelsmenn tok ham med til **Egypt**.
-12|💭|Hva var Josef flink til å forstå?|💭 drømmer|🚗 biler / 🎻 noter|Han kunne forklare hva drømmer betydde.
-12|👑|Hvem hadde en merkelig drøm om kyr?|👑 kongen i Egypt|👶 en baby / 🧑‍🍳 en baker|Kongen i Egypt het **farao**.
-12|🐄|Hvor mange feite kyr var det i drømmen til kongen?|sju|to / hundre|Det var **sju** feite og sju magre kyr.
+12|🐪|Hvor ble Josef tatt med?|🏜️ til Egypt|🏔️ til Norge / 🧊 til Nordpolen|Bibelen forteller at brødrene solgte Josef. Han ble tatt med til **Egypt**.
+12|💭|Josef i Bibelen var flink til å forstå noe. Hva?|💭 drømmer|🚗 biler / 🎻 noter|Han kunne forklare hva drømmer betydde.
+12|👑|Hvem hadde en rar drøm om kyr, i fortellingen om Josef?|👑 kongen i Egypt|👶 en baby / 🧑‍🍳 en baker|Kongen i Egypt het **farao**.
+12|🐄|Josef hørte om en drøm med feite kyr. Hvor mange var det?|sju|to / hundre|Kongen drømte om kyrne. Det var **sju** feite og sju magre kyr.
 12|🌾|Hva samlet Josef i store hus?|🌾 korn|🧸 leker / 🧦 sokker|Kornet ble til mat da jorda ble tørr.
-12|🫂|Hva gjorde Josef da han møtte brødrene igjen til slutt?|🫂 Tilga dem|👊 Slo dem / 🚪 Stengte døra|Josef gråt og klemte dem. Han **tilga** dem.
+12|🫂|Hva gjorde Josef da han møtte brødrene igjen til slutt?|🫂 Tilga dem|👊 Slo dem / 🚪 Stengte døra|Bibelen forteller at Josef gråt og klemte dem. Han **tilga** dem.
 12|👨‍🦳|Far trodde lenge at Josef var borte for alltid. Hva følte han?|@lei|@glad / @stolt|Far savnet Josef i mange år.
 23|¤jo.drom|Josef drømte at kornbuntene til brødrene bøyde seg for hans. Hva trodde brødrene at han mente?|At han ville bestemme over dem|At han ville lage brød til dem / At det skulle bli dårlig vær|Derfor ble de enda sintere på ham.
 23|¤jo.kyr|De sju magre kyrne spiste de sju feite. Hva betydde drømmen?|Etter gode år kommer dårlige år.|Alle kyr må få mer gress. / Kongen burde kjøpe flere kyr.|Sju år med mye mat, og så sju år med lite mat.
 23|🌾|Hvorfor samlet Josef korn i de gode årene?|Så folk hadde mat senere|Så prisen på brød skulle stige / Så rottene skulle bli fete|Han tenkte på det som skulle komme.
 23|¤jo.kappe|Hva er å være **sjalu**?|Å ville ha det en annen får|Å være glad på vegne av en annen / Å være sulten hele tiden|Vi kan alle bli sjalu. Men det er ikke lov å skade noen.
-23|🛒|Hvorfor reiste brødrene til Egypt?|De manglet mat.|De skulle på ferie. / De lette etter kappen.|Det var tørke. Bare i Egypt var det korn å få kjøpt.
+23|🛒|Hvorfor reiste brødrene til Josef til Egypt?|De manglet mat.|De skulle på ferie. / De lette etter kappen.|Det var tørke. Bare i Egypt var det korn å få kjøpt.
 23|👀|Brødrene kjente ikke igjen Josef. Hvorfor?|Det hadde gått mange år.|De hadde lukket øynene. / Han hadde på seg nissedrakt.|Josef var blitt voksen og var kledd som en egypter.
 23|⛓️|Josef havnet i fengsel, enda han ikke hadde gjort noe galt. Hva var det?|urettferdig|morsomt / rettferdig|Noen løy om ham. Det var **urettferdig**.
 23|📖|Hvem forteller også om Josef, i tillegg til jøder og kristne?|muslimer|vikinger / buddhister|I Koranen heter han **Yusuf**. Der er det et helt kapittel om ham.
@@ -278,22 +278,22 @@ const JOL = liste(`
 34|🎁|Far ga bare **én** av sønnene en fin gave. Hva kunne far gjort i stedet?|Vist at han var glad i alle|Gitt kappen til en fremmed / Gitt gaven i all hemmelighet|Alle barna trengte å bli sett.
 34|🗣️|En av brødrene, Ruben, ville ikke at de skulle skade Josef. Hvordan var han?|modig|lat / grådig|Det er modig å si imot når mange er enige om noe galt.
 34|🏆|Josef gikk fra å være fange til å hjelpe kongen. Hva hjalp ham?|At han var klok og ikke ga opp|At han var den høyeste i landet / At han ropte på vakten hver natt|Josef brukte det han var flink til, også når det var vanskelig.
-34|🍞|Farao sa: «Hva skal vi gjøre når maten tar slutt?» Hva svarte Josef?|«Spar litt av kornet hvert år.»|«Spis opp alt med en gang.» / «Flytt til et annet land.»|Å spare litt i gode tider hjelper i dårlige tider.
+34|🍞|Det skulle komme sju år uten mat. Hva sa Josef at kongen måtte gjøre?|«Spar litt av kornet hvert år.»|«Spis opp alt med en gang.» / «Flytt til et annet land.»|Å spare litt i gode tider hjelper i dårlige tider.
 45|🌈|Josef sa til brødrene: «Dere ville meg vondt, men Gud gjorde det til noe godt.» Hva mente han?|At mange ble reddet fra sult|At brødrene hadde gjort rett / At det var gøy i brønnen|Fordi Josef kom til Egypt, fikk mange mat. Men det brødrene gjorde, var fortsatt galt.
 45|🫂|Er det å **tilgi** det samme som å si at det var greit?|Nei, det var galt, men han lar det være godt igjen.|Ja, da var det ikke galt likevel. / Ja, og da må alle glemme alt sammen.|Josef sa at det var galt. Så tilga han dem.
 45|🚲|Mia får ny sykkel. Storesøster blir sjalu. Hva er lurt av storesøster?|Si: «Jeg skulle ønske jeg også fikk en.»|Gjemme sykkelen i garasjen / Si at sykkelen er stygg|Å si hva vi føler, er bedre enn å gjøre som brødrene til Josef.
 45|😔|Hvem i fortellingen **angret** på noe?|brødrene|kongen / Josef|Brødrene hadde solgt sin egen bror. Det angret de på.
 45|🔁|Brødrene var annerledes da de kom til Egypt. De passet godt på den yngste broren. Hva viser det?|At folk kan forandre seg|At de hadde glemt Josef / At de var blitt rike|Vi kan lære av det gale vi har gjort.
 45|💭|Hva kan vi lære av de sju gode og de sju dårlige årene?|Å tenke på framtiden|Å sove mye om dagen / Å drømme om kyr|Vi kan spare mat, penger og strøm til vi trenger det.
-5|😢|Far fikk høre at Josef var død. Det var ikke sant. Hva var galt med det brødrene sa?|De løy, og far sørget i mange år.|De snakket for lavt. / De sa det på feil dag.|En løgn kan gjøre veldig vondt, og lenge.
+5|😢|Brødrene lurte far til å tro at Josef var død. De viste ham den ødelagte kappen. Hva var galt med det?|Far sørget i mange år.|Far måtte sy en ny. / Far likte ikke fargen.|Å lure noen kan gjøre veldig vondt, og lenge.
 5|🐪|Tenk deg at Josef hadde sagt: «Dere får ikke mat!» Hva hadde skjedd da?|Familien hadde sultet.|Kornet hadde vokst fortere. / Kyrne hadde blitt feite.|Josef valgte å hjelpe, selv om han kunne ha latt være.
 5|👨‍👦|Til slutt fikk far se Josef igjen. Hva følte han?|@glad|@sint / @redd|Far hadde trodd at Josef var borte for alltid.`);
 tips(JOL, [[/føl/, "Lat som du er med i fortellingen."], [/lære|mente/, "Hva kom det ut av til slutt?"]]);
 ferdighet({
-  id: "kr2-josef", fag: "krle", trinn: 2, kap: "Fortellinger fra Bibelen", navn: "Josef og brødrene", ikon: "🧥", om: "En fin kappe, rare drømmer og elleve sjalu brødre.",
+  id: "kr2-josef", fag: "krle", trinn: 2, kap: "Fortellinger fra Bibelen", navn: "Josef og brødrene", ikon: "🧥", om: "En fin kappe, rare drømmer og sjalu brødre.",
   forklar: () => [
     { t: "Bibelen forteller om **Josef**. Han hadde elleve brødre. Far ga Josef en ekstra fin kappe.", f: jo("kappe").f },
-    { t: "Josef drømte at kornbuntene til brødrene **bøyde seg** for hans. Brødrene ble sinte og sjalu.", f: jo("drom").f },
+    { t: "Bibelen forteller at Josef drømte. Kornbuntene til brødrene **bøyde seg** for hans. Brødrene ble sinte og sjalu.", f: jo("drom").f },
     { t: "De kastet Josef ned i en tom **brønn**. Så solgte de ham til noen som skulle til Egypt.", f: jo("bronn").f },
     { t: "I Egypt drømte kongen om sju feite og sju magre **kyr**. Bare Josef forsto det: Først kommer sju gode år. Så kommer sju år uten mat.", f: jo("kyr").f },
     { t: "Josef fikk en viktig jobb. Han **samlet korn** i de gode årene. Da hadde folk mat da det ble tørt.", f: kort([["🌾", "spare"], "→", ["🏜️", "tørke"], "→", ["🍞", ["mat", "gronn"]]]) },
@@ -302,7 +302,7 @@ ferdighet({
   ],
   oppgave(n, r) {
     const t = r.tall(), hint = "Tenk på fortellingen om Josef fra start til slutt.", k = r.av(JOK), a2 = r.trekk(JOK.filter(x => x !== k), 2), vis = ks => `<div style="display:grid;grid-template-columns:repeat(${Math.min(3, ks.length)},minmax(0,1fr));gap:8px;align-items:center;max-width:380px;margin:auto">${ks.map(q => JOB[q][1]()).join("")}</div>`;
-    if (n <= 2 && t < [.42, .24][n - 1]) { if (r.sjanse(.5)) return V(r, `${JOH[k]} Hvilket bilde passer?`, jo(k), a2.map(jo), { t: JOH[k], f: JOB[k][1]() }, "Hør etter tingen i setningen: kappe, korn, brønn eller kyr?"); return V(r, "Hva handler bildet om?", JOH[k], a2.map(q => JOH[q]), { t: JOH[k], f: JOB[k][1]() }, "Hva ser du? Når kom det i fortellingen?", { fig: JOB[k][1]() }); }
+    if (n <= 2 && t < [.42, .24][n - 1]) { if (r.sjanse(.5)) return V(r, `Bibelen forteller: ${JOH[k]} Hvilket bilde passer?`, jo(k), a2.map(jo), { t: JOH[k], f: JOB[k][1]() }, "Hør etter tingen i setningen: kappe, korn, brønn eller kyr?"); return V(r, "Et bilde fra fortellingen om Josef. Hva skjer?", JOH[k], a2.map(q => JOH[q]), { t: JOH[k], f: JOB[k][1]() }, "Hva ser du? Når kom det i fortellingen?", { fig: JOB[k][1]() }); }
     if (n >= 2 && t < [0, .46, .3, .26, .22][n - 1]) { const a = r.trekk([0, 1, 2, 3, 4, 5, 6], [0, 3, 4, 5, 6][n - 1]).sort(); return RE("Hva skjer først i fortellingen om Josef? Sett i rekkefølge.", a.map(i => jo(JOK[i])), { t: a.slice(0, 1).map(i => "Først: " + JOH[JOK[i]]).join("") + " Til slutt: " + JOH[JOK[a[a.length - 1]]], f: vis(a.map(i => JOK[i])) }, "Kappen kom før brønnen. Egypt kom etter."); }
     if (n >= 3 && t < [0, 0, .46, .44, .36][n - 1]) {
       const g = r.hel(1, 6), b = r.hel(1, 6);
@@ -316,24 +316,24 @@ ferdighet({
   }
 });
 
-const JS = { fodsel: ["Jesus blir født i en stall", "krybba og stjernen", "Jesus ble født i Betlehem og lå i en krybbe."], dap: ["Jesus blir døpt i elva", "elva og duen", "Johannes døpte Jesus i elva Jordan."], disipler: ["Jesus samler disiplene", "båten og garnet", "Jesus ba noen fiskere bli med ham. De ble disipler."], brod: ["Mange får mat", "brød og fisk", "Jesus delte ut fem brød og to fisker, og alle ble mette."], maltid: ["Det siste måltidet", "brød og vin", "Jesus spiste sammen med disiplene for siste gang."], kors: ["Jesus dør på korset", "de tre korsene", "Langfredag døde Jesus på korset."], oppstandelse: ["Graven er tom", "steinen som er rullet bort", "Kristne tror at Jesus ble levende igjen."] };
+const JS = { fodsel: ["Jesus blir født", "krybba og stjernen", "Bibelen forteller at Jesus ble født i Betlehem og lå i en krybbe."], dap: ["Jesus blir døpt i elva", "elva og duen", "Bibelen forteller at Johannes døpte Jesus i elva Jordan."], disipler: ["Jesus samler disiplene", "båten og garnet", "Bibelen forteller at Jesus ba noen fiskere bli med ham. De ble disipler."], brod: ["Mange får mat", "brød og fisk", "Bibelen forteller at Jesus delte ut fem brød og to fisker, og at alle ble mette."], maltid: ["Det siste måltidet", "brød og vin", "Bibelen forteller at Jesus spiste sammen med disiplene for siste gang."], kors: ["Jesus dør på korset", "de tre korsene", "Bibelen forteller at Jesus døde på korset. Det husker kristne på langfredag."], oppstandelse: ["Graven er tom", "steinen som er rullet bort", "Bibelen forteller at graven var tom. Kristne tror at Jesus ble levende igjen."] };
 const JSK = Object.keys(JS);
 const JSL = liste(`
 12|¤jesuliv:fodsel|Hvilken by ble Jesus født i?|Betlehem|Oslo / London|Bibelen forteller at han ble født i **Betlehem**.
-12|¤jesuliv:disipler|Hva kalles vennene som fulgte Jesus?|disipler|naboer / soldater|De tolv som fulgte Jesus, kalles **disipler**.
-12|¤jesuliv:disipler|Hva jobbet flere av disiplene med før de møtte Jesus?|🎣 De fisket|🍞 De bakte brød / 🚌 De kjørte buss|Flere av dem var **fiskere** ved en stor innsjø.
-12|¤jesuliv:brod|Fem brød og to fisker. Hvor mange ble mette?|flere tusen|bare tre / bare Jesus|Bibelen forteller at mer enn **fem tusen** mennesker fikk mat.
-12|👶|Noen ville jage bort barna. Hva sa Jesus?|«La barna komme til meg!»|«Barn må være stille!» / «Kom igjen når dere er store!»|Jesus ville at barna skulle få være med.
-12|🌊|Det stormet, og båten gynget. Hva gjorde Jesus?|😴 Han sov|🏊 Han svømte / 🎣 Han fisket|Disiplene ble redde og vekket ham.
+12|¤jesuliv:disipler|Hva kalles vennene som fulgte Jesus?|disipler|naboer / soldater|Bibelen forteller om vennene som fulgte Jesus. De kalles **disipler**.
+12|¤jesuliv:disipler|Hva jobbet flere av disiplene med før de møtte Jesus?|🎣 De fisket|🍞 De bakte brød / 🚌 De kjørte buss|Bibelen forteller at flere av dem var **fiskere** ved en stor innsjø.
+12|¤jesuliv:brod|Jesus delte ut fem brød og to fisker. Hvor mange ble mette?|flere tusen|bare tre / bare Jesus|Bibelen forteller at mer enn **fem tusen** mennesker fikk mat.
+12|👶|Noen ville jage bort barna. Hva sa Jesus?|«La barna komme til meg!»|«Barn må være stille!» / «Kom igjen når dere er store!»|Bibelen forteller at Jesus ville ha barna hos seg.
+12|🌊|Jesus og disiplene var i båten. Så kom det en storm! Hva gjorde Jesus?|😴 Han sov|🏊 Han svømte / 🎣 Han fisket|Bibelen forteller at disiplene ble redde og vekket ham.
 12|🌊|Hva følte disiplene i stormen?|@redd|@glad / @stolt|Bølgene slo inn i båten.
 12|🌊|Jesus sa til stormen: «Vær stille!» Hva skjedde?|😌 Det ble helt stille|❄️ Det begynte å snø / 🌋 Det ble enda verre|Bibelen forteller at vinden la seg med en gang.
-12|🌳|Sakkeus var liten og så ingenting. Hva klatret han opp i?|🌳 et tre|🪜 en stige / 🏠 et tak|Han klatret opp i et tre for å se Jesus.
-12|¤jesuliv:dap|Hvor ble Jesus døpt?|i en elv|i en badestamp / i havet|Han ble døpt i elva **Jordan**.
+12|🌳|Sakkeus var liten og så ingenting. Hva klatret han opp i?|🌳 et tre|🪜 en stige / 🏠 et tak|Bibelen forteller at han klatret opp i et tre for å se Jesus.
+12|¤jesuliv:dap|Hvor ble Jesus døpt?|i en elv|i en badestamp / i havet|Bibelen forteller at han ble døpt i elva **Jordan**.
 12|📖|Hvor kan vi lese om Jesus?|📖 i Bibelen|📒 i kokeboka / 🗞️ bare i avisen|Fortellingene om Jesus står i **Bibelen**.
 12|🤒|Bibelen forteller at en mann var blind. Hva gjorde Jesus?|👀 Hjalp ham å se igjen|🙈 Gikk forbi ham / 😂 Lo av ham|Mange fortellinger handler om at Jesus hjalp syke.
 23|🌳|Ingen likte Sakkeus, for han tok for mye penger av folk. Hva gjorde Jesus?|Ble med ham hjem på besøk|Ropte at han var slem / Lot som han ikke så ham|Jesus brydde seg om dem som andre ikke likte.
 23|🌳|Hva gjorde Sakkeus etter at Jesus hadde besøkt ham?|Ga pengene tilbake|Kjøpte et større hus / Klatret opp i treet igjen|Han angret og ville gjøre det godt igjen.
-23|¤jesuliv:brod|Hvem hadde med de fem brødene og de to fiskene?|en gutt|en konge / en baker|En gutt hadde med litt mat. Han delte det han hadde.
+23|¤jesuliv:brod|Jesus delte ut fem brød og to fisker. Hvem hadde med maten?|en gutt|en konge / en baker|En gutt hadde med litt mat. Han delte det han hadde.
 23|🔢|Hvor mange disipler valgte Jesus?|tolv|to / hundre|Det var **tolv**, like mange som månedene i året.
 23|🧒🏽|Da Jesus var tolv år, ble han borte for foreldrene. Hvor fant de ham?|I tempelet, sammen med lærerne|I skogen, der han plukket bær til dem / Hos en venn, der han lekte og hadde glemt tiden|Maria og Josef hadde lett i tre dager.
 23|🧒🏽|Maria og Josef fant ikke gutten sin på tre dager. Hva følte de?|@redd|@stolt / @glad|De lette overalt. Da de fant ham, ble de glade.
@@ -347,15 +347,15 @@ const JSL = liste(`
 34|👶|Hvorfor er fortellingen om Jesus og barna så kjent?|Den viser at barn er viktige.|Den viser at barn må være stille. / Den viser at barn kan fiske.|I mange kirker leses den når et barn blir døpt.
 34|🌊|Hva spurte Jesus disiplene om etter stormen?|«Hvorfor var dere så redde?»|«Hvorfor vekket dere ikke fisken?» / «Hvem har spist opp brødet?»|Han ville at de skulle stole på ham.
 34|🗓️|Hvilken fest handler om at Jesus ble født?|jul|påske / pinse|I **jula** feirer kristne at Jesus ble født.
-34|🏠|Jesus var ikke rik. Hva slags arbeid hadde Josef, som var gift med Maria?|Han var snekker.|Han var konge. / Han var soldat.|Bibelen forteller at Josef var håndverker.
-45|✡️|Jesus og vennene hans var ikke kristne fra før. Hvilken religion hørte de til?|jødedommen|buddhismen / hinduismen|Jesus var **jøde**. Kristendommen kom etter ham.
+34|🏠|Jesus var ikke rik. Hva slags arbeid hadde Josef, som var gift med Maria?|Han var snekker.|Han var konge. / Han var soldat.|Bibelen forteller at Josef var håndverker. Mange tror at han bygde ting av tre.
+45|✡️|Da Jesus levde, var det ingen som kalte seg kristne ennå. Hvilken religion hørte Jesus til?|jødedommen|buddhismen / hinduismen|Jesus var **jøde**. Kristendommen kom etter ham.
 45|🗓️|Vi skriver tall på årene, for eksempel 2026. Hva teller vi fra?|Da Jesus ble født, omtrent|Da Noa var ferdig med arken / Da Norge fikk sin første konge|Det er over to tusen år siden.
 45|🤒|Hva ligner på det Jesus gjorde mot dem ingen ville være med?|Å sette seg ved en som er alene|Å gå en stor omvei rundt noen / Å velge de beste først på laget|Å se den som er utenfor, er å være **nestekjær**.
 45|🌍|Mange som ikke er kristne, synes også at Jesus sa mye klokt. Hva kan de være enige i?|At vi skal være gode mot andre|At han er Guds sønn / At alle må døpes|Det er tro at Jesus er Guds sønn. Det kan folk mene ulikt om.
 45|🌳|Hva forandret Sakkeus?|At noen var god mot ham|At noen kjeftet lenge på ham / At noen tok alle pengene hans|Vennlighet kan være sterkere enn kjeft.
 45|💬|Ali spør: «Hvem var Jesus?» Hvilket svar er mest **nøyaktig**?|«Kristne tror at han er Guds sønn.»|«Alle tror at han er Guds sønn.» / «Ingen vet hvem han var.»|Vi sier hvem som tror det. Da er det både riktig og respektfullt.
 45|🧂|Hva er et **under** i fortellingene om Jesus?|Noe som er vanskelig å forklare|Noe som skjer hver eneste dag / Noe som ligger gjemt under et bord|For eksempel at stormen ble stille.
-5|🌊|Disiplene ropte: «Bryr du deg ikke om at vi går under?» Hva trengte de?|Å kjenne seg trygge|Å få en større båt / Å lære å fiske|Kristne synes fortellingen gir trøst når noe er skummelt.
+5|🌊|Det stormet, og disiplene ropte til Jesus: «Bryr du deg ikke om oss?» Hva trengte de?|Å kjenne seg trygge|Å få en større båt / Å lære å fiske|Kristne synes fortellingen gir trøst når noe er skummelt.
 5|🌳|Folk ble sure fordi Jesus besøkte Sakkeus. Hva syntes de?|At Sakkeus ikke fortjente det|At huset hans var for lite / At Jesus burde sove|Jesus mente at også den som har gjort noe galt, kan få en ny sjanse.
 5|👶|Tenk deg at du var et av barna som ble jaget bort. Så sa Jesus: «Kom!» Hva hadde du kanskje følt?|@glad|@sint / @redd|Det er godt å bli tatt imot når noen har sagt nei.
 5|🍞|Ingen av de voksne trodde at maten til gutten ville hjelpe. Hva viste det seg?|At det var nok til alle|At fisken var bedervet / At gutten hadde rett til alt selv|Vi kan ikke alltid vite på forhånd hva litt hjelp kan gjøre.
@@ -366,13 +366,14 @@ const JSV = ["🤒 en som er syk", "🪑 en som sitter alene", "👶 barna", "�
 ferdighet({
   id: "kr2-jesus", fag: "krle", trinn: 2, kap: "Fortellinger fra Bibelen", navn: "Fortellinger om Jesus", ikon: "🌊", om: "Stormen på sjøen, fem brød og en mann i et tre.",
   forklar: () => [
-    { t: "**Kristne** tror at Jesus er Guds sønn. Bibelen har mange fortellinger om ham.", f: BI("*jesuliv", 330, { nr: false }) },
-    { t: "Da Jesus ble voksen, ble han **døpt** i en elv. Så samlet han venner rundt seg. De kalles **disipler**.", f: rad([["jesuliv:dap", "dåpen"], ["jesuliv:disipler", "disiplene fisket"]]) },
-    { t: "**Stormen.** De var i båten. Det blåste voldsomt, og disiplene ble redde. Jesus sa: «Vær stille!» Da ble det stille.", f: kort([["🌊", "storm"], "→", [fjes("redd"), "redd"], "→", ["🌤️", ["stille", "gronn"]]]) },
+    { t: "**Kristne** tror at Jesus er Guds sønn. Bibelen har mange fortellinger om ham. Han sa at det viktigste er å elske Gud og andre.", f: BI("*jesuliv", 330, { nr: false }) },
+    { t: "Bibelen forteller at Jesus ble **døpt** i en elv da han var voksen. Så samlet han venner rundt seg. De kalles **disipler**.", f: rad([["jesuliv:dap", "dåpen"], ["jesuliv:disipler", "disiplene fisket"]]) },
+    { t: "**Stormen.** Jesus og disiplene var i båten. Det blåste voldsomt, og disiplene ble redde. Jesus sa: «Vær stille!» Da ble det stille.", f: kort([["🌊", "storm"], "→", [fjes("redd"), "redd"], "→", ["🌤️", ["stille", "gronn"]]]) },
     { t: "**Brød og fisk.** Flere tusen var sultne. En gutt hadde fem brød og to fisker. Jesus delte, og alle ble mette.", f: BI("jesuliv:brod", 280) },
     { t: "**Sakkeus** var liten og klatret opp i et tre for å se. Ingen likte ham. Men Jesus sa: «Jeg vil hjem til deg i dag!»", f: kort([["🌳", "Sakkeus"], "→", ["🏠", ["besøk", "gronn"]]]) },
     { t: "Noen ville sende **barna** bort. Jesus sa: «La barna komme til meg!»", f: bilder("👧🏽 👦🏻 🧒🏿 👧🏼", 50, true) },
-    { t: "**Trykk** på bildene, og hør mer om livet til Jesus.", f: F.bilde("jesuliv", { utforsk: true }) }
+    { t: "Bibelen forteller at Jesus døde på et **kors**, og at graven etterpå var tom. Kristne tror at han ble levende igjen.", f: rad([["jesuliv:kors", "korset"], ["jesuliv:oppstandelse", "den tomme graven"]]) },
+    { t: "**Trykk** på bildene, og hør mer om livet til Jesus.", f: F.bilde("jesuliv", { utforsk: { fodsel: ["Jesus blir født", "Han lå i en krybbe i Betlehem."], dap: ["dåpen", "Johannes døpte Jesus i elva Jordan."], disipler: ["disiplene", "De fisket. Så ble de med Jesus."], brod: ["brød og fisk", "Jesus delte maten, og alle ble mette."], maltid: ["det siste måltidet", "Jesus spiste sammen med vennene sine."], kors: ["korset", "Jesus døde. Vennene var veldig lei seg."], oppstandelse: ["den tomme graven", "Kristne tror at Jesus lever."] } }) }
   ],
   oppgave(n, r) {
     const t = r.tall(), hint = "Tenk på fortellingene om Jesus.", k = r.av(JSK), a2 = r.trekk(JSK.filter(x => x !== k), 2), B = `jesuliv:${k}`;
@@ -405,7 +406,7 @@ const MOL = liste(`
 23|¤moske.nisje|Hva viser nisjen i veggen?|Hvilken vei man ber|Hvor man henger jakka / Hvor man kjøper billett|Nisjen heter **mihrab**. Den viser retningen mot Mekka.
 23|🕋|Hva heter byen muslimer vender seg mot når de ber?|Mekka|Roma / Bergen|**Mekka** er den helligste byen i islam. Der står Kaba.
 23|¤moske.trapp|Hva bruker imamen denne trappa til?|Å stå der når han taler|Å vaske de høyeste vinduene / Å sove på toppen|Trappa heter **minbar**. Den brukes på fredager.
-23|🗓️|Hvilken dag samles mange muslimer til felles bønn midt på dagen?|fredag|mandag / torsdag|**Fredagsbønnen** er ukens viktigste bønn i moskeen.
+23|🗓️|Hvilken dag samles mange muslimer til felles bønn midt på dagen?|fredag|mandag / torsdag|**Fredagsbønnen** er den viktigste bønnen i uka for mange muslimer.
 23|🌙|Hvilket ord betyr **Gud** på arabisk?|Allah|Imam / Minaret|**Allah** er det arabiske ordet for Gud. Kristne som snakker arabisk, bruker det også.
 23|🎨|Hva er veggene i mange moskeer pyntet med?|mønstre og vakker skrift|bilder av dyr / plakater av biler|I moskeer er det nesten aldri bilder av mennesker. I stedet er det vakre **mønstre**.
 23|¤hijab|Hva heter skjerfet som noen muslimske kvinner har på håret?|hijab|kippa / turban|Noen bruker **hijab**, og noen gjør det ikke.
@@ -427,7 +428,7 @@ const MOL = liste(`
 5|🧒🏽|Noor går med hijab. Søsteren hennes gjør det ikke. Begge er muslimer. Hvordan kan det være?|De velger ulikt.|Bare den ene har hår. / Den ene har glemt den hjemme i fem år.|Muslimer mener ulike ting om hijab. Begge skal møtes med respekt.
 5|🌙|Klassen skal på skitur mens Adams storebror faster. Hva er omtenksomt?|Spørre hva som passer for ham|Spise nistepakka rett foran ham / Si at han må drikke|Når noen faster, spiser og drikker de ikke mens det er lyst.
 5|🤲🏽|Hvordan er det like for alle i moskeen når de ber?|De står side om side.|De rikeste står på en scene. / De yngste må stå ute.|Fattig og rik står i samme rad. Det viser at alle er like mye verdt.
-5|🕌|Hva betyr det når noen roper fra minareten i muslimske land?|At det er tid for bønn|At noen har mistet en katt / At butikken stenger|Det heter **bønnerop**. I Norge er det mest vanlig å bruke app eller klokke.
+5|🕌|I noen land roper en mann fra minareten. Hva betyr det?|At det er tid for bønn|At noen har mistet en katt / At butikken stenger|Det heter **bønnerop**. I Norge bruker de fleste en app eller en klokke.
 5|📖|Noen kan hele Koranen utenat. Hva krever det?|Mye øving i mange år|En veldig høy stemme / Et stort bord|En som kan hele Koranen utenat, kalles **hafiz**.
 5|👋|Du møter en muslimsk venn på vei inn i moskeen. Hva er fint å si?|«Salam! Ha en god dag.»|«Hvorfor går du dit?» / «Kom heller og spill!»|En vennlig hilsen er alltid fin.`);
 tips(MOL, [[/besøk/, "Hvordan vil du at gjester skal være hos deg?"], [/heter|Hva viser/, "Tenk på turen inne i moskeen."]]);
@@ -441,11 +442,11 @@ ferdighet({
     { t: "**Moskeen** er gudshuset til muslimer. Religionen heter **islam**.", f: BI("*moskeute", 330) },
     { t: "Det runde taket heter **kuppel**. Det høye tårnet heter **minaret**. Øverst er det ofte en månesigd.", f: rad([["moske.kuppel", "kuppel"], ["moske.taarn", "minaret"], ["moske.maane", "månesigd"]]) },
     { t: "Før bønnen **vasker** man seg. Skoene står igjen utenfor.", f: rad([["moske.vask", "vaske seg"], ["moske.teppe", "mykt teppe"]]) },
-    { t: "**Imamen** leder bønnen. Nisjen i veggen viser hvilken vei **Mekka** er. Alle ber den veien.", f: BI("*moske", 330, { lys: ["imam", "mihrab"], navn: ["imam", "mihrab"] }) },
+    { t: "**Imamen** leder bønnen. Nisjen i veggen viser hvilken vei **Mekka** er. Muslimer ber den veien.", f: BI("*moske", 330, { lys: ["imam", "mihrab"], navn: ["imam", "mihrab"] }) },
     { t: "Den hellige boka heter **Koranen**. Muslimer tar godt vare på den.", f: BI("moske.koran", 240) },
     { t: "Mange muslimer ber **fem ganger** om dagen, fra morgen til kveld.", f: kort([["🌅", "1"], ["☀️", "2"], ["🌤️", "3"], ["🌇", "4"], ["🌙", "5"]], { s: 20 }) },
-    { t: "Se deg rundt selv! **Trykk** på det du vil vite mer om.", f: F.bilde("moske", { utforsk: true }) },
-    { t: "Alle kan komme på besøk. Noen moskeer i Norge har en egen dag der alle er velkomne.", f: snakk([["👦🏽", "Hei! Vil du se moskeen vår?"], ["👧🏼", "Ja! Hvor setter jeg skoene?"]]) }
+    { t: "Se deg rundt selv! **Trykk** på det du vil vite mer om.", f: F.bilde("moske", { utforsk: { kuppel: ["kuppelen", "Det runde taket. Det gir fin lyd."], mihrab: ["nisjen i veggen", "Den viser veien mot Mekka."], minbar: ["trappa", "Her står imamen og snakker på fredager."], imam: ["imamen", "Han leder bønnen."], teppe: ["teppet", "Det er mykt og rent. Her ber folk."], vask: ["vaskeplassen", "Her vasker folk seg før de ber."], koran: ["Koranen", "Den hellige boka til muslimer."], tider: ["bønnetidene", "Tavla viser når det er tid for bønn."] } }) },
+    { t: "Mange moskeer tar imot besøk. Noen har en egen dag der alle er velkomne.", f: snakk([["👦🏽", "Hei! Vil du se moskeen vår?"], ["👧🏼", "Ja! Hvor setter jeg skoene?"]]) }
   ],
   oppgave(n, r) {
     const t = r.tall(), hint = "Tenk på turen i moskeen.";
@@ -454,7 +455,7 @@ ferdighet({
     if (n >= 2 && n <= 4 && t < [0, .5, .42, .3][n - 1]) { const l = r.trekk(MOTING, n === 2 ? 3 : 4), ord = n === 4; return PA(ord ? "Hva heter det? Finn par." : "Hva brukes det til? Finn par.", l.map(x => [x[0], ord ? x[2] : x[1]]), { t: l.map(x => `${stor1(x[2])}: ${x[1]}.`).join(" "), f: rad(l.map(x => [x[0].slice(1), x[2]]), { kol: 2, anim: false, maks: 120 }) }, "Begynn med det du er sikrest på."); }
     if (n >= 2 && t < [0, .58, .54, .4, .12][n - 1]) { const l = n === 2 ? BONN.slice(0, 3) : BONN; return RE("Yusuf skal be i moskeen. Hva gjør han først? Sett i rekkefølge.", n === 2 ? [BONN[1], BONN[0], BONN[3]] : [BONN[1], BONN[0], BONN[2], BONN[3]], { t: `Skoene av først. Så vasker han seg. ${n === 2 ? "Så ber han." : "Så snur han seg mot Mekka og ber."}`, f: bilder("👟 💧 🤲🏽", 54) }, "Gulvet skal være rent. Hva må da komme først?"); }
     if (n >= 3 && t < [0, 0, .66, .58, .36][n - 1]) { const ja = r.trekk(MOHAR, n === 5 ? 4 : 3), nei = r.trekk(MOIKKE, n > 3 ? 3 : 2); return FL(r, "Hva finner du i en moské? Velg alle som passer.", ja, nei, { t: `I en moské finner vi ${og(ja)}.`, f: BI("*moske", 260) }, "Hva trenger folk når de skal be?"); }
-    if (n >= 4 && t < [.68, .56][n - 4]) { const b = r.hel(1, 4); return r.sjanse(.5) ? { type: "tall", sp: `Zara ber fem ganger om dagen. Hun har bedt ${b === 1 ? "én gang" : `${tallord(b)} ganger`} i dag. Hvor mange er det igjen?`, svar: 5 - b, fig: bilder("🌅 ☀️ 🌤️ 🌇 🌙", 40), hint: "Fem til sammen.", losning: { t: `5 − ${b} = **${5 - b}**.`, f: em("🤲🏽", 58) } } : { type: "tall", sp: `Ali ber fem ganger om dagen. Hvor mange bønner blir det på ${tallord(b + 1)} dager?`, svar: 5 * (b + 1), fig: bilder("🌅 ☀️ 🌤️ 🌇 🌙", 40), hint: "Tell fem og fem.", losning: { t: `${Array(b + 1).fill(5).join(" + ")} = **${5 * (b + 1)}**.`, f: em("🤲🏽", 58) } }; }
+    if (n >= 4 && t < [.68, .56][n - 4]) { const b = r.hel(1, 4); return r.sjanse(.5) ? { type: "tall", sp: `Moren til Zara ber fem ganger om dagen. Hun har bedt ${b === 1 ? "én gang" : `${tallord(b)} ganger`} i dag. Hvor mange er det igjen?`, svar: 5 - b, fig: bilder("🌅 ☀️ 🌤️ 🌇 🌙", 40), hint: "Fem til sammen.", losning: { t: `5 − ${b} = **${5 - b}**.`, f: em("🤲🏽", 58) } } : { type: "tall", sp: `Faren til Ali ber fem ganger om dagen. Hvor mange bønner blir det på ${tallord(b + 1)} dager?`, svar: 5 * (b + 1), fig: bilder("🌅 ☀️ 🌤️ 🌇 🌙", 40), hint: "Tell fem og fem.", losning: { t: `${Array(b + 1).fill(5).join(" + ")} = **${5 * (b + 1)}**.`, f: em("🤲🏽", 58) } }; }
     return SP(MOL, n, r, hint);
   }
 });
@@ -468,21 +469,21 @@ const SYL = liste(`
 12|¤syn.menora|Hvor mange lys er det i denne staken?|sju|to / tjue|Staken heter **menora** og har **sju** armer.|Tell flammene.
 12|¤kippa|Hva har mange jødiske gutter og menn på hodet i synagogen?|en liten, rund lue|en hjelm / en flosshatt|Den heter **kippa**. Den viser respekt for Gud.
 12|¤sab.lys|Hva tenner mange jøder fredag kveld?|🕯️ lys|🎇 raketter / 🔦 lommelykter|Lysene viser at **sabbaten** begynner.
-12|¤sab.brod|Hva ligger under det blå kledet på sabbatsbordet?|🍞 flettede brød|🍰 en kake / 🐟 en fisk|Brødene heter **challa** og er flettet som en fletne.
+12|¤sab.brod|Hva ligger under det blå kledet på sabbatsbordet?|🍞 flettede brød|🍰 en kake / 🐟 en fisk|Brødene heter **challa** og er flettet, som håret i en flette.
 12|🛋️|Hva gjør mange jøder på sabbaten?|😌 Hviler sammen|🧹 Vasker hele huset / 🛒 Handler mat|Sabbaten er **hviledagen**. Da er familien sammen.
-12|¤syn.lys|Lyset foran toraskapet slukkes aldri. Hva heter det?|det evige lyset|kjøkkenlyset / bursdagslyset|**Det evige lyset** minner om at Gud alltid er der.
+12|¤syn.lys|Lyset foran toraskapet slukkes aldri. Hva heter det?|det evige lyset|kjøkkenlyset / bursdagslyset|**Det evige lyset** minner jøder om at Gud alltid er der.
 12|✡️|Hva heter religionen til jøder?|jødedom|islam / hinduisme|**Jødedommen** er en veldig gammel religion.
 23|🗓️|Når er sabbaten?|fra fredag kveld til lørdag kveld|fra mandag morgen til tirsdag morgen / hele den siste uka i juli|Sabbaten begynner når sola går ned på fredag.
 23|⭐|Når er sabbaten over?|Når tre stjerner er på himmelen|Når klokka ringer i friminuttet / Når alle har sovet i tre timer|Når det er mørkt nok til å se tre stjerner lørdag kveld, er sabbaten over.
 23|👆|Hvorfor peker de med en liten stav når de leser i Toraen?|Da tar ingen på skriften.|Da går lesingen mye fortere. / Staven lyser når det er mørkt.|Staven ser ut som en liten hånd. Den heter **yad**.
 23|📜|Hvilket språk er torarullen skrevet på?|hebraisk|norsk / fransk|**Hebraisk** leses fra høyre mot venstre.
 23|🧑🏽‍🏫|Hva heter en jødisk lærer og leder?|rabbiner|imam / prest|En **rabbiner** kan mye om Toraen og leder ofte menigheten.
-23|¤syn.bord|Hva brukes det store bordet midt i synagogen til?|Å lese fra Toraen|Å spille bordtennis / Å spise frokost|Bordet heter **bima**.
+23|¤syn.bord|Hva brukes det store bordet midt i synagogen til?|Å lese fra Toraen|Å spille bordtennis / Å spise frokost|Plassen med bordet heter **bima**.
 23|👋|Hva sier mange jøder til hverandre på sabbaten?|«Shabbat shalom!»|«God jul!» / «Id mubarak!»|Det betyr omtrent «fredelig sabbat».
 23|🕎|Hva er forskjellen på en menora og hanukkastaken?|Menoraen har sju lys, den andre har ni.|Menoraen har to lys, den andre har tjue. / Menoraen er til bursdag, den andre er til jul.|Hanukkastaken har åtte lys og ett hjelpelys. Det blir ni.
 23|🍽️|Mat som følger de jødiske reglene, har et eget navn. Hva heter den?|kosher|taco / dessert|I **kosher** mat er det for eksempel ikke svinekjøtt.
 34|📜|Å skrive en torarull for hånd tar omtrent et år. Hvordan må den som skriver, være?|nøyaktig og tålmodig|veldig rask og litt slurvete / veldig sterk og høy|Ikke en eneste bokstav skal være feil.
-34|🎉|Når jødiske barn er 12 eller 13 år, leser de fra Toraen for alle. Hva heter festen?|bar mitsva eller bat mitsva|dåp, akkurat som i kirken / ramadan, akkurat som i moskeen|Guttene har **bar mitsva**, og jentene har **bat mitsva**.
+34|🎉|Når jødiske barn er 12 eller 13 år, leser mange fra Toraen for alle. Hva heter festen?|bar mitsva eller bat mitsva|dåp, akkurat som i kirken / ramadan, akkurat som i moskeen|Guttene har **bar mitsva**, og jentene har **bat mitsva**.
 34|🕍|I Norge er det synagoger i to byer. Hvilke?|Oslo og Trondheim|Hammerfest og Halden / Bodø og Arendal|Det bor ikke så mange jøder i Norge, men de har vært her i over 150 år.
 34|🧒🏻|Hanna spiser ikke kjøttpizzaen på klassefesten. Hun spiser kosher. Hva er lurt neste gang?|Spørre hva hun kan spise|Si at hun må smake litt / La være å be henne på festen|Når vi spør, kan alle være med.
 34|🛐|Hva er likt i en synagoge og en kirke?|Folk ber og synger der.|Begge har en døpefont til babyer. / Begge har kors på taket.|I begge gudshusene samles folk for å be, synge og lytte.
@@ -496,7 +497,7 @@ const SYL = liste(`
 45|📜|Hvorfor leser de fortsatt fra en rull, når de har vanlige bøker?|For å ta vare på en skikk|For å slippe å bla i en tung bok / For å spare papir og blekk|Slik har jøder lest Toraen i flere tusen år.
 5|📖|Hvorfor har jøder og kristne noen av de samme fortellingene?|Kristendommen vokste fram fra jødedommen.|De har samme forfatter i dag. / De har byttet bøker ved en feil.|Jesus og de første kristne var jøder.
 5|🍽️|Kosher betyr «passende». Hva er da kosher mat?|Mat som passer til reglene|Mat som passer i lomma / Mat som er veldig dyr|Noen jøder følger alle reglene, og andre følger noen få.
-5|🛋️|Bestemor sier: «Sabbaten er en gave hver uke.» Hva mener hun?|At de skal hvile og ha det fint|At de må reise bort fra huset / At alle får pakker|På sabbaten skal alle ta en pause fra arbeidet.
+5|🛋️|Bestemor sier: «Sabbaten er en gave hver uke.» Hva mener hun?|At de skal hvile og ha det fint|At de må reise bort fra huset / At alle får pakker|På sabbaten tar de en pause fra arbeidet.
 5|⭐|Det er lørdag. Leo ser to stjerner. Er sabbaten over?|Nei, det må være tre.|Ja, to er mer enn nok. / Nei, det må være hundre.|Når **tre** stjerner er på himmelen, er sabbaten over.
 5|📜|En torarull blir gammel og utslitt. Hva gjør jøder med den?|Begraver den med respekt|Kaster den i søpla / Lager papirfly av den|Det som er hellig, behandles pent, også når det er slitt.
 5|👂|Klassen er på besøk. Rabbineren synger på hebraisk, og du forstår ikke ordene. Hva passer best?|Lytte og kjenne på stemningen|Synge noe annet høyere / Le av språket|Vi kan ha glede av noe vi ikke forstår.
@@ -512,9 +513,9 @@ ferdighet({
     { t: "Slik kan det se ut inne. Foran står et skap med et vakkert forheng.", f: BI("*synagoge", 340) },
     { t: "I skapet ligger **Toraen**, den hellige boka. Den er en lang rull, skrevet for hånd på hebraisk.", f: rad([["syn.skap", "toraskapet"], ["syn.tora", "Toraen"]]) },
     { t: "**Menoraen** har sju lys. **Det evige lyset** henger foran skapet og slukkes aldri.", f: rad([["syn.menora", "menora"], ["syn.lys", "det evige lyset"]]) },
-    { t: "Hver fredag kveld begynner **sabbaten**, hviledagen. Familien tenner to lys og spiser flettet brød.", f: BI("*sabbat", 340) },
+    { t: "Hver fredag kveld begynner **sabbaten**, hviledagen til jøder. Mange tenner to lys rett før sola går ned. Så spiser familien flettet brød.", f: BI("*sabbat", 340) },
     { t: "Når det er tre stjerner på himmelen lørdag kveld, er sabbaten over.", f: BI("sab.stjerner", 220) },
-    { t: "Gå rundt i synagogen selv! **Trykk** på det du lurer på.", f: F.bilde("synagoge", { utforsk: true }) },
+    { t: "Gå rundt i synagogen selv! **Trykk** på det du lurer på.", f: F.bilde("synagoge", { utforsk: { lys: ["det evige lyset", "Det brenner hele tiden."], skap: ["toraskapet", "Her står torarullene."], forheng: ["forhenget", "Det henger foran skapet og er veldig fint."], menora: ["menoraen", "En stake med sju lys."], bima: ["bimaen", "Her står de når de leser fra Toraen."], tora: ["Toraen", "Den hellige boka er en lang rull."], benker: ["benkene", "Her sitter folk."], galleri: ["galleriet", "Her oppe kan folk også sitte."] } }) },
     { t: "Gutter og menn får ofte låne en liten lue, en **kippa**, når de er på besøk.", f: snakk([["👦🏼", "Får jeg låne en?"], ["👩🏻", "Ja! Velkommen inn."]]) }
   ],
   oppgave(n, r) {
@@ -522,41 +523,41 @@ ferdighet({
     if (n <= 4 && t < [.36, .32, .2, .1][n - 1]) { const x = r.av(SYTR), navn = n === 1 || n === 2 && r.sjanse(.4); return TR(x[0], x[1], `Trykk på **${navn ? x[2] : x[4]}**.`, x[3], x[0] === "sabbat" ? "Se på bordet og i vinduet." : "Det meste står foran i rommet.", { uten: { forheng: ["skap"], skap: ["forheng", "lys"], tora: ["skap", "forheng", "bima"] }[x[1]] }); }
     if (n === 1 && t < .54) { const [x, y, z] = syT(3); return V(r, `Hvilket bilde viser **${x[1]}**: ${x[2]}?`, x[0], [y[0], z[0]], { t: `${stor1(x[1])}: ${x[2]}.`, f: BI(x[0].slice(1), 200) }, "Hør på forklaringen etter navnet."); }
     if (n >= 2 && n <= 4 && t < [0, .48, .4, .28][n - 1]) { const l = syT(n === 2 ? 3 : 4), ord = n > 2; return PA(ord ? "Hva heter det? Finn par." : "Hva er det? Finn par.", l.map(x => [x[0], x[ord ? 1 : 2]]), { t: l.map(x => `${stor1(x[1])}: ${x[2]}.`).join(" "), f: rad(l.map(x => [x[0].slice(1), x[1]]), { kol: 2, anim: false, maks: 120 }) }, "Begynn med det du er sikrest på."); }
-    if (n >= 2 && t < [0, .64, .58, .5, .24][n - 1]) return TO(r, "Hva passer på sabbaten, hviledagen til jøder?", ["🕯️ Passer", "✋ Ikke på sabbaten"], SABJA, SABNEI, r.hel(4, n < 3 ? 5 : 6), (a, b) => ({ t: `På sabbaten skal alle hvile. «${ren(a[0])}» passer. «${ren(b[0])}» er arbeid og må vente til sabbaten er over.`, f: BI("*sabbat", 240) }), "Er det hvile, eller er det arbeid?");
-    if (n >= 3 && t < [0, 0, .66, .6, .4][n - 1]) { const l = n === 3 ? ["🌆 Sola går ned på fredag", "🕯️ Lysene tennes", "🍞 Familien spiser sammen"] : ["🌆 Sola går ned på fredag", "🕯️ Lysene tennes", "🍞 Familien spiser sammen", "⭐ Tre stjerner lørdag kveld"]; return RE("Sabbaten hjemme hos Hanna. Hva skjer først? Sett i rekkefølge.", l, { t: "Når sola går ned, tennes lysene. Så spiser de. Når det er tre stjerner på himmelen neste kveld, er sabbaten over.", f: BI("*sabbat", 260) }, "Sabbaten begynner fredag og slutter lørdag."); }
-    if (n >= 4 && t < [.68, .54][n - 4]) { const a = r.hel(1, 6), m = r.hel(2, 3); return r.sjanse(.5) ? { type: "tall", sp: `Menoraen har sju lys. ${stor1(tallord(a))} er tent. Hvor mange er ikke tent?`, svar: 7 - a, fig: BI("syn.menora", 180), hint: "Sju lys til sammen.", losning: { t: `7 − ${a} = **${7 - a}**.`, f: BI("syn.menora", 160) } } : { type: "tall", sp: `Davidsstjernen har seks spisser. Hvor mange spisser har ${tallord(m)} stjerner?`, svar: 6 * m, fig: F.symbol("jodedom", { b: 100, alt: "Davidsstjernen" }), hint: "Legg sammen seks og seks.", losning: { t: `${Array(m).fill(6).join(" + ")} = **${6 * m}**.`, f: F.symbol("jodedom", { b: 90, alt: "Davidsstjernen" }) } }; }
+    if (n >= 2 && t < [0, .64, .58, .5, .24][n - 1]) return TO(r, "Hva passer på sabbaten, hviledagen til jøder?", ["🕯️ Passer", "✋ Ikke på sabbaten"], SABJA, SABNEI, r.hel(4, n < 3 ? 5 : 6), (a, b) => ({ t: `På sabbaten hviler mange jøder. «${ren(a[0])}» passer. «${ren(b[0])}» er arbeid og må vente til sabbaten er over.`, f: BI("*sabbat", 240) }), "Er det hvile, eller er det arbeid?");
+    if (n >= 3 && t < [0, 0, .66, .6, .4][n - 1]) { const l = ["🕯️ Lysene tennes på fredag", "🌆 Sola går ned, og sabbaten begynner", "🍞 Familien spiser sammen", "⭐ Tre stjerner lørdag kveld"].slice(0, n === 3 ? 3 : 4); return RE("Sabbaten hjemme hos Hanna. Hva skjer først? Sett i rekkefølge.", l, { t: "Lysene tennes rett før sola går ned. Så spiser de. Når det er tre stjerner på himmelen neste kveld, er sabbaten over.", f: BI("*sabbat", 260) }, "Lysene må være tent før hvilen begynner."); }
+    if (n >= 4 && t < [.68, .54][n - 4]) { const a = r.hel(1, 6), m = r.hel(2, 3); return r.sjanse(.5) ? { type: "tall", sp: `Menoraen har sju lys. ${stor1(tallord(a))} er tent. Hvor mange er ikke tent?`, svar: 7 - a, fig: bilder(Array(a).fill("🕯️").join(" "), 44), hint: "Sju lys til sammen.", losning: { t: `7 − ${a} = **${7 - a}**.`, f: BI("syn.menora", 160) } } : { type: "tall", sp: `Davidsstjernen har seks spisser. Hvor mange spisser har ${tallord(m)} stjerner?`, svar: 6 * m, fig: F.symbol("jodedom", { b: 100, alt: "Davidsstjernen" }), hint: "Legg sammen seks og seks.", losning: { t: `${Array(m).fill(6).join(" + ")} = **${6 * m}**.`, f: F.symbol("jodedom", { b: 90, alt: "Davidsstjernen" }) } }; }
     return SP(SYL, n, r, hint);
   }
 });
 
 const TEL = liste(`
-12|¤hin.gud|Hvilket dyr ligner guden Ganesha på?|🐘 en elefant|🐱 en katt / 🐸 en frosk|**Ganesha** har hode som en elefant. Hinduer ber til ham før de begynner på noe nytt.
+12|¤hin.gud|Hvilket dyr ligner guden Ganesha på?|🐘 en elefant|🐱 en katt / 🐸 en frosk|**Ganesha** har hode som en elefant. Mange hinduer ber til ham før de begynner på noe nytt.
 12|¤hin.klokke|Hva gjør mange når de går inn i et hindutempel?|🔔 Ringer med klokka|📯 Blåser i horn / 🥁 Slår på tromme|Klokka sier: Nå er jeg her!
 12|¤hin.gaver|Hva gir folk til gudene i tempelet?|🌺 blomster og frukt|🧦 gamle sokker / 🔋 batterier|Gavene viser at de er takknemlige.
 12|¤bud.buddha|Hvem viser figuren i det buddhistiske tempelet?|Buddha|Ganesha / Noa|**Buddha** var en lærer som levde for lenge siden.
 12|¤bud.munk|Munken sitter helt stille. Hva gjør han?|🧘 Mediterer|😴 Sover / 🎮 Spiller et spill|Å **meditere** er å sitte stille og legge merke til pusten.
-12|¤bud.flagg|Hva er det som henger og blafrer i vinden?|bønneflagg|klesvask / ballonger|På flaggene står det bønner. Vinden sprer de gode ønskene.
-12|¤bud.lotus|Hva heter denne blomsten?|lotus|løvetann / tulipan|**Lotusen** vokser opp fra gjørma og blir helt ren og vakker.
+12|¤bud.flagg|Hva er det som henger og blafrer i vinden?|bønneflagg|klesvask / ballonger|På flaggene står det bønner. Mange buddhister tenker at vinden sprer de gode ønskene.
+12|¤bud.lotus|Hva heter denne blomsten?|lotus|løvetann / tulipan|**Lotusen** vokser opp fra gjørma, men blir ren og vakker.
 12|¤hin.moenster|Hva er det fine mønsteret på gulvet laget av?|🎨 farget pulver|🍝 spagetti / 🧱 murstein|Mønsteret ønsker alle velkommen.
 12|👟|Hva gjør man med skoene når man går inn i et tempel?|Tar dem av|Pusser dem / Bytter med noen|Både hinduer og buddhister tar av seg skoene.
 12|¤hin.prest|Hva holder presten i hånda?|🔥 en lampe med ild|🍦 en is / ☂️ en paraply|Presten svinger lampen foran guden. Det heter **arti**.
-12|🛕|Hva heter gudshuset til hinduer?|et tempel|en kirke / en moské|Hinduer og buddhister har **templer**.
-12|¤krishna|Hva spiller Krishna på?|🎶 fløyte|🥁 trommer / 🎹 piano|Guden **Krishna** har blå hud og spiller fløyte.
+12|🛕|Hva heter gudshuset til hinduer?|et tempel|en kirke / en moské|Både hinduer og buddhister har **templer**.
+12|¤krishna|Hva spiller Krishna på?|🎶 fløyte|🥁 trommer / 🎹 piano|Guden **Krishna** blir ofte tegnet med blå hud og fløyte.
 23|🛕|Hva heter religionen til hinduer?|hinduisme|buddhisme / jødedom|**Hinduismen** er en av verdens eldste religioner.
 23|¤=buddhisme|Hva heter religionen som følger Buddha?|buddhisme|hinduisme / islam|Tegnet er et hjul med åtte eiker.
-23|🙏|Hinduer tror på mange guder. Hva er Lakshmi gudinne for?|lykke og rikdom|torden og lyn / fisk og båter|**Lakshmi** sitter i en lotusblomst.
+23|🙏|Mange hinduer ber til flere guder. Hva er Lakshmi gudinne for?|lykke og rikdom|torden og lyn / fisk og båter|**Lakshmi** sitter i en lotusblomst.
 23|🏠|Mange hinduer har et lite alter hjemme. Hva gjør de der?|Ber og gir små gaver|Ser på TV / Lager middag|Det heter **puja**.
-23|¤bud.stupa|Hva er dette bygget?|en stupa|et iglo / et kirketårn|En **stupa** er et rundt byggverk som minner om Buddha. Mange går rundt den og ber.
+23|¤bud.stupa|Hva er dette bygget?|en stupa|en iglo / et kirketårn|En **stupa** er et rundt byggverk som minner om Buddha. Mange går rundt den og ber.
 23|¤bud.lys|Hva tenner mange buddhister foran Buddha?|lys og røkelse|et stort bål / en brødrister|Lyset minner om klokskap. **Røkelse** er pinner som lukter godt når de brenner.
-23|💛|Hva lærte Buddha folk om dyr og mennesker?|Ikke skad noe som lever.|De sterkeste skal bestemme. / Bare store dyr er viktige.|Derfor spiser mange buddhister ikke kjøtt.
-23|🐄|Hvilket dyr er ekstra hellig for hinduer?|🐄 kua|🐖 grisen / 🐓 høna|Kua gir melk og blir behandlet med respekt.
+23|💛|Hva lærte Buddha folk om dyr og mennesker?|Ikke skad noe som lever.|De sterkeste skal bestemme. / Bare store dyr er viktige.|Derfor er det noen buddhister som ikke spiser kjøtt.
+23|🐄|Hvilket dyr er ekstra hellig for mange hinduer?|🐄 kua|🐖 grisen / 🐓 høna|Kua gir melk og blir behandlet med respekt.
 23|👋|Hva sier mange hinduer når de hilser med hendene sammen?|«Namaste»|«Salam» / «Shalom»|**Namaste** betyr omtrent «jeg bøyer meg for deg».
 23|¤=hinduisme|Hvem bruker dette tegnet?|hinduer|jøder / kristne|Tegnet leses **om** og er en hellig lyd.
-34|🤔|Er Buddha en gud?|Nei, han var et menneske og en lærer.|Ja, han er guden for elefanter. / Ja, han skapte verden på seks dager.|Buddhister følger rådene til **Buddha**.
+34|🤔|Hva sier de fleste buddhister om Buddha?|Han var et menneske og en lærer.|Han er guden for alle elefantene. / Han skapte verden på seks dager.|Buddhister følger rådene til **Buddha**.
 34|🐘|Hvorfor ber mange hinduer til Ganesha når de skal begynne på noe nytt?|Han fjerner det som står i veien.|Han er den raskeste til å løpe. / Han passer på at det regner.|For eksempel før skolestart, en reise eller et bryllup.
 34|🛕|Finnes det templer i Norge?|Ja, det finnes flere.|Nei, de finnes bare i India. / Ja, men bare under vann.|I Norge finnes det både hindutempler og buddhistiske templer.
 34|🧘|Hvorfor mediterer mange buddhister?|For å bli rolige og kloke|For å vinne en konkurranse / For å slippe å spise|Når tankene er rolige, er det lettere å være snill.
-34|🎨|Bønneflaggene har fem farger. Hvilke?|blå, hvit, rød, grønn og gul|svart, grå, brun, lilla og rosa / bare oransje|Fargene står for himmel, luft, ild, vann og jord.
+34|¤bud.flagg|Bønneflaggene har fem farger. Hvilke?|blå, hvit, rød, grønn og gul|svart, grå, brun, lilla og rosa / bare oransje|Fargene står for himmel, luft, ild, vann og jord.
 34|🍌|Når presten har gitt maten til gudene, får folk litt av den tilbake. Hvordan føles det for hinduer?|Som en velsignelse|Som en straff / Som en vits|Maten heter **prasad**.
 45|🌍|Mange hinduer og buddhister tror at vi blir født på nytt etter døden. Hva heter det?|gjenfødelse|overraskelse / fødselsdag|Derfor er det viktig å leve godt og ikke skade andre.
 45|🪷|Lotusen vokser i gjørme, men blir ren og vakker. Hva kan den lære oss?|Noe fint kan komme av noe vanskelig.|Vi bør alltid bo i gjørma. / Blomster skal ikke vannes.|Derfor er lotusen viktig både for hinduer og buddhister.
@@ -565,7 +566,7 @@ const TEL = liste(`
 45|🙏|En kristen har ett kors i stua. En hindu har flere gudebilder. Hva er likt?|Begge har noe som minner om troen.|Begge har kjøpt det samme bildet. / Begge har pynt til jul.|Folk viser troen sin på ulike måter.
 45|🧘|Emil er sint. Han setter seg og puster rolig ti ganger. Hvem gjør noe som ligner?|munken|kokken / løperen|Man trenger ikke å være buddhist for å bli rolig av å puste.
 5|🧘|Du sitter stille og hører bare på pusten. En tanke dukker opp. Hva sier mange buddhister at du kan gjøre?|La den komme og gå|Bli sint på tanken / Reise deg og gi opp|Å meditere er å øve. Tankene kommer, og så går de videre.
-5|🐘|Hinduer har mange guder. Mange hinduer sier at alle gudene likevel hører sammen. Hva er de da en del av?|Én stor kraft|En lang tegneserie / Et stort fotballag|Den store kraften heter **brahman**, og den viser seg på mange måter.
+5|🐘|I hinduismen finnes det mange guder. Mange hinduer sier at de likevel hører sammen. Hva er de da en del av?|Én stor kraft|En lang tegneserie / Et stort fotballag|Den store kraften heter **brahman**, og den viser seg på mange måter.
 5|🔔|Hvorfor ringer mange med klokka når de går inn i et hindutempel?|For å si fra til guden|For å si at det er friminutt / For å vekke naboene|Klokka kan også hjelpe folk til å samle tankene.
 5|👑|Buddha var en prins som hadde alt han ønsket seg. Likevel dro han hjemmefra. Hva ville han finne ut?|Hvorfor folk har det vondt|Hvor det fineste slottet lå / Hvem som var rikest|Prinsen het **Siddharta**. Siden fikk han navnet Buddha.
 5|🌺|Priya tar med en blomst til Lakshmi. Mamma sier: «Det er tanken som teller.» Hva mener hun?|En liten gave er også god.|Blomsten er for liten til å gis. / Priya må telle blomstene.|Det viktigste er at gaven gis med glede.
@@ -580,20 +581,20 @@ const GUDHUS = [["¤*kirkeute", "kirke", "kristne"], ["¤*moskeute", "moské", "
 ferdighet({
   id: "kr2-tempel", fag: "krle", trinn: 2, kap: "Moské, synagoge og tempel", navn: "Templer: hinduer og buddhister", ikon: "🛕", om: "Ring med klokka, og møt Ganesha og Buddha.",
   forklar: () => [
-    { t: "**Hinduer** går i tempel. De tror på mange guder. Når de kommer, ringer mange med en klokke.", f: BI("*hindutempel", 340) },
+    { t: "**Hinduer** har templer. Mange hinduer ber til flere guder. Når de kommer inn, ringer mange med en klokke.", f: BI("*hindutempel", 340) },
     { t: "Her er tre av gudene: **Ganesha** med elefanthode, **Lakshmi** i lotusblomsten og **Krishna** med fløyta.", f: BI("*hinduguder", 340) },
     { t: "Folk gir **blomster og frukt** til gudene. Presten svinger en lampe med ild.", f: rad([["hin.gaver", "gaver"], ["hin.prest", "presten"]]) },
-    { t: "Se deg rundt i hindutempelet. **Trykk** på klokka først!", f: F.bilde("hindutempel", { utforsk: true }) },
-    { t: "**Buddhister** har også templer. Der er det en figur av **Buddha**. Han var ikke en gud, men en klok lærer.", f: BI("*buddhisttempel", 340) },
+    { t: "Se deg rundt i hindutempelet. **Trykk** på klokka først!", f: F.bilde("hindutempel", { utforsk: { helligdom: ["det helligste rommet", "Her står gudebildet."], murti: ["gudebildet", "Dette er Ganesha. Han har elefanthode."], klokke: ["klokka", "Mange ringer med den når de kommer."], prest: ["presten", "Han leder bønnen."], aarti: ["lampen", "Presten svinger den foran guden, og folk synger."], gaver: ["gavene", "Blomster og frukt til guden."], kolam: ["mønsteret", "Det er laget av farget pulver og sier velkommen."] } }) },
+    { t: "**Buddhister** har også templer. Der er det en figur av **Buddha**. Buddhister sier at han var en klok lærer, ikke en gud.", f: BI("*buddhisttempel", 340) },
     { t: "Mange buddhister **mediterer**. De sitter stille og kjenner på pusten. Prøv selv: Pust inn. Pust ut.", f: BI("bud.munk", 220) },
-    { t: "**Lotusblomsten** er viktig for både hinduer og buddhister. Den vokser i gjørma, men er alltid ren.", f: rad([["bud.lotus", "lotus"], ["bud.flagg", "bønneflagg"]]) }
+    { t: "**Lotusblomsten** er viktig for både hinduer og buddhister. Den vokser i gjørma, men blir ren og vakker.", f: rad([["bud.lotus", "lotus"], ["bud.flagg", "bønneflagg"]]) }
   ],
   oppgave(n, r) {
     const t = r.tall(), hint = "Tenk på turen i templene.";
     if (n <= 4 && t < [.36, .3, .18, .08][n - 1]) { const x = r.av(TETR), navn = n === 1 || n === 2 && r.sjanse(.4); return TR(x[0], x[1], `Trykk på **${navn ? x[2] : x[4]}**.`, x[3], x[0] === "hindutempel" ? "Se både på gulvet, foran og oppe." : "Se både inne i tempelet og ute på gresset."); }
     if (n === 1 && t < .54) { const x = r.av(GUDHUS), a = r.trekk(GUDHUS.filter(y => y !== x && !(/tempel/.test(x[1]) && /tempel/.test(y[1]))), 2); return V(r, `Hvilket bilde viser ${/moské|kirke|synagoge/.test(x[1]) ? "en" : "et"} **${x[1]}**?`, x[0], a.map(y => y[0]), { t: `Dette er ${/moské|kirke|synagoge/.test(x[1]) ? "en" : "et"} **${x[1]}**, gudshuset til ${x[2]}.`, f: BI(x[0].slice(1), 240) }, "Se på taket, veggene og det som står foran."); }
     if (n >= 2 && t < [0, .46, .36, .24, .16][n - 1]) { const l = r.trekk(GUDHUS, n === 2 ? 3 : n === 3 ? 4 : 5); return PA("Hvem går hit? Finn par.", l.map(x => [x[0], x[2]]), { t: l.map(x => `${stor1(x[1])}: ${x[2]}.`).join(" "), f: rad(l.map(x => [x[0].slice(1), x[1]]), { kol: 2, anim: false, maks: 130 }) }, "Korset, månesigden, stjernen, Ganesha og Buddha kan hjelpe deg."); }
-    if (n >= 2 && t < [0, .66, .58, .48, .36][n - 1]) { const A = r.trekk(HINT1, n === 2 ? 2 : 3), B = r.trekk(BUDT, n < 4 ? 2 : 3); return SO(r, "Hører det til hos hinduer eller buddhister?", ["🛕 Hinduer", "☸️ Buddhister"], r.bland([...A.map(x => [x, 0]), ...B.map(x => [x, 1])]), { t: `Hinduer: ${og(A.map(x => ordet(x)))}. Buddhister: ${og(B.map(x => ordet(x)))}.`, f: rad([["*hindutempel", "hinduer"], ["*buddhisttempel", "buddhister"]], { anim: false }) }, "Hinduer har mange guder. Buddhister følger læreren Buddha."); }
+    if (n >= 2 && t < [0, .66, .58, .48, .36][n - 1]) { const A = r.trekk(HINT1, n === 2 ? 2 : 3), B = r.trekk(BUDT, n < 4 ? 2 : 3); return SO(r, "Hører det til hos hinduer eller buddhister?", ["🛕 Hinduer", "☸️ Buddhister"], r.bland([...A.map(x => [x, 0]), ...B.map(x => [x, 1])]), { t: `Hinduer: ${og(A.map(x => ordet(x)))}. Buddhister: ${og(B.map(x => ordet(x)))}.`, f: rad([["*hindutempel", "hinduer"], ["*buddhisttempel", "buddhister"]], { anim: false }) }, "Mange hinduer ber til flere guder. Buddhister følger læreren Buddha."); }
     if (n >= 3 && t < [0, 0, .7, .6, .5][n - 1]) { const l = r.trekk([["¤ganesha", "Ganesha", "elefanthode"], ["¤lakshmi", "Lakshmi", "lykke og rikdom"], ["¤krishna", "Krishna", "blå hud og fløyte"], ["¤bud.buddha", "Buddha", "en klok lærer"]], n === 3 ? 3 : 4); return PA(n === 3 ? "Hvem er det? Finn par." : "Hva passer til hvem? Finn par.", l.map(x => [n === 3 ? x[0] : `${x[0]} ${x[1]}`, n === 3 ? x[1] : x[2]]), { t: l.map(x => `**${x[1]}**: ${x[2]}.`).join(" "), f: rad(l.map(x => [x[0].slice(1), x[1]]), { kol: 2, anim: false, maks: 120 }) }, "Se etter snabelen, fløyta og lotusblomsten."); }
     return SP(TEL, n, r, hint);
   }
@@ -622,28 +623,28 @@ const HYL = liste(`
 12|¤*vaisakhi|Hva har mange sikher på hodet?|¤turban turban|🎩 flosshatt / ⛑️ hjelm|Mange **sikher** bruker turban. Den kan ha mange farger.
 12|¤pinse.due|Kristne feirer pinse. Hvilken fugl er på bildet?|🕊️ en hvit due|🦉 en ugle / 🦜 en papegøye|I **pinsen** er duen et tegn for Den hellige ånd.
 12|¤=humanisme|Hvilken årstid er humanistdagen?|☀️ sommer|❄️ vinter / 🍂 høst|**Humanistdagen** er 21. juni, når dagen er på det lengste.
-12|🐣|Hvilken årstid er det påske?|🌱 vår|🍂 høst / ❄️ alltid midt på vinteren|Påsken er i **mars eller april**.
+12|🐣|Hvilken årstid er det påske i Norge?|🌱 vår|🍂 høst / ❄️ alltid midt på vinteren|Påsken er i **mars eller april**.
 12|🎄|I hvilken måned er det jul?|desember|mai / august|Julaften er den **24. desember**.
 12|🌙|Hva følger muslimer når de regner ut når det er ramadan?|🌙 månen|🐦 fuglene / 🌳 trærne|Derfor flytter ramadan seg litt hvert år.
 12|¤pes.brod|Hva er spesielt med dette brødet?|Det er helt flatt.|Det er fullt av rosiner. / Det er laget av is.|Brødet heter **matse**. Det har ikke gjær i seg.
-23|¤pes.fat|Hva husker jøder når de feirer pesach?|At de ble fri fra Egypt|At de vant en fotballkamp / At de fikk nye hus|De hadde det vondt som slaver i Egypt. **Moses** førte dem ut.
-23|¤pes.brod|Hvorfor spiser jøder flatt brød i pesach?|De hadde det travelt da de dro.|De liker ikke vanlig brød. / Bakeren hadde stengt.|Brødet rakk ikke å heve før de måtte reise.
+23|¤pes.fat|Hva husker jøder når de feirer pesach?|At de ble fri fra Egypt|At de vant en fotballkamp / At de fikk nye hus|Toraen forteller at de hadde det vondt som slaver i Egypt. **Moses** førte dem ut.
+23|¤pes.brod|Hvorfor spiser jøder flatt brød i pesach?|De hadde det travelt da de dro.|De liker ikke vanlig brød. / Bakeren hadde stengt.|Toraen forteller at brødet ikke rakk å heve før de måtte reise.
 23|📯|Rosh hashana er nyttår for jøder. Når på året er det?|om høsten|om våren / i desember|**Rosh hashana** er i september eller oktober.
 23|🧒🏽|Når er **vaisakhi**, den store festen til sikher?|om våren|om høsten / på nyttårsaften|Vaisakhi er 13. eller 14. **april**.
 23|¤*langar|Etter toget i vaisakhi kan alle spise gratis. Hvem får være med?|alle som vil|bare de rikeste / bare de som er 100 år|Sikher deler mat med alle. Det heter **langar**.
 23|¤*pinse|Kristne kaller pinsen for bursdagen til noe. Til hva?|kirken|klokka / skolen|Bibelen forteller at vennene til Jesus fikk mot til å fortelle om ham. Slik startet kirken.
 23|¤holi.farger|Hvem er det som først og fremst feirer holi?|hinduer|jøder / kristne|**Holi** kommer fra India og feires også i Norge.
-23|¤=humanisme|Humanister feirer mennesker og jorda. Hva tror de på?|At mennesker må hjelpe hverandre|At en gud har skapt alt / At solen er en konge|**Humanister** tror ikke på noen gud.
+23|¤=humanisme|Humanister feirer mennesker og jorda. Hva tror de på?|At mennesker må hjelpe hverandre|At en gud har skapt alt / At sola er en konge|**Humanister** tror ikke på noen gud.
 23|🗓️|Hvorfor er det fint å ha et årshjul med høytider i klassen?|Da vet vi når andre feirer.|Da slipper vi å gjøre lekser. / Da går året raskere.|Da kan vi ønske hverandre en god fest.
 23|🌸|Hvilke høytider kommer om våren?|holi og påske|jul og hanukka / diwali og rosh hashana|Mange fester om våren handler om nytt liv.
 23|🕯️|Hvilke høytider med mye lys kommer når det er mørkt ute?|jul og hanukka|pinse og humanistdagen / holi og påske|Om vinteren er dagene korte. Da er det godt med lys.
 34|🌙|Noen år er ramadan om vinteren, og andre år om sommeren. Hvorfor?|Muslimer følger måneåret.|De trekker lodd om datoen. / De velger den kaldeste måneden.|Måneåret er **elleve dager** kortere enn året vårt.
 34|🍎|Hvorfor er eple med honning god mat på et nyttår?|Det er et ønske om et søtt år.|Da blir man sterk som en bjørn. / Epler er det eneste som finnes.|Mat kan være et ønske eller et minne.
-34|¤pes.fat|På pesachfatet ligger det bitre urter. Hva skal de minne om?|At slavene hadde det vondt|At kokken var i dårlig humør / At grønnsaker er dyre|Smaken får folk til å huske fortellingen.
+34|¤pes.fat|På pesachfatet ligger det bitre urter. Hva skal de minne jøder om?|At slavene hadde det vondt|At kokken var i dårlig humør / At grønnsaker er dyre|Smaken får folk til å huske fortellingen.
 34|🧒🏼|Ved bordet i pesach stiller det yngste barnet spørsmål. Hvorfor?|Da får de høre fortellingen.|Da får de mindre mat. / Da slipper de å vaske opp.|Barnet spør: «Hvorfor er denne kvelden annerledes?»
 34|¤*vaisakhi|Sikher i Oslo har hatt en **turbandag**, der alle fikk prøve turban. Hvorfor gjorde de det?|Så folk skulle bli kjent|Så alle skulle bli sikher / Så ingen skulle bruke lue|Når vi vet mer om hverandre, blir vi tryggere.
 34|🗓️|Hvorfor er det ikke påske på samme dato hvert år?|Den følger månen om våren.|Den er når kyllingene klekkes. / Den er når snøen er borte.|Påsken er etter den første **fullmånen** om våren.
-34|¤holi.folk|I holi er alle dekket av farger. Hvem ser rikest ut?|Ingen, alle ser like ut.|Den som har mest gult på seg / Den som står foran|Fargene gjør at ingen ser forskjell på rik og fattig.
+34|¤holi.folk|I holi blir folk dekket av farger. Hvem ser rikest ut?|Ingen, alle ser like ut.|Den som har mest gult på seg / Den som står foran|Fargene gjør at ingen ser forskjell på rik og fattig.
 34|¤=humanisme|Humanistdagen er når det er lyst lengst. Hva kan lyset minne humanister om?|kunnskap og håp|mørke og kulde / torden og lyn|Mange humanister sier at kunnskap er som et lys.
 45|🎄|Mange pynter juletre, enda de ikke tror på Gud. Hvordan kan det være?|Det er en koselig skikk for dem.|De har misforstått datoen. / De må gjøre det.|En høytid kan bety ulike ting for ulike folk.
 45|🕯️|Nyttår, holi og påske har noe til felles. Hva?|De handler om noe nytt.|De er i samme uke. / De er bare for barn.|Nytt år, ny vår og nytt liv.
@@ -661,10 +662,10 @@ ferdighet({
   id: "kr2-hoytider", fag: "krle", trinn: 2, kap: "Moské, synagoge og tempel", navn: "Årshjulet med høytider", ikon: "🌙", om: "Vinter, vår, sommer og høst: Hvem feirer hva, og når?",
   forklar: () => [
     { t: "Et år har fire **årstider**. I hver av dem er det noen som feirer en høytid.", f: kort([["❄️", "vinter"], "→", ["🌱", "vår"], "→", ["☀️", "sommer"], "→", ["🍂", "høst"]], { s: 19 }) },
-    { t: "Dette er **årshjulet**. Merkene viser når høytidene er. **Trykk** på merkene!", f: F.bilde("kalender", { utforsk: true }) },
+    { t: "Dette er **årshjulet**. Merkene viser når høytidene er. **Trykk** på merkene!", f: F.bilde("kalender", { utforsk: { jul: ["jul", "Kristne feirer at Jesus ble født."], paske: ["påske", "Kristne feirer at Jesus sto opp igjen."], pinse: ["pinse", "Kristne husker hvordan kirken startet."], pesach: ["pesach", "Jøder feirer at de ble fri fra Egypt."], rosh: ["rosh hashana", "Jøder feirer nyttår."], hanukka: ["hanukka", "Jøder tenner lys i åtte kvelder."], diwali: ["diwali", "Hinduer tenner mange små lamper."], holi: ["holi", "Hinduer kaster farger på hverandre."], vesak: ["vesak", "Buddhister feirer Buddha."], vaisakhi: ["vaisakhi", "Sikher går i tog og deler mat."], humanist: ["humanistdagen", "Humanister feirer mennesker og jorda."], islam: ["ramadan og id", "Muslimer følger månen. Derfor flytter festen seg."] } }) },
     { t: "**Vår:** Hinduer feirer **holi** med farger. Jøder feirer **pesach** og spiser flatt brød.", f: rad([["holi.folk", "holi"], ["pes.fat", "pesach"]]) },
     { t: "Sikher feirer **vaisakhi** om våren. De går i tog og deler mat med alle.", f: BI("*vaisakhi", 330) },
-    { t: "Kristne feirer **pinse** når våren blir til sommer. Da husker de hvordan kirken startet.", f: BI("*pinse", 320) },
+    { t: "Kristne feirer **pinse** når våren blir til sommer. Da husker de hvordan kirken startet. Duen er et tegn for Den hellige ånd.", f: BI("*pinse", 320) },
     { t: "**Sommer:** Humanister har sin dag i juni. **Høst:** Jøder feirer nyttår. Det heter **rosh hashana**. De blåser i horn og spiser eple med honning.", f: rad([["=humanisme", "humanistdagen"], ["musikk:shofar", "rosh hashana"]], { maks: 130 }) },
     { t: "Muslimer følger **månen**. Derfor kan ramadan og id være om vinteren, våren, sommeren eller høsten.", f: F.hoytidshjul({ lys: ["islam"], anim: false, alt: "Årshjul med en måne i midten" }) }
   ],
@@ -714,7 +715,7 @@ const REL = liste(`
 34|📜|FN har laget regler som gjelder for alle barn i verden. Hva heter de?|barnets rettigheter|barnets matpakkeregler / barnets lekser|Alle barn har rett til skole, lek, mat og trygghet.
 34|💰|Leo og Sara vasker bilen. Leo jobber hele tiden. Sara ser på telefonen. De får én is hver. Hvorfor synes Leo det er urettferdig?|Han gjorde mest av jobben.|Han liker ikke is. / Han ville ha vasket to biler.|Det kan føles urettferdig når noen lar andre gjøre arbeidet.
 34|🥇|Zara vant fordi dommeren telte feil. Hun merker det. Hva er ærlig?|Si fra om feilen|Holde det hemmelig / Ta med premien fort hjem|Det er modig å være ærlig når vi taper på det.
-34|🤫|Omar lover å ikke fortelle at noen blir slått. Bør han holde det løftet?|Nei, han må si det til en voksen.|Ja, et løfte er alltid et løfte. / Ja, for det angår ikke andre.|Når noen har det vondt, er det alltid riktig å si fra.
+34|🤫|Omar lover å ikke fortelle at noen blir slått. Bør han holde det løftet?|Nei, han må si det til en voksen.|Ja, et løfte er alltid et løfte. / Ja, for det angår ikke andre.|Når noen har det vondt, er det alltid riktig å si fra. Barn kan også ringe 116 111.
 45|💛|Mange religioner og livssyn har en regel som ligner: Vær mot andre som du vil at de skal være mot deg. Hva heter den?|den gylne regelen|den strenge regelen / den lange regelen|**Den gylne regelen** finnes hos kristne, jøder, muslimer, hinduer, buddhister og humanister.
 45|🍎|Ali har plukket epler hele dagen og har ti. Nils kom nettopp og har ingen. Hva kan begge være enige i?|At det er fint om Ali deler|At eplene er Nils sine / At ingen kan spise epler|Ali har jobbet for eplene. Å dele er likevel godt gjort.
 45|🧩|Læreren hjelper Tiril mer enn de andre. Hvorfor kan det være rettferdig?|Tiril trenger mer hjelp.|Tiril er lærerens nabo. / Tiril har den fineste sekken.|Målet er at alle får lære. Da trenger noen mer hjelp.
@@ -724,6 +725,7 @@ const REL = liste(`
 tips(REL, [[/føler/, "Hvordan hadde det føltes for deg?"], [/ærlig/, "Å være ærlig er å si det som det er."], [/rettferdig/, "Får alle en god sjanse?"]]);
 const REJA = ["🔁 Alle bytter på", "🗳️ Alle får stemme", "🍎 Eplet deles i to like biter", "📏 Samme regler for alle", "👂 Begge får forklare seg", "🧹 Alle rydder sammen", "🪜 Den lave får låne en krakk", "🙋 Alle får spørre om hjelp"], RENEI = ["💪 Den sterkeste tar alt", "🎲 Bytte regler når man taper", "🚪 En får aldri være med", "👉 Skylde på en annen", "🧒 Den minste må rydde alt", "🏃 Snike i køen", "🍰 Én tar kaka til de andre"];
 const RETR = [["Alle vil ha den samme huska.", "🔁 Bytte på, to minutter hver"], ["Det er én bolle og to barn.", "✂️ Dele den i to like biter"], ["Noen når ikke opp til vasken.", "🪜 Hente en krakk"], ["Klassen er uenig om hvilken lek.", "🗳️ Stemme over det"], ["Noen fikk skylden, men gjorde det ikke.", "🗣️ Si hva som egentlig skjedde"], ["Du fikk for mye igjen i butikken.", "🪙 Gi pengene tilbake"]];
+const mange = (e, n) => { const p = n > 8 ? Math.ceil(n / 2) : n, s = 36; return F.svg(p * s * 1.3 + 8, (n > p ? 2 : 1) * s * 1.35 + 4, Array.from({ length: n }, (_, i) => `<text x="${rd(4 + (i % p + .5) * s * 1.3)}" y="${rd((Math.floor(i / p) + .8) * s * 1.35)}" font-size="${s}" text-anchor="middle">${e}</text>`).join(""), { maks: Math.min(340, p * 48), alt: "Ting som skal deles" }); };   // to rader når det er mange, så de ikke blir for små
 const delb = (e, m, k) => `<div style="display:grid;grid-template-columns:repeat(${k},minmax(0,1fr));gap:8px;max-width:${k * 96}px;margin:auto">${Array.from({ length: k }, (_, i) => `<div style="text-align:center"><div>${em(["👧🏽", "👦🏻", "🧒🏿", "👧🏼"][i], 44)}</div><div>${bilder(Array(m).fill(e).join(" "), 24)}</div></div>`).join("")}</div>`;
 ferdighet({
   id: "kr2-rettferdig", fag: "krle", trinn: 2, kap: "Rett, galt og undring", navn: "Hva er rettferdig?", ikon: "⚖️", om: "Dele likt, bytte på, eller hjelpe den som trenger det mest?",
@@ -740,8 +742,8 @@ ferdighet({
     const t = r.tall(), hint = "Får alle en god sjanse?";
     if (t < [.34, .28, .24, .2, .16][n - 1]) {
       const [e, navn] = r.av([["🍪", "kjeks"], ["🍓", "jordbær"], ["🍬", "drops"], ["🍇", "drueklaser"], ["🥕", "gulrøtter"], ["🍎", "epler"], ["🖍️", "fargestifter"], ["🎈", "ballonger"]]), k = n === 1 ? 2 : n === 2 ? r.hel(2, 3) : r.hel(3, 4), m = r.hel(n === 1 ? 1 : 2, n === 1 ? 5 : 4);
-      if (n <= 3) return { type: "tall", sp: `${stor1(tallord(k))} barn deler ${k * m} ${navn} likt. Hvor mange får hver?`, svar: m, fig: bilder(Array(k * m).fill(e).join(" "), k * m > 9 ? 30 : 38), hint: "Gi én til hver. Så én til. Fortsett til det er tomt.", losning: { t: `Hvert barn får **${m}**.`, f: delb(e, m, k) } };
-      const rest = r.hel(1, k - 1), tot = k * m + rest; return n === 4 || r.sjanse(.5) ? { type: "tall", sp: `${stor1(tallord(k))} barn deler ${tot} ${navn} likt. Hvor mange blir til overs?`, svar: rest, fig: bilder(Array(tot).fill(e).join(" "), 28), hint: "Del ut én til hver, runde for runde. Stopp når det ikke er nok til alle.", losning: { t: `Hver får ${m}. Da er det **${rest}** igjen.`, f: delb(e, m, k) } } : { type: "tall", sp: `Leo har ${m * 2 + 4} ${navn}. Mia har ${m * 2}. Hvor mange må Leo gi til Mia for at de skal ha like mange?`, svar: 2, fig: bilder(`👦🏻 ${e} 👧🏽`, 46), hint: "Når Leo gir én, får han én mindre, og Mia får én mer.", losning: { t: `Leo har 4 mer enn Mia. Gir han bort **2**, har begge ${m * 2 + 2}.`, f: bilder(`👦🏻 🤝 👧🏽`, 46) } };
+      if (n <= 3) return { type: "tall", sp: `${stor1(tallord(k))} barn deler ${k * m} ${navn} likt. Hvor mange får hver?`, svar: m, fig: mange(e, k * m), hint: "Gi én til hver. Så én til. Fortsett til det er tomt.", losning: { t: `Hvert barn får **${m}**.`, f: delb(e, m, k) } };
+      const rest = r.hel(1, k - 1), tot = k * m + rest, d = r.hel(1, 4); return n === 4 || r.sjanse(.5) ? { type: "tall", sp: `${stor1(tallord(k))} barn deler ${tot} ${navn} likt. Hvor mange blir til overs?`, svar: rest, fig: mange(e, tot), hint: "Del ut én til hver, runde for runde. Stopp når det ikke er nok til alle.", losning: { t: `Hver får ${m}. Da er det **${rest}** igjen.`, f: delb(e, m, k) } } : { type: "tall", sp: `Leo har ${(m + d) * 2} ${navn}. Mia har ${m * 2}. Hvor mange må Leo gi til Mia for at de skal ha like mange?`, svar: d, fig: bilder(`👦🏻 ${e} 👧🏽`, 46), hint: "Når Leo gir én, får han én mindre, og Mia får én mer.", losning: { t: `Leo har ${d * 2} mer enn Mia. Halvparten av det er ${d}. Gir han bort **${d}**, har begge ${m * 2 + d}.`, f: bilder(`👦🏻 🤝 👧🏽`, 46) } };
     }
     if (t < [.6, .54, .46, .38, .3][n - 1]) { const ant = [3, 4, 5, 6, 6][n - 1]; return TO(r, "Er det rettferdig? Sorter.", ["👍 Rettferdig", "👎 Urettferdig"], REJA, RENEI, ant, (a, b) => ({ t: `«${ren(a[0])}» gir alle en god sjanse. «${ren(b[0])}» er ikke riktig mot de andre.`, f: bilder("⚖️ 💛", 54) }), "Hadde du syntes det var greit hvis det var deg?"); }
     if (n >= 2 && t < [0, .72, .64, .54, .42][n - 1]) { const l = r.trekk(RETR, n === 2 ? 2 : n === 3 ? 3 : 4); return PA("Hvordan kan det bli rettferdig? Finn par.", l, { t: l.map(x => `${x[0]} Da kan vi: ${ren(x[1]).toLowerCase()}.`).join(" "), f: bilder(l.map(x => x[1].split(" ")[0]).join(" "), 48) }, "Hva ville du selv ha foreslått?"); }
@@ -752,7 +754,7 @@ ferdighet({
 
 const UN2 = liste(`
 12|🌌|Hanna ser på stjernene og tenker: «Hvor langt er det til den siste stjernen?» Hva gjør hun?|💭 undrer seg|🍽️ spiser / 😡 krangler|Å **undre seg** er å lure på noe stort eller rart.
-12|🤔|«Jeg **tror** det blir regn.» Vet hun det helt sikkert?|Nei, hun gjetter.|Ja, hun har bestemt det. / Ja, regnet har ringt henne.|Når vi sier «tror», er vi ikke helt sikre.
+12|🤔|Ida sier: «Jeg **tror** det blir regn.» Vet hun det helt sikkert?|Nei, hun gjetter.|Ja, hun har bestemt det. / Ja, regnet har ringt henne.|Når vi sier «tror», er vi ikke helt sikre.
 12|🍦|Leo sier: «Jordbæris er best!» Hva er det?|noe Leo synes|noe alle vet / en regel i loven|Hva som er **best**, er noe folk synes ulikt om.
 12|🧊|«Is er frosset vann.» Hva er det?|noe vi vet|noe bare Leo synes / en drøm|Vi kan sjekke det selv: Legg vann i fryseren.
 12|💬|Noor vil høre **grunnen** din. Hvilket ord spør hun med?|«Hvorfor?»|«Hvor mange?» / «Når?»|Med **hvorfor** får vi høre hva noen tenker.
@@ -787,11 +789,11 @@ const UN2 = liste(`
 tips(UN2, [[/enig|rett/, "Kan folk mene ulike ting om dette?"], [/Hvilken grunn/, "Prøv svaret sammen med ordet «fordi»."]]);
 const VETER = ["🧊 Is er frosset vann.", "🗓️ En uke har sju dager.", "🐟 Fisker lever i vann.", "🐘 En elefant er større enn ei mus.", "☀️ Sola er varm.", "🕷️ Edderkopper har åtte bein.", "🥛 Melk kommer fra kua."], SYNES = ["🔵 Blå er den fineste fargen.", "🥦 Brokkoli er godt.", "🐱 Katter er søtere enn hunder.", "🌧️ Regnvær er koselig.", "🎵 Trommer lager finest musikk.", "📚 Bøker er bedre enn film.", "🏊 Svømming er gøyest."], TROR = ["🌨️ Det blir snø neste jul.", "👽 Det bor noen på en planet langt borte.", "⚽ Laget vårt vinner neste kamp.", "🚀 Folk skal bo på månen en gang.", "🎁 Jeg får en ball til bursdagen."];
 const MOT = [["Alle fugler kan fly", "🐧 pingvinen", ["🦅 ørnen", "🦆 anda", "🦉 ugla"], "Pingvinen er en fugl, men den kan ikke fly."], ["Alle dyr har fire bein", "🕷️ edderkoppen", ["🐎 hesten", "🐄 kua", "🐕 hunden"], "Edderkoppen har åtte bein."], ["Alle gudshus har kors", "¤*moskeute moskeen", ["¤*kirkeute kirken", "¤*stavkirke stavkirken"], "Moskeen er et gudshus, men den har ikke kors."], ["Alt som er rundt, kan vi spise", "⚽ ballen", ["🍊 appelsinen", "🍪 kjeksen", "🍇 druene"], "Ballen er rund, men vi kan ikke spise den."], ["Alle frukter er røde", "🍌 bananen", ["🍎 eplet", "🍓 jordbæret", "🍒 kirsebærene"], "Bananen er en frukt, og den er gul."], ["Alt som kan fly, har fjær", "🐝 bien", ["🦆 anda", "🦉 ugla", "🦜 papegøyen"], "Bien kan fly, men den har ikke fjær."], ["Alle høytider er om vinteren", "¤holi.folk holi", ["🎄 jul", "¤han.stake hanukka"], "Holi er om våren."], ["Alt som har hjul, har motor", "🛴 sparkesykkelen", ["🚗 bilen", "🚌 bussen", "🚜 traktoren"], "Sparkesykkelen har hjul, men vi må sparke selv."], ["Alle dyr i havet er fisker", "🐙 blekkspruten", ["🐠 den stripete fisken", "🦈 haien"], "Blekkspruten lever i havet, men er ikke en fisk."]];
-const GR2 = [["Vi bør ikke erte noen", "Det gjør vondt inni dem.", ["Klokka er tre.", "Erter er grønne."]], ["Alle bør få si noe", "Da får vi høre flere ideer.", ["Stolene er myke.", "Læreren har briller."]], ["Dyr bør ha det godt", "De kan også kjenne smerte.", ["Noen dyr er brune.", "Dyr kan ikke lese."]], ["Vi bør holde det vi lover", "Andre stoler på oss.", ["Et løfte er et kort ord.", "Mandag kommer først."]], ["Vi bør si sannheten", "Da vet andre hva de kan stole på.", ["Sannhet er et langt ord.", "Ute er det kaldt."]], ["Det er lov å gråte", "Da kan noen trøste oss.", ["Tårer er våte.", "Øyne kan være blå."]], ["Vi trenger regler i spill", "Da er det likt for alle.", ["Terninger er firkantede.", "Noen spill er dyre."]], ["Vi bør ta vare på bøker", "Da kan flere lese dem.", ["Bøker har sider.", "Bøker ligger på hylla."]], ["Barn bør få leke", "Da lærer de og har det gøy.", ["Barn er mindre enn voksne.", "Leker kan være røde."]]];
+const GR2 = [["Vi bør ikke erte noen", "Det gjør vondt inni dem.", ["Klokka er tre.", "Erter er grønne."]], ["Alle bør få si noe", "Da får vi høre flere ideer.", ["Stolene er myke.", "Læreren har briller."]], ["Dyr bør ha det godt", "De kan også kjenne smerte.", ["Noen dyr er brune.", "Dyr kan ikke lese."]], ["Vi bør holde det vi lover", "Andre stoler på oss.", ["Et løfte er et kort ord.", "Mandag kommer først."]], ["Vi bør si sannheten", "En løgn kan gi andre skylden.", ["Sannhet er et langt ord.", "Ute er det kaldt."]], ["Det er lov å gråte", "Da kan noen trøste oss.", ["Tårer er våte.", "Øyne kan være blå."]], ["Vi trenger regler i spill", "Da er det likt for alle.", ["Terninger er firkantede.", "Noen spill er dyre."]], ["Vi bør ta vare på bøker", "Da kan flere lese dem.", ["Bøker har sider.", "Bøker ligger på hylla."]], ["Barn bør få leke", "Da lærer de og har det gøy.", ["Barn er mindre enn voksne.", "Leker kan være røde."]]];
 ferdighet({
   id: "kr2-undring", fag: "krle", trinn: 2, kap: "Rett, galt og undring", navn: "Store spørsmål og gode grunner", ikon: "💭", om: "Vet du det, tror du det, eller synes du det? Og hvorfor?",
   forklar: () => [
-    { t: "Mennesker har alltid lurt på store ting. Hvorfor er vi her? Er det noen der ute? **Trykk** på bildet, og undre deg.", f: F.bilde("livssyn", { utforsk: true }) },
+    { t: "Mennesker har alltid lurt på store ting. Hvorfor er vi her? Er det noen der ute? **Trykk** på bildet, og undre deg.", f: F.bilde("livssyn", { utforsk: { himmel: ["himmelen", "Hvor kommer alt fra?"], sporsmal: ["spørsmålene", "Noen spørsmål har mange svar."], menneske: ["mennesket", "Hvem er jeg?"], jord: ["jorda", "Hvordan kan vi passe på den?"] } }) },
     { t: "Noe **vet** vi, for vi kan sjekke det. Is er frosset vann.", f: kort([["💧", "vann"], "→", ["🥶", "fryser"], "→", ["🧊", ["is", "bla"]]]) },
     { t: "Noe **tror** vi. Da er vi ikke helt sikre. Jeg tror det blir snø i morgen.", f: snakk([["👧🏽", "Jeg tror det blir snø!"], ["👦🏻", "Vi får vente og se."]]) },
     { t: "Noe **synes** vi. Da kan vi være uenige, og begge har lov til det.", f: snakk([["🧒🏿", "Blå er finest!"], ["👧🏼", "Jeg synes rød er finest."]]) },
@@ -819,7 +821,7 @@ const NTL = liste(`
 12|🐦|Det er vinter og lite mat for fuglene. Hva hjelper dem?|🌻 Frø på fuglebrettet|🍬 Godteri / 🧼 Såpe|Fuglene trenger mat med mye fett om vinteren.
 12|🌱|Noen feirer trærnes nyttår. Hva kan de gjøre da?|🌳 Plante et tre|🪓 Hogge ned alt / 🚗 Kjøre fort|Jøder har en egen dag for trærne. Den heter **tu bisjvat**.
 12|📖|Kristne, jøder og muslimer tror at noen har skapt naturen. Hvem?|Gud|kongen / en ingeniør|De mener at vi må ta vare på det Gud har laget.
-12|🐄|Hvilket dyr er ekstra hellig for hinduer?|🐄 kua|🐟 fisken / 🐜 mauren|Kua får gå i fred, for den gir melk og hjelper mennesker.
+12|🐄|Hvilket dyr er ekstra hellig for mange hinduer?|🐄 kua|🐟 fisken / 🐜 mauren|Kua får gå i fred, for den gir melk og hjelper mennesker.
 12|🥪|Du er mett, men har mer mat i matboksen. Hva er lurt?|Spare den til senere|Kaste den i busken / Kaste den på gulvet|Mat som er kastet, er bortkastet arbeid og natur.
 12|🐾|Barna ser en fugl på reir. Hva gjør de?|🤫 Går stille forbi|📣 Roper høyt / 🥚 Tar eggene|Fuglemor blir redd og kan fly fra eggene.
 23|☸️|Hva prøver mange buddhister å la være?|å skade noe som lever|å drikke vann / å gå tur|Det gjelder både små og store dyr.
@@ -827,7 +829,7 @@ const NTL = liste(`
 23|🌍|Hva betyr det at mennesker er **forvaltere** av jorda?|Vi skal passe på den.|Vi kan bruke opp alt på den. / Vi eier alle dyrene.|En som forvalter noe, passer på det for andre.
 23|🧪|Humanister tror ikke på noen gud. Hvorfor passer mange av dem på naturen?|De tenker på dem som kommer etter.|De får penger for hver stein de finner. / En gud har sagt at de må.|Humanister mener at mennesker har ansvaret selv.
 23|🦌|Mange samer lever tett på reinen og fjellet. Hva har de lært barna sine lenge?|Å ikke ta mer enn de trenger|Å alltid fange så mye de kan / Å holde seg innendørs|Når vi lar noe være igjen, er det mer neste år.
-23|🌙|Muslimer vasker seg før de ber. Hva lærer de om vannet?|Ikke sløs med det|Bruk så mye du kan / Drikk det opp først|Selv ved en stor elv skal man ikke bruke for mye vann.
+23|🌙|Mange muslimer vasker seg før de ber. Hva lærer de om vannet?|Ikke sløs med det|Bruk så mye du kan / Drikk det opp først|Selv ved en stor elv skal man ikke bruke for mye vann.
 23|🎣|Pappa fanger en bitteliten fisk. Hva gjør han?|Slipper den ut igjen|Tar ti til av samme størrelse / Legger den i skogen|Da kan den vokse og få unger.
 23|🐿️|Hvem bor i skogen og trenger at vi rydder etter oss?|dyrene|bilene / snømennene|Dyr kan sette seg fast i søppel eller bli syke.
 23|🧸|En leke er gått i stykker. Hva er best for jorda?|Prøve å reparere den|Kjøpe tre nye leker / Kaste den i elva|Å **reparere** sparer både penger og natur.
@@ -847,14 +849,14 @@ const NTL = liste(`
 45|🌱|Hvorfor kan både troende og ikke-troende være enige om å ta vare på naturen?|Alle trenger den for å leve.|Alle har den samme guden. / Alle er like gamle.|Vi trenger rent vann, luft og mat, uansett hva vi tror.`);
 tips(NTL, [[/betyr|Hvorfor|viser/, "Hvem får det godt av dette?"], [/Hva/, "Hva er best for dyr, planter og folk?"]]);
 const NTJA = ["🚰 Skru av krana", "🧵 Reparere buksa", "🌳 Plante et tre", "🚶 Gå til skolen", "🗑️ Sortere søppel", "🎁 Gi bort klær som er for små", "💡 Slukke lyset", "🍽️ Spise opp maten", "🌼 La fredede blomster stå"], NTNEI = ["🧃 Kaste søppel i skogen", "🚿 La vannet renne", "🌿 Rive opp små trær", "🥖 Kaste god mat", "🐜 Ødelegge maurtua", "🔥 Brenne plast i hagen", "🚗 Kjøre bil til naboen"];
-const NTTRO = [["kristne", "=kristendom", "Frans kalte dyrene for søsken"], ["jøder", "=jodedom", "trærne har sin egen nyttårsdag"], ["muslimer", "=islam", "ikke sløs med vann når du vasker deg"], ["hinduer", "=hinduisme", "kua er hellig"], ["buddhister", "=buddhisme", "ikke skad noe som lever"], ["humanister", "=humanisme", "mennesker har selv ansvaret for jorda"]];
+const NTTRO = [["kristne", "=kristendom", "Frans kalte dyrene for søsken"], ["jøder", "=jodedom", "trærne har sin egen nyttårsdag"], ["muslimer", "=islam", "ikke sløs med vann når du vasker deg"], ["hinduer", "=hinduisme", "kua er et hellig dyr"], ["buddhister", "=buddhisme", "ikke skad noe som lever"], ["humanister", "=humanisme", "mennesker har selv ansvaret for jorda"]];
 const NTTAKK = [["🌳 treet", "gir oss frukt og skygge"], ["🐝 bien", "hjelper blomster å bli til frukt"], ["💧 vannet", "drikker vi og vasker oss med"], ["🐑 sauen", "gir oss ull"], ["☀️ sola", "gir lys og varme"], ["🪱 meitemarken", "gjør jorda god"], ["🐄 kua", "gir oss melk"]];
 const NTRE = [["🌰 Et frø i jorda", "🌱 En liten spire", "🌳 Et stort tre", "🍎 Epler til alle"], ["🧥 Jakka er ny", "🧒 Du vokser ut av den", "🎁 Du gir den bort", "🧣 En annen er varm og glad"], ["🥚 Egg i reiret", "🐣 Ungene klekkes", "🪱 Foreldrene henter mat", "🐦 Ungene flyr ut"], ["🥫 Boksen er tom", "♻️ Du sorterer den", "🏭 Den smeltes om", "🚲 Den blir til noe nytt"]];
 ferdighet({
   id: "kr2-naturen", fag: "krle", trinn: 2, kap: "Rett, galt og undring", navn: "Vi tar vare på naturen", ikon: "🌍", om: "Hva sier religioner og livssyn om dyr, trær og vann?",
   forklar: () => [
     { t: "Vi får mye av **naturen**: mat, vann, luft og steder å leke. Hva er du glad for?", f: bilder("🌳 💧 🍎 🐝 ☀️", 44, true) },
-    { t: "**Kristne, jøder og muslimer** tror at Gud har skapt verden. Vi mennesker har fått i oppgave å passe på den.", f: kort([["🌍", "jorda"], "+", ["🤲", ["passe på", "gronn"]]]) },
+    { t: "**Kristne, jøder og muslimer** tror at Gud har skapt verden, og at mennesker har fått i oppgave å passe på den.", f: kort([["🌍", "jorda"], "+", ["🤲", ["passe på", "gronn"]]]) },
     { t: "Kristne forteller om **Frans av Assisi**. Han levde for lenge siden, og han kalte dyrene for søsken.", f: bilder("🐺 🐦 🐟", 54, true) },
     { t: "Mange **buddhister og hinduer** prøver å ikke skade noe som lever. Derfor er det mange som ikke spiser kjøtt.", f: rad([["=buddhisme", "buddhisme"], ["=hinduisme", "hinduisme"]], { maks: 110 }) },
     { t: "**Jøder** har en egen dag for trærne om vinteren. Den heter **tu bisjvat**. Da spiser mange frukt, og noen planter trær.", f: bilder("🌳 🍇 🌱", 54, true) },

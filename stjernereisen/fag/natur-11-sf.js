@@ -59,7 +59,9 @@ const lag = ({ Q = "", P = "", B = "", K = "", Y = "", S = [], I = [], X = [], V
   const W = { Q: 5, P: 1.2, B: 1.4, K: .9, Y: 1, S: 1.6, I: 3, ...V }, har = x => x.n ? n => n >= x.n[0] && n <= x.n[1] : () => true;
   const slag = n => [[W.Q, nar(q, n).length && ((r, n) => spm(q, n, r))], [W.P, nar(p, n, 1).length > 4 && ((r, n) => sant(p, n, r))], [W.B, nar(b, n, 1).length > 3 && ((r, n) => begrep(b, n, r))], [W.K, nar(k, n).length && ((r, n) => rekke(k, n, r))], [W.Y, nar(y, n).length && ((r, n) => fyll(y, n, r))], [W.S, S.some(s => har(s)(n)) && ((r, n) => sorter(S, n, r))], [W.I, I.some(x => har(x)(n)) && ((r, n) => bildeQ(I, n, r))], ...X.filter(x => n >= x[1] && n <= x[2]).map(x => [x[0], x[3]])].filter(x => x[1] && x[0]);
   const rl = rask && typeof rask === "string" ? R(rask).map(([q, svar, feil]) => ({ q, svar, feil: D(feil) })) : null;
-  return ferdighet({ fag: "natur", trinn: 11, ...f, ...(rask ? { rask: rl ? r => { const x = r.av(rl); return { q: x.q, svar: x.svar, feil: r.trekk(x.feil, 3) }; } : rask } : {}), oppgave(n, r) { const d = velg(r, slag(n))(r, n); if (!d.hint && !d.passasje) d.hint = hint[d.type] || VINK[d.type]; return d; } });
+  // `kode` i tekstene blir fet, med stjernene vist som de er
+  const kod = v => typeof v === "string" ? v.replace(/`([^`]+)`/g, (_, k) => `**${k.replace(/\*/g, "\\*")}**`) : Array.isArray(v) ? v.map(kod) : v && typeof v === "object" ? { ...v, t: kod(v.t) } : v, fk = f.forklar; if (fk) f.forklar = () => kod(fk());
+  return ferdighet({ fag: "natur", trinn: 11, ...f, ...(rask ? { rask: rl ? r => { const x = r.av(rl); return { q: x.q, svar: x.svar, feil: r.trekk(x.feil, 3) }; } : rask } : {}), oppgave(n, r) { const d = velg(r, slag(n))(r, n); if (!d.hint && !d.passasje) d.hint = hint[d.type] || VINK[d.type]; if (d.sp) d.sp = kod(d.sp); d.losning = kod(d.losning); return d; } });
 };
 // Flere tegninger ved siden av hverandre, med tekst under: rad([[svg, "tekst"], …])
 const rad = (l, b = 120) => `<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${l.map(([f, t]) => `<div style="width:${b}px;text-align:center">${f}${t ? `<small>${escT(t)}</small>` : ""}</div>`).join("")}</div>`;
@@ -234,7 +236,7 @@ lag({
 // Målinger i en liten serie, og figurer med to serier i samme punktgraf
 const maalserie = (r, mid, sp, d, m = 5) => Array.from({ length: m }, () => rund(mid + r.des(-sp, sp, d), d));
 const snitt = l => l.reduce((a, b) => a + b, 0) / l.length;
-const MSER = [["svingetiden til en pendel", 1.42, .06, 2, "s"], ["massen til en ert", 0.31, .03, 2, "g"], ["temperaturen i et klasserom", 21.4, .6, 1, "°C"], ["tiden en brusetablett bruker på å løse seg", 38, 4, 0, "s"], ["pH i en bekk", 6.6, .2, 1, ""], ["lengden på et bjørkeblad", 5.2, .7, 1, "cm"], ["hvilepulsen til en elev", 68, 5, 0, "slag/min"], ["volumet av en vanndråpe", 0.05, .006, 3, "mL"]];
+const MSER = [["svingetiden til en pendel", 1.42, .06, 2, "s"], ["massen til en ert", 0.31, .03, 2, "g"], ["temperaturen i et klasserom", 21.4, .6, 1, "°C"], ["tiden en brusetablett bruker på å løse seg", 38, 4, 0, "s"], ["pH i en bekk", 6.6, .2, 1, ""], ["lengden på et bjørkeblad", 5.2, .7, 1, "cm"], ["hvilepulsen til en elev", 68, 5, 0, "slag/min"], ["volumet av en vanndråpe", 50, 6, 0, "µL"]];
 const PUNKT = [["avstanden fra lampa (cm)", "temperaturen (°C)", [[10, 41], [20, 32], [30, 27], [40, 24], [50, 22]]], ["massen på loddet (g)", "forlengelsen (cm)", [[50, 2.1], [100, 4], [150, 6.1], [200, 7.9], [250, 10.1]]], ["tiden (min)", "høyden på lyset (cm)", [[0, 12], [10, 11.1], [20, 9.9], [30, 9], [40, 8.1]]], ["antall timer lys per døgn", "høyden på karsen (cm)", [[4, 3.1], [8, 4.4], [12, 5.6], [16, 6.1], [20, 6.2]]]];
 FIG.stolpetriks = () => F.tabell([["Grafen viser", "Aksen starter på", "Inntrykk"], ["48 % mot 52 %", "0 %", "nesten likt"], ["48 % mot 52 %", "47 %", "fem ganger så høy søyle"]]);
 FIG.ispunkt = () => F.graf({ x: [0, 30], y: [0, 60], steg: 5, stegY: 10, h: 240, xnavn: "Is solgt (kr per innbygger)", ynavn: "Solbrente", punkt: [[4, 6], [8, 14], [12, 21], [16, 33], [20, 38], [25, 52]].map(([x, y]) => ({ x, y, farge: "bla" })) });
@@ -242,7 +244,7 @@ lag({
   id: "nfs-data", kap: "Forskerens verktøy", navn: "Data og usikkerhet", ikon: "📊", om: "Regn på måleserier, les grafer kritisk, og si hvor sikkert resultatet er.",
   forklar: () => [
     { t: "Mål det samme fem ganger, og du får nesten alltid fem litt ulike svar. Det er ikke slurv. **All måling har usikkerhet.** Jobben din er å si hvor stor den er. Prikkene er fem målinger av svingetiden til en pendel.", f: F.usikkerhet({ data: [1.38, 1.42, 1.45, 1.4, 1.43], enhet: "s" }) },
-    { t: "**Gjennomsnittet** er den beste gjetningen på den sanne verdien. Et enkelt mål på usikkerheten er **halve variasjonsbredden**: den største målingen minus den minste, delt på to.", f: F.steg([[`\\frac{1,38+1,42+1,45+1,40+1,43}{5}=1,42`, "gjennomsnittet i sekunder"], [`\\frac{1,45-1,38}{2}\\approx 0,04`, "halve variasjonsbredden"], ["T=(1,42\\pm 0,04)\\,\\text{s}", "resultatet med usikkerhet"]]) },
+    { t: "**Gjennomsnittet** er den beste gjetningen på den sanne verdien. Et enkelt mål på usikkerheten er **halve variasjonsbredden**: den største målingen minus den minste, delt på to.", f: F.steg([["1,38+1,42+1,45+1,40+1,43=7,08", "summen av de fem målingene"], ["\\frac{7,08}{5}\\approx 1,42", "gjennomsnittet i sekunder"], [`\\frac{1,45-1,38}{2}\\approx 0,04`, "halve variasjonsbredden"], ["T=(1,42\\pm 0,04)\\,\\text{s}", "resultatet med usikkerhet"]]) },
     { t: "Det finnes to slags feil. **Tilfeldige feil** slår ut begge veier, for eksempel reaksjonstiden din med stoppeklokka. De blir mindre når du måler mange ganger. **Systematiske feil** drar alltid samme vei, for eksempel en vekt som viser 2 g for mye. Dem kan du ikke regne bort med gjennomsnitt. Trykk på skivene.", f: F.bilde("usikkerhet", { utforsk: true }) },
     { t: "Er 0,04 s mye? Det kommer an på hva du måler. **Relativ usikkerhet** er usikkerheten i prosent av verdien. Et avvik på 1 mm er lite på en skolevei, men enormt på et insekt.", f: F.steg([["\\frac{0,04}{1,42}\\cdot 100\\,\\%\\approx 3\\,\\%", "relativ usikkerhet"]]) },
     { t: "Vis **sammenhenger** i en graf med punkter. Den uavhengige variabelen står på x-aksen. Tegn en jevn linje som passer best mulig til alle punktene, ikke en strek fra punkt til punkt. Strekene opp og ned fra punktene viser usikkerheten.", f: F.forsoksgraf({ punkter: [[50, 2.1], [100, 4], [150, 6.1], [200, 7.9], [250, 10.1]], feil: .4, xn: "masse (g)", yn: "forlengelse (cm)" }) },
@@ -326,7 +328,7 @@ lag({
     const [hva, mid, sp, d, e] = r.av(MSER), l = maalserie(r, mid, sp, d, n < 3 ? 4 : 5), s = snitt(l), b = Math.max(...l) - Math.min(...l), fig = F.tabell([["Måling", ...l.map((_, i) => String(i + 1))], [e || "pH", ...l.map(v => tall(v, d))]]), hode = `En gruppe måler **${hva}** ${l.length} ganger.`;
     const q = n < 3 ? r.hel(0, 1) : r.hel(0, 3), st = 10 ** -d;
     if (b < st) return { type: "valg", sp: `${hode} Hva sier tallene?`, fig, svar: "Målingene er like presise som utstyret tillater", feil: ["Målingene må være nøyaktig riktige", "De har målt for mange ganger", "Usikkerheten er lik gjennomsnittet"], losning: "Alle målingene er like. Spredningen er mindre enn det utstyret kan vise. Det kan likevel være en systematisk feil." };
-    if (q === 0) return { type: "tall", sp: `${hode} Hva er gjennomsnittet?${d ? ` Rund av til ${["", "én desimal", "to desimaler", "tre desimaler"][d]}.` : " Rund av til et helt tall."}`, fig, svar: rund(s, d), enhet: e || undefined, tol: .6 * st, losning: [{ t: "Legg sammen målingene og del på antallet.", f: F.steg([`\\frac{${l.map(v => tall(v, d)).join("+")}}{${l.length}}\\approx ${tall(rund(s, d), d)}`]) }], hint: "Legg sammen, og del på antall målinger." };
+    if (q === 0) return { type: "tall", sp: `${hode} Hva er gjennomsnittet?${d ? ` Rund av til ${["", "én desimal", "to desimaler", "tre desimaler"][d]}.` : " Rund av til et helt tall."}`, fig, svar: rund(s, d), enhet: e || undefined, tol: .6 * st, losning: [{ t: "Legg sammen målingene og del på antallet.", f: F.steg([`${l.map(v => tall(v, d)).join("+")}=${tall(rund(s * l.length, d), d)}`, `\\frac{${tall(rund(s * l.length, d), d)}}{${l.length}}\\approx ${tall(rund(s, d), d)}`]) }], hint: "Legg sammen, og del på antall målinger." };
     if (q === 1) return { type: "tall", sp: `${hode} Hva er **variasjonsbredden**?`, fig, svar: rund(b, d), enhet: e || undefined, tol: st / 100, losning: [{ t: "Den største minus den minste.", f: F.steg([`${tall(Math.max(...l), d)}-${tall(Math.min(...l), d)}=${tall(rund(b, d), d)}`]) }], hvis: { [tall(rund(b / 2, d + 1))]: "Det er halve variasjonsbredden. Her spørres det om hele." }, hint: "Finn den største og den minste målingen." };
     if (q === 2) return { type: "tall", sp: `${hode} Bruk halve variasjonsbredden som usikkerhet. Hvor stor er usikkerheten?`, fig, svar: rund(b / 2, d + 1), enhet: e || undefined, tol: .51 * st, losning: [{ t: "Finn variasjonsbredden og del på to.", f: F.steg([`\\frac{${tall(Math.max(...l), d)}-${tall(Math.min(...l), d)}}{2}=${tall(rund(b / 2, d + 1))}`]) }], hint: "Den største minus den minste, og så delt på to." };
     const p = rund(b / 2 / s * 100, 0); return { type: "tall", sp: `${hode} Gjennomsnittet er ${tall(rund(s, d), d)}${e ? " " + e : ""}, og usikkerheten er ${tall(rund(b / 2, d + 1))}${e ? " " + e : ""}. Hvor mange prosent er usikkerheten av gjennomsnittet? Rund av til et helt tall.`, svar: rund(rund(b / 2, d + 1) / rund(s, d) * 100, 0), enhet: "%", tol: 1, losning: [{ t: "Relativ usikkerhet er usikkerheten delt på verdien.", f: F.steg([`\\frac{${tall(rund(b / 2, d + 1))}}{${tall(rund(s, d), d)}}\\cdot 100\\,\\%\\approx ${rund(rund(b / 2, d + 1) / rund(s, d) * 100, 0)}\\,\\%`]) }], hint: "Del usikkerheten på gjennomsnittet, og gang med 100." };
@@ -341,5 +343,565 @@ lag({
 2 # noy # nøyaktig, men ikke presist # treffene er spredt, men gjennomsnittet er midt i blinken
 2 # pres # presist, men ikke nøyaktig # treffene ligger tett, men på feil sted`, sp: "Hva passer til skiva med spørsmålstegnet?" }],
   V: { Q: 5, I: 1.6 }
+});
+
+FIG.matrise = () => F.tabell([["", "Liten skade", "Middels skade", "Stor skade"], ["Svært sannsynlig", "middels", "høy", "høy"], ["Mulig", "lav", "middels", "høy"], ["Lite sannsynlig", "lav", "lav", "middels"]]);
+FIG.tiltakstrapp = () => F.flyt(["1. Fjern faren eller bytt til noe tryggere", "2. Skill folk fra faren (avtrekk, skjerm)", "3. Gode rutiner (små mengder, orden)", "4. Personlig verneutstyr"], { d: 0 });
+FIG.avfallstabell = () => F.tabell([["Avfall", "Hvor skal det?"], ["Løsninger med kobber eller andre tungmetaller", "dunk for tungmetaller"], ["Aceton, heksan og andre organiske løsemidler", "dunk for organisk avfall"], ["Koksaltløsning og sukkervann", "vasken"], ["Knust glass", "egen beholder for glass"], ["Småbatterier", "retur til butikk eller gjenvinning"]]);
+lag({
+  id: "nfs-risiko", kap: "Forskerens verktøy", navn: "Risiko og avfall", ikon: "🥽", om: "Vurder risikoen før et forsøk, les merkingen, og ta hånd om avfallet.",
+  forklar: () => [
+    { t: "Et forsøk skal være trygt **før** det begynner. Derfor gjør du en **risikovurdering**. Du stiller tre spørsmål: Hva kan gå galt? Hvor sannsynlig er det, og hvor alvorlig? Hva gjør vi for å hindre det?" },
+    { t: "**Risiko** er en kombinasjon av sannsynlighet og konsekvens. Et lite kutt er mulig, men lite alvorlig. En øyeskade er sjelden, men svært alvorlig. Begge må vurderes. I tabellen finner du raden og kolonnen som passer.", f: FIG.matrise() },
+    { t: "Kjemikalier er merket med **faresymboler**. De er like i hele Europa. Trykk på symbolene. Legg spesielt merke til forskjellen på **akutt giftig** (skader raskt), **helsefare** (irriterer, eller er skadelig i større mengder) og **kronisk helsefare** (kan gi skade etter lang tid).", f: F.bilde("faremerker", { utforsk: true }) },
+    { t: "Symbolet er bare begynnelsen. På etiketten og i **sikkerhetsdatabladet** står også **H-setninger** (hazard: hva faren er) og **P-setninger** (precaution: hva du skal gjøre). Databladet sier også hva som skal gjøres ved søl, og hvordan avfallet skal behandles.", f: F.tabell([["Kode", "Betydning"], ["H225", "Meget brannfarlig væske og damp"], ["H314", "Gir alvorlige etseskader på hud og øyne"], ["P280", "Bruk vernehansker og øyevern"], ["P305 + P351", "Ved kontakt med øynene: Skyll forsiktig med vann i flere minutter"]]) },
+    { t: "Mange tror at verneutstyr er det viktigste. Det er **siste** forsvarslinje. Best er det å fjerne faren: Bytt stoffet, bruk mindre, eller se på en film. Så kommer avtrekk og gode rutiner, og til slutt briller og hansker.", f: FIG.tiltakstrapp() },
+    { t: "Verneutstyr skal likevel alltid være på når det trengs. Trykk på delene, og finn ut hva hver av dem beskytter mot. Vernebriller skal på med en gang noen i rommet arbeider med kjemikalier eller varme, ikke bare når **du** gjør det.", f: F.bilde("verneutstyr", { utforsk: true }) },
+    { t: "Forsøket er ikke ferdig før **avfallet** er tatt hånd om. Tungmetaller brytes aldri ned, og organiske løsemidler kan skade renseanlegget. De skal i egne dunker, aldri i vasken. Er du i tvil: Spør, og hell ingenting ut så lenge.", f: FIG.avfallstabell() },
+    { t: "Risiko gjelder ikke bare laboratoriet. På feltarbeid tenker du på vær, vann, strøm og bratt terreng. Gjør du forsøk med mennesker, må de **samtykke**, og svarene må behandles så ingen kan kjennes igjen. Forsøk med dyr krever en egen tillatelse." },
+    { t: "**Husk:** Finn farene → vurder sannsynlighet og konsekvens → sett inn tiltak, de beste først → gjør forsøket → ta hånd om avfallet. Gjør aldri et forsøk du ikke har lest risikovurderingen til." }
+  ],
+  Q: `
+1 # Når skal risikovurderingen gjøres? # Før forsøket starter # Mens forsøket pågår|Når noe har gått galt|Etter at avfallet er kastet # Hensikten er å hindre at noe går galt. # Når har du størst mulighet til å endre planen?
+1 # Hvilke to ting setter vi sammen når vi vurderer risiko? # Sannsynlighet og konsekvens # Pris og tidsbruk|Temperatur og trykk|Antall elever og antall briller # Risikoen er stor når noe både er sannsynlig og alvorlig. # Hvor ofte kan det skje, og hvor ille blir det?
+1 # Du er usikker på om en løsning kan helles i vasken. Hva gjør du? # Lar den stå og spør læreren # Heller den ut med mye vann ~ Tungmetaller forsvinner ikke selv om de blir fortynnet.|Heller den ut når ingen ser det|Blander den med annet avfall # Noen stoffer skader renseanlegg og vannliv. # Hva kan ikke gjøres om igjen?
+1 # Hvorfor må langt hår settes opp ved arbeid med åpen flamme? # Det kan ta fyr # Det gjør målingene unøyaktige|Det blir elektrisk|Det gjør at flammen slukner # Hår tar fyr lett, og det går svært fort. # Hva kan komme for nær flammen?
+2 # Hva er en **H-setning** på en etikett? # En beskrivelse av hvilken fare stoffet har # Et råd om hvordan du skal beskytte deg ~ Det er P-setningene.|En oversikt over prisen på stoffet|En regel om hvem som kan kjøpe det # H står for hazard (fare), P for precaution (forsiktighet). # H er for hazard. Hva betyr det?
+2 # Et forsøk kan gjøres med et giftig eller et ufarlig stoff, og begge gir samme læring. Hvilket tiltak er best? # Bytte til det ufarlige stoffet # Bruke det giftige med hansker ~ Hansker er siste forsvarslinje. Det er bedre å fjerne faren.|Bruke det giftige, men jobbe raskt|Bruke litt av hvert # Å fjerne eller bytte ut faren står øverst på lista over tiltak. # Hvilket tiltak gjør at faren ikke finnes?
+2 # Du får en dråpe syre i øyet. Hva gjør du først? # Skyller med mye vann med en gang # Venter og ser om det svir|Drypper en base i øyet for å nøytralisere ~ En base gjør skaden verre, og nøytraliseringen gir varme.|Gnir forsiktig med et tørkepapir # Skyll straks og lenge (minst 15 minutter), rop på hjelp og kontakt lege. # Hva fjerner stoffet raskest?
+2 # Hvilket avfall kan vanligvis helles i vasken? # En løsning av koksalt i vann # Rester av kobbersulfatløsning ~ Kobber er giftig for vannlevende organismer.|Rester av aceton|Rester av blyforbindelser # Koksalt finnes i naturen og i maten, og små mengder skader ikke. # Hvilket av stoffene finnes på kjøkkenet?
+2 # Hvor finner du mest informasjon om et kjemikalie, også om søl og avfall? # I sikkerhetsdatabladet # I telefonkatalogen|På en brukeranmeldelse|I periodesystemet ~ Periodesystemet viser grunnstoffer, ikke farer og tiltak. # Alle farlige kjemikalier på arbeidsplasser og skoler skal ha et slikt datablad tilgjengelig. # Hvilket dokument følger med stoffet?
+3 # En øyeskade er «lite sannsynlig», men konsekvensen er «stor». Hvilken risiko gir tabellen? # Middels # Lav ~ Konsekvensen teller også, selv om det sjelden skjer.|Høy ~ Det hadde vært riktig om det var mulig eller svært sannsynlig.|Ingen # Finn raden «Lite sannsynlig» og kolonnen «Stor skade». Derfor kreves vernebriller selv om uhell er sjeldne. # Finn riktig rad først, så riktig kolonne. # matrise
+3 # Et lite kutt er «svært sannsynlig», og skaden er «liten». Hva gir tabellen? # Middels # Lav|Høy|Ingen # Raden «Svært sannsynlig» og kolonnen «Liten skade» møtes i «middels». # Finn riktig rad først, så riktig kolonne. # matrise
+3 # Hvorfor er verneutstyr nederst på lista over tiltak? # Faren er der fortsatt, og utstyret kan svikte eller brukes feil # Verneutstyr er for dyrt til å være nyttig|Verneutstyr virker bare på voksne|Det er ikke lov å bruke det i skolen # Tiltak som fjerner faren, virker selv om noen glemmer brillene. # Hva skjer hvis en hanske har hull? # tiltakstrapp
+3 # Hvorfor skal ikke organiske løsemidler, som aceton, helles i vasken? # Dampen kan ta fyr, og stoffet kan skade renseanlegget # De får vannet til å fryse i rørene|De gjør vannet surt som sitronsaft|De er for dyre til å kaste # Mikroorganismene i renseanlegget kan dø, og brannfarlig damp kan samle seg i rørene. # Aceton har symbolet for brannfarlig.
+3 # Du skal spørre medelever om søvn og helse i en undersøkelse. Hva må du gjøre? # Få samtykke og behandle svarene så ingen kjennes igjen # Skrive navn på alle svarene så du kan sjekke dem|Love at alle får god karakter|Fortelle læreren hva hver enkelt svarte # Helseopplysninger er følsomme. Deltakerne skal vite hva de er med på, og kunne trekke seg. # Hva ville du selv ha ønsket?
+3 # To flasker inneholder klare, fargeløse væsker. Den ene er vann. Hvordan finner du ut hvilken? # Leser etikettene, og spør hvis de mangler # Lukter tett over åpningen ~ Dampen kan være giftig.|Smaker på en dråpe ~ Aldri smak på noe i et laboratorium.|Heller dem sammen og ser hva som skjer # Umerkede flasker behandles som farlige. # Hvilken måte er trygg uansett hva som er i flaskene?
+4 # En løsning merket «etsende» fortynnes 1000 ganger med vann. Hva er riktigst å si om risikoen? # Faren er mindre, men vurderingen må gjøres på nytt for den nye konsentrasjonen # Faren er den samme, for stoffet er det samme|Løsningen er blitt til rent vann|Løsningen er nå farligere, for det er blitt mer av den # Farene avhenger av konsentrasjonen. Derfor står det ofte ulike symboler på sterke og svake løsninger av samme stoff. # Hvorfor kan vi ha eddik på maten, men ikke ren eddiksyre?
+4 # Hvorfor er det riktigere å vurdere risiko sammen i gruppa enn at én person gjør det alene? # Flere oppdager farer den ene ikke tenkte på # Da får alle like stor del av skylden|Fordi loven krever minst fire underskrifter|Da slipper man å skrive noe ned # Den som har planlagt forsøket, blir lett blind for egne valg. # Hvem ser feilen lettest?
+4 # Et forsøk har høy risiko selv etter at alle rimelige tiltak er satt inn. Hva er riktig? # Forsøket må endres eller droppes # Forsøket kan gjøres hvis alle er enige ~ Enighet gjør det ikke tryggere.|Forsøket kan gjøres hvis det går fort|Bare den modigste gjør det # En film eller en simulering kan gi den samme kunnskapen uten fare. # Hva kan gi samme læring?
+4 # Hva er faren med å blande avfall fra ulike forsøk i samme dunk? # Stoffene kan reagere og gi varme, trykk eller giftig gass # Dunken blir tyngre å bære|Fargen blir stygg|Dunken må tømmes oftere # Syrer, oksiderende stoffer og organiske løsemidler skal aldri i samme dunk. # Hva kan skje når to stoffer møtes?
+5 # En elev vil måle hvor mye strøm som går gjennom kroppen når man tar på et batteri, og foreslår å bruke stikkontakten «for å få tydeligere tall». Hva er den riktige vurderingen? # Planen må stoppes, for nettspenning kan være dødelig # Planen er grei med gummihansker|Planen er grei hvis eleven bare bruker én hånd|Planen er grei når en voksen teller til tre # Konsekvensen er død. Da hjelper det ikke at det «sannsynligvis går bra». # Hva er den verste mulige konsekvensen?
+5 # To klasser gjør samme forsøk. I den ene skjer det tre små uhell, i den andre ingen. Hva kan du **ikke** slutte av dette alene? # At den andre klassen har bedre rutiner # At det skjedde flere uhell i den første klassen|At begge gjorde det samme forsøket|At forsøket kan gi uhell # Få hendelser kan skyldes tilfeldigheter, og kanskje er den ene klassen bare flinkere til å melde fra. # Hvilket utsagn krever mer data?
+5 # Hvorfor bør skoler skrive ned også **nestenulykker**? # De viser farer før noen blir skadet # De kan brukes til å gi karakterer|De erstatter risikovurderingen|De viser hvem som bør slippe naturfag # En nestenulykke har samme årsak som en ulykke. Den gir en gratis mulighet til å rette opp. # Hva skiller en nestenulykke fra en ulykke?
+5 # En klasse skal undersøke bakterier fra mobiltelefoner på skåler med næring. Hvorfor holdes lokket teipet igjen, og skålene leveres til læreren etterpå? # Ukjente bakterier formerer seg til store mengder og må uskadeliggjøres # Bakteriene kan flykte raskt ut av skåla|Lufta ødelegger glasset i skåla|Bakteriene lever bare når det er mørkt # Hver bakterie er ofte ufarlig, men etter formering kan det være millioner av dem, også arter som kan gi sykdom. # Hvor mange er det etter noen døgn?`,
+  P: `
+1 # Vernebriller skal på når noen i rommet arbeider med kjemikalier # Bare den som heller, trenger vernebriller
+2 # Verneutstyr er siste forsvarslinje # Verneutstyr er det viktigste tiltaket
+2 # Et stoff uten faresymbol kan likevel kreve forsiktighet # Et stoff uten faresymbol er alltid helt ufarlig
+3 # Tungmetaller blir ikke ufarlige av å fortynnes i vasken # Tungmetaller blir ufarlige hvis de skylles ned med mye vann
+3 # Naturlige stoffer kan være svært giftige # Naturlige stoffer er tryggere enn de som er laget i en fabrikk
+4 # Risikoen avhenger av mengde og konsentrasjon # Risikoen avhenger bare av hvilket stoff det er
+4 # Liten sannsynlighet kan veies opp av svært alvorlige følger # Det som sjelden skjer, trenger man ikke å vurdere
+5 # At det har gått bra før, viser ikke at noe er trygt # Har et forsøk gått bra ti ganger, er det trygt`,
+  B: `
+1 # risikovurdering # en gjennomgang av hva som kan gå galt, og hvordan vi hindrer det
+1 # konsekvens # hvor alvorlig følgen blir hvis noe skjer
+2 # faresymbol # rød rute med svart figur som viser hva slags fare et stoff har
+2 # sikkerhetsdatablad # dokument om farer, førstehjelp, søl og avfall for ett kjemikalie
+2 # avtrekk # skap som suger bort damp og gass
+3 # H-setning # standardsetning som sier hvilken fare stoffet har
+3 # P-setning # standardsetning som sier hvordan du skal beskytte deg
+4 # samtykke # at en deltaker frivillig sier ja etter å ha fått vite hva det gjelder
+4 # nestenulykke # en hendelse som kunne ha gitt skade, men ikke gjorde det`,
+  K: `
+1 # Hva skjer når? Sett i rekkefølge. # Les gjennom forsøket|Vurder hva som kan gå galt|Bestem tiltak|Gjør forsøket|Ta hånd om avfallet
+2 # Sett tiltakene i rekkefølge, det beste først. # Bytt til et stoff som ikke er farlig|Bruk avtrekk|Avtal rutiner for orden og små mengder|Bruk hansker og briller # Tiltak som fjerner faren, kommer før tiltak som bare beskytter deg mot den. # Hvilket tiltak gjør at faren ikke finnes?
+4 # Et glass med en etsende løsning velter. Sett stegene i rekkefølge. # Advar de som står nær, og gå unna sølet|Si fra til læreren|Læreren finner ut hvilket stoff det er|Læreren tar opp sølet slik databladet sier|Avfallet legges i riktig dunk`,
+  Y: `
+2 # Risiko er [sannsynlighet|temperatur|avstand] satt sammen med [konsekvens|vekt|lengde]. Det beste tiltaket er å [fjerne faren|bruke hansker|jobbe raskere].
+3 # Symbolet med utropstegn betyr [helsefare|akutt giftig|miljøfare], mens hodeskallen betyr [akutt giftig|brannfarlig|helsefare]. Et stoff som kan gi skade etter lang tid, har symbolet for [kronisk helsefare|gass under trykk|etsende].`,
+  S: [{ n: [1, 5], sp: "Hvor hører avfallet hjemme?", k: ["I vasken", "I egen dunk for farlig avfall"], hint: "Er stoffet vanlig i mat eller natur, eller er det giftig eller brannfarlig?", t: `
+0 # Sukkervann
+0 # En løsning av koksalt
+0 # Vann med litt matfarge
+0 # Eddik som er blandet med natron
+0 # Rester av rødkålsaft
+1 # Kobbersulfatløsning # Kobber er giftig for livet i vann.
+1 # Rester av aceton
+1 # En løsning med blyioner
+1 # Heksan fra et løselighetsforsøk
+1 # Sølvnitratløsning # Sølvioner er giftige for bakteriene i renseanlegget.` },
+    { n: [2, 5], sp: "Hva slags tiltak er dette?", k: ["Fjerner eller bytter faren", "Skiller folk fra faren", "Verneutstyr"], hint: "Er faren borte, er den bak noe, eller har du bare noe på deg?", t: `
+0 # Bruke eddik i stedet for en sterk syre
+0 # Se en film av forsøket
+0 # Bruke elektrisk varmeplate i stedet for gassflamme nær brannfarlig væske
+0 # Kjøre forsøket som en simulering
+1 # Gjøre forsøket i avtrekkskap
+1 # Sette en gjennomsiktig skjerm foran læreren
+1 # Holde klassen fem meter unna
+2 # Ta på vernebriller
+2 # Bruke hansker
+2 # Bruke labfrakk
+2 # Bruke hørselvern` }],
+  I: [{ b: "faremerker", sp: "Hva betyr symbolet med spørsmålstegnet?", d: `
+1 # brannfarlig # brannfarlig # stoffet tar lett fyr
+1 # giftig # akutt giftig # små mengder kan gi alvorlig skade eller død
+1 # etsende # etsende # stoffet ødelegger hud, øyne og metall
+1 # eksplosjonsfarlig # eksplosjonsfarlig # stoffet kan eksplodere ved støt, varme eller gnist
+2 # helsefare # helsefare # stoffet kan irritere hud og øyne, eller er skadelig i større mengder
+2 # miljofare # miljøfare # stoffet er giftig for livet i vann
+2 # gass # gass under trykk # beholderen kan sprekke hvis den blir varm
+3 # kronisk # kronisk helsefare # stoffet kan gi skade etter lang tid, for eksempel kreft eller skade på et foster
+3 # oksiderende # oksiderende # stoffet kan få andre ting til å brenne kraftigere` },
+    { b: "verneutstyr", sp: "Hva heter det spørsmålstegnet peker på?", n: [1, 3], d: `
+1 # briller # vernebriller # beskytter øynene mot sprut og splinter
+1 # hansker # hansker # beskytter huden mot stoffer som etser eller går gjennom huden
+2 # frakk # labfrakk # beskytter klær og armer mot søl
+2 # haar # oppsatt hår # hindrer at håret tar fyr eller havner i kjemikaliene
+2 # lufting # avtrekk # fjerner giftig eller brannfarlig damp før du puster den inn` }],
+  X: [[1.5, 3, 5, r => {
+    const rader = ["Svært sannsynlig", "Mulig", "Lite sannsynlig"], kol = ["liten", "middels", "stor"], M = [["middels", "høy", "høy"], ["lav", "middels", "høy"], ["lav", "lav", "middels"]], x = r.av([["Noen kan brenne seg lett på et glass som er blitt varmt", 1, 0], ["Damp fra løsemidlet kan ta fyr nær flammen", 1, 2], ["Et reagensglass kan knuse når det faller", 0, 0], ["En stein kan løsne i fjellskråninga over dere", 2, 2], ["Dere kan skli på de våte steinene i bekken", 0, 1], ["Noen kan få sprut av en etsende løsning i øyet", 1, 2], ["Isen på vannet kan være for tynn", 1, 2], ["Noen kan få en allergisk reaksjon på hanskene", 2, 1], ["En strømledning kan ligge i sølt vann", 1, 2], ["Dere kan bli kalde og våte på feltarbeidet", 0, 0]]);
+    return { type: "valg", sp: `«${x[0]}.» Gruppa vurderer det som **${rader[x[1]].toLowerCase()}** med **${kol[x[2]]}** skade. Hvilken risiko gir tabellen?`, fig: FIG.matrise(), svar: M[x[1]][x[2]], feil: ["lav", "middels", "høy"].filter(z => z !== M[x[1]][x[2]]), losning: `Raden «${rader[x[1]]}» og kolonnen «${stor1(kol[x[2]])} skade» møtes i **${M[x[1]][x[2]]}**.${M[x[1]][x[2]] === "høy" ? " Da må det settes inn tiltak før forsøket kan gjøres." : ""}`, hint: "Finn raden først, og gå bortover til riktig kolonne." };
+  }]],
+  V: { Q: 5, I: 3 }
+});
+
+const VEKST = ["N = 100", "for aar in range(10):", "    N = N * 1.2", "    print(aar + 1, N)"];
+const LOGI = ["N = 10", "r = 0.5", "K = 400", "for aar in range(20):", "    vekst = r * N * (1 - N / K)", "    N = N + vekst", "    print(aar + 1, N)"];
+const vekstListe = (N, f, n) => Array.from({ length: n }, (_, i) => rund(N * f ** (i + 1), 2));
+FIG.vekstkode = () => F.kode(VEKST, { ut: ["1 120.0", "2 144.0", "3 172.8", "…"] });
+FIG.logikode = () => F.kode(LOGI, { gul: [4] });
+lag({
+  id: "nfs-modellering", kap: "Forskerens verktøy", navn: "Programmer som modeller", ikon: "💻", om: "Lag og bruk programmer som viser hvordan noe i naturen utvikler seg.",
+  forklar: () => [
+    { t: "Hva skjer med en bestand av harer de neste tjue årene? Du kan ikke vente tjue år, men du kan **modellere**. Et program som regner ut ett år om gangen, er en modell av virkeligheten." },
+    { t: "En løkke gjentar det samme mange ganger. Her vokser bestanden med 20 % hvert år. Å øke med 20 % er det samme som å gange med **1,2**. Python bruker punktum i desimaltall.", f: FIG.vekstkode() },
+    { t: "Les linja `N = N * 1.2` slik: Regn ut høyre side med den **gamle** verdien, og lagre svaret som den **nye** N. Det er ikke en likning. Derfor vokser tallet mer og mer: 20 % av 120 er mer enn 20 % av 100.", f: F.steg([["100\\cdot 1,2=120", "etter 1 år"], ["120\\cdot 1,2=144", "etter 2 år"], ["144\\cdot 1,2=172,8", "etter 3 år"]]) },
+    { t: "Slik vekst kan ikke fortsette i naturen. Maten og plassen tar slutt. **Bæreevnen** K er det antallet leveområdet kan gi mat til over tid. Trykk på «Uten grense» og «Med bæreevne», og spill av. Når begynner kurvene å skille lag?", f: F.sim("populasjon") },
+    { t: "I koden trengs bare én ny faktor: `1 - N / K`. Er N liten, er faktoren nesten 1, og bestanden vokser fritt. Nærmer N seg K, blir faktoren nesten 0, og veksten stopper. Slik blir en idé fra naturen til en linje med kode.", f: FIG.logikode() },
+    { t: "Alle modeller bygger på **antakelser**. Denne antar at hvert år er likt, at ingen harer vandrer inn eller ut, og at det ikke finnes gauper. Gode modellbyggere skriver opp antakelsene, for det er der feilene bor.", f: F.tabell([["Modellen har med", "Modellen har ikke med"], ["antall dyr", "rovdyr og sykdom"], ["vekstrate", "harde vintre"], ["bæreevne", "at bæreevnen endrer seg"]]) },
+    { t: "Hvordan vet vi om modellen er god? Vi **validerer** den: Vi sammenligner det den regner ut, med ekte målinger som ikke ble brukt til å lage den. Passer det dårlig, endrer vi antakelsene. Klimamodeller testes ved å la dem «varsle» fortiden, der vi kjenner svaret." },
+    { t: "Den samme oppskriften, startverdi pluss løkke med en regel, brukes overalt: bakterier som deler seg, kaffe som blir kald, radioaktive stoffer som blir borte, smitte som sprer seg. Bare regelen inni løkka er ny.", f: F.tabell([["Naturen", "Regelen i løkka"], ["Bakterier som dobles", "N = N * 2"], ["Kaffe som kjølner", "T = T - 0.1 * (T - 20)"], ["Radioaktivt stoff", "N = N * 0.5"]]) },
+    { t: "**Husk:** Startverdi → løkke → regel → resultat. En modell er en forenkling med antakelser. Er svaret merkelig, er enten koden feil eller antakelsene feil, og det er din jobb å finne ut hvilken av dem." }
+  ],
+  Q: `
+1 # Hva gjør en **løkke** i et program? # Gjentar de samme linjene # Lagrer programmet på maskinen|Sletter det som er feil|Tegner en sirkel på skjermen # Derfor kan tre linjer kode regne ut hundre år. # Hva betyr det å gå i løkke?
+1 # Hva er **bæreevnen** til et leveområde? # Antallet dyr det er mat til over tid # Hvor mye snø bakken tåler|Hvor tunge dyrene er til sammen|Antallet dyr det var der først # Over bæreevnen blir det for lite mat, og bestanden synker. # Hva bestemmer hvor mange dyr det er mat til?
+1 # Hvorfor bruker forskere modeller av klima og bestander? # For å prøve ut noe som er for stort eller går for sakte # For å slippe å gjøre målinger i naturen ~ Modeller må alltid prøves mot målinger.|For å få svar som er helt sikre ~ En modell er en forenkling.|For å bestemme hva naturen skal gjøre # En modell lar oss spørre: Hva skjer hvis …? # Kan vi prøve med en ekstra jordklode?
+1 # Hva er **startverdien** i programmet? # 100 # 10 ~ Det er hvor mange ganger løkka går.|1.2 ~ Det er tallet N ganges med i hver runde.|120 ~ Det er verdien etter det første året. # Den øverste linja gir N verdien 100 før løkka begynner. # Hvilken verdi har N før løkka? # vekstkode
+1 # Hvor mange ganger går løkka i programmet? # 10 # 100 ~ Det er startverdien.|1|12 # Tallet i range(10) sier at løkka går ti ganger. # Se på tallet i parentesen etter range. # vekstkode
+1 # Hvilket program er en modell av noe i naturen? # Et som regner ut hvor fort te kjølner # Et som spiller av musikk|Et som retter skrivefeil|Et som husker passord # En modell etterligner noe fra virkeligheten, så vi kan prøve det ut. # Hvilket av dem etterligner noe som skjer i naturen?
+1 # Hva skjer med en bestand når den blir mye **større** enn bæreevnen? # Den minker, for det blir for lite mat # Den vokser enda raskere|Den blir til en ny art|Den flytter bæreevnen oppover # Uten nok mat får dyrene færre unger, og flere dør. # Er det mat til alle?
+2 # Et program har linja \`N = N * 1.05\` i en løkke for hvert år. Hva modellerer den? # At bestanden øker med 5 % hvert år # At bestanden øker med 5 dyr hvert år ~ Da hadde det stått \`N = N + 5\`.|At bestanden øker med 105 % hvert år|At bestanden er 1,05 dyr # Å gange med 1,05 betyr 100 % + 5 %. # Hvor mange prosent er 1,05?
+2 # Hva betyr linja \`N = N + 10\` i Python? # Den nye verdien av N er den gamle pluss 10 # N er lik N pluss 10, så programmet har en feil ~ I matematikken er det en umulig likning, men i Python er = en ordre om å lagre.|N skal skrives ut ti ganger|N blir alltid lik 10 # Høyre side regnes ut først, og svaret lagres i N. # Hvilken side regnes ut først?
+2 # Hva er en **antakelse** i en modell? # Noe vi bestemmer skal gjelde # Et svar modellen har regnet ut|En feil noen har gjort i koden|En måling fra naturen # Eksempel: Vi antar at ingen dyr vandrer inn. # Hva velger den som lager modellen å se bort fra?
+2 # Hvilken linje gjør at en bestand **minker** med 10 % per år? # N = N * 0.9 # N = N * 0.1 ~ Da er bare 10 % igjen etter ett år.|N = N - 0.1 ~ Da minker den med en tidels dyr.|N = N * 1.1 ~ Da øker den med 10 %. # 100 % minus 10 % er 90 %, altså 0,9. # Hvor mange prosent er igjen?
+3 # Hvorfor blir økningen større for hvert år i en modell der bestanden vokser med 20 % per år? # Prosentene regnes av et stadig større tall # Prosenten øker for hvert år|Programmet regner mindre nøyaktig etter hvert|Harene får større kull når de blir eldre # 20 % av 100 er 20, men 20 % av 500 er 100. # Hva er 20 % av 100, og hva er 20 % av 500? # vekstkode
+3 # Hva skjer med leddet \`(1 - N / K)\` når N nærmer seg K? # Det nærmer seg 0, så veksten stopper # Det nærmer seg 1, så veksten er størst ~ Slik er det når N er liten.|Det blir negativt, så alle dyrene dør|Det blir uendelig stort # Når N = K, er N/K = 1, og 1 − 1 = 0. # Sett inn N = 400 og K = 400. # logikode
+3 # En modell spår 340 fugler. Tellingen viser 210. Hva er det beste neste steget? # Lete etter en antakelse som svikter # Si at tellingen må være feil, siden modellen er regnet ut ~ Kanskje, men modellen skal prøves mot virkeligheten, ikke omvendt.|Slutte å bruke modeller|Endre tellingen til 340 # Kanskje var det en hard vinter modellen ikke hadde med. Avviket er nyttig informasjon. # Hva har modellen ikke tatt med?
+3 # Hvorfor bør en modell testes mot data som **ikke** ble brukt til å lage den? # Ellers tester vi den mot sin egen fasit # Fordi gamle data er ulovlige å bruke|Fordi programmet ellers går i stå|Fordi nye data alltid er riktigere # Det er som å få prøven på forhånd: Et godt resultat viser ikke at du kan stoffet. # Hva viser det at noe passer til sin egen fasit?
+4 # To modeller av samme bestand gir ulikt svar for år 50, men nesten likt for år 5. Hva er en god forklaring? # Små forskjeller vokser når de gjentas mange ganger # Modeller virker bare i fem år|Datamaskinen blir trøtt av lange løkker|År 50 finnes ikke i modellen # Hvert steg bygger på det forrige. Derfor øker usikkerheten jo lenger fram vi regner. # Hva skjer med en liten feil i en lang løkke?
+4 # Hva er den viktigste grunnen til at klimamodeller kjøres med flere ulike **scenarioer**? # Ingen vet hvor mye mennesker kommer til å slippe ut # Modellene gir tilfeldige svar hver gang|Forskerne er uenige om drivhuseffekten finnes ~ Det er de ikke. Drivhuseffekten er godt kjent og målt.|Det gir flere fargerike grafer # Et scenario sier: Hvis utslippene blir slik, blir oppvarmingen omtrent sånn. # Hva kan ikke fysikken fortelle oss?
+4 # Du kjører et program med vekstrate 0,5 og bæreevne 400. Etter lang tid flater kurven ut på omtrent 400. Hva skjer hvis du setter vekstraten til 0,3? # Den flater ut på det samme, men senere # Den flater ut på 240|Den flater ut tidligere|Bestanden dør ut # Vekstraten bestemmer hvor raskt den når dit. Bæreevnen bestemmer hvor den stopper. # Hvilken av de to bestemmer nivået? # logikode
+5 # En forsker lager en modell med 40 tilpasningstall som passer perfekt til 40 målinger. Hvorfor er det mistenkelig? # Med så mange tall kan den tilpasses hva som helst # Perfekte modeller er forbudt i forskning|40 er et for lite tall til å regne med|Modellen må ha færre målinger enn det # Det kalles overtilpasning. Modellen husker tilfeldighetene, og spår dårlig på nye data. # Hva ville den sagt om måling nummer 41?
+5 # En modell av smitte antar at alle møter like mange mennesker. Hva kan den lett ta feil av? # Hvor raskt smitten går i grupper som møtes mye # Hvor mange som bor i landet|Hvor mange dager det er i uka|Hva viruset heter # Noen har mange kontakter og noen få. Bedre modeller deler befolkningen i grupper. # Hvem møter flest mennesker på en dag?
+5 # Hva er den mest presise måten å formidle et modellresultat på? # «Med disse antakelsene blir oppvarmingen mellom 2,1 og 3,5 °C» # «Datamaskinen har bevist at det blir 2,8 °C varmere»|«Modeller er usikre, så vi vet ingenting» ~ Usikkerhet er ikke det samme som uvitenhet.|«Det blir nøyaktig 2,8137 °C varmere» # Antakelser og usikkerhetsområde hører med til resultatet. # Hvilket utsagn sier både hva som ble antatt, og hvor sikkert det er?`,
+  P: `
+1 # En modell er en forenkling av virkeligheten # En god modell har med absolutt alt
+2 # I Python regnes høyre side av = ut først # I Python betyr = at de to sidene er like, som i en likning
+2 # Å gange med 0,8 er å minke med 20 % # Å gange med 0,8 er å minke med 80 %
+3 # En bestand kan ikke vokse med samme prosent i all framtid # En bestand som vokser med 5 % i året, kan fortsette med det for alltid
+3 # Programmet gjør det du skrev, ikke det du mente # Et program som kjører uten feilmelding, gir riktig svar
+4 # Usikkerheten øker jo lenger fram modellen regner # En modell er like sikker for år 100 som for år 1
+4 # Avvik fra målinger viser hvor modellen kan forbedres # Avvik fra målinger viser at modeller er ubrukelige
+5 # En enkel modell kan spå bedre enn en svært innviklet # Jo flere tall en modell har, jo bedre spår den`,
+  B: `
+1 # modell # en forenklet utgave av noe i virkeligheten
+1 # løkke # en del av programmet som gjentas
+1 # variabel # et navn i programmet som tar vare på en verdi
+2 # startverdi # verdien en størrelse har før løkka begynner
+2 # bæreevne # det antallet individer et område kan gi mat til over tid
+3 # eksponentiell vekst # vekst med en fast prosent for hvert tidsrom
+3 # antakelse # noe vi bestemmer skal gjelde for å kunne lage modellen
+4 # validering # å sammenligne modellen med målinger den ikke er laget av
+4 # scenario # en tenkt framtid som bygger på bestemte valg
+5 # overtilpasning # at en modell følger tilfeldighetene i dataene i stedet for mønsteret`,
+  K: `
+1 # Sett stegene i modellering i rekkefølge. # Velg hva modellen skal svare på|Bestem hva du tar med og hva du ser bort fra|Skriv programmet|Kjør det og se på resultatet|Sammenlign med målinger
+3 # Slik blir en modell bedre. Sett i rekkefølge. # Kjør modellen for et år som er over|Sammenlign med tellingene fra det året|Finn ut hvor modellen bommer|Endre antakelsen som er feil|Prøv den på et annet år`,
+  Y: `
+2 # En bestand som øker med 3 % per år, ganges med [1.03|0.03|3] for hvert år. En bestand som minker med 3 %, ganges med [0.97|0.03|-3].
+3 # I modellen med bæreevne er veksten størst når bestanden er [halvparten av bæreevnen|lik bæreevnen|nesten null]. Når bestanden er lik bæreevnen, er veksten [null|størst|negativ].`,
+  S: [{ n: [2, 5], sp: "Er dette en antakelse i modellen, et resultat av den, eller en måling fra virkeligheten?", k: ["Antakelse", "Resultat av modellen", "Måling"], hint: "Bestemte vi det, regnet programmet det ut, eller talte noen det i naturen?", t: `
+0 # «Ingen dyr vandrer inn eller ut.»
+0 # «Vekstraten er den samme hvert år.»
+0 # «Alle personer møter like mange andre hver dag.»
+0 # «Romtemperaturen er 20 °C hele tiden.»
+1 # «Programmet viser 640 harer etter ti år.»
+1 # «Kurven flater ut på 400 dyr i simuleringen.»
+1 # «Kaffen er 35 °C etter 40 runder i løkka.»
+2 # «Viltkameraene registrerte 12 gauper.»
+2 # «Termometeret viste 48 °C etter ti minutter.»
+2 # «Vi talte 87 fugler på holmen i mai.»` }],
+  X: [[2.4, 1, 3, (r, n) => {
+    const N = r.av([50, 80, 100, 200, 400, 500, 1000]), f = r.av(n < 2 ? [2, 3] : [2, 1.5, 1.2, 1.1, .5, .8]), m = n < 2 ? 2 : r.hel(2, 3), v = rund(N * f ** m, 2), k = F.kode([`N = ${N}`, `for i in range(${m}):`, `    N = N * ${f}`, "print(N)"]), l = [N]; for (let i = 0; i < m; i++) l.push(rund(l[i] * f, 2));
+    return { type: "tall", sp: "Hvilket tall skriver programmet ut? Regn for hånd.", fig: k, svar: v, tol: .01, losning: [{ t: `Løkka går ${m} ganger. Hver gang ganges N med ${tall(f)}.`, f: F.steg(l.slice(0, -1).map((x, i) => `${tall(x)}\\cdot ${tall(f)}=${tall(l[i + 1])}`)) }], hvis: { [tall(rund(N * f, 2))]: "Det er verdien etter én runde. Hvor mange runder går løkka?", ...(rund(N * f * m, 2) !== v ? { [tall(rund(N * f * m, 2))]: "N ganges med faktoren på nytt i hver runde, med den nye verdien." } : {}) }, hint: "Skriv ned verdien av N etter hver runde i løkka." };
+  }], [.9, 2, 5, r => {
+    const x = r.av([["bakterier som dobles hver time i åtte timer", "N = 500", "for time in range(8):", "    N = N * 2"], ["en fuglebestand som minker med 5 % i året i 20 år", "N = 1200", "for aar in range(20):", "    N = N * 0.95"], ["et radioaktivt stoff som halveres seks ganger", "N = 8000", "for runde in range(6):", "    N = N / 2"], ["en sopp som får tre nye celler i minuttet i en time", "N = 1", "for minutt in range(60):", "    N = N + 3"]]), inne = r.sjanse(.5);
+    return { type: "rekke", mono: true, sp: `Sett linjene i rekkefølge. Programmet skal modellere ${x[0]}, og skrive ut antallet ${inne ? "**etter hver runde**" : "**bare til slutt**"}.`, svar: [x[1], x[2], x[3], inne ? "    print(N)" : "print(N)"], losning: `Startverdien må komme før løkka. ${inne ? "Utskriften har innrykk, så den er en del av løkka." : "Utskriften står uten innrykk etter løkka, så den kjøres bare én gang."}`, hint: "Hva må programmet vite før det kan begynne å regne?" };
+  }], [2, 2, 4, (r, n) => {
+    const p = r.av([5, 10, 15, 20, 25, 30, 40]), opp = r.sjanse(.6), f = rund(1 + (opp ? p : -p) / 100, 2), hva = r.av(["en bestand av rein", "antall bakterier i en prøve", "mengden medisin i blodet", "antall humler i enga", "antall smittede"]), tid = /medisin|bakterier/.test(hva) ? "time" : /smitt/.test(hva) ? "uke" : "år", ett = tid === "år" ? "hvert år" : "hver " + tid;
+    if (r.sjanse(.5)) return { type: "valg", sp: `Du skal modellere ${hva} som ${opp ? "øker" : "minker"} med ${p} % ${ett}. Hvilken linje skal stå i løkka?`, svar: `N = N * ${f}`, feil: r.trekk([`N = N * ${rund(p / 100, 2)}`, `N = N ${opp ? "+" : "-"} ${p}`, `N = N * ${rund(1 - (opp ? p : -p) / 100, 2)}`, `N = ${f}`], 3), losning: `${opp ? `100 % + ${p} %` : `100 % − ${p} %`} er ${rund(f * 100, 0)} %, altså ${tall(f)}. Derfor ganges N med ${f} ${ett}.`, hint: "Hvor mange prosent er det etterpå, når det var 100 % før?" };
+    return { type: "tall", sp: `I en modell av ${hva} står linja \`N = N * ${f}\` i en løkke som går én gang ${ett}. Hvor mange prosent ${opp ? "øker" : "minker"} N med ${ett}?`, svar: p, enhet: "%", losning: `${tall(f)} er ${rund(f * 100, 0)} %. Forskjellen fra 100 % er ${p} %.`, hvis: { [tall(rund(f * 100, 0))]: `Det er hvor mange prosent det er etterpå. Hvor mye har det ${opp ? "økt" : "minket"} fra 100 %?` }, hint: "Gjør tallet om til prosent, og sammenlign med 100 %." };
+  }], [2, 3, 5, (r, n) => {
+    const K = r.av([200, 400, 500, 1000]), N = r.av([.1, .2, .25, .5, .75, .8]) * K, rr = r.av([.2, .4, .5]), v = rund(rr * N * (1 - N / K), 2), ny_ = rund(N + v, 2);
+    return { type: "tall", sp: `I modellen med bæreevne er K = ${K} og r = ${tall(rr)}. Nå er N = ${tall(N)}. ${n < 5 ? "Hvor stor blir **veksten** dette året?" : "Hva er N **neste år**?"}`, fig: F.kode(["vekst = r * N * (1 - N / K)", "N = N + vekst"]), svar: n < 5 ? v : ny_, tol: .5, losning: [{ t: "Sett inn tallene i den øverste linja.", f: F.steg([`1-\\frac{${tall(N)}}{${K}}=${tall(rund(1 - N / K, 3))}`, `${tall(rr)}\\cdot ${tall(N)}\\cdot ${tall(rund(1 - N / K, 3))}=${tall(v)}`, ...(n < 5 ? [] : [`${tall(N)}+${tall(v)}=${tall(ny_)}`])]) }], hint: "Regn ut parentesen først." };
+  }], [1.4, 3, 5, (r, n) => {
+    const T0 = r.av([70, 80, 90]), rom = r.av([20, 10]), k = r.av([.1, .2]), T1 = rund(T0 - k * (T0 - rom), 2), T2 = rund(T1 - k * (T1 - rom), 2), to = n > 3;
+    return { type: "tall", sp: `Programmet modellerer en kopp te som kjølner. Hva er T etter **${to ? "to runder" : "én runde"}** i løkka? Svar med én desimal.`, fig: F.kode([`T = ${T0}`, `rom = ${rom}`, "for minutt in range(30):", `    T = T - ${k} * (T - rom)`]), svar: rund(to ? T2 : T1, 1), enhet: "°C", tol: .06, losning: [{ t: "Bruk verdien fra forrige runde hver gang. Temperaturforskjellen til rommet blir mindre, så teen kjølner stadig saktere.", f: F.steg([`${T0}-${tall(k)}\\cdot(${T0}-${rom})=${tall(T1)}`, ...(to ? [`${tall(T1)}-${tall(k)}\\cdot(${tall(T1)}-${rom})=${tall(T2)}`] : [])]) }], hint: "Sett inn gamle T på høyre side." };
+  }], [1.6, 3, 5, r => {
+    const x = r.av([
+      ["Bestanden skal øke med 10 % per år, men programmet skriver ut stadig mindre tall.", ["N = 500", "for i in range(5):", "    N = N * 0.10", "    print(N)"], "N = N * 1.10", ["N = N * 0.90", "N = N + 0.10", "N = 10"], "Å gange med 0.10 beholder bare 10 %. For å øke med 10 % må du gange med 1.10."],
+      ["Programmet skal skrive ut antallet for hvert år, men skriver bare ut ett tall.", ["N = 500", "for i in range(5):", "    N = N * 1.1", "print(N)"], "    print(N)", ["print(5)", "print(N) flyttes til øverste linje", "N = print"], "Utskriften står utenfor løkka. Med innrykk blir den en del av løkka og kjøres hver gang."],
+      ["Tallet blir det samme hvert år.", ["for i in range(5):", "    N = 500", "    N = N * 1.1", "    print(N)"], "N = 500 flyttes til før løkka", ["N = 500 slettes helt", "N = N * 1.1 flyttes til før løkka", "range(5) endres til range(50)"], "Startverdien settes på nytt i hver runde. Den må stå før løkka."],
+      ["Bakteriene skal dobles hver time, men programmet legger bare til 2.", ["N = 100", "for time in range(6):", "    N = N + 2", "    print(N)"], "N = N * 2", ["N = 2", "N = N * 0.5", "N = N + 100"], "Å doble er å gange med 2, ikke å legge til 2."]
+    ]);
+    return { type: "valg", sp: `${x[0]} Hva må rettes?`, fig: F.kode(x[1]), svar: x[2].trim(), feil: x[3], losning: x[4], hint: "Følg programmet linje for linje, og skriv ned verdien av N." };
+  }], [1.3, 2, 5, (r, n) => {
+    const K = r.av([150, 200, 250, 300, 350, 450, 500]);
+    return r.sjanse(.5) ? simQ("populasjon", `Still inn modellen så bestanden flater ut på omtrent **${K} harer** etter tjue år.`, { type: "eks", r: .8, K: K === 400 ? 200 : 400 }, { type: "log", K }, "slutt", 12, `Bestanden flater ut på bæreevnen. Velg «Med bæreevne» og still bæreevnen på ${K}. Vekstraten bestemmer bare hvor fort det går.`, { vis: ["type", "K"], hint: "Hva bestemmer hvor kurven flater ut?" }) : { type: "valg", sp: "Prøv modellen. Hva skjer når du **bare** øker vekstraten i modellen med bæreevne?", fig: F.sim("populasjon", { type: "log", r: .3, K }), svar: "Bestanden når bæreevnen tidligere", feil: ["Bæreevnen øker", "Bestanden flater ut på et høyere nivå", "Bestanden vokser uten grense"], losning: `Bæreevnen er fortsatt ${K}. Vekstraten bestemmer hvor bratt kurven er, ikke hvor den ender.`, hint: "Endre bare vekstraten, og se på hvor kurven flater ut." };
+  }]],
+  V: { Q: 5 }
+});
+
+/* ============================== BØLGER OG KOMMUNIKASJON ============================== */
+const LAM = "\\lambda", BL = "Bølgelikningen: farten er bølgelengden ganger frekvensen.";
+FIG.bolgegraf = () => { const p = Array.from({ length: 97 }, (_, i) => [i / 8, 3 * Math.sin(2 * Math.PI * i / 32)]); return F.graf({ x: [0, 12], y: [-4, 4], steg: 2, stegY: 2, h: 210, xnavn: "avstand (m)", ynavn: "utslag (cm)", linje: p.slice(1).map((q, i) => ({ x1: p[i][0], y1: p[i][1], x2: q[0], y2: q[1], farge: "bla" })) }); };
+// Bølge langs avstand (m) eller tid (s): A i cm, L er bølgelengde eller periode, og n er antall slike i bildet
+const bgraf = (A, L, n, xn) => { const x1 = L * n, st = pent(x1 / 6), X = Math.ceil(x1 / st - 1e-9) * st, y = pent(A / 2), Y = (Math.floor(A / y + 1e-9) + 1) * y, m = 90, p = Array.from({ length: m + 1 }, (_, i) => [X * i / m, A * Math.sin(2 * Math.PI * X * i / m / L)]); return F.graf({ x: [0, X], y: [-Y, Y], steg: st, stegY: y, h: 210, xnavn: xn, ynavn: "utslag (cm)", linje: p.slice(1).map((q, i) => ({ x1: p[i][0], y1: p[i][1], x2: q[0], y2: q[1], farge: "bla" })) }); };
+lag({
+  id: "nfs-bolger", kap: "Bølger og kommunikasjon", navn: "Bølger og bølgelikningen", ikon: "🌊", om: "Beskriv bølger med fart, frekvens og bølgelengde, og forklar hva som skjer når de møter noe.",
+  forklar: () => [
+    { t: "Kast en stein i vannet. Ringene sprer seg utover, men et blad på vannet flyter ikke med. Det vipper bare opp og ned. Det er hele hemmeligheten: En **bølge** flytter **energi**, men ikke stoff." },
+    { t: "Bruk de samme fire ordene om alle bølger. Trykk på delene. **Bølgelengden** (λ, lambda) er avstanden fra topp til topp. **Amplituden** er utslaget fra likevekt til topp, ikke fra bunn til topp.", f: F.bilde("bolge", { utforsk: true }) },
+    { t: "Det finnes to typer. I en **tverrbølge** svinger stoffet på tvers av retningen til bølgen, som i et tau. I en **langsbølge** svinger det fram og tilbake langs retningen, som i lyd. Trykk og sammenlign.", f: F.bilde("langs", { utforsk: true }) },
+    { t: "**Frekvensen** f er antall svingninger per sekund, og måles i **hertz** (Hz). **Perioden** T er tiden for én svingning. Går det fire bølger på ett sekund, tar hver av dem et firedels sekund.", f: F.steg([["T=\\frac{1}{f}", "periode og frekvens"], ["T=\\frac{1}{4\\,\\text{Hz}}=0,25\\,\\text{s}", "eksempel med fire svingninger i sekundet"]]) },
+    { t: "Dra i modellen. Hold farten fast, og øk frekvensen. Hva skjer med bølgelengden? Når farten er den samme, blir bølgene **kortere** når frekvensen øker. Sammenhengen heter **bølgelikningen**.", f: F.sim("bolgesim") },
+    { t: "På én periode flytter bølgen seg akkurat én bølgelengde. Derfor er farten lik bølgelengde ganger frekvens. Husk enhetene: **meter**, **hertz** og **meter per sekund**.", f: F.steg([["v=\\lambda\\cdot f", "bølgelikningen"], ["v=2,5\\,\\text{m}\\cdot 0,80\\,\\text{Hz}=2,0\\,\\text{m/s}", "havbølger med bølgelengde 2,5 m"], ["\\lambda=\\frac{v}{f}\\qquad f=\\frac{v}{\\lambda}", "de to andre utgavene"]]) },
+    { t: "Når bølgen møter noe, kan fire ting skje. **Refleksjon**: Den kastes tilbake. **Brytning**: Den skifter retning fordi farten endrer seg. **Diffraksjon** (bøyning): Den sprer seg rundt hjørner og gjennom åpninger. **Interferens**: To bølger legges sammen. Gjør åpningen smalere, og se.", f: F.sim("diffraksjon", { w: 10, l: 3 }) },
+    { t: "Ved **interferens** kan to topper møtes og gi en ekstra høy topp (**konstruktiv** interferens). Møtes topp og bunn, kan de slukke hverandre (**destruktiv**). Flytt punktet P. Når veiforskjellen er 0, 1, 2 … hele bølgelengder, blir bølgen sterk.", f: F.sim("interferens", { l: 3, d: 8, p: 0 }) },
+    { t: "**Husk:** Bølger flytter energi, ikke stoff. v = λf og T = 1/f. Kilden bestemmer **frekvensen**, og stoffet bølgen går gjennom, bestemmer **farten**. Derfor er det bølgelengden som endrer seg når en bølge går fra luft til vann." }
+  ],
+  Q: `
+1 # Hva flytter en bølge på vannet? # Energi # Vannet, som følger med bølgen inn til land ~ Vannet svinger nesten på stedet. Et blad vipper bare opp og ned.|Fisk og blader|Luft # En bølge er en svingning som forplanter seg. Stoffet blir igjen. # Hva skjer med et blad når bølgen går forbi?
+1 # Hva måles frekvensen i? # Hertz (Hz) # Meter (m) ~ Det er enheten for bølgelengde.|Sekund (s) ~ Det er enheten for periode.|Meter per sekund (m/s) # Én hertz er én svingning per sekund. # Hvor mange svingninger per sekund?
+1 # Hva er **amplituden** til en bølge? # Utslaget fra likevekt til topp # Avstanden fra bunn til topp ~ Det er det dobbelte av amplituden.|Avstanden fra topp til topp ~ Det er bølgelengden.|Tiden for én svingning ~ Det er perioden. # Amplituden sier hvor kraftig bølgen er. # Hvor begynner vi å måle?
+1 # Lyd i luft er en … # langsbølge # tverrbølge ~ I en tverrbølge svinger stoffet på tvers av retningen.|elektromagnetisk bølge ~ Lyd trenger et stoff å gå gjennom. Det gjør ikke lys.|overflatebølge # Luftpartiklene svinger fram og tilbake i samme retning som lyden går. # Svinger luften langs eller på tvers?
+1 # Hva heter det når en bølge kastes tilbake fra en flate? # Refleksjon # Brytning ~ Da går bølgen inn i et nytt stoff og skifter retning.|Diffraksjon|Interferens # Et ekko er lyd som er reflektert. # Tenk på et speil.
+2 # Frekvensen dobles, og farten er den samme. Hva skjer med bølgelengden? # Den halveres # Den dobles ~ Produktet λ·f skal være like stort som før.|Den er uendret|Den blir fire ganger så stor # v = λf er fast. Blir f dobbelt så stor, må λ bli halvparten. # Hva må λ være for at λ · f skal være den samme?
+2 # Hvilken bølge kan gå gjennom tomt rom? # Lys # Lyd ~ Lyd trenger et stoff å svinge i. Derfor er det stille i verdensrommet.|Vannbølger|Bølger på et tau # Elektromagnetiske bølger er svingninger i felt, og trenger ikke noe stoff. # Hvordan når energien fra sola oss?
+2 # En stav i vann ser knekt ut. Hvilket bølgefenomen er det? # Brytning # Diffraksjon|Interferens|Refleksjon # Lyset går saktere i vann enn i luft, og skifter retning i overflaten. # Hva skjer med lyset når det skifter stoff?
+2 # Du hører noen som snakker rundt hjørnet, men du ser dem ikke. Hvorfor? # Lyd har mye lengre bølger enn lys, og bøyes mer rundt hjørnet # Lyd er raskere enn lys ~ Lyset går nesten en million ganger så fort.|Lyset blir trøtt|Lyd går gjennom murstein uten å merke den # Diffraksjonen er stor når hindringen er omtrent like stor som bølgelengden. Lyd har bølgelengder fra centimeter til meter, lys under en tusendels millimeter. # Hvilken av dem har bølger på størrelse med hjørnet?
+2 # Grafen viser en bølge langs en strekning. Hvor stor er **bølgelengden**? # 4 m # 3 m ~ Tallet 3 er amplituden, og den er i centimeter.|6 m ~ Det er lengden av halvannen bølge.|12 m ~ Det er hele grafen, tre bølger. # Finn to topper: Den første er ved 1 m og den neste ved 5 m. 5 m − 1 m = 4 m. # Mål fra topp til neste topp. # bolgegraf
+3 # En lydbølge går fra luft til vann. Hva er uendret? # Frekvensen # Farten ~ Lyden går mer enn fire ganger så fort i vann.|Bølgelengden ~ Den blir lengre når farten øker.|Både farten og bølgelengden # Kilden bestemmer hvor mange svingninger som sendes ut hvert sekund. Like mange må komme fram. # Kan det bli flere svingninger per sekund underveis?
+3 # Bølger fra åpent hav kommer inn mot en molo med en smal åpning. Hvordan ser bølgene ut bak åpningen? # De sprer seg ut som halvsirkler # De fortsetter rett fram som en smal stripe ~ Det skjer bare når åpningen er mye større enn bølgelengden.|De stopper helt|De får dobbelt så stor fart # Når åpningen er på størrelse med bølgelengden, blir diffraksjonen stor. # Prøv å gjøre åpningen smal i modellen.
+3 # To like høyttalere spiller samme tone. Hvorfor er lyden svak på noen steder i rommet? # Bølgene møtes der med motsatt utslag og svekker hverandre # Lufta er tynnere på de stedene|Lyden går langsommere der|Høyttalerne bytter på å spille # Det er destruktiv interferens: Den ene lydbølgen gir fortetning mens den andre gir fortynning. # Hva skjer når en topp møter en bunn?
+3 # Hvorfor blir bølger på vei inn mot land kortere og høyere? # Farten minker på grunt vann, så bølgene kommer tettere # Frekvensen øker når det blir grunnere ~ Frekvensen er bestemt av kilden.|Vinden er alltid sterkere ved land|Vannet er saltere der # v = λf: Når v minker og f er den samme, må λ minke. Energien samles på et mindre område, og bølgen reiser seg. # Hva skjer med farten når det blir grunt?
+3 # Støydempende hodetelefoner lager en ny lydbølge. Hvordan må den være for å fjerne støyen? # Like kraftig og speilvendt av støyen # Mye kraftigere enn støyen ~ Da ville du hørt den nye lyden i stedet.|Helt lik støyen ~ Da ville lyden blitt sterkere.|Med mye høyere frekvens # Fortetning møter fortynning, og summen blir nesten null. Det er destruktiv interferens i praksis. # Hva må legges til +3 for at svaret skal bli 0?
+4 # To kilder svinger i takt. Punktet P ligger 6,0 cm fra den ene og 9,0 cm fra den andre. Bølgelengden er 2,0 cm. Hva skjer i P? # Bølgene svekker hverandre # Bølgene forsterker hverandre ~ Det krever at veiforskjellen er et helt antall bølgelengder.|Bølgene får dobbel frekvens|Bølgene stopper og snur # Veiforskjellen er 3,0 cm. Det er 1,5 bølgelengder, så topp møter bunn. # Hvor mange bølgelengder er veiforskjellen?
+4 # Hvorfor går en lang radiobølge lettere inn i en trang dal enn en kort? # Lange bølger bøyes mer rundt fjell # Lange bølger har større fart i luft ~ Alle radiobølger går like fort.|Korte bølger trenger et stoff å gå i|Lange bølger har høyere frekvens ~ Lang bølgelengde betyr lav frekvens. # Diffraksjonen er størst når bølgelengden er på størrelse med hindringen. # Sammenlign bølgelengden med et fjell.
+4 # Et jordskjelv gir både langsbølger (P) og tverrbølger (S). S-bølgene når ikke målestasjoner på motsatt side av jorda. Hva forteller det? # Den ytre kjernen er flytende # Jorda er hul|S-bølger er for raske til å måles ~ P-bølgene er de raskeste.|Kjernen er laget av luft # Tverrbølger kan ikke gå gjennom en væske, for partiklene i en væske drar ikke hverandre sidelengs. # Hvilke stoffer kan ikke føre en tverrbølge?
+4 # En klasse måler farten til bølger i et kar ved å øke frekvensen. De finner disse tallene: 2 Hz og 12 cm, 4 Hz og 6 cm, 6 Hz og 4 cm. Hva viser tallene? # Farten er den samme hele tiden # Farten øker med frekvensen|Farten minker med frekvensen|Bølgelengden er den samme hele tiden # 2 · 12 = 4 · 6 = 6 · 4 = 24 cm/s. # Gang frekvens og bølgelengde for hver måling.
+5 # Et lydbilde fra ultralyd skal vise detaljer på 1 mm. Hvorfor brukes lyd med frekvens på flere MHz og ikke hørbar lyd? # Bølgelengden må være liten for å vise små detaljer # Høy frekvens gir større fart ~ Farten bestemmes av vevet, ikke av frekvensen.|Hørbar lyd kan ikke gå gjennom vann|Lyden må ha stor amplitude for å synes # Med v = 1500 m/s og f = 3 MHz blir λ = 0,5 mm. Med 1000 Hz blir den 1,5 m, og da bøyes bølgen bare rundt detaljene. # Regn ut bølgelengden i begge tilfellene.
+5 # Lys fra to smale spalter gir et stripemønster på en skjerm. Hvorfor var dette forsøket så viktig? # Mønsteret kan bare forklares hvis lys oppfører seg som bølger # Det viste at lys har en fart|Det viste at lys er laget av atomer|Det viste at hvitt lys er en ren farge # Små kuler ville gitt to striper. Mange striper oppstår når bølger forsterker og svekker hverandre. # Hvor mange striper ville kuler gitt?
+5 # Bølger med lengde 100 m måles i dypt hav, og de går forbi en bøye hvert 8. sekund. En elev regner farten til 800 m/s. Hva er feilen? # Perioden ble ganget med lengden i stedet for å dele # Bølgelengden skulle vært i centimeter|Bøyen beveger seg, så farten kan ikke regnes ut|Svaret er riktig # v = λ/T = 100 m : 8,0 s = 12,5 m/s. En fart på 800 m/s er mer enn dobbelt så fort som lyd i luft, og det burde ringt en bjelle. # Hvor langt går bølgen på 8 sekunder?`,
+  P: `
+1 # Et blad på vannet vipper opp og ned når en bølge går forbi # Et blad på vannet følger med bølgen inn til land
+1 # Bølger flytter energi # Bølger flytter stoff fra ett sted til et annet
+2 # Lyd går ikke i tomt rom # Lyd går raskest i tomt rom, for der er det ingenting i veien
+2 # Når frekvensen øker og farten er fast, blir bølgelengden kortere # Når frekvensen øker, øker alltid farten også
+3 # Frekvensen er den samme når bølgen går inn i et nytt stoff # Frekvensen endrer seg når bølgen går inn i et nytt stoff
+3 # To bølger kan slukke hverandre på ett sted og forsterke hverandre på et annet # Når to bølger møtes, ødelegges de og forsvinner
+4 # Diffraksjonen er størst når åpningen er omtrent like stor som bølgelengden # Diffraksjonen er størst når åpningen er mye større enn bølgelengden
+4 # Amplituden sier noe om energien i bølgen # Jo større amplitude, jo raskere går bølgen`,
+  B: `
+1 # bølgelengde # avstanden mellom to bølgetopper etter hverandre
+1 # amplitude # det største utslaget fra likevekt
+1 # frekvens # antall svingninger per sekund
+2 # periode # tiden én hel svingning tar
+2 # refleksjon # at en bølge kastes tilbake fra en flate
+2 # brytning # at en bølge skifter retning når farten endres i et nytt stoff
+3 # diffraksjon # at en bølge sprer seg rundt hjørner og gjennom åpninger
+3 # interferens # at bølger som møtes, legges sammen
+4 # konstruktiv interferens # topp møter topp, så utslaget blir større
+4 # destruktiv interferens # topp møter bunn, så utslaget blir mindre`,
+  K: `
+2 # Sett bølgene etter bølgelengde når farten er den samme. Den med **kortest** bølgelengde først. # 800 Hz|400 Hz|200 Hz|100 Hz|50 Hz # Høyest frekvens gir kortest bølgelengde. # Hva skjer med λ når f øker?
+3 # Slik finner du farten til bølger i et kar. Sett i rekkefølge. # Lag bølger med en kjent frekvens|Ta et bilde av bølgene med en linjal ved siden av|Mål avstanden over flere bølger|Del på antall bølger for å finne bølgelengden|Gang bølgelengden med frekvensen`,
+  Y: `
+1 # Avstanden fra topp til topp heter [bølgelengde|amplitude|periode]. Antall svingninger per sekund heter [frekvens|fart|amplitude].
+3 # Når lys går fra luft til glass, blir farten [mindre|større|uendret], frekvensen [er den samme|blir større|blir mindre] og bølgelengden [kortere|lengre|uendret].`,
+  S: [{ n: [2, 5], sp: "Hvilket bølgefenomen er dette?", k: ["Refleksjon", "Brytning", "Diffraksjon", "Interferens"], hint: "Kastes bølgen tilbake, skifter den stoff, bøyes den rundt noe, eller møter den en annen bølge?", t: `
+0 # Et ekko fra en fjellvegg
+0 # Du ser deg selv i et speil
+0 # En radar finner et fly
+1 # Et sugerør i et glass vann ser knekt ut
+1 # En linse samler lyset i ett punkt
+1 # Et svømmebasseng ser grunnere ut enn det er
+2 # Du hører musikk gjennom en åpen dør uten å se høyttaleren
+2 # Havbølger brer seg ut bak åpningen i en molo
+2 # Radio virker bak en ås
+3 # Fargene på en såpeboble # Lys fra innsiden og utsiden av hinna legges sammen.
+3 # Støydempende hodetelefoner
+3 # Lyden er svak på bestemte steder mellom to høyttalere` },
+    { n: [1, 4], sp: "Er dette en tverrbølge eller en langsbølge?", k: ["Tverrbølge", "Langsbølge"], hint: "Svinger det på tvers av retningen til bølgen, eller langs den?", t: `
+0 # en bølge på et hoppetau
+0 # lys fra sola # Lys er en tverrbølge i elektriske og magnetiske felt.
+0 # radiobølger
+0 # publikumsbølgen på et stadion # Folk reiser seg opp og ned, mens bølgen går bortover.
+1 # lyd i luft
+1 # lyd i vann
+1 # et dytt som går gjennom en kø
+1 # ultralyd gjennom kroppen` }],
+  I: [{ b: "bolge", n: [1, 3], d: `
+1 # topp # bølgetoppen # det høyeste punktet på bølgen
+1 # bunn # bølgebunnen # det laveste punktet på bølgen
+1 # bolgelengde # bølgelengden # avstanden fra en topp til den neste
+2 # amplitude # amplituden # utslaget fra likevekt til toppen
+2 # likevekt # likevektslinja # der vannflata er når det ikke er bølger` },
+    { b: "langs", n: [2, 4], sp: "Hva viser spørsmålstegnet?", d: `
+2 # tverr # en tverrbølge # stoffet svinger på tvers av retningen til bølgen
+2 # langsb # en langsbølge # stoffet svinger langs retningen til bølgen
+2 # fortetning # en fortetning # her er vindingene presset tett sammen
+2 # fortynning # en fortynning # her er vindingene dratt fra hverandre` }],
+  X: [[4, 1, 5, (r, n) => {
+    const i = n < 2 ? 0 : r.hel(0, n < 4 ? 2 : 4), hva = r.av(["Bølger på et vann", "Bølger i et bølgebasseng", "Bølger på et langt tau", "Bølger i en havn"]);
+    if (i === 0) { const l = r.av([.4, .5, .8, 1.2, 1.5, 2, 2.5, 3, 4, 6, 8]), f = r.av([.25, .5, .75, 1.5, 2, 2.5, 3, 4]); return G(`${hva} har bølgelengden ${tall(l)} m og frekvensen ${tall(f)} Hz. Hvor stor er farten?`, l * f, "m/s", [["v=" + LAM + "\\cdot f", "bølgelikningen"], `v=${tall(l)}\\,\\text{m}\\cdot ${tall(f)}\\,\\text{Hz}`, `v\\approx ${mf(l * f, "m/s")}`], { t: BL, feil: [[l / f, "Du har delt. Farten er bølgelengden ganger frekvensen."]], hint: "v = λ · f" }); }
+    if (i === 1) { const v = r.av([1.2, 1.5, 2, 3, 4.5, 6, 8, 12]), f = r.av([.2, .4, .5, 1.5, 2, 2.5, 4]); return G(`${hva} har farten ${tall(v)} m/s og frekvensen ${tall(f)} Hz. Hvor stor er bølgelengden?`, v / f, "m", [["v=" + LAM + "\\cdot f", "bølgelikningen"], [LAM + "=\\frac{v}{f}", "del med f på begge sider"], `${LAM}=\\frac{${tall(v)}\\,\\text{m/s}}{${tall(f)}\\,\\text{Hz}}\\approx ${mf(v / f, "m")}`], { t: BL, feil: [[v * f, "Du har ganget. Løs likningen for λ først."], [f / v, "Brøken er snudd. Det skal være farten delt på frekvensen."]], hint: "λ = v : f" }); }
+    if (i === 2) { const v = r.av([1.5, 2, 3, 5, 8, 10]), l = r.av([.25, .4, .5, .8, 2, 4, 5, 20]); return G(`${hva} har farten ${tall(v)} m/s og bølgelengden ${tall(l)} m. Hvor stor er frekvensen?`, v / l, "Hz", [["f=\\frac{v}{" + LAM + "}", "bølgelikningen løst for f"], `f=\\frac{${tall(v)}\\,\\text{m/s}}{${tall(l)}\\,\\text{m}}\\approx ${mf(v / l, "Hz")}`], { t: BL, feil: [[v * l, "Du har ganget. Løs likningen for f først."], [l / v, "Dette er perioden. Frekvensen er farten delt på bølgelengden."]], hint: "f = v : λ" }); }
+    if (i === 3) { const m = r.hel(5, 24), t = r.av([10, 20, 30, 60]), l = r.av([1.5, 2, 3, 4, 5, 8]); return G(`Det går ${m} bølger forbi en brygge på ${t} sekunder. Bølgelengden er ${tall(l)} m. Hvor stor er farten til bølgene?`, m / t * l, "m/s", [[`f=\\frac{${m}}{${t}\\,\\text{s}}\\approx ${mf(m / t, "Hz", 3)}`, "frekvensen først"], [`v=${LAM} f\\approx ${tall(l)}\\,\\text{m}\\cdot ${mf(m / t, "Hz", 3)}\\approx ${mf(m / t * l, "m/s")}`, "så farten"]], { t: "Finn frekvensen først: antall bølger delt på tiden.", feil: [[m * l, "Du har ikke delt på tiden."], [t / m * l, "Du har brukt perioden i stedet for frekvensen."]], hint: "Hvor mange bølger går forbi per sekund?" }); }
+    const T = r.av([4, 5, 6, 8, 10, 12]), l = r.av([20, 30, 50, 80, 120, 150]); return G(`På åpent hav kommer det en bølgetopp hvert ${T}. sekund. Avstanden mellom toppene er ${l} m. Hvor stor er farten?`, l / T, "m/s", [["f=\\frac{1}{T}\\quad\\text{og}\\quad v=" + LAM + "f=\\frac{" + LAM + "}{T}", "sett formlene sammen"], `v=\\frac{${l}\\,\\text{m}}{${T}\\,\\text{s}}\\approx ${mf(l / T, "m/s")}`], { t: "Tiden mellom to topper er perioden T.", feil: [[l * T, "Du har ganget med perioden. På én periode går bølgen én bølgelengde, så du må dele."]], hint: "Hvor langt går bølgen på én periode?" });
+  }], [1.6, 1, 4, (r, n) => {
+    const f = r.av(n < 2 ? [2, 4, 5, 10, 20, 50] : [.2, .5, 2.5, 8, 25, 40, 50, 125, 200, 500]), T = 1 / f; if (r.sjanse(.5)) return { type: "tall", sp: `Frekvensen er ${tall(f)} Hz. Hvor lang er **perioden**?`, svar: rund(T, 4), enhet: "s", tol: T * .005, losning: [{ t: "Perioden er den omvendte av frekvensen.", f: F.steg([`T=\\frac{1}{f}=\\frac{1}{${tall(f)}\\,\\text{Hz}}=${tall(rund(T, 4))}\\,\\text{s}`]) }], hint: "T = 1 : f" };
+    return { type: "tall", sp: `Én svingning tar ${tall(rund(T, 4))} s. Hvor stor er **frekvensen**?`, svar: f, enhet: "Hz", tol: f * .005, losning: [{ t: "Frekvensen er den omvendte av perioden.", f: F.steg([`f=\\frac{1}{T}=\\frac{1}{${tall(rund(T, 4))}\\,\\text{s}}=${tall(f)}\\,\\text{Hz}`]) }], hint: "Hvor mange slike svingninger får plass på ett sekund?" };
+  }], [2, 1, 5, (r, n) => {
+    const A = r.av([2, 3, 4, 6, 8]), tid = n > 2 && r.sjanse(.5), L = r.av(tid ? [.2, .4, .5, 2, 4] : [2, 4, 5, 8, 10]), m = 3, fig = bgraf(A, L, m, tid ? "tid (s)" : "avstand (m)"), q = n < 3 ? r.hel(0, 1) : tid ? r.hel(0, 3) : 1 + r.hel(0, 1) * 3;
+    if (q === 0) return { type: "tall", sp: "Les av grafen. Hvor stor er **amplituden**?", fig, svar: A, enhet: "cm", tol: .05 * A, hvis: { [A * 2]: "Du har målt fra bunn til topp. Amplituden måles fra likevekt." }, losning: `Amplituden er utslaget fra likevekt (0) til en topp: ${A} cm.`, hint: "Start på nullinja, ikke på bunnen." };
+    if (q === 1) return { type: "tall", sp: `Les av grafen. Hvor stor er **${tid ? "perioden" : "bølgelengden"}**?`, fig, svar: L, enhet: tid ? "s" : "m", tol: .04 * L, losning: `Tre hele svingninger ${tid ? "tar" : "er"} ${tall(rund(3 * L, 2))} ${tid ? "s" : "m"} til sammen. Én er ${tall(L)} ${tid ? "s" : "m"}.`, hint: "Finn hvor bølgen har gått gjennom en topp og en bunn og er tilbake der den startet." };
+    if (tid) return { type: "tall", sp: "Grafen viser hvordan en bøye svinger. Hvor stor er **frekvensen**?", fig, svar: rund(1 / L, 2), enhet: "Hz", tol: .05 / L, losning: [{ t: `Les av perioden: ${tall(L)} s.`, f: F.steg([`f=\\frac{1}{T}=\\frac{1}{${tall(L)}\\,\\text{s}}=${tall(rund(1 / L, 2))}\\,\\text{Hz}`]) }], hvis: { [tall(L)]: "Det er perioden. Frekvensen er 1 delt på den." }, hint: "Les av perioden først." };
+    const f = r.av([.5, 1.5, 2, .25]); return { type: "tall", sp: `Grafen viser en bølge som har frekvensen ${tall(f)} Hz. Hvor stor er **farten**?`, fig, svar: rund(L * f, 3), enhet: "m/s", tol: .04 * L * f, losning: [{ t: `Les av bølgelengden: ${tall(L)} m.`, f: F.steg([`v=${LAM} f=${tall(L)}\\,\\text{m}\\cdot ${tall(f)}\\,\\text{Hz}=${tall(rund(L * f, 3))}\\,\\text{m/s}`]) }], hint: "Les av bølgelengden først." };
+  }], [1.6, 2, 5, (r, n) => {
+    if (r.sjanse(.6)) { const v = r.av([1, 2, 3, 4, 6]), f = r.av([.5, 1, 1.5, 2, 3, 4].filter(f => v / f >= .5 && v / f <= 5)), l = rund(v / f, 2); return simQ("bolgesim", `Bølgefarten er ${v} m/s. Still inn frekvensen så **bølgelengden** blir ${tall(l)} m.`, { v, f: f === 1 ? 2 : 1, a: 30 }, { f }, "bolgelengde", .03 * l, [{ t: "Løs bølgelikningen for frekvensen.", f: F.steg([`f=\\frac{v}{${LAM}}=\\frac{${v}}{${tall(l)}}\\approx ${tall(f)}\\,\\text{Hz}`]) }], { hint: "f = v : λ" }); }
+    const w = r.av([3, 4]), l = r.av([3, 4]); return { type: "valg", sp: "Bruk modellen. Når sprer bølgene seg **mest** bak åpningen?", fig: F.sim("diffraksjon", { w: r.av([9, 12]), l }), svar: "Når åpningen er omtrent én bølgelengde bred", feil: ["Når åpningen er mye bredere enn bølgelengden", "Når bølgelengden er så kort som mulig", "Bredden på åpningen har ingenting å si"], losning: "Er åpningen på størrelse med bølgelengden eller mindre, brer bølgene seg ut til alle sider. Er den mye bredere, går bølgene nesten rett fram.", hint: "Dra åpningen fra bred til smal." };
+  }]],
+  V: { Q: 5, I: 1.6 }
+});
+
+const LYDF = [["luft (20 °C)", 340], ["vann", 1500], ["stål", 5900], ["tre (gran)", 3500]];
+FIG.dbtabell = () => F.tabell([["Nivå", "Lydintensitet"], ["50 dB", "1 enhet"], ["60 dB", "10 enheter"], ["70 dB", "100 enheter"], ["80 dB", "1000 enheter"]]);
+FIG.grensetid = () => F.tabell([["Lydnivå", "Tid per dag på jobb"], ["85 dB", "8 timer"], ["88 dB", "4 timer"], ["91 dB", "2 timer"], ["94 dB", "1 time"], ["97 dB", "30 minutter"]]);
+FIG.lydfart = () => F.tabell([["Stoff", "Lydfart"], ["luft (20 °C)", "340 m/s"], ["vann", "1500 m/s"], ["tre (gran)", "3500 m/s"], ["stål", "5900 m/s"]]);
+lag({
+  id: "nfs-lyd", kap: "Bølger og kommunikasjon", navn: "Lyd og desibel", ikon: "🔊", om: "Regn med lydfart, ekko og desibel, og forstå hva som skader hørselen.",
+  forklar: () => [
+    { t: "Lyd er **svingninger i et stoff**. Når en gitarstreng svinger, skyver den luften foran seg. Luften presses sammen (**fortetning**) og tynnes ut (**fortynning**). Mønsteret går videre til øret ditt. Lufta selv blir igjen. Trykk på delene.", f: F.bilde("lyd", { utforsk: true }) },
+    { t: "To ting beskriver tonen. **Frekvensen** bestemmer om den er lys eller mørk. **Amplituden** bestemmer hvor sterk den er. Dra i begge, og se på kurven. Unge mennesker hører omtrent fra 20 Hz til 20 000 Hz. Øvre grense synker med alderen.", f: F.sim("tone") },
+    { t: "Lydfarten avhenger av stoffet. I luft er den omtrent **340 m/s**, i vann 1500 m/s og i stål nesten 6000 m/s. Partiklene i faste stoffer sitter tett og er bundet til hverandre, så dyttet går raskt videre.", f: FIG.lydfart() },
+    { t: "Lyd kan brukes til å måle avstander. Et **ekko** har gått fram **og** tilbake. Derfor må du dele på to. Dette bruker ekkolodd, flaggermus og ultralydapparater.", f: F.steg([["s=\\frac{v\\cdot t}{2}", "avstand til det som kaster lyden tilbake"], ["s=\\frac{1500\\,\\text{m/s}\\cdot 0,40\\,\\text{s}}{2}=300\\,\\text{m}", "ekkolodd, 0,40 s fram og tilbake"]]) },
+    { t: "Lydnivå måles i **desibel (dB)**. Skalaen er ikke som en linjal. For hver **10 dB** opp blir lydintensiteten **10 ganger** så stor. 20 dB opp er 100 ganger, og 30 dB opp er 1000 ganger. For øret høres 10 dB mer ut som omtrent dobbelt så høyt.", f: FIG.dbtabell() },
+    { t: "Hvor høyt er høyt? Trykk på eksemplene. Grensen på **85 dB** er viktig: Over den kan hørselen skades hvis du er i støyen hele arbeidsdagen.", f: F.bilde("desibel", { utforsk: true }) },
+    { t: "Det som skader, er **nivå og tid sammen**. For hver 3 dB opp dobles lydintensiteten, og da er samme dose nådd på halve tiden. Hårcellene i det indre øret kommer ikke tilbake når de er ødelagt.", f: FIG.grensetid() },
+    { t: "Kjører en sirene mot deg, klemmes bølgene sammen foran bilen, og tonen blir lysere. Når den kjører fra deg, blir tonen mørkere. Det er **dopplereffekten**. Du trenger den igjen når du skal forstå hvordan vi vet at universet utvider seg.", f: F.sim("doppler") },
+    { t: "**Husk:** Lyd trenger et stoff. Lydfart i luft er 340 m/s. Del på to ved ekko. +10 dB er ti ganger så stor intensitet, og +3 dB er dobbelt så stor. Ørepropper og avstand er billig, nye hårceller finnes ikke." }
+  ],
+  Q: `
+1 # Hva bestemmer om en tone er lys eller mørk? # Frekvensen # Amplituden ~ Den bestemmer hvor sterk tonen er.|Lydfarten|Avstanden til kilden # Høy frekvens gir lys tone, lav frekvens gir mørk. # Hvor raskt svinger strengen?
+1 # Hva bestemmer hvor sterk en tone er? # Amplituden # Frekvensen ~ Den bestemmer om tonen er lys eller mørk.|Bølgelengden|Antall ører # Jo større utslag, jo mer energi har lydbølgen. # Hva skjer når du slår hardere på trommen?
+1 # Hvorfor er det helt stille i verdensrommet? # Det er nesten ikke noe stoff som kan svinge # Det er for kaldt til at lyd kan lages|Det er for langt til jorda|Lyden går for fort til å høres # Lyd er svingninger i et stoff. Uten stoff blir det ingen lyd. # Hva består en lydbølge av?
+1 # Hva heter lyd med frekvens over 20 000 Hz? # Ultralyd # Infralyd ~ Det er lyd under 20 Hz.|Ekko|Overtone # Flaggermus og ultralydapparater bruker slik lyd. # Forstavelsen betyr «over» eller «bortenfor».
+1 # Hvor går lyden raskest? # I stål # I luft ~ Der er partiklene langt fra hverandre, og lyden går saktest.|I vann|Like raskt i alle stoffer # Se i tabellen: 5900 m/s i stål mot 340 m/s i luft. # Se etter det største tallet. # lydfart
+2 # Du ser lynet, og hører tordenet seks sekunder etter. Omtrent hvor langt unna er det? # 2 km # 6 km ~ Lyden går ikke en kilometer i sekundet.|600 m|20 km # 340 m/s · 6 s = 2040 m. Tre sekunder er omtrent én kilometer. # Lyden går omtrent 340 meter hvert sekund.
+2 # Hvor mange ganger så stor er lydintensiteten ved 80 dB som ved 60 dB? # 100 ganger # 20 ganger ~ Desibel legges ikke sammen på den måten. Hver 10 dB er en tidobling.|2 ganger|1,3 ganger # 20 dB er to tidoblinger: 10 · 10 = 100. # Hvor mange tidoblinger er 20 dB? # dbtabell
+2 # Hvorfor deler vi på to når vi regner avstand fra et ekko? # Lyden har gått både fram og tilbake # Vi har to ører|Lydfarten halveres etter refleksjonen|Lyden mister halvparten av energien # Tiden gjelder hele turen, men vi vil vite avstanden én vei. # Hvilken strekning har lyden gått på tiden du målte?
+2 # Hva er riktig om hørselsskade av høy lyd? # Ødelagte hårceller vokser ikke ut igjen # Ørene blir vant til lyden og tåler mer etter hvert ~ Når det ikke høres så høyt ut lenger, kan det være et tegn på skade.|Bare lyd som gjør vondt, er skadelig ~ Skade kan komme lenge før det gjør vondt.|Skaden går alltid over etter en natts søvn # Øresus og dempet hørsel etter en konsert er et varsel. # Hva skjer med hårcellene i sneglehuset?
+3 # På en arbeidsplass er støyen 91 dB. Hvor lenge kan man være der per dag uten hørselsvern, etter tabellen? # 2 timer # 8 timer ~ Det gjelder 85 dB.|4 timer ~ Det gjelder 88 dB.|1 time ~ Det gjelder 94 dB. # For hver 3 dB opp halveres tiden: 8 → 4 → 2. # Finn riktig rad i tabellen. # grensetid
+3 # To like maskiner gir 80 dB hver. Hva blir lydnivået når begge står på? # 83 dB # 160 dB ~ Desibel kan ikke legges sammen som vanlige tall.|80 dB|90 dB ~ Det krever ti maskiner. # Dobbelt så stor intensitet gir 3 dB mer. # Hvor mange desibel er en dobling?
+3 # Hvorfor hører du bedre om et tog kommer når du er nær skinnene enn i lufta? (Ikke prøv: Det er livsfarlig å være på sporet.) # Lyden går raskere og med mindre tap i stål enn i luft # Skinnene forsterker lyden med strøm|Lufta stopper all lyd fra tog|Lyden har høyere frekvens i stål ~ Frekvensen er den samme i begge stoffene. # Lydfarten i stål er omtrent 5900 m/s, og lyden sprer seg ikke til alle kanter. # Sammenlign lydfarten i stål og luft.
+3 # En ambulanse kjører mot deg med sirenen på. Hvordan er tonen du hører, sammenlignet med den føreren hører? # Lysere # Mørkere ~ Det er når ambulansen kjører fra deg.|Helt lik|Den er borte # Bølgene kommer tettere foran bilen, så frekvensen blir høyere. # Hva skjer med avstanden mellom bølgetoppene foran bilen?
+3 # Et ultralydbilde lages av ekko. Hva forteller tiden ekkoet bruker? # Hvor dypt det som kaster lyden tilbake, ligger # Hvor varmt vevet er|Hvilken farge vevet har|Hvor mye pasienten veier # Lang tid betyr lang vei. Styrken på ekkoet sier noe om overgangen mellom vevene. # Hva har tid og fart med strekning å gjøre?
+4 # Lydnivået på en konsert er 100 dB. Du flytter deg slik at det blir 90 dB. Hvor stor del av lydintensiteten er igjen? # 10 % # 90 % ~ Desibel er ikke prosent.|50 % ~ Det ville vært 97 dB.|1 % # 10 dB ned er en tidel. # Hvor mange ganger mindre er 10 dB ned?
+4 # Hvorfor passer det med en skala som desibel når vi beskriver lyd? # Øret takler et enormt område, fra 1 til over en billion # Lyd kan bare måles med hele tall|Desibel er lettere å stave enn watt|Lydbølger er tidoblet av naturen # Fra høregrensen til smertegrensen øker intensiteten omtrent 1 000 000 000 000 ganger. Med desibel blir det 0 til rundt 120–130. # Hvor stort er spranget fra den svakeste til den sterkeste lyden?
+4 # En vegg demper lyden med 40 dB. Støyen utenfor er 75 dB. Hva er riktig? # Det er 35 dB inne, og intensiteten er en titusendel # Det er 35 dB inne, og intensiteten er omtrent halvparten ~ 40 dB er fire tidoblinger.|Det er 115 dB inne|Det er helt stille inne # 75 − 40 = 35 dB. 40 dB er 10 · 10 · 10 · 10 = 10 000 ganger. # Regn ut nivået først, og så antall tidoblinger.
+4 # Lydfarten i luft øker med temperaturen: omtrent 331 m/s ved 0 °C og 343 m/s ved 20 °C. Hva betyr det for en elev som måler avstand med ekko en vinterdag og bruker 343 m/s? # Avstanden blir regnet litt for stor # Avstanden blir regnet litt for liten|Avstanden blir helt riktig|Ekkoet kommer ikke tilbake # Den virkelige farten er lavere, så lyden har gått kortere enn eleven regner med. Feilen er omtrent 3–4 %. # Var lyden raskere eller saktere enn det eleven brukte?
+5 # Målinger viser 85 dB på et sted der mange unge går uten hørselsvern i to timer hver dag. En avis skriver: «Dødelig lyd!» Hva er en saklig vurdering? # Dosen er under grensen for en arbeidsdag, men litt støy hver dag kan legge seg sammen # Overskriften er riktig, for 85 dB er dødelig|Det er ufarlig, så ingen trenger å tenke på det|Målingen må være feil, for lyd kan ikke måles # 85 dB i 8 timer er grensen. To timer er en firedel av den dosen, men høyere lyd andre steder kommer i tillegg. # Sammenlign tid og nivå med tabellen for arbeidsliv.
+5 # En produsent sier at et øretelefonsett «bare er 6 dB høyere enn grensen». Hva betyr det egentlig? # Lydintensiteten er fire ganger så stor # Lyden er 6 % høyere ~ Desibel er ikke prosent.|Det merkes ikke, så det er trygt|Lydintensiteten er 6 ganger så stor # 3 dB er en dobling. 6 dB er to doblinger: 2 · 2 = 4. Da nås samme dose på en firedel av tiden. # Hvor mange doblinger er 6 dB?
+5 # Hval kommuniserer med dype toner på rundt 20 Hz over hundrevis av kilometer. Skipsstøy ligger i det samme området. Hva er det mest presise å si? # Støyen kan skjule signalene deres # Hvalene slutter å høre alt|Støyen gjør at vannet blir varmere|Hvalene går over til å bruke lys # Når støyen har samme frekvens som signalet, må hvalene rope høyere eller være nærmere hverandre. Forskere kan måle at noen hvaler endrer sangen. # Hva skjer når to lyder har samme frekvens og den ene er sterkest?`,
+  P: `
+1 # Lyd er svingninger i et stoff # Lyd er små partikler som flyr fra kilden til øret
+2 # 10 dB mer er ti ganger så stor lydintensitet # 80 dB er dobbelt så stor lydintensitet som 40 dB
+2 # Lyden går raskere i vann enn i luft # Lyden går saktere i vann, fordi vannet er i veien
+3 # To like lydkilder gir 3 dB mer enn én # To kilder på 70 dB gir 140 dB
+3 # Øresus etter en konsert er et tegn på at øret er blitt overbelastet # Øresus etter en konsert viser at ørene er i god form
+4 # Både nivå og tid bestemmer hvor skadelig støy er # Bare de høyeste lydene kan skade hørselen
+4 # Dopplereffekten endrer frekvensen du hører, ikke den kilden sender # Sirenen skifter tone når ambulansen passerer`,
+  B: `
+1 # fortetning # et område der luftpartiklene er presset tett sammen
+1 # fortynning # et område der luftpartiklene er spredt
+2 # ultralyd # lyd med så høy frekvens at mennesker ikke hører den
+2 # infralyd # lyd med lavere frekvens enn 20 Hz
+2 # ekko # lyd som er kastet tilbake
+3 # desibel # enhet for lydnivå, der 10 mer betyr en tidobling
+3 # dopplereffekt # at frekvensen endres når kilden og mottakeren beveger seg i forhold til hverandre
+4 # hårceller # sansecellene i det indre øret, som blir ødelagt av for mye lyd
+4 # smertegrense # nivået der lyd gjør vondt, omtrent 120–130 dB`,
+  K: `
+1 # Sett lydene i rekkefølge, den svakeste først. # hvisking|vanlig samtale|tett trafikk|konsert|jetfly på nært hold
+2 # Slik når lyden fra en gitar fram til hjernen. Sett i rekkefølge. # Strengen svinger|Luftpartiklene svinger|Trommehinnen svinger|Hårcellene i sneglehuset bøyes|Nerven sender signaler til hjernen
+3 # Sett stoffene etter lydfarten, den laveste først. # luft (20 °C)|vann|tre (gran)|stål # Jo stivere stoffet er, jo raskere går lyden.`,
+  Y: `
+2 # Går lydnivået opp med 10 dB, blir lydintensiteten [10|2|100] ganger så stor. Går det opp med 30 dB, blir den [1000|30|300] ganger så stor.
+3 # Når en lydkilde kommer mot deg, blir bølgene [kortere|lengre] og tonen [lysere|mørkere]. Når den fjerner seg, blir bølgene [lengre|kortere].`,
+  S: [{ n: [1, 5], sp: "Hører et ungt menneske denne lyden?", k: ["Infralyd (under 20 Hz)", "Hørbar lyd", "Ultralyd (over 20 000 Hz)"], hint: "Mennesket hører omtrent fra 20 Hz til 20 000 Hz. 1 kHz er 1000 Hz.", t: `
+0 # 5 Hz fra et jordskjelv
+0 # 12 Hz fra en elefant
+0 # 0,5 Hz fra vind mot et høyhus
+1 # 440 Hz fra en stemmegaffel
+1 # 50 Hz fra en transformator
+1 # 15 kHz fra en gammel skjerm
+1 # 2000 Hz fra en fløyte
+2 # 45 kHz fra en flaggermus
+2 # 5 MHz fra et ultralydapparat
+2 # 38 kHz fra et ekkolodd` }],
+  I: [{ b: "desibel", n: [1, 3], sp: "Hva hører til ved spørsmålstegnet?", d: `
+1 # hviske # hvisking # omtrent 30 dB
+1 # prat # vanlig samtale # omtrent 60 dB
+2 # bil # tett trafikk # omtrent 80 dB
+2 # musikk # en konsert # omtrent 105 dB
+2 # jet # jetfly på nært hold # omtrent 130 dB`}, { b: "lyd", n: [1, 3], d: `
+1 # kilde # lydkilden # det som svinger og lager lyden
+1 # ore # øret # det som fanger opp svingningene
+2 # fortetning # en fortetning # et område der luftpartiklene ligger tett
+2 # fortynning # en fortynning # et område der luftpartiklene ligger spredt` }],
+  X: [[3.6, 1, 5, (r, n) => {
+    const i = n < 2 ? 0 : r.hel(0, n < 3 ? 2 : 4), [st, v] = r.av(LYDF);
+    if (i === 0) { const t = r.av([1.5, 2, 2.5, 3, 4, 5, 6, 8, 9, 12]); return G(`Du ser lynet, og ${tall(t)} s etterpå hører du tordenet. Hvor langt unna slo lynet ned? Lydfarten er 340 m/s.`, 340 * t / 1000, "km", [["s=v\\cdot t", "strekning er fart ganger tid"], `s=340\\,\\text{m/s}\\cdot ${tall(t)}\\,\\text{s}=${tall(340 * t)}\\,\\text{m}`, `s\\approx ${mf(340 * t / 1000, "km")}`], { t: "Lyset når deg nesten med en gang. Tiden er derfor tiden lyden bruker.", feil: [[340 * t, "Det er avstanden i meter. Gjør om til kilometer."]], hint: "Strekning = fart · tid. Gjør om til kilometer til slutt." }); }
+    if (i === 1) { const f = r.av([50, 100, 200, 250, 440, 500, 800, 1000, 2000, 5000]); return G(`En tone har frekvensen ${tall(f)} Hz. Hvor stor er bølgelengden i ${st}? Lydfarten der er ${tall(v)} m/s.`, v / f, "m", [["\\lambda=\\frac{v}{f}", "bølgelikningen løst for bølgelengden"], `\\lambda=\\frac{${tall(v)}\\,\\text{m/s}}{${tall(f)}\\,\\text{Hz}}\\approx ${mf(v / f, "m")}`], { t: BL, feil: [[f / v, "Brøken er snudd."]], hint: "λ = v : f" }); }
+    if (i === 2) { const d = r.av([68, 85, 102, 136, 170, 204, 255, 340, 425]), t = rund(2 * d / 340, 2); return G(`Du roper mot en fjellvegg og hører ekkoet etter ${tall(t)} s. Hvor langt unna er veggen? Lydfarten er 340 m/s.`, 340 * t / 2, "m", [["s=\\frac{v\\cdot t}{2}", "lyden går fram og tilbake"], `s=\\frac{340\\,\\text{m/s}\\cdot ${tall(t)}\\,\\text{s}}{2}\\approx ${gs(340 * t / 2)}\\,\\text{m}`], { t: "Finn hele strekningen lyden har gått, og del på to.", feil: [[340 * t, "Dette er veien fram og tilbake. Del på to."]], hint: "Lyden går fram og tilbake." }); }
+    if (i === 3) { const t = r.av([.12, .16, .2, .28, .36, .44, .5, .6]); return G(`Et ekkolodd sender lyd mot havbunnen, og ekkoet kommer etter ${tall(t)} s. Hvor dypt er det? Lydfarten i sjøvann er 1500 m/s.`, 1500 * t / 2, "m", [["d=\\frac{v\\cdot t}{2}", "ned og opp igjen"], `d=\\frac{1500\\,\\text{m/s}\\cdot ${tall(t)}\\,\\text{s}}{2}\\approx ${gs(1500 * t / 2)}\\,\\text{m}`], { t: "Lyden går ned til bunnen og opp igjen.", feil: [[1500 * t, "Dette er veien ned og opp. Del på to."], [340 * t / 2, "Du har brukt lydfarten i luft. Lyden går i vann."]], hint: "Bruk lydfarten i sjøvann, og del på to." }); }
+    const l = r.av([.17, .34, .68, .85, 1.7, 3.4]), f = 340 / l; return G(`En høyttaler lager en tone med bølgelengde ${tall(l)} m i luft. Hvor stor er frekvensen? Lydfarten er 340 m/s.`, f, "Hz", [["f=\\frac{v}{\\lambda}", "bølgelikningen løst for frekvensen"], `f=\\frac{340\\,\\text{m/s}}{${tall(l)}\\,\\text{m}}\\approx ${gs(f)}\\,\\text{Hz}`], { t: BL, hint: "f = v : λ" });
+  }], [2.4, 2, 5, (r, n) => {
+    const i = n < 3 ? 0 : r.hel(0, 2);
+    if (i === 0) { const k = r.hel(1, n < 3 ? 3 : 5), a = r.av([30, 40, 50, 60, 70]), b = a + 10 * k, ned = n > 3 && r.sjanse(.4); return { type: "tall", sp: ned ? `En dør demper lyden fra ${b} dB til ${a} dB. Hvor mange ganger **mindre** blir lydintensiteten?` : `Lydnivået øker fra ${a} dB til ${b} dB. Hvor mange ganger så stor blir lydintensiteten?`, svar: 10 ** k, enhet: "ganger", losning: [{ t: `Forskjellen er ${10 * k} dB. Det er ${k} ${k === 1 ? "tidobling" : "tidoblinger"}.`, f: F.steg([k === 1 ? "10^{1}=10" : `${Array(k).fill(10).join("\\cdot ")}=10^{${k}}=${tall(10 ** k)}`]) }], hvis: { [10 * k]: "Det er forskjellen i desibel. Hver 10 dB er en tidobling." }, hint: "Hvor mange ganger 10 dB er forskjellen?" }; }
+    if (i === 1) { const k = r.hel(1, 3), a = r.av([60, 65, 70, 74, 80]), m = 2 ** k; return { type: "tall", sp: `Én maskin gir ${a} dB. Hvor mange desibel gir **${m} like maskiner** til sammen? En dobling av lydintensiteten gir 3 dB mer.`, svar: a + 3 * k, enhet: "dB", losning: `${m} er ${k} ${k === 1 ? "dobling" : "doblinger"}. ${a} dB + ${k} · 3 dB = **${a + 3 * k} dB**.`, hvis: { [a * m]: "Desibel kan ikke ganges med antall maskiner. Regn med doblinger." }, hint: `Hvor mange ganger må du doble for å komme fra 1 til ${m}?` }; }
+    const k = r.hel(0, 5), L = 85 + 3 * k, t = 480 / 2 ** k; return { type: "tall", sp: `Regelen er 8 timer ved 85 dB, og halv tid for hver 3 dB over. Hvor mange **minutter** er det ved ${L} dB?`, svar: t, enhet: "minutter", tol: .01, losning: `8 timer er 480 minutter. ${L} dB er ${3 * k} dB over grensen, altså ${k} ${k === 1 ? "halvering" : "halveringer"}: **${tall(t)} minutter**.`, hint: "Gjør om 8 timer til minutter, og halver én gang for hver 3 dB." };
+  }], [1.3, 2, 5, r => { const d = r.av([60, 90, 120, 150, 180, 210, 240, 270]); return r.sjanse(.6) ? simQ("ekkolodd", `Still inn dybden så ekkoet kommer tilbake etter **${tall(rund(2 * d / 1500, 2))} s**.`, { d: d === 150 ? 60 : 150 }, { d }, "tid", .012, [{ t: "Lyden går ned og opp igjen med 1500 m/s.", f: F.steg([`d=\\frac{1500\\cdot ${tall(rund(2 * d / 1500, 2))}}{2}=${d}\\,\\text{m}`]) }], { hint: "Regn ut hvor langt lyden går på denne tiden, og del på to." }) : { type: "valg", sp: "Bruk modellen. Hva skjer med tonen **foran** bilen når farten øker?", fig: F.sim("doppler", { u: 20, f: r.av([600, 700, 800, 900]) }), svar: "Frekvensen blir høyere", feil: ["Frekvensen blir lavere", "Frekvensen er den samme som sirenen sender", "Lyden når ikke fram"], losning: "Bilen kjører etter bølgene den selv har sendt ut. Foran bilen blir de kortere, og frekvensen høyere. Bak bilen blir det omvendt.", hint: "Se på avstanden mellom ringene foran bilen." }; }]],
+  V: { Q: 5, I: 1.6 }
+});
+
+const ENHF = [["kHz", 1e3], ["MHz", 1e6], ["GHz", 1e9]];
+const TRAD = [["FM-radio", 100, 1e6], ["DAB-radio", 200, 1e6], ["nødnettet", 390, 1e6], ["4G på landet", 800, 1e6], ["GPS", 1.575, 1e9], ["Bluetooth og trådløst nett", 2.4, 1e9], ["5G", 3.6, 1e9], ["trådløst nett på 5 GHz-båndet", 5, 1e9], ["satellitt-TV", 12, 1e9], ["betaling med kort uten kontakt (NFC)", 13.56, 1e6]];
+FIG.trad = () => F.tabell([["Teknologi", "Frekvens", "Rekkevidde"], ["NFC (betaling)", "13,56 MHz", "noen centimeter"], ["Bluetooth", "2,4 GHz", "ca. 10 m"], ["Trådløst nett (wifi)", "2,4 og 5 GHz", "ca. 50 m"], ["Mobil (4G og 5G)", "0,7–3,6 GHz", "noen hundre m til mange km"], ["GPS", "1,6 GHz", "20 000 km (fra satellitt)"]]);
+FIG.kjede = () => F.flyt(["Lyd → elektrisk signal (mikrofon)", "Signal → nuller og enere", "Nuller og enere styrer en radiobølge", "Antennen sender", "Mottakeren gjør alt i motsatt rekkefølge"], { d: 0 });
+lag({
+  id: "nfs-kommunikasjon", kap: "Bølger og kommunikasjon", navn: "Trådløs kommunikasjon", ikon: "📡", om: "Forklar hvordan lyd, bilder og posisjon kan sendes med radiobølger.",
+  forklar: () => [
+    { t: "Du sender «god morgen» til en venn på den andre siden av jorda. Det bruker under et halvt sekund. Det meste av veien går i kabel, men de første meterne går gjennom lufta med **radiobølger**, altså elektromagnetiske bølger. De går med lysfarten: 300 000 km hvert sekund." },
+    { t: "Trykk på delene og følg meldingen. Legg merke til to ting: Mobilen snakker bare med den **nærmeste basestasjonen**, og resten av reisen går mest i **fiberkabel**. Området rundt en basestasjon kalles en **celle**.", f: F.bilde("mobilnett", { utforsk: true }) },
+    { t: "En radiobølge som er helt jevn, forteller ingenting. Vi må **endre** den i takt med det vi vil si. Det heter **modulasjon**. Den jevne bølgen heter **bærebølge**. Bytt mellom AM (amplituden endres) og FM (frekvensen endres).", f: F.sim("modulasjon") },
+    { t: "I dag sender vi nesten alltid **digitale** signaler. Lyden måles mange tusen ganger i sekundet, og hver måling skrives som et tall med nuller og enere. Øk antall målinger og bit. Hvordan følger trappa den røde kurven?", f: F.sim("digitalisering", { m: 8, b: 2 }) },
+    { t: "Hvorfor digitalt? Et svakt analogt signal får støy som ikke kan fjernes. Et digitalt signal er bare 0 eller 1, så mottakeren kan rette opp små feil, og det kan pakkes sammen og krypteres. Ulempen er at det enten virker eller faller helt ut.", f: F.bilde("digital", { utforsk: true }) },
+    { t: "Hva er forskjellen på teknologiene? **Lav frekvens** gir lange bølger som rekker langt og bøyer seg rundt åser og vegger. **Høy frekvens** har plass til mye mer data, men stoppes lettere. Derfor trengs flere sendere med høye frekvenser.", f: FIG.trad() },
+    { t: "Du bruker bølgelikningen her også, men farten er **lysfarten c = 3,00 · 10⁸ m/s**. Pass på forstavelsene: k er tusen, M er en million, og G er en milliard.", f: F.steg([["\\lambda=\\frac{c}{f}", "bølgelengden til radiobølger"], ["\\lambda=\\frac{3,00\\cdot 10^{8}\\,\\text{m/s}}{2,4\\cdot 10^{9}\\,\\text{Hz}}=0,125\\,\\text{m}", "trådløst nett på 2,4 GHz"]]) },
+    { t: "**GPS** bruker ikke mobilnettet. Minst fire satellitter sender ut nøyaktig tid. Mottakeren regner ut hvor lenge signalet har vært på vei, og dermed avstanden til hver satellitt. Der avstandene passer sammen, der er du. Mottakeren sender ingenting. Trykk på delene.", f: F.bilde("gps", { utforsk: true }) },
+    { t: "**Husk:** Signal → modulasjon av en bærebølge → antenne → mottaker. Digitalt = nuller og enere. Lav frekvens rekker langt, høy frekvens bærer mye data. λ = c/f. Radiobølger er **ikke** ioniserende stråling. Mer om det i neste kapittel." }
+  ],
+  Q: `
+1 # Hva slags bølger bruker mobiltelefoner? # Elektromagnetiske bølger # Lydbølger ~ Lyden gjøres om til et elektrisk signal før den sendes.|Ultralyd|Jordskjelvbølger # Radiobølger er elektromagnetiske bølger, akkurat som lys. # Hvilken type bølger går med lysfarten?
+1 # Hva heter det når en bærebølge endres for å frakte informasjon? # Modulasjon # Refleksjon|Isolasjon|Fordampning # Ordet betyr å tilpasse eller forandre. # AM og FM slutter på samme bokstav: M.
+1 # Hva består et digitalt signal av? # Nuller og enere # En kurve som endrer seg jevnt ~ Det er et analogt signal.|Bokstavene A til Å|Små lydbølger # Alt gjøres om til tall, og tallene skrives med to tegn. # Hvor mange ulike tegn trengs?
+1 # Hvor raskt går radiobølger gjennom luft? # Omtrent 300 000 km/s # Omtrent 340 m/s ~ Det er lydfarten.|Omtrent 300 km/t|De er framme før de er sendt # Alle elektromagnetiske bølger går med lysfarten i tomt rom, og nesten like fort i luft. # De er i slekt med lys.
+1 # Hva heter området som dekkes av én basestasjon? # En celle # En bit|En kode|En bane # Derfor heter mobil «cellphone» på amerikansk engelsk. # Se på sekskantene i tegningen av mobilnettet.
+2 # Hva er forskjellen på AM og FM? # I AM endres høyden på bølgen, i FM endres frekvensen # I AM endres frekvensen, i FM endres høyden ~ Tenk på hva bokstavene står for: amplitude og frekvens.|AM er digitalt, FM er analogt ~ Begge er analoge.|AM bruker lys, FM bruker lyd # A står for amplitude og F for frekvens. # Hva betyr A og F?
+2 # Hvorfor trenger mobiltelefonen basestasjoner? # Senderen i mobilen er for svak til å nå langt # Radiobølger kan bare gå oppover|Mobiler bruker lyd, og lyd må forsterkes|Mobiler kan ikke sende, bare motta # Mobilen sender med svært lav effekt. Nettet tar over derfra. # Hvor sterkt sender en mobil?
+2 # Hvor mange ulike verdier kan 8 bit vise? # 256 # 8 ~ Hver bit har to verdier, så antallet dobles for hver bit.|16|80 # 2⁸ = 256. # Regn 2 · 2 · 2 … åtte ganger.
+2 # Hvorfor må en GPS-mottaker ha kontakt med **minst fire** satellitter? # Tre for posisjonen og én for å stille klokka riktig # Fordi hver satellitt dekker en himmelretning|For å ha en i reserve|Fordi signalene må sendes i en firkant # Mottakeren har ikke atomklokke. Den fjerde avstanden brukes til å regne ut klokkefeilen. # Hva må være svært nøyaktig for å måle avstand med tid?
+2 # Hvilken teknologi passer best til å betale med telefonen inntil terminalen? # NFC, som bare virker på noen centimeter # GPS, som virker over hele jorda|FM, som når langt ~ Lang rekkevidde ville vært en ulempe her.|4G, som dekker flere kilometer # Den korte rekkevidden er en del av sikkerheten. # Er det bra eller dårlig at rekkevidden er kort? # trad
+3 # Hvorfor velges ofte lave frekvenser (rundt 700–900 MHz) for mobildekning i grisgrendte strøk? # De rekker lenger og bøyes bedre rundt åser # De har plass til mest data ~ Det er omvendt: Høye frekvenser har mest plass.|De går raskere enn høye frekvenser ~ Alle radiobølger går like fort.|De trenger ikke strøm # Færre basestasjoner dekker et stort område, men med lavere kapasitet. # Hvilke bølger har størst diffraksjon rundt et fjell?
+3 # Hvorfor gir et svakt digitalt signal ofte perfekt lyd helt til det plutselig blir borte? # Små feil kan rettes, men blir de mange, går alt tapt # Digitale signaler blir aldri svakere|Digitale signaler går raskere enn støyen|Mottakeren gjetter på hva du sier # Et analogt signal blir i stedet gradvis mer skurrete. # Hvor store feil kan mottakeren rette?
+3 # Bilder fra en romsonde bruker 40 minutter på å nå jorda. Hvorfor? # Avstanden er så stor at selv lysfarten tar tid # Radiobølger går langsomt i tomt rom ~ Der går de raskest.|Sonden må vente til bildet er framkalt|Jorda flytter seg unna signalet # 40 min · 60 s · 300 000 km/s = 720 millioner km. # Regn ut hvor langt lys går på 40 minutter.
+3 # En lydfil tas opp med 44 100 målinger i sekundet. Hva skjer hvis antallet senkes kraftig? # De lyseste tonene går tapt # Lyden blir høyere|Filen blir større ~ Den blir mindre, fordi det er færre tall å lagre.|Lyden spilles av baklengs # For å fange en tone må du måle minst to ganger per svingning. 44 100 målinger rekker til toner opp til rundt 22 000 Hz. # Hva skjer mellom to målinger når tonen svinger raskt?
+3 # Hvorfor er 2,4 GHz-båndet i en boligblokk ofte tregt? # Mange nett og apparater deler de samme frekvensene # Bølgene er blitt slitt ned|Radiobølger går ikke gjennom luft innendørs|Strømmen i veggen spiser opp dataene # Bluetooth, naboers nett og mikrobølgeovner bruker samme område. 5 GHz har flere kanaler, men stoppes lettere av vegger. # Hva skjer når alle snakker på samme sted samtidig?
+4 # En GPS-mottaker bommer på tiden med ett milliondels sekund. Omtrent hvor stor feil blir det i avstanden? # 300 m # 3 mm|3 m|300 km # 3,00 · 10⁸ m/s · 1 · 10⁻⁶ s = 300 m. Derfor har satellittene atomklokker. # Avstand = lysfart · tid.
+4 # 5G kan bruke både 700 MHz og 3,6 GHz. Hva er den beste begrunnelsen for å bruke begge? # Den ene gir god dekning, den andre gir høy kapasitet # Den ene er for tale, den andre er for bilder|Den ene virker bare om dagen|Den ene er farlig, den andre er ufarlig ~ Begge er svak, ikke-ioniserende stråling. # Lave frekvenser dekker store områder. Høye frekvenser har bredere kanaler og frakter mer data der mange samles. # Hva er fordelen med lange og med korte bølger?
+4 # Hvorfor er **kryptering** viktigere for trådløs kommunikasjon enn for en kabel? # Alle i nærheten kan fange opp bølgene # Radiobølger går saktere, så noen kan endre dem|Kryptering gjør signalet sterkere|Digitale signaler kan ikke sendes uten kryptering # Med kryptering ser den som lytter, bare tilfeldige nuller og enere. # Hvem kan ta imot signalet ditt?
+4 # Satellitter i **geostasjonær** bane (36 000 km opp) gir merkbar forsinkelse i en telefonsamtale. Lavbanesatellitter (ca. 550 km) gjør ikke det. Hva er ulempen med de lave? # Det trengs svært mange av dem # De kan ikke sende data|De er så tunge at de faller ned|Signalet går saktere nær jorda # En lav satellitt ser bare et lite område og farer raskt forbi. Derfor trengs hundrevis eller tusenvis, og det gir mer romsøppel og striper på bildene til astronomer. # Hvor stort område ser en satellitt som er lavt?
+5 # En nabo er redd for stråling fra den nye basestasjonen og foreslår å flytte den langt unna. Hva skjer med strålingen fra **mobilene** i nabolaget? # Mobilene sender med høyere effekt for å nå fram # Mobilene slutter å sende|Mobilene bruker lydbølger i stedet|Ingenting, mobiler sender alltid like sterkt # Mobilen regulerer effekten etter dekningen. Målinger fra Direktoratet for strålevern og atomsikkerhet (DSA) og Nkom viser nivåer langt under grenseverdiene. # Hva gjør mobilen når dekningen er dårlig?
+5 # Et tre fulle av måleinstrumenter i en skog skal sende én temperatur i timen i flere år på ett batteri. Hvilke egenskaper bør radioen ha? # Lav effekt og lav frekvens, med lite data # Høy frekvens og stor kapasitet, som 5G på 26 GHz ~ Det bruker mer strøm og stoppes av trærne.|Så høy effekt som mulig hele tiden|Kort rekkevidde på noen centimeter, som NFC # Lite data trenger ikke bred kanal. Lave frekvenser går lettere mellom trær, og korte sendinger sparer batteriet. # Hvor mye data skal sendes, og hvor langt?
+5 # Under en storm faller strømmen ut, og etter noen timer dør mobildekningen. Hva er den beste forklaringen, og hvorfor er det et samfunnsproblem? # Basestasjonene går tom for reservestrøm, og nødanrop kan bli vanskelige # Vinden blåser bort radiobølgene ~ Bølgene påvirkes ikke av vind.|Mobilene mister strøm samtidig|Satellittene slås av når det stormer # Mye av samfunnet er avhengig av nettet. Derfor finnes et eget nødnett, og myndighetene anbefaler å ha en DAB-radio med batteri hjemme. # Hva trenger en basestasjon for å virke?`,
+  P: `
+1 # Radiobølger er elektromagnetiske bølger, som lys # Radiobølger er en slags lyd vi ikke hører
+2 # GPS-mottakeren i telefonen tar bare imot signaler # Telefonen sender posisjonen din til GPS-satellittene
+2 # Alle radiobølger går like fort # Høye frekvenser går raskere enn lave
+3 # Det meste av en mobilsamtale går gjennom kabel # Mobilsamtaler går direkte fra telefon til telefon gjennom lufta
+3 # Høye frekvenser kan frakte mer data, men rekker kortere # Høye frekvenser rekker lengst
+4 # Radiobølger er ikke ioniserende # Mobilstråling virker på samme måte som gammastråling, bare svakere
+4 # Et digitalt signal kan kopieres uten at kvaliteten blir dårligere # Digitale signaler blir litt dårligere for hver kopi`,
+  B: `
+1 # bærebølge # den jevne radiobølgen som endres for å frakte informasjon
+1 # antenne # delen som sender ut eller tar imot radiobølger
+2 # modulasjon # å endre en bølge slik at den bærer informasjon
+2 # digitalt signal # et signal som bare har bestemte verdier, for eksempel 0 og 1
+2 # analogt signal # et signal som kan ha alle verdier og endrer seg jevnt
+3 # basestasjon # fast anlegg som mobilene i nærheten sender til og mottar fra
+3 # båndbredde # hvor stort frekvensområde som brukes, og dermed hvor mye data som får plass
+4 # kryptering # å gjøre innholdet uleselig for alle som ikke har nøkkelen
+4 # tingenes internett # gjenstander med sensorer som sender og mottar data`,
+  K: `
+2 # Sett stegene i rekkefølge når noen snakker i telefonen. # Mikrofonen gjør lyden om til et elektrisk signal|Signalet blir gjort om til nuller og enere|Antennen sender radiobølger|Basestasjonen tar imot og sender videre i kabel|Mottakerens telefon gjør signalet om til lyd
+3 # Slik finner GPS-mottakeren ut hvor du er. Sett i rekkefølge. # Satellittene sender ut nøyaktig tid|Mottakeren tar imot signalene|Forsinkelsen måles for hver satellitt|Forsinkelsen gjøres om til avstand|Punktet der avstandene passer sammen, regnes ut`,
+  Y: `
+2 # I AM endres [amplituden|frekvensen|farten], og i FM endres [frekvensen|amplituden|farten]. Begge er [analoge|digitale] teknikker.
+3 # Lave frekvenser gir [lange|korte] bølger, som rekker [lenger|kortere] og bøyes [mer|mindre] rundt hindringer. Høye frekvenser har plass til [mer|mindre] data.`,
+  S: [{ n: [1, 5], sp: "Er dette analogt eller digitalt?", k: ["Analogt", "Digitalt"], hint: "Kan verdien være hva som helst, eller bare bestemte trinn?", t: `
+0 # Et termometer med væske i et rør
+0 # Rillene i en vinylplate
+0 # Lyden slik den går gjennom lufta
+0 # FM-radio
+1 # En lydfil på telefonen
+1 # DAB-radio
+1 # En strekkode
+1 # En tekstmelding
+1 # Et bilde fra mobilen` },
+    { n: [2, 5], sp: "Hvilken teknologi passer best?", k: ["NFC", "Bluetooth", "Mobilnett", "GPS"], hint: "Tenk på rekkevidden: centimeter, meter, kilometer eller satellitt.", t: `
+0 # Betale på en terminal
+0 # Åpne en dør med adgangskort
+1 # Trådløse øreplugger
+1 # Et tastatur uten ledning
+2 # Ringe fra en buss
+2 # Sende bilder fra en hyttetur
+3 # Finne hvor du er på et kart
+3 # Styre en traktor nøyaktig langs jordet` }],
+  I: [{ b: "mobilnett", n: [1, 4], d: `
+1 # base # basestasjonen # antennen som tar imot signalet fra mobilen og sender det videre
+1 # celle # cellen # området som én basestasjon dekker
+2 # fiber # fiberkabelen # frakter signalet som lys det meste av veien
+2 # sentral # sentralen # finner ut hvor meldingen skal
+2 # fra # mobilen som sender # gjør meldingen om til radiobølger` },
+    { b: "gps", n: [2, 5], d: `
+2 # satellitt # satellitten # sender ut posisjonen sin og nøyaktig tid
+2 # signal # radiosignalet # går med lysfarten fra satellitten
+3 # mottaker # mottakeren # regner ut posisjonen fra forsinkelsene
+3 # avstand # flater med samme avstand # alle steder som ligger like langt fra satellitten` },
+    { b: "digital", n: [2, 4], d: `
+2 # analogt # det analoge signalet # kurven som endrer seg jevnt
+2 # maaling # en måling # verdien av signalet i et bestemt øyeblikk
+3 # trinn # et trinn # den nærmeste verdien målingen rundes av til
+3 # bits # nuller og enere # tallene slik de sendes eller lagres` }],
+  X: [[3, 2, 5, (r, n) => {
+    const [hva, m, k] = r.av(TRAD), f = m * k, e = ENHF.find(x => x[1] === k)[0], l = 3e8 / f;
+    if (n < 5 && r.sjanse(.6)) { const cm = l < 1; return G(`Bølgelengden til **${hva}** på ${tall(m)} ${e}: Hvor stor er den${cm ? " i centimeter" : ""}? Bruk c = 3,00 · 10⁸ m/s.`, cm ? l * 100 : l, cm ? "cm" : "m", [["\\lambda=\\frac{c}{f}", "bølgelikningen med lysfarten"], [`f=${tall(m)}\\,\\text{${e}}=${tpot(f, 3)}\\,\\text{Hz}`, "gjør om til hertz"], `\\lambda=\\frac{3,00\\cdot 10^{8}\\,\\text{m/s}}{${tpot(f, 3)}\\,\\text{Hz}}\\approx ${cm ? mf(l, "m") + "=" + mf(l * 100, "cm") : mf(l, "m")}`], { t: "Gjør om frekvensen til hertz, og bruk λ = c/f.", feil: cm ? [[l, "Svaret er i meter. Oppgaven spør etter centimeter."]] : [], hint: `1 ${e} er ${tall(k)} Hz.` }); }
+    const L = r.av([.1, .125, .15, .25, .3, .5, 1.5, 2, 3]), F0 = 3e8 / L / 1e6; return G(`En radiobølge har bølgelengden ${tall(L)} m. Hvor stor er frekvensen i megahertz? Bruk c = 3,00 · 10⁸ m/s.`, F0, "MHz", [["f=\\frac{c}{\\lambda}", "bølgelikningen løst for f"], `f=\\frac{3,00\\cdot 10^{8}\\,\\text{m/s}}{${tall(L)}\\,\\text{m}}=${tpot(3e8 / L, 3)}\\,\\text{Hz}`, `f\\approx ${gs(F0)}\\,\\text{MHz}`], { t: "Regn ut i hertz først, og del på en million.", hint: "1 MHz er 1 000 000 Hz." });
+  }], [1.8, 1, 5, (r, n) => {
+    const i = n < 3 ? r.hel(0, 1) : r.hel(0, 3);
+    if (i === 0) { const b = r.hel(2, n < 2 ? 4 : 8); return { type: "tall", sp: `Hvor mange ulike verdier kan ${b} bit vise?`, svar: 2 ** b, losning: [{ t: "Hver bit har to muligheter, så antallet dobles for hver bit.", f: F.steg([`2^{${b}}=${2 ** b}`]) }], hvis: { [2 * b]: "Du har ganget med 2. Antallet dobles for hver bit: 2 · 2 · 2 …" }, hint: "Start på 2 for én bit, og doble for hver nye bit." }; }
+    if (i === 1) { const m = r.av([100, 500, 1000, 8000]), b = r.av([4, 8, 16]); return { type: "tall", sp: `En lyd måles ${tall(m)} ganger i sekundet, og hver måling lagres med ${b} bit. Hvor mange bit blir det per sekund?`, svar: m * b, enhet: "bit", losning: `${tall(m)} · ${b} = **${tall(m * b)} bit** hvert sekund.`, hint: "Antall målinger ganger bit per måling." }; }
+    if (i === 2) { const [h, km] = r.av([["en geostasjonær satellitt", 36000], ["en GPS-satellitt", 20200], ["en satellitt i lav bane", 550], ["månen", 384000]]), t = km / 3e5; const ms = t < 1; return G(`Hvor lang tid bruker et radiosignal fra ${h}, ${tall(km)} km unna? Lysfarten er 300 000 km/s.${ms ? " Svar i millisekunder." : ""}`, ms ? t * 1000 : t, ms ? "ms" : "s", [["t=\\frac{s}{c}", "tid er strekning delt på fart"], `t=\\frac{${tall(km)}\\,\\text{km}}{300\\,000\\,\\text{km/s}}\\approx ${ms ? mf(t, "s") + "=" + mf(t * 1000, "ms") : mf(t, "s")}`], { t: "Bruk samme lengdeenhet over og under brøkstreken.", feil: ms ? [[t, "Dette er i sekunder. Gang med 1000 for å få millisekunder."]] : [], hint: "Strekning delt på fart. 1 s er 1000 ms." }); }
+    const mb = r.av([20, 50, 80, 100, 250, 500]), v = r.av([40, 50, 80, 100, 200]), t = mb * 8 / v; return { type: "tall", sp: `En fil er ${mb} megabyte (MB). Nettet gir ${v} megabit per sekund (Mbit/s). Hvor mange sekunder tar det? 1 byte er 8 bit.`, svar: rund(t, 1), enhet: "s", tol: .06, losning: [{ t: "Gjør om fra byte til bit først.", f: F.steg([`${mb}\\,\\text{MB}\\cdot 8=${mb * 8}\\,\\text{Mbit}`, `\\frac{${mb * 8}\\,\\text{Mbit}}{${v}\\,\\text{Mbit/s}}=${tall(rund(t, 1))}\\,\\text{s}`]) }], hvis: { [tall(rund(mb / v, 1))]: "Du har glemt at 1 byte er 8 bit." }, hint: "Gang antall megabyte med 8." };
+  }], [1.2, 2, 5, (r, n) => {
+    if (r.sjanse(.5)) { const b = r.hel(2, 5), m = r.av([8, 10, 16, 20, 25]); return simQ("digitalisering", `Still inn modellen så signalet får **${2 ** b} trinn** og måles **${m} ganger**.`, { m: m === 12 ? 6 : 12, b: b === 3 ? 1 : 3 }, { m, b }, "bit", .4, `${b} bit gir 2 · 2 · … = ${2 ** b} trinn. ${m} målinger med ${b} bit blir ${m * b} bit til sammen. Flere trinn og målinger gir en kurve som ligner mer, men også en større fil.`, { maal: { trinn: [2 ** b - .4, 2 ** b + .4], malinger: [m - .4, m + .4] }, hint: "Antall trinn dobles for hver bit." }); }
+    const t = r.av(["am", "fm"]); return { type: "valg", sp: `Modellen viser ${t.toUpperCase()}. Øk **styrken** på signalet. Hva endrer seg i bølgen antennen sender ut?`, fig: F.sim("modulasjon", { type: t, f: r.hel(1, 3), a: 30 }), svar: t === "am" ? "Forskjellen mellom høye og lave topper blir større" : "Forskjellen mellom tette og spredte bølger blir større", feil: [t === "am" ? "Forskjellen mellom tette og spredte bølger blir større" : "Forskjellen mellom høye og lave topper blir større", "Hele bølgen går raskere", "Ingenting, bare bærebølgen endres"], losning: t === "am" ? "I AM bærer **amplituden** informasjonen. Sterkere signal gir større variasjon i høyden." : "I FM bærer **frekvensen** informasjonen. Sterkere signal gir større variasjon i hvor tett bølgene ligger.", hint: "Sammenlign den nederste kurven før og etter." };
+  }]],
+  V: { Q: 5, I: 2 }
 });
 }

@@ -284,6 +284,7 @@ bukspytt # bukspyttkjertelen # Lager stoffer som bryter ned maten i tynntarmen #
 `, { o: { alt: "Fordøyelsen i kroppen" }, om: "fordøyelsen", hint: "Følg veien til maten fra munnen og nedover." });
 FIG.fo_tid = () => F.tabell([["Sted", "Omtrent så lenge er maten der"], ["Munnen", "½ minutt"], ["Spiserøret", "10 sekunder"], ["Magesekken", "2–4 timer"], ["Tynntarmen", "3–6 timer"], ["Tykktarmen", "1–2 døgn"]]);
 FIG.fo_sukker = () => F.soyler([["Hel bit", 105, "bla"], ["To biter", 80, "gronn"], ["Knust", 25, "oransje"]], { over: true, enhet: "sekunder før sukkerbiten var løst opp" });
+tenkt("fo_sukker");
 FIG.fo_brod = () => F.tabell([["Så lenge tygget vi brødet", "Slik smakte det"], ["5 sekunder", "ikke søtt"], ["30 sekunder", "litt søtt"], ["1 minutt", "søtt"]]);
 FIG.fo_tott = () => F.bilde("tarmtott", { navn: ["naering", "harror"], alt: "En tarmtott i tynntarmen, sterkt forstørret" });
 const foK = kurvene(["Munnen", "Magesekken", "Tynntarmen", "Tykktarmen"], `

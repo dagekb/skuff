@@ -923,4 +923,302 @@ lag({
   X: [[3, 1, 5, pforkQ], [1.8, 1, 5, fasepQ], [1.6, 2, 5, boksQ], [1.6, 1, 4, psimQ], [2.2, 1, 5, dataQ(D7P)]],
   rask: r => { const [s, sm, ko] = r.av(SK), f = r.hel(0, 2), t = [Math.max(sm - 30, -270), Math.round((sm + ko) / 2), ko + 40][f]; return { q: `${stor1(s)} smelter ved ${tall(sm)} °C og koker ved ${tall(ko)} °C. Fase ved ${tall(t)} °C?`, svar: ["fast", "flytende", "gass"][f], feil: ["fast", "flytende", "gass"].filter((_, i) => i !== f) }; }
 });
+
+/* ============================== KJEMISK ELLER FYSISK ENDRING ============================== */
+/* Endringer: grad # hva som skjer # F eller K # hvorfor */
+const ENDR = R(`1 # Is smelter i et glass # F # Vannet er samme stoff hele tiden.
+1 # Papir brenner opp # K # Papiret blir til aske, vanndamp og karbondioksid.
+1 # Et glass knuser # F # Bitene er fortsatt glass.
+1 # En spiker ruster # K # Jern går sammen med oksygen og blir til rust.
+1 # Du klipper et ark i småbiter # F # Bitene er fortsatt papir.
+1 # Et egg stekes i panna # K # Stoffene i egget forandrer seg, og du får ikke det rå egget tilbake.
+1 # Vann koker i kjelen # F # Boblene er vanndamp. Det er fortsatt vann.
+2 # Sukker løses opp i te # F # Sukkeret er der ennå. Det er bare delt opp i partikler.
+2 # Melk blir sur # K # Bakterier gjør om melkesukker til melkesyre.
+2 # Smør smelter i panna # F # Setter du det kaldt, blir det fast igjen.
+2 # Smøret blir svart og lukter svidd # K # Fettet er blitt til nye stoffer.
+2 # En banan modnes og blir søtere # K # Stivelse blir gjort om til sukker.
+2 # Klær tørker på snora # F # Vannet fordamper, men det er fortsatt vann.
+2 # En brusetablett bruser i vann # K # Det blir laget en gass, karbondioksid.
+3 # Salt blir igjen når saltvann tørker inn # F # Saltet var der hele tiden.
+3 # Kobbertaket på en kirke blir grønt # K # Kobberet reagerer med luft og regn og blir til nye, grønne stoffer.
+3 # Du bøyer en stålbinders # F # Den har ny form, men er samme stål.
+3 # Et tre vokser og lager sukker i bladene # K # Vann og karbondioksid blir til sukker og oksygen.
+3 # Stearin renner nedover lyset # F # Den er smeltet og blir fast igjen. Det er i flammen det skjer noe kjemisk.
+3 # Deigen hever fordi gjæren lager gass # K # Gjæren gjør om sukker til karbondioksid og andre stoffer.
+4 # Brus bruser når du åpner korken # F # Gassen lå oppløst i brusen og slipper ut. Den blir ikke laget nå.
+4 # Betong stivner etter at den er blandet med vann # K # Sementen reagerer med vannet. Det er ikke bare tørking.
+4 # Lyspæra lyser når strømmen går gjennom den # F # Tråden eller dioden er den samme når du skrur av.
+4 # Lomma i håndvarmeren blir varm når jernpulveret møter luft # K # Jernet ruster raskt, og det gir varme.
+4 # Snø blir borte fra taket på en kald, solrik dag # F # Snøen går rett over til vanndamp. Det heter å sublimere.
+5 # En knekkpinne lyser når du bryter den # K # To stoffer blandes og reagerer, og energien kommer ut som lys.
+5 # Gull blir smeltet og støpt til en ring # F # Gullatomene er de samme.
+5 # Hvitt brød blir brunt i brødristeren # K # Sukker og proteiner blir til nye, brune stoffer med ny smak.
+5 # Magnet drar jernspon ut av sand # F # Blandingen skilles, men ingen nye stoffer blir til.
+5 # Vann deles i hydrogen og oksygen med strøm # K # Vannmolekylene brytes opp til to nye stoffer.`).map(([n, h, k, hv]) => ({ n: +n, h, k: k === "K", hv }));
+const endrQ = (r, n) => {
+  const l = ENDR.filter(y => y.n <= n && y.n > n - 3), x = r.av(l.filter(y => y.n >= n - 1)), type = y => y.k ? "Kjemisk endring" : "Fysisk endring";
+  if (r.sjanse(.5)) { const t = [...r.trekk(l.filter(y => y.k), 3), ...r.trekk(l.filter(y => !y.k), 3)]; return { type: "sorter", sp: "Er endringen fysisk eller kjemisk?", kurver: ["Fysisk", "Kjemisk"], ting: r.bland(t).map(y => [y.h, y.k ? 1 : 0]), losning: t.map(y => `${y.h}: ${y.k ? "**kjemisk**" : "**fysisk**"}. ${y.hv}`).join("\n"), hint: "Er det blitt laget et nytt stoff?" }; }
+  const y = r.av(l.filter(z => z.k !== x.k)), z = r.trekk(l.filter(q => q.k !== x.k && q !== y), 2); return { type: "valg", sp: `Hvilken av disse er en **${x.k ? "kjemisk" : "fysisk"}** endring?`, svar: x.h, feil: [y.h, ...z.map(q => q.h)], losning: `${x.h}: ${x.hv}\n${[y, ...z].map(q => `${q.h}: ${type(q).toLowerCase()}. ${q.hv}`).join("\n")}`, hint: x.k ? "Hvor blir det laget et nytt stoff?" : "Hvor er stoffet det samme før og etter?" };
+};
+/* Sett tett på: før og etter. [før, etter, kjemisk?, forklaring] */
+const FE7 = [[{ H2: 4, O2: 2 }, { H2O: 4 }, 1, "Hydrogen og oksygen er blitt til vann. Atomene er de samme, men de sitter sammen på en ny måte."], [{ H2O: 4 }, { H2: 4, O2: 2 }, 1, "Vannet er delt i hydrogen og oksygen."], [{ C: 4, O2: 4 }, { CO2: 4 }, 1, "Karbon har brent og blitt til karbondioksid."], [{ CH4: 2, O2: 4 }, { CO2: 2, H2O: 4 }, 1, "Naturgass (metan) har brent. Det er blitt karbondioksid og vann."], [{ N2: 4, O2: 3 }, { N2: 4, O2: 3 }, 0, "Molekylene er de samme. De har bare flyttet på seg."], [{ H2O: 6 }, { H2O: 6 }, 0, "Vannmolekylene er de samme før og etter."], [{ CO2: 5 }, { CO2: 5 }, 0, "Karbondioksidmolekylene er de samme før og etter."], [{ He: 4, N2: 4 }, { He: 4, N2: 4 }, 0, "Gassene er blandet, men ingen molekyler er bygd om."]].filter(x => Object.keys({ ...x[0], ...x[1] }).every(k => F.partikkelboks.stoffer[k]));
+const ANT = { H2: 2, O2: 2, N2: 2, H2O: 3, CO2: 3, C: 1, CH4: 5, He: 1 };
+const feQ = (r, n) => { const x = r.av(FE7), f = r.hel(1, 9), bilde = rad([[F.partikkelboks(x[0], { fro: f, r: 13, alt: "Før" }), "før"], [F.partikkelboks(x[1], { fro: f + 11, r: 13, alt: "Etter" }), "etter"]], 150), sum = Object.entries(x[0]).reduce((s, [k, v]) => s + ANT[k] * v, 0);
+  if (n > 2 && x[2] && r.sjanse(.35)) return { type: "tall", sp: `Før reaksjonen er det ${sum} atomer i boksen. Hvor mange **atomer** er det i boksen etterpå?`, fig: F.partikkelboks(x[0], { fro: f, r: 14, alt: "Før reaksjonen" }), svar: sum, losning: `Det er fortsatt ${sum}. I en kjemisk reaksjon bygges atomene om til nye molekyler, men ingen atomer blir borte eller kommer til.`, hint: "Kan atomer bli borte i en kjemisk reaksjon?" };
+  return { type: "valg", sp: "Her er stoffene sett svært tett på. Hva slags endring har skjedd?", fig: bilde, valg: ["Kjemisk: Atomene er satt sammen på en ny måte", "Fysisk: Molekylene er de samme som før"], svar: x[2] ? "Kjemisk: Atomene er satt sammen på en ny måte" : "Fysisk: Molekylene er de samme som før", losning: x[3], hint: "Sammenlign molekylene, ikke hvor de ligger." }; };
+// Massen er bevart
+const masse7Q = (r, n) => {
+  const a = r.hel(5, 40), b = r.hel(50, 250), g = r.hel(1, Math.min(4, a - 1)), v = r.des(0, 1, 2);
+  if (n < 3 && v < .5) { const st = r.av([["salt", "vann", "saltvannet"], ["sukker", "te", "den søte teen"], ["saftkonsentrat", "vann", "safta"]]); return { type: "tall", sp: `Du blander ${a} g ${st[0]} i ${b} g ${st[1]}.\n\nHvor mye veier ${st[2]}?`, svar: a + b, enhet: "g", losning: `$${a}+${b}=${a + b}$. Stoffet er løst opp, men alle partiklene er der fortsatt.`, hint: "Ingen partikler er blitt borte." }; }
+  if (v < .72) return { type: "tall", sp: `En brusetablett på ${a} g slippes i ${b} g vann i en **åpen** kopp. Etterpå veier innholdet ${a + b - g} g.\n\nHvor mange gram gass har sluppet ut?`, svar: g, enhet: "g", losning: `Før: $${a}+${b}=${a + b}$ g. Etter: ${a + b - g} g. $${a + b}-${a + b - g}=${g}$ g. Massen er ikke borte. Den er ute i rommet som gass.`, hint: "Regn først ut hva alt veide før." };
+  const o = r.hel(2, 9), j = r.hel(10, 60); return { type: "tall", sp: `En jernspiker på ${j} g ruster. Etterpå veier spikeren med all rusten ${j + o} g.\n\nHvor mange gram oksygen har jernet tatt opp fra lufta?`, svar: o, enhet: "g", losning: `$${j + o}-${j}=${o}$. Rust er tyngre enn jernet det kom fra, fordi oksygen er kommet til.`, hint: "Hvor kommer den ekstra massen fra?" };
+};
+/* Reaksjoner i ord: utgangsstoffer → produkter */
+const REAK = R(`1 # ved + oksygen → karbondioksid + vann + aske # Veden brenner
+2 # jern + oksygen + vann → rust # Spikeren ruster
+2 # karbondioksid + vann → sukker + oksygen # Planten har fotosyntese i lyset
+2 # stearin + oksygen → karbondioksid + vann # Lyset brenner
+3 # sukker + oksygen → karbondioksid + vann # Cellene dine frigjør energi (celleånding)
+3 # natron + eddik → karbondioksid + vann + et salt # Det bruser i vasken
+4 # hydrogen + oksygen → vann # Motoren i en hydrogenbil lager strøm
+4 # kalkstein + varme → brent kalk + karbondioksid # Sementfabrikken varmer opp stein
+5 # vann + elektrisk energi → hydrogen + oksygen # Strøm deler vannet i to gasser`).map(([n, lik, hva]) => { const [v, h] = lik.split("→").map(s => s.split("+").map(x => x.trim())); return { n: +n, lik, hva, v, h }; });
+const STOFFER = ["oksygen", "karbondioksid", "vann", "sukker", "rust", "hydrogen", "nitrogen", "helium", "gull"];
+const reakQ = (r, n) => { const x = r.av(REAK.filter(y => y.n <= n + 1 && y.n >= n - 2)), hoyre = r.sjanse(.55) && x.h.some(q => STOFFER.includes(q)) || !x.v.some(q => STOFFER.includes(q)), side = hoyre ? x.h : x.v, u = r.av(side.filter(q => STOFFER.includes(q))), vis = (l, s) => l.map(q => s && q === u ? "**?**" : q).join(" + "), feil = r.trekk(STOFFER.filter(q => q !== u && !x.v.includes(q) && !x.h.includes(q)), 3); return { type: "valg", sp: `${x.hva}:\n\n${vis(x.v, !hoyre)} → ${vis(x.h, hoyre)}\n\nHvilket stoff mangler?`, svar: u, feil, losning: `${x.lik}. Stoffene til venstre er **utgangsstoffer**. De til høyre er de nye stoffene, **produktene**.`, hint: hoyre ? "Hva blir laget? Tenk på hvilke atomer utgangsstoffene har." : "Hva må være til stede for at det skal skje?" }; };
+const D7R = [
+  { n: [1, 5], ut: true, hva: "Klassen slapp en brusetablett i 100 mL vann og målte hvor lenge den bruste.", x: ["Vannet", "°C"], y: ["Tid", "s"], xs: [5, 20, 35, 50, 65], ys: [128, 71, 42, 26, 17], sl: 2, vis: "linje", q: `1 # Når går reaksjonen raskest? # Når vannet er varmest # Når vannet er kaldest|Når vannet er 20 °C|Den er like rask hele tiden # Kort tid betyr rask reaksjon. # Hvor er tiden kortest?
+2 # Hva kan forklare det? # Partiklene støter oftere og hardere i varmt vann # Tabletten er mindre når vannet er varmt|Kaldt vann inneholder ingen partikler|Gassen fryser i det varme vannet # Reaksjoner skjer når partikler støter sammen. Varme gir flere og kraftigere støt.
+3 # Tabletten knuses til pulver. Hva skjer med tiden? # Den blir kortere, for mer av stoffet møter vann # Den blir lengre, for bitene er så små|Den er helt lik, for massen er den samme|Den blir null, for pulver reagerer ikke # Større overflate gir raskere reaksjon. Derfor tenner vi i bålet med fliser, ikke hele stokker.
+4 # Temperaturen øker med 15 °C fra gang til gang. Hva skjer med tiden? # Den blir omtrent 0,6 ganger så lang hver gang # Den synker med like mange sekunder hver gang|Den øker med 15 sekunder hver gang|Den halveres og dobles annenhver gang # Fra 128 til 71 er 57 sekunder, men fra 26 til 17 er bare 9. Det minker mindre og mindre, som når noe deles igjen og igjen. # Prøv å dele hvert tall på tallet før.
+5 # Klassen brukte 100 mL vann hver gang, men lot vannet stå på benken til neste time. Hva kan ha gått galt? # Vannet nærmet seg romtemperaturen før de brukte det # Vannet mistet partiklene sine mens det sto der|Tablettene ble yngre av å vente på benken|100 mL er for mye til en tablett # Varmt vann blir kaldere, og kaldt vann blir varmere. De må måle temperaturen rett før tabletten slippes.` },
+  { n: [2, 5], hva: "En klasse la en jernspiker i fuktig bomull og veide den hver uke.", x: ["Uke", ""], y: ["Masse", "g"], xs: [0, 1, 2, 3, 4], ys: [12, 12.08, 12.19, 12.27, 12.38], vis: "tabell", q: `2 # Hva skjer med spikeren? # Den blir tyngre # Den blir lettere|Den veier det samme|Den forsvinner # Massen øker litt hver uke. # Les tallene nedover.
+3 # Hvor kommer den ekstra massen fra? # Oksygen fra lufta går sammen med jernet # Jernet lager nye jernatomer hver uke|Vekta blir trøtt og viser feil|Rust er mer kompakt enn jern # Rust er jern **og** oksygen (og litt vann). Atomene kommer fra lufta.
+4 # Hva slags endring er dette? # Kjemisk, for det blir et nytt stoff # Fysisk, for spikeren har samme form|Fysisk, for den kan veies hele tiden|Kjemisk, for bomullen er fuktig # Rust er noe helt annet enn jern: brunt, sprøtt og ikke lenger sterkt.
+5 # Hvordan kan klassen undersøke om det må være **både** vann og luft til stede? # Ha én spiker i vann uten luft og én i tørr luft # Bruke to like spikere i den samme fuktige bomullen|Bytte ut spikeren med en trepinne|Veie spikeren hver dag i stedet for hver uke # Slike forsøk viser at det nesten ikke ruster når en av dem mangler. Derfor hjelper maling og olje.` }
+];
+Object.assign(FIG, {
+  
+  vannlag: () => rad([[F.partikkelboks({ H2: 4, O2: 2 }, { r: 13, fro: 2 }), "før: hydrogen og oksygen"], [F.partikkelboks({ H2O: 4 }, { r: 13, fro: 5 }), "etter: vann"]], 150),
+  salt: () => F.bilde("losning", { navn: ["krystall", "losning"] }),
+  sjekk: () => F.tabell([["Samme stoff før og etter?", "Endring", "Eksempel"], ["ja", "**fysisk**", "ny form, ny fase, blandet"], ["nei", "**kjemisk**", "brent, rustet, stekt"]]),
+  lys: () => F.bilde("forbrenning", { utforsk: true })
+});
+lag({
+  id: "nf7-kjemiskfysisk", kap: "Stoffer og partikler", navn: "Kjemisk eller fysisk?", ikon: "⚗️", om: "Er det blitt et nytt stoff, eller ser det bare annerledes ut?",
+  forklar: () => [
+    { t: "Et isfjell som smelter, og et tre som brenner. Begge ser ut til å forsvinne. Men den ene endringen kan gå tilbake til start med en fryser. Den andre kan ikke gjøres om med noe du har hjemme. Hva er forskjellen?", f: rad([[F.emoji("🧊"), "smelter"], [F.emoji("🔥"), "brenner"]], 110) },
+    { t: "I en **fysisk endring** er stoffet det samme. Det har bare fått ny form, ny fase eller er blitt blandet. Partiklene er de samme. Vann er vann, enten det er is, elv eller damp." },
+    { t: "I en **kjemisk endring** blir det laget **nye stoffer**. Atomene slipper hverandre og setter seg sammen på en ny måte. Tell atomene før og etter på tegningen. Ingen er borte!", f: FIG.vannlag() },
+    { t: "Still alltid det samme spørsmålet: **Er stoffet det samme før og etter?**", f: FIG.sjekk() },
+    { t: "Pass på! Mange tror at salt som løses i vann, er en kjemisk reaksjon, fordi saltet blir usynlig. Men på kjøkkenet kan du smake på vannet: Det er fortsatt salt. Lar du vannet fordampe, får du saltet igjen. Derfor regner vi det som en **fysisk** endring.", f: FIG.salt() },
+    { t: "Et stearinlys har **begge deler** samtidig. Stearinen smelter: fysisk. Dampen brenner i flammen: kjemisk. Trykk på delene, og finn ut hvilke stoffer som går inn, og hvilke som kommer ut.", f: FIG.lys() },
+    { t: "Kjemikere skriver reaksjoner med en pil. Til venstre står **utgangsstoffene**. Til høyre står **produktene**, de nye stoffene. Atomene er de samme på begge sider.", f: F.flyt(["jern + oksygen + vann", "rust"], { farger: ["bla", "oransje"] }) },
+    { t: "Alle atomene finnes etterpå også. Derfor er **massen** den samme, hvis du veier absolutt alt. Et lys som brenner, ser ut til å bli borte. Men veier du gassene også, stemmer regnestykket. De veier til og med mer enn stearinen, for oksygen fra lufta er med!" },
+    { t: "Noen reaksjoner går fort, som en flamme. Andre er sene, som rust. Varme, små biter og godt omrørt gjør at partiklene støter oftere sammen. Da går det fortere.\n\n**Husk:** samme stoff = fysisk. Nytt stoff = kjemisk. Og ingen atomer blir borte." }
+  ],
+  Q: `1 # Hva er det som **alltid** skjer i en kjemisk endring? # Det blir laget nye stoffer # Det blir varmere i rommet|Stoffet blir borte for alltid|Stoffet skifter farge til svart # Nye stoffer er selve kjennetegnet. Varme og farge kan være tegn, men de er ikke sikre bevis.
+1 # Hva skjer med stoffet i en **fysisk** endring? # Det er det samme stoffet som før # Det blir til aske og røyk|Det blir til et helt nytt stoff|Det blir helt borte # Det kan få ny form eller fase, men partiklene er de samme.
+1 # Du fryser saft til is. Hva slags endring er det? # fysisk # kjemisk|begge deler|ingen av dem # Safta er fortsatt saft. Tin den, så ser du det. # Får du safta tilbake når du tiner den?
+1 # Du steiker en pannekake. Hva slags endring er det? # kjemisk # fysisk|ingen endring|en faseovergang # Røra får ny smak, ny farge og nye stoffer, og du kan ikke steike den tilbake til røre.
+2 # Salt løses i vann. Hvordan kan du vise at saltet fortsatt er der? # La vannet fordampe og se hva som blir igjen # Helle i litt mer vann og se om det klarner|Riste glasset og høre etter|Se på glasset med et forstørrelsesglass # Når vannet er borte, ligger saltkrystallene igjen. Derfor er det en fysisk endring.
+2 # Hvorfor er rust et **nytt** stoff? # Det har andre egenskaper enn jern # Det er samme stoff med mer farge|Det er jern som er blitt vått|Det er støv som har festet seg # Rust er sprøtt og leder ikke strøm slik jern gjør. Jernatomene har gått sammen med oksygen.
+2 # Hva heter stoffene vi har **før** en reaksjon? # utgangsstoffer # produkter|rester|blandinger # Utgangsstoffene blir til produktene.
+2 # Hva heter de nye stoffene som blir laget i en reaksjon? # produkter # utgangsstoffer|atomer|partikler # Ordet brukes både i butikken og i kjemien: Et produkt er noe som er laget.
+3 # Boblene i kokende vann og boblene fra en brusetablett. Hva er forskjellen? # I det første er boblene vann, i det andre en ny gass # Det er ingen forskjell, for bobler er alltid luft|Kokende vann lager oksygen, tabletten lager vann|Boblene fra tabletten er varmere enn vannet # Bobler alene er ikke et sikkert tegn på en kjemisk reaksjon. Spør hva boblene er laget av.
+3 # Et lys brenner ned. Hvor er stearinen blitt av? # Den er blitt til karbondioksid og vanndamp # Den er blitt til lys og er helt borte|Den er blitt til ny, usynlig stearin i lufta|Den har trukket inn i bordet under lyset # Atomene fra stearinen er i gassene som stiger opp fra flammen.
+3 # Hvorfor maler vi jern som skal stå ute? # Malingen stenger ute vann og oksygen # Malingen gjør at jernet veier mindre|Malingen gjør jernet om til aluminium|Malingen varmer opp jernet om vinteren # Uten vann og oksygen mangler reaksjonen utgangsstoffer. Da ruster det ikke.
+3 # Hvorfor får du fortere fyr i tynne fliser enn i en tykk stokk? # Mer av veden er i kontakt med luft # Fliser er laget av et annet slags tre|Tykke stokker kan ikke brenne i det hele tatt|Tynne fliser inneholder mer varme # Større overflate gir raskere reaksjon. Tenn alltid bål sammen med en voksen og med vann i nærheten.
+4 # En klasse veier en lukket flaske med natron og eddik før og etter reaksjonen. Hva viser vekta? # Samme masse før og etter # Mindre etterpå, for gass veier ingenting|Mer etterpå, for det er laget en ny gass|Null, for stoffene har brukt hverandre opp # Ingen atomer kom ut eller inn. I en åpen flaske ville massen ha sunket.
+4 # Noen sier: «Kjemiske endringer kan aldri gjøres om.» Er det riktig? # Nei, noen kan det, som å lade et batteri # Ja, det er nettopp det som er regelen|Ja, for atomene blir ødelagt for alltid|Nei, alle kan gjøres om med en fryser # Når du lader telefonen, går reaksjonen i batteriet baklengs. Spør heller: Er det blitt nye stoffer? # Hva skjer i telefonen når du lader den?
+4 # Et egg blir hardt når det kokes. Hvorfor blir det ikke mykt igjen i kjøleskapet? # Proteinene har fått en ny form som ikke går tilbake # Egget er frosset fast av varmen inne i skallet|Kjøleskapet er ikke kaldt nok til å smelte egg|Skallet hindrer egget i å bli mykt igjen # Å koke egg er ikke en faseovergang, selv om det går fra flytende til fast. Det går motsatt vei: Varme gjorde det hardt.
+4 # Et stykke papir krølles, males rødt, klippes og brennes. Hvor skjer den kjemiske endringen? # Når det brennes # Når det krølles|Når det males rødt|Når det klippes # Fargen legger seg utenpå, og papiret under er det samme. Først i flammen blir papiret til nye stoffer.
+5 # Et hvitt pulver varmes opp. Det blir svart, lukter svidd og veier mindre. Hva er den beste konklusjonen? # Det er trolig en kjemisk endring, og en gass er sluppet ut # Det er en fysisk endring, for det var et pulver hele tiden|Pulveret har smeltet og blitt til svart is|Noen av atomene er blitt borte for alltid # Ny farge **og** ny lukt **og** mindre masse er tre tegn som peker samme vei.
+5 # Du har to klare væsker. Du heller dem sammen, og det dannes et hvitt, fast stoff. Hva har trolig skjedd? # Et nytt stoff er blitt til # Væskene har frosset i romtemperatur|Lufta har lagt seg på bunnen av glasset|Glasset har begynt å løse seg opp # Et fast stoff som dukker opp når to væsker blandes, heter et **bunnfall**. Det er et tegn på en kjemisk reaksjon.
+5 # Før trodde mange at stoffer som brenner, **mister** noe. Hva viste det seg at metall gjør når det brenner? # Det blir tyngre, for det tar opp oksygen # Det blir lettere, for varmen forsvinner ut|Det veier det samme, for metall brenner ikke|Det blir til tre og deretter til aske # Antoine Lavoisier veide nøye på 1770-tallet. Målingene fikk forskerne til å forkaste den gamle ideen.`,
+  P: `1 # Når is smelter, er det fortsatt vann. # Når is smelter, blir det laget et nytt stoff.
+1 # Brenning lager nye stoffer. # Det som brenner, blir helt borte.
+2 # Salt som er løst i vann, er fortsatt salt. # Salt som er løst i vann, finnes ikke lenger.
+2 # Bobler kan være vanndamp. # Bobler betyr alltid at det skjer en kjemisk reaksjon.
+3 # Ingen atomer blir borte i en kjemisk reaksjon. # Atomene blir brukt opp i en kjemisk reaksjon.
+3 # Rust veier mer enn jernet det kom fra. # Jern blir lettere når det ruster.
+4 # Gass har masse. # Gass veier ingenting.
+4 # Noen kjemiske endringer kan gå begge veier. # Ingen kjemiske endringer kan gå tilbake.
+5 # Små biter reagerer raskere enn én stor. # En stor bit reagerer raskere, for den har mer stoff.
+5 # I en fysisk endring er molekylene de samme. # I en fysisk endring blir molekylene bygd om.`,
+  B: `1 # fysisk endring # stoffet er det samme, men ser annerledes ut
+1 # kjemisk endring # det blir laget nye stoffer
+2 # utgangsstoff # et stoff vi har før reaksjonen
+2 # produkt # et nytt stoff som er laget i reaksjonen
+2 # rust # det jern blir til sammen med oksygen og vann
+3 # forbrenning # en rask reaksjon med oksygen som gir varme og lys
+3 # massebevaring # at alt veier like mye før og etter
+4 # overflate # den delen av et stoff som andre stoffer kan nå
+4 # bunnfall # et fast stoff som dannes når to væsker blandes`,
+  K: `1 # Sett bildene av et lys i riktig rekkefølge. # Lyset er nytt og helt|Stearinen øverst smelter|Dampen brenner i flammen|Lyset er blitt kortere # Først smelter stearinen (fysisk), så brenner den (kjemisk).
+2 # Slik kan du få saltet tilbake fra saltvann. # Hell saltvannet i en flat skål|Sett skåla i vinduet|Vent til vannet har fordampet|Skrap ut saltkrystallene # Vannet fordamper, men saltet blir igjen.
+3 # Fra jernmalm til rust. Hva kommer først? # Stein med jern graves ut|Jernet skilles ut i en ovn|Jernet formes til en spiker|Spikeren ruster i regnet # I ovnen fjernes oksygenet. Ute i regnet går oksygenet sammen med jernet igjen.
+4 # Sorter reaksjonene fra **raskest** til **senest**. # ballong med knallgass eksploderer|en fyrstikk brenner opp|melk blir sur|et kobbertak blir grønt # Fra en brøkdel av et sekund til mange år.`,
+  Y: `1 # Når smør smelter, er det en [fysisk|kjemisk] endring. Når smøret svir seg, er det en [kjemisk|fysisk] endring.
+2 # I en kjemisk reaksjon blir [utgangsstoffene|produktene|boblene] til [produktene|utgangsstoffene|atomene].
+3 # Når jern ruster, går det sammen med [oksygen|nitrogen|helium] fra lufta. Rusten veier [mer|mindre] enn jernet gjorde.
+4 # En brusetablett bruser fortere i [varmt|kaldt] vann, fordi partiklene støter [oftere|sjeldnere] sammen.
+5 # I en reaksjon blir atomene [bygd om|borte|større]. Derfor er [massen|fargen|lukta] den samme før og etter, hvis ingenting slipper ut.`,
+  S: [{ n: [2, 5], sp: "Er dette et tegn på at det **kan** ha skjedd en kjemisk reaksjon?", k: ["Mulig tegn", "Ikke noe tegn"], hint: "Se etter nye stoffer, ny farge, ny lukt eller varme som kommer av seg selv.", t: `0 # Det lukter helt annerledes enn før
+0 # Blandingen blir varm av seg selv
+0 # To klare væsker blir grumsete når de blandes
+0 # Det kommer lys fra blandingen uten at vi varmer den
+0 # Metallet har fått et brunt, sprøtt belegg
+0 # Fargen skifter fra blå til gul
+1 # Isen er blitt til vann
+1 # Steinen er delt i to
+1 # Sanden synker til bunns i vannet
+1 # Pulveret er helt over i et annet glass
+1 # Magneten trekker til seg spikeren
+1 # Vannet på ruta er tørket bort` }],
+  I: [{ b: "forbrenning", n: [1, 4], sp: "Et stearinlys brenner. Hva skjer her?", d: `1 # flamme # flammen # der stearindampen reagerer med oksygen
+1 # stearin # stearinen # det faste brenselet
+2 # smelte # den smeltede stearinen # samme stoff i en annen fase
+2 # oksygen # oksygenet # gassen fra lufta som trengs for å brenne
+3 # co2 # karbondioksidet # et nytt stoff med karbon fra stearinen
+3 # vann # vanndampen # et nytt stoff som gir dugg på en kald skje
+2 # veke # veken # suger den flytende stearinen opp til flammen` }],
+  V: { Q: 4, I: 1.2 },
+  X: [[3, 1, 5, endrQ], [1.8, 1, 5, feQ], [1.4, 1, 5, masse7Q], [1.4, 1, 5, reakQ], [1.8, 1, 5, dataQ(D7R)]],
+  rask: r => { const k = r.sjanse(.5), a = r.trekk(ENDR.filter(x => x.k === k), 1)[0], b = r.trekk(ENDR.filter(x => x.k !== k), 3); return { q: `Hvilken endring er ${k ? "kjemisk" : "fysisk"}?`, svar: a.h, feil: b.map(x => x.h) }; }
+});
+
+/* ============================== FAREMERKING ============================== */
+/* Merkene: id, navn, hva faren er, vern, eksempel */
+const MERK = { eksplosjonsfarlig: ["eksplosjonsfarlig", "kan eksplodere av varme, støt eller gnister", "Hold avstand, og ikke rør", "fyrverkeri"], brannfarlig: ["brannfarlig", "tar lett fyr", "Hold det unna flammer og varme", "rødsprit og spraybokser"], oksiderende: ["oksiderende", "får andre ting til å brenne kraftigere", "Hold det unna alt som kan brenne", "noen blekemidler"], gass: ["gass under trykk", "kan sprekke hvis flaska blir varm", "Ikke varm opp eller slå på flaska", "gassflasker"], etsende: ["etsende", "lager sår på hud og øyne", "Bruk hansker og briller", "avløpsåpner"], giftig: ["akutt giftig", "kan ta livet av deg selv i små mengder", "Ikke rør, og få hjelp av en voksen", "noen plantevernmidler"], helsefare: ["helsefare", "kan irritere huden og svi i øynene", "Unngå å få det på huden", "noen vaskemidler"], kronisk: ["kronisk helsefare", "kan gi sykdom som kommer lenge etterpå", "Ikke pust det inn", "noen typer lim og løsemidler"], miljofare: ["miljøfare", "skader fisk, planter og dyr i lang tid", "Ikke tøm det i vasken eller ute", "noen malinger og batterier"] };
+const MID = Object.keys(MERK), merkFig = (id, b = 96) => `<div style="width:${b}px;margin:auto">${F.fare(id)}</div>`;
+/* Etiketter: navn på varen (alle er oppdiktet), merker, signalord, faresetninger, sikkerhetssetninger, grad */
+const ETI = [
+  [1, "Glansfri", "vaskemiddel til gulv", ["helsefare"], "Advarsel", ["Irriterer øynene."], ["Skyll øynene med vann hvis du får det i dem."]],
+  [1, "Flammo", "tennvæske til grillen", ["brannfarlig"], "Fare", ["Svært brannfarlig væske og damp."], ["Holdes unna varme og flammer.", "Oppbevares utilgjengelig for barn."]],
+  [2, "Sluk-Klar", "avløpsåpner", ["etsende"], "Fare", ["Gir alvorlige etseskader på hud og øyne."], ["Bruk vernehansker og vernebriller.", "Må ikke blandes med andre midler."]],
+  [2, "Spraylakk Rød", "spraymaling", ["brannfarlig", "helsefare"], "Fare", ["Ekstremt brannfarlig aerosol. Boksen kan sprekke ved varme.", "Kan gjøre deg døsig."], ["Brukes bare ute eller i godt luftet rom.", "Må ikke brennes eller stikkes hull på, heller ikke når den er tom."]],
+  [3, "Rensa", "white-spirit", ["brannfarlig", "kronisk", "miljofare"], "Fare", ["Kan være dødelig ved svelging hvis det kommer ned i luftveiene.", "Giftig for liv i vann."], ["Ikke framkall brekning.", "Leveres som farlig avfall."]],
+  [3, "Hvitest", "klorin til bading av fliser", ["etsende", "miljofare"], "Fare", ["Gir etseskader på hud og øyne.", "Svært giftig for liv i vann."], ["Må ikke blandes med syrer. Da utvikles giftig gass.", "Bruk vernehansker."]],
+  [4, "Camp-Gass", "gassboks til turkokeren", ["brannfarlig", "gass"], "Fare", ["Ekstremt brannfarlig gass.", "Inneholder gass under trykk. Kan eksplodere ved oppvarming."], ["Beskyttes mot sollys.", "Oppbevares på et godt luftet sted."]],
+  [4, "Limfix", "kontaktlim", ["brannfarlig", "helsefare", "miljofare"], "Fare", ["Svært brannfarlig.", "Damp kan gjøre deg døsig og svimmel."], ["Unngå å puste inn damp.", "Brukes bare ute eller i godt luftet rom."]],
+  [5, "Blekk-Vekk", "sterkt blekemiddel", ["oksiderende", "etsende"], "Fare", ["Kan gjøre en brann kraftigere.", "Gir alvorlige etseskader."], ["Holdes unna klær og andre brennbare materialer.", "Skyll straks med mye vann ved hudkontakt."]]
+].map(([n, navn, hva, m, ord, h, p]) => ({ n, navn, hva: hva.replace("til bading av fliser", "til fliser på badet"), m, ord, h, p }));
+const etikett = x => `<div class="fbilde" style="max-width:330px;margin:auto;background:#fff;color:#1b1b1b;border:2px solid #55606e;border-radius:10px;padding:10px 12px;text-align:left;font-size:15px;line-height:1.35"><b style="font-size:19px">${escT(x.navn)}</b> <span>${escT(x.hva)}</span><div style="display:flex;gap:8px;margin:8px 0">${x.m.map(m => `<div style="width:62px">${F.fare(m)}</div>`).join("")}</div><b style="font-size:17px">${escT(x.ord)}</b><br>${x.h.map(escT).join(" ")}<br><i>${x.p.map(escT).join(" ")}</i></div>`;
+const etikettQ = (r, n) => {
+  const x = r.av(ETI.filter(y => Math.abs(y.n - n) < 2)), fig = etikett(x), slag = r.av(["merke", "gjor", "ord", ...(n > 1 ? ["hvor", "ikke"] : [])]), navn = x.m.map(m => MERK[m][0]);
+  if (slag === "merke") { const feil = MID.filter(m => !x.m.includes(m)); return x.m.length > 1 ? { type: "flervalg", sp: "Les etiketten (varen er oppdiktet). Hvilke farer advarer **merkene** om? Velg alle.", fig, riktige: x.m.map(m => stor1(MERK[m][1])), feil: r.trekk(feil, 3).map(m => stor1(MERK[m][1])), losning: x.m.map(m => `**${stor1(MERK[m][0])}:** ${MERK[m][1]}.`).join("\n"), hint: "Ta ett merke om gangen, og se på tegningen inni." } : { type: "valg", sp: "Les etiketten (varen er oppdiktet). Hvilken fare advarer **merket** om?", fig, svar: stor1(MERK[x.m[0]][1]), feil: r.trekk(feil, 3).map(m => stor1(MERK[m][1])), losning: `**${stor1(navn[0])}:** ${MERK[x.m[0]][1]}.`, hint: "Hva viser tegningen inni den røde rammen?" }; }
+  if (slag === "ord") return { type: "valg", sp: "Hvilket **signalord** står på etiketten?", fig, valg: ["Fare", "Advarsel", "Forsiktig", "Forbudt"], svar: x.ord, losning: `Det står «${x.ord}». **Fare** betyr at det er alvorlig. **Advarsel** brukes når faren er mindre. Det er bare disse to ordene som brukes.`, hint: "Signalordet står rett under merkene." };
+  if (slag === "hvor") { const tom = x.m.includes("miljofare") || x.m.includes("brannfarlig") || x.m.includes("etsende"); if (tom) return { type: "valg", sp: `Dere har en halv ${x.hva.includes("sprayma") || x.hva.includes("gassboks") ? "boks" : "flaske"} igjen som ingen skal bruke. Hvor skal den?`, fig, svar: "Leveres som farlig avfall", feil: ["Tømmes i vasken med mye vann", "Kastes i restavfallet med lokk på", "Helles ut på gresset i hagen"], losning: "Rester av farlige stoffer leveres som **farlig avfall** på en gjenvinningsstasjon eller i butikken som selger dem. Da skader de verken folk, renholdere eller naturen.", hint: "Hva skjer med fisken hvis det havner i avløpet?" }; }
+  if (slag === "ikke") { const riktig = r.av(x.p), andre = r.trekk(ETI.filter(y => y !== x).flatMap(y => y.p).filter(p => !x.p.includes(p)), 3); return { type: "valg", sp: "Hvilket råd står på etiketten?", fig, svar: riktig, feil: andre, losning: `Rådene (**sikkerhetssetningene**) på denne etiketten er: ${x.p.join(" ")}`, hint: "Rådene står nederst på etiketten." }; }
+  const m = r.av(x.m); return { type: "valg", sp: `På etiketten er det et merke for **${MERK[m][0]}**. Hva må du derfor gjøre?`, fig, svar: MERK[m][2], feil: r.trekk(MID.filter(q => !x.m.includes(q)), 3).map(q => MERK[q][2]), losning: `${stor1(MERK[m][0])}: ${MERK[m][1]}. Derfor: ${MERK[m][2].toLowerCase()}. Spør alltid en voksen før du bruker noe med faremerke.`, hint: "Tenk på hva som er farlig, og hva som hindrer akkurat det." };
+};
+/* Situasjoner: grad # hva skjer # det beste å gjøre # galt|galt|galt # hvorfor */
+const SITU = R(`1 # Du finner en flaske uten etikett i garasjen. # La den stå og si fra til en voksen # Åpne den og lukte forsiktig|Riste den for å høre hva det er|Helle innholdet i vasken # Uten merking vet du ikke om innholdet er farlig. Lukt kan være farlig også.
+1 # Du får såpe med merket «helsefare» i øyet. # Skylle lenge med vann og rope på en voksen # Gni hardt til det går over|Vente til neste dag og se om det er blitt bedre|Lukke øyet hardt og legge deg til å sove # Det viktigste er mye vann med en gang. Ring Giftinformasjonen etterpå.
+2 # Lillebror har drukket av en flaske med merket «etsende». # Rope på en voksen og ringe Giftinformasjonen # Få ham til å kaste opp|Gi ham mye brus å drikke|Vente og se om han blir dårlig # Kaster han opp, brenner stoffet en gang til på vei opp. Ha flaska ved telefonen: 22 59 13 00. Puster han dårlig eller er svært syk, ringer dere 113.
+2 # Naboen har helt white-spirit over i en brusflaske. # Si til en voksen at det må tilbake i en merket flaske # Sette den i kjøleskapet, så den holder seg|Skrive «ikke drikk» på korken og la den stå|Smake for å være helt sikker # Noen kan tro at det er brus. Farlige stoffer skal alltid være i originalflaska med etikett.
+3 # Tomme spraybokser skal kastes etter malingen. # Levere dem på gjenvinningsstasjonen # Kaste dem i peisen, så blir de borte|Stikke hull på dem og la gassen gå ut|Grave dem ned i hagen # Boksen kan sprekke i varmen, også når den virker tom. Det er gass igjen.
+3 # Klassen skal rengjøre et rør, og noen vil blande to midler så det virker bedre. # Bruke bare ett middel, og lese etiketten # Blande litt av hvert i en liten kopp|Blande dem ute, der det er frisk luft|Blande dem hvis begge er til samme bruk # Noen blandinger gir giftig gass. Det gjelder også midler som er helt vanlige hver for seg.
+4 # Etiketten sier «Brukes i godt luftet rom». Dere skal lime inne om vinteren. # Lime ute, eller åpne vinduer og lage gjennomtrekk # Lime ferdig så fort som mulig med lukket dør|Holde pusten mens dere limer|Sette på en varmeovn, så limet tørker # Dampen kan gjøre dere svimle, og den er brannfarlig. En ovn ville gjort det farligere.
+4 # Læreren skal velge mellom to vaskemidler som virker like godt. Det ene har merket «miljøfare». # Velge det uten faremerke # Velge det sterkeste, for sikkerhets skyld|Blande litt av hvert|Velge det billigste uansett merke # Den beste beskyttelsen er å bytte ut det farlige med noe mindre farlig. Det kalles å **erstatte** stoffet.
+5 # En lastebil med oransje skilt og et faremerke har veltet i veien. # Holde lang avstand og ringe 110 # Gå bort og lese hva som står på skiltet|Hjelpe til med å samme opp det som renner ut|Ta bilder tett på til politiet # Brannvesenet vet hva tallene på skiltet betyr. Hold deg unna, og gå mot vinden hvis det lukter.
+5 # Du leser at et middel er «farlig i store mengder». En venn sier: «Da er det giftig, og må forbys.» # Spørre hvor mye som er farlig, og hvordan det brukes # Være enig, for alt farlig bør forbys|Si at det er trygt, siden det selges i butikken|Prøve en liten mengde for å se # Mengden avgjør. Også salt er farlig i svært store mengder. Merkingen hjelper oss å bruke stoffer **trygt**.`).map(([n, h, svar, galt, los]) => ({ n: +n, h, svar, galt: D(galt.replace("samme opp", "samle opp")), los }));
+const situQ = (r, n) => { const x = r.av(SITU.filter(y => Math.abs(y.n - n) < 2)); return { type: "valg", sp: `${x.h}\n\nHva er lurest å gjøre?`, svar: x.svar, feil: x.galt, losning: `**${pkt(x.svar)}** ${x.los}`, hint: "Hva gjør at ingen blir skadet, uansett hva stoffet er?" }; };
+const merkeQ = (r, n) => { const id = r.av(MID), x = MERK[id], ann = r.trekk(MID.filter(m => m !== id), 3), v = r.hel(0, n < 2 ? 1 : 3); if (v < 2) return { type: "valg", sp: v ? "Hva betyr dette merket?" : "Hva heter dette faremerket?", fig: merkFig(id, 120), svar: stor1(x[v]), feil: ann.map(m => stor1(MERK[m][v])), losning: `Merket betyr **${x[0]}**: Stoffet ${x[1]}.`, hint: "Hva viser tegningen?" }; if (v === 2) { const alle = r.bland([id, ...ann.slice(0, 2)]); return { type: "valg", sp: `Et stoff **${x[1]}**. Hvilket merke skal det ha?`, fig: rad(alle.map((m, i) => [F.fare(m), "ABC"[i]]), 88), valg: alle.map((_, i) => "Merke " + "ABC"[i]), svar: "Merke " + "ABC"[alle.indexOf(id)], losning: `Merket for **${x[0]}** er riktig.\n${ann.slice(0, 2).map(m => `«${stor1(MERK[m][0])}» betyr noe annet: ${MERK[m][1]}.`).join("\n")}`, hint: "Hvilken tegning passer til beskrivelsen?" }; } const t = r.trekk(MID, 3); return { type: "par", sp: "Hva må du gjøre når varen har dette merket?", par: t.map(m => [stor1(MERK[m][0]), MERK[m][2]]), losning: t.map(m => `**${stor1(MERK[m][0])}:** ${pkt(MERK[m][2])}`).join("\n"), hint: "Tenk på hva faren er. Rådet skal hindre akkurat den." }; };
+// Risikovurdering: hvor sannsynlig × hvor alvorlig
+const RIS = [["noen knuser et begerglass", 3, 2], ["noen får saltvann på genseren", 4, 1], ["noen får såpe i øyet", 2, 2], ["en flamme tenner i langt, løst hår", 1, 4], ["noen snubler i en ledning på gulvet", 2, 3], ["noen brenner seg på en varm plate", 2, 3], ["noen søler vann på bordet", 4, 1], ["noen får sprut av et etsende middel uten briller", 2, 4]];
+const risikoQ = (r, n) => { const l = r.trekk(RIS, 3).map(([t, a, b]) => [t, a, b, a * b]).sort((x, y) => y[3] - x[3]); if (l[0][3] === l[1][3] || l[1][3] === l[2][3]) return risikoQ(r, n); const fig = F.tabell([["Hva kan skje?", "Hvor ofte? (1–4)", "Hvor alvorlig? (1–4)"], ...r.bland(l).map(x => [x[0], String(x[1]), String(x[2])])]); return r.sjanse(.5) ? { type: "tall", sp: `Risiko regnes ofte som *hvor ofte* ganger *hvor alvorlig*.\n\nHva blir risikoen for at ${l[0][0]}?`, fig, svar: l[0][3], losning: `$${l[0][1]}\\cdot${l[0][2]}=${l[0][3]}$. Det er den høyeste risikoen her, så den må klassen gjøre noe med først.`, hint: "Finn raden, og gang de to tallene." } : { type: "valg", sp: "Risiko regnes ofte som *hvor ofte* ganger *hvor alvorlig*.\n\nHva bør klassen gjøre noe med **først**?", fig, svar: "At " + l[0][0], feil: [l[1], l[2]].map(x => "At " + x[0]), losning: l.map(x => `At ${x[0]}: $${x[1]}\\cdot${x[2]}=${x[3]}$.`).join("\n") + "\nNoe sjeldent kan være viktigst, hvis det er svært alvorlig.", hint: "Gang tallene i hver rad." }; };
+Object.assign(FIG, {
+  etiE: () => etikett(ETI[2]),
+  alle9: () => F.bilde("faremerker", { utforsk: true }),
+  delerE: () => F.tabell([["På etiketten", "Hva det forteller"], ["Faremerket", "hva slags fare"], ["Signalordet", "«Fare» (alvorlig) eller «Advarsel»"], ["Faresetningene", "hva som kan skje"], ["Sikkerhetssetningene", "hva du skal gjøre"]]),
+  trinnV: () => F.flyt(["1. Bytt ut det farlige med noe tryggere", "2. Luft godt og bruk små mengder", "3. Bruk hansker, briller og frakk"], { farger: ["gronn", "bla", "oransje"] })
+});
+lag({
+  id: "nf7-faremerking", kap: "Stoffer og partikler", navn: "Faremerker og hensikten", ikon: "⚠️", om: "Les hele etiketten, og finn ut hvorfor merkingen er der.",
+  forklar: () => [
+    { t: "Tenk deg at noen heller avløpsåpner over i en brusflaske, fordi den gamle flaska er stygg. Neste dag kommer en som er tørst. **Faremerking** skal hindre akkurat slikt: at noen blir skadet fordi de ikke visste." },
+    { t: "Du kjenner merkene fra før. Trykk på dem og frisk opp hva hvert av dem betyr. Tenk også: Hva ville du gjort for å verne deg?", f: FIG.alle9() },
+    { t: "Merket er bare en del av etiketten. Les hele! Se på denne oppdiktede varen.", f: FIG.etiE() },
+    { t: "Hver del har sin jobb. **Fare** er alvorligere enn **Advarsel**. Setningene forteller hva som kan skje, og hva du skal gjøre hvis det skjer.", f: FIG.delerE() },
+    { t: "Hensikten er tredelt: Å beskytte **deg**, å beskytte **de andre** (også dem som henter søppelet), og å beskytte **naturen**. Det som er litt farlig for deg, kan være svært farlig for fisk. Derfor finnes merket for miljøfare." },
+    { t: "Merkene er nesten like over hele verden. En flaske fra Japan og en fra Norge har den samme røde rammen. Da kan alle forstå faren, også de som ikke kan språket. Produsentene **må** merke varene sine. Det er en lov.", f: rad([[F.fare("brannfarlig"), "Norge"], [F.fare("brannfarlig"), "Japan"], [F.fare("brannfarlig"), "Brasil"]], 90) },
+    { t: "Det tryggeste er ikke hansker, men å **la være** å bruke det farlige hvis noe annet virker like godt. Rekkefølgen er viktig: Bytt ut først, så luft, så vern deg.", f: FIG.trinnV() },
+    { t: "Hvis uhellet er ute: Skyll med mye vann, og ring **Giftinformasjonen 22 59 13 00**. De svarer hele døgnet. I 2025 fikk de omkring 50 000 henvendelser, og vaskemidler var blant det vanligste folk spurte om. Er det livsfare, ringer dere **113**.\n\n**Husk:** Merket sier hva faren er, ordet sier hvor alvorlig det er, og setningene sier hva du gjør. Bland aldri to midler, og la farlig være i originalflaska." }
+  ],
+  Q: `1 # Hva er hensikten med faremerking? # At alle skal vite om faren før de bruker noe # At flaskene skal se finere ut i butikken|At varene skal bli dyrere å kjøpe|At ingen skal få kjøpe vaskemidler # Den som vet, kan verne seg. Merkingen gir kunnskap, ikke forbud.
+1 # Hvilken form og farge har faremerkene? # hvit firkant på spissen med rød ramme # rød sirkel med en skrå strek over|gul trekant med svart kant rundt|blå firkant med hvit tegning # Formen er lik på alle ni merkene, så du kjenner dem igjen med en gang. # Tenk på en ruter i en kortstokk.
+1 # Hvorfor har merkene **tegninger** i stedet for bare tekst? # Alle kan forstå dem, uansett språk # Tekst tar for lang tid å trykke|Tegninger er billigere enn bokstaver|Fordi stoffene ikke har navn # Tegninger forstås raskt og av alle, også små barn og folk som ikke kan norsk.
+2 # Hva er **signalordene** på faremerkede varer? # «Fare» og «Advarsel» # «Stopp» og «Kjør»|«Giftig» og «Ufarlig»|«Sterk» og «Svak» # Bare de to ordene brukes. «Fare» er det sterkeste.
+2 # Hvilket signalord betyr at det er mest alvorlig? # Fare # Advarsel|De er like alvorlige|Ingen av dem betyr noe # «Fare» brukes på de alvorligste farene. «Advarsel» brukes når faren er mindre. # Hvilket ord ville du ropt til en venn på vei mot et stup?
+2 # Hvorfor skal farlige stoffer stå i originalflaska? # Etiketten forteller hva det er, og hva du gjør ved uhell # Flaska passer bedre i hylla enn andre flasker|Stoffet blir ufarlig i sin egen flaske|Andre flasker er alltid for små # Uten etikett vet ingen hva som er oppi. Det er farlig, særlig for barn.
+2 # Hva betyr merket med **miljøfare**? # Stoffet skader liv i vann og natur # Stoffet er laget av planter|Stoffet kan brukes i hagen|Stoffet er bra for fisken # Fisken og treet på merket er døde. Slikt skal aldri i avløpet. # Hvordan ser fisken på merket ut?
+3 # Hva er forskjellen på en **faresetning** og en **sikkerhetssetning**? # Den ene sier hva som kan skje, den andre hva du skal gjøre # Den ene er på norsk, og den andre er alltid på engelsk|Den ene er til barn, og den andre er til voksne|Det er ingen forskjell, de betyr det samme # «Irriterer øynene» er en faresetning. «Bruk vernebriller» er en sikkerhetssetning.
+3 # Hvorfor gjelder merkingen også folk som ikke kjøper varen? # Den verner dem som frakter, rydder og kaster den # De må betale for etikettene som er på varen|Alle må kunne lese opp etiketten på skolen|De skal kunne bestille det samme til seg selv # En renholder, en søppelhenter og en brannkonstabel trenger alle å vite hva som er i flaska.
+3 # Produktet er merket med **kronisk helsefare**. Du får litt på deg og merker ingenting. Er det trygt? # Nei, skaden kan komme etter lang tid # Ja, for det gjør ikke vondt der og da|Ja, for kronisk betyr at det går over|Nei, for da smitter det til andre # Kronisk betyr at noe varer lenge eller kommer igjen. Følg rådene, også når du ikke merker noe.
+3 # Hvorfor bør vi luke ut det farligste stoffet i stedet for å kjøpe bedre hansker? # Er det ikke der, kan ingen bli skadet av det # Hansker er ulovlige på kjøkkenet|Hansker gjør at stoffet blir farligere|Stoffer med merke virker aldri # Hansker kan ha hull, og noen kan glemme dem. Å fjerne faren er alltid sikrest.
+4 # En vare er merket «brannfarlig» og «miljøfare». Hvilke to ting må du derfor passe på? # Holde den unna flammer, og ikke tømme den i vasken # Holde den kald, og drikke mye vann når du bruker den|Riste den godt, og kaste den i restavfallet|Bruke den raskt, og helle resten i en bekk # Hvert merke gir sin egen regel. Med to merker må du følge begge.
+4 # Hvorfor er det lurt at merkene er like i hele verden? # Varer og mennesker flytter seg mellom land # Da blir varene mer farlige enn før|Da slipper vi å ha etiketter i det hele tatt|Da kan stoffene blandes trygt overalt # Du kan være på ferie, og varene kan komme fra langt unna. Felles merker hindrer misforståelser.
+4 # Flaska er tom. Kan den kastes i vanlig avfall når den har merket for miljøfare? # Les etiketten, for rester kan fortsatt være farlige # Ja, for en tom flaske er alltid ufarlig|Ja, men bare hvis du skyller den i en bekk først|Nei, den må brennes hjemme i peisen # Noen dråper kan være nok til å skade. Er du usikker, lever den som farlig avfall.
+4 # I 2025 gjaldt cirka 26 % av henvendelsene til Giftinformasjonen barn under fem år. Hva er den beste forklaringen? # Små barn putter ting i munnen og kan ikke lese merkene # Små barn ringer selv når de er nysgjerrige|Giftige stoffer lukter bare godt for barn|Voksne får aldri i seg noe farlig # Derfor hjelper ikke merkingen alene. Farlige stoffer må stå høyt eller innelåst.
+5 # En produsent vil bruke mindre skrift og et lite merke, så flaska blir penere. Hvorfor sier loven nei? # Merkingen må være lett å se for å virke # Små merker koster mer å lage|Pene flasker er forbudt|Stoffet blir farligere av små bokstaver # Informasjon som ingen ser, beskytter ingen. Derfor finnes det regler for hvor stort merket skal være.
+5 # Et naturlig stoff fra en plante har merket «akutt giftig». En venn sier: «Naturlig er jo trygt.» Hva svarer du? # Noen av de sterkeste giftene kommer fra naturen # Det er riktig, så merket må være feil|Bare stoffer fra fabrikker kan få merker|Planter kan ikke være giftige for mennesker # Revebjelle og liljekonvall er vakre og giftige. Det er stoffet og mengden som teller, ikke hvor det kommer fra.
+5 # Et stoff kan ha **ingen** faremerker og likevel gi skade. Når kan det skje? # Hvis du får i deg svært mye eller er allergisk # Aldri, for uten merke er alt helt trygt|Bare når flaska er av glass|Når flaska er åpnet av noen andre før # Peanøtter har ikke faremerke, men er livsfarlige for noen. Mat merkes på andre måter, for eksempel med en liste over allergener.`,
+  P: `1 # Faremerker skal hjelpe oss å bruke stoffer trygt. # Faremerker betyr at stoffet er forbudt.
+1 # Tegningen på merket viser hva faren er. # Alle faremerkene betyr det samme.
+2 # «Fare» er mer alvorlig enn «Advarsel». # «Advarsel» er mer alvorlig enn «Fare».
+2 # Ikke bland to vaskemidler. # To vaskemidler virker best når de blandes.
+3 # Sikkerhetssetningene sier hva du skal gjøre. # Sikkerhetssetningene er reklame for varen.
+3 # En tom sprayboks kan fortsatt sprekke i varme. # En tom sprayboks er alltid ufarlig å brenne.
+3 # Merkene er like i svært mange land. # Hvert land har sine helt egne faremerker.
+4 # Naturlige stoffer kan være giftige. # Naturlige stoffer er alltid trygge.
+4 # Det er best å bytte ut farlige stoffer når det går. # Det er best å bruke det sterkeste stoffet med gode hansker.
+5 # Hvor mye du får i deg, har mye å si for faren. # Et stoff er enten helt farlig eller helt ufarlig.`,
+  B: `1 # faremerke # et tegn som viser hva slags fare et stoff har
+1 # etikett # lappen som forteller hva som er i flaska
+2 # signalord # «Fare» eller «Advarsel»
+2 # faresetning # en setning om hva som kan skje
+2 # sikkerhetssetning # en setning om hva du skal gjøre
+3 # farlig avfall # rester som skal leveres for seg
+3 # kronisk # noe som varer lenge eller kommer tilbake
+4 # risiko # hvor sannsynlig noe er, og hvor alvorlig det blir
+4 # erstatte # å bytte ut noe farlig med noe tryggere`,
+  K: `1 # Du får vaskemiddel i øyet. Hva skal skje, i rekkefølge? # Skyll med vann med en gang|Rop på en voksen mens du skyller|Les hva som står på flaska|Ring Giftinformasjonen # Vann først! Hvert sekund teller.
+2 # Du skal hjelpe en voksen med et middel dere ikke har brukt før. # Se etter faremerker|Les setningene på etiketten|Finn fram hansker og åpne vinduet|Bruk midlet slik det står|Sett det høyt og lukket på plass # Les først, vern deg, bruk det og rydd det bort.
+3 # Sorter tiltakene fra **best** til **svakest** vern. # Bruke noe uten faremerke i stedet|Sette på god ventilasjon|Bruke hansker og briller|Håpe at det går bra # Fjern faren først. Verneutstyr hjelper bare den som husker å bruke det.
+4 # Klassen planlegger et forsøk. Hva er en god rekkefølge? # Finn ut hvilke stoffer dere skal bruke|Les etikettene|Skriv ned hva som kan gå galt|Bestem hvordan dere skal hindre det|Gjør forsøket med læreren til stede # Dette kalles en **risikovurdering**. Forskere og fabrikker gjør den hver gang.`,
+  Y: `1 # Faremerket er en [firkant|sirkel|trekant] på spissen med [rød|blå|grønn] ramme.
+2 # Står det «[Fare|Hei|Tilbud]» på etiketten, er stoffet farligere enn når det står «[Advarsel|Fare|Velkommen]».
+3 # Rester med faremerke leveres som [farlig avfall|matavfall|restavfall]. De skal aldri tømmes i [vasken|en gjenvinningsstasjon].
+4 # Det beste vernet er å [erstatte|gjemme|blande] det farlige stoffet med noe tryggere. Går det ikke, må vi [lufte|varme opp] og bruke [verneutstyr|parfyme].`,
+  S: [
+    { n: [1, 4], sp: "Er dette hva som **kan skje**, eller hva du **skal gjøre**?", k: ["Kan skje (faresetning)", "Skal gjøre (sikkerhetssetning)"], hint: "Er setningen en advarsel eller en ordre?", t: `0 # Irriterer huden.
+0 # Svært giftig for liv i vann.
+0 # Kan eksplodere ved oppvarming.
+0 # Dødelig ved svelging.
+0 # Gir alvorlige etseskader.
+0 # Kan gjøre deg døsig og svimmel.
+1 # Bruk vernehansker.
+1 # Hold unna varme og flammer.
+1 # Oppbevares utilgjengelig for barn.
+1 # Skyll øynene godt med vann.
+1 # Leveres som farlig avfall.
+1 # Må ikke blandes med syrer.` },
+    { n: [2, 5], sp: "Er dette trygt eller utrygt?", k: ["Trygt", "Utrygt"], hint: "Kan noen bli skadet?", t: `0 # Vaskemidlene står i et låst skap
+0 # Malingsrester leveres på gjenvinningsstasjonen
+0 # Dere leser etiketten før dere begynner
+0 # Vinduene er åpne mens den voksne limer
+0 # Flaska har fortsatt etiketten på
+1 # Klorin er helt over i en saftflaske
+1 # To rørrensere blandes i en bøtte
+1 # Tomme spraybokser legges i bålet
+1 # Avløpsåpneren står på gulvet hos en ettåring
+1 # Rester av white-spirit tømmes i bekken
+1 # Du lukter på en umerket flaske for å gjette hva det er` }
+  ],
+  V: { Q: 3.8 },
+  X: [[3, 1, 5, etikettQ], [2.6, 1, 5, merkeQ], [2, 1, 5, situQ], [1.4, 3, 5, risikoQ]],
+  rask: r => { const id = r.av(MID); return { q: `${stor1(MERK[id][1])}. Hvilket merke?`, svar: MERK[id][0], feil: r.trekk(MID.filter(m => m !== id), 3).map(m => MERK[m][0]) }; }
+});
 }

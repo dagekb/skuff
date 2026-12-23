@@ -59,7 +59,7 @@ textarea.stor{font-size:19px;font-weight:600}
 .reisekort .knapp{--f:#ff5a45;flex:0 1 auto}
 .ring{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:var(--fet);font-size:21px;background:radial-gradient(closest-side,var(--kort) 74%,transparent 76%),conic-gradient(var(--ok) calc(var(--a)*360deg),var(--felt) 0)}
 .kart{display:flex;flex-direction:column-reverse;align-items:center;padding:20px 0 30px;gap:2px}
-.stopp{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff;transform:translateX(calc(sin(var(--i)*1.15)*min(27vw,250px)))}
+.stopp{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff;transform:translateX(calc(sin(var(--i)*1.15)*min(50vw - 118px,250px)))}
 .stopp::before{content:"";position:absolute;top:100%;left:50%;width:6px;height:6px;border-radius:50%;background:#ffffff80;box-shadow:0 -14px 0 #ffffff50}
 .stopp .planet{filter:drop-shadow(0 6px 14px #0007);transition:transform .2s}
 .stopp:hover .planet{transform:scale(1.05)}
@@ -312,7 +312,7 @@ msqrt{margin-right:var(--rotluft,0)}
 :root[data-tema="mork"]{--t-rod:initial;--t-bla:initial;--t-gronn:initial;--t-oransje:initial;--t-lilla:initial;--t-rosa:initial;--t-turkis:initial;--t-graa:initial;--t-gul:initial;--t-brun:initial}
 @media(prefers-color-scheme:dark){:root:not([data-tema="lys"]){--t-rod:initial;--t-bla:initial;--t-gronn:initial;--t-oransje:initial;--t-lilla:initial;--t-rosa:initial;--t-turkis:initial;--t-graa:initial;--t-gul:initial;--t-brun:initial}}
 .parkn,.valgk{-webkit-hyphens:auto;hyphens:auto}
-@media (max-width:345px){.topp{gap:3px;padding:8px 7px}.topp a.hjem{font-size:14px}.pille{padding:4px 6px;font-size:15px}.diplom h1{font-size:30px}.skilt{font-size:15px;padding-left:9px;padding-right:9px}.stopp{transform:translateX(calc(sin(var(--i)*1.15)*24vw))}}
+@media (max-width:345px){.topp{gap:3px;padding:8px 7px}.topp a.hjem{font-size:14px}.pille{padding:4px 6px;font-size:15px}.diplom h1{font-size:30px}.skilt{font-size:15px;padding-left:9px;padding-right:9px}}
 .fk b{hyphens:auto;overflow-wrap:break-word;min-width:0}
 .otittel small{white-space:nowrap;flex:none}.otittel>span:first-child{min-width:0}
 /* Samfunnsfag: kart, flagg, kilder og årsakskjeder (js/kart.js) */

@@ -7,7 +7,7 @@
 /* ---------- Felles ---------- */
 .sidetopp{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .blad{display:flex;gap:14px}.blad a{color:var(--paas);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:16px}
-.phode{flex-wrap:wrap}.phode>div{flex:1 1 150px}.omkn{font-size:17px;min-height:46px}
+.phode{flex-wrap:wrap}.phode>div{flex:1 1 150px}.omkn2{display:flex;flex-wrap:wrap;gap:10px}.omkn{font-size:17px;min-height:46px}.boklenke{margin:-4px 0 14px}.boklenke a{color:var(--paa);min-height:44px;display:inline-flex;align-items:center;font-size:17px}
 @media (max-width:760px){.fagvalg{grid-template-columns:repeat(var(--fs,3),minmax(0,1fr))}}
 .kursvalg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;color:var(--paa)}
 .kursvalg button{min-height:44px;min-width:58px;padding:4px 14px;border:var(--bk) solid var(--kant);border-radius:99px;background:var(--kort);color:var(--ink);font-weight:var(--fet)}.kursvalg button[aria-pressed=true]{background:var(--gul);color:var(--gult)}

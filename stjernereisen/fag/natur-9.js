@@ -574,7 +574,7 @@ lag({
 Object.assign(FIG, {
   b9na: () => rad([[F.atom("Na", { ytre: true }), "natrium: 2, 8, 1"], [F.atom("Cl", { ytre: true }), "klor: 2, 8, 7"], [F.atom("Ne", { ytre: true }), "neon: 2, 8"]], 108),
   b9na1: () => F.atom("Na", { ytre: true }), b9mg: () => F.atom("Mg", { ytre: true }), b9ne: () => F.atom("Ne", { ytre: true }), b9naion: () => F.atom("Na", { ladning: 1 }), b9s: () => F.atom("S", { ytre: true }),
-  b9tab: () => F.tabell([["", "Ionebinding", "Kovalent", "Metallbinding"], ["Mellom", "metall og ikke-metall", "ikke-metaller", "metallatomer"], ["Elektronene", "flyttes", "deles i par", "beveger seg fritt"], ["Eksempel", "NaCl", "H₂O", "Cu"], ["Leder strøm", "smeltet eller løst", "som regel ikke", "ja"]]),
+  b9tab: () => F.tabell([["Binding", "Elektronene", "Leder strøm"], ["Ionebinding (NaCl)", "flyttes", "smeltet eller løst"], ["Kovalent (H₂O)", "deles i par", "som regel ikke"], ["Metallbinding (Cu)", "er frie", "ja"]]),
   b9gitter: () => F.bilde("saltgitter", {}), b9metall: () => F.bilde("metallbinding", {}), b9kov: () => F.bilde("kovalent", {}), b9losn: () => F.bilde("losning", {}),
   b9lewis: () => rad([[F.lewis("vann"), "enkeltbindinger"], [F.lewis("karbondioksid"), "dobbeltbindinger"], [F.lewis("nitrogen"), "trippelbinding"]], 112),
   b9pt: () => F.periodesystem({}),
@@ -723,5 +723,487 @@ Bindingen i NaCl # ionebinding # kovalent|metallbinding|ingen
 Bindingen i kobber # metallbinding # kovalent|ionebinding|ingen
 Formelen til kalsiumklorid # CaCl₂ # CaCl|Ca₂Cl|CaCl₃
 Formelen til magnesiumoksid # MgO # Mg₂O|MgO₂|Mg₂O₃`
+});
+
+/* ============================== FORBRENNING ============================== */
+Object.assign(FIG, {
+  f9lik: () => F.steg(["\\text{CH}_4+2\\,\\text{O}_2\\rightarrow \\text{CO}_2+2\\,\\text{H}_2\\text{O}"]),
+  f9boks: () => rad([[F.partikkelboks({ CH4: 1, O2: 2 }, { b: 150 }), "før: 1 C, 4 H, 4 O"], [F.partikkelboks({ CO2: 1, H2O: 2 }, { b: 150 }), "etter: 1 C, 4 H, 4 O"]], 150),
+  f9masse: () => F.tabell([["Før", "Etter"], ["metan: 16 g", "karbondioksid: 44 g"], ["oksygen: 64 g", "vann: 36 g"], ["til sammen: 80 g", "til sammen: 80 g"]]),
+  f9full: () => F.tabell([["", "Nok oksygen", "For lite oksygen"], ["Flammen", "blå og ren", "gul og sotete"], ["Produkter", "CO₂ og vann", "CO, sot og vann"], ["Varme", "mest", "mindre"]]),
+  f9flyt: () => F.flyt(["Brensel + oksygen", "Forbrenning", "Oksider + energi"], { farger: ["gronn", "rod", "bla"] }),
+  f9kjede: () => F.energikjede([["bensin", "kjemisk energi"], ["bil", "bevegelsesenergi"]], { tap: true }),
+  f9san: () => F.sankey({ inn: ["bensin", 100], ut: [["bevegelse", 25, true], ["varme", 75]], ting: "bil" }),
+  f9lys: () => F.bilde("forbrenning", {}), f9tre: () => F.bilde("branntrekant", {}), f9rust: () => F.bilde("rust", {}), f9mg: () => F.steg(["2\\,\\text{Mg}+\\text{O}_2\\rightarrow 2\\,\\text{MgO}"])
+});
+const BAL9 = [
+  [1, ["H2", "O2"], ["H2O"], [2, 1, 2], ["hydrogen", "oksygen", "vann"], "hydrogen brenner"], [1, ["Mg", "O2"], ["MgO"], [2, 1, 2], ["magnesium", "oksygen", "magnesiumoksid"], "magnesium brenner"], [1, ["C", "O2"], ["CO"], [2, 1, 2], ["karbon", "oksygen", "karbonmonoksid"], "karbon brenner med for lite oksygen"], [1, ["CO", "O2"], ["CO2"], [2, 1, 2], ["karbonmonoksid", "oksygen", "karbondioksid"], "karbonmonoksid brenner"], [1, ["Cu", "O2"], ["CuO"], [2, 1, 2], ["kobber", "oksygen", "kobberoksid"], "kobber reagerer med oksygen"],
+  [2, ["CH4", "O2"], ["CO2", "H2O"], [1, 2, 1, 2], ["metan", "oksygen", "karbondioksid", "vann"], "metan (naturgass) brenner"], [2, ["Na", "O2"], ["Na2O"], [4, 1, 2], ["natrium", "oksygen", "natriumoksid"], "natrium reagerer med oksygen"], [2, ["Ca", "O2"], ["CaO"], [2, 1, 2], ["kalsium", "oksygen", "kalsiumoksid"], "kalsium reagerer med oksygen"],
+  [3, ["Al", "O2"], ["Al2O3"], [4, 3, 2], ["aluminium", "oksygen", "aluminiumoksid"], "aluminium reagerer med oksygen"], [3, ["Fe", "O2"], ["Fe3O4"], [3, 2, 1], ["jern", "oksygen", "jernoksid"], "jern brenner"], [3, ["C2H4", "O2"], ["CO2", "H2O"], [1, 3, 2, 2], ["eten", "oksygen", "karbondioksid", "vann"], "eten brenner"], [3, ["C2H6O", "O2"], ["CO2", "H2O"], [1, 3, 2, 3], ["etanol", "oksygen", "karbondioksid", "vann"], "etanol brenner"],
+  [4, ["C3H8", "O2"], ["CO2", "H2O"], [1, 5, 3, 4], ["propan", "oksygen", "karbondioksid", "vann"], "propan brenner"], [4, ["C6H12O6", "O2"], ["CO2", "H2O"], [1, 6, 6, 6], ["glukose", "oksygen", "karbondioksid", "vann"], "glukose brukes i cellene dine"], [4, ["C5H12", "O2"], ["CO2", "H2O"], [1, 8, 5, 6], ["pentan", "oksygen", "karbondioksid", "vann"], "pentan brenner"], [4, ["CH4", "O2"], ["CO", "H2O"], [2, 3, 2, 4], ["metan", "oksygen", "karbonmonoksid", "vann"], "metan brenner med for lite oksygen"],
+  [5, ["C2H6", "O2"], ["CO2", "H2O"], [2, 7, 4, 6], ["etan", "oksygen", "karbondioksid", "vann"], "etan brenner"], [5, ["C2H2", "O2"], ["CO2", "H2O"], [2, 5, 4, 2], ["etyn", "oksygen", "karbondioksid", "vann"], "etyn (acetylen) brenner"], [5, ["C7H16", "O2"], ["CO2", "H2O"], [1, 11, 7, 8], ["heptan", "oksygen", "karbondioksid", "vann"], "heptan i bensin brenner"], [5, ["CH4O", "O2"], ["CO2", "H2O"], [2, 3, 2, 4], ["metanol", "oksygen", "karbondioksid", "vann"], "metanol brenner"]
+];
+const likn = b => { const s = (l, d) => l.map((f, i) => (b[3][i + d] > 1 ? b[3][i + d] + " " : "") + kjem(f)).join(" + "); return `${s(b[1], 0)} → ${s(b[2], b[1].length)}`; };
+const balQ9 = (r, n) => { const b = r.av(BAL9.filter(x => x[0] <= n && x[0] >= n - 1)); return { type: "balanser", sp: `Balanser likningen: **${b[5]}**.`, venstre: b[1], hoyre: b[2], svar: b[3], navn: b[4], tell: n < 5, losning: `${likn(b)}. Tell atomene på hver side: Det skal være like mange av hvert slag.`, hint: b[2].length > 1 ? "Ta karbon først, så hydrogen og til slutt oksygen." : "Tell oksygenatomene på hver side først." }; };
+// Massebevaring: [brensel, g, oksygen, g, produkt 1, g, produkt 2, g]
+const MB = [["metan", 16, 64, "karbondioksid", 44, "vann", 36], ["propan", 44, 160, "karbondioksid", 132, "vann", 72], ["etanol", 46, 96, "karbondioksid", 88, "vann", 54], ["karbon", 12, 32, "karbondioksid", 44], ["hydrogen", 4, 32, "vann", 36], ["magnesium", 48.6, 32, "magnesiumoksid", 80.6], ["glukose", 180, 192, "karbondioksid", 264, "vann", 108], ["eten", 28, 96, "karbondioksid", 88, "vann", 36]];
+const masseQ9 = (r, n) => {
+  const x = r.av(MB), k = r.av(n < 3 ? [1, 2] : [.5, 1.5, 2, 2.5, 3, 5, 10]), g = x.map(v => typeof v === "number" ? rund(v * k, 1) : v), to = g.length > 5, inn = [[g[0], g[1]], ["oksygen", g[2]]], ut = [[g[3], g[4]], ...(to ? [[g[5], g[6]]] : [])], alle = [...inn, ...ut], h = n < 3 && !to ? alle[2] : r.av(alle), si = l => og(l.map(([a, b]) => `${tall(b)} g ${a}`)), S = rund(g[1] + g[2], 1), venstre = inn.includes(h), andre = (venstre ? inn : ut).filter(y => y !== h);
+  if (n > 3 && r.sjanse(.5)) { const f = r.av([.25, .5, 1.5, 2, 3, 4, 5].filter(q => q !== 1)), a = rund(g[1] * f, 2), sv = rund(g[4] * f, 2); return regn1(`Når ${tall(g[1])} g ${g[0]} brenner helt, dannes ${tall(g[4])} g ${g[3]}. Hvor mye ${g[3]} dannes av **${tall(a)} g ${g[0]}**?`, sv, "g", `Forholdet mellom massene er alltid det samme. $${tall(a)}:${tall(g[1])}=${tall(f)}$. $${tall(g[4])}\\cdot ${tall(f)}=${tall(sv)}$ g.`, { tol: rund(sv * .01, 2), hint: "Hvor mange ganger så mye brensel er det? Da blir det like mange ganger så mye produkt." }); }
+  return regn1(`${stor1(g[0])} brenner helt i oksygen. ${venstre ? `${stor1(si(andre))} reagerer, og det dannes ${si(ut)}. Hvor mye **${h[0]}** reagerte?` : andre.length ? `${si(inn)} reagerer. Det dannes ${si(andre)}. Hvor mye **${h[0]}** dannes?` : `${si(inn)} reagerer. Hvor mye **${h[0]}** dannes?`}`, h[1], "g", `Massen er den samme før og etter. ${venstre ? `Etter: $${ut.map(y => tall(y[1])).join("+")}=${tall(S)}$ g. $${tall(S)}-${tall(andre[0][1])}=${tall(h[1])}$ g.` : `Før: $${tall(g[1])}+${tall(g[2])}=${tall(S)}$ g.${andre.length ? ` $${tall(S)}-${tall(andre[0][1])}=${tall(h[1])}$ g.` : ""}`}`, { hint: "Legg sammen alt på den siden der du kjenner alle massene. Den andre siden veier like mye." });
+};
+const tellQ9 = (r, n) => { const b = r.av(BAL9.filter(x => x[0] <= n && x[0] >= n - 2)), a = r.sjanse(.5) ? "O" : r.av(Object.keys(atomer(b[1][0]))), m = b[1].reduce((s, f, i) => s + (atomer(f)[a] || 0) * b[3][i], 0), nv = { O: "oksygenatomer", C: "karbonatomer", H: "hydrogenatomer" }[a] || a + "-atomer"; return regn1(`Se på likningen:\n\n${likn(b)}\n\nHvor mange **${nv}** er det på hver side?`, m, undefined, `Gang tallet foran med det lille tallet: ${b[1].map((f, i) => (atomer(f)[a] || 0) ? `$${b[3][i]}\\cdot ${atomer(f)[a]}=${atomer(f)[a] * b[3][i]}$ i ${kjem(f)}` : "").filter(Boolean).join(" og ")}. Til sammen ${m}. Det samme skal stå på høyre side.`, { hint: "Tallet foran gjelder hele formelen. Det lille tallet gjelder bare atomet foran det." }); };
+lag({
+  id: "nf9-forbrenning", kap: "Kjemi", navn: "Forbrenning", ikon: "🔥", om: "Hva som skjer når noe brenner, hvor massen tar veien, og hvorfor det betyr så mye.",
+  forklar: () => [
+    { t: "Et stearinlys på 200 g brenner til det nesten er borte. **Hvor ble det av massen?** Den har ikke forsvunnet. Den svever rundt i rommet som usynlige gasser. Vi skal finne ut hvilke." },
+    { t: "**Forbrenning** er en kjemisk reaksjon der et stoff reagerer med oksygen og avgir energi som varme og lys. Produktene kalles **oksider**. Trykk på delene av lyset. Det er ikke stearinen i fast form som brenner, men **dampen** rundt veken.", f: F.bilde("forbrenning", { utforsk: true }) },
+    { t: "Stoffer med karbon og hydrogen gir **karbondioksid og vann**. Her er metan, som er mesteparten av naturgassen. Ett molekyl metan trenger to molekyler oksygen. Tell atomene i boksene: Ingen er borte, de har bare byttet partner.", f: FIG.f9boks() + FIG.f9lik() },
+    { t: "Derfor er **massen bevart**. 16 g metan reagerer med 64 g oksygen. Før: $16+64=80$ g. Etter: 44 g karbondioksid, så resten må være vann: $80-44=36$ g. Merk at produktene veier **mer** enn metanet, fordi oksygenet fra lufta er med.", f: FIG.f9masse() },
+    { t: "**Slik balanserer du** " + kjem("C3H8 + O2 -> CO2 + H2O") + ": Ta karbon først (3, så 3 " + kjem("CO2") + "), så hydrogen (8, så 4 " + kjem("H2O") + "), og oksygen til slutt. Høyre side har $3\\cdot 2+4\\cdot 1=10$ oksygenatomer. Det er 5 " + kjem("O2") + ". Svar: " + kjem("C3H8 + 5 O2 -> 3 CO2 + 4 H2O") + "." },
+    { t: "Er det **for lite oksygen**, får ikke alt karbonet to oksygenatomer hver. Da dannes **karbonmonoksid**, CO, og svart sot. CO er giftig, og du kan verken se eller lukte gassen. Den setter seg på de røde blodcellene og tar plassen til oksygenet. Derfor skal grill og primus aldri brukes inne eller i telt.", f: FIG.f9full() },
+    { t: "En brann trenger tre ting: **brensel, oksygen og nok varme**. Fjern én, og den slukker. Et lokk stenger ute oksygenet, vann tar bort varmen, og en branngate fjerner brenselet. Trykk på sidene.", f: F.bilde("branntrekant", { utforsk: true }) },
+    { t: "**Betydningen er enorm.** Bål ga mennesker varme, lys og kokt mat. Forbrenning driver biler, fly og kraftverk. Men når olje, kull og gass brenner, øker mengden " + kjem("CO2") + " i lufta, og det varmer opp jorda. I bilen blir dessuten det meste av energien til varme.", f: FIG.f9san() },
+    { t: "I cellene dine foregår **celleånding**: Glukose og oksygen blir til karbondioksid og vann, akkurat som ved forbrenning, men langsomt og uten flamme. **Rust** er også en langsom reaksjon med oksygen.\n\n**Vanlig misforståelse:** «Det som brenner, blir borte.» Atomene er alltid like mange." }
+  ],
+  Q: `1 # Hvilken gass i lufta trengs for at noe skal brenne? # oksygen # nitrogen|karbondioksid|argon # Omtrent 21 % av lufta er oksygen. Forbrenning er en reaksjon med oksygen.
+1 # Hva dannes når stearin brenner med nok oksygen? # karbondioksid og vann # nitrogen og vann|bare varme og lys|oksygen og hydrogen # Stearin inneholder karbon og hydrogen. De går sammen med oksygen til karbondioksid og vann.
+1 # Hva er det som brenner i et stearinlys? # damp av stearin # den faste stearinen|bare veken|lufta alene # Varmen smelter stearinen, veken suger den opp, og så fordamper den. Det er dampen som brenner. # Tenk på hva som må blande seg med oksygen. # f9lys
+1 # Hvilke tre ting må til for at det skal brenne? # brensel, oksygen og varme # brensel, vann og lys|oksygen, vind og sollys|varme, nitrogen og ved # Dette kalles branntrekanten. Mangler én side, slukker brannen.
+1 # Hvorfor slukker et lys når du setter et glass over? # Oksygenet blir brukt opp # Lyset blir for varmt|Stearinen forsvinner|Glasset suger til seg varmen # Når det er for lite oksygen igjen i glasset, stopper reaksjonen.
+1 # Hva betyr **massebevaring** i en kjemisk reaksjon? # Stoffene veier like mye før og etter # Stoffene blir lettere|Stoffene blir tyngre|Brenselet veier like mye hele tiden # Atomene blir bare satt sammen på nye måter. Ingen forsvinner.
+1 # Hva heter forbindelser mellom oksygen og ett annet grunnstoff? # oksider # klorider|sulfater|metaller # Karbondioksid, magnesiumoksid og jernoksid er oksider.
+1 # Hvorfor er karbonmonoksid ekstra farlig? # Du kan verken se eller lukte gassen # Gassen er brennende varm|Gassen er alltid svart|Gassen lager en høy lyd # CO er fargeløs og luktfri. Den hindrer blodet i å frakte oksygen.
+2 # Likningen skal vise at magnesium brenner. Hvor mange magnesiumatomer trengs for hvert oksygenmolekyl? # 2 # 1|4|3 # Oksygenmolekylet har to oksygenatomer, og hvert av dem går sammen med ett magnesiumatom. # Se på tallet foran Mg. # f9mg
+2 # Ståltråd blir **tyngre** når den gløder i luft. Hvorfor? # Oksygen har bundet seg til jernet # Jernet har tatt opp varme som veier|Jernatomene er blitt større|Vekta viser feil når noe er varmt # Jern og oksygen danner jernoksid. Massen til oksygenet kommer i tillegg.
+2 # Hvorfor kan du slukke fett som brenner i en gryte, med et lokk? # Lokket stenger ute oksygenet # Lokket gjør fettet kaldt med en gang|Lokket fjerner brenselet|Lokket gir mer trykk # Ta gryta av varmen også. Bruk aldri vann på brennende fett: Vannet blir til damp i et øyeblikk og sprer fettet.
+2 # Hva er forskjellen på fullstendig og ufullstendig forbrenning? # Om det er nok oksygen # Om det brenner ute eller inne|Om flammen er høy eller lav|Om det er dag eller natt # Med nok oksygen får alt karbonet to oksygenatomer. Med for lite dannes CO og sot. #  # f9full
+2 # En flamme er gul og lager mye sot. Hva tyder det på? # at det er for lite oksygen # at det er for mye oksygen|at brenselet er tomt|at det bare dannes vann # Den gule fargen kommer fra glødende sotpartikler, altså karbon som ikke er brent.
+2 # Hvilket stoff går **inn** i forbrenningen av metan? # oksygen # karbondioksid|vann|karbonmonoksid # Reaktantene står til venstre for pila: metan og oksygen. Karbondioksid og vann er produkter. #  # f9lik
+2 # Hva har celleånding og et bål til felles? # Begge bruker oksygen og frigjør energi # Begge lager oksygen|Begge trenger en flamme|Begge skjer bare i planter # I cellene går reaksjonen i mange små trinn, så energien kan brukes av kroppen.
+2 # Hvilken side av branntrekanten fjerner en branngate i skogen? # brenselet # oksygenet|varmen|ingen av dem # Når trær og busker er fjernet i et belte, har ikke brannen noe å brenne der. #  # f9tre
+3 # Hvor kommer oksygenet i $\\text{CO}_2$ fra når ved brenner? # mest fra lufta # bare fra veden|fra flammen|fra karbonet # Ved inneholder litt oksygen, men det meste som trengs, kommer fra lufta.
+3 # Hvilken likning er riktig balansert? # $\\text{CH}_4+2\\,\\text{O}_2\\rightarrow \\text{CO}_2+2\\,\\text{H}_2\\text{O}$ # $\\text{CH}_4+\\text{O}_2\\rightarrow \\text{CO}_2+\\text{H}_2\\text{O}$|$\\text{CH}_4+2\\,\\text{O}_2\\rightarrow \\text{CO}_2+\\text{H}_2\\text{O}$|$\\text{CH}_4+3\\,\\text{O}_2\\rightarrow \\text{CO}_2+2\\,\\text{H}_2\\text{O}$ # Tell: 1 C, 4 H og 4 O på hver side. # Tell hydrogen og oksygen på begge sider.
+3 # Hvorfor kan du ikke balansere en likning ved å endre de små tallene i formlene? # Da blir det et annet stoff # Da blir tallene for store|Da blir likningen for kort|Små tall kan ikke leses # $\\text{H}_2\\text{O}$ er vann, men $\\text{H}_2\\text{O}_2$ er hydrogenperoksid. Bare tallene foran formlene kan endres.
+3 # Et bål på 5 kg ved etterlater 0,1 kg aske. Hva har skjedd med resten? # Det er blitt til gasser som blandet seg med lufta # Det er blitt til ren energi|Det er trukket ned i bakken|Det er sluttet å finnes # Karbondioksid, vanndamp og røyk har masse. Samler man alt, og tar med oksygenet, stemmer regnskapet.
+3 # Hvorfor blir det dugg på innsiden av et kaldt glass som holdes over en flamme? # Det dannes vanndamp når brenselet brenner # Glasset lekker vann|Flammen drar fuktighet ut av glasset|Oksygen blir til vann når det blir kaldt # Hydrogenet i brenselet går sammen med oksygen til vann. Dampen kondenserer på det kalde glasset.
+3 # Hvorfor er det viktig med en CO-varsler i en hytte med gassovn? # Mennesker kan ikke merke CO selv # CO lukter så sterkt at den må fjernes|CO kan slukke ovnen|Uten varsler virker ikke gassen # Den som er forgiftet, blir trøtt og uklar før det går opp for noen hva som er galt.
+3 # Hva er det **viktigste** miljøproblemet når vi brenner olje og kull? # Mengden karbondioksid i lufta øker # Lufta går tom for oksygen|Det dannes for mye regnvann|Jorda blir lettere # Karbonet har ligget lagret i millioner av år. Når det slippes ut, forsterkes drivhuseffekten. Det lærer du mer om på 10. trinn.
+4 # Hvorfor blir karbondioksiden fra 1 kg bensin over 3 kg? # Oksygen fra lufta blir med i molekylene # Bensin utvider seg når den brenner|Bensin inneholder skjult karbondioksid|Gasser veier mer enn væsker # Hvert karbonatom (masse 12) får to oksygenatomer (masse 32). Det meste av massen i CO₂ er altså oksygen.
+4 # Støv av mel i lufta kan eksplodere, men en pose mel brenner dårlig. Hvorfor? # Støvet har kontakt med oksygen på alle sider # Støv er et annet stoff enn mel|Mel i poser er alltid vått|Støvet er mye varmere # Stor overflate gir mange kollisjoner med oksygen samtidig. Derfor går reaksjonen svært fort.
+4 # Hvorfor gir hydrogen som drivstoff ingen CO₂ fra eksosrøret? # Det finnes ikke karbon i hydrogen # Hydrogen trenger ikke oksygen|Karbondioksiden blir igjen i tanken|Hydrogen brenner uten varme # $2\\,\\text{H}_2+\\text{O}_2\\rightarrow 2\\,\\text{H}_2\\text{O}$. Men det kan bli utslipp når hydrogenet lages.
+4 # Hvorfor starter ikke ved å brenne av seg selv i romtemperatur? # Bindinger må brytes før nye kan dannes # Ved inneholder ikke energi|Det er for lite oksygen i vanlig luft|Ved er et ikke-brennbart stoff # Reaksjonen trenger en startenergi. Når den først er i gang, gir den selv nok varme til å fortsette.
+4 # Et lukket kar med lys, luft og vekt under veies før og etter at lyset har brent. Hva viser vekta? # Det samme hele tiden # Mindre, for lyset blir kortere|Mer, for det dannes gass|Null når lyset slukker # Alt som dannes, blir i karet. Derfor er massen den samme.
+4 # Hva er det beste argumentet for at rusting ligner forbrenning? # Et stoff reagerer med oksygen og danner oksid # Begge deler gir synlige flammer|Begge deler skjer bare ved høy varme|Rust og aske er samme stoff # Forskjellen er farten. Ved rusting avgis varmen så langsomt at du ikke merker den. #  # f9rust
+5 # I hvilket tilfelle dannes det mest CO? # Kull gløder i et rom med lite luft # Hydrogen brenner i ren oksygen|Metan brenner med rikelig luft|Magnesium brenner i luft # Det må være karbon i brenselet og for lite oksygen. De to andre stoffene har ikke karbon, og metan har nok luft.
+5 # 12 g karbon reagerer med 16 g oksygen. Hva blir produktet? # Bare karbonmonoksid # Bare karbondioksid|Karbondioksid og vann|Karbon og oksygen hver for seg # Karbon har masse 12 og oksygen 16 per atom. Forholdet er ett til ett, altså CO. For CO₂ trengs 32 g. # Hvor mange oksygenatomer blir det per karbonatom?
+5 # Hvorfor regnes ved ofte som mindre belastende for klimaet enn kull, selv om begge gir CO₂? # Trær som vokser opp igjen, tar opp CO₂ # Ved gir bare vanndamp når den brenner|Kull inneholder ikke karbon|Røyk fra ved er alltid ren # Karbonet i treet kom nylig fra lufta. Men det tar mange år før nye trær har tatt opp like mye, så regnestykket er omdiskutert.
+5 # Bilmotorer slapp tidligere ut mye CO. En katalysator fikk utslippet kraftig ned. Hva gjør den? # Hjelper CO å reagere videre til CO₂ # Samler CO i en tank under bilen|Gjør CO om til rent karbon og vann|Kjøler CO ned til den blir flytende # Katalysatoren får reaksjonen til å gå fortere uten selv å bli brukt opp. Utslippet av CO₂ blir ikke borte.`,
+  P: `1 # Det dannes vann når stearin brenner # Det dannes bare røyk når stearin brenner
+1 # Atomene blir ikke borte når noe brenner # Atomene i veden slutter å finnes når veden brenner
+2 # Produktene kan veie mer enn brenselet # Produktene veier alltid mindre enn brenselet
+2 # Karbonmonoksid er luktfri # Du kan lukte karbonmonoksid i god tid
+3 # Tall foran formlene kan endres når du balanserer # De små tallene i formlene kan endres når du balanserer
+3 # Vann må aldri helles på brennende fett # Vann er det tryggeste å bruke på brennende fett
+4 # Celleånding gir karbondioksid og vann # Celleånding gir oksygen og sukker
+4 # Å starte en forbrenning krever energi # Brennbare stoffer tar alltid fyr med en gang de møter oksygen
+5 # Hydrogen som brenner, gir vann # Alt som brenner, gir karbondioksid`,
+  B: `1 # forbrenning # reaksjon med oksygen som avgir varme og lys
+1 # brensel # stoffet som brenner
+1 # oksid # forbindelse mellom oksygen og et annet grunnstoff
+2 # reaktant # stoff som er med ved starten av en reaksjon
+2 # produkt # stoff som dannes i en reaksjon
+2 # sot # små partikler av karbon som ikke er brent
+3 # fullstendig forbrenning # alt karbonet blir til karbondioksid
+3 # ufullstendig forbrenning # det er for lite oksygen, og CO og sot dannes
+3 # massebevaring # massen er like stor før og etter reaksjonen
+4 # eksoterm reaksjon # reaksjon som avgir energi til omgivelsene
+4 # celleånding # glukose og oksygen gir energi til cellene
+5 # katalysator # stoff som får en reaksjon til å gå fortere uten å brukes opp`,
+  K: `1 # Slik brenner et stearinlys. Sett i rekkefølge. # Stearinen smelter|Veken suger opp væska|Stearinen fordamper|Dampen reagerer med oksygen|Det dannes CO₂ og vanndamp # Stearinen må bli gass før den kan blande seg med oksygen og brenne. #
+3 # Balanser forbrenningen av propan. Sett stegene i rekkefølge. # Skriv formlene for alle stoffene|Balanser karbon|Balanser hydrogen|Balanser oksygen|Tell alle atomene en gang til # Oksygen tas til slutt fordi det finnes i begge produktene, men alene i O₂.
+4 # Sorter etter hvor mye oksygen ett molekyl trenger for å brenne helt, minst først. # CO|CH₄|C₂H₄|C₃H₈|C₆H₁₂O₆ # Antall O₂ per molekyl: 0,5, 2, 3, 5 og 6.`,
+  Y: `1 # Når noe brenner, reagerer det med [oksygen|nitrogen|vann], og det avgis [energi|kulde|salt]. # Det er selve kjennetegnet på forbrenning.
+2 # Karbon og hydrogen i brenselet blir til [karbondioksid|oksygen|nitrogen] og [vann|salt|metan]. # Atomene finner nye partnere.
+3 # For lite oksygen gir [karbonmonoksid|hydrogen|edelgass], som er [giftig og luktfri|giftig og illeluktende|ufarlig]. # Derfor trengs en CO-varsler der noe brenner inne.
+3 # Når du balanserer, endrer du tallene [foran|inni|etter] formlene. Da blir det like mange [atomer|molekyler|stoffer] av hvert slag på begge sider. # Antall molekyler kan godt være ulikt.
+4 # En reaksjon som avgir varme, er [eksoterm|endoterm|elektrisk]. Den trenger likevel [startenergi|kulde|lys] for å komme i gang. # En fyrstikk må strykes før den tar fyr.
+5 # Finfordelt stoff brenner [fortere|saktere|ikke], fordi [overflaten er større|massen er større|det er kaldere]. # Flere partikler kan treffe oksygen samtidig.`,
+  S: [
+    { n: [1, 3], sp: "Er dette forbrenning eller ikke?", k: ["Forbrenning", "Ikke forbrenning"], hint: "Reagerer stoffet med oksygen og gir varme og lys?", t: `0 # et bål
+0 # bensin i en bilmotor
+0 # et stearinlys
+0 # gass på en komfyr
+0 # en skogbrann
+0 # en fyrstikk som er tent
+1 # is som smelter # Smelting er en faseovergang, ikke en kjemisk reaksjon.
+1 # sukker som løses i te
+1 # en panneovn som gløder # Metalltråden blir varm av strøm. Den brenner ikke opp.
+1 # vann som koker
+1 # en lyspære (LED) som lyser
+1 # sola som skinner # Sola får energien fra kjernereaksjoner, ikke fra forbrenning.` },
+    { n: [2, 5], sp: "Hvilken side av branntrekanten fjernes?", k: ["Brensel", "Oksygen", "Varme"], hint: "Hva er borte etterpå?", t: `0 # Gasskranen skrus igjen
+0 # Trær hugges i et belte foran skogbrannen
+0 # Veden tas ut av peisen
+1 # Et branntøy legges tett over flammene # Tøyet stenger ute lufta.
+1 # Lokket legges på gryta
+1 # Sand dekker bålet
+1 # Rommet fylles med karbondioksid
+2 # Vann sprøytes på et brennende hus # Vannet bruker mye energi på å fordampe.
+2 # Bålet spyles med hageslangen
+2 # Glørne kjøles med vann` },
+    { n: [3, 5], sp: "Hører stoffet til før eller etter pila når metan brenner?", k: ["Reaktant", "Produkt", "Er ikke med"], hint: "Metan reagerer med oksygen.", antall: 5, t: `0 # metan
+0 # oksygen
+1 # karbondioksid
+1 # vann
+2 # klor
+2 # natrium
+2 # helium
+2 # gull` }
+  ],
+  I: [{ b: "forbrenning", n: [1, 4], sp: "Hva viser spørsmålstegnet?", d: `1 # oksygen # oksygen fra lufta # trekkes inn til flammen nedenfra og brukes opp
+1 # flamme # flammen # stedet der dampen reagerer med oksygen
+1 # veke # veken # suger opp flytende stearin
+2 # smelte # den smeltede stearinen # er væske som skal videre opp
+2 # co2 # karbondioksid # produktet som inneholder karbonet fra stearinen
+2 # vann # vanndamp # produktet som inneholder hydrogenet fra stearinen
+2 # stearin # den faste stearinen # er brenselet før det har smeltet` },
+  { b: "branntrekant", n: [1, 3], sp: "Hvilken del av branntrekanten er dette?", d: `1 # varme # varmen # tas bort når du bruker vann på et bål
+1 # oksygen # oksygenet # stenges ute når du legger lokk på
+1 # brensel # brenselet # fjernes når gasskranen stenges
+1 # flamme # flammen # finnes bare når alle de tre andre er til stede` }],
+  X: [[3.4, 1, 5, balQ9], [2.6, 1, 5, masseQ9], [1.6, 2, 5, tellQ9]], V: { I: 1.6 },
+  rask: `Gass som trengs for å brenne # oksygen # nitrogen|helium|metan
+Produkter når metan brenner # CO₂ og vann # CO₂ og salt|O₂ og vann|N₂ og vann
+For lite oksygen gir # CO # O₂|N₂|H₂
+Karbon som ikke er brent # sot # aske|rust|damp
+Stoffet som brenner # brensel # produkt|oksid|katalysator
+Stoff før pila # reaktant # produkt|oksid|ion
+Stoff etter pila # produkt # reaktant|brensel|flamme
+Lokk på gryta fjerner # oksygen # varme|brensel|masse
+Vann på bålet fjerner # varme # oksygen|brensel|masse
+Masse før og etter # like stor # mindre|større|null
+Reaksjon som avgir varme # eksoterm # endoterm|statisk|nøytral
+Hydrogen som brenner, gir # vann # CO₂|sot|salt`
+});
+
+/* ============================== SYRER OG BASER ============================== */
+const kolbe = (ind, ph, b = 130) => F.utstyr("erlenmeyerkolbe", { fyll: .65, farge: F.indikator(ind, ph), b, alt: "Kolbe med en farget løsning" });
+Object.assign(FIG, {
+  s9skala: () => F.bilde("phskala", { navn: true }), s9rk: () => rad([[kolbe("rodkal", 2), "sitronsaft"], [kolbe("rodkal", 7), "vann"], [kolbe("rodkal", 9), "natron"]], 104),
+  s9ti: () => F.tabell([["pH", "Hvor surt sammenlignet med vann"], ["7", "likt"], ["6", "10 ganger surere"], ["5", "100 ganger surere"], ["4", "1000 ganger surere"], ["3", "10 000 ganger surere"]]),
+  s9noyt: () => F.flyt(["syre", "+ base", "salt + vann"], { farger: ["rod", "bla", "gronn"] }) + F.steg(["\\text{HCl}+\\text{NaOH}\\rightarrow \\text{NaCl}+\\text{H}_2\\text{O}", "\\text{H}^++\\text{OH}^-\\rightarrow \\text{H}_2\\text{O}"]),
+  s9ets: () => F.fare("etsende"), s9helse: () => F.fare("helsefare"),
+  s9mange: () => F.tabell([["", "Mye syre i vannet", "Lite syre i vannet"], ["Sterk syre (saltsyre)", "svært lav pH", "ganske lav pH"], ["Svak syre (eddiksyre)", "ganske lav pH", "litt under 7"]]),
+  s9btb3: () => kolbe("btb", 3), s9btb7: () => kolbe("btb", 7), s9btb10: () => kolbe("btb", 11), s9fen: () => kolbe("fenol", 11),
+  s9kurve: () => F.graf({ x: [0, 20], y: [0, 14], steg: 5, stegY: 2, h: 250, xnavn: "Tilsatt base (mL)", ynavn: "pH", f: [{ f: x => 7 + 5.4 * Math.tanh((x - 10) * 1.1) + (x - 10) * .06, farge: "bla" }] })
+});
+const HV9 = { sitron: ["sitronsaft", 2.2], cola: ["cola", 2.5], eddik: ["eddik", 2.8], tomat: ["tomat", 4.3], kaffe: ["kaffe", 5], melk: ["melk", 6.7], vann: ["rent vann", 7], sjovann: ["sjøvann", 8.1], natron: ["natron i vann", 8.3], sape: ["såpe", 9.8], salmiakk: ["salmiakk", 11.5], avlop: ["avløpsåpner", 13.8] };
+const phQ = (r, n) => {
+  const v = velg(r, [[n < 4 ? 3 : 1.5, 1], [n > 1 ? 3 : 0, 2], [n < 3 ? 2 : 0, 3], [n > 1 ? 2 : 1, 4]]);
+  if (v === 1) { let l; do l = r.trekk(Object.keys(HV9), 4); while (l.some((a, i) => l.some((b, j) => i < j && Math.abs(HV9[a][1] - HV9[b][1]) < (n < 3 ? .9 : .45)))); const s = [...l].sort((a, b) => HV9[a][1] - HV9[b][1]), sur = r.sjanse(.5), sv = sur ? s[0] : s[3]; return { type: "valg", sp: `Hvilket stoff har **${sur ? "lavest" : "høyest"}** pH?`, fig: rad(l.map(k => [F.hverdagsstoff(k, { b: 90 }), HV9[k][0]]), 80), svar: HV9[sv][0], feil: l.filter(k => k !== sv).map(k => HV9[k][0]), losning: `Omtrentlig pH: ${s.map(k => `${HV9[k][0]} ${tall(HV9[k][1])}`).join(", ")}. ${sur ? "Lavest pH er surest." : "Høyest pH er mest basisk."}`, hint: "Sure ting har lav pH. Såper og vaskemidler har høy pH." }; }
+  if (v === 2) { const a = r.hel(1, 6), k = r.hel(1, n < 4 ? 3 : 4), b = a + k, bas = n > 3 && r.sjanse(.4), sp = bas ? `Løsning A har pH ${a + 7} og løsning B har pH ${Math.min(14, b + 7)}. Hvor mange ganger mer basisk er B enn A?` : `Løsning A har pH ${a} og løsning B har pH ${b}. Hvor mange ganger **surere** er A enn B?`, kk = bas ? Math.min(14, b + 7) - (a + 7) : k; return regn1(sp, 10 ** kk, "ganger", `Hvert trinn på pH-skalaen er en tidobling. Forskjellen er ${kk} trinn: $10^{${kk}}=${tall(10 ** kk)}$.`, { hint: "Ett trinn er 10 ganger. To trinn er 10 · 10." }); }
+  if (v === 3) { const p = r.av([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]); return { type: "valg", sp: `En løsning har pH **${p}**. Hva er den?`, svar: p < 7 ? "sur" : p > 7 ? "basisk" : "nøytral", feil: ["sur", "basisk", "nøytral"].filter(x => x !== (p < 7 ? "sur" : p > 7 ? "basisk" : "nøytral")), losning: "Under 7 er surt, 7 er nøytralt, og over 7 er basisk.", hint: "Hvilken side av 7 er tallet på?" }; }
+  const m = r.av([[5, "100 ganger surere enn rent vann", "To trinn under 7 er 5."], [6, "10 ganger surere enn rent vann", "Ett trinn under 7 er 6."], [4, "1000 ganger surere enn rent vann", "Tre trinn under 7 er 4."], [8, "10 ganger mer basisk enn rent vann", "Ett trinn over 7 er 8."], [9, "100 ganger mer basisk enn rent vann", "To trinn over 7 er 9."], [10, "1000 ganger mer basisk enn rent vann", "Tre trinn over 7 er 10."], [3, "10 000 ganger surere enn rent vann", "Fire trinn under 7 er 3."]]); return { type: "sim", sp: `Dra i glideren til løsningen er **${m[1]}**. Hvilken farge får indikatoren da?`, sim: "indikator", start: { ph: 7, ind: r.av(["rodkal", "btb", "universal"]) }, vis: ["ph"], maal: { ph: [m[0], m[0]] }, riktige: { ph: m[0] }, losning: `${m[2]} Hvert trinn er en tidobling.`, hint: "Rent vann har pH 7. Ett trinn betyr ti ganger." };
+};
+const fargeQ9 = (r, n) => {
+  const [i, nv, l] = r.av([["btb", "BTB", [["gul", 3, "sur"], ["grønn", 7, "nøytral"], ["blå", 11, "basisk"]]], ["rodkal", "rødkålsaft", [["rosa", 2, "sur"], ["fiolett", 6.5, "omtrent nøytral"], ["turkis eller grønn", 11, "basisk"]]], ["fenol", "fenolftalein", [["rosa", 11, "basisk"]]]]), x = r.av(l), alle = ["sur", i === "btb" ? "nøytral" : "omtrent nøytral", "basisk"];
+  const tab = { btb: "BTB er gul i syre, grønn når det er nøytralt og blå i base.", rodkal: "Rødkålsaft er rosa i syre, fiolett når det er nøytralt og turkis, grønn eller gul i base.", fenol: "Fenolftalein er fargeløst i syre og blir rosa i base (over omtrent pH 8)." }[i];
+  if (n > 2 && r.sjanse(.4)) return { type: "valg", sp: `Du har en ukjent løsning. ${stor1(nv)} blir **${x[0]}**. Hva kan løsningen være?`, svar: { sur: "eddik", nøytral: "rent vann", "omtrent nøytral": "rent vann", basisk: "såpevann" }[x[2]], feil: ["eddik", "rent vann", "såpevann", "sitronsaft"].filter(s => !({ sur: ["eddik", "sitronsaft"], nøytral: ["rent vann"], "omtrent nøytral": ["rent vann"], basisk: ["såpevann"] }[x[2]].includes(s))), losning: tab, hint: "Finn først ut om løsningen er sur, nøytral eller basisk." };
+  return { type: "valg", sp: `Løsningen er dryppet med **${nv}**. Hvordan er løsningen?`, fig: kolbe(i, x[1], 150), svar: x[2], feil: alle.filter(a => a !== x[2]), losning: `Fargen er ${x[0]}. ${tab}`, hint: { btb: "BTB er grønn midt på skalaen.", rodkal: "Rødkål er rosa eller rød med sitron.", fenol: "Fenolftalein har farge bare på den ene siden av skalaen." }[i] };
+};
+const NOY = [[3, ["HCl", "Ca(OH)2"], ["CaCl2", "H2O"], [2, 1, 1, 2], ["saltsyre", "kalsiumhydroksid", "kalsiumklorid", "vann"]], [3, ["H2SO4", "NaOH"], ["Na2SO4", "H2O"], [1, 2, 1, 2], ["svovelsyre", "natriumhydroksid", "natriumsulfat", "vann"]], [3, ["HCl", "Mg(OH)2"], ["MgCl2", "H2O"], [2, 1, 1, 2], ["saltsyre", "magnesiumhydroksid", "magnesiumklorid", "vann"]], [4, ["HNO3", "Ca(OH)2"], ["Ca(NO3)2", "H2O"], [2, 1, 1, 2], ["salpetersyre", "kalsiumhydroksid", "kalsiumnitrat", "vann"]], [4, ["H2SO4", "KOH"], ["K2SO4", "H2O"], [1, 2, 1, 2], ["svovelsyre", "kaliumhydroksid", "kaliumsulfat", "vann"]], [5, ["H3PO4", "NaOH"], ["Na3PO4", "H2O"], [1, 3, 1, 3], ["fosforsyre", "natriumhydroksid", "natriumfosfat", "vann"]], [5, ["HCl", "Al(OH)3"], ["AlCl3", "H2O"], [3, 1, 1, 3], ["saltsyre", "aluminiumhydroksid", "aluminiumklorid", "vann"]]];
+const noyQ = (r, n) => { const b = r.av(NOY.filter(x => x[0] <= n)); if (r.sjanse(.35)) { const f = NOY.filter(x => x !== b).map(x => x[4][2]); return { type: "valg", sp: `**${stor1(b[4][0])}** nøytraliseres med **${b[4][1]}**. Hvilket salt dannes?`, svar: b[4][2], feil: r.trekk([...new Set(f)], 3), losning: `Metallet kommer fra basen, og resten fra syra: ${b[4][2]}. ${likn([0, ...b.slice(1)])}`, hint: "Saltet får metallet fra basen og navnet på syreresten fra syra. Saltsyre gir klorider, svovelsyre gir sulfater." }; } return { type: "balanser", sp: `Balanser nøytraliseringen av **${b[4][0]}** med **${b[4][1]}**.`, venstre: b[1], hoyre: b[2], svar: b[3], navn: b[4], tell: true, losning: `${likn([0, ...b.slice(1)])}. Antall H⁺ fra syra må passe med antall OH⁻ fra basen. De blir til vann.`, hint: "Hvor mange H⁺ gir syra? Hvor mange OH⁻ gir basen?" }; };
+lag({
+  id: "nf9-syrer", kap: "Kjemi", navn: "Syrer og baser", ikon: "🍋", om: "pH-skalaen, indikatorer og hva som skjer når syre møter base.",
+  forklar: () => [
+    { t: "Sitron, cola og eddik smaker surt. Såpe føles glatt mellom fingrene. Magesekken din er så sur at den kan løse opp jern. Hva er det egentlig som gjør noe **surt**? (Vi smaker aldri på ukjente stoffer for å finne det ut.)" },
+    { t: "En **syre** er et stoff som gir fra seg hydrogenioner, " + kjem("H^+") + ", i vann. Jo flere det er av dem, jo surere er løsningen. En **base** gjør det motsatte: Den tar opp " + kjem("H^+") + " eller gir hydroksidioner, " + kjem("OH^-") + ". Trykk på eksemplene.", f: F.bilde("syrebase", { utforsk: true }) },
+    { t: "**pH-skalaen** går vanligvis fra 0 til 14. **Under 7 er surt, 7 er nøytralt, og over 7 er basisk.** Legg merke til retningen: Lavt tall betyr mye syre. Trykk på stoffene.", f: F.bilde("phskala", { utforsk: true }) },
+    { t: "**Hvert trinn er en tidobling.** En løsning med pH 4 er 10 ganger surere enn en med pH 5, og $10\\cdot 10=100$ ganger surere enn en med pH 6. Eksempel: Cola har pH omtrent 2,5 og vann 7. Forskjellen er 4,5 trinn. Colaen er altså mer enn 10 000 ganger surere. Tennene dine merker det.", f: FIG.s9ti() },
+    { t: "En **indikator** er et stoff som skifter farge med pH. Dra i glideren og bytt indikator. Rødkål kan du prøve hjemme: Når kokevannet er kaldt, heller du litt i tre glass og tilsetter sitron, vann og natron.", f: F.sim("indikator") },
+    { t: "**Nøytralisering:** Når syre og base blandes i riktig mengde, går " + kjem("H^+") + " og " + kjem("OH^-") + " sammen til **vann**. Restene danner et **salt**. Saltsyre og natronlut blir til vanlig saltvann. Reaksjonen avgir varme.", f: FIG.s9noyt() },
+    { t: "**Sterk er ikke det samme som konsentrert.** En **sterk** syre gir fra seg nesten alle hydrogenionene sine. En **svak** syre beholder de fleste. **Konsentrert** betyr at det er mye syre i lite vann. Du kan ha en fortynnet løsning av en sterk syre.", f: FIG.s9mange() },
+    { t: "**Sikkerhet:** Sterke syrer **og** sterke baser etser. Mange tror at bare syre er farlig, men avløpsåpner er en base og gir alvorlige øyeskader. Bruk briller og hansker på skolen. Bland aldri rengjøringsmidler, for det kan dannes giftig gass. Får du noe i øyet: Skyll med lunkent vann med en gang og lenge, og ring Giftinformasjonen, 22 59 13 00.", f: rad([[F.fare("etsende"), "etsende"], [F.fare("helsefare"), "irriterer hud og øyne"]], 110) },
+    { t: "Vi bruker dette hele tiden: Medisin mot sur mage er en mild base. Bønder strør **kalk** på sur jord. Vassdrag på Sørlandet har fått kalk for å hjelpe fisken etter sur nedbør.\n\n**Husk:** lav pH er surt, hvert trinn er ti ganger, og syre + base gir salt + vann." }
+  ],
+  Q: `1 # Hva er pH-verdien i en **nøytral** løsning? # 7 # 0|14|1 # Midt på skalaen er 7. Rent vann er nøytralt.
+1 # Hvilken pH-verdi er **surest**? # 2 # 5|7|11 # Jo lavere pH, jo surere. # Hvilken vei går skalaen?
+1 # Hva brukes en **indikator** til? # Å vise om noe er surt eller basisk # Å gjøre vann renere|Å måle temperaturen|Å gjøre syrer farligere # Indikatoren skifter farge når pH endrer seg.
+1 # Hvilken gruppe består bare av **sure** stoffer? # sitron, eddik og cola # såpe, natron og salmiakk|vann, såpe og eddik|natron, sitron og avløpsåpner # Alle tre har pH under 7. # Tenk på smaken på matvarene.
+1 # Hvilket ion er det mye av i en sur løsning? # $\\text{H}^+$ # $\\text{OH}^-$|$\\text{Na}^+$|$\\text{Cl}^-$ # Syrer gir fra seg hydrogenioner i vann.
+1 # Hva betyr dette merket? # etsende # brannfarlig|gass under trykk|miljøfarlig # Stoffet kan skade hud, øyne og metaller. Både sterke syrer og sterke baser har merket. # Se hva som skjer med hånden på bildet. # s9ets
+1 # Hva dannes når en syre og en base nøytraliserer hverandre? # salt og vann # oksygen og hydrogen|en sterkere syre|bare en gass # H⁺ og OH⁻ blir til vann, og de andre ionene danner et salt.
+2 # Hvor mange ganger surere er pH 3 enn pH 5? # 100 # 2|20|10 # To trinn: $10\\cdot 10=100$. # Hvert trinn er ti ganger.
+2 # Fargen på BTB er gul. Hva vet du om løsningen? # Den er sur # Den er basisk|Den er nøytral|Den inneholder salt # BTB er gul i syre, grønn når det er nøytralt og blå i base. #  # s9btb3
+2 # Hva er sterke **baser** farlige for? # hud og øyne # bare metaller|ingenting, bare syrer er farlige|bare klær # Sterke baser etser og løser opp fett og proteiner i vevet. Øyeskader kan bli varige.
+2 # Hva hjelper best mot sur jord i et jorde? # kalk # eddik|bordsalt|sukker # Kalk er basisk og nøytraliserer syre i jorda.
+2 # Hvilken formel hører til **saltsyre**? # $\\text{HCl}$ # $\\text{NaCl}$|$\\text{NaOH}$|$\\text{H}_2\\text{O}$ # Saltsyre er hydrogenklorid løst i vann. NaCl er salt, og NaOH er en base.
+2 # Hvilken formel hører til en **base**? # $\\text{NaOH}$ # $\\text{HCl}$|$\\text{H}_2\\text{SO}_4$|$\\text{CO}_2$ # NaOH gir hydroksidioner, OH⁻, i vann.
+2 # Hvorfor skal du aldri blande to rengjøringsmidler? # Det kan dannes giftig gass # De mister lukten|Da blir de til vann|De blir vanskelige å skylle bort # Særlig midler med klor er farlige sammen med sure midler. Bruk ett om gangen og les merkingen.
+2 # Hva er pH i magesekken omtrent? # 2 # 7|9|12 # Magesaften inneholder saltsyre. Den dreper bakterier og hjelper til med fordøyelsen.
+3 # Du har like mye av to løsninger, pH 2 og pH 12, og blander dem litt etter litt. Hva skjer med pH i den sure? # Den stiger mot 7 # Den synker mot 0|Den er 2 hele tiden|Den blir straks 14 # Basen nøytraliserer H⁺, og løsningen blir mindre sur.
+3 # Hva er forskjellen på en **sterk** og en **konsentrert** syre? # Sterk gir fra seg nesten alle H⁺, konsentrert betyr lite vann # Det er to ord for det samme, nemlig at pH er svært lav|Sterk betyr at det er lite vann, konsentrert betyr at pH er høy|Sterk syre finnes bare på laboratoriet, konsentrert bare i mat # Styrken er en egenskap ved stoffet. Konsentrasjonen handler om hvor mye av stoffet det er i vannet.
+3 # Hvilken likning viser det **viktigste** i en nøytralisering? # $\\text{H}^++\\text{OH}^-\\rightarrow \\text{H}_2\\text{O}$ # $\\text{Na}^++\\text{Cl}^-\\rightarrow \\text{NaCl}$|$2\\,\\text{H}_2+\\text{O}_2\\rightarrow 2\\,\\text{H}_2\\text{O}$|$\\text{H}_2\\text{O}\\rightarrow \\text{H}_2+\\text{O}$ # Det sure ionet og det basiske ionet går sammen til vann. De andre ionene er bare tilskuere.
+3 # Fenolftalein er rosa i løsningen. Hva kan løsningen være? # såpevann med pH 10 # cola med pH 2,5|rent vann|sitronsaft # Fenolftalein er fargeløst i sure og nøytrale løsninger og blir rosa over omtrent pH 8. #  # s9fen
+3 # Hvorfor er det dårlig for tennene å småspise cola hele dagen? # Syra angriper emaljen gang på gang # Kullsyra gjør tennene kalde|Colaen er basisk|Vannet i colaen løser opp tennene # Når pH i munnen er lav, løses litt av emaljen. Spyttet trenger tid mellom hver gang for å rette det opp.
+3 # Saltsyre og natronlut blandes til pH 7. Hva har du da? # saltvann # rent vann|sterkere syre|flytende natrium # HCl + NaOH gir NaCl og H₂O. På skolen drikker vi likevel aldri noe fra laboratoriet.
+3 # Regn med pH 5 har blitt til regn med pH 4. Hva har skjedd? # Det er blitt ti ganger surere # Det er blitt litt mindre surt|Det er blitt fire ganger surere|Det er blitt basisk # Ett trinn ned er en tidobling. Derfor er små endringer i pH viktige i naturen.
+3 # Hvorfor ble mange fiskevann på Sørlandet sure på 1900-tallet? # Svovel fra forbrenning ble til syre i regnet # Fisken skilte ut mer og mer syre i vannet|Havet steg og blandet seg med ferskvannet|Folk vasket klær med såpe i vannene # Svoveldioksid fra kull og olje reagerte med vann i lufta. Utslippene er kraftig redusert siden 1980.
+4 # Se på grafen. Hva skjer rundt 10 mL base? # pH endrer seg svært mye med lite base # pH holder seg helt konstant hele veien|All syra er brukt opp før 5 mL er tilsatt|Løsningen blir surere igjen etter 10 mL # Der er syra nesten brukt opp. Noen få dråper til tar løsningen fra sur til basisk. # Hvor er kurven brattest? # s9kurve
+4 # Hvor mye base trengs omtrent for å nøytralisere syra i grafen? # 10 mL # 5 mL|15 mL|20 mL # Ved 10 mL krysser kurven pH 7. # Finn pH 7 på den loddrette aksen. # s9kurve
+4 # Eddik og saltsyre har samme konsentrasjon. Hvorfor har saltsyra lavere pH? # Den gir fra seg flere hydrogenioner # Den inneholder mer vann|Den er kaldere|Den har flere karbonatomer # Saltsyre er en sterk syre, mens eddiksyre er svak og holder på de fleste hydrogenionene.
+4 # Hvorfor leder saltsyre strøm, mens sukkervann ikke gjør det? # Den inneholder ioner som kan bevege seg # Den er en væske|Den har frie elektroner som et metall|Den er kaldere enn vann # I vann deler HCl seg i H⁺ og Cl⁻. Sukker løses som hele molekyler uten ladning.
+4 # 10 mL syre med pH 3 fortynnes med vann til 100 mL. Hva blir pH omtrent? # 4 # 2|3,1|10 # Ti ganger så mye væske gir en tidel så mange H⁺ per milliliter. Det er ett trinn opp. # Hvor mange ganger tynnere er løsningen blitt?
+4 # Hvorfor blir en løsning **aldri** basisk av bare å tilsette mer vann til en syre? # pH nærmer seg 7, men går ikke forbi # Vann er en sterk syre|Vannet fordamper|Syra blir mer konsentrert # Vann er nøytralt. Fortynning gjør løsningen mindre sur, men tilfører ikke noe som er mer basisk enn vann.
+5 # CO₂ fra lufta løses i havet, og pH har sunket fra omtrent 8,2 til 8,1. Hva er riktig å si? # Havet er blitt surere, men er fortsatt basisk # Havet er blitt til en syre|Havet er blitt mer basisk|Endringen er for liten til å bety noe # 8,1 er over 7. Men en nedgang på 0,1 betyr rundt 25 % flere hydrogenioner, og det påvirker dyr med kalkskall.
+5 # Du har tre glass: syre, base og vann. Du har bare rødkålsaft. Hvordan finner du best ut hva som er hva? # Dryppe saft i alle og sammenligne fargene # Smake forsiktig på alle|Blande alle tre og se på fargen|Lukte på dem og gjette # Rødkål gir ulik farge i surt, nøytralt og basisk. Å smake på ukjente stoffer er farlig, og blander du dem, kan du ikke skille dem.
+5 # En løsning gir gul BTB og fargeløst fenolftalein. Hva er mulig pH? # 4 # 8,5|10|13 # Gul BTB betyr under omtrent 6. Fargeløst fenolftalein betyr under omtrent 8. Bare 4 passer med begge. # Hvilken indikator gir mest informasjon?
+5 # Hvorfor er det lurt å bruke **svak** syre, som sitronsyre, for å fjerne kalk i en vannkoker? # Den løser kalken, men skader ikke metallet så lett # Sterke syrer virker ikke på kalk, bare på metall|Svake syrer har høyere pH enn rent vann|Svake syrer er egentlig baser, og kalk er en syre # Kalk er basisk og løses av syre. En svak syre gjør jobben mer skånsomt.`,
+  P: `1 # Lav pH betyr surt # Høy pH betyr surt
+1 # Rent vann er nøytralt # Rent vann er en svak syre med pH 1
+2 # Sterke baser er etsende # Baser er ufarlige, det er bare syrer som etser
+2 # pH 4 er ti ganger surere enn pH 5 # pH 4 er litt surere enn pH 5
+3 # En sterk syre kan være fortynnet # En sterk syre er alltid konsentrert
+3 # Mange matvarer inneholder svake syrer # Alle syrer er farlige å spise
+4 # Nøytralisering gir vann og et salt # Når syre og base blandes, blir det en dobbelt så sterk blanding
+4 # Fortynnes en syre med vann, nærmer pH seg 7 # Fortynnes en syre med nok vann, blir den basisk
+5 # Havet kan bli surere og likevel ha pH over 7 # Når havet blir surere, må pH være under 7`,
+  B: `1 # syre # stoff som gir fra seg hydrogenioner i vann
+1 # base # stoff som tar opp hydrogenioner eller gir hydroksidioner
+1 # indikator # stoff som skifter farge med pH
+1 # nøytral # verken sur eller basisk, pH 7
+2 # nøytralisering # reaksjon mellom syre og base som gir salt og vann
+2 # etsende # kan skade hud, øyne og materialer
+2 # pH-verdi # tall som viser hvor surt eller basisk noe er
+3 # konsentrert # mye stoff løst i lite vann
+3 # fortynnet # lite stoff løst i mye vann
+4 # hydroksidion # det negative ionet OH⁻ som finnes i basiske løsninger
+4 # sterk syre # gir fra seg nesten alle hydrogenionene sine i vann`,
+  K: `1 # Sett stoffene i rekkefølge fra surest til mest basisk. # sitronsaft|kaffe|rent vann|såpe|avløpsåpner # pH er omtrent 2, 5, 7, 10 og 14.
+2 # Sett pH-verdiene i rekkefølge fra surest til mest basisk. # pH 1|pH 4|pH 6,5|pH 8|pH 13 # Lavest pH er surest.
+3 # En sur løsning skal nøytraliseres på skolen. Sett stegene i rekkefølge. # Ta på briller og hansker|Drypp indikator i den sure løsningen|Tilsett base litt om gangen|Stopp når fargen viser pH 7 # Sikkerhet først. Med små porsjoner treffer du punktet uten å gå forbi.
+4 # Sett historien om sur nedbør i rekkefølge. # Kull med svovel brennes|Svoveldioksid slipper ut i lufta|Gassen reagerer med vann og oksygen|Det regner syre|Vannene får lavere pH # Utslippet kunne reise langt med vinden før det ble til regn.`,
+  Y: `1 # En løsning med pH 3 er [sur|basisk|nøytral], og en løsning med pH 9 er [basisk|sur|nøytral]. # 7 er midten.
+2 # En syre gir fra seg [H⁺|OH⁻|Na⁺] i vann. En base gir ofte [OH⁻|H⁺|Cl⁻]. # Sammen blir de til vann.
+3 # Går pH ned fra 6 til 4, er løsningen blitt [100|2|20] ganger [surere|mer basisk|varmere]. # To trinn er to tidoblinger.
+3 # Syre og base gir [salt og vann|bare gass|en ny syre], og reaksjonen avgir [varme|kulde|lys]. # Derfor blandes de forsiktig, litt om gangen.
+4 # Eddiksyre er en [svak|sterk|nøytral] syre fordi den [beholder de fleste|gir fra seg nesten alle|mangler] hydrogenionene. # Saltsyre er sterk.
+5 # Fortynnes en syre ti ganger, [øker|synker] pH med omtrent [1|10|7]. # Ti ganger færre hydrogenioner er ett trinn.`,
+  S: [
+    { n: [1, 3], sp: "Er stoffet surt eller basisk?", k: ["Surt", "Basisk"], hint: "Mat smaker ofte surt. Vaskemidler er ofte basiske.", t: `0 # sitronsaft
+0 # eddik
+0 # cola
+0 # tomat
+0 # magesaft
+0 # appelsinjuice
+1 # såpe
+1 # natron i vann
+1 # salmiakk
+1 # avløpsåpner
+1 # kalkvann
+1 # sjøvann # Sjøvann har pH omtrent 8.` },
+    { n: [2, 5], sp: "Sorter formlene.", k: ["Syre", "Base", "Salt"], hint: "Syrer begynner ofte med H. Baser har ofte OH. Salter har metall uten OH.", ting: [["HCl", 0], ["H2SO4", 0], ["HNO3", 0], ["H2CO3", 0], ["NaOH", 1], ["KOH", 1], ["Ca(OH)2", 1], ["Mg(OH)2", 1], ["NaCl", 2], ["CaCl2", 2], ["KBr", 2], ["Na2SO4", 2]].map(([a, b]) => [kjem(a), b]) },
+    { n: [3, 5], sp: "Passer utsagnet til syrer, til baser eller til begge?", k: ["Syrer", "Baser", "Begge"], hint: "Tenk på sterke stoffer i begge ender av skalaen.", t: `0 # har pH under 7
+0 # gjør BTB gul
+0 # gir fra seg H⁺ i vann
+1 # har pH over 7
+1 # gjør BTB blå
+1 # gir OH⁻ i vann
+1 # føles glatt, som såpe
+2 # kan være etsende
+2 # kan være sterke eller svake
+2 # kan nøytraliseres
+2 # leder strøm når de er løst i vann` }
+  ],
+  I: [{ b: "phskala", n: [1, 3], sp: "Hva er stoffet med spørsmålstegnet?", d: `1 # sitron # sitronen # er sur og har pH rundt 2
+1 # vann # rent vann # er nøytralt, med pH 7
+1 # sape # såpa # er basisk og har pH rundt 10
+2 # natron # natronet # er svakt basisk og brukes i baking
+2 # avlop # avløpsåpneren # er sterkt basisk og svært etsende
+2 # kaffe # kaffen # er svakt sur, med pH rundt 5
+2 # salmiakk # salmiakken # er basisk, med skarp lukt, og brukes til vasking
+2 # melk # melka # er nesten nøytral, men litt på den sure siden` }],
+  X: [[3.4, 1, 5, phQ], [2.4, 1, 5, fargeQ9], [2, 3, 5, noyQ]], V: { I: 1 },
+  rask: `pH 7 er # nøytralt # surt|basisk|etsende
+pH 2 er # surt # basisk|nøytralt|salt
+pH 12 er # basisk # surt|nøytralt|søtt
+Syrer gir fra seg # H⁺ # OH⁻|Na⁺|Cl⁻
+BTB i syre # gul # blå|grønn|rosa
+BTB i base # blå # gul|grønn|rosa
+BTB i rent vann # grønn # gul|blå|rosa
+Fenolftalein i base # rosa # gul|fargeløst|grønn
+Syre + base # salt + vann # to syrer|oksygen|metall
+pH 3 mot pH 4 # 10 ganger surere # 2 ganger surere|100 ganger surere|like surt
+pH 3 mot pH 5 # 100 ganger surere # 2 ganger surere|10 ganger surere|like surt
+HCl er # saltsyre # natronlut|bordsalt|svovelsyre
+H₂SO₄ er # svovelsyre # saltsyre|eddik|natronlut
+NaOH er # en base # en syre|et salt|en gass`
+});
+
+/* ============================== ORGANISKE STOFFER ============================== */
+const strek = (id, o = {}) => F.strek(id, { type: "full", ...o });
+Object.assign(FIG, {
+  o9alk: () => rad([[strek("metan"), "metan, CH₄"], [strek("etan"), "etan, C₂H₆"], [strek("propan"), "propan, C₃H₈"]], 104),
+  o9dob: () => rad([[strek("etan"), "etan: enkeltbinding"], [strek("eten"), "eten: dobbeltbinding"]], 130), o9eten: () => strek("eten"), o9but: () => strek("butan"),
+  o9alko: () => rad([[strek("etan"), "etan"], [strek("etanol", { gruppe: true }), "etanol"], [strek("etansyre", { gruppe: true }), "etansyre (eddiksyre)"]], 108), o9etanol: () => strek("etanol"), o9syre: () => strek("etansyre"), o9metan: () => strek("metan"),
+  o9koke: () => F.soyler([["metan", -162], ["etan", -89], ["propan", -42], ["butan", -1], ["pentan", 36], ["heksan", 69]], { over: true }),
+  o9kokt: () => F.tabell([["Alkan", "Kokepunkt (°C)"], ["metan", "−162"], ["etan", "−89"], ["propan", "−42"], ["butan", "−1"], ["pentan", "36"], ["heksan", "69"]]),
+  o9plast: () => F.bilde("polymeraddisjon", { utforsk: true }), o9gjen: () => F.bilde("plastgjenvinning", { navn: true }), o9vei: () => F.flyt(["Små havdyr og alger", "Sedimenter, trykk, varme", "Olje og gass", "Drivstoff og plast"], { farger: ["gronn", "gul", "oransje", "lilla"] }),
+  o9mat: () => F.tabell([["Stoff", "Bygd av", "Finnes i"], ["Karbohydrat", "sukkerenheter", "brød, potet, frukt"], ["Fett", "glyserol og fettsyrer", "olje, smør, nøtter"], ["Protein", "aminosyrer", "fisk, egg, bønner"]]),
+  o9fett: () => F.bilde("fett", {})
+});
+const ALK = ["metan", "etan", "propan", "butan", "pentan", "heksan"], STAM = ["met", "et", "prop", "but", "pent", "heks", "hept", "okt", "non", "dek"], alkf = c => kjem(`C${c > 1 ? c : ""}H${2 * c + 2}`);
+const alkQ = (r, n) => {
+  const v = velg(r, [[n < 4 ? 3 : 1, 1], [3, 2], [n > 1 ? 2.4 : 1, 3], [n > 3 ? 2.4 : 0, 4], [n > 2 ? 2 : 0, 5]]), c = r.hel(1, n < 3 ? 6 : 10);
+  if (v === 1) { const k = r.hel(1, n < 2 ? 4 : 6), id = ALK[k - 1]; return { type: "valg", sp: "Hva heter molekylet?", fig: k < 5 ? r.sjanse(.5) ? F.molekyl(id, { symbol: true, alt: "Et molekyl" }) : strek(id, { alt: "En strukturformel" }) : strek(id, { alt: "En strukturformel" }), svar: id, feil: r.trekk(ALK.filter(x => x !== id), 3), losning: `Tell karbonatomene: ${k}. ${stor1(id)} har ${k} karbon${k > 1 ? "atomer" : "atom"} og formelen ${alkf(k)}.`, hint: "Tell C-atomene. Rekka er met, et, prop, but, pent, heks." }; }
+  if (v === 2) { const H = 2 * c + 2; return regn1(`Alkaner har formelen $\\text{C}_n\\text{H}_{2n+2}$. Hvor mange **hydrogenatomer** har alkanet med ${c} karbonatom${c > 1 ? "er" : ""}?`, H, undefined, `$2\\cdot ${c}+2=${H}$. Formelen er ${alkf(c)}, og stoffet heter ${STAM[c - 1]}an.`, { hint: "Gang antall karbon med 2, og legg til 2." }); }
+  if (v === 3) { const k = r.hel(2, n < 3 ? 6 : 8); return { type: "valg", sp: `Hvilken formel har **${STAM[k - 1]}an**?`, svar: alkf(k), feil: [kjem(`C${k}H${2 * k}`), kjem(`C${k + 1}H${2 * k + 4}`), kjem(`C${k}H${2 * k - 2}`)], losning: `${stor1(STAM[k - 1])} betyr ${k} karbonatomer. Hydrogen: $2\\cdot ${k}+2=${2 * k + 2}$.`, hint: "Forstavelsen gir antall karbon. For alkaner er antall hydrogen 2n + 2." }; }
+  if (v === 4) { const H = 2 * c + 2; return regn1(`Et alkan har **${H} hydrogenatomer**. Hvor mange karbonatomer har det?`, c, undefined, `Løs $2n+2=${H}$. Trekk fra 2: $2n=${H - 2}$. Del på 2: $n=${c}$. Stoffet er ${STAM[c - 1]}an.`, { hint: "Gå baklengs: Trekk fra 2, og del på 2." }); }
+  const k = r.hel(1, 5), s = 1 + 3 * k; return r.sjanse(.5) ? regn1(`Hvor mange **bindinger** (streker) er det til sammen i dette molekylet?`, s, undefined, `Mellom karbonatomene er det ${k - 1}, og til hydrogen er det ${2 * k + 2}. $${k - 1}+${2 * k + 2}=${s}$. Hvert karbonatom har fire bindinger.`, { fig: strek(ALK[k - 1], { alt: "En strukturformel" }), hint: "Tell strekene mellom C og C, og så strekene til H." }) : regn1(`Hvor mange oksygenmolekyler trengs for å brenne ett molekyl **${ALK[k - 1]}**, ${alkf(k)}, helt?`, (3 * k + 1) / 2, undefined, `Det dannes ${k} CO₂ og ${k + 1} H₂O. Det er $${2 * k}+${k + 1}=${3 * k + 1}$ oksygenatomer. Hvert O₂ har to: $${3 * k + 1}:2=${tall((3 * k + 1) / 2)}$.`, { hint: "Finn først hvor mange CO₂ og H₂O det blir. Tell oksygenatomene." });
+};
+const KLASSE = [["metan", 0], ["etan", 0], ["propan", 0], ["butan", 0], ["eten", 0], ["propen", 0], ["metanol", 1], ["etanol", 1], ["propan-1-ol", 1], ["glyserol", 1], ["metansyre", 2], ["etansyre", 2]], KN = ["et hydrokarbon", "en alkohol", "en organisk syre"];
+const klasseQ = (r, n) => { const x = r.av(KLASSE.filter(k => n > 2 || k[0] !== "glyserol")); return { type: "valg", sp: "Hva slags stoff viser strukturformelen?", fig: strek(x[0], { alt: "En strukturformel" }), svar: KN[x[1]], feil: [...KN.filter((_, i) => i !== x[1]), "et salt"], losning: { t: `Det er ${x[0]}. ${["Bare karbon og hydrogen: et hydrokarbon.", "OH-gruppen på et karbonatom viser at det er en alkohol.", "COOH-gruppen viser at det er en organisk syre."][x[1]]}`, f: strek(x[0], { gruppe: x[1] > 0 }) }, hint: "Finnes det oksygen i molekylet? Hvordan sitter det?" }; };
+const KOKD = [{ n: [1, 5], hva: "Tabellen viser kokepunktet til de enkleste alkanene.", x: ["Karbonatomer", ""], y: ["Kokepunkt", "°C"], xs: [1, 2, 3, 4, 5, 6], ys: [-162, -89, -42, -1, 36, 69], vis: "tabell", regn: false, q: `1 # Hva skjer med kokepunktet når kjeden blir lengre? # Det stiger # Det synker|Det er likt hele veien|Det stiger og synker om hverandre # Større molekyler holder litt bedre på hverandre, og det trengs mer varme for å skille dem.
+2 # Hvor mange av stoffene er gasser ved 20 °C? # 4 # 2|3|6 # De med kokepunkt under 20 °C er gasser: ett, to, tre og fire karbonatomer. # Hvilke kokepunkter er lavere enn 20 °C?
+3 # Hva er det beste anslaget for kokepunktet til alkanet med **sju** karbonatomer? # rundt 98 °C # rundt 50 °C|rundt 69 °C|rundt 200 °C # Økningen blir mindre og mindre: 73, 47, 41, 37, 33. Neste er rundt 29, altså nær 98 °C. # Hvor mye øker det fra fem til seks?
+4 # Hvorfor stiger kokepunktet når molekylene blir større? # Kreftene mellom molekylene blir sterkere # Bindingene inni molekylene blir sterkere|Molekylene får ladning|Karbonatomene blir tyngre # Når noe koker, skilles molekylene fra hverandre. De inni molekylet henger fortsatt sammen.
+5 # En gassbeholder til bruk om vinteren i −15 °C skal gi gass. Hvilket stoff passer? # det med tre karbonatomer # det med fire karbonatomer|det med fem karbonatomer|det med seks karbonatomer # Propan koker ved −42 °C og blir gass. Butan koker ved −1 °C og forblir væske i kulda.` }];
+lag({
+  id: "nf9-organisk", kap: "Kjemi", navn: "Organiske stoffer", ikon: "🧬", om: "Karbon kan bygge lange kjeder. Derfra kommer alt fra drivstoff til plast og mat.",
+  forklar: () => [
+    { t: "Hva har bensin, plastposer, sukker og deg selv til felles? **Karbon.** Kjemien til karbonforbindelsene kalles **organisk kjemi**. Det finnes mange millioner slike stoffer, flere enn av alle andre til sammen. Hvorfor akkurat karbon?" },
+    { t: "Karbon har **fire** elektroner i ytterste skall og danner fire bindinger. Det kan binde seg til andre karbonatomer, så det blir kjeder, greiner og ringer. Det er som en byggekloss med fire koblinger. Tell strekene rundt hvert C: alltid fire.", f: FIG.o9alk() },
+    { t: "**Hydrokarboner** består bare av hydrogen og karbon. De med bare enkeltbindinger heter **alkaner** og slutter på *-an*. Forstavelsen teller karbonatomer: met 1, et 2, prop 3, but 4, pent 5, heks 6. Formelen er $\\text{C}_n\\text{H}_{2n+2}$. Pentan har 5 karbon og $2\\cdot 5+2=12$ hydrogen: " + kjem("C5H12") + "." },
+    { t: "Jo lengre kjede, jo høyere kokepunkt. Derfor er metan og propan gasser, bensin (rundt 5–12 karbon) er en væske og asfalt er nesten fast. I et raffineri skilles råolje i deler ved hjelp av kokepunktene.", f: FIG.o9kokt() },
+    { t: "Er det en **dobbeltbinding** mellom to karbonatomer, slutter navnet på *-en*. Eten har to hydrogenatomer mindre enn etan. Dobbeltbindingen kan åpnes og ta imot nye atomer, og derfor reagerer eten lettere.", f: FIG.o9dob() },
+    { t: "Bytter du ut litt av molekylet, får du et stoff med helt andre egenskaper. En **OH-gruppe** gir en **alkohol**, med endelsen *-ol*. En **COOH-gruppe** gir en **organisk syre**. Etanol er alkoholen i øl og vin. Metanol ligner, men er livsfarlig: Selv små mengder kan gjøre deg blind eller ta livet av deg.", f: FIG.o9alko() },
+    { t: "**Se molekylene i 3D.** Velg ulike molekyler og spill av, så de dreier. Hvilke har oksygen? Hvilket er flatt?", f: F.sim("molekyl3d") },
+    { t: "**Plast er kjemper av karbon.** Små molekyler, **monomerer**, kobles til kjeder på mange tusen ledd, **polymerer**. Dobbeltbindingen åpnes, og hver enhet tar tak i den neste. Her blir kloreten til plasten PVC. Trykk på delene. Sterke bindinger gjør plast holdbar, men også vanskelig for naturen å bryte ned.", f: FIG.o9plast() },
+    { t: "**Livet er også organisk kjemi.** Karbohydrater, fett og proteiner er bygd av karbon, hydrogen og oksygen (og nitrogen i proteiner).\n\n**Vanlig misforståelse:** «Organisk» betyr ikke det samme som «naturlig» eller «sunt». I kjemien betyr det karbonforbindelse, enten det er honning eller bensin.", f: FIG.o9mat() }
+  ],
+  Q: `1 # Hvilket grunnstoff finnes i **alle** organiske stoffer? # karbon # nitrogen|jern|klor # Organisk kjemi er kjemien til karbonforbindelsene.
+1 # Hvor mange bindinger danner et karbonatom? # 4 # 1|2|8 # Tell strekene rundt C-atomet i metan. # Hvor mange streker går ut fra C? # o9metan
+1 # Hva består et **hydrokarbon** av? # bare hydrogen og karbon # hydrogen og oksygen|karbon og vann|karbon, oksygen og jern # Navnet sier det: hydro for hydrogen og karbon for karbon.
+1 # Hvilket stoff er mesteparten av naturgass? # metan # etanol|sukker|oktan # Metan har ett karbonatom og er det enkleste hydrokarbonet.
+1 # Hva lages **plast** vanligvis av? # olje og gass # sand|jernmalm|salt # Råolje og naturgass gir de små molekylene som kobles til plast. Noe plast lages også av planter.
+1 # Hva heter en lang kjede av mange like små molekyler? # polymer # monomer|ion|legering # Poly betyr mange. Mono betyr én.
+1 # Hvilket av disse er et organisk stoff? # sukker # bordsalt|vann|jern # Sukker inneholder karbon. De andre gjør ikke det.
+2 # Hva heter molekylet? # butan # propan|pentan|eten # Fire karbonatomer gir forstavelsen but-, og bare enkeltbindinger gir endelsen -an. # Tell C-atomene. # o9but
+2 # Hva forteller endelsen **-en** i eten? # at det er en dobbeltbinding # at det er ett karbonatom|at det er en alkohol|at det er et salt # Eten har dobbeltbinding mellom karbonatomene, etan har bare enkeltbindinger. #  # o9eten
+2 # Hvilken gruppe viser at stoffet er en **alkohol**? # OH # COOH|Cl|NaCl # Etanol har OH-gruppen på et av karbonatomene. #  # o9etanol
+2 # Hvorfor finnes det så mange karbonforbindelser? # Karbonatomer kan binde seg til hverandre i kjeder og ringer # Karbon er det vanligste grunnstoffet i universet|Karbon er det eneste stoffet med elektroner|Karbon reagerer ikke med noe annet # Fire bindinger og sterke C–C-bindinger gir nesten uendelig mange måter å bygge på.
+2 # Hva er råstoffet for bensin og diesel? # råolje # tre|sand|kobbermalm # Råolje er en blanding av mange hydrokarboner.
+2 # Hvorfor er plast et problem i havet? # Den brytes svært langsomt ned # Den løses straks opp i saltvann|Den blir til mat for fisken|Den synker aldri # Bindingene i kjeden er sterke, og få organismer kan bruke dem. Plasten blir til mindre og mindre biter.
+2 # Hvilken syre finnes i eddik? # etansyre # saltsyre|svovelsyre|sitronsyre # Etansyre har to karbonatomer og en COOH-gruppe. #  # o9syre
+2 # Hva dannes når propan brenner med nok oksygen? # karbondioksid og vann # bare karbon|hydrogen og oksygen|etanol # Alle hydrokarboner gir CO₂ og H₂O ved fullstendig forbrenning.
+3 # Hvordan ble oljen i Nordsjøen til? # Små organismer ble begravd og varmet opp i millioner av år # Døde dinosaurer ble smeltet i vulkaner på havbunnen|Havvann reagerte med sand og ble til en brennbar væske|Regnskog falt i havet og ble til olje på noen hundre år # Alger og plankton sank til bunns og ble dekket av sedimenter. Trykk og varme gjorde resten.
+3 # Hvorfor kan vi skille stoffene i råolje fra hverandre? # De har ulike kokepunkter # De har ulike farger|De veier akkurat like mye|De er løst i vann # Oljen varmes opp, og stoffene kondenserer ved ulike temperaturer. Det kalles fraksjonert destillasjon.
+3 # Hvilken formel hører til en **alkohol**? # $\\text{C}_2\\text{H}_5\\text{OH}$ # $\\text{C}_2\\text{H}_6$|$\\text{C}_2\\text{H}_4$|$\\text{NaOH}$ # OH sitter på en karbonkjede. NaOH har også OH, men er en base uten karbon.
+3 # Hvorfor er metanol så farlig? # Kroppen gjør den om til stoffer som skader synsnerven # Den fryser til is når den kommer ned i magesekken|Den inneholder ti ganger så mye alkohol som sprit|Den er en sterk syre som etser hull i magen # I leveren blir metanol til metansyre (maursyre). Det er en akutt forgiftning som må behandles på sykehus.
+3 # Hva er forskjellen på en **monomer** og en **polymer**? # Monomeren er én enhet, polymeren er en kjede av mange # Monomeren er alltid plast, polymeren er alltid et metall|Monomeren er en lang kjede, polymeren er ett kort ledd|Det er to navn på samme stoff, ett norsk og ett gresk # Eten er monomeren i plasten polyeten.
+3 # Hvilket grunnstoff finnes i alle **proteiner**, men ikke i karbohydrater? # nitrogen # karbon|hydrogen|oksygen # Aminosyrene som bygger proteiner, inneholder nitrogen.
+3 # Hvor mange hydrogenatomer mangler på dette karbonskjelettet hvis det skal være et alkan: C–C–C? # 8 # 6|3|10 # $2\\cdot 3+2=8$. Det er propan. Endeatomene får tre hver, og det i midten får to.
+4 # To stoffer har begge formelen $\\text{C}_4\\text{H}_{10}$, men ulikt kokepunkt. Hvordan er det mulig? # Atomene er koblet i ulik rekkefølge # Det ene har flere elektroner enn det andre|Det ene er en blanding av flere gasser|Formelen er skrevet feil på det ene # Kjeden kan være rett eller greinet. Stoffer med samme formel og ulik oppbygning kalles isomerer.
+4 # Hvorfor løser olje seg ikke i vann? # Olje er upolar, og vann er polart # Olje er mye tyngre enn vann|Vann er alltid kaldere enn olje|Oljemolekylene er for små # Vannmolekylene holder bedre på hverandre enn på hydrokarboner. Derfor legger oljen seg for seg selv.
+4 # Hva er en ulempe ved at plast er så holdbar? # Den blir værende i naturen i svært lang tid # Den kan ikke brukes mer enn én gang|Den kan ikke smeltes|Den leder strøm for godt # Egenskapen som gjør plasten nyttig, gjør den også til et problem på avveie.
+4 # En plante har laget glukose, $\\text{C}_6\\text{H}_{12}\\text{O}_6$. Hvor kommer karbonet fra? # karbondioksid i lufta # jorda|vannet i røttene|sola # Fotosyntesen bygger organiske stoffer av CO₂ og vann. Energien kommer fra sollys.
+4 # Hva er den kjemiske forskjellen på mettet og umettet fett? # Umettet fett har dobbeltbindinger i kjeden # Mettet fett inneholder vann mellom kjedene|Umettet fett mangler karbonatomer|Mettet fett har nitrogen i kjeden # Dobbeltbindingene gir knekk på kjeden, så molekylene pakkes dårligere. Derfor er olje flytende og smør fast. #  # o9fett
+4 # Hvorfor er det lettere å gjenvinne plast som er sortert? # Ulike typer har ulike polymerer og smeltepunkter # Sortert plast inneholder ikke karbon, så den er renere|Usortert plast kan verken smeltes eller brennes|Plasten veier mindre når den først er sortert # Blandes typene, blir den nye plasten svakere.
+5 # Hvor mange C–H-bindinger er det i pentan? # 12 # 10|5|16 # Pentan er $\\text{C}_5\\text{H}_{12}$. Hvert hydrogenatom har én binding, og alle er til karbon.
+5 # Eten reagerer med hydrogen. Hva blir produktet når dobbeltbindingen åpnes? # etan # etanol|metan|eten med ekstra elektroner # $\\text{C}_2\\text{H}_4+\\text{H}_2\\rightarrow \\text{C}_2\\text{H}_6$. De to hydrogenatomene fester seg på hvert sitt karbonatom.
+5 # Et molekyl har fire karbonatomer på rad og én dobbeltbinding. Hva er formelen? # $\\text{C}_4\\text{H}_8$ # $\\text{C}_4\\text{H}_{10}$|$\\text{C}_4\\text{H}_6$|$\\text{C}_4\\text{H}_4$ # Alkanet har 10 hydrogenatomer. En dobbeltbinding tar plassen til to av dem. # Start med alkanet, og trekk fra.
+5 # Er det riktig å si at bioplast alltid brytes ned i naturen? # Nei, noen typer er laget av planter, men er like holdbare # Ja, alt som kommer fra planter, råtner raskt|Ja, for bioplast inneholder ikke karbon|Nei, for bioplast er laget av metall # «Bio» kan bety at råstoffet er planter, eller at plasten er nedbrytbar. Det er to forskjellige ting.`,
+  P: `1 # Organisk kjemi handler om karbonforbindelser # Organisk betyr at stoffet er naturlig og sunt
+1 # Karbon danner fire bindinger # Karbon danner to bindinger
+2 # Metan er et hydrokarbon # Vann er et hydrokarbon
+2 # Etanol inneholder oksygen # Alkoholer inneholder bare karbon og hydrogen
+3 # Metanol er livsfarlig å drikke # Metanol er bare en svakere type vanlig alkohol
+3 # Lange alkaner koker ved høyere temperatur enn korte # Alle alkaner er gasser ved romtemperatur
+4 # Stoffer med samme formel kan ha ulik oppbygning # Stoffer med samme formel er alltid det samme stoffet
+4 # Oljen ble dannet av små organismer i havet # Oljen ble dannet av døde dinosaurer
+5 # Plast fra planter kan være vanskelig å bryte ned # All plast som er laget av planter, blir borte av seg selv på kort tid`,
+  B: `1 # hydrokarbon # stoff som bare består av karbon og hydrogen
+1 # polymer # lang kjede av mange like enheter
+1 # monomer # det lille molekylet som kjeden bygges av
+2 # alkan # hydrokarbon med bare enkeltbindinger
+2 # alkohol # organisk stoff med OH-gruppe
+2 # organisk syre # organisk stoff med COOH-gruppe
+2 # råolje # blanding av hydrokarboner fra gamle havavsetninger
+3 # alken # hydrokarbon med en dobbeltbinding mellom karbonatomer
+3 # destillasjon # å skille stoffer etter kokepunkt
+4 # isomerer # stoffer med samme formel, men ulik oppbygning
+4 # aminosyre # byggesteinen i proteiner`,
+  K: `1 # Sett alkanene i rekkefølge etter antall karbonatomer, færrest først. # metan|etan|propan|butan|pentan # Met 1, et 2, prop 3, but 4 og pent 5.
+2 # Slik blir olje til en plastpose. Sett i rekkefølge. # Råolje pumpes opp|Raffineriet skiller stoffene|Eten lages av hydrokarboner|Etenmolekylene kobles til lange kjeder|Plasten formes til poser # Monomeren må lages før den kan bli en polymer.
+3 # Slik ble oljen til. Sett i rekkefølge. # Alger og plankton dør og synker|Leire og sand dekker dem|Trykk og temperatur øker|Restene blir til olje og gass|Oljen samles under en tett bergart # Dette tok mange millioner år.
+4 # Sorter etter kokepunkt, lavest først. # metan|propan|pentan|oktan # Lengre kjede gir høyere kokepunkt: −162, −42, 36 og 126 °C.`,
+  Y: `1 # Hydrokarboner består av [karbon|oksygen|nitrogen] og [hydrogen|jern|klor]. # Ordet er satt sammen av de to navnene.
+2 # Alkaner har bare [enkeltbindinger|dobbeltbindinger|ionebindinger] og slutter på [-an|-en|-ol]. # Metan, etan, propan.
+3 # En alkohol har gruppen [OH|COOH|CH₄], og en organisk syre har gruppen [COOH|OH|NaOH]. # Se på etanol og etansyre.
+3 # Jo [lengre|kortere|varmere] karbonkjeden er, jo [høyere|lavere] er kokepunktet. # Kreftene mellom store molekyler er sterkere.
+4 # Monomerer kobles sammen til [polymerer|isomerer|ioner] når [dobbeltbindingen|OH-gruppen|kjernen] åpnes. # Slik lages polyeten.
+5 # Etan er $\\text{C}_2\\text{H}_6$, og eten er [$\\text{C}_2\\text{H}_4$|$\\text{C}_2\\text{H}_8$|$\\text{CH}_4$]. Dobbeltbindingen gjør at det er [færre|flere|like mange] hydrogenatomer. # Karbon har fortsatt fire bindinger.`,
+  S: [
+    { n: [1, 3], sp: "Er stoffet organisk eller ikke?", k: ["Organisk", "Ikke organisk"], hint: "Er det en karbonforbindelse som kommer fra liv, olje eller gass?", t: `0 # sukker
+0 # bensin
+0 # plast
+0 # smør
+0 # etanol
+0 # metan
+1 # bordsalt
+1 # vann
+1 # jern
+1 # saltsyre
+1 # oksygen
+1 # glass` },
+    { n: [2, 5], sp: "Hvilken gruppe hører stoffet til?", k: ["Hydrokarbon", "Alkohol", "Organisk syre"], hint: "Se på endelsen i navnet: -an, -en, -ol eller -syre.", t: `0 # propan
+0 # eten
+0 # oktan
+0 # metan
+1 # etanol
+1 # metanol
+1 # propanol
+1 # glyserol
+2 # etansyre
+2 # metansyre
+2 # sitronsyre
+2 # melkesyre` },
+    { n: [3, 5], sp: "Hvilken type næringsstoff er dette?", k: ["Karbohydrat", "Fett", "Protein"], hint: "Tenk på hva stoffet er bygd av.", t: `0 # stivelse i potet
+0 # glukose
+0 # cellulose i tre
+0 # melkesukker
+1 # olivenolje
+1 # smør
+1 # fiskeolje
+2 # muskler
+2 # enzymer
+2 # hemoglobin i blodet
+2 # eggehvitestoff` }
+  ],
+  I: [{ b: "polymeraddisjon", n: [2, 5], sp: "Hva viser spørsmålstegnet?", d: `2 # monomer # monomeren # er det lille molekylet kjeden bygges av
+2 # kjede # polymerkjeden # består av tusenvis av enheter på rad
+3 # dobbel # dobbeltbindingen # åpnes så molekylene kan koble seg sammen
+3 # enhet # enheten som gjentas # er den samme om igjen og om igjen i kjeden` },
+  { b: "plastgjenvinning", n: [1, 3], sp: "Hvilket steg i gjenvinningen har spørsmålstegnet?", d: `1 # samle # å samle inn # plasten legges i riktig avfallsbeholder
+1 # sorter # å sortere # ulike plasttyper skilles fra hverandre
+1 # kvern # å kverne # plasten kuttes i små biter
+1 # vask # å vaske # matrester og lim fjernes
+2 # smelt # å smelte # bitene varmes til de kan formes på nytt` }],
+  X: [[4.4, 1, 5, alkQ], [2, 2, 5, klasseQ], [1.8, 1, 5, dataQ(KOKD)]], V: { I: 1.2 },
+  rask: `1 karbonatom # metan # etan|propan|butan
+2 karbonatomer # etan # metan|propan|butan
+3 karbonatomer # propan # etan|butan|pentan
+4 karbonatomer # butan # propan|pentan|heksan
+5 karbonatomer # pentan # butan|heksan|metan
+Endelsen -ol betyr # alkohol # syre|alkan|plast
+Endelsen -en betyr # dobbeltbinding # enkeltbinding|alkohol|syre
+OH-gruppe # alkohol # syre|alkan|salt
+COOH-gruppe # organisk syre # alkohol|alkan|salt
+Bare C og H # hydrokarbon # karbohydrat|alkohol|salt
+Liten enhet i plast # monomer # polymer|isomer|ion
+Lang kjede # polymer # monomer|isomer|ion
+Formelen til metan # CH₄ # C₂H₆|CO₂|CH₂
+Formelen til propan # C₃H₈ # C₃H₆|C₂H₆|C₄H₁₀`
 });
 }

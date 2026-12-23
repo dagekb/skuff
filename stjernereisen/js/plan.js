@@ -57,7 +57,7 @@ function lesIndeks(I) {
   Object.assign(PLAN, I.planer); omraadeHurtig = {};
 }
 function hentFil(n) {
-  return HENTET[n] || (HENTET[n] = new Promise((ok, nei) => { const s = document.createElement("script"); s.src = `${n.startsWith("tegn/") ? "" : "fag/"}${n}.js?v=${FILER[n]}`; s.async = false;   // i rekkefølge: tegningene før oppgavene som bruker dem
+  return HENTET[n] || (HENTET[n] = new Promise((ok, nei) => { const s = document.createElement("script"); s.src = `${window.FAGROT || ""}${n.startsWith("tegn/") ? "" : "fag/"}${n}.js?v=${FILER[n]}`; s.async = false;   // i rekkefølge: tegningene før oppgavene som bruker dem
     s.onload = () => ok(); s.onerror = () => { delete HENTET[n]; s.remove(); nei(new Error("Får ikke hentet " + n)); }; document.head.append(s); }));
 }
 const filerFor = l => [...new Set([].concat(l).filter(Boolean).flatMap(f => [...(f.fag === "samfunn" || (f.tegn || []).includes("kart") ? ["kart"] : []), ...(f.tegn || []).map(x => "tegn/" + x), f.fil, ...(f.krever || []).flatMap(k => Object.keys(FILER).filter(n => new RegExp("^" + k + "(\\D|$)").test(n)))]))].filter(n => FILER[n]);

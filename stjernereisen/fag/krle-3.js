@@ -8,7 +8,7 @@ const UT = {
   "alter": ["kirke", 150, 118, 100, 88], "font": ["kirke", 102, 150, 68, 58], "orgel": ["kirke", 2, 60, 120, 112], "kirkekors": ["kirkeute", 102, 0, 50, 46], "taarn": ["kirkeute", 66, 0, 124, 120], "drage": ["stavkirke", 78, 62, 66, 60], "kirkevindu": ["kirke", 300, 34, 88, 84],
   "kuppel": ["moskeute", 116, 2, 142, 130], "minaret": ["moskeute", 254, 0, 130, 122], "nisje": ["moske", 136, 74, 118, 106], "teppe": ["moske", 110, 216, 150, 104], "vask": ["moske", 0, 160, 100, 92], "koranen": ["moske", 298, 218, 84, 66],
   "skap": ["synagoge", 132, 66, 122, 112], "menora": ["synagoge", 84, 128, 76, 72], "torarull": ["synagoge", 140, 166, 116, 74], "evigelys": ["synagoge", 168, 76, 60, 56],
-  "klokke": ["hindutempel", 80, 14, 86, 82], "gaver": ["hindutempel", 124, 194, 116, 62], "monster": ["hindutempel", 116, 232, 160, 84], "ganesha": ["hinduguder", 10, 30, 120, 120], "lakshmi": ["hinduguder", 135, 30, 120, 120], "krishna": ["hinduguder", 262, 30, 116, 116],
+  "klokke": ["hindutempel", 80, 14, 86, 82], "gaver": ["hindutempel", 124, 194, 116, 62], "monster": ["hindutempel", 116, 232, 160, 84], "ganesha": ["hinduguder", 8, 34, 124, 196], "lakshmi": ["hinduguder", 134, 34, 124, 196], "krishna": ["hinduguder", 260, 34, 124, 196],
   "stupa": ["buddhisttempel", 4, 76, 134, 122], "flagg": ["buddhisttempel", 4, 78, 110, 72], "buddha": ["buddhisttempel", 200, 72, 124, 116], "munk": ["buddhisttempel", 28, 202, 104, 98], "bok": ["gurdwara", 116, 120, 160, 110],
   "idmat": ["id", 134, 172, 136, 88], "idgave": ["id", 278, 150, 100, 84], "dadler": ["ramadan", 66, 196, 104, 76], "dreidel": ["hanukka", 34, 208, 70, 66], "diya": ["diwali", 8, 206, 100, 80], "fyr": ["diwali", 262, 2, 126, 88], "farger": ["holi", 278, 210, 110, 60], "lykter": ["vesak", 4, 2, 136, 122],
   "sablys": ["sabbat", 66, 122, 82, 80], "challa": ["sabbat", 132, 172, 126, 74], "matse": ["pesach", 4, 176, 116, 104], "stjernen": ["julekrybbe", 145, 2, 100, 92], "sverdflagg": ["vaisakhi", 6, 20, 96, 96], "dapsvann": ["dap", 142, 132, 130, 110], "due": ["noa", 258, 18, 100, 76], "esel": ["paske", 62, 40, 86, 78],
@@ -206,12 +206,12 @@ lag({ id: "kr3-david", kap: "Fortellinger fra Bibelen", navn: "David og Goliat",
   forklar: () => [
     { t: "Bibelen forteller om **David**. Han vokste opp i Betlehem og var den **yngste av åtte brødre**. David passet sauene. Når en løve eller en bjørn kom, jaget han den bort.", f: bilder("🐑 🐑 🐑", 52, true) },
     { t: "En dag kom profeten **Samuel**. Han skulle finne den neste kongen. Faren viste fram de store sønnene først. Men Samuel spurte: «Er dette alle?» Gud hadde valgt den minste. Samuel helte olje på hodet til David. Det var tegnet på at han skulle bli konge.", f: punkter(["Folk ser på det ytre.", "Gud ser på hjertet."], { tegn: ["👀", "❤️"] }) },
-    { t: "Folket var i krig. I hæren på den andre siden sto en kjempe som het **Goliat**. Han ropte: «Hvem tør å møte meg?» Alle var redde. David var bare en gutt, men han sa: «Jeg gjør det.»", f: F.svg(300, 170, `<rect x="0" y="150" width="300" height="14" rx="5" fill="${FARGE.gronn}"/><text x="205" y="146" font-size="140" text-anchor="middle">🧍</text><text x="70" y="146" font-size="52" text-anchor="middle">🧍</text>${F.tx(205, 18, "Goliat", { s: 17, v: 800 })}${F.tx(70, 88, "David", { s: 17, v: 800 })}`, { maks: 330, alt: "En stor figur og en liten figur ved siden av hverandre" }) },
+    { t: "Folket var i krig. I hæren på den andre siden sto en kjempe som het **Goliat**. Han ropte: «Hvem tør å møte meg?» Alle var redde. David var bare en gutt, men han sa: «Jeg gjør det.»", f: F.svg(260, 170, [[150, 22, "Goliat", "rod"], [40, 96, "David", "bla"]].map(([x, y, t, f], i) => A.inn(`<rect x="${x}" y="${y}" width="70" height="${150 - y}" rx="10" fill="${FARGE[f]}"/>` + F.tx(x + 35, y - 6, t, { s: 17, v: 800 }), i * .6)).join("") + F.linje(10, 151, 250, 151), { maks: 300, alt: "En høy og en lav søyle. Goliat er mye høyere enn David." }) },
     { t: "Kong **Saul** ville låne bort rustningen sin. Den var altfor tung! David tok i stedet det han kunne bruke: en **slynge** og fem glatte steiner fra bekken. Den første steinen traff kjempen i pannen, og han falt.", f: kort([["🛡️", "for tungt"], ["🪨", "fem steiner"]]) },
-    { t: "Sønnen til kongen het **Jonatan**. Han og David ble bestevenner. De lovet å alltid hjelpe hverandre.", f: bilder("👦🏽 🤝 👦🏻", 52, true) },
+    { t: "Sønnen til kongen het **Jonatan**. Han og David ble bestevenner. De lovet å alltid hjelpe hverandre.", f: kort([["🧥", "Jonatan ga bort kappen"], ["🤝", "de lovet å hjelpe"]]) },
     { t: "Folk sang om David. Da ble kong Saul **sjalu** og ville skade ham. David måtte gjemme seg. En gang sto han rett bak Saul i en mørk hule. Han kunne ha tatt hevn, men lot være.", f: punkter(["Å være **sjalu** er å være redd for at en annen skal få det du vil ha.", "Å ta **hevn** er å gjøre noe vondt tilbake."], { tegn: ["😠", "✋"] }) },
     { t: "Til slutt ble David **konge**. Han var glad i musikk og spilte harpe. Mange salmer i Bibelen kalles Davids salmer. En av dem begynner slik: «Herren er min hyrde.» En hyrde er en gjeter.", f: kort([["👑", "konge"], ["🎶", "salmer"], ["🐑", "hyrde"]]) },
-    { t: "Jøder, kristne og muslimer forteller alle om David. Muslimer kaller ham **Dawud**. Stjernen som er tegnet for jødedommen, har navn etter ham: **davidsstjernen**.", f: BI("=jodedom", 120) }
+    { t: "Jøder, kristne og muslimer forteller alle om David. Muslimer kaller ham **Dawud**. Stjernen som er tegnet for jødedommen, har navn etter ham: **davidsstjernen**. **Trykk** på bøkene og finn ut hvor David er med.", f: F.bilde("helligeboker", { utforsk: { bibelen: ["Bibelen", "Kristne leser om David her, i Det gamle testamentet."], toraen: ["jødiske skrifter", "David er med i den jødiske Bibelen, som heter Tanak."], koranen: ["Koranen", "Muslimer leser om profeten Dawud her."], vedaene: ["Vedaene", "Hinduenes gamle tekster. David er ikke med her."], tripitaka: ["Tripitaka", "Buddhistenes tekster. David er ikke med her."], guru: ["Guru Granth Sahib", "Sikhenes hellige bok, med sanger til Gud."] } }) }
   ],
   tip: [[/Hvem/, "Tenk på personene: Goliat, Saul, Samuel og Jonatan."], [/Hvorfor/, "Tenk på hva som hadde skjedd like før."], [/råd|gjøre/, "Hva hjelper den som har det vanskelig?"], [/føl/, "Lat som du er den det handler om."]],
   L: `
@@ -256,7 +256,7 @@ lag({ id: "kr3-david", kap: "Fortellinger fra Bibelen", navn: "David og Goliat",
 Hvem skulle egentlig bli konge etter Saul?|Jonatan|Goliat / Samuel / Salomo|Jonatan var sønnen til kongen.
 Hva var det hemmelige tegnet?|Piler og det Jonatan ropte|En sang på harpe / Et brev med segl / Røyk fra et bål|Jonatan skjøt piler, og ropet hans fortalte David at det var fare.
 Hvorfor var det fint gjort av Jonatan å gi bort sverdet og kappen?|Han unte David noe godt|Han trengte plass i skapet / Han var redd for David / Han ville ha penger|Å **unne** noen noe er å bli glad på deres vegne.
-Hva viser at det var trist å skilles?|De gråt|De lo / De kranglet / De sov|Det står at de to vennene **gråt** da de tok farvel.`, "👦🏽 🤝 👦🏻"]],
+Hva viser at det var trist å skilles?|De gråt|De lo / De kranglet / De sov|Det står at de to vennene **gråt** da de tok farvel.`, "🤝"]],
   p: [.55, .55, .5, .5, .45],
   gen: { 1: [ORD.par, ORD.ab, HVA.hva, D.forst, GALT], 2: [D.rekke, D.forst, ORD.ab, ORD.ba, GALT, HVA.sorter], 3: [D.rekke, D.etter, ORD.ba, ORD.par, GALT, HVA.sorter], 4: [D.rekke, D.foer, D.etter, ORD.ba, GALT, HVA.flere], 5: [D.rekke, HVA.flere, GALT, ORD.par, HVA.ikke] }
 });
@@ -355,6 +355,270 @@ Hvilken følelse passer best til det storebroren sier?|sjalusi|takknemlighet / l
 Hvorfor er det lurt at fortellingen ikke sier hva storebroren gjorde?|Da må vi tenke selv|Da blir den kortere å lese / Da vet vi hvem som vant / Da slipper vi å lese den|Vi kan spørre oss selv: Hva ville **jeg** ha gjort?`, "¤bortkomne:hjem"]],
   p: [.6, .6, .55, .5, .45],
   gen: { 1: [SAM.bilde, SON.bilde, SAM.rekke, SON.rekke, HJELP.hva], 2: [SAM.rekke, SON.rekke, SAM.etter, LG.hva, HJELP.sorter, GALT], 3: [SAM.rekke, SON.rekke, SON.etter, LG.sorter, LG.hva, POENG.par, GALT], 4: [SON.rekke, SON.foer, LG.sorter, LG.ikke, POENG.ab, POENG.ba, GALT], 5: [SON.rekke, LG.flere, LG.ikke, POENG.par, POENG.ba, HJELP.flere, GALT] }
+});
+}
+
+/* ---------- Muhammed. Han avbildes aldri: bare steder, dyr og ting. ---------- */
+{
+const M = fortelling("Fortellingen om Muhammed", [
+  ["Muhammed vokste opp i Mekka", "Han mistet foreldrene sine tidlig og bodde hos farfaren og siden hos onkelen.", "muhammedsteder:mekka"],
+  ["Han ble kjøpmann og reiste med kameler", "Folk stolte på ham. Han ble kalt «den troverdige»."],
+  ["Han giftet seg med Khadija", "Khadija drev handel. Hun ble den første som trodde på ham."],
+  ["Engelen Jibril kom til ham i hulen Hira", "Muslimer tror at han fikk de første ordene i Koranen der.", "muhammedsteder:hira"],
+  ["Han fortalte folk at det bare finnes én Gud", "Noen trodde på ham. Andre ble sinte og plaget dem."],
+  ["Han og vennene reiste til Medina", "Det var i år 622. Der begynner den islamske kalenderen.", "muhammedsteder:reisen"],
+  ["De bygde en moské i Medina", "Den var enkel, av leire og palmestammer.", "muhammedsteder:medina"],
+  ["Han kom tilbake til Mekka og tilga mange", "Mange ventet hevn, men de fleste ble tilgitt.", "muhammedsteder:mekka"]
+]);
+const ORD = parliste([
+  ["Mekka", "byen der Muhammed vokste opp", 0, 1], ["Medina", "byen der de bygde en moské", 0, 1], ["Hira", "hulen på fjellet", 0, 1], ["Koranen", "den hellige boka i islam", 0, 1], ["Khadija", "kona til Muhammed", 0, 1], ["Allah", "ordet for Gud på arabisk", 0, 1], ["en profet", "en som bringer budskap fra Gud", 0, 1], ["Jibril", "engelen i hulen", 0, 2], ["Bilal", "den første som ropte til bønn", 0, 2], ["Kaba", "det firkantede huset i Mekka", 0, 2], ["Abu Talib", "onkelen som tok seg av Muhammed", 0, 2], ["Zamzam", "kilden som Hajar fant", 0, 3], ["en karavane", "mange kameler som reiser sammen", 0, 2]
+], { sp: "Hva hører sammen? Finn parene.", ab: "Hvem eller hva er «{}»?", hint: "Er det en person, en by, en bok eller et sted?" });
+const GALT = feilen(["Muslimer tror at Muhammed er den siste profeten.", "Muhammed vokste opp i Mekka.", "Khadija drev handel.", "Muhammed ble kalt «den troverdige».", "Muslimer tror at engelen Jibril kom med ord fra Gud.", "Bilal ropte folk til bønn.", "Moskeen i Medina var enkel.", "Den islamske kalenderen begynner med reisen til Medina.", "Mange muslimer sier «fred være med ham» etter navnet hans."], [
+  ["Muslimer tror at Muhammed er Gud.", "De tror at han var et menneske og en **profet**. Bare Allah er Gud."], ["Muhammed vokste opp i et stort slott.", "Han mistet foreldrene sine og bodde hos slektninger i Mekka."], ["Khadija trodde ikke på Muhammed.", "Khadija var den **første** som trodde på ham."], ["Hulen Hira ligger på bunnen av havet.", "Den ligger på et **fjell** ved Mekka."], ["Alle i Mekka likte det Muhammed sa.", "Noen ble sinte. Derfor reiste han til Medina."], ["Muslimer pleier å henge opp bilder av Muhammed.", "Det er vanlig å **ikke** lage bilder av ham."], ["Bare rike menn fikk være med i fellesskapet.", "Alle kunne være med. **Bilal** hadde vært slave."], ["Muhammed tok hevn på alle i Mekka.", "Han **tilga** de fleste."]
+]);
+const EGEN = grupper(["ærlig", "barmhjertig", "tålmodig"], [
+  ["passe godt på noe du har lånt", 0, "Den ærlige kan folk stole på.", 1], ["si sannheten selv om det er vanskelig", 0, "Å være **ærlig** er å si det som er sant.", 1], ["levere tilbake pengene du fant", 0, "Pengene var ikke dine.", 1], ["si fra når du får for mye igjen i butikken", 0, "Da lurer du ingen.", 2],
+  ["gi vann til en tørst hund", 1, "Å være **barmhjertig** er å hjelpe den som har det vondt.", 1], ["trøste en som gråter", 1, "Du bryr deg om hvordan den andre har det.", 1], ["la fuglen få ungene sine tilbake", 1, "Du tenker på hvordan fuglen har det.", 1], ["tilgi en som angrer", 1, "Å tilgi er å la noe være godt igjen.", 2],
+  ["vente på tur uten å mase", 2, "Å være **tålmodig** er å klare å vente.", 1], ["øve om igjen selv om det går sakte", 2, "Du gir ikke opp.", 1], ["la lillesøster få lang tid på å kle på seg", 2, "Du venter uten å bli sur.", 1], ["holde ut når noe er vanskelig", 2, "Du gir ikke opp selv om det tar tid.", 2]
+], { sp: "Hvilken egenskap passer?", hva: "Hvilken egenskap passer best?", flere: "Hva passer med å være **{}**?", ett: "Hva er et eksempel på å være **{}**?", ikke: "Hva passer **ikke** med å være **{}**?", hint: "Ærlig = si det som er sant. Barmhjertig = hjelpe. Tålmodig = klare å vente." });
+lag({ id: "kr3-muhammed", kap: "Fortellinger fra andre religioner", navn: "Fortellinger om Muhammed", ikon: "🕋", om: "Mekka, hulen på fjellet, reisen til Medina og fortellinger om å være ærlig og god.",
+  forklar: () => [
+    { t: "Muslimer forteller om **Muhammed**. De tror at han var den siste **profeten**. En profet bringer budskap fra Gud. Mange muslimer sier «fred være med ham» når de nevner navnet hans.\n\nI islam er det vanlig å **ikke** lage bilder av ham. Derfor ser du bare steder og ting her.", f: BI("=islam", 110) },
+    { t: "Muhammed ble født i byen **Mekka** for over 1400 år siden. Han mistet foreldrene sine da han var liten. Først tok farfaren seg av ham, og så onkelen **Abu Talib**.", f: BI("muhammedsteder:mekka", 300) },
+    { t: "Da han ble voksen, reiste han med varer på kameler. Han var så **ærlig** at folk kalte ham «den troverdige». Han giftet seg med **Khadija**, en klok kvinne som drev handel.", f: bilder("🐪 🐪 🐪", 52, true) },
+    { t: "Muhammed gikk ofte til hulen **Hira** for å tenke og be. Muslimer tror at engelen **Jibril** kom til ham en natt og sa: «**Les!**» Slik fikk han de første ordene i **Koranen**.", f: BI("muhammedsteder:hira", 300) },
+    { t: "Muhammed ble redd og løp hjem. Khadija pakket ham inn i et teppe og trøstet ham: «Du er snill mot slektningene dine, og du hjelper de fattige.» Hun ble den første som trodde på ham.", f: prat([["🏠", "Pakk meg inn!"], ["💬", "Du hjelper dem som har det vanskelig."]]) },
+    { t: "Han lærte bort at det bare finnes én Gud, og at rike må dele med fattige. Noen i Mekka ble sinte. I år **622** reiste han og vennene til **Medina**. Der bygde de en moské sammen.", f: rad([["muhammedsteder:reisen", "reisen"], ["muhammedsteder:medina", "moskeen i Medina"]]) },
+    { t: "En fortelling: Noen tok ungene fra et **fuglereir**. Fuglemoren flakset urolig rundt. Muhammed sa: «Hvem har gjort henne trist? Gi henne ungene tilbake.» Muslimer lærer av den å være gode mot dyr.", f: bilder("🐦 🥚 🐣", 50, true) },
+    { t: "En annen: Lederne i Mekka **kranglet** om hvem som skulle få løfte en hellig stein på plass. Muhammed la steinen på et teppe. Alle lederne løftet teppet **sammen**. Da var det ingen som tapte.", f: punkter(["Alle ville ha æren.", "Steinen ble lagt på et teppe.", "Alle løftet i hver sin kant."]) },
+    { t: "Hvor skjedde det? **Trykk** på stedene.", f: F.bilde("muhammedsteder", { utforsk: { mekka: ["Mekka", "Her vokste Muhammed opp. Her står Kaba."], hira: ["hulen Hira", "Her kom engelen Jibril, tror muslimer."], reisen: ["reisen", "I år 622 dro de fra Mekka til Medina."], medina: ["Medina", "Her bygde de en moské og hjalp hverandre."] } }) }
+  ],
+  tip: [[/fugl|hund|dyr/, "Hva trenger dyret?"], [/stein|teppe/, "Hva ville alle lederne ha?"], [/Khadija/, "Khadija var kona til Muhammed."], [/Hvorfor/, "Tenk på hva som hadde skjedd før, og hva som var viktig for dem."], [/bilde|tegne/, "Hvordan viser mange muslimer respekt for Muhammed?"]],
+  L: `
+12|¤muhammedsteder:mekka|I hvilken by vokste Muhammed opp?|Mekka|Betlehem / Medina / Oslo|Muhammed ble født i **Mekka**.
+12|¤muhammedsteder:hira|Hva heter hulen på fjellet?|Hira|Zamzam / Sinai / Kaba|Hulen heter **Hira**. Dit gikk Muhammed for å være i ro.
+12|¤muhammedsteder:medina|Hva bygde de i Medina?|en moské|et slott / en båt / en skole for kameler|De bygde en enkel **moské** av leire og palmestammer.
+12|¤=islam|Hvilken religion forteller om profeten Muhammed?|islam|buddhismen / hinduismen / humanismen|Muhammed er den viktigste profeten i **islam**.
+12|🏠|Hvem trøstet Muhammed da han kom hjem fra hulen?|Khadija|Goliat / Farao / Ganesha|**Khadija** pakket ham inn i et teppe og trøstet ham.
+12|🐪|Hva arbeidet Muhammed med da han var ung?|Han reiste med varer|Han fanget fisk / Han bygde båter / Han malte bilder|Han var **kjøpmann** og reiste med kameler.
+12|📗|Hva heter den hellige boka i islam?|Koranen|Bibelen / Toraen / Vedaene|Muslimer tror at **Koranen** er Guds ord.
+12|🐦|Hva sa Muhammed da noen tok ungene fra fuglen?|Gi dem tilbake|Selg dem / Gi dem navn / La dem ligge|Han så at fuglemoren var urolig, og ba dem legge ungene **tilbake**.
+12|💬|Hva sier mange muslimer etter navnet til Muhammed?|«Fred være med ham»|«God morgen» / «Takk for maten» / «Ha det bra»|Det er en måte å vise **respekt** på.
+23|🤝|Hvorfor ble Muhammed kalt «den troverdige»?|Folk kunne stole på ham|Han var sterkest av alle / Han var den rikeste i byen / Han snakket mest og høyest|**Troverdig** er en som er til å stole på.
+23|👼|Hva sa engelen Jibril i hulen, i fortellingen?|«Les!»|«Løp!» / «Sov!» / «Syng!»|Det første ordet var «**Les**» eller «**Resiter**». Å resitere er å si noe høyt utenat.
+23|🧓|Hvem tok seg av Muhammed etter at foreldrene var døde?|Farfaren og onkelen|En konge og en dronning / Khadija og Bilal / Ingen|Først farfaren, og så onkelen **Abu Talib**.
+23|📣|Hvem var den første som ropte til bønn fra moskeen?|Bilal|Jibril / Salomo / Josef|**Bilal** hadde en sterk og vakker stemme.
+23|📅|Hva begynner den islamske kalenderen med?|reisen til Medina|den første snøen / da Kaba ble malt / da Muhammed ble født|Reisen i **622** kalles **hijra**.
+23|🖼️|Hvorfor finner du ingen tegning av Muhammed her?|Det er vanlig i islam å ikke lage bilder av ham|Ingen har hørt om ham før i Norge / Det er altfor vanskelig å tegne mennesker / Han likte ikke farger, blyanter og papir|Vi viser **respekt** for det som er viktig for mange muslimer.
+23|🪨|Hvordan løste Muhammed krangelen om steinen?|Alle løftet et teppe med steinen på|Han gjemte steinen der ingen fant den / Den eldste lederen fikk løfte alene / Han delte steinen i fire like biter|Da fikk alle være med, og ingen mistet **æren**.
+23|🕌|Hvor sto Muhammed da de bygde moskeen, forteller muslimer?|Han arbeidet sammen med de andre|Han satt under et tre og så på / Han var reist hjem til Mekka igjen / Han sov i en hule oppe på fjellet|Fortellingene sier at han bar steiner som alle de andre.
+23|💛|Hvem var den første som trodde på Muhammed?|Khadija|Goliat / farfaren hans / kongen i Egypt|**Khadija** trodde på ham med en gang.
+34|🐦|Hva vil fortellingen om fuglen lære oss?|Dyr kan også ha det vondt|Fugler kan være farlige / Alle reir bør flyttes / Bare store dyr er viktige|Mange muslimer mener det er viktig å være **barmhjertig** også mot dyr.
+34|⚖️|Hvorfor var løsningen med teppet så god?|Alle fikk være med|Den tok lengst tid / Den sterkeste vant / Steinen ble finere|En god løsning på en krangel er en der ingen må **tape**.
+34|👤|Bilal hadde vært slave. Hva viste det at nettopp han fikk rope til bønn?|At alle er like mye verdt|At slaver alltid synger pent / At ingen andre ville / At det var en straff|Bilal ble **æret**. Mange muslimer er stolte av fortellingen om ham.
+34|😨|Muhammed var redd etter det som skjedde i hulen. Hvorfor er det fint at fortellingen sier det?|Vi ser at også store personer kan være redde|Da vet vi at huler er farlige / Da slipper vi å lese resten / Da kan vi le av ham|Han gikk til en han stolte på. Det kan **vi** også gjøre.
+34|🌙|Muhammed kunne ha hevnet seg da han kom tilbake til Mekka. Hva gjorde han med de fleste?|Han tilga dem|Han jaget dem bort / Han gjorde dem til slaver / Han tok husene deres|Muslimer forteller ofte om dette når de snakker om å **tilgi**.
+34|💧|Hajar løp fram og tilbake og lette etter vann til barnet sitt. Hva gjør pilegrimer i Mekka for å minnes henne?|De går sju ganger mellom to høyder|De svømmer sju ganger over havet / De graver hver sin brønn / De sover sju netter i en hule|Høydene heter **Safa** og **Marwa**. Muslimer forteller at Gud lot kilden **Zamzam** springe fram.
+34|🔁|Hvem er **også** en profet i islam?|Moses (Musa)|Siddharta / Ganesha / Goliat|Noa, Abraham, Moses, David og Jesus regnes også som profeter i islam.
+34|🏜️|Hvorfor reiste Muhammed og vennene fra Mekka?|De ble plaget for det de trodde|De ville gjerne se havet en gang / De hadde mistet alle kamelene sine / De skulle bare på en kort ferie|De måtte finne et sted der de kunne være **trygge**.
+45|🎨|I klassen skal alle tegne noe fra fortellingen. Yasmin vil ikke tegne Muhammed. Hva er en god løsning?|Å tegne hulen, fjellet eller moskeen|Å si at Yasmin må / Å tegne ham i hemmelighet / Å la Yasmin sitte ute på gangen|Da kan alle være med, og klassen viser **respekt**.
+45|🤝|To lag krangler om hvem som skal bære pokalen. Hvordan kan de gjøre som i fortellingen om steinen?|Bære den sammen|Kaste loddet til noen gråter / La den største bestemme / Gi pokalen bort|Å finne en løsning der **alle** er med, krever at noen tenker nytt.
+45|🕊️|Muslimer, kristne og jøder har mange av de samme personene i fortellingene sine. Hva kan det bety?|Religionene er i slekt med hverandre|De er helt like / De har glemt sine egne / Fortellingene er nye|Alle tre forteller at **Abraham** er viktig for dem.
+45|🧒|Muhammed mistet foreldrene sine da han var liten. Senere sa han at folk måtte ta seg godt av foreldreløse barn. Hvorfor, tror du?|Han visste hvordan det var|Han hadde ikke noe annet å si / Det sto på et skilt / Han ville bli rik|Når vi har opplevd noe vondt, kan vi **forstå** andre bedre.
+45|🔍|Noen sier: «Alle muslimer gjør det samme.» Hva er et godt svar?|Muslimer er forskjellige, akkurat som alle andre|Ja, for alle i en religion er like / Nei, for ingen muslimer ber eller faster / Det kan bare en konge svare på|Det finnes nesten to milliarder muslimer. De lever på mange ulike **måter**.
+45|📖|Hva betyr det når vi skriver «muslimer tror at engelen kom»?|Vi forteller hva de tror, uten å avgjøre om det er sant|Vi vet at det ikke skjedde / Vi har bevis for at det skjedde / Vi har glemt hva som skjedde|I KRLE forteller vi om det mennesker **tror**, med respekt.`,
+  X: [
+    ["12", FV("Hva hører til fortellingen om Muhammed?", ["Mekka", "hulen Hira", "Khadija"], ["Goliat", "arken"], "**Mekka, Hira og Khadija** hører til. Goliat er i fortellingen om David, og arken i fortellingen om Noa.", "Hvilke ord husker du fra forklaringen?")],
+    ["23", FY("Muslimer tror at engelen [Jibril|Goliat|Aron] kom til Muhammed i en [hule|båt|skog] og sa: «[Les|Løp|Spis]!»", "**Jibril** kom til ham i en **hule** og sa «**Les**!».")],
+    ["34", FY("Bilal hadde vært [slave|konge|kjøpmann]. Han fikk rope til [bønn|kamp|middag], for i Guds øyne er alle [like|redde|rike], sa Muhammed.", "**Bilal** hadde vært slave. Han fikk den viktige oppgaven å rope til bønn.")],
+    ["23", BY("Bygg setningen som mange muslimer sier.", ["Fred", "være", "med", "ham"], "Mange sier «**Fred være med ham**» når de har nevnt en profet.")],
+    ["345", FV("Hva viser at Khadija var viktig?", ["Hun trøstet Muhammed", "Hun trodde på ham først", "Hun drev sin egen handel"], ["Hun var dronning i Egypt", "Hun kjempet mot Goliat"], "Khadija var **klok og modig**. Mange jenter har fått navnet hennes.", "Hva gjorde Khadija i fortellingen?")]
+  ],
+  S: [["345", "Den som ropte til bønn", "Bilal var født som slave i Mekka. Han ble en av de første som trodde på det Muhammed fortalte. Eieren ble rasende og plaget ham. Bilal ga seg ikke.\n\nEn av vennene til Muhammed kjøpte Bilal fri. Nå fikk han bestemme over sitt eget liv.\n\nI Medina lurte folk på hvordan de skulle samle alle til bønn. Skulle de bruke et horn, en klokke eller et bål? De ble enige om å bruke stemmen. Bilal fikk oppgaven, for stemmen hans var både sterk og vakker.\n\nI dag blir den som roper til bønn, kalt **muezzin**.", `
+Hvordan ble Bilal fri?|En venn av Muhammed kjøpte ham fri|Han rømte om natten på en kamel / Eieren angret og slapp ham fri / Han vant et løp og fikk velge|Det står at en av vennene **kjøpte** ham fri.
+Hva ble de enige om å bruke for å samle folk?|stemmen|et horn / en klokke / et bål|De valgte menneskestemmen.
+Hvorfor fikk nettopp Bilal oppgaven?|Han hadde sterk og vakker stemme|Han var eldst / Han eide moskeen / Han var høyest|Det står i den nest siste delen av teksten.
+Hva kalles den som roper til bønn i dag?|muezzin|imam / profet / pilegrim # Imamen leder bønnen. Ordet du leter etter, står helt til slutt.|Ordet er **muezzin**.`, "¤muhammedsteder:medina"]],
+  p: [.55, .55, .5, .5, .45],
+  gen: { 1: [M.bilde, ORD.par, ORD.ab, EGEN.hva, M.forst], 2: [M.bilde, M.rekke, ORD.ab, ORD.ba, EGEN.hva, GALT], 3: [M.rekke, M.etter, ORD.ba, ORD.par, EGEN.sorter, GALT], 4: [M.rekke, M.foer, ORD.ba, EGEN.sorter, EGEN.ett, GALT], 5: [M.rekke, EGEN.flere, EGEN.ikke, GALT, ORD.par] }
+});
+}
+
+/* ---------- Siddharta ---------- */
+{
+const S = fortelling("Fortellingen om Siddharta", [
+  ["Prins Siddharta ble født", "Han ble født i Lumbini, der Nepal ligger i dag.", "siddharta:fodt"],
+  ["Han vokste opp i slottet", "Faren passet på at han aldri så noe trist.", "siddharta:palass"],
+  ["Han så en gammel, en syk og en død", "Siddharta fikk se at livet også er vanskelig.", "siddharta:syn"],
+  ["Han så en mann som levde enkelt og hadde fred", "Han så en vandrende munk, og ville leve slik selv.", "siddharta:syn"],
+  ["Han forlot slottet midt på natten", "Han tok av seg de fine klærne og ville finne svar.", "siddharta:drar"],
+  ["Han sultet seg, men fant ingen svar", "Han skjønte at det hverken hjelper å ha alt eller å ha ingenting."],
+  ["Han mediterte under et tre og ble Buddha", "Buddhister forteller at han våknet og forstod. Buddha betyr «den oppvåknede».", "siddharta:tre"],
+  ["Han reiste rundt og lærte andre", "Resten av livet lærte Buddha bort det han hadde forstått.", "siddharta:laere"]
+]);
+const ORD = parliste([
+  ["en prins", "sønnen til en konge", 0, 1], ["Buddha", "navnet som betyr «den oppvåknede»", 0, 1], ["å meditere", "å sitte stille og samle tankene", 0, 1], ["en munk", "en mann som lever enkelt for religionen", 0, 1], ["en nonne", "en kvinne som lever enkelt for religionen", 0, 1], ["Lumbini", "stedet der Siddharta ble født", 0, 1], ["vesak", "festen for Buddha", 0, 1], ["bodhitreet", "treet han satt under", 0, 2], ["middelveien", "hverken for mye eller for lite", 0, 2], ["lotusen", "blomsten som vokser opp fra gjørma", 0, 2], ["en stupa", "et rundt byggverk til minne om Buddha", 0, 3], ["medfølelse", "å bry seg om at andre har det vondt", 0, 2]
+], { sp: "Hva hører sammen? Finn parene.", ab: "Hva passer til «{}»?", hint: "Tenk på om det er en person, et sted, en fest eller noe man gjør." });
+const MID = grupper(["for lite", "passe", "for mye"], [
+  ["å spise til du får vondt i magen", 2, "", 1], ["å spise så du blir mett", 1, "", 1], ["ikke å spise selv om du er sulten", 0, "", 1], ["å spille på nettbrett hele dagen", 2, "", 1], ["å spille litt og leke litt", 1, "", 1], ["å sove to timer hver natt", 0, "", 1], ["å sove nok til å være uthvilt", 1, "", 1], ["å bli liggende i senga hele uka når du er frisk", 2, "", 1], ["å trene så hardt at kroppen blir skadet", 2, "", 2], ["aldri å røre seg", 0, "", 2], ["å øve litt hver dag", 1, "", 2], ["aldri å si hva du mener", 0, "", 2], ["å hjelpe andre og ta vare på deg selv", 1, "", 2], ["å avbryte alle hele tiden", 2, "", 2]
+], { sp: "Hva er for lite, passe og for mye? Sorter.", hva: "Er det for lite, passe eller for mye?", flere: "Velg alt som er **{}**.", ett: "Hva er **{}**?", ikke: "Hva er **ikke** {}?", hint: "Buddhister snakker om **middelveien**. Den går midt imellom." });
+const GALT = feilen(["Siddharta var en prins.", "Faren ville ikke at han skulle se noe trist.", "Siddharta forlot slottet.", "Han mediterte under et tre.", "Buddha betyr «den oppvåknede».", "Buddha lærte andre om medfølelse.", "Mange buddhister mediterer.", "Middelveien er hverken for mye eller for lite.", "Siddharta ble født for omtrent 2500 år siden."], [
+  ["Siddharta vokste opp på gata.", "Han vokste opp i et **slott**."], ["Siddharta fant svarene da han sultet seg.", "Sulten gjorde ham bare svak. Han fant svarene da han **mediterte**."], ["Buddhister tror at Buddha har skapt verden.", "Buddha var et **menneske** som ble en lærer."], ["Siddharta ble Buddha på toppen av et slott.", "Det var under et **tre**."], ["Buddha holdt det han hadde lært, hemmelig.", "Han reiste rundt og **lærte bort**."], ["Å meditere er å løpe fort.", "Å meditere er å være stille og samle **tankene**."], ["Siddharta så bare unge og friske folk utenfor slottet.", "Han så også en **gammel**, en **syk** og en **død**."], ["Vesak er en fest for Moses.", "Vesak er festen for **Buddha**."]
+]);
+const BB = tegning("siddharta", [
+  ["fodt", "Trykk på bildet der Siddharta er **nyfødt**.", "Buddhister forteller at han ble født i en hage i Lumbini.", 1], ["palass", "Trykk på bildet fra **slottet**.", "I slottet hadde han alt han pekte på.", 1], ["syn", "Trykk på bildet der han ser at livet kan være **vanskelig**.", "Utenfor slottet så han en gammel, en syk og en død.", 1], ["drar", "Trykk på bildet der han **forlater** slottet.", "Han dro om natten, mens de andre sov.", 1], ["tre", "Trykk på bildet der han **blir Buddha**.", "Det skjedde under et tre. Det kalles bodhitreet.", 1], ["laere", "Trykk på bildet der han **lærer andre**.", "Han reiste rundt og lærte bort resten av livet.", 1]
+], { hint: "Hva ser du på bildet: et slott, et tre, mange mennesker?" });
+lag({ id: "kr3-siddharta", kap: "Fortellinger fra andre religioner", navn: "Siddharta som ble Buddha", ikon: "🧘", om: "Prinsen som forlot slottet for å finne ut hvorfor mennesker har det vondt.",
+  forklar: () => [
+    { t: "Buddhister forteller om prins **Siddharta**. Han ble født for omtrent 2500 år siden, der landet Nepal ligger i dag. En klok mann sa at han enten ville bli en stor konge eller en stor **lærer**.", f: BI("siddharta:fodt", 290) },
+    { t: "Faren ville at han skulle bli konge. Derfor passet han på at Siddharta aldri fikk se noe trist. I slottet fikk han alt han pekte på.", f: BI("siddharta:palass", 290) },
+    { t: "En dag dro Siddharta ut likevel. Da så han en **gammel**, en **syk** og en **død**. «Blir alle gamle og syke?» spurte han. «Ja», svarte kusken. Så møtte de en mann som eide nesten ingenting, men som så rolig og glad ut.", f: BI("siddharta:syn", 290) },
+    { t: "Siddharta fikk ikke fred. Hvorfor har mennesker det vondt? Kan noe hjelpe? En natt **forlot** han slottet for å finne svar.", f: BI("siddharta:drar", 290) },
+    { t: "Først prøvde han å **sulte**. Han ble bare svak. En jente ga ham ris og melk. Da skjønte han at det beste er noe midt imellom. Det kaller buddhister **middelveien**.", f: kort([["🏰", "alt for mye", "rod"], ["🍚", "passe", "gronn"], ["🥣", "alt for lite", "rod"]]) },
+    { t: "Han satte seg under et tre og mediterte lenge. Å **meditere** er å sitte stille og samle tankene. Da forstod han. Etter det ble han kalt **Buddha**, «den oppvåknede».", f: BI("siddharta:tre", 290) },
+    { t: "Hva hadde han forstått? At vi ofte har det vondt fordi vi alltid **vil ha mer**. Og at det hjelper å tenke klart, være snill og bry seg om alt som lever. Det lærte han bort resten av livet.", f: punkter(["Alle har det vanskelig av og til.", "Å alltid ville ha mer gjør oss urolige.", "Vi kan øve oss på å gi slipp.", "Vi kan øve oss på å være gode."], { tegn: ["🌧️", "🛍️", "🍃", "💛"] }) },
+    { t: "Se hele fortellingen. **Trykk** på bildene.", f: F.bilde("siddharta", { utforsk: { fodt: ["født", "Prinsen blir født i en hage."], palass: ["slottet", "Her har han alt, men vet lite om livet utenfor."], syn: ["utenfor", "Han ser at folk blir gamle og syke, og at alle skal dø."], drar: ["han drar", "Han forlater slottet for å finne svar."], tre: ["under treet", "Han mediterer og blir Buddha."], laere: ["læreren", "Han lærer andre det han har forstått."] } }) }
+  ],
+  tip: [[/føl|kjen/, "Lat som du er den det handler om."], [/middelvei/, "Middelveien går midt imellom to ting."], [/Hvorfor/, "Hva var Siddharta opptatt av å finne ut?"], [/medit/, "Hva gjør kroppen, og hva gjør tankene?"]],
+  L: `
+12|¤siddharta:palass|Hvor vokste Siddharta opp?|i et slott|i en hule / på en båt / i en skog|Han var prins og bodde i et **slott**.
+12|¤siddharta:tre|Hva gjorde Siddharta under treet?|Han mediterte|Han plukket epler / Han bygde hus / Han sang høyt|Å **meditere** er å sitte stille og samle tankene.
+12|¤siddharta:drar|Hva gjør Siddharta her?|Han forlater slottet|Han kommer hjem / Han vinner et løp / Han leker gjemsel|Han dro for å finne **svar**.
+12|💡|Hva ble Siddharta kalt etterpå?|Buddha|Farao / Khadija / Goliat|**Buddha** betyr «den oppvåknede».
+12|👑|Hva var faren til Siddharta?|konge|gjeter / fisker / kjøpmann|Siddharta var **prins**, så faren var konge.
+12|🙈|Hva ville faren at Siddharta ikke skulle se?|noe trist|dyr / blomster / mat|Faren ville beskytte ham mot alt som var **trist**.
+12|¤siddharta:laere|Hva gjorde Buddha resten av livet?|Han lærte andre|Han sov i slottet / Han seilte på havet / Han samlet på gull|Han reiste rundt og **lærte bort** det han hadde forstått.
+12|¤=buddhisme|Hvilken religion forteller om Buddha?|buddhismen|kristendommen / islam / jødedommen|Buddha er læreren i **buddhismen**.
+23|🍚|Hva fikk Siddharta av en jente da han var svak?|ris og melk|gull og sølv / en kappe / en hest|Etter at han hadde spist, klarte han å tenke **klart** igjen.
+23|⚖️|Hva er middelveien?|hverken for mye eller for lite|den lengste veien hjem til slottet / en gate som går midt i en by / å alltid få mest av alt|Siddharta prøvde både å ha **alt** og å ha **ingenting**. Ingen av delene hjalp.
+23|🌳|Hva kalles treet der Siddharta ble Buddha?|bodhitreet|juletreet / livets tre / eiketreet|Bodhi betyr **oppvåkning**. Mange templer har et slikt tre.
+23|🗺️|Omtrent hvor ble Siddharta født?|i Nepal|i Norge / i Egypt / i Mekka|Stedet heter **Lumbini** og ligger i Nepal.
+23|🧘|Hva er det å meditere?|å sitte stille og samle tankene|å løpe så fort man bare kan / å telle alle pengene sine / å snakke høyt med noen|Mange buddhister **mediterer**. Noen mediterer uten å være buddhister.
+23|🌕|Hva heter festen for Buddha?|vesak|pesach / jul / ramadan|**Vesak** er ofte når det er fullmåne i mai.
+23|🚶|Hvem så rolig og glad ut, enda han eide nesten ingenting?|en vandrende munk|en konge med krone / en soldat med hest / en rik kjøpmann|Da tenkte Siddharta at lykke ikke kommer av **ting**.
+23|👨‍🦳|Hva lærte Siddharta da han så en gammel mann?|at alle blir gamle|at noen er født gamle / at prinser aldri blir gamle / at gamle folk er farlige|Han spurte kusken, og kusken svarte at det gjelder **alle**.
+34|🏰|Hvorfor var ikke Siddharta lykkelig i slottet, enda han hadde alt?|Han visste ikke svar på det han lurte på|Han hadde ikke fått nok gull og leker / Senga hans var altfor hard å ligge i / Han fikk ikke være med på festene|Noen ting kan ikke **kjøpes**.
+34|🛍️|Buddha mente at vi blir urolige av å alltid ville ha mer. Hva passer med det?|Du får en leke og vil straks ha en til|Du deler et eple med en venn / Du sover godt etter en lang tur / Du sitter stille og hører på en fugl|Gleden over den første leken blir fort **borte** hvis du bare tenker på den neste.
+34|🐜|Mange buddhister prøver å ikke skade dyr, heller ikke små. Hvorfor?|Alt som lever, kan ha det vondt|Dyr er farlige / Dyr kan snakke / Det er forbudt å se på dyr|Det heter **medfølelse** å bry seg om at andre har det vondt.
+34|👨|Faren stengte det triste ute. Hva var både **godt** og **dumt** med det?|Han ville beskytte, men Siddharta fikk ikke vite sannheten|Han var fattig, men Siddharta fikk masse penger likevel / Han var slem, men Siddharta syntes det var morsomt / Han sov, men Siddharta holdt seg våken om natten|Faren mente det **godt**. Likevel trenger vi å vite hvordan verden er.
+34|🎻|En streng på et instrument må ikke være for stram eller for slapp. Hva forklarer buddhister med dette?|middelveien|bodhitreet / vesak / slottet|Er strengen for stram, ryker den. Er den for slapp, blir det ingen lyd. **Midt imellom** er best.
+34|¤=lotus|Lotusen vokser opp fra gjørma og blir ren og vakker. Hva kan den minne buddhister om?|at noe godt kan vokse fram av noe vanskelig|at blomster klarer seg uten vann og sol / at man aldri må bli skitten på beina / at gjørme er finere enn blomster|**Lotusen** er et viktig tegn i buddhismen.
+34|👣|Hva er **ikke** likt i fortellingene om Moses og Siddharta?|Moses gjorde et folk fritt, Siddharta søkte svar inni seg|Den ene vokste opp i slott, den andre ikke / Den ene forlot slottet, den andre ikke / Den ene lærte bort noe, den andre ikke|Begge vokste opp i **slott**, begge dro derfra, og begge lærte bort noe.
+45|🎁|Noor får alt Noor ønsker seg til bursdagen, men er lei seg neste dag. Hva ville Buddha kanskje sagt?|Ting gjør oss bare glade en liten stund|Noor må få enda flere gaver neste år / Ingen burde feire bursdag mer / Noor bør gjemme alle gavene sine|Buddha mente at varig glede kommer **innenfra**.
+45|😡|En mann skjelte ut Buddha. Buddha spurte: «Hvis jeg ikke tar imot en gave, hvem har den da?» Hva mente han?|At sinnet ble hos den som var sint|At han ønsket seg en fin gave / At mannen måtte gå og handle først / At man alltid skal skjelle tilbake|Vi kan la være å **ta imot** stygge ord. Da blir de hos den som sa dem.
+45|🧠|Når kan det være lurt å gjøre som buddhister ofte gjør, og sitte helt stille en stund?|Når tankene raser og du er stresset|Når du skal krysse en trafikkert vei / Når det brenner på kjøkkenet / Når noen roper om hjelp|Mange blir roligere av å **puste** og kjenne etter.
+45|📖|Buddhister sier: «Tro ikke på noe bare fordi noen har sagt det. Prøv det selv.» Hva ligner det på?|Å undersøke før man bestemmer seg|Å gjøre akkurat som alle andre gjør / Å aldri høre på det læreren sier / Å gjette så fort som mulig|Buddha ville at folk skulle **tenke selv**.
+45|⚖️|Leo øver på piano sju timer hver dag og blir syk. Ella øver aldri. Hva er middelveien?|å øve litt hver dag|å øve åtte timer / å selge pianoet / å bare øve i ferien|Middelveien er å gjøre det **passe**.
+45|🤔|Siddharta forlot familien sin for å finne svar. Hva kan man være **uenige** om her?|Om det var riktig å reise fra dem|Om han var prins eller gjeter / Om han satt under et tre / Om han hadde bodd i et slott|Noen synes det var nødvendig. Andre synes det var trist for familien. Begge kan ha **gode grunner**.`,
+  X: [
+    ["23", FY("Siddharta var en [prins|gjeter|soldat]. Han forlot [slottet|båten|skolen] og ble til slutt kalt [Buddha|Bilal|David].", "**Prinsen** forlot **slottet** og ble **Buddha**.")],
+    ["34", FY("Å ha alt gjorde ham ikke [glad|tørst|høy], og å sulte gjorde ham bare [svak|rik|sterk]. Derfor valgte han [middelveien|snarveien|hovedveien].", "**Middelveien** er hverken for mye eller for lite.")],
+    ["12", FV("Hva så Siddharta utenfor slottet?", ["en gammel mann", "en syk mann", "en som var død"], ["en isbjørn", "en pyramide"], "Han så **alderdom, sykdom og død**. Etterpå så han en munk.", "Faren ville at han ikke skulle se noe trist.")],
+    ["345", FV("Hva passer med det Buddha lærte bort?", ["Vis medfølelse", "Tenk klart", "Skad ikke noe som lever"], ["Skaff deg mest mulig", "Hevn deg alltid"], "Buddha lærte bort **ro, klokskap og medfølelse**.", "Hva gjør verden mildere?")],
+    ["45", FV("Hva har Siddharta, Moses og Muhammed til felles i fortellingene?", ["De forlot stedet der de bodde", "De lærte bort noe til andre"], ["Alle var konger", "Alle bygde en ark", "Alle bodde i Norge"], "Alle tre **reiste bort** og ble viktige **lærere** for mange mennesker.", "Tenk på reisen til Medina, reisen gjennom havet og natten da prinsen dro.")]
+  ],
+  S: [["345", "Mannen som var sint", "En dag satt Buddha og underviste. En mann kom bort og skjelte ham ut foran alle.\n\nBuddha ble ikke sint. Han spurte rolig: «Hvis du kjøper en gave til noen, og de ikke vil ta imot den, hvem eier gaven da?»\n\nMannen ble forvirret. «Da er den vel min», svarte han.\n\n«Slik er det med sinnet ditt også», sa Buddha. «Jeg tar ikke imot det. Da har du det fortsatt selv.» Mannen ble stille. Han hadde aldri tenkt på det slik før.", `
+Hva gjorde Buddha da mannen skjelte ham ut?|Han stilte et spørsmål|Han skjelte tilbake / Han løp sin vei / Han begynte å gråte|Buddha var rolig og **spurte** om en gave.
+Hva sammenligner Buddha sinnet med?|en gave ingen tar imot|et tre uten grønne blader / en liten stein i skoen / en lang dag med regn|Han sier: «Slik er det med sinnet ditt også.»
+Hva kan vi lære av fortellingen?|Vi kan la være å ta igjen når noen er sinte|Vi må alltid ta imot gaver fra fremmede / Vi må aldri snakke med noen som er sinte / Vi bør skjelle høyere enn den andre|Den som ikke tar igjen, gjør ikke krangelen **større**.
+Når er det likevel viktig å si fra til en voksen?|Når noen plager deg igjen og igjen|Når noen er litt trøtte en morgen / Når noen gir deg en fin gave / Når det regner i friminuttet|Ingen skal tåle å bli **plaget**. Da må voksne hjelpe.`, "😡 🎁"]],
+  p: [.6, .6, .5, .5, .45],
+  gen: { 1: [S.bilde, S.bilder, BB.trykk, ORD.ab, MID.hva], 2: [S.bilde, S.rekke, BB.trykk, ORD.par, MID.sorter, GALT], 3: [S.rekke, S.etter, ORD.ba, ORD.par, MID.sorter, GALT], 4: [S.rekke, S.foer, ORD.ba, MID.flere, MID.sorter, GALT], 5: [S.rekke, S.foer, MID.flere, MID.sorter, GALT] }
+});
+}
+
+/* ---------- Ganesha ---------- */
+{
+const G = fortelling("Fortellingen om Ganesha", [
+  ["Parvati formet en gutt og ga ham liv", "Hun laget ham av en deig med gurkemeie, forteller mange hinduer."],
+  ["Gutten holdt vakt ved døra", "Parvati ba ham om ikke å slippe inn noen."],
+  ["Shiva kom hjem, men fikk ikke komme inn", "Shiva og gutten kjente ikke hverandre."],
+  ["Shiva ble sint, og gutten mistet hodet", "Shiva visste ikke at det var sønnen til Parvati."],
+  ["Parvati ble dypt fortvilet", "Da skjønte Shiva hva han hadde gjort."],
+  ["Gutten fikk et elefanthode og levde igjen", "Shiva angret og ga ham nytt liv.", "ganesha"],
+  ["Han fikk navnet Ganesha og ble hedret først", "Derfor ber mange til Ganesha når de skal begynne på noe nytt."]
+]);
+const LOP = fortelling("Løpet rundt verden", [
+  ["Foreldrene lovet bort en frukt", "Den som først kom seg rundt verden, skulle få frukten."],
+  ["Broren Kartikeya fløy av sted på påfuglen", "Kartikeya var rask og sterk."],
+  ["Ganesha sto igjen og tenkte seg om", "Han var tung, og musa hans var liten."],
+  ["Ganesha gikk rundt moren og faren sin", "Han gikk rolig rundt Parvati og Shiva."],
+  ["«Dere er hele min verden», sa Ganesha", "Foreldrene ble rørt av svaret."],
+  ["Ganesha fikk frukten", "Han vant fordi han tenkte klokt."],
+  ["Kartikeya kom tilbake", "Han hadde vært rundt hele jorda."]
+]);
+const ORD = parliste([
+  ["Ganesha", "guden med elefanthode", 0, 1], ["Parvati", "moren til Ganesha", 0, 1], ["Shiva", "faren til Ganesha", 0, 1], ["Kartikeya", "broren til Ganesha", 0, 1], ["en mus", "dyret Ganesha rir på", 0, 1], ["en påfugl", "dyret broren rir på", 0, 1], ["modak", "søte boller som Ganesha er glad i", 0, 1], ["et mandir", "et hindutempel", 0, 2], ["puja", "å hilse på guden med lys, blomster og mat", 0, 2], ["Lakshmi", "gudinnen for lykke og rikdom", 0, 2], ["Krishna", "guden som spiller fløyte", 0, 2], ["Ganesh Chaturthi", "festen for Ganesha", 0, 2], ["Mahabharata", "en kjempelang fortelling fra India", 0, 3]
+], { sp: "Hva hører sammen? Finn parene.", ab: "Hvem eller hva er «{}»?", hint: "Tenk på familien til Ganesha og det han er glad i." });
+const HINDER = grupper(["Ganesha", "Kartikeya", "Parvati"], [
+  ["har elefanthode", 0, "", 1], ["rir på en mus", 0, "", 1], ["er glad i søte boller", 0, "", 1], ["gikk rundt foreldrene sine", 0, "", 1], ["får bønner når noen begynner på noe nytt", 0, "", 2],
+  ["rir på en påfugl", 1, "", 1], ["fløy rundt hele jorda", 1, "", 1], ["er broren til Ganesha", 1, "", 1], ["trodde han skulle vinne løpet", 1, "", 2],
+  ["formet en gutt med hendene", 2, "", 1], ["er moren i familien", 2, "", 1], ["ble fortvilet da gutten mistet hodet", 2, "", 1], ["ba gutten holde vakt", 2, "", 2]
+], { sp: "Hvem handler det om? Sorter.", hva: "Hvem handler det om?", flere: "Hva passer til **{}**?", ett: "Hva passer til **{}**?", ikke: "Hva passer **ikke** til **{}**?", hint: "Mora formet gutten. Den ene broren tenkte, og den andre fløy." });
+HINDER.hva = (r, n) => { const x = r.av([["rir på en mus", "Ganesha"], ["har elefanthode", "Ganesha"], ["gikk rundt foreldrene sine", "Ganesha"], ["er glad i søte boller", "Ganesha"], ["rir på en påfugl", "Kartikeya"], ["fløy rundt hele jorda", "Kartikeya"], ["er broren til Ganesha", "Kartikeya"], ["formet en gutt med hendene", "Parvati"], ["er moren til Ganesha", "Parvati"], ["ba gutten holde vakt", "Parvati"], ["fikk ikke komme inn døra", "Shiva"], ["er faren til Ganesha", "Shiva"], ["ga gutten nytt liv", "Shiva"]]); return { type: "valg", sp: `Hvem handler det om?\n\n«Denne ${x[0]}.»`, valg: ["Ganesha", "Kartikeya", "Parvati", "Shiva"], svar: x[1], losning: `**${x[1]}** ${x[0]}.`, hint: "Tenk på familien: mor Parvati, far Shiva og to brødre." }; };
+const GALT = feilen(["Ganesha har elefanthode.", "Parvati er moren til Ganesha.", "Broren til Ganesha rir på en påfugl.", "Ganesha gikk rundt foreldrene sine.", "Hinduismen har mange guder og gudinner.", "Shiva angret det han hadde gjort.", "Mange hinduer ber til Ganesha før de begynner på noe nytt.", "Ganesha er glad i søte boller.", "Det finnes flere utgaver av fortellingen."], [
+  ["Ganesha rir på en påfugl.", "Ganesha har en **mus**. Broren har en påfugl."], ["Ganesha vant fordi han var raskest.", "Han vant fordi han var **klok**."], ["Kartikeya ble igjen hjemme under løpet.", "Kartikeya fløy rundt **hele jorda**."], ["Shiva visste hele tiden at gutten var sønnen hans.", "Shiva **visste det ikke**. Det var derfor det gikk så galt."], ["Alle hinduer forteller historien helt likt.", "Fortellingen finnes i **mange utgaver**."], ["Parvati var søsteren til Ganesha.", "Parvati er **moren** hans."], ["Hinduer ber bare til Ganesha.", "Det finnes **mange** guder og gudinner. Mange tenker at alle er sider av det samme."], ["Ganesha er mest glad i fisk.", "Han er kjent for å like **modak**, søte boller."]
+]);
+const GB = tegning("hinduguder", [["ganesha", "Trykk på **Ganesha**.", "Ganesha kjenner du igjen på elefanthodet.", 1], ["lakshmi", "Trykk på **Lakshmi**, gudinnen for lykke og rikdom.", "Lakshmi vises ofte på en lotusblomst.", 1], ["krishna", "Trykk på **Krishna**, som spiller fløyte.", "Krishna vises ofte med blå hud, en fløyte og en påfuglfjær.", 1]], { hint: "Se etter elefanthodet, lotusen og fløyta." });
+const PU = tegning("puja", [["lys", "Vi hilser på Ganesha med lys. Trykk på **lyset**.", "Lyset beveges foran guden og viser respekt.", 2], ["klokke", "Trykk på **klokka** som ringer når bønnen begynner.", "Klokka sier fra at bønnen begynner.", 2], ["gaver", "Trykk på **gavene** til guden.", "Blomster, frukt og søtsaker er vanlige gaver.", 2], ["royk", "Trykk på det som **lukter godt**.", "Røkelse gir god lukt.", 2], ["tikka", "Trykk på fargen til **merket i pannen**.", "Mange får en tikka, et merke i pannen, som velsignelse.", 3]].filter(x => BILDER.puja.deler[x[0]]), { hint: "Dette er et lite alter, slik mange har hjemme." });
+lag({ id: "kr3-ganesha", kap: "Fortellinger fra andre religioner", navn: "Ganesha, guden med elefanthode", ikon: "🐘", om: "Hvordan Ganesha fikk hodet sitt, løpet rundt verden og festen hans.",
+  forklar: () => [
+    { t: "Hinduer forteller om mange guder og gudinner. En av de mest kjente er **Ganesha**, som har elefanthode. Mange tenker at alle gudene er ulike sider av det **ene** guddommelige.", f: BI("ganesha", 220) },
+    { t: "Hvorfor har han elefanthode? Mange forteller det slik: Gudinnen **Parvati** ønsket seg noen som kunne passe på. Hun formet en gutt med hendene og ga ham liv. «Stå vakt ved døra», sa hun.", f: kort([["👐🏽", "hun formet"], ["🧒🏽", "ga liv"], ["🚪", "holdt vakt"]]) },
+    { t: "Mannen hennes, guden **Shiva**, kom hjem. Han og gutten kjente ikke hverandre. Gutten slapp ham ikke inn. Shiva ble så sint at gutten mistet hodet.", f: prat([["🧒🏽", "Du får ikke komme inn!"], ["⚡", "Dette er huset mitt!"]]) },
+    { t: "Parvati ble helt fortvilet. Da **angret** Shiva. Han lot folk hente hodet til den første de møtte. Det var en **elefant**. Gutten fikk liv igjen, og han fikk navnet Ganesha.", f: bilder("😢 🐘 💛", 52, true) },
+    { t: "Ganesha har en bror, **Kartikeya**. En dag sa foreldrene: «Den som først kommer rundt verden, får denne frukten.» Kartikeya fløy av sted på **påfuglen** sin. Ganesha hadde bare en liten **mus**.", f: rad([["🦚", "broren fløy"], ["🐭", "Ganesha tenkte"]]) },
+    { t: "Ganesha gikk rolig **rundt moren og faren** sin. «Dere er hele min verden», sa han. Foreldrene ble så rørt at Ganesha fikk frukten.", f: F.svg(240, 150, `<ellipse cx="120" cy="82" rx="98" ry="50" fill="none" stroke="${FARGE.oransje}" stroke-width="4" stroke-dasharray="4 9" stroke-linecap="round"/><text x="120" y="102" font-size="54" text-anchor="middle">👩🏽👨🏽</text><text x="22" y="98" font-size="34" text-anchor="middle">🐘</text><text x="120" y="42" font-size="24" text-anchor="middle">🥭</text>`, { maks: 290, alt: "Ganesha går i ring rundt foreldrene sine" }) },
+    { t: "Mange hinduer ber til Ganesha når de skal **begynne** på noe nytt, som skole, reise eller et nytt hus. De tror at han fjerner hindringer. En **hindring** er noe som står i veien.", f: kort([["🎒", "ny skole"], ["🧳", "en reise"], ["🏠", "nytt hus"]]) },
+    { t: "Festen hans heter **Ganesh Chaturthi** og kommer på sensommeren. Familier lager Ganesha av leire og gir ham **modak**, søte boller. Til slutt senkes figuren i vannet. Slik kan en puja, en bønnestund, se ut. **Trykk** på delene.", f: F.bilde("puja", { utforsk: { gud: ["gudebildet", "Her er guden man hilser på."], lys: ["lyset", "Lyset beveges foran guden."], royk: ["røkelsen", "Den lukter godt."], klokke: ["klokka", "Den ringer når bønnen begynner."], gaver: ["gavene", "Frukt, blomster og søtsaker."], tikka: ["tikkaen", "Fargen til merket i pannen."] } }) }
+  ],
+  tip: [[/løp|vant|verden/, "Den ene broren var rask. Hva var den andre?"], [/Shiva/, "Shiva kjente ikke gutten."], [/fest|leire/, "Festen kommer på sensommeren."], [/Hvorfor/, "Hva ville personen i fortellingen egentlig?"]],
+  L: `
+12|¤ganesha|Hvem er dette?|Ganesha|Krishna / Buddha / Shiva|**Ganesha** har elefanthode.
+12|🐭|Hvilket dyr rir Ganesha på?|en mus|en hest / en løve / en kamel|Ganesha er stor, men rir på en liten **mus**.
+12|🦚|Hvilket dyr rir broren til Ganesha på?|en påfugl|en mus / en elefant / en ku|Broren **Kartikeya** rir på en påfugl.
+12|🚪|Hva fikk gutten som oppgave av Parvati?|å holde vakt ved døra|å lage mat / å hente vann / å passe sauer|Han skulle ikke slippe noen inn.
+12|🥭|Hvor gikk Ganesha i løpet?|rundt foreldrene sine|rundt hele jorda på musa / over havet med båt / opp på et høyt fjell|«Dere er hele min **verden**», sa han.
+12|🍡|Hva liker Ganesha å spise?|søte boller|sure sitroner / rå fisk / brødskiver|Bollene heter **modak** og har ofte kokos inni.
+12|👩🏽|Hva heter moren til Ganesha?|Parvati|Khadija / Lakshmi / Mirjam|**Parvati** er moren, og **Shiva** er faren.
+12|¤=hinduisme|Hvilken religion forteller om Ganesha?|hinduismen|islam / jødedommen / kristendommen|Dette tegnet heter **om** og hører til hinduismen.
+12|🏺|Hva lages Ganesha-figuren av i festen, hos mange?|leire|is / glass / snø|Leiren løser seg opp når figuren senkes i **vannet**.
+23|⚡|Hvorfor ble Shiva sint på gutten?|Han fikk ikke komme inn i sitt eget hus|Gutten hadde spist opp all maten hans / Gutten hadde sovnet da han holdt vakt / Gutten sang så høyt at ingen fikk sove|Shiva visste ikke hvem gutten var.
+23|🏆|Hvorfor vant Ganesha løpet?|Han viste hvor viktige foreldrene var|Han løp raskere enn påfuglen fløy / Han lurte broren til å ta feil vei / Han fikk hjelp av alle musene i byen|Ganesha brukte **hodet** i stedet for beina.
+23|🎒|Når ber mange hinduer til Ganesha?|før de begynner på noe nytt|bare når de er sinte / når de er ferdige med alt / bare om natten|De tror at Ganesha fjerner **hindringer**.
+23|🪨|Hva er en hindring?|noe som står i veien|en slags kake / et fint klesplagg / en lang sang|En **hindring** kan være en stein på stien eller noe som er vanskelig å få til.
+23|🏛️|Hva heter et hindutempel?|mandir|moské / synagoge / stupa|Et hindutempel kalles ofte **mandir**.
+23|🌊|Hva skjer med leirfiguren når festen er slutt?|Den senkes i vannet|Den males svart / Den selges på marked / Den settes i en skuff|Slik tar folk **farvel** med Ganesha til neste år.
+23|✍️|Ganesha brakk en støttann og brukte den til noe. Hva?|å skrive med|å grave med / å spise med / å kjempe med|Hinduer forteller at han skrev ned **Mahabharata**, en kjempelang fortelling.
+23|🌍|Hvor finnes det hindutempler?|både i India og i Norge|bare i India og Nepal / bare i store slott / ingen steder i dag|Det finnes flere hindutempler i **Norge**, blant annet i Oslo.
+23|¤krishna|Hvem er denne guden, som spiller fløyte?|Krishna|Ganesha / Shiva / Kartikeya|**Krishna** vises ofte med fløyte og påfuglfjær.
+34|😔|Hva gjorde Shiva da han skjønte at han hadde gjort noe galt?|Han angret og prøvde å gjøre det godt igjen|Han skyldte på Parvati og reiste sin vei / Han lot som om ingenting hadde skjedd / Han sa at gutten fortjente det|Å si unnskyld er viktig. Å **gjøre godt igjen** er enda bedre.
+34|🧠|Hva vil fortellingen om løpet lære oss?|Det er lurt å tenke før man løper|Den raskeste vinner alltid / Mus er raskere enn påfugler / Brødre må alltid krangle|Ganesha er kjent for å være **klok**.
+34|👪|«Dere er hele min verden.» Hva mente Ganesha?|At foreldrene betyr alt for ham|At foreldrene er like runde som jorda / At jorda er ganske liten / At han ikke liker å reise|Han viste **kjærlighet** og respekt.
+34|📚|Noen forteller at Parvati brukte gurkemeie. Andre forteller det annerledes. Hvorfor?|Gamle fortellinger finnes i flere utgaver|Noen forteller den feil med vilje / Bare én familie kan den riktige / Den ble skrevet ned for første gang i går|Fortellinger som går fra munn til munn, blir litt **ulike**.
+34|🐘|Hvorfor har mange hinduer et bilde av Ganesha ved døra?|De vil ha en god start når de går ut og inn|De vil skremme bort elefanter / Det holder døra lukket / Det viser hvem som bor der|Ganesha var selv **dørvakt** i fortellingen.
+34|🪔|Hva har puja i hinduismen og bønn i andre religioner til felles?|Man viser respekt for noe som er hellig|Man må alltid ha med seg søte boller / Man må være konge for å få lov / Man bruker alltid klokker og røkelse|Måten er **ulik**, men mange viser respekt og ber om hjelp.
+45|🏃|Klassen skal finne den raskeste veien gjennom en labyrint. Alle løper. Amina ser på kartet først. Hvem ligner Amina på?|Ganesha|Kartikeya / Shiva / Goliat|Amina **tenker** før hun løper, slik Ganesha gjorde.
+45|🤔|Var det rettferdig at Ganesha vant? Hva er en grunn til å svare **nei**?|Kartikeya reiste faktisk rundt hele jorda|Ganesha kom først fram til havet / Kartikeya hadde ikke lyst på frukt / Ganesha hadde den raskeste musa|Her finnes det gode grunner for **begge** svar. Dette var en grunn til å svare nei.
+45|🤔|Var det rettferdig at Ganesha vant? Hva er en grunn til å svare **ja**?|Han fant en klok måte å løse oppgaven på|Han var den eldste og største av de to / Han fikk hjelp av påfuglen til broren / Han var snill mot alle dyrene i skogen|Her finnes det gode grunner for **begge** svar. Dette var en grunn til å svare ja.
+45|😠|Shiva handlet mens han var rasende. Hva kan vi lære av det?|Vent litt og finn ut hva som har skjedd|Bli sint så fort du kan, så vinner du / Snakk aldri med noen du ikke kjenner / Hold deg alltid unna dører og porter|Når vi er sinte, kan vi gjøre noe vi **angrer** på.
+45|🌍|Hvem er «hele verden» for deg? Hva er et svar som ligner på det Ganesha sa?|de jeg er mest glad i|den største ballen / kartet på veggen / det lengste tallet|Ganesha tenkte på **mennesker**, ikke på steder.
+45|🙏|Noen sier at hinduer tror på mange guder. Andre sier at de tror på én. Hvordan kan begge ha rett?|Mange tenker at gudene er sider av det samme|Ingen har noen gang spurt hva de tror på / Noen har telt gudene feil hele tiden / Det er to forskjellige religioner i to land|Du kan være både barn, venn og elev. Likevel er du **én** person. Slik forklarer noen det.
+45|🎭|Hva ville skjedd hvis Shiva hadde spurt «Hvem er du?» i stedet for å bli sint?|De kunne ha snakket sammen, og ingen ble skadet|Han ville ha blitt en elefant / Parvati ville ha reist / Ingenting, for gutten kunne ikke snakke|Et **spørsmål** kan stoppe en krangel.`,
+  X: [
+    ["12", FV("Hvem er med i familien til Ganesha?", ["Parvati", "Shiva", "Kartikeya"], ["Goliat", "Khadija"], "**Parvati** er mor, **Shiva** er far, og **Kartikeya** er bror.", "Goliat hører til fortellingen om David.")],
+    ["23", FY("Ganesha har hodet til en [elefant|løve|hest]. Han rir på en [mus|påfugl|ku] og liker [søte|sure|salte] boller.", "**Elefanthode**, **mus** og **søte** boller kjennetegner Ganesha.")],
+    ["34", FY("Shiva ble [sint|glad|trøtt] fordi han ikke kjente gutten. Etterpå [angret|skrøt|sovnet] han og ga gutten nytt [liv|navn på døra|slott].", "Shiva var **sint**, men **angret** og ga gutten nytt **liv**.")],
+    ["23", BY("Hva sa Ganesha til foreldrene? Bygg setningen.", ["Dere", "er", "hele", "min", "verden"], "«**Dere er hele min verden**», sa Ganesha.")],
+    ["345", FV("Hva passer med festen Ganesh Chaturthi?", ["figurer av leire", "søte boller", "figuren senkes i vann"], ["juletre", "flatt brød som heter matse"], "Festen kommer i **august eller september**. Juletre hører til jul, og matse til pesach.", "Matse hører til den jødiske påsken.")]
+  ],
+  S: [["345", "Festen for Ganesha", "Priya gleder seg til Ganesh Chaturthi. Hun og storebroren former en liten Ganesha av leire. Snabelen er vanskeligst.\n\nFiguren får stå på et bord med blomster rundt. Hver dag tenner familien lys og synger. Bestemor lager modak, små boller med kokos og sukker inni. Først får Ganesha. Så får alle andre smake.\n\nPå den siste dagen bærer de figuren ned til vannet. «Farvel, Ganesha! Kom tilbake neste år!» roper de. Leiren løser seg opp. Priya er litt trist, men bestemor sier: «Alt begynner, og alt tar slutt. Så begynner det igjen.»", `
+Hva var vanskeligst å lage?|snabelen|blomstene / bordet / ørene|Det står: «Snabelen er vanskeligst.»
+Hva har bestemor inni bollene?|kokos og sukker|ost og skinke / fisk og ris / epler og kanel|Bollene heter **modak**.
+Hva skjer med figuren i vannet?|Leiren løser seg opp|Den flyter hjem / Den blir hard som stein / Den får farger|Slik blir leiren til jord igjen.
+Hva vil bestemor trøste Priya med?|at festen kommer igjen neste år|at de kan kjøpe en ny figur i butikken / at leire er billig og lett å få tak i / at Ganesha ikke er så viktig likevel|«Så begynner det igjen», sier bestemor.`, "🐘 🌺 🌊"]],
+  p: [.55, .55, .5, .5, .45],
+  gen: { 1: [GB.trykk, ORD.ab, ORD.par, HINDER.hva, LOP.forst], 2: [LOP.rekke, G.rekke, PU.trykk, ORD.ab, HINDER.hva, GALT], 3: [G.rekke, LOP.rekke, PU.trykk, G.etter, HINDER.sorter, ORD.ba, GALT], 4: [G.rekke, G.foer, LOP.etter, HINDER.sorter, ORD.ba, GALT], 5: [G.rekke, LOP.rekke, LOP.foer, HINDER.ikke, GALT, ORD.par] }
 });
 }
 }

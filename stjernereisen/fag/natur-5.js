@@ -390,7 +390,7 @@ Enkel tegning av noe # modell
 
 /* ---------- Faser og faseoverganger ---------- */
 const VKURVE = [[0, -20], [2, 0], [10, 0], [20, 100], [26, 100]];
-FIG.f_kurve = () => F.graf({ x: [0, 28], y: [-20, 120], steg: 2, stegY: 20, xnavn: "minutter", ynavn: "°C", h: 300, linje: VKURVE.slice(1).map(([x, y], i) => ({ x1: VKURVE[i][0], y1: VKURVE[i][1], x2: x, y2: y, farge: ["bla", "gronn", "oransje", "rod"][i], b: 4 })), punkt: [["A", 1, -10], ["B", 6, 0], ["C", 15, 50], ["D", 23, 100]].map(([navn, x, y]) => ({ x, y, navn, farge: "ink", dy: navn === "C" ? 4 : -11, dx: navn === "C" ? 11 : -5, d: .2 })) });
+FIG.f_kurve = () => F.graf({ x: [0, 28], y: [-20, 120], steg: 2, stegY: 20, xnavn: "minutter", ynavn: "°C", h: 300, linje: VKURVE.slice(1).map(([x, y], i) => ({ x1: VKURVE[i][0], y1: VKURVE[i][1], x2: x, y2: y, farge: ["bla", "gronn", "oransje", "rod"][i], b: 4 })), punkt: [["A", 1, -10], ["B", 6, 0], ["C", 15, 50], ["D", 23, 100]].map(([navn, x, y]) => ({ x, y, navn, farge: "ink", dy: navn === "C" ? 4 : navn === "A" ? 14 : -11, dx: navn === "C" ? 11 : navn === "A" ? 7 : -5, d: .2 })) });
 FIG.f_flekk = () => F.tabell([["Klut", "Tid til den var tørr"], ["I sola, brettet ut", "35 min"], ["I skyggen, brettet ut", "80 min"], ["I skyggen, i en ball", "over 4 timer"]]);
 FIG.f_salt = () => F.soyler([["Rent vann", 0, "bla"], ["Litt salt", -4, "turkis"]].map(([a, b, c]) => [a, -b, c]), { over: true, enhet: "grader under null før vannet frøs" });
 tenkt("f_flekk");

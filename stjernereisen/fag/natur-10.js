@@ -88,7 +88,7 @@ const dataQ = L => (r, n) => {
   const q = r.av(mer); return { ...still(q, r), sp: hode + q.sp, fig: visData(D, m) };
 };
 // Regneoppgave med utregningen linje for linje: rt({ sp, svar, enhet, l: [linjer i F.steg], t: "tekst over", etter: "tekst etter", tol, hint })
-const rt = ({ l, t, etter, ...o }) => ({ type: "tall", ...o, losning: [{ t, f: F.steg(l) }, ...(etter ? [etter] : [])] });
+const rt = ({ l, t, etter, ...o }) => ({ type: "tall", ...o, losning: [{ t: t || "Regn steg for steg.", f: F.steg(l) }, ...(etter ? [etter] : [])] });
 const tx = s => `\\text{${s}}`, e10 = (v, e) => `${tall(v)}${e ? tx((/^[°%]/.test(e) && e !== "%" ? "" : " ") + e) : ""}`;   // tall med enhet inni en formel
 // Et utvalg av spørsmål der tallene trekkes: valgMed([[vekt, fra, til, (r, n) => oppgave], …])
 const valgMed = l => (r, n) => velg(r, l.filter(x => n >= x[1] && n <= x[2]).map(x => [x[0], x[3]]))(r, n);
@@ -332,7 +332,7 @@ lag({
 // Smittemodell: s mottakelige, i smittede, r friske. R0 er hvor mange én smitter i starten
 const smitteRad = (R0, dager = 100, g = .1) => { let s = .99, i = .01, l = []; for (let d = 0; d <= dager; d++) { l.push(i * 100); for (let k = 0; k < 10; k++) { const ny1 = R0 * g * s * i / 10, ut = g * i / 10; s -= ny1; i += ny1 - ut; } } return l; };
 const smitteF = R0 => { const l = smitteRad(R0); return x => { const a = Math.max(0, Math.min(99, Math.floor(x))); return l[a] + (l[a + 1] - l[a]) * Math.min(1, Math.max(0, x - a)); }; };
-FIG.m10vekst = () => F.graf({ x: [0, 8], y: [0, 300], steg: 1, stegY: 50, h: 260, xnavn: "dager", ynavn: "antall", f: [{ f: x => 1 + 20 * x, farge: "bla", navn: "A", navnX: 7 }, { f: x => 2 ** x, farge: "oransje", navn: "B", navnX: 6.8 }] });
+FIG.m10vekst = () => F.graf({ x: [0, 8], y: [0, 300], steg: 1, stegY: 50, h: 260, xnavn: "dager", ynavn: "antall", f: [{ f: x => 1 + 20 * x, farge: "bla", navn: "A", navnX: 4 }, { f: x => 2 ** x, farge: "oransje", navn: "B", navnX: 7.35 }] });
 FIG.m10smitte = () => F.graf({ x: [0, 100], y: [0, 40], steg: 10, stegY: 10, h: 250, xnavn: "dager", ynavn: "% syke", f: [{ f: smitteF(3), farge: "rod", navn: "A", navnX: 38 }, { f: smitteF(1.6), farge: "bla", navn: "B", navnX: 66 }] });
 FIG.m10halv = () => F.graf({ x: [0, 25], y: [0, 100], steg: 5, stegY: 25, h: 240, xnavn: "timer", ynavn: "mg", f: [{ f: x => 100 * .5 ** (x / 5), farge: "lilla" }], punkt: [[0, 100], [5, 50], [10, 25], [15, 12.5], [20, 6.25]].map(([x, y]) => ({ x, y, farge: "lilla" })) });
 FIG.m10ring = () => F.flyt(["Still et spørsmål til modellen", "La modellen forutsi et tall", "Mål i virkeligheten", "Sammenlign, og forbedre modellen"], { ring: true });
@@ -345,7 +345,7 @@ lag({
     { t: "Doblingen på åtte dager, steg for steg. Merk at den siste dagen alene gir like mye som alle de andre til sammen.", f: F.steg([["1\\cdot2=2", "dag 1"], ["1\\cdot2\\cdot2=2^2=4", "dag 2"], ["2^8=256", "dag 8"], ["256-128=128", "så mange kom bare på dag 8"]]) },
     { t: "Det går også andre veien. **Halveringstid** er tiden til halvparten er igjen. Er halveringstiden 5 timer, blir 100 mg til 50 mg, så 25 mg, så 12,5 mg. Det blir aldri helt null, men til slutt er det så lite at det ikke betyr noe.", f: FIG.m10halv() },
     { t: "Ingen vekst varer evig. Her er en modell av harer og gauper. Prøv: Start med mange gauper, så med få. Hvem når toppen først? Når harene blir færre, får gaupene mindre mat, og da kan harene øke igjen. Slike **tilbakekoblinger** gjør at systemer svinger.", f: F.sim("rovdyrbytte") },
-    { t: "En **smittemodell** deler folk i tre: de som kan bli smittet, de som er syke, og de som er friske igjen. Uten tiltak (A) blir toppen høy og kommer tidlig. Halveres smitten (B), blir den lavere og kommer senere, så sykehusene får tid. Modellen hjelper folk å velge, men den velger ikke for dem.", f: FIG.m10smitte() },
+    { t: "En **smittemodell** deler folk i tre: de som kan bli smittet, de som er syke, og de som er friske igjen. Uten tiltak (A) blir toppen høy og kommer tidlig. Blir smitten nesten halvert (B), blir den lavere og kommer senere, så sykehusene får tid. Modellen hjelper folk å velge, men den velger ikke for dem.", f: FIG.m10smitte() },
     { t: "Hva er **styrken** og hva er **begrensningen**? Smittemodellen viser formen på kurven godt. Men den regner som om alle møter hverandre like mye, og det gjør vi ikke. Si alltid begge deler, og hvor modellen gjelder." },
     { t: "Her følger planten linja de første ukene. Så flater den ut, for potta er full av røtter. Modellen er god *der den er prøvd*, og dårlig utenfor. Avviket er ikke en skam, men et spor: Hva har vi ikke tatt med?", f: FIG.m10kasse() },
     { t: "**Husk:** En modell skal ikke være lik virkeligheten, den skal være *nyttig*. Bruk den til å forutsi, mål etterpå, og forbedre. Uenighet mellom modell og måling er der ny kunnskap begynner.", f: FIG.m10ring() }
@@ -433,24 +433,34 @@ lag({
       const mod = r.av([80, 120, 150, 200, 240, 400]), p = r.av([-20, -15, -10, -5, 5, 10, 15, 20, 25]), maal = mod * (1 + p / 100), hva = r.av([["Bestanden av harer", "harer"], ["Antall besøkende", "personer"], ["Avlingen", "tonn"]]), stor = Math.abs(p);
       return rt({ sp: `${hva[0]} ble ${tall(mod)} ${hva[1]} ifølge modellen. Målingen viste ${tall(maal)} ${hva[1]}.\n\nHvor stort er **avviket i prosent** av det modellen sa?`, svar: stor, enhet: "%", t: "Finn forskjellen, og del på det modellen sa.", l: [`${tall(Math.max(maal, mod))}-${tall(Math.min(maal, mod))}=${tall(Math.abs(maal - mod))}`, `\\frac{${tall(Math.abs(maal - mod))}}{${tall(mod)}}\\cdot100\\,\\%=${stor}\\,\\%`], etter: p > 0 ? "Modellen sa for lite. Hva kan ha gitt mer enn ventet?" : "Modellen sa for mye. Hva kan ha bremset?", hint: "Forskjellen delt på det modellen sa, ganger hundre." });
     }],
-    [1.2, 2, 5, r => { const G = [5, 10, 15, 20, 25, 30, 35, 40], g = r.av(G), start = r.av(G.filter(x => Math.abs(x - g) > 9)), v = SIM.rovdyrbytte.verdi({ harer: 100, gauper: g }), kan = []; for (let h = 20; h <= 200; h += 10) if (SIM.rovdyrbytte.verdi({ harer: h, gauper: g }).flestHarer >= 150) kan.push(h); if (!kan.length) kan.push(200); const m = kan[0], ser = SIM.rovdyrbytte.verdi({ harer: m, gauper: g }).flestHarer; return { type: "sim", sp: `Still inn modellen med ${g} gauper ved start, og finn et antall harer som gir **minst 150 harer** på det meste.`, sim: "rovdyrbytte", start: { harer: 60, gauper: start }, maal: { gauper: [g, g], flestHarer: [150, 1e4] }, riktige: { harer: m, gauper: g }, hint: "Still inn gaupene først. Prøv deg så fram med harene.", losning: `Med ${g} gauper må det være omtrent ${m} harer ved start. Da blir det på det meste ${tall(ser)} harer. Modellen lar deg prøve ut noe som ville tatt mange år i skogen.` }; }]
+    [1.2, 2, 5, (r, n) => { const h = r.hel(3, 18) * 10, g = r.hel(1, 7) * 5, v = SIM.rovdyrbytte.verdi({ harer: h, gauper: g }), a = Math.max(0, Math.floor(v.flestHarer / 10) * 10 - 10), b = a + 30, G = [Math.max(0, Math.floor(v.flestGauper / 5) * 5 - 5), 0]; G[1] = G[0] + 15; const to = n > 3; return { type: "sim", sp: `Still inn modellen så det på det meste blir mellom **${a} og ${b} harer**${to ? ` og mellom **${G[0]} og ${G[1]} gauper**` : ""}.`, sim: "rovdyrbytte", start: [[200, 5], [20, 40], [60, 5], [200, 40]].map(([harer, gauper]) => ({ harer, gauper })).find(q => { const m = SIM.rovdyrbytte.verdi(q).flestHarer; return m < a || m > b; }), maal: { flestHarer: [a, b], ...(to ? { flestGauper: G } : {}) }, riktige: { harer: h, gauper: g }, hint: "Endre én ting om gangen, og se hva som skjer med toppene.", losning: `Med ${h} harer og ${g} gauper ved start blir det på det meste ${tall(rund(v.flestHarer, 0))} harer og ${tall(rund(v.flestGauper, 0))} gauper. Flere innstillinger kan passe. I modellen tar dette sekunder, i skogen mange år.` }; }]
   ]
 });
 
 /* ============================== DAGSAKTUELL FORSKNING ============================== */
 FIG.fsirkel = () => F.flyt(["Spørsmål", "Metode og data", "Tolkning", "Fagfellevurdering", "Publisering", "Andre prøver å gjenta"], { ring: true });
-FIG.fark = () => F.tabell([["Kilde", "Hvem skriver?", "Styrke", "Svakhet"], ["Fagtidsskrift", "forskerne selv", "kontrollert av andre", "vanskelig språk"], ["Forskningsside", "journalister", "lett å lese", "forenkler"], ["Nyhetsoverskrift", "redaksjonen", "raskt ute", "kan overdrive"], ["Sosiale medier", "hvem som helst", "når mange", "ingen kontroll"]]);
-FIG.fkryss = () => F.sankey ? F.soyler([["Feil", 10], ["Usikkert", 30], ["Bekreftet", 60]], { over: true, enhet: "%" }) : "";
+FIG.fark = () => F.tabell([["Kilde", "Styrke", "Svakhet"], ["Fagtidsskrift", "sjekket av fagfeller", "vanskelig språk"], ["Forskningsnytt", "lett å lese", "forenkler"], ["Overskrift", "raskt ute", "kan overdrive"], ["Sosiale medier", "når mange", "ingen kontroll"]]);
+FIG.fhpv = () => F.flyt(["1970-årene: et virus mistenkes for å gi livmorhalskreft", "1983: viruset HPV 16 blir funnet i kreftceller", "2006: vaksinen blir godkjent", "2009: vaksinen kommer i barnevaksinasjonsprogrammet i Norge", "2020-årene: nesten ingen tilfeller hos unge vaksinerte"]);
+// Funn, riktig overskrift og overdrevne overskrifter
+const FUNN = R(`Tolv mus som fikk blåbær, fant fram i en labyrint litt raskere enn andre mus. # Mus med blåbær i maten klarte labyrint litt raskere # Blåbær gjør deg smartere|Slik får du toppkarakter med blåbær|Bevist: Blåbær hindrer glemsomhet også hos eldre mennesker
+800 personer som gikk minst en halvtime hver dag, sov i snitt 18 minutter lenger enn de som ikke gjorde det. # De som går daglig, sover litt lenger # Gåtur kurerer søvnproblemer|En halvtime gange fjerner behovet for sovemedisin|Dårlig søvn skyldes latskap
+Et stoff fra en havsvamp stoppet kreftceller i en glasskål. # Stoff fra havsvamp stoppet kreftceller i laboratoriet # Havsvamp kurerer kreft|Nå er medisinen mot alle typer kreft funnet|Spis havsvamp og unngå kreft
+Et teleskop har funnet vanndamp i lufta rundt en planet 120 lysår unna. # Fant tegn til vanndamp rundt fjern planet # Liv funnet på fjern planet|Forskere har funnet et nytt hjem til menneskene|Romvesener kan ha hav å bade i
+I en undersøkelse av 3 000 ungdommer hang mye skjermbruk om kvelden sammen med kortere søvn. # Mye skjerm om kvelden henger sammen med mindre søvn # Skjermen ødelegger hjernen til ungdom|Bevist: Mobilen er årsak til dårlig søvn|Alle ungdommer sover for lite
+En bakterie som bryter ned én type plast, er funnet på en fyllplass. Den bruker flere uker på en tynn film. # Bakterie bryter sakte ned én type plast # Plastproblemet er løst|Her er bakterien som spiser opp alt søppelet vårt|Nå kan du kaste plast i naturen
+En medisin mot migrene hjalp 6 av 10. En juksetablett hjalp 4 av 10. # Ny medisin hjalp flere enn juksetabletten # Medisinen virker ikke, for juksetabletten hjalp også|Medisinen fjerner migrene for alle|Juksetabletter er like bra som medisin
+Målinger viser at en isbre på Grønland flyter raskere nå enn for 30 år siden. # Isbre på Grønland flyter raskere enn før # Hele Grønland er isfritt om noen år|Havet stiger flere meter neste år|Forskere tar feil om isen
+En språkmodell besto en medisinsk eksamen, men ga farlige råd i 4 av 100 øvingstilfeller. # KI besto eksamen, men ga noen farlige råd # KI kan erstatte alle leger|Legene er ikke lenger nødvendige|KI tar alltid feil når noen spør om sykdom`).map(([f, ja, nei]) => ({ f, ja, nei: D(nei) }));
 lag({
   id: "nf10-forskning", kap: "Slik blir kunnskap til", navn: "Forskning akkurat nå", ikon: "🔬", om: "Slik blir ny kunnskap til: samarbeid, tvil, kontroll og funn fra 2020-tallet.",
   forklar: () => [
-    { t: "I 2025 begynte leger å behandle en alvorlig sykdom ved å redigere gener i kroppen. Dypt nede i isen på Sydpolen fanger et teleskop partikler fra fjerne galakser. Vaksiner mot livmorhalskreft gjør nå at unge kvinner nesten ikke får sykdommen lenger. Hvordan blir slike funn til?" },
+    { t: "I 2025 fikk et spedbarn med en sjelden sykdom en genbehandling som var laget for akkurat det ene barnet. Dypt nede i isen på Sydpolen fanger et teleskop partikler fra fjerne galakser. Vaksiner mot livmorhalskreft gjør nå at unge kvinner nesten ikke får sykdommen lenger. Hvordan blir slike funn til?" },
     { t: "Forskning går i **ring**, ikke i en rett linje. Et funn blir gransket av andre eksperter før det blir publisert. Det kalles **fagfellevurdering**. Så prøver andre å gjenta det. Holder det stand, blir det en del av det vi vet. Gjør det ikke det, må vi tenke på nytt.", f: FIG.fsirkel() },
-    { t: "Nesten alt gjøres sammen. IceCube-observatoriet på Sydpolen har hundrevis av forskere fra mange land. De fikk **Nobelprisen i fysikk 2026** for å ha funnet svært energirike nøytrinoer, partikler som flyr gjennom nesten alt. Trykk deg rundt i spekteret forskere bruker til å studere himmelen.", f: F.bilde("romteleskop", { utforsk: true }) },
+    { t: "Nesten alt gjøres sammen. IceCube-observatoriet på Sydpolen har hundrevis av forskere fra mange land. De fikk **Nobelprisen i fysikk 2026** for å ha funnet svært energirike nøytrinoer, partikler som flyr gjennom nesten alt. Også romteleskoper er et felles arbeid for tusenvis av mennesker. Trykk på delene.", f: F.bilde("romteleskop", { utforsk: true }) },
     { t: "Ny kunnskap bygger på gammel, også på ting som virket ubrukelige. Forskere fant på 2000-tallet et forsvar hos **bakterier** som klipper i DNA fra virus. Det ble til genverktøyet **CRISPR**, som fikk Nobelprisen i kjemi i 2020. Ingen visste på forhånd at bakterieforskning skulle bli til medisin.", f: F.bilde("crispr", { navn: true }) },
     { t: "**Tvil er en styrke.** Forskere leter etter feil i hverandres arbeid. Det betyr ikke at alt er like usikkert. Forskjellen er *hvor mange som har testet det*: at jorda går rundt sola, er prøvd tusenvis av ganger. Et ferskt funn fra ett laboratorium er et spennende spørsmål, ikke et svar." },
     { t: "**Kunstig intelligens** er blitt et verktøy. Nobelprisen i kjemi 2024 gikk blant annet til AlphaFold, som forutsier hvordan proteiner folder seg. Datamaskinen foreslår, men mennesker må fortsatt måle om forslaget stemmer, og stå for det som blir publisert." },
-    { t: "**Vær kritisk som en forsker.** Les ikke bare overskriften. Finn den opprinnelige kilden, se etter hvor mange som er undersøkt, hvem som betaler, og om andre har funnet det samme. Er noe «bevist» i én artikkel, har journalisten gjort en liten jobb for dårlig.", f: FIG.fark() },
+    { t: "**Vær kritisk som en forsker.** Les ikke bare overskriften. Finn den opprinnelige kilden, se etter hvor mange som er undersøkt, hvem som betaler, og om andre har funnet det samme. Er noe «bevist» i én artikkel, er det trolig overskriften som overdriver.", f: FIG.fark() },
     { t: "**Husk:** Kunnskap vokser når mennesker samarbeider, tviler og prøver igjen. Hver oppdagelse åpner nye spørsmål. Forskningen er ikke ferdig, og ditt spørsmål kan bli det neste." }
   ],
   B: `1 # fagfellevurdering # andre eksperter gransker arbeidet før det blir publisert
@@ -499,25 +509,417 @@ lag({
 1 # Lar være å nevne at oppdragsgiveren selger produktet
 1 # Kaller en foreløpig studie for et bevis`, hint: "Gjør dette det lettere eller vanskeligere å finne feil?" }
   ],
-  Q: `1 # Hva er **fagfellevurdering**? # at andre eksperter gransker arbeidet før det publiseres # at forskeren leser gjennom sin egen artikkel|at elever stemmer over det beste funnet|at en maskin retter skrivefeil i teksten # Fagfellene ser etter feil og mangler. Etterpå må likevel andre prøve å gjenta det. # Hvem sjekker, og når?
-1 # Hvorfor samarbeider forskere på tvers av land? # Ulike erfaringer og stort utstyr gir bedre svar # Det er forbudt å forske alene|Da slipper de å skrive rapport|Resultatene blir hemmelige da # Et romteleskop eller et observatorium på Sydpolen er for dyrt for ett land alene. # Hva kan mange klare som én ikke klarer?
-1 # Hva bør du gjøre når du leser «Ny studie viser at appelsin hindrer forkjølelse»? # finne ut hvem som er undersøkt, og hvor mange # dele den med en gang, siden den er ny|kaste alt annet du har lært om vitaminer|slutte å spise annet enn appelsin # En liten studie er en antydning, ikke et svar. # Hva vet du ennå ikke om studien?
+  Q: `1 # Hva er **fagfellevurdering**? # at andre eksperter gransker arbeidet før det publiseres # at forskeren selv leser nøye gjennom artikkelen to ganger|at elever stemmer over det beste funnet|at en maskin retter skrivefeil i teksten # Fagfellene ser etter feil og mangler. Etterpå må likevel andre prøve å gjenta det. # Hvem sjekker, og når?
+1 # Hvorfor samarbeider forskere på tvers av land? # Ulike erfaringer og stort utstyr gir bedre svar # Det er forbudt å forske alene i de fleste land|Da slipper de å skrive rapport etterpå|Resultatene blir hemmelige da # Et romteleskop eller et observatorium på Sydpolen er for dyrt for ett land alene. # Hva kan mange klare som én ikke klarer?
+1 # Hva bør du gjøre når du leser «Ny studie viser at appelsin hindrer forkjølelse»? # finne ut hvem som er undersøkt, og hvor mange # dele den med alle du kjenner, siden den er helt ny|kaste alt annet du har lært om vitaminer|slutte å spise annet enn appelsin # En liten studie er en antydning, ikke et svar. # Hva vet du ennå ikke om studien?
 1 # Hvorfor er det bra at forskere tviler? # Da blir feil funnet og rettet # Da slipper de å publisere noe|Da kan alle svar være like gode|Da blir forskningen fortere ferdig # Tvilen handler om å teste, ikke om å la være å tro på noe. # Hva skjer med en feil som ingen leter etter?
-2 # Hva betyr det at et funn er **reproduserbart**? # Andre får det samme svaret når de gjør det samme # Det kan brukes i mange produkter|Det er oversatt til flere språk|Det kan kopieres på en skriver # Reproduserbarhet er det beste tegnet på at funnet ikke var tilfeldig. # Hva må skje flere ganger?
+2 # Hva betyr det at et funn er **reproduserbart**? # Andre får det samme svaret når de gjør det samme # Det kan brukes til å lage mange nye produkter|Det er oversatt til flere språk enn engelsk|Det kan kopieres på en skriver # Reproduserbarhet er det beste tegnet på at funnet ikke var tilfeldig. # Hva må skje flere ganger?
 2 # Hva er riktig om vaksiner mot HPV, viruset som kan gi livmorhalskreft? # Unge vaksinerte kvinner får nesten ikke denne kreften # Vaksinen virker bare på dem som allerede er syke|Vaksinen fjerner kreft som har spredt seg|Den er bare for voksne over femti # FHI meldte i 2026 at de farligste virustypene nesten er borte hos unge vaksinerte. # Hva skjer når kroppen kjenner viruset på forhånd?
-2 # Hvilken kilde er vanligvis mest kontrollert? # en artikkel i et fagtidsskrift # et innlegg med mange delinger|en reklame med en lege i|et forum der alle kan svare # Den er lest av eksperter, og metoden står der. Men heller ikke den er feilfri. # Hvem har sjekket innholdet? # fark
-2 # Hvorfor bør artikkelen fortelle hvem som har betalt for forskningen? # Da kan leseren vurdere om noen tjener på svaret # Da vet leseren at svaret er galt|Da kan leseren få pengene tilbake|Da blir artikkelen lengre # En interessekonflikt gjør ikke studien gal, men den må være synlig. # Hva kan påvirke hva man leter etter?
+2 # Hvilken kilde er vanligvis mest kontrollert? # en artikkel i et fagtidsskrift # et innlegg med mange delinger|en reklame med en lege i|et forum der alle kan svare # Artikkelen er lest av eksperter, og metoden står der. Men heller ikke den er feilfri. # Hvem har sjekket innholdet? # fark
+2 # Hvorfor bør artikkelen fortelle hvem som har betalt for forskningen? # Da kan leseren vurdere om noen tjener på svaret # Da vet leseren at svaret er galt|Da kan leseren kreve å få pengene tilbake igjen|Da blir artikkelen lengre # En interessekonflikt gjør ikke studien gal, men den må være synlig. # Hva kan påvirke hva man leter etter?
 3 # I 2020-årene er **CRISPR** blitt brukt til å behandle en alvorlig blodsykdom. Hvor kom verktøyet fra? # forsvaret til bakterier mot virus # et stoff i saltvann som ble oppfunnet|en tilfeldig feil i en datamaskin|genene til mennesker som aldri er syke # Bakterier lagrer biter av virus-DNA og klipper dem opp når viruset kommer igjen. # Hvem har kjempet mot virus lengst?
-3 # Hva er **grunnforskning**? # å søke kunnskap uten å vite hva den skal brukes til # å forske på jord, stein og grunnvann|å prøve ut et ferdig produkt på kunder|å samle inn tall uten å tolke dem # Laser, internett og CRISPR kom fra spørsmål ingen kunne tjene penger på. # Kan man alltid vite nytten på forhånd?
+3 # Hva er **grunnforskning**? # å søke kunnskap uten å vite hva den skal brukes til # å forske på jord, stein, grunnvann og berggrunn|å prøve ut et ferdig produkt på kunder i butikken|å samle inn tall uten å tolke dem # Laser, internett og CRISPR kom fra spørsmål ingen kunne tjene penger på. # Kan man alltid vite nytten på forhånd?
 3 # Nobelprisen i kjemi 2024 gikk blant annet til et program som forutsier hvordan proteiner folder seg. Hvorfor må forskere fortsatt måle? # Programmet kan foreslå noe som ikke stemmer # Målinger er alltid billigere enn data|Proteiner finnes ikke utenfor datamaskinen|Programmet er bare laget for skolen # KI er raskt og ofte riktig, men det er virkeligheten som avgjør. # Hva skjer hvis forslaget aldri blir kontrollert?
-3 # IceCube på Sydpolen fikk Nobelprisen i fysikk 2026. Hva leter anlegget etter? # nøytrinoer fra fjerne steder i verdensrommet # gammelt vann med spor av liv|nye øyer under isen|bakterier fra andre planeter # Nøytrinoer treffer nesten aldri noe. Derfor trengs en kubikkilometer is som felle. # Hvilken partikkel går tvers gjennom jorda?
+3 # IceCube på Sydpolen fikk Nobelprisen i fysikk 2026. Hva leter anlegget etter? # nøytrinoer fra fjerne steder i verdensrommet # gammelt vann med spor av liv fra istiden|nye øyer og fjell som er skjult under isen|bakterier fra andre planeter # Nøytrinoer treffer nesten aldri noe. Derfor trengs en kubikkilometer is som felle. # Hvilken partikkel går tvers gjennom jorda?
 3 # En forsker finner noe som motsier det alle tror. Hva er mest fornuftig av kollegene? # be om metoden og prøve å gjenta det # tie om det for å unngå bråk|godta det med en gang fordi det er nytt|slå fast at vedkommende lyver # Nye funn er som oftest feil, men av og til endrer de alt. Bare gjentakelse avgjør. # Hvordan finner man ut om det er riktig?
-4 # Hvorfor tok det over 30 år fra man forsto at et virus kunne gi livmorhalskreft til nesten ingen vaksinerte fikk den? # Vaksinen måtte utvikles, testes og innføres, og sykdommen utvikler seg sakte # Forskerne hadde glemt funnet i mellomtiden|Viruset forsvant av seg selv etter hvert|Vaksinen ble bare gitt til dem som var syke # Trygghet krever mange steg, og kreft bruker lang tid på å utvikle seg. # Hvor mange ledd er det fra en idé til et resultat i befolkningen?
+4 # Hvorfor tok det over 30 år fra man forsto at et virus kunne gi livmorhalskreft til nesten ingen vaksinerte fikk den? # Både testingen av vaksinen og sykdommen selv tar lang tid # Forskerne hadde glemt funnet i mellomtiden|Viruset forsvant av seg selv etter hvert|Vaksinen ble bare gitt til dem som var syke # Trygghet krever mange steg, og kreft bruker lang tid på å utvikle seg. # Hvor mange ledd er det fra en idé til et resultat i befolkningen?
 4 # En artikkel er lagt ut som **forhåndspublisering**. Hva er riktig å si om den? # Den er ikke vurdert av fagfeller ennå # Den er vurdert av fagfeller og godkjent|Den er bevist, men ikke trykt|Den handler alltid om framtida # Foreløpige funn kan være riktige. De bør bare omtales som foreløpige. # Hvem har ikke sett på den ennå?
 4 # Hva er en **metaanalyse**? # en undersøkelse som slår sammen mange undersøkelser # en undersøkelse av hvordan forskere tenker|en analyse av det nyeste forsøket|en undersøkelse uten deltakere # Mange små studier kan til sammen gi et sikrere svar enn hver av dem. # Hva får du når du legger sammen mange små tall?
 4 # Hva er den **viktigste** grunnen til at funn må kunne gjentas? # Ett forsøk kan bli rammet av en tilfeldighet eller en feil # Da får flere forskere lønn for det samme arbeidet|Da blir artikkelen lengre og grundigere|Ellers ville tidsskriftene stått tomme # Å gjenta er å spørre: Var det virkelig slik, eller bare den ene gangen? # Hva kunne gått galt den første gangen?
-5 # «Forskerne er uenige, så jeg kan tro det jeg vil.» Hva er det beste svaret? # Uenigheten gjelder detaljene, mens hovedsaken kan være godt dokumentert # Riktig, for uten full enighet vet vi ingenting sikkert om temaet|Forskere er aldri uenige om noe som helst|Uenighet betyr at forskningen er kjøpt og betalt # At forskere er uenige om hvor raskt noe skjer, betyr ikke at de er uenige om at det skjer. # Er de uenige om *at* eller om *hvor mye*?
+5 # «Forskerne er uenige, så jeg kan tro det jeg vil.» Hva er det beste svaret? # Uenigheten kan gjelde detaljer, ikke hovedsaken # Riktig, for uten full enighet vet vi ingenting sikkert om temaet|Forskere er aldri uenige om noe som helst|Uenighet betyr at forskningen er kjøpt og betalt # At forskere er uenige om hvor raskt noe skjer, betyr ikke at de er uenige om at det skjer. # Er de uenige om *at* eller om *hvor mye*?
 5 # Et nytt funn strider mot en teori som er testet i hundre år. Hva er mest fornuftig? # kreve svært gode bevis, men ikke avvise det # avvise det, for gamle teorier er alltid riktige|bytte ut teorien samme dag|la folket stemme over hva som er riktig # Uvanlige påstander trenger sterke bevis. Men teorier er blitt byttet ut før. # Hvor godt er den gamle teorien testet?
-5 # Forskere oppdaget et nytt stoff som kan bli både medisin og våpen. Hva er mest riktig? # Kunnskapen er ikke farlig i seg selv, men bruken må styres # Forskning på slikt må alltid holdes hemmelig|Ansvaret er bare politikernes, ikke forskernes|Naturen avgjør hvordan funnet brukes # Derfor har forskere etiske komiteer og regler. Samfunnet må bestemme bruken sammen. # Hvem bør være med på å bestemme?`
+5 # Forskere oppdaget et nytt stoff som kan bli både medisin og våpen. Hva er mest riktig? # Bruken må styres, også når kunnskapen er nyttig # Forskning på slikt må alltid holdes hemmelig|Ansvaret er bare politikernes, ikke forskernes|Naturen avgjør hvordan funnet brukes # Derfor har forskere etiske komiteer og regler. Samfunnet må bestemme bruken sammen. # Hvem bør være med på å bestemme?
+4 # Hvor lang tid gikk det fra HPV 16 ble funnet til vaksinen ble godkjent? # 23 år # 3 år|13 år|37 år # $2006-1983=23$. Så lang tid kan det ta fra et funn til en trygg behandling. # Finn de to årstallene. # fhpv
+5 # Hvorfor er det viktig å publisere forsøk som **ikke** viste noen virkning? # Ellers ser det ut som om alt virker # Da får forskerne flere artikler på lista|Fordi de er lettere å skrive enn andre|Da slipper andre å lese dem # Er 19 forsøk uten virkning skjult og ett med virkning trykt, blir leserne lurt. # Hva ville lista over publiserte forsøk fortalt deg?
+5 # En gruppe finner en virkning, to andre grupper finner den ikke. Hva bør stå i læreboka? # At det er usikkert om virkningen finnes # At virkningen finnes, siden noen fant den|At to grupper var for uforsiktige|Ingenting før alle i verden er enige # Læreboka bør vise hvor sikkert noe er. Så kan flere og større forsøk avgjøre det. # Hva vet vi egentlig nå?
+4 # Mange store funn kommer fra grupper der folk har ulik bakgrunn. Hva er den beste forklaringen? # Ulike fag ser ulike sider av problemet # Store grupper har alltid rett til slutt når de stemmer|Da blir det færre som må tenke|Ulike mennesker blir aldri uenige # Biologer, kjemikere og dataingeniører måtte samarbeide for å lage mRNA-vaksinene. # Hva kan en kjemiker se som en biolog ikke ser?`,
+  X: [
+    [1.8, 1, 5, (r, n) => { const u = r.av(FUNN); if (n < 4 || r.sjanse(.5)) return { type: "valg", sp: `**Funnet:** ${u.f}\n\nHvilken overskrift er ærlig?`, svar: u.ja, feil: r.trekk(u.nei, 3), losning: `«${u.ja}» sier akkurat det undersøkelsen viste. De andre lover mer enn det er grunnlag for.`, hint: "Hva ble egentlig undersøkt, og på hvem?" }; const l = r.trekk(FUNN, 5), k = r.hel(2, 3); return { type: "sorter", sp: "Er overskriften ærlig eller overdrevet? Tenk på hva som må til for å kunne påstå noe slikt.", kurver: ["Forsiktig og presis", "Overdrevet"], ting: r.bland(l.map((x, i) => i < k ? [x.ja, 0] : [r.av(x.nei), 1])), losning: "Presise overskrifter sier hva som ble målt, og hvem det gjelder. Overdrevne bruker ord som «bevist», «kurerer» og «alle».", hint: "Se etter store ord." }; }],
+    [1.3, 2, 5, (r, n) => { const N = r.av([20, 25, 40, 50, 200, 250, 400, 500]), p = r.av([20, 24, 30, 36, 40, 44, 60, 64, 72]), q = p + r.av([4, 8, 12, 16, 20]), a = N * p / 100, b = N * q / 100; if (a % 1 || b % 1) return { ...rt({ sp: "I et forsøk ble 30 av 50 friske med medisin og 20 av 50 med juksetablett.\n\nHvor mange **prosentpoeng** flere ble friske med medisinen?", svar: 20, enhet: "prosentpoeng", l: ["\\frac{30}{50}=60\\,\\%", "\\frac{20}{50}=40\\,\\%", "60-40=20"], hint: "Regn ut prosenten i hver gruppe først." }) }; return rt({ sp: `I et forsøk får ${N} personer medisin og ${N} får juksetablett. ${b} av dem med medisin blir bedre, og ${a} av dem med juksetablett.\n\n${n < 4 ? "Hvor mange **prosent** ble bedre av dem som fikk medisin?" : "Hvor mange **prosentpoeng** flere ble bedre med medisinen?"}`, svar: n < 4 ? q : q - p, enhet: n < 4 ? "%" : "prosentpoeng", t: "Del antallet som ble bedre, på alle i gruppa.", l: n < 4 ? [`\\frac{${b}}{${N}}\\cdot100\\,\\%=${q}\\,\\%`] : [`\\frac{${b}}{${N}}\\cdot100\\,\\%=${q}\\,\\%`, `\\frac{${a}}{${N}}\\cdot100\\,\\%=${p}\\,\\%`, `${q}-${p}=${q - p}`], etter: `Noen blir bedre uansett. Det er **forskjellen** mellom gruppene som viser hva medisinen gjør.`, hint: n < 4 ? "Delen delt på hele gruppa." : "Finn prosenten i begge gruppene, og trekk fra." }); }]
+  ]
+});
+
+/* ============================== GRUNNSTOFFER OG KJEMISKE FORBINDELSER ============================== */
+FIG.gna = () => F.atom("Na", { ytre: true, b: 200 });
+FIG.gcl = () => F.atom("Cl", { ytre: true, b: 200 });
+FIG.gne = () => F.atom("Ne", { ytre: true, b: 200 });
+FIG.gx = () => F.atom("Mg", { ytre: true, midt: "skjul", b: 210 });
+FIG.gps = () => F.periodesystem({ utsnitt: "start" });
+FIG.gsalt = () => F.bilde("saltgitter", { navn: true });
+FIG.gmet = () => F.bilde("metallbinding", { navn: true });
+FIG.gkov = () => F.bilde("kovalent", { navn: true });
+FIG.gtre = () => F.tabell([["", "Salt", "Molekyl", "Metall"], ["**Bygget av**", "ioner", "atomer som deler elektroner", "ioner og frie elektroner"], ["**Smelter**", "svært varmt", "ofte lavt", "varierer mye"], ["**Leder strøm**", "smeltet eller løst", "nei", "ja, også fast"], ["**Slår du på det**", "sprekker", "smuldrer", "bøyer seg"]]);
+FIG.galk = () => rad([[F.atom("Li", { ytre: true }), "litium"], [F.atom("Na", { ytre: true }), "natrium"], [F.atom("K", { ytre: true }), "kalium"]], 108);
+FIG.gflamme = () => F.bilde("flammeprover", { navn: true });
+const SKALLSTOFF = "Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca".split(" ");
+const STOFFPROV = R(`salt # bordsalt (NaCl) # 801 # nei # ja
+salt # kaliumbromid (KBr) # 734 # nei # ja
+salt # magnesiumklorid (MgCl₂) # 714 # nei # ja
+salt # kaliumjodid (KI) # 681 # nei # ja
+molekyl # svovel (S₈) # 115 # nei # nei
+molekyl # jod (I₂) # 114 # nei # nei
+molekyl # parafin (voks) # 60 # nei # nei
+molekyl # naftalen # 80 # nei # nei
+metall # kobber (Cu) # 1085 # ja # uløselig
+metall # jern (Fe) # 1538 # ja # uløselig
+metall # sølv (Ag) # 962 # ja # uløselig
+metall # tinn (Sn) # 232 # ja # uløselig`).map(([k, navn, smp, fast, lost]) => ({ k, navn, smp: +smp, fast, lost }));
+const STOFFNAVN = { salt: "salt (ioneforbindelse)", molekyl: "molekylforbindelse", metall: "metall" }, STOFFHVORFOR = { salt: "Ionene sitter fast i et gitter. Det gir høyt smeltepunkt. Løst i vann blir ionene frie, og da kan de lede strøm.", molekyl: "Kreftene mellom molekylene er svake, så stoffet smelter lett. Det finnes ingen frie ladninger som kan lede strøm.", metall: "De frie elektronene kan flytte seg, også når metallet er fast. Derfor leder det strøm." };
+const IONER = { pluss: [["Li", 1, "litium"], ["Na", 1, "natrium"], ["K", 1, "kalium"], ["Mg", 2, "magnesium"], ["Ca", 2, "kalsium"], ["Al", 3, "aluminium"]], minus: [["F", 1, "fluorid"], ["Cl", 1, "klorid"], ["Br", 1, "bromid"], ["O", 2, "oksid"], ["S", 2, "sulfid"]] };
+const sfd = (a, b) => b ? sfd(b, a % b) : a, iformel = (p, m) => { const l = p[1] * m[1] / sfd(p[1], m[1]), a = l / p[1], b = l / m[1]; return [a, b, kjem(`${p[0]}${a > 1 ? a : ""}${m[0]}${b > 1 ? b : ""}`)]; }, lad = (s, q, f) => kjem(`${s}^${q > 1 ? q : ""}${f}`);
+lag({
+  id: "nf10-grunnstoffer", kap: "Stoffer og reaksjoner", navn: "Fra atom til egenskap", ikon: "⚛️", om: "Bruk atommodellen og periodesystemet til å forklare hvorfor stoffer er som de er.",
+  forklar: () => [
+    { t: "Slipp litt natrium i vann, og det freser voldsomt. Neon gjør nesten ingenting med noen. Klor er en giftig gass, men natrium og klor sammen blir til bordsalt på eggene dine. Hvordan kan det henge sammen? Svaret ligger ytterst i atomet.", f: rad([[FIG.gna(), "natrium"], [FIG.gne(), "neon"]], 140) },
+    { t: "Atomet har en kjerne av **protoner** (+) og **nøytroner** (uten ladning). Rundt den går **elektroner** (−) i skall. Antall protoner er **atomnummeret**, og det bestemmer hvilket grunnstoff det er. Protoner og nøytroner til sammen gir **massetallet**. Atomer av samme grunnstoff med ulikt antall nøytroner kalles **isotoper**.", f: F.steg([["23-11=12", "natrium har massetall 23 og 11 protoner, altså 12 nøytroner"]]) },
+    { t: "Periodesystemet er et kart over dette. **Gruppen** (loddrett) forteller hvor mange elektroner som er i ytterste skall. I gruppe 13 til 18 trekker du fra 10: Gruppe 17 har 7. **Perioden** (vannrett) forteller hvor mange skall som er i bruk. Trykk på delene.", f: F.bilde("periodedeler", { utforsk: true }) },
+    { t: "Atomer er mest stabile med fullt ytterskall, oftest åtte elektroner. Edelgassene har det alt, og derfor reagerer de nesten ikke. Natrium har *ett* elektron for mye, klor mangler *ett*. Trykk på bildet og se hva som skjer. Natrium **gir** elektronet, klor **tar imot**, og begge blir **ioner**.", f: F.bilde("ion", { utforsk: true }) },
+    { t: "I et **salt** sitter plussioner og minusioner i et gitter og drar hardt i hverandre på alle kanter. Derfor smelter bordsalt først ved 801 °C. Fast salt leder ikke strøm, for ionene sitter fast. Smeltet eller løst i vann kan de flytte seg, og da leder det.", f: FIG.gsalt() },
+    { t: "Ikke-metaller **deler** heller elektroner og blir til **molekyler**. Bindingen *inni* molekylet er sterk, men *mellom* molekylene er kreftene svake. Derfor er mange slike stoffer gasser eller væsker, eller de smelter lett. **Vanlig misforståelse:** Når vann koker, brytes ikke bindingene i $\\text{H}_2\\text{O}$. Det er bare molekylene som slipper hverandre.", f: FIG.gkov() },
+    { t: "I et **metall** er ytterelektronene felles for alle atomene. De kan flytte seg fritt. Det forklarer hvorfor metaller leder strøm og varme, og hvorfor du kan bøye en kobbertråd uten at den går i stykker: Ionene glir forbi hverandre, og elektronene holder fortsatt på dem.", f: FIG.gmet() },
+    { t: "I samme gruppe er det mønstre. Alkalimetallene reagerer **kraftigere nedover**. Ytterelektronet er lenger unna kjernen og lettere å gi bort. Halogenene er motsatt: De skal *ta imot* et elektron, og det går lettest når kjernen er nær. Derfor er fluor den ivrigste.", f: FIG.galk() },
+    { t: "**Husk:** Atomnummeret gir grunnstoffet. Gruppen gir ytterelektronene. Ytterelektronene avgjør hvordan stoffet reagerer, og hvordan partiklene henger sammen, avgjør om stoffet er hardt, smelter lett eller leder strøm." }
+  ],
+  B: `1 # atomnummer # antall protoner i kjernen
+1 # ytterelektroner # elektronene i det ytterste skallet
+1 # gruppe # en loddrett rad i periodesystemet
+1 # periode # en vannrett rad i periodesystemet
+2 # massetall # protoner og nøytroner til sammen
+2 # ion # et atom som har gitt fra seg eller tatt opp elektroner
+2 # molekyl # atomer som henger sammen ved å dele elektroner
+3 # isotoper # samme grunnstoff, men ulikt antall nøytroner
+3 # ionegitter # plussioner og minusioner ordnet i et fast mønster
+3 # elektronparbinding # to atomer deler elektroner
+4 # metallbinding # frie elektroner holder metallionene sammen
+4 # valenselektroner # et annet navn på ytterelektronene`,
+  P: `1 # Antall protoner bestemmer hvilket grunnstoff det er # Antall nøytroner bestemmer hvilket grunnstoff det er
+1 # Stoffer i samme gruppe har like mange ytterelektroner # Stoffer i samme gruppe har like mange skall
+2 # Edelgasser reagerer lite fordi ytterskallet er fullt # Edelgasser reagerer lite fordi de er så lette
+2 # Et natriumion har færre elektroner enn et natriumatom # Et natriumion har fått et ekstra proton
+3 # Salt løst i vann leder strøm fordi ionene kan flytte seg # Salt leder strøm fordi det inneholder metallbiter
+3 # Når vann koker, slipper molekylene hverandre # Når vann koker, deler molekylene seg i hydrogen og oksygen
+4 # Kalium reagerer kraftigere enn natrium fordi elektronet er lenger ute # Kalium reagerer kraftigere enn natrium fordi det er tyngre
+4 # Diamant og grafitt er begge bare karbon, men atomene er ordnet ulikt # Diamant og grafitt har ulike egenskaper fordi de er ulike grunnstoffer
+5 # Fluor tar lettere opp et elektron enn jod, for kjernen er nærmere # Jod reagerer lettest av halogenene, for det har flest elektroner`,
+  K: `2 # Sett atomene i rekkefølge fra færrest til flest ytterelektroner. # natrium|magnesium|aluminium|fosfor|klor # De har 1, 2, 3, 5 og 7. Alle er i periode 3.
+3 # Hva skjer når natrium og klor blir til bordsalt? # Natriumatomet og kloratomet kommer nær hverandre|Natrium gir fra seg ytterelektronet|Kloratomet tar opp elektronet|Det dannes et plussion og et minusion|Ionene ordner seg i et gitter # Først etter at elektronet har flyttet seg, finnes det ioner som kan tiltrekke hverandre.
+4 # Ranger alkalimetallene etter hvor kraftig de reagerer med vann, fra svakest til kraftigst. # litium|natrium|kalium|rubidium # Ytterelektronet er lenger og lenger ute og slipper lettere taket.
+5 # Ranger halogenene etter hvor lett de tar opp et elektron, fra lettest til tyngst. # fluor|klor|brom|jod # Fluor har kort avstand fra kjernen til ytterskallet og drar hardest.`,
+  Y: `2 # Et kloratom har 17 protoner. Når det tar opp ett elektron, har det [18|17|16] elektroner og ladningen [−1|+1|0]. # Protonene er like mange som før. Ett elektron ekstra gir ett minus.
+3 # I et salt holdes [ionene|molekylene|kjernene] sammen av krefter mellom pluss og minus. I et metall er [elektronene|protonene|nøytronene] frie. # Derfor er det forskjell på når de leder strøm.
+4 # Karbon-12 og karbon-14 har begge [6|12|14] protoner. Karbon-14 har [8|6|14] nøytroner. # $14-6=8$. De er isotoper av samme grunnstoff.`,
+  S: [
+    { n: [1, 3], sp: "Hva slags stoff er dette?", k: ["Metall", "Ikke-metall"], t: `0 # natrium
+0 # jern
+0 # kobber
+0 # kalsium
+0 # aluminium
+0 # gull
+1 # oksygen
+1 # svovel
+1 # klor
+1 # neon
+1 # karbon
+1 # nitrogen`, hint: "Metallene står til venstre og i midten av periodesystemet." },
+    { n: [2, 5], sp: "Hvilken type stoff passer egenskapen til?", k: ["Salt", "Molekyl", "Metall"], t: `0 # Leder strøm når det er løst i vann, men ikke når det er fast
+0 # Blir knust i små terninger når du slår på det
+0 # Smelter først ved flere hundre grader, og er bygd av ioner
+1 # Fordamper lett og lukter ved romtemperatur
+1 # Er en gass som ikke leder strøm
+1 # Smelter i hånda og leder aldri strøm
+2 # Leder strøm når det er fast
+2 # Kan hamres ut til tynne plater
+2 # Har en blank overflate og leder varme godt`, hint: "Tenk på hva som sitter fast, og hva som kan flytte seg." }
+  ],
+  I: [{ b: "periodedeler", n: [1, 3], sp: "Hva er markert med spørsmålstegnet?", d: `1 # gruppe # en gruppe # en loddrett rad der alle har like mange ytterelektroner
+1 # periode # en periode # en vannrett rad der alle har like mange skall
+1 # metaller # metallene # stoffer til venstre som leder strøm og gir fra seg elektroner
+2 # ikke # ikke-metallene # stoffer til høyre som ofte tar opp eller deler elektroner
+2 # halv # halvmetallene # stoffer på grensen, som silisium i databrikker` },
+    { b: "ion", n: [2, 5], sp: "Hva er markert med spørsmålstegnet?", d: `2 # na # natriumatomet # har ett elektron i ytterste skall
+2 # cl # kloratomet # har sju elektroner i ytterste skall
+3 # e # elektronet som flytter # går fra natrium til klor
+3 # naion # natriumionet # har mistet et elektron og blitt positivt
+3 # clion # kloridionet # har fått et elektron og blitt negativt` }],
+  Q: `1 # Hvor mange elektroner er det i det **ytterste** skallet til klor? # 7 # 17|2|8 # Klor står i gruppe 17 og har skallene 2, 8 og 7. # Tell elektronene ytterst. # gcl
+1 # Hva bestemmer hvilket grunnstoff et atom er? # antall protoner # antall nøytroner|antall skall|antall molekyler # Legger du til et proton, blir det et annet grunnstoff. # Hva er atomnummeret?
+1 # Hvorfor reagerer neon nesten ikke med andre stoffer? # Ytterskallet er fullt # Det er en gass|Det har ingen protoner|Det er for lite # Med åtte elektroner ytterst er atomet stabilt og har ingenting å vinne på å reagere. # Se på det ytterste skallet. # gne
+1 # Hva har natrium og kalium til felles? # ett elektron i ytterste skall # like mange protoner|like mange skall|lik masse # Begge står i gruppe 1, og derfor ligner de hverandre kjemisk. # Hvilken gruppe står de i?
+2 # Hvilket grunnstoff er atomet på tegningen? # magnesium # natrium|kalsium|helium # To elektroner ytterst betyr gruppe 2, og tre skall betyr periode 3. # Tell ytterelektronene og skallene. # gx
+2 # Hvor finner du stoffer som ligner mest på klor i periodesystemet? # rett over og under klor # rett til venstre for klor|helt til venstre i samme rad|over hele systemet # Stoffer i samme gruppe har like mange ytterelektroner. Brom og jod ligner på klor. # Er det raden eller kolonnen som gir like egenskaper?
+2 # Hvorfor leder ikke fast bordsalt strøm? # Ionene sitter fast i gitteret # Det finnes ingen ladninger i salt|Salt er for hardt|Elektronene er for store # Ladningene er der, men de må kunne flytte seg. Løs saltet i vann, og det leder. # Hva må kunne flytte seg for at det skal gå strøm? # gsalt
+2 # Hvorfor kan en kobbertråd bøyes uten å brekke? # Elektronene holder på ionene også når de glir # Kobber er laget av små fjærer|Ionene i kobber er uten ladning|Kobber er et salt med myke ioner # I et salt ville like ladninger havnet ved siden av hverandre og støtt hverandre bort. # Hva holder metallet sammen? # gmet
+2 # Et atom har 8 protoner, 10 nøytroner og 8 elektroner. Hva er massetallet? # 18 # 16|26|10 # Massetallet er protoner og nøytroner: $8+10=18$. Elektronene veier nesten ingenting. # Hvilke partikler ligger i kjernen?
+3 # Hvorfor er vann en væske ved romtemperatur, mens bordsalt er fast? # Kreftene mellom vannmolekylene er svakere enn mellom ionene # Vann har lettere atomer enn natrium og klor|Salt inneholder ingen elektroner|Vannmolekylene er mindre enn ionene # Ionene i salt drar i hverandre fra alle kanter med full ladning. # Hva må overvinnes når noe smelter?
+3 # Hvorfor reagerer kalium kraftigere enn litium? # Ytterelektronet er lenger unna kjernen # Kalium har flere ytterelektroner|Kalium er lettere enn litium|Kalium har færre protoner # Jo flere skall, desto svakere drar kjernen i det ytterste elektronet. # Se på avstanden fra kjernen til ytterskallet. # galk
+3 # Et stoff smelter ved 60 °C og leder ikke strøm, verken fast eller løst i vann. Hva er det trolig? # et molekylstoff # et salt|et metall|en edelgass # Lavt smeltepunkt og ingen frie ladninger peker mot molekyler, for eksempel voks. # Hvilken type har svake krefter mellom partiklene?
+3 # To atomer har 17 protoner hver. Det ene har 18 nøytroner, det andre 20. Hva er riktig? # De er to isotoper av klor # De er to ulike grunnstoffer|Det ene er et ion|De har ulik ladning i kjernen # Antall protoner er likt, så begge er klor. Kjemisk oppfører de seg nesten likt. # Hva er likt, og hva er ulikt?
+3 # Hvorfor er flammen gul når du drysser salt i den? # Elektronene i natrium sender ut gult lys når de faller tilbake # Saltet brenner opp og blir til aske|Klor er en gul gass|Vannet i saltet koker # Hvert grunnstoff har sine egne farger. Slik kan vi også finne ut hva stjerner er laget av. # Hva skjer med elektronene når de får energi? # gflamme
+3 # Hva er det som brytes når vann koker? # kreftene mellom molekylene # bindingene inni molekylene|bindingene mellom protonene|bindingene i gryta # Dampen er fortsatt $\\text{H}_2\\text{O}$. Å dele molekylet krever mye mer energi. # Er dampen fortsatt vann?
+4 # Diamant er hardt, og grafitt er mykt nok til å skrive med. Begge er rent karbon. Hvorfor er de ulike? # Atomene er ordnet på ulike måter # Diamant har tyngre atomer|Grafitt inneholder litt bly|Diamant er et metall # I diamant sitter hvert atom fast til fire andre i alle retninger. Grafitt har flate lag som glir fra hverandre. # Hva kan være ulikt når atomene er like?
+4 # Hvorfor finnes natrium aldri som rent metall i naturen? # Det reagerer lett med vann og luft # Det er for sjeldent|Det er en gass ved vanlig temperatur|Det har ingen ytterelektroner # Det eneste ytterelektronet blir gitt bort med en gang. Derfor finner vi natrium som salter i hav og stein. # Hva skjer når natrium treffer vann?
+4 # Hvorfor blir ikke $\\text{MgCl}$ dannet når magnesium møter klor? # Magnesium vil gi bort to elektroner, og klor tar bare ett # Magnesium og klor kan ikke reagere|Klor tar opp to elektroner hver|Magnesium er allerede stabilt # Derfor trengs to kloratomer for hvert magnesiumatom, og formelen blir $\\text{MgCl}_2$. # Hvor mange elektroner gir og tar de to?
+4 # Glass og salt er begge harde. Hvilket forsøk skiller et salt fra et stoff som ikke er bygd av ioner? # løse det i vann og måle om vannet leder strøm # veie det på en nøyaktig vekt|se om det er gjennomsiktig|kjenne om det er kaldt # Finnes det frie ioner i vannet, leder det mye bedre enn rent vann. # Hvilken egenskap har bare ionene?
+5 # Et ukjent grunnstoff X danner $\\text{X}_2\\text{O}$ med oksygen, og det leder strøm når det er fast. Hvor står X trolig? # i gruppe 1 # i gruppe 2|i gruppe 17|i gruppe 18 # Oksygen tar to elektroner. To X-atomer må gi ett hver. Det er også et metall, siden det leder strøm. # Hvor mange elektroner gir hvert X-atom?
+5 # Hvorfor er $\\text{MgO}$ mye vanskeligere å smelte (2852 °C) enn $\\text{NaCl}$ (801 °C)? # Ionene har dobbel ladning og drar hardere # Magnesium er tyngre enn natrium|Oksygen er en gass ved romtemperatur|Magnesiumoksid har flere atomer i formelen # $\\text{Mg}^{2+}$ og $\\text{O}^{2-}$ tiltrekker hverandre mye sterkere enn $\\text{Na}^+$ og $\\text{Cl}^-$. # Sammenlign ladningene på ionene.
+5 # Mendelejev lot noen ruter stå tomme i 1869. Hvorfor var det klokt? # Han stolte på mønsteret, og stoffene ble funnet senere # Han hadde ikke mer plass på arket|Han visste ikke navnet på vanlige stoffer|Han ville skjule at han tok feil # Gallium og germanium ble oppdaget noen år etter, med egenskaper svært nær det han forutsa. Det gjorde modellen troverdig. # Hva gjør en god modell?`,
+  X: [
+    [1.6, 1, 5, (r, n) => {
+      const s = r.av(SKALLSTOFF), l = F.atom.skall(s), z = l.reduce((a, b) => a + b, 0), y = l[l.length - 1], g = y <= 2 ? y : y + 10, navn = NAVN1[s];
+      if (n < 3) { const v = r.hel(0, 2); return { type: "tall", sp: v === 0 ? "Hvor mange **ytterelektroner** har atomet?" : v === 1 ? "I hvilken **periode** står dette grunnstoffet?" : "Hvor mange **protoner** har atomet når det er nøytralt?", fig: F.atom(s, { midt: "skjul", ytre: v === 0, b: 230, alt: `Et atom med elektronene fordelt på skall: ${l.join(", ")}` }), svar: [y, l.length, z][v], losning: `Skallene har ${og(l.map(String))} elektroner. ${["Det ytterste skallet har " + y + ".", `Det er ${l.length} skall, altså periode ${l.length}.`, `$${l.join("+")}=${z}$ elektroner, og like mange protoner.`][v]} Grunnstoffet er ${navn}.`, hint: ["Se på det ytterste skallet.", "Antall skall er det samme som perioden.", "Et nøytralt atom har like mange protoner som elektroner."][v] }; }
+      const A = z + F.atom.neytroner(s), iso = r.sjanse(.4) && z > 5 ? r.av([1, 2]) : 0, M = A + iso, ion = n > 3 && [1, 2, 6, 7].includes(y) ? (y < 3 ? y : y - 8) : 0;
+      if (ion) return { type: "tall", sp: `Et ion av **${navn}** har ladningen ${ion > 0 ? "+" : "−"}${Math.abs(ion)}. Atomnummeret er ${z}.\n\nHvor mange **elektroner** har ionet?`, svar: z - ion, losning: [{ t: ion > 0 ? "Et plussion har gitt fra seg elektroner." : "Et minusion har tatt opp elektroner.", f: F.steg([[`${z}${ion > 0 ? "-" : "+"}${Math.abs(ion)}=${z - ion}`, "protonene er like mange som før"]]) }], hint: "Ladningen er protoner minus elektroner." };
+      return { type: "tall", sp: `Et atom av **${navn}** har massetall ${M} og atomnummer ${z}.\n\nHvor mange **nøytroner** har det?`, svar: M - z, losning: [{ t: "Massetallet er protoner og nøytroner til sammen.", f: F.steg([[`${M}-${z}=${M - z}`]]) }], hint: "Trekk protonene fra massetallet." };
+    }],
+    [1.5, 3, 5, (r, n) => { const p = r.av(IONER.pluss), m = r.av(IONER.minus), [a, b, f] = iformel(p, m), los = [{ t: `${stor1(p[2])} blir til ${lad(p[0], p[1], "+")}, og ionet av den andre er ${lad(m[0], m[1], "-")}. Ladningene må gå opp i null.`, f: F.steg([[`${a}\\cdot(+${p[1]})+${b}\\cdot(-${m[1]})=0`, `altså ${a} til ${b}`]]) }, `Formelen er ${f}.`]; const kand = [[1, 1], [1, 2], [2, 1], [1, 3], [3, 1], [2, 3], [3, 2]].filter(([c, d]) => c !== a || d !== b).map(([c, d]) => kjem(`${p[0]}${c > 1 ? c : ""}${m[0]}${d > 1 ? d : ""}`)); return { type: "valg", sp: `Hva er formelen for **${p[2]}${m[2]}**?${n < 5 ? ` Ionene er ${lad(p[0], p[1], "+")} og ${lad(m[0], m[1], "-")}.` : ""}`, svar: f, feil: r.trekk(kand, 3), losning: los, hint: n < 5 ? "Den samlede ladningen skal bli null." : "Bruk gruppene i periodesystemet til å finne ladningene først." }; }],
+    [1.4, 3, 5, (r, n) => { const x = r.av(STOFFPROV), tab = F.tabell([["Egenskap", "Stoff X"], ["Smeltepunkt", `${tall(x.smp)} °C`], ["Leder strøm fast", x.fast], ["I vann", x.lost === "uløselig" ? "løser seg ikke" : x.lost === "ja" ? "leder strøm" : "leder ikke strøm"]]); if (n < 5) return { type: "valg", sp: "Hva slags stoff er X?", fig: tab, valg: Object.values(STOFFNAVN), svar: STOFFNAVN[x.k], losning: `${STOFFHVORFOR[x.k]} Dette kan være ${x.navn}.`, hint: "Leder det strøm som fast stoff? Leder det når det er løst?" }; const andre = r.trekk(STOFFPROV.filter(y => y.k !== x.k), 2); return { type: "valg", sp: "Tabellen viser målinger av stoff X. Hvilket stoff kan det være?", fig: tab, svar: x.navn, feil: andre.map(y => y.navn).concat(r.av(STOFFPROV.filter(y => y.k === x.k && Math.abs(y.smp - x.smp) > 200)) ? [r.av(STOFFPROV.filter(y => y.k !== x.k && !andre.includes(y))).navn] : [r.av(STOFFPROV.filter(y => y.k !== x.k && !andre.includes(y))).navn]), losning: STOFFHVORFOR[x.k], hint: "Bestem først om det er salt, molekyl eller metall." }; }]
+  ],
+  rask: `Ladningen til et natriumion? # +1 # −1|+2|0
+Ladningen til et kloridion? # −1 # +1|−2|+7
+Ladningen til et magnesiumion? # +2 # +1|−2|0
+Ladningen til et oksidion? # −2 # +2|−1|+6
+Ytterelektroner i gruppe 17? # 7 # 17|1|8
+Ytterelektroner i gruppe 2? # 2 # 12|6|8
+Symbolet for natrium? # Na # N|K|Ne
+Symbolet for kalium? # K # Ka|Ca|Na
+Symbolet for svovel? # S # Si|So|Sv
+Formelen for bordsalt? # NaCl # NaCl₂|KCl|Na₂Cl`
+});
+const NAVN1 = { Li: "litium", Be: "beryllium", B: "bor", C: "karbon", N: "nitrogen", O: "oksygen", F: "fluor", Ne: "neon", Na: "natrium", Mg: "magnesium", Al: "aluminium", Si: "silisium", P: "fosfor", S: "svovel", Cl: "klor", Ar: "argon", K: "kalium", Ca: "kalsium" };
+
+/* ============================== KJEMISKE REAKSJONER ============================== */
+FIG.rmetan = () => rad([[F.molekyl("metan"), "metan"], [F.molekyl("oksygen"), "oksygen"], [F.molekyl("karbondioksid"), "karbondioksid"], [F.molekyl("vann"), "vann"]], 82);
+FIG.rekso = () => F.energiprofil({ dH: -90, Ea: 60, vis: ["Ea", "dH"], tallvis: false });
+FIG.rendo = () => F.energiprofil({ dH: 60, Ea: 110, vis: ["Ea", "dH"], tallvis: false });
+FIG.rkat = () => F.energiprofil({ dH: -70, Ea: 90, kat: 40, vis: ["Ea", "kat"], tallvis: false });
+FIG.rmasse = () => F.bilde("massebevaring", { navn: true });
+FIG.rkant = () => F.bilde("branntrekant", { navn: true });
+FIG.rlys = () => F.bilde("forbrenning", { navn: true });
+FIG.rgass = () => F.forsoksgraf({ punkter: [[0, 0], [20, 24], [40, 40], [60, 50], [80, 56], [100, 59], [120, 60], [140, 60]], xn: "tid (s)", yn: "gass (mL)", linje: false });
+// Forbrenninger og andre reaksjoner: grad # venstre # høyre # tall # navn # gir
+const LIKN = R(`1 # H2,O2 # H2O # 2,1,2 # Hydrogen brenner og blir til vann
+1 # Mg,O2 # MgO # 2,1,2 # Magnesium brenner med hvitt lys
+1 # N2,H2 # NH3 # 1,3,2 # Ammoniakk til kunstgjødsel
+2 # Fe,O2 # Fe2O3 # 4,3,2 # Jern reagerer med oksygen
+2 # CH4,O2 # CO2,H2O # 1,2,1,2 # Metan (naturgass) brenner
+2 # Al,O2 # Al2O3 # 4,3,2 # Aluminium får et tynt lag oksid
+2 # Na,Cl2 # NaCl # 2,1,2 # Natrium og klor blir til bordsalt
+3 # C3H8,O2 # CO2,H2O # 1,5,3,4 # Propan i en grill brenner
+3 # C2H5OH,O2 # CO2,H2O # 1,3,2,3 # Etanol brenner
+3 # C6H12O6,O2 # CO2,H2O # 1,6,6,6 # Celleånding
+3 # Na,H2O # NaOH,H2 # 2,2,2,1 # Natrium reagerer med vann
+3 # CO,O2 # CO2 # 2,1,2 # Karbonmonoksid blir til karbondioksid
+4 # CO2,H2O # C6H12O6,O2 # 6,6,1,6 # Fotosyntese
+4 # C2H4,O2 # CO2,H2O # 1,3,2,2 # Eten brenner
+4 # C2H6,O2 # CO2,H2O # 2,7,4,6 # Etan brenner
+4 # CH4,O2 # CO,H2O # 2,3,2,4 # Metan brenner med for lite oksygen
+4 # Fe2O3,CO # Fe,CO2 # 1,3,2,3 # Jern lages av jernmalm
+4 # H2O2 # H2O,O2 # 2,2,1 # Hydrogenperoksid spaltes`).map(([n, v, h, t, navn]) => ({ n: +n, v: v.split(","), h: h.split(","), t: t.split(",").map(Number), navn }));
+const LIKNtekst = x => { const f = (l, i0) => l.map((s, i) => `${x.t[i0 + i] > 1 ? x.t[i0 + i] + " " : ""}${s}`).join(" + "); return kjem(`${f(x.v, 0)} -> ${f(x.h, x.v.length)}`); };
+// Masseforhold: navn, stoffer og gram (går opp i hele tall)
+const FORHOLD = [["karbon", "oksygen", "karbondioksid", 12, 32, 44], ["hydrogen", "oksygen", "vann", 4, 32, 36], ["magnesium", "oksygen", "magnesiumoksid", 48, 32, 80], ["metan", "oksygen", "karbondioksid og vann", 16, 64, 80], ["jern", "svovel", "jernsulfid", 56, 32, 88], ["natrium", "klor", "bordsalt", 46, 71, 117], ["kobber", "oksygen", "kobberoksid", 128, 32, 160]];
+lag({
+  id: "nf10-reaksjoner", kap: "Stoffer og reaksjoner", navn: "Reaksjoner og forbrenning", ikon: "🔥", om: "Balansere, regne med masse, og forstå hvorfor forbrenning både varmer, driver og skader.",
+  forklar: () => [
+    { t: "Når ved brenner, blir det bare litt aske igjen. Forsvant resten? Nei. Den gikk ut gjennom pipa som gass. I en kjemisk reaksjon blir atomene **aldri borte**. De bytter bare hvem de henger sammen med." },
+    { t: "Metan er naturgass. Når det brenner, møter molekylet oksygen, og atomene ordner seg på nytt til karbondioksid og vann. Tell atomene: 1 C, 4 H og 4 O på hver side.", f: FIG.rmetan() },
+    { t: "En **reaksjonslikning** må derfor ha like mange av hvert atom på begge sider. Tallene du setter *foran*, sier hvor mange molekyler det er. **Du kan aldri endre de små tallene**, for da blir det et annet stoff: $\\text{CO}$ er en giftig gass, og $\\text{CO}_2$ er den du puster ut.", f: F.steg([[kjem("H2 + O2 -> H2O"), "ett oksygenatom mangler til høyre"], [kjem("H2 + O2 -> 2 H2O"), "nå er O riktig, men H er 2 mot 4"], [kjem("2 H2 + O2 -> 2 H2O"), "4 H og 2 O på begge sider"]]) },
+    { t: "Atomene er de samme, og derfor er **massen den samme** før og etter. Det kalles **massebevaring**. Slipper gassen ut, ser det ut som om massen blir mindre. Se forskjellen med og uten tett lokk.", f: F.bilde("massebevaring", { utforsk: true }) },
+    { t: "Det betyr at vi kan regne. 12 g karbon trenger 32 g oksygen for å brenne helt opp. Hvor mye trenger 30 g karbon?", f: F.steg([["\\frac{32}{12}=\\frac{8}{3}", "så mye oksygen per gram karbon"], ["30\\cdot\\frac{8}{3}=80\\text{ g}", "oksygen til 30 g karbon"], ["30+80=110\\text{ g}", "karbondioksid blir dannet"]]) },
+    { t: "Forbrenning trenger tre ting: brennbart stoff, oksygen og varme. Ta bort én, og brannen slukker. Får flammen for lite oksygen, blir den **ufullstendig**. Da dannes det sot og **karbonmonoksid**, CO, en gass uten lukt og farge. Den binder seg til de røde blodcellene og er livsfarlig. Bruk aldri grill eller primus inne, og ha røykvarsler.", f: FIG.rkant() },
+    { t: "Noen reaksjoner gir fra seg energi (**eksoterme**), som forbrenning. Andre tar inn energi (**endoterme**), som fotosyntese. Begge trenger ofte et dytt for å komme i gang: **aktiveringsenergien**. Derfor brenner ikke papiret før du tenner på det.", f: FIG.rekso() },
+    { t: "Reaksjonsfarten øker når partiklene treffer hverandre **oftere** og **hardere**. Test det: Endre temperatur og mengde. Slå så på katalysator. Den senker toppen, så flere treff blir vellykkede, og den blir ikke brukt opp selv.", f: F.sim("kollisjon") },
+    { t: "**Husk:** Atomene blir med videre. Balanser med tallene foran. Massen før er lik massen etter. Forbrenning gir varme, lys, strøm og fart. Den gir også karbondioksid, og med for lite oksygen gir den sot og giftig gass." }
+  ],
+  B: `1 # reaktanter # stoffene du starter med
+1 # produkter # stoffene som blir dannet
+1 # forbrenning # en rask reaksjon med oksygen som gir varme og lys
+2 # massebevaring # at massen er like stor før og etter reaksjonen
+2 # eksoterm # reaksjonen gir fra seg varme
+2 # endoterm # reaksjonen tar opp varme fra omgivelsene
+3 # aktiveringsenergi # energien som må til for å starte reaksjonen
+3 # katalysator # et stoff som gjør reaksjonen raskere uten å bli brukt opp
+3 # ufullstendig forbrenning # brenning med for lite oksygen, som gir sot og karbonmonoksid
+4 # koeffisient # tallet foran en formel i en likning
+4 # konsentrasjon # hvor tett partiklene av et stoff er
+4 # oksidasjon # at et stoff reagerer med oksygen eller gir fra seg elektroner`,
+  P: `1 # Atomene er de samme før og etter en reaksjon # Nye atomer oppstår når noe brenner
+2 # Bare tallene foran formlene kan endres når du balanserer # Du kan endre H₂O til H₂O₂ hvis det trengs for å balansere
+2 # Asken etter et bål er bare en liten del av produktene # Veden forsvinner når den brenner opp
+3 # Karbonmonoksid kan verken luktes eller ses # Karbonmonoksid merker du på den sterke lukta
+3 # Rusting er en langsom reaksjon med oksygen # Rust oppstår når jern blir gammelt og slitt
+4 # En katalysator senker energien som må til for å starte # En katalysator tilfører reaksjonen mer energi
+4 # I lukket beholder er massen uendret selv om det dannes gass # Når det dannes gass, blir massen i en lukket beholder mindre
+5 # Eksoterme reaksjoner kan også trenge et dytt for å starte # Eksoterme reaksjoner starter alltid av seg selv ved vanlig temperatur`,
+  K: `2 # Slik balanserer du en likning. Sett stegene i rekkefølge. # Skriv formlene til alle stoffene|Tell atomene på hver side|Sett tall foran formlene, ett stoff om gangen|Tell atomene på nytt|Sjekk at tallene er så små som mulig # Formlene ligger fast. Det er bare tallene foran som kan endres.
+3 # Hva skjer når et stearinlys brenner? # Varmen fra veken smelter stearinen|Flytende stearin trekkes opp i veken|Stearinen blir til gass|Gassen reagerer med oksygen i flammen|Karbondioksid og vanndamp blåses bort # Det er gassen som brenner, ikke den faste stearinen.
+4 # Ranger fra minst til mest oksygen tilgjengelig. Hva dannes? # sot og karbonmonoksid i en lukket peis|litt sot i en rykende flamme|karbondioksid og vann i en ren blå flamme # Mer oksygen gir renere forbrenning og mer energi ut av brennstoffet.`,
+  Y: `2 # Når veden brenner, reagerer den med [oksygen|nitrogen|karbon]. Produktene er mest [karbondioksid|hydrogen|aske] og [vanndamp|metan|sot], som går ut gjennom pipa. # Massen av gassene er mye større enn massen av asken.
+3 # Brenner noe med for lite oksygen, dannes [karbonmonoksid|oksygen|vann], som er [giftig|ufarlig|nyttig] og [uten lukt|grønn|tyngre enn stein]. # Derfor skal grill og primus aldri brukes i et lukket rom.
+4 # Øker temperaturen, treffer partiklene hverandre [oftere og hardere|sjeldnere|bare hardere], og [flere|færre|ingen] treff fører til reaksjon. # Farten på partiklene øker, og flere har nok energi.
+5 # En reaksjon er [eksoterm|endoterm|fullstendig] når produktene har mindre energi enn reaktantene. Forskjellen blir til [varme|masse|trykk]. # Energien forsvinner ikke. Den går ut til omgivelsene.`,
+  S: [
+    { n: [1, 3], sp: "Er dette en kjemisk reaksjon?", k: ["Ja, nye stoffer", "Nei, samme stoff"], t: `0 # Ved brenner i peisen
+0 # En spiker ruster ute i regnet
+0 # Egg blir hardt i kokende vann
+0 # Melk surner på benken
+0 # En brusetablett bruser i vann
+1 # Is smelter til vann # Vannmolekylene er de samme.
+1 # Sukker løser seg i te
+1 # Vann koker og blir til damp
+1 # Papir blir revet i biter
+1 # En ballong utvider seg i varmen`, hint: "Er stoffet et annet etterpå, eller bare i en ny form?" },
+    { n: [2, 5], sp: "Gir reaksjonen fra seg eller tar den opp energi?", k: ["Eksoterm", "Endoterm"], t: `0 # Propan brenner i en grill
+0 # En håndvarmer blir varm når du klemmer på den
+0 # Magnesium brenner med sterkt lys
+0 # Celleånding holder kroppen varm
+1 # Fotosyntese i et blad
+1 # Vann deles til hydrogen og oksygen med strøm
+1 # En kuldepakke blir kald når du knekker den # Stoffet inni løser seg og tar varme fra omgivelsene.
+1 # Kalkstein deles til brent kalk i en varm ovn`, hint: "Blir omgivelsene varmere, eller må det tilføres energi hele tiden?" }
+  ],
+  I: [{ b: "branntrekant", n: [1, 3], sp: "Hva i branntrekanten er markert?", d: `1 # varme # varme # må være høy nok til å starte reaksjonen
+1 # oksygen # oksygen # kommer vanligvis fra lufta og reagerer med stoffet
+1 # brensel # brennbart stoff # det som brenner, som ved, gass eller papir` },
+    { b: "forbrenning", n: [2, 5], sp: "Hva er markert med spørsmålstegnet?", d: `2 # oksygen # oksygen # går inn i flammen fra lufta rundt
+2 # co2 # karbondioksid # et produkt som stiger opp fra flammen
+3 # vann # vanndamp # et produkt av hydrogenet i stearinen
+3 # veke # veken # trekker smeltet stearin opp til flammen
+2 # flamme # flammen # stedet der gassen reagerer med oksygen
+3 # smelte # smeltet stearin # brennstoffet på vei opp mot varmen` }],
+  Q: `1 # Hvorfor blir en vedhaug til bare litt aske? # Det meste går ut i lufta som gass # Veden forsvinner når den blir varm nok|Asken veier like mye som veden|Varmen spiser opp stoffet # Karbondioksid og vanndamp veier det som mangler, og oksygenet fra lufta er med i tillegg. # Hvor er resten av atomene?
+1 # Hva er riktig om en kjemisk reaksjon? # Atomene bytter partnere, men de er de samme # Atomene blir borte når noe brenner|Nye grunnstoffer oppstår hver gang|Bare gasser kan reagere med hverandre # Antall atomer av hvert slag er likt før og etter. # Hva skjer med atomene?
+1 # Hva må til for at noe skal brenne? # brennbart stoff, oksygen og varme # vann, luft og lys|sollys, jord og ild|gass, trykk og kulde # Fjern én av dem, og brannen slukker. # Se på trekanten. # rkant
+1 # Hvorfor slukker lyset når du setter et glass over? # Det blir for lite oksygen # Glasset er for kaldt|Glasset suger opp flammen|Det blir for mye varme # Uten oksygen stopper reaksjonen. Prøv aldri med en stor flamme. # Hvilken del av trekanten tar glasset bort?
+2 # Hva er galt i likningen $\\text{H}_2+\\text{O}_2\\to\\text{H}_2\\text{O}$? # Det er to oksygenatomer til venstre og ett til høyre # Formelen for vann er feil|Hydrogen kan ikke brenne|Oksygen må skrives $\\text{O}$ # Atomene må telle likt på begge sider: $2\\text{H}_2+\\text{O}_2\\to2\\text{H}_2\\text{O}$. # Tell oksygenatomene på hver side.
+2 # Hvorfor kan du **ikke** balansere ved å gjøre $\\text{CO}$ om til $\\text{CO}_2$? # Da skriver du et annet stoff # Da blir likningen for lang|Fordi karbon ikke kan telles|Fordi det bare gjelder for gasser # Karbonmonoksid er giftig. Karbondioksid puster du ut. Bare tallene foran kan endres. # Hva betyr det lille tallet?
+2 # Hvordan holder et brannteppe flammen nede? # Det hindrer oksygen i å nå brannen # Det kjøler ned flammen til minusgrader|Det gjør stoffet umulig å tenne|Det suger opp varmen # Uten ny luft stopper reaksjonen. Vann på fett gjør det derimot verre. # Hva kommer ikke gjennom teppet?
+2 # Hva dannes når metan brenner helt? # karbondioksid og vann # karbonmonoksid og sot|bare karbondioksid|oksygen og vann # Karbonet blir til $\\text{CO}_2$, og hydrogenet blir til $\\text{H}_2\\text{O}$. # Hva blir C og H til? # rmetan
+2 # Hva er riktig om massen når en brusetablett bruser i en åpen kopp? # Målt masse går ned fordi gass forsvinner ut # Massen øker fordi gass kommer inn|Massen går ned fordi atomer blir borte|Massen er uforandret i alle målinger # Er koppen lukket, er massen den samme hele tiden. # Hvor blir det av gassen? # rmasse
+3 # Hvorfor er karbonmonoksid farlig? # Den binder seg til blodet og hindrer oksygentransporten # Den gjør lufta så varm at det brenner|Den får huden til å sprekke|Den fjerner alt oksygenet i rommet # Derfor kan folk bli syke uten å merke hvorfor. Ha varsler, og luft ut. # Hva skulle blodet egentlig fraktet?
+3 # Hva er riktig i energidiagrammet? # Reaksjonen gir fra seg energi # Reaksjonen tar opp energi|Reaksjonen trenger ikke noe dytt|Produktene har mest energi # Produktene ligger lavere enn reaktantene. Forskjellen går ut som varme. # Hvilken side ligger høyest? # rekso
+3 # Hva gjør en katalysator? # Den gir en vei med lavere aktiveringsenergi # Den øker energien i produktene|Den blir til en del av produktet|Den gjør reaksjonen kaldere # Den nederste kurven viser veien med katalysator. Start og slutt er de samme. # Se på toppene. # rkat
+3 # Hvorfor brenner magnesium mye raskere som pulver enn som en klump? # Mer overflate gir flere treff med oksygen # Pulveret er varmere enn klumpen|Pulveret inneholder mer magnesium|Klumpen mangler oksygen inni seg # Bare overflaten kan møte oksygen. Mel i lufta kan av samme grunn eksplodere. # Hvor møter stoffet oksygenet?
+3 # Hvorfor øker massen til jern når det ruster? # Oksygen fra lufta blir med i rusten # Jernet utvider seg og blir tyngre|Rust er en egen type jern|Vannet blir liggende utenpå # Rust er en forbindelse av jern og oksygen. Oksygenet veier også. # Hvilke atomer er det i rust?
+4 # 5 g saltsyre og 5 g natron blandes i en åpen skål. Etterpå veier skålen 8,4 g. Hvor er resten? # i gassen som boblet ut # i varmen reaksjonen ga|i saltet på bunnen av skålen|atomene er brukt opp # $5+5-8{,}4=1{,}6$ g karbondioksid har forlatt skålen. # Hva så du mens det boblet?
+4 # Hva viser grafen etter 120 sekunder? # Reaksjonen er ferdig # Gassen blir borte igjen|Reaksjonen går raskere enn før|Målingen må være feil # Når det ikke kommer mer gass, er en av reaktantene brukt opp. # Kommer det mer gass? # rgass
+4 # Når går reaksjonen i grafen **raskest**? # rett etter starten # midt i forsøket|like før den stopper|farten er lik hele tiden # Kurven er brattest der. Det er flest partikler som kan treffe hverandre. # Hvor er kurven brattest? # rgass
+4 # Hvorfor må en gassovn ha god lufttilførsel? # Ellers kan det dannes karbonmonoksid # Ellers går den tom for varme|Ellers fryser flammen fast|Ellers blir det for mye oksygen inne # Ufullstendig forbrenning gir både mindre varme og en giftig gass. # Hva skjer når det er for lite oksygen?
+4 # Forbrenning i kroppen og i en bil har mye felles. Hva er **likt**? # Begge gir karbondioksid, vann og energi # Begge skjer med åpen flamme|Begge trenger høy temperatur for å starte|Begge gir like mye energi per sekund # Celleånding skjer i små steg, og enzymer gjør at den går ved 37 °C. # Hvilke stoffer kommer ut?
+5 # En elev påstår: «Likningen stemmer, for det er 4 molekyler på hver side.» Hva er feil? # Det er atomene som skal telle likt, ikke molekylene # Molekylene må også være like store på hver side|Fire er ikke et lovlig antall|Likninger skal ikke ha tall foran # Av fire molekyler kan det bli to. Atomene er de som må bevares. # Hva er bevart i en reaksjon?
+5 # Hvor kommer massen til et stort tre hovedsakelig fra? # karbondioksid i lufta og vann # næringsstoffer i jorda|lyset fra sola|frøet det vokste fra # Reaksjonslikningen for fotosyntese viser hvor atomene kommer fra. Lyset er energi, ikke stoff. # Hvilke atomer er det mest av i tre?
+5 # En reaksjon er eksoterm, men starter ikke av seg selv. Hvorfor? # Den mangler aktiveringsenergi # Den har for mye energi i produktene|Eksoterme reaksjoner finnes ikke i praksis|Den må først bli endoterm # Papir ligger trygt i romtemperatur, men brenner når en fyrstikk gir det første dyttet. # Hva må overvinnes før det går nedover? # rekso`,
+  X: [
+    [2.2, 1, 5, (r, n) => { const x = r.av(LIKN.filter(y => y.n <= n && y.n >= Math.min(n, 4) - 1)); return { type: "balanser", sp: `${pkt(x.navn)}\n\nBalanser likningen.`, venstre: x.v, hoyre: x.h, svar: x.t, tell: n < 4, losning: [{ t: "Tell hvert atomslag på begge sider. Ta oksygen til slutt, for det finnes ofte alene.", f: F.steg([[LIKNtekst(x), "nå er det like mange av hvert atom på begge sider"]]) }], hint: "Begynn med et atom som bare står i ett stoff på hver side." }; }],
+    [1.8, 2, 5, (r, n) => { const x = r.av(FORHOLD), [a, b, p, ma, mb, mp] = x, k = r.av(n < 4 ? [.5, 2, 3, 5, 10] : [.25, .5, 1.5, 2.5, 4, 7]), v = r.hel(0, 2), A = rund(ma * k, 2), B = rund(mb * k, 2), P = rund(mp * k, 2); if (n < 3 || v === 0) { const skjul = r.hel(0, 1); return rt(skjul ? { sp: `${tall(P)} g ${p} skal lages. Det brukes ${tall(A)} g ${a}. Alt reagerer.\n\nHvor mange gram ${b} trengs?`, svar: B, enhet: "g", l: [`${tall(P)}-${tall(A)}=${tall(B)}`], etter: "Massen før er lik massen etter. Det som ikke er det ene stoffet, må være det andre.", hint: "Til sammen må det bli like mye som produktet veier." } : { sp: `${tall(A)} g ${a} reagerer fullstendig med ${tall(B)} g ${b}.\n\nHvor mange gram ${p} blir det?`, svar: P, enhet: "g", l: [`${tall(A)}+${tall(B)}=${tall(P)}`], etter: "Ingen atomer er blitt borte, og da er ingen masse blitt borte heller.", hint: "Massen er den samme før og etter." }); } return rt({ sp: `${tall(ma)} g ${a} reagerer akkurat med ${tall(mb)} g ${b}.\n\nHvor mange gram ${v === 1 ? b + " trengs" : p + " blir det"} av ${tall(A)} g ${a}?`, svar: v === 1 ? B : P, enhet: "g", tol: .06, t: "Forholdet mellom stoffene er alltid det samme. Finn hvor mange ganger så mye det er.", l: [`\\frac{${tall(A)}}{${tall(ma)}}=${tall(k)}`, v === 1 ? `${tall(mb)}\\cdot${tall(k)}=${tall(B)}` : `${tall(mp)}\\cdot${tall(k)}=${tall(P)}`], hint: `Hvor mange ganger så mye ${a} er det nå?` }); }]
+  ],
+  rask: `Hva dannes når karbon brenner helt? # CO₂ # CO|O₂|C
+Hva dannes når hydrogen brenner? # vann # hydrogenperoksid|oksygen|karbondioksid
+Hva heter stoffene du starter med? # reaktanter # produkter|koeffisienter|katalysatorer
+Hvor mange H-atomer er det i 2 H₂O? # 4 # 2|3|6
+Hvor mange O-atomer er det i 3 CO₂? # 6 # 3|2|5
+Hva er CO? # karbonmonoksid # karbondioksid|kobolt|koks`
+});
+
+/* ============================== ENERGIBEVARING OG ENERGIKVALITET ============================== */
+FIG.kbil = () => F.sankey({ inn: ["drivstoff", 100], ut: [["bevegelse", 25, true], ["varme", 75]], ting: "bil" });
+FIG.kledpaere = () => F.sankey({ inn: ["strøm", 100], ut: [["lys", 40, true], ["varme", 60]], ting: "lampe" });
+FIG.kkjede = () => F.energikjede(["kjemisk", "bevegelse", "elektrisk", "lys"], ["mat", "sykkel", "dynamo", "lykt"]);
+lag({
+  id: "nf10-energikvalitet", kap: "Energi", navn: "Energi som blir til mindre nyttig energi", ikon: "🔋", om: "Energien blir aldri borte, men den blir vanskeligere å bruke. Og hvordan kan den lagres?",
+  forklar: () => [
+    { t: "En kopp kaffe på 80 °C og et basseng på 28 °C. Bassenget inneholder mye mer energi, men det er koppen som kan varme deg. Hvorfor er ikke all energi like god å ha?" },
+    { t: "**Energibevaring** sier at energi verken kan lages eller bli borte. Den går bare over i andre former. Slipp en ball, og høydeenergi blir til bevegelsesenergi. Prøv banen, og slå på friksjonen. Hvor tar energien veien da?", f: F.sim("energiskate") },
+    { t: "Hver gang energi skifter form, blir litt spredt ut som varme. Varmen forsvinner ikke, men den er for spredt til å kunne brukes. Derfor sier vi at energien får lavere **kvalitet**. Det er derfor en maskin ikke kan gå for alltid av seg selv." },
+    { t: "**Energikvalitet** er hvor mye av energien som kan gjøres om til arbeid, som bevegelse eller løft. Elektrisk energi er øverst: nesten alt kan bli til hva som helst. Varme på 1000 °C er nyttig, varme på 30 °C er nesten ingenting verdt. Trykk på trinnene.", f: F.bilde("energikvalitet", { utforsk: true }) },
+    { t: "**Virkningsgraden** er hvor stor del av energien som blir til det du ville ha. En bensinbil får omtrent 25 av 100 deler til bevegelse. En elbil får rundt 85. Resten er ikke borte, den er blitt til varme i motoren, dekkene og lufta.", f: FIG.kbil() },
+    { t: "Vil vi flytte energi, er strøm smart. Energien kommer fram nesten med en gang, og høy spenning gir lite tap i ledningene. Vil vi *lagre* energi, må den gjøres om igjen: opp i et fjell, inn i et batteri, eller til hydrogen. Hver omdanning koster." },
+    { t: "Slik gjør et pumpekraftverk det. Når strømmen er billig, pumpes vannet opp. Når den trengs, renner det ned igjen. Du får tilbake rundt 7 til 8 av 10 deler. Et batteri gir enda mer tilbake, men det er dyrere per lagret energimengde og slites. Hydrogen gir minst tilbake, men kan lagres i lang tid.", f: F.bilde("vannkraftverk", { navn: true }) },
+    { t: "Trykk på delene og se hvordan strøm blir til hydrogen, og hvorfor det er så mye tap på veien. Halvparten eller mer kan gå til varme før du får strømmen igjen.", f: F.bilde("vannelektrolyse", { utforsk: true }) },
+    { t: "**Husk:** Energimengden er bevart, kvaliteten går ned. Varme er sluttstasjonen for nesten alt. Bruk derfor energien der den er god: strøm til motorer og datamaskiner, varme av lav temperatur til gulvet." }
+  ],
+  B: `1 # energibevaring # energi kan ikke lages eller bli borte, bare skifte form
+1 # energikilde # det energien kommer fra, som sola eller olje
+2 # energikvalitet # hvor lett energien kan brukes til arbeid
+2 # virkningsgrad # den delen av energien du får nytte av
+2 # varme # energi som går fra noe varmt til noe kaldt
+3 # energibærer # noe som tar energien med seg, som strøm og hydrogen
+3 # pumpekraft # å pumpe vann opp når det er strøm til overs
+3 # tap # energi som går over i former vi ikke kan bruke
+4 # elektrolyse # å dele vann til hydrogen og oksygen med strøm
+4 # brenselcelle # gjør hydrogen og oksygen om til strøm og vann
+4 # energitetthet # hvor mye energi det er plass til per kilogram eller liter`,
+  P: `1 # Energi går over i nye former når den brukes # Energien blir borte når du bruker den opp
+2 # Elektrisk energi har høyere kvalitet enn lunken varme # All energi er like nyttig, bare mengden er stor nok
+2 # Det går alltid noe over i varme når energi skifter form # I en god maskin går ingen energi tapt som varme
+3 # Høy spenning gir mindre tap når strøm skal fraktes langt # Lav spenning er best når strøm skal fraktes langt
+3 # Hydrogen er en energibærer, for den må lages med energi # Hydrogen er en energikilde som kan pumpes opp av bakken overalt
+4 # Et batteri gir tilbake mer av strømmen enn hydrogen gjør # Hydrogen gir tilbake mer av strømmen enn et batteri
+4 # Et kjøleskap flytter varme fra kaldt til varmt ved å bruke strøm # Varme går av seg selv fra kaldt til varmt i et kjøleskap
+5 # En maskin som gir ut mer energi enn den får inn, er umulig # Med nok tannhjul kan en maskin drive seg selv for alltid`,
+  K: `2 # Ranger fra **høyest** til **lavest** energikvalitet. # strøm i en ledning|bensin i en tank|vann på 90 °C|luft på 25 °C # Alt kan bli til varme, men lunken luft kan ikke bli til mye annet.
+3 # Følg energien fra sola til en lommelykt. # sollys treffer et blad|planten lager sukker|du spiser og tråkker på en sykkel|dynamoen lager strøm|lykta gir lys og varme # For hvert trinn blir noe av energien til varme i omgivelsene.
+4 # Et pumpekraftverk lagrer strøm. Sett i rekkefølge. # Det er mer strøm enn folk trenger|Pumpa bruker strøm til å løfte vann|Vannet ligger høyt i magasinet|Vannet slippes ned gjennom turbinen|Generatoren lager strøm igjen # Energien er lagret som høydeenergi i vannet.`,
+  Y: `2 # Når en bil bremser, går bevegelsesenergien over til [varme|lyd alene|kjemisk energi] i bremsene. Energien er [bevart|borte|doblet], men den er vanskeligere å bruke. # En elbil kan ta vare på noe av den i batteriet i stedet.
+3 # Strøm fraktes med [høy|lav|vekslende] spenning, for da blir strømmen i ledningen mindre, og [tapet|spenningen|farten] blir lite. # Ved husene settes spenningen ned til 230 V.
+4 # I en brenselcelle reagerer hydrogen med [oksygen|karbon|vann], og det dannes [strøm og vann|varme og aske|metan]. # Avgassen er vanndamp.`,
+  S: [
+    { n: [1, 4], sp: "Har energien høy eller lav kvalitet?", k: ["Høy", "Lav"], t: `0 # strømmen i stikkontakten
+0 # bensinen i en tank
+0 # vannet i et magasin 300 m oppe
+0 # et ladet batteri
+0 # hydrogen under høyt trykk
+1 # den lunkne lufta i klasserommet
+1 # varmen i badevannet du tapper ut
+1 # varmen fra PC-en din
+1 # lufta bak et kjøleskap
+1 # vannet i et svømmebasseng på 26 °C`, hint: "Kan energien lett bli til bevegelse eller strøm?" },
+    { n: [2, 5], sp: "Hva passer best til å lagre energien?", k: ["Batteri", "Hydrogen", "Vann i magasin"], t: `0 # Strøm til en mobil i en dag
+0 # Jevne ut strømmen i et hus over natta
+0 # En elbil til korte turer
+1 # Drivstoff til et skip i mange uker # Et batteri ville blitt for tungt.
+1 # Energi lagret i tanker i flere måneder uten lekkasje av strøm
+1 # Drivstoff som skal veie lite per energimengde # Hydrogen har høy energi per kilogram.
+2 # Strøm til et helt land i en vintermåned
+2 # Lagre store mengder billig når det ligger til rette i fjellet
+2 # Holde fossen tilgjengelig til det trengs`, hint: "Tenk på mengden, vekten og hvor lenge energien må ligge." }
+  ],
+  I: [{ b: "energikvalitet", n: [1, 4], sp: "Hvilken energi er markert med spørsmålstegnet?", d: `1 # elek # elektrisk energi # kan bli til nesten hva som helst med lite tap
+1 # kjem # kjemisk energi # er lagret i drivstoff og mat
+2 # varm # varme med høy temperatur # kan drive en turbin, som damp i et kraftverk
+2 # lunk # varme med lav temperatur # er spredt i omgivelsene og nesten umulig å bruke` },
+    { b: "vannelektrolyse", n: [3, 5], sp: "Hva er markert med spørsmålstegnet?", d: `3 # hydrogen # hydrogenet # drivstoffet som samles opp ved den ene elektroden
+3 # oksygen # oksygenet # gassen det blir halvparten så mye av
+3 # kilde # strømkilden # tilfører energien som deler vannet
+4 # katode # katoden # den negative elektroden, der hydrogenet dannes
+4 # anode # anoden # den positive elektroden, der oksygenet dannes` }],
+  Q: `1 # Hva betyr **energibevaring**? # Energien er der hele tiden, men i nye former # Vi må spare strøm for miljøet|Energien varer bare en stund|Batterier må lades opp igjen # Loven gjelder både for raketter og for en ball som triller. # Kan energi bli borte?
+1 # Hva skjer med energien når en ball triller og stopper? # Den blir til varme i ballen, bakken og lufta # Den blir borte når farten er null|Den går tilbake til foten|Den blir til masse # Friksjon gjør bevegelsesenergien om til varme. Den er for liten til at du merker den. # Hvor blir den av?
+1 # Hvilken energiform er **lettest** å bruke til mange ting? # elektrisk energi # varme med lav temperatur|lyd|varme i lufta # Strøm kan bli til lys, bevegelse, lyd og varme. # Hva kan du koble en maskin til?
+1 # Hvorfor blir en mobil varm når du bruker den mye? # Noe av den elektriske energien blir til varme # Mobilen lager ny energi inni seg|Batteriet lagrer varme fra lufta|Skjermen trekker til seg sollys # Nesten alt ender som varme til slutt. # Hva blir strømmen til?
+2 # Hva kan du si om energien i diagrammet? # Mest blir til varme # Mest blir til bevegelse|Alt blir til bevegelse|Noe av energien blir borte # 25 av 100 deler blir til bevegelse, og 75 blir til varme. Til sammen er det fortsatt 100. # Hvilken pil er tykkest? # kbil
+2 # En ovn og en LED-lampe bruker like mye strøm. Hvem gir rommet mest varme på kort sikt? # begge gir omtrent like mye # ovnen gir dobbelt så mye|lampen gir ingen varme|det kommer an på fargen # Lyset fra lampen treffer vegger og ting og blir også til varme. # Hvor havner lyset til slutt?
+2 # Hvorfor kan vi ikke bare bruke varmen fra klasserommet til å lage strøm? # Den er spredt og nesten like varm som omgivelsene # Det er ulovlig å bruke den varmen|Varme er ikke en form for energi|Strøm kan bare lages av vann # For å få arbeid ut av varme må det være en temperaturforskjell. # Hva trenger en varmekraftmaskin?
+2 # Hvorfor går en elbil lenger på samme energi som en bensinbil? # Mye mindre blir til varme i motoren # Elbilen veier alltid mindre|Strøm inneholder mer energi enn bensin|Elbilen har større hjul # En bensinmotor er en varmemaskin og må sende fra seg store mengder varme. # Hvor stor del blir til bevegelse?
+3 # Hvorfor fraktes strøm med mange tusen volt? # Da blir tapet i ledningene lite # Da går strømmen fortere fram|Da trengs det mindre kobber i huset|Da blir spenningen tryggere for folk # Samme effekt med høyere spenning krever mindre strøm. Tapet avhenger av strømmen. # Hva varmer opp ledningen?
+3 # Hvorfor er hydrogen ikke en energikilde? # Den må lages ved å bruke energi først # Den kan ikke brenne|Den finnes ikke på jorda|Den er for lett til å lagres # Hydrogen er en energibærer. Kilden er sola, vinden, vannet eller gassen som ble brukt til å lage den. # Hvor kom energien i den fra?
+3 # Et pumpekraftverk bruker 100 kWh på å løfte vann og får 80 kWh tilbake. Hvorfor kan det likevel lønne seg? # Strømmen er mer verdt når den trengs # Vannet lager ny energi på vei ned|De siste 20 kWh kommer tilbake senere|Pumpa kan drives av tapet # Strøm klokka to om natta er ofte billig, og klokka seks om kvelden dyr. # Når trengs strømmen mest?
+3 # Hva er riktig om en **varmepumpe**? # Den flytter varme fra kaldt til varmt ved hjelp av strøm # Den lager varme ut av ingenting|Den gjør kald luft om til strøm|Den virker bare når det er varmt ute # Derfor kan den gi mer varme inne enn den bruker av strøm: Resten kommer utenfra. # Hvor kommer den ekstra varmen fra?
+4 # Hvorfor er det dårlig bruk av energi å varme et hus med panelovn når det finnes fjernvarme? # Strøm har så høy kvalitet at den kan brukes til mer # Panelovner er farlige i små rom|Fjernvarme bruker ingen energi|Strøm kan ikke bli til varme # Lunken varme fra et kraftverk er god nok til å varme et rom. Da kan strømmen drive tog og datamaskiner. # Hva kan bare strømmen brukes til?
+4 # Hvorfor kan ingen lage en **evighetsmaskin**? # Hver omdanning sprer noe av energien som varme # Vi mangler ennå gode nok materialer|Det er forbudt i lov|Batteriene holder ikke lenge nok # Selv om energien er bevart, kan den ikke samles igjen uten å bruke enda mer. # Hva skjer for hver runde?
+4 # Hvor blir det av energien i vannet når det faller ned i fossen uten kraftverk? # Vannet og steinene blir litt varmere # Den forsvinner i sprutet|Den går tilbake til skyene|Den blir lagret i steinene for alltid # Fallet gir varme, men bare noen tideler av en grad. Et kraftverk tar den ut som strøm i stedet. # Hva ender all energi som?
+4 # En by skal velge: batterier eller pumpekraft til å lagre mye strøm over flere uker. Hva taler for pumpekraft? # Fjell og magasin kan lagre svært mye energi # Pumpekraft gir mer strøm tilbake enn du bruker|Batterier mister all strøm på en dag|Pumpekraft trenger ikke noe areal # Batterier er best for timer, magasin er best for uker. Pumpekraft krever riktige fjell og endrer naturen. # Hvor mye energi kan hvert lager ta?
+5 # En produsent lover en vifte som gir ut mer energi enn den bruker. Hva er det beste svaret? # Det er umulig: Energien må komme fra et sted # Det kan stemme hvis viften er stor|Det kan stemme hvis den er laget av god plast|Det er mulig hvis den bruker solceller # Med solceller henter den energi fra sola. Da er det sola som er kilden, og regnskapet går opp. # Hva sier energibevaring?
+5 # Du skal varme 10 000 liter vann til 40 °C og kjøre en motor. Du har strøm og spillvarme på 60 °C fra en fabrikk. Hva er smartest? # spillvarme til vannet og strøm til motoren # strøm til begge deler|spillvarme til begge deler|strøm til vannet og spillvarme til motoren # Bruk energi med lav kvalitet der den er god nok, og spar den gode til det bare den kan. # Hva kan 60 °C varme brukes til?
+5 # Energien fra sola treffer Sahara i enorme mengder. Hvorfor kan vi ikke bare bruke den til å dekke hele verden? # Den må gjøres om, fraktes og lagres, og det gir tap og kostnader # Sollys har for lav kvalitet til å bli strøm|Solceller virker bare i kaldt vær|Sola er slukket halve døgnet for godt # Mulig er det, men det handler om nett, lagring, pris, sikkerhet og politikk, ikke bare om hvor mye sol det er. # Hva må skje fra solceller til stikkontakten?`,
+  X: [
+    [2, 2, 5, (r, n) => { const T = r.av([["en bensinbil", 25, "bevegelse"], ["en dieselbil", 30, "bevegelse"], ["en elbil", 85, "bevegelse"], ["en LED-pære", 40, "lys"], ["et vannkraftverk", 90, "strøm"], ["et kullkraftverk", 40, "strøm"], ["en vindturbin", 40, "strøm"], ["en vedovn", 75, "nyttig varme"], ["en brenselcelle", 50, "strøm"], ["et solcellepanel", 20, "strøm"]]), [navn, p, ut] = T, E = r.hel(2, 40) * 10 * (n > 3 ? 1 : 1), nyt = rund(E * p / 100, 1), v = n < 4 ? 0 : r.hel(0, 2), enh1 = r.av(["kWh", "MJ"]); if (v === 0) return rt({ sp: `${stor1(navn)} har en virkningsgrad på **${p} %**. Den får tilført ${E} ${enh1}.\n\nHvor mye blir til ${ut}?`, svar: nyt, enhet: enh1, tol: .06, l: [`${E}\\cdot${tall(p / 100)}=${tall(nyt)}`], t: "Gang den tilførte energien med virkningsgraden.", etter: `Resten, ${tall(rund(E - nyt, 1))} ${enh1}, blir til ${navn === "en vindturbin" ? "vind som fortsetter videre, og varme" : navn === "et solcellepanel" ? "varme og reflektert lys" : "varme"}.`, hint: `${p} % av ${E}.` }); if (v === 1) return rt({ sp: `${stor1(navn)} får tilført ${E} ${enh1} og gir ut ${tall(nyt)} ${enh1} som ${ut}.\n\nHva er **virkningsgraden**?`, svar: p, enhet: "%", l: [`\\frac{${tall(nyt)}}{${E}}\\cdot100\\,\\%=${p}\\,\\%`], t: "Del det nyttige på det du puttet inn.", hint: "Nyttig energi delt på tilført energi." }); return rt({ sp: `${stor1(navn)} har en virkningsgrad på ${p} %. Den skal gi ${tall(nyt)} ${enh1} som ${ut}.\n\nHvor mye energi må tilføres?`, svar: E, enhet: enh1, tol: .06, l: [`\\frac{${tall(nyt)}}{${tall(p / 100)}}=${E}`], t: "Del på virkningsgraden, for du trenger mer enn du får ut.", hint: "Svaret må bli større enn det du får ut." }); }],
+    [1.4, 3, 5, (r, n) => { const A = r.av([["hydrogen", [["elektrolysen", 70], ["brenselcella", 50]]], ["et batteri", [["ladingen", 95], ["utladingen", 95]]], ["pumpekraft", [["pumpinga", 90], ["turbinen", 85]]]]), E = r.av([100, 200, 400, 500]), k = A[1], s = k.reduce((a, [, p]) => a * p / 100, E), los = []; let v = E; k.forEach(([navn2, p]) => { const ny2 = v * p / 100; los.push([`${tall(rund(v, 1))}\\cdot${tall(p / 100)}=${tall(rund(ny2, 1))}`, navn2]); v = ny2; }); return rt({ sp: `${E} kWh strøm skal lagres med ${A[0]}. Trinnene har virkningsgrad ${k.map(([navn2, p]) => `${p} % (${navn2})`).join(" og ")}.\n\nHvor mye strøm får du tilbake?`, svar: rund(s, 1), enhet: "kWh", tol: .06, t: "Ta ett trinn om gangen. Hvert trinn får det som var igjen etter forrige.", l: los, etter: `Totalt blir virkningsgraden $${k.map(([, p]) => tall(p / 100)).join("\\cdot")}=${tall(rund(s / E, 2))}$, altså ${tall(rund(s / E * 100, 0))} %.`, hint: "Gang to ganger, ikke legg sammen prosentene." }); }]
+  ],
+  rask: `Hva heter det når energien ikke blir borte? # energibevaring # energikvalitet|virkningsgrad|energikilde
+Hvilken energi har høyest kvalitet? # elektrisk # lunken varme|lyd|kjemisk
+Hva er hydrogen? # en energibærer # en energikilde|en avfallsgass|et metall
+Hva ender nesten all energi som? # varme # lys|lyd|bevegelse
+Hva er virkningsgraden når 30 av 100 J er nyttig? # 30 % # 70 %|3 %|130 %`
 });
 }

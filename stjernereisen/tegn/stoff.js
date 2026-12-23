@@ -185,7 +185,7 @@ bilde("faser", {
     fordampe: ["fordamper", [305, 126], [382, 94, "end"], "Fra væske til gass. Stoffet tar opp varme. Vann koker ved 100 °C, men fordamper også ved lavere temperatur."],
     kondensere: ["kondenserer", [291, 170], [276, 190, "end"], "Fra gass til væske. Stoffet gir fra seg varme. Slik blir det dugg på et kaldt glass."],
     sublimere: ["sublimerer", [85, 126], [8, 94, "start"], "Fra fast stoff rett til gass. Tørris, som er fast karbondioksid, gjør dette."],
-    deponere: ["avsettes\n(blir rim)", [111, 148], [124, 132, "start"], "Fra gass rett til fast stoff. Slik blir det rim på vinduet når det er kaldt."]
+    deponere: ["avsettes\n(blir rim)", [111, 148], [136, 146, "start"], "Fra gass rett til fast stoff. Slik blir det rim på vinduet når det er kaldt."]
   },
   tegn: h => {
     const ring = (x, y, r, f) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${h.rad([["#ffffff", 0], [lysere(f, .82), .7], [lysere(f, .55), 1]], { x: .4, y: .35, r: .75 })}" stroke="${f}" stroke-width="2.6"/>`, r = 7.2, d = 15.4; let a = "", b = "", c = "";

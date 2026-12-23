@@ -12,6 +12,7 @@
 const R = s => s.trim().split("\n").filter(l => l.trim()).map(l => l.split("#").map(x => x.trim()));
 const D = s => (s || "").split("|").map(x => x.trim()).filter(Boolean);
 const og = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " og " + l[l.length - 1];
+const liten1 = t => t.charAt(0).toLowerCase() + t.slice(1);
 const stor1 = s => s[0].toUpperCase() + s.slice(1);
 const pkt = s => /[.!?»]$/.test(s) ? s : s + ".";
 const ny = s => (s || "").replace(/ ?¤ ?/g, "\n");
@@ -803,7 +804,7 @@ lag({
 4 # To væsker varmes opp. A koker ved 100 °C, og temperaturen står stille. Den røde stiger videre mens den koker. Hva er den røde? # en blanding # et rent stoff|en gass|et grunnstoff # Et rent stoff har ett fast kokepunkt. Når vannet i saltvann koker bort, blir løsningen saltere, og kokepunktet stiger. # Hva kjennetegner kokepunktet til et rent stoff? # smelt
 4 # Et drikkeglass inneholder 0,25 L brus med 100 g sukker per liter. Hvor mye sukker er det i glasset? # 25 g # 100 g|400 g~Du delte. Konsentrasjonen ganges med volumet.|40 g # 100 g/L · 0,25 L = 25 g. Det er omtrent åtte sukkerbiter. # Hvor stor del av en liter er 0,25 L?
 4 # Hvorfor er det lurt å filtrere før inndamping når du vil ha rent salt fra skittent saltvann? # Ellers blir sanden liggende sammen med saltet # Saltet fester seg i filteret|Vannet koker ikke når det er sand i|Da slipper du å varme vannet # Inndamping fjerner bare det som fordamper. Alt fast blir igjen. # Hva blir igjen i skåla?
-4 # Bilen har fått en liten oljeflekk i en vannpytt. Hva slags blanding er det, og hvorfor? # heterogen, fordi olja ligger i et eget lag # homogen, fordi begge er væsker|homogen, fordi olja er tynn|heterogen, fordi vann er et grunnstoff # Fargene du ser, kommer fra det tynne laget med olje på toppen. # Kan du se delene?
+4 # Det ligger et tynt lag olje på en vannpytt. Hva slags blanding er det, og hvorfor? # heterogen, fordi olja ligger i et eget lag # homogen, fordi begge er væsker|homogen, fordi olja er tynn|heterogen, fordi vann er et grunnstoff # Fargene du ser, kommer fra det tynne laget med olje på toppen. # Kan du se delene?
 5 # Noen har endret et tall på en kvittering med en sort tusj som ser helt lik ut. Hvordan kan det avsløres? # Med kromatografi på begge tusjene # Ved å filtrere papiret|Med en magnet|Ved å måle temperaturen på arket # To tusjer kan se like ut, men gi ulike mønstre av farger. # Hvilken metode skiller fargestoffer?
 5 # Et stoff varmes opp til det blir igjen svart karbon, og det kommer vanndamp. Hva forteller det om stoffet? # Det var en kjemisk forbindelse, ikke et grunnstoff # Det var et grunnstoff|Det inneholdt gull|Det var is # Et grunnstoff kan ikke deles i andre stoffer. Sukker oppfører seg slik. # Kan et grunnstoff bli til to andre stoffer?
 5 # Vannet i en elv er grumsete, men drikkes når det er filtrert. Hvorfor kan det likevel være farlig? # Løste stoffer og små bakterier kan gå gjennom filteret # Filteret gjør vannet surt|Vannet er blitt til en ny forbindelse|Alt som er klart, er rent # Klart betyr ikke rent. Derfor blir drikkevann også desinfisert og testet. # Hva kan være for smått til å synes?
@@ -855,7 +856,7 @@ Object.assign(FIG, {
 lag({
   id: "nf8-atomer", kap: "Stoffene rundt oss", navn: "Atomet", ikon: "⚛️", om: "Se inn i det minste, og forstå hvorfor vi tegner det slik.",
   forklar: () => [
-    { t: "Tenk deg at du deler et stykke aluminiumsfolie i to, og så i to igjen. Etter omtrent 26 delinger på langs er biten bare ett **atom** bred. Atomer er det alt er bygd av: du, lufta og stjernene. De er så små at det er plass til rundt fem millioner av dem på rekke over punktumet på slutten av denne setningen." },
+    { t: "Tenk deg at du klipper en 30 cm lang strimmel aluminiumsfolie i to, og så i to igjen. Kunne du fortsette, ville biten etter omtrent 30 klipp vært bare ett **atom** lang. Atomer er det alt er bygd av: du, lufta og stjernene. De er så små at det er plass til mer enn en million av dem på rekke over punktumet på slutten av denne setningen." },
     { t: "Atomet har tre slags partikler:\n• **Protoner** (+) i kjernen\n• **Nøytroner** (uten ladning) i kjernen\n• **Elektroner** (−) rundt kjernen\n\nTrykk på delene og les.", f: F.bilde("atomdeler", { utforsk: true }) },
     { t: "Tegningen lyver litt, for ellers fikk den ikke plass. Er atomet så stort som en fotballstadion, er kjernen som en ert på midtbanen. Resten er nesten tomt. Likevel har kjernen omtrent hele massen, for et proton veier nesten 2000 ganger så mye som et elektron." },
     { t: "**Antall protoner bestemmer hvilket grunnstoff det er.** Det kalles **atomnummeret**. Seks protoner er alltid karbon. Sju er alltid nitrogen.\n\n**Massetallet** er protoner og nøytroner til sammen. Se på natrium: 23 − 11 = 12 nøytroner.", f: F.bilde("atomnotasjon", { utforsk: true }) },
@@ -938,7 +939,7 @@ lag({
 2 # Hvorfor er det gale proporsjoner på nesten alle tegninger av atomer? # Kjernen ville vært for liten til å synes # Elektronene er større enn kjernen|Atomene er firkantede|Kjernen vokser når vi tegner den # Er atomet så stort som en stadion, er kjernen som en ert. # Hvor stor ville kjernen vært i riktig målestokk?
 3 # Hva viste forsøket med gullfolien? # Atomet har en liten, positiv kjerne # Gull er et tungt metall|Atomet er en massiv kule~Da ville ingen partikler gått rett gjennom.|Elektronene ligger i kjernen # De fleste partiklene gikk rett gjennom, men noen få spratt tilbake fra noe lite og positivt. # Hva kan få en positiv partikkel til å snu?
 3 # Hvorfor bruker vi fortsatt skallmodellen når vi vet at elektronene ikke går i ringer? # Den er enkel og forklarer mye # Ingen har laget en nyere modell|Den er helt riktig for små atomer|Det er forbudt å tegne elektronskyen # Med skallmodellen kan vi forutsi hvordan atomer binder seg. Da er den et nyttig verktøy. # Hva er en modell til?
-3 # Et klogt spørsmål: Kan du se et atom i et vanlig lysmikroskop? # Nei, atomer er mye mindre enn bølgelengden til lys # Ja, hvis atomet er av gull|Ja, med det største objektivet|Nei, for atomer er gjennomsiktige som glass # Lyset klarer ikke å vise noe som er så mye mindre enn lysbølgene. Andre metoder kan lage bilder av atomer. # Hvor stort er et atom?
+3 # Kan du se et atom i et vanlig lysmikroskop? # Nei, atomer er mye mindre enn bølgelengden til lys # Ja, hvis atomet er av gull|Ja, med det største objektivet|Nei, for atomer er gjennomsiktige som glass # Lyset klarer ikke å vise noe som er så mye mindre enn lysbølgene. Andre metoder kan lage bilder av atomer. # Hvor stort er et atom?
 3 # Et klor-atom har 17 elektroner. Hvordan er de fordelt på skallene? # 2, 8, 7 # 8, 8, 1|2, 7, 8|1, 8, 8 # Fyll innenfra: først 2, så 8, så resten. 2 + 8 + 7 = 17. # Hvor mange er det plass til innerst?
 4 # Hvorfor var ikke rosinbollemodellen god nok etter 1911? # Den kunne ikke forklare at partikler spratt tilbake # Den hadde ingen elektroner|Den var for vanskelig å tegne|Rosiner var blitt dyrere # En jevnt fordelt, positiv masse ville ikke stoppet de raske partiklene. # Hvilket resultat passet ikke?
 4 # Karbon har atommassen 12,01 u i periodesystemet. Hvorfor er det ikke nøyaktig 12? # Tallet er et gjennomsnitt av isotopene # Vekta var ikke nullstilt|Karbon har 12,01 protoner|Elektronene veier 0,01 u hver # Nesten alt karbon er karbon-12, men litt er karbon-13. Gjennomsnittet blir derfor litt over 12. # Finnes det flere slags karbonatomer?
@@ -957,6 +958,146 @@ Plass i neste skall # 8 # 2|6|10
 Karbon har nummer 6. Protoner? # 6 # 12|3|14
 23 − 11 nøytroner i natrium # 12 # 11|23|34
 Like mange protoner, ulik masse # isotoper # ioner|molekyler|modeller`
+});
+
+/* ============================== PERIODESYSTEMET ============================== */
+const PSHOVED = F.grunnstoffer.filter(g => g.z <= 20 || [35, 53, 54, 36, 37, 38, 55, 56].includes(g.z)), ytreT = g => g.gruppe < 3 ? g.gruppe : g.sym === "He" ? 2 : g.gruppe - 10;
+const PHOYRE = F.grunnstoffer.filter(g => g.gruppe > 12 && g.periode < 5);
+const FAM = { 1: "alkalimetallene", 2: "jordalkalimetallene", 17: "halogenene", 18: "edelgassene" };
+/* Grunnstoff og hva det brukes til */
+const BRUK = R(`He # helium # fyller ballonger, fordi gassen er lettere enn luft og ikke brenner
+C # karbon # er i blyanter, diamanter og alt levende
+N # nitrogen # utgjør nesten fire femdeler av lufta
+O # oksygen # trengs for at vi skal puste og ild skal brenne
+F # fluor # er i tannkrem i form av fluorid, som styrker tennene
+Ne # neon # lyser rødt i lysreklamer
+Na # natrium # er sammen med klor i vanlig bordsalt
+Al # aluminium # er et lett metall i brusbokser og sykler
+Si # silisium # er i databrikker og solceller
+Cl # klor # dreper bakterier i svømmebasseng
+Ca # kalsium # er i bein, tenner og melk
+Fe # jern # er hovedstoffet i stål og er en del av blodet
+Cu # kobber # er i strømledninger, fordi det leder strøm godt
+Au # gull # ruster ikke og brukes i smykker
+Ag # sølv # er i smykker og bestikk og blir svart med tiden
+Li # litium # er i batteriene i mobiler og elbiler
+Hg # kvikksølv # er et metall som er flytende i romtemperatur, og det er giftig
+Pb # bly # er et tungt og giftig metall`).map(([s, navn, om]) => ({ s, navn, om }));
+const psQ = (r, n) => {
+  const g = r.av(PSHOVED.filter(x => n > 2 || x.z <= 20)), v = n === 1 ? r.hel(1, 2) : n === 2 ? r.hel(1, 4) : n === 3 ? r.hel(2, 6) : r.hel(3, 8);
+  if (v === 1) { const x = r.av(BRUK), andre = r.trekk(BRUK.filter(y => y !== x), 3), snu = r.sjanse(.5); return { type: "valg", sp: snu ? `Hva er symbolet for **${x.navn}**?` : `Hvilket grunnstoff har symbolet **${x.s}**?`, svar: snu ? x.s : x.navn, feil: andre.map(y => snu ? y.s : y.navn), losning: `**${x.s}** er **${x.navn}**. Det ${x.om}.`, hint: "Mange symboler kommer fra det latinske navnet: ferrum, cuprum, aurum, argentum." }; }
+  if (v === 2) { const x = r.av(PHOYRE.filter(x => x.z > 2 && (x.z <= 18 || x.z > 34))); return { type: "trykk", sp: `Her er høyre side av periodesystemet. Trykk på grunnstoffet i **gruppe ${x.gruppe}** og **periode ${x.periode}**.`, bilde: "periodesystemet", svar: x.sym, blant: PHOYRE.map(y => y.sym), o: { utsnitt: [262, 0, 134, 116] }, losning: `Gruppe ${x.gruppe} er en loddrett kolonne, og periode ${x.periode} er rad nummer ${x.periode} ovenfra. Der de møtes, står **${x.sym}** (${x.navn}).`, hint: "Gruppene er nummerert øverst. Raden med He er periode 1." }; }
+  if (v === 3) { const x = r.av(PSHOVED.filter(x => x.z > 2)); return { type: "tall", sp: `Hvor mange elektroner har **${x.navn}** (${x.sym}) i det **ytterste** skallet? Bruk plassen i periodesystemet.`, fig: F.periodesystem({ utsnitt: "hoved", merk: [x.sym] }), svar: ytreT(x), losning: `${stor1(x.navn)} står i gruppe ${x.gruppe}. ${x.gruppe > 2 ? `For gruppe 13–18 trekker du fra 10: ${x.gruppe} − 10 = **${ytreT(x)}**.` : `Da er det **${ytreT(x)}** ytterst.`}`, hint: "Alle i samme gruppe har like mange elektroner ytterst. For gruppe 13–18 trekker du fra 10." }; }
+  if (v === 4) { const x = r.av(PSHOVED.filter(x => [1, 2, 17, 18].includes(x.gruppe) && x.z > 2)), like = PSHOVED.filter(y => y.gruppe === x.gruppe && y !== x && y.z > 1), andre = r.trekk(PSHOVED.filter(y => y.gruppe !== x.gruppe && y.z > 1), 3), s = r.av(like); return { type: "valg", sp: `Hvilket grunnstoff ligner mest på **${x.navn}** (${x.sym}) i måten det reagerer på?`, fig: F.periodesystem({ utsnitt: "hoved" }), svar: `${s.navn} (${s.sym})`, feil: andre.map(y => `${y.navn} (${y.sym})`), losning: `${stor1(x.navn)} og ${s.navn} står i samme gruppe, blant ${FAM[x.gruppe]}. De har like mange elektroner i det ytterste skallet, og det bestemmer hvordan de reagerer.`, hint: "Let i den samme loddrette kolonnen." }; }
+  if (v === 5) { const x = r.av(PSHOVED.filter(x => x.z > 2 && x.z <= 20)); return { type: "tall", sp: `Hvor mange **elektronskall** har et atom av ${x.navn} i bruk?`, fig: F.periodesystem({ utsnitt: "start", merk: [x.sym] }), svar: x.periode, losning: [{ t: `${stor1(x.navn)} står i periode ${x.periode}. Nummeret på perioden er antall skall: **${x.periode}**.`, f: F.atom(x.sym, { b: 180 }) }], hint: "Hvilken vannrett rad står det i?" }; }
+  if (v === 6) { const metall = r.av(["Na", "Mg", "Fe", "Cu", "Al", "Ca", "K", "Au", "Pb"]), ikke = r.trekk(["O", "N", "S", "Cl", "He", "Ne", "C", "I"], 3), nv = s => F.grunnstoffer.find(x => x.sym === s).navn; return { type: "valg", sp: "Hvilket av disse er et **metall**?", svar: `${nv(metall)} (${metall})`, feil: ikke.map(s => `${nv(s)} (${s})`), losning: `${stor1(nv(metall))} er et metall. Metallene står til venstre og i midten av periodesystemet, og ikke-metallene øverst til høyre.`, hint: "Metaller er blanke, kan formes og leder strøm." }; }
+  if (v === 7) { const x = r.av(PHOYRE.filter(x => x.z > 2 && x.z <= 18)), sk = F.atom.skall(x.sym); return { type: "trykk", sp: `Et atom har elektronene fordelt **${sk.join(", ")}** på skallene. Trykk på grunnstoffet.`, bilde: "periodesystemet", svar: x.sym, blant: PHOYRE.map(y => y.sym), o: { utsnitt: [262, 0, 134, 116] }, losning: `${sk.length} skall betyr periode ${sk.length}, og ${sk.at(-1)} ytterst betyr gruppe ${x.gruppe}. Til sammen er det ${x.z} elektroner, altså nummer ${x.z}: **${x.navn}**.`, hint: "Antall skall gir raden (den med He er rad 1), og antallet ytterst gir kolonnen." }; }
+  const x = r.av([["kalium", "natrium", "K"], ["brom", "klor", "Br"], ["krypton", "argon", "Kr"], ["strontium", "kalsium", "Sr"], ["rubidium", "kalium", "Rb"], ["jod", "brom", "I"]]), f = { K: "et mykt metall som reagerer kraftig med vann", Rb: "et mykt metall som reagerer kraftig med vann", Br: "et ikke-metall som lett tar opp ett elektron", I: "et ikke-metall som lett tar opp ett elektron", Kr: "en gass som nesten ikke reagerer med noe", Sr: "et metall som lett gir fra seg to elektroner" }, alle = [...new Set(Object.values(f))]; return { type: "valg", sp: `Du kjenner **${x[1]}** godt. Hva kan du da forutsi om **${x[0]}** (${x[2]})?`, fig: F.periodesystem({ utsnitt: "hoved", merk: [x[2]] }), svar: stor1(f[x[2]]), feil: alle.filter(y => y !== f[x[2]]).map(stor1), losning: `${stor1(x[0])} står i samme gruppe som ${x[1]}, og har like mange elektroner ytterst. Derfor er det ${f[x[2]]}.`, hint: `Hvordan er ${x[1]}? Stoffer i samme gruppe ligner hverandre.` };
+};
+Object.assign(FIG, {
+  psstart: () => F.periodesystem({ utsnitt: "start" }), pshoved: () => F.periodesystem({ utsnitt: "hoved" }),
+  hull: () => F.periodesystem({ utsnitt: "start", skjul: ["Mg"], merk: ["Mg"] }),
+  narute: () => F.grunnstoff("Na", { b: 130 }), kcaskall: () => rad([[F.atom("Li", { midt: "tall", b: 110 }), "litium"], [F.atom("Na", { midt: "tall", b: 130 }), "natrium"], [F.atom("K", { midt: "tall", b: 150 }), "kalium"]], 130)
+});
+lag({
+  id: "nf8-periodesystem", kap: "Stoffene rundt oss", navn: "Periodesystemet", ikon: "🗂️", om: "Kartet over alle grunnstoffene, og hvordan du leser det.",
+  forklar: () => [
+    { t: "I 1869 la den russiske kjemikeren Mendelejev de 63 kjente grunnstoffene ut som en kabal. Han ordnet dem etter masse og la dem som lignet, under hverandre. Men noen plasser ble tomme. I stedet for å skjule det påsto han at det manglet grunnstoffer der, og han beskrev hvordan de måtte være. Noen år senere ble flere av dem funnet, og beskrivelsene passet." },
+    { t: "I dag er 118 grunnstoffer kjent. De er ordnet etter **atomnummer**, altså antall protoner. Én rute gir deg mye: Trykk på delene.", f: F.bilde("grunnstoffrute", { utforsk: true }) },
+    { t: "Systemet har en retning hver vei:\n• En **gruppe** er en loddrett kolonne. De i samme gruppe ligner hverandre, som en familie.\n• En **periode** er en vannrett rad.\n\nMetallene er til venstre og i midten. Ikke-metallene er øverst til høyre.", f: F.bilde("periodedeler", { utforsk: true }) },
+    { t: "**Hvorfor** ligner de i samme gruppe? Se på litium, natrium og kalium. Alle har **ett elektron i det ytterste skallet**. Det er de ytterste elektronene som møter andre atomer. Derfor bestemmer de hvordan stoffet reagerer.", f: FIG.kcaskall() },
+    { t: "Dette gir deg to nyttige regler for de store gruppene:\n• **Nummeret på perioden** = antall skall.\n• **Gruppen** = antall elektroner ytterst. I gruppe 1 er det 1, i gruppe 2 er det 2. For gruppe 13 til 18 trekker du fra 10.\n\nKlor er i gruppe 17 og periode 3: tre skall, sju elektroner ytterst.", f: F.periodesystem({ utsnitt: "start", merk: ["Cl"] }) },
+    { t: "Fire familier bør du kjenne:", f: F.tabell([["Gruppe", "Navn", "Kjennetegn"], ["1", "alkalimetaller (ikke H)", "myke, reagerer kraftig med vann"], ["2", "jordalkalimetaller", "metaller som gir fra seg to elektroner"], ["17", "halogener", "vil gjerne ha ett elektron til"], ["18", "edelgasser", "reagerer nesten ikke"]]) },
+    { t: "Edelgassene er sære: De har **fullt ytterskall** fra før. Helium har 2, og de andre har 8. Da har de ingenting å vinne på å reagere. Derfor er helium trygt i ballonger, mens hydrogen brenner. Åtte i det ytterste skallet er så stabilt at det har fått et eget navn: **åtteregelen**.", f: rad([[F.atom("He", { midt: "tall", b: 110 }), "helium"], [F.atom("Ne", { midt: "tall", b: 150 }), "neon"]], 130) },
+    { t: "Hele periodesystemet ser slik ut. Trykk på et grunnstoff du har hørt om, og les. Finn også **kvikksølv** (nummer 80) og **brom** (35). De er de eneste som er flytende i romtemperatur.", f: F.bilde("periodesystemet", { utforsk: true }) },
+    { t: "En vanlig misforståelse er at du må pugge hele tabellen. Det trenger du ikke. Lær deg å **lese** den. Plassen forteller hvordan stoffet oppfører seg.\n\n**Husk:** Gruppe = loddrett = elektroner ytterst. Periode = vannrett = antall skall." }
+  ],
+  V: { Q: 3 }, X: [[4.2, 1, 5, psQ]],
+  B: `1 # periodesystemet # en tabell over alle grunnstoffene, ordnet etter atomnummer
+1 # gruppe # en loddrett kolonne i periodesystemet
+1 # periode # en vannrett rad i periodesystemet
+1 # atomsymbol # én eller to bokstaver som står for et grunnstoff
+2 # metaller # grunnstoffer som leder strøm godt, er blanke og kan formes
+2 # ikke-metaller # grunnstoffer øverst til høyre, og mange er gasser
+2 # edelgasser # gruppe 18, som nesten ikke reagerer med noe
+3 # halogener # gruppe 17, som mangler ett elektron på fullt skall
+3 # alkalimetaller # gruppe 1 uten hydrogen, som reagerer kraftig med vann
+3 # halvmetaller # stoffer på grensen, som leder strøm litt
+4 # åtteregelen # atomer er mest stabile med åtte elektroner ytterst`,
+  K: `1 # Sett grunnstoffene i rekkefølge etter **atomnummer**. Begynn med det laveste. # hydrogen (H)|helium (He)|karbon (C)|oksygen (O)|natrium (Na) # 1, 2, 6, 8 og 11.
+2 # Sorter etter antall **elektronskall**, fra færrest til flest. # helium|karbon|klor|kalium # Periode 1, 2, 3 og 4.
+3 # Sorter etter antall **elektroner ytterst**, fra færrest til flest. # natrium (gruppe 1)|magnesium (gruppe 2)|karbon (gruppe 14)|oksygen (gruppe 16)|klor (gruppe 17)|argon (gruppe 18) # 1, 2, 4, 6, 7 og 8.
+4 # Grunnstoffene er i samme gruppe. Sorter etter **størrelsen på atomet**, fra minst til størst. # litium|natrium|kalium|rubidium # Nedover i en gruppe får atomene ett skall til for hver rad.
+5 # Slik brukte Mendelejev systemet til å forutsi noe nytt. # Han ordnet de kjente grunnstoffene|Han oppdaget at noen plasser ble tomme|Han beskrev stoffene som manglet, ut fra naboene|Andre kjemikere fant stoffene|Målingene passet med beskrivelsene # En god modell kan forutsi noe ingen har sett ennå.`,
+  Y: `1 # En [gruppe|periode] er loddrett, og en [periode|gruppe] er vannrett. # Perioden er en rad du leser som en setning.
+2 # Natrium har symbolet [Na|N|Nt], og nitrogen har symbolet [N|Na|Ni]. # Na kommer fra det latinske «natrium».
+3 # Grunnstoffer i samme gruppe har like mange [elektroner i det ytterste skallet|skall|protoner], og derfor [reagerer de likt|veier de likt|er de like store]. # Det ytterste skallet møter andre atomer.
+4 # Klor mangler [ett|to|sju] elektron på fullt ytterskall. Natrium har [ett|to|åtte] elektron ytterst. # Derfor passer de godt sammen.
+5 # Tennessin (nummer 117) er bare laget noen få atomer av. Siden det står i gruppe 17, venter forskerne at det har [sju|sytten|ett] elektroner ytterst. Det står i periode 7 og har [sju|sytten|to] skall. # Plassen forteller mye, også om stoffer nesten ingen har sett.`,
+  P: `1 # Grunnstoffene er ordnet etter antall protoner. # Grunnstoffene er ordnet alfabetisk.
+1 # Den første bokstaven i et symbol er alltid stor. # Symbolene kan skrives med små bokstaver når man har det travelt.
+2 # De fleste grunnstoffene er metaller. # De fleste grunnstoffene er gasser.
+2 # Stoffer i samme gruppe ligner hverandre. # Stoffer i samme periode er nesten helt like.
+3 # Edelgassene har fullt ytterskall. # Edelgassene mangler elektroner.
+3 # Hydrogen står i gruppe 1, men er ikke et metall. # Alt i gruppe 1 er metaller, også hydrogen.
+4 # Atomene blir større nedover i en gruppe. # Atomene blir mindre nedover i en gruppe fordi de får flere protoner.
+4 # Kalium reagerer enda kraftigere med vann enn natrium. # Alle stoffene i gruppe 1 reagerer nøyaktig like kraftig.
+5 # Alt i universet vi kjenner, er bygd av de samme grunnstoffene. # På andre planeter finnes helt andre grunnstoffer enn i periodesystemet.`,
+  S: [{ n: [1, 3], sp: "Metall eller ikke-metall?", k: ["Metall", "Ikke-metall"], t: `0 # jern (Fe) # Leder strøm og kan smis.
+0 # kobber (Cu) # Brukes i ledninger.
+0 # aluminium (Al) # Lett og blankt.
+0 # gull (Au) # Mykt, blankt metall.
+0 # natrium (Na) # Et svært mykt metall i gruppe 1.
+0 # kalsium (Ca) # Et metall, selv om vi mest kjenner det fra bein og melk.
+1 # oksygen (O) # En gass øverst til høyre.
+1 # svovel (S) # Gult pulver som ikke leder strøm.
+1 # klor (Cl) # En giftig gass, et halogen.
+1 # helium (He) # En edelgass.
+1 # nitrogen (N) # En gass i lufta.
+1 # karbon (C) # Står øverst i gruppe 14.`, hint: "Står det øverst til høyre, eller til venstre og i midten?" },
+  { n: [2, 5], sp: "Hvilken familie hører grunnstoffet til?", k: ["Alkalimetaller", "Halogener", "Edelgasser"], t: `0 # litium # Gruppe 1.
+0 # natrium # Gruppe 1.
+0 # kalium # Gruppe 1.
+0 # har ett elektron ytterst # Som natrium og kalium.
+0 # må oppbevares i olje # Ellers reagerer det med lufta og vannet.
+1 # fluor # Gruppe 17.
+1 # klor # Gruppe 17.
+1 # jod # Gruppe 17.
+1 # har sju elektroner ytterst # Mangler ett på fullt skall.
+2 # neon # Gruppe 18.
+2 # argon # Gruppe 18.
+2 # helium # Gruppe 18, med bare 2 elektroner.
+2 # reagerer nesten ikke # Skallet er fullt.`, hint: "Gruppe 1, gruppe 17 eller gruppe 18?" }],
+  I: [{ b: "grunnstoffrute", n: [1, 2], d: `1 # nummer # atomnummeret # er antall protoner i kjernen
+1 # symbol # symbolet # er en kort skrivemåte med én eller to bokstaver
+2 # masse # atommassen # sier hvor tungt atomet er, i gjennomsnitt` }, { b: "periodedeler", n: [1, 3], d: `1 # gruppe # en gruppe # er en loddrett kolonne
+1 # periode # en periode # er en vannrett rad
+2 # metaller # metallene # er til venstre og i midten
+2 # ikke # ikke-metallene # er øverst til høyre
+3 # halv # halvmetallene # ligger som en trapp mellom de to andre slagene` }],
+  Q: `1 # Hva er periodesystemet ordnet etter? # antall protoner # alfabetet|hvor vanlig stoffet er|året stoffet ble funnet # Atomnummeret er antall protoner, og det øker med én for hver rute. # Hva øker med én fra rute til rute?
+1 # Hva betyr tallet 11 i ruta? # Natrium har 11 protoner # Natrium veier 11 gram|Natrium har 11 nøytroner|Natrium er det 11. mest vanlige stoffet # Det hele tallet øverst er atomnummeret. # Hva er atomnummeret? # narute
+1 # Hvorfor er symbolet for jern Fe? # Det kommer av det latinske navnet ferrum # Det er en skrivefeil fra 1869|Det betyr «fast element»|Fe er forkortelse for et sted # Mange symboler er latinske, for forskerne skrev på latin. # Hvilket språk skrev forskere på før?
+1 # Omtrent hvor mange grunnstoffer er kjent i dag? # 118 # 18|63~Så mange kjente Mendelejev i 1869.|1000 # Nummer 118 heter oganesson. De tyngste er laget av mennesker og finnes bare et kort øyeblikk. # Det er flere enn hundre.
+2 # Ruta mellom natrium og aluminium er tom. Hvilket atomnummer hører hjemme der? # 12 # 11|13|24 # Natrium er 11 og aluminium 13. Da er det 12, som er magnesium. # Tell videre fra natrium. # hull
+2 # Hvor finner du gassene oksygen, nitrogen og klor? # øverst til høyre # nederst til venstre|i midten|i gruppe 1 # Ikke-metallene står øverst til høyre. # Er de metaller?
+2 # Hva har litium, natrium og kalium til felles? # ett elektron i det ytterste skallet # like mange skall~De har 2, 3 og 4 skall.|like mange protoner|samme masse # Derfor står de i samme gruppe og reagerer på samme måte. # Se på den ytterste ringen. # kcaskall
+2 # Hvilken gass er tryggest i en festballong? # helium # hydrogen~Hydrogen er lettere, men brenner kraftig.|klor|oksygen # Helium er en edelgass og reagerer ikke. # Hvilken reagerer ikke med noe?
+2 # Hvilket metall er flytende i romtemperatur? # kvikksølv # jern|aluminium|sølv # Kvikksølv (Hg) smelter ved −39 °C. Det er giftig og er ikke lenger i vanlige termometre. # Det fantes i gamle termometre.
+3 # Hvorfor var det modig av Mendelejev å la noen plasser stå tomme? # Han kunne bli motbevist hvis ingen fant stoffene # Han hadde ikke lov til det|Tomme plasser gjorde tabellen billigere|Han hadde glemt navnene på dem # Han kom med en forutsigelse som kunne testes. Det er slik en sterk teori virker. # Hva skjer med en hypotese som blir testet?
+3 # Natrium og klor er begge i periode 3. Hva har de felles? # tre elektronskall # sju elektroner ytterst|samme måte å reagere på~Det er gruppen som avgjør det.|at begge er metaller # Nummeret på perioden er antall skall. # Hva sier perioden?
+3 # Neon og argon finnes i lamper. Hvorfor er edelgasser gode der? # De reagerer ikke med glødetråden # De er de billigste metallene|De brenner med sterkt lys|De er blå i farge # Oksygen ville ødelagt tråden. Edelgassene har fullt skall og lar den være i fred. # Hva er spesielt med ytterskallet deres?
+3 # Et ukjent stoff er blankt, kan bøyes og leder strøm. Hvor i periodesystemet står det trolig? # til venstre eller i midten # øverst til høyre|helt til høyre i gruppe 18|utenfor systemet # Dette er kjennetegn på metaller. # Hva slags stoff er det?
+3 # Hvorfor går natrium og kalium aldri fritt omkring som rene metaller i naturen? # De reagerer lett med vann og luft # De er for tunge|De er laget av mennesker|De fordamper i sollys # Med ett løst elektron ytterst reagerer de med det meste. Derfor finnes de alltid i forbindelser, som salt. # Hva gjør alkalimetaller med vann?
+4 # Hvorfor reagerer kalium kraftigere enn litium? # Det ytterste elektronet er lenger fra kjernen # Kalium har flere elektroner ytterst~Begge har ett.|Kalium er et ikke-metall|Kalium har færre protoner # Kalium har fire skall. Kjernen holder dårligere på et elektron som er langt unna. # Se på avstanden fra kjernen til det ytterste elektronet. # kcaskall
+4 # Magnesium (Mg) er i gruppe 2. Hva skjer lettest med det? # Det gir fra seg to elektroner # Det tar opp to elektroner~Da ville det fortsatt mangle fire på fullt skall.|Det gir fra seg to protoner|Det blir til en edelgass # Uten de to ytterste elektronene har magnesium fullt skall innenfor. Det er lettere enn å skaffe seks nye. # Hva er kortest vei til fullt ytterskall?
+4 # Oksygen står i gruppe 16. Hvor mange elektroner mangler det på åtte ytterst? # 2 # 6~Det er så mange det har.|8|16 # 16 − 10 = 6 elektroner ytterst, og 8 − 6 = 2. # Finn først hvor mange det har ytterst.
+4 # Hvorfor står helium i gruppe 18 når det bare har to elektroner? # Skallet er fullt, for det rommer bare to # Det er en feil i systemet|Helium har egentlig åtte|Det er for å få plass til hydrogen # Det innerste skallet har plass til to. Helium oppfører seg derfor som de andre edelgassene. # Hvor mange er det plass til i det innerste skallet?
+5 # I 2016 fikk grunnstoff 118 navnet oganesson. Det står i gruppe 18. Hvorfor kan ikke forskerne bare måle egenskapene? # Atomene blir borte på et øyeblikk # Det er forbudt å måle på gasser|Det finnes for mye av det|Alle edelgasser er usynlige # Det er bare laget noen få atomer, og de brytes ned på under et millisekund. Da må plassen i systemet gi hint om egenskapene. # Hvor lenge finnes de tyngste atomene?
+5 # Du oppdager et stoff med tre skall og seks elektroner ytterst. Hvilket er det? # svovel # oksygen~Oksygen har seks ytterst, men bare to skall.|karbon|argon # Periode 3 og gruppe 16. Der står svovel (nummer 16). # Finn raden først, så kolonnen. # psstart
+5 # Tellur (nummer 52) har større atommasse enn jod (nummer 53). Mendelejev ordnet etter masse, men byttet disse to. Hvorfor? # Jod lignet på klor og brom # Jod var billigst å skaffe|Han leste vekta feil|Han ordnet dem alfabetisk # Egenskapene var viktigst for ham. Senere viste det seg at antall protoner er den riktige rekkefølgen, og da passet det. # Hvilken gruppe hører jod til?
+5 # Hvorfor er silisium godt egnet til databrikker? # Det kan lede strøm bedre eller dårligere etter behov # Det er en gass som er lett å forme|Det er et metall som alltid leder godt|Det er magnetisk og lagrer bilder # Silisium er et halvmetall (halvleder). Ved å blande inn små mengder av andre stoffer kan vi styre hvor godt det leder. # Hva betyr halvmetall?`,
+  rask: r => { const x = r.av(BRUK), snu = r.sjanse(.5), a = r.trekk(BRUK.filter(y => y !== x), 3); return snu ? { q: x.navn, svar: x.s, feil: a.map(y => y.s) } : { q: x.s, svar: x.navn, feil: a.map(y => y.navn) }; }
 });
 
 }

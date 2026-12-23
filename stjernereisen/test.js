@@ -26,7 +26,7 @@ for (const fil of filer) {
     if (!FAG[f.fag]) meld(f.id, "ukjent fag " + f.fag); if (!(Number.isInteger(f.trinn) && f.trinn >= 0 && f.trinn <= 13)) meld(f.id, "trinn må være 0–13");
     try {
       const s = [].concat(typeof f.forklar === "function" ? f.forklar() : f.forklar).map(x => typeof x === "string" ? { t: x } : x); if (s.length < 2 || !s[0]) meld(f.id, "forklar må ha minst to steg");
-      s.forEach((x, i) => { if (!x || typeof x.t !== "string" || !x.t.trim()) return meld(f.id, `forklar steg ${i + 1} mangler tekst`); T(x.t); tale(x.t); if (/undefined|NaN|\[object|Infinity/.test(x.t + (x.f || ""))) meld(f.id, `forklar steg ${i + 1} inneholder undefined/NaN/[object]`); });
+      s.forEach((x, i) => { if (!x || typeof x.t !== "string" || !x.t.trim()) return meld(f.id, `forklar steg ${i + 1} mangler tekst`); T(x.t); tale(x.t); if (/undefined|NaN(?!O)|\[object|Infinity/.test(x.t + (x.f || ""))) meld(f.id, `forklar steg ${i + 1} inneholder undefined/NaN/[object]`); });
     } catch (e) { meld(f.id, "forklar feiler: " + e.message); }
     try { [].concat(typeof f.forklar === "function" ? f.forklar() : f.forklar).forEach((x, i) => { const g = ukjentFarge(x && x.f); if (g) meld(f.id, `forklar steg ${i + 1}: fargen «${g}» finnes ikke`); }); } catch (e) {}
     const unike = new Set(), typer = new Set();

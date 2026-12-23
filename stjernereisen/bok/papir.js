@@ -74,7 +74,7 @@ function papir(o, r = tilfeldig(1), trinn = 8) {
   }
   const f = PAPIR[o.type], sp = papirSp(o); if (!f || !sp) return null; const x = f({ trinn, ...o }, r, trinn); if (!x) return null;
   const h = `<div class="p-sp">${T(sp)}</div>${o.fig ? `<div class="p-fig">${o.fig}</div>` : ""}${x[0]}`;
-  if (/undefined|NaN|\[object/.test(h.replace(/<[^>]*>/g, "") + x[1].replace(/<[^>]*>/g, ""))) throw new Error("undefined eller NaN i oppgaven: " + sp.slice(0, 60));
+  if (/undefined|NaN(?!O)|\[object/.test(h.replace(/<[^>]*>/g, "") + x[1].replace(/<[^>]*>/g, ""))) throw new Error("undefined eller NaN i oppgaven: " + sp.slice(0, 60));
   return { type: o.type, sp, h, svar: x[1] };
 }
 /* Oppgavene til en ferdighet: { 1: [...], … 5: [...] }. Samme frø gir alltid samme oppgaver, så boka og fasiten er like fra gang til gang. */

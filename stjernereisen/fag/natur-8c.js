@@ -1,4 +1,4 @@
-/* Stjernereisen: naturfag, 8. trinn, del 3: samisk kunnskap, energi, varme, krefter, jordplatene og teknologi. Formatet står i OPPSKRIFT.md, og planen i plan/natur-8.js. */
+/* Stjernereisen: naturfag, 8. trinn, del 3: økosystem, fotosyntese, karbon, samisk kunnskap og energi. Formatet står i OPPSKRIFT.md, og planen i plan/natur-8.js. */
 {
 /* ---------- Hjelpere (de samme øverst i alle de tre filene) ----------
    Innholdet skrives som linjer med felt skilt av #. Flere ting i ett felt skilles med |, og ¤ er linjeskift.
@@ -12,6 +12,7 @@
 const R = s => s.trim().split("\n").filter(l => l.trim()).map(l => l.split("#").map(x => x.trim()));
 const D = s => (s || "").split("|").map(x => x.trim()).filter(Boolean);
 const og = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " og " + l[l.length - 1];
+const liten1 = t => t.charAt(0).toLowerCase() + t.slice(1);
 const stor1 = s => s[0].toUpperCase() + s.slice(1);
 const pkt = s => /[.!?»]$/.test(s) ? s : s + ".";
 const ny = s => (s || "").replace(/ ?¤ ?/g, "\n");

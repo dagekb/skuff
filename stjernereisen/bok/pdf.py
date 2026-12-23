@@ -1,8 +1,11 @@
-"""Hjelper til lag-pdf.js. steder: hvilken side hvert merke står på. ferdig: bokmerker, tittel og språk."""
+"""Hjelper til lag-pdf.js. forside: forsiden som lite bilde. steder: hvilken side hvert merke står på. ferdig: bokmerker, tittel og språk."""
 import json, sys
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, TextStringObject
 gjor, fil = sys.argv[1:3]
+if gjor == "forside":
+    from PIL import Image
+    Image.open(fil).convert("RGB").resize((420, 594), Image.LANCZOS).save(sys.argv[3], quality=82, method=6); sys.exit()
 r = PdfReader(fil)
 side = {k: r.get_destination_page_number(d) + 1 for k, d in r.named_destinations.items()}
 side = {k.lstrip("/"): v for k, v in side.items()}
