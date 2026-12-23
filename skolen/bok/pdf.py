@@ -5,7 +5,7 @@ from pypdf.generic import NameObject, TextStringObject
 gjor, fil = sys.argv[1:3]
 if gjor == "bredde":  # hvor bredt det bredeste i boka er (px). Er noe bredere enn arket (652), krymper Chrome hele boka
     k = [float(x) for p in PdfReader(fil).pages[3:40:6] for x in re.findall(rb"\nq\n([\d.]+) 0 0 [\d.]+ [\d.\-]+ [\d.\-]+ cm", p.get_contents().get_data()[:6000])]
-    print(round(172 / 25.4 * 96 * 3.125 / min([x for x in k if 2 < x <= 3.125] or [3.125]))); sys.exit()
+    print(round(172 / 25.4 * 96 * 3.125 / max([x for x in k if 2 < x < 3.1249] or [3.125]))); sys.exit()  # det største tallet under full størrelse: de mindre er tegninger som er skalert
 if gjor == "forside":
     from PIL import Image
     Image.open(fil).convert("RGB").resize((420, 594), Image.LANCZOS).save(sys.argv[3], quality=82, method=6); sys.exit()
