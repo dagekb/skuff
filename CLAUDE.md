@@ -575,7 +575,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Eieren sa 23. desember 2026 ja til å legge ut bøkene med PDF etter hvert som de er kontrollert. PDF-ene ligger ikke på `main`, men på grenen `boker` (én lagring uten
   historikk), og siden laster dem ned derfra: `bash skolen/bok/legg-ut-pdf.sh <mappe> [<bok-id> …]`. Når siden publiseres, lages listen med `lag-liste.js --publiser`, som bare tar
   med bøkene som står i `pdf.json`.
-- Eieren bestemte samme dag at førskolen, 1. og 2. trinn og bøkene som alt var begynt på, gjøres ferdig nå. Resten (opp til VG3) venter til eieren ber om det.
+- Eieren bestemte samme dag at førskolen, 1. og 2. trinn og bøkene som alt var begynt på, gjøres ferdig nå. Samme kveld ba eieren om alle bøkene til 6. og 7. trinn. Resten
+  (8. trinn til VG3) venter til eieren ber om det.
   `bok/FORTSETT.md` har status, fremgangsmåten med forfatter og kontrollør, vanlige feil og verktøyene `luft.py` (halvtomme sider) og `prov-side.js` (bokhylla på mobil og iPad).
 - Portalen viser lenken «Lærebok» bare for bøkene i `liste.js`: kjør `lag-indeks.js` etter `lag-liste.js` (`--uten-bok` lager indeksen uten lenkene).
   Tekstene på forsiden av portalen nevner selv fagene som finnes.
