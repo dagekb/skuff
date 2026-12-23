@@ -56,7 +56,7 @@
 .b-opgtittel{border-top:2px solid var(--f);padding-top:.55em;margin-top:1.8em!important}
 .b-grad{margin:.9em 0 1.2em}.b-grad h5{display:flex;align-items:center;gap:.6em;margin-bottom:.6em;color:var(--ink)}
 .b-prikker{display:inline-flex;gap:3px}.b-prikker i{width:8px;height:8px;border-radius:50%;background:var(--f)}
-.b-opgl{list-style:none;padding:0!important;margin:0!important}.b-opg{display:flex;align-items:baseline;gap:.5em;margin:0 0 1.15em!important;break-inside:avoid}.b-opg>div{flex:1;min-width:0}.b-opg.bred{padding-top:.5em}.b-opg:has(.p-tekst){break-inside:auto}.p-tab{break-inside:avoid}
+.b-opgl{list-style:none;padding:0!important;margin:0!important}.b-opg{display:flex;align-items:baseline;gap:.5em;margin:0 0 1.15em!important;break-inside:avoid}.b-opg>div{flex:1;min-width:0}.b-opg.bred{padding-top:.5em}.b-opg:has(.p-tekst){break-inside:auto}.lek .p-tekst{break-inside:avoid}.p-tab{break-inside:avoid}
 .p-sp{margin-bottom:.45em}.p-sp:not(:last-child){break-after:avoid}.p-sp p:last-child{margin-bottom:0}.bok .p-hint{font-size:.84em;color:var(--svak);margin:.3em 0 0}
 .p-fig{margin:.4em 0 .6em;break-inside:avoid;max-width:26em}.p-fig.stor{max-width:32em}.p-fig.bred{max-width:none}.p-fig.liten{max-width:11em}.p-fig>*{margin-left:0;margin-right:auto}
 .p-strek{display:inline-block;border-bottom:1.3px solid var(--strek);width:calc(var(--n)*.58em);max-width:100%;height:1.15em;vertical-align:-.12em}
@@ -74,7 +74,7 @@
 .p-fyll{line-height:2.05}.p-fyll small{color:var(--svak)}.p-merk{line-height:1.8}
 .p-rett{border-left:none;font-style:italic}.p-sjekk{list-style:none;padding:0!important;font-size:.9em}.mono{font-family:ui-monospace,"DejaVu Sans Mono",monospace;font-size:.88em}
 .p-tekst{background:color-mix(in srgb,#f0c46a 13%,var(--kort));border-radius:var(--br);padding:.9em 1.1em;margin-bottom:.8em}.p-tekst p:last-child{margin-bottom:0}.p-tekst h5{margin-bottom:.4em}
-.p-deler{padding-left:1.5em!important}.p-deler>li{margin:.7em 0!important;break-inside:avoid}.p-deler>li::marker{font-weight:700;color:var(--fs);font-family:var(--bhode)}
+.p-par .fig,.p-tab .fig{max-height:5.4em}.p-deler{padding-left:1.5em!important}.p-deler>li{margin:.7em 0!important;break-inside:avoid}.p-deler>li::marker{font-weight:700;color:var(--fs);font-family:var(--bhode)}
 
 .b-sam{background:var(--fl);border-radius:var(--br);padding:1em 1.3em .6em;margin:2em 0 0;break-inside:avoid}.b-sam h3{margin-top:0!important;font-size:1.3em}.b-sam li{margin:.4em 0}
 .bok .b-h{font-size:2.2em;font-weight:800;margin:0 0 .7em}
@@ -105,6 +105,8 @@
   .bok.lek{--bs:13.5pt;line-height:1.55}.bok.lek[data-trinn="2"]{--bs:15pt}.bok.lek[data-trinn="0"],.bok.lek[data-trinn="1"]{--bs:17pt}.bok.toff{--bs:11.3pt}
   .b-cover,.b-baksiden{page:helside;break-after:page}.b-cover .b-forside{width:210.6mm;height:297mm;aspect-ratio:auto}.b-baksiden{width:210.6mm;height:297mm;background:var(--f);color:#fff;display:flex;align-items:center;break-before:page;break-after:auto}.b-baksiden>div{padding:0 28mm;font-size:1.15em;max-width:none}.b-baksiden .b-merke{margin-top:2em;font-family:var(--bhode);font-size:.85em}
   .b-foran,.b-bak{page:rolig;break-before:page}.b-kap{break-before:page}
+  .b-av{break-after:avoid}.lek .b-les{break-inside:avoid}.lek .b-les:has(>:nth-child(16)){break-inside:auto}
+  .lek .p-valg.bilder,.lek .p-valg.kort{grid-template-columns:repeat(4,1fr);gap:.5em}.lek .p-valg:is(.bilder,.kort):has(>:last-child:nth-child(3)){grid-template-columns:repeat(3,1fr);max-width:80%}.lek .p-valg:is(.bilder,.kort):has(>:nth-child(5)){grid-template-columns:repeat(3,1fr);max-width:80%}.lek .p-valg .fig{max-height:6.2em}
   .b-del{break-before:auto}.b-del h3{break-after:avoid}
   .b-spalter{columns:2;column-gap:9mm}.b-spalter .bred{column-span:all}.b-spalter>.b-grad{margin:0}.b-spalter h5{margin-top:.7em}.b-samle{break-inside:avoid}.b-samle h5{margin-bottom:.45em}
   .b-fasitl{columns:2;column-gap:8mm}.ren .b-fasitl{columns:3;column-gap:6mm}.b-fasitkap h3{margin-top:1.4em!important;break-after:avoid}.b-fasitkap:first-child h3{margin-top:0!important}.b-fasitkap h5{break-after:avoid}

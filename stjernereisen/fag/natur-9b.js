@@ -1191,6 +1191,8 @@ lag({
 1 # Hvilken ting er en **mottaker**? # radioen på kjøkkenet # mikrofonen i studioet|knappene på fjernkontrollen|fyrtårnet # Den fanger opp radiobølger og gjør dem om til lyd.
 1 # Hva brukes GPS til? # å finne ut hvor du er # å ringe|å laste ned filmer|å måle temperatur # Posisjonen regnes ut fra signaler fra satellitter.
 1 # Hva går gjennom en fiberkabel? # lys # strøm av elektroner|radiobølger i luft|lyd # Lyset blinker svært raskt og speiles innover i kabelen hele veien.
+2 # To venner sender kode med lommelykt. Hva er **signalet**? # lysglimtene # lommelykta|den som ser på|koden de er enige om # Lykta og den som blinker, er senderen. Den som ser, er mottakeren.
+2 # Du sender med lommelykt, men vennen din skjønner ingenting. Hva mangler mest sannsynlig? # en kode dere er enige om # en lykt med flere farger|en ledning mellom dere|et navn på meldingen # Sender og mottaker må bruke den samme koden, ellers er det bare lys.
 2 # Hva er et **analogt** signal? # et signal som kan ha alle verdier # et signal med bare 0 og 1|et signal uten energi|et signal som bare går i kabel # Lyden fra stemmen din er analog. En jevn kurve har uendelig mange verdier.
 2 # Hvilken del av radioen på tegningen gjør lyd om til elektriske svingninger? # mikrofonen # antennen på masten|høyttaleren|lufta # Lyden får en tynn plate i mikrofonen til å svinge. #  # d9rad
 2 # Hva skjer med antall mulige verdier når du bruker én bit til? # Det dobles # Det øker med én|Det øker med ti|Det er uendret # 3 bit gir 8, og 4 bit gir 16. #  # d9bin

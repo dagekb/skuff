@@ -137,6 +137,27 @@ bilde("krle8-tretider", {
         [[274, 176, "#d9694f", "#2c1d14"], [296, 180, "#4f86c9", "#d7a94b"]].map(p => bak8(...p, 38)).join("") + gr(338, 182, kr(2, 34, 12, "none", "#4a4a55", 3) + kropp8(0, 6, 19, 26, "#8a6fc2") + kr(0, 0, 7.5, "#b5b0a8", "#00000033", .8)) + bak8(366, 178, "#3f9a7a", "#7d5a9a", 40));
   }
 });
+// En gruppechat sett med etiske øyne
+bilde("krle8-gruppechat", {
+  navn: "En gruppechat", b: 390, h: 306, bunn: "",
+  deler: {
+    gruppa: ["gruppa", [174, 31], [6, 36, "start"], "Alt som skrives her, blir lest av alle i gruppa. Du vet ikke hvem som sitter ved siden av dem, eller hvem som tar skjermbilde."],
+    bildet: ["bildet", [142, 72], [6, 90, "start"], "Har han som sover på bildet, sagt ja til at det blir delt? Uten samtykke skal det ikke ligge her."],
+    latteren: ["latteren", [133, 153], [6, 157, "start"], "Det er lett å le med når andre ler. Men for den det gjelder, betyr hver reaksjon én person til som er med."],
+    svaret: ["det korte svaret", [249, 189], [384, 176, "end"], "Er dette sint, slitent eller helt greit? Tonefallet er borte, og leseren må gjette."],
+    delknapp: ["del-knappen", [253, 104], [384, 96, "end"], "Ett trykk, og du har ikke lenger kontroll over hvor bildet havner."],
+    skrivefelt: ["skrivefeltet", [226, 271], [384, 290, "end"], "Her bestemmer du. Du kan skrive at det ikke er greit, eller sende en vennlig melding til den det gjelder."]
+  },
+  tegn: h => re(2, 0, 386, 306, h.lin(["#dfeaf6", "#c6d6ea"]), "none", 14) + re(118, 6, 146, 294, "#20283a", "#0f1422", 18, 2) + re(125, 13, 132, 280, h.lin(["#ffffff", "#f1f5fb"]), "none", 12) +
+    h.d("gruppa", st("M125 47V25Q125 13 137 13H245Q257 13 257 25V47Z", "#3f6fc4") + [[140, "#e9b98c", "#5b3a20"], [152, "#8d5a3a", "#1f1510"], [164, "#f4d0ae", "#d7a94b"]].map(([x, a, b]) => kr(x, 31, 8, a, "#fff", 1.4) + st(`M${x - 8} 30A8 8 0 0 1 ${x + 8} 30Q${x} 25 ${x - 8} 30Z`, b)).join("") + re(178, 24, 44, 5, "#fff", "none", 2.5) + re(178, 34, 28, 4, "#c9dafa", "none", 2)) +
+    h.d("bildet", re(133, 54, 94, 88, "#fff", "#b9c6da", 9, 1.4) + re(138, 59, 84, 78, h.lin(["#b7d8ee", "#e3eef5"]), "none", 5) + re(180, 63, 36, 30, "#8fc3e6", "#5f7f99", 4, 1.6) + st("M180 86Q190 76 198 84T216 80V89Q216 93 212 93H184Q180 93 180 89Z", "#7db36a") +
+      st("M138 137V112Q138 104 146 104H176Q186 104 186 114V137Z", "#d9694f", "#a4452f", 1.4) + st("M150 137V120Q152 108 164 108Q178 108 180 120V137Z", "#4f7fb8", "#2d5585", 1.4) + gr(166, 97, kr(0, 0, 12, "#e9b98c", "#a8764b", 1.2) + st("M-12 -1A12 12 0 0 1 12 -1Q6 -7 -2 -6Q-9 -6 -12 -1Z", "#5b3a20") + st("M-7 2Q-5 4 -3 2M3 2Q5 4 7 2", "none", "#5b3a20", 1.6) + `<ellipse cx="0" cy="7" rx="2.4" ry="2" fill="#9c4a3a"/>`, "rotate(14)") + st("M186 74H192L186 81H192M196 65H201L196 71H201", "none", "#41587c", 1.8)) +
+    h.d("latteren", [140, 156, 172].map(x => kr(x, 153, 7.5, "#ffcf3f", "#c9942a", 1.2) + st(`M${x - 4} 153Q${x} 161 ${x + 4} 153Z`, "#7a3b1c") + st(`M${x - 4.6} 150.6L${x - 1.8} 149.4M${x + 4.6} 150.6L${x + 1.8} 149.4`, "none", "#5b3a20", 1.4)).join("") + re(184, 147, 22, 12, "#e4ebf6", "none", 6) + st("M190 153H200", "none", "#6b7c98", 2.4)) +
+    h.d("delknapp", kr(243, 104, 10, "#3f6fc4", "#2b509a", 1.2) + st("M239 108Q239 102 245 102M242 98.6L246.4 102.2L242 105.8", "none", "#fff", 2)) +
+    h.d("svaret", re(214, 178, 36, 22, "#dbe8ff", "#8fabdc", 9, 1.3) + `<text x="232" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#22304a">ok.</text>`) +
+    re(133, 206, 74, 20, "#eef1f6", "#ccd5e3", 8, 1.2) + st("M141 213H198M141 219H180", "none", "#9aa9c1", 2.4) +
+    h.d("skrivefelt", re(131, 250, 104, 26, "#fff", "#7f93b5", 13, 1.6) + st("M143 257V269", "none", "#3f6fc4", 2) + kr(247, 263, 9, "#3fa06a", "#2a7a4d", 1.2) + st("M243 263H251M248 259.6L251.4 263L248 266.4", "none", "#fff", 1.8))
+});
 const aattende = lag(8);
 
 /* ============================== JØDEDOMMEN ============================== */
@@ -899,21 +920,21 @@ const KOMSAK = [
   ["Personvern", "En app deler hvor du er, med alle du kjenner, uten at du vet det.", "Hvor du er, er en personlig opplysning."],
   ["Personvern", "En forelder forteller om sykdommen til barnet sitt på nettet uten å spørre.", "Helse er noe av det mest private vi har."],
   ["Sannhet", "En influenser roser en krem uten å si at hun har fått betalt.", "Mottakeren blir lurt til å tro at det er et ærlig råd."],
-  ["Sannhet", "Et falskt lydopptak får rektor til å si noe han aldri har sagt.", "Det er laget for å lure folk."],
+  ["Sannhet", "Et falskt lydopptak får en politiker til å si at valget er utsatt.", "Det er laget for å lure folk."],
   ["Sannhet", "Avisen bruker et ti år gammelt bilde og skriver at det er fra i går.", "Bildet er ekte, men teksten gjør det til en løgn."],
   ["Sannhet", "En elev leverer en tekst en KI har skrevet, og sier at den er hans egen.", "Læreren får et galt bilde av hva eleven kan."],
-  ["Sannhet", "Vennen din sier at festen er avlyst, fordi han ikke vil si at du ikke er invitert.", "Det er ment som hensyn, men er en løgn som kan såre mer senere."],
+  ["Sannhet", "Emma har lest meldingen din, men sier at telefonen var tom for strøm.", "Det er en hvit løgn. Den er liten, men du får ikke vite det som er sant."],
   ["Respekt", "Noen lager en morsom video om dialekten til den nye i klassen.", "Personen blir gjort til latter for noe hun er."],
   ["Respekt", "I gruppechatten er det noen som ler av hijaben til en medelev.", "En persons tro og klær blir gjort til en vits."],
   ["Respekt", "En elev himler med øynene hver gang Jakob sier noe.", "Også kroppsspråk er kommunikasjon."],
   ["Respekt", "Alle i chatten svarer hverandre, men ingen svarer når Selma skriver.", "Taushet kan være en måte å stenge noen ute på."],
-  ["Respekt", "Noen skriver «sånne som deg hører ikke hjemme her» til en jødisk elev.", "Dette er hets, og kan også være ulovlig."],
+  ["Respekt", "Etter kampen skriver noen «bønder og tapere» om laget fra nabobygda.", "Skjellsord om en gruppe rammer alle som er med i den."],
   ["Å si fra", "En venn skriver at hun ikke orker mer, og ber deg om ikke å si det til noen.", "Når noen kan være i fare, går sikkerheten foran løftet."],
   ["Å si fra", "Du får vite at en gutt i 7. klasse blir truet på vei hjem.", "Voksne må få vite det, så de kan hjelpe ham."],
   ["Å si fra", "En voksen på nettet vil møte en venn av deg og sier at det må være hemmelig.", "Hemmelighold er et faresignal. En voksen må få vite det."],
   ["Å si fra", "En venn forteller at han er redd for å gå hjem om kvelden.", "Han trenger en trygg voksen. Dette er for stort å bære alene."]
 ];
-const KOMNAVN = ["Personvern", "Sannhet", "Respekt", "Å si fra"], KOMHVA = ["Hvem har rett til å dele dette?", "Blir noen lurt?", "Blir noen krenket eller holdt utenfor?", "Må en trygg voksen få vite det?"];
+const KOMNAVN = ["Personvern", "Sannhet", "Respekt", "Å si fra"], KOMHVA = ["Blir noe privat brukt uten lov?", "Blir noen lurt?", "Blir noen krenket eller holdt utenfor?", "Må en trygg voksen få vite det?"];
 const komO = (n, r) => { const x = r.av(KOMSAK), i = KOMNAVN.indexOf(x[0]), omv = n > 2 && r.sjanse(.5); if (omv) { const andre = r.trekk(KOMNAVN.filter(y => y !== x[0]), 3).map(y => r.av(KOMSAK.filter(z => z[0] === y))[1]); return { type: "valg", sp: `I hvilken av situasjonene er **dette** det viktigste etiske spørsmålet?\n\n{lilla:${KOMHVA[i]}}`, svar: x[1], feil: andre, hint: "Spør i hver situasjon: Hva er det som kan gå galt for noen?", losning: `${x[2]} Derfor er det viktigste spørsmålet: «${KOMHVA[i]}»` }; }
   return { type: "valg", sp: `${x[1]}\n\nHva er det viktigste etiske spørsmålet her?`, svar: KOMHVA[i], feil: KOMHVA.filter((y, j) => j !== i), hint: "Tenk på hvem som kan bli skadet, og hvordan.", losning: `${x[2]} Ofte er det flere spørsmål på en gang, men dette er det viktigste her.` }; };
 const spredO = (n, r) => { const d = r.av(n < 4 ? [2, 3, 5, 10] : [3, 4, 5, 6]), k = n < 4 ? 2 : r.av([2, 3]), sv = d ** k; return { type: "tall", sp: `Et rykte sendes til **${d}** personer. Hver av dem sender det videre til **${d} nye**${k === 3 ? `, og hver av dem igjen til **${d} nye**` : ""}. Hvor mange får det i den **siste** runden?`, svar: sv, hint: `Regn én runde om gangen. Den første runden er ${d}.`, losning: `${Array(k).fill(d).join(" · ")} = **${tall(sv)}**. Et rykte vokser fort, og ingen kan hente det tilbake. Derfor er det viktigst å stoppe *før* man deler.` }; };
@@ -934,7 +955,7 @@ aattende({
   forklar: () => [
     { t: "Du får svaret «ok.» på en melding. Er Iben sur? Stresset? Helt fornøyd? Når vi snakker ansikt til ansikt, forteller stemmen og ansiktet det meste. I en melding må mottakeren *gjette*, og mange gjetter på det verste. En **avsender** har derfor ansvar for å være tydelig, og en **mottaker** for å spørre før hen dømmer.", f: FIG.okmelding() },
     { t: "Alle former for kommunikasjon har noe de er gode til, og noe man må passe på. Ord som sies høyt, er borte etterpå. Ord som er skrevet, kan leses om igjen, kopieres og sendes videre i mange år.", f: FIG.former() },
-    { t: "En **etisk problemstilling** er et spørsmål der noen kan bli skadet eller urettferdig behandlet av det vi velger. Fire spørsmål hjelper deg å finne den: Er det sant? Har jeg lov til å dele det? Hvem kan bli såret? Ville jeg sagt det ansikt til ansikt?", f: FIG.firesporsmal() },
+    { t: "En **etisk problemstilling** er et spørsmål der noen kan bli skadet eller urettferdig behandlet av det vi velger. Spør: Er det sant? Har jeg lov til å dele det? Hvem kan bli såret? Ville jeg sagt det ansikt til ansikt? Trykk på delene i chatten, og prøv spørsmålene.", f: F.bilde("krle8-gruppechat", { utforsk: true }) },
     { t: "**Bilder:** Hovedregelen i norsk lov er at du må spørre før du legger ut bilder av andre. Å dele *krenkende* bilder av noen er straffbart. Men etikken går lenger enn loven. Selv om et bilde er lovlig, kan det være sårende. Og et ja kan trekkes tilbake.", f: FIG.lovbilde() },
     { t: "**Rykter** vokser fort. Sender fem personer noe videre til fem nye hver, har hundrevis fått det etter noen få runder. Den som deler videre, har også et ansvar, selv om det var noen andre som begynte.", f: FIG.spredning() },
     { t: "**Løfter og hemmeligheter:** Å holde på en hemmelighet er å være til å stole på. Men noen hemmeligheter er for farlige til å holdes. Er noen i fare, eller ber en voksen et barn om å tie, må en trygg voksen få vite det. Du kan også ringe Alarmtelefonen for barn og unge, **116 111**. Den er gratis.", f: FIG.hemmelig() },
@@ -942,6 +963,7 @@ aattende({
     { t: "**Å bli påvirket:** Å *overbevise* er å gi gode grunner. Å *manipulere* er å lure noen forbi tankene sine, for eksempel med tidspress eller gruppepress. Falske videoer laget med KI gjør det enda viktigere å stoppe opp: Hvem har laget dette, og hva vil de?", f: FIG.tydelig() },
     { t: "Alle sier noe dumt av og til. Da betyr det mye hva du gjør *etterpå*. En god **unnskyldning** sier hva du gjorde, viser at du forstår hvordan det var for den andre, og prøver å rette det opp. **Husk:** Du kan slette en melding, men ikke det den gjorde. **Vanlig feil:** «Beklager hvis du ble såret».", f: FIG.unnskyld() }
   ],
+  DEL: [{ g: "123", b: "krle8-gruppechat", k: "gruppa bildet latteren svaret delknapp skrivefelt", former: ["besk"], t: { gruppa: "Så mange kan lese det du skriver.", bildet: "Dette skulle ikke ha vært her uten samtykke.", latteren: "Dette er lett å bli med på når andre gjør det, men det gjør vondt for én.", svaret: "Sint, slitent eller helt greit? Tonefallet mangler.", delknapp: "Ett trykk her, og du mister kontrollen over hvor noe havner.", skrivefelt: "Her kan du skrive at det ikke er greit." } }],
   B: `avsender # den som sier, skriver eller viser noe
 mottaker # den som får budskapet
 samtykke # et ja som noen gir frivillig og kan trekke tilbake
@@ -957,7 +979,8 @@ ironi # å si noe annet enn det man mener, ofte det motsatte
 kildebruk # å fortelle hvor man har noe fra
 deepfake # en falsk video eller et falskt lydopptak som ser ekte ut
 digital utestenging # å holde noen utenfor i chatter og spill`,
-  Q: `1 # Hvorfor er det lett å misforstå en tekstmelding? # Tonefall og ansikt mangler # Meldinger er alltid løgn|Ordene betyr noe annet på skjermen|Den kommer fram for fort # Derfor kan «ok.» virke sint selv om det ikke er ment slik. # Hva har du når du snakker med noen ansikt til ansikt? # okmelding
+  Q: `4 # Noen vil dele et **ekte** bilde av en klassekamerat som sover. Hvilket av spørsmålene på arket er ikke nok til å stoppe det? # Er det sant? # Har jeg lov til å dele det?|Hvem kan bli såret?|Ville jeg sagt det ansikt til ansikt? # Bildet er ekte, så svaret på det første spørsmålet er ja. Likevel kan det være galt å dele det. Derfor trenger man flere spørsmål. # Hvilket spørsmål kan du svare ja på med en gang? # firesporsmal
+1 # Hvorfor er det lett å misforstå en tekstmelding? # Tonefall og ansikt mangler # Meldinger er alltid løgn|Ordene betyr noe annet på skjermen|Den kommer fram for fort # Derfor kan «ok.» virke sint selv om det ikke er ment slik. # Hva har du når du snakker med noen ansikt til ansikt? # okmelding
 1 # Hva må du gjøre før du legger ut et bilde av en venn? # Spørre om det er greit # Vente en uke|Skrive noe hyggelig under|Sjekke at bildet er skarpt nok # Det kalles *samtykke*. Vennen kan også ombestemme seg senere. # Hvem eier ansiktet på bildet?
 1 # Hva er **116 111**? # Alarmtelefonen for barn og unge # Nummeret til politiet ~ Politiet i nødstilfeller er 112.|Et nummer der man kan slette bilder|Nummeret til nærmeste kirke # Det er gratis å ringe, og man trenger ikke å si hva man heter. # Hvem kan man ringe når noe er vanskelig?
 1 # Hva er en **avsender**? # Den som sier eller skriver noe # Den som får meldingen ~ Det er mottakeren.|Den som eier telefonen|Den som leser over skulderen din # Både avsender og mottaker har ansvar for at kommunikasjonen blir god. # Hvem sender?
@@ -1137,7 +1160,7 @@ stoiker # en som øver seg på å godta det man ikke kan endre`,
 4 # Hvordan henger **frihet** og **ansvar** sammen? # Kunne jeg valgt annerledes, må jeg stå for valget # Jo mer frihet, jo mindre ansvar|Man har bare ansvar når noen ser på|Ansvar er noe man får på 18-årsdagen # Vi klandrer ikke en stein som faller. Men vi kan spørre et menneske: «Hvorfor gjorde du det?» # Hvorfor kan man ikke være sint på en stein?
 4 # Hva er likt i svarene til kristendom, islam, buddhisme og humanisme i tabellen? # Alle knytter mening til hvordan man er mot andre # Alle sier at Gud gir livet mening ~ Det gjelder ikke humanismen.|Alle sier at livet er uten mening|Alle sier at man skal leve alene # Begrunnelsene er ulike, men medfølelse går igjen. # Se etter ord som elske, gjøre godt og medfølelse. # svarlivet
 4 # En venn sier: «Hvis det ikke finnes noen Gud, er alt meningsløst.» En annen sier: «Nettopp da er det opp til oss.» Hva er de uenige om? # Hvor mening kommer fra # Om livet er langt nok|Om Gud har skrevet Bibelen|Om de skal fortsette å være venner # Den ene mener at mening må komme utenfra. Den andre mener at mennesker kan skape den. # Hva betyr «opp til oss»?
-4 # Hvorfor er det lettere å føle seg alene med vanskelige tanker enn man egentlig er? # Folk viser sjelden fram tvilen sin # Fordi ingen andre har slike tanker|Fordi vanskelige tanker er farlige å si høyt|Fordi bare voksne kan forstå dem # Tør én å si det høyt, svarer andre ofte: «Har du det sånn også?» # Hva legger folk ut, og hva lar de være å si? # sosiale
+4 # Hvorfor føler mange seg mer alene med vanskelige tanker enn de egentlig er? # Folk viser sjelden fram tvilen sin # Fordi ingen andre har slike tanker|Fordi vanskelige tanker er farlige å si høyt|Fordi bare voksne kan forstå dem # Tør én å si det høyt, svarer andre ofte: «Har du det sånn også?» # Hva legger folk ut, og hva lar de være å si? # sosiale
 5 # Et skip får byttet ut én planke om gangen til alle er nye. Er det samme skip? Hva kan dette lære oss om **identitet**? # Noe kan være det samme selv om alle delene skiftes # Mennesker er laget av tre|Bare ting kan ha en identitet|Man er en ny person hver dag, så løfter gjelder ikke # Cellene i kroppen skiftes ut, og meningene endrer seg. Kanskje er det minnene, historien eller formen som gjør deg til deg. # Hva er det som binder deg sammen med deg selv som femåring?
 5 # Noen mener at en globalisert verden gjør oss likere, andre at vi blir mer opptatt av det som skiller. Hva kan støtte det **andre** synet? # Mange holder hardere på språk og skikker i møte med nye # Unge i mange land hører på den samme musikken ~ Det støtter det første synet.|De samme butikkene finnes i alle storbyer ~ Det støtter det første synet.|Engelsk brukes over hele verden ~ Det støtter det første synet. # Begge deler kan skje samtidig, også inni én og samme person. # Hvilket svar handler om å ta vare på noe eget?
 5 # Hva er en svakhet ved tanken om at vi er «helt frie»? # Fattigdom, sykdom og oppvekst setter grenser for valgene # Ingen tar noen gang et valg|Frihet er bare et ord i ordboka|Alle som er frie, velger det samme # Simone de Beauvoir pekte på at noen får mye mindre å velge mellom enn andre. Derfor handler frihet også om rettferd. # Har alle like mange dører å velge mellom?

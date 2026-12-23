@@ -173,7 +173,7 @@ skremmeeffekt # at folk tier fordi de er redde for hets`,
 45 # Ytringsfriheten er [vid|uten grenser|avskaffet], [men|fordi|altså] trusler er forbudt. Uttalelsen kan være [lovlig|straffbar|sann] og likevel være gal å komme med. # Skillet mellom lov og etikk er viktig i en drøfting.`,
   M: `34 # Merk tegnene på at innlegget prøver å **manipulere**. # *DEL FØR DE SLETTER DETTE!|Møtet starter klokken 18.|*Mediene nekter å fortelle deg sannheten.|Kilden er en rapport fra kommunen.|*Bare dumme folk tror på det de sier. # Hastverk, hemmelige fiender og hån mot dem som er uenige er vanlige triks. # Hvilke setninger prøver å stoppe deg fra å tenke?
 45 # Merk svarene som **demper** en konflikt på nett. # *«Hva mener du med det? Jeg vil forstå.»|«Du er like dum som alle andre der.»|*«Vi er uenige, men det er greit.»|«Skjermbilde! Nå er du ferdig.»|*«Skal vi ta dette når vi møtes?» # Spørsmål, anerkjennelse og et møte ansikt til ansikt demper. Merkelapper og trusler øker. # Hva ville du selv ha roet deg av?`,
-  P: [{ g: "2345", tittel: "Tre som så på", fig: "hets", tekst: `Samir fikk meldingene en tirsdag kveld. 26 stykker var i gruppa, Samir medregnet. To skrev stygge ting. Én, Marius, svarte. 22 sa ingenting.
+  P: [{ g: "2345", tittel: "22 som så på", fig: "hets", tekst: `Samir fikk meldingene en tirsdag kveld. 26 stykker var i gruppa, Samir medregnet. To skrev stygge ting. Én, Marius, svarte. 22 sa ingenting.
 
 Dagen etter sa Sofie: «Jeg så det, men jeg visste ikke hva jeg skulle si.»
 
@@ -232,5 +232,169 @@ hat mot jøder # antisemittisme # antirasisme|ateisme|askese
 buddhistisk råd om ord # rett tale # rett svar|rett lov|rett stil
 hemmelig gruppe styrer # konspirasjonsteori # hypotese|allusjon|dogme
 hjelp for barn, hele døgnet # 116 111 # 1881|180|1812`
+});
+/* ============================== ANDRES PERSPEKTIV OG UENIGHET ============================== */
+/* sak # påstand # saklig motargument # stråmann # personangrep # skråplan # velvillig gjengivelse */
+const ARG = R(`skolebønn # «Skolen bør ha et stille rom der elever kan be eller være i ro.» # «Skolen har få rom, og noen må kanskje miste plassen til gruppearbeid.» # «Så du vil at alle elever skal tvinges til å be?» # «Du sier det bare fordi moren din er prest.» # «Først et stille rom, så blir hele skolen et kloster.» # «Du mener at elever som trenger ro, bør ha et sted å gå.»
+religiøse plagg # «Lærere bør få bruke hijab, kors og kippa på jobb.» # «Noen foreldre er redde for at små barn blir påvirket av læreren.» # «Så du vil at lærere skal misjonere i timen?» # «Du har jo ikke barn selv, så du kan ikke mene noe.» # «Tillater vi det, må vi snart tillate alt mulig på hodet.» # «Du mener at folk kan gjøre jobben sin og samtidig vise hvem de er.»
+kirkeklokker og bønnerop # «Moskeer bør få ha bønnerop like lett som kirker får ringe med klokkene.» # «Lyd uten ord oppleves annerledes enn et rop med en trosbekjennelse.» # «Så du vil at Norge skal bli muslimsk?» # «Typisk deg å si, du som aldri sover om morgenen.» # «Etter bønneropet kommer kravet om at ingen får ha hund.» # «Du mener at trossamfunn bør behandles likt.»
+kjøttfri mandag # «Skolekantina bør ha en kjøttfri dag i uka.» # «Elever som trenger mye energi, kan få for lite protein hvis alternativet er dårlig.» # «Så du vil forby all norsk mat?» # «Du er bare sånn som vil være interessant.» # «I dag mandag, i morgen er det fengsel for pølser.» # «Du mener at små endringer kan være bra for klima og dyr.»
+gudstjeneste før jul # «Skolen bør tilby både julegudstjeneste og et like godt alternativ.» # «Noen elever må fortelle hva de tror på, bare ved å velge.» # «Så du mener at de som ikke går i kirken, er dårlige mennesker?» # «Du vil bare slippe matte den dagen.» # «Går vi i kirken nå, er vi tilbake i 1741 før du vet ordet av det.» # «Du mener at skolen kan ta vare på en tradisjon uten å tvinge noen.»
+omskjæring av gutter # «Omskjæring av gutter bør vente til gutten kan velge selv.» # «For mange jøder og muslimer er ritualet en del av det å høre til fra starten.» # «Så du hater jøder og muslimer?» # «Du er ikke religiøs, så du skjønner ingenting.» # «Da blir vel dåp forbudt neste år.» # «Du mener at barnet selv bør bestemme over en varig endring av kroppen.»
+KI i leksene # «Elever bør få bruke KI til å få forslag, men ikke til å skrive teksten.» # «Det er vanskelig å kontrollere hvor grensen går.» # «Så du vil at robotene skal ta over skolen?» # «Du sier det bare fordi du er lat.» # «Først forslag, så skriver ingen under sitt eget navn mer.» # «Du mener at KI kan være en hjelp så lenge vi tenker selv.»
+støtte til trossamfunn # «Staten bør slutte å gi penger til tros- og livssynssamfunn.» # «Uten støtte kan samfunnene bli avhengige av penger fra utlandet.» # «Så du vil rive alle kirkene?» # «Du er bare bitter fordi du ble kastet ut av koret.» # «Først tar de støtten, så forbyr de deg å tenke.» # «Du mener at de troende selv bør betale for sin egen tro.»
+religion på TV # «Flere serier bør ha religiøse hovedpersoner.» # «Religion kan lett bli det eneste vi får vite om figuren.» # «Så du vil at TV skal bli et bedehus?» # «Du ser jo bare på tegnefilm uansett.» # «Snart får vi ikke lov til å se noe annet.» # «Du mener at folk som tror, også bør kunne kjenne seg igjen.»
+klatring på hellige steder # «Turister bør la være å klatre på fjell som er hellige for et urfolk.» # «Noen steder lever også urfolket selv av klatreturismen.» # «Så du mener at ingen skal få gå på tur?» # «Du er bare redd for høyder.» # «Om ti år får vi ikke gå på fortauet engang.» # «Du mener at respekt for noens helligdom er viktigere enn utsikten.»
+aktiv dødshjelp # «Alvorlig syke voksne bør få hjelp til å dø hvis de selv ber om det.» # «Noen syke kan føle seg presset til å velge det for ikke å være til bry.» # «Så du mener at gamle folk er i veien?» # «Du er for ung til å ha en mening om dette.» # «Åpner vi for det, tar vi snart livet av alle med influensa.» # «Du mener at voksne bør få bestemme over sin egen avslutning på livet.»
+helligdager # «Alle bør få bytte to fridager mot dager som er viktige i deres egen tradisjon.» # «Det kan bli vanskelig å planlegge når folk er borte på ulike dager.» # «Så du vil avskaffe jula?» # «Du vil jo bare ha mer fri.» # «Snart er hver eneste dag i året en helligdag.» # «Du mener at en kalender kan ha plass til flere enn flertallet.»`);
+const FEILNAVN = ["stråmann", "personangrep", "skråplan", "saklig innvending"], FEILOM = ["Svaret gjør påstanden dummere enn den er, og angriper så den dumme utgaven.", "Svaret angriper personen, ikke det han eller hun sier.", "Svaret påstår at ett lite steg fører rett til noe forferdelig, uten å begrunne det.", "Svaret tar påstanden på alvor og peker på et virkelig problem."];
+const argO = (n, r) => {
+  const a = r.av(ARG), svar = [a[3], a[4], a[5], a[2]], q = n < 3 ? r.av([0, 1, 0]) : r.av([0, 1, 2, 2]);
+  if (q === 2) return { type: "valg", sp: `${a[1]}\nHvilket svar viser best at du har **forstått** den andre, før du sier deg uenig?`, svar: a[6], feil: [a[3], a[4], a[5]], hint: "Et godt svar gjengir påstanden slik at den andre ville sagt: «Ja, akkurat.»", losning: `«Du mener at …» gjengir påstanden rettferdig. Etterpå kan du komme med innvendingen: ${a[2]}`, hvis: { [a[3]]: "Dette er en stråmann.", [a[4]]: "Dette er et personangrep.", [a[5]]: "Dette er et skråplan." } };
+  const i = r.hel(0, n < 3 ? 1 : 3);
+  if (q === 0) return { type: "valg", sp: `**A:** ${a[1]}\n**B:** ${svar[i]}\nHva slags svar gir B?`, svar: FEILNAVN[i], feil: FEILNAVN.filter((_, j) => j !== i), hint: "Angriper B påstanden, en vridd utgave av den, personen eller en tenkt framtid?", losning: `**${stor(FEILNAVN[i])}:** ${FEILOM[i]}`, hvis: Object.fromEntries(FEILNAVN.map((x, j) => [x, FEILOM[j]]).filter((_, j) => j !== i)) };
+  return { type: "valg", sp: `${a[1]}\nHvilket svar er ${["en **stråmann**", "et **personangrep**", "et **skråplan**", "en **saklig innvending**"][i]}?`, svar: svar[i], feil: svar.filter((_, j) => j !== i), hint: FEILOM[i], losning: `**${stor(FEILNAVN[i])}:** ${FEILOM[i]}` };
+};
+Object.assign(FIG, {
+  tretyper: () => F.tabell([["Uenighet om", "Eksempel", "Hva hjelper?"], ["fakta", "Hvor mange er medlem i kirken?", "finn en god kilde"], ["begreper", "Er yoga religion?", "bli enige om hva ordet betyr"], ["verdier", "Hva er viktigst: frihet eller trygghet?", "forklar hvorfor, og let etter kompromiss"]]),
+  dialogtab: () => F.tabell([["", "Debatt", "Dialog"], ["mål", "å overbevise", "å forstå"], ["lytter etter", "svake punkter", "det som er viktig for den andre"], ["slutter med", "en vinner", "ny innsikt, også om deg selv"]]),
+  bord: () => F.chat([["Yusuf", "Jeg faster, så jeg er litt sliten i dag"], ["Ida", "Det høres jo helt teit ut"], ["Yusuf", "Ok"], ["Ida", "Unnskyld. Hva betyr det for deg?"]]),
+  brillene: () => F.flyt(["Hva sier den andre?", "Hva er viktig for den andre?", "Hva har den andre opplevd?", "Hva er jeg selv påvirket av?"])
+});
+tiende({
+  id: "kr10-perspektiv", navn: "Andres perspektiv og uenighet", ikon: "👓", om: "Forstå hvorfor folk mener det de mener, og vær uenig på en god måte.",
+  forklar: () => [
+    { t: "Yusuf sier at han faster. Ida svarer at det høres teit ut. Samtalen er død. Så prøver hun igjen: «Unnskyld. Hva betyr det for deg?» Plutselig er den i gang. Forskjellen er ikke at Ida er blitt enig. Hun har begynt å lete etter **perspektivet** hans.", f: FIG.bord() },
+    { t: "Å ta en annens perspektiv betyr å forstå hvordan verden ser ut derfra. Det betyr *ikke* at du må være enig. Spør hva som er viktig for den andre, og hva han eller hun har opplevd. Spør også deg selv: Hva er *jeg* påvirket av? Alle ser fra et sted.", f: FIG.brillene() },
+    { t: "Finn ut **hva dere er uenige om**. Er det *fakta*? Da kan en kilde avgjøre. Er det *begreper*? Da må dere forklare hva ordet betyr. Er det *verdier*? Da finnes det ikke et tall som løser det, men dere kan forklare hvorfor noe er viktig, og lete etter et kompromiss.", f: FIG.tretyper() },
+    { t: "Noen svar ser ut som argumenter, men er **tankefeil**. En *stråmann* gjør den andres mening dummere enn den er. Et *personangrep* går på den som snakker. Et *skråplan* påstår at ett lite steg fører rett i katastrofe. Alle tre er fristende når vi blir sinte.", f: F.tabell([["«Vi bør ha et stille rom på skolen»", ""], ["stråmann", "«Så alle skal tvinges til å be?»"], ["personangrep", "«Du sier det bare fordi moren din er prest»"], ["skråplan", "«Snart er hele skolen et kloster»"], ["saklig", "«Hvilket rom skulle det være?»"]]) },
+    { t: "Et godt triks er **velvillig tolkning**: Gjengi den andres mening så godt at han eller hun sier «Ja, akkurat». *Etterpå* kommer du med innvendingen din. Da angriper du det sterkeste argumentet, og din egen mening blir bedre av det.", f: FIG.dialogtab() },
+    { t: "I Norge møtes ledere fra mange tros- og livssynssamfunn til **dialog** i Samarbeidsrådet for tros- og livssynssamfunn, som ble stiftet i 1996. Kristne, muslimer, jøder, humanister og andre er uenige om Gud, men samarbeider om rettigheter og skole. Det kalles gjerne *uenighetsfellesskap*: et fellesskap som tåler at vi er uenige.", f: F.bilde("samtale", { utforsk: true }) },
+    { t: "**Husk:** Alle mennesker fortjener respekt, men ikke alle *påstander*. Du kan si klart fra mot rasisme og hets, og likevel spørre hvorfor noen tenker slik. Å skifte mening når argumentene er gode, er ikke å tape." }
+  ],
+  E: [[1, 5, 7, argO]],
+  DEL: [{ g: "12", b: "samtale", k: "snakker lytter ulike ring" }],
+  B: `perspektiv # måten noe ser ut på fra ett bestemt ståsted
+fordom # en mening om noen før man kjenner dem
+dialog # en samtale der målet er å forstå
+debatt # en ordveksling der målet er å overbevise
+kompromiss # en løsning der alle gir og får noe
+stråmann # å angripe en vridd utgave av det den andre sa
+personangrep # å gå på personen i stedet for saken
+skråplan # å påstå at et lite steg fører rett til katastrofe
+uenighetsfellesskap # en gruppe som holder sammen selv om de er uenige
+toleranse # å godta at andre lever og tror annerledes
+velvillig tolkning # å gjengi den andres mening på den beste måten
+etnosentrisme # å måle alle andre med sin egen kultur som fasit
+empati # evnen til å leve seg inn i hvordan andre har det`,
+  T: [{ sp: "Hva er de uenige om?", kurver: ["Fakta", "Begreper", "Verdier"], hva: ["er uenighet om fakta", "er uenighet om begreper", "er uenighet om verdier"], vekt: 3, hint: "Kan det slås opp, handler det om hva et ord betyr, eller om hva som er viktigst?", ting: `0 # «Det bor flest muslimer i Indonesia.» «Nei, i Saudi-Arabia.» # Det kan sjekkes med statistikk
+0 # «Luther var tysk.» «Nei, han var dansk.» # Det står i leksikon
+0 # «Færre blir døpt nå enn før.» «Det tror jeg ikke.» # Statistisk sentralbyrå har tallene
+0 # «Ramadan varer i en uke.» «Nei, i en måned.» # Det kan slås opp
+0 # «Forbudet kom i 2015.» «Nei, i 1995.» # Et årstall kan sjekkes
+1 # «Fotball er religion.» «Nei, for der er det ingen gud.» # De legger ulikt innhold i ordet religion
+1 # «Han er ikke kristen, han går jo aldri i kirken.» «Jo, han tror.» # Hva betyr det å være kristen?
+1 # «Det var ikke mobbing, bare erting.» «Jo, det var mobbing.» # Hvor går grensen for ordet?
+1 # «Buddhisme er en filosofi.» «Nei, en religion.» # Det kommer an på definisjonen
+1 # «Hun er ikke ekte troende.» «Hva mener du med ekte?» # Ordet ekte må avklares # 2
+2 # «Tradisjonen må bevares.» «Likestilling er viktigere.» # To verdier veies mot hverandre
+2 # «Vi bør få si alt.» «Vi bør ta hensyn.» # Frihet mot omsorg
+2 # «Dyr teller like mye som oss.» «Mennesker går først.» # De er uenige om hva som har verdi
+2 # «Familien kommer først.» «Alle mennesker teller likt.» # Nærhet mot likeverd
+2 # «Skolen skal gi trygghet.» «Skolen skal gi frihet til å prøve.» # Begge verdiene er gode` },
+  { sp: "Åpner eller lukker spørsmålet samtalen?", kurver: ["Åpner", "Lukker"], hva: ["åpner samtalen", "lukker samtalen"], fra: 1, til: 4, vekt: 2.4, hint: "Vil den som spør, vite noe, eller vet hun allerede hva hun vil høre?", ting: `0 # «Hva betyr fasten for deg?» # Spørsmålet gir rom for å fortelle
+0 # «Kan du fortelle mer om det?» # Hun viser interesse
+0 # «Har jeg forstått deg riktig når jeg sier at …?» # Han sjekker om han har forstått
+0 # «Er det noe du selv er usikker på?» # Det er lov å tvile
+0 # «Hvordan opplevde du det da du var liten?» # Spørsmålet ber om en opplevelse
+1 # «Du tror vel ikke på sånt tull?» # Svaret er avgjort på forhånd
+1 # «Hvorfor er alle dere så strenge?» # Spørsmålet gjør én til talsperson for alle
+1 # «Skal du ikke snart bli normal?» # Det er en fornærmelse i spørsmålsform
+1 # «Er du for eller mot, ja eller nei?» # Det gir ikke rom for nyanser
+1 # «Hvem har egentlig lurt deg til å tro det?» # Den som spør, har bestemt seg` }],
+  S: `1 # Man kan forstå noen uten å være enig med dem. # Å forstå noen er det samme som å være enig.
+1 # I en dialog prøver man å forstå hverandre. # I en dialog er målet å vinne.
+2 # En stråmann er en forvrengt utgave av det den andre sa. # En stråmann er en person som ikke vil diskutere.
+2 # Et personangrep svarer ikke på det saken gjelder. # Et personangrep er det sterkeste argumentet man kan bruke.
+2 # Uenighet om fakta kan ofte løses med gode kilder. # Uenighet om fakta kan bare løses ved å stemme.
+3 # Vi har alle fordommer, og vi kan øve på å oppdage dem. # Noen mennesker er helt uten fordommer.
+3 # Toleranse betyr å godta at noen er annerledes, ikke å like alt de gjør. # Toleranse betyr at alt er like riktig.
+3 # Å skifte mening på grunn av gode argumenter er en styrke. # Den som skifter mening, har tapt diskusjonen.
+4 # Man kan respektere en person og kritisere en påstand. # Respekt for en person betyr at man ikke kan kritisere det hun sier.
+4 # Folk i samme gruppe kan ha ulike perspektiver. # Folk i samme religion har alltid samme perspektiv.
+5 # Det er ikke alltid riktig å møtes på midten. # Sannheten ligger alltid midt mellom to meninger.
+5 # Den som har minst makt, trenger ofte mest plass i samtalen. # I en god samtale er det ingen forskjeller i makt.`,
+  K: `23 # Sett stegene i en god uenighet i rekkefølge. # Lytte til det den andre sier|Gjengi meningen med egne ord|Få bekreftet at du har forstått|Komme med din innvending # Først forstå, så svare. # Den andre blir mer villig til å lytte når hun er blitt forstått.
+45 # To grupper krangler om et bønnerom. Sett stegene i en klok konfliktløsning i rekkefølge. # La begge fortelle hva saken betyr for dem|Finne ut hva de er enige om|Lage en liste med mulige løsninger|Velge en løsning og prøve den i en måned|Møtes igjen og vurdere hvordan det går # Begynn med menneskene, slutt med vurderingen. # Å prøve i en måned gjør det lettere å si ja.`,
+  L: `12 # Målet med en [dialog|debatt|reklame] er å forstå. Målet med en [debatt|dialog|bønn] er å overbevise. # Begge har sin plass, men man bør vite hva man er med på.
+34 # «Du mener altså at alle skal tvinges» er en [stråmann|dialog|definisjon] når den andre aldri sa det. En bedre start er «[Har jeg forstått deg riktig|Alle vet jo|Slutt nå], når jeg sier at …». # Å sjekke er bedre enn å gjette.
+45 # De er enige om tallene, [men|fordi|altså] uenige om hva som er viktigst. Uenigheten handler om [verdier|fakta|rettskriving]. # Da hjelper det ikke å finne flere tall.`,
+  M: `34 # Merk setningene i innlegget som går på **personen**, ikke saken. # *Du som ikke engang er konfirmert, bør holde munn.|Forslaget vil koste mye penger.|*Typisk en som bor i byen.|Elevrådet har ikke blitt spurt.|*Hun er jo bare femten. # Alder, bosted og livssyn sier ikke om argumentet holder. # Hvilke setninger kunne vært skrevet av hvem som helst om forslaget?
+45 # Merk ordene som gjør at setningen **stenger** for andre syn. # Det er [åpenbart] at [alle] som [tenker] [litt], [må] være enige i at [kirken] har [skylden]. # Åpenbart, alle og må gir ikke rom for uenighet. # Hva skjer hvis du bytter ut ordene med *kanskje*, *mange* og *kan*?`,
+  P: [{ g: "2345", tittel: "Klatreveggen og bønnerommet", tekst: `Skolen har fått penger til å gjøre noe med et gammelt rom i kjelleren. Elevrådet er delt.
+
+**Jonas** vil ha klatrevegg: «Alle kan bruke den. Et bønnerom er bare for noen få.»
+
+**Mariam** vil ha et stille rom: «Jeg ber i trappa nå. Det er ikke verdig. Og det er ikke bare muslimer som trenger ro.»
+
+**Jonas:** «Så du synes trening er uviktig?»
+
+**Mariam:** «Nei. Det sa jeg ikke.»
+
+**Tiril** har lyttet lenge. «Jonas er redd for at rommet bare blir for noen. Mariam vil at alle skal ha et sted. Er dere egentlig så uenige?»`, sp: `Hva slags svar er «Så du synes trening er uviktig?»? # en stråmann # en velvillig tolkning|et kompromiss|en definisjon # Mariam har aldri sagt det.
+Hva gjør Tiril? # Hun finner det som er viktig for begge # Hun velger side med Mariam|Hun foreslår å bruke pengene på noe annet|Hun kritiserer Jonas for tonen # Hun gjengir begge og leter etter noe felles.
+Hva er en felles verdi for Jonas og Mariam? # At rommet skal være for alle # At trening er viktigst|At skolen skal være religiøs|At elevrådet bør legges ned # Jonas vil at alle kan bruke det. Mariam peker på at flere trenger ro.
+Hvilket forslag er mest i Tirils ånd? # Et stille rom som alle kan reservere, og klatring i gymsalen # Klatrevegg, fordi Jonas snakket først|Et bønnerom bare for muslimer|Å la rommet stå tomt, så ingen vinner # Forslaget tar hensyn til det begge syntes var viktig.` },
+  { g: "45", tittel: "Naboene", tekst: `Da moskeen skulle bygges, skrev en nabo i avisen at han var imot. Han fryktet bråk og mye trafikk. Noen svarte at han var rasist.
+
+Imamen gjorde noe annet. Han banket på med en kake. «Fortell meg hva du er redd for», sa han.
+
+Naboen hadde to bekymringer. Parkeringen var den ene. Den andre var vanskeligere å si: Han kjente ingen muslimer.
+
+De ble ikke enige om alt. Men parkeringen ble lagt på den andre siden, og naboen sitter nå i en gruppe som planlegger en åpen dag.
+
+«Noen av dem som skrev til meg, *var* rasister», sier imamen. «Ikke han. Jeg måtte spørre for å finne det ut.»`, sp: `Hva var problemet med å kalle naboen rasist med en gang? # Ingen fant ut hva han faktisk mente # Rasisme finnes ikke i Norge|Naboen var selv muslim|Avisen trykker ikke slike ord # Merkelappen stoppet samtalen. Imamen spurte først.
+Hvilken bekymring var et spørsmål om **fakta** og løsninger? # Parkeringen # At han ikke kjente noen muslimer|At imamen hadde med kake|At avisen skrev om saken # Trafikk kan undersøkes og løses praktisk.
+Mener imamen at man alltid skal møte hets med kake? # Nei, han skiller mellom frykt og rasisme # Ja, for alle er egentlig snille|Ja, men bare hvis kaken er god|Nei, han mener man aldri bør snakke med motstandere # Han sier at noen av de andre var rasister.
+Hva viser fortellingen om **uenighetsfellesskap**? # Man kan samarbeide uten å være enige om alt # Man må være enige før man kan møtes|Den som gir seg, har tapt|Naboer bør ha samme religion # De ble ikke enige om alt, men planlegger en åpen dag sammen.` }],
+  Q: `1 # Hva betyr det å ta en annens **perspektiv**? # Å prøve å se saken fra den andres ståsted # Å si seg enig for husfredens skyld|Å ta bilde fra en annen vinkel|Å få den andre til å skifte mening # Du kan forstå uten å være enig.
+1 # Hva er en **fordom**? # En mening om noen før du kjenner dem # En dom i en rettssak|En regel i en hellig bok|En god gjetning som alltid stemmer # Ordet betyr bokstavelig en dom på forhånd.
+1 # Hva er et **kompromiss**? # Alle gir og får litt # Den sterkeste bestemmer|Ingen får det de vil|Man slår mynt og kron # Et kompromiss kan gjøre at folk kan leve sammen selv om de er uenige.
+1 # Hva er et godt første svar når noen sier noe du er uenig i? # «Hva mener du med det?» # «Det er det dummeste jeg har hørt.»|«Spør en voksen i stedet.»|«Alle er uenige med deg.» # Spør først, så vet du hva du svarer på.
+1 # Hva er målet med en **dialog**? # Å forstå hverandre bedre # Å finne en vinner|Å skremme motparten|Å få siste ord # I bildet sitter alle i en ring. Hvorfor er det lurt? # b:samtale
+1 # Hva betyr **toleranse**? # Å godta at andre er annerledes # Å like alle like godt|Å gi etter for den som roper høyest|Å slutte å ha egne meninger # Man kan være tolerant og samtidig være uenig.
+2 # Hva er et **skråplan** i en diskusjon? # Å påstå at ett lite steg ender i katastrofe # Å snakke mens man går nedover|Å starte med det viktigste argumentet|Å la være å svare på et spørsmål # «Tillater vi dette, blir snart alt lov.» Sammenhengen må begrunnes, ellers er det en tankefeil.
+2 # Hva arbeider **Samarbeidsrådet for tros- og livssynssamfunn** med? # Dialog og likebehandling mellom livssyn # Å slå sammen alle religioner til én|Å bestemme hvem som får være prest|Å samle inn penger til én kirke # Rådet ble stiftet i 1996. Medlemmene er blant annet kristne, muslimske, jødiske, buddhistiske og humanistiske samfunn.
+2 # Hva er **etnosentrisme**? # Å bruke sin egen kultur som fasit for alle andre # Å være veldig glad i sentrum av byen|Å mene at alle kulturer er helt like|Å reise til så mange land som mulig # «Der spiser de rart» sier mest om hva den som snakker, er vant til.
+2 # Når er uenigheten om **begreper**? # Når to bruker samme ord om ulike ting # Når to leser ulike aviser|Når ingen vil høre på den andre|Når det finnes et tall som avgjør # «Er yoga religion?» kommer an på hva man mener med religion.
+2 # Hvorfor er **«Alle vet jo at …»** en dårlig start på et argument? # Det gjør det vanskelig å være uenig uten å virke dum # Det er alltid stavet feil|Det er for mange ord i setningen|Det kan bare brukes i en gudstjeneste # At mange mener noe, beviser heller ikke at det er sant.
+2 # Hva kan du si når du trenger tid i en diskusjon? # «Det må jeg tenke på før jeg svarer.» # «Du vant, og jeg gir meg for alltid.»|«Nå snakker vi om noe helt annet.»|«Det der sa jeg egentlig aldri.» # Å tenke seg om er ikke å tape. Det viser at du tar saken på alvor.
+3 # Hvorfor blir din egen mening bedre av å møte det **sterkeste** motargumentet? # Du oppdager svakheter og kan gjøre begrunnelsen bedre # Du får vist at motparten er dårlig til å tenke|Du slipper å ha en egen begrunnelse|Du kan gjenta det samme litt høyere # John Stuart Mill skrev at den som bare kjenner sin egen side av saken, kjenner lite til den.
+3 # To elever er uenige om hijab i politiet. Den ene sier «nøytralitet», den andre «mangfold». Hva er de uenige om? # Hvilken verdi som veier tyngst # Hva som står i Koranen om politiet|Hvor mange som jobber i politiet|Hvordan man staver ordet hijab # Begge verdiene er gode. Derfor må de veies, ikke bare slås opp.
+3 # Hvorfor er det problematisk å spørre: «Hva mener **muslimer** om dette, Fatima?» # Én person kan ikke svare for nesten to milliarder # Fatima vet sikkert ikke hva islam er|Man bør aldri stille spørsmål om religion|Spørsmålet er for lett for tiende trinn # Spør heller: «Hva tenker du?» Da får hun være seg selv.
+3 # Hva er forskjellen på å være **respektfull** og å være **enig**? # Respekt gjelder personen, enighet gjelder meningen # Respekt er det man føler, enighet det man sier høyt|Respekt gjelder eldre, enighet gjelder venner|Det er to ord for det samme # Du kan si «jeg er helt uenig» på en respektfull måte.
+3 # Hva er en god måte å vise at du har **lyttet**? # Å gjengi poenget med egne ord # Å nikke mens du ser på mobilen|Å avbryte når du er enig|Å si det samme som du sa i sted # Da får den andre rettet deg hvis du har misforstått.
+3 # Når er det riktig å **avslutte** en diskusjon? # Når den er blitt til hets eller trusler # Når den andre har et godt poeng|Når du oppdager at du tok feil|Når dere er uenige om en verdi # Å gå er ikke å gi opp. Hets skal ikke behandles som et vanlig argument.
+4 # «Sannheten ligger alltid midt imellom.» Hvorfor er det **feil**? # Noen ganger har den ene siden rett # Sannheten ligger alltid lengst til venstre|Det finnes ingen sannhet om noe|Midten er vanskelig å måle # Hvis én sier at holocaust skjedde og en annen nekter, er ikke svaret at det skjedde halvveis. Holocaust er et av de best dokumenterte folkemordene i historien.
+4 # En dypt troende og en ateist skal lage et innlegg sammen om klima. Hva er en god strategi? # Begynne med det de er enige om, og vise ulike begrunnelser # Bli enige om Gud finnes før de begynner|La ateisten skrive fakta og den troende tegne|Skjule at de tror forskjellig # Den ene kan snakke om skaperverket, den andre om ansvar for barna våre. Kravet kan være det samme.
+4 # Hva er mest **krevende** med å forstå en som er vokst opp i en helt annen kultur? # At vi ofte ikke ser vår egen kultur # At alle andre kulturer er hemmelige|At mennesker ikke kan forstå hverandre|At man må bo der i ti år først # Det som er vanlig for oss, virker nøytralt. Først når noen gjør det annerledes, oppdager vi det.
+4 # En i klassen sier noe fordomsfullt om jøder. Hva er det beste svaret? # Si tydelig at det er galt, og spør hvor påstanden kommer fra # Le litt, så stemningen ikke blir dårlig|Svare med en fordom om ham|Vente til han har gått, og så si det til noen # Da er du klar om saken og åpner likevel for at han kan lære. En lærer bør også få vite det.
+4 # Hva skiller en **velvillig** tolkning fra å **pynte på** det noen sier? # Den velvillige kan den andre kjenne seg igjen i # Den velvillige er alltid lengre og penere|Den velvillige sier det motsatte|Det er ingen forskjell # Poenget er å treffe det beste i det den andre *faktisk* mener.
+4 # Hvorfor er **makt** viktig når et flertall og et mindretall skal ha dialog? # Flertallet kan bestemme uten at mindretallet blir hørt # Mindretallet har alltid rett i slike saker|Flertallet har ingen meninger selv|Makt finnes bare mellom land # Hvem bestemte tema, sted og språk? Slike valg påvirker samtalen.
+5 # «Jeg respekterer troen din, men jeg mener at omskjæring av små barn er galt.» Hva er den beste vurderingen av utsagnet? # Det skiller mellom person og syn og åpner for svar # Det er hets, for man kan ikke kritisere et ritual|Det er selvmotsigende, for respekt krever enighet|Det er meningsløst, for det mangler tall # Mottakeren kan likevel oppleve det sårt. Derfor er tonen og viljen til å lytte viktig.
+5 # Du møter et argument som du ikke klarer å svare på. Hva er mest **redelig**? # Si at det er et godt poeng som du må tenke mer på # Bytte tema før noen merker det|Angripe måten det ble sagt på|Si at spørsmålet egentlig er uviktig # Redelighet er å være ærlig om styrken i andres argumenter.
+5 # To elever er uenige om en hellig tekst er kvinnefiendtlig. Hvilket spørsmål bringer dem **videre**? # Hvem har tolket teksten slik, og hvilke andre tolkninger finnes? # Hvem av dere har lest teksten flest ganger?|Hvorfor er du alltid så negativ?|Skal vi stemme over hva teksten betyr? # Spørsmålet gir nytt stoff til samtalen og viser variasjon i tradisjonen.
+5 # Er det noen gang riktig **ikke** å ta den andres perspektiv? # Vi bør prøve å forstå, men det betyr ikke å gi hatet en talerstol # Ja, vi bør bare forstå dem vi er enige med|Nei, alle meninger må få like mye plass overalt|Ja, det er alltid bortkastet tid # Å forstå hvorfor noen hater, kan hjelpe oss å stoppe det. Det er noe annet enn å spre budskapet.
+5 # Hva er en god **selvkritisk** setning i en muntlig prøve? # «Jeg er selv vokst opp uten religion, og det kan ha preget valget av eksempler.» # «Jeg er nok ikke så flink, så dere trenger ikke høre etter.»|«Jeg har bare brukt kilder som sier det samme som meg.»|«Jeg har ingen perspektiver, så jeg er helt nøytral.» # Å se sitt eget ståsted er noe annet enn å gjøre seg liten.`,
+  RA: `angriper personen # personangrep # stråmann|skråplan|kompromiss
+vrir på det du sa # stråmann # personangrep|skråplan|dialog
+«snart er alt lov» # skråplan # stråmann|personangrep|kompromiss
+mål: å forstå # dialog # debatt|propaganda|reklame
+mål: å overbevise # debatt # dialog|meditasjon|bønn
+alle gir litt # kompromiss # veto|dogme|personangrep
+mening før du vet # fordom # fakta|dialog|toleranse
+egen kultur som fasit # etnosentrisme # toleranse|empati|dialog
+uenige, men sammen # uenighetsfellesskap # ekkokammer|monolog|sensur
+godta det som er annerledes # toleranse # fordom|propaganda|sensur`
 });
 }

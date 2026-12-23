@@ -430,7 +430,7 @@ Elektroner i skall # Bohr # Dalton|Thomson|Rutherford`
 /* ============================== PROGRAMMERING I NATURFAG ============================== */
 const IN = "    ", pt = x => String(rund(x, 6)), skriv = (...l) => l.map(x => typeof x === "number" ? pt(x) : x);
 Object.assign(FIG, {
-  p9snitt: () => F.kode(["temp = [21.5, 22.0, 21.8, 22.3]", "total = 0", "for t in temp:", IN + "total = total + t", "snitt = total / len(temp)", "print(snitt)"], { ut: "21.9" }),
+  p9snitt: () => F.kode(["temp = [21.5, 22, 21, 22.3]", "total = 0", "for t in temp:", IN + "total = total + t", "snitt = total / len(temp)", "print(snitt)"], { ut: "21.7" }),
   p9lys: () => F.kode(["hoyde = 20", "time = 0", "while hoyde > 0:", IN + "hoyde = hoyde - 2.5", IN + "time = time + 1", "print(time)"], { ut: "8" }),
   p9bakt: () => F.kode(["antall = 100", "for time in range(5):", IN + "antall = antall * 2", "print(antall)"], { ut: "3200" }),
   p9bakt0: () => F.kode(["antall = 100", "for time in range(5):", IN + "antall = antall * 2", "print(antall)"]), p9lys0: () => F.kode(["hoyde = 20", "time = 0", "while hoyde > 0:", IN + "hoyde = hoyde - 2.5", IN + "time = time + 1", "print(time)"]),
@@ -438,7 +438,7 @@ Object.assign(FIG, {
   p9logg: () => F.kode(["import time", "for i in range(10):", IN + "t = les_temperatur()", IN + "print(i * 60, t)", IN + "time.sleep(60)"], { ut: ["0 21.4", "60 21.9", "120 22.5", "…"] }),
   p9alarm: () => F.kode(["t = les_temperatur()", "if t > 8:", IN + "print(\"For varmt\")", "elif t < 2:", IN + "print(\"For kaldt\")", "else:", IN + "print(\"Passe\")"]),
   p9feil: () => F.kode(["antall = 100", "for time in range(5):", IN + "antall = antall * 2", IN + "time = time + 1", "print(time)"]),
-  p9kast: () => F.kode(["import random", "kron = 0", "for i in range(1000):", IN + "if random.randint(0, 1) == 1:", IN + IN + "kron = kron + 1", "print(kron)"], { ut: "507" }),
+  p9kast: () => F.kode(["from random import randint", "kron = 0", "for i in range(1000):", IN + "if randint(0, 1) == 1:", IN + IN + "kron = kron + 1", "print(kron)"], { ut: "507" }),
   p9nedbryt: () => F.kode(["mengde = 80", "tid = 0", "while mengde > 5:", IN + "mengde = mengde / 2", IN + "tid = tid + 3", "print(tid)"]),
   p9for: () => F.kode(["fart = 0", "for s in range(4):", IN + "fart = fart + 9.8", "print(fart)"]),
   p9flyt: () => F.flyt(["Mål", "Sammenlign", "Bestem", "Gjør noe"], { ring: true, farger: ["bla", "lilla", "oransje", "gronn"] })
@@ -476,7 +476,7 @@ lag({
     { t: "Men bakterier i en skål går tom for mat. **Da må modellen forbedres.** Med to linjer til får den en øvre grense. Slik jobber forskere: enkel modell først, sammenlign med virkeligheten, og legg til det som mangler.", f: FIG.p9grense() },
     { t: "Med en liten datamaskin og en **sensor** kan programmet måle selv. *les_temperatur()* står her for det sensoren gir. *time.sleep(60)* betyr vent 60 sekunder. Å samle målinger slik heter **datalogging**.", f: FIG.p9logg() },
     { t: "Med *if*, *elif* og *else* kan programmet **bestemme** noe ut fra målingen. Dette passer på et kjøleskap. Bare den første grenen som er sann, kjøres.", f: FIG.p9alarm() },
-    { t: "Mye i naturen er **tilfeldig**. Da lar vi programmet trekke tall. *random.randint(0, 1)* gir 0 eller 1, som et kast med en mynt. Svaret blir litt ulikt hver gang du kjører programmet. Derfor kjører forskere simuleringen mange ganger og ser på gjennomsnittet og spredningen.", f: FIG.p9kast() },
+    { t: "Mye i naturen er **tilfeldig**. Da lar vi programmet trekke tall. *randint(0, 1)* gir 0 eller 1, som et kast med en mynt. Svaret blir litt ulikt hver gang du kjører programmet. Derfor kjører forskere simuleringen mange ganger og ser på gjennomsnittet og spredningen.", f: FIG.p9kast() },
     { t: "**Vanlig misforståelse:** «Datamaskinen sier det, altså er det riktig.» Et program gjør nøyaktig det som står i koden, også når koden er feil. Test alltid med tall du kan regne ut selv. Da finner du feilen.", f: FIG.p9flyt() }
   ],
   Q: `1 # Hva betyr det å **simulere** noe? # Å etterligne det med en modell # Å måle det med en sensor|Å skrive det i en rapport|Å gjøre det i virkeligheten # En simulering er en etterligning i et program, for eksempel av vær eller bakterievekst.
@@ -495,7 +495,7 @@ lag({
 2 # Hvorfor simulerer forskere jordskjelv i stedet for å lage ekte? # Det er tryggere, billigere og kan gjentas # Simuleringer er helt nøyaktige|Ekte jordskjelv finnes ikke lenger|Det gir større ødeleggelser # Simulering brukes når virkeligheten er farlig, dyr, stor eller langsom.
 2 # Hva gjør den gule linja i programmet? # Sjekker om antallet er blitt for stort # Dobler antallet en gang til|Avslutter hele programmet|Teller hvor mange timer som er gått # Er antallet over 1000, settes det tilbake til 1000. Det er bæreevnen i modellen. # Hva betyr if? # p9grense
 3 # Hva mangler i modellen *antall = antall * 2* når den brukes for lang tid? # At maten tar slutt # At bakterier deler seg|At antallet øker|At tiden går # Uten grense blir tallet umulig stort. En ekte kultur flater ut.
-3 # Programmet kaster kron og mynt 1000 ganger. Hvorfor blir svaret ulikt hver gang? # Tallene trekkes tilfeldig # Programmet har en feil|Løkka går et ulikt antall runder|Variabelen kron starter på et nytt tall # random gir tilfeldige tall. Svaret ligger nær 500, men er sjelden akkurat 500. # Hva gjør random? # p9kast
+3 # Programmet kaster kron og mynt 1000 ganger. Hvorfor blir svaret ulikt hver gang? # Tallene trekkes tilfeldig # Programmet har en feil|Løkka går et ulikt antall runder|Variabelen kron starter på et nytt tall # randint gir tilfeldige heltall. Svaret ligger nær 500, men er sjelden akkurat 500. # Hva gjør randint? # p9kast
 3 # Hva er den enkleste måten å teste et program for gjennomsnitt på? # Bruke tall du kan regne ut selv # Bruke så mange tall som mulig|Kjøre det to ganger med samme tall|Se om koden er lang nok # Prøv med 2, 4 og 6. Skriver programmet 4, er det et godt tegn.
 3 # Programmet skal lagre tid og temperatur. Hvorfor er det lurt å lagre begge? # Da kan man lage en graf over tid # Da blir temperaturen mer nøyaktig|Da bruker programmet mindre strøm|Da slipper man enheter # Uten tidspunktet vet vi ikke når hver måling ble gjort, og da kan vi ikke se utviklingen.
 3 # Hva er riktig om linja *fart = fart + 9.8*? # Den nye farten er den gamle pluss 9,8 # Farten er alltid 9,8|Linja er umulig, for ingen tall er lik seg selv pluss noe|Farten blir ganget med 9,8 # Likhetstegnet i kode betyr «sett verdien til». Høyresiden regnes ut først. #  # p9for
