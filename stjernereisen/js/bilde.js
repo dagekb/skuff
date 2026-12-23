@@ -79,7 +79,8 @@ function finnDel(svg, x, y, blant, naer = true) {
 }
 if (typeof document !== "undefined") document.addEventListener("click", e => {
   const u = e.target.closest && e.target.closest(".utf"); if (!u) return; const B = BILDER[u.dataset.bilde], svg = u.querySelector("svg"), t = u.querySelector(".utf-t"); if (!B || !svg.contains(e.target)) return;
-  const egne = u.dataset.tekst ? JSON.parse(u.dataset.tekst) : null, alle = Object.keys(B.deler), kan = egne ? Object.keys(egne) : alle, k = finnDel(svg, e.clientX, e.clientY, kan, !egne || !finnDel(svg, e.clientX, e.clientY, alle, false));   // et trykk midt på en del uten egen tekst skal ikke gi naboen svg.classList.toggle("dempet", !!k); svg.querySelectorAll("[data-d]").forEach(g => g.classList.toggle("pa", g.dataset.d === k || !!k && (B.deler[k][4] || []).includes(g.dataset.d)));
+  // Med egne tekster: et trykk midt på en del uten tekst skal ikke gi naboen
+  const egne = u.dataset.tekst ? JSON.parse(u.dataset.tekst) : null, alle = Object.keys(B.deler), kan = egne ? Object.keys(egne) : alle, k = finnDel(svg, e.clientX, e.clientY, kan, !egne || !finnDel(svg, e.clientX, e.clientY, alle, false)); svg.classList.toggle("dempet", !!k); svg.querySelectorAll("[data-d]").forEach(g => g.classList.toggle("pa", g.dataset.d === k || !!k && (B.deler[k][4] || []).includes(g.dataset.d)));
   if (!k) { t.textContent = "Trykk på delene for å lese hva de er."; return; } const x = egne && egne[k], navn = Array.isArray(x) ? x[0] : B.deler[k][0], om = Array.isArray(x) ? x[1] : x || B.deler[k][3]; t.innerHTML = `<b>${escT(navn.replace(/-?\n/g, m => m[0] === "-" ? "" : " "))}</b>${om ? ": " + escT(om) : ""}`; if (typeof PLING !== "undefined") PLING.trykk(); if (window.STEMME && STEMME.paa() && typeof SI === "function") SI(t.textContent);
 });
 // Feil i et bilde (brukes av tegn-test.js): deler som ikke er tegnet, navn utenfor bildet og navn oppå hverandre

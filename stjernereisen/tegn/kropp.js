@@ -801,7 +801,7 @@ bilde("kroppsdeler", {
     bein: ["bein", [222, 322], [318, 290, "start"], "Du går, løper og hopper med beina."],
     fot: ["fot", [234, 358], [318, 350, "start"], "Du står på føttene."]
   },
-  tegn: h => {
+  tegn: (h, o) => {
     const hud = HUD[2], k = mork(hud, .36), l = lysere(hud, .12), T = "#2fa58c", tk = "#17695a", S = "#3f5fa8", sk = "#243a70", strek = (d, f, kant, w) => bane(d, kant, w + 3.2) + bane(d, f, w), glans = (d, w = 4) => bane(d, "#fff", w, `opacity=".2"`);
     const fot = s => `<g transform="translate(${200 + s * 24} 352)scale(${s} 1)">${h.d("fot", fyll(K([[-9, -10], [9, -10], [12, 0], [24, 9], [27, 17], [18, 21], [-2, 20], [-11, 16], [-11, 2]]), hud, k, 1.7))}${h.d("ta", [[23.5, 13, 4.6], [17.5, 17, 3.9], [11, 18.6, 3.7], [4.6, 19.2, 3.5], [-1.6, 18.6, 3.3]].map(([x, y, r]) => sirk(x, y, r, l, k, 1.3)).join(""))}</g>`;
     const bein = s => `<g transform="translate(200 0)scale(${s} 1)">` + h.d("laar", h.d("bein", fyll(K([[4, 236], [36, 236], [35.5, 262], [32, 286], [31, 298], [34, 314], [33, 332], [31, 350], [16, 350], [14, 332], [10, 314], [11, 298], [9, 286], [5, 262]]), h.lin([l, hud], 0), k, 1.7))) + h.d("kne", oval(20.5, 299, 9, 7.6, l, "", 0) + bane("M13 303Q20 309 28 303", k, 1.6)) + `</g>`;
@@ -809,13 +809,13 @@ bilde("kroppsdeler", {
       h.pynt(fyll("M158 222H242Q246 246 241 274L206 276Q203 262 200 250Q197 262 194 276L159 274Q154 246 158 222Z", h.lin([lysere(S, .2), S, mork(S, .15)]), sk, 1.8) + bane("M200 230V250M166 262Q176 266 188 266M212 266Q226 266 235 262", sk, 1.4, `opacity=".6"`)) +
       h.d("hals", fyll("M187 94H213V120Q200 130 187 120Z", mork(hud, .12), k, 1.6)) +
       // Høyre arm henger ned, venstre arm vinker
-      h.d("arm", strek("M160 136Q146 160 144 184T136 226", hud, k, 17)) + `<g transform="translate(134 236)rotate(188)scale(.72)">${haand(hud, { tommel: -1 })}</g>` +
+      h.d("arm", strek("M160 136Q146 160 144 184T136 226", hud, k, 17)) + h.d("haand", `<g transform="translate(134 236)rotate(188)scale(.72)">${haand(hud, { tommel: -1 })}</g>`) +
       h.d("arm", strek("M240 136Q262 152 274 168Q284 146 287 116", hud, k, 17)) + h.d("haand", `<g transform="translate(289 98)rotate(6)scale(.86)">${haand(hud, { tommel: -1 })}</g>`) + h.d("finger", `<path d="M296 92L300 70" stroke="#fff" stroke-opacity=".01" stroke-width="7"/>`) + h.d("albue", bane("M268 171Q275 177 281 170", k, 1.6)) +
       h.pynt(glans("M141 180Q140 200 135 218", 3.6) + glans("M281 146Q284 132 284 120", 3.6)) +
       // T-skjorten
       h.d("mage", fyll(K([[178, 118], [164, 122], [156, 140], [159, 170], [156, 228, 1], [200, 234], [244, 228, 1], [241, 170], [244, 140], [236, 122], [222, 118], [200, 126]]), h.lin([lysere(T, .22), T, mork(T, .12)]), tk, 1.8) + `<path d="M158.5 176Q200 184 241.5 176V190Q200 198 158.5 190Z" fill="#fff3c9"/>` + bane("M178 118Q200 140 222 118", tk, 2) + bane("M178 117Q200 136 222 117", lysere(T, .45), 1.6)) +
       h.d("skulder", fyll(K([[168, 119], [152, 124], [140, 144], [136, 162], [156, 170], [164, 148]]), h.lin([lysere(T, .3), T]), tk, 1.8)) + h.pynt(fyll(K([[232, 119], [250, 126], [264, 142], [252, 162], [236, 150]]), h.lin([lysere(T, .3), T]), tk, 1.8)) +
-      h.d("haar", "") + `<g transform="translate(200 62)scale(1.04)">${ansikt(h, { hud, haar: HAAR.svart, sveis: "fletter", munn: "glad" })}</g>` +
+      h.d("haar", "") + (o.lys && !["haar", "oye", "nese", "munn", "ore"].some(x => o.lys.includes(x)) ? h.pynt : x => x)(`<g transform="translate(200 62)scale(1.04)">${ansikt(h, { hud, haar: HAAR.svart, sveis: "fletter", munn: "glad" })}</g>`) +
       h.d("haar", `<path d="M166 40Q176 18 200 14Q226 14 236 40Q220 22 200 26Q180 26 166 40Z" fill="#fff" opacity=".01"/>`) + h.d("ore", oval(240, 64, 7, 11, "#fff", "", 0, `opacity=".01"`) + oval(160, 64, 7, 11, "#fff", "", 0, `opacity=".01"`)) + h.d("oye", oval(186, 61, 9, 9, "#fff", "", 0, `opacity=".01"`) + oval(214, 61, 9, 9, "#fff", "", 0, `opacity=".01"`)) + h.d("nese", oval(200, 72, 7, 6, "#fff", "", 0, `opacity=".01"`)) + h.d("munn", oval(200, 86, 14, 8, "#fff", "", 0, `opacity=".01"`));
   }
 });

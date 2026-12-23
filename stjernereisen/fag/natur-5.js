@@ -76,7 +76,7 @@ const FORSOK = [
 ];
 const ROLLER = ["Det vi endrer", "Det vi måler", "Det vi holder likt"];
 const VAR = {
-  e: (n, r) => { const f = r.av(FORSOK); return { type: "valg", sp: `Noen elever lurer på dette:\n\n«${f.q}»\n\nHva skal de **endre** i forsøket?`, svar: stor1(f.e[0]), feil: [f.m, ...r.trekk(f.l, 2).map(x => x[0])].map(stor1), hint: "Hvilken ting spør de om betydningen av?", losning: `De lurer på hva som skjer når ${f.e[0]} er forskjellig. Da er det den de endrer. De måler ${f.m}, og alt annet skal være likt.`, hvis: { [stor1(f.m)]: "Det er resultatet. Det skal de måle, ikke bestemme selv." } }; },
+  e: (n, r) => { const f = r.av(FORSOK); return { type: "valg", sp: `Noen elever lurer på dette:\n\n«${f.q}»\n\nHva skal de **endre** i forsøket?`, svar: stor1(f.e[0]), feil: [f.m, ...r.trekk(f.l, 2).map(x => x[0])].map(stor1), hint: "Hvilken ting spør de om betydningen av?", losning: `De lurer på hva som skjer når ${f.e[0]} er forskjellig. Derfor er det dette de endrer. De måler ${f.m}, og alt annet skal være likt.`, hvis: { [stor1(f.m)]: "Det er resultatet. Det skal de måle, ikke bestemme selv." } }; },
   m: (n, r) => { const f = r.av(FORSOK); return { type: "valg", sp: `Noen elever lurer på dette:\n\n«${f.q}»\n\nHva skal de **måle**?`, svar: stor1(f.m), feil: [f.e[0], ...r.trekk(f.l, 2).map(x => x[0])].map(stor1), hint: "Hva er resultatet som gir svar på spørsmålet?", losning: `Svaret på spørsmålet finner de ved å måle ${f.m}. De endrer ${f.e[0]}.`, hvis: { [stor1(f.e[0])]: "Det er det de endrer. Hva ser de etter når de har endret det?" } }; },
   l: (n, r) => { const f = r.av(FORSOK); return { type: "flervalg", sp: `Noen elever lurer på dette:\n\n«${f.q}»\n\nHva må de holde **likt** hver gang?`, riktige: f.l.slice(0, n < 4 ? 2 : 3).map(x => stor1(x[0])), feil: [f.e[0], f.m].map(stor1), hint: "Ta bort det de endrer, og det de måler. Resten skal være likt.", losning: `De endrer ${f.e[0]}, og de måler ${f.m}. Alt annet som kan påvirke resultatet, må være likt. Ellers vet de ikke hva som ga forskjellen.` }; },
   p: (n, r) => { const f = r.av(FORSOK); return { type: "sorter", sp: `«${f.q}»\n\nHvilken rolle har hver ting i forsøket?`, kurver: ROLLER, ting: r.bland([[stor1(f.e[0]), 0], [stor1(f.m), 1], ...f.l.slice(0, n < 3 ? 2 : 3).map(x => [stor1(x[0]), 2])]), hint: "Finn først det de lurer på betydningen av. Det er det de endrer.", losning: `**Endrer:** ${f.e[0]}.\n**Måler:** ${f.m}.\n**Holder likt:** ${og(f.l.map(x => x[0]))}.` }; },
@@ -85,7 +85,7 @@ const VAR = {
     const f = r.av(FORSOK), feil = r.sjanse(n > 2 ? .7 : .8) ? r.hel(0, 2) : -1, bytt = r.sjanse(.5), rad = [f.e, ...f.l], tab = r.bland(rad).map(x => { const a = x === f.e || x === f.l[feil] ? [x[1], x[2]] : r.sjanse(.5) ? [x[1], x[1]] : [x[2], x[2]]; return [stor1(x[0]), ...(bytt && x === f.e ? [a[1], a[0]] : a)]; });
     const ingen = "Ingenting. Det er rettferdig", valg = [stor1(f.e[0]), ...f.l.map(x => stor1(x[0])), ingen], svar = feil < 0 ? ingen : stor1(f.l[feil][0]);
     return { type: "valg", sp: `«${f.q}»\n\nHer er planen for forsøket. Hva må elevene rette på?`, fig: F.tabell([["", "Oppsett 1", "Oppsett 2"], ...tab]), svar, feil: valg.filter(x => x !== svar).slice(0, 4), hint: "Hvor mange rader er forskjellige? Bare det de vil undersøke, skal være forskjellig.",
-      losning: feil < 0 ? `Bare ${f.e[0]} er forskjellig, og det er nettopp det de vil undersøke. Resten er likt. Forsøket er rettferdig.` : `Både ${f.e[0]} og ${f.l[feil][0]} er forskjellig. Da vet de ikke hva som ga resultatet. De må gjøre ${f.l[feil][0]} lik i begge oppsettene.`,
+      losning: feil < 0 ? `Bare ${f.e[0]} er forskjellig, og det er nettopp det de vil undersøke. Resten er likt. Forsøket er rettferdig.` : `Både ${f.e[0]} og ${f.l[feil][0]} er forskjellig. Da vet de ikke hva som ga resultatet. Den siste må være den samme i begge oppsettene.`,
       hvis: { [stor1(f.e[0])]: "Den skal være forskjellig, for det er den de vil undersøke.", ...(feil < 0 ? {} : { [ingen]: `Se på raden «${stor1(f.l[feil][0])}» en gang til.` }) } };
   },
   // Hvilke to forsøk kan sammenlignes?
@@ -195,7 +195,7 @@ const obsK = kurvene(["Observasjon", "Slutning"], `
 1 # Frøene liker varme bedre enn kulde. # Det er en forklaring på det du telte. # 345
 1 # Lufta i ballongen trekker seg sammen i kulda. # Du målte ballongen. Hva lufta gjør, er en forklaring. # 345
 1 # Isen blir ikke lettere av å smelte. # Det er en regel du trekker ut av målingen på vekta. # 45
-1 # Tunge kuler ruller fortere enn lette. # Det er en regel som må prøves flere ganger. # 45
+1 # Bratte ramper gir alltid større fart. # Det er en regel som må prøves flere ganger. # 45
 `, { sp: "Hva er observasjon, og hva er slutning?", en: t => `${sit(t)}\n\nHva er dette?`, alle: (navn, k) => `Trykk på alle som er **${k ? "slutninger" : "observasjoner"}**.`, hint: "Kan du se, høre, lukte, kjenne eller måle det? Da er det en observasjon." });
 const SPOR = delene("spor", `
 hare # haren # To lange avtrykk ved siden av hverandre og to små etter hverandre bak dem
@@ -554,7 +554,7 @@ const mQ = lesQ(`
 45 # En boks har disse tre merkene. Hvor skal en tom boks med rester leveres? # Der de tar imot farlig avfall # I papiravfallet sammen med esker|I matavfallet, så det råtner bort|I naturen, langt fra husene # Restene er brannfarlige, farlige for helsa og skadelige for naturen. Gjenbruksstasjoner og mange butikker tar imot farlig avfall. # Hva sier merket med treet og fisken? # m_tynner
 45 # To midler gjør komfyren like ren. Det ene har merket under. Det andre har ingen faremerker. Hva er klokest å velge? # Det uten faremerker # Det med merket, for det virker sikkert best ~ De gjør komfyren like ren.|Begge to, blandet i en bøtte ~ Å blande midler kan gi giftig gass.|Det spiller ingen rolle for noen # Når to ting gjør samme jobb, er det lurt å velge det som er minst farlig for deg og for naturen. # Trenger du et farlig middel når et ufarlig gjør jobben? # m_etsende
 45 # En flaske mangler etikett. Bror sier: «Det er ikke noe faremerke på den, så den er trygg.» Hva er feil? # Merket kan ha falt av # Alle flasker uten etikett er giftige ~ Det vet vi ikke.|Faremerker finnes ikke lenger i Norge|Trygge flasker har grønne merker ~ Det finnes ingen grønne «trygg»-merker i dette systemet. # Uten etikett vet vi ikke hva som er i flasken. Da skal vi la den stå og spørre en voksen. # Hva kan ha skjedd med etiketten?
-5 # En klasse finner fem produkter hjemme: tre er etsende, to er brannfarlige, og ett av dem er begge deler. Hvor mange produkter er **bare** etsende? # To # Tre ~ Ett av de tre er også brannfarlig.|Ett|Fem # Tre er etsende, men ett av dem er også brannfarlig. 3 − 1 = 2 er bare etsende. # Tegn fem prikker, og sett ring rundt dem som er etsende.
+5 # En klasse finner fire produkter med faremerke: Tre er etsende, og to er brannfarlige. Ett av dem er altså begge deler. Hvor mange produkter er **bare** etsende? # To # Tre ~ Ett av de tre er også brannfarlig.|Ett|Fire # Tre er etsende, men ett av dem er også brannfarlig. 3 − 1 = 2 er bare etsende. # Tegn fire prikker, og sett ring rundt dem som er etsende.
 5 # Hvorfor er merkene **tegninger** og ikke bare ord? # De kan forstås på alle språk # Tegninger er billigere å trykke enn ord|Voksne liker tegninger bedre enn ord|Det er ikke plass til ord på en flaske ~ På etiketten står det også mye tekst. # Den samme tegningen betyr det samme i mange land. Også små barn og folk som ikke leser språket, blir advart. # Tenk på en turist på ferie i Norge.
 5 # Et stoff er merket med utropstegn. Hva vet du da? # Det kan irritere hud, øyne eller hals # Det er livsfarlig bare å røre ved det ~ Da ville det ha hatt hodeskallen.|Det er helt ufarlig for alle ~ Alle ni merkene advarer om noe.|Det kan eksplodere når som helst # Utropstegnet er en mildere advarsel enn hodeskallen og etsemerket, men du skal likevel være forsiktig. # Det finnes et eget merke for det som er livsfarlig. # m_helsefare
 `), mP = lesP(`
@@ -635,7 +635,7 @@ bord # objektbordet # Her ligger prøven, festet med klemmer
 lampe # lampa # Sender lys opp gjennom prøven
 skrue # grovskruen og finskruen # Gjør bildet skarpt
 `, { o: { alt: "Et mikroskop" }, om: "mikroskopet" });
-const celK = kurvene(["Bare i planteceller", "I både plante- og dyreceller"], `
+const celK = kurvene(["Planteceller, men ikke dyreceller", "Både plante- og dyreceller"], `
 0 # Cellevegg # Dyreceller har bare en myk membran.
 0 # Grønnkorn (kloroplaster) # Dyr lager ikke mat av sollys.
 0 # Én stor vakuole full av vann # Dyreceller kan ha små blærer, men ikke ett så stort rom.
@@ -647,7 +647,7 @@ const celK = kurvene(["Bare i planteceller", "I både plante- og dyreceller"], `
 1 # Mitokondrier # Både planter og dyr må hente energi ut av næringen. # 345
 1 # DNA # Alt levende har en oppskrift i DNA. # 2345
 1 # En hinne som slipper stoffer inn og ut # Det er cellemembranen.
-`, { sp: "Hvor finner du disse delene?", en: t => `Hvor finner du dette?\n\n**${t}**`, alle: (navn, k) => k ? "Hvilke deler finnes i **både** plante- og dyreceller?" : "Hvilke deler finnes **bare** i planteceller?", hint: "Tenk på hva en plante trenger som ikke et dyr trenger." });
+`, { sp: "Hvor finner du disse delene?", en: t => `Hvor finner du dette?\n\n**${t}**`, alle: (navn, k) => k ? "Hvilke deler har **både** planteceller og dyreceller?" : "Hvilke deler har planteceller, men **ikke** dyreceller?", hint: "Tenk på hva en plante trenger som ikke et dyr trenger." });
 const celE = kurvene(["Én celle", "Mange celler", "Ingen celler"], `
 0 # En bakterie # Hele bakterien er én eneste celle.
 0 # Et tøffeldyr # Det er et bittelite vesen av én celle som svømmer i vann. # 2345
@@ -716,7 +716,7 @@ femte({
     { t: "Cellene i kroppen har ulike jobber, og **formen passer til jobben**. Nerveceller er lange og sender beskjeder. Røde blodceller er små og flate og frakter oksygen.", f: F.bilde("celler", { navn: ["nerve", "blod", "muskel", "tarm"] }) },
     { t: "Hvordan vokser du? Ikke ved at cellene blir kjempestore. En celle **deler seg i to**, de to blir fire, og så åtte. En elefant har altså ikke større celler enn en mus. Den har **flere**.", f: FIG.c_del() },
     { t: "Mange like celler danner et **vev**. Flere vev danner et **organ**, som hjertet. Organer som samarbeider, er et **organsystem**. Alt sammen er en **organisme**, for eksempel deg.", f: F.bilde("vev", { navn: true }) },
-    { t: "Husk: **Alt levende har celler.** Alle har membran, og planter og dyr har kjerne. Bare planteceller har cellevegg, grønnkorn og stor vakuole." }
+    { t: "Husk: **Alt levende har celler.** Både planteceller og dyreceller har membran og kjerne. Planteceller har også cellevegg, grønnkorn og stor vakuole. Det har ikke dyreceller." }
   ],
   oppgave: blanding(["abqqktecS", "abABqqktexrM", "qqkABXJtdfrWm", "qqqtXCWfdkVrM", "qqqqtCVdfrWk"], { a: celD.t, A: celD.g, b: celP.t, B: celP.g, C: celP.j, S: celS.t, x: celS.s, X: celS.g, J: celS.j, V: celV.g, W: celV.m, M: celM.t, k: celK.s, c: celK.v, e: celE.s, d: CEL.d, f: CEL.f, m: CEL.m, r: CEL.r, q: spm(celQ, "Alt levende er bygd av celler."), t: sanne(celPs, "Tenk på forskjellen mellom en plantecelle og en dyrecelle.") }),
   rask: raskAv(`
@@ -830,7 +830,7 @@ forvinge # forvingen # Det fremste vingeparet
 const gQ = lesQ(`
 12 # Hva har alle virveldyr som virvelløse dyr ikke har? # Ryggrad # Øyne ~ Fluer har også øyne, og de er virvelløse.|Bein ~ Maur har bein, men ingen ryggrad. Slanger har ryggrad, men ingen bein.|Blod # Ryggraden er bygd av små knokler som heter virvler. Derfor heter det virveldyr. # Kjenn deg på ryggen, midt på.
 12 # Hvilke fem grupper er virveldyrene delt i? # Pattedyr, fugler, fisker, krypdyr og amfibier # Pattedyr, fugler, fisker, insekter og ormer ~ Insekter og ormer har ingen ryggrad.|Fugler, fisker, edderkopper, krypdyr og snegler ~ Edderkopper og snegler har ingen ryggrad.|Ville dyr, husdyr, fugler, fisker og kryp # Alle fem gruppene har ryggrad. Resten av dyrene er virvelløse. # Hvilken liste har bare dyr med ryggrad?
-12 # Hva kjennetegner et pattedyr? # Hår eller pels, og unger som dier # Fjær, nebb og egg med skall ~ Det er en fugl.|Gjeller, finner og skjell ~ Det er en fisk.|Seks bein og tre kroppsdeler ~ Det er et insekt. # «Patte» betyr å die. Alle pattedyr får melk av moren sin. # Se på navnet. Hva betyr «patte»?
+12 # Hva kjennetegner et pattedyr? # Hår eller pels, og unger som dier # Fjær, nebb og egg med skall ~ Det er en fugl.|Gjeller, finner og skjell ~ Det er en fisk.|Seks bein og tre kroppsdeler ~ Det er et insekt. # «Patte» er et gammelt ord for å die. Alle pattedyr får melk av moren sin. # Se på navnet. Hva betyr «patte»?
 12 # Hvor mange bein har et insekt? # 6 # 8 ~ Det har edderkoppen.|10 ~ Det har krabben.|4 ~ Det har mange pattedyr. # Alle insekter har seks bein, og alle sitter på brystet. # Tell beina på en maur.
 123 # Hvorfor er **ikke** edderkoppen et insekt? # Den har åtte bein og to kroppsdeler # Den lager nett, og det kan ikke insekter|Den er giftig, og det er ikke insekter ~ Veps har også gift.|Den er for stor til å være et insekt # Insekter har seks bein, tre kroppsdeler og antenner. Edderkoppen har åtte bein, to kroppsdeler og ingen antenner. # Tell beina. # g_edderkopp
 23 # Hvorfor er spekkhoggeren et pattedyr og ikke en fisk? # Den puster med lunger, og kalven dier # Den er større enn alle fisker|Den lever i vann og har finner ~ Det passer på fisker også.|Den har gjeller, men bruker dem lite ~ Hvaler har ingen gjeller. # Hvalen må opp til overflaten for å puste, og kalven får melk. Da er den et pattedyr. # Hvorfor må hvalen opp til overflaten? # g_spekkhogger
