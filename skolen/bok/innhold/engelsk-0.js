@@ -183,7 +183,7 @@ const D = {};
 |sun;sol;|moon;måne;maane|star;stjerne;|rain;regn;regn|rainbow;regnbue;bue|tree;tre;|flower;blomst;|stone;stein;stein0|barn;låve;|sky;himmel;|dress;kjole;|rope;tau;|ship;skip;|plane;fly;fly|football;fotball;fotball
 |red;rød;c|blue;blå;c|yellow;gul;c|green;grønn;c|orange;oransje;c|pink;rosa;c|purple;lilla;c|black;svart;c|white;hvit;c|brown;brun;c|grey;grå;c
 |one;én;1|two;to;2|three;tre;3|four;fire;4|five;fem;5|six;seks;6|seven;sju;7|eight;åtte;8|nine;ni;9|ten;ti;10
-|happy;glad;f|sad;lei meg;f|angry;sint;f|scared;redd;f|tired;trøtt;f|surprised;overrasket;f|hungry;sulten;f|thirsty;tørst;f|cold;kald;f|hot;varm;f|ill;syk;f
+|happy;glad;f|sad;lei seg;f|angry;sint;f|scared;redd;f|tired;trøtt;f|surprised;overrasket;f|hungry;sulten;f|thirsty;tørst;f|cold;kald;f|hot;varm;f|ill;syk;f
 |jump;hopp;g|clap;klapp;g|stop;stopp;g|run;løp;g|sleep;sov;g|wave;vink;g|dance;dans;g|sit down;sett deg;g|eat;spis;g|stand up;reis deg;g|swim;svøm;g|drink;drikk;g|sing;syng;g|climb;klatre;g|turn around;snu deg rundt;g|walk;gå;g|read;les;g|kick;spark;g`
   .replace(/\n/g, "").split("|").forEach(l => { const [w, n, b] = l.split(";"), k = D[w] ? w + " (colour)" : w; if (b === "c") { D[w === "orange" ? "orange (colour)" : w] = { no: n, b: flekk(w) }; return; } D[k] = { no: n, b: b === "f" ? ansikt(w) : b === "g" ? () => { const u = GP[w](), s = /climb/.test(w) ? .52 : /sleep|run/.test(w) ? .5 : .56; return G(w === "run" ? 6 : w === "stop" ? -16 : w === "kick" ? -8 : /sit|stand/.test(w) ? -6 : 0, w === "swim" ? 14 : w === "sleep" ? 30 : 42, s, u); } : /^\d+$/.test(b) ? tall(b) : b || w }; });
 Object.assign(T, { parrot: () => G(0, 42, .68, pick({ munn: "aapen" })), dbuss: () => G(0, 42, .31, dbuss()), sel: () => BILDE.sel(), nese2: () => P("M-6 -42C-8 -16 -22 0 -28 18C-32 34 -16 40 -8 32C-4 42 12 42 16 32C24 40 38 32 32 16C26 0 14 -16 12 -42", "#e9b48f") + C(-12, 28, 3.6, S, 0) + C(18, 28, 3.6, S, 0), stein0: () => P("M-44 42C-46 16 -26 -4 4 -4C34 -4 50 20 43 42Z", GRA) + P("M-20 12Q-6 2 10 8M14 26Q22 22 28 28", "none", 2.2), head: folk({ hud: "#d7a172", haar: "#2e2320", fris: "kort" }, { munn: "smil" }, 1.25), mum: folk(MUM, {}, 1.2), dad: folk(DAD, {}, 1.2), sister: folk(SIS, {}, 1.12), brother: folk(BRO, {}, 1.12), baby, grandma: folk(GMA, { munn: "smil" }, 1.2), grandpa: folk(GPA, { munn: "smil" }, 1.2) });
@@ -247,7 +247,7 @@ const dagen = () => serie([
   (w, h) => rom(w, h, 290, "#e3f1fb") + R(40, 60, 130, 236, HV, 4) + R(52, 72, 106, 224, "#8fd08a", 2) + barn("leo", 106, 336, { munn: "ler", h: [48, -126] }, 1.25) + barn("omar", 390, 340, { munn: "ler", v: [-50, -126] }, 1.25) + G(268, 336, .95, pick({ v: "ut", munn: "aapen" })) + si(280, 34, "Hello!", { til: [-6, 100], s: 44 }),
   (w, h) => bg(w, h, "#c9ebfb", "#a8d58e", 270) + G(400, 268, .8, hus({ farge: "#ffcf5a" })) + G(60, 272, .7, tre()) + barn("leo", 130, 330, { munn: "smil", v: [-46, -128] }, 1.25) + G(290, 322, 1.05, pick({ v: ["ned", "opp"], munn: "aapen" })) + si(290, 22, "Goodbye!", { til: [0, 90], s: 44 }),
   (w, h) => rom(w, h, 270, "#4f5a8f", "#6f6790") + vindu(300, 40, 160, 150, `<rect x="300" y="40" width="160" height="150" fill="#27305e"/>` + bilde(370, 110, "moon", 1) + C(430, 80, 3, GUL, 0) + C(330, 150, 3, GUL, 0)) + senge(150, 330, 1.35, G(-46, -66, .92, hode(FOLK.omar, { munn: "smil", oye: "lukket" })) + P("M-20 -30C-10 -70 66 -66 96 -32V-14H-20Z", RØD)) + G(350, 330, .95, pick({ oye: "trott", munn: "aapen" })) + si(206, 26, "Good night!", { til: [100, 130], s: 36 })
-], { h: 268 });
+], { h: 348 });
 const vinker = () => scene(1000, 400, bg(1000, 400, "#dff2ff", "#a8d58e", 300) + [["leo", { munn: "ler", h: [48, -128] }], ["mira", { munn: "smil" }], ["una", { munn: "ler", v: [-48, -128] }], ["omar", { munn: "smil", v: [-26, -62], h: [26, -62] }], [FOLK.nabo, { munn: "ler", h: [52, -166] }]].map(([n, o], i) => barn(n, 110 + i * 195, 384, o, i === 4 ? 1.35 : 1.55)).join(""), "Fem personer. Tre av dem vinker");
 const dognet = () => serie([
   (w, h) => bg(w, h, "#bfe6fa", "#a8d58e", h - 60) + G(w / 2, h - 90, 1.7, sol(38)) + `<rect y="${h - 60}" width="${w}" height="60" fill="#a8d58e"/><path d="M0 ${h - 60}H${w}" stroke="${S}" stroke-width="2.4"/>` + G(60, h - 56, .5, hus()),
@@ -267,14 +267,14 @@ const rekkefolge = () => serie([
 
 /* 1B */
 const likt = () => felt([["banana", "Banana!"], ["ball", "Ball!"], ["hand", "Hand!"]].map(([w, t]) => d => bilde(d * .3, 214, w, 1.35) + G(d * .76, 262, .98, pick({ v: [6, -40], munn: "aapen", se: -2 })) + si(d * .55, 18, t, { til: [44, 62], s: 40 })), { h: 280, f: ["#fdf0d3", "#e3f1fb", "#e6f4df"] });
-const lure = l => felt(l.map(([n, w]) => d => bilde(d * .25, 118, n, 1.3) + bilde(d * .75, 118, w, 1.3) + ST(`M${d * .25 - 58} 60L${d * .25 + 58} 176M${d * .25 + 58} 60L${d * .25 - 58} 176`, RØD, 8) + ST(`M${d * .75 + 18} 194l14 16l28 -38`, GRO, 9) + ST(`M${d / 2} 30V210`, "#d9dce8", 2.4)), { h: 232 });
+const lure = l => felt(l.map(([n, w]) => d => bilde(d * .25, 118, n, 1.3) + bilde(d * .75, 118, w, 1.3) + ST(`M${d * .25 - 58} 60L${d * .25 + 58} 176M${d * .25 + 58} 60L${d * .25 - 58} 176`, RØD, 8) + ST(`M${d * .75 + 18} 194l14 16l28 -38`, GRO, 9) + ST(`M${d / 2} 30V206`, "#d9dce8", 2.4)), { h: 222 });
 const barnE = () => G(-20, 44, .52, person0("leo")) + G(22, 44, .52, person0("una")), person0 = n => V.person(n, { munn: "smil" });
 const giftN = () => P("M-14 -26V-40H14V-26C34 -18 36 6 34 34Q32 44 22 44H-22Q-32 44 -34 34C-36 6 -34 -18 -14 -26Z", "#9cc98a") + R(-16, -48, 32, 12, "#5b3b24", 3) + C(0, 8, 15, HV, 2.4) + C(-6, 5, 4, S, 0) + C(6, 5, 4, S, 0) + R(-8, 19, 16, 9, HV, 2, 2.2) + P("M-2 20V27M3 20V27", "none", 1.6) + P("M0 10L-2 14H2Z", S, 0);
 const skyN = () => G(0, 6, 1, sky(HV, 3)), ropeN = () => G(0, 14, 1.15, hode(FOLK.mira, { munn: "o", oye: "lukket" }) + fart(["M34 8L48 2", "M34 18H50", "M32 28L46 36"], RØD)), dressN = () => P("M-14 -42H14L34 -32L42 40H20V-10L18 42H4L0 4L-4 42H-18L-20 -10V40H-42L-34 -32Z", "#5b6fb0") + P("M-14 -42L0 -14L14 -42L6 -42L0 -34L-6 -42Z", HV, 2.4) + P("M0 -30L-5 -14L0 0L5 -14Z", RØD, 2);
 const bingo = () => helside(rad(["banana", "cat", "hand", "house", "fish", "ball", "milk", "ring", "guitar"], { kol: 3, h: 290, s: 2.2 }));
 const farge2 = () => felt(["fish", "dog", "arm", "bird", "moon", "tomato"].map(n => d => bilde(d * .34, 105, n, 1.5) + R(d * .68, 62, 76, 70, HV, 10, 3)), { h: 184, kol: 3 });
 const lureRing = () => ring([[barnE, "barn"], [skyN, "sky"], ["dress", dressN], [giftN, "gift"], ["rope", ropeN]], { h: 98, s: .9 });
-const halvt = () => ring([["ball", "banana", "cat"], ["elephant", "egg", "lion"], ["puzzle", "penguin", "pizza"], ["guitar", "gift", "cat"]], { h: 106, s: .98 });
+const halvt = () => ring([["ball", "banana", "cat"], ["elephant", "egg", "lion"], ["puzzle", "penguin", "pizza"], ["guitar", "grandma", "cat"]], { h: 106, s: .98 });
 
 /* 1C */
 const humor = () => felt(["happy", "sad", "angry", "scared", "tired", "hungry", "thirsty", "cold", "hot", "ill"].map(w => d => G(d / 2, 104, 1.62, ansikt(w)()) + TX(d / 2, 214, w, { s: 38 })), { kol: 5, h: 234, f: ["#fdf0d3", "#e3f1fb", "#fbe3e0", "#ece4fa", "#e6f4df"] });
@@ -301,7 +301,7 @@ const stua = () => helside(scene(1000, 1330, rom(1000, 1160, 690, "#fbe6bf", "#d
   + strimmel(["cat", "banana", "ball", "ring", "fish", "mouse", "guitar", "robot"], 1160), "Stua til Omar. Pickle gjemmer seg bak gardinen"));
 const leter = () => serie([
   (w, h) => rom(w, h, h - 70, "#e3f1fb") + staar(w * .3, h - 24, "bed", 2) + G(w * .24, h - 18, .5, V.pic("sock")().split("#29b3a4").join(HEX.green).split(TUR).join(HEX.green)) + barn("mira", w * .78, h - 14, { munn: "o", se: -3 }, 1.15),
-  (w, h) => rom(w, h, h - 70, "#fdf0d3") + staar(w * .3, h - 20, "suitcase", 1.5) + G(w * .3, h - 104, .6, sky(HEX.green, 3)) + barn("una", w * .76, h - 14, { munn: "o", se: -3 }, 1.15),
+  (w, h) => rom(w, h, h - 70, "#fdf0d3") + staar(w * .3, h - 20, "suitcase", 1.5) + G(w * .3, h - 118, .8, V.pic("hat")().split("#4a4470").join(HEX.green)) + barn("una", w * .76, h - 14, { munn: "o", se: -3 }, 1.15),
   (w, h) => rom(w, h, h - 70, "#fbe3ec") + staar(w * .34, h - 20, "umbrella", 1.6, { snu: -20 }) + staar(w * .3, h - 18, "frog", .9) + barn("leo", w * .8, h - 14, { munn: "ler", se: -3 }, 1.15)], { h: 330, kol: 3, tall: false });
 return { leter, rekke, utsikt, forside, balkong, dagen, vinker, naar, takk, rekkefolge, likt, lure, barnE, skyN, dressN, giftN, ropeN, bingo, farge2, lureRing, halvt, humor, sulten, trenger, utenMunn, ikke, hvorfor, strimmel, stua, dognet };
 }
@@ -326,7 +326,7 @@ bok("engelsk-0", {
           { regel: "- ~Hello!~ eller ~Hi!~ Hei!\n- ~Goodbye!~ eller ~Bye-bye!~ Ha det!\n- ~Good morning!~ God morgen!\n- ~Good night!~ God natt!\n- ~Thank you!~ Takk!\n- ~Sorry!~ Unnskyld!", navn: "Si det sammen" },
           voksen("Vink hver gang dere sier ~hello~ og ~goodbye~. Legg hodet på hendene når dere sier ~good night~. Da husker kroppen ordet.\n\n**Pickle** sier dere omtrent som «pikkel».\n\n**Th** i ~thank you~ er en ny lyd. Legg tungespissen lett mellom tennene, og blås. Kjenner du luft på fingeren? Da er det riktig. Får ikke barnet det til, er det helt vanlig. Mange femåringer i England strever også med den."),
           { gjor: "Én gjemmer seg bak et teppe eller en dør. De andre sier ~Goodbye!~ og vinker.\n\nSå hopper den som gjemte seg, fram og roper ~Hello!~ Hvor mange ganger kan dere gjøre det før noen begynner å le?", navn: "Borte, borte, hello!" },
-          { les: "Twinkle, twinkle, little star", tekst: "~Twinkle, twinkle, little star,~\n~How I wonder what you are!~\n~Up above the world so high,~\n~Like a diamond in the sky.~\n~Twinkle, twinkle, little star,~\n~How I wonder what you are!~", av: "Jane Taylor, 1806. Melodien er en gammel fransk vise. Dere kjenner den fra «Blinke, blinke, stjernelill».", dikt: true, f: fig(1000, 420, `<rect width="1000" height="420" rx="20" fill="#27305e"/>` + [[90, 90, .6], [200, 230, .4], [320, 80, .5], [110, 330, .46], [320, 320, .34], [660, 70, .44], [780, 200, .6], [910, 90, .5], [690, 330, .4], [900, 320, .5]].map(([x, y, s]) => bilde(x, y, "star", s)).join("") + G(495, 396, 2.3, pick({ v: "opp", munn: "gaper", oye: "lukket" })), "Pickle synger under stjernene") },
+          { les: "Twinkle, twinkle, little star", tekst: "~Twinkle, twinkle, little star,~\n~How I wonder what you are!~\n~Up above the world so high,~\n~Like a diamond in the sky.~\n~Twinkle, twinkle, little star,~\n~How I wonder what you are!~", av: "Jane Taylor, 1806. Melodien er en gammel fransk vise. Kanskje kjenner dere den fra «Blinke, blinke, stjernelill».", dikt: true, f: fig(1000, 420, `<rect width="1000" height="420" rx="20" fill="#27305e"/>` + [[90, 90, .6], [200, 230, .4], [320, 80, .5], [110, 330, .46], [320, 320, .34], [660, 70, .44], [780, 200, .6], [910, 90, .5], [690, 330, .4], [900, 320, .5]].map(([x, y, s]) => bilde(x, y, "star", s)).join("") + G(495, 396, 2.3, pick({ v: "opp", munn: "gaper", oye: "lukket" })), "Pickle synger under stjernene") },
           voksen("Rist på fingrene når stjernene blinker, pek opp på ~up above~, og form en diamant med hendene på ~diamond~. Sangen handler om en liten stjerne som blinker høyt over verden.", "Slik gjør dere det")
         ],
         oppg: [
@@ -334,7 +334,7 @@ bok("engelsk-0", {
           O(2, hoyt("Sol eller måne? Pek på bildet som passer, og sett ring.", "~Good night!~", "~Good morning!~", "~Good night! Sleep tight!~"), B.naar(), "1 måne, 2 sol, 3 måne. ~Sleep tight~ betyr «sov godt»."),
           O(3, "Når sier du ~Thank you!~? Sett ring. Når sier du ~Sorry!~? Sett kryss.", B.takk(), "~Thank you!~ passer til gaven og isen. ~Sorry!~ passer når Mira velter saften, og når Una tråkker katten på halen."),
           O(4, "Dagen til Pickle er blitt helt rotete! Hva kommer først? Skriv tallene 1, 2, 3 og 4, eller sett prikker. Si det Pickle sier på hvert bilde.", B.rekkefolge(), "Morgen: ~Good morning!~ Leo kommer: ~Hello!~ Leo går: ~Goodbye!~ Kveld: ~Good night!~"),
-          O(5, "Hvem vil du si ~Hello!~ til i dag? Tegn dem. Du kan ta med en nabo, en hund eller månen. Gå og si det til så mange du kan!", tegn(470, "Hello!"), "Tegningen er din. Telte dere hvor mange dere hilste på?")
+          O(5, "Hvem vil du si ~Hello!~ til i dag? Tegn dem. Du kan ta med en nabo, en hund eller månen. Gå og si det til så mange du kan!", tegn(330, "Hello!"), "Tegningen er din. Telte dere hvor mange dere hilste på?")
         ] },
       { navn: "Ord du kan fra før", ferd: ["e0-likt"], antall: 0,
         inn: [
@@ -342,15 +342,15 @@ bok("engelsk-0", {
           { f: B.likt() },
           "Engelsk og norsk er i slekt, nesten som søskenbarn. Derfor er mange ord like. Si dem sammen, først på engelsk og så på norsk:",
           { f: kort("cat fish mouse house book hand foot arm moon ship", { kol: 5 }) }, { f: kort("milk egg tomato shoe ring sofa guitar robot lamp apple", { kol: 5 }) },
-          { gjor: "Gå rundt hjemme og finn ting som heter nesten det samme på engelsk. Legg hånda på tingen, og si ordet.\n\nLet etter ~arm~, ~finger~, ~nose~, ~hand~, ~book~, ~lamp~, ~glass~, ~sofa~, ~milk~, ~apple~, ~shoe~, ~door~. Fant dere ti?", navn: "Skattejakt i huset" },
+          { gjor: "Gå rundt hjemme og finn ting som heter nesten det samme på engelsk. Legg hånda på tingen, og si ordet.\n\nLet etter ~arm~, ~finger~, ~nose~, ~hand~, ~book~, ~lamp~, ~glass~, ~sofa~, ~milk~, ~apple~ og ~shoe~. Fant dere ti?", navn: "Skattejakt i huset" },
           { feil: "«~A gift!~» roper Pickle og peker på en pakke. Omar rygger. «Gift? Er den **giftig?**»", rett: "Nei da! ~A gift~ er en gave. Noen ord ser norske ut, men betyr noe helt annet på engelsk. Vi kaller dem lureord.", navn: "Lureord", f: B.lure([[B.giftN, "gift"], [B.barnE, "barn"], [B.skyN, "sky"]]) },
-          voksen("De tre lureordene på bildet er ~gift~ (gave), ~barn~ (låve) og ~sky~ (himmel). Si «baarn» og «skai», så barnet hører at de også låter annerledes.\n\nKan noen av dere enda et språk? Spør hva banan, te eller sjokolade heter der. Noen ord har reist over hele verden."),
+          voksen("De tre lureordene på bildet er ~gift~ (gave), ~barn~ (låve) og ~sky~ (himmel). ~Barn~ sier dere omtrent som «bane» uten e, og ~sky~ som «skai».\n\nKan noen av dere enda et språk? Spør hva banan, te og sjokolade heter der."),
         ],
         oppg: [
           O(1, hoyt("Bingo! Den voksne sier et ord. Sett kryss på bildet. Har du tre kryss på rad, roper du ~Bingo!~", "~cat, milk, ball, hand, ring, banana, fish, house, guitar~"), B.bingo(), "Den voksne kan si ordene i hvilken rekkefølge som helst. Spill gjerne flere ganger med knapper i stedet for kryss."),
           O(2, hoyt("Likner det engelske ordet på det norske? Fargelegg ruta grønn. Er det helt ulikt, fargelegger du ruta rød.", "~fish … dog … arm … bird … moon … tomato~"), B.farge2(), "Grønn: ~fish, arm, moon, tomato~. Rød: ~dog~ (hund) og ~bird~ (fugl)."),
           O(3, "Pickle sier bare begynnelsen av ordet. Hva kan det være? Sett ring rundt ordet som passer best.\n\n> Si høyt: **1** ~ba …~ **2** ~el …~ **3** ~pi …~ **4** ~gui …~", B.halvt(), "1 ~banana~. 2 ~elephant~. 3 ~pizza~. 4 ~guitar~. ~Ball~ begynner nesten som ~banana~, men a-en låter annerledes."),
-          O(4, hoyt("Pass på lureordene! Hva mener Pickle? Sett ring.", "~A barn!~", "~The sky!~", "~A dress!~", "~A gift!~", "~A rope!~"), B.lureRing(), "1 låve, 2 himmel, 3 kjole, 4 gave, 5 tau."),
+          O(4, hoyt("Pass på lureordene! Hva mener Pickle? Sett ring.", "~A barn!~", "~The sky!~", "~A dress!~", "~A gift!~", "~A rope!~"), B.lureRing(), "1 låve, 2 himmel, 3 kjole, 4 gave, 5 tau. I England sier barn oftere ~present~ enn ~gift~, men begge ordene betyr gave."),
           O(5, "Lag et lurekort til noen hjemme. Tegn hva de tror ordet betyr, og hva det betyr på ordentlig. Velg ~gift~, ~barn~, ~sky~ eller ~dress~. Klarer du å lure dem?", felt([d => TX0(V, d, "De tror"), d => TX0(V, d, "Det er")], { h: 380 }), "For eksempel ~barn~: De tror det er et barn. Det er en låve.")
         ] },
       { navn: "Happy, sad, hungry", ferd: ["e0-folelser"], antall: 0,
@@ -360,8 +360,8 @@ bok("engelsk-0", {
           { f: B.humor(), t: "Pickle lager ti ansikter. Pek på ett, og lag det samme ansiktet selv." },
           { regel: "Si ~I'm~ først. Det betyr «jeg er».\n\n- ~I'm happy!~ Jeg er glad!\n- ~I'm hungry!~ Jeg er sulten!\n- ~I'm not tired!~ Jeg er ikke trøtt!", navn: "Slik sier du det" },
           "Alle følelser er lov. Noen er gode å ha, og noen er vonde. Det hjelper ofte å si dem høyt.",
-          voksen("~Hungry~ og ~angry~ likner. Hold hånda foran munnen: på ~hungry~ kjenner dere et lite pust først. På ~angry~ kommer det ikke noe pust.\n\nDe andre ordene er ~sad~ (lei seg), ~scared~ (redd), ~tired~ (trøtt), ~thirsty~ (tørst), ~cold~ (kald), ~hot~ (varm) og ~ill~ (syk)."),
-          { gjor: "Den ene er speilet. Den andre sier ~I'm happy!~, ~I'm sad!~ eller ~I'm scared!~ og lager et ansikt. Speilet gjør akkurat det samme.\n\nBytt etter fem ansikter. Klarer dere å være ~angry~ uten å le?", navn: "Speilet" }
+          voksen("~Hungry~ og ~angry~ likner. Hold hånda foran munnen: på ~hungry~ kjenner dere et lite pust først. På ~angry~ kommer det ikke noe pust.\n\nDe andre ordene er ~sad~ (lei seg), ~scared~ (redd), ~tired~ (trøtt), ~thirsty~ (tørst), ~cold~ (kald), ~hot~ (varm) og ~ill~ (syk). Ta også med ~surprised~ (overrasket): Sperr opp øynene, og si ~Oh!~"),
+          { gjor: "Den ene er speilet. Den andre sier ~I'm happy!~, ~I'm sad!~ eller ~I'm scared!~ og lager et ansikt. Speilet gjør akkurat det samme.\n\nBytt etter fem ansikter. Klarer dere ~angry~ uten å le?", navn: "Speilet" }
         ],
         oppg: [
           O(1, "Hva trenger Pickle? Trekk strek fra ansiktet til tingen som hjelper.", B.trenger(), "~Hungry~: eple. ~Cold~: lue. ~Tired~: seng. ~Thirsty~: vann."),

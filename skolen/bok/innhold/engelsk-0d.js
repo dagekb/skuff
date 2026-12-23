@@ -119,7 +119,7 @@ B0.mer = [...(B0.mer || []), () => { const V = B0.v(), B = B0.k6(), { hoyt, O, v
           { f: B.plakat(), t: "Finn den første bokstaven i navnet ditt. Hva er det bilde av der? Engelsk har 26 bokstaver, men ikke æ, ø og å." }
         ],
         oppg: [
-          O(1, hoyt("Hva rimer? Trekk strek.", "~cat~", "~star~", "~house~", "~bee~"), B.rimstrek(), "~Cat~ og ~hat~, ~star~ og ~car~, ~house~ og ~mouse~, ~bee~ og ~tree~."),
+          O(1, hoyt("Hva rimer? Si alle ordene, og trekk strek.", "~cat, star, house, bee~", "~mouse, tree, hat, car~"), B.rimstrek(), "~Cat~ og ~hat~, ~star~ og ~car~, ~house~ og ~mouse~, ~bee~ og ~tree~."),
           O(2, hoyt("Klapp ordet. Fargelegg én ring for hvert klapp.", "~cat, tiger, banana, elephant, monkey, crocodile~"), B.stavelser(), "~Cat~ har ett klapp. ~Tiger~ og ~monkey~ har to. ~Banana, elephant~ og ~crocodile~ har tre."),
           O(3, hoyt("Ett ord i hver rad rimer ikke. Sett kryss over det.", "~cat, hat, dog~", "~star, fish, car~", "~snake, cake, ball~", "~house, bed, mouse~"), B.ute(), "1 ~dog~, 2 ~fish~, 3 ~ball~, 4 ~bed~."),
           O(4, hoyt("Hvilket bilde begynner med samme lyd? Si alle ordene i raden, og sett ring.", "~Water~ begynner som … ~fish, walk, apple~", "~Thank you~ begynner som … ~thirsty, dog, egg~", "~Banana~ begynner som … ~sun, ball, key~", "~Hello~ begynner som … ~star, moon, hat~"), B.samme(), "1 ~walk~, 2 ~thirsty~, 3 ~ball~, 4 ~hat~."),
@@ -137,17 +137,17 @@ B0.mer = [...(B0.mer || []), () => { const V = B0.v(), B = B0.k6(), { hoyt, O, v
           { f: B.side(6) }, "~But listen! “Hello! Hello!” Who is it?~",
           { f: B.side(7) }, "~It's Pickle! Pickle is happy. Grace is happy. The end.~",
           voksen("Les boka mange ganger. Les med rolig stemme når det er natt, og rop når Pickle roper. Stopp før du blar, og la barnet gjette hva som kommer. Etter noen ganger kan barnet lese for deg ved å fortelle til bildene.\n\nDet står omtrent dette: Grace og Pickle er glade og bor i en stor, rød buss. Å nei, vinduet er åpent! Er Pickle under bussen, hos kua eller i treet? Nei. Det blir natt, og Grace er lei seg. Men hør! Hvem er det? Det er Pickle! Alle er glade. Slutt.", "Slik leser dere boka"),
-          voksen("Grace vokste opp på Jamaica, ei varm øy i Karibia. Der flyr det ville papegøyer i skogen. Folk på Jamaica snakker engelsk, og mange snakker også patwa. Engelsk brukes i mange land, blant annet i England, USA, India, Nigeria og Australia. Finn øya på et kart eller en globus sammen!", "Visste dere dette om Jamaica?"),
+          voksen("Grace vokste opp på Jamaica, ei varm øy i Karibia. Der flyr det ville papegøyer i skogen. Det offisielle språket er engelsk, og de fleste snakker også patwa, et eget språk som har vokst fram på øya. Engelsk brukes i mange land, blant annet i England, USA, India, Nigeria og Australia. Finn øya på et kart eller en globus sammen!", "Visste dere dette om Jamaica?"),
           { gjor: "Lag en hilsen på film med en mobil. Si ~Hello! I'm …~ og vis fram noe du liker: ~I like …~ Vink og si ~Goodbye!~ til slutt.\n\nSe den sammen. Send den bare til noen dere kjenner, og spør alle som er med, om det er greit.", navn: "Hello from me!" },
           "Så er det på tide å kjøre videre. Pickle flyr en siste runde over hodene på alle. «~Goodbye, Leo! Goodbye, Mira! Goodbye, Una! Goodbye, Omar!~»\n\nAdam holder bamsen høyt opp, så den også kan vinke. Kan du rope det du vil si til Pickle?",
           { f: B.farvel() }
         ],
         oppg: [
           O(1, hoyt("Fargelegg bussen slik den voksne sier.", "~The bus is red.~", "~The wheels are black.~", "~The door is yellow.~", "~The windows? You choose!~"), B.malbuss(), "Rød buss, svarte hjul og gul dør. ~You choose~ betyr «du velger»."),
-          O(2, "Hele tiden mens barna lette etter Pickle, var den røde bussen i nærheten! Bla tilbake i boka, og finn den i de store bildene. ~Look! The red bus!~", "", "Bussen er på det første bildet i kapittel 1 til 5 og på alle letebildene. Noen steder er den veldig liten."),
+          O(2, "Hele tiden mens barna lette etter Pickle, var den røde bussen i nærheten! Bla tilbake i boka, og finn den i de store bildene. ~Look! The red bus!~", "", "Bussen er på det første bildet i kapittel 1, 2, 3 og 5 og på alle de seks letebildene. Noen steder er den veldig liten."),
           O(3, "Bildene fra boka er blandet. Hva kom først? Skriv 1, 2, 3 og 4 i rutene, og fortell.", B.blandet(), "Først bussen med Pickle i vinduet (1), så kua (2), så natta (3) og til slutt klemmen (4)."),
           O(4, hoyt("Husker du boka? Svar ~Yes!~ eller ~No!~ Hva er riktig når svaret er ~No?~", "~The bus is green.~", "~The cat is under the bus.~", "~There are five birds in the tree.~", "~Pickle says “Hello! Hello!”~"), "", "1 ~No!~ Den er ~red.~ 2 ~Yes!~ 3 ~No! Three birds.~ 4 ~Yes!~"),
-          O(5, hoyt("Kan du ti ting på engelsk? Fargelegg en stjerne for hver ting du klarer, og skriv navnet ditt på streken.", "**1** ~Say hello!~ **2** ~Count to five!~ **3** ~What colour is Pickle?~ **4** ~Say an animal!~ **5** ~Touch your nose!~ **6** ~Who is in your family?~ **7** ~What do you like to eat?~ **8** ~Jump three times!~ **9** ~Put a teddy under the table!~ **10** ~Say goodbye!~"), B.diplom(), "Ta gjerne noen om dagen. Pickle er ~green~ med litt rødt, blått og gult.")
+          O(5, hoyt("Kan du ti ting på engelsk? Fargelegg en stjerne for hver ting du klarer, og skriv navnet ditt på streken.", "**1** ~Say hello!~ **2** ~Count to five!~ **3** ~What colour is Pickle?~ **4** ~Name an animal!~ **5** ~Touch your nose!~ **6** ~Who is in your family?~ **7** ~What do you like to eat?~ **8** ~Jump three times!~ **9** ~Put a teddy under the table!~ **10** ~Say goodbye!~"), B.diplom(), "Ta gjerne noen om dagen. Pickle er ~green~ med litt rødt, blått og gult.")
         ] }
     ],
     sam: ["~Jump! Clap! Sit down! Stop!~", "~Don't run!~ Ikke løp!", "~Cat~ og ~hat~ rimer, og ~ba-na-na~ har tre klapp.", "Grace og Pickle hører sammen. ~The end!~"] }
@@ -162,6 +162,7 @@ B0.mer = [...(B0.mer || []), () => { const V = B0.v(), B = B0.k6(), { hoyt, O, v
           "Pek på et bilde og si ordet på engelsk. Husker du det ikke? Den voksne leser det for deg. Prøv så med hånda over ordet.",
           voksen("Under hvert bilde står ordet på engelsk og på norsk. Ta fem eller ti ord om gangen, helst noe barnet er opptatt av akkurat nå. Spør begge veier: ~What's this?~ og «Hva heter gris på engelsk?». Kommer barnet på et ord midt i en annen lek, er det et godt tidspunkt å slå opp."),
           "### ~Family~ (familien)", K("mum dad sister brother baby grandma grandpa"),
+          voksen("~Eye~ sier dere «ai», ~knee~ «ni», ~eight~ «eit» og ~mouse~ «maus». ~Two~ låter som det norske «to», og ~one~ låter som «wan», med rund munn først. ~Giraffe~ begynner med «dj».", "Ord som låter annerledes enn de ser ut"),
           "### ~Body~ (kroppen)", K("head hair eye ear nose mouth neck shoulder arm hand finger tummy leg knee foot"),
           "### ~Feelings~ (hvordan du har det)", K("happy sad angry scared tired surprised hungry thirsty cold hot ill"),
           "### ~Animals~ (dyr)", K("cat dog cow pig horse sheep hen cockerel duck rabbit mouse fish bird frog bee spider butterfly lion tiger elephant monkey giraffe snake bear penguin crocodile seal parrot"),
@@ -173,7 +174,7 @@ B0.mer = [...(B0.mer || []), () => { const V = B0.v(), B = B0.k6(), { hoyt, O, v
           O(2, "Finn tre dyr som er flinke til å svømme. Si dem på engelsk.", "", "For eksempel ~fish, duck, seal, penguin, frog~ og ~crocodile.~"),
           O(3, hoyt("Hvilket dyr er det?", "~It's black and white. It says moo.~", "~It has a very long neck.~", "~It has eight legs.~"), "", "1 ~cow~, 2 ~giraffe~, 3 ~spider~."),
           O(4, "Velg ett tall, én farge og ett dyr, for eksempel ~three blue cats.~ Den voksne må tegne det du sier.", tegn(300, "Three blue …"), "Det blir morsomst når fargen er helt feil: ~two green horses!~"),
-          O(5, "Kjedeleken: Den første sier ~I see a cat.~ Den neste sier ~I see a cat and a dog.~ Hver gang legger dere til ett dyr. Hvor lang blir kjeden?", "", "Fire dyr er bra. Sju er kjempebra!")
+          O(5, "Kjedeleken: Den første sier ~I can see a cat.~ Den neste sier ~I can see a cat and a dog.~ Hver gang legger dere til ett dyr. Hvor lang blir kjeden?", "", "Fire dyr er bra. Sju er kjempebra!")
         ] },
       { navn: "Mat, ting og det vi gjør", km: "KM13334",
         inn: [
@@ -191,7 +192,7 @@ B0.mer = [...(B0.mer || []), () => { const V = B0.v(), B = B0.k6(), { hoyt, O, v
           O(1, "Den voksne sier en ting på engelsk, for eksempel ~a cup.~ Finn den på ordentlig hjemme, og legg den på gulvet foran boka.", "", "Lette ting å finne: ~cup, book, shoe, sock, key, ball.~"),
           O(2, "Finn tre røde ting du kan spise. Si hva de heter på engelsk.", "", "~Apple, strawberry~ og ~tomato.~"),
           O(3, hoyt("Hva er det?", "~It's yellow. Monkeys like it.~", "~It has two wheels and no engine.~", "~It's raining. You need this.~"), "", "1 ~a banana~, 2 ~a bike~, 3 ~an umbrella~. ~Engine~ betyr motor."),
-          O(4, "Finn ett ord som passer til hvert av disse: noe du kan ha på hodet, noe du kan sitte på, og noe du ser på himmelen om natta. Tegn dem.", V.felt([d => "", d => "", d => ""], { h: 300 }), "For eksempel ~hat~ eller ~crown~, ~chair~ eller ~sofa~, og ~moon~ eller ~star.~"),
+          O(4, "Finn ett ord som passer til hvert av disse: noe du kan ha på hodet, noe du kan sitte på, og noe du ser på himmelen om natta. Tegn dem.", V.felt([d => "", d => "", d => ""], { h: 420 }), "For eksempel ~hat~ eller ~crown~, ~chair~ eller ~sofa~, og ~moon~ eller ~star.~"),
           O(5, "Hvilket ord mangler i ordboka? Spør noen hva det heter på engelsk. Tegn det, og be den voksne skrive ordet under.", tegn(620, "My new word"), "For eksempel ~scooter~ (sparkesykkel) eller ~dinosaur~.")
         ] }
     ],

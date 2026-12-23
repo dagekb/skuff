@@ -12,7 +12,7 @@
      tegn: ["kropp"],                             tegnefiler (tegn/*.js) boka bruker i tillegg til dem planene alt har
      forside: () => F.…                           bildet på forsiden (utelates: fagets eget mønster)
      ord: { teller: "Tallet over brøkstreken." }  ordlista bakerst
-   }, () => [ { navn: "Hele tall", inn: […blokker], laer: ["…"], del: [ { navn: "Store tall", ferd: ["m5-store-tall"], km: "KM13268", inn: […blokker], oppg: […], antall: 2 (eller én per grad: [1, 1, 0, 1, 2]) } ], sam: ["…"] } ]);
+   }, () => [ { navn: "Hele tall", inn: […blokker], laer: ["…"], del: [ { navn: "Store tall", ferd: ["m5-store-tall"], km: "KM13268", inn: […blokker], oppg: […], antall: 2 (eller én per grad: [1, 1, 0, 1, 2]) } ], sam: ["…"], samf: "<svg>" (valgfri figur i sammendraget, fin når det blir stående alene på en side) } ]);
 
    Blokkene (i inn): en tekst er brødtekst (tom linje = nytt avsnitt, «- » punktliste, «1. » nummerert, «### » mellomtittel), eller
      { f: figur, t: "bildetekst", side: true }    figur, eventuelt ved siden av teksten
@@ -107,7 +107,7 @@ function bokKapittel(b, i) {
     return `<section class="b-del" id="${id}"><h3><span>${i + 1}${bok}</span> ${T(d.navn)}</h3>${inn}${opg = lek ? opg : bokSpalter(alle, stil, c), opg ? `<div class="b-oppgaver"><h4 class="b-opgtittel"><span>Oppgaver til ${i + 1}${bok}</span></h4>${stil === "lek" && /class="p-(valg|biter|ring)\b/.test(opg) ? `<p class="p-hint">Sett ring rundt svaret når det er flere å velge mellom.</p>` : ""}${opg}</div>` : ""}</section>`;
   }).join("");
   denne = [];
-  const h = `<section class="b-kap" id="${b.id}-${i + 1}" style="page:kap${i + 1}"><header class="b-kaph"><p class="b-kapnr">Kapittel ${i + 1}</p><h2>${T(K.navn)}</h2>${K.f ? `<div class="b-kapf">${K.f}</div>` : ""}${K.laer && K.laer.length ? `<div class="b-laer"><h5>Dette skal du lære</h5><ul>${K.laer.map(x => `<li>${T(x)}</li>`).join("")}</ul></div>` : ""}</header>${(K.inn || []).map(x => bokBlokk(x, c)).join("")}${deler}${K.sam && K.sam.length ? `<section class="b-sam"><h3>Sammendrag</h3><ul>${K.sam.map(x => `<li>${T(x)}</li>`).join("")}</ul></section>` : ""}</section>`;
+  const h = `<section class="b-kap" id="${b.id}-${i + 1}" style="page:kap${i + 1}"><header class="b-kaph"><p class="b-kapnr">Kapittel ${i + 1}</p><h2>${T(K.navn)}</h2>${K.f ? `<div class="b-kapf">${K.f}</div>` : ""}${K.laer && K.laer.length ? `<div class="b-laer"><h5>Dette skal du lære</h5><ul>${K.laer.map(x => `<li>${T(x)}</li>`).join("")}</ul></div>` : ""}</header>${(K.inn || []).map(x => bokBlokk(x, c)).join("")}${deler}${K.sam && K.sam.length ? `<section class="b-sam"><h3>Sammendrag</h3>${K.samf ? `<div class="b-samf">${K.samf}</div>` : ""}<ul>${K.sam.map(x => `<li>${T(x)}</li>`).join("")}</ul></section>` : ""}</section>`;
   if (denne.length) svar.unshift({ navn: "Innledning", l: denne });
   return (b.ferdig = b.ferdig || [])[i] = { h, svar };
 }
@@ -120,7 +120,7 @@ function bokMaal(b) {
   return { hvor, sett, mangler: sett.flatMap(s => s.maal.filter(([k]) => !hvor[k]).map(([k, t]) => [k, t])) };
 }
 const bokMaalH = b => { const { hvor, sett } = bokMaal(b); return sett.map(s => `<h4>${escT(s.navn)}</h4><table class="b-tab b-maalt"><tr><th>Mål for opplæringen er at eleven skal kunne</th><th>Her i boka</th></tr>${s.maal.map(([k, t]) => `<tr><td>${escT(t)}</td><td>${(hvor[k] || []).map(([i, j]) => `<a href="#${b.id}-${i + 1}${BOKST[j].toUpperCase()}">${i + 1}${BOKST[j].toUpperCase()}</a>`).join(", ") || "–"}</td></tr>`).join("")}</table>`).join(""); };
-const bokInnhold = b => `<nav class="b-innhold">${bokKap(b).map((K, i) => `<div class="b-ik"><a class="b-il" href="#${b.id}-${i + 1}"><b>${i + 1}</b><span>${T(K.navn)}</span><i data-side="${b.id}-${i + 1}"></i></a>${K.del.map((d, j) => `<a href="#${b.id}-${i + 1}${BOKST[j].toUpperCase()}"><b>${i + 1}${BOKST[j].toUpperCase()}</b><span>${T(d.navn)}</span><i data-side="${b.id}-${i + 1}${BOKST[j].toUpperCase()}"></i></a>`).join("")}</div>`).join("")}<div class="b-ik">${[["fasit", "Fasit"], ...(Object.keys(b.ord).length ? [["ord", "Ordliste"]] : []), ...(b.sett.length ? [["maal", "Kompetansemålene"]] : [])].map(([k, n]) => `<a class="b-il" href="#${b.id}-${k}"><b></b><span>${n}</span><i data-side="${b.id}-${k}"></i></a>`).join("")}</div></nav>`;
+const bokInnhold = b => `<nav class="b-innhold${bokKap(b).reduce((n, K) => n + 1.6 + K.del.length, 3) > 52 ? " tett" : ""}">${bokKap(b).map((K, i) => `<div class="b-ik"><a class="b-il" href="#${b.id}-${i + 1}"><b>${i + 1}</b><span>${T(K.navn)}</span><i data-side="${b.id}-${i + 1}"></i></a>${K.del.map((d, j) => `<a href="#${b.id}-${i + 1}${BOKST[j].toUpperCase()}"><b>${i + 1}${BOKST[j].toUpperCase()}</b><span>${T(d.navn)}</span><i data-side="${b.id}-${i + 1}${BOKST[j].toUpperCase()}"></i></a>`).join("")}</div>`).join("")}<div class="b-ik">${[["fasit", "Fasit"], ...(Object.keys(b.ord).length ? [["ord", "Ordliste"]] : []), ...(b.sett.length ? [["maal", "Kompetansemålene"]] : [])].map(([k, n]) => `<a class="b-il" href="#${b.id}-${k}"><b></b><span>${n}</span><i data-side="${b.id}-${k}"></i></a>`).join("")}</div></nav>`;
 
 /* ---------- Forsiden ----------  hvert fag har sitt eget mønster i 210 x 297 (A4 i millimeter) */
 const FORSIDER = {

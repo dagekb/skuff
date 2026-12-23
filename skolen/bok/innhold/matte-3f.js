@@ -1,0 +1,72 @@
+/* Matte 3, kapittel 6: regler for ganging. Tegnesakene kommer fra hent() i matte-3.js. Se toppen av den filen. */
+BOKER["matte-3"].mer = [...(BOKER["matte-3"].mer || []), () => { const { S, R, P, C, G, TX, EM, ark, fig, person, selma, esko, blokka, nett, nettene, nettG, filmrute, byen, teller, regn, hopp, linja, kort, sier, metoder, rute, kryss, grupper, tabell, ramme, under, rutepapir, tannhjul, PAPP, O, Sk } = BOKER["matte-3"].hent();
+// Hyller med esker: h hyller, e esker på hver, t tannhjul i hver eske
+const hyllerG = (h, e, t, { eb = 150, eh = 96 } = {}) => { const W = e * (eb + 16) + 24, pk = t > 4 ? Math.ceil(t / 2) : t, r = Math.ceil(t / pk); return { b: W + 16, h: h * (eh + 26) + 16, u: [...Array(h)].map((_, i) => [...Array(e)].map((_, j) => G(20 + j * (eb + 16), 8 + i * (eh + 26), 1, R(0, 0, eb, eh, PAPP, 4) + [...Array(t)].map((_, k) => { const q = Math.floor(k / pk), n = Math.min(pk, t - q * pk); return G(eb / 2 + (k % pk - (n - 1) / 2) * 40, r > 1 ? 28 + q * 40 : 48, .72, tannhjul(17)); }).join(""))).join("") + R(4, 8 + eh + i * (eh + 26), W, 12, "#9a6a42", 2)).join("") + P(`M8 4V${h * (eh + 26) + 12}M${W + 4} 4V${h * (eh + 26) + 12}`, "none", 7) }; };
+const hyller = (h, e, t, o = {}) => { const q = hyllerG(h, e, t, o); return ark(q.b, q.h, q.u, `${h} hyller med ${e} esker på hver og ${t} tannhjul i hver eske`, o.maks || 380); };
+return [
+{ navn: "Lure regler for ganging", f: filmrute(`<rect width="952" height="470" fill="#3a3f63"/>` + [[150, 40], [470, 40], [790, 40]].map(([x, y]) => `<path d="M${x - 26} ${y + 24}L${x - 130} 410H${x + 130}L${x + 26} ${y + 24}Z" fill="#fff3b0" opacity=".16"/>` + P(`M${x} 0V${y}`, "none", 4) + P(`M${x - 26} ${y + 24}L${x - 12} ${y}H${x + 12}L${x + 26} ${y + 24}Z`, "#ffd23f")).join("") + `<rect y="410" width="952" height="60" fill="#6b7196"/>` + P("M0 410H952", "none", 3) + G(330, 120, .92, hyllerG(2, 3, 5).u) + R(330, 352, 480, 58, "#8a94ad", 3) + TX(570, 392, "TANNHJULFABRIKKEN", { s: 34, f: "#fff" }) + G(180, 452, 1.35, esko({ munn: "o", se: 1.5, h: [70, -110] })), "Esko i tannhjulfabrikken foran hyller med esker"), laer: ["at du kan bytte om tallene når du ganger, og hvorfor", "å velge rekkefølgen selv når du ganger tre tall", "å dele opp et vanskelig gangestykke i to lette", "å gange med tall som er større enn 10"], inn: [
+  "Hundre vinduer lyser i Lystårnet. Fra toppen kan Esko se hele byen. Der borte er torget. Der er havna. Og der, bak gasstanken, er det en fabrikk med et skilt på taket: TANNHJULFABRIKKEN.\n\nScene 6: Esko løper dit. Inne er det hyller med esker, og eskene er fulle av tannhjul. Kanskje Eskos tannhjul er her?\n\nBarna må lage alle hyllene. Da oppdager de noe. Regner man smart, slipper man å bygge halvparten av regnestykkene på nytt.",
+  { snakk: "Mira har et brett med 4 rader og 7 brikker i hver. Hva skjer med antallet brikker når Mira dreier brettet, så det blir 7 rader? Prøv med noe dere har hjemme: et eggebrett, en sjokolade eller en muffinsform." }
+], del: [
+  { navn: "Bytt om", ferd: ["m3-gange-bytt"], antall: 1, km: "KM13248", inn: [
+    "Hva er lettest å regne ut, 9 · 2 eller 2 · 9? De fleste synes 2 · 9. Det er bare å doble. Heldigvis er det lov å **bytte om**.",
+    { f: nettene([[3, 6, "3 · 6 = 18", { farg: "bla" }], [6, 3, "6 · 3 = 18", { farg: "bla" }]], { maks: 440, s: 44 }), t: "Vi har bare dreid rutenettet." },
+    "Se på rutenettene. Når vi dreier det første, blir radene til kolonner. Men ingen ruter er borte, og ingen er kommet til. Derfor må svaret være det samme.",
+    { regel: "Du kan bytte om tallene når du ganger. Svaret blir det samme.\n\n3 · 6 = 6 · 3", navn: "Bytteregelen" },
+    "Svaret er likt, men **historien** er ikke den samme. Tre poser med seks tannhjul er ikke det samme som seks poser med tre tannhjul. Tegner du dem, ser de ulike ut. Teller du tannhjulene, er det 18 begge gangene.",
+    { rad: [{ f: grupper(3, 6, "🟡", { form: "pose", maks: 300 }), t: "3 · 6: tre poser med seks" }, { f: grupper(6, 3, "🟡", { form: "pose", kol: 3, maks: 300 }), t: "6 · 3: seks poser med tre" }] },
+    { eks: "Hva er 100 · 3?", los: ["Hundre treere er mye å legge sammen.", "Bytt om: 3 · 100 er tre hundrere.", "Det er **300**. Da er 100 · 3 også 300."] },
+    { feil: "«Når jeg kan bytte om i 3 · 6, kan jeg vel bytte om i 8 − 3 og 12 : 3 også?»", rett: "Nei. **Pluss** og **ganging** kan du bytte om. **Minus** og **deling** kan du ikke. 8 − 3 er 5, men har du 3, kan du ikke ta bort 8. Tolv kjeks delt på 3 barn er fint, men 3 kjeks delt på 12 barn blir bare smuler." },
+    { tenk: "I gangetabellen er det 100 ruter. Når du kan bytte om, hvor mange av dem må du egentlig lære? Tips: De ti kvadrattallene har ingen makker.", svar: "55. De 10 kvadrattallene står alene. De andre 90 hører sammen to og to, og det blir 45 par. 10 + 45 = 55." }
+  ], oppg: [
+    O(1, "Hvilket tall mangler?", regn(["4 · 7 = 7 · _", "_ · 6 = 6 · 9", "5 · _ = 8 · 5", "10 · 3 = _ · 10"]), "4, 9, 8 og 3"),
+    O(2, "Bytt om hvis du synes det blir lettere. Regn ut.", regn(["8 · 3 = _", "9 · 2 = _", "7 · 5 = _", "6 · 10 = _", "100 · 4 = __", "50 · 2 = __"], { kol: 3, s: 40 }), "24, 18, 35, 60, 400 og 100"),
+    O(2, "Sett kryss ved de som er sanne.", kryss(["5 + 9 = 9 + 5", "8 − 3 = 3 − 8", "4 · 6 = 6 · 4", "12 : 3 = 3 : 12"]), "5 + 9 = 9 + 5 og 4 · 6 = 6 · 4"),
+    O(3, "Lag en liten fortelling til 2 · 5 og en til 5 · 2. Tegn dem, så det er lett å se at de er forskjellige.", ramme(300, "", P("M500 5V295", "none", 2.4)), "For eksempel: 2 barn får 5 ballonger hver. 5 barn får 2 ballonger hver. Det er 10 ballonger begge gangene."),
+    O(4, "36 ruter skal bli et rektangel. Hvor mange **forskjellige** rektangler finnes det, når et rektangel som er dreid, regnes som det samme? Tegn eller skriv gangestykkene.", "", "5: 1 · 36, 2 · 18, 3 · 12, 4 · 9 og 6 · 6", { linjer: 3 }),
+    O(5, "Hvert tegn er et tall. Hvilke tall er det?", ark(1000, 110, ["▲ · ■ = 18", "■ · ● = 12", "▲ · ● = 24"].map((t, i) => TX(170 + i * 330, 72, t, { s: 50 })).join(""), "Trekant ganger firkant er 18, firkant ganger sirkel er 12, trekant ganger sirkel er 24"), "▲ = 6, ■ = 3 og ● = 4")
+  ] },
+  { navn: "Tre tall på en gang", ferd: [], km: "KM13248", inn: [
+    "Barna bygger hylla i fabrikken. Det er 2 hyller. På hver hylle er det 3 esker, og i hver eske er det 5 tannhjul. Hvor mange tannhjul trenger de?",
+    { f: hyller(2, 3, 5) },
+    { f: metoder([["leo", "Esker først", ["2 · 3 = 6 esker", "6 · 5 = 30", "*30 tannhjul"]], ["una", "Én hylle først", ["3 · 5 = 15 på én hylle", "2 · 15 = 30", "*30 tannhjul"]]], { s: 34 }) },
+    "Begge har regnet ut **2 · 3 · 5**, men de begynte på hver sin ende. Når det bare er gange, bestemmer du selv hvilke to tall du tar først. Svaret blir det samme.",
+    { regel: "Skal du gange tre tall, velger du rekkefølgen selv. Se etter to tall som blir **10**.", navn: "Velg rekkefølge" },
+    { eks: "2 · 7 · 5", los: ["2 · 7 = 14, og så 14 · 5. Det er litt vanskelig.", "Ta **2 · 5 = 10** først i stedet.", "10 · 7 = **70**. Mye lettere!"] },
+    { feil: "Selma regner 2 · 3 · 5 som 2 · 3 = 6 og 2 · 5 = 10, og 6 + 10 = **16**.", rett: "Hvert tall skal bare brukes **én** gang. Når du har regnet 2 · 3 = 6, er 2 og 3 brukt opp. Da er det bare 5 igjen: 6 · 5 = 30." },
+    "### Gange med 20, 30 og 40\n\n30 er 3 · 10. Derfor er 4 · 30 det samme som 4 · 3 · 10. 4 · 3 = 12, og 12 tiere er 120.\n\nDu kan også tenke på det slik: 4 · 3 *epler* er 12 epler. 4 · 3 **tiere** er 12 tiere.",
+    "### Halver og doble\n\n16 · 5 ser vanskelig ut. Men 16 er 8 · 2. Da er 16 · 5 det samme som 8 · 2 · 5, altså 8 · 10 = 80. Vi har **halvert** det ene tallet og **doblet** det andre.",
+    { eks: "Hva er 5 · 18?", los: ["Doble 5: Det blir 10.", "Halver 18: Det blir 9.", "10 · 9 = **90**. Da er 5 · 18 også 90."] },
+    { gjor: "Bygg en kloss av små klosser: 2 klosser bred, 3 klosser lang og 4 klosser høy. Hvor mange klosser bruker du?\n\nSnu byggverket, så det står på en annen side. Tell lagene på nytt: hvor mange i hvert lag, og hvor mange lag? Hvor mange forskjellige regnestykker finner du? Har du ikke klosser, kan du bruke sukkerbiter.", navn: "Snu byggverket", f: ark(330, 330, (() => { let u = ""; const px = (x, y, z) => [95 + x * 48 - y * 26 + 20, 250 + y * 18 - z * 48]; const pl = (l, f) => `<path d="M${l.map(q => q.join(" ")).join("L")}Z" fill="${f}" stroke="${S}" stroke-width="2.4" stroke-linejoin="round"/>`; for (let z = 0; z < 4; z++) for (let x = 0; x < 3; x++) u += pl([px(x, 2, z), px(x + 1, 2, z), px(x + 1, 2, z + 1), px(x, 2, z + 1)], "#ffd23f"); for (let z = 0; z < 4; z++) for (let y = 0; y < 2; y++) u += pl([px(3, y, z), px(3, y + 1, z), px(3, y + 1, z + 1), px(3, y, z + 1)], "#e0a800"); for (let x = 0; x < 3; x++) for (let y = 0; y < 2; y++) u += pl([px(x, y, 4), px(x + 1, y, 4), px(x + 1, y + 1, 4), px(x, y + 1, 4)], "#ffeaa0"); return u; })(), "Et byggverk av klosser: 3 lang, 2 bred og 4 høy", 170) }
+  ], oppg: [
+    O(1, "Regn ut fra venstre.", regn(["2 · 3 · 2 = _", "2 · 5 · 4 = _", "3 · 3 · 2 = _", "5 · 2 · 6 = _"]), "12, 40, 18 og 60"),
+    O(2, "Velg en lur rekkefølge.", regn(["2 · 9 · 5 = _", "5 · 8 · 2 = _", "4 · 7 · 0 = _", "5 · 4 · 2 = _"]), "90, 80, 0 og 40"),
+    O(3, "Regn ut.", regn(["4 · 20 = __", "6 · 30 = __", "5 · 40 = __", "7 · 50 = __"]), "80, 180, 200 og 350"),
+    O(3, "Halver det ene tallet og doble det andre.", regn(["14 · 5 = 7 · _ = _", "18 · 5 = 9 · _ = _", "5 · 24 = 10 · _ = __"], { kol: 1 }), "7 · 10 = 70; 9 · 10 = 90; 10 · 12 = 120"),
+    O(4, "I et skap er det 3 hyller. På hver hylle står det 4 esker, og i hver eske er det 6 skruer. Hvor mange skruer er det? Skriv hva du regnet ut først.", "", "72 skruer. For eksempel 3 · 4 = 12 esker, og 12 · 6 = 72. Eller 4 · 6 = 24 på én hylle, og 3 · 24 = 72.", { linjer: 2 }),
+    O(5, "Finn tre **forskjellige** tall som er større enn 1, og som blir 36 når du ganger dem.", "", "2, 3 og 6. 2 · 3 = 6, og 6 · 6 = 36.", { linjer: 1 }),
+    O(5, "Hva er 2 · 2 · 2 · 2 · 2 · 2? Finn en vei der du bare trenger ett stykke fra gangetabellen til slutt.", "", "64. Slå sammen tre og tre toere: 2 · 2 · 2 = 8. Da er det 8 · 8 = 64.", { linjer: 2 })
+  ] },
+  { navn: "Del opp", ferd: ["m3-gange-del-opp"], antall: 1, km: "KM13248", inn: [
+    "I fabrikken går tannhjulene rundt og rundt. Barna trenger 12 bilder for å vise ett tannhjul som går én runde. Det er 6 tannhjul i scenen, og de filmes ett om gangen. Hvor mange bilder blir det?\n\n6 · 12 står ikke i gangetabellen din. Men du kan **dele opp** 12 i 10 og 2.",
+    { f: nett(6, 12, { delK: 10, farg: (i, j) => j < 10 ? "bla" : "gul", maks: 420 }), t: "6 · 12 er 6 · 10 og 6 · 2." },
+    { eks: "Hva er 6 · 12?", los: ["Del 12 i 10 og 2.", "Gang **begge** delene med 6: 6 · 10 = 60, og 6 · 2 = 12.", "Legg sammen: 60 + 12 = **72**. Det blir 72 bilder."] },
+    "Hvorfor er det lov? Tenk deg at rutenettet er av papir. Klipper du det i to, er det like mange ruter som før. Du bare teller dem i to omganger.",
+    { regel: "Du kan dele opp det ene tallet i et gangestykke.\n\nGang **hver del**, og legg sammen.\n\n4 · 13 = 4 · 10 + 4 · 3 = 40 + 12 = 52", navn: "Oppdelingsregelen" },
+    { feil: "Selma regner 4 · 13: «4 · 10 = 40. Og så 3 til. **43**!»", rett: "Treeren skal også ganges med 4. Det er fire rader, og det er 3 ekstra i **hver** rad. Det blir 12 ekstra, ikke 3. 40 + 12 = **52**.", f: nett(4, 13, { delK: 10, farg: (i, j) => j < 10 ? "bla" : i === 0 ? "rod" : "gul", maks: 380 }) },
+    "Du velger selv hvor du klipper. 7 · 8 kan bli 5 · 8 + 2 · 8, eller 7 · 5 + 7 · 3. Klipp der tallene blir lette.\n\n### Litt for mye\n\nNoen ganger er det enklere å ta litt **for mye** og trekke fra.",
+    { eks: "Hva er 4 · 19?", los: ["19 er nesten 20. 4 · 20 = 80.", "Nå har vi tatt 1 for mye i hver av de fire radene. Det er 4 · 1 = 4 for mye.", "80 − 4 = **76**."] },
+    { tenk: "Kan du slå sammen også? Hva blir 7 · 6 + 3 · 6 som *ett* gangestykke?", svar: "7 seksere og 3 seksere er 10 seksere. 10 · 6 = 60." },
+    { gjor: "Bruk ruteark. Klipp ut et rektangel med 6 rader og 14 kolonner. Klipp det i to med ett klipp der du vil. Skriv gangestykket og svaret på hver bit, og legg sammen.\n\nLa noen andre gjøre det samme med et likt rektangel, men klippe et annet sted. Får dere det samme? Hvilket klipp ga de letteste tallene?", navn: "Ett klipp" }
+  ], oppg: [
+    O(1, "Fyll inn det som mangler.", under([nett(3, 12, { delK: 10, farg: (i, j) => j < 10 ? "bla" : "gul" }), regn(["3 · 12 = 3 · 10 + 3 · _ = 30 + _ = _"], { kol: 1 })]), "3 · 12 = 3 · 10 + 3 · 2 = 30 + 6 = 36"),
+    O(2, "Del opp det største tallet, og regn ut.", regn(["4 · 14 = 40 + _ = _", "5 · 13 = 50 + _ = _", "3 · 16 = _ + 18 = _", "2 · 17 = _ + _ = _"], { s: 37 }), "16 og 56; 15 og 65; 30 og 48; 20 + 14 = 34"),
+    O(3, "Regn ut.\n\na) 6 · 15\nb) 7 · 12\nc) 8 · 11\nd) 4 · 23", "", "a) 90 b) 84 c) 88 d) 92", { linjer: 3 }),
+    O(3, "**Filmtelleren.** Etter scene 5 hadde barna 452 bilder. Scenen i fabrikken ble 6 · 12 nye bilder.\n\na) Hvor mange bilder har de nå?\nb) Er de kommet halvveis til 1000?\nc) Hvor mange mangler?", teller(0, { tom: true }), "a) 452 + 72 = 524 b) Ja. Halvparten av 1000 er 500. c) 476"),
+    O(4, "Slå sammen til ett gangestykke, og regn ut.", regn(["3 · 7 + 4 · 7 = _ · 7 = _", "6 · 8 + 4 · 8 = _ · 8 = _", "9 · 6 + 6 = _ · 6 = _"], { kol: 1 }), "7 · 7 = 49; 10 · 8 = 80; 10 · 6 = 60"),
+    O(4, "Ta litt for mye, og trekk fra.\n\na) 5 · 19\nb) 3 · 98\nc) 5 · 99", "", "a) 100 − 5 = 95 b) 300 − 6 = 294 c) 500 − 5 = 495", { linjer: 3 }),
+    O(5, "Selma sier at 14 · 6 er 10 · 6 + 4, altså 64. Tegn på rutearket, og vis hvorfor det er galt. Hva er riktig svar?", rutepapir(8, 15), "84. Det er 10 rader med 6 og 4 rader med 6: 60 + 24 = 84. Selma la bare til 4 ruter i stedet for 4 rader."),
+    O(5, "Finn 12 · 12 ved å dele opp **begge** tallene. Skriv hvor mange ruter det er i hver av de fire delene.", nett(12, 12, { delR: 10, delK: 10, farg: (i, j) => i < 10 ? j < 10 ? "#bfe0f7" : "#ffe27a" : j < 10 ? "#cdeccf" : "#ffc9d8", s: 34, maks: 300 }), "100 + 20 + 20 + 4 = 144")
+  ] }
+], sam: ["Du kan bytte om tallene når du ganger: 3 · 6 = 6 · 3. Det gjelder pluss også, men ikke minus og deling.", "Skal du gange tre tall, velger du selv hvilke to du tar først. Se etter 10.", "4 · 30 er 4 · 3 tiere, altså 12 tiere = 120.", "Du kan halvere det ene tallet og doble det andre.", "Del opp: 4 · 13 = 4 · 10 + 4 · 3 = 52. Husk å gange begge delene."] }
+]; }];

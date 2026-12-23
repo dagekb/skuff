@@ -59,7 +59,7 @@ const lagK2 = () => {
       ] },
       { navn: "Hvem sier hva?", ferd: ["nf0-lyder"], antall: 0, inn: [
         { f: konsert(), t: "Lag alle lydene. Hvem er høyest? Hvem er lysest?" },
-        { les: "Morgenkonsert", dikt: true, tekst: "Hanen først, med rød parykk:\nKYKELIKY! Med et rykk\nvåkner alle. Kua drar:\nMØØØ! Er dette frokost, far?\n\nSauen svarer: BÆ, BÆ, BÆ!\nGrisen: NØFF! Jeg så en fjær!\nHesten vrinsker: IHIHI!\nSelma? OOONK! Så synger vi." },
+        { les: "Morgenkonsert", dikt: true, tekst: "Hanen først, med rød parykk:\nKYKELIKY! Med et rykk\nvåkner alle. Kua drar:\nMØØØ! Er dette frokost, far?\n\nSauen svarer: BÆ, BÆ, BÆ!\nGrisen: NØFF! Jeg så ei fjær!\nHesten vrinsker: IHIHI!\nSelma? OOONK! Så synger vi." },
         "Hva er egentlig en lyd? En lyd er noe som **skjelver**. Legg fingrene på halsen, og brum som ei ku. Kjenner du at det dirrer? Skjelvingen går gjennom lufta og inn i øret ditt. Da hører du.\n\nKua har en **dyp** stemme. Musa har en **lys** stemme. Store ting lager ofte dypere lyder enn små ting. Prøv med ei stor gryte og en liten kopp!",
         { f: halsen(), t: "Slutt å brumme. Hva skjer med dirringen?" },
         { gjor: "**Dere trenger:** en bolle, plastfilm og litt tørr ris.\n\nTrekk plastfilmen stramt over bollen, og strø ris oppå. Hold munnen nær, og rop «MØØØ». Ikke blås!\n\n**Hva tror du skjer** med risen? Prøv en dyp stemme og en lys stemme.\n\n**Hvorfor?** Stemmen får lufta til å skjelve. Lufta dytter på plasten, og da hopper risen. Inne i øret ditt er det ei tynn hinne som skjelver på samme måte.", navn: "Risen som danser", f: risbolle() },

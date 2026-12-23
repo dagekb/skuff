@@ -301,7 +301,7 @@ bok("engelsk-1", {
       { navn: "Dyr som sier woof", ferd: ["e1-dyr"], antall: 0,
         inn: [
           "I dag er barna på gården bak skolen. Biscuit har aldri sett en så stor hund før. «{en:It's a cow!}» ler Ruby. Kua sier mø. Eller … gjør den det?\n\n«{en:The cow says moo!}» sier Ruby.\n\n«Nei, kua sier **mø**», sier Omar.\n\nHelt likt er det ikke. Dyrene lager samme lyd i alle land, men vi skriver og sier lyden på hver vår måte.",
-          { tab: [["Dyret", "På norsk", "På engelsk"], ["🐶 {en:dog}", "voff", "{en:woof}"], ["🐷 {en:pig}", "nøff", "{en:oink}"], ["🐑 {en:sheep}", "bæ", "{en:baa}"], ["🦆 {en:duck}", "kvakk", "{en:quack}"], ["🐱 {en:cat}", "mjau", "{en:miaow}"], ["🐓 {en:cockerel}", "kykeliky", "{en:cock-a-doodle-doo}"]], t: "Les kolonnene høyt. Hvilken hane er morsomst?" },
+          { tab: [["Dyret", "På norsk", "På engelsk"], ["🐶 {en:dog}", "voff", "{en:woof}"], ["🐷 {en:pig}", "nøff", "{en:oink}"], ["🐑 {en:sheep}", "bæ", "{en:baa}"], ["🦆 {en:duck}", "kvakk", "{en:quack}"], ["🐱 {en:cat}", "mjau", "{en:meow}"], ["🐓 {en:cockerel}", "kykeliky", "{en:cock-a-doodle-doo}"]], t: "Les kolonnene høyt. Hvilken hane er morsomst?" },
           "### On the farm: på gården",
           { f: kort("cow horse pig sheep hen goat duck pony") },
           { f: samtale([["omar", "What's this?", "Hva er dette?"], ["ruby", "It's a goat.", "Det er en geit."], ["omar", "And what's this?", "Og hva er dette?"], ["ruby", "It's a pony! We have ponies in Shetland.", "Det er en ponni! Vi har ponnier på Shetland."]]) },

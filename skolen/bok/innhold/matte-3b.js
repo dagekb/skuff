@@ -83,7 +83,7 @@ return [
     O(1, "Regn ut. Her blir det ingen mente.", oppst([[234, "+", 152], [403, "+", 96], [520, "+", 348]]), "386, 499 og 868"),
     O(2, "Regn ut. Husk menten.", oppst([[248, "+", 136], [365, "+", 172], [407, "+", 86]]), "384, 537 og 493"),
     O(3, "Still opp på ruteark, og regn ut.\n\na) 278 + 354\nb) 589 + 267\nc) 95 + 248\nd) 158 + 74 + 206", "", "a) 632 b) 856 c) 343 d) 438"),
-    O(4, "Noen sifre er blitt klistret over. Hvilke er det?", oppst([["2_7", "+", "185", { sv: "43_" }], ["37_", "+", "_26", { sv: "804" }]], { maks: 420 }), "247 + 185 = 432 og 378 + 426 = 804"),
+    O(4, "Noen sifre er blitt klistret over. Hvilke er det?", oppst([["2_7", "+", "185", { sv: "43_" }], ["37_", "+", "_26", { sv: "804" }]], { maks: 580 }), "247 + 185 = 432 og 378 + 426 = 804"),
     O(4, "Ett av svarene er riktig. Finn det ved å runde av, uten å regne ut.", under([regn(["318 + 279"], { kol: 1 }), kort(["497", "597", "697"], { h: 80, b: 130 })]), "597. 318 ≈ 300 og 279 ≈ 300, og det blir omtrent 600."),
     O(5, "Bruk sifrene 1, 2, 3, 4, 5 og 6. Hvert siffer skal brukes én gang. Lag to tall med tre sifre, slik at summen blir så nær 500 som mulig.", "", "498 er det nærmeste, for eksempel 142 + 356.", { linjer: 3 }),
     O(5, "Et tall har to siffer. Snu sifrene, og legg sammen de to tallene, som 14 + 41. For hvilke tall blir summen 121? Finn alle parene.", "", "29 + 92, 38 + 83, 47 + 74 og 56 + 65. Sifrene må være 11 til sammen.", { linjer: 2 })
@@ -103,7 +103,7 @@ return [
     O(2, "Regn ut. Her må du veksle én gang.", oppst([[462, "−", 137], [581, "−", 246], [390, "−", 58]]), "325, 335 og 332"),
     O(3, "Still opp på ruteark, og regn ut. Sjekk svarene med pluss.\n\na) 634 − 276\nb) 805 − 347\nc) 700 − 256\nd) 421 − 85", "", "a) 358 b) 458 c) 444 d) 336"),
     O(4, "Selma har regnet 403 − 158 = 355.\n\na) Hva har Selma gjort feil?\nb) Hva er det riktige svaret?", "", "a) Selma snudde sifrene der det ikke gikk: 5 − 0 og 8 − 3. b) 245", { linjer: 2 }),
-    O(5, "Hvilke sifre mangler?", oppst([["5_2", "−", "_78", { sv: "25_" }], ["_0_", "−", "264", { sv: "439" }]], { maks: 420 }), "532 − 278 = 254 og 703 − 264 = 439"),
+    O(5, "Hvilke sifre mangler?", oppst([["5_2", "−", "_78", { sv: "25_" }], ["_0_", "−", "264", { sv: "439" }]], { maks: 580 }), "532 − 278 = 254 og 703 − 264 = 439"),
     O(5, "Velg tre sifre, og prøv trikset i «Tallet du ikke slipper unna». Hvor mange minusstykker trenger du før du kommer til 495?", "", "Det kommer an på sifrene. Du trenger aldri mer enn 6.", { linjer: 5 })
   ] },
   { navn: "Lag regnefortellinger", ferd: ["m3-lag-problem"], antall: 1, km: "KM13243", inn: [
