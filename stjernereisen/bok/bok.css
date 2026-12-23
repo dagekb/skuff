@@ -106,7 +106,7 @@
   .b-foran,.b-bak{page:rolig;break-before:page}.b-kap{break-before:page}
   .b-del{break-before:auto}.b-del h3{break-after:avoid}
   .b-spalter{columns:2;column-gap:9mm}.b-spalter .bred{column-span:all}.b-spalter .b-grad{margin:0}.b-spalter h5{margin-top:.7em}.b-samle{break-inside:avoid}.b-samle h5{margin-bottom:.45em}
-  .b-fasitd .b-fasitkap{columns:2;column-gap:8mm}.ren .b-fasitkap{columns:3;column-gap:6mm}.b-fasitkap h3{column-span:all;margin-top:1.2em!important}
+  .b-fasitl{columns:2;column-gap:8mm}.ren .b-fasitl{columns:3;column-gap:6mm}.b-fasitkap h3{margin-top:1.4em!important;break-after:avoid}.b-fasitkap:first-child h3{margin-top:0!important}.b-fasitkap h5{break-after:avoid}
   .ren .b-ord,.toff .b-ord{columns:2;column-gap:9mm}
   .b-innhold{font-size:.98em}.toff .b-innhold,.ren .b-innhold{columns:2;column-gap:10mm}.b-maalt a{text-decoration:none}
   .bok a{color:inherit}.bok .p-fig .fig{max-height:88mm}.bok .b-fig .fig{max-height:100mm}.lek .b-fig .fig{max-height:115mm}

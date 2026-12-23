@@ -204,7 +204,7 @@ lag({
 4 # Et stoff har formelen C₂H₆O. Hvor mange atomer er det i ett molekyl? # 9 # 8|3|12 # 2 + 6 + 1 = 9. # Husk at O teller som én.
 5 # Hydrogenperoksid har formelen H₂O₂. Kan du drikke det som vann siden det er de samme atomene? # Nei, det er et helt annet stoff # Ja, det er bare litt mer oksygen i det|Ja, hvis det er kaldt|Nei, for det er et metall # Ett oksygenatom ekstra gir et etsende stoff som brukes til bleking og desinfeksjon. # Hva skjedde da CO₂ ble til CO?
 5 # Hvorfor leder saltvann strøm, mens sukkervann nesten ikke gjør det? # Salt gir ioner i vannet, sukker gir hele molekyler # Sukker er tyngre enn salt|Salt gjør vannet kaldere|Sukkeret bruker opp strømmen # Strøm trenger ladninger som kan flytte seg. Sukkermolekylene er nøytrale. # Hvilke partikler har ladning?
-5 # Et ukjent grunnstoff X lager forbindelsen X₂O. Hvilken gruppe er X trolig i? # gruppe 1 # gruppe 2~Da ville formelen vært XO.|gruppe 17|gruppe 18 # Oksygen trenger to elektroner. Når det må to X til, gir hver av dem ett. Da er X i gruppe 1. # Hvor mange elektroner gir hver X?
+5 # Et ukjent metall X lager forbindelsen X₂O. Hvilken gruppe er X trolig i? # gruppe 1 # gruppe 2~Da ville formelen vært XO.|gruppe 13~Da ville formelen vært X₂O₃.|gruppe 18~Der står edelgassene. De er ikke metaller. # Oksygen trenger to elektroner. Når det må to X til, gir hver av dem ett. Da er X i gruppe 1. # Hvor mange elektroner gir hver X?
 5 # Aluminium lager Al³⁺, og oksygen lager O²⁻. Hvorfor er formelen Al₂O₃? # 2 · 3 pluss og 3 · 2 minus gir null # Aluminium har to skall og oksygen tre|Det er to metaller og tre gasser|Tallene er tilfeldige # Seks pluss og seks minus går opp i opp. # Finn et tall som både 2 og 3 går opp i.`,
   rask: r => { const y = r.av(FORB.filter(z => !/CaCO|Al₂|CaCl|C₃/.test(z.f))), a = r.trekk(FORB.filter(z => z !== y), 3), s = r.sjanse(.5); return s ? { q: y.navn, svar: y.f, feil: a.map(z => z.f) } : { q: y.f, svar: y.navn, feil: a.map(z => z.navn) }; }
 });
@@ -257,7 +257,7 @@ const ordQ = (r, n) => {
   const [a, b, c] = r.av(ORDL), v = r.hel(1, 3), alle = [...new Set(ORDL.flat())];
   if (v === 1) return { type: "valg", sp: `Hva er **produktet** i reaksjonen?\n\n${a} + ${b} → ${c}`, svar: c, feil: [a, b, `${a} og ${b}`], losning: `Produktet står etter pila. Det er det som blir laget: **${c}**.`, hint: "Pila betyr «blir til»." };
   if (v === 2) return { type: "flervalg", sp: `Hvilke stoffer er **reaktanter** i reaksjonen?\n\n${a} + ${b} → ${c}`, riktige: [a, b], feil: [c, ...r.trekk(alle.filter(x => x !== a && x !== b && !c.includes(x) && x !== c), 1)], losning: `Reaktantene står foran pila. Det er stoffene vi starter med: **${a} og ${b}**.`, hint: "Reaktantene er de som reagerer med hverandre." };
-  const svar = r.sjanse(.5) ? c : a, sp = svar === c ? `${a} + ${b} → **?**` : `**?** + ${b} → ${c}`; return { type: "valg", sp: `Hva mangler?\n\n${sp}`, svar, feil: r.trekk(alle.filter(x => x !== a && x !== b && x !== c && !(svar === a && ORDL.some(([p, q, z]) => p === x && q === b && z === c)) && !(svar === c && ORDL.some(([p, q, z]) => p === a && q === b && z === x))), 3), losning: `${stor1(a)} + ${b} → ${c}. De samme grunnstoffene må finnes på begge sider av pila.`, hint: "Hvilke grunnstoffer hører du i navnene? De kan ikke dukke opp eller forsvinne." };
+  const svar = r.sjanse(.5) ? c : a, sp = svar === c ? `${a} + ${b} → **?**` : `**?** + ${b} → ${c}`; return { type: "valg", sp: `Hva mangler?\n\n${sp}`, svar, feil: r.trekk(alle.filter(x => x !== a && x !== b && x !== c && !c.includes(x) && !x.includes(c) && !(svar === a && ORDL.some(([p, q, z]) => p === x && q === b && z === c)) && !(svar === c && ORDL.some(([p, q, z]) => p === a && q === b && z === x))), 3), losning: `${stor1(a)} + ${b} → ${c}. De samme grunnstoffene må finnes på begge sider av pila.`, hint: "Hvilke grunnstoffer hører du i navnene? De kan ikke dukke opp eller forsvinne." };
 };
 Object.assign(FIG, {
   bruset: () => F.tabell([["Glass", "Vann", "Tablett", "Tid"], ["A", "10 °C", "hel", "95 s"], ["B", "40 °C", "hel", "38 s"], ["C", "10 °C", "knust", "42 s"], ["D", "40 °C", "knust", "16 s"]]),
@@ -301,7 +301,7 @@ lag({
 1 # Forbrenning trenger oksygen. # Et lys kan brenne i et tett rom så lenge du vil.
 2 # Atomene er de samme før og etter reaksjonen. # Når ved brenner, blir atomene borte.
 2 # Bobler i kokende vann er vanndamp. # Bobler i kokende vann er hydrogen og oksygen.
-3 # En stålull som ruster, kan bli tyngre, fordi den tar opp oksygen. # Jern blir alltid lettere når det ruster, fordi noe forsvinner.
+3 # Stålull som ruster, blir tyngre, fordi den tar opp oksygen. # Jern blir alltid lettere når det ruster, fordi noe forsvinner.
 3 # Knust sukker løser seg raskere enn en sukkerbit. # Størrelsen på bitene har ingen betydning for farten.
 4 # Mat holder seg lenger i kjøleskap fordi reaksjonene går saktere. # Kulden i kjøleskapet stopper alle reaksjoner helt.
 4 # En reaksjon kan gjøre omgivelsene kaldere. # Alle kjemiske reaksjoner gir varme.
@@ -470,7 +470,7 @@ const vektQ = (r, n) => {
   const s = r.hel(2200, 3900) / 10, g = r.hel(4, 24) / 10, aapen = r.sjanse(.55), v = r.hel(1, n < 3 ? 2 : 3);
   if (v === 1) return { type: "valg", sp: `En brusetablett ligger ved siden av et glass vann på vekta. Så slippes den oppi. Beholderen er **${aapen ? "åpen" : "helt tett"}**. Hva viser vekta når det har sluttet å bruse?`, fig: F.digitalvekt(s, { ting: "begerglass" }), valg: ["mindre enn før", "det samme som før", "mer enn før"], svar: aapen ? "mindre enn før" : "det samme som før", losning: aapen ? "Karbondioksidet går ut i lufta og er ikke lenger på vekta. Vekta viser **mindre**, men ingen atomer er borte. Teller du med gassen, er massen den samme." : "Ingenting slipper ut. Gassen veier like mye som stoffene den ble laget av, så vekta viser **det samme**.", hint: "Kan gassen slippe ut?" };
   if (v === 2) return { type: "tall", sp: `Glass, vann og brusetablett veier **${tall(s)} g**. Etter at tabletten har bruset i et **åpent** glass, viser vekta **${tall(runde(s - g, 1))} g**. Hvor mye karbondioksid har gått ut i lufta?`, svar: runde(g, 1), enhet: "g", losning: `${tall(s)} g − ${tall(runde(s - g, 1))} g = **${tall(runde(g, 1))} g**. Så mye veier gassen som slapp ut.`, hint: "Forskjellen på vekta er det som har forlatt glasset." };
-  const m = r.hel(20, 80) / 10, o = r.hel(5, 25) / 10; return { type: "tall", sp: `En dott stålull veier **${tall(m)} g**. Etter at den har reagert med lufta, veier den **${tall(runde(m + o, 1))} g**. Hvor mye oksygen er bundet i den?`, svar: runde(o, 1), enhet: "g", losning: `${tall(runde(m + o, 1))} g − ${tall(m)} g = **${tall(runde(o, 1))} g** oksygen. Atomene kom fra lufta.`, hint: "Hvor kom den ekstra massen fra?" };
+  const m = r.hel(20, 80) / 10, o = Math.max(.2, runde(m * r.hel(8, 35) / 100, 1)); return { type: "tall", sp: `En dott stålull veier **${tall(m)} g**. Etter at den har reagert med lufta, veier den **${tall(runde(m + o, 1))} g**. Hvor mye oksygen er bundet i den?`, svar: runde(o, 1), enhet: "g", losning: `${tall(runde(m + o, 1))} g − ${tall(m)} g = **${tall(runde(o, 1))} g** oksygen. Atomene kom fra lufta.`, hint: "Hvor kom den ekstra massen fra?" };
 };
 Object.assign(FIG, {
   lukket: () => F.bilde("massebevaring"),
@@ -498,7 +498,7 @@ lag({
 3 # aske # mineralene som er igjen når ved har brent`,
   K: `2 # Du vil vise at massen er bevart når en brusetablett løser seg. # Legg tabletten i en ballong og tre den over en flaske med litt vann|Vei alt sammen|Hell tabletten ned i vannet|Vent til det har sluttet å bruse|Vei alt på nytt med ballongen på # Ballongen fanger gassen. Dette kan du prøve hjemme. En svært nøyaktig vekt kan vise litt mindre, fordi lufta løfter litt på den oppblåste ballongen.
 3 # Hva skjer med karbonatomene i en vedkubbe? # Karbonet er bundet i veden|Veden blir varm og begynner å brenne|Karbonet binder seg til oksygen fra lufta|Karbondioksidet stiger opp gjennom pipa|Et tre tar opp karbondioksidet og bruker karbonet på nytt # Atomene er de samme hele veien.
-4 # Sorter etter hvor mye produkt det blir i alt, fra minst til mest. # 2 g hydrogen + 16 g oksygen|12 g karbon + 32 g oksygen|28 g jern + 16 g svovel + 20 g sand|46 g natrium + 71 g klor # 18 g, 44 g, 44 g jernsulfid og 20 g sand gir 64 g i alt, og 117 g.`,
+4 # Sorter etter hvor mye produkt det blir i alt, fra minst til mest. # 2 g hydrogen + 16 g oksygen|12 g karbon + 32 g oksygen|56 g jern + 32 g svovel|46 g natrium + 71 g klor # Legg sammen massene på hver side av plusstegnet: 18 g vann, 44 g karbondioksid, 88 g jernsulfid og 117 g natriumklorid.`,
   Y: `1 # I en kjemisk reaksjon er massen [den samme|mindre|større] før og etter, fordi [atomene|formen|fargen] er den samme. # Atomene bytter bare plass.
 2 # Brenner du et stearinlys på en vekt, viser vekta [mindre og mindre|mer og mer|det samme], fordi [gassene går ut i lufta|massen blir borte|lyset blir kaldere]. # Karbondioksid og vanndamp forlater vekta.
 3 # 24 g magnesium blir til 40 g magnesiumoksid. Da har magnesiumet bundet [16|64|24] g [oksygen|nitrogen|karbon]. # 40 − 24 = 16.
@@ -554,7 +554,7 @@ et hårstrå på tvers # 80000 # 0,08 mm
 et sandkorn # 500000 # 0,5 mm
 et hønseegg # 55000000 # 5,5 cm`).map(([t, s, vis]) => ({ t, s: +s, vis }));
 const strQ = (r, n) => {
-  if (r.sjanse(.5)) { const l = r.trekk(STR, n < 3 ? 4 : 5).sort((a, b) => a.s - b.s).filter((x, i, a) => !i || x.s > a[i - 1].s * 1.25); if (l.length < 3) return strQ(r, n); return { type: "rekke", sp: "Sorter fra **minst** til **størst**.", svar: l.map(x => x.t), losning: l.map(x => `${x.t}: omtrent ${x.vis}`).join("\n"), hint: "Molekyler er minst, så kommer virus, så bakterier, så cellene våre." }; }
+  if (r.sjanse(.5)) { const l = r.trekk(STR, n < 3 ? 4 : 5).sort((a, b) => a.s - b.s).filter((x, i, a) => !i || x.s > a[i - 1].s * 2); if (l.length < 3) return strQ(r, n); return { type: "rekke", sp: "Sorter fra **minst** til **størst**.", svar: l.map(x => x.t), losning: l.map(x => `${x.t}: omtrent ${x.vis}`).join("\n"), hint: "Molekyler er minst, så kommer virus, så bakterier, så cellene våre." }; }
   const S2 = ["Med øynene", "Med lysmikroskop", "Bare med elektronmikroskop"], g = x => x.s >= 1e5 ? 0 : x.s > 1000 ? 1 : 2, alle = [...STR.filter(x => x.s > 1 && !/hårstrå/.test(x.t)), { t: "et maurbein", s: 2e5 }, { t: "ribosomene i en celle", s: 25 }, { t: "en gjærcelle", s: 5000 }, { t: "kjernen i en løkcelle", s: 10000 }, { t: "hinnen rundt en celle, sett på tvers", s: 8 }, { t: "et blad", s: 5e7 }], l = [0, 1, 2].flatMap(k => r.trekk(alle.filter(x => g(x) === k), 2)); return { type: "sorter", sp: "Hva må til for å se dette?", kurver: S2, ting: r.bland(l).map(x => [x.t, g(x)]), losning: "Øyet kan se ting ned til omtrent 0,1 mm. Et lysmikroskop klarer ned til omtrent 0,2 µm, så celler og bakterier er synlige. Virus og ribosomer er enda mindre.", hint: "Øyet klarer ned til omtrent 0,1 mm. Lysmikroskopet klarer celler og bakterier." };
 };
 Object.assign(FIG, {
@@ -564,7 +564,7 @@ Object.assign(FIG, {
 lag({
   id: "nf8-mikroskop", kap: "Celler", navn: "Mikroskopet og de små målene", ikon: "🔬", om: "Se det øyet ikke klarer, og regn ut hvor stort det er.",
   forklar: () => [
-    { t: "Rundt 1670 satt tøyhandleren Leeuwenhoek i Nederland og kikket på en vanndråpe gjennom en linse han hadde slipt selv. Dråpen var full av små skapninger som svømte omkring! Ingen hadde sett dem før. Mikroskopet åpnet en helt ny verden." },
+    { t: "På 1670-tallet satt tøyhandleren Leeuwenhoek i Nederland og kikket på en vanndråpe gjennom en linse han hadde slipt selv. Dråpen var full av små skapninger som svømte omkring! Ingen hadde sett dem før. Mikroskopet åpnet en helt ny verden." },
     { t: "Et lysmikroskop har **to linser** du ser gjennom. **Objektivet** er nærmest prøven, og **okularet** er nærmest øyet. Lyset kommer nedenfra og går gjennom prøven. Trykk på delene.", f: F.bilde("mikroskop", { utforsk: true }) },
     { t: "Hvor mye forstørrer det? Okularet forstørrer bildet som objektivet har laget. Derfor skal du **gange**:\n\nokular 10 × og objektiv 40 × gir 10 · 40 = **400 ganger**\n\nMange tror at tallene skal legges sammen, men da ville det bare blitt 50." },
     { t: "Slik bruker du det:\n1. Start med det **minste** objektivet.\n2. Skru bordet opp mens du ser fra **siden**.\n3. Se i okularet, og skru bordet sakte **ned** til bildet blir skarpt.\n4. Finn det du leter etter, og bytt til større objektiv.\n5. Bruk nå bare **finskruen**." },
@@ -583,14 +583,14 @@ lag({
 3 # nanometer # en milliondels millimeter
 3 # elektronmikroskop # bruker elektroner i stedet for lys og ser mye mindre ting
 4 # oppløsning # hvor tett to punkter kan være og fortsatt ses som to`,
-  K: `1 # Slik begynner du å bruke mikroskopet. # Slå på lampen|Velg det minste objektivet|Legg preparatet på bordet|Skru til bildet er skarpt|Bytt til et større objektiv # Med liten forstørrelse ser du mye og finner lett fram.
-2 # Slik lager du et preparat av løk. # Riv av den tynne hinnen på innsiden av et løkskall|Legg den i en vanndråpe på objektglasset|Drypp på litt fargestoff|Senk dekkglasset skrått ned|Legg preparatet på bordet i mikroskopet # Senker du dekkglasset skrått, blir det færre luftbobler.
+  K: `1 # Slik begynner du å bruke mikroskopet. # Legg preparatet på bordet|Finn fram prøven med det minste objektivet|Flytt det du vil se på, til midten av synsfeltet|Bytt til et større objektiv|Gjør bildet skarpt igjen med finskruen # Med liten forstørrelse ser du mye og finner lett fram.
+2 # Slik lager du et preparat av løk. # Riv av den tynne hinnen på innsiden av et løkskall|Legg den i en dråpe vann med fargestoff på objektglasset|Senk dekkglasset skrått ned|Legg preparatet på bordet i mikroskopet # Senker du dekkglasset skrått, blir det færre luftbobler.
 3 # Sorter fra **minst** til **størst** forstørrelse. # okular 10 × og objektiv 4 ×|okular 5 × og objektiv 10 ×|okular 15 × og objektiv 10 ×|okular 10 × og objektiv 40 × # 40, 50, 150 og 400 ganger.
 4 # Sorter fra **minst** til **størst**. # 500 nm|2 µm|0,05 mm|200 µm|1 mm # I mikrometer: 0,5, 2, 50, 200 og 1000.`,
   Y: `1 # Du ganger forstørrelsen til [okularet|lampen|stativet] med forstørrelsen til [objektivet|bordet|skruen]. # De to linsene arbeider sammen.
 2 # Når du bytter til større forstørrelse, ser du et [mindre|større] område av prøven, og bildet blir ofte [mørkere|lysere]. # Lyset fra et lite område skal fylle hele bildet.
 3 # 0,02 mm er det samme som [20|2|200] µm. En celle på 50 µm er [0,05|0,5|5] mm. # Gang eller del med 1000.
-4 # Et virus er omtrent 0,1 µm. Et lysmikroskop klarer ned til omtrent 0,2 µm. Derfor [ser vi ikke|ser vi] viruset i lysmikroskopet, [uansett hvor mye|bare hvis] vi forstørrer. # Bildet blir større, men ikke skarpere.`,
+4 # Et virus er omtrent 0,1 µm. Et lysmikroskop klarer ned til omtrent 0,2 µm. Derfor [ser vi ikke|ser vi] viruset i lysmikroskopet, [uansett hvor mye|så lenge] vi forstørrer. # Bildet blir større, men ikke skarpere.`,
   P: `1 # Du starter med det minste objektivet. # Du starter med det største objektivet, så du ser mest mulig.
 1 # Prøven må være tynn, så lyset kommer gjennom. # Prøven bør være så tykk som mulig.
 2 # Forstørrelsene til de to linsene skal ganges. # Forstørrelsene til de to linsene skal legges sammen.
@@ -636,7 +636,7 @@ const harQ = (r, n) => {
 };
 /* Celletype # trekk ved formen # jobben */
 const SPES = R(`rothårcelle # et langt, tynt hår ut i jorda # å ta opp mye vann
-rød blodcelle # en flat skive uten kjerne # å frakte oksygen
+rød blodcelle # en flat form uten kjerne # å frakte oksygen
 nervecelle # en lang utløper # å sende signaler over lang avstand
 muskelcelle # tråder som glir inn i hverandre og mange mitokondrier # å trekke seg sammen
 tarmcelle # små totter på overflaten # å ta opp næring
@@ -644,9 +644,9 @@ bladcelle # mange kloroplaster # å fange lys og lage sukker
 sædcelle # en hale og mange mitokondrier # å svømme til eggcellen
 hvit blodcelle # evnen til å endre form # å presse seg fram og spise bakterier`).map(([c, f, j]) => ({ c, f, j }));
 const spesQ = (r, n) => {
-  const x = r.av(SPES), a = r.trekk(SPES.filter(y => y !== x), 3), v = r.hel(1, n < 3 ? 2 : 3);
+  const x = r.av(SPES), a = r.trekk(SPES.filter(y => y !== x && !(/rothår|tarm/.test(x.c) && /rothår|tarm/.test(y.c))), 3), v = r.hel(1, n < 3 ? 2 : 3);
   if (v === 1) return { type: "valg", sp: `Hvilken jobb har en **${x.c}**?`, svar: stor1(x.j), feil: a.map(y => stor1(y.j)), losning: `En ${x.c} har ${x.f}. Det passer til jobben: ${x.j}.`, hint: "Navnet på cellen gir et hint." };
-  if (v === 2) return { type: "valg", sp: `Hvilken celle er bygd med **${x.f}**?`, svar: stor1(x.c), feil: a.map(y => stor1(y.c)), losning: `${stor1(x.c)} har ${x.f}. Det passer til jobben: ${x.j}.`, hint: "Hvilken jobb blir lettere med denne formen?" };
+  if (v === 2) return { type: "valg", sp: `Hvilken celle har **${x.f}**?`, svar: stor1(x.c), feil: a.map(y => stor1(y.c)), losning: `${stor1(x.c)} har ${x.f}. Det passer til jobben: ${x.j}.`, hint: "Hvilken jobb blir lettere med denne formen?" };
   return { type: "valg", sp: `Hvorfor er det nyttig for en **${x.c}** å ha ${x.f}?`, svar: `Det hjelper cellen ${x.j}`, feil: a.map(y => `Det hjelper cellen ${y.j}`), losning: `Oppbygningen henger sammen med oppgaven. En ${x.c} skal klare ${x.j}.`, hint: "Hva er jobben til denne cellen?" };
 };
 /* Terningen: overflate og volum */

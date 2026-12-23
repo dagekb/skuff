@@ -834,7 +834,7 @@ Object.assign(FIG, {
   rent: () => rad([[F.partikkelboks({ O2: 6 }, { r: 14 }), "grunnstoff"], [F.partikkelboks({ H2O: 6 }, { r: 14 }), "forbindelse"], [F.partikkelboks({ O2: 3, N2: 4 }, { r: 14 }), "blanding"]], 108)
 });
 lag({
-  id: "nf7-partikkelmodell", kap: "Stoffer og partikler", navn: "Partikkelmodellen i bruk", ikon: "🫧", om: "Forklar hverdagen med de minste bitene som finnes i alt.",
+  id: "nf7-partikkelmodell", kap: "Stoffer og partikler", navn: "Partikkelmodellen i bruk", ikon: "💨", om: "Forklar hverdagen med de minste bitene som finnes i alt.",
   forklar: () => [
     { t: "Hvorfor blir en ballong liten i fryseren og stor igjen på kjøkkenet? Hvorfor fryser du når du er våt? Svaret er det samme på begge: **partiklene**. Du kjenner allerede de tre fasene. Nå skal du bruke modellen til å forklare nesten hva som helst.", f: FIG.tre() },
     { t: "Den viktigste regelen: **Høyere temperatur = partiklene beveger seg raskere.** Dra i glideren. Selv i is på minus 50 °C rister de. De er aldri helt i ro.", f: F.sim("partikkelsim", { t: -50 }) },

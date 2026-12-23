@@ -94,23 +94,23 @@ rel({
 1 # Hva er en sieidi? # Et hellig sted # En samisk trosbekjennelse|En vinterbolig av torv|En tromme laget av bjørk # Ofte en særpreget stein eller et fjell der man ga gaver.
 1 # Hva er joik? # En samisk sangform # Et ritual med ofring av rein|En hellig bok på samisk|En del av kofta # Man sier gjerne at man joiker en person, ikke *om* en person.
 1 # Hvilken religiøs bevegelse grunnla Lars Levi Læstadius? # Læstadianismen # Pinsebevegelsen|Haugebevegelsen ~ Den ble grunnlagt av Hans Nielsen Hauge.|Metodismen # Vekkelsen begynte i Karesuando på svensk side i 1840-årene og spredte seg raskt.
-2 # Hvorfor finnes det så få av de gamle trommene? # De ble brent og beslaglagt av myndigheter og misjonærer # De ble kastet av noaidiene selv etter bruk|De var laget av is og snø|De ble solgt på markeder til Kina # Bare noen titalls er bevart, de fleste i museer utenfor Sápmi.
-2 # Hvorfor er mange skeptiske til ordet «sjaman» om noaidien? # Ordet kommer fra andre folk og kan skjule det særegne # Ordet er et skjellsord på samisk|Ordet betyr prest på latin|Ordet er laget av Læstadius # Begrepet stammer fra Sibir og er brukt om svært ulike tradisjoner. Bruk samenes egne ord når du kan.
+2 # Hvorfor finnes det så få av de gamle trommene? # De ble brent og beslaglagt # De ble kastet av noaidiene selv etter at de var brukt én gang|De var laget av is og snø|De ble solgt på markeder til Kina # Bare noen titalls er bevart, de fleste i museer utenfor Sápmi.
+2 # Hvorfor er mange skeptiske til ordet «sjaman» om noaidien? # Ordet er hentet fra andre folk # Ordet er et gammelt skjellsord på samisk|Ordet betyr prest på latin|Ordet er laget av Læstadius # Begrepet stammer fra Sibir og er brukt om svært ulike tradisjoner. Bruk samenes egne ord når du kan.
 2 # Hva var Læstadius særlig kjent for å kjempe mot? # Brennevinet # Reindriften|Det samiske språket|Folkeskolen # Alkohol hadde store skadevirkninger i mange bygder. Mange sluttet å drikke etter vekkelsen.
-2 # Hvilken betydning hadde Kirkemøtet i 1997 for forholdet til samene? # Kirken erkjente sin del av ansvaret for fornorskingen # Kirken forbød joik i alle rom|Kirken delte ut trommene den hadde lagret|Kirken meldte seg ut av Norge # Senere har Sannhets- og forsoningskommisjonen (2023) og Stortingets beklagelse (2024) fulgt.
+2 # Hvilken betydning hadde Kirkemøtet i 1997 for forholdet til samene? # Kirken erkjente sin del i fornorskingen # Kirken forbød joik i alle kirkerom i landet|Kirken delte ut trommene den hadde lagret|Kirken meldte seg ut av Norge # Senere har Sannhets- og forsoningskommisjonen (2023) og Stortingets beklagelse (2024) fulgt.
 2 # Hva viser variasjonen i navn på guder og skikker i Sápmi? # At det ikke fantes én felles lære # At kildene er oppdiktet|At samene var kristne fra før|At det var forbudt å snakke om gudene # Skikkene var knyttet til sted, slekt og levemåte.
 3 # Les de to kildene. Hva har de felles? # Begge forteller at trommer ble tatt # Begge støtter misjonen|Begge er skrevet av samer|Begge er skrevet på 1700-tallet # Faktum er det samme, men vurderingen er motsatt. # Skill mellom det som skjedde, og det forfatterne mener om det. # sm_to
-3 # Hvorfor kan læstadianismen ha bidratt til å bevare samisk og kvensk språk? # Forkynnelsen skjedde på folkets eget språk # Bevegelsen drev egne samiske universiteter|Læstadius oversatte Koranen til samisk|Norsk var forbudt i alle hjem # Mens skolen og statskirken for det meste brukte norsk, var samisk og finsk levende i forsamlingene.
+3 # Hvorfor kan læstadianismen ha bidratt til å bevare samisk og kvensk språk? # Folk fikk høre forkynnelse på eget språk # Bevegelsen drev egne samiske universiteter i flere byer|Læstadius oversatte Koranen til samisk|Norsk var forbudt i alle hjem # Mens skolen og statskirken for det meste brukte norsk, var samisk og finsk levende i forsamlingene.
 3 # Hva skjedde i Kautokeino i 1852? # Et opprør mot blant annet brennevinshandel og øvrighet # Kong Oscar åpnet en ny kirke|Den første samiske bibelen kom i trykken|Sametinget ble opprettet # To menn ble drept, og to av opprørerne ble henrettet i 1854. Hva som var religiøse, sosiale og økonomiske årsaker, drøftes fortsatt.
-3 # Hvorfor er spørsmålet om joik i kirken følsomt? # Noen forbinder joik med den gamle religionen, andre ser den som en gave # Joik er forbudt etter Grunnloven|Joik er bare lov å høre på radio|Bare prester kan joike # Holdningen er blant annet påvirket av at misjonærer kalte joik syndig. Også samer er uenige.
+3 # Hvorfor er spørsmålet om joik i kirken følsomt? # Noen forbinder joik med den gamle religionen # Joik er forbudt etter Grunnloven og kirkeloven|Joik er en salmesang som ble oversatt fra norsk|Bare prester har lov til å joike # Holdningen er blant annet påvirket av at misjonærer kalte joik syndig. Også samer er uenige.
 34 # Hva er *restitusjon* i denne sammenhengen? # At gjenstander føres tilbake til samene # At samer flytter tilbake til byene|At misjonen begynner på nytt|At museer kjøper flere trommer # Bååstede er en slik avtale. Trommen fra Nesseby er et eksempel på at også eiendomsretten kan føres tilbake.
-4 # Hvorfor er det problematisk å si at samisk religion «var naturreligion»? # Betegnelsen er vid og kan gjøre den mer primitiv enn andre # Samene hadde ikke noe forhold til naturen|Naturen finnes ikke i de samiske fortellingene|Det er et ord bare samer får bruke # Begrepet ble brukt i en tid da forskere rangerte religioner. Beskriv heller hva folk gjorde og trodde.
+4 # Hvorfor er det problematisk å si at samisk religion «var naturreligion»? # Ordet kan få den til å virke primitiv # Samene hadde ikke noe forhold til naturen rundt seg|Naturen finnes ikke i de samiske fortellingene|Det er et ord bare samer får bruke # Begrepet ble brukt i en tid da forskere rangerte religioner. Beskriv heller hva folk gjorde og trodde.
 4 # En turist tar med en liten stein fra en sieidi. Hva er den beste begrunnelsen for at det er galt? # Stedet er hellig og et vernet kulturminne # Steinen er tung å frakte|Staten vil selge steinen selv|Steiner må ikke flyttes i Norge # Automatisk vernede kulturminner skal ikke skades. I tillegg er stedet viktig for menneskers identitet i dag.
 4 # Noen samer finner i dag inspirasjon i førkristen religion. Hva er det faglig ryddigste ordet for dette? # Revitalisering # Sekularisering|Kolonisering|Reformasjon # Revitalisering er å gi noe nytt liv. Det gamle blir ikke gjenskapt helt likt, men brukt på nye måter.
 4 # Hva er den viktigste grunnen til at misjonærenes tekster likevel brukes? # De er ofte de eneste skriftlige kildene fra tiden # De er skrevet av nøytrale forskere|De ble godkjent av noaidiene|De er de lengste tekstene som finnes # Forskere sammenligner dem med gjenstander, stedsnavn, joik og muntlig tradisjon.
 45 # Høyesterett kom i 2021 til at vindkraftanlegg på Fosen krenket reindriftssamenes rett til å utøve kultur. Hvordan kan saken knyttes til livssyn? # Landskap, levemåte og identitet henger sammen # Vindturbiner er forbudt i kristendommen|Dommen gjaldt retten til å bygge kirker|Reindrift er en religion etter norsk lov # Dommen gjaldt kulturvern etter FNs konvensjon om sivile og politiske rettigheter. For mange har landet også en åndelig verdi.
 5 # Du skal lage en utstilling om trommen fra Nesseby. Hva er viktigst for å unngå et kolonialt blikk? # La samiske stemmer fortelle hva den betyr # Vise den uten tekst|Vektlegge hvor uhyggelig den var|Bruke bare misjonærens ord # Samarbeid og eierskap til egen historie er like viktig som riktige årstall.
-5 # Hvordan kan både misjon og læstadianisme være del av samisk historie uten at de vurderes likt? # Den ene kom ofte med tvang, den andre ble i stor grad en folkelig bevegelse # Begge ble innført ved lov av Stortinget|Misjonen var samisk, læstadianismen norsk|Begge er oppdiktet i nyere tid # Religion kan være både et redskap for makt og en ressurs for dem som er underkuet.`,
+5 # Hvordan kan både misjon og læstadianisme være del av samisk historie uten at de vurderes likt? # Den ene kom ofte med tvang, den andre ble folkelig # Begge ble innført ved lov av Stortinget på 1900-tallet|Misjonen var samisk, og læstadianismen var norsk|Begge er oppdiktet i nyere tid # Religion kan være både et redskap for makt og en ressurs for dem som er underkuet.`,
   P: `1 # Samene er et urfolk. # Samene er en nasjonal minoritet uten urfolksstatus.
 1 # Mange samer er kristne i dag. # Samer i dag har én felles religion.
 2 # Gamle samiske guder hadde ulike navn i ulike områder. # Samisk religion var helt lik i hele Sápmi.
@@ -317,7 +317,7 @@ rel({
     { t: "Sosiologen Erving Goffman brukte ordet **stigma** om et kjennetegn som gjør at en person blir vurdert som mindre verdt. Litteraturviteren Edward Said viste i boka *Orientalism* (1978) hvordan Europa skapte et bilde av «Østen» som mystisk og tilbakeliggende. **Eksotisering** kan være beundrende og likevel skjev." },
     { t: "**Mediene** formidler det meste vi vet om folk vi ikke møter. Hvilke ord som velges, og hvilke opplysninger som tas med, former bildet. Spør: Ville religionen vært nevnt hvis personen tilhørte flertallet?", f: FIG.fo_overskrift() },
     { t: "Fordommer finnes også **mellom og innenfor** religioner og livssyn: mot ateister, mot konservative kristne, mot andre retninger i egen tradisjon. Den som selv er utsatt, kan ha fordommer mot andre." },
-    { t: "**Hva hjelper?** Psykologen Gordon Allport hevdet i 1954 at kontakt demper fordommer når partene er *likestilte*, har *felles mål*, *samarbeider* og får *støtte* fra ledere. Kontakt uten dette kan gjøre vondt verre. Kunnskap hjelper mest når den viser mangfold, ikke bare fakta om høytider.", f: spalter([["Likestilling", "bla"], ["Felles mål", "gronn"], ["Samarbeid", "oransje"], ["Støtte ovenfra", "lilla"]]) }
+    { t: "**Hva hjelper?** Psykologen Gordon Allport hevdet i 1954 at kontakt demper fordommer når partene er *likestilte*, har *felles mål*, *samarbeider* og får *støtte* fra ledere. Kontakt uten dette kan gjøre vondt verre. Kunnskap hjelper mest når den viser mangfold, ikke bare fakta om høytider.", f: spalter([["Likestilling", "bla", ["ingen er gjest hos den andre"]], ["Felles mål", "gronn", ["noe begge vil oppnå"]], ["Samarbeid", "oransje", ["man trenger hverandre"]], ["Støtte", "lilla", ["ledere går foran"]]]) }
   ],
   B: `1 # stereotypi # forenklet og fastlåst bilde av en gruppe # stereotypien|stereotyp
 1 # fordom # vurdering vi har på forhånd, uten godt grunnlag # fordommen|fordommer
@@ -380,16 +380,15 @@ rel({
 });
 
 /* ============================== RELIGION I ENDRING ============================== */
-FIG.en_kirke = () => F.utvikling([[2020, 67.7], [2025, 60.9]], { enhet: "prosent", navn: "Medlemmer i Den norske kirke, andel av folket" });
 FIG.en_grunner = () => spalter([["Innenfra", "bla", ["reformatorer", "nye tolkninger", "vekkelser"]], ["Utenfra", "oransje", ["migrasjon", "politikk og lover", "vitenskap og teknologi"]]]);
-FIG.en_ordfork = () => F.tidslinje([[1911, "Kvinner kan bli prester ved lov, med forbehold"], [1961, "Ingrid Bjerkås blir ordinert"], [1993, "Rosemarie Köhn blir biskop"], [2017, "Ny vigselsliturgi"]]);
+FIG.en_ordfork = () => F.tidslinje([[1938, "Kvinner kan bli prester, men menigheten kan si nei"], [1956, "Menigheten kan ikke lenger si nei"], [1961, "Ingrid Bjerkås ordineres"], [1993, "Rosemarie Köhn blir biskop"]]);
 rel({
   id: "re-endring", navn: "Religion i endring", ikon: "🌊", om: "Reformer, vekkelser, nye bevegelser og hva som får en gammel tradisjon til å forandre seg.",
   forklar: () => [
     { t: "«Slik har det alltid vært.» Setningen er nesten aldri riktig om religion. Kirken i Norge var katolsk i fem hundre år, så luthersk. Jødedommen skiftet form da tempelet falt. Religioner overlever ofte *fordi* de endrer seg.", f: F.tidslinje([[1024, "Kristenretten på Moster"], [1537, "Reformasjonen i Norge"], [1796, "Hauge begynner å forkynne"], [1845, "Dissenterloven"], [2012, "Statskirken avvikles i Grunnloven"]]) },
     { t: "Endring kan komme **innenfra**, når noen vil tilbake til kilden eller fram til noe nytt. Den kan komme **utenfra**, gjennom migrasjon, krig, vitenskap eller lover. Som regel virker begge samtidig.", f: FIG.en_grunner() },
     { t: "**Reform** vil forbedre en tradisjon, **vekkelse** vil gi den ny glød, og **skisma** er at den deler seg. **Tradisjonalisme** vil bevare. Mange fornyere sier at de vender tilbake til det opprinnelige. Det gjorde både Luther og Hauge, og det gjør mange i dag." },
-    { t: "**Eksempel, kjønn og embete:** I Den norske kirke tok det 50 år fra loven åpnet på gløtt til den første kvinnen ble ordinert. I 1935 ble Regina Jonas i Tyskland den første kvinnelige rabbineren. I 2005 ledet Amina Wadud fredagsbønn for kvinner og menn i New York. Motstanden var stor hver gang, også fra kvinner.", f: FIG.en_ordfork() },
+    { t: "**Eksempel, kjønn og embete:** I Den norske kirke åpnet loven for kvinner i 1938, men menigheten kunne si nei helt til 1956. Den første ble ordinert i 1961. I 1935 ble Regina Jonas i Tyskland den første kvinnelige rabbineren. I 2005 ledet Amina Wadud fredagsbønn for kvinner og menn i New York. Motstanden var stor hver gang, også fra kvinner.", f: FIG.en_ordfork() },
     { t: "**Eksempel, seksualitet og samliv:** Noen trossamfunn vier likekjønnede par, andre avviser det, og mange er delt. Tilhengere viser til kjærlighetsbudet og nye kunnskaper. Motstandere viser til skapelsen og tradisjonen. I 2023 forbød Stortinget konverteringsterapi." },
     { t: "**Nye religiøse bevegelser** oppstår hele tiden. Bahá'í vokste fram i Persia på 1800-tallet. Nyåndelighet blander yoga, stjernetegn og helbredelse. Her velger den enkelte selv, og forskere snakker om **privatisering** og «plukk og miks».", f: F.symbol("bahai", { b: 120 }) },
     { t: "**Glokalisering:** En religion blir global, men formes lokalt. Pinsekirken i Lagos, buddhisttempelet på Romerike og moskeen i Tromsø ligner på hverandre og på stedene rundt seg.", f: rekken([[F.bilde("langar", { maks: 200 }), "global tradisjon"], [F.bilde("samtale", { maks: 200 }), "lokalt fellesskap"]], 180) },
@@ -410,18 +409,18 @@ rel({
 1 # Hva skjedde med kirken i Norge i 1537? # Den ble luthersk # Den ble katolsk|Den ble skilt fra staten|Den ble slått sammen med den ortodokse # Kong Christian 3. innførte reformasjonen i Danmark og Norge. Kongen ble kirkens overhode.
 1 # Hvem ble den første kvinnelige presten i Den norske kirke? # Ingrid Bjerkås # Rosemarie Köhn ~ Hun ble den første kvinnelige biskopen, i 1993.|Regina Jonas ~ Hun var rabbiner i Tyskland.|Amina Wadud ~ Hun er muslimsk teolog. # Hun ble ordinert i 1961.
 2 # Hva ble endret i Grunnloven i 2012? # Norge fikk ikke lenger en offisiell statsreligion # Kirken ble forbudt|Kongen ble sjef for alle trossamfunn|Alle ble automatisk medlemmer # Den norske kirke er fortsatt nevnt som folkekirke. I 2017 ble den et eget rettssubjekt.
-2 # Hvilket argument brukes ofte *for* likekjønnet vigsel i kirken? # Kjærlighetsbudet står over enkeltvers # Kirken må alltid følge flertallet|Bibelen er ikke lenger i bruk|Staten krever det av alle trossamfunn # Trossamfunn kan ikke tvinges til det i Norge. Den norske kirke har åpnet for det, mens for eksempel Den katolske kirke ikke har det.
-2 # Hvilket argument brukes ofte *mot*? # At ekteskapet er innstiftet mellom mann og kvinne # At vigsler er for dyre|At kjærlighet ikke er viktig|At kirken aldri har viet noen # Argumentet bygger på skapelsesteologi og tradisjon. Uenigheten går på tvers av kirkesamfunn.
-2 # Hva kjennetegner nyåndelighet? # Den enkelte setter sammen tro fra flere kilder # Alle følger samme trosbekjennelse|Den ledes av paven|Den bygger bare på vitenskapelige forsøk # Mange kaller seg åndelige, men ikke religiøse.
-3 # Hvorfor sier mange fornyere at de går *tilbake* til det opprinnelige? # Det gir endringen autoritet # Det gamle er alltid lett å gjenskape|De vil unngå å bli forstått|De kjenner ikke historien # Luther viste til Bibelen, Hauge til Luther. Slik kan noe nytt framstå som det egentlige.
-3 # Hva mener vi med at religion blir *privatisert*? # Den blir et personlig valg mer enn en felles plikt # Den blir solgt til private firmaer|Den blir forbudt i hjemmet|Den blir styrt av staten # Før var tro og tilhørighet noe samfunnet tok for gitt.
-3 # Hva er *glokalisering*? # Globale tradisjoner formes av stedet de lever på # Lokale religioner forbys av verdensorganisasjoner|Religioner blir helt like i alle land|Kart erstatter hellige steder # En messe i Lagos og en i Lofoten har samme oppbygning, men ulik musikk, varighet og stil.
-3 # Hva var nytt med Hans Nielsen Hauge? # En lekmann forkynte og organiserte folk på tvers av bygder # Han innførte katolsk messe|Han var landets første kvinnelige prest|Han ville avskaffe Bibelen # Konventikkelplakaten forbød slike møter uten presten til stede, og Hauge satt fengslet i flere år.
-34 # Se på tidslinjen om kvinner i kirken. Hva viser den best? # Lov og praksis endrer seg ikke samtidig # Kvinner fikk alt på én gang i 1911|Endringen gikk uten motstand|Biskoper må være prester i femti år # Loven åpnet i 1911, men lot embeter i kirken stå utenfor. Den første ordinasjonen kom i 1961. # Regn ut hvor lang tid det gikk mellom hendelsene. # en_ordfork
-4 # Hva er den beste innvendingen mot at «religioner blir stadig mer liberale»? # Strengere retninger kan også være nye og voksende # Ingen religioner har endret seg|Liberale religioner er ikke religioner|Bare kristendommen har liberale retninger # Fundamentalisme oppsto som en reaksjon på det moderne. Endring går i flere retninger samtidig.
+2 # Hvilket argument brukes ofte *for* likekjønnet vigsel i kirken? # Kjærlighetsbudet står over enkeltvers # Kirken må alltid følge det flertallet i folket mener|Bibelen er ikke lenger i bruk i kirken|Staten krever det av alle trossamfunn # Trossamfunn kan ikke tvinges til det i Norge. Den norske kirke har åpnet for det, mens for eksempel Den katolske kirke ikke har det.
+2 # Hvilket argument brukes ofte *mot*? # At ekteskapet er innstiftet mellom mann og kvinne # At kirkelige vigsler er blitt altfor dyre for folk flest|At kjærlighet ikke er viktig i kristendommen|At kirken aldri har viet noen # Argumentet bygger på skapelsesteologi og tradisjon. Uenigheten går på tvers av kirkesamfunn.
+2 # Hva kjennetegner nyåndelighet? # Den enkelte setter sammen sin egen tro # Alle følger den samme felles trosbekjennelsen|Den ledes av paven|Den bygger bare på vitenskapelige forsøk # Mange kaller seg åndelige, men ikke religiøse.
+3 # Hvorfor sier mange fornyere at de går *tilbake* til det opprinnelige? # Det gir endringen autoritet # Det gamle er alltid lett å gjenskape nøyaktig|De vil unngå å bli forstått av andre|De kjenner ikke historien sin # Luther viste til Bibelen, Hauge til Luther. Slik kan noe nytt framstå som det egentlige.
+3 # Hva mener vi med at religion blir *privatisert*? # Den blir et personlig valg # Den blir solgt til private firmaer|Den blir forbudt å utøve i hjemmet|Den blir styrt av staten # Før var tro og tilhørighet noe samfunnet tok for gitt.
+3 # Hva er *glokalisering*? # Globale tradisjoner får lokal form # Lokale religioner forbys av verdensorganisasjoner|Religioner blir helt like i alle land de kommer til|Kart erstatter hellige steder # En messe i Lagos og en i Lofoten har samme oppbygning, men ulik musikk, varighet og stil.
+3 # Hva var nytt med Hans Nielsen Hauge? # En lekmann forkynte uten å være prest # Han innførte katolsk messe i norske bygder igjen|Han oversatte Koranen til norsk|Han ville avskaffe Bibelen # Konventikkelplakaten forbød slike møter uten presten til stede, og Hauge satt fengslet i flere år.
+34 # Se på tidslinjen om kvinner i kirken. Hva viser den best? # Lov og praksis endrer seg ikke samtidig # Kvinner fikk full adgang på én gang i 1938|Endringen gikk uten motstand|Den første biskopen kom før den første presten # Loven åpnet i 1938, men den første ordinasjonen kom først i 1961. # Regn ut hvor lang tid det gikk mellom hendelsene. # en_ordfork
+4 # Hva er den beste innvendingen mot at «religioner blir stadig mer liberale»? # Strengere retninger kan også være nye # Ingen religioner har endret seg de siste to tusen årene|Liberale religioner er egentlig ikke religioner|Bare kristendommen har liberale retninger # Fundamentalisme oppsto som en reaksjon på det moderne. Endring går i flere retninger samtidig.
 4 # Et trossamfunn begynner å strømme gudstjenester. Hvilken endring kan det føre til på sikt? # Tilhørighet blir mindre knyttet til stedet # Læren om Gud blir tallfestet|Bygningene får flere rom|Medlemmene mister stemmeretten # Folk kan følge en menighet i et annet land. Samtidig savner mange det fysiske fellesskapet.
 4 # Hvorfor kan migrasjon gjøre en religion både mer konservativ og mer nyskapende? # Noen verner om det gamle, andre må finne nye løsninger # Folk glemmer religionen på reisen|Reglene endres av flyselskapene|Nye land har ikke lov til å ha gamle religioner # I diaspora blir tradisjonen et valg som må begrunnes, også overfor egne barn.
-4 # Hva var viktigste konsekvens av at Den norske kirke ble eget rettssubjekt i 2017? # Kirken styrer seg selv og ansetter sine egne prester # Kirken mistet alle medlemmene sine|Staten begynte å utnevne alle prester|Alle kirkebygg ble solgt til kommunen # Prestene var før ansatt i staten. Staten gir fortsatt tilskudd.
+4 # Hva var viktigste konsekvens av at Den norske kirke ble eget rettssubjekt i 2017? # Kirken ble selv arbeidsgiver for prestene # Kirken mistet alle medlemmene og måtte begynne på nytt|Staten begynte å utnevne alle prester|Alle kirkebygg ble solgt til kommunen # Prestene var før ansatt i staten. Staten gir fortsatt tilskudd.
 45 # En menighet innfører kvinnelige ledere og mister en fjerdedel av medlemmene til en ny gruppe. Hvilke begreper passer? # Reform og skisma # Misjon og diaspora|Vekkelse og hajj|Synkretisme og askese # Reform kan føre til splittelse når noen mener at endringen bryter med det opprinnelige.
 5 # Hva er en god problemstilling om religiøs endring? # Hvorfor åpnet noen kirker for likekjønnet vigsel mens andre sa nei? # Når ble kirken bygd?|Er kristendommen bra?|Hvor mange kirker finnes det? # Den ber om årsaker og sammenligning, og den kan undersøkes med kilder.
 5 # Noen forskere mener at yoga og mindfulness er «religion uten å si det». Hvilken innvending er best? # Utøveren kan ha helt andre mål enn det praksisen hadde # Yoga har ingen forbindelse til India|Religion kan aldri endre seg|Bare munker kan sitte stille # Spørsmålet må avgjøres med definisjoner og ved å spørre utøverne, ikke bare med opphavet.`,
@@ -594,5 +593,382 @@ rel({
 2 # Loven sier at republikken verken anerkjenner eller lønner noen religion` } ],
   Y: `345 # Å gi makt en hellig begrunnelse er å [legitimere|sekularisere|tolke] den. Et styre der religiøse ledere har øverste makt, er et [teokrati|demokrati|monarki]. Teologien som leser Bibelen fra de fattiges side, heter [frigjøringsteologi|naturteologi|dogmatikk]. # Bruk gjerne ett eksempel til hvert begrep.`,
   M: `345 # Tenkt valgtale. Trykk på setningene som bygger på religiøs nasjonalisme. # Vi vil ha flere sykepleiere i distriktene.|*Dette landet ble gitt til oss av Gud, og bare til oss.|Jeg er selv troende og finner styrke i det.|*Den som ikke deler vår tro, kan aldri bli en av oss.|Skattene må fordeles mer rettferdig. # Å fortelle om egen tro er noe annet enn å gjøre troen til vilkår for å høre til.`
+});
+
+/* ============================== TROSFRIHET ============================== */
+FIG.tf_16 = () => kilde("Alle innbyggere i riket har fri religionsutøvelse. … Alle tros- og livssynssamfunn skal understøttes på lik linje.", "Fra en lov", "Grunnloven § 16, utdrag");
+FIG.tf_18 = () => kilde("Enhver har rett til tanke-, samvittighets- og religionsfrihet. Denne rett omfatter frihet til å skifte religion eller tro.", "Fra en erklæring", "FNs verdenserklæring om menneskerettigheter, artikkel 18, utdrag", "1948");
+FIG.tf_to = () => spalter([["Indre frihet", "gronn", ["å tro, tvile, skifte tro", "kan aldri begrenses"]], ["Ytre frihet", "oransje", ["å utøve, forkynne, bære plagg", "kan begrenses ved lov når det er nødvendig"]]]);
+FIG.tf_vekt = () => F.flyt(["Er en rettighet berørt?", "Har inngrepet hjemmel i lov?", "Verner det noe viktig, som andres rettigheter?", "Er det nødvendig, eller finnes noe mildere?"], { farger: ["bla", "lilla", "oransje", "gronn"] });
+rel({
+  id: "re-trosfrihet", navn: "Tros- og livssynsfrihet", ikon: "🕊️", om: "Retten til å tro, la være og skifte, og hva som skjer når rettigheter kolliderer.",
+  forklar: () => [
+    { t: "I 1956 fikk jesuittene lov til å komme til Norge. Først i 1964 kom religionsfriheten inn i Grunnloven. I dag står den i § 16. Friheten er altså ung, og mange i verden har den ikke.", f: FIG.tf_16() },
+    { t: "**Verdenserklæringen** fra 1948 slår fast retten til å tro, til ikke å tro og til å *skifte* tro. **Positiv** religionsfrihet er retten til å utøve religion. **Negativ** religionsfrihet er retten til å slippe.", f: FIG.tf_18() },
+    { t: "Skill mellom **indre** og **ytre** frihet. Det du tror, kan ingen stat bestemme. Det du *gjør* på grunn av troen, kan begrenses, men bare etter strenge vilkår i Den europeiske menneskerettskonvensjonen (EMK artikkel 9).", f: FIG.tf_to() },
+    { t: "**Når rettigheter kolliderer**, må de veies. Domstolene spør om inngrepet har hjemmel i lov, verner noe viktig og er *nødvendig* og *forholdsmessig*. Et fullt forbud er sjelden forholdsmessig hvis noe mildere virker.", f: FIG.tf_vekt() },
+    { t: "**Saker fra skolen:** I 2007 kom Den europeiske menneskerettsdomstolen (EMD) til at det norske KRL-faget ga for svak mulighet til fritak (Folgerø-saken). I 2011 godtok domstolen krusifikser i italienske klasserom (Lautsi-saken). Stater har et visst **skjønnsrom**." },
+    { t: "**Saker fra Norge i dag:** Religiøse plagg på jobb, rituell omskjæring av gutter, slakting og fritak for helsepersonell. I 2026 ga en delt Høyesterett Jehovas vitner medhold i at staten ikke hadde grunnlag for å nekte dem tilskudd. Saken gjaldt behandlingen av dem som går ut, og spørsmålet om barns rettigheter." },
+    { t: "**I verden:** Mange lever med forbud mot konvertering, blasfemilover eller forfølgelse. Blant de utsatte er kristne, muslimer (som uigurer og rohingyaer), jøder, bahá'íer, ahmadiyyaer og ateister. Alle grupper kan være minoritet et sted og majoritet et annet.", f: F.bilde("menneskerett", { utforsk: true }) },
+    { t: "**Til muntlig:** Gå gjennom en sak med fire spørsmål: Hvem har hvilken rettighet? Hva står på spill for begge? Hva sier loven? Hvilke løsninger finnes mellom ja og nei?" }
+  ],
+  B: `1 # trosfrihet # retten til å tro, la være å tro og skifte tro # religionsfrihet|livssynsfrihet|trosfriheten
+1 # menneskerettigheter # rettigheter alle har fordi de er mennesker # menneskerettighetene
+2 # negativ religionsfrihet # retten til å slippe å delta i religion # =
+2 # positiv religionsfrihet # retten til å utøve religion # =
+2 # blasfemi # bespottelse av det som er hellig for noen # blasfemien
+3 # forholdsmessig # når et inngrep ikke går lenger enn det som trengs # forholdsmessighet
+3 # samvittighetsfritak # å slippe en arbeidsoppgave av moralske eller religiøse grunner # samvittighetsfritaket|reservasjon
+3 # EMD # Den europeiske menneskerettsdomstolen i Strasbourg # Den europeiske menneskerettsdomstolen
+4 # skjønnsmargin # rommet hver stat har til selv å vurdere hva som er nødvendig # skjønnsrom|skjønnsmarginen
+4 # frafall # å forlate en religion # frafallet|apostasi`,
+  Q: `1 # Hva sier artikkel 18 i Verdenserklæringen? # At man også kan skifte tro # At alle må ha en religion|At staten skal velge religion for borgerne|At bare store religioner er vernet # Retten til å skifte var omstridt da erklæringen ble laget, men kom med. # Les siste setning i kilden. # tf_18
+1 # Hva er negativ religionsfrihet? # Retten til å slippe religion # Retten til å snakke stygt om religion|Et forbud mot negative religioner|Retten til å tvinge andre til å la være å tro # «Negativ» betyr her frihet *fra* noe.
+1 # Når kom religionsfriheten inn i Grunnloven? # 1964 # 1814 ~ Da ble tvert imot jøder, jesuitter og munkeordener utestengt.|1851|2012 # Den gjaldt i praksis lenge før, men ble først grunnlovfestet da.
+1 # Hvilken frihet kan staten aldri begrense? # Friheten til å tro det man vil # Friheten til å bære hva man vil på jobb|Friheten til å bruke høyttalere om natten|Friheten til å bygge hvor man vil # Den indre friheten er absolutt. Utøvelsen kan begrenses når det er nødvendig.
+2 # Hva var problemet med KRL-faget i Folgerø-dommen fra 2007? # Fritaksordningen var for dårlig # Faget nevnte ikke kristendommen|Undervisning om religion er ulovlig|Lærerne var ikke døpt # Domstolen godtok at skolen underviser om religion, også mest om kristendom, men foreldre må få reelt fritak fra aktiviteter de opplever som utøvelse av en annen tro.
+2 # Hva kom EMD til i Lautsi-saken i 2011? # At Italia kunne ha krusifikser i klasserommene # At alle skoler i Europa må ha krusifiks|At religiøse symboler alltid er tvang|At saken ikke gjaldt menneskerettigheter # Domstolen viste til statens skjønnsrom og kalte krusifikset et passivt symbol. Mange var uenige.
+2 # Hva ble opphevet i Norge i 2015? # Blasfemiparagrafen # Religionsfriheten|Forbudet mot katolske munker|Retten til fritak i KRLE # Den siste dommen var fra 1912. Hatefulle ytringer mot mennesker er fortsatt straffbart.
+2 # Les utdraget fra Grunnloven § 16. Hva betyr «på lik linje»? # At samfunnene skal få støtte etter samme prinsipp # At alle samfunn må ha like mange medlemmer|At alle må lære det samme|At Den norske kirke ikke får støtte # Likebehandling gjelder både religiøse og ikke-religiøse samfunn. # Hvem skal understøttes? # tf_16
+3 # Når kan staten begrense religiøs praksis? # Når det er nødvendig for å verne andres rettigheter # Når praksisen virker rar|Når et flertall synes den er ubehagelig|Når religionen har få medlemmer # Inngrepet må dessuten stå i lov og ikke gå lenger enn nødvendig.
+3 # En sykepleier ønsker å ha hijab på jobb. Hvilken løsning er mest *forholdsmessig* hvis målet er god hygiene? # Å tilby en hijab som vaskes på sykehuset # Å si opp sykepleieren|Å forby hijab også i fritiden|Å la være å stille hygienekrav # Et mildere tiltak som når målet, går foran et forbud.
+3 # Hvorfor er retten til å *forlate* en religion så viktig? # Uten den er medlemskapet ikke frivillig # Fordi trossamfunn har for mange medlemmer|Fordi det gir lavere skatt|Fordi alle bør prøve flere religioner # I 2007 ga Mellomkirkelig råd og Islamsk Råd Norge ut en felles erklæring om retten til å skifte tro uten press.
+3 # Hva er samvittighetsfritak? # Å slippe en oppgave som strider mot ens moral # Å få fri på alle religiøse høytider|Å slippe straff når man angrer|Å nekte andre det man selv er imot # I Norge kan for eksempel leger på sykehus reservere seg mot å utføre abort, men ikke fastleger mot å henvise.
+34 # I saken om Jehovas vitner sto to hensyn mot hverandre. Hvilke? # Trossamfunnets frihet og vernet av medlemmer og barn # Kirkens eiendom og kommunens budsjett|Ytringsfrihet og personvern|Religionens alder og størrelse # Staten viste til negativ sosial kontroll. Trossamfunnet viste til religionsfriheten. En delt Høyesterett ga trossamfunnet medhold i 2026.
+4 # En skoleklasse besøker en kirke rett før jul. Hvordan ivaretas både positiv og negativ religionsfrihet? # Det finnes et likeverdig opplegg for dem som ikke vil delta # Alle må delta, siden det er tradisjon|Skolen forbyr all omtale av jul|De som ikke vil, må sitte alene på gangen # Et tilbud som oppleves som straff, er ikke et reelt fritak.
+4 # Noen vil forby rituell omskjæring av gutter. Hvilke hensyn står *sterkest* mot hverandre? # Barnets kropp og foreldrenes religionsfrihet # Statens økonomi og legenes lønn|Kjønnsroller og klesmote|Språk og nasjonal identitet # I Norge er inngrepet tillatt og regulert ved lov siden 2014. Tilhengere viser til tradisjon, helsekrav og identitet, motstandere til at barnet ikke kan samtykke.
+4 # Hvorfor beskytter menneskerettighetene *mennesker* og ikke *religioner*? # Ideer må kunne kritiseres fritt # Religioner har egne domstoler|Religioner er uten verdi|Mennesker er alltid troende # Derfor er det lov å kritisere en lære, men ikke å true eller hetse dem som tror på den.
+4 # Hva er forskjellen på en stat som er *nøytral*, og en stat som er *livssynsåpen*? # Den åpne støtter livssynene aktivt og likt # Den åpne har bare én godkjent religion|Den nøytrale forbyr all religion|Det finnes ingen forskjell # Et norsk offentlig utvalg brukte i 2013 uttrykket «det livssynsåpne samfunn» om idealet: Religion skal være synlig, men alle skal behandles likt.
+45 # En dommer vil bære et religiøst hodeplagg i retten. Hva er det beste argumentet *mot*? # Dommeren må framstå nøytral for begge parter # Dommere har ikke religionsfrihet|Hodeplagg er dårlig for hørselen|Bare kristne symboler er lov # Motargumentet er at rettferdighet vises i begrunnelsen, og at et mangfoldig dommerkorps kan styrke tilliten.
+5 # «Religionsfrihet er retten til ikke å bli krenket.» Hva er feil? # Friheten verner utøvelse og tro, ikke mot kritikk # Setningen er riktig|Religionsfrihet gjelder bare kristne|Kritikk av religion er straffbart i Norge # En rett til å aldri bli støtt ville gjort ytringsfriheten og religionsfriheten umulig å forene.
+5 # To grupper vil leie kommunens kulturhus: en menighet og en forening mot religion. Hva følger av likebehandling? # Begge får leie på samme vilkår # Bare menigheten, for den er eldst|Ingen av dem, for livssyn er privat|Den gruppen flertallet liker best # Grunnen til å si nei må være den samme for alle, for eksempel oppfordring til vold.`,
+  P: `1 # Religionsfrihet omfatter retten til ikke å tro. # Religionsfrihet gjelder bare for troende.
+1 # Man har rett til å skifte religion. # Man må ha lov av foreldrene for å skifte religion som voksen.
+2 # Staten kan ikke bestemme hva noen tror. # Staten kan forby en tanke hvis den er farlig.
+2 # Religiøs praksis kan begrenses når loven og andres rettigheter krever det. # Religiøs praksis kan aldri begrenses.
+3 # Et inngrep i religionsfriheten må være forholdsmessig. # Et inngrep i religionsfriheten er greit når flertallet ønsker det.
+3 # Religionskritikk er lovlig i Norge. # Religionskritikk er forbudt i Norge.
+4 # Samme gruppe kan være forfulgt i ett land og ha makt i et annet. # Bare én religion blir forfulgt i verden.
+5 # Menneskerettigheter kan kollidere og må da veies mot hverandre. # Menneskerettigheter kan aldri komme i konflikt med hverandre.`,
+  A: `234 # Koble saken til det den handlet om. # Folgerø-saken (2007) = Fritak i KRL-faget|Lautsi-saken (2011) = Krusifiks i italienske klasserom|Opphevingen i 1956 = Jesuitter får adgang til Norge|Opphevingen i 2015 = Blasfemi er ikke lenger straffbart|Erklæringen i 2007 = Kristne og muslimer sammen om retten til å konvertere`,
+  S: [ { g: "1234", sp: "Positiv eller negativ religionsfrihet?", k: ["Positiv", "Negativ"], t: `0 # Å gå til gudstjeneste
+0 # Å bygge en moské
+0 # Å bære kors om halsen
+0 # Å lære barna sine bønner
+1 # Å slippe å delta i skolegudstjeneste
+1 # Å melde seg ut av et trossamfunn
+1 # Å ikke måtte oppgi livssyn til arbeidsgiveren
+1 # Å slippe å sverge på en hellig bok i retten` },
+    { g: "2345", sp: "Indre frihet (kan ikke begrenses) eller ytre frihet (kan begrenses)?", sp1: "Indre eller ytre frihet?", k: ["Indre frihet", "Ytre frihet"], t: `0 # Å tvile på Gud
+0 # Å bytte overbevisning
+0 # Å tro på gjenfødsel
+0 # Å være ateist
+1 # Å spille bønnerop på høyttaler
+1 # Å holde prosesjon i hovedgata
+1 # Å bære religiøs kniv på flyplassen
+1 # Å slakte etter religiøse regler
+1 # Å forkynne på torget` } ],
+  Y: `345 # Retten til å slippe religion kalles [negativ|positiv|ytre] religionsfrihet. Et inngrep må ha hjemmel i lov og være [forholdsmessig|populært|gratis]. Friheten til å [tro|bygge|forkynne] kan aldri begrenses. # EMK artikkel 9 skiller mellom det indre og det ytre.`,
+  R: `345 # Sett spørsmålene i den rekkefølgen en domstol gjerne vurderer dem. # Er religionsfriheten berørt?|Finnes det en lov som åpner for inngrepet?|Verner inngrepet et viktig formål?|Er inngrepet nødvendig og forholdsmessig? # Faller ett av leddene bort, er inngrepet et brudd på konvensjonen.`
+});
+
+/* ============================== MEDIER ============================== */
+FIG.me_to = () => toKilder(kilde("Bråk om moskébygg: Naboer frykter det verste", "avis", TENKT + "overskrift A"), kilde("Ny moské: Naboer spør om trafikk, imamen inviterer til kaffe", "avis", TENKT + "overskrift B"));
+FIG.me_ramme = () => spalter([["Konfliktramme", "rod", ["hvem er mot hvem?"]], ["Menneskeramme", "rosa", ["én persons historie"]], ["Kunnskapsramme", "bla", ["hva betyr dette?"]], ["Eksotisk ramme", "oransje", ["så fremmed og rart!"]]]);
+FIG.me_feed = () => F.chat([["Amir", "Jeg så én video om en streng predikant. Nå får jeg bare slike."], ["Ida", "Algoritmen tror du vil ha mer. Den bryr seg ikke om det er typisk."], ["Amir", "Så det er sånn folk tror vi er."]]);
+rel({
+  id: "re-medier", navn: "Religion i mediene", ikon: "📰", om: "Vinkling, karikaturer, algoritmer og ytringsfrihet: Hvordan framstilles tro og kritikk av tro?",
+  forklar: () => [
+    { t: "Hvor mange hinduer, jøder eller muslimer kjenner du godt? For mange er svaret *få*. Da er det mediene som lager bildet. De speiler ikke bare religion, de **former** hva vi tenker om den.", f: FIG.me_to() },
+    { t: "**Innramming** er å velge hva saken *handler om*. Samme hendelse kan fortelles som konflikt, som et menneskes historie eller som kunnskap. Nyheter har dragning mot det uvanlige, konflikten og det synlige. Derfor får hverdagsreligion lite plass.", f: FIG.me_ramme() },
+    { t: "**Analyser en mediesak slik:** Hvem får snakke? Hvilke ord og bilder brukes? Er religionen relevant? Hva mangler? Pressens *Vær varsom-plakat* ber om respekt for menneskers egenart, identitet og livssyn, og om ikke å framheve slikt når det er uten betydning for saken." },
+    { t: "**Karikaturstriden:** I 2005 trykte den danske avisen Jyllands-Posten tolv tegninger av Muhammed. Året etter ble de gjengitt i Norge, det kom demonstrasjoner i mange land, og ambassader ble satt i brann. I 2015 ble tolv mennesker drept i angrepet på bladet Charlie Hebdo i Paris. Saken rommer flere spørsmål: Hva er *lov*? Hva er *klokt*? Og hva er vold? Det siste er aldri et svar på en ytring." },
+    { t: "**Muslimer var delt.** Mange ble såret, både fordi Muhammed vanligvis ikke avbildes, og fordi tegningene koblet ham til terror. De aller fleste som protesterte, gjorde det fredelig, og mange forsvarte ytringsfriheten samtidig. Andre redaktører valgte å ikke trykke tegningene uten å føle seg truet til det." },
+    { t: "**Religion er også avsender.** Fra trykkekunsten under reformasjonen til radio, tv-forkynnere og imamer på nett har religiøse brukt nye medier. Autoriteten flytter seg: En influenser kan få flere spørsmål enn den lokale presten.", f: F.flyt(["Trykte skrifter: Luthers tekster spres raskt", "Radio og tv: gudstjenesten kommer hjem", "Sosiale medier: alle kan forkynne", "KI: hvem svarer egentlig?"], { farger: ["brun", "lilla", "bla", "oransje"] }) },
+    { t: "**Algoritmer** løfter det som gir reaksjoner. Ytterpunkter får stor spredning, og den som ser på én video, får flere av samme slag. Resultatet kan bli **ekkokamre** og et bilde av en religion som få av de troende kjenner seg igjen i.", f: FIG.me_feed() },
+    { t: "**Til muntlig:** Sammenlign to framstillinger av samme sak, gjerne en fra trossamfunnet selv og en fra en avis. Vis konkrete ord og bilder, og si hva de *gjør* med leseren." }
+  ],
+  B: `1 # innramming # å velge hvilken side av en sak som blir hovedsaken # innrammingen|vinkling|framing
+1 # ytringsfrihet # retten til å si og spre det man mener # ytringsfriheten
+2 # karikatur # tegning som overdriver trekk for å si noe # karikaturen
+2 # satire # humor som kritiserer makt eller holdninger # satiren
+2 # Vær varsom-plakaten # pressens egne etiske regler # Vær Varsom-plakaten
+3 # ekkokammer # sted der man mest møter meninger som ligner ens egne # ekkokammeret|ekkokamre
+3 # algoritme # regler som avgjør hva du får se på en nettjeneste # algoritmen
+3 # selvsensur # å la være å ytre seg av frykt for følgene # selvsensuren
+4 # medialisering # at religion formes av medienes måte å arbeide på # medialiseringen
+4 # representasjon # hvordan en gruppe blir framstilt, og hvem som får framstille den # representasjonen`,
+  Q: `1 # Hva er innramming? # Å velge hva saken skal handle om # Å sette et bilde på veggen|Å fjerne alle meninger fra en tekst|Å trykke saken på forsiden # Rammen avgjør hva leseren legger merke til.
+1 # Hva er en karikatur? # En tegning som overdriver # Et nøytralt fotografi|En hellig tegning|En statistikk # Karikaturer brukes ofte til å kritisere makt.
+1 # Hva heter pressens etiske regler i Norge? # Vær varsom-plakaten # Straffeloven|Verdenserklæringen|Rundskrivet # Pressens Faglige Utvalg behandler klager.
+1 # Hva kan føre til at du får stadig flere videoer av samme slag? # Algoritmen # Straffeloven|Vær varsom-plakaten|Folketellingen # Den bygger på hva du har sett, likt og stoppet ved.
+2 # Se på de to overskriftene om moskeen. Hva er hovedforskjellen? # Den ene bruker en konfliktramme # Den ene gjelder en kirke|Bare den ene handler om en moské|Bare den ene er på norsk # «Bråk» og «frykter» gjør naboene og moskeen til motparter. # Hvilke ord vekker følelser? # me_to
+2 # Hvorfor ble Muhammed-tegningene oppfattet som krenkende av mange muslimer? # Muhammed avbildes vanligvis ikke, og tegningene koblet ham til terror # Tegningene var i svart-hvitt|De var for små til å se|De viste moskeen i Mekka # Begge deler spilte inn. Reaksjonene varierte likevel mye.
+2 # Hvilket råd gir Vær varsom-plakaten om livssyn? # Ikke framhev det når det er uten betydning for saken # Oppgi alltid livssynet til den som omtales|Skriv aldri om religion|Spør presten før publisering # Plakaten ber pressen vise respekt for menneskers egenart, identitet og livssyn.
+2 # Hvorfor får hverdagslig religiøst liv lite plass i nyhetene? # Nyheter søker det uvanlige # Det er forbudt å omtale det|Ingen har et slikt liv|Troende nekter å snakke med pressen # At mange ber i ro og mak, er ikke en nyhet. Derfor blir bildet skjevt.
+3 # Hva er forskjellen på «lov» og «klokt» i karikaturdebatten? # Noe kan være lovlig og likevel kritiseres # Alt som er lovlig, er klokt|Alt som sårer, er ulovlig|Bare domstoler kan ha en mening om det # Å forsvare retten til å trykke noe er ikke det samme som å mene at det bør trykkes.
+3 # Hva er selvsensur? # Å tie av frykt for følgene # Å rette egne skrivefeil|Å si nei til en jobb i en avis|Å slette en konto man ikke bruker # Noen valgte bort tegningene av redsel, andre fordi de mente at de ikke tilførte noe. Bare det første er selvsensur.
+3 # Hva så Luther-tilhengerne på 1500-tallet som en stor fordel ved trykkekunsten? # Skriftene kunne spres raskt og billig # Bare prestene kunne lese dem|Paven måtte godkjenne dem|De ble trykt på gull # Nye medier har ofte vært med på å endre religiøs autoritet.
+3 # Hva er problemet med å bruke de mest sette videoene som kilde til en religion? # De viser det som får reaksjoner # De er alltid på engelsk|Videoer kan ikke handle om religion|De er laget av staten # Det mest delte er sjelden det mest typiske. # Se hva de to skriver om algoritmen. # me_feed
+34 # Hva betyr det at religion *medialiseres*? # At den formes av medienes måte å arbeide på # At alle religioner får egen avis|At mediene slutter å skrive om religion|At hellige bøker blir forbudt på nett # Korte klipp, sterke følelser og personlige profiler kan forme budskapet, ikke bare spre det.
+4 # En dokumentar om et strengt trossamfunn intervjuer bare folk som har brutt ut. Hva er den beste vurderingen? # Viktige stemmer, men bildet er ikke fullstendig # Den er verdiløs som kilde|Den viser hvordan alle medlemmene har det|Den burde vært forbudt # Avhoppere kan avsløre overgrep andre tier om. Seeren bør likevel få vite hvem som mangler, og om samfunnet fikk svare.
+4 # Hvordan kan et bilde av en kvinne i svart nikab brukt til en sak om skatteregler for trossamfunn villede? # Det gjør én sjelden praksis til symbol for alle # Bildet er uten farger|Kvinner betaler ikke skatt|Nikab er ikke et religiøst plagg # Få muslimer i Norge bruker nikab. Bildevalget sier noe annet enn teksten.
+4 # Hvorfor mener noen at satire bør «slå oppover»? # Den bør ramme makt, ikke de svake # Den bør bare handle om himmelen|Den bør være vanskelig å forstå|Den bør trykkes øverst på siden # Hvem som har makt, er ofte uklart: En religion kan være mektig globalt og en minoritet lokalt.
+4 # Et trossamfunn legger ut en film om seg selv, og en avis lager en reportasje om det samme. Hva får du best fram ved å sammenligne dem? # Hva hver av dem velger å vise og utelate # Hvem av dem som har best kamera|Hvilken religion som er sann|Hvor mange som har sett filmen # Begge velger ut. Trossamfunnet vil gi et godt inntrykk, avisen søker en sak.
+45 # En redaktør vil trykke Muhammed-tegninger i en artikkel om striden. Hvilken vurdering følger pressens etikk best? # Avveie informasjonsverdi mot unødig krenkelse # La være uansett, siden noen kan bli støtt|Trykke dem størst mulig for å vise frihet|La annonsørene bestemme # Seriøse redaksjoner har konkludert ulikt. Det viktige er begrunnelsen, og at frykt for vold ikke får styre.
+5 # «Mediene gir folk det de vil ha.» Hvilken innvending er best? # Mediene er også med på å forme hva folk vil ha # Mediene har ingen lesere|Folk vet aldri hva de vil|Staten bestemmer hva folk leser # Tilbud og etterspørsel påvirker hverandre, særlig når algoritmer lærer av det vi klikker på.
+5 # Du skal undersøke hvordan norske aviser framstiller buddhisme. Hvilken metode er best? # Kode mange artikler etter tema, ord og hvem som får uttale seg # Lese den ene artikkelen du husker best|Spørre en buddhist om hen liker aviser|Telle hvor mange aviser som finnes # Et systematisk utvalg viser mønstre som enkeltsaker ikke viser.`,
+  P: `1 # Mediene velger ut hva som blir en sak. # Mediene gjengir alt som skjer.
+1 # Bilder kan påvirke hvordan vi leser en tekst. # Bilder har ingen betydning for hvordan vi leser en tekst.
+2 # De fleste protestene mot karikaturene var fredelige. # Alle som protesterte mot karikaturene, brukte vold.
+2 # Man kan forsvare retten til å ytre seg uten å være enig. # Å forsvare ytringsfriheten betyr å være enig i alt som sies.
+3 # Religiøse grupper bruker selv sosiale medier. # Religiøse grupper bruker ikke sosiale medier.
+3 # Det som spres mest, er ikke alltid typisk. # Det som spres mest, er alltid mest typisk.
+4 # Muslimer hadde ulike syn på karikaturstriden. # Muslimer hadde ett felles syn på karikaturstriden.
+5 # Vold er aldri et legitimt svar på en ytring. # Vold er et legitimt svar når en ytring er krenkende nok.`,
+  A: `234 # Koble overskriften til rammen. # «Prest og biskop i åpen krangel» = Konfliktramme|«Slik mistet Mari troen og fant den igjen» = Menneskeramme|«Derfor faster muslimer» = Kunnskapsramme|«Mystiske munker på magisk fjell» = Eksotisk ramme|«Moskeen har skaffet femti unge jobb» = Løsningsramme`,
+  S: [ { g: "2345", sp: "Hva slags spørsmål i karikaturdebatten er dette?", sp1: "Juss, etikk eller strategi?", k: ["Juss: Er det lov?", "Etikk: Er det rett?", "Strategi: Hva fører det til?"], t: `0 # Rammes ytringen av straffeloven § 185?
+0 # Hva sier Grunnloven § 100?
+0 # Finnes det fortsatt et forbud mot blasfemi?
+1 # Bør vi la være av hensyn til dem som blir såret?
+1 # Har redaktøren plikt til å vise hva saken gjelder?
+1 # Er det feigt eller respektfullt å la være?
+2 # Vil publisering gjøre konflikten større?
+2 # Vil taushet gi mer makt til dem som truer?
+2 # Hvilken virkning får dette på dialogen lokalt?` },
+    { g: "1234", sp: "Er opplysningen om religion relevant i saken?", k: ["Relevant", "Ikke relevant"], t: `0 # Et trossamfunn mister tilskuddet sitt
+0 # En skole gir fri på eid
+0 # En kirke blir utsatt for hærverk med antireligiøse slagord
+0 # En kokk forteller om kosher matlaging
+1 # En buddhist fikk fartsbot
+1 # En katolsk mann vant i lotto
+1 # Jødisk kvinne kåret til årets rørlegger
+1 # Muslimsk far mistet nøklene på flyplassen` } ],
+  Y: `345 # Å velge hva en sak skal handle om, er [innramming|representasjon|satire]. Når vi mest møter meninger som ligner våre egne, er vi i et [ekkokammer|skisma|konsil]. Å la være å ytre seg av frykt kalles [selvsensur|medialisering|karikatur]. # Begrepene kan brukes på både aviser og sosiale medier.`,
+  M: `345 # Tenkt avissak. Trykk på ordvalgene som viser at saken er vinklet mot konflikt. # Kommunen behandlet søknaden tirsdag.|*Tempelplanene har satt sinnene i kok.|Bygget får plass til to hundre personer.|*En storm av protester venter politikerne.|Tre naboer har sendt inn merknader. # Tre merknader er ikke en storm. Sammenlign alltid ordbruken med de konkrete opplysningene.`
+});
+
+/* ============================== POPKULTUR OG KUNST ============================== */
+FIG.pk_reise = () => F.flyt(["Helten kalles ut fra det trygge", "Prøvelser og hjelpere", "En død eller et nederlag", "Oppstandelse eller ny kraft", "Hjemkomst med noe å gi"], { ring: true, farger: ["bla", "oransje", "graa", "gul", "gronn"] });
+FIG.pk_kunst = () => F.bilde("kunst", { navn: true, maks: 420 });
+FIG.pk_film = () => kilde("Den utvalgte dør for vennene sine. Tre dager senere åpner han øynene. Fienden er beseiret, og de som hadde mistet håpet, samles rundt et bord.", "Handlingen i en film", TENKT + "filmomtale");
+rel({
+  id: "re-popkultur", navn: "Religion i kunst og populærkultur", ikon: "🎬", om: "Messiasfigurer, ritualer, symboler og spørsmålet om hvem som kan bruke det hellige.",
+  forklar: () => [
+    { t: "En helt som ofrer seg og vender tilbake. En lærer som viser veien. En kamp mellom lys og mørke. Film, spill og musikk er fulle av religiøse mønstre, også når ingen nevner Gud.", f: FIG.pk_reise() },
+    { t: "Religion og populærkultur møtes på fire måter: **religion i** populærkulturen (en prest i en tv-serie), **populærkultur i** religionen (rockegudstjeneste), populærkultur **som** religion (fans med pilegrimsreiser og relikvier) og **dialog eller kritikk** mellom dem.", f: spalter([["Religion i popkultur", "bla", ["en prest i en serie"]], ["Popkultur i religion", "gronn", ["rapmesse"]], ["Popkultur som religion", "oransje", ["fans med ritualer"]], ["Kritikk og samtale", "rod", ["satirefilm om tro"]]]) },
+    { t: "En **messiasfigur** er en frelserskikkelse: utvalgt, misforstått, villig til å dø for andre og ofte «oppstanden». Slike likheter er **intertekstualitet**, altså at en tekst spiller på en annen. Finn trekkene før du trekker slutninger.", f: FIG.pk_film() },
+    { t: "**Kunst i religionene** er mer enn pynt. Et ortodoks ikon er et vindu mot det hellige. En mandala kan være et kart over et opplyst sinn. Islamsk kalligrafi gjør Guds ord synlig uten bilder. Trykk på bildene.", f: F.bilde("kunst", { utforsk: true }) },
+    { t: "**Satire og forbud:** Filmen *Life of Brian* (1979) ble først forbudt i Norge, men tillatt samme år, i 1980. I dag regnes den av mange, også kristne, som en film om blind tro på ledere. Hva som oppleves som krenkende, forandrer seg." },
+    { t: "**Kulturell appropriasjon** er når en gruppe med mer makt bruker symboler fra en gruppe med mindre makt uten forståelse eller samtykke. Eksempler som drøftes, er samiske symboler på suvenirer og en hinduisk guddom på badetøy. Andre advarer mot å gjøre kultur til eiendom: Utveksling er også slik kultur blir til." },
+    { t: "**Tegn på at noe fungerer religiøst:** hellige gjenstander, pilegrimssteder, ritualer, fellesskap og fortellinger som gir retning. Med en funksjonell definisjon kan fankultur ligne religion. Med en substansiell kan den det sjelden.", f: rekken([[F.symbol("lotus", { b: 90 }), "symbol på et kjøpesenter?"], [F.symbol("kristendom", { b: 90 }), "smykke eller bekjennelse?"]], 170) }
+  ],
+  B: `1 # messiasfigur # frelserskikkelse i film eller litteratur som ofrer seg for andre # messiasfiguren
+2 # intertekstualitet # at en tekst eller film spiller på en annen # intertekstualiteten
+2 # ikon # hellig bilde i den ortodokse tradisjonen # ikonet|ikoner
+2 # kalligrafi # kunsten å skrive vakkert, viktig i islamsk kunst # kalligrafien
+2 # mandala # symmetrisk bilde brukt i hinduisk og buddhistisk praksis # mandalaen
+3 # kulturell appropriasjon # når en mektigere gruppe bruker en annens symboler uten forståelse eller samtykke # =
+3 # symbol # tegn som står for noe mer enn seg selv # symbolet
+3 # dystopi # framstilling av et skremmende framtidssamfunn # dystopien
+4 # populærkultur # kultur som når mange, som film, spill og pop # populærkulturen
+4 # apokalyptisk # som handler om verdens undergang # apokalypse|apokalyptikk`,
+  D: `1234 # kunst # ikon = Gir den troende et møtepunkt med den som er avbildet|mandala = Kan være laget av sand og feies bort når den er ferdig|arabesk = Mønster uten begynnelse og slutt, i stedet for bilder|mosaikk = Små biter av glass og stein som fanger lyset`,
+  Q: `1 # Hva er en messiasfigur i en film? # En utvalgt som ofrer seg for andre # En skuespiller som er prest|En skurk som ber om nåde|En figur som er tegnet med glorie # Trekkene er hentet fra fortellingen om Jesus, men figuren trenger ikke å være kristen.
+1 # Hva er kalligrafi? # Kunsten å skrive vakkert # Læren om sjelen|En mosaikk av glass|En form for sang # I islam er vers fra Koranen et vanlig motiv i moskeer.
+1 # Hva kjennetegner en mandala? # Den er symmetrisk rundt et sentrum # Den viser alltid en helgen|Den er skrevet på arabisk|Den er en liten statue # Den brukes både i hinduiske og buddhistiske tradisjoner.
+1 # Hvordan brukes et ikon i ortodoks tradisjon? # Som et vindu mot det hellige # Som pynt uten betydning|Som bevis i en rettssak|Som en erstatning for Gud # Ortodokse kristne ærer den som er avbildet, og ber ikke til selve treplaten.
+2 # Les filmomtalen. Hvilken fortelling spiller den på? # Jesu død og oppstandelse # Buddhas oppvåkning|Utvandringen til Medina|Syndfloden # Tre dager, død for vennene og et måltid er tydelige spor. # Legg merke til tallet og måltidet. # pk_film
+2 # Hva kalles det når en film tydelig spiller på en bibelfortelling? # Intertekstualitet # Appropriasjon|Sekularisme|Kanon # Seeren får mer ut av filmen når hen kjenner forelegget.
+2 # Hvilket eksempel viser *populærkultur i religionen*? # En messe med hiphop # En tv-serie om en rabbiner|Fans som samles ved en grav|En film om en munk # Kirken tar i bruk uttrykk fra populærkulturen for å nå folk.
+2 # Hvilket eksempel viser *populærkultur som religion*? # Fans som reiser til et idols hus hvert år # En prest som ser på film|En koransang på radio|En dokumentar om en katedral # Reisen har trekk fra pilegrimsferder: et særlig sted, en rute, minner og fellesskap.
+3 # Hvordan endret synet på *Life of Brian* seg i Norge? # Fra forbudt til regnet som religionskritikk med humor # Fra barnefilm til skrekkfilm|Fra kirkens egen film til ukjent|Den er fortsatt forbudt # Den ble stanset i januar 1980 og sluppet samme høst. Mange teologer har senere brukt den i undervisning.
+3 # Hva er en vanlig innvending mot begrepet kulturell appropriasjon? # Kulturer har alltid lånt fra hverandre # Ingen eier klær|Symboler betyr aldri noe|Bare staten kan bestemme det # Tilhengere av begrepet svarer at makt og historie avgjør om det er utveksling eller utnytting.
+3 # Hvorfor reagerer mange samer på plastkopier av trommer og kofter i suvenirbutikker? # Noe som ble forbudt og tatt, blir nå solgt av andre # Plast er dyrere enn skinn|Koftene har for mange farger|Turister burde bare kjøpe bøker # Historien med fornorsking gjør at makt og respekt blir viktig.
+3 # Hvilket trekk gjør at en fankultur kan *ligne* religion? # Samlinger med faste ritualer og hellige gjenstander # At medlemmene er unge|At den koster penger|At noen er uenige i den # Slik vurderer du etter en funksjonell definisjon.
+34 # Hvorfor er undergangsfortellinger så vanlige i film? # De gjør store spørsmål om skyld og håp synlige # De er billige å lage|Alle religioner forbyr dem|De er alltid sanne # Motivet er kjent fra blant annet Johannes' åpenbaring og fra norrøne fortellinger om Ragnarok.
+4 # En popartist bruker et kors som scenepynt. Hva avgjør best om det er religionskritikk? # Sammenhengen og budskapet rundt # Hvor stort korset er|Om artisten er døpt|Hvor mange som kjøpte billett # Samme symbol kan være pynt, bekjennelse, sorg eller protest.
+4 # Hva er en god innvending mot å kalle enhver helt som dør, en messiasfigur? # Mønsteret er så vidt at det mister forklaringskraft # Helter dør aldri i filmer|Bare kirken kan bruke ordet|Jesus er ikke en helt # Se etter flere trekk samtidig og tegn på at referansen er villet.
+4 # En serie framstiller alltid prester som skurker. Hva er mest interessant å undersøke? # Hvilket bilde av religion dette bygger, og hvorfor # Om skuespillerne er troende|Hvor lenge serien varer|Hvilken kirke som er brukt # Gjentatte figurer lager stereotypier, men kan også være kritikk av virkelig maktmisbruk. Se på begge muligheter.
+4 # Hvorfor kan en tegneserie om hinduiske guder være hellig for noen og underholdning for andre? # Betydningen skapes i møtet med leseren # Tegneserier er alltid hellige|Hinduer leser ikke tegneserier|Gudene må tegnes i farger # I India har tegneserier om Ramayana gitt mange barn deres første møte med fortellingene.
+45 # Et merke bruker Ganesha på badetøy. Hinduer protesterer. Hvilken vurdering tar *begge* sider på alvor? # Det er lovlig, men merket bør forstå hvorfor det oppleves krenkende # Hinduer har ikke lov til å protestere|All bruk av symboler må forbys|Det er bare et bilde, så reaksjonen er uviktig # Guddommen hører til det hellige, og å plassere den på visse deler av kroppen kan oppleves som nedverdigende.
+5 # Du skal analysere religion i et dataspill. Hvilken problemstilling er best? # Hvordan brukes ritualer til å skille «gode» og «onde» folkeslag? # Er spillet gøy?|Hvor mange nivåer har spillet?|Er spillmakeren kristen? # Den kan undersøkes i spillet og sier noe om hvilke holdninger som formidles.
+5 # Kan kunst uten religiøst motiv ha religiøs betydning? # Ja, når den vekker erfaringer noen kaller hellige # Nei, bare bilder av guder teller|Ja, men bare hvis den henger i en kirke|Nei, for kunst har aldri betydning # Erfaringsdimensjonen er en del av religion. Teologen Paul Tillich mente at kunst kan åpne for det han kalte det ytterste.`,
+  P: `1 # Film kan bruke religiøse mønstre uten å nevne Gud. # Film uten Gud kan ikke ha religiøse mønstre.
+1 # Kalligrafi er viktig i islamsk kunst. # Islamsk kunst har ingen former for utsmykking.
+2 # Et symbol kan ha ulik betydning i ulike sammenhenger. # Et symbol betyr alltid det samme for alle.
+2 # Mange troende bruker populærmusikk i gudstjenester. # Populærmusikk er forbudt i alle trossamfunn.
+3 # Life of Brian var en periode forbudt i Norge. # Life of Brian har aldri vært forbudt i Norge.
+3 # Kulturell appropriasjon handler også om makt. # Kulturell appropriasjon er all form for inspirasjon.
+4 # Fankultur kan ha ritualer. # Ritualer finnes bare i registrerte trossamfunn.
+5 # Å finne religiøse spor i en film krever begrunnelse i filmen. # Alle filmer handler egentlig om religion.`,
+  A: `234 # Koble eksemplet til forholdet mellom religion og populærkultur. # En serie om en ung prest = Religion i populærkulturen|En gudstjeneste med jazzband = Populærkultur i religionen|Fans tenner lys ved et idols grav = Populærkultur som religion|En komiker spøker med himmel og helvete = Kritikk av religion|En biskop skriver om superhelter = Religion i samtale med populærkultur`,
+  S: [ { g: "1234", sp: "Hvilken tradisjon hører kunstformen først og fremst til?", sp1: "Hvilken tradisjon hører dette til?", k: ["Ortodoks kristendom", "Islam", "Hinduisme og buddhisme"], t: `0 # Ikoner malt på tre med gull
+0 # Ikonostasen foran alteret
+0 # Christos Pantokrator i kuppelen
+1 # Koranvers i kalligrafi
+1 # Arabesker og geometriske mønstre
+1 # Bønneteppe med nisje
+2 # Mandala av farget sand
+2 # Lotusblomst under en skikkelse i meditasjon
+2 # Murti med mange armer` } ],
+  Y: `345 # En frelserskikkelse i en film er en [messiasfigur|dystopi|mandala]. Når filmen spiller på en kjent tekst, er det [intertekstualitet|selvsensur|ordinasjon]. Når noen med mer makt bruker andres symboler uten forståelse, drøfter vi [appropriasjon|integrering|misjon]. # Begrepene hjelper deg å gå fra «dette ligner» til en analyse.`,
+  L: [ { g: "345", tittel: "Suveniren", tekst: `Tenkt debattinnlegg:
+
+I butikken på flyplassen kan jeg kjøpe et nøkkelheng med en tromme på. Den er laget langt borte, og figurene betyr ingenting. Oldefars slektninger ble straffet for å eie en slik. Jeg vil ikke forby noen å like vår kultur. Jeg vil bare at dere skal spørre først, og at noe av pengene går til dem som bærer tradisjonen videre.
+
+Svar fra en leser:
+
+Kultur er ikke en låst skuff. Pizza er italiensk, julenissen er litt av alt, og ingen spør om lov. Hvis vi bare kan bruke det våre egne forfedre fant på, blir verden fattig.`, q: `Hva er kjernen i det første innlegget? # Historien gjør at bruken krever samtykke og respekt # At alle suvenirer bør forbys|At trommer er farlige|At kultur ikke kan deles i det hele tatt # Skribenten sier uttrykkelig at hen ikke vil forby. Kravet er å spørre og å dele fortjenesten.
+Hvilken forskjell overser leserens svar? # Maktforholdet mellom gruppene # At pizza er mat|At julenissen er oppdiktet|At flyplasser er internasjonale # Ingen ble straffet av myndighetene for å lage pizza. Det er derfor sammenligningen halter.
+Hva er det sterkeste poenget i leserens svar? # Kulturer lever av utveksling # Samer bør selge flere trommer|Pizza er bedre enn suvenirer|Forfedre er uviktige # En god drøfting tar med dette og spør hvor grensen går.` } ]
+});
+
+/* ============================== RELIGIONSKRITIKK ============================== */
+FIG.kr_tenkere = () => F.tidslinje([[-500, "Xenofanes"], [1779, "Hume"], [1841, "Feuerbach"], [1927, "Freud"], [2006, "Nyateismen"]]);
+FIG.kr_marx = () => kilde("Religionen er de betrengte skapningers sukk … Den er folkets opium.", "Fra en bok, oversatt", "Karl Marx", "1844");
+FIG.kr_fire = () => spalter([["Erkjennelse", "bla", ["Er det sant? Finnes det bevis?"]], ["Moral", "rod", ["Fører det til gode handlinger?"]], ["Samfunn", "oransje", ["Hvem tjener på det?"]], ["Psykologi", "lilla", ["Hvilket behov dekker det?"]]]);
+rel({
+  id: "re-kritikk", navn: "Religionskritikk", ikon: "🧐", om: "Fra Xenofanes til nyateismen: argumentene, bakgrunnen for dem og svarene på dem.",
+  forklar: () => [
+    { t: "«Hvis okser kunne tegne, ville gudene deres sett ut som okser.» Slik omtrent tenkte grekeren **Xenofanes** for 2500 år siden. Religionskritikk er like gammel som filosofien, og den er en del av demokratiet.", f: FIG.kr_tenkere() },
+    { t: "Kritikken kan sorteres etter hva den går løs på: om religionen er **sann**, om den er **god**, hvem den **tjener**, og hvilket **behov** den dekker. Da ser du at to kritikere kan mene helt ulike ting.", f: FIG.kr_fire() },
+    { t: "**Antikken:** Epikur mente at frykten for guder og død gjør oss ulykkelige. Om gudene finnes, bryr de seg ikke om oss. **Teodiséproblemet** knyttes gjerne til ham: Hvordan kan en god og allmektig Gud tillate det onde?" },
+    { t: "**Opplysningstiden:** David Hume viste i *Dialoger om naturlig religion* (1779) svakhetene i beviset fra naturens orden: Verden kan ligne mer på en plante enn på en klokke. Voltaire angrep kirkens makt og intoleranse, men trodde selv på en Gud (**deisme**)." },
+    { t: "**1800-tallet, mistankens tid:** *Feuerbach* (1841): Mennesket har skapt Gud i sitt bilde (**projeksjon**). *Marx* (1844): Religionen lindrer, men hindrer folk i å endre det som gjør vondt. *Nietzsche*: «Gud er død», altså kan vi ikke lenger bygge moral på ham, og må finne nye verdier.", f: FIG.kr_marx() },
+    { t: "**Freud** (1927) kalte religion en **illusjon**, et ønske om en beskyttende far. **Nyateistene**, som Richard Dawkins (*The God Delusion*, 2006), hevdet at tro uten belegg er skadelig. Kritikere, også ateister, mente at de gjorde all religion lik den mest bokstavtro." },
+    { t: "**Motsvar:** At vi *ønsker* noe, viser ikke at det er usant. At religion er misbrukt, viser ikke at den alltid skader. Å forklare hvor en tro kommer fra, avgjør ikke om den er sann. Den feilen kalles den **genetiske feilslutningen**. Teologer har også lært av kritikken." },
+    { t: "**Til muntlig:** Gjengi først kritikken så godt at den som mener det, ville nikket. Gi så det beste motsvaret. Si til slutt hva som står igjen som åpent. Skill alltid mellom kritikk av *lære*, *institusjon* og *mennesker*.", f: F.flyt(["Hva hevder kritikeren?", "Hva bygger det på?", "Hva er det beste svaret?", "Hva står igjen?"]) }
+  ],
+  B: `1 # religionskritikk # argumenter mot en religions lære, praksis eller makt # religionskritikken
+1 # ateisme # ikke å tro at det finnes noen gud # ateismen
+2 # teodiséproblemet # spørsmålet om hvordan en god og allmektig Gud kan tillate det onde # teodise|teodicé|det ondes problem
+2 # projeksjon # at mennesket legger egne egenskaper og ønsker over på Gud # projeksjonen
+2 # deisme # tro på en skapergud som ikke griper inn i verden # deismen
+3 # illusjon # Freuds ord for en tro som bygger på ønsker # illusjonen
+3 # nihilisme # tanken om at ingenting har mening eller verdi i seg selv # nihilismen
+3 # nyateisme # ateistisk bevegelse fra 2000-årene som angriper all religiøs tro # nyateismen
+4 # genetisk feilslutning # å avvise en påstand på grunn av hvor den kommer fra # den genetiske feilslutningen
+4 # empirisme # synet at kunnskap bygger på erfaring # empirismen
+4 # positivisme # synet at bare det som kan måles og prøves, er kunnskap # positivismen`,
+  H: `-500 # Xenofanes # Han hevdet at mennesker lager guder som ligner på dem selv.
+-300 # Epikur # Han mente at vi ikke trenger å frykte verken guder eller død.
+1779 # Hume # Dialogene hans om naturlig religion ble gitt ut etter hans død.
+1841 # Feuerbach # Han skrev at Gud er en projeksjon av menneskets egne egenskaper.
+1882 # Nietzsche # Han lot et galt menneske rope at Gud er død.
+1927 # Freud # Han kalte religion en illusjon som bygger på ønsker.
+2006 # Dawkins # Han ga ut en av nyateismens mest leste bøker.`,
+  Q: `1 # Hvem skrev at religionen er «folkets opium»? # Karl Marx # Sigmund Freud|David Hume|Platon # Opium var et vanlig smertestillende middel. Religionen demper smerten, men fjerner ikke årsaken.
+1 # Hva mente Feuerbach? # At mennesket har skapt Gud # At Gud har skapt mennesket|At Gud skapte verden og så gikk bort ~ Det er deisme.|At alle guder er like virkelige # Kjærlighet, visdom og makt er menneskets egne egenskaper, løftet opp til himmelen.
+1 # Hva spør teodiséproblemet om? # Hvordan en god Gud kan tillate det onde # Hvem som skrev Bibelen|Hvor mange guder som finnes|Om dyr kan be # Problemet oppstår når Gud er både allmektig, allvitende og god.
+1 # Hva kalte Freud religion? # En illusjon # En plikt|Et kunstverk|En vitenskap # Med illusjon mente han en tro drevet av ønsker. En illusjon trenger ikke å være falsk, men vi har grunn til mistanke.
+2 # Hva var poenget til Xenofanes da han skrev om guder og okser? # At vi former gudene etter oss selv # At okser bør være hellige|At dyr er klokere enn mennesker|At grekerne burde slutte å tegne # Han pekte på at ulike folk ga gudene sine egne trekk. Selv trodde han trolig på én gud som ikke lignet mennesker.
+2 # Les sitatet. Hva mente Marx at må endres for at folk ikke skal trenge religion? # De urettferdige samfunnsforholdene # Prestenes utdanning|Opiumsloven|Bibeloversettelsene # Kritikken hans gjelder først og fremst samfunnet som skaper smerten. # Hva er det folk trenger lindring mot? # kr_marx
+2 # Hva kritiserte Voltaire særlig? # Kirkens makt og intoleranse # All tanke om en skaper|Den nye vitenskapen|Retten til å skrive fritt # Han var deist og kjempet for religiøs toleranse, blant annet etter en urettferdig dødsdom i Toulouse.
+2 # Hva mente Nietzsche med «Gud er død»? # At troen ikke lenger bærer moralen i Europa # At Jesus døde på korset|At Gud en gang levde på jorda|At alle hadde blitt lykkelige ateister # Han så det som en krise: Hvis grunnlaget er borte, må vi finne nye verdier eller ende i nihilisme.
+3 # Hvilken type kritikk er dette? «Religion lærer folk å vente på himmelen i stedet for å kreve rettferdighet her.» # Samfunnskritikk # Erkjennelseskritikk ~ Den ville spurt om himmelen finnes.|Estetisk kritikk|Psykologisk kritikk ~ Den ville spurt hvilket indre behov troen dekker. # Tanken er i slekt med Marx: Hvem tjener på at de fattige venter?
+3 # Hva er den genetiske feilslutningen? # Å avvise en tro på grunn av opphavet # Å tro at alt er arvelig|Å slutte fra én person til en gruppe|Å bruke for gamle kilder # Selv om troen på Gud skulle komme av et ønske om trygghet, følger det ikke at Gud ikke finnes.
+3 # Hvordan svarte Hume på tanken om at verden må ha en skaper fordi den ligner en klokke? # Verden ligner like gjerne noe som vokser # Klokker blir ikke laget av noen|Verden er ikke ordnet på noen måte|Bare kirken kan vurdere det # Han viste at analogien er svak, og at den uansett ikke viser at skaperen er én, god eller fullkommen.
+3 # Hva er forskjellen på *positivistens* kritikk og Marx' kritikk? # Den ene gjelder kunnskap, den andre samfunn # Den ene er vennlig, den andre er sint|Begge gjelder kvinners rettigheter|Marx mente at religion kan bevises # Positivisten sier at religiøse påstander ikke kan prøves. Marx spør hva religionen gjør i et urettferdig samfunn.
+34 # Hvilket *kristent* svar på det ondes problem viser til menneskets frie vilje? # Gud lar oss velge, også det onde # Det onde er bare innbilning|Gud har glemt verden|Det onde er straff for andre # Svaret forklarer krig bedre enn jordskjelv og barnesykdommer. Derfor finnes det flere forsøk, og noen teologer lar spørsmålet stå åpent.
+4 # Hva er den beste kritikken *mot* nyateistene? # De gjør all religion lik den mest bokstavtro # De har aldri lest en bok|De er for høflige|De er i hemmelighet religiøse # Mange religionsforskere mener at de overser mangfold og ritualer. Forsvarere svarer at også moderat religion kan gi dekning for det ytterliggående.
+4 # Hva er forskjellen på å kritisere *institusjonen* og *læren*? # Den første gjelder makt og praksis, den andre innholdet # Den første er ulovlig, den andre er lov|Den første er gammel, den andre ny|Den første er bare for medlemmer # Man kan være kritisk til hvordan en kirke behandlet overgrepssaker og samtidig dele troen.
+4 # Hvordan kan religionskritikk ha *styrket* teologien? # Den har tvunget fram bedre begrunnelser # Den har avskaffet den|Den har gitt den flere penger|Den har gjort alle enige # Mange teologer har tatt inn historisk-kritisk metode og Marx' blikk for urett.
+4 # Freud mener troen bygger på ønsket om en far. Hvordan kan en troende bruke *samme* metode mot ateisten? # Ateismen kan bygge på ønsket om å være fri # Ateister har ingen fedre|Freud var selv troende|Ønsker finnes ikke # Eksemplet viser at psykologiske forklaringer kan snus begge veier og derfor ikke avgjør saken.
+45 # Sett deg inn i Epikurs tanke: «Når døden er der, er ikke vi der.» Hva er en god innvending? # Vi kan sørge over det vi går glipp av # Døden finnes ikke|Vi er alltid der|Epikur levde for lenge siden # Epikur mener at døden ikke er vond for den som er død. Innvendingen er at tapet av framtid likevel er et onde.
+5 # «Uten religion ville verden vært fredelig.» Hvordan bør påstanden prøves? # Sammenligne konflikter med og uten religiøs dimensjon # Spørre hvor mange som er enige|Lese én hellig bok|Se på det verste eksemplet man kjenner # 1900-tallet hadde store overgrep under både religiøse og antireligiøse ideologier. Påstanden forutsetter dessuten at vi vet hva som ellers ville ha skjedd.
+5 # Hvilken setning gjengir Marx mest *rettferdig*? # Religion er både uttrykk for nød og trøst i den # Troende er dumme mennesker|Religion er et rusmiddel som bør straffes|Religion er årsaken til all fattigdom # I samme avsnitt kaller han religionen et sukk og en protest mot elendigheten. Å gjengi motparten rettferdig er en del av god drøfting.`,
+  P: `1 # Religionskritikk fantes allerede i antikken. # Religionskritikk oppsto først på 1900-tallet.
+1 # Voltaire trodde på en skaper. # Voltaire avviste at det finnes noen gud.
+2 # Marx mente at religion lindrer nød. # Marx mente at religion skaper all nød.
+2 # Å gjengi kritikk er ikke det samme som å være enig i den. # Den som gjengir en kritikk, støtter den.
+3 # At noe er ønsket, viser ikke at det er usant. # At noe er ønsket, viser at det er usant.
+3 # Teologer har tatt opp i seg deler av religionskritikken. # Teologer har avvist all religionskritikk.
+4 # Religionskritikk kan rettes mot sekulære livssyn også. # Bare gudstro kan kritiseres, ikke livssyn uten gud.
+5 # En god drøfting gjengir motparten på sitt sterkeste. # En god drøfting gjengir motparten på sitt svakeste.`,
+  A: `234 # Koble tenkeren til kritikken. # Xenofanes = Folk lager guder i sitt eget bilde|Epikur = Frykten for gudene gjør oss ulykkelige|Hume = Beviset fra naturens orden er svakt|Marx = Religionen demper smerten ved urett|Freud = Troen bygger på et ønske om en far|Nietzsche = Troen bærer ikke lenger moralen vår`,
+  S: [ { g: "2345", sp: "Hva retter kritikken seg mot?", sp1: "Hva slags religionskritikk er dette?", k: ["Er det sant?", "Er det godt?", "Hvem tjener på det?", "Hvilket behov dekker det?"], t: `0 # «Undre bryter med alt vi vet om naturen.»
+0 # «Beviset for Guds eksistens inneholder en feil.»
+0 # «Tekstene motsier hverandre om hva som skjedde.»
+1 # «Læren om evig straff er grusom.»
+1 # «Å følge bud uten å tenke selv er ikke moral.»
+2 # «Kongen brukte presten til å holde folk i ro.»
+2 # «De rike sover godt når de fattige venter på himmelen.»
+3 # «Gud er en trygg far for voksne som er redde.»
+3 # «Vi finner på et liv etter døden fordi vi ikke orker å miste noen.»`, hint: "Spør deg selv hva som må være sant for at kritikken skal treffe." } ],
+  Y: `345 # Feuerbach mente at Gud er en [projeksjon|prosesjon|profeti]. Den som tror på en skaper som ikke griper inn, er [deist|ateist|panteist]. Å avvise en tro bare på grunn av opphavet er en [genetisk feilslutning|kanonisering|teodisé]. # Med begrepene kan du både gjengi og vurdere kritikken.`,
+  rask: `«Folkets opium» # Marx # Freud|Hume|Kant|Platon
+Gud som projeksjon # Feuerbach # Marx|Epikur|Voltaire|Luther
+«Gud er død» # Nietzsche # Freud|Sokrates|Hume|Kant
+Religion som illusjon # Freud # Feuerbach|Marx|Hume|Mill
+Guder ligner oss # Xenofanes # Epikur|Aristoteles|Kant|Marx
+Skaper uten inngrep # deisme # ateisme|teisme|nihilisme|monisme
+Gud og det onde # teodisé # tafsir|tawhid|torah|tikkun`
+});
+
+/* ============================== KRITIKK INNENFRA ============================== */
+FIG.in_to = () => toKilder(kilde("Jeg kritiserer kirken fordi jeg elsker den. Taushet ville vært å gi opp.", "Fra et debattinnlegg", TENKT + "aktivt medlem"), kilde("Jeg gikk ut og kan endelig si høyt det jeg så.", "Fra et debattinnlegg", TENKT + "tidligere medlem"));
+FIG.in_tab = () => F.tabell([["Målestokk", "Religiøse samfunn", "Sekulære samfunn"], ["Sannhet", "Er læren begrunnet?", "Er menneskesynet begrunnet?"], ["Makt", "Hvem får bestemme?", "Hvem får bestemme?"], ["Handling", "Lever de som de lærer?", "Lever de som de lærer?"]]);
+rel({
+  id: "re-innenfra", navn: "Kritikk innenfra", ikon: "🔨", om: "Profeter, reformatorer og feministiske teologer, og kritikk av sekulære livssyn.",
+  forklar: () => [
+    { t: "«Jeg hater festene deres. Rettferdighet skal strømme som vann.» Slik taler profeten **Amos** i den hebraiske bibelen, på Guds vegne, *mot* sin egen tids religion. Den skarpeste religionskritikken kommer ofte innenfra.", f: FIG.in_to() },
+    { t: "Kritikk innenfra har andre **målestokker** enn kritikk utenfra. Den spør: *Lever vi opp til vår egen tro?* Da må motparten svare på hjemmebane.", f: spalter([["Innenfra", "bla", ["måler mot tradisjonens egne idealer", "vil reformere"]], ["Utenfra", "oransje", ["måler mot vitenskap, etikk eller rettigheter", "vil forklare, endre eller avskaffe"]]]) },
+    { t: "**Tidlige eksempler:** Buddha avviste at fødsel gjør noen høyere enn andre, og kritiserte ofringer. Luther gikk i 1517 løs på handelen med avlat. Guru Nanak kritiserte både hinduiske og muslimske ledere for tomme ritualer." },
+    { t: "**Feministisk teologi:** Mary Daly skrev i 1973: «Hvis Gud er mann, er mannen Gud.» Hun forlot til slutt kristendommen. Andre blir værende og tolker på nytt: Elisabeth Schüssler Fiorenza i kristendommen, Judith Plaskow i jødedommen og Amina Wadud i islam." },
+    { t: "**Kaste og klasse:** Ambedkar krevde at hinduer brøt med tekster som begrunner kaste. **Dalitteologi** og **svart teologi** spør hvem Gud står sammen med. **Skeive** troende i flere religioner viser til at de er skapt slik de er." },
+    { t: "**Varslere og overgrep:** I flere trossamfunn har medlemmer avslørt overgrep og dekkoperasjoner. Kritikken har ført til granskninger, blant annet i Den katolske kirke. Å kritisere maktmisbruk er ikke å angripe de troende. For mange er det tvert imot et vern om dem." },
+    { t: "**Sekulære livssyn kan også kritiseres.** Humanismen kritiseres for å sette mennesket over naturen, eller for å ta over kristne verdier uten å begrunne dem. Statlig ateisme, som i Sovjetunionen, har ført til forfølgelse. Et rettferdig blikk bruker samme målestokk på alle.", f: FIG.in_tab() },
+    { t: "**Til muntlig:** Vis minst én stemme innenfra når du drøfter kritikk av en religion. Da viser du at tradisjonen ikke er en mur, men en samtale." }
+  ],
+  B: `1 # avlat # nedsatt straff for synder, som kirken en tid solgte # avlaten|avlatsbrev
+1 # reformator # en som vil fornye en religion innenfra # reformatoren
+2 # profet # en som taler på Guds vegne, også mot makthavere # profeten
+2 # feministisk teologi # teologi som kritiserer mannsdominans og leser tekstene på nytt # =
+2 # patriarkalsk # preget av at menn har makten # patriarkat|patriarkalske
+3 # intern kritikk # kritikk som måler en tradisjon mot dens egne idealer # =
+3 # ekstern kritikk # kritikk som bruker en målestokk utenfra # =
+3 # varsler # en som sier fra om uakseptable forhold # varsleren|varslere
+4 # svart teologi # teologi som forstår Gud ut fra de svartes frigjøringskamp # =
+4 # dalitteologi # kristen teologi med utgangspunkt i dalitenes erfaring # =`,
+  Q: `1 # Hva kritiserte Luther i 1517? # Handelen med avlat # At messen var på tysk|At prester giftet seg|At folk leste i Bibelen # Han mente at tilgivelse ikke kan kjøpes.
+1 # Hva kjennetegner kritikk innenfra? # Den bruker tradisjonens egne idealer # Den kommer alltid fra ateister|Den er skrevet i hemmelighet|Den vil alltid avskaffe religionen # Kritikeren spør om religionen lever opp til seg selv.
+1 # Hva sa profeten Amos var viktigere enn fester og offer? # Rettferdighet # Sang|Rikdom|Reiser til tempelet # Profetenes samfunnskritikk er et viktig forbilde for senere reformatorer.
+1 # Hva vil feministisk teologi? # Lese tradisjonen kritisk ut fra kvinners erfaring # Erstatte alle prester med menn|Forby menn å lese Bibelen|Avskaffe alle ritualer # Noen reformerer innenfra. Noen har forlatt religionen.
+2 # Hva kritiserte Buddha i sin samtids religion? # At fødsel skulle avgjøre verdi # At folk mediterte|At noen ga mat til munker|At lidelse finnes # Han hevdet at handlinger, ikke slekt, gjør et menneske edelt.
+2 # Hva mente Mary Daly med «Hvis Gud er mann, er mannen Gud»? # Mannlige gudsbilder støtter menns makt # Alle menn er guddommelige|Gud har et biologisk kjønn|Kvinner bør tilbe menn # Språk om Gud former hvem vi synes har autoritet.
+2 # Hvilken stemme er *ekstern* kritikk? # «Læren strider mot det biologien viser.» # «Dette er ikke slik Jesus levde.»|«Toraen krever at vi tar vare på den fremmede.»|«Buddha tillot aldri rik luksus i klosteret.» # Målestokken er vitenskapen. De tre andre måler med tradisjonens egne idealer.
+2 # Les de to innleggene. Hva har de felles? # Begge vil si fra om noe galt # Begge er medlemmer i dag|Begge har forlatt troen|Begge støtter taushet # Forskjellen er posisjonen: Den ene kjemper innenfra, den andre fra utsiden. # Se etter hva de vil, ikke bare hvor de står. # in_to
+3 # Hvorfor kan intern kritikk være vanskelig å avvise for ledere? # Den bygger på noe de selv regner som hellig # Den er alltid skrevet på latin|Den har støtte i straffeloven|Den kommer fra flertallet # «Du bryter med vår egen bok» er tyngre enn «jeg liker ikke boka di».
+3 # Hva risikerer den som kritiserer innenfra, som den som står utenfor, slipper? # Å miste tilhørighet og familie # Å bli misforstått på engelsk|Å måtte lese hellige tekster|Å få for mye skatt # Utestengelse og sosialt press kan være sterke sanksjoner. Derfor er retten til å forlate et trossamfunn viktig.
+3 # Hva er grunntanken i *svart teologi*? # Gud står sammen med de undertrykte # Gud har en bestemt nasjonalitet|Bare svarte kan være kristne|Religion og politikk må skilles # James Cone la grunnlaget i USA omkring 1970. Tradisjonen har også vært viktig i Sør-Afrika.
+3 # Hvordan svarer en *reformist* på kritikken om at religionen er kvinnefiendtlig? # Kjernen er god, men tolkningen må endres # Religionen må avskaffes|Kritikken er forbudt|Kvinner har alltid hatt makten # Den som mener at kjernen selv er problemet, blir gjerne religionskritiker utenfra, som Daly.
+34 # Hvilken kritikk rammer livssynshumanismen? # At mennesket settes for høyt over naturen # At den tror på for mange guder|At den forbyr vitenskap|At den krever dåp # Også humanister fører denne debatten, særlig om dyr og klima. Det er altså intern kritikk også her.
+4 # En stat forbyr religion og stenger gudshus. Hvordan bør det vurderes med *samme målestokk*? # Som et brudd på livssynsfriheten # Som nøytralt, siden staten er ateistisk|Som religionskritikk på linje med Humes|Som en privatsak # Overgrep begått i et sekulært livssyns navn er like alvorlige som dem i religionens navn.
+4 # Hvorfor blir Ambedkars kritikk regnet som både religiøs og politisk? # Kaste gjelder både hellige tekster og samfunnsmakt # Han var både prest og konge|Han skrev bare om økonomi|Han ville innføre britisk religion # Han angrep begrunnelsen i tekstene og arbeidet samtidig for rettigheter i grunnloven.
+4 # Et trossamfunn sier at varslere «skader fellesskapet». Hva er det beste motargumentet? # Overgrepet, ikke varselet, er det som skader # Fellesskap er uviktig|Varslere har alltid rett|Trossamfunn har ikke lov til å svare # En åpen kultur kan verne både ofrene og tilliten.
+4 # Kan en ateist drive intern kritikk av kristendommen? # Ja, hvis målestokken er kristendommens egne idealer # Nei, det krever medlemskap|Ja, men bare i kirken|Nei, ateister kan ikke forstå Bibelen # «Intern» handler her om målestokken, ikke om hvem som taler.
+45 # Hva skiller kritikk fra hets når kritikeren selv har forlatt religionen? # Kritikken gjelder lære og handlinger, ikke menneskers verd # En tidligere troende kan ikke drive hets|Hets er alt som sårer noen|Kritikken må godkjennes av samfunnet # Egen erfaring gir innsikt, men gir ikke rett til å nedvurdere en hel gruppe.
+5 # Hvilken drøfting av feministisk religionskritikk er mest balansert? # Vise både dem som går og dem som blir og tolker på nytt # Vise at alle religioner er kvinnefiendtlige|Vise at problemet er løst|Bare sitere mannlige kritikere # Mangfoldet i svarene er selve poenget: Samme kritikk fører til ulike valg.
+5 # «Bare de som står utenfor, kan være objektive.» Hva er den beste innvendingen? # De utenfor har også et ståsted # De innenfor er alltid objektive|Objektivitet er forbudt|Ingen kan kritisere noe som helst # De som er innenfor, vet mer om hverdagen. De utenfor ser ofte det som tas for gitt. Vi trenger begge.`,
+  P: `1 # Religionskritikk kan komme fra troende. # Religionskritikk kommer bare fra ateister.
+1 # Luther var munk da han kritiserte avlaten. # Luther var ateist da han kritiserte avlaten.
+2 # Feministisk teologi finnes i flere religioner. # Feministisk teologi finnes bare i kristendommen.
+2 # Guru Nanak kritiserte tomme ritualer. # Guru Nanak ville ha flere offerritualer.
+3 # Noen feministiske teologer har forlatt religionen, andre er blitt. # Alle feministiske teologer har forlatt religionen.
+3 # Sekulære livssyn kan også kritiseres. # Bare religioner kan kritiseres, ikke livssynshumanisme.
+4 # Ateistiske stater har også forfulgt mennesker. # Ingen stat har forfulgt noen i ateismens navn.
+5 # Å bruke samme målestokk på alle er en del av rettferdig kritikk. # Rettferdig kritikk bruker strengere krav til fremmede tradisjoner.`,
+  A: `234 # Koble personen til kritikken innenfra. # Amos = Offer uten rettferdighet er verdiløst|Martin Luther = Tilgivelse kan ikke kjøpes|Buddha = Handlinger, ikke slekt, gjør noen edle|Amina Wadud = Koranen må også leses med kvinners blikk|Ambedkar = Tekster som begrunner kaste, må forkastes|James Cone = Gud står sammen med de undertrykte`,
+  S: [ { g: "2345", sp: "Intern eller ekstern kritikk?", sp1: "Intern eller ekstern målestokk?", k: ["Intern", "Ekstern"], t: `0 # «Jesus spiste med de utstøtte. Hvorfor gjør ikke kirken det?»
+0 # «Koranen sier at det ikke er tvang i religionen.»
+0 # «Buddha lærte ikke-vold. Munker kan ikke oppfordre til hat.»
+0 # «Profetene krevde rett for enken og den farløse.»
+1 # «Skapelsesfortellingen passer ikke med geologien.»
+1 # «Praksisen bryter med menneskerettighetene.»
+1 # «Læren kan ikke prøves og er derfor ikke kunnskap.»
+1 # «Forskning viser at behandlingen ikke virker.»` } ],
+  Y: `345 # Kritikk som måler en tradisjon mot dens egne idealer, er [intern|ekstern|statistisk]. Et samfunn der menn har makten, kalles [patriarkalsk|sekulært|pluralistisk]. Teologi fra de undertryktes side finnes blant annet som [svart teologi|dogmatikk|naturteologi] og dalitteologi. # Bruk begrepene til å forklare hvorfor kritikken treffer.`,
+  M: `345 # Trykk på setningene som er kritikk av *makt og praksis*, ikke av selve troen. # Det finnes ingen bevis for engler.|*Ledelsen holdt tilbake opplysninger om overgrep.|Bønn endrer ikke været.|*Bare menn får stemme i styret.|*Regnskapet er ikke lagt fram på fem år. # En person kan støtte de tre merkede punktene og likevel dele troen fullt ut.`
 });
 }

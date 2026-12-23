@@ -15,7 +15,7 @@ const G = (x, y, s, inni, { speil = false, snu = 0 } = {}) => `<g transform="tra
 const lem = (d, w, f) => `<path d="${d}" fill="none" stroke="${S}" stroke-width="${w + 5}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const TX = (x, y, t, { s = 30, a = "middle", f = S, v = 700, u = "" } = {}) => `<text x="${rd(x)}" y="${rd(y)}" font-size="${s}" font-weight="${v}" text-anchor="${a}" fill="${f}" ${LF} style="white-space:pre" ${u}>${escT(t)}</text>`;
 const EM = (x, y, e, s = 50) => `<text x="${rd(x)}" y="${rd(y)}" font-size="${s}" text-anchor="middle">${e}</text>`;
-const fig = (b, h, inni, alt = "", maks) => F.svg(b, h, inni, { alt, maks: maks || Math.max(680, b) });
+const fig = (b, h, inni, alt = "", maks) => { const id = "n1f" + (++klippnr); return F.svg(b, h, `<clipPath id="${id}"><rect width="${b}" height="${h}"/></clipPath><g clip-path="url(#${id})">${inni}</g>`, { alt, maks: maks || Math.max(680, b) }); };
 let klippnr = 0;
 const klipp = (form, inni) => { const id = "n1k" + (++klippnr); return `<clipPath id="${id}">${form}</clipPath><g clip-path="url(#${id})">${inni}</g>`; };
 

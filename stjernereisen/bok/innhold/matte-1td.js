@@ -168,5 +168,331 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     D`Mellom målingene er en modell ofte trygg. Utenfor må gyldigheten begrunnes.`,
     D`Spør «prosent av hva?», skill mellom prosent og prosentpoeng, og mellom relativ og absolutt endring.`,
     D`At to størrelser følger hverandre, beviser ikke at den ene er årsaken til den andre.`] },
+{ navn: "Trigonometri", laer: [
+    "Forklare hva sinus, cosinus og tangens er, og bruke dem i rettvinklede trekanter",
+    "Bruke enhetssirkelen til å gi mening til sinus og cosinus av stumpe vinkler",
+    "Finne eksakte verdier uten kalkulator",
+    "Bruke arealsetningen, sinussetningen og cosinussetningen, og bevise dem",
+    "Dele opp sammensatte problemer i trekanter"],
+  inn: [D`I 1816 begynte astronomen Friedrich Georg Wilhelm Struve å måle jorda. Fra Hammerfest til Svartehavet la han og kollegene et belte av 258 store trekanter. De målte vinklene med kikkert, fra fjelltopp til fjelltopp. Nesten ingen av *lengdene* målte de. De regnet dem ut. Førti år senere visste de hvor lang en bue på 2820 km var, og dermed hvor stor og hvor flattrykt jorda er. Struves meridianbue står i dag på UNESCOs verdensarvliste.
+
+  Trikset er trigonometri: læren om hvordan sidene og vinklene i en trekant henger sammen. Kjenner du én side og to vinkler, kan resten regnes ut uten at du trenger å gå dit.`],
+  del: [
+  { navn: "Sinus, cosinus og tangens", ferd: ["m11-trig"], inn: [
+      D`Tegn to rettvinklede trekanter som begge har en vinkel på 35°. Den ene kan være liten og den andre stor. Den tredje vinkelen må være 55° i begge, så trekantene er **formlike**. Alle sidene i den store er like mange ganger så lange som i den lille.`,
+      { f: geo({ p: { A: [0, 0], B: [4.096, 0], C: [4.096, 2.868], D: [8.192, 0], E: [8.192, 5.736] }, flate: [["ADE", "bla", .1], ["ABC", "bla", .2]], l: [["AB"], ["BC", "2,87", { ved: 1, dx: 4 }], ["AC", "5"], ["BD"], ["DE", "5,74"], ["CE", "", {}]], v: [["BAC", "35°", { R: 34 }], ["ABC", "90"], ["ADE", "90"]], n: { A: "", B: "", C: "", D: "", E: "" }, b: 400, hoy: 280, ekstra: (X, Y) => tx(X(5.4), Y(5.0), "hele: 10", { f: "rod", a: "end" }) }), t: D`Den store trekanten er dobbelt så stor. Forholdet mellom den loddrette siden og hypotenusen er det samme: $\frac{2,87}{5}=\frac{5,74}{10}\approx 0,574$.` },
+      D`Tallet 0,574 har altså ingenting med *størrelsen* på trekanten å gjøre. Det hører til vinkelen på 35°. Vi kaller det **sinus** til 35°. Det finnes tre slike forhold vi har bruk for, og kalkulatoren kjenner dem for alle vinkler.
+
+      Sidene får navn ut fra vinkelen vi ser på. **Hypotenusen** er den lengste, rett overfor den rette vinkelen. **Motstående katet** ligger rett overfor vinkelen vår. **Hosliggende katet** ligger ved siden av den. Bytter du vinkel, bytter katetene navn.`,
+      { regel: D`I en rettvinklet trekant med en spiss vinkel $v$ er
+
+        $$\sin v=\frac{\text{motstående katet}}{\text{hypotenus}}\qquad\cos v=\frac{\text{hosliggende katet}}{\text{hypotenus}}\qquad\tan v=\frac{\text{motstående katet}}{\text{hosliggende katet}}$$`, navn: "Sinus, cosinus og tangens" },
+      D`Deler vi sinus på cosinus, forkortes hypotenusen bort: $\frac{\sin v}{\cos v}=\tan v$. Tangens er altså stigningstallet til en linje som danner vinkelen $v$ med $x$-aksen. Skiltet «12 %» foran en bratt bakke betyr at tangens til bakkens vinkel er 0,12.
+
+      ### Å finne en side
+      Velg først vinkelen du kjenner. Merk så av hvilken side du vet, og hvilken du vil ha. Da er det bare ett av de tre forholdene som bruker akkurat de to.`,
+      { eks: D`En stige på 5 m står mot en vegg og danner 72° med bakken. Hvor høyt når den, og hvor langt fra veggen står foten?`, los: [
+        { t: D`Tegn figur. Stigen er hypotenusen.`, f: geo({ p: { A: [0, 0], B: [1.545, 0], C: [1.545, 4.755] }, l: [["AB", "x"], ["BC", "y"], ["AC", "5 m"]], v: [["BAC", "72°", { R: 22 }], ["ABC", "90"]], n: { A: "", B: "", C: "" }, b: 230, hoy: 230 }) },
+        D`Høyden $y$ er motstående til 72°, og vi kjenner hypotenusen. Det gir sinus: $\sin 72°=\frac{y}{5}$, så $y=5\cdot\sin 72°\approx 4,755$.`,
+        D`Avstanden $x$ er hosliggende: $\cos 72°=\frac{x}{5}$, så $x=5\cdot\cos 72°\approx 1,545$.`,
+        D`Stigen når 4,8 m opp og står 1,5 m fra veggen. Kontroll med Pytagoras: $4,755^2+1,545^2\approx 25,0$.`] },
+      { eks: D`Du ser toppen av et tre under en vinkel på 28° når du står 40 m unna. Øynene dine er 1,7 m over bakken. Hvor høyt er treet? Hvor lang er siktelinja?`, los: [
+        D`Vi kjenner den hosliggende (40 m) og leter etter den motstående. Det gir tangens: $h=40\cdot\tan 28°\approx 21,3$.`,
+        D`Legg til øyehøyden: $21,3+1,7=23,0$. Treet er omtrent 23 m.`,
+        D`Siktelinja $s$ er hypotenusen: $\cos 28°=\frac{40}{s}$. Gang med $s$ og del på cosinus: $s=\frac{40}{\cos 28°}\approx 45,3$ m. Den må være lengre enn 40 m, og det er den.`] },
+      D`### Å finne en vinkel
+      Kjenner vi to sider, kan vi regne ut forholdet og gå baklengs. Kalkulatoren har egne taster for det: $\sin^{-1}$, $\cos^{-1}$ og $\tan^{-1}$. Tegnet $^{-1}$ betyr her «den omvendte funksjonen», ikke «én delt på».`,
+      { eks: D`Keopspyramiden var 146,6 m høy da den var ny, og grunnflaten er et kvadrat med side 230,3 m. Hvilken vinkel danner sidene med bakken?`, los: [
+        D`Tenk deg et loddrett snitt gjennom toppen og midten av to motstående sider. Det gir en rettvinklet trekant der høyden er 146,6 m og den vannrette kateten er halve siden, $\frac{230,3}{2}=115,15$ m.`,
+        D`Motstående og hosliggende gir tangens: $\tan v=\frac{146,6}{115,15}\approx 1,273$.`,
+        D`$v=\tan^{-1}(1,273)\approx 51,8°$`] },
+      { feil: D`$\sin 30°=-0,988$ på kalkulatoren.`, rett: D`Da er den stilt inn på **radianer**, en annen måte å måle vinkler på. Bytt til grader (DEG eller °). Test alltid med $\sin 30°$, som skal bli 0,5.` },
+      { tenk: D`$\sin 35°$ og $\cos 55°$ er nøyaktig like. Bruk trekanten øverst til å forklare hvorfor. Hva er $\cos 20°$ uttrykt med sinus?`, svar: D`Kateten som er motstående til 35°, er hosliggende til den andre spisse vinkelen, 55°. Derfor er $\sin v=\cos(90°-v)$, og $\cos 20°=\sin 70°$.` }
+    ], oppg: [
+      { grad: 2, sp: D`En vei har stigning 100 %. Hvor bratt er den i grader? Og en med 12 %?`, svar: D`$\tan v=1$ gir $v=45°$. $\tan v=0,12$ gir $v\approx 6,8°$.` },
+      { grad: 4, sp: D`Preikestolen ligger 604 m over Lysefjorden. Fra en båt ser du kanten under vinkelen 38°. Etter å ha kjørt rett mot fjellet er vinkelen 52°. Hvor langt har båten kjørt?`, svar: D`$\frac{604}{\tan 38°}-\frac{604}{\tan 52°}\approx 773-472=301$ m` },
+      { grad: 5, sp: D`Vis at arealet av en likebeint trekant med to sider på $s$ og toppvinkel $2v$ er $s^2\cdot\sin v\cdot\cos v$.`, linjer: 4, svar: D`Høyden deler trekanten i to med vinkelen $v$ på toppen. Høyden er $s\cos v$ og halve grunnlinja $s\sin v$. Arealet er $\frac{1}{2}\cdot 2s\sin v\cdot s\cos v$.` }
+    ] },
+  { navn: "Enhetssirkelen og stumpe vinkler", ferd: ["m11-enhetssirkel"], inn: [
+      D`Hva er $\sin 140°$? I en rettvinklet trekant er begge de andre vinklene mindre enn 90°, så definisjonen vår gir ikke noe svar. Men mange trekanter har en stump vinkel, og vi vil regne på dem også. Derfor lager vi en ny definisjon. Kravet er at den må gi det *samme* som før for spisse vinkler.
+
+      Tegn en sirkel med sentrum i origo og radius 1. Den kalles **enhetssirkelen**. Start på den positive $x$-aksen, og gå $v$ grader mot klokka. Da kommer vi til et punkt på sirkelen.`,
+      { f: enhet({ pk: [{ v: 40, navn: "(cos 40°, sin 40°)", t: "40°", ned: true, dx: 6, dy: -10 }], s: 380, ekstra: (X, Y) => tx(X(C(40) / 2) + 6, Y(0) + 20, "cos 40°", { f: "gronn", s: 15 }) + tx(X(C(40)) + 7, Y(S(40) / 2) + 5, "sin 40°", { f: "rod", s: 15, a: "start" }) }), t: D`Hypotenusen er 1. Derfor er den loddrette kateten $\sin 40°$ og den vannrette $\cos 40°$.` },
+      { regel: D`$\cos v$ er **førstekoordinaten** og $\sin v$ er **andrekoordinaten** til punktet på enhetssirkelen som hører til vinkelen $v$.
+
+        Tangens er $\tan v=\frac{\sin v}{\cos v}$, når $\cos v\neq 0$.`, navn: "Sinus og cosinus for alle vinkler" },
+      D`For spisse vinkler er dette nøyaktig det samme som før, fordi hypotenusen er 1. Men nå gir definisjonen mening for alle vinkler. For en stump vinkel ligger punktet til *venstre* for $y$-aksen. Da er førstekoordinaten negativ, mens andrekoordinaten fortsatt er positiv.`,
+      { f: enhet({ pk: [{ v: 40, navn: "40°", ned: true }, { v: 140, navn: "140°", farge: "lilla", ned: true }], s: 380, ekstra: (X, Y) => F.linje(X(C(140)), Y(S(140)), X(C(40)), Y(S(40)), { f: "graa", stiplet: true, b: 2 }) + tx(X(C(40)) + 7, Y(.3), "0,643", { f: "rod", s: 15, a: "start" }) + tx(X(C(140)) - 7, Y(.3), "0,643", { f: "rod", s: 15, a: "end" }) + tx(X(.4), Y(0) + 20, "0,766", { f: "gronn", s: 15 }) + tx(X(-.4), Y(0) + 20, "−0,766", { f: "gronn", s: 15 }) }), t: D`Punktene for 40° og 140° er speilbilder om $y$-aksen. De ligger like høyt, men på hver sin side.` },
+      { regel: D`For alle vinkler mellom 0° og 180° er
+
+        $$\sin(180°-v)=\sin v\qquad\cos(180°-v)=-\cos v$$
+
+        $$(\sin v)^2+(\cos v)^2=1$$`, navn: "Sammenhenger fra enhetssirkelen" },
+      D`De to første er speilingen på figuren. Den siste er Pytagoras: I trekanten på enhetssirkelen er katetene $\sin v$ og $\cos v$ (eller $-\cos v$ når vinkelen er stump) og hypotenusen 1. Et negativt tall i andre er positivt, så formelen gjelder uansett.`,
+      { eks: D`Finn alle vinkler mellom 0° og 180° som passer: **a** $\;\sin v=0,8$ $\quad$ **b** $\;\cos v=-0,3$`, los: [
+        D`**a** Kalkulatoren gir $v=\sin^{-1}(0,8)\approx 53,1°$. Men to punkter på halvsirkelen har høyden 0,8. Det andre er speilbildet: $180°-53,1°=126,9°$. Det er **to** løsninger.`,
+        D`**b** $v=\cos^{-1}(-0,3)\approx 107,5°$. Bare ett punkt på halvsirkelen har førstekoordinat $-0,3$, så det er **én** løsning.`,
+        D`Cosinus skiller altså mellom spisse og stumpe vinkler, men sinus gjør det ikke. Det blir viktig når vi skal finne vinkler i trekanter.`] },
+      { feil: D`$\sin v=0,8$ gir $v=53,1°$, ferdig.`, rett: D`Kalkulatoren gir bare den ene. Skriv alltid ned $180°-v$ også, og vurder om begge er mulige i oppgaven.` },
+      { eks: D`$v$ er en stump vinkel med $\sin v=\frac{3}{5}$. Finn $\cos v$ og $\tan v$ eksakt.`, los: [
+        D`$(\cos v)^2=1-(\sin v)^2=1-\frac{9}{25}=\frac{16}{25}$, så $\cos v=\pm\frac{4}{5}$.`,
+        D`Vinkelen er stump, og da er cosinus negativ: $\cos v=-\frac{4}{5}$.`,
+        D`$\tan v=\frac{\sin v}{\cos v}=\frac{3}{5}:\left(-\frac{4}{5}\right)=-\frac{3}{4}$. Vi trengte aldri å finne vinkelen.`] },
+      { eks: D`En trekant har to sider på 8 cm og 10 cm. Høyden ned på 10-siden, fra enden av 8-siden, er 6 cm. Hvilke vinkler kan det være mellom de to sidene?`, los: [
+        D`Høyden er motstående katet i en trekant der 8 er hypotenus: $\sin v=\frac{6}{8}=0,75$.`,
+        D`$v\approx 48,6°$ eller $v\approx 180°-48,6°=131,4°$.`,
+        D`Begge er mulige. I det siste tilfellet lener 8-siden seg utover, og høyden faller utenfor trekanten.`] },
+      D`Det er verdt å huske noen punkter på sirkelen. Ved 0° er punktet $(1, 0)$, ved 90° er det $(0, 1)$ og ved 180° er det $(-1, 0)$. Derfor er $\sin 90°=1$ og $\cos 90°=0$. Siden $\cos 90°=0$, finnes ikke $\tan 90°$. En loddrett linje har jo heller ikke noe stigningstall.
+
+      Fra 0° til 90° vokser sinus fra 0 til 1, og så synker den tilbake til 0 ved 180°. Cosinus synker hele veien, fra 1 til $-1$. Se for deg punktet som vandrer langs halvsirkelen, så slipper du å pugge det.`,
+      { tenk: D`Uten kalkulator: Hvilke av tallene er negative? $\sin 170°$, $\cos 95°$, $\tan 120°$, $\cos 89°$, $\sin 91°$.`, svar: D`$\cos 95°$ og $\tan 120°$. Sinus er positiv for alle vinkler mellom 0° og 180°.` }
+    ], oppg: [
+      { grad: 2, sp: D`$\cos 65°\approx 0,423$ og $\sin 65°\approx 0,906$. Finn $\sin 115°$, $\cos 115°$ og $\sin 25°$ uten kalkulator.`, svar: D`$\sin 115°\approx 0,906$, $\cos 115°\approx -0,423$ og $\sin 25°=\cos 65°\approx 0,423$.` },
+      { grad: 4, sp: D`$v$ er en vinkel i en trekant, og $\cos v=-\frac{5}{13}$. Finn $\sin v$ og $\tan v$ eksakt.`, svar: D`$\sin v=\sqrt{1-\frac{25}{169}}=\frac{12}{13}$ (positiv) og $\tan v=-\frac{12}{5}$.` },
+      { grad: 5, sp: D`Vis at $1+(\tan v)^2=\frac{1}{(\cos v)^2}$ når $\cos v\neq 0$.`, svar: D`$1+\frac{(\sin v)^2}{(\cos v)^2}=\frac{(\cos v)^2+(\sin v)^2}{(\cos v)^2}=\frac{1}{(\cos v)^2}$` }
+    ] },
+  { navn: "Eksakte verdier", ferd: ["m11-eksakte"], inn: [
+      D`Kalkulatoren sier at $\sin 60°$ er 0,8660254. Det er ikke sant. Det er bare de første desimalene av et tall som aldri slutter. Noen få vinkler har heldigvis verdier vi kan skrive helt nøyaktig med røtter, og de kan vi finne selv med to figurer.
+
+      Den første er en likesidet trekant med side 2. Alle vinklene er 60°. Del den på midten, og vi får en trekant med vinklene 30°, 60° og 90°. Den korte kateten er 1, hypotenusen er 2, og høyden er $\sqrt{2^2-1^2}=\sqrt{3}$.
+
+      Den andre er et kvadrat med side 1, delt langs diagonalen. Da er begge de spisse vinklene 45°, og diagonalen er $\sqrt{1^2+1^2}=\sqrt{2}$.`,
+      { rad: [
+        { f: geo({ p: { A: [0, 0], B: [2, 0], C: [1, 1.732], N: [1, 0] }, flate: [["ANC", "bla", .16]], l: [["AN", "1"], ["NB", "1"], ["NC", "√3", { ved: 1 }], ["AC", "2"], ["BC", "2"]], v: [["NAC", "60°", { R: 26 }], ["ANC", "90"], ["ACN", "30°", { R: 34 }]], n: { A: "", B: "", C: "", N: "" }, b: 280, hoy: 250 }), t: "En halv likesidet trekant" },
+        { f: geo({ p: { A: [0, 0], B: [1, 0], C: [1, 1], D: [0, 1] }, flate: [["ABC", "bla", .16]], l: [["AB", "1"], ["BC", "1"], ["AC", "√2", { ved: 1 }], ["CD", "", { stiplet: true, f: "graa" }], ["DA", "", { stiplet: true, f: "graa" }]], v: [["BAC", "45°", { R: 30 }], ["ABC", "90"]], n: { A: "", B: "", C: "", D: "" }, b: 260, hoy: 250 }), t: "Et halvt kvadrat" }] },
+      { tab: [["$v$", "$0°$", "$30°$", "$45°$", "$60°$", "$90°$"], [D`$\sin v$`, "$0$", D`$\frac{1}{2}$`, D`$\frac{\sqrt{2}}{2}$`, D`$\frac{\sqrt{3}}{2}$`, "$1$"], [D`$\cos v$`, "$1$", D`$\frac{\sqrt{3}}{2}$`, D`$\frac{\sqrt{2}}{2}$`, D`$\frac{1}{2}$`, "$0$"], [D`$\tan v$`, "$0$", D`$\frac{\sqrt{3}}{3}$`, "$1$", D`$\sqrt{3}$`, "finnes ikke"]], t: D`Eksakte verdier. Den nederste raden er den øverste delt på den midterste.` },
+      D`Fra figuren får vi $\sin 45°=\frac{1}{\sqrt{2}}$. Ganger vi over og under med $\sqrt{2}$, blir det $\frac{\sqrt{2}}{2}$. Det er samme tall, men uten rot i nevneren.
+
+      Du trenger ikke pugge tabellen. Kan du de to figurene, kan du lage den på et halvt minutt. Det finnes også en huskeregel: Sinus til 0°, 30°, 45°, 60° og 90° er $\frac{\sqrt{0}}{2}$, $\frac{\sqrt{1}}{2}$, $\frac{\sqrt{2}}{2}$, $\frac{\sqrt{3}}{2}$ og $\frac{\sqrt{4}}{2}$.
+
+      For de stumpe vinklene 120°, 135° og 150° bruker vi speilingen fra enhetssirkelen: samme sinus som 60°, 45° og 30°, men motsatt cosinus.`,
+      { eks: D`Finn eksakte verdier: **a** $\;\sin 120°$ $\quad$ **b** $\;\cos 135°$ $\quad$ **c** $\;\tan 150°$`, los: [
+        D`**a** $120°=180°-60°$, så $\sin 120°=\sin 60°=\frac{\sqrt{3}}{2}$.`,
+        D`**b** $135°=180°-45°$, så $\cos 135°=-\cos 45°=-\frac{\sqrt{2}}{2}$.`,
+        D`**c** $\tan 150°=\frac{\sin 150°}{\cos 150°}=\frac{1}{2}:\left(-\frac{\sqrt{3}}{2}\right)=-\frac{1}{\sqrt{3}}=-\frac{\sqrt{3}}{3}$.`] },
+      { eks: D`I en rettvinklet trekant er en vinkel 30° og den hosliggende kateten 12. Finn de andre sidene eksakt.`, los: [
+        D`Motstående katet: $x=12\cdot\tan 30°=12\cdot\frac{\sqrt{3}}{3}=4\sqrt{3}$.`,
+        D`Hypotenusen er dobbelt så lang som den korteste kateten i en 30°-60°-90°-trekant: $8\sqrt{3}$.`,
+        D`Kontroll: $(4\sqrt{3})^2+12^2=48+144=192$, og $(8\sqrt{3})^2=64\cdot 3=192$.`] },
+      { feil: D`$\frac{1}{2}+\frac{\sqrt{3}}{2}\approx 1,37$ er det eksakte svaret.`, rett: D`Tegnet $\approx$ avslører at det er en tilnærming. Det eksakte svaret er $\frac{1+\sqrt{3}}{2}$. Når en oppgave ber om eksakt verdi, skal røttene stå.` },
+      { eks: D`Løs likningene for $0°\leq v\leq 180°$: **a** $\;2\sin v-\sqrt{3}=0$ $\quad$ **b** $\;2(\cos v)^2-\cos v-1=0$`, los: [
+        D`**a** $\sin v=\frac{\sqrt{3}}{2}$. Fra tabellen er $v=60°$, og speilbildet er $v=120°$.`,
+        D`**b** Dette er en andregradslikning i forkledning. Sett $u=\cos v$: $2u^2-u-1=0$ gir $u=\frac{1\pm\sqrt{1+8}}{4}$, altså $u=1$ eller $u=-\frac{1}{2}$.`,
+        D`$\cos v=1$ gir $v=0°$. $\cos v=-\frac{1}{2}$ gir $v=180°-60°=120°$.`] },
+      D`Hvorfor bry seg om eksakte verdier når vi har kalkulator? For det første viser de mønstre som desimaltall skjuler. Får vi 0,4330127 som svar, er det lite å lære av det. Skriver vi $\frac{\sqrt{3}}{4}$, ser vi at det er arealet av en likesidet trekant med side 1. For det andre samler avrundinger seg opp når vi regner videre. Den som regner eksakt helt til slutten, får det riktige svaret.`,
+      { visste: D`Flere vinkler har eksakte verdier, men de er styggere. For eksempel er $\sin 15°=\frac{\sqrt{6}-\sqrt{2}}{4}$ og $\sin 18°=\frac{\sqrt{5}-1}{4}$. Astronomen Ptolemaios i Alexandria brukte slike verdier for nesten 1900 år siden til å lage en tabell for hver halve grad. Den ble brukt i over tusen år. Dagens kalkulatorer regner ut sinus med noen få ganger og pluss hver gang du spør.` },
+      D`En vanlig felle er å blande 30° og 60°. Da hjelper det å tenke på størrelsen. $\frac{1}{2}=0,5$ er mindre enn $\frac{\sqrt{3}}{2}\approx 0,87$. Sinus er høyden på enhetssirkelen, og 60° ligger høyere enn 30°. Da må $\sin 60°$ være den største av de to.`,
+      { tenk: D`Vis at arealet av en likesidet trekant med side $s$ er $\frac{\sqrt{3}}{4}s^2$.`, svar: D`Høyden er $s\cdot\sin 60°=\frac{\sqrt{3}}{2}s$. Arealet er $\frac{1}{2}\cdot s\cdot\frac{\sqrt{3}}{2}s=\frac{\sqrt{3}}{4}s^2$.` }
+    ], oppg: [
+      { grad: 3, sp: D`Regn ut eksakt: $(\sin 45°)^2+\cos 60°\cdot\tan 45°$.`, svar: D`$\frac{1}{2}+\frac{1}{2}\cdot 1=1$` },
+      { grad: 4, sp: D`En regulær sekskant har side 6 cm. Finn arealet eksakt. Tips: Den består av likesidede trekanter.`, svar: D`Seks trekanter med areal $\frac{\sqrt{3}}{4}\cdot 36=9\sqrt{3}$. Til sammen $54\sqrt{3}$ cm².` },
+      { grad: 5, sp: D`Finn alle $v$ mellom 0° og 180° slik at $\sin v=\cos v$, og alle slik at $\sin v=-\cos v$. Begrunn med enhetssirkelen.`, svar: D`Koordinatene er like på linja $y=x$: $v=45°$. De er motsatte på linja $y=-x$: $v=135°$.` }
+    ] },
+  { navn: "Arealsetningen og sinussetningen", ferd: ["m11-sinussetningen"], inn: [
+      D`De fleste trekanter har ingen rett vinkel. Men vi kan alltid lage en ved å trekke en høyde. Det er hele hemmeligheten bak setningene i resten av kapitlet.
+
+      Vi bruker faste navn. Hjørnene heter $A$, $B$ og $C$, og siden rett overfor et hjørne får samme bokstav, men liten: $a$ ligger overfor $A$, og så videre.`,
+      { f: geo({ p: { ...trek(50, 5.2, 7), N: [5.2 * C(50), 0] }, flate: [["ABC", "bla", .1]], l: [["AB", "c", { midt: .72 }], ["BC", "a"], ["AC", "b"], ["CN", "h", { stiplet: true, ved: 1, f: "rod" }]], v: [["BAC", "A", { R: 24 }], ["ABC", "B", { R: 24 }], ["CNB", "90"]], n: { N: "" }, b: 360, hoy: 260 }), t: D`Høyden $h$ fra $C$ deler trekanten i to rettvinklede trekanter.` },
+      D`I trekanten til venstre er $\sin A=\frac{h}{b}$, altså $h=b\cdot\sin A$. Arealet er grunnlinje ganger høyde delt på to, $\frac{1}{2}\cdot c\cdot h$. Setter vi inn høyden, har vi en formel som ikke trenger den:`,
+      { regel: D`Arealet av en trekant er halve produktet av to sider ganget med sinus til **vinkelen mellom dem**:
+
+        $$T=\frac{1}{2}bc\cdot\sin A$$`, navn: "Arealsetningen" },
+      { eks: D`En trekantet hage har sidene 12 m og 9 m med vinkelen 110° mellom dem. Finn arealet.`, los: [
+        D`Vinkelen ligger mellom de to kjente sidene, så setningen kan brukes direkte.`,
+        D`$T=\frac{1}{2}\cdot 12\cdot 9\cdot\sin 110°=54\cdot\sin 110°\approx 50,7$ m².`,
+        D`Rimelig? Med en rett vinkel ville arealet vært 54 m², og det er det største mulige. Litt mindre stemmer.`] },
+      D`### Sinussetningen
+      Se på figuren igjen. Høyden er katet i trekanten til *høyre* også. Der er $\sin B=\frac{h}{a}$, så $h=a\cdot\sin B$. Men det er jo den samme høyden! Altså er $b\cdot\sin A=a\cdot\sin B$. Deler vi begge sider på $\sin A\cdot\sin B$, får vi $\frac{b}{\sin B}=\frac{a}{\sin A}$. Trekker vi høyden fra et annet hjørne, kommer $c$ også med.`,
+      { regel: D`I alle trekanter er forholdet mellom en side og sinus til vinkelen rett overfor det samme:
+
+        $$\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}$$
+
+        Du kan også snu alle brøkene. Sett den ukjente øverst.`, navn: "Sinussetningen" },
+      D`Setningen sier at en stor vinkel har en stor side overfor seg. For å bruke den trenger du et **par**: en side og vinkelen rett overfor. I tillegg må du vite én ting til. Husk at vinkelsummen er 180°. Kjenner du to vinkler, kjenner du alle tre.`,
+      { eks: D`Tenk deg at Struves folk har målt en grunnlinje nøyaktig og siktet mot et fjell fra begge ender. Si at $AB=4,20$ km, $\angle A=58°$ og $\angle B=73°$. Hvor langt er det fra $A$ til fjellet $C$?`, los: [
+        D`Vinkelen på fjellet: $C=180°-58°-73°=49°$. Da har vi et par: $c=4,20$ og $C=49°$.`,
+        D`Den ukjente er $b=AC$, som ligger overfor $B$: $\frac{b}{\sin 73°}=\frac{4,20}{\sin 49°}$.`,
+        D`$b=\frac{4,20\cdot\sin 73°}{\sin 49°}\approx 5,32$ km.`,
+        D`Nå er $AC$ kjent, og den kan være grunnlinje i neste trekant. Slik kom de seg hele veien til Svartehavet nesten uten å måle flere lengder.`] },
+      D`### Når det finnes to trekanter
+      Skal vi finne en *vinkel*, må vi være på vakt. Fra enhetssirkelen vet vi at $\sin v=\sin(180°-v)$, og kalkulatoren viser bare den spisse vinkelen.`,
+      { eks: D`I trekant $ABC$ er $\angle A=35°$, $b=8$ og $a=5,5$. Finn $\angle B$.`, los: [
+        D`Paret er $a$ og $A$. $\frac{\sin B}{8}=\frac{\sin 35°}{5,5}$ gir $\sin B=\frac{8\cdot\sin 35°}{5,5}\approx 0,834$.`,
+        D`$B\approx 56,5°$ eller $B\approx 180°-56,5°=123,5°$.`,
+        D`Er begge mulige? Den tredje vinkelen blir $180°-35°-56,5°=88,5°$ eller $180°-35°-123,5°=21,5°$. Begge er positive, så det finnes **to** trekanter.`] },
+      { f: geo({ p: { A: [0, 0], B: [9.585, 0], C: [6.553, 4.589], D: [3.521, 0] }, flate: [["ABC", "bla", .08], ["ADC", "oransje", .16]], l: [["AB"], ["AC", "8"], ["BC", "5,5"], ["CD", "5,5", { ved: 1, dx: 4 }]], v: [["BAC", "35°", { R: 32 }], ["ABC", "56,5°", { R: 24, f: "bla" }], ["ADC", "123,5°", { R: 16, f: "oransje", rt: 34 }]], n: { D: ["B₂", 0, 20], B: "B₁" }, b: 420, hoy: 270 }), t: D`Samme opplysninger, to trekanter. Siden på 5,5 kan svinge inn eller ut fra $C$ og treffe grunnlinja to steder.` },
+      { feil: D`$T=\frac{1}{2}\cdot 8\cdot 5,5\cdot\sin 35°$ i trekanten over.`, rett: D`35° ligger ikke mellom sidene på 8 og 5,5. Vinkelen mellom dem er $C$. Riktig er $\frac{1}{2}\cdot 8\cdot 5,5\cdot\sin 88,5°\approx 22,0$ for den store trekanten.` },
+      { tenk: D`Når får vi aldri to løsninger? Prøv samme oppgave med $a=9$ i stedet for 5,5.`, svar: D`$\sin B\approx 0,510$ gir $30,7°$ eller $149,3°$. Men $35°+149,3°>180°$, så bare den spisse passer. Er siden overfor den kjente vinkelen lengst av de to, finnes det alltid bare én trekant.` }
+    ], oppg: [
+      { grad: 2, sp: D`I trekant $ABC$ er $c=10$, $A=40°$ og $B=75°$. Finn $a$ og arealet.`, svar: D`$C=65°$. $a=\frac{10\sin 40°}{\sin 65°}\approx 7,09$. $T=\frac{1}{2}\cdot 7,09\cdot 10\cdot\sin 75°\approx 34,2$.` },
+      { grad: 4, sp: D`En trekant har arealet 30, og to av sidene er 8 og 10. Hvilke vinkler kan det være mellom dem? Hva er det største arealet en trekant med disse to sidene kan ha?`, svar: D`$\sin v=\frac{30}{40}=0,75$ gir $48,6°$ eller $131,4°$. Størst areal er 40, når vinkelen er 90°.` },
+      { grad: 5, sp: D`Vis at arealet av en trekant også kan skrives $T=\frac{a^2\sin B\sin C}{2\sin A}$.`, linjer: 4, svar: D`$T=\frac{1}{2}ab\sin C$, og sinussetningen gir $b=\frac{a\sin B}{\sin A}$. Sett inn.` }
+    ] },
+  { navn: "Cosinussetningen", ferd: ["m11-cosinussetningen"], inn: [
+      D`To veier går ut fra et kryss med 40° mellom seg. Den ene er 5 km, den andre 8 km. Hvor langt er det mellom endene? Vi kjenner to sider og vinkelen mellom dem, men vi har ikke noe *par* av side og motstående vinkel. Sinussetningen er til ingen hjelp. Pytagoras gjelder bare når vinkelen er 90°. Vi trenger noe mer.
+
+      Igjen trekker vi høyden. Den deler grunnlinja $c$ i to stykker, $x$ og $c-x$.`,
+      { f: geo({ p: { ...trek(50, 5.2, 7), N: [5.2 * C(50), 0] }, flate: [["ANC", "bla", .16], ["NBC", "gul", .25]], l: [["AN", "x"], ["NB", "c − x"], ["BC", "a"], ["AC", "b"], ["CN", "h", { stiplet: true, ved: 1, f: "rod" }]], v: [["BAC", "A", { R: 24 }], ["CNB", "90"]], n: { N: "" }, b: 360, hoy: 260 }), t: D`To rettvinklede trekanter med felles høyde` },
+      D`Pytagoras på den gule trekanten gir $a^2=h^2+(c-x)^2$. Pytagoras på den blå gir $h^2=b^2-x^2$. Sett den andre inn i den første og bruk andre kvadratsetning:
+
+      $$a^2=b^2-x^2+c^2-2cx+x^2=b^2+c^2-2cx$$
+
+      Leddene med $x^2$ forsvant. Bare $x$ er igjen, og i den blå trekanten er $\cos A=\frac{x}{b}$, så $x=b\cdot\cos A$. Vi er i mål:`,
+      { regel: D`$$a^2=b^2+c^2-2bc\cdot\cos A$$
+
+        Den samme setningen gjelder for de andre sidene. Siden på venstre side ligger alltid rett overfor vinkelen på høyre side.`, navn: "Cosinussetningen" },
+      D`Kjenner du igjen begynnelsen? $b^2+c^2$ er Pytagoras. Det siste leddet er en *korreksjon* for at vinkelen ikke er rett. Er $A$ spiss, er $\cos A$ positiv, og $a$ blir kortere enn Pytagoras ville gitt. Er $A$ stump, er $\cos A$ negativ. Da blir korreksjonen et pluss, og $a$ blir lengre. Er $A=90°$, er $\cos A=0$, og vi får Pytagoras tilbake.`,
+      { f: F.svg(470, 150, [[55, 0], [90, 150], [125, 320]].map(([v, x0]) => { const X = x => x0 + 14 + x * 13 + (v > 90 ? 34 : 0), Y = y => 118 - y * 13, p = [7 * C(v), 7 * S(v)], a = Math.sqrt(49 + 64 - 112 * C(v)); return `<path d="M${n1(X(0))} ${Y(0)}L${n1(X(8))} ${Y(0)}L${n1(X(p[0]))} ${n1(Y(p[1]))}z" fill="${FARGE.bla}" fill-opacity=".13" stroke="${FARGE.ink}" stroke-width="2.4" stroke-linejoin="round"/>` + F.linje(X(8), Y(0), X(p[0]), Y(p[1]), { f: "rod", b: 3 }) + tx((X(8) + X(p[0])) / 2 + 8, Y(p[1] / 2) - 4, tall(n1(a)), { f: "rod", s: 15, a: "start" }) + tx(X(4), 136, "8", { s: 14 }) + tx(X(p[0] / 2) - 8, Y(p[1] / 2), "7", { s: 14, a: "end" }) + tx(X(0) + (v > 90 ? 16 : 20), Y(0) - (v > 90 ? 12 : 8), v + "°", { s: 13.5, f: "oransje", a: "start" }); }).join(""), { alt: "Tre trekanter med sider 7 og 8 og økende vinkel", maks: 560 }), t: D`Samme to sider, 7 og 8. Når vinkelen øker, blir den tredje siden lengre.` },
+      { eks: D`Finn avstanden mellom endene av de to veiene i innledningen.`, los: [
+        D`Kall avstanden $a$. Da er $b=5$, $c=8$ og $A=40°$.`,
+        D`$a^2=5^2+8^2-2\cdot 5\cdot 8\cdot\cos 40°=89-80\cos 40°\approx 27,7$`,
+        D`$a=\sqrt{27,7}\approx 5,3$. Det er 5,3 km mellom endene.`,
+        D`Rimelig? Pytagoras ville gitt $\sqrt{89}\approx 9,4$. Vinkelen er mye mindre enn 90°, så det riktige svaret må være klart mindre.`] },
+      { feil: D`$89-80\cos 40°=9\cos 40°\approx 6,9$`, rett: D`Ganging kommer før minus. $80\cos 40°$ hører sammen og må regnes ut først: $89-61,3=27,7$.` },
+      D`### Å finne en vinkel
+      Kjenner vi alle de tre sidene, kan setningen snus. Flytt leddene slik at $\cos A$ står alene:
+
+      $$\cos A=\frac{b^2+c^2-a^2}{2bc}$$
+
+      Her er det ingen tvil om svaret. Hver vinkel mellom 0° og 180° har sin egen cosinus, så vi får aldri to muligheter slik vi kunne få med sinus.`,
+      { eks: D`En trekant har sidene 7, 8 og 13. Finn den største vinkelen.`, los: [
+        D`Den største vinkelen ligger overfor den lengste siden, 13. Den er altså siden som skal trekkes fra.`,
+        D`$\cos A=\frac{7^2+8^2-13^2}{2\cdot 7\cdot 8}=\frac{49+64-169}{112}=\frac{-56}{112}=-\frac{1}{2}$`,
+        D`$A=120°$, nøyaktig. Cosinus var negativ, så vi visste at vinkelen var stump før vi regnet den ut.`] },
+      { eks: D`En båt går 12 km rett øst, svinger 40° mot nord og går 9 km til. Hvor langt er den fra havna?`, los: [
+        { t: D`Tegn figur. Vinkelen *inne i* trekanten er ikke 40°, men $180°-40°=140°$.`, f: geo({ p: { H: [0, 0], S: [12, 0], B: [12 + 9 * C(40), 9 * S(40)], U: [17, 0] }, flate: [["HSB", "bla", .1]], l: [["HS", "12", {}], ["SB", "9", { ved: -1 }], ["HB", "d"], ["SU", "", { stiplet: true, f: "graa" }]], v: [["USB", "40°", { R: 28 }], ["HSB", "140°", { R: 18, f: "bla", rt: 32 }]], n: { S: "", U: "", H: ["havn", -2, 20], B: "båt" }, b: 420, hoy: 200 }) },
+        D`$d^2=12^2+9^2-2\cdot 12\cdot 9\cdot\cos 140°=225-216\cos 140°\approx 390,5$`,
+        D`$d=\sqrt{390,5}\approx 19,8$ km. Det er litt mindre enn $12+9=21$, slik det må være.`] },
+      { tab: [["Du kjenner", "Bruk"], ["To sider og vinkelen mellom dem", "Cosinussetningen (tredje side) eller arealsetningen (areal)"], ["Alle tre sidene", "Cosinussetningen (en vinkel)"], ["En side og to vinkler", "Vinkelsummen og sinussetningen"], ["To sider og vinkelen overfor den ene", "Sinussetningen. Kan gi to trekanter"], ["En rett vinkel", "Pytagoras, sinus, cosinus eller tangens"]], t: "Hvilken setning passer?" },
+      { tenk: D`Finnes det en trekant med sidene 3, 4 og 8? Hva skjer hvis du prøver å regne ut den største vinkelen?`, svar: D`$\cos A=\frac{9+16-64}{24}=-1,625$, og cosinus kan aldri bli mindre enn $-1$. Det finnes ingen slik trekant, for $3+4<8$. De to korte sidene når ikke sammen.` }
+    ], oppg: [
+      { grad: 2, sp: D`I trekant $ABC$ er $a=6$, $b=9$ og $C=60°$. Finn $c$ eksakt.`, svar: D`$c^2=36+81-108\cdot\frac{1}{2}=63$, så $c=\sqrt{63}=3\sqrt{7}$.` },
+      { grad: 3, sp: D`Avgjør uten å regne ut vinkler om trekanten med sidene 5, 6 og 8 er spissvinklet, rettvinklet eller stumpvinklet.`, svar: D`$5^2+6^2=61$ og $8^2=64$. Den lengste siden er for lang for en rett vinkel, så $\cos$ er negativ og trekanten er stumpvinklet.` },
+      { grad: 5, sp: D`I en trekant er $a^2=b^2+c^2+bc$. Finn $\angle A$. Hva er vinkelen hvis $a^2=b^2+c^2-bc$?`, svar: D`$-2bc\cos A=bc$ gir $\cos A=-\frac{1}{2}$ og $A=120°$. I det andre tilfellet er $\cos A=\frac{1}{2}$ og $A=60°$.` }
+    ] },
+  { navn: "Hvorfor setningene stemmer", ferd: ["m11-trigbevis"], inn: [
+      D`Vi har bevist de tre setningene, men bare for trekanter der høyden faller *inne i* trekanten. Er en vinkel stump, havner høyden utenfor, og da ser figuren annerledes ut. Et bevis som ikke dekker alle tilfeller, er ikke ferdig. Nå tetter vi hullet.`,
+      { f: geo({ p: { A: [0, 0], B: [5, 0], C: [5 * C(125), 5 * S(125)], N: [5 * C(125), 0] }, flate: [["ABC", "bla", .14]], l: [["NA", "x", { stiplet: true, f: "graa", tf: "rod" }], ["AB", "c"], ["BC", "a"], ["AC", "b", { ved: -1 }], ["CN", "h", { stiplet: true, f: "rod" }]], v: [["BAC", "A", { R: 22 }], ["CNA", "90"], ["CAN", "180° − A", { R: 34, f: "lilla", rt: 66 }]], n: { N: "" }, b: 420, hoy: 270 }), t: D`Når $A$ er stump, faller høyden utenfor trekanten.` },
+      D`### Arealsetningen og sinussetningen
+      I den rettvinklede trekanten $ANC$ er vinkelen ved $A$ lik $180°-A$. Derfor er $h=b\cdot\sin(180°-A)$. Men fra enhetssirkelen vet vi at $\sin(180°-A)=\sin A$. Altså er $h=b\cdot\sin A$, akkurat som før. Grunnlinja er fortsatt $c$, så arealet er
+
+      $$T=\frac{1}{2}ch=\frac{1}{2}bc\cdot\sin A$$
+
+      Den samme høyden er også katet i den store trekanten $NBC$, der $\sin B=\frac{h}{a}$. Vi får $a\cdot\sin B=b\cdot\sin A$ som før, og sinussetningen følger.
+
+      Er $A=90°$, er $h=b$ og $\sin A=1$, og begge setningene stemmer også da. Nå er alle tilfellene dekket: spiss, rett og stump.`,
+      { eks: D`Bevis cosinussetningen når $A$ er stump.`, navn: "Cosinussetningen for stumpe vinkler", los: [
+        D`Kall avstanden fra $N$ til $A$ for $x$. Nå er $NB=c+x$, ikke $c-x$, for høyden står utenfor.`,
+        D`Pytagoras på $NBC$: $a^2=h^2+(c+x)^2$. Pytagoras på $ANC$: $h^2=b^2-x^2$.`,
+        D`Sett inn: $a^2=b^2-x^2+c^2+2cx+x^2=b^2+c^2+2cx$.`,
+        D`I trekant $ANC$ er $x=b\cdot\cos(180°-A)$. Fra enhetssirkelen er $\cos(180°-A)=-\cos A$, så $x=-b\cdot\cos A$.`,
+        D`Dermed er $a^2=b^2+c^2+2c\cdot(-b\cos A)=b^2+c^2-2bc\cdot\cos A$. To fortegn har byttet, og resultatet er det samme.`] },
+      D`Legg merke til hvor viktig definisjonen av sinus og cosinus for stumpe vinkler er. Den ble ikke valgt tilfeldig. Med enhetssirkelen får vi *én* formel som virker i alle trekanter, i stedet for en formel for hvert tilfelle. God matematikk handler ofte om å velge definisjoner som gjør resten enkelt.`,
+      { regel: D`- **Trekk en hjelpelinje** som lager noe du kan fra før, som en rett vinkel.
+        - **Skriv den samme størrelsen på to måter**, og sett uttrykkene lik hverandre.
+        - **Sjekk alle tilfellene.** Gjelder figuren bare spisse vinkler?
+        - **Prøv et spesialtilfelle** til slutt, som 90° eller en likesidet trekant.`, navn: "Ideer du kan ta med til andre bevis" },
+      D`### Hva cosinussetningen kan bevise
+      En bevist setning kan brukes til å bevise nye. Pytagoras sier at $a^2=b^2+c^2$ når $A=90°$. Gjelder det **omvendte** også? Hvis sidene i en trekant passer i $a^2=b^2+c^2$, må vinkelen da være rett?`,
+      { eks: D`Vis at hvis $a^2=b^2+c^2$ i en trekant, så er $A=90°$.`, los: [
+        D`Cosinussetningen gjelder i alle trekanter: $a^2=b^2+c^2-2bc\cos A$.`,
+        D`Vi vet også at $a^2=b^2+c^2$. Trekker vi likningene fra hverandre, står vi igjen med $2bc\cos A=0$.`,
+        D`Sidene $b$ og $c$ er ikke null. Da må $\cos A=0$, og mellom 0° og 180° er det bare $A=90°$ som passer.`,
+        D`Snekkere bruker dette. Måler de 3 m og 4 m langs to vegger og får 5 m på skrå, *er* hjørnet rett.`] },
+      { eks: D`Vis at to sider i en trekant til sammen alltid er lengre enn den tredje.`, los: [
+        D`For en vinkel mellom 0° og 180° er $\cos A>-1$. Derfor er $-2bc\cos A<2bc$.`,
+        D`Da er $a^2=b^2+c^2-2bc\cos A<b^2+c^2+2bc=(b+c)^2$, etter første kvadratsetning.`,
+        D`Alle lengdene er positive, så $a<b+c$. En omvei er alltid lengre enn den rette veien.`] },
+      { feil: D`Jeg tegnet en trekant og målte. Det stemte, så setningen er bevist.`, rett: D`Én trekant viser at setningen stemmer for *den*. Et bevis må gjelde alle. Derfor bruker vi bokstaver, og derfor må vi passe på at figuren ikke har spesielle egenskaper vi lener oss på uten å si det.` },
+      { tenk: D`Hva sier arealsetningen om et parallellogram med sidene $a$ og $b$ og vinkelen $v$ mellom dem? Får du samme svar om du bruker den andre vinkelen, $180°-v$?`, svar: D`En diagonal deler det i to like store trekanter, så arealet er $ab\sin v$. Siden $\sin(180°-v)=\sin v$, blir svaret det samme.` }
+    ], oppg: [
+      { grad: 3, sp: D`Bruk cosinussetningen til å vise at alle vinklene i en likesidet trekant er 60°.`, svar: D`$\cos A=\frac{s^2+s^2-s^2}{2s^2}=\frac{1}{2}$, så $A=60°$. Det samme gjelder de to andre.` },
+      { grad: 4, sp: D`Bruk sinussetningen til å vise at hvis to vinkler i en trekant er like store, så er sidene overfor dem like lange.`, svar: D`Er $A=B$, er $\sin A=\sin B$. $\frac{a}{\sin A}=\frac{b}{\sin B}$ gir da $a=b$.` },
+      { grad: 5, sp: D`I et parallellogram med sidene $a$ og $b$ er diagonalene $d$ og $e$. Vis at $d^2+e^2=2a^2+2b^2$.`, linjer: 6, svar: D`Vinklene er $v$ og $180°-v$. $d^2=a^2+b^2-2ab\cos v$ og $e^2=a^2+b^2-2ab\cos(180°-v)=a^2+b^2+2ab\cos v$. Legg sammen.` }
+    ] },
+  { navn: "Sammensatte problemer", ferd: ["m11-trigproblem"], inn: [
+      D`I virkeligheten står det ikke hvilken setning du skal bruke. Du må selv finne trekantene. Den viktigste vanen er å tegne en figur og skrive på alt du vet. Så spør du: Finnes det en trekant der jeg kjenner **tre** ting, og minst én av dem er en side? Da kan den løses, og svaret gir ofte det som mangler i neste trekant.`,
+      { regel: D`1. Tegn figur og skriv på alle mål.
+        2. Finn en trekant der du kjenner nok. Løs den.
+        3. Bruk det nye målet i neste trekant.
+        4. Behold mange desimaler underveis. Rund av til slutt.
+        5. Kontroller: Ligger den lengste siden overfor den største vinkelen?`, navn: "Strategi" },
+      { eks: D`Du ser en fjelltopp $T$ under vinkelen 22°. Du går 250 m rett mot fjellet på flat mark og ser toppen under vinkelen 35°. Hvor høyt over deg er toppen?`, los: [
+        { t: D`Figur:`, f: geo({ p: { A: [0, 0], B: [250, 0], N: [591, 0], T: [591, 238.8] }, flate: [["ABT", "bla", .16], ["BNT", "gul", .2]], l: [["AB", "250 m"], ["BN"], ["NT", "h"], ["AT"], ["BT"]], v: [["BAT", "22°", { R: 46 }], ["NBT", "35°", { R: 34 }], ["BNT", "90"]], n: { N: "" }, b: 440, hoy: 230 }) },
+        D`I den blå trekanten kjenner vi en side og to vinkler. Vinkel $ABT$ er $180°-35°=145°$, så vinkelen ved toppen er $180°-22°-145°=13°$.`,
+        D`Sinussetningen: $\frac{BT}{\sin 22°}=\frac{250}{\sin 13°}$, så $BT=\frac{250\cdot\sin 22°}{\sin 13°}\approx 416,3$ m.`,
+        D`I den gule trekanten er $BT$ hypotenus: $h=416,3\cdot\sin 35°\approx 239$ m.`] },
+      D`Den samme oppgaven kan løses uten sinussetningen. Kall den siste vannrette avstanden $x$. Da er $h=x\tan 35°$ og $h=(x+250)\tan 22°$, altså et likningssett. Når to metoder gir samme svar, kan du stole på det.
+
+      ### Firkanter
+      En firkant løses ved å trekke en diagonal. Da får du to trekanter med en felles side.`,
+      { eks: D`En tomt har form som firkanten $ABCD$ med $AB=40$ m, $BC=30$ m, $CD=35$ m, $DA=28$ m og $\angle B=95°$. Finn arealet.`, los: [
+        { t: D`Trekk diagonalen $AC$. Trekant $ABC$ kjenner vi nok av.`, f: (() => { const AC = Math.sqrt(2500 - 2400 * C(95)), vA = Math.acos((1600 + AC * AC - 900) / (80 * AC)) * 180 / Math.PI, vD = Math.acos((784 + AC * AC - 1225) / (56 * AC)) * 180 / Math.PI; return geo({ p: { A: [0, 0], B: [40, 0], C: [AC * C(vA), AC * S(vA)], D: [28 * C(vA + vD), 28 * S(vA + vD)] }, flate: [["ABC", "bla", .16], ["ACD", "gul", .22]], l: [["AB", "40"], ["BC", "30"], ["CD", "35"], ["DA", "28"], ["AC", "", { stiplet: true, f: "rod" }]], v: [["ABC", "95°", { R: 22 }]], b: 360, hoy: 270 }); })() },
+        D`$AC^2=40^2+30^2-2\cdot 40\cdot 30\cdot\cos 95°\approx 2709,2$, så $AC\approx 52,0$ m.`,
+        D`I trekant $ACD$ kjenner vi nå alle sidene: $\cos D=\frac{28^2+35^2-2709,2}{2\cdot 28\cdot 35}\approx -0,357$, så $D\approx 110,9°$.`,
+        D`Areal: $\frac{1}{2}\cdot 40\cdot 30\cdot\sin 95°+\frac{1}{2}\cdot 28\cdot 35\cdot\sin 110,9°\approx 597,7+457,7\approx 1055$ m².`,
+        D`Kontroll: Et rektangel på 38 m × 29 m er 1100 m². Størrelsen er rimelig.`] },
+      D`Merk at vi brukte $AC^2$ direkte i neste steg. Da slapp vi å runde av $AC$ og kvadrere den igjen. Slike små valg gjør svaret mer nøyaktig.`,
+      { feil: D`Båten svinger 40°, så vinkelen i trekanten er 40°.`, rett: D`40° er hvor mye båten endrer *kurs*. Vinkelen mellom strekningen den kom fra, og den den drar på, er $180°-40°=140°$. Tegn forlengelsen av den første strekningen, så ser du begge.` },
+      D`### Vinkler sett fra sentrum
+      Sirkler gir mange trekanter gratis, fordi alle radier er like lange. Forbinder vi sentrum med hjørnene i en regulær mangekant, får vi like trekanter som deler de 360° likt mellom seg. Alle er likebeinte, med to sider lik radien. Vi kjenner altså to sider og vinkelen mellom dem, og da er både arealet og den siste siden innen rekkevidde.`,
+      { f: F.svg(240, 236, `<circle cx="120" cy="118" r="104" fill="none" stroke="${FARGE.graa}" stroke-width="2" stroke-dasharray="5 5"/>` + (() => { const P = i => [120 + 104 * C(30 * i + 60), 118 - 104 * S(30 * i + 60)], q = [...Array(12)].map((_, i) => P(i)); return `<path d="M120 118L${n1(q[0][0])} ${n1(q[0][1])}L${n1(q[1][0])} ${n1(q[1][1])}z" fill="${FARGE.bla}" fill-opacity=".25"/><path d="M${q.map(a => n1(a[0]) + " " + n1(a[1])).join("L")}z" fill="none" stroke="${FARGE.ink}" stroke-width="2.6" stroke-linejoin="round"/>` + q.map(a => F.linje(120, 118, a[0], a[1], { f: "graa", b: 1.3 })).join("") + F.linje(120, 118, q[0][0], q[0][1], { f: "bla", b: 2.6 }) + F.linje(120, 118, q[1][0], q[1][1], { f: "bla", b: 2.6 }); })() + tx(126, 84, "30°", { s: 14, f: "oransje" }) + tx(156, 82, "10", { s: 15, f: "bla", a: "start" }), { alt: "Regulær tolvkant i en sirkel med radius 10", maks: 260 }), t: D`En regulær 12-kant består av 12 like trekanter.` },
+      { eks: D`En sirkelrund plass har radius 10 m. Den skal ha en benk langs kanten som en regulær 12-kant med hjørner på sirkelen. Finn arealet innenfor benken og lengden av hver side.`, los: [
+        D`Trekk radier til hjørnene. Det blir 12 trekanter med to sider på 10 m og vinkelen $\frac{360°}{12}=30°$ mellom dem.`,
+        D`Arealet av én er $\frac{1}{2}\cdot 10\cdot 10\cdot\sin 30°=25$ m². Til sammen $12\cdot 25=300$ m². (Sirkelen er $100\pi\approx 314$ m².)`,
+        D`Siden: $s^2=10^2+10^2-2\cdot 100\cdot\cos 30°=200-100\sqrt{3}\approx 26,8$, så $s\approx 5,18$ m.`] },
+      { tenk: D`Bytt ut 12 med $n$ i eksemplet og radien med 1. Vis at arealet blir $\frac{n}{2}\cdot\sin\frac{360°}{n}$. Regn ut for $n=96$ og $n=1000$. Hva nærmer tallet seg?`, svar: D`$n$ trekanter med areal $\frac{1}{2}\sin\frac{360°}{n}$. $n=96$ gir 3,1394 og $n=1000$ gir 3,14157. Tallet nærmer seg $\pi$, arealet av sirkelen.` }
+    ], oppg: [
+      { grad: 3, sp: D`En flaggstang er blitt skjev og danner 80° med bakken. Den heller mot den siden der skyggen faller. Skyggen er 14 m, og sola står 35° over horisonten. Hvor lang er stanga?`, svar: D`Vinkelen på toppen er $180°-80°-35°=65°$. Lengden er $\frac{14\sin 35°}{\sin 65°}\approx 8,9$ m.` },
+      { grad: 4, sp: D`I en regulær femkant er sidene 6 cm. Hver vinkel er 108°. Finn lengden av en diagonal og arealet av femkanten.`, linjer: 5, svar: D`Diagonalen: $d^2=72-72\cos 108°$, $d\approx 9,71$ cm. Trekk så linjer fra sentrum til hjørnene. Det gir 5 trekanter med toppvinkel 72° og grunnlinje 6. Høyden i hver er $\frac{3}{\tan 36°}\approx 4,13$, så arealet er ca. 61,9 cm².` },
+      { grad: 5, sp: D`En fotballspiller står 11 m fra målet, rett foran den ene stolpen. Målet er 7,32 m bredt. Under hvilken vinkel ser spilleren målet? En annen står like langt unna, midt foran. Hvem har størst vinkel?`, linjer: 4, svar: D`Den første: $\tan v=\frac{7,32}{11}$ gir $v\approx 33,6°$. Den andre: $2\cdot\tan^{-1}\left(\frac{3,66}{11}\right)\approx 36,8°$, altså størst.` }
+    ] },
+  { navn: "Test deg selv", km: "KM12765 KM12766 KM12767", inn: [
+      D`Du har nå fem redskaper til å regne på trekanter: Pytagoras, de tre forholdene i rettvinklede trekanter, arealsetningen, sinussetningen og cosinussetningen. Det er sjelden regningen som er vanskelig. Det er å velge. Still disse spørsmålene i rekkefølge, og stopp ved det første du kan svare ja på:
+
+      1. Er det en rett vinkel? Bruk Pytagoras eller sinus, cosinus og tangens.
+      2. Kjenner jeg et par, altså en side og vinkelen rett overfor? Bruk sinussetningen.
+      3. Kjenner jeg to vinkler? Finn den tredje med vinkelsummen, så har du et par.
+      4. Ellers: Bruk cosinussetningen.`,
+      { eks: D`Trekant $ABC$ har $AB=10$, $AC=8$ og $BC=7$. **a** Finn den største vinkelen. **b** Finn arealet. **c** Finn høyden fra $C$. **d** Halveringslinja til vinkel $C$ treffer $AB$ i $D$. Bruk sinussetningen til å vise at $\frac{AD}{DB}=\frac{8}{7}$.`, navn: "Mye ut av én trekant", los: [
+        D`**a** Den ligger overfor $AB$: $\cos C=\frac{8^2+7^2-10^2}{2\cdot 8\cdot 7}=\frac{13}{112}\approx 0,116$, så $C\approx 83,3°$. Trekanten er spissvinklet.`,
+        D`**b** $T=\frac{1}{2}\cdot 8\cdot 7\cdot\sin 83,3°\approx 27,8$.`,
+        D`**c** Arealet er også $\frac{1}{2}\cdot 10\cdot h$. Da er $h=\frac{2\cdot 27,8}{10}\approx 5,56$.`,
+        D`**d** La vinkelen $ADC$ være $u$. Vinkelen $BDC$ er da $180°-u$, og de har samme sinus. I trekant $ADC$ er $\frac{AD}{\sin\frac{C}{2}}=\frac{8}{\sin u}$, og i trekant $BDC$ er $\frac{DB}{\sin\frac{C}{2}}=\frac{7}{\sin u}$.`,
+        D`Del den første likningen på den andre. Alt med sinus forkortes bort, og $\frac{AD}{DB}=\frac{8}{7}$ står igjen.`] },
+      { f: geo({ p: (() => { const x = (100 + 64 - 49) / 20, y = Math.sqrt(64 - x * x); return { A: [0, 0], B: [10, 0], C: [x, y], D: [10 * 8 / 15, 0] }; })(), flate: [["ADC", "bla", .16], ["DBC", "gul", .22]], l: [["AB"], ["BC", "7"], ["AC", "8"], ["CD", "", { f: "rod" }]], v: [["ADC", "u", { R: 20 }], ["ACD", "", { R: 26, f: "gronn" }], ["DCB", "", { R: 30, f: "gronn" }]], n: { D: ["D", 0, 20] }, b: 400, hoy: 260 }), t: D`Halveringslinja deler siden i samme forhold som de to andre sidene.` },
+      { eks: D`Fra en utkikkspost $P$ ser vakten et skip i $A$, 6,0 km unna. Ti minutter senere er skipet i $B$, 8,5 km unna. Vinkelen $APB$ er 48°. Hvor fort går skipet, og hvor nær utkikksposten kommer det hvis det holder rett kurs?`, navn: "Fra peiling til fart", los: [
+        D`$AB^2=6,0^2+8,5^2-2\cdot 6,0\cdot 8,5\cdot\cos 48°\approx 108,25-68,25=40,0$, så $AB\approx 6,32$ km.`,
+        D`Farten er $6,32\cdot 6\approx 38$ km/h.`,
+        D`Den korteste avstanden fra $P$ til linja gjennom $A$ og $B$ er høyden i trekanten. Arealet er $\frac{1}{2}\cdot 6,0\cdot 8,5\cdot\sin 48°\approx 18,95$ km².`,
+        D`$h=\frac{2\cdot 18,95}{6,32}\approx 6,0$ km. Skipet var altså nesten nøyaktig på sitt nærmeste da det først ble sett.`] },
+      D`I begge eksemplene brukte vi **arealet to ganger**: først for å regne det ut med arealsetningen, så for å finne en høyde. Det er et triks som er verdt å huske. Vil du ha den korteste avstanden fra et punkt til en linje, leter du etter en høyde, og høyden får du fra arealet.
+
+      Vær nøye med avrunding. Vinkler oppgis gjerne med én desimal. En feil på én grad i en vinkel kan gi mange meters feil når avstandene er store. Bruk derfor minnet på kalkulatoren i stedet for å skrive av et avrundet tall.
+
+      Til slutt: Skriv alltid hvilken setning du bruker, og hvorfor den passer. «Jeg kjenner to sider og vinkelen mellom dem, så jeg bruker cosinussetningen» er en kort setning, men den viser at du vet hva du gjør. Skal svaret være eksakt, må du la røttene stå og bruke verdiene for 30°, 45° og 60°.
+
+      Har du tid igjen, kontroller med vinkelsummen eller ved å regne arealet på en annen måte. Du kan også tegne trekanten i målestokk med linjal og gradskive, eller i et geometriprogram. En rask tegning avslører fort om en vinkel er blitt spiss når den skulle vært stump. Husk også at sidene og vinklene følger hverandre: Den lengste siden ligger alltid overfor den største vinkelen, og den korteste overfor den minste. Stemmer ikke det, har du gjort en feil.`
+    ], oppg: [
+      { grad: 1, sp: UTEN + D`Finn $\sin 150°$, $\cos 120°$ og $\tan 45°$ eksakt.`, svar: D`$\frac{1}{2}$, $-\frac{1}{2}$ og $1$` },
+      { grad: 1, sp: MED + D`I trekant $ABC$ er $A=52°$, $b=9$ og $c=14$. Finn arealet.`, svar: D`$\frac{1}{2}\cdot 9\cdot 14\cdot\sin 52°\approx 49,6$` },
+      { grad: 2, sp: UTEN + D`En trekant har sidene 3 og 5 med vinkelen 120° mellom dem. Finn den tredje siden.`, svar: D`$9+25-30\cdot\left(-\frac{1}{2}\right)=49$. Siden er 7.` },
+      { grad: 2, sp: MED + D`I trekant $ABC$ er $A=41°$, $C=77°$ og $a=12$. Finn $b$ og $c$.`, svar: D`$B=62°$. $b=\frac{12\sin 62°}{\sin 41°}\approx 16,2$ og $c=\frac{12\sin 77°}{\sin 41°}\approx 17,8$.` },
+      { grad: 3, sp: UTEN + D`Vinkelen $v$ er stump, og $\sin v=\frac{\sqrt{5}}{3}$. Finn $\cos v$ eksakt.`, svar: D`$(\cos v)^2=1-\frac{5}{9}=\frac{4}{9}$. $\cos v=-\frac{2}{3}$, for $v$ er stump.` },
+      { grad: 3, sp: MED + D`I trekant $ABC$ er $A=30°$, $c=10$ og $a=6$. Finn de to mulige verdiene av $C$ og av $b$.`, svar: D`$\sin C=\frac{10\cdot 0,5}{6}=\frac{5}{6}$ gir $C\approx 56,4°$ eller $123,6°$. Da er $B\approx 93,6°$ eller $26,4°$, og $b=12\sin B\approx 12,0$ eller $5,3$.` },
+      { grad: 4, sp: UTEN + D`En trekant har sidene $x$, $x+1$ og $x+2$, og vinkelen overfor den lengste siden er 120°. Finn $x$.`, svar: D`$(x+2)^2=x^2+(x+1)^2+x(x+1)$ gir $2x^2-x-3=0$, så $x=\frac{3}{2}$ (den andre er negativ). Sidene er 1,5, 2,5 og 3,5.` },
+      { grad: 4, sp: MED + D`Et trapes har parallelle sider på 14 cm og 8 cm. Vinklene ved den lengste siden er 65° og 50°. Finn høyden og de to skrå sidene.`, svar: D`Flytt den ene skrå siden inn, så får du en trekant med grunnlinje 6 og vinklene 65°, 50° og 65°. Den er likebeint. Sidene er $6$ og $\frac{6\sin 50°}{\sin 65°}\approx 5,07$ cm. Høyden er $6\sin 50°\approx 4,60$ cm.` },
+      { grad: 5, sp: UTEN + D`Vis at arealet av en trekant med sidene $a$ og $b$ aldri kan bli større enn $\frac{ab}{2}$. Når er det likt?`, svar: D`$T=\frac{1}{2}ab\sin C$, og $\sin C\leq 1$ fordi andrekoordinaten på enhetssirkelen aldri er over 1. Likhet når $C=90°$.` },
+      { grad: 5, sp: UTEN + D`I en trekant er $\frac{\cos A}{a}=\frac{\cos B}{b}$. Bruk cosinussetningen til å vise at $a=b$.`, svar: D`$\frac{b^2+c^2-a^2}{2abc}=\frac{a^2+c^2-b^2}{2abc}$. Nevnerne er like, så $b^2-a^2=a^2-b^2$. Da er $a^2=b^2$, og $a=b$ siden begge er positive.` }
+    ] }
+  ],
+  sam: [
+    D`I en rettvinklet trekant: $\sin v=\frac{\text{motstående}}{\text{hypotenus}}$, $\cos v=\frac{\text{hosliggende}}{\text{hypotenus}}$ og $\tan v=\frac{\text{motstående}}{\text{hosliggende}}$.`,
+    D`På enhetssirkelen er punktet $(\cos v, \sin v)$. $\sin(180°-v)=\sin v$, $\cos(180°-v)=-\cos v$ og $(\sin v)^2+(\cos v)^2=1$.`,
+    D`Eksakte verdier: $\sin 30°=\frac{1}{2}$, $\sin 45°=\frac{\sqrt{2}}{2}$, $\sin 60°=\frac{\sqrt{3}}{2}$.`,
+    D`Arealsetningen: $T=\frac{1}{2}bc\sin A$, med vinkelen mellom sidene.`,
+    D`Sinussetningen: $\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}$. Når du finner en vinkel, sjekk også $180°-v$.`,
+    D`Cosinussetningen: $a^2=b^2+c^2-2bc\cos A$. Er $A=90°$, er det Pytagoras.`,
+    D`Alle bevisene starter med å trekke en høyde og skrive den på to måter.`] }
 ]];
 }

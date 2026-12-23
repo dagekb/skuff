@@ -775,7 +775,7 @@ lag({
 4 # Et spekter viser linjene til hydrogen, helium og natrium **samtidig**. Hva er den enkleste forklaringen? # Lyset kommer fra en blanding av gasser # Gassen er et helt nytt grunnstoff|Hydrogen har byttet spekter|Spektroskopet er ødelagt # Fingeravtrykkene legges oppå hverandre. Styrken på linjene kan dessuten fortelle om mengden. # Hva får du hvis tre personer setter fingeravtrykk på samme glass?
 4 # Vi ser aldri én stjerne gå gjennom hele livet. Hvordan kan forskerne likevel beskrive det? # De ser mange stjerner i ulike faser og prøver modellene mot dem # De har filmet en stjerne fra den ble født|De gjetter, for dette kan ikke undersøkes|De kan spole lyset fra stjernen tilbake # Stjernehoper er særlig nyttige: Der er alle stjernene like gamle, men har ulik masse. # Hvordan kan du finne ut hvordan trær vokser på en ettermiddag i skogen?
 4 # En stjernehop mangler alle **blå** stjerner på hovedserien. Hva forteller det? # Hopen er gammel # Hopen er svært ung|Hopen er for langt unna til å se blått|Hopen inneholder ikke hydrogen # De blå stjernene er tunge og dør først. Jo lengre ned på hovedserien stjernene mangler, desto eldre er hopen. # Hvilke stjerner lever kortest? # sj_tid
-5 # Lyset fra en stjerne har natriumlinjen på **589,6 nm** i stedet for 589,0 nm. Hva er den beste forklaringen? # Stjernen beveger seg bort fra oss # Stjernen er laget av et annet stoff|Stjernen er varmere enn natriumlampen|Stjernen beveger seg mot oss # Linjen er forskjøvet mot lengre bølgelengde, altså mot rødt. Det er dopplereffekten, som når lyden av en sirene blir mørkere. # Har bølgelengden blitt lengre eller kortere?
+5 # Lyset fra en stjerne har den røde hydrogenlinjen på **656,6 nm** i stedet for 656,3 nm. Hva er den beste forklaringen? # Stjernen beveger seg bort fra oss # Stjernen er laget av et annet stoff|Stjernen er varmere enn hydrogenlampen|Stjernen beveger seg mot oss # Linjen er forskjøvet mot lengre bølgelengde, altså mot rødt. Det er dopplereffekten, som når lyden av en sirene blir mørkere. # Har bølgelengden blitt lengre eller kortere?
 5 # En eldgammel stjerne i utkanten av Melkeveien inneholder nesten **ikke** jern. Hva forteller det? # Den ble dannet før mange supernovaer hadde spredt jern # Den har brukt opp jernet i fusjon|Den er for liten til å ha tyngre stoffer|Den er yngre enn sola # Stjerner som er dannet senere, inneholder mer av det tidligere stjerner har laget. Sola har omtrent 1–2 % tyngre stoffer. # Hvor kommer jernet i en ny stjerne fra?
 5 # Hvorfor kan vi si at lyset fra en stjerne 400 lysår unna er **historie**? # Lyset forlot stjernen for 400 år siden # Stjernen sluttet å lyse for 400 år siden|Lyset blir eldre og svakere for hvert år|Stjernen er 400 år gammel # Jo lenger ut vi ser, desto lenger tilbake i tid ser vi. Det gjør det mulig å observere universet som ungt. # Hva er et lysår?`,
   X: [
@@ -894,7 +894,342 @@ lag({
 4 # Hvor fort ventes en galakse **1 000 millioner lysår** unna å fjerne seg? # omtrent 21 500 km/s # omtrent 14 000 km/s|omtrent 2 150 km/s|omtrent 215 000 km/s # Vi forlenger mønsteret: omtrent 21,5 km/s per million lysår. # Hvor mye øker farten for hver million lysår?
 5 # Punktene ligger ikke *helt* på linje. Hva er den beste forklaringen? # Galaksene har også egne bevegelser, og avstandene er usikre # Hubbles lov gjelder bare for annenhver galakse|Teorien er motbevist av de punktene som ikke treffer|Målingene er gjort på feil side av jorda # Nabogalakser trekker på hverandre, og avstander er vanskelige å måle. Mønsteret er likevel tydelig. # Hva finnes det alltid i målinger?` }
     ])],
-    [.8, 3, 5, r => { const a = r.av([[13.8, "universet", 1], [4.6, "sola og jorda", 1]]), h = r.av([["de første stjernene (200 millioner år etter big bang)", .2], ["sola (9,2 milliarder år etter big bang)", 9.2], ["de første dyrene (13,2 milliarder år etter big bang)", 13.2], ["dinosaurene døde ut (13,73 milliarder år etter big bang)", 13.73]]), dg = rund(h[1] / 13.8 * 365, 1), m = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"], len = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; let d = dg, i = 0; while (d > len[i]) d -= len[i++]; return { type: "valg", sp: `Tenk deg hele historien til universet som **ett år**: Big bang er 1. januar, og i dag er slutten av 31. desember. I hvilken måned kommer ${h[0]}?`, svar: stor1(m[i]), feil: r.trekk(m.filter((_, j) => j !== i && Math.abs(j - i) > 1), 3).map(stor1), losning: [{ t: `${stor1(h[0].split(" (")[0])} kommer etter ${tall(h[1])} av 13,8 milliarder år.`, f: F.steg([`\\frac{${tall(h[1])}}{13{,}8}\\cdot 365\\approx ${tall(dg)}`]) }, `Dag ${tall(Math.round(dg))} er i **${m[i]}**.`], hint: "Hvor stor del av 13,8 milliarder år er det? Gang med 365 dager." }; }]
+    [.8, 3, 5, r => { const h = r.av([["de første stjernene (200 millioner år etter big bang)", .2], ["sola (9,23 milliarder år etter big bang)", 9.23], ["de første dyrene (13,2 milliarder år etter big bang)", 13.2], ["dinosaurene døde ut (13,73 milliarder år etter big bang)", 13.73]]), dg = rund(h[1] / 13.8 * 365, 1), m = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"], len = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]; let d = dg, i = 0; while (d > len[i]) d -= len[i++]; return { type: "valg", sp: `Tenk deg hele historien til universet som **ett år**: Big bang er 1. januar, og i dag er slutten av 31. desember. I hvilken måned kommer ${h[0]}?`, svar: stor1(m[i]), feil: r.trekk(m.filter((_, j) => j !== i && Math.abs(j - i) > 1), 3).map(stor1), losning: [{ t: `${stor1(h[0].split(" (")[0])} kommer etter ${tall(h[1])} av 13,8 milliarder år.`, f: F.steg([`\\frac{${tall(h[1])}}{13{,}8}\\cdot 365\\approx ${tall(dg)}`]) }, `Dag ${tall(Math.round(dg))} er i **${m[i]}**.`], hint: "Hvor stor del av 13,8 milliarder år er det? Gang med 365 dager." }; }]
+  ]
+});
+
+/* ============================== DNA ============================== */
+FIG.dn_bit = () => F.bilde("dnabit", { navn: true });
+FIG.dn_kr = () => F.bilde("kromosom", { navn: true });
+FIG.dn_kar = () => F.bilde("karyotype", { kjonn: "XY", navn: true });
+FIG.dn_kar21 = () => F.bilde("karyotype", { kjonn: "XX", ekstra: 21 });
+FIG.dn_mei = () => F.bilde("meiosefaser", { navn: true });
+FIG.dn_over = () => F.bilde("overkrysning", { navn: true });
+FIG.dn_basetab = () => F.tabell([["Organisme", "A", "T", "G", "C"], ["menneske", "30 %", "30 %", "20 %", "20 %"], ["tarmbakterie", "25 %", "25 %", "25 %", "25 %"], ["prøve X", "33 %", "33 %", "17 %", "17 %"]]);
+FIG.dn_art = () => F.tabell([["Art", "Kromosomer i en kroppscelle"], ["menneske", "46"], ["sjimpanse", "48"], ["hund", "78"], ["bananflue", "8"], ["hvete", "42"]]);
+const KOMP = { A: "T", T: "A", G: "C", C: "G" }, kompl = s => [...s].map(x => KOMP[x]).join(""), dnas = (r, n) => { let s; do s = Array.from({ length: n }, () => r.av(["A", "T", "G", "C"])).join(""); while (new Set(s).size < 3); return s; };
+lag({
+  id: "nfp-dna", kap: "DNA og arv", navn: "DNA, gener og kromosomer", ikon: "🧬", om: "Hvordan DNA er bygd, hvordan det kopieres, og hvordan det havner i kjønnscellene.",
+  forklar: () => [
+    { t: "I nesten hver celle i kroppen ligger det en oppskrift på deg: **DNA**. Rettes trådene i én celle ut, er de omtrent to meter lange til sammen. De ligger pakket i cellekjernen, som er bare noen tusendels millimeter bred." },
+    { t: "DNA er som en vridd stige. Sidene er laget av **sukker og fosfat**. Trinnene er par av **baser**. Det finnes fire: **A**denin, **T**ymin, **G**uanin og **C**ytosin. Én bit med sukker, fosfat og base heter et **nukleotid**.", f: FIG.dn_bit() },
+    { t: "Basene kan bare pare seg på én måte: **A med T**, og **G med C**. Kjenner du den ene tråden, kan du derfor alltid skrive den andre. Det er dette som gjør at DNA kan kopieres.", f: F.dna("ATTGCAC") },
+    { t: "Et **gen** er en strekning av DNA som er oppskriften på et protein (eller et RNA-molekyl). Mennesket har omtrent 20 000 gener for proteiner. **Rekkefølgen** av basene er selve informasjonen, akkurat som bokstavene i en setning. Hele arvestoffet, omtrent 3 milliarder basepar, kalles **genomet**." },
+    { t: "Det lange DNA-molekylet er pakket rundt proteiner til et **kromosom**. Du har **46** kromosomer i hver kroppscelle: 23 par. Det ene i hvert par kommer fra mor, det andre fra far. Det siste paret er kjønnskromosomene: vanligvis XX hos jenter og XY hos gutter.", f: FIG.dn_kr() },
+    { t: "Før en celle deler seg, må DNA **kopieres**. Den vridde stigen åpnes, og hver gamle tråd blir mal for en ny. Resultatet er to helt like molekyler, hvert med én gammel og én ny tråd. En sjelden gang blir det en feil: en **mutasjon**.", f: F.bilde("replikasjon", { navn: true }) },
+    { t: "Kroppen vokser ved **mitose**, vanlig celledeling, som gir to like celler med 46 kromosomer. Eggceller og sædceller lages ved **meiose**. Den gir fire celler med bare **23** kromosomer. Når egg og sæd smelter sammen, blir det 46 igjen.", f: F.sim("meiose") },
+    { t: "Meiosen stokker genene på to måter: Det er tilfeldig om kromosomet fra mor eller far havner i en bestemt celle, og kromosomene i et par kan **bytte biter** med hverandre (overkrysning). Derfor blir søsken ulike, unntatt eneggede tvillinger. Denne variasjonen er også råstoffet for evolusjonen.", f: FIG.dn_over() }
+  ],
+  B: `1 # DNA # molekylet som inneholder arvestoffet
+1 # gen # en strekning av DNA som er oppskriften på et protein
+1 # kromosom # et langt DNA-molekyl pakket rundt proteiner
+1 # cellekjerne # der det meste av DNA ligger i cellen
+2 # basepar # to baser som passer sammen, som A og T
+2 # nukleotid # sukker, fosfat og base satt sammen
+2 # genom # hele arvestoffet til en organisme
+3 # replikasjon # kopiering av DNA før cellen deler seg
+3 # meiose # celledeling som gir kjønnsceller med halvt antall kromosomer
+3 # mitose # celledeling som gir to like celler
+4 # overkrysning # at to kromosomer i et par bytter biter
+4 # mutasjon # en varig endring i rekkefølgen av baser`,
+  P: `1 # A pares med T, og G med C # A pares med G, og T med C
+1 # Du har fått halvparten av kromosomene fra hver av foreldrene # Du har fått flest kromosomer fra den forelderen du ligner mest på
+2 # Nesten alle cellene i kroppen har det samme DNA-et # Hver type celle i kroppen har bare sine egne gener
+2 # Et kromosom inneholder mange gener # Et gen inneholder mange kromosomer
+3 # En kjønnscelle har 23 kromosomer # En kjønnscelle har 46 kromosomer
+3 # Etter kopieringen har hvert DNA-molekyl én gammel og én ny tråd # Etter kopieringen er det ene DNA-molekylet helt nytt og det andre helt gammelt
+4 # Noen mutasjoner har ingen virkning # Alle mutasjoner er skadelige
+4 # Bare mutasjoner i kjønnsceller kan arves av barna # Alle mutasjoner i kroppen arves av barna
+5 # Antall kromosomer sier ikke hvor avansert en art er # Arter med flest kromosomer er mest avansert`,
+  Y: `1 # DNA er bygd av fire [baser|sukkerarter|proteiner]. A pares med [T|G|C], og G pares med [C|A|T].
+2 # Mennesker har [46|23|92] kromosomer i en kroppscelle og [23|46|12] i en kjønnscelle.
+3 # Mitose gir [to|fire] celler som er [like|ulike], mens meiose gir [fire|to] celler som er [ulike|like].
+4 # Når DNA kopieres, blir den gamle tråden brukt som [mal|energi|avfall]. Feil i kopieringen kalles [mutasjoner|gener|proteiner].
+5 # Rekkefølgen av [basene|sukkeret|fosfatet] er informasjonen i DNA. Ryggraden er [lik|ulik] i alle DNA-molekyler.`,
+  K: `1 # Sett delene i rekkefølge fra minst til størst. # base|gen|kromosom|cellekjerne|celle
+2 # Slik kopieres DNA. Sett i rekkefølge. # Et enzym åpner den doble tråden|Frie nukleotider pares med de gamle trådene|Et enzym binder de nye nukleotidene sammen|Det er blitt to like DNA-molekyler
+3 # Slik lages kjønnsceller. Sett i rekkefølge. # DNA kopieres|Kromosomene legger seg i par og bytter biter|Parene skilles, og det blir to celler|Cellene deler seg en gang til, og det blir fire
+4 # Følg arvestoffet fra foreldre til barn. Sett i rekkefølge. # Meiose hos foreldrene|Egg og sæd med 23 kromosomer|Befruktning|En celle med 46 kromosomer|Milliarder av mitoser`,
+  S: [
+    { n: [2, 4], sp: "Gjelder dette mitose eller meiose?", k: ["Mitose", "Meiose"], t: `0 # et sår gror
+0 # gir to like celler
+0 # cellene har 46 kromosomer etterpå
+0 # et foster vokser
+1 # lager eggceller og sædceller
+1 # gir fire ulike celler
+1 # cellene har 23 kromosomer etterpå
+1 # overkrysning mellom kromosomene`, hint: "Skal kroppen vokse, eller skal arvestoffet gå videre til barn?" },
+    { n: [1, 5], sp: "Hva er dette et eksempel på?", k: ["Del av DNA-molekylet", "Måten DNA er pakket på"], t: `0 # fosfat
+0 # adenin
+0 # sukkeret deoksyribose
+0 # hydrogenbindingen mellom G og C
+1 # kromosom
+1 # DNA-tråd rundt proteiner (histoner)
+1 # kromatin`, hint: "Er det en byggekloss i molekylet, eller en større struktur?" }
+  ],
+  I: [{ b: "dnabit", n: [1, 4], sp: "Hvilken del av DNA er merket med spørsmålstegn?", d: `1 # base # en base # A, T, G eller C
+1 # sukker # sukkeret # en del av ryggraden
+1 # fosfat # fosfatet # binder sukkermolekylene sammen
+2 # hbind # hydrogenbindinger # holder de to trådene sammen
+2 # nukleotid # et nukleotid # sukker, fosfat og base` },
+  { b: "kromosom", n: [2, 4], sp: "Hva er merket med spørsmålstegn?", d: `2 # kromatid # kromatiden # én av de to like halvdelene
+2 # sentromer # sentromeren # stedet der de to halvdelene henger sammen
+3 # histon # histonene # proteiner som DNA er viklet rundt
+2 # dna # DNA-tråden # selve arvestoffet
+2 # gen # genet # en strekning med oppskriften på et protein` }],
+  V: { I: 2 },
+  Q: `1 # Hvor i cellen ligger det meste av **DNA**? # i cellekjernen # i cellemembranen|i ribosomene|utenfor cellen # Litt DNA ligger også i mitokondriene. Det arver du bare fra mor. # Hva er kontrollsenteret i cellen?
+1 # Hva er et **gen**? # en strekning av DNA med oppskriften på et protein # en celle som er i ferd med å dele seg|et protein som lager DNA|et helt kromosompar # Mennesket har omtrent 20 000 slike oppskrifter. # Hvor stort er et gen sammenlignet med et kromosom?
+1 # Hvor mange kromosomer har et menneske vanligvis i en **hudcelle**? # 46 # 23|92|20 000 # 23 par, ett i hvert par fra hver av foreldrene. # En hudcelle er en vanlig kroppscelle.
+1 # Den ene tråden har rekkefølgen **ATG**. Hva står på den andre? # TAC # ATG|GCA|UAC # A pares med T, T med A og G med C. U finnes i RNA, ikke i DNA. # Hvilken base hører sammen med A?
+1 # Hvorfor er en nervecelle og en muskelcelle **ulike** når de har samme DNA? # De bruker ulike gener # De har mistet genene de ikke trenger|De kommer fra hver sin forelder|De har ulikt antall kromosomer # Alle oppskriftene ligger der, men hver celle bruker bare noen av dem. # Må en kokk lage alt som står i kokeboka?
+2 # En art har **30 % A** i arvestoffet. Hvor mye C har den? # 20 % # 30 %|40 %|70 % # A og T er like mye: 60 % til sammen. De siste 40 % deles likt mellom G og C. # Hvor mye T er det når det er 30 % A?
+2 # Hva viser tabellen om **antall kromosomer**? # Tallet har ingen sammenheng med hvor avansert arten er # Jo flere kromosomer, desto større dyr|Alle pattedyr har 46 kromosomer|Planter har ikke kromosomer # Hunder har 78, og bananfluer 8. Det viktige er hvilke gener de har. # Sammenlign menneske og hund. # dn_art
+2 # Hva holder de to trådene i DNA **sammen**? # svake bindinger mellom baseparene # sterke bindinger mellom to fosfatgrupper|proteiner som er limt rundt|strøm i ryggraden # Bindingene er svake nok til at trådene kan åpnes når DNA skal kopieres eller leses. # Hvor møtes de to trådene?
+2 # Hva kan vi si om personen ut fra kromosomkartet? # Det er 46 kromosomer, og kjønnskromosomene er X og Y # Det er 47 kromosomer, for ett er kopiert|Det er 23 kromosomer, altså en sædcelle|Det er 46 kromosomer, og kjønnskromosomene er to X # Det siste paret er ett stort X og ett lite Y. # Tell parene, og se på det siste. # dn_kar
+2 # Hvorfor trenger kroppen **mitose** hele livet? # For å bytte ut celler som dør # For å lage nye gener|For å halvere antall kromosomer|For å lage egg og sæd # Hud, blod og tarm fornyes hele tiden. Røde blodceller lever bare i omtrent fire måneder. # Hva skjer med huden din i løpet av en måned?
+3 # Hva er **avvikende** i dette kromosomkartet? # Det er tre av kromosom 21 # Det mangler et X-kromosom|Det er to Y-kromosomer|Det er tre av kromosom 1 # Et ekstra kromosom 21 gir Downs syndrom. Det oppstår vanligvis ved at paret ikke skilles i meiosen. # Let etter et «par» med tre. # dn_kar21
+3 # Hvorfor må kjønnscellene ha **halvparten** så mange kromosomer? # Ellers ville antallet doblet seg i hver generasjon # Ellers ville egget vært for tungt til å bevege seg|Fordi bare halvparten av genene er i bruk|Fordi DNA ikke kan kopieres i kjønnsceller # 23 + 23 = 46. Uten halveringen ville barnet hatt 92 og barnebarnet 184. # Regn ut hva som ville skjedd om egg og sæd hadde 46 hver.
+3 # Hvorfor er **søsken** med samme foreldre ulike? # Hver kjønnscelle har en ny blanding av foreldrenes gener # Den yngste får færre gener enn den eldste|Foreldrenes DNA skrives om mellom hvert barn|Søsken har helt ulike gener # Med 23 par finnes det over åtte millioner mulige utvalg i hver kjønnscelle, og overkrysning gir enda flere. # Hva skjer i meiosen?
+3 # Hvilken prøve kan komme fra et **virus** med enkelttrådet arvestoff? # en der mengden A og T er ulik # en der mengden A og T er lik|en med 50 % G og C til sammen|en der G og C er like mye # Bare når trådene er paret, må A være lik T. I enkle tråder gjelder ikke regelen. # Hvorfor er A og T alltid like mye i dobbelttrådet DNA?
+3 # Hva er et bevis for at alt liv er **i slekt**? # Alle kjente organismer bruker den samme genetiske koden # Alle organismer har like mange gener|Alle organismer har like mange kromosomer|Alle organismer formerer seg likt # Derfor kan en bakterie lese et menneskegen og lage insulin. # Hva er felles for DNA i en bakterie og i deg?
+4 # Et DNA-molekyl kopieres i et miljø med **merkede** byggeklosser. Hva finner vi etter én runde? # Begge molekylene har én merket og én umerket tråd # Ett molekyl er helt merket, det andre helt umerket|Alle trådene er merket|Ingen av trådene er merket # Forsøket ble gjort i 1958 og viste at hver gamle tråd blir mal for en ny. # Hvilken tråd er bygd av nye byggeklosser?
+4 # Hvor mange av DNA-molekylene inneholder en **gammel** tråd etter **tre** runder med kopiering fra ett molekyl? # to av åtte # åtte av åtte|ingen av åtte|én av tre # To opprinnelige tråder kan bare være i to molekyler, uansett hvor mange nye som lages. # Hvor mange tråder hadde det første molekylet?
+4 # En mutasjon i en **hudcelle** på armen oppstår av UV-lys. Hva kan den føre til? # hudkreft hos personen, men ikke noe hos barna # samme mutasjon hos alle barna|endret øyefarge hos personen|flere kromosomer hos barna # Bare endringer i celler som blir til egg eller sæd, kan arves. # Blir hudceller til kjønnsceller?
+4 # To mennesker har omtrent **99,9 %** likt DNA. Hvor mange basepar er da ulike, av 3 milliarder? # omtrent 3 millioner # omtrent 300 millioner|omtrent 3 000|omtrent 30 # 0,1 % av 3 000 000 000 er 3 000 000. # Hvor mye er en tusendel av tre milliarder?
+4 # Eneggede tvillinger har samme DNA fra starten. Hvorfor er de likevel ikke **helt** like? # Miljø og små mutasjoner gir forskjeller # De har hver sin halvdel av genene|Den ene har alltid flere kromosomer|De bruker ulike genetiske koder # Mat, trening, sol og tilfeldigheter påvirker hvordan genene brukes, og små mutasjoner samler seg. # Hva mer enn gener former oss?
+5 # Prøve X i tabellen har mer A og T enn menneske-DNA. Hvilken prøve blir **skilt lettest** når den varmes? G og C holdes sammen av tre bindinger, A og T av to. # prøve X # menneske|tarmbakterie|alle likt # Jo mindre GC, desto færre bindinger og desto lavere temperatur for å skille trådene. # Hvilket par er svakest? # dn_basetab
+5 # Et gen er **1 500 basepar** langt og finnes på begge kromosomene i et par, men med ulik base på ett sted. Hva kalles de to utgavene? # to alleler av samme gen # to ulike gener|to genomer|to kromatider # Et *allel* er en variant av et gen. Det er forskjeller som dette arvelæren handler om. # Hva er felles for de to, og hva er forskjellig?
+5 # Bare 1–2 % av DNA hos mennesker er oppskrifter på proteiner. Hva er den beste beskrivelsen av **resten**? # Noe styrer når gener brukes, og mye kjenner vi ikke rollen til # Alt sammen er ubrukelig avfall|Alt sammen er gener for proteiner vi ikke har funnet|Det er DNA fra maten vi spiser # Tidligere ble det kalt «søppel-DNA». Nå vet vi at en del har viktige oppgaver, men forskerne er uenige om hvor mye. # Må alt i en kokebok være oppskrifter?`,
+  X: [
+    [2, 1, 4, (r, n) => { const s = dnas(r, n < 2 ? 4 : n < 4 ? 6 : 8), k = kompl(s), f = new Set(); while (f.size < 3) { const q = r.av([() => s, () => [...k].reverse().join(""), () => { const i = r.hel(0, s.length - 1); return k.slice(0, i) + r.av(["A", "T", "G", "C"].filter(x => x !== k[i])) + k.slice(i + 1); }, () => k.replace(/A/g, "U")])(); if (q !== k) f.add(q); } return { type: "valg", sp: "Hvilken rekkefølge har den andre tråden, lest fra venstre mot høyre?", fig: F.dna(s, { skjul: true }), svar: k, feil: [...f], losning: [{ t: "A pares med T, og G med C.", f: F.dna(s) }], hint: "Ta én og én base. A–T og G–C." }; }],
+    [1.5, 2, 5, (r, n) => { const a = r.hel(16, 34), k = r.hel(0, n > 3 ? 2 : 1), L = r.av([200, 400, 500, 1000, 2000]); return [() => ({ type: "tall", sp: `I et dobbelttrådet DNA er **${a} %** av basene A. Hvor mange prosent er G?`, svar: 50 - a, enhet: "%", losning: `A og T er like mye: $2\\cdot ${a}=${2 * a}$ %. Resten er ${100 - 2 * a} %, og den deles likt mellom G og C: ${50 - a} %.`, hint: "Hvor mye er A og T til sammen?", hvis: { [100 - 2 * a]: "Det er G og C til sammen. Del på to." } }), () => ({ type: "tall", sp: `I et dobbelttrådet DNA er **${50 - a} %** av basene G. Hvor mange prosent er A og T **til sammen**?`, svar: 2 * a, enhet: "%", losning: `G og C er $2\\cdot ${50 - a}=${100 - 2 * a}$ % til sammen. Da er A og T $100-${100 - 2 * a}=${2 * a}$ %.`, hint: "Finn G og C til sammen først." }), () => ({ type: "tall", sp: `En DNA-bit har **${tall(L)} basepar**, og ${a} % av alle basene er A. Hvor mange C er det i biten?`, svar: rund(2 * L * (50 - a) / 100, 0), enhet: "baser", losning: `Det er $2\\cdot ${tall(L)}=${tall(2 * L)}$ baser. C utgjør $50-${a}=${50 - a}$ %, altså ${tall(2 * L * (50 - a) / 100)}.`, hint: "Hvert basepar er to baser." })][k](); }],
+    [1.4, 2, 5, r => { const x = r.av([["menneske", 46], ["hund", 78], ["katt", 38], ["bananflue", 8], ["mus", 40], ["hest", 64], ["storfe", 60], ["mais", 20], ["erteplante", 14], ["sjimpanse", 48]]), k = r.hel(0, 3); return [() => ({ type: "tall", sp: `En ${x[0] === "storfe" ? "ku" : x[0]} har ${x[1]} kromosomer i kroppscellene. Hvor mange har en **kjønnscelle**?`, svar: x[1] / 2, losning: `Meiosen halverer antallet: ${x[1]} : 2 = ${x[1] / 2}.`, hint: "Kjønnscellene har ett kromosom fra hvert par." }), () => ({ type: "tall", sp: `En eggcelle hos ${x[0]} har ${x[1] / 2} kromosomer. Hvor mange har den **befruktede** eggcellen?`, svar: x[1], losning: `Egg og sæd har like mange: ${x[1] / 2} + ${x[1] / 2} = ${x[1]}.`, hint: "Hvor mange kommer fra sædcellen?" }), () => ({ type: "tall", sp: `En kroppscelle hos ${x[0]} har ${x[1]} kromosomer og deler seg ved **mitose**. Hvor mange har hver av de nye cellene?`, svar: x[1], losning: `Mitosen gir to like celler med samme antall som før: ${x[1]}.`, hint: "Skal de nye cellene være like den gamle?", hvis: { [x[1] / 2]: "Det gjelder meiose. Mitose gir kopier med fullt antall." } }), () => { const d = r.hel(3, 9); return { type: "tall", sp: `Én celle deler seg ved mitose **${d} ganger** etter hverandre, og alle cellene er med hver gang. Hvor mange celler blir det?`, svar: 2 ** d, enhet: "celler", losning: `Antallet dobles hver gang: $2^{${d}}=${tall(2 ** d)}$.`, hint: "1 → 2 → 4 → 8 …" }; }][k](); }],
+    [1, 3, 5, r => { const s = dnas(r, 8), t = r.av([["byttet ut", () => { const i = r.hel(1, 6); return [s.slice(0, i) + r.av(["A", "T", "G", "C"].filter(x => x !== s[i])) + s.slice(i + 1), i]; }], ["fjernet", () => { const i = r.hel(1, 6); return [s.slice(0, i) + s.slice(i + 1), i]; }], ["satt inn", () => { const i = r.hel(1, 6); return [s.slice(0, i) + r.av(["A", "T", "G", "C"]) + s.slice(i), i]; }]]), [m] = t[1](); return { type: "valg", sp: "Den øverste raden er genet før en mutasjon, den nederste er genet etter. Hva har skjedd?", fig: F.tabell([["Før", ...s], ["Etter", ...m, ...Array(Math.max(0, s.length - m.length)).fill("")]].map((q, _, a) => { const L = Math.max(...a.map(z => z.length)); return [...q, ...Array(L - q.length).fill("")]; })), svar: `En base er ${t[0]}`, feil: ["byttet ut", "fjernet", "satt inn"].filter(q => q !== t[0]).map(q => `En base er ${q}`), losning: `Før: ${s}. Etter: ${m}. ${t[0] === "byttet ut" ? "Lengden er den samme, men én base er ny." : `Det er blitt ${t[0] === "fjernet" ? "én base mindre" : "én base mer"}, og alt etter endringen er forskjøvet.`}`, hint: "Tell basene i hver rad først." }; }]
+  ]
+});
+
+/* ============================== FRA GEN TIL EGENSKAP ============================== */
+const KODON = { AUG: "Met", UUU: "Phe", GCU: "Ala", GGA: "Gly", AAA: "Lys", GAA: "Glu", UCA: "Ser", CCA: "Pro", UGG: "Trp", GUU: "Val", CAU: "His", UAC: "Tyr", GAU: "Asp", UAA: "stopp" };
+const mrna = s => [...s].map(x => ({ A: "U", T: "A", G: "C", C: "G" }[x])).join(""), tilDna = s => [...s].map(x => ({ U: "A", A: "T", G: "C", C: "G" }[x])).join(""), kod3 = s => s.match(/.{3}/g) || [], oversett = s => kod3(s).map(k => KODON[k]);
+FIG.pt_kod = () => F.tabell([["Kodon", "Aminosyre"], ...Object.entries(KODON).map(([k, v]) => [k, v === "Met" ? "Met (start)" : v === "stopp" ? "stopp" : v])]);
+FIG.pt_tk = () => F.bilde("transkripsjon", { navn: true });
+FIG.pt_tl = () => F.bilde("translasjon", { navn: true });
+FIG.pt_sigd = () => F.tabell([["", "Vanlig gen", "Sigdcelle"], ["DNA (kodende tråd)", "GAG", "GTG"], ["mRNA", "GAG", "GUG"], ["Aminosyre", "Glu", "Val"]]);
+FIG.pt_vei = () => F.flyt(["DNA i kjernen", "mRNA", "Ribosom", "Aminosyrekjede", "Foldet protein", "Egenskap"]);
+FIG.pt_lakt = () => F.tabell([["Tid (timer)", "Laktose i næringen", "Laktase i bakterien"], ["0", "nei", "nesten ingenting"], ["1", "tilsatt", "øker"], ["3", "ja", "mye"], ["6", "brukt opp", "synker"]]);
+lag({
+  id: "nfp-protein", kap: "DNA og arv", navn: "Fra gen til egenskap", ikon: "🔧", om: "Hvordan cellen leser et gen og bygger et protein, og hva en mutasjon kan gjøre.",
+  forklar: () => [
+    { t: "DNA gjør nesten ingenting selv. Det er **proteinene** som gjør jobben: De er enzymer, muskelfibre, hormoner og antistoffer. Et protein er en lang kjede av **aminosyrer**. Det finnes 20 ulike, og rekkefølgen bestemmer hvordan kjeden folder seg og hva proteinet kan gjøre." },
+    { t: "Veien fra gen til egenskap:\n**DNA → RNA → protein → egenskap**\n\nDNA blir i cellekjernen, trygt som en original i et arkiv. Cellen lager derfor en kopi av akkurat den oppskriften den trenger. Kopien heter **mRNA** (budbringer-RNA).", f: FIG.pt_vei() },
+    { t: "**Steg 1: Transkripsjon.** Et enzym åpner DNA og bygger mRNA mot den ene tråden. Reglene er som før, med ett unntak: RNA har **U** (uracil) i stedet for T. A i DNA gir altså U i mRNA.", f: FIG.pt_tk() },
+    { t: "**Steg 2: Translasjon.** mRNA går ut til et **ribosom**. Der leses basene tre og tre. Hver treer heter et **kodon** og betyr én aminosyre. Små transportmolekyler, **tRNA**, bringer riktig aminosyre, og ribosomet hekter dem sammen.", f: FIG.pt_tl() },
+    { t: "Hvorfor tre? Det er fire baser. Med to baser per ord blir det bare $4^2=16$ ord, for få til 20 aminosyrer. Med tre blir det $4^3=64$. Derfor har mange aminosyrer flere kodoner. **AUG** betyr start, og tre av kodonene betyr stopp. Tabellen viser 14 av de 64.", f: FIG.pt_kod() },
+    { t: "Hva skjer når genet endres? Prøv de fire mulighetene i modellen.\n• **Punktmutasjon**: én base er byttet ut. Kan være uten virkning, eller gi en annen aminosyre.\n• **Stopp**: kjeden blir for kort.\n• **Rammeskifte**: én base er borte, og alle kodonene etterpå blir lest feil.", f: F.sim("proteinbygging") },
+    { t: "**Eksempel: sigdcellesykdom.** Én base i genet for hemoglobin er byttet ut. Aminosyren glutaminsyre (Glu) blir til valin (Val). Da kleber proteinene seg sammen, og de røde blodcellene blir sigdformede og setter seg fast i små årer. Én bokstav av tre milliarder gir en alvorlig sykdom.", f: FIG.pt_sigd() },
+    { t: "Cellen leser ikke alle gener hele tiden. Gener kan **slås av og på** av signaler fra kroppen og miljøet. Derfor kan samme DNA gi både hud og hjerne. Og derfor er de fleste egenskaper et resultat av både **arv og miljø**: Høyden din avhenger av mange gener, men også av mat og helse i oppveksten." }
+  ],
+  B: `1 # protein # en foldet kjede av aminosyrer
+1 # aminosyre # byggesteinen i proteiner
+1 # ribosom # stedet i cellen der proteiner bygges
+2 # mRNA # kopien som frakter oppskriften ut av cellekjernen
+2 # transkripsjon # å skrive av et gen fra DNA til RNA
+2 # translasjon # å oversette mRNA til en kjede av aminosyrer
+3 # kodon # tre baser på rad som står for én aminosyre
+3 # tRNA # molekylet som bringer riktig aminosyre til ribosomet
+3 # uracil # basen i RNA som erstatter tymin
+4 # rammeskifte # at alle kodoner etter en endring blir lest feil
+4 # punktmutasjon # at én base er byttet ut med en annen
+4 # genregulering # at gener blir slått av og på`,
+  P: `1 # Proteiner er bygd av aminosyrer # Proteiner er bygd av baser
+1 # mRNA er en kopi av ett gen # mRNA er en kopi av hele DNA-et
+2 # RNA har U der DNA har T # RNA har T der DNA har U
+2 # Tre baser koder for én aminosyre # Én base koder for tre aminosyrer
+3 # Flere kodoner kan bety den samme aminosyren # Hver aminosyre har bare ett kodon
+3 # Transkripsjonen skjer i cellekjernen hos dyr og planter # Transkripsjonen skjer på ribosomet
+4 # En mutasjon kan være uten virkning på proteinet # Hver mutasjon gir en ny aminosyre
+4 # Et stoppkodon gjør at kjeden slutter # Et stoppkodon gjør at genet forsvinner
+5 # Én manglende base kan endre alle aminosyrene etterpå # Én manglende base endrer bare den aminosyren den hørte til`,
+  Y: `1 # Oppskriften på et protein ligger i [DNA|cellemembranen|fettet], og proteinet bygges på [ribosomet|kromosomet|cellekjernen].
+2 # Å lage mRNA fra DNA heter [transkripsjon|translasjon|replikasjon]. Å bygge proteinet heter [translasjon|transkripsjon|mitose].
+3 # Et kodon er [tre|to|fire] baser, og det finnes [64|20|16] ulike kodoner.
+4 # Forsvinner én base midt i genet, blir [alle kodonene etterpå|bare ett kodon|ingen av kodonene] lest feil. Det heter [rammeskifte|overkrysning|replikasjon].
+5 # Sigdcellesykdom skyldes at [én base|et helt kromosom|hundre gener] er endret. Da blir [én aminosyre|hele proteinet|ingen aminosyre] byttet ut.`,
+  K: `1 # Sett leddene i rekkefølge fra gen til egenskap. # DNA|mRNA|aminosyrekjede|foldet protein|egenskap
+2 # Slik lages et protein. Sett i rekkefølge. # Genet åpnes i cellekjernen|mRNA bygges mot den ene tråden|mRNA går ut av kjernen|Ribosomet leser tre og tre baser|Aminosyrene hektes sammen
+4 # Slik gir en mutasjon sigdcellesykdom. Sett i rekkefølge. # Én base i genet er byttet ut|mRNA får et annet kodon|Én aminosyre blir en annen|Hemoglobinet kleber seg sammen|Blodcellene blir sigdformede`,
+  S: [
+    { n: [1, 4], sp: "Gjelder dette transkripsjon eller translasjon?", k: ["Transkripsjon", "Translasjon"], t: `0 # skjer i cellekjernen
+0 # DNA leses
+0 # det dannes mRNA
+0 # A i DNA gir U
+1 # skjer på et ribosom
+1 # tRNA bringer aminosyrer
+1 # mRNA leses tre og tre baser
+1 # det dannes en proteinkjede`, hint: "Skrives genet av, eller blir det oversatt?" },
+    { n: [2, 5], sp: "Hva påvirker egenskapen mest?", k: ["Nesten bare gener", "Både gener og miljø", "Nesten bare miljø"], t: `0 # blodtype
+0 # om du er bærer av cystisk fibrose
+0 # fargeblindhet
+1 # høyde
+1 # risiko for type 2-diabetes
+1 # hudfarge i løpet av året
+1 # utholdenhet
+2 # hvilket språk du snakker
+2 # et arr på kneet
+2 # hvilken dialekt du har`, hint: "Ville en enegget tvilling som vokste opp et annet sted, hatt den samme egenskapen?" }
+  ],
+  I: [{ b: "translasjon", n: [2, 5], sp: "Hva er merket med spørsmålstegn?", d: `2 # stor # ribosomet # her bygges proteinet
+2 # mrna # mRNA # oppskriften som blir lest
+3 # trna # tRNA # bringer riktig aminosyre
+2 # amino # en aminosyre # en byggestein i proteinet
+3 # kodon # et kodon # tre baser som står for én aminosyre
+3 # kjede # proteinkjeden # aminosyrer på rekke` },
+  { b: "transkripsjon", n: [2, 5], sp: "Hva er merket med spørsmålstegn?", d: `3 # polymerase # RNA-polymerasen # enzymet som bygger mRNA
+2 # rna # mRNA # kopien av genet
+2 # dna # DNA # originalen i cellekjernen` }],
+  V: { I: 2 },
+  Q: `1 # Hva er **proteiner** satt sammen av? # aminosyrer # baser|sukker og fosfat|fettsyrer # Baser er byggesteinene i DNA. Aminosyrene får vi fra proteiner i maten, og noen lager kroppen selv. # Hva blir proteinene i maten delt opp i?
+1 # Hvilken jobb gjør **mRNA**? # frakter oppskriften fra kjernen til ribosomet # lagrer arvestoffet for alltid|bygger cellemembranen|bringer aminosyrer til ribosomet # «m» står for *messenger*, budbringer. # Hva må ut av cellekjernen?
+1 # Hvilken base finnes bare i **RNA**, ikke i DNA? # U # A|G|C # Uracil (U) tar plassen til tymin (T). # Hvilken base mangler i RNA?
+1 # Hvor i cellen **bygges** proteinene? # på ribosomene # i cellekjernen|i celleveggen|i mitokondriene # Det finnes millioner av ribosomer i én celle. # Hvor havner mRNA?
+1 # Hva er et eksempel på et **protein**? # hemoglobin i blodet # vann i cellene|druesukker i blodet|DNA i kjernen # Hemoglobin frakter oksygen. Andre eksempler er insulin og enzymene i magen. # Hva frakter oksygen?
+2 # Hvilken base i mRNA lages mot **A** i DNA? # U # T|A|C # A pares med U i RNA. # RNA har ikke T.
+2 # Hvor mange aminosyrer gir et mRNA med **30 baser** (uten startsignal og stoppsignal å ta hensyn til)? # 10 # 30|90|3 # 30 : 3 = 10. Hvert kodon er tre baser. # Hvor mange baser trengs for hver aminosyre?
+2 # Hvilken aminosyre står **GCU** for? # Ala # Gly|Phe|Ser # Finn kodonet i den venstre kolonnen. # Let i tabellen. # pt_kod
+2 # Hva er tegningen av? # transkripsjon: DNA skrives av til RNA # translasjon: RNA oversettes til protein|replikasjon: DNA kopieres til DNA|meiose: kjønnsceller lages # Et enzym bygger en RNA-tråd langs DNA. # Hva kommer ut: RNA, protein eller DNA? # pt_tk
+2 # Hvorfor er det lurt at DNA **blir i kjernen** når et protein skal lages? # Originalen er beskyttet, og det kan lages mange kopier # Ribosomene kan bare lese DNA som er skadet|DNA er for lite til å passere kjernemembranen|DNA mister fargen utenfor kjernen # Kopien kan brytes ned når jobben er gjort. Slik styrer cellen hvor mye protein den lager. # Hvorfor lager du en kopi av et viktig dokument?
+3 # Hva må til for at **insulin** blir laget i bukspyttkjertelen, men ikke i huden? # Genet er slått på i bukspyttkjertelen og av i huden # Hudcellene mangler genet for insulin|Hudcellene har ikke ribosomer|Insulin er ikke et protein # Alle cellene har genet. Reguleringen bestemmer hvem som bruker det. # Har hudceller et annet DNA?
+3 # Hvorfor kan ikke kodonene bestå av bare **to** baser? # Da ville det bare vært 16 ord til 20 aminosyrer # Da ville DNA blitt for langt|To baser kan ikke pares|Ribosomet har tre føtter # Fire baser på to plasser gir 4 · 4 = 16. # Regn ut hvor mange kombinasjoner det blir.
+3 # Et kodon endres fra GAA til **GAG**. Begge betyr Glu. Hva skjer med proteinet? # Ingenting, det blir helt likt # Det blir én aminosyre kortere|Det får en ny aminosyre|Det blir ikke laget # En slik mutasjon kalles *stille*. # Hvilken aminosyre får vi før og etter?
+3 # Hva viser tabellen om årsaken til **sigdcellesykdom**? # Én byttet base gir én byttet aminosyre # Hele genet mangler|Alle aminosyrene er byttet ut|mRNA blir ikke laget # GAG er blitt til GTG i DNA. Da står det GUG i mRNA, som betyr valin. # Sammenlign kolonnene rad for rad. # pt_sigd
+3 # Hva er forskjellen på **replikasjon** og **transkripsjon**? # Replikasjon lager DNA, transkripsjon lager RNA # Replikasjon lager protein, transkripsjon lager DNA|Replikasjon skjer bare hos planter|Det er to ord for det samme # Replikasjon kopierer *hele* arvestoffet før celledeling. Transkripsjon skriver av *ett* gen. # Hva blir produktet i hvert tilfelle?
+4 # Hvorfor er det som regel verre å **miste** én base enn å bytte ut én? # Alle kodonene etter den blir lest feil # Genet blir for kort til å finnes igjen|Cellen kan ikke lese korte gener|DNA går i stykker på midten # Leserammen flyttes ett hakk. Det kan sammenlignes med «DU HAR SOL» som blir til «UHA RSO L». # Hva skjer med oppdelingen i treere?
+4 # En mutasjon i starten av genet lager et **stoppkodon**. Hva er mest sannsynlig? # Proteinet blir svært kort og virker ikke # Proteinet blir ekstra langt|Proteinet blir likt, men lages saktere|Genet blir til et annet gen # Ribosomet slipper kjeden når det møter stopp. # Hva gjør ribosomet når det leser stopp?
+4 # Hva forteller målingene av laktase hos tarmbakterien? # Genet blir slått på når det er laktose å bryte ned # Genet er alltid like aktivt|Bakterien får genet fra laktosen|Laktose dreper bakterien # Det sparer energi å lage enzymet bare når det trengs. # Når øker mengden enzym? # pt_lakt
+4 # mRNA-vaksiner gir cellene mRNA for et **virusprotein**. Hvorfor endrer ikke det arvestoffet ditt? # mRNA blir lest på ribosomet og brutt ned, uten å gå inn i DNA # mRNA blir bygd inn i DNA, men bare i huden|mRNA fra virus kan ikke leses av menneskeceller|Vaksinen inneholder bare vann # Cellen lager proteinet en kort tid, immunforsvaret lærer det å kjenne, og mRNA brytes ned i løpet av dager. # Hvor i cellen leses mRNA?
+4 # Et protein har 146 aminosyrer. Hvor mange baser må det **minst** være i den delen av mRNA som leses, når vi regner med stoppkodonet? # 441 # 146|438|49 # (146 + 1) · 3 = 441. # Hvor mange kodoner er det til sammen?
+5 # Mørk hud hos noen siamkatter kommer bare på **ører, poter og hale**. Enzymet som lager fargen, virker bare når det er kjølig. Hva viser det? # Samme gen kan gi ulikt resultat i ulike miljøer # Ørene og kroppen har ulike gener|Varme fjerner genet for farge|Farge er bestemt av maten alene # Et gen gir oppskriften på enzymet, men temperaturen avgjør om det virker. # Hvor på kroppen er en katt kaldest?
+5 # En medisin blokkerer **ribosomene i bakterier**, men ikke våre. Hvorfor virker den mot infeksjoner? # Bakteriene kan ikke lage proteiner og slutter å vokse # Bakteriene mister alt DNA|Våre celler lager ikke proteiner|Bakteriene får våre gener # Ribosomene er litt ulike hos bakterier og mennesker. Mange typer antibiotika bruker den forskjellen. # Hva stopper opp i en celle uten ribosomer?
+5 # Et gen kan settes sammen på flere måter før mRNA er ferdig. Hva forklarer det? # hvordan 20 000 gener kan gi mange flere proteiner # hvorfor vi har 46 kromosomer|hvorfor DNA er dobbelttrådet|hvordan bakterier formerer seg # Biter klippes ut, og resten skjøtes sammen. Med ulike biter blir det ulike proteiner. Det heter *spleising*. # Hva får du når du kan utelate noen av rettene fra en meny?`,
+  X: [
+    [2, 1, 4, (r, n) => { const s = dnas(r, n < 3 ? 6 : 9), k = mrna(s), f = new Set(); while (f.size < 3) { const q = r.av([() => k.replace(/U/g, "T"), () => s.replace(/T/g, "U"), () => [...k].reverse().join(""), () => { const i = r.hel(0, s.length - 1); return k.slice(0, i) + r.av(["A", "U", "G", "C"].filter(x => x !== k[i])) + k.slice(i + 1); }])(); if (q !== k) f.add(q); } return { type: "valg", sp: "Tråden under blir lest når genet skrives av. Hvilket **mRNA** blir laget?", fig: F.dna(s, { enkel: true }), svar: k, feil: [...f], losning: `Mot A settes U, mot T settes A, mot G settes C og mot C settes G: **${k}**.`, hint: "RNA har U i stedet for T." }; }],
+    [2, 2, 5, (r, n) => { const ks = Object.keys(KODON).filter(k => k !== "AUG" && k !== "UAA"), v = r.trekk(ks, n < 4 ? 2 : 3), hel = ["AUG", ...v], m = hel.join(""), sv = hel.map(k => KODON[k]).join(" – "), fraDna = n > 3 && r.sjanse(.5), an = new Set(); while (an.size < 3) { const q = r.av([() => ["AUG", ...r.trekk(ks, v.length)].map(k => KODON[k]).join(" – "), () => ["AUG", ...[...v].reverse()].map(k => KODON[k]).join(" – "), () => { const w = [...v]; w[r.hel(0, w.length - 1)] = r.av(ks); return ["AUG", ...w].map(k => KODON[k]).join(" – "); }])(); if (q !== sv) an.add(q); } return { type: "valg", sp: fraDna ? `Et gen har denne tråden, som blir lest av: **${kod3(tilDna(m)).join(" ")}**\n\nHvilken aminosyrekjede blir det?` : `mRNA er **${hel.join(" ")}**. Hvilken aminosyrekjede blir laget?`, fig: FIG.pt_kod(), svar: sv, feil: [...an], losning: fraDna ? [`mRNA blir **${hel.join(" ")}** (A → U, T → A, G → C, C → G).`, `Slå opp hvert kodon: ${hel.map(k => `${k} = ${KODON[k]}`).join(", ")}.`] : `Slå opp ett og ett kodon: ${hel.map(k => `${k} = ${KODON[k]}`).join(", ")}.`, hint: fraDna ? "Skriv mRNA først. Husk U i stedet for T." : "Les tre og tre baser fra venstre." }; }],
+    [1.4, 2, 5, (r, n) => { const k = r.hel(0, 2), a = r.hel(20, 400); return [() => ({ type: "tall", sp: `Et protein har **${a} aminosyrer**. Hvor mange baser i mRNA trengs for å kode for dem, uten stoppkodonet?`, svar: 3 * a, enhet: "baser", losning: `$3\\cdot ${a}=${tall(3 * a)}$.`, hint: "Tre baser per aminosyre.", hvis: { [rund(a / 3, 0)]: "Du har delt i stedet for å gange." } }), () => ({ type: "tall", sp: `Den delen av mRNA som blir lest, har **${tall(3 * a + 3)} baser**, og det siste kodonet er stopp. Hvor mange aminosyrer får proteinet?`, svar: a, enhet: "aminosyrer", losning: `$\\frac{${tall(3 * a + 3)}}{3}=${a + 1}$ kodoner. Stoppkodonet gir ingen aminosyre, så det blir ${a}.`, hint: "Del på tre, og trekk fra stoppkodonet.", hvis: { [a + 1]: "Stoppkodonet gir ikke en aminosyre. Trekk fra én." } }), () => { const t = r.av([2, 5, 10, 15, 20]); return { type: "tall", sp: `Et ribosom hekter på omtrent ${t} aminosyrer i sekundet. Hvor mange **sekunder** tar det å bygge et protein med ${a * t} aminosyrer?`.replace(String(a * t), tall(a * t)), svar: a, enhet: "s", losning: `$\\frac{${tall(a * t)}}{${t}}=${a}$ sekunder. Mange ribosomer arbeider på det samme mRNA-et samtidig.`, hint: "Del antall aminosyrer på farten." }; }][k](); }],
+    [1.5, 3, 5, r => { const ks = Object.keys(KODON).filter(k => !["AUG", "UAA"].includes(k)), v = ["AUG", ...r.trekk(ks, 3)], B = ["A", "U", "G", "C"], FULL = { GAA: "Glu", GAG: "Glu", GCU: "Ala", GCA: "Ala", GCC: "Ala", GCG: "Ala", GGA: "Gly", GGU: "Gly", GGG: "Gly", GGC: "Gly", GUU: "Val", GUA: "Val", GUG: "Val", GUC: "Val", CCA: "Pro", CCU: "Pro", CCG: "Pro", CCC: "Pro", UCA: "Ser", UCU: "Ser", UCG: "Ser", UCC: "Ser", UUU: "Phe", UUC: "Phe", AAA: "Lys", AAG: "Lys", CAU: "His", CAC: "His", UAC: "Tyr", UAU: "Tyr", GAU: "Asp", GAC: "Asp", UAA: "stopp", UAG: "stopp", UGA: "stopp" }, mul = []; v.slice(1).forEach((k, i) => { for (let p = 0; p < 3; p++) B.forEach(b => { const q = k.slice(0, p) + b + k.slice(p + 1); if (b !== k[p] && FULL[q] && FULL[k]) mul.push([i + 1, k, q, FULL[k] === FULL[q] ? 0 : FULL[q] === "stopp" ? 2 : 1]); }); }); const typ = r.av([0, 1, 2]), u = mul.filter(m => m[3] === typ), m = r.av(u.length ? u : mul), l = ["Proteinet blir uendret", "Én aminosyre blir byttet ut", "Proteinet blir for kort"], ny = v.map((k, i) => i === m[0] ? m[2] : k); return { type: "valg", sp: `mRNA er **${v.join(" ")} …**\n\nEtter en mutasjon er det **${ny.join(" ")} …**\n\nHva skjer? (${m[1]} = ${FULL[m[1]]}, ${m[2]} = ${FULL[m[2]]})`, svar: l[m[3]], feil: [...l.filter((_, i) => i !== m[3]), "Alle aminosyrene etterpå blir feil"], losning: [`${m[1]} er blitt til ${m[2]}.`, ["Begge betyr det samme, så mutasjonen er **stille**.", `${FULL[m[1]]} er byttet ut med ${FULL[m[2]]}. Det *kan* endre hvordan proteinet virker.`, "Et nytt **stoppkodon** gjør at kjeden slutter for tidlig."][m[3]]], hint: "Sammenlign aminosyrene i parentesen. Er noen base borte?" }; }]
+  ]
+});
+
+/* ============================== ARV ============================== */
+FIG.ar_aa = () => F.krysning("Aa", "Aa");
+FIG.ar_xx = () => F.krysning("XHXh", "XHY");
+FIG.ar_kryss = () => F.bilde("kryss", { navn: true });
+FIG.ar_tavle1 = () => F.slektstavle({ par: ["m+", "k+"], barn: ["m", "k*", "k"] }, { nummer: true });
+FIG.ar_tavle2 = () => F.slektstavle({ par: ["m*", "k"], barn: ["k*", { par: ["m*", "k"], barn: ["k*", "m"] }, "m"] }, { nummer: true });
+FIG.ar_tavle3 = () => F.slektstavle({ par: ["m", "k+"], barn: ["m*", "k", { par: ["k+", "m"], barn: ["m*", "k"] }] }, { nummer: true });
+FIG.ar_tavle4 = () => F.slektstavle({ par: ["m", "k"], barn: ["k*", "m", { par: ["k", "m"], barn: ["u?"] }] }, { nummer: true });
+FIG.ar_blod = () => F.krysning("IAi", "IBi");
+FIG.ar_hoyde = () => F.soyler([["150–155", 2], ["155–160", 9], ["160–165", 24], ["165–170", 33], ["170–175", 21], ["175–180", 8], ["180–185", 2]], { over: true, enhet: "elever" });
+const EGN = [["fregner", "F", "f", "ha fregner", "ikke ha fregner"], ["tørr eller fuktig ørevoks", "V", "v", "ha fuktig ørevoks", "ha tørr ørevoks"], ["evnen til å fordøye laktose som voksen", "L", "l", "tåle laktose", "ikke tåle laktose"], ["fargen på blomsten hos en erteplante", "B", "b", "få lilla blomst", "få hvit blomst"], ["formen på ertene hos en erteplante", "R", "r", "få runde erter", "få rynkete erter"], ["pelsfargen hos noen mus", "P", "p", "få mørk pels", "få hvit pels"]];
+const krys = (m, f) => [...m].flatMap(a => [...f].map(b => [a, b].sort((x, y) => (x.toLowerCase() === y.toLowerCase() ? (x < y ? -1 : 1) : 0)).join("")));
+lag({
+  id: "nfp-arv", kap: "DNA og arv", navn: "Slik arves egenskaper", ikon: "🧑‍🧒", om: "Dominante og recessive alleler, krysningsskjemaer, slektstavler, og hvorfor arv er nødvendig for evolusjon.",
+  forklar: () => [
+    { t: "Du har to utgaver av nesten hvert gen, én fra mor og én fra far. Utgavene kalles **alleler**. De kan være like eller ulike. Gregor Mendel oppdaget reglene ved å krysse tusenvis av erteplanter på 1860-tallet, lenge før noen visste hva DNA var." },
+    { t: "Et **dominant** allel synes selv om du bare har ett. Det skrives med stor bokstav. Et **recessivt** (vikende) allel synes bare når du har to. Det skrives med liten.\n• **Genotypen** er allelene: AA, Aa eller aa.\n• **Fenotypen** er det vi ser.\n\nAA og Aa ser altså like ut. Den som har Aa, er **bærer** av a." },
+    { t: "I et **krysningsskjema** setter du kjønnscellene til mor på den ene siden og far på den andre. Rutene viser mulige barn, og alle er like sannsynlige. Her er begge foreldrene Aa: 1 av 4 blir aa. Det gjelder **hvert barn**, uansett hva søsknene har fått.", f: FIG.ar_aa() },
+    { t: "Alt er ikke enten–eller. For **blodtyper** finnes tre alleler: A og B er like sterke (*kodominante*), mens 0 er recessivt. Derfor kan foreldre med blodtype A og B få barn med alle fire blodtypene.", f: FIG.ar_blod() },
+    { t: "Noen gener ligger på **X-kromosomet**. Den som har XY, har bare ett X og får egenskapen selv om allelet er recessivt. Derfor er rødgrønn fargeblindhet mye vanligere hos gutter (omtrent 8 %) enn hos jenter (under 1 %).", f: FIG.ar_xx() },
+    { t: "En **slektstavle** viser hvordan en egenskap går i arv. Firkant er mann, sirkel er kvinne, og fylt figur har egenskapen. Et godt triks: Har to foreldre **uten** egenskapen fått et barn **med** den, må den være **recessiv**, og begge er bærere.", f: FIG.ar_tavle1() },
+    { t: "De fleste egenskaper er **polygene**: Mange gener virker sammen, og miljøet spiller inn. Da får vi ikke klare typer, men en jevn fordeling, som for høyde. Enkle krysningsskjemaer passer derfor bare for noen få egenskaper.", f: FIG.ar_hoyde() },
+    { t: "Arv er en **forutsetning for evolusjon**. Tre ting må til:\n1. **Variasjon**: Individene er ulike, på grunn av mutasjoner og ny blanding av gener.\n2. **Arv**: Forskjellene går videre til avkommet.\n3. **Ulikt antall unger**: Noen varianter får flere etterkommere i miljøet der de lever.\n\nUtenlands kalles dette naturlig utvalg også, men uten arv stopper det: Muskler du har trent opp, blir ikke arvet, og da kan de heller ikke bli vanligere i neste generasjon." }
+  ],
+  B: `1 # allel # en utgave av et gen
+1 # dominant # synes selv om du bare har ett slikt allel
+1 # recessivt # synes bare når du har to like
+2 # genotype # hvilke alleler en organisme har
+2 # fenotype # egenskapen vi kan se eller måle
+2 # bærer # har ett recessivt allel uten å vise egenskapen
+3 # homozygot # har to like alleler
+3 # heterozygot # har to ulike alleler
+3 # slektstavle # en tegning av hvordan en egenskap går i arv i en familie
+4 # kjønnsbundet arv # arv av gener som ligger på X-kromosomet
+4 # polygen egenskap # en egenskap som styres av mange gener
+4 # kodominant # to alleler som begge synes samtidig`,
+  P: `1 # Du har to utgaver av de fleste genene # Du har bare én utgave av hvert gen
+1 # Et recessivt allel kan skjules av et dominant # Et recessivt allel kan skjule et dominant
+2 # En bærer viser ikke den recessive egenskapen # En bærer er alltid syk
+2 # To foreldre uten en egenskap kan få et barn med den # Et barn kan bare ha egenskaper som minst én forelder viser
+3 # Sjansen er den samme for hvert nytt barn # Når ett barn av fire er sykt, er de tre neste sikkert friske
+3 # Dominant betyr at allelet synes, ikke at det er vanligst # Dominante alleler er alltid de vanligste
+4 # En far gir X-kromosomet sitt til alle døtrene # En far gir X-kromosomet sitt til sønnene
+4 # Høyde styres av mange gener og av miljøet # Høyde styres av ett gen med to alleler
+5 # Uten arvelige forskjeller blir det ingen evolusjon ved naturlig utvalg # Evolusjon skjer når enkeltindivider endrer sine egne gener etter behov`,
+  Y: `1 # Et [dominant|recessivt] allel synes selv om du bare har ett. Et [recessivt|dominant] allel synes bare når du har to.
+2 # Når begge foreldrene er Aa, er sjansen for et barn med aa [25|50|75] %, og sjansen for et barn som er bærer (Aa), er [50|25|75] %.
+3 # AA er [homozygot|heterozygot], og Aa er [heterozygot|homozygot]. De har samme [fenotype|genotype] når A er dominant.
+4 # Gener på X-kromosomet gir [kjønnsbundet|polygen] arv. Recessive egenskaper blir da vanligst hos [gutter|jenter].
+5 # Naturlig utvalg krever [variasjon|likhet|kloning] mellom individene, og at forskjellene er [arvelige|lærte|tilfeldige hvert år].`,
+  K: `1 # Slik lager du et krysningsskjema. Sett i rekkefølge. # Skriv genotypene til foreldrene|Finn hvilke alleler kjønnscellene kan ha|Skriv dem langs sidene i skjemaet|Fyll ut rutene|Tell hvor mange ruter som gir egenskapen
+3 # Slik finner du ut om en egenskap er recessiv i en slektstavle. Sett i rekkefølge. # Finn et barn som har egenskapen|Se om noen av foreldrene har den|Ingen av dem har den, så allelet må ha vært skjult|Begge foreldrene er da bærere|Egenskapen er recessiv
+4 # Slik kan et nytt allel bli vanlig i en bestand. Sett i rekkefølge. # En mutasjon oppstår i en kjønnscelle|En unge blir født med det nye allelet|Allelet gir en fordel i miljøet|Individer med allelet får flere unger|Etter mange generasjoner har de fleste allelet`,
+  S: [
+    { n: [1, 4], sp: "Er dette genotype eller fenotype?", k: ["Genotype", "Fenotype"], t: `0 # Aa
+0 # å ha to like alleler
+0 # XY
+0 # å være bærer av et recessivt allel
+1 # blå øyne
+1 # lilla blomst
+1 # høyde på 178 cm
+1 # blodtype 0
+1 # fregner`, hint: "Kan du se eller måle det, eller handler det om hvilke alleler personen har?" },
+    { n: [2, 5], sp: "Kan dette gå i arv til barna?", k: ["Ja", "Nei"], t: `0 # en mutasjon i en eggcelle
+0 # allelet for fargeblindhet
+0 # anlegg for høye verdier av kolesterol
+0 # blodtype
+1 # store muskler etter mye trening
+1 # et arr
+1 # hudkreft etter mye soling
+1 # evnen til å spille piano
+1 # farget hår`, hint: "Ligger endringen i kjønnscellene?" }
+  ],
+  I: [{ b: "kryss", n: [2, 4], sp: "Hva er merket med spørsmålstegn?", d: `2 # p # foreldregenerasjonen (P) # de to som krysses
+2 # f1 # barna (F1) # første generasjon etter foreldrene
+2 # f2 # barnebarna (F2) # andre generasjon
+2 # gam # kjønnscellene # har ett allel hver` }],
+  Q: `1 # Hva er et **allel**? # en utgave av et gen # en celle uten kjerne|et par kromosomer|et protein i blodet # Genet for blomsterfarge kan ha ett allel for lilla og ett for hvitt. # Hva kaller vi ulike varianter av samme gen?
+1 # Et menneske har genotypen **Aa**, og A er dominant. Hvilken egenskap synes? # den som hører til A # den som hører til a|en blanding av de to|ingen av dem # Ett dominant allel er nok. # Hva betyr dominant?
+1 # Hvor får du allelene dine fra? # ett fra mor og ett fra far # begge fra mor|begge fra den du ligner mest på|de lages tilfeldig hvert år # Egget og sædcellen har ett allel hver av hvert gen. # Hvor mange av hvert gen er det i en eggcelle?
+1 # Hvem oppdaget de første reglene for arv ved å krysse **erteplanter**? # Gregor Mendel # Charles Darwin|Marie Curie|Isaac Newton # Mendel var munk og telte erter i åtte år. Arbeidet ble først kjent rundt 1900. # Han levde i et kloster på 1800-tallet.
+1 # Et barn har **blå øyne**, men ingen av foreldrene har det. Hva er den enkleste forklaringen? # Begge foreldrene bærer på et skjult allel # Barnet er byttet om på sykehuset|Øyefarge er ikke arvelig|Foreldrene har spist noe spesielt # Et recessivt allel kan ligge skjult i flere generasjoner. (Øyefarge styres egentlig av flere gener.) # Kan et allel finnes uten å synes?
+2 # Hvor stor er sjansen for at et barn får **aa** når foreldrene er Aa og Aa? # 1 av 4 # 1 av 2|3 av 4|ingen # Bare én av de fire rutene er aa. # Tell rutene. # ar_aa
+2 # Et par har fått et barn med en recessiv sykdom. Begge er bærere. Hva er sjansen for at **neste** barn blir sykt? # 25 % # 0 %, for det er allerede ett|100 %, for sykdommen er i familien|50 %, for det er to foreldre # Hvert barn er et nytt «terningkast». Tidligere barn endrer ikke sjansen. # Husker en terning forrige kast?
+2 # Hva må genotypen til foreldrene være i denne familien? Den fylte figuren har egenskapen. # begge er Aa # begge er AA|begge er aa|den ene er AA, den andre aa # Barnet er aa og har fått én a fra hver. Foreldrene viser den ikke, så de har også A. # Hva har barnet fått fra hver forelder? # ar_tavle1
+2 # Hvorfor kan vi ikke se forskjell på **AA** og **Aa** når A er dominant? # A bestemmer egenskapen i begge tilfeller # a er ødelagt i begge tilfeller|De har helt likt DNA|De har ulikt antall kromosomer # Derfor trengs det gentest, slektstavle eller krysning for å skille dem. # Hvilket allel synes?
+2 # En plante **BB** (lilla) krysses med **bb** (hvit). Hvordan blir avkommet? # alle blir lilla # halvparten blir hvite|alle blir hvite|en firedel blir hvite # Alle får én B og én b. Genotypen er Bb. # Hvilket allel kan hver forelder gi?
+3 # Er egenskapen i denne slektstavlen mest sannsynlig **dominant** eller recessiv? # Dominant, for den finnes i hver generasjon # Recessiv, for den finnes i hver generasjon|Dominant, for bare menn har den|Recessiv, for flere har den # Hver person som har den, har en forelder som også har den. Det er typisk for dominant arv. # Har alle med egenskapen en forelder som har den? # ar_tavle2
+3 # Hvorfor er **fargeblindhet** vanligst hos gutter? # De har bare ett X-kromosom # Genet ligger på Y-kromosomet|Gutter har flere gener|Testosteron ødelegger synet # Jenter må ha allelet på begge X-ene for å bli fargeblinde. # Hvor mange X har hvert kjønn vanligvis? # ar_xx
+3 # Mor har blodtype A (genotype A0), far har B (genotype B0). Hvilke **blodtyper** kan barna få? # A, B, AB og 0 # bare A og B|bare AB|bare A, B og AB # De fire rutene gir AB, A0, B0 og 00. # Hva blir blodtypen når ingen av allelene er A eller B? # ar_blod
+3 # Hvorfor ble **2 av 3** friske søsken til en person med en recessiv sykdom regnet som bærere, når foreldrene er Aa? # Når aa er utelukket, er to av tre muligheter Aa # Det er alltid flest bærere i en familie|Friske søsken har alltid ett sykt allel|Tre barn må dele på to alleler # Rutene er AA, Aa, Aa og aa. Den friske er ikke aa, så det er tre like sannsynlige ruter igjen. # Stryk ruten for aa. Hva er igjen? # ar_aa
+3 # Hva slags egenskap gir en **fordeling** som denne? # en som styres av mange gener og miljø # en som styres av ett dominant allel|en som bare finnes hos gutter|en som ikke er arvelig i det hele tatt # Med ett gen ville vi fått få, tydelige grupper. Her er det en jevn overgang. # Ser du to klare grupper, eller en jevn haug? # ar_hoyde
+4 # Barnet til III-1 er merket med spørsmålstegn. Bestefar og bestemor er friske, men en tante har en **recessiv** sykdom. Hva vet vi om mor (II-3 på tavlen)? # Hun er bærer med 2/3 sannsynlighet # Hun er helt sikkert bærer|Hun kan ikke være bærer, for hun er frisk|Hun er bærer med 1/4 sannsynlighet # Begge besteforeldrene må være Aa. En frisk datter er AA (1) eller Aa (2). # Hvilke genotyper kan en frisk datter av to bærere ha? # ar_tavle4
+4 # Egenskapen i tavlen er **X-bundet og recessiv**. Hvorfor har bare menn den? # De har ett X, så ett allel er nok # Allelet ligger på Y og går fra far til sønn|Kvinner kan aldri få en X-bundet egenskap|Menn får to X-kromosomer fra mor # Guttene har fått allelet fra mor, som er bærer. En kvinne kan få egenskapen, men da må hun arve allelet fra begge foreldrene. # Hvem får sønner X-kromosomet sitt fra? # ar_tavle3
+4 # Et dominant allel gir **korte bein** hos noen katter. I en bestand er det likevel svært sjeldent. Hvordan kan det ha seg? # Dominant handler om hva som synes, ikke hvor vanlig det er # Dominante alleler blir borte etter noen generasjoner|Katter har for få kromosomer til å være dominante|Allelet må være recessivt når det er sjeldent # Hvor vanlig et allel er, avhenger av mutasjoner, tilfeldigheter og naturlig utvalg. # Hva betyr ordet dominant?
+4 # Lamarck mente at giraffen fikk lang hals fordi foreldrene **strakte seg**. Hva er feil med ideen? # Det du trener opp, endrer ikke allelene i kjønnscellene # Giraffer har aldri strukket seg etter mat|Hals er ikke bestemt av gener|Giraffer får bare ett kalveår # Forklaringen er i stedet at giraffer med arvelige anlegg for lengre hals fikk flere unger. # Hva må til for at noe skal gå i arv?
+4 # Hva skjer med evolusjonen i en bestand der alle er **genetisk like**? # Naturlig utvalg har ingenting å velge mellom # Den går raskere, for alle er tilpasset|Den går like fort som ellers|Individene endrer DNA når miljøet endres # Først når mutasjoner gir ny variasjon, kan bestanden tilpasse seg. Derfor er kloner sårbare for sykdom. # Hva må være forskjellig for at noen skal få flere unger på grunn av arv?
+5 # Bærere av **ett** allel for sigdcellesykdom er bedre beskyttet mot malaria. Hva ventes i områder med mye malaria? # Allelet er vanligere der enn andre steder # Allelet forsvinner raskt der|Alle i området har sykdommen|Malaria gir folk allelet # Bærerne overlever oftere og får flere barn. Fordelen holder allelet i bestanden, selv om to alleler gir alvorlig sykdom. # Hvem får flest barn som vokser opp?
+5 # En gentest viser at en 20-åring har **dobbelt så høy** risiko som snittet for en folkesykdom. Hva er riktig tolkning? # Risikoen er økt, men miljø og levevaner betyr også mye # Personen vil helt sikkert bli syk|Personen har arvet sykdommen fra bare én forelder|Testen viser at sykdommen er dominant # Folkesykdommer påvirkes av mange gener. En dobling av 3 % er 6 %. Da er det fortsatt 94 % sjanse for å slippe. # Styres folkesykdommer av ett gen?
+5 # Hvorfor er arvelige sykdommer som er **recessive**, vanskeligere å bli kvitt i en bestand enn dominante? # Allelet skjuler seg hos friske bærere # Recessive alleler gir alltid en fordel|Dominante sykdommer er aldri alvorlige|Recessive alleler blir kopiert to ganger # Naturlig utvalg virker på det som synes. Hos bærere merkes ikke allelet, og det går videre. # Hvem kan bære på allelet uten å vite det?`,
+  X: [
+    [2, 1, 4, (r, n) => { const e = r.av(EGN), [D, d] = [e[1], e[2]], g = r.av(n < 2 ? [[D + d, D + d], [D + D, d + d], [D + d, d + d]] : [[D + d, D + d], [D + d, d + d], [D + D, D + d], [D + d, D + D], [d + d, D + d]]), b = krys(g[0], g[1]), dom = r.sjanse(.5), a = b.filter(x => (x[0] === D) === dom).length; return { type: "tall", sp: `Et gen styrer ${e[0]}. **${D}** er dominant og gir at man vil ${e[3]}. Foreldrene er **${g[0]}** og **${g[1]}**.\n\nHvor mange **prosent** av avkommet kan vi vente vil ${dom ? e[3] : e[4]}?`, fig: F.krysning(g[0], g[1], { skjul: true }), svar: a * 25, enhet: "%", losning: [{ t: "Fyll ut rutene.", f: F.krysning(g[0], g[1]) }, `${a} av 4 ruter gir at man vil ${dom ? e[3] : e[4]}. Det er ${a * 25} %.`], hint: `Den som skal ${e[4]}, må ha ${d + d}.` }; }],
+    [1.4, 2, 4, r => { const e = r.av(EGN), [D, d] = [e[1], e[2]], g = r.av([[D + d, D + d], [D + d, d + d], [D + D, D + d]]), b = krys(g[0], g[1]), i = r.hel(0, 3), sv = b[i], al = [D + D, D + d, d + d]; return { type: "valg", sp: "Hvilken genotype skal stå i ruten med spørsmålstegn?", fig: F.krysning(g[0], g[1], { skjul: [i] }), svar: sv, feil: al.filter(x => x !== sv), losning: [{ t: "Ta ett allel fra raden og ett fra kolonnen.", f: F.krysning(g[0], g[1]) }], hint: "Se hva som står til venstre og øverst." }; }],
+    [1.4, 3, 5, (r, n) => { const x = r.av([["Begge foreldrene er bærere (Aa) av en recessiv sykdom.", "at et barn blir **friskt**", 75], ["Begge foreldrene er bærere (Aa) av en recessiv sykdom.", "at et barn blir **bærer** uten å være sykt", 50], ["Den ene forelderen har en dominant sykdom (Aa), den andre er frisk (aa).", "at et barn **får** sykdommen", 50], ["Mor er bærer av en X-bundet recessiv sykdom. Far er frisk.", "at en **sønn** får sykdommen", 50], ["Mor er bærer av en X-bundet recessiv sykdom. Far er frisk.", "at en **datter** får sykdommen", 0], ["Mor er bærer av en X-bundet recessiv sykdom. Far er frisk.", "at en **datter** blir bærer", 50], ["Far er fargeblind (X-bundet recessivt). Mor har ikke allelet.", "at en **sønn** blir fargeblind", 0], ["Far er fargeblind (X-bundet recessivt). Mor har ikke allelet.", "at en **datter** blir bærer", 100], ["Den ene forelderen er bærer (Aa) av en recessiv sykdom, den andre har AA.", "at et barn blir **sykt**", 0], ["Den ene forelderen er syk (aa), den andre er bærer (Aa).", "at et barn blir **sykt**", 50], ["Mor har blodtype 0. Far har blodtype AB.", "at et barn får blodtype **0**", 0], ["Mor har blodtype 0. Far har blodtype AB.", "at et barn får blodtype **A**", 50], ["Begge foreldrene har blodtype A med genotypen A0.", "at et barn får blodtype **0**", 25]]), to = n > 4 && x[2] > 0 && x[2] < 100 && r.sjanse(.6); return to ? rt({ sp: `${x[0]} Sjansen ${x[1].replace("at ", "for at ")} er ${x[2]} %. Hva er sjansen for at det skjer med **begge** når de får to barn${/sønn/.test(x[1]) ? " som begge er gutter" : /datter/.test(x[1]) ? " som begge er jenter" : ""}? Svar i prosent.`, svar: x[2] * x[2] / 100, enhet: "%", tol: .3, t: "Barna er uavhengige av hverandre, så sjansene ganges.", l: [`${tall(x[2] / 100)}\\cdot ${tall(x[2] / 100)}=${tall(rund(x[2] * x[2] / 10000, 4))}=${tall(x[2] * x[2] / 100)}\\%`], hint: "Gang sannsynlighetene med hverandre." }) : { type: "tall", sp: `${x[0]} Hvor stor er sjansen for ${x[1]}? Svar i prosent.`, svar: x[2], enhet: "%", losning: `Sett opp et krysningsskjema og tell rutene${/X-bundet/.test(x[0]) ? ". Gutter får X fra mor og Y fra far, jenter får én X fra hver" : ""}. Svaret er ${x[2]} %.`, hint: "Skriv genotypene til foreldrene, og tegn et skjema." }; }],
+    [1.3, 2, 5, dataQ([
+      { n: [2, 5], hva: "To lilla erteplanter blir krysset. Avkommet blir talt:", x: ["Farge", ""], y: ["Antall", ""], xs: ["lilla", "hvit"], ys: [705, 224], vis: "tabell", regn: false, q: `2 # Omtrent hvilket **forhold** er det mellom lilla og hvite? # 3 : 1 # 1 : 1|2 : 1|9 : 1 # 705 : 224 ≈ 3,1. # Del det største tallet på det minste.
+3 # Hvilke **genotyper** hadde foreldrene? # Bb og Bb # BB og bb|BB og BB|Bb og bb # Bare to bærere gir tre firedeler lilla og en firedel hvite. # Kan BB-planter få hvite avkom?
+4 # Hvorfor ble det ikke **nøyaktig** 3 : 1? # Tilfeldigheter avgjør hvilke kjønnsceller som møtes # Genene for hvit farge er svakere|Noen lilla planter ble hvite senere|Mendels regler gjelder bare for store planter # 3 : 1 er det vi *venter*. Jo flere planter, desto nærmere kommer vi vanligvis. # Får du nøyaktig 50 kron på 100 kast?
+5 # En av de lilla plantene i avkommet krysses med en hvit. **Halvparten** av de nye blir hvite. Hvilken genotype hadde den lilla? # Bb # BB|bb|det er umulig å si # BB med hvit (bb) gir bare lilla. Krysning med bb avslører om et allel er skjult. # Hva ville skjedd om den var BB?` }
+    ])]
   ]
 });
 }

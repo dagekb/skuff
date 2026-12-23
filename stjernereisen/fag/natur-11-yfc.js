@@ -450,4 +450,293 @@ Tørking tar bort # vann # luft|lys|smak
 Trives uten oksygen # botulismebakterien # mugg|muggost|eddiksyrebakterien
 Kort oppvarming av melk # pasteurisering # fermentering|tørking|syrning`
 });
+
+/* ============================== 9. GÅRD, SKOG OG HAV (naturbruk) ============================== */
+yf({
+  id: "arealbruk", kap: "Gård, skog og hav", navn: "Areal, natur og næring", ikon: "🌲", om: "Naturbruk. Hvordan jordbruk, skogbruk, havbruk og utbygging påvirker økosystemene, og hva vi kan gjøre.",
+  tips: "Hva får vi ut av arealet, og hva mister vi?",
+  F: { ar: () => F.bilde("arealbruk", { navn: true }), no: () => F.soyler([["skog", 38], ["åpen mark", 36], ["bart fjell", 9], ["myr", 6], ["jordbruk", 3.5], ["bebygd", 1.8]], { over: true, enhet: "%" }), my: () => F.bilde("myr", { navn: true }) },
+  forklar: () => [
+    { t: "Et **areal** er et stykke land eller hav som brukes til noe. Skog, beite, åker, hyttefelt og oppdrettsanlegg konkurrerer om plassen. Den som jobber i naturbruk, tar valg som påvirker både inntekten i år og naturen i hundre år." },
+    { t: "Norge har mye natur, men lite jord å dyrke på. I 2026 er bare **3,5 %** av landet jordbruksareal (SSB). Matjord bruker tusenvis av år på å bli til. Bygges den ned, er den i praksis borte. I 2025 ble omtrent 1 800 dekar dyrka jord godkjent til andre formål. Målet er under 2 000 dekar i året.", f: F.soyler([["skog", 38], ["åpen mark", 36], ["bart fjell", 9], ["myr", 6], ["jordbruk", 3.5], ["bebygd", 1.8]], { over: true, enhet: "%" }) },
+    { t: "Et **økosystem** er alt levende i et område, og det ikke-levende rundt: jord, vann, lys og klima. Alt henger sammen. Når et område deles opp av veier og hytter, kan dyr miste vandringsveier selv om det meste av skogen står igjen. Trykk på delene.", f: F.bilde("arealbruk", { utforsk: true }) },
+    { t: "Endret bruk av areal er den **viktigste trusselen** mot arter i Norge. Den påvirker omtrent ni av ti truede arter (Rødlista 2021). Mange truede arter trenger gammel skog, eller enger som slås og beites. Naturen kan altså også trenge at vi **fortsetter** en gammel bruk." },
+    { t: "**Myr** lagrer karbon som er samlet i tusenvis av år, holder på flomvann og er hjem for spesielle arter. Når den grøftes, slipper karbonet ut. Derfor er det som hovedregel forbudt å dyrke opp ny myr. Bonden kan søke om unntak.", f: F.bilde("myr", { utforsk: true }) },
+    { t: "I **skogbruket** kan vi hogge alt på en gang (flatehogst) eller noen trær om gangen (lukket hogst). Flatehogst er ofte billigst og gir ny skog med mye lys. Lukket hogst bevarer mer av skogen, men passer ikke overalt. Uansett skal noen gamle trær stå igjen, og det skal være en kantsone mot bekken." },
+    { t: "I **havet** skal fisket være så stort at bestanden kan fornye seg. Fiskere og forskere bruker kvoter, minstemål og fredning. Oppdrett gir mat og arbeid langs kysten, men lus, rømming og avfall kan skade villfisk og bunnen. Lukkede anlegg kan hjelpe, men koster mer og bruker mer energi." },
+    { t: "**Samisk reindrift** og annet utmarksbruk bygger på kunnskap som er gitt videre i mange generasjoner. Reinen flytter mellom beiter gjennom året, og en ny vei kan stenge en trekkvei. En **bærekraftig løsning** tar med tre ting: natur, økonomi og menneskene som bor der. Ofte må noen gi noe." }
+  ],
+  Q: `
+1 # Hva er et økosystem? # Alt levende i et område, og jord, vann og klima rundt # Bare dyrene i en skog|Et system for å sortere søppel|En type gjødsel # Alt påvirker hverandre: planter, dyr, mikrober, vann og lys.
+1 # Hvorfor er dyrka jord så verdifull? # Den tar svært lang tid å danne # Den er lett å lage på nytt|Den finnes overalt i Norge|Den er alltid dyr å kjøpe # Matjord blir til over tusenvis av år.
+1 # Hva er riktig om myr? # Den lagrer mye karbon # Den er verdiløs|Den er laget av stein|Den tørker ut hver vinter # Torva består av planter som ikke er brutt helt ned, fordi det er vått og lite oksygen.
+12 # Hvor stor del av Norge er jordbruksareal? # Omtrent 3,5 % # Omtrent 38 % ~ Det er skog.|Omtrent 20 %|Omtrent 50 % # Det er derfor vi har et mål om å ta vare på jorda. # Se etter søylen som heter jordbruk. # no
+2 # Hva heter det når all skogen i et område hogges samtidig? # Flatehogst # Lukket hogst|Tynning|Planting # Etterpå må det plantes eller såes ny skog. Loven krever at skogen fornyes.
+2 # Hvilke tiltak kan beskytte en bekk ved hogst og jordbruk? # Kantsone med trær|Ikke pløye helt ned til vannet # Hogge helt inntil bekken|Kjøre maskiner i bekken # Røttene holder på jorda, og trærne gir skygge og mat til insekter og fisk.
+2 # Hva kan skje når en vei deler et beiteområde i to? # Dyrene mister trekkveier # Beitet blir dobbelt så stort|Beitet vokser fortere|Ingenting, for dyrene kan gå rundt # Overgang eller undergang for dyr kan hjelpe noe. # Hva sier delen «vei deler opp»? # ar
+2 # Hva er en **kvote** i fisket? # En grense for hvor mye som kan fiskes # En type fiskegarn|Prisen på fisken|Et kart over havet # Kvoten bygger på hvor mange fisk forskerne tror det er, og hvor mange som blir født.
+23 # Hvorfor blir trærne på myra så små? # Jorda er våt og næringsfattig # De blir hogget hvert år|Det er for mye lys|De er en egen art som ikke kan bli høy # Røttene får lite oksygen, og det er lite nitrogen. Soldogg løser det ved å fange insekter. # Se på myrfurua. # my
+3 # Hvorfor kan flere arter forsvinne når enger ikke lenger slås? # Busker og trær vokser til og skygger dem ut # Blomstene blir for gamle|Kua spiser opp blomstene|Bakken blir for flat # Mange arter er knyttet til gammel bruk. Slått og beite holder området åpent.
+3 # Hvorfor kan en bestand kollapse selv om vi fisker litt mindre enn før? # Er det for få voksne fisk, blir det født for få nye # Fisken blir redd for båter|Havet blir for stort|Fisken blir tyngre av kulde # Uttaket må være mindre enn det som fornyes. Derfor settes kvoten før bestanden er liten.
+3 # En rydningstillatelse på myr blir avslått. Hva er hovedgrunnen? # Karbon slipper ut når myra dreneres # Myr er for hard å grave i | Kyr får aldri gå på myr | Myra er eid av staten # Forbudet mot å dyrke ny myr kom i 2020. Unntak kan gis etter søknad.
+34 # Et hyttefelt får vann og strøm fra en liten elv. Hvem kan bli berørt? # Fisk i elva, naboer og grunneiere # Bare hytteeierne|Bare fisken|Ingen, for vannet renner videre # Mindre vann gir mindre plass til fisk. God planlegging spør alle som bruker området.
+4 # Hva er det sterkeste argumentet **for** lukket hogst i en tett granskog med gamle trær? # Arter som trenger skygge og gamle trær, kan bli # Det går alltid fortere enn flatehogst|Det gir mest tømmer i år|Skogen blir helt uberørt # Argumenter mot: høyere kostnad per kubikkmeter og fare for at trær blåser ned.
+4 # Hva er en god grunn til å **tillate** oppdrett på et sted? # Mat, jobber og inntekt i kommunen # Lus finnes ikke der|Alle fjorder er like egnet|Villaksen trenger naboer # Mot dette må du veie faren for lus, rømming og utslipp, og hva andre bruker fjorden til.
+4 # En vei må krysse en trekkvei for rein. Hvilket tiltak passer best? # En bred overgang som er planlagt med reindriften # Å sette opp et skilt til reinen|Å jage reinen over om natta|Et gjerde på begge sider # De som bruker området, har kunnskap om hvor flokken går. Et gjerde alene ville stengt veien.
+45 # En kommune kan legge en ny vei på jordbruksareal eller i en gammel skog. Hva bør de gjøre først? # Kartlegge arter, jordkvalitet og alternative traseer # Velge den veien som er kortest på kartet | Spørre bare entreprenøren | Vente til det kommer en flom # Noen ganger finnes en tredje løsning, som å utvide den gamle veien.
+5 # Et område har vært åpen eng i 300 år. Nå vokser det igjen med gran. Hva er mest riktig? # Artene endres, og noen truede engarter kan bli borte # Naturen blir alltid rikere når vi lar den være i fred | Det skjer ingen forandring i jorda eller artene | Bare dyrene påvirkes, ikke plantene # Hva som er «best», kommer an på hva vi vil ta vare på. Skog lagrer karbon, men enger har arter som ikke finnes i skogen.
+5 # Grafen viser at en fiskebestand økte tre år etter at kvoten ble kuttet. Hva må du vite før du sier at kvoten var årsaken? # Om temperatur, mat eller nabobestander også endret seg # Hva fisken er verdt i butikken|Hva fiskerne heter|Om kvoten var i kilo eller tonn # Flere ting kan ha virket samtidig. Sammenlign med et område uten endring.
+5 # To løsninger: A gir mest strøm, men deler et stort naturområde. B gir litt mindre strøm langs en eksisterende vei. Hvilken begrunnelse for B er best? # Naturen er allerede påvirket der, så vi mister mindre # B er alltid best fordi det er en vei der|Strøm er ikke viktig|Naturområder kan bygges opp igjen på et år # En god begrunnelse sier både hva vi får og hva vi mister, og for hvem.`,
+  P: `
+1 # Norge har lite dyrka jord. # Halve Norge er dyrka jord.
+1 # Dyr, planter, jord og vann hører sammen i et økosystem. # Et økosystem består bare av dyr.
+2 # Myr lagrer karbon. # Myr slipper alltid ut mer karbon enn all trafikk.
+2 # Kvoter skal gjøre at det er fisk igjen til neste år. # Kvoter finnes for å fange mest mulig så raskt som mulig.
+3 # Endret arealbruk truer mange arter. # Bare jakt truer arter i Norge.
+3 # Noen arter trenger at engene blir slått. # Alle arter får det best når mennesker ikke gjør noe.
+4 # De fleste arealvalg har både fordeler og ulemper. # En løsning er enten helt god eller helt dårlig.
+4 # Reindrift trenger sammenhengende områder. # Reinen klarer seg fint med små, delte områder.
+5 # Bærekraft handler om natur, økonomi og mennesker. # Bærekraft betyr at natur alltid går foran alt annet.`,
+  B: `
+1 # økosystem # alt levende og ikke-levende i et område som påvirker hverandre # =
+1 # dyrka jord # jord som er ryddet og brukes til å dyrke mat # =|dyrket jord
+2 # kantsone # stripe med planter mellom åkeren eller hogstfeltet og vannet # =
+2 # beite # område der dyr spiser gras # =
+3 # naturmangfold # variasjonen av arter, gener og naturtyper # =|biologisk mangfold
+3 # arealendring # at et område blir brukt til noe annet enn før # =|arealendringer
+4 # fragmentering # at leveområder deles opp i små biter # =
+4 # jordvern # å ta vare på jorda som kan brukes til mat # =`,
+  R: `
+12 # Hva skjer når myr blir drenert? Sett i rekkefølge. # Det graves grøfter | Vannet renner ut | Oksygen slipper ned i torva | Torva brytes ned | CO₂ slipper ut # Uten vann kommer lufta til, og mikrobene kan bryte ned torva.
+345 # Sett en god planprosess i rekkefølge. # Beskriv behovet | Kartlegg natur og brukere | Lag flere forslag | Høring med dem som berøres | Beslutning # Kartlegging før forslag gjør at de beste løsningene ikke blir glemt.`,
+  A: `
+12 # Koble næringen til området. # skogbruk = granskog | havbruk = fjord | reindrift = fjellvidde | jordbruk = åker | turisme = skiløype #
+345 # Koble utfordringen til tiltaket. # tap av matjord = strengt jordvern | lus i oppdrett = lukkede anlegg | overfiske = kvoter | gjengroing = beitedyr | delt beiteområde = overgang for dyr #`,
+  Y: `
+23 # Når en eng ikke lenger blir slått, vil den [gro igjen|tørke ut|bli til myr]. Da kan arter som trenger mye [lys|salt|mørke], bli borte. # Busker og trær tar over og skygger for blomstene.
+45 # Dyr trenger store og [sammenhengende|oppdelte|flate] områder. Når de deles opp i små biter, heter det [fragmentering|gjødsling|forvitring]. # Små bestander er mer utsatt for tilfeldige uhell og innavl.`,
+  M: `
+34 # Trykk på det som taler **mot** en ny turistvei i fjellet. # Veien gir arbeid til fem personer. | *Veien deler villreinens beite. | Mange får oppleve utsikten. | *Skråningen kan rase når myra dreneres. # Et valg krever at du ser på begge listene.`,
+  S: [{ g: "123", sp: "Hjelper eller skader det naturmangfoldet?", k: ["Hjelper", "Skader"], hint: "Blir leveområdet større, mindre eller mer delt?", t: `
+0 # Sette igjen gamle trær
+0 # Fylle igjen grøfter i en myr
+0 # Beitedyr i en gammel eng
+0 # Kantsone langs bekken
+1 # Bygge ned våtmark
+1 # Spre lupiner langs veien
+1 # Fiske mer enn det som fornyes
+1 # Dele skogen med mange nye veier` },
+    { g: "345", sp: "Hvilken side av bærekraft handler argumentet mest om?", k: ["Natur", "Økonomi", "Mennesker"], hint: "Arter og klima, penger, eller folks liv og kultur?", t: `
+0 # Hubro hekker i berget
+0 # Myra slipper ut CO₂
+0 # Laksen mister gyteplasser
+1 # Anlegget gir 40 arbeidsplasser
+1 # Tømmeret er verdt to millioner
+1 # Vedlikeholdet blir dyrt
+2 # Barna mister akebakken
+2 # Samiske familier får flytteveien stengt
+2 # Naboene får mer støy` }],
+  L: [{ g: "345", tittel: "Saken om Kråkemyra (oppdiktet)", tekst: "En bonde vil dyrke opp 20 dekar myr for å få nok fôr til dyrene. «Uten mer jord må jeg kjøpe fôr utenfra», sier bonden. Naturvernforbundet er imot: «Myra er to meter dyp og holder på karbon og vann.» Kommunen foreslår at bonden heller leier 25 dekar eng som ligger brakk hos naboen. Den ligger tre kilometer unna, så det blir mer kjøring.", fig: () => F.bilde("myr"), Q: `
+Hva er bondens viktigste grunn? # Å få nok eget fôr # Å bli kvitt våt mark|Å få en finere utsikt|Å slippe naboen # Bonden sier at alternativet er å kjøpe fôr.
+Hvilket argument handler om klima? # At myra holder på karbon # At enga ligger brakk|At dyrene trenger fôr|At det er 20 dekar # Når myra dreneres, slipper noe av karbonet ut som CO₂.
+Hva er ulempen ved forslaget fra kommunen? # Det blir lengre å kjøre # Det blir mindre jord|Myra må likevel dreneres|Bonden får ikke lov til å ha dyr # 25 dekar er mer enn 20, men de ligger tre kilometer unna.` }],
+  X: [[12, .7, paaBilde("arealbruk")], [234, .5, paaBilde("myr", ["myrull", "molte", "soldogg", "torvmose", "torv", "tjonn", "leire"])],
+    [345, 1.1, r => { if (r.sjanse(.5)) { const B = r.av([20000, 40000, 50000, 80000]), p = r.av([10, 15, 20, 25]), x = B * p / 100; return regn1(`En fiskebestand er på ${tall(B)} tonn. Den vokser med ${p} % på et år når den ikke fiskes. Hvor mye kan fiskes i året uten at bestanden blir mindre?`, x, "tonn", [R`${tall(p / 100)}\cdot ${tall(B)}\,\text{tonn}=${tall(x)}\,\text{tonn}`], { eks: true, feil: [[B - x, "Da blir nesten hele bestanden fisket. Bare veksten kan tas ut."]], hint: "Du kan bare ta ut det som kommer til." }); } const a = r.av([1200, 1500, 1800, 2400]), y = r.av([350, 400, 500]), x = a * y; return regn1(`${tall(a)} dekar kornjord blir bygd ned. Hvert dekar kunne gitt ${y} kg korn i året. Hvor mange tonn korn mister vi hvert år?`, x / 1000, "tonn", [R`${tall(a)}\cdot ${y}\,\text{kg}=${tall(x)}\,\text{kg}`, R`${tall(x)}\,\text{kg}=${tall(x / 1000)}\,\text{tonn}`], { eks: true, feil: [[x, "Det er i kilogram. 1 tonn er 1 000 kg."]] }); }]],
+  rask: `
+All skog hogges på en gang # flatehogst # tynning|lukket hogst|beite
+Grense for fiske # kvote # fangst|garn|merd
+Torva i myra lagrer # karbon # salt|gull|oksygen
+Stripe langs bekken # kantsone # åker|grøft|merd
+Område som deles i små biter # fragmentering # nydyrking|gjengroing|forvitring
+Jordbruksareal i Norge # ca. 3,5 % # ca. 35 %|ca. 15 %|ca. 50 %`
+});
+
+yf({
+  id: "grunnstoffer", kap: "Gård, skog og hav", navn: "Grunnstoffer og kretsløp", ikon: "🔄", om: "Naturbruk. Karbon, nitrogen, fosfor og andre stoffer livet trenger, og hvordan vi påvirker kretsløpene.",
+  tips: "Hvor er grunnstoffet nå, og hvordan kommer det videre?",
+  F: { ka: () => F.bilde("karbonkretslop", { navn: true }), ni: () => F.bilde("nitrogenkretslop", { navn: true }), fo: () => F.bilde("fosforkretslop", { navn: true }), kr: () => F.tabell([["Grunnstoff", "Del av kroppen (masse)"], ["oksygen O", "65 %"], ["karbon C", "18 %"], ["hydrogen H", "10 %"], ["nitrogen N", "3 %"], ["kalsium Ca", "1,5 %"], ["fosfor P", "1 %"]]) },
+  forklar: () => [
+    { t: "Alt levende er bygd av de samme **grunnstoffene**. De seks viktigste er karbon, hydrogen, oksygen, nitrogen, fosfor og svovel. Oksygen veier mest i kroppen fordi vi består av mye vann.", f: F.tabell([["Grunnstoff", "Del av kroppen (masse)"], ["oksygen O", "65 %"], ["karbon C", "18 %"], ["hydrogen H", "10 %"], ["nitrogen N", "3 %"], ["kalsium Ca", "1,5 %"], ["fosfor P", "1 %"]]) },
+    { t: "Hva gjør de? **Nitrogen** finnes i proteiner og DNA. **Fosfor** finnes i DNA, bein og energistoffet ATP. **Kalium** styrer vannet i plantene. **Magnesium** sitter midt i klorofyllet. **Kalsium** gir sterke bein, og **jern** frakter oksygen i blodet." },
+    { t: "Atomer blir ikke brukt opp. De går i **kretsløp**. Følg karbonet: Planter tar det inn ved fotosyntese, og alt som puster, slipper det ut igjen. Trykk på pilene.", f: F.bilde("karbonkretslop", { utforsk: true }) },
+    { t: "Lufta er 78 % **nitrogen**, men plantene kan ikke bruke gassen direkte. Bakterier i knoller på røttene til kløver, erter og bønner gjør den om til noe plantene kan ta opp. Fabrikker gjør det samme når de lager mineralgjødsel, men bruker mye energi.", f: F.bilde("nitrogenkretslop", { utforsk: true }) },
+    { t: "**Fosfor** går ikke gjennom lufta. Det kommer fra berg og går sakte gjennom jord, planter og dyr. Fosfat til gjødsel hentes fra gruver i få land, og kilden er begrenset. Derfor er det lurt å bruke fosforet i møkk og slam på nytt.", f: F.bilde("fosforkretslop", { utforsk: true }) },
+    { t: "**Vi påvirker kretsløpene.** Når vi brenner olje og kull, flytter vi karbon som har ligget i millioner av år, til lufta. Når vi gjødsler for mye, renner nitrogen og fosfor ut i vann og gir oppblomstring av alger. Når algene råtner, forsvinner oksygenet fra bunnen." },
+    { t: "Jordbruket står for omtrent **10 %** av Norges utslipp av klimagasser (Miljødirektoratet, 2025), mest metan fra kyr og sau og lystgass fra gjødsel. Samtidig lager jordbruket mat, tar vare på landskap, og kan lagre karbon i jorda." },
+    { t: "Karbon til CO₂: Ett karbonatom veier 12, og to oksygenatomer veier 32. 12 kg karbon blir altså 44 kg CO₂. Derfor veier gassen mer enn det som brant: Oksygenet kommer fra lufta.", f: F.steg([R`\text{C}+\text{O}_2\rightarrow\text{CO}_2`, R`12\,\text{kg}+32\,\text{kg}=44\,\text{kg}`, R`\frac{44}{12}\approx 3{,}67`]) }
+  ],
+  Q: `
+1 # Hvilket grunnstoff er det mest av i proteiner, sammenlignet med sukker og fett? # Nitrogen # Karbon ~ Det er i alle tre.|Jern|Kalsium # Sukker og fett består av karbon, hydrogen og oksygen. Proteiner har nitrogen i tillegg.
+1 # Hvilken gass er det mest av i lufta? # Nitrogen # Oksygen ~ Det er ca. 21 %.|Karbondioksid|Hydrogen # Omtrent 78 %.
+1 # Hva trenger plantene fra lufta for å lage sukker? # Karbondioksid # Nitrogengass|Metan|Edelgass # Fotosyntesen gjør karbondioksid og vann til sukker og oksygen.
+12 # Hvilket grunnstoff er det mest av i kroppen din, målt i masse? # Oksygen # Karbon|Kalsium ~ Det er bare rundt 1,5 %.|Nitrogen # Vann er det meste av kroppen, og oksygen er tyngst i vannmolekylet. # Finn det største tallet. # kr
+2 # Hvilken plante har bakterier som binder nitrogen fra lufta? # Kløver # Hvete|Gran|Potet # Bakteriene lever i knoller på røttene. Erter og bønner har også slike.
+2 # Hva skjer når gjødsel renner ut i et vann? # Algene vokser kraftig # Vannet blir helt klart|Fisken får mer oksygen|Vannet fryser fortere # Når algene dør, bruker nedbryterne opp oksygenet på bunnen.
+2 # Hvorfor er det ingen pil fra lufta i dette kretsløpet? # Fosfor finnes ikke som gass i naturen # Tegneren har glemt den|Plantene tåler ikke fosfor|Fosfor er for lett # Fosfor går fra berg til jord, planter og dyr og videre til vann. # Hva er annerledes enn i karbonkretsløpet? # fo
+2 # Hvilke av disse slipper karbon ut i lufta? # Celleånding|Forbrenning av olje # Fotosyntese ~ Den tar karbon inn.|At kalk dannes i havet # Alt som puster, slipper ut CO₂. Forbrenning av olje slipper ut karbon som har vært lagret lenge.
+23 # Hva gjør bakteriene som er merket «denitrifikasjon»? # Gjør nitrat om til nitrogengass # Tar nitrogen fra lufta|Lager proteiner av gass|Spiser planter # Det skjer i våt jord med lite oksygen. Det kan også bli litt lystgass. # Hvilken vei går pila? # ni
+3 # Hvorfor er karbon fra ved noe annet enn karbon fra kull? # Treet tok karbonet fra lufta for noen tiår siden # Ved har ikke karbon|Kull brenner ikke|Karbonet i ved er en annen isotop som er ufarlig # Er skogen like stor etterpå, tas CO₂ opp igjen. Kull har ligget i millioner av år. Men det tar tid før ny skog har vokst opp.
+3 # Hvorfor får bladene til en plante som mangler magnesium, gule felter? # Klorofyllet trenger magnesium # Gule felter er tegn på mye sol|Magnesium er et gult stoff|Planten har fått for mye vann # Magnesium sitter i midten av klorofyllmolekylet. Uten det blir det mindre fotosyntese.
+3 # Hvorfor er mineralgjødsel både nyttig og en utfordring? # Den gir store avlinger, men krever energi og kan renne ut # Den virker ikke på korn|Den gir bare fosfor, aldri nitrogen|Den er forbudt i Norge # Riktig mengde til riktig tid gir mye mat og lite utslipp.
+3 # En ku slipper ut metan. Hvor dannes gassen? # I vomma, av mikrober som bryter ned gras # I lungene, av luft|I huden|I melka # Vomma er uten oksygen. Mikrobene gjør at kua kan leve av gras, som vi ikke kan spise.
+34 # Fosfat til gjødsel er en begrenset ressurs. Hvilket tiltak hjelper mest? # Bruke møkk og slam på nytt # Gjødsle dobbelt i år|La møkka renne ut|Dyrke uten planter # Fosforet er allerede på gården. God fordeling sparer penger og vann.
+4 # En bonde sår kløver sammen med graset. Hvilken fordel gir det? # Mindre behov for nitrogengjødsel # Mer ugress|Dyrere fôr|Mindre protein i fôret # Kløver binder nitrogen og har mye protein. Ulempen kan være at den tåler vinteren dårligere enn graset.
+4 # Hvorfor kan jord som er full av mold, både lagre karbon og gi gode avlinger? # Mold holder på vann og næring og er laget av karbon fra planter # Mold er bare sand|Karbon gjør jorda tørr|Mold stopper alt liv # Halm, røtter og husdyrgjødsel gir mer mold. Mye pløying kan bryte den ned.
+4 # Vannet i en innsjø er blitt grønt om sommeren. Hvilken måling er mest nyttig? # Fosfor i vannet og i bekkene inn # Hvor mange båter som er på vannet | Antall blader på trærne rundt | Hvor dyp innsjøen er midt på # I ferskvann er fosfor ofte det som begrenser algene. Da finner du kilden: åker, kloakk eller annet.
+45 # Hvor mye CO₂ blir det når 3 kg karbon brenner helt? # 11 kg # 3 kg ~ Husk at oksygenet fra lufta også er med.|9 kg|44 kg # 3 · 44/12 = 11 kg.
+5 # En dam med mye døde alger har lite oksygen på bunnen. Hva er rekkefølgen av årsaker? # For mye næring gir alger, og nedbryting bruker opp oksygenet # Algene spiser oksygenet mens de lever|Fisken puster ut for mye nitrogen|Kulde trekker oksygenet ned # Algene lager oksygen mens de lever, men når de råtner, bruker bakteriene det opp.
+5 # To gårder har like mange dyr. A har lagret møkka tett og sprer om våren. B sprer om høsten på bar jord. Hva er mest sannsynlig? # B mister mer nitrogen og fosfor til vann # A mister mest fordi lageret er tett|Begge mister like mye, siden dyretallet er likt|B får høyere avling neste år # Om høsten tar ikke plantene opp næringen, og regnet vasker den ut.
+5 # «Mer CO₂ i lufta er bare bra, for plantene vokser bedre.» Hva mangler i påstanden? # Klimaendringene, som kan gi tørke og flom # At planter ikke bruker CO₂|At CO₂ ikke er en gass|At planter vokser best uten lys # Noen planter kan vokse mer, men varme, tørke og skadedyr kan ta bort gevinsten.`,
+  P: `
+1 # Atomer brukes om igjen i kretsløp. # Atomer forsvinner når planter dør.
+1 # Lufta er mest nitrogen. # Lufta er mest oksygen.
+2 # Bakterier i rotknoller binder nitrogen. # Alle planter kan bruke nitrogengass rett fra lufta.
+2 # For mye gjødsel kan gi algeoppblomstring. # Mer gjødsel er alltid bra for vannet.
+3 # Fosfor går ikke gjennom lufta. # Fosfor er en vanlig gass i lufta.
+3 # Fossilt karbon har vært lagret i millioner av år. # Olje blir dannet på noen få år.
+4 # Mold inneholder karbon. # Mold er bare knust stein.
+4 # Metan fra kyr dannes av mikrober i vomma. # Metan fra kyr dannes i lungene.
+5 # Halvparten så mye næring kan gi mer enn halvparten så lite alger, og må måles. # Alle sjøer reagerer akkurat likt på gjødsel.`,
+  B: `
+1 # kretsløp # at et stoff går rundt og rundt i naturen # =
+1 # fotosyntese # når planter lager sukker av karbondioksid, vann og lys # =
+2 # celleånding # når celler bruker sukker og oksygen til energi # =
+2 # nitrogenfiksering # når bakterier gjør nitrogengass om til noe planter kan bruke # =
+3 # eutrofiering # at et vann får for mye næring # =|overgjødsling
+3 # nedbryter # sopp eller bakterie som bryter ned døde planter og dyr # =|nedbrytere
+4 # lystgass # klimagass som blir dannet når nitrogen omdannes i jorda # =
+4 # sporstoff # grunnstoff som trengs i svært små mengder # =`,
+  R: `
+12 # Følg et karbonatom. Sett i rekkefølge. # CO₂ i lufta | Fotosyntese i graset | Kua spiser graset | Kua puster ut CO₂ # Atomet er det samme, men sitter i ulike stoffer.
+345 # Hva skjer ved overgjødsling? Sett i rekkefølge. # Næring renner ut i vannet | Algene vokser kraftig | Algene dør og synker | Bakterier bryter dem ned | Oksygenet på bunnen blir brukt opp # Til slutt kan fisk og bunndyr dø.`,
+  A: `
+12 # Koble grunnstoffet til jobben. # nitrogen = proteiner | kalsium = bein | jern = blod | magnesium = klorofyll | fosfor = DNA og ATP #
+345 # Koble tiltaket til hva det gjør med kretsløpet. # så kløver = binder nitrogen fra lufta | bruke møkk på nytt = sparer fosfor fra gruver | kantsone = holder næring borte fra vannet | la myra være = holder karbon i torva | drenere våt åker riktig = mindre lystgass #`,
+  Y: `
+23 # Planter får karbon fra [lufta|jorda|vannet] og nitrogen fra [jorda|sola|steinen]. # Karbon kommer inn gjennom bladene, og nitrat og ammonium gjennom røttene.
+45 # Når algene råtner, bruker bakterier opp [oksygenet|fosforet|saltet]. Da kan [fisk og bunndyr|fugler|elver] dø. # Bunnen får ikke påfyll av oksygen fra overflaten.`,
+  M: `
+34 # Trykk på det som **øker** mengden karbon i lufta. # Skogen vokser. | *Kull brennes i et kraftverk. | Torv blir dannet i ei myr. | *Myra blir drenert. # De to andre lagrer karbon.`,
+  S: [{ g: "123", sp: "Hvilket kretsløp hører det til?", k: ["Karbon", "Nitrogen"], hint: "Handler det om CO₂, eller om gjødsel og proteiner?", t: `
+0 # Fotosyntese
+0 # Forbrenning av bensin
+0 # Celleånding
+0 # Olje blir dannet
+1 # Rotknoller på kløver
+1 # Nitrat i jorda
+1 # Lystgass fra gjødsel
+1 # Bakterier som lager ammonium` },
+    { g: "345", sp: "Gir tiltaket mindre utslipp til luft, mindre til vann, eller begge deler?", k: ["Luft", "Vann", "Begge"], hint: "Tenk på gass og på avrenning.", t: `
+0 # Elektrisk traktor
+0 # Tak over lageret for møkk # det slipper ut mindre gass
+0 # Fôr som gir mindre metan
+1 # Kantsone langs elva
+1 # Fangdam i bekken
+2 # Riktig mengde gjødsel
+2 # Spre møkk når plantene vokser` }],
+  X: [[123, .8, paaBilde("karbonkretslop")], [234, .7, paaBilde("nitrogenkretslop")], [345, .6, paaBilde("fosforkretslop")],
+    [345, 1.1, r => { if (r.sjanse(.5)) { const m = r.av([6, 12, 24, 30, 60, 120]), x = m * 44 / 12; return regn1(`Ei myr mister ${m} kg karbon når den blir drenert. Alt blir til CO₂. Hvor mye CO₂ er det?`, x, "kg", [R`\frac{44}{12}\cdot ${m}\,\text{kg}=${sg(x)}\,\text{kg}`], { feil: [[m, "Oksygenet fra lufta kommer i tillegg."], [m * 12 / 44, "Snu brøken: CO₂ veier mer enn karbonet."]] }); } const m = r.av([50, 60, 70, 80]), [navn, p] = r.av([["oksygen", 65], ["karbon", 18], ["nitrogen", 3], ["kalsium", 1.5]]), x = m * p / 100; return regn1(`En kropp på ${m} kg er ${tall(p)} % ${navn}. Hvor mange kilogram er det?`, x, "kg", [R`${tall(+(p / 100).toFixed(4))}\cdot ${m}\,\text{kg}=${tall(+x.toFixed(3))}\,\text{kg}`], { eks: Number.isInteger(x * 100) }); }]],
+  rask: `
+Mest av i lufta # nitrogen # oksygen|karbondioksid|argon
+Finnes i alle proteiner # nitrogen # jern|kalsium|klor
+Binder nitrogen fra lufta # kløver # hvete|gran|mose
+For mye næring i vann gir # alger # is|klart vann|mer fisk
+Fosfor kommer opprinnelig fra # berg # lufta|sola|regn
+12 kg karbon blir # 44 kg CO₂ # 12 kg CO₂|32 kg CO₂|4 kg CO₂`
+});
+
+yf({
+  id: "gjodsling", kap: "Gård, skog og hav", navn: "Gjødsling og jord", ikon: "🌱", om: "Naturbruk, og nyttig for alle som arbeider med planter. Jordprøver, riktig mengde gjødsel og friskt vann.",
+  tips: "Hva mangler planten mest, og hva skjer med det som blir til overs?",
+  F: { jo: () => F.bilde("jordsmonn", { navn: true }), av: () => F.tabell([["Nitrogen", "Avling per dekar"], ["0 kg", "250 kg"], ["5 kg", "420 kg"], ["10 kg", "530 kg"], ["15 kg", "560 kg"], ["20 kg", "560 kg"]]), pr: () => F.tabell([["Skifte", "pH", "Fosfor", "Kalium"], ["A", "5,3", "middels", "lavt"], ["B", "6,3", "høyt", "middels"], ["C", "6,2", "lavt", "lavt"]]), ko: () => F.bilde("kompost", { navn: true }) },
+  forklar: () => [
+    { t: "Når du høster korn, gras eller grønnsaker, fjerner du også næring fra åkeren. Derfor må den fylles på. Kunsten er å gi **nok, men ikke for mye**: Det du gir for mye av, koster penger, og kan havne i vannet eller lufta." },
+    { t: "**Jorda** er mer enn underlag. Den holder på vann, luft, næring og enorme mengder liv. En teskje god jord kan ha flere hundre millioner bakterier. Trykk på lagene.", f: F.bilde("jordsmonn", { utforsk: true }) },
+    { t: "Tre bokstaver er viktige på sekken: **N** (nitrogen), **P** (fosfor) og **K** (kalium). Står det 22-3-10, er 22 % av massen nitrogen, 3 % fosfor og 10 % kalium.", f: F.steg([R`40\,\text{kg}\cdot 0{,}22=8{,}8\,\text{kg N}`, R`40\,\text{kg}\cdot 0{,}03=1{,}2\,\text{kg P}`, R`40\,\text{kg}\cdot 0{,}10=4{,}0\,\text{kg K}`]) },
+    { t: "**Minimumsloven:** Det stoffet det er minst av i forhold til behovet, bestemmer veksten. Mangler planten kalium, hjelper det ikke å gi mer nitrogen. Tenk på en tønne av planker: Vannet når bare så høyt som den korteste planken." },
+    { t: "Avlingen øker mest av de første kiloene. Så flater den ut. Det siste kiloet kan koste mer enn det gir, og renner lettere ut. Se på tabellen: Fra 15 til 20 kg nitrogen skjer det ingenting.", f: F.tabell([["Nitrogen", "Avling per dekar"], ["0 kg", "250 kg"], ["5 kg", "420 kg"], ["10 kg", "530 kg"], ["15 kg", "560 kg"], ["20 kg", "560 kg"]]) },
+    { t: "**pH i jorda** avgjør hvor lett plantene får tak i næringen. De fleste kulturplanter liker pH mellom 6 og 6,5. Er jorda for sur, sprer bonden **kalk**. Blåbær og rododendron liker derimot sur jord. En jordprøve viser hva som trengs.", f: F.tabell([["Skifte", "pH", "Fosfor", "Kalium"], ["A", "5,3", "middels", "lavt"], ["B", "6,3", "høyt", "middels"], ["C", "6,2", "lavt", "lavt"]]) },
+    { t: "**Husdyrgjødsel** og kompost er næring på nytt. De gir også mold. Men de må spres når plantene vokser. Nye regler fra 2025 setter frister for når møkka kan spres, og grensen for fosfor per dekar blir strengere fram mot 2033.", f: F.bilde("kompost", { utforsk: true }) },
+    { t: "**HMS:** Møkk i en tank eller kjeller lager gasser. **Hydrogensulfid** kan slå ut et menneske på sekunder, og gassen kan ikke alltid luktes. Gå aldri ned i en gjødseltank, og luft godt når møkka røres. Faller noen om, skal du **ikke** gå etter. Ring 113 og 110. Mange er døde fordi de ville hjelpe." }
+  ],
+  Q: `
+1 # Hva står N, P og K for? # Nitrogen, fosfor og kalium # Natrium, fosfor og kalsium ~ Na er natrium, og Ca er kalsium.|Nikkel, platina og krypton|Næring, plante og korn # K kommer av det latinske ordet kalium.
+1 # Hvorfor må åkeren få påfyll av næring? # Avlingen tar med seg næring bort # Regnet spiser jorda|Plantene lager for mye næring|Jorda blir for tung # Alt vi høster, inneholder grunnstoffer fra jorda.
+1 # Hva brukes kalk til i jordbruket? # Gjøre jorda mindre sur # Gjøre jorda surere|Farge kornet|Drepe alle bakterier # Kalk er basisk og hever pH.
+12 # Hvilket lag er mørkest og har mest liv? # Humuslaget # Berggrunnen|Løs stein|Undergrunnsjorda # Der brytes døde planter og dyr ned. # Se øverst i figuren. # jo
+2 # En sekk er merket 22-3-10. Hva er det mest av i sekken? # Nitrogen # Fosfor|Kalium|Kalsium # Første tall er nitrogen: 22 % av massen.
+2 # Hvilket skifte bør kalkes? # A # B|C|Ingen av dem # pH 5,3 er for surt for de fleste kulturplanter. # Hvilken pH er lavest? # pr
+2 # Hva sier minimumsloven? # Det stoffet planten mangler mest, bestemmer veksten # Planter trenger minst mulig av alt|Den minste planten vokser fortest|Du skal alltid gi minst mulig vann # Mer av alt det andre hjelper ikke når ett stoff mangler.
+2 # Når bør husdyrgjødsel spres? # Når plantene vokser og kan ta den opp # På frossen mark ~ Da renner den ut når det tiner.|Rett før et kraftig regnvær|Midt på vinteren # Da blir mest mulig av næringen til avling.
+23 # Hvor mye mer avling får du når du går fra 15 til 20 kg nitrogen? # Ingenting # 5 kg|30 kg|560 kg # 560 − 560 = 0. De siste 5 kiloene er bortkastet og kan gi avrenning. # Sammenlign de to nederste radene. # av
+3 # Hvorfor gir skifte B god vekst uten ekstra fosfor? # Jorda har høyt innhold fra før # Planter trenger ikke fosfor|pH er for lav til at det virker|Fosfor kommer fra lufta # Å gi mer av noe jorda har nok av, gir ikke mer avling. # Se etter ordet «høyt». # pr
+3 # Hvorfor er kompost med bare gras ofte illeluktende? # Den har lite luft, så bakterier uten oksygen tar over # Gras er giftig|Kompost skal alltid lukte vondt|Bakteriene fryser # Bland inn tørt, brunt materiale som flis og løv, og vend komposten. # Hva trenger bakteriene? # ko
+3 # Hvorfor kan for mye nitrogen gi korn som legger seg? # Stråene blir lange og svake # Kornet blir for tungt av regn|Røttene forsvinner|Kornet blir til gras # Da er det vanskelig å treske, og kornet kan bli mugget.
+3 # En traktor kjører på våt jord. Hvorfor kan det senke avlingen i flere år? # Jorda blir pakket, og røttene får lite luft # Jorda blir for varm av dekkene|Dekkene tar med seg næringen|Traktoren gjør jorda sur # Porene med luft og vann klemmes sammen. Vent til jorda er tørr, eller bruk brede dekk med lavt trykk.
+34 # Hva er best i åkeren etter høsting for å hindre utvasking? # Så en fangvekst som tar opp næring # La jorda ligge naken hele vinteren|Spre ekstra gjødsel sent på høsten|Pløye langs bratte bakker nedover # Fangveksten holder på nitrogenet og beskytter jorda mot regn.
+4 # En gård har mye møkk og høyt fosfor i jorda. Naboen dyrker korn uten dyr. Hva er den beste løsningen? # Selge eller bytte møkk til naboen # Spre alt på den nærmeste åkeren|Brenne møkka|Tømme den i bekken # Da får naboen fosfor og mold, og det blir mindre avrenning.
+4 # Hvorfor er en fangdam i en bekk nyttig? # Jord og fosfor synker til bunns før vannet renner videre # Den gjør vannet varmere til fisk | Den gir bonden mer regn | Den stopper alle planter # Mest fosfor er festet til jordpartikler. Dammen må tømmes av og til.
+4 # To like planter får samme gjødsel, men i ulik jord: pH 5 og pH 6,5. Den i sur jord blir mindre. Hva er en god forklaring? # Næringen er vanskeligere å ta opp ved lav pH # Sur jord har ikke vann|Planter tar bare opp næring om natta|Lav pH gir for mye fosfor # Fosfor bindes lettere til andre stoffer i sur jord. Kalking løser det ofte.
+45 # En kollega faller om ved en gjødselkum. Hva gjør du? # Holder meg unna og ringer 113 og 110 # Klatrer ned og drar kollegaen opp ~ Gassen kan slå deg ut på sekunder.|Holder pusten og hopper ned|Venter til gassen har luftet seg ut, og går ned # Redning i kum krever åndedrettsvern og opplæring. Å ringe raskt er det som hjelper.
+5 # Åker 1 får 10 kg N og gir 530 kg. Åker 2 får 15 kg N og gir 560 kg. Nitrogen koster 20 kr per kg, og korn selges for 4 kr per kg. Hva lønner seg best? # 10 kg, for de siste 5 kiloene gir bare litt mer # 15 kg, for mest avling er alltid best | Begge er like, for prisen er den samme | Ingen av dem, for 0 kg er billigst # 5 kg N koster 100 kr og gir 30 kg korn, altså 120 kr. Differansen er bare 20 kr, og da kommer arbeid og fare for avrenning i tillegg.
+5 # Jordprøven viser lavt kalium, men avlingen er god. Hva bør du gjøre? # Følge med, og gi litt kalium til neste vekst # Gi så mye nitrogen som mulig|Slutte med jordprøver|Kalke dobbelt # Avlingen fjerner kalium hvert år, så jorda blir fattigere. Ta ny prøve etter noen år.
+5 # Du skal undersøke om kompost gir bedre vekst enn mineralgjødsel. Hva er den viktigste regelen? # Alt annet må være likt, og hver gruppe må ha flere planter # Alle plantene må få ulik mengde vann|Bare én plante i hver gruppe, så går det fortere|Kompostplantene bør stå i mest sol # Gi også lik mengde nitrogen, ellers måler du mengden, ikke typen.`,
+  P: `
+1 # NPK er nitrogen, fosfor og kalium. # NPK er natrium, platina og krypton.
+1 # Kalk hever pH i jorda. # Kalk gjør jorda surere.
+2 # For mye gjødsel kan renne ut i vannet. # Ekstra gjødsel blir bare liggende til neste år.
+2 # En jordprøve viser hva jorda mangler. # Du kan se med øyet om jorda mangler kalium i dag.
+3 # Mer nitrogen hjelper ikke når planten mangler kalium. # Mangel på ett stoff kan alltid dekkes med mer av et annet.
+3 # Møkk kan lage farlige gasser. # Gass fra møkk er ufarlig så lenge du holder deg i ro.
+4 # Den siste delen av gjødselen gir minst ekstra avling. # Avlingen øker like mye for hvert kilo gjødsel.
+4 # Fangvekster tar opp næring om høsten. # Naken jord holder best på næringen om vinteren.
+5 # Et godt forsøk har like forhold og flere planter. # Én plante er nok til å vise hva som er best.`,
+  B: `
+1 # mineralgjødsel # gjødsel laget i fabrikk # =|kunstgjødsel
+1 # husdyrgjødsel # møkk og urin fra dyr # =
+2 # kompost # rester av planter som er brutt ned til jord # =
+2 # jordprøve # prøve som viser pH og næring i jorda # =
+3 # avrenning # at vann tar med seg jord og næring ut av åkeren # =
+3 # fangvekst # plante som sås for å holde på næring om høsten # =
+4 # hydrogensulfid # svært giftig gass fra møkk # =
+4 # jordpakking # at tunge maskiner trykker sammen jorda # =`,
+  R: `
+12 # Lag gjødslingsplan. Sett i rekkefølge. # Ta jordprøver | Finn hva jorda mangler | Beregn mengden | Spre når plantene vokser | Mål avlingen # Resultatet hjelper deg neste år.
+345 # Sett lagene i jorda fra **øverst** til **nederst**. # humuslag | matjord | undergrunnsjord | løs stein | berggrunn # Jo lenger ned, jo mindre liv og mold.`,
+  A: `
+12 # Koble stoffet til hva det er viktigst for i planten. # nitrogen = blader og grønnfarge | fosfor = røtter og energi | kalium = vannbalanse | kalk = riktig pH #
+345 # Koble problemet til tiltaket. # sur jord = kalk | næring som renner ut = kantsone og fangvekst | pakket jord = lavere trykk i dekkene | for lite mold = husdyrgjødsel og halm | gass ved røring av møkk = god lufting og avstand #`,
+  Y: `
+23 # Møkk bør spres når plantene [vokser|er høstet|er frosset], for da tar de opp [næringen|luften|kalken]. # Ellers kan regnet vaske den ut.
+45 # En sekk på 500 kg merket 22-3-10 inneholder [110 kg|22 kg|220 kg] nitrogen og [15 kg|3 kg|150 kg] fosfor. # 0,22 · 500 = 110 og 0,03 · 500 = 15.`,
+  M: `
+34 # Trykk på det som gir **størst fare for avrenning**. # Han sår kløver om våren. | *Hun sprer møkk på frossen mark. | De har gras langs bekken. | *Han pløyer bratt jord om høsten. # Naken og frossen jord tar ikke imot vannet.`,
+  S: [{ g: "123", sp: "Gir det mer eller mindre næring i vannet?", k: ["Mer", "Mindre"], hint: "Blir næringen i jorda, eller renner den ut?", t: `
+0 # Gjødsling rett før styrtregn
+0 # Naken jord om vinteren
+0 # Lekkasje fra gjødsellageret
+0 # Dobbelt så mye som planten trenger
+1 # Kantsone langs bekken
+1 # Fangvekst om høsten
+1 # Riktig mengde etter jordprøve
+1 # Fangdam` },
+    { g: "345", sp: "Mineralgjødsel eller husdyrgjødsel?", k: ["Mineral", "Husdyr"], hint: "Hvem er laget i fabrikk, og hvem gir mold?", t: `
+0 # Nøyaktig innhold på sekken
+0 # Lett å spre jevnt
+0 # Lages med mye energi
+1 # Gir mold til jorda
+1 # Innholdet varierer og bør måles
+1 # Finnes på gården fra før
+1 # Kan lage hydrogensulfid når den røres` }],
+  X: [[123, .7, paaBilde("jordsmonn", ["humus", "matjord", "under", "forvitret", "berg", "mark"])], [12, .5, paaBilde("kompost")],
+    [2345, 1.5, r => { const [m, N, P, K] = r.av([["22-3-10", 22, 3, 10], ["18-3-15", 18, 3, 15], ["12-4-18", 12, 4, 18], ["25-2-6", 25, 2, 6]]), v = r.av([20, 30, 40, 50, 60]), k = r.hel(0, 2), p = [N, P, K][k], n = ["nitrogen", "fosfor", "kalium"][k], x = v * p / 100; return r.sjanse(.6) ? regn1(`Du sprer ${v} kg gjødsel per dekar. Sekken er merket ${m}. Hvor mye ${n} får hvert dekar?`, x, "kg", [R`${tall(p / 100)}\cdot ${v}\,\text{kg}=${tall(+x.toFixed(2))}\,\text{kg}`], { eks: true, feil: [[v * p, "Prosent betyr per hundre. Del på 100."], ...[N, P, K].filter((_, i) => i !== k).map(q => [v * q / 100, "Du brukte feil tall. Rekkefølgen er nitrogen, fosfor, kalium."])], hint: "Rekkefølgen på sekken er N-P-K." }) : (() => { const b = r.av([6, 8, 9, 11, 12]), y = b / (N / 100); return regn1(`Kornet trenger ${b} kg nitrogen per dekar. Gjødselen er merket ${m}. Hvor mange kilogram gjødsel trengs per dekar?`, y, "kg", [R`\frac{${b}\,\text{kg}}{${tall(N / 100)}}=${sg(y)}\,\text{kg}`], { feil: [[b * N / 100, "Du trenger mer gjødsel enn nitrogen, for bare en del av sekken er nitrogen."]], hint: "Del på andelen nitrogen." }); })(); }],
+    [345, .8, r => { const a = r.av([4, 8, 12, 25, 40]), t = r.av([3, 4, 5]), x = a * t; return regn1(`Et jorde er ${a} dekar og skal ha ${t} tonn husdyrgjødsel per dekar. En vogn tar 10 tonn. Hvor mange lass blir det?`, Math.ceil(x / 10), "lass", [R`${a}\cdot ${t}\,\text{tonn}=${x}\,\text{tonn}`, R`\frac{${x}}{10}=${tall(x / 10)}`], { eks: true, t: x % 10 ? "Del på 10, og rund opp, for det siste lasset må også kjøres." : "Finn totalen, og del på det vogna tar.", hint: "Finn totalen først." }); }]],
+  rask: `
+N på gjødselsekken # nitrogen # natrium|nikkel|neon
+K på gjødselsekken # kalium # kalk|krom|kalsium
+Sur jord får # kalk # eddik|sand|salt
+100 kg av 22-3-10 har # 22 kg nitrogen # 3 kg nitrogen|10 kg nitrogen|35 kg nitrogen
+Møkk spres når # plantene vokser # det er frost|det regner mest|det er vinter
+Farlig gass fra møkk # hydrogensulfid # oksygen|helium|nitrogen`
+});
 }

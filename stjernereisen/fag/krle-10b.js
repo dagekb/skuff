@@ -372,4 +372,300 @@ fast, forenklet bilde # stereotypi # allusjon|symbol|satire
 hinduistisk ord i spill # avatar # ikon|psalme|sabbat
 Aslan ligner på # Jesus # Odin|Buddha|Moses`
 });
+/* ============================== ETISKE IDEER I TRADISJONENE ============================== */
+const GAMLE = { vekt: 3, omv: "Hvem passer dette til?", rader: { jesus: "Jesus", muhammed: "Muhammed", buddha: "Siddharta Gautama (Buddha)", hillel: "Hillel", konf: "Konfucius", nanak: "Guru Nanak", frans: "Frans av Assisi", maim: "Maimonides" }, emner: [
+  { navn: "Hovedtanke", sp: x => `Hva er en viktig etisk tanke hos **${x}**?`, v: { jesus: "elsk din neste som deg selv, og elsk også fiendene dine", muhammed: "ta vare på foreldreløse og fattige, og gi en fast del av det du eier", buddha: "å klamre seg til ting skaper lidelse, og medfølelsen skal gjelde alt som lever", hillel: "det du selv hater, skal du ikke gjøre mot andre: det er kjernen i Toraen", konf: "et godt samfunn begynner med at hver og en fyller rollen sin med respekt", nanak: "arbeid ærlig, del med andre og husk Gud, for alle er like", frans: "lev enkelt, for sola, dyrene og de fattige er søsknene dine", maim: "den beste gaven er å hjelpe noen til å klare seg selv" } },
+  { navn: "Tid og sted", par: "Hvor og når levde de?", sp: x => `Hvor og når levde **${x}**?`, v: { jesus: "i Galilea og Judea på begynnelsen av vår tidsregning", muhammed: "i Mekka og Medina fra rundt 570 til 632", buddha: "i Nord-India og Nepal rundt 400-tallet f.Kr.", hillel: "i Jerusalem, omtrent en generasjon før Jesus", konf: "i Kina på 500-tallet f.Kr.", nanak: "i Punjab fra 1469 til 1539", frans: "i Italia rundt år 1200", maim: "i Spania og Egypt på 1100-tallet" } },
+  { navn: "Begrep", par: "Hvilket begrep er viktig for dem?", sp: x => `Hvilket begrep er viktig hos **${x}**?`, v: { jesus: "agape, kjærlighet som ikke krever noe tilbake", muhammed: "zakat, den faste gaven til dem som trenger det", buddha: "karuna, medfølelse", konf: "ren, menneskelighet", nanak: "seva, å tjene andre uten betaling", maim: "tsedaka, å gi som en plikt til rettferdighet" } }
+] };
+const NYERE = { vekt: 3, omv: "Hvem passer dette til?", rader: { gandhi: "Mahatma Gandhi", khan: "Badshah Khan", king: "Martin Luther King", heschel: "Abraham Joshua Heschel", tutu: "Desmond Tutu", thich: "Thich Nhat Hanh", malala: "Malala Yousafzai", ambedkar: "B. R. Ambedkar", nansen: "Fridtjof Nansen", day: "Dorothy Day" }, emner: [
+  { navn: "Hvem", sp: x => `Hvem var eller er **${x}**?`, v: { gandhi: "hindu og leder for ikkevoldskampen mot britisk styre i India", khan: "pashtunsk muslim som samlet en ubevæpnet «hær» på 1930-tallet", king: "baptistprest og leder for borgerrettsbevegelsen i USA", heschel: "rabbiner som gikk i demonstrasjonstog i Selma i 1965", tutu: "anglikansk erkebiskop i Sør-Afrika", thich: "buddhistmunk fra Vietnam som arbeidet mot krigen", malala: "muslimsk aktivist fra Pakistan og den yngste som har fått Nobels fredspris", ambedkar: "jurist fra en kasteløs familie som ledet arbeidet med Indias grunnlov", nansen: "norsk polfarer og fritenker som hjalp flyktninger over hele Europa", day: "amerikansk katolikk som åpnet hus for hjemløse" } },
+  { navn: "Etisk idé", g: "2345", sp: x => `Hva er en viktig etisk idé hos **${x}**?`, v: { gandhi: "målet kan ikke være godt hvis midlene er onde", khan: "tålmodighet og ikkevold er de sterkeste våpnene en troende kan ha", king: "vi har plikt til å bryte urettferdige lover, åpent og uten vold", heschel: "noen få er skyldige i uretten, men alle har ansvar for den", tutu: "et menneske blir menneske gjennom andre mennesker", thich: "alt henger sammen, så ro i deg selv og fred i verden hører sammen", malala: "skolegang er en rett for hver eneste jente", ambedkar: "kastesystemet må avskaffes, ikke bare gjøres mildere", nansen: "å hjelpe mennesker i nød er den eneste realistiske politikken", day: "vi skal møte den fattige som en gjest, ikke som en sak" } }
+] };
+Object.assign(FIG, {
+  stige: () => F.tabell([["Trinn", "Maimonides om å gi (forenklet)"], ["lavest", "gi, men motvillig"], ["", "gi først når du blir spurt"], ["", "gi før du blir spurt"], ["", "gi uten at noen vet hvem som gir"], ["høyest", "gi arbeid, lån eller opplæring, så han ikke trenger hjelp mer"]]),
+  sammenl: () => F.tabell([["", "Gandhi", "King"], ["tradisjon", "hinduisme", "kristendom"], ["begrep", "ahimsa, å ikke skade", "agape, kjærlighet til alle"], ["metode", "ikkevold", "ikkevold"], ["mål", "frihet fra britene", "like rettigheter"]]),
+  brevet: () => F.kilde("En rettferdig lov stemmer med moralen. En urettferdig lov gjør mennesker mindre verdt. Den som bryter en urettferdig lov, må gjøre det åpent og være villig til å ta straffen.", { slag: "Tankene i et brev fra fengselet, gjengitt med egne ord", hvem: "Martin Luther King, Birmingham", naar: "1963" }),
+});
+tiende({
+  id: "kr10-etiskeideer", navn: "Etiske ideer fra store skikkelser", ikon: "🕊️", om: "Hva Jesus, Muhammed, Buddha, Gandhi, Malala og andre har ment om hvordan vi bør leve.",
+  forklar: () => [
+    { t: "En mann ligger skadet ved veien. To går forbi. Den tredje, som egentlig regnes som en fiende, stopper og hjelper. Jesus fortalte denne historien for å svare på spørsmålet «Hvem er min neste?». Svaret snur spørsmålet: Ikke spør hvem som *fortjener* hjelp. *Vær* en neste. Trykk på bildet.", f: F.bilde("samaritan", { utforsk: true }) },
+    { t: "Nesten alle tradisjoner har en form av **den gylne regel**. Hillel, som var jødisk lærer, sa den slik: Det du selv hater, skal du ikke gjøre mot andre. Konfucius sa nesten det samme flere hundre år tidligere. Det viser at ideer kan ligne uten at begrunnelsen er den samme.", f: F.bilde("gyldenregel", { utforsk: true }) },
+    { t: "Se etter hva som er **drivkraften**. Hos Jesus er det kjærligheten, *agape*, også til fienden. Hos Muhammed er det rettferdighet og ansvar for de svake, gjort til en fast plikt med *zakat*. Hos Buddha er det *medfølelse*, fordi alt som lever, kan lide. Hos Guru Nanak er det *likeverd*, og derfor spiser alle på samme gulv.", f: F.bilde("langar", { utforsk: true }) },
+    { t: "Hva er en god måte å hjelpe på? Den jødiske filosofen **Maimonides** laget en stige på 1100-tallet. Nederst står den som gir motvillig. Øverst står den som hjelper noen til å klare seg selv. Tanken er 800 år gammel, men høres ut som moderne bistand.", f: FIG.stige() },
+    { t: "På 1900-tallet brukte flere troende de gamle ideene i politikk. **Gandhi** bygde på *ahimsa*, å ikke skade. **Badshah Khan**, som var muslim, samlet titusenvis i en hær uten våpen. **King** var prest og lærte av Gandhi. Alle tre mente at ikkevold ikke er det samme som å gi opp. Det er en måte å kjempe på.", f: FIG.sammenl() },
+    { t: "Også folk uten religiøs tro har vært slike skikkelser. **Fridtjof Nansen** var fritenker og fikk Nobels fredspris i 1922 for arbeidet med flyktninger. Han mente at å hjelpe andre både er rett og klokt. Det er lurt å ha med en ikke-religiøs stemme når du sammenligner.", f: F.bilde("samtale", { utforsk: true }) },
+    { t: "**Husk:** En god sammenligning har et felles punkt. Skriv: «*Begge* mener at …, *men* de begrunner det ulikt.» Hold ideen og personen fra hverandre. Store skikkelser hadde også feil, og det er lov å være kritisk til dem." }
+  ],
+  TAB: [GAMLE, NYERE],
+  DEL: [{ g: "12", b: "gyldenregel", k: "kristendom jodedom islam sikhisme" }],
+  B: `agape # kjærlighet som ikke krever noe tilbake
+ahimsa # å ikke skade noe levende
+ubuntu # tanken om at vi blir mennesker gjennom hverandre
+seva # å tjene andre uten betaling i sikhismen
+zakat # den faste gaven til fattige i islam
+tsedaka # å gi til den som trenger det, som en plikt i jødedommen
+diakoni # kirkens arbeid for mennesker som trenger hjelp
+karuna # medfølelse i buddhismen
+ikkevold # å kjempe mot urett uten å skade noen
+sivil ulydighet # å bryte en lov åpent og fredelig fordi den er urettferdig
+den gylne regel # behandle andre slik du selv vil bli behandlet
+forsoning # å bygge opp igjen et forhold etter en konflikt`,
+  T: [{ sp: "Hvilken tradisjon hører begrunnelsen til?", kurver: ["Kristendom", "Islam", "Buddhisme"], hva: ["er en kristen begrunnelse", "er en muslimsk begrunnelse", "er en buddhistisk begrunnelse"], vekt: 2.8, hint: "Se etter ordene: Kristus og nåde, zakat og hadith, eller lidelse og karma.", ting: `0 # «Jeg hjelper fordi Jesus sa at det vi gjør mot de minste, gjør vi mot ham.» # Det står i Matteus 25
+0 # «Jeg tilgir fordi jeg selv er tilgitt.» # Nåden er grunnen til å tilgi
+0 # «Også fienden min er skapt i Guds bilde.» # Tanken om fiendekjærlighet
+0 # «Kjærligheten er større enn både troen og håpet.» # Paulus skriver det i Første Korinterbrev # 2
+1 # «Jeg gir zakat, for formuen er noe Gud har lånt oss.» # Zakat er en av de fem søylene
+1 # «En hadith sier at jeg skal ønske for andre det jeg ønsker for meg selv.» # Hadith er fortellinger om Muhammed
+1 # «Jeg er Guds forvalter på jorda og må ta vare på den.» # Tanken heter khalifa på arabisk # 2
+1 # «I ramadan kjenner jeg sulten til dem som har lite.» # Fasten skal gi medfølelse
+2 # «Alle vesener vil unngå lidelse, akkurat som jeg.» # Medfølelsen gjelder alt som lever
+2 # «Sinne er som å gripe et glødende kull: Du brenner deg selv.» # Bildet er mye brukt i buddhistisk undervisning
+2 # «Jeg øver på vennlighet når jeg mediterer.» # Øvelsen heter metta
+2 # «Det jeg gjør med vond hensikt, setter spor i meg.» # Karma handler om hensikten bak handlingen # 2` },
+  { sp: "Er dette ikkevold slik Gandhi og King mente det?", kurver: ["Ja, ikkevold", "Nei"], hva: ["er ikkevold slik Gandhi og King mente det", "er ikke ikkevold slik Gandhi og King mente det"], fra: 2, vekt: 2.8, hint: "Ikkevold er å kjempe åpent mot urett uten å skade eller hate noen.", ting: `0 # Folk slutter å ta bussen til selskapet behandler alle likt. # Det ble gjort i Montgomery i 1955 og 1956
+0 # Tusenvis går til havet og lager salt selv om det er forbudt. # Saltmarsjen var i 1930
+0 # Elever setter seg ned på gulvet og nekter å gå før de blir hørt. # De protesterer åpent og rolig
+0 # En kvinne nekter å reise seg for en hvit passasjer og blir arrestert. # Rosa Parks gjorde det i 1955
+0 # Demonstranter øver på å ikke slå tilbake. # King holdt kurs i det
+1 # Noen kaster stein på politiet i mørket. # Stein kan skade, og ingen tar ansvar
+1 # Noen bryter en lov i hemmelighet for å tjene penger. # Målet er ikke rettferdighet
+1 # En som ser mobbing, går bort uten å si noe. # Å gjøre ingenting er ikke kamp mot urett
+1 # Noen hacker en politiker og sprer bilder av barna hans. # Uskyldige blir skadet
+1 # En gruppe truer dem som ikke vil bli med i protesten. # Trusler er tvang` }],
+  S: `1 # Den gylne regel finnes i mange tradisjoner. # Den gylne regel finnes bare i kristendommen.
+1 # Gandhi kjempet uten vold. # Gandhi ledet en væpnet hær.
+2 # Zakat er en fast gave til dem som trenger det. # Zakat er en gave man gir til seg selv i ramadan.
+2 # Martin Luther King var prest. # Martin Luther King var den som startet reformasjonen.
+2 # Malala fikk Nobels fredspris i 2014. # Malala fikk Nobels fredspris for en roman om skolen.
+3 # Ikkevold er en aktiv måte å kjempe på. # Ikkevold betyr å godta all urett uten å gjøre noe.
+3 # To personer kan ha samme etiske idé med ulik begrunnelse. # Hvis to personer er enige om hva som er rett, har de samme religion.
+3 # Ubuntu legger vekt på fellesskapet mellom mennesker. # Ubuntu legger vekt på at hver og en klarer seg selv.
+4 # King mente at den som bryter en urettferdig lov, må gjøre det åpent. # King mente at man kan bryte alle lover man ikke liker.
+4 # Ambedkar og Gandhi var uenige om hvordan kasteproblemet skulle løses. # Ambedkar og Gandhi var enige om alt i kampen mot kastesystemet.
+5 # En skikkelse kan ha gode ideer og likevel ha gjort feil. # Hvis en skikkelse har gjort feil, er alle ideene hennes verdiløse.
+5 # Fiendekjærlighet handler om handling, ikke først og fremst om følelser. # Fiendekjærlighet betyr at man må like alt fienden gjør.`,
+  K: `23 # Sett trinnene i Maimonides' stige i rekkefølge fra lavest til høyest. # Gi med sur mine|Gi når noen spør|Gi uten at noen vet hvem du er|Gi noen arbeid så de klarer seg selv # Den høyeste hjelpen gjør at det ikke trengs mer hjelp. # Maimonides hadde egentlig åtte trinn. Dette er fire av dem.
+34 # Sett skikkelsene i rekkefølge etter når de levde. Den eldste først. # Siddharta Gautama|Jesus|Muhammed|Guru Nanak|Mahatma Gandhi # Buddha levde flere hundre år før vår tidsregning. # Omtrent 400-tallet f.Kr., 1. århundre, 600-tallet, 1500-tallet og 1900-tallet.
+45 # Sett delene i en god sammenligning av Gandhi og King i rekkefølge. # Presentere spørsmålet: Når er det rett å bryte loven?|Forklare Gandhis syn|Forklare Kings syn|Vise likheter og forskjeller|Vurdere styrker og svakheter ved ideene # Først må leseren vite hva du sammenligner. # Vurderingen kommer etter at begge synene er forklart.`,
+  L: `12 # Å gi zakat er en plikt i [islam|buddhismen|sikhismen]. Å tjene andre uten betaling heter [seva|hajj|samsara] i sikhismen. # I gurdwaraen lager frivillige mat til alle.
+34 # Både Hillel og Konfucius sa den gylne regel som et forbud: Gjør [ikke|alltid|kanskje] mot andre det du selv [hater|elsker|glemmer]. Jesus sa den som et [påbud|forbud|spørsmål]. # Den positive formen krever at du *gjør* noe.
+45 # [Begge|Ingen av dem|Bare den ene] kjempet uten vold, [men|fordi|altså] Gandhi bygde på *ahimsa* og King på *agape*. # «Begge … men …» er en god mal for sammenligning.`,
+  M: `34 # Merk setningene som viser at hjelperen har **respekt** for den som får hjelp. # *Hun spør hva han trenger.|Hun legger ut bildet hans på nettet.|*De spiser ved samme bord.|Hun forventer at han takker hver dag.|*Han får være med og bestemme. # Maimonides, Dorothy Day og sikhenes langar har det til felles at mottakeren ikke skal ydmykes. # Hvem har makten i hver av setningene?`,
+  P: [{ g: "345", tittel: "En hær uten våpen", tekst: `Pashtunene bor i fjellene mellom Afghanistan og Pakistan. På 1930-tallet hadde de ry for å være stolte krigere. Da Badshah Khan ba dem slåss mot britene uten våpen, trodde mange at han var gal.
+
+Khan var troende muslim. Han sa at han ga dem et våpen politiet ikke kunne stå imot: *tålmodighet og rettferd*. Det var profetens våpen, mente han. Titusenvis avla ed på ikke å bruke vold og ikke ta hevn. De bygde skoler, også for jenter.
+
+I 1930 skjøt soldater mot ubevæpnede demonstranter i Peshawar. Mange døde. En gruppe indiske soldater nektet å skyte på dem.
+
+Khan og Gandhi ble nære venner. Den ene var muslim, den andre hindu.`, sp: `Hva begrunnet Khan ikkevold med? # Islam og profetens eksempel # At britene hadde flere soldater enn dem|At pashtunene var dårlige til å slåss|At Gandhi hadde bestemt det # Han kalte tålmodighet og rettferd for profetens våpen.
+Hvilken fordom utfordrer teksten? # At muslimer og krigerfolk ikke driver med ikkevold # At britene styrte i India|At fjellfolk bor høyt over havet|At skoler er viktige for jenter # Eksemplet viser mangfoldet i islam og i historien.
+Hvorfor er det viktig at noen soldater nektet å skyte? # Ikkevolden påvirket også motparten # Det viser at soldatene var redde for mørket|Det viser at demonstrantene hadde våpen|Det gjorde at britene dro neste dag # Ikkevold skal vekke samvittigheten hos dem som ser uretten.
+Hva hadde Gandhi og Khan **ulikt**? # Religionen de begrunnet det med # Synet på vold|Motstanden mot britisk styre|Ønsket om rettferdighet # Metoden var den samme, men begrunnelsen kom fra to tradisjoner.` },
+  { g: "45", tittel: "Brevet fra fengselet", fig: "brevet", tekst: `I 1963 satt Martin Luther King i fengsel fordi han hadde ledet en forbudt demonstrasjon. Åtte hvite religiøse ledere skrev i avisen at han burde vente og bruke domstolene.
+
+King svarte med et langt brev. Han skrev at det er lett å si «vent» når man ikke selv blir rammet. Han skilte mellom to slags lover. Lover om hvor svarte kunne sitte, var urettferdige, for de var laget av et flertall for å holde et mindretall nede.
+
+Men han advarte også: Den som bryter en lov i skjul, skaper kaos. Den som bryter den åpent og tar straffen, viser respekt for loven.`, sp: `Hvem var uenige med King i denne saken? # Religiøse ledere som mente han burde vente # Fagforeninger som ville ha høyere lønn|Svarte studenter som ville bruke vold|Politifolk som ville bli med i marsjen # Også folk med samme religion som King var uenige med ham.
+Hva er kriteriet for en **urettferdig** lov hos King? # At den gjør noen mindre verdt enn andre # At den er gammel og vanskelig å lese|At den er vedtatt av få politikere|At den koster staten mye penger # Loven rammet et mindretall som ikke hadde fått være med og bestemme.
+Hvorfor må lovbruddet skje åpent, ifølge King? # Det viser respekt for loven som ordning # Da slipper man å bli straffet|Da blir det lettere å tjene penger|Da vet ingen hvem som gjorde det # Han ville forandre loven, ikke avskaffe alle lover.
+Hva er det beste **motargumentet** mot King? # Hvem skal avgjøre hvilke lover som er urettferdige? # Fengselet han satt i, var for kaldt og trangt|Brevet hans var for langt for en avis|Ingen lover kan noen gang bli endret # Hvis alle følger sin egen samvittighet, kan også folk med dårlige mål bryte loven. King svarer med kravene om åpenhet og at loven rammer et mindretall.` }],
+  Q: `1 # Hva sier **den gylne regel**? # Behandle andre slik du vil bli behandlet # Gi aldri bort noe uten å få betalt|Følg alltid den som er eldst|Gjør det som gir mest gull # Regelen finnes i mange religioner og i humanismen.
+1 # Hva handler fortellingen om den barmhjertige samaritan om? # Å hjelpe den som trenger det # Å finne veien til tempelet|Å tjene penger på reise|Å feire en god høst # Den som hjalp, kom fra en gruppe som tilhørerne til Jesus så ned på. # Se hva mannen med eselet gjør. # b:samaritan
+1 # Hva kjempet Malala Yousafzai for som barn? # At jenter skulle få gå på skole # At barn skulle få stemme ved valg|At skoledagen skulle bli kortere|At alle skulle lære urdu # Hun ble skutt i 2012, overlevde og fortsatte kampen.
+1 # Hva betyr **ikkevold**? # Å kjempe uten å skade noen # Å aldri si imot noen|Å la de sterkeste bestemme|Å bruke vold bare om natten # Gandhi, King og Badshah Khan er kjente for det.
+1 # Hvilken religion hadde Guru Nanak som grunnlegger? # sikhismen # jødedommen|buddhismen|taoismen # Han levde i Punjab på 1400- og 1500-tallet og lærte at alle er like for Gud.
+1 # Hva kalles kirkens arbeid for mennesker som trenger hjelp? # diakoni # dogme|liturgi|misjon # Ordet kommer fra gresk og betyr tjeneste.
+2 # Hva betyr **ahimsa**, som var viktig for Gandhi? # Å ikke skade noe levende # Å fortelle sannheten på bønnemøter|Å be fem ganger om dagen|Å gi bort alt man eier # Ordet finnes i hinduismen, buddhismen og jainismen.
+2 # Hva betyr **ubuntu** hos Desmond Tutu? # Vi blir mennesker gjennom hverandre # Den sterkeste overlever|Alt er forutbestemt|Bare de rike kan hjelpe # Tutu brukte tanken da han ledet sannhetskommisjonen etter apartheid.
+2 # Hva mente Buddha er årsaken til lidelse? # At vi klamrer oss til ting # At gudene er sinte på oss|At noen er født i feil land|At vi mediterer for mye # Det er den andre av de fire edle sannhetene.
+2 # Hvilken etisk tanke er sentral i **islam**, ifølge en kjent hadith? # Å ønske det samme for andre som for seg selv # Å trekke seg helt bort fra samfunnet|Å unngå å snakke med fremmede|Å la være å arbeide på fredager # Hadithen handler om hva som gjør troen hel.
+2 # Hvorfor er **Fridtjof Nansen** med i en liste over etiske forbilder uten religiøs tro? # Han var fritenker og reddet mange flyktninger # Han gikk over isen til Nordpolen i bønn|Han startet Human-Etisk Forbund i 1956|Han skrev den første boka om humanisme # Nansenpasset ga flyktninger uten statsborgerskap et gyldig dokument. I 1922 fikk han fredsprisen.
+2 # Hva mente Konfucius at et godt samfunn bygger på? # Respekt i forholdet mellom mennesker # Strenge straffer for alle feil|At alle lever hver for seg|Bønn til én gud # Han snakket om fem forhold, som forelder og barn, og venn og venn. Begge har plikter.
+3 # Hva er forskjellen på den gylne regel hos Hillel og hos Jesus? # Hillel sier hva du ikke skal gjøre, Jesus hva du skal gjøre # Hillel gjelder bare voksne, mens Jesus bare snakker til barn|Hillel mener det motsatte av det Jesus mener|Det er ingen forskjell i verken form eller innhold # Den ene er negativt formet, den andre positivt. Den positive krever mer handling.
+3 # Hvorfor mente Gandhi at midlene er like viktige som målet? # Vold ville skapt et samfunn preget av vold # Vold var dyrere enn fredelige møter|Britene hadde forbudt alle slags mål|Målet var uviktig så lenge alle var snille # Han sammenlignet midlet med et frø og målet med et tre: Du høster det du sår.
+3 # Hvorfor ville **ikke** Ambedkar bare gjøre kastesystemet mildere? # Han mente systemet selv var urett # Han mente at kaster var bra for økonomien|Han kom selv fra den øverste kasten|Han ville flytte systemet til England # Han hadde opplevd diskriminering. I 1956 gikk han over til buddhismen sammen med flere hundre tusen.
+3 # I sikhismen spiser alle sammen på gulvet i **langar**. Hvilken etisk idé viser det? # Alle er like mye verdt # Den som gir mest, sitter fremst|Mat er viktigere enn bønn|Bare sikher skal få mat # Fattig og rik, mann og kvinne og folk med ulik tro sitter side om side. # Hvem sitter høyest på bildet? # b:langar
+3 # Hvorfor plasserer Maimonides «gi noen arbeid» høyest på stigen? # Da blir mottakeren fri fra å trenge hjelp # Da slipper giveren å betale noe selv|Da får giveren takk hver eneste dag|Da vet alle hvem som er den rause giveren # Verdigheten til mottakeren er det viktigste. # stige
+3 # Hva er felles for **zakat**, **tsedaka** og **tienden**? # Å gi er en plikt, ikke bare en snill tanke # Man gir bare til sin egen familie|Man gir bare når man har lyst|Man får pengene tilbake etter et år # Tienden var en skatt til kirken der en del gikk til fattige. Tsedaka henger sammen med ordet for rettferd.
+4 # Jesus sier «vend det andre kinnet til». Hvordan tolker tilhengere av **aktiv** ikkevold det? # Som motstand uten å slå tilbake # Som et råd om å la seg mobbe|Som en regel om hvordan man hilser|Som et forbud mot å snakke # Den som slår, mister makten når den andre verken flykter eller slår. Andre kristne har tolket ordene annerledes, og mange mener at selvforsvar kan være rett.
+4 # Hva er en viktig **forskjell** mellom Muhammed og Buddha som etiske lærere? # Muhammed ledet også et samfunn med lover # Buddha var opptatt av fattige, mens Muhammed ikke var det|Buddha skrev Koranen, mens Muhammed skrev Tripitaka|Muhammed levde alene i en skog hele livet # I Medina var Muhammed både religiøs og politisk leder. Buddha ga avkall på makten og ble vandrende lærer.
+4 # Frans av Assisi kalte sola bror og månen søster. Hvordan kan ideen brukes i dag? # Som begrunnelse for å verne naturen # Som bevis for at sola er levende|Som grunn til å slutte å bruke strøm fra sola|Som regel for hvem som arver jord # Pave Frans tok navnet hans og skrev om miljø i brevet *Laudato si'* i 2015.
+4 # Gandhi blir også kritisert, blant annet for tidlige utsagn om afrikanere i Sør-Afrika. Hva er den mest rimelige måten å bruke ham på? # Vurdere ideene kritisk og fortelle om begge sider # Late som om utsagnene ikke finnes, for å beskytte ham|Avvise alt han sa om ikkevold, uansett begrunnelse|Bare bruke skikkelser som aldri har gjort feil # Ingen er feilfri. En idé kan være god selv om personen sviktet den, men feilene hører med.
+4 # Heschel, en rabbiner, sa at det var som om beina hans ba da han gikk i demonstrasjonstog med King. Hva mente han? # Å kjempe for rettferd er en form for bønn # Han hadde vondt i føttene etter turen|Man må gå for at Gud skal høre|Bønner er unødvendige for jøder # Bildet viser at tro og handling henger sammen, og at jøder og kristne kjempet side om side.
+4 # Hva er **likt** i begrunnelsen til Tutu og til Thich Nhat Hanh? # Mennesker hører sammen med hverandre # Bare kristne kan oppnå fred|Naturen er viktigere enn mennesker|Historien går i sirkel # Tutu snakker om ubuntu, Thich Nhat Hanh om at alt henger sammen. Den ene var kristen og den andre buddhist.
+5 # «Alle store religiøse ledere mente egentlig det samme.» Hva er den beste vurderingen? # De ligner i flere normer, men begrunnelser og mål er ulike # Det stemmer, for alle sa den gylne regel med nøyaktig de samme ordene|Det er helt feil, for ingen av dem snakket om medfølelse|Det kan ikke vurderes, for ingen av dem er i live # Påstanden er for enkel. Buddha snakker om å slippe ut av gjenfødslene, Jesus om Guds rike, og Muhammed om å leve i lydighet mot Gud.
+5 # Er tilgivelse alltid rett? Hvilket svar viser best at du ser et **dilemma**? # Tilgivelse kan gi fred, men ingen kan kreve den av et offer # Ja, for alle religioner sier at man skal tilgi med en gang|Nei, for den som tilgir, er alltid den svakeste|Det spørs hvor mange som ser på når det skjer # Tutu mente at det ikke finnes noen framtid uten tilgivelse. Kritikere mente at noen ofre følte seg presset.
+5 # Nansen mente at det er klokt å hjelpe flyktninger, også for oss selv. Hva slags begrunnelse er det? # En som viser til følgene # En som viser til en hellig bok|En som viser til en ed|En som viser til karma # Han argumenterte også med medmenneskelighet. Begrunnelser kan kombineres.
+5 # En klasse skal velge ett forbilde for skolen. Hvilket argument er **etisk** og ikke bare praktisk? # «Hun sto opp for andre, selv om det kostet henne mye.» # «Vi har allerede en plakat av henne.»|«Navnet hennes er lett å uttale.»|«Hun har samme bursdag som skolen.» # Et etisk argument peker på en handling eller egenskap som er verdt å følge.
+5 # Hva er mest krevende ved å bruke Buddhas tanke om medfølelse med **alt** levende i dag? # Den utfordrer hvordan vi behandler dyr # Den gjelder bare for munker i Tibet|Den er oversatt feil til norsk|Den krever at alle går barbeint # Buddhister er selv uenige: Noen er vegetarianere, andre spiser kjøtt.`,
+  RA: `å ikke skade # ahimsa # zakat|seva|agape
+bli menneske gjennom andre # ubuntu # ahimsa|dogme|karma
+tjene uten betaling # seva # hajj|sabbat|nirvana
+fast gave i islam # zakat # tsedaka|diakoni|seva
+fast gave i jødedommen # tsedaka # zakat|langar|dana
+kjærlighet uten krav # agape # askese|avlat|ahimsa
+kirkens hjelpearbeid # diakoni # liturgi|dogmatikk|kanon
+jenters skolegang # Malala # Hillel|Nansen|Frans
+saltmarsjen # Gandhi # King|Tutu|Buddha
+sola er en bror # Frans # Hillel|Khan|Konfucius
+hær uten våpen # Badshah Khan # Nansen|Konfucius|Heschel`
+});
+/* ============================== FILOSOFER OG ETISKE SPØRSMÅL ============================== */
+const ETN = ["pliktetikk", "konsekvensetikk", "dygdsetikk", "nærhetsetikk"];
+const ETH = ["Pliktetikken spør: Hva er rett i seg selv? Kan dette bli en regel for alle?", "Konsekvensetikken spør: Hva blir følgene, og for hvor mange?", "Dygdsetikken spør: Hva ville et klokt og godt menneske gjort?", "Nærhetsetikken spør: Hva trenger den jeg står overfor?"];
+/* sak # plikt # konsekvens # dygd # nærhet */
+const SAKER = R(`En elev finner oppgavene til eksamen på et bord. # Juks er galt, også når ingen oppdager det. # Hvis oppgavene spres, mister karakterene verdi for alle. # Et ærlig menneske leverer dem uten å nøle lenge. # Læreren som glemte dem, stoler på meg.
+En venn sier i fortrolighet at hun skader seg selv. # Jeg har plikt til å verne liv, også når jeg har lovet å tie. # Sjansen for at hun får hjelp, er størst hvis en voksen får vite det. # Det krever mot å si fra, og mot er en god egenskap. # Hun viste meg sårbarheten sin, og da har jeg fått et ansvar for henne.
+En butikk selger klær som er sydd av barn. # Barn skal aldri brukes som middel for at andre skal få billige klær. # Vi må undersøke om en boikott hjelper barna eller gjør dem fattigere. # Et rettferdig menneske bryr seg om hvor tingene kommer fra. # Jeg ser for meg jenta ved symaskinen og kan ikke late som ingenting.
+En bil uten sjåfør må svinge til høyre eller venstre. # Det er galt å programmere en bil til å velge ut noen som skal ofres. # Bilen bør svinge dit færrest blir skadet. # Ingeniørene må ha klokskap nok til å ta i bruk bilen først når den er trygg. # De som sitter i bilen, har lagt livet sitt i hendene på dem som lagde den.
+En klasse vil ta opp en lærer med mobilen for moro skyld. # Man skal ikke bruke et annet menneske som underholdning. # Læreren kan miste jobben, og ingen tør å prøve noe nytt i timene. # Et rettferdig menneske ler ikke av noen som ikke kan svare. # Se på ansiktet hennes når hun oppdager det: Der ligger svaret.
+Kommunen vil bygge vindmøller i et område med reinbeite. # Urfolk har rettigheter som ikke kan veies bort. # Fornybar strøm til mange må veies mot skaden på reindriften. # Gode ledere viser måtehold og hører på alle før de velger. # Vi må sette oss ned med familiene som mister beitet, og se dem.
+Bestemor med demens spør etter mannen sin, som er død. # Det er en plikt å snakke sant, også når det er ubehagelig. # Sannheten gir henne ny sorg hver dag uten at hun husker den. # Et godt menneske finner en varsom måte å være ærlig på. # Jeg holder hånden hennes og kjenner etter hva hun trenger akkurat nå.
+En influenser får betalt for å anbefale en krem hun ikke har prøvd. # Å lure noen er galt, uansett hvor mye man tjener på det. # Mange kan få utslett og tape penger på rådet hennes. # Hun bør spørre seg om hun er blitt en det går an å stole på. # Hver følger er et menneske som har gitt henne sin tillit.
+Du kan bruke en KI til å skrive hele innleveringen. # Hvis alle gjorde det, ville ordet innlevering miste meningen. # Du lærer mindre, og det blir vanskeligere for deg senere. # Flid er en egenskap som bare vokser når du øver. # Læreren leser teksten for å hjelpe akkurat deg.
+En rik turist får et barn i gata til å bære koffertene. # Et menneske har verdighet og ikke en pris. # Pengene kan gi familien mat, men også holde barnet borte fra skolen. # En gavmild person hjelper uten å gjøre seg stor. # Barnet ser opp på meg, og jeg må svare på det blikket.
+Et sykehus har én ledig plass og to pasienter. # Alle skal behandles etter den samme regelen, uansett hvem de er. # Plassen bør gå til den som har størst nytte av den. # Legen trenger klokskap til å bruke reglene riktig i akkurat dette tilfellet. # Den som må vente, må bli møtt og få en forklaring av noen som ser ham.
+En klubb vil kutte ut en spiller som ofte kommer for sent. # Regelen er kjent og må gjelde likt for alle på laget. # Laget kan spille bedre, men han kan miste det eneste stedet han har venner. # Tålmodighet og rettferdighet er egenskaper en god trener øver på. # Noen må spørre ham hvordan han egentlig har det.
+En familie vurderer å slutte å spise kjøtt. # Dyr har egenverdi og skal ikke behandles som ting. # Mindre kjøtt gir lavere utslipp og mindre lidelse i trange fjøs. # Måtehold er en dyd, også ved middagsbordet. # Den som har sett en kalv i øynene, vet at den kan ha det vondt.
+En elev ser at en gutt i klassen alltid sitter alene. # Man bør handle slik man vil at alle skal handle: ingen skal utestenges. # En kort prat kan endre hele skoleåret for ham. # Vennlighet er en vane du bygger med små handlinger. # Han møter blikket mitt, og nå er det min tur.
+Et land vil betale fattige land for å ta imot søppel. # Det er urett å bruke andre til å slippe unna sitt eget ansvar. # Vi må regne med sykdommen og forurensningen som følger med. # Et anstendig samfunn rydder opp etter seg selv. # Vi burde møte dem som bor ved siden av søppelfyllingen.
+En ung mann vil gi bort en nyre til en fremmed. # Ingen har plikt til det, for kroppen skal aldri kreves av noen. # Én person mister litt, og en annen får livet tilbake. # Gavmildhet er stort, men må styres av klokskap. # Den syke er ikke et tall for ham lenger, men en som venter.`);
+const sakO = (n, r) => {
+  const s = r.av(SAKER), i = r.hel(0, 3), andre = [0, 1, 2, 3].filter(x => x !== i), rett = s[i + 1], los = `**${stor(ETN[i])}:** ${rett}\n${ETH[i]}`;
+  if (n > 2 && r.sjanse(0.5)) return { type: "valg", sp: `${s[0]}\nHvilket argument kommer fra **${ETN[i]}**?`, svar: rett, feil: andre.map(x => s[x + 1]), hint: ETH[i], losning: los, hvis: Object.fromEntries(andre.map(x => [s[x + 1], `Dette er ${ETN[x]}.`])) };
+  if (n > 3 && r.sjanse(0.35)) { return { type: "par", sp: `${s[0]}\nHvilken etikk hører til hvilket argument?`, par: [0, 1, 2, 3].map(x => [ETN[x], s[x + 1]]), hint: "Begynn med det som handler om følger, og finn så det som handler om et møte med en annen.", losning: [0, 1, 2, 3].map(x => `**${stor(ETN[x])}:** ${s[x + 1]}`).join("\n") }; }
+  return { type: "valg", sp: `${s[0]} Noen sier:\n«${rett}»\nHvilken etikk bygger argumentet på?`, svar: ETN[i], feil: andre.map(x => ETN[x]), hint: "Handler det om en regel, om følgene, om hva slags menneske du er, eller om et møte med en annen?", losning: los, hvis: Object.fromEntries(andre.map(x => [ETN[x], ETH[x]])) };
+};
+const FILO = { vekt: 3, omv: "Hvilken filosof passer dette til?", rader: { arist: "Aristoteles", kant: "Immanuel Kant", mill: "John Stuart Mill", wolls: "Mary Wollstonecraft", logstrup: "Knud Løgstrup", levinas: "Emmanuel Levinas", rawls: "John Rawls", arendt: "Hannah Arendt", naess: "Arne Næss", singer: "Peter Singer", jonas: "Hans Jonas" }, emner: [
+  { navn: "Hovedidé", sp: x => `Hva er en hovedidé hos **${x}**?`, v: { arist: "gode egenskaper ligger ofte midt mellom for mye og for lite", kant: "handle bare etter regler du kan ville at alle skal følge", mill: "det rette er det som gir mest lykke for flest mulig", wolls: "jenter er like fornuftige som gutter og må få lik utdanning", logstrup: "du holder alltid noe av den andres liv i din hånd", levinas: "ansiktet til den andre gir meg et ansvar jeg ikke har valgt", rawls: "et rettferdig samfunn er et vi ville valgt uten å vite hvem vi ble", arendt: "ondskap kan være vanlige folk som slutter å tenke selv", naess: "alt liv har verdi i seg selv, også uten nytte for oss", singer: "lidelse teller like mye, uansett hvem eller hvor langt borte den er", jonas: "handle slik at det fortsatt kan leves menneskeliv på jorda i framtiden" } },
+  { navn: "Eksempel", g: "2345", sp: x => `Hvilket spørsmål er typisk for **${x}**?`, v: { arist: "«Hva er modig her, og ikke bare dumdristig?»", kant: "«Hva om alle brøt løftene sine når det passet?»", mill: "«Hvilket valg gjør flest mennesker lykkeligere?»", wolls: "«Hvorfor lærer jentene å behage, mens guttene lærer å tenke?»", logstrup: "«Hvordan tar jeg vare på tilliten hun viser meg?»", levinas: "«Hva krever den fremmedes ansikt av meg?»", rawls: "«Ville jeg godtatt dette hvis jeg kunne bli den fattigste?»", arendt: "«Hvorfor stilte ingen spørsmål ved ordren?»", naess: "«Har elva verdi selv om ingen bruker den?»", singer: "«Hvorfor hjelper vi barnet i dammen foran oss, men ikke barnet i et annet land?»", jonas: "«Hva skylder vi dem som ikke er født ennå?»" } }
+] };
+Object.assign(FIG, {
+  fire: () => F.tabell([["Tenkemåte", "Spør om", "Kjent fra"], ["pliktetikk", "Hva er rett i seg selv?", "Kant"], ["konsekvensetikk", "Hva blir følgene?", "Mill"], ["dygdsetikk", "Hva slags menneske vil jeg være?", "Aristoteles"], ["nærhetsetikk", "Hva trenger den andre?", "Løgstrup, Levinas"]]),
+  midten: () => F.tabell([["For lite", "Den gylne middelvei", "For mye"], ["feighet", "mot", "dumdristighet"], ["gjerrighet", "gavmildhet", "ødselhet"], ["underdanighet", "selvrespekt", "hovmod"]]),
+  slor: () => F.kilde("Tenk deg at du skal lage reglene for et samfunn. Du vet ikke om du blir rik eller fattig, frisk eller syk, født i Norge eller et annet land. Hvilke regler velger du?", { slag: "Tankeeksperiment, etter John Rawls (1971)" }),
+  fremgang: () => F.flyt(["Beskriv saken og hvem den gjelder", "Finn hvilke verdier som står mot hverandre", "Se saken med minst to etiske tenkemåter", "Vurder svakheter ved hvert svar", "Ta stilling og begrunn"]),
+  sulttall: () => F.kilde("Rundt 645 millioner mennesker sultet i 2025. Det er 7,8 prosent av verdens befolkning, og litt færre enn året før.", { slag: "Rapport om matsikkerhet", hvem: "FAO og andre FN-organisasjoner", naar: "2026" })
+});
+tiende({
+  id: "kr10-filosofi", navn: "Filosofene og dagens spørsmål", ikon: "🏛️", om: "Bruk ideer fra Aristoteles, Kant, Mill og andre på kunstig intelligens, klima og hverdagsvalg.",
+  forklar: () => [
+    { t: "En vogn uten bremser ruller mot fem mennesker. Du kan sende den inn på et spor der det står én. Hva gjør du? De færreste havner i den situasjonen, men **tankeeksperimentet** viser hva du legger vekt på når du velger: antallet som reddes, eller hva du selv gjør mot den ene.", f: F.bilde("trikk", { utforsk: true }) },
+    { t: "Vi har fire etiske **tenkemåter**. De er som fire briller. Med hver av dem ser du noe annet i den samme saken. Ingen av dem er fasiten, men sammen gir de deg gode argumenter. Trykk på dem.", f: F.bilde("etikk", { utforsk: true }) },
+    { t: "**Kant** ga oss to prøver. *Kan du ville at alle gjorde det samme?* Hvis alle løy når det passet, ville ingen trodd på noen, og da virker ikke løgnen engang. Og: *Bruker du et menneske bare som et middel?* Mennesker har verdighet, ikke en pris. Styrken er at ingen kan ofres for flertallet. Svakheten er at regler kan kollidere.", f: F.bilde("filosof-kant") },
+    { t: "**Mill** så på følgene: mest mulig lykke for flest mulig. Det hjelper når ressurser skal fordeles. Men hvem kan vite alle følgene? Og kan et mindretall ha det vondt hvis flertallet blir fornøyd? *Peter Singer* tar tanken videre: Lidelse teller like mye enten den rammer naboen, et barn langt borte eller et dyr.", f: FIG.sulttall() },
+    { t: "**Aristoteles** spurte ikke først «Hva skal jeg gjøre?», men «Hvem vil jeg være?». Du blir modig av å gjøre modige ting. Gode egenskaper ligger ofte midt mellom to ytterpunkter. Mot er midt mellom feighet og dumdristighet.", f: FIG.midten() },
+    { t: "**Løgstrup** og **Levinas** begynte med møtet mellom to mennesker. Løgstrup skrev at vi alltid holder noe av den andres liv i hånden. Når noen viser deg tillit, får du ansvar. Det passer godt på vennskap og omsorg, men er vanskeligere å bruke på folk du aldri møter.", f: F.bilde("samtale", { utforsk: true }) },
+    { t: "Noen spørsmål gjelder hele samfunnet. **Rawls** ba oss velge regler bak et *slør av uvitenhet*: Du vet ikke hvem du blir. **Hans Jonas** tenkte på dem som ikke er født ennå, og **Arne Næss** på naturen selv. Slike ideer trenger vi når vi drøfter klima, fattigdom og kunstig intelligens.", f: FIG.slor() },
+    { t: "**Husk oppskriften** på en etisk drøfting. Navnet på en filosof gir ikke poeng alene. Du må vise *hvordan* ideen virker i saken, og *hva den overser*. Så tar du stilling og begrunner det.", f: FIG.fremgang() }
+  ],
+  E: [[1, 5, 6, sakO]], TAB: [FILO],
+  DEL: [{ g: "12", b: "etikk", k: "plikt konsekvens dygd naerhet" }],
+  B: `pliktetikk # rett og galt avgjøres av regler og verdighet, ikke av følgene
+konsekvensetikk # det rette er det som gir best resultat
+dygdsetikk # gode egenskaper som mot og ærlighet står i sentrum
+nærhetsetikk # ansvaret oppstår i møtet med et annet menneske
+nyttemoral # et annet navn på etikken der mest mulig lykke teller
+den gylne middelvei # tanken om at gode egenskaper ligger mellom to ytterpunkter
+tankeeksperiment # en oppdiktet situasjon som prøver en idé
+slør av uvitenhet # å velge regler uten å vite hvem man selv blir
+egenverdi # verdi i seg selv, uavhengig av nytte
+dilemma # en situasjon der alle valg har en pris
+verdikonflikt # når to gode verdier trekker i hver sin retning
+universalisering # å spørre om alle kunne ha gjort det samme`,
+  T: [{ sp: "Hva slags spørsmål er dette?", kurver: ["Et spørsmål om fakta", "Et spørsmål om verdier"], hva: ["er et spørsmål om fakta", "er et spørsmål om verdier"], vekt: 2.4, hint: "Kan spørsmålet avgjøres ved å måle, telle eller undersøke?", ting: `0 # Hvor mange land har forbudt dødsstraff? # Det kan telles
+0 # Bruker ungdom mer tid på mobil nå enn for ti år siden? # Det kan undersøkes
+0 # Hvor mye CO₂ slipper en flytur ut? # Det kan beregnes
+0 # Kan gris føle smerte? # Biologer undersøker det
+0 # Hvor mange i verden lever i ekstrem fattigdom? # Verdensbanken regner det ut
+1 # Er det riktig å spise dyr som kan føle smerte? # Fakta hjelper, men avgjør ikke hva som er rett
+1 # Bør rike land betale for klimaskader i fattige land? # «Bør» viser at det handler om verdier
+1 # Når er det greit å lyve? # Folk kan være enige om fakta og likevel uenige her
+1 # Har vi plikter overfor folk som ikke er født? # Det kan ikke måles
+1 # Er frihet viktigere enn trygghet? # To verdier står mot hverandre
+1 # Bør en maskin få avgjøre hvem som får lån? # Spørsmålet gjelder rettferdighet` }],
+  S: `1 # Konsekvensetikk ser på følgene av en handling. # Konsekvensetikk ser bare på hva loven sier.
+1 # Aristoteles er kjent for dygdsetikk. # Aristoteles er kjent for å ha skrevet menneskerettighetene.
+2 # Kant mente at et menneske aldri bare skal brukes som et middel. # Kant mente at det er greit å bruke noen få hvis mange tjener på det.
+2 # Løgstrup mente at tillit gir ansvar. # Løgstrup mente at man bare har ansvar for seg selv.
+2 # Rawls ba oss tenke på regler uten å vite hvem vi selv blir. # Rawls ba oss lage regler som passer best for de rikeste.
+3 # To etiske tenkemåter kan gi samme svar av ulike grunner. # Pliktetikk og konsekvensetikk gir alltid motsatt svar.
+3 # Mot ligger mellom feighet og dumdristighet hos Aristoteles. # Mot er det samme som dumdristighet hos Aristoteles.
+3 # Et dilemma har ingen løsning uten ulemper. # Et dilemma er et spørsmål som ikke har noe med moral å gjøre.
+4 # Konsekvensetikk kan komme i konflikt med rettighetene til et mindretall. # Konsekvensetikk verner alltid mindretallet best av alle tenkemåter.
+4 # Fakta er viktige i etikk, men de avgjør ikke alene hva som er rett. # Når vi kjenner alle fakta, forsvinner alle etiske uenigheter.
+5 # Et motargument kan gjøre din egen konklusjon mer presis. # Det svekker en tekst å nevne motargumenter.
+5 # En filosof fra 1700-tallet kan brukes på spørsmål om kunstig intelligens. # Filosofer kan bare brukes på problemer de selv levde med.`,
+  K: `23 # Sett stegene i en etisk drøfting i rekkefølge. # Beskrive saken og hvem den gjelder|Finne verdiene som står mot hverandre|Se på saken med to etiske tenkemåter|Ta stilling og begrunne valget # Du må kjenne saken før du kan vurdere den. # Konklusjonen kommer til slutt.
+34 # Sett filosofene i rekkefølge etter når de levde. Den eldste først. # Aristoteles|Immanuel Kant|John Stuart Mill|Arne Næss # Aristoteles levde i antikken. # 300-tallet f.Kr., 1700-tallet, 1800-tallet og 1900-tallet.
+5 # Sett setningene i dette resonnementet i rekkefølge. # Et stort sykehus vil bruke KI til å sortere pasienter|En konsekvensetiker vil peke på at flere kan få hjelp raskere|En pliktetiker vil innvende at ingen bør få avslag uten en grunn de kan forstå|Derfor bør KI bare gi råd, mens en lege bestemmer # Saken først, så argument, motargument og konklusjon. # Konklusjonen tar hensyn til begge argumentene.`,
+  L: `12 # Kant spør: Kan du [ville at alle gjør det samme|tjene på det|slippe unna med det]? Mill spør: Hva gir [mest lykke for flest|den strengeste regelen|minst arbeid]? # Den ene ser på regelen, den andre på følgene.
+34 # Argumentet «hun stolte på meg» hører til [nærhetsetikken|konsekvensetikken|pliktetikken]. «Jeg vil være en ærlig person» hører til [dygdsetikken|nærhetsetikken|konsekvensetikken]. # Det første handler om et møte, det andre om karakter.
+45 # Bak sløret av uvitenhet ville mange valgt [et sikkerhetsnett for de fattigste|null skatt for de rike|egne lover for hver familie], fordi de [kunne ha blitt fattige selv|visste at de var rike|ikke brydde seg om rettferd]. # Uvitenheten tvinger oss til å tenke upartisk.`,
+  M: `34 # Merk de delene av innlegget som bygger på **konsekvenser**. # Elever bør ikke få bruke KI på hjemmelekser. *De lærer mindre av det.|Det er uærlig å levere noe man ikke har skrevet.|*Til slutt kan ingen stole på karakterene.|Læreren har tillit til oss. # De to merkede setningene handler om hva som kommer til å skje. Uærlighet er plikt eller dygd, og tillit er nærhet. # Hvilke setninger handler om framtiden?
+45 # Merk setningene som er **innvendinger mot konsekvensetikken**. # *Vi kan ikke vite alle følgene på forhånd.|Følgene er lette å forstå for alle.|*Et mindretall kan bli ofret for flertallet.|Den kan brukes til å fordele penger.|*Lykke er vanskelig å måle. # De tre peker på problemer. De andre to er styrker. # Hva ville en pliktetiker ha sagt?`,
+  P: [{ g: "345", tittel: "Barnet i dammen", fig: "sulttall", tekst: `Filosofen Peter Singer skrev i 1972 om et tankeeksperiment. Du går forbi en grunn dam og ser et lite barn som er i ferd med å drukne. Du kan vasse ut og redde barnet, men skoene blir ødelagt.
+
+Alle er enige om at du må gjøre det.
+
+Så spør han: Et sted langt borte dør barn av sykdommer som kan kureres for prisen av et par sko. Hva er egentlig forskjellen? At barnet er langt borte? At andre også kunne ha hjulpet?
+
+Kritikere sier at det *er* en forskjell. I dammen er det bare deg. Og hvis vi må gi til det gjør vondt, får ingen leve et vanlig liv. Andre mener at fattigdom først og fremst krever rettferdig politikk, ikke gaver.`, sp: `Hva vil Singer vise med eksemplet? # At avstand ikke fjerner ansvaret # At man ikke bør gå forbi dammer|At sko er for dyre i Norge|At bare foreldre har ansvar for barn # Han mener at et barn langt borte teller like mye.
+Hvilken etisk tenkemåte bygger Singer på? # konsekvensetikk # dygdsetikk|nærhetsetikk|religiøs etikk # Han ser på følgene: Hvor mye lidelse kan vi hindre, og hva koster det oss?
+Hvordan kunne en **nærhetsetiker** forklare forskjellen på de to barna? # Barnet i dammen møter jeg ansikt til ansikt # Barnet i dammen er rikere enn det andre|Barnet langt borte har ikke rettigheter|Skoene er dyrere i det ene tilfellet # Møtet gir et ansvar som er vanskelig å gå fra. Singer vil si at det er en følelse, ikke et argument.
+Hva er innvendingen til dem som vil ha rettferdig politikk? # Gaver alene fjerner ikke årsakene # Fattige land trenger ikke noe utenfra|Politikere er flinkere til å svømme|Det er galt å redde barn i nød # De vil endre handel, skatt og gjeld, ikke bare sende penger.` },
+  { g: "2345", tittel: "Maskinen som velger", tekst: `En kommune vil bruke kunstig intelligens til å avgjøre hvem som skal få sommerjobb. Programmet er trent på hvem som fikk jobb de ti siste årene.
+
+Ordføreren er fornøyd: «Det går fort, og ingen kan si at vi tar vennene våre først.»
+
+Leila, som er 15, fikk nei. Hun spør hvorfor. Ingen kan svare. «Det er maskinen», sier de på kontoret.
+
+En lærer sjekker listene. Programmet velger sjelden ungdom fra den ene bydelen. Det gjorde de som valgte før også.`, sp: `Hvorfor er programmet urettferdig selv om det er en maskin? # Det har lært av tidligere forskjellsbehandling # Det er laget i et annet land|Det bruker for mye strøm om sommeren|Det velger helt tilfeldig # Dataene det er trent på, inneholder skjevheten.
+Hvilket argument ville en **pliktetiker** løftet fram for Leila? # Hun har krav på en begrunnelse som alle andre # Kommunen sparer mange arbeidstimer|De fleste ungdommene er fornøyd|Hun får sikkert jobb neste sommer # Å bli behandlet som et tall uten forklaring krenker verdigheten hennes.
+Hva er argumentet til ordføreren? # Det er raskt og hindrer vennetjenester # Det gjør at alle får jobb|Det er bestemt av Stortinget|Det gir ungdommen mer lønn # Det er et konsekvensargument, og det kan være et godt et. Men det overser skjevheten.
+Hva ville Arendt trolig ha advart mot her? # At ingen tenker selv og tar ansvar # At ungdom får for mye fritid|At maskiner blir smartere enn filosofer|At kommunen har for få datamaskiner # «Det er maskinen» er en måte å skyve fra seg ansvaret på.` }],
+  Q: `1 # Hvilken filosof er kjent for spørsmålet «Hva om alle gjorde det?»? # Immanuel Kant # Aristoteles|Arne Næss|Peter Singer # Kants prøve går ut på om regelen kan gjelde for alle. # f:kant
+1 # Hvilken etisk tenkemåte handler om å utvikle **gode egenskaper**? # dygdsetikk # pliktetikk|konsekvensetikk|nærhetsetikk # *Dygd* eller *dyd* er et gammelt ord for en god egenskap, som mot, ærlighet og måtehold.
+1 # Hva er et **dilemma**? # Et valg der alle løsninger har en ulempe # Et valg der bare én løsning finnes|En krangel mellom to land|En regel som alle er enige om # Derfor holder det ikke å finne et svar. Du må begrunne hvorfor du tar akkurat den ulempen.
+1 # Hva er et **tankeeksperiment**? # En oppdiktet situasjon som prøver en idé # Et forsøk med kjemikalier|En undersøkelse av hjernen|En drøm man skriver ned # Vognen uten bremser er et eksempel. # Se på bildet: Skjer dette i virkeligheten? # b:trikk
+1 # Hva mente **Mary Wollstonecraft** om jenter og utdanning? # Jenter må få samme utdanning som gutter # Jenter trenger bare å lære å sy|Jenter lærer best uten bøker|Jenter bør gå på skole i kloster # I 1792 skrev hun at kvinner virker mindre kloke bare fordi de ikke får lære.
+1 # Hvilket ord betyr at noe er verdt noe **i seg selv**? # egenverdi # nytteverdi|pris|gevinst # Arne Næss mente at naturen har egenverdi.
+2 # Hva mente **Aristoteles** med den gylne middelvei? # Det gode ligger mellom for mye og for lite # Man skal alltid velge det billigste|Man skal gå midt på veien|Man skal være likegyldig til alt # Gavmildhet ligger mellom gjerrighet og ødselhet.
+2 # Hva mente **Løgstrup** med at vi holder noe av den andres liv i vår hånd? # At tilliten andre viser oss, gir oss makt og ansvar # At vi alltid må holde hverandre i hendene|At leger har mer ansvar enn andre|At alle mennesker er avhengige av staten # Den som forteller deg noe viktig, legger litt av seg selv i dine hender.
+2 # Hva spør en **konsekvensetiker** om når skolen vil innføre fraværsgrense? # Kommer flere elever til å lære mer? # Er det en rett å bestemme over egen tid?|Hva slags rektor vil vi ha?|Hvordan har akkurat denne eleven det? # Følgene for elevene avgjør.
+2 # Hva var viktig for **Hans Jonas**? # Ansvaret for dem som kommer etter oss # Retten til å eie så mye man vil|At teknologi alltid gjør livet bedre|At bare fortiden er virkelig # I 1979 skrev han om ansvar i en tid med teknologi som kan ødelegge jorda.
+2 # Hva skrev **Hannah Arendt** om etter rettssaken mot nazisten Adolf Eichmann? # At stor ondskap kan utføres av folk som ikke tenker selv # At bare monstre kan gjøre onde ting|At alle som følger ordre, er uskyldige|At rettssaker aldri bør holdes åpent # Hun kalte det «ondskapens banalitet». Historikere har senere vist at Eichmann var en overbevist nazist, men tanken hennes brukes fortsatt.
+2 # Hva er **sløret av uvitenhet**? # Å lage regler uten å vite hvem man blir # Å skjule regler for folk som må følge dem|Et plagg som filosofer brukte|Å velge det man vet minst om # Rawls mente at vi da ville laget regler som er rettferdige for alle.
+3 # Hvorfor er løgn galt for Kant selv når den gjør noen glad? # Regelen «lyv når det passer» kan ikke gjelde for alle # Løgn er vanskelig å huske over lang tid|Ingen blir egentlig glad for noe|Bibelen er den eneste grunnen han godtar # Hvis alle løy når det passet, ville ingen trodd på noen. Kant fikk kritikk for at han ikke godtok nødløgn.
+3 # Mill mente at noen gleder er mer verdt enn andre. Hvorfor er det en viktig endring av nyttetanken? # Da er ikke lykke bare et spørsmål om mengde # Da kan vi måle lykke i kroner|Da er det bare filosofer som kan være lykkelige|Da trenger vi ikke tenke på følger # Bentham mente at all glede teller likt. Mill mente at kunnskap og vennskap er bedre enn enkle nytelser.
+3 # Hvilket problem får **nærhetsetikken** når vi snakker om klima? # De som rammes, er ofte langt borte eller ikke født # Klimaet er for komplisert for filosofi|Naturen har ikke noe med etikk å gjøre|Nærhetsetikken handler bare om familien # Vi møter dem ikke ansikt til ansikt. Noen mener at historier og bilder kan skape et slags møte.
+3 # En elev sier: «Jeg vil være en modig person, så jeg sier fra om mobbingen.» Hvilken filosof passer best? # Aristoteles # Mill|Kant|Rawls # Mot er en god egenskap, og den vokser når vi bruker den.
+3 # Hva er forskjellen på **nytteverdi** og **egenverdi** når vi snakker om en skog? # Nytteverdi er hva vi får av den, egenverdi er verdien den har uansett # Nytteverdi gjelder trær som er store, egenverdi gjelder små planter|Nytteverdi er prisen i dag, egenverdi er prisen om hundre år|Det er to ord for det samme, brukt i ulike fag # Tømmer og turer er nytte. For Næss hadde skogen verdi også uten mennesker. # f:naess
+3 # Hvorfor blir vognproblemet ofte annerledes når du må **dytte** en person foran vognen? # Da bruker du et menneske direkte som et middel # Da dør det flere enn i det første tilfellet|Da er det ikke lenger et tankeeksperiment|Da er konsekvensene helt ukjente # Tallene er de samme, men mange synes det er verre. Det viser at vi ikke bare teller.
+4 # Et stort flertall vil forby et lite trossamfunn fordi de synes det er plagsomt. Hvilket svar ville **Kant** gitt en konsekvensetiker? # Verdigheten til noen få kan ikke byttes mot trivsel for mange # Flertallet har alltid rett når de er mange nok|Trossamfunnet bør flytte dit færre er plaget|Vi må først regne ut hvor plagsomt det er # Rettigheter setter en grense for hva flertallet kan bestemme.
+4 # Du skal bruke **Rawls** på fattigdom i verden. Hvilket spørsmål er best? # Hvilke regler ville vi valgt uten å vite hvilket land vi ble født i? # Hvilket land har de hyggeligste innbyggerne og det beste været?|Hvordan kan vårt land tjene mest på handelen med andre?|Hva sier de hellige tekstene om å gi til fattige? # Rawls skrev mest om samfunnet i ett land. Andre har brukt tanken på hele verden. # slor
+4 # KI-programmer kan lage bilder av folk uten at de vet om det. Hvilket argument er **pliktetisk**? # Et menneske skal ikke brukes som ting for andres moro # Bildene kan ødelegge ryktet til noen|Et klokt menneske deler ikke alt han kan lage|Tenk på hun som våkner og ser bildet # De tre andre handler om følger, karakter og møtet med den andre.
+4 # Hvilken svakhet har **dygdsetikken** når et storting skal lage en lov? # Den sier lite om hva reglene skal være # Den krever at alle er filosofer|Den bryr seg bare om følgene|Den forbyr folk å være modige # Den er sterk når det gjelder personer, svakere når det gjelder systemer. Men den kan si noe om hva slags samfunn vi vil bygge.
+4 # Hva er mest **rettferdig** for Rawls når en kake skal deles? # At den som deler, får det siste stykket # At den eldste får mest|At den som bakte, får alt|At den sultneste ikke får vite om kaken # Da har den som deler, grunn til å dele likt. Det er samme tanke som sløret av uvitenhet.
+4 # To elever er enige om at tortur er galt. Den ene er pliktetiker og den andre konsekvensetiker. Når kan de bli **uenige**? # Hvis noen sier at tortur kan redde mange liv # Hvis torturen skjer i et annet land|Hvis de har lest den samme boka|Hvis tortur er forbudt i loven # Pliktetikeren sier nei uansett. Konsekvensetikeren må regne, men kan også si nei, for tortur gir ofte falske svar og mer vold.
+5 # En elev skriver: «Kant ville sagt nei til KI, og Mill ville sagt ja.» Hva mangler mest? # Begrunnelsen for hvorfor de ville svart slik # Fødselsårene til Kant og Mill|En påstand om hvem av dem som er best|Et bilde av de to filosofene # Å nevne navn er ikke å bruke en idé. Vis hvordan tankegangen virker i saken.
+5 # Hva er den sterkeste innvendingen mot å bruke **bare én** etisk tenkemåte? # Hver av dem overser noe de andre ser # Det tar for lang tid å lære navnet|Alle filosofene var egentlig enige|Etikk handler bare om følelser # Følger, plikter, karakter og nærhet er alle viktige. En god drøfting viser hva som går tapt med hvert svar.
+5 # Dypøkologen sier: «Naturen har egenverdi.» Hvilken **innvending** er sterkest? # Hvem taler for naturen når menneskers behov står imot? # Naturen er mye eldre enn menneskene|Naturen har ikke stemmerett ved valg|Mange er glade i å gå på tur # Innvendingen treffer et virkelig problem. Den motbeviser ikke at naturen har verdi, men viser at vi må avveie.
+5 # Et land vil stenge en gruve. Klimaet tjener på det, men 400 mister jobben. Hvilket svar viser best **etisk dømmekraft**? # Steng gradvis, og hjelp dem som mister jobben # Steng i morgen, for klimaet er det eneste som teller|Hold åpent, for folk nå er viktigere enn alle senere|La være å bestemme noe, så blir ingen skuffet # Svaret tar hensyn til både framtidige generasjoner og dem som rammes nå.
+5 # «Det er naturlig, altså er det rett.» Hva er feilen? # Det går et hopp fra hvordan noe *er*, til hvordan det *bør* være # Setningen mangler et komma mellom de to leddene|Ingenting i verden er egentlig naturlig|Naturlige ting er alltid gale # David Hume skrev om dette på 1700-tallet. Sykdom er også naturlig, men vi prøver å helbrede den.
+5 # Hva er den beste måten å **avslutte** en etisk drøfting på? # Ta stilling og si hva som kunne fått deg til å endre mening # Liste opp alle filosofene en gang til|Skrive at alle har rett på sin måte|Si at spørsmålet er for vanskelig # Da viser du både at du kan konkludere, og at du er åpen for nye grunner.`,
+  RA: `hva om alle gjorde det? # Kant # Mill|Aristoteles|Næss
+mest lykke for flest # Mill # Kant|Løgstrup|Levinas
+gylne middelvei # Aristoteles # Mill|Rawls|Jonas
+den andres ansikt # Levinas # Kant|Mill|Aristoteles
+slør av uvitenhet # Rawls # Singer|Næss|Arendt
+naturens egenverdi # Næss # Mill|Rawls|Kant
+barnet i dammen # Singer # Kant|Jonas|Løgstrup
+ser på følgene # konsekvensetikk # pliktetikk|dygdsetikk|nærhetsetikk
+ser på regelen # pliktetikk # konsekvensetikk|dygdsetikk|nærhetsetikk
+gode egenskaper # dygdsetikk # pliktetikk|nærhetsetikk|konsekvensetikk
+møtet med den andre # nærhetsetikk # pliktetikk|dygdsetikk|konsekvensetikk`
+});
 }

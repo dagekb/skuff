@@ -245,20 +245,20 @@ likekjønnet # når to har det samme kjønnet
 samtykke # et fritt og ekte ja
 trofasthet # å holde løftene man har gitt en annen`,
   Q: `1 # Hvor gammel må man være for å gifte seg i Norge? # 18 år # 15 år|16 år|21 år # Tidligere kunne man søke om å gifte seg som 16-åring. Det er ikke mulig lenger. # Man må være myndig.
-1 # Hva er **skilsmisse**? # At et ekteskap blir avsluttet # At noen gifter seg for andre gang|At bruden får en gave|At to familier flytter sammen # Mange barn har foreldre som er skilt. Det er aldri barnas skyld. # To som var gift, er ikke gift lenger.
+1 # Hva er **skilsmisse**? # At et ekteskap blir avsluttet av en eller begge # At noen gifter seg for andre gang|At bruden får en gave|At to familier flytter sammen # Mange barn har foreldre som er skilt. Det er aldri barnas skyld. # To som var gift, er ikke gift lenger.
 1 # Hva skjer med et glass i et jødisk bryllup? # Det blir knust # Det blir fylt med olje|Det blir gitt til rabbineren|Det blir gravd ned # Etterpå roper gjestene «mazel tov», som betyr «lykke til» eller «gratulerer». # Man hører en lyd.
-1 # Hva er en **humanistisk vigsel**? # Et bryllup uten bønn og gud # Et bryllup i en katolsk kirke|Et bryllup bare for munker|Et bryllup der ingen snakker # Human-Etisk Forbund har egne vigslere. Man kan også gifte seg på rådhuset. # Hva slags livssyn er det?
+1 # Hva er en **humanistisk vigsel**? # Et bryllup uten bønn, men med tale og musikk # Et bryllup i en katolsk kirke|Et bryllup bare for munker|Et bryllup der ingen snakker # Human-Etisk Forbund har egne vigslere. Man kan også gifte seg på rådhuset. # Hva slags livssyn er det?
 12 # Hvor mange ganger går et sikhisk brudepar rundt den hellige boken? # Fire # Én|Ti|Tolv # For hver runde blir det sunget et vers om kjærlighet, både til hverandre og til Gud. # Det er like mange som hjørner i et kvadrat.
 2 # Hva betyr **sølibat**? # Å leve ugift av religiøse grunner # Å gifte seg uten gjester|Å være gift i femti år|Å gifte seg to ganger # Katolske prester og mange munker og nonner lever slik. # Tenk på munker og nonner.
-2 # Hva er forskjellen på arrangert ekteskap og tvangsekteskap? # I det første kan begge si nei # I det første er det flere gjester|I det andre er begge enige|I det andre må man være kristen # Når ett nei ikke blir hørt, er det tvang. Det er forbudt og kan straffes. # Se på den andre raden. # tvang
+2 # Hva er forskjellen på arrangert ekteskap og tvangsekteskap? # I det første kan begge to si nei når de vil # I det første er det flere gjester|I det andre er begge enige|I det andre må man være kristen # Når ett nei ikke blir hørt, er det tvang. Det er forbudt og kan straffes. # Se på den andre raden. # tvang
 2 # Hva kunne to av samme kjønn gjøre i Norge fra **2009**? # Gifte seg # Bli foreldre for første gang i historien|Få stemme ved valg|Bli døpt i kirken # Loven gjelder alle voksne par. Kirker og trossamfunn bestemmer selv hvem de vil vie. # Se nederst i tabellen. # ulikt
-2 # Hva er et **sakrament**? # En hellig handling i kirken # Et stykke papir fra staten|En sakte melodi på orgel|Et krav om å være gift # Katolikker og ortodokse regner ekteskapet som ett av sju. Lutherske kirker har to: dåp og nattverd. # Dåp og nattverd er de mest kjente.
-2 # Hva må være med for at et ekteskap skal være gyldig, både etter norsk lov og i islam? # At begge sier ja # At begge er fra samme by|At begge har råd til stor fest|At alle i slekten er enige # Et ja under press er ikke et ekte ja. # Hva sier de to som skal gifte seg?
+2 # Hva er et **sakrament**? # En hellig handling som kirken utfører # Et stykke papir fra staten|En sakte melodi på orgel|Et krav om å være gift # Katolikker og ortodokse regner ekteskapet som ett av sju. Lutherske kirker har to: dåp og nattverd. # Dåp og nattverd er de mest kjente.
+2 # Hva må være med for at et ekteskap skal være gyldig, både etter norsk lov og i islam? # At begge sier ja av egen fri vilje # At begge er fra samme by|At begge har råd til fest|At hele slekten er enig # Et ja under press er ikke et ekte ja. # Hva sier de to som skal gifte seg?
 2 # Kan en **katolsk prest** gifte seg? # Nei, de aller fleste kan ikke det # Ja, men bare på fredager|Ja, alle må gjøre det|Nei, og ingen katolikker kan gifte seg # I Den ortodokse kirken kan menn som alt er gift, bli prester. Lutherske prester kan gifte seg. # Husk ordet sølibat.
-3 # Hva mener mormor med «Regelen er én ting. Dere er en annen»? # At hun holder på troen og er like glad i dem # At hun har sluttet å være katolikk|At hun ikke bryr seg om familien|At hun vil gi suppe i stedet for svar # Mange lever med at livet er mer sammensatt enn regler. # Hva sier hun, og hva gjør hun? # brev
+3 # Hva mener mormor med «Regelen er én ting. Dere er en annen»? # At hun holder på troen sin og er like glad i dem som før # At hun har sluttet å være katolikk|At hun ikke bryr seg om familien|At hun vil gi suppe i stedet for svar # Mange lever med at livet er mer sammensatt enn regler. # Hva sier hun, og hva gjør hun? # brev
 3 # Hva er riktig å si om synet på vigsel av to av samme kjønn? # Det er uenighet både mellom og innenfor religioner # Alle kristne sier ja, og alle muslimer sier nei|Alle religiøse er imot, og alle andre er for|Religioner har ikke noe syn på vigsel # Slike utsagn med «alle» blir nesten alltid feil. # Les den siste raden. # syn
-3 # Hvorfor får prester i Den norske kirke **selv velge** om de vil vie par av samme kjønn? # Kirken har godtatt at det finnes to syn # Prestene har ikke lært hvordan man gjør det|Loven sier at prester bestemmer over staten|Ingen par vil gifte seg i kirken # Et par skal likevel få hjelp til å finne en prest som vil vie dem. # Hvor mange syn er godkjent?
-3 # Hva har de sju skrittene i hinduismen og ja-ordet i kirken **til felles**? # Begge er løfter for livet sammen # Begge må gjøres foran en ild|Begge er en del av nattverden|Begge gjøres av barna i familien # Formen er ulik, men paret lover hverandre noe viktig mens andre hører på. # Hva gjør paret?
+3 # Hvorfor får prester i Den norske kirke **selv velge** om de vil vie par av samme kjønn? # Kirken har godtatt at det finnes to ulike syn på dette # Prestene har ikke lært hvordan man gjør det|Loven sier at prester bestemmer over staten|Ingen par vil gifte seg i kirken # Et par skal likevel få hjelp til å finne en prest som vil vie dem. # Hvor mange syn er godkjent?
+3 # Hva har de sju skrittene i hinduismen og ja-ordet i kirken **til felles**? # Begge er løfter paret gir for livet sammen # Begge må gjøres foran en ild|Begge er en del av nattverden|Begge gjøres av barna i familien # Formen er ulik, men paret lover hverandre noe viktig mens andre hører på. # Hva gjør paret?
 3 # Hvorfor er **gjester og vitner** med når folk gifter seg i nesten alle tradisjoner? # Løftet blir sterkere når andre har hørt det # Det er forbudt å spise alene|Gjestene bestemmer om paret er glade nok|Bruden og brudgommen må ha noen å danse med # Et bryllup binder ikke bare to mennesker sammen, men også familier og venner. # Hva gjør det med et løfte at andre hører det?
 4 # Hvordan kan to kristne være uenige om skilsmisse og **begge** vise til Bibelen? # Den ene viser til løftet, den andre til nåde og en ny start # Den ene har feil bok, den andre har feil briller|Den ene leser Koranen, den andre leser Toraen|Den ene er prest, den andre er aldri i kirken # Jesus sier strenge ord om skilsmisse i Bibelen, og han møter også mennesker med tilgivelse. Kirkene vekter dette ulikt. # Hvilke to verdier kan stå mot hverandre?
 4 # Et trossamfunn sier nei til å vie to menn. Staten lar dem gifte seg på rådhuset. Hvilke **to rettigheter** får plass samtidig? # Religionsfrihet for gruppen og likestilling for paret # Ytringsfrihet for paret og stemmerett for gruppen|Retten til skole og retten til hvile|Retten til privatliv og retten til arbeid # Noen synes løsningen er god, andre vil at alle trossamfunn skal vie alle. # Hva får gruppen, og hva får paret?
@@ -267,7 +267,7 @@ trofasthet # å holde løftene man har gitt en annen`,
 4 # Noen velger å leve uten partner hele livet. Hvordan kan **både** en nonne og en humanist begrunne det? # Livet kan være fullt av mening på mange måter # Begge mener at kjærlighet er forbudt|Begge gjør det fordi paven har bestemt det|Begge gjør det for å komme til nirvana # Nonnen kan vise til Gud, og humanisten til frihet og venner. Et godt liv trenger ikke se likt ut. # Hva er likt i svarene deres?
 5 # «Det er tradisjonen vår, så ingen utenfra kan kritisere tvangsekteskap.» Hva er det **sterkeste** svaret? # Ingen tradisjon gir rett til å ta friheten fra noen # Alle tradisjoner er like dårlige|Tradisjoner er alltid eldre enn lover|Bare de som er gift, kan mene noe # Mange innenfra kritiserer det også, og viser til at religionen deres krever et fritt ja. # Hvem betaler prisen for tradisjonen?
 5 # En avis skriver at «kirken» er for vigsel av alle par. Hva bør en **kildekritisk** leser spørre om? # Hvilken kirke det er snakk om # Hvor mange sider avisen har|Om journalisten er gift|Hvor stort bildet på forsiden er # Den norske kirke har slik vigsel, Den katolske kirken har det ikke, og innad i begge er det uenighet. # Finnes det bare én kirke?
-5 # To elever er uenige om hva ekteskap **er**. Den ene sier «et løfte», den andre sier «en juridisk avtale». Hva er mest dekkende? # Det kan være begge deler samtidig # Bare det første, for lover handler ikke om kjærlighet|Bare det andre, for løfter betyr ingenting|Ingen av dem, for ekteskap finnes ikke lenger # Ekteskapet gir rettigheter i loven, og for mange er det også et løfte, noen ganger foran Gud. # Må vi velge én av definisjonene?`,
+5 # To elever er uenige om hva ekteskap **er**. Den ene sier «et løfte», den andre sier «en juridisk avtale». Hva er mest dekkende? # Det kan være begge deler samtidig # Bare det første|Bare det andre|Ingen av delene # Ekteskapet gir rettigheter i loven, og for mange er det også et løfte, noen ganger foran Gud. # Må vi velge én av definisjonene?`,
   T: [{ sp: "Er dette greit, eller er det tvang?", kurver: ["Fritt valg", "Press eller tvang"], hva: ["er et fritt valg", "er press eller tvang"], hint: "Kan personen si nei uten at noe vondt skjer?", ting: `0 # Tanten foreslår en gutt, og Maryam sier nei takk.
 0 # Et par bestemmer seg for å være samboere.
 0 # To voksne menn gifter seg på rådhuset.
@@ -315,7 +315,7 @@ Uten gud og bønn # humanistisk # katolsk|ortodoks|sikhisk`
 
 /* ============================== TENK SOM EN FILOSOF ============================== */
 // Slutninger: [gruppen A i bestemt og ubestemt form, det A har til felles, en som er A, en som har det samme uten å være A]
-const SLUTN = [["hunder", "en hund", "trenger vann", "Fido", "katten Pus"], ["munker i klosteret", "en munk i klosteret", "står opp klokka fem", "Tenzin", "bakeren Ola"], ["biler i garasjen", "en bil i garasjen", "er røde", "Volvoen", "brannbilen i sentrum"], ["elever i 7B", "en elev i 7B", "kan svømme", "Noor", "Emil i 7A"], ["roser i hagen", "en rose i hagen", "har torner", "Den hvite rosen", "tornebusken i skogen"], ["musikere i bandet", "en musiker i bandet", "har gul lue", "Jonas", "mannen på bussen"], ["stavkirker", "en stavkirke", "er bygd av tre", "Urnes", "hytta til bestemor"], ["planeter", "en planet", "går i bane rundt en stjerne", "Mars", "asteroiden Ceres"]];
+const SLUTN = [["hunder", "en hund", "trenger vann", "Fido", "katten Pus"], ["munker i klosteret", "en munk i klosteret", "står opp klokka fem", "Tenzin", "bakeren Ola"], ["biler i garasjen", "en bil i garasjen", "er røde", "volvoen", "brannbilen i sentrum"], ["elever i 7B", "en elev i 7B", "kan svømme", "Noor", "Emil i 7A"], ["roser i hagen", "en rose i hagen", "har torner", "den hvite rosen", "tornebusken i skogen"], ["musikere i bandet", "en musiker i bandet", "har gul lue", "Jonas", "mannen på bussen"], ["stavkirker", "en stavkirke", "er bygd av tre", "Urnes", "hytta til bestemor"], ["planeter", "en planet", "går i bane rundt en stjerne", "Mars", "kometen Halley"]];
 const gjor1 = t => t.replace(/^er røde$/, "er rød");
 const slutnO = (n, r) => {
   const [A, enA, B, x, y] = r.av(SLUTN), b = gjor1(B), form = r.av(n < 3 ? ["fyll", "gyldig"] : n < 5 ? ["gyldig", "ugyldig", "mangler"] : ["ugyldig", "mangler", "noen"]), rett = `1. Alle ${A} ${B}.\n2. ${stor(x)} er ${enA}.`;
@@ -359,19 +359,19 @@ undring # å lure på noe uten å ha svaret klart`,
   Q: `1 # Hva heter det vi kommer **fram til** i en tankerekke? # Konklusjonen # Premisset ~ Premisset er det vi starter med.|Moteksempelet|Tankefeilen # Konklusjonen skal følge av premissene. # Det er det siste leddet. # slutning
 1 # Hvilket spørsmål er **filosofisk**? # Hva er et godt liv? # Hvor høyt er Galdhøpiggen?|Når går bussen til byen?|Hvor mange bein har en edderkopp? # De andre kan du måle, telle eller slå opp. # Hvilket kan ikke slås opp? # spmtyper
 1 # Hva er et **premiss**? # En setning vi bygger videre på # En gevinst i et lotteri|En feil i en tekst|Et spørsmål uten svar # Er et premiss usant, kan også konklusjonen bli usann. # Det kommer før konklusjonen.
-1 # «Du kan ikke ha rett, du er bare tolv.» Hva angriper denne setningen? # Personen # Argumentet|Konklusjonen|Kilden # Alderen sier ingenting om argumentet er godt. # Handler setningen om saken? # feilliste
+1 # «Du kan ikke ha rett, du er bare tolv.» Hva angriper denne setningen? # Den som snakker # Argumentet|Konklusjonen|Kilden # Alderen sier ingenting om argumentet er godt. # Handler setningen om saken? # feilliste
 1 # Hva gjør et **moteksempel**? # Viser at en regel ikke alltid stemmer # Viser at en regel alltid stemmer|Gir et eksempel til på det samme|Forklarer hva et vanskelig ord betyr # Én pingvin er nok mot «alle fugler kan fly». # Ordet starter med «mot».
 2 # «Boka er sann, for det står i boka at den er sann.» Hva heter denne feilen? # Sirkelargument # Stråmann|Personangrep|Falskt valg # Begrunnelsen er bare påstanden en gang til. Da er vi like langt. # Hvor ender du når du følger tanken? # feilliste
 2 # Hvorfor er opplevelsesmaskinen et **tankeeksperiment**? # Vi tenker oss den for å prøve hva vi mener # Vi bygger den på skolen og måler resultatet|Den er en leke man kan kjøpe på nettet|Den er tegnet av en kunstner på 1500-tallet # Den finnes ikke, men den kan få oss til å oppdage hva som er viktig for oss. # Må maskinen finnes for å være nyttig? # maskin
-2 # Hva var feil i det Ali først svarte? # Han gjorde om det Nora hadde sagt # Han var for ung til å svare|Han glemte å si navnet sitt|Han var enig med Nora # Nora snakket om friminuttene, ikke om hele verden. Det kalles en stråmann. # Sa Nora noe om hele verden? # debatt7
-2 # «Enten er du for skoleuniform, eller så er du for kaos.» Hva mangler? # Alle mulighetene imellom # Et bevis på at kaos finnes|Prisen på uniformen|Et unntak for lærere # Dette er et falskt valg. Man kan være imot uniform og likevel like orden. # Finnes det bare to muligheter?
-2 # Hva kan **skyggene** i hulen til Platon få oss til å spørre om? # Om vi ser hele sannheten # Om bål er farlig inne i huler|Om skygger kan snakke|Om fangene har spist # Vi kan tenke på det vi ser i nyheter og på skjerm: Hvem viser fram det vi ser? # Hva vet ikke fangene? # b:hule
-2 # Hva gjør en god filosof når noen kommer med et bedre argument? # Tenker gjennom det og kan skifte mening # Later som han ikke hørte det|Snakker høyere|Bytter tema # Å endre mening på grunn av en god grunn er et tegn på styrke. # Hva er målet, å vinne eller å forstå?
+2 # Hva var feil i det Ali først svarte? # Han gjorde om det Nora hadde sagt, til noe annet # Han var for ung til å svare|Han glemte å si navnet sitt|Han var enig med Nora # Nora snakket om friminuttene, ikke om hele verden. Det kalles en stråmann. # Sa Nora noe om hele verden? # debatt7
+2 # «Enten er du for skoleuniform, eller så er du for kaos.» Hva mangler? # Alle de andre mulighetene som finnes # Et bevis på at kaos finnes|Prisen på uniformen|Et unntak for lærere # Dette er et falskt valg. Man kan være imot uniform og likevel like orden. # Finnes det bare to muligheter?
+2 # Hva kan **skyggene** i hulen til Platon få oss til å spørre om? # Om det vi ser, er hele sannheten # Om bål er farlig inne i huler|Om skygger kan snakke|Om fangene har spist # Vi kan tenke på det vi ser i nyheter og på skjerm: Hvem viser fram det vi ser? # Hva vet ikke fangene? # b:hule
+2 # Hva gjør en god filosof når noen kommer med et bedre argument? # Tenker gjennom det og kan skifte mening selv # Later som han ikke hørte det|Snakker høyere|Bytter tema # Å endre mening på grunn av en god grunn er et tegn på styrke. # Hva er målet, å vinne eller å forstå?
 3 # Alle katolikker er kristne. Anders er kristen. **Må** Anders være katolikk? # Nei, han kan tilhøre en annen kirke # Ja, for alle kristne er katolikker|Ja, for det følger av «alle»|Nei, for katolikker er ikke kristne # Regelen går bare én vei. Mange kristne er lutheranere, ortodokse eller pinsevenner. # Er regelen sann når du snur den?
 3 # Alle deltakerne på turen hadde regntøy. Signe hadde ikke regntøy. Hva kan vi slutte? # At Signe ikke var med på turen # At Signe ble våt|At det ikke regnet|At Signe var med likevel # Hadde hun vært med, måtte hun ha hatt regntøy. Dette er også en gyldig slutning. # Hva måtte Signe ha hatt hvis hun var med?
 3 # «Kloden er varmere nå enn før, for Petter sier det, og Petter er snill.» Hva er galt? # Konklusjonen kan stemme, men grunnen er dårlig # Konklusjonen må være usann når grunnen er dårlig|Petter kan ikke være snill hvis han har rett|Det er ingen påstand i setningen # Målinger er en god grunn, ikke at Petter er snill. Noe kan være sant selv om begrunnelsen er svak. # Skill mellom det han sier og hvorfor vi skal tro det.
-3 # To venner krangler om at Lars er **rik**. Den ene tenker på penger, den andre på venner. Hva trenger de? # Å avklare hva ordet betyr # Å telle vennene til Lars|Å finne et moteksempel mot Lars|Å spørre en som er rikere # Mange uenigheter forsvinner når folk oppdager at de bruker samme ord på to måter. # Er de egentlig uenige om Lars?
-3 # Hva er forskjellen på en **sann setning** og en **gyldig slutning**? # Setningen stemmer med verden, slutningen henger sammen # Setningen er lang, slutningen er kort|Setningen er skrevet, slutningen er muntlig|Det er ingen forskjell # «Alle fisker kan synge. Torsk er fisk. Altså kan torsk synge.» Den er gyldig, men premisset er usant! # Kan noe henge sammen og likevel være tull?
+3 # To venner krangler om at Lars er **rik**. Den ene tenker på penger, den andre på venner. Hva trenger de? # Å bli enige om hva ordet «rik» betyr # Å telle vennene til Lars|Å finne et moteksempel mot Lars|Å spørre en som er rikere # Mange uenigheter forsvinner når folk oppdager at de bruker samme ord på to måter. # Er de egentlig uenige om Lars?
+3 # Hva er forskjellen på en **sann setning** og en **gyldig slutning**? # Setningen stemmer med verden, slutningen henger sammen # Setningen er lang, slutningen er kort|Setningen er skrevet, slutningen er muntlig|Det er ingen forskjell # «Alle katter kan fly. Pus er en katt. Altså kan Pus fly.» Den er gyldig, men det første premisset er usant! # Kan noe henge sammen og likevel være tull?
 3 # «Hvis vi får ha kake i dag, vil vi snart spise kake hver dag, og til slutt slutter vi på skolen.» Hva slags feil er dette? # En glidning, der hvert ledd er lite sannsynlig # Et personangrep på dem som baker|En ring som bare gjentar påstanden|En definisjon av hva kake er # Det kan hende at én ting fører til en annen, men da må man vise det for hvert ledd. # Følger det ene av det andre? # feilliste
 4 # Alle fisker kan synge. Torsken er en fisk. Altså kan torsken synge. Hva er **riktig** å si? # Slutningen er gyldig, men et premiss er usant # Slutningen er ugyldig, men konklusjonen er sann|Alt er riktig, for det står «alle»|Alt er galt, for torsk er ikke fisk # Gyldighet handler om at leddene henger sammen. Vil du ha en sann konklusjon, må premissene også være sanne. # Se på leddene for seg og på sammenhengen for seg.
 4 # Noen ville **ikke** koble seg til opplevelsesmaskinen. Hva tyder det på at de setter pris på? # At noe er ekte, ikke bare at det føles godt # At de er redde for strøm|At de liker å ha det vondt|At de ikke forstår hva som blir spurt # Filosofer bruker svaret som et argument mot at lykke bare er gode følelser. Andre ville koblet seg til, og må forklare hvorfor. # Hva får man ikke i maskinen? # maskin
@@ -446,7 +446,7 @@ Tenkt forsøk # tankeforsøk # målefeil|personangrep|premiss`
 const TENKERE = { rader: { sokrates: "Sokrates", platon: "Platon", aristoteles: "Aristoteles", hypatia: "Hypatia", konfucius: "Konfucius", kant: "Immanuel Kant", mill: "John Stuart Mill", naess: "Arne Næss" }, omv: "Hvilken filosof passer dette til?", emner: [
   { navn: "Når og hvor", sp: q => `Når og hvor levde **${q}**?`, v: { sokrates: "Aten på 400-tallet før Kristus", aristoteles: "Hellas på 300-tallet før Kristus", hypatia: "Alexandria i Egypt rundt år 400", konfucius: "Kina rundt år 500 før Kristus", kant: "Tyskland på 1700-tallet", mill: "England på 1800-tallet", naess: "Norge på 1900-tallet" } },
   { navn: "Den viktigste etiske ideen", sp: q => `Hvilken etisk idé er **${q}** kjent for?`, v: { sokrates: "undersøk livet ditt, og gjør aldri urett", platon: "et godt menneske har fornuften som styrer", aristoteles: "finn midten mellom for mye og for lite", konfucius: "vis respekt i alle forhold, og øv deg på å være god", kant: "følg regler du vil at alle skal følge", mill: "velg det som gir mest lykke for flest", naess: "alt levende har verdi i seg selv" }, h: { platon: "Han sammenlignet fornuften med en kusk som styrer to hester.", naess: "Han kalte det dypøkologi.", kant: "En rett handling kan bli en regel for alle." } },
-  { navn: "Fra livet", g: "2345", sp: q => `Hva er riktig om livet til **${q}**?`, v: { sokrates: "ble dømt til døden og drakk gift", platon: "grunnla en skole som het Akademiet", aristoteles: "var lærer for Aleksander den store", hypatia: "underviste i matematikk og filosofi og ble drept", konfucius: "reiste rundt og ga råd til fyrster", kant: "gikk tur så presist at folk kunne stille klokka", mill: "kjempet for stemmerett for kvinner", naess: "klatret i fjell og lenket seg fast for en foss" }, h: { kant: "Det er slik historien blir fortalt om ham.", naess: "Han var med på aksjonen ved Mardøla i 1970." } },
+  { navn: "Fra livet", g: "2345", sp: q => `Hva er riktig om livet til **${q}**?`, v: { sokrates: "ble dømt til døden og drakk gift", platon: "grunnla en skole som het Akademiet", aristoteles: "var lærer for Aleksander den store", hypatia: "underviste i matematikk og filosofi og ble drept", konfucius: "reiste rundt og ga råd til fyrster", kant: "gikk tur så presist at folk kunne stille klokka", mill: "kjempet for stemmerett for kvinner", naess: "klatret i fjell og demonstrerte for å redde en foss" }, h: { kant: "Det er slik historien blir fortalt om ham.", naess: "Han var med på aksjonen ved Mardøla i 1970." } },
   { navn: "Et spørsmål i samme ånd", g: "345", sp: q => `Hvilket spørsmål kunne **${q}** ha stilt?`, v: { sokrates: "«Hva mener du egentlig med rettferdig?»", platon: "«Er det du ser, bare en skygge av noe mer?»", aristoteles: "«Hva ville et modig menneske gjort her?»", kant: "«Hva om alle gjorde det samme?»", mill: "«Hvor mange får det bedre av dette?»", naess: "«Hva ville elva sagt hvis den kunne?»", konfucius: "«Oppfører du deg som en god bror, elev og nabo?»" } }
 ] };
 Object.assign(FIG, {
@@ -481,7 +481,7 @@ fornuft # evnen til å tenke klart og gi grunner
 egenverdi # verdi i seg selv, uten å være nyttig for noen
 feighet # for lite mot
 dumdristighet # for mye mot`,
-  Q: `1 # Hvilken filosof var **norsk**? # Arne Næss # Immanuel Kant ~ Kant var tysk.|John Stuart Mill ~ Mill var engelsk.|Konfucius ~ Konfucius var fra Kina. # Næss var også fjellklatrer, og han kjempet for naturen. # Hvem av dem likte seg på Tvergastein?
+  Q: `1 # Hvilken filosof var **norsk**? # Arne Næss # Immanuel Kant ~ Kant var tysk.|John Stuart Mill ~ Mill var engelsk.|Konfucius ~ Konfucius var fra Kina. # Næss var også fjellklatrer, og han kjempet for naturen. # Hvem av dem har et norsk navn?
 1 # Hva er en **dyd**? # En god egenskap, som mot eller ærlighet # En regel fra kongen|En feil i et argument|En bok om stjerner # Aristoteles mente at dyder må øves på, akkurat som musikk. # Det handler om hvordan et menneske er.
 1 # Hvem mente at det beste er det som gir **mest lykke for flest**? # John Stuart Mill # Immanuel Kant ~ Kant så på regelen, ikke på hvor mange som ble glade.|Hypatia|Sokrates # Tanken kalles ofte nytteetikk. # Han regnet på følgene. # f:mill
 1 # Hvem spurte: «Hva om **alle** gjorde det samme?» # Immanuel Kant # Arne Næss|Aristoteles|Konfucius # En handling er rett når du kan ønske at regelen bak gjelder for alle. # Han levde på 1700-tallet. # f:kant
@@ -493,7 +493,7 @@ dumdristighet # for mye mot`,
 2 # Hva mente **Konfucius** var viktig for et godt samfunn? # At folk viser hverandre respekt i hverdagen # At alle bor alene og klarer seg selv|At ingen følger gamle skikker|At den sterkeste bestemmer alt # Han tenkte særlig på familien, venner og forholdet mellom leder og folk. # Tenk på forhold mellom mennesker. # f:konfucius
 2 # Hva betyr det at naturen har **egenverdi**, slik Arne Næss mente? # Den har verdi selv om ingen har nytte av den # Den kan selges for mye penger|Den er eid av staten|Den er fin å se på for turister # Et tre er da ikke bare tømmer. Næss kalte tanken dypøkologi. # Hvem må ha nytte av treet for at det skal ha verdi? # f:naess
 2 # Hva kunne Sokrates ha svart da noen spurte om han var klok? # «Jeg vet hvor lite jeg vet.» # «Jeg vet alt som er verdt å vite.»|«Spør kongen, ikke meg.»|«Klokskap er å ha mange penger.» # Han mente at den som tror han vet alt, slutter å lete. # Han var kjent for å stille spørsmål. # f:sokrates
-3 # En elev finner en tier og leverer den «fordi jeg vil være en ærlig person». Hvem **ligner** tanken mest på? # Aristoteles # Mill ~ Mill ville sett på følgene for alle.|Kant ~ Kant ville sett på regelen eller plikten.|Næss ~ Næss tenkte mest på naturen. # Hun tenker på hva slags menneske hun vil være. # Tenker hun på regelen, følgene eller egenskapen?
+3 # En elev finner en tier og leverer den «fordi jeg vil være en ærlig person». Hvem **ligner** tanken mest på? # Aristoteles # Mill ~ Mill ville sett på følgene for alle.|Kant ~ Kant ville sett på regelen eller plikten.|Næss ~ Næss tenkte mest på naturen. # Eleven tenker på hva slags menneske hen vil være. # Tenker eleven på regelen, følgene eller egenskapen?
 3 # Hva er **likt** hos Kant og Konfucius? # Begge har en tanke som ligner den gylne regel # Begge levde i samme by|Begge skrev bare om dyr|Begge mente at lykke er alt # Kant syntes likevel hans egen regel var strengere, for den spør om regelen kan gjelde for alle. # Sett deg selv i den andres sted.
 3 # Hva er en **svakhet** ved bare å telle hvor mange som blir glade? # Noen få kan bli ofret for de mange # Det er umulig å telle til mer enn hundre|Ingen blir noen gang glade|Man må spørre kongen først # Hvis 29 synes det er gøy å erte én, blir det ikke rett av den grunn. Mill mente selv at friheten til den enkelte måtte vernes. # Hva med den ene som ikke blir glad?
 3 # Hvorfor er rekkefølgen fra -500 til -340 på tidslinjen **riktig**, selv om 340 er et mindre tall enn 500? # Før Kristus teller vi baklengs # Tidslinjen er tegnet feil vei|Konfucius levde etter Aristoteles|Årstall før Kristus betyr alder # År 500 før Kristus er lenger unna oss enn år 340 før Kristus. # Tenk på minusgrader. # filtid
@@ -712,7 +712,7 @@ hensyn # noe vi må tenke på når vi velger`,
   Q: `1 # Hva er et **dilemma**? # Et valg der gode grunner står mot hverandre # Et valg som er veldig lett|En regel alle er enige om|En fortelling med to hovedpersoner # Uansett hva du velger, mister du noe som er viktig. # Tenk på et valg som er vanskelig.
 1 # Hvilket av disse er et **dilemma**? # Holde et løfte eller hjelpe en venn i nød # Velge mellom rød og blå blyant|Bestemme om man skal puste|Velge å mobbe eller la være ~ Å mobbe er galt, så dette er ikke vanskelig å svare på. # Både løftet og vennen er viktig. # Se etter to gode ting.
 1 # Hva ser du på når du bruker **følgene**? # Hva som skjer etterpå # Hvilken regel som gjelder|Hvem som er eldst|Hva du heter # Du tenker framover: Hvem får det bedre, og hvem får det verre? # Følger er det som kommer etter.
-1 # Hvem ligner denne tanken på? «Det er en regel, og den gjelder for alle.» # Plikten # Følgene|Hvem jeg vil være|Den som trenger meg # Plikten ser på regelen eller løftet, ikke på hva som lønner seg. # Finn ordet «regel».
+1 # Hvilken vei bruker denne tanken? «Det er en regel, og den gjelder for alle.» # Plikten # Følgene|Hvem jeg vil være|Den som trenger meg # Plikten ser på regelen eller løftet, ikke på hva som lønner seg. # Finn ordet «regel».
 12 # En venn forteller at noen gjør hen vondt, og ber deg tie. Hva er **viktigst**? # Å si det til en trygg voksen # Å holde hemmeligheten uansett|Å løse det helt alene|Å vente og se om det går over # Når noen er i fare, går det foran løftet. Du svikter ikke vennen din, du hjelper. 116 111 er gratis. # Hva om noen er i fare?
 2 # Hva spør den fjerde veien, **den som trenger meg**, om? # Hvem står foran meg og trenger hjelp nå # Hvilken regel står i loven|Hvor mange blir glade til sammen|Hvordan kan jeg slippe unna # Den legger vekt på møtet med ett bestemt menneske. # Se på den siste raden. # fireveier
 2 # Hvilken religiøs setning ligner mest på å tenke på **følgene**? # «Det du sår, skal du høste.» # «Du skal ikke stjele.»|«Vær barmhjertige.»|«Hold hviledagen hellig.» # Den sier at handlinger får noe til å skje senere. Karma i hinduisme og buddhisme ligner litt. # Hvilken sier noe om det som kommer etterpå? # religvei
@@ -772,5 +772,292 @@ Er noen i fare? # si fra # ti stille|vent|glem det
 Gratis hjelpetelefon # 116 111 # 118 000|175 000|911 911
 God egenskap # dyd # plikt|følge|motiv
 Å stå for det man gjør # ansvar # nytte|flaks|juks`
+});
+
+/* ============================== DE STORE SPØRSMÅLENE ============================== */
+const STORE7 = { rader: { kristendom: "kristendom", islam: "islam", jodedom: "jødedom", hinduisme: "hinduisme", buddhisme: "buddhisme", sikhisme: "sikhisme", humanisme: "humanisme" }, omv: "Hvor er dette svaret vanlig?", emner: [
+  { navn: "Hva skjer når vi dør?", sp: q => `Hvilket svar på «Hva skjer når vi dør?» er vanlig innen **${q}**?`, v: { kristendom: "håp om evig liv hos Gud gjennom Jesus", islam: "oppstandelse, dom og håp om paradis", jodedom: "mange ulike tanker, men mest vekt på livet nå", hinduisme: "sjelen fødes på nytt til den blir fri", buddhisme: "gjenfødsel uten en fast sjel, til man når nirvana", humanisme: "livet er slutt, men det vi gjorde, lever videre i andre" }, ogs: { hinduisme: "sikhisme" } },
+  { navn: "Hvorfor finnes det vonde?", g: "2345", sp: q => `Hvilken tanke om lidelse er vanlig innen **${q}**?`, v: { kristendom: "Gud lider sammen med oss, og verden skal bli hel", islam: "livet er en prøve, og Gud vet mer enn oss", jodedom: "man kan klage til Gud og krangle med ham, slik Job gjorde", buddhisme: "vi lider fordi vi klamrer oss til det som ikke varer", humanisme: "det har naturlige årsaker, og vi må hjelpe hverandre" }, ogs: { jodedom: "kristendom", islam: "kristendom jodedom sikhisme", buddhisme: "hinduisme" } },
+  { navn: "Hva er et menneske?", sp: q => `Hvilken tanke om mennesket er vanlig innen **${q}**?`, v: { kristendom: "skapt i Guds bilde", islam: "Guds forvalter på jorda", hinduisme: "en evig sjel som bor i en kropp for en tid", buddhisme: "alltid i forandring, uten et fast og evig jeg", humanisme: "en del av naturen, med fornuft og ansvar" }, ogs: { kristendom: "jodedom", islam: "kristendom jodedom", hinduisme: "sikhisme", humanisme: "buddhisme" } }
+] };
+const LEVE = { sp: "Tabellen viser hvor gamle folk i gjennomsnitt kan vente å bli i noen land. Tallene er fra 2023, rundet av.", hode: ["Land", "Forventet levealder"], enhet: "år", kilde: "FN, 2024", mest: "Hvor er levealderen **høyest**?", minst: "Hvor er levealderen **lavest**?", diff: (a, b) => `Hvor mange år **lengre** er forventet levealder i **${a}** enn i **${b}**?`, rader: [["Japan", 85], ["Norge", 83], ["USA", 79], ["Brasil", 76], ["India", 72], ["Etiopia", 67], ["Kenya", 64], ["Nigeria", 54]] };
+Object.assign(FIG, {
+  levealder: () => F.soyler([["Japan", 85, "bla"], ["Norge", 83, "bla"], ["Brasil", 76, "gronn"], ["India", 72, "gronn"], ["Kenya", 64, "gul"], ["Nigeria", 54, "oransje"]], { over: true, b: 440 }),
+  barnedod: () => F.tabell([["År", "Barn som døde før de fylte fem, av 1000 fødte"], ["1990", "omtrent 93"], ["2023", "omtrent 37"]]),
+  leveord: () => F.tabell([["Levekår", "Levesett"], ["det du har rundt deg", "måten du velger å leve på"], ["bolig, helse, skole, penger, fred", "mat, fritid, tro, forbruk"], ["du velger det ofte ikke selv", "du velger mer av dette selv"]]),
+  sorgbrev: () => F.kilde("Da farfar døde, sa mamma at han er hos Gud. Pappa sa at han lever i det vi husker. Jeg satt mellom dem og holdt begge i hånden.", { slag: "dagbok", hvem: "tenkt elev i 7. klasse", tenkt: true }),
+  senneps: () => F.kilde("En mor bar det døde barnet sitt til Buddha og ba om medisin. Han sa: «Hent et sennepsfrø fra et hus der ingen har mistet noen.» Hun gikk fra dør til dør, men fant ikke noe slikt hus.", { slag: "Fortelling", tittel: "Sennepsfrøet", hvem: "gjenfortalt fra buddhistisk tradisjon" }),
+  lykke: () => F.soyler([["Venner og familie", 14, "gronn"], ["Helse", 7, "bla"], ["Trygghet", 5, "lilla"], ["Penger", 2, "gul"]], { over: true, b: 440 })
+});
+sjuende({
+  id: "kr7-livet", navn: "De store spørsmålene", ikon: "🌌", om: "Mening, lykke, urettferdighet og døden, og hvordan livet er ulikt for folk.",
+  forklar: () => [
+    { t: "Hvorfor er jeg her? Hva gjør et liv godt? Hva skjer når vi dør? Slike spørsmål kalles **eksistensielle**. Ingen slipper unna dem, og ingen har et svar som alle er enige om. Trykk på bildet.", f: F.bilde("livssyn", { utforsk: true }) },
+    { t: "Religioner og livssyn har likevel *svar å tenke med*. Mange kristne og muslimer håper på et liv etter døden. Mange hinduer og buddhister tenker på livet som et kretsløp. Humanister sier ofte at dette livet er det eneste vi har, og at det gjør det verdifullt.", f: F.bilde("samsara", { navn: ["fodsel", "dod", "ny", "fri"] }) },
+    { t: "I samme familie kan det finnes flere svar. Det kan være godt, særlig når noen sørger. Man trenger ikke bli enige for å trøste hverandre.", f: FIG.sorgbrev() },
+    { t: "Denne fortellingen er fra buddhismen. Moren finner ingen medisin, men hun finner noe annet: Alle har mistet noen. Hun er ikke alene. Hva tror du hun følte da hun gikk hjem?", f: FIG.senneps() },
+    { t: "Livet er ikke likt for alle. **Levekår** er det du har rundt deg: fred, mat, bolig, helse og skole. **Levesett** er måten du lever på. Hvor du er født, har mye å si, og det har ingen valgt selv. Søylene viser hvor gamle folk kan vente å bli.", f: FIG.levealder() },
+    { t: "Ulikheten er stor, men mye blir bedre. Færre små barn dør nå enn da foreldrene dine var små, fordi folk har arbeidet for vaksiner, rent vann og skole. Både religiøse og ikke-religiøse har vært med på det.", f: FIG.barnedod() },
+    { t: "**Husk:** Det er ikke noe galt i å tenke på døden eller å lure på meningen med alt. Kjennes det tungt, eller er du trist lenge, skal du ikke være alene med det. Snakk med en voksen du stoler på, helsesykepleier, eller ring 116 111. **Vanlig feil:** å tro at de som smiler mest, alltid har det best.", f: F.bilde("begravelse", { navn: ["sorg", "minner", "lys"] }) }
+  ],
+  DEL: [{ g: "1234", b: "samsara", k: "fodsel barn voksen alder dod ny fri", former: ["besk", "trykk"], t: { fodsel: "Et nytt liv begynner.", barn: "En tid for å leke og lære.", voksen: "En tid med arbeid og ansvar.", alder: "Kroppen blir svakere, og man har levd lenge.", dod: "Livet slutter.", ny: "Et nytt liv begynner etter døden.", fri: "Man kommer ut av kretsløpet." } }],
+  B: `eksistensielle spørsmål # spørsmål om livet, døden og meningen
+levekår # det vi har rundt oss, som helse, bolig og skole
+levesett # måten vi velger å leve på
+fattigdom # å mangle det man trenger for et godt liv
+nirvana # målet i buddhismen, der lidelsen er slutt
+paradis # et godt sted hos Gud etter døden
+gjenfødsel # å bli født på nytt etter døden
+sjel # det i mennesket som mange tror er mer enn kroppen
+trøst # det som hjelper når man er lei seg
+sorg # følelsen når vi mister noen eller noe
+håp # å tro at noe godt kan komme
+lykke # å ha det godt, i øyeblikket eller i livet
+forventet levealder # hvor gamle folk i et land i snitt kan vente å bli`,
+  Q: `1 # Hvilket av disse er et **eksistensielt** spørsmål? # Hva er meningen med livet? # Hvor mange planeter finnes det?|Når starter filmen?|Hvem vant kampen i går? # Slike spørsmål handler om å være menneske. # Hvilket av dem kan du ikke slå opp?
+1 # Hva er **levekår**? # Det vi har rundt oss, som bolig og helse # Hva vi drømmer om natten|Karakterer på skolen|Hvilken musikk vi liker # Gode levekår gjør det lettere å leve slik man ønsker. # Tenk på mat, skole og trygghet. # leveord
+1 # Hva heter målet i buddhismen, der lidelsen er slutt? # Nirvana # Mekka|Sabbat|Bibelen # Ordet betyr omtrent «å slukne», slik et bål slukner. Det som slukner, er begjær og uro. # Det er også navnet på et kjent band.
+1 # Hvilken tanke er vanlig hos **humanister**? # Vi har dette ene livet # Vi blir født på nytt mange ganger|Vi kommer til paradis hvis vi faster|Vi blir engler når vi dør # Mange humanister sier at livet er verdifullt nettopp fordi det tar slutt. # De tror ikke på et liv etter døden.
+1 # Hva er **sorg**? # Følelsen når vi mister noen eller noe # En straff for å ha gjort noe galt|En sykdom som smitter|Noe bare voksne kan føle # Sorg er ikke farlig, men kan være tungt. Det hjelper å dele den. # Alle kan kjenne det.
+12 # Hvor var levealderen **høyest** blant landene på søylene? # Japan # Kenya|Brasil|India # Folk i Japan kan i snitt vente å bli rundt 85 år. # Finn den høyeste søylen. # levealder
+2 # Hva **fant** moren i fortellingen om sennepsfrøet ut? # At alle har mistet noen # At sennep er god medisin|At Buddha ikke ville hjelpe|At ingen ville åpne døra # Sorgen ble ikke borte, men hun var ikke lenger alene om den. # Hva fikk hun høre bak hver dør? # senneps
+2 # Hva er forskjellen på **levekår** og **levesett**? # Levekår er det du har, levesett er slik du lever # Levekår er for rike, levesett er for fattige|Levekår er på landet, levesett er i byen|Det er to ord for det samme # En familie med gode levekår kan velge et enkelt levesett. En fattig familie har færre valg. # Les den øverste raden. # leveord
+2 # Hva har skjedd med antallet små barn som dør i verden siden 1990? # Det har gått mye ned # Det har gått litt opp|Det er helt likt|Ingen vet noe om det # Fra omtrent 93 til 37 av 1000. Vaksiner, rent vann og helsehjelp er viktige grunner. # Sammenlign de to tallene. # barnedod
+2 # Hva kan **håp** bety for en som tror, og for en som ikke tror? # Begge kan håpe at noe godt kan komme # Bare den som tror, kan håpe|Bare den som ikke tror, kan håpe|Håp er det samme som å vite # Den ene kan håpe på Gud, den andre på mennesker, forskning eller nye dager. # Må man være religiøs for å håpe?
+2 # Hva mener mange **hinduer** at livet er en del av? # Et kretsløp av fødsel, død og ny fødsel # En reise med tog til Ganges|En skole der ingen lærer noe|En straff fra kongen # Kretsløpet heter samsara. Målet er å bli fri, og det kalles moksha. # Tenk på en ring. # b:samsara
+2 # Hvordan kan man **trøste** en venn som har mistet noen? # Være der og lytte # Si at det går over i morgen|Skifte tema med en gang|Holde seg unna til det er over # Du trenger ikke ha de rette ordene. «Jeg vet ikke hva jeg skal si, men jeg er her» er nok. # Hva ville hjulpet deg?
+3 # Hva gjør foreldrene i dagboka **riktig** overfor barnet? # De deler hvert sitt svar uten å krangle # De nekter barnet å spørre mer|De later som farfar er på ferie|De ber barnet om å velge et svar nå # Barnet får holde begge i hånden, og kan tenke selv. # Hva sier hver av dem? # sorgbrev
+3 # Hvorfor er **tidlig død** blant barn ikke bare et spørsmål om skjebne? # Fattigdom, krig og dårlig helsehjelp har mye å si # Barn dør bare der det er kaldt|Ingen kan gjøre noe med det|Det er like mange overalt i verden # Når levekårene bedres, lever flere barn opp. Det gjør dette til et spørsmål om rettferdighet. # Hvorfor gikk tallet ned etter 1990? # barnedod
+3 # Buddha sier at vi lider fordi vi **klamrer oss** til ting. Hva er et godt eksempel? # Å være så redd for å miste mobilen at man aldri slapper av # Å ha vondt fordi man har brukket armen|Å være glad for en gave|Å huske bursdagen til en venn # Mange buddhister øver på å glede seg over ting uten å måtte eie dem for alltid. # Hva gjør oss urolige selv når alt er bra?
+3 # Hvorfor er **Job** viktig i jødisk og kristen tenkning? # Han lider uten skyld og spør Gud hvorfor # Han bygger en båt og redder dyrene ~ Det er Noa.|Han leder folket ut av Egypt ~ Det er Moses.|Han blir konge etter Saul ~ Det er David. # Boken viser at det er lov å klage og spørre. Vennene sier at han må ha skyld selv, men de får ikke rett. # Hva hadde Job gjort galt?
+3 # I en tenkt klasse svarte elevene på hva som gir mest lykke. Hva **viser** søylene? # At mennesker vi er glad i, ble valgt oftest # At penger er det viktigste i hele verden|At alle elevene svarte det samme|At helse ikke betyr noe # 14 av 28 valgte venner og familie. Undersøkelsen viser hva denne klassen svarte, ikke hva alle mener. # Se på den høyeste søylen. # lykke
+4 # «Alle er sin egen lykkes smed.» Hva er en god **innvending**? # Levekår vi ikke har valgt, har også mye å si # Smeder finnes ikke lenger|Ingen kan gjøre noe for å få det bedre|Lykke er forbudt i noen land # Vi kan påvirke mye selv, men et barn i en krig har ikke valgt det. Ordtaket er halve sannheten. # Hva med dem som er født i fattigdom?
+4 # Noen sier at **karma** forklarer hvorfor folk er fattige. Mange hinduer og buddhister er uenige i å bruke det slik. Hva er en god grunn? # Karma skal få oss til å hjelpe, ikke til å dømme # Karma er bare et ord på gresk|Karma gjelder bare rike mennesker|Karma ble avskaffet i fjor # Den som bruker karma til å gi andre skylden, glemmer medfølelsen, som er like viktig i tradisjonen. # Hva sier tradisjonene om medfølelse?
+4 # Hvordan kan **både** «Gud har en plan» og «det finnes ingen plan» være til trøst? # Den ene gir trygghet, den andre gjør at man slipper å lete etter skyld # Den ene er sann, og den andre er en vits|Begge sier at man ikke skal være trist|Begge sier at alt er ens egen feil # Folk er ulike. Derfor er det lurt å lytte før man trøster med sitt eget svar. # Hva kan hver av setningene gi?
+4 # Hvorfor er det forskjell på å være **lykkelig** nå og å ha et **godt liv**? # Et godt liv kan også ha tunge dager # Et godt liv er alltid morsomt|Lykke varer alltid lenger enn livet|Bare voksne kan ha et godt liv # Aristoteles mente at vi må se på hele livet, ikke bare på ett øyeblikk. # Kan en trist dag være en del av et godt liv?
+45 # To søylediagram viser levealder og inntekt i mange land. Landene med lav inntekt har ofte lav levealder. Hva kan vi si? # De henger sammen, men flere ting kan spille inn # Penger er det eneste som avgjør hvor lenge vi lever|Lav levealder skyldes at folk ikke vil leve|Tall kan ikke brukes til å forstå mennesker # Krig, helsehjelp og skole påvirker begge deler. Å henge sammen er ikke alltid det samme som å være årsak. # Kan noe tredje være med på å forklare det?
+5 # Filosofen Albert Camus sa omtrent at vi må **skape** mening selv. En kristen kan si at meningen er **gitt**. Hva er de **enige** om? # At spørsmålet om mening er viktig # At Gud har skapt meningen|At livet er helt uten mening|At bare filosofer kan finne svar # De er uenige om hvor meningen kommer fra. Likevel kan de leve nokså likt: hjelpe andre og ta livet på alvor. # Hva må man bry seg om for å lete etter svar?
+5 # «Hvis alt tar slutt, er ingenting viktig.» Hva er et godt **moteksempel**? # En sommer med en venn var fin selv om den tok slutt # En film som aldri tar slutt, er alltid best|En stein varer lenger enn et menneske|En dag har 24 timer # Verdi og varighet er to ulike ting. Andre vil likevel si at det evige gir livet en annen mening. # Har du opplevd noe fint som tok slutt?
+5 # Hva er **uærlig** ved å si til en venn i sorg: «Jeg vet akkurat hvordan du har det»? # Ingen kan vite helt hva en annen føler # Det er alltid feil å si noe til noen i sorg|Venner skal ikke snakke sammen om følelser|Sorg er likt for alle # Si heller: «Fortell hvis du vil.» Da får vennen eie sin egen sorg. # Er to sorger helt like?`,
+  T: [{ sp: "Er dette levekår eller levesett?", kurver: ["Levekår", "Levesett"], hva: ["er levekår", "er levesett"], til: 4, vekt: 2.5, hint: "Er det noe du har rundt deg, eller en måte du velger å leve på?", ting: `0 # rent vann i springen
+0 # en skole i nærheten
+0 # fred i landet
+0 # et hus med varme
+0 # tilgang til lege
+1 # å spise vegetarisk
+1 # å bruke fritiden på friluftsliv
+1 # å feire sabbat hver uke
+1 # å kjøpe få, men gode klær
+1 # å sykle til skolen` }],
+  S: `1 # Det er normalt å lure på hva som skjer når vi dør. # Det er farlig å lure på hva som skjer når vi dør.
+1 # Folk kan ha ulike svar på hva som er meningen med livet. # Alle er enige om hva som er meningen med livet.
+2 # Mange buddhister mener at alt forandrer seg. # Mange buddhister mener at ingenting forandrer seg.
+2 # Færre små barn dør i verden nå enn i 1990. # Flere små barn dør i verden nå enn i 1990.
+3 # Et barn velger ikke selv hvilket land det blir født i. # Et barn velger selv hvilket land det blir født i.
+3 # I Bibelen spør Job Gud hvorfor han lider. # I Bibelen forbyr Gud alle å stille spørsmål.
+4 # Troende kan også tvile og ha spørsmål uten svar. # Den som tror, har aldri spørsmål uten svar.
+4 # Lang levealder i et land sier ikke hvor lykkelige folk er. # Lang levealder i et land betyr at alle der er lykkelige.
+5 # To kan trøste hverandre uten å tro det samme. # To må tro det samme for å kunne trøste hverandre.
+5 # Noe kan være verdifullt selv om det ikke varer. # Bare det som varer evig, kan være verdifullt.`,
+  K: `23 # Følg moren i fortellingen om sennepsfrøet. # Hun mister barnet sitt|Hun ber Buddha om medisin|Hun går fra hus til hus|Hun forstår at alle har mistet noen # Hva fikk henne til å gå rundt? # Fortellingen ender med at hun ikke er alene om sorgen.
+45 # En i klassen har mistet besteforelderen sin. Hva er en god rekkefølge? # Si at du er lei for det|Spør om hen vil snakke eller være i fred|Lytt uten å avbryte|Spør igjen noen uker senere # Begynn enkelt. # Mange får omsorg den første dagen. Det betyr mye at noen husker det senere også.`,
+  L: `1 # Spørsmål om livet og døden kalles [eksistensielle|materielle]. Når vi mister noen, kjenner vi [sorg|tørst].
+2 # I hinduismen kalles kretsløpet [samsara|sabbat]. I buddhismen er målet [nirvana|Mekka].
+3 # Rent vann og skole er [levekår|levesett]. Å spise vegetarisk er et [levesett|levekår].
+45 # At to ting [henger sammen|er like], betyr ikke alltid at den ene er [årsaken|motsatt] til den andre.`,
+  E: [[1, 5, 5, (n, r) => tabO(STORE7, n, r)], [1, 5, 1.6, (n, r) => tallO(LEVE, n, r)]],
+  RA: `Mål i buddhismen # nirvana # paradis|Mekka|sabbat
+Kretsløp av liv # samsara # samfunn|sakrament|sadaka
+Å bli født på nytt # gjenfødsel # konfirmasjon|sorg|frelse
+Lidde uten skyld # Job # Noa|Moses|David
+Bolig, helse, skole # levekår # levesett|livssyn|leveregel
+Måten vi lever på # levesett # levekår|levealder|livsløp
+Når vi mister noen # sorg # lykke|nirvana|plikt
+Hjelper mot sorg # trøst # skyld|straff|stress
+Ett liv, ingen gud # humanisme # hinduisme|islam|sikhisme
+Lette etter et frø # en mor # en konge|en munk|en prest
+Godt sted hos Gud # paradis # samsara|ørkenen|Sinai
+Å tro på noe bedre # håp # tvil|sorg|angst`
+});
+
+/* ============================== KLODENS FRAMTID ============================== */
+const KLODE = { rader: { kristendom: "kristendom", islam: "islam", jodedom: "jødedom", hinduisme: "hinduisme", buddhisme: "buddhisme", humanisme: "humanisme", samisk: "samisk tradisjon" }, omv: "Hvor er denne tanken om naturen vanlig?", emner: [
+  { navn: "Tanker om naturen", sp: q => `Hvilken tanke om naturen er vanlig innen **${q}**?`, v: { kristendom: "jorda er Guds skaperverk, og vi skal dyrke og verne den", islam: "mennesket er khalifa, en forvalter for Gud", jodedom: "bal tashhit: du skal ikke ødelegge uten grunn", hinduisme: "elver og fjell kan være hellige, som Ganga", buddhisme: "alt henger sammen, så det du gjør, treffer andre", humanisme: "vi har ansvar for dem som blir født etter oss", samisk: "ta bare det du trenger, og takk for det du får" }, ogs: { kristendom: "jodedom islam", islam: "kristendom jodedom", buddhisme: "hinduisme humanisme samisk", samisk: "buddhisme jodedom hinduisme", humanisme: "samisk", hinduisme: "samisk" } },
+  { navn: "Handlinger", g: "2345", sp: q => `Hvilket eksempel passer til **${q}**?`, v: { kristendom: "pave Frans skrev et brev om å ta vare på jorda", islam: "muslimske lærde kom med en klimaerklæring i Istanbul i 2015", jodedom: "mange planter trær på høytiden tu bisjvat", buddhisme: "munker binder oransje stoff rundt trær for å verne dem", samisk: "reindriftsfolk flytter så beitet får hvile" }, h: { kristendom: "Brevet er fra 2015. Den norske kirke har også egne grønne menigheter.", buddhisme: "Slik «ordinering» av trær er kjent fra Thailand." } }
+] };
+const CO2 = { sp: "Tabellen viser utslipp av CO₂ per person i 2023, i tonn.", hode: ["Land", "Tonn per person"], enhet: "tonn", kilde: "Our World in Data", mest: "Hvor var utslippet per person **størst**?", minst: "Hvor var utslippet per person **minst**?", diff: (a, b) => `Hvor mange tonn **mer** per person slapp folk i **${a}** ut enn folk i **${b}**?`, rader: [["USA", 14.3], ["Kina", 8.6], ["Norge", 7], ["Sverige", 3.5], ["India", 2.1], ["Bangladesh", .6], ["Kenya", .4], ["Etiopia", .1]] };
+Object.assign(FIG, {
+  co2: () => F.soyler([["USA", 14.3, "oransje"], ["Kina", 8.6, "gul"], ["Norge", 7, "gul"], ["India", 2.1, "gronn"], ["Kenya", .4, "bla"]], { over: true, b: 420 }),
+  ozon: () => F.flyt(["Forskere oppdager at ozonlaget blir tynnere", "Landene blir enige om en avtale i 1987", "Farlige gasser blir forbudt", "Ozonlaget blir sakte bedre"]),
+  klodekart: () => F.tabell([["Hvem?", "Hvordan blir de berørt?"], ["folk på lave øyer og kyster", "havet stiger"], ["reindriftsfolk", "is på beitet når vinteren skifter mellom regn og frost"], ["bønder i tørre områder", "avlingene slår feil"], ["barn som blir født i 2050", "må leve med det vi velger nå"]]),
+  vindkraft: () => F.chat([["Ánne", "Vindmøllene står midt i vinterbeitet til familien min."], ["Sivert", "Men vi trenger jo ren strøm for klimaet?"], ["Ánne", "Ja. Men hvem skal betale prisen?"], ["Sivert", "Det hadde jeg ikke tenkt på. Kan de stå et annet sted?"]]),
+  gress: () => F.kilde("Vi eier ikke jorda. Vi har lånt den av barna våre.", { slag: "Ordtak", hvem: "brukt av mange, ukjent opphav" })
+});
+sjuende({
+  id: "kr7-klode", navn: "Klodens framtid", ikon: "🌍", om: "Ansvar, rettferdighet og håp for jorda i religioner, livssyn og filosofi.",
+  forklar: () => [
+    { t: "Tenk deg at du får låne en hytte. Du kan bruke den, men du skal levere den tilbake i god stand til neste familie. Mange tenker slik om jorda. **Hvem** har vi lånt den av, og **hvem** er neste? Svarene på det er ulike.", f: FIG.gress() },
+    { t: "I Bibelen får mennesket i oppgave å «dyrke og passe» hagen. Mange kristne kaller det **forvalteransvar**. I islam heter forvalteren *khalifa*. Jødedommen har regelen *bal tashhit*: ikke ødelegg uten grunn. Humanister viser til ansvaret for dem som kommer etter oss.", f: F.bilde("livssyn", { navn: ["jord", "menneske", "himmel"] }) },
+    { t: "I samisk tradisjon har mange lært å ta bare det de trenger, og å takke for det. Buddhister sier gjerne at alt henger sammen i et nett. Rører du én tråd, beveger hele nettet seg.", f: F.bilde("sieidi", { navn: ["stein", "vann", "offer"] }) },
+    { t: "Klimaspørsmålet handler også om **rettferdighet**. De som slipper ut minst, blir ofte hardest rammet. Se på søylene. En person i Norge slapp i snitt ut like mye som omtrent atten personer i Kenya.", f: FIG.co2() },
+    { t: "Noen ganger står to gode ting mot hverandre, som ren strøm og reinbeite. Da holder det ikke å si «for klimaet» eller «for naturen». Vi må spørre: Hvem får det bedre, hvem får det verre, og hvem har fått være med på å bestemme?", f: FIG.vindkraft() },
+    { t: "Er det for sent? Nei! I 1980-årene ble *ozonlaget* tynnere. Landene ble enige om å forby gassene som gjorde skade, og nå blir det sakte bedre. Mennesker kan samarbeide når de må. Det er en god grunn til håp.", f: FIG.ozon() },
+    { t: "**Husk:** Hva som *skjer* med klimaet, er et spørsmål for forskningen. Hva vi *bør* gjøre, er også et etisk spørsmål. **Vanlig feil:** å tro at alt ansvaret ligger på deg. Barn kan bry seg, men de voksne og de som styrer, har det største ansvaret. Blir du redd for framtiden, snakk med noen om det.", f: FIG.klodekart() }
+  ],
+  B: `forvalter # en som tar vare på noe for andre
+skaperverket # et religiøst ord for alt som finnes, laget av Gud
+klimarettferdighet # at byrder og goder fra klima deles rettferdig
+bærekraft # å dekke behovene våre uten å ødelegge for dem som kommer
+kommende generasjoner # de som blir født etter oss
+føre var # å være forsiktig når noe kan bli farlig
+khalifa # ord i islam for mennesket som Guds forvalter
+bal tashhit # jødisk regel om ikke å ødelegge uten grunn
+utslipp # stoffer vi slipper ut i luft, vann eller jord
+naturvern # å ta vare på planter, dyr og landskap
+ansvar # å måtte ta vare på noe og stå for det man gjør
+dypøkologi # tanken om at naturen har verdi i seg selv`,
+  Q: `1 # Hva betyr det å være **forvalter** av jorda? # Å ta vare på den for andre # Å eie den og selge den|Å måle hvor stor den er|Å flytte til en annen planet # En forvalter bruker det hen har ansvar for, men skal ikke ødelegge det. # Tenk på en som passer en hytte.
+1 # Hva kaller mange troende naturen når de tenker at Gud har laget den? # Skaperverket # Utslippet|Forbruket|Pinsen # Kristne, jøder og muslimer tenker at Gud står bak alt som finnes. # Et ord som ligner på «skape».
+1 # Hvem er **kommende generasjoner**? # De som blir født etter oss # De som levde i vikingtiden|De som går i samme klasse|De som bor i andre land # De kan ikke stemme eller si sin mening ennå, men de skal leve med det vi gjør. # Når kommer de?
+1 # Hvem på søylene slapp ut **mest** CO₂ per person? # USA # Norge|India|Kenya # Over 14 tonn per person. Verden i snitt lå på omtrent 4,7 tonn. # Finn den høyeste søylen. # co2
+1 # Hva ble landene enige om i 1987 for å verne **ozonlaget**? # Å forby farlige gasser # Å slutte å fly|Å stenge alle skoler|Å flytte byer # Avtalen heter Montrealavtalen. Ozonlaget verner oss mot farlige stråler fra sola. # Følg pilene. # ozon
+12 # Hva betyr **bærekraft**? # Å bruke jorda slik at den også varer for andre # Å kunne løfte mye på en gang|Å plukke bær om høsten|Å bygge sterke broer av stål # Vi skal dekke behovene våre uten å ødelegge for dem som kommer etter oss. # Tenk på framtiden.
+2 # Hva heter **forvalteren** i islam? # Khalifa # Imam ~ Imamen leder bønnen.|Hijab ~ Hijab er et plagg.|Zakat ~ Zakat er en gave. # Koranen forteller at Gud satte mennesket på jorda med et ansvar. # Ordet begynner på K.
+2 # Hvorfor blir reindriftsfolk berørt av et **varmere klima**? # Regn som fryser, legger is over maten til reinen # Reinen blir for varm i ulla og slutter å gå|Reinen lærer seg å spise fisk|Fjellene blir lavere # Når det veksler mellom regn og frost, blir det et islag som reinen ikke kommer gjennom. # Se på raden om reindriftsfolk. # klodekart
+2 # Hvorfor er det **urettferdig** at tørken rammer bønder i Kenya hardt? # De har sluppet ut lite selv # De har flere dyr enn andre|De bor for langt fra havet|De har bedt om tørken # Tallet for Kenya er 0,4 tonn per person, og for Norge 7. # Sammenlign søylene for Kenya og Norge. # co2
+2 # Hva sier den jødiske regelen **bal tashhit**? # Ikke ødelegg uten grunn # Spis bare på søndager|Bygg høye tårn|Snakk aldri med fremmede # Den startet som en regel om ikke å felle frukttrær i krig. I dag bruker mange den om miljøvern og matsvinn. # Den handler om å ta vare på ting.
+2 # Hva gjør munker i Thailand av og til for å **verne skogen**? # De binder oransje stoff rundt trærne # De maler trærne røde|De bygger hus av alle trærne|De flytter trærne til tempelet # Da blir treet på en måte viet som munk, og folk vil ikke felle det. # Hvilken farge har kappene deres?
+3 # Hva gjør Sivert **bra** i samtalen med Ánne? # Han hører på og ser at noen betaler prisen # Han sier at Ánne ikke bryr seg om klimaet|Han slutter å bry seg om strøm|Han bestemmer hva familien hennes skal gjøre # Sivert holder fast på at klimaet er viktig, og ser samtidig noe nytt. # Hva sier han til slutt? # vindkraft
+3 # To kristne leser at mennesket skal **«råde over»** dyrene. Den ene mener vi kan gjøre som vi vil. Hva kan den andre svare? # En god konge tar vare på dem han styrer over # Dyrene kan ikke lese Bibelen|Det står ikke noe om dyr i Bibelen|Konger har alltid rett i alt # Samme kapittel sier at skaperverket er godt, og i det neste skal mennesket passe på hagen. Tolkningen har mye å si. # Hvordan er en god leder?
+3 # Hva er **etikk** og ikke naturvitenskap i denne listen? # Rike land bør betale mer # Havet stiger|Isbreer smelter|CO₂ holder på varme # De tre andre kan måles. Hva vi bør gjøre, må vi begrunne med verdier. # Let etter ordet «bør».
+3 # Hvorfor er kampen for ozonlaget en grunn til **håp**? # Den viser at land kan løse noe sammen # Den viser at problemer forsvinner av seg selv|Den viser at gasser ikke er farlige|Den viser at bare ett land trengs # Ozonlaget kan være tilbake slik det var rundt midten av dette århundret, sier FN-eksperter. # Hva gjorde landene i 1987? # ozon
+3 # «Vi har lånt jorda av barna våre.» Hvem får **rettigheter** i dette bildet? # De som lever etter oss # De som eier mest|De som levde før oss|Bare voksne som stemmer # Når noe er lånt, må det leveres tilbake i god stand. # Hvem skal ha den tilbake? # gress
+3 # Hva er et **føre var**-argument? # «Vi vet ikke sikkert, men det kan bli farlig, så la oss være forsiktige.» # «Vi vet ikke sikkert, så vi gjør ingenting.»|«Vi gjorde det i fjor, så det går bra.»|«Noen andre får rydde opp.» # Slik tenker vi når vi bruker bilbelte også. # Hva gjør man når noe kan gå galt?
+4 # Norge har lave utslipp i alt, men **høye per person**. Hvorfor kan begge tallene være riktige? # Vi er få, men hver av oss slipper ut mye # Vi er mange, men slipper ut lite hver|Tallene er regnet ut på samme måte|Ett av tallene må være feil # Kina slipper ut mye mer i alt. Hvilket tall man velger, har mye å si for hva som virker rettferdig. # Hvor mange bor det i Norge?
+4 # Ánne og Sivert er uenige. Hvilken løsning tar **flest hensyn** på alvor? # Undersøke om møllene kan stå et sted uten vinterbeite # Bygge dem og la være å si det til familien|Slutte å bruke strøm fra i morgen|Kaste kron og mynt # Da blir både klimaet, naturen og rettighetene til urfolk tatt med. Det finnes ikke alltid en slik løsning, og da må man velge. # Hvem blir berørt? # vindkraft
+4 # Hvordan ville **Arne Næss** og en som bare tenker på nytte for mennesker, sett ulikt på en myr? # Næss: Myra har verdi i seg selv. Den andre: Hva kan den brukes til? # Næss: Myra er ekkel. Den andre: Myra er fin.|Næss: Tøm myra. Den andre: Fyll den.|Begge: Myra har ingen verdi. # De kan likevel bli enige om å verne den, for myrer lagrer mye karbon. # Hvem mente at naturen har egenverdi?
+4 # Hvorfor kan **religiøse ledere** ha noe å si i klimasaken? # Mange lytter til dem, og de kan vise til verdier folk deler # De kan måle temperaturen bedre enn forskere|De bestemmer over været|De har makt over alle regjeringer # I 2015 kom både en pave og en gruppe muslimske lærde med oppfordringer om å ta vare på jorda. # Hva kan de som ikke forskere kan?
+4 # En reklame sier: «Kjøp denne jakka og redd kloden!» Hva er den beste **kritikken**? # Å kjøpe mer er sjelden det som sparer mest # Jakker er alltid dårlige|Kloden kan ikke lese reklame|Ingen bør ha varme klær # Slik reklame kan kalles grønnvasking. Å bruke den gamle jakka lenger er ofte bedre. # Hva om du allerede har en jakke?
+5 # «Det nytter ikke at jeg gjør noe, for jeg er bare én.» Hva er det beste **motargumentet**? # Mange små handlinger teller, og folk påvirker hverandre # Én person kan stoppe all global oppvarming|Bare barn kan redde kloden|Det er forbudt å la være # Hva om alle tenkte slik? Det ville Kant spurt om. Samtidig har de som styrer, mest å si. # Hva skjer om alle sier det samme?
+5 # Et fattig land vil bygge fabrikker for å gi folk bedre levekår. Utslippene øker. Hvilket argument handler om **rettferdighet**? # Landene som ble rike på utslipp, bør hjelpe til med ren teknologi # Fabrikker er stygge å se på|Alle land har like mange innbyggere|Utslipp er bra for plantene # Dette var viktig da nesten alle land ble enige om Parisavtalen i 2015. # Hvem har sluppet ut mest før?
+5 # Hvordan er «vi må tenke på framtidige mennesker» et **vanskelig** etisk krav? # De finnes ikke ennå og kan ikke si hva de vil # De vil sikkert ha det verre uansett|De har allerede bestemt alt for oss|De bor på en annen planet # Likevel kan vi regne med at de trenger rent vann, mat og trygghet, akkurat som oss. # Hvem snakker for dem?`,
+  T: [{ sp: "Er dette et spørsmål for forskning eller for etikk?", kurver: ["Forskning: hva som er", "Etikk: hva vi bør gjøre"], hva: ["hører til forskning", "hører til etikk"], fra: 1, vekt: 3.5, hint: "Kan det måles, eller handler det om hva som er rett?", ting: `0 # Hvor mye har havet steget?
+0 # Hvor mange dyrearter er truet?
+0 # Hvor mye CO₂ slipper et fly ut?
+0 # Hvor fort smelter isbreen?
+0 # Hvor mye strøm lager en vindmølle?
+1 # Hvem bør betale for skadene?
+1 # Har dyr krav på vern for sin egen skyld?
+1 # Er det rett å bygge på reinbeite?
+1 # Hva skylder vi dem som blir født om hundre år?
+1 # Bør rike land kutte mest?` }],
+  S: `1 # Mange religioner lærer at mennesker har ansvar for naturen. # Ingen religioner sier noe om naturen.
+1 # Ozonlaget er på vei til å bli bedre. # Ozonlaget er helt borte for alltid.
+2 # Klimaendringer rammer ikke alle like hardt. # Klimaendringer rammer alle nøyaktig like hardt.
+2 # Humanister kan begrunne miljøvern med ansvar for andre mennesker. # Humanister mener at naturen ikke er viktig.
+3 # Ordet «bør» viser at vi snakker om verdier. # Ordet «bør» viser at noe er målt.
+3 # Folk i Norge slipper i snitt ut mer CO₂ enn folk i India. # Folk i India slipper i snitt ut mer CO₂ enn folk i Norge.
+4 # Et miljøtiltak kan også ha ulemper for noen. # Et miljøtiltak er alltid bra for alle.
+4 # Voksne og de som styrer, har større ansvar enn barn. # Barn har det største ansvaret for klimaet.
+5 # To kan være enige om målingene og uenige om hva som bør gjøres. # To som er enige om målingene, er alltid enige om hva som bør gjøres.`,
+  K: `23 # Hvordan ble ozonlaget reddet? Sett i rekkefølge. # Forskere oppdager problemet|Landene snakker sammen|En avtale blir skrevet under|Gassene blir forbudt|Ozonlaget blir sakte bedre # Noen måtte oppdage det først. # Avtalen er fra 1987, og ozonlaget kan være friskt igjen rundt midten av dette århundret.
+45 # Klassen skal ta stilling til en vindpark. Hva er en god rekkefølge? # Finn fakta om strøm, natur og dyr|Finn ut hvem som blir berørt|Hør på dem det gjelder|Vei hensynene mot hverandre|Begrunn hva dere kom fram til # Fakta først, verdier etterpå. # Uten fakta blir det gjetting, og uten verdier vet vi ikke hva fakta skal bety.`,
+  L: `1 # En som tar vare på jorda for andre, er en [forvalter|turist]. De som blir født etter oss, heter [kommende|tidligere] generasjoner.
+2 # I islam heter forvalteren [khalifa|kosher]. Den jødiske regelen [bal tashhit|bar mitsva] sier at vi ikke skal ødelegge uten grunn.
+3 # Hvor mye havet stiger, er et spørsmål om [fakta|verdier]. Hva vi bør gjøre med det, er et spørsmål om [verdier|gjetting].
+45 # Norge har få innbyggere og [høye|lave] utslipp per person. At byrdene skal deles rettferdig, kalles [klimarettferdighet|dypøkologi].`,
+  E: [[1, 5, 4.5, (n, r) => tabO(KLODE, n, r)], [1, 5, 1.5, (n, r) => tallO(CO2, n, r)]],
+  RA: `Passer på for andre # forvalter # eier|turist|fiende
+Forvalter i islam # khalifa # imam|hadith|minbar
+Laget av Gud # skaperverket # utslippet|statskirken|kanon
+Bra avtale i 1987 # ozonlaget # kirken|Grunnloven|skolen
+Født etter oss # etterkommere # forfedre|naboer|biskoper
+Naturen har egenverdi # Næss # Mill|Luther|Hauge
+Kan det måles? # fakta # verdier|smak|etikk
+Hva bør vi gjøre? # etikk # fakta|måling|kart
+Ikke ødelegg, jødisk # bal tashhit # bar mitsva|zakat|sabbat
+Varer for framtiden # bærekraft # forbruk|utslipp|mote
+Trær får stoff rundt # Thailand # Norge|Egypt|Island
+Hellig elv i India # Ganges # Nilen|Jordan|Glomma`
+});
+
+/* ============================== SI HVA DU TENKER ============================== */
+Object.assign(FIG, {
+  godtsvar: () => F.tabell([["Bit", "Eksempel"], ["hva jeg mener", "Jeg tror at det er viktigst å si fra."], ["en grunn", "Noen kan bli skadet hvis ingen vet det."], ["et motargument", "Noen vil si at et løfte er et løfte."], ["svaret mitt", "Men et løfte bør ikke holdes når noen er i fare."]]),
+  uenig: () => F.chat([["Mina", "Jeg tror på Gud, men jeg er usikker på om alt i Bibelen har skjedd."], ["Tariq", "Hva gjør deg usikker?"], ["Mina", "At noe virker umulig. Men jeg liker det det betyr."], ["Tariq", "Så du mener at noe kan være sant på en annen måte?"]]),
+  sporsmaal: () => F.tabell([["I stedet for", "Prøv"], ["«Det er jo teit.»", "«Hvorfor tenker du det?»"], ["«Dere tror jo at …»", "«Hva tror du selv?»"], ["«Du tar feil.»", "«Jeg ser det annerledes, fordi …»"]])
+});
+const TEKSTDEL = `Mening # «Jeg synes at alle bør få fri på sin egen høytid.» # «Jeg mener at vi må lytte til dem det gjelder.» # «Jeg tror at det er rett å si fra.»
+Grunn # «Fordi høytiden betyr mye for familien.» # «For de vet best hvordan de har det.» # «Fordi noen ellers kan bli skadet.»
+Motargument # «Noen vil si at det blir mange fridager.» # «Andre mener at eksperter bør bestemme.» # «Man kan også si at det er sladder.»
+Eksempel # «Naboen min tok fri da de feiret id.» # «I klassen spurte vi Ánne først.» # «I fjor var det en som sa fra om mobbing.»`.split("\n").map(l => l.split(" # "));
+const tekstdelO = (n, r) => {
+  const i = r.hel(0, 2), d = r.av(TEKSTDEL), form = r.av(n < 3 ? ["hva", "hva"] : ["hva", "finn", "par"]), forklar = { Mening: "Den sier hva personen synes.", Grunn: "Den svarer på hvorfor.", Motargument: "Den viser hva en som er uenig, kunne sagt.", Eksempel: "Den viser noe som har hendt." }, fas = `**${d[0]}:** ${forklar[d[0]]}`;
+  if (form === "par") return { type: "par", sp: "Hvilken del av en god begrunnelse er dette?", par: TEKSTDEL.map(x => [x[1 + i], x[0]]), hint: "Finn meningen først, og se så etter ordet «fordi».", losning: TEKSTDEL.map(x => `${x[1 + i]} **${x[0]}**`).join("\n") };
+  if (form === "finn") return { type: "valg", sp: `Hvilken setning er **${d[0] === "Mening" ? "en mening" : d[0] === "Grunn" ? "en grunn" : d[0] === "Eksempel" ? "et eksempel" : "et motargument"}**?`, svar: d[1 + i], feil: TEKSTDEL.filter(x => x !== d).map(x => x[1 + i]), hint: forklar[d[0]], losning: fas };
+  return { type: "valg", sp: `Hva slags del av en tekst er dette?\n\n${d[1 + i]}`, svar: d[0], feil: TEKSTDEL.filter(x => x !== d).map(x => x[0]), hint: "Sier den hva noen synes, hvorfor, hva andre kunne sagt, eller hva som har hendt?", losning: fas };
+};
+const SKRIVO = [
+  { sp: "**Er det alltid rett å holde et løfte?** Skriv hva du tenker, og bruk minst én grunn og ett eksempel. Det finnes ikke ett riktig svar.", min: 30, maks: 200, eksempel: "Jeg mener at vi nesten alltid bør holde løfter, fordi folk må kunne stole på oss. Hvis alle brøt løftene sine, ville ikke ordene bety noe. Men noen ganger er det rett å bryte et løfte. Hvis en venn forteller at noen slår hen, må jeg si det til en voksen, selv om jeg lovet å tie. Noen vil si at et løfte er et løfte. Jeg mener at tryggheten til vennen min er viktigere.", sjekk: ["Jeg har skrevet hva jeg mener", "Jeg har gitt minst én grunn", "Jeg har med et eksempel", "Jeg har tenkt på hva en som er uenig, kunne sagt"], hint: "Begynn med «Jeg mener at …», og fortsett med «fordi …»." },
+  { sp: "Velg **én** av tenkerne: Aristoteles, Kant eller Mill. **Hva ville hen sagt om å snike i køen?** Forklar tankegangen med egne ord.", min: 30, maks: 200, eksempel: "Jeg velger Kant. Han ville spurt hva som skjer hvis alle gjør det samme. Hvis alle snek i køen, ville det ikke finnes noen kø lenger, bare en stor klump med folk som dytter. Derfor kan ikke det å snike være en god regel. Det spiller ingen rolle om jeg har dårlig tid, for det har sikkert andre også. Mill ville kanskje svart litt annerledes, for han ser på følgene.", sjekk: ["Jeg har skrevet hvem jeg valgte", "Jeg har forklart hvordan hen tenker", "Jeg har brukt tanken på å snike i køen", "Jeg har brukt mine egne ord"], hint: "Aristoteles ser på egenskapen, Kant på regelen og Mill på følgene." }
+];
+sjuende({
+  id: "kr7-skriv", navn: "Si hva du tenker", ikon: "✍️", om: "Begrunn meningen din, møt uenighet og still gode spørsmål.", lang: true, uprovd: true,
+  forklar: () => [
+    { t: "Du har lært mange ord og tanker i år. Nå skal du bruke dem til noe ingen andre kan gjøre: si hva *du* tenker. Her finnes det ikke én fasit. Men noen svar er bedre begrunnet enn andre.", f: F.bilde("samtale", { utforsk: true }) },
+    { t: "Et godt svar har gjerne fire biter. Det viktigste ordet er **fordi**. Det nest viktigste er **men**, for da viser du at du har hørt på noen som er uenig.", f: FIG.godtsvar() },
+    { t: "Et godt spørsmål kan åpne en samtale. Et dårlig ordvalg kan lukke den. Se på forskjellen:", f: FIG.sporsmaal() },
+    { t: "I denne samtalen er det ingen som vinner. Tariq *spør* i stedet for å gjette. Da får Mina tenkt videre, og de lærer noe begge to.", f: FIG.uenig() },
+    { t: "**Husk:** Du kan alltid si «jeg vet ikke ennå». Du må heller aldri fortelle om troen din hvis du ikke vil. **Vanlig feil:** å skrive «sånn er det bare». Prøv å fortsette setningen med «fordi», så kommer grunnen fram.", f: F.flyt(["Jeg mener at …", "fordi …", "Noen vil si at …", "Men jeg tenker at …"]) }
+  ],
+  B: `påstand # noe du sier at er sant eller rett
+begrunnelse # det som viser hvorfor du mener noe
+motargument # en grunn som taler imot det du mener
+eksempel # noe som viser hva du mener
+innvending # noe du har å si mot en påstand
+fordom # en mening om noen man ikke kjenner
+åpent spørsmål # et spørsmål man ikke kan svare bare ja eller nei på
+respekt # å ta den andre på alvor, også når man er uenig
+saklig # om en tekst som holder seg til saken`,
+  T: [{ sp: "Åpner setningen samtalen, eller lukker den?", kurver: ["Åpner samtalen", "Lukker samtalen"], hva: ["åpner samtalen", "lukker samtalen"], til: 4, vekt: 2.5, hint: "Får den andre lyst til å fortelle mer?", ting: `0 # «Kan du fortelle mer?»
+0 # «Hva betyr det for deg?»
+0 # «Jeg er uenig, men jeg vil gjerne forstå.»
+0 # «Hvordan kom du fram til det?»
+0 # «Det hadde jeg ikke tenkt på.»
+1 # «Det er bare tull.»
+1 # «Alle vet at jeg har rett.»
+1 # «Sånne som deg skjønner det ikke.»
+1 # «Vi trenger ikke snakke mer om det.»
+1 # «Du er for ung til å mene noe.»` }],
+  S: `1 # Du kan være uenig med noen og likevel være venner. # Venner må være enige om alt.
+1 # En grunn svarer på spørsmålet «hvorfor». # En grunn svarer på spørsmålet «hvor».
+2 # Du kan lære noe av en du er uenig med. # Du kan bare lære av dem du er enig med.
+2 # Det er lov å ombestemme seg når man hører en god grunn. # Det er alltid svakt å ombestemme seg.
+3 # Et motargument kan gjøre teksten din bedre. # Et motargument ødelegger alltid teksten din.
+3 # Å spørre «hva tror du selv?» er bedre enn å gjette. # Å gjette hva andre tror, er bedre enn å spørre.
+4 # Du kan kritisere en tanke uten å angripe personen. # All kritikk av en tanke er et angrep på personen.
+4 # At mange mener noe, gjør det ikke riktig av seg selv. # Når mange mener noe, må det være riktig.
+5 # To begrunnede svar kan være ulike og begge være gode. # Når to svar er ulike, må det ene være dumt.
+5 # En sterk følelse kan være viktig, men er ikke alene et bevis. # En sterk følelse er et bevis i seg selv.`,
+  E: [[1, 5, 4, tekstdelO], [3, 5, 2.4, (n, r) => ({ type: "fri", ...r.av(SKRIVO) })]],
+  Q: `1 # Hvilket ord passer **best** foran en grunn? # fordi # men ~ Men passer foran noe som står imot.|kanskje|hallo # «Jeg er enig fordi …» Da må grunnen komme. # Hva svarer du på «hvorfor»?
+1 # Hva er det **beste** å si når du er uenig med en venn om tro? # «Jeg ser det annerledes, fordi …» # «Du er dum.»|«Hysj.»|«Alle vet at du tar feil.» # Du kan være uenig i en tanke og likevel være en god venn. # Hvilket svar gjør at samtalen kan fortsette? # sporsmaal
+1 # Må du fortelle klassen hva **du** tror på? # Nei, det bestemmer du selv # Ja, alle må det i KRLE|Ja, hvis læreren spør to ganger|Nei, det er forbudt å snakke om tro # Tro er en privat ting. Du kan snakke om religion uten å fortelle om deg selv. # Hvem eier troen din?
+12 # Hva viser ordet **«men»** ofte i en begrunnelse? # At noe kan sies imot # At teksten er slutt|At man er helt enig|At noen har skrevet feil # «Løfter er viktige, men …» viser at du har tenkt på flere sider. # Hva kommer etter ordet? # godtsvar
+2 # Hvilken setning har **både** en mening og en grunn? # «Vi bør dele, fordi noen har for lite.» # «Vi bør dele.»|«Noen har for lite.»|«Deling er et ord på fem bokstaver.» # Den første biten er meningen, og den andre svarer på hvorfor. # Let etter «fordi».
+2 # Hva gjør Tariq **bra** i samtalen? # Han spør i stedet for å gjette # Han sier hva Mina bør tro|Han skifter tema når det blir vanskelig|Han forteller en vits om Bibelen # Med spørsmål får han vite hva Mina faktisk mener. # Hvordan slutter setningene hans? # uenig
+2 # Hva er et **åpent** spørsmål om tro? # «Hva betyr høytiden for deg?» # «Er du religiøs, ja eller nei?»|«Du faster vel?»|«Er ikke det rart?» # Åpne spørsmål gir plass til mange slags svar. # Hvilket kan ikke bli besvart med ja eller nei?
+3 # Hva kan være **galt** med setningen «Dere tror jo at …»? # Den gjetter hva noen tror ut fra gruppen # Den har for få ord til å bety noe|Den er skrevet av en som er høflig|Den er et fagord # To med samme religion kan tro ulikt. Spør heller: «Hva tror du selv?» # Hvem er «dere»? # sporsmaal
+3 # Hvorfor skal du ta med et **motargument** når du skriver? # Det viser at du har tenkt på flere sider # Det gjør teksten kortere|Det viser at du ikke har en mening|Det må stå først i alle tekster # Når du svarer på det sterkeste motargumentet, blir din egen mening sterkere. # Hva gjør det med leseren? # godtsvar
+3 # «Jeg vet ikke ennå» er et svar mange er redde for. Hvorfor kan det være **klokt**? # Det er ærlig og gir tid til å tenke # Det avslutter alle samtaler|Det viser at man ikke bryr seg|Det er det alle vil høre # Sokrates sa også at han ikke visste. Det var starten på undringen hans. # Må man ha svar på alt med en gang?
+4 # Hvilken begrunnelse er **best** for «skolen bør ha et stille rom»? # «Noen trenger å be, og andre trenger ro.» # «Det er jo opplagt for alle.»|«Naboskolen har fargede vegger.»|«Jeg har alltid ment det.» # Den viser hvem som får nytte av det, og flere kan kjenne seg igjen. # Hvilken svarer på hvorfor?
+4 # Hvordan kan man være **kritisk** og respektfull på samme tid? # Kritisere tanken og være vennlig mot personen # Være enig i alt og tenke sitt|Kritisere personen og la tanken være|Si ingenting før man er voksen # «Jeg er uenig i den regelen, og jeg vil gjerne forstå hvorfor den er viktig for deg.» # Hvem og hva skal kritikken treffe?
+5 # Anna skriver: «Alle bør få tro hva de vil, og derfor bør ingen få si at de er uenige.» Hva **henger ikke** sammen? # Å tro fritt betyr ikke at ingen kan være uenig # Å tro fritt betyr at alle må tro det samme|«Derfor» kan ikke brukes i KRLE|Setningen mangler et årstall # Både den som tror og den som er uenig, har rett til å si det. # Følger det siste av det første?
+5 # Hvilken avslutning passer til en tekst som **veier** to syn? # «Begge har et poeng, men jeg heller mot det første, fordi …» # «Slutt.»|«Du må være enig med meg.»|«Det er umulig å tenke på dette.» # Den viser at du har hørt begge, og at du tar et valg med en grunn. # Hvilken avslutning tar begge på alvor?`,
+  K: `12 # Bygg et godt svar. Hva kommer først? # Jeg mener at vi bør si fra|fordi noen kan bli skadet|Derfor gikk jeg til læreren # Meningen kommer før grunnen her. # Mening, grunn og til slutt hva det førte til.
+345 # Sett delene i en rekkefølge som gir et godt svar. # Jeg mener at vi bør holde løfter.|For uten løfter kan vi ikke stole på hverandre.|Noen vil si at løfter kan være farlige.|Det er sant når noen er i fare, og da gjør jeg et unntak. # Et motargument må komme før svaret på det. # Mening, grunn, motargument og så svaret ditt.`,
+  L: `12 # Jeg mener at alle bør få være med, [fordi|men] ingen skal holdes utenfor.
+3 # Noen vil si at et løfte er et løfte. [Men|Fordi] når noen er i fare, må vi si fra.
+45 # Et godt svar har en [mening|fasit], en grunn og gjerne et [motargument|utropstegn]. Vi kritiserer [tanken|personen], ikke [personen|tanken].`
 });
 }

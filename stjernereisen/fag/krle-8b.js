@@ -558,13 +558,13 @@ const DILEMMA = [
   ["Bildet", "En venn vil legge ut et morsomt bilde av en i klassen som ikke har sagt ja.", "Man må spørre før man deler bilder av andre.", "Hun kan bli ledd av i flere uker.", "Omtenksomme folk tar ikke moro på andres bekostning."],
   ["Forsøksdyrene", "En ny medisin må prøves ut på dyr før mennesker kan få den.", "Dyr har egenverdi og skal ikke brukes som redskaper.", "Noen mus lider, men tusenvis av syke blir friske.", "En klok forsker viser respekt for alt som lever."],
   ["Billetten", "Du kom på toget uten billett, og det er ingen kontroll.", "Alle som reiser, skal betale. Det gjelder meg også.", "Sniker mange, får toget mindre penger og færre avganger.", "Et ærlig menneske betaler også når ingen ser på."],
-  ["Vikaren", "Klassen planlegger å lure vikaren til å tro at timen slutter tidligere.", "Det er galt å lure noen, uansett hvem.", "Vikaren får problemer med rektor hvis dere går.", "Vi bør være greie mot en som er ny og usikker."],
+  ["Vikaren", "Klassen planlegger å lure vikaren til å tro at timen slutter tidligere.", "Det er galt å lure noen, uansett hvem.", "Vikaren får problemer med rektor hvis dere går.", "Greie mennesker utnytter ikke en som er ny og usikker."],
   ["Klærne", "En jakke er svært billig, men du vet at de som sydde den, fikk dårlig betalt.", "Alle mennesker har krav på en rettferdig lønn.", "Kjøper ingen jakken, må fabrikken bedre forholdene eller stenge.", "Jeg vil leve nøysomt og kjøpe mindre."],
-  ["Medspilleren", "Den svakeste på laget vil være med i finalen.", "Alle på laget har rett til like mye spilletid.", "Med henne på banen taper vi trolig, og ti stykker blir lei seg.", "Et rettferdig og raust lag er mer verdt enn en pokal."],
+  ["Medspilleren", "Den svakeste på laget vil være med i finalen.", "Alle på laget har rett til like mye spilletid.", "Med henne på banen taper vi trolig, og ti stykker blir lei seg.", "Vi vil være et raust lag, ikke bare et lag som vinner."],
   ["Ryktet", "Du hører et rykte om en du ikke liker.", "Man skal ikke spre noe man ikke vet er sant.", "Sprer jeg det, kan han bli ensom og grue seg til skolen.", "Jeg vil ikke bli en som baksnakker."],
   ["Kjøttet", "Familien diskuterer om dere skal spise mindre kjøtt.", "Vi har ansvar for ikke å påføre dyr lidelse.", "Mindre kjøtt gir lavere utslipp av klimagasser.", "Måtehold er en god egenskap, også ved middagsbordet."],
   ["Naboen", "Naboen på 85 har ingen til å måke snøen.", "Man skal hjelpe dem som trenger det.", "Måker jeg, unngår vi at hun faller og brekker noe.", "En god nabo er hjelpsom uten å bli bedt."],
-  ["Sykebesøket", "Du har lovet å besøke en syk venn, men blir invitert på kino.", "Jeg har gitt et løfte, og da må jeg gå.", "Han har gledet seg i flere dager, og kinoen kan vente.", "Jeg vil være en trofast venn når det gjelder."],
+  ["Sykebesøket", "Du har lovet å besøke en syk venn, men blir invitert på kino.", "Jeg har gitt et løfte, og da må jeg gå.", "Går jeg på kino, blir han skuffet og sitter alene.", "Jeg vil være en trofast venn når det gjelder."],
   ["Innsamlingen", "Klassen kan gi 5 000 kroner til en brønn langt borte eller til en skoletur.", "Vi har plikt til å dele når andre mangler vann.", "En brønn gir vann til hundre mennesker i mange år.", "Gavmildhet er noe man må øve på for å få til."],
   ["Strengheten", "En lærer må velge om en elev som angrer, skal få anmerkning.", "Reglene må være like for alle.", "Får han en sjanse til, lærer han kanskje mer av det.", "En klok lærer viser både rettferd og barmhjertighet."],
   ["Roboten", "En selvkjørende bil må programmeres til å velge i en farlig situasjon.", "Man skal aldri programmere en bil til å ofre et menneske.", "Bilen bør velge det som skader færrest.", "De som lager bilen, må være ansvarlige og forsiktige folk."],
@@ -582,7 +582,7 @@ const dilemmaO = (n, r) => {
   const nv = r.trekk(NAVN8, 3), rk = r.bland([0, 1, 2]);
   return { type: "valg", sp: `${d[1]}\n\nHvem tenker mest som en **${["pliktetiker", "konsekvensetiker", "dygdsetiker"][i]}**?`, fig: F.chat(rk.map((x, j) => [nv[j], arg[x]])), svar: nv[rk.indexOf(i)], feil: nv.filter((x, j) => rk[j] !== i), hint: "Se på *begrunnelsen*, ikke på hva du selv mener er riktig.", losning: `${TANKEHVORFOR[i]}\n${fas}` };
 };
-const MIDDEL = [["Mot", "Feighet", "Dumdristighet"], ["Gavmildhet", "Gjerrighet", "Sløseri"], ["Selvtillit", "Selvforakt", "Skryt"], ["Vennlighet", "Gretten", "Smisking"], ["Flid", "Latskap", "Utslitthet"], ["Tålmodighet", "Hissighet", "Likegyldighet"], ["Humor", "Tørrpinn", "Klovneri"], ["Ærlighet", "Løgn", "Sårende ord"]].map(x => x.map(y => ({ Gretten: "Grettenhet", Tørrpinn: "Humørløshet" }[y] || y)));
+const MIDDEL = [["Mot", "Feighet", "Dumdristighet"], ["Gavmildhet", "Gjerrighet", "Sløseri"], ["Selvtillit", "Selvforakt", "Skryt"], ["Vennlighet", "Grettenhet", "Smisking"], ["Flid", "Latskap", "Overarbeid"], ["Tålmodighet", "Hissighet", "Likegyldighet"], ["Humor", "Humørløshet", "Klovneri"], ["Ærlighet", "Løgn", "Sårende ord"]];
 const middelO = (n, r) => { const m = r.av(MIDDEL), k = n < 3 ? 1 : r.av([0, 1, 1, 2]), vis = [m[1], m[0], m[2]].map((x, j) => j === k ? "?" : x), svar = [m[1], m[0], m[2]][k], andre = r.trekk(MIDDEL.filter(x => x !== m), 3); return { type: "valg", sp: ["Hva er det å ha **for lite** av denne egenskapen?", "Hva er **middelveien** her?", "Hva kan det bli når man har **for mye** av denne egenskapen?"][k], fig: middel(...vis), svar, feil: andre.map(x => [x[1], x[0], x[2]][k]), hint: k === 1 ? "Aristoteles mente at en god egenskap ligger mellom to ytterpunkter." : "Tenk deg en person som har altfor lite eller altfor mye av det som står i midten.", losning: { t: `**${m[0]}** ligger mellom ${smaa(m[1])} og ${smaa(m[2])}. Hvor midten er, kommer an på situasjonen. Derfor trenger man klokskap.`, f: middel(m[1], m[0], m[2]) } }; };
 Object.assign(FIG, {
   fire8: () => F.bilde("etikk", { ...ALT, navn: true, anim: false }),
@@ -688,5 +688,320 @@ For lite mot # feighet # dumdristighet|gavmildhet|flid
 For mye mot # dumdristighet # feighet|flid|latskap
 Mest godt for flest # nytte # plikt|dygd|løfte
 God egenskap # dygd # dilemma|plikt|nytte`
+});
+
+/* ============================== UENIGHET ============================== */
+// [grep, det A sier, det B svarer, forklaring]
+const GREP8 = [
+  ["Stråmann", "Vi bør spise litt mindre kjøtt i kantina.", "Så du vil forby alle bønder?", "Ingen har sagt noe om å forby bønder. Svaret angriper en mening den andre ikke har."],
+  ["Stråmann", "Jeg synes ikke skolen skal ha gudstjeneste i skoletida.", "Så du hater kristne?", "Det er mulig å mene noe om skoletida uten å hate noen. Meningen er gjort om til noe annet."],
+  ["Stråmann", "Vi kan vel ha litt kortere treninger før prøver?", "Du mener altså at trening er bortkastet.", "Forslaget var *litt kortere*, ikke å slutte."],
+  ["Stråmann", "Jeg synes vi skal ha én mobilfri time om dagen.", "Så vi skal leve som i steinalderen?", "Én time blir gjort om til å leve uten teknologi."],
+  ["Personangrep", "Jeg mener at vi bør sortere mer søppel.", "Du går jo med stygge sko, så hvem bryr seg?", "Skoene har ingenting med søppel å gjøre. Svaret går på personen."],
+  ["Personangrep", "Prøven burde flyttes, for vi har to på samme dag.", "Det sier du bare fordi du er dum i matte.", "Det kan være sant at to prøver er for mye, uansett hvem som sier det."],
+  ["Personangrep", "Jeg tror ikke at det finnes noen gud.", "Hva vet vel du, som er tretten år?", "Alderen gjør ikke et argument bedre eller dårligere."],
+  ["Personangrep", "Buss er bedre for miljøet enn bil.", "Moren din kjører jo bil hver dag!", "Hva moren gjør, sier ikke noe om bussen er bedre."],
+  ["Generalisering", "To av naboene våre er religiøse, og de er strenge.", "Ja, religiøse folk er strenge.", "To naboer kan ikke fortelle hvordan millioner av mennesker er."],
+  ["Generalisering", "En gutt fra 9A dyttet meg i køen.", "Typisk 9A, de er alle bøller.", "Én person blir til en hel klasse."],
+  ["Generalisering", "Jeg møtte en ateist som gjorde narr av tro.", "Ateister har ikke respekt for noen.", "Én person kan ikke stå for alle som ikke tror."],
+  ["Generalisering", "Jeg så en tenåring som kastet søppel på bakken.", "Ungdom nå til dags bryr seg ikke om noe.", "Én tenåring blir til all ungdom."],
+  ["Falskt dilemma", "Jeg er usikker på om vi skal ha skoleuniform.", "Enten er du for uniform, eller så er du for mobbing.", "Det finnes mange andre måter å stoppe mobbing på."],
+  ["Falskt dilemma", "Kan ikke klassen både ha fest og tur?", "Enten er du med på festen, eller så er du ikke med i klassen.", "Man kan høre til i klassen uten å være med på alt."],
+  ["Falskt dilemma", "Jeg er interessert i både naturfag og kristendom.", "Du må velge: tro eller vitenskap.", "Mange forskere er troende. Det er ikke bare to muligheter."],
+  ["Falskt dilemma", "Jeg er ikke sikker på hvem som begynte krangelen.", "Enten er du med meg, eller så er du mot meg.", "Man kan være venn med begge eller være usikker."]
+];
+const GREPNAVN = ["Stråmann", "Personangrep", "Generalisering", "Falskt dilemma"], GREPHVA = { Stråmann: "å svare på noe den andre ikke har sagt", Personangrep: "å gå på personen i stedet for saken", Generalisering: "å la noen få stå for alle", "Falskt dilemma": "å late som det bare finnes to muligheter" };
+const PAR8 = [["Mina", "Elias"], ["Omar", "Leah"], ["Fatima", "Jonas"], ["Ravi", "Sofie"], ["Zara", "Mateo"], ["Ella", "Noah"]];
+const grepO = (n, r) => {
+  const g = r.av(GREP8), p = r.bland(r.av(PAR8)), fig = F.chat([[p[0], g[1]], [p[1], g[2]]]);
+  if (n < 4 || r.sjanse(.5)) return { type: "valg", sp: n < 3 ? `Hva gjør **${p[1]}** galt i svaret?` : `Hvilket uheldig grep bruker **${p[1]}**?`, fig, svar: n < 3 ? stor(GREPHVA[g[0]].replace(/^å /, "")).replace(/^Svare/, "Svarer").replace(/^Gå/, "Går").replace(/^La /, "Lar ").replace(/^Late/, "Later") : g[0], feil: GREPNAVN.filter(x => x !== g[0]).map(x => n < 3 ? stor(GREPHVA[x].replace(/^å /, "")).replace(/^Svare/, "Svarer").replace(/^Gå/, "Går").replace(/^La /, "Lar ").replace(/^Late/, "Later") : x), hint: "Sammenlign det som ble sagt, med det svaret handler om. Hva er byttet ut?", losning: `**${g[0]}** er ${GREPHVA[g[0]]}. ${g[3]}` };
+  const a = r.trekk(GREP8.filter(x => x[0] !== g[0]), 3); return { type: "valg", sp: `${p[0]} sier: «${g[1]}»\n\nHvilket svar er et eksempel på **${smaa(g[0])}**?`, svar: g[2], feil: [r.av(["Hva er det som gjør at du mener det?", "Jeg er uenig, for jeg tror det vil koste for mye.", "Kan du gi et eksempel, så jeg forstår bedre?"]), r.av(["Jeg har tenkt annerledes. Vil du høre hvorfor?", "Det kan jeg være med på, hvis alle får si sin mening."]), "Forstår jeg deg rett hvis jeg sier at du er bekymret?"], hint: `Husk at det betyr ${GREPHVA[g[0]]}.`, losning: `${stor(GREPHVA[g[0]].replace(/^å /, "Å "))}: ${g[3]} De andre svarene holder seg til saken eller spør for å forstå.` };
+};
+Object.assign(FIG, {
+  tresamtaler: () => F.tabell([["", "Målet er", "Du lytter for å"], ["Debatt", "å vinne", "finne feil"], ["Diskusjon", "å komme fram til noe", "vurdere argumentene"], ["Dialog", "å forstå", "lære den andre å kjenne"]]),
+  fireslag: () => F.tabell([["Uenige om", "Eksempel", "Hva hjelper?"], ["fakta", "Hvor mange røyker?", "å sjekke kilder"], ["ord", "Hva er mobbing?", "å bli enige om hva ordet betyr"], ["verdier", "Hva er viktigst: frihet eller trygghet?", "å forklare og lytte"], ["interesser", "Hvem skal få rommet?", "å dele eller finne et kompromiss"]]),
+  isfjell: () => F.tabell([["", "Aisha", "Tobias"], ["**Sier**", "«Vi må ha vinduet åpent!»", "«Nei, igjen!»"], ["**Trenger**", "frisk luft, for hun har hodepine", "å slippe trekk, for han er forkjølet"], ["**Løsning**", "åpne vinduet i naborommet", "åpne vinduet i naborommet"]]),
+  jegdu: () => F.tabell([["Du-budskap", "Jeg-budskap"], ["«Du avbryter alltid!»", "«Jeg mister tråden når jeg blir avbrutt.»"], ["«Du er så barnslig.»", "«Jeg ble lei meg da du lo.»"]]),
+  kantina: () => F.chat([["Yasmin", "Kan vi ha halalkylling i kantina?"], ["Henrik", "Da får ikke jeg det jeg liker."], ["Mia", "Hva med to retter? Hva er det viktigste for hver av dere?"]]),
+  bruer: () => F.flyt(["Lytt ferdig", "Gjenta med egne ord: «Mener du at …?»", "Finn noe dere er enige om", "Si hva du mener, og hvorfor", "Se etter en løsning, eller vær enige om å være uenige"]),
+  bonnerom: () => F.kilde("Elevrådet foreslår et stille rom til bønn og hvile. Noen mener at det er bra for trosfriheten. Andre mener at skolen skal være fri for religion. Rektor sier at skolen mangler rom.", { slag: "avis", tittel: "Uenighet om stille rom", tenkt: true }),
+  grense: () => F.kilde("Dette må vi tåle: at andre tror, stemmer og lever annerledes enn oss. Dette skal vi ikke tåle: trusler, vold og at noen blir fratatt rettighetene sine.", { slag: "plakat", tittel: "Fra klasseveggen i 8C", tenkt: true })
+});
+aattende({
+  id: "kr8-uenighet", navn: "Å være uenig", ikon: "🤝", om: "Slik forstår du hva uenigheten handler om, og snakker så begge kan tenke videre.",
+  forklar: () => [
+    { t: "Aisha vil ha vinduet åpent. Tobias vil ha det lukket. Det ser umulig ut. Men spør man *hvorfor*, viser det seg at hun trenger luft, og at han vil slippe trekk. Begge kan få det de trenger. Under det folk **sier**, ligger det nesten alltid noe de **trenger**.", f: FIG.isfjell() },
+    { t: "Uenighet er ikke farlig. Uten den hadde vi fortsatt trodd at sola går rundt jorda. I et samfunn der alle er enige, er det ofte noen som ikke tør å si fra. Målet er derfor ikke å bli kvitt uenigheten, men å *håndtere* den. Trykk på bildet av en god samtale.", f: F.bilde("samtale", { utforsk: true }) },
+    { t: "Først må du finne ut *hva* dere er uenige om. Er det **fakta**, kan dere sjekke. Er det et **ord**, kan dere bli enige om hva det betyr. Er det **verdier**, må dere forklare og lytte. Er det **interesser**, må dere finne en løsning. Mange krangler i timevis om noe de kunne slått opp.", f: FIG.fireslag() },
+    { t: "Folk snakker sammen på tre måter. I en *debatt* prøver du å vinne. I en *diskusjon* leter dere etter det beste svaret. I en *dialog* prøver du å forstå. Alle har sin plass. Men mye går galt når den ene tror det er en dialog og den andre er i debatt.", f: FIG.tresamtaler() },
+    { t: "Å **ta et perspektiv** er å prøve å se saken slik den andre ser den. Det betyr *ikke* at du må være enig. En god prøve er å gjengi meningen til den andre så godt at vedkommende sier: «Ja, det er akkurat det jeg mener.»", f: FIG.bruer() },
+    { t: "Pass på fire uheldige grep. **Stråmann:** å svare på noe den andre ikke har sagt. **Personangrep:** å gå på personen i stedet for saken. **Generalisering:** å la noen få stå for alle. **Falskt dilemma:** å late som det bare finnes to muligheter.", f: F.chat([["Mina", "Vi bør spise litt mindre kjøtt."], ["Elias", "Så du vil forby alle bønder?"]]) },
+    { t: "Er du såret eller sint, hjelper det å si hva *du* opplever i stedet for hva den andre *er*. Et **jeg-budskap** forteller om en situasjon og en følelse. Det er vanskelig å krangle med en følelse, men lett å krangle med «du er alltid så …».", f: FIG.jegdu() },
+    { t: "**Toleranse** er å godta at andre tenker og lever annerledes, også når du er uenig. Men toleransen har grenser. Trusler, vold og hets er ikke meninger man må tåle. Og menneskerettighetene gjelder selv om flertallet skulle mene noe annet.", f: FIG.grense() },
+    { t: "**Husk:** Finn ut hva dere er uenige om, gjenta det den andre mener, og hold deg til saken. **Vanlig feil:** å tro at en samtale er mislykket hvis dere ikke blir enige. «Vi er uenige, men nå forstår jeg hvorfor» er et godt resultat.", f: FIG.kantina() }
+  ],
+  DEL: [{ g: "12", b: "samtale", k: "snakker lytter ulike ring", former: ["besk"], t: { snakker: "Én har ordet, og de andre avbryter ikke.", lytter: "De ser på den som snakker, og prøver å forstå.", ulike: "Man trenger ikke å tro det samme for å være med.", ring: "Alle ser hverandre, og ingen sitter høyere enn de andre." } }],
+  B: `dialog # en samtale der målet er å forstå hverandre
+debatt # en samtale der man prøver å vinne med argumenter
+diskusjon # en samtale der man leter etter det beste svaret sammen
+perspektiv # måten man ser en sak på
+toleranse # å godta at andre tenker og lever annerledes
+kompromiss # en løsning der alle får noe, men ingen får alt
+konsensus # at alle er enige
+stråmann # å angripe en mening den andre ikke har
+personangrep # å gå på personen i stedet for saken
+generalisering # å la noen få eksempler gjelde for alle
+fordom # en mening om en gruppe som man har uten å kjenne dem
+interesse # det noen trenger eller har fordel av i en sak
+jeg-budskap # å si hva man selv opplever og føler
+mekler # en som hjelper to parter å løse en konflikt
+saklig # som holder seg til det saken handler om`,
+  Q: `1 # Hva er målet med en **dialog**? # Å forstå hverandre # Å vinne ~ Det er målet i en debatt.|Å bli ferdig fort|Å få den andre til å tie # I en dialog må man ikke bli enige. Det viktigste er at begge har lært noe om den andre. # Sammenlign med en debatt. # tresamtaler
+1 # Hva er et **kompromiss**? # En løsning der alle får noe, men ikke alt # En løsning der den sterkeste får viljen sin|En løsning der ingen får noe|Å la være å snakke om saken # Begge gir litt og får litt. # Tenk på to søsken som deler på skjermtiden.
+1 # Hva betyr det å holde seg **saklig**? # Å snakke om saken og ikke om personen # Å snakke lavt og sakte|Å være enig i alt|Å bare bruke vanskelige ord # Man kan være saklig og likevel være svært uenig. # Hva ligger i ordet? Sak-lig.
+1 # Hva er et **jeg-budskap**? # «Jeg blir stresset når det er bråk» # «Du bråker alltid» ~ Det er et du-budskap.|«Alle synes du bråker» ~ Her gjemmer man seg bak andre.|«Slutt!» # Du forteller hva som skjer med deg, og angriper ikke den andre. # Se etter setningen som forteller om en følelse. # jegdu
+1 # Hva er **toleranse**? # Å godta at andre er annerledes # Å være enig med alle ~ Man kan tolerere noe man er uenig i.|Å ikke bry seg om noen|Å la noen true deg ~ Trusler skal man ikke tåle. # Toleranse trengs nettopp når man *ikke* er enig. # Trenger man toleranse for det man liker?
+1 # To venner er uenige om hvor mange som bor i Norge. Hva bør de gjøre? # Slå det opp # Stemme over det ~ Et tall blir ikke riktig av at flest mener det.|Slutte å være venner|Finne et kompromiss midt mellom tallene # Dette er uenighet om *fakta*. Den kan løses ved å sjekke en kilde. # Hva slags uenighet er dette? # fireslag
+1 # Hva er det å ta en annens **perspektiv**? # Å prøve å se saken fra den andres side # Å overta meningene til den andre ~ Man kan forstå uten å være enig.|Å ta et bilde av den andre|Å bestemme hva den andre skal mene # Et perspektiv er en måte å se på. # Hvor står man når man ser?
+1 # Hva hjelper mest i starten av en krangel? # Å lytte til den andre har snakket ferdig # Å si alt du er sint for fra det siste året|Å snakke høyere enn den andre|Å hente flere venner på din side # Når noen føler seg hørt, blir de ofte roligere. # Hva er det første på lista? # bruer
+2 # Hva viser historien om vinduet? # At folk ofte vil ha noe annet enn det de først sier # At vinduer bør være lukket på skolen|At den som er syk, alltid bestemmer|At man må stemme over alle ting # Spør man *hvorfor*, finner man behovet. Da kan det dukke opp løsninger ingen hadde tenkt på. # Se på raden der det står «Trenger». # isfjell
+2 # «Hva er egentlig mobbing? Er én stygg kommentar nok?» Hva slags uenighet er dette? # Uenighet om hva et ord betyr # Uenighet om tall ~ Det er ikke noe å telle her.|Uenighet om hvem som skal få noe|Ingen uenighet # Blir man ikke enige om hva ordet betyr, snakker man forbi hverandre. # Hva spør de egentlig om? # fireslag
+2 # Hva er forskjellen på en debatt og en diskusjon? # I en debatt vil man vinne, i en diskusjon leter man sammen # I en debatt er alle enige, i en diskusjon er ingen enige|En debatt er skriftlig, en diskusjon er alltid muntlig|En debatt er vennlig, en diskusjon er alltid sint # I en diskusjon kan man si: «Der har du rett, jeg endrer mening.» Det skjer sjelden i en debatt. # Se på målene i tabellen. # tresamtaler
+2 # Hvilken setning viser at Mia prøver å løse saken om kantina? # «Hva er det viktigste for hver av dere?» # «Da får ikke jeg det jeg liker» ~ Det sier Henrik.|«Kan vi ha halalkylling i kantina?» ~ Det spør Yasmin.|«Dere er så vanskelige begge to» ~ Det sier ingen. # Hun spør etter behovene, ikke bare meningene. # Hvem stiller et åpent spørsmål? # kantina
+2 # Hva er riktig om uenighet i et demokrati? # Den er normal og ofte nyttig # Den er et tegn på at noe har gått galt|Den bør forbys før valg|Den forsvinner når alle har gått på skole # Nye ideer blir prøvd mot andre meninger. Der ingen tør å være uenig, kan makten misbrukes. # Hva ville skjedd om ingen fikk si imot?
+2 # Hva må man **ikke** tåle, ifølge plakaten? # Trusler # At noen stemmer på et annet parti|At noen har en annen tro|At noen kler seg annerledes # Toleranse gjelder meninger og levemåter, ikke handlinger som skader andre. # Se hva som står i andre halvdel. # grense
+2 # Hva gjør en **mekler**? # Hjelper partene å finne en løsning selv # Bestemmer hvem som har rett ~ Det gjør en dommer.|Straffer den som tapte|Tar over krangelen for den ene # Mange skoler har elevmeklere. De stiller spørsmål og passer på at begge får snakke. # Hvem eier løsningen?
+2 # Hvilket spørsmål er **åpent**? # «Hva er det som gjør at du mener det?» # «Er du enig, ja eller nei?»|«Du mener vel ikke det?» ~ Det er et ledende spørsmål.|«Kan du være stille?» # Et åpent spørsmål kan ikke besvares med ett ord. Det inviterer til å fortelle. # Hvilket kan man *ikke* svare ja eller nei på?
+3 # Elevrådet, foreldre og rektor er uenige om et stille rom. Hva er rektors innvending? # En praktisk en: det mangler rom # En religiøs en: bønn er galt ~ Det sier ingen i saken.|En om verdier: skolen skal være fri for religion ~ Det mener andre i saken.|En om ord: hva betyr «rom»? # Noen er uenige om verdier, og rektor peker på noe praktisk. Da trengs det to ulike samtaler. # Hva sier rektor? # bonnerom
+3 # Hvilken setning gjengir motparten på en rettferdig måte? # «Du mener at skolen skal være lik for alle, og derfor uten bønnerom.» # «Du hater religion og vil at ingen skal få be.» ~ Det er en stråmann.|«Du har egentlig ikke tenkt gjennom dette.» ~ Det er et personangrep.|«Du mener det samme som alle andre foreldre.» ~ Det er en generalisering. # En rettferdig gjengivelse er en den andre selv ville sagt ja til. # Ville personen nikket til dette?
+3 # Hvorfor er «Du hører aldri etter!» en dårlig start på en samtale? # Den andre begynner å forsvare seg # Setningen er for kort til å bli forstått|Man skal aldri si «du» til noen|Den andre blir alltid enig og går # Ord som «alltid» og «aldri» er sjelden sanne. Da blir samtalen om det i stedet for om problemet. # Hva ville du svart?
+3 # Hva er forskjellen på en **posisjon** og en **interesse**? # Posisjonen er kravet, interessen er grunnen bak # Posisjonen er riktig, interessen er feil|Posisjonen er følelser, interessen er fakta|Posisjonen har voksne, interessen har barn # «Vinduet skal være åpent» er en posisjon. «Jeg trenger luft» er en interesse. # Se på de to øverste radene. # isfjell
+3 # Hva er det beste svaret når du oppdager at den andre hadde rett? # «Det hadde jeg ikke tenkt på. Der har du et poeng.» # «Det var det jeg sa hele tiden.»|«Vi snakker ikke mer om dette.»|«Du hadde bare flaks.» # Å endre mening på grunn av et godt argument er et tegn på styrke, ikke på nederlag. # Hvilket svar er ærlig?
+3 # En hindu, en kristen og en ateist skal ha matpause sammen på tur. Hva er viktigst når maten skal planlegges? # Spørre alle hva de kan og vil spise # Gå ut fra hva religionen deres sier i læreboka ~ Folk i samme religion kan spise ulikt.|La flertallet bestemme én rett|Be alle om å spise hver for seg # Bare personen selv kan svare for seg. Mange hinduer er vegetarianere, men ikke alle. # Hvem vet best hva de spiser?
+3 # Når er det **riktig** å avslutte en samtale? # Når noen truer eller hetser # Når noen er uenig med deg|Når den andre har et godt argument|Når dere har snakket i fem minutter # Man har lov til å gå. Man kan si: «Jeg vil gjerne snakke videre, men ikke på denne måten.» # Hva skal man ikke finne seg i? # grense
+3 # Hva kan være grunnen til at to søsken husker den samme krangelen ulikt? # Hver av dem la merke til ulike ting # Den ene må lyve ~ Det trenger ikke være slik.|Bare den eldste kan huske riktig|Krangler er umulige å huske # Følelser og ståsted styrer hva vi legger merke til. Derfor bør man høre begge før man dømmer. # Kan to ærlige mennesker fortelle ulikt?
+4 # Et flertall i klassen vil bestemme at ingen skal få bruke religiøse symboler. Hvorfor er ikke flertallet nok? # Trosfrihet er en rettighet som flertallet ikke kan ta bort # Flertallet har alltid feil i saker om religion|Klassen må ha over hundre elever for å stemme|Avstemninger er ikke lov på skolen # Demokrati er mer enn flertall. Det har også regler som verner de få. # Hva slags regler verner mindretallet? # grense
+4 # Lise mener at et tegneserieblad gjør narr av hennes tro. Amir mener at det må være lov. Begge har et poeng. Hva er poengene? # Hun blir såret, og ytringsfriheten gjelder også satire # Hun tar feil, og han har rett ~ Saken har to sider.|Satire er forbudt, men ikke for tegneserier|Ingen kan bli såret av en tegning # Man kan ha *rett til* å si noe og likevel la være av hensyn til andre. Det er to ulike spørsmål. # Skill mellom «er det lov?» og «er det klokt?».
+4 # Hva er den beste måten å vise respekt for en mening du er sterkt uenig i? # Å ta den på alvor og svare på det den sier # Å late som du er enig|Å skifte tema så ingen blir lei seg|Å si at alle meninger er like gode # Å svare på noens argumenter er å regne dem som en likeverdig person. Meninger kan godt være dårlig begrunnet. # Hvordan vil du selv bli møtt?
+4 # «Jeg er bare ærlig!» sier en som har såret en annen. Hva er det beste svaret? # Man kan si det som er sant på en omtenksom måte # Ærlighet er alltid galt|Den som blir såret, må lære seg å tåle alt|Da må den andre også si noe sårende # Ærlighet og omtanke er begge verdier. Spør deg: Er det sant, er det nødvendig, og kan det sies bedre? # Må man velge mellom ærlig og snill?
+4 # Hva er risikoen ved bare å følge folk du er enig med på nettet? # Du får et skjevt bilde av hva andre mener # Du kommer til å bli uenig med dem|Telefonen blir fortere tom for strøm|Du får for mange ulike synspunkter # Det kalles ofte et *ekkokammer*: Du hører din egen mening komme tilbake. Da virker de som er uenige, både færre og rarere. # Hvilke stemmer hører du ikke?
+4 # To elever krangler om tro og naturvitenskap. En sier: «Vitenskapen forklarer *hvordan*, troen spør *hvorfor*.» Hva slags forsøk er dette? # Et forsøk på å skille mellom to typer spørsmål # Et forsøk på å bevise at Gud finnes|Et personangrep på vitenskapsfolk|Et forsøk på å avslutte vennskapet # Mange synes skillet er nyttig, mens andre mener at det er for enkelt. Men det flytter samtalen fra «hvem vinner» til «hva snakker vi om». # Hva gjør setningen med uenigheten?
+5 # Når kan et kompromiss være **galt**? # Når det går på bekostning av noens grunnleggende rettigheter # Når begge parter må gi fra seg noe ~ Det er det et kompromiss er.|Når det tar lang tid å komme fram til|Når ingen av partene er helt fornøyde # Hvis noen vil plage en elev hver dag, er ikke løsningen å plage eleven annenhver dag. # Tenk på en sak der den ene siden ber om noe urettferdig.
+5 # Alle i en gruppe sier seg fort enige med den mest populære. Hva bør en god leder gjøre? # Be om innvendinger og la stille stemmer slippe til # Være glad for at møtet gikk så fort|Spørre den populære en gang til|Avlyse møtet og bestemme alene # Fenomenet kalles *gruppepress*. Folk kan være uenige uten å tørre å si det. # Er stillhet det samme som enighet?
+5 # Partene i en konflikt møtes for første gang på ti år. Hva er et realistisk mål for møtet? # At de hører hvordan den andre har opplevd det # At de blir enige om alt før middag|At den ene siden innrømmer at alt var deres feil|At de glemmer det som har skjedd # Tillit bygges sakte. I mange land har sannhets- og forsoningskommisjoner latt folk fortelle før man leter etter løsninger. # Hva må komme før en løsning?
+5 # Hva mener vi med at noen er «uenige om å være uenige»? # De avslutter uten enighet, men med respekt # De har glemt hva saken handlet om|De har blitt enige om alt|De vil krangle videre neste dag # Det fungerer når man kan leve side om side med uenigheten. Det fungerer dårlig når noen blir skadet i mellomtiden. # Hva er de enige om?`,
+  T: [{ sp: "Hva er de uenige om?", sort: "Hva handler uenigheten om? Sorter.", utvalg: 3, kurver: ["Fakta", "Hva et ord betyr", "Verdier", "Interesser"], hva: ["er uenighet om fakta", "er uenighet om hva et ord betyr", "er uenighet om verdier", "er uenighet om interesser"], hint: "Kan det slås opp? Handler det om et ord? Om hva som er viktigst? Eller om hvem som skal få noe?", ting: `0 # «Kantina brukte mer på mat i fjor.» «Nei, mindre!» # Man kan sjekke regnskapet
+0 # «Det bor flest muslimer i Egypt.» «Nei, i Indonesia.» # Man kan slå det opp
+0 # «Kampen begynner klokka seks.» «Nei, sju.» # Man kan sjekke programmet
+0 # «Barn sov mer før.» «Det tror jeg ikke.» # Det finnes undersøkelser om det # 2
+1 # «Er det tyveri å laste ned en film?» # De må bli enige om hva tyveri er
+1 # «Er yoga religion?» # Det kommer an på hva man mener med religion
+1 # «Er det en løgn hvis man bare lar være å si noe?» # De er uenige om ordet løgn
+1 # «Er 13 år et barn?» # Det kommer an på hva man mener med barn # 2
+2 # «Frihet er viktigst.» «Nei, trygghet er viktigst.» # Det handler om hva som er viktigst i livet
+2 # «Man bør hedre tradisjonen.» «Man bør velge selv.» # Begge deler er verdier
+2 # «Dyr har like stor verdi som mennesker.» «Nei.» # Det kan ikke måles, bare begrunnes
+2 # «Ærlighet er viktigere enn høflighet.» «Tvert imot.» # To verdier står mot hverandre # 2
+3 # to lag vil trene i samme hall på samme tid # Begge vil ha det samme
+3 # søsken vil ha det største rommet # Bare én kan få det
+3 # naboen vil felle treet som du liker å klatre i # Dere har ulike ønsker for det samme treet
+3 # bybanen skal gå enten forbi skolen eller forbi sykehuset # Ulike grupper vil ha fordelen # 2` },
+  { sp: "Jeg-budskap eller du-budskap?", vekt: 2, til: 4, kurver: ["Jeg-budskap", "Du-budskap"], hva: ["er jeg-budskap", "er du-budskap"], hint: "Forteller setningen om en opplevelse, eller sier den hvordan den andre *er*?", ting: `0 # «Jeg ble lei meg da jeg ikke fikk svar.» # Den forteller om en følelse
+0 # «Jeg blir usikker når dere hvisker.» # Den forteller hva som skjer inni en selv
+0 # «Jeg trenger litt ro nå.» # Den forteller om et behov
+0 # «Jeg synes det er vanskelig når planen endres.» # Den handler om egen opplevelse
+0 # «Jeg savner at vi gjør ting sammen.» # Den forteller om et ønske
+1 # «Du tenker bare på deg selv.» # Den sier hvordan den andre er
+1 # «Du svarer aldri på meldinger.» # «Aldri» gjør det til et angrep
+1 # «Du er alltid sur.» # Den gir den andre et stempel
+1 # «Du ødelegger alt.» # Den legger all skyld på den andre
+1 # «Jeg føler at du er en idiot.» # Den begynner med «jeg», men sier hvordan den andre er # 2
+1 # «Jeg synes du er umulig å samarbeide med.» # Den begynner med «jeg», men er en dom over den andre # 2` }],
+  S: `1 # Man kan forstå en mening uten å være enig i den. # Den som forstår en mening, må også være enig i den.
+1 # I en dialog er målet å forstå. # I en dialog er målet å vinne.
+2 # Uenighet om fakta kan ofte løses med en kilde. # Uenighet om fakta løses best med håndsopprekning.
+2 # En mekler hjelper partene å finne en løsning. # En mekler bestemmer hvem som skal straffes.
+3 # Under et krav ligger det ofte et behov. # Et krav og et behov er alltid nøyaktig det samme.
+3 # Å skifte mening kan være et tegn på styrke. # Å skifte mening er alltid et tegn på svakhet.
+4 # Flertallet kan ikke stemme bort noens menneskerettigheter. # Flertallet kan bestemme hva som helst, også over andres tro.
+4 # Man kan ha lov til å si noe og likevel la være. # Alt man har lov til å si, bør man også si.
+5 # Et kompromiss er ikke alltid det riktige. # Et kompromiss er alltid den mest rettferdige løsningen.`,
+  K: `123 # Sett rådene for en vanskelig samtale i en god rekkefølge. # Lytt til den andre er ferdig|Gjenta det du har forstått|Finn noe dere er enige om|Forklar hva du selv mener|Se etter en løsning sammen # Hva må du vite før du kan svare? # Når den andre føler seg forstått, er det lettere for vedkommende å lytte til deg.
+345 # Slik kan en konflikt vokse. Sett i rekkefølge fra liten til stor. # To er uenige om en sak|De begynner å angripe hverandre som personer|De slutter å snakke sammen|De samler venner på hver sin side|Hele klassen er delt i to # Begynn med det som bare handler om saken. # Jo tidligere man snakker sammen, jo lettere er det å snu.`,
+  L: `12 # I en [debatt|dialog|avtale] prøver man å vinne. I en [dialog|debatt|krangel] prøver man å forstå. # Begge kan være nyttige, men man bør vite hvilken man er i.
+12 # Et [kompromiss|personangrep|dilemma] er en løsning der alle gir litt. # Ingen får alt, men alle får noe.
+23 # Å gå på personen heter [personangrep|stråmann|kompromiss]. Å svare på noe som ikke er sagt, heter [stråmann|personangrep|mekling]. # Begge deler flytter samtalen bort fra saken.
+34 # Å la to eksempler gjelde for alle er en [generalisering|toleranse|dialog]. Det kan føre til [fordommer|kompromisser|fakta] om en hel gruppe. # Skriv «noen» når du mener noen.
+45 # Toleranse betyr at vi godtar [meninger|trusler|vold] vi ikke liker, men ikke [trusler|meninger|klær]. # Ingen må finne seg i å bli skadet.`,
+  E: [[1, 5, 6, grepO]],
+  RA: `Vil vinne # debatt # dialog|mekling|kompromiss
+Vil forstå # dialog # debatt|personangrep|krangel
+Alle gir litt # kompromiss # konsensus|debatt|dilemma
+Alle er enige # konsensus # kompromiss|debatt|toleranse
+Går på personen # personangrep # stråmann|dialog|konsensus
+Ikke sagt av noen # stråmann # kompromiss|mekler|dialog
+«Alle er sånn» # generalisering # stråmann|konsensus|dialog
+«Enten eller!» # falskt dilemma # stråmann|kompromiss|dialog
+Hjelper to parter # mekler # dommer|vinner|taper
+Godta forskjeller # toleranse # konsensus|fordom|debatt
+Mening uten kunnskap # fordom # toleranse|dialog|kilde
+Kan slås opp # fakta # verdier|smak|interesser
+Hva som er viktigst # verdier # fakta|tall|kilder
+Holder seg til saken # saklig # personlig|sint|vag`
+});
+
+/* ============================== KOMMUNIKASJON OG ETIKK ============================== */
+// [hva saken gjelder, situasjonen, forklaring]
+const KOMSAK = [
+  ["Personvern", "Emil sender karakterkortet til søsteren sin til hele vennegjengen.", "Opplysninger om andre er ikke dine å dele."],
+  ["Personvern", "En trener legger ut bilde av laget uten å ha spurt spillerne.", "De som er på bildet, skal få si ja eller nei først."],
+  ["Personvern", "Nora leser meldinger på telefonen til en venn som er på do.", "Private meldinger er for dem de er skrevet til."],
+  ["Personvern", "En app deler hvor du er, med alle du kjenner, uten at du vet det.", "Hvor du er, er en personlig opplysning."],
+  ["Personvern", "En forelder forteller om sykdommen til barnet sitt på nettet uten å spørre.", "Helse er noe av det mest private vi har."],
+  ["Sannhet", "En influenser roser en krem uten å si at hun har fått betalt.", "Mottakeren blir lurt til å tro at det er et ærlig råd."],
+  ["Sannhet", "Et falskt lydopptak får rektor til å si noe han aldri har sagt.", "Det er laget for å lure folk."],
+  ["Sannhet", "Avisen bruker et ti år gammelt bilde og skriver at det er fra i går.", "Bildet er ekte, men teksten gjør det til en løgn."],
+  ["Sannhet", "En elev leverer en tekst en KI har skrevet, og sier at den er hans egen.", "Læreren får et galt bilde av hva eleven kan."],
+  ["Sannhet", "Vennen din sier at festen er avlyst, fordi han ikke vil si at du ikke er invitert.", "Det er ment som hensyn, men er en løgn som kan såre mer senere."],
+  ["Respekt", "Noen lager en morsom video om dialekten til den nye i klassen.", "Personen blir gjort til latter for noe hun er."],
+  ["Respekt", "I gruppechatten er det noen som ler av hijaben til en medelev.", "En persons tro og klær blir gjort til en vits."],
+  ["Respekt", "En elev himler med øynene hver gang Jakob sier noe.", "Også kroppsspråk er kommunikasjon."],
+  ["Respekt", "Alle i chatten svarer hverandre, men ingen svarer når Selma skriver.", "Taushet kan være en måte å stenge noen ute på."],
+  ["Respekt", "Noen skriver «sånne som deg hører ikke hjemme her» til en jødisk elev.", "Dette er hets, og kan også være ulovlig."],
+  ["Å si fra", "En venn skriver at hun ikke orker mer, og ber deg om ikke å si det til noen.", "Når noen kan være i fare, går sikkerheten foran løftet."],
+  ["Å si fra", "Du får vite at en gutt i 7. klasse blir truet på vei hjem.", "Voksne må få vite det, så de kan hjelpe ham."],
+  ["Å si fra", "En voksen på nettet vil møte en venn av deg og sier at det må være hemmelig.", "Hemmelighold er et faresignal. En voksen må få vite det."],
+  ["Å si fra", "En venn forteller at han er redd for å gå hjem om kvelden.", "Han trenger en trygg voksen. Dette er for stort å bære alene."]
+];
+const KOMNAVN = ["Personvern", "Sannhet", "Respekt", "Å si fra"], KOMHVA = ["Hvem har rett til å dele dette?", "Blir noen lurt?", "Blir noen krenket eller holdt utenfor?", "Må en trygg voksen få vite det?"];
+const komO = (n, r) => { const x = r.av(KOMSAK), i = KOMNAVN.indexOf(x[0]), omv = n > 2 && r.sjanse(.5); if (omv) { const andre = r.trekk(KOMNAVN.filter(y => y !== x[0]), 3).map(y => r.av(KOMSAK.filter(z => z[0] === y))[1]); return { type: "valg", sp: `I hvilken av situasjonene er **dette** det viktigste etiske spørsmålet?\n\n{lilla:${KOMHVA[i]}}`, svar: x[1], feil: andre, hint: "Spør i hver situasjon: Hva er det som kan gå galt for noen?", losning: `${x[2]} Derfor er det viktigste spørsmålet: «${KOMHVA[i]}»` }; }
+  return { type: "valg", sp: `${x[1]}\n\nHva er det viktigste etiske spørsmålet her?`, svar: KOMHVA[i], feil: KOMHVA.filter((y, j) => j !== i), hint: "Tenk på hvem som kan bli skadet, og hvordan.", losning: `${x[2]} Ofte er det flere spørsmål på en gang, men dette er det viktigste her.` }; };
+const spredO = (n, r) => { const d = r.av(n < 4 ? [2, 3, 5, 10] : [3, 4, 5, 6]), k = n < 4 ? 2 : r.av([2, 3]), sv = d ** k; return { type: "tall", sp: `Et rykte sendes til **${d}** personer. Hver av dem sender det videre til **${d} nye**${k === 3 ? `, og hver av dem igjen til **${d} nye**` : ""}. Hvor mange får det i den **siste** runden?`, svar: sv, hint: `Regn én runde om gangen. Den første runden er ${d}.`, losning: `${Array(k).fill(d).join(" · ")} = **${tall(sv)}**. Et rykte vokser fort, og ingen kan hente det tilbake. Derfor er det viktigst å stoppe *før* man deler.` }; };
+Object.assign(FIG, {
+  okmelding: () => F.chat([["Du", "Jeg rekker ikke å komme i dag, beklager!"], ["Iben", "ok."]]),
+  former: () => F.tabell([["Form", "Fordel", "Pass på"], ["Ansikt til ansikt", "du ser hvordan den andre har det", "ord kan ikke tas tilbake"], ["Melding", "du kan tenke før du svarer", "tonefallet blir borte"], ["Gruppechat", "alle får vite det samme", "lett å bli holdt utenfor"], ["Åpent innlegg", "du når mange", "du vet ikke hvem som leser"]]),
+  firesporsmal: () => F.ark("**Er det sant?**\n\n**Har jeg lov til å dele det?**\n\n**Hvem kan bli såret?**\n\n**Ville jeg sagt det ansikt til ansikt?**", { tittel: "Fire spørsmål før du trykker send", farge: "bla" }),
+  hemmelig: () => F.tabell([["Kan være hemmelig", "Må fortelles til en trygg voksen"], ["hva noen får i gave", "at noen blir slått eller truet"], ["hvem noen er forelsket i", "at noen vil skade seg selv"], ["en overraskelse", "at en voksen ber et barn om å tie"]]),
+  unnskyld: () => F.tabell([["Dårlig unnskyldning", "Bedre unnskyldning"], ["«Beklager hvis du ble lei deg.»", "«Beklager at jeg la ut bildet.»"], ["«Det var bare tull.»", "«Jeg skjønner at det gjorde deg flau.»"], ["«Men du gjorde det også!»", "«Jeg har slettet det og sagt fra til de andre.»"]]),
+  spredning: () => F.flyt(["Du sender til 5", "De sender til 5 nye hver: 25", "Så blir det 125", "Så 625: flere enn på mange ungdomsskoler"]),
+  tydelig: () => F.kilde("Alle på skolen din har allerede kjøpt den. Vil du være den ENESTE uten? Tilbudet er borte om 10 minutter!", { slag: "reklame", tittel: "Sko i begrenset opplag", tenkt: true }),
+  lovbilde: () => F.kilde("Hovedregelen er at du må ha samtykke fra den som er avbildet, før du legger ut bildet. Å dele krenkende bilder av andre uten lov kan straffes med bot eller fengsel.", { slag: "Om loven", hvem: "åndsverkloven § 104 og straffeloven § 267 a, forklart med egne ord" }),
+  vits: () => F.chat([["Jo", "Hehe, spør Aron om han kan låne deg penger, han er jo jøde"], ["Aron", "…"], ["Jo", "Slapp av, det er bare en spøk"]]),
+  falskvideo: () => F.kilde("Videoen viser rektor som sier at skolen er stengt i morgen. Munnen hans beveger seg litt feil. Kontoen ble opprettet i går.", { slag: "post", hvem: "sendt i klassechatten", tenkt: true })
+});
+aattende({
+  id: "kr8-kommunikasjon", navn: "Etikk når vi snakker sammen", ikon: "💬", om: "Meldinger, bilder, løgner og løfter: hva gjør ordene dine med andre?",
+  forklar: () => [
+    { t: "Du får svaret «ok.» på en melding. Er Iben sur? Stresset? Helt fornøyd? Når vi snakker ansikt til ansikt, forteller stemmen og ansiktet det meste. I en melding må mottakeren *gjette*, og mange gjetter på det verste. En **avsender** har derfor ansvar for å være tydelig, og en **mottaker** for å spørre før hen dømmer.", f: FIG.okmelding() },
+    { t: "Alle former for kommunikasjon har noe de er gode til, og noe man må passe på. Ord som sies høyt, er borte etterpå. Ord som er skrevet, kan leses om igjen, kopieres og sendes videre i mange år.", f: FIG.former() },
+    { t: "En **etisk problemstilling** er et spørsmål der noen kan bli skadet eller urettferdig behandlet av det vi velger. Fire spørsmål hjelper deg å finne den: Er det sant? Har jeg lov til å dele det? Hvem kan bli såret? Ville jeg sagt det ansikt til ansikt?", f: FIG.firesporsmal() },
+    { t: "**Bilder:** Hovedregelen i norsk lov er at du må spørre før du legger ut bilder av andre. Å dele *krenkende* bilder av noen er straffbart. Men etikken går lenger enn loven. Selv om et bilde er lovlig, kan det være sårende. Og et ja kan trekkes tilbake.", f: FIG.lovbilde() },
+    { t: "**Rykter** vokser fort. Sender fem personer noe videre til fem nye hver, har hundrevis fått det etter noen få runder. Den som deler videre, har også et ansvar, selv om det var noen andre som begynte.", f: FIG.spredning() },
+    { t: "**Løfter og hemmeligheter:** Å holde på en hemmelighet er å være til å stole på. Men noen hemmeligheter er for farlige til å holdes. Er noen i fare, eller ber en voksen et barn om å tie, må en trygg voksen få vite det. Du kan også ringe Alarmtelefonen for barn og unge, **116 111**. Den er gratis.", f: FIG.hemmelig() },
+    { t: "**«Det er bare en spøk»:** Humor kan samle folk, men også såre. Vitsen til Jo bygger på en gammel løgn om jøder og penger. Aron må tåle den alene, foran alle. Hets mot folk på grunn av hudfarge, tro eller legning kan dessuten være ulovlig. *Ytringsfrihet* betyr ikke at ord er uten ansvar.", f: FIG.vits() },
+    { t: "**Å bli påvirket:** Å *overbevise* er å gi gode grunner. Å *manipulere* er å lure noen forbi tankene sine, for eksempel med tidspress eller gruppepress. Falske videoer laget med KI gjør det enda viktigere å stoppe opp: Hvem har laget dette, og hva vil de?", f: FIG.tydelig() },
+    { t: "Alle sier noe dumt av og til. Da betyr det mye hva du gjør *etterpå*. En god **unnskyldning** sier hva du gjorde, viser at du forstår hvordan det var for den andre, og prøver å rette det opp. **Husk:** Du kan slette en melding, men ikke det den gjorde. **Vanlig feil:** «Beklager hvis du ble såret».", f: FIG.unnskyld() }
+  ],
+  B: `avsender # den som sier, skriver eller viser noe
+mottaker # den som får budskapet
+samtykke # et ja som noen gir frivillig og kan trekke tilbake
+personvern # retten til å bestemme over opplysninger om seg selv
+kroppsspråk # det vi sier med ansikt og bevegelser
+manipulere # å lure noen til å mene eller gjøre noe
+overbevise # å få noen til å endre mening med gode grunner
+ytringsfrihet # retten til å si det man mener
+hatytring # hets mot noen på grunn av for eksempel hudfarge, tro eller legning
+hvit løgn # en liten løgn man bruker for ikke å såre
+taushetsplikt # plikten noen har til ikke å fortelle videre det de får vite
+ironi # å si noe annet enn det man mener, ofte det motsatte
+kildebruk # å fortelle hvor man har noe fra
+deepfake # en falsk video eller et falskt lydopptak som ser ekte ut
+digital utestenging # å holde noen utenfor i chatter og spill`,
+  Q: `1 # Hvorfor er det lett å misforstå en tekstmelding? # Tonefall og ansikt mangler # Meldinger er alltid løgn|Ordene betyr noe annet på skjermen|Den kommer fram for fort # Derfor kan «ok.» virke sint selv om det ikke er ment slik. # Hva har du når du snakker med noen ansikt til ansikt? # okmelding
+1 # Hva må du gjøre før du legger ut et bilde av en venn? # Spørre om det er greit # Vente en uke|Skrive noe hyggelig under|Sjekke at bildet er skarpt nok # Det kalles *samtykke*. Vennen kan også ombestemme seg senere. # Hvem eier ansiktet på bildet?
+1 # Hva er **116 111**? # Alarmtelefonen for barn og unge # Nummeret til politiet ~ Politiet i nødstilfeller er 112.|Et nummer der man kan slette bilder|Nummeret til nærmeste kirke # Det er gratis å ringe, og man trenger ikke å si hva man heter. # Hvem kan man ringe når noe er vanskelig?
+1 # Hva er en **avsender**? # Den som sier eller skriver noe # Den som får meldingen ~ Det er mottakeren.|Den som eier telefonen|Den som leser over skulderen din # Både avsender og mottaker har ansvar for at kommunikasjonen blir god. # Hvem sender?
+1 # Hvilken hemmelighet må du fortelle til en trygg voksen? # At en venn blir slått hjemme # At søsteren din skal få en hund til bursdagen|At vennen din er forelsket i noen|At klassen har planlagt en overraskelse for læreren # Når noen blir skadet, er det ikke sladring å si fra. Det er hjelp. # Hvem kan bli skadet? # hemmelig
+1 # Hva betyr **ytringsfrihet**? # Retten til å si det man mener # Retten til å true andre ~ Trusler er ulovlig.|Plikten til å mene noe om alt|Fri fra å ta ansvar for det man sier # Friheten står i Grunnloven. Den har grenser, blant annet mot trusler og hatytringer. # En ytring er noe man sier eller skriver.
+1 # Hva er **kroppsspråk**? # Det vi sier med ansikt og bevegelser # Et språk som bare brukes i idrett|Å skrive på kroppen|Et annet ord for tegnspråk ~ Tegnspråk er et eget, fullt språk med ord og grammatikk. # Himling med øynene kan si like mye som et ord. # Hva ser du når noen er lei seg?
+1 # Hvilken unnskyldning er best? # «Beklager at jeg la ut bildet» # «Beklager hvis du ble lei deg» ~ «Hvis» får det til å virke som problemet er den andre.|«Det var jo bare tull»|«Ja ja, sorry da» # En god unnskyldning sier hva man selv har gjort. # Hvem tar ansvar for noe bestemt? # unnskyld
+2 # Hva er en **etisk problemstilling** i kommunikasjon? # Et spørsmål om hva som er rett å si eller dele # Et spørsmål om hvordan ord skal staves|Et problem med nettet på skolen|En regel om hvor lang en melding kan være # Det gjelder når noen kan bli skadet, lurt eller urettferdig behandlet. # Hva handler etikk om?
+2 # Hva er forskjellen på å **overbevise** og å **manipulere**? # Den som overbeviser, gir ærlige grunner # Den som manipulerer, gir flere grunner|Å overbevise er forbudt på nettet|Det er to ord for det samme # Den som manipulerer, vil ikke at du skal tenke deg om. # Hvem vil at du skal tenke? # tydelig
+2 # Hvilket triks bruker annonsen? # Tidspress og gruppepress # Gode grunner for at skoene varer lenge ~ Det står ikke noe om kvaliteten.|En undersøkelse med kilde|Et løfte om å gi penger til fattige # «Alle har den» og «10 minutter» skal få deg til å handle før du tenker. # Hva skal du føle når du leser den? # tydelig
+2 # Hva er galt med vitsen til Jo? # Den bygger på en fordom om jøder # Den er for lang til å være morsom|Den handler om penger|Den ble sendt på feil klokkeslett # Løgnen om at jøder er spesielt opptatt av penger har blitt brukt til å skape hat i hundrevis av år. # Hva tar vitsen for gitt om jøder? # vits
+2 # Hva kan de andre i chatten gjøre når Jo skriver dette? # Si at det ikke er greit, og støtte Aron # Le, så det ikke blir pinlig ~ Da blir Aron stående alene.|Vente og se om Aron sier fra selv|Sende den videre til flere # Den som blir såret, bør slippe å forsvare seg alene. En privat melding til Aron betyr også mye. # Hva ville du trengt hvis du var Aron? # vits
+2 # Når er det **mest** nyttig å snakke ansikt til ansikt? # Når dere er uenige om noe vondt # Når du skal sende en lenke|Når du skal minne noen på en gymbag|Når du skal gi en adresse # Da kan du se hvordan den andre har det, og rette opp misforståelser med en gang. # Hvor trenger man å se ansiktet? # former
+2 # Hva tyder på at videoen av rektor er falsk? # Munnen beveger seg feil, og kontoen er helt ny # Den er sendt i klassechatten|Rektor har aldri vært på video før|Den handler om skolen # Sjekk skolens egen nettside eller spør en lærer før du sender den videre. # Hva står det om kontoen? # falskvideo
+2 # Hva kan du gjøre hvis noen har lagt ut et bilde av deg uten lov? # Be om å få det slettet, og snakke med en voksen # Legge ut et verre bilde av den andre|Ikke gjøre noe, for det er for sent|Bytte skole med en gang # Ta vare på bevis, for eksempel et skjermbilde. Nettstedet slettmeg.no gir råd, og politiet kan kontaktes i alvorlige saker. # Hvem kan hjelpe?
+3 # En hvit løgn kan være snill. Hva er likevel et problem med den? # Den andre får ikke vite sannheten og kan ikke stole helt på deg # Den er straffbar etter norsk lov|Den er alltid verre enn en stor løgn|Den kan bare brukes av voksne # Mange finner en tredje vei: å si noe som er både sant og vennlig. # Hva skjer hvis den andre finner det ut?
+3 # Hvorfor kan **taushet** være et etisk problem? # Ingen svar kan være en måte å stenge noen ute på # Det er ulovlig å være stille i en chat|Den som er stille, har alltid dårlig samvittighet|Stillhet kan ikke forstås av noen # Man kommuniserer også når man *ikke* svarer. Å tie når andre blir hetset, kan virke som støtte til den som hetser. # Hva tenker Selma når ingen svarer henne?
+3 # Noen vil dele et ekte bilde av en ulykke for å varsle andre. Hvilke hensyn står mot hverandre? # Å informere andre og å verne dem som er rammet # Å få mange følgere og å tjene penger|Å skrive kort og å skrive riktig|Å være rask og å bruke et godt kamera # Pårørende kan se bildet før de har fått beskjed. Man kan varsle med ord uten å vise personer. # Hvem kan bli skadet av bildet?
+3 # Hva er **ikke** en del av en god unnskyldning? # Å forklare hvorfor den andre også har skyld # Å si hva du gjorde|Å vise at du forstår hvordan det var|Å prøve å rette det opp # «Ja, men du …» gjør unnskyldningen til en ny krangel. Det kan dere ta en annen gang. # Hvilket svar handler om å forsvare seg selv? # unnskyld
+3 # Hvorfor er det annerledes å spøke om seg selv enn om en minoritet? # Man velger selv, og rammer ikke en gruppe som ofte får hets # Det er ingen forskjell på det|Man har ikke lov til å spøke om seg selv|Spøk om seg selv er alltid morsommere # Hvem som spøker, hvem som er til stede, og hvem det går ut over, betyr mye for hvordan humor virker. # Hvem bestemmer over vitsen, og hvem må bære den?
+3 # En influenser må merke reklame. Hvilken etisk grunn ligger bak regelen? # Mottakeren skal vite når noen har fått betalt # Annonser skal være lettere å lage|Influensere skal ikke få tjene penger|Unge skal ikke bruke internett # Du vurderer et råd annerledes når du vet at avsenderen tjener på det. # Hva har du rett til å vite?
+3 # Lærere og helsesykepleiere har **taushetsplikt**, men må likevel si fra i noen tilfeller. Når? # Når et barn kan være i alvorlig fare # Når noen spør pent om å få vite det|Når saken er spennende|Aldri, uansett hva som skjer # De har også *meldeplikt* til barnevernet når et barn blir utsatt for vold eller alvorlig svikt. # Hva er viktigere enn hemmeligheten?
+3 # Hva gjør en stor gruppechat annerledes enn en samtale mellom to? # Mange ser på, og det er lett å bli med på hets # Den er alltid hemmelig|Ingen kan bli såret når det er mange|Alt som skrives der, er sant # Når mange ler, føles det tryggere å le med. Ansvaret virker mindre, men det er like stort for hver og en. # Hva skjer med ansvaret når vi er mange?
+4 # En journalist får vite noe som er sant, men svært privat, om en politiker. Hva må journalisten veie? # Om folk trenger å vite det, mot retten til privatliv # Om saken blir lest, mot hvor lang den er|Om politikeren er hyggelig eller sur|Om avisen har plass på forsiden # Pressen har egne etiske regler, *Vær Varsom-plakaten*. At noe er sant, er ikke nok til at det bør trykkes. # Hva har samfunnet nytte av å vite?
+4 # «Jeg bare delte, jeg laget den ikke.» Hvorfor holder ikke dette? # Hver deling gjør skaden større # Den som deler, har alltid laget den selv|Det er bare lov å dele ting man har kjøpt|Den som lager noe, har ikke ansvar # Mange små delinger er det som gjør et rykte stort. Loven om krenkende bilder gjelder også dem som deler videre. # Hva skjer hvis ingen deler? # spredning
+4 # To venner snakker sammen gjennom en KI som «gjør meldingene hyggeligere». Hva kan være et etisk problem? # Mottakeren tror at ordene kommer rett fra vennen # Meldingene blir lengre|KI kan ikke skrive norsk|Vennskap er ikke lov på nettet # Ærlighet handler også om hvem som snakker. Noen vil synes at det er greit hvis begge vet om det. # Hva tror den som leser?
+4 # Hvorfor kan samme melding være grei til én og sårende for en annen? # Folk har ulike erfaringer # Noen har dårligere telefon|Meldinger endrer seg på veien|Ord har ingen betydning # Den som har blitt mobbet før, leser kanskje «haha, ses ikke!» på en annen måte. En god avsender tenker på mottakeren. # Hva har mottakeren med seg fra før?
+4 # Hva er det beste argumentet for at ytringsfriheten også må gjelde meninger vi misliker? # Ellers kan de med makt forby all kritikk # Alle meninger er like kloke|Ingen kan bli såret av meninger|Fordi trusler også er meninger ~ Trusler er ikke vernet av ytringsfriheten. # Friheten er mest verdt for den som er i mindretall. Den gir også rett til å svare. # Hvem ville bestemt hva som var lov?
+4 # En klasse lager regelen «ingen skjermbilder fra klassechatten». Hvilken verdi verner den? # Tillit til at det man skriver, blir der # Rettskriving i korte meldinger|At chatten blir raskere|At læreren slipper å lese # Men regelen bør ha et unntak: Skjermbilder kan være nødvendig bevis når noen blir hetset. # Hvorfor tør folk å skrive ærlig?
+5 # En falsk video kan vise hva som helst. Hva er et problem også for **ekte** videoer? # Skyldige kan påstå at ekte opptak er falske # Ekte videoer blir forbudt|Ekte videoer får dårligere bilde|Ingen vil filme noe mer # Når alt *kan* være falskt, blir det lettere å nekte for sannheten. Derfor blir det viktigere å vite hvor et opptak kommer fra. # Hva kan en politiker si om et avslørende opptak?
+5 # Hva ville en pliktetiker, en konsekvensetiker og en dygdsetiker være enige om når det gjelder rykter? # At man ikke bør spre det man ikke vet er sant # At rykter er greit hvis de er morsomme|At det bare er loven som teller|At ansvaret ligger hos den som leser # Pliktetikeren: Man skal ikke lyve. Konsekvensetikeren: Det kan skade. Dygdsetikeren: Jeg vil være til å stole på. # Prøv hver av de tre tankegangene.
+5 # Skolen vil installere et program som leser alle meldinger for å finne mobbing. Hvilke verdier kolliderer? # Trygghet og privatliv # Norsk og matematikk|Ærlighet og høflighet|Humor og alvor # Programmet kan oppdage noe viktig, men elevene mister et privat rom. Begge verdier er viktige. # Hva vinner man, og hva mister man?
+5 # Hvorfor kan det være riktig å svare rolig på et hatefullt innlegg, selv om den som skrev det, aldri endrer mening? # Andre som leser, får se et annet syn # Den som skrev det, blir alltid enig etterpå|Man er nødt til å svare på alt|Da får innlegget færre lesere # Andre ganger er det bedre å rapportere og la være å svare, så innlegget ikke blir spredt. # Hvem flere enn de to er til stede på nettet?`,
+  T: [{ sp: "Kan dette være hemmelig, eller må en trygg voksen få vite det?", kurver: ["Kan være hemmelig", "Må fortelles"], hva: ["kan være hemmelig", "må fortelles til en trygg voksen"], hint: "Er noen i fare, eller blir noen skadet eller truet? Da må det fortelles.", vekt: 3, ting: `0 # at pappa skal få en ny sykkel til bursdagen # Det er en hyggelig overraskelse
+0 # hvem vennen din er forelsket i # Det er vennens egen sak
+0 # at en venn synes at en prøve gikk dårlig # Det er privat, men ikke farlig
+0 # hva noen har skrevet i en bok med dikt # Det er deres eget
+0 # at en venn tviler på det foreldrene tror på # Tro og tvil er privat, og ingen er i fare # 2
+1 # at en venn ikke har fått mat hjemme på flere dager # Et barn har rett til omsorg
+1 # at noen har planlagt å skade en annen # Det må stoppes
+1 # at en voksen sender upassende bilder til et barn # Det er ulovlig, og det er aldri barnets feil
+1 # at en venn sier at han ikke vil leve lenger # Han trenger hjelp med en gang
+1 # at noen blir presset til å gi fra seg penger # Det er en form for trussel
+1 # at noen sier «hvis du forteller dette, blir det verst for deg» # Trusselen er i seg selv en grunn til å si fra # 2` },
+  { sp: "Er dette å overbevise eller å manipulere?", vekt: 2.5, fra: 2, kurver: ["Overbevise", "Manipulere"], hva: ["er å overbevise med ærlige grunner", "er å manipulere"], hint: "Får du ærlige grunner og tid til å tenke, eller blir du presset og lurt?", ting: `0 # «Her er tre undersøkelser. Les dem, og si hva du tenker.» # Du får kilder og tid
+0 # «Jeg mener dette fordi det er tryggest for alle.» # Grunnen er åpen og ærlig
+0 # «Sykkel er billigere enn buss. Her er regnestykket.» # Du kan sjekke grunnen selv
+0 # «Det finnes også gode grunner mot forslaget, og de er …» # Den som er ærlig, viser begge sider
+0 # «Ta deg god tid, og spør noen andre også.» # Du blir oppmuntret til å tenke
+1 # «Er du virkelig vennen min, så gjør du det.» # Vennskapet blir brukt som press
+1 # «Alle andre har sagt ja, bare du mangler.» # Det er gruppepress, og det er kanskje ikke sant
+1 # «Du må svare NÅ, ellers er det for sent!» # Tidspress skal hindre deg i å tenke
+1 # «Ikke si til noen at jeg spurte deg om dette.» # Hemmelighold er et varsel
+1 # et bilde som er redigert så produktet ser mye bedre ut # Mottakeren blir lurt
+1 # «Etter alt jeg har gjort for deg …» # Dårlig samvittighet blir brukt som press # 2` }],
+  S: `1 # Et ja til et bilde kan trekkes tilbake. # Når noen først har sagt ja til et bilde, kan de aldri ombestemme seg.
+1 # Man kan såre noen også uten ord. # Bare ord kan såre andre.
+2 # Hvem som helst kan ringe 116 111 gratis når et barn trenger hjelp. # Man må være over 18 år for å ringe 116 111.
+2 # Den som deler videre, har også ansvar. # Bare den som laget innlegget, har ansvar.
+3 # Noen hemmeligheter bør man fortelle til en voksen. # Et løfte om å tie må alltid holdes, uansett hva det gjelder.
+3 # Ytringsfriheten har noen grenser. # Ytringsfrihet betyr at alle ord er lovlige.
+4 # Noe kan være sant og likevel galt å dele. # Alt som er sant, bør deles med flest mulig.
+4 # Å manipulere er å få noen til noe uten ærlige grunner. # Å manipulere er å gi noen gode grunner.
+5 # Falske videoer kan gjøre det lettere å nekte for ekte opptak. # Falske videoer gjør at ekte opptak blir mer troverdige.`,
+  K: `234 # Du har delt noe sårende om en i klassen. Sett det du kan gjøre, i en god rekkefølge. # Slett det du la ut|Be de andre om å slette det også|Si unnskyld til den det gjelder|Spør hva du kan gjøre for å rette det opp|Tenk gjennom hva du vil gjøre annerledes # Hva stopper skaden først? # Først må spredningen stoppes. Så kan man gjøre opp for seg.
+345 # Du får en sjokkerende nyhet i chatten. Sett stegene i rekkefølge. # Stopp, og ikke del med en gang|Se hvem som har laget den|Sjekk om andre kilder sier det samme|Avgjør om det er sant og riktig å dele|Del den, eller si fra at den er falsk # Den første tingen er å la være å gjøre noe. # Det tar ett minutt å sjekke, men et rykte kan leve i årevis.`,
+  L: `12 # Den som skriver, er [avsender|mottaker|vitne]. Den som leser, er [mottaker|avsender|dommer]. # Begge har ansvar for at det blir forstått riktig.
+12 # Før du legger ut et bilde av noen, trenger du [samtykke|filter|penger]. Et ja kan [trekkes tilbake|aldri endres|kjøpes]. # Derfor bør man slette et bilde når noen ber om det.
+23 # Å gi ærlige grunner er å [overbevise|manipulere|true]. Å lure noen til å gjøre noe er å [manipulere|overbevise|samtykke]. # Se etter tidspress og gruppepress.
+34 # Når noen er i fare, går [sikkerheten|løftet|vennskapet] foran. Da skal en trygg [voksen|robot|fremmed] få vite det. # Det er ikke å sladre.
+45 # Hets mot folk på grunn av tro eller hudfarge kan være en [hatytring|hvit løgn|ironi]. Den er ikke vernet av [ytringsfriheten|taushetsplikten|samtykket]. # Slike ytringer kan straffes etter loven.`,
+  E: [[1, 5, 5.5, komO], [2, 5, 1.2, spredO]],
+  RA: `Den som sender # avsender # mottaker|kanal|vitne
+Den som får budskapet # mottaker # avsender|kanal|kilde
+Et frivillig ja # samtykke # press|løfte|spøk
+Alarmtelefonen # 116 111 # 112|113|110
+Å lure noen til noe # manipulere # overbevise|informere|samtykke
+Å gi gode grunner # overbevise # manipulere|true|lyve
+Falsk video # deepfake # nyhet|kilde|ironi
+Retten til å si noe # ytringsfrihet # taushetsplikt|samtykke|personvern
+Ikke fortelle videre # taushetsplikt # ytringsfrihet|ironi|reklame
+Himling med øynene # kroppsspråk # ironi|samtykke|rykte
+Snill, men usann # hvit løgn # hatytring|trussel|kilde
+Mener det motsatte # ironi # samtykke|personvern|reklame
+Dine opplysninger # personvern # ytringsfrihet|ironi|rykte`
 });
 }

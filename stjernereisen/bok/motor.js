@@ -78,7 +78,7 @@ const abc = s => { s = String(s); if (!/(^|[.:?!]\s+|\n\s*)a\) [\s\S]*\sb\) /.te
 const trengerBredde = (h, kart) => {
   for (const [, b, x] of h.matchAll(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/g)) { if (!kart && +b > 440 || (kart || +b > 250) && b / x > 1.75) return true; break; }
   for (const [, t] of h.matchAll(/<table([\s\S]*?)<\/table>/g)) { const r = /<tr[\s\S]*?<\/tr>/.exec(t), n = r ? (r[0].match(/<t[hd]/g) || []).length : 0; if (n >= 4 && t.replace(/<[^>]*>/g, "").length > n * 6 || n >= 7) return true; }
-  const par = /class="p-par"/.test(h) && h.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]*>/g, " ").split(/\s{2,}/).some(x => x.length > 55); return par;
+  const par = /class="p-tab p-par/.test(h) && h.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]*>/g, " ").split(/\s{2,}/).some(x => x.trim().length > 24); return par;
 };
 const gradTittel = (g, stil) => `<h5><span class="b-prikker" aria-hidden="true">${"<i></i>".repeat(g)}</span>${GRADNAVN[stil][g - 1]}</h5>`;
 const bokOppgave = (o, c, bred = o.bred) => { const n = c.nr(); c.svar(n, o.s); return `<li class="b-opg${bred ? " bred" : ""}"><b class="b-nr">${n}</b><div>${o.h}</div></li>`; };
@@ -142,7 +142,7 @@ function bokHele(b) {
 <section class="b-foran"><h2 class="b-h">Innhold</h2>${bokInnhold(b)}</section>
 <section class="b-foran b-bruk"><h2 class="b-h">Slik bruker du boka</h2>${bokTekst(b.bruk || BRUK[stil])}<div class="b-grader">${GRADNAVN[stil].map((n, i) => `<p class="g${i + 1}"><span class="b-prikker">${"<i></i>".repeat(i + 1)}</span><b>${n}</b> ${["Rett etter forklaringen", "Vanlige oppgaver", "Dette skal du kunne på trinnet", "Sammensatte oppgaver", "Tenk selv og finn veien"][i]}</p>`).join("")}</div></section>
 ${K.map((_, i) => bokKapittel(b, i).h).join("\n")}
-<section class="b-bak b-fasitd" id="${b.id}-fasit"><h2 class="b-h">Fasit</h2><p class="b-liten">I oppgaver der du skriver selv, står det et eksempel eller ingenting. Vis svaret til en voksen eller en medelev.</p>${bokFasit(b)}</section>
+<section class="b-bak b-fasitd" id="${b.id}-fasit"><h2 class="b-h">Fasit</h2><p class="b-liten">I oppgaver der du skriver selv, står det et eksempel eller ingenting. Vis svaret til en voksen eller en medelev.</p><div class="b-fasitl">${bokFasit(b)}</div></section>
 ${Object.keys(b.ord).length ? `<section class="b-bak" id="${b.id}-ord"><h2 class="b-h">Ordliste</h2>${bokOrd(b)}</section>` : ""}
 ${b.sett.length ? `<section class="b-bak" id="${b.id}-maal"><h2 class="b-h">Kompetansemålene</h2><p class="b-liten">Læreplanen er laget av Utdanningsdirektoratet (LK20). Her ser du hvor i boka du øver på hvert mål.</p>${bokMaalH(b)}</section>` : ""}
 <section class="b-baksiden ${stil}"><div>${b.om ? bokTekst(b.om) : ""}<p class="b-merke">Les boka, øv mer og prøv modellene på skuff.no/stjernereisen</p></div></section></main>`;

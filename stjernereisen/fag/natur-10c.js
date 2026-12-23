@@ -464,7 +464,7 @@ lag({
     [.9, 3, 5, (r, n) => { const s = r.av([.02, .05, .1, .2, .5]), g = r.av([5, 8, 10]), k = r.hel(2, 4), v = s * g ** k; return rt({ sp: `Vannplanter har **${tall(s)} µg** av en miljøgift per kilo. For hvert ledd i næringskjeden blir det **${g} ganger** så mye (tenkt eksempel).\n\nHvor mye er det per kilo hos dyret **${k} ledd** over plantene?`, svar: rund(v, 3), enhet: "µg", tol: v * .005, l: [[`${tall(s)}\\cdot${g}^{${k}}`, "gang én gang per ledd"], [`${tall(s)}\\cdot${tall(g ** k)}=${tall(rund(v, 3))}`, "µg per kilo"]], t: "Derfor er det mest miljøgift øverst i næringskjeden.", hint: `Gang med ${g} én gang for hvert ledd.` }); }],
     [1.2, 2, 5, r => { const k = r.hel(3, 10) * 10, a = r.av(["frisk", "med"]), T = SIM.blodsukker.verdi({ k, v: a }).topp; return { type: "sim", sp: `Still inn kroppen «${a === "frisk" ? "frisk" : "diabetes 1 med insulin"}» og et måltid som gir en topp på omtrent **${tall(rund(T, 1))} mmol/L** i blodet.`, sim: "blodsukker", start: { k: k > 60 ? 20 : 110, v: "uten" }, maal: { topp: [T - .25, T + .25], etterTo: (e => [e - .5, e + .5])(SIM.blodsukker.verdi({ k, v: a }).etterTo) }, riktige: { k, v: a }, hint: "Velg kroppen først, og juster så mengden karbohydrater.", losning: `${k} gram karbohydrater. Insulinet slipper sukkeret inn i cellene, så kurven kommer ned igjen.` }; }],
     [1.3, 2, 5, dataQ([
-      { n: [2, 5], hva: "Gjennomsnittlig mengde bly i blodet til små barn i USA. Bly i bensin ble trappet ned fra midten av 1970-årene.", x: ["År", ""], y: ["Bly", "µg/dL"], xs: [1978, 1990, 2000, 2010], ys: [15, 3.6, 2.2, 1.3], vis: "tabell", regn: false, q: `2 # Hva har skjedd med blyet i blodet? # Det har gått kraftig ned # Det har gått kraftig opp|Det er som før|Det svinger opp og ned # Fra 15 til 1,3. # Sammenlign første og siste rad.
+      { n: [2, 5], hva: "Gjennomsnittlig mengde bly i blodet til små barn i USA. Bly i bensin ble trappet ned fra midten av 1970-årene.", x: ["År", ""], y: ["Bly", "µg/dL"], xs: [1978, 1990, 2000, 2010], ys: [15, 3.6, 1.9, 1.3], vis: "tabell", regn: false, q: `2 # Hva har skjedd med blyet i blodet? # Det har gått kraftig ned # Det har gått kraftig opp|Det er som før|Det svinger opp og ned # Fra 15 til 1,3. # Sammenlign første og siste rad.
 3 # Omtrent hvor stor del av nivået fra 1978 var igjen i 1990? # rundt en firedel # rundt halvparten|rundt en tidel|rundt tre firedeler # $3,6:15=0,24$, altså 24 %. # Del 3,6 på 15.
 4 # Hvorfor ble det ikke helt borte da bensinen ble blyfri? # Bly finnes også i gammel maling, rør og jord # Barna fortsatte å drikke bensin|Kroppen lager bly selv|Måleapparatene ble dårligere # Bly brytes ikke ned, for det er et grunnstoff. # Hvilke andre kilder til bly finnes?
 5 # Hva gjør det **mer** sannsynlig at bensinen var en viktig årsak? # at andre land så det samme da de sluttet # at det ble flere barn i USA i samme periode|at tallene er skrevet i en tabell|at bly er et tungt grunnstoff # Når det samme skjer mange steder til ulik tid, er det vanskelig å forklare med tilfeldigheter. # Hvordan kan vi utelukke at noe annet skjedde samtidig?` },
@@ -472,6 +472,116 @@ lag({
 3 # Hva er mønsteret? # Mer søvn gir kortere reaksjonstid # Mer søvn gir lengre reaksjonstid|Søvn har ingen virkning|Bare 6 timer er bra # Hjernen rydder og hviler når vi sover. # Følg punktene mot høyre.
 4 # Hva skjer med **gevinsten** av én time ekstra søvn når du alt har sovet 8 timer? # Den blir liten # Den blir størst da|Den er like stor som før|Den blir negativ # Fra 4 til 5 timer er forbedringen stor, fra 8 til 9 er den bare noen få millisekunder. # Sammenlign avstanden mellom de to første og de to siste punktene.
 5 # Elevene valgte selv hvor lenge de sov. Hvorfor er det en **svakhet**? # Gruppene kan være ulike på andre måter # Man kan ikke måle reaksjonstid nøyaktig nok|Det ble for mange målinger|Søvn kan ikke måles i timer # De kan ha vært syke eller stresset. Trekker man lodd om hvem som sover lite, unngår man det. # Hva annet enn søvnen kan skille gruppene?` }])]
+  ]
+});
+
+/* ============================== VALG OM KROPP OG HELSE ============================== */
+/* 9. trinn har kroppen, syklusen, prevensjonsmidlene, samtykke og hjelp. Her: lese tall og risiko, skille fakta, verdier og lov, og drøfte. */
+FIG.wprev = () => F.tabell([["Middel", "Gravide av 100 på ett år"], ["ingen prevensjon", "85"], ["kondom", "13"], ["p-piller", "7"], ["hormonspiral", "0,2"], ["p-stav", "0,1"]]);
+FIG.wtre = () => F.tabell([["Slags utsagn", "Eksempel", "Hvordan svare?"], ["**Fakta**", "«P-stav virker i flere år»", "undersøk"], ["**Lov**", "«Selvbestemt abort til uke 18»", "slå opp"], ["**Verdi**", "«Alle bør få hjelp til å få barn»", "begrunn og lytt"]]);
+FIG.wrisiko = () => F.soyler([["uten p-piller", 2], ["med p-piller", 6]], { over: true });
+FIG.wkilde = () => F.flyt(["Hvem sier det?", "Hva vil de med det?", "Hvilke tall viser de til?", "Sier andre fagfolk det samme?", "Gjelder det meg?"]);
+FIG.wprevb = () => F.bilde("prevensjon", { navn: true });
+lag({
+  id: "nf10-helsevalg", kap: "Kropp og helse", navn: "Valg om kropp og helse", ikon: "💬", om: "Les tall om prevensjon og risiko, og øv på å drøfte spørsmål der folk er uenige.",
+  forklar: () => [
+    { t: "«P-piller gjør deg steril.» «Alle på din alder har gjort det.» «Dette er naturlig, så det er trygt.» Slike setninger får millioner av visninger. Du kan lære å sjekke dem. Det er en ferdighet som varer lenger enn alle trendene." },
+    { t: "Først: Hva *slags* utsagn er det? **Fakta** kan undersøkes. **Loven** kan slås opp. **Verdier** må begrunnes, og der kan kloke mennesker være uenige. Mange diskusjoner blir vonde fordi folk blander de tre.", f: FIG.wtre() },
+    { t: "Prevensjon sammenlignes slik: Hvor mange av **100** som bruker middelet *slik folk flest gjør*, blir gravide i løpet av ett år? P-stav og spiral ligger lavt fordi ingen kan glemme dem. Tallene varierer litt mellom undersøkelser.", f: FIG.wprev() },
+    { t: "Lavest tall er ikke alltid riktig valg for alle. Noen får bivirkninger, noen vil ikke bruke hormoner, og bare kondom beskytter mot **smitte**. Kondom sammen med et annet middel gir begge deler. Helsesykepleieren hjelper med å velge. Trykk på midlene.", f: F.bilde("prevensjon", { utforsk: true }) },
+    { t: "**Risiko kan sies på to måter.** En vanlig type p-piller gir rundt *tre ganger så stor* risiko for blodpropp. Det høres skummelt ut. Samtidig betyr det omtrent *4 flere av 10 000* i året. Begge er sanne. Spør alltid: *Tre ganger hva?*", f: FIG.wrisiko() },
+    { t: "**Å få barn** er ikke lett for alle, og det er ingens feil. Assistert befruktning betyr at egg og sædceller møtes med hjelp fra helsevesenet. Eggdonasjon har vært tillatt i Norge siden 2021, og enslige kan få sæddonasjon. Se hva som skjer den første uka.", f: F.bilde("befruktning", { utforsk: true }) },
+    { t: "**Abort** er å avslutte et svangerskap. Siden juni 2025 kan den gravide selv bestemme til utgangen av uke 18, også når hun er under 16. *Noen* legger mest vekt på retten til å bestemme over egen kropp. *Andre* legger mest vekt på vernet av fosteret. Fakta avgjør ikke hvilken verdi som veier tyngst." },
+    { t: "Alle gravide får tilbud om **tidlig ultralyd** i uke 11 til 14. Den viser hvor langt svangerskapet er kommet, og kan finne sykdom og avvik. *For:* tryggere oppfølging og mer kunnskap. *Mot:* noen er redde for at samfunnet får mindre plass til mennesker som er ulike." },
+    { t: "Slik sjekker du en påstand. Og husk: Du skal aldri måtte finne ut av alt alene. **Helsesykepleier** og **helsestasjon for ungdom** er gratis og har taushetsplikt. Har noen gått over grensene dine, er det aldri din skyld. Alarmtelefonen for barn og unge: **116 111**.", f: FIG.wkilde() }
+  ],
+  B: `1 # prevensjon # det som hindrer graviditet
+1 # samtykke # et frivillig ja som kan trekkes tilbake
+1 # taushetsplikt # plikt til ikke å fortelle andre det man får vite
+2 # reproduktiv helse # helse som har med det å få barn å gjøre
+2 # abort # å avslutte et svangerskap
+2 # assistert befruktning # hjelp til at egg og sædcelle møtes
+3 # absolutt risiko # hvor mange det faktisk gjelder av for eksempel 10 000
+3 # relativ risiko # hvor mange ganger så stor risikoen er
+3 # fosterdiagnostikk # undersøkelser av fosteret før fødselen
+4 # etikk # å tenke gjennom hva som er rett og galt, og hvorfor`,
+  P: `1 # Bare kondom beskytter mot smitte # Alle prevensjonsmidler beskytter mot smitte
+2 # Fruktbarheten kommer tilbake når man slutter med p-piller # P-piller gjør at man ikke kan få barn senere
+2 # Helsesykepleieren har taushetsplikt # Helsesykepleieren må alltid ringe hjem
+3 # «Dobbelt så stor risiko» kan fortsatt være en liten risiko # «Dobbelt så stor risiko» betyr alltid at det er farlig
+3 # Egg og sædcelle kan møtes i et laboratorium # Assistert befruktning betyr at barnet vokser i et laboratorium
+4 # Loven sier hva som er lov, ikke hva alle må mene # Når noe er lov, er alle enige om at det er rett
+5 # En god drøfting tar med det beste argumentet fra begge sider # En god drøfting beviser at den andre siden er dum`,
+  K: `1 # Slik kan du sjekke en påstand om helse. # finn ut hvem som sier det|se om de selger noe|se etter tall og kilder|sjekk hva helsenorge.no eller FHI sier|spør en fagperson hvis du er i tvil # Du trenger ikke gjøre alt hver gang, men begynn med hvem.
+2 # Fra egg til foster. # eggløsning|befruktning i egglederen|cellene deler seg|cellene fester seg i livmoren|fosteret vokser # Fra uke 9 etter befruktningen kalles det et foster. Før det heter det embryo.
+4 # Slik drøfter du et vanskelig spørsmål. # forklar hva spørsmålet er|legg fram fakta alle kan være enige om|vis argumentene fra ulike sider|si hvilke verdier de bygger på|begrunn hva du selv mener # Du har lov til å konkludere med at du er usikker.`,
+  Y: `2 # Kondom beskytter mot graviditet og [smitte|bivirkninger|hodepine]. P-stav virker i flere [år|timer|dager]. # Derfor velger noen å bruke to midler samtidig.
+3 # Går risikoen fra 2 til 6 av 10 000, er den [tre|fire|seks] ganger så stor. Det er [4|2|6] flere av 10 000. # Den første er relativ, den andre er absolutt.
+4 # At loven gir rett til abort til utgangen av uke [18|12|24], er [et faktum|en verdi]. At det er riktig eller galt, er [en verdi|et faktum]. # Loven ble endret i 2025.
+5 # I en drøfting er det ryddig å si [hvilke verdier|hvor mange venner] argumentet bygger på, og å gjengi motparten [rettferdig|kortest mulig|så svakt som mulig]. # Da blir det lettere å bli enige om hva man er uenige om.`,
+  S: [
+    { n: [1, 4], sp: "Er dette **fakta** eller en **verdi**?", k: ["Fakta (kan undersøkes)", "Verdi (må begrunnes)"], t: `0 # Klamydia er en bakterie
+0 # Kondom beskytter mot smitte
+0 # Alle gravide får tilbud om ultralyd i uke 11 til 14
+0 # Den seksuelle lavalderen i Norge er 16 år
+1 # Alle bør få gratis prevensjon
+1 # Det er for tidlig å snakke om dette på skolen
+1 # Samfunnet bør betale for at enslige får barn
+1 # Folk burde få flere barn`, hint: "Kan du finne svaret ved å slå opp eller måle, eller handler det om hva som bør være?" },
+    { n: [2, 5], sp: "Argument **for** eller **mot** at alle gravide får tidlig ultralyd?", k: ["For", "Mot"], t: `0 # Sykdom hos fosteret kan oppdages tidlig
+0 # Den gravide får bedre oppfølging
+0 # Tvillinger oppdages tidligere
+0 # Alle får samme tilbud, uansett hvor mye de tjener
+1 # Det kan gi et samfunn med mindre rom for ulikhet
+1 # Uklare svar kan gi mye bekymring
+1 # Pengene kunne vært brukt på andre behandlinger
+1 # Noen kan føle press til å velge på en bestemt måte`, hint: "Støtter argumentet tilbudet, eller peker det på en ulempe?" },
+    { n: [3, 5], sp: "Hvilket hensyn veier tyngst i argumentet?", k: ["Selvbestemmelse", "Vern av fosteret", "Likhet"], t: `0 # Den som er gravid, vet best hva som er riktig for seg
+0 # Ingen bør bestemme over kroppen til en annen
+1 # Fosteret har en egen verdi som må beskyttes
+1 # Grensen bør være tidlig fordi fosteret utvikler seg raskt
+2 # Alle bør ha samme tilbud, også de som bor langt unna sykehuset
+2 # Prisen skal ikke avgjøre hvem som får hjelp`, hint: "Hvem eller hva er det argumentet prøver å ta vare på?" }
+  ],
+  I: [{ b: "prevensjon", n: [1, 5], sp: "Hvilket middel er markert?", d: `1 # kondom # kondomet # beskytter også mot smitte
+1 # pille # p-pillene # må tas hver dag
+2 # stav # p-staven # ligger under huden på overarmen og virker i flere år
+2 # spiral # spiralen # settes inn i livmoren og virker i flere år
+3 # ring # p-ringen # byttes omtrent hver måned
+3 # nod # nødprevensjonen # må brukes så raskt som mulig etterpå` },
+    { b: "gravid", n: [2, 4], sp: "Hva er markert på tegningen?", d: `2 # morkake # morkaken # gir fosteret oksygen og næring fra den gravide
+2 # snor # navlestrengen # binder fosteret og morkaken sammen
+2 # vann # fostervannet # beskytter mot støt og gir plass til bevegelse
+3 # hals # livmorhalsen # er lukket til fødselen begynner` }],
+  Q: `1 # Hvor kan du snakke gratis og fortrolig om kropp, følelser og prevensjon? # hos helsesykepleieren # bare på legevakten|bare hos foreldrene|bare på et privat legekontor # Helsestasjon for ungdom er også gratis. De har taushetsplikt. # Hvem på skolen har dette som jobb?
+1 # Hvilket middel beskytter **både** mot graviditet og smitte? # kondom # p-stav|p-piller|spiral # Derfor brukes det ofte sammen med et annet middel. # Hvilket av dem er en fysisk sperre? # wprevb
+2 # Hvilket middel i tabellen har **lavest** sjanse for graviditet? # p-stav # kondom|p-piller|hormonspiral # 0,1 av 100 betyr 1 av 1000. # Finn det minste tallet. # wprev
+2 # Hvorfor virker p-stav bedre enn p-piller for folk flest? # Den kan ikke glemmes # Den er mye dyrere|Den tas hver morgen|Den har flere farger # P-piller virker svært godt når de tas riktig hver dag, men hverdagen er ikke alltid slik. # Hva må du huske med hvert av midlene? # wprev
+2 # En konto på sosiale medier sier at p-piller gjør deg steril, og selger te mot «hormonskader». Hva bør du legge merke til **først**? # De tjener penger på det # Videoen er laget med god kvalitet|De har mange følgere|Teen har et fint navn # Fruktbarheten kommer tilbake når man slutter med p-piller. # Hva vil de at du skal gjøre? # wkilde
+2 # Hva betyr det at helsesykepleieren har **taushetsplikt**? # Det du sier, blir ikke fortalt videre # Du får ikke lov til å si noe|Foreldrene får beskjed samme dag|Alt skrives på skolens nettside # Er noen i alvorlig fare, må de sørge for hjelp. Da får du vite det først. # Hvem kan få vite det?
+3 # Risikoen for blodpropp går fra 2 til 6 av 10 000 i året. Hva er **riktig** å si? # Den er tre ganger så stor, men fortsatt liten # Den er tre ganger så stor, og derfor skjer det som regel|Den har ikke endret seg|Den har økt med 6 prosent # Et svangerskap gir større risiko for blodpropp enn p-piller gjør. Noen bør likevel ikke bruke dem, og det finner legen ut. # Hvor mange av 10 000 får det **ikke**? # wrisiko
+3 # Hvilket utsagn handler om en **verdi**? # Det bør være gratis å få hjelp til å få barn # Eggdonasjon ble tillatt i 2021|Morkaken gir fosteret oksygen|Klamydia kan behandles # Ordet «bør» er et godt tegn på en verdi. # Se etter ord som bør, burde og riktig. # wtre
+3 # Hvorfor er klamydia ofte **uoppdaget**? # De fleste merker ingenting # Den vises bare om vinteren|Den går alltid over på en dag|Det finnes ingen test # Test og behandling er gratis. Oppdages den ikke, kan den i noen tilfeller skade evnen til å få barn. # Hva gjør du hvis du ikke kjenner noe?
+3 # Hvorfor har noen par problemer med å få barn? # Årsaken kan ligge hos begge # Årsaken ligger alltid hos kvinnen|Det er fordi de ikke vil det nok|Det skyldes alltid p-piller # Alder, sykdom, hormoner og sædkvalitet kan spille inn, og noen ganger er årsaken ukjent. Det er ingens skyld. # Hvor mange kropper er med på det?
+4 # To venner er uenige om abort. Den ene sier: «Hun må få bestemme selv.» Den andre: «Fosteret må vernes.» Hva er uenigheten **egentlig** om? # hvilken verdi som veier tyngst # hva loven sier|hvor mange uker som er gått|hva slags celler det er # De kan være enige om alle fakta og fortsatt være uenige. # Kunne et forsøk avgjort hvem som har rett?
+4 # Tenåringsaborter per 1000 jenter 15–19 år var 4,4 i 2020 og 6,9 i 2025. Hva kan du **ikke** si ut fra tallene? # hvorfor det har økt # at det har økt|at det gjelder få av 1000|at tallet er høyere i 2025 # Tallene viser hva, ikke hvorfor. FHI undersøker slike utviklinger nærmere. # Hva mangler det data om?
+4 # Hvorfor blir **mødredødelighet** brukt til å sammenligne helse i ulike land? # Det viser om alle får god hjelp ved fødsler # Det er lett å måle hvor høye folk er|Alle land har like tall|Det handler om alder # I verden døde rundt 197 per 100 000 fødsler i 2023 (WHO). I Norge er det svært få. De fleste dødsfallene kunne vært hindret. # Hva må finnes i et land for at det skal gå bra?
+4 # Hva er det **beste** argumentet for at begge parter har ansvar for prevensjon? # Begge er med på det, og begge får følgene # Det er billigst når man deler|Den ene kan ha dårlig hukommelse|Loven krever at begge betaler # Å snakke om det på forhånd er en del av å ha respekt for hverandre. # Hvem angår en graviditet eller en smitte?
+5 # En undersøkelse sier at 80 % er for et forslag, men bare 50 personer på én nettside svarte. Hva er hovedproblemet? # Utvalget er lite og skjevt # 80 % er et for lavt tall til å bety noe|Ingen kan mene noe om slike ting|Man må spørre alle i hele landet # Et tilfeldig utvalg gir et bedre bilde enn dem som velger å svare selv. # Hvem velger å klikke på en slik undersøkelse?
+5 # Tester kan finne flere sykdommer hos fostre enn før. Hva er et **etisk** spørsmål? # Hvilke tilstander bør man lete etter? # Hvor nøyaktig er testen?|Hvor mye koster den?|Når kan den tas? # De tre andre kan besvares med målinger eller oppslag. # Hvilket av spørsmålene kan ikke måles?
+5 # En lege vil ikke si hva du skal velge, men forklarer fordeler og ulemper. Hvorfor er det **god praksis**? # Valget om kroppen din er ditt # Legen kan ikke nok om det til å svare|Legen har dårlig tid|Alle valg er like gode for alle # Det kalles informert samtykke, og det gjelder i hele helsevesenet. # Hvem skal leve med valget?`,
+  X: [
+    [1.5, 2, 5, (r, n) => { const [m, p] = r.av([["kondom", 13], ["p-piller", 7], ["hormonspiral", .2], ["p-stav", .1]]), N = r.av(n < 3 ? [100, 200, 500, 1000] : [1000, 2000, 5000, 10000]), v = rund(N * p / 100, 1); if (v !== Math.round(v)) return rt({ sp: `**13 av 100** som bruker kondom, blir gravide i løpet av ett år (slik folk flest bruker det).\n\nOmtrent hvor mange er det av **${tall(N)}**?`, svar: N * .13, enhet: "personer", tol: .5, l: [[`13:100=0,13`, "andelen"], [`0,13\\cdot${tall(N)}=${tall(N * .13)}`, "personer"]], t: "Resten, 87 av 100, blir ikke gravide.", hint: "Finn andelen først." }); return rt({ sp: `**${tall(p)} av 100** som bruker ${m}, blir gravide i løpet av ett år (slik folk flest bruker det).\n\nOmtrent hvor mange er det av **${tall(N)}**?`, svar: v, enhet: "personer", tol: .5, l: [[`${tall(p)}:100=${tall(rund(p / 100, 4))}`, "andelen"], [`${tall(rund(p / 100, 4))}\\cdot${tall(N)}=${tall(v)}`, "personer"]], t: "Dette er et gjennomsnitt. Hva som passer for én person, må avklares med helsepersonell.", hint: "Finn andelen først, og gang med antallet." }); }],
+    [1.4, 3, 5, (r, n) => { const a = r.hel(1, 8), g = r.av([2, 3, 4, 5]), b = a * g, N = r.av([20000, 50000, 100000]); return r.sjanse(.4) ? rt({ sp: `Risikoen for en sjelden bivirkning øker fra **${a}** til **${b}** av 10 000 i året (tenkt eksempel).\n\nHvor mange **ganger så stor** er risikoen blitt?`, svar: g, enhet: "ganger", tol: .01, l: [[`${b}:${a}=${g}`, "relativ risiko"], [`${b}-${a}=${b - a}`, "flere av 10 000 (absolutt)"]], t: `Fortsatt får ${tall(10000 - b)} av 10 000 den ikke.`, hint: "Del det nye tallet på det gamle." }) : rt({ sp: `Risikoen for en sjelden bivirkning øker fra **${a}** til **${b}** av 10 000 i året (tenkt eksempel).\n\nHvor mange **flere** får den i en gruppe på **${tall(N)}** personer?`, svar: (b - a) * N / 10000, enhet: "personer", tol: .5, l: [[`${b}-${a}=${b - a}`, "flere av 10 000"], [`${b - a}\\cdot${N / 10000}=${tall((b - a) * N / 10000)}`, `flere av ${tall(N)}`]], t: `Overskriften kunne vært «${g} ganger så stor risiko». Begge er riktige, men de gir ulikt inntrykk.`, hint: "Finn forskjellen per 10 000 først." }); }],
+    [1, 4, 5, (r, n) => { const p = r.av([20, 25, 30, 35, 40]), k = r.hel(2, 3), q = 1 - p / 100, v = rund((1 - q ** k) * 100, 1); return rt({ sp: `Sjansen for å bli gravid i ett forsøk med assistert befruktning er **${p} %** (tenkt eksempel).\n\nHva er sjansen for å ha lyktes etter **${k} forsøk**? Rund av til hele prosent.`, svar: Math.round(v), enhet: "%", tol: 1, l: [[`1-${tall(p / 100)}=${tall(rund(q, 2))}`, "sjansen for at ett forsøk ikke lykkes"], [`${tall(rund(q, 2))}^{${k}}=${tall(rund(q ** k, 3))}`, `ingen av ${k} lykkes`], [`1-${tall(rund(q ** k, 3))}\\approx${tall(rund(v / 100, 2))}`, "minst ett lykkes"]], t: `Du kan ikke bare legge sammen ${k} ganger ${p} %. Husk også at sjansen er ulik fra person til person.`, hint: "Finn sjansen for at ingen av forsøkene lykkes, og trekk fra 100 %." }); }],
+    [1.3, 2, 5, dataQ([
+      { n: [2, 5], hva: "Samlet fruktbarhetstall i Norge: hvor mange barn hver kvinne får i snitt hvis utviklingen holder seg (SSB).", x: ["År", ""], y: ["Barn per kvinne", ""], xs: [2009, 2015, 2020, 2023, 2025], ys: [1.98, 1.73, 1.48, 1.4, 1.48], vis: "tabell", regn: false, q: `2 # Når var tallet **høyest**? # i 2009 # i 2015|i 2020|i 2023 # Da var det nesten to barn per kvinne. # Finn det største tallet.
+3 # Omtrent hvor mye har tallet gått ned fra 2009 til 2025? # en firedel # en halvdel|en tidel|to tredeler # $1,48:1,98\\approx0,75$, altså 25 % ned. # Del det nye på det gamle.
+4 # Hva er den **tryggeste** beskrivelsen av tida etter 2023? # en liten økning på to år # en ny varig trend oppover|en ny varig trend nedover|ingen endring # To år er for kort til å si noe sikkert om en trend. # Hvor mange punkter har du etter 2023?
+5 # Hva må vi vite **mer** om for å forklare nedgangen? # alder, økonomi, bolig og hva folk ønsker # hvor mange barn hver enkelt burde hatt|hvilket år som har penest tall|hvor mange kommuner landet har # Det er mange årsaker, og de kan virke sammen. Det er heller ikke noe problem i seg selv at noen ikke vil ha barn. # Hva kan påvirke et slikt valg?` },
+      { n: [3, 5], hva: "En helsestasjon tester unge for klamydia (tenkt eksempel).", x: ["Uke", ""], y: ["Tester", ""], xs: [1, 2, 3, 4, 5], ys: [40, 42, 95, 88, 60], regn: false, q: `3 # Når ble det tatt **flest** tester? # i uke 3 # i uke 1|i uke 2|i uke 5 # Uka før hadde de besøkt skolene og fortalt om tilbudet. # Finn det høyeste punktet.
+4 # Uke 3 ble det også funnet flest smittede. Betyr det at smitten **økte** da? # Ikke nødvendigvis, for flere ble testet # Ja, det er den eneste mulige forklaringen|Nei, det er umulig|Ja, testen smitter # Se heller på andelen: Hvor mange av testene var positive? # Hva skjer når man leter mer?
+5 # Hva er en god grunn til å vise **andelen** positive i stedet for antallet? # Da kan ukene sammenlignes # Da blir tallene alltid større enn før|Da slipper man å telle|Da ser det mer alvorlig ut # 8 av 40 er 20 %, og 12 av 95 er 13 %. Flest funn, men lavere andel. # Er 12 av 95 mer eller mindre enn 8 av 40?` }])]
   ]
 });
 }

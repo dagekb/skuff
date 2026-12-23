@@ -776,7 +776,7 @@ lag({
     { t: "**Husk:** Flytte, tilpasse seg eller dø ut. Endringene går raskt, og evolusjon trenger generasjoner. Noen arter vinner, og andre taper. **Ozonlaget** er et annet miljøproblem: det stopper UV-stråling, og det er på vei til å bli bedre. Hvilke tiltak vi skal velge mot klimaendringer, er et politisk spørsmål." }
   ],
   Q: `
-1 # Hva er de tre mulighetene en art har når klimaet på stedet endrer seg? # Flytte, tilpasse seg eller dø ut # Sove, spise eller vokse|Vente, vente og vente|Bli større, eldre og sterkere # Mange arter flytter først. Tilpasning gjennom evolusjon tar generasjoner. # Hva kan den gjøre hvis det blir for varmt?
+1 # Hva er de tre mulighetene en art har når klimaet på stedet endrer seg? # Flytte, tilpasse seg eller dø ut # Gå i dvale, vente eller spise mer|Kjempe, gjemme seg eller varsle|Bli større, eldre eller sterkere # Mange arter flytter først. Tilpasning gjennom evolusjon tar generasjoner. # Hva kan den gjøre hvis det blir for varmt?
 1 # Hvilken vei flytter de fleste artene på land når det blir varmere? # Mot polene og oppover i fjellet # Mot ekvator og ned i dalene|Bare mot vest, mot havet|Ingen vei, for dyr flytter ikke # Der finner de temperaturen de er vant til. # Hvor er det kaldere?
 1 # Hva er **biologisk mangfold**? # Variasjon i arter, gener og naturtyper # Antall dyr i en dyrehage|Hvor mange trær som står i en skog|Alle dyr som er større enn en katt # Mangfoldet finnes på tre nivåer. # «Mangfold» betyr mange slag.
 1 # Hva viser **rødlista**? # Arter som kan dø ut i Norge # Dyr som er farlige for mennesker|Planter med røde blomster|Arter det er lov til å jakte på # Den lages av Artsdatabanken og oppdateres med noen års mellomrom. # Rødt er et varselsignal.
@@ -879,5 +879,224 @@ lag({
     const c = r.av([["på rødlista", 4957], ["truet", 2752]]); return G(`Av 23 405 vurderte arter i Norge var ${c[1] === 4957 ? "4957" : "2752"} ${c[0]} i 2021. Hvor mange **prosent** er det?`, c[1] / 23405 * 100, "%", [`\\frac{${c[1]}}{23\\,405}\\cdot 100\\,\\%\\approx ${gs(c[1] / 23405 * 100)}\\,\\%`], { t: "Del antallet på alle som er vurdert.", hint: "Del på helheten: alle vurderte arter.", etter: "Kilde: Norsk rødliste for arter 2021, Artsdatabanken." });
   }], [.8, 3, 5, r => { const K = r.av([200, 300, 400, 500]); return { type: "valg", sp: `Varmere klima gjør leveområdet mindre. Sett bæreevnen til **${K - 100}** og så til **${K}** i modellen, med vekstrate 0,5. Hva er forskjellen etter 20 år?`, fig: F.sim("populasjon", { type: "log", r: .5, K }), svar: "Bestanden stopper lavere", feil: ["Bestanden vokser uten grense", "Bestanden dør ut begge ganger", "Det er ingen forskjell mellom dem"], losning: `Bestanden flater ut ved bæreevnen: rundt ${K - 100} i stedet for rundt ${K}. Et mindre leveområde gir en mindre bestand, og små bestander er mer sårbare.`, hint: "Se hvor kurven flater ut." }; }]],
   V: { Q: 5, I: 1.6 }
+});
+
+FIG.gelsak = () => F.gel({ spor: [[1000, 750, 500, 250], [800, 300], [1000, 500], [800, 300], [750, 300]], navn: ["stige", "funn", "A", "B", "C"], stige: 0, merk: [1] });
+FIG.gelfar = () => F.gel({ spor: [[900, 400], [900, 600], [700, 600], [400, 250]], navn: ["mor", "barn", "X", "Y"], stige: -1, merk: [1] });
+FIG.pcrgraf = () => F.graf({ x: [0, 11], y: [0, 1100], steg: 1, stegY: 200, h: 240, xnavn: "runder", ynavn: "kopier", punkt: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(x => ({ x, y: 2 ** x, farge: "bla", d: 0 })) });
+lag({
+  id: "nfs-bioteknologi", kap: "Bioteknologi", navn: "Verktøy i bioteknologi", ikon: "🧫", om: "Forklar hvordan vi kopierer, sorterer, flytter og endrer DNA, og hva det brukes til.",
+  forklar: () => [
+    { t: "Brød, ost og yoghurt er bioteknologi: vi bruker levende organismer til å lage noe. Det nye er at vi kan **lese og endre** DNA direkte. Hvordan får man en bakterie til å lage medisin for mennesker?" },
+    { t: "**Genmodifisering:** Et enzym klipper ut genet for insulin og åpner en ringformet DNA-bit, et **plasmid**. Genet limes inn, og bakterien tar imot. Siden den genetiske koden er felles, lager bakterien menneskelig insulin. Det har vært i bruk siden 1982. Følg pilene.", f: F.bilde("plasmid", { utforsk: true }) },
+    { t: "Finner politiet ett hår, er det for lite DNA til å undersøke. **PCR** kopierer det. Trådene skilles ved 95 °C, primere fester seg, og et enzym bygger nye tråder. Hver runde **dobler** antallet.", f: F.bilde("pcr", { utforsk: true }) },
+    { t: "Regn ut: Vi starter med én DNA-bit og kjører 10 runder. Hvor mange kopier blir det? Etter 30 runder er det over én milliard.", f: F.steg(["N=1\\cdot 2^{10}", "N=1024"]) },
+    { t: "**Gelelektroforese** sorterer DNA-biter etter lengde. DNA er negativt ladet, og trekkes mot plusspolen. **Korte biter** kommer lengst. Sammenlign sporet «funn» med A, B og C. Hvem passer?", f: FIG.gelsak() },
+    { t: "**CRISPR** er en «gensaks» som kan finne et bestemt sted i DNA-et. Et **guide-RNA** viser vei, og enzymet **Cas9** kutter. Cellen reparerer kuttet, og da kan et gen slås av eller en ny bit settes inn. Metoden er hentet fra bakterienes forsvar mot virus.", f: F.bilde("crispr", { utforsk: true }) },
+    { t: "**Stamceller** kan bli til andre celletyper. Blodstamceller har vært brukt i behandling av blodkreft i mange tiår. Den første CRISPR-behandlingen, mot sigdcellesykdom, ble godkjent i EU i februar 2024: pasientens egne blodstamceller endres og settes tilbake.", f: F.bilde("stamceller", { utforsk: true }) },
+    { t: "**Kloning** betyr å lage genetisk like kopier. Sauen Dolly (født 1996) kom fra kjernen i en jurcelle. Bare ett av 277 forsøk lyktes. Å klone planter er derimot enkelt: et potetris får knoller med samme gener. Kloning av mennesker er forbudt i Norge.", f: F.bilde("kloning", { utforsk: true }) },
+    { t: "**Husk:** PCR kopierer, gel sorterer, CRISPR endrer, og plasmider frakter gener. En GMO har fått arvestoffet endret med genteknologi. Endringer i **kroppsceller** går ikke i arv. Endringer i **kjønnsceller** gjør det, og er forbudt i Norge." }
+  ],
+  Q: `
+1 # Hva er **bioteknologi**? # Å bruke levende organismer eller deler av dem til å lage noe # Å lage roboter som ser ut som dyr eller mennesker|Å bruke datamaskiner til å tegne celler på en skjerm|Å studere dyr og planter ute i naturen uten å røre dem # Både brødbaking med gjær og insulin fra bakterier er bioteknologi. # «Bio» betyr liv.
+1 # Hva står bokstavene **GMO** for? # Genmodifisert organisme # Global matorganisasjon|Grønn mat uten olje|Generell medisinsk operasjon # En organisme der arvestoffet er endret med genteknologi. # G står for det som er endret.
+1 # Hva brukes **PCR** til? # Å kopiere DNA # Å fjerne DNA|Å farge celler|Å måle blodtrykk # Fra noen få biter kan det bli milliarder. # Hva trenger man når det er for lite DNA?
+1 # Hva kalles «gensaksa» som kan klippe et bestemt sted i DNA-et? # CRISPR # PCR ~ PCR kopierer.|MR|GPS # Den fulle betegnelsen er CRISPR-Cas9. # Nobelprisen i kjemi gikk til metoden i 2020.
+1 # Hva hadde sauen Dolly til felles med sauen som ga cellekjernen? # Omtrent de samme genene # Samme alder|Samme bursdag|Samme eier fra fødselen # Dolly var en klon. # Hva er en klon?
+1 # Hva er spesielt med **stamceller**? # De kan bli til andre celletyper # De finnes bare i planter|De har ikke DNA|De lever i nøyaktig ett døgn # De kan også dele seg mange ganger uten å bli spesialisert. # Hva kan de utvikle seg til?
+2 # Hvorfor kan en bakterie lage insulin fra mennesker? # Den genetiske koden er felles # Bakterier har insulin fra før|Bakterien blir til en menneskecelle|Insulin er et sukker # Bakterien leser kodonene slik cellene våre gjør. # Hvordan leses genet i ulike arter?
+2 # Hvilke DNA-biter kommer lengst i en gel? # De korteste # De lengste ~ Lange biter hektes fast i gelen.|De eldste|De som er positive # Korte biter smetter lettere gjennom nettet i gelen. # Hvem kommer lettest gjennom et tett buskas?
+2 # Hvorfor beveger DNA seg mot **plusspolen**? # DNA er negativt ladet # DNA er tungt|DNA er magnetisk|Gelen renner den veien # Fosfatgruppene i ryggraden har negativ ladning. # Motsatte ladninger …
+2 # Hva er oppgaven til **guide-RNA** i CRISPR? # Å finne riktig sted i DNA-et # Å kutte DNA-et ~ Det gjør Cas9.|Å kopiere hele cellen|Å gi cellen energi # Det har baser som passer til målet. # Hva gjør en guide?
+2 # Hva er forskjellen på en klon og et barn av to foreldre? # Klonen har gener fra bare ett individ # Klonen har ingen gener|Klonen er alltid voksen fra starten|Et barn har bare gener fra moren # Barnet får halvparten fra hver. # Hvor mange foreldre gir gener?
+2 # Hva kan en gentest **ikke** fortelle sikkert? # Hvilke sykdommer du kommer til å få # Om du er bærer av en bestemt genvariant|Om to personer er nære slektninger|Hvilken blodtype i ABO-systemet du har # For de fleste sykdommer viser gener bare risiko. Miljø, levevaner og tilfeldigheter betyr også mye. # Hva mer enn gener spiller inn?
+3 # Hvem av A, B og C passer sammen med DNA-et som ble funnet? # B # A|C ~ C har bare ett bånd felles.|Ingen av dem # Begge båndene må stå like langt nede. Slike bevis brukes sammen med andre. # Sammenlign høyden på båndene. # gelsak
+3 # Et barn får halvparten av båndene sine fra hver forelder. Hvem av X og Y kan være faren? # X # Y ~ Y mangler båndet barnet ikke har fra moren.|Begge|Ingen av dem # Barnet har 900 fra moren. Det andre båndet, 600, finnes hos X. # Hvilket av barnets bånd har ikke moren? # gelfar
+3 # Hva er forskjellen på genterapi i **kroppsceller** og i **kjønnsceller**? # Bare det siste går i arv # Bare det første bruker DNA|Det første er alltid forbudt|Det er ingen forskjell # I Norge er endringer som kan gå i arv, forbudt etter bioteknologiloven. # Hvilke celler blir til et nytt menneske?
+3 # Hvorfor brukes egne stamceller når det er mulig? # Kroppen avviser dem ikke # De er billige å kjøpe i butikk|De har flere kromosomer|De er alltid friskere enn andres # Immunforsvaret kjenner igjen egne celler. # Hva gjør immunforsvaret med fremmede celler?
+3 # En ny salat er laget ved å slå av ett av salatens egne gener med CRISPR. Hva skiller den fra insulinbakterien? # Den har ikke fått gener fra en annen art # Den er ikke endret på noen måte|Den har fått gener fra mennesker|Den kan ikke spises av noen # Det er en av grunnene til at EU i 2026 laget egne regler for slike planter. # Hvor kommer genet fra i de to tilfellene?
+3 # Hvorfor blir ikke en klon alltid helt lik originalen? # Miljøet og mutasjoner spiller også inn # Klonen får halvparten fra en annen forelder|Kloner har ikke de samme cellene|Gener virker bare én gang # Klonede katter kan få ulikt mønster i pelsen. # Er eneggede tvillinger helt like?
+4 # Hva viser grafen om PCR? # Antallet dobles hver runde # Antallet øker med 100 per runde|Antallet flater ut etter fem runder|Antallet minker mot slutten # Det kalles eksponentiell vekst. I virkeligheten flater det ut når byggesteinene tar slutt. # Sammenlign to runder etter hverandre. # pcrgraf
+4 # Kontrollprøven i en PCR-test inneholder bare vann, men gir likevel et bånd. Hva bør forskeren gjøre? # Forkaste forsøket og gjøre det på nytt # Bruke resultatet, for vann har alltid litt DNA|Slette kontrollprøven fra rapporten|Kjøre flere runder med den samme prøven # Prøvene er forurenset. PCR er så følsom at én hudcelle kan ødelegge. # Hva skulle kontrollen ha vist?
+4 # En test for en sykdom som 1 av 1000 har, gir falsk positiv for 1 % av de friske. Du tester 1000 tilfeldige. Omtrent hvor mange av de positive er faktisk syke? # 1 av 11 # 99 av 100 ~ Du må regne med alle de friske også.|1 av 2|10 av 11 # Rundt 10 friske får positivt svar, og 1 syk. Derfor må uventede svar bekreftes med en ny test. # Hvor mange friske får feil svar?
+4 # Maisplanter som lager sin egen insektgift, kan føre til resistente insekter. Hvordan? # Insekter som tåler giften, får flest unger # Insektene lærer av hverandre å unngå giften|Giften gjør at insektene lager nye gener ved behov|Maisen gir genene sine videre til insektene # Det er naturlig utvalg. Derfor sår mange bønder også vanlig mais ved siden av. # Hvem overlever på åkeren?
+5 # CRISPR kan kutte på feil sted. Hvordan kan forskere best undersøke det? # Lese hele DNA-et før og etter # Se på cellen i en lupe|Spørre pasienten om hvordan det går|Veie cellene før og etter # Ved å sammenligne alle basene finner man utilsiktede endringer. # Hvordan finner du en skrivefeil i en lang bok?
+5 # Et firma skriver at gentesten deres «viser hvilken idrett barnet ditt passer til». Hva er den beste vurderingen? # Påstanden har svakt grunnlag # Den er sann, for gener avgjør alt|Den er sann hvis testen er dyr nok|Den er usann, for idrett har aldri noe med gener å gjøre # Hundrevis av gener og mye miljø virker sammen, og hver genvariant betyr lite. I Norge er det dessuten forbudt å selge slike tester av sykdomsanlegg hos barn under 16 år uten lege. # Hvor mange gener styrer slike egenskaper?
+5 # Forskere vil prøve genredigert potet på en åker. Hva er en god måte å undersøke om den påvirker insekter på? # Sammenligne med vanlig potet på flere ruter # Telle insekter på én plante én gang|Spørre bønder om de liker poteten|Bare dyrke den nye og se om den vokser # Kontroll, gjentak og tilfeldig plassering av rutene gjør resultatet mer pålitelig. # Hva skal du sammenligne med?`,
+  P: `
+1 # Bakterier brukes til å lage insulin # Alt insulin hentes fra mennesker
+2 # Alle planter og dyr vi spiser, har gener # Bare genmodifisert mat inneholder gener
+2 # PCR kopierer DNA # PCR endrer hvilke gener en person har
+3 # En klon kan bli ulik originalen # En klon har også de samme minnene
+4 # Endringer i kroppsceller går ikke i arv # All genterapi går i arv til barna
+5 # Risiko i en gentest er ikke det samme som en diagnose # En gentest viser sikkert hva du kommer til å dø av`,
+  B: `
+1 # GMO # organisme med arvestoff endret ved genteknologi
+1 # klon # en genetisk lik kopi
+2 # plasmid # liten ring av DNA i bakterier
+2 # PCR # metode som kopierer DNA
+2 # gelelektroforese # sorterer DNA-biter etter lengde
+3 # primer # kort bit som viser hvor kopieringen starter
+3 # Cas9 # enzymet som kutter DNA
+3 # guide-RNA # viser vei til stedet som skal kuttes
+4 # genterapi # behandling ved å endre eller tilføre gener`,
+  K: `
+2 # Slik lages insulin i bakterier. # Genet for insulin klippes ut|Et plasmid åpnes med samme enzym|Genet limes inn i plasmidet|Bakterien tar opp plasmidet|Bakteriene deler seg og lager insulin
+3 # Slik går én runde med PCR. # Varm opp til 95 °C så trådene skilles|Kjøl ned så primerne fester seg|Varm til 72 °C så enzymet bygger|Antallet kopier er doblet
+4 # Slik brukes CRISPR til å slå av et gen. # Finn basene i målet|Lag et guide-RNA som passer|Før guide og Cas9 inn i cellen|Cas9 kutter DNA-et|Cellen reparerer med feil, og genet virker ikke`,
+  Y: `
+2 # [PCR|CRISPR|Kloning] kopierer DNA, og [gelelektroforese|PCR|kloning] sorterer bitene etter lengde. De [korteste|lengste] bitene kommer lengst.
+4 # Endres genene i en [kroppscelle|kjønnscelle], går det ikke i arv. Endringer i [kjønnsceller|kroppsceller] kan gå i arv, og er [forbudt|vanlig] i Norge.`,
+  S: [{ n: [1, 4], sp: "Hvilket verktøy passer best?", k: ["PCR", "Gelelektroforese", "CRISPR"], hint: "Skal du kopiere, sortere eller endre?", t: `
+0 # lage nok DNA fra ett hår
+0 # påvise virus i en neseprøve
+0 # kopiere en bestemt bit av et gen
+1 # se hvor lange DNA-bitene er
+1 # sammenligne båndmønster fra to personer
+1 # skille korte og lange biter
+2 # slå av et gen i en plante
+2 # rette en feil i en blodstamcelle
+2 # kutte DNA på et valgt sted` },
+    { n: [2, 5], sp: "Tradisjonell eller moderne bioteknologi?", k: ["Tradisjonell", "Moderne"], hint: "Endres eller leses DNA direkte i laboratoriet?", t: `
+0 # gjær får brød til å heve
+0 # bakterier lager yoghurt av melk
+0 # avl av kyr som gir mye melk
+0 # å formere poteter med settepoteter
+0 # muggsopp gir smak til ost
+1 # bakterier med genet for insulin
+1 # CRISPR-redigert salat
+1 # PCR-test for et virus
+1 # genterapi mot sigdcellesykdom
+1 # DNA-analyse av et spor` }],
+  I: [{ b: "plasmid", d: `
+1 # plasmid # plasmidet # liten ring av DNA som frakter genet
+1 # insulin # insulinet # det ferdige proteinet
+2 # gen # genet for insulin # klippes ut og limes inn
+2 # saks # enzymet som klipper # kutter DNA på et bestemt sted
+2 # bakterie # bakterien # tar opp plasmidet og deler seg
+3 # ny # det nye plasmidet # inneholder nå genet` },
+    { b: "crispr", n: [2, 5], d: `
+2 # cas9 # Cas9 # enzymet som kutter
+2 # guide # guide-RNA # viser vei til riktig sted
+3 # kutt # kuttstedet # begge trådene kuttes her
+3 # av # genet som er slått av # reparert med en feil
+4 # ny # den nye biten # satt inn der det ble kuttet
+4 # pam # PAM # kort kode som Cas9 må finne ved målet` },
+    { b: "gel", n: [2, 4], d: `
+2 # minus # minuspolen # DNA beveger seg bort fra denne
+2 # pluss # plusspolen # DNA trekkes mot denne
+2 # bronn # brønnen # her settes prøven i
+3 # stor # en lang bit # har kommet kortest
+3 # liten # en kort bit # har kommet lengst
+3 # stige # stigen # biter med kjent lengde, til å måle med` }],
+  X: [[1.7, 1, 5, (r, n) => {
+    const i = n === 1 ? 0 : n === 2 ? r.hel(0, 1) : n === 3 ? r.hel(0, 2) : r.hel(1, 3);
+    if (i === 0) { const a = n === 1 ? r.av([1, 2, 3, 5]) : r.av([1, 2, 5, 10, 20]), k = n === 1 ? r.hel(2, 4) : r.hel(3, 7), v = a * 2 ** k; return { type: "tall", sp: `Du starter med ${a === 1 ? "én DNA-bit" : a + " DNA-biter"} og kjører **${k} runder** PCR. Antallet dobles hver runde. Hvor mange er det til slutt?`, svar: v, losning: [{ t: "Doble én gang per runde.", f: F.steg([`N=${a}\\cdot 2^{${k}}`, `N=${a}\\cdot ${2 ** k}=${tall(v)}`]) }], hvis: { [a * 2 * k]: "Du har ganget med 2 · runder. Antallet dobles, så bruk 2 opphøyd i antall runder." }, hint: "Doble, doble og doble igjen." }; }
+    if (i === 1) { const L = r.trekk([200, 300, 400, 500, 600, 800, 1000, 1200, 1500], 4), lengst = r.sjanse(.5), v = lengst ? Math.min(...L) : Math.max(...L); return { type: "valg", sp: `Fire DNA-biter på ${og(L.map(x => tall(x)))} basepar kjøres i en gel. Hvilken kommer **${lengst ? "lengst" : "kortest"}**?`, svar: tall(v) + " basepar", feil: L.filter(x => x !== v).map(x => tall(x) + " basepar"), losning: `Korte biter beveger seg lettest gjennom gelen. Den ${lengst ? "korteste" : "lengste"} er på **${tall(v)}** basepar.`, hint: "Hva går lettest gjennom et tett nett?" }; }
+    if (i === 2) { const L = r.trekk([200, 300, 400, 500, 600, 700, 800, 900, 1000], 6), p = [[L[0], L[1]], [L[2], L[3]], [L[0], L[4]]].map(x => x.sort((a, b) => b - a)), rett = r.hel(0, 2), nv = ["A", "B", "C"]; return { type: "valg", sp: "Sporet merket «funn» skal sammenlignes med tre prøver. Hvilken passer?", fig: F.gel({ spor: [p[rett], ...p], navn: ["funn", ...nv], stige: -1, merk: [0] }), svar: nv[rett], feil: [...nv.filter((x, j) => j !== rett), "Ingen"], losning: `**${nv[rett]}** har begge båndene like langt nede som funnet. Ett felles bånd er ikke nok.`, hint: "Begge båndene må stå på samme høyde." }; }
+    const k = r.hel(4, 10), a = r.av([1, 2, 4, 5, 10]), v = a * 2 ** k; return { type: "tall", sp: `Du har ${a === 1 ? "én DNA-bit" : a + " DNA-biter"} og trenger minst **${tall(v)}** kopier. Hvor mange runder PCR må du kjøre hvis alt går perfekt?`, svar: k, enhet: "runder", losning: `${tall(v)} : ${a} = ${tall(2 ** k)}. 2 ganget med seg selv ${k} ganger er ${tall(2 ** k)}, så det trengs **${k} runder**.`, hint: "Hvor mange ganger må du doble?" };
+  }]],
+  V: { Q: 5, I: 1.8 }
+});
+
+FIG.lov = () => F.tabell([["Norge i dag", "Regel"], ["kloning av mennesker", "forbudt"], ["endre arvelige gener", "forbudt"], ["forske på befruktede egg", "inntil 14 dager"], ["gentest av barn uten lege", "forbudt under 16 år"], ["eggdonasjon", "lov siden 2021"]]);
+FIG.fakta = () => F.tabell([["Type påstand", "Hvordan avgjøre"], ["fakta", "måle og undersøke"], ["verdi", "diskutere og begrunne"], ["regel", "slå opp i loven"]]);
+const FOR_IMOT = [
+  ["genredigert mat", ["Planter kan tåle sykdom, så vi sprøyter mindre", "Mer mat på mindre jord", "Endringene kan likne naturlige mutasjoner", "Kan gi mer næringsrik mat"], ["Kan spre seg til ville slektninger", "Noen få firmaer kan få mye makt over frøene", "Vi vet mindre om virkninger på lang sikt", "Forbrukere vil vite hva de kjøper"]],
+  ["gentest av alle nyfødte for flere sykdommer", ["Barn kan få behandling før de blir syke", "Familien slipper lang leting etter svar", "Kan gi ny kunnskap om sjeldne sykdommer", "Flere får det samme tilbudet"], ["Barnet kan ikke selv si ja eller nei", "Svaret kan være usikkert og gi unødig uro", "Genene til alle må lagres trygt", "Noen vil helst ikke vite om risiko"]],
+  ["forskning på befruktede egg", ["Kan gi kunnskap om ufrivillig barnløshet", "Kan føre til behandling av sykdommer", "Eggene er til overs og ville blitt ødelagt", "Forskningen følger strenge regler"], ["Et befruktet egg er starten på et menneskeliv", "Grensen på 14 dager kan bli flyttet", "Noen mener det finnes andre metoder", "Livet blir et middel for andres nytte"]],
+  ["avl og genredigering av husdyr", ["Dyr kan bli friskere og få mindre smerter", "Mindre bruk av antibiotika", "Kan gi mindre utslipp per liter melk", "Går raskere enn vanlig avl"], ["Dyrene kan få plager vi ikke ventet", "Dyr har egenverdi og er ikke maskiner", "Variasjonen i bestanden kan bli mindre", "Kan brukes til å presse dyrene hardere"]]
+];
+const FRITT = [
+  ["Bør genredigerte planter være lettere å få godkjent enn andre genmodifiserte planter i Norge?", "ett argument for og ett imot", "Genredigerte planter kan gjøres mer hardføre, slik at bonden sprøyter mindre. Endringen kan også være like liten som en naturlig mutasjon, og det taler for enklere regler. Mot dette står føre-var-prinsippet: plantene kan spre seg, og da er det vanskelig å angre. Forbrukere bør også få vite hva de kjøper. Jeg mener reglene kan bli enklere for små endringer, men at matvarene bør merkes, fordi folk da kan velge selv."],
+  ["Bør alle nyfødte få hele arvestoffet sitt undersøkt?", "hensynet til barnet", "En slik undersøkelse kan finne sykdommer som kan behandles tidlig, og det kan redde liv. Samtidig kan barnet ikke samtykke, og foreldrene kan få vite om en risiko som barnet selv helst ikke ville ha visst om. Mange svar er også usikre, for gener viser ofte bare risiko. Jeg mener at vi bør lete etter sykdommer som kan behandles, men vente med resten til barnet er gammelt nok til å bestemme selv."],
+  ["Bør det bli lov å endre gener som går i arv, for å fjerne en alvorlig sykdom i en familie?", "at endringen gjelder framtidige generasjoner", "Hvis metoden var trygg, kunne en familie bli kvitt en alvorlig sykdom for alltid. Det er et sterkt argument ut fra konsekvensene. Men i dag kan CRISPR kutte på feil sted, og feilen ville da gått i arv til mennesker som aldri har samtykket. Noen er også redde for at grensen flyttes fra sykdom til utseende. Jeg mener derfor at forbudet bør stå til metoden er mye tryggere og samfunnet har diskutert grensene."],
+  ["Bør politiet få søke etter slektninger av en gjerningsperson i slektsdatabaser på nettet?", "personvern og oppklaring", "Slike søk har løst gamle og alvorlige saker, og familien til offeret kan endelig få svar. Men den som sender inn DNA-et sitt for å finne slekt, avslører også noe om søsken og søskenbarn som aldri har samtykket. Mennesker uten skyld kan bli mistenkt. Jeg mener at det kan være riktig i de mest alvorlige sakene, hvis en domstol først sier ja og opplysningene slettes etterpå."]
+];
+lag({
+  id: "nfs-etikk", kap: "Bioteknologi", navn: "Etikk og bioteknologi", ikon: "⚖️", om: "Drøft etiske spørsmål om bioteknologi med fakta, verdier og argumenter.", lang: true, uprovd: true,
+  forklar: () => [
+    { t: "Vi **kan** endre gener. Betyr det at vi **bør** gjøre det? Naturvitenskapen kan fortelle hva som er mulig, og hva som trolig skjer. Den kan ikke alene si hva som er riktig. Da trenger vi etikk." },
+    { t: "Skill mellom tre slags påstander. **Fakta** kan undersøkes: «CRISPR kan kutte feil.» **Verdier** må begrunnes: «Det er galt å ta den risikoen.» **Regler** finner du i loven. Mange krangler fordi de blander dem.", f: FIG.fakta() },
+    { t: "Tre måter å tenke på. **Konsekvenser:** Hva gir best resultat for flest? **Plikter:** Finnes det noe vi aldri må gjøre, uansett nytte? **Føre var:** Når skaden kan bli stor og umulig å angre, bør vi være forsiktige, selv om vi er usikre." },
+    { t: "Spør alltid: **Hvem blir berørt?** Pasienten, foreldrene, barnet som ikke er født, samfunnet, dyrene og naturen. Kan de samtykke? Hvem tjener på det, og hvem bærer risikoen? Tegningen viser genredigering: endres et befruktet egg, går det i arv.", f: F.bilde("crispr", { utforsk: true }) },
+    { t: "Norge har **bioteknologiloven** (mennesker) og **genteknologiloven** (planter, dyr og mikroorganismer). Bioteknologiloven ble endret i 2020. Da ble blant annet eggdonasjon og assistert befruktning for enslige tillatt.", f: FIG.lov() },
+    { t: "**Eksempel, genredigert mat.** For: Planter kan tåle sykdom, så bonden sprøyter mindre. Endringen kan likne en naturlig mutasjon. Imot: Plantene kan spre seg, og få firmaer kan eie mye av frøene. EU vedtok enklere regler i 2026. Hva Norge skal gjøre, er et politisk spørsmål." },
+    { t: "**Eksempel, fosterdiagnostikk.** For: Foreldre får vite mer, og noen fostre kan få behandling. Imot: Noen frykter at mennesker med funksjonsvariasjoner blir sett på som mindre ønsket. Alle mennesker har samme verdi. Uenigheten handler om hvilke tester samfunnet skal tilby." },
+    { t: "Slik **drøfter** du: Si hva saken gjelder. Legg fram fakta med kilde. Gi det sterkeste argumentet på **begge** sider. Vei dem mot hverandre. Konkluder, og si hva som kunne fått deg til å skifte mening." },
+    { t: "**Husk:** Fakta sier hva vi kan, og verdier sier hva vi bør. Tenk på konsekvenser, plikter og føre var. Finn alle som blir berørt. To kloke mennesker kan være enige om alle fakta og likevel komme til ulike svar." }
+  ],
+  Q: `
+1 # Hva handler **etikk** om? # Hva som er riktig og galt # Hvordan celler deler seg|Hvor fort en metode virker|Hvilke gener vi har arvet # Naturvitenskap sier hva som er mulig. Etikk spør hva vi bør gjøre. # «Bør vi …?»
+1 # Hva betyr det å **samtykke**? # Å si ja frivillig, med god informasjon # Å gjøre det legen sier uten å spørre|Å skrive under på noe man ikke har lest|Å være den eldste i familien # Den som samtykker, kan også trekke seg. # Hva må du vite før du kan si ja?
+1 # Hvilken lov gjelder blant annet gentester og assistert befruktning av mennesker? # Bioteknologiloven # Genteknologiloven ~ Den gjelder planter, dyr og mikroorganismer.|Vegtrafikkloven|Matloven # Den er fra 2003 og ble endret i 2020. # Den andre loven handler om planter og dyr.
+1 # Hva er **føre-var-prinsippet**? # Å være forsiktig når skaden kan bli stor # Å gjøre alt så raskt som mulig|Å aldri prøve noe nytt i det hele tatt|Å la den som er eldst, få bestemme # Prinsippet brukes når kunnskapen er usikker, og skaden er vanskelig å rette opp. # Hva gjør du når du ikke vet nok?
+1 # Hvem kan **ikke** samtykke til en endring i et befruktet egg? # Barnet som skal bli født # Moren|Legen|Forskeren # Derfor er arvelige endringer ekstra vanskelige etisk. # Hvem finnes ikke ennå?
+2 # Hvilken av disse er en **verdipåstand**? # Det er galt å klone husdyr # Dolly ble født i 1996|PCR kopierer DNA|Kloning av mennesker er forbudt i Norge ~ Det er en regel du kan slå opp. # Den kan ikke måles, men må begrunnes. # Hvilken kan ikke sjekkes i et laboratorium?
+2 # Hvilken av disse er en **faktapåstand**? # CRISPR kan kutte på feil sted # Vi bør ikke redigere gener|Det er rettferdig at alle får gentest|Genredigering er umoralsk # Den kan undersøkes ved å lese DNA-et etterpå. # Hvilken kan sjekkes med et forsøk?
+2 # «Ett menneske må aldri brukes bare som middel for andre.» Hva slags etikk er dette? # Pliktetikk # Konsekvensetikk ~ Den ville spurt hva som gir best resultat.|Føre var|Statistikk # Regelen gjelder uansett hvor stor nytten er. # Gjelder det uansett resultat?
+2 # «Vi bør velge det som gir minst lidelse til sammen.» Hva slags etikk er dette? # Konsekvensetikk # Pliktetikk ~ Den ville spurt om noe er forbudt uansett.|Personvern|Pseudovitenskap # Her er det resultatet som teller. # Er det handlingen eller resultatet som avgjør?
+2 # Hva er regelen for forskning på befruktede egg i Norge? # Tillatt i inntil 14 dager # Forbudt i alle tilfeller|Tillatt uten noen grense|Tillatt i inntil ni måneder # Etterpå skal de ødelegges, og de kan ikke settes inn i en livmor. # Se i tabellen. # lov
+2 # Hvorfor er det forbudt i Norge å gentest barn under 16 år for sykdomsanlegg uten lege? # Barnet skal kunne velge selv senere # Barn har ikke gener før de er 16|Testene er for tunge å bære|Bare voksne kan bli syke # Loven gjør unntak når svaret gir behandling som hindrer eller minsker skade. # Hva hvis barnet ikke vil vite?
+3 # To personer er enige om at en metode redder liv, og at den av og til feiler. Likevel er den ene for og den andre imot. Hvorfor? # De veier hensynene ulikt # Den ene må ha misforstått alle fakta|Den ene lyver om resultatene|Etikk handler bare om følelser # Uenighet kan komme av ulike verdier, ikke bare av ulik kunnskap. # Er de uenige om fakta eller om hva som teller mest?
+3 # «Genmodifisert mat er farlig fordi det er unaturlig.» Hva er svakheten i argumentet? # Unaturlig er ikke det samme som farlig # Det bruker for mange fakta|Det er umulig å være imot genmodifisert mat|All mat er genmodifisert med CRISPR # Sterke argumenter imot finnes, for eksempel spredning og makt over frø. Dette er bare ikke et av dem. # Finnes det naturlige ting som er giftige?
+3 # «Alle som er imot genredigering, er redde for framtida.» Hva er galt med dette i en drøfting? # Det angriper personene, ikke grunnene # Det er for kort til å være et argument|Det inneholder en faktafeil om CRISPR|Det er galt å være uenig i en drøfting # Svar på det sterkeste argumentet til motparten. # Sier setningen noe om selve saken?
+3 # Et søskenpar er uenige: Den ene vil ta en gentest for en arvelig sykdom, den andre vil ikke vite. Hvorfor er saken vanskelig? # Svaret kan avsløre noe om begge # Bare den eldste kan ta en slik test|Tester virker ikke på søsken|Sykdommen smitter mellom dem # Søsken deler i snitt halvparten av genene. Retten til å vite møter retten til ikke å vite. # Hva har søsken til felles?
+3 # Hva er det **beste** argumentet for at genredigert mat skal merkes? # Forbrukere kan velge selv # Merking gjør maten sunnere|Merking gjør at genene blir borte|Merket mat smaker bedre # Et motargument er at merket kan skremme folk selv om maten er trygg. # Hva bruker kunden merket til?
+4 # En tenkt genterapi koster 20 millioner kroner og kan gjøre én person frisk. Hvilket etisk spørsmål handler dette mest om? # Hvordan fordele helsekroner rettferdig # Om DNA er en syre eller en base|Om pasienten har riktig blodtype|Om leger skal få mer fritid # Pengene kunne også hjulpet mange andre. Alvorlighet, nytte og kostnad veies i Norge mot hverandre. # Hva kunne pengene ellers blitt brukt til?
+4 # Tabellen viser reglene i Norge. Hva kan den **ikke** fortelle deg? # Om reglene er riktige # Hva som er forbudt|Hvor lenge forskning er lov|Når eggdonasjon ble lov # Loven sier hva som gjelder. Om den er god, må drøftes. # Er loven det samme som etikk? # lov
+4 # I 2018 fortalte en forsker i Kina at to barn var født etter at han hadde genredigert de befruktede eggene. Hvorfor reagerte nesten hele forskerverdenen? # Risikoen var stor og behovet lite # Fordi CRISPR ikke fantes da|Fordi barna ble født i feil land|Fordi forskeren ikke var lærer # Barna kunne vernes mot smitte på andre måter, metoden var utrygg, og endringene kan gå i arv. Forskeren ble dømt til fengsel. # Fantes det tryggere måter?
+4 # Hva er forskjellen på å bruke genteknologi til **behandling** og til **forbedring**? # Om målet er å rette en sykdom # Om det koster penger|Om det skjer på et sykehus|Om pasienten er over 18 # Grensen er uklar i praksis, og det er en del av diskusjonen. # Hva er målet med inngrepet?
+5 # Du skal drøfte om foreldre bør få velge kjønn på barnet. Hvilken disposisjon er best? # Fakta, begge sider, veiing, konklusjon # Konklusjon først, så bare grunner som støtter den|Din egen mening og et sitat du liker|En liste over alle ord om gener # I Norge er kjønnsvalg bare tillatt i særlige tilfeller med alvorlig arvelig sykdom. # Hva må med for at leseren skal kunne vurdere saken?
+5 # En rapport om en genredigert plante er betalt av firmaet som selger den. Hva er mest rimelig å gjøre? # Se på metoden og finn uavhengige studier # Forkaste rapporten uten å lese den|Stole på den, for firmaet kjenner planten best|Regne ut hva rapporten kostet # En interessekonflikt gjør ikke resultatet galt, men det må kontrolleres. # Hva styrker tilliten til et resultat?
+5 # Hva viser best at du har drøftet et etisk spørsmål **godt**? # Motparten kjenner seg igjen i argumentene # Du bruker så mange fremmedord som mulig|Du har funnet flest kilder som er enige med deg|Du slipper å ta stilling til saken # Da har du framstilt den andre siden rettferdig. Etterpå kan du fortsatt konkludere tydelig. # Hvordan vet du at du har vært rettferdig?`,
+  P: `
+1 # Fakta og verdier er to ulike ting # Fakta alene kan avgjøre hva som er riktig
+2 # Bioteknologiloven ble endret i 2020 # Bioteknologiloven kan aldri endres
+2 # Gode argumenter kan finnes på begge sider # I etikk har alltid bare den ene siden argumenter
+3 # Retten til ikke å vite er også et hensyn # Alle må få vite alt om genene sine
+4 # Noe kan være lovlig og likevel omdiskutert # Alt som er lovlig, er alle enige om
+5 # Man kan endre mening når ny kunnskap kommer # Å endre mening viser at man har drøftet dårlig`,
+  B: `
+1 # etikk # tenkning om hva som er rett og galt
+1 # samtykke # frivillig ja med nok informasjon
+2 # konsekvensetikk # resultatet avgjør hva som er riktig
+2 # pliktetikk # noen handlinger er rette eller gale uansett
+2 # føre var # være forsiktig når skaden kan bli stor
+3 # personvern # retten til å bestemme over egne opplysninger
+3 # interessekonflikt # når avsenderen har egne fordeler av et svar
+4 # egenverdi # verdi i seg selv, uten å være nyttig for andre
+4 # sorteringssamfunn # frykt for at noen mennesker velges bort`,
+  K: `
+2 # Slik drøfter du et etisk spørsmål. # Si hva spørsmålet gjelder|Legg fram fakta med kilder|Gi de beste argumentene på begge sider|Vei argumentene mot hverandre|Konkluder og begrunn
+4 # Slik går en ny genterapi fra idé til behandling. # Forskning på celler i laboratoriet|Forsøk på dyr|Små forsøk på mennesker som samtykker|Store forsøk med kontrollgruppe|Myndighetene vurderer om den kan brukes`,
+  Y: `
+2 # «Gir det best resultat?» er spørsmålet i [konsekvensetikk|pliktetikk]. «Er dette noe vi aldri må gjøre?» er spørsmålet i [pliktetikk|konsekvensetikk].
+3 # At CRISPR kan kutte feil, er en [faktapåstand|verdipåstand]. At risikoen er for stor, er en [verdipåstand|faktapåstand]. Begge trengs i en god [drøfting|måling].`,
+  S: [{ n: [1, 4], sp: "Fakta eller verdi?", k: ["Faktapåstand", "Verdipåstand"], hint: "Kan den undersøkes, eller må den begrunnes?", t: `
+0 # Insulin kan lages av bakterier
+0 # EU vedtok nye regler for genredigerte planter i 2026
+0 # Dolly var klonet fra en voksen sau
+0 # Eggdonasjon ble lov i Norge i 2021
+0 # En gentest kan gi usikre svar
+1 # Det er galt å eie gener
+1 # Foreldre bør få vite alt om fosteret
+1 # Dyr skal ikke brukes i forsøk
+1 # Alle har rett til å få vite hvem donoren er
+1 # Det er viktigst å redde flest mulig liv` },
+    { n: [2, 5], sp: "Hva slags tenkemåte er dette?", k: ["Konsekvenser", "Plikter", "Føre var"], hint: "Teller resultatet, handlingen eller usikkerheten mest?", t: `
+0 # Behandlingen hjelper flere enn den skader
+0 # Mindre sprøyting gir friskere natur
+0 # Til sammen blir færre barn syke
+1 # Ingen skal undersøkes uten å ha sagt ja
+1 # Mennesker må aldri lages som reservedeler
+1 # Vi må holde det vi lovet deltakerne
+2 # Vent, for vi kan ikke hente plantene tilbake
+2 # Vi vet for lite om hva som skjer om 50 år
+2 # Prøv i lukket drivhus før det settes ut` }],
+  X: [[1.6, 2, 5, r => { const a = r.av(FOR_IMOT), f = r.trekk(a[1], 3), i = r.trekk(a[2], 3); return { type: "sorter", sp: `Saken er **${a[0]}**. Er dette et argument for eller imot?`, kurver: ["For", "Imot"], ting: r.bland([...f.map(x => [x, 0]), ...i.map(x => [x, 1])]), losning: "Begge sidene har gode grunner. I en drøfting må du vise fram begge før du konkluderer.", hint: "Ville den som sier dette, stemt ja eller nei?" }; }],
+    [1.1, 3, 5, r => { const a = r.av(FOR_IMOT), s = r.hel(1, 2), t = r.av(a[s]), f = r.trekk(a[3 - s], 2), andre = r.av(FOR_IMOT.filter(x => x !== a)); return { type: "valg", sp: `Hvilket er et argument **${s === 1 ? "for" : "imot"}** ${a[0]}?`, svar: t, feil: [...f, r.av(andre[3 - s])], losning: `Det riktige taler ${s === 1 ? "for" : "imot"}. To av de andre taler ${s === 1 ? "imot" : "for"}, og det siste hører til en annen sak.`, hint: "Les hvert argument, og spør hva det støtter." }; }],
+    [.9, 4, 5, (r, n) => { const x = r.av(FRITT), b = r.av(["Bruk minst én faktaopplysning.", "Vis hvilken tenkemåte du bruker: konsekvenser, plikter eller føre var.", "Nevn hvem som blir berørt.", "Skriv også hva som kunne fått deg til å endre mening."]); return { type: "fri", sp: `**${x[0]}**\n\nDrøft kort, og ta med ${x[1]}. ${b}`, sjekk: ["Jeg har minst ett argument for og ett imot.", "Jeg skiller mellom fakta og verdier.", "Den andre siden er framstilt rettferdig.", "Jeg har en konklusjon med begrunnelse."], eksempel: x[2], min: n === 4 ? 40 : 50 }; }]],
+  V: { Q: 5 }
 });
 }
