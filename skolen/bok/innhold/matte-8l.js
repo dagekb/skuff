@@ -46,7 +46,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       D`I starten svinger det kraftig. Etter hvert legger det seg til ro rundt 0,61. Det kalles **de store talls lov**: Jo flere forsøk, desto nærmere kommer den relative frekvensen som regel den sanne sannsynligheten.
 
       Loven sier derimot *ikke* at tilfeldigheter jevner seg ut med vilje. Har du fått fire kron på rad, er sjansen for kron neste gang fortsatt $\frac{1}{2}$. Mynten husker ingenting. Det er de mange neste kastene som drukner de fire første.`,
-      { eks: D`Et lykkehjul har tolv like store felter: ett gult, tre blå og åtte hvite. Gult gir hovedpremie, blått gir en liten premie. Hva er sannsynligheten for å vinne *noe*? Omtrent hvor mange premier av hvert slag må de ha klare hvis hjulet skal snurres 240 ganger?`, f: HJUL(["gul", "", "", "bla", "", "", "bla", "", "", "bla", "", ""]), los: [
+      { eks: D`Et lykkehjul har tolv like store felter: ett gult, tre blå og åtte uten farge. Gult gir hovedpremie, blått gir en liten premie. Hva er sannsynligheten for å vinne *noe*? Omtrent hvor mange premier av hvert slag må de ha klare hvis hjulet skal snurres 240 ganger?`, f: HJUL(["gul", "", "", "bla", "", "", "bla", "", "", "bla", "", ""]), los: [
         D`Gunstige felter: $1+3=4$ av 12. Sannsynligheten er $\frac{4}{12}=\frac{1}{3}$.`,
         D`Hovedpremier: $\frac{1}{12}\cdot 240=20$. Små premier: $\frac{3}{12}\cdot 240=60$.`,
         D`Det er det vi *forventer*. Det kan bli 16 eller 25 hovedpremier, så det er lurt å ha noen ekstra.`] }
@@ -112,7 +112,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
         D`$I=120\cdot 150+13\,100=18\,000+13\,100=31\,100$ kr.`,
         D`Det mangler $36\,000-31\,100=4900$ kr.`,
         D`Lyset koster 10 800 kr, og $\frac{4900}{10\,800}\approx 0,454$. Får de bort 45,4 % av lysutgiftene, går det akkurat i null.`] },
-      { f: stang([{ navn: "Ut", d: [[10800, "lys", "gul"], [25200, "alt annet", "graa"]] }, { navn: "Inn", d: [[18000, "kontingent", "bla"], [9900, "utleie", "oransje"], [3200, "", "gronn"], [4900, "4900", "var(--kort)"]] }], { b: 460 }), t: "Budsjettet uten støtte. Den grønne delen er kafeen, og den hvite er det som mangler." },
+      { f: stang([{ navn: "Ut", d: [[10800, "lys", "gul"], [25200, "alt annet", "graa"]] }, { navn: "Inn", d: [[18000, "kontingent", "bla"], [9900, "utleie", "oransje"], [3200, "", "gronn"], [4900, "4900", "var(--kort)"]] }], { b: 460 }), t: "Budsjettet uten støtte. Den grønne delen er kafeen, og den siste, uten farge, er det som mangler." },
       D`«Eller 41 medlemmer til», sier Runa. «Før fredag.»
 
       Idris har regnet på alt annet også. Setter de opp prisen i kafeen, selger de mindre. Kutter de vedlikeholdet, går verktøyet i stykker, og da blir det dyrere neste år. Utleien står alt på det meste avtalen tillater. Uansett hvor han begynner, ender han på den samme linja i budsjettet: lyset. Der er pengene. Men et lys man trenger, kan man ikke skru av.
@@ -151,7 +151,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       O(5, D`Planlegg en undersøkelse på skolen om noe du lurer på. Skriv spørsmålet, hvem du vil spørre og hvordan de velges, hvilket mål på midten du vil bruke, og hvordan diagrammet skal se ut. Hva kan gå galt?`, D`Åpen oppgave. Se etter et tilfeldig utvalg, et spørsmål som ikke peker mot et bestemt svar, et mål som passer til tallene, og en akse som starter på 0.`)
     ] },
 /* ---------------------------------------------------------------- 12D */
-  { navn: "Siste uke", inn: [
+  { navn: "Siste uke", km: "KM13301 KM13305 KM13306", inn: [
       D`Her er alle elleve tallene, skrevet som rader i et bånd på 14 tråder:`,
       { f: vev(STOLPE.map(biter), { s: 24, tal: STOLPE }), t: "Hver fylt rute er en toerpotens i tallet til venstre." },
       D`«SE OPP», leser Marte. «Det er en advarsel! Men mot hva? Vevstolen er jo borte.»
@@ -165,7 +165,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
 
       Trekantene på tegningen er taket. Seks rader på tvers av hallen, hver med en skrå side og en loddrett. De loddrette sidene er av glass, og alle vender mot nord.`,
       { f: SNITT2(), t: "Over de grå platene er det et tak av seks trekanter. Lyset kommer inn gjennom de loddrette flatene." },
-      D`Resten finner de i kommunens arkiv. Fabrikken *hadde* vinduer, bare ikke i veggene. Vinteren 1973–74 ble olje dyrt over hele verden, og eierne ville spare på varmen. I 1974 la de grå plater under taket og hengte opp lamper i stedet. I 1996 lekket taket, og kommunen la nytt, med nytt og tettere glass. Ingen tenkte på platene. Fra gata er det umulig å se noe, for den rette langveggen dekker trekantene, og gavlen mot nord står rett ut i elva.
+      D`Resten finner de i kommunens arkiv. Fabrikken *hadde* vinduer, bare ikke i veggene. Vinteren 1973–74 ble olje dyrt over hele verden, og eierne ville spare på varmen. I 1974 hengte de grå plater under taket og satte opp lamper i stedet. I 1996 lekket taket. Kommunen, som eide bygget da, la et nytt med tettere glass. Ingen tenkte på platene. Fra gata er det umulig å se noe, for den rette langveggen dekker trekantene, og gavlen mot nord står rett ut i elva.
 
       Solveig vevde fem år under lamper. Den siste dagen vevde hun et bånd og skrev oppskriften på stolpen. Selve båndet henger fortsatt der hun bandt det: rundt en bjelke over platene. Bare den som alt har gjort det som står på båndet, får se det.`,
       { visste: D`Tak med rader av loddrette glassflater kalles sagtak, fordi de ligner tennene på en sag. De ble vanlige i engelske veverier på 1800-tallet. Glasset vender bort fra middagssola, altså mot nord her hos oss. Da blir lyset jevnt i hele rommet, uten blending og skarpe skygger.` },

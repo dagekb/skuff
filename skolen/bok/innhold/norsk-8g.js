@@ -216,7 +216,7 @@ Emine leste den høyt med alvorlig stemme og fikk hele bussen til å le. Hver fo
 
 **Fremmedord** er ord vi har lånt, og som fortsatt ser litt utenlandske ut. De har kommet i bølger: fra gresk og latin gjennom skole og vitenskap, fra fransk på 1700- og 1800-tallet, og fra engelsk i dag.`,
       { tab: [["Fra", "Ord", "Se etter"], ["fransk", "sjåfør, passasjer, garasje, restaurant, reportasje", "-sj-, -asje, -ør, stum t"], ["latin", "informasjon, argument, konsekvens, relevant", "-sjon, kon-, -ent, -ant"], ["gresk", "grammatikk, psykologi, demokrati, katastrofe", "ps-, -logi, -krati"], ["engelsk", "app, trend, podkast, å strømme", "ofte fornorsket"]] },
-      `Mange ord fikk norsk skrivemåte etter at de flyttet inn. *Chauffeur* ble *sjåfør*, og *bacon* kan skrives *beiken*. Andre har beholdt sin egen: *restaurant, design* og *pizza*. Det finnes ingen regel som dekker alle, men det finnes mønstre:
+      `Mange ord fikk norsk skrivemåte etter at de flyttet inn. *Chauffeur* ble *sjåfør*, og *bureau* ble *byrå*. Andre har beholdt sin egen: *restaurant, design* og *pizza*. Det finnes ingen regel som dekker alle, men det finnes mønstre:
 
 - Engelsk **-tion** og **-sion** blir **-sjon**: *situasjon, diskusjon, kommisjon*.
 - Fransk **-age** blir **-asje**: *garasje, reportasje, bagasje*.

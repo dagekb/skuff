@@ -90,8 +90,9 @@ Plantecellen har alt det dyrecellen har, og tre ting til. **Celleveggen** av cel
 Sopp er verken planter eller dyr. Soppcellene har kjerne og cellevegg, men veggen er av **kitin**, det samme stoffet som i skallet til en krabbe. De har ikke kloroplaster og må få næring utenfra. Gjær er sopp med én celle. I andre sopper sitter cellene på rekke i lange tråder.
 
 **Bakterien** er av et helt annet slag. Den er omtrent ti ganger mindre, og DNA-et ligger fritt i cytoplasmaet. Den har ingen kjerne og ingen mitokondrier. Til gjengjeld er den rask: Under gode forhold kan noen bakterier dele seg hvert tjuende minutt.`,
-    { rad: [{ f: F.bilde("soppcelle", { navn: true, anim: false }), t: "Soppcelle (gjær), 5–10 µm" }, { f: F.bilde("bakterie", { navn: true, anim: false }), t: "Bakterie, 1–5 µm" }] },
-    { tab: [["", "Dyr", "Plante", "Sopp", "Bakterie"], ["Cellekjerne", "ja", "ja", "ja", "nei"], ["Cellevegg", "nei", "cellulose", "kitin", "ja, andre stoffer"], ["Kloroplast", "nei", "ja", "nei", "nei"], ["Mito\u00ADkondrie", "ja", "ja", "ja", "nei"], ["Ribosom", "ja", "ja", "ja", "ja"]] },
+    { f: F.bilde("soppcelle", { navn: true, anim: false, maks: 380 }), t: "Soppcelle (gjær), 5–10 µm" },
+    { f: F.bilde("bakterie", { navn: true, anim: false, maks: 380 }), t: "Bakterie, 1–5 µm" },
+    { tab: [["", "Dyr", "Plante", "Sopp", "Bakterie"], ["Celle\u00ADkjerne", "ja", "ja", "ja", "nei"], ["Celle\u00ADvegg", "nei", "cellu\u00ADlose", "kitin", "ja*"], ["Kloroplast", "nei", "ja", "nei", "nei"], ["Mito\u00ADkondrie", "ja", "ja", "ja", "nei"], ["Ribosom", "ja", "ja", "ja", "ja"]], t: "* Veggen hos bakterier er av andre stoffer enn cellulose og kitin." },
     { visste: "Mitokondrier har sitt eget DNA og sin egen membran, og de deler seg på egen hånd inni cellen. De er på størrelse med bakterier. Forskerne mener at det er nettopp det de en gang *var*: For halvannen til to milliarder år siden tok en celle opp en bakterie uten å fordøye den. De to levde videre sammen. Kloroplastene har en lignende historie.", navn: "Gjesten som ble boende" },
     `### Form og oppgave
 

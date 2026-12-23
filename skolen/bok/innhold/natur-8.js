@@ -358,7 +358,8 @@ En **systematisk feil** slår ut like mye og samme vei hver gang. En vekt som vi
     `### Å lese av og skrive ned
 
 Les av med øyet i høyde med skalaen. Vann i et trangt glass bøyer seg opp langs kantene. Den buede flaten kalles en **menisk**, og du leser av i bunnen av den. Skriv alltid ned enheten med en gang, og skriv ned *alle* målingene, også dem som ser rare ut. En rar måling kan strykes bare når du vet hvorfor den er gal. Ellers må du si at den finnes.`,
-    { rad: [{ f: F.bilde("avlesing", { navn: true, anim: false }), t: "Les av i bunnen av menisken, med øyet i riktig høyde." }, { f: F.digitalvekt("52,4", { ting: "eple" }), t: "Siste siffer på en digital vekt er usikkert: 52,4 ± 0,1 g." }] },
+    { f: F.bilde("avlesing", { navn: true, anim: false, maks: 380 }), t: "Les av i bunnen av menisken, med øyet i riktig høyde." },
+    "På en digital vekt er det siste sifferet usikkert. Viser den 52,4 g, skriver du 52,4 ± 0,1 g.",
     `Tabeller viser tallene, og grafer viser mønsteret. Den uavhengige variabelen settes på den vannrette aksen og den avhengige på den loddrette. Skriv navn og enhet på begge. Sammenligner du ting som ikke har tall på aksen, bruker du søyler.
 
 Strekene i grafen under er **feilfelt**. De viser usikkerheten. En forskjell er bare til å stole på når den er tydelig større enn usikkerheten.`,

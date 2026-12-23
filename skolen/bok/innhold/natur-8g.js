@@ -99,7 +99,7 @@ En slik dal betyr at noe blir dratt fra hverandre. Heezen avviste det først som
 Når lava størkner, blir små magnetiske korn i den låst i retningen til jordas magnetfelt. Og feltet har snudd mange ganger. På 1960-tallet fant forskerne at havbunnen har striper med annenhver retning, og at stripene er *speilbilder* av hverandre på hver side av ryggen.`,
     { f: striper(), stor: true, t: "Magma (rødt) stiger opp under ryggen og størkner." },
     `Det er vanskelig å forklare på noen annen måte enn at ny havbunn blir laget midt på og skjøvet ut til begge sider. Så boret forskerne i havbunnen og målte alderen. Forutsigelsen var klar: Yngst ved ryggen, eldst lengst ute.`,
-    { f: alder(), t: "Forenklet etter målinger i Atlanterhavet." },
+    { f: alder(), t: "Forenklet. Slik ser mønsteret ut når forskere daterer havbunnen i Nord-Atlanteren." },
     { eks: "Bruk grafen til å finne hvor fort havbunnen har flyttet seg ut fra ryggen på én side.", los: ["**Les av:** 1000 km ut er havbunnen omtrent 100 millioner år.", "**Fart = strekning : tid:** 1000 km : 100 mill. år = 10 km per million år.", "**Gjør om:** 10 km = 1 000 000 cm. Delt på 1 000 000 år blir det 1 cm i året.", "**Begge sider:** Kontinentene kommer 2 cm lenger fra hverandre hvert år. Det er det samme som GPS viser i dag."] },
     `Der kom også kraften Wegener manglet. Det er ikke kontinentene som pløyer seg gjennom havbunnen. Havbunnen er *med*, og hele plata beveger seg.
 

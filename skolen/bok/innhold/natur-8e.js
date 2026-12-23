@@ -103,7 +103,7 @@ Med det du vet om massebevaring fra kapittel 3, kan du se at han manglet noe i r
 ### Treet er laget av luft
 
 Planter tar inn karbondioksid gjennom bladene og vann gjennom røttene. Med energien i lyset setter de sammen atomene til **glukose**, som er et sukker. Oksygen blir til overs.`,
-    { regel: "karbondioksid + vann → glukose + oksygen\n\n$$6\\,\\text{CO₂}+6\\,\\text{H₂O}\\;\\rightarrow\\;\\text{C₆H₁₂O₆}+6\\,\\text{O₂}$$\n\nReaksjonen trenger lys.", navn: "Fotosyntesen" },
+    { regel: "karbondioksid + vann → glukose + oksygen\n\n$$6\\,\\text{CO₂}+6\\,\\text{H₂O}\\rightarrow \\text{C₆H₁₂O₆}+6\\,\\text{O₂}$$\n\nReaksjonen trenger lys.", navn: "Fotosyntesen" },
     `Dette er en endoterm reaksjon. Energien fra lyset forsvinner ikke. Den blir lagret i glukosen, sammen med oksygenet den kan reagere med.
 
 Tell atomene: 6 karbon, 12 hydrogen og 18 oksygen på hver side. Alt karbonet i planten kommer fra lufta. Det gjelder også karbonet i gulrota du spiste i går, og dermed det meste av karbonet i deg.
@@ -120,7 +120,7 @@ Karbondioksid kommer inn gjennom **spalteåpninger** på undersiden. Når de st�
     `### Energien ut igjen
 
 Sukkeret er et lager, og lagre skal brukes. I mitokondriene reagerer glukosen med oksygen, og energien blir frigjort i en form cellen kan bruke. Det er **celleånding**.`,
-    { regel: "glukose + oksygen → karbondioksid + vann\n\n$$\\text{C₆H₁₂O₆}+6\\,\\text{O₂}\\;\\rightarrow\\;6\\,\\text{CO₂}+6\\,\\text{H₂O}$$\n\nReaksjonen frigjør energi.", navn: "Celleåndingen" },
+    { regel: "glukose + oksygen → karbondioksid + vann\n\n$$\\text{C₆H₁₂O₆}+6\\,\\text{O₂}\\rightarrow 6\\,\\text{CO₂}+6\\,\\text{H₂O}$$\n\nReaksjonen frigjør energi.", navn: "Celleåndingen" },
     { f: kretsgang(), stor: true },
     `Stoffene er de samme i begge likningene, bare med motsatt retning. Det er fristende å si at den ene er den andre baklengs. Men energien går ikke i ring. Den kommer inn som lys og går ut som arbeid og varme.`,
     { feil: "«Dyr har celleånding, og planter har fotosyntese.»", rett: "Planter har *begge deler*. Cellene i en plante trenger energi hele døgnet, også i røttene, der det er stummende mørkt. Celleånding går alltid. Fotosyntese går bare når det er lys." },

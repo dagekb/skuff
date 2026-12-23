@@ -113,7 +113,7 @@ BOKER["engelsk-8"].mer = [...(BOKER["engelsk-8"].mer || []), () => {
 
         **Synne:** Thank you. Is the weather always like this?
 
-        **Pharmacist:** No, no. Sometimes it's bad.`, "pharmacist = farmasøyt; pharmacy = apotek (USA: også drugstore); sore = sår, øm; swallow = svelge; fever = feber; cough = hoste /kåf/; allergic to = allergisk mot; ordinary = vanlig; cold = forkjølelse; plenty of = mye, nok; rest = hvile; pain = smerte; breathe = puste /brihdh/"),
+        **Pharmacist:** No, no. Sometimes it's bad.`, "pharmacist = farmasøyt; pharmacy = apotek (USA: også drugstore); sore = sår, øm; swallow = svelge; fever = feber; cough = hoste /kåff/; allergic to = allergisk mot; ordinary = vanlig; cold = forkjølelse; plenty of = mye, nok; rest = hvile; pain = smerte; breathe = puste /brihdh/"),
         { f: kroppen(), t: "Kroppsdeler du trenger når du skal forklare hvor det gjør vondt." },
         "### Fire ord for vondt\n\nNorsk klarer seg med «vondt». Engelsk velger ord etter hva slags setning du lager.\n\n- <**hurt**> er et verb: <My knee **hurts**.> <It **hurts** when I swallow.>\n- <**pain**> er et substantiv: <I've got a **pain** in my chest.>\n- <**-ache**> /eik/ settes etter kroppsdelen: <headache, toothache, stomach ache, earache>\n- <**sore**> er et adjektiv: <a **sore** throat, **sore** legs>",
         Feil("<I have pain in my head. I have broken my leg in Friday and it pains.>", "<I've got a **headache**. I **broke** my leg **on** Friday, and it **hurts**.>\n\n<Pain> brukes ikke som verb når noe gjør vondt."),

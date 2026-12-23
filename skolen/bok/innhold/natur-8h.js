@@ -92,7 +92,9 @@ Systemet har alle delene fra forrige delkapittel: en sensor, en sender, et signa
     `### Begynn med hva den skal gjøre
 
 Skriv systemet med vanlige ord først. Hva skal måles? Hvor ofte? Hva skal sendes? Hva skal mottakeren gjøre? Først når det er klart, lager du programmet.`,
-    { rad: [{ f: F.kode(["SENDER", "radiogruppe = 8", "gjenta for alltid:", "    lys = lysnivå", "    send lys", "    vent 1 sekund"]), t: "Måler og sender" }, { f: F.kode(["MOTTAKER", "radiogruppe = 8", "når tall kommer:", "    vis tallet", "    hvis tall < 40:", "        spill tone"]), t: "Tar imot og varsler" }] },
+    { f: F.kode(["SENDER", "radiogruppe = 8", "gjenta for alltid:", "    lys = lysnivå", "    send lys", "    vent 1 sekund"]) },
+    { f: F.kode(["MOTTAKER", "radiogruppe = 8", "når tall kommer:", "    vis tallet", "    hvis tall < 40:", "        spill tone"]) },
+    "Det første programmet måler og sender. Det andre tar imot og varsler.",
     `Dette er ikke skrevet i ett bestemt språk. Du kan lage det med blokker eller i Python, og rekkefølgen blir den samme. Legg merke til tre ting:
 
 - **Variabelen** «lys» er en merkelapp på det siste målte tallet.

@@ -52,7 +52,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       O(2, D`Bruk temperaturgrafen i starten av delkapitlet. Hvor varmt var det klokka 18? Når var det varmest? Omtrent hvor lenge var det over 12 grader?`, D`15 grader. Mellom klokka 14 og 16. Fra klokka 10 til omtrent halv åtte om kvelden, altså rundt 9 og en halv time.`),
       O(2, abc(D`Er $y$ en funksjon av $x$? Begrunn.`, "x: 1, 2, 3, 4. y: 5, 5, 5, 5", "x: 1, 2, 2, 3. y: 4, 5, 7, 8"), svar("Ja. Hver $x$ har én $y$. At alle er like, er lov.", "Nei. $x=2$ gir både 5 og 7.")),
       O(3, D`Skriv opp hvilke verdier $x$ kan ha: $x$ er antall minutter siden en tank på 60 liter begynte å tømmes med 5 liter i minuttet, og $y$ er vannet som er igjen.`, D`Alle tall fra og med 0 til og med 12: $0\leq x\leq 12$. Etter 12 minutter er tanken tom.`),
-      O(4, D`Grafen viser vannhøyden i et badekar i centimeter. Tiden er i minutter. Fortell historien, og ta med minst fem ting som skjer.`, D`Vannet fylles i 8 minutter, til 16 cm. Kranen skrus av, og ingenting skjer på 3 minutter. Så setter noen seg oppi, og vannet stiger til 24 cm. Etter 12 minutter i badet reiser personen seg, og vannet synker til 16 cm igjen. Til slutt tas proppen ut, og karet er tomt etter 6 minutter.`, { bred: true, f: graf({ x: [0, 32], y: [0, 28], stegY: 4, steg: 4, h: 230, b: 420, xnavn: "min", ynavn: "cm", f: [{ f: knekk(KAR), farge: "bla", til: 31 }] }) }),
+      O(4, D`Grafen viser vannhøyden i et badekar i centimeter. Tiden er i minutter. Fortell historien, og ta med minst fem ting som skjer.`, D`Vannet fylles i 8 minutter, til 16 cm. Kranen skrus av, og ingenting skjer på 3 minutter. Så setter noen seg oppi, og vannet stiger til 24 cm. Etter 12 minutter i badet reiser personen seg, og vannet synker til 16 cm igjen. Til slutt tas proppen ut, og karet er tomt etter 6 minutter.`, { bred: true, f: graf({ x: [0, 36], y: [0, 28], stegY: 4, steg: 4, h: 230, b: 420, xnavn: "min", ynavn: "cm", f: [{ f: knekk(KAR), farge: "bla", til: 31 }] }) }),
       O(4, D`Tegn en graf som viser høyden på et flagg over bakken mens det heises. Tegn en for en som drar jevnt i tauet, og en for en som drar i rykk. Forklar forskjellen.`, D`Jevnt: en rett linje oppover og så vannrett. I rykk: en trapp med korte, bratte stykker (drar) og vannrette stykker (flytter hendene).`),
       O(5, D`Finn på en situasjon der $y$ er en funksjon av $x$, men $x$ ikke er en funksjon av $y$. Forklar hvorfor.`, D`For eksempel temperaturen i hallen: Hvert klokkeslett har én temperatur, men 15 grader hører til to klokkeslett. Eller kvadratet av et tall: 9 kommer fra både 3 og $-3$.`)
     ] },
@@ -60,7 +60,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
   { navn: "Lineære funksjoner", ferd: ["m8-linear"], antall: [1, 1, 0, 1, 1], inn: [
       D`Prisen for hallen er $K=250t+400$. Lag en tabell, sett hvert par inn som et punkt, og se hva som skjer.`,
       { tab: [["t", "0", "1", "2", "3", "4"], ["K", "400", "650", "900", "1150", "1400"]] },
-      { f: graf({ x: [0, 6], y: [0, 2000], stegY: 500, h: 260, b: 420, xnavn: "timer", ynavn: "kr", f: [{ f: x => 250 * x + 400, farge: "bla" }], punkt: [0, 1, 2, 3, 4].map(x => ({ x, y: 250 * x + 400, farge: "bla" })) }), t: "Punktene ligger på en rett linje." },
+      { f: graf({ x: [0, 6], y: [0, 2000], stegY: 500, h: 180, b: 420, xnavn: "timer", ynavn: "kr", f: [{ f: x => 250 * x + 400, farge: "bla" }], punkt: [0, 1, 2, 3, 4].map(x => ({ x, y: 250 * x + 400, farge: "bla" })) }), t: "Punktene ligger på en rett linje." },
       D`Punktene ligger på en rett linje, og det er ingen tilfeldighet. For hver time bortover går vi like mye opp, 250 kr, hver eneste gang. Når trinnene er like, blir trappa rett. En slik funksjon kalles **lineær**.`,
       { regel: D`En **lineær funksjon** kan skrives
 
@@ -68,17 +68,17 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
 
         - $b$ er **konstantleddet**. Det er verdien når $x=0$, og der krysser linja $y$-aksen.
         - $a$ er **stigningstallet**. Så mye endrer $y$ seg når $x$ øker med 1.`, navn: "Lineær funksjon" },
-      { rad: [{ f: graf({ x: [-3, 3], y: [-4, 6], b: 270, h: 300, f: [{ f: x => 2 * x + 3 }, { f: x => 2 * x }, { f: x => 2 * x - 3 }] }), t: D`Samme $a=2$, og $b$ er 3, 0 og $-3$.` }, { f: graf({ x: [-3, 3], y: [-4, 6], b: 270, h: 300, f: [{ f: x => 2 * x + 1 }, { f: x => .5 * x + 1 }, { f: x => -x + 1 }] }), t: D`Samme $b=1$, og $a$ er 2, $0,5$ og $-1$.` }], t: "Endrer du b, flyttes linja opp eller ned. Endrer du a, blir den brattere eller slakere. Er a negativ, går den nedover." },
-      { eks: D`Tegn grafen til $y=2x-1$ uten å lage en hel tabell.`, f: graf({ x: [-3, 4], y: [-5, 6], b: 330, h: 330, f: [{ f: x => 2 * x - 1, farge: "bla" }], punkt: [{ x: 0, y: -1, farge: "rod" }, { x: 1, y: 1, farge: "rod" }, { x: 3, y: 5, farge: "gronn" }], linje: [{ x1: 0, y1: -1, x2: 1, y2: -1, farge: "oransje" }, { x1: 1, y1: -1, x2: 1, y2: 1, farge: "oransje" }] }), los: [
-        D`$b=-1$: Sett et punkt der linja krysser $y$-aksen, i $(0,\,-1)$.`,
-        D`$a=2$: Gå 1 til høyre og 2 opp. Da er du i $(1,\,1)$.`,
-        D`Trekk linja gjennom dem. **Kontroll med et tredje punkt:** $x=3$ gir $y=5$, og $(3,\,5)$ ligger på linja.`] },
+      { rad: [{ f: graf({ x: [-3, 3], y: [-4, 6], b: 270, h: 262, f: [{ f: x => 2 * x + 3 }, { f: x => 2 * x }, { f: x => 2 * x - 3 }] }), t: D`Samme $a=2$, og $b$ er 3, 0 og $-3$.` }, { f: graf({ x: [-3, 3], y: [-4, 6], b: 270, h: 262, f: [{ f: x => 2 * x + 1 }, { f: x => .5 * x + 1 }, { f: x => -x + 1 }] }), t: D`Samme $b=1$, og $a$ er 2, $0,5$ og $-1$.` }], t: "Endrer du b, flyttes linja opp eller ned. Endrer du a, blir den brattere eller slakere. Er a negativ, går den nedover." },
       { eks: D`Ligger punktet $(4,\,9)$ på linja $y=3x-2$?`, los: [
         D`Punktet har $x=4$ og $y=9$. Sett inn $x$: $3\cdot 4-2=10$.`,
         D`Linja er på 10, ikke på 9. Punktet ligger rett *under* linja.`] },
       { eks: D`Hvor krysser linja $y=-3x+12$ de to aksene?`, los: [
         D`$y$-aksen: Der er $x=0$, og da er $y=12$. Punktet er $(0,\,12)$.`,
         D`$x$-aksen: Der er $y=0$. Løs $-3x+12=0$, som gir $x=4$. Punktet er $(4,\,0)$.`] },
+      { eks: D`Tegn grafen til $y=2x-1$ uten å lage en hel tabell.`, f: graf({ x: [-3, 4], y: [-3, 6], b: 330, h: 250, f: [{ f: x => 2 * x - 1, farge: "bla" }], punkt: [{ x: 0, y: -1, farge: "rod" }, { x: 1, y: 1, farge: "rod" }, { x: 3, y: 5, farge: "gronn" }], linje: [{ x1: 0, y1: -1, x2: 1, y2: -1, farge: "oransje" }, { x1: 1, y1: -1, x2: 1, y2: 1, farge: "oransje" }] }), los: [
+        D`$b=-1$: Sett et punkt der linja krysser $y$-aksen, i $(0,\,-1)$.`,
+        D`$a=2$: Gå 1 til høyre og 2 opp. Da er du i $(1,\,1)$.`,
+        D`Trekk linja gjennom dem. **Kontroll med et tredje punkt:** $x=3$ gir $y=5$, og $(3,\,5)$ ligger på linja.`] },
       D`### Når tallene er store, små eller brøker
       Er stigningstallet en brøk, slipper du å gå 1 bortover. I $y=\frac{2}{3}x+1$ går linja 2 opp når du går 3 bort, for $3\cdot\frac{2}{3}=2$. Slik treffer du hjørnene i rutenettet, og tegningen blir nøyaktig.
 
@@ -132,8 +132,8 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
 /* ---------------------------------------------------------------- 8D */
   { navn: "Fire måter å vise det samme på", ferd: ["m8-representasjoner"], antall: [0, 0, 1, 1, 0], inn: [
       D`Den samme funksjonen kan vises som en situasjon, en tabell, en graf og en formel. Ingen av dem er den riktige. De er gode til hver sin ting, og ofte får du én av dem og trenger en annen. En kunde gir deg situasjonen. En maskin vil ha formelen. Den som skal bestemme noe, vil helst se grafen.`,
-      { f: FIRE, t: "Du skal kunne gå fra hver av dem til hver av de andre." },
       { tab: [["Måte", "God til"], ["Situasjon", "å fortelle hva tallene betyr"], ["Tabell", "å slå opp bestemte verdier, og oppdage mønster"], ["Graf", "å se hele utviklingen, og sammenligne"], ["Formel", "å regne ut hva som helst, også langt fram"]] },
+      { f: FIRE, t: "Du skal kunne gå fra hver av dem til hver av de andre." },
       { eks: D`**Fra tabell til formel.** Er dette lineære funksjoner? Finn i så fall formelen.`, f: tabell([["x", "0", "1", "2", "3"], ["A", "80", "65", "50", "35"], ["B", "3", "6", "12", "24"]]), los: [
         D`A minker med 15 hver gang: $a=-15$. Startverdien er 80: $b=80$. Formelen er $y=-15x+80$.`,
         D`B øker med 3, 6 og 12. Økningen er ikke den samme, så B er ikke lineær. (Tallene dobles hver gang, som bakteriene i kapittel 2.)`] },
