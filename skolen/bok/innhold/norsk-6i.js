@@ -43,7 +43,7 @@ Så gjorde jeg det jeg minst av alt ville: Jeg gikk ned i stua og sa det til mam
         inn: [
           { f: spredning(), t: "Det tar ett sekund å dele. Etter noen få runder er meldingen hos folk du aldri har møtt." },
           `Hva gikk galt? Teodor løy ikke, og han var ikke slem. Men han hoppet over tre spørsmål som tar ti sekunder.`,
-          { regel: "**Er det sant**, og er det *hele* sannheten?\n\n**Er det vennlig?** Kan noen bli lei seg eller komme i fare?\n\n**Ville jeg sagt det høyt** til den det gjelder, med læreren og bestemor i rommet?\n\nEr ett av svarene nei: Vent.", navn: "Tre spørsmål før du sender" },
+          { regel: "**Er det sant**, og er det *hele* sannheten?\n\n**Er det vennlig og trygt?** Ingen skal bli lei seg eller komme i fare.\n\n**Ville jeg sagt det høyt** til den det gjelder, med læreren og bestemor i rommet?\n\nEr ett av svarene nei: Vent.", navn: "Tre spørsmål før du sender" },
           `*Kom til elva* var ikke hele sannheten. Folk skulle komme til *Folkets Hus*, og ingen skulle være ved elva. Han hadde glemt at leserne ikke visste det han visste.
 
 Slik ble den nye meldingen:`,
@@ -63,7 +63,7 @@ Hovedregelen er enkel: **Spør først.** Den som er på bildet, bestemmer, også
           O(1, "Still de tre spørsmålene. Bør meldingen sendes?\n\na) «Jeg hørte at Even ble kastet ut av laget 😂»\n\nb) «Øvingen er flyttet til klokka 16. Ingvild sa det nå.»", "a) Nei. Du vet ikke om det er sant, og det er ikke vennlig. b) Ja. Det er sant, du har en kilde, og det er nyttig."),
           O(2, "Gjør meldingene tydeligere og vennligere uten å forandre innholdet.\n\na) «HVOR ER DU???»\n\nb) «Nei.» (svar på om du blir med på kino)", "Eksempler: a) «Hei! Vi står utenfor kinoen. Er du på vei?» b) «Så hyggelig at du spurte! Jeg kan ikke i dag, men kanskje på søndag?»", { linjer: 3 }),
           O(3, "Teodor sier at det var tre feil i den første meldingen. Finn dem. Tenk på sted, tegn og hva han lot være å si.", "Eksempler: Han skrev feil sted (*til elva* i stedet for Folkets Hus). Han brukte store bokstaver og mange utropstegn, så det virket som en ordre om å skynde seg. Han sa ikke at elveleiet er farlig og sperret.", { linjer: 4 }),
-          O(4, "Nettsiden fra oktober skriver fortsatt at stykket er laget av «sagmester Einar Lund». Skriv en høflig melding til dem på fire–fem setninger. Si hva som er feil, hva som er riktig, og hvordan dere vet det.", "Eksempel: Hei! Dere skriver at «Da fossen tidde» er laget av Einar Lund. Det stemmer ikke. Forfatteren het Elna Lund og arbeidet på bruket. Det vet vi fra et brev fra datteren hennes og fra Åsta Bakken, som spilte i stykket. Vil dere rette det? Vi sender gjerne bilder av brevene.", { linjer: 6 }),
+          O(4, "Nettsiden fra oktober skriver fortsatt at stykket er laget av «sagmester Einar Lund». Skriv en høflig melding til dem på fire–fem setninger. Si hva som er feil, hva som er riktig, og hvordan dere vet det.", "Eksempel: Hei! Dere skriver at «Da fossen tidde» er laget av Einar Lund. Det stemmer ikke. Forfatteren het Elna Lund og arbeidet på bruket. Det vet vi fra et brev fra datteren hennes og fra Åsta Bakken, som spilte i stykket. Vil dere rette det? Vi sender gjerne bilder av brevene.", { linjer: 4, bred: true }),
           O(5, "Tenk deg at noen har delt et bilde av deg som du ikke liker. Skriv ned hva du ville gjort den første timen, steg for steg. Hvem ville du snakket med, og hva ville du skrevet til den som delte?", "Et forslag: 1. Ta et skjermbilde, så du kan vise hva som skjedde. 2. Si det til en voksen. 3. Skriv rolig: «Jeg vil ikke at det bildet skal ligge der. Kan du ta det bort nå?» 4. Be de som har delt, gjøre det samme. 5. Få hjelp av skolen eller slettmeg.no hvis det ikke blir borte.", { linjer: 7 })
         ]
       },
@@ -115,7 +115,7 @@ En datamaskin kunne ha skrevet det rettere. Men ingen ville ha grått av det.
 
 Du trenger begge deler: en **håndskrift** andre kan lese, og **flyt på tastaturet**. De er gode til ulike ting.`,
           { tab: [["Hånd", "Tastatur"], ["Notater mens noen snakker", "Lange tekster som skal rettes"], ["Tankekart, skisser og stikkord", "Tekster flere skriver på sammen"], ["Kort, brev og navnelapper", "Det mange skal lese"], ["Når du skal *huske*", "Når du skal *flytte og endre*"]] },
-          `Hvorfor husker mange bedre det de har skrevet for hånd? En grunn er at hånda er for treg til å få med alt. Da må du velge hva som er viktig, og å velge er å tenke. Forskere ved NTNU i Trondheim har dessuten målt at flere deler av hjernen arbeider sammen når vi former bokstaver for hånd, enn når vi trykker på taster.
+          `Hvorfor husker mange bedre det de har skrevet for hånd? En grunn er at hånda er for treg til å få med alt. Da må du velge hva som er viktig, og å velge er å tenke. I 2024 kom det dessuten en undersøkelse fra NTNU i Trondheim. Forskerne målte hjernen til studenter mens de skrev. Flere deler av hjernen arbeidet sammen når de formet bokstavene for hånd, enn når de brukte tastatur.
 
 ### En skrift som virker
 Den trenger ikke være pen. Den må være *lesbar*. Tre ting avgjør det meste:
@@ -137,13 +137,13 @@ Den femte runden berget dem. Lamin leste høyt fra arket og stoppet. «Det står
 
 Det sto det på plakaten fra 1952 også. Men de visste mer nå. De ringte Marja og spurte hva hun ville. Så rettet de, og ingen tok sjansen på en skrift som ikke hadde alle bokstavene:`,
           { f: F.ark("**DE SOM SKULLE SPILT I 1952**\n\nNattvakten: Johan Moan\n\nKjøpmannen: Halfdan Brekke\n\nGamla: **Niillas Ánne** (Anne Nilsen)\n\nIngeniøren: Henning Krogh\n\nJenta: Åsta Bakken, som er her i kveld\n\nDen sjette rollen: *Fossen*", { tittel: "Program, side 2", farge: "rod" }) },
-          { eks: "Hvordan skrive *Á, ä* og *ö* på et norsk tastatur?", los: ["Finn tasten med aksent (´ og `) og tasten med de to prikkene (¨).", "Trykk aksenttasten først. Da skjer det ingenting. Den venter.", "Skriv så bokstaven: ´ og A gir **Á**. ¨ og o gir **ö**.", "På nettbrett og telefon holder du fingeren på bokstaven til det kommer flere å velge mellom.", "Å skrive navnet til noen riktig er ikke pirk. Det er å vise at du vet hvem de er."] },
+          { eks: "Hvordan skrive *Á, ä* og *ö* på et norsk tastatur?", los: ["Finn tasten med aksent (´ og `) og tasten med de to prikkene (¨).", "Trykk aksenttasten først. (På mange PC-er må du holde nede *AltGr* for å få ´.) Da skjer det ingenting. Den venter.", "Skriv så bokstaven: ´ og A gir **Á**. ¨ og o gir **ö**.", "På nettbrett og telefon holder du fingeren på bokstaven til det kommer flere å velge mellom.", "Å skrive navnet til noen riktig er ikke pirk. Det er å vise at du vet hvem de er."] },
           { feil: "Mange leser korrektur på skjermen rett etter at de er ferdige, og finner ingenting.", rett: "Hjernen leser det du *mente* å skrive. Lur den: Vent til neste dag, skriv ut, bytt skrift, eller les baklengs setning for setning. Les høyt, så hører du ord som mangler." }
         ],
         oppg: [
           O(1, "Hånd eller tastatur? Velg, og gi en grunn.\n\na) stikkord mens du intervjuer noen\n\nb) en fortelling på fire sider\n\nc) et kort til en som er syk", "Eksempler: a) Hånd, for det går stille, og du kan se på den du snakker med. b) Tastatur, for den skal rettes mange ganger. c) Hånd, for det blir mer personlig.", { linjer: 3 }),
           O(2, "Hvilken finger tar tasten?\n\na) K\n\nb) S\n\nc) T\n\nd) Ø", "a) høyre langfinger b) venstre ringfinger c) venstre pekefinger d) høyre lillefinger"),
-          O(3, "Finn de fem feilene: *Vell kommen til premiæren! Stykke varer i to timer. Det blir pause etter annen akt. Ta på deg frakk, for det blir kalt.*", "Velkommen (ett ord med én l), premieren, stykket, andre akt, kaldt", { linjer: 3 }),
+          O(3, "Finn de fem feilene: *Vell kommen til premiæren! Stykke varer i to timer. Det blir pausse etter andre akt. Ta på deg frakk, for det blir kalt.*", "Velkommen (ett ord med én l), premieren, stykket, pause, kaldt", { linjer: 3 }),
           O(4, "Skriv det samme avsnittet på åtte linjer én gang for hånd og én gang på tastatur. Ta tida. Hva gikk fortest? Hvor gjorde du flest feil, og hvilke slags feil var det?", "Du vurderer selv. Mange gjør *skrivefeil* (feil tast) på maskin og *hopper over* ord eller endelser for hånd.", { linjer: 4 }),
           O(5, "Lag en plan for hvordan du kan bli bedre på *enten* håndskrift *eller* tastatur på tre uker. Hva skal du øve på hver dag, hvordan måler du, og hva gjør du når det blir kjedelig?", "Du vurderer selv. En god plan er liten nok til at du gjør den. Mål det samme første og siste dag, for eksempel hvor mange ord du skriver på to minutter, og hvor mange feil.", { linjer: 7 })
         ]
@@ -151,7 +151,7 @@ Det sto det på plakaten fra 1952 også. Men de visste mer nå. De ringte Marja 
       {
         navn: "Fjerde akt", ferd: [], km: "KM14181 KM14171", antall: 0,
         inn: [
-          `De hadde jo skrevet hver sin fjerde akt, i uke etter uke. I Teodors holdt Ingeniøren en tale på to sider. I Olines giftet Kjøpmannen seg. Lamins endte med en drøm, og Naylas med en ulv. Wiktorias var på polsk og norsk om hverandre. De hadde brukt over tre tusen ord.
+          `De hadde jo skrevet hver sin fjerde akt, i uke etter uke. I Teodors holdt Ingeniøren en tale på to sider. I Olines giftet Kjøpmannen seg. Lamins endte med en drøm, og Naylas med en ulv. Wiktorias var på polsk og norsk om hverandre, og Eskils var bare en liste over lyder. De hadde brukt over tre tusen ord.
 
 Mandagen før premieren la de alle arkene på scenegulvet og leste dem en siste gang. «De er gode», sa Ingvild.
 
@@ -189,7 +189,7 @@ Du skal skrive **din egen siste akt**. Ikke til dette stykket, men til noe *du* 
           O(2, "Stryk alle ordene som ikke trengs: *Det var helt sikkert og absolutt veldig mørkt der inne i det mørke rommet.*", "Eksempel: Det var mørkt i rommet."),
           O(3, "Skriv en replikk der noen er sint uten å si det. La en ting i rommet hjelpe til.", "Eksempel: «Nei da, det går helt fint», sa hun og satte koppen så hardt i bordet at fatet sprakk.", { linjer: 3 }),
           O(4, "Skriv et kort dialogutdrag med seks replikker og minst to pauser i sceneanvisningene. De to snakker om været, men leseren skal skjønne at det egentlig gjelder noe annet.", "Du vurderer selv. La en annen lese det og si hva det egentlig handlet om. Gjettet hen riktig, virket stillheten.", { linjer: 9 }),
-          O(5, "Skriv din egen siste akt eller siste side, 150–300 ord. Skriv den først så lang du vil. Stryk så en tredjedel. Legg de to utgavene ved siden av hverandre og skriv hva som ble borte, og hva som ble sterkere.", "Du vurderer selv med de tre punktene i regelen. Savnet du noe av det du strøk? Da kan det få komme inn igjen.", { linjer: 14 }),
+          O(5, "Skriv din egen siste akt eller siste side, 150–300 ord, i skriveboka eller på en datamaskin. Skriv den først så lang du vil. Stryk så en tredjedel. Legg de to utgavene ved siden av hverandre og skriv hva som ble borte, og hva som ble sterkere.", "Du vurderer selv med de tre punktene i regelen. Savnet du noe av det du strøk? Da kan det få komme inn igjen."),
           O(5, "Er det rett å legge en foss i rør for å lage strøm? Skriv åtte til tolv setninger der du tenker gjennom saken fra to sider. Du kan godt slutte uten å være sikker, men si hva du er i tvil om.", "Åpent svar. For: ren strøm til hus, sykehus og arbeidsplasser. Imot: naturen, dyrene, stedet folk er glad i. Å si hva man er i tvil om, og hvorfor, heter å *reflektere*. Det er ikke det samme som å ikke mene noe.", { linjer: 12 })
         ]
       },
@@ -231,14 +231,14 @@ Under står det ingenting.`,
           O(1, "Fakta, vurdering eller begrunnelse?\n\na) «Filmen varer i 94 minutter.»\n\nb) «Slutten er skuffende.»\n\nc) «Skurken gir seg uten at vi får vite hvorfor.»", "a) fakta b) vurdering c) begrunnelse (den forklarer hvorfor slutten skuffer)"),
           O(2, "Finn i anmeldelsen:\n\na) to ting som får ros\n\nb) to ting som får kritikk\n\nc) rådet til leseren", "a) for eksempel Ingeniøren, papirdukkene, lyset eller fjerde akt b) replikker som drukner i første akt, og den lange pausen c) Gå og se det, ta med lue og en du pleier å krangle med", { linjer: 3 }),
           O(3, "Hvorfor forteller ikke anmelderen hva som skjer i fjerde akt? Hvordan får hen likevel sagt at det er bra?", "Hen vil ikke ødelegge overraskelsen for andre. I stedet beskriver hen virkningen: at det ikke blir sagt et ord, og at mange voksne satt helt stille lenge.", { linjer: 3 }),
-          O(4, "Skriv en anmeldelse av noe du kjenner godt, for eksempel en bok, en film, et spill eller skolematen. Bruk alle fem delene i byggeplanen, 120–200 ord.", "Du vurderer selv. Sett strek under hver begrunnelse. Er det færre enn tre, trenger teksten mer.", { linjer: 13 }),
-          O(5, "Skriv anmeldelsen av *denne boka*. Hva virket, hva kunne vært bedre, og hvem ville du anbefalt den til? Begrunn med eksempler fra minst tre kapitler, og ikke røp hvem den sjette rollen er.", "Du vurderer selv. Klarte du å si noe om slutten uten å røpe den?", { linjer: 13 }),
+          O(4, "Skriv en anmeldelse av noe du kjenner godt, for eksempel en bok, en film, et spill eller skolematen. Bruk alle fem delene i byggeplanen, 120–200 ord. Lag stikkord her, og skriv i skriveboka eller på en datamaskin.", "Du vurderer selv. Sett strek under hver begrunnelse. Er det færre enn tre, trenger teksten mer.", { linjer: 5 }),
+          O(5, "Skriv anmeldelsen av *denne boka*. Hva virket, hva kunne vært bedre, og hvem ville du anbefalt den til? Begrunn med eksempler fra minst tre kapitler, og ikke røp hvem den sjette rollen er.", "Du vurderer selv. Klarte du å si noe om slutten uten å røpe den?", { linjer: 9 }),
           O(5, "Bla tilbake til svaret ditt på den aller siste oppgaven i brevkapittelet, der du skrev hva du trodde. Hvilke spor hadde du sett, og hvilket gikk deg forbi? Skriv hva du vil se etter neste gang du leser en tekst med en hemmelighet.", "Du vurderer selv. Mange overså sporene fordi de lette etter et *menneske*. Å oppdage hva du tok for gitt, er noe av det viktigste en leser kan lære.", { linjer: 6 })
         ]
       }
     ],
     samf: hefter(),
-    sam: ["Tre spørsmål før du sender: **Er det sant? Er det vennlig? Ville jeg sagt det høyt?** Går det galt, så rett opp på samme sted, og få hjelp.", "**Spør først** før du deler bilder av andre. Sletter du noe, kan andre likevel ha det.", "En **presentasjon** må ha en tydelig vei: fang, fortell hva, to–tre punkter, avslutt. Bruk stikkord, se opp, ta pauser.", "Hånda er god til å huske og velge, **tastaturet** til å rette og flytte. Korrektur leses best på papir og neste dag.", "**Stillhet er et virkemiddel.** Stryk det leseren kan finne ut selv.", "En **anmeldelse** forteller, vurderer og *begrunner*, og den gjelder arbeidet, ikke mennesket."]
+    sam: ["Tre spørsmål før du sender: **Er det sant? Er det vennlig og trygt? Ville jeg sagt det høyt?** Går det galt, så rett opp på samme sted, og få hjelp.", "**Spør først** før du deler bilder av andre. Sletter du noe, kan andre likevel ha det.", "En **presentasjon** må ha en tydelig vei: fang, fortell hva, to–tre punkter, avslutt. Bruk stikkord, se opp, ta pauser.", "Hånda er god til å huske og velge, **tastaturet** til å rette og flytte. Korrektur leses best på papir og neste dag.", "**Stillhet er et virkemiddel.** Stryk det leseren kan finne ut selv.", "En **anmeldelse** forteller, vurderer og *begrunner*, og den gjelder arbeidet, ikke mennesket."]
   }
 ]];
 }

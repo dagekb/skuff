@@ -209,7 +209,7 @@ Og se opp for bildene alle bruker: *hvit som snø, rød som blod, stille som en 
         ]
       },
       {
-        navn: "Fra stikkord til skildring", ferd: ["s6-skriv"], antall: [0, 1, 0, 1, 1],
+        navn: "Fra stikkord til skildring", ferd: ["s6-skriv"], antall: [0, 0, 0, 1, 1],
         inn: [
           `I et teaterstykke må publikum forstå hvor de er før noen har sagt et ord. Derfor starter hver akt med et **scenebilde**: et øyeblikk der ingenting skjer, og alt kan ses. En skildring gjør det samme. Du **stopper tida** og lar leseren se seg om.`,
           { tab: [["Fortelling", "Skildring"], ["Noe skjer. Tida går.", "Tida står nesten stille."], ["Så gikk vi inn, og så satte vi oss.", "Døra ga seg med et sukk. Støvet i lyset fra vinduet sto helt stille."], ["Leseren lurer på hva som skjer nå.", "Leseren står der sammen med deg."]] },
@@ -233,14 +233,16 @@ Hopper du fram og tilbake, blir leseren svimmel.`,
           O(1, "Fortelling eller skildring?\n\na) Lamin løp ned trappa, snublet og mistet lykta.\n\nb) Nederst i trappa luktet det jord. En dråpe hang under røret og ble tyngre.", "a) fortelling b) skildring"),
           O(2, "Skriv sju stikkord om et sted du kjenner godt. Minst fire av dem skal handle om andre sanser enn synet.", "Du vurderer selv. Eksempel fra et bakeri: varme mot ansiktet, bakepapir som krøller seg, søt gjær, klirring, mel i luftrøret, gul lampe, noen som nynner.", { linjer: 3 }),
           O(3, "Bruk stikkordene fra forrige oppgave til en skildring på fem til sju setninger. Velg en vei for øynene, og skriv hvilken du har valgt.", "Du vurderer selv med sjekklista. Les teksten høyt, og stryk den setningen du snubler i.", { linjer: 8 }),
-          O(4, "Skriv det samme stedet én gang til, tretti år senere. Alle er flyttet. Bare to ting fra den første teksten skal være igjen.", "Du vurderer selv. Virker den andre teksten sterkere fordi leseren husker den første? Da har du brukt et gjentak med vilje.", { linjer: 8 })
+          O(4, "Skriv det samme stedet én gang til, tretti år senere. Alle er flyttet. Bare to ting fra den første teksten skal være igjen. Skriv i skriveboka.", "Du vurderer selv. Virker den andre teksten sterkere fordi leseren husker den første? Da har du brukt et gjentak med vilje.")
         ]
       },
       {
         navn: "Dikt på scenen", ferd: ["l6-dikt"], km: "KM14176 KM14171", antall: [1, 0, 0, 1, 0],
         inn: [
-          `Nederst på side 4 i heftet har noen skrevet en linje med blyant: *Regn, regn, regn, regn.* Wiktoria kjente den igjen. Den er fra et dikt av **Sigbjørn Obstfelder**, fra den første boka hans, som kom i 1893. Han var 27 år og fra Stavanger, der de kan litt om temaet.`,
-          { les: "Regn", av: "Sigbjørn Obstfelder, fra «Digte» (1893). Rettskrivingen er gjort litt mer moderne.", dikt: true, tekst: `En er en, og to er to –
+          `Nederst på side 4 i heftet har noen skrevet en linje med blyant: *Regn, regn, regn, regn.* Wiktoria kjente den igjen. Den er fra «Regn» av **Sigbjørn Obstfelder**. Diktet står i den første boka hans, som kom i 1893. Da var han 27 år. Han var fra Stavanger, der de kan litt om temaet.
+
+Les diktet høyt. Les det så en gang til mens du trommer med to fingre i bordet. Merker du at det er vanskelig å lese det *langsomt*? Det er med vilje.`,
+          { les: "Regn", av: "Sigbjørn Obstfelder, 1893. Rettskrivingen er litt modernisert.", dikt: true, tekst: `En er en, og to er to –
 vi hopper i vann,
 vi triller i sand.
 Zik zak,
@@ -262,13 +264,11 @@ Zik zak,
 vi drypper på tak,
 tik tak,
 det regner i dag.` },
-          `Les det høyt. Så en gang til mens du trommer med to fingre i bordet. Merker du at det er vanskelig å lese det *langsomt*? Det er med vilje.
-
-**Rytmen** i et dikt kommer av at noen stavelser er tunge og andre er lette. **Rimet** gjør at ord henger sammen i lyd: *vann – sand, zik zak – tik tak, øsende – pøsende.* Og hvem er egentlig *vi* i diktet? Det er dråpene selv. Diktet **besjeler** regnet.`,
+          `**Rytmen** i et dikt kommer av at noen stavelser er tunge og andre er lette. **Rimet** gjør at ord henger sammen i lyd: *vann – sand, zik zak – tik tak, øsende – pøsende.* Og hvem er egentlig *vi* i diktet? Det er dråpene selv. Diktet **besjeler** regnet.`,
           { f: takt([[["En", 1], ["er", 0], ["en,", 1], ["og", 0], ["to", 1], ["er", 0], ["to", 1]], [["vi", 0], ["hop-", 1], ["per", 0], ["i", 0], ["vann", 1]]]), t: "Store sirkler er tunge stavelser. Første linje marsjerer. I den andre får vi to lette på rad, og da *hopper* den." },
           `### Et dikt som ikke rimer
 I den samme boka står et helt annet dikt. Slik begynner og slutter det:`,
-          { les: "Jeg ser (utdrag)", av: "Sigbjørn Obstfelder, fra «Digte» (1893). Rettskrivingen er gjort litt mer moderne.", dikt: true, tekst: `Jeg ser på den hvite himmel,
+          { les: "Jeg ser (utdrag)", av: "Sigbjørn Obstfelder, 1893. Rettskrivingen er litt modernisert.", dikt: true, tekst: `Jeg ser på den hvite himmel,
 jeg ser på de gråblå skyer,
 jeg ser på den blodige sol.
 
