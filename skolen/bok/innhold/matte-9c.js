@@ -161,7 +161,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       { feil: D`Hypotenusen er dobbelt så lang som kateten, så diagonalen i et kvadrat med side 10 er 20.`, rett: D`Det dobbelte gjelder bare trekanten med 30°, og bare den *korteste* kateten. I kvadratet er vinkelen 45°, og diagonalen er $10\cdot \sqrt{2}\approx 14,1$. Å gå om hjørnet er 20.` },
       D`Når lønner det seg å bruke de faste forholdene i stedet for Pytagoras? Når du kjenner én side og vinklene. Da har ikke Pytagoras nok å gå på, for den trenger to sider. Kjenner du to sider, er Pytagoras greiest. For andre vinkler enn disse trenger du sinus og cosinus, og dem lærer du på videregående. Fram til da kan du tegne i målestokk og måle.`
     ], oppg: [
-      O(1, D`I en 30-60-90-trekant er den korteste kateten 7 cm. Finn de andre sidene.`, D`Hypotenusen er 14 cm, og den lengste kateten er $7\cdot \sqrt{3}\approx 12,1$ cm.`),
+      O(1, D`I en 30-60-90-trekant er den korteste kateten 7 cm. Finn de andre sidene.`, D`Hypotenusen er 14 cm. Den andre kateten er $7\cdot \sqrt{3}\approx 12,1$ cm.`),
       O(1, D`Katetene i en 45-45-90-trekant er 5 cm. Finn hypotenusen.`, D`$5\cdot \sqrt{2}\approx 7,1$ cm`),
       O(2, D`En likesidet trekant har side 8 cm. Finn høyden og arealet.`, D`Høyden er $4\cdot \sqrt{3}\approx 6,9$ cm. Arealet er $\frac{8\cdot 6,93}{2}\approx 27,7$ cm².`),
       O(3, D`En akebakke er 60 m lang og har 30° helning. Hvor mange høydemeter er det? Hvor langt er den på et kart i 1 : 2000?`, D`30 høydemeter. Bortover er den $30\cdot \sqrt{3}\approx 52$ m, og det blir 2,6 cm på kartet. Kartet viser ikke de 60 meterne.`),
