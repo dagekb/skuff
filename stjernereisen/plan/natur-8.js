@@ -31,7 +31,7 @@ plan("natur", 8, {
     ["Nervesystemet, hormonene, rus og seksuell helse", 9],
     ["Å programmere modeller av noe i naturen", 9],
     ["Drivhuseffekten og klimaendringene i dybden", 10],
-    ["Immunforsvaret, vaksiner og valg som gjelder helsen", 10],
+    ["Valg som gjelder kropp og helse, og forskning på for eksempel vaksiner", 10],
     ["Miljøet når vi bruker energi, og dilemmaer om naturen", 10]
   ],
   kap: [

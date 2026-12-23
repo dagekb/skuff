@@ -30,7 +30,7 @@ bok("matte-5", { navn: "Matte 5", under: "Kort, lokkende undertittel", fag: ["ma
    - `feil`: misforståelsen mange har, og hvorfor den er gal
    - `tenk`: ett eller to spørsmål midt i teksten, der eleven må tenke før hen leser videre (med svar)
    - `visste`, `gjor`, `snakk`: når det gir noe. Fakta skal være sikre
-   - oppgavene kommer av seg selv fra ferdighetene: to på hver av de fem gradene (`antall` kan endres). Legg til egne (`oppg`) når papir gir bedre oppgaver enn skjermen: lengre regnestykker, tegne, konstruere, skrive, drøfte, forklare for noen. Egne oppgaver har `sp`, `grad` 1–5 og `svar` (eller `linjer` når eleven skriver fritt, gjerne med `svar: "For eksempel: …"`)
+   - oppgavene kommer av seg selv fra ferdighetene: to på hver av de fem gradene (`antall` kan endres). Legg til egne (`oppg`) når papir gir bedre oppgaver enn skjermen: lengre regnestykker, tegne, konstruere, skrive, drøfte, forklare for noen. Egne oppgaver har `sp`, `grad` 1–5 og `svar` (eller `linjer` når eleven skriver fritt, gjerne med `svar: "For eksempel: …"`). Deloppgaver skrives «a) … b) … c) …» i `sp`, så blir de en liste. Fra 5. trinn står oppgavene i to spalter: `bred: true` bare når en figur eller tabell ellers blir uleselig. Fra 8. trinn tegnes ikke skrivelinjer, for elevene skriver i egen bok
 5. **Sammendraget** (`sam`) er det eleven repeterer kvelden før prøven. **Ordlista** (`ord`) forklarer alle fagord med enkle ord: 5–15 ord for de minste, 30–80 ellers.
 
 ## Hvor mye

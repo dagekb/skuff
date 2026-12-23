@@ -19,10 +19,10 @@ plan("krle", 4, {
     "Forklare hvorfor alle er like mye verdt, og hva fordommer og rasisme er"
   ],
   ikke: [
-    ["Reformasjonen og hvorfor det finnes ulike kirker", 5],
+    ["Reformasjonen og hvorfor det finnes ulike kirker", 6],
     ["Mer om hver av verdensreligionene og om hvordan de oppsto", 5],
-    ["Norrøn og gresk mytologi", 6],
-    ["Holocaust og hva antisemittisme har ført til", 7]
+    ["Norrøn tro, og hvordan kristendommen kom til Norge", 5],
+    ["Holocaust og hva antisemittisme har ført til", 6]
   ],
   uten: {},
   kap: [

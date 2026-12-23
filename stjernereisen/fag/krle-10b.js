@@ -668,4 +668,148 @@ ser på regelen # pliktetikk # konsekvensetikk|dygdsetikk|nærhetsetikk
 gode egenskaper # dygdsetikk # pliktetikk|nærhetsetikk|konsekvensetikk
 møtet med den andre # nærhetsetikk # pliktetikk|dygdsetikk|konsekvensetikk`
 });
+/* ============================== DE STORE SPØRSMÅLENE ============================== */
+const EKS = { vekt: 3, omv: "Hvem passer dette til?", rader: { kierk: "Søren Kierkegaard", sartre: "Jean-Paul Sartre", beau: "Simone de Beauvoir", frankl: "Viktor Frankl", epiktet: "Epiktet", budd: "mange buddhister", job: "Jobs bok i Bibelen", isl: "mange muslimer", hindu: "mange hinduer" }, emner: [
+  { navn: "Svar på livets spørsmål", sp: x => `Hvilken tanke om livet passer til **${x}**?`, v: { kierk: "du blir deg selv gjennom valgene du tar, også når du er redd for å velge", sartre: "vi er født uten ferdig oppskrift og må selv bestemme hvem vi vil være", beau: "man fødes ikke som kvinne, man blir det gjennom det samfunnet venter", frankl: "et menneske kan holde ut nesten alt hvis det har noe å leve for", epiktet: "bry deg om det du kan styre, og godta det du ikke kan styre", budd: "alt forandrer seg, og vi lider mindre når vi slutter å klamre oss fast", job: "også gode mennesker kan rammes, og ingen skal si at det er deres egen feil", isl: "livet er en prøve fra Gud, og tålmodighet blir belønnet", hindu: "hver livsfase har sine plikter, og sjelen er på vei mot frigjøring" } },
+  { navn: "Hvem eller hva", par: "Hvem var de?", sp: x => `Hvem var **${x}**?`, v: { kierk: "en dansk filosof på 1800-tallet som også var kristen", sartre: "en fransk ateist som skrev om frihet på 1900-tallet", beau: "en fransk filosof som skrev boka *Det annet kjønn* i 1949", frankl: "en jødisk lege som overlevde konsentrasjonsleirene", epiktet: "en slave i Romerriket som ble fri og underviste i filosofi" } }
+] };
+Object.assign(FIG, {
+  lagene: () => F.flyt(["Jeg selv: hva jeg liker og velger", "Familien: språk, tradisjoner, forventninger", "Venner, skole og nett", "Samfunnet og verden"]),
+  styre: () => F.tabell([["Kan jeg styre det?", "Eksempel"], ["ja", "hva jeg sier, hvem jeg hjelper, hvor mye jeg øver"], ["delvis", "karakterer, vennskap, helse"], ["nei", "hvem som er foreldrene mine, været, hva andre tenker"]]),
+  svarene: () => F.tabell([["Hvorfor finnes lidelse?", "Eksempel på svar"], ["jødedom og kristendom", "Vi får ikke alltid et svar, men Gud er nær den som lider"], ["islam", "Det kan være en prøve som krever tålmodighet"], ["buddhisme", "Den hører livet til og kan mildnes ved å gi slipp"], ["hinduisme", "Karma: handlinger får følger, også fra tidligere liv"], ["humanisme", "Den har ingen hensikt, men vi kan hjelpe hverandre"]]),
+  feed: () => F.chat([["Mina", "Alle andre har det så bra på bildene sine"], ["Tuva", "Jeg tok 40 bilder før jeg la ut det ene"], ["Mina", "Så du hadde det ikke gøy?"], ["Tuva", "Joda. Etterpå. Uten mobilen"]]),
+  dagbok: () => F.kilde("Hjemme er jeg den norske. På skolen er jeg den tamilske. Hos mormor er jeg bare meg.", { slag: "Dagbok", hvem: "en 15-åring", tenkt: true })
+});
+tiende({
+  id: "kr10-livssporsmaal", navn: "De store spørsmålene", ikon: "🌌", om: "Identitet, frihet, mening, lidelse og død i et samfunn med mange svar.",
+  forklar: () => [
+    { t: "Hvem er jeg? Er jeg fri? Hvorfor skjer vonde ting? Slike spørsmål kalles **eksistensielle**, fordi de handler om det å *finnes*. De har ikke en fasit du kan slå opp. Likevel har religioner og filosofer tenkt på dem i tusenvis av år, og det går an å låne tankene deres.", f: F.bilde("livssyn", { utforsk: true }) },
+    { t: "**Identitet** er svaret på hvem du er, for deg selv og for andre. Noe får du: språk, familie, kropp. Noe velger du. Mange er flere ting på én gang, som norsk og tamilsk, muslim og fotballspiller. Når ulike miljøer venter ulike ting av deg, kalles det *krysspress*.", f: FIG.lagene() },
+    { t: "Er vi frie? **Sartre** mente at mennesket er dømt til å være fritt: Vi kan ikke skylde på gener, foreldre eller Gud. **Kierkegaard** skrev at friheten kan gi angst, som når du ser ned fra en høyde og skjønner at du *kan* hoppe. Andre mener at friheten er mindre enn vi tror. Fattigdom, kjønn og helse setter rammer. Det var **Beauvoirs** viktigste poeng.", f: FIG.styre() },
+    { t: "Hva med **meningen**? For mange troende er den gitt av noe større: Gud, dharma eller veien mot frigjøring. For andre er den noe vi skaper. **Viktor Frankl** overlevde konsentrasjonsleirene. Han la merke til at de som hadde noe å leve for, en person eller en oppgave, lettere holdt ut.", f: F.bilde("samtale", { utforsk: true }) },
+    { t: "**Lidelsen** er kanskje det vanskeligste. Hvis Gud er god og allmektig, hvorfor skjer det onde? Dette kalles *det ondes problem*. I Jobs bok i Bibelen mister en god mann alt. Vennene sier at han må ha gjort noe galt. Boka gir dem ikke rett. Mange troende sier i dag at vi ikke alltid får svar, men at vi kan være der for hverandre.", f: FIG.svarene() },
+    { t: "I dag møter vi mange svar samtidig, i klassen og på skjermen. Det kan gi frihet, og det kan gjøre det vanskelig å velge. Vi sammenligner oss også med folk som bare viser det beste. Går du med tunge tanker, er det klokt å si det til noen. Du kan ringe *116 111* eller Mental Helse på *116 123*. Begge er åpne hele døgnet.", f: FIG.feed() },
+    { t: "**Husk** når du skriver om eksistensielle spørsmål: Vis minst to svar fra ulike livssyn, forklar *hvorfor* de svarer som de gjør, og reflekter over hva svarene kan bety i hverdagen. Du trenger ikke å fortelle om ditt eget liv." }
+  ],
+  TAB: [EKS],
+  DEL: [{ g: "12", b: "samsara", k: "fodsel dod ny fri" }],
+  B: `eksistensiell # som handler om det å finnes og hva livet betyr
+identitet # opplevelsen av hvem man er
+krysspress # når ulike grupper venter motstridende ting av deg
+tilhørighet # følelsen av å høre til et sted eller i en gruppe
+fri vilje # evnen til å velge selv
+determinisme # tanken om at alt er bestemt på forhånd av årsaker
+skjebne # noe som er bestemt og ikke kan endres
+det ondes problem # spørsmålet om hvorfor en god Gud tillater lidelse
+eksistensialisme # filosofi om frihet, valg og ansvar for eget liv
+absurd # at vi søker mening i en verden som ikke svarer
+stoisisme # filosofi om å godta det man ikke kan styre
+angst hos Kierkegaard # svimmelheten vi kjenner når vi oppdager at vi er frie`,
+  T: [{ sp: "Hvilket eksistensielt tema handler dette om?", kurver: ["Identitet", "Frihet", "Mening", "Lidelse og død"], hva: ["handler om identitet", "handler om frihet", "handler om mening", "handler om lidelse og død"], vekt: 3.2, hint: "Handler det om hvem jeg er, hva jeg kan velge, hva jeg lever for, eller om sorg og tap?", ting: `0 # «Jeg føler meg norsk i Vietnam og vietnamesisk i Norge.» # Det handler om hvem hun er
+0 # «Er jeg den samme personen som da jeg var fem?» # Det handler om hva som gjør deg til deg
+0 # «Hvor mye av meg er det familien som har laget?» # Det handler om hvem man er og hvor det kommer fra
+0 # «På nettet er jeg en annen enn hjemme.» # Det handler om ulike sider av en person
+1 # «Kunne jeg ha valgt annerledes i går?» # Det handler om fri vilje
+1 # «Alle bestemmer over meg, men det er jeg som må ta ansvaret.» # Det handler om valg og ansvar
+1 # «Hvis hjernen styrer alt, er det da jeg som bestemmer?» # Det handler om determinisme # 2
+1 # «Skal jeg velge det jeg vil, eller det faren min håper på?» # Det handler om å velge selv
+2 # «Jeg tjener bra, men hva er poenget?» # Det handler om hva som gjør livet verdt noe
+2 # «Etter at jeg begynte å hjelpe til på sykehjemmet, føles dagene viktigere.» # Hun fant noe som gir mening
+2 # «Finnes det en plan med livet mitt?» # Det handler om meningen er gitt eller skapt
+2 # «Universet er enormt. Betyr det noe at jeg er her?» # Det handler om menneskets betydning
+3 # «Hvorfor ble akkurat hun syk?» # Det handler om hvorfor lidelse rammer
+3 # «Hvor er bestefar nå?» # Det handler om hva som skjer etter døden
+3 # «Kan noe godt komme ut av en krig?» # Det handler om lidelse
+3 # «Hvordan kan man leve når man vet at alt tar slutt?» # Det handler om døden` },
+  { sp: "Hvor kommer meningen fra, ifølge denne personen?", kurver: ["Den er gitt av noe større", "Vi skaper den selv"], hva: ["mener at meningen er gitt av noe større", "mener at vi skaper meningen selv"], fra: 2, vekt: 2.6, hint: "Finnes meningen allerede, eller må den lages?", ting: `0 # «Gud har en plan for hvert menneske.» # Meningen er lagt av Gud
+0 # «Jeg er født for å tjene Gud og følge hans vei.» # Meningen er gitt av Gud
+0 # «Dharma viser meg hvilke plikter jeg har i livet.» # Dharma er en orden som finnes fra før
+0 # «Jeg har et kall, og det kom ikke fra meg selv.» # Et kall er noe man får
+0 # «Målet er det samme for alle: å bli forent med det guddommelige.» # Målet er gitt
+1 # «Livet er et tomt ark, og det er jeg som skriver.» # Meningen lages av den enkelte
+1 # «Det finnes ingen oppskrift. Vi velger hva som er viktig.» # Slik tenkte Sartre
+1 # «Meningen med livet er den vi gir hverandre.» # Meningen skapes sammen
+1 # «Steinen ruller ned igjen, men jeg bestemmer hvordan jeg går.» # Det ligner på Camus om Sisyfos
+1 # «Universet bryr seg ikke. Derfor må vi gjøre det.» # Meningen kommer fra mennesker` }],
+  S: `1 # Eksistensielle spørsmål har ofte flere mulige svar. # Eksistensielle spørsmål har ett riktig svar som står i leksikonet.
+1 # En person kan ha flere tilhørigheter samtidig. # En person kan bare ha én identitet.
+2 # Sartre mente at mennesket må skape seg selv gjennom valg. # Sartre mente at Gud har bestemt hvem vi skal bli.
+2 # Jobs bok handler om en god mann som lider. # Jobs bok handler om en ond mann som blir straffet.
+2 # Buddhister legger vekt på at alt forandrer seg. # Buddhister mener at ingenting forandrer seg.
+3 # Det ondes problem gjelder særlig troen på en god og allmektig Gud. # Det ondes problem gjelder bare for ateister.
+3 # Krysspress oppstår når ulike grupper venter ulike ting av deg. # Krysspress oppstår når alle rundt deg er enige.
+3 # Både religiøse og ikke-religiøse kan finne mening i å hjelpe andre. # Bare religiøse mennesker kan finne mening i livet.
+4 # Ytre rammer som fattigdom kan gjøre det vanskeligere å velge fritt. # Alle mennesker har nøyaktig like mange valgmuligheter.
+4 # At flere svar finnes, betyr ikke at alle svar er like godt begrunnet. # Når folk er uenige om livets mening, er det ingen vits i å tenke.
+5 # Man kan reflektere godt uten å fortelle private ting om seg selv. # En god refleksjon må alltid handle om egne hemmeligheter.
+5 # Et svar kan være trøstende for én og sårende for en annen. # Et svar som trøster deg, trøster også alle andre.`,
+  K: `34 # Sett delene i en god refleksjon over «Er vi frie?» i rekkefølge. # Forklare hva spørsmålet betyr|Vise et syn som sier ja, med begrunnelse|Vise et syn som sier nei eller delvis, med begrunnelse|Knytte synene til noe unge opplever|Oppsummere hva du selv har lært # Forklar spørsmålet før du gir svar. # Eksemplene gir mer mening når synene er forklart.
+23 # Sett delene av fortellingen om Job i rekkefølge. # Job lever et godt og rettskaffent liv|Han mister barna, helsen og alt han eier|Vennene sier at han må ha gjort noe galt|Gud svarer ham ut av stormen # Først er alt bra. # Svaret fra Gud forklarer ikke hvorfor, men Job føler seg sett.`,
+  L: `12 # Spørsmål om livets mening kalles [eksistensielle|matematiske|juridiske]. Opplevelsen av hvem man er, kalles [identitet|skjebne|dogme]. # *Eksistere* betyr å finnes.
+34 # Sartre mente at vi er [frie|bestemt av Gud|styrt av stjernene] og derfor [ansvarlige|uskyldige|like]. Beauvoir var enig, men viste at samfunnet setter [rammer|poeng|musikk] rundt friheten. # Kvinner på hennes tid hadde ikke de samme valgene som menn.
+45 # [Mens|Fordi|Derfor] mange muslimer ser lidelse som en prøve, sier buddhister at den kommer av begjær. [Felles for dem er|Derfor er|Det motsatte er] at de vil hjelpe folk å [leve med lidelsen|glemme den|belønne den]. # «Mens» og «felles for dem er» gjør sammenligningen tydelig.`,
+  M: `34 # Merk setningene som viser **krysspress**. # Mormor vil at Anjali skal være med i tempelet på lørdag.|*Laget har cupfinale akkurat da, og treneren regner med henne.|Hun har øvd på frisparkene hele uken.|*Faren sier at familien går først, mens vennene sier at laget går først.|Tempelet ligger tretti minutter unna. # Krysspress er når to grupper venter ting av deg som ikke går sammen. # Hvor drar noen i henne fra to kanter?
+45 # Merk setningene som er **uheldige å si** til en som sørger. # *Det var nok en mening med det.|Jeg vet ikke hva jeg skal si, men jeg er her.|*Du må komme deg videre nå.|Vil du fortelle om henne?|*Noen har det verre enn deg. # De tre merkede forklarer bort eller måler sorgen. Vennene til Job gjorde det samme. # Hvilke setninger gjør plass til det den andre føler?`,
+  P: [{ g: "2345", tittel: "Tre hjem i ett hode", fig: "dagbok", tekst: `Kavin er 15 år. Foreldrene kom fra Sri Lanka før han ble født. Hjemme har de et husalter, og på fredager spiser de ikke kjøtt.
+
+I friminuttet i 8. klasse byttet han alltid ut matpakken før noen så den. Nå gjør han ikke det lenger.
+
+«Jeg tenkte at jeg måtte velge», sier han. «Så skjønte jeg at de andre også er flere ting. Oskar er pinsevenn og spiller i band. Hedda har to hjem. Ingen er bare *én* ting.»
+
+Moren synes han er blitt for norsk. Han synes hun er blitt mer norsk enn hun vet selv. «Hun klager når bussen er to minutter for sein», ler han.`, sp: `Hva har forandret seg for Kavin siden 8. klasse? # Han skjuler ikke lenger bakgrunnen sin # Han har sluttet å spise mat hjemmefra|Han har flyttet til Sri Lanka|Han har fått et nytt navn # Han bytter ikke lenger ut matpakken.
+Hva mener Kavin med «ingen er bare én ting»? # Alle har en sammensatt identitet # Alle har foreldre fra to land|Alle bør velge én kultur|Alle er egentlig like # Han bruker Oskar og Hedda som eksempler.
+Hva viser det han sier om moren? # Identitet kan forandre seg uten at vi merker det # Foreldre har ikke rett til å mene noe|Hun har aldri likt å bo i Norge|Busser går oftere i Sri Lanka # Også voksne formes av samfunnet de lever i.
+Hvilket begrep passer best på det han opplevde i 8. klasse? # krysspress # determinisme|stoisisme|askese # Hjemmet og vennene ventet ulike ting, eller han trodde det.` },
+  { g: "45", tittel: "Vennene til Job", tekst: `Da ulykkene rammet Job, kom tre venner på besøk. Først gjorde de noe klokt: De satt sammen med ham på jorda i sju dager uten å si et ord.
+
+Så begynte de å forklare. Gud er rettferdig, sa de. Altså må du ha gjort noe galt.
+
+Job nektet. Han visste at han ikke hadde fortjent det. Han ropte til Gud og krevde et svar.
+
+Til slutt talte Gud ut av stormen. Han ga ingen forklaring, men spurte: Hvor var du da jeg skapte jorda? Så sa han til vennene at de hadde tatt feil, og at Job hadde talt rett.
+
+Jøder og kristne har diskutert boka i over to tusen år.`, sp: `Hvilken slutning trakk vennene? # Den som lider, må ha gjort noe galt # Den som lider, blir alltid belønnet|Gud finnes ikke når folk lider|Lidelse er det samme som tålmodighet # De mente at Gud er rettferdig, og at ulykken derfor måtte være en straff.
+Hva sier boka om denne slutningen? # At den er feil # At den er riktig for alle|At bare Job fikk vite det|At vennene burde ha sagt det før # Gud sier at vennene tok feil.
+Hva kan være meningen med at Gud svarer med et spørsmål? # At mennesket ikke kan forstå alt # At Gud ikke vet hvem Job er|At Job burde ha vært der|At spørsmål er forbudt # Mange leser det slik. Andre synes svaret er utilfredsstillende, og det er også en lang tradisjon for å si.
+Hva kan vi lære av de sju første dagene? # Å være til stede kan hjelpe mer enn å forklare # Man bør alltid vente en uke med å besøke noen|Venner bør ikke snakke sammen|Det er best å sørge helt alene # I jødedommen heter sørgetiden på sju dager *shiva*. Da kommer folk på besøk.` }],
+  Q: `1 # Hvilket spørsmål er **eksistensielt**? # Hva er et godt liv? # Hvor mange bein har en edderkopp?|Når går neste buss til byen?|Hvor høyt er Mount Everest? # Eksistensielle spørsmål handler om det å være menneske.
+1 # Hva er **identitet**? # Opplevelsen av hvem man er # Et kort med bilde og fødselsdato|Meningen med livet for alle|Et bevis på at man er voksen # Kortet viser bare noen opplysninger. Identiteten er mye mer.
+1 # Hva kalles det når familien, vennene og treneren venter helt ulike ting av deg? # krysspress # skjebne|likestilling|askese # Du blir presset fra flere kanter på en gang.
+1 # Hva betyr **skjebne**? # At noe er bestemt på forhånd # At man velger alt selv|At man har mye flaks|At man glemmer noe viktig # I mange fortellinger prøver folk å flykte fra skjebnen, men løper rett inn i den.
+1 # Hvor kan du ringe når som helst hvis du har det vondt? # 116 111 # 1881|180|Biblioteket # Alarmtelefonen for barn og unge er gratis. Du kan også ringe 116 123 til Mental Helse. Er det fare for liv, ring 113.
+1 # Hva skjer etter døden, ifølge mange hinduer og buddhister? # Man blir født på nytt # Alle blir til stjerner på himmelen|Man møter Odin i Valhall|Man blir til vinden # De kaller kretsløpet samsara. Målet er å bli fri fra det. # b:samsara
+2 # Hva mente **Kierkegaard** om å velge? # At vi blir oss selv gjennom valgene våre # At det er best å la andre velge for oss|At alle valg er like uviktige|At vi bare kan velge én gang i livet # Han skrev at vi angrer uansett hva vi velger, men at det verste er å la være å velge.
+2 # Hva var viktig for **Simone de Beauvoir**? # Å vise at samfunnet former hva det er å være kvinne # Å vise at kvinner og menn er født med ulike evner i filosofi|Å vise at alle bør leve uten venner|Å vise at frihet er en illusjon for menn # Boka *Det annet kjønn* fra 1949 ble svært viktig for kvinnebevegelsen.
+2 # Hva er **det ondes problem**? # Hvorfor lar en god og allmektig Gud vonde ting skje? # Hvorfor er noen filmer så skumle at folk ikke sover?|Hvordan kan politiet fange flere tyver?|Hvorfor er djevelen alltid tegnet rød? # Spørsmålet har plaget både troende og ikke-troende i tusenvis av år.
+2 # Hva sier **stoikeren** Epiktet at vi skal bruke kreftene på? # Det vi selv kan gjøre noe med # Det andre mener om oss|Det som har skjedd før|Det vi er mest redde for # Han hadde vært slave og visste at mye ikke kan styres. # styre
+2 # Hva sier mange kristne når de skal trøste en som sørger? # At døden ikke er det siste, for Jesus sto opp # At den døde er født på nytt som et dyr|At den døde ikke har levd forgjeves, men er borte for alltid|At sorg er tegn på svak tro # Håpet om oppstandelsen står sentralt i en kristen begravelse.
+2 # Hva mener vi med at noe er **absurd** hos Camus? # At vi søker mening i en verden som ikke svarer # At noe er morsomt på en rar måte|At noe er forbudt etter loven|At livet er en drøm vi våkner fra # Svaret hans var ikke å gi opp, men å leve med fullt alvor og glede likevel.
+3 # Hvorfor er det **ikke** nok å si «vi er frie, så alle kan bli hva de vil»? # Fattigdom, helse og fordommer kan stenge veier # Fordi ingen egentlig vil bli noe|Fordi det finnes for mange yrker|Fordi filosofer har forbudt frihet # Frihet krever også reelle muligheter. Det er en grunn til at rettigheter er viktige.
+3 # Hvordan kan **mangfoldet** av livssyn i klassen være en ressurs når noen har det vanskelig? # Vi får flere tanker og ord å låne # Vi kan stemme over hva som er sant|Vi slipper å tenke selv|Vi kan finne ut hvem som tror feil # En som ikke tror på Gud, kan finne trøst i en buddhistisk tanke eller en salme.
+3 # Hva mente Viktor Frankl hjalp fanger i konsentrasjonsleirene å holde ut? # Å ha noe eller noen å leve for # Å glemme hvem de var|Å bli venn med vaktene|Å slutte å håpe # Han skrev også at mange døde uansett hva de tenkte. Det var ikke deres feil.
+3 # Hva er likt i det buddhistiske og det stoiske synet på **sorg over ting vi mister**? # Vi lider mindre når vi godtar at alt forandrer seg # Vi bør ta hevn på den som tok noe fra oss|Vi får alt tilbake i neste liv|Vi må aldri være glade i noen # Begge advarer mot å klamre seg fast. Det betyr ikke at man ikke kan være glad i noen.
+3 # Hvorfor kan bilder på sosiale medier påvirke hvordan vi ser på oss selv? # Vi sammenligner hverdagen vår med andres beste øyeblikk # Alle bildene er tatt av profesjonelle fotografer|Mobilen viser bare folk vi ikke kjenner|Bilder er alltid sannere enn virkeligheten # Å vite at bildene er valgt ut, kan gjøre det lettere å la være å sammenligne. # feed
+3 # Hva betyr det at **eksistensen går foran essensen** hos Sartre? # Vi finnes først og blir noe gjennom det vi gjør # Vi er født med en ferdig personlighet|Vi må vite hvem vi er før vi handler|Vi finnes bare når andre ser oss # En kniv er laget med et formål. Mennesket har ikke en slik oppskrift, mente han.
+4 # «Alt har en mening», sier en tante i begravelsen. Hvorfor kan setningen virke ulikt? # Den kan trøste en troende, men såre en som ikke ser noen mening # Den er alltid feil, for ingenting har noen mening|Den er bare vond hvis den sies på engelsk|Den virker likt på alle, for alle er lei seg # Derfor er det klokt å lytte først og spørre hva den andre trenger.
+4 # Hvordan ville en **determinist** forklare at du valgte pasta i dag? # Arv, vaner og sult gjorde valget uunngåelig # Du kunne like gjerne ha valgt noe annet|Kokken hadde lest tankene dine|Gud ønsket at du skulle spise pasta # Determinister mener at alt har årsaker. Mange filosofer mener likevel at vi er frie når vi handler ut fra egne ønsker.
+4 # Hva er forskjellen på tanken om **karma** og å si «det var din egen feil» til den som er syk? # Karma er en tro på sammenheng, men gir ikke rett til å dømme andre # Karma gjelder bare dyr, så den har ingenting med sykdom å gjøre|Det er ingen forskjell, for begge betyr at man skal straffes av naboene|Karma sier at sykdom alltid kommer av dårlig mat # Mange hinduer og buddhister sier at læren skal vekke medfølelse og ansvar for egne valg, ikke fordømmelse.
+4 # En jente sier: «Religionen min gir meg ro når alt på nettet handler om å være perfekt.» Hvilken funksjon har religionen for henne? # Den gir verdi som ikke kommer an på prestasjoner # Den gir henne flere følgere på nettet|Den gjør at hun slipper å gå på skolen|Den forklarer hvordan mobilen virker # Andre kan finne den samme roen i naturen, vennskap eller et ikke-religiøst livssyn.
+4 # Noen unge opplever at familiens tro ikke lenger er deres egen. Hva er riktig etter norsk lov? # Fra fylte 15 år kan de selv melde seg inn og ut av trossamfunn # De må vente til de er 18 år med å mene noe om tro|Foreldrene bestemmer til de flytter hjemmefra|De må melde fra til politiet # Barn har også tanke- og religionsfrihet før det, og foreldre skal ta hensyn til hva barnet mener.
+4 # Hva er likt når en muslim sier *inshallah* og en stoiker godtar skjebnen? # Begge vet at ikke alt er i deres hender # Begge mener at det ikke nytter å gjøre noe|Begge ber til den samme guden|Begge mener at livet er meningsløst # *Inshallah* betyr «hvis Gud vil». Forskjellen er at muslimen stoler på en personlig Gud.
+5 # Hva er den beste **innvendingen** mot Sartres tanke om at vi alltid kan velge? # Noen valg er så dårlige at friheten nesten ikke er reell # Sartre var fransk og kjente ikke andre land|Mennesker liker ikke å velge når de er trøtte|Det finnes ingen som har fri vilje på en fredag # Den som må velge mellom to onder, er ikke fri på samme måte som andre. Sartre svarte at vi likevel velger hvordan vi møter situasjonen.
+5 # Du skal svare på «Hva er et godt liv?» til muntlig prøve. Hva er den beste planen? # Sammenligne et religiøst og et ikke-religiøst svar, og vise hva de betyr i praksis # Lese opp en definisjon fra et leksikon og takke for oppmerksomheten|Fortelle om hvor bra du selv har det, og hoppe over kildene|Si at spørsmålet ikke har noe svar, og derfor ikke kan besvares # Aristoteles og en buddhist, eller Prediker-boka og Camus, er gode par.
+5 # Hva er en styrke ved å si «jeg vet ikke» om det som skjer etter døden? # Det er ærlig og gir plass til at andre svarer ulikt # Det avslutter samtalen, slik at ingen blir uenige|Det viser at spørsmålet er uviktig|Det betyr at alle svarene er feil # Agnostikere mener at det er det mest presise svaret. En troende kan også si det og likevel håpe.
+5 # «I gamle dager var det lettere å vite hvem man var.» Hva er den mest nyanserte vurderingen? # Rollene var tydeligere, men mange fikk ikke velge selv # Det er riktig, for ingen var i tvil om noe før 1900|Det er galt, for ingen har noen gang visst hvem de er|Det er umulig å vite noe om gamle dager # Friheten vår kan føles tung, men den ga også mange et liv de ellers ikke hadde fått.
+5 # Hva kan **global** nyhetsflom gjøre med synet på livet, og hva ville Epiktet ha rådet deg til? # Den kan gi avmakt, og rådet er å gjøre det du kan der du er # Den gjør alle kloke, og rådet er å lese alt du kommer over|Den har ingen virkning, og rådet er å slutte på skolen|Den gjør oss modige, og rådet er å krangle med alle # Noen vil innvende at vi også har ansvar for det som er langt borte, slik Peter Singer sier.`,
+  RA: `hvem man er # identitet # skjebne|askese|dogme
+press fra flere kanter # krysspress # avmakt|nåde|karma
+bestemt på forhånd # skjebne # frihet|identitet|tillit
+dømt til frihet # Sartre # Epiktet|Job|Luther
+man blir kvinne # Beauvoir # Frankl|Camus|Kant
+valg og angst # Kierkegaard # Mill|Hillel|Konfucius
+noe å leve for # Frankl # Sartre|Mill|Luther
+styr det du kan # Epiktet # Job|Camus|Beauvoir
+en god mann lider # Job # Judas|Pilatus|David
+alt har årsaker # determinisme # humanisme|teisme|feminisme`
+});
 }

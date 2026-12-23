@@ -584,4 +584,125 @@ lag({
 5 # Hva er en god grunn til å vise **andelen** positive i stedet for antallet? # Da kan ukene sammenlignes # Da blir tallene alltid større enn før|Da slipper man å telle|Da ser det mer alvorlig ut # 8 av 40 er 20 %, og 12 av 95 er 13 %. Flest funn, men lavere andel. # Er 12 av 95 mer eller mindre enn 8 av 40?` }])]
   ]
 });
+
+/* ============================== IMMUNFORSVARET ============================== */
+FIG.qimm = () => F.bilde("immun", { navn: true });
+FIG.qbv = () => F.tabell([["", "Bakterier", "Virus"], ["**Er det en celle?**", "ja", "nei"], ["**Kan dele seg selv?**", "ja", "nei, må bruke en celle"], ["**Størrelse**", "rundt 1–5 µm", "rundt 0,02–0,3 µm"], ["**Antibiotika virker?**", "ja, ofte", "nei"], ["**Eksempel**", "klamydia, halsbetennelse", "influensa, meslinger"]]);
+FIG.qlinjer = () => F.flyt(["1. Muren: hud, slim, magesyre", "2. Vaktene: betennelse og eteceller", "3. Spesialistene: B-celler og T-celler", "Hukommelsen: klar til neste gang"]);
+FIG.qres = () => F.bilde("resistens", { navn: true });
+FIG.qtid = () => F.graf({ x: [0, 30], y: [0, 110], steg: 5, stegY: 25, h: 240, tallvis: false, xnavn: "dager", ynavn: "antistoff", f: [{ f: x => 34 / (1 + Math.exp(-(x - 11) / 1.5)) * Math.exp(-Math.max(0, x - 15) / 22), farge: "rod", navn: "første gang", navnX: 14 }, { f: x => 100 / (1 + Math.exp(-(x - 4) / .9)) * Math.exp(-Math.max(0, x - 9) / 50), farge: "gronn", navn: "andre gang", navnX: 10 }] });
+const BLOD = { A: ["A", "0"], B: ["B", "0"], AB: ["A", "B", "AB", "0"], 0: ["0"] };
+lag({
+  id: "nf10-immunforsvar", kap: "Kropp og helse", navn: "Immunforsvaret", ikon: "🛡️", om: "Tre forsvarslinjer, og en hukommelse som kan vare hele livet.",
+  forklar: () => [
+    { t: "Du har kanskje hatt vannkopper én gang, og du får det neppe igjen. Samtidig kan du bli forkjølet hver vinter. Hvorfor husker kroppen det ene og ikke det andre? Svaret ligger i et forsvar med **hukommelse**." },
+    { t: "Først må vi vite hvem fienden er. **Bakterier** er levende celler, og de fleste er ufarlige eller nyttige. **Virus** er bare arvestoff i en kappe. De må inn i en celle for å bli flere.", f: FIG.qbv() },
+    { t: "Se hvordan et virus gjør cellen om til en fabrikk. Trykk på stegene. *Hvorfor hjelper det ikke med antibiotika her?* Antibiotika ødelegger deler som bakterier har, for eksempel celleveggen. Virus har ingen slike deler.", f: F.bilde("virusformering", { utforsk: true }) },
+    { t: "Kroppen har tre forsvarslinjer. De to første er **medfødte**: De er raske og angriper alt fremmed likt. Den tredje er **tilpasset**: Den er treg første gang, men treffer akkurat det som er kommet inn.", f: FIG.qlinjer() },
+    { t: "Følg de tilpassede cellene. **Etecellen** spiser inntrengeren og viser fram en bit av den, et *antigen*. **T-hjelpecellen** slår alarm. **B-celler** lager antistoffer som passer til biten. **T-drepeceller** ødelegger celler som alt er infisert. Trykk på hver av dem.", f: F.bilde("immun", { utforsk: true }) },
+    { t: "Første gang tar det en til to uker å finne riktig B-celle og kopiere den. I mellomtida blir du syk. Etterpå blir **hukommelsesceller** igjen. Neste gang går det på noen få dager, og du merker det kanskje ikke. Det er å være **immun**.", f: FIG.qtid() },
+    { t: "Hvorfor blir du da forkjølet igjen? Det finnes over hundre ulike forkjølelsesvirus. Og influensa **endrer** antigenene sine hvert år. Da passer ikke de gamle antistoffene. Feber og snue er for det meste ditt eget forsvar som arbeider." },
+    { t: "Forsvaret kan ta feil. Ved **allergi** reagerer det på noe ufarlig, som pollen. Ved en **autoimmun sykdom** går det løs på egne celler. Det skjer ved diabetes type 1 og leddgikt, og det er ingens skyld. Nobelprisen i medisin i 2025 gikk til dem som fant cellene som holder forsvaret i tømmene." },
+    { t: "Antibiotika redder liv, men hver bruk gir bakterier som tåler medisinen, en fordel. Følg utvalget. **Husk:** *Bakterier er celler, virus er det ikke. Medfødt forsvar er raskt og likt for alt. Tilpasset forsvar er tregt først, men husker.*", f: F.bilde("resistens", { utforsk: true }) }
+  ],
+  B: `1 # virus # arvestoff i en proteinkappe som må inn i en celle for å bli flere
+1 # bakterie # encellet organisme uten cellekjerne
+1 # antistoff # protein som fester seg til et bestemt antigen
+2 # antigen # kjennetegn på overflaten som forsvaret reagerer på
+2 # immun # beskyttet fordi kroppen kjenner igjen smitten
+2 # etecelle # hvit blodcelle som sluker det fremmede
+3 # hukommelsescelle # celle som blir igjen og reagerer raskt neste gang
+3 # betennelse # rødt, varmt og hovent fordi forsvaret arbeider
+3 # allergi # at forsvaret reagerer på noe ufarlig
+4 # autoimmun sykdom # at forsvaret angriper kroppens egne celler
+4 # resistens # at bakterier tåler antibiotika`,
+  P: `1 # De fleste bakterier er ufarlige # Alle bakterier gjør oss syke
+2 # Antibiotika virker ikke på virus # Antibiotika virker på forkjølelse
+2 # Feber er kroppens eget forsvar # Feber lages av viruset for å skade oss
+3 # Det er bakteriene som blir resistente # Det er kroppen som blir resistent mot antibiotika
+3 # Antistoffer passer bare til bestemte antigener # Ett antistoff virker mot alle sykdommer
+4 # Ved diabetes type 1 har forsvaret angrepet egne celler # Diabetes type 1 kommer av at man har spist for mye sukker
+5 # Et for sterkt immunforsvar kan også gjøre oss syke # Et sterkere immunforsvar er alltid bedre`,
+  K: `1 # Smitten er på vei inn. Hvilket forsvar møter den i rekkefølge? # hud og slim|eteceller og betennelse|B-celler og T-celler|hukommelsesceller # Fra raskt og likt for alt til tregt og presist.
+3 # Slik blir det laget antistoffer. # En etecelle sluker viruset|Den viser fram en bit av det|T-hjelpecellen gjenkjenner biten|B-celler med riktig form blir aktivert|Plasmaceller sender ut antistoffer # Samtidig blir noen B-celler til hukommelsesceller.
+3 # Slik lager et virus kopier av seg selv. # fester seg til cellen|kommer inn|arvestoffet slipper ut|cellen lager virusdeler|nye virus settes sammen|de slipper ut # Virus gjør ikke arbeidet selv. Cellen gjør det for dem.
+4 # Slik blir resistens vanligere. # Noen få bakterier tåler medisinen fra før|Pasienten tar antibiotika|De vanlige bakteriene dør|De resistente får plassen for seg selv|De formerer og sprer seg # Dette er naturlig utvalg.`,
+  Y: `2 # Virus er [ikke celler|små celler|små dyr] og må inn i en [celle|bakteriekoloni] for å bli flere. # Derfor virker ikke antibiotika mot dem.
+3 # B-celler lager [antistoffer|antigener|antibiotika], mens T-drepeceller ødelegger [infiserte celler|virus i lufta|medisin]. # Antistoffer fester seg til det som er utenfor cellene.
+3 # Andre gang du blir smittet, er svaret [raskere|tregere] og [sterkere|svakere], fordi du har [hukommelsesceller|mer blod]. # Det er grunnen til at vaksiner virker.
+4 # Ved allergi reagerer forsvaret på noe [ufarlig|livsfarlig], og ved autoimmun sykdom på [egne celler|andres celler]. # Begge er feil i gjenkjenningen.
+5 # Hiv ødelegger [T-hjelpeceller|røde blodceller]. Uten dem blir verken [B-celler|hudceller] eller T-drepeceller skikkelig satt i gang. # Behandling holder viruset nede, så forsvaret virker, og viruset ikke smitter videre ved sex.`,
+  S: [
+    { n: [1, 3], sp: "**Bakterie** eller **virus**?", k: ["Bakterie", "Virus"], t: `0 # deler seg på egen hånd
+0 # kan behandles med antibiotika
+0 # lever i tarmen og hjelper til med fordøyelsen
+0 # har cellevegg
+1 # må inn i en celle for å bli flere
+1 # gir influensa
+1 # er bare arvestoff i en kappe
+1 # gir meslinger`, hint: "Er det en levende celle, eller bare en oppskrift i en pakke?" },
+    { n: [2, 4], sp: "**Medfødt** eller **tilpasset** forsvar?", k: ["Medfødt", "Tilpasset"], t: `0 # huden stenger smitten ute
+0 # slimet i nesen fanger støv
+0 # magesyra dreper bakterier
+0 # et sår blir rødt og varmt
+1 # antistoffer mot akkurat ett virus
+1 # hukommelsesceller etter vannkopper
+1 # B-celler som passer til ett antigen
+1 # T-drepeceller som finner infiserte celler`, hint: "Virker det likt mot alt, eller er det laget for én bestemt inntrenger?" },
+    { n: [3, 5], sp: "Hva er galt når forsvaret gjør dette?", k: ["Allergi", "Autoimmun sykdom", "Alt er som det skal"], t: `0 # reagerer på bjørkepollen
+0 # reagerer på peanøtter
+1 # ødelegger cellene som lager insulin
+1 # angriper leddene
+2 # gir feber når du har influensa
+2 # gjør såret rødt og varmt i noen dager
+2 # lager antistoffer etter en vaksine`, hint: "Er målet farlig, ufarlig eller en del av deg selv?" }
+  ],
+  I: [{ b: "immun", n: [1, 5], sp: "Hvilken celle eller del er markert?", d: `1 # spise # etecellen # sluker inntrengeren og viser fram en bit av den
+1 # antistoff # antistoffene # fester seg til inntrengeren og merker den
+2 # hjelpe # T-hjelpecellen # slår alarm og setter i gang de andre
+2 # drepe # T-drepecellen # ødelegger celler som er infisert
+3 # b # B-cellen # bærer antistoffer som passer til ett antigen
+3 # husk # hukommelsescellen # husker inntrengeren i mange år
+4 # plasma # plasmacellen # er en B-celle som er blitt en antistoffabrikk` },
+    { b: "virusformering", n: [2, 5], sp: "Hva skjer der det er markert?", d: `2 # fest # at viruset fester seg # skjer bare hvis viruset passer til mottakeren på cellen
+2 # ut # at nye virus slipper ut # gjør at smitten sprer seg til flere celler
+3 # kopi # at cellen lager virusdeler # skjer fordi cellen følger oppskriften til viruset
+3 # arv # at arvestoffet slipper ut # gir cellen en ny og falsk oppskrift
+4 # sett # at nye virus settes sammen # skjer når alle delene er laget` }],
+  Q: `1 # Hva heter proteinene som fester seg til en bestemt inntrenger? # antistoffer # antigener|antibiotika|hormoner # Antigenet er kjennetegnet de fester seg til. # Det er kroppen som lager dem.
+1 # Hvorfor hjelper ikke antibiotika mot forkjølelse? # Forkjølelse skyldes virus # Medisinen er for svak|Forkjølelse er en allergi|Bakteriene gjemmer seg # Virus mangler delene som antibiotika angriper. # Er det bakterier eller virus? # qbv
+2 # Hvorfor blir et sår rødt og varmt? # Mer blod kommer med hvite blodceller # Blodet koker litt|Huden fryser|Bakteriene lager farge # Det heter betennelse og er et tegn på at forsvaret arbeider. # Hva fraktes med blodet?
+2 # Hvilken kurve viser **andre** gang man møter samme virus? # den som stiger tidligst og høyest # den som stiger sent|begge|ingen av dem # Hukommelsescellene er klare. # Når er kroppen best forberedt? # qtid
+2 # Hvor lenge tar det omtrent før det er mye antistoffer **første** gang? # en til to uker # noen minutter|en time|et år # Kroppen må finne og kopiere riktig B-celle. # Hvor lenge er du vanligvis syk? # qtid
+3 # Hvorfor kan man få **influensa** flere ganger? # Viruset endrer antigenene sine # Kroppen glemmer alltid etter en måned|Influensa er en bakterie|Antistoffer finnes bare om sommeren # De gamle antistoffene passer ikke lenger godt nok. Derfor lages det ny vaksine hvert år. # Hva må antistoffet passe til?
+3 # Hva er oppgaven til en **T-drepecelle**? # å ødelegge infiserte celler # å lage antistoffer|å spise bakterier|å frakte oksygen # Slik stopper den virusfabrikken. # Hva gjør man med en celle som lager virus? # qimm
+3 # En venn sier: «Jeg ble bedre etter antibiotika mot forkjølelsen, altså virker det.» Hva er en **bedre** forklaring? # Forkjølelse går over av seg selv # Antibiotika dreper alle virus|Vennen hadde egentlig ikke noe|Kroppen lager antibiotika # At noe skjer etterpå, betyr ikke at det skjedde på grunn av det. # Hva ville skjedd uten medisinen?
+3 # Hvem kan bli resistente mot antibiotika? # bakteriene # kroppen din|virusene|antistoffene # Resistente bakterier kan smitte fra en person til en annen. Derfor angår det alle. # Hvem er det medisinen angriper? # qres
+4 # Hva er den største **ulempen** med det tilpassede forsvaret? # Det er tregt første gang # Det glemmer alt etter en time|Det virker likt mot alt|Det finnes bare hos barn # Derfor trenger vi også de raske, medfødte linjene. # Hva skjer de første dagene du er syk?
+4 # En pasient får et nytt organ. Hvorfor må pasienten ta medisin som **demper** forsvaret? # Forsvaret ser organet som fremmed # Organet er fullt av virus|Forsvaret er for svakt|Organet må vokse # Cellene i det nye organet har andre kjennetegn. Medisinen gjør at pasienten tåler det, men gir større fare for infeksjoner. # Hva reagerer forsvaret på?
+4 # Hvorfor er mennesker med lite T-hjelpeceller ekstra utsatt? # Ingen setter i gang de andre cellene # De har for mye antistoffer|De mangler hud|De får for mye oksygen # Det skjer ved ubehandlet hiv. Med dagens medisiner lever man et vanlig liv, og viruset smitter ikke videre ved sex. # Hvem slår alarm? # qimm
+4 # En reklame lover en drikk som «booster immunforsvaret». Hva er det **beste** spørsmålet å stille? # Hva har de målt, og på hvem? # Hvor mange smaker finnes det?|Hvilken kjendis drikker den?|Er flasken resirkulert? # Søvn, bevegelse, variert mat og vaksiner er godt dokumentert. «Booster» er ofte bare et reklameord. # Hva trengs for å støtte en påstand?
+5 # Hvorfor har vi millioner av **ulike** B-celler før vi blir syke? # Da finnes det trolig én som passer # De lages først når viruset kommer|De spiser hverandre|Alle passer til alle virus # Formene lages tilfeldig på forhånd. Den som passer, blir kopiert. Det ligner på naturlig utvalg inne i kroppen. # Hva må antistoffet gjøre med antigenet?
+5 # Å slutte å bruke antibiotika helt ville gjort at resistens ble sjeldnere. Hvorfor gjør vi det ikke? # Mange ville dødd av vanlige infeksjoner # Antibiotika er for billig|Resistens er ikke noe problem|Bakterier ville dødd ut # Målet er å bruke dem riktig: når de trengs, og slik legen sier. # Hva var livet som før antibiotika?
+5 # Resistente bakterier var direkte årsak til rundt 1,3 millioner dødsfall i verden i 2019. Hvilket tiltak kan **alle** være med på? # la være å bruke antibiotika når det ikke trengs # ta antibiotika for sikkerhets skyld|ta vare på rester til neste gang|dele med venner som er syke # Håndvask og vaksiner hjelper også, for da blir færre syke. # Hva gir de resistente en fordel?`,
+  X: [
+    [1.5, 2, 5, (r, n) => { const T = r.av([20, 30, 40, 60]), k = r.hel(n < 4 ? 2 : 4, n < 4 ? 5 : 8), N = r.av([1, 10, 50, 100, 500]), t = T * k, v = N * 2 ** k; if (n < 4 || r.sjanse(.6)) return rt({ sp: `Bakterier dobler seg hvert **${T}. minutt**. Det er **${N}** ${N === 1 ? "bakterie" : "bakterier"} i en matrest på kjøkkenbenken.\n\nHvor mange er det etter **${t % 60 ? `${t} minutter` : `${t / 60} ${t === 60 ? "time" : "timer"}`}** hvis alt går bra for dem?`, svar: v, enhet: "", tol: 0, l: [[`${t}:${T}=${k}`, "doblinger"], [`${N}\\cdot2^{${k}}=${tall(v)}`, "bakterier"]], t: "Derfor skal mat som ikke spises, raskt i kjøleskapet.", hint: "Finn antall doblinger først." }); return rt({ sp: `Bakterier dobler seg hvert **${T}. minutt**. Tallet øker fra **${N}** til **${tall(v)}**.\n\nHvor mange minutter har det tatt?`, svar: t, enhet: "min", tol: 0, l: [[`${tall(v)}:${N}=${tall(2 ** k)}=2^{${k}}`, `${k} doblinger`], [`${k}\\cdot${T}=${t}`, "minutter"]], t: "Tell doblingene, og gang med doblingstida.", hint: "Hvor mange ganger må du doble?" }); }],
+    [1.3, 2, 5, r => { const t = r.hel(18, 36), m = SIM.bakterievekst.verdi({ temp: t, mat: "mye" }).m, d = Math.log(2) / m, lo = m * .93, hi = m * 1.07; return { type: "sim", sp: `Still inn temperaturen så bakteriene dobler seg omtrent hver **${d < 2 ? `${Math.round(d * 60)}. minutt` : `${tall(rund(d, 1))}. time`}**`.replace(/hver \*\*(\d+)\. minutt/, "hvert **$1. minutt") + ". La det være mye næring.", sim: "bakterievekst", start: { temp: r.av([4, 60]), mat: "mye" }, maal: { m: [lo, hi] }, riktige: { temp: t, mat: "mye" }, hint: "Prøv deg fram. Når går det fortest?", losning: `Omtrent ${t} °C. Bakterier som gjør oss syke, vokser fortest rundt 37 °C. I kjøleskapet går det svært sakte, og over 60 °C dør de fleste.` }; }],
+    [1.2, 3, 5, (r, n) => { const m = r.av(["A", "B", "AB"].concat(n > 3 ? ["0"] : [])), alle = ["A", "B", "AB", "0"], ok = BLOD[m]; if (m === "AB") return { type: "valg", sp: "En pasient har blodtype **AB** og trenger røde blodceller. Hvilke blodtyper kan gis? (Vi ser bort fra Rh.)", svar: "alle fire", feil: ["bare AB", "bare 0", "A og B, men ikke 0"], hint: "Hvilke antistoffer har en som selv har både A og B på blodcellene?", losning: "Type AB har ingen antistoffer mot A eller B, og kan derfor få alle fire typene." }; return { type: "flervalg", sp: `En pasient har blodtype **${m === "0" ? "0 (null)" : m}** og trenger røde blodceller. Hvilke blodtyper kan gis? (Vi ser bort fra Rh.)`, riktige: ok, feil: alle.filter(x => !ok.includes(x)), hint: "Pasienten har antistoffer mot det antigenet som mangler på egne blodceller. Type 0 har ingen av antigenene.", losning: `${m === "0" ? "Type 0 har antistoffer mot både A og B" : `Type ${m} har antistoffer mot ${m === "A" ? "B" : "A"}`}. Riktig: ${og(ok)}.` }; }],
+    [1.2, 2, 5, dataQ([
+      { n: [2, 5], hva: "Kroppstemperatur og antistoffer hos en person med en virusinfeksjon (tenkt eksempel).", x: ["Dag", ""], y: ["Antistoff", "(enheter)"], xs: [0, 4, 8, 12, 16, 20], ys: [0, 2, 15, 60, 72, 66], q: `2 # Når begynner mengden antistoff å stige **mest**? # mellom dag 8 og 12 # mellom dag 0 og 4|mellom dag 4 og 8|mellom dag 16 og 20 # Fra 15 til 60. # Finn det bratteste stykket.
+3 # Personen ble frisk rundt dag 12. Hva passer det med? # at det da var nok antistoffer # at viruset ble gammelt av seg selv|at antistoffene var borte|at temperaturen i rommet falt # Før det måtte de medfødte linjene holde stand. # Hva skjer med kurven rett før?
+4 # Hvordan ville kurven sett ut **neste gang** samme virus kom? # brattere og tidligere # lavere og senere|helt flat|akkurat lik # Hukommelsescellene er alt på plass. # Hva er igjen i kroppen?
+5 # Hva mangler vi for å si at antistoffene **var årsaken** til at personen ble frisk? # sammenligning med noen uten antistoffer # flere farger på grafen|navnet på personen|en lengre x-akse # Én person og to ting som skjer samtidig, er ikke bevis. # Hvordan lager man en god sammenligning?` },
+      { n: [2, 5], hva: "Bruk av antibiotika og andel resistente bakterier i seks land (tenkt eksempel).", x: ["Bruk", "(doser per 1000 innbyggere og dag)"], y: ["Resistente", "%"], xs: [8, 12, 15, 20, 26, 33], ys: [3, 7, 11, 19, 27, 38], sl: 1, regn: false, q: `2 # Hva er mønsteret? # Mer bruk henger sammen med mer resistens # Mer bruk henger sammen med mindre resistens|Det er ingen sammenheng|Alle land er like # Punktene stiger mot høyre. # Følg punktene.
+3 # Hvorfor kan det være slik? # De resistente får en fordel når de andre dør # Antibiotika lager nye virus|Folk får sterkere kropper|Bakterier lærer av hverandre på skolen # Det er naturlig utvalg. # Hvem overlever behandlingen?
+4 # Hva er en god grunn til å samarbeide **på tvers av land**? # Resistente bakterier følger med folk og varer # Alle land har samme regler fra før|Bakterier finnes bare i ett land|Det er billigst å gjøre ingenting # Ett land kan ikke løse det alene. # Stopper bakterier ved grensen?
+5 # Et land halverer bruken. Hva kan du **ikke** vite sikkert? # hvor fort resistensen går ned # at bruken er lavere enn før|at det var en sammenheng i dataene|at resistens er et problem # Resistente bakterier kan bli værende lenge selv om bruken går ned. # Viser grafen hva som skjer over tid?` }])]
+  ],
+  rask: `Antibiotika virker mot # bakterier # virus|allergi|alle sykdommer
+Hvem lager antistoffer? # B-celler # røde blodceller|T-drepeceller|blodplater
+Virus er # ikke celler # små dyr|store bakterier|sopp
+Allergi er reaksjon på noe # ufarlig # farlig|egne celler|smittsomt
+Hva husker smitten? # hukommelsesceller # hudceller|røde blodceller|slim`
+});
 }
