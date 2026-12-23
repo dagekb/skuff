@@ -75,7 +75,7 @@ const grupper = (K, L, { sp = "Sorter.", flere = "Velg alt som hører til **{}**
 // Par som hører sammen: L = [[a, b, forklaring, nivå], …]. ab og ba er spørsmålene hver vei, med {} der ordet skal stå.
 const parliste = (L, { sp = "Finn parene som hører sammen.", ab = "Hva betyr «{}»?", ba = "Hvilket ord passer?\n\n«{}»", hint, hintBa } = {}) => {
   const liste = n => { const l = L.filter(x => (x[3] || 1) <= n && (x[3] || 1) >= n - 2); return l.length > 5 ? l : L.filter(x => (x[3] || 1) <= Math.max(n, 2)); }, ulik = (r, l, x, i) => { const ut = []; r.bland(l).forEach(y => { if (ut.length < 3 && y[0] !== x[0] && y[1] !== x[1] && !ut.includes(y[i])) ut.push(y[i]); }); return ut; }, st = t => t[0] === "¤" ? bit(t, 100) : stor(t);
-  const forkl = x => x[2] || `**${stor(x[0])}:** ${x[1]}.`;
+  const forkl = x => x[2] || `**${stor(x[0])}:** ${x[1].replace(/\.$/, "")}.`;
   return {
     par: (r, n) => { const ut = []; r.bland(liste(n)).forEach(x => { if (ut.length < Math.min(5, 3 + Math.floor(n / 2)) && !ut.some(y => y[0] === x[0] || y[1] === x[1])) ut.push(x); }); return { type: "par", sp, par: ut.map(x => [st(x[0]), st(x[1])]), losning: ut.map(x => ({ t: forkl(x) })), hint }; },
     ab: (r, n) => { const l = liste(n), x = r.av(l); return { type: "valg", sp: ab.replace("{}", x[0]), svar: st(x[1]), feil: ulik(r, l, x, 1).map(st), losning: forkl(x), hint }; },
@@ -302,7 +302,7 @@ lag({ id: "kr3-hoytidsaaret", kap: "Tegn, hus og fester", navn: "Høytidene og h
 34|🧒|Må barn faste i ramadan?|Nei, små barn, syke og gamle trenger ikke|Ja, alle over tre år må faste / Bare barn må, og de voksne spiser / Ja, men bare på mandager og fredager|Noen barn vil gjerne prøve litt. Familiene gjør det på **ulike** måter.
 34|🎄|En familie har juletre, men går ikke i kirken. Hva viser det?|Folk kan feire på ulike måter|Treet deres er nok ikke ekte / De feirer ikke på ordentlig / De har glemt hvilken dato det er|Noen feirer jul fordi de er **kristne**. Andre feirer fordi det er en fin tradisjon.
 45|📅|Skolen har prøve på id. Hva kan være en god løsning for dem som feirer?|De får ta prøven en annen dag|De må slutte å feire / Prøven tas midt på natten / Alle må feire id|Elever kan søke om fri på sine **høytider**.
-45|🔢|I år var id 20. mars. Omtrent når er den neste år?|rundt 9. mars|rundt 31. mars / 20. mars igjen / rundt 9. september # Et måneår er kortere, ikke lengre.|Tjue minus elleve er **ni**. Id kommer elleve dager tidligere.
+45|🔢|Tenk deg at id er 20. mars i år. Omtrent når er id neste år?|rundt 9. mars|rundt 31. mars / 20. mars igjen / rundt 9. september # Et måneår er kortere, ikke lengre.|Tjue minus elleve er **ni**. Id kommer elleve dager tidligere.
 45|🌍|Hvorfor har så mange folk en fest når dagene er mørkest?|Mennesker trenger håp og fellesskap|Det er billigst å feire på vinteren / Det er for varmt til fest om sommeren / Kongene i verden ble enige om det|Lys, mat og **samvær** er godt i en mørk tid.
 45|🧠|«Høytider er bare for moro», sier Leo. Hva er et godt svar?|«De hjelper oss å huske noe viktig også.»|«Ja, for de betyr aldri noe for noen.» / «Nei, for alle fester er egentlig triste.» / «Bare voksne kan feire på ordentlig.»|Mange høytider holder en **fortelling** levende.`,
   X: [
@@ -438,7 +438,7 @@ lag({ id: "kr3-valg", kap: "Du og de andre", navn: "Vanskelige valg", ikon: "�
 34|⚖️|Du ser at bestevennen din jukser på en prøve. Hvorfor er dette et dilemma?|Du vil være både en god venn og ærlig|Du vet ikke hva en prøve er for noe / Du liker ikke den nye læreren så godt / Du har glemt hva vennen din heter|To gode ting **trekker** hver sin vei.
 34|🗣️|Hva kan du si til bestevennen som jukset?|«Jeg så det. Vil du ha hjelp til å øve?»|«Nå forteller jeg det til alle!» / «Lær meg å jukse også.» / «Du er dum.»|Da sier du sannheten **og** er en god venn.
 34|🤕|To venner krangler om hvem som begynte. Hva er et bedre spørsmål?|Hvordan gjør vi det godt igjen?|Hvem av dere er egentlig sterkest? / Hvem av dere kan rope høyest? / Hvem har flest venner i klassen?|Det hjelper mer å se **framover** enn å lete etter skyld.
-34|📖|Både Bibelen og de ti bud har regler. Hvorfor trenger vi likevel å tenke selv?|Reglene sier ikke alt om hver situasjon|Regler som er gamle, er alltid feil / Ingen kan lese og forstå dem i dag / De gjelder bare for konger og prester|Regler hjelper oss på vei, men **vi** må bruke dem klokt.
+34|📖|Både religionene og skolen har regler. Hvorfor trenger vi likevel å tenke selv?|Reglene sier ikke alt om hver situasjon|Regler som er gamle, er alltid feil / Ingen kan lese og forstå dem i dag / De gjelder bare for konger og rektorer|Regler hjelper oss på vei, men **vi** må bruke dem klokt.
 34|💔|Emil lovet å ikke fortelle at Ida blir slått hjemme. Hva bør Emil gjøre?|Si det til en trygg voksen|Holde løftet uansett / Glemme hele saken / Si det til alle i klassen|Barn skal **aldri** bli slått, og det er aldri barnets skyld. En voksen må hjelpe. Alarmtelefonen har nummer 116 111.
 45|🚂|Zara kan redde ti tegninger fra regnet, eller lete etter bamsen til lillebror. Zara rekker bare én ting. Hva er et klokt spørsmål å stille?|Hva kan ikke lages på nytt?|Hvilken farge har bamsen? / Hvem har tegnet finest? / Når slutter det å regne i Bergen?|Vi må tenke på hva som er **viktigst**, og hva som kan rettes opp.
 45|🤔|Er det noen gang greit å lyve? Hvilket eksempel bruker de som svarer **ja**?|når du skjuler en venn for noen som vil skade ham|når du ikke gidder å gjøre lekser / når du vil vinne et spill / når du vil ha mer is|Dette har filosofer diskutert lenge. Noen svarer **nei** uansett, og andre svarer ja når det redder noen.
@@ -498,7 +498,7 @@ lag({ id: "kr3-tanker", kap: "Du og de andre", navn: "Store spørsmål", ikon: "
 12|🗣️|Hvilket ord kommer ofte foran en grunn?|fordi|hurra / kanskje / unnskyld|«Jeg liker høsten **fordi** bladene er så fine.»
 12|🔄|Mia skifter mening etter å ha hørt på Ali. Hva har Mia gjort?|Lært noe nytt|Tapt samtalen / Jukset / Sovet|Det er **klokt** å skifte mening når man hører en god grunn.
 12|🙋|Hvem kan stille store spørsmål?|alle|bare lærere / bare konger / bare de eldste|Du trenger ikke være voksen for å **tenke**.
-23|¤#sokrates|Dette er filosofen Sokrates. Hva gjorde han mest?|stilte spørsmål|bygde skip / gjette sauer / malte hus|Sokrates sa at han visste at han **ikke visste** alt.
+23|¤#sokrates|Dette er filosofen Sokrates. Hva gjorde han mest?|stilte spørsmål|bygde skip / passet sauer / malte hus|Sokrates sa at han visste at han **ikke visste** alt.
 23|🧠|Hva er en filosof?|en som tenker over store spørsmål|en som reparerer gamle sykler / en som måler hvor mye det regner / en som er flink til å løpe|Ordet **filosof** betyr «en som er glad i visdom».
 23|🐶|«Alle hunder er farlige, for en hund bjeffet på meg.» Hva er galt?|Én hund er ikke alle hunder|Hunder kan ikke bjeffe høyt / Det må ha vært en katt / Setningen er altfor kort|Vi må se på **mange** før vi sier «alle».
 23|🌈|To venner er uenige om hva som er den fineste fargen. Hvem har rett?|Begge kan ha sin mening|Den eldste har rett / Den som sa det først / Ingen har lov til å mene noe|Det finnes ikke ett **riktig** svar på hva man liker best.

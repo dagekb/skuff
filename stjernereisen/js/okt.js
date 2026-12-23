@@ -9,6 +9,7 @@
    Nederst: oppdrag, dagens reise, prøven på en grad, startprøven og hurtigtreningen.
    ============================================================ */
 function lagOppgave(f, n) {   // -> liste med oppgaver (en tekst med spørsmål gir flere)
+  SIMTRINN = f.trinn;
   for (let i = 0; i < 6; i++) try { const o = f.oppgave(n, tilfeldig()); const feil = sjekkOppgave(o); if (feil.length) { console.warn(f.id, feil); continue; } return Array.isArray(o.deler) ? o.deler.map((d, k) => ({ ...(o.passasje.sprak ? { sprak: o.passasje.sprak } : {}), ...d, passasje: o.passasje, forst: !k })) : [o]; } catch (e) { console.warn(f.id, e); }
   return null;
 }

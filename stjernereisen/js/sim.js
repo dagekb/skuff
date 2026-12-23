@@ -18,12 +18,14 @@
    ============================================================ */
 const SIM = {};
 const sim = (id, s) => { if (SIM[id]) throw new Error("Modellen finnes fra før: " + id); SIM[id] = Object.assign({ bunn: "", styr: {}, start: {}, les: () => [], verdi: () => ({}) }, s, { id }); };
-const simVerdi = (st, v) => typeof st[1] === "object" ? st[1][v] : `${tall(v)}${st[4] ? (/^[°%]/.test(st[4]) && st[4] !== "%" ? "" : " ") + st[4] : ""}`;
+// Til og med 10. trinn står fart i «km/t», og på videregående i «km/h», slik som i tekstene. SIMTRINN settes der oppgaver og bøker lages
+globalThis.SIMTRINN = 13; const simEnhet = s => SIMTRINN <= 10 ? s.replace(/km\/h/g, "km/t") : s;
+const simVerdi = (st, v) => simEnhet(typeof st[1] === "object" ? st[1][v] : `${tall(v)}${st[4] ? (/^[°%]/.test(st[4]) && st[4] !== "%" ? "" : " ") + st[4] : ""}`);
 function simTegn(id, o, t = 0) {
   const S = SIM[id], h = bildeHjelp(11); h.anim = false; let s = S.tegn(h, o, t); if (S.bunn) s = `<rect width="${S.b}" height="${S.h}" fill="${h.lin(BUNN[S.bunn])}"/>` + s;
   return `<svg viewBox="0 0 ${S.b} ${S.h}" class="fig fbilde${S.bunn ? " flate" : ""}" style="max-width:${S.maks || Math.round(S.b * 1.35)}px" role="img" aria-label="${escT(S.navn)}"><defs>${h.defs.join("")}</defs>${s}</svg>`;
 }
-const simLes = (id, o, t = 0) => SIM[id].les(o, t).map(([n, v]) => `<span><small>${escT(n)}</small><b>${T(String(v))}</b></span>`).join("");
+const simLes = (id, o, t = 0) => SIM[id].les(o, t).map(([n, v]) => `<span><small>${escT(n)}</small><b>${T(simEnhet(String(v)))}</b></span>`).join("");
 // valg: vis: ["v"] er gliderne som skal vises (alle ellers), avlesning: false skjuler tallene, bare: { ting: ["stein", "kork"] } tar med bare noen av knappene i et valg
 F.sim = (id, start = {}, valg = {}) => { const S = SIM[id]; if (!S) throw new Error("Ukjent modell: " + id); for (const [k, l] of Object.entries(valg.bare || {})) if (!S.styr[k] || typeof S.styr[k][1] !== "object" || l.some(x => !S.styr[k][1][x]) || !l.includes({ ...S.start, ...start }[k])) throw new Error(`Modellen ${id}: bare ${k} passer ikke (startverdien må også være med)`); const o = { ...S.start, ...start }; return `<div class="simb" data-sim="${id}" data-o="${escT(JSON.stringify([start, valg]))}"><div class="sim-t">${simTegn(id, o)}</div>${valg.avlesning === false ? "" : `<div class="sim-l">${simLes(id, o)}</div>`}</div>`; };
 // Gjør modellen levende. Gir { o, sett(verdier), laas() }

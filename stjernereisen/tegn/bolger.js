@@ -1417,7 +1417,7 @@ bilde("elektronsky", {
     kjerne: ["kjernen", [100, 124], [30, 214, "start"], "Bitte liten: hele atomet er rundt 100 000 ganger så bredt."],
     sky: ["elektronsky (1s)", [140, 88], [104, 24], "Prikkene viser hvor elektronet kan bli funnet. Tett med prikker betyr stor sannsynlighet."],
     p: ["2p-orbital", [292, 78], [292, 24], "Elektronskyer kan ha andre former, for eksempel som to dråper."],
-    null: ["aldri her", [292, 124], [352, 214, "end"], "Akkurat i midten av 2p-orbitalen er sannsynligheten null."]
+    null: ["aldri her", [292, 124], [352, 214, "end"], "Kjernen sitter midt i 2p-orbitalen. Akkurat der er sannsynligheten for å finne elektronet null."]
   },
   tegn: h => {
     // r trekkes fra r²·e^(−2r/a) (1s) og r⁴·e^(−r/a)·cos²θ (2p), så prikkene ligger der fysikken sier

@@ -1113,4 +1113,102 @@ Er villaksen på rødlista i Norge? # ja, som nær truet # nei|ja, som utdødd|b
 Hvilken art truer villaksen? # lakselus # hoppekrepsen raudåte|sild|torsk
 Hva er en konsekvensutredning? # undersøkelse før bygging # en rettssak|en byggeplan|en klage`
 });
+
+/* ============================== SAMISK KUNNSKAP I FORVALTNINGEN ============================== */
+FIG.wto = () => F.tabell([["", "Árbediehtu", "Måleinstrumenter"], ["**Tid**", "mange generasjoner", "ofte noen tiår"], ["**Sted**", "der folk ferdes", "der stasjonen står"], ["**Ser**", "helheten", "én ting, nøyaktig"], ["**Deles**", "muntlig og i arbeid", "tall og artikler"]]);
+FIG.wrein = () => F.bilde("reindrift", { navn: true });
+FIG.wsamarbeid = () => F.flyt(["spørsmål fra dem som bruker området", "observasjoner og ord", "målinger", "sammenligne", "felles beslutning"], { ring: true });
+lag({
+  id: "nf10-tradisjonell", kap: "Liv i utvikling", navn: "Samisk kunnskap og bærekraftig bruk", ikon: "🦌", om: "Hvordan árbediehtu og forskning kan brukes sammen når naturen skal forvaltes.",
+  forklar: () => [
+    { t: "En forsker setter ut en værstasjon og måler snødybde én gang i timen. En reindriftsutøver kjører gjennom området, graver i snøen og sier: «Her blir det vanskelig om to uker.» Hvem vet mest? Spørsmålet er feil stilt. De vet *ulike ting om det samme*, og begge deler trengs." },
+    { t: "**Árbediehtu** er nordsamisk og betyr overført kunnskap: det folk har lært av å leve av naturen i mange generasjoner. Den prøves hvert eneste år. Virker den ikke, blir den endret. Slik ligner den på vitenskap, men den lagres i språk, arbeid og fortellinger i stedet for i artikler.", f: FIG.wto() },
+    { t: "Reinen flyttes mellom beiter gjennom åtte årstider. Trykk deg gjennom året. **Tanken er å hvile beitet før det er slitt.** Naturfaget ville kalt det å holde seg under bæreevnen.", f: F.bilde("reindrift", { utforsk: true }) },
+    { t: "**Čáppa eallu** betyr «vakker flokk», og en vakker flokk er en *satt sammen* flokk: ulike farger, aldre og kjønn. Store okserein kan grave gjennom hard snø, så andre får komme til. Rolige, kastrerte okser var til trekk og holdt flokken samlet. Mangfold i flokken er en forsikring, akkurat som genetisk variasjon." },
+    { t: "I 1970- og 1980-årene ble mange rådet til å ha flest simler, fordi det ga mest kjøtt. Senere har forskere og reineiere diskutert om slike flokker tåler dårlige vintre verre. Hva er best? Det kommer an på *hva man vil ha*: høyest gjennomsnitt, eller flest rein som klarer seg det verste året." },
+    { t: "**Elv og hav:** Sjø- og elvesamer har fisket i fjorder og elver i lange tider, med regler for når og hvor det skulle fiskes. I Tanaelva har laksefisket vært stengt siden 2021 (også i 2026), fordi bestandene er for små. Folk mister ikke bare mat, men også stedet der barna lærer kunnskapen. Hvem skal bestemme når den kan åpnes?" },
+    { t: "Naturmangfoldloven sier at myndighetene skal legge vekt både på forskning og på kunnskap fra generasjoners bruk, også den samiske. Noen samler inn ord og fortellinger om snø, vær og steder. Andre bruker satellitter og sendere på reinen. Sammen kan de kontrollere hverandre.", f: FIG.wsamarbeid() },
+    { t: "**Vanlig misforståelse:** «Tradisjonell kunnskap er gammeldags, og derfor er den mindre riktig.» Alder sier ingenting om det. Spør heller det samme om begge: *Hvordan er den prøvd? Hva gjelder den for? Hva kan den ikke svare på?* Akkurat som vitenskap kan den ta feil, og den kan bli bedre." },
+    { t: "**Husk:** Árbediehtu bygger på lang tid og mange steder. Målinger bygger på nøyaktighet og mange like instrumenter. Sammen gir de et bedre grunnlag. Rettigheter og verdier må også med, for en beslutning om natur er aldri bare tall." }
+  ],
+  B: `1 # árbediehtu # overført samisk kunnskap fra generasjon til generasjon
+1 # reinbeite # maten reinen finner ute i naturen
+2 # bæreevne # hvor mange dyr et område tåler uten å ta skade
+2 # siida # gruppe som samarbeider om rein og beite
+2 # guohtun # hvor lett reinen får tak i mat gjennom snøen
+3 # čáppa eallu # en variert og godt satt sammen reinflokk
+3 # forvaltning # å ta vare på og bestemme over bruken av naturen
+4 # medvirkning # at de som blir berørt, får være med og bestemme
+4 # kunnskapsgrunnlag # det en beslutning bygger på`,
+  P: `1 # Árbediehtu blir brukt og utviklet i dag # Árbediehtu finnes bare i museer
+2 # En variert reinflokk kan klare seg bedre i en dårlig vinter # Alle dyrene i flokken bør være like
+2 # Satellitter og feltobservasjoner kan supplere hverandre # Siden vi har satellitter, trengs ikke feltobservasjoner
+3 # Loven krever at samisk erfaringskunnskap blir vurdert i saker om natur # Bare målte tall kan være med når naturen forvaltes
+3 # Tradisjonell kunnskap kan også ta feil og bli rettet på # Tradisjonell kunnskap er alltid riktig fordi den er gammel
+4 # Rettigheter til bruk må avklares før et område bygges ut # Hvis en utbygging er lønnsom, trengs ingen vurdering av bruken
+5 # Lokale observasjoner kan starte ny forskning # Observasjoner fra folk er bare rykter`,
+  K: `2 # Følg reindriften gjennom året. Start om vinteren. # vinterbeite med lav|vårflytting med drektige simler|kalvingsland|sommerbeite med gress og urter|slakting og høstbeite # Det kan variere mellom kysten, vidda og sørsamiske områder.
+3 # Slik kan et lokalt råd bli god forvaltning. # Folk ser en endring|De beskriver den nøyaktig|Forskere måler det samme|Funnene sammenlignes|Man blir enige om tiltak # Det kan begynne begge veier. Noen ganger er det forskerne som oppdager det først.
+4 # Beiteis blir vanligere. Hva skjer? # Mildvær med regn|Vannet fryser på bakken|Laven blir stengt inne|Reinen bruker mye krefter på å grave|Flokken må flyttes eller fôres # Klimaendringene gjør at årbediehtu må tilpasses.`.replace("årbediehtu", "árbediehtu"),
+  Y: `2 # I samisk reindrift er det viktig å flytte flokken [før|lenge etter] at beitet er slitt. Slik holder man seg under [bæreevnen|gjennomsnittet|smeltepunktet]. # Lav bruker lang tid på å vokse igjen.
+3 # Čáppa eallu kan oversettes med «en [vakker|gammel|liten] flokk». I praksis betyr det en [variert|helt lik] flokk. # Noen dyr er gode til å grave, andre til å få kalver.
+4 # Erfaring gir ofte et godt bilde av [hvor og når|den eksakte mengden], mens instrumenter kan gi [nøyaktige tall|full forståelse] for ett sted. # Man vil ha begge deler før man bestemmer.`,
+  S: [
+    { n: [1, 4], sp: "Er dette mest **árbediehtu** eller mest **målinger**?", k: ["Árbediehtu", "Målinger"], t: `0 # å kjenne steder der isen pleier å være svak
+0 # ord for snø som sier om reinen får tak i mat
+0 # å vite når det er tid å flytte, ut fra tegn i naturen
+0 # erfaring om hvilke steiner fisken står ved
+1 # temperaturen fra en værstasjon
+1 # antall laks talt av et kamera
+1 # satellittbilder av snødekket
+1 # vekten på kalvene ved slakting`, hint: "Er det lært av å bruke stedet, eller lest av et instrument?" },
+    { n: [2, 5], sp: "Hva er **best** på det: tradisjonell kunnskap eller målinger?", k: ["Lang erfaring", "Nøyaktige tall"], t: `0 # å vite hvordan elva var på besteforeldrenes tid
+0 # å vite hvor reinen finner beite når det blir is
+0 # å se sammenhengen mellom vær, dyr og planter på ett sted
+1 # å måle hvor mye temperaturen har endret seg på ti år
+1 # å fastslå hvor mange laks som går opp
+1 # å sammenligne to steder med samme enhet
+1 # å se hele Finnmark på én gang fra verdensrommet`, hint: "Kreves det et instrument, eller kreves det et langt liv på stedet?" }
+  ],
+  I: [{ b: "reindrift", n: [1, 5], sp: "Hvilken årstid er markert?", d: `1 # vinter # vinteren (dálvi) # er når reinen graver etter lav
+1 # sommer # sommeren (geassi) # er når kalvene ofte får merke i øret
+2 # var # våren (giđđa) # er når kalvene blir født
+2 # host # høsten (čakča) # er når dyrene er i brunst
+3 # varvinter # vårvinteren (giđđadálvi) # er når flokken ofte flytter på skare som bærer
+3 # hostvinter # høstvinteren (čakčadálvi) # er når den første snøen legger seg` },
+    { b: "naturvern", n: [2, 4], sp: "Hva er markert på tegningen?", d: `2 # rein # villreinen # trenger store områder uten forstyrrelse
+2 # park # nasjonalparken # er vernet, men kan brukes med regler
+2 # myr # myra # lagrer karbon og vann
+3 # sti # stien # samler ferdselen slik at resten får være i fred
+3 # insekt # blomsterenga # gir mat til insektene som bestøver` }],
+  Q: `1 # Hva betyr ordet **árbediehtu**? # overført kunnskap # en samisk årstid|en elv i Finnmark|et navn på rein # Ordet er satt sammen av ord for arv og viten. # Hva kommer fra besteforeldrene?
+1 # Hvorfor flyttes reinen til nye beiter? # Beitet får hvile, og reinen får ny mat # Det blir for varmt å stå stille på ett sted|Loven krever det hver uke|Reinen liker å reise # Lav og planter trenger tid til å vokse opp igjen. # Hva skjer med planter som blir spist hele tiden?
+2 # Hvilken fordel gir de største oksene i en flokk om vinteren? # De kan grave gjennom hard snø # De holder hele flokken varm|De lager melk til kalvene|De spiser minst # Når den store reinen har gravd opp, kan andre også få mat. # Hvem har krefter til å åpne snøen?
+2 # Hva er det beste med å spørre folk som har brukt en elv i 60 år? # De vet hvordan den har endret seg # De kan måle temperaturen bedre enn en føler|De kan bestemme hva som er lov|De husker alle tall helt nøyaktig # Lang erfaring viser endring over tid. Tall og målinger kan kontrollere og fylle ut. # Hva har de sett som forskeren ikke har?
+2 # I tabellen: Hva er en ulempe med måleinstrumenter? # De måler bare der de står # De kan ikke måle temperatur|De må læres i flere generasjoner|De er alltid feil # Værstasjoner er nøyaktige, men det er langt mellom dem i fjellet. # Se på raden «Sted». # wto
+3 # Hvorfor kan en reineier foretrekke en blandet flokk framfor en med nesten bare simler? # Den klarer seg bedre når vinteren blir hard # Den gir mest kjøtt hvert eneste år|Den trenger ikke beite|Simler er farlige for de andre # Det er en avveining mellom høyt gjennomsnitt og lav risiko. # Hva hjelper når snøen er hard?
+3 # Hva er likheten mellom árbediehtu og vitenskap? # Begge blir prøvd mot virkeligheten # Begge blir skrevet i tidsskrifter|Begge bruker bare tall|Begge er like gamle # Kunnskapen må virke i hverdagen, ellers blir den endret. # Hva skjer med kunnskap som ikke stemmer?
+3 # Hva sier naturmangfoldloven om samisk erfaring? # Den skal legges vekt på når myndighetene bestemmer # Den kan ikke brukes i offentlige saker|Den skal alltid gå foran forskning|Den gjelder bare i nasjonalparker # Loven nevner kunnskap som bygger på generasjoners erfaringer gjennom bruk, også samisk bruk. # Er begge former for kunnskap nevnt?
+4 # En forsker måler lite snø på en stasjon, men reineierne sier at beitet er vanskelig. Hva er den mest **sannsynlige** forklaringen? # Et islag på bakken stenger av laven # Reineierne har målt feil enhet|Det finnes ikke lav der|Snødybde har ingenting med mat å gjøre # Dybden sier ikke hvor hard snøen er. Ordet guohtun handler om nettopp det. # Måler stasjonen det som er viktig for reinen?
+4 # Laksefisket i Tana er stengt. Hva er en **følge** som ikke viser igjen i antall fisk? # At unge ikke får lære å fiske # At det blir flere mygg|At elva blir varmere|At laksen blir mindre # Kunnskap som ikke brukes, kan bli borte. Derfor er det ikke bare et spørsmål om fisk. # Hva lærer man når man er med ut?
+4 # Hvorfor bør forskere **spørre om lov** før de samler inn og skriver ned tradisjonell kunnskap? # Kunnskapen tilhører dem som har den # Den er hemmelig for alle|Den er vanligvis feil|Loven forbyr forskning på samisk # Folk må få vite hva opplysningene skal brukes til, og kunne si nei. Slik er det i all god forskning. # Hvem eier det du forteller?
+5 # En kommune vil verne en dal helt mot ferdsel. Samer har alltid beitet der. Hva er et viktig spørsmål før vernet blir bestemt? # Er dalen formet av bruken? # Er dalen lett å fotografere om vinteren?|Hvor mange turister kommer?|Er vernet moderne? # Noen landskap er formet av beiting og høsting. Forbud mot bruk kan endre dem. # Hva har formet landskapet?
+5 # Forskere og reineiere ser samme år at beitet er dårlig, men er uenige om årsaken: for mange rein, eller mer mildvær. Hva ville hjelpe **mest**? # sammenligne områder med ulik flokk og ulikt vær # stemme over hvem som har rett|bruke bare den nyeste rapporten|la være å snakke om det # Da kan de se hvilken faktor som henger sammen med beitet. Begge kan også ha delvis rett. # Hvordan skiller du to årsaker?
+5 # Noen sier: «Samisk bruk bør ha førsterett, for de har brukt området lengst.» Andre sier: «Alle bør ha lik rett.» Hva kan naturfag bidra med? # hva hver løsning betyr for naturen og reinen # hvem som har rett|at begge tar feil|hvilken gruppe som er størst # Rettigheter er et spørsmål for lov og politikk. Naturfaget kan vise følgene. # Hvilken del kan måles?`,
+  X: [
+    [1.5, 1, 5, dataQ([
+      { n: [1, 5], hva: "Et reinbeitedistrikt noterer hvor mange kalver som overlevde vinteren, og hvor mange dager det var is på beitet (tenkt eksempel).", x: ["Dager med is", ""], y: ["Kalver igjen", "%"], xs: [2, 8, 15, 25, 38], ys: [91, 87, 78, 64, 51], sl: 2, q: `1 # Når overlevde **flest** kalver? # når det var få dager med is # når det var mange dager med is|det var likt|bare når det snødde mye # Da kom de lettest til maten. # Hvilket år hadde høyest prosent?
+2 # Hva skjer når antall dager med is øker? # færre kalver overlever # flere kalver overlever|ingenting|kalvene blir større # Linja synker. # Følg punktene mot høyre.
+3 # Omtrent hvor mange av 200 kalver overlevde ved 38 dager med is? # 100 # 50|180|38 # Omtrent 51 % av 200 er rundt 100. # Finn prosenten først.
+4 # Hva er den beste måten å beskrive forskjellen mellom 8 og 25 dager på? # overlevelsen faller med omtrent en firedel # overlevelsen blir helt borte|det er ingen forskjell|det er is som gir mer mat # Fra omtrent 87 % til 64 %, altså 23 prosentpoeng. # Trekk fra hverandre.
+5 # Hva ville reineierens egen erfaring kunne **tilføye** til tabellen? # hvilke steder som er isfrie når det er is # hvor mange prosent 51 er|hva som er minste felles nevner|hvor stor tabellen er # Tabellen sier at det er et problem. Erfaringen kan si hvor det finnes en løsning. # Hva mangler det i tallene?` },
+      { n: [2, 5], hva: "Antall laks som gytte i en elv, regnet ut hvert femte år (tenkt eksempel).", x: ["År", ""], y: ["Gytelaks", ""], xs: [1995, 2005, 2015, 2025], ys: [8200, 6500, 4100, 2700], vis: "tabell", q: `2 # Hvilken utvikling viser tabellen? # antallet har gått ned # antallet har økt|antallet er stabilt|antallet svinger mye # Fra 8 200 til 2 700. # Sammenlign første og siste tall.
+3 # Omtrent hvor stor del er igjen i 2025? # en tredel # halvparten|tre firedeler|en tidel # $2700:8200\\approx0,33$. # Del det nyeste tallet på det eldste.
+4 # Forvaltere vil stenge fisket. Hva bør de også spørre folk ved elva om? # hvor laksen gytte før, og hva som har endret seg # hvor høyt de synes prisen på laks er|om de vil flytte|hvem som er flinkest å telle # Lokal kunnskap kan peke på årsaker og tiltak som tall ikke viser. # Hva vet de som forskeren ikke har sett?` }])]
+  ],
+  rask: `árbediehtu # overført kunnskap # snø|en reintype|en elv
+Hvorfor hviler beitet? # det vokser opp igjen # det blir varmere|det blir til is|reinen sover
+Hva gjør is på bakken med beitet? # stenger det # gir mer lav|varmer det|ingenting
+Hva er čáppa eallu? # en vakker, variert flokk # én enkelt rein|en slakteplass|et snøord`
+});
 }

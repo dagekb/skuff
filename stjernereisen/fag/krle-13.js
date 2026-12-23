@@ -489,7 +489,7 @@ FIG.kr_verden = () => F.soyler([["Kristne", 28.8], ["Muslimer", 25.6], ["Uten re
 rel({
   id: "re-kristendom", navn: "Kristendom", ikon: "✝️", om: "Treenighet, frelse og sakramenter, og en religion med mange kirker.",
   forklar: () => [
-    { t: "Kristendommen begynte som en liten bevegelse innenfor jødedommen. I 2020 regnet 28,8 prosent av verdens befolkning seg som kristne (Pew). De fleste bor i dag utenfor Europa: i Amerika, Afrika og Asia. Rundt halvparten er katolikker.", f: FIG.kr_verden() },
+    { t: "Kristendommen begynte som en liten bevegelse innenfor jødedommen. I 2020 regnet 28,8 prosent av verdens befolkning seg som kristne (Pew). De fleste bor i dag utenfor Europa: i Amerika, Afrika og Asia. Den katolske kirken er størst, med rundt 1,4 milliarder døpte.", f: FIG.kr_verden() },
     { t: "**Jesus Kristus** står i sentrum. Kristne tror at han er både sann Gud og sant menneske, at han døde på korset og sto opp fra de døde. Gud er én, men i tre personer: Far, Sønn og Hellig Ånd. Dette kalles **treenigheten** og ble formulert på kirkemøter på 300-tallet, blant annet i Nikea i år 325.", f: F.svg(300, 170, A.inn(`<path d="M150 22L262 146H38Z" fill="none" stroke="${FARGE.lilla}" stroke-width="4"/>`) + F.tx(150, 16, "Faderen", { s: 15, v: 700 }) + F.tx(46, 164, "Sønnen", { s: 15, v: 700 }) + F.tx(236, 164, "Den hellige ånd", { s: 15, v: 700 }) + F.tx(150, 108, "Gud", { s: 22, v: 800 }), { alt: "Trekant med Faderen, Sønnen og Den hellige ånd i hjørnene og Gud i midten", maks: 340 }) },
     { t: "**Menneskesyn og frelse:** Mennesket er skapt i Guds bilde og har uendelig verdi, men er også preget av **synd**, som skiller det fra Gud og andre. Frelsen er Guds **nåde**. Hvor mye menneskets egne gjerninger betyr, var et av stridsspørsmålene under reformasjonen." },
     { t: "**Sakramentene** er hellige handlinger der kristne mener at Gud gir sin nåde. Katolikker og ortodokse regner med sju, lutheranere med to: dåp og nattverd. Kirkene forstår nattverden ulikt. Trykk på delene i kirkerommet.", f: F.bilde("katolsk", { utforsk: true }) },
@@ -644,5 +644,327 @@ Minnet om Hussein # ashura # id|iftar|ramadan|hajj
 Mystikk i islam # sufisme # sunna|fiqh|salat|sharia
 Viser retningen # mihrab # minbar|minaret|imam|kuppel
 Flest muslimer er # sunni # sjia|sufi|druser|ahmadi`
+});
+
+/* ============================== HINDUISME ============================== */
+FIG.hi_veier = () => spalter([["Karma marga", "oransje", ["handlingens vei", "gjøre sin plikt uten å tenke på lønn"]], ["Jnana marga", "bla", ["innsiktens vei", "forstå at atman og brahman hører sammen"]], ["Bhakti marga", "rosa", ["kjærlighetens vei", "hengivelse til en gud"]]]);
+FIG.hi_to = () => toKilder(kilde("Bak alle gudene er det én virkelighet, brahman. Bildene hjelper oss å samle tankene.", "intervju", TENKT + "hindu, tilhenger av advaita"), kilde("Krishna er en person jeg elsker og snakker med. Jeg vil være nær ham, ikke smelte sammen med ham.", "intervju", TENKT + "hindu, Krishna-tilbeder"));
+rel({
+  id: "re-hinduisme", navn: "Hinduisme", ikon: "🕉️", om: "Samsara, karma og moksha, og et mangfold av guder, tekster og veier.",
+  forklar: () => [
+    { t: "Hinduismen har ingen grunnlegger, ingen felles trosbekjennelse og ingen øverste leder. Ordet kommer av elven Indus og ble brukt av utenforstående om folk som bodde bortenfor den. Mange hinduer kaller tradisjonen **sanatana dharma**, «den evige orden». I 2020 var 14,9 prosent av verdens befolkning hinduer (Pew), de aller fleste i India og Nepal.", f: F.bilde("hindutempel", { utforsk: true }) },
+    { t: "**Virkeligheten:** Alt levende går rundt i **samsara**, kretsløpet av fødsel, død og gjenfødsel. **Karma** betyr at handlinger får følger, i dette livet eller et senere. **Atman** er det innerste selvet, og **brahman** er den grunnleggende virkeligheten i alt. Målet er **moksha**, frigjøring fra kretsløpet.", f: F.bilde("samsara", { navn: true, maks: 380 }) },
+    { t: "Forholdet mellom atman og brahman er omstridt. I **advaita** («ikke-to») er de dypest sett ett. I mer teistiske retninger er sjelen og Gud forskjellige, og frelsen er et evig kjærlighetsforhold. Begge deler er hinduisme.", f: FIG.hi_to() },
+    { t: "**Tre veier** til frigjøring går igjen i Bhagavadgita. Mange kombinerer dem.", f: FIG.hi_veier() },
+    { t: "**Gudene:** Store retninger samler seg om Vishnu, Shiva eller gudinnen (Devi). Vishnu kommer til jorda i ulike skikkelser, **avatarer**, blant andre Rama og Krishna. **Puja** er tilbedelsen hjemme eller i tempelet. *Darshan* er å se og bli sett av guden i bildet.", f: F.bilde("puja", { utforsk: true }) },
+    { t: "**Dharma** er plikt, lov og rett levemåte. Den har tradisjonelt vært ulik etter alder, kjønn og sosial gruppe. **Kastesystemet** deler inn i fire *varna* og tusenvis av *jati*. Utenfor sto **dalitene**, som ble utsatt for grov diskriminering. Grunnloven i India fra 1950 forbyr «urørbarhet», men diskriminering finnes fortsatt." },
+    { t: "**Kritikk innenfra** har en lang historie. Bhakti-poeter avviste kasteskiller, reformatorer på 1800-tallet kjempet mot enkebrenning (*sati*), Gandhi arbeidet for dalitene, og B.R. Ambedkar forlot hinduismen i 1956 og ble buddhist sammen med flere hundre tusen andre." },
+    { t: "**Til muntlig:** Bruk ordet *tradisjoner*. Si gjerne «i mange former for hinduisme» og gi eksempler. Skill mellom det filosofiske, det rituelle og det sosiale. I Norge har mange hinduer tamilsk eller nordindisk bakgrunn, og 14 903 var registrert medlem i 2026 (SSB)." }
+  ],
+  B: `1 # samsara # kretsløpet av fødsel, død og gjenfødsel # =
+1 # karma # at handlinger får følger, også i senere liv # =
+1 # moksha # frigjøring fra kretsløpet # moksa
+1 # puja # tilbedelse med lys, blomster og gaver # pujaen
+2 # atman # det innerste selvet i mennesket # =
+2 # brahman # den grunnleggende virkeligheten i alt # =
+2 # dharma # orden, plikt og rett måte å leve på # =
+2 # avatar # en skikkelse guden viser seg i på jorda # avataren|avatarer
+3 # bhakti # kjærlig hengivelse til en gud # =
+3 # murti # gudebilde som guden kan være til stede i # murtien
+3 # ahimsa # ikke å skade levende vesener # =
+4 # varna # de fire sosiale hovedgruppene i de gamle tekstene # =
+4 # dalit # person fra gruppene som ble regnet som utenfor kastene # daliter|dalitene
+4 # advaita # lære om at atman og brahman dypest sett er ett # advaita vedanta`,
+  D: `1234 # hindutempel # helligdom = Det innerste rommet, der gudebildet står|murti = Bildet guden kan være til stede i|aarti = Lys som svinges foran guden mens folk synger|gaver = Maten deles etterpå som prasad|klokke = Ringes når man kommer inn for å be|kolam = Pyntet mønster som ønsker velkommen`,
+  Q: `1 # Hva er samsara? # Kretsløpet av fødsel og død # Frigjøringen fra kretsløpet ~ Det er moksha.|En hellig elv i Nord-India|En stor gudinne med åtte armer # Alt levende blir født på nytt til det når frigjøring.
+1 # Hva er målet for mange hinduer? # Moksha # Karma ~ Karma er følgene av handlinger, ikke et mål.|Samsara|Puja # Moksha betyr frigjøring.
+1 # Hva er karma? # At handlinger får følger # Flaks og uflaks som ingen kan påvirke|En straff som gudene finner på|En fast bønn om morgenen # Karma er en lov om sammenheng mellom handling og følge, ikke tilfeldig skjebne.
+1 # Hva skjer i en puja? # Man ærer en gud med lys og gaver # Man bekjenner syndene sine for en prest|Man skriver ned nye hellige tekster|Man velger landsbyens leder # Puja kan være hverdagslig foran husalteret eller stor i et tempel.
+2 # Hvorfor er det vanskelig å si når hinduismen begynte? # Den har ingen grunnlegger # Den er yngre enn alle kildene|Hinduer teller ikke år|Den oppsto samtidig i alle land # Tradisjonene har vokst sammen over mer enn tre tusen år.
+2 # Hva er en avatar i hinduismen? # En skikkelse guden viser seg i # En prest som leder tempelet|Et bilde man bruker på nettet|En person uten kaste # Krishna og Rama er avatarer av Vishnu. Dataordet er lånt fra dette begrepet.
+2 # Hva er *prasad*? # Mat som er ofret til guden og deles etterpå # Vann fra Ganges som selges på flaske|En hellig tekst om skapelsen|Prisen man betaler for å få komme inn # Å dele maten er å få del i velsignelsen.
+2 # Se på de tre veiene. Hvilken vei følger den som arbeider for andre uten å tenke på belønning? # Karma marga # Jnana marga ~ Det er innsiktens vei.|Bhakti marga ~ Det er hengivelsens vei.|Ingen av dem # Å handle uten å klamre seg til resultatet er et hovedbudskap i Bhagavadgita. # Hvilket ord betyr handling? # hi_veier
+3 # Les de to utsagnene. Hva er uenigheten? # Om sjelen og Gud til slutt er ett # Om Krishna finnes i hinduismen|Om man kan bruke bilder i bønn|Om gjenfødsel er mulig # Det første er advaita, det andre en teistisk bhakti-tradisjon. # Se på ordene «én virkelighet» og «smelte sammen». # hi_to
+3 # Hvorfor kan man ikke uten videre kalle hinduismen polyteistisk? # Mange ser gudene som sider ved én virkelighet # Hinduer tror ikke på noen guder|Det finnes bare tre guder, og de er like|Ordet kan bare brukes om det gamle Hellas # Noen hinduer tror på mange guder, noen på én høyeste gud, og noen på et upersonlig brahman.
+3 # Hva er sammenhengen mellom karma og dharma? # Å leve etter dharma gir gode følger # Dharma opphever karma helt|Karma gjelder bare prester, dharma bare konger|De to ordene betyr det samme # Dharma sier hva som er rett å gjøre. Karma er følgene av det man gjør.
+3 # Hva er *darshan*? # Å se guden og bli sett # Å ofre et dyr i tempelet|Å gå rundt en stupa|Å faste i ni dager # Gudebildet er ikke bare et minne. Etter innvielsen kan guden være til stede i det.
+3 # Hva sier den indiske grunnloven fra 1950 om «urørbarhet»? # Den er forbudt # Den gjelder bare på landsbygda|Den er en privatsak som staten ikke regulerer|Den er innført for å bevare tradisjonen # Ambedkar ledet komiteen som skrev grunnloven. Diskriminering finnes likevel fortsatt.
+34 # Hvorfor konverterte Ambedkar til buddhismen? # Han mente at den avviste kasteskiller # Han ville bli munk i Tibet|Han ble tvunget av britene|Han ønsket flere guder # Han var selv dalit. Konverteringen i 1956 var både religiøs og politisk.
+4 # En hindu sier: «Kaste er en sosial skikk, ikke religion.» En annen sier: «Kaste er begrunnet i tekstene.» Hva gjør du med uenigheten? # Viser at begge syn finnes, og hva de bygger på # Velger den første, for den er mest moderne|Velger den andre, for den er mest kritisk|Skriver at hinduer ikke forstår sin egen religion # Forholdet mellom kaste og religion er omstridt også blant forskere.
+4 # Hvordan kan læren om karma brukes både til å forsvare og til å kritisere urett? # Den kan forklare ulikhet, men også kreve at man handler rett # Den gjelder bare mennesker som er rike|Den sier at handlinger ikke betyr noe|Den forbyr alle former for kritikk # Noen har brukt karma til å si at fattige har fortjent sin plass. Andre sier at det gir dårlig karma å undertrykke andre.
+4 # Hva er de fire livsmålene i klassisk hinduisme? # Dharma, artha, kama og moksha # Fødsel, barndom, alderdom og død|Vishnu, Shiva, Brahma og Devi|Tro, bønn, faste og almisse # Plikt, velstand, nytelse og frigjøring. Et godt liv kan altså romme glede og penger, innenfor rammen av dharma.
+4 # Hvorfor kalte Gandhi dalitene *harijan*, «Guds barn», og hvorfor liker mange daliter ikke ordet? # Det var ment vennlig, men kan virke nedlatende # Det betyr fiende på hindi|Det var et navn britene hadde funnet på|Det ble brukt bare om muslimer # Mange foretrekker *dalit*, «knust» eller «undertrykt», fordi ordet setter navn på uretten og er valgt av dem selv.
+45 # Mange hinduer i Norge feirer i leide lokaler i helgen og ikke på den nøyaktige festdagen. Hva er dette et eksempel på? # At praksis tilpasses når religion flytter # At hinduismen er i ferd med å forsvinne|At festene ikke har religiøs betydning|At hinduer har gått over til kristendommen # Religion i diaspora endrer seg ofte: helgefester, norskspråklig undervisning og flere tradisjoner under samme tak.
+5 # Hva er den mest treffende sammenligningen mellom moksha og kristen frelse? # Begge er endelige mål, men utfrielsen skjer fra ulike ting # De er det samme, bare på to språk|Moksha er et sted, frelsen er en tilstand i naturen|Begge handler om å bli født på nytt som dyr # Moksha er frihet fra samsara. Kristen frelse er frihet fra synd og død og et liv med Gud. Å si at de er like, skjuler forskjellen.
+5 # Hva er en god kritisk innvending mot begrepet «hinduisme»? # Det samler svært ulike tradisjoner under ett navn # Det er et ord hinduer aldri bruker om seg selv|Det er laget for å beskrive buddhismen|Det gjelder bare tempelet i Oslo # Begrepet ble vanlig i britisk tid. Mange hinduer bruker det likevel stolt i dag.`,
+  P: `1 # Hinduismen har mange hellige tekster. # Hinduismen har bare én hellig bok.
+1 # Mange hinduer har et alter hjemme. # Hinduer kan bare be i et tempel.
+2 # Krishna regnes som en avatar av Vishnu. # Krishna er navnet på en hellig elv.
+2 # Noen hinduer er vegetarianere, andre spiser kjøtt. # Alle hinduer er vegetarianere.
+3 # Bhakti betyr hengivelse til en gud. # Bhakti er regler for handel og eiendom.
+3 # Hinduer har ulike syn på om det finnes én eller flere guder. # Alle hinduer er enige om hvor mange guder som finnes.
+4 # Kastediskriminering er forbudt i India, men finnes fortsatt. # Kastediskriminering er lovlig etter den indiske grunnloven.
+5 # Kritikk av kaste har kommet både innenfra og utenfra. # Kritikk av kaste har bare kommet fra europeere.`,
+  A: `234 # Koble begrepet til forklaringen. # Atman = Det innerste selvet|Brahman = Den grunnleggende virkeligheten|Samsara = Kretsløpet av liv|Moksha = Frigjøringen|Dharma = Plikt og orden|Ahimsa = Ikke-vold # Atman og brahman er nøkkelen til mye hinduisk filosofi.
+123 # Koble tekst eller fest til innholdet. # Vedaene = De eldste tekstene|Bhagavadgita = Samtale mellom Arjuna og Krishna|Ramayana = Eposet om Rama og Sita|Diwali = Lysfest om høsten|Holi = Fargefest om våren`,
+  S: [ { g: "2345", sp: "Hvilken vei til frigjøring passer best?", sp1: "Hvilken vei til frigjøring er dette?", k: ["Handling (karma)", "Innsikt (jnana)", "Hengivelse (bhakti)"], t: `0 # «Jeg gjør plikten min og lar resultatet være Guds.»
+0 # «Jeg hjelper naboen uten å vente takk.»
+0 # «Å stelle de syke er tjenesten min.»
+1 # «Jeg studerer Upanishadene med en lærer.»
+1 # «Jeg mediterer for å se at selvet og det høyeste er ett.»
+1 # «Uvitenhet er det som binder oss.»
+2 # «Jeg synger Krishnas navn hver kveld.»
+2 # «Jeg gir blomster til Lakshmi av kjærlighet.»
+2 # «Gud er min nærmeste venn.»` } ],
+  Y: `345 # Det innerste selvet kalles [atman|avatar|artha]. I advaita er det dypest sett ett med [brahman|dharma|karma]. Frigjøringen fra [samsara|puja|bhakti] heter moksha. # Andre retninger mener at selvet og Gud alltid er to.`,
+  M: `345 # Trykk på setningene som generaliserer for mye. # Mange hinduer feirer diwali.|*Hinduer spiser aldri kjøtt.|Noen ser gudene som sider ved brahman.|*Alle hinduer følger kastereglene.|Ganesha er en populær gud. # «Aldri» og «alle» passer dårlig på en så mangfoldig tradisjon.`,
+  rask: `Kretsløpet av liv # samsara # moksha|dharma|puja|karma
+Frigjøring # moksha # samsara|karma|varna|puja
+Handling og følge # karma # atman|murti|bhakti|prasad
+Plikt og orden # dharma # moksha|puja|avatar|atman
+Det innerste selvet # atman # brahman|avatar|dalit|murti
+Gudebilde # murti # mantra|puja|varna|veda
+Vishnu på jorda # avatar # guru|dalit|bodhisattva|atman
+Ikke-vold # ahimsa # advaita|artha|ashram|atman`
+});
+
+/* ============================== BUDDHISME ============================== */
+FIG.bu_sann = () => F.flyt(["**Dukkha:** Livet rommer lidelse og utilfredshet", "**Årsaken:** begjær og uvitenhet", "**Opphøret:** lidelsen kan ta slutt", "**Veien:** den åttedelte veien"], { farger: ["rod", "oransje", "gronn", "bla"] });
+FIG.bu_retn = () => spalter([["Theravada", "oransje", ["Sri Lanka, Thailand, Myanmar", "palikanon", "munker og nonner viktige", "ideal: arhat"]], ["Mahayana", "gronn", ["Kina, Japan, Korea, Vietnam", "mange nye sutraer", "ideal: bodhisattva", "zen og Det rene land"]], ["Vajrayana", "rod", ["Tibet, Mongolia, Bhutan", "bygger på mahayana", "ritualer, mantraer, lærere (lamaer)"]]]);
+FIG.bu_brev = () => kilde("Jeg går til tempelet på Buddhas fødselsdag, gir mat til munkene og prøver å la være å lyve. Meditert har jeg aldri. Det tar vel munkene seg av.", "intervju", TENKT + "buddhist med thailandsk bakgrunn, 54 år");
+rel({
+  id: "re-buddhisme", navn: "Buddhisme", ikon: "☸️", om: "Lidelsen, veien ut av den og tanken om at ingenting har et fast selv.",
+  forklar: () => [
+    { t: "Hvorfor er vi så ofte utilfredse, også når alt går bra? Det spørsmålet er utgangspunktet i buddhismen. Siddharta Gautama levde i Nord-India for rundt 2500 år siden. Tradisjonen forteller at han forlot et rikt liv, søkte svaret og ble **Buddha**, «den våkne».", f: F.bilde("siddharta", { maks: 440 }) },
+    { t: "**De fire edle sannhetene** er bygd opp som en legetime: Hva er sykdommen? Hva er årsaken? Kan den kureres? Hva er medisinen?", f: FIG.bu_sann() },
+    { t: "**Den åttedelte veien** er medisinen: visdom, etikk og meditasjon. *Rett* betyr her hel og velrettet. Delene øves samtidig, ikke etter tur. Trykk på eikene i hjulet.", f: F.bilde("attedeltevei", { utforsk: true }) },
+    { t: "**Tre kjennetegn** gjelder alt som finnes: Det er foranderlig (*anicca*), det kan ikke gi varig tilfredshet (*dukkha*), og det mangler et fast selv (*anatta*). Her skiller buddhismen seg fra mye hinduisk tenkning, som regner med et evig atman.", f: spalter([["Anicca", "bla", ["Alt forandrer seg."]], ["Dukkha", "rod", ["Ingenting gir varig ro."]], ["Anatta", "lilla", ["Det finnes ikke et fast «jeg»."]]]) },
+    { t: "**Gjenfødsel uten sjel?** Mange buddhister bruker bildet av en flamme som tenner et nytt lys: Det er en sammenheng, men ingen ting som flytter seg over. Karma er viljen bak handlingene. **Nirvana** er at begjær, hat og uvitenhet er sluknet." },
+    { t: "**De tre juvelene** er Buddha, dharma (læren) og sangha (fellesskapet). Lekfolk følger gjerne fem leveregler: ikke drepe, ikke stjele, ikke misbruke seksualitet, ikke lyve og ikke ruse seg. Mange gir mat til munker og nonner og får **fortjeneste** tilbake.", f: F.bilde("buddhistmunk", { utforsk: true }) },
+    { t: "**Retninger:** I theravada er idealet *arhaten*, som når nirvana. I mahayana er det **bodhisattvaen**, som utsetter sin egen endelige frigjøring for å hjelpe andre. Vajrayana er den tibetanske formen.", f: FIG.bu_retn() },
+    { t: "**Myter å rydde opp i:** Buddha regnes ikke som en skapergud, men guder og ånder finnes i mange buddhistiske samfunn. Ikke alle mediterer. Buddhister er ikke alltid fredelige: Også buddhismen har vært brukt i nasjonalisme og konflikt. I Norge var 22 802 registrert i 2026 (SSB)." }
+  ],
+  B: `1 # dukkha # lidelse eller utilfredshet # =
+1 # nirvana # tilstanden der begjær, hat og uvitenhet er sluknet # =
+1 # sangha # fellesskapet, særlig av munker og nonner # sanghaen
+2 # dharma (i buddhismen) # læren Buddha ga videre # dharma|dharmaen
+2 # den åttedelte veien # veien ut av lidelsen gjennom visdom, etikk og meditasjon # åttedelte vei|den edle åttedelte veien
+2 # middelveien # balansen mellom luksus og streng askese # middelvei
+3 # anatta # læren om at det ikke finnes et fast selv # anatman|ikke-selv
+3 # anicca # at alt er foranderlig # anitya|forgjengelighet
+3 # bodhisattva # en som utsetter sin egen frigjøring for å hjelpe andre # bodhisattvaen
+4 # metta # kjærlig vennlighet mot alle levende vesener # =
+4 # shunyata # tomhet, at alt mangler en selvstendig kjerne # sunyata|tomhet
+4 # arhat # en som har nådd nirvana, idealet i theravada # arhaten`,
+  D: `123 # attedeltevei # tale = Å snakke sant og vennlig|handling = Å ikke drepe, stjele eller gjøre urett|levevei = Å tjene til livet uten å skade andre|oppmerksom = Å være bevisst kropp, følelser og tanker|konsentrasjon = Å samle sinnet i meditasjon|syn = Å forstå de fire edle sannhetene
+234 # buddhisttempel # stupa = Kuppel med relikvier eller minner, som man går rundt|buddha = Figur som minner om den våkne og læren hans|lotus = Bilde på renhet som vokser opp av gjørma|flagg = Bønner som vinden sprer, særlig i Tibet og Nepal`,
+  Q: `1 # Hva betyr tittelen Buddha? # Den våkne # Den allmektige|Den døpte|Guds sønn # Tittelen gjelder en som har våknet til innsikt. Siddharta Gautama er den mest kjente.
+1 # Hva er årsaken til lidelsen etter den andre edle sannheten? # Begjær # Uflaks|Sinte guder|At vi ber for lite # Vi klamrer oss til ting som ikke varer. Bak begjæret ligger uvitenhet.
+1 # Hva heter målet i buddhismen? # Nirvana # Samsara ~ Det er kretsløpet man vil ut av.|Dukkha|Sangha # Nirvana betyr omtrent «utslokking»: Begjær, hat og uvitenhet slukner.
+1 # Hvilke tre områder dekker den åttedelte veien? # Visdom, etikk og meditasjon # Bønn, faste og almisse|Kunst, musikk og dans|Tro, håp og kjærlighet # Inndelingen gjør det lettere å huske de åtte leddene.
+2 # Hvorfor blir de fire edle sannhetene sammenlignet med en legetime? # De går fra problem til årsak og behandling # De handler om hvilke urter munker bruker|Buddha var utdannet lege|De ble først brukt på sykehus # Dukkha er sykdommen, begjær årsaken, opphøret er mulig, og veien er behandlingen.
+2 # Hva menes med *anatta*? # At det ikke finnes et fast selv # At alle har en evig sjel ~ Det ligner mer på læren om atman.|At ingen bør ha egne meninger|At mennesker er uten verdi # Vi er en strøm av kropp, følelser og tanker som stadig forandrer seg.
+2 # Hva er en bodhisattva? # En som vil hjelpe alle til frigjøring # En munk som har gitt opp å meditere|Et tempel med mange etasjer|En straffende gud # Idealet er særlig viktig i mahayana. Avalokiteshvara, medfølelsens bodhisattva, er svært populær.
+2 # Hvordan hører lekfolk og munker sammen i mange buddhistiske land? # Lekfolk gir mat, munkene gir undervisning # Munkene arbeider på gårdene til lekfolket|Lekfolk har ikke lov til å møte munker|Munkene betaler lekfolk for å be # Å gi er en god handling som gir fortjeneste. Munker og nonner bevarer læren.
+2 # Les intervjuet. Hva er den beste slutningen? # Buddhistisk liv kan være mer enn meditasjon # Hun er ikke en ekte buddhist|Meditasjon er forbudt for kvinner|Thailandske buddhister lyver sjelden # For mange er gaver, høytider og leveregler kjernen. Bildet av den mediterende buddhisten er delvis formet i Vesten. # Hva gjør hun, og hva gjør hun ikke? # bu_brev
+3 # Hva er middelveien? # Balansen mellom nytelse og selvpining # Å være halvt buddhist og halvt hindu|Å meditere midt på dagen|Å velge det flertallet mener # Tradisjonen forteller at Siddharta hadde prøvd både palassliv og streng faste før han fant den.
+3 # Hva er en viktig forskjell på theravada og mahayana? # Synet på hvilke tekster som er hellige # Om Buddha har levd|Om lidelse finnes|Om karma har betydning # Mahayana godtar mange sutraer som theravada ikke regner med. Idealene er også ulike.
+3 # Hvordan kan det finnes gjenfødsel når det ikke finnes en sjel? # Det er en årsakskjede, slik én flamme tenner en annen # Sjelen gjemmer seg i kroppen til neste liv|Gud skaper en kopi av personen|Det går ikke, så buddhister avviser gjenfødsel # Det som føres videre, er virkninger av handlinger, ikke et uforandret jeg.
+3 # Hva betyr *rett levevei*? # Et arbeid som ikke skader andre # Å bo på landet og dyrke sin egen mat|Å tjene mest mulig og gi alt bort|Å bli munk før man er tretti # Handel med våpen, mennesker og rusmidler er klassiske eksempler på det man bør unngå.
+34 # Hvorfor ble spørsmålet om nonner omstridt på 1900- og 2000-tallet? # Den fulle nonneordinasjonen hadde dødd ut i noen tradisjoner # Buddha forbød kvinner å høre læren|Det finnes ingen kvinner som vil bli nonner|Nonner er vanligere enn munker i alle land # Noen vil gjenopprette ordinasjonen med hjelp fra mahayana. Andre mener at det bryter reglene.
+4 # Hva er *engasjert buddhisme*? # Å bruke buddhistiske idealer i arbeid for fred og rettferd # Å gifte seg i et buddhistisk tempel|Å meditere minst fem timer om dagen|En regel om at munker må stemme ved valg # Uttrykket knyttes særlig til den vietnamesiske munken Thich Nhat Hanh, som arbeidet for fred under Vietnamkrigen.
+4 # Buddhistiske munker har også støttet nasjonalisme og fiendskap mot minoriteter, blant annet i Myanmar. Hvordan bør det omtales? # Som en bruk av religionen, sammen med stemmene som protesterer # Som bevis på at buddhismen egentlig er voldelig|Det bør holdes skjult for å vise respekt|Som et tegn på at disse ikke er mennesker # Ingen religion er bare fredelig eller voldelig. Vis hvem som handler, hvorfor, og hvem som er uenige.
+4 # Er buddhismen en religion eller en filosofi? Hva er det beste svaret? # Den har begge sider, og svaret avhenger av definisjonen # Bare filosofi, for buddhister har ingen ritualer|Bare religion, for buddhister tenker ikke kritisk|Ingen av delene, for den er en treningsform # Templer, høytider og ordensliv finnes ved siden av avansert filosofi.
+45 # Hva er spenningen i å bruke *mindfulness* på arbeidsplasser? # Metoden er løsrevet fra etikken og målet i buddhismen # Metoden har ingen forbindelse til buddhismen|Metoden er forbudt for ikke-buddhister|Metoden krever at man blir munk # Noen ser det som nyttig og universelt. Andre mener at det blir et verktøy for å tåle dårlige forhold.
+5 # «Hvis det ikke finnes noe selv, har ingen ansvar.» Hva vil en buddhist typisk svare? # Handlinger får følger selv om selvet er foranderlig # Det stemmer, derfor finnes det ingen etikk i buddhismen|Ansvaret ligger hos gudene|Bare munker har ansvar # Læren om selvet skal svekke egoismen, ikke ansvaret. Personen i morgen henger sammen med den som handler i dag.
+5 # Hvilken forskjell mellom buddhismens anatta og Descartes' «Jeg tenker, altså er jeg» er viktigst? # Descartes finner et sikkert jeg, buddhisten bare tanker som kommer og går # Descartes mener at tanker ikke finnes|Buddhister mener at bare kroppen finnes|Begge konkluderer med at jeget er evig # Sammenligningen er nyttig fordi begge undersøker egen erfaring, men ender ulikt.`,
+  P: `1 # Buddha betyr «den våkne». # Buddha betyr «den allmektige».
+1 # Etikk er en del av den åttedelte veien. # Den åttedelte veien handler bare om å sitte stille.
+2 # Alt er foranderlig etter buddhistisk lære. # Buddhismen lærer at sjelen er evig og uforanderlig.
+2 # Mange buddhister mediterer sjelden eller aldri. # Alle buddhister mediterer hver dag.
+3 # Bodhisattva-idealet står sterkt i mahayana. # Bodhisattva-idealet er avvist i mahayana.
+3 # Zen er en del av mahayana-tradisjonen. # Zen er en egen religion som oppsto i Europa.
+4 # Buddhismen kan også bli brukt i nasjonalistiske konflikter. # Buddhister har aldri vært innblandet i konflikter.
+5 # Karma handler om viljen bak handlingen. # Karma er en gud som deler ut straff.`,
+  A: `234 # Koble begrepet til betydningen. # Dukkha = Lidelse og utilfredshet|Anicca = Foranderlighet|Anatta = Ikke-selv|Sangha = Fellesskapet|Nirvana = Utslokking av begjær|Metta = Kjærlig vennlighet # Anicca, dukkha og anatta er de tre kjennetegnene.
+123 # Koble retningen til landet der den er mest utbredt. # Theravada = Thailand|Zen = Japan|Vajrayana = Bhutan|Mahayana med vietnamesisk preg = Vietnam`,
+  S: [ { g: "2345", sp: "Theravada, mahayana eller vajrayana?", sp1: "Hvilken retning passer best?", k: ["Theravada", "Mahayana", "Vajrayana"], t: `0 # Bygger på palikanon og avviser senere sutraer
+0 # Er størst i Sri Lanka, Thailand og Myanmar
+0 # Har arhaten som ideal
+1 # Har zen og Det rene land som kjente skoler
+1 # Er størst i Kina, Japan, Korea og Vietnam
+1 # Er kjent for Lotus-sutraen
+2 # Er hovedformen i Tibet og Bhutan
+2 # Dalai Lama er den mest kjente læreren
+2 # Bruker sandmandalaer og hemmelige ritualer med lærer` },
+    { g: "1234", sp: "Hvilken del av den åttedelte veien hører øvelsen til?", sp1: "Visdom, etikk eller meditasjon?", k: ["Visdom", "Etikk", "Meditasjon"], t: `0 # Å forstå de fire edle sannhetene
+0 # Å ønske andre vel i stedet for å ville skade
+1 # Å la være å lyve om en kollega
+1 # Å si nei til en jobb i våpenhandel
+1 # Å ikke ta det som ikke er gitt
+2 # Å følge pusten uten å bli dratt med av tankene
+2 # Å legge merke til sinnet før det tar over
+2 # Å samle oppmerksomheten om én ting` } ],
+  R: `123 # Sett de fire edle sannhetene i riktig rekkefølge. # Livet rommer lidelse|Lidelsen har en årsak|Lidelsen kan opphøre|Det finnes en vei til opphøret # Problem, årsak, mulighet og metode.`,
+  Y: `345 # Alt er foranderlig, altså [anicca|atman|ahimsa]. Vi mangler et fast selv, altså [anatta|advaita|arhat]. Den som klamrer seg til det som ikke varer, møter [dukkha|metta|sangha]. # De tre kjennetegnene henger sammen: Vi lider fordi vi vil at det foranderlige skal være fast.`,
+  rask: `Lidelse, utilfredshet # dukkha # nirvana|metta|sangha|sutra
+Ikke-selv # anatta # atman|anicca|arhat|metta
+Alt forandrer seg # anicca # anatta|dukkha|mantra|karma
+Fellesskapet # sangha # sutra|stupa|samsara|zen
+Hjelper alle først # bodhisattva # arhat|lama|guru|avatar
+Størst i Thailand # theravada # mahayana|zen|vajrayana|sikhisme
+Tibetansk buddhisme # vajrayana # theravada|zen|advaita|sjia
+Kjærlig vennlighet # metta # dukkha|anicca|karma|stupa`
+});
+
+/* ============================== LIVSSYNSHUMANISME ============================== */
+FIG.hu_sammen = () => F.tabell([["", "Sier noe om Gud", "Sier noe om etikk"], ["Ateist", "ja: tror ikke", "nei, ikke i seg selv"], ["Agnostiker", "ja: kan ikke vite", "nei, ikke i seg selv"], ["Livssynshumanist", "lever uten tro på gud", "ja: menneskeverd, fornuft, medfølelse"]]);
+rel({
+  id: "re-livssynshumanisme", navn: "Livssynshumanisme", ikon: "🧑‍🤝‍🧑", om: "Et livssyn uten gud, med mennesket, fornuften og medfølelsen i sentrum.",
+  forklar: () => [
+    { t: "Kan man ha faste verdier uten å tro på en gud? Ja, svarer livssynshumanister. **Livssynshumanisme** er et sekulært livssyn der mennesket selv har ansvaret for å gi livet mening og finne ut hva som er rett.", f: rekken([[F.symbol("humanisme", { b: 130 }), "Det lykkelige mennesket, et mye brukt symbol"]], 170) },
+    { t: "**Tre ord som blandes sammen:** En ateist tror ikke at det finnes noen gud. En agnostiker mener at vi ikke kan vite det. Begge sier noe om *gud*, men ingenting om hvordan vi bør leve. En livssynshumanist har i tillegg et positivt program.", f: FIG.hu_sammen() },
+    { t: "**Virkelighet og kunnskap:** De fleste livssynshumanister er **naturalister**: Verden er den naturlige verden, og mennesket er blitt til gjennom evolusjon. Kunnskap får vi gjennom erfaring, fornuft og vitenskap. Påstander skal kunne prøves og endres." },
+    { t: "**Mennesket og etikken:** Alle har lik verdi i kraft av å være mennesker. Etikken bygges på **medfølelse, fornuft og ansvar**, ikke på bud fra en gud. Mange viser til menneskerettighetene og den gylne regel, og mange tar med hensynet til dyr og natur.", f: spalter([["Fornuft", "bla", ["Hva er godt begrunnet?"]], ["Empati", "rosa", ["Hvordan har den andre det?"]], ["Ansvar", "gronn", ["Ingen andre rydder opp for oss."]]]) },
+    { t: "**Praksis:** I Norge er Human-Etisk Forbund, stiftet i 1956, den største organisasjonen. Den tilbyr navnefest, konfirmasjon, vigsel og gravferd. Livssynssamfunnene hadde til sammen 159 275 registrerte medlemmer i 2026 (SSB). Trykk på delene i seremonien.", f: F.bilde("humankonfirmasjon", { utforsk: true }) },
+    { t: "**Historie:** Røttene går til tenkere i det gamle Hellas og til renessansens humanister, som ofte var kristne. I opplysningstiden ble fornuft og religionskritikk viktig. I 1952 vedtok humanister fra flere land *Amsterdam-erklæringen*, som er fornyet flere ganger.", f: F.tidslinje([[1500, "Renessansehumanister"], [1750, "Opplysningstid"], [1952, "Amsterdam-erklæringen"]], {}) },
+    { t: "**Kritikk:** Troende spør gjerne hva menneskeverdet hviler på hvis det ikke er gitt av Gud. Andre mener at humanismen setter mennesket for høyt over andre arter, eller at den har for stor tro på fornuften. Humanister svarer at verdier kan begrunnes med erfaring av lidelse og med samtale mellom likeverdige." },
+    { t: "**Til muntlig:** Ordet *humanisme* brukes om flere ting. Kristne kan også være humanister i vid forstand, altså opptatt av menneskeverd. **Livssyns**humanisme er det sekulære livssynet. Grunnloven § 2 nevner «vår kristne og humanistiske arv»." }
+  ],
+  B: `1 # livssynshumanisme # sekulært livssyn med mennesket og fornuften i sentrum # livssynshumanismen|sekulær humanisme|humanetikk|human-etikk
+1 # ateist # en som ikke tror at det finnes noen gud # ateisten
+1 # empati # evnen til å leve seg inn i hvordan andre har det # empatien|medfølelse
+2 # menneskeverd # den like verdien alle har i kraft av å være mennesker # menneskeverdet
+2 # sekulær stat # stat som ikke er knyttet til én religion # =
+3 # naturalisme # syn på verden der alt har naturlige forklaringer # naturalismen
+3 # autonomi # evnen og retten til å bestemme over seg selv # autonomien
+3 # renessansehumanisme # interesse for mennesket og antikkens tekster på 1400- og 1500-tallet # renessansehumanismen
+4 # antroposentrisme # å sette mennesket i sentrum for all verdi # antroposentrismen
+4 # rasjonalisme # å legge stor vekt på fornuften som kilde til kunnskap # rasjonalismen`,
+  D: `12 # humankonfirmasjon # tale = Her snakker noen til ungdommene om livet og ansvaret|ungdom = De har gått på kurs om etikk og identitet|bevis = Viser at kurset er fullført|musikk = Fast innslag i seremonien, der andre ville hatt salmer`,
+  Q: `1 # Hva er sentralt i livssynshumanismen? # Mennesket og fornuften # Bønn til menneskets skaper|Håpet om gjenfødsel|Lydighet mot en hellig bok # Livssynet er sekulært og legger ansvaret på oss mennesker.
+1 # Hvilken organisasjon er den største for livssynshumanister i Norge? # Human-Etisk Forbund # Kirkens Bymisjon|Samarbeidsrådet for tros- og livssynssamfunn|Buddhistforbundet # Forbundet ble stiftet i 1956 og er blant de største av sitt slag i verden.
+1 # Hva er en humanistisk navnefest? # En feiring av et nytt barn uten dåp # En fest der man skifter etternavn|En dåp med norsk vann|En minnestund for en som er død # Barnet ønskes velkommen med taler, musikk og familie.
+1 # Hva skiller livssynshumanismen fra kristendommen? # Den bygger ikke på troen på en gud # Den er mot menneskerettighetene|Den har ingen verdier|Den feirer ingen overganger i livet # Mange verdier er felles, men begrunnelsen er en annen.
+2 # Hva er mer med livssynshumanisme enn med ateisme? # Et syn på etikk og menneskeverd # Et krav om å gå på møter hver uke|En tro på at mennesket er udødelig|Et forbud mot religion # Ateisme sier bare at man ikke tror på noen gud. # Se på den siste kolonnen. # hu_sammen
+2 # Hvor henter livssynshumanister etikken sin fra? # Fornuft, erfaring og medfølelse # Åpenbaringer i hellige bøker|Horoskop og stjernetegn|Det flertallet mener til enhver tid # Verdier må begrunnes med argumenter andre kan prøve.
+2 # Hvorfor var mange av renessansens humanister kristne? # Humanisme betydde interesse for mennesket og antikken # De visste ikke hva ordet kristen betydde|De fleste var ateister i hemmelighet|Kirken påla alle å bli humanister # Erasmus av Rotterdam er et godt eksempel. Det sekulære livssynet kom senere.
+2 # Hva mener en naturalist? # Verden kan forklares uten overnaturlige krefter # Naturen er en gud som bør tilbes|Bare det som er spist, er virkelig|Alt i naturen er godt for mennesket # Naturalisme er vanlig blant livssynshumanister.
+2 # Hva var formålet da humanister fra flere land møttes i Amsterdam i 1952? # Å formulere felles grunnverdier # Å starte en ny kirke|Å skrive en hellig bok|Å forby religion i Europa # Erklæringen er fornyet, blant annet i 2002 og 2022.
+3 # En kristen sier: «Uten Gud er alt tillatt.» Hva er et typisk humanistisk svar? # Vi kan begrunne moral med hva som skader og hjelper mennesker # Ja, derfor bør vi ikke ha regler|Moral er bare smak og behag for alle|Gud finnes, men bryr seg ikke om moral # Humanister viser til empati, fornuft og at samfunn trenger felles normer.
+3 # Hva er spørsmålet i innvendingen om *antroposentrisme*? # Om mennesket får for stor plass på bekostning av natur og dyr # Om mennesket er skapt på den sjette dagen|Om for få mennesker får stemme|Om humanister misliker mennesker # Mange humanister svarer med å utvide omsorgen til alle som kan lide.
+3 # Hvorfor er mange livssynshumanister for en sekulær stat? # Staten skal behandle alle livssyn likt # De vil at staten skal være ateistisk|De vil stenge kirkene|De mener at staten er hellig # En sekulær stat er ikke det samme som en stat mot religion. Også mange troende ønsker den.
+3 # Hvilken påstand er en vanlig misforståelse? # Livssynshumanister har ingen verdier # Livssynshumanister har egne seremonier|Livssynshumanister kan samarbeide med troende|Livssynshumanister er uenige om en del spørsmål # Livssynet er nettopp et sett av verdier, med menneskeverd øverst.
+34 # Mange foreldre velger humanistisk konfirmasjon selv om de ikke er medlemmer. Hva viser det? # At ritualer kan ha verdi uten et bestemt livssyn # At de har konvertert|At konfirmasjon er påbudt ved lov|At seremonien egentlig er kristen # Overgangsritualer samler familien og markerer at noen blir voksne. Funksjonen kan være viktigere enn læren.
+4 # Hva er det sterkeste argumentet *mot* at menneskeverdet må begrunnes religiøst? # Mennesker med ulike livssyn trenger en felles begrunnelse # Religiøse mennesker tror ikke på menneskeverd|Menneskeverdet ble funnet opp i 1956|Fornuften er lik hos alle dyr # Verdenserklæringen fra 1948 lot med vilje begrunnelsen stå åpen, så ulike tradisjoner kunne slutte seg til.
+4 # Hva er det sterkeste argumentet *for* at humanismen trenger å svare på hva menneskeverdet hviler på? # Lik verdi følger ikke av det vitenskapen kan måle # Naturen viser at alle er like sterke|Humanister er ikke gode mennesker|Ingen har noen gang spurt om det # Evolusjonen forteller hvordan vi ble til, ikke hvorfor vi bør behandle hverandre som likeverdige. Det må begrunnes på en annen måte.
+4 # En humanist og en buddhist er enige om å redusere lidelse. Hvor kan de være uenige? # Om karma og gjenfødsel # Om lidelse er vondt|Om mennesker kan gjøre noe|Om vi bør være vennlige # Felles etikk kan hvile på ulike virkelighetssyn.
+45 # Hvordan svarer mange livssynshumanister på spørsmålet om meningen med livet? # Mening er noe mennesker skaper sammen # Meningen er gitt av universet før vi blir født|Spørsmålet er forbudt å stille|Meningen er å leve så lenge som mulig # Kjærlighet, arbeid, kunst og ansvar kan gi mening selv om livet er endelig.
+5 # Grunnloven § 2 sier at verdigrunnlaget «forblir vår kristne og humanistiske arv». Hva er en *kritisk* innvending? # Formuleringen kan få andre livssyn til å føle seg utenfor # Loven gjør Norge til en ateistisk stat|Loven sier at alle må være medlem av kirken|Humanisme er ikke nevnt i loven # Forsvarere svarer at setningen beskriver historien, og at samme paragraf forplikter staten på demokrati, rettsstat og menneskerettigheter.
+5 # Kan livssynshumanismen kalles en religion? Hva er det faglig beste svaret? # Etter en funksjonell definisjon har den mange fellestrekk # Ja, fordi alle organisasjoner er religioner|Nei, fordi den ikke har noen seremonier|Ja, fordi humanister ber til mennesket # Den gir mening, fellesskap og ritualer. Etter en substansiell definisjon med det hellige er den ikke religion, og de fleste humanister avviser ordet.`,
+  P: `1 # Livssynshumanister lever uten tro på en gud. # Livssynshumanister ber til mennesket som gud.
+1 # Human-Etisk Forbund tilbyr både vigsel og gravferd. # Human-Etisk Forbund tilbyr bare konfirmasjon.
+2 # En ateist kan ha svært ulike verdier. # Alle ateister er livssynshumanister.
+2 # Mange kristne kaller seg humanister i vid forstand. # Kristne kan ikke være opptatt av menneskeverd.
+3 # En sekulær stat kan verne om religionsfriheten. # En sekulær stat må forby religion.
+3 # Humanister kan være uenige om dyrs rettigheter. # Humanister har samme svar på alle etiske spørsmål.
+4 # Livssynshumanismen har fått kritikk for å sette mennesket i sentrum. # Livssynshumanismen blir aldri kritisert.
+5 # Etikk kan begrunnes uten henvisning til en gud. # Alle filosofer er enige om at etikk krever en gud.`,
+  A: `234 # Koble livssynet til kjernen. # Ateisme = Det finnes ingen gud|Agnostisisme = Vi kan ikke vite om Gud finnes|Livssynshumanisme = Mennesket har ansvar og lik verdi|Naturalisme = Alt har naturlige forklaringer|Panteisme = Gud er i alt som finnes|Deisme = Gud skapte verden, men griper ikke inn`,
+  S: [ { g: "2345", sp: "Hvem ville trolig sagt dette?", sp1: "Hvem ville trolig sagt dette?", k: ["Livssynshumanist", "Agnostiker", "Kristen"], t: `0 # «Vi har dette ene livet, og vi har ansvar for hverandre.»
+0 # «Etikk bygger på medfølelse og fornuft, ikke på bud ovenfra.»
+0 # «Mening er noe vi skaper sammen, uten hjelp fra en gud.»
+1 # «Om det finnes en gud, kan ingen vite.»
+1 # «Jeg lar gudsspørsmålet stå åpent.»
+1 # «Både troende og ateister hevder mer enn de kan vite.»
+2 # «Menneskeverdet er gitt av Gud, som skapte oss i sitt bilde.»
+2 # «Nåden er større enn feilene mine.»
+2 # «Jesu oppstandelse gir håp også i døden.»` } ],
+  Y: `345 # Den som ikke tror på noen gud, er [ateist|deist|panteist]. Den som i tillegg bygger etikken på menneskeverd og fornuft, er [livssynshumanist|agnostiker|teolog]. Kritikere spør om dette synet blir for [antroposentrisk|polyteistisk|bokstavelig], altså for menneskesentrert. # Å kunne gjengi kritikk er like viktig som å kunne gjengi læren.`,
+  M: `345 # Trykk på argumentene som en livssynshumanist kan bruke uten å vise til Gud. # *Alle kan føle smerte, derfor bør vi unngå å påføre den.|Mennesket er skapt i Guds bilde.|*Hvis reglene skal gjelde for alle, må de kunne begrunnes for alle.|Budene ble gitt på Sinai.|*Vi vet av erfaring hva krenkelser gjør med folk. # De tre viser til sårbarhet, gjensidighet og erfaring.`
+});
+
+/* ============================== SAMMENLIGNING ============================== */
+FIG.sa_tab = () => F.tabell([["", "Virkeligheten", "Problemet", "Målet"], ["Kristendom", "Gud og skaperverket", "synd", "frelse"], ["Islam", "én Gud, skaperen", "å glemme Gud", "paradis"], ["Hinduisme", "samsara, brahman", "uvitenhet", "moksha"], ["Buddhisme", "alt er i endring", "begjær", "nirvana"], ["Humanisme", "naturen", "urett og lidelse", "et godt liv her"]]);
+FIG.sa_abraham = () => F.bilde("abraham", { navn: true, maks: 380 });
+FIG.sa_oppgave = () => kilde("Hinduismen og kristendommen er egentlig like. Begge har én gud i tre: Brahma, Vishnu og Shiva er det samme som Faderen, Sønnen og Den hellige ånd.", "Fra en elevtekst", TENKT + "elev på VG3");
+rel({
+  id: "re-sammenligning", navn: "Å sammenligne livssyn", ikon: "⚖️", om: "Likheter og forskjeller mellom østlige og vestlige tradisjoner, uten å rangere.",
+  forklar: () => [
+    { t: "«Alle religioner er egentlig like.» «Religioner er helt forskjellige.» Begge setningene er for enkle. Å **sammenligne** er å velge ett tema, se på det samme hos to eller flere, og forklare både likheter og forskjeller.", f: F.flyt(["Velg et tema, for eksempel menneskesyn", "Beskriv hver tradisjon med dens egne ord", "Finn likheter", "Finn forskjeller", "Forklar hvorfor, og ta forbehold"]) },
+    { t: "Et nyttig grep er tre spørsmål: **Hvordan er virkeligheten? Hva er problemet? Hva er målet?** Tabellen er forenklet. Bak hver rute er det uenighet.", f: FIG.sa_tab() },
+    { t: "**Abrahamittiske** religioner (jødedom, kristendom og islam) deler troen på én Gud som handler i historien, profeter og hellige skrifter. De er uenige om Jesus, om hvilken åpenbaring som er endelig, og om hvordan mennesket får del i frelsen.", f: FIG.sa_abraham() },
+    { t: "Religioner fra **India** (hinduisme, buddhisme, jainisme og sikhisme) deler begreper som karma og gjenfødsel, men bruker dem ulikt. Buddhismen avviser et evig selv. Sikhismen er monoteistisk, avviser kaste og legger vekt på arbeid, deling og likeverd.", f: F.bilde("langar", { maks: 420 }) },
+    { t: "**Tid og historie:** Det sies ofte at vestlige religioner ser tiden som en linje og østlige som et hjul. Det fanger noe, men er grovt: Kirkeåret går også i ring, og buddhister snakker om historiens gang. Bruk slike modeller med forbehold.", f: spalter([["Lineær tid", "bla", ["skapelse → historie → fullendelse", "ett liv"]], ["Syklisk tid", "oransje", ["oppkomst → undergang → ny oppkomst", "mange liv"]]]) },
+    { t: "**Etikk:** Den gylne regel finnes i mange tradisjoner. Det viser et felles utgangspunkt, men ikke at alle er enige om hva regelen krever i konkrete saker.", f: F.bilde("gyldenregel", { utforsk: true }) },
+    { t: "**Vanlige feller:** 1) Å bruke kristne begreper på alt, som «hinduismens bibel». 2) Å tvinge fram likheter. 3) Å la én tradisjon være målestokk. 4) Å glemme at forskjellene *innenfor* en religion kan være større enn mellom to.", f: FIG.sa_oppgave() }
+  ],
+  B: `1 # abrahamittiske religioner # jødedom, kristendom og islam, som alle viser til Abraham # abrahamittisk|abrahamittisk religion
+2 # syklisk tid # tanken om at verden går i kretsløp # syklisk
+2 # lineær tid # tanken om at historien går fra en start mot et mål # lineær
+2 # menneskesyn # oppfatning av hva et menneske er og hva det er verdt # menneskesynet
+2 # virkelighetssyn # oppfatning av hva som finnes, og hvordan verden henger sammen # virkelighetssynet
+3 # eksklusivisme # tanken om at bare én religion er sann # eksklusivismen
+3 # inklusivisme # tanken om at egen religion er sann, men at andre kan ha del i sannheten # inklusivismen
+3 # pluralisme # tanken om at flere religioner kan være likeverdige veier # pluralismen|religiøs pluralisme
+4 # langar # gratis fellesmåltid i sikhismens gudshus # =
+4 # soteriologi # lære om frelse eller frigjøring # =`,
+  Q: `1 # Hvilke tre religioner kalles abrahamittiske? # Jødedom, kristendom og islam # Hinduisme, buddhisme og sikhisme|Kristendom, shinto og daoisme|Islam, hinduisme og jainisme # Alle tre viser til Abraham (Ibrahim) som forfar eller forbilde i troen.
+1 # Hvilket begrep er felles for hinduisme og buddhisme? # Karma # Treenighet|Tawhid|Halakha # Begge har også samsara, men de er uenige om hva som gjenfødes.
+1 # Hva er første skritt i en god sammenligning? # Å velge et felles tema # Å finne ut hvilken religion som er best|Å telle medlemmene|Å skrive ned bare likhetene # Uten et felles tema sammenligner du epler og bananer.
+1 # Hvilken tradisjon er monoteistisk og har røtter i India? # Sikhismen # Buddhismen|Islam ~ Islam er monoteistisk, men oppsto på Den arabiske halvøya.|Daoismen # Guru Nanak la grunnlaget rundt år 1500 i Punjab.
+2 # Se på tabellen. Hva skiller buddhisme og kristendom i synet på hva som er *problemet*? # Begjær mot synd # Uvitenhet mot fattigdom|Ingen av dem mener at det finnes et problem|Kristendommen har ingen lære om det # Problemet henger sammen med løsningen: Begjær må slukne, synd må tilgis. # Les kolonnen «Problemet». # sa_tab
+2 # Hva er jøder, kristne og muslimer uenige om når det gjelder Jesus? # Hvem han var # Om han het Jesus|Om han var jøde|Om han levde før Moses # Guds sønn for kristne, profet for muslimer, og for de fleste jøder en jødisk lærer uten særstilling.
+2 # Hvorfor er uttrykket «islams prest» om en imam upresist? # En imam har ikke samme rolle som en prest med sakramenter # Islam har ingen ledere av noe slag|Imamer må være katolikker|Prest er et ord som er forbudt i Norge # Begreper hentet fra én religion kan gi feil bilde av en annen. Forklar heller hva imamen gjør.
+2 # Hva kan den gylne regel vise i en sammenligning? # At tradisjoner kan dele en etisk grunntanke # At alle religioner har samme lære|At kristendommen er kilden til all moral|At etikk er uten betydning i religion # Regelen finnes i ulike ordlyder. Den sier lite om uenighet i konkrete saker.
+3 # Les elevteksten. Hva er hovedfeilen? # Den presser to ulike læresetninger til å bli like # Den nevner for få guder|Den skulle handlet om buddhisme|Den bruker for mange fagord # Trimurti er tre guder med ulike oppgaver, og læren er ikke sentral for alle hinduer. Treenigheten sier at Gud er én i tre personer. # Er forholdet mellom de tre det samme i begge? # sa_oppgave
+3 # En kristen mener at bare de som tror på Jesus, blir frelst. Hva kalles synet? # Eksklusivisme # Pluralisme|Inklusivisme|Synkretisme # Inklusivisten ville sagt at også andre kan ha del i Guds nåde. Pluralisten ser flere likeverdige veier.
+3 # Et kjent bilde er at religionene er ulike stier til samme fjelltopp. Hvilket syn uttrykker det? # Pluralisme # Eksklusivisme|Ateisme|Fundamentalisme # Kritikere spør hvem som står høyt nok til å se at det er samme topp.
+3 # Hva er den viktigste forskjellen på gjenfødsel i hinduisme og buddhisme? # Buddhismen avviser at et fast selv flytter med # Hinduismen avviser at handlinger betyr noe|Bare buddhister kan gjenfødes som dyr|Det finnes ingen forskjell # Atman (evig selv) mot anatta (ikke-selv) er et klassisk sammenligningspunkt.
+3 # Hvorfor er «vestlige» og «østlige» religioner et problematisk skille? # Religionene har oppstått og spredt seg på tvers av skillet # Alle religioner er fra Asia, så ordene er like|Ingen vet hvor India ligger|Øst og vest er religiøse symboler # Kristendom og islam oppsto i Vest-Asia, og buddhister finnes i alle verdensdeler. Læreplanen bruker ordene, men du bør vise at du ser svakheten.
+34 # Hva har dåp, bar mitsva og humanistisk konfirmasjon til felles? # De er overgangsritualer # De er sakramenter|De krever tro på Gud|De holdes ved samme alder # Ritualene markerer at noen får ny plass i fellesskapet. Innhold og begrunnelse er ulike.
+4 # Hvordan kan du sammenligne synet på døden i islam og livssynshumanisme uten å favorisere? # Beskrive begge med deres egne begrunnelser # Spørre hvem som har best trøst å gi|Forklare hvorfor den ene er mer realistisk|Bruke islam som målestokk for begge # Islam lærer oppstandelse og dom. Humanister ser gjerne døden som slutten og legger vekt på minner og ettermæle.
+4 # «Buddhismen er mer fredelig enn islam.» Hva er det faglige problemet? # Påstanden generaliserer og sammenligner idealer med nyheter # Buddhismen har ingen tekster om fred|Man har ikke lov til å si noe om fred|Islam er yngre enn buddhismen # Begge tradisjoner har fredsidealer, og begge har vært brukt i konflikter.
+4 # Hva er et godt eksempel på ulikhet *innenfor* en religion som er større enn ulikheten mellom to? # En sufi og en kristen mystiker kan ha mer til felles enn to muslimer # Alle kristne er likere hverandre enn noen andre|To jøder er alltid uenige om alt|Hinduer og buddhister har samme gud # Mystikere i flere religioner beskriver lengsel etter å forenes med Gud. Slike likheter på tvers er verdt å nevne, med forbehold.
+45 # Du skal sammenligne menneskesynet i kristendom og buddhisme. Hvilken disposisjon er best? # Verdi, problem og mål hos begge, og så forklaring # Alt om kristendommen først, deretter alt om buddhismen|En liste over høytider i begge|Først hva jeg synes, så hva de tror # Samme kategorier for begge gjør at leseren ser likhetene og forskjellene.
+5 # En forsker advarer mot å lete etter «hellige bøker» i alle religioner. Hvorfor? # Muntlig tradisjon kan være like viktig # Bøker er forbudt i de fleste religioner|Bare kristne kan lese|Tekster kan ikke sammenlignes # I samisk religion, mange afrikanske religioner og lenge også i vedisk tradisjon ble kunnskapen båret muntlig.
+5 # Hva mister vi hvis vi sier at alle religioner er veier til samme mål? # De troendes egne ulike mål # Muligheten til å se noen likheter|Respekten for religion|Navnene på gudene # Nirvana, moksha og paradis er ikke tre navn på det samme. Å ta forskjellene på alvor er også en form for respekt.`,
+  P: `1 # Islam og kristendom er begge monoteistiske. # Islam er polyteistisk og kristendom monoteistisk.
+1 # Sikhismen har egne hellige skrifter. # Sikhismen er en gren av islam.
+2 # Buddhisme og hinduisme har ulike syn på selvet. # Buddhisme og hinduisme lærer det samme om selvet.
+2 # Overgangsritualer finnes i mange livssyn. # Overgangsritualer finnes bare i kristendommen.
+3 # En pluralist mener at flere religioner kan være likeverdige veier. # En pluralist mener at bare én religion er sann.
+3 # Forskjeller innenfor en religion kan være store. # Forskjeller finnes bare mellom religioner.
+4 # Kategorier som «østlig» og «vestlig» er grove forenklinger. # Kategoriene «østlig» og «vestlig» følger nøyaktige grenser.
+5 # En god sammenligning kan romme både likheter og forskjeller. # En god sammenligning må ende med en vinner.`,
+  A: `123 # Koble tradisjonen til gudshuset. # Kristendom = Kirke|Islam = Moské|Jødedom = Synagoge|Sikhisme = Gurdwara|Hinduisme = Mandir # Buddhister har templer, klostre og stupaer, og ordet varierer med landet.
+2345 # Koble tradisjonen til det endelige målet. # Buddhisme = Nirvana|Hinduisme = Moksha|Kristendom = Evig liv med Gud ved nåde|Livssynshumanisme = Et godt og meningsfullt liv her og nå # Målene henger sammen med hva tradisjonen mener er menneskets grunnproblem.`,
+  S: [ { g: "1234", sp: "Hvilken tradisjon hører begrepet til?", sp1: "Hvilken tradisjon hører begrepet til?", k: ["Jødedom", "Islam", "Hinduisme", "Buddhisme"], t: `0 # halakha
+0 # Yom kippur
+0 # Talmud
+1 # tawhid
+1 # zakat
+1 # hijra
+2 # brahman
+2 # avatar
+2 # varna
+3 # anatta
+3 # bodhisattva
+3 # De fire edle sannhetene` },
+    { g: "345", sp: "Eksklusivisme, inklusivisme eller pluralisme?", sp1: "Hvilket syn på andre religioner er dette?", k: ["Eksklusivisme", "Inklusivisme", "Pluralisme"], t: `0 # «Bare vår vei fører til frelse.»
+0 # «De andre tar feil og må omvende seg.»
+0 # «Sannheten er åpenbart hos oss og ingen andre steder.»
+1 # «Vår tro er den fulle sannheten, men andre har fått glimt av den.»
+1 # «Guds nåde kan nå også dem som ikke kjenner vår religion.»
+2 # «Religionene er likeverdige svar på det samme mysteriet.»
+2 # «Ingen religion har rett til å kalle seg den eneste veien.»` } ],
+  Y: `345 # Jødedom, kristendom og islam er [abrahamittiske|polyteistiske|sykliske] religioner. Buddhismen deler læren om [karma|arvesynd|pakten] med hinduismen, men avviser et evig [selv|liv|hat]. # Sammenligningen må få fram både slektskap og brudd.`,
+  rask: `Gudshus i sikhismen # gurdwara # moské|mandir|synagoge|stupa
+Mål i buddhismen # nirvana # paradis|moksha|frelse|umma
+Mål i hinduismen # moksha # nirvana|hajj|nåde|sabbat
+Fellesmåltid, sikher # langar # iftar|nattverd|kiddusj|prasad
+Bare én sann vei # eksklusivisme # pluralisme|inklusivisme|ateisme|synkretisme
+Flere likeverdige veier # pluralisme # eksklusivisme|teisme|deisme|askese
+Tiden går i ring # syklisk # lineær|statisk|evig|sekulær`
 });
 }

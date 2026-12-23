@@ -64,7 +64,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
 
       ### Potenslikninger
       En **potenslikning** har den ukjente i grunntallet, som $x^3=125$. Få potensen alene, og gjør så det motsatte av å opphøye: ta roten, eller opphøy begge sider i den omvendte eksponenten.`,
-      { eks: D`Løs likningene **a** $\;2x^3=250$ **b** $\;x^4=81$ **c** $\;x^6=-1$ **d** $\;x^{\frac{3}{2}}=27$ for $x>0$.`, los: [
+      { eks: D`Løs likningene **a** $\;2x^3=250$ $\quad$ **b** $\;x^4=81$ $\quad$ **c** $\;x^6=-1$ $\quad$ **d** $\;x^{\frac{3}{2}}=27$ for $x>0$.`, los: [
         D`**a** $x^3=125$ gir $x=\sqrt[3]{125}=5$. Bare én løsning, for et negativt tall i tredje er negativt.`,
         D`**b** $x=\pm\sqrt[4]{81}=\pm 3$. Med en jevn eksponent er det to løsninger, for minustegnene opphever hverandre.`,
         D`**c** Ingen løsning. En jevn potens er aldri negativ.`,
@@ -170,7 +170,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`$t=5730\cdot\frac{\lg 0,53}{\lg 0,5}\approx 5250$. Han levde for rundt 5250 år siden, lenge før pyramidene i Egypt ble bygd.`] },
       D`### Når den ukjente står inne i logaritmen
       Da går vi motsatt vei: Få logaritmen alene, og bruk begge sider som eksponent for 10.`,
-      { eks: D`Løs likningene **a** $\;2\lg x+1=7$ **b** $\;\lg x+\lg(x-15)=2$.`, los: [
+      { eks: D`Løs likningene **a** $\;2\lg x+1=7$ $\quad$ **b** $\;\lg x+\lg(x-15)=2$.`, los: [
         D`**a** $2\lg x=6$, så $\lg x=3$ og $x=10^3=1000$.`,
         D`**b** Slå sammen med den første regelen: $\lg\left(x(x-15)\right)=2$. Da er $x(x-15)=10^2=100$.`,
         D`$x^2-15x-100=0$ gir $(x-20)(x+5)=0$, så $x=20$ eller $x=-5$.`,
@@ -227,5 +227,316 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     D`Eksponentialfunksjon $a\cdot b^x$: $a$ er startverdien og $b$ vekstfaktoren. Forholdet mellom et tall og det forrige er konstant.`,
     D`$\lg a$ er eksponenten som gir $10^{\lg a}=a$. $\lg(ab)=\lg a+\lg b$, $\lg\frac{a}{b}=\lg a-\lg b$ og $\lg a^x=x\lg a$.`,
     D`Eksponentiallikning: få potensen alene, ta logaritmen på begge sider, og flytt eksponenten ned.`] },
+{ navn: "Vekstfart og derivasjon", laer: [
+    "Finne gjennomsnittlig vekstfart og forklare hva den betyr",
+    "Forklare hvordan sekanter blir til en tangent, og hva den deriverte er",
+    "Derivere polynomer, både fra definisjonen og med regler",
+    "Finne tangenter, toppunkter og bunnpunkter ved regning",
+    "Lese sammenhengen mellom grafen til en funksjon og grafen til den deriverte",
+    "Finne den beste løsningen på et problem"],
+  inn: [D`Speedometeret i en bil gjør noe merkelig. Fart er strekning delt på tid. Men speedometeret viser farten *akkurat nå*, i ett eneste øyeblikk. I et øyeblikk går det null tid, og bilen flytter seg null meter. Hvordan kan null delt på null bli 80 km/h?
+
+  Spørsmålet plaget filosofer i to tusen år. På 1600-tallet fant Isaac Newton og Gottfried Wilhelm Leibniz svaret, uavhengig av hverandre, og striden om hvem som var først, varte til de døde. Ideen deres kalles derivasjon. Den er kanskje det mest nyttige matematikken har laget, og du kommer til å bruke den i hvert eneste realfag etter dette.`],
+  del: [
+  { navn: "Gjennomsnittlig og momentan vekstfart", ferd: ["m11-vekstfart"], inn: [
+      D`På toppen av vulkanen Mauna Loa på Hawaii har forskere målt CO₂ i lufta siden 1958. Tallene er oppgitt i ppm, som betyr milliondeler. Når vi skal si hvor *fort* mengden øker, må vi sammenlikne to målinger og ta hensyn til hvor lang tid som er gått.`,
+      { tab: [["År", "1960", "1970", "2015", "2025"], [D`CO₂ i ppm`, "316,91", "325,68", "401,01", "427,35"]], t: "Årsmiddel, Mauna Loa. Kilde: NOAA Global Monitoring Laboratory" },
+      { eks: D`Hvor mye økte CO₂-innholdet i gjennomsnitt per år fra 1960 til 1970, og fra 2015 til 2025?`, los: [
+        D`Endring i mengde delt på endring i tid: $\frac{325,68-316,91}{1970-1960}=\frac{8,77}{10}\approx 0,88$ ppm per år.`,
+        D`$\frac{427,35-401,01}{2025-2015}=\frac{26,34}{10}\approx 2,63$ ppm per år.`,
+        D`Mengden øker altså omtrent tre ganger så fort nå som på 1960-tallet. Det kan vi ikke se av en enkelt måling.`] },
+      { regel: D`Den **gjennomsnittlige vekstfarten** til $f$ fra $x=a$ til $x=b$ er
+
+        $$\frac{\text{endring i }y}{\text{endring i }x}=\frac{f(b)-f(a)}{b-a}$$
+
+        Den er stigningstallet til linja gjennom de to punktene på grafen. Linja kalles en **sekant**.`, navn: "Gjennomsnittlig vekstfart" },
+      D`Kjenner du igjen brøken? Det er formelen for stigningstallet fra kapittel 4. For en rett linje er vekstfarten den samme overalt. For andre grafer avhenger den av hvilket intervall du ser på.
+
+      ### Fra gjennomsnitt til akkurat nå
+      Gjennomsnitt skjuler mye. Flåmsbana stiger fra 2 til 864 meter over havet på 20,2 km. Det er i snitt omtrent 43 meter per kilometer, men på det bratteste er stigningen 55. Vil vi vite hvor bratt det er i *ett punkt*, må vi se på et kortere og kortere stykke rundt punktet.`,
+      { rad: [[4, 2.5], [2.5, 1.75], [1.02, 1]].map(([b, k], i) => ({ f: graf({ x: [-1, 5], y: [-2, 9], stegY: 2, b: 220, h: 230, f: [{ f: x => x * x / 2, farge: "bla" }, { f: x => .5 + (i === 2 ? 1 : k) * (x - 1), farge: i === 2 ? "rod" : "oransje" }], punkt: i === 2 ? [{ x: 1, y: .5, farge: "rod" }] : [{ x: 1, y: .5, farge: "rod" }, { x: b, y: b * b / 2, farge: "gronn" }] }), t: ["Sekant fra 1 til 4, stigningstall 2,5", "Sekant fra 1 til 2,5, stigningstall 1,75", "Tangent i 1, stigningstall 1"][i] })) },
+      D`Når det grønne punktet glir inn mot det røde, dreier sekanten. Den nærmer seg en helt bestemt linje: **tangenten**. Den berører grafen i punktet og har samme retning som grafen akkurat der.`,
+      { regel: D`Den **momentane vekstfarten** i et punkt er stigningstallet til tangenten i punktet. Det er tallet den gjennomsnittlige vekstfarten nærmer seg når intervallet blir kortere og kortere.`, navn: "Momentan vekstfart" },
+      { eks: D`Temperaturen i en kopp te er tegnet under, sammen med tangenten når $t=10$. Hvor fort synker temperaturen etter 10 minutter?`, los: [
+        { t: D`Finn to punkter på **tangenten** som er lette å lese av, gjerne langt fra hverandre:`, f: graf({ x: [0, 40], y: [0, 100], steg: 5, stegY: 20, h: 260, xnavn: "min", ynavn: "°C", f: [{ f: x => 20 + 65 * .96 ** x, navn: "T", navnX: 34, ved: 1 }, { f: x => 63.21 - 1.764 * (x - 10), fra: 0, til: 35, farge: "rod", navn: "tangent", navnX: 25.5, ved: -1 }], punkt: [{ x: 10, y: 63.2, farge: "rod" }, { x: 0, y: 80.85, farge: "gronn" }, { x: 30, y: 27.9, farge: "gronn" }] }) },
+        D`Tangenten går omtrent gjennom $(0, 81)$ og $(30, 28)$. Stigningstallet er $\frac{28-81}{30-0}=\frac{-53}{30}\approx -1,8$.`,
+        D`Etter 10 minutter synker temperaturen med omtrent 1,8 grader per minutt. Minustegnet betyr at den synker, ikke at det er kuldegrader.`] },
+      { feil: D`Temperaturen etter 10 minutter er 63 °C, så vekstfarten er 63.`, rett: D`63 °C er *verdien*. Vekstfart handler om *endring*, og enheten avslører det: grader **per minutt**. Enheten er alltid enheten til $y$ delt på enheten til $x$.` },
+      { eks: D`La $f(x)=x^2+2x$. Finn den gjennomsnittlige vekstfarten fra 1 til $1+h$. Hva skjer når $h$ blir svært liten?`, los: [
+        D`$f(1)=3$ og $f(1+h)=(1+h)^2+2(1+h)=1+2h+h^2+2+2h=h^2+4h+3$.`,
+        D`Endring i $y$: $h^2+4h+3-3=h^2+4h$. Endring i $x$: $(1+h)-1=h$.`,
+        D`$\frac{h^2+4h}{h}=\frac{h(h+4)}{h}=h+4$, så lenge $h\neq 0$.`,
+        D`Er $h=0,1$, blir svaret 4,1. Er $h=0,001$, blir det 4,001. Vekstfarten nærmer seg 4, så den momentane vekstfarten i $x=1$ er 4.`] },
+      { tenk: D`Du sykler 10 km opp en bakke i 10 km/h, og samme vei ned i 40 km/h. Hvorfor er gjennomsnittsfarten ikke 25 km/h?`, svar: D`Turen opp tar 1 time og turen ned 0,25 time. $\frac{20}{1,25}=16$ km/h. Du sykler sakte mye lenger *tid* enn du sykler fort.` }
+    ], oppg: [
+      { grad: 2, sp: D`Norge hadde 4 078 900 innbyggere i 1980, 4 478 497 i 2000 og 5 594 340 i 2025 (SSB, 1. januar). Finn den gjennomsnittlige veksten per år i de to periodene.`, svar: D`1980–2000: $\frac{399\,597}{20}\approx 20\,000$ personer per år. 2000–2025: $\frac{1\,115\,843}{25}\approx 44\,600$ per år.` },
+      { grad: 3, sp: D`La $f(x)=x^2-6x$. Finn $b$ slik at den gjennomsnittlige vekstfarten fra 1 til $b$ er null. Forklar svaret med symmetrien til parabelen.`, svar: D`$f(1)=-5$. $b^2-6b=-5$ gir $b=5$ (eller $b=1$). Punktene ligger like langt fra symmetrilinja $x=3$.` },
+      { grad: 5, sp: D`La $f(x)=x^2$. Vis at den gjennomsnittlige vekstfarten fra $p$ til $q$ alltid er $p+q$.`, svar: D`$\frac{q^2-p^2}{q-p}=\frac{(q+p)(q-p)}{q-p}=p+q$` }
+    ] },
+  { navn: "Den deriverte fra definisjonen", ferd: ["m11-derivert-def"], inn: [
+      D`Nå skal vi gjøre ideen fra forrige delkapittel om til en presis regnemåte. Vi ser på punktet der $x$-verdien er $x$, og et punkt litt lenger bort, der den er $x+h$. Bokstaven $h$ er avstanden mellom dem.`,
+      { f: graf({ x: [0, 5], y: [0, 9], h: 300, f: [{ f: x => .3 * x * x + 1, navn: "f", navnX: 4.75, ved: 1 }, { f: x => 1.432 + 1.56 * (x - 1.2), farge: "oransje", fra: .3, til: 5 }], punkt: [{ x: 1.2, y: 1.432, farge: "rod" }, { x: 4, y: 5.8, farge: "gronn" }], linje: [{ x1: 1.2, y1: 1.432, x2: 4, y2: 1.432, farge: "graa", stiplet: true }, { x1: 4, y1: 1.432, x2: 4, y2: 5.8, farge: "graa", stiplet: true }] }, M => tx(M.X(2.6), M.Y(1.432) + 19, "h", { f: "rod" }) + tx(M.X(4) + 9, M.Y(3.5), "f(x + h) − f(x)", { f: "rod", s: 14, a: "start" }) + tx(M.X(1.2) - 12, M.Y(1.432) - 12, "(x, f(x))", { s: 14, a: "end" }) + tx(M.X(4) - 12, M.Y(5.8) - 10, "(x + h, f(x + h))", { s: 14, a: "end" })), t: D`Stigningstallet til sekanten er høyden i trekanten delt på bredden.` },
+      D`Den gjennomsnittlige vekstfarten er altså $\frac{f(x+h)-f(x)}{h}$. Så lar vi $h$ gå mot null. Det tallet brøken nærmer seg, kaller vi en **grenseverdi**, og vi skriver $\lim_{h \to 0}$. Tegnet leses «grenseverdien når $h$ går mot null».`,
+      { regel: D`Den **deriverte** av $f$ er
+
+        $$f'(x)=\lim_{h \to 0}\frac{f(x+h)-f(x)}{h}$$
+
+        $f'(x)$ leses «f derivert av x». Det er den momentane vekstfarten, altså stigningstallet til tangenten, for hver $x$.`, navn: "Definisjonen av den deriverte" },
+      D`Her er løsningen på gåten om speedometeret. Vi deler aldri null på null. Vi deler noe lite på noe lite, og ser hvilket tall svaret *nærmer seg*. Prøver vi med $f(x)=x^2$ i $x=3$, ser vi det tydelig:`,
+      { tab: [[D`$h$`, "$1$", "$0,1$", "$0,01$", "$-0,01$", "$-0,1$"], [D`$\frac{(3+h)^2-9}{h}$`, "$7$", "$6,1$", "$6,01$", "$5,99$", "$5,9$"]], t: D`Fra begge sider nærmer tallene seg 6. Altså er $f'(3)=6$.` },
+      D`En tabell gir en god gjetning, men ikke et bevis. Og vi vil slippe å lage en ny tabell for hvert punkt. Derfor regner vi med bokstaver. Framgangsmåten er alltid den samme.`,
+      { regel: D`1. Finn $f(x+h)$ ved å sette $x+h$ inn for *hver* $x$.
+        2. Trekk fra hele $f(x)$, med parentes. Alle ledd uten $h$ skal falle bort.
+        3. Sett $h$ utenfor og forkort.
+        4. La $h$ gå mot null.`, navn: "Å derivere fra definisjonen" },
+      { eks: D`Vis at den deriverte av $f(x)=x^2$ er $f'(x)=2x$.`, los: [
+        D`$f(x+h)=(x+h)^2=x^2+2xh+h^2$ etter første kvadratsetning.`,
+        D`$f(x+h)-f(x)=x^2+2xh+h^2-x^2=2xh+h^2$. Leddene uten $h$ er borte, som de skal.`,
+        D`$\frac{2xh+h^2}{h}=\frac{h(2x+h)}{h}=2x+h$`,
+        D`$\lim_{h \to 0}(2x+h)=2x$. Vi får $f'(3)=6$, som i tabellen, og nå vet vi svaret i alle andre punkter også.`] },
+      { feil: D`$f(x+h)=x^2+h$`, rett: D`Hele $x+h$ skal opphøyes: $(x+h)^2=x^2+2xh+h^2$. Tenk på $f$ som en maskin. Alt du putter inn, blir kvadrert.` },
+      { eks: D`Finn den deriverte av $f(x)=3x^2-5x+4$ fra definisjonen.`, los: [
+        D`$f(x+h)=3(x+h)^2-5(x+h)+4=3x^2+6xh+3h^2-5x-5h+4$`,
+        D`Trekk fra $(3x^2-5x+4)$: $6xh+3h^2-5h$. Legg merke til at 4-tallet forsvant. En konstant flytter grafen opp eller ned, men gjør den ikke brattere.`,
+        D`$\frac{h(6x+3h-5)}{h}=6x+3h-5$`,
+        D`Når $h\to 0$, blir $f'(x)=6x-5$.`] },
+      D`### Med et program
+      En datamaskin kan ikke la $h$ gå mot null, men den kan bruke en svært liten $h$. Det kalles **numerisk derivasjon**, og svaret er en tilnærming.`,
+      { f: kode(["def f(x):", "    return 3*x**2 - 5*x + 4", "", "x = 2", "for h in [1, 0.1, 0.01, 0.001]:", "    vekstfart = (f(x + h) - f(x))/h", "    print(h, round(vekstfart, 4))"], { ut: ["1 10.0", "0.1 7.3", "0.01 7.03", "0.001 7.003"] }), t: "Et program som nærmer seg den deriverte" },
+      D`Linje 1 og 2 lager funksjonen. Linje 5 går gjennom fire verdier av $h$, og for hver av dem regner linje 6 ut brøken i definisjonen. Parentesen rundt telleren må være med. Tallene nærmer seg 7, og det stemmer med $f'(2)=6\cdot 2-5=7$. Bytt ut linje 2, og programmet virker for en hvilken som helst funksjon. Det er nyttig når funksjonen er så innviklet at vi ikke har noen regel for den, som $1,04^x$ i 1T.
+
+      Skal vi da alltid velge $h$ så liten som mulig? Nei. Maskinen regner med omtrent 16 siffer. Er $h$ altfor liten, blir $f(x+h)$ og $f(x)$ helt like for maskinen, og svaret blir 0. En $h$ mellom 0,001 og 0,000 001 pleier å være fin. Prøv selv, og se når svarene begynner å bli rare.`,
+      { tenk: D`Hva er den deriverte av $f(x)=4x+7$? Finn svaret uten å regne, og kontroller med definisjonen.`, svar: D`Grafen er en rett linje med stigningstall 4, så $f'(x)=4$ overalt. $\frac{4(x+h)+7-(4x+7)}{h}=\frac{4h}{h}=4$.` }
+    ], oppg: [
+      { grad: 3, sp: D`Finn $f'(x)$ fra definisjonen når $f(x)=x^2+7x$.`, linjer: 4, svar: D`$\frac{(x+h)^2+7(x+h)-(x^2+7x)}{h}=\frac{2xh+h^2+7h}{h}=2x+h+7$. Grenseverdien er $f'(x)=2x+7$.` },
+      { grad: 4, sp: D`Vis med definisjonen at $(x^3)'=3x^2$. Du trenger at $(x+h)^3=x^3+3x^2h+3xh^2+h^3$.`, linjer: 4, svar: D`$\frac{3x^2h+3xh^2+h^3}{h}=3x^2+3xh+h^2$. De to siste leddene går mot null.` },
+      { grad: 5, sp: abc(D`La $f(x)=ax^2+bx+c$.`, D`Finn $f'(x)$ fra definisjonen.`, D`For hvilken $x$ er $f'(x)=0$? Hvor har du sett svaret før, og hvorfor er det rimelig?`), linjer: 6, svar: svar(D`$\frac{2axh+ah^2+bh}{h}=2ax+ah+b$, så $f'(x)=2ax+b$.`, D`$x=-\frac{b}{2a}$. Det er symmetrilinja til parabelen. Der ligger topp- eller bunnpunktet, og tangenten er vannrett.`) }
+    ] },
+  { navn: "Derivasjonsregler for polynomer", ferd: ["m11-derivasjon"], inn: [
+      D`Du vet nå at $(x^2)'=2x$ og $(x^3)'=3x^2$. Den deriverte av $x$ er 1, for linja $y=x$ har stigningstall 1. Ser du mønsteret? Eksponenten flytter ned foran, og den nye eksponenten er én mindre.
+
+      Dette mønsteret gjelder alltid, og det sparer oss for svært mye arbeid. Definisjonen forteller hva den deriverte *er*. Reglene forteller hvordan vi finner den på få sekunder. Du må kunne begge deler: reglene for å regne, og definisjonen for å forstå hva du har regnet ut. På eksamen kan oppgaven be om begge, så les nøye om det står «fra definisjonen» eller bare «deriver».`,
+      { f: felt([5, 1], [5, 1], ["x²", "x · h", "x · h", "h²"], { navnB: ["x", "h"], navnH: ["x", "h"], farger: ["bla", "gul", "gul", "rod"], k: 34 }), t: D`Hvorfor $(x^2)'=2x$? Gjør siden i et kvadrat $h$ lengre. Da kommer det til to striper med areal $x\cdot h$ og et bitte lite hjørne. Når $h$ blir liten, er tilveksten omtrent $2x\cdot h$, altså $2x$ per $h$.` },
+      { regel: D`$$(x^n)'=n\cdot x^{n-1}$$
+
+        **Tall foran følger med:** $(k\cdot f(x))'=k\cdot f'(x)$
+
+        **Ledd for ledd:** $(f(x)+g(x))'=f'(x)+g'(x)$
+
+        **En konstant blir borte:** $(c)'=0$`, navn: "Derivasjonsregler" },
+      D`### Hvorfor regelen gjelder for alle $n$
+      Tenk deg at vi ganger ut $(x+h)^n=(x+h)(x+h)…(x+h)$, med $n$ parenteser. Fra hver parentes velger vi enten $x$ eller $h$. Velger vi $x$ i alle, får vi $x^n$. Velger vi $h$ i akkurat én av dem, får vi $x^{n-1}h$, og det kan vi gjøre på $n$ måter, én for hver parentes. Alle andre valg gir $h$ minst to ganger. Derfor er
+
+      $$(x+h)^n=x^n+n\cdot x^{n-1}h+\text{ledd med }h^2\text{ eller mer}$$
+
+      Vi trekker fra $x^n$ og deler på $h$. Igjen står $n\cdot x^{n-1}$ og ledd som fortsatt har $h$ i seg. Når $h$ går mot null, blir de borte. Dermed er $(x^n)'=n\cdot x^{n-1}$ for alle positive hele tall $n$.
+
+      De andre reglene er like rimelige. Vokser én størrelse med 3 per time og en annen med 5 per time, vokser summen med 8 per time. Og gjør vi en graf tre ganger så høy, blir den tre ganger så bratt.
+
+      Merk at regelen også dekker $x$ alene: $x=x^1$, og $(x^1)'=1\cdot x^0=1$. En konstant som 7 kan skrives $7x^0$, og ganger vi med eksponenten 0, blir det null. Til daglig er det nok å huske at $5x$ blir 5, og at et tall uten $x$ forsvinner.`,
+      { eks: D`Deriver $f(x)=2x^3-5x^2+4x-9$, og finn $f'(2)$.`, los: [
+        D`Ledd for ledd: $(2x^3)'=2\cdot 3x^2=6x^2$.`,
+        D`$(-5x^2)'=-5\cdot 2x=-10x$, $(4x)'=4$ og $(-9)'=0$.`,
+        D`$f'(x)=6x^2-10x+4$`,
+        D`$f'(2)=6\cdot 4-10\cdot 2+4=8$. Grafen til $f$ stiger i $x=2$, og tangenten har stigningstall 8.`] },
+      { feil: D`$f(x)=2x^3-5x^2+4x-9$ og $x=2$ gir $f(2)=-5$, så $f'(2)=(-5)'=0$.`, rett: D`Deriver **først**, og sett inn tallet til slutt. Setter du inn først, er funksjonen blitt et tall, og alt om endring er borte.` },
+      { eks: D`Deriver **a** $\;f(x)=(x+2)(x-3)$ $\quad$ **b** $\;g(x)=\frac{x^4}{4}+\frac{x^2}{6}$ $\quad$ **c** $\;s(t)=v_0t+4,9t^2$`, los: [
+        D`**a** Reglene gjelder for summer, ikke for produkter. Gang ut først: $f(x)=x^2-x-6$, så $f'(x)=2x-1$. (Deriverer vi hver faktor, får vi $1\cdot 1=1$, og det er galt.)`,
+        D`**b** $\frac{x^4}{4}=\frac{1}{4}x^4$, så leddet blir $\frac{1}{4}\cdot 4x^3=x^3$. $\frac{1}{6}\cdot 2x=\frac{1}{3}x$. Altså $g'(x)=x^3+\frac{1}{3}x$.`,
+        D`**c** Her er $t$ variabelen, og $v_0$ er et fast tall. $s'(t)=v_0+9,8t$. Bokstaven spiller ingen rolle, bare hva som varierer.`] },
+      { eks: D`$f(x)=x^2-8x+3$. For hvilken $x$ er vekstfarten 4? Når er den null?`, los: [
+        D`$f'(x)=2x-8$`,
+        D`$2x-8=4$ gir $x=6$. Der har tangenten stigningstall 4.`,
+        D`$2x-8=0$ gir $x=4$. Der er tangenten vannrett, og det er bunnpunktet til parabelen.`] },
+      { tenk: D`To funksjoner har samme deriverte: $f'(x)=g'(x)=2x$. Må $f$ og $g$ være like?`, svar: D`Nei. $x^2$ og $x^2+5$ har samme deriverte. Grafene er like bratte for hver $x$, men den ene ligger høyere. De kan bare være forskjellige med en konstant.` }
+    ], oppg: [
+      { grad: 2, sp: D`Omkretsen av en sirkel er $O(r)=2\pi r$ og arealet er $A(r)=\pi r^2$. Finn $A'(r)$. Hva legger du merke til?`, svar: D`$A'(r)=2\pi r$, som er omkretsen. Gjør vi radien litt større, kommer det til en smal ring med lengde $2\pi r$.` },
+      { grad: 4, sp: D`$f(x)=ax^3+bx$ har $f'(1)=11$ og $f'(2)=29$. Finn $a$ og $b$.`, svar: D`$f'(x)=3ax^2+b$. $3a+b=11$ og $12a+b=29$ gir $9a=18$, $a=2$ og $b=5$.` },
+      { grad: 5, sp: D`Finn en funksjon $f$ slik at $f'(x)=6x^2-4x+1$ og $f(1)=5$.`, svar: D`$f(x)=2x^3-2x^2+x+c$. $f(1)=1+c=5$ gir $c=4$. $f(x)=2x^3-2x^2+x+4$.` }
+    ] },
+  { navn: "Tangenter, toppunkter og bunnpunkter", ferd: ["m11-tangent"], inn: [
+      D`Den deriverte gir stigningstallet til tangenten. Da er det kort vei til hele likningen, for en rett linje er bestemt av stigningstallet og ett punkt. Og punktet har vi: Det er der linja berører grafen.
+
+      Hvorfor bry seg om tangenter? Fordi de er enkle. Nær berøringspunktet er en krum graf nesten rett, og da kan vi regne med linja i stedet for kurven. Ingeniører og programmerere gjør det hele tiden, for det går fort og gir små feil.`,
+      { regel: D`Tangenten til $f$ i punktet der $x=x_1$, er linja $y=ax+b$ der
+
+        - stigningstallet er $a=f'(x_1)$
+        - linja går gjennom $(x_1, f(x_1))$, og det bruker vi til å finne $b$`, navn: "Likningen for en tangent" },
+      { eks: D`Finn likningen for tangenten til $f(x)=x^2-4x+5$ i punktet der $x=3$.`, los: [
+        D`Punktet: $f(3)=9-12+5=2$, altså $(3, 2)$.`,
+        D`Stigningstallet: $f'(x)=2x-4$, så $a=f'(3)=2$.`,
+        D`Sett inn punktet i $y=2x+b$: $2=2\cdot 3+b$ gir $b=-4$.`,
+        { t: D`Tangenten er $y=2x-4$:`, f: graf({ x: [-1, 6], y: [-3, 8], h: 250, f: [{ f: x => x * x - 4 * x + 5, navn: "f", navnX: .15, ved: -1 }, { f: x => 2 * x - 4, farge: "rod", navn: "y = 2x − 4", navnX: 4.5, ved: -1 }], punkt: [{ x: 3, y: 2, farge: "rod" }] }) }] },
+      { feil: D`Stigningstallet er $f(3)=2$.`, rett: D`$f(3)$ er $y$-verdien i punktet, $f'(3)$ er stigningstallet. I eksemplet er begge tilfeldigvis 2, så svaret ble riktig ved et uhell. Gjør du det samme med $x=4$, går det galt: $f(4)=5$, men $f'(4)=4$.` },
+      D`### Der grafen snur
+      Går du over en fjelltopp, er det et øyeblikk der du verken går opp eller ned. I et toppunkt eller bunnpunkt på en polynomgraf er tangenten derfor **vannrett**, og da er den deriverte null.
+
+      Likningen $f'(x)=0$ gir oss kandidatene. Men hvordan vet vi om det er en topp eller en bunn? Da ser vi på fortegnet til den deriverte på hver side. Er den positiv før og negativ etter, har vi gått opp og begynner å gå ned. Da står vi på en topp. Er den negativ før og positiv etter, har vi gått ned i en dal og er på vei opp igjen.
+
+      Lag fortegnslinje på samme måte som i kapittel 7 og 8, men husk at den nå gjelder $f'(x)$ og ikke $f(x)$. En positiv derivert sier ingenting om at grafen ligger over $x$-aksen, bare at den er på vei oppover.`,
+      { regel: D`1. Finn $f'(x)$ og løs $f'(x)=0$.
+        2. Tegn fortegnslinje for $f'(x)$.
+        3. Fra pluss til minus: **toppunkt**. Fra minus til pluss: **bunnpunkt**.
+        4. Finn $y$-verdien ved å sette $x$ inn i $f(x)$, ikke i $f'(x)$.`, navn: "Å finne toppunkter og bunnpunkter" },
+      { eks: D`Finn eventuelle topp- og bunnpunkter på grafen til $f(x)=x^3-6x^2+9x+1$.`, los: [
+        D`$f'(x)=3x^2-12x+9=3(x^2-4x+3)=3(x-1)(x-3)$. Den er null når $x=1$ og $x=3$.`,
+        { t: D`Fortegnslinje for den deriverte:`, f: fortegn([1, 3], [["x − 1", [-1, 1, 1], ["0"]], ["x − 3", [-1, -1, 1], ["", "0"]], ["f′(x)", [1, -1, 1], ["0", "0"]]]) },
+        D`I $x=1$ går den fra pluss til minus: toppunkt. $f(1)=1-6+9+1=5$, så toppunktet er $(1, 5)$.`,
+        D`I $x=3$ går den fra minus til pluss: bunnpunkt. $f(3)=27-54+27+1=1$, så bunnpunktet er $(3, 1)$.`] },
+      { f: graf({ x: [-1, 5], y: [-3, 8], h: 250, f: [{ f: x => x ** 3 - 6 * x * x + 9 * x + 1, navn: "f", navnX: 4.15, ved: -1 }, { f: () => 5, fra: 0, til: 2, farge: "rod" }, { f: () => 1, fra: 2, til: 4, farge: "rod" }], punkt: [{ x: 1, y: 5, farge: "gronn" }, { x: 3, y: 1, farge: "gronn" }] }, M => tx(M.X(1), M.Y(5) - 12, "(1, 5)", { s: 15, f: "gronn" }) + tx(M.X(3), M.Y(1) + 24, "(3, 1)", { s: 15, f: "gronn" })), t: "I toppunktet og bunnpunktet er tangenten vannrett." },
+      { eks: D`Undersøk punktet der $x=0$ på grafen til $g(x)=x^3$.`, los: [
+        D`$g'(x)=3x^2$ er null når $x=0$. Tangenten er vannrett der.`,
+        D`Men $3x^2$ er positiv på *begge* sider av null. Grafen stiger før punktet og fortsetter å stige etterpå.`,
+        D`Altså er $(0, 0)$ verken topp- eller bunnpunkt. Et slikt punkt kalles et **terrassepunkt**. Derfor holder det ikke å løse $f'(x)=0$. Fortegnslinja må med.`] },
+      { tenk: D`En tredjegradsfunksjon har enten to ekstremalpunkter eller ingen. Forklar hvorfor den ikke kan ha akkurat ett.`, svar: D`Den deriverte er en andregradsfunksjon, altså en parabel. Den kan skifte fortegn to ganger eller ingen. Har den bare ett nullpunkt, berører parabelen aksen uten å skifte fortegn.` }
+    ], oppg: [
+      { grad: 3, sp: D`Finn likningene for tangentene til $f(x)=x^2-4$ i de to nullpunktene. Hvor krysser tangentene hverandre?`, svar: D`I $x=2$: $y=4x-8$. I $x=-2$: $y=-4x-8$. De krysser i $(0, -8)$, på symmetrilinja.` },
+      { grad: 4, sp: D`Linja $y=5x+k$ er tangent til $f(x)=x^2-x+2$. Finn $k$ og berøringspunktet.`, svar: D`$2x-1=5$ gir $x=3$ og $f(3)=8$. $8=15+k$ gir $k=-7$. Punktet er $(3, 8)$.` },
+      { grad: 5, sp: D`Finn likningene for de to tangentene til $y=x^2$ som går gjennom punktet $(1, -3)$, som ikke ligger på grafen.`, linjer: 6, svar: D`Kall berøringspunktet $(a, a^2)$. Tangenten er $y=2ax-a^2$. Sett inn punktet: $-3=2a-a^2$, så $a=3$ eller $a=-1$. Tangentene er $y=6x-9$ og $y=-2x-1$.` }
+    ] },
+  { navn: "Grafen til f og grafen til f′", ferd: ["m11-derivert-graf"], inn: [
+      D`Den deriverte er selv en funksjon, og den har sin egen graf. Legger vi de to grafene under hverandre, kan vi lese den ene ut fra den andre. For hver $x$ er *høyden* på den nederste grafen lik *stigningstallet* på den øverste.`,
+      { f: graf({ x: [-2, 5], y: [-3, 6], h: 210, b: 380, f: [{ f: x => (x ** 3 - 4.5 * x * x + 12) / 3, navn: "f", navnX: 4.35, ved: 1, farge: "bla" }], punkt: [{ x: 0, y: 4, farge: "gronn" }, { x: 3, y: -.5, farge: "gronn" }], linje: [{ x1: 0, y1: -3, x2: 0, y2: 4, farge: "graa", stiplet: true }, { x1: 3, y1: -3, x2: 3, y2: -.5, farge: "graa", stiplet: true }] }) },
+      { f: graf({ x: [-2, 5], y: [-4, 6], h: 210, b: 380, f: [{ f: x => x * x - 3 * x, navn: "f′", navnX: 4.35, ved: 1, farge: "oransje" }], punkt: [{ x: 0, y: 0, farge: "gronn" }, { x: 3, y: 0, farge: "gronn" }], linje: [{ x1: 3, y1: 0, x2: 3, y2: 6, farge: "graa", stiplet: true }] }), t: D`Øverst $f$, nederst $f'$. Der $f$ har topp- eller bunnpunkt, krysser $f'$ $x$-aksen.` },
+      { tab: [[D`Grafen til $f'$ …`, D`… betyr at grafen til $f$ …`], [D`ligger over $x$-aksen`, "stiger"], [D`ligger under $x$-aksen`, "synker"], [D`krysser fra over til under`, "har et toppunkt"], ["krysser fra under til over", "har et bunnpunkt"], ["har sitt laveste punkt", "synker brattest akkurat der"]], t: D`Fortegnet til $f'$ forteller retningen til $f$.` },
+      { feil: D`Grafen til $f'$ har bunnpunkt i $x=1,5$, så $f$ har bunnpunkt der også.`, rett: D`Se på figuren: I $x=1,5$ er $f$ på vei rett nedover, og der er den brattest. $f$ har bunnpunkt der $f'$ **krysser aksen** på vei opp, i $x=3$. Dette er en klassisk feil, for det er lett å glemme hvilken graf en ser på.` },
+      D`### Å drøfte en funksjon
+      Å **drøfte** en funksjon vil si å beskrive den så fullstendig som mulig: Hvor stiger og synker den, og hvor er topp- og bunnpunktene? Ofte hører også nullpunkter, asymptoter og verdimengde med. Nå har du verktøy til alt dette, og en god rekkefølge er: derivert, nullpunkter til den deriverte, fortegnslinje, konklusjon.
+
+      Pass på ordbruken. Når vi sier hvor $f$ stiger, svarer vi med $x$-verdier: «$f$ stiger når $x<0$». Når vi oppgir et toppunkt, trengs begge koordinatene. Spør oppgaven etter den *største verdien*, er svaret en $y$-verdi. Og skal du oppgi når noe er størst, er det $x$-verdien som teller. Les spørsmålet en gang til før du skriver svaret. Å svare på feil spørsmål er en av de vanligste grunnene til poengtap i oppgaver der funksjoner skal drøftes.`,
+      { eks: D`Drøft funksjonen $f(x)=\frac{1}{3}x^3-\frac{3}{2}x^2+4$, som er tegnet over.`, los: [
+        D`$f'(x)=x^2-3x=x(x-3)$. Den er null når $x=0$ og $x=3$.`,
+        { t: D`Fortegnslinje:`, f: fortegn([0, 3], [["x", [-1, 1, 1], ["0"]], ["x − 3", [-1, -1, 1], ["", "0"]], ["f′(x)", [1, -1, 1], ["0", "0"]]]) },
+        D`$f$ stiger når $x<0$ og når $x>3$. $f$ synker når $0<x<3$.`,
+        D`Toppunkt: $f(0)=4$, altså $(0, 4)$. Bunnpunkt: $f(3)=9-13,5+4=-0,5$, altså $(3; -0,5)$.`,
+        D`Leddet av høyest grad er $\frac{1}{3}x^3$, så $f$ har ingen største eller minste verdi når alle $x$ er tillatt.`] },
+      D`### Den største verdien i et intervall
+      Når definisjonsmengden er et intervall, kan den største verdien ligge i et toppunkt *eller* i et endepunkt. I endepunktet trenger ikke den deriverte være null. Tenk på en bakke som bare slutter på toppen av en skrent. Vi må altså sammenlikne alle kandidatene.`,
+      { eks: D`Finn den største og den minste verdien til $f(x)=x^3-3x^2$ når $x\in[-1, 4]$.`, los: [
+        D`$f'(x)=3x^2-6x=3x(x-2)$ er null når $x=0$ og $x=2$. Begge ligger i intervallet.`,
+        D`Regn ut verdien i nullpunktene til den deriverte og i begge endepunktene: $f(-1)=-4$, $f(0)=0$, $f(2)=-4$ og $f(4)=16$.`,
+        D`Største verdi er 16, i endepunktet $x=4$. Minste verdi er $-4$, både for $x=-1$ og $x=2$.`] },
+      { tenk: D`Grafen til $f'$ er en rett linje som går gjennom $(2, 0)$ og har negativt stigningstall. Hva kan du si om $f$?`, svar: D`$f$ er en andregradsfunksjon. Den stiger når $x<2$ og synker når $x>2$, altså en parabel med toppunkt i $x=2$. Hvor høyt toppunktet ligger, kan vi ikke vite.` }
+    ], oppg: [
+      { grad: 2, sp: D`$f'(x)=2(x+1)(x-4)$. Hvor stiger $f$, og hva slags punkt har $f$ i $x=4$?`, svar: D`$f$ stiger når $x<-1$ og når $x>4$. I $x=4$ har $f$ et bunnpunkt.` },
+      { grad: 4, sp: D`Drøft $f(x)=x^4-8x^2+3$. Finn topp- og bunnpunkter, og verdimengden.`, linjer: 6, svar: D`$f'(x)=4x(x-2)(x+2)$. Bunnpunkter $(-2, -13)$ og $(2, -13)$, toppunkt $(0, 3)$. Grafen går opp i begge ender, så $V_f=[-13, \rightarrow\rangle$.` },
+      { grad: 5, sp: D`For hvilke verdier av $k$ har $f(x)=x^3+kx^2+3x$ både toppunkt og bunnpunkt?`, svar: D`$f'(x)=3x^2+2kx+3$ må ha to nullpunkter: $4k^2-36>0$, altså $k<-3$ eller $k>3$.` }
+    ] },
+  { navn: "Den deriverte i praksis", ferd: ["m11-derivert-praksis"], inn: [
+      D`«Prisveksten avtar» betyr ikke at prisene går ned. Det betyr at de øker, men saktere enn før. Mange misforståelser i nyhetene handler om at noen blander *hvor mye* med *hvor fort*. Med derivasjon kan vi holde dem fra hverandre.`,
+      { tab: [["Uttrykk", "Spørsmål", "Hvis $V$ er liter og $t$ er minutter"], [D`$V(5)$`, "Hvor mye er det?", "liter"], [D`$\frac{V(5)-V(0)}{5}$`, "Hvor fort har det gått i snitt?", "liter per minutt"], [D`$V'(5)$`, "Hvor fort går det akkurat da?", "liter per minutt"]], t: "Tre tall som er lette å blande" },
+      { regel: D`Enheten til $f'(x)$ er alltid enheten til $f(x)$ delt på enheten til $x$.
+
+        Er $f'(x)$ positiv, øker størrelsen. Er den negativ, minker den. Er den null, står den stille akkurat da.`, navn: "Å tolke den deriverte" },
+      { eks: D`En ball kastes rett opp. Etter $t$ sekunder er høyden $h(t)=20t-5t^2$ meter. Finn og tolk $h'(1)$, $h'(2)$ og $h'(3)$. Hvor fort går ballen når den lander?`, los: [
+        D`$h'(t)=20-10t$. Høyde i meter delt på tid i sekunder gir m/s, så den deriverte er **farten**.`,
+        D`$h'(1)=10$: Ballen er på vei opp med 10 m/s. $h'(2)=0$: Den er på toppen. $h'(3)=-10$: Den er på vei ned med 10 m/s.`,
+        D`Den lander når $20t-5t^2=0$, altså $5t(4-t)=0$ og $t=4$. $h'(4)=-20$. Den treffer bakken med 20 m/s, like fort som den ble kastet.`] },
+      { rad: [
+        { f: graf({ x: [0, 5], y: [0, 25], stegY: 5, b: 330, h: 230, xnavn: "s", ynavn: "m", f: [{ f: t => 20 * t - 5 * t * t, fra: 0, til: 4, navn: "h", navnX: .75, ved: 1 }], punkt: [{ x: 2, y: 20, farge: "gronn" }] }), t: "Høyden: en parabel med toppunkt etter 2 sekunder" },
+        { f: graf({ x: [0, 5], y: [-25, 25], stegY: 10, b: 330, h: 230, xnavn: "s", ynavn: "m/s", f: [{ f: t => 20 - 10 * t, fra: 0, til: 4, farge: "oransje", navn: "h′", navnX: 1, ved: 1 }], punkt: [{ x: 2, y: 0, farge: "gronn" }] }), t: "Farten: en rett linje som er null på toppen" }] },
+      D`Modellen ser bort fra luftmotstand. Tallet 5 kommer av tyngdekraften, som gir alt som faller fritt, omtrent 10 m/s mer fart nedover for hvert sekund. Mer nøyaktig er tallet 9,8.
+
+      ### Å bruke den deriverte til å anslå
+      Nær et punkt er tangenten og grafen nesten like. Derfor kan vi bruke den deriverte til raske overslag. Vet vi at en innsjø stiger med 3 cm per time akkurat nå, regner vi med omtrent 6 cm de neste to timene. Etter et døgn kan det være helt annerledes.
+
+      I økonomi kalles $K'(x)$ **grensekostnaden**. Den forteller omtrent hva det koster å lage én enhet til når vi allerede lager $x$.`,
+      { eks: D`Kostnaden ved å lage $x$ stoler i måneden er $K(x)=0,2x^2+150x+20\,000$ kr. Finn $K'(100)$, og sammenlikn med hva stol nummer 101 faktisk koster.`, los: [
+        D`$K'(x)=0,4x+150$, så $K'(100)=190$ kr per stol.`,
+        D`Den nøyaktige kostnaden er $K(101)-K(100)$. Leddet 20 000 faller bort: $0,2\cdot(101^2-100^2)+150=0,2\cdot 201+150=190,20$ kr.`,
+        D`Grensekostnaden er nesten nøyaktig lik. Kan verkstedet selge en stol til for mer enn 190 kr, lønner det seg.`] },
+      { eks: D`$N(t)$ er antall innbyggere i en by $t$ år etter 2020. Forklar hva $N(4)=52\,000$ og $N'(4)=-300$ betyr, og anslå folketallet i 2026.`, los: [
+        D`$N(4)=52\,000$: I 2024 bor det 52 000 i byen.`,
+        D`$N'(4)=-300$: I 2024 *minker* folketallet med omtrent 300 personer per år. Det betyr ikke at det bor et negativt antall der.`,
+        D`2026 er to år senere. Holder farten seg, bor det omtrent $52\,000-2\cdot 300=51\,400$ i byen.`] },
+      { feil: D`Den deriverte er negativ, så temperaturen er under null.`, rett: D`$T'(5)=-2$ betyr at temperaturen *synker* med 2 grader per minutt etter 5 minutter. Suppa kan godt være 80 grader.` },
+      { tenk: D`«Arbeidsledigheten øker, men økningen er i ferd med å bremse opp.» La $L(t)$ være antall ledige. Hva sier setningen om $L'(t)$? Er $L'(t)$ positiv eller negativ, og øker eller minker den?`, svar: D`$L'(t)$ er positiv, fordi antallet øker. Men $L'(t)$ minker. Når $L'(t)$ er blitt null, har ledigheten nådd en topp.` }
+    ], oppg: [
+      { grad: 2, sp: D`Et tre er $h(t)$ meter høyt $t$ år etter planting. Skriv med symboler: «Etter 12 år er treet 6 meter høyt og vokser med 40 cm per år.»`, svar: D`$h(12)=6$ og $h'(12)=0,4$` },
+      { grad: 3, sp: D`Et badekar tappes. Vannmengden er $V(t)=0,5t^2-20t+200$ liter etter $t$ minutter, $0\leq t\leq 20$. Hvor fort renner vannet ut i starten, og etter 15 minutter? Når er karet tomt?`, svar: D`$V'(t)=t-20$. Ved start renner det ut 20 L/min, etter 15 min 5 L/min. $V(20)=200-400+200=0$: tomt etter 20 minutter.` },
+      { grad: 5, sp: D`En bil bremser. Bremselengden er $s(t)=25t-3t^2$ meter etter $t$ sekunder. Hvor lang tid tar det før bilen stopper, hvor langt kommer den, og hvor fort kjørte den i km/h?`, svar: D`$s'(t)=25-6t=0$ gir $t\approx 4,2$ s. $s\left(\frac{25}{6}\right)\approx 52$ m. Farten var $s'(0)=25$ m/s, altså 90 km/h.` }
+    ] },
+  { navn: "Optimering", ferd: ["m11-optimering"], inn: [
+      D`Hvilken pris gir størst inntekt? Hvilken form på en boks sparer mest metall? Hvor skal en bro bygges for at veien skal bli kortest? Slike spørsmål heter **optimering**, og alle løses etter samme mønster. Det vanskelige er sjelden å derivere. Det vanskelige er å gjøre teksten om til *én* funksjon med *én* variabel.`,
+      { regel: D`1. Tegn figur. Bestem hva som skal bli størst eller minst.
+        2. Velg en variabel $x$, og skriv de andre størrelsene med $x$. Ofte finnes det en opplysning som binder dem sammen.
+        3. Sett opp funksjonen. Hvilke verdier kan $x$ ha?
+        4. Deriver, løs $f'(x)=0$, og vis med fortegn at det er et topp- eller bunnpunkt.
+        5. Sjekk endepunktene, og svar på det oppgaven spør om, med enhet.`, navn: "Slik løser du en optimeringsoppgave" },
+      { eks: D`Du har 40 m gjerde og skal lage en rektangelformet hundegård inntil en husvegg. Veggen er den ene siden, så gjerdet trengs bare på tre sider. Hvor stort kan arealet bli?`, los: [
+        { t: D`Kall de to sidene som står ut fra veggen, $x$ meter. Da er det $40-2x$ meter igjen til den siste siden.`, f: geo({ p: { A: [0, 0], B: [20, 0], C: [20, 10], D: [0, 10], V: [-3, 10], W: [23, 10] }, flate: [["ABCD", "gronn", .15]], l: [["AB", "40 − 2x"], ["BC", "x"], ["DA", "x"], ["VW", "vegg", { b: 7, f: "graa", tf: "ink", ved: 1 }]], n: { A: "", B: "", C: "", D: "", V: "", W: "" }, b: 380, hoy: 220, kant: 38 }) },
+        D`Arealet er $A(x)=x(40-2x)=40x-2x^2$. Begge sidene må være positive, så $0<x<20$.`,
+        D`$A'(x)=40-4x$ er null når $x=10$. Den er positiv før og negativ etter, så dette er et toppunkt.`,
+        D`$A(10)=10\cdot 20=200$. Det største arealet er 200 m², med 10 m ut fra veggen og 20 m langs den.`] },
+      D`Legg merke til hva vi gjorde i det første steget. Lengden og bredden kunne begge variere, men gjerdet på 40 m bandt dem sammen. Slik ble to ukjente til én. En slik opplysning finnes nesten alltid. Let etter den.`,
+      { f: graf({ x: [0, 22], y: [0, 240], steg: 2, stegY: 40, h: 230, xnavn: "m", ynavn: "m²", f: [{ f: x => 40 * x - 2 * x * x, fra: 0, til: 20, navn: "A", navnX: 15.6, ved: 1 }, { f: () => 200, fra: 6, til: 14, farge: "rod" }], punkt: [{ x: 10, y: 200, farge: "rod" }] }), t: D`Arealet som funksjon av $x$. Er hagen veldig smal eller veldig grunn, blir arealet lite. Det beste ligger et sted imellom, der tangenten er vannrett.` },
+      D`
+      ### Hva med geometrien?
+      For et fritt rektangel med fast omkrets er kvadratet alltid best. Det beviste du kanskje allerede i kapittel 7, der du viste at $x(12-x)\leq 36$. Men med en vegg som hjelp er det beste rektanglet dobbelt så langt som det er bredt. Halve gjerdet går til lengden og halve til de to breddene. Små endringer i problemet kan altså gi et helt annet svar.`,
+      { eks: D`En kafé selger 120 boller om dagen når prisen er 30 kr. En undersøkelse tyder på at hver krone de setter opp prisen, gir 3 færre solgte. Bollene koster 8 kr å lage. Hvilken pris gir størst overskudd?`, los: [
+        D`La $x$ være antall kroner prisen settes opp. Prisen er $30+x$, og det selges $120-3x$ boller.`,
+        D`Fortjenesten per bolle er $30+x-8=22+x$. Overskuddet er $O(x)=(22+x)(120-3x)$.`,
+        D`Gang ut før du deriverer: $O(x)=2640+54x-3x^2$ og $O'(x)=54-6x$.`,
+        D`$O'(x)=0$ gir $x=9$. Grafen er en parabel som vender ned, så det er et toppunkt.`,
+        D`Prisen bør være 39 kr. Da selger de 93 boller og tjener $31\cdot 93=2883$ kr om dagen. Med dagens pris tjener de 2640 kr.`] },
+      { feil: D`$O'(x)=0$ gir $x=9$, så prisen bør være 9 kr.`, rett: D`Gå alltid tilbake til hva $x$ betyr. Her er $x$ *økningen*. Skriv derfor hva variabelen står for med en gang, og les spørsmålet på nytt før du svarer.` },
+      { eks: D`I kapittel 8 fant vi med graftegner at kvadrater på omtrent 3,9 cm gir størst eske av en papplate på 30 cm × 20 cm. Vis det ved regning.`, los: [
+        D`Volumet er $V(x)=x(30-2x)(20-2x)$, der $0<x<10$. Gang ut: $(30-2x)(20-2x)=600-100x+4x^2$, så $V(x)=4x^3-100x^2+600x$.`,
+        D`$V'(x)=12x^2-200x+600$. Del likningen $V'(x)=0$ på 4: $3x^2-50x+150=0$.`,
+        D`abc-formelen: $x=\frac{50\pm\sqrt{2500-1800}}{6}=\frac{50\pm\sqrt{700}}{6}$, altså $x\approx 3,92$ eller $x\approx 12,74$.`,
+        D`Den siste ligger utenfor definisjonsmengden. $V'(3)=108>0$ og $V'(5)=-100<0$, så $x\approx 3,92$ gir et toppunkt.`,
+        D`Kvadratene bør ha side 3,9 cm. Graftegneren ga det samme, men nå vet vi *hvorfor*, og vi kjenner det eksakte svaret.`] },
+      D`Er funksjonen vanskelig å derivere for hånd, kan du bruke CAS eller graftegner. Tenkingen er den samme. Du må fortsatt lage funksjonen selv, bestemme hvilke verdier som er mulige, og tolke svaret. Det kan ingen maskin gjøre for deg uten at du vet hva du spør om.`,
+      { tenk: D`I hundegård-oppgaven viser det seg at tomta bare er 8 meter dyp ut fra veggen. Hva blir det største arealet nå?`, svar: D`Da er $0<x\leq 8$. $A'(x)>0$ i hele intervallet, så arealet øker hele veien, og det største er i endepunktet: $A(8)=8\cdot 24=192$ m².` }
+    ], oppg: [
+      { grad: 3, sp: D`Finn to tall med sum 20 slik at det ene tallet ganget med kvadratet av det andre blir størst mulig. Begge tallene er positive.`, svar: D`$P(x)=(20-x)x^2=20x^2-x^3$ og $P'(x)=40x-3x^2=x(40-3x)$. Toppunkt for $x=\frac{40}{3}$. Tallene er $\frac{40}{3}$ og $\frac{20}{3}$.` },
+      { grad: 4, sp: D`Et rektangel har to hjørner på $x$-aksen og to på parabelen $y=12-x^2$, over aksen. Finn det største arealet.`, linjer: 5, svar: D`Høyre hjørne i $x$ gir bredden $2x$: $A(x)=2x(12-x^2)=24x-2x^3$. $A'(x)=24-6x^2=0$ gir $x=2$. Arealet er $4\cdot 8=32$.` },
+      { grad: 5, sp: D`En hyttetomt er en rettvinklet trekant med kateter 40 m og 30 m. En rektangelformet platting skal ha et hjørne i den rette vinkelen og det motsatte hjørnet på hypotenusen. Vis at den største plattingen dekker halve tomta.`, linjer: 6, svar: D`Med $x$ langs den lange kateten gir formlikhet høyden $30-\frac{3}{4}x$. $A(x)=30x-\frac{3}{4}x^2$ og $A'(x)=30-\frac{3}{2}x=0$ gir $x=20$. $A(20)=20\cdot 15=300$, og tomta er $\frac{40\cdot 30}{2}=600$ m².` }
+    ] },
+  { navn: "Test deg selv", km: "KM12758 KM12759", inn: [
+      D`Derivasjon er i hver eneste eksamen i 1T. Du kan møte den i ren regning, i drøfting av grafer og i praktiske problemer. Før du begynner på oppgavene, bør du kunne si disse setningene med egne ord:`,
+      { tab: [["Ord", "Betydning", "På grafen"], ["Gjennomsnittlig vekstfart", D`$\frac{f(b)-f(a)}{b-a}$`, "Stigningstallet til sekanten"], ["Momentan vekstfart", D`$f'(a)$`, "Stigningstallet til tangenten"], ["Den deriverte", D`$\lim_{h \to 0}\frac{f(x+h)-f(x)}{h}$`, "En ny funksjon som gir stigningstallet overalt"], ["Ekstremalpunkt", D`$f'$ skifter fortegn`, "Topp eller bunn, vannrett tangent"]], t: "Fire begreper som henger sammen" },
+      { eks: D`Funksjonen $f(x)=x^3+ax^2+bx+2$ har bunnpunktet $(2, -2)$. Finn $a$ og $b$, og finn toppunktet.`, navn: "Å finne en funksjon ut fra egenskapene", los: [
+        D`Bunnpunktet gir *to* opplysninger. Punktet ligger på grafen: $f(2)=8+4a+2b+2=-2$, altså $4a+2b=-12$ og $2a+b=-6$.`,
+        D`Tangenten er vannrett: $f'(x)=3x^2+2ax+b$, og $f'(2)=12+4a+b=0$, altså $4a+b=-12$.`,
+        D`Trekk den første fra den andre: $2a=-6$, så $a=-3$ og $b=0$. $f(x)=x^3-3x^2+2$.`,
+        D`$f'(x)=3x^2-6x=3x(x-2)$ er null også når $x=0$. Der går den fra pluss til minus. Toppunktet er $(0, 2)$.`] },
+      { eks: D`I et basseng renner det vann både inn og ut. Etter $t$ timer er vannmengden $V(t)=t^3-12t^2+36t+20$ m³, der $0\leq t\leq 9$. Når er det mest vann, og når minker vannmengden raskest?`, navn: "En sammensatt oppgave fra praksis", los: [
+        D`$V'(t)=3t^2-24t+36=3(t-2)(t-6)$. Mengden øker fram til $t=2$, minker til $t=6$ og øker igjen.`,
+        D`Kandidater: $V(2)=8-48+72+20=52$, og endepunktet $V(9)=729-972+324+20=101$. Det er mest vann ved slutten, 101 m³.`,
+        D`Mengden minker raskest der $V'(t)$ er *minst*. $V'$ er en parabel med bunnpunkt midt mellom nullpunktene, $t=4$. $V'(4)=48-96+36=-12$.`,
+        D`Etter 4 timer minker mengden med 12 m³ per time. Hadde vi bare sett på toppunktet, ville det første svaret blitt galt.`] },
+      { f: graf({ x: [0, 10], y: [-40, 120], stegY: 20, h: 260, xnavn: "timer", ynavn: "", f: [{ f: t => t ** 3 - 12 * t * t + 36 * t + 20, fra: 0, til: 9, navn: "V", navnX: 8.35, ved: 1 }, { f: t => 3 * t * t - 24 * t + 36, fra: 0, til: 9, navn: "V′", navnX: 8.3, ved: -1 }], punkt: [{ x: 2, y: 52, farge: "gronn" }, { x: 6, y: 20, farge: "gronn" }, { x: 4, y: -12, farge: "rod" }] }), t: D`Vannmengden $V$ i m³ og vekstfarten $V'$ i m³ per time. Det røde punktet viser når mengden minker raskest.` },
+      D`### Slik får du full uttelling
+      Mange kan regne riktig og likevel miste poeng. Skriv $f'(x)=0$ før du løser likningen, så leseren ser hva du gjør. Tegn fortegnslinja, eller skriv hvilke fortegn den deriverte har på hver side. «Det er et toppunkt fordi $f'(x)=0$» er ikke en begrunnelse, for det samme gjelder bunnpunkter og terrassepunkter.
+
+      Skill mellom $x$-verdien, $y$-verdien og punktet. Avslutt praktiske oppgaver med en hel setning og riktig enhet. Og kontroller: Er svaret innenfor definisjonsmengden? Kan endepunktene slå det du fant?
+
+      Har du graftegner, er kontrollen lett. Tegn $f$, og se om toppunktet ligger der regningen sier. Du kan også tegne $f'$ og se om den krysser aksen på riktig sted. Uten hjelpemidler kan du sette inn et tall på hver side av punktet i $f$. Er begge verdiene lavere, er det en topp.
+
+      Står du fast, begynn med det du kan. Å derivere og løse $f'(x)=0$ gir nesten alltid noen poeng, og ofte ser du veien videre når du har gjort det.
+
+      Gjør også en siste sjekk av selve deriveringen. Graden skal ha gått ned med én, og konstantleddet skal være borte. Er begge deler i orden, er det sjelden noe galt. Regner du med definisjonen, skal alle leddene uten $h$ forsvinne når du trekker fra. Blir ett av dem stående, har du glemt en parentes, og da er det lett å finne ut hvor feilen er.`
+    ], oppg: [
+      { grad: 1, sp: UTEN + D`Deriver $f(x)=4x^3-x^2+7x-3$.`, svar: D`$f'(x)=12x^2-2x+7$` },
+      { grad: 1, sp: UTEN + D`Finn den gjennomsnittlige vekstfarten til $f(x)=x^2-3x$ fra $x=1$ til $x=5$.`, svar: D`$\frac{10-(-2)}{4}=3$` },
+      { grad: 2, sp: UTEN + D`Finn likningen for tangenten til $f(x)=x^2+3x$ i punktet der $x=-1$.`, svar: D`$f(-1)=-2$ og $f'(-1)=1$. $y=x-1$.` },
+      { grad: 2, sp: UTEN + D`Finn $f'(x)$ fra definisjonen når $f(x)=2x^2+1$.`, svar: D`$\frac{2(x+h)^2+1-(2x^2+1)}{h}=\frac{4xh+2h^2}{h}=4x+2h$. Når $h\to 0$, blir $f'(x)=4x$.` },
+      { grad: 3, sp: UTEN + D`Finn topp- og bunnpunktene til $f(x)=x^3-12x+5$.`, svar: D`$f'(x)=3(x+2)(x-2)$. Toppunkt $(-2, 21)$ og bunnpunkt $(2, -11)$.` },
+      { grad: 3, sp: MED + D`Antall syke i en epidemi er $S(t)=-t^3+30t^2+100$ etter $t$ dager, $0\leq t\leq 25$. Når er flest syke, og hvor mange? Når øker antallet raskest?`, svar: D`$S'(t)=-3t^2+60t=0$ gir $t=20$ og $S(20)=4100$. $S'$ er størst midt mellom nullpunktene, etter 10 dager.` },
+      { grad: 4, sp: UTEN + D`Tangenten til $f(x)=x^2+ax+5$ i $x=2$ er parallell med $y=7x-1$. Finn $a$ og likningen for tangenten.`, svar: D`$f'(2)=4+a=7$ gir $a=3$. $f(2)=15$ og $15=14+b$ gir $b=1$. Tangenten er $y=7x+1$.` },
+      { grad: 4, sp: MED + D`En åpen eske skal ha kvadratisk bunn med side $x$ cm, og det skal brukes 1200 cm² papp. Vis at $V(x)=300x-\frac{x^3}{4}$, og finn det største volumet.`, svar: D`$x^2+4xh=1200$ gir $h=\frac{1200-x^2}{4x}$ og $V=x^2h=300x-\frac{x^3}{4}$. $V'(x)=300-\frac{3}{4}x^2=0$ gir $x=20$. $V(20)=4000$ cm³, altså 4 liter.` },
+      { grad: 5, sp: UTEN + D`Vis at $f(x)=x^3+3x^2+5x-4$ stiger for alle $x$, og forklar hvorfor $f$ da har nøyaktig ett nullpunkt.`, svar: D`$f'(x)=3x^2+6x+5=3(x+1)^2+2$, som alltid er minst 2. Grafen stiger hele tiden, så den kan krysse aksen høyst én gang. En tredjegradsgraf krysser den minst én gang.` },
+      { grad: 5, sp: UTEN + D`En tangent til $y=x^2$ i punktet $(a, a^2)$ med $a>0$ danner en trekant sammen med $x$-aksen og linja $x=a$. Vis at arealet er en fjerdedel av $a^3$.`, svar: D`Tangenten er $y=2ax-a^2$ og krysser $x$-aksen i $x=\frac{a}{2}$. Trekanten har grunnlinje $\frac{a}{2}$ og høyde $a^2$. Arealet er $\frac{1}{2}\cdot\frac{a}{2}\cdot a^2=\frac{a^3}{4}$.` }
+    ] }
+  ],
+  sam: [
+    D`Gjennomsnittlig vekstfart $\frac{f(b)-f(a)}{b-a}$ er stigningstallet til en sekant. Momentan vekstfart er stigningstallet til tangenten.`,
+    D`$f'(x)=\lim_{h \to 0}\frac{f(x+h)-f(x)}{h}$`,
+    D`$(x^n)'=n\cdot x^{n-1}$. Deriver ledd for ledd. Konstanter blir borte. Gang ut parenteser først.`,
+    D`Tangenten i $x_1$ har stigningstallet $f'(x_1)$ og går gjennom $(x_1, f(x_1))$.`,
+    D`$f'(x)>0$: $f$ stiger. $f'(x)<0$: $f$ synker. Skifter $f'$ fra pluss til minus, er det et toppunkt. Fra minus til pluss er det et bunnpunkt.`,
+    D`Enheten til $f'(x)$ er enheten til $y$ per enhet av $x$.`,
+    D`Optimering: lag en funksjon av én variabel, deriver, finn toppen eller bunnen, sjekk endepunktene og svar på spørsmålet.`] }
 ]];
 }

@@ -93,7 +93,7 @@ MgO # magnesiumoksid # ione
 NaF # natriumfluorid # ione
 Al₂O₃ # aluminiumoksid # ione
 KCl # kaliumklorid # ione
-CaCO₃ # kalsiumkarbonat (kalkstein) # ione`).map(([f, navn, b]) => ({ f, navn, b }));
+CaCO₃ # kalsiumkarbonat # ione`).map(([f, navn, b]) => ({ f, navn, b }));
 const flat = f => f.replace(/[₀-₉]/g, c => "₀₁₂₃₄₅₆₇₈₉".indexOf(c)), telle = f => atomer(flat(f)), GNAVN = Object.fromEntries(F.grunnstoffer.map(g => [g.sym, g.navn]));
 const forbQ = (r, n) => {
   const v = n === 1 ? r.hel(1, 2) : n === 2 ? r.hel(1, 4) : n === 3 ? r.hel(2, 6) : r.hel(3, 8), x = r.av(FORB.filter(x => n > 2 || x.f.length < 6)), a = telle(x.f), sy = Object.keys(a), alle = Object.values(a).reduce((p, q) => p + q, 0), liste = sy.map(s => `${a[s]} ${GNAVN[s]}`).join(" + ");

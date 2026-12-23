@@ -411,8 +411,6 @@ Object.assign(FIG, {
   frihet: () => F.tidslinje([[1845, "Dissenterloven"], [1851, "Jøder får komme til Norge"], [1964, "Religionsfrihet i Grunnloven"], [2017, "Kirke og stat skilles"]]),
   tosider: () => F.tabell([["Slaveriet i USA på 1800-tallet", "Hva sa de?"], ["kristne slaveeiere", "«Bibelen nevner slaver uten å forby det»"], ["kristne motstandere", "«alle er skapt i Guds bilde»"], ["slavene selv", "sang om Moses, som førte folket ut av slaveri"]]),
   arsak: () => F.tabell([["Spør om", "Eksempel: Norge blir kristnet"], ["årsaker", "kontakt med Europa, og konger som ville samle makten"], ["aktører", "konger, misjonærer, kvinner og menn på gårdene"], ["følger", "nye lover, nytt syn på barn og nye høytider"], ["det som varte", "gamle skikker levde lenge videre"]]),
-  sprednfig: () => F.kart("verden", { linje: [{ p: [[41.9, 12.5], [6, -5], [-12.9, -38.5]], farge: "bla", navn: "" }, { p: [[24.5, 39.6], [15, 60], [5, 95]], farge: "gronn", navn: "" }, { p: [[25, 85], [35, 76], [34, 108]], farge: "gul", navn: "" }], alt: "Verdenskart med tre reiseruter" }),
-  soga: () => F.kilde("Kongen bød at alle skulle la seg døpe. Noen gikk til dåpen frivillig, andre av frykt.", { slag: "Fra en fortelling skrevet ned 200 år senere", tenkt: true }),
   salme: () => F.kilde("Når Israel var i Egyptens land, la mitt folk gå! De var så undertrykt, la mitt folk gå!", { slag: "Etter en sang sunget av slaver i USA", hvem: "Go Down, Moses, 1800-tallet. Fritt oversatt" })
 });
 tiende({
@@ -541,7 +539,289 @@ satt i fengsel i 1804 # Hauge # Luther|Bjerkås|Tutu
 første kvinnelige prest # Bjerkås # Köhn|Hauge|Luther
 ledet marsjer i USA # King # Tutu|Luther|Gandhi
 mot apartheid # Tutu # King|Gandhi|Hauge
-kirken deles i 1054 # øst og vest # nord og sør|sunni og sjia|lutheransk
+delingen i 1054 # øst og vest # nord og sør|sunni og sjia|ung og gammel
 flukten til Medina # 622 # 1054|1517|313`
+});
+/* ============================== SAMER OG ANDRE URFOLK ============================== */
+const FOLK = { vekt: 3.2, omv: "Hvilket folk passer dette til?", rader: { samer: "samene", inuitter: "inuittene", maorier: "maoriene", aboriginer: "aboriginene", lakota: "lakotaene", ainu: "ainuene", mapuche: "mapuchene" }, emner: [
+  { navn: "Hvor de bor", sp: x => `Hvor bor **${x}** tradisjonelt?`, v: { samer: "i Norge, Sverige, Finland og Russland", inuitter: "på Grønland, i Canada, Alaska og lengst øst i Russland", maorier: "på New Zealand", aboriginer: "i Australia", lakota: "på slettene i Nord-Amerika", ainu: "nord i Japan", mapuche: "i Chile og Argentina" } },
+  { navn: "Religiøse spesialister", par: "Hva kalles den som har særlig religiøs kunnskap hos disse folkene?", sp: x => `Hva kalles den som har særlig religiøs kunnskap hos **${x}**?`, v: { samer: "noaidi", inuitter: "angakkoq", maorier: "tohunga", mapuche: "machi" }, h: { samer: "En noaidi kunne slå på tromma, hjelpe syke og søke råd", inuitter: "En angakkoq kunne ifølge fortellingene reise til Havets mor", maorier: "Ordet brukes om en som er ekspert på noe, også bønner og ritualer", mapuche: "En machi leder ritualer og bruker planter til å hjelpe syke. Mange av dem er kvinner" } },
+  { navn: "En viktig tanke", sp: x => `Hva er en viktig tanke i den tradisjonelle religionen til **${x}**?`, v: { samer: "noen steder i landskapet, som sieidier, er særlig hellige", inuitter: "Havets mor styrer over sel og hval", maorier: "mana er kraft og verdighet, og det som er tapu, er fredet", aboriginer: "forfedrene formet landet i Drømmetiden", lakota: "alt som lever, er i slekt", ainu: "kamuy, guddommelige krefter, finnes i dyr, ild og vann", mapuche: "folket hører til jorda, og navnet betyr «jordas folk»" } },
+  { navn: "Noe som ble gjort mot dem", g: "2345", sp: x => `Hva har **${x}** blitt utsatt for?`, v: { samer: "trommer ble tatt og brent, og barna skulle bli norske", maorier: "barn ble straffet for å snakke språket te reo på skolen", aboriginer: "barn ble tatt fra familiene, de såkalte stjålne generasjonene", lakota: "soldansen ble forbudt av myndighetene i 1883", ainu: "japanske myndigheter forbød skikker og presset fram japansk språk" } },
+  { navn: "Hva som skjer i vår tid", g: "2345", sp: x => `Hva har skjedd i nyere tid for **${x}**?`, v: { samer: "Stortinget ba om unnskyldning for fornorskingen i 2024", maorier: "nyttårsfesten Matariki ble offentlig helligdag i 2022", aboriginer: "det ble forbudt å klatre på Uluru i 2019", lakota: "en egen lov fra 1978 verner den tradisjonelle religionen", ainu: "de ble anerkjent som urfolk i en lov fra 2019" } }
+] };
+const URSTED = [["Sápmi", 68.8, 24, "Området der samene bor, i fire land", "12345"], ["Uluru", -25.3, 131, "En stor, rød klippe som er hellig for anangufolket", "12345"], ["Grønland", 66, -50, "Her fortelles det om Havets mor, som styrer over selene", "12345"], ["Whanganui", -39.9, 175, "En elv som maoriene regner som en stamfar, og som fikk rettigheter som en person i 2017", "12345"], ["Black Hills", 44, -103.5, "Fjellene er hellige for lakotaene", "12345"], ["Hokkaido", 43.5, 143, "Øya der ainuene har levd i mange hundre år", "12345"]];
+Object.assign(FIG, {
+  urkart: () => F.kart("verden", { punkt: URSTED.map((x, i) => [x[0], x[1], x[2], ["rod", "oransje", "bla", "gronn", "lilla", "rosa"][i], x[2] > 100 ? "v" : "h"]), alt: "Verdenskart med seks steder som er viktige for urfolk" }),
+  kildeskjev: () => F.tabell([["Kilde", "Laget av", "Hva må vi huske?"], ["misjonærenes bøker", "folk som ville avskaffe religionen", "de kalte den ofte trolldom"], ["rettsreferater", "dommere og skrivere", "den anklagede var i fare og ble tolket"], ["trommer og offersteder", "samene selv", "ingen skrev ned hva alt betydde"], ["fortellinger og joik", "samer, i mange generasjoner", "kan ha endret seg underveis"]]),
+  misjon: () => F.kilde("De slår på tromma og kaller på djevelen, og folket er fanget i mørke.", { slag: "Etter en rapport fra 1700-tallet", hvem: "en misjonær", tenkt: true }),
+  tidur: () => F.tabell([["År", "Hva skjedde?"], ["1692", "Noaidien Anders Poulsen stilles for retten i Vadsø"], ["1852", "Opprøret i Kautokeino"], ["1989", "Sametinget åpner"], ["1990", "Norge godtar ILO-konvensjonen om urfolks rettigheter"], ["1997", "Kongen ber om unnskyldning på vegne av staten"], ["2023", "Sannhets- og forsoningskommisjonen leverer rapporten sin"], ["2024", "Stortinget ber om unnskyldning"]])
+});
+tiende({
+  id: "kr10-urfolk", navn: "Samer og andre urfolk", ikon: "🪶", om: "Tradisjonell religion, møtet med misjon og stat, og urfolks rettigheter i dag.",
+  forklar: () => [
+    { t: "Over 470 millioner mennesker i verden regnes som **urfolk**. De har levd i et område siden før dagens stater ble til, og har egne språk, tradisjoner og livssyn. Det finnes tusenvis av slike folk, så det finnes heller ikke *én* urfolksreligion. Kartet viser seks steder vi skal innom.", f: FIG.urkart() },
+    { t: "I den **tradisjonelle samiske religionen** var landskapet fullt av mening. Noen steiner, fjell og innsjøer var hellige. Den som hadde særlig kunnskap, var *noaidien*. Han eller hun kunne bruke tromma til å få råd eller hjelpe syke. Trykk på delene av tromma.", f: F.bilde("runebomme", { utforsk: true }) },
+    { t: "Mange urfolk ser mennesket som en **del av** naturen, ikke som herre over den. Lakotaene sier at alt som lever, er i slekt. Maoriene kan fortelle slektshistorien sin helt tilbake til et fjell eller en elv. Men pass på: Urfolk er moderne mennesker med ulike yrker og meninger. Et bilde av «de naturlige menneskene» er også en stereotypi.", f: F.bilde("sieidi", { utforsk: true }) },
+    { t: "Fra 1600- og 1700-tallet drev staten og kirken hard **misjon** blant samene. Trommer ble tatt og brent. Senere kom *fornorskingen*: Barn på internat fikk ofte ikke snakke samisk. Liknende ting skjedde i Australia, Canada, USA og Japan. Derfor henger religion, språk og rettigheter tett sammen for urfolk.", f: FIG.tidur() },
+    { t: "Hvordan vet vi noe om den gamle religionen? Mye er skrevet av misjonærer og dommere, altså av folk som ville bli kvitt den. Vi må derfor lese kildene **kritisk** og spørre hvem som skrev, og hvorfor. Gjenstander, stedsnavn, joik og fortellinger gir oss samenes egne spor.", f: FIG.kildeskjev() },
+    { t: "I dag er mange samer kristne, noen er med i **læstadianske** menigheter, noen er ikke religiøse, og noen henter fram eldre tradisjoner. Læstadianismen begynte med den svensk-samiske presten Lars Levi Læstadius på 1840-tallet. Vekkelsen brukte samisk og finsk og kjempet mot alkohol. For mange ble den et sted der språket overlevde.", f: F.tabell([["I dag kan en same …", ""], ["være medlem i", "Den norske kirke, en læstadiansk menighet eller et annet trossamfunn"], ["bruke", "joik, kofte og språk som en del av identiteten"], ["være interessert i", "den gamle religionen, som tro eller som kulturarv"], ["være", "ateist, humanist eller usikker, som alle andre"]]) },
+    { t: "**Husk:** Skriv i nåtid om folk som lever nå. Skill mellom *tradisjonell religion* og *samer i dag*. Og spør alltid: Hvem får bestemme over hellige steder og gjenstander? ILO-konvensjonen, som Norge var det første landet til å godta i 1990, sier at urfolk har rett til å bli hørt." }
+  ],
+  TAB: [FOLK],
+  DEL: [{ g: "12", b: "runebomme", k: "skinn sol rein hammer viser ramme" }, { g: "345", b: "runebomme", k: "skinn hammer viser", former: ["besk"], t: { skinn: "Her er tegnene malt med rødfarge fra or", hammer: "Laget av horn, og brukt til å slå med", viser: "Beveger seg over tegnene og ble brukt til å få råd" } }],
+  E: [[1, 5, 2, (n, r) => stedO("verden", URSTED, n, r, { alt: "Verdenskart med seks merkede steder" })]],
+  T: [{ sp: "Hva hører dette til?", kurver: ["Tradisjonell samisk religion", "Læstadiansk kristendom"], hva: ["hører til tradisjonell samisk religion", "hører til læstadiansk kristendom"], vekt: 3, hint: "Læstadianismen er en kristen vekkelse fra 1840-tallet. Den tradisjonelle religionen er mye eldre.", ting: `0 # Noaidien søker råd med tromma. # Tromma heter goavddis på nordsamisk
+0 # Gaver legges ved en sieidi. # Det kunne være horn, fisk eller fett
+0 # Beaivi, sola, gir lys og liv. # Sola er ofte malt midt på trommer fra sør i Sápmi
+0 # Sáráhkká hjelper kvinner som skal føde. # Hun holdt til ved ildstedet
+0 # Bieggolmmái rår over vinden. # Navnet betyr vindmannen # 2
+0 # Hjelpere fra sáiva følger den som søker kunnskap. # Sáiva er en hellig verden # 2
+1 # Bibelen leses, og prekenen holdes på samisk eller finsk. # Folk fikk høre budskapet på sitt eget språk
+1 # Folk bekjenner synder og får tilgivelse av hverandre. # Det er en viktig praksis i mange menigheter
+1 # Bevegelsen tar kraftig avstand fra alkohol. # Alkohol hadde gjort stor skade
+1 # Den har navn etter en prest i Karesuando. # Lars Levi Læstadius levde fra 1800 til 1861
+1 # Lekfolk forkynner på store samlinger. # Predikantene trenger ikke være prester
+1 # Dåp og nattverd er sakramenter. # Det er en luthersk vekkelse # 2` },
+  { sp: "Hvem bestemmer her?", kurver: ["Urfolket får bestemme selv", "Andre bestemmer over dem"], hva: ["viser at urfolket bestemmer selv", "viser at andre bestemmer over urfolket"], fra: 2, vekt: 3, hint: "Hvem tok avgjørelsen: folket det gjelder, eller noen utenfra?", ting: `0 # Anangufolket sitter i styret for nasjonalparken og stenger klatreruta på Uluru. # De hadde bedt folk la være å klatre i mange år
+0 # Et samisk museum i Karasjok får eiendomsretten til en gammel tromme. # Tromma til Anders Poulsen ble overført i 2022
+0 # Maorier er med og forvalter elva Whanganui. # Elva har to talspersoner, én fra maoriene og én fra staten
+0 # Sametinget velges av samer. # Alle i samemanntallet kan stemme
+0 # Et urfolk sier nei til at et ritual filmes, og filmteamet drar hjem. # De bestemte over sin egen praksis
+0 # Eldre i et urfolk lærer bort en seremoni til dem de selv velger. # Kunnskap kan være noe som ikke er for alle # 2
+1 # Et museum i utlandet stiller ut hellige gjenstander uten å spørre. # Eierne av tradisjonen er ikke hørt
+1 # Staten forbyr en seremoni fordi den virker fremmed. # Det skjedde med soldansen i USA
+1 # Barn sendes på internat og får ikke bruke språket sitt. # Det skjedde blant annet i Norge
+1 # Et selskap selger «sjamankostymer» laget av folk uten tilknytning. # Hellige symboler blir en vare
+1 # Et hellig område bygges ned før folket har fått uttale seg. # ILO-konvensjonen sier at de skal høres
+1 # En forsker henter skjeletter fra en gravplass uten tillatelse. # Mange slike funn er senere levert tilbake # 2` }],
+  B: `urfolk # folk som levde i et område før dagens stat ble til
+Sápmi # samenes land, som går over fire stater
+noaidi # religiøs spesialist i den tradisjonelle samiske religionen
+goavddis # nordsamisk navn på tromma
+sieidi # en hellig stein eller et hellig sted
+joik # samisk sangform som ofte er knyttet til en person, et dyr eller et sted
+fornorsking # politikken som skulle gjøre samer og kvener norske
+animisme # synet at dyr, planter og steder kan ha sjel eller ånd
+revitalisering # at språk og tradisjoner tas i bruk igjen
+assimilering # at en gruppe presses til å bli lik flertallet
+kulturell appropriasjon # at noen utenfra bruker et folks symboler uten respekt eller lov
+Sametinget # den folkevalgte forsamlingen for samene i Norge
+forsoning # å arbeide for tillit igjen etter at urett er gjort`,
+  S: `1 # Samene er et urfolk som lever i fire land. # Samene er et urfolk som bare lever i Norge.
+1 # Det finnes mange ulike urfolk med ulike religioner. # Alle urfolk i verden har den samme religionen.
+2 # Mange trommer ble tatt og ødelagt av misjonærer og myndigheter. # Misjonærene samlet trommer for å gi dem tilbake til samene.
+2 # De fleste samer i dag lever helt vanlige, moderne liv. # De fleste samer i dag lever av reindrift og har noaidi.
+2 # Læstadianismen er en kristen vekkelse. # Læstadianismen er et annet navn på den gamle samiske religionen.
+3 # Mye av det vi vet om den gamle religionen, er skrevet av motstandere av den. # Den gamle samiske religionen er beskrevet i en hellig bok skrevet av noaidiene.
+3 # Kirken var med på fornorskingen, men noen prester brukte samisk. # Kirken hadde ingen rolle i fornorskingen av samene.
+3 # Uluru er hellig for anangufolket i Australia. # Uluru er en hellig elv for maoriene.
+4 # Fortellinger som er gått fra munn til munn, kan være verdifulle kilder. # Bare det som er skrevet ned, kan brukes som kilde til urfolks religion.
+4 # «Urfolk lever i pakt med naturen» kan bli en stereotypi. # «Urfolk lever i pakt med naturen» er en presis beskrivelse av alle urfolk.
+5 # Å gi en elv rettigheter bygger på et annet natursyn enn å eie den. # At en elv har rettigheter, betyr at ingen får være i nærheten av den.
+5 # En unnskyldning fra staten er en start, men retter ikke opp alt. # Når staten har bedt om unnskyldning, finnes det ingen flere følger av uretten.`,
+  K: `34 # Sett hendelsene i samisk historie i rekkefølge. # Trommer blir tatt, og noaidier stilt for retten|Læstadius begynner vekkelsen|Sametinget åpner|Stortinget ber om unnskyldning for fornorskingen # Rettssakene var på 1600-tallet. # 1600-tallet, 1840-årene, 1989 og 2024.
+45 # En gruppe finner en gammel gjenstand som kan være hellig for et urfolk. Hva er en respektfull rekkefølge? # La gjenstanden ligge og merk stedet|Si fra til myndighetene som har ansvar for kulturminner|Spør urfolket hva gjenstanden betyr|Bli enige om hvor den skal være # Kunnskapen og retten til å bestemme ligger hos folket. # I Norge er samiske kulturminner fra 1917 eller eldre automatisk fredet, og Sametinget har ansvaret for dem.`,
+  L: `12 # Samene er et [urfolk|trossamfunn|språk]. Området der de bor, heter [Sápmi|Karasjok|Lappland fylke]. # Sápmi går over Norge, Sverige, Finland og Russland.
+23 # Noaidien brukte [tromma|orgelet|en rosenkrans] til å søke råd, og en hellig stein kalles [sieidi|joik|kofte]. # Tromma heter goavddis på nordsamisk.
+34 # Misjonærene kalte religionen [trolldom|kulturarv|forskning]. Derfor må kildene deres leses [kritisk|som fasit|på latin]. # De ville avskaffe religionen, og det farget det de skrev.
+45 # At et språk og en tradisjon tas i bruk igjen, kalles [revitalisering|assimilering|misjon]. At en gruppe presses til å bli lik flertallet, kalles [assimilering|revitalisering|forsoning]. # *Vita* betyr liv på latin. *Similis* betyr lik.`,
+  M: `34 # Merk ordene som viser at misjonæren **dømmer** det han beskriver. # Her er en rapport laget etter mønster fra 1700-tallet: Folket slår på [tromma] og kaller på [djevelen]. De lever i [mørke], følger gammel [overtro] og bor i [gammer] ved [elva]. # Djevelen, mørke og overtro er misjonærens dom. Tromma, gammer og elva er ting han så. # Hvilke ord ville en noaidi aldri ha brukt om seg selv?
+45 # Merk setningene som **respekterer** urfolk som mennesker i vår tid. # *Mange samiske artister blander joik med moderne musikk.|Samene var et folk som levde nær naturen.|*Maoriene har egne tv-kanaler på sitt språk.|Indianere er stille og kloke.|*Lakotaer er uenige seg imellom om hvordan soldansen skal foregå. # «Var et folk» plasserer samene i fortiden, og «stille og kloke» gjør alle like. # Er setningen i nåtid, og gir den plass til ulikhet?`,
+  P: [{ g: "2345", tittel: "Elva som ble en person", tekst: `På New Zealand renner elva Whanganui fra fjellene til havet. Maoriene som bor langs den, har et uttrykk som betyr omtrent dette: «Jeg er elva, og elva er meg.» For dem er elva en stamfar og en del av slekten.
+
+I over hundre år krevde de at staten måtte respektere forholdet deres til elva. I 2017 kom loven: Elva fikk rettigheter som en juridisk person. To talspersoner, én fra maoriene og én fra staten, taler på vegne av den.
+
+Noen synes det høres rart ut. Men også et aksjeselskap er en juridisk person, selv om det ikke er et menneske. Andre lurer på hva som skjer når elva trenger vern og folk trenger strøm fra den.`, sp: `Hvordan ser maoriene i teksten på elva? # Som en stamfar i slekten # Som en gud som krever offer|Som en eiendom de kan selge|Som en grense mellom to land # Uttrykket «jeg er elva» viser slektskapet.
+Hva betyr det at elva er en juridisk person? # Den har rettigheter etter loven # Den regnes som et menneske med tanker|Den har fått en egen pinkode og bankkonto|Den kan ikke brukes av noen lenger # Talspersonene kan ta saker til retten på vegne av elva.
+Hvorfor nevner teksten aksjeselskaper? # For å vise at også andre enn mennesker har rettigheter # For å vise at selskaper forurenser elva|For å vise at maoriene eier mange selskaper|For å vise at loven var en feil # Sammenligningen skal gjøre ideen mindre fremmed.
+Hvilket dilemma blir nevnt til slutt? # Vern av elva mot behov for strøm # Tro mot vitenskap|Turisme mot landbruk|Maoriene mot andre urfolk # Det er to gode hensyn som kan komme i konflikt.` },
+  { g: "345", tittel: "Tromma som kom hjem", tekst: `I 1691 tok myndighetene i Finnmark en tromme fra Anders Poulsen, en gammel same i Varanger. Året etter måtte han forklare seg for retten i Vadsø. Han fortalte hva tegnene betydde. Noen handlet om vær, rein, sol og måne. Mange andre forklarte han som kristne: kirken, Maria, Kristus.
+
+Mente han det, eller prøvde han å redde livet? Det vet vi ikke. Før saken var avgjort, ble han drept av en mann i lokalet der han satt fanget.
+
+Tromma ble sendt til København. I 1979 kom den til Karasjok som et lån, og i 2022 ble den endelig overført til det samiske museet.`, sp: `Hvorfor må vi være forsiktige med forklaringen til Anders Poulsen? # Han kunne bli dømt for svarene sine # Han kunne ikke snakke noe språk|Han hadde aldri sett tromma før|Han var misjonær og ville lure retten # Den som er redd for livet, kan si det dommerne vil høre. Det må vi ta med når vi tolker kilden.
+Hva kan de kristne tegnene **også** tyde på? # At religionene ble blandet sammen # At samene ikke hadde egen religion|At tromma var en forfalskning|At kirken hadde laget tromma # Synkretisme var vanlig. Mange levde med både kirke og eldre tradisjoner. Vi kan ikke være sikre.
+Hva skjedde i 2022? # Et samisk museum ble eier av tromma # Tromma ble funnet på havets bunn|Tromma ble sendt til København|Retten i Vadsø åpnet saken igjen # Fra 1979 var den bare utlånt. I 2022 ble eiendomsretten overført.
+Hvorfor er det viktig for mange samer at tromma er hjemme? # Den er en del av historien som ble tatt fra dem # Den skal brukes i rettssaker igjen|Den er den eneste tromma som er bevart i verden|Den er laget av svært kostbart gull # Det handler om å få tilbake kontroll over sin egen kulturarv.` }],
+  Q: `1 # Hvilke fire land går Sápmi over? # Norge, Sverige, Finland og Russland # Norge, Sverige, Danmark og Island|Norge, Finland, Estland og Russland|Sverige, Finland, Danmark og Norge # Samene levde her før grensene ble trukket.
+1 # Hva kalles den religiøse spesialisten i den tradisjonelle samiske religionen? # noaidi # imam|rabbiner|granthi # Noaidien ble kalt noaide på norsk. Ordet er nordsamisk.
+1 # Hva er en **joik**? # En samisk sangform # Et samisk klesplagg|En hellig stein|En type telt # Mange sier at man ikke joiker *om* noen, men joiker *dem*.
+1 # Hva ble en **sieidi** brukt til? # Å gi gaver til kreftene i naturen # Å markere grensen mellom to land|Å lagre mat gjennom vinteren|Å vise veien for skip langs kysten # Folk ba om god jakt, fiske og helse. # Se på bildet: Hva ligger ved steinen? # b:sieidi
+1 # Hvem var Lars Levi Læstadius? # En prest som startet en vekkelse # En noaidi som ble dømt i Vadsø|Den første presidenten i Sametinget|En konge som forbød tromma # Han virket i Karesuando i Sverige på 1840-tallet og hadde samisk mor.
+1 # Når er samenes nasjonaldag? # 6. februar # 17. mai|1. november|24. juni # Datoen minner om det første samiske landsmøtet i Trondheim i 1917.
+2 # Hvorfor ble mange trommer tatt fra samene? # Myndighetene så dem som redskap for djevelen # Samene ville bytte dem mot orgler|De ble brukt som våpen i krigen|Skinnet var giftig # Misjonærer på 1600- og 1700-tallet ville erstatte den gamle religionen med kristendom.
+2 # Hva var **fornorskingen**? # En politikk som skulle gjøre samer og kvener norske # En avtale som ga samer og kvener egne skoler på eget språk|En handelsavtale mellom Norge og Russland|En vekkelse som startet i samiske menigheter i Finnmark # Politikken varte fra rundt 1850 til etter 1950. Skolen var det viktigste redskapet.
+2 # Hvorfor ble læstadianismen viktig for samisk språk? # Samisk ble brukt i møter og prekener # Den oversatte alle bøker til samisk|Den forbød norsk i alle butikker|Den ga hver familie en egen ordbok # I en tid da skolen ville ha norsk, var samlingene et sted der samisk levde.
+2 # Hvem er **Havets mor** hos inuittene? # Hun som styrer over dyrene i sjøen # Den første kvinnen som reiste til Danmark|En dronning som levde på 1700-tallet|En stjerne som viste vei for båter # Når folk brøt regler, ble håret hennes fullt av skitt, og dyrene ble borte. Da måtte angakkoq reise ned og gre det.
+2 # Hva er **Matariki**? # Maorienes nyttår # En hellig elv på New Zealand|Navnet på den øverste guden i Australia|En dans som bare menn får lære # Matariki er stjernehopen Pleiadene. Når den kommer til syne om vinteren, minnes man de døde og feirer et nytt år.
+2 # Hvorfor ba anangufolket turister om å la være å klatre på Uluru? # Klippen er hellig for dem # Klippen var ferdig utforsket|De ville bygge et hotell på toppen|Det var for få turister der # I 2019 ble klatring forbudt.
+3 # Hva er problemet med å kalle all urfolksreligion for **naturreligion**? # Det gjør svært ulike religioner like # Urfolk bor aldri i nærheten av natur|Ordet kan bare brukes om kristendom|Natur er ikke viktig i noen av dem # Naturen er viktig for mange urfolk, men de har også fortellinger, etikk, ritualer og slektskap som er helt forskjellige.
+3 # Hva er en god grunn til å bruke både misjonærenes tekster **og** samiske fortellinger? # De viser saken fra ulike sider # Da kan man velge den man liker best|Alle samiske fortellinger er skrevet av misjonærer|To kilder er alltid riktige når de er uenige # Sammenligning av kilder avslører både feil og hull.
+3 # Hva skjedde i Kautokeino i 1852? # Et opprør blant samer der to menn ble drept # Den første samiske kirken ble bygget|Sametinget holdt sitt første møte|Den siste tromma ble brent på torget # Vrede over urett og alkohol blandet seg med religiøs vekkelse. To av opprørerne ble henrettet i 1854.
+3 # I 1997 ba kongen samene om unnskyldning. Hva sa han unnskyld for? # Uretten staten hadde gjort gjennom fornorskingen # At Norge hadde tapt en krig mot Sverige|At han ikke kunne snakke noe samisk|At Sametinget ble åpnet for sent på året # Han talte ved åpningen av Sametinget. I 2024 ba også Stortinget om unnskyldning, til samer, kvener og skogfinner.
+3 # Hva betyr **mana** i maorienes tradisjon? # Kraft og verdighet hos en person eller ting # Mat som bare spises ved bryllup|En sang for barn som ikke får sove|Et hus der man oppbevarer båter # Mana kan vokse når man handler godt, og svekkes når man handler dårlig.
+3 # Hvordan er **tapu** beslektet med et norsk ord? # Ordet *tabu* kommer fra språkene i Stillehavet # Ordet *tak* kommer fra maorienes hus|Ordet *tape* ble brukt om fiske|Ordet *tapet* er oversatt fra maori # Tapu er det som er fredet eller hellig. Kaptein Cook skrev ned ordet på 1770-tallet, og derfra kom det til Europa.
+4 # En nettbutikk selger en billig etterligning av samekofta som karnevalskostyme. Hva er den sterkeste begrunnelsen for kritikken? # Den gjør et folks identitet til en vits # Kofter bør bare selges om vinteren|Karneval er en katolsk tradisjon|Kofter skal bare lages av reinskinn # Når en gruppe har vært undertrykt, får slik bruk ekstra tyngde. Det kalles gjerne kulturell appropriasjon.
+4 # Hvilket argument **støtter** at hellige gjenstander skal leveres tilbake? # De ble tatt uten at folket fikk bestemme # Museer har alltid bedre lys og varme|Gjenstandene er godt kjent i utlandet|Det er billigst å la dem være der de er # Motargumenter kan være at gjenstandene er trygge der de er, eller at mange får se dem.
+4 # Hva er et godt **motargument** mot at en elv skal ha rettigheter som en person? # Det kan bli uklart hvem som snakker for elva # Elver finnes bare på New Zealand|Maoriene har ikke tenkt gjennom saken|En elv er vann, og vann er vått # Loven prøver å løse dette med to talspersoner. Det beste motargumentet peker på et virkelig problem.
+4 # «Samene var hedninger til misjonærene reddet dem.» Hva er mest problematisk? # Setningen dømmer én religion ut fra en annen # Setningen har feil årstall for misjonen|Misjonærene kom egentlig til Sørlandet|Samene hadde vært muslimer før det # «Hedning» og «reddet» er misjonærens ord. Skriv heller: «Samene hadde sin egen religion da misjonærene kom.»
+4 # Hvorfor kan **joik i kirken** både skape glede og uenighet blant samer? # Noen ser kulturarv, andre tenker på den gamle religionen # Noen synes joik er for moderne, andre at den er for kort|Joik er forbudt i Norge, men tillatt i Sverige|Bare prester har lov til å joike i en kirke # Misjonærene kalte joik synd, og mange læstadianere har ment det samme. Andre samer synes det er godt å få bruke sin egen sang.
+4 # Hva har lakotaenes soldans og samenes tromme felles i historien? # Begge ble forbudt eller stanset av myndighetene # Begge er oppfunnet av misjonærer på 1900-tallet|Begge brukes bare av kongelige i folket|Begge kom til folket fra Japan # Begge har også fått ny betydning som tegn på identitet.
+5 # Hva er det beste eksemplet på at en **unnskyldning** blir fulgt av handling? # Flere barn får opplæring i samisk # Talen blir trykket på fint papir|Det holdes en ny tale hvert år|Unnskyldningen blir oversatt til engelsk # Forsoning handler om å rette opp følger, som at språk gikk tapt.
+5 # En elv kan få rettigheter, og et tre kan være hellig. Hvilket spørsmål er mest **filosofisk**? # Har naturen verdi i seg selv, eller bare for mennesker? # Hvor lang er elva Whanganui fra kilde til hav?|Hvor mange trær blir felt i verden hvert år?|Hvem var statsminister da loven ble vedtatt? # Spørsmålet kan ikke avgjøres med måling. Arne Næss mente at naturen har egenverdi.
+5 # Du skal intervjue en same om religion. Hvilket spørsmål er best? # Hva betyr tro og tradisjon for deg? # Hvor har du tromma di?|Hvorfor tror samer på trolldom?|Kan du svare på vegne av alle samer? # Et åpent spørsmål lar personen fortelle selv. De andre bygger på fordommer eller gjør én til talsperson for alle.
+5 # En drøfting konkluderer: «Misjonen var bare ond.» Hva ville gjort den bedre? # Vise både skaden og at noen samer brukte troen til egen styrke # Fjerne alt om hva samene mistet, slik at teksten ble mer positiv|Skrive at ingen i dag har lov til å dømme fortiden|Bytte ut ordet ond med et sterkere ord # Læstadianismen er et eksempel på at samer gjorde kristendommen til sin egen. Skaden blir ikke mindre av å fortelle hele historien.
+5 # Hvilken kilde gir best innsikt i hvordan **unge samer i dag** ser på tradisjonen? # Intervjuer med unge samer fra flere steder # En misjonsrapport fra 1725|En turistbrosjyre om nordlys og rein|En tromme på et museum i utlandet # Kilden må passe til spørsmålet: Den må handle om vår tid og la dem det gjelder, snakke selv.`,
+  RA: `samenes land # Sápmi # Uluru|Hokkaido|Hawaii
+hellig stein # sieidi # joik|kofte|noaidi
+religiøs spesialist # noaidi # sieidi|joik|kofte
+samisk sangform # joik # noaidi|sieidi|duodji
+6. februar # samefolkets dag # Matariki|vesak|diwali
+elv med rettigheter # Whanganui # Glomma|Nilen|Ganges
+hellig klippe # Uluru # Sápmi|Hira|Sinai
+inuittisk åndemaner # angakkoq # tohunga|machi|noaidi
+vekkelse fra 1840-tallet # læstadianisme # pietisme|humanisme|buddhisme
+maorienes nyttår # Matariki # diwali|holi|vaisakhi`
+});
+/* ============================== LIVSSYNSHUMANISME OG ANDRE IKKE-RELIGIØSE LIVSSYN ============================== */
+const HUMTENK = { vekt: 2.6, omv: "Hvem passer dette til?", rader: { charvaka: "charvaka-skolen", protagoras: "Protagoras", epikur: "Epikur", wollstonecraft: "Mary Wollstonecraft", russell: "Bertrand Russell", horn: "Kristian Horn", camus: "Albert Camus" }, emner: [
+  { navn: "Hovedtanken", sp: x => `Hva er en sentral tanke hos **${x}**?`, v: { charvaka: "bare det vi kan sanse, er virkelig, og Vedaene har ingen autoritet", protagoras: "mennesket er målestokken, og om gudene kan vi ikke vite noe sikkert", epikur: "døden er ikke noe å frykte, for når den er her, er ikke vi", wollstonecraft: "kvinner har fornuft og må få samme utdanning som menn", russell: "den som påstår noe, har ansvaret for å begrunne det", horn: "folk uten gudstro trenger også seremonier og fellesskap", camus: "verden gir oss ingen mening, så vi må leve modig og skape den selv" } },
+  { navn: "Tid og sted", par: "Når og hvor hører de hjemme?", sp: x => `Når og hvor hører **${x}** hjemme?`, v: { charvaka: "i India for over 2000 år siden", protagoras: "i Hellas på 400-tallet f.Kr.", epikur: "i Aten rundt 300 f.Kr.", wollstonecraft: "i England på slutten av 1700-tallet", russell: "i Storbritannia på 1900-tallet", horn: "i Norge på 1950-tallet", camus: "i Algerie og Frankrike rundt andre verdenskrig" } }
+] };
+Object.assign(FIG, {
+  humtall: () => F.soyler([["kristne utenfor Den norske kirke", 391, "bla"], ["muslimske", 202, "gronn"], ["livssyn", 159, "rosa"], ["buddhistiske", 23, "gul"], ["hinduistiske", 15, "oransje"]], { over: true, enhet: " tusen" }),
+  begrunn: () => F.tabell([["Spørsmål", "Mange religiøse svar", "Humanistisk svar"], ["Hvor kommer verdiene fra?", "fra Gud eller en hellig orden", "fra menneskers fornuft, medfølelse og erfaring"], ["Hva er meningen?", "gitt av noe større enn oss", "noe vi skaper sammen"], ["Hva skjer etter døden?", "livet fortsetter på en eller annen måte", "livet tar slutt, minnene lever"], ["Hvem har ansvaret?", "vi, overfor Gud og hverandre", "vi, overfor hverandre og dem som kommer etter"]]),
+  humlinje: () => F.tidslinje([[-420, "Protagoras"], [1486, "Tale om menneskets verdighet"], [1789, "Menneskerettigheter i Frankrike"], [1956, "Human-Etisk Forbund"]], { b: 440 }),
+  kryss: () => F.tabell([["Ordet", "Hva det sier noe om"], ["ateist", "bare at man ikke tror på noen gud"], ["agnostiker", "bare hva man mener vi kan vite"], ["livssynshumanist", "hva man tror på: menneskeverd, fornuft, ansvar"]])
+});
+tiende({
+  id: "kr10-humanisme", navn: "Humanisme og livssyn uten gud", ikon: "🧍", om: "Ideene bak livssynshumanismen, historien, kritikken og andre måter å leve uten religion på.",
+  forklar: () => [
+    { t: "«Tror du på ingenting?» Spørsmålet får mange humanister ofte. Men et livssyn uten gud er ikke tomt. **Livssynshumanister** tror på mennesket: at alle har samme verdi, at vi kan tenke selv, og at vi har ansvar for hverandre. Trykk på bildet og se hvilke spørsmål alle livssyn prøver å svare på.", f: F.bilde("livssyn", { utforsk: true }) },
+    { t: "Skill mellom ordene. **Ateist** og **agnostiker** forteller bare hva noen tenker om Gud. De sier ingenting om verdier. **Livssynshumanist** forteller hva noen bygger livet på. De fleste livssynshumanister er ateister eller agnostikere, men det finnes mange ateister som ikke er humanister.", f: FIG.kryss() },
+    { t: "Tankene er gamle. I India lærte *charvaka-skolen* for over 2000 år siden at bare det vi kan sanse, er virkelig. I Hellas sa *Protagoras* at mennesket er målestokken. Opplysningstiden på 1700-tallet løftet fram fornuft og rettigheter. I 1956 ble *Human-Etisk Forbund* stiftet i Norge, med Kristian Horn som den første lederen.", f: FIG.humlinje() },
+    { t: "Hvordan begrunner man at noe er rett uten en gud? Humanister bruker gjerne tre ting: **fornuften** (kan jeg ville at alle gjorde dette?), **medfølelsen** (hvordan er det for den andre?) og **erfaringen** (hva har vist seg å gi gode liv?). Svarene ligner ofte på de religiøse, men begrunnelsen er en annen.", f: FIG.begrunn() },
+    { t: "Livssynet har også **seremonier**: navnefest, konfirmasjon, vigsel og gravferd. De handler om overgangene i livet, uten bønn og velsignelse. Nesten hver fjerde norske ungdom velger nå humanistisk konfirmasjon.", f: F.bilde("humankonfirmasjon", { utforsk: true }) },
+    { t: "Ordet *humanisme* brukes på flere måter. En **kristen humanist** begrunner menneskeverdet med at mennesket er skapt i Guds bilde. Livssynshumanismen er også blitt **kritisert**: Noen religiøse mener at verdiene mangler et fast grunnlag. Noen miljøtenkere mener at den setter mennesket for høyt over naturen. Et godt svar tar med kritikken og viser hvordan humanister svarer.", f: F.tabell([["Kritikk", "Et humanistisk svar"], ["«Uten Gud blir alt tillatt.»", "Vi kan bli enige om grunner, slik vi gjør i lover og rettigheter."], ["«Dere glemmer naturen.»", "Ansvar for mennesker krever også ansvar for jorda."], ["«Dere tror også på noe.»", "Ja, men vi er villige til å endre mening når grunnene er gode."]]) },
+    { t: "**Husk:** Et ikke-religiøst livssyn er mer enn et nei til Gud. Når du presenterer det, bør du få med *menneskesyn*, *etikk*, *syn på kunnskap* og *hva som gir mening*, akkurat som med en religion." }
+  ],
+  TAB: [HUMTENK],
+  DEL: [{ g: "12", b: "humankonfirmasjon", k: "tale ungdom bevis musikk" }, { g: "12", b: "navnefest", k: "barnet foreldre tale gjester" }],
+  B: `autonomi # retten og evnen til å bestemme over seg selv
+fornuft # evnen til å tenke klart og bygge på grunner
+menneskeverd # at alle mennesker har samme verdi bare fordi de er mennesker
+livssynshumanisme # et livssyn med mennesket i sentrum og uten noen gud
+kristen humanisme # menneskeverd begrunnet med at alle er skapt i Guds bilde
+materialisme i filosofien # synet at alt som finnes, er fysisk
+skeptiker # en som vil se gode grunner før hun tror på en påstand
+sekulær etikk # moral som begrunnes uten å vise til noen gud
+Human-Etisk Forbund # den største livssynsorganisasjonen for humanister i Norge
+navnefest # humanistisk seremoni som ønsker et barn velkommen
+bevisbyrde # at den som påstår noe, må begrunne det
+eksistensialisme # filosofi om frihet, valg og det å skape mening selv`,
+  T: [{ sp: "Hva sier dette noe om?", kurver: ["Ateisme", "Agnostisisme", "Livssynshumanisme"], hva: ["uttrykker ateisme", "uttrykker agnostisisme", "uttrykker livssynshumanistiske verdier"], vekt: 3, hint: "Handler det om at Gud ikke finnes, om hva vi kan vite, eller om verdier og ansvar?", ting: `0 # «Jeg er overbevist om at det ikke finnes noen gud.» # Ateisme sier bare noe om troen på Gud
+0 # «Universet er ikke laget av noen.» # Det er et nei til en skaper
+0 # «Når folk ber, er det ingen der ute som hører.» # Personen tror ikke at det finnes noen gud
+0 # «Guder er fortellinger som mennesker har diktet.» # Det er et syn på om guder finnes # 2
+1 # «Kanskje finnes det en gud. Jeg kan ikke avgjøre det.» # Det handler om grensene for hva vi vet
+1 # «Verken troende eller ateister kan bevise det de sier.» # Ingen kan vite, mener personen
+1 # «Spørsmålet om Gud er for stort for mennesket.» # Mennesket kan ikke få sikker kunnskap om det
+1 # «Jeg lar det stå åpent om det er noe mer.» # Personen tar ikke stilling # 2
+2 # «Vi må ta ansvar for hverandre, for ingen andre gjør det.» # Ansvar er en humanistisk verdi
+2 # «Alle mennesker er like mye verdt, og det kan begrunnes med fornuft.» # Menneskeverd og fornuft står i sentrum
+2 # «Et godt liv er å bruke evnene sine og hjelpe andre til det samme.» # Det er et syn på det gode liv
+2 # «Konfirmasjonen vår skal handle om kritisk tenkning og ansvar.» # Slik beskriver mange humanistisk konfirmasjon
+2 # «Moral trenger grunner, ikke belønning etter døden.» # Etikken begrunnes med fornuften # 2` },
+  { sp: "Hvem ville begrunnet det slik?", kurver: ["En livssynshumanist", "En kristen humanist", "Begge"], hva: ["passer til en livssynshumanist, ikke en kristen humanist", "passer til en kristen humanist, ikke en livssynshumanist", "kan sies av begge"], fra: 3, vekt: 3, hint: "Se etter om begrunnelsen viser til Gud, avviser Gud, eller ikke nevner noen av delene.", ting: `0 # «Vi har bare dette ene livet, derfor er det så dyrebart.» # Mange kristne håper på et liv etter døden
+0 # «Etikken må stå på egne bein, uten en gud bak.» # Den sekulære begrunnelsen skiller dem
+0 # «Mening er noe vi lager, ikke noe som er gitt oss.» # Kristne vil si at meningen også er gitt av Gud
+0 # «Seremonien skal være høytidelig, men uten bønn.» # Humanistiske seremonier har ikke bønn
+1 # «Mennesket har verdi fordi det er skapt i Guds bilde.» # Det er en religiøs begrunnelse
+1 # «Jesus viste hva det vil si å være et ekte menneske.» # Jesus er forbildet
+1 # «Vi er medarbeidere i Guds skaperverk.» # Ansvaret begrunnes med Gud
+1 # «Fornuften er en gave fra Gud.» # Fornuften er viktig, men forklares religiøst
+2 # «Alle mennesker har samme verdi.» # Begge løfter fram menneskeverdet
+2 # «Tortur er alltid galt.» # Begge kan mene dette, med ulik begrunnelse
+2 # «Alle barn bør få gå på skole.» # Begge legger vekt på menneskets utvikling
+2 # «Vi må bruke fornuften når vi drøfter etikk.» # Begge har respekt for fornuften` }],
+  S: `1 # En livssynshumanist setter mennesket i sentrum. # En livssynshumanist setter en gud i sentrum.
+1 # Human-Etisk Forbund arrangerer konfirmasjon. # Human-Etisk Forbund er en del av Den norske kirke.
+2 # En ateist trenger ikke å være livssynshumanist. # Alle ateister er automatisk livssynshumanister.
+2 # Livssynshumanister mener at moral kan begrunnes uten Gud. # Livssynshumanister mener at ingenting er rett eller galt.
+2 # Human-Etisk Forbund ble stiftet i 1956. # Human-Etisk Forbund ble stiftet av Protagoras i Aten.
+3 # Tanker om et liv uten guder finnes også i det gamle India. # Ingen tenkte ikke-religiøst før på 1900-tallet.
+3 # Humanister og religiøse kan være enige om mye, men begrunne det ulikt. # Humanister og religiøse er alltid uenige om hva som er rett.
+3 # Livssynssamfunn kan få offentlig støtte i Norge, slik trossamfunn kan. # Bare kristne trossamfunn kan få offentlig støtte i Norge.
+4 # Kristen humanisme begrunner menneskeverdet med Gud. # Kristen humanisme betyr at man har sluttet å tro.
+4 # En humanist kan endre mening når det kommer bedre grunner. # En humanist har en fast lære som aldri kan diskuteres.
+5 # At noe er naturlig, betyr ikke i seg selv at det er moralsk godt. # Humanister mener at alt som er naturlig, er moralsk godt.
+5 # Den gylne regel kan brukes både med og uten tro på Gud. # Den gylne regel gir bare mening for den som tror på Gud.`,
+  K: `34 # Sett hendelsene i humanismens historie i rekkefølge. # Protagoras sier at mennesket er målestokken|Renessansens lærde skriver om menneskets verdighet|Opplysningstidens tenkere krever rettigheter|Human-Etisk Forbund stiftes i Norge # Antikken kom først, så renessansen. # 400-tallet f.Kr., 1400-tallet, 1700-tallet og 1956.
+45 # En humanist skal ta stilling til et etisk spørsmål. Sett trinnene i en god rekkefølge. # Finne ut hva saken gjelder, og hvem den angår|Skaffe seg kunnskap som kan etterprøves|Veie hensynene mot hverandre med fornuft og medfølelse|Velge, og være åpen for å endre mening senere # Kunnskap må komme før vurderingen. # Åpenhet for ny kunnskap er en viktig del av humanismen.`,
+  L: `12 # Livssynshumanister bygger etikken på [fornuft og medfølelse|en hellig bok|stjernetegn]. Seremonien for et nyfødt barn heter [navnefest|dåp|bar mitsva]. # Navnefesten markerer at barnet hører til blant mennesker.
+23 # En ateist [tror ikke på noen gud|vet ikke om Gud finnes|tror på mange guder]. En agnostiker mener at vi [ikke kan vite det|kan bevise det|må tro på det]. # Den ene handler om tro, den andre om kunnskap.
+45 # Både kristne humanister og livssynshumanister forsvarer [menneskeverdet|treenigheten|gjenfødselen]. [Forskjellen|Likheten|Grunnen] er at de første begrunner det med [Gud|fornuften alene|staten]. # Samme verdi, ulik begrunnelse.`,
+  M: `45 # Merk setningene som gir en **begrunnelse uten Gud** for at det er galt å lyve. # *Samarbeid blir umulig hvis ingen kan stole på hverandre.|Et av de ti bud sier at du ikke skal lyve.|*Den som blir lurt, får ikke velge fritt.|Gud ser alt du gjør.|*Jeg ville ikke selv ha blitt løyet til. # Følger, frihet og gjensidighet er begrunnelser som ikke viser til Gud. Mange troende bruker dem også. # Hvilke setninger kunne både en troende og en ikke-troende godtatt?
+34 # Merk ordene som viser **humanistiske kjerneverdier** i invitasjonen. # Velkommen til kurs! Vi skal øve på [kritisk tenkning], snakke om [menneskerettigheter] og [ansvar], og spise [pizza] i [pausen] på [onsdager]. # Kritisk tenkning, menneskerettigheter og ansvar står sentralt i humanistisk konfirmasjon. # Hva handler om verdier, og hva er praktisk?`,
+  P: [{ g: "2345", tittel: "To konfirmanter", tekst: `Selma og Jonas er tvillinger og går i 9. klasse. Selma skal konfirmeres i kirken, Jonas humanistisk.
+
+«Jeg er ikke sikker på alt i trosbekjennelsen», sier Selma, «men jeg liker å være stille i kirken, og jeg tror det er noe mer enn oss.»
+
+«Jeg tror ikke på Gud», sier Jonas. «Men jeg ville ikke droppe det heller. På kurset snakket vi om når man bør si nei til venner, og hva frihet er. Det var vanskelig.»
+
+Bestefar rister på hodet: «Konfirmasjon uten kirke, er det noe?» Selma svarer før Jonas rekker det: «Han må ta stilling til ting. Det må jeg også.»`, sp: `Hva har de to konfirmasjonene felles, ifølge Selma? # Man må ta stilling # Man må tro på Gud|Man må gå i kirken hver søndag|Man slipper å tenke på vanskelige ting # Det er det siste hun sier til bestefar.
+Hvilket ord passer best på synet til Jonas? # ateist # monoteist|agnostiker|katolikk # Han sier rett ut at han ikke tror på Gud.
+Hva viser Selma om det å høre til en religion? # Man kan være med og likevel være usikker # Man må være helt enig i alt for å få være med|Man velger alltid det samme som søsken|Man kan ikke snakke om tro med andre # Hun er usikker på deler av trosbekjennelsen, men kjenner seg hjemme i kirken.
+Hva mener bestefar trolig med spørsmålet sitt? # At konfirmasjon hører til i kirken # At Jonas er for ung til å velge selv|At konfirmasjon er for dyrt for familien|At Selma også burde la være # Ordet konfirmasjon betyr bekreftelse og kommer fra kirken. Den humanistiske konfirmasjonen har gitt ordet et nytt innhold.` },
+  { g: "45", tittel: "Kan man være god uten Gud?", tekst: `Et kjent argument går slik: Uten Gud finnes det ingen som har bestemt hva som er rett. Da er moral bare en smakssak.
+
+Humanister svarer på flere måter. For det første: Selv den som tror, må bruke fornuften. Hvordan vet du ellers hvilke bud som skal følges bokstavelig i dag? For det andre: Vi kan finne grunner som gjelder for alle. Ingen vil bli torturert, og det gir en grunn til å forby tortur for alle.
+
+Kritikeren kan svare: Men *hvorfor* skal jeg bry meg om andre, hvis det lønner seg å la være? Her er humanister uenige seg imellom. Noen viser til medfølelsen, andre til en slags avtale mellom mennesker.
+
+Mange troende er forresten enige med humanistene i at også ikke-troende kan handle godt. Uenigheten gjelder hva moralen til slutt *hviler* på.`, sp: `Hva er påstanden i det kjente argumentet? # Uten Gud er moral en smakssak # Uten Gud blir alle mennesker onde|Troende er bedre enn andre|Alle religioner har de samme budene # Argumentet handler om grunnlaget for moralen, ikke om hvor snille folk er.
+Hva er poenget med tortur-eksemplet? # Å vise en grunn som gjelder alle # Å vise at religioner godtar tortur|Å vise at moral bare er følelser|Å vise at lover er unødvendige # Når ingen selv vil bli torturert, har alle en grunn til å være imot det.
+Hvor er humanister uenige med hverandre, ifølge teksten? # Om hvorfor vi skal bry oss om andre # Om tortur bør være tillatt i krig|Om det finnes en gud eller mange|Om fornuften kan brukes i etikk # Noen peker på medfølelse, andre på en avtale.
+Hva er den egentlige uenigheten mellom troende og humanister her? # Hva moralen bygger på # Hvem som er flinkest til å hjelpe|Hvilke lover landet bør ha|Om ikke-troende kan være snille # Det står i siste setning.` }],
+  Q: `1 # Hva er kjernen i livssynshumanismen? # At mennesket har verdi og ansvar # At naturen er styrt av mange guder|At livet er bestemt av stjernene|At mennesket fødes på ny # Humanister mener at vi selv må finne ut hva som er rett, uten hjelp fra noen gud. # b:livssyn?menneske
+1 # Hva er en **navnefest**? # En humanistisk fest for et nytt barn # En fest når man får nytt pass|En kristen fest med vann og faddere|En feiring av kongens navnedag # Familien ønsker barnet velkommen uten at det døpes. # Hvem står i midten på bildet? # b:navnefest
+1 # Hva er **fornuft**? # Å tenke klart og bygge på grunner # Å gjøre det samme som alle andre|Å følge det første du føler|Å huske mange fakta utenat # Humanister mener at fornuften er et viktig redskap for å finne ut hva som er rett.
+1 # Hvem begynte Human-Etisk Forbund i Norge? # Kristian Horn og andre # Martin Luther og kongen|Protagoras og Epikur|Ingrid Bjerkås og kirken # Horn var biolog og professor. Organisasjonen ble stiftet i 1956.
+1 # Hva har humanistisk konfirmasjon og kirkelig konfirmasjon felles? # Begge markerer veien mot å bli voksen # Begge begynner med dåp i kirken|Begge er påbudt for alle i 9. klasse|Begge ledes av en prest # Innholdet er forskjellig, men begge har kurs og en høytidelig seremoni.
+1 # Hva betyr det at Den gylne regel er **gjensidig**? # Den gjelder begge veier # Den er skrevet to ganger|Den gjelder bare mellom venner|Den er laget av to personer # Du skal behandle andre slik du selv vil bli behandlet. Humanister bruker den ofte.
+2 # Hvorfor er «ateist» ikke nok til å beskrive et livssyn? # Det sier bare hva man ikke tror på # Det er et ord som bare forskere bruker|Det betyr at man tror på alle guder|Det er bare en midlertidig fase # Et livssyn handler også om verdier, mening og hva et menneske er.
+2 # Hva begrunner en livssynshumanist menneskerettighetene med? # At alle mennesker har samme verdi # At Gud har gitt dem i en bok|At staten har bestemt dem for å spare penger|At de sterkeste har fortjent dem # Humanister har støttet Menneskerettighetserklæringen fra 1948 sterkt.
+2 # Hva mente filosofen Epikur om døden? # At den ikke er noe å frykte # At den er starten på et nytt liv|At den er en straff for dårlige valg|At den kan unngås med riktig mat # Han mente at når døden er her, finnes ikke vi lenger. Da er det ingen som kan ha det vondt.
+2 # Hva skiller en humanistisk gravferd fra en kristen? # Den har ikke bønn og løfte om oppstandelse # Den har ikke musikk, taler eller blomster|Den er bare for familien til den døde|Den må holdes utendørs i naturen # Begge har plass til sorg, minner, musikk og fellesskap.
+2 # Hva betyr **bevisbyrde**? # At den som påstår noe, må begrunne det # At alle bevis må være skrevet ned|At den som tviler, må bevise at noe er feil|At bare dommere kan be om bevis # Hvis jeg sier at det bor en drage i garasjen, er det jeg som må vise det. Ikke du som må motbevise det.
+2 # Et barn av humanister spør hva som skjer etter døden. Hvilket svar passer best til livssynet? # Vi vet ikke om noe mer, men vi husker dem vi er glad i # Hun er blitt en stjerne som styrer livet ditt|Hun venter på dommedag i graven|Hun er født på ny som et annet barn # Livssynshumanister flest regner med at livet slutter med døden, men at minnene lever videre.
+3 # Hva er forskjellen på **sekulær etikk** og ingen etikk? # Sekulær etikk har normer, men begrunner dem uten Gud # Sekulær etikk gjelder bare for politikere|Sekulær etikk er den etikken som staten har skrevet ned|Det er ingen forskjell, begge betyr at alt er lov # Sekulær betyr verdslig eller ikke-religiøs.
+3 # Hvorfor regnes opplysningstiden som viktig for humanismen? # Den satte fornuft og rettigheter høyt # Den innførte lys i alle kirker|Den gjorde alle land kristne|Den avskaffet all skolegang # Tenkere som Mary Wollstonecraft og Immanuel Kant krevde at mennesker skulle få tenke selv.
+3 # Hvordan er charvaka-skolen i India et viktig eksempel? # Den viser at religionskritikk ikke bare er europeisk # Den viser at alle indere er ateister|Den var den første kristne skolen i Asia|Den innførte kastesystemet i India # Skolen avviste både Vedaene og liv etter døden. Skriftene deres er borte, så vi kjenner dem mest gjennom motstanderne.
+3 # Hva er det beste humanistiske argumentet for å hjelpe flyktninger? # De er mennesker med samme verdi som oss # Det gir belønning etter døden|Det står i trosbekjennelsen|Det er skjebnen som sender dem hit # Argumentet bygger på menneskeverdet, uten å vise til noe overnaturlig.
+3 # Hva mener noen miljøtenkere er svakt ved humanismen? # At den setter mennesket for mye i sentrum # At den forbyr folk å bo i byer|At den mener at dyr er guder|At den ikke godtar vitenskap # Mange humanister svarer at vi er avhengige av naturen og må ta vare på den, og noen gir også dyr moralsk verdi.
+3 # Hvorfor ble det kritisert at borgerlig konfirmasjon kom i 1951? # Mange mente konfirmasjon hørte til kirken # Den kostet mer enn et hus|Den var bare åpen for gutter|Den ble holdt på julaften # Den første ble holdt i Oslo, før Human-Etisk Forbund ble stiftet. I dag heter den humanistisk konfirmasjon.
+4 # «Humanister tror også, akkurat som religiøse.» Hvilket svar er mest nyansert? # De har verdier de ikke kan bevise, men ingen lære om noe overnaturlig # Det stemmer helt, for de ber til fornuften og har menneskerettighetene som hellig bok|Det er helt feil, for humanister har verken verdier, håp eller overbevisninger|Det kan bare avgjøres ved å spørre lederen i Human-Etisk Forbund hva alle mener # Menneskeverdet kan ikke måles eller bevises. Det er en grunnleggende verdi også for humanister.
+4 # En humanist og en katolikk er uenige om aktiv dødshjelp. Hva kan de likevel ha **felles**? # Respekten for menneskets verdighet # Troen på at livet tilhører Gud|Tanken om at staten alltid har rett|Ønsket om å avskaffe sykehusene # Begge bruker ordet verdighet, men den ene legger kanskje vekt på selvbestemmelse og den andre på at livet er en gave. Også humanister er uenige seg imellom.
+4 # Hva er et problem med å si at «religion og vitenskap er fiender, og humanister står på vitenskapens side»? # Mange troende er forskere, og humanisme er mer enn vitenskap # Vitenskapen er for ny til at noen kan ha et syn på den|Humanister er vanligvis motstandere av forskning|Det finnes ingen eksempler på konflikt mellom religion og vitenskap # Konflikter har funnes, men bildet er sammensatt. Vitenskapen kan heller ikke alene fortelle hva vi bør gjøre.
+4 # Camus skrev om Sisyfos, som må rulle en stein opp et fjell for alltid. Hva brukte han fortellingen til? # Å vise at vi kan leve godt uten en ferdig mening # Å vise at arbeid alltid er en straff fra gudene|Å bevise at det finnes et liv etter døden|Å forklare hvorfor steiner ruller nedover # Camus skriver at vi må tenke oss at Sisyfos er lykkelig. Kampen i seg selv kan fylle et menneske.
+4 # Hvordan kan **kristen humanisme** og **livssynshumanisme** samarbeide i praksis? # De kan kjempe for de samme rettighetene # De kan ha felles nattverd på søndager|De må først bli enige om Gud finnes|De kan bare samarbeide i utlandet # Enighet om handling krever ikke enighet om begrunnelse.
+4 # Diagrammet viser medlemmer i samfunn utenfor Den norske kirke 1. januar 2026. Hva kan du slutte? # Livssynssamfunn er den tredje største gruppen # Livssyn er den største gruppen i Norge|Det finnes flere hinduer enn buddhister i landet|Alle som ikke tror, er medlem i et livssynssamfunn # Tallene er i tusen. Mange uten religion er ikke medlem noe sted. Kilde: Statistisk sentralbyrå (2026). # Les av rekkefølgen på søylene. # humtall
+5 # Hva er den sterkeste **innvendingen** mot «vi kan begrunne all moral med fornuft alene»? # Fornuften sier ikke uten videre hva vi bør bry oss om # Fornuft finnes bare hos folk med utdanning|Fornuft er et fremmedord som ingen forstår|Fornuften er oppfunnet av kirken # Filosofen David Hume mente at følelser må gi oss målene, mens fornuften hjelper oss med veien dit.
+5 # En konfirmant sier: «Jeg vil ha en seremoni uten Gud, men jeg vil ikke kalle meg humanist.» Hva viser det? # Folk velger seremonier av flere grunner enn livssyn # Konfirmanten har misforstått og må velge et annet kurs|Alle som ikke tror, er egentlig humanister|Seremonier uten Gud har ingen betydning # Tradisjon, venner, familie og innholdet i kurset spiller også inn.
+5 # Hva bør en god muntlig **presentasjon** av humanismen få med? # Menneskesyn, etikk, historie og kritikk # Bare grunnene til at religion er feil|Bare listen over kjente ateister|Egne følelser om kirken, og lite annet # Livssynet skal presenteres på egne premisser, ikke bare som et nei til religion.
+5 # «Mennesket er alle tings mål», sa Protagoras. Hvilken kritikk kan en tilhenger av dypøkologi komme med? # Også andre arter har verdi i seg selv # Protagoras burde ha målt i centimeter|Mennesket er skapt den sjette dagen|Bare guder kan avgjøre hva som er stort # Arne Næss mente at alt liv har egenverdi, uavhengig av nytten for oss.
+5 # Hva er den beste **problemstillingen** til en oppgave om livssynshumanisme? # Hvordan begrunner humanister menneskeverdet, og holder begrunnelsen? # Når ble Human-Etisk Forbund stiftet, og hvem var til stede på det første møtet?|Hvorfor er humanister smartere enn religiøse, og hvordan kan vi måle det?|Hva heter alle organisasjonene som er medlem i Humanists International? # Den kan både forklares og drøftes, og den er ikke ledende.`,
+  RA: `tror ikke på Gud # ateist # teist|agnostiker|polyteist
+kan ikke vite # agnostiker # ateist|teist|pilegrim
+stiftet i 1956 # Human-Etisk # Sametinget|FN|kirken
+barnets seremoni # navnefest # vigsel|nattverd|hajj
+mennesket er målestokken # Protagoras # Epikur|Camus|Horn
+døden er ikke å frykte # Epikur # Kant|Horn|Luther
+må begrunne påstanden # bevisbyrde # autonomi|dogme|misjon
+bestemme selv # autonomi # dogme|kanon|askese
+like mye verdt # menneskeverd # skjebne|misjon|sekularisme
+Sisyfos og steinen # Camus # Kant|Mill|Horn`
 });
 }

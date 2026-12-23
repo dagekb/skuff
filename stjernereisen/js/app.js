@@ -139,7 +139,7 @@ function flyttGammelt() {
 /* ---------- Boksen ---------- */
 const lesNaa = () => STEMME.paa();   // Leser siden av seg selv? Bryteren for stemmen er felles for hele skuff.no (/stemme.js).
 function boks(html, klasse = "") { const d = $("#boks"); d.className = klasse; d.innerHTML = `<button class="lukk" type="button" aria-label="Lukk">✕</button><div class="binni">${html}</div>`; d.querySelector(".lukk").onclick = () => d.close(); d.onclose = () => TI(); if (!d.open) d.showModal(); d.scrollTop = 0; return d.querySelector(".binni"); }
-const forklaringFor = f => { try { const s = typeof f.forklar === "function" ? f.forklar() : f.forklar; return (Array.isArray(s) ? s : [s]).filter(Boolean); } catch (e) { console.error(f.id, e); return [{ t: f.om || f.navn }]; } };
+const forklaringFor = f => { SIMTRINN = f.trinn; try { const s = typeof f.forklar === "function" ? f.forklar() : f.forklar; return (Array.isArray(s) ? s : [s]).filter(Boolean); } catch (e) { console.error(f.id, e); return [{ t: f.om || f.navn }]; } };
 function visForklaring(f, { knapp, ferdig } = {}) {
   const x = boks(`<div class="fb-fork"><p class="midt">Henter forklaringen …</p></div>`, "bred");
   hentFor(f).then(() => { if ($("#boks").open) FORKLAR(x.firstChild, forklaringFor(f), { tittel: f.navn, les: lesNaa(), knapp: knapp || "Ferdig", ferdig: () => { $("#boks").close(); if (ferdig) ferdig(); } }); }).catch(() => { x.firstChild.innerHTML = nettfeil(); });

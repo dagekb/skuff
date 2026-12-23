@@ -489,7 +489,7 @@ const nervQ = (r, n) => {
 };
 const REAKD = [{ n: [1, 5], hva: "Seks elever målte reaksjonstiden sin med en linjal, først i stillhet og så mens de snakket i telefonen.", x: ["Elev", ""], y: ["Tid i telefon", "s"], xs: ["A", "B", "C", "D", "E", "F"], ys: [.24, .28, .26, .3, .27, .25], sl: 0, vis: "soyler", q: `1 # Hvem reagerte **raskest** i telefonen? # A # D|B|F # Den laveste søylen viser kortest tid.
 2 # Hvorfor er det lurt at hver elev prøver mange ganger? # Da betyr tilfeldigheter mindre # Da blir de trøtte|Da går det fortere å måle|Da slipper de å skrive ned # Et gjennomsnitt av mange målinger er sikrere enn én.
-4 # I stillhet var snittet 0,20 s. Hva er den beste konklusjonen? # Disse elevene reagerte seinere når de snakket i telefonen # Alle mennesker reagerer seinere i telefonen|Telefonen skader nervene|Det er ingen forskjell # Seks elever er få, så vi må være forsiktige med å si at det gjelder alle.` }];
+4 # I stillhet var snittet 0,20 s. Hva er den beste konklusjonen? # Disse elevene reagerte seinere i telefonen # Alle mennesker i verden reagerer seinere i telefonen|Telefonen skader nervene til elevene|Det er ingen forskjell # Seks elever er få, så vi må være forsiktige med å si at det gjelder alle.` }];
 lag({
   id: "nf9-nervesystem", kap: "Kroppen styrer seg selv", navn: "Nervesystemet", ikon: "🧠", om: "Signaler på 100 meter i sekundet, synapser, reflekser og hjernen.",
   forklar: () => [
@@ -500,20 +500,20 @@ lag({
     { t: "Vanligvis går signalet fra sanseorganet til hjernen, og et svar går tilbake til musklene. Lyset treffer øyet, hjernen kjenner igjen ballen, og armen får beskjed.", f: FIG.n9flyt() },
     { t: "En **refleks** tar snarveien gjennom ryggmargen. Muskelen får beskjed med en gang, og hjernen får vite det etterpå. Det sparer viktige brøkdeler av et sekund. Følg veien.", f: F.bilde("refleks", { utforsk: true }) },
     { t: "Hjernen har rundt 86 milliarder nerveceller. Ulike områder har hovedansvar for ulike oppgaver, men de samarbeider hele tiden. Det foreste området, som planlegger og bremser, er ikke ferdig utviklet før i midten av 20-årene.", f: F.bilde("hjernekart", { utforsk: true }) },
-    { t: "**Regneeksempel.** Du er 1,5 m fra hjernen til leggen. Med 100 m/s bruker signalet", f: F.steg(["$t=\\frac{s}{v}$", "$t=\\frac{1{,}5\\ \\text{m}}{100\\ \\text{m/s}}$", "$t=0{,}015\\ \\text{s}$"]) },
+    { t: "**Regneeksempel.** Det er omtrent 1,5 m fra hjernen til foten. Med farten 100 m/s bruker signalet 0,015 s. Det er bare 15 tusendels sekund.", f: F.steg(["t=\\frac{s}{v}", "t=\\frac{1{,}5\\ \\text{m}}{100\\ \\text{m/s}}", "t=0{,}015\\ \\text{s}"]) },
     { t: "Mye styres uten at du tenker. Når du blir skremt eller løper, tar den **sympatiske** delen over: Pulsen stiger, og fordøyelsen bremses. I hvile tar den **parasympatiske** over. Rolig pust er en av de få måtene du kan påvirke dette på selv.", f: FIG.n9sp() },
     { t: "**Vanlige misforståelser:**\n\n«Vi bruker bare 10 prosent av hjernen.» Nei, hele hjernen er i bruk i løpet av en dag.\n\n«Noen er venstrehjernet og andre høyrehjernet.» Nei, begge halvdelene samarbeider hos alle.\n\n**Husk:** Hver gang du øver, blir koblingene mellom nervecellene sterkere. Det er det som skjer når du lærer." }
   ],
   Q: `1 # Hva består sentralnervesystemet av? # hjernen og ryggmargen # hjernen og hjertet|nervene i armer og bein|øynene og ørene # Resten av nervene kalles det perifere nervesystemet. #  # n9sys
 1 # Hva heter cellene som sender signaler i nervesystemet? # nerveceller # blodceller|fettceller|hudceller # De kalles også nevroner.
-1 # Hva er en **refleks**? # en rask reaksjon uten at du tenker # en bevegelse du har øvd på|en tanke som kommer igjen|en sykdom i nervene # Reflekser beskytter kroppen.
+1 # Hva er en **refleks**? # en rask reaksjon uten at du tenker # en bevegelse du har øvd på mange ganger|en tanke som kommer igjen|en sykdom i nervene # Reflekser beskytter kroppen.
 1 # Hvilken del av kroppen beskytter ryggmargen? # ryggraden # ribbeina|hodeskallen|bekkenet # Ryggmargen går i en kanal inne i ryggvirvlene.
 1 # Hvilket organ får signalene fra øynene til å bli til et bilde? # hjernen # øyelokket|ryggmargen|øremuslingen # Øyet fanger lyset, men det er hjernen som ser.
 1 # Hvilken del av hjernen er størst? # storehjernen # lillehjernen|hjernestammen|hypofysen # Den tar seg av tanker, sansing, språk og viljestyrte bevegelser.
 1 # Hva heter nervene som går **til** musklene? # bevegelsesnerver # sansenerver|synsnerver|hørselsnerver # Sansenervene går motsatt vei, inn til ryggmargen og hjernen.
 2 # Hva heter stedet der to nerveceller møtes? # synapse # akson|dendritt|cellekjerne # Der går signalet over som kjemiske stoffer. #  # n9syn
 2 # Hva er riktig om signalet i en nervecelle? # Det er elektrisk langs cellen og kjemisk i synapsen # Det er kjemisk langs cellen og elektrisk i synapsen|Det er lyd hele veien|Det er blod som strømmer # Signalstoffene gjør jobben i den lille spalten mellom cellene.
-2 # Hva gjør **myelin**? # Det isolerer og gir høyere fart # Det lager signalstoff til synapsen|Det bremser alle signaler|Det tar imot lys # Signalet hopper fra innsnøring til innsnøring. #  # n9cel
+2 # Hva gjør **myelin**? # Det isolerer og gir høyere fart # Det lager signalstoffet til synapsen|Det bremser alle signaler|Det tar imot lys # Signalet hopper fra innsnøring til innsnøring. #  # n9cel
 2 # Hvilken del av hjernen holder pust og puls i gang? # hjernestammen # storehjernen|lillehjernen|synsområdet # Den virker også når du sover.
 2 # Hvilken del av hjernen er viktigst for balanse og jevne bevegelser? # lillehjernen # hjernestammen|pannelappen|hypofysen # Den finpusser bevegelsene når du sykler eller spiller. #  # n9snitt
 2 # Hvilken del av nervecellen **tar imot** signaler? # dendrittene # aksonet|myelinet|endeknoppene # De ser ut som greiner. Aksonet sender signalet videre.
@@ -522,18 +522,18 @@ lag({
 3 # Hva er riktig rekkefølge i en refleks? # sansecelle, sansenerve, ryggmarg, bevegelsesnerve, muskel # muskel, ryggmarg, sansecelle, hjerne, bevegelsesnerve|hjerne, sansenerve, ryggmarg, muskel, sansecelle|bevegelsesnerve, hjerne, sansenerve, ryggmarg, muskel # Hjernen er ikke med i selve refleksen.
 3 # Hvorfor må signalstoffet fjernes fra synapsen? # Ellers ville signalet aldri ta slutt # Ellers ville cellen fryse|Fordi stoffet er giftig for blodet|Fordi det trengs i musklene # Det pumpes tilbake eller brytes ned, så synapsen er klar igjen.
 3 # Hva skjer med pulsen når det sympatiske nervesystemet tar over? # Den går opp # Den går ned|Den stopper|Den endrer seg ikke # Kroppen gjør seg klar til innsats. #  # n9sp
-3 # Hva skjer i hjernen når du øver på noe mange ganger? # Koblingene mellom nervecellene blir sterkere # Hjernen blir tyngre for hver øving|Nervecellene bytter plass|Du får en ny hjernehalvdel # Derfor går det lettere etter hvert.
-3 # Hvorfor sender synapser signaler bare **én** vei? # Signalstoffet er på den ene siden og mottakerne på den andre # Tyngdekraften trekker signalet nedover|Aksonet er tykkere i den ene enden|Hjernen stenger den andre veien # Derfor vet kroppen forskjell på signaler inn og ut.
+3 # Hva skjer i hjernen når du øver på noe mange ganger? # Koblingene mellom cellene blir sterkere # Hjernen blir tyngre for hver gang du øver|Nervecellene bytter plass med hverandre|Du får en ny hjernehalvdel # Derfor går det lettere etter hvert.
+3 # Hvorfor sender synapser signaler bare **én** vei? # Mottakerne finnes bare på den ene siden # Tyngdekraften trekker alltid signalet nedover|Aksonet er tykkere i den ene enden|Hjernen stenger den andre veien # Signalstoffet slippes ut på den andre siden. Derfor kan ikke signalet snu.
 3 # Hvilken sykdom rammer myelinet i sentralnervesystemet? # multippel sklerose (MS) # diabetes type 1|astma|laktoseintoleranse # Når isolasjonen blir skadet, går signalene langsommere eller stopper.
-4 # En person har skadet ryggmargen nederst i ryggen og kan ikke bevege beina. Hvorfor virker armene? # Nervene til armene går ut høyere oppe # Armene trenger ingen nerver|Armene styres av hjertet|Musklene i armene er sterkere # Signalene fra hjernen når bare fram til skaden.
-4 # Hvorfor kan du ikke holde pusten til du blir skadet? # Hjernestammen overtar når det blir for mye karbondioksid # Lungene blir tomme etter et minutt|Musklene glemmer hvordan de gjør det|Storehjernen sovner av seg selv # Pusten kan styres litt av viljen, men ikke helt.
+4 # En person har skadet ryggmargen nederst i ryggen og kan ikke bevege beina. Hvorfor virker armene? # Nervene til armene går ut høyere oppe # Armene trenger ingen signaler fra nerver|Armene styres av hjertet|Musklene i armene er sterkere # Signalene fra hjernen når bare fram til skaden.
+4 # Hvorfor slutter du ikke å puste når du sovner? # Hjernestammen styrer pusten hele tiden # Lungene er muskler som arbeider på egen hånd|Storehjernen husker å gjøre det i drømme|Kroppen trenger ikke oksygen i søvne # Du kan styre pusten litt med viljen når du er våken, men til vanlig går den av seg selv.
 4 # En lege slår lett under kneskåla, og foten spretter fram. Hva undersøker legen? # om refleksbuen virker # hvor sterk du er|om du er redd|om kneet er rent # Uteblir svaret, kan det være noe galt med nervene.
-4 # Hvorfor er tenåringer oftere impulsive enn voksne? # Området som bremser og planlegger, modnes sist # Tenåringer har færre nerveceller|Tenåringer har kortere nerver|Voksne har ikke følelser # Belønningssystemet er i full gang lenge før bremsen er ferdig. #  # n9kart
+4 # Hvorfor er tenåringer oftere impulsive enn voksne? # Området som bremser, modnes sist # Tenåringer har færre nerveceller enn voksne|Tenåringer har kortere nerver|Voksne har ikke følelser # Belønningssystemet er i full gang lenge før bremsen er ferdig. #  # n9kart
 4 # Hvorfor lærer du dårligere når du har sovet for lite? # Hjernen lagrer og rydder mens du sover # Øynene ser ikke bokstavene|Nervene blir kortere om natten|Hjernen er avslått når du sover # Hjernen er svært aktiv i søvne. Minner fra dagen blir festet.
 5 # To nerver er like lange. Den ene er 100 ganger raskere. Hva er den mest sannsynlige forklaringen? # Den raske har myelin # Den raske er mye varmere|Den raske inneholder blod|Den langsomme er død # Tykkelsen på aksonet spiller også inn.
-5 # Hvorfor ville kroppen ikke bare hatt reflekser? # Reflekser kan ikke vurdere situasjonen # Reflekser er for langsomme|Reflekser bruker for mye blod|Reflekser virker bare om dagen # Holder du en varm form over et lite barn, kan hjernen bestemme at du skal holde fast. Da trengs vurdering.
+5 # Hvorfor ville kroppen ikke bare hatt reflekser? # Reflekser kan ikke vurdere situasjonen # Reflekser er for langsomme til å være nyttige|Reflekser bruker for mye blod|Reflekser virker bare om dagen # Holder du en varm form over et lite barn, kan hjernen bestemme at du skal holde fast. Da trengs vurdering.
 5 # Et stoff **blokkerer mottakerne** i synapsene til musklene. Hva skjer? # Musklene får ikke beskjed og blir slappe # Musklene trekker seg sammen for alltid|Nervene vokser ut igjen med en gang|Signalet blir sterkere # Noen gifter fra dyr virker slik. Leger bruker lignende stoffer under operasjoner.
-5 # En forsker sier: «Området lyser opp når folk er glade, altså er det gledesområdet.» Hva er problemet? # Et område kan være med på mange ulike oppgaver # Hjernen kan ikke undersøkes|Glede finnes ikke i hjernen|Lyset ødelegger hjernen # At to ting skjer samtidig, viser ikke at området bare gjør det ene.`,
+5 # En forsker sier: «Området lyser opp når folk er glade, altså er det gledesområdet.» Hva er problemet? # Et område kan være med på mye ulikt # Hjernen kan ikke undersøkes mens vi lever|Glede kommer fra hjertet og ikke fra hjernen|Lyset ødelegger hjernen # At to ting skjer samtidig, viser ikke at området bare gjør det ene.`,
   P: `1 # Hjernen og ryggmargen er sentralnervesystemet # Hjertet er en del av sentralnervesystemet
 1 # Sansenerver sender signaler inn til ryggmargen og hjernen # Sansenerver sender beskjed til musklene
 2 # Vi bruker hele hjernen # Vi bruker bare 10 prosent av hjernen
@@ -596,7 +596,7 @@ lag({
 5 # mito # mitokondriene # gir energi til cellen` },
   { b: "hjernekart", n: [2, 5], sp: "Hva arbeider dette området mest med?", d: `2 # syn # syn # tar imot signaler fra øynene
 2 # balanse # balanse # sørger for jevne bevegelser
-3 # planer # planer og valg # er det siste som blir ferdig utviklet
+3 # planer # planlegging # blir ferdig utviklet sist
 4 # beveg # bevegelse # sender beskjed til musklene
 4 # foles # berøring # tar imot signaler fra huden
 5 # horsel # hørsel # tar imot signaler fra ørene` },
@@ -606,5 +606,246 @@ lag({
 4 # bryter # bryternerven # kobler signalet videre inne i ryggmargen
 4 # sanse # sansecellen # merker varmen` }],
   X: [[3.4, 1, 5, nervQ], [1.4, 1, 5, dataQ(REAKD)]], V: { I: 3.4 }
+});
+
+/* ============================== HORMONER ============================== */
+Object.assign(FIG, {
+  o9hor: () => F.bilde("hormoner", {}), o9reg: () => F.bilde("regulering", {}), o9pub: () => F.bilde("pubertet", {}), o9blod: () => F.sim("blodsukker", { k: 60, v: "frisk" }),
+  o9tab: () => F.tabell([["", "Nerver", "Hormoner"], ["Signal", "elektrisk", "stoff i blodet"], ["Fart", "tusendels sekund", "sekunder til timer"], ["Når fram til", "én bestemt celle", "alle celler med riktig mottaker"], ["Varer", "kort", "lenge"]]),
+  o9ring: () => F.flyt(["blodsukkeret stiger", "bukspyttkjertelen lager insulin", "cellene tar opp sukker", "blodsukkeret synker", "mindre insulin"], { ring: true, farger: ["rod", "lilla", "gronn", "bla", "gul"] })
+});
+const BLV = { frisk: "er frisk", uten: "har diabetes type 1 og **ikke** har fått insulin", med: "har diabetes type 1 og har fått insulin" };
+const blodQ = (r, n) => {
+  const v = velg(r, [[2.4, 1], [n > 1 ? 1.4 : 0, 2], [1.6, 3]]), topp = (k, x) => SIM.blodsukker.verdi({ k, v: x }).topp;
+  if (v === 2) { const a = r.av([20, 40, 60]), b = a + 40, x = r.av(["frisk", "med"]), A = topp(a, x), B = topp(b, x), d = rund(B - A, 1); return { type: "tall", sp: `Bruk modellen. Personen ${BLV[x]}. Hvor mye **høyere** blir toppen med **${b} g** karbohydrater enn med **${a} g**?`, fig: F.sim("blodsukker", { k: 10, v: x }, { vis: ["k"] }), svar: d, tol: .11, enhet: "mmol/L", losning: `Med ${b} g blir toppen ${tall(B)}, og med ${a} g blir den ${tall(A)}. $${tall(B)}-${tall(A)}=${tall(d)}$ mmol/L.`, hint: "Still inn det ene måltidet, noter tallet for «Høyest», og gjør det samme med det andre." }; }
+  if (v === 3) { const x = r.av(["frisk", "med", "uten"]), M = { frisk: [r.av([7, 8]), 1], med: [r.av([8, 9]), 2], uten: [r.av([16, 17]), 2] }[x], m = [M[0], M[0] + M[1]], k = Array.from({ length: 12 }, (_, i) => (i + 1) * 10).find(k => topp(k, x) >= m[0] && topp(k, x) <= m[1]); return { type: "sim", sim: "blodsukker", sp: `Personen ${BLV[x]}. Still inn måltidet slik at blodsukkeret når en topp **mellom ${m[0]} og ${m[1]}** mmol/L.`, start: { k: 10, v: x }, vis: ["k"], maal: { topp: m }, riktige: { k }, losning: `Med ${k} g blir toppen ${tall(topp(k, x))} mmol/L. Mer karbohydrater gir høyere topp.`, hint: "Se på tallet «Høyest» mens du drar." }; }
+  const L = [["frisk", "Blodsukkeret stiger litt og kommer raskt ned igjen, fordi kroppen lager insulin."], ["uten", "Uten insulin slipper sukkeret dårlig inn i cellene, og blodsukkeret holder seg høyt."], ["med", "Insulinet hjelper sukkeret inn i cellene, så blodsukkeret går ned igjen."]], [x, l] = r.av(L), k = r.av([40, 50, 60, 80, 100]);
+  return { type: "tall", fig: F.sim("blodsukker", { k: 10, v: x === "frisk" ? "med" : "frisk" }), sp: `Still inn **${k} g** karbohydrater hos en person som ${BLV[x]}. Hva er blodsukkeret på det **høyeste**?`, svar: topp(k, x), tol: .11, enhet: "mmol/L", losning: `Toppen er ${tall(topp(k, x))} mmol/L. ${l}`, hint: "Velg riktig knapp først, og les av «Høyest»." };
+};
+const horQ = (r, n) => { const v = r.hel(1, 2); if (v === 1) { const D = r.av([[7.8, 5.2], [8.4, 5.6], [9, 5], [7.5, 6]]); return regn1(`Blodsukkeret var **${tall(D[0])}** mmol/L en halv time etter maten og **${tall(D[1])}** mmol/L etter to timer. Hvor mange prosent har det sunket?`, rund((D[0] - D[1]) * 100 / D[0], 1), "%", `$${tall(D[0])}-${tall(D[1])}=${tall(rund(D[0] - D[1], 1))}$. $\\frac{${tall(rund(D[0] - D[1], 1))}}{${tall(D[0])}}=${tall(rund((D[0] - D[1]) * 100 / D[0], 1))}\\,\\%$.`, { tol: .6, hint: "Finn endringen, og del på det den var først." }); } const S = r.av([[5, "teskje", 5], [5, "teskje", 4]]), m = r.av([[5, 1.0], [4, .8], [6, 1.2]]); return regn1(`En person har **${m[0]} liter** blod, og blodet inneholder **1 g** sukker per liter. Hvor mange gram sukker er det i blodet?`, m[0], "g", `$${m[0]}\\ \\text{L}\\cdot 1\\ \\text{g/L}=${m[0]}$ g. Det er omtrent en teskje, i hele kroppen! Derfor trengs nøye regulering.`, { hint: "Gram per liter ganger antall liter." }); };
+const KJERT = [["hypofysen", "veksthormon og hormoner som styrer andre kjertler"], ["skjoldbruskkjertelen", "hormoner som styrer stoffskiftet"], ["binyrene", "adrenalin og kortisol"], ["bukspyttkjertelen", "insulin og glukagon"], ["eggstokkene", "østrogen og progesteron"], ["testiklene", "testosteron"], ["konglekjertelen", "melatonin"]];
+const kjertQ = (r, n) => { const t = r.trekk(KJERT, 4), a = t[0]; return n > 2 && r.sjanse(.4) ? { type: "par", sp: "Hva lager kjertlene?", par: t.map(x => [x[0], x[1]]), losning: og(t.map(x => `${x[0]}: ${x[1]}`)) + ".", hint: "Begynn med dem du er sikker på." } : { type: "valg", sp: `Hvilken kjertel lager **${a[1]}**?`, svar: a[0], feil: t.slice(1).map(x => x[0]), losning: `${stor1(a[0])} lager ${a[1]}.`, hint: "Tenk på hvor i kroppen kjertelen sitter, og hva den har ansvar for." }; };
+lag({
+  id: "nf9-hormoner", kap: "Kroppen styrer seg selv", navn: "Hormoner", ikon: "🧪", om: "Insulin, adrenalin, melatonin og pubertet: beskjeder som reiser med blodet.",
+  forklar: () => [
+    { t: "Du står foran klassen og skal begynne på framføringen. Hjertet hamrer, hendene er klamme, og munnen er tørr. Ingen har rørt deg. Det er **adrenalin** som arbeider." },
+    { t: "Et **hormon** er et signalstoff som lages i en **kjertel** og reiser med **blodet**. Det når hele kroppen, men virker bare på celler som har riktig **mottaker**, omtrent som en nøkkel som bare passer i noen låser. Trykk på kjertlene.", f: F.bilde("hormoner", { utforsk: true }) },
+    { t: "Kroppen har altså to signalsystemer. Nervene er som en telefonsamtale, og hormonene er som en melding til alle.", f: FIG.o9tab() },
+    { t: "**Insulin** lages i bukspyttkjertelen. Etter et måltid stiger sukkeret i blodet. Insulin får cellene til å slippe sukkeret inn, og leveren lagrer noe. Blir det for lite sukker, kommer **glukagon**, som får leveren til å slippe sukker ut igjen.", f: FIG.o9ring() },
+    { t: "Prøv selv. Dra i måltidet, og bytt mellom de tre kroppene. Hva skjer med blodsukkeret når insulinet mangler?", f: F.sim("blodsukker", { k: 60, v: "frisk" }) },
+    { t: "Ved **diabetes type 1** har immunforsvaret ødelagt cellene som lager insulin. Da må man få insulin med sprøyte eller pumpe. Det er **ingens skyld** og kommer ikke av noe man har spist. Ved **diabetes type 2** virker insulinet dårligere. Arv, alder og livsstil spiller sammen." },
+    { t: "Når noe blir for høyt, senker kroppen det. Når det blir for lavt, hever den det. Det heter **negativ tilbakekobling**, og det virker som en termostat. Slik holdes også temperaturen rundt 37 °C. Følg ringen.", f: F.bilde("regulering", { utforsk: true }) },
+    { t: "I puberteten sender hypofysen beskjed til eggstokkene eller testiklene. De lager mer **østrogen** og **testosteron**, og kroppen forandrer seg. Det starter til ulik tid hos alle, oftest mellom 8 og 14 år, og følelsene kan svinge mer. Alt dette er normalt. Trykk på bildet.", f: F.bilde("pubertet", { utforsk: true }) },
+    { t: "**Melatonin** gjør deg trøtt når det blir mørkt. Hos tenåringer kommer det senere på kvelden enn hos barn. Derfor er du mindre trøtt klokka ti enn før. Mye lys om kvelden kan forsinke det enda mer.\n\n**Vanlig misforståelse:** «Gutter har testosteron, og jenter har østrogen.» Alle har begge deler, men i ulike mengder." }
+  ],
+  Q: `1 # Hvordan reiser hormoner rundt i kroppen? # med blodet # langs nervene|gjennom huden|med lufta i lungene # Derfor når de alle deler av kroppen.
+1 # Hvor lages hormonene? # i kjertler # i skjelettet|i blodcellene|i håret # Kjertlene slipper dem rett ut i blodet. #  # o9hor
+1 # Hvilket hormon gjør at hjertet slår fortere når du blir skremt? # adrenalin # melatonin|insulin|veksthormon # Det lages i binyrene.
+1 # Hvilket hormon får cellene til å ta opp sukker fra blodet? # insulin # adrenalin|melatonin|testosteron # Det lages i bukspyttkjertelen.
+1 # Hvilket hormon gjør deg trøtt om kvelden? # melatonin # insulin|adrenalin|østrogen # Det lages i konglekjertelen når det blir mørkt.
+1 # Omtrent hvilken temperatur prøver kroppen å holde? # 37 °C # 20 °C|30 °C|42 °C # Enzymene i cellene virker best rundt denne temperaturen.
+1 # Hva er riktig om puberteten? # Den starter til ulik tid hos alle # Den starter hos alle på 13-årsdagen|Den gjelder bare jenter|Den varer i nøyaktig ett år # Alle kroppene har sin egen timeplan, og alle er normale. #  # o9pub
+2 # Hvorfor virker insulin bare på noen celler? # Bare de har riktig mottaker # Insulinet finner ikke veien til de andre|De andre cellene er døde|Insulin er for stort til blodet # Mottakeren er låsen, og hormonet er nøkkelen.
+2 # Hvilken kjertel kalles gjerne «sjefen» fordi den styrer flere andre? # hypofysen # bukspyttkjertelen|binyrene|konglekjertelen # Den er på størrelse med en ert og henger under hjernen.
+2 # Hva skjer med blodsukkeret rett etter et måltid med brød? # Det stiger # Det synker|Det forsvinner|Det blir til vann # Stivelsen i brødet blir til sukker, som går over i blodet.
+2 # Hva skiller hormonsignaler fra nervesignaler? # Hormoner er langsommere og virker lenger # Hormoner er raskere og går til én celle|Hormoner er elektriske|Hormoner finnes bare hos ungdom # Nerver bruker tusendels sekunder. #  # o9tab
+2 # Hva gjør kroppen når den blir for **varm**? # svetter og utvider blodårene i huden # skjelver og trekker sammen blodårene i huden|slutter å puste|lager mer insulin # Når svetten fordamper, tar den med seg varme. #  # o9reg
+2 # Hva gjør **glukagon**? # får leveren til å slippe ut sukker # får cellene til å ta opp sukker|får deg til å sovne|får skjelettet til å vokse # Det er motspilleren til insulin.
+2 # Hva kjennetegner diabetes type 1? # Kroppen lager nesten ikke insulin # Kroppen lager altfor mye insulin|Man er allergisk mot sukker|Man har for lite blod # Derfor må insulinet tilføres.
+3 # Hva er **negativ tilbakekobling**? # Kroppen motvirker en endring # Kroppen forsterker en endring til den ikke går lenger|Kroppen får dårlige nyheter|Et hormon som gjør deg trist # Som en termostat: Blir det for varmt, skrus varmen ned.
+3 # Hva skjer hvis en person med diabetes type 1 ikke får insulin? # Cellene mangler energi, og sukkeret blir i blodet # Sukkeret forsvinner av seg selv, og cellene får nok energi|Cellene får for mye sukker og vokser|Ingenting # Ubehandlet er det farlig. Med insulin kan man leve et helt vanlig og aktivt liv. #  # o9blod
+3 # Hvorfor får noen med diabetes for **lavt** blodsukker etter hard trening? # Musklene har brukt mye sukker # Trening lager sukker i blodet|Svetten er full av insulin|Hjertet stopper insulinet # Da hjelper det å få i seg noe søtt raskt, som juice.
+3 # Hva skjer i «kamp eller flukt»? # Pulsen stiger, og musklene får mer blod # Pulsen synker, og magen får mer blod|Du blir trøtt og varm|Alle musklene slapper av # Adrenalinet gjør deg klar til innsats på noen sekunder.
+3 # Hvorfor blir tenåringer ofte trøtte senere på kvelden enn yngre barn? # Melatoninet kommer senere # De har mindre melanin i huden|De trenger ikke søvn|De har mer insulin # Kroppsklokka flytter seg i puberteten.
+3 # Hvilket hormon har **både** jenter og gutter? # østrogen og testosteron # bare testosteron, ikke østrogen|bare østrogen, ikke testosteron|ingen av dem # Mengdene er ulike, men begge deler finnes hos alle.
+3 # Skjoldbruskkjertelen lager for lite hormon. Hva merker man ofte? # Man blir trøtt og fryser lett # Man får høy puls og svetter|Man mister smakssansen|Man vokser fort # Hormonene derfra styrer hvor fort cellene arbeider, altså stoffskiftet.
+4 # Etter to timer er blodsukkeret 5 hos én person og 15 mmol/L hos en annen. Begge spiste det samme. Hva er mest sannsynlig? # Den ene mangler nok insulin som virker # Den ene har spist for fort|Den ene har mindre blod|Målingen må være feil hos begge # Et friskt blodsukker ligger vanligvis mellom 4 og 8 mmol/L.
+4 # Noen er allergiske og får en kraftig reaksjon. De bruker en penn med adrenalin. Hvorfor hjelper det? # Adrenalin utvider luftveiene # Adrenalin gir matlyst|Adrenalin fjerner allergien for alltid|Adrenalin gjør at man sovner # Det hever også blodtrykket. Man må alltid ringe 113 og få hjelp.
+4 # Kortisol hjelper kroppen når den er under press. Hvorfor er **langvarig** stress uheldig? # Kroppen får for lite tid til hvile og reparasjon # Kortisolet blir til fett i hjertet på en dag|Kroppen slutter å lage blod|Man mister alle hormonene # Kort stress er helt ufarlig og kan hjelpe deg. Varer det lenge, bør du snakke med noen.
+4 # Hvorfor virker et hormon ofte på flere organer samtidig? # Mange organer har mottaker for det # Hormonet deler seg i to når det trengs|Organene spør hverandre|Nervene deler ut hormonet # Adrenalin virker både på hjertet, lungene og musklene.
+5 # Folk får tilført testosteron utenfra. Hva skjer med kroppens egen produksjon? # Den går ned # Den går opp|Den endrer seg aldri|Den flytter seg til nyrene # Hjernen merker at det er nok, og hypofysen slutter å gi beskjed til testiklene. Det er negativ tilbakekobling.
+5 # Et barn har kroppstemperatur 39 °C, fryser og skjelver. Hvordan kan det henge sammen? # Hjernen har satt målet høyere # Barnet er egentlig for kaldt og trenger varme|Termometeret viser alltid feil|Musklene er slitne av leken # Ved feber heves målet en stund, og da virker 37 °C for kaldt for kroppen.
+5 # Hvorfor må insulin tas med sprøyte eller pumpe, og ikke som tablett? # Det ville blitt fordøyd i magen # Tabletter er for dyre å lage til så mange|Insulin smaker for vondt|Magen er for kald # Insulin er et protein, og magen bryter ned proteiner.
+5 # Hvordan samarbeider nervesystemet og hormonsystemet? # De møtes i hypothalamus # De arbeider helt hver for seg|Hormonene bestemmer over alle nervene|Nervene slutter å virke i puberteten # Hypothalamus får nervesignaler og styrer hypofysen med hormoner. Den er bindeleddet mellom de to systemene.`,
+  P: `1 # Hormoner reiser med blodet # Hormoner reiser bare langs nervene
+1 # Puberteten starter til ulik tid # Alle kommer i puberteten samme år
+2 # Insulin senker blodsukkeret # Insulin øker blodsukkeret
+2 # Alle har både østrogen og testosteron # Bare gutter har testosteron
+3 # Diabetes type 1 er ingens skyld # Diabetes type 1 kommer av at man har spist for mye godteri
+3 # Kroppen regulerer blodsukkeret hele døgnet # Blodsukkeret er helt likt hele dagen
+4 # Kort stress er ufarlig # All stress er skadelig
+5 # For mye av et hormon utenfra kan stoppe kroppens egen produksjon # Tilførte hormoner påvirker ikke kroppens egen produksjon`,
+  B: `1 # hormon # signalstoff som reiser med blodet
+1 # kjertel # organ som lager og slipper ut stoffer
+1 # adrenalin # gjør kroppen klar til kamp eller flukt
+2 # insulin # får cellene til å ta opp sukker
+2 # glukagon # får leveren til å slippe ut sukker
+2 # melatonin # gjør deg trøtt når det blir mørkt
+2 # hypofysen # styrer mange av de andre kjertlene
+3 # diabetes # insulinet mangler eller virker dårlig
+3 # østrogen # kjønnshormon som mest lages i eggstokkene
+3 # testosteron # kjønnshormon som mest lages i testiklene
+4 # tilbakekobling # resultatet virker tilbake på det som satte det i gang
+4 # stoffskifte # hvor fort cellene arbeider og bruker energi`,
+  K: `1 # Slik virker et hormon. # Kjertelen lager hormonet|Hormonet slippes ut i blodet|Blodet frakter det rundt|Hormonet fester seg til mottakeren|Cellen gjør det den får beskjed om # Fra kjertel til handling.
+2 # Blodsukkeret etter et måltid hos en frisk person. # Maten blir brutt ned til sukker|Sukkeret går over i blodet|Bukspyttkjertelen lager insulin|Cellene tar opp sukkeret|Blodsukkeret er tilbake til vanlig # Det tar vanligvis noen timer.
+3 # Du blir skremt av en hund som bjeffer. # Hjernen oppfatter fare|Nerver gir beskjed til binyrene|Adrenalin slippes ut i blodet|Pulsen stiger|Kroppen roer seg igjen # Nerver og hormoner samarbeider.
+4 # Kroppen har blitt for varm. # Hypothalamus merker at blodet er varmt|Svettekjertlene får beskjed|Svetten fordamper fra huden|Temperaturen synker|Svettingen avtar # Når temperaturen er nede, stopper tiltaket av seg selv.`,
+  Y: `1 # Hormoner lages i [kjertler|nerver|knokler] og reiser med [blodet|lufta|maten]. # Derfor når de hele kroppen.
+2 # Etter et måltid stiger blodsukkeret. Da lager bukspyttkjertelen [insulin|adrenalin|melatonin], og blodsukkeret går [ned|opp]. # Cellene tar opp sukkeret.
+3 # Blir det for lite sukker i blodet, lages [glukagon|insulin]. Da slipper [leveren|hjertet|lungene] ut sukker. # Insulin og glukagon er motspillere.
+3 # Ved diabetes type [1|2] lager kroppen nesten ikke insulin. Ved type [2|1] virker insulinet dårligere enn det skal. # Begge kan behandles.
+4 # Når kroppen motvirker en endring, kaller vi det [negativ|positiv] tilbakekobling. Et eksempel fra huset er en [termostat|lysbryter|dørklokke]. # Den slår av når det er varmt nok.
+5 # [Hypothalamus|Lillehjernen|Skjoldbruskkjertelen] binder sammen nervesystemet og hormonsystemet, fordi den styrer [hypofysen|musklene|hornhinnen]. # Den ligger rett over hypofysen.`,
+  S: [
+    { n: [1, 4], sp: "Nerver eller hormoner?", k: ["Nervesystemet", "Hormonsystemet"], hint: "Går signalet i en ledning eller i blodet?", t: `0 # signalet går på tusendels sekunder
+0 # signalet er elektrisk
+0 # du trekker hånden fra noe varmt
+0 # signalet går til én bestemt muskel
+1 # signalet reiser med blodet
+1 # kjertler sender ut signalet
+1 # kroppen vokser i puberteten
+1 # blodsukkeret holdes jevnt
+1 # virkningen kan vare i timer eller dager` },
+    { n: [2, 5], sp: "Hva gjør kroppen når den er for varm eller for kald?", k: ["For varm", "For kald"], hint: "Skal kroppen bli kvitt varme eller ta vare på den?", t: `0 # svetter
+0 # utvider blodårene i huden
+0 # du blir rød i ansiktet
+0 # du får lyst til å ta av deg jakka
+1 # skjelver
+1 # trekker sammen blodårene i huden
+1 # du får gåsehud
+1 # du blir blek på fingrene` }
+  ],
+  I: [{ b: "hormoner", n: [1, 5], sp: "Hvilken kjertel er merket?", d: `1 # skjold # skjoldbruskkjertelen # styrer stoffskiftet
+2 # bukspytt # bukspyttkjertelen # lager insulin
+2 # binyre # binyrene # lager adrenalin
+2 # hypofyse # hypofysen # styrer mange andre kjertler
+4 # kongle # konglekjertelen # lager melatonin
+3 # eggstokk # eggstokkene # lager østrogen
+3 # testikkel # testiklene # lager testosteron` },
+  { b: "regulering", n: [2, 4], sp: "Hva viser spørsmålstegnet?", d: `2 # svette # svetting # kjøler kroppen ned
+2 # skjelve # skjelving # lager varme i musklene
+3 # hjerne # hypothalamus # måler og styrer temperaturen
+2 # normal # normal temperatur # er omtrent 37 grader` }],
+  X: [[2.6, 1, 5, blodQ], [2, 1, 5, kjertQ], [.8, 2, 5, horQ]], V: { I: 2 }
+});
+
+/* ============================== RUSMIDLER, LEGEMIDLER, DOPING OG MILJØGIFTER ============================== */
+Object.assign(FIG, {
+  u9syn: () => F.bilde("synapserus", {}), u9lun: () => F.bilde("roykelunger", {}), u9mil: () => F.bilde("miljogift", {}),
+  u9kar: () => F.flyt(["hjernen får mye belønning", "hjernen demper seg (toleranse)", "uten stoffet føles alt tyngre (abstinens)", "suget etter mer øker"], { ring: true, farger: ["gul", "bla", "gra", "rod"] }),
+  u9typ: () => F.tabell([["Type", "Virkning på nervene", "Eksempler"], ["dempende", "signalene bremses", "alkohol, sovemidler"], ["stimulerende", "signalene øker", "nikotin, amfetamin"], ["hallusinogene", "sansene forvrenges", "LSD"]]),
+  u9leg: () => F.tabell([["Ord", "Betyr"], ["virkestoff", "det som virker i medisinen"], ["bivirkning", "virkning du ikke ønsker"], ["dose", "hvor mye du skal ha"], ["resept", "legen har godkjent det for deg"]]),
+  u9kjed: () => F.tabell([["Ledd", "Gift per kg"], ["plankton", "1"], ["liten fisk", "10"], ["stor fisk", "100"], ["sel", "1000"]])
+});
+const HALV = [{ n: [2, 5], hva: "Mengden virkestoff i blodet etter én dose av en tenkt medisin.", x: ["Tid", "timer"], y: ["Virkestoff", "%"], xs: [0, 4, 8, 12, 16, 20], ys: [100, 50, 25, 12.5, 6.25, 3.1], sl: 1, vis: "linje", regn: false, q: `2 # Hvor lang tid går det før halvparten er igjen? # 4 timer # 2 timer|8 timer|20 timer # Fra 100 % til 50 % tar det 4 timer. Det er **halveringstiden**.
+3 # Hvor mye er igjen etter 8 timer? # 25 % # 0 %|50 %|12,5 % # Etter 4 timer er det 50 %, og etter 4 timer til halvparten av det.
+4 # Hva er riktig om kurven? # Den avtar mest i starten # Den avtar like mye hver time|Den går rett ned til null|Den stiger etter 8 timer # Like stor **andel** forsvinner i hver periode, så mengden blir mindre og mindre.
+5 # Hvorfor må noen medisiner tas flere ganger om dagen? # Mengden blir fort for lav til å virke # Tablettene er for små til å svelges samlet|Kroppen husker ikke den første dosen|Virkestoffet vokser i blodet # Kort halveringstid betyr at virkningen går fort over.` },
+{ n: [2, 5], hva: "Tenkt eksempel: Promillen i blodet synker når leveren bryter ned alkohol.", x: ["Klokka", ""], y: ["Promille", ""], xs: ["02", "04", "06", "08"], ys: [1.2, .9, .6, .3], sl: 1, vis: "soyler", regn: false, q: `2 # Hvor mye synker promillen hver **time**? # 0,15 # 0,3|0,6|1,2 # Den synker 0,3 på to timer, altså 0,15 på én time.
+3 # Personen skal kjøre bil klokka 08. Hva er riktig? # Promillen er fortsatt over grensen # Promillen er null når man har sovet|Det er lov under 0,5|Frokost fjerner promillen # Grensen for å kjøre er 0,2. Søvn, kaffe og mat får ikke leveren til å arbeide fortere.
+4 # Hvorfor er søylene like mye lavere for hver gang? # Leveren arbeider med omtrent fast fart # Alkoholen fordamper gjennom huden|Hjernen bruker opp alkoholen|Kroppen lager motgift # Derfor hjelper bare tid.` }];
+const giftQ = (r, n) => {
+  const v = r.hel(1, n < 3 ? 2 : 3);
+  if (v === 1) { const D = r.av([80, 160, 200, 400, 640]), h = r.av([2, 3, 4, 6]), k = r.hel(1, n < 3 ? 2 : 4); return regn1(`En tenkt medisin har halveringstid **${h} timer**. Rett etterpå er det **${D} enheter** i blodet. Hvor mange er igjen etter **${h * k} timer**?`, D / 2 ** k, "enheter", `${h * k} timer er ${k} halvering${k > 1 ? "er" : ""}: $${[...Array(k + 1)].map((_, i) => tall(D / 2 ** i)).join("\\rightarrow ")}$.`, { hint: `Hvor mange ganger går ${h} opp i ${h * k}? Halver så mange ganger.` }); }
+  if (v === 2) { const s = r.av([.5, 1, 2, 3]), f = r.av([5, 8, 10]), l = r.hel(2, 3), L = ["dyreplankton", "lodde", "torsk", "sel"]; return regn1(`I en tenkt næringskjede blir det **${f} ganger** mer miljøgift per kilo for hvert ledd. ${stor1(L[0])} har **${tall(s)} enheter** per kilo. Hvor mye har **${L[l]}**? Kjeden er ${L.slice(0, l + 1).join(", ")}.`, s * f ** l, "enheter", `Det er ${l} ledd oppover: $${tall(s)}${`\\cdot ${f}`.repeat(l)}=${tall(s * f ** l)}$ enheter per kilo.`, { hint: "Gang én gang for hvert ledd du går oppover." }); }
+  const h = r.av([2, 4, 6]), D = r.av([80, 160, 320]), k = r.hel(2, 4); return regn1(`En tenkt medisin har halveringstid **${h} timer**. Det var **${D} enheter** i blodet, og nå er det **${tall(D / 2 ** k)}**. Hvor mange timer har det gått?`, h * k, "timer", `$${[...Array(k + 1)].map((_, i) => tall(D / 2 ** i)).join("\\rightarrow ")}$. Det er ${k} halveringer, og $${k}\\cdot ${h}=${h * k}$ timer.`, { hint: "Halver til du kommer til tallet, og tell hvor mange ganger du gjorde det." });
+};
+lag({
+  id: "nf9-rus", kap: "Kroppen styrer seg selv", navn: "Rus, medisin og miljøgifter", ikon: "💊", om: "Hva som skjer når stoffer utenfra blander seg inn i signalene i kroppen.",
+  forklar: () => [
+    { t: "Nervene og hormonene snakker sammen med stoffer kroppen lager selv. Men noen stoffer **utenfra** ligner så mye at de kan slippe inn i samtalen. Noen hjelper oss. Andre lurer oss." },
+    { t: "Hjernen har et **belønningssystem**. Når du spiser, ler eller får til noe, slippes signalstoffet **dopamin** ut. Hjernen lærer: Dette skal vi gjøre igjen.\n\nMange rusmidler gir mye mer dopamin enn noe i hverdagen. På tegningen er pumpen som skulle ryddet opp, tett. Trykk på delene.", f: F.bilde("synapserus", { utforsk: true }) },
+    { t: "Hjernen svarer med å dempe seg. Da må man ha mer for å merke det samme (**toleranse**), og uten stoffet kan man bli urolig, trist eller syk (**abstinens**). Slik kan **avhengighet** oppstå. Det er en sykdom i belønningssystemet, ikke dårlig karakter, og det finnes god hjelp.", f: FIG.u9kar() },
+    { t: "Vi deler ofte rusmidler etter hva de gjør med signalene. Cannabis passer ikke helt i noen av gruppene, for det kan virke både dempende og forvrengende.", f: FIG.u9typ() },
+    { t: "**Alkohol** demper hjernen: først området som vurderer risiko, så språk og balanse, og ved store mengder også pusten. Derfor kan det være livsfarlig. **Nikotin** i røyk, snus og vape er svært avhengighetsskapende. Røyk gir i tillegg tjære og karbonmonoksid. Trykk på lungene.", f: F.bilde("roykelunger", { utforsk: true }) },
+    { t: "**Hvorfor er det mer risikabelt for unge?** Belønningssystemet er i full fart, mens bremsen foran i hjernen ikke er ferdig før i midten av 20-årene. Hjernen lærer fort, også avhengighet. Det tryggeste er å la være, og jo lenger man venter, desto lavere er risikoen. De aller fleste på din alder ruser seg ikke." },
+    { t: "**Legemidler** virker også i signalene, men er testet nøye, og dosen er kjent. De har likevel **bivirkninger**. Ta dem slik legen eller pakken sier, aldri andres medisin. Antibiotika virker mot bakterier, ikke mot virus.", f: FIG.u9leg() },
+    { t: "**Doping** er å tilføre kroppen stoffer for å prestere eller se annerledes ut. Anabole steroider ligner testosteron. Da slutter kroppen å lage sitt eget, og unge kan slutte å vokse i høyden. Hjerte, lever og humør kan også ta skade." },
+    { t: "**Miljøgifter** brytes sakte ned og samler seg i fett eller proteiner. For hvert ledd i næringskjeden øker konsentrasjonen. Kvikksølv kan skade nervesystemet, og noen stoffer kan forstyrre hormonene. Derfor er mange av dem forbudt, og derfor finnes det råd om enkelte fisker. Vanlig sjømat er fortsatt sunt. Trykk på bildet.", f: F.bilde("miljogift", { utforsk: true }) },
+    { t: "**Hvis noe skjer:** Er noen bevisstløs eller puster dårlig, legg dem på siden, bli hos dem og ring **113**. Du skal ikke være redd for å ringe. Er du usikker på om noe er giftig, ring **Giftinformasjonen 22 59 13 00**, som er døgnåpen.\n\n**Vil du snakke med noen?** Helsesykepleieren, en voksen du stoler på, ung.no eller RUSinfo (915 08 588). Bruker noen hjemme for mye, er det **aldri din skyld**, og du kan ringe Alarmtelefonen **116 111**." }
+  ],
+  Q: `1 # Hva heter signalstoffet som er viktig i belønningssystemet? # dopamin # insulin|melanin|hemoglobin # Det slippes også ut når du ler, spiser og får til noe.
+1 # Hvilket stoff i snus og sigaretter er avhengighetsskapende? # nikotin # koffein|kalsium|oksygen # Nikotin finnes også i mange vaper.
+1 # Hva er riktig nummer når noen er bevisstløs? # 113 # 110|112|116 111 # 113 er medisinsk nødhjelp. Bli hos personen til hjelpen kommer.
+1 # Hva virker **antibiotika** mot? # bakterier # virus|forkjølelse|allergi # Forkjølelse skyldes virus, så da hjelper det ikke.
+1 # Hva er en **bivirkning**? # en virkning du ikke ønsker # det medisinen er laget for|en medisin uten virkestoff|en smitte fra legen # Alle medisiner kan ha bivirkninger. De står i pakningsvedlegget. #  # u9leg
+1 # Hvordan skal du bruke medisin? # slik legen eller pakken sier # slik en venn gjorde|så mye du selv føler for|bare når det er helg # Er du usikker, kan du spørre på apoteket.
+1 # Hvilket organ bryter ned det meste av alkoholen? # leveren # lungene|hjertet|magen # Den arbeider med omtrent fast fart.
+1 # Hvilket rusmiddel er mest brukt i Norge? # alkohol # cannabis|LSD|amfetamin # Det er lovlig for voksne, men det betyr ikke at det er ufarlig.
+2 # Hva er **toleranse**? # at man må ha mer for å merke det samme # at man tåler folk som er ulike|at stoffet virker sterkere hver gang|at man blir immun mot avhengighet # Hjernen har dempet seg selv. #  # u9kar
+2 # Hva er **abstinens**? # plager når kroppen mangler stoffet # glede over å ha klart å slutte for godt|en ny type medisin|det samme som en allergi # Det kan være uro, dårlig søvn og tristhet. Det går over.
+2 # Alkohol er et dempende stoff. Hvorfor blir noen likevel mer høylytte? # Området som bremser oss, blir dempet først # Alkohol gir mer energi til musklene|Stemmebåndene vokser|Alkohol er egentlig stimulerende # Dømmekraften svekkes før balansen.
+2 # Hva gjør stoffer som amfetamin? # øker signalene mellom nerveceller # bremser alle signaler mellom nerveceller|virker bare i magen|dreper bakterier # De kan også gi høy puls, angst og farlig høy kroppstemperatur. #  # u9typ
+2 # Hva hjelper en person med promille til å bli edru? # bare tid # kaffe|en kald dusj|å løpe en tur # Leveren arbeider i sitt eget tempo.
+2 # Hvilken gass i sigarettrøyk hindrer blodet i å frakte oksygen? # karbonmonoksid # nitrogen|helium|vanndamp # Den fester seg til hemoglobin mye sterkere enn oksygen gjør.
+2 # Hvorfor er det farlig å bruke **andres** medisin? # Den er tilpasset en annen kropp # Den er alltid gått ut på dato|Medisin virker bare på eieren|Den mister fargen # Vekt, alder, allergier og andre medisiner har betydning.
+3 # Hva viser tegningen til høyre? # Signalstoffet blir værende i spalten # Rusmiddelet fjerner alle mottakerne på cellen|Signalstoffet er brukt helt opp i spalten|Nervecellen har delt seg i to # Rusmiddelet stenger pumpene som skulle ryddet opp. Da blir signalet mye sterkere enn vanlig. # Se på hva som sitter foran pumpene. # u9syn
+3 # Hvorfor kan hverdagen føles grå for en som ruser seg ofte? # Hjernen har dempet sin egen belønning # Øynene har begynt å se færre farger enn før|Dopaminet er blitt giftig|Kroppen har glemt å sove # Den har for eksempel fått færre mottakere for dopamin. Når man slutter, henter hjernen seg vanligvis inn igjen, men det tar tid.
+3 # Hvorfor er hjernen til en 14-åring ekstra sårbar? # Den er fortsatt under utvikling # Den er mindre enn hos et barn|Den mangler belønningssystem|Den får ikke nok blod # Den lærer fort. Det gjelder også avhengighet.
+3 # Hvorfor samler miljøgifter seg opp i dyr? # De brytes sakte ned # De smaker godt|De er nyttige næringsstoffer|De blir laget i leveren # Dyret får i seg mer enn det blir kvitt.
+3 # Hvilket dyr har vanligvis mest miljøgift per kilo? # sel # dyreplankton|lodde|torsk # Selen er øverst i denne næringskjeden. #  # u9mil
+3 # Hva skjer med egen produksjon av testosteron når noen tar anabole steroider? # Den går ned eller stopper # Den dobles|Den er helt uendret|Den blir til insulin # Hypofysen merker at det er nok og slutter å gi beskjed.
+3 # Hva er forskjellen på **avhengighet** og en vane? # Suget er så sterkt at man mister kontrollen # En vane er alltid farligere|Avhengighet gjelder bare ulovlige stoffer|Det er ingen forskjell # Vaner kan man endre ganske lett. Avhengighet krever ofte hjelp.
+3 # En venn er bevisstløs etter en fest. Hva gjør du? # legger personen på siden og ringer 113 # lar personen sove det ut i et rolig rom alene|gir personen kaffe og kaldt vann|går for å unngå bråk # Bli der, og sjekk at personen puster. Å ringe er alltid riktig.
+4 # Hvorfor er det farlig å blande alkohol med andre dempende stoffer? # Begge kan bremse pusten # De opphever hverandre|De blir til koffein|Magen blir for full # Virkningen kan bli mye større enn hver for seg. Det gjelder også mange medisiner.
+4 # Kvikksølv skader nervesystemet. Hvorfor rådes gravide til å unngå enkelte store fisker? # Fosterets hjerne er i utvikling # Fisk er alltid usunt|Gravide mangler lever|Kvikksølv gjør at fisken smaker dårlig # Annen fisk og sjømat er bra for gravide. Rådene finnes hos Mattilsynet og Helsedirektoratet.
+4 # En annonse sier at en smakfull vape er «ren damp». Hva er det beste spørsmålet å stille? # Hvem tjener på at jeg tror dette? # Hvilken farge har den?|Hvor mange har likt annonsen?|Finnes den i flere størrelser? # Dampen kan inneholde nikotin og andre stoffer. Avsenderen vil selge.
+4 # Et stoff ligner et hormon og fester seg til samme mottaker. Hva kan skje? # Cellen får beskjed den ikke skulle hatt # Hormonet blir sterkere og bedre|Cellen blir usynlig|Ingenting, for bare hormoner virker # Slike stoffer kaller vi **hormonforstyrrende**.
+4 # «Det er naturlig, så det er ufarlig.» Hva er det beste svaret? # Mange giftige stoffer kommer fra naturen # Alt naturlig er trygt|Bare kunstige stoffer påvirker hjernen|Planter kan ikke lage kjemiske stoffer # Nikotin kommer fra en plante. Det er stoffet og mengden som betyr noe.
+5 # Nye legemidler blir ofte testet mot **placebo**. Hvorfor? # For å skille virkning fra forventning # For å spare på det dyre virkestoffet|For at ingen skal bli friske for fort|Fordi placebo er sterkere # Folk blir ofte litt bedre bare av å tro at de får medisin.
+5 # En studie viser at unge som bruker cannabis, oftere slutter på skolen. Hva kan vi **ikke** si uten videre? # at cannabis alene er årsaken # at de to tingene henger sammen|at noen brukere slutter på skolen|at spørsmålet bør undersøkes mer # Andre forhold kan påvirke begge. Men andre studier tyder på at bruken i seg selv svekker hukommelse og konsentrasjon.
+5 # Noen miljøgifter ble forbudt for flere tiår siden, men finnes fortsatt i isbjørner. Hvordan? # De brytes svært sakte ned og hoper seg opp # Isbjørner lager dem selv|De faller ned med snøen fra verdensrommet|Forbudet gjelder ikke i Norge # Hav og luft har også fraktet dem til Arktis.
+5 # Hvorfor hjelper det ikke bare å si «ta deg sammen» til en som er avhengig? # Viljen er ikke nok når hjernen er endret # Avhengighet kan ikke behandles av noen, heller ikke leger|Den avhengige vil egentlig ikke slutte|Viljen sitter i musklene # Behandling, støtte og tid virker. Mange blir helt bra.`,
+  P: `1 # Du kan ringe 113 selv om dere har gjort noe ulovlig # Man må vente med å ringe 113 til man har spurt alle på festen
+1 # Antibiotika virker ikke mot forkjølelse # Antibiotika virker mot både virus og bakterier
+2 # Bare tid gjør en person edru # Kaffe gjør en person edru
+2 # De fleste på 9. trinn ruser seg ikke # Nesten alle på 9. trinn ruser seg
+3 # Avhengighet kan behandles # Avhengighet skyldes dårlig karakter
+3 # Miljøgifter øker oppover i næringskjeden # Plankton har mer miljøgift per kilo enn sel
+4 # Legemidler kan ha bivirkninger # Legemidler er helt uten risiko når de er på resept
+5 # Fisk og sjømat er sunt for de fleste # Miljøgifter gjør at ingen bør spise fisk`,
+  B: `1 # dopamin # signalstoff i belønningssystemet
+1 # nikotin # avhengighetsskapende stoff i tobakk
+1 # bivirkning # virkning av medisin som man ikke ønsker
+2 # toleranse # man må ha mer for å merke det samme
+2 # abstinens # plager når kroppen mangler stoffet
+2 # avhengighet # man klarer ikke å la være selv om man vil
+2 # virkestoff # det i medisinen som virker
+3 # miljøgift # stoff som er giftig og brytes sakte ned
+3 # doping # stoffer man tar for å prestere bedre
+3 # halveringstid # tiden det tar før halvparten er igjen
+4 # placebo # liksommedisin uten virkestoff
+4 # hormonforstyrrende # stoff som ligner på eller blokkerer hormoner`,
+  K: `2 # Slik kan avhengighet utvikle seg. # Stoffet gir mye dopamin|Hjernen demper seg selv|Man trenger mer for å merke det|Uten stoffet får man plager|Man bruker for å slippe plagene # Det kan stoppes i hvert ledd, og hjelp virker.
+3 # Noen har blitt bevisstløs. Hva gjør du? # Se at det er trygt, og prøv å vekke personen|Sjekk om personen puster|Legg personen på siden|Ring 113|Bli der til hjelpen kommer # Er dere flere, kan én ringe med en gang. Puster personen ikke normalt, ring 113 straks. De forteller deg hva du skal gjøre.
+4 # Sett i rekkefølge fra minst til mest miljøgift per kilo. # dyreplankton|lodde|torsk|sel # Konsentrasjonen øker for hvert ledd.`,
+  Y: `1 # Røyk, snus og mange vaper inneholder [nikotin|insulin|koffein], som er [avhengighetsskapende|sunt|helt uten virkning]. # Derfor er det vanskelig å slutte.
+2 # Når hjernen blir vant til et stoff, må man ha [mer|mindre] for å merke det samme. Det heter [toleranse|abstinens]. # Hjernen demper sine egne signaler.
+3 # Alkohol er et [dempende|stimulerende] stoff. Ved store mengder kan også [pusten|håret|synet på dagen] stoppe. # Derfor skal man alltid ringe 113 når noen ikke våkner.
+3 # Miljøgifter brytes [sakte|raskt] ned og finnes mest i dyr [øverst|nederst] i næringskjeden. # Rovdyr får i seg giften fra alt byttet.
+4 # Anabole steroider ligner på hormonet [testosteron|insulin|melatonin]. Derfor lager kroppen [mindre|mer] av sitt eget. # Tilbakekoblingen virker også her.
+5 # I en god studie får én gruppe virkestoff og en annen [placebo|vitaminer|dobbel dose], og ingen vet hvem som får [hva|vann|betalt]. # Det heter dobbeltblind studie.`,
+  S: [
+    { n: [1, 3], sp: "Nyttig råd eller farlig råd?", k: ["Nyttig", "Farlig"], hint: "Ville en helsesykepleier sagt dette?", t: `0 # Ring 113 hvis noen ikke våkner
+0 # Bli hos en venn som er blitt syk
+0 # Les pakningsvedlegget
+0 # Si nei når du ikke har lyst
+0 # Snakk med en voksen du stoler på
+1 # La en bevisstløs venn sove det ut
+1 # Prøv medisinen til en venn
+1 # Bland alkohol og tabletter
+1 # Ta dobbel dose når det haster` },
+    { n: [2, 5], sp: "Hva slags stoff er det mest?", k: ["Dempende", "Stimulerende"], hint: "Går signalene i hjernen saktere eller fortere?", antall: 4, ting: [["alkohol", 0], ["sovemidler", 0], ["heroin", 0], ["sterke smertestillende av morfintypen", 0], ["nikotin", 1], ["koffein", 1], ["kokain", 1], ["amfetamin", 1]] }
+  ],
+  I: [{ b: "synapserus", n: [2, 5], sp: "Hva viser spørsmålstegnet?", d: `2 # vanlig # en vanlig synapse # rydder opp signalstoffet
+2 # medrus # en synapse med rusmiddel # får for mye signalstoff i spalten
+3 # pumpe # en pumpe som virker # tar signalstoffet inn igjen
+3 # rus # en pumpe som er tett # gjør at signalstoffet blir værende` },
+  { b: "roykelunger", n: [1, 4], sp: "Hva viser spørsmålstegnet?", d: `1 # frisk # en frisk lunge # er lys og myk
+1 # royk # lungen til en røyker # er mørk av tjære
+3 # svulst # en svulst # kan være kreft
+3 # kols # ødelagte lungeblærer # gir tung pust` }],
+  X: [[1.8, 1, 5, giftQ], [1.8, 2, 5, dataQ(HALV)]], V: { I: 1.8 }
 });
 }

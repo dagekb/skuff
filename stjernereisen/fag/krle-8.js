@@ -773,8 +773,8 @@ Object.assign(FIG, {
 });
 const BIBELBOK = [["Matt", "Matteusevangeliet", "ny"], ["Mark", "Markusevangeliet", "ny"], ["Luk", "Lukasevangeliet", "ny"], ["Joh", "Johannesevangeliet", "ny"], ["1 Mos", "Første Mosebok", "ga"], ["2 Mos", "Andre Mosebok", "ga"], ["Jes", "Jesajaboka", "ga"], ["Rom", "Romerbrevet", "ny"], ["1 Kor", "Første Korinterbrev", "ny"], ["Ordsp", "Salomos ordspråk", "ga"], ["Dan", "Danielsboka", "ga"], ["Apg", "Apostlenes gjerninger", "ny"]];
 const henvisO = (n, r) => {
-  const b = r.av(BIBELBOK), k = r.tall(2, 12), v = r.tall(2, 21), ord = r.av(["kapittel", "vers"]);
-  if (n < 3 || r.sjanse(0.5)) return { type: "tall", sp: `En elev viser til **${b[0]} ${k},${v}**. Hvilket **${ord}** skal du slå opp?`, svar: ord === "kapittel" ? k : v, hint: "Tallet før kommaet og tallet etter kommaet betyr to ulike ting. Det største tallet på siden er kapittelet.", losning: `**${b[0]}** er ${b[1]}. Tallet foran kommaet er kapittelet (${k}), og tallet etter er verset (${v}).` };
+  const b = r.av(BIBELBOK), k = r.hel(2, 12), v = r.hel(2, 21), ord = r.av(["kapittel", "vers"]);
+  if (n < 3 || r.sjanse(0.5)) return { type: "tall", sp: `En elev viser til **${b[0]} ${k},${v}**. Hvilket **${ord}** skal du slå opp?`, svar: ord === "kapittel" ? k : v, hint: "Tallet før kommaet og tallet etter kommaet betyr to ulike ting. Man går fra det store til det lille: bok, kapittel, vers.", losning: `**${b[0]}** er ${b[1]}. Tallet foran kommaet er kapittelet (${k}), og tallet etter er verset (${v}).` };
   const f = r.trekk(BIBELBOK.filter(x => x !== b), 2), riktig = `${b[1]}, kapittel ${k}, vers ${v}`;
   if (k === v) return henvisO(n, r);
   return { type: "valg", sp: `Hva betyr **${b[0]} ${k},${v}**?`, svar: riktig, feil: [`${b[1]}, kapittel ${v}, vers ${k}`, `${b[1]}, side ${k}, linje ${v}`, `${f[0][1]}, kapittel ${k}, vers ${v}`], hint: "Kapittelet står først, så et komma, så verset.", losning: `**${b[0]}** er forkortelsen for ${b[1]}. Så kommer kapittelet og til slutt verset. Tallene er de samme i alle bibler, så man finner fram på alle språk.` };
@@ -788,7 +788,7 @@ aattende({
     { t: "Bøkene har ulike **sjangre**. Du leser ikke en lov, et dikt og et brev på samme måte. «Herren er min hyrde» er et bilde, ikke en opplysning om et yrke. Spør derfor alltid først: Hva slags tekst er dette?", f: FIG.sjangre() },
     { t: "Jesus skrev ingenting selv, så vidt vi vet. Folk *fortalte* videre. De eldste tekstene i Det nye testamentet er brevene til Paulus, fra 50-årene. Så kom evangeliene: Markus rundt år 70, og de andre i tiårene etter. Paulusbrevene er ekte brev, med hilsener og krangling.", f: FIG.brevk() },
     { t: "Mange tekster var i bruk i de første menighetene. Etter hvert ble man enige om hvilke som skulle regnes som hellige. En slik liste kalles en **kanon**. I år 367 finner vi for første gang en liste med akkurat de 27 bøkene som står i Det nye testamentet i dag.", f: FIG.veien() },
-    { t: "I mange hundre år ble Bibelen skrevet av for hånd, og i Vest-Europa var den mest på latin. Med *boktrykkerkunsten* og reformasjonen ble den billigere, og folk kunne lese den på sitt eget språk. I dag finnes hele Bibelen på over 700 språk, blant annet bokmål, nynorsk og nordsamisk.", f: FIG.trykktid() },
+    { t: "I mange hundre år ble Bibelen skrevet av for hånd, og i Vest-Europa var den mest på latin. Med *boktrykkerkunsten* og reformasjonen ble den billigere, og folk kunne lese den på sitt eget språk. I dag finnes hele Bibelen på nesten 800 språk, blant annet bokmål, nynorsk og nordsamisk. *Kilde: De forente bibelselskap, tall for 2025.*", f: FIG.trykktid() },
     { t: "Slik viser du til et sted i Bibelen: bok, kapittel, komma, vers. **Matt 5,9** er Matteus, kapittel 5, vers 9. Tallene er de samme på alle språk. Derfor kan en elev i Norge og en i Brasil finne den samme setningen på noen sekunder.", f: FIG.henvis() },
     { t: "Kristne leser Bibelen ulikt. Noen leser den *bokstavelig*. Andre leser den *historisk* og spør hva teksten betydde da den ble skrevet. Mange leser deler av den *symbolsk*. Det handler ikke om hvor mye man tror, men om hvordan man forstår teksten.", f: FIG.leserune() },
     { t: "Bibelen har satt spor i språket også hos dem som aldri leser den. **Husk:** et bibliotek, to deler, mange sjangre. **Vanlig feil:** å tro at Bibelen kom ferdig, eller at Det gamle testamentet bare er for jøder. Det er en del av den kristne bibelen også.", f: FIG.ordtak() }
@@ -909,5 +909,153 @@ Fortelling med poeng # lignelse # lov|kanon|slektstavle
 «Du skal ikke …» # lov # dikt|brev|lignelse
 Får andres skyld # syndebukk # profet|hyrde|apostel
 Skrev brev til Roma # Paulus # Moses|David|Lukas`
+});
+
+/* ============================== KRISTNE KIRKESAMFUNN ============================== */
+const KIRKELAND = [["IT", "katolsk"], ["ES", "katolsk"], ["PL", "katolsk"], ["IE", "katolsk"], ["FR", "katolsk"], ["PT", "katolsk"], ["AT", "katolsk"], ["HR", "katolsk"], ["GR", "ortodoks"], ["RU", "ortodoks"], ["RS", "ortodoks"], ["BG", "ortodoks"], ["RO", "ortodoks"], ["UA", "ortodoks"], ["NO", "luthersk"], ["SE", "luthersk"], ["DK", "luthersk"], ["FI", "luthersk"], ["IS", "luthersk"]];
+const KIRKEHINT = { IT: "Paven bor midt i hovedstaden i dette landet.", ES: "Pilegrimer går til Santiago de Compostela her.", PL: "Landet ligger øst for Tyskland.", IE: "En øystat vest for Storbritannia.", FR: "I Taizé her møtes ungdom fra mange kirker.", PT: "Landet ligger vest for Spania.", AT: "Hovedstaden er Wien.", HR: "Landet har en lang kyst mot Adriaterhavet, tvers over for Italia.", GR: "På fjellet Athos her er det en egen munkerepublikk.", RU: "Det er verdens største land.", RS: "Hovedstaden er Beograd.", BG: "Landet ligger ved Svartehavet, nord for Hellas og Tyrkia.", RO: "Hovedstaden er Bucuresti.", UA: "Hovedstaden er Kyiv.", NO: "Nidarosdomen står i dette landet.", SE: "Uppsala domkirke står i dette landet.", DK: "Herfra ble reformasjonen innført i Norge i 1537.", FI: "Landet har to folkekirker, en stor luthersk og en liten ortodoks.", IS: "En øystat i Nord-Atlanteren." };
+const kirkelandO = (n, r) => { const x = r.av(KIRKELAND), navn = LAND[x[0]].navn; if (n < 4) return { type: "valg", sp: `Hvilken kirke har historisk vært størst i **${navn}**?`, fig: F.kart("europa", { farg: { [x[0]]: "oransje" }, alt: "Kart over Europa der ett land er farget" }), svar: { katolsk: "Den katolske kirken", ortodoks: "En ortodoks kirke", luthersk: "En luthersk kirke" }[x[1]], feil: [["katolsk", "Den katolske kirken"], ["ortodoks", "En ortodoks kirke"], ["luthersk", "En luthersk kirke"]].filter(y => y[0] !== x[1]).map(y => y[1]).concat("Baptistkirken"), hint: "Sør og vest i Europa er det mest katolikker, i øst og sørøst mest ortodokse og i nord mest lutheranere. Men det finnes unntak.", losning: `I ${navn} har ${x[1] === "katolsk" ? "den katolske kirken" : x[1] === "ortodoks" ? "den ortodokse kirken" : "den lutherske kirken"} vært størst. I alle land finnes det også andre kirker, andre religioner og mange uten religion.` };
+  return { type: "kart", kart: "europa", svar: x[0], sp: `Trykk på landet der den **${x[1] === "katolsk" ? "katolske" : x[1] === "luthersk" ? "lutherske" : "ortodokse"}** kirken historisk har vært størst.\n\n${KIRKEHINT[x[0]]}`, hint: "Bruk både kirken og den andre opplysningen. Tenk først på hvilken del av Europa det er.", losning: { t: `Det er **${navn}**.`, f: F.kart("europa", { farg: { [x[0]]: "oransje" }, navn: [x[0]] }) } }; };
+Object.assign(FIG, {
+  tre8: () => F.bilde("krle8-kirketre", { ...ALT, navn: true, anim: false }),
+  europakirke: () => F.kart("europa", { farg: Object.fromEntries(KIRKELAND.map(([a, b]) => [a, { katolsk: "gul", ortodoks: "bla", luthersk: "gronn" }[b]])), alt: "Kart over Europa der land er farget etter hvilken kirke som historisk har vært størst" }),
+  deling: () => F.tidslinje([[1054, "Øst og vest skilles"], [1517, "Luthers teser"], [1534, "Den engelske kirken"], [1609, "De første baptistene"], [1738, "Metodismen begynner"], [1906, "Pinsevekkelsen"]]),
+  sammentabell: () => F.tabell([["", "Katolsk", "Ortodoks", "Luthersk"], ["Leder", "paven", "patriarker", "biskoper"], ["Sakramenter", "sju", "sju", "to"], ["Kan kvinner bli prest?", "nei", "nei", "ja, i de fleste"], ["Typisk i rommet", "helgener, alter", "ikoner, ikonvegg", "prekestol, orgel"]]),
+  felles8: () => F.kilde("Vi tror på én Gud, den allmektige Far, som har skapt himmel og jord. Vi tror på én Herre, Jesus Kristus. Vi tror på Den hellige ånd.", { slag: "Trosbekjennelse", tittel: "Fra den nikenske trosbekjennelsen, forkortet", naar: "300-tallet" }),
+  besok: () => F.kilde("Det var ingen benker. Folk sto, tente lys og kysset bildene. Koret sang uten instrumenter, og presten gikk ut og inn gjennom en vegg full av gullbilder.", { slag: "dagbok", hvem: "Jonas, 13 år, etter et kirkebesøk", tenkt: true }),
+  besok2: () => F.kilde("Bandet spilte i en halvtime. Folk løftet hendene, og noen ba høyt samtidig. Etterpå fortalte en dame hvordan hun hadde blitt frisk.", { slag: "dagbok", hvem: "Leah, 13 år, etter et møte", tenkt: true }),
+  besok3: () => F.kilde("Vi dyppet fingrene i vann ved døra og gjorde korstegnet. Ved sidealteret tente mormor et lys foran Maria. Presten nevnte paven i bønnen.", { slag: "dagbok", hvem: "Kacper, 14 år, etter messen", tenkt: true }),
+  dagentabell: () => F.tabell([["Kirkesamfunn", "Kjent for"], ["Pinsevenner", "dåp av voksne, Åndens gaver, sang"], ["Baptister", "dåp av dem som selv tror"], ["Metodister", "sosialt arbeid og personlig tro"], ["Frelsesarmeen", "uniform, musikk og hjelp til fattige"], ["Kvekere", "stillhet og fredsarbeid"]]),
+  okum: () => F.chat([["Katolikk", "Vi kan be sammen, men ikke dele nattverd ennå."], ["Lutheraner", "Hos oss er alle døpte velkomne til bordet."], ["Pinsevenn", "Vi driver matutdeling sammen hver onsdag. Det fungerer fint."]])
+});
+aattende({
+  id: "kr8-retninger", navn: "Kirkene i kristendommen", ikon: "⛪", om: "Katolsk, ortodoks, protestantisk og mye mer: hva som er felles, og hva som skiller.",
+  forklar: () => [
+    { t: "Jonas var på gudstjeneste uten benker, med lys og gullbilder. Leah var på et møte med band og høye bønner. Begge var hos kristne. Det finnes tusenvis av **kirkesamfunn**, men de fleste hører til tre store grener: *katolske*, *ortodokse* og *protestantiske* kirker. Trykk på treet.", f: F.bilde("krle8-kirketre", { utforsk: true }) },
+    { t: "Først det som er **felles**. Nesten alle kirker har Bibelen, dåpen, nattverden, Fader vår og troen på den treenige Gud. Mange sier den samme trosbekjennelsen. Det som skiller, er oftest hvem som bestemmer, hvordan man feirer, og hvordan man forstår enkelte læresetninger.", f: FIG.felles8() },
+    { t: "I **1054** brøt lederne i Roma og Konstantinopel forbindelsen. De hadde lenge glidd fra hverandre. I vest snakket man latin, i øst gresk, og de var uenige om hvor mye paven skulle bestemme. De fleste vanlige kristne merket neppe noe den dagen. Bruddet ble dypere med årene.", f: FIG.deling() },
+    { t: "**Den katolske kirken** er størst: Omtrent halvparten av alle kristne er katolikker. Lederen er *paven* i Roma. Kirken har sju sakramenter, blant dem skriftemål og ekteskap. Katolikker ber til Gud, og de kan be *helgener* og Maria om å be for seg. Trykk deg rundt i rommet.", f: F.bilde("katolsk", { utforsk: true }) },
+    { t: "**De ortodokse kirkene** er flere søsterkirker, som den greske, den russiske og den serbiske. Hver ledes av sin egen *patriark* eller biskop. *Ikonene* kalles vinduer mot himmelen. Man ærer dem, men tilber dem ikke. Sangen er uten instrumenter i de fleste av dem.", f: F.bilde("ortodoks", { utforsk: true }) },
+    { t: "I **1517** kritiserte munken Martin Luther at kirken solgte *avlat*, brev som skulle gi kortere straff for synder. Han mente at man blir frelst ved *tro og nåde*, og at Bibelen står over paven. Det endte med nye kirker, som kalles **protestantiske**. Den norske kirke er luthersk.", f: FIG.sammentabell() },
+    { t: "Protestantene ble også uenige med hverandre. Skal små barn døpes, eller bare de som selv tror? Hvor viktig er opplevelsen av Den hellige ånd? Slik oppsto blant annet baptister, metodister, Frelsesarmeen og **pinsebevegelsen**, som vokser raskt i Afrika og Latin-Amerika.", f: FIG.dagentabell() },
+    { t: "Fargene viser hvilken kirke som *historisk* har vært størst: gult er katolsk, blått ortodoks og grønt luthersk. Kartet forteller ikke hva folk tror i dag. I alle landene bor det folk fra andre kirker, andre religioner og uten religion.", f: FIG.europakirke() },
+    { t: "Kirkene har også nærmet seg hverandre. Arbeid for enhet kalles **økumenikk**. **Husk:** 1054 og 1517, tre store grener, og mye felles. **Vanlig feil:** å tro at katolikker ikke er kristne, eller at de «tilber Maria». Den katolske kirken lærer at bare Gud skal tilbes.", f: FIG.okum() }
+  ],
+  DEL: [{ g: "123", b: "krle8-kirketre", k: "oldkirken ortodoks katolsk luthersk reformert frikirker a1054 a1517", former: ["trykk", "besk"] }, { g: "123", b: "katolsk", k: "krusifiks alter tabernakel lampe skriftestol maria vievann" }, { g: "123", b: "ortodoks", k: "ikonostase nattverd dorer maria kristus lys" }],
+  B: `økumenikk # arbeid for at kirkene skal samarbeide og nærme seg hverandre
+reformasjonen # oppgjøret på 1500-tallet som førte til de protestantiske kirkene
+protestant # en kristen fra en av kirkene som kom etter reformasjonen
+paven # lederen for den katolske kirken
+patriark # lederen for en ortodoks kirke
+ikon # et hellig bilde i den ortodokse kirken
+helgen # et menneske som kirken holder fram som et forbilde i troen
+sakrament # en hellig handling der Gud er til stede
+avlat # et løfte om kortere straff for synder, som ble solgt i middelalderen
+skriftemål # å fortelle presten om syndene sine og få tilgivelse
+kirkesamfunn # en organisasjon av kristne med samme lære og ledelse
+frikirke # en protestantisk kirke som aldri har vært statskirke
+konfesjon # en gren av kristendommen med sin egen trosbekjennelse
+messe # navnet på den katolske gudstjenesten
+barnedåp # dåp av spedbarn
+troendedåp # dåp av dem som er gamle nok til å velge selv`,
+  Q: `1 # Hvem leder den **katolske** kirken? # Paven # Kongen|Patriarken ~ Patriarker leder ortodokse kirker.|Imamen ~ En imam leder bønnen i en moské. # Paven bor i Vatikanet, en liten stat inne i Roma. # Han bor i Roma.
+1 # Hvilken gren av kristendommen er **størst** i verden? # Den katolske # Den ortodokse|Den lutherske ~ Lutheranerne er størst i Norden, men ikke i verden.|Den anglikanske # Omtrent halvparten av alle kristne er katolikker. # Tenk på Sør-Europa og Latin-Amerika.
+1 # Hva heter de hellige bildene i **ortodokse** kirker? # Ikoner # Fresker ~ Det er malerier på våt kalk, og finnes mange steder.|Salmer ~ Det er sanger.|Avlat ~ Det var brev som ble solgt i middelalderen. # Ikoner males etter faste regler og kalles ofte vinduer mot himmelen. # De er gjerne malt på tre med gull. # b:ortodoks?kristus
+1 # Hvem startet reformasjonen i 1517? # Martin Luther # Paulus ~ Han levde på 50-tallet.|Keiser Konstantin ~ Han levde på 300-tallet.|Hans Nielsen Hauge ~ Han levde i Norge rundt år 1800. # Han var munk og lærer i Wittenberg i Tyskland, og skrev 95 teser mot avlaten. # Den norske kirke har fått tilnavnet sitt etter ham.
+1 # Hva slags kirke er **Den norske kirke**? # En luthersk kirke # En katolsk kirke ~ Det var kirken i Norge før 1537.|En ortodoks kirke|En pinsekirke # Reformasjonen ble innført i Norge i 1537. # Hva skjedde i Norge i 1537?
+1 # Hva har nesten alle kirkesamfunn felles? # Dåp, nattverd og Bibelen # Den samme lederen|De samme klærne på prestene|De samme reglene for hvem som kan bli prest # Forskjellene handler mest om ledelse, feiring og hvordan man forstår enkelte ting. # Hva ville både en katolikk og en pinsevenn kjent igjen?
+1 # Hva er **økumenikk**? # Samarbeid mellom kirker # En regel om faste før påske|Kunsten å male ikoner|Læren om penger i kirken # Kirkenes verdensråd og Norges Kristne Råd arbeider med dette. # Hvilket svar handler om å nærme seg hverandre? # okum
+1 # Hva er spesielt med dåpen hos baptister og pinsevenner? # Man døpes når man selv kan velge # Man blir døpt hver søndag|Man blir døpt uten vann|Bare ledere kan bli døpt # Dåpen skjer gjerne ved at hele kroppen dukkes under vann. Små barn blir i stedet velsignet. # Hvor gammel må man være for å si at man tror? # dagentabell
+2 # Hva var en viktig grunn til bruddet i **1054**? # Uenighet om hvor mye paven skulle bestemme # Uenighet om Jesus hadde levd eller ikke|At Luther hadde skrevet 95 teser ~ Det var i 1517.|At Amerika hadde blitt oppdaget # Kirken i øst godtok ikke at paven skulle ha makt over alle. I tillegg var språk og skikker blitt ulike. # Hva vil en leder i Roma, og hva mener de i Konstantinopel?
+2 # Hva kritiserte Luther mest i 1517? # Salget av avlat # At prestene sang for høyt i messen|At folk leste Bibelen for mye ~ Tvert imot, han ville at flere skulle lese den.|At det fantes kirker i Tyskland # Avlaten skulle gi kortere straff for synder. Luther mente at nåde ikke kan kjøpes. # Det hadde med penger å gjøre.
+2 # Hvilken kirke har Jonas besøkt? # En ortodoks kirke # En katolsk kirke ~ Der er det ofte benker og et alter midt imot.|En baptistkirke ~ Der ville det vært et dåpsbasseng og få bilder.|En metodistkirke # Ikonveggen (ikonostasen), sang uten instrumenter og folk som står, er typisk ortodokst. # Hva er «en vegg full av gullbilder»? # besok
+2 # Hvilken kirke har Kacper besøkt? # En katolsk kirke # En ortodoks kirke ~ Der nevner man ikke paven som leder i bønnen.|En pinsekirke|En luthersk kirke # Vievann, Maria-alter og paven i bønnen er typiske kjennetegn. # Hvem ble nevnt i bønnen? # besok3
+2 # Hvilket møte har Leah vært på? # Et pinsemøte # En katolsk messe|En ortodoks liturgi|Et stille møte hos kvekerne ~ Der er stillheten det viktigste. # Musikk, løftede hender, bønn om helbredelse og vitnesbyrd er vanlig i pinsebevegelsen. # Hvilken bevegelse legger vekt på Den hellige ånd? # besok2
+2 # Hvor mange sakramenter har den katolske og den ortodokse kirken? # Sju # To ~ Det er tallet i de lutherske kirkene.|Tre|Tolv # Dåp, konfirmasjon (ferming), nattverd, skriftemål, sykesalving, prestevielse og ekteskap. # Se i tabellen. # sammentabell
+2 # «Katolikker tilber Maria.» Hva lærer den katolske kirken selv? # Bare Gud skal tilbes, men man kan be Maria om forbønn # Maria er den fjerde personen i Gud, ved siden av de tre|Maria er viktigere enn Jesus for vanlige katolikker|Det er forbudt å nevne Maria i en katolsk kirke # Det er som å be en venn om å be for deg. Å ære og å tilbe er to ulike ting. # Hva er forskjellen på å ære og å tilbe?
+2 # Hva er en **patriark**? # Leder for en ortodoks kirke # Leder for hele den katolske kirken ~ Det er paven.|En som skriver salmer|En eldre kirkebygning # Patriarken i Konstantinopel har høyest ære, men han bestemmer ikke over de andre slik paven gjør i sin kirke. # De ortodokse har flere av dem.
+2 # Hva betyr **frikirke** i Norge? # En kirke som aldri har vært statskirke # En kirke uten regler eller ledere|En kirke der man slipper å tro på noe|En kirke der bare de unge har lov til å bestemme # «Fri» betyr her fri fra staten. Frikirkene har styrt seg selv og betalt for seg selv. # Fri fra hva?
+3 # Hva er riktig rekkefølge? # Øst og vest skilles, reformasjonen, pinsebevegelsen # Pinsebevegelsen, reformasjonen, øst og vest skilles|Reformasjonen, øst og vest skilles, pinsebevegelsen ~ Bruddet i 1054 kom før reformasjonen.|Reformasjonen, pinsebevegelsen, øst og vest skilles # 1054, 1517 og 1906. # Se på tidslinjen. # deling
+3 # Hva mente Luther med at mennesket blir frelst «ved tro alene»? # Frelsen er en gave, ikke lønn for gode gjerninger # Man trenger ikke bry seg om andre mennesker ~ Luther mente at gode gjerninger kommer av troen.|Man må tro på alt paven sier|Man må tro alene, uten å gå i kirken # Den katolske kirken la mer vekt på at tro og gjerninger hører sammen. I 1999 skrev lutheranere og katolikker en felles erklæring om dette. # Tenk på ordet nåde.
+3 # Hvorfor er det vanligvis en ikonvegg i en ortodoks kirke? # Den skiller det helligste rommet fra resten # Den skjuler at kirken ikke er ferdig bygd|Den deler menn og kvinner i to grupper|Den er der for å dempe lyden fra koret # Veggen kalles *ikonostase*. Den viser også forbindelsen mellom himmel og jord. # Hva er bak veggen? # b:ortodoks
+3 # Hvem kan bli prest i de fleste **lutherske** kirker i Norden? # Både kvinner og menn # Bare ugifte menn ~ Det gjelder de fleste katolske prester.|Bare gifte menn|Bare menn over 50 år # Den norske kirke fikk sin første kvinnelige prest i 1961. Den katolske og de ortodokse kirkene vier bare menn. # Se i tabellen. # sammentabell
+3 # Hva er **ikke** en forskjell på den katolske og de lutherske kirkene? # At de tror på den treenige Gud # Hvor mange sakramenter de regner med|Om paven er leder for kirken|Hvordan de ser på helgener # Troen på den treenige Gud er felles for nesten alle kirker. # Hva står i trosbekjennelsen? # felles8
+3 # Jehovas vitner har Bibelen og Jesus, men ikke troen på treenigheten. Hvordan omtaler man dem best? # Si hva de selv kaller seg, og hva andre kirker mener # Si at de ikke har lov til å kalle seg kristne|Si at de tror akkurat det samme som alle de andre|La være å nevne dem, siden de er annerledes # De regner seg selv som kristne. Mange kirkesamfunn er uenige i det. Begge deler er opplysninger leseren bør få. # Hvordan kan du være både presis og respektfull?
+3 # Hva er Frelsesarmeen mest kjent for? # Å hjelpe folk som har det vanskelig # Å være hæren til paven|Å ha de eldste ikonene i Europa|Å bo i klostre i fjellet # Den ble startet i London på 1800-tallet. Uniformen og musikken er lett å kjenne igjen, men den bruker ikke våpen. # Hva gjør de for eksempel før jul? # dagentabell
+3 # Hvor i Europa har de ortodokse kirkene historisk vært størst? # I øst og sørøst # I nord ~ Der er de lutherske kirkene størst.|I sørvest ~ Der er den katolske kirken størst.|I vest ~ Der er den katolske eller protestantiske kirker størst. # Hellas, Serbia, Bulgaria, Romania, Ukraina og Russland er eksempler. # Se på de blå landene. # europakirke
+4 # Hvorfor er Polen katolsk og Danmark luthersk, selv om begge var katolske rundt år 1500? # Fyrstene valgte ulikt under reformasjonen # Folk i Danmark hadde aldri hørt om paven før 1500|Polen fikk ikke høre om reformasjonen før i 1989|Folket stemte over det i begge landene # Kongene i Danmark og Norge innførte reformasjonen. I Polen holdt kongen og adelen etter hvert fast ved den katolske kirken. # Hvem bestemte religionen i et land på 1500-tallet?
+4 # Hva sier samtalen mellom katolikken, lutheraneren og pinsevennen om økumenikk? # Man kan samarbeide uten å være enige om alt # Man må bli enige om alt før man kan samarbeide|Katolikker har ikke lov til å snakke med andre|Matutdeling er viktigere enn tro for alle tre # De er uenige om nattverden, men ber sammen og deler ut mat. # Hva gjør de sammen, og hva gjør de ikke? # okum
+4 # Hvorfor vokser pinsebevegelsen i mange land? # Mange opplever at den er nær, personlig og åpen for alle # Den er den eldste kirken i verden|Den er statskirke i de fleste land|Den krever at medlemmene kan latin # Forskere peker på musikk, fellesskap, hjelp i hverdagen og at vanlige folk får bidra. # Hva kan trekke folk til et møte? # besok2
+4 # En elev sier: «Jeg er ikke katolikk, jeg er kristen.» Hva er upresist? # Katolikker er også kristne # Man kan ikke være kristen uten å være katolikk|Katolikker er det samme som ortodokse|Kristen er et eldre ord som ikke brukes lenger # Kristen er det vide ordet. Katolikk, lutheraner og ortodoks er ulike måter å være kristen på. # Hvilket ord er størst?
+4 # Se på kartet med farger. Hva kan man **ikke** lese ut av det? # Hvor mange som går i kirken i dag # Hvilke land som historisk har hatt mest katolikker|Hvor den lutherske kirken har vært størst|Hvor den ortodokse kirken har vært størst # Kartet viser historien. I noen av landene er det svært få som går i kirken, i andre mange. # Er kartet om historie eller om hva folk gjør nå? # europakirke
+4 # Hvorfor gjorde reformasjonen at flere lærte å lese? # Protestantene ville at folk skulle lese Bibelen selv # Katolikkene hadde forbudt alle bøker ~ Kirken og klostrene tok vare på mange bøker.|Lesing var en konkurranse mellom landene|Luther lagde den første skolen i verden # I Norge førte konfirmasjonen (1736) og skoleloven (1739) til at nesten alle lærte å lese. # Hva la Luther vekt på?
+4 # To kirker er uenige om barnedåp. Hva er kjernen i uenigheten? # Om dåpen er en gave fra Gud eller et valg man tar # Om vannet skal være varmt eller kaldt|Om barnet er pent nok kledd|Om dåp finnes i Det nye testamentet ~ Begge er enige om at den gjør det. # De som døper barn, sier at Gud handler før vi forstår. De som døper større, sier at troen må komme først. # Hvem handler i dåpen: Gud, mennesket eller begge?
+5 # Hvorfor er det misvisende å si at reformasjonen skjedde «31. oktober 1517»? # Datoen er bare starten på noe som tok tiår # Luther ble født den dagen|Reformasjonen skjedde egentlig i 1054|Kalenderen fantes ikke på 1500-tallet # Datoen er da Luther skal ha gjort tesene kjent. Endringene i lære, makt og gudstjeneste tok lang tid og var ulike fra land til land. # Hvor lang tid tar det å endre en kirke i mange land?
+5 # Hva ville en ortodoks kristen kunne si om reformasjonen? # «Vi hadde vår egen historie og var ikke en del av den.» # «Det var da vår kirke ble til.» ~ De ortodokse kirkene er mye eldre.|«Det var vi som ba Luther om å skrive tesene.»|«Den gjorde at vi fikk paven som leder.» # Mye av det vi lærer i Norge, er sett fra Vest-Europa. For millioner av kristne i øst var 1517 et vanlig år. # Når skilte øst og vest lag?
+5 # En familie har en katolsk mor og en luthersk far. Hvilket spørsmål er mest typisk økumenisk? # Hvor skal barnet døpes, og vil begge kirkene godta dåpen? # Hvem av foreldrene er egentlig kristen?|Skal familien feire jul eller ikke?|Hvem skal betale for maten i dåpen? # Den katolske kirken og Den norske kirke godtar hverandres dåp. Men nattverd deler de vanligvis ikke. # Hva har kirkene felles, og hva er vanskelig?
+5 # Noen mener at mange kirkesamfunn er en svakhet, andre at det er en styrke. Hva er et argument for at det er en **styrke**? # Troen kan uttrykkes på måter som passer ulike mennesker # Kirkene slipper å snakke med hverandre om noe|Jesus ba om at de som fulgte ham, skulle være ett ~ Det er et argument den andre siden bruker.|Det blir lettere å krangle om hvem som har rett # Den andre siden peker på at splittelse har ført til strid, og at Jesus ba om enhet. # Hvilket svar sier noe positivt om at folk er ulike?
+5 # Et nytt kirkerom har dempet lys, scene, storskjerm og kafé. Hva legger denne menigheten trolig mest vekt på? # At det skal være lett å komme og delta # At rommet skal ligne på en kirke fra 1100-tallet|At gudstjenesten skal være helt lik hver uke|At man skal være helt stille # Rommet forteller hva menigheten synes er viktig. Et rom med ikoner og røkelse forteller noe annet. # Les rommet som en kilde.`,
+  T: [{ sp: "Hvilken kirke passer dette best til?", sort: "Hvilken kirke passer dette best til? Sorter.", kurver: ["Katolsk", "Ortodoks", "Luthersk"], hva: ["passer best til den katolske kirken", "passer best til de ortodokse kirkene", "passer best til de lutherske kirkene"], hint: "Pave: katolsk. Ikoner og patriarker: ortodoks. To sakramenter og 1517: luthersk.", ting: `0 # paven i Roma # Paven leder den katolske kirken
+0 # messe i Peterskirken # Kirken ligger i Vatikanet
+0 # skriftestolen i kirkerommet # Skriftemål er et av de sju sakramentene
+0 # vievann ved døra # Katolikker gjør korstegnet med vannet
+0 # den største kirken i Polen, Italia og Spania # Disse landene har lang katolsk historie
+0 # den største kirken i Brasil # Der bor det flest katolikker i verden # 2
+0 # prester som vanligvis ikke gifter seg # Regelen heter sølibat # 2
+1 # en vegg av ikoner foran alteret # Den kalles ikonostase
+1 # patriarken i Konstantinopel # Han regnes som den første blant likemenn
+1 # sang uten instrumenter, mens folk står # Det er vanlig i ortodokse gudstjenester
+1 # den største kirken i Hellas og Serbia # Landene ligger i øst og sørøst
+1 # kors med en ekstra, skrå bjelke # Det brukes blant annet i den russiske kirken # 2
+1 # jul som mange feirer 7. januar # Flere av kirkene bruker en eldre kalender # 2
+2 # Den norske kirke # Den ble luthersk i 1537
+2 # de 95 tesene # Luther skrev dem i 1517
+2 # den største kirken i Norden # Norge, Sverige, Danmark, Finland og Island
+2 # bare dåp og nattverd som sakramenter # Luther beholdt de to som han fant i Bibelen
+2 # troen og nåden alene # Det var hovedtanken til Luther
+2 # kvinnelige biskoper # Den norske kirke fikk sin første i 1993 # 2` },
+  { sp: "Er dette felles for nesten alle kirker, eller er det forskjell?", vekt: 2.5, kurver: ["Felles", "Ulikt"], hva: ["er felles for nesten alle kirker", "er ulikt fra kirke til kirke"], hint: "Tenk på en katolikk, en ortodoks og en pinsevenn. Ville alle tre vært enige?", ting: `0 # troen på Jesus som Guds sønn # Det er kjernen i kristendommen
+0 # Fader vår # Bønnen brukes over hele verden
+0 # Det nye testamentet # Alle har de 27 bøkene
+0 # feiringen av påske # Dagen kan variere, men alle de store kirkene feirer
+0 # dåp med vann # Nesten alle døper, men ikke alltid barn
+0 # korset som symbol # Formen varierer, men betydningen er felles # 2
+1 # hvem som er øverste leder # Pave, patriark, biskop eller styre
+1 # antall sakramenter # Sju eller to, og noen bruker ikke ordet
+1 # om små barn blir døpt # Baptister og pinsevenner venter
+1 # om kvinner kan bli prester # Det er ja noen steder og nei andre steder
+1 # hvordan gudstjenesten foregår # Fra stillhet til band
+1 # hvilken dag julen feires # 25. desember eller 7. januar # 2
+1 # om prester kan gifte seg # Svaret er ulikt i katolske, ortodokse og protestantiske kirker # 2` }],
+  S: `1 # Katolikker er kristne. # Katolikker er ikke kristne.
+1 # Den norske kirke er luthersk. # Den norske kirke ledes av paven.
+2 # Ortodokse kirker ledes av patriarker eller biskoper. # Alle ortodokse kirker ledes av paven i Roma.
+2 # Baptister døper dem som selv kan velge. # Baptister døper alle barn før de er en uke gamle.
+3 # Kirken i øst og kirken i vest skilte lag i 1054. # Kirken i øst og kirken i vest skilte lag i 1517.
+3 # Luther mente at nåde ikke kan kjøpes. # Luther ville at kirken skulle selge mer avlat.
+4 # Kirkesamfunn kan samarbeide selv om de er uenige. # Økumenikk betyr at alle kirker blir helt like.
+4 # Et kart over kirker viser ofte historien mer enn dagens tro. # Et kart over kirker viser hva hver innbygger tror.
+5 # For ortodokse kristne var 1517 ikke et stort vendepunkt. # Alle kristne i verden var med på reformasjonen.`,
+  L: `12 # Den [katolske|ortodokse|lutherske] kirken ledes av paven. Den [lutherske|katolske|ortodokse] kirken er størst i Norge. # Reformasjonen kom til Norge i 1537.
+12 # De hellige bildene i en ortodoks kirke heter [ikoner|salmer|sakramenter]. Man [ærer|spiser|selger] dem, men tilber dem ikke. # De kalles ofte vinduer mot himmelen.
+23 # I [1054|1517|1906] skilte kirkene i øst og vest lag. I [1517|1054|1906] begynte reformasjonen. # Rekkefølgen er viktig.
+34 # Luther mente at frelsen er en [gave|lønn|straff], og at Bibelen står over [paven|Jesus|Gud]. # Derfor var han imot salget av avlat.
+45 # Arbeid for å bringe kirkene nærmere hverandre heter [økumenikk|avlat|konfesjon]. I Norge arbeider Norges Kristne [Råd|Hær|Bank] med det. # Ordet økumenisk kommer fra gresk og betyr «hele den bebodde verden».`,
+  H: [[325, "Nikea", "Kirkemøtet i Nikea slår fast at Jesus er sann Gud"], [1054, "Øst og vest", "Kirkene i øst og vest skiller lag"], [1517, "Luther", "Luther kritiserer avlaten"], [1537, "Norge", "Reformasjonen blir innført i Norge"], [1738, "Metodismen", "John Wesley får en opplevelse som blir starten på metodismen"], [1865, "London", "Frelsesarmeen blir startet i London"], [1906, "Los Angeles", "Pinsevekkelsen i Los Angeles sprer seg til mange land"], [1948, "Verdensrådet", "Kirkenes verdensråd blir stiftet"]],
+  E: [[2, 5, 3, kirkelandO]],
+  RA: `Leder katolikkene # paven # patriarken|kongen|imamen
+Leder ortodokse # patriark # pave|imam|konge
+Hellig bilde # ikon # avlat|messe|orgel
+Øst og vest skilles # 1054 # 1517|1814|325
+Reformasjonen starter # 1517 # 1054|1906|1948
+Luthersk i Norge fra # 1537 # 1030|1814|1054
+Startet reformasjonen # Luther # Paulus|Peter|Hauge
+Størst i Hellas # ortodoks # katolsk|luthersk|baptist
+Størst i Italia # katolsk # ortodoks|luthersk|metodist
+Størst i Danmark # luthersk # katolsk|ortodoks|baptist
+Katolsk gudstjeneste # messe # avlat|ikon|salme
+Kirker som samarbeider # økumenikk # avlat|misjon|sølibat
+Sakramenter, luthersk # to # sju|tre|tolv
+Sakramenter, katolsk # sju # to|tre|fem`
 });
 }

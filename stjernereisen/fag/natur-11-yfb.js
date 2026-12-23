@@ -701,7 +701,7 @@ yf({
 2 # Hva gjør en vekselretter i et solcelleanlegg? # Gjør likestrøm om til vekselstrøm # Gjør vekselstrøm om til likestrøm ~ Det er en likeretter.|Lagrer strømmen til natta|Snur panelene mot sola # Solcellene gir DC, og huset trenger AC.
 2 # Hva må snurre i en generator for at det skal bli spenning? # Spolen, i et magnetfelt # Lampa|Batteriet|Ledningen ut til huset # Bevegelse i magnetfelt gir induksjon. I store kraftverk er det ofte magneten som går rundt inne i spolene. # Hvilken del ligger mellom magnetpolene? # gen
 2 # Hvorfor blir mobilladeren litt varm? # Noe energi går tapt når AC blir til DC # Den varmer opp batteriet med vilje for å lade raskere | Strømmen slites når den går gjennom en kabel | Den tar varme fra rommet for å lade mobilen # Ingen omforming har virkningsgrad på 100 %.
-2 # Hvilket ord passer: «Spenningen måtte vært 230 V likestrøm for å gi like mye varme»? # Effektivverdi # Toppverdi|Frekvens|Periode # Derfor kan vi regne P = U · I med 230 V, selv om spenningen varierer.
+2 # Hva kaller vi verdien på 230 V, når spenningen egentlig varierer? # Effektivverdi # Toppverdi|Frekvens|Periode # 230 V likespenning ville gitt like mye varme. Derfor kan vi bruke 230 V når vi regner ut effekt.
 23 # Hvilken energikilde i tabellen utnytter mest av energien den får inn? # Vannkraft # Vindkraft|Solceller|Kullkraft # Omtrent 90 % av energien i vannet blir til strøm. # Finn det høyeste tallet. # virk
 3 # Hvorfor virker ikke en transformator med likestrøm? # Magnetfeltet må endre seg hele tiden # Likestrøm er for svak til å gå gjennom kobber | Likestrøm finnes bare i batterier | Vindingene smelter når strømmen ikke snur # Spenning blir bare indusert når feltet endrer seg. Med likestrøm står feltet stille.
 3 # Hvorfor lager solceller likestrøm? # Det elektriske feltet i cella sender elektronene én vei # Det er likestrøm i sollyset før det treffer panelet | Solcellene er laget av batterier | Panelene snurrer bare én vei # Grensesjiktet mellom n- og p-laget virker som en enveisdør for elektronene. # Se på grensesjiktet i figuren. # sol
@@ -779,14 +779,14 @@ Størst del av norsk strøm # vannkraft # solkraft|kullkraft|kjernekraft`
 yf({
   id: "lagring", kap: "Elektrisk energi", navn: "Lagre energi til senere", ikon: "🔋", om: "Elektro og datateknologi, og teknologi- og industrifag. Batteri, vannmagasin, hydrogen, varme og fjær.",
   tips: "Hvor mye energi kommer ut igjen, hvor lenge kan den ligge, og hva er faren?",
-  F: { batt: () => F.bilde("ladebatteri", { navn: true }), hyd: () => F.bilde("hydrogenenergi", { navn: true }), sam: () => F.tabell([["Lager", "Ut igjen (omtrent)", "Passer til"], ["Litiumbatteri", "90 %", "timer og døgn"], ["Pumpekraft", "70–80 %", "døgn til sesong"], ["Hydrogen", "rundt en tredel", "tung transport, lang tid"]]) },
+  F: { batt: () => F.bilde("ladebatteri", { navn: true }), hyd: () => F.bilde("hydrogenenergi", { navn: true }), sam: () => F.tabell([["Lager", "Ut igjen (omtrent)", "Passer til"], ["Litiumbatteri", "90 %", "timer og døgn"], ["Pumpekraft", "70–80 %", "døgn til sesong"], ["Hydrogen", "en tredel til halvparten", "tung transport, lang tid"]]) },
   forklar: () => [
     { t: "Strøm må lages i samme øyeblikk som den brukes. Men sola skinner ikke om natta, og vinden tar pauser. Derfor trenger vi **energilagre**. Du har mange rundt deg: batteriet i drillen, varmtvannstanken og fjæra i en klokke." },
     { t: "Et **litiumionbatteri** lagrer energien kjemisk. Når du bruker det, går ionene gjennom væska inni og elektronene gjennom ledningen utenpå. Laderen presser dem tilbake. Trykk på delene.", f: F.bilde("ladebatteri", { utforsk: true }) },
     { t: "Prøv å lade og bruke batteriet i modellen, og følg litiumet. Batterier slites litt for hver runde. De varer lenger når de ikke blir svært varme, og ikke står helt fulle eller helt tomme lenge.", f: F.sim("litiumlading", { ladet: 70, hva: "bruk" }) },
     { t: "**Faren:** Et skadet litiumbatteri kan ta fyr, og brannen er vanskelig å slokke. Bruk riktig lader, lad på et underlag som ikke brenner, og ikke mens du sover. Er batteriet bulkete, hovent eller varmt: Slutt å bruke det, og lever det som **farlig avfall**." },
-    { t: "**Vannkraft med magasin** er Norges største energilager. I et **pumpekraftverk** pumpes vannet opp igjen når det er mye billig strøm. Energien er stillingsenergi: masse ganger 9,81 ganger høyde.", f: F.steg([R`E=m\cdot g\cdot h`, R`E=1\,000\,\text{kg}\cdot 9{,}81\,\text{m/s}^2\cdot 367\,\text{m}`, R`E\approx 3{,}6\,\text{MJ}=1\,\text{kWh}`]) },
-    { t: "**Hydrogen** lages ved å dele vann med strøm (elektrolyse). I en brenselcelle blir det til strøm igjen. Omtrent to tredeler av energien går tapt på veien, men hydrogen kan passe der batterier blir for tunge. Gassen er svært brennbar, så den krever egne regler og opplæring.", f: F.bilde("hydrogenenergi", { utforsk: true }) },
+    { t: "**Vannkraft med magasin** er Norges største energilager. I et **pumpekraftverk** pumpes vannet opp igjen når det er mye billig strøm. Energien er stillingsenergi. Regnestykket viser 1 000 kg vann som er løftet 367 m.", f: F.steg([R`E=m\cdot g\cdot h`, R`E=1\,000\cdot 9{,}81\cdot 367`, R`E\approx 3{,}6\,\text{MJ}=1\,\text{kWh}`]) },
+    { t: "**Hydrogen** lages ved å dele vann med strøm (elektrolyse). I en brenselcelle blir det til strøm igjen. Mer enn halvparten av energien går ofte tapt på veien, men hydrogen kan passe der batterier blir for tunge. Gassen er svært brennbar, så den krever egne regler og opplæring.", f: F.bilde("hydrogenenergi", { utforsk: true }) },
     { t: "Andre lagre er **varme** (tank, stein, borehull), **trykkluft**, **svinghjul** og **fjærer**. Hvilket som er best, kommer an på bruken. Total virkningsgrad finner du ved å gange virkningsgradene med hverandre.", f: F.steg([R`\eta=0{,}65\cdot 0{,}55`, R`\eta\approx 0{,}36=36\,\%`]) },
     { t: "Batterier trenger blant annet litium, kobber, nikkel og noen ganger kobolt. Utvinning kan skade natur og folk der gruvene er. Derfor er lang levetid, ombruk og **gjenvinning** viktig. Når du vurderer, ta med både det vi sparer og det vi må lage." }
   ],
@@ -967,5 +967,306 @@ Kraft med trykkluft # pneumatikk # hydraulikk|optikk|akustikk
 Halv strøm gir tap som er # en firedel # halvparten|dobbelt|likt
 10 tenner driver 30, farten blir # en tredel # tre ganger så stor|lik|en tidel
 Lavest virkningsgrad # trykkluft # tannhjul|kjede|hydraulikk`
+});
+
+/* ============================== 7. STOFFER I SALONG, SYKEHJEM OG KJØKKEN (helse, frisør/blomster/interiør, mat) ============================== */
+// En fettdråpe i vann med tensider rundt: 1 vann, 2 fett, 3 hodet, 4 halen. navn viser listen under, spor setter spørsmålstegn på en del
+const EMUL = [["vann", "Er polart og blander seg ikke med fett."], ["fett", "Er upolart og samler seg i dråper når det er i vann."], ["hodet på tensidet", "Liker vann og vender derfor utover."], ["halen på tensidet", "Liker fett og stikker derfor inn i dråpen."]];
+const emul = ({ navn = true, spor = -1 } = {}) => {
+  let ut = `<rect x="10" y="6" width="300" height="168" rx="12" fill="#cfe8fb" stroke="#1d1a2f" stroke-width="1.5"/><circle cx="160" cy="90" r="52" fill="#ffd977" stroke="#c9962b" stroke-width="2"/>`;
+  for (let i = 0; i < 16; i++) { const v = i * Math.PI / 8 + .2, c = Math.cos(v), s = Math.sin(v), p = d => [160 + c * d, 90 + s * d].map(x => +x.toFixed(1)), [a, b] = p(32), [e, f] = p(58), [g, h] = p(64), q = [160 + c * 46 - s * 5, 90 + s * 46 + c * 5].map(x => +x.toFixed(1)); ut += `<path d="M${a} ${b}Q${q[0]} ${q[1]} ${e} ${f}" fill="none" stroke="#8a4b12" stroke-width="3" stroke-linecap="round"/><circle cx="${g}" cy="${h}" r="7.5" fill="#2f6fd6" stroke="#1d1a2f" stroke-width="1.5"/>`; }
+  const m = [[40, 34], [160, 90], [280, 34], [280, 146]], til = [null, null, [215, 57], [197, 109]];
+  m.forEach((a, i) => { if (til[i]) ut += F.linje(a[0], a[1], til[i][0], til[i][1], { b: 1.6 }); });
+  m.forEach((a, i) => { ut += `<circle cx="${a[0]}" cy="${a[1]}" r="12" fill="${i === spor ? "#ff8a5c" : "#fff"}" stroke="#1d1a2f" stroke-width="1.5"/><text x="${a[0]}" y="${a[1] + 5}" font-size="15" font-weight="800" text-anchor="middle" fill="#1d1a2f">${i === spor ? "?" : i + 1}</text>`; });
+  if (navn) EMUL.forEach((v, i) => { ut += F.tx(i % 2 ? 130 : 14, 198 + (i >> 1) * 20, `${i + 1} ${v[0]}`, { s: 14, a: "start" }); });
+  return F.svg(320, navn ? 228 : 180, ut, { alt: "En dråpe i vann med mange små molekyler rundt. Hvert molekyl har et hode ute i vannet og en hale inne i dråpen" + (navn ? ": " + EMUL.map(v => v[0]).join(", ") : ""), maks: 420 });
+};
+const PROG7 = "Helse- og oppvekstfag, frisør, blomster, interiør og eksponeringsdesign, og restaurant- og matfag.";
+
+yf({
+  id: "stoffer", kap: "Stoffer i salong, sykehjem og kjøkken", navn: "Stoffer som reagerer", ikon: "🧴", om: PROG7 + " Såpe, hår, mat og blomster: Hva skjer med stoffene?",
+  tips: "Er stoffet det samme etterpå, eller har det blitt et nytt?",
+  F: { em: () => emul(), pr: () => F.bilde("proteinstruktur", { navn: true }), bl: () => F.bilde("blanding", { navn: true }), egg: () => F.tabell([["Temperatur", "Hva skjer i egget"], ["62–65 °C", "hviten begynner å stivne"], ["65–70 °C", "plommen blir tykk og stivner"], ["over 80 °C", "hviten blir fast og litt gummiaktig"]]) },
+  forklar: () => [
+    { t: "Shampo, hårfarge, egg, melk, håndsprit og blomsternæring er **stoffer** med egenskaper du kan lære å bruke. Vet du hva som skjer, kan du velge riktig produkt, unngå skader og forklare det for en kunde eller en pasient." },
+    { t: "Først to typer endringer. Ved en **fysisk endring** er stoffet det samme: Smør smelter, og salt løser seg i vann. Ved en **kjemisk reaksjon** blir det nye stoffer: Brødskorpa blir brun, og hårfarge utvikler farge. Kan du få tilbake det du startet med, er det ofte fysisk." },
+    { t: "**Såpe** virker fordi den består av **tensider**. Hvert molekyl har et hode som liker vann, og en hale som liker fett. Halene går inn i fettdråpen, og da kan vannet skylle den bort. Det samme skjer i majones, der stoffer i eggeplommen holder oljedråpene fra hverandre. En slik blanding heter en **emulsjon**.", f: emul() },
+    { t: "**Proteiner** er lange kjeder som er foldet. Varme, syre eller alkohol kan ødelegge foldingen. Det heter **denaturering**. Da blir egget fast, og kjøttet endrer farge. Alkoholen i håndsprit gjør det samme med proteinene i mikrobene. Trykk på nivåene.", f: F.bilde("proteinstruktur", { utforsk: true }) },
+    { t: "**Hår** er laget av proteinet keratin. Kjedene holdes sammen av hydrogenbindinger, som brytes av vann og varme, og av sterke **svovelbroer**. Derfor varer en føn til neste vask, mens en permanent varer lenge: Den bryter svovelbroene og bygger dem opp igjen i ny form.", f: F.flyt(["Permanentvæska bryter svovelbroer", "Håret formes på spoler", "Fikseringen lager nye svovelbroer", "Håret beholder formen"], { d: 0 }) },
+    { t: "**Enzymer** er proteiner som får reaksjoner til å gå fortere. De finnes i mel, kjøtt, frukt og i kroppen. Prøv modellen: Litt varme gir fart, men for mye varme ødelegger enzymet. Derfor stivner ikke gelatin med rå ananas, for enzymene der bryter ned proteinet.", f: F.sim("enzymfart", { temp: 20, ph: 7, enzym: "amylase" }) },
+    { t: "**Bruning** skjer når proteiner og sukker reagerer ved høy temperatur, ofte over 140 °C. Det gir farge og smak på brød og stekt kjøtt. Vannet må bort først, derfor tørker vi av kjøttet før steking. Blir det svart, er det brent, og da dannes det stoffer du ikke bør spise mye av." },
+    { t: "**Snittblomster** lever fortsatt. Et rent, skrått snitt gir vannet vei inn. Blader under vann råtner, og bakterier tetter stilken. Moden frukt gir fra seg gassen **eten** (etylen), som får blomster til å visne fortere. Derfor bør roser ikke stå ved fruktfatet." }
+  ],
+  Q: `
+1 # Hvilket stoff er håret laget av? # Proteinet keratin # Sukker|Fett|Kalk # Hår, negler og det ytterste av huden består mest av keratin.
+1 # Hva skjer med proteinene i et egg når det kokes? # De mister foldingen og blir faste # De blir til sukker|De fordamper|De blir til fett # Det heter denaturering, og egget blir ikke flytende igjen når det kjøles.
+1 # Hvilke av disse er kjemiske reaksjoner? # Et brød blir brunt|En hårfarge utvikler farge # Smør smelter ~ Det er det samme stoffet, bare flytende.|Isbiter tiner # Ved en kjemisk reaksjon dannes det nye stoffer.
+12 # Hvilken del av såpemolekylet stikker inn i fettet? # Halen # Hodet ~ Det liker vann og vender utover.|Begge deler|Ingen av dem # Halen liker fett, og hodet liker vann. # Hvor er nummer 4? # em
+2 # Hvorfor holder krøller fra krølltang bare til neste vask? # Vann bryter hydrogenbindingene i håret # Krølltangen har fjernet alt proteinet | Håret har vokst ut igjen | Såpen farger håret # Varme og vann påvirker bare de svake bindingene. En permanent endrer de sterke svovelbroene.
+2 # Hva er majones? # En emulsjon av olje i vann # En løsning av olje i eddik|En gass i en væske|Et rent stoff # Små dråper av olje er spredt i eddik og eggeplomme. Stoffer i plommen hindrer dråpene i å flyte sammen.
+2 # Hvorfor skal snittblomster ikke stå ved siden av modne epler? # Eplene gir fra seg eten # Eplene tar opp alt vannet|Eplene lager for mye oksygen|Fargen smitter # Eten er et plantehormon som setter fart på modning og visning.
+2 # Hvorfor blir kjøttet brunere når du tørker det før steking? # Vann holder temperaturen nede på 100 °C # Tørt kjøtt har mer farge fra før | Vann gjør stekepanna kald som is | Tørkepapiret avgir farge # Bruning krever ofte over 140 °C. Så lenge det er vann på overflaten, går varmen til å fordampe det.
+23 # Når begynner hviten å stivne? # Ved omtrent 62–65 °C # Ved omtrent 40 °C|Først ved 100 °C|Ved romtemperatur # Derfor kan et egg bli mykt og kremete ved lav temperatur over tid. # Se på den første raden. # egg
+3 # Hvorfor kan ikke et stekt egg bli rått igjen? # Proteinene har foldet seg ut og hengt seg sammen på en ny måte # Skallet er borte | Det er blitt for kaldt | Vannet er blitt til fett # Endringen er så stor at den ikke går tilbake av seg selv.
+3 # Hvorfor stivner ikke gelé av gelatin når du bruker rå ananas? # Enzymer i ananasen bryter ned gelatinen # Ananas er for tung til å flyte|Ananas inneholder for lite vann|Gelatin tåler ikke gult # Gelatin er protein. Bruker du hermetisk ananas, virker det, for varmen har ødelagt enzymene.
+3 # En bris fra vinduet får varmebølgene til å falle ut på en fuktig dag. Hva skjer i håret? # Vanndamp bryter de svake bindingene # Svovelbroene brytes av vinden|Keratinet fordamper|Håret slutter å vokse # Hydrogenbindinger brytes lett av vann, også av vann i lufta.
+3 # Hva er forskjellen på å **løse** sukker og å **karamellisere** det? # Det første er en blanding, det andre lager nye stoffer # Det er to ord for det samme | Karamell er bare sukker uten vann | Når sukker løses, blir det til salt # Løst sukker kan du få tilbake ved å dampe bort vannet. Karamell har ny farge, lukt og smak.
+34 # Hvorfor hjelper bare vann dårlig når gulvet er fett? # Vann er polart og fett er upolart # Vannet er for kaldt til å renne|Fett er tyngre enn vann|Vann har for høy pH # Et tensid har én ende for hvert av stoffene, så det kan binde dem sammen.
+4 # En kunde sier at sprit alltid er bedre enn såpe. Når er såpe og vann best? # Når hendene er synlig skitne # Når hendene er helt rene|Når du har dårlig tid|Når det er kaldt ute # Sprit løser ikke opp skitt. Ved omgangssyke er grundig vask også bedre dokumentert.
+4 # Hvorfor brukes 70–85 % alkohol til hånddesinfeksjon, og ikke 100 %? # Litt vann hjelper alkoholen med å ødelegge proteinene # 100 % alkohol er for tykk til å smøre utover | Vannet dreper bakteriene alene | 100 % alkohol har ingen lukt # Ren alkohol fordamper raskt og virker dårligere på proteinene. Produktet skal ha dokumentert effekt.
+4 # Kjøtt som har ligget lenge i sitronsaft, blir hvitt og fast uten varme. Er det trygt å spise? # Ikke nødvendigvis, for syren dreper ikke alle bakterier # Ja, for hvitt kjøtt er alltid ferdig stekt | Ja, for sitron gjør all mat steril | Nei, for sitron er giftig sammen med kjøtt # Syre denaturerer proteiner, akkurat som varme. Men farge og fasthet sier ikke om mikrobene er døde.
+45 # En hårfarge utvikler farge når to produkter blandes. Hvorfor må blandingen brukes med en gang? # Reaksjonen er i gang og kan ikke settes på pause # Fargen blir usynlig i lys | Blandingen blir for kald | Oppskriften gjelder bare én dag # Det lages også gass i mange slike blandinger, så rester skal aldri oppbevares i en tett flaske.
+5 # Majonesen «skiller seg» og blir tynn. Hva har trolig skjedd? # Oljedråpene har rent sammen # Eggene er blitt til olje|Eddiken har fordampet|Proteinene er blitt til sukker # Oljen ble nok tilsatt for fort. Begynn på nytt med en plomme, og rør inn den skilte massen litt etter litt.
+5 # To vaser har like roser. Vann A skiftes hver dag, vann B aldri. B visner først. Hva er den beste forklaringen? # Bakterier i B har tettet stilkene, så vannet ikke kommer opp # B har fått for mye vann, og rosene har druknet i det | A har fått mer sol fordi vannet er klart og friskt | B hadde trolig for lite farge i bladene fra starten av # For å være sikker bør begge stå på samme sted og ha like mange roser.
+5 # En fiskerett skal være mør og hel. Hvorfor er 50–60 °C i kjernen bedre enn 90 °C for smaken? # Ved 90 °C trekker proteinene seg sammen og presser ut vannet # Ved 90 °C blir fisken rå igjen | Ved 50 °C fordamper alt fettet | Ved 90 °C blir proteinet til stivelse # Fisk til friske folk kan ha lavere kjernetemperatur, men på sykehjem og til gravide er kravene strengere: Varm den godt gjennom.`,
+  P: `
+1 # Såpe har én ende som liker vann, og én som liker fett. # Såpe er et rent fett.
+1 # Koking gjør at proteinene i egg denaturerer. # Koking gjør at proteinene i egg blir til vann.
+2 # Når smør smelter, er det samme stoff. # Når smør smelter, blir det et nytt stoff.
+2 # Permanent endrer svovelbroene i håret. # Permanent endrer bare fargen på håret.
+3 # Enzymer blir ødelagt av sterk varme. # Enzymer virker bedre jo varmere det blir.
+3 # Moden frukt gir fra seg eten. # Moden frukt holder snittblomster friske lenger.
+4 # Farge og fasthet er ikke bevis for at maten er trygg. # Er maten hvit og fast, er alle bakterier døde.
+4 # Hårfarge er en kjemisk reaksjon som må få riktig tid. # Dobbelt så lang tid med hårfarge gir alltid et bedre resultat.
+5 # Vil du sammenligne to produkter, må resten være likt. # Du kan sammenligne to produkter selv om alt er ulikt.`,
+  B: `
+1 # tensid # stoff med én ende som liker vann, og én som liker fett # =
+1 # keratin # proteinet i hår, hud og negler # =
+2 # denaturering # at et protein mister foldingen sin # =
+2 # emulsjon # små dråper av en væske spredt i en annen # =
+3 # enzym # protein som får en reaksjon til å gå fortere # =
+3 # svovelbro # sterk binding mellom to proteinkjeder i håret # =|disulfidbinding
+4 # oksidasjon # reaksjon der et stoff gir fra seg elektroner, ofte til oksygen # =
+4 # etylen # gass fra moden frukt som får blomster til å visne # =|eten`,
+  R: `
+23 # Hva skjer når du vasker fett av hendene? Sett i rekkefølge. # Du fordeler såpen på våte hender | Halene fester seg i fettet | Fettet blir til små dråper | Vannet skyller dråpene bort # Derfor må du gni en stund før du skyller.
+45 # Sett arbeidet med en permanent i rekkefølge. # Sjekk hodebunnen og spør om allergi | Rull håret på spoler | Permanentvæska bryter svovelbroer | Skyll godt | Fikseringen lager nye svovelbroer # Er hodebunnen sår, skal behandlingen utsettes. Følg alltid bruksanvisningen.`,
+  A: `
+12 # Koble produktet til det det gjør. # såpe = løser fett | håndsprit = dreper mange mikrober | gelatin = gjør væske stiv | gjær = lager gass i deigen #
+345 # Koble hendelsen til forklaringen. # egget stivner = proteiner denaturerer | brødskorpa blir brun = protein og sukker reagerer | majonesen holder seg jevn = stoffer i plommen omslutter oljen | rosen visner ved fruktfatet = etylen | geleen med rå ananas er flytende = enzymer bryter ned proteinet #`,
+  Y: `
+23 # Såpe har et hode som liker [vann|fett|luft] og en hale som liker [fett|vann|metall]. # Derfor kan den binde sammen stoffer som ellers skiller seg.
+45 # Varme over omtrent 60 °C får proteiner til å [denaturere|fryse|fordampe]. Et enzym som er blitt ødelagt av varme, virker [ikke lenger|raskere|baklengs]. # Enzymer er proteiner, så de tåler heller ikke for mye varme.`,
+  M: `
+34 # Trykk på setningene som beskriver en **kjemisk reaksjon**. # Sukkeret løser seg i kaffen. | *Karamellen blir brun og bitter. | Gelatinen blir myk i vann. | *Hårfargen blir mørkere mens den virker. # Ny farge, ny lukt eller gass er vanlige tegn på nye stoffer.`,
+  S: [{ g: "123", sp: "Fysisk endring eller kjemisk reaksjon?", k: ["Fysisk", "Kjemisk"], hint: "Er det samme stoff etterpå?", t: `
+0 # Sjokolade smelter
+0 # Håndsprit fordamper
+0 # Salt løses i vann
+0 # Fløte blir pisket til krem # det er luft som blir fanget i fettet
+1 # Brød blir stekt og får skorpe
+1 # Hår blir bleket
+1 # Natron og eddik bruser
+1 # Et eple blir brunt i lufta` },
+    { g: "345", sp: "Hvilken binding eller hvilket stoff er viktigst her?", k: ["Hydrogenbindinger", "Svovelbroer", "Tensider"], hint: "Vann og varme, permanent, eller såpe?", t: `
+0 # Håret krøller seg i fuktig vær
+0 # Rette ut håret med varme
+0 # Føne inn volum
+1 # Permanent krøll
+1 # Kjemisk glatting som varer i måneder
+2 # Fjerne fett fra en stekepanne
+2 # Skylle voks ut av håret
+2 # Holde olje og eddik sammen i en dressing` }],
+  X: [[1234, 1, r => { const k = r.hel(0, 3), a = EMUL.map(v => v[0]); return r.sjanse(.5) ? { type: "valg", sp: "Hva heter delen med spørsmålstegn?", fig: emul({ navn: false, spor: k }), svar: a[k], feil: a.filter((_, i) => i !== k), hint: "Hvilken del er inne i dråpen, og hvilken er ute i vannet?", losning: `**${stor(a[k])}**: ${EMUL[k][1]}` } : { type: "valg", sp: "Hvilken egenskap har delen med spørsmålstegn?", fig: emul({ navn: false, spor: k }), svar: EMUL[k][1], feil: EMUL.filter((_, i) => i !== k).map(v => v[1]), hint: "Finn først ut hva delen heter.", losning: `Det er **${a[k]}**. ${EMUL[k][1]}` }; }],
+    [345, .8, r => { const e = r.av([["amylase", 7, "Amylase finnes i spytt og mel"], ["trypsin", 8, "Trypsin virker i tarmen"]]), v = r.av([15, 20, 60, 65]); return simO("enzymfart", `${e[2]}. Finn en temperatur der enzymet virker så fort det kan.`, { temp: v, ph: e[1], enzym: e[0] }, { temp: 37 }, "fart", 8, "Rundt 37–40 °C går det fortest. Er det varmere enn omtrent 50 °C, blir enzymet ødelagt."); }]],
+  rask: `
+Stoffet i hår og negler # keratin # kalk|sukker|stivelse
+Proteiner mister foldingen # denaturering # fordampning|filtrering|smelting
+Olje i små dråper i vann # emulsjon # legering|gass|krystall
+Smør smelter er en # fysisk endring # kjemisk reaksjon|forbrenning|gjæring
+Får blomster til å visne # eten # oksygen|nitrogen|helium
+Ødelegger enzymer # sterk varme # litt varme|mørke|stillhet`
+});
+
+yf({
+  id: "ph", kap: "Stoffer i salong, sykehjem og kjøkken", navn: "Surt og basisk i arbeidet", ikon: "🍋", om: PROG7 + " pH i hud, hår, rengjøring og mat.",
+  tips: "Under 7 er surt, over 7 er basisk, og ett trinn er ti ganger.",
+  F: { sk: () => F.bilde("phskala", { navn: true }), sb: () => F.bilde("syrebase", { navn: true }), tab: () => F.tabell([["Produkt", "pH"], ["Avkalkingsmiddel", "1–2"], ["Shampo", "5–6"], ["Oppvaskmiddel til hånd", "7–8"], ["Permanentvæske, basisk", "8–9,5"], ["Ovnsrens", "13–14"]]), et: () => F.fare("etsende", { b: 120, alt: "Et rødt og hvitt faremerke" }) },
+  forklar: () => [
+    { t: "**pH** sier hvor surt eller basisk noe er. 7 er nøytralt, lavere er surt, høyere er basisk. Trykk på eksemplene.", f: F.bilde("phskala", { utforsk: true }) },
+    { t: "Skalaen er ikke jevn: **Hvert trinn er ti ganger.** Et middel med pH 2 er ti ganger så surt som et med pH 3, og hundre ganger så surt som et med pH 4. Derfor er små tallforskjeller viktige.", f: F.tabell([["Forskjell i pH", "Så mange ganger surere"], ["1", "10"], ["2", "100"], ["3", "1 000"]]) },
+    { t: "**Huden** er litt sur, omtrent pH 5. Det holder hudbarrieren sterk og gir dårligere forhold for mange bakterier. Vanlig fast såpe er basisk og tørker huden når du vasker deg ofte. Derfor finnes det milde såper med lavere pH, og derfor er håndkrem en del av jobben." },
+    { t: "**Hår** har også lav pH, rundt 4,5–5,5. Basiske produkter får det ytterste laget til å svelle og åpne seg, så farge eller permanentvæske kommer inn. Sure produkter får laget til å legge seg, så håret kjennes glatt." },
+    { t: "I **rengjøring** velger du etter skitten. Kalk, rust og urinstein løses av **sure** midler. Fett og brent mat løses av **basiske** midler. Prøv indikatoren, som skifter farge med pH.", f: F.sim("indikator", { ph: 7, ind: "universal" }) },
+    { t: "**Bland aldri rengjøringsmidler.** Klorholdig middel sammen med syre gir giftig klorgass. Klor sammen med salmiakk gir også giftige gasser. Skjer det likevel: Gå ut i frisk luft, og ring Giftinformasjonen på 22 59 13 00. Ved pustevansker ringer du 113.", f: F.fare("etsende", { b: 120, alt: "Faremerke som viser væske som renner på en hånd og et metallstykke" }) },
+    { t: "**Både** sterke syrer og sterke baser etser. Baser er ekstra farlige for øynene, for de trenger fort inn. Skyll straks med lunkent vann: hud i minst 20 minutter, øyne i minst 15–20 minutter og på vei til lege. Bruk hansker og vernebriller når databladet sier det." },
+    { t: "I **mat** gir syre smak og holdbarhet. Under pH 4,6 kan ikke botulismebakterien vokse og lage gift. Derfor er sylteagurk trygg lenger enn grønnsaker i olje. I baking reagerer natron med syre, for eksempel surmelk, og lager CO₂ som hever.", f: F.bilde("bakepulver", { utforsk: true }) }
+  ],
+  Q: `
+1 # Hva er pH i rent vann? # 7 # 0|14|1 # 7 er nøytralt: verken surt eller basisk.
+1 # Hvilke av disse er sure? # Sitronsaft|Eddik # Salmiakk|Avløpsåpner # De sure har pH under 7. Salmiakk og avløpsåpner er basiske.
+1 # Hva betyr dette faremerket? # Etsende # Brannfarlig|Miljøfarlig|Gass under trykk # Stoffet kan skade hud, øyne og metaller. # Hva skjer med hånda på merket? # et
+12 # Hvilket produkt i tabellen er mest basisk? # Ovnsrens # Avkalkingsmiddel ~ Det er det sureste.|Shampo|Oppvaskmiddel til hånd # pH 13–14 er sterkt basisk og etsende. # Mest basisk har høyest pH. # tab
+2 # Hvilket middel passer best til kalk i kaffetrakteren? # Et surt middel # Et basisk middel ~ Det passer til fett.|Et middel med pH 7|Et middel med fett # Syre reagerer med kalk og løser den opp. Skyll godt etterpå.
+2 # Hvilket middel passer best til brent fett i en stekeovn? # Et basisk middel # Et surt middel|Rent vann|Sitronsaft # Baser bryter ned fett. Bruk hansker, vernebriller og god lufting, og følg etiketten.
+2 # Hva kan skje når klor blandes med et surt rengjøringsmiddel? # Det blir giftig klorgass # Det blir ekstra rent|Det blir vanlig saltvann uten fare|Ingenting # Bland aldri rengjøringsmidler. Skyll godt mellom to ulike produkter.
+2 # Hvorfor blir hendene tørre av mye vask med vanlig såpe? # Såpen fjerner fett og er basisk # Vannet er surt|Såpen lager nye hudceller|Skitten holdt på fuktigheten # Huden er litt sur fra naturen. Bruk mild såpe, tørk godt og smør deg.
+23 # Kaffe har pH 5 på skalaen, og sitron pH 2. Hvor mye surere er sitronen? # 1 000 ganger # 3 ganger ~ Forskjellen er tre trinn, og hvert trinn er ti ganger.|30 ganger|2,5 ganger # 10 · 10 · 10 = 1 000. # Hvert trinn er ti ganger. # sk
+3 # Hvorfor er hårfarge ofte basisk? # Det ytterste hårlaget åpner seg, så fargen slipper inn # Da lukter den bedre | Da trenger du ikke skylle | Fargestoffer finnes bare i basiske planter # Etterpå brukes ofte et surt produkt, som får laget til å legge seg igjen.
+3 # Hvorfor er baser ekstra farlige for øynene? # De trenger raskt inn i vevet # De er alltid varmere enn syrer|De har lavere pH enn syrer|De kan ikke skylles bort # Skyll straks i minst 15–20 minutter, og fortsett på vei til lege.
+3 # Hvorfor holder syltet agurk seg lenge? # Lav pH stopper mange bakterier # Agurken er for hard for bakteriene|Eddiken fjerner alt vannet|Sukker gjør den basisk # Under pH 4,6 kan ikke botulismebakterien lage gift. Salt og sukker hjelper også.
+3 # Du heller 1 dl av en sur løsning med pH 3 i 9 dl rent vann. Hva blir pH omtrent? # 4 # 3|0,3|10 # Løsningen er ti ganger så tynn, altså ett trinn nærmere 7. Dette gjelder for sterke syrer. # Hvor mange ganger tynnere blir den?
+34 # Et avkalkingsmiddel har søplet på et gulv av marmor. Hvorfor blir gulvet matt? # Marmor er kalk og løses av syre # Marmor tåler ikke vann|Syren farger steinen hvit|Marmor er laget av fett # Bruk pH-nøytralt middel på kalkholdig stein. Sjekk alltid materialet først.
+4 # Rekkefølgen i salongen er basisk farge og så sur etterbehandling. Hva er begrunnelsen? # Først åpnes hårlaget, så legges det ned igjen # Syren fjerner fargen som ble satt | Kunden skal kjenne at det svir | Syren gjør håret mer basisk til neste gang # Et lag som ligger ned, gjør at håret holder bedre på fargen og blir blankere.
+4 # Etiketten sier «pH 13». Hvilket utstyr er riktig når du fyller på dunken? # Hansker og vernebriller # Bare bomullshansker|Ingenting, for det er ikke en syre ~ Sterke baser etser like mye.|Bare forkle # Sjekk databladet, avsnitt 8, for hvilken type hansker som tåler stoffet.
+4 # Du skal nøytralisere et lite søl av eddik i en skuff. Hva virker? # Natron # Sitronsaft|Mer eddik|Salt # Natron er svakt basisk. Ved søl av sterke kjemikalier skal du følge databladet og ikke eksperimentere.
+45 # Et sykehjem bytter fra fast såpe til mild såpe med pH 5,5. Hva er den beste grunnen? # Den er nærmere pH i huden, så den tørker mindre # Den dreper alle bakterier på huden | Den er nøytral og virker derfor best | Den gjør at de kan slutte å skylle hendene # Eldre har ofte tynn og tørr hud, så dette er viktig i stell.
+5 # Du måler pH i badebasseng for terapi: 8,2. Målet er 7,2–7,6. Hva må gjøres, og av hvem? # Senke pH, av en som har opplæring # Heve pH, av den som bader|Ingenting, for 8,2 er nøytralt|Tømme i eddik fra kjøkkenet # For høy pH gjør at kloren virker dårligere. Kjemikalier til bassenget skal aldri blandes med hverandre.
+5 # En kollega vil bruke mer og sterkere middel «for å være sikker». Hva er det beste svaret? # Riktig dose er testet, og mer kan skade både deg og overflaten # Ja, for jo sterkere middel, desto renere blir det alltid til slutt | Ja, men bare hvis du blander det med et annet middel først | Nei, for alle midler virker best når de er helt uten virkestoff # For sterkt middel gir rester, slitasje og helsefare. Følg doseringen.
+5 # Kaken med natron ble flat og smakte såpe. Hva manglet trolig? # Noe surt, som surmelk eller yoghurt # Mer natron|Mer salt|Mer vann # Natron må reagere med en syre for å gi nok CO₂. Rester av natron smaker bittert og såpeaktig. Bakepulver har syre fra før.`,
+  P: `
+1 # pH under 7 er surt. # pH under 7 er basisk.
+1 # Rengjøringsmidler skal ikke blandes. # To rengjøringsmidler sammen virker dobbelt så godt.
+2 # Huden er litt sur. # Huden er sterkt basisk.
+2 # Kalk løses av sure midler. # Kalk løses best av basiske midler.
+3 # Ett trinn på pH-skalaen er ti ganger. # Ett trinn på pH-skalaen er dobbelt.
+3 # Sterke baser etser. # Bare syrer kan etse.
+4 # Basiske produkter åpner hårets ytterste lag. # Sure produkter åpner hårets ytterste lag mest.
+4 # Marmor tåler ikke syre. # Marmor bør avkalkes med eddik.
+5 # Riktig dose og tid er tryggere enn sterkere middel. # Sterkere middel er alltid tryggere fordi det dreper mer.`,
+  B: `
+1 # syre # stoff som gir pH under 7 i vann # =
+1 # base # stoff som gir pH over 7 i vann # =
+2 # nøytral # verken sur eller basisk, pH 7 # =
+2 # indikator # stoff som skifter farge etter pH # =
+3 # nøytralisering # når en syre og en base opphever hverandre # =
+3 # etsende # ødelegger hud og andre materialer ved kontakt # =
+4 # klorgass # giftig gass som kan dannes av klor og syre # =
+4 # hudbarriere # det ytterste laget som holder vann inne og mikrober ute # =`,
+  R: `
+12 # Sett fra **surest** til **mest basisk**. # sitronsaft | kaffe | rent vann | håndsåpe | avløpsåpner # pH er omtrent 2, 5, 7, 9–10 og nesten 14.
+345 # Du får sterkt basisk middel i øyet. Sett i rekkefølge. # Skyll straks med lunkent vann | Ta ut linser hvis det går lett | Fortsett å skylle i 15–20 minutter | Ta med etiketten til lege # Noen andre ringer 113 eller Giftinformasjonen mens du skyller.`,
+  A: `
+12 # Koble stoffet til pH. # sitronsaft = 2 | rent vann = 7 | huden = 5 | salmiakk = 11 | avløpsåpner = 14 #
+345 # Koble problemet til løsningen. # kalk i dusjen = surt middel | brent fett = basisk middel | marmorgulv = nøytralt middel | flatt hår etter farging = surt etterprodukt | tørre hender = mild såpe og krem #`,
+  Y: `
+23 # Klor og [syre|vann|olje] gir giftig [klorgass|oksygen|damp uten fare]. Da skal du gå ut i frisk luft. # Etiketten på klorholdige midler advarer mot dette.
+45 # En løsning med pH 9 er [100|2|20] ganger mer basisk enn en med pH 7. Fortynner du den, blir pH [lavere|høyere|den samme]. # To trinn er 10 · 10. Fortynning med vann trekker pH mot 7.`,
+  M: `
+34 # Trykk på det som er **feil bruk**. # Han luftet godt mens han vasket ovnen. | *Hun helte klor oppi avkalkeren. | De brukte briller da de fylte på. | *Han helte resten over i en brusflaske. # Blanding kan gi giftig gass. Kjemikalier i matemballasje fører til forgiftninger.`,
+  S: [{ g: "123", sp: "Surt eller basisk?", k: ["Surt", "Basisk"], hint: "Tenk på smak, lukt og hva det brukes til.", t: `
+0 # Eddik
+0 # Sitronsaft
+0 # Cola
+0 # Avkalkingsmiddel
+1 # Ovnsrens
+1 # Natron i vann
+1 # Salmiakk
+1 # Avløpsåpner` },
+    { g: "345", sp: "Hvilken type middel passer til jobben?", k: ["Surt", "Nøytralt", "Basisk"], hint: "Kalk, ømfintlig flate eller fett?", t: `
+0 # Kalk på en dusjvegg av glass
+0 # Urinstein i et toalett
+0 # Belegg i vannkokeren
+1 # Daglig vask av marmorgulv
+1 # Vask av hud som er tørr
+2 # Fett på en stekeplate
+2 # Fettbelegg i avtrekksvifta
+2 # Innbrent mat i en gryte` }],
+  X: [[12, .7, paaBilde("syrebase", ["sitron", "eddik", "sape", "natron", "salmiakk", "avlop"])], [123, .4, paaBilde("bakepulver")],
+    [2345, .9, r => { const a = r.hel(1, 6), d = r.hel(1, 4), b = a + d, x = 10 ** d; if (r.sjanse(.5)) return regn1(`Løsning A har pH ${a}, og løsning B har pH ${b}. Hvor mange ganger så sur er A?`, x, "ganger", [R`${b}-${a}=${d}`, R`10^{${d}}=${tall(x)}`], { eks: true, feil: d > 1 ? [[10 * d, "Hvert trinn er ti ganger, så du må **gange** ti med seg selv."], [d, "Det er antall trinn. Hvert trinn er ti ganger."]] : [[d, "Det er antall trinn. Hvert trinn er ti ganger."]] }); return { type: "tall", sp: `En sterk syre har pH ${a}. Den blir fortynnet ${tall(x)} ganger med vann. Hva blir pH?`, svar: b, hvis: { [String(a - d)]: "Fortynning gjør løsningen **mindre** sur, så pH øker." }, hint: "Hver tier flytter pH ett trinn.", losning: [st(`${tall(x)} er ${d === 1 ? "én tier" : `${d} tiere ganget sammen`}, så pH øker med ${d}.`, R`\text{pH}=${a}+${d}=${b}`)] }; }]],
+  rask: `
+pH 7 er # nøytralt # surt|basisk|etsende
+pH 2 er # surt # basisk|nøytralt|mildt
+Kalk løses av # syre # fett|sprit|base
+Brent fett løses av # base # syre|kaldt vann|salt
+Ett trinn i pH er # ti ganger # to ganger|én prosent|hundre ganger
+Klor og syre gir # giftig gass # rent vann|såpe|mer skum`
+});
+
+yf({
+  id: "blanding", kap: "Stoffer i salong, sykehjem og kjøkken", navn: "Blandingsforhold og styrke", ikon: "🥄", om: PROG7 + " Fortynning, prosent og riktig dose.",
+  tips: "Hvor mange deler er det til sammen?",
+  F: { et: () => F.tabell([["Bruk", "Dose per 5 liter vann"], ["Daglig vask", "25 ml"], ["Grovvask", "50 ml"], ["Kantinegulv med fett", "100 ml"]]), lo: () => F.bilde("losning", { navn: true }), sl: () => F.tabell([["Temperatur", "Salt i 1 dl vann", "Sukker i 1 dl vann"], ["0 °C", "36 g", "179 g"], ["20 °C", "36 g", "204 g"], ["80 °C", "38 g", "362 g"]]) },
+  forklar: () => [
+    { t: "Riktig blanding er forskjellen på et pent resultat og en skade. Hårfarge, rengjøringsmiddel, saltlake, kraft og fargestoff følger alle de samme reglene. **Etiketten bestemmer**, og matematikken hjelper deg å treffe." },
+    { t: "**1 : 4** leses «en til fire»: 1 del konsentrat og 4 deler vann. Det blir **5 deler** til sammen. En vanlig feil er å dele på 4.", f: F.steg([R`1+4=5`, R`\frac{10\,\text{L}}{5}=2\,\text{L konsentrat}`, R`4\cdot 2\,\text{L}=8\,\text{L vann}`]) },
+    { t: "**Masseprosent** er hvor mange gram stoff det er i 100 gram ferdig blanding. Husk å regne med stoffet i totalen. 50 g salt i 950 g vann er 1 000 g lake.", f: F.steg([R`\frac{50\,\text{g}}{1\,000\,\text{g}}=0{,}05`, R`0{,}05=5\,\%`]) },
+    { t: "Når du **fortynner**, er mengden stoff den samme, men den er i et større volum. Styrken ganger volumet er derfor lik før og etter.", f: F.steg([R`c_1\cdot V_1=c_2\cdot V_2`, R`6\,\%\cdot 50\,\text{mL}=c_2\cdot 100\,\text{mL}`, R`c_2=3\,\%`]) },
+    { t: "En væske kan bare løse en viss mengde. Når ikke mer løses, er den **mettet**. Som regel løses mer når det er varmt. Trykk på delene i saltvannet.", f: F.bilde("losning", { utforsk: true }) },
+    { t: "Forskjellen på salt og sukker er stor. Salt løses nesten like godt i kaldt og varmt vann. Sukker løses mye bedre i varmt. Derfor lages sukkerlake ved oppvarming.", f: F.tabell([["Temperatur", "Salt i 1 dl vann", "Sukker i 1 dl vann"], ["0 °C", "36 g", "179 g"], ["20 °C", "36 g", "204 g"], ["80 °C", "38 g", "362 g"]]) },
+    { t: "**Sterkere er ikke bedre.** For mye middel gir rester på gulvet, irriterte luftveier og unødvendige utslipp. For lite kan gjøre at desinfeksjonen ikke virker. Tiden stoffet får virke, er like viktig som styrken." },
+    { t: "Trygg blanding: Les etiketten, ta på verneutstyr, mål i stedet for å gjette, hell **konsentrat i vann** (ikke omvendt), og merk flasken med innhold og dato. Medisiner blandes bare av dem som har opplæring og fullmakt, og de dobbeltsjekker." }
+  ],
+  Q: `
+1 # Et middel skal blandes 1 : 9. Hvor mange deler blir det til sammen? # 10 # 9 ~ Du må regne med konsentratet også.|8|19 # 1 del konsentrat og 9 deler vann er 10 deler.
+1 # Hva skal alltid stå på en flaske du har blandet? # Innhold og dato # Bare navnet ditt|Bare fargen|Ingenting hvis du husker det # Umerkede flasker fører til feilbruk og forgiftning. Farlige stoffer må også ha faremerker.
+1 # Hva betyr det at en løsning er **mettet**? # Det løses ikke mer stoff i den # Den er for varm til å brukes|Den er tom for vann|Den er blitt gammel # Heller du oppi mer, blir det liggende på bunnen.
+12 # Hvor mye middel trengs til daglig vask i 10 liter vann? # 50 ml # 25 ml ~ Det er til 5 liter.|100 ml|250 ml # 25 ml per 5 liter blir 50 ml til 10 liter. # Tabellen gjelder 5 liter. # et
+2 # Du skal lage 6 dl saft i forholdet 1 : 5. Hvor mye konsentrat trengs? # 1 dl # 1,2 dl ~ Du delte på 5, men det er 6 deler.|5 dl|0,5 dl # 1 + 5 = 6 deler, og 6 dl : 6 = 1 dl.
+2 # Hva skjer med styrken når du dobler mengden vann i en løsning, slik at volumet blir dobbelt? # Den blir halvert # Den blir doblet|Den blir den samme|Den blir null # Like mye stoff i dobbelt så stort volum.
+2 # Hvor mye salt løser seg i 1 dl vann på 20 °C? # 36 g # 204 g ~ Det er sukker.|100 g|3,6 g # Mer enn det blir liggende på bunnen. # Finn raden for 20 °C. # sl
+2 # Hva er riktig når du fortynner et etsende konsentrat? # Helle konsentratet i vannet # Helle vannet i konsentratet ~ Da kan det koke og sprute.|Helle begge deler samtidig fra høyden|Smake på det for å sjekke styrken # Det gir mye varme når sterke stoffer møter vann. Mye vann tar imot varmen.
+23 # En saltlake har 100 g salt og 900 g vann. Hva er masseprosenten? # 10 % # 11 % ~ Da delte du på vannet, ikke på hele laken.|9 %|90 % # 100 : 1 000 = 0,10.
+3 # Hvorfor må desinfeksjonsmiddel ha riktig **virketid**? # Det tar tid å ødelegge mikrobene # Det må få farge før det virker|Vannet må bli kaldt|Da rekker det å lukte godt # Tørkes det av for fort, overlever mange mikrober. Tiden står på etiketten.
+3 # Hvorfor lages sukkerlake på varmt vann? # Mer sukker løses når vannet er varmt # Varmt vann er søtere|Sukker finnes bare i varmt vann|Kaldt vann ødelegger sukkeret # Molekylene beveger seg raskere og river krystallene fra hverandre.
+3 # Hvorfor går saltet i saltvann ikke bort når du ikke kan se det? # Ionene er spredt mellom vannmolekylene # Saltet er blitt til vann|Saltet har fordampet|Saltet er blitt til sukker # Smaken er der, og damper du bort vannet, kommer krystallene tilbake. # Se hva vannmolekylene gjør med krystallen. # lo
+3 # En hårfarge blandes 1 : 1 med 6 % hydrogenperoksid. Hvorfor blir blandingen 3 %? # Samme mengde peroksid er i dobbelt så mye blanding # Halvparten av peroksidet fordamper|Fargen spiser 3 %|Peroksid blir svakere av lys # 6 % · 1 del = c · 2 deler, så c = 3 %.
+34 # Du har et konsentrat som skal brukes 1 : 49. Hvor mye trengs til 5 liter ferdig blanding? # 100 ml # 1 dl vann og resten middel|49 ml|10 ml # 50 deler: 5 000 ml : 50 = 100 ml.
+4 # En renholder bruker dobbel dose for å bli raskere ferdig. Hva er den viktigste ulempen? # Rester gjør gulvet glatt, og lufta blir verre å puste i # Gulvet blir for rent til å gå på | Vannet blir varmere og kan gi brannsår | Det tar alltid dobbelt så lang tid å tørke # Riktig dose er billigere, tryggere og bedre for miljøet.
+4 # En kokk skal lage 2 kg lake med 6 % salt. Hvor mye salt og vann? # 120 g salt og 1 880 g vann # 60 g salt og 1 940 g vann|120 g salt og 2 000 g vann ~ Da blir laken mer enn 2 kg og litt svakere.|600 g salt og 1 400 g vann # 0,06 · 2 000 g = 120 g. Resten er vann.
+4 # Hvorfor er det tryggere å bruke doseringspumpe enn øyemål? # Dosen blir lik hver gang # Pumpa gjør middelet sterkere|Øyemål er forbudt i alle yrker|Da trenger du ikke lese etiketten # Lik dose gir likt resultat og mindre søl på huden. Pumpa må også sjekkes av og til.
+45 # Saltvann til skylling skal ha 9 g salt per liter. En student løser 9 g i 250 ml. Hvor mange ganger for sterk er løsningen? # 4 ganger # 2,5 ganger|Riktig styrke|9 ganger # 1 000 : 250 = 4. På sykehjem brukes ferdig, steril saltvannsløsning til sår.
+5 # To kolleger blander 1 : 3. A tar 1 L konsentrat og 3 L vann. B tar 1 L konsentrat og fyller vann opp til 3 L. Hvem gjør rett? # A, og B får for sterk blanding # B, og A får for svak blanding|Begge gjør rett|Ingen av dem # B har 1 L av 3, altså en tredel. A har 1 av 4, altså en firedel.
+5 # Etiketten sier «2 % løsning». Du har brukt 1 dl konsentrat i 5 L vann. Er det riktig? # Omtrent, for 0,1 L av 5,1 L er nesten 2 % # Nei, for da skulle det vært hele 2 L konsentrat i bøtta | Nei, for det blir 20 % konsentrat når du regner det ut | Ja, for all blanding blir 2 % når du bruker et litermål # 0,1 : 5,1 ≈ 0,0196. I praksis er det nært nok for vanlig rengjøring.
+5 # En resept på fargeblanding til 60 g er 1 : 2. Håret er langt, så du trenger 90 g. Hva gjør du? # 30 g farge og 60 g fremkaller # 30 g farge og 90 g fremkaller|45 g av hver|20 g farge og 70 g fremkaller # 1 + 2 = 3 deler, og 90 : 3 = 30 g. Forholdet må være det samme.`,
+  P: `
+1 # 1 : 3 betyr 4 deler til sammen. # 1 : 3 betyr 3 deler til sammen.
+1 # Konsentrat skal i vann. # Vann skal i konsentrat.
+2 # Mer vann gir svakere løsning. # Mer vann gir sterkere løsning.
+2 # Varmt vann løser mer sukker enn kaldt. # Kaldt vann løser mest sukker.
+3 # I masseprosent deler du på hele blandingen. # I masseprosent deler du bare på vannet.
+3 # Stoffmengden er lik før og etter fortynning. # Noe av stoffet forsvinner når du fortynner.
+4 # For lite middel kan gjøre at desinfeksjonen ikke virker. # Virketiden er uviktig så lenge middelet er sterkt.
+4 # Riktig dose sparer både helse, miljø og penger. # Dobbel dose er en lur forsikring.
+5 # 1 L konsentrat fylt opp til 3 L er forholdet 1 : 2. # 1 L konsentrat fylt opp til 3 L er forholdet 1 : 3.`,
+  B: `
+1 # konsentrat # sterk væske som skal tynnes ut før bruk # =
+1 # løsning # jevn blanding der et stoff er løst i et annet # =
+2 # mettet # når det ikke løses mer stoff # =
+2 # fortynning # å gjøre en løsning svakere med mer væske # =
+3 # masseprosent # gram stoff per 100 gram blanding # =
+3 # virketid # tiden et middel må få ligge på # =|virketiden
+4 # løselighet # hvor mye av et stoff som kan løses # =
+4 # heterogen # blanding der du kan se de ulike delene # =`,
+  R: `
+12 # Sett arbeidet i rekkefølge når du blander et middel. # Les etiketten | Ta på hansker og briller | Mål opp vannet | Hell konsentratet i vannet | Merk flasken # Mål opp i stedet for å gjette, og sett konsentratet tilbake med en gang.
+345 # Sett løsningene fra **svakest** til **sterkest**. # 5 g salt i 995 g vann | 20 g salt i 980 g vann | 50 g salt i 450 g vann | 200 g salt i 800 g vann # 0,5 %, 2 %, 10 % og 20 %.`,
+  A: `
+12 # Koble forholdet til antall deler. # 1 : 1 = 2 deler | 1 : 4 = 5 deler | 1 : 9 = 10 deler | 1 : 19 = 20 deler | 2 : 5 = 7 deler #
+345 # Koble blandingen til styrken. # 1 : 1 = 50 % | 1 : 3 = 25 % | 1 : 4 = 20 % | 1 : 9 = 10 % | 1 : 99 = 1 % #`,
+  Y: `
+23 # Et middel skal blandes 1 : 4 til 5 liter. Da trenger du [1 L|1,25 L|4 L] konsentrat og [4 L|5 L|1 L] vann. # Fem deler til sammen, og én liter i hver del.
+45 # 20 g salt i 380 g vann gir [5 %|5,3 %|20 %]. Fordobler du hele blandingen med rent vann, blir det [2,5 %|10 %|5 %]. # 20 : 400 = 0,05. Dobbelt så stor masse gir halv styrke.`,
+  M: `
+34 # Trykk på setningene med **feil** i utregningen eller bruken. # 1 : 1 gir halv styrke. | *1 : 4 av 10 L krever 2,5 L konsentrat. | 5 g i 100 g blanding er 5 %. | *Jeg tar litt ekstra så det virker bedre. # 1 : 4 er fem deler, så 10 L krever 2 L. Dosen på etiketten er den som er testet.`,
+  S: [{ g: "123", sp: "Løsning eller blanding der du kan se delene?", k: ["Løsning", "Ser delene"], hint: "Er det likt overalt?", t: `
+0 # Sukker i varm te
+0 # Saltvann
+0 # Saft og vann
+0 # Eddik (syre i vann)
+1 # Olje og vann
+1 # Salat med dressing
+1 # Sand i vann
+1 # Suppe med grønnsaker` },
+    { g: "345", sp: "Er styrken under 5 %, akkurat 5 % eller over 5 %?", k: ["Under", "Akkurat", "Over"], hint: "Del på hele blandingen.", t: `
+0 # 2 g i 100 g blanding
+0 # 5 ml i 1 liter blanding
+0 # Forholdet 1 : 99
+1 # 50 g i 1 kg blanding
+1 # Forholdet 1 : 19
+1 # 5 g salt og 95 g vann
+2 # Forholdet 1 : 5
+2 # 100 g i 1 kg blanding
+2 # 5 g salt og 45 g vann` }],
+  X: [[1, 1.4, r => { const d = r.av([1, 2, 3, 4, 5, 9]), k = r.av([1, 2, 3, 5]), v = k * d; return r.sjanse(.5) ? regn1(`Forholdet er 1 : ${d}. Du tar ${k} dl konsentrat. Hvor mye vann skal du ha i?`, v, "dl", [R`${d}\cdot ${k}\,\text{dl}=${v}\,\text{dl}`], { eks: true, feil: d > 1 ? [[v + k, "Det er hele blandingen. Vannet er bare sin del."]] : [] }) : regn1(`Forholdet er 1 : ${d}. Du tar ${k} dl konsentrat og riktig mengde vann. Hvor mye blanding får du?`, v + k, "dl", [R`1+${d}=${d + 1}\text{ deler}`, R`${d + 1}\cdot ${k}\,\text{dl}=${v + k}\,\text{dl}`], { eks: true, feil: [[v, "Det er bare vannet. Regn med konsentratet også."]] }); }],
+    [234, 1.6, r => { const d = r.av([1, 2, 3, 4, 7, 9, 19, 49]), x = r.av([10, 20, 25, 50, 100, 200]), t = x * (d + 1), [h, s] = r.av([["Rengjøringsmiddel", "konsentrat"], ["Desinfeksjonsmiddel", "konsentrat"], ["Glassrens", "konsentrat"]]); return regn1(`${h} skal blandes 1 : ${d}. Du skal ha ${tall(t)} ml ferdig blanding. Hvor mye ${s} trengs?`, x, "ml", [R`1+${d}=${d + 1}\text{ deler}`, R`\frac{${tall(t)}\,\text{ml}}{${d + 1}}=${x}\,\text{ml}`], { eks: true, feil: [[t / d, `Du delte på ${d}. Det er ${d + 1} deler til sammen.`]], hint: "Hvor mange deler er det til sammen?" }); }],
+    [345, 1.4, r => { if (r.sjanse(.5)) { const p = r.av([2, 3, 5, 6, 8, 10]), m = r.av([500, 800, 1000, 1500, 2000]), x = p * m / 100; return r.sjanse(.5) ? regn1(`Du skal lage ${tall(m)} g lake med ${p} % salt. Hvor mye salt trengs?`, x, "g", [R`${tall(p / 100)}\cdot ${tall(m)}\,\text{g}=${tall(x)}\,\text{g}`], { eks: true, hint: "Prosenten gjelder hele laken." }) : regn1(`En lake er laget av ${tall(x)} g salt og ${tall(m - x)} g vann. Hva er masseprosenten?`, p, "%", [R`${tall(x)}+${tall(m - x)}=${tall(m)}\,\text{g}`, R`\frac{${tall(x)}}{${tall(m)}}=${tall(p / 100)}=${p}\,\%`], { eks: true, feil: [[+(x / (m - x) * 100).toFixed(2), "Du delte på vannet. Del på hele laken."]] }); } const c = r.av([12, 9, 6, 40, 20]), V = r.av([20, 30, 50, 100]), f = r.av([2, 3, 4, 5]), x = c / f; return regn1(`${V} ml av en ${c} % løsning blir fylt opp til ${V * f} ml med vann. Hvor sterk blir den?`, x, "%", [R`c_2=\frac{c_1\cdot V_1}{V_2}`, R`c_2=\frac{${c}\,\%\cdot ${V}}{${V * f}}=${tall(+x.toFixed(3))}\,\%`], { eks: Number.isInteger(x * 10), feil: [[c * f, "Løsningen blir svakere, ikke sterkere."]] }); }]],
+  rask: `
+1 : 4 er til sammen # 5 deler # 4 deler|3 deler|14 deler
+1 : 1 gir styrken # 50 % # 11 %|100 %|1 %
+10 g i 200 g blanding # 5 % # 10 %|2 %|20 %
+Dobbelt volum gir styrken # halvert # doblet|uendret|firedoblet
+Hell alltid # konsentrat i vann # vann i konsentrat|alt samtidig|fra høyden
+Mer stoff løses ikke # mettet # tynnet|frosset|filtrert`
 });
 }

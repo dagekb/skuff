@@ -825,7 +825,7 @@ lag({
 /* ============================== LYS SOM BØLGER ============================== */
 FIG.ls_farger = () => F.tabell([["Farge", "Bølgelengde (nm)"], ["fiolett", "ca. 380–450"], ["blått", "ca. 450–495"], ["grønt", "ca. 495–570"], ["gult", "ca. 570–590"], ["oransje", "ca. 590–620"], ["rødt", "ca. 620–750"]]);
 FIG.ls_n = () => F.tabell([["Stoff", "Brytningsindeks", "Lysfart (km/s)"], ["vakuum", "1", "300 000"], ["vann", "1,33", "226 000"], ["glass", "1,5", "200 000"], ["diamant", "2,42", "124 000"]]);
-FIG.ls_himmel = () => F.tabell([["Farge", "Bølgelengde", "Spres i lufta"], ["rødt", "700 nm", "1"], ["grønt", "550 nm", "2,6"], ["blått", "450 nm", "5,9"]]);
+FIG.ls_himmel = () => F.tabell([["Farge", "Bølgelengde", "Spredning i lufta (rødt = 1)"], ["rødt", "700 nm", "1"], ["grønt", "550 nm", "2,6"], ["blått", "450 nm", "5,9"]]);
 FIG.ls_dobbel = (l, d, a) => F.sim("dobbeltspalte", { l, d, a }, { bare: [], avlesning: false });
 FIG.ls_bryt = () => F.sim("brytning", { v: 50, fra: "luft", til: "glass" }, { bare: [], avlesning: false });
 FIG.ls_total = () => F.sim("brytning", { v: 60, fra: "glass", til: "luft" }, { bare: [], avlesning: false });

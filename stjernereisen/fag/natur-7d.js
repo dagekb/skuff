@@ -91,7 +91,7 @@ const dataQ = L => (r, n) => {
 /* ============================== JORDA OG DE ANDRE VERDENENE ============================== */
 /* Verdener: nøkkel -> navn, snittemperatur, trykk mot jorda, hva lufta er, vann, tyngde mot jorda */
 const VERD = [["venus", "Venus", 464, 92, "nesten bare karbondioksid", "ikke flytende", .9], ["jorda", "jorda", 15, 1, "nitrogen og oksygen", "flytende hav", 1], ["mars", "Mars", -65, .006, "tynn, med karbondioksid", "is", .38], ["manen", "månen", -20, 0, "nesten ingen", "litt is ved polene", .17], ["merkur", "Merkur", 167, 0, "nesten ingen", "litt is ved polene", .38], ["titan", "Titan (måne ved Saturn)", -179, 1.5, "nitrogen og metan", "is, hardt som stein", .14], ["europa", "Europa (måne ved Jupiter)", -160, 0, "nesten ingen", "is, og trolig hav under", .13]];
-const verdTab = (l, k) => F.tabell([["Verden", ...k.map(x => ["Temperatur", "Lufttrykk", "Luft", "Vann", "Tyngdekraft"][x])], ...l.map(v => [v[1].split(" (")[0].replace(/^./, c => c.toUpperCase()), ...k.map(x => x === 0 ? `${tall(v[2])} °C` : x === 1 ? tall(v[3], 3) : x === 4 ? tall(v[6]) : v[x + 2])])]);
+const verdTab = (l, k) => F.tabell([["Verden", ...k.map(x => ["Temperatur", "Lufttrykk", "Luft", "Vann", "Tyngdekraft"][x])], ...l.map(v => [v[1].split(" (")[0].replace(/^./, c => c.toUpperCase()), ...k.map(x => x === 0 ? `${tall(v[2])} °C` : x === 1 ? String(v[3]).replace(".", ",") : x === 4 ? tall(v[6]) : v[x + 2])])]);
 /* Tenkte planeter: én går bra, og hver av de andre har én ting i veien */
 const FEILP = [["for varm", { t: [140, 390] }, "Vannet koker bort"], ["for kald", { t: [-150, -70] }, "Vannet er frosset"], ["uten luft", { l: "ingen" }, "Uten luft blir ikke vannet på overflaten, og ingenting holder på varmen"], ["for liten", { m: .05, l: "tynn" }, "Planeten er for lett til å holde på lufta"], ["ustabil stjerne", { s: "urolig" }, "Utbrudd fra stjernen kan rive bort lufta"], ["ung stjerne", { s: "kort liv" }, "Stjernen lever for kort til at livet rekker å utvikle seg"]];
 const planetQ = (r, n) => {
@@ -122,13 +122,13 @@ const D7H = [
 5 # Ingen av dem er bekreftet med liv. Hva er den ærligste setningen å skrive? # «Vi vet ikke om det finnes liv andre steder.» # «Det finnes helt sikkert ikke liv noe annet sted.»|«Det er bevist at det finnes liv på mange av dem.»|«Bare jorda kan ha liv, for det har den.» # Vi har ikke sjekket ordentlig ennå. Å ikke ha funnet noe er ikke det samme som at det ikke finnes.` }
 ];
 Object.assign(FIG, {
-  sammen: () => rad([[F.planet("venus", { b: 84, natt: false }), "Venus: 464 °C"], [F.planet("jorda", { b: 84, natt: false }), "jorda: 15 °C"], [F.planet("mars", { b: 60, natt: false }), "Mars: −65 °C"]], 104),
+  sammen: () => rad([[F.planet("venus", { b: 84, natt: false }), "Venus\n464 °C"], [F.planet("jorda", { b: 84, natt: false }), "Jorda\n15 °C"], [F.planet("mars", { b: 60, natt: false }), "Mars\n−65 °C"]], 104),
   maner7: () => F.bilde("jupiter", { utforsk: true }), sone7: () => F.sim("beboelig", { stjerne: "rod", d: 1 }), ekso7: () => F.sim("eksoplanet", { r: 11, p: 4 }), verdt: () => verdTab(VERD.filter(v => ["venus", "jorda", "mars", "manen"].includes(v[0])), [0, 1, 4]), avst7: () => F.bilde("avstander", { navn: true })
 });
 lag({
   id: "nf7-himmellegemer", kap: "Jorda og verdensrommet", navn: "Jorda og de andre verdenene", ikon: "🪐", om: "Hva jorda har, som de andre mangler, og hvordan vi leter videre.",
   forklar: () => [
-    { t: "Tre planeter ble til samtidig av det samme stoffet: Venus, jorda og Mars. Den ene er en stekeovn, den andre er full av liv, og den tredje er en iskald ørken. Hva var det som skilte dem?", f: FIG.sammen() },
+    { t: "Tre planeter ble til omtrent samtidig av det samme stoffet: Venus, jorda og Mars. Den ene er en stekeovn, den andre er full av liv, og den tredje er en iskald ørken. Hva var det som skilte dem?", f: FIG.sammen() },
     { t: "Venus har så mye **karbondioksid** at varmen ikke slipper ut. Mars er liten, og tyngdekraften klarte ikke å holde på lufta. Da forsvant varmen, og vannet frøs. Jorda har passe masse og passe mye av gassene som holder på varmen." },
     { t: "Sammenlign tallene. Lufttrykket er 1 på jorda. Uten nok trykk koker vannet bort, selv når det er kaldt. Derfor kan det ikke være hav på overflaten på Mars i dag. Spor i landskapet viser at det var vann der en gang.", f: FIG.verdt() },
     { t: "En stjerne kan være svakere eller sterkere enn sola. Da flytter **den beboelige sonen** seg. Her er stjernen en rød dverg. Hvor må planeten ligge for at vannet skal være flytende?", f: FIG.sone7() },
@@ -206,5 +206,249 @@ lag({
 4 # varm # den varme stjernen # har den beboelige sonen langt ute` }],
   V: { Q: 3.6 },
   X: [[2.4, 2, 5, planetQ], [1.6, 1, 4, vektQ], [1.2, 2, 4, lystidQ], [1.4, 1, 5, soneQ], [1.2, 4, 5, eksoQ], [1.6, 1, 5, dataQ(D7H)]]
+});
+
+/* ============================== DØGN, MÅNEFASER OG ÅRSTIDER ============================== */
+const MND7 = ["januar", "februar", "mars", "april", "mai", "juni", "juli", "august", "september", "oktober", "november", "desember"];
+/* Hvor mange timer det er lyst den 21. i måneden, regnet ut av breddegrad og helling */
+const lysT = (br, m) => { const d = [21, 52, 80, 111, 141, 172, 202, 233, 264, 294, 325, 355][m], g = Math.PI / 180, dek = Math.asin(Math.sin(23.44 * g) * Math.sin((d - 80) / 365.25 * 2 * Math.PI)), c = (Math.sin(-.833 * g) - Math.sin(br * g) * Math.sin(dek)) / (Math.cos(br * g) * Math.cos(dek)); return c <= -1 ? 24 : c >= 1 ? 0 : Math.round(Math.acos(c) / Math.PI * 24 * 10) / 10; };
+/* Steder: navn, breddegrad (minus er sør), hvor det er */
+const STED7 = [["Tromsø", 69.6, "langt nord"], ["Oslo", 59.9, "i Sør-Norge"], ["Roma", 41.9, "i Italia"], ["Nairobi", -1.3, "midt i Afrika"], ["Cape Town", -33.9, "sør i Afrika"], ["Ushuaia", -54.8, "i Argentina"]];
+/* Linjer i samme graf: [[navn, farge, [tall]], …] */
+const linjer = (xs, L, maks, o = {}) => { const X = i => 44 + i * 270 / (xs.length - 1), Y = v => 172 - v / maks * 150; return F.svg(330, 214, [0, .25, .5, .75, 1].map(q => F.linje(44, Y(maks * q), 314, Y(maks * q), { f: "var(--kant)", b: 1 }) + F.tx(38, Y(maks * q) + 4, tall(maks * q), { s: 11, a: "end" })).join("") + xs.map((x, i) => i % (o.hopp || 1) ? "" : F.tx(X(i), 188, x, { s: 11 })).join("") + L.map(([n, f, l]) => `<path d="${l.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join("")}" fill="none" stroke="${fv(f)}" stroke-width="3" stroke-linejoin="round"/>`).join("") + L.map(([n, f], i) => { const b = 300 / L.length, x = 22 + b * i; return F.linje(x, 204, x + 20, 204, { f: fv(f), b: 4 }) + F.tx(x + 25, 208, n, { s: 12, a: "start" }); }).join("") + (o.y ? F.tx(44, 14, o.y, { s: 11, a: "start" }) : ""), { alt: o.alt || "En graf med flere linjer" }); };
+const KM7 = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"], FARG7 = ["bla", "oransje", "gronn"];
+const lysgraf = (l, navn) => linjer(KM7, l.map((s, i) => [navn[i], FARG7[i], MND7.map((_, m) => lysT(s[1], m))]), 24, { y: "timer med lys", alt: "Tre linjer som viser hvor lenge det er lyst gjennom året på tre steder" });
+const lysQ = (r, n) => {
+  if (n > 2 && r.sjanse(.5)) { const l = r.trekk(STED7, 3), i = r.hel(0, 2); if (l.some((a, x) => l.some((b, y) => y > x && Math.abs(a[1] - b[1]) < 9))) return lysQ(r, n); return { type: "valg", sp: `Grafen viser hvor lenge det er lyst på tre steder. Hvilket sted er linje **${"ABC"[i]}**?`, fig: lysgraf(l, ["A", "B", "C"]), svar: `${l[i][0]}, ${l[i][2]}`, feil: r.trekk(STED7.filter(s => s !== l[i]), 3).map(s => `${s[0]}, ${s[2]}`), losning: `Linje ${"ABC"[i]} ${Math.abs(l[i][1]) < 5 ? "er nesten flat på 12 timer hele året. Slik er det ved ekvator." : l[i][1] < 0 ? "er høyest i desember. Da har den sørlige halvkula sommer." : `er høyest i juni, så stedet ligger på den nordlige halvkula. ${l[i][1] > 66.6 ? "Den når både 24 og 0 timer: midnattssol og mørketid." : "Jo større forskjell mellom sommer og vinter, jo lenger fra ekvator."}`}`, hint: "Se først når på året linja er høyest. Se så hvor stor forskjellen er." }; }
+  const s = r.av(STED7.slice(0, n < 3 ? 3 : 6)), a = r.hel(0, 11), b = r.av([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(q => Math.abs(lysT(s[1], q) - lysT(s[1], a)) > .7)), v = q => lysT(s[1], q); if (b == null) return lysQ(r, n);
+  const m = [...new Set([a, b, r.hel(0, 11), r.hel(0, 11)])].sort((x, y) => x - y), fig = F.tabell([["Måned (den 21.)", "Timer med lys"], ...m.map(q => [MND7[q], tall(v(q))])]), st = Math.max(v(a), v(b)), li = Math.min(v(a), v(b)); return { type: "tall", sp: `Tabellen gjelder **${s[0]}** ${s[2]}. Hvor mange flere timer er det lyst i **${v(a) > v(b) ? MND7[a] : MND7[b]}** enn i **${v(a) > v(b) ? MND7[b] : MND7[a]}**?`, fig, svar: +(st - li).toFixed(1), enhet: "timer", losning: `$${tall(st)}-${tall(li)}=${tall(+(st - li).toFixed(1))}$ timer. ${Math.abs(s[1]) < 5 ? "Nairobi ligger nesten på ekvator, og der er forskjellene bitte små." : "Forskjellen blir større jo lenger fra ekvator du kommer."}`, hint: "Finn de to radene, og trekk fra." };
+};
+/* Årstid på den andre halvkula */
+const halvQ = (r, n) => { const s = r.av(STED7.filter(x => Math.abs(x[1]) > 20)), m = r.av([0, 1, 3, 4, 6, 7, 9, 10]), aar = q => ["vinter", "vår", "sommer", "høst"][Math.floor(((q + 1) % 12) / 3)], her = aar(m), der = s[1] < 0 ? { vinter: "sommer", sommer: "vinter", "vår": "høst", "høst": "vår" }[her] : her; return { type: "valg", sp: `Det er **${MND7[m]}**. Hvilken årstid er det i **${s[0]}**, ${s[2]}?`, svar: stor1(der), feil: ["Vinter", "Vår", "Sommer", "Høst"].filter(q => q !== stor1(der)), losning: s[1] < 0 ? `Når det er ${her} hos oss, er det ${der} på den sørlige halvkula. Da heller den motsatte veien av oss.` : `${s[0]} ligger på den nordlige halvkula, så årstiden er den samme som i Norge.`, hint: "Hvilken side av ekvator ligger stedet på?" }; };
+/* Månen: dager fram eller tilbake til en fase */
+const FASEN = [["nymåne", 0], ["første kvarter", 7.4], ["fullmåne", 14.8], ["siste kvarter", 22.1]];
+const maneQ = (r, n) => {
+  const a = r.av(FASEN), b = r.av(FASEN.filter(x => x !== a)), d = Math.round(((b[1] - a[1]) + 29.5) % 29.5), dag = r.hel(1, 8); if (r.sjanse(.55)) { const s = dag + d; return { type: "tall", sp: `Det var **${a[0]}** den ${dag}. mai. Omtrent hvilken dato er det **${b[0]}** neste gang?`, fig: rad([[F.manefase(a[1], { b: 78 }), a[0]], [F.manefase(b[1], { b: 78 }), b[0]]], 120), svar: s, enhet: ". mai", tol: 1, losning: `Fra ${a[0]} til ${b[0]} går det omtrent ${d} dager. $${dag}+${d}=${s}$. Hele runden tar 29,5 dager, og mellom hver av de fire fasene går det omtrent sju dager.`, hint: "En fjerdedel av måneden er litt over sju dager." }; }
+  const L = [["fullmåne", "omtrent når sola går ned", "midt på natta"], ["nymåne", "omtrent når sola står opp", "midt på dagen"], ["første kvarter", "midt på dagen", "omtrent når sola går ned"]], x = r.av(n < 4 ? L.slice(0, 2) : L), y = r.sjanse(.5); return { type: "valg", sp: `Det er **${x[0]}**. ${y ? "Når kommer den **opp** over horisonten?" : "Når står den **høyest** på himmelen?"}`, fig: F.manefase(FASEN.find(q => q[0] === x[0])[1], { b: 90 }), svar: stor1(y ? x[1] : x[2]), feil: (y ? L.map(q => q[1]) : L.map(q => q[2])).filter(q => q !== (y ? x[1] : x[2])).map(stor1).concat(y ? ["Midt på natta"] : ["Bare når det er overskyet"]).slice(0, 3), losning: x[0] === "fullmåne" ? "Fullmånen står på motsatt side av sola. Når sola går ned, kommer månen opp, og midt på natta står den høyest." : x[0] === "nymåne" ? "Nymånen står i samme retning som sola. Da følger den sola over himmelen, og siden som vender mot oss, er mørk." : "Den voksende halvmånen kommer opp midt på dagen og kan sees på himmelen om ettermiddagen.", hint: "Hvor er sola? Tenk hvilken vei månen ser ut til å stå fra oss." };
+};
+/* Planeter med ulik helling: hva slags årstider? */
+const HELL = [["Jupiter", 3], ["Jorda", 23.4], ["Mars", 25], ["Saturn", 27], ["Neptun", 28], ["Uranus", 98]];
+const hellQ = (r, n) => { const l = r.trekk(HELL, 4).sort((a, b) => a[1] - b[1]), v = r.sjanse(.5), mål = v ? l[0] : l[3]; return { type: "valg", sp: `Tabellen viser hvor mye aksen heller. Hvilken av disse planetene har **${v ? "minst" : "størst"} forskjell** mellom årstidene?`, fig: F.tabell([["Planet", "Helling"], ...r.bland(l).map(x => [x[0], `${tall(x[1])}°`])]), svar: mål[0], feil: l.filter(x => x !== mål).map(x => x[0]), losning: `${v ? "Liten helling gir nesten like dager hele året. Da merkes ikke årstidene." : "Mye helling gir ekstrem forskjell mellom sommer og vinter."} ${mål[0]} heller ${tall(mål[1])} grader.${mål[0] === "Uranus" ? " Uranus ligger nesten på siden. Derfor varer sommeren og vinteren der i 21 år hver." : ""}`, hint: "Hellingen er grunnen til at vi har årstider." }; };
+/* Modellene */
+const aarSim = (r, n) => { const v = r.sjanse(.5) ? 1 : 0; if (r.sjanse(.55)) { const t = v ? r.av([15, 16, 17]) : r.av([8, 9, 10]); return { type: "sim", sp: `Finn en dag i året da det er lyst i **${v ? "minst" : "høyst"} ${t} timer** i Oslo.`, sim: "arstidsbane", start: { dag: v ? r.av([20, 340, 355]) : r.av([150, 172, 200]) }, maal: { dagslengde: v ? [t, 24] : [0, t] }, riktige: { dag: v ? 172 : 355 }, losning: v ? "Rundt midtsommer i juni heller den nordlige halvkula mot sola. Da er dagene lengst." : "Rundt 21. desember heller den nordlige halvkula bort fra sola. Da er dagene kortest.", hint: "Når på året er det mye lys i Norge?" }; }
+  const h = v ? r.hel(45, 52) : r.hel(8, 14); return { type: "sim", sp: `Still dagen slik at sola står **${v ? "høyere enn" : "lavere enn"} ${h}°** midt på dagen i Oslo.`, sim: "arstidsbane", start: { dag: v ? 10 : 175 }, maal: { solhoyde: v ? [h, 90] : [0, h] }, riktige: { dag: v ? 172 : 355 }, losning: "Høy sol varmer mer, fordi lyset samles på et mindre område. Midt på sommeren når sola omtrent 54 grader i Oslo. Ved ekvator kan den stå rett over hodet.", hint: "Er det sommer eller vinter når sola står høyt?" }; };
+const dognSim = (r, n) => { const x = r.av([0, 1, 2]); if (x === 0) return { type: "sim", sp: "Finn en tid da sola er oppe **midt på natta** (klokka 0–2).", sim: "dogn", start: { kl: 0, sted: "oslo", dag: r.av(["vinter", "jevn"]) }, vis: ["sted", "dag"], maal: { dag: 1 }, riktige: { kl: 0, sted: "tromso", dag: "sommer" }, losning: "Midnattssol krever at du er nord for polarsirkelen, og at det er sommer. Da snurrer Tromsø aldri ut av lyset.", hint: "Hvilken by ligger lengst nord? Og hvilken årstid?" };
+  if (x === 1) return { type: "sim", sp: "Finn et sted og en årstid der sola **aldri** kommer opp. Klokka er 12 midt på dagen.", sim: "dogn", start: { kl: 12, sted: r.av(["oslo", "tromso"]), dag: r.av(["jevn", "sommer"]) }, vis: ["sted", "dag"], maal: { dag: 0 }, riktige: { kl: 12, sted: "tromso", dag: "vinter" }, losning: "I mørketida heller Nord-Norge så mye bort fra sola at den ikke når over horisonten, selv ikke midt på dagen.", hint: "Tenk nord og mørketid." };
+  const o = r.av([[3, 6], [18, 21]]), kl = r.hel(...o); return { type: "sim", sp: `Klokka er **${kl}**. Finn en årstid da sola er oppe i Oslo da.`, sim: "dogn", start: { kl, sted: "oslo", dag: "vinter" }, vis: ["dag"], maal: { dag: 1 }, riktige: { kl, sted: "oslo", dag: "sommer" }, losning: "Om sommeren er dagen lang, så sola er oppe både tidlig og sent. Om vinteren er den nede på samme tid.", hint: "Når er dagen lengst?" }; };
+const faseSim = (r, n) => { const [t, lo, hi, sv] = r.av([["**fullmåne**, så den er opplyst minst 97 %", 13, 17, 15], ["en **voksende halvmåne**, like etter en uke", 6, 9, 7.5], ["**nymåne**, så vi ikke ser noe av den", 0, 2, 0], ["en **minkende halvmåne**, i siste kvarter", 20, 24, 22]]); return { type: "sim", sp: `Still månen slik at vi ser ${t}.`, sim: "manefaser", start: { dag: r.av([4, 11, 18, 26]) }, maal: { dag: [lo, hi] }, riktige: { dag: sv }, losning: sv === 15 ? "Da står månen på motsatt side av sola, og hele den lyse halvdelen vender mot oss." : sv === 0 ? "Da står månen mellom sola og jorda. Den lyse siden vender bort fra oss." : "Da ser vi rett inn på siden av månen: halvparten av den lyse halvdelen.", hint: "Fra Norge vokser månen fra høyre side." }; };
+const D7A = [
+  { n: [2, 5], hva: "I hagen til en familie i Oslo telte de blader på bjørka og målte dagen samtidig.", x: ["Dato", ""], y: ["Grønne blader", "%"], xs: ["1. aug.", "1. sep.", "20. sep.", "10. okt.", "1. nov."], ys: [100, 97, 70, 25, 0], vis: "soyler", regn: false, ut: false, q: `2 # Når skjedde det mest? # mellom 20. september og 10. oktober # mellom 1. august og 1. september|mellom 10. oktober og 1. november|mellom 1. og 20. september # På tjue dager forsvant 45 prosent av det grønne. Fargene var der hele tiden, men det grønne skjulte dem.
+3 # Treet merker at dagene blir kortere, også når det er varmt. Hvorfor er det lurt å følge lyset? # Dagslengden er lik hvert år, mens været varierer # Lyset er sterkere om høsten enn om våren|Treet vet hvilken dato det er|Bladene fryser når det blir mørkt # En varm uke i september lurer ikke treet. Dagslengden er en pålitelig kalender.
+5 # Et gatelys stod tett ved treet. Akkurat den greina beholdt bladene lenger. Hva tyder det på? # Lyset fra lampa kan påvirke når bladene felles # Lampa ga greina mer næring i røttene|Greina var varmere fordi lampa er gul|Bladene liker selskap om natta # Slik kan én liten observasjon gi en hypotese. Den må testes på flere trær.` },
+  { n: [1, 5], hva: "Høydeforskjellen mellom flo og fjære i en fjord ble målt hver dag i to uker.", x: ["Dager etter nymåne", ""], y: ["Forskjell", "cm"], xs: ["0", "3", "7", "11", "15"], ys: [142, 118, 74, 108, 145], sl: 3, vis: "linje", ut: false, regn: false, q: `2 # Når er forskjellen minst? # rundt halvmåne # rundt nymåne|rundt fullmåne|når det regner # Den minste forskjellen kommer omtrent sju dager etter nymåne. Da kalles det **nippflo**.
+3 # Hva er årsaken til at forskjellen er størst ved ny- og fullmåne? # Sola og månen drar langs samme linje # Månen er nærmere jorda om natta|Det regner mest på de dagene|Havet er varmest da # Trekker de sammen, blir det **springflo**. Trekker de på hver sin side, blir forskjellen liten.
+4 # Mange dyr i fjæra legger egg rett etter springflo. Hvorfor kan det være lurt? # Vannet når ikke eggene igjen på en stund # Vannet i fjæra blir varmere for eggene da|Ingen andre dyr kan se eggene de dagene|Det kommer flere fisk inn til land og passer på # Månens rytme er en klokke for livet i havet. Slik gjør noen ormer, koraller og krabber det.
+5 # Hvorfor kan ikke én måling i fjorden svare på hvor stor forskjellen vanligvis er? # Den svinger fra dag til dag # Fjorden er større enn målestokken|Det er alltid høyvann når noen måler|Målingen må gjøres om natta # Forskeren må måle gjennom en hel runde på nesten 30 dager, og helst enda lenger.` }
+];
+Object.assign(FIG, {
+  lys3: () => lysgraf([STED7[0], STED7[1], STED7[3]], ["Tromsø", "Oslo", "Nairobi"]), arsS: () => F.sim("arstidsbane", { dag: 100 }), dognS: () => F.sim("dogn", { kl: 0, sted: "tromso", dag: "sommer" }), manS: () => F.sim("manefaser", { dag: 10 }),
+  trekk7: () => rad([[F.emoji("🌱"), "spirer om våren"], [F.emoji("🦢"), "trekker om høsten"], [F.emoji("🐇"), "hvit pels ved kortere dager"], [F.emoji("🌾"), "blomstrer når dagen er lang"]], 76)
+});
+lag({
+  id: "nf7-arstider", kap: "Jorda og verdensrommet", navn: "Tre rytmer: døgn, måned og år", ikon: "🌗", om: "Hvordan jorda og månen lager tiden vår, og hva det gjør med livet.",
+  forklar: () => [
+    { t: "Tre bevegelser styrer livet ditt. Jorda snurrer rundt seg selv: ett **døgn**. Månen går rundt jorda: omtrent én **måned**. Jorda går rundt sola: ett **år**. Kalenderen din er laget av himmelen.", f: emo("🌍", "🌗", "☀️") },
+    { t: "Aksen til jorda heller, og den peker samme vei hele året. Derfor bytter vi mellom å helle mot sola og bort fra den. Avstanden er ikke årsaken: Jorda er nærmest sola i **januar**. Følg jorda rundt.", f: FIG.arsS() },
+    { t: "Hvor mye dagen varierer, avhenger av hvor du bor. Ved ekvator er det omtrent tolv timer lys hele året. I Tromsø er det midnattssol om sommeren og mørketid om vinteren.", f: FIG.lys3() },
+    { t: "Nord for polarsirkelen kan sola være oppe hele døgnet. Trykk på «Spill av» og se hva sola gjør ved midnatt i juni i Tromsø. Bytt så til desember.", f: FIG.dognS() },
+    { t: "Månen viser oss alltid samme side, men mengden lys endrer seg. **Fasene kommer av hvor sola står, ikke av jordas skygge.** Skyggen treffer bare månen ved måneformørkelse, og den faller som regel over eller under.", f: FIG.manS() },
+    { t: "Livet har stilt klokka si etter dette. Trærne merker at dagene blir kortere, og slutter å lage det grønne fargestoffet. Fuglene trekker, haren blir hvit, og plantene blomstrer til fast tid. Mange følger **lyset**, for været er lite å stole på.", f: FIG.trekk7() },
+    { t: "Mennesker har også en indre klokke. Lys om morgenen hjelper deg å våkne, og mye skjermlys sent på kvelden kan gjøre det vanskeligere å sovne. Reiser du til et annet kontinent, bruker kroppen noen dager på å stille seg om." },
+    { t: "**Husk:** Døgnet kommer av at jorda snurrer. Månefasene kommer av hvor mye av den lyse siden vi ser. Årstidene kommer av at aksen heller, ikke av avstanden. Alt levende følger disse rytmene." }
+  ],
+  Q: `1 # Hva lager **dag og natt**? # Jorda snurrer rundt seg selv # Sola går rundt jorda hver dag|Månen skygger for sola om natta|Jorda går én runde rundt sola # Én runde tar 24 timer. Sola lyser hele tiden.
+1 # Hva er årsaken til at vi har årstider? # Jordaksen heller # Avstanden til sola endrer seg|Månen skygger for sola|Skyene blir tykkere om vinteren # Jorda er faktisk nærmest sola i januar. Hellingen gjør at vi får mer eller mindre lys.
+1 # Hvor lang tid bruker jorda på én runde rundt sola? # ett år # ett døgn|en måned|en uke # Omtrent 365 dager og seks timer. Derfor har vi skuddår hvert fjerde år.
+1 # Hvorfor ser månen ulik ut gjennom måneden? # Vi ser mer eller mindre av den lyse siden # Skyggen fra jorda dekker en del av månen|Månen vokser og krymper gjennom måneden|Sola lyser bare på månen noen netter # Sola lyser alltid på halve månen. Vi ser den fra en ny vinkel hver kveld.
+2 # Hva skjer nord for **polarsirkelen** midt på sommeren? # Sola er oppe hele døgnet # Det er mørkt midt på dagen|Sola går ned klokka tolv|Det blir varmere enn ved ekvator # Midnattssolen kommer av at området heller mot sola gjennom hele døgnet.
+2 # Hvorfor er det 12 timer lys hver dag ved ekvator? # Hellingen gjør liten forskjell der # Sola går alltid rett over dem|Døgnet er kortere der|Månen skygger ikke der # Steder ved ekvator roterer gjennom lys og skygge omtrent likt hele året.
+2 # Hva kalles det når sola og månen drar i havet **samme vei**? # springflo # nippflo|solformørkelse|månedsflo # Det skjer ved nymåne og fullmåne. Da blir flo ekstra høy og fjære ekstra lav.
+2 # Hvor lang tid går det fra én fullmåne til den neste? # omtrent 29,5 døgn # nøyaktig 24 timer|omtrent sju dager|et helt år # Navnet *måned* kommer av ordet *måne*.
+2 # Hva skjer hvis et tre står på et sted der dagen er like lang hele året? # Det kan ha grønne blader hele året # Det kan ikke leve der uten vinter|Det blomstrer bare midt på natta|Det mister alle bladene hver kveld # Mange trær ved ekvator har blader hele året. Bladfelling handler om lys og kulde sammen.
+3 # Jorda er nærmest sola i januar. Hvorfor er det **ikke** varmest hos oss da? # Vår del av jorda heller bort fra sola # Sola lager mye mindre varme om vinteren|Jorda snurrer raskere rundt seg selv i januar|Månen skygger for sola store deler av januar # Avstanden varierer bare noen få prosent. Hellingen avgjør hvor bratt og hvor lenge lyset treffer oss.
+3 # Hvorfor blir det kaldt om natta, selv om jorda er like langt fra sola? # Siden vår får ikke sollys og mister varme # Sola lager mindre varme midt på natta|Månen trekker varmen ut av bakken og lufta|Lufta blir borte fra den mørke siden av jorda # Bakken varmer og slipper varme ut hele tiden. Om dagen kommer det mer inn enn det går ut.
+3 # Haren skifter pels om høsten også når det er varmt. Hva reagerer den på? # Kortere dager # Snø på bakken|Lavere temperatur|Mer regn # Er vinteren snøfri, blir den hvite haren lett å se for rovdyrene. Det er et nytt problem når vinteren kommer senere.
+3 # Hva er en **indre klokke**? # en døgnrytme i kroppen # en klokke som legen setter inn|pulsen, som slår én gang i sekundet|en lyd i øret som kommer hver time # Den blir stilt av lys, og den påvirker søvn, temperatur og sult.
+3 # Hvorfor følger dyr og planter **lyset** og ikke temperaturen? # Dagslengden er lik hvert år # Lyset er alltid varmere|Lyset høres bedre ut|Temperaturen er lik overalt # En varm uke i januar kan lure noen planter, men dagslengden lurer dem ikke.
+4 # En elev sier: «Det er fullmåne fordi jorda ikke skygger for månen i natt.» Hva er riktig? # Skyggen er ikke årsaken til fasene # Det stemmer, for skyggen er borte ved fullmåne|Det stemmer, og derfor er månen rød|Skyggen lager fasene, men bare om vinteren # Ved måneformørkelse er det faktisk fullmåne, og jordas skygge dekker den. Den blir mørk og rød en liten stund.
+4 # Hva hadde skjedd med årstidene hvis aksen sto **rett opp**? # De hadde nesten vært borte # De hadde blitt dobbelt så sterke|Alle hadde fått vinter hele året|Døgnet hadde vart et helt år # Da hadde hver plass hatt nesten like lange dager hele året. Det hadde fortsatt vært kaldt ved polene og varmt ved ekvator.
+4 # Flamingoer i en dyrepark i nord ville ikke legge egg. Hva kan være en grunn? # Dagene var lengre eller kortere enn hjemme # De hadde altfor mange egg liggende fra før|De så ikke fullmånen på grunn av gatelysene|Vannet i dammen var renere enn de var vant til # Hekking styres ofte av lys. Dyrepassere kan stille lamper for å etterligne hjemlandet.
+4 # Hvordan kan man bruke skyggen av en stolpe til å finne **sør**? # Se hvor sola står når skyggen er kortest # Se hvor skyggen peker når den er aller lengst|Gå dit skyggen peker om morgenen|Se hvor skyggen er når sola går ned # Fra Norge står sola i sør når den er høyest på himmelen, omtrent klokka tolv vintertid.
+5 # Et romskip skal lande på Mars. Mars heller 25 grader, og året varer nesten to år. Hvordan er årstidene der? # Som her, men dobbelt så lange # Som her, men halvparten så lange|Det finnes ingen årstider på Mars|Det er sommer på hele Mars samtidig # Hellingen er nesten den samme som vår. Vinteren på Mars er kald nok til at karbondioksid fryser ved polene.
+5 # Mange trekkfugler kommer tidligere til Norge enn før. Hva kan være vanskelig med det? # Insektene er kanskje ikke klare ennå # De blir mer slitne av å fly om våren|De blir trettere av mer dagslys i nord|De glemmer veien tilbake om høsten # Insektene følger mest temperaturen, mens fuglene følger både lyset og været på veien. Kommer de i utakt, mangler ungene mat.
+5 # Astronauter på Den internasjonale romstasjonen ser soloppgang omtrent 16 ganger i døgnet. Hva må de gjøre for å sove godt? # Følge en fast klokke # Sove hver gang det blir mørkt ute|Slutte å sove de første ukene|Vente med å sove til de er hjemme # Kroppens klokke trenger et fast mønster. De bruker lamper og mørke soverom til det.`,
+  P: `1 # Jorda snurrer rundt seg selv på ett døgn. # Sola går rundt jorda på ett døgn.
+1 # Månen går rundt jorda. # Månen går rundt sola og ikke rundt jorda.
+2 # Årstidene kommer av at jordaksen heller. # Det er sommer når jorda er nærmest sola.
+2 # I Nord-Norge er det midnattssol om sommeren. # I Nord-Norge er det midnattssol hele året.
+3 # Om høsten merker trærne at dagene blir kortere. # Trærne vet at det er høst fordi noen forteller det.
+3 # Månefasene kommer av hvor mye av den lyse siden vi ser. # Månefasene kommer av jordas skygge.
+4 # Ved fullmåne står månen på motsatt side av sola. # Ved fullmåne står månen mellom sola og jorda.
+4 # Australia har sommer når vi har vinter. # Hele jorda har vinter samtidig.
+5 # Uten helling ville årstidene nesten vært borte. # Uten helling ville det vært sommer hele året i Norge.`,
+  B: `1 # døgn # én runde rundt jordaksen
+1 # måned # omtrent så lang tid månen bruker på en runde
+2 # nymåne # månen vender den mørke siden mot oss
+2 # polarsirkelen # nord for den kan det være midnattssol
+2 # mørketid # tid da sola ikke kommer over horisonten
+3 # solverv # dagen med lengst eller kortest dagslengde
+3 # jevndøgn # dag og natt er omtrent like lange
+3 # springflo # ekstra stor forskjell mellom flo og fjære
+4 # nippflo # ekstra liten forskjell mellom flo og fjære
+4 # dagslengde # hvor mange timer det er lyst`,
+  K: `1 # Sett månefasene i riktig rekkefølge fra nymåne. # nymåne|første kvarter|fullmåne|siste kvarter # Hele runden tar omtrent 29,5 døgn.
+2 # Sett dagene etter hvor lenge det er lyst i Oslo. Begynn med kortest dag. # 21. desember|1. mars|20. mai|21. juni # Etter vintersolverv blir dagene lengre.
+3 # Hvordan merker treet at det er høst? # Dagene blir kortere|Bladene slutter å lage grønt fargestoff|De gule og røde fargene kommer fram|Bladet blir stengt av og faller # Fargene var der hele tiden, men det grønne skjulte dem.
+4 # Sett stedene etter hvor mange timer det er lyst midt på vinteren. Begynn med færrest. # Tromsø|Oslo|Roma|Nairobi # Jo nærmere ekvator, jo mindre forskjell mellom sommer og vinter.`,
+  Y: `1 # Døgnet kommer av at jorda [snurrer|går rundt sola]. Året kommer av at jorda [går rundt sola|snurrer].
+2 # Vi har sommer når Nordpolen heller [mot|bort fra] sola. Da er dagene [lange|korte] og sola står [høyt|lavt].
+3 # Ved fullmåne ser vi [hele|halve|ingen del av] den lyse siden. Da står månen på [motsatt|samme] side som sola.
+4 # Havet har størst forskjell ved [nymåne og fullmåne|halvmåne]. Da drar sola og månen [langs samme linje|på hver sin side].
+5 # Dyrene følger [dagslengden|temperaturen], for den er [lik|ulik] hvert år.`,
+  S: [{ n: [1, 5], sp: "Hvilken bevegelse er årsaken?", k: ["Jorda snurrer", "Jorda går rundt sola", "Månen går rundt jorda"], hint: "Skjer det hver dag, hver måned eller hvert år?", t: `0 # Sola står opp
+0 # Det blir natt
+0 # Skyggen flytter seg fra morgen til kveld
+0 # Klokka er seks ulike steder på en gang
+1 # Det blir sommer
+1 # Du fyller år
+1 # Dagene blir lengre om våren
+1 # Trekkfuglene drar om høsten
+2 # Månen blir fullmåne
+2 # Månen er nymåne
+2 # Det blir springflo` }],
+  I: [{ b: "jordbanen", n: [2, 4], sp: "Jorda på vei rundt sola.", d: `2 # sommer # sommerplassen # er der Nordpolen heller mot sola
+2 # vinter # vinterplassen # er der Nordpolen heller bort fra sola
+3 # akse # jordaksen # heller like mye hele året` }, { b: "manefasene", n: [1, 4], sp: "Månefasene fra Norge.", d: `1 # full # fullmåne # er når hele den lyse siden vender mot oss
+2 # ny # nymåne # er når den lyse siden vender bort fra oss
+3 # voksesigd # den voksende sigden # er månen noen dager etter nymåne
+4 # sistekvarter # siste kvarter # kommer omtrent en uke etter fullmåne` }],
+  V: { Q: 3.6 },
+  X: [[2.2, 1, 5, lysQ], [1.2, 1, 4, halvQ], [1.5, 2, 5, maneQ], [1, 3, 5, hellQ], [1.3, 1, 5, aarSim], [1, 2, 5, dognSim], [.8, 1, 3, faseSim], [1.4, 1, 5, dataQ(D7A)]]
+});
+
+/* ============================== PLATENE SOM BYGGER JORDA ============================== */
+const GR7 = [["fra", "Platene går fra hverandre", "platerfra", "Magma stiger opp i sprekken og blir til ny havbunn."], ["mot", "Havplate dykker under land", "platermot", "Havplata er tyngst og går ned. Den gir dyphavsgrop, vulkaner og kraftige jordskjelv."], ["koll", "To kontinenter krasjer", "platerkollisjon", "Ingen av platene er tunge nok til å synke. Skorpa blir skjøvet sammen til høye fjell."], ["forbi", "Platene glir forbi hverandre", "platerforbi", "De henger seg fast og løsner med et rykk. Det gir jordskjelv, men sjelden vulkaner."]];
+/* Steder: grad # sted # grense # hva som finnes der */
+const PLST = R(`1 # Island # fra # vulkaner og sprekker midt på øya
+1 # Himalaya # koll # verdens høyeste fjell
+2 # Andesfjellene # mot # fjell med vulkaner langs kysten
+2 # midt i Atlanterhavet # fra # en undersjøisk fjellkjede med ny havbunn
+2 # California # forbi # mange jordskjelv langs San Andreas-forkastningen
+3 # Japan # mot # dyphavsgrop, vulkaner og store jordskjelv
+3 # Øst-Afrika # fra # dype daler og vulkaner der kontinentet sprekker
+3 # Tyrkia # forbi # jordskjelv langs lange sprekker på land
+4 # Alpene # koll # fjell av lag som en gang lå på havbunnen
+4 # Indonesia # mot # en lang bue av vulkaner`).map(([n, s, g, h]) => ({ n: +n, s, g: GR7.find(x => x[0] === g), h }));
+const stedQ = (r, n) => { const x = r.av(PLST.filter(y => y.n <= n + 1)), v = r.sjanse(.5), g = x.g; if (v) return { type: "valg", sp: `**${stor1(x.s)}** har ${x.h}. Hva gjør platene der?`, svar: g[1], feil: GR7.filter(y => y !== g).map(y => y[1]), losning: `${g[3]} Slik er det ved ${x.s === "midt i Atlanterhavet" ? "ryggen midt i Atlanterhavet" : x.s}.`, hint: "Vulkaner uten fjellkjede? Høye fjell uten vulkaner? Bare jordskjelv?" }; const l = r.trekk(PLST.filter(y => y.g !== g), 3); return { type: "valg", sp: `Bildet viser hva platene gjør. Hvor finner vi dette?`, fig: F.bilde(g[2], { navn: false }), svar: stor1(x.s), feil: l.map(y => stor1(y.s)), losning: `${stor1(x.s)} har ${x.h}. ${g[3]}`, hint: "Se på pilene og hva som skjer med skorpa." }; };
+const grenseQ = (r, n) => { const g = r.av(GR7); if (r.sjanse(.5)) return { type: "valg", sp: "Hva gjør platene her?", fig: F.bilde(g[2], { navn: false }), svar: g[1], feil: GR7.filter(y => y !== g).map(y => y[1]), losning: g[3], hint: "Følg pilene." }; const hva = { fra: ["Ny havbunn", "Midthavsrygg"], mot: ["Dyphavsgrop", "Rekke av vulkaner langs kysten"], koll: ["Høy fjellkjede uten vulkaner", "Foldede lag av gammel havbunn"], forbi: ["Lang sprekk med jordskjelv", "Elver som er blitt forskjøvet sidelengs"] }[g[0]]; return { type: "valg", sp: `**${g[1]}.** Hva kan du finne ved en slik grense?`, svar: r.av(hva), feil: r.trekk(GR7.filter(y => y !== g).map(y => ({ fra: "Ny havbunn", mot: "Dyphavsgrop", koll: "Høy fjellkjede uten vulkaner", forbi: "Lang sprekk med jordskjelv" })[y[0]]), 3), losning: g[3], hint: "Blir det plass til noe nytt, eller blir noe presset sammen?" }; };
+/* Fart: cm i året og avstand */
+const FARTP = [["Nord-Amerika og Europa går fra hverandre", 2], ["India skyves inn i Asia", 5], ["Nazcaplata går under Sør-Amerika", 7], ["Stillehavsplata flytter seg mot nordvest", 10]];
+const fartQ = (r, n) => { const [hva, cm] = r.av(FARTP), aar = r.av(n < 3 ? [10, 50, 100, 200] : [1000, 5000, 20000, 1000000]), m = cm * aar / 100, k = r.sjanse(.55); if (k) return { type: "tall", sp: `${hva} med **${cm} cm i året**. Hvor langt blir det på ${tall(aar)} år?`, svar: n < 3 ? m : m >= 1000 ? m / 1000 : m, enhet: n < 3 ? "m" : m >= 1000 ? "km" : "m", losning: n < 3 ? `$${cm}\\cdot ${tall(aar)}=${tall(cm * aar)}$ cm, og det er ${tall(m)} meter.` : m >= 1000 ? `$${cm}\\cdot ${tall(aar)}=${tall(cm * aar)}$ cm. Det er ${tall(m)} meter, eller ${tall(m / 1000)} kilometer. Slik blir små bevegelser til hele hav.` : `$${cm}\\cdot ${tall(aar)}=${tall(cm * aar)}$ cm, og det er ${tall(m)} meter.`, hint: "Gang farten med tiden, og gjør om til meter." };
+  const a = r.av([20, 30, 40, 60, 80]), mar = a * 10; return { type: "tall", sp: `Havbunnen vokser med ${cm} cm i året. Hvor mange år tar det å lage **${a} meter** ny havbunn? Rund av til hele år.`, svar: Math.round(a * 100 / cm), tol: 1, enhet: "år", losning: `${a} meter er ${tall(a * 100)} cm. $${tall(a * 100)}:${cm}${a * 100 % cm ? "\\approx " : "="}${tall(Math.round(a * 100 / cm))}$ år.`, hint: `Gjør om ${a} meter til cm først.` }; };
+/* Alder på havbunnen og avstand fra ryggen */
+const havQ = (r, n) => { if (r.sjanse(.5)) { const p = r.trekk([["A", 60], ["B", 120], ["C", 250], ["D", 400]], 4).sort((x, y) => x[1] - y[1]); return { type: "rekke", sp: "Forskerne har hentet fire prøver av havbunnen. Sett dem i rekkefølge fra **yngst** til **eldst**.", fig: F.tabell([["Prøve", "Avstand fra midthavsryggen"], ...r.bland(p).map(x => [x[0], `${tall(x[1])} km`])]), svar: p.map(x => `Prøve ${x[0]}`), losning: `Ny havbunn lages ved ryggen og skyves utover. Prøve ${p[0][0]} ligger nærmest, så den er yngst.`, hint: "Hvor blir ny havbunn til?" }; }
+  const mm = r.av([60, 80, 100, 120, 160, 200, 240, 300]), cm = r.av([1, 2, 4]); return { type: "tall", sp: `En steinprøve fra havbunnen ligger ${tall(mm)} km fra midthavsryggen. Plata har flyttet seg ${cm} cm i året. Hvor mange **millioner år** gammel er steinen?`, svar: mm / cm / 10, enhet: "mill. år", losning: `${cm} cm i året er ${tall(cm * 10)} km på én million år. $${tall(mm)}:${cm * 10}=${tall(mm / cm / 10)}$ millioner år.`, hint: `1 cm i året blir 10 km på en million år.` }; };
+/* Styrke på jordskjelv */
+const styrQ = (r, n) => { const a = r.av([3, 4, 5, 6]), d = r.sjanse(n > 4 ? .5 : .2) ? 2 : 1; return { type: "valg", sp: `Hvert trinn på skalaen betyr omtrent **30 ganger** mer energi. Hvor mye mer energi er det i et skjelv på **${a + d}** enn i et på **${a}**?`, svar: `${tall(30 ** d)} ganger så mye`, feil: d === 1 ? ["Dobbelt så mye", "Én gang til så mye", "60 ganger så mye"] : ["60 ganger så mye", "Dobbelt så mye", "30 ganger så mye"], losning: d === 1 ? "Ett trinn opp betyr omtrent 30 ganger mer energi. Derfor er et skjelv på 6 noe helt annet enn et på 5." : "To trinn er $30\\cdot 30=900$ ganger mer energi, ikke 60. Trinnene ganges, de legges ikke sammen.", hint: "Gang med 30 for hvert trinn." }; };
+const pangeaQ = (r, n) => { const [t, lo, hi, sv] = r.av([["tiden da **alle kontinentene hang sammen** i Pangea", 220, 250, 250], ["tiden da dinosaurene døde ut, for omtrent **66 millioner år siden**", 65, 70, 65], ["tiden da Atlanterhavet var nytt og smalt, for omtrent **150 millioner år siden**", 140, 160, 150], ["**i dag**", 0, 0, 0]].slice(0, n < 3 ? 2 : 4)); return { type: "sim", sp: `Still kartet til ${t}.`, sim: "pangea", start: { alder: r.av([100, 120, 200]), navn: "ja" }, vis: ["alder"], maal: { alder: [lo, hi] }, riktige: { alder: sv, navn: "ja" }, losning: sv === 0 ? "I dag er 0 millioner år siden. Kontinentene beveger seg fortsatt noen centimeter hvert år." : `Slik så kloden ut for omtrent ${sv} millioner år siden. Et kart fra den gang ville vært til liten hjelp i dag.`, hint: "Dra i glideren, og se på kontinentene." }; };
+const D7P = [
+  { n: [1, 5], hva: "Så mange jordskjelv måles i et vanlig år (USGS, avrundede tall).", x: ["Styrke", ""], y: ["Antall i året", ""], xs: ["4–4,9", "5–5,9", "6–6,9", "7–7,9", "8 og mer"], ys: [13000, 1300, 130, 15, 1], vis: "tabell", ut: false, regn: false, q: `1 # Hva er det flest av? # små jordskjelv # store jordskjelv|like mange av alle|skjelv på 8 og mer # De fleste er så små at bare instrumenter merker dem.
+2 # Hva skjer omtrent hver gang styrken øker med ett trinn? # Antallet blir ti ganger mindre # Antallet blir halvert|Antallet blir dobbelt så stort|Antallet er likt # Sjeldne skjelv er sterke. Slike mønstre finner vi også for flom og skred.
+4 # Hvorfor betyr ikke dette at et stort skjelv kommer sjelden på ett bestemt sted? # De store skjelvene er ikke jevnt fordelt # De store skjelvene er alltid på samme sted|Tallene er for gamle|Små skjelv teller som store # I Japan er store skjelv en del av hverdagen. I Norge kan det gå hundrevis av år.
+5 # Et stort skjelv kan ikke varsles med dato. Hva hjelper da? # Å bygge hus som tåler det, og øve # Å flytte alle mennesker|Å slå av alle målerne|Å vente til noen kjenner det # Kart viser hvor risikoen er stor. Byggeregler og øvelser redder flere liv enn varsler.` },
+  { n: [2, 5], hva: "Øyene i Hawaii ligger på rekke. Bare den siste har aktive vulkaner. Slik er alderen på øyene (forskerne har datert steinen).", x: ["Øy", ""], y: ["Alder på steinen", "mill. år"], xs: ["Hawaii", "Maui", "Oahu", "Kauai"], ys: [.4, 1.3, 2.6, 5.1], vis: "soyler", ut: false, regn: false, q: `2 # Hvilken øy er yngst? # Hawaii # Maui|Oahu|Kauai # Der er vulkanene fortsatt aktive.
+3 # Hva er den beste forklaringen på rekken? # Plata glir over et varmt punkt # Vulkanen flytter seg i havet|Øyene blir født i alfabetisk rekkefølge|Noen har flyttet på øyene # Det varme punktet står nesten i ro, mens plata sklir forbi og lager en ny øy i ny og ne.
+5 # Hvor kommer den neste øya, mest sannsynlig? # Sørøst for Hawaii # Mellom Oahu og Kauai|Nord for Kauai|Midt i Stillehavet et annet sted # Rekken går fra gammel til ung mot sørøst. En ny vulkan vokser allerede på havbunnen der.` }
+];
+Object.assign(FIG, {
+  kart7: () => F.bilde("platekart", { utforsk: true }), bev7: () => F.bilde("bevis", { utforsk: true }), tsu7: () => F.bilde("tsunami", { utforsk: true }), platS: () => F.sim("plater", { type: "mot", tid: 50 }),
+  strom: () => F.flyt(["Varm stein i mantelen stiger", "Den brer seg ut under skorpa", "Platene får et dytt", "Kald stein synker ned igjen"], { farger: ["rod", "oransje", "bla", "turkis"], ring: true })
+});
+lag({
+  id: "nf7-plater", kap: "Jorda og verdensrommet", navn: "Platene som flytter seg", ikon: "🌋", om: "Hvorfor kontinentene beveger seg, og hva som skjer der de møtes.",
+  forklar: () => [
+    { t: "Tenk på en appelsin med skall i biter. Slik er jorda. Skorpa er delt i sju store **plater** og mange små. De flytter seg noen centimeter hvert år, omtrent like fort som neglene dine vokser. Trykk på platene.", f: FIG.kart7() },
+    { t: "Hvorfor beveger de seg? Inni jorda er det varmt. Varm stein stiger sakte opp, brer seg ut og synker igjen når den er avkjølt. Tunge, gamle plater synker også ned og drar resten med seg. Vi kaller det **platetektonikk**.", f: FIG.strom() },
+    { t: "Det viktigste skjer der platene **møtes**. Går de fra hverandre, blir det ny havbunn. Dykker en havplate under et kontinent, kommer det vulkaner og en grop. Prøv de fire måtene.", f: FIG.platS() },
+    { t: "Bevisene ligger i steinen. Kystene passer sammen, og de samme fossilene finnes på begge sider av havet. Havbunnen er yngst i midten og eldst ytterst. Derfor vet vi at kontinentene har ligget sammen.", f: FIG.bev7() },
+    { t: "**Jordskjelv** kommer når platene henger fast og løsner med et rykk. Styrken måles på en skala. Ett trinn opp betyr omtrent 30 ganger mer energi. Derfor er et skjelv på 7 mye verre enn to på 6." },
+    { t: "Skjelv på havbunnen kan lage en **tsunami**. Den går fort på dypt vann og blir høy når det blir grunt. Trekker vannet seg langt ut, er det et tegn: gå rett opp på høyt land. Trykk og se hvordan den blir til.", f: FIG.tsu7() },
+    { t: "Vulkaner og jordskjelv dreper, men platene gir også: fruktbar jord, varmt vann, metaller og hav. Islendinger varmer husene sine med varme fra vulkansk grunn." },
+    { t: "**Husk:** Jorda er delt i plater som flytter seg noen centimeter i året. Alt det store skjer ved **grensene**: fra hverandre gir havbunn, sammen gir fjell og vulkaner, forbi hverandre gir skjelv." }
+  ],
+  Q: `1 # Hva er **platene** laget av? # stein # is|tørr leire|flytende jern # Jordskorpa og den øverste delen av mantelen henger sammen i plater. De er omtrent hundre kilometer tykke og ligger på varmere og mykere stein.
+1 # Hva heter det når kontinentene flytter seg? # platetektonikk # jordskjelv|erosjon|flo og fjære # Ordet *tektonikk* kommer av et gammelt ord for å bygge.
+1 # Hvor fort flytter platene seg? # noen centimeter i året # noen meter om dagen|en kilometer i timen|de står helt stille # Omtrent så fort som neglene vokser. GPS måler det hver dag.
+1 # Hvor skjer de fleste jordskjelvene? # der platene møtes # midt på kontinentene|der det er varmest|langs hele ekvator # Platene henger fast og løsner med et rykk.
+2 # Hva skjer når to plater går **fra** hverandre? # Magma fyller sprekken og blir havbunn # Havet blir borte|Det blir et høyt fjell|Ingenting, det blir bare et hull # Slik vokser Atlanterhavet omtrent to centimeter i året.
+2 # Hvorfor dykker havplata **under** kontinentet, og ikke omvendt? # Den er tyngre # Den er vannet i|Den går raskere|Den er eldre enn alt annet # Havskorpa er tett og tung. Den synker ned i mantelen.
+2 # Hvorfor er det nesten ingen vulkaner i Himalaya? # To like lette plater krasjer # Fjellene er for høye|Det er for kaldt der oppe|Lufta er for tynn # Ingen av kontinentene synker ned, så det blir lite magma der.
+2 # Hva heter det dypeste stedet i havet, der en plate dykker? # en dyphavsgrop # en midthavsrygg|et vulkankrater|en tsunami # Marianegropa er omtrent elleve kilometer dyp.
+3 # Hvorfor er havbunnen **yngst** midt i Atlanterhavet? # Der blir den lagd akkurat nå # Der er vannet kaldest|Der er det ikke jordskjelv|Der ble den vasket ren av strømmen # Den nye havbunnen skyver den gamle ut til sidene, som et samlebånd.
+3 # Hva er en god forklaring på at samme fossil finnes i Brasil og i Vest-Afrika? # Kontinentene hang sammen den gang # Dyrene svømte over hele havet|Noen har tatt steinen med seg|Fossiler flytter seg i havstrømmene # Dyret var et ferskvannskrypdyr. Det hadde ikke klart å svømme over et hav.
+3 # Hva er **forskjellen** på en vulkan i Hawaii og en på Island? # Hawaii ligger midt på ei plate # Hawaii har bare gamle, kalde vulkaner|Island ligger langt fra alle plategrenser|Hawaii har vulkaner uten lava # Rundt Hawaii er det havbunn på alle kanter. Magmaen kommer fra et varmt punkt dypt nede og går tvers gjennom plata.
+3 # Hvorfor er **Norge** lite utsatt for store jordskjelv i dag? # Vi er langt fra kanten av plata # Vi har ingen fjell|Platene i Norge er av is|Skjelvene stopper ved grensen # Små skjelv finnes her også. For svært lenge siden lå Norge ved en slik grense.
+3 # Hva er årsaken til at Alpene er bygd av **havbunn**? # Havet mellom kontinentene ble klemt sammen # Havet var høyere før|Fjellene ble vasket opp av bølger|Alpene ligger under vann # Når kontinentene møttes, ble havbunnen skjøvet opp. Derfor finnes skjell på toppene.
+4 # Japan har streng byggeskikk og øver på jordskjelv hvert år. Hva sier det om landet? # De lever ved en farlig plategrense # De er redde for vind|De har ingen lette hus|De har flere jordskjelv enn vulkaner # Kunnskap om plategrenser brukes direkte når hus, tog og skoler bygges.
+4 # Hvordan kan **GPS** brukes til å se at platene flytter seg? # Den samme bolten flytter seg litt hvert år # Den viser hvor det er mest varmt|Den måler hvor tung plata er|Den ser magmaen under bakken # Boltene står fast i fjellet. Etter noen år ser vi hvor langt hele kontinentet har gått.
+4 # Hvorfor ligger **dyphavsgropa** ute i havet, mens vulkanene ligger på land? # Plata er kommet dypere når magmaen dannes # Vulkaner tåler ikke vann|Magma flyter bare på land|Gropa blir fylt med lava hver dag # Når plata synker nedover på skrå, begynner det å smelte et godt stykke inn på land.
+4 # Hva kan skje med **Atlanterhavet** på 100 millioner år hvis det fortsetter? # Det blir bredere # Det blir grunnere og forsvinner i morgen|Det blir til is|Det bytter plass med Stillehavet # To centimeter i året blir omtrent 2000 kilometer på hundre millioner år. Men platene kan snu, slik de har gjort før.
+5 # En elev sier: «Kontinentene seiler på vannet.» Hva er feil med det? # Platene er av stein og når under havbunnen # Vann er for lett til å bære en plate|Vannet ligger under platene bare om vinteren|Det er riktig, men seilene er usynlige # Havet ligger oppå platene, akkurat som landet gjør. Plata er omtrent hundre kilometer tykk.
+5 # Hva hadde vært det **sterkeste** beviset hvis noen sa at platene ikke beveger seg i dag? # Målinger fra GPS over mange år # Et gammelt kart over Pangea|At fjell er høye|At det er varmt inne i jorda # Å se det skje nå er mer overbevisende enn å tolke fortiden. Slik blir gamle ideer prøvd på nytt.
+5 # Et kart over jordskjelv og et kart over vulkaner ligner svært mye på hverandre. Hva er den beste tolkningen? # Begge følger plategrensene # Jordskjelv lager vulkaner|Vulkaner lager jordskjelv|Det er en tilfeldighet # De har samme årsak. At to ting ligner, betyr ikke at den ene er årsak til den andre.`,
+  P: `1 # Platene flytter seg hele tiden. # Platene står helt stille i dag.
+1 # Jordskorpa er delt i plater. # Jordskorpa er ett helt stykke.
+2 # Der platene går fra hverandre, blir det ny havbunn. # Der platene går fra hverandre, blir det høye fjell.
+2 # Himalaya er blitt til fordi to kontinenter krasjer. # Himalaya er en rekke gamle vulkaner.
+3 # Den eldste havbunnen ligger lengst fra midthavsryggen. # Den eldste havbunnen ligger midt i havet.
+3 # Et skjelv på 7 har mye mer energi enn et på 6. # Et skjelv på 7 er dobbelt så sterkt som et på 6.
+4 # Platene kan måles med GPS. # Platene går for sakte til å måles.
+4 # Fossiler av havdyr kan finnes på fjelltopper. # Fossiler finnes bare på havbunnen.
+5 # Jordskjelv og vulkaner har ofte samme årsak. # Vulkaner er årsaken til alle jordskjelv.`,
+  B: `1 # plate # stort stykke av jordskorpa som beveger seg
+1 # jordskjelv # bakken rister fordi platene løsner
+2 # midthavsrygg # fjellkjede på havbunnen der ny havbunn lages
+2 # dyphavsgrop # dyp renne der en plate dykker ned
+2 # tsunami # bølge som et skjelv på havbunnen lager
+3 # forkastning # sprekk der bergmassene glir mot hverandre
+3 # platetektonikk # læren om at jordplatene beveger seg
+3 # magma # smeltet stein under jorda
+4 # episenter # stedet på overflaten rett over skjelvet
+4 # seismograf # måler bevegelser i bakken`,
+  K: `2 # Hvordan blir en tsunami til? # Platene løsner med et rykk under havet|Havbunnen løftes|Vannet over settes i bevegelse|Bølgen går fort på dypt vann|Den vokser når det blir grunt # Varsler og øvelser gir folk tid til å komme seg opp på høyden.
+3 # Hvordan ble Himalaya til? # India lå langt sør for Asia|Havet mellom dem ble smalere|Havbunnen dykket under Asia|Landmassene krasjet|Fjellene vokser fortsatt # GPS viser at de fortsatt vokser noen millimeter i året.
+4 # Hvordan ble en bit av Stillehavet til en vulkan i Andesfjellene? # Havplata dykker under kontinentet|Den blir varmet opp på vei ned|Vannet i plata får steinen til å smelte|Magmaen stiger opp|Vulkanen får utbrudd # Vann senker temperaturen steinen må ha for å smelte.`,
+  Y: `1 # Jordskorpa er delt i [plater|biter av is]. De flytter seg noen [centimeter|kilometer] i året.
+2 # Når to kontinenter krasjer, blir det [fjell|ny havbunn]. Når plater går fra hverandre, blir det [ny havbunn|fjell].
+3 # Havplata dykker under kontinentet fordi den er [tyngst|lettest]. Da kommer det [vulkaner|isbreer] på land.
+4 # Den eldste havbunnen ligger [lengst fra|nærmest] midthavsryggen. Der er den [eldst|yngst].`,
+  S: [{ n: [1, 5], sp: "Bygger dette opp fjell og land, eller sliter det dem ned?", k: ["Bygger opp", "Sliter ned"], hint: "Kommer det mer land, eller blir det borte?", t: `0 # Vulkan med lava
+0 # To kontinenter som krasjer
+0 # Magma som størkner i sprekken på havbunnen
+0 # Havplate som dykker ned og smelter
+1 # Frost som sprenger stein
+1 # Elver som graver
+1 # Bølger som slår mot kysten
+1 # Isbreer som sliper
+1 # Regn som løser opp kalk` }],
+  I: [{ b: "platermot", n: [2, 5], sp: "En havplate dykker under et kontinent.", d: `2 # grop # dyphavsgropa # er der plata begynner å synke
+2 # vulkan # vulkanen # får magma fra dypet
+3 # smelte # magmaen # dannes når vann i plata senker smeltepunktet
+3 # skjelv # skjelvene # kommer når platene henger fast og løsner` }, { b: "platekart", n: [1, 4], sp: "Verdens store plater.", d: `1 # euras # den eurasiske plata # er plata Norge ligger på
+2 # indoaus # den indoaustralske plata # dytter mot Asia og lager Himalaya
+2 # nazca # Nazcaplata # dykker under Sør-Amerika
+2 # stille # stillehavsplata # er den største av havplatene` }],
+  V: { Q: 3.4 },
+  X: [[2.2, 1, 5, stedQ], [1.6, 1, 4, grenseQ], [1.6, 1, 5, fartQ], [1.4, 3, 5, havQ], [1, 4, 5, styrQ], [.8, 1, 3, pangeaQ], [1.6, 1, 5, dataQ(D7P)]]
 });
 }
