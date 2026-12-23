@@ -1,4 +1,4 @@
-/* Lærebok: Matte 1T, kapittel 11–12. Se matte-1t.js for figurhjelperne. */
+/* Lærebok: Matte 1T, kapittel 11–14. Se matte-1t.js for figurhjelperne. */
 {
 const { tabell, D, rad, S, C, n1, tx, inni, graf, geo, trek, enhet, fortegn, intervall, felt, divisjon, kode, cas, stolper, POT, abc, svar, UTEN, MED } = BOKER["matte-1t"].hj;
 BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
@@ -131,11 +131,11 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
   { navn: "Test deg selv", km: "KM12757 KM12762 KM12760", inn: [
       D`I oppgaver om modellering er det sjelden ett riktig svar. To elever kan velge forskjellige modeller og begge få full uttelling, hvis de begrunner godt. Omvendt kan en elev med riktig formel miste mange poeng ved ikke å forklare noe. Bruk listen når du er ferdig med en oppgave:`,
       { tab: [["Spørsmål", "Hvis nei"], ["Har jeg skrevet hva variablene betyr, med enhet?", D`Skriv det først, for eksempel «$x$ er antall år etter 2010»`], ["Har jeg begrunnet valget av funksjonstype?", "Vis til mønsteret i tallene og til situasjonen"], ["Har jeg kontrollert modellen mot minst én måling?", "Regn ut avviket"], ["Har jeg sagt hvor modellen gjelder?", "Skriv hva som skjer langt utenfor målingene"], ["Har jeg svart med en hel setning?", "Gå tilbake til det oppgaven spurte om"]], t: "Sjekkliste for modellering" },
-      { eks: D`En te avkjøles i et rom på 20 °C. Temperaturen er 85, 69, 57,5 og 48,3 °C etter 0, 5, 10 og 15 minutter. **a** Vis at temperaturen ikke er lineær. **b** Undersøk forskjellen mellom teen og rommet, og lag en modell. **c** Når er teen 40 grader? Vurder modellen.`, navn: "Å finne modellen selv", los: [
-        D`**a** På de tre periodene synker den med 16, 11,5 og 9,2 grader. Endringen er ikke den samme, så modellen er ikke lineær.`,
-        D`**b** Forskjellen er 65, 49, 37,5 og 28,3. Forholdene er $\frac{49}{65}\approx 0,754$, $\frac{37,5}{49}\approx 0,765$ og $\frac{28,3}{37,5}\approx 0,755$. De er nesten like, altså eksponentiell.`,
+      { eks: D`En te avkjøles i et rom på 20 °C. Temperaturen er 85, 69, 57,5 og 48,3 °C etter 0, 5, 10 og 15 minutter. **a)** Vis at temperaturen ikke er lineær. **b)** Undersøk forskjellen mellom teen og rommet, og lag en modell. **c)** Når er teen 40 grader? Vurder modellen.`, navn: "Å finne modellen selv", los: [
+        D`**a)** På de tre periodene synker den med 16, 11,5 og 9,2 grader. Endringen er ikke den samme, så modellen er ikke lineær.`,
+        D`**b)** Forskjellen er 65, 49, 37,5 og 28,3. Forholdene er $\frac{49}{65}\approx 0,754$, $\frac{37,5}{49}\approx 0,765$ og $\frac{28,3}{37,5}\approx 0,755$. De er nesten like, altså eksponentiell.`,
         D`Vekstfaktoren for 5 minutter er omtrent 0,758, og per minutt $0,758^{\frac{1}{5}}\approx 0,946$. Modellen blir $T(t)=20+65\cdot 0,946^t$.`,
-        D`**c** $65\cdot 0,946^t=20$ gir $t=\frac{\lg\frac{20}{65}}{\lg 0,946}\approx 21$ minutter.`,
+        D`**c)** $65\cdot 0,946^t=20$ gir $t=\frac{\lg\frac{20}{65}}{\lg 0,946}\approx 21$ minutter.`,
         D`Modellen har asymptoten $y=20$, som er romtemperaturen. Den er derfor rimelig også lenge etter målingene, så lenge rommet holder samme temperatur og ingen rører i koppen.`] },
       { f: graf({ x: [0, 60], y: [0, 100], steg: 10, stegY: 20, h: 240, xnavn: "min", ynavn: "°C", f: [{ f: t => 20 + 65 * .946 ** t, navn: "T", navnX: 28, ved: 1 }, { f: () => 20, stiplet: true, farge: "graa" }], punkt: [[0, 85], [5, 69], [10, 57.5], [15, 48.3]].map(([x, y]) => ({ x, y, farge: "gronn" })) }, M => tx(M.X(12), M.Y(20) + 19, "romtemperatur", { f: "graa", s: 14.5 })), t: "Målingene og modellen. Kurven nærmer seg romtemperaturen." },
       { eks: D`Et skiutstyrsfirma selger 400 par ski i året til 3000 kr. En analyse sier at de mister 20 kunder for hver hundrelapp prisen settes opp. Finn inntekten som funksjon av prisen $p$, og bestem prisen som gir størst inntekt.`, navn: "Modell fra tekst til svar", los: [
@@ -213,7 +213,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { grad: 4, sp: D`Preikestolen ligger 604 m over Lysefjorden. Fra en båt ser du kanten under vinkelen 38°. Etter å ha kjørt rett mot fjellet er vinkelen 52°. Hvor langt har båten kjørt?`, svar: D`$\frac{604}{\tan 38°}-\frac{604}{\tan 52°}\approx 773-472=301$ m` },
       { grad: 5, sp: D`Vis at arealet av en likebeint trekant med to sider på $s$ og toppvinkel $2v$ er $s^2\cdot\sin v\cdot\cos v$.`, linjer: 4, svar: D`Høyden deler trekanten i to med vinkelen $v$ på toppen. Høyden er $s\cos v$ og halve grunnlinja $s\sin v$. Arealet er $\frac{1}{2}\cdot 2s\sin v\cdot s\cos v$.` }
     ] },
-  { navn: "Enhetssirkelen og stumpe vinkler", ferd: ["m11-enhetssirkel"], inn: [
+  { navn: "Enhetssirkelen og stumpe vinkler", ferd: ["m11-enhetssirkel"], antall: 0, inn: [
       D`Hva er $\sin 140°$? I en rettvinklet trekant er begge de andre vinklene mindre enn 90°, så definisjonen vår gir ikke noe svar. Men mange trekanter har en stump vinkel, og vi vil regne på dem også. Derfor lager vi en ny definisjon. Kravet er at den må gi det *samme* som før for spisse vinkler.
 
       Tegn en sirkel med sentrum i origo og radius 1. Den kalles **enhetssirkelen**. Start på den positive $x$-aksen, og gå $v$ grader mot klokka. Da kommer vi til et punkt på sirkelen.`,
@@ -229,9 +229,9 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
 
         $$(\sin v)^2+(\cos v)^2=1$$`, navn: "Sammenhenger fra enhetssirkelen" },
       D`De to første er speilingen på figuren. Den siste er Pytagoras: I trekanten på enhetssirkelen er katetene $\sin v$ og $\cos v$ (eller $-\cos v$ når vinkelen er stump) og hypotenusen 1. Et negativt tall i andre er positivt, så formelen gjelder uansett.`,
-      { eks: D`Finn alle vinkler mellom 0° og 180° som passer: **a** $\;\sin v=0,8$ $\quad$ **b** $\;\cos v=-0,3$`, los: [
-        D`**a** Kalkulatoren gir $v=\sin^{-1}(0,8)\approx 53,1°$. Men to punkter på halvsirkelen har høyden 0,8. Det andre er speilbildet: $180°-53,1°=126,9°$. Det er **to** løsninger.`,
-        D`**b** $v=\cos^{-1}(-0,3)\approx 107,5°$. Bare ett punkt på halvsirkelen har førstekoordinat $-0,3$, så det er **én** løsning.`,
+      { eks: D`Finn alle vinkler mellom 0° og 180° som passer: **a)** $\;\sin v=0,8$ $\quad$ **b)** $\;\cos v=-0,3$`, los: [
+        D`**a)** Kalkulatoren gir $v=\sin^{-1}(0,8)\approx 53,1°$. Men to punkter på halvsirkelen har høyden 0,8. Det andre er speilbildet: $180°-53,1°=126,9°$. Det er **to** løsninger.`,
+        D`**b)** $v=\cos^{-1}(-0,3)\approx 107,5°$. Bare ett punkt på halvsirkelen har førstekoordinat $-0,3$, så det er **én** løsning.`,
         D`Cosinus skiller altså mellom spisse og stumpe vinkler, men sinus gjør det ikke. Det blir viktig når vi skal finne vinkler i trekanter.`] },
       { feil: D`$\sin v=0,8$ gir $v=53,1°$, ferdig.`, rett: D`Kalkulatoren gir bare den ene. Skriv alltid ned $180°-v$ også, og vurder om begge er mulige i oppgaven.` },
       { eks: D`$v$ er en stump vinkel med $\sin v=\frac{3}{5}$. Finn $\cos v$ og $\tan v$ eksakt.`, los: [
@@ -247,9 +247,20 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       Fra 0° til 90° vokser sinus fra 0 til 1, og så synker den tilbake til 0 ved 180°. Cosinus synker hele veien, fra 1 til $-1$. Se for deg punktet som vandrer langs halvsirkelen, så slipper du å pugge det.`,
       { tenk: D`Uten kalkulator: Hvilke av tallene er negative? $\sin 170°$, $\cos 95°$, $\tan 120°$, $\cos 89°$, $\sin 91°$.`, svar: D`$\cos 95°$ og $\tan 120°$. Sinus er positiv for alle vinkler mellom 0° og 180°.` }
     ], oppg: [
+      { grad: 1, sp: D`Er tallet positivt eller negativt? Svar uten kalkulator. $\sin 100°$, $\cos 100°$, $\tan 100°$, $\cos 10°$.`, svar: D`Positivt, negativt, negativt, positivt.` },
+      { grad: 1, sp: D`Finnes det en annen vinkel mellom 0° og 180° med samme sinus som denne? a) 25° b) 160° c) 90°`, svar: D`**a)** 155° **b)** 20° **c)** Nei` },
+      { grad: 1, sp: D`Punktet på enhetssirkelen som hører til 35°, er omtrent $(0,82; 0,57)$. Hvilket punkt hører til 145°? Hva er $\sin 145°$ og $\cos 145°$?`, svar: D`$(-0,82; 0,57)$. $\sin 145°\approx 0,57$ og $\cos 145°\approx -0,82$.` },
       { grad: 2, sp: D`$\cos 65°\approx 0,423$ og $\sin 65°\approx 0,906$. Finn $\sin 115°$, $\cos 115°$ og $\sin 25°$ uten kalkulator.`, svar: D`$\sin 115°\approx 0,906$, $\cos 115°\approx -0,423$ og $\sin 25°=\cos 65°\approx 0,423$.` },
+      { grad: 2, sp: D`Finn alle vinkler mellom 0° og 180°: a) $\sin v=0,55$ b) $\cos v=0,55$ c) $\sin v=1$ d) $\cos v=-0,9$`, svar: D`**a)** $33,4°$ og $146,6°$ **b)** $56,6°$ **c)** $90°$ **d)** $154,2°$` },
+      { grad: 2, sp: D`Skriv tallene fra minst til størst uten kalkulator: $\cos 160°$, $\sin 160°$, $\cos 90°$, $\sin 80°$, $\cos 100°$.`, svar: D`$\cos 160°$, $\cos 100°$, $\cos 90°$, $\sin 160°$, $\sin 80°$` },
+      { grad: 3, sp: D`En bom er 3,2 m lang og festet til en stolpe 1,0 m over bakken. Den ligger vannrett mot høyre og dreies så 125° mot klokka. Hvor høyt over bakken er tuppen? Hvor langt til siden for stolpen er den, og på hvilken side?`, svar: D`$1,0+3,2\sin 125°\approx 3,6$ m over bakken. $3,2\cos 125°\approx -1,8$, altså 1,8 m til venstre.` },
+      { grad: 3, sp: D`To sider i en trekant er 10 cm og 12 cm, og vinkelen mellom dem er 130°. Tegn trekanten med 12-siden som grunnlinje. Finn høyden og så arealet.`, svar: D`$h=10\sin 130°\approx 7,66$ cm. Arealet er $\frac{12\cdot 7,66}{2}\approx 46,0$ cm².` },
+      { grad: 3, sp: D`Punktet $P$ ligger på øvre halvdel av enhetssirkelen og har førstekoordinat $-0,6$. Finn andrekoordinaten uten kalkulator, og så vinkelen med.`, svar: D`$\sqrt{1-0,36}=0,8$. Vinkelen er $\cos^{-1}(-0,6)\approx 126,9°$.` },
       { grad: 4, sp: D`$v$ er en vinkel i en trekant, og $\cos v=-\frac{5}{13}$. Finn $\sin v$ og $\tan v$ eksakt.`, svar: D`$\sin v=\sqrt{1-\frac{25}{169}}=\frac{12}{13}$ (positiv) og $\tan v=-\frac{12}{5}$.` },
-      { grad: 5, sp: D`Vis at $1+(\tan v)^2=\frac{1}{(\cos v)^2}$ når $\cos v\neq 0$.`, svar: D`$1+\frac{(\sin v)^2}{(\cos v)^2}=\frac{(\cos v)^2+(\sin v)^2}{(\cos v)^2}=\frac{1}{(\cos v)^2}$` }
+      { grad: 4, sp: D`Linja $y=-2x$ danner en vinkel mellom 0° og 180° med den positive $x$-aksen. Kalkulatoren gir $\tan^{-1}(-2)\approx -63,4°$. Hva er vinkelen, og hvorfor må du rette på svaret?`, svar: D`$180°-63,4°=116,6°$. Kalkulatoren måler *med* klokka når tallet er negativt. En linje går begge veier, så å legge til 180° gir samme linje.` },
+      { grad: 5, sp: D`Vis at $1+(\tan v)^2=\frac{1}{(\cos v)^2}$ når $\cos v\neq 0$.`, svar: D`$1+\frac{(\sin v)^2}{(\cos v)^2}=\frac{(\cos v)^2+(\sin v)^2}{(\cos v)^2}=\frac{1}{(\cos v)^2}$` },
+      { grad: 5, sp: D`Vis at $(\sin v+\cos v)^2=1+2\sin v\cdot\cos v$. Bruk det til å finne $\sin v\cdot\cos v$ når $\sin v+\cos v=1,2$.`, svar: D`Første kvadratsetning og $(\sin v)^2+(\cos v)^2=1$. $1,44=1+2\sin v\cdot\cos v$ gir $0,22$.` },
+      { grad: 5, sp: D`Løs likningen $2(\sin v)^2+3\cos v=3$ for vinkler fra 0° til 180°. Tips: Bytt ut $(\sin v)^2$ med $1-(\cos v)^2$.`, svar: D`Med $u=\cos v$: $2u^2-3u+1=0$, så $u=1$ eller $u=\frac{1}{2}$. Det gir $v=0°$ eller $v=60°$.` }
     ] },
   { navn: "Eksakte verdier", ferd: ["m11-eksakte"], inn: [
       D`Kalkulatoren sier at $\sin 60°$ er 0,8660254. Det er ikke sant. Det er bare de første desimalene av et tall som aldri slutter. Noen få vinkler har heldigvis verdier vi kan skrive helt nøyaktig med røtter, og de kan vi finne selv med to figurer.
@@ -266,21 +277,21 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       Du trenger ikke pugge tabellen. Kan du de to figurene, kan du lage den på et halvt minutt. Det finnes også en huskeregel: Sinus til 0°, 30°, 45°, 60° og 90° er $\frac{\sqrt{0}}{2}$, $\frac{\sqrt{1}}{2}$, $\frac{\sqrt{2}}{2}$, $\frac{\sqrt{3}}{2}$ og $\frac{\sqrt{4}}{2}$.
 
       For de stumpe vinklene 120°, 135° og 150° bruker vi speilingen fra enhetssirkelen: samme sinus som 60°, 45° og 30°, men motsatt cosinus.`,
-      { eks: D`Finn eksakte verdier: **a** $\;\sin 120°$ $\quad$ **b** $\;\cos 135°$ $\quad$ **c** $\;\tan 150°$`, los: [
-        D`**a** $120°=180°-60°$, så $\sin 120°=\sin 60°=\frac{\sqrt{3}}{2}$.`,
-        D`**b** $135°=180°-45°$, så $\cos 135°=-\cos 45°=-\frac{\sqrt{2}}{2}$.`,
-        D`**c** $\tan 150°=\frac{\sin 150°}{\cos 150°}=\frac{1}{2}:\left(-\frac{\sqrt{3}}{2}\right)=-\frac{1}{\sqrt{3}}=-\frac{\sqrt{3}}{3}$.`] },
+      { eks: D`Finn eksakte verdier: **a)** $\;\sin 120°$ $\quad$ **b)** $\;\cos 135°$ $\quad$ **c)** $\;\tan 150°$`, los: [
+        D`**a)** $120°=180°-60°$, så $\sin 120°=\sin 60°=\frac{\sqrt{3}}{2}$.`,
+        D`**b)** $135°=180°-45°$, så $\cos 135°=-\cos 45°=-\frac{\sqrt{2}}{2}$.`,
+        D`**c)** $\tan 150°=\frac{\sin 150°}{\cos 150°}=\frac{1}{2}:\left(-\frac{\sqrt{3}}{2}\right)=-\frac{1}{\sqrt{3}}=-\frac{\sqrt{3}}{3}$.`] },
       { eks: D`I en rettvinklet trekant er en vinkel 30° og den hosliggende kateten 12. Finn de andre sidene eksakt.`, los: [
         D`Motstående katet: $x=12\cdot\tan 30°=12\cdot\frac{\sqrt{3}}{3}=4\sqrt{3}$.`,
         D`Hypotenusen er dobbelt så lang som den korteste kateten i en 30°-60°-90°-trekant: $8\sqrt{3}$.`,
         D`Kontroll: $(4\sqrt{3})^2+12^2=48+144=192$, og $(8\sqrt{3})^2=64\cdot 3=192$.`] },
       { feil: D`$\frac{1}{2}+\frac{\sqrt{3}}{2}\approx 1,37$ er det eksakte svaret.`, rett: D`Tegnet $\approx$ avslører at det er en tilnærming. Det eksakte svaret er $\frac{1+\sqrt{3}}{2}$. Når en oppgave ber om eksakt verdi, skal røttene stå.` },
-      { eks: D`Løs likningene for $0°\leq v\leq 180°$: **a** $\;2\sin v-\sqrt{3}=0$ $\quad$ **b** $\;2(\cos v)^2-\cos v-1=0$`, los: [
-        D`**a** $\sin v=\frac{\sqrt{3}}{2}$. Fra tabellen er $v=60°$, og speilbildet er $v=120°$.`,
-        D`**b** Dette er en andregradslikning i forkledning. Sett $u=\cos v$: $2u^2-u-1=0$ gir $u=\frac{1\pm\sqrt{1+8}}{4}$, altså $u=1$ eller $u=-\frac{1}{2}$.`,
+      { eks: D`Løs likningene for $0°\leq v\leq 180°$: **a)** $\;2\sin v-\sqrt{3}=0$ $\quad$ **b)** $\;2(\cos v)^2-\cos v-1=0$`, los: [
+        D`**a)** $\sin v=\frac{\sqrt{3}}{2}$. Fra tabellen er $v=60°$, og speilbildet er $v=120°$.`,
+        D`**b)** Dette er en andregradslikning i forkledning. Sett $u=\cos v$: $2u^2-u-1=0$ gir $u=\frac{1\pm\sqrt{1+8}}{4}$, altså $u=1$ eller $u=-\frac{1}{2}$.`,
         D`$\cos v=1$ gir $v=0°$. $\cos v=-\frac{1}{2}$ gir $v=180°-60°=120°$.`] },
       D`Hvorfor bry seg om eksakte verdier når vi har kalkulator? For det første viser de mønstre som desimaltall skjuler. Får vi 0,4330127 som svar, er det lite å lære av det. Skriver vi $\frac{\sqrt{3}}{4}$, ser vi at det er arealet av en likesidet trekant med side 1. For det andre samler avrundinger seg opp når vi regner videre. Den som regner eksakt helt til slutten, får det riktige svaret.`,
-      { visste: D`Flere vinkler har eksakte verdier, men de er styggere. For eksempel er $\sin 15°=\frac{\sqrt{6}-\sqrt{2}}{4}$ og $\sin 18°=\frac{\sqrt{5}-1}{4}$. Astronomen Ptolemaios i Alexandria brukte slike verdier for nesten 1900 år siden til å lage en tabell for hver halve grad. Den ble brukt i over tusen år. Dagens kalkulatorer regner ut sinus med noen få ganger og pluss hver gang du spør.` },
+      { visste: D`Flere vinkler har eksakte verdier, men de er styggere. For eksempel er $\sin 15°=\frac{\sqrt{6}-\sqrt{2}}{4}$ og $\sin 18°=\frac{\sqrt{5}-1}{4}$. Astronomen Ptolemaios i Alexandria brukte slike verdier for nesten 1900 år siden til å lage en tabell for hver halve grad. Den ble brukt i over tusen år. Dagens kalkulatorer har ingen tabell. De regner ut sinus på nytt hver gang, med noen få gangestykker og litt addisjon.` },
       D`En vanlig felle er å blande 30° og 60°. Da hjelper det å tenke på størrelsen. $\frac{1}{2}=0,5$ er mindre enn $\frac{\sqrt{3}}{2}\approx 0,87$. Sinus er høyden på enhetssirkelen, og 60° ligger høyere enn 30°. Da må $\sin 60°$ være den største av de to.`,
       { tenk: D`Vis at arealet av en likesidet trekant med side $s$ er $\frac{\sqrt{3}}{4}s^2$.`, svar: D`Høyden er $s\cdot\sin 60°=\frac{\sqrt{3}}{2}s$. Arealet er $\frac{1}{2}\cdot s\cdot\frac{\sqrt{3}}{2}s=\frac{\sqrt{3}}{4}s^2$.` }
     ], oppg: [
@@ -342,7 +353,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
 
         Den samme setningen gjelder for de andre sidene. Siden på venstre side ligger alltid rett overfor vinkelen på høyre side.`, navn: "Cosinussetningen" },
       D`Kjenner du igjen begynnelsen? $b^2+c^2$ er Pytagoras. Det siste leddet er en *korreksjon* for at vinkelen ikke er rett. Er $A$ spiss, er $\cos A$ positiv, og $a$ blir kortere enn Pytagoras ville gitt. Er $A$ stump, er $\cos A$ negativ. Da blir korreksjonen et pluss, og $a$ blir lengre. Er $A=90°$, er $\cos A=0$, og vi får Pytagoras tilbake.`,
-      { f: F.svg(470, 150, [[55, 0], [90, 150], [125, 320]].map(([v, x0]) => { const X = x => x0 + 14 + x * 13 + (v > 90 ? 34 : 0), Y = y => 118 - y * 13, p = [7 * C(v), 7 * S(v)], a = Math.sqrt(49 + 64 - 112 * C(v)); return `<path d="M${n1(X(0))} ${Y(0)}L${n1(X(8))} ${Y(0)}L${n1(X(p[0]))} ${n1(Y(p[1]))}z" fill="${FARGE.bla}" fill-opacity=".13" stroke="${FARGE.ink}" stroke-width="2.4" stroke-linejoin="round"/>` + F.linje(X(8), Y(0), X(p[0]), Y(p[1]), { f: "rod", b: 3 }) + tx((X(8) + X(p[0])) / 2 + 8, Y(p[1] / 2) - 4, tall(n1(a)), { f: "rod", s: 15, a: "start" }) + tx(X(4), 136, "8", { s: 14 }) + tx(X(p[0] / 2) - 8, Y(p[1] / 2), "7", { s: 14, a: "end" }) + tx(X(0) + (v > 90 ? 16 : 20), Y(0) - (v > 90 ? 12 : 8), v + "°", { s: 13.5, f: "oransje", a: "start" }); }).join(""), { alt: "Tre trekanter med sider 7 og 8 og økende vinkel", maks: 560 }), t: D`Samme to sider, 7 og 8. Når vinkelen øker, blir den tredje siden lengre.` },
+      { f: F.svg(470, 150, [[55, 0], [90, 150], [125, 320]].map(([v, x0]) => { const X = x => x0 + 14 + x * 13 + (v > 90 ? 34 : 0), Y = y => 118 - y * 13, p = [7 * C(v), 7 * S(v)], a = Math.sqrt(49 + 64 - 112 * C(v)); return `<path d="M${n1(X(0))} ${Y(0)}L${n1(X(8))} ${Y(0)}L${n1(X(p[0]))} ${n1(Y(p[1]))}z" fill="${FARGE.bla}" fill-opacity=".13" stroke="${FARGE.ink}" stroke-width="2.4" stroke-linejoin="round"/>` + F.linje(X(8), Y(0), X(p[0]), Y(p[1]), { f: "rod", b: 3 }) + tx((X(8) + X(p[0])) / 2 + 8, Y(p[1] / 2) - 4, tall(n1(a)), { f: "rod", s: 15, a: "start" }) + tx(X(4), 136, "8", { s: 14 }) + tx(X(p[0] / 2) - (v > 90 ? 10 : 8), Y(p[1] / 2) + (v > 90 ? 14 : 0), "7", { s: 14, a: "end" }) + tx(X(0) + (v > 90 ? 16 : 20), Y(0) - (v > 90 ? 12 : 8), v + "°", { s: 13.5, f: "oransje", a: "start" }); }).join(""), { alt: "Tre trekanter med sider 7 og 8 og økende vinkel", maks: 560 }), t: D`Samme to sider, 7 og 8. Når vinkelen øker, blir den tredje siden lengre.` },
       { eks: D`Finn avstanden mellom endene av de to veiene i innledningen.`, los: [
         D`Kall avstanden $a$. Da er $b=5$, $c=8$ og $A=40°$.`,
         D`$a^2=5^2+8^2-2\cdot 5\cdot 8\cdot\cos 40°=89-80\cos 40°\approx 27,7$`,
@@ -372,7 +383,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     ] },
   { navn: "Hvorfor setningene stemmer", ferd: ["m11-trigbevis"], inn: [
       D`Vi har bevist de tre setningene, men bare for trekanter der høyden faller *inne i* trekanten. Er en vinkel stump, havner høyden utenfor, og da ser figuren annerledes ut. Et bevis som ikke dekker alle tilfeller, er ikke ferdig. Nå tetter vi hullet.`,
-      { f: geo({ p: { A: [0, 0], B: [5, 0], C: [5 * C(125), 5 * S(125)], N: [5 * C(125), 0] }, flate: [["ABC", "bla", .14]], l: [["NA", "x", { stiplet: true, f: "graa", tf: "rod" }], ["AB", "c"], ["BC", "a"], ["AC", "b", { ved: -1 }], ["CN", "h", { stiplet: true, f: "rod" }]], v: [["BAC", "A", { R: 22 }], ["CNA", "90"], ["CAN", "180° − A", { R: 34, f: "lilla", rt: 66 }]], n: { N: "" }, b: 420, hoy: 270 }), t: D`Når $A$ er stump, faller høyden utenfor trekanten.` },
+      { f: geo({ p: { A: [0, 0], B: [5, 0], C: [5 * C(125), 5 * S(125)], N: [5 * C(125), 0] }, flate: [["ABC", "bla", .14]], l: [["NA", "x", { stiplet: true, f: "graa", tf: "rod" }], ["AB", "c"], ["BC", "a"], ["AC", "b", { ved: -1 }], ["CN", "h", { stiplet: true, f: "rod" }]], v: [["BAC", "A", { R: 22 }], ["CNA", "90"], ["CAN", "180° − A", { R: 34, f: "lilla", rt: 66 }]], n: { N: ["N", 0, 20] }, b: 420, hoy: 270 }), t: D`Når $A$ er stump, faller høyden utenfor trekanten.` },
       D`### Arealsetningen og sinussetningen
       I den rettvinklede trekanten $ANC$ er vinkelen ved $A$ lik $180°-A$. Derfor er $h=b\cdot\sin(180°-A)$. Men fra enhetssirkelen vet vi at $\sin(180°-A)=\sin A$. Altså er $h=b\cdot\sin A$, akkurat som før. Grunnlinja er fortsatt $c$, så arealet er
 
@@ -418,7 +429,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         4. Behold mange desimaler underveis. Rund av til slutt.
         5. Kontroller: Ligger den lengste siden overfor den største vinkelen?`, navn: "Strategi" },
       { eks: D`Du ser en fjelltopp $T$ under vinkelen 22°. Du går 250 m rett mot fjellet på flat mark og ser toppen under vinkelen 35°. Hvor høyt over deg er toppen?`, los: [
-        { t: D`Figur:`, f: geo({ p: { A: [0, 0], B: [250, 0], N: [591, 0], T: [591, 238.8] }, flate: [["ABT", "bla", .16], ["BNT", "gul", .2]], l: [["AB", "250 m"], ["BN"], ["NT", "h"], ["AT"], ["BT"]], v: [["BAT", "22°", { R: 46 }], ["NBT", "35°", { R: 34 }], ["BNT", "90"]], n: { N: "" }, b: 440, hoy: 230 }) },
+        { t: D`Tegn figur, og merk av alt du vet. Fjellet er 250 m nærmere i $B$ enn i $A$.`, f: geo({ p: { A: [0, 0], B: [250, 0], N: [591, 0], T: [591, 238.8] }, flate: [["ABT", "bla", .16], ["BNT", "gul", .2]], l: [["AB", "250 m"], ["BN"], ["NT", "h"], ["AT"], ["BT"]], v: [["BAT", "22°", { R: 46 }], ["NBT", "35°", { R: 34 }], ["BNT", "90"]], n: { N: "" }, b: 440, hoy: 230 }) },
         D`I den blå trekanten kjenner vi en side og to vinkler. Vinkel $ABT$ er $180°-35°=145°$, så vinkelen ved toppen er $180°-22°-145°=13°$.`,
         D`Sinussetningen: $\frac{BT}{\sin 22°}=\frac{250}{\sin 13°}$, så $BT=\frac{250\cdot\sin 22°}{\sin 13°}\approx 416,3$ m.`,
         D`I den gule trekanten er $BT$ hypotenus: $h=416,3\cdot\sin 35°\approx 239$ m.`] },
@@ -454,11 +465,11 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       2. Kjenner jeg et par, altså en side og vinkelen rett overfor? Bruk sinussetningen.
       3. Kjenner jeg to vinkler? Finn den tredje med vinkelsummen, så har du et par.
       4. Ellers: Bruk cosinussetningen.`,
-      { eks: D`Trekant $ABC$ har $AB=10$, $AC=8$ og $BC=7$. **a** Finn den største vinkelen. **b** Finn arealet. **c** Finn høyden fra $C$. **d** Halveringslinja til vinkel $C$ treffer $AB$ i $D$. Bruk sinussetningen til å vise at $\frac{AD}{DB}=\frac{8}{7}$.`, navn: "Mye ut av én trekant", los: [
-        D`**a** Den ligger overfor $AB$: $\cos C=\frac{8^2+7^2-10^2}{2\cdot 8\cdot 7}=\frac{13}{112}\approx 0,116$, så $C\approx 83,3°$. Trekanten er spissvinklet.`,
-        D`**b** $T=\frac{1}{2}\cdot 8\cdot 7\cdot\sin 83,3°\approx 27,8$.`,
-        D`**c** Arealet er også $\frac{1}{2}\cdot 10\cdot h$. Da er $h=\frac{2\cdot 27,8}{10}\approx 5,56$.`,
-        D`**d** La vinkelen $ADC$ være $u$. Vinkelen $BDC$ er da $180°-u$, og de har samme sinus. I trekant $ADC$ er $\frac{AD}{\sin\frac{C}{2}}=\frac{8}{\sin u}$, og i trekant $BDC$ er $\frac{DB}{\sin\frac{C}{2}}=\frac{7}{\sin u}$.`,
+      { eks: D`Trekant $ABC$ har $AB=10$, $AC=8$ og $BC=7$. **a)** Finn den største vinkelen. **b)** Finn arealet. **c)** Finn høyden fra $C$. **d)** Halveringslinja til vinkel $C$ treffer $AB$ i $D$. Bruk sinussetningen til å vise at $\frac{AD}{DB}=\frac{8}{7}$.`, navn: "Mye ut av én trekant", los: [
+        D`**a)** Den ligger overfor $AB$: $\cos C=\frac{8^2+7^2-10^2}{2\cdot 8\cdot 7}=\frac{13}{112}\approx 0,116$, så $C\approx 83,3°$. Trekanten er spissvinklet.`,
+        D`**b)** $T=\frac{1}{2}\cdot 8\cdot 7\cdot\sin 83,3°\approx 27,8$.`,
+        D`**c)** Arealet er også $\frac{1}{2}\cdot 10\cdot h$. Da er $h=\frac{2\cdot 27,8}{10}\approx 5,56$.`,
+        D`**d)** La vinkelen $ADC$ være $u$. Vinkelen $BDC$ er da $180°-u$, og de har samme sinus. I trekant $ADC$ er $\frac{AD}{\sin\frac{C}{2}}=\frac{8}{\sin u}$, og i trekant $BDC$ er $\frac{DB}{\sin\frac{C}{2}}=\frac{7}{\sin u}$.`,
         D`Del den første likningen på den andre. Alt med sinus forkortes bort, og $\frac{AD}{DB}=\frac{8}{7}$ står igjen.`] },
       { f: geo({ p: (() => { const x = (100 + 64 - 49) / 20, y = Math.sqrt(64 - x * x); return { A: [0, 0], B: [10, 0], C: [x, y], D: [10 * 8 / 15, 0] }; })(), flate: [["ADC", "bla", .16], ["DBC", "gul", .22]], l: [["AB"], ["BC", "7"], ["AC", "8"], ["CD", "", { f: "rod" }]], v: [["ADC", "u", { R: 20 }], ["ACD", "", { R: 26, f: "gronn" }], ["DCB", "", { R: 30, f: "gronn" }]], n: { D: ["D", 0, 20] }, b: 400, hoy: 260 }), t: D`Halveringslinja deler siden i samme forhold som de to andre sidene.` },
       { eks: D`Fra en utkikkspost $P$ ser vakten et skip i $A$, 6,0 km unna. Ti minutter senere er skipet i $B$, 8,5 km unna. Vinkelen $APB$ er 48°. Hvor fort går skipet, og hvor nær utkikksposten kommer det hvis det holder rett kurs?`, navn: "Fra peiling til fart", los: [
@@ -493,6 +504,193 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     D`Arealsetningen: $T=\frac{1}{2}bc\sin A$, med vinkelen mellom sidene.`,
     D`Sinussetningen: $\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}$. Når du finner en vinkel, sjekk også $180°-v$.`,
     D`Cosinussetningen: $a^2=b^2+c^2-2bc\cos A$. Er $A=90°$, er det Pytagoras.`,
-    D`Alle bevisene starter med å trekke en høyde og skrive den på to måter.`] }
+    D`Alle bevisene starter med å trekke en høyde og skrive den på to måter.`] },
+{ navn: "Bevis og logikk", laer: [
+    "Bruke tegnene for implikasjon og ekvivalens, og vite hva de lover",
+    "Avkrefte en påstand med et moteksempel",
+    "Bevise påstander om tall ved å regne med bokstaver",
+    "Forstå og lage bevis i geometri",
+    "Følge et bevis ved selvmotsigelse, og finne feil i et bevis"],
+  inn: [D`I 1742 skrev Christian Goldbach et brev til Leonhard Euler med en påstand som er slik i dagens språk: Hvert partall fra 4 og oppover er summen av to primtall. Prøv selv: $8=3+5$, $20=7+13$, $100=47+53$. Datamaskiner har sjekket alle partall opp til $4\cdot 10^{18}$ (2013), og det har stemt hver eneste gang.
+
+  Likevel vet ingen om påstanden er sann. Det finnes alltid et neste tall som ikke er prøvd. I matematikk holder det ikke at noe stemmer ofte. Vi vil vite at det *må* stemme, og hvorfor. Det er det et bevis gir oss, og når det først er laget, holder det for alltid.`],
+  del: [
+  { navn: "Implikasjon og ekvivalens", ferd: ["m11-logikk"], inn: [
+      D`Et bevis er en kjede av slutninger. For å bygge en slik kjede må vi være nøye med hva som følger av hva. Vi starter med **utsagn**: setninger som er enten sanne eller usanne. «7 er et primtall» er et utsagn. «Er 7 et fint tall?» er det ikke.
+
+      «Hvis et tall er delelig med 10, så er det delelig med 5.» Setningen binder sammen to utsagn. Vi skriver den kort med en pil:`,
+      { regel: D`$P\Rightarrow Q$ betyr «hvis $P$ er sann, så er $Q$ sann». Det kalles en **implikasjon**.
+
+        $P\Leftrightarrow Q$ betyr at pila går **begge veier**. Utsagnene er **ekvivalente**: Enten er begge sanne, eller så er begge usanne.`, navn: "Implikasjon og ekvivalens" },
+      { f: F.svg(430, 190, `<rect x="6" y="6" width="418" height="178" rx="4" fill="none" stroke="${FARGE.graa}" stroke-width="1.6"/><ellipse cx="215" cy="98" rx="170" ry="80" fill="${FARGE.gul}" fill-opacity=".22" stroke="${FARGE.ink}" stroke-width="2.4"/><ellipse cx="172" cy="112" rx="92" ry="48" fill="${FARGE.bla}" fill-opacity=".22" stroke="${FARGE.ink}" stroke-width="2.4"/>` + tx(215, 44, "delelig med 5", { s: 15.5 }) + tx(172, 92, "delelig med 10", { s: 15 }) + tx(172, 118, "20   70", { s: 16, f: "bla" }) + tx(172, 142, "1000", { s: 16, f: "bla" }) + tx(318, 86, "15", { s: 16, f: "oransje" }) + tx(304, 128, "35", { s: 16, f: "oransje" }) + tx(340, 114, "5", { s: 16, f: "oransje" }) + tx(400, 160, "7", { s: 16, f: "graa" }) + tx(34, 36, "12", { s: 16, f: "graa" }), { alt: "Tallene som er delelige med 10, ligger inni dem som er delelige med 5", maks: 480 }), t: D`Alt som ligger i den blå mengden, ligger også i den gule. Det omvendte gjelder ikke: 15 er med i den gule, men ikke i den blå.` },
+      D`Figuren viser hva en implikasjon lover, og hva den *ikke* lover. Er tallet delelig med 10, vet vi at det er delelig med 5. Vet vi bare at det er delelig med 5, kan vi ikke si noe om 10. Pila går én vei.
+
+      Vil du vise at en implikasjon er *usann*, trenger du bare ett tilfelle der $P$ er sann og $Q$ er usann. Et slikt tilfelle kalles et **moteksempel**. Tallet 15 er et moteksempel til «hvis et tall er delelig med 5, så er det delelig med 10».`,
+      { eks: D`Hvilket tegn skal stå mellom utsagnene, $\Rightarrow$, $\Leftarrow$ eller $\Leftrightarrow$? **a)** $x=3$ og $x^2=9$ $\quad$ **b)** $2x+1=7$ og $x=3$ $\quad$ **c)** $x>2$ og $x>5$`, los: [
+        D`**a)** Er $x=3$, er $x^2=9$. Men $x^2=9$ gjelder også for $x=-3$. Pila går bare mot høyre: $x=3\Rightarrow x^2=9$.`,
+        D`**b)** Trekk fra 1 og del på 2, så kommer vi fra venstre til høyre. Gang med 2 og legg til 1, så er vi tilbake. Begge veier: $2x+1=7\Leftrightarrow x=3$.`,
+        D`**c)** $x=3$ er større enn 2, men ikke større enn 5. Fra venstre går det altså ikke. Er $x>5$, er $x$ i hvert fall større enn 2: $x>2\Leftarrow x>5$.`] },
+      D`### Piler når vi løser likninger
+      Å løse en likning er å bytte den ut med stadig enklere likninger. Så lenge hvert steg er en ekvivalens, har alle likningene nøyaktig de samme løsningene. Å legge til, trekke fra, og gange eller dele med et tall som ikke er null, kan gjøres om igjen. Derfor er det trygt.
+
+      Å kvadrere begge sider er *ikke* trygt. $a=b$ gir $a^2=b^2$, men $a^2=b^2$ kan også bety at $a=-b$. Da får vi bare en pil mot høyre, og nye, **falske løsninger** kan snike seg inn.`,
+      { eks: D`Løs likningen $\sqrt{2x+3}=x$, og vis med piler hva som skjer.`, los: [
+        D`Kvadrer: $\sqrt{2x+3}=x\Rightarrow 2x+3=x^2$. Her går pila bare én vei.`,
+        D`Resten er ekvivalenser: $2x+3=x^2\Leftrightarrow x^2-2x-3=0\Leftrightarrow (x-3)(x+1)=0\Leftrightarrow x=3\lor x=-1$. Tegnet $\lor$ betyr «eller».`,
+        D`Kjeden sier: *Hvis* $x$ er en løsning, er $x$ enten 3 eller $-1$. Den sier ikke at begge er det. Vi må prøve dem.`,
+        D`$x=3$: $\sqrt{9}=3$ stemmer. $x=-1$: $\sqrt{1}=1$, og det er ikke $-1$. Den eneste løsningen er $x=3$.`] },
+      { feil: D`$x^2=5x$. Jeg deler på $x$ og får $x=5$.`, rett: D`$x=5\Rightarrow x^2=5x$, men ikke omvendt. Delingen forutsetter at $x\neq 0$, og løsningen $x=0$ forsvinner. Skriv heller $x^2-5x=0\Leftrightarrow x(x-5)=0\Leftrightarrow x=0\lor x=5$. Kvadrering kan gi for *mange* løsninger, og deling med $x$ kan gi for *få*.` },
+      D`### Å snu en implikasjon
+      Fra «hvis $P$, så $Q$» kan vi lage to nye setninger. Den **omvendte** er «hvis $Q$, så $P$». Den kan være sann eller usann, og må alltid undersøkes for seg.
+
+      Den andre er «hvis *ikke* $Q$, så *ikke* $P$». Den kalles den **kontrapositive**, og den er alltid sann når den første er det. Se på mengdefiguren: Et tall som ligger utenfor den gule mengden, kan umulig ligge i den blå. Er et tall ikke delelig med 5, er det heller ikke delelig med 10.`,
+      { tab: [["Setning", "Eksempel", "Sann?"], [D`$P\Rightarrow Q$`, "Er firkanten et kvadrat, så er den et rektangel.", "Ja"], [D`Den omvendte: $Q\Rightarrow P$`, "Er firkanten et rektangel, så er den et kvadrat.", "Nei"], [D`Den kontrapositive: ikke $Q\Rightarrow$ ikke $P$`, "Er firkanten ikke et rektangel, så er den ikke et kvadrat.", "Ja, alltid når den første er sann"]], t: "Tre setninger med de samme utsagnene" },
+      { eks: D`Fire kort har en bokstav på den ene siden og et tall på den andre. Du ser A, K, 4 og 7. Hvilke kort må du snu for å sjekke regelen «hvis det står en vokal på den ene siden, står det et partall på den andre»?`, navn: "Fire kort", los: [
+        D`Regelen er $P\Rightarrow Q$, der $P$ er «vokal» og $Q$ er «partall». Den brytes bare av et kort med vokal og oddetall.`,
+        D`A må snus: Er det et oddetall bak, er regelen brutt.`,
+        D`7 må snus: Er det en vokal bak, er regelen brutt. Det er den kontrapositive.`,
+        D`K og 4 kan ligge. Regelen sier ingenting om konsonanter, og et partall med en konsonant bak er lov. Da psykologen Peter Wason laget denne oppgaven på 1960-tallet, svarte de fleste feil.`] },
+      { tenk: D`«Hvis du får 5 eller 6 på prøven, har du bestått.» Per har bestått. Kari har ikke bestått. Hva vet du om karakterene deres?`, svar: D`Om Per vet vi ikke mer enn at han bestod. Om Kari vet vi at hun ikke fikk 5 eller 6. Det er den kontrapositive.` }
+    ], oppg: [
+      { grad: 2, sp: D`Skriv den omvendte og den kontrapositive av «Hvis $x>3$, så er $x^2>9$». Hvilke er sanne?`, svar: D`Omvendt: Hvis $x^2>9$, så er $x>3$. Usann, prøv $x=-4$. Kontrapositiv: Hvis $x^2\leq 9$, så er $x\leq 3$. Sann.` },
+      { grad: 3, sp: D`Løs $x-1=\sqrt{x+5}$. Sett riktig pil mellom hver linje, og forklar hvilken linje som gjør at du må sette prøve.`, linjer: 5, svar: D`$\Rightarrow x^2-2x+1=x+5\Leftrightarrow x^2-3x-4=0\Leftrightarrow x=4\lor x=-1$. Kvadreringen går bare én vei. $x=4$ passer ($3=3$), men $x=-1$ gir $-2$ og $2$. Svar: $x=4$.` },
+      { grad: 4, sp: D`Er dette en ekvivalens? $\;a\cdot b=0\Leftrightarrow a=0\lor b=0$. Og denne? $\;a\cdot b=a\cdot c\Leftrightarrow b=c$`, svar: D`Den første er sann og heter produktregelen. Den andre er usann fra venstre til høyre når $a=0$: $0\cdot 2=0\cdot 3$, men $2\neq 3$.` }
+    ] },
+  { navn: "Bevis med bokstaver", ferd: ["m11-bevis"], inn: [
+      D`Legg sammen to oddetall: $3+7=10$, $15+21=36$, $101+5=106$. Det blir partall hver gang. Men det finnes uendelig mange par, og vi rekker aldri å prøve alle. Bokstaver løser problemet. Én bokstav kan stå for *alle* tallene på en gang.
+
+      Først må vi oversette ordene til algebra. Et partall er 2 ganger et helt tall, og et oddetall er ett mer.`,
+      { tab: [["Med ord", "Med bokstaver"], ["Et partall", D`$2n$, der $n$ er et helt tall`], ["Et oddetall", D`$2n+1$`], ["Et tall som er delelig med 7", D`$7n$`], ["Tre tall etter hverandre", D`$n$, $n+1$, $n+2$`], ["To vilkårlige partall", D`$2m$ og $2n$, med *to* bokstaver`], ["Et tosifret tall med sifrene $a$ og $b$", D`$10a+b$`]], t: D`Oversettelser du har bruk for. Bokstavene står for hele tall.` },
+      { eks: D`Bevis at summen av to oddetall alltid er et partall.`, los: [
+        D`La oddetallene være $2m+1$ og $2n+1$, der $m$ og $n$ er hele tall.`,
+        D`Summen er $2m+1+2n+1=2m+2n+2=2(m+n+1)$.`,
+        D`$m+n+1$ er et helt tall. Summen er altså 2 ganger et helt tall, og det er akkurat det et partall er. Vi er ferdige.`] },
+      D`Legg merke til oppbygningen. Vi sier hva bokstavene betyr, regner, og ender med en **form** som viser det vi ville vise. Vil du vise at noe er delelig med 7, skal det stå 7 ganger en parentes til slutt. Tenk på det før du begynner å regne. Da vet du hva du leter etter.`,
+      { regel: D`1. Skriv hva bokstavene står for.
+        2. Skriv det du vet, som et uttrykk.
+        3. Skriv om til den formen du trenger.
+        4. Avslutt med en setning som sier hva du har vist.`, navn: "Et direkte bevis" },
+      { eks: D`Ta et tosifret tall, bytt om sifrene, og trekk det minste fra det største. Vis at svaret alltid er delelig med 9.`, los: [
+        D`Prøv først: $72-27=45$ og $91-19=72$. Det ser lovende ut.`,
+        D`La sifrene være $a$ og $b$ med $a>b$. Tallene er $10a+b$ og $10b+a$.`,
+        D`Differansen er $10a+b-(10b+a)=9a-9b=9(a-b)$. Det er 9 ganger et helt tall.`,
+        D`Beviset gir mer enn vi ba om: Differansen er 9 ganger forskjellen på sifrene. For 72 er det $9\cdot 5=45$.`] },
+      D`### Figurer som beviser
+      Noen ganger er en figur nok, hvis den viser noe som gjelder uansett størrelse. Se på summen av de første oddetallene: $1=1$, $1+3=4$, $1+3+5=9$, $1+3+5+7=16$. Det er kvadrattallene! Figuren viser hvorfor.`,
+      { f: F.svg(250, 214, [0, 1, 2, 3, 4].map(k => { let s = ""; const f = ["bla", "oransje", "gronn", "lilla", "rod"][k]; for (let i = 0; i <= k; i++) { const p = (x, y) => `<rect x="${12 + x * 36}" y="${166 - y * 36}" width="32" height="32" rx="4" fill="${FARGE[f]}" fill-opacity=".45" stroke="${FARGE.ink}" stroke-width="1.6"/>`; s += p(k, i) + (i < k ? p(i, k) : ""); } return s + tx(204, 189 - k * 36, (k ? "+ " : "") + (2 * k + 1), { s: 16, f, a: "start" }); }).join(""), { alt: "Vinkler med 1, 3, 5, 7 og 9 ruter danner et kvadrat", maks: 270 }), t: D`Hver ny vinkel har to ruter mer enn den forrige, og kvadratet vokser med 1 i hver retning.` },
+      D`Hver vinkel legger til en rad, en kolonne og et hjørne. Fra et kvadrat med side $n$ til et med side $n+1$ trengs $n+n+1=2n+1$ ruter, og det er alltid det neste oddetallet. Derfor er summen av de $n$ første oddetallene lik $n^2$.
+
+      ### Å motbevise
+      Skal du vise at en påstand er *gal*, trenger du ikke noe langt bevis. Ett moteksempel er nok. Til gjengjeld må du kanskje lete lenge etter det.`,
+      { eks: D`Euler la merke til at $n^2+n+41$ er et primtall for $n=0$, 1, 2, 3 og så videre. Er det alltid et primtall?`, los: [
+        D`De første verdiene er 41, 43, 47, 53, 61, 71, 83. Alle er primtall. Slik fortsetter det helt til $n=39$. Førti treff på rad!`,
+        D`Se på uttrykket. Setter vi inn $n=41$, er alle leddene delelige med 41: $41^2+41+41=41\cdot(41+1+1)=41\cdot 43$. Det er ikke et primtall.`,
+        D`Også $n=40$ svikter: $40^2+40+41=40\cdot 41+41=41\cdot 41$. Påstanden er gal, enda den holdt førti ganger.`] },
+      { eks: D`Her «bevises» det at $2=1$. Finn feilen.
+
+        La $a=b$, der $a\neq 0$. Gang med $a$: $a^2=ab$. Trekk fra $b^2$: $a^2-b^2=ab-b^2$. Faktoriser: $(a+b)(a-b)=b(a-b)$. Del på $a-b$: $a+b=b$. Siden $a=b$, er $2b=b$, altså $2=1$.`, navn: "Finn feilen", los: [
+        D`Sett inn tall i hver linje, for eksempel $a=b=3$. $9=9$, $0=0$, $6\cdot 0=3\cdot 0$, og så $6=3$. Feilen ligger mellom de to siste.`,
+        D`Der deles det på $a-b$. Men $a=b$, så $a-b=0$. Å dele på null er ikke lov, for $6\cdot 0=3\cdot 0$ betyr ikke at $6=3$.`,
+        D`Å sette inn tall er en god måte å finne feil i algebra på. Den første linja som ikke stemmer, avslører steget.`] },
+      { feil: D`La tallene være $2n$ og $2n$. Summen er $4n$, så summen av to partall er alltid delelig med 4.`, rett: D`Med samme bokstav har du bare bevist det for to *like* partall. $2+4=6$ er et moteksempel. Bruk $2m$ og $2n$. Summen er $2(m+n)$, og mer kan vi ikke love.` },
+      { tenk: D`Hvorfor kan vi ikke starte et bevis med det vi skal vise? Ta «beviset»: $-3=3$. Kvadrer: $9=9$. Det stemmer, altså er $-3=3$.`, svar: D`Pilene går feil vei. $-3=3\Rightarrow 9=9$ er en sann implikasjon, men vi kan ikke gå tilbake. En gal påstand kan gi noe sant. Start med det du vet, og slutt med det du skal vise.` }
+    ], oppg: [
+      { grad: 2, sp: D`Bevis at produktet av et partall og et hvilket som helst helt tall er et partall.`, svar: D`La tallene være $2m$ og $n$. Produktet er $2mn=2(mn)$, og $mn$ er et helt tall.` },
+      { grad: 3, sp: D`Bevis at et tresifret tall er delelig med 3 når tverrsummen er det. Tips: $100a+10b+c=99a+9b+(a+b+c)$.`, svar: D`$99a+9b=3(33a+3b)$ er delelig med 3. Er $a+b+c=3k$, er tallet $3(33a+3b+k)$.` },
+      { grad: 4, sp: D`Bevis at kvadratet av et oddetall alltid gir rest 1 når det deles på 8. Tips: Av to tall etter hverandre er det ene et partall.`, linjer: 4, svar: D`$(2n+1)^2=4n^2+4n+1=4n(n+1)+1$. $n(n+1)$ er et partall, $2k$. Kvadratet er $8k+1$.` },
+      { grad: 5, sp: D`La $x$ og $y$ være positive. Start med at $(\sqrt{x}-\sqrt{y})^2\geq 0$, og vis at $\frac{x+y}{2}\geq\sqrt{xy}$. Når er de like?`, linjer: 4, svar: D`$x-2\sqrt{xy}+y\geq 0$ gir $x+y\geq 2\sqrt{xy}$. Del på 2. Likhet når $\sqrt{x}=\sqrt{y}$, altså $x=y$.` }
+    ] },
+  { navn: "Bevis i geometri, og bevis ved selvmotsigelse", km: "KM12764", inn: [
+      D`Du har visst siden mellomtrinnet at vinklene i en trekant er 180° til sammen. Men *hvorfor*? Å måle hjelper ikke, for ingen måling er nøyaktig, og ingen kan måle alle trekanter. Trikset er å tegne én linje til.`,
+      { f: geo({ p: { A: [0, 0], B: [6, 0], C: [2.2, 3], P: [-.6, 3], Q: [6.4, 3] }, flate: [["ABC", "bla", .1]], l: [["AB"], ["BC"], ["AC"], ["PQ", "", { stiplet: true, f: "graa" }]], v: [["BAC", "A", { R: 26, f: "rod" }], ["ABC", "B", { R: 30, f: "gronn" }], ["ACB", "C", { R: 26 }], ["PCA", "A", { R: 22, f: "rod" }], ["BCQ", "B", { R: 30, f: "gronn" }]], n: { P: "", Q: "", C: "", A: "", B: "" }, b: 400, hoy: 230 }), t: D`Linja gjennom toppen er parallell med grunnlinja.` },
+      D`Når en linje krysser to parallelle linjer, danner den samme vinkel med begge. Derfor finner vi vinkel $A$ igjen til venstre på toppen, og vinkel $B$ til høyre. Langs den stiplede linja ligger nå alle de tre vinklene ved siden av hverandre. Til sammen er de en rett strek, altså 180°. Vi brukte ingenting spesielt ved trekanten, så det gjelder alle.
+
+      ### Pytagoras' setning
+      Det finnes flere hundre bevis for Pytagoras. Her er et av de vakreste. Ta fire like rettvinklede trekanter med katetene $a$ og $b$ og hypotenusen $c$. Legg dem i hjørnene av et kvadrat med side $a+b$.`,
+      { f: geo({ p: { A: [0, 0], B: [7, 0], C: [7, 7], D: [0, 7], E: [3, 0], F: [7, 3], G: [4, 7], H: [0, 4] }, flate: [["EFGH", "gul", .3], ["AEH", "bla", .2], ["EBF", "bla", .2], ["FCG", "bla", .2], ["GDH", "bla", .2]], l: [["AE", "a"], ["EB", "b"], ["BF", "a"], ["FC", "b"], ["CG", "a"], ["GD", "b"], ["DH", "a"], ["HA", "b"], ["EF", "c", { ved: -1, tf: "lilla" }], ["FG", "c", { ved: -1, tf: "lilla" }], ["GH", "c", { ved: -1, tf: "lilla" }], ["HE", "c", { ved: -1, tf: "lilla" }]], v: [["HAE", "90"], ["EBF", "90"], ["FCG", "90"], ["GDH", "90"]], n: { A: "", B: "", C: "", D: "", E: "", F: "", G: "", H: "" }, b: 290, hoy: 290 }), t: D`Fire like trekanter og et skrått kvadrat med side $c$` },
+      { eks: D`Bruk figuren til å bevise at $a^2+b^2=c^2$.`, navn: "Pytagoras' setning", los: [
+        D`Vi må vite at den gule firkanten er et kvadrat. Alle sidene er $c$. De to spisse vinklene i en trekant er 90° til sammen, for den tredje er 90°. Langs en side av det store kvadratet møtes de to og en gul vinkel, og sammen er de 180°. Den gule vinkelen er altså $180°-90°=90°$.`,
+        D`Arealet av det store kvadratet er $(a+b)^2=a^2+2ab+b^2$.`,
+        D`Det er også fire trekanter pluss det gule kvadratet: $4\cdot\frac{1}{2}ab+c^2=2ab+c^2$.`,
+        D`De to uttrykkene er samme areal: $a^2+2ab+b^2=2ab+c^2$. Trekk fra $2ab$, og $a^2+b^2=c^2$ står igjen.`] },
+      { eks: D`$AB$ er diameter i en sirkel, og $C$ er et annet punkt på sirkelen. Bevis at vinkel $C$ er 90°.`, navn: "Vinkelen i en halvsirkel", los: [
+        { t: D`Trekk en hjelpelinje fra sentrum $S$ til $C$. Nå er $SA=SB=SC$, for alle er radier.`, f: geo({ p: { A: [-1, 0], B: [1, 0], S: [0, 0], C: [C(62), S(62)] }, flate: [["ASC", "bla", .16], ["SBC", "gul", .25]], l: [["AS"], ["SB"], ["AC"], ["BC"], ["SC", "", { f: "lilla" }]], v: [["SAC", "u", { R: 34, f: "rod" }], ["ACS", "u", { R: 34, f: "rod" }], ["SBC", "v", { R: 26, f: "gronn" }], ["BCS", "v", { R: 26, f: "gronn" }]], n: { S: ["S", 0, 18] }, b: 340, hoy: 210, ekstra: (X, Y) => `<path d="M${X(-1)} ${Y(0)}A${X(1) - X(0)} ${X(1) - X(0)} 0 0 1 ${X(1)} ${Y(0)}" fill="none" stroke="${FARGE.graa}" stroke-width="2" stroke-dasharray="6 5"/>` }) },
+        D`Trekantene $ASC$ og $SBC$ er likebeinte. Kall de like vinklene $u$ i den første og $v$ i den andre.`,
+        D`Vinkelsummen i den store trekanten er $u+(u+v)+v=2u+2v=180°$.`,
+        D`Altså er $u+v=90°$, og $u+v$ er nettopp vinkel $C$.`] },
+      D`### Bevis ved selvmotsigelse
+      Noen påstander handler om at noe *ikke* finnes. Da kan vi ikke lete, for vi kan aldri vite om vi har lett lenge nok. I stedet gjør vi noe frekt: Vi later som om det finnes, og regner videre. Kommer vi fram til noe som er umulig, må antakelsen ha vært gal. Metoden heter **bevis ved selvmotsigelse**.
+
+      Vi trenger et lite hjelperesultat først: *Hvis $n^2$ er et partall, så er $n$ et partall.* Det er lettest å bevise den kontrapositive. Er $n$ et oddetall, er $n=2k+1$, og $n^2=4k^2+4k+1=2(2k^2+2k)+1$. Det er også et oddetall. Dermed kan ikke $n^2$ være et partall uten at $n$ er det.`,
+      { eks: D`Bevis at $\sqrt{2}$ ikke kan skrives som en brøk av hele tall.`, navn: "Kvadratroten av 2 er irrasjonal", los: [
+        D`Anta det motsatte: $\sqrt{2}=\frac{p}{q}$, der $p$ og $q$ er positive hele tall, og brøken er forkortet så mye som mulig.`,
+        D`Kvadrer og gang med $q^2$: $p^2=2q^2$. Altså er $p^2$ et partall, og da er $p$ et partall. Skriv $p=2k$.`,
+        D`Sett inn: $4k^2=2q^2$, så $q^2=2k^2$. Nå er $q^2$ et partall også, og da er $q$ et partall.`,
+        D`Men hvis både $p$ og $q$ er partall, kan brøken forkortes med 2. Det strider mot at den var forkortet så mye som mulig. Antakelsen var gal, og $\sqrt{2}$ er **irrasjonal**.`] },
+      { eks: D`Bevis at det finnes uendelig mange primtall.`, navn: "Euklids bevis", los: [
+        D`Anta at det bare finnes et bestemt antall, og at listen over *alle* er $p_1, p_2, …, p_n$.`,
+        D`Gang alle sammen og legg til 1. Kall tallet $N=p_1\cdot p_2\cdot …\cdot p_n+1$.`,
+        D`Deler vi $N$ på et av primtallene i listen, får vi 1 i rest. Ingen av dem går opp i $N$.`,
+        D`Men alle hele tall større enn 1 er delelige med minst ett primtall. Det må altså finnes et primtall som ikke står på listen. Det strider mot at listen var fullstendig.`] },
+      { visste: D`Beviset for at det finnes uendelig mange primtall, står i Euklids *Elementer* fra omkring 300 f.Kr. Det er rundt 2300 år gammelt og like riktig i dag. Niels Henrik Abel viste i 1824 at den generelle femtegradslikningen ikke har noen løsningsformel med røtter. Også det er et bevis for at noe ikke finnes.` },
+      { tenk: D`Prøv å bruke beviset for $\sqrt{2}$ på $\sqrt{4}$. Det må gå galt, for $\sqrt{4}=2$ er jo en brøk, $\frac{2}{1}$. I hvilket steg svikter det?`, svar: D`$p^2=4q^2$ gir at $p$ er et partall, $p=2k$. Men da er $4k^2=4q^2$, så $q^2=k^2$, og det sier ikke at $q$ er et partall. Det blir ingen selvmotsigelse.` }
+    ], oppg: [
+      { grad: 1, sp: D`Vinklene i en trekant er $x$, $2x$ og $3x$. Vis at trekanten er rettvinklet.`, svar: D`$6x=180°$ gir $x=30°$, og $3x=90°$.` },
+      { grad: 2, sp: D`Bruk vinkelsummen i en trekant til å vise at vinkelsummen i en firkant er 360°. Hva er den i en femkant, og i en $n$-kant?`, svar: D`En diagonal deler firkanten i to trekanter: $2\cdot 180°$. En femkant blir tre trekanter, 540°. En $n$-kant gir $(n-2)\cdot 180°$.` },
+      { grad: 2, sp: D`Bevis at det ikke finnes noe minste positivt tall.`, svar: D`Anta at $m$ er det minste. Da er $\frac{m}{2}$ positivt og mindre. Selvmotsigelse.` },
+      { grad: 3, sp: D`Forlenger vi en side i en trekant, får vi en *utvendig* vinkel. Bevis at den er like stor som summen av de to indre vinklene som ikke ligger ved siden av.`, svar: D`La vinkelen ved siden av være $C$. Den utvendige er $180°-C$. Siden $A+B+C=180°$, er $A+B=180°-C$.` },
+      { grad: 3, sp: D`Bruk at $\sqrt{2}$ er irrasjonal, til å bevise at $\sqrt{2}+1$ også er det.`, svar: D`Anta $\sqrt{2}+1=\frac{p}{q}$. Da er $\sqrt{2}=\frac{p}{q}-1=\frac{p-q}{q}$, en brøk. Selvmotsigelse.` },
+      { grad: 4, sp: D`James Garfield, som ble USAs president i 1881, fant et bevis for Pytagoras' setning. Han brukte et trapes med parallelle sider $a$ og $b$ og høyde $a+b$. Det deles i to rettvinklede trekanter med kateter $a$ og $b$, og en rettvinklet trekant der begge katetene er $c$. Tegn det, og gjennomfør beviset.`, linjer: 6, svar: D`Trapeset: $\frac{(a+b)(a+b)}{2}$. Trekantene: $2\cdot\frac{ab}{2}+\frac{c^2}{2}$. Gang med 2: $a^2+2ab+b^2=2ab+c^2$.` },
+      { grad: 4, sp: abc(D`Vi skal vise at $\sqrt{3}$ er irrasjonal.`, D`Vis at hvis $n$ ikke er delelig med 3, er $n^2$ det heller ikke. Skriv $n=3k+1$ eller $n=3k+2$.`, D`Fullfør beviset etter mønsteret for $\sqrt{2}$.`), linjer: 6, svar: svar(D`$(3k+1)^2=3(3k^2+2k)+1$ og $(3k+2)^2=3(3k^2+4k+1)+1$. Begge gir rest 1.`, D`$p^2=3q^2$ gir $p=3k$. Da er $q^2=3k^2$, så $q$ er også delelig med 3. Brøken kunne forkortes. Selvmotsigelse.`) },
+      { grad: 5, sp: D`Bevis at $\lg 2$ er irrasjonal. Tips: Anta at $\lg 2=\frac{p}{q}$ og skriv det uten logaritme.`, linjer: 4, svar: D`$10^{\frac{p}{q}}=2$ gir $10^p=2^q$ med $p$ og $q$ positive. Venstre side er delelig med 5, men det er ikke $2^q$. Selvmotsigelse.` }
+    ] },
+  { navn: "Test deg selv", km: "KM12764", inn: [
+      D`Et ferdig bevis ser ofte ut som om det falt ned fra himmelen. Det gjorde det ikke. Bak ligger kladd, blindveier og figurer. Slik kan du gå fram når du skal finne et selv.
+
+      **Prøv små tall eller en enkel figur først.** Da forstår du hva påstanden sier, og du oppdager om den er gal. Finner du et moteksempel, er du ferdig med en gang.
+
+      **Skriv ned det du vet, og det du vil fram til.** Regn litt fra begge ender i kladden. Når de møtes, skriver du det pent i riktig rekkefølge: fra det du vet, til det du skal vise.
+
+      **Se etter et triks du kjenner.** Faktoriser. Skriv den samme størrelsen på to måter. Tegn en hjelpelinje. Bruk at et kvadrat aldri er negativt. Prøv den kontrapositive. Anta det motsatte.`,
+      { tab: [["Påstanden handler om", "Prøv dette"], ["Partall, oddetall, delelighet", "Direkte bevis med $2n$, $2n+1$ og faktorisering"], ["At noe er større enn eller lik", D`Start med et kvadrat: $(a-b)^2\geq 0$`], ["En formel i geometri", "Skriv et areal på to måter, eller tegn en hjelpelinje"], ["At noe ikke finnes", "Selvmotsigelse"], ["Hvis …, så …, og det går i stå", "Den kontrapositive"], ["At noe er galt", "Ett moteksempel"]], t: "Hvilken metode passer?" },
+      { eks: D`Bevis at $n^3-n$ er delelig med 6 for alle hele tall $n$.`, navn: "Faktorisering gjør jobben", los: [
+        D`Prøv: $n=2$ gir 6, $n=3$ gir 24, $n=4$ gir 60, $n=5$ gir 120. Det ser riktig ut.`,
+        D`Faktoriser: $n^3-n=n(n^2-1)=(n-1)\cdot n\cdot(n+1)$. Det er tre hele tall etter hverandre!`,
+        D`Av tre tall etter hverandre er alltid minst ett et partall, og nøyaktig ett er delelig med 3.`,
+        D`Produktet er delelig med både 2 og 3. Siden 2 og 3 ikke har noen felles faktor, er det delelig med $2\cdot 3=6$.`] },
+      { eks: D`Sant eller usant? Bevis eller motbevis. **a)** Summen av fire hele tall etter hverandre er delelig med 4. **b)** Differansen mellom kvadratene av to oddetall er delelig med 8. **c)** Summen av to irrasjonale tall er irrasjonal.`, navn: "Bevis eller motbevis", los: [
+        D`**a)** Usant: $1+2+3+4=10$. Det stemmer faktisk aldri, for $n+(n+1)+(n+2)+(n+3)=4n+6=4(n+1)+2$ gir alltid 2 i rest.`,
+        D`**b)** Prøv: $5^2-3^2=16$ og $7^2-1^2=48$. La tallene være $2m+1$ og $2n+1$. Differansen er $4m^2+4m-4n^2-4n=4m(m+1)-4n(n+1)$.`,
+        D`Av $m$ og $m+1$ er det ene et partall, så $m(m+1)$ er et partall. Det samme gjelder $n(n+1)$. Begge leddene er dermed 4 ganger et partall, altså delelige med 8. Påstanden er sann.`,
+        D`**c)** Usant: $\sqrt{2}$ og $-\sqrt{2}$ er irrasjonale, men summen er 0.`] },
+      { f: F.svg(330, 190, (() => { let s = ""; for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) s += `<rect x="${60 + c * 34}" y="${14 + r * 30}" width="34" height="30" fill="${FARGE[c <= r ? "bla" : "gul"]}" fill-opacity="${c <= r ? .4 : .3}" stroke="${FARGE.ink}" stroke-width="1.5"/>`; return s + tx(48, 95, "n", { s: 17, f: "rod", a: "end" }) + tx(162, 184, "n + 1", { s: 17, f: "rod" }); })(), { alt: "To like trapper danner et rektangel med sidene n og n + 1", maks: 360 }), t: D`To like trapper med $1+2+3+4+5$ ruter fyller et rektangel på $5\cdot 6$.` },
+      D`Figuren er et bevis for en berømt formel. Den blå trappa har $1+2+3+…+n$ ruter. Den gule er lik, bare snudd. Sammen fyller de et rektangel med $n(n+1)$ ruter, så summen må være $\frac{n(n+1)}{2}$. Tallene fra 1 til 100 blir $\frac{100\cdot 101}{2}=5050$. Merk at figuren er tegnet for $n=5$, men tanken virker for alle $n$. Det er det som skiller et figurbevis fra et eksempel.
+
+      ### Når du leser et bevis
+      Du kommer til å lese flere bevis enn du lager selv. Les sakte og med blyant. Still tre spørsmål til hver linje: Hva er det som påstås? Hvorfor følger det av det som står over? Hvor brukes forutsetningene? Står det at $q$ ikke er null, eller at vinkelen er spiss, skal det komme til nytte et sted. Hvis ikke var det unødvendig, eller så er det et hull i beviset.
+
+      Prøv også å sette inn tall. Det beviser ingenting, men det viser deg hva linja sier. Stopper du opp, så skriv om linja med egne ord. Til slutt lukker du boka og ser om du kan gjengi hovedideen i én setning, for eksempel «vi skrev samme areal på to måter». Kan du det, kan du som regel finne resten igjen selv.
+
+      Når du skriver selv, så husk leseren. Bruk ord mellom formlene: «siden», «derfor», «altså». Si hva bokstavene står for, og si fra når du er ferdig.`
+    ], oppg: [
+      { grad: 1, sp: UTEN + abc(D`Sett inn $\Rightarrow$, $\Leftarrow$ eller $\Leftrightarrow$:`, D`$x=4\;$ … $\;x^2=16$`, D`Tallet er delelig med 10 … tallet ender på 0`, D`Firkanten er et rektangel … firkanten er et kvadrat`), svar: svar(D`$\Rightarrow$`, D`$\Leftrightarrow$`, D`$\Leftarrow$`) },
+      { grad: 1, sp: UTEN + abc(D`Finn et moteksempel:`, D`Alle primtall er oddetall.`, D`$x^2>x$ for alle positive $x$.`, D`Hvis $a>b$, så er $a^2>b^2$.`), svar: svar("2", D`For eksempel $x=0,5$`, D`For eksempel $a=1$ og $b=-2$`) },
+      { grad: 2, sp: UTEN + D`Bevis at produktet av to partall er delelig med 4.`, svar: D`$2m\cdot 2n=4mn$` },
+      { grad: 2, sp: UTEN + D`«Hvis det har regnet, er gata våt.» Skriv den kontrapositive og den omvendte setningen. Hvilken av dem kan du stole på?`, svar: D`Kontrapositiv: Er gata ikke våt, har det ikke regnet. Den er sann når den første er det. Omvendt: Er gata våt, har det regnet. Den kan være gal, for noen kan ha spylt gata.` },
+      { grad: 3, sp: UTEN + D`Legg sammen et tosifret tall og tallet med sifrene byttet om. Bevis at summen er delelig med 11.`, svar: D`$(10a+b)+(10b+a)=11a+11b=11(a+b)$` },
+      { grad: 3, sp: UTEN + D`Løs $\sqrt{x+6}=x$, og forklar med piler hvorfor du får en falsk løsning.`, svar: D`$\Rightarrow x+6=x^2\Leftrightarrow x=3\lor x=-2$. Kvadreringen er bare en implikasjon. $x=-2$ gir $2$ til venstre og $-2$ til høyre. Løsningen er $x=3$.` },
+      { grad: 4, sp: UTEN + D`Vis at $a^2+b^2\geq 2ab$ for alle tall $a$ og $b$. Bruk det til å vise at $x+\frac{1}{x}\geq 2$ når $x>0$.`, svar: D`$(a-b)^2\geq 0$ gir $a^2+b^2\geq 2ab$. Sett $a=\sqrt{x}$ og $b=\frac{1}{\sqrt{x}}$. Da er $ab=1$.` },
+      { grad: 4, sp: UTEN + D`Vis at differansen mellom kvadratene av to partall etter hverandre er delelig med 4, men aldri med 8.`, svar: D`$(2n+2)^2-(2n)^2=8n+4=4(2n+1)$. $2n+1$ er et oddetall, så det mangler en faktor 2.` },
+      { grad: 5, sp: UTEN + D`$\sqrt{6}$ er irrasjonal. Bruk det til å bevise at $\sqrt{2}+\sqrt{3}$ er irrasjonal.`, linjer: 4, svar: D`Anta at summen er en brøk $r$. Da er $r^2=2+2\sqrt{6}+3$, så $\sqrt{6}=\frac{r^2-5}{2}$. Det er også en brøk. Selvmotsigelse.` },
+      { grad: 5, sp: UTEN + D`Koeffisientene $a$, $b$ og $c$ er oddetall. Bevis at $ax^2+bx+c=0$ ikke har noen løsning som er et helt tall.`, linjer: 5, svar: D`Er $x$ et partall, er $ax^2+bx$ et partall, og med $c$ blir summen et oddetall. Er $x$ et oddetall, er alle de tre leddene oddetall, og summen er et oddetall. 0 er et partall, så likningen kan ikke stemme.` }
+    ] }
+  ],
+  sam: [
+    D`$P\Rightarrow Q$ betyr «hvis $P$, så $Q$». $P\Leftrightarrow Q$ gjelder begge veier. Den omvendte setningen må sjekkes for seg, men den kontrapositive er alltid sann når den første er det.`,
+    D`Kvadrering gir bare en pil mot høyre. Sett prøve. Del aldri på noe som kan være null.`,
+    D`Ett moteksempel feller en påstand. Mange eksempler beviser den ikke.`,
+    D`I et direkte bevis oversetter du til bokstaver og skriver om til en form som viser påstanden: $2n$ er et partall, $2n+1$ et oddetall.`,
+    D`I geometri hjelper det å tegne en linje til, eller å skrive det samme arealet på to måter.`,
+    D`Bevis ved selvmotsigelse: Anta det motsatte, og vis at det fører til noe umulig. Slik ser vi at $\sqrt{2}$ er irrasjonal.`] },
 ]];
 }

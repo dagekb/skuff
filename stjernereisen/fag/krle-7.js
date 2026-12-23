@@ -84,7 +84,7 @@ const lag = TRINN => ({ Q, B, T = [], S, K, L, H, DEL, E = [], RA, vekt = 7, ...
    tabO: en tabell der hver rad (en religion, et livssyn, en tenker) har sin verdi i hvert emne. M = { rader: { nøkkel: "navn i teksten" }, ord: "Hvilken religion", emner: [{ navn, sp: rad => spørsmålet, omv: "Hvem gjør dette?", v: { nøkkel: "verdien" }, h: { nøkkel: "forklaring" }, ogs: { nøkkel: "andre rader verdien også kan passe til" } }] } */
 const tabO = (M, n, r) => {
   const e = r.av(M.emner.filter(x => !x.g || x.g.includes(n))), nk = Object.keys(e.v), k = r.av(nk), ogs = (x, a, b) => !!(x.ogs && x.ogs[a] && x.ogs[a].split(" ").includes(b)), fkl = q => `**${stor(M.rader[q])}:** ${punktum(stor(e.v[q]))}${e.h && e.h[q] ? " " + punktum(e.h[q]) : ""}`, form = r.av([["omv", "sp", "par"], ["omv", "sp", "par"], ["omv", "sp", "par", "alle"], ["sp", "par", "alle"], ["par", "alle", "alle"]][n - 1]);
-  if (form === "par") { const l = []; for (const q of r.bland(nk)) if (l.length < (n < 3 ? 3 : n < 5 ? 4 : 5) && !l.some(z => ogs(e, z, q) || ogs(e, q, z))) l.push(q); if (l.length > 2) return { type: "par", sp: e.par || `**${e.navn}:** Hva hører sammen?`, par: l.map(q => [stor(M.rader[q]), stor(e.v[q])]), hint: "Begynn med den du er helt sikker på.", losning: l.map(fkl).join("\n") }; }
+  if (form === "par") { const l = []; for (const q of r.bland(nk)) if (l.length < (n < 3 ? 3 : n < 5 ? 4 : 5) && !l.some(z => ogs(e, z, q) || ogs(e, q, z))) l.push(q); if (l.length > 2) return { type: "par", sp: e.par || `**${e.navn}${/[?]$/.test(e.navn) ? "" : ":"}** Hva hører sammen?`, par: l.map(q => [stor(M.rader[q]), stor(e.v[q])]), hint: "Begynn med den du er helt sikker på.", losning: l.map(fkl).join("\n") }; }
   if (form === "alle") { const har = (q, x) => x.v[q] && !(x.g && !x.g.includes(n)), q = r.av(Object.keys(M.rader).filter(z => M.emner.filter(x => har(z, x)).length > 1)), mine = M.emner.filter(x => har(q, x)), a = r.trekk(mine, r.hel(2, Math.min(3, mine.length))).map(x => [x, q]), b = []; for (const x of r.bland(M.emner.filter(x => !(x.g && !x.g.includes(n))))) { const l = Object.keys(x.v).filter(z => z !== q && !ogs(x, z, q)); if (b.length < 5 - a.length && l.length) b.push([x, r.av(l)]); } return { type: "flervalg", sp: `Velg alt som passer best til **${M.rader[q]}**.`, riktige: a.map(([x, z]) => stor(x.v[z])), feil: b.map(([x, z]) => stor(x.v[z])), hint: "Ta én linje om gangen, og tenk på hvor den hører hjemme.", losning: [...a, ...b].map(([x, z]) => `${stor(x.v[z])}: **${M.rader[z]}**`).join("\n") }; }
   const hvem = nk.filter(q => q !== k && !ogs(e, k, q)); if (form === "omv" && hvem.length > 2) return { type: "valg", sp: `${e.omv || M.omv}\n\n{lilla:${stor(e.v[k])}}`, svar: stor(M.rader[k]), feil: r.trekk(hvem, 3).map(q => stor(M.rader[q])), hint: e.hint || "Let etter et ord du kjenner igjen fra en av dem.", losning: fkl(k) };
   const andre = nk.filter(q => q !== k && !ogs(e, q, k)); return { type: "valg", sp: e.sp(M.rader[k]), svar: stor(e.v[k]), feil: r.trekk(andre, 3).map(q => stor(e.v[q])), hint: e.hint || "Stryk det du vet hører til en annen.", losning: fkl(k), hvis: Object.fromEntries(andre.map(q => [stor(e.v[q]), `Det passer bedre på ${M.rader[q]}.`])) };
@@ -181,7 +181,7 @@ ortodoks kristen # en som hører til kirken som vokste fram i øst`,
   S: `1 # Kirken i Norge var katolsk før 1537. # Kirken i Norge var humanistisk før 1537.
 1 # Den første moskeen i Norge åpnet i 1974. # Den første moskeen i Norge åpnet i 1030.
 2 # Hauge satt i fengsel fordi han talte uten å være prest. # Hauge satt i fengsel fordi han ikke trodde på Gud.
-2 # Jøder fikk lov til å komme til Norge i 1851. # Jøder fikk lov til å komme til Norge i 1537.
+2 # Etter 1851 kunne jøder flytte til Norge og danne egne menigheter. # Før 1851 fantes det jødiske menigheter i alle norske byer.
 2 # Den norske kirke er størst av trossamfunnene i Norge. # Den norske kirke er minst av trossamfunnene i Norge.
 3 # Skoltesamene i Neiden ble ortodokse kristne. # Skoltesamene i Neiden ble de første humanistene.
 3 # Staten støtter flere tros- og livssynssamfunn med penger. # Staten støtter bare katolske klostre med penger.
@@ -251,7 +251,7 @@ synkretisme # blanding av skikker fra flere religioner
 holocaust # nazistenes mord på seks millioner jøder`,
   Q: `1 # Hva brukte noaidien trommen til? # Å søke råd hos maktene # Å varsle at reinen var på vei|Å spille i bryllup og bursdager|Å skremme bort bjørn og ulv # Viseren flyttet seg over figurene, og noaidien tolket hva det betydde. # Det handlet om å få vite noe. #  b:runebomme
 1 # Hva heter en hellig stein eller et hellig sted i samisk tradisjon? # Sieidi # Noaidi ~ Noaidien er en person.|Beaivi ~ Beaivi er sola.|Gákti ~ Gákti er kofta. # Folk la gaver der for å takke eller be om hjelp. # Ordet begynner på samme bokstav som «stein». # b:sieidi
-1 # Hvem er **urfolk** i Norge? # Samene # Kvenene ~ Kvenene er en nasjonal minoritet.|Jødene ~ Jødene er en nasjonal minoritet.|Skogfinnene ~ Skogfinnene er en nasjonal minoritet. # Samene levde i nord og øst før grensene ble trukket. # De har et eget ting i Karasjok.
+1 # Hvorfor kalles samene et **urfolk**? # De levde her før statsgrensene ble trukket # De er det største folket i landet|De har alltid bodd i Oslo|De kom hit som handelsfolk ~ Samene var her lenge før Norge ble en stat. # Samene har egen kultur, egne språk og et eget ting i Karasjok. # Tenk på hvem som var i nord først.
 1 # Hva het presten som startede en stor vekkelse i nord på 1840-tallet? # Læstadius # Luther ~ Luther levde 300 år tidligere, i Tyskland.|Hauge ~ Hauge talte mest lenger sør, og han var ikke prest.|Wergeland ~ Wergeland var dikter og prest på Østlandet. # Læstadius talte på samisk og finsk. Vekkelsen har navn etter ham. # De som fulgte ham, kalles læstadianere.
 1 # Hva var **fornorsking**? # Folk ble presset til å bli norske # Norske bøker ble gitt til bibliotekene|Turister lærte å snakke norsk|Nordmenn flyttet til andre land # Det gjaldt språket, men også navn, klær og tro. # Ordet «norsk» er gjemt i det.
 12 # Hva slags religion har de fleste kvener hørt til siden 1800-tallet? # Kristendom # Islam|Buddhisme|Hinduisme # Mange var læstadianere og ba på sitt eget språk. # Hva var vekkelsen til Læstadius?
@@ -312,7 +312,7 @@ holocaust # nazistenes mord på seks millioner jøder`,
 1 # Noaidien var en religiøs ekspert. # Noaidien var en norsk soldat.
 2 # Læstadius talte på samisk og finsk. # Læstadius talte bare på latin.
 2 # Trommer ble tatt fra samer og sendt til museer. # Trommer ble gitt bort av kongen som premie.
-2 # Mange kvener ble læstadianere. # Alle kvener er muslimer.
+2 # I læstadianske samlinger kunne folk høre samisk og finsk. # I læstadianske samlinger var bare norsk tillatt.
 3 # Von Westen mente at samer burde få lære på samisk. # Von Westen ville at samer bare skulle lære latin.
 3 # Mange jøder flyktet til Sverige under krigen. # Ingen jøder bodde i Norge før krigen.
 3 # Samer har ulik religion og ulikt livssyn i dag. # Alle samer har den samme religionen i dag.
@@ -381,7 +381,7 @@ forfølgelse # å bli jaget, truet eller fengslet for troen sin`,
 1 # Hva betyr **ytringsfrihet**? # Retten til å si det man mener # Retten til å få det siste ordet|Plikten til å si sin mening|Retten til å slippe kritikk # Andre har den samme retten, så de kan si at de er uenige med deg. # En ytring er noe man sier eller skriver.
 1 # Fra hvilken alder bestemmer du helt selv om du vil være medlem av et trossamfunn? # 15 år # 10 år|18 år|21 år # Før det er det foreldrene som melder inn og ut, men de skal høre på hva du mener. # Det er noen år før du blir myndig.
 1 # Hva er en religiøs **minoritet**? # En gruppe som er i mindretall # En gruppe med bare barn og unge|En gruppe som bestemmer over andre|En gruppe som ikke tror på noe # I Norge er for eksempel jøder, sikher og hinduer religiøse minoriteter. I India er kristne en minoritet. # Ordet ligner på «minus».
-1 # Når ble Verdenserklæringen om menneskerettighetene vedtatt? # 1948 # 1814|1989 ~ Da kom Barnekonvensjonen.|2012 # Det var tre år etter den andre verdenskrigen. Folk hadde sett hvor galt det kan gå når noen blir regnet som mindre verdt. # Det var like etter den andre verdenskrigen.
+1 # Hvorfor ble Verdenserklæringen laget nettopp i **1948**? # Verden hadde nettopp opplevd en grusom krig # Alle land hadde fått ny konge|Internett hadde gjort verden mindre ~ Internett kom mye senere.|Barn i Norge ba om det i et brev # Folk hadde sett hvor galt det kan gå når noen blir regnet som mindre verdt. # Hva var det som sluttet i 1945?
 12 # Kan man ha religionsfrihet uten å ha noen religion? # Ja, man kan fritt velge å ikke tro # Nei, man må ha en religion for å få retten|Nei, retten er bare for medlemmer av kirken|Ja, men bare hvis man er over 18 år # Religionsfrihet gjelder også livssyn, tvil og det å ikke tro på noe. # Friheten går begge veier.
 2 # Hvilken lov ble fjernet i Norge i 2015? # Loven mot å spotte religion # Loven om religionsfrihet|Loven mot å true folk|Loven om at alle må gå på skole # Den kaltes blasfemiparagrafen. Å true noen er fortsatt forbudt. # Ordet blasfemi betyr å spotte det hellige.
 2 # Hva sier artikkel 12 i Barnekonvensjonen? # At barn har rett til å bli hørt # At barn alltid skal få viljen sin ~ Voksne skal lytte og ta hensyn, men barnet bestemmer ikke alt.|At barn ikke får ha en egen mening|At barn må velge religion når de er tolv # Jo eldre du er, jo mer skal det du sier, telle. # Les raden med tallet 12. # barnart
@@ -511,7 +511,7 @@ velsignelse # ord eller handling som ønsker noen Guds gode`,
 1 # Hva brukes i nattverden? # Brød og vin eller saft # Olje og salt|Melk og honning|Dadler og vann ~ Dadler og vann er vanlig når fasten brytes i ramadan. # Mange bruker små, tynne brød som kalles oblater. # Tenk på det siste måltidet. # b:nattverd
 1 # Hvilken dag samles mange muslimer til felles bønn i moskeen? # Fredag # Lørdag ~ Lørdag er sabbat for jøder.|Søndag ~ Søndag er vanlig for kristne.|Onsdag # Fredagsbønnen er midt på dagen, og imamen holder en tale. # Det er rett før helgen i Norge.
 1 # Hva heter det felles måltidet hos sikhene? # Langar # Puja ~ Puja er tilbedelse hos hinduer.|Kosher ~ Kosher er jødiske matregler.|Oblat ~ Oblaten er brødet i nattverden. # Alle sitter på gulvet, og maten er gratis for alle som kommer. # b:langar
-1 # Når begynner den jødiske sabbaten? # Fredag kveld # Søndag morgen|Mandag kveld|Lørdag kveld ~ Da slutter den. # Mange familier tenner to lys og spiser sammen. # Den varer til lørdag kveld. #  b:sabbat
+1 # Hva gjør mange jødiske familier når **sabbaten** begynner? # Tenner lys og spiser sammen # Pynter et tre med kuler|Faster en hel måned|Reiser til elva Ganges # Sabbaten varer fra fredag kveld til lørdag kveld. # Se på bordet. #  b:sabbat
 12 # Hva kommer **først** i kirkeåret? # Advent # Påske|Pinse|Fastetiden # Kirkeåret starter fire søndager før jul. # Det handler om å vente. # kirkeaar
 12 # Hva er en **pilegrimsferd**? # En reise til et hellig sted # En reise for å selge varer|En tur bare for prester|En ferie ved en strand # Kristne går til Nidaros, muslimer reiser til Mekka, og hinduer reiser til Varanasi. # Tenk på Mekka og Nidaros.
 2 # Hvorfor feirer kristne **pinse**? # Til minne om at Den hellige ånd kom til disiplene # Til minne om at Jesus ble født i Betlehem ~ Det er jul.|Til minne om at jødene dro ut av Egypt ~ Det er den jødiske høytiden pesach.|Til minne om at Buddha våknet under treet ~ Det er vesak. # Mange kaller pinsen for bursdagen til kirken. Den kommer 50 dager etter påske. # Hva står det i det siste leddet? # kirkeaar
@@ -552,10 +552,10 @@ velsignelse # ord eller handling som ønsker noen Guds gode`,
   S: `1 # Nattverd er et kristent ritual. # Nattverd er et buddhistisk ritual.
 1 # Muslimer kan be andre steder enn i moskeen. # Muslimer kan bare be når de er i Mekka.
 2 # Puja kan holdes hjemme. # Puja kan bare holdes på fjellet.
-2 # Kirkeåret begynner med advent. # Kirkeåret begynner med pinse.
-2 # Alle er velkomne til å spise i langar. # Bare sikher får lov til å spise i langar.
+2 # Fastetiden kommer før påske. # Fastetiden kommer etter pinse.
+2 # I langar sitter alle likt, enten de er rike eller fattige. # I langar får de rike sitte på egne stoler.
 3 # Noen kristne døper små barn, andre døper bare dem som er store nok til å velge. # Alle kristne døper på nøyaktig samme måte.
-3 # Mange buddhister ser på Buddha som en lærer. # Alle buddhister tror at Buddha skapte jorda.
+3 # Man kan meditere foran en Buddha-figur uten å tro at Buddha er en gud. # Alle som mediterer foran en Buddha-figur, tror at Buddha skapte jorda.
 4 # Et ritual kan bety ulike ting for to som er med. # Et ritual betyr det samme for alle som er med.
 4 # Skikker kan endre seg når folk flytter. # Skikker er helt like i alle land og til alle tider.
 5 # For å forstå et ritual må man også spørre dem som er med. # For å forstå et ritual er det nok å se et bilde av det.
@@ -623,12 +623,12 @@ tolkning # måten man forstår en tekst eller regel på
 moral # det folk faktisk mener er rett og galt`,
   Q: `1 # Hva er en **norm**? # En regel for hva vi bør gjøre # En straff for å gjøre feil|En leder i et tempel|En fortelling om en gud # Noen normer står i lover eller hellige tekster. Andre er vaner alle kjenner, som å ikke snike i køen. # Tenk på ordet «normalt».
 1 # Hva er **nestekjærlighet**? # Å bry seg om andre mennesker # Å være glad i det nest beste|Å bare hjelpe familien sin|Å forelske seg i naboen # «Neste» betyr her et medmenneske, hvem som helst du møter. # Hva gjorde samaritanen for den skadde mannen?
-1 # Hva er det **dobbelte kjærlighetsbudet**? # Elsk Gud, og elsk din neste som deg selv # Elsk familien, og elsk landet ditt høyt|Elsk maten din, og elsk klærne dine|Elsk venner, og hat fiender like mye # Jesus sa at hele loven hviler på disse to. Begge står også i Toraen. # Det har to deler, og én handler om Gud.
+1 # Det **dobbelte kjærlighetsbudet** har to deler. Hvilke? # Å elske Gud, og å elske nesten sin # Å elske familien, og å elske landet|Å elske venner, og å hate fiender|Å elske seg selv, og ingen andre # Jesus sa at hele loven hviler på disse to. Begge står også i Toraen. # «Nesten» betyr et annet menneske.
 1 # Hva heter den faste gaven som er en av islams fem søyler? # Zakat # Seva ~ Seva er å hjelpe uten betaling, hos sikhene.|Diakoni ~ Diakoni er kristent hjelpearbeid.|Tsedaka ~ Tsedaka hører til jødedommen. # Den som har nok, skal gi en del til dem som trenger det. # Ordet begynner på en bokstav som er sjelden på norsk. # b:femsoyler
-1 # Hva betyr **ahimsa**? # Ikke å skade noe levende # Å spise så mye man vil|Å reise til en hellig by|Å adlyde kongen i alt # Ideen er viktig i hinduisme, buddhisme og jainisme. Gandhi bygde kampen sin på den. # Gandhi kjempet uten vold.
+1 # Hvem lever etter **ahimsa**? # En som redder edderkoppen ut av badekaret # En som spiser så mye som mulig|En som reiser til en hellig by|En som adlyder kongen i alt # Ahimsa er å ikke skade noe levende. Ideen er viktig i hinduisme, buddhisme og jainisme. # Ordet betyr å ikke skade.
 12 # Hva er **diakoni**? # Kristent hjelpearbeid # Kristen kunst på veggene|En liten kirke på landet|En bok med salmer # Kirkens Bymisjon og Frelsesarmeen er eksempler. # En diakon arbeider med omsorg.
 2 # Hva er forholdet mellom en **verdi** og en **norm**? # Normen er en regel som beskytter verdien # Normen er alltid viktigere enn verdien|Verdien er en straff for å bryte normen|Det er to ord for nøyaktig det samme # Verdien ærlighet gir normen «du skal ikke lyve». # Følg radene i tabellen. # normtrapp
-2 # Hva sier Jesus om fiender i Bergprekenen? # At man skal elske dem # At man skal ta igjen like hardt|At man skal glemme navnene deres|At man skal flytte langt bort # Mange kristne sier at dette er et mål som er svært vanskelig å nå. # Les den siste setningen. # slaghender
+2 # Hva er **nytt** i det Jesus sier om fiender her? # Man skal ønske også dem godt # Man skal ta igjen akkurat like hardt ~ Det er det gamle, «øye for øye».|Man skal glemme navnene deres|Man skal flytte langt bort fra dem # Mange kristne sier at dette er et mål som er svært vanskelig å nå. # Les den siste setningen. # slaghender
 2 # Hva kaller sikher det å hjelpe andre **uten** å få betalt? # Seva # Puja|Kosher|Nåde # Å lage mat, vaske gulv og pusse sko i en gurdwara er vanlige eksempler. # Ordet har fire bokstaver og ender på a. # b:langar
 2 # Hvordan begrunner en humanist at man skal hjelpe andre? # Alle mennesker har samme verdi # Gud har bestemt det i en hellig bok|Man får et bedre liv etter gjenfødsel|Presten sier at man må # Humanister viser til menneskeverd, medfølelse og fornuft, ikke til en gud. # Hvilket svar trenger ingen gud?
 2 # Hva betyr ordet **nåde** for mange kristne? # At Gud tar imot dem uten at de har fortjent det # At Gud bare er glad i dem som aldri gjør noe feil|At man må betale for å bli tilgitt av Gud|At man ikke trenger å bry seg om andre # Luther la stor vekt på dette. Gode handlinger blir da en takk, ikke en betaling. # Kan man kjøpe det, eller får man det?
@@ -747,8 +747,8 @@ retning # del av en religion med egne tanker og skikker
 stereotypi # et altfor enkelt bilde av en gruppe
 generalisering # å si at noe gjelder alle når det bare gjelder noen
 økumenikk # samarbeid mellom ulike kristne kirker`,
-  Q: `1 # Hvem er øverste leder i Den katolske kirken? # Paven # Kongen|Imamen|Dalai Lama ~ Han er en leder for tibetanske buddhister. # Paven bor i Vatikanet i Roma. Katolikker er den største gruppen kristne i verden. # Han bor i Roma.
-1 # Hva er den største retningen i **islam**? # Sunni # Sjia ~ Rundt en av ti muslimer er sjia.|Theravada ~ Det er en retning i buddhismen.|Baptisme ~ Det er en retning i kristendommen. # Rundt ni av ti muslimer i verden er sunnimuslimer. # Den begynner på samme bokstav som den nest største.
+  Q: `1 # Hva er **paven** for katolikker? # Lederen for hele kirken # En konge over alle land|En engel fra Bibelen|En imam ~ En imam leder bønnen i en moské. # Paven bor i Vatikanet i Roma. Katolikker er den største gruppen kristne i verden. # Han bor i Roma.
+1 # Omtrent hvor mange av ti muslimer i verden er **sunnimuslimer**? # Ni # To|Fem|Alle ti ~ Rundt en av ti er sjia, og noen få hører til andre grener. # Sunni er den største retningen, og sjia er den nest største. # Det er de aller fleste, men ikke alle.
 1 # Hva er **ikoner**, som er viktige i ortodokse kirker? # Hellige bilder # Sanger uten ord|Små brød|Lange taler # De viser Jesus, Maria og helgener. Mange tenner lys og kysser ikonene. # Du kan se dem på veggen foran alteret. # b:ortodoks
 1 # Hvilket ord er **best** å bruke? «… kristne går i kirken på julaften.» # Mange # Alle ~ Det er ikke sant for hver eneste en.|Ingen ~ Kirkene er jo ofte fulle.|Bare # «Mange» er både sant og rettferdig. # Velg ordet som er sant.
 1 # Hvem startet **reformasjonen** i Tyskland på 1500-tallet? # Martin Luther # Hans Nielsen Hauge ~ Han levde rundt 1800, i Norge.|Olav Haraldsson ~ Han var katolsk konge.|Lars Levi Læstadius ~ Han levde på 1800-tallet i nord. # I 1517 kritiserte han kirken for å selge avlat, altså slipp fra straff. # Navnet ligner på ordet «luthersk».
@@ -800,7 +800,7 @@ generalisering # å si at noe gjelder alle når det bare gjelder noen
 1 # «Hinduer spiser aldri kjøtt.»
 1 # «Muslimske jenter bruker hijab.»` }],
   S: `1 # Kristne kan tilhøre ulike kirker. # Alle kristne tilhører den samme kirken.
-1 # Både sunni og sjia bruker Koranen. # Sunni og sjia har hver sin Koran.
+1 # Sunni og sjia ble uenige om hvem som skulle lede etter Muhammed. # Sunni og sjia ble uenige om hvilken gud de skulle tro på.
 2 # Katolikker og ortodokse har begge prester. # Katolikker og ortodokse har ingen prester.
 2 # Noen buddhister er munker og nonner. # Alle buddhister er munker og nonner.
 3 # En pinsemenighet styrer seg selv. # En pinsemenighet blir styrt av paven.

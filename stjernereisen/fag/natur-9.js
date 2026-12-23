@@ -285,7 +285,7 @@ const linmod = (r, n) => {
   const [sp, e, a, b, x, te, ned] = r.av([["Et stearinlys er @b cm høyt og blir @a cm kortere for hver time.", "cm", r.av([1.5, 2, 2.5, 3]), r.hel(20, 28), r.hel(2, 6), "timer", 1], ["En tank har @b L vann og fylles med @a L i minuttet.", "L", r.hel(4, 12), r.hel(10, 40), r.hel(5, 20), "minutter", 0], ["Lufta er @b °C ved bakken og blir @a °C kaldere for hver hundrede meter oppover.", "°C", .6, r.hel(12, 24), r.hel(4, 15), "hundre meter", 1], ["En isbre er @b m tykk og blir @a m tynnere hvert år.", "m", r.av([.5, 1.2, 1.5, 2]), r.hel(80, 160), r.hel(5, 20), "år", 1], ["En plante er @b cm høy og vokser @a cm i døgnet.", "cm", r.av([.4, .8, 1.5, 2]), r.hel(5, 15), r.hel(5, 14), "døgn", 0]]), t = sp.replace("@b", tall(b)).replace("@a", tall(a)), f = `y=${tall(b)}${ned ? "-" : "+"}${tall(a)}\\cdot x`, v = rund(ned ? b - a * x : b + a * x, 2);
   if (n < 3) return regn1(`${t} Modellen er $${f}$, der $x$ er antall ${te}. Hva forutsier modellen ${te.startsWith("hundre") ? "for" : "etter"} **${x} ${te}**?`, v, e, `Sett inn $x=${x}$: $${tall(b)}${ned ? "-" : "+"}${tall(a)}\\cdot ${x}=${tall(b)}${ned ? "-" : "+"}${tall(rund(a * x, 2))}=${tall(v)}$. Modellen forutsier ${tall(v)} ${e}.`, { hint: "Bytt ut x med tallet, og gang før du legger til eller trekker fra." });
   if (n === 3) return { type: "valg", sp: `${t} Hvilken modell passer, når $x$ er antall ${te}?`, svar: `$${f}$`, feil: [`$y=${tall(b)}${ned ? "+" : "-"}${tall(a)}\\cdot x$`, `$y=${tall(a)}${ned ? "-" : "+"}${tall(b)}\\cdot x$`, `$y=${tall(b)}\\cdot ${tall(a)}\\cdot x$`], losning: `Verdien ved start er ${tall(b)}. For hver enhet ${ned ? "minker" : "øker"} den med ${tall(a)}. Derfor $${f}$.`, hint: "Hva er verdien når x = 0? Blir den større eller mindre?" };
-  const maalt = rund(v + r.av([-1, 1]) * r.des(1, 4, 1), 1), av = rund(Math.abs(maalt - v), 2); return regn1(`${t} Modellen er $${f}$. Etter ${x} ${te} måles **${tall(maalt)} ${e}**. Hvor stort er avviket mellom modellen og målingen?`, av, e, `Modellen gir $${tall(b)}${ned ? "-" : "+"}${tall(a)}\\cdot ${x}=${tall(v)}$. Målingen er ${tall(maalt)}. Forskjellen er ${tall(av)} ${e}. Er avviket lite sammenlignet med usikkerheten, er modellen god nok her.`, { hint: "Regn ut hva modellen forutsier først. Trekk så det minste tallet fra det største." });
+  const maalt = rund(v + r.av([-1, 1]) * r.des(.3, Math.min(4, .4 * a * x, ned ? .5 * v : 4), 1), 1), av = rund(Math.abs(maalt - v), 2); return regn1(`${t} Modellen er $${f}$. Etter ${x} ${te} måles **${tall(maalt)} ${e}**. Hvor stort er avviket mellom modellen og målingen?`, av, e, `Modellen gir $${tall(b)}${ned ? "-" : "+"}${tall(a)}\\cdot ${x}=${tall(v)}$. Målingen er ${tall(maalt)}. Forskjellen er ${tall(av)} ${e}. Er avviket lite sammenlignet med usikkerheten, er modellen god nok her.`, { hint: "Regn ut hva modellen forutsier først. Trekk så det minste tallet fra det største." });
 };
 const dobling = (r, n) => {
   const N0 = r.av([1, 5, 10, 20, 50, 100, 200, 300]), d = r.av([20, 30, 40, 60]), k = r.hel(n < 3 ? 2 : 3, n < 4 ? 4 : 6), sv = N0 * 2 ** k, tid = k * d;
@@ -342,7 +342,7 @@ lag({
 4 # En modell av gaupe og hare gir for mange gauper hvert eneste år. Hva er det mest fornuftige å gjøre? # Se etter noe viktig som mangler, for eksempel jakt # Slutte å telle gauper|Øke antallet harer til tallene passer|Si at gaupene oppfører seg feil # Når avviket går samme vei hver gang, mangler modellen trolig en faktor.
 4 # Hvorfor sier forskere «modellen støttes av målingene» i stedet for «modellen er bevist»? # Nye målinger kan alltid vise at den må endres # Målinger er alltid gale|Forskere er redde for å si hva de mener|Modeller kan ikke sammenlignes med noe # Newtons modell for tyngdekraft var svært god i over 200 år. Einstein fant tilfeller der den ikke holdt helt.
 4 # En vannslange brukes som modell for strøm i en ledning. Hva er en **begrensning**? # Vannet renner ut ved et brudd, men det gjør ikke strømmen # Trykket i slangen kan ligne på spenningen i batteriet|En trang slange bremser vannet, slik en motstand gjør|Mengden vann per sekund kan ligne på strømstyrken # De tre andre er styrker, der vann og strøm ligner. Ved et brudd stopper strømmen, den renner ikke ut.
-4 # Hvorfor kan ingen tegning vise et atom i riktig målestokk? # Kjernen ville blitt altfor liten til å synes # Atomer har ingen størrelse|Elektronene er større enn atomet|Papir er bygd av atomer # Atomet er omtrent 50 000 ganger så bredt som kjernen, eller mer. En kjerne på 1 mm ville krevd et ark på 50 m.
+4 # Hvorfor kan ingen tegning vise et atom i riktig målestokk? # Kjernen ville blitt altfor liten til å synes # Atomer har ingen størrelse|Elektronene er større enn atomet|Papir er bygd av atomer # Atomet er titusenvis av ganger så bredt som kjernen. Er det 50 000 ganger så bredt, ville en kjerne på 1 mm krevd et ark på 50 m.
 5 # En modell er laget med data fra 2000 til 2020 og traff godt i 2021. Hvor mye sier det om 2060? # Lite, for det er langt utenfor dataene # Alt, for en god modell er alltid god|Ingenting, for én test er verdiløs|Nok til å vite tallet nøyaktig # Den ene testen gir litt tillit, men forholdene kan endre seg mye på førti år. Da bør usikkerheten oppgis som et bredt område.
 5 # Modell 1 har et lite avvik i alle målinger. Modell 2 treffer helt i ni av ti, men bommer grovt i den siste. Hva avgjør hvilken som er best? # Hva modellen skal brukes til # Hvilken som ble laget først|Hvilken som har flest bokstaver i formelen|Hvor mange som liker den # Skal du varsle flom, kan én grov bom være farlig. Skal du bare vise et mønster, kan den andre være bedre.
 5 # Hvordan kan du best sjekke om en modell bare er «tilpasset» gamle data? # Prøve den på data den ikke er laget av # Gjøre linja tykkere i grafen|Bruke de samme dataene en gang til|Legge til flere tall i formelen # En altfor tilpasset modell følger hvert lille hopp i gamle data, men treffer dårlig på nye.
@@ -433,6 +433,7 @@ Object.assign(FIG, {
   p9snitt: () => F.kode(["temp = [21.5, 22.0, 21.8, 22.3]", "total = 0", "for t in temp:", IN + "total = total + t", "snitt = total / len(temp)", "print(snitt)"], { ut: "21.9" }),
   p9lys: () => F.kode(["hoyde = 20", "time = 0", "while hoyde > 0:", IN + "hoyde = hoyde - 2.5", IN + "time = time + 1", "print(time)"], { ut: "8" }),
   p9bakt: () => F.kode(["antall = 100", "for time in range(5):", IN + "antall = antall * 2", "print(antall)"], { ut: "3200" }),
+  p9bakt0: () => F.kode(["antall = 100", "for time in range(5):", IN + "antall = antall * 2", "print(antall)"]), p9lys0: () => F.kode(["hoyde = 20", "time = 0", "while hoyde > 0:", IN + "hoyde = hoyde - 2.5", IN + "time = time + 1", "print(time)"]),
   p9grense: () => F.kode(["antall = 100", "for time in range(5):", IN + "antall = antall * 2", IN + "if antall > 1000:", IN + IN + "antall = 1000", "print(antall)"], { ut: "1000", gul: 3 }),
   p9logg: () => F.kode(["import time", "for i in range(10):", IN + "t = les_temperatur()", IN + "print(i * 60, t)", IN + "time.sleep(60)"], { ut: ["0 21.4", "60 21.9", "120 22.5", "…"] }),
   p9alarm: () => F.kode(["t = les_temperatur()", "if t > 8:", IN + "print(\"For varmt\")", "elif t < 2:", IN + "print(\"For kaldt\")", "else:", IN + "print(\"Passe\")"]),
@@ -475,16 +476,17 @@ lag({
     { t: "Men bakterier i en skål går tom for mat. **Da må modellen forbedres.** Med to linjer til får den en øvre grense. Slik jobber forskere: enkel modell først, sammenlign med virkeligheten, og legg til det som mangler.", f: FIG.p9grense() },
     { t: "Med en liten datamaskin og en **sensor** kan programmet måle selv. *les_temperatur()* står her for det sensoren gir. *time.sleep(60)* betyr vent 60 sekunder. Å samle målinger slik heter **datalogging**.", f: FIG.p9logg() },
     { t: "Med *if*, *elif* og *else* kan programmet **bestemme** noe ut fra målingen. Dette passer på et kjøleskap. Bare den første grenen som er sann, kjøres.", f: FIG.p9alarm() },
+    { t: "Mye i naturen er **tilfeldig**. Da lar vi programmet trekke tall. *random.randint(0, 1)* gir 0 eller 1, som et kast med en mynt. Svaret blir litt ulikt hver gang du kjører programmet. Derfor kjører forskere simuleringen mange ganger og ser på gjennomsnittet og spredningen.", f: FIG.p9kast() },
     { t: "**Vanlig misforståelse:** «Datamaskinen sier det, altså er det riktig.» Et program gjør nøyaktig det som står i koden, også når koden er feil. Test alltid med tall du kan regne ut selv. Da finner du feilen.", f: FIG.p9flyt() }
   ],
   Q: `1 # Hva betyr det å **simulere** noe? # Å etterligne det med en modell # Å måle det med en sensor|Å skrive det i en rapport|Å gjøre det i virkeligheten # En simulering er en etterligning i et program, for eksempel av vær eller bakterievekst.
 1 # Hva er en **variabel** i et program? # Et navn som holder på en verdi # En feil i koden|En knapp på tastaturet|En sensor som måler # Verdien kan endres mens programmet går.
 1 # Hvorfor er datalogging nyttig i lange forsøk? # Programmet kan måle ofte uten å bli trøtt # Programmet finner selv på forsøk|Målingene blir alltid helt riktige|Da trenger man ikke en sensor # Et program kan måle hvert sekund i flere uker. Målingene blir likevel ikke bedre enn sensoren.
 1 # Hva gjør en **løkke**? # Gjentar linjer i koden # Lagrer programmet|Sletter en variabel|Skriver ut en melding # Med en løkke slipper du å skrive det samme mange ganger.
-1 # Hva skrives på skjermen her? # 3200 # 100|500|200 # Antallet dobles fem ganger: 200, 400, 800, 1600, 3200. # Følg antallet runde for runde. # p9bakt
+1 # Hva skrives på skjermen her? # 3200 # 100|500|200 # Antallet dobles fem ganger: 200, 400, 800, 1600, 3200. # Følg antallet runde for runde. # p9bakt0
 1 # Hva er en **sensor**? # En del som måler noe og gir en verdi # En skjerm som viser bilder|En linje i programmet|En kabel til veggen # Sensorer kan måle temperatur, lys, avstand, fuktighet og mye annet.
 1 # Hva gjør *print* i Python? # Viser noe på skjermen # Skriver ut på papir hver gang|Lagrer tallet i en liste|Avslutter løkka # print viser en verdi eller en tekst.
-2 # Hvor mange runder går løkka? # 8 # 20|2|10 # Høyden minker med 2,5 hver gang. $20:2{,}5=8$. # Hvor mange ganger går 2,5 opp i 20? # p9lys
+2 # Hvor mange runder går løkka? # 8 # 20|2|10 # Høyden minker med 2,5 hver gang. $20:2{,}5=8$. # Hvor mange ganger går 2,5 opp i 20? # p9lys0
 2 # Hva står i *t* første gang løkka går? # 21.5 # 22.3|4|0 # Løkka *for t in temp* starter med det første tallet i lista. # Lista leses fra venstre. # p9snitt
 2 # Hva betyr *len(temp)*? # Antall verdier i lista # Summen av verdiene|Den største verdien|Den siste verdien # len er kort for «length», lengde. Her er det 4. #  # p9snitt
 2 # Hvorfor passer det å **gange** i en modell for bakterievekst? # Hver bakterie deler seg, så flere gir enda flere # Fordi bakterier er veldig små|Fordi bakterier dør etter en time|Fordi datamaskiner ikke kan legge sammen # Når alle deler seg, dobles antallet. Da er økningen størst når det er mange.
@@ -529,10 +531,10 @@ lag({
 4 # algoritme # en oppskrift som løser en oppgave steg for steg
 4 # tidssteg # hvor lang tid hver runde i en simulering står for
 4 # terskelverdi # grensen der programmet skal gjøre noe annet`,
-  K: `1 # Lag et program som regner ut gjennomsnittet. Sett linjene i rekkefølge. # m = [4, 6, 8]|total = 0|for x in m:|total = total + x|print(total / len(m)) # Lista og summen må finnes før løkka. Gjennomsnittet skrives ut til slutt.
+  K: `1 # Lag et program som regner ut gjennomsnittet. Sett linjene i rekkefølge, med lista øverst. # m = [4, 6, 8]|total = 0|for x in m:|total = total + x|print(total / len(m)) # Lista og summen må finnes før løkka. Gjennomsnittet skrives ut til slutt.
 2 # En vannpumpe skal styres av fuktigheten i jorda. Sett stegene i rekkefølge. # Les av fuktsensoren|Sammenlign med grensen|Slå på pumpa hvis jorda er tørr|Vent litt|Mål på nytt # Mål, sammenlign, gjør noe, vent. Så går løkka rundt.
 3 # Sett arbeidet med en simulering i rekkefølge. # Velge fenomenet som skal undersøkes|Bestemme regler og startverdier|Skrive programmet|Teste med tall man kan regne ut|Sammenligne med ekte målinger # Reglene må være klare før du skriver kode, og koden må testes før du stoler på den.
-4 # Sett linjene i rekkefølge, så programmet finner hvor mange runder det tar før mengden er under 10. # mengde = 100|runder = 0|while mengde >= 10:|mengde = mengde / 2|runder = runder + 1|print(runder) # Startverdiene først, så løkka med det som skal gjentas, og til slutt resultatet.`,
+4 # Sett linjene i rekkefølge, så programmet finner hvor mange runder det tar før mengden er under 10. Mengden står før runder begge gangene. # mengde = 100|runder = 0|while mengde >= 10:|mengde = mengde / 2|runder = runder + 1|print(runder) # Startverdiene først, så løkka med det som skal gjentas, og til slutt resultatet.`,
   Y: `1 # Et program som etterligner et fenomen, er en [simulering|sensor|variabel]. En del som måler, er en [sensor|løkke|liste]. # Simulere betyr å etterligne.
 2 # En løkke med *for* går [en gang for hver verdi|bare én gang|uendelig lenge] i lista. *len* gir [antall verdier|summen|den største verdien]. # Lengden på lista er antallet verdier.
 3 # Løkka *while mengde > 5* stopper når mengden er [5 eller mindre|akkurat 0|større enn 5]. # Vilkåret må være sant for at løkka skal gå en runde til.
@@ -578,7 +580,7 @@ Object.assign(FIG, {
   b9tab: () => F.tabell([["Binding", "Elektronene", "Leder strøm"], ["Ionebinding (NaCl)", "flyttes", "smeltet eller løst"], ["Kovalent (H₂O)", "deles i par", "som regel ikke"], ["Metallbinding (Cu)", "er frie", "ja"]]),
   b9gitter: () => F.bilde("saltgitter", {}), b9metall: () => F.bilde("metallbinding", {}), b9kov: () => F.bilde("kovalent", {}), b9losn: () => F.bilde("losning", {}),
   b9lewis: () => rad([[F.lewis("vann"), "enkeltbindinger"], [F.lewis("karbondioksid"), "dobbeltbindinger"], [F.lewis("nitrogen"), "trippelbinding"]], 112),
-  b9pt: () => F.periodesystem({}),
+  b9pt: () => F.periodesystem({}), b9lad: () => F.tabell([["Gruppe", "Ytterelektroner", "Ionet får"], ["1", "1", "1+"], ["2", "2", "2+"], ["13", "3", "3+"], ["16", "6", "2−"], ["17", "7", "1−"]]),
   b9smelt: () => F.tabell([["Stoff", "Smeltepunkt (°C)", "Leder strøm fast", "Leder strøm smeltet"], ["A", "801", "nei", "ja"], ["B", "1085", "ja", "ja"], ["C", "−182", "nei", "nei"]])
 });
 const KAT = [["Li", "litium", 1], ["Na", "natrium", 1], ["K", "kalium", 1], ["Mg", "magnesium", 2], ["Ca", "kalsium", 2], ["Al", "aluminium", 3], ["Ba", "barium", 2]], ANI = [["F", "fluorid", 1, "fluor"], ["Cl", "klorid", 1, "klor"], ["Br", "bromid", 1, "brom"], ["I", "jodid", 1, "jod"], ["O", "oksid", 2, "oksygen"], ["S", "sulfid", 2, "svovel"], ["N", "nitrid", 3, "nitrogen"]];
@@ -607,6 +609,7 @@ lag({
     { t: "Edelgassene reagerer nesten aldri. De har **fullt ytterskall**: åtte elektroner (to for helium). Andre atomer er mer stabile når de også får det. Dette kalles **åtteregelen**. Natrium har ett elektron for mye, og klor mangler ett.", f: FIG.b9na() },
     { t: "**Ionebinding: elektroner flyttes.** Trykk på delene og følg elektronet. Natrium gir bort sitt ytterste elektron og blir $\\text{Na}^+$. Klor tar imot og blir $\\text{Cl}^-$. Pluss og minus trekker på hverandre, og det er bindingen.", f: F.bilde("ion", { utforsk: true }) },
     { t: "Ionene finner ikke én makker. Hvert ion omgir seg med mange av motsatt slag, og det vokser et **gitter**. Derfor er salt sprøtt og har høyt smeltepunkt (801 °C). Fast salt leder ikke strøm, for ionene sitter fast. Smelter du det eller løser det i vann, kan ionene bevege seg, og da leder det.", f: FIG.b9gitter() },
+    { t: "**Hvilken ladning får ionet?** Se på gruppen i periodesystemet. Metallene gir bort ytterelektronene sine, og ikke-metallene tar imot til de har åtte. **Navnet** på saltet begynner med metallet, og ikke-metallet får endelsen *-id*: natrium og klor blir natriumklorid, magnesium og oksygen blir magnesiumoksid.", f: FIG.b9lad() },
     { t: "**Formelen til et salt** må gi null ladning til sammen. Eksempel: magnesium gir " + kjem("Mg^2+") + " og klor gir " + kjem("Cl^-") + ". Du trenger to kloridioner for å nøytralisere ett magnesiumion: " + kjem("MgCl2") + ". Aluminium og oksygen gir " + kjem("Al^3+") + " og " + kjem("O^2-") + ". Minste felles tall er 6: to aluminium (6+) og tre oksygen (6−) gir " + kjem("Al2O3") + "." },
     { t: "**Kovalent binding: elektroner deles.** To ikke-metaller vil begge ha flere elektroner. Løsningen er å ha elektronpar **felles**. Da teller de med i begge skallene. Slik blir molekyler til. Trykk på delene.", f: F.bilde("kovalent", { utforsk: true }) },
     { t: "Atomene kan dele ett, to eller tre par: enkelt-, dobbelt- og trippelbinding. Hver strek er ett felles elektronpar. Prikkene er par som ikke deles.", f: FIG.b9lewis() },
@@ -631,7 +634,7 @@ lag({
 2 # Hvilken gruppe i periodesystemet har **ett** elektron i ytterste skall? # gruppe 1 # gruppe 18|gruppe 2|gruppe 17 # Grunnstoffer i samme gruppe har like mange ytterelektroner. Derfor ligner de på hverandre. #  # b9pt
 3 # Fast salt leder ikke strøm, men saltvann gjør det. Hvorfor? # I vann kan ionene bevege seg # Vann har mange frie elektroner|Saltet blir til metall i vann|Ionene mister ladningen sin # Strøm er ladninger i bevegelse. I krystallen sitter ionene fast. #  # b9losn
 3 # Hva er riktig formel for kalsiumklorid? # $\\text{CaCl}_2$ # $\\text{CaCl}$|$\\text{Ca}_2\\text{Cl}$|$\\text{Ca}_2\\text{Cl}_2$ # Kalsium gir 2+, og klorid er 1−. Det trengs to kloridioner. # Summen av ladningene må bli null.
-3 # Hvorfor er formelen NaCl og ikke Na₂Cl? # Ladningene 1+ og 1− går opp én mot én # Natrium er større enn klor|To natriumatomer kan ikke være nær hverandre|Klor har bare plass til én gass # Med to natriumioner ville saltet hatt en positiv ladning til overs.
+3 # Hvorfor er formelen NaCl og ikke Na₂Cl? # Ladningene 1+ og 1− går opp én mot én # Natrium er større enn klor|To natriumatomer kan ikke være nær hverandre|Natrium må alltid stå alene i en formel # Med to natriumioner ville saltet hatt en positiv ladning til overs.
 3 # Hvilket stoff er trolig et **metall**? # B # A|C|ingen av dem # B leder strøm både fast og smeltet. Det gjør bare metaller av disse tre. # Hva trengs for å lede strøm i fast form? # b9smelt
 3 # Hvilket stoff er trolig et **salt**? # A # B|C|ingen av dem # A har høyt smeltepunkt og leder strøm bare når det er smeltet. Da kan ionene bevege seg. # Når kan ionene flytte seg? # b9smelt
 3 # Hvorfor har litium, natrium og kalium lignende egenskaper? # De har ett elektron i ytterste skall # De er like tunge|De har like mange skall|De har like mange protoner # Kjemiske egenskaper bestemmes mest av de ytterste elektronene.
@@ -765,7 +768,7 @@ lag({
     { t: "Er det **for lite oksygen**, får ikke alt karbonet to oksygenatomer hver. Da dannes **karbonmonoksid**, CO, og svart sot. CO er giftig, og du kan verken se eller lukte gassen. Den setter seg på de røde blodcellene og tar plassen til oksygenet. Derfor skal grill og primus aldri brukes inne eller i telt.", f: FIG.f9full() },
     { t: "En brann trenger tre ting: **brensel, oksygen og nok varme**. Fjern én, og den slukker. Et lokk stenger ute oksygenet, vann tar bort varmen, og en branngate fjerner brenselet. Trykk på sidene.", f: F.bilde("branntrekant", { utforsk: true }) },
     { t: "**Betydningen er enorm.** Bål ga mennesker varme, lys og kokt mat. Forbrenning driver biler, fly og kraftverk. Men når olje, kull og gass brenner, øker mengden " + kjem("CO2") + " i lufta, og det varmer opp jorda. I bilen blir dessuten det meste av energien til varme.", f: FIG.f9san() },
-    { t: "I cellene dine foregår **celleånding**: Glukose og oksygen blir til karbondioksid og vann, akkurat som ved forbrenning, men langsomt og uten flamme. **Rust** er også en langsom reaksjon med oksygen.\n\n**Vanlig misforståelse:** «Det som brenner, blir borte.» Atomene er alltid like mange." }
+    { t: "I cellene dine foregår **celleånding**: Glukose og oksygen blir til karbondioksid og vann, akkurat som ved forbrenning, men langsomt og uten flamme. **Rust** er også en langsom reaksjon, mellom jern, oksygen og vann.\n\n**Vanlig misforståelse:** «Det som brenner, blir borte.» Atomene er alltid like mange." }
   ],
   Q: `1 # Hvilken gass i lufta trengs for at noe skal brenne? # oksygen # nitrogen|karbondioksid|argon # Omtrent 21 % av lufta er oksygen. Forbrenning er en reaksjon med oksygen.
 1 # Hva dannes når stearin brenner med nok oksygen? # karbondioksid og vann # nitrogen og vann|bare varme og lys|oksygen og hydrogen # Stearin inneholder karbon og hydrogen. De går sammen med oksygen til karbondioksid og vann.
@@ -923,10 +926,10 @@ lag({
     { t: "**pH-skalaen** går vanligvis fra 0 til 14. **Under 7 er surt, 7 er nøytralt, og over 7 er basisk.** Legg merke til retningen: Lavt tall betyr mye syre. Trykk på stoffene.", f: F.bilde("phskala", { utforsk: true }) },
     { t: "**Hvert trinn er en tidobling.** En løsning med pH 4 er 10 ganger surere enn en med pH 5, og $10\\cdot 10=100$ ganger surere enn en med pH 6. Eksempel: Cola har pH omtrent 2,5 og vann 7. Forskjellen er 4,5 trinn. Colaen er altså mer enn 10 000 ganger surere. Tennene dine merker det.", f: FIG.s9ti() },
     { t: "En **indikator** er et stoff som skifter farge med pH. Dra i glideren og bytt indikator. Rødkål kan du prøve hjemme: Når kokevannet er kaldt, heller du litt i tre glass og tilsetter sitron, vann og natron.", f: F.sim("indikator") },
-    { t: "**Nøytralisering:** Når syre og base blandes i riktig mengde, går " + kjem("H^+") + " og " + kjem("OH^-") + " sammen til **vann**. Restene danner et **salt**. Saltsyre og natronlut blir til vanlig saltvann. Reaksjonen avgir varme.", f: FIG.s9noyt() },
+    { t: "**Nøytralisering:** Når syre og base blandes i riktig mengde, går " + kjem("H^+") + " og " + kjem("OH^-") + " sammen til **vann**. Restene danner et **salt**. Saltsyre og natronlut (natriumhydroksid) blir til vanlig saltvann. Reaksjonen avgir varme.\n\nMetallet i saltet kommer fra basen, og resten fra syra: Saltsyre gir **klorider**, svovelsyre gir **sulfater**, og salpetersyre gir **nitrater**.", f: FIG.s9noyt() },
     { t: "**Sterk er ikke det samme som konsentrert.** En **sterk** syre gir fra seg nesten alle hydrogenionene sine. En **svak** syre beholder de fleste. **Konsentrert** betyr at det er mye syre i lite vann. Du kan ha en fortynnet løsning av en sterk syre.", f: FIG.s9mange() },
     { t: "**Sikkerhet:** Sterke syrer **og** sterke baser etser. Mange tror at bare syre er farlig, men avløpsåpner er en base og gir alvorlige øyeskader. Bruk briller og hansker på skolen. Bland aldri rengjøringsmidler, for det kan dannes giftig gass. Får du noe i øyet: Skyll med lunkent vann med en gang og lenge, og ring Giftinformasjonen, 22 59 13 00.", f: rad([[F.fare("etsende"), "etsende"], [F.fare("helsefare"), "irriterer hud og øyne"]], 110) },
-    { t: "Vi bruker dette hele tiden: Medisin mot sur mage er en mild base. Bønder strør **kalk** på sur jord. Vassdrag på Sørlandet har fått kalk for å hjelpe fisken etter sur nedbør.\n\n**Husk:** lav pH er surt, hvert trinn er ti ganger, og syre + base gir salt + vann." }
+    { t: "Vi bruker dette hele tiden: Noen medisiner mot sur mage er milde baser. Bønder strør **kalk** på sur jord. Vassdrag på Sørlandet har fått kalk for å hjelpe fisken etter sur nedbør.\n\n**Husk:** lav pH er surt, hvert trinn er ti ganger, og syre + base gir salt + vann." }
   ],
   Q: `1 # Hva er pH-verdien i en **nøytral** løsning? # 7 # 0|14|1 # Midt på skalaen er 7. Rent vann er nøytralt.
 1 # Hvilken pH-verdi er **surest**? # 2 # 5|7|11 # Jo lavere pH, jo surere. # Hvilken vei går skalaen?
@@ -964,7 +967,7 @@ lag({
   P: `1 # Lav pH betyr surt # Høy pH betyr surt
 1 # Rent vann er nøytralt # Rent vann er en svak syre med pH 1
 2 # Sterke baser er etsende # Baser er ufarlige, det er bare syrer som etser
-2 # pH 4 er ti ganger surere enn pH 5 # pH 4 er litt surere enn pH 5
+2 # pH 4 er ti ganger surere enn pH 5 # pH 4 er bare litt surere enn pH 5
 3 # En sterk syre kan være fortynnet # En sterk syre er alltid konsentrert
 3 # Mange matvarer inneholder svake syrer # Alle syrer er farlige å spise
 4 # Nøytralisering gir vann og et salt # Når syre og base blandes, blir det en dobbelt så sterk blanding
@@ -1076,7 +1079,8 @@ lag({
     { t: "Hva har bensin, plastposer, sukker og deg selv til felles? **Karbon.** Kjemien til karbonforbindelsene kalles **organisk kjemi**. Det finnes mange millioner slike stoffer, flere enn av alle andre til sammen. Hvorfor akkurat karbon?" },
     { t: "Karbon har **fire** elektroner i ytterste skall og danner fire bindinger. Det kan binde seg til andre karbonatomer, så det blir kjeder, greiner og ringer. Det er som en byggekloss med fire koblinger. Tell strekene rundt hvert C: alltid fire.", f: FIG.o9alk() },
     { t: "**Hydrokarboner** består bare av hydrogen og karbon. De med bare enkeltbindinger heter **alkaner** og slutter på *-an*. Forstavelsen teller karbonatomer: met 1, et 2, prop 3, but 4, pent 5, heks 6. Formelen er $\\text{C}_n\\text{H}_{2n+2}$. Pentan har 5 karbon og $2\\cdot 5+2=12$ hydrogen: " + kjem("C5H12") + "." },
-    { t: "Jo lengre kjede, jo høyere kokepunkt. Derfor er metan og propan gasser, bensin (rundt 5–12 karbon) er en væske og asfalt er nesten fast. I et raffineri skilles råolje i deler ved hjelp av kokepunktene.", f: FIG.o9kokt() },
+    { t: "Jo lengre kjede, jo høyere kokepunkt. Derfor er metan og propan gasser, bensin (rundt 5–12 karbon) er en væske og asfalt er nesten fast.", f: FIG.o9kokt() },
+    { t: "**Olje og gass** er rester av alger og små havdyr. De sank til bunns, ble dekket av sand og leire, og trykk og varme gjorde dem om i løpet av millioner av år. I et **raffineri** varmes råoljen opp. Stoffene har ulike kokepunkter og kan derfor skilles fra hverandre. Det heter **fraksjonert destillasjon**.", f: FIG.o9vei() },
     { t: "Er det en **dobbeltbinding** mellom to karbonatomer, slutter navnet på *-en*. Eten har to hydrogenatomer mindre enn etan. Dobbeltbindingen kan åpnes og ta imot nye atomer, og derfor reagerer eten lettere.", f: FIG.o9dob() },
     { t: "Bytter du ut litt av molekylet, får du et stoff med helt andre egenskaper. En **OH-gruppe** gir en **alkohol**, med endelsen *-ol*. En **COOH-gruppe** gir en **organisk syre**. Etanol er alkoholen i øl og vin. Metanol ligner, men er livsfarlig: Selv små mengder kan gjøre deg blind eller ta livet av deg.", f: FIG.o9alko() },
     { t: "**Se molekylene i 3D.** Velg ulike molekyler og spill av, så de dreier. Hvilke har oksygen? Hvilket er flatt?", f: F.sim("molekyl3d") },
@@ -1177,7 +1181,7 @@ lag({
 1 # olivenolje
 1 # smør
 1 # fiskeolje
-2 # muskler
+2 # muskelfibre
 2 # enzymer
 2 # hemoglobin i blodet
 2 # eggehvitestoff` }

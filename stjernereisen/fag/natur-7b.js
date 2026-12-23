@@ -264,7 +264,7 @@ const kravQ = (r, n) => { const l = KRAVPAR.filter(y => Math.abs(y.n - n) < 2), 
 /* Velg den beste prototypen ut fra kravene. [ting, krav: [navn, retning, enhet, min, maks]] */
 const PROTO = [
   { ting: "en vannflaske til skolen", krav: [["Volum", ">", "mL", 500, [350, 450, 550, 600, 750]], ["Masse", "<", "g", 200, [120, 160, 190, 240, 310]], ["Pris", "<", "kr", 150, [79, 120, 145, 180, 230]]] },
-  { ting: "en sittepute til turen", krav: [["Masse", "<", "g", 100, [40, 60, 90, 130, 210]], ["Isolerer", ">", "°C varmere enn bakken", 5, [2, 4, 6, 8, 11]], ["Pris", "<", "kr", 80, [30, 55, 75, 110, 160]]] },
+  { ting: "en sittepute til turen", krav: [["Masse", "<", "g", 100, [40, 60, 90, 130, 210]], ["Varme under puta", ">", "°C over bakken", 5, [2, 4, 6, 8, 11]], ["Pris", "<", "kr", 80, [30, 55, 75, 110, 160]]] },
   { ting: "en refleks til sekken", krav: [["Synlig på", ">", "m", 100, [40, 80, 120, 150, 180]], ["Masse", "<", "g", 25, [8, 14, 22, 35, 50]], ["Pris", "<", "kr", 40, [10, 25, 35, 60, 90]]] },
   { ting: "en nattlampe til en toåring", krav: [["Overflate", "<", "°C når den er på", 35, [24, 28, 33, 45, 60]], ["Lyser i", ">", "timer på batteri", 8, [4, 6, 9, 12, 20]], ["Pris", "<", "kr", 200, [90, 150, 190, 250, 340]]] }
 ];
@@ -347,7 +347,7 @@ lag({
 4 # bærekraft # å bruke ting uten å ødelegge for dem som kommer etter`,
   K: `1 # Du skal lage noe til en venn. Hva kommer først? # Spør hva vennen trenger|Tegn noen ideer|Lag en utgave av papp|La vennen prøve den # Begynn med mennesket, ikke med tingen.
 2 # Sett designprosessen i rekkefølge. # Finn behovet|Skriv krav som kan testes|Lag en prototype|Test med brukere|Gjør den bedre # Etterpå begynner du ofte på nytt med det du lærte.
-3 # Klassen skal lage en refleks folk faktisk bruker. Hva er en god rekkefølge? # Spør folk hvorfor de ikke bruker refleks|Finn ut hva som er viktigst for dem|Lag tre ulike modeller|Se hvem som blir brukt i to uker|Lag flere av den som virket # De som ikke bruker refleks i dag, vet mest om hva som må til.
+3 # Klassen skal lage en refleks folk faktisk bruker. Hva er en god rekkefølge? # Spør folk hvorfor de ikke bruker refleks|Finn ut hva som er viktigst for dem|Lag tre ulike modeller|Se hvilken som blir brukt i to uker|Lag flere av den som virket # De som ikke bruker refleks i dag, vet mest om hva som må til.
 4 # En app får dårlige tilbakemeldinger. Hva er lurt å gjøre først og sist? # Se på noen som bruker appen|Finn stedet der de stopper|Endre bare det ene stedet|Se om det hjelper # Endre én ting om gangen, akkurat som i et forsøk.`,
   Y: `1 # Før du lager noe, må du finne [behovet|fargen|navnet]. En [prototype|konklusjon|reklame] er en første utgave du kan prøve.
 2 # Et krav må kunne [testes|gjettes|glemmes]. «Under 300 gram» er [bedre|dårligere] enn «passe lett».
@@ -513,7 +513,7 @@ const spoleSim = (r, n) => {
 };
 const kraftQ = (r, n) => {
   const kj = [["et vannkraftverk", "rennende vann", ["Vann samler seg høyt oppe", "Vannet faller gjennom røret", "Turbinen går rundt", "Generatoren lager strøm"]], ["et vindkraftverk", "vind", ["Vinden treffer bladene", "Bladene snurrer rundt", "Generatoren går rundt", "Strømmen går ut på nettet"]], ["et varmekraftverk", "damp", ["Noe brennes og koker vannet", "Dampen presses mot turbinen", "Turbinen går rundt", "Generatoren lager strøm"]], ["en sykkeldynamo", "beina dine", ["Du tråkker på pedalene", "Hjulet dreier rundt", "En magnet snurrer ved spolen", "Lykta lyser"]]];
-  const x = r.av(kj); if (r.sjanse(.5)) return { type: "rekke", sp: `Hva skjer i **${x[0]}**? Sett det i rekkefølge.`, svar: x[2], losning: "Noe beveger seg → generatoren går rundt → det blir strøm. Nesten all strøm i verden lages slik.", hint: "Noe må dreie rundt før det blir strøm." };
+  const x = r.av(kj); if (r.sjanse(.5)) return { type: "rekke", sp: `Hva skjer i **${x[0]}**? Sett det i rekkefølge.`, svar: x[2], losning: "Noe beveger seg → generatoren går rundt → det blir strøm. Det meste av strømmen i verden lages slik.", hint: "Noe må dreie rundt før det blir strøm." };
   return { type: "valg", sp: `Hva er det som får det til å gå rundt i **${x[0]}**?`, svar: stor1(x[1]), feil: [...r.trekk(kj.filter(y => y !== x), 2).map(y => stor1(y[1])), "Et batteri"], losning: `I ${x[0]} er det ${x[1]} som skyver. Resten er likt: en magnet og en spole som beveger seg i forhold til hverandre.`, hint: "Hvor kommer bevegelsen fra?" };
 };
 /* Omforming av energi: grad # ting # form for energi ut */
@@ -553,7 +553,7 @@ lag({
     { t: "Så snur vi det hele. Beveger vi en magnet ved en spole, får vi **spenning**. Michael Faraday oppdaget det i 1831. Prøv å flytte magneten fort og sakte. Hva skjer når den ligger stille?", f: F.sim("induksjon", { v: 2, n: 10, pol: "nord" }) },
     { t: "Dette kalles **induksjon**. En **generator** er en motor baklengs: Du dreier, og det kommer strøm ut. Trykk på delene.", f: FIG.gen7() },
     { t: "I Norge er det nesten alltid vann som gjør jobben. Vannet faller ned gjennom røret, får turbinen til å gå rundt, og turbinen dreier generatoren. Omtrent ni av ti kilowattimer som lages i Norge, kommer fra vannkraft (SSB, 2025).", f: FIG.vannk() },
-    { t: "Strømmen i kraftnettet har svært høy spenning, opptil 420 000 volt, så mindre energi går tapt på veien. En **transformator** senker den til 230 volt før den kommer til deg. Derfor skal vi holde oss langt unna kraftlinjer og trafokiosker.\n\n**Husk:** strøm lager magnetisme, og bevegelse ved en magnet lager strøm. Motoren og generatoren er samme idé, hver sin vei." }
+    { t: "De store kraftlinjene har svært høy spenning, opptil 420 000 volt, så mindre energi går tapt på veien. En **transformator** senker den til 230 volt før den kommer til deg. Derfor skal vi holde oss langt unna kraftlinjer og trafokiosker.\n\n**Husk:** strøm lager magnetisme, og bevegelse ved en magnet lager strøm. Motoren og generatoren er samme idé, hver sin vei." }
   ],
   rask: `Like ladninger … # skyver hverandre bort # trekker på hverandre|gjør ingenting|blir borte
 Ulike ladninger … # trekker på hverandre # skyver hverandre bort|gjør ingenting|blir like
@@ -576,7 +576,7 @@ Hva kan du slå av? # en elektromagnet # en stavmagnet|jordas magnetfelt|tyngdek
 1 # Hva må til for at en elektromagnet skal virke? # Strøm i ledningen # Sollys på ledningen|Vann på spikeren|At den ligger helt stille # Ingen strøm, ingen magnet.
 1 # Hvorfor er elektromagneten nyttig på en skraphaug? # Den kan slås av når bilen er på rett plass # Den er lettere enn en vanlig magnet|Den virker bare på gamle biler|Den gjør bilen til en ny bil # En vanlig magnet ville aldri slippe bilen igjen.
 2 # Hva oppdaget **Ørsted** i 1820? # At strøm påvirker et kompass # At magneter kan spises|At strøm bare finnes i batterier|At jorda er en stor magnet # Nåla svingte da han slo på strømmen. Dermed visste vi at strøm lager magnetfelt.
-2 # Hva kaller vi det når en magnet i bevegelse lager spenning i en spole? # induksjon # refleksjon|friksjon|fotosyntese # Michael Faraday beskrev det i 1831. Nesten all strøm i verden lages slik.
+2 # Hva kaller vi det når en magnet i bevegelse lager spenning i en spole? # induksjon # refleksjon|friksjon|fotosyntese # Michael Faraday beskrev det i 1831. Det meste av strømmen i verden lages slik.
 2 # Hva gjør en **generator**? # Gjør bevegelse om til strøm # Gjør strøm om til bevegelse|Lagrer strøm til senere|Gjør spenningen høyere eller lavere # Motoren gjør det omvendte. Transformatoren endrer spenningen.
 2 # Hvorfor gir et sykkellys med dynamo lys bare når du sykler? # Magneten må bevege seg for å lage strøm # Lyset trenger vind for å virke|Batteriet lades opp av sola mens du sykler|Lampa er redd for å stå stille # Når hjulet står, står magneten også. Da blir det ingen induksjon. Mange sykkellykter har et lite lager, så de lyser litt etter at du har stoppet.
 2 # Hva driver turbinen i et **vannkraftverk**? # vannet som faller # et batteri|sollyset|dampen fra vannet # Vann høyt oppe har stillingsenergi. På vei ned skyver det skovlene rundt.
@@ -585,7 +585,7 @@ Hva kan du slå av? # en elektromagnet # en stavmagnet|jordas magnetfelt|tyngdek
 3 # Hvorfor er **spenningen** så høy i kraftlinjene? # Da går mindre energi tapt på veien # Da blir strømmen billigere å lage|Da slipper vi å bruke generatorer|Da blir det tryggere å klatre i mastene # Med høy spenning trengs mindre strøm for å sende den samme energien. Mindre strøm gir mindre varme i ledningene.
 3 # En elev sier: «Magneten lager strøm når den ligger inni spolen.» Hva er galt? # Den må bevege seg # Det må være en gullmagnet|Spolen må være av plast|Magneten må være varm # Det er endringen som teller, ikke at magneten er der.
 3 # Hva skjer når du bytter pluss og minus på en leketøysmotor? # Den går andre veien # Den går dobbelt så fort|Den slutter å virke|Den blir til en generator # Når strømmen snur, snur kraften på spolen også. Slik kan en radiostyrt bil rygge.
-4 # Tenk på en gitar med strøm. Under strengene er det små magneter med spoler. Hvordan blir det lyd? # Svingningene lager strøm i spolen # Magneten drar i strengen til den ryker|Spolen lytter gjennom et lite hull|Strengen er en ledning med strøm i # Det er induksjon. Metallstrengen får magnetfeltet til å endre seg i samme takt som tonen.
+4 # Tenk på en elgitar. Under strengene er det små magneter med spoler. Hvordan blir det lyd? # Svingningene lager strøm i spolen # Magneten drar i strengen til den ryker|Spolen lytter gjennom et lite hull|Strengen er en ledning med strøm i # Det er induksjon. Metallstrengen får magnetfeltet til å endre seg i samme takt som tonen.
 4 # En høyttaler og en mikrofon har begge en spole og en magnet. Hva er forskjellen? # Høyttaleren gjør strøm til bevegelse, mikrofonen gjør motsatt # Mikrofonen bruker strøm, høyttaleren gjør det ikke|Høyttaleren er mye større inni|De er helt like og kan byttes # Slik er det med motor og generator også: samme deler, motsatt vei.
 4 # En elbil bremser uten å bruke bremseklossene. Motoren blir til noe annet mens bilen ruller. Hva? # En generator som lader batteriet # En elektromagnet som fester bilen til veien|En vifte som kjøler ned dekkene|En transformator som gjør strømmen sterkere # Hjulene dreier motoren, og da går strømmen andre veien. Det kalles å bremse med **regenerering**.
 4 # Et vindkraftverk og et vannkraftverk har to like deler. Hvilke? # Turbin og generator # Demning og rør|Blader og vannmagasin|Tårn og sluseport # Det som skyver, er forskjellig. Resten er likt.
@@ -634,7 +634,7 @@ Hva kan du slå av? # en elektromagnet # en stavmagnet|jordas magnetfelt|tyngdek
 1 # varmekablene i gulvet` },
     { n: [2, 5], sp: "Er dette en motor eller en generator?", k: ["Motor (strøm inn)", "Generator (strøm ut)"], hint: "Bruker tingen strøm, eller lager den strøm?", t: `0 # i en bil på batteri som kjører oppover
 0 # i en miksmaster
-0 # i en elektrisk togmotor på vei opp bakken
+0 # i et elektrisk tog på vei opp bakken
 0 # i en tannbørste med batteri
 1 # i vindturbinen
 1 # i vannkraftverket

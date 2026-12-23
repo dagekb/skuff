@@ -102,6 +102,41 @@ bilde("krle8-talmud", {
 });
 // Den gylne middelvei: for lite, passe og for mye av en egenskap
 const middel = (a, b, c, { skjul = "", d = 0 } = {}) => { const f = ["#5f86c9", "#3f9a63", "#c9563f"]; return F.svg(400, 128, `<path d="M40 62H360" stroke="var(--kant)" stroke-width="8" stroke-linecap="round"/>` + [["for lite", a], ["passe", b], ["for mye", c]].map(([t, n], i) => `<circle cx="${62 + i * 138}" cy="62" r="${i === 1 ? 19 : 14}" fill="${f[i]}" stroke="var(--kort)" stroke-width="3"/>` + F.tx(62 + i * 138, 28, t, { s: 14, f: "graa" }) + F.tx(62 + i * 138, 108, n, { s: n.length > 13 ? 13 : 15 })).join(""), { maks: 440, alt: "En linje med for lite, passe og for mye" }); };
+// En norsk kirke i tre tider: slik kan man se at en religion endrer seg og likevel henger sammen
+const hode8 = (x, y, hud, har, r = 7) => kr(x, y, r, hud, "#00000033", .8) + st(`M${x - r} ${y - 1}A${r} ${r} 0 0 1 ${x + r} ${y - 1}Q${x} ${y - r * .6} ${x - r} ${y - 1}Z`, har);
+const kropp8 = (x, y, b, h, f) => st(`M${x - b / 2} ${y + h}V${y + b / 2}Q${x - b / 2} ${y} ${x} ${y}Q${x + b / 2} ${y} ${x + b / 2} ${y + b / 2}V${y + h}Z`, f, "#00000033", .8);
+const folk8 = (x, y, f, hud, har, h = 34) => kropp8(x, y + 6, 17, h, f) + hode8(x, y, hud, har);
+const bak8 = (x, y, f, har, h = 30) => kropp8(x, y + 6, 18, h, f) + kr(x, y, 7.5, har, "#00000033", .8);
+bilde("krle8-tretider", {
+  navn: "En norsk kirke i tre tider", b: 390, h: 262, bunn: "",
+  deler: {
+    middelalder: ["cirka 1250", [68, 222], [68, 247, "middle"], "Kirken er katolsk. Presten ber på latin, vendt mot alteret. Folk står på gulvet og ser på bildene på veggene."],
+    tidlig: ["cirka 1750", [195, 222], [195, 247, "middle"], "Kirken er luthersk. Preken og salmer er på dansk. Folk sitter på benker, og presten sjekker hva de kan om troen."],
+    naa: ["i dag", [318, 222], [322, 247, "middle"], "Presten kan være kvinne. Teksten står på en skjerm, noen følger gudstjenesten på nettet, og mange kommer bare av og til."]
+  },
+  tegn: h => {
+    const ramme = (x, vegg, gulv) => re(x, 8, 122, 222, h.lin(vegg), "#8d7a5c", 8, 2) + `<path d="M${x + 1} 168H${x + 121}V222Q${x + 121} 229 ${x + 114} 229H${x + 8}Q${x + 1} 229 ${x + 1} 222Z" fill="${gulv}"/>`;
+    const kors = (x, y, s, f) => st(`M${x} ${y}V${y + 22 * s}M${x - 7 * s} ${y + 7 * s}H${x + 7 * s}`, "none", f, 3.6 * s);
+    return h.d("middelalder", ramme(7, ["#6e665c", "#8d8374"], "#5b5147") +
+        st("M26 168V84Q26 38 68 26Q110 38 110 84V168Z", h.lin(["#b7a98f", "#d6c6a4"]), "#4f473c", 2.4) +
+        gr(34, 70, re(0, 0, 14, 26, "#c65a4a", "#4f473c", 6) + kr(7, 8, 4, "#f4c98f") + st("M2 24Q7 10 12 24Z", "#3f6fb0")) + gr(88, 70, re(0, 0, 14, 26, "#3f8f6f", "#4f473c", 6) + kr(7, 8, 4, "#f4c98f") + st("M2 24Q7 10 12 24Z", "#c9973a")) +
+        kors(68, 50, 1.2, "#e0ad3b") + re(44, 118, 48, 50, "#e8dcc0", "#6d5f49", 2) + st("M44 126H92", "none", "#a83e3e", 4) +
+        [50, 86].map(x => re(x - 2, 102, 4, 16, "#fff6df", "#9a8a66", 1, .8) + kr(x, 98, 3.4, "#ffc845") + kr(x, 98, 7, "#ffc845", "none", 0, 'opacity=".3"')).join("") +
+        kropp8(68, 104, 26, 66, "#8f2f3f") + kr(68, 98, 8.5, "#7b5232", "#00000033", .8) + `<ellipse cx="68" cy="93.5" rx="4.6" ry="2.8" fill="#e9bd93"/>` + st("M68 118V162M60 132H76", "none", "#e8c15a", 3) +
+        [[22, 172, "#6b7d4a", "#5b3a20"], [44, 178, "#8a6a42", "#c79a54"], [92, 178, "#4f6a86", "#efe7d8"], [114, 172, "#7a4c3a", "#3c2a1c"]].map(p => bak8(...p, 44)).join("")) +
+      h.d("tidlig", ramme(134, ["#f3eee0", "#e0d6bd"], "#a07a4c") +
+        [150, 222].map(x => st(`M${x} 88V52Q${x + 9} 36 ${x + 18} 52V88Z`, "#cfe6f5", "#8a7a5c", 1.8) + st(`M${x + 9} 42V88M${x} 66H${x + 18}`, "none", "#8a7a5c", 1.2)).join("") +
+        st("M176 60L195 44L214 60Z", "#7d5a35", "#5a3f22") + kropp8(195, 88, 24, 40, "#22222a") + `<ellipse cx="195" cy="91" rx="13" ry="5" fill="#fff" stroke="#bbb"/>` + hode8(195, 80, "#f0c49b", "#d8d2c4", 8) + st("M205 100L218 90", "none", "#22222a", 6) + kr(220, 88, 3.4, "#f0c49b") +
+        st("M174 112H216L210 152H180Z", h.lin(["#a9794a", "#80562e"]), "#5a3f22", 2) + re(170, 107, 50, 7, "#8c6236", "#5a3f22", 2) + st("M195 152V170", "none", "#6b4726", 8) + re(178, 100, 16, 6, "#fff8e6", "#8a7a5c", 1) +
+        [[150, 172, "#7c3d3d", "#f3ead8"], [170, 172, "#46607c", "#f3ead8"], [220, 172, "#4f4a3e", "#5b3a20"], [240, 172, "#6b5a36", "#c79a54"]].map(p => bak8(...p, 26)).join("") + re(138, 196, 48, 9, "#7d5a35", "#5a3f22", 2) + re(204, 196, 48, 9, "#7d5a35", "#5a3f22", 2) + re(138, 205, 48, 18, "#8f6a40", "#5a3f22", 1) + re(204, 205, 48, 18, "#8f6a40", "#5a3f22", 1)) +
+      h.d("naa", ramme(261, ["#f8fbff", "#dfe9f2"], "#c9a980") +
+        re(270, 30, 48, 34, "#22304a", "#55657f", 4, 2) + [0, 1, 2].map(i => st(`M277 ${40 + i * 7}H${[309, 304, 296][i]}`, "none", "#e8f1ff", 2.4)).join("") + kors(350, 28, 1.5, "#b88a4a") +
+        re(326, 128, 46, 40, "#e9d3ac", "#a98955", 3) + kr(334, 122, 3, "#ffc845") + re(332.4, 124, 3.2, 6, "#fff", "#bbb", .8, .6) +
+        kropp8(312, 98, 23, 70, "#fbfbf6") + st("M306 104V160M318 104V160", "none", "#3f9a63", 4) + st("M302 94Q300 76 312 74Q324 76 322 94Q318 86 312 86Q306 86 302 94Z", "#6b4326") + kr(312, 87, 7.6, "#d9a27a", "#00000033", .8) + st("M304 84Q312 76 320 84Q318 78 312 77Q306 78 304 84Z", "#6b4326") + st("M322 112L334 104", "none", "#fbfbf6", 6) + kr(336, 102, 3.4, "#d9a27a") +
+        gr(279, 116, st("M0 52L10 18L20 52", "none", "#55657f", 2.4) + re(2, 4, 16, 14, "#33415c", "#1d2738", 2) + kr(10, 11, 4, "#8fc7ff") + kr(4, 0, 2, "#e14b4b")) +
+        [[274, 176, "#d9694f", "#2c1d14"], [296, 180, "#4f86c9", "#d7a94b"]].map(p => bak8(...p, 38)).join("") + gr(338, 182, kr(2, 34, 12, "none", "#4a4a55", 3) + kropp8(0, 6, 19, 26, "#8a6fc2") + kr(0, 0, 7.5, "#b5b0a8", "#00000033", .8)) + bak8(366, 178, "#3f9a7a", "#7d5a9a", 40));
+  }
+});
 const aattende = lag(8);
 
 /* ============================== JØDEDOMMEN ============================== */
@@ -301,7 +336,8 @@ sjia # den nest største retningen i islam
 sunni # den største retningen i islam
 sufisme # en vei i islam som søker nærhet til Gud med sang, dikt og stillhet
 muslimfiendtlighet # hat og fordommer mot muslimer`,
-  Q: `1 # Hva heter den hellige boka i islam? # Koranen # Toraen|Hadith ~ Hadith er fortellinger om Muhammed.|Vedaene # Muslimer tror at Koranen er Guds egne ord. # Den har 114 surer.
+  Q: `3 # Omtrent hvor mange **flere** medlemmer hadde muslimske trossamfunn i Norge i 2026 enn i 2006? # 130 000 # 202 000 ~ Det er alle medlemmene i 2026, ikke økningen.|72 000 ~ Det er medlemmene i 2006.|13 000 ~ Se hva tallene på siden av grafen betyr. # 202 000 minus 72 000 er 130 000. Kilde: SSB. Mange muslimer er ikke medlem noe sted, og de er ikke med i tallet. # Finn det første og det siste punktet, og regn ut forskjellen. # mnorge
+1 # Hva heter den hellige boka i islam? # Koranen # Toraen|Hadith ~ Hadith er fortellinger om Muhammed.|Vedaene # Muslimer tror at Koranen er Guds egne ord. # Den har 114 surer.
 1 # Hvilken by vender muslimer seg mot når de ber? # Mekka # Medina ~ Medina er også hellig, men bønnen går mot Mekka.|Jerusalem|Kairo # I Mekka står Kaba. I moskeen viser *mihrab* retningen. # Det er byen der Muhammed ble født.
 1 # Hvor mange **søyler** har islam? # Fem # Tre|Sju|Ti # Trosbekjennelsen, bønnen, almissen, fasten og pilegrimsferden. # Tell på figuren. # b:femsoyler
 1 # Hva betyr **Allah**? # Gud # Fred ~ Fred heter *salam*.|Profet|Bønn # Det er det arabiske ordet for Gud. Også kristne som snakker arabisk, bruker det. # Se i tabellen. # skille
@@ -417,10 +453,11 @@ Object.assign(FIG, {
   romlinje: () => F.tidslinje([[64, "Forfølgelse under Nero"], [313, "Kristendommen blir lovlig"], [380, "Kristendommen blir statsreligion"]], { fra: 0, til: 450 }),
   frilinje: () => F.tidslinje([[1741, "Forbud mot egne møter"], [1845, "Dissenterloven"], [1851, "Jøder får komme"], [1964, "Religionsfrihet i Grunnloven"], [2012, "Slutt på statsreligion"]]),
   plakat: () => F.kilde("Ingen lekmann må samle folk til gudelige møter uten at presten i bygda vet om det og har gitt lov.", { slag: "lov", tittel: "Konventikkelplakaten av 1741", hvem: "gjengitt med egne ord" }),
-  par16: () => F.kilde("Alle innbyggere i riket har rett til fri religionsutøvelse. (…) Alle tros- og livssynssamfunn skal støttes på lik linje.", { slag: "lov", tittel: "Grunnloven § 16, utdrag" }),
+  par16: () => F.kilde("Alle innbyggere i riket har fri religionsutøvelse. (…) Alle tros- og livssynssamfunn skal understøttes på lik linje.", { slag: "lov", tittel: "Grunnloven § 16, utdrag" }),
   bagdad: () => F.kilde("I dag oversatte vi enda en gresk bok om stjernene til arabisk. Sjefen min er kristen, matematikeren er muslim, og legen som hjalp oss med ordene, er jøde. Vi krangler bare om hvor tidlig vi skal spise.", { slag: "dagbok", tittel: "Bagdad, 800-tallet", hvem: "en skriver", tenkt: true }),
   slaveri: () => F.tabell([["Samme bibel, to sider på 1800-tallet", ""], ["For slaveri", "«Paulus ber slaver om å adlyde.»"], ["Mot slaveri", "«Gud skapte alle i sitt bilde og førte slavene ut av Egypt.»"]]),
   tretre: () => F.tabell([["Person", "Tro", "Kjempet for"], ["Mahatma Gandhi", "hindu", "et fritt India, uten vold"], ["Martin Luther King jr.", "baptistprest", "like rettigheter i USA"], ["Desmond Tutu", "anglikansk biskop", "slutt på apartheid i Sør-Afrika"]]),
+  tretider: () => F.bilde("krle8-tretider", { ...ALT, navn: true, anim: false }),
   norge2: () => F.utvikling([[1994, 85], [2011, 78], [2016, 72], [2025, 61]], { enhet: "%", navn: "Medlemmer i Den norske kirke" }),
   kirkenett: () => F.kilde("Under pandemien så jeg gudstjenesten på skjermen i pysj. Nå går jeg igjen, men farmor ser fortsatt på nettet. Hun sier at hun aldri har vært så ofte i kirken.", { slag: "intervju", hvem: "Oskar, 14 år", tenkt: true }),
   tregenerasjoner: () => F.chat([["Bestefar", "I landsbyen gikk alle i moskeen. Man tenkte ikke over det."], ["Mor", "Da vi kom til Norge, måtte vi lage moskeen selv, i en kjeller."], ["Hamza", "Jeg holder foredrag om islam på norsk, og finner svar på nettet."]])
@@ -437,7 +474,7 @@ aattende({
     { t: "Lenge var det ikke lov å tro hva man ville i Norge. Hans Nielsen Hauge satt fengslet i flere år fordi han holdt egne møter. Trinn for trinn kom friheten: 1845 for andre kristne, 1851 for jøder og 1964 for alle i Grunnloven. I 2012 fikk vi slutt på statsreligionen.", f: FIG.frilinje() },
     { t: "Troende har ofte vært med på å endre samfunnet. Gandhi, King og Tutu hentet kraft i hver sin tradisjon og lærte av hverandre. Men religion har vært brukt på **begge sider**: Både de som forsvarte slaveriet, og de som kjempet mot det, viste til Bibelen.", f: FIG.tretre() },
     { t: "I dag skjer det mye på en gang. I Norge er en mindre del av folket med i kirken enn før. Det kalles **sekularisering**. *Tallene er fra SSB.* Samtidig kommer nye trossamfunn til, og i Afrika vokser kirkene raskt. Gudstjenester strømmes, og unge stiller spørsmål på nettet.", f: FIG.norge2() },
-    { t: "**Husk:** Påvirkningen går begge veier, og det er nesten alltid flere årsaker. **Vanlig feil:** å tro at endring betyr at religionen blir borte, eller at den gamle formen er den «ekte». For dem som er med, er både det gamle og det nye ofte ekte.", f: FIG.aarsaker() }
+    { t: "**Husk:** Påvirkningen går begge veier, og det er nesten alltid flere årsaker. **Vanlig feil:** å tro at endring betyr at religionen blir borte, eller at den gamle formen er den «ekte». For dem som er med, er både det gamle og det nye ofte ekte. Trykk på kirken i tre tider: Hva er nytt, og hva er likt?", f: F.bilde("krle8-tretider", { utforsk: true }) }
   ],
   B: `sekularisering # at religion får mindre plass i samfunnet
 statsreligion # en religion som staten har bestemt skal gjelde i landet
@@ -454,7 +491,11 @@ ikkevold # å kjempe mot urett uten å bruke vold
 modernisering # at samfunnet endrer seg med ny teknologi og nye levemåter
 misjon # å spre en religion til andre
 kontinuitet # det som er likt over lang tid`,
-  Q: `1 # Hva betyr **sekularisering**? # At religion får mindre plass i samfunnet # At alle bytter til den samme religionen|At det bygges flere kirker enn før ~ Det er omtrent det motsatte.|At staten bestemmer hva folk skal tro ~ Det er statsreligion. # At færre er medlemmer og færre barn blir døpt, er tegn på sekularisering. # Ordet *sekulær* betyr uten religion.
+  DEL: [{ g: "1234", b: "krle8-tretider", k: "middelalder tidlig naa", former: ["besk"] }],
+  Q: `2 # Se på kirken omtrent 1250. Hvem bestemte over kirken i Norge da? # Paven og biskopene # Kongen i Danmark ~ Det var etter reformasjonen i 1537.|Stortinget ~ Det ble opprettet i 1814.|Menighetsrådet ~ Det kom på 1900-tallet. # Norge var katolsk til 1537. Presten leste messen på latin. # Hvilken kirke hørte Norge til før reformasjonen? # tretider
+3 # Hva er en **kontinuitet** på bildene, altså noe som er likt i alle tre tidene? # Folk samles, og korset er et viktig tegn # Alle forstår språket i gudstjenesten ~ I middelalderen var messen på latin.|Alle må gå i kirken hver søndag ~ I dag velger man selv.|Presten er alltid en mann ~ Norge fikk sin første kvinnelige prest i 1961. # Når noe varer gjennom så store endringer, sier det noe om hva de troende synes er viktig. # Sammenlign det første og det siste bildet. # tretider
+4 # Hvilken endring på bildene henger tettest sammen med **reformasjonen**? # Gudstjenesten går fra latin til et språk folk forstår # Kameraet som sender på nettet ~ Det handler om ny teknologi i vår tid.|Den kvinnelige presten ~ Det kom i 1961 og handler om likestilling.|At det er lys i kirken ~ Det var det før også. # Luther mente at alle skulle forstå Guds ord. I Norge ble språket dansk, for det var skriftspråket her. # Hva var Luther opptatt av? # tretider
+1 # Hva betyr **sekularisering**? # At religion får mindre plass i samfunnet # At alle bytter til den samme religionen|At det bygges flere kirker enn før ~ Det er omtrent det motsatte.|At staten bestemmer hva folk skal tro ~ Det er statsreligion. # At færre er medlemmer og færre barn blir døpt, er tegn på sekularisering. # Ordet *sekulær* betyr uten religion.
 1 # Hva er **religionsfrihet**? # Retten til å tro, ikke tro og bytte tro # Retten til å bestemme hva andre skal tro|Plikten til å være medlem i en kirke|Fri fra skolen på alle religiøse høytider # Friheten står i Grunnloven og i menneskerettighetene. # Hvem bestemmer hva du tror?
 1 # Når ble reformasjonen innført i Norge? # 1537 # 1030 ~ Da døde Olav Haraldsson, og kristendommen fikk et sterkere feste.|1814 ~ Da fikk vi Grunnloven.|1964 ~ Da kom religionsfriheten inn i Grunnloven. # Kongen i Danmark bestemte det. Klostrene ble stengt, og kirken ble luthersk. # Det var tjue år etter at Luther skrev tesene.
 1 # Hvem var **Martin Luther King jr.**? # En prest som kjempet for like rettigheter i USA # Mannen som startet reformasjonen ~ Det var Martin Luther, 400 år tidligere.|En konge i England på 1500-tallet|En pave som endret messen # Han var baptistprest og brukte bibelspråk i talene sine. # Han levde på 1900-tallet. # tretre
@@ -585,7 +626,6 @@ const dilemmaO = (n, r) => {
 const MIDDEL = [["Mot", "Feighet", "Dumdristighet"], ["Gavmildhet", "Gjerrighet", "Sløseri"], ["Selvtillit", "Selvforakt", "Skryt"], ["Vennlighet", "Grettenhet", "Smisking"], ["Flid", "Latskap", "Overarbeid"], ["Tålmodighet", "Hissighet", "Likegyldighet"], ["Humor", "Humørløshet", "Klovneri"], ["Ærlighet", "Løgn", "Sårende ord"]];
 const middelO = (n, r) => { const m = r.av(MIDDEL), k = n < 3 ? 1 : r.av([0, 1, 1, 2]), vis = [m[1], m[0], m[2]].map((x, j) => j === k ? "?" : x), svar = [m[1], m[0], m[2]][k], andre = r.trekk(MIDDEL.filter(x => x !== m), 3); return { type: "valg", sp: ["Hva er det å ha **for lite** av denne egenskapen?", "Hva er **middelveien** her?", "Hva kan det bli når man har **for mye** av denne egenskapen?"][k], fig: middel(...vis), svar, feil: andre.map(x => [x[1], x[0], x[2]][k]), hint: k === 1 ? "Aristoteles mente at en god egenskap ligger mellom to ytterpunkter." : "Tenk deg en person som har altfor lite eller altfor mye av det som står i midten.", losning: { t: `**${m[0]}** ligger mellom ${smaa(m[1])} og ${smaa(m[2])}. Hvor midten er, kommer an på situasjonen. Derfor trenger man klokskap.`, f: middel(m[1], m[0], m[2]) } }; };
 Object.assign(FIG, {
-  fire8: () => F.bilde("etikk", { ...ALT, navn: true, anim: false }),
   tresporsmal: () => F.tabell([["Tankegang", "Spør", "Kjent navn"], ["Pliktetikk", "Hvilken regel gjelder?", "Kant"], ["Konsekvensetikk", "Hva fører det til?", "Bentham og Mill"], ["Dygdsetikk", "Hva slags menneske vil jeg være?", "Aristoteles"]]),
   mot: () => middel("feighet", "mot", "dumdristighet"),
   svakhet: () => F.tabell([["Tankegang", "Sterk side", "Svak side"], ["Plikt", "gir trygghet og lik behandling", "hva gjør man når to plikter kolliderer?"], ["Konsekvens", "tar hensyn til alle som blir berørt", "ingen vet sikkert hva som skjer"], ["Dygd", "gjelder hele livet, ikke bare ett valg", "sier ikke alltid hva man skal gjøre nå"]]),
@@ -1003,5 +1043,156 @@ Himling med øynene # kroppsspråk # ironi|samtykke|rykte
 Snill, men usann # hvit løgn # hatytring|trussel|kilde
 Mener det motsatte # ironi # samtykke|personvern|reklame
 Dine opplysninger # personvern # ytringsfrihet|ironi|rykte`
+});
+
+/* ============================== EKSISTENSIELLE SPØRSMÅL ============================== */
+// [tenker, tanken med egne ord, forklaring]
+const TENKER8 = [
+  ["Søren Kierkegaard", "Friheten kan gjøre oss svimle, som når vi står ved et stup og vet at vi selv velger.", "Den danske filosofen (1813–1855) skrev om angst: Vi blir urolige fordi vi kan velge."],
+  ["Søren Kierkegaard", "Livet forstås baklengs, men må leves forlengs.", "Vi ser sammenhengen først når vi ser oss tilbake. Likevel må vi velge nå."],
+  ["Jean-Paul Sartre", "Vi er ikke ferdig laget når vi blir født. Vi blir til gjennom det vi velger.", "Den franske filosofen (1905–1980) mente at mennesket selv må skape hvem det er."],
+  ["Jean-Paul Sartre", "Å ikke velge er også et valg.", "Sartre mente at vi alltid er frie, og at vi derfor alltid har ansvar."],
+  ["Viktor Frankl", "Den som har noe å leve *for*, kan klare mye vondt.", "Den østerrikske legen (1905–1997) overlevde nazistenes leirer og skrev om å finne mening."],
+  ["Viktor Frankl", "Man kan ta alt fra et menneske, men ikke hvordan det velger å møte det som skjer.", "Frankl så at noen delte det siste brødet sitt selv i leiren."],
+  ["Epikur", "Døden angår oss ikke. Så lenge vi er til, er ikke døden her.", "Den greske filosofen (341–270 f.Kr.) ville hjelpe folk å bli mindre redde."],
+  ["Epikur", "Et godt liv trenger ikke luksus, men venner, frihet og tid til å tenke.", "Epikur bodde sammen med vennene sine i en hage utenfor Aten."],
+  ["Simone de Beauvoir", "Man blir ikke født med en ferdig rolle. Samfunnet former hvem vi får lov til å bli.", "Den franske filosofen (1908–1986) skrev særlig om hvordan jenter blir oppdratt til en rolle."],
+  ["Epiktet", "Skill mellom det du kan gjøre noe med, og det du ikke kan gjøre noe med.", "Epiktet (cirka 50–135) hadde vært slave. Han hørte til en skole som het stoikerne."],
+  ["Epiktet", "Det er ikke det som skjer, som plager oss mest, men tankene våre om det.", "Stoikerne mente at vi kan øve oss på å tenke annerledes om det vonde."]
+];
+const tenkerO = (n, r) => { const x = r.av(TENKER8), navn = [...new Set(TENKER8.map(y => y[0]))], andre = r.trekk(navn.filter(y => y !== x[0]), 3); if (n < 4 || r.sjanse(.5)) return { type: "valg", sp: `Hvilken tenker passer dette til?\n\n«${x[1]}»`, svar: x[0], feil: andre, hint: { "Søren Kierkegaard": "Han var dansk og skrev om angst, valg og tro.", "Jean-Paul Sartre": "Han var fransk og skrev om frihet og ansvar.", "Viktor Frankl": "Han var lege og overlevde nazistenes leirer.", "Epikur": "Han levde i antikkens Hellas sammen med vennene sine.", "Simone de Beauvoir": "Hun skrev om roller og om hvordan jenter blir oppdratt.", "Epiktet": "Han hadde vært slave og var stoiker." }[x[0]], losning: `Tanken er gjengitt med egne ord. ${x[2]}` };
+  const f = r.trekk(TENKER8.filter(y => y[0] !== x[0]), 3); return { type: "valg", sp: `Hvilken tanke passer til **${x[0]}**?`, svar: x[1], feil: f.map(y => y[1]), hint: "Tenk på livet til personen: Hva hadde vedkommende opplevd, og hva skrev vedkommende om?", losning: `${x[2]} De andre tankene er fra ${[...new Set(f.map(y => y[0]))].join(", ").replace(/, ([^,]*)$/, " og $1")}.` }; };
+const FRI8 = [
+  ["Hva gjør at et liv er godt? Skriv minst fire setninger. Gi to grunner, og ta med noe som kan tale imot det du mener.", ["Jeg har svart på spørsmålet.", "Jeg har gitt to grunner.", "Jeg har tatt med noe som kan tale imot."], "Jeg tror et liv er godt når man har noen å være glad i, fordi man da har noen å dele alt med. Det er også viktig å få bruke det man er flink til. Noen vil si at helse er viktigst. Men jeg kjenner syke mennesker som sier at de har det godt."],
+  ["Er man den samme personen som for fem år siden? Skriv minst fire setninger, og bruk et eksempel.", ["Jeg har tatt stilling til spørsmålet.", "Jeg har et eksempel.", "Jeg har brukt ordet «fordi» eller «derfor»."], "Både ja og nei. Kroppen min er helt annerledes, og jeg liker andre ting enn da jeg var åtte. Men jeg husker det den åtteåringen gjorde, og derfor kjennes det som om det var meg. Minnene binder oss sammen."],
+  ["Noen hører til i to land, to språk eller to religioner. Hva kan være fint med det, og hva kan være vanskelig? Skriv minst fire setninger.", ["Jeg har skrevet om noe fint.", "Jeg har skrevet om noe vanskelig.", "Jeg skriver «noen» eller «mange», ikke «alle»."], "Det fine er at man kan forstå to måter å leve på, og at man har familie flere steder. Noen synes det er vanskelig når folk spør hvor de *egentlig* er fra. Da kan man føle seg som en gjest hjemme. Men mange sier at de er begge deler, og at det er helt greit."],
+  ["Kan man være lykkelig uten å ha opplevd noe vondt? Skriv minst fire setninger, og vis to ulike syn.", ["Jeg har vist to ulike syn.", "Jeg har gitt en grunn for hvert av dem.", "Jeg har sagt hva jeg selv tenker, eller hvorfor jeg er i tvil."], "Noen mener at man må ha hatt det vondt for å vite hva glede er. Andre sier at små barn kan være helt lykkelige uten å vite hva sorg er. Jeg tror at vonde opplevelser kan gjøre oss takknemlige. Men det betyr ikke at det vonde er bra."]
+];
+Object.assign(FIG, {
+  tretyper: () => F.tabell([["Spørsmål", "Hvordan finner man svar?"], ["Hvor langt er det til månen?", "man måler"], ["Hva skal vi ha til middag?", "man bestemmer seg"], ["Hvorfor er jeg her?", "man tenker, samtaler og lever med spørsmålet"]]),
+  svarlivet: () => F.tabell([["Tradisjon", "Et vanlig svar på hva som gir mening"], ["Kristendom", "å være elsket av Gud og elske andre"], ["Islam", "å leve slik Gud ønsker, og gjøre godt"], ["Buddhisme", "å bli fri fra lidelse og vise medfølelse"], ["Humanisme", "å skape mening selv, sammen med andre"]]),
+  sirkel: () => F.tabell([["Kan jeg gjøre noe med", "Kan jeg ikke gjøre noe med"], ["hva jeg sier og gjør", "hva andre tenker om meg"], ["hvem jeg ber om hjelp", "det som allerede har skjedd"], ["hvordan jeg bruker kvelden", "været"]]),
+  yusra: () => F.kilde("Hjemme snakker vi tigrinja, på skolen norsk og på nettet engelsk. Folk spør om jeg er norsk eller eritreisk. Jeg svarer ja.", { slag: "intervju", hvem: "Selam, 14 år", tenkt: true }),
+  sosiale: () => F.kilde("Alle på feeden min er på ferie, har nye klær og ler. Jeg satt i pysj og følte meg som en taper. Så kom jeg på at jeg selv bare legger ut de gode dagene.", { slag: "dagbok", hvem: "Vilde, 13 år", tenkt: true }),
+  klima: () => F.chat([["Tuva", "Jeg får vondt i magen av nyhetene. Kriger, klima, alt."], ["Farfar", "Det gjorde vi også. Vi var redde for atombomben."], ["Tuva", "Hva gjorde dere?"], ["Farfar", "Vi snakket om det. Og så gjorde vi det vi kunne, sammen."]]),
+  sorg: () => F.kilde("Da onkel døde, sa folk så mye rart. Det beste var hun som bare satte seg ved siden av meg og ikke sa noe.", { slag: "dagbok", hvem: "Isak, 13 år", tenkt: true }),
+  job: () => F.kilde("Job mister alt han har. Vennene sier: «Du må ha gjort noe galt.» Job svarer at han ikke har det. Til slutt taler Gud, men han forklarer aldri hvorfor det skjedde.", { slag: "Fra Det gamle testamentet", tittel: "Jobs bok, kort gjenfortalt" }),
+  lykkeland: () => F.kilde("Tenk deg en maskin som gir deg alle de gode følelsene du ønsker deg. Du ligger i en tank, men tror at du lever et fantastisk liv. Ville du koblet deg på for alltid?", { slag: "Tankeeksperiment", hvem: "etter filosofen Robert Nozick, 1974" })
+});
+aattende({
+  id: "kr8-eksistens", navn: "De store spørsmålene", ikon: "🌌", lang: true, uprovd: true, om: "Hvem er jeg, hva gir mening, og hvordan lever man med det man ikke får svar på?",
+  forklar: () => [
+    { t: "«Hvor langt er det til månen?» kan måles. «Hva skal vi ha til middag?» kan bestemmes. Men hva med «Hvorfor er jeg her?» eller «Hva skjer når vi dør?». Slike spørsmål kalles **eksistensielle**. De handler om å være til, og alle mennesker møter dem før eller siden.", f: FIG.tretyper() },
+    { t: "Et spørsmål uten fasit er ikke et dumt spørsmål. Man kan svare bedre eller dårligere, ut fra hvor godt man *begrunner* og hvor ærlig man er. Religioner, filosofer og diktere har arbeidet med de samme spørsmålene i tusenvis av år. Trykk på bildet.", f: F.bilde("livssyn", { utforsk: true }) },
+    { t: "**Hvem er jeg?** I ungdomstiden forandrer kroppen, vennene og tankene seg på en gang. *Identitet* er svaret på hvem du er, og det har mange deler: familie, språk, interesser, tro, minner. Selam hører til flere steder. For henne er ikke det et problem som skal løses.", f: FIG.yusra() },
+    { t: "**Frihet:** Filosofen *Jean-Paul Sartre* mente at vi ikke er ferdig laget når vi blir født. Vi blir til gjennom valgene våre. Det er en gave, men også et ansvar. Andre mener at Gud har en mening med hvert liv, eller at familie og samfunn betyr mer enn Sartre trodde.", f: F.flyt(["Jeg kan velge", "Da har jeg ansvar", "Det kan kjennes skummelt", "Men det betyr også at jeg kan forandre noe"]) },
+    { t: "**Mening:** Legen *Viktor Frankl* overlevde nazistenes leirer. Han mente at mennesker kan bære mye hvis de har noe å leve *for*: en oppgave, noen de er glad i eller en måte å møte det vonde på. Religioner og livssyn gir ulike svar, men mange av dem handler om å bety noe for andre.", f: FIG.svarlivet() },
+    { t: "**Hvorfor er det så mye vondt?** I Jobs bok sier vennene at Job må ha gjort noe galt. Job nekter, og boka gir ham rett. Mange kristne og jøder leser den som et vern mot å gi den som lider, skylden. I buddhismen er lidelse noe alle møter, og målet er å bli fri fra den.", f: FIG.job() },
+    { t: "**Døden:** Mange tror på et liv etter døden, og mange tror ikke på det. Det som hjelper den som sørger, er ofte ikke svar, men *mennesker*. Man trenger ikke vite hva man skal si. Det går an å sette seg ned ved siden av.", f: FIG.sorg() },
+    { t: "**En stor verden:** Du får nyheter fra hele kloden i lomma. Det kan gi vondt i magen. De gamle *stoikerne* hadde et råd: Skill mellom det du kan gjøre noe med, og det du ikke kan gjøre noe med. Bruk kreftene på det første, sammen med andre.", f: FIG.sirkel() },
+    { t: "**Husk:** Store spørsmål deles best. Det er vanlig å være trist eller redd av og til. Men blir tankene mørke over tid, skal du ikke bære dem alene. Snakk med en voksen du stoler på, helsesykepleieren på skolen eller Alarmtelefonen **116 111**. **Vanlig feil:** å tro at alle andre har svarene.", f: F.bilde("samtale", { alt: "Unge mennesker sitter i en ring og snakker sammen" }) }
+  ],
+  DEL: [{ g: "12", b: "livssyn", k: "himmel sporsmal menneske jord", former: ["besk"] }],
+  B: `eksistensiell # som handler om det å være til
+identitet # svaret på hvem man er
+mening # det som gjør at noe kjennes viktig og verdt å gjøre
+ansvar # at det er opp til deg, og at du må svare for det
+frihet # å kunne velge selv
+tilhørighet # følelsen av å høre hjemme et sted eller sammen med noen
+lidelse # noe som gjør vondt i kropp eller sinn over tid
+sorg # det man kjenner når man har mistet noen eller noe
+håp # troen på at noe kan bli bedre
+evighet # det som ikke har noen slutt
+skjebne # tanken om at det som skjer, er bestemt på forhånd
+globalisering # at land og mennesker blir tettere knyttet sammen
+refleksjon # å tenke grundig gjennom noe
+stoiker # en som øver seg på å godta det man ikke kan endre`,
+  Q: `1 # Hva er et **eksistensielt** spørsmål? # Et spørsmål om det å være menneske # Et spørsmål med ett riktig svar ~ Slike spørsmål kan man slå opp.|Et spørsmål om hva noe koster|Et spørsmål man bare stiller i eksamen # «Hvem er jeg?» og «Hva er et godt liv?» er eksempler. # Eksistens betyr det å være til. # tretyper
+1 # Hvilket spørsmål er eksistensielt? # «Hva er meningen med livet?» # «Når går bussen?»|«Hvor mange land er det i verden?»|«Hva heter kongen i Norge?» # De tre andre kan du slå opp. # Hvilket av dem kan du *ikke* finne i en tabell?
+1 # Hva er **identitet**? # Hvem du er og kjenner deg som # Navnet på passet ditt|Hvor mange venner du har|Hvilken karakter du får # Identiteten har mange deler, og den kan endre seg gjennom livet. # Hva svarer du når noen spør hvem du er?
+1 # Hva svarer Selam når noen spør om hun er norsk eller eritreisk? # At hun er begge deler # At hun ikke vil svare|At hun er engelsk|At hun ikke er noen av delene # Hun sier «ja» til et enten-eller-spørsmål. Slik viser hun at spørsmålet er for trangt. # Hva betyr det å svare ja her? # yusra
+1 # Hva hjalp Isak mest da onkelen døde? # At noen satt stille ved siden av ham # At noen forklarte hvorfor det skjedde|At alle lot som ingenting|At han fikk en gave # Det kan være nok å være til stede. Man trenger ikke de rette ordene. # Hva skriver han var det beste? # sorg
+1 # Hvem kan du snakke med når tankene blir mørke over tid? # En voksen du stoler på, eller 116 111 # Ingen, det går over av seg selv|Bare en prest eller en imam|Bare venner på din egen alder # Helsesykepleieren på skolen er også der for slikt. Det er lov å be om hjelp tidlig. # Må man bære det alene?
+1 # Hva er riktig om store spørsmål? # Mennesker har stilt dem i tusenvis av år # Bare filosofer har lov til å stille dem|De ble funnet opp på 1900-tallet|Bare religiøse mennesker har dem # Man finner dem i gamle myter, hellige tekster, sanger og filmer. # Tenk på skapelsesfortellingene.
+1 # Hva kaller vi følelsen av å høre hjemme? # Tilhørighet # Skjebne|Evighet|Lidelse # Man kan kjenne tilhørighet til en familie, et sted, en religion, et lag eller flere på en gang. # Ordet ligner på «å høre til».
+2 # Hva mente Sartre med at vi «blir til gjennom det vi velger»? # Ingen er ferdig bestemt på forhånd # Man bør velge så fort som mulig|Foreldrene velger hvem man skal bli|Livet er bestemt av stjernene ~ Det er det motsatte av det Sartre mente. # Friheten gir også ansvar, for vi kan ikke skylde på at «slik er jeg bare». # Er vi ferdige når vi blir født?
+2 # Hva gjør Vilde når hun stopper opp og tenker? # Hun ser at bildene bare viser de beste øyeblikkene # Hun legger ut flere bilder fra ferien|Hun finner ut at alle andre er lykkeligere|Hun slutter å være venn med dem # Å sammenligne egen hverdag med andres høydepunkter er en skjev sammenligning. # Hva legger hun selv ut? # sosiale
+2 # Hva var rådet til **stoikerne**? # Bruk kreftene på det du kan gjøre noe med # Ikke bry deg om andre mennesker ~ Stoikerne la vekt på plikt og fellesskap.|Vær redd for alt som kan skje|Gjør alltid det de andre gjør # Man kan ikke styre været eller hva andre tenker. Man kan styre det man selv sier og gjør. # Se på den venstre kolonnen. # sirkel
+2 # Hvordan svarer **humanismen** på hva som gir mening? # Mennesker skaper den selv, sammen med andre # Meningen er bestemt av Gud ~ Det er et religiøst svar.|Meningen finnes i neste liv|Det finnes ingen mening i noe # Humanister viser gjerne til fellesskap, kunnskap, natur og å gjøre det bedre for andre. # Se i tabellen. # svarlivet
+2 # Hva sier vennene til Job? # At han må ha gjort noe galt # At Gud ikke finnes|At han bør flytte til et annet land|At det vonde snart er over # Boka viser at de tar feil. Å gi den som lider skylden, gjør vondt verre. # Hva tror de er grunnen til ulykken? # job
+2 # Hva mente Viktor Frankl kunne hjelpe mennesker gjennom noe vondt? # Å ha noe å leve for # Å glemme alt som har skjedd|Å være rik og sterk|Å aldri tenke på framtiden # Det kan være en oppgave, noen man er glad i, eller måten man møter det vonde på. # Han skrev om mening.
+2 # Hva har farfar og Tuva felles? # Begge har vært redde for verden som ung # Begge har opplevd den samme krigen|Begge mener at ingenting nytter|Begge vil slutte å se nyheter # Hver generasjon har hatt sin store frykt. Det kan hjelpe å høre hvordan andre kom seg gjennom den. # Hva var farfar redd for? # klima
+2 # Hva er forskjellen på **sorg** og å være litt trist? # Sorg handler om å ha mistet noe viktig # Sorg varer alltid i nøyaktig ett år|Sorg er bare for voksne|Det er ingen forskjell på dem # Sorg kan komme i bølger, og det finnes ikke én riktig måte å sørge på. # Hva har skjedd når noen sørger?
+3 # Hvorfor kan **frihet** kjennes skummelt? # Man kan ikke skylde på andre for det man velger # Man får ikke lov til å ombestemme seg|Frihet betyr at ingen bryr seg|Det finnes bare ett riktig valg # Kierkegaard sammenlignet det med å bli svimmel. Uroen er ikke et tegn på at noe er galt med deg. # Hva følger med når du får bestemme?
+3 # Epikur mente at døden «ikke angår oss». Hva er tanken? # Vi kan ikke oppleve å være døde # Vi kommer aldri til å dø|Vi bør aldri snakke om døden|Vi kommer til et bedre sted ~ Det er en religiøs tanke som Epikur ikke delte. # Noen synes det er en trøst. Andre svarer at det vonde er å miste andre, ikke å være død selv. # Kan man kjenne noe når man ikke er til?
+3 # «Alt skjer av en grunn», sier noen til en som sørger. Hvorfor kan det såre? # Det kan høres ut som om det vonde var meningen # Det er ulovlig å si det|Setningen er alltid ment slemt|Den som sørger, forstår ikke språket # Den som sier det, vil ofte trøste. Men mange har mer bruk for noen som lytter. # Hvordan ville du hørt det hvis du hadde mistet noen? # sorg
+3 # Hvordan kan to religiøse mennesker ha ulike svar på hvorfor det finnes lidelse? # Religionene har flere svar, og folk veier dem ulikt # En av dem må ha glemt hva religionen sier|Religiøse mennesker lider ikke|Lidelse er ikke nevnt i religionene # Noen viser til menneskets frihet, andre til at Gud er med i det vonde, og noen sier: «Jeg vet ikke.» # Er alle i samme religion enige?
+3 # Hva kan være grunnen til at spørsmålet «Hvor er du *egentlig* fra?» sårer noen? # De blir ikke regnet som hjemme der de bor # De vet ikke hvor de er født|Det er et spørsmål om alder|Det er for vanskelig å svare på # Den som spør, er ofte bare nysgjerrig. Men får man spørsmålet hver uke, kan det høres ut som «du hører ikke til». # Hva ligger i ordet «egentlig»?
+3 # Hva er en god måte å svare på når et mindre barn spør hva som skjer når man dør? # Fortelle at folk tror ulikt, og spørre hva barnet tenker # Si at det er et dumt spørsmål|Late som om man ikke hørte det|Si at alle er enige om svaret # Da er man ærlig og åpner for en samtale. Man kan også fortelle hva familien selv tror. # Er alle mennesker enige om dette?
+3 # Hva mener vi når vi sier at noen har fått en **eksistensiell krise**? # At det som pleide å gi mening, ikke gjør det lenger # At de har mistet passet sitt|At de er uenige med naboen|At de har glemt en avtale # Det kan skje etter en sykdom, et brudd eller en stor endring. Mange kommer ut av det med nye svar, gjerne med hjelp fra andre. # Hva er det som vakler?
+3 # Tuva får vondt i magen av nyhetene. Hvilket råd passer med det farfar sier? # Snakk om det, og gjør noe sammen med andre # Se på nyheter hele natten så du vet alt|Tenk at det ikke angår deg|Bli sint på dem som ikke er redde # Å gjøre noe, selv om det er lite, kan gi en følelse av at man ikke er maktesløs. # Hva gjorde de da farfar var ung? # klima
+4 # «Hvis jeg var født et annet sted, hadde jeg nok trodd på noe annet.» Hva er det **beste** man kan si om denne tanken? # Den kan gjøre oss ydmyke, men avgjør ikke hva som er sant # Den beviser at ingen religion er sann|Den er feil, for folk velger religion helt fritt|Den gjelder bare for dem som ikke tror # Hvor en tanke kommer *fra*, og om den er *sann*, er to ulike spørsmål. # Hva sier tanken noe om, og hva sier den ikke noe om?
+4 # Noen ville ikke koblet seg på lykkemaskinen. Hva kan grunnen være? # De vil at det de opplever, skal være ekte # De liker ikke å være glade|Maskinen gir for få gode følelser ~ Den gir så mange man vil.|De tror at maskinen er for dyr # Tankeeksperimentet spør om lykke bare er gode følelser, eller om det også må være noe virkelig. # Hva mangler i tanken selv om alt føles bra? # lykkeland
+4 # Hva er forskjellen på å tro på **skjebnen** og å tro på **fri vilje**? # Er det som skjer, bestemt på forhånd, eller kan vi påvirke det? # Er livet godt, eller er det vondt?|Finnes det én gud, eller finnes det mange?|Lever vi lenge, eller lever vi kort? # Mange religioner diskuterer hvordan Guds vilje og menneskets frihet passer sammen. # Hvem bestemmer over framtiden?
+4 # Hvordan henger **frihet** og **ansvar** sammen? # Kunne jeg valgt annerledes, må jeg stå for valget # Jo mer frihet, jo mindre ansvar|Man har bare ansvar når noen ser på|Ansvar er noe man får på 18-årsdagen # Vi klandrer ikke en stein som faller. Men vi kan spørre et menneske: «Hvorfor gjorde du det?» # Hvorfor kan man ikke være sint på en stein?
+4 # Hva er likt i svarene til kristendom, islam, buddhisme og humanisme i tabellen? # Alle knytter mening til hvordan man er mot andre # Alle sier at Gud gir livet mening ~ Det gjelder ikke humanismen.|Alle sier at livet er uten mening|Alle sier at man skal leve alene # Begrunnelsene er ulike, men medfølelse går igjen. # Se etter ord som elske, gjøre godt og medfølelse. # svarlivet
+4 # En venn sier: «Hvis det ikke finnes noen Gud, er alt meningsløst.» En annen sier: «Nettopp da er det opp til oss.» Hva er de uenige om? # Hvor mening kommer fra # Om livet er langt nok|Om Gud har skrevet Bibelen|Om de skal fortsette å være venner # Den ene mener at mening må komme utenfra. Den andre mener at mennesker kan skape den. # Hva betyr «opp til oss»?
+4 # Hvorfor er det lettere å føle seg alene med vanskelige tanker enn man egentlig er? # Folk viser sjelden fram tvilen sin # Fordi ingen andre har slike tanker|Fordi vanskelige tanker er farlige å si høyt|Fordi bare voksne kan forstå dem # Tør én å si det høyt, svarer andre ofte: «Har du det sånn også?» # Hva legger folk ut, og hva lar de være å si? # sosiale
+5 # Et skip får byttet ut én planke om gangen til alle er nye. Er det samme skip? Hva kan dette lære oss om **identitet**? # Noe kan være det samme selv om alle delene skiftes # Mennesker er laget av tre|Bare ting kan ha en identitet|Man er en ny person hver dag, så løfter gjelder ikke # Cellene i kroppen skiftes ut, og meningene endrer seg. Kanskje er det minnene, historien eller formen som gjør deg til deg. # Hva er det som binder deg sammen med deg selv som femåring?
+5 # Noen mener at en globalisert verden gjør oss likere, andre at vi blir mer opptatt av det som skiller. Hva kan støtte det **andre** synet? # Mange holder hardere på språk og skikker i møte med nye # Unge i mange land hører på den samme musikken ~ Det støtter det første synet.|De samme butikkene finnes i alle storbyer ~ Det støtter det første synet.|Engelsk brukes over hele verden ~ Det støtter det første synet. # Begge deler kan skje samtidig, også inni én og samme person. # Hvilket svar handler om å ta vare på noe eget?
+5 # Hva er en svakhet ved tanken om at vi er «helt frie»? # Fattigdom, sykdom og oppvekst setter grenser for valgene # Ingen tar noen gang et valg|Frihet er bare et ord i ordboka|Alle som er frie, velger det samme # Simone de Beauvoir pekte på at noen får mye mindre å velge mellom enn andre. Derfor handler frihet også om rettferd. # Har alle like mange dører å velge mellom?
+5 # Hvorfor kan det være klokt å leve med et spørsmål uten å få svar? # Man fortsetter å tenke og kan være åpen for andre # Fordi det er forbudt å svare på spørsmål|Fordi svar alltid er feil|Fordi man da slipper å tenke mer på det # Både religiøse og ikke-religiøse kan leve godt med tvil. Den som er helt sikker, slutter lett å lytte. # Hva skjer med den som tror at hen vet alt?`,
+  T: [{ sp: "Hva slags spørsmål er dette?", kurver: ["Kan slås opp eller måles", "Eksistensielt"], hva: ["kan slås opp eller måles", "er eksistensielle"], hint: "Finnes det ett svar i en bok eller på et måleinstrument? Eller må hvert menneske tenke selv?", ting: `0 # Hvor mange ben har en edderkopp? # Man kan telle
+0 # Når ble Grunnloven skrevet? # Det finnes i kilder
+0 # Hvor lenge lever en ku? # Man kan undersøke det
+0 # Hva koster en bussbillett? # Man kan slå det opp
+0 # Hvor stor del av kroppen er vann? # Man kan måle det
+0 # Hvor mange tror på et liv etter døden i Norge? # Man kan spørre folk og telle svarene # 2
+0 # Hva sier Koranen om livet etter døden? # Man kan slå opp hva som står der # 2
+1 # Hva er et godt liv? # Svaret krever at man tenker og begrunner
+1 # Finnes det et liv etter døden? # Det kan verken måles eller slås opp
+1 # Hvem ville jeg vært uten minnene mine? # Det handler om identitet
+1 # Hvorfor finnes det noe i stedet for ingenting? # Det er et av de eldste spørsmålene vi har
+1 # Er jeg fri til å velge? # Filosofer er fortsatt uenige
+1 # Hva skylder jeg mennesker jeg aldri kommer til å møte? # Det handler om ansvar i en stor verden # 2
+1 # Er det verdt å elske noen man kan miste? # Hvert menneske må finne sitt svar # 2` },
+  { sp: "Kan du gjøre noe med dette, slik stoikerne spurte?", vekt: 2.5, kurver: ["Kan gjøre noe med", "Kan ikke gjøre noe med"], hva: ["kan man gjøre noe med", "kan man ikke gjøre noe med"], hint: "Er det din egen handling, eller er det noe som er utenfor din makt?", ting: `0 # hvordan jeg snakker til søsteren min # Det er min egen handling
+0 # om jeg ber om hjelp # Jeg kan velge å si fra
+0 # hvor mye jeg øver # Det bestemmer jeg mye av selv
+0 # hvem jeg følger på nettet # Jeg kan slutte å følge noen
+0 # om jeg sier unnskyld # Det er mitt eget valg
+0 # hva jeg gjør når jeg er redd # Følelsen kommer av seg selv, men jeg kan velge hva jeg gjør # 2
+1 # hva jeg sa til en venn i fjor # Fortiden kan ikke endres
+1 # om det regner på turdagen # Ingen styrer været
+1 # hvilken familie jeg ble født inn i # Ingen velger det selv
+1 # hva en fremmed tenker om meg # Jeg kan ikke styre andres tanker
+1 # at mennesker blir eldre # Det gjelder alle
+1 # om vennen min tilgir meg # Jeg kan be om tilgivelse, men ikke bestemme svaret # 2` }],
+  S: `1 # Eksistensielle spørsmål handler om det å være menneske. # Eksistensielle spørsmål har alltid ett riktig svar.
+1 # Man kan høre til flere steder på en gang. # Man må velge én identitet før man blir voksen.
+2 # Både religiøse og ikke-religiøse mennesker finner mening. # Bare religiøse mennesker kan finne mening i livet.
+2 # Sartre mente at vi blir til gjennom valgene våre. # Sartre mente at alt er bestemt av Gud på forhånd.
+3 # Jobs bok sier at man ikke skal gi den som lider, skylden. # Jobs bok sier at alle som lider, har fortjent det.
+3 # Det finnes mange måter å sørge på. # Alle sørger på samme måte og like lenge.
+4 # Hvor en tro kommer fra, avgjør ikke om den er sann. # Alle tror på det samme uansett hvor de vokser opp.
+5 # Muligheten til å velge er ulikt fordelt i verden. # Alle mennesker i verden har like mange valg.`,
+  L: `12 # Spørsmål om det å være til kalles [eksistensielle|praktiske|digitale]. De har [ingen fasit|alltid ett svar|en egen tabell]. # Likevel kan svarene være godt eller dårlig begrunnet.
+12 # Svaret på hvem du er, kaller vi [identitet|skjebne|evighet]. Følelsen av å høre hjemme heter [tilhørighet|lidelse|refleksjon]. # Begge kan endre seg gjennom livet.
+23 # Sartre skrev om [frihet|været|sykdom] og om [ansvaret|pengene|landet] som følger med. # Han mente at også det å la være å velge er et valg.
+34 # Stoikerne skilte mellom det vi kan [gjøre noe med|kjøpe|glemme], og det vi må lære å [godta|vinne|skjule]. # Rådet brukes fortsatt, også av psykologer.
+45 # Den som tror at alt er bestemt på forhånd, tror på [skjebnen|friheten|tilfellet]. Den som tror at vi kan velge, tror på fri [vilje|tid|adgang]. # Mange tenker at sannheten ligger et sted imellom.`,
+  E: [[2, 5, 3, tenkerO], [3, 5, 1.6, (n, r) => { const [sp, sjekk, eks] = r.av(FRI8); return { type: "fri", sp, min: 30, sjekk, eksempel: eks, hint: "Skriv først det du tror. Skriv så «fordi», og fortsett derfra." }; }]],
+  RA: `Hvem jeg er # identitet # skjebne|sorg|håp
+Å høre hjemme # tilhørighet # evighet|frihet|sorg
+Å kunne velge selv # frihet # skjebne|sorg|lidelse
+Bestemt på forhånd # skjebne # frihet|ansvar|håp
+Å ha mistet noen # sorg # håp|frihet|mening
+Uten slutt # evighet # skjebne|sorg|identitet
+Det kan bli bedre # håp # sorg|lidelse|skjebne
+«Vi blir det vi velger» # Sartre # Epikur|Frankl|Job
+«Ha noe å leve for» # Frankl # Sartre|Epikur|Job
+Mistet alt i Bibelen # Job # David|Moses|Noah
+Alarmtelefonen # 116 111 # 112|113|110
+Tenke grundig # refleksjon # skjebne|tilhørighet|sorg`
 });
 }

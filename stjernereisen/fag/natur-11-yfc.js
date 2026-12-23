@@ -1,4 +1,4 @@
-/* Stjernereisen: naturfag på VG1 yrkesfag, del 3: stoffer, mikroorganismer, areal og gjødsel, lyd og trådløs teknologi. Formatet står i OPPSKRIFT.md, planen i plan/natur-11-yf.js. */
+/* Stjernereisen: naturfag på VG1 yrkesfag, del 3: mikroorganismer, areal og gjødsel, lyd og trådløs teknologi. Formatet står i OPPSKRIFT.md, planen i plan/natur-11-yf.js. */
 {
 /* ---------- Hjelpere (de samme står i natur-11-yf.js, natur-11-yfb.js og natur-11-yfc.js, for hver fil lastes for seg) ----------
    Innholdet er lister, én ting per linje, med felt skilt av # og flere ting i ett felt skilt av |. Første felt er gradene linjen brukes på («3» eller «34»).
@@ -455,10 +455,10 @@ Kort oppvarming av melk # pasteurisering # fermentering|tørking|syrning`
 yf({
   id: "arealbruk", kap: "Gård, skog og hav", navn: "Areal, natur og næring", ikon: "🌲", om: "Naturbruk. Hvordan jordbruk, skogbruk, havbruk og utbygging påvirker økosystemene, og hva vi kan gjøre.",
   tips: "Hva får vi ut av arealet, og hva mister vi?",
-  F: { ar: () => F.bilde("arealbruk", { navn: true }), no: () => F.soyler([["skog", 38], ["åpen mark", 36], ["bart fjell", 9], ["myr", 6], ["jordbruk", 3.5], ["bebygd", 1.8]], { over: true, enhet: "%" }), my: () => F.bilde("myr", { navn: true }) },
+  F: { ar: () => F.bilde("arealbruk", { navn: true }), no: () => F.soyler([["skog", 38], ["åpen mark", 36], ["bart fjell", 9], ["myr", 5.5], ["jordbruk", 3.5], ["bebygd", 1.8]], { over: true, enhet: "%" }), my: () => F.bilde("myr", { navn: true }) },
   forklar: () => [
     { t: "Et **areal** er et stykke land eller hav som brukes til noe. Skog, beite, åker, hyttefelt og oppdrettsanlegg konkurrerer om plassen. Den som jobber i naturbruk, tar valg som påvirker både inntekten i år og naturen i hundre år." },
-    { t: "Norge har mye natur, men lite jord å dyrke på. I 2026 er bare **3,5 %** av landet jordbruksareal (SSB). Matjord bruker tusenvis av år på å bli til. Bygges den ned, er den i praksis borte. I 2025 ble omtrent 1 800 dekar dyrka jord godkjent til andre formål. Målet er under 2 000 dekar i året.", f: F.soyler([["skog", 38], ["åpen mark", 36], ["bart fjell", 9], ["myr", 6], ["jordbruk", 3.5], ["bebygd", 1.8]], { over: true, enhet: "%" }) },
+    { t: "Norge har mye natur, men lite jord å dyrke på. I 2026 er bare **3,5 %** av landet jordbruksareal (SSB). Matjord bruker tusenvis av år på å bli til. Bygges den ned, er den i praksis borte. I 2025 ble omtrent 1 800 dekar dyrka jord godkjent til andre formål. Målet er under 2 000 dekar i året.", f: F.soyler([["skog", 38], ["åpen mark", 36], ["bart fjell", 9], ["myr", 5.5], ["jordbruk", 3.5], ["bebygd", 1.8]], { over: true, enhet: "%" }) },
     { t: "Et **økosystem** er alt levende i et område, og det ikke-levende rundt: jord, vann, lys og klima. Alt henger sammen. Når et område deles opp av veier og hytter, kan dyr miste vandringsveier selv om det meste av skogen står igjen. Trykk på delene.", f: F.bilde("arealbruk", { utforsk: true }) },
     { t: "Endret bruk av areal er den **viktigste trusselen** mot arter i Norge. Den påvirker omtrent ni av ti truede arter (Rødlista 2021). Mange truede arter trenger gammel skog, eller enger som slås og beites. Naturen kan altså også trenge at vi **fortsetter** en gammel bruk." },
     { t: "**Myr** lagrer karbon som er samlet i tusenvis av år, holder på flomvann og er hjem for spesielle arter. Når den grøftes, slipper karbonet ut. Derfor er det som hovedregel forbudt å dyrke opp ny myr. Bonden kan søke om unntak.", f: F.bilde("myr", { utforsk: true }) },
@@ -573,7 +573,7 @@ yf({
 2 # Hvilken plante har bakterier som binder nitrogen fra lufta? # Kløver # Hvete|Gran|Potet # Bakteriene lever i knoller på røttene. Erter og bønner har også slike.
 2 # Hva skjer når gjødsel renner ut i et vann? # Algene vokser kraftig # Vannet blir helt klart|Fisken får mer oksygen|Vannet fryser fortere # Når algene dør, bruker nedbryterne opp oksygenet på bunnen.
 2 # Hvorfor er det ingen pil fra lufta i dette kretsløpet? # Fosfor finnes ikke som gass i naturen # Tegneren har glemt den|Plantene tåler ikke fosfor|Fosfor er for lett # Fosfor går fra berg til jord, planter og dyr og videre til vann. # Hva er annerledes enn i karbonkretsløpet? # fo
-2 # Hvilke av disse slipper karbon ut i lufta? # Celleånding|Forbrenning av olje # Fotosyntese ~ Den tar karbon inn.|At kalk dannes i havet # Alt som puster, slipper ut CO₂. Forbrenning av olje slipper ut karbon som har vært lagret lenge.
+2 # Hvilke av disse slipper karbon ut i lufta? # Celleånding|Forbrenning av olje # Fotosyntese ~ Den tar karbon inn.|At torv dannes i myr # Alt som puster, slipper ut CO₂. Forbrenning av olje slipper ut karbon som har vært lagret lenge.
 23 # Hva gjør bakteriene som er merket «denitrifikasjon»? # Gjør nitrat om til nitrogengass # Tar nitrogen fra lufta|Lager proteiner av gass|Spiser planter # Det skjer i våt jord med lite oksygen. Det kan også bli litt lystgass. # Hvilken vei går pila? # ni
 3 # Hvorfor er karbon fra ved noe annet enn karbon fra kull? # Treet tok karbonet fra lufta for noen tiår siden # Ved har ikke karbon|Kull brenner ikke|Karbonet i ved er en annen isotop som er ufarlig # Er skogen like stor etterpå, tas CO₂ opp igjen. Kull har ligget i millioner av år. Men det tar tid før ny skog har vokst opp.
 3 # Hvorfor får bladene til en plante som mangler magnesium, gule felter? # Klorofyllet trenger magnesium # Gule felter er tegn på mye sol|Magnesium er et gult stoff|Planten har fått for mye vann # Magnesium sitter i midten av klorofyllmolekylet. Uten det blir det mindre fotosyntese.
@@ -596,7 +596,7 @@ yf({
 3 # Fossilt karbon har vært lagret i millioner av år. # Olje blir dannet på noen få år.
 4 # Mold inneholder karbon. # Mold er bare knust stein.
 4 # Metan fra kyr dannes av mikrober i vomma. # Metan fra kyr dannes i lungene.
-5 # Halvparten så mye næring kan gi mer enn halvparten så lite alger, og må måles. # Alle sjøer reagerer akkurat likt på gjødsel.`,
+5 # To innsjøer kan reagere ulikt på like mye næring. # Alle innsjøer reagerer akkurat likt på næring.`,
   B: `
 1 # kretsløp # at et stoff går rundt og rundt i naturen # =
 1 # fotosyntese # når planter lager sukker av karbondioksid, vann og lys # =
@@ -628,7 +628,7 @@ yf({
 1 # Bakterier som lager ammonium` },
     { g: "345", sp: "Gir tiltaket mindre utslipp til luft, mindre til vann, eller begge deler?", k: ["Luft", "Vann", "Begge"], hint: "Tenk på gass og på avrenning.", t: `
 0 # Elektrisk traktor
-0 # Tak over lageret for møkk # det slipper ut mindre gass
+0 # Tett dekke som holder på gassen fra møkka
 0 # Fôr som gir mindre metan
 1 # Kantsone langs elva
 1 # Fangdam i bekken
@@ -738,5 +738,405 @@ Sur jord får # kalk # eddik|sand|salt
 100 kg av 22-3-10 har # 22 kg nitrogen # 3 kg nitrogen|10 kg nitrogen|35 kg nitrogen
 Møkk spres når # plantene vokser # det er frost|det regner mest|det er vinter
 Farlig gass fra møkk # hydrogensulfid # oksygen|helium|nitrogen`
+});
+
+/* ============================== 10. LYD OG TRÅDLØST (informasjonsteknologi og medieproduksjon) ============================== */
+// Et rom sett fra siden: direkte lyd, refleksjon i taket, demping på veggen og en vegg mot naboen
+const ROM = [["direkte lyd", "går rett fra høyttaleren til øret, og kommer først fram"], ["refleksjon", "lyden spretter i det harde taket og kommer litt senere"], ["demping", "tykt, porøst materiale tar opp lyden, så lite spretter tilbake"], ["lyd til naboen", "litt av lyden får veggen til å svinge og går gjennom"]];
+const rom = ({ navn = true, spor = -1 } = {}) => {
+  const m = [[150, 112], [116, 46], [232, 74], [304, 126]];
+  let ut = `<rect x="16" y="14" width="236" height="150" fill="#fdf6e6"/><rect x="10" y="8" width="256" height="10" fill="#8b93a7"/><rect x="10" y="160" width="256" height="10" fill="#8b93a7"/><rect x="8" y="8" width="10" height="162" fill="#8b93a7"/><rect x="256" y="8" width="12" height="162" fill="#8b93a7" stroke="#1d1a2f" stroke-width="1"/>`;
+  for (let i = 0; i < 6; i++) ut += `<path d="M256 ${34 + i * 20}l-13 10l13 10z" fill="#5b4fc7" stroke="#1d1a2f" stroke-width="1"/>`;
+  ut += `<rect x="28" y="100" width="28" height="60" rx="3" fill="#3a3550" stroke="#1d1a2f" stroke-width="1.5"/><circle cx="42" cy="116" r="6" fill="#aab2c8"/><circle cx="42" cy="140" r="10" fill="#aab2c8"/><circle cx="200" cy="112" r="13" fill="#e8b48c" stroke="#1d1a2f" stroke-width="1.5"/><path d="M182 160c0-22 8-32 18-32s18 10 18 32z" fill="#2f8f6b" stroke="#1d1a2f" stroke-width="1.5"/>`;
+  ut += F.linje(60, 118, 184, 114, { f: "#1d5fd6", b: 3, pil: true }) + F.linje(58, 108, 122, 20, { f: "#c4471b", b: 2.5 }) + F.linje(122, 20, 188, 100, { f: "#c4471b", b: 2.5, pil: true }) + F.linje(270, 146, 334, 146, { f: "#7a45c9", b: 2, stiplet: true, pil: true });
+  m.forEach((a, i) => { ut += `<circle cx="${a[0]}" cy="${a[1]}" r="12" fill="${i === spor ? "#ffd23f" : "#fff"}" stroke="#1d1a2f" stroke-width="1.5"/><text x="${a[0]}" y="${a[1] + 5}" font-size="15" font-weight="800" text-anchor="middle" fill="#1d1a2f">${i === spor ? "?" : i + 1}</text>`; });
+  if (navn) ROM.forEach((v, i) => { ut += F.tx(i % 2 ? 180 : 14, 194 + (i >> 1) * 20, `${i + 1} ${v[0]}`, { s: 14, a: "start" }); });
+  return F.svg(340, navn ? 222 : 176, ut, { alt: "Et rom sett fra siden med en høyttaler til venstre og en person som lytter til høyre. Fire tall viser hvor lyden går" + (navn ? ": " + ROM.map(v => v[0]).join(", ") : ""), maks: 430 });
+};
+const IMP = "Informasjonsteknologi og medieproduksjon.";
+
+yf({
+  id: "lyd", kap: "Lyd og trådløst", navn: "Lyd er bølger", ikon: "🎙️", om: IMP + " Frekvens, bølgelengde, desibel og hørselen din.",
+  tips: "Frekvens er hvor ofte det svinger. Amplitude er hvor mye.",
+  F: { ly: () => F.bilde("lyd", { navn: true }), db: () => F.bilde("desibel", { navn: true }), to: () => F.sim("tone", { f: 200, a: 6 }, { avlesning: ["svingetid", "bolgelengde"] }), tid: () => F.tabell([["Lydnivå", "Trygg tid per dag"], ["85 dB", "8 timer"], ["88 dB", "4 timer"], ["91 dB", "2 timer"], ["94 dB", "1 time"], ["97 dB", "30 min"], ["100 dB", "15 min"]]) },
+  forklar: () => [
+    { t: "Lyd starter med noe som **svinger**: en streng, stemmebånd eller membranen i en høyttaler. Den dytter på lufta og lager områder som er tette (**fortetninger**) og tynne (**fortynninger**). Lufta blir ikke med til øret. Det er svingningen som går videre. Trykk på delene.", f: F.bilde("lyd", { utforsk: true }) },
+    { t: "**Frekvens** er antall svingninger per sekund, målt i **hertz (Hz)**. Høy frekvens gir lys tone. Unge mennesker hører fra omtrent 20 Hz til 20 000 Hz (20 kHz). **Amplituden** er hvor kraftig det svinger, og gir lydstyrken. Dra i glidebryterne.", f: F.sim("tone", { f: 200, a: 6 }) },
+    { t: "Lyden går omtrent **340 m/s** i luft. **Bølgelengden** er hvor langt lyden kommer på én svingning. En basstone på 50 Hz er nesten sju meter lang, mens en lys tone på 5 000 Hz bare er noen centimeter.", f: F.steg([R`\lambda=\frac{v}{f}`, R`\lambda=\frac{340\,\text{m/s}}{50\,\text{Hz}}=6{,}8\,\text{m}`]) },
+    { t: "Lyd trenger noe å gå i. I vann går den omtrent 1 500 m/s, altså over fire ganger så fort som i luft. I tomt rom er det ingen lyd. Fordi lyd er tregere enn bilde, må lyd og bilde **synkroniseres** når du filmer på lang avstand: 340 m gir et helt sekund." },
+    { t: "Lydstyrke måles i **desibel (dB)**. Skalaen er ikke vanlig: **+10 dB** er ti ganger så mye lydenergi, og vi opplever det omtrent som dobbelt så høyt. To like høyttalere sammen gir bare 3 dB mer enn én.", f: F.bilde("desibel", { utforsk: true }) },
+    { t: "Hørselen blir ikke reparert. Sansecellene i sneglehuset kan dø av for sterk lyd. For hver gang lyden øker med **3 dB**, halveres tiden du tåler. Arbeidstilsynet krever hørselsvern når arbeidsdagen i snitt er over 85 dB. Det gjelder også lydteknikere og folk på konsertscener.", f: F.tabell([["Lydnivå", "Trygg tid per dag"], ["85 dB", "8 timer"], ["88 dB", "4 timer"], ["91 dB", "2 timer"], ["94 dB", "1 time"], ["97 dB", "30 min"], ["100 dB", "15 min"]]) },
+    { t: "En **mikrofon** gjør lyd om til et elektrisk signal, og en **høyttaler** gjør det motsatte. Datamaskinen måler signalet mange tusen ganger per sekund. For å få med en tone må du måle **mer enn dobbelt så ofte** som tonen svinger. Derfor brukes 44 100 eller 48 000 målinger per sekund.", f: F.sim("digitalisering", { m: 10, b: 3 }) }
+  ],
+  Q: `
+1 # Hva må til for at det skal bli lyd? # Noe som svinger # Noe som er varmt|Noe som lyser|Noe som er tungt # Svingningen dytter på lufta og går videre som en bølge.
+1 # Hva måles i hertz? # Frekvens # Lydstyrke ~ Den måles i desibel.|Bølgelengde|Fart # 1 Hz er én svingning per sekund.
+1 # Du skrur frekvensen opp. Hva hører du? # En lysere tone # En sterkere tone ~ Det er amplituden.|En dypere tone|Ingen forandring # Høyere frekvens gir lysere tone. # Prøv i hodet: Blir bølgene tettere? # to
+12 # Hvilken lyd er omtrent 60 dB? # Vanlig samtale # Hvisking|En konsert|Et jetfly # En konsert er ofte rundt 100 dB. # Finn 60 på skalaen. # db
+2 # Hva skjer med luftpartiklene når lyden passerer? # De svinger fram og tilbake # De flyr fra kilden til øret|De forsvinner|De blir tyngre # Det er energien som flytter seg, ikke lufta. # Les om lufta på tegningen. # ly
+2 # Hvorfor hører vi ingen lyd i verdensrommet? # Det er ingen luft å svinge i # Det er for kaldt|Det er for mørkt|Lyden går for fort # Lyd må ha et stoff å gå gjennom: gass, væske eller fast stoff.
+2 # Hvilke påstander er riktige? # Høyere amplitude gir sterkere lyd|Høyere frekvens gir lysere tone # Høyere amplitude gir lysere tone|Lavere frekvens gir svakere lyd # Tonehøyde og styrke er to ulike ting.
+2 # Lynet kommer 3 sekunder før tordenen. Omtrent hvor langt unna er det? # 1 km # 3 km|340 m ~ Det er avstanden for ett sekund.|30 km # 3 · 340 m = 1 020 m.
+23 # Hvor lenge kan du være i 94 dB uten hørselsvern på en dag? # 1 time # 8 timer|2 timer|15 minutter # Tiden halveres for hver 3 dB: 85 → 88 → 91 → 94. # Gå nedover i tabellen. # tid
+3 # Hvorfor lager to like høyttalere bare 3 dB mer enn én? # Dobbel lydenergi er 3 dB på skalaen # Den ene demper den andre|Høyttalere kan ikke spille samtidig|Øret hører bare én om gangen # Desibel er en logaritmisk skala. Ti høyttalere gir 10 dB mer.
+3 # Hvorfor må lyd tas opp med mer enn 40 000 målinger per sekund? # For å få med toner opp til 20 000 Hz # For at lyden skal bli høyere|For at filen skal bli mindre|Fordi mikrofonen trenger strøm # Du må måle mer enn dobbelt så ofte som den høyeste tonen svinger.
+3 # Hva er riktig om å bruke hørselsvern på en konsert du jobber på? # Det skal brukes når nivået er over 85 dB # Det er bare for gamle folk | Øret venner seg til lyden etter noen konserter, så det trengs ikke | Musikk kan ikke skade hørselen # Sansecellene kommer ikke tilbake. Det finnes propper som demper likt i bass og diskant.
+3 # En film er tatt opp 170 meter fra scenen. Lyden er tatt opp ved kameraet. Hva må du gjøre i redigeringen? # Flytte lyden et halvt sekund tidligere # Flytte lyden et halvt sekund senere ~ Lyden er allerede for sen.|Øke frekvensen|Ingenting, for lyd og lys er like raske # 170 m : 340 m/s = 0,5 s.
+34 # Lydstyrken øker fra 60 dB til 80 dB. Hvor mange ganger større er lydenergien? # 100 # 20|2|1,3 # Hver 10 dB er ti ganger: 10 · 10 = 100. Vi opplever det omtrent som fire ganger så høyt.
+4 # Du hører piping i ørene etter en jobb. Hva er mest fornuftig? # Hvile ørene, og bruke vern neste gang # Høre på høyere musikk for å dekke pipingen | Rense ørene med vattpinne | Vente til hørselen er helt borte # Piping (tinnitus) er et varsel. Varer den over et døgn eller to, bør du kontakte lege.
+4 # En drone filmer mens vinden blåser. Opptaket har dyp rumling. Hvilken løsning er best? # Vindhette på mikrofonen, og filter for de laveste tonene # Å heve volumet | Å ta bort alle lyse toner | Å måle lyden sjeldnere # Vinden gir støt i mikrofonen med lav frekvens. Et lavkuttfilter fjerner dem.
+4 # Mikrofon A er på 20 cm avstand fra munnen, mikrofon B på 2 m. Hvorfor høres B mer «rommete» ut? # Den får mer av lyden som har truffet veggene # Den får for mye strøm|Stemmen blir lysere på avstand|Mikrofonen står lavere # Nær munnen er den direkte lyden mye sterkere enn ekkoet.
+45 # En tone på 15 000 Hz blir tatt opp med 20 000 målinger per sekund. Hva skjer? # Tonen blir gjengitt feil, som en annen tone # Den blir tatt opp helt riktig|Den blir bare svakere|Filen blir ødelagt # Du trenger mer enn 30 000 målinger. Med for få blir det en falsk tone (aliasing).
+5 # Du skal undersøke om en vindhette demper bakgrunnsstøy. Hva må være likt i begge opptakene? # Avstand, sted, støykilde og innstillinger # Bare hetten|Bare personen som snakker|Ingenting, så lenge du hører forskjell # Du endrer bare én ting: med og uten hette. Gjør flere målinger.
+5 # En app på mobilen viser 87 dB i et øvingsrom. Hva kan du si? # Nivået er omtrent ved grensen, og bør måles bedre # Rommet er helt trygt | Appen er like nøyaktig som et kalibrert måleapparat | Lyden er under 50 dB # Mobiler kan vise flere desibel feil. Bruk vern til du vet sikkert.
+5 # Grafen fra et lydprogram viser at sangen er «klippet»: Toppene er flate. Hva er årsaken? # Signalet var sterkere enn systemet kan lagre # Sangeren hadde for lys stemme | Det ble målt for ofte | Mikrofonen var for langt unna # Det høres skurrete ut og kan ikke repareres helt. Ta opp litt svakere, og hev nivået etterpå.`,
+  P: `
+1 # Lyd er svingninger. # Lyd er små partikler som flyr til øret.
+1 # Frekvens måles i hertz. # Frekvens måles i desibel.
+2 # Lyd går raskere i vann enn i luft. # Lyd går like raskt i alt.
+2 # Høy frekvens gir kort bølgelengde. # Høy frekvens gir lang bølgelengde.
+3 # 10 dB mer er ti ganger så mye lydenergi. # 80 dB er dobbelt så mye energi som 40 dB.
+3 # Tiden du tåler, halveres for hver 3 dB. # Du tåler 100 dB hele dagen hvis lyden er fin.
+4 # Hørselsskade av lyd er oftest varig. # Døde sanseceller i øret vokser ut igjen på noen uker.
+4 # Klippet lyd kan ikke repareres helt. # All dårlig lyd kan fikses i redigeringen.
+5 # En app gir bare et omtrentlig lydnivå. # En app er like sikker som et kalibrert måleapparat.`,
+  B: `
+1 # frekvens # antall svingninger per sekund # =
+1 # amplitude # hvor kraftig noe svinger # =
+2 # bølgelengde # avstanden fra en topp til den neste # =
+2 # desibel # enhet for lydnivå # =|dB
+3 # tinnitus # piping eller susing i ørene uten en lyd utenfra # =|øresus
+3 # sampling # å måle et signal mange ganger per sekund # =|punktprøving
+4 # klipping # når et signal er for sterkt og toppene kuttes # =
+4 # fortetning # område der luftpartiklene er presset sammen # =`,
+  R: `
+12 # Fra stemme til opptak. Sett i rekkefølge. # Stemmebåndene svinger | Lufta svinger | Membranen i mikrofonen svinger | Strømmen varierer i kabelen | Datamaskinen måler signalet # Når du spiller av, går det motsatt vei.
+345 # Sett fra **lavest** til **høyest** lydnivå. # hvisking | samtale | trafikk | konsert | jetfly # Omtrent 30, 60, 80, 105 og 130 dB.`,
+  A: `
+12 # Koble ordet til det det beskriver. # frekvens = tonehøyde | amplitude = lydstyrke | hertz = svingninger per sekund | desibel = enhet for lydnivå #
+345 # Koble problemet til løsningen. # klipping = senk nivået før opptak | vindstøy = hette på mikrofonen | mye romklang = flytt mikrofonen nærmere | for høyt nivå = hørselsvern og kortere tid | bilde før lyd = synkroniser i redigeringen #`,
+  Y: `
+23 # Når frekvensen dobles, blir bølgelengden [halvparten så lang|dobbelt så lang|den samme]. Tonen blir [lysere|dypere|sterkere]. # Farten er den samme, så flere svingninger må få plass på samme strekning.
+45 # En økning på 20 dB er [100|20|2] ganger så mye lydenergi, og høres omtrent [fire|hundre|tjue] ganger så høyt ut. # Ti ganger for hver 10 dB, og omtrent dobbelt så høyt for hver 10 dB.`,
+  M: `
+34 # Trykk på det som gir **bedre lydopptak**. # Mikrofonen ligger på bordet to meter unna. | *Mikrofonen er 20 cm fra munnen. | Nivået står så høyt at det lyser rødt. | *Viften i rommet er slått av. # Kort avstand gir mye stemme og lite rom.`,
+  S: [{ g: "123", sp: "Handler det om tonehøyde eller lydstyrke?", k: ["Tonehøyde", "Lydstyrke"], hint: "Frekvens og hertz, eller amplitude og desibel?", t: `
+0 # Frekvens
+0 # 440 Hz
+0 # Bass og diskant
+0 # Kort bølgelengde
+1 # Amplitude
+1 # 85 dB
+1 # Volumknappen
+1 # Hvisking og roping` },
+    { g: "345", sp: "Trygt i åtte timer uten hørselsvern, eller ikke?", k: ["Trygt", "Bruk vern"], hint: "Grensen er 85 dB i snitt over en dag.", t: `
+0 # Kontor, 45 dB
+0 # Redigeringsrom, 65 dB
+0 # Butikk, 60 dB
+0 # Lese i stille rom, 30 dB
+1 # Foran scenen, 102 dB
+1 # Trommeøving, 95 dB
+1 # Sirkelsag, 100 dB
+1 # Lydprøve, 92 dB` }],
+  X: [[123, .7, paaBilde("lyd")], [234, .4, paaBilde("desibel", ["hviske", "prat", "bil", "musikk", "jet"], { bareSpor: true, sp: "Hvilken lydkilde står ved spørsmålstegnet?" })],
+    [23, .8, r => { const f = r.av([200, 500, 800, 1000, 1600]), v = r.av([["svingetid", 1000 / f, `Svingetiden skal være ${tall(+(1000 / f).toFixed(2))} ms.`]]); return simO("tone", `Still inn en tone som svinger ${tall(f)} ganger per sekund.`, { f: f === 400 ? 800 : 400 }, { f }, "frekvens", 20, `${tall(f)} svingninger per sekund er ${tall(f)} Hz. ${v[2]}`); }],
+    [2345, 1.2, (r, n) => { const k = r.hel(0, n > 3 ? 2 : 1); if (k === 0) { const f = r.av([85, 100, 170, 200, 250, 400, 500, 680, 1000, 1700, 2000]), x = 340 / f; return regn1(`Lyden går 340 m/s. Hvor lang er bølgelengden til en tone på ${tall(f)} Hz?`, x, "m", [R`\lambda=\frac{v}{f}`, R`\lambda=\frac{340\,\text{m/s}}{${tall(f)}\,\text{Hz}}=${mf(x, "m")}`], { feil: [[340 * f, "Du skal dele på frekvensen, ikke gange."], [f / 340, "Snu brøken: farten står øverst."]] }); } if (k === 1) { const t = r.av([.2, .3, .5, .8, 1.5, 2, 2.5, 4]), x = 340 * t; return regn1(`Du ser et smell på film, og lyden kommer ${tall(t)} s etter. Hvor langt unna er det?`, x, "m", [R`s=v\cdot t`, R`s=340\,\text{m/s}\cdot ${tall(t)}\,\text{s}=${tall(+x.toFixed(1))}\,\text{m}`], { eks: true, feil: [[340 / t, "Avstand er fart ganger tid."]] }); } const s = r.av([1, 2, 5, 10]), b = r.av([16, 24]), x = 48000 * b * 2 * s * 60 / 8 / 1e6; return regn1(`Et opptak i stereo har 48 000 målinger per sekund, ${b} bit per måling og to kanaler. Det varer i ${s} min. Hvor stor er filen uten komprimering, i megabyte (MB)?`, x, "MB", [R`48\,000\cdot ${b}\cdot 2\cdot ${s * 60}=${tall(48000 * b * 2 * s * 60)}\,\text{bit}`, R`\frac{${tall(48000 * b * 2 * s * 60)}}{8\cdot 1\,000\,000}=${mf(x, "MB")}`], { feil: [[x * 8, "Det er megabit. Del på 8 for å få megabyte."], [x / 2, "Stereo har to kanaler."], [x / 60, "Gjør om minutter til sekunder."]], hint: "1 byte er 8 bit. Regn ut antall bit først." }); }]],
+  rask: `
+Svingninger per sekund # frekvens # amplitude|bølgelengde|fart
+Lydfart i luft # ca. 340 m/s # ca. 34 m/s|ca. 3 400 m/s|300 000 km/s
+Enhet for lydnivå # desibel # hertz|watt|volt
++3 dB gir trygg tid som er # halvparten # det dobbelte|det samme|en tidel
+Vi hører opp til ca. # 20 000 Hz # 200 Hz|2 000 Hz|200 000 Hz
+Høy tone har # kort bølgelengde # lang bølgelengde|lav frekvens|lav fart`
+});
+
+yf({
+  id: "akustikk", kap: "Lyd og trådløst", navn: "Akustikk i rommet", ikon: "🎧", om: IMP + " Refleksjon, demping, etterklang og lyd som forsterker eller slukker lyd.",
+  tips: "Hvor går lyden etter at den har truffet veggen?",
+  F: { ro: () => rom(), mat: () => F.tabell([["Materiale", "Tar opp av lyden"], ["betong", "2 %"], ["vindu", "5 %"], ["gulvteppe", "30 %"], ["tykk gardin", "50 %"], ["akustikkplate", "90 %"]]), st: () => F.sim("staaende", { n: 2, v: 200 }, { vis: false }), et: () => F.soyler([["gymsal", 3], ["trapperom", 2.2], ["klasserom", .6], ["studio", .2]], { over: true, enhet: "s" }) },
+  forklar: () => [
+    { t: "**Akustikk** handler om hvordan lyd oppfører seg i et rom. Når lyden treffer en flate, skjer tre ting: Noe spretter tilbake (**refleksjon**), noe tas opp og blir til varme (**absorpsjon**), og noe går gjennom til naborommet.", f: rom() },
+    { t: "Harde, glatte flater som betong, glass og fliser kaster nesten alt tilbake. Myke, porøse materialer som tepper, gardiner og akustikkplater tar opp mye. Lufta svinger inne i porene, og friksjon gjør lydenergien om til litt varme.", f: F.tabell([["Materiale", "Tar opp av lyden"], ["betong", "2 %"], ["vindu", "5 %"], ["gulvteppe", "30 %"], ["tykk gardin", "50 %"], ["akustikkplate", "90 %"]]) },
+    { t: "**Etterklangstiden** er tiden det tar før lyden har sunket med 60 dB etter at kilden er stille. Tale trenger kort tid, ellers flyter ordene sammen. Kor og orgel kan gjerne ha to sekunder eller mer. I et studio er den svært kort.", f: F.soyler([["gymsal", 3], ["trapperom", 2.2], ["klasserom", .6], ["studio", .2]], { over: true, enhet: "s" }) },
+    { t: "Vi kan regne ut tiden omtrent. *V* er volumet av rommet, og *A* er **absorpsjonsarealet**: arealet av hver flate ganger andelen den tar opp. Mer demping gir større *A* og kortere tid.", f: F.steg([R`T=0{,}16\cdot \frac{V}{A}`, R`T=0{,}16\cdot \frac{150}{20}=1{,}2\,\text{s}`]) },
+    { t: "Når to bølger møtes, legger de seg sammen. Topp på topp gir sterkere lyd, og topp på bunn kan gi nesten stille. Det heter **interferens**. Støydempende hodetelefoner bruker det: En mikrofon hører støyen, og høyttaleren spiller den «opp ned». Flytt punktet P og se.", f: F.sim("interferens") },
+    { t: "Mellom to vegger kan en basstone bli til en **stående bølge**: Noen steder i rommet er den svært sterk, andre steder nesten borte. Det samme skjer på en gitarstreng. Derfor bør du ikke mikse lyd med hodet midt i rommet eller i et hjørne.", f: F.sim("staaende", { n: 1, v: 260 }) },
+    { t: "**Demping** og **isolering** er ikke det samme. Skum på veggen gir mindre klang inne i rommet, men stopper lite lyd til naboen. For å isolere trengs **tunge, tette vegger**, helst to lag uten kontakt med hverandre. Bass er vanskeligst, for lange bølger går lett rundt hjørner og får veggen til å svinge." }
+  ],
+  Q: `
+1 # Hva er et ekko? # Lyd som er kastet tilbake # Lyd som er blitt sterkere|En ny lydkilde|Lyd som går gjennom veggen # En stor og hard flate reflekterer lyden, og du hører den litt senere.
+1 # Hvilket materiale demper lyden best i et rom? # Tykke gardiner # Glass|Betong|Fliser # Myke, porøse materialer tar opp lyd.
+1 # Hvilken pil viser lyden som kommer først fram til øret? # Nummer 1 # Nummer 2|Nummer 3|Nummer 4 # Den direkte lyden går den korteste veien. # Hvilken vei er kortest? # ro
+12 # Hvilket rom har lengst etterklang? # Gymsalen # Klasserommet|Studioet|Trapperommet # Store rom med harde flater har lengst klang. # Høyeste søyle. # et
+2 # Hvilken flate kaster tilbake mest lyd? # Betong # Gulvteppe|Tykk gardin|Akustikkplate # Betong tar bare opp 2 %, så 98 % reflekteres eller går gjennom. # Lavest tall gir mest refleksjon. # mat
+2 # Hvilke tiltak gir **mindre etterklang** i et kontor? # Akustikkplater i taket|Tepper på gulvet # Større vinduer|Blanke fliser på veggen # Porøse materialer tar opp lyden.
+2 # Hva er riktig om støydempende hodetelefoner? # De spiller støyen «opp ned» # De sender ut varm luft|De kutter alle høye toner med tykt skum|De slår av lyden rundt deg # Topp og bunn slukker hverandre. Det virker best på jevn, dyp støy.
+2 # Hvorfor er det «hull» i lyden på noen steder i et rom? # Bølger slukker hverandre der # Lyden blir trett|Det er for mye luft der|Veggen suger lyden dit # Den direkte og den reflekterte bølgen møtes i utakt.
+23 # Hva viser punktene som ligger stille på strengen? # Knuter # Buker|Lydkilder|Topper # Knutene står i ro, og bukene svinger mest. # Punktene der strengen krysser midtlinjen. # st
+3 # Hvorfor hjelper ikke skumplater mot at naboen hører bassen? # Skummet er lett, og lange bølger går rett gjennom # Skummet lager bass|Bass går bare opp|Naboen har for tynne ører # Isolering krever tunge og tette vegger, og at de ikke er festet sammen.
+3 # En bil med høy musikk står bak et hus. Hvorfor hører du mest bass? # Lange bølger bøyer seg lettere rundt hindringer # Bass går fortere enn diskant ~ Alle toner går like fort i luft.|Diskanten er svakere i alle biler|Øret liker bass bedre # Det heter diffraksjon. Korte bølger blir lettere stoppet av vegger og dører.
+3 # Hvorfor er tale vanskelig å forstå i en gymsal? # Klangen fra ett ord legger seg over det neste # Lyden går saktere i store rom|Luften er for tørr|Rommet er for varmt # Lyden fortsetter å sprette i flere sekunder.
+3 # Et podkastrom har tre fliselagte vegger. Hva bør gjøres først? # Dekke veggene med porøst materiale # Male flisene|Flytte mikrofonen lenger unna|Bytte ut stolene med metallstoler # Det gir kortere etterklang, så stemmen blir klar.
+34 # Etterklangen i et møterom er 2,0 s. Du monterer akustikkplater som dobler absorpsjonsarealet. Hva blir tiden? # 1,0 s # 4,0 s ~ Mer demping gir kortere tid.|2,0 s|0,2 s # Tiden er volum delt på absorpsjonsareal. Dobler du nederst, blir svaret halvparten.
+4 # To høyttalere spiller samme basstone. Midt mellom dem er lyden svært svak. Hva er mest sannsynlig? # Den ene er koblet med motsatt polaritet # Begge er for sterke|Bass kan ikke høres midt i et rom|Lyden går for fort # Da går den ene membranen ut når den andre går inn, så bølgene slukker hverandre.
+4 # Hvor bør mikrofonen stå for å få mest stemme og minst rom? # Nær munnen og vekk fra harde vegger # Midt i rommet | I et hjørne, helt inntil flisene | Høyt oppe ved taket # Kort avstand gir sterk direkte lyd. Et hjørne gir mye refleksjon og ekstra bass.
+4 # Du skal spille inn i et rom uten akustikkplater. Hvilken løsning er billigst og virker? # Henge opp tepper og dyner # Åpne vinduene mot veien | Sette inn flere glassbord | Male taket blankt # Tykt stoff tar opp lyse toner godt. Bassen er vanskeligere å dempe.
+45 # Etterklangstiden i en konsertsal faller når publikum kommer inn. Hvorfor? # Klær og kropper tar opp lyd # Folk lager vind|Rommet blir større|Lyden blir kaldere # Derfor blir lydprøven i tom sal annerledes enn konserten. Noen seter er laget for å dempe like mye tomme.
+5 # Et kontor vil ha både åpent landskap og lite støy. Hvilken plan er mest gjennomtenkt? # Demping i taket, skjermer og egne rom for samtaler # Bare skumplater på én vegg|Harde gulv og høyere musikk|Å be alle hviske hele dagen # Flere tiltak virker sammen: mindre refleksjon, kortere vei for lyden og færre lydkilder.
+5 # Du måler etterklang i et rom med ett klapp og får 0,9 s. Neste gang får du 0,6 s. Hva bør du gjøre? # Måle flere ganger og på flere steder # Velge det tallet du liker best | Si at rommet har endret størrelse | Bruke bare det høyeste tallet # Ta et gjennomsnitt, og bruk en kraftig, lik lyd hver gang.
+5 # En eier vil kle alle vegger i et øvingsrom med skum «så naboen får fred». Hva svarer du? # Det gir bedre klang, men naboen trenger tunge, tette vegger # Det er perfekt, for skum stopper all lyd | Det er forbudt med skum | Skum gjør lyden sterkere hos naboen # Husk også brann: Bruk bare materialer som er godkjent til bygg. Noen typer skum brenner svært fort.`,
+  P: `
+1 # Harde flater reflekterer lyd. # Harde flater tar opp all lyd.
+1 # Ekko er lyd som er kastet tilbake. # Ekko er en ny lyd fra fjellet.
+2 # Myke materialer demper lyd. # Glass demper mer enn gardiner.
+2 # Et stort, tomt rom har lang etterklang. # Et lite, møblert rom har lengst etterklang.
+3 # Demping og isolering er to ulike ting. # Skum på veggen gjør rommet lydtett.
+3 # To bølger kan slukke hverandre. # To lyder gir alltid sterkere lyd.
+4 # Bass går lettere gjennom vegger enn lyse toner. # Lyse toner går lettest gjennom vegger.
+4 # Tale trenger kort etterklang. # Tale blir tydeligst i en kirke uten tepper.
+5 # Tunge og tette vegger isolerer best. # Et tynt skumlag isolerer like godt som en dobbel vegg.`,
+  B: `
+1 # refleksjon # at lyden kastes tilbake fra en flate # =
+1 # absorpsjon # at et materiale tar opp lyden # =
+2 # etterklang # lyd som henger igjen i rommet # =|etterklangstid
+2 # akustikk # hvordan lyd oppfører seg i et rom # =
+3 # interferens # at bølger legger seg sammen # =
+3 # diffraksjon # at bølger bøyer seg rundt hindringer # =|bøyning
+4 # stående bølge # bølge med faste knuter og buker # =
+4 # lydisolering # å hindre at lyd går til et annet rom # =`,
+  R: `
+12 # Hva hører du når noen klapper i et stort rom? Sett i rekkefølge. # Den direkte lyden | Den første refleksjonen | Mange tette refleksjoner | Lyden dør ut # Den korteste veien kommer først fram.
+345 # Sett materialene fra **minst** til **mest** opptak av lyd. # betong | vindu | gulvteppe | tykk gardin | akustikkplate # Se på hvor porøst materialet er.`,
+  A: `
+12 # Koble flaten til det den gjør med lyden. # betongvegg = reflekterer nesten alt | akustikkplate = tar opp det meste | åpen dør = slipper lyden ut | teppe = tar opp en del #
+345 # Koble bølgefenomenet til eksempelet. # interferens = støydempende hodetelefoner | diffraksjon = du hører noen bak et hjørne | refleksjon = ekko fra et fjell | stående bølge = tonen fra en gitarstreng | absorpsjon = tykk gardin i studio #`,
+  Y: `
+23 # Et porøst materiale gjør lydenergi om til litt [varme|lys|vind]. Etterklangen blir da [kortere|lengre|sterkere]. # Lufta gnis mot fibrene i porene.
+45 # Møtes topp og bunn, blir lyden [svakere|sterkere|lysere]. Møtes topp og topp, blir den [sterkere|svakere|dypere]. # Det heter interferens.`,
+  M: `
+34 # Trykk på tiltakene som hindrer at **naboen** hører lyden. # Tynt teppe på gulvet. | *Dobbel vegg med luft imellom. | Akustikkplater i taket. | *Tetting av sprekker rundt døra. # Lyd går lett gjennom sprekker. De to andre gir mest mindre klang inne.`,
+  S: [{ g: "123", sp: "Reflekterer eller demper det mest?", k: ["Reflekterer", "Demper"], hint: "Hardt og glatt, eller mykt og porøst?", t: `
+0 # Speil
+0 # Betongvegg
+0 # Fliser på badet
+0 # Vindu
+1 # Tykk gardin
+1 # Sofa med stoff
+1 # Mineralull
+1 # Gulvteppe` },
+    { g: "345", sp: "Hvilket fenomen er dette?", k: ["Refleksjon", "Interferens", "Diffraksjon"], hint: "Spretter den, legger den seg sammen, eller bøyer den seg?", t: `
+0 # Ekko fra et fjell
+0 # Klang i et trapperom
+0 # Ultralyd som viser et foster
+1 # Støydempende hodetelefoner
+1 # Hull i bassen midt i rommet
+1 # To like toner som gir svingende lyd
+2 # Du hører noen bak hushjørnet
+2 # Bassen kommer ut gjennom en smal døråpning og sprer seg` }],
+  L: [{ g: "345", tittel: "Podkastrommet", tekst: "Skolen skal lage et podkastrom av et lager på 30 m³. Veggene er av betong og gulvet har fliser. I prøveopptaket er etterklangen 1,6 s. Elevene henger opp akustikkplater og legger teppe. Etterpå er absorpsjonsarealet 16 m². Klassen ved siden av hører fortsatt samtalen gjennom døra.", Q: `
+Hvorfor var etterklangen så lang før? # Harde flater kastet lyden tilbake # Rommet var for stort|Mikrofonen var for god|Døra var åpen # Betong og fliser tar bare opp noen få prosent.
+Hva blir etterklangstiden etterpå? # Omtrent 0,3 s # Omtrent 3 s|Omtrent 1,6 s|Omtrent 0,03 s # 0,16 · 30 / 16 = 0,3 s.
+Hvorfor hører naboklassen fortsatt lyden? # Demping inne hindrer ikke at lyd går ut gjennom døra # Platene lager ny lyd|Teppet leder lyden|Etterklangen ble for kort # En tung dør med tette lister hjelper mer.` }],
+  X: [[123, .7, r => { const k = r.hel(0, 3), a = ROM[k]; return r.sjanse(.5) ? vO("Hva viser tallet med spørsmålstegn?", stor(a[0]), ROM.filter(x => x !== a).map(x => stor(x[0])), `**${stor(a[0])}**: ${a[1]}.`, { fig: rom({ navn: false, spor: k }), hint: "Følg pila. Hvor kommer den fra, og hvor går den?" }) : vO(`Hvilket tall på tegningen passer? Lyden ${["går rett til øret", "spretter i taket", "blir tatt opp av materialet på veggen", "går ut til naboen"][k]}.`, String(k + 1), [1, 2, 3, 4].filter(x => x !== k + 1).map(String), `**${stor(a[0])}**: ${a[1]}.`, { fig: rom({ navn: false }), hint: "Følg pilene fra høyttaleren." }); }],
+    [345, .7, r => { const n = r.av([1, 3, 4, 5]), v = r.av([200, 260, 300]); return simO("staaende", `Lag en stående bølge med ${n + 1} knuter.`, { n: 2, v }, { n }, "knuter", .4, `Endene er alltid knuter. ${n} ${n === 1 ? "buk" : "buker"} gir ${n + 1} knuter.`); }],
+    [2345, 1.2, (r, n) => { const k = r.hel(n < 4 ? 0 : 1, n > 3 ? 2 : 1); if (k === 0) { const t = r.av([.1, .2, .4, .5, .6, 1, 1.2, 2]), x = 340 * t / 2; return regn1(`Du klapper mot en vegg og hører ekkoet etter ${tall(t)} s. Hvor langt unna er veggen? Lyden går 340 m/s.`, x, "m", [R`2s=340\,\text{m/s}\cdot ${tall(t)}\,\text{s}=${tall(+(340 * t).toFixed(1))}\,\text{m}`, R`s=\frac{${tall(+(340 * t).toFixed(1))}\,\text{m}}{2}=${tall(+x.toFixed(1))}\,\text{m}`], { eks: true, feil: [[340 * t, "Lyden går fram **og** tilbake. Del på 2."]] }); } if (k === 1) { const V = r.av([60, 90, 120, 150, 200, 240, 300]), A = r.av([10, 15, 20, 25, 30, 40]), x = .16 * V / A; return regn1(`Et rom er ${V} m³ og har et absorpsjonsareal på ${A} m². Hvor lang er etterklangstiden?`, x, "s", [R`T=0{,}16\cdot \frac{V}{A}`, R`T=0{,}16\cdot \frac{${V}}{${A}}=${mf(x, "s")}`], { feil: [[.16 * A / V, "Volumet skal stå øverst i brøken."], [V / A, "Du glemte tallet 0,16."]] }); } const a = r.av([20, 30, 40, 50]), al = r.av([[.9, "akustikkplater"], [.5, "tykke gardiner"], [.3, "gulvteppe"], [.02, "betong"]]), b = r.av([30, 60, 80]), be = al[0] === .02 ? .3 : .02, x = a * al[0] + b * be; return regn1(`Et rom har ${a} m² ${al[1]} som tar opp ${tall(al[0] * 100)} %, og ${b} m² ${al[0] === .02 ? "gulvteppe" : "betong"} som tar opp ${tall(be * 100)} %. Hvor stort er absorpsjonsarealet til sammen?`, x, "m²", [R`A=${tall(al[0])}\cdot ${a}+${tall(be)}\cdot ${b}`, R`A=${tall(+x.toFixed(2))}\,\text{m}^2`], { eks: true, feil: [[a + b, "Hver flate må ganges med andelen den tar opp."]] }); }]],
+  rask: `
+Lyd som spretter tilbake # refleksjon # absorpsjon|sampling|klipping
+Lyd som henger i rommet # etterklang # frekvens|isolering|demping
+Demper best # tykk gardin # glass|betong|fliser
+Bølger som slukker hverandre # interferens # refleksjon|absorpsjon|sampling
+Hindrer lyd til naboen # tung, tett vegg # tynt skum|gulvteppe|gardin
+Bølge rundt et hjørne # diffraksjon # refleksjon|absorpsjon|klipping`
+});
+
+yf({
+  id: "straling", kap: "Lyd og trådløst", navn: "Elektromagnetisk stråling", ikon: "🌈", om: IMP + " Fra radiobølger til gammastråler: hva de er, hva de brukes til, og hva som er farlig.",
+  tips: "Kort bølgelengde betyr høy frekvens og mye energi.",
+  F: { sp: () => F.bilde("emspekter", { navn: true }), ta: () => F.tabell([["Stråling", "Frekvens"], ["Wi-Fi", "2,4 milliarder Hz"], ["infrarødt", "300 000 milliarder Hz"], ["rødt lys", "430 000 milliarder Hz"], ["ultrafiolett", "1 million milliarder Hz"], ["røntgen", "1 milliard milliarder Hz"]]) },
+  forklar: () => [
+    { t: "Lyset du ser, Wi-Fi-signalet og røntgenbildet hos tannlegen er samme type bølger: **elektromagnetisk stråling**. De er svingninger i elektriske og magnetiske felt. De trenger ikke luft, og går gjennom tomt rom med **lysets fart, 300 000 km/s**." },
+    { t: "Det som skiller dem, er **bølgelengden** og **frekvensen**. Radiobølger kan være kilometerlange, mens gammastråler er mindre enn et atom. Trykk på delene og les hva hver type brukes til.", f: F.bilde("emspekter", { utforsk: true }) },
+    { t: "Fart, frekvens og bølgelengde henger sammen. Kjenner du to av dem, kan du finne den tredje. Wi-Fi på 2,4 GHz har en bølgelengde på omtrent 12 cm. G betyr giga: en milliard.", f: F.steg([R`\lambda=\frac{c}{f}`, R`\lambda=\frac{3{,}0\cdot 10^{8}\,\text{m/s}}{2{,}4\cdot 10^{9}\,\text{Hz}}`, R`\lambda=0{,}125\,\text{m}`]) },
+    { t: "Strålingen kommer i små pakker som heter **fotoner**. Jo høyere frekvens, jo mer energi har hvert foton. Et foton av UV-lys har flere hundre tusen ganger mer energi enn et foton fra Wi-Fi.", f: F.steg([R`E=h\cdot f`, R`h=6{,}63\cdot 10^{-34}\,\text{Js}`]) },
+    { t: "**Ioniserende stråling** har fotoner med nok energi til å slå løs elektroner og skade DNA: røntgen, gamma og den mest energirike UV-strålingen. Også vanlig UV fra sola skader DNA og kan gi hudkreft. **Ikke-ioniserende** stråling, som radiobølger, mikrobølger og infrarødt, kan varme, men ikke bryte bindingene i DNA." },
+    { t: "Hva med mobilen? Grenseverdiene skal hindre at kroppen blir varmet opp. Folkehelseinstituttet gikk gjennom forskningen i 2026 og fant ingen påviste skader av mobil og trådløse nett under grenseverdiene. Forskerne følger likevel med, for teknologien endrer seg." },
+    { t: "**HMS:** Se aldri inn i en laser eller i enden av en **fiberkabel**. Lyset i fiberen er ofte infrarødt, så du ser det ikke, men det kan skade øyet. Ta ikke på kuttet fiber: Glassbitene er tynne og setter seg i huden. Jobber du ute, er skygge, klær og solkrem viktig når UV-indeksen er 3 eller høyere." }
+  ],
+  Q: `
+1 # Hva er elektromagnetisk stråling? # Bølger som går med lysets fart # Lyd som er svært høy|Små biter av metall|Varm luft # Lys, radiobølger og røntgen er eksempler.
+1 # Hvilken type stråling kan vi se? # Synlig lys # Infrarødt|Ultrafiolett|Radiobølger # Øyet ser bare en smal del av spekteret.
+1 # Hvilken type har **lengst** bølgelengde? # Radiobølger # Gamma ~ Den har kortest.|Røntgen|Synlig lys # Fra lengst til kortest: radio, mikro, infrarødt, synlig, UV, røntgen, gamma. # Se helt til venstre. # sp
+12 # Hva bruker en fjernkontroll til TV-en oftest? # Infrarødt lys # Røntgen|Ultralyd|Gammastråler # Derfor må du peke mot TV-en. Noen nye fjernkontroller bruker Bluetooth.
+2 # Hvilke typer kan skade DNA direkte? # Røntgen|Gamma # Radiobølger|Infrarødt # Fotonene har nok energi til å slå løs elektroner. UV skader også DNA.
+2 # Hvorfor går radiosignaler til en satellitt, men ikke lyd? # Elektromagnetiske bølger trenger ikke luft # Lyd er for treg til å telle|Satellitten er for stor|Radiobølger er tyngre enn lyd # Lyd må ha et stoff å svinge i.
+2 # Hva skjer med bølgelengden når frekvensen øker? # Den blir kortere # Den blir lengre|Den er den samme|Den forsvinner # Farten er lik, så flere bølger må få plass på samme strekning.
+2 # Hvilken stråling har mest energi per foton i tabellen? # Røntgen # Wi-Fi|Rødt lys|Infrarødt # Høyest frekvens gir mest energi. # Hvilken frekvens er høyest? # ta
+23 # Hva kan et varmekamera se? # Infrarød stråling fra ting som er varme # Røntgenstråler inne i veggen|Lyd fra rør|Radiobølger fra ruteren # Alle ting sender ut infrarød stråling. Jo varmere, jo mer. Kameraet brukes til å finne varmetap i hus.
+3 # Hvorfor kan UV gi solbrenthet, mens lyset fra en lampe ikke kan det? # UV-fotonene har mer energi og skader cellene # UV er varmere å ta på|Lampelys går for sakte|UV har lengre bølgelengde # Hvert foton må ha nok energi til å endre et molekyl i huden.
+3 # Hvorfor går radiobølger gjennom en trevegg, mens lys ikke gjør det? # Stoffer tar opp ulike bølgelengder ulikt # Radiobølger er sterkere enn lys|Lys er redd for tre|Trær sender ut radiobølger # Glass er for eksempel gjennomsiktig for synlig lys, men stopper det meste av den UV-strålingen som gir solbrenthet.
+3 # Hvorfor går personalet ut av rommet når de tar røntgenbilder? # De unngår å få små doser hver dag i mange år # Pasienten vil være alene | Strålene gjør dem blinde med en gang | Maskinen er varm # Pasienten får en liten dose sjelden, og nytten er stor. Personalet ville ha fått den svært ofte.
+3 # Hva er en god grunn til ikke å se inn i enden av en fiberkabel? # Lyset kan være usynlig og skade øyet # Det er for mørkt der inne|Du får elektrisk støt av lyset|Kabelen slutter å virke # Netthinnen kan bli varig skadet uten at du merker noe med en gang.
+34 # Hvorfor blir maten varm i en mikrobølgeovn, mens glassfatet blir mindre varmt? # Vannet i maten tar opp mikrobølgene # Glass er alltid kaldt|Mikrobølgene er for lange til å treffe glass|Maten lager egen stråling # Vannmolekylene svinger og gir varme. Fatet varmes mest av maten.
+4 # Mikrobølgeovnen og Wi-Fi bruker nesten samme frekvens. Hvorfor blir du ikke varmet av ruteren? # Ruteren sender med mye mindre effekt # Ruteren bruker lyd|Wi-Fi er ioniserende og går rett gjennom|Ruteren virker bare om natta # Ovnen bruker omtrent 800 W i en lukket metallboks. En ruter sender med omtrent 0,1 W i alle retninger.
+4 # «5G må være farlig, for frekvensen er høyere enn 4G.» Hva er den beste kommentaren? # Frekvensen er fortsatt langt under lys og er ikke-ioniserende # Høyere frekvens er alltid ufarlig|5G er ikke stråling|4G er røntgen # Det synlige lyset i rommet har over hundre tusen ganger høyere frekvens enn 5G på 3,6 GHz.
+4 # En kollega vil ta solarium for å «lage et grunnlag» før ferien. Hva er riktig? # UV fra solarium øker faren for hudkreft # Solarium har bare trygg UV|Brun hud tåler all sol|Solarium er bare varme # Brunfargen beskytter lite. I Norge er det 18-årsgrense på solarium.
+45 # Du skal velge kabel til et kontor med mange store maskiner som lager elektrisk støy. Hva er en god grunn til å velge fiber? # Lyset i fiberen blir ikke forstyrret av elektriske felt # Fiber leder strøm bedre | Fiber er laget av kobber og er sterkere | Fiber trenger ikke utstyr i endene # Kobberkabler kan fange opp støy. Fiber kan også ha svært høy hastighet over lange avstander.
+5 # En nettside viser en dame som ble frisk da hun slo av Wi-Fi. Hva mangler for å si at Wi-Fi var årsaken? # Et forsøk der deltakerne ikke vet om nettet er på # Flere bilder av damen | At flere deler saken | En lengre tekst om hvor vondt det var # I blindede forsøk har ikke folk klart å kjenne om senderen er av eller på. Plagene kan være ekte, men årsaken en annen.
+5 # Stråling A har bølgelengde 0,1 nm og stråling B 10 cm. Hva kan du slutte? # A er røntgen og ioniserende, B er mikrobølger og ikke-ioniserende # Begge er ioniserende | B har mest energi per foton, fordi den er lengst | A er radiobølger # Kort bølgelengde gir høy frekvens og mye energi.
+5 # Et selskap selger et klistremerke som «stopper all stråling fra mobilen». Hva er mest avslørende? # Uten stråling kan ikke mobilen sende eller motta # Klistremerket er for lite til å synes|Mobilen er for ny|Det finnes ikke stråling fra mobiler # Stopper merket strålingen, virker ikke telefonen. Virker telefonen, stopper ikke merket strålingen.`,
+  P: `
+1 # Synlig lys er elektromagnetisk stråling. # Lyd er elektromagnetisk stråling.
+1 # Radiobølger går med lysets fart. # Radiobølger går med lydens fart.
+2 # Høy frekvens gir kort bølgelengde. # Høy frekvens gir lang bølgelengde.
+2 # Infrarød stråling kjenner vi som varme. # Infrarød stråling kan vi se som mørkerødt lys.
+3 # Røntgen er ioniserende. # Radiobølger er ioniserende.
+3 # UV-stråling kan skade DNA i huden. # Bare røntgen kan skade DNA.
+4 # Hvert UV-foton har mer energi enn hvert Wi-Fi-foton. # Alle fotoner har like mye energi.
+4 # En ruter sender med svært lav effekt. # En ruter sender med like stor effekt som en mikrobølgeovn.
+5 # Lyset i en fiberkabel kan skade øyet uten å synes. # Lys du ikke kan se, kan ikke skade øyet.`,
+  B: `
+1 # synlig lys # den strålingen øyet kan oppfatte # =
+1 # infrarødt # stråling vi kjenner som varme # =|infrarød stråling|IR
+2 # ultrafiolett # stråling fra sola som gir solbrenthet # =|UV
+2 # bølgelengde # avstanden fra en topp til den neste # =
+3 # foton # den minste pakken med lysenergi # =
+3 # ioniserende # stråling som kan slå løs elektroner # =|ioniserende stråling
+4 # elektromagnetisk spekter # alle typer elektromagnetisk stråling sortert etter frekvens # =|det elektromagnetiske spekteret
+4 # grenseverdi # høyeste mengde som er tillatt # =`,
+  R: `
+12 # Sett fra **lengst** til **kortest** bølgelengde. # radiobølger | mikrobølger | infrarødt | synlig lys | ultrafiolett | røntgen | gamma # Energien øker samme vei.
+345 # Sett fra **minst** til **mest** energi per foton. # Wi-Fi | varmestråling | rødt lys | blått lys | UV | røntgen # Blått lys har høyere frekvens enn rødt.`,
+  A: `
+12 # Koble strålingen til bruken. # radiobølger = musikk i bilen | mikrobølger = varme mat | infrarødt = varmekamera | røntgen = bilde av bein | gamma = behandle kreft #
+345 # Koble situasjonen til vernetiltaket. # kutte fiber = samle glassbitene i en egen boks | takarbeid om sommeren = klær, skygge og solkrem | røntgen hos tannlegen = personalet går ut | arbeid nær en stor senderantenne = slå av og hold avstand | laserpeker = aldri rett den mot øyne #`,
+  Y: `
+23 # Kort bølgelengde betyr [høy|lav] frekvens og [mye|lite] energi per foton. # Gammastråler har den korteste bølgelengden og mest energi.
+45 # Radiobølger er [ikke-ioniserende|ioniserende]. De kan gi [litt varme|DNA-skade|lyd] når effekten er høy nok. # Grenseverdiene er satt for å hindre oppvarming.`,
+  M: `
+34 # Trykk på det som er **ioniserende** stråling. # Signalet fra en ruter. | *Røntgenbildet hos tannlegen. | Varmen fra et bål. | *Gammastråler mot en kreftsvulst. # Bare de to har nok energi per foton til å slå løs elektroner.`,
+  S: [{ g: "123", sp: "Lengre eller kortere bølgelengde enn synlig lys?", k: ["Lengre", "Kortere"], hint: "Radio er lengst og gamma er kortest.", t: `
+0 # Radiobølger
+0 # Mikrobølger
+0 # Infrarødt
+0 # Wi-Fi
+0 # Bluetooth
+1 # Ultrafiolett
+1 # Røntgen
+1 # Gammastråler` },
+    { g: "345", sp: "Ioniserende eller ikke-ioniserende?", k: ["Ioniserende", "Ikke-ioniserende"], hint: "Har fotonene nok energi til å slå løs elektroner?", t: `
+0 # Røntgenmaskin
+0 # Gammastråler fra et radioaktivt stoff
+0 # CT-undersøkelse # den bruker røntgen
+1 # Mobiltelefon
+1 # Varmelampe
+1 # MR-undersøkelse # den bruker magneter og radiobølger
+1 # Grønn laser
+1 # Trådløs mikrofon` }],
+  X: [[1234, .9, paaBilde("emspekter")],
+    [2345, 1.3, (r, n) => { const k = r.hel(0, n > 3 ? 2 : 1); if (k === 0) { const [navn, f, e, t] = r.av([["DAB-radio", 200, 1e6, "MHz"], ["5G", 700, 1e6, "MHz"], ["5G", 3.6, 1e9, "GHz"], ["Wi-Fi", 5, 1e9, "GHz"], ["Wi-Fi", 6, 1e9, "GHz"], ["FM-radio", 100, 1e6, "MHz"], ["en trådløs mikrofon", 600, 1e6, "MHz"], ["4G", 1.8, 1e9, "GHz"], ["4G", 800, 1e6, "MHz"]]), x = 3e8 / (f * e); return regn1(`Et signal fra ${navn} har frekvensen ${tall(f)} ${t}. Farten er 3,0 · 10⁸ m/s. Hvor lang er bølgelengden?`, x, "m", [R`\lambda=\frac{c}{f}`, R`\lambda=\frac{3{,}0\cdot 10^{8}}{${tall(f)}\cdot 10^{${e === 1e9 ? 9 : 6}}}\,\text{m}=${mf(x, "m")}`], { feil: [[x * 1000, "Sjekk forstavelsen: M er en million, og G er en milliard."], [x / 1000, "Sjekk forstavelsen: M er en million, og G er en milliard."], [1 / x, "Snu brøken: farten står øverst."]], hint: "M (mega) = 10⁶ og G (giga) = 10⁹." }); } if (k === 1) { const l = r.av([.05, .1, .125, .2, .25, .5, .75]), x = .3 / l; return regn1(`En antenne tar imot bølger med bølgelengde ${tall(l * 100)} cm. Farten er 3,0 · 10⁸ m/s. Hva er frekvensen?`, x, "GHz", [R`f=\frac{c}{\lambda}=\frac{3{,}0\cdot 10^{8}\,\text{m/s}}{${tall(l)}\,\text{m}}`, R`f=${sg(x)}\cdot 10^{9}\,\text{Hz}=${mf(x, "GHz")}`], { feil: [[x / 100, "Gjør om centimeter til meter først."], [x * 1000, "Det er i megahertz. Del på 1 000."]] }); } const p = r.av([[6e14, "grønt lys", 6, 14], [1e15, "UV", 1, 15], [4.3e14, "rødt lys", 4.3, 14], [2.4e9, "Wi-Fi", 2.4, 9], [3e18, "røntgen", 3, 18]]), y = 6.63 * p[2], z = y >= 10 ? [y / 10, p[3] - 33] : [y, p[3] - 34]; return regn1(`Fotonene i ${p[1]} har frekvensen ${tall(p[2])} · 10${[...String(p[3])].map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("")} Hz. Energien er E = h · f med h = 6,63 · 10⁻³⁴ Js. Hva skal stå foran tierpotensen i svaret ▢ · 10⁻${[...String(-z[1])].map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("")} J?`, z[0], "", [R`E=6{,}63\cdot 10^{-34}\cdot ${tall(p[2])}\cdot 10^{${p[3]}}\,\text{J}`, R`E=${sg(z[0])}\cdot 10^{${z[1]}}\,\text{J}`], { t: `Gang tallene, og legg sammen eksponentene. Tallet foran tierpotensen er **${sg(z[0])}**.`, hint: "Gang tallene for seg og tierpotensene for seg." }); }]],
+  rask: `
+Lengst bølgelengde # radiobølger # gamma|røntgen|synlig lys
+Ioniserende stråling # røntgen # radiobølger|infrarødt|Wi-Fi
+Fjernkontroll bruker ofte # infrarødt # røntgen|gamma|UV
+Lysets fart # 300 000 km/s # 340 m/s|3 000 km/s|30 km/s
+Gir solbrenthet # UV # infrarødt|radiobølger|røde lamper
+Pakke med lysenergi # foton # proton|elektron|atom`
+});
+
+const BAND = () => F.tabell([["Teknologi", "Frekvens", "Rekker"], ["NFC (betaling)", "13,6 MHz", "noen cm"], ["DAB-radio", "ca. 200 MHz", "mange mil"], ["5G, lavt bånd", "700 MHz", "flere km"], ["Bluetooth", "2,4 GHz", "ca. 10 m"], ["5G, høyt bånd", "3,6 GHz", "ca. 1 km"], ["Wi-Fi", "2,4 / 5 GHz", "en bolig"]]);
+yf({
+  id: "tradlos", kap: "Lyd og trådløst", navn: "Trådløs kommunikasjon", ikon: "📡", om: IMP + " Modulasjon, bit, dekning, Wi-Fi og sikre nett.",
+  tips: "Hva er signalet, hva bærer det, og hva kan stoppe det?",
+  F: { mo: () => F.bilde("mobilnett", { navn: true }), di: () => F.bilde("digital", { navn: true }), ra: () => F.bilde("radio", { navn: true }), ba: BAND, ty: () => F.tabell([["Vegg", "Signal igjen (omtrent)"], ["gips", "50 %"], ["tre", "40 %"], ["murstein", "10 %"], ["armert betong", "1 %"]]), gp: () => F.bilde("gps", { navn: true }) },
+  forklar: () => [
+    { t: "Trådløs kommunikasjon er å legge informasjon på en **elektromagnetisk bølge**. En sender får elektroner i en antenne til å svinge. Da går det ut bølger, og de får elektronene i mottakerantennen til å svinge i samme takt.", f: F.bilde("radio", { utforsk: true }) },
+    { t: "Bølgen som frakter informasjonen, heter **bærebølgen**. Å endre den i takt med signalet heter **modulasjon**. AM endrer høyden (amplituden), og FM endrer frekvensen. Støy endrer oftest høyden, så FM gir renere lyd. Prøv begge.", f: F.sim("modulasjon", { type: "am", f: 2, a: 80 }) },
+    { t: "I dag er nesten alt **digitalt**: Lyd, bilde og tekst blir til nuller og enere, **bit**. Mottakeren trenger bare å skille mellom noen få nivåer, og ekstra kontrollbit avslører feil. Derfor er digitale signaler klare helt til de plutselig faller ut.", f: F.bilde("digital", { utforsk: true }) },
+    { t: "Mobilnettet er delt i **celler** med hver sin basestasjon. Mobilen snakker med den som gir best signal, ofte den nærmeste. Resten av veien går meldingen for det meste i fiberkabler. Går strømmen, varer mange basestasjoner bare noen timer på batteri.", f: F.bilde("mobilnett", { utforsk: true }) },
+    { t: "Frekvensen er et valg mellom **dekning** og **kapasitet**. Lave frekvenser rekker langt og går bedre gjennom vegger. Høye frekvenser har plass til mer data, men rekker kortere. Derfor bruker 5G begge deler.", f: BAND() },
+    { t: "Signalet blir svakere med avstanden. Dobbel avstand i åpent rom gir en firedel av styrken. Vegger, vann og metall tar mer. En ruter bør stå høyt, åpent og midt i boligen, ikke i et metallskap eller bak TV-en." },
+    { t: "**Hastighet** måles i megabit per sekund (Mbit/s), men filer i megabyte (MB). En byte er 8 bit. En film på 3 000 MB med 100 Mbit/s tar altså fire minutter. Blir nettet delt av mange, går det saktere.", f: F.steg([R`3\,000\,\text{MB}\cdot 8=24\,000\,\text{Mbit}`, R`t=\frac{24\,000}{100}\,\text{s}=240\,\text{s}`]) },
+    { t: "**Sikkerhet:** Radiobølger går ut gjennom veggene, så alle i nærheten kan fange dem. Derfor må de **krypteres**. Bruk WPA2 eller WPA3, et langt passord og et eget gjestenett. Lytt aldri på andres nett eller forstyrr signaler: Det er ulovlig, og nødnett og fly kan bli berørt." }
+  ],
+  Q: `
+1 # Hva er en antenne til? # Å sende eller fange radiobølger # Å lage lyd|Å lagre strøm|Å kjøle ned ruteren # Elektronene i antennen svinger i takt med bølgen.
+1 # Hva måles hastigheten på nettet i? # Mbit/s # Hz|dB|km/t # Megabit per sekund: hvor mange millioner bit som kommer hvert sekund.
+1 # Hvilken teknologi rekker kortest? # NFC # DAB-radio|5G, lavt bånd|Wi-Fi # Derfor må kortet nesten ta på terminalen. Det gjør betalingen tryggere. # Finn det minste tallet for rekkevidde. # ba
+12 # Hvordan går meldingen mellom basestasjonene? # Som lys i fiberkabler # Som lyd i lufta|Med satellitt hver gang|Den blir skrevet ut # Bare den første og siste biten av veien er trådløs. # Følg linjen under bakken. # mo
+2 # Hva endrer seg i FM? # Frekvensen til bærebølgen # Høyden på bølgen ~ Det er AM.|Farten til bølgen|Fargen # F står for frekvens.
+2 # Hvor bør ruteren stå? # Åpent, høyt og midt i boligen # I et metallskap|I kjelleren bak fyren|Bak TV-en på gulvet # Færre vegger og mindre metall mellom ruteren og enhetene gir bedre dekning.
+2 # Hvilke gode grunner er det til å kryptere et trådløst nett? # Andre kan ellers lese det du sender|Fremmede kan bruke nettet ditt # Kryptering gir lengre rekkevidde|Kryptering bruker ikke data # Radiobølgene stopper ikke ved husveggen.
+2 # Hvor mange nivåer kan tre bit skille mellom? # 8 # 3|6|16 # 2 · 2 · 2 = 8. # Tell fra 000 til 111. # di
+23 # Hvorfor mister du ofte dekningen i kjelleren? # Betong og jord stopper mye av signalet # Kjelleren er for kald|Det er for lite luft|Mobilen sover der # Lave frekvenser kommer litt lenger inn enn høye.
+3 # Hvilken veggtype gjør at Wi-Fi blir svakest? # Armert betong # Gips|Tre|Murstein # Bare 1 % er igjen. Metallet i betongen reflekterer mye. # Finn det minste tallet. # ty
+3 # Hvorfor trenger GPS-mottakeren signal fra minst fire satellitter? # Tre avstander gir stedet, og den fjerde retter klokka # Fire er et lykketall | Hver satellitt dekker en himmelretning, så alle fire må være med | Tre av dem er alltid ødelagt # Klokka i mobilen er ikke god nok alene. Et lite tidsavvik gir stor feil i avstand. # Mottakeren måler avstand med tid. # gp
+3 # Hvorfor er nettet tregere når alle i klassen strømmer video? # De deler på kapasiteten i samme celle eller ruter # Signalet blir slitt|Videoer bruker en annen frekvens enn Wi-Fi|Lyset i rommet er for sterkt # Løsninger: flere aksesspunkter, 5 GHz eller kabel til det som står fast.
+3 # Hvorfor passer det med et lavt frekvensbånd i en dal med lang avstand mellom husene? # Det rekker lenger, så færre master trengs # Det gir alltid høyest hastighet|Det bruker ikke strøm|Det kan ikke stoppes av fjell # Et høyt bånd ville krevd mange flere master.
+34 # En bedrift i byen har mange brukere på et lite område. Hva er best? # Høyt frekvensbånd med flere sendere # Én stor mast på et fjell | Bare DAB | Lavt bånd og én sender # Høye frekvenser har stor kapasitet, og kort rekkevidde er ikke et problem på et lite område.
+4 # Naboens ruter og din bruker samme kanal på 2,4 GHz. Hva kan hjelpe? # Bytte til en ledig kanal, eller til 5 GHz # Skru ruteren helt opp ned|Slå av krypteringen|Sette ruteren i et skap av metall # Signalene forstyrrer hverandre. På 5 GHz er det flere kanaler, og naboens signal når ikke så langt.
+4 # Et kontor vil ha trådløst til alt, også serveren. Hva er en god innvending? # Kabel er raskere og mer stabil for det som står fast # Trådløst er alltid ulovlig på kontor | En server kan ikke bruke strøm samtidig | Kabel gir bedre utsikt # Bruk kabel for faste maskiner, så får de trådløse enhetene mer plass.
+4 # På et kafénett uten passord skal du logge inn i en bank. Hva er tryggest? # Bruke mobilnettet eller vente # Logge inn raskt, før noen ser det|Bruke det korteste passordet|Spørre naboen om å se bort # Nettbanken er kryptert, men på åpne nett kan andre lage falske innloggingssider.
+45 # Digital radio er klar i bilen, men blir plutselig stille i en tunnel. FM ble gradvis mer susete. Hvorfor? # Under en grense klarer ikke mottakeren å rette feilene # Digital radio går saktere|FM bruker ikke bølger|Digitalt signal er alltid svakere # Digitalt er enten riktig lest eller borte. Mange tunneler har egne sendere for dette.
+5 # Et varselsystem for flom skal sende 20 byte hvert tiende minutt fra et sted uten strøm. Hva er viktigst å velge? # Lang rekkevidde og lavt strømforbruk # Høyest mulig hastighet | Wi-Fi på 5 GHz, siden det er nyest | Bluetooth til nærmeste hytte # Dataene er få, så hastighet betyr lite. Batteriet må vare lenge.
+5 # Du måler signalstyrken til 40 på 2 meter og 10 på 4 meter fra ruteren i et tomt rom. Hva forventer du på 8 meter? # 2,5 # 5 ~ Dobbel avstand gir en firedel, ikke halvparten.|0|20 # Hver gang avstanden dobles, blir styrken en firedel: 10 : 4 = 2,5. Vegger kan endre tallet.
+5 # En kommune kan bygge én høy mast på en fjelltopp eller tre lave i dalen. Hva bør vurderes? # Dekning, pris, strøm, sikkerhet og hvordan mastene påvirker naturen # Bare hvor høy masten er | Bare prisen, siden dekningen alltid blir lik | Hvilken farge naboen liker # Fjell gir god oversikt, men dårlig vær og skygger i dalen. Flere master gir reserve når én faller ut.`,
+  P: `
+1 # Wi-Fi er radiobølger. # Wi-Fi er lyd med høy frekvens.
+1 # Mobilen sender til en basestasjon. # Mobilen sender rett til den andre mobilen.
+2 # Metall stopper mye av signalet. # Radiosignaler går lett gjennom metall.
+2 # En byte er 8 bit. # En byte er det samme som en bit.
+3 # Lave frekvenser rekker lengst. # Høye frekvenser rekker lengst.
+3 # Et digitalt signal kan sjekkes for feil. # Digitale signaler kan aldri bli feil.
+4 # Dobbel avstand i åpent rom gir en firedel av styrken. # Dobbel avstand gir alltid halve styrken.
+4 # Et kryptert nett kan også høres utenfor huset. # Kryptering stopper radiobølgene ved veggen.
+5 # Høyt frekvensbånd gir stor kapasitet, men trenger flere sendere. # Høyt frekvensbånd gir best dekning med få sendere.`,
+  B: `
+1 # antenne # del som sender eller fanger radiobølger # =
+1 # bit # den minste enheten informasjon, 0 eller 1 # =
+2 # bærebølge # bølge som frakter informasjonen # =|bærebølgen
+2 # basestasjon # sender og mottaker for mobiler i et område # =
+3 # modulasjon # å endre en bølge i takt med signalet # =
+3 # kryptering # å gjøre data uleselige for andre # =
+4 # båndbredde # hvor mye data en forbindelse kan bære # =
+4 # forsinkelse # tiden fra du sender, til mottakeren får det # =|latens`,
+  R: `
+12 # Fra stemme til radio. Sett i rekkefølge. # Mikrofonen lager et elektrisk signal | Signalet legges på en bærebølge | Antennen sender ut bølgen | Mottakeren henter ut signalet | Høyttaleren lager lyd # Bærebølgen er bare transporten.
+345 # Feilsøk et tregt trådløst nett. Sett i en lur rekkefølge. # Mål hastigheten med kabel | Mål trådløst nær ruteren | Mål der det er tregt | Finn hindringer og naboens kanaler | Gjør én endring og mål på nytt # Slik finner du ut om feilen ligger i linjen, ruteren eller dekningen.`,
+  A: `
+12 # Koble teknologien til bruken. # NFC = betale med kort | Bluetooth = trådløse hodetelefoner | GPS = finne hvor du er | DAB = radio i bilen | Wi-Fi = nett hjemme #
+345 # Koble problemet til løsningen. # dårlig dekning i et stort hus = flere aksesspunkter | mange brukere på et lite sted = høyere frekvens | andre kan lese dataene = kryptering | støy fra naboens kanal = bytt kanal | følsomt utstyr ved strømbrudd = batterireserve #`,
+  Y: `
+23 # I AM endrer man [amplituden|frekvensen|farten] til bærebølgen, og i FM endrer man [frekvensen|amplituden|farten]. # A for amplitude og F for frekvens.
+45 # Et høyt frekvensbånd gir [stor|liten] kapasitet, men [kort|lang] rekkevidde. # Derfor trengs flere sendere.`,
+  M: `
+34 # Trykk på det som gjør det trådløse nettet **tryggere**. # Du deler passordet på en plakat i vinduet. | *Du bruker WPA3 og et langt passord. | *Gjestene får et eget nett. | Du slår av krypteringen. # Passord som synes fra gata, hjelper ikke.`,
+  S: [{ g: "123", sp: "Trådløst eller med kabel?", k: ["Trådløst", "Kabel"], hint: "Går signalet gjennom lufta eller i en ledning?", t: `
+0 # Bluetooth
+0 # Wi-Fi
+0 # NFC
+0 # GPS
+0 # 5G
+1 # Fiber
+1 # Nettverkskabel av kobber
+1 # HDMI til skjermen` },
+    { g: "345", sp: "Hva taler for lavt, og hva taler for høyt frekvensbånd?", k: ["Lavt bånd", "Høyt bånd"], hint: "Lang rekkevidde eller stor kapasitet?", t: `
+0 # Få hus i en lang dal
+0 # Dekning inne i et hus med tykke vegger
+0 # Flomvarsler i fjellet
+0 # Dekning langs en skogsvei
+1 # Mange mobiler på en festival
+1 # Videomøter på ett kontor
+1 # Overføring av film i samme rom
+1 # Mange brukere i et klasserom` }],
+  X: [[123, .7, paaBilde("mobilnett")], [23, .5, paaBilde("radio", ["studio", "sender", "bolger", "mottaker"])], [234, .4, paaBilde("digital", null, { bareSpor: true })],
+    [34, .8, r => { const b = r.av([1, 2, 4, 5, 6]), T = 2 ** b; return simO("digitalisering", `Still inn slik at datamaskinen kan skille mellom ${T} trinn.`, { m: 12, b: 3 }, { b }, "trinn", .4, `${b} bit gir 2${"⁰¹²³⁴⁵⁶⁷⁸⁹"[b]} = ${T} trinn.`); }],
+    [2345, 1.3, (r, n) => { const k = r.hel(0, n > 3 ? 2 : 1); if (k === 0) { const s = r.av([50, 100, 200, 500, 800, 1500, 4000]), v = r.av([20, 50, 100, 200, 500]), x = s * 8 / v; return regn1(`En fil på ${tall(s)} MB skal lastes ned med ${v} Mbit/s. Hvor lang tid tar det?`, x, "s", [R`${tall(s)}\,\text{MB}\cdot 8=${tall(s * 8)}\,\text{Mbit}`, R`t=\frac{${tall(s * 8)}\,\text{Mbit}}{${v}\,\text{Mbit/s}}=${mf(x, "s")}`], { feil: [[s / v, "Filen er i megabyte. Én byte er 8 bit."], [v / s, "Tid er mengde delt på fart."]], hint: "Gjør om til megabit først." }); } if (k === 1) { const [navn, h] = r.av([["en geostasjonær satellitt", 36000], ["en satellitt i lav bane", 550], ["en GPS-satellitt", 20000], ["en satellitt", 1200]]), x = h / 3e5 * 1000; return regn1(`Et signal går ${tall(h)} km rett ned fra ${navn} med lysets fart, 300 000 km/s. Hvor mange millisekunder tar det?`, x, "ms", [R`t=\frac{s}{v}=\frac{${tall(h)}\,\text{km}}{300\,000\,\text{km/s}}`, R`t=${sg(x / 1000)}\,\text{s}=${mf(x, "ms")}`], { feil: [[x / 1000, "Det er i sekunder. Gang med 1 000 for millisekunder."], [x * 2, "Det er tiden fram og tilbake. Her går signalet bare én vei."]] }); } const d = r.av([2, 3, 4, 5, 10]), P = r.av([100, 200, 400, 900]), x = P / d / d; return regn1(`Ved 1 meters avstand er signalstyrken ${P} enheter. Hva er den ved ${d} m i åpent rom?`, x, "enheter", [R`\frac{${P}}{${d}^2}=${mf(x, "enheter")}`], { feil: [[P / d, "Styrken deles på avstanden **i andre potens**."]], hint: "Dobbel avstand gir en firedel. Tredobbel avstand gir en niendedel." }); }]],
+  rask: `
+1 byte er # 8 bit # 2 bit|10 bit|100 bit
+Endrer frekvensen # FM # AM|GPS|DAB
+Rekker lengst # lavt frekvensbånd # høyt frekvensbånd|NFC|Bluetooth
+Gjør data uleselige for andre # kryptering # modulasjon|sampling|antenne
+Stopper mest signal # armert betong # gips|tre|glass
+3 bit gir # 8 trinn # 3 trinn|6 trinn|9 trinn`
 });
 }

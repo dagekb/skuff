@@ -86,7 +86,8 @@ const bokOppgave = (o, c, bred = o.bred) => { const n = c.nr(); c.svar(n, o.s); 
 function bokSpalter(alle, stil, c) {
   const l = alle.flatMap(([g, o]) => [...o.filter(x => !x.bred), ...o.filter(x => x.bred)].map((x, k) => ({ ...x, g, ny: !k }))); let smale = [];
   const slutt = () => { if (smale.length === 1) smale[0].bred = true; smale = []; }; l.forEach(x => { if (x.bred) slutt(); else smale.push(x); }); slutt();
-  return l.length ? `<div class="b-spalter">${alle.map(([g]) => { const m = l.filter(x => x.g === g), t = gradTittel(g, stil); return `<div class="b-grad g${g}"><div class="b-samle${m[0].bred ? " bred" : ""}">${t}<ol class="b-opgl">${bokOppgave(m[0], c)}</ol></div>${m.length > 1 ? `<ol class="b-opgl">${m.slice(1).map(x => bokOppgave(x, c)).join("")}</ol>` : ""}</div>`; }).join("")}</div>` : "";
+  // Alle oppgavene ligger rett under hverandre i én liste. Ligger de i egne lister per grad, lar Chrome av og til den venstre spalten stå tom
+  return l.length ? `<ol class="b-opgl b-spalter">${l.map(x => x.ny ? `<li class="b-grad b-samle g${x.g}${x.bred ? " bred" : ""}">${gradTittel(x.g, stil)}${bokOppgave(x, c, false).replace(/^<li/, "<div").replace(/<\/li>$/, "</div>")}</li>` : bokOppgave(x, c)).join("")}</ol>` : "";
 }
 function bokKapittel(b, i) {
   if (b.ferdig && b.ferdig[i]) return b.ferdig[i];

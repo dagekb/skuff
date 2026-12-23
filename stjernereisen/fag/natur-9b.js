@@ -362,7 +362,7 @@ lag({
 3 # jordfeilautomat # slår av når strøm lekker ut av kretsen
 4 # koblingsskjema # tegning av en krets med symboler
 4 # resultantmotstand # motstanden alle delene har til sammen`,
-  K: `1 # Bygg en krets med ett batteri, én bryter og én pære. Sett i rekkefølge. # Hold bryteren åpen|Koble fra pluss til bryteren|Koble fra bryteren til pæra|Koble fra pæra til minus|Lukk bryteren # Bryteren er åpen til alt er klart. Når den lukkes, er løkka hel.
+  K: `1 # Bygg en krets med ett batteri, én bryter og én pære. Begynn ved plusspolen, og følg kretsen rundt. Sett i rekkefølge. # Hold bryteren åpen|Koble fra pluss til bryteren|Koble fra bryteren til pæra|Koble fra pæra til minus|Lukk bryteren # Bryteren er åpen til alt er klart. Når den lukkes, er løkka hel.
 3 # Sett stegene i rekkefølge når du skal finne spenningen over én motstand i en seriekobling. # Legg sammen motstandene|Finn strømmen med Ohms lov|Gang strømmen med den ene motstanden|Sjekk at spenningene blir lik batteriet # Du trenger strømmen for å finne spenningen, og den samlede motstanden for å finne strømmen.
 4 # Alle motstandene er på 12 Ω. Sorter koblingene etter motstand til sammen, minst først. # tre i parallell|to i parallell|én alene|to i serie|tre i serie # 4 Ω, 6 Ω, 12 Ω, 24 Ω og 36 Ω.`,
   Y: `1 # Når pærene står etter hverandre, er de koblet i [serie|parallell|ring]. Ryker én, vil [alle|ingen|bare én] slukke. # Det er bare én vei.
@@ -473,7 +473,7 @@ lag({
 5 # En sikring på 10 A står på en kurs med 230 V. Hvor stor effekt kan apparatene ha til sammen? # 2300 W # 23 W|230 W|10 000 W # $P=230\\cdot 10=2300$ W.
 5 # En motstand på 10 Ω kobles til 20 V. Hvor stor er effekten? # 40 W # 200 W|2 W|400 W # $I=\\frac{20}{10}=2$ A. $P=20\\cdot 2=40$ W. # Finn strømmen først med Ohms lov.
 5 # Kan en virkningsgrad være 100 % for en panelovn? # Ja, nesten, for det er varme vi vil ha # Nei, for alle apparater mister minst halvparten|Ja, for ovner bruker ikke energi|Nei, for varme er ikke energi # I en ovn er varmen den nyttige energien. For en motor er varme et tap.
-5 # En strømleverandør tar høyere pris mellom klokka 16 og 20. Hva er mest fornuftig for en familie? # Å kjøre klesvask og lade bilen om natten # Å lage middag klokka 17 og la ovnen stå på|Å dusje klokka 18 hver dag|Å slå av kjøleskapet fra 16 til 20 # Noe forbruk kan flyttes. Kjøleskapet må gå, ellers blir maten dårlig.`,
+5 # En strømleverandør tar høyere pris mellom klokka 16 og 20. Hva er mest fornuftig for en familie? # Å vente med klesvasken til etter 20 # Å lage middag klokka 17 og la ovnen stå på|Å dusje klokka 18 hver dag|Å slå av kjøleskapet fra 16 til 20 # Noe forbruk kan flyttes. Vaskemaskinen bør likevel gå mens noen er våkne, på grunn av brannfaren. Kjøleskapet må gå, ellers blir maten dårlig.`,
   P: `1 # Watt sier hvor mye energi som brukes per sekund # Watt sier hvor mye energi apparatet har brukt til sammen
 1 # Oppvarming bruker mye mer strøm enn elektronikk # Mobillading er det som bruker mest strøm hjemme
 2 # kWh er effekt ganger tid # kWh er effekt delt på tid
@@ -571,7 +571,7 @@ lag({
     { t: "I en **elektromotor** går det strøm i en spole mellom to magneter. Magnetfeltet dytter den ene siden opp og den andre ned, så spolen dreier rundt. Trykk på delene for å se hva de gjør.", f: F.bilde("motor", { utforsk: true }) },
     { t: "I 1831 fant Michael Faraday ut at det også går andre veien: Når en magnet **beveges** inn og ut av en spole, blir det spenning. Det heter **induksjon**. Spill av. Hva skjer når magneten ligger stille, altså når farten er 0?", f: F.sim("induksjon") },
     { t: "En **generator** er nesten en motor kjørt baklengs. Noe dreier spolen (eller magneten) rundt, og det induseres en spenning. Vann, vind og damp gjør den jobben i kraftverkene.", f: F.bilde("generator", { utforsk: true }) },
-    { t: "Spenningen fra en generator skifter retning hele tiden. Det kalles **vekselspenning**. I Norge er det 50 hele svingninger i sekundet, altså **50 Hz**. Et batteri gir **likespenning**, som alltid har samme retning. Sveiv fortere: Hva skjer med frekvensen og toppen?", f: F.sim("vekselgenerator") },
+    { t: "Spenningen fra en generator skifter retning hele tiden. Det kalles **vekselspenning**. I Norge er det 50 hele svingninger i sekundet, altså **50 Hz**. Tiden for én svingning heter **perioden**: $T=\\frac{1}{f}=\\frac{1}{50}=0{,}02$ s. Et batteri gir **likespenning**, som alltid har samme retning. Sveiv fortere: Hva skjer med frekvensen og toppen?", f: F.sim("vekselgenerator") },
     { t: "En **transformator** endrer vekselspenningen med to spoler på samme jernkjerne: **primærspolen** (inn) og **sekundærspolen** (ut). Flere vindinger ut gir høyere spenning. Har den 1000 vindinger inn og 100 ut, blir spenningen en tidel.", f: FIG.i9trafo() },
     { t: "Høy spenning brukes på lange kraftlinjer, for da blir strømmen liten og varmetapet lite. Nær husene senkes spenningen til 230 V.\n\n**Vanlig misforståelse:** «En magnet ved siden av en spole gir strøm.» Bare når noe **endrer seg**. Uten bevegelse, ingen strøm.", f: FIG.i9nett() }
   ],
@@ -765,7 +765,7 @@ lag({
 2 # Solceller gir strøm uten turbin # Solceller varmer vann til damp som dreier en turbin
 3 # Kjernekraft er ikke fornybar, men gir lite klimagasser # Kjernekraft slipper ut like mye CO₂ som kullkraft
 3 # Vindkraft har også ulemper for natur og dyr # Fornybar energi har ingen ulemper
-4 # Damp og kjøletårn slipper ut vanndamp # Det hvite over et kjøletårn er giftig røyk
+4 # Det hvite over et kjøletårn er små vanndråper # Det hvite over et kjøletårn er giftig røyk
 5 # Dobbel vindfart gir omtrent åtte ganger så stor effekt i vinden # Dobbel vindfart gir dobbelt så stor effekt`,
   B: `1 # fornybar # fylles på av naturen like fort som vi bruker den
 1 # fossil # dannet av gammelt liv over millioner av år
@@ -1040,6 +1040,7 @@ lag({
     { t: "**Brytning:** Når lyset går på skrå inn i et stoff der det går saktere, bøyer det av mot loddet. Derfor ser et sugerør i et glass vann knekt ut. Bytt til fra vann til luft, og øk vinkelen: Plutselig slipper ikke lyset ut. Det heter **totalrefleksjon**.", f: F.sim("brytning") },
     { t: "Hvitt lys er alle fargene blandet. I et **prisme** brytes fiolett mer enn rødt, så fargene skilles. Det samme skjer i vanndråper når du ser en **regnbue**. Trykk på delene.", f: F.bilde("regnbue", { utforsk: true }) },
     { t: "En ting har den fargen den **kaster tilbake**. Resten av lyset blir slukt. Hva skjer med det røde eplet når lampen er grønn? Prøv.", f: F.sim("fargesyn") },
+    { t: "En skjerm har bare tre slags lyspunkter: **rødt, grønt og blått**. Når lys blandes, legges det **sammen**: Rødt og grønt gir gult, rødt og blått gir magenta, grønt og blått gir cyan, og alle tre gir hvitt. Prøv å lage gult. Med maling er det annerledes, for maling sluker lys.", f: F.sim("farger") },
     { t: "**Øyet:** Lyset brytes i hornhinnen og linsen, og treffer netthinnen. Der sitter **staver** (ser i svakt lys) og **tapper** (ser rødt, grønt og blått). Bildet på netthinnen er opp ned, men hjernen snur det. Trykk på delene.", f: F.bilde("oye", { utforsk: true }) },
     { t: "En **samlelinse** samler strålene i et **brennpunkt**. Er du **nærsynt**, havner bildet foran netthinnen, og du trenger en spredelinse. Er du **langsynt**, trenger du en samlelinse. Flytt lyset nærmere og lenger unna.", f: F.sim("linse") },
     { t: "**Vanlig misforståelse:** «Stråling er alltid farlig.» Nei. Lyset fra en lampe, varmen fra en ovn og radiobølger er også stråling. Det som betyr noe, er hvor mye energi strålingen har, og hvor mye du får av den." }
@@ -1154,6 +1155,7 @@ lag({
 Object.assign(FIG, {
   d9rad: () => F.bilde("radio", {}), d9dig: () => F.bilde("digital", {}), d9mob: () => F.bilde("mobilnett", {}), d9gps: () => F.bilde("gps", {}), d9tot: () => F.bilde("totalrefleksjon", {}), d9am: () => F.sim("modulasjon", { type: "am", f: 2, a: 80 }, { avlesning: false, vis: [] }), d9fm: () => F.sim("modulasjon", { type: "fm", f: 2, a: 80 }, { avlesning: false, vis: [] }),
   d9kj: () => F.flyt(["informasjon", "koding", "sender", "signal på vei", "mottaker", "avkoding", "informasjon"], { farger: ["gronn", "lilla", "bla", "rod", "bla", "lilla", "gronn"] }),
+  d9lag: () => F.tabell([["Del", "I lommelyktsystemet"], ["informasjon", "«ja» eller «nei»"], ["kode", "ja = 1, nei = 0"], ["sender", "du og lykta"], ["signal", "langt eller kort blink"], ["mottaker", "vennen med blyant og papir"]]),
   d9bin: () => F.tabell([["Antall bit", "Mulige verdier"], ["1", "2"], ["2", "4"], ["3", "8"], ["4", "16"], ["8", "256"], ["16", "65 536"]]), d9stoy: () => F.flyt(["1 0 1 1 0", "støy på veien", "0,9 0,1 0,8 1,1 0,2", "rund av til 0 eller 1", "1 0 1 1 0"], { farger: ["gronn", "rod", "gul", "lilla", "gronn"] }),
   d9sam: () => F.tabell([["Teknologi", "Rekkevidde omtrent"], ["Bluetooth", "10 m"], ["Wifi", "50 m"], ["Mobilnett", "noen km til masten"], ["DAB-radio", "flere mil"], ["Satellitt", "hundrevis til tusenvis av km"]])
 });
@@ -1179,6 +1181,7 @@ lag({
     { t: "Ett siffer, 0 eller 1, heter en **bit**. Åtte bit er en **byte**. For hver bit til dobles antall mulige verdier.\n\n**Eksempel:** 1000 målinger i sekundet med 8 bit gir $1000\\cdot 8=8000$ bit per sekund.", f: FIG.d9bin() },
     { t: "Hvorfor er nesten alt digitalt nå? På veien får signalet **støy**. Med bare 0 og 1 kan mottakeren runde av og få **akkurat** det som ble sendt. Et analogt signal blir dårligere for hver kopi.", f: FIG.d9stoy() },
     { t: "Mobilen din snakker bare med den nærmeste **basestasjonen**. Resten av veien går meldingen for det meste i fiberkabler under bakken og havet, som lysglimt. Trykk deg gjennom reisen.", f: F.bilde("mobilnett", { utforsk: true }) },
+    { t: "**Lag ditt eget system.** Du og en venn trenger en lommelykt og en kode dere er enige om, for eksempel kort blink = 0 og langt blink = 1. Du er senderen, lyset er signalet, og vennen som ser og skriver ned, er mottakeren. Test: Hvor langt unna virker det? Hvor fort kan du sende før det blir feil? (Lys aldri rett i øynene på noen.)", f: FIG.d9lag() },
     { t: "**GPS:** Satellittene sender bare ut klokkeslett og posisjon. Telefonen måler hvor lenge signalene har vært på vei, og regner ut avstanden: $s=v\\cdot t$. Med minst fire satellitter finner den ut hvor du er.\n\n**Vanlig misforståelse:** «Satellittene ser hvor jeg er.» Nei, GPS-mottakeren sender ikke noe opp. Men apper på telefonen kan sende posisjonen din videre på nettet, og det bestemmer du i innstillingene.", f: F.bilde("gps", { utforsk: true }) }
   ],
   Q: `1 # Hva gjør en **sender**? # Gjør informasjon om til et signal som kan sendes # Gjør et signal tilbake til informasjon|Lagrer signaler|Stopper støy fra andre apparater # Mottakeren gjør det motsatte.

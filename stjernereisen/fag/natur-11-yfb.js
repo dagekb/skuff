@@ -1,4 +1,4 @@
-/* Stjernereisen: naturfag på VG1 yrkesfag, del 2: materialer, varme og energi i bygg, elektrisk energi. Formatet står i OPPSKRIFT.md, planen i plan/natur-11-yf.js. */
+/* Stjernereisen: naturfag på VG1 yrkesfag, del 2: materialer, varme og energi i bygg, elektrisk energi, stoffer. Formatet står i OPPSKRIFT.md, planen i plan/natur-11-yf.js. */
 {
 /* ---------- Hjelpere (de samme står i natur-11-yf.js, natur-11-yfb.js og natur-11-yfc.js, for hver fil lastes for seg) ----------
    Innholdet er lister, én ting per linje, med felt skilt av # og flere ting i ett felt skilt av |. Første felt er gradene linjen brukes på («3» eller «34»).

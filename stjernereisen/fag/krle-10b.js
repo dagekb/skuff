@@ -812,4 +812,150 @@ styr det du kan # Epiktet # Job|Camus|Beauvoir
 en god mann lider # Job # Judas|Pilatus|David
 alt har årsaker # determinisme # humanisme|teisme|feminisme`
 });
+/* ============================== MENNESKERETTIGHETER, BÆREKRAFT OG FATTIGDOM ============================== */
+const RETT = { vekt: 3, omv: "Hvilken rettighet er det?", rader: { likeverd: "retten til likeverd", religion: "religionsfriheten", ytring: "ytringsfriheten", asyl: "retten til å søke asyl", ekteskap: "retten til fritt ekteskap", utdanning: "retten til utdanning", liv: "retten til en god nok levestandard", tortur: "forbudet mot tortur", slaveri: "forbudet mot slaveri", privat: "retten til privatliv" }, emner: [
+  { navn: "Hva den betyr", sp: x => `Hva betyr **${x}**?`, v: { likeverd: "alle er født frie og like mye verdt", religion: "du kan ha, bytte og la være å ha en religion", ytring: "du kan si det du mener, og få vite hva andre mener", asyl: "den som blir forfulgt, kan be et annet land om vern", ekteskap: "to voksne gifter seg bare hvis begge vil", utdanning: "grunnskolen skal være gratis og for alle", liv: "alle skal ha nok mat, klær, bolig og helsehjelp", tortur: "ingen skal bli pint eller behandlet umenneskelig", slaveri: "ingen kan eie et annet menneske", privat: "ingen skal lese brevene dine eller snoke i hjemmet ditt uten grunn" } },
+  { navn: "Eksempel på brudd", g: "2345", sp: x => `Hva er et brudd på **${x}**?`, v: { likeverd: "en butikk nekter å slippe inn folk med mørk hud", religion: "en stat fengsler folk som går over til en annen tro", ytring: "en journalist blir fengslet for å skrive om regjeringen", asyl: "en grensevakt sender en forfulgt tilbake uten å høre på ham", ekteskap: "familien tvinger en 19-åring til å gifte seg", utdanning: "jenter får ikke gå på ungdomsskolen", liv: "en familie blir kastet ut og får verken mat eller tak over hodet", tortur: "politiet slår en fange for å få ham til å tilstå", slaveri: "en arbeidsgiver tar passet og nekter folk å slutte", privat: "myndighetene leser meldingene til alle innbyggerne" } }
+] };
+/* sak # rett 1 # rett 2 # gale par | … # vurdering */
+const KOLL = R(`En avis trykker en tegning som gjør narr av en religion. # ytringsfrihet # hensynet til troende som blir krenket # retten til helsehjelp og retten til bolig|retten til å streike og retten til fred # Ytringsfriheten verner også ytringer som sårer. Hets mot folk på grunn av troen deres er noe annet.
+En bestemor og en mor er uenige om sønnen på åtte skal omskjæres. # foreldrenes religionsfrihet # barnets rett til å bestemme over egen kropp # retten til skolegang og retten til å stemme|retten til asyl og retten til å eie ting # Omskjæring av gutter er lov i Norge når den gjøres trygt av helsepersonell, og barnets mening skal høres. Den er omdiskutert.
+Et trossamfunn vil bare ha menn som ledere. # trossamfunnets frihet # likestilling mellom kjønnene # retten til privatliv og retten til ferie|retten til rent vann og retten til arbeid # I Norge kan trossamfunn velge selv, men det er omstridt om de da bør få støtte.
+Et land vil stenge en kullgruve som gir arbeid til en hel by. # retten til arbeid # retten til et levelig miljø # ytringsfrihet og religionsfrihet|forbudet mot tortur og retten til asyl # Mange mener at staten må hjelpe dem som mister jobben.
+En skole vil lese meldingene på mobilen til elever som er mistenkt for mobbing. # privatliv # retten til å være trygg på skolen # religionsfrihet og retten til å arve|retten til å gifte seg og retten til bolig # Skolen har ikke lov til å lese private meldinger uten videre. Alvorlige saker må til politiet.
+En pasient nekter å ta imot blod på grunn av troen sin. # religionsfrihet # plikten til å redde liv # retten til utdanning og retten til å streike|ytringsfrihet og retten til bolig # En voksen kan si nei til blod av slike grunner. Gjelder det et barn, skal livet gå foran.
+En gruppe vil brenne en hellig bok i en demonstrasjon. # ytringsfrihet # fred og respekt mellom grupper # retten til helse og retten til å eie jord|retten til utdanning og retten til mat # Politiet kan flytte en demonstrasjon av hensyn til sikkerheten. Grensene er omdiskutert.
+Staten vil bygge kraftlinjer gjennom et område som er hellig for et urfolk. # urfolks rett til kultur # samfunnets behov for strøm # forbudet mot slaveri og retten til asyl|retten til ferie og retten til å stemme # Urfolk skal høres før slike avgjørelser. Domstoler har flere ganger gitt dem medhold.`);
+const kollO = (n, r) => { const [sak, a, b, feil, vur] = r.av(KOLL), rett = `${a} og ${b}`, f = D(feil), blandet = `${a} og ${D(feil)[1].split(" og ")[1]}`; return { type: "valg", sp: `${sak}\nHvilke to hensyn står mot hverandre?`, svar: rett, feil: [...f, blandet], hint: "Spør: Hva vil hver av sidene beskytte?", losning: `**${stor(a)}** står mot **${b}**. ${vur}` }; };
+Object.assign(FIG, {
+  fattig: () => F.soyler([["2022", 10.5, "bla"], ["2025", 9.9, "bla"]], { enhet: " %" }),
+  norgebarn: () => F.kilde("98 700 barn vokste opp i familier med vedvarende lavinntekt i perioden 2022–2024. Det er 10,2 prosent av alle barn.", { slag: "Statistikk", hvem: "Statistisk sentralbyrå", naar: "2026" }),
+  brundt: () => F.kilde("Bærekraftig utvikling dekker behovene våre i dag uten å ødelegge mulighetene for dem som kommer etter oss.", { slag: "FN-rapport, gjengitt med egne ord", hvem: "Verdenskommisjonen for miljø og utvikling", naar: "1987" }),
+  tresirkler: () => F.venn("Miljø", "Mennesker", ["klima", "naturmangfold"], ["helse", "rettferdighet"], ["bærekraft", "også økonomi"]),
+  pliktrett: () => F.tabell([["Begrunnelse for rettigheter", "Kommer fra"], ["mennesket er skapt i Guds bilde", "jødedom og kristendom"], ["mennesket er Guds forvalter på jorda", "islam"], ["alle bærer det samme guddommelige lyset", "sikhisme"], ["alle vesener kan lide og vil være fri fra lidelse", "buddhisme"], ["alle har fornuft og verdighet", "humanisme"]])
+});
+tiende({
+  id: "kr10-menneskerett", navn: "Rettigheter, fattigdom og bærekraft", ikon: "🌍", om: "Menneskerettigheter, klima og fattigdom som etiske spørsmål, og hva tradisjonene har å bidra med.",
+  forklar: () => [
+    { t: "Etter andre verdenskrig og holocaust spurte verden: Hvordan kan vi hindre at dette skjer igjen? 10. desember 1948 vedtok FN **Verdenserklæringen om menneskerettighetene**, med 30 artikler. Den første sier at alle mennesker er født frie og med samme verdi. Trykk på bildet.", f: F.bilde("menneskerett", { utforsk: true }) },
+    { t: "*Hvorfor* har alle samme verdi? Da erklæringen ble skrevet, var kristne, muslimer, konfucianere og ikke-religiøse med. De ble enige om rettighetene, men ikke om begrunnelsen. En filosof som var med i arbeidet, sa det omtrent slik: Vi er enige, så lenge ingen spør hvorfor.", f: FIG.pliktrett() },
+    { t: "Rettigheter kan **kollidere**. Hva gjør vi når ytringsfriheten til én sårer troen til en annen? Eller når et trossamfunns frihet møter kravet om likestilling? Da må vi *veie*: Hvor viktig er hver rettighet her? Finnes det en løsning som tar vare på begge? Hvem har minst makt? Noen rettigheter er *absolutte*, som forbudet mot tortur. De kan aldri veies bort.", f: F.bilde("samtale", { utforsk: true }) },
+    { t: "**Fattigdom** er også et spørsmål om rettigheter. Verdensbanken sier at den som lever på under 3 dollar om dagen, er ekstremt fattig. I 2025 gjaldt det omtrent 800 millioner mennesker. I Norge snakker vi om *relativ* fattigdom: å ha så lite at du ikke kan være med på det andre tar for gitt.", f: FIG.norgebarn() },
+    { t: "Alle tradisjonene har en tanke om å dele: *zakat* i islam, *tsedaka* i jødedommen, *diakoni* i kristendommen, *dana* i hinduismen og buddhismen og *seva* i sikhismen. Humanister viser til likeverdet. Men er gaver nok, eller må vi forandre reglene som gjør noen fattige? Det skillet, mellom *veldedighet* og *rettferdighet*, er nyttig i en drøfting.", f: F.bilde("langar", { utforsk: true }) },
+    { t: "**Bærekraft** handler om rettferdighet i tid. Vi skal dekke behovene våre uten å ødelegge for dem som kommer etter. Klimaendringene rammer ofte dem hardest som har sluppet ut minst. I Norge sier § 112 i Grunnloven at alle har rett til et sunt miljø, også framtidige generasjoner.", f: FIG.brundt() },
+    { t: "**Husk** når du drøfter: Hvilken rettighet gjelder saken? Hvem taper, og hvem har ansvar? Hva sier en etisk tenkemåte og en religiøs eller humanistisk begrunnelse? Bruk tall med årstall og kilde." }
+  ],
+  E: [[2, 5, 3, kollO]], TAB: [RETT],
+  DEL: [{ g: "12", b: "menneskerett", k: "hender due ark" }],
+  B: `menneskerettigheter # rettigheter alle har fordi de er mennesker
+bærekraftig utvikling # å dekke behov i dag uten å ødelegge for framtiden
+absolutt fattigdom # å mangle det man må ha for å overleve
+relativ fattigdom # å ha mye mindre enn folk flest i samfunnet rundt
+veldedighet # å gi frivillig til dem som har lite
+rettferdighet # at goder og byrder er fordelt på en måte som kan begrunnes
+forvalteransvar # at mennesket skal ta vare på jorda, ikke bare bruke den
+konvensjon # en avtale mellom land som er bindende
+klimarettferdighet # at de som slipper ut mest, også må ta størst ansvar
+diskriminering # å behandle noen dårligere uten saklig grunn
+dana # å gi, en viktig handling i hinduismen og buddhismen
+universell # som gjelder for alle mennesker`,
+  T: [{ sp: "Er dette veldedighet, eller endring av reglene?", kurver: ["Veldedighet", "Endring av reglene"], hva: ["er veldedighet", "er endring av regler eller strukturer"], vekt: 2.6, hint: "Hjelper det noen her og nå, eller gjør det at færre trenger hjelp senere?", ting: `0 # En menighet deler ut mat fredag ettermiddag. # Det hjelper her og nå
+0 # En familie gir klær til en innsamling. # Gaven er frivillig
+0 # En moské samler inn penger etter et jordskjelv. # Det er nødhjelp
+0 # En klasse selger kaker til inntekt for en skole i Nepal. # Inntekten er en gave
+0 # Et tempel tar imot hjemløse i kulda. # Det er hjelp til dem som trenger det nå
+1 # Stortinget øker minstepensjonen. # En lov gir flere nok å leve av
+1 # Et land sletter gjelden til et fattigere land. # Landet kan bruke pengene på skoler og helse
+1 # Arbeidere får rett til å danne fagforening. # De kan forhandle om lønnen selv
+1 # EU stiller krav om at klær ikke er laget med barnearbeid. # Regelen gjelder alle selskaper
+1 # Barnetrygden blir større for alle. # Ordningen er en rettighet
+1 # Skolen lager en utstyrsbod der alle kan låne ski gratis. # Alle får delta uten å måtte be om det # 2` },
+  { sp: "Hvilket problem er dette et eksempel på?", kurver: ["Absolutt fattigdom", "Relativ fattigdom"], hva: ["er absolutt fattigdom", "er relativ fattigdom"], vekt: 2.4, hint: "Mangler noen det de må ha for å overleve, eller mangler de det andre rundt dem har?", ting: `0 # En familie har ikke rent vann og spiser ett måltid om dagen. # De mangler det nødvendige
+0 # Et barn dør av en sykdom som en vaksine kunne ha stoppet. # Livsviktig helsehjelp mangler
+0 # En familie bor i et skur av bølgeblikk uten strøm og toalett. # Det grunnleggende mangler
+0 # En mor sulter for at barna skal få mat. # Hun mangler mat til å leve
+1 # En elev sier nei til bursdager fordi hun ikke har råd til gave. # Hun faller utenfor det sosiale
+1 # En familie har aldri råd til ferie. # De har det nødvendige, men ikke det som er vanlig
+1 # En gutt slutter på fotball fordi avgiften er for høy. # Han kan ikke delta som andre
+1 # En elev er den eneste i klassen uten internett hjemme. # Han mangler noe alle andre har
+1 # Foreldrene låner penger for å betale for konfirmasjonsfesten. # De vil leve opp til det vanlige` }],
+  S: `1 # Menneskerettighetene gjelder alle mennesker. # Menneskerettighetene gjelder bare innbyggere i land med demokrati.
+1 # FN vedtok Verdenserklæringen om menneskerettighetene i 1948. # Kirken i Norge vedtok Verdenserklæringen om menneskerettighetene i 1814.
+2 # Barnekonvensjonen er en egen avtale om barns rettigheter. # Barn har ingen egne rettigheter før de er 18 år.
+2 # Bærekraft handler også om dem som kommer etter oss. # Bærekraft handler bare om å tjene penger på lang sikt.
+2 # Forbudet mot tortur gjelder uten unntak. # Tortur er lov etter FN hvis det er krig.
+3 # Rettigheter kan komme i konflikt med hverandre. # Rettigheter kan aldri komme i konflikt med hverandre.
+3 # Relativ fattigdom finnes også i rike land. # I rike land finnes det ikke fattigdom.
+3 # Både religiøse og ikke-religiøse har begrunnet menneskerettighetene. # Bare kristne kan begrunne menneskerettighetene.
+4 # Klimaendringer rammer ofte dem som har sluppet ut lite. # Klimaendringer rammer bare de landene som slipper ut mest.
+4 # Nødhjelp og endring av regler kan utfylle hverandre. # Den som gir nødhjelp, kan ikke samtidig arbeide for nye regler.
+5 # At en rettighet blir brutt, betyr ikke at den har sluttet å gjelde. # Når mange land bryter en rettighet, slutter den å gjelde.
+5 # Man kan støtte menneskerettighetene og være kritisk til hvordan mektige land bruker dem. # Den som kritiserer mektige land, er mot menneskerettighetene.`,
+  K: `34 # Sett hendelsene i rekkefølge. # Slaveriet blir avskaffet i USA|Andre verdenskrig og holocaust|FN vedtar Verdenserklæringen om menneskerettighetene|FN vedtar barnekonvensjonen|FN vedtar bærekraftsmålene # Erklæringen kom som et svar på krigen. # Årene er 1865, 1939–1945, 1948, 1989 og 2015.
+45 # Du skal drøfte om Norge bør gi mer til fattige land. Sett delene i en god rekkefølge. # Forklare hva ekstrem fattigdom er, med tall og kilde|Vise argumenter for å gi mer|Vise argumenter for å bruke pengene annerledes|Veie argumentene med en etisk tenkemåte|Konkludere og begrunne # Fakta først. # Argumentene må være på plass før du kan veie dem.`,
+  L: `12 # Verdenserklæringen om menneskerettighetene ble vedtatt av [FN|NATO|Vatikanet] i [1948|1814|2017]. # Datoen er 10. desember. Den feires som menneskerettighetsdagen.
+34 # Å mangle mat og rent vann er [absolutt|relativ|kulturell] fattigdom. Å ikke ha råd til det som er vanlig rundt deg, er [relativ|absolutt|åndelig] fattigdom. # *Relativ* betyr sett i forhold til noe.
+45 # Forbudet mot tortur er [absolutt|frivillig|relativt], mens ytringsfriheten kan [begrenses i noen tilfeller|aldri begrenses|avskaffes av en konge]. # Straffeloven setter for eksempel grenser for trusler og hatefulle ytringer.`,
+  M: `34 # Merk setningene som handler om **ansvar for framtidige generasjoner**. # *Skogen skal være her når oldebarna våre kommer.|Strømmen er billig i dag.|*Avfallet kan være farlig i tusenvis av år.|Vi har råd til nye biler.|*Grunnloven nevner også dem som kommer etter oss. # Rettferdighet i tid er kjernen i bærekraft. # Hvem er setningen til for: oss nå eller dem senere?
+45 # Merk **verdiordene** i innlegget, de som viser hva skribenten synes er rett eller galt. # Fabrikken betaler [40 kroner] dagen. Det er [uverdig]. Jentene er [14 år] og jobber [tolv timer]. At vi kjøper klærne, er [urettferdig], og vi har et [ansvar]. # Uverdig, urettferdig og ansvar sier noe om hvordan det bør være. Tallene kan sjekkes. # Hvilke ord kan ikke måles?`,
+  P: [{ g: "2345", tittel: "Regnet som ikke kommer", tekst: `Landsbyen til Asha ligger nord i Kenya. De siste årene har regnet sviktet flere ganger. Geitene dør. Broren har flyttet til byen for å lete etter arbeid.
+
+«Vi har ikke biler», sier Asha. «Vi har ikke fabrikker. Men det er vi som mister dyrene.»
+
+Imamen i landsbyen snakker om *amana*: Jorda er noe Gud har betrodd oss. Presten i nabobyen siterer Første Mosebok om å dyrke og passe hagen. Sammen har de fått til en brønn og et felles krav til myndighetene.
+
+En hjelpeorganisasjon sier: «Brønner er bra. Men de som har sluppet ut mest, må også kutte.»`, sp: `Hva er poenget til Asha? # De som har skylden minst, rammes hardest # Biler burde vært billigere i Kenya|Geiter tåler lite regn|Broren burde ha blitt hjemme # Dette kalles klimaurettferdighet.
+Hva betyr *amana* i teksten? # Jorda er betrodd oss av Gud # Jorda er skapt for å brukes opp|Regn er en straff fra Gud|Brønner er hellige steder # Mennesket er en forvalter, ikke en eier.
+Hva viser samarbeidet mellom imamen og presten? # Ulike begrunnelser kan føre til felles handling # Religionene deres er egentlig den samme|Den ene har byttet religion|Religiøse ledere bør styre landet # De bruker hver sin tekst og bygger den samme brønnen.
+Hvorfor sier organisasjonen «brønner er bra, men …»? # Brønner fjerner ikke årsaken til problemet # Brønner er for dyre å grave|Landsbyen har allerede nok vann|Brønner er dårlig for klimaet # Det er forskjell på å lindre og å endre.` },
+  { g: "45", tittel: "Tre meninger om klær", tekst: `**Emma:** Jeg kjøper ikke fra det merket lenger. De som syr, får nesten ingenting. Hvis alle gjorde som meg, måtte de betale mer.
+
+**Sivan:** Hvis alle gjorde som deg, ville fabrikken stengt. Søskenbarnet mitt jobber på en slik fabrikk. Hun vil ha bedre lønn, ikke miste jobben.
+
+**Pål:** Det hjelper ikke hva vi kjøper. Lovene må endres, så alle selskaper må følge de samme reglene.
+
+Læreren skriver på tavla: *Boikott? Støtte arbeiderne? Lover?* «Må dere velge én?» spør hun.`, sp: `Hvilken etisk prøve bruker Emma uten å si det? # «Hva om alle gjorde det samme?» # «Hva ville Gud ha gjort?»|«Hva ville en modig person ha gjort?»|«Hva ville vi valgt bak et slør?» # Det er Kants prøve, men Emma bruker den for å vise til en følge.
+Hva tilfører Sivan diskusjonen? # Stemmen til en som blir rammet # En regel fra en hellig tekst|Et tall fra et statistikkbyrå|Et forslag om en ny lov # Hun viser hva arbeiderne selv ønsker.
+Hva er kjernen i argumentet til Pål? # Problemet må løses med regler for alle # Folk bør slutte å bry seg|Klærne er for billige i Norge|Arbeiderne bør flytte # Han mener at enkeltpersoner har for liten makt alene.
+Hva vil læreren trolig få fram? # At løsningene kan kombineres # At alle tre tar feil|At saken er for vanskelig|At Emma har rett # «Må dere velge én?» er et hint om at svarene ikke utelukker hverandre.` }],
+  Q: `1 # Hvem gjelder **menneskerettighetene** for? # Alle mennesker # Bare voksne som har stemmerett|Bare dem som har arbeid|Bare dem som er medlem i FN # Rettighetene er universelle. De kan ikke fortjenes, og de kan ikke mistes. # b:menneskerett
+1 # Hva sier den første artikkelen i Menneskerettighetserklæringen? # Alle er født frie og like mye verdt # Alle må gå i kirken på søndager|Alle skal tjene like mye penger|Alle land skal ha en konge # Resten av artiklene bygger på dette.
+1 # Hva heter FN-avtalen som handler om barns rettigheter? # Barnekonvensjonen # Dissenterloven|Bergprekenen|Kyotoavtalen # Den er fra 1989, og Norge godtok den i 1991. Den er en del av norsk lov.
+1 # Hva betyr **bærekraftig**? # At noe kan fortsette uten å ødelegge framtiden # At noe tåler å bli båret|At noe er laget av tre|At noe er så billig som mulig # Begrepet ble kjent gjennom en FN-rapport i 1987, ledet av Gro Harlem Brundtland. # brundt
+1 # Hva er **fattigdom** i et rikt land ofte et spørsmål om? # Å ikke kunne delta som andre # Å ikke ha tilgang til skole|Å ikke ha et statsborgerskap|Å ikke ha noe land å bo i # Det kalles relativ fattigdom.
+1 # Hva kalles det å gi til fattige i jødedommen? # tsedaka # zakat|langar|puja # Ordet er i slekt med det hebraiske ordet for rettferdighet.
+2 # Hvor mange barn i Norge vokste opp i familier med vedvarende lavinntekt i 2022–2024? # omtrent ett av ti # omtrent ett av hundre|omtrent halvparten|omtrent ni av ti # Tallet var 10,2 prosent, eller 98 700 barn (SSB). # norgebarn
+2 # Hva sier **§ 112** i Grunnloven? # At alle har rett til et miljø som sikrer helsen # At alle har plikt til å sortere søppel|At staten eier alle fiskene|At bare Stortinget får bruke naturen # Paragrafen nevner også retten til dem som kommer etter oss.
+2 # Hva er **ekstrem fattigdom** ifølge Verdensbanken fra 2025? # Å leve på under 3 dollar om dagen # Å ikke eie en bil og et hus|Å tjene mindre enn naboen|Å måtte låne penger til ferie # Beløpet er justert for hva ting koster i hvert land.
+2 # Hva er tanken om mennesket som **forvalter** i jødedom, kristendom og islam? # Mennesket skal ta vare på jorda på vegne av Gud # Mennesket eier jorda og kan gjøre som det vil|Mennesket skal holde seg borte fra naturen|Mennesket må ofre dyr for å få regn # I islam brukes ordet *khalifa*, og i Første Mosebok skal mennesket dyrke og passe hagen.
+2 # Hva var bakgrunnen for at erklæringen ble vedtatt i 1948? # Krigen og folkemordet på jødene # Oppdagelsen av Amerika|Oljefunnet i Nordsjøen|Reformasjonen i Tyskland # Verden hadde sett hva som kan skje når noen blir fratatt menneskeverdet.
+2 # Hvilken rolle hadde **Eleanor Roosevelt**? # Hun ledet arbeidet med Verdenserklæringen # Hun var den første kvinnelige presidenten|Hun oppdaget en vaksine mot polio|Hun skrev barnekonvensjonen alene # Hun mente at rettighetene må gjelde i små steder nær hjemmet: på skolen, på gården og på jobben.
+3 # Hvorfor er forbudet mot tortur **absolutt**? # Ingen formål er gode nok til å krenke et menneske slik # Fordi tortur er for dyrt å gjennomføre|Fordi alle land allerede har sluttet med det|Fordi det bare gjelder i fredstid # De fleste andre rettigheter kan begrenses når det er nødvendig, for eksempel for å verne andre.
+3 # Hva er forskjellen på en **erklæring** og en **konvensjon**? # Konvensjonen er bindende for land som godtar den # Erklæringen er kortere og bare for barn|Konvensjonen gjelder bare i Europa|Det er ingen forskjell på de to # Verdenserklæringen var ikke bindende, men har fått stor betydning. Senere kom bindende avtaler.
+3 # Hvorfor kalles klima et spørsmål om **rettferdighet**? # De som slapp ut minst, rammes ofte hardest # Alle land har sluppet ut like mye|Været er likt for alle|Det er bare fattige land som forurenser # Rike land har sluppet ut mest over tid, og de har også mest penger til å verne seg.
+3 # Hva er en styrke ved at religioner og humanister har **ulike** begrunnelser for menneskeverd? # Flere kan støtte rettighetene ut fra sitt eget syn # Da slipper noen å følge rettighetene|Da kan hvert land lage sine egne rettigheter|Da blir rettighetene mindre viktige # Enighet om normen trenger ikke enighet om grunnen. # pliktrett
+3 # Hvorfor kan **gjeld** gjøre det vanskelig for fattige land? # Pengene går til renter i stedet for skoler og sykehus # Gjeld er forbudt i de fleste religioner|Landene får ikke lov til å handle|Gjeld forsvinner av seg selv etter ett år # Mange kirker og andre organisasjoner krevde gjeldslette rundt år 2000, inspirert av det bibelske jubelåret.
+3 # Hva er et argument **for** at rike land har plikt til å ta imot flyktninger? # Retten til å søke asyl gjelder uansett hvem man er # Det er alltid lønnsomt for alle parter|Flyktninger har aldri familie andre steder|Rike land har mer plass til hus # Motargumenter handler ofte om kapasitet og fordeling mellom land. Retten til å søke asyl står i artikkel 14.
+4 # En stat sier: «Menneskerettigheter er vestlige og gjelder ikke hos oss.» Hva er det beste svaret? # Folk fra mange kulturer var med og skrev dem, og ofrene ønsker vern overalt # Vesten har aldri brutt noen rettigheter, så vi kan bestemme for andre land|Det stemmer, og derfor bør hvert land velge sine egne|Rettigheter gjelder bare når flertallet i landet er enige # Blant dem som var med, var Charles Malik fra Libanon og Peng-chun Chang fra Kina. Kritikken om at mektige land ikke alltid følger rettighetene selv, kan likevel være riktig.
+4 # «Det er bedre å lære noen å fiske enn å gi dem en fisk.» Hvilken **innvending** er viktigst? # Det hjelper lite hvis andre eier vannet # Fisk er ikke sunt for alle|Det tar bare ti minutter å lære å fiske|Alle kan egentlig fiske fra før # Bildet overser makt. Kunnskap hjelper bare den som også får bruke den.
+4 # Hvilket argument for vern av natur bygger på **egenverdi**? # Arten har rett til å finnes, også uten nytte for oss # Planten kan bli til en ny medisin|Turistene kommer for å se fossen|Skogen binder CO₂ og bremser klimaendringene # De tre andre handler om nytte for mennesker.
+4 # I 2022 levde 10,5 prosent av verdens befolkning i ekstrem fattigdom, og i 2025 9,9 prosent. Hva kan du slutte? # Andelen går ned, men sakte # Fattigdommen er avskaffet|Fattigdommen øker raskt|Tallene gjelder bare Norge # Kilde: Verdensbanken (2025). Målet om å avskaffe ekstrem fattigdom innen 2030 ser vanskelig ut å nå. # fattig
+4 # Hvorfor kan en **boikott** være etisk vanskelig? # Den kan også ramme dem man vil hjelpe # Den er forbudt i Norge|Den virker alltid mot sin hensikt|Den krever at man er religiøs # Derfor er det viktig å høre på arbeiderne selv. Noen boikotter, som mot apartheid, har vært ønsket av dem som ble undertrykt.
+4 # En skole vil at alle skal betale 1500 kroner for en klassetur. Hvilket prinsipp bryter det med? # Gratis grunnskole for alle # Ytringsfriheten til elevene|Retten til privatliv på tur|Forbudet mot slaveri # Turer i skoletiden skal være gratis. Det kan samles inn frivillige bidrag, men ingen skal holdes utenfor.
+5 # Hvilken problemstilling egner seg best til å **drøfte** bærekraft i KRLE? # Hvem har ansvaret for klimaet: den enkelte, selskapene eller statene? # Hvor mange grader har temperaturen steget siden år 1900, og hvordan måles det?|Hva heter de 17 bærekraftsmålene, og i hvilken rekkefølge står de?|Hvilket land har flest vindmøller per innbygger, og hvor høye er de? # De andre har svar man kan slå opp.
+5 # «Vi må hjelpe våre egne fattige først.» Hvilken etisk uenighet ligger bak? # Om ansvaret er større for dem som er nære # Om fattigdom er et problem i verden|Om penger egentlig finnes|Om det er kaldt i Norge # Nærhetsetikken kan støtte setningen. Singer og menneskerettighetene peker på at alle teller likt. Man kan også gjøre begge deler.
+5 # Et land bygger skoler for jenter med penger fra et diktatur. Hva er det beste eksemplet på **etisk refleksjon**? # Skolene er gode, men pengene kan gi diktatoren makt og ros # Skolene er gode, så resten er uviktig|Diktaturer finnes, så alt er like ille|Jentene bør selv betale for skolen # Refleksjonen ser både nytten og prisen.
+5 # Hva er mest **kritikkverdig** i en hjelpekampanje? # Å vise barn som hjelpeløse uten navn og stemme # Å fortelle hvor pengene går|Å la mottakerne snakke selv|Å oppgi hvem som står bak # Slike bilder kan gi mer penger, men tar verdigheten fra folk og bygger stereotypier.
+5 # En tekst sier at «religion er hovedgrunnen til at folk gir». Hva må du gjøre før du bruker påstanden? # Finne undersøkelser som sammenligner ulike grupper # Spørre den du kjenner som gir mest|Sjekke om setningen høres riktig ut|Skrive den om med vanskeligere ord # En påstand om årsaker må støttes av data. Folk gir av mange grunner.`,
+  RA: `vedtatt av FN i 1948 # Verdenserklæringen # Grunnloven|Bibelen|Koranen
+alle er født … # frie og like # rike|troende|norske
+gjelder uten unntak # tortur-forbudet # ferieloven|møteplikten|tollregler
+barns egen avtale # Barnekonvensjonen # Magna Carta|Kristenretten|Edda
+mangler mat og vann # absolutt fattigdom # relativ fattigdom|boikott|dana
+mindre enn folk rundt # relativ fattigdom # absolutt fattigdom|zakat|seva
+ta vare på jorda for Gud # forvalter # pilegrim|dissenter|asket
+tenker på framtiden # bærekraft # boikott|asyl|streik
+miljøparagrafen # § 112 # § 2|§ 185|§ 1
+gjelder alle mennesker # universell # relativ|lokal|privat`
+});
 }

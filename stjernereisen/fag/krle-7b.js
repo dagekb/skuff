@@ -84,7 +84,7 @@ const lag = TRINN => ({ Q, B, T = [], S, K, L, H, DEL, E = [], RA, vekt = 7, ...
    tabO: en tabell der hver rad (en religion, et livssyn, en tenker) har sin verdi i hvert emne. M = { rader: { nøkkel: "navn i teksten" }, ord: "Hvilken religion", emner: [{ navn, sp: rad => spørsmålet, omv: "Hvem gjør dette?", v: { nøkkel: "verdien" }, h: { nøkkel: "forklaring" }, ogs: { nøkkel: "andre rader verdien også kan passe til" } }] } */
 const tabO = (M, n, r) => {
   const e = r.av(M.emner.filter(x => !x.g || x.g.includes(n))), nk = Object.keys(e.v), k = r.av(nk), ogs = (x, a, b) => !!(x.ogs && x.ogs[a] && x.ogs[a].split(" ").includes(b)), fkl = q => `**${stor(M.rader[q])}:** ${punktum(stor(e.v[q]))}${e.h && e.h[q] ? " " + punktum(e.h[q]) : ""}`, form = r.av([["omv", "sp", "par"], ["omv", "sp", "par"], ["omv", "sp", "par", "alle"], ["sp", "par", "alle"], ["par", "alle", "alle"]][n - 1]);
-  if (form === "par") { const l = []; for (const q of r.bland(nk)) if (l.length < (n < 3 ? 3 : n < 5 ? 4 : 5) && !l.some(z => ogs(e, z, q) || ogs(e, q, z))) l.push(q); if (l.length > 2) return { type: "par", sp: e.par || `**${e.navn}:** Hva hører sammen?`, par: l.map(q => [stor(M.rader[q]), stor(e.v[q])]), hint: "Begynn med den du er helt sikker på.", losning: l.map(fkl).join("\n") }; }
+  if (form === "par") { const l = []; for (const q of r.bland(nk)) if (l.length < (n < 3 ? 3 : n < 5 ? 4 : 5) && !l.some(z => ogs(e, z, q) || ogs(e, q, z))) l.push(q); if (l.length > 2) return { type: "par", sp: e.par || `**${e.navn}${/[?]$/.test(e.navn) ? "" : ":"}** Hva hører sammen?`, par: l.map(q => [stor(M.rader[q]), stor(e.v[q])]), hint: "Begynn med den du er helt sikker på.", losning: l.map(fkl).join("\n") }; }
   if (form === "alle") { const har = (q, x) => x.v[q] && !(x.g && !x.g.includes(n)), q = r.av(Object.keys(M.rader).filter(z => M.emner.filter(x => har(z, x)).length > 1)), mine = M.emner.filter(x => har(q, x)), a = r.trekk(mine, r.hel(2, Math.min(3, mine.length))).map(x => [x, q]), b = []; for (const x of r.bland(M.emner.filter(x => !(x.g && !x.g.includes(n))))) { const l = Object.keys(x.v).filter(z => z !== q && !ogs(x, z, q)); if (b.length < 5 - a.length && l.length) b.push([x, r.av(l)]); } return { type: "flervalg", sp: `Velg alt som passer best til **${M.rader[q]}**.`, riktige: a.map(([x, z]) => stor(x.v[z])), feil: b.map(([x, z]) => stor(x.v[z])), hint: "Ta én linje om gangen, og tenk på hvor den hører hjemme.", losning: [...a, ...b].map(([x, z]) => `${stor(x.v[z])}: **${M.rader[z]}**`).join("\n") }; }
   const hvem = nk.filter(q => q !== k && !ogs(e, k, q)); if (form === "omv" && hvem.length > 2) return { type: "valg", sp: `${e.omv || M.omv}\n\n{lilla:${stor(e.v[k])}}`, svar: stor(M.rader[k]), feil: r.trekk(hvem, 3).map(q => stor(M.rader[q])), hint: e.hint || "Let etter et ord du kjenner igjen fra en av dem.", losning: fkl(k) };
   const andre = nk.filter(q => q !== k && !ogs(e, q, k)); return { type: "valg", sp: e.sp(M.rader[k]), svar: stor(e.v[k]), feil: r.trekk(andre, 3).map(q => stor(e.v[q])), hint: e.hint || "Stryk det du vet hører til en annen.", losning: fkl(k), hvis: Object.fromEntries(andre.map(q => [stor(e.v[q]), `Det passer bedre på ${M.rader[q]}.`])) };
@@ -137,7 +137,7 @@ koranskole # sted der barn lærer om islam og leser Koranen
 aftenbønn # bønn man ber før man skal sove`,
   Q: `1 # Hva sa Jesus om barna, ifølge Bibelen? # «La de små barna komme til meg.» # «Barn skal ses, ikke høres.»|«Barna må vente til de er voksne.»|«Send barna hjem til arbeidet.» # Disiplene ville jage dem bort, men Jesus tok imot dem. # Han var vennlig mot dem.
 1 # Hva er en **fadder** i kristen tradisjon? # En voksen som følger barnet fra dåpen # En prest som leser høyt i kirken|En lærer på barneskolen|En konge som gir gaver # Fadderne skal be for barnet og hjelpe det å lære om troen. # Han eller hun står ved døpefonten. # b:dap?fadder
-1 # Hva er loven i Norge om å **slå barn**? # Det er forbudt for alle # Det er lov hvis barnet er ulydig ~ Det er aldri lov.|Det er lov for foreldre, men ikke for lærere ~ Det er forbudt for foreldre også.|Det er lov hvis religionen sier det ~ Loven gjelder uansett religion. # All vold mot barn er forbudt. Barn som opplever det, skal få hjelp. # Loven er lik for alle familier.
+1 # Kan foreldre **slå barn** hvis religionen deres sier det? # Nei, loven er lik for alle familier # Ja, religion går foran loven ~ Det gjør den ikke her.|Ja, men bare hjemme ~ Loven gjelder hjemme også.|Bare hvis barnet er ulydig ~ Det er aldri lov. # All vold mot barn er forbudt i Norge. Barn som opplever det, skal få hjelp. # Loven skiller ikke mellom familier.
 1 # Hva kaller vi en familie der for eksempel besteforeldre, foreldre og barn bor tett sammen? # Storfamilie # Fosterfamilie|Kjernefamilie ~ Det er bare foreldre og barn.|Vennefamilie # I mange land er dette vanlig, og det var det på norske gårder også. # Det er mange i den. # b:familier?storfamilie
 1 # Hva lærer mange barn på **koranskole**? # Å lese Koranen og be # Å bygge moskeer|Å bake oblater|Å spille orgel # Det finnes også søndagsskole, humanistkurs og jødisk undervisning. # Se på navnet.
 12 # Hva var en **katekisme**? # En bok med spørsmål og svar om troen # En leke av tre|En dans rundt juletreet|En skole for prester # Barn pugget den til skolen og konfirmasjonen. # Barna måtte pugge den.
@@ -281,7 +281,7 @@ trofasthet # å holde løftene man har gitt en annen`,
 1 # En jente på 15 år blir lovet bort.
 1 # Noen sier: «Du får ikke mobilen tilbake før du sier ja.»` }],
   S: `1 # Familier kan se ulike ut og være like gode. # Bare familier med to foreldre er ordentlige familier.
-1 # Tvangsekteskap er forbudt i Norge. # Tvangsekteskap er lov hvis familien er religiøs.
+1 # Begge må si ja av egen vilje for at et ekteskap skal være lovlig i Norge. # Det holder at foreldrene sier ja for at et ekteskap skal være lovlig i Norge.
 2 # Jødiske par gifter seg ofte under en baldakin. # Jødiske par gifter seg alltid på et fjell.
 2 # Katolikker regner ekteskapet som et sakrament. # Katolikker mener at ingen bør gifte seg.
 3 # Trossamfunn i Norge kan selv bestemme hvem de vil vie. # Trossamfunn i Norge må vie alle som spør.
@@ -357,7 +357,7 @@ påstand # noe man sier er sant
 begrepsavklaring # å finne ut hva et ord skal bety
 undring # å lure på noe uten å ha svaret klart`,
   Q: `1 # Hva heter det vi kommer **fram til** i en tankerekke? # Konklusjonen # Premisset ~ Premisset er det vi starter med.|Moteksempelet|Tankefeilen # Konklusjonen skal følge av premissene. # Det er det siste leddet. # slutning
-1 # Hvilket spørsmål er **filosofisk**? # Hva er et godt liv? # Hvor høyt er Galdhøpiggen?|Når går bussen til byen?|Hvor mange bein har en edderkopp? # De andre kan du måle, telle eller slå opp. # Hvilket kan ikke slås opp? # spmtyper
+1 # Hvilket av disse må man **tenke** seg fram til? # Hva er et godt liv? # Hvor høyt er Galdhøpiggen?|Når går bussen til byen?|Hvor mange bein har en edderkopp? # Det er et filosofisk spørsmål. De andre kan du måle, telle eller slå opp. # Hvilket kan ikke slås opp? # spmtyper
 1 # Hva er et **premiss**? # En setning vi bygger videre på # En gevinst i et lotteri|En feil i en tekst|Et spørsmål uten svar # Er et premiss usant, kan også konklusjonen bli usann. # Det kommer før konklusjonen.
 1 # «Du kan ikke ha rett, du er bare tolv.» Hva angriper denne setningen? # Den som snakker # Argumentet|Konklusjonen|Kilden # Alderen sier ingenting om argumentet er godt. # Handler setningen om saken? # feilliste
 1 # Hva gjør et **moteksempel**? # Viser at en regel ikke alltid stemmer # Viser at en regel alltid stemmer|Gir et eksempel til på det samme|Forklarer hva et vanskelig ord betyr # Én pingvin er nok mot «alle fugler kan fly». # Ordet starter med «mot».
@@ -496,7 +496,7 @@ dumdristighet # for mye mot`,
 3 # En elev finner en tier og leverer den «fordi jeg vil være en ærlig person». Hvem **ligner** tanken mest på? # Aristoteles # Mill ~ Mill ville sett på følgene for alle.|Kant ~ Kant ville sett på regelen eller plikten.|Næss ~ Næss tenkte mest på naturen. # Eleven tenker på hva slags menneske hen vil være. # Tenker eleven på regelen, følgene eller egenskapen?
 3 # Hva er **likt** hos Kant og Konfucius? # Begge har en tanke som ligner den gylne regel # Begge levde i samme by|Begge skrev bare om dyr|Begge mente at lykke er alt # Kant syntes likevel hans egen regel var strengere, for den spør om regelen kan gjelde for alle. # Sett deg selv i den andres sted.
 3 # Hva er en **svakhet** ved bare å telle hvor mange som blir glade? # Noen få kan bli ofret for de mange # Det er umulig å telle til mer enn hundre|Ingen blir noen gang glade|Man må spørre kongen først # Hvis 29 synes det er gøy å erte én, blir det ikke rett av den grunn. Mill mente selv at friheten til den enkelte måtte vernes. # Hva med den ene som ikke blir glad?
-3 # Hvorfor er rekkefølgen fra -500 til -340 på tidslinjen **riktig**, selv om 340 er et mindre tall enn 500? # Før Kristus teller vi baklengs # Tidslinjen er tegnet feil vei|Konfucius levde etter Aristoteles|Årstall før Kristus betyr alder # År 500 før Kristus er lenger unna oss enn år 340 før Kristus. # Tenk på minusgrader. # filtid
+3 # Hvorfor er det **riktig** at 500 f.Kr. står før 340 f.Kr. på tidslinjen, selv om 340 er et mindre tall? # Før Kristus teller vi baklengs # Tidslinjen er tegnet feil vei|Konfucius levde etter Aristoteles|Årstall før Kristus betyr alder # År 500 før Kristus er lenger unna oss enn år 340 før Kristus. # Tenk på minusgrader. # filtid
 3 # En person er alltid enig med alle og sier aldri hva hen mener. Hva ville Aristoteles sagt at hen har **for lite** av? # Mot til å stå for noe # Lykke for flest|Respekt for naturen|Kunnskap om stjerner # Dyden ligger i midten. Den andre grøfta er å krangle om alt. # Hva trengs for å si noe andre ikke liker?
 3 # «Et menneske skal aldri bare være et **verktøy**.» Hva ville bryte med denne tanken til Kant? # Å late som du er en venn for å få låne en sykkel # Å spørre en venn om hjelp til leksene|Å betale en snekker for å lage et bord|Å takke bussjåføren når du går av # Det er greit å få hjelp når den andre vet det og vil det. Den som blir lurt, blir bare brukt. # Hvem blir lurt?
 4 # Byen skal bygge bad. Det fine myrområdet forsvinner, men 5000 får svømme. Hvem ville sagt: «Myra har også **sin egen rett**»? # Arne Næss # John Stuart Mill|Immanuel Kant|Konfucius # Mill ville veid gleden hos alle det angår. Næss ville sagt at myra teller, uansett om vi har glede av den. # Hvem tenkte på mer enn menneskene?
@@ -524,10 +524,10 @@ dumdristighet # for mye mot`,
 2 # «Pengene hjelper flere hvis vi kjøper myggnett.»` }],
   S: `1 # Konfucius levde i Kina. # Konfucius levde i Norge.
 1 # Aristoteles mente at gode egenskaper kan øves på. # Aristoteles mente at ingen kan bli bedre mennesker.
-2 # Platon var elev av Sokrates. # Sokrates var elev av Kant.
+2 # Aristoteles gikk i lære hos Platon. # Aristoteles gikk i lære hos Kant.
 2 # Mill mente at lykken til hver person teller like mye. # Mill mente at bare lykken til rike teller.
 3 # Kant så på regelen bak handlingen. # Kant så bare på hvor mange som ble glade.
-3 # Næss mente at naturen har verdi i seg selv. # Næss mente at naturen bare har verdi når den er nyttig.
+3 # Etter Næss har en elv verdi selv om ingen tjener penger på den. # Etter Næss får en elv verdi først når noen bygger kraftverk der.
 4 # En gammel tenker kan ha gode ideer og likevel ta feil om noe. # En berømt tenker har alltid rett i alt.
 4 # Kant og Mill kan komme til samme svar av ulike grunner. # Kant og Mill er alltid uenige om hva som er rett.
 5 # Vi kan bruke flere ideer på det samme problemet. # Vi må velge én filosof og aldri bruke de andre.
@@ -592,8 +592,8 @@ boikott # å la være å kjøpe eller bruke noe i protest
 rettferdighet # at alle får det de har krav på
 saltmarsjen # Gandhis protest mot skatt i 1930`,
   Q: `1 # Hva betyr **ikkevold**? # Å kjempe for noe uten å skade noen # Å gi opp når det blir vanskelig|Å la være å mene noe|Å gjemme seg til det er over # Gandhi og King viste at det kan være både modig og sterkt. # Se på ordet: ikke + vold.
-1 # Hvem holdt talen med ordene «Jeg har en drøm»? # Martin Luther King jr. # Martin Luther ~ Luther levde på 1500-tallet i Tyskland. King ble oppkalt etter ham.|Mahatma Gandhi|Kristian Horn # Talen ble holdt i Washington i 1963. Han ville ha like rettigheter for alle. # Han var prest i USA. # kingtale
-1 # Hvilken religion grunnla **Guru Nanak**? # Sikhismen # Buddhismen ~ Buddha er den sentrale skikkelsen der.|Islam|Hinduismen # Han levde i Punjab, som i dag ligger i India og Pakistan. # Tenk på turban og langar.
+1 # Hva **drømte** Martin Luther King jr. om i talen? # At barna hans ikke skulle dømmes etter hudfargen # At barna hans skulle bli rike og berømte|At alle skulle flytte til Washington|At skolen skulle bli kortere for alle # Talen ble holdt i Washington i 1963. Han ville ha like rettigheter for alle. # Les hele setningen i talen. # kingtale
+1 # Hva startet **Guru Nanak** som sikher gjør den dag i dag? # Måltider der alle sitter likt # Pilegrimsreiser til Roma|Faste i måneden ramadan|Dåp med vann i elva Jordan # Han levde i Punjab, som i dag ligger i India og Pakistan. # Det heter langar.
 1 # Hva laget Gandhi av sjøvann for å protestere? # Salt # Is|Såpe|Maling # Britene hadde skatt på salt, og folk fikk ikke lage det selv. # Sjøvann smaker av det. # salt
 12 # Hva er et **forbilde**? # En man ser opp til og vil lære av # En som aldri gjør feil ~ Alle gjør feil, også forbilder.|En som er kjent fra TV|En som bestemmer over andre # Et forbilde kan være berømt, eller en du kjenner. # Hvem vil du ligne på?
 12 # Hva gjorde at Siddharta, som ble **Buddha**, forlot palasset? # Han så sykdom, alderdom og død # Han var lei av maten|Han ville bli konge i et annet land|Han hadde tapt et spill # Slik blir det fortalt i buddhismen. Han ville forstå hvorfor mennesker lider. # Han møtte noe han aldri hadde sett.
@@ -602,7 +602,7 @@ saltmarsjen # Gandhis protest mot skatt i 1930`,
 2 # Hva var yrket til Martin Luther King jr.? # Prest # Advokat ~ Det var Gandhi.|Lege ~ Det var Maimonides.|Konge # Han var baptist og brukte Bibelen mye i talene sine. # Hvor holder man prekener?
 2 # Hvem var **Abdul Ghaffar Khan**? # En muslimsk leder som kjempet uten vold # En hinduistisk konge som startet en krig|En kristen munk som snakket med dyr|En norsk humanist som skrev bøker # Han hentet ideen om ikkevold i troen sin og samarbeidet med Gandhi. # Han levde på samme tid som Gandhi.
 2 # Hva mente **Kristian Horn** og andre humanister? # At moral ikke trenger å bygge på en gud # At bare prester kan vite hva som er rett|At mennesker ikke har ansvar|At alle må ha den samme religionen # De var med og startet Human-Etisk Forbund i 1956. # Hva er et humanistisk livssyn?
-2 # Hva er **sivil ulydighet**? # Å bryte en urettferdig lov åpent og uten vold # Å krangle med søsken hjemme|Å stjele når ingen ser det|Å gå på do i timen uten å spørre # Den som gjør det, viser ansiktet sitt og godtar straffen for å få fram uretten. # Saltmarsjen er et eksempel.
+2 # Hvem driver med **sivil ulydighet**? # En som bryter en urettferdig lov åpent og uten vold # En som krangler med søsken hjemme|En som stjeler når ingen kan se det|En som kaster stein på politiet # Den som gjør det, viser ansiktet sitt og godtar straffen for å få fram uretten. # Saltmarsjen er et eksempel.
 3 # Hva var **modig** med saltmarsjen? # De brøt loven åpent og slo ikke tilbake # De hadde flere våpen enn britene|De lagde salt i hemmelighet om natten|De gikk uten å fortelle hvorfor # Rundt 60 000 ble fengslet. Avisene fortalte om det, og mange i verden begynte å støtte dem. # Hva risikerte de? # salt
 3 # Jesus sa at det vi gjør mot «en av disse minste», gjør vi mot ham. Hva **betyr** det for mange kristne? # At vi møter Gud når vi hjelper dem som har det vanskelig # At bare små barn skal få hjelp|At Jesus var liten av vekst|At vi bør telle hvem som er minst # Ordene står i Matteus 25 og har inspirert mye hjelpearbeid. # Hvem er «de minste»?
 3 # Hvorfor er det **bedre** etter Maimonides at giver og mottaker ikke kjenner hverandre? # Da slipper den som får, å føle seg flau # Da kan giveren få pengene tilbake|Da blir gaven mye mindre|Da trenger ingen å gi noe # Han tenkte på verdigheten til den som får hjelp. # Hvordan kan det kjennes å få hjelp av en man kjenner? # trapp8
@@ -710,7 +710,7 @@ ansvar # å måtte stå for det man gjør eller lar være å gjøre
 konflikt # når mennesker eller verdier står mot hverandre
 hensyn # noe vi må tenke på når vi velger`,
   Q: `1 # Hva er et **dilemma**? # Et valg der gode grunner står mot hverandre # Et valg som er veldig lett|En regel alle er enige om|En fortelling med to hovedpersoner # Uansett hva du velger, mister du noe som er viktig. # Tenk på et valg som er vanskelig.
-1 # Hvilket av disse er et **dilemma**? # Holde et løfte eller hjelpe en venn i nød # Velge mellom rød og blå blyant|Bestemme om man skal puste|Velge å mobbe eller la være ~ Å mobbe er galt, så dette er ikke vanskelig å svare på. # Både løftet og vennen er viktig. # Se etter to gode ting.
+1 # Hvorfor er det **ikke** et dilemma å velge mellom å mobbe og å la være? # Det finnes ingen god grunn til å mobbe # Mobbing skjer nesten aldri|Bare voksne kan ha dilemmaer|Man kan gjøre begge deler # I et dilemma står to gode ting mot hverandre. Her er det bare god grunn til ett av valgene. # Finnes det to gode sider?
 1 # Hva ser du på når du bruker **følgene**? # Hva som skjer etterpå # Hvilken regel som gjelder|Hvem som er eldst|Hva du heter # Du tenker framover: Hvem får det bedre, og hvem får det verre? # Følger er det som kommer etter.
 1 # Hvilken vei bruker denne tanken? «Det er en regel, og den gjelder for alle.» # Plikten # Følgene|Hvem jeg vil være|Den som trenger meg # Plikten ser på regelen eller løftet, ikke på hva som lønner seg. # Finn ordet «regel».
 12 # En venn forteller at noen gjør hen vondt, og ber deg tie. Hva er **viktigst**? # Å si det til en trygg voksen # Å holde hemmeligheten uansett|Å løse det helt alene|Å vente og se om det går over # Når noen er i fare, går det foran løftet. Du svikter ikke vennen din, du hjelper. 116 111 er gratis. # Hva om noen er i fare?
@@ -744,8 +744,8 @@ hensyn # noe vi må tenke på når vi velger`,
 1 # å bestemme om du skal stjele fra en venn
 1 # å velge farge på veggen
 1 # å avgjøre om to og to er fire` }],
-  S: `1 # Et dilemma har gode grunner på flere sider. # Et dilemma er et valg uten noen gode grunner.
-2 # To personer kan velge det samme av ulike grunner. # To personer som velger det samme, har alltid samme grunn.
+  S: `1 # I et dilemma mister man noe viktig uansett hva man velger. # I et dilemma betyr det ingenting hva man velger.
+2 # Samme handling kan begrunnes med både plikten og følgene. # Hver handling har bare én mulig begrunnelse.
 2 # Du kan be en voksen om hjelp når et valg er vanskelig. # Du må alltid ordne vanskelige valg alene.
 3 # Den som bruker følgene, må prøve å tenke framover. # Den som bruker følgene, trenger ikke tenke framover.
 3 # En hemmelighet om at noen er i fare, bør du fortelle videre til en trygg voksen. # Alle hemmeligheter skal holdes, uansett hva de handler om.
@@ -814,7 +814,7 @@ sorg # følelsen når vi mister noen eller noe
 håp # å tro at noe godt kan komme
 lykke # å ha det godt, i øyeblikket eller i livet
 forventet levealder # hvor gamle folk i et land i snitt kan vente å bli`,
-  Q: `1 # Hvilket av disse er et **eksistensielt** spørsmål? # Hva er meningen med livet? # Hvor mange planeter finnes det?|Når starter filmen?|Hvem vant kampen i går? # Slike spørsmål handler om å være menneske. # Hvilket av dem kan du ikke slå opp?
+  Q: `1 # «Hvorfor er jeg her?» er et **eksistensielt** spørsmål. Hvilket av disse er det også? # Er det noe etter døden? # Hvor mange planeter finnes det?|Når starter filmen?|Hvem vant kampen i går? # Slike spørsmål handler om å være menneske. # Hvilket av dem kan du ikke slå opp?
 1 # Hva er **levekår**? # Det vi har rundt oss, som bolig og helse # Hva vi drømmer om natten|Karakterer på skolen|Hvilken musikk vi liker # Gode levekår gjør det lettere å leve slik man ønsker. # Tenk på mat, skole og trygghet. # leveord
 1 # Hva heter målet i buddhismen, der lidelsen er slutt? # Nirvana # Mekka|Sabbat|Bibelen # Ordet betyr omtrent «å slukne», slik et bål slukner. Det som slukner, er begjær og uro. # Det er også navnet på et kjent band.
 1 # Hvilken tanke er vanlig hos **humanister**? # Vi har dette ene livet # Vi blir født på nytt mange ganger|Vi kommer til paradis hvis vi faster|Vi blir engler når vi dør # Mange humanister sier at livet er verdifullt nettopp fordi det tar slutt. # De tror ikke på et liv etter døden.
@@ -951,7 +951,7 @@ dypøkologi # tanken om at naturen har verdi i seg selv`,
 1 # Er det rett å bygge på reinbeite?
 1 # Hva skylder vi dem som blir født om hundre år?
 1 # Bør rike land kutte mest?` }],
-  S: `1 # Mange religioner lærer at mennesker har ansvar for naturen. # Ingen religioner sier noe om naturen.
+  S: `1 # Både religiøse og ikke-religiøse kan føle ansvar for jorda. # Bare de som tror på Gud, kan føle ansvar for jorda.
 1 # Ozonlaget er på vei til å bli bedre. # Ozonlaget er helt borte for alltid.
 2 # Klimaendringer rammer ikke alle like hardt. # Klimaendringer rammer alle nøyaktig like hardt.
 2 # Humanister kan begrunne miljøvern med ansvar for andre mennesker. # Humanister mener at naturen ikke er viktig.

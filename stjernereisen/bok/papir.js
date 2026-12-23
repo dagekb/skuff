@@ -85,9 +85,9 @@ function papirOppgaver(f, { antall = 2, fro = 1, grader = [1, 2, 3, 4, 5], sett 
     for (let i = 0; i < 90 && l.length < antall; i++) {
       let p = null; const r = tilfeldig(h * 7 + g * 1009 + i * 31 + fro * 100003); try { p = papir(f.oppgave(g, r), tilfeldig(h + g * 77 + i), f.trinn); } catch (e) { if (typeof window === "undefined") throw e; }
       if (!p) continue; const n = p.sp + "|" + p.svar, m = p.sp.replace(/\d+/g, "#"); if (sett.has(n)) continue;
-      if (typer.has(p.type) && i < 45) { reserve.push([n, p, m]); continue; } l.push(p); typer.add(p.type); sett.add(n);
+      if (typer.has(p.type) && i < 45 || sett.has("mal|" + m) && i < 60) { reserve.push([n, p, m]); continue; } l.push(p); typer.add(p.type); sett.add(n); sett.add("mal|" + m);
     }
-    for (const [n, p] of reserve) { if (l.length >= antall) break; if (!sett.has(n)) { l.push(p); sett.add(n); } }
+    for (const [n, p, m] of reserve.sort((a, b) => sett.has("mal|" + a[2]) - sett.has("mal|" + b[2]))) { if (l.length >= antall) break; if (!sett.has(n)) { l.push(p); sett.add(n); sett.add("mal|" + m); } }
     ut[g] = l;
   }
   return ut;

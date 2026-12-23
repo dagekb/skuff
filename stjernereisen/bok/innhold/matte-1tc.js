@@ -64,11 +64,11 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
 
       ### Potenslikninger
       En **potenslikning** har den ukjente i grunntallet, som $x^3=125$. Få potensen alene, og gjør så det motsatte av å opphøye: ta roten, eller opphøy begge sider i den omvendte eksponenten.`,
-      { eks: D`Løs likningene **a** $\;2x^3=250$ $\quad$ **b** $\;x^4=81$ $\quad$ **c** $\;x^6=-1$ $\quad$ **d** $\;x^{\frac{3}{2}}=27$ for $x>0$.`, los: [
-        D`**a** $x^3=125$ gir $x=\sqrt[3]{125}=5$. Bare én løsning, for et negativt tall i tredje er negativt.`,
-        D`**b** $x=\pm\sqrt[4]{81}=\pm 3$. Med en jevn eksponent er det to løsninger, for minustegnene opphever hverandre.`,
-        D`**c** Ingen løsning. En jevn potens er aldri negativ.`,
-        D`**d** Opphøy begge sider i $\frac{2}{3}$, for $\frac{3}{2}\cdot\frac{2}{3}=1$: $x=27^{\frac{2}{3}}=(\sqrt[3]{27})^2=9$.`] },
+      { eks: D`Løs likningene **a)** $\;2x^3=250$ $\quad$ **b)** $\;x^4=81$ $\quad$ **c)** $\;x^6=-1$ $\quad$ **d)** $\;x^{\frac{3}{2}}=27$ for $x>0$.`, los: [
+        D`**a)** $x^3=125$ gir $x=\sqrt[3]{125}=5$. Bare én løsning, for et negativt tall i tredje er negativt.`,
+        D`**b)** $x=\pm\sqrt[4]{81}=\pm 3$. Med en jevn eksponent er det to løsninger, for minustegnene opphever hverandre.`,
+        D`**c)** Ingen løsning. En jevn potens er aldri negativ.`,
+        D`**d)** Opphøy begge sider i $\frac{2}{3}$, for $\frac{3}{2}\cdot\frac{2}{3}=1$: $x=27^{\frac{2}{3}}=(\sqrt[3]{27})^2=9$.`] },
       { feil: D`$x^3=27$ gir $x=27:3=9$.`, rett: D`$9^3=729$. Å dele på 3 er det motsatte av å *gange* med 3. Det motsatte av å opphøye i tredje er å ta tredjeroten: $x=3$.` },
       { eks: D`For fisk i vanlig god form regner fiskere ofte med at vekten er $m(L)=0,01L^3$ gram, der $L$ er lengden i cm. Hvor lang er en torsk på 8 kg?`, los: [
         D`Gjør om til gram: $0,01L^3=8000$.`,
@@ -170,9 +170,9 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`$t=5730\cdot\frac{\lg 0,53}{\lg 0,5}\approx 5250$. Han levde for rundt 5250 år siden, lenge før pyramidene i Egypt ble bygd.`] },
       D`### Når den ukjente står inne i logaritmen
       Da går vi motsatt vei: Få logaritmen alene, og bruk begge sider som eksponent for 10.`,
-      { eks: D`Løs likningene **a** $\;2\lg x+1=7$ $\quad$ **b** $\;\lg x+\lg(x-15)=2$.`, los: [
-        D`**a** $2\lg x=6$, så $\lg x=3$ og $x=10^3=1000$.`,
-        D`**b** Slå sammen med den første regelen: $\lg\left(x(x-15)\right)=2$. Da er $x(x-15)=10^2=100$.`,
+      { eks: D`Løs likningene **a)** $\;2\lg x+1=7$ $\quad$ **b)** $\;\lg x+\lg(x-15)=2$.`, los: [
+        D`**a)** $2\lg x=6$, så $\lg x=3$ og $x=10^3=1000$.`,
+        D`**b)** Slå sammen med den første regelen: $\lg\left(x(x-15)\right)=2$. Da er $x(x-15)=10^2=100$.`,
         D`$x^2-15x-100=0$ gir $(x-20)(x+5)=0$, så $x=20$ eller $x=-5$.`,
         D`Kontroll: $\lg(-5)$ finnes ikke, så $x=-5$ er en falsk løsning. $x=20$ gir $\lg 20+\lg 5=\lg 100=2$. Svaret er $x=20$.`] },
       { visste: D`Skotten John Napier ga ut de første logaritmetabellene i 1614. De gjorde ganging om til pluss, og sparte astronomene for måneder med regning. I over 350 år, helt til lommeregneren kom på 1970-tallet, hadde ingeniører og skoleelever tabeller eller regnestaver som bygde på logaritmer.` },
@@ -340,10 +340,10 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`$f'(x)=6x^2-10x+4$`,
         D`$f'(2)=6\cdot 4-10\cdot 2+4=8$. Grafen til $f$ stiger i $x=2$, og tangenten har stigningstall 8.`] },
       { feil: D`$f(x)=2x^3-5x^2+4x-9$ og $x=2$ gir $f(2)=-5$, så $f'(2)=(-5)'=0$.`, rett: D`Deriver **først**, og sett inn tallet til slutt. Setter du inn først, er funksjonen blitt et tall, og alt om endring er borte.` },
-      { eks: D`Deriver **a** $\;f(x)=(x+2)(x-3)$ $\quad$ **b** $\;g(x)=\frac{x^4}{4}+\frac{x^2}{6}$ $\quad$ **c** $\;s(t)=v_0t+4,9t^2$`, los: [
-        D`**a** Reglene gjelder for summer, ikke for produkter. Gang ut først: $f(x)=x^2-x-6$, så $f'(x)=2x-1$. (Deriverer vi hver faktor, får vi $1\cdot 1=1$, og det er galt.)`,
-        D`**b** $\frac{x^4}{4}=\frac{1}{4}x^4$, så leddet blir $\frac{1}{4}\cdot 4x^3=x^3$. $\frac{1}{6}\cdot 2x=\frac{1}{3}x$. Altså $g'(x)=x^3+\frac{1}{3}x$.`,
-        D`**c** Her er $t$ variabelen, og $v_0$ er et fast tall. $s'(t)=v_0+9,8t$. Bokstaven spiller ingen rolle, bare hva som varierer.`] },
+      { eks: D`Deriver **a)** $\;f(x)=(x+2)(x-3)$ $\quad$ **b)** $\;g(x)=\frac{x^4}{4}+\frac{x^2}{6}$ $\quad$ **c)** $\;s(t)=v_0t+4,9t^2$`, los: [
+        D`**a)** Reglene gjelder for summer, ikke for produkter. Gang ut først: $f(x)=x^2-x-6$, så $f'(x)=2x-1$. (Deriverer vi hver faktor, får vi $1\cdot 1=1$, og det er galt.)`,
+        D`**b)** $\frac{x^4}{4}=\frac{1}{4}x^4$, så leddet blir $\frac{1}{4}\cdot 4x^3=x^3$. $\frac{1}{6}\cdot 2x=\frac{1}{3}x$. Altså $g'(x)=x^3+\frac{1}{3}x$.`,
+        D`**c)** Her er $t$ variabelen, og $v_0$ er et fast tall. $s'(t)=v_0+9,8t$. Bokstaven spiller ingen rolle, bare hva som varierer.`] },
       { eks: D`$f(x)=x^2-8x+3$. For hvilken $x$ er vekstfarten 4? Når er den null?`, los: [
         D`$f'(x)=2x-8$`,
         D`$2x-8=4$ gir $x=6$. Der har tangenten stigningstall 4.`,

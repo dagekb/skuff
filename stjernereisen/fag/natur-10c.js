@@ -363,7 +363,7 @@ Galaksen vår # Melkeveien # Andromeda|Orion|Sirius`
 /* ============================== SIGNALENE I KROPPEN ============================== */
 /* 9. trinn har nervecellen, kjertlene og belønningssystemet. Her: sammenligne systemene, hvordan stoffer kobler seg på, dose og halveringstid. */
 FIG.jto = () => F.tabell([["", "Nerver", "Hormoner"], ["**Signal**", "elektrisk og kjemisk", "kjemisk"], ["**Vei**", "langs nerveceller", "med blodet"], ["**Når fram på**", "brøkdeler av et sekund", "sekunder til timer"], ["**Varer**", "kort", "lenge"], ["**Treffer**", "ett bestemt sted", "alle celler med riktig mottaker"]]);
-FIG.jtid = () => F.graf({ x: [0, 10], y: [0, 115], steg: 2, stegY: 25, h: 230, tallvis: false, xnavn: "tid", ynavn: "virkning", f: [{ f: x => 100 * Math.exp(-Math.pow((x - 1) / .35, 2)), farge: "rod", navn: "nerve", navnX: 1.22 }, { f: x => 80 * Math.exp(-Math.pow((x - 5.5) / 2.1, 2)), farge: "bla", navn: "hormon", navnX: 5.6 }] });
+FIG.jtid = () => F.graf({ x: [0, 10], y: [0, 115], steg: 2, stegY: 25, h: 230, tallvis: false, xnavn: "tid", ynavn: "virkning", f: [{ f: x => 100 * Math.exp(-Math.pow((x - 1) / .35, 2)), farge: "rod", navn: "nerve", navnX: 1.9 }, { f: x => 80 * Math.exp(-Math.pow((x - 5.5) / 2.1, 2)), farge: "bla", navn: "hormon", navnX: 5.6 }] });
 FIG.jhalv = () => F.graf({ x: [0, 20], y: [0, 200], steg: 5, stegY: 50, h: 230, xnavn: "", ynavn: "mg igjen etter 5, 10, 15 … timer", f: [{ f: x => 200 * Math.pow(.5, x / 5), farge: "oransje" }], punkt: [{ x: 5, y: 100 }, { x: 10, y: 50 }, { x: 15, y: 25 }] });
 FIG.jpas = () => F.tabell([["Stoffet …", "Virkning", "Eksempel"], ["**ligner**", "slår på mottakeren", "morfin, nikotin"], ["**blokkerer**", "stenger mottakeren", "koffein, betablokker"], ["**bremser ryddingen**", "signalet varer lenger", "mange rusmidler, noen medisiner"], ["**erstatter**", "gir det som mangler", "insulin"]]);
 lag({
@@ -605,7 +605,7 @@ lag({
     { t: "Forsvaret kan ta feil. Ved **allergi** reagerer det på noe ufarlig, som pollen. Ved en **autoimmun sykdom** går det løs på egne celler. Det skjer ved diabetes type 1 og leddgikt, og det er ingens skyld. Nobelprisen i medisin i 2025 gikk til dem som fant cellene som holder forsvaret i tømmene." },
     { t: "Antibiotika redder liv, men hver bruk gir bakterier som tåler medisinen, en fordel. Følg utvalget. **Husk:** *Bakterier er celler, virus er det ikke. Medfødt forsvar er raskt og likt for alt. Tilpasset forsvar er tregt først, men husker.*", f: F.bilde("resistens", { utforsk: true }) }
   ],
-  B: `1 # virus # arvestoff i en proteinkappe som må inn i en celle for å bli flere
+  B: `1 # virus # arvestoff i en kappe som må bruke en celle for å bli flere
 1 # bakterie # encellet organisme uten cellekjerne
 1 # antistoff # protein som fester seg til et bestemt antigen
 2 # antigen # kjennetegn på overflaten som forsvaret reagerer på
@@ -671,8 +671,8 @@ lag({
 4 # sett # at nye virus settes sammen # skjer når alle delene er laget` }],
   Q: `1 # Hva heter proteinene som fester seg til en bestemt inntrenger? # antistoffer # antigener|antibiotika|hormoner # Antigenet er kjennetegnet de fester seg til. # Det er kroppen som lager dem.
 1 # Hvorfor hjelper ikke antibiotika mot forkjølelse? # Forkjølelse skyldes virus # Medisinen er for svak|Forkjølelse er en allergi|Bakteriene gjemmer seg # Virus mangler delene som antibiotika angriper. # Er det bakterier eller virus? # qbv
-2 # Hvorfor blir et sår rødt og varmt? # Mer blod kommer med hvite blodceller # Blodet koker litt|Huden fryser|Bakteriene lager farge # Det heter betennelse og er et tegn på at forsvaret arbeider. # Hva fraktes med blodet?
-2 # Hvilken kurve viser **andre** gang man møter samme virus? # den som stiger tidligst og høyest # den som stiger sent|begge|ingen av dem # Hukommelsescellene er klare. # Når er kroppen best forberedt? # qtid
+2 # Hvorfor blir et sår rødt og varmt? # Mer blod kommer til stedet # Bakteriene lager varme og rød farge|Huden mangler oksygen|Såret har fått for mye luft # Det heter betennelse og er et tegn på at forsvaret arbeider. # Hva fraktes med blodet?
+2 # Hvilken kurve viser **andre** gang man møter samme virus? # den som stiger tidligst # den som stiger sent og lite|begge|ingen av dem # Hukommelsescellene er klare. # Når er kroppen best forberedt? # qtid
 2 # Hvor lenge tar det omtrent før det er mye antistoffer **første** gang? # en til to uker # noen minutter|en time|et år # Kroppen må finne og kopiere riktig B-celle. # Hvor lenge er du vanligvis syk? # qtid
 3 # Hvorfor kan man få **influensa** flere ganger? # Viruset endrer antigenene sine # Kroppen glemmer alltid etter en måned|Influensa er en bakterie|Antistoffer finnes bare om sommeren # De gamle antistoffene passer ikke lenger godt nok. Derfor lages det ny vaksine hvert år. # Hva må antistoffet passe til?
 3 # Hva er oppgaven til en **T-drepecelle**? # å ødelegge infiserte celler # å lage antistoffer|å spise bakterier|å frakte oksygen # Slik stopper den virusfabrikken. # Hva gjør man med en celle som lager virus? # qimm
@@ -690,12 +690,12 @@ lag({
     [1.3, 2, 5, r => { const t = r.hel(18, 36), m = SIM.bakterievekst.verdi({ temp: t, mat: "mye" }).m, d = Math.log(2) / m, lo = m * .93, hi = m * 1.07; return { type: "sim", sp: `Still inn temperaturen så bakteriene dobler seg omtrent hver **${d < 2 ? `${Math.round(d * 60)}. minutt` : `${tall(rund(d, 1))}. time`}**`.replace(/hver \*\*(\d+)\. minutt/, "hvert **$1. minutt") + ". La det være mye næring.", sim: "bakterievekst", start: { temp: r.av([4, 60]), mat: "mye" }, maal: { m: [lo, hi] }, riktige: { temp: t, mat: "mye" }, hint: "Prøv deg fram. Når går det fortest?", losning: `Omtrent ${t} °C. Bakterier som gjør oss syke, vokser fortest rundt 37 °C. I kjøleskapet går det svært sakte, og over 60 °C dør de fleste.` }; }],
     [1.2, 3, 5, (r, n) => { const m = r.av(["A", "B", "AB"].concat(n > 3 ? ["0"] : [])), alle = ["A", "B", "AB", "0"], ok = BLOD[m]; if (m === "AB") return { type: "valg", sp: "En pasient har blodtype **AB** og trenger røde blodceller. Hvilke blodtyper kan gis? (Vi ser bort fra Rh.)", svar: "alle fire", feil: ["bare AB", "bare 0", "A og B, men ikke 0"], hint: "Hvilke antistoffer har en som selv har både A og B på blodcellene?", losning: "Type AB har ingen antistoffer mot A eller B, og kan derfor få alle fire typene." }; return { type: "flervalg", sp: `En pasient har blodtype **${m === "0" ? "0 (null)" : m}** og trenger røde blodceller. Hvilke blodtyper kan gis? (Vi ser bort fra Rh.)`, riktige: ok, feil: alle.filter(x => !ok.includes(x)), hint: "Pasienten har antistoffer mot det antigenet som mangler på egne blodceller. Type 0 har ingen av antigenene.", losning: `${m === "0" ? "Type 0 har antistoffer mot både A og B" : `Type ${m} har antistoffer mot ${m === "A" ? "B" : "A"}`}. Riktig: ${og(ok)}.` }; }],
     [1.2, 2, 5, dataQ([
-      { n: [2, 5], hva: "Kroppstemperatur og antistoffer hos en person med en virusinfeksjon (tenkt eksempel).", x: ["Dag", ""], y: ["Antistoff", "(enheter)"], xs: [0, 4, 8, 12, 16, 20], ys: [0, 2, 15, 60, 72, 66], q: `2 # Når begynner mengden antistoff å stige **mest**? # mellom dag 8 og 12 # mellom dag 0 og 4|mellom dag 4 og 8|mellom dag 16 og 20 # Fra 15 til 60. # Finn det bratteste stykket.
+      { n: [2, 5], hva: "Mengden antistoffer hos en person med en virusinfeksjon (tenkt eksempel).", x: ["Dag", ""], y: ["Antistoff", "(enheter)"], xs: [0, 4, 8, 12, 16, 20], ys: [0, 2, 15, 60, 72, 66], q: `2 # Når begynner mengden antistoff å stige **mest**? # mellom dag 8 og 12 # mellom dag 0 og 4|mellom dag 4 og 8|mellom dag 16 og 20 # Fra 15 til 60. # Finn det bratteste stykket.
 3 # Personen ble frisk rundt dag 12. Hva passer det med? # at det da var nok antistoffer # at viruset ble gammelt av seg selv|at antistoffene var borte|at temperaturen i rommet falt # Før det måtte de medfødte linjene holde stand. # Hva skjer med kurven rett før?
 4 # Hvordan ville kurven sett ut **neste gang** samme virus kom? # brattere og tidligere # lavere og senere|helt flat|akkurat lik # Hukommelsescellene er alt på plass. # Hva er igjen i kroppen?
 5 # Hva mangler vi for å si at antistoffene **var årsaken** til at personen ble frisk? # sammenligning med noen uten antistoffer # flere farger på grafen|navnet på personen|en lengre x-akse # Én person og to ting som skjer samtidig, er ikke bevis. # Hvordan lager man en god sammenligning?` },
       { n: [2, 5], hva: "Bruk av antibiotika og andel resistente bakterier i seks land (tenkt eksempel).", x: ["Bruk", "(doser per 1000 innbyggere og dag)"], y: ["Resistente", "%"], xs: [8, 12, 15, 20, 26, 33], ys: [3, 7, 11, 19, 27, 38], sl: 1, regn: false, q: `2 # Hva er mønsteret? # Mer bruk henger sammen med mer resistens # Mer bruk henger sammen med mindre resistens|Det er ingen sammenheng|Alle land er like # Punktene stiger mot høyre. # Følg punktene.
-3 # Hvorfor kan det være slik? # De resistente får en fordel når de andre dør # Antibiotika lager nye virus|Folk får sterkere kropper|Bakterier lærer av hverandre på skolen # Det er naturlig utvalg. # Hvem overlever behandlingen?
+3 # Hvorfor kan det være slik? # De resistente får en fordel når de andre dør # Antibiotika lager nye virus|Kroppen venner seg til medisinen|Medisinen blir svakere av å lagres lenge # Det er naturlig utvalg. # Hvem overlever behandlingen?
 4 # Hva er en god grunn til å samarbeide **på tvers av land**? # Resistente bakterier følger med folk og varer # Alle land har samme regler fra før|Bakterier finnes bare i ett land|Det er billigst å gjøre ingenting # Ett land kan ikke løse det alene. # Stopper bakterier ved grensen?
 5 # Et land halverer bruken. Hva kan du **ikke** vite sikkert? # hvor fort resistensen går ned # at bruken er lavere enn før|at det var en sammenheng i dataene|at resistens er et problem # Resistente bakterier kan bli værende lenge selv om bruken går ned. # Viser grafen hva som skjer over tid?` }])]
   ],
@@ -704,5 +704,239 @@ Hvem lager antistoffer? # B-celler # røde blodceller|T-drepeceller|blodplater
 Virus er # ikke celler # små dyr|store bakterier|sopp
 Allergi er reaksjon på noe # ufarlig # farlig|egne celler|smittsomt
 Hva husker smitten? # hukommelsesceller # hudceller|røde blodceller|slim`
+});
+
+/* ============================== VAKSINER ============================== */
+FIG.yvak = () => F.bilde("vaksine", { navn: true });
+FIG.ytyper = () => F.tabell([["Type", "Hva er i sprøyta?", "Eksempel"], ["**svekket**", "levende, men svekket virus", "MMR"], ["**del**", "ett protein fra smitten", "HPV, hepatitt B"], ["**mRNA**", "en oppskrift på ett protein", "noen covid-19-vaksiner"]]);
+FIG.yflokk = v => { const bit = (x, y, f) => `<circle cx="${x}" cy="${y}" r="11" fill="${f}" stroke="#1d1a2f" stroke-width="1.6"/>`; let b = ""; for (let i = 0; i < 40; i++) { const x = 26 + (i % 10) * 34, y = 26 + Math.floor(i / 10) * 34, im = (i * 7 + 3) % 40 < v; b += bit(x, y, i === 12 ? "#e5484d" : im ? "#2f9e6e" : "#f2c14e"); } return `<svg viewBox="0 0 360 188" role="img" aria-label="40 personer som prikker" style="width:100%;max-width:360px">${b}<g font-size="13" font-weight="700" fill="currentColor"><circle cx="26" cy="172" r="7" fill="#2f9e6e"/><text x="38" y="177">immun</text><circle cx="112" cy="172" r="7" fill="#f2c14e"/><text x="124" y="177">ikke immun</text><circle cx="232" cy="172" r="7" fill="#e5484d"/><text x="244" y="177">smittet</text></g></svg>`; };
+FIG.ylav = () => FIG.yflokk(12);
+FIG.yhoy = () => FIG.yflokk(37);
+FIG.yr = () => F.graf({ x: [1, 18], y: [0, 100], steg: 3, stegY: 20, h: 240, xnavn: "", ynavn: "% som må være immune", f: [{ f: x => 100 * (1 - 1 / x), farge: "lilla" }], punkt: [{ x: 1.5, y: 33.3, navn: "influensa" }, { x: 6, y: 83.3, navn: "polio" }, { x: 15, y: 93.3, navn: "meslinger" }] });
+lag({
+  id: "nf10-vaksiner", kap: "Kropp og helse", navn: "Vaksiner og folkehelse", ikon: "💉", om: "Hvordan en vaksine trener forsvaret, og hvorfor min vaksine også beskytter deg.",
+  forklar: () => [
+    { t: "Kopper drepte rundt 300 millioner mennesker på 1900-tallet. I 1980 var sykdommen borte fra hele kloden. Det er den eneste menneskesykdommen vi har klart å utrydde, og det skjedde med **vaksine**." },
+    { t: "En vaksine viser forsvaret *antigenet* uten at du blir syk av smitten. B-cellene får øve i fred, og du får hukommelsesceller. Kommer den ekte smitten, er kroppen klar. Trykk på kurven og sammenlign med den røde stiplede.", f: F.bilde("vaksine", { utforsk: true }) },
+    { t: "Vaksiner lages på ulike måter, men målet er det samme. En **mRNA-vaksine** er en kort beskjed som cellene leser og så bryter ned etter kort tid. Den går *ikke* inn i cellekjernen og kan ikke endre DNA-et ditt.", f: FIG.ytyper() },
+    { t: "Hver prikk er en person, og den røde er smittet. Smitten sprer seg via de gule. **Hvem blir beskyttet på det andre bildet?** Også de få gule. Det heter **flokkimmunitet**. Slik beskytter vi babyer og kreftsyke som ikke kan ta alle vaksiner.", f: rad([[FIG.yflokk(12), "få er immune"], [FIG.yflokk(37), "de fleste er immune"]], 260) },
+    { t: "Hvor mange må være immune? Det kommer an på **R**: hvor mange én syk smitter når ingen er immune. For meslinger er R rundt 15. Da må 14 av 15 smitteveier stenges:", f: F.steg([["1-\\frac{1}{R}", "andelen som må være immune"], ["1-\\frac{1}{15}\\approx0,93", "93 %"]]) },
+    { t: "Ingen vaksine virker på alle, så målet for meslinger er at minst **95 %** får vaksinen. I Norge tilbyr barnevaksinasjonsprogrammet gratis vaksiner mot 12 sykdommer. Det er *frivillig*, og de aller fleste sier ja." },
+    { t: "**Bivirkninger finnes.** En sår arm, litt feber og en slapp dag er vanlig, og er tegn på at forsvaret øver. Alvorlige reaksjoner er svært sjeldne. Derfor sitter man 20 minutter og venter etterpå. Spørsmålet er alltid: *Hva er risikoen med vaksinen sammenlignet med risikoen uten?*" },
+    { t: "**En myte:** «Vaksiner gir autisme.» Den bygger på én undersøkelse av 12 barn fra 1998. Den viste seg å være uærlig, ble trukket tilbake, og legen mistet retten til å jobbe som lege. Undersøkelser av over en million barn har ikke funnet noen sammenheng." },
+    { t: "**Husk:** Vaksinen gir hukommelse uten sykdom. Når mange er immune, stopper smitten. WHO har regnet ut at vaksiner har reddet omtrent *154 millioner liv* på 50 år. Er du nervøs for sprøyter? Det er helt vanlig. Si fra til helsesykepleieren, for det finnes gode triks." }
+  ],
+  B: `1 # vaksine # trening for forsvaret uten at man blir syk av smitten
+1 # immun # beskyttet mot en bestemt smitte
+2 # flokkimmunitet # at smitten stopper fordi mange er immune
+2 # bivirkning # uønsket virkning av en medisin eller vaksine
+2 # epidemi # at en sykdom sprer seg til mange på kort tid
+3 # pandemi # epidemi som sprer seg over store deler av verden
+3 # mRNA-vaksine # kort oppskrift på ett protein fra smitten
+3 # vaksinasjonsdekning # andelen som har fått vaksinen
+4 # smittetall (R) # hvor mange én syk person smitter i snitt
+4 # utryddet # finnes ikke lenger noe sted i verden`,
+  P: `1 # Vaksiner trener immunforsvaret på forhånd # Vaksiner er medisin som gjør deg frisk når du er syk
+2 # Uvaksinerte kan bli beskyttet når nesten alle andre er immune # Min vaksine har bare betydning for meg
+2 # Å bli litt slapp etter en vaksine er vanlig # Blir du slapp etter en vaksine, har du fått sykdommen
+3 # mRNA brytes ned etter kort tid # mRNA-vaksiner endrer DNA-et
+3 # Store undersøkelser finner ingen sammenheng mellom MMR og autisme # Forskerne er uenige om MMR gir autisme
+4 # Jo mer smittsom sykdommen er, desto flere må være immune # Flokkimmunitet krever alltid halvparten immune
+5 # Noen vaksinerte blir syke, men risikoen deres er mye lavere # At noen vaksinerte blir syke, viser at vaksinen ikke virker`,
+  K: `1 # Hva skjer når du får en vaksine? # Du får vaksinen|Forsvaret oppdager antigenet|B-celler lager antistoffer|Hukommelsesceller blir igjen|Du er klar hvis smitten kommer # Det tar noen uker før beskyttelsen er god.
+2 # Ordne fra **minst** til **størst** utbredelse. # ett tilfelle|et utbrudd på en skole|en epidemi i landet|en pandemi # Ordene sier noe om hvor mange og hvor stort område.
+3 # Slik virker en mRNA-vaksine. # mRNA kommer inn i cellen|Cellen leser oppskriften|Cellen lager proteinet|Forsvaret reagerer på proteinet|mRNA-et brytes ned # Alt skjer utenfor cellekjernen.
+4 # Slik blir en ny vaksine godkjent. # prøves i laboratoriet|prøves på noen få friske frivillige|prøves på tusenvis med kontrollgruppe|myndighetene vurderer alle data|bivirkninger følges også etterpå # Er nytten ikke større enn risikoen, blir den ikke godkjent.`,
+  Y: `2 # En vaksine gir deg [antigener|antibiotika|blodceller] så kroppen selv lager [antistoffer|virus]. # Slik får du hukommelse uten å bli syk.
+3 # Når nesten alle er immune, finner smitten [få|mange] nye. Det kalles [flokkimmunitet|resistens|allergi]. # Det beskytter dem som ikke kan ta vaksinen.
+4 # Smitter én syk fire andre, må minst [75|25|50] % være immune. Smitter én syk ti, må minst [90|10|60] % være det. # $1-\\frac14=0,75$ og $1-\\frac1{10}=0,9$.
+5 # En god vaksinestudie har en [kontrollgruppe|publikumsgruppe] og [trekker lodd|lar folk velge selv] om hvem som får vaksinen. # Da er gruppene like i alt annet enn vaksinen.`,
+  S: [
+    { n: [1, 3], sp: "**Vaksine** eller **antibiotika**?", k: ["Vaksine", "Antibiotika"], t: `0 # brukes før man blir smittet
+0 # gir hukommelsesceller
+0 # kan stoppe en virussykdom
+0 # beskytter også andre når mange tar den
+1 # brukes når man er syk av bakterier
+1 # dreper bakterier
+1 # kan gjøre at resistente bakterier blir vanligere
+1 # virker bare så lenge du tar den`, hint: "Er det trening på forhånd eller hjelp i kampen?" },
+    { n: [2, 5], sp: "Er dette en **god** kilde om vaksiner?", k: ["God kilde", "Bør sjekkes"], t: `0 # Folkehelseinstituttet (FHI)
+0 # en stor studie med kontrollgruppe
+0 # helsesykepleieren
+0 # Verdens helseorganisasjon (WHO)
+1 # en anonym video med dramatisk musikk
+1 # en nettbutikk som selger «vaksinerens»
+1 # et skjermbilde uten avsender
+1 # én persons historie i et kommentarfelt`, hint: "Vet du hvem det er, hva de bygger på, og om de tjener på at du tror det?" },
+    { n: [3, 5], sp: "Er argumentet om **egen kropp** eller om **fellesskapet**?", k: ["Den enkelte", "Fellesskapet"], t: `0 # Jeg vil bestemme selv hva jeg tar
+0 # Jeg har hatt en allergisk reaksjon før
+0 # Jeg vil ikke bli syk på ferien
+1 # Babyer er for små til å få alle vaksinene
+1 # Sykehusene kan bli fulle i en epidemi
+1 # Sykdommen kan bli helt borte hvis nesten alle er med`, hint: "Hvem er det som får fordelen eller ulempen?" }
+  ],
+  I: [{ b: "vaksine", n: [1, 5], sp: "Hva er markert på kurven?", d: `1 # dose1 # den første dosen # viser forsvaret antigenet for første gang
+1 # smitte # tidspunktet for smitte # er når det ekte viruset kommer
+2 # svar1 # det første svaret # kommer sent og er ganske svakt
+2 # svar2 # svaret på den andre dosen # er sterkere fordi hukommelsescellene er med
+3 # svar3 # svaret på den ekte smitten # kommer så raskt at du kanskje ikke merker det
+3 # uten # kurven uten vaksine # stiger for sent til å hindre sykdom` }],
+  Q: `1 # Hva er i en vaksine? # noe forsvaret kan øve på # antibiotika som dreper smitten|røde blodceller fra andre|vitaminer som gir mer energi # Forsvaret trenger bare å se kjennetegnet, antigenet. # Hva må forsvaret lære å kjenne igjen?
+1 # Når bør man få en vaksine? # før man blir smittet # når man er på sitt sykeste|etter at man er frisk igjen|bare om sommeren # Forsvaret trenger noen uker på å bygge opp beskyttelsen. # Når øver et lag: før eller etter kampen?
+1 # Hvilken sykdom er helt utryddet blant mennesker? # kopper # influensa|meslinger|klamydia # WHO erklærte den utryddet i 1980. # Det skjedde i 1980.
+2 # Hvorfor får man ofte **flere doser**? # Svaret blir sterkere og varer lenger # Den første dosen er bare vann|Kroppen glemmer navnet på viruset|Én sprøyte er for liten til å måles # Hukommelsescellene fra første dose blir aktivert på nytt. # Sammenlign de to første toppene. # yvak
+2 # Hvilket bilde er dette: høy eller lav vaksinasjonsdekning? # lav # høy|umulig å se|alle er vaksinert # Bare 12 av 40 er immune, så smitten har mange veier. # Er det flest grønne eller gule? # ylav
+2 # Hvordan kan en baby som er for liten til å få MMR, være beskyttet mot meslinger? # Nesten alle rundt er immune # Babyer kan ikke få meslinger|Babyen har sterkere forsvar enn voksne|Mange babyer bruker munnbind # Dette er flokkimmunitet. # Hvem kan smitte babyen? # yhoy
+2 # Du blir litt slapp dagen etter en vaksine. Hva er den vanligste grunnen? # Forsvaret ditt arbeider # Du har fått sykdommen|Vaksinen var for gammel|Du er resistent # Det går vanligvis over på en dag eller to. # Hva er det kroppen øver på?
+3 # Hvorfor trengs det høyere vaksinasjonsdekning mot **meslinger** enn mot influensa? # Meslinger smitter mye lettere # Meslinger er en bakterie|Influensa er alltid ufarlig|Meslingvaksinen virker dårligst # Én med meslinger smitter rundt 15 uvaksinerte, én med influensa omtrent 1–2. # Hvor høyt opp ligger punktene? # yr
+3 # Hvorfor kan ikke en mRNA-vaksine endre arvestoffet ditt? # Den når ikke cellekjernen og brytes ned # Den er laget av antibiotika|Den er for tung til å bevege seg|Kroppen har ikke DNA i armen # DNA-et ligger i cellekjernen. mRNA leses utenfor og forsvinner. # Hvor ligger DNA-et?
+3 # HPV-vaksinen gis både til gutter og jenter i 7. klasse. Hvorfor begge? # Alle kan få og smitte viruset # Gutter har ikke immunforsvar mot virus|Det er en feil i programmet|Gutter kan få livmorhalskreft # HPV kan gi kreft også i svelget, for eksempel. Blant vaksinerte unge kvinner i Norge er virustypene i vaksinen nesten borte (FHI, 2026). # Hvem kan bære viruset?
+3 # Hvorfor har vi **ikke** utryddet influensa? # Viruset endrer seg og finnes også hos dyr # Vaksinen virker bare på barn|Ingen har prøvd å lage vaksine|Influensa er en allergi # Kopper fantes bare hos mennesker og endret seg lite. # Hva var enklere med kopper?
+4 # I en studie var det 12 barn og ingen kontrollgruppe. Hvorfor er det et **svakt** grunnlag? # Det kan være tilfeldig # Det er for mange barn|Barna var for unge til å telles|Kontrollgrupper er forbudt # Symptomer på autisme blir ofte oppdaget i samme alder som MMR gis. Uten sammenligning kan man tro at det ene fører til det andre. # Hva mangler det å sammenligne med?
+4 # Hvorfor blir nye vaksiner fulgt **etter** at de er godkjent? # For å fange opp svært sjeldne bivirkninger # Fordi de aldri er testet på mennesker før|For at de skal bli dyrere|Loven krever at alle blir syke først # Rammer noe 1 av 100 000, vil det ofte ikke vises blant 30 000 forsøkspersoner. # Hvor mange er med i studien, og hvor mange får vaksinen etterpå?
+4 # Når få er syke, kan noen begynne å si nei til vaksinen. Hvorfor er det et **problem**? # Smitten kan komme tilbake # Sykdommen er borte for alltid|Vaksinen blir farligere|Legene får for lite å gjøre # Vi glemmer hva sykdommen gjør når vi ikke ser den. Det har skjedd med meslinger i flere land. # Hva holdt smitten borte?
+5 # I en by er 90 % vaksinert. Av de syke er **halvparten** vaksinert. Hva betyr det? # Vaksinen kan likevel virke svært godt # Vaksinen har ingen virkning|Vaksinen gjør folk syke|Tallene må være feil # Av 1000 er 900 vaksinert og 100 ikke. Blir 10 fra hver gruppe syke, er risikoen 1,1 % mot 10 %. # Sammenlign andelen syke i hver gruppe, ikke antallet.
+5 # Skal vaksiner være påbudt? Hvilket utsagn er et **verdiargument**? # Folk har rett til å bestemme over egen kropp # MMR beskytter godt mot meslinger|Dekningen er rundt 95 %|Meslinger smitter gjennom lufta # Noen land har påbud, Norge har frivillig vaksinasjon og høy tillit. Hvor grensen skal gå, er politikk. # Hvilket av dem kan ikke måles?
+5 # En nettside sier: «97 av de 100 som ble syke, hadde spist brød.» Hva ligner dette på? # En påstand uten sammenligningsgruppe # Et godt eksperiment|En vaksinestudie med loddtrekning|Et bevis på at brød smitter # Nesten alle spiser brød, også de friske. Samme feil blir ofte gjort om vaksiner. # Hvor mange av de friske hadde spist brød?`,
+  X: [
+    [1.6, 2, 5, (r, n) => { const R = n < 4 ? r.av([2, 4, 5, 10, 20]) : r.av([1.5, 2.5, 3, 6, 8, 12, 15, 18]), v = rund(100 * (1 - 1 / R), 0); if (r.sjanse(.65)) return rt({ sp: `Én syk smitter i snitt **${tall(R)}** andre når ingen er immune.\n\nHvor mange prosent må minst være immune for at smitten skal stoppe? Rund av til hele prosent.`, svar: v, enhet: "%", tol: 1, l: [[`1-\\frac{1}{${tall(R)}}`, "flokkimmunitet"], [`1-${tall(rund(1 / R, 3))}=${tall(rund(1 - 1 / R, 3))}`, `omtrent ${v} %`]], t: "Når andelen er nådd, smitter hver syk færre enn én ny.", hint: "Regn ut 1 delt på smittetallet, og trekk fra 1." }); const p = r.av([20, 40, 50, 60, 75, 80, 90]), ny = rund(R * (1 - p / 100), 2); return rt({ sp: `Én syk smitter i snitt **${tall(R)}** andre når ingen er immune. Nå er **${p} %** immune.\n\nHvor mange smitter én syk da i snitt?`, svar: ny, enhet: "personer", tol: .06, l: [[`1-${tall(p / 100)}=${tall(rund(1 - p / 100, 2))}`, "andelen som kan smittes"], [`${tall(R)}\\cdot${tall(rund(1 - p / 100, 2))}=${tall(ny)}`, ny < 1 ? "under 1: smitten dør ut" : ny > 1 ? "over 1: smitten sprer seg" : "akkurat 1: like mange nye som før"]], t: "Grensen går ved 1.", hint: "Finn andelen som ikke er immune først." }); }],
+    [1.3, 3, 5, (r, n) => { const u = r.av([20, 40, 50, 80, 100, 200]), e = r.av([50, 60, 70, 75, 80, 90, 95]), v = u * (100 - e) / 100; return rt({ sp: `I en studie er gruppene like store. **${u}** ble syke uten vaksine og **${tall(v)}** med vaksine.\n\nHvor mange prosent færre ble syke i vaksinegruppen? (Det er vaksinens effekt.)`, svar: e, enhet: "%", tol: .5, l: [[`${u}-${tall(v)}=${tall(u - v)}`, "færre syke"], [`\\frac{${tall(u - v)}}{${u}}=${tall(e / 100)}`, `${e} %`]], t: "Del nedgangen på antallet uten vaksine.", hint: "Hvor mange tilfeller ble hindret?" }); }],
+    [1, 1, 3, r => { const N = r.av([200, 400, 500, 800, 1000, 1200]), p = r.av([80, 85, 90, 95, 96]), k = r.sjanse(.5); return rt({ sp: `På en skole med **${N} elever** er **${p} %** vaksinert mot meslinger.\n\nHvor mange elever er ${k ? "vaksinert" : "**ikke** vaksinert"}?`, svar: k ? N * p / 100 : N * (100 - p) / 100, enhet: "elever", tol: 0, l: k ? [[`${tall(p / 100)}\\cdot${N}=${tall(N * p / 100)}`, "vaksinerte"]] : [[`100-${p}=${100 - p}`, "prosent"], [`${tall((100 - p) / 100)}\\cdot${N}=${tall(N * (100 - p) / 100)}`, "ikke vaksinert"]], t: p >= 95 ? "Skolen når målet på 95 %." : "Skolen er under målet på 95 %.", hint: "Gjør prosenten om til desimaltall." }); }],
+    [.9, 4, 5, (r, n) => { const V = r.av([800, 900, 950]), U = 1000 - V, a = r.av([1, 2]), b = r.av([10, 20, 30]), sv = V * a / 100, su = U * b / 100; if (sv !== Math.round(sv) || su !== Math.round(su)) return rt({ sp: `Av 900 vaksinerte ble **9** syke. Av 100 uvaksinerte ble **20** syke.\n\nHvor mange ganger så stor var risikoen uten vaksine?`, svar: 20, enhet: "ganger", tol: .1, l: [["9:900=0,01", "risiko med vaksine"], ["20:100=0,2", "risiko uten"], ["0,2:0,01=20", "ganger"]], t: "Sammenlign andelene, ikke antallet.", hint: "Regn ut andelen syke i hver gruppe først." }); return rt({ sp: `Av **${V}** vaksinerte ble **${sv}** syke. Av **${U}** uvaksinerte ble **${su}** syke.\n\nHvor mange ganger så stor var risikoen uten vaksine?`, svar: b / a, enhet: "ganger", tol: .1, l: [[`${sv}:${V}=${tall(a / 100)}`, "risiko med vaksine"], [`${su}:${U}=${tall(b / 100)}`, "risiko uten"], [`${tall(b / 100)}:${tall(a / 100)}=${tall(b / a)}`, "ganger"]], t: "Sammenlign andelene, ikke antallet.", hint: "Regn ut andelen syke i hver gruppe først." }); }],
+    [1.2, 2, 5, dataQ([
+      { n: [2, 5], hva: "Antall syke per år i et land. Vaksinen ble innført i 1970 (tenkt eksempel).", x: ["År", ""], y: ["Syke", ""], xs: [1960, 1965, 1970, 1975, 1980, 1990], ys: [21000, 19500, 20400, 6200, 900, 40], regn: false, q: `2 # Når var det **færrest** syke? # i 1990 # i 1960|i 1970|i 1980 # Da var det bare 40. # Finn det laveste punktet.
+3 # Omtrent hvor mye gikk antallet ned fra 1970 til 1975? # med rundt 70 % # med rundt 30 %|med rundt 50 %|med rundt 95 % # $6200:20\\,400\\approx0,30$, så 30 % var igjen. # Hvor stor del var igjen?
+4 # Hvorfor tar det **flere år** før nesten ingen blir syke? # Det tar tid før nok folk er immune # Vaksinen må lagres lenge først|Viruset blir trøtt av å smitte|Sykdommen smitter bare om vinteren # Først vaksineres de yngste, og mange er fortsatt mottakelige. # Når får hele befolkningen flokkimmunitet?
+5 # Før 1970 svingte tallene litt. Hvorfor styrker det likevel at **vaksinen** var årsaken? # Fallet er mye større enn svingningene før # Svingningene viser at alt er tilfeldig|Tallene før 1970 er feil|Det var like mange syke hele tida # Man bør også se om andre land fikk samme fall da de startet med vaksinen. # Sammenlign størrelsen på endringene.` },
+      { n: [3, 5], hva: "Vaksinasjonsdekning og største utbrudd av meslinger i fem byer (tenkt eksempel).", x: ["Dekning", "%"], y: ["Smittede", ""], xs: [80, 85, 90, 94, 97], ys: [240, 170, 85, 22, 2], sl: 1, regn: false, q: `3 # Hva er mønsteret? # Høyere dekning, mindre utbrudd # Høyere dekning, større utbrudd|Dekningen har ingen betydning|Alle utbrudd er like store # Punktene synker. # Følg punktene mot høyre.
+4 # Hvor er forskjellen **størst**? # mellom 85 og 90 % # mellom 80 og 85 %|mellom 90 og 94 %|mellom 94 og 97 % # Der faller antallet med 85. # Trekk fra hverandre to og to.
+5 # Hvorfor kan man få utbrudd i en by der **snittet** er 94 %? # Uvaksinerte kan være samlet på ett sted # 94 % er langt over grensen for alle sykdommer|Snittet er alltid feil|Vaksinen virker bare på landet # Et gjennomsnitt skjuler forskjeller. Smitten finner gruppene der få er immune. # Hva kan et gjennomsnitt skjule?` }])]
+  ],
+  rask: `Utryddet i 1980 # kopper # polio|meslinger|influensa
+Hva gir en vaksine kroppen? # hukommelse # antibiotika|vitaminer|virus som gjør syk
+Mål for dekning mot meslinger # 95 % # 50 %|75 %|80 %
+Smittetall 2 krever immune # 50 % # 20 %|75 %|95 %
+Smittetall 10 krever immune # 90 % # 10 %|50 %|99 %
+mRNA havner ikke i # cellekjernen # armen|cellen|blodet`
+});
+
+/* ============================== SENDER OG MOTTAKER: BYGG DITT EGET SYSTEM ============================== */
+/* 8. og 9. trinn har radio, mobilnett, digitalisering, modulasjon og bit/byte. Her: fart, bølgelengde, feilsjekk, kryptering, forsinkelse og å planlegge et system selv. */
+FIG.zkjede = () => F.flyt(["Sensor måler", "Koder lager 0 og 1", "Sender", "Mottaker sjekker feil", "Programmet bestemmer", "Noe skjer"]);
+FIG.zpar = () => F.tabell([["", "Bit", "Kontrollbit", "Antall enere"], ["**sendt**", "1 0 1 1 0 0 1", "0", "4 (partall ✓)"], ["**mottatt**", "1 0 0 1 0 0 1", "0", "3 (oddetall ✗)"]]);
+FIG.zvalg = () => F.tabell([["Teknologi", "Rekkevidde", "Bruker strøm"], ["Blåtann", "ca. 10 m", "lite"], ["trådløst nett", "ca. 50 m", "mye"], ["LoRa", "flere km", "svært lite"], ["mobilnett", "der det er dekning", "mye"], ["fiber", "svært langt", "middels"]]);
+FIG.zsteg = () => F.steg([["\\lambda=\\frac{v}{f}", "bølgelengden er farten delt på frekvensen"], ["\\frac{300\\,000\\,000}{100\\,000\\,000}=3", "FM-radio på 100 MHz: 3 m"], ["\\frac{300\\,000\\,000}{2\\,400\\,000\\,000}=0,125", "trådløst nett på 2,4 GHz: 12,5 cm"]]);
+FIG.ztid = () => F.steg([["60\\text{ MB}\\cdot8=480\\text{ Mbit}", "gjør byte om til bit"], ["\\frac{480}{40}=12", "del på farten: 12 sekunder"]]);
+const paritet = (r, len) => { const b = Array.from({ length: len }, () => r.hel(0, 1)); return { b, sum: b.reduce((a, c) => a + c, 0) }; };
+const ALFA = "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ", flytt = (o, k) => [...o].map(c => ALFA[(ALFA.indexOf(c) + k + 29) % 29]).join("");
+lag({
+  id: "nf10-signalteknologi", kap: "Teknologi", navn: "Lag et system som sender og mottar", ikon: "📡", om: "Hvor fort, hvor langt, hvor sikkert? Planlegg ditt eget system.",
+  forklar: () => [
+    { t: "Et drivhus ligger 2 km fra nærmeste hus. Blir det for kaldt en natt, dør plantene. Hvordan kan drivhuset *selv* si fra? Til slutt i denne leksjonen kan du tegne hele løsningen." },
+    { t: "Alle slike systemer er kjeder. En **sensor** måler, målingen blir **kodet** til 0 og 1, en **sender** sender, en **mottaker** tar imot, og et **program** bestemmer hva som skal skje. Er ett ledd for svakt, stopper hele kjeden.", f: FIG.zkjede() },
+    { t: "Trådløse signaler er elektromagnetiske bølger, samme slags bølger som lys. De går med lysfarten: 300 000 km i sekundet. Trykk deg gjennom spekteret. *Hvor finner du radiobølgene?*", f: F.bilde("emspekter", { utforsk: true }) },
+    { t: "Farten $v$, frekvensen $f$ og bølgelengden $\\lambda$ henger sammen. Lave frekvenser gir lange bølger, som kommer lettere rundt hus og fjell. Høye frekvenser kan frakte **mer data**, men stoppes lettere av vegger.", f: FIG.zsteg() },
+    { t: "**Hvor lang tid tar det?** Filer måles i byte (B), men nettfart i *bit* per sekund. Glemmer du at 1 byte er 8 bit, blir svaret åtte ganger for lite. Slik tar det å sende 60 MB med 40 Mbit/s:", f: FIG.ztid() },
+    { t: "**Hva om det blir feil på veien?** Senderen legger til en *kontrollbit* så antall enere blir et partall. Mottakeren teller. Er det et oddetall, har noe gått galt, og den ber om å få meldingen på nytt. *Hva skjer hvis to bit blir feil?* Da oppdages det ikke, så ekte systemer bruker flere kontrollbit.", f: FIG.zpar() },
+    { t: "**Hvem kan lytte?** Radiobølger går i alle retninger, så hvem som helst med en mottaker kan fange dem. Derfor blir meldingene **kryptert**: gjort om med en hemmelig *nøkkel*. Med nøkkelen «flytt 3 fram» blir SOL til VRO. Ekte nøkler er så lange at ingen rekker å prøve alle." },
+    { t: "Valg av teknologi er et valg mellom **rekkevidde**, **datamengde** og **strøm**. Du får sjelden det beste av alle tre. En temperatur er bare noen få byte, så drivhuset trenger rekkevidde og lavt strømforbruk. *Hvilken ville du valgt?*", f: FIG.zvalg() },
+    { t: "**Løsningen:** temperatursensor → liten datamaskin → LoRa-sender → mottaker i huset → alarm under 3 °C. Så *tester* du: Hva skjer hvis batteriet går tomt? Da bør mottakeren varsle når den **ikke** hører noe. Husk: *Et godt system sier fra også når det selv svikter.*" }
+  ],
+  B: `1 # sender # gjør informasjon om til et signal
+1 # mottaker # gjør signalet om til informasjon igjen
+1 # sensor # måler noe i omgivelsene
+2 # kryptering # å gjøre en melding uleselig uten nøkkelen
+2 # frekvens # antall svingninger i sekundet
+2 # bølgelengde # avstanden fra bølgetopp til bølgetopp
+3 # kontrollbit # ekstra bit som avslører feil
+3 # forsinkelse # tida fra signalet sendes til det er framme
+3 # båndbredde # hvor mye data som kan sendes per sekund
+4 # komprimering # å gjøre en fil mindre før den sendes`,
+  P: `1 # Trådløse signaler går med lysfarten # Trådløse signaler går med lydfarten
+2 # 1 byte er 8 bit # 1 byte er 10 bit
+2 # Radiobølger kan fanges opp av alle med en mottaker # Radiobølger går bare rett til den som skal ha dem
+3 # Høy frekvens gir kort bølgelengde # Høy frekvens gir lang bølgelengde
+3 # Én kontrollbit oppdager én feil # Én kontrollbit retter alle feil
+4 # Lav frekvens rekker ofte lenger enn høy # Høy frekvens går lettest gjennom vegger
+5 # En lang nøkkel er sikrere enn en hemmelig metode # Kryptering er trygt så lenge ingen vet hvordan metoden virker`,
+  K: `1 # Ordne leddene i et system som varsler frost. # sensoren måler temperaturen|målingen blir til 0 og 1|senderen sender signalet|mottakeren tar imot|alarmen går # Hele kjeden må virke.
+2 # Ordne bølgene fra **lengst** til **kortest** bølgelengde. # radiobølger|mikrobølger|infrarødt lys|synlig lys|røntgenstråler # Kort bølgelengde betyr høy frekvens.
+3 # Slik sender du en hemmelig melding. # skriv meldingen|krypter den med nøkkelen|send den|ta imot den|bruk nøkkelen til å lese den # Den som lytter på veien, ser bare den krypterte utgaven.
+4 # Slik utvikler du et teknologisk system. # finn behovet|sett krav til løsningen|lag et første forsøk|test og mål|forbedre og test på nytt # Ingen systemer blir gode på første forsøk.`,
+  Y: `2 # Skal du regne ut nedlastingstida, må du først gjøre [byte|meter|hertz] om til [bit|sekunder] ved å gange med [8|10|2]. # Nettfart oppgis i bit per sekund.
+3 # Øker frekvensen, blir bølgelengden [kortere|lengre], og signalet kan frakte [mer|mindre] data. # Til gjengjeld stoppes det lettere.
+3 # Med partallsregelen skal antall enere være et [partall|oddetall|primtall]. Får mottakeren et oddetall, vet den at noe er [feil|riktig]. # Den vet ikke hvilken bit det gjelder.
+5 # Et varslingssystem bør gi alarm når signalet [mangler|er sterkt], for da kan [batteriet være tomt|alt være bra]. # Stillhet er også informasjon.`,
+  S: [
+    { n: [1, 3], sp: "Hører dette til **senderen** eller **mottakeren**?", k: ["Sender", "Mottaker"], t: `0 # mikrofonen i et studio
+0 # fjernkontrollen
+0 # satellitten i GPS
+0 # sensoren i drivhuset med antenne
+1 # radioen på kjøkkenet
+1 # TV-en når du bytter kanal
+1 # telefonen når den finner posisjonen
+1 # alarmen i huset`, hint: "Hvem lager signalet, og hvem fanger det opp?" },
+    { n: [2, 5], sp: "Hva er viktigst for dette systemet?", k: ["Lang rekkevidde", "Mye data", "Lite strøm"], t: `0 # en nødpeilesender på en fjelltur
+0 # et værskip midt på havet
+1 # en videosamtale
+1 # et spill som strømmes i høy kvalitet
+2 # en sensor som skal gå i ti år på ett batteri
+2 # en brikke festet til en liten fugl`, hint: "Hva ville gjort at systemet ikke kunne brukes i det hele tatt?" },
+    { n: [3, 5], sp: "Hvilket problem løser dette?", k: ["Feil på veien", "Noen lytter", "For mye data"], t: `0 # kontrollbit
+0 # å sende meldingen på nytt
+0 # å sende hver bit tre ganger
+1 # kryptering
+1 # en lang, hemmelig nøkkel
+2 # komprimering
+2 # å sende lavere bildekvalitet`, hint: "Handler det om at det blir galt, at det blir avslørt, eller at det tar for lang tid?" }
+  ],
+  I: [{ b: "emspekter", n: [1, 4], sp: "Hvilken del av spekteret er markert?", d: `1 # radio # radiobølgene # brukes til radio, nødnett og mobil
+1 # synlig # det synlige lyset # brukes i fiberkabler sammen med infrarødt
+2 # infra # det infrarøde lyset # brukes i mange fjernkontroller
+2 # mikro # mikrobølgene # brukes til trådløst nett og satellitter
+3 # uv # det ultrafiolette lyset # har litt kortere bølger enn fiolett lys
+3 # rontgen # røntgenstrålene # brukes til å se gjennom kroppen` },
+    { b: "robot", n: [2, 5], sp: "Hvilken del av systemet er markert?", d: `2 # avstand # avstandssensoren # sender ut et signal og måler tida til ekkoet
+2 # prosessor # prosessoren # kjører programmet som bestemmer
+3 # motor # motoren # gjør bestemmelsen om til bevegelse
+3 # batteri # batteriet # gir energi til alle de andre delene
+4 # linje # linjesensoren # måler hvor mye lys gulvet sender tilbake` }],
+  Q: `1 # Hva gjør en **mottaker**? # gjør signalet om til noe vi kan bruke # måler temperaturen ute i drivhuset|lager nye radiobølger av strøm|lagrer energi til natta # Senderen gjør det motsatte. # Hvilken vei går signalet?
+1 # Hvor fort går et radiosignal i lufta? # omtrent 300 000 km/s # omtrent 340 m/s|omtrent 100 km/t|omtrent 3000 km/s # Det er lysfarten. 340 m/s er lydfarten. # Hva slags bølger er det?
+1 # Hvilken del av systemet **merker** at det blir kaldt? # sensoren # senderen|mottakeren|alarmen # Den gjør temperaturen om til et elektrisk signal. # Hva er det første leddet? # zkjede
+2 # Hvorfor blir trådløse meldinger **kryptert**? # Andre kan fange opp signalet # Signalet går fortere da|Batteriet varer lenger|Lyden blir bedre # Radiobølger sprer seg i mange retninger. # Hvor går bølgene?
+2 # Du skal måle temperaturen i et drivhus 2 km unna, uten strømnett. Hvilken teknologi passer **best**? # LoRa # Blåtann|trådløst nett|fiber # Den rekker flere kilometer og bruker svært lite strøm. # Se på rekkevidde og strøm. # zvalg
+2 # Hvorfor trenger ikke en temperatursensor stor båndbredde? # En måling er bare noen få byte # Temperatur kan ikke sendes trådløst|Den sender bare om sommeren|Den bruker lydbølger # En video er mange millioner ganger større. # Hvor mye informasjon er «4,5 °C»?
+2 # Hvorfor er det lurt å **komprimere** et bilde før det sendes? # Det tar kortere tid # Det blir mer hemmelig|Det får flere farger|Det får færre feil # Færre bit skal gjennom. For mye komprimering gir dårligere bilde. # Hva skjer med antall bit?
+3 # Hva kan mottakeren si om meldingen nederst i tabellen? # Minst én bit er feil # Alt er riktig|Akkurat bit nummer 3 er feil|Meldingen er kryptert # Den ser at antall enere er et oddetall, men ikke hvilken bit som er feil. # Tell enerne. # zpar
+3 # Hvorfor når mobilnett på 700 MHz lenger enn på 3,6 GHz? # Lange bølger bøyer seg lettere rundt hindringer # Lange bølger går fortere|Lave frekvenser har mer data|Mobilen er større # Begge går like fort. Høy frekvens gir mer data over kort avstand. # Hva skjer med bølgelengden når frekvensen er lav?
+3 # Appen sier «100 Mbit/s». En venn tror da at 100 MB lastes ned på ett sekund. Hva er **feil**? # MB er byte og Mbit er bit # MB finnes ikke|Farten gjelder bare om natta|Mbit er større enn MB # Det tar omtrent 8 sekunder. # Hva er forskjellen på stor B og liten b?
+3 # En robotstøvsuger måler avstand ved å sende ut et signal og vente på ekkoet. Hvorfor må tida **deles på to**? # Signalet går både fram og tilbake # Det er to sensorer|Lyden går halvparten så fort inne|Den runder av # Det samme gjelder ekkolodd og radar. # Tegn veien signalet går.
+4 # En fjernstyrt robot på månen svarer 2,6 sekunder etter at du gir ordre. Hvorfor? # Signalet må fram og tilbake # Roboten tenker sakte|Radiobølger går saktere i vakuum|Det er støy på linja # Månen er omtrent 384 000 km unna, så det tar 1,3 s hver vei. # Hvor langt er det til månen?
+4 # Et system har **én** kontrollbit. Når blir en feil **ikke** oppdaget? # når to bit blir feil # når den første biten er feil|når alle bit er riktige|når kontrollbiten er 1 # To feil opphever hverandre, for antall enere er fortsatt et partall. # Prøv å bytte to tall i eksempelet. # zpar
+4 # Hvorfor går mesteparten av internett mellom verdensdeler i **kabler** på havbunnen og ikke via satellitt? # Fiber har mye større kapasitet # Satellitter kan ikke sende data|Kabler er billigere enn alt annet|Radiobølger stopper over hav # Satellitter er viktige der det ikke finnes kabler. # Hva kan frakte mest per sekund?
+4 # Et drivhus sender målinger hvert minutt. Mottakeren har ikke hørt noe på en time. Hva bør den gjøre? # gi alarm om at signalet mangler # anta at alt er bra|slette alle målingene|gjenta den siste målingen som ny # Batteriet kan være tomt, eller senderen ødelagt. # Vet du noe om temperaturen nå?
+5 # Et politisk spørsmål: Skal politiet kunne lese krypterte meldinger? Hva er et argument **mot**? # En bakdør kan også misbrukes av andre # Kriminelle bruker også telefoner|Meldinger kan være bevis|Alvorlige saker må oppklares # De tre andre er argumenter for. Dette er et valg mellom sikkerhet og personvern, og folk er uenige. # Hvilket svar viser en ulempe?
+5 # Å sende hver bit **tre ganger** gjør at mottakeren kan *rette* én feil. Hva koster det? # tre ganger så mye data # signalet går tre ganger så sakte|nøkkelen blir kortere|frekvensen blir lavere # Kommer det 1 0 1, velger mottakeren 1, for det er flest av dem. # Hvor mange bit må sendes?
+5 # En sender bruker 0,1 W når den sender og nesten ingenting ellers. Hva gir **lengst** batteritid? # sende sjeldnere og kortere # sende hele tida, men svakere signal|sende større filer|bruke en lengre nøkkel # Energien er effekt ganger tid: $E=P\\cdot t$. # Hva avgjør hvor mye energi som brukes?`,
+  X: [
+    [1.5, 2, 5, (r, n) => { const M = r.av(n < 4 ? [5, 10, 20, 25, 50] : [15, 45, 60, 120, 350, 750]), v = r.av([10, 20, 40, 50, 80, 100, 200]), t = rund(M * 8 / v, 1); return rt({ sp: `En fil er på **${M} MB**. Nettfarten er **${v} Mbit/s**.\n\nHvor mange sekunder tar det å sende den?`, svar: rund(M * 8 / v, 3), enhet: "s", tol: .11, l: [[`${M}\\cdot8=${tall(M * 8)}`, "Mbit"], [`\\frac{${tall(M * 8)}}{${v}}${rund(M * 8 / v, 1) === M * 8 / v ? "=" : "\\approx"}${tall(t)}`, "sekunder"]], t: "Husk at B er byte og b er bit.", hint: "Gjør megabyte om til megabit først (gang med 8)." }); }],
+    [1.4, 2, 5, r => { const [hva, f, navn] = r.av([["FM-radio", 100, "MHz"], ["FM-radio", 90, "MHz"], ["DAB-radio", 200, "MHz"], ["mobilnett", 700, "MHz"], ["mobilnett", 800, "MHz"], ["mobilnett", 900, "MHz"], ["mobilnett", 1.8, "GHz"], ["trådløst nett", 2.4, "GHz"], ["trådløst nett", 5, "GHz"], ["mobilnett", 3.6, "GHz"], ["radar på en båt", 9.4, "GHz"], ["en walkietalkie", 446, "MHz"]]), hz = f * (navn === "GHz" ? 1e9 : 1e6), l = 3e8 / hz, m = l >= 1, s = m ? rund(l, 2) : rund(l * 100, 1); return rt({ sp: `Frekvensen til ${hva} er **${tall(f)} ${navn}**. Farten er $300\\,000\\,000$ m/s.\n\nHvor lang er bølgen? Svar i **${m ? "meter" : "centimeter"}**${m ? "" : ", og rund av til én desimal"}.`, svar: m ? l : l * 100, enhet: m ? "m" : "cm", tol: m ? .06 : Math.max(.11, l * 100 * .012), l: [[`${tall(f)}\\text{ ${navn}}=${tall(Math.round(hz))}\\text{ Hz}`, "gjør om til hertz"], [`\\lambda=\\frac{v}{f}${m && l === s ? "=" : "\\approx"}${tall(m ? s : rund(l, 4))}`, "meter"]].concat(m ? [] : [[`${tall(rund(l, 4))}\\cdot100\\approx${tall(s)}`, "centimeter"]]), t: "Høyere frekvens gir kortere bølger.", hint: "1 MHz er en million Hz, og 1 GHz er en milliard Hz." }); }],
+    [1.3, 1, 4, (r, n) => { const { b, sum } = paritet(r, n < 3 ? 5 : 7); if (r.sjanse(.55)) return { type: "valg", sp: `Du skal sende **${b.join(" ")}** med én kontrollbit, så antall enere blir et **partall**.\n\nHva skal kontrollbiten være?`, svar: String(sum % 2), feil: [String(1 - sum % 2), "det går ikke"], hint: "Tell enerne. Er det et partall alt?", losning: `Det er ${sum} ${sum === 1 ? "ener" : "enere"}. ${sum % 2 ? "Det er et oddetall, så kontrollbiten må være 1." : "Det er et partall, så kontrollbiten må være 0."}` }; const k = r.hel(0, 1), s = sum + k; return { type: "valg", sp: `Regelen er at antall enere skal være et **partall**. Mottakeren får **${b.join(" ")} ${k}**.\n\nHva kan den si?`, svar: s % 2 ? "Noe er feil" : "Ingen feil er oppdaget", feil: [s % 2 ? "Ingen feil er oppdaget" : "Noe er feil", "Meldingen er kryptert"], hint: "Tell alle enerne, også den siste.", losning: `Det er ${s} ${s === 1 ? "ener" : "enere"}. ${s % 2 ? "Et oddetall betyr at minst én bit er feil." : "Et partall betyr at ingen feil er oppdaget. To feil samtidig ville den ikke sett."}` }; }],
+    [1.3, 1, 5, (r, n) => { const o = r.av(["SOL", "MÅNE", "FJELL", "BØLGE", "KODE", "SIGNAL", "RADIO", "HAV", "LYS", "ROBOT", "KABEL", "SENDER"].filter(x => n < 3 ? x.length < 5 : x.length > 3)), k = n < 3 ? r.hel(1, 3) : r.hel(2, 6), h = flytt(o, k), ut = n < 3 || r.sjanse(.4); return ut ? { type: "tekst", sp: `Krypter ordet **${o}** med nøkkelen «flytt **${k}** fram i alfabetet». (Etter Å kommer A.)`, svar: h, hint: `${o[0]} blir til ${h[0]}.`, losning: `${[...o].map((c, i) => `${c} → ${h[i]}`).join(", ")}. Svaret er ${h}.` } : { type: "tekst", sp: `Du mottar **${h}**. Nøkkelen er «flytt **${k}** fram i alfabetet». Hva var ordet før det ble kryptert?`, svar: o, hint: "Gå like mange bokstaver tilbake. Før A kommer Å.", losning: `${[...h].map((c, i) => `${c} → ${o[i]}`).join(", ")}. Ordet er ${o}.` }; }],
+    [1.2, 3, 5, r => { const v = r.sjanse(.5), t = v ? r.av([.2, .4, .5, .8, 1.2, 1.6]) : r.av([2, 4, 6, 8, 10, 12]), s = v ? 1500 * t / 2 : 340 * t / 1000 / 2; return v ? rt({ sp: `Et ekkolodd sender lyd ned i havet. Ekkoet kommer tilbake etter **${tall(t)} s**. Lyden går 1500 m/s i sjøvann.\n\nHvor dypt er det?`, svar: s, enhet: "m", tol: .5, l: [[`s=v\\cdot t=1500\\cdot${tall(t)}=${tall(1500 * t)}`, "meter fram og tilbake"], [`${tall(1500 * t)}:2=${tall(s)}`, "meter ned"]], t: "Glem ikke at lyden går begge veier.", hint: "Hvor langt har lyden gått til sammen?" }) : rt({ sp: `En robot sender ut lyd mot en vegg. Ekkoet kommer etter **${t} millisekunder**. Lyden går 340 m/s i luft.\n\nHvor mange **centimeter** er det til veggen?`, svar: s * 100, enhet: "cm", tol: .6, l: [[`${t}\\text{ ms}=${tall(t / 1000)}\\text{ s}`, "gjør om til sekunder"], [`340\\cdot${tall(t / 1000)}=${tall(rund(340 * t / 1000, 3))}`, "meter fram og tilbake"], [`${tall(rund(340 * t / 1000, 3))}:2=${tall(rund(s, 3))}`, `meter, altså ${tall(rund(s * 100, 1))} cm`]], t: "Glem ikke at lyden går begge veier.", hint: "Hvor langt har lyden gått til sammen?" }); }],
+    [1, 3, 5, dataQ([
+      { n: [3, 5], hva: "Dere tester hvor mange meldinger som kommer fram fra en liten sender (tenkt eksempel).", x: ["Avstand", "m"], y: ["Framme", "%"], xs: [10, 50, 100, 200, 300, 400], ys: [100, 99, 97, 88, 55, 12], regn: false, q: `3 # Systemet må levere minst **95 %** av meldingene. Hvilken avstand er innenfor kravet? # 100 m # 200 m|300 m|400 m # Ved 100 m er det 97 %, ved 200 m bare 88 %. # Finn punktene over 95 %.
+4 # Hva er den **beste** måten å få flere meldinger fram ved 300 m? # sende på nytt til mottakeren svarer # skrive kortere rapport|måle bare ved 10 m|bytte farge på senderen # Da øker sjansen for at minst én kommer fram. Bedre antenne kan også hjelpe. # Hva gjør mobilen din når noe ikke kommer fram?
+5 # Testen ble gjort på en åpen fotballbane. Hva kan dere **ikke** vite? # hvor langt senderen rekker i skogen # om 100 m er bedre enn 300 m på banen|om avstand har noe å si|om senderen virket på 10 m # Trær og bakker demper signalet. Test der systemet skal brukes. # Hva er annerledes i skogen?` },
+      { n: [3, 5], hva: "Batteritida til en sensor avhenger av hvor ofte den sender (tenkt eksempel).", x: ["Sendinger per time", ""], y: ["Batteritid", "måneder"], xs: [1, 2, 4, 6, 12], ys: [36, 24, 14, 10, 5.5], sl: 1, regn: false, q: `3 # Hva skjer med batteritida når den sender oftere? # Den blir kortere # Den blir lengre|Den er den samme|Den går opp og ned # Hver sending koster energi. # Følg punktene mot høyre.
+4 # Batteriet skal vare minst **ett år**. Hvor ofte kan den sende? # 4 ganger i timen # 6 ganger i timen|12 ganger i timen|så ofte man vil # Ved 4 varer det 14 måneder, ved 6 bare 10. # Finn punktene over 12 måneder.
+5 # Batteritida blir ikke nøyaktig **halvert** når sendingene dobles. Hvorfor? # Sensoren bruker også litt strøm mellom sendingene # Batteriet lader seg selv|Målingene er umulige|Senderen blir sterkere # Noe av forbruket er det samme uansett. # Hva bruker strøm når den ikke sender?` }])]
+  ],
+  rask: `1 byte er # 8 bit # 2 bit|10 bit|100 bit
+Radiobølger går med # lysfarten # lydfarten|vindfarten|jordas fart
+Høy frekvens gir # kort bølge # lang bølge|lav fart|svak energi
+En kontrollbit avslører # feil # nøkkelen|avstanden|farten
+Hva måler temperaturen? # sensoren # senderen|antennen|nøkkelen`
 });
 }

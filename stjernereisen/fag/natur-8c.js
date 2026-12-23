@@ -170,7 +170,7 @@ lag({
 1 # hare # førsteforbrukeren # spiser planten
 1 # rev # andreforbrukeren # spiser planteeteren
 1 # sol # energikilden # driver hele næringskjeden
-2 # nedbrytere # nedbryterne # gjør døde planter og dyr om til næring i jorda` }, { b: "naeringsnett", n: [2, 5], d: `2 # gress # gresset # er produsent og blir spist av hare og mus
+2 # nedbrytere # nedbryterne # gjør døde planter og dyr om til næring i jorda` }, { b: "naeringsnett", n: [2, 5], d: `2 # gress # gresset # er en produsent med lange, smale blader
 2 # gaupe # gaupa # er topprovdyr, og ingen andre her spiser den
 2 # larve # larven # spiser bjørkeblader og er mat for kjøttmeisen
 3 # rev # reven # er alteter og spiser både mus, hare og bær
@@ -322,7 +322,7 @@ const co2Q = (r, n) => {
   const i = r.hel(0, 4), j = r.hel(i + 1, 6), [a, x] = CO2AAR[i], [b, y] = CO2AAR[j], v = n < 3 ? r.hel(1, 2) : r.hel(2, 4);
   const tab = F.tabell([["År", "CO₂ (ppm)"], ...CO2AAR.map(p => p.map(String))]);
   if (v === 1) return { type: "tall", sp: `Hvor mange **ppm** økte mengden karbondioksid fra **${a}** til **${b}**?`, fig: tab, svar: y - x, enhet: "ppm", losning: `${y} − ${x} = **${y - x} ppm**`, hint: "Finn de to årene i tabellen og trekk fra." };
-  if (v === 2) { const l = [...new Set([1, 2, 3].map(k => r.hel(0, 5)))], [c, z] = CO2AAR[r.hel(0, 6)]; return { type: "valg", sp: `Hva var mengden karbondioksid i lufta i **${c}**, omtrent?`, fig: co2fig(), svar: `${z} ppm`, feil: r.trekk(CO2AAR.filter(p => p[0] !== c && Math.abs(p[1] - z) > 20).map(p => `${p[1]} ppm`), 3), losning: `Kurven viser omtrent **${z} ppm** i ${c}. Ppm betyr milliondeler: ${z} av en million molekyler er CO₂.`, hint: "Gå rett opp fra året til kurven, og så rett bort til tallene på siden." }; }
+  if (v === 2) { const [c, z] = CO2AAR[r.hel(0, 6)]; return { type: "valg", sp: `Hva var mengden karbondioksid i lufta i **${c}**, omtrent?`, fig: co2fig(), svar: `${z} ppm`, feil: r.trekk(CO2AAR.filter(p => p[0] !== c && Math.abs(p[1] - z) > 34).map(p => `${p[1]} ppm`), 3), losning: `Kurven viser omtrent **${z} ppm** i ${c}. Ppm betyr milliondeler: ${z} av en million molekyler er CO₂.`, hint: "Gå rett opp fra året til kurven, og så rett bort til tallene på siden." }; }
   if (v === 3) return { type: "tall", sp: `Hvor mye økte CO₂ i **gjennomsnitt per år** fra **${a}** til **${b}**? Rund av til én desimal.`, fig: tab, svar: runde((y - x) / (b - a), 1), tol: .051, enhet: "ppm per år", losning: `Økningen er ${y} − ${x} = ${y - x} ppm på ${b - a} år.\n${y - x} : ${b - a} ≈ **${tall(runde((y - x) / (b - a), 1))} ppm per år**`, hint: "Finn hele økningen først. Del så på antall år." };
   const [c, z] = r.av(CO2AAR.slice(3)), p = Math.round((z - 280) / 280 * 100); return { type: "tall", sp: `Før industrien startet, var det omtrent **280 ppm** CO₂ i lufta. I ${c} var det **${z} ppm**. Hvor mange **prosent** høyere er det? Rund av til hele prosent.`, svar: p, tol: .6, enhet: "%", losning: `Økningen er ${z} − 280 = ${z - 280} ppm.\n${z - 280} : 280 ≈ ${tall(runde((z - 280) / 280, 3))} = **${p} %**`, hint: "Del økningen på det det var fra starten av, altså 280." };
 };
@@ -618,14 +618,12 @@ lag({
 3 # Et batteri lagrer kjemisk energi. # Et batteri er fullt av strøm som renner ut.
 4 # En evighetsmaskin er umulig fordi noe alltid blir til varme. # Med gode nok hjul kan en maskin gå for alltid og samtidig drive en lampe.
 5 # En varmepumpe flytter varme og kan derfor gi mer varme enn strømmen den bruker. # En varmepumpe lager energi av ingenting.`,
-  I: [{ b: "energiformer", n: [1, 3], sp: "Hvilken energiform er dette?", d: `1 # str # strålingsenergien # er lys og varmestråling
+  I: [{ b: "energiformer", n: [1, 3], sp: "Hvilken energiform er dette?", d: `1 # str # strålingsenergien # er lyset og varmestrålingen som sola sender ut
 1 # bev # bevegelsesenergien # finnes i alt som er i fart
-1 # still # stillingsenergien # finnes i ting som er høyt oppe
+1 # still # stillingsenergien # finnes i noe som er løftet høyt opp, som vannet bak en demning
 1 # kjem # den kjemiske energien # er lagret i mat, bensin og batterier
 2 # elast # den elastiske energien # finnes i noe som er spent
-2 # varm # den termiske energien # er partikler som beveger seg mye
-2 # kjer # kjerneenergien # er lagret i midten av atomene
-2 # elek # den elektriske energien # går i ledningene` }, { b: "vannkraftverk", n: [2, 5], d: `2 # magasin # magasinet # lagrer vannet som stillingsenergi
+2 # lyd # lydenergien # er svingninger i lufta` }, { b: "vannkraftverk", n: [2, 5], d: `2 # magasin # magasinet # lagrer vannet som stillingsenergi
 2 # turbin # turbinen # blir satt i bevegelse av vannet
 2 # gen # generatoren # gjør bevegelse om til elektrisk energi
 2 # dam # demningen # holder vannet tilbake
