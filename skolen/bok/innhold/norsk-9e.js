@@ -69,7 +69,7 @@ Derfor er det lite å forstå her og noe å lære. Til gjengjeld får du bruk fo
 
 Lær dem som rekker, og si dem høyt:`,
       { tab: [["Infinitiv", "Presens", "Preteritum", "Etter «har»"], ...nn("å vere er var vore|å få får fekk fått|å gå går gjekk gått|å stå står stod stått|å sjå ser såg sett|å kome kjem kom kome|å lese les las lese|å skrive skriv skreiv skrive|å halde held heldt halde|å drikke drikk drakk drukke|å bere ber bar bore|å seie seier sa sagt|å vite veit visste visst|å spørje spør spurde spurt").split("|").map(r => { const o = r.split(" "); return ["å " + o[1], ...o.slice(2)]; })], t: "Fjorten verb. *Å bli* har to rekker, og begge er riktige: *blir – blei – blitt* og *blir – vart – vorte*." },
-      `To ting er verdt å merke seg. For det første: Mange av dem har **ingen endelse i presens**. Det heter *eg les, eg skriv, eg kjem, eg spør*, ikke *leser* eller *kommer*. For det andre: Vokalen i presens kan være en annen enn i infinitiv: *halde – held, kome – kjem*.
+      `To ting er verdt å merke seg. For det første: Mange av dem har **ingen endelse i presens**. Det heter *eg les, eg skriv, eg kjem, eg spør*, ikke *leser* eller *kommer*. For det andre: Vokalen i presens kan være en annen enn i infinitiv: *halde – held, kome – kjem*. Hører du dialekten din i noen av formene, har du allerede gratis hjelp. Mange sier *kjem* og *held* uten å tenke på at det er nynorsk.
 
 ### Substantiv som skifter vokal
 
@@ -103,7 +103,9 @@ Et **perfektum partisipp** er formen du bruker etter *har*: *har skrevet, har fu
       { f: samsvar(), t: "Etter *er* retter ordet seg etter substantivet. Etter *har* gjør det ikke det." },
       `Hvorfor? Etter *er* svarer ordet på *hvordan er det?*, og da er det et slags adjektiv. Etter *har* svarer det på *hva har hun gjort?*, og da er det et verb. Tenker du slik, slipper du å pugge regelen.
 
-For **svake verb** velger du selv: ${nn("*Bileta er kjøpt* og *Bileta er kjøpte*")} er begge riktige. Bestem deg for det ene, og hold deg til det gjennom hele teksten.`,
+For **svake verb** velger du selv: ${nn("*Bileta er kjøpt* og *Bileta er kjøpte*")} er begge riktige. Bestem deg for det ene, og hold deg til det gjennom hele teksten.
+
+En siste ting er lett å overse. Setningen kan være så lang at substantivet er blitt borte på veien: ${nn("*Breva som Edvard sende frå København hausten 1911, er skrivne med penn*")}. Da må du lete deg tilbake. Hva er det som er skrevet? Brevene, altså flertall.`,
       { eks: `Rett partisippene: ${nn("«Skipet er komen. Bileta er tekne av Hanna, og eitt av dei er blitt funnen att. Ho har tekne mange.»")}`, los: ["**Skipet** er intetkjønn: " + nn("«Skipet er *kome*.»"), "**Bileta** er flertall: " + nn("«Bileta er *tekne* av Hanna»") + " er riktig.", "**Eitt av dei** er intetkjønn entall (*eit bilete*): " + nn("«eitt av dei er blitt *funne* att»."), "**Etter har** skal det ikke bøyes: " + nn("«Ho har *teke* mange.»") + " *Har tatt* er også riktig, for *ta* har to bøyninger."] },
       { feil: "Eg har skrivne to brev.", rett: nn("Eg har skrive to brev.") + "\n\nDen vanligste feilen er å bøye *for mye* når man først har lært regelen. Etter *har* er formen alltid den samme." },
       { regel: "1. Finn substantivet. Hvilket kjønn og hvilket tall?\n2. Står det *har* eller *hadde* foran? Ikke bøy.\n3. Står det *er, var, blir, blei* eller *vart*? Bøy sterke partisipp: *-en, -e, -ne*.\n4. *-leg* får aldri *-t*.", navn: "Fire spørsmål" },
@@ -195,7 +197,7 @@ Når du har skrevet noe på nynorsk, bør du lese gjennom det fem ganger, og se 
 
 Bruk ordboka som et arbeidsredskap, ikke som en dommer. På ordbokene.no kan du slå opp på begge skriftspråk samtidig, og hvert oppslag har en tabell med alle bøyningsformene. Står det flere former i tabellen, er alle riktige. *Teidde* og *tagde* er begge fortid av *å teie*, og Sunniva har brukt begge i løpet av kapitlet. I én og samme tekst bør du likevel holde deg til den ene.
 
-Rettskriving er lettest å rette når teksten er ferdig tenkt. Skriv derfor først, og kontroller etterpå. Den som stopper ved hvert ord for å slå opp, mister det hen skulle si, og det er som regel viktigere.
+Rettskriving er lettest å rette når teksten er ferdig tenkt. Skriv derfor først, og kontroller etterpå. Den som stopper ved hvert ord for å slå opp, mister det hen skulle si, og det er som regel viktigere. Sett heller et lite kryss over ordet, og kom tilbake til det.
 
 ### Hva retten vet nå
 

@@ -841,7 +841,7 @@ Object.assign(FIG, {
   klima: () => laget("Vi slipper ut nesten ingenting. Likevel er det vår jord som tørker og våre hus som flyter bort. Vi ber ikke om gaver. Vi ber om at de som laget problemet, er med på å betale.", "intervju", "en ung bonde i et fattig land"),
   jonatan: () => laget("Mamma sier at jeg skal si at jeg er syk når det er klassetur. Vi har ikke råd, men det vil hun ikke at noen skal vite. Jeg vil ikke at læreren skal samle inn penger til meg. Jeg vil bare at turen skal være gratis.", "dagbok", "Jonatan, 14 år")
 });
-const FORDEL = [["Amir", "Berit", "Clara"], ["Selma", "Tarik", "Une"], ["Vetle", "Yusra", "Ola"], ["Mira", "Filip", "Sanna"]];
+const FORDEL = [["Amir", "Berit", "Clara"], ["Solveig", "Tarik", "Une"], ["Vetle", "Yusra", "Ola"], ["Marte", "Filip", "Sanna"]];
 niende({
   id: "kr9-rettferd", navn: "Rettferdighet i verden", ikon: "🌐", om: "Fattigdom, klima og menneskerettigheter: hva er en rettferdig fordeling, og hvem har ansvaret?",
   forklar: () => [

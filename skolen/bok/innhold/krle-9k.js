@@ -57,7 +57,7 @@ return [
 
     Du må ikke velge den ene for alltid. Rawls hjelper deg med å se dem som har minst. Nozick minner deg om at penger ikke faller fra himmelen, noen har laget dem.`,
     { eks: "Hva gjorde de med de 3000 kronene?", los: ["**Forslag fra Frid:** Vi betaler klasseturen for hele 9B. 24 elever ganger 125 kroner er akkurat 3000.", "**Behov:** Den som ikke hadde råd, kan bli med, uten at noen må si hvem det er.", "**Likhet:** Alle får det samme, en gratis tur.", "**Nozick:** Pengene var deres, og de ga dem bort frivillig. Det er helt i orden.", "**Innvending:** Frid gikk fra 1350 kroner til 125. Rettferdig ble det bare fordi hun selv var med på det."] },
-    `«Lista på døra er full nå», skrev Frid mandagen etter. Hun skrev ikke noe mer.`
+    `«Lista på døra er full nå», skrev Frid den første mandagen etter høstferien. Hun skrev ikke noe mer.`
   ], oppg: [
     { grad: 1, sp: "Hvilket prinsipp er dette: likhet, behov eller innsats? a) Alle får én stemme. b) Den som selger flest lodd, vinner en sykkel. c) Den som er sykest, kommer først inn til legen.", svar: "a) likhet b) innsats c) behov" },
     { grad: 2, sp: "Regn ut: Anna, Bilal og Chris får 2400 kroner for en ryddejobb. Anna har jobbet 6 timer, Bilal 10 og Chris 8. Hvor mye får hver a) etter likhet b) etter innsats?", svar: "a) 2400 : 3 = 800 kroner til hver b) 24 timer til sammen gir 100 kroner timen: Anna 600, Bilal 1000 og Chris 800 kroner" },
