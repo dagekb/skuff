@@ -58,7 +58,7 @@ const fro2 = (i, k) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;
      F.atom("Na", { ladning: 1, midt, ytre, tall })  skallmodellen for alle grunnstoffer. F.atom.skall("Na") gir [2, 8, 1]
      F.kjerne(6, 8)                                  bare atomkjernen
      F.periodesystem({ merk, farg, vis, utsnitt })   periodesystemet. F.grunnstoff("Na") er én rute, F.grunnstoffer er dataene
-     F.flammeprove("Na"), F.hverdagsstoff("sitron"), F.indikator("rodkal", 9), F.materiale("tre"), F.ting("spiker"), F.dunk("plast")
+     F.flammeprove("Na"), F.hverdagsstoff("sitron"), F.indikator("rodkal", 9) (bare en fargekode, bruk den i F.utstyr), F.materiale("tre"), F.ting("spiker"), F.dunk("plast")
    ============================================================ */
 /* ---------- Grunnstoffene ----------
    Navn: snl.no/oversikt_over_grunnstoffene. Atommasse: CIAAW (IUPAC) 2024, to desimaler; [tall] er massetallet til en langlivet isotop når grunnstoffet bare er radioaktivt.
@@ -757,7 +757,7 @@ const INDIK = {
   universal: ["universal", PHF.map((f, i) => [i, f])]
 };
 const indikfarge = (k, p) => { const l = INDIK[k][1]; for (let i = 1; i < l.length; i++) if (p <= l[i][0]) return bland2(l[i - 1][1], l[i][1], klem((p - l[i - 1][0]) / (l[i][0] - l[i - 1][0]), 0, 1)); return l[l.length - 1][1]; };
-/* F.indikator("rodkal", 9): fargen (som #rrggbb) en indikator får ved en pH: rodkal, btb, fenol, universal */
+/* F.indikator("rodkal", 9) er IKKE en figur, men fargen (som #rrggbb) en indikator får ved en pH: rodkal, btb, fenol, universal */
 F.indikator = (k, p) => indikfarge(k, p);
 sim("indikator", {
   navn: "Indikatorer skifter farge med pH", b: 380, h: 270, bunn: "lab",

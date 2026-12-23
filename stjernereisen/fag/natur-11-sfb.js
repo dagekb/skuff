@@ -546,4 +546,246 @@ lag({
   }]],
   V: { Q: 5, I: 2 }
 });
+
+/* ============================== BINDINGER OG KARBON ============================== */
+const IONK = [["Na", 1, "natrium"], ["K", 1, "kalium"], ["Li", 1, "litium"], ["Mg", 2, "magnesium"], ["Ca", 2, "kalsium"], ["Ba", 2, "barium"], ["Al", 3, "aluminium"]];
+const IONA = [["F", 1, "fluorid"], ["Cl", 1, "klorid"], ["Br", 1, "bromid"], ["I", 1, "jodid"], ["O", 2, "oksid"], ["S", 2, "sulfid"], ["N", 3, "nitrid"]];
+const SENK = { 1: "", 2: "₂", 3: "₃" }, HEV = { 1: "", 2: "²", 3: "³" };
+const sfdiv = (a, b) => b ? sfdiv(b, a % b) : a;
+const saltf = (k, a) => { const g = sfdiv(k[1], a[1]), m = a[1] / g, n = k[1] / g; return { f: k[0] + SENK[m] + a[0] + SENK[n], m, n }; };
+FIG.enpoler = () => F.tabell([["Atom", "K", "Na", "Mg", "H", "C", "N", "Cl", "O", "F"], ["EN", "0,8", "0,9", "1,3", "2,2", "2,6", "3,0", "3,2", "3,4", "4,0"]]);
+FIG.bindtabell = () => F.tabell([["Mellom", "Binding", "Elektronene"], ["metall og ikke-metall", "ionebinding", "flytter over"], ["to ikke-metaller", "kovalent binding", "deles i par"], ["metallatomer", "metallbinding", "går fritt mellom alle"]]);
+FIG.vannpolar = () => F.bilde("polaritet", { navn: true });
+FIG.klorskall = () => F.atom("Cl"); FIG.naskall = () => F.atom("Na"); FIG.oskall = () => F.atom("O");
+lag({
+  id: "nfs-bindinger", kap: "Bindinger og karbon", navn: "Hvordan atomer henger sammen", ikon: "🧲", om: "Forklar ionebinding, kovalent binding og metallbinding med elektronene i ytterste skall.",
+  forklar: () => [
+    { t: "Natrium er et metall som reagerer kraftig med vann. Klor er en giftig gass. Sammen blir de bordsalt, som du strør på eggene. Atomene er de samme. Det som er nytt, er **bindingen** mellom dem." },
+    { t: "Det er elektronene i **ytterste skall** som bestemmer. Gruppetallet forteller hvor mange de er: gruppe 1 har én, gruppe 17 har sju. Åtte i ytterste skall er særlig stabilt (**oktettregelen**), og for hydrogen er to nok. Klor mangler én.", f: F.atom("Cl") },
+    { t: "**Ionebinding:** Natrium **gir fra seg** elektronet sitt, og klor **tar imot** det. Da blir begge ladde: Na⁺ og Cl⁻. Motsatte ladninger trekker på hverandre. Trykk på delene.", f: F.bilde("ion", { utforsk: true }) },
+    { t: "I et salt finnes det ikke enkeltvise molekyler. Ionene stabler seg i et **ionegitter**, der hvert positivt ion har negative naboer på alle sider. Formelen NaCl sier bare at det er like mange av hver.", f: F.bilde("saltgitter", { utforsk: true }) },
+    { t: "**Kovalent binding:** To ikke-metaller vil begge ha elektroner. Løsningen er å **dele**. Et felles elektronpar er én binding. Oksygen lager to bindinger, nitrogen tre og karbon fire. Trykk på parene.", f: F.bilde("kovalent", { utforsk: true }) },
+    { t: "Delingen er ikke alltid rettferdig. **Elektronegativiteten** (EN) sier hvor sterkt et atom trekker på elektronparet. Oksygen trekker hardest i vann, så oksygenenden blir litt negativ (δ−) og hydrogenendene litt positive (δ+). Vann er **polart**. CO₂ er symmetrisk, så der opphever trekkene hverandre.", f: F.bilde("polaritet", { utforsk: true }) },
+    { t: "**Metallbinding:** I et metall slipper alle atomene ytterelektronene sine løs. De positive ionene ligger i et felles hav av **frie elektroner**. Følg elektronene.", f: F.bilde("metallbinding", { utforsk: true }) },
+    { t: "Slik finner du bindingen: Se hvor grunnstoffene står i periodesystemet. Er **forskjellen i EN** stor (over omtrent 1,8), er bindingen i hovedsak ionisk. Er den liten, deles elektronene. Overgangen er glidende, og regelen er en modell, ikke en naturlov.", f: FIG.bindtabell() },
+    { t: "**Husk:** Metall + ikke-metall: elektroner flytter, og ioner tiltrekker hverandre. Ikke-metall + ikke-metall: elektronpar deles. Metall: frie elektroner. Ulik EN gir polare bindinger, og formen avgjør om hele molekylet er polart." }
+  ],
+  Q: `
+1 # Hva slags binding er det i bordsalt (NaCl)? # Ionebinding # Kovalent binding ~ Da måtte begge vært ikke-metaller.|Metallbinding ~ Klor er ikke et metall.|Hydrogenbinding # Et metall og et ikke-metall gir ionebinding. # Er natrium et metall?
+1 # Hvilke elektroner er med på å lage bindinger? # De i ytterste skall # De i innerste skall|De i atomkjernen ~ Det er ingen elektroner i kjernen.|Alle like mye # De kalles valenselektroner. # Hvilke elektroner er lettest å nå for et annet atom?
+1 # Hva skjer med elektronene i en **kovalent** binding? # De deles mellom atomene # De flytter helt over til det ene atomet ~ Det er ionebinding.|De blir borte|De blir til protoner # «Ko-» betyr sammen: Atomene er sammen om elektronparet. # Hva betyr «ko» i ordet?
+1 # Hva blir natrium når det gir fra seg ett elektron? # Na⁺ # Na⁻ ~ Det mister en negativ ladning, og blir positivt.|Na₂|Cl⁻ # 11 protoner og 10 elektroner gir ladningen +1. # Blir det flest protoner eller flest elektroner igjen?
+1 # Hvor mange elektroner har klor i ytterste skall? # 7 # 17 ~ Det er alle elektronene til sammen.|3|1 # Klor står i gruppe 17, og har skallene 2, 8 og 7. # Tell elektronene i den ytterste ringen. # klorskall
+1 # Hva kjennetegner elektronene i et metall? # De ytterste er frie og kan flytte seg # De er låst mellom to atomer|Det finnes ingen elektroner|De er positivt ladd # Derfor leder metaller strøm. # Hva må elektronene kunne for at det skal gå strøm?
+2 # Hvorfor danner magnesium ionet Mg²⁺? # Det gir fra seg to elektroner fra ytterste skall # Det tar imot to elektroner ~ Da ville ladningen blitt 2−.|Det har to protoner|Det mister to protoner ~ Protonene sitter fast i kjernen. # Magnesium står i gruppe 2. # Hvilken gruppe står magnesium i?
+2 # Hvorfor lager karbon **fire** bindinger? # Det mangler fire elektroner på et fullt skall # Det har fire skall|Det veier fire ganger så mye som hydrogen|Det har fire protoner ~ Karbon har seks protoner. # Karbon har fire ytterelektroner og deler dem med andre atomer. # Hvor mange av åtte har karbon allerede?
+2 # Hva betyr det at et molekyl er **polart**? # Det har en litt positiv og en litt negativ ende # Det kommer fra polområdene|Det er kaldt|Det har mistet et elektron ~ Da er det et ion. # Hele molekylet er nøytralt, men ladningen er ujevnt fordelt. # Tenk på en magnet med to ender.
+2 # Hvilken binding holder atomene sammen **inne i** et vannmolekyl? # Kovalent binding # Hydrogenbinding ~ Den virker mellom vannmolekylene.|Ionebinding|Metallbinding # Hydrogen og oksygen er ikke-metaller og deler elektroner. # Er hydrogen og oksygen metaller?
+2 # Hva er formelen for forbindelsen mellom Ca²⁺ og Cl⁻? # CaCl₂ # CaCl ~ Da blir ladningen +1.|Ca₂Cl|Ca₂Cl₂ # Det trengs to Cl⁻ for å veie opp Ca²⁺. # Ladningene skal bli null til sammen.
+2 # Oksygen har seks elektroner i ytterste skall. Hvor mange bindinger lager det vanligvis? # To # Seks|Fire|Én # Det mangler to på åtte. Derfor heter vann H₂O. # Hvor mange mangler på åtte? # oskall
+3 # Hvorfor er CO₂ upolart, selv om bindingene mellom C og O er polare? # De to trekkene er like og peker hver sin vei # Oksygen og karbon trekker like sterkt ~ Oksygen trekker sterkere.|CO₂ er en gass|Elektronene er borte # Molekylet er rett og symmetrisk. Vann er bøyd, og der opphever ikke trekkene hverandre. # Hvordan ser molekylet ut?
+3 # Det finnes ikke noe «NaCl-molekyl» i et saltkorn. Hvorfor? # Hvert ion er bundet til alle naboene, ikke til én partner # Salt består bare av natrium|Molekylene er for små til å telles|Klor fordamper fra saltet # I gitteret har hvert ion seks naboer med motsatt ladning. Formelen er bare et forhold. # Se på ionegitteret.
+3 # Hydrogen kan både dele elektroner (H₂O) og gi dem fra seg (H⁺). Hva avgjør? # Hvilket atom det møter # Hvor stort beger man bruker|Om det er dag eller natt|Fargen på hydrogenet # Bindingen er et samspill mellom to atomer, ikke en egenskap ved ett alene. # Er det nok å kjenne bare det ene atomet?
+3 # Hvorfor reagerer edelgassene nesten ikke med noe? # Det ytterste skallet er fullt # De har ingen elektroner|De er for tunge|De er for kalde # Neon har åtte elektroner ytterst, og har verken bruk for å gi, ta eller dele. # Hva «ønsker» de andre atomene å oppnå?
+3 # Hvorfor er F₂ helt upolart, mens HF er svært polart? # I F₂ trekker begge atomene like sterkt # F₂ har flere elektroner|HF er et metall|F₂ har ingen binding # EN-forskjellen er 0 i F₂ og 4,0 − 2,2 = 1,8 i HF. # Regn ut forskjellen i EN. # enpoler
+4 # Forskjellen i EN er 0,4 mellom C og H og 1,2 mellom O og H. Hva forteller det? # O–H-bindingen er mest polar # C–H-bindingen er mest polar ~ Liten forskjell gir jevn deling.|O–H er en ionebinding ~ Da bør forskjellen være over ca. 1,8.|Begge er metallbindinger # Jo større forskjell, jo skjevere er elektronparet delt. # Hva skjer når den ene trekker mye sterkere?
+4 # Hydrogenfluorid har EN-forskjell 1,8, men er en gass med molekyler. Hva sier det om «grensen» på 1,8? # Grensen er en tommelfingerregel, ikke en skarp strek # EN-verdiene er oppdiktet|Hydrogenfluorid er egentlig et salt|Alle gasser er ioneforbindelser # Bindinger går gradvis fra jevnt delt til helt overført. Modellen med tre typer er en forenkling. # Er naturen delt i skarpe bokser?
+4 # Et ukjent grunnstoff X danner salter med formelen XCl₂ og XO. Hvilken gruppe hører X hjemme i? # Gruppe 2 # Gruppe 1 ~ Da ville formlene vært XCl og X₂O.|Gruppe 17|Gruppe 13 ~ Da ville formlene vært XCl₃ og X₂O₃. # X må ha ladningen 2+ for å passe med to Cl⁻ og én O²⁻. # Hvilken ladning må X ha?
+4 # Natriumatomet er større enn natriumionet. Hvorfor? # Ionet har mistet hele det ytterste skallet # Ionet har færre protoner|Ionet er tyngre|Atomet har mer luft # Na har skallene 2, 8, 1. Na⁺ har bare 2, 8. # Hva skjer med det tredje skallet? # naskall
+5 # Oktettregelen sier at atomer «ønsker» åtte elektroner. Hva er en mer presis måte å si det på? # Åtte elektroner ytterst gir lavere energi og er stabilt # Atomene tenker seg om før de reagerer|Regelen gjelder alle atomer uten unntak ~ Hydrogen, bor og flere andre følger den ikke.|Atomer liker tallet åtte # Atomer har ingen vilje. Systemer går mot lavere energi, akkurat som en ball ruller nedover. # Har et atom en vilje?
+5 # Aluminiumklorid (AlCl₃) har metall og ikke-metall, men smelter alt ved rundt 190 °C og danner molekyler som gass. Hva er den beste tolkningen? # Bindingene har mye kovalent preg # Aluminium er ikke et metall|Målingen må være feil|Klor er et metall # EN-forskjellen er 3,2 − 1,6 = 1,6. Regelen «metall + ikke-metall = ionebinding» har unntak, og egenskapene avslører det. # Hvor stor er forskjellen i EN?`,
+  P: `
+1 # Atomer i samme gruppe har like mange ytterelektroner # Atomer i samme periode har like mange ytterelektroner
+2 # Et ion er et atom som har mistet eller fått elektroner # Et ion er et atom som har mistet eller fått protoner
+2 # Et metall gir lett fra seg elektroner # Et metall tar lett imot elektroner
+3 # En ioneforbindelse er elektrisk nøytral totalt # En ioneforbindelse er alltid positivt ladd
+3 # Hydrogenbindinger virker mellom molekyler # Hydrogenbindinger holder atomene sammen i ett vannmolekyl
+4 # Overgangen mellom kovalent og ionisk er glidende # Alle bindinger er enten helt ioniske eller helt kovalente
+5 # «Atomet vil ha åtte elektroner» er et bilde, ikke en vilje # Atomer velger selv hvem de vil binde seg til`,
+  B: `
+1 # ion # et atom eller en gruppe atomer med ladning
+1 # molekyl # atomer som er bundet sammen av felles elektronpar
+2 # valenselektroner # elektronene i ytterste skall
+2 # ionegitter # et fast mønster av positive og negative ioner
+2 # elektronpar # to elektroner som hører sammen
+3 # elektronegativitet # hvor sterkt et atom trekker på felles elektroner
+3 # polar binding # en binding der elektronparet er skjevt fordelt
+4 # dipol # et molekyl med en positiv og en negativ ende`,
+  K: `
+2 # Slik blir NaCl til. Sett i rekkefølge. # Et natriumatom møter et kloratom|Ett elektron flytter fra natrium til klor|Na⁺ og Cl⁻ er dannet|Motsatte ladninger trekker på hverandre|Ionene stabler seg i et gitter
+3 # Sett bindingene fra **minst** til **mest** polar. # F–F|C–H|N–H|O–H|H–F # EN-forskjellene er 0, 0,4, 0,8, 1,2 og 1,8.
+3 # Sett grunnstoffene fra **lavest** til **høyest** elektronegativitet. # kalium|magnesium|hydrogen|klor|fluor`,
+  Y: `
+2 # Et metallatom [gir fra seg|tar imot|deler] elektroner og blir et [positivt|negativt|nøytralt] ion. Et ikke-metall [tar imot|gir fra seg] elektroner fra metallet og blir et [negativt|positivt] ion.
+3 # I et vannmolekyl trekker [oksygen|hydrogen] sterkest på elektronene. Den enden blir litt [negativ|positiv]. Molekylet er [bøyd|rett], og derfor blir det [polart|upolart].`,
+  S: [{ n: [1, 5], sp: "Hvilken binding holder stoffet sammen?", k: ["Ionebinding", "Kovalent binding", "Metallbinding"], hint: "Metall og ikke-metall? Bare ikke-metaller? Bare metall?", t: `
+0 # kaliumklorid, KCl
+0 # magnesiumoksid, MgO
+0 # kalsiumfluorid, CaF₂
+0 # natriumsulfid, Na₂S
+1 # vann, H₂O
+1 # metan, CH₄
+1 # nitrogengass, N₂
+1 # karbondioksid, CO₂
+1 # ammoniakk, NH₃
+2 # kobber, Cu
+2 # jern, Fe
+2 # messing (kobber og sink)
+2 # gull, Au` },
+    { n: [3, 5], sp: "Er molekylet polart eller upolart?", k: ["Polart", "Upolart"], hint: "Er bindingene polare, og er molekylet usymmetrisk?", t: `
+0 # vann, H₂O
+0 # ammoniakk, NH₃
+0 # hydrogenklorid, HCl
+0 # etanol, C₂H₅OH ~ OH-gruppen gir en skjev fordeling
+1 # oksygen, O₂
+1 # karbondioksid, CO₂ ~ rett og symmetrisk
+1 # metan, CH₄ ~ symmetrisk
+1 # heksan, C₆H₁₄ ~ bare C og H, som trekker nesten likt
+1 # jod, I₂` }],
+  I: [{ b: "ion", d: `
+1 # e # elektronet som flytter # går fra natrium til klor
+1 # naion # natriumionet # har ladningen +1
+2 # clion # kloridionet # har ladningen −1
+2 # na # natriumatomet # nøytralt, med ett elektron ytterst
+2 # cl # kloratomet # nøytralt, med sju elektroner ytterst` },
+    { b: "metallbinding", n: [2, 4], d: `
+2 # ion # et positivt metallion # sitter på fast plass i gitteret
+2 # e # et fritt elektron # kan bevege seg gjennom hele metallet
+2 # ting # kobbertråden # her er alle atomene av samme slag` },
+    { b: "kovalent", n: [2, 4], d: `
+2 # h2 # hydrogenmolekylet # to atomer deler ett elektronpar
+2 # vann # vannmolekylet # oksygen deler elektronpar med to hydrogenatomer
+3 # par # et felles elektronpar # dette er selve bindingen
+3 # ledig # et ledig elektronpar # hører til bare ett atom` }],
+  X: [[3, 1, 5, (r, n) => {
+    const k = r.av(IONK), a = r.av(n < 4 ? IONA.slice(0, 6) : IONA), s = saltf(k, a), i = n === 1 ? 0 : r.hel(0, 3);
+    if (i === 0) { const kat = r.sjanse(.5), x = kat ? k : a, l = HEV[x[1]] + (kat ? "⁺" : "⁻"); return { type: "valg", sp: `${kat ? "Metallatomet" : "Ikke-metallatomet"} ${x[0]} (${x[0] === a[0] && !kat ? "blir til " + x[2] : x[2]}) ${kat ? "gir fra seg" : "tar imot"} ${["", "ett elektron", "to elektroner", "tre elektroner"][x[1]]}. Hva blir ionet?`, svar: x[0] + l, feil: r.trekk([1, 2, 3].flatMap(q => ["⁺", "⁻"].map(t => x[0] + HEV[q] + t)).filter(t => t !== x[0] + l), 3), losning: `Elektroner er negative. ${kat ? "Mister atomet dem, blir det positivt" : "Får atomet flere, blir det negativt"}: **${x[0] + l}**.`, hint: "Blir det flest protoner eller flest elektroner?" }; }
+    if (i === 1) { const fe = [...new Set([k[0] + a[0], k[0] + "₂" + a[0], k[0] + a[0] + "₂", k[0] + a[0] + "₃", k[0] + "₂" + a[0] + "₃", k[0] + "₃" + a[0], k[0] + "₃" + a[0] + "₂", k[0] + "₂" + a[0] + "₂"])].filter(q => q !== s.f); return { type: "valg", sp: `Hva er formelen for ${k[2]}${a[2]}? Ionene er ${k[0] + HEV[k[1]]}⁺ og ${a[0] + HEV[a[1]]}⁻.`, svar: s.f, feil: r.trekk(fe, 3), losning: `${s.m} · ${k[1]} plussladninger mot ${s.n} · ${a[1]} minusladninger gir null til sammen: **${s.f}**.`, hint: "Ladningene skal bli null til sammen." }; }
+    if (i === 2) return { type: "tall", sp: `Hvor mange ${a[0] + HEV[a[1]]}⁻-ioner trengs det for å veie opp **${s.m * 2}** ${k[0] + HEV[k[1]]}⁺-ioner?`, svar: s.n * 2, losning: `${s.m * 2} · ${k[1]} = ${s.m * 2 * k[1]} plussladninger. Hvert ${a[0] + HEV[a[1]]}⁻ har ${a[1]}, så vi trenger ${s.m * 2 * k[1]} : ${a[1]} = **${s.n * 2}**.`, hint: "Regn ut den samlede positive ladningen først." };
+    const z = { Na: 11, K: 19, Li: 3, Mg: 12, Ca: 20, Ba: 56, Al: 13 }[k[0]], za = { F: 9, Cl: 17, Br: 35, I: 53, O: 8, S: 16, N: 7 }[a[0]], kat = r.sjanse(.5), Z = kat ? z : za, L = kat ? k[1] : -a[1]; return { type: "tall", sp: `${kat ? k[0] + HEV[k[1]] + "⁺" : a[0] + HEV[a[1]] + "⁻"} har ${Z} protoner i kjernen. Hvor mange **elektroner** har ionet?`, svar: Z - L, losning: kat ? `Ladningen ${k[1]}+ betyr ${k[1]} færre elektroner enn protoner: ${Z} − ${k[1]} = **${Z - L}**.` : `Ladningen ${a[1]}− betyr ${a[1]} flere elektroner enn protoner: ${Z} + ${a[1]} = **${Z - L}**.`, hvis: { [Z + L]: "Feil vei: Husk at elektronene er negative.", [Z]: "Så mange har det nøytrale atomet." }, hint: "Positivt ion: færre elektroner enn protoner." };
+  }], [1.2, 3, 5, r => {
+    const E = { K: .8, Na: .9, Mg: 1.3, H: 2.2, C: 2.6, N: 3, Cl: 3.2, O: 3.4, F: 4 }, [a, b] = r.av([["Na", "Cl"], ["K", "F"], ["Mg", "O"], ["H", "O"], ["H", "Cl"], ["C", "H"], ["C", "O"], ["N", "H"], ["C", "Cl"], ["K", "Cl"], ["Na", "F"], ["C", "F"], ["H", "N"], ["Mg", "F"]]), d = Math.abs(E[a] - E[b]), t = d > 1.8 ? "Ionebinding" : d >= .5 ? "Polar kovalent binding" : "Nesten upolar kovalent binding";
+    return r.sjanse(.5) ? { type: "valg", sp: `Bruk tabellen. Hva slags binding er det mellom **${a}** og **${b}**?`, fig: FIG.enpoler(), svar: t, feil: ["Ionebinding", "Polar kovalent binding", "Nesten upolar kovalent binding", "Metallbinding"].filter(x => x !== t), losning: `Forskjellen er ${tall(rund(Math.abs(d), 1))}. ${d > 1.8 ? "Den er over 1,8, og det er et metall og et ikke-metall" : d >= .5 ? "Den er mellom 0,5 og 1,8, så elektronparet deles skjevt" : "Den er under 0,5, så elektronparet deles nesten likt"}.`, hint: "Regn ut forskjellen i EN. Under 0,5: nesten upolar. 0,5–1,8: polar. Over 1,8: ionebinding." }
+      : { type: "tall", sp: `Bruk tabellen. Hvor stor er forskjellen i elektronegativitet mellom **${a}** og **${b}**?`, fig: FIG.enpoler(), svar: rund(d, 1), losning: `${tall(Math.max(E[a], E[b]))} − ${tall(Math.min(E[a], E[b]))} = **${tall(rund(d, 1))}**. Elektronparet trekkes mot ${E[a] > E[b] ? a : b}.`, hint: "Trekk det minste tallet fra det største." };
+  }], [.8, 2, 4, r => {
+    const x = r.av([["vann", 2, "to O–H"], ["metan", 4, "fire C–H"], ["ammoniakk", 3, "tre N–H"], ["karbondioksid", 4, "to dobbeltbindinger, og hver av dem er to par"], ["hydrogenklorid", 1, "én H–Cl"], ["klor", 1, "én Cl–Cl"], ["oksygen", 2, "én dobbeltbinding"], ["nitrogen", 3, "én trippelbinding"], ["eten", 6, "fire C–H og en dobbeltbinding"], ["etan", 7, "seks C–H og én C–C"]]);
+    return { type: "tall", sp: `Hvor mange **felles elektronpar** er det i dette molekylet (${F.mol(x[0]).navn || x[0]})?`, fig: F.lewis(x[0]), svar: x[1], losning: `Hver strek mellom to atomer er ett felles elektronpar. Her er det ${x[2]}, til sammen **${x[1]}**. De små prikkene er ledige par, og de teller ikke.`, hint: "Hver strek er ett felles elektronpar." };
+  }]],
+  V: { Q: 5, I: 1.8 }
+});
+
+FIG.egensk = () => F.tabell([["Stoff", "Smeltepunkt", "Leder fast", "Leder løst i vann"], ["A", "801 °C", "nei", "ja"], ["B", "186 °C", "nei", "nei"], ["C", "1085 °C", "ja", "løses ikke"], ["D", "over 3500 °C", "nei", "løses ikke"]]);
+FIG.kokep = () => F.tabell([["Stoff", "Molekylmasse (u)", "Kokepunkt"], ["CH₄", "16", "−162 °C"], ["NH₃", "17", "−33 °C"], ["H₂O", "18", "100 °C"], ["H₂S", "34", "−60 °C"]]);
+FIG.kokealkan = () => { const p = [[1, -162], [2, -89], [3, -42], [4, -1], [5, 36], [6, 69], [7, 98], [8, 126]]; return F.graf({ x: [0, 9], y: [-180, 140], steg: 1, stegY: 40, h: 260, xnavn: "karbonatomer", ynavn: "°C", punkt: p.map(([x, y]) => ({ x, y, farge: "rod", d: 0 })), linje: p.slice(1).map((q, i) => ({ x1: p[i][0], y1: p[i][1], x2: q[0], y2: q[1], farge: "bla" })) }); };
+FIG.egtab = () => F.tabell([["Binding", "Smeltepunkt", "Leder strøm"], ["ionegitter", "høyt", "bare smeltet eller løst"], ["metall", "oftest høyt", "ja, alltid"], ["små molekyler", "lavt", "nei"], ["atomgitter", "svært høyt", "nei (grafitt: ja)"]]);
+FIG.krefttab = () => F.tabell([["Mellom molekyler", "Styrke", "Eksempel"], ["svake krefter (alle)", "svakest", "metan, jod"], ["mellom polare", "middels", "HCl"], ["hydrogenbinding", "sterkest", "vann, etanol, DNA"]]);
+lag({
+  id: "nfs-egenskaper", kap: "Bindinger og karbon", navn: "Bindinger bestemmer egenskapene", ikon: "🧂", om: "Bruk bindingene til å forklare smeltepunkt, løselighet og ledningsevne, og undersøk det trygt selv.",
+  forklar: () => [
+    { t: "Hvorfor smelter smør i hånda, mens salt tåler 800 °C? Hvorfor kan du bøye en spiker, men ikke et saltkorn? Svaret ligger i **bindingene**. Ser du hva partiklene er og hva som holder dem sammen, kan du forutsi egenskapene." },
+    { t: "**Salter:** Ionene holdes sammen av sterke krefter i alle retninger. Derfor er smeltepunktet høyt. Slår du på krystallen, havner like ladninger ved siden av hverandre, og den **sprekker**. Fast salt leder ikke strøm, for ionene sitter fast.", f: F.bilde("saltgitter", { utforsk: true }) },
+    { t: "Løst i vann blir ionene **frie**, og løsningen leder strøm. Vannmolekylene er polare. Den negative enden snur seg mot Na⁺ og den positive mot Cl⁻. Trykk på delene, og se hvilken vei molekylene vender.", f: F.bilde("losning", { utforsk: true }) },
+    { t: "**Metaller:** De frie elektronene leder både strøm og varme. Lagene av ioner kan gli uten at bindingen ryker, så metaller kan **bøyes** og hamres flate.", f: F.bilde("metallbinding", { utforsk: true }) },
+    { t: "**Små molekyler:** Her må du skille mellom to ting. Bindingene **inne i** molekylet er sterke. Kreftene **mellom** molekylene er svake. Når vann koker, ryker bare de svake. Vannmolekylene er hele, og dampen er fortsatt H₂O.", f: FIG.krefttab() },
+    { t: "**Hydrogenbinding** er den sterkeste av kreftene mellom små molekyler. Den oppstår når H er bundet til N, O eller F. Den gir vann et uvanlig høyt kokepunkt, og et åpent mønster som gjør at **is flyter**. Trykk på hulrommene.", f: F.bilde("hydrogenbinding", { utforsk: true }) },
+    { t: "**Likt løser likt:** Polare stoffer og salter løses best i vann. Upolare stoffer, som fett og olje, løses i upolare væsker. **Såpe** har en ende av hvert slag, og kan derfor binde fett og vann sammen." },
+    { t: "**Undersøk selv:** Test om vann med salt, vann med sukker og rent vann leder strøm, med batteri (høyst 9 V) og lyspære. **Risiko:** Bruk aldri stikkontakten. Hold ledningene fra hverandre, så batteriet ikke kortsluttes, og avslutt etter noen sekunder, for strøm i saltvann kan lage litt klorgass. **Avfall:** Salt- og sukkervann kan i vasken. Kobbersalter, løsemidler og batterier skal i egne beholdere." },
+    { t: "**Husk:** Se på partiklene: ioner, atomer i metall eller molekyler. Ionegitter: høyt smeltepunkt, sprøtt, leder løst. Metall: leder og kan bøyes. Små molekyler: lavt smeltepunkt, leder ikke. Likt løser likt.", f: FIG.egtab() }
+  ],
+  Q: `
+1 # Hvilket stoff leder strøm som fast stoff? # Kobber # Bordsalt ~ Ionene sitter fast i gitteret.|Sukker|Stearin # Metaller har frie elektroner. # Hva må kunne bevege seg for at det skal gå strøm?
+1 # Hva betyr «likt løser likt»? # Polare stoffer løses i polare, og upolare i upolare # Stoffer med samme farge løses i hverandre|Like tunge stoffer løses i hverandre|Bare væsker kan løses i væsker # Derfor løses salt i vann, men ikke i olje. # Tenk på olje og vann.
+1 # Hvorfor flyter is på vann? # Is har lavere tetthet enn vann # Is er kaldere ~ Kulde i seg selv gjør ikke ting lettere.|Is er laget av luft|Is er et metall # Hydrogenbindingene holder molekylene i et åpent mønster. # Hva avgjør om noe flyter?
+1 # Hvilken kraft **mellom** små molekyler er sterkest? # Hydrogenbinding # Kovalent binding ~ Den er inne i molekylet.|Svake krefter mellom upolare molekyler|Gravitasjon # Den oppstår når H er bundet til N, O eller F. # Hva holder vannmolekylene sammen? # krefttab
+1 # Hva skjer når du slår hardt på en saltkrystall? # Den sprekker # Den bøyer seg ~ Det gjør metaller.|Den blir til metall|Den begynner å lede strøm # Når lagene forskyves, havner like ladninger ved siden av hverandre og frastøter hverandre. # Er salt seigt eller sprøtt?
+2 # Hvorfor leder saltvann strøm, men ikke tørt salt? # Ionene kan bevege seg når saltet er løst # Vannet lager nye elektroner|Tørt salt har ingen ladde partikler ~ Det har det, men de sitter fast.|Salt blir til metall i vann # Strøm er ladninger i bevegelse. # Hva må ladningene kunne gjøre?
+2 # Hva skjer når vann koker? # Kreftene mellom molekylene brytes # Bindingene mellom O og H brytes ~ Da ville vi fått hydrogen og oksygen.|Vannet blir til luft|Atomene blir borte # Dampen er fortsatt H₂O. # Er damp fortsatt vann?
+2 # Hvorfor kan metaller hamres flate uten å sprekke? # Lagene glir, og elektronene holder dem sammen # Metaller er laget av små gummikuler|Atomene er alltid flytende|Metaller har ingen bindinger # De frie elektronene følger med overalt. # Hva holder ionene sammen når de flytter seg?
+2 # Hvorfor løses ikke matolje i vann? # Olje er upolar, og vann er polart # Olje er tettere enn vann ~ Oljen flyter jo, så den er lettere.|Olje er en gass|Vannet er for kaldt # Vannmolekylene holder heller på hverandre med hydrogenbindinger. # Hva sier «likt løser likt»?
+2 # Hvordan fungerer såpe? # Den ene enden binder fett, den andre vann # Den gjør vannet om til olje|Den brenner bort fettet|Den gjør fettet til et metall # Fettet pakkes inn i små dråper som følger med vannet. # Såpemolekylet har to ulike ender.
+3 # Stoff **A** i tabellen har høyt smeltepunkt og leder bare når det er løst i vann. Hva slags stoff er det? # Et salt # Et metall ~ Det ville ledet som fast stoff også.|Et stoff med små molekyler ~ De har lavt smeltepunkt.|En edelgass # 801 °C er smeltepunktet til NaCl. # Når er ladningene frie? # egensk
+3 # Stoff **D** har smeltepunkt over 3500 °C og leder ikke strøm. Hva er mest sannsynlig? # Diamant # Jern ~ Metaller leder strøm.|Sukker|Is # I diamant er hvert karbonatom bundet kovalent til fire andre gjennom hele krystallen. # Kovalente bindinger overalt er svært vanskelige å bryte. # egensk
+3 # Metan, ammoniakk og vann veier nesten like mye per molekyl. Hvorfor koker vann ved mye høyere temperatur? # Vann har flest og sterke hydrogenbindinger # Vann har de tyngste atomene|Metan er en olje|Vann har svakere bindinger inne i molekylet # Metan har ingen hydrogenbindinger, og hvert vannmolekyl kan delta i opptil fire. # Hvilken kraft virker mellom vannmolekylene? # kokep
+3 # H₂S er nesten dobbelt så tungt som H₂O, men koker ved −60 °C. Hva viser det? # Hydrogenbinding betyr mer enn massen her # Tunge molekyler koker alltid lettere|Svovel er et metall|Vann er ikke et molekyl # Svovel trekker ikke sterkt nok på elektronene til å gi hydrogenbinding. # Hvilke tre atomer gir hydrogenbinding? # kokep
+3 # Hvorfor er det uheldig å helle vann på brennende olje? # Vannet synker, koker og slynger oljen ut # Oljen løser seg i vannet|Vannet er brennbart|Oljen blir til is # Vann er tettere enn olje, og blandes ikke med den. Bruk lokk eller brannteppe, og skru av plata. # Hva skjer med vann under olje på 300 °C?
+4 # Se på grafen. Hvorfor øker kokepunktet når alkanene blir lengre? # Større molekyler holder sterkere på hverandre # Bindingene inne i molekylet blir sterkere ~ C–C- og C–H-bindingene er de samme.|Lengre molekyler er varmere|Lange molekyler har hydrogenbindinger ~ De har bare C og H. # De svake kreftene virker langs hele kjeden. Lengre kjede gir større kontaktflate. # Hvor mange steder kan to lange molekyler berøre hverandre? # kokealkan
+4 # Bruk grafen. Hvilket av stoffene er **væske** ved 20 °C? # Heksan (6 karbonatomer) # Metan (1 karbonatom)|Propan (3 karbonatomer) ~ Det koker ved −42 °C, så det er en gass ved 20 °C.|Butan (4 karbonatomer) ~ Det koker like under 0 °C. # Heksan koker ved 69 °C, altså er det væske ved 20 °C. # Kokepunktet må være høyere enn 20 °C. # kokealkan
+4 # Grafitt og diamant er begge rent karbon. Hvorfor leder bare grafitt strøm? # Hvert atom i grafitt har ett fritt elektron # Grafitt inneholder litt metall|Diamant er for hard til strøm|Grafitt er løst i vann # I grafitt har hvert atom tre naboer, og det fjerde elektronet er fritt. I diamant er alle fire bundet. # Karbon har fire ytterelektroner. Hvor er de?
+4 # Du skal finne ut om et hvitt pulver er salt eller sukker, **uten** å smake. Hva er den beste testen? # Løse det i vann og måle om det leder strøm # Se på det i godt lys|Veie det nøyaktig|Holde det opp mot en magnet # Bare saltet gir frie ioner. Vi smaker aldri på ukjente stoffer. # Hvilken egenskap skiller ioner fra molekyler?
+4 # Emre måler at destillert vann ikke leder strøm, men at vann fra springen leder litt. Hva er den beste forklaringen? # Vannet fra springen har oppløste ioner # Vannet fra springen er varmere|Destillert vann er ikke ekte vann|Rørene gir vannet strøm # Drikkevann inneholder blant annet Ca²⁺, Na⁺ og Cl⁻. # Hva er det som leder strøm i en væske?
+5 # Du skal undersøke hvilket løsemiddel som fjerner en fettflekk best: vann, vann med såpe eller matolje. Hvilken variabel er **uavhengig**? # Typen løsemiddel # Hvor mye av flekken som blir borte ~ Det er det du måler, altså den avhengige.|Mengden løsemiddel ~ Den skal holdes lik.|Temperaturen ~ Den skal holdes lik. # Den uavhengige er den du endrer med vilje. # Hva endrer du?
+5 # Etter et forsøk på skolen har du rester av kobbersulfat i vann. Hva gjør du med dem? # Heller dem i beholderen for tungmetaller # Heller dem i vasken med mye vann ~ Kobber er giftig for livet i vannet, også når det er fortynnet.|Tørker dem opp med papir|Tar dem med hjem # Kobberioner skader alger og smådyr i vann. Risikovurderingen skal si hvor avfallet skal, før du begynner. # Hvor ender det som går i vasken?
+5 # En gruppe får at saltvann leder, at sukkervann leder litt og at rent vann ikke leder. Sukkerresultatet er uventet. Hva bør de sjekke først? # Om utstyret var forurenset med salt # Om sukker egentlig er et metall|Om de kan utelate målingen ~ Du kan ikke fjerne en måling bare fordi den ikke passer.|Om lyspæra har riktig farge # Litt salt på elektrodene er nok. Skyll med destillert vann, og gjenta. # Hva ble målt rett før sukkervannet?
+5 # Is, vann og damp er alle H₂O. Hva viser det om egenskaper som hardhet og smeltepunkt? # De hører til mange partikler sammen, ikke til ett molekyl # De bestemmes bare av fargen|Ett molekyl kan være hardt|De endres ikke når molekylene ordnes annerledes # Ett vannmolekyl er verken fast eller flytende. Slike egenskaper oppstår i samspillet. # Kan ett enkelt molekyl være flytende?`,
+  P: `
+1 # Olje flyter på vann # Olje synker i vann
+2 # Fast salt leder ikke strøm # Salt leder strøm i alle former
+2 # Atomene i vannmolekylet holder sammen når vannet koker # Vann blir til hydrogen og oksygen når det koker
+3 # Hydrogenbinding krever at H er bundet til N, O eller F # Alle molekyler med hydrogen lager hydrogenbindinger
+4 # Smeltepunktet til sukker er lavere enn til salt fordi kreftene mellom molekylene er svakere # Smeltepunktet til sukker er lavere fordi kovalente bindinger er svake
+5 # Kobberløsninger skal i en egen avfallsbeholder # Alt kan i vasken bare det fortynnes nok`,
+  B: `
+1 # løselighet # hvor mye av et stoff som kan løses i en væske
+1 # smeltepunkt # temperaturen der et fast stoff blir flytende
+2 # løsemiddel # stoffet som løser opp et annet
+2 # upolart # uten positiv og negativ ende
+3 # atomgitter # kovalente bindinger mellom alle atomene i hele krystallen
+3 # hydrogenbinding # kraft mellom et hydrogenatom på ett molekyl og N, O eller F på et annet
+4 # legering # en blanding av metaller som er smeltet sammen
+4 # elektrolytt # en væske med ioner som leder strøm`,
+  K: `
+2 # Sett stoffene etter smeltepunkt, det **laveste** først. # oksygen|is|sukker|bordsalt|diamant # Omtrent −219, 0, 186, 801 og over 3500 °C.
+3 # Sett stegene når salt løses i vann, i rekkefølge. # Vannmolekyler samler seg rundt krystallen|Den negative enden snur seg mot Na⁺|Ionene trekkes løs fra gitteret|Vannmolekyler omringer hvert ion|Ionene sprer seg jevnt i vannet
+5 # Sett stegene i et trygt forsøk i rekkefølge. # Vurder risikoen og finn ut hvor avfallet skal|Finn fram utstyr og vernebriller|Gjør målingene, og noter alt|Lever avfallet riktig|Vurder feilkildene i rapporten`,
+  Y: `
+2 # Fast salt leder ikke strøm fordi ionene sitter [fast|løst]. Løst i [vann|olje] blir de [frie|nøytrale|til metall], og da kan løsningen lede.
+3 # Når is smelter, brytes noen av [hydrogenbindingene|de kovalente bindingene] mellom molekylene. Molekylene pakkes tettere, så vann har [høyere|lavere] tetthet enn is.
+4 # Etanol løses i vann fordi [OH-gruppen|karbonkjeden] kan danne hydrogenbindinger. Jo lengre [karbonkjeden|OH-gruppen] er, jo [dårligere|bedre] løses alkoholen i vann.`,
+  S: [{ n: [1, 4], sp: "Hva er stoffet best løselig i?", k: ["Vann", "Olje"], hint: "Vann er polart, olje er upolar.", t: `
+0 # bordsalt
+0 # sukker
+0 # vitamin C ~ mange OH-grupper
+0 # etanol
+0 # natron
+1 # smør
+1 # stearin
+1 # vitamin D ~ lang karbonkjede, derfor lagres det i fett
+1 # heksan
+1 # karoten fra gulrøtter ~ derfor blir fettet i gryta oransje` },
+    { n: [3, 5], sp: "Hva må brytes når stoffet smelter eller koker?", k: ["Krefter mellom molekyler", "Bindinger i et gitter"], hint: "Består stoffet av små molekyler eller av et sammenhengende gitter?", t: `
+0 # vann som koker
+0 # stearin som smelter
+0 # tørris som går over til gass
+0 # etanol som fordamper
+0 # sjokolade som smelter
+1 # bordsalt som smelter
+1 # jern som smelter
+1 # kvarts (sand) som smelter til glass
+1 # kobber som smelter` }],
+  I: [{ b: "losning", d: `
+1 # krystall # saltkrystallen # ionene sitter i et fast gitter
+1 # losning # saltløsningen # ionene er spredt jevnt utover
+2 # vann # et vannmolekyl # polart, med en negativ og en positiv ende
+2 # natriumion # et natriumion # vannets oksygen vender mot det
+3 # kloridion # et kloridion # vannets hydrogen vender mot det` },
+    { b: "hydrogenbinding", n: [2, 5], d: `
+2 # is # is # molekylene sitter i et fast, åpent mønster
+2 # vann # flytende vann # molekylene ligger tettere og beveger seg
+3 # hbinding # hydrogenbindingen # kraften mellom to vannmolekyler
+3 # kovalent # den kovalente bindingen # holder atomene sammen i ett molekyl
+4 # hull # hulrommet # grunnen til at is har lavere tetthet` }],
+  X: [[1.8, 2, 5, (r, n) => {
+    const S = r.av([["kaliumbromid", 734, 0, 1, "Et salt"], ["magnesiumklorid", 714, 0, 1, "Et salt"], ["aluminium", 660, 1, null, "Et metall"], ["sølv", 962, 1, null, "Et metall"], ["glukose", 146, 0, 0, "Små molekyler"], ["urea", 133, 0, 0, "Små molekyler"], ["naftalen", 80, 0, null, "Små molekyler"], ["silisiumkarbid", 2730, 0, null, "Et atomgitter"], ["litiumfluorid", 848, 0, 1, "Et salt"], ["sink", 420, 1, null, "Et metall"], ["kalsiumklorid", 772, 0, 1, "Et salt"], ["tinn", 232, 1, null, "Et metall"]]);
+    return { type: "valg", sp: "Et ukjent fast stoff har egenskapene i tabellen. Hva slags stoff er det mest sannsynlig?", fig: F.tabell([["Egenskap", "Måling"], ["smeltepunkt", `${S[1]} °C`], ["leder strøm som fast stoff", S[2] ? "ja" : "nei"], ["løst i vann", S[3] === null ? "løses ikke" : S[3] ? "leder strøm" : "leder ikke strøm"]]), svar: S[4], feil: ["Et salt", "Et metall", "Små molekyler", "Et atomgitter"].filter(x => x !== S[4]), losning: `Dette er tall for ${S[0]}. ${{ "Et salt": "Høyt smeltepunkt, og leder bare når ionene er frie i vann.", "Et metall": "Leder som fast stoff, fordi elektronene er frie.", "Små molekyler": "Lavt smeltepunkt og ingen ladde partikler.", "Et atomgitter": "Svært høyt smeltepunkt, og leder ikke strøm." }[S[4]]}`, hint: "Se først på om det leder som fast stoff, og så på smeltepunktet." };
+  }], [1.8, 2, 5, (r, n) => {
+    const A = [["metan", 1, -162, -182], ["etan", 2, -89, -183], ["propan", 3, -42, -188], ["butan", 4, -1, -138], ["pentan", 5, 36, -130], ["heksan", 6, 69, -95], ["heptan", 7, 98, -91], ["oktan", 8, 126, -57]], a = r.av(A), i = r.hel(0, 1);
+    if (i) { const T = r.av([-150, -100, -60, -20, 20, 50, 80, 110].filter(t => Math.abs(t - a[2]) > 8 && Math.abs(t - a[3]) > 8)), s = T > a[2] ? "Gass" : T < a[3] ? "Fast stoff" : "Væske"; return { type: "valg", sp: `**${stor1(a[0])}** smelter ved ${tall(a[3])} °C og koker ved ${tall(a[2])} °C. Hva er det ved ${tall(T)} °C?`, svar: s, feil: ["Gass", "Væske", "Fast stoff"].filter(x => x !== s), losning: `${tall(T)} °C er ${s === "Gass" ? "over kokepunktet" : s === "Væske" ? "mellom smeltepunktet og kokepunktet" : "under smeltepunktet"}, så stoffet er ${s.toLowerCase()}.`, hint: "Tegn en tallinje med smeltepunkt, kokepunkt og temperaturen." }; }
+    return { type: "valg", sp: `Bruk grafen. Omtrent hva er kokepunktet til alkanet med **${a[1]}** karbonatom${a[1] > 1 ? "er" : ""}?`, fig: FIG.kokealkan(), svar: `${tall(a[2])} °C`, feil: r.trekk(A.filter(x => x !== a).map(x => `${tall(x[2])} °C`), 3), losning: `Gå opp fra ${a[1]} på den vannrette aksen til punktet, og les av: ca. **${tall(a[2])} °C** (${a[0]}).`, hint: "Finn tallet på den vannrette aksen først." };
+  }], [1.2, 2, 5, r => {
+    const m = r.av([[0, 35.7, "20 °C"]]), v = r.av([50, 100, 150, 200, 250, 300, 500]), i = r.hel(0, 1), l = 35.9;
+    if (i) return G(`Ved 20 °C kan 100 mL vann løse 35,9 g bordsalt. Hvor mange gram kan ${v} mL vann løse?`, l * v / 100, "g", [`m=35,9\\,\\text{g}\\cdot\\frac{${v}\\,\\text{mL}}{100\\,\\text{mL}}\\approx ${gs(l * v / 100)}\\,\\text{g}`], { t: "Hvor mange ganger 100 mL er det?", hint: "Del volumet på 100 mL, og gang med 35,9 g." });
+    const g = r.av([4.5, 9, 18, 12, 6, 20, 35]), V = r.av([.25, .5, 1, 2]); return G(`${tall(g)} g salt løses i vann, og løsningen blir ${tall(V)} L. Hva er konsentrasjonen i gram per liter?`, g / V, "g/L", [["c=\\frac{m}{V}", "masse delt på volum"], `c=\\frac{${tall(g)}\\,\\text{g}}{${tall(V)}\\,\\text{L}}\\approx ${gs(g / V)}\\,\\text{g/L}`], { t: "Del massen på volumet.", feil: [[g * V, "Du har ganget. Konsentrasjon er masse delt på volum."]], hint: "Gram per liter: gram delt på liter." });
+  }]],
+  V: { Q: 5, I: 1.6 }
+});
 }

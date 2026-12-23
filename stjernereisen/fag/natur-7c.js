@@ -307,7 +307,7 @@ const nettQ = (r, n) => {
 const SAMLIV = R(`1 # humla # blomsten # begge har nytte # Humla får nektar, og blomsten får spredt pollen.
 1 # flåtten # elgen # den ene skader den andre # Flåtten suger blod, og elgen får ingenting igjen.
 1 # haren # reven # den ene spiser den andre # Reven spiser haren for å leve.
-2 # laven, altså algen og soppen inni # hverandre # begge har nytte # Algen lager sukker, og soppen gir vann og feste.
+2 # algen # soppen i en lav # begge har nytte # Algen lager sukker, og soppen gir vann og feste.
 2 # maurene # bladlusene # begge har nytte # Maurene får søtt sukkervann og passer på bladlusene.
 2 # lakselusa # laksen # den ene skader den andre # Lakselusa spiser skinnet på laksen.
 3 # sopptrådene i jorda # grana # begge har nytte # Soppen gir treet vann og mineraler, og treet gir soppen sukker.
@@ -328,11 +328,11 @@ const energiQ = (r, n) => {
 };
 const rovQ = (r, n) => { const x = r.sjanse(.5), m = r.av([45, 50, 55]), t = r.av([24, 25, 26, 28]), h = x ? r.av([80, 90, 100, 110]) : r.av([140, 160, 180, 200]), g = x ? r.av([15, 20]) : r.av([5, 10, 15, 30]); return { type: "sim", sp: x ? `Still inn så det blir **minst ${m} gauper** på det meste. Se hva som skjer med harene etterpå.` : `Finn en start der det svinger lite, så det aldri er flere enn **${t} gauper**.`, sim: "rovdyrbytte", start: { harer: h, gauper: g }, maal: { flestGauper: x ? [m, 999] : [0, t] }, riktige: x ? { harer: 200, gauper: 30 } : { harer: 60, gauper: 20 }, losning: x ? "Mange harer ved start gir mye mat, og da blir det mange gauper. Etterpå mangler gaupene mat, og da går det bratt nedover med dem også." : "Med omtrent 60 harer og 20 gauper er det akkurat passe med mat. Da holder begge seg nesten like. Naturen er sjelden så rolig, for været og andre arter spiller også inn.", hint: x ? "Hva trenger gaupene for å bli mange?" : "Prøv færre harer og omtrent 20 gauper." }; };
 const D7S = [
-  { n: [1, 5], hva: "Tallene er fra en tenkt fjellbygd. Lemen er små gnagere som mange rovdyr lever av.", x: ["År", ""], y: ["Lemen per rute", ""], xs: ["1", "2", "3", "4", "5", "6"], ys: [4, 60, 5, 8, 70, 6], vis: "soyler", sl: 20, q: `1 # Hvilket år var det flest lemen? # år 5 # år 1|år 3|år 6 # Søylen for år 5 er høyest. Lemenår kommer ofte med noen års mellomrom.
+  { n: [1, 5], hva: "Tallene er fra en tenkt fjellbygd. Lemen er små gnagere som mange rovdyr lever av.", x: ["År", ""], y: ["Lemen per rute", ""], xs: ["1", "2", "3", "4", "5", "6"], ys: [4, 60, 5, 8, 70, 6], vis: "soyler", sl: 2, q: `1 # Hvilket år var det flest lemen? # år 5 # år 1|år 3|år 6 # Søylen for år 5 er høyest. Lemenår kommer ofte med noen års mellomrom.
 2 # Fjellreven fikk 1 unge i år 1 og 9 unger i år 2. Hva er forklaringen? # Den fikk mye mat i år 2 # Den ble større i år 2|Den hadde bodd der lenger da|Det kom flere fjellrever flyttende # Fjellrev lager store kull når det er mye lemen, og ingen unger når det er lite.
 3 # Rypene klarer seg ofte bedre når det er mange lemen. Hvordan kan det henge sammen? # Rovdyrene spiser lemen i stedet for rypeegg # Rypene spiser lemen når det er mange|Lemen og ryper er i nær slekt|Rypene blir redde og gjemmer seg # En art kan hjelpe en annen uten å møte den. Det kalles en indirekte virkning.
 5 # Lemenårene har blitt sjeldnere noen steder. Hva kan skje med fjellreven? # Den kan bli borte, for den trenger topper for å få nok unger # Den får det lettere, for da er det mindre konkurranse|Den begynner å spise gress i stedet|Den blir raskere og fanger lemen lenger unna # Snøen er annerledes når vintrene er mildere, og da får lemenet det vanskelig under snøen.` },
-  { n: [2, 5], hva: "Forskerne talte kråkeboller og målte taren på fire steder. Tallene er laget til oppgaven, men mønsteret er ekte.", x: ["Kråkeboller per rute", ""], y: ["Tare", "kg"], xs: ["0", "5", "15", "30"], ys: [18, 11, 4, 0], sl: 1, vis: "tabell", ut: false, q: `2 # Hva viser tabellen? # Flere kråkeboller henger sammen med mindre tare # Kråkebollene lever av tare og gir den næring|Det er like mye tare overalt|Tare gjør at kråkebollene dør # Kråkebollene gnager på tarestilkene. Langs store deler av kysten i nord ble tareskogen beitet ned på 1970-tallet.
+  { n: [2, 5], hva: "Forskerne talte kråkeboller og målte taren på fire steder. Tallene er laget til oppgaven, men mønsteret er ekte.", x: ["Kråkeboller per rute", ""], y: ["Tare", "kg"], xs: ["0", "5", "15", "30"], ys: [18, 11, 4, 0], vis: "tabell", ut: false, q: `2 # Hva viser tabellen? # Flere kråkeboller henger sammen med mindre tare # Kråkebollene lever av tare og gir den næring|Det er like mye tare overalt|Tare gjør at kråkebollene dør # Kråkebollene gnager på tarestilkene. Langs store deler av kysten i nord ble tareskogen beitet ned på 1970-tallet.
 3 # Krabber spiser kråkeboller. Hva skjer trolig med taren når det kommer flere krabber? # Det blir mer tare # Det blir mindre tare|Taren blir til kråkeboller|Taren påvirkes ikke # Flere krabber gir færre kråkeboller, og da får taren vokse. Virkningen går gjennom ett ledd til.
 4 # Tareskogen er barnehage for fisk. Hvem taper når taren blir borte? # Fiskeyngelen, og de som spiser den # Bare kråkebollene, for de mister maten|Ingen, for fisken svømmer til en annen skog|Bare de som driver med tare # Når skogen under vann forsvinner, mister mange arter både mat og skjulested. Kråkebollene kan bli stående på bar bunn i årevis.
 5 # Noen steder rydder dykkere bort kråkeboller for å få taren tilbake. Hva er en god innvending? # Det koster mye, og de kan komme tilbake # Kråkeboller er fredet i hele Norge|Tare er ikke en plante, så det gjelder ikke|Taren vokser like fort som kråkebollene spiser # Slik restaurering virker noen steder. Spørsmålet er hva som er verdt pengene, og om årsaken er borte.` }
@@ -411,5 +411,132 @@ lag({
 3 # torsk # torsken # får giften fra lodda den spiser` }],
   V: { Q: 3.4, S: 1.6 },
   X: [[3.4, 1, 5, nettQ], [2, 1, 5, samQ], [1.6, 1, 5, energiQ], [1.2, 3, 5, rovQ], [1.6, 1, 5, dataQ(D7S)]]
+});
+
+/* ============================== TA VARE PÅ MANGFOLDET ============================== */
+/* Tiltak: grad # problemet # det beste tiltaket # galt|galt|galt # hvorfor */
+const TILT = R(`1 # Humlene finner nesten ikke blomster i nabolaget. # La blomster vokse i plenen # Klippe plenen oftere og kortere|Sette opp en lampe om natta|Male husveggen i flere farger # Ville blomster gir nektar fra vår til høst. Kort plen er nesten som ørken for ei humle.
+1 # Pinnsvinet finner ikke noe sted å sove om vinteren. # La en løvhaug ligge # Rake bort alt løvet i hagen|Sette ut en skål med melk|Lyse opp hagen hele natta # Pinnsvin sover i tørt løv hele vinteren. De tåler ikke melk, bare vann.
+1 # Søppel fra stranda havner i magen til fuglene. # Rydde stranda # Grave søpla ned i sanden|Mate fuglene med brød i stedet|Vente til flo tar det med seg # Plast blir ikke borte. Den blir bare til mindre biter.
+2 # Bekken har fått betongrør, og ørreten kommer ikke opp for å gyte. # Fjerne røret og åpne bekken igjen # Sette ut større ørret nedenfor røret|Bygge et høyere gjerde ved bekken|Lede vannet et annet sted # Slike tiltak heter restaurering. Vannplanter og steiner gir skygge og skjul.
+2 # Hagelupin sprer seg inn i blomsterenga. # Fjerne den før den får frø # Vanne den så den blir sterkere|Plante flere av dem langs veien|La den være, siden den er pen # Hagelupinen er en fremmed art. Den gir næring til jorda, og da taper de små blomstene. Spør en voksen om lov først.
+2 # Fuglene krasjer i de store vinduene på skolen. # Sette prikker på hele glasset # Pusse vinduene enda blankere|Skremme fuglene vekk med lyd|Sette opp flere vinduer # Fuglene ser himmelen speile seg i glasset. Prikker på hele ruta hjelper mer enn én enkelt rovfugl av papir.
+3 # En ny vei deler leveområdet til froskene i to. # Lage tunneler under veien # Flytte alle froskene til et annet land|Sette opp et skilt med tegning av en frosk|La dem krysse veien slik de alltid har gjort # Uten tunnel blir bestanden delt i to små grupper. Små bestander dør lettere ut.
+3 # Den gamle slåtteenga gror igjen med busker. # Slå gresset sent på sommeren # Gjødsle enga så gresset blir høyere|Plante gran i hele enga|Vente til det ordner seg av seg selv # Blomstene trenger lys. De har levd i eng som ble slått i flere hundre år.
+3 # En sjelden orkidé vokser på en tomt der noen vil bygge. # Undersøke området før de bestemmer # Grave den opp og ta den med hjem|Tegne den på kartet etterpå|Bygge raskt før noen oppdager flere # Fredete planter skal ikke røres. Kunnskap om hva som lever der, må komme før avgjørelsen.
+4 # Fiskebestanden er blitt mye mindre enn før. # Fiske mindre i noen år # Bruke garn med tettere masker|Fiske mest når fisken gyter|Fiske mer for å se hvor mange det er # Bestander kan komme tilbake hvis nok fisk får gyte. Slik kom silda i Norskehavet tilbake etter at den nesten ble borte rundt 1970.
+4 # En fremmed art har tatt over et vann. # Finne ut hvordan den kom dit # Sette ut et annet fremmed dyr som kan spise den|Mate de andre artene så de klarer seg|Vente i noen år og se # Uten å stoppe årsaken kommer den bare tilbake. Å sette ut enda en art har gått galt mange ganger.
+5 # Klimaet gjør at en fjellplante får for varmt der den vokser. # Verne områder høyere opp # Vanne planten hver dag hele sommeren|Bygge tak over alle fjellplanter|Plante den i drivhus og glemme fjellet # En art må ha et sted å flytte **til**. Er det bebygd eller for bratt, blir den borte.
+5 # To små bestander av samme art lever hver for seg. # Lage grønne veier mellom dem # Flytte alle dyra til den ene bestanden|Gjerde inne begge bestandene|Dele den ene i enda mindre grupper # Når dyra kan møtes, blir ungene mer ulike, og bestanden tåler mer. Slike veier kalles **korridorer**.`).map(([n, p, svar, galt, los]) => ({ n: +n, p, svar, galt: D(galt), los }));
+const tiltQ = (r, n) => { const x = r.av(TILT.filter(y => Math.abs(y.n - n) < 2)); return { type: "valg", sp: `**Problemet:** ${x.p}\n\nHva er det beste tiltaket?`, svar: x.svar, feil: x.galt, losning: x.los, hint: "Hva er årsaken? Tiltaket må treffe akkurat den." }; };
+/* Trussel mot artene: grad # hendelse # type */
+const TRU7 = R(`1 # Skogen blir til parkeringsplass # Artene mister leveområdet
+1 # En myr blir drenert så den kan dyrkes # Artene mister leveområdet
+1 # Kjæledyr settes ut og sprer seg # Fremmede arter sprer seg
+1 # Kjemikalier lekker ut i elva # Forurensning
+2 # Brunskogsnegl spiser grønnsakene i hagen # Fremmede arter sprer seg
+2 # Kunstgjødsel renner ut og gir mye alger i vannet # Forurensning
+2 # For mange fisk blir tatt opp på en gang # Vi fanger for mye
+3 # Snøfonner smelter før fjellplantene er ferdige # Klimaet endrer seg
+3 # Kongekrabben sprer seg langs kysten i nord # Fremmede arter sprer seg
+3 # Gamle trær blir hogd, og flaggspetten mister reirplassen # Artene mister leveområdet
+4 # Havet blir varmere, og fisken flytter nordover # Klimaet endrer seg
+4 # Storfugl blir jaktet mer enn bestanden tåler # Vi fanger for mye
+4 # Mikroplast fra dekk havner i elva # Forurensning
+5 # Slåtteenga blir til skog fordi ingen slår den lenger # Artene mister leveområdet
+5 # Varmere vintre gjør at en skadesopp overlever # Klimaet endrer seg`).map(([n, h, t]) => ({ n: +n, h, t }));
+const TT7 = [...new Set(TRU7.map(x => x.t))];
+const truQ = (r, n) => { const l = TRU7.filter(x => Math.abs(x.n - n) < 2); if (r.sjanse(.45)) { const t = r.trekk(l, 5), k = [...new Set(t.map(x => x.t))]; if (k.length > 1 && k.length < 5) return { type: "sorter", sp: "Hva er det som truer artene her?", kurver: k, ting: t.map(x => [x.h, k.indexOf(x.t)]), losning: t.map(x => `${x.h}: ${x.t.toLowerCase()}.`).join("\n"), hint: "Finn årsaken, ikke bare det som skjer til slutt." }; } const x = r.av(l); return { type: "valg", sp: `**${x.h}.** Hva slags trussel er dette?`, svar: x.t, feil: r.trekk(TT7.filter(t => t !== x.t), 3), losning: `${x.h}: ${x.t.toLowerCase()}. Den største trusselen i Norge er at leveområdene blir brukt til noe annet. Det gjelder for ni av ti truede arter (Artsdatabanken, 2021).`, hint: "Hva er selve årsaken?" }; };
+/* Telling i felt: gjennomsnitt per rute, og hva funnene betyr */
+const ruteQ = (r, n) => {
+  const A = ["prestekrage", "blåklokke", "rødkløver", "engsoleie", "tiriltunge"], to = n > 2 && r.sjanse(.5); if (!to) { const a = r.av(A), k = r.hel(3, n < 3 ? 4 : 6), t = Array.from({ length: k }, () => r.hel(0, 12)); const sum = t.reduce((x, y) => x + y, 0); if (sum % k) { const d = k - (sum % k); t[k - 1] += d; } const s = t.reduce((x, y) => x + y, 0); return { type: "tall", sp: `En klasse talte **${a}** i ${tallord(k)} ruter på 1 m²: ${t.map(String).join(", ")}.\n\nHvor mange var det **i snitt** per rute?`, svar: s / k, enhet: "per rute", losning: `$${t.join("+")}=${s}$ og $${s}:${k}=${s / k}$. Ta alltid flere ruter. Med bare én kan du ha havnet på et godt eller et dårlig sted.`, hint: `Legg sammen, og del på ${k}.` }; }
+  const steder = ["skolegården", "enga bak skolen", "grøfta ved veien"], tr = r.trekk(A, 3), m = tr.map(() => steder.map(() => r.hel(0, 9))); m[0][2] = 0; const art = steder.map((_, j) => m.filter(x => x[j] > 0).length), sum = steder.map((_, j) => m.reduce((s, x) => s + x[j], 0)); const flest = art.indexOf(Math.max(...art)); if (art.filter(x => x === art[flest]).length > 1) m[tr.length - 1][flest] = 1; const a2 = steder.map((_, j) => m.filter(x => x[j] > 0).length); if (a2.filter(x => x === Math.max(...a2)).length > 1) return ruteQ(r, n); const i = a2.indexOf(Math.max(...a2)), f = r.sjanse(.6); return f ? { type: "valg", sp: `Klassen talte tre ulike blomster på tre steder. Hvor er det **flest ulike arter**?`, fig: F.tabell([["Art", ...steder], ...tr.map((a, j) => [a, ...m[j].map(String)])]), svar: stor1(steder[i]), feil: steder.filter((_, j) => j !== i).map(stor1), losning: `Tell radene der tallet er større enn null: ${steder.map((s, j) => `${s} har ${a2[j]}`).join(", ")}. Antall blomster og antall **arter** er to ulike ting.`, hint: "Tell hvor mange av artene som finnes der, ikke hvor mange blomster det er." } : { type: "tall", sp: `Hvor mange blomster ble talt på **${steder[1]}** til sammen?`, fig: F.tabell([["Art", ...steder], ...tr.map((a, j) => [a, ...m[j].map(String)])]), svar: sum[1], enhet: "blomster", losning: `$${tr.map((_, j) => m[j][1]).join("+")}=${sum[1]}$. Men husk: mange blomster er ikke det samme som mange arter.`, hint: "Legg sammen tallene i den kolonnen." };
+};
+const D7M = [
+  { n: [1, 5], hva: "En klasse sådde ville blomster på en liten del av skoleplenen. De telte humler samme uke hvert år.", x: ["År", ""], y: ["Humler på en time", ""], xs: [2023, 2024, 2025, 2026], ys: [6, 19, 34, 38], sl: 2, vis: "soyler", q: `2 # Hva viser tallene? # Det er blitt flere humler etter at de sådde # Humlene liker seg dårligere for hvert år|Blomstene ble spist av humlene|Tallene er like hvert år # De telte på samme sted, i samme uke og like lenge. Da kan tallene sammenlignes.
+3 # Hvorfor måtte de telle **samme uke** hvert år? # Antall humler varierer mye gjennom sommeren # Da er det alltid sol den uka|Humlene har ferie resten av året|Da slipper de å notere datoen # Sammenlign bare det som kan sammenlignes. Ellers vet du ikke om det er tiltaket eller årstiden som virker.
+4 # Naboen sier: «Det kom flere humler på grunn av været.» Hvordan kan klassen undersøke det? # Telle på en vanlig plen også # Be naboen telle i stedet|Så enda flere blomster neste år|Vente i ti år og se # Et kontrollsted uten tiltaket viser hva som ville skjedd uansett.
+5 # Skolen vil bruke plenen til fotball. Hva er et godt svar fra klassen? # Vi kan beholde en kant med blomster # Blomster er alltid viktigere enn fotball|Vi kan spille fotball et annet sted for alltid|Ingen kan bestemme over plenen # Å verne og å bruke er ikke alltid motsetninger. Ofte går det an å dele på plassen.` },
+  { n: [2, 5], hva: "Fire kommuner skrev opp hva de brukte av naturen i fjor. Tallene er laget til oppgaven.", x: ["Kommune", ""], y: ["Fotballbaner nedbygd", ""], xs: ["A", "B", "C", "D"], ys: [40, 12, 27, 3], sl: 1, vis: "tabell", q: `2 # Hvilken kommune brukte mest natur? # kommune A # kommune B|kommune C|kommune D # En fotballbane er omtrent 7000 kvadratmeter. Slik gjør vi store tall enklere å se for seg.
+4 # Kommune A har også fått 200 nye arbeidsplasser og boliger. Hva er en rettferdig måte å beskrive det på? # De vant noe og tapte noe # De gjorde alt galt, for natur er viktigst|De gjorde alt riktig, for folk er viktigst|Det betyr ikke noe hva de fikk # I en avveining nevner du begge sidene. Hva som veier tyngst, er et spørsmål folk er uenige om.
+5 # Kommune D sier at de er best. Hva mangler for at vi skal kunne si det? # Hvor mye natur kommunen hadde fra før # Hva kommunen heter på nynorsk|Hvem som er ordfører der|Hvor lenge de har vært en kommune # Tre fotballbaner av mye er lite. Tre av nesten ingenting er mye.` }
+];
+Object.assign(FIG, {
+  engB: () => F.bilde("eng", { utforsk: true }), slaatt: () => rad([[F.emoji("🌼"), "eng som slås"], [F.emoji("🌲"), "eng som gror igjen"]], 150), ring7: () => F.flyt(["Undersøk: Hva lever her?", "Finn årsaken til problemet", "Gjør ett tiltak", "Mål igjen, og sammenlign", "Gjør det bedre, og del det dere fant"], { farger: ["bla", "oransje", "gronn", "lilla", "turkis"], ring: true }), rodl: () => F.bilde("rodliste", { navn: true })
+});
+lag({
+  id: "nf7-tiltak", kap: "Livet på jorda", navn: "Ta vare på mangfoldet", ikon: "🌱", om: "Finn problemet, gjør et tiltak, og se om det virker.",
+  forklar: () => [
+    { t: "I en grøft der du bor, kan det leve femti ulike arter. Du går forbi dem hver dag. For å ta vare på noe må du vite at det er der. Trykk på enga, og se hvem som gjemmer seg.", f: FIG.engB() },
+    { t: "Når et leveområde blir delt opp, får hver art mindre plass, og noen blir borte. I Norge var **2752 arter truet** i 2021 (Artsdatabanken). For ni av ti av dem er årsaken at arealet brukes til noe annet.", f: FIG.rodl() },
+    { t: "Et godt tiltak treffer **årsaken**. Mangler humlene mat? Da hjelper det ikke å sette opp fuglekasser. Spør først: Hvem trenger hjelp, og hva mangler de? Mat, vann, skjul eller et sted å få unger?" },
+    { t: "En eng uten slått gror igjen, og da forsvinner lyset til de små blomstene. Noen arter trenger altså at vi **bruker** naturen, bare på den gamle måten. I 2025 sto slåttemyr og gammel slåtteeng på lista over truede naturtyper.", f: FIG.slaatt() },
+    { t: "Dette kan dere gjøre på skolen: sette opp fuglekasser, la en kant stå uslått, bygge en haug av kvister, rydde søppel, fjerne fremmede arter og plante busker med bær. Alt kan måles." },
+    { t: "Så må dere **måle**. Tell før, og tell igjen året etter, på samme sted og samme tid. Uten tall vet dere ikke om det virket. Å se at noe **ikke** virket, er også nyttig.", f: FIG.ring7() },
+    { t: "Noen tiltak er for store for én skole. Da trengs kommunen, staten eller mange land sammen. En myr som blir stående, holder på karbon i tusenvis av år. Hvem som skal betale, og hva plassen skal brukes til, er noe folk må bli enige om." },
+    { t: "Meld fra om det dere finner. På **Artsobservasjoner** kan alle registrere arter, og forskere bruker opplysningene. Finner dere en syk eller fredet art, skal den ikke røres.\n\n**Husk:** finn årsaken, gjør ett tiltak, og mål. Små steder med riktig vern kan bety mye.", f: emo("🐝", "🌼", "🦔") }
+  ],
+  Q: `1 # Hva trenger en humle mest av alt? # blomster hele sommeren # et kart over hele hagen|en stor og kortklipt plen|en kopp med vann om natta # Den lever av nektar og pollen. Blir det en uke uten blomster, kan dronninga sulte.
+1 # Hvorfor lar vi løv ligge i en del av hagen? # Smådyr bor i det om vinteren # Løv er pynt om vinteren|Det gjør at gresset vokser fortere|Fugler spiser bladene om våren # Under løvet er det tørrere og varmere. Insektene som bor der, er mat for fuglene om våren.
+1 # Hva skal du gjøre med et sjeldent dyr du finner? # Se på det, ta bilde og la det være # Ta det med hjem og mate det|Flytte det til en tryggere skog|Fange det og vise det i klassen # Fotografer og skriv ned hvor du så det. Mange arter er fredet, og alle blir stresset av å bli flyttet.
+1 # Hvor kan dere melde fra om arter dere har sett? # Artsobservasjoner # Yr|Nødnummeret 113|Skolens vaskeri # Alle kan registrere funn. Forskere bruker dem til å finne ut hvor artene lever.
+2 # Hva betyr det at en art er **truet**? # Den står i fare for å bli borte fra landet # Den er farlig for mennesker|Den er forbudt å snakke om|Den bor bare i dyreparker # Rødlista viser hvor utsatt arter er. I 2021 var 2752 arter truet i Norge.
+2 # Hvorfor er gammel slåtteeng så rik på blomster? # Den er slått hvert år uten mye gjødsel # Den er gjødslet mer enn andre enger|Den er sådd av bønder på 1800-tallet|Den ligger alltid ved sjøen # Mager jord og mye lys gir plass til mange små planter. Når ingen slår, tar busker og trær over.
+2 # Hvorfor er **fremmede arter** et problem? # De kan ta over for arter som hører til her # De snakker et annet språk|De er alltid større enn våre arter|De kan bare leve i utlandet # Uten sine vanlige fiender kan de spre seg svært fort.
+3 # Klassen satte opp fem fuglekasser. Ingen ble brukt. Hva bør de undersøke først? # Om hullet har riktig størrelse # Om fuglene kan lese hva som står på kassene|Om kassene bør males i sterke farger|Om det er for mange fugler i området # Kjøttmeis trenger et hull på omtrent 32 mm. Kassene bør henge med ryggen mot været.
+3 # Dere vil vite om tiltaket virket. Hva er viktigst? # Å telle på samme sted og samme tid som før # Å telle på et nytt sted hver gang|Å telle bare når det er mange|Å telle så fort som mulig # Ellers sammenligner dere to ulike ting. Det gjelder i naturen akkurat som i klasserommet.
+3 # Kommunen vil bygge i et område. Hva må gjøres **før** de bestemmer seg? # Undersøke hva som lever der # Vente til bygget er ferdig|Bestemme fargen på fasaden|Fjerne alle dyr fra området # I Norge skal kommunen ta naturen med i vurderingen. Uten kunnskap blir avgjørelsen dårlig.
+3 # Hvorfor er en stor sammenhengende skog bedre enn ti små flekker? # Dyra kan bevege seg og finne maker # Trærne vokser fortere i store skoger|Det regner mindre i store skoger|Folk finner lettere fram der # Små grupper dør lettere ut. De har også mye kant, der det er mer vind og færre skjulesteder.
+4 # En elev sier: «Vi verner jo områder, så da er alt i orden.» Hva er en god innvending? # Forurensning stopper ikke ved grensen # Vernede områder har egne dyrevakter|Vern gjelder bare om sommeren|Vern betyr at ingen kan gå der # Vern hjelper mye, men noen trusler kommer inn utenfra.
+4 # Et tiltak virker på én art, men skader en annen. Hva er et klokt valg? # Finne ut hvem som trenger det mest # Alltid velge den største av dem|Alltid velge den mest kjente av dem|La begge klare seg selv # Å fjerne busker hjelper engblomster, men tar skjulestedet fra noen fugler. Kunnskap om hele området gir bedre valg.
+4 # Hvorfor teller forskere de samme fuglene hvert år i tretti år? # Da ser de om det blir flere eller færre # Da får de betalt for lengre tid|Fuglene blir vant til å bli talt|Det er bare tradisjon og ingen vet hvorfor # Naturen varierer fra år til år. Først etter mange år blir mønsteret tydelig.
+4 # En bonde får penger for å la noe av jorda være eng i stedet for åker. Hva er tanken bak? # Vi betaler for det naturen gir oss # Bonden har ikke lov til å dyrke noe|Jorda blir solgt til staten|Bonden slipper å arbeide mer # Bonden taper inntekt, og alle får nytte av pollinering og renere vann.
+5 # Et vindkraftverk gir ren strøm, men ligger i et område med sjeldne fugler. Hva er selve dilemmaet? # To gode mål som står mot hverandre # En dum idé mot en god idé|Natur mot folk som hater natur|Fugler mot vindmøller i lufta # Klima og natur kan dra i hver sin retning. Fakta hjelper, men løsningen er et valg mennesker må ta.
+5 # Etter et tiltak ble det flere arter, men færre av hver. Hva er en rimelig tolkning? # Flere arter deler nå på plassen # Tiltaket var en katastrofe for alle|Tiltaket var perfekt og kan avsluttes|Tallene må være feil # Når det kommer flere arter, blir det ofte færre av de vanligste. Først etter noen år ser vi om alle holder ut.
+5 # Et land betaler et annet for å la regnskogen stå. Hvorfor kan det være lurt for begge? # Skogen gir karbon og arter som angår alle # Da kan det ene landet hogge resten|Regnskog trenger ingen penger|Da må ingen reise dit lenger # Regnskogen lagrer karbon og har flere arter enn noe annet sted. Norge betaler land som Brasil for å ta vare på skogen.`,
+  P: `1 # Et tiltak må treffe årsaken til problemet. # Alle tiltak er like gode for alle arter.
+1 # Du bør la ville dyr være og heller se på dem. # Du bør ta med sjeldne dyr hjem, så de er trygge.
+2 # Noen arter trenger at vi slår gresset. # Naturen klarer seg alltid best når vi aldri gjør noe.
+2 # Fremmede arter kan ta over der de ikke hører hjemme. # Jo flere arter vi setter ut, jo bedre for naturen.
+3 # Uten å telle vet du ikke om tiltaket virket. # Du merker alltid med en gang om et tiltak virker.
+3 # Store sammenhengende områder hjelper mange arter. # Ti små flekker er like bra som én stor skog.
+4 # Å verne og å bruke et område kan noen ganger gå sammen. # Natur kan bare vernes hvis ingen får gå der.
+5 # Bestander må følges i mange år før vi ser mønsteret. # Ett år er nok til å se om en art er på vei bort.`,
+  B: `1 # leveområde # stedet der en art har mat, vann og skjul
+1 # tiltak # noe vi gjør for å løse et problem
+2 # fremmed art # art mennesker har flyttet til et nytt sted
+2 # truet # i fare for å bli borte
+2 # restaurering # å gjøre et ødelagt område levende igjen
+3 # bestand # alle av samme art på ett sted
+3 # korridor # en grønn vei mellom to leveområder
+4 # vern # regler som beskytter et område eller en art
+4 # overvåking # å telle eller måle det samme mange år på rad
+5 # bærekraftig # å bruke noe uten at det blir mindre av det`,
+  K: `1 # Dere vil hjelpe pinnsvinet på skolen. Hva kommer først? # Finn ut hva pinnsvinet trenger|Legg en haug av løv og kvister|Se etter spor neste vinter # Kunnskap før handling.
+2 # Lag et tiltak for humlene. Sett det i rekkefølge. # Tell humler en uke i juni|Så ville blomster i kanten|Vent til neste sommer|Tell humler i samme uke igjen # Tell før tiltaket også. Ellers har dere ingenting å sammenligne med.
+3 # Kommunen vil bygge en vei. Hva er en god rekkefølge? # Undersøk hva som lever der|Finn flere mulige steder|La folk si hva de mener|Bestem hvor veien skal gå # Naturen kan ikke si fra selv.
+4 # En bekk skal bli levende igjen. # Undersøk hva som er galt|Fjern rørene og legg steiner|Plant busker langs kanten|Tell ørret året etter|Fortell andre hva dere lærte # Restaurering tar tid, men ørreten kan komme tilbake på få år.`,
+  Y: `1 # En humle trenger [blomster|asfalt|glass]. Kort [plen|løvhaug] har få av dem.
+2 # Er årsaken at leveområdet er borte, er det beste tiltaket å [skape et nytt|skremme bort dyra|kjøpe mat].
+3 # Vi må telle før og etter, på [samme sted|et nytt sted] og [samme tid på året|når som helst]. Ellers kan vi ikke [sammenligne|gå hjem].
+4 # Vernede områder stopper ikke [klimaendringer|gjerder]. Derfor må vi også gjøre noe med [årsaken|navnet på området].`,
+  S: [{ n: [1, 5], sp: "Hjelper dette artene som hører til her, eller gjør det vondt verre?", k: ["Hjelper", "Gjør det verre"], hint: "Får artene mer mat og plass, eller mindre?", t: `0 # La en kant av plenen vokse til juli
+0 # Sette opp fuglekasser med riktig hullstørrelse
+0 # Rydde søppel i bekken
+0 # Så ville blomster som hører til her
+0 # La døde trær stå i skogen
+0 # Lage en haug av stein og kvister
+1 # Sette akvariefisk ut i et vann
+1 # Plante hagelupin i grøfta
+1 # Kjøre moped i myra
+1 # Male et tre med spray
+1 # Kaste hageavfall i skogkanten
+1 # Bruke sprøyte mot alle insekter i hagen` }],
+  I: [{ b: "eng", n: [1, 4], sp: "Hvem bor i enga?", d: `1 # humle # humla # bestøver blomstene
+2 # klover # rødkløveren # gir mye nektar til humler
+2 # prestekrage # prestekragen # er en blomst som trenger mye lys
+3 # gress # gresset # tar lyset fra blomstene når enga ikke blir slått` }],
+  V: { Q: 3.6 },
+  X: [[2.6, 1, 5, tiltQ], [1.8, 1, 5, truQ], [2, 1, 5, ruteQ], [1.6, 1, 5, dataQ(D7M)]]
 });
 }

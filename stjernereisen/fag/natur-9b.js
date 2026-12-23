@@ -1032,7 +1032,7 @@ const brytQ = (r, n) => {
 lag({
   id: "nf9-lys", kap: "Bølger og signaler", navn: "Lys, farger og usynlig stråling", ikon: "🌈", om: "Hvorfor sugerøret ser knekt ut, hvordan øyet virker, og alt lyset vi ikke kan se.",
   forklar: () => [
-    { t: "Når du ser på sola (aldri rett mot den!), ser du den slik den var for litt over 8 minutter siden. Lyset går med **300 000 kilometer i sekundet**, fortere enn alt annet, men sola er langt unna.", f: FIG.y9regn() },
+    { t: "Sollyset som treffer deg akkurat nå, forlot sola for litt over 8 minutter siden. Lyset går med **300 000 kilometer i sekundet**, fortere enn alt annet, men sola er langt unna. (Se aldri rett mot den. Lyset kan skade øyet for alltid.)", f: FIG.y9regn() },
     { t: "Lys er **elektromagnetiske bølger**. De trenger ikke noe stoff å gå i. Det vi ser, er bare en bitteliten del av et stort **spekter**. Jo kortere bølger, jo mer energi. Trykk på delene fra venstre mot høyre.", f: F.bilde("emspekter", { utforsk: true }) },
     { t: "De ulike delene bruker vi til helt ulike ting. **UV**, **røntgen** og **gamma** har så mye energi at de kan skade celler. Derfor trenger du solkrem, klær og skygge når UV-strålingen er sterk.", f: FIG.y9tab() },
     { t: "**Refleksjon:** Et speil kaster lyset tilbake med samme vinkel. Vinklene måles fra **innfallsloddet**, som står rett opp fra flaten. Et papir er ujevnt og sprer lyset i alle retninger. Prøv begge.", f: F.sim("refleksjon") },
@@ -1147,5 +1147,135 @@ lag({
 2 # refleks # speilingen # skjer på baksiden av dråpen
 3 # ut # delingen i farger # er tydelig når lyset forlater dråpen` }],
   X: [[2.2, 1, 5, speilQ], [3.6, 1, 5, lysregn], [2, 1, 5, fargSim], [2, 1, 5, brytQ]], V: { I: 2.4 }
+});
+
+/* ============================== SENDER OG MOTTAKER ============================== */
+Object.assign(FIG, {
+  d9rad: () => F.bilde("radio", {}), d9dig: () => F.bilde("digital", {}), d9mob: () => F.bilde("mobilnett", {}), d9gps: () => F.bilde("gps", {}), d9tot: () => F.bilde("totalrefleksjon", {}), d9am: () => F.sim("modulasjon", { type: "am", f: 2, a: 80 }, { avlesning: false, vis: [] }), d9fm: () => F.sim("modulasjon", { type: "fm", f: 2, a: 80 }, { avlesning: false, vis: [] }),
+  d9kj: () => F.flyt(["informasjon", "koding", "sender", "signal på vei", "mottaker", "avkoding", "informasjon"], { farger: ["gronn", "lilla", "bla", "rod", "bla", "lilla", "gronn"] }),
+  d9bin: () => F.tabell([["Antall bit", "Mulige verdier"], ["1", "2"], ["2", "4"], ["3", "8"], ["4", "16"], ["8", "256"], ["16", "65 536"]]), d9stoy: () => F.flyt(["1 0 1 1 0", "støy på veien", "0,9 0,1 0,8 1,1 0,2", "rund av til 0 eller 1", "1 0 1 1 0"], { farger: ["gronn", "rod", "gul", "lilla", "gronn"] }),
+  d9sam: () => F.tabell([["Teknologi", "Rekkevidde omtrent"], ["Bluetooth", "10 m"], ["Wifi", "50 m"], ["Mobilnett", "noen km til masten"], ["DAB-radio", "flere mil"], ["Satellitt", "hundrevis til tusenvis av km"]])
+});
+const bitQ = (r, n) => {
+  const v = velg(r, [[2, 1], [n > 1 ? 2 : 1, 2], [n > 2 ? 2 : .4, 3], [n > 2 ? 1.6 : 0, 4], [n > 3 ? 1.4 : 0, 5], [n > 2 ? 1.2 : 0, 6]]);
+  if (v === 1) { const b = r.hel(1, n < 3 ? 5 : 8); return regn1(`Hver måling lagres med **${b} bit**. Hvor mange ulike trinn (verdier) kan det bli?`, 2 ** b, undefined, `Hver bit dobler antallet: $2^{${b}}=${2 ** b}$.`, { hint: "Én bit gir 2 muligheter. For hver bit til dobles antallet." }); }
+  if (v === 2) { const m = r.av([10, 20, 100, 1000, 8000]), b = r.av([3, 4, 8, 16]); return regn1(`Et signal måles **${tall(m)} ganger** i sekundet, og hver måling lagres med **${b} bit**. Hvor mange bit blir det per sekund?`, m * b, "bit", `$${tall(m)}\\cdot ${b}=${tall(m * b)}$ bit per sekund.`, { hint: "Gang antall målinger med antall bit per måling." }); }
+  if (v === 3) { const M = r.av([5, 10, 20, 50, 100, 500]), h = r.av([8, 20, 40, 80, 100, 200]), t = M * 8 / h; return Number.isInteger(t * 100) ? regn1(`En fil på **${M} MB** (megabyte) lastes ned med **${h} Mbit/s**. Én byte er 8 bit. Hvor mange sekunder tar det?`, t, "s", `${M} MB er $${M}\\cdot 8=${M * 8}$ Mbit. $t=\\frac{${M * 8}}{${h}}=${tall(t)}$ s.`, { tol: rund(t * .01, 3), hint: "Gjør om fra byte til bit først: gang med 8." }) : bitQ(r, n); }
+  if (v === 4) { const t = r.av([.07, .08, .068, .1, .002, .001, .12]); return regn1(`Et radiosignal fra en satellitt bruker **${tall(t)} s** på veien. Signalet går med 300 000 km/s. Hvor langt unna er satellitten?`, rund(300000 * t, 2), "km", `$s=v\\cdot t=300\\,000\\cdot ${tall(t)}=${tall(rund(300000 * t, 2))}$ km.`, { hint: "Strekning er fart ganger tid." }); }
+  if (v === 5) { const n2 = r.av([4, 8, 16, 32, 64, 128, 256]), b = Math.log2(n2); return regn1(`En skjerm skal kunne vise **${n2} ulike** gråtoner. Hvor mange bit trengs per punkt?`, b, "bit", `$2^{${b}}=${n2}$, så det trengs ${b} bit.`, { hint: "Hvor mange ganger må du doble 1 for å komme dit?" }); }
+  const s = r.av([3, 5, 6, 9, 10, 12, 13, 7, 11, 14, 15]), b = s.toString(2).padStart(4, "0"); return r.sjanse(.5) ? regn1(`Hvilket tall er det binære tallet **${b}**? Plassene er verdt 8, 4, 2 og 1.`, s, undefined, `${[8, 4, 2, 1].filter((x, i) => b[i] === "1").join(" + ")} = ${s}.`, { hint: "Legg sammen verdiene der det står 1." }) : { type: "tekst", sp: `Skriv tallet **${s}** med fire binære siffer. Plassene er verdt 8, 4, 2 og 1.`, svar: [b], losning: `${s} = ${[8, 4, 2, 1].filter((x, i) => b[i] === "1").join(" + ")}. Derfor ${b}.`, hint: "Begynn med den største verdien som får plass." };
+};
+const digSim = (r, n) => { const b = r.hel(2, 6), m = r.hel(2, 7) * 5; return n < 3 || r.sjanse(.4) ? { type: "sim", sp: `Still inn så signalet får **${2 ** b} trinn**.`, sim: "digitalisering", start: { m: 12, b: b === 3 ? 5 : b > 3 ? 1 : 6 }, vis: ["b"], maal: { trinn: [2 ** b, 2 ** b] }, riktige: { m: 12, b }, losning: `${b} bit gir $2^{${b}}=${2 ** b}$ trinn. Flere bit gir et mer nøyaktig signal.`, hint: "Antall trinn dobles for hver bit." } : { type: "sim", sp: `Lagre signalet med **${m} målinger** og bruk til sammen **${m * b} bit**.`, sim: "digitalisering", start: { m: m === 15 ? 30 : 12, b: b === 1 ? 3 : 1 }, avlesning: true, maal: { malinger: [m, m], bit: [m * b, m * b] }, riktige: { m, b }, losning: `$${m * b}:${m}=${b}$ bit per måling. Det gir ${2 ** b} trinn.`, hint: "Hvor mange bit blir det per måling?" }; };
+const modQ = (r, n) => { const am = r.sjanse(.5), f = r.hel(1, 5), a = r.hel(6, 10) * 10; return { type: "valg", sp: "Bølgen til en sender ser slik ut. Hva er det?", fig: F.sim("modulasjon", { type: am ? "am" : "fm", f, a }, { avlesning: false, vis: [] }), svar: am ? "AM: høyden på bærebølgen endres" : "FM: frekvensen til bærebølgen endres", feil: [am ? "FM: frekvensen til bærebølgen endres" : "AM: høyden på bærebølgen endres", "et digitalt signal med nuller og enere", "en bærebølge uten signal"], losning: am ? "Bølgetoppene blir høyere og lavere, men avstanden mellom dem er lik. Det er **amplitudemodulasjon**." : "Alle toppene er like høye, men noen steder ligger de tettere. Det er **frekvensmodulasjon**.", hint: "Er det høyden eller avstanden mellom toppene som endrer seg?" }; };
+lag({
+  id: "nf9-sender", kap: "Bølger og signaler", navn: "Sender og mottaker", ikon: "📡", om: "Hvordan stemmen din blir til tall, bølger og stemme igjen.",
+  forklar: () => [
+    { t: "Du sender «hei» til en venn. Et øyeblikk senere står det på en annen skjerm. Ingen ledning går mellom dere. Hva var det egentlig som fløy gjennom lufta? Ikke bokstaver, men **radiobølger** med nuller og enere." },
+    { t: "Alle systemer for kommunikasjon er bygget likt. **Senderen** gjør informasjon om til et signal. Signalet går gjennom luft, kabel eller tomt rom. **Mottakeren** gjør det tilbake. Begge må bruke den samme **koden**.", f: FIG.d9kj() },
+    { t: "Her er en vanlig radio. Mikrofonen gjør lyd om til elektriske svingninger, senderen lager radiobølger, og radioen gjør alt baklengs. Trykk på delene.", f: F.bilde("radio", { utforsk: true }) },
+    { t: "En radiobølge uten innhold heter **bærebølge**. For å sende noe må vi forandre den i takt med signalet. Det kalles **modulasjon**. Ved AM endres høyden, ved FM endres frekvensen. Sammenlign.", f: F.sim("modulasjon") },
+    { t: "Et **analogt** signal kan ha alle verdier, som en kurve. Et **digitalt** signal har bare 0 og 1. For å gjøre lyd digital måler vi den mange ganger i sekundet og runder av til nærmeste trinn. Prøv: Når blir trappa mest lik kurven?", f: F.sim("digitalisering") },
+    { t: "Ett siffer, 0 eller 1, heter en **bit**. Åtte bit er en **byte**. For hver bit til dobles antall mulige verdier.\n\n**Eksempel:** 1000 målinger i sekundet med 8 bit gir $1000\\cdot 8=8000$ bit per sekund.", f: FIG.d9bin() },
+    { t: "Hvorfor er nesten alt digitalt nå? På veien får signalet **støy**. Med bare 0 og 1 kan mottakeren runde av og få **akkurat** det som ble sendt. Et analogt signal blir dårligere for hver kopi.", f: FIG.d9stoy() },
+    { t: "Mobilen din snakker bare med den nærmeste **basestasjonen**. Resten av veien går meldingen for det meste i fiberkabler under bakken og havet, som lysglimt. Trykk deg gjennom reisen.", f: F.bilde("mobilnett", { utforsk: true }) },
+    { t: "**GPS:** Satellittene sender bare ut klokkeslett og posisjon. Telefonen måler hvor lenge signalene har vært på vei, og regner ut avstanden: $s=v\\cdot t$. Med minst fire satellitter finner den ut hvor du er.\n\n**Vanlig misforståelse:** «Satellittene ser hvor jeg er.» Nei, GPS-mottakeren sender ikke noe opp. Men apper på telefonen kan sende posisjonen din videre på nettet, og det bestemmer du i innstillingene.", f: F.bilde("gps", { utforsk: true }) }
+  ],
+  Q: `1 # Hva gjør en **sender**? # Gjør informasjon om til et signal # Gjør et signal tilbake til informasjon|Lagrer signaler til de trengs senere|Stopper støy fra andre apparater # Mottakeren gjør det motsatte.
+1 # Hva frakter informasjonen mellom mobilen og masten? # radiobølger # lydbølger|elektroner i lufta|synlig lys # Radiobølger er elektromagnetiske og går med lysets fart.
+1 # Hvilke siffer brukes i et digitalt signal? # 0 og 1 # 1 til 9|bare 1|alle tallene fra 0 til 9 # Hvert siffer heter en bit.
+1 # Hva heter ett binært siffer? # bit # byte|piksel|hertz # Åtte bit er en byte.
+1 # Hvilken ting er en **mottaker**? # radioen på kjøkkenet # mikrofonen i studioet|knappene på fjernkontrollen|fyrtårnet # Den fanger opp radiobølger og gjør dem om til lyd.
+1 # Hva brukes GPS til? # å finne ut hvor du er # å ringe|å laste ned filmer|å måle temperatur # Posisjonen regnes ut fra signaler fra satellitter.
+1 # Hva går gjennom en fiberkabel? # lys # strøm av elektroner|radiobølger i luft|lyd # Lyset blinker svært raskt og speiles innover i kabelen hele veien.
+2 # Hva er et **analogt** signal? # et signal som kan ha alle verdier # et signal med bare 0 og 1|et signal uten energi|et signal som bare går i kabel # Lyden fra stemmen din er analog. En jevn kurve har uendelig mange verdier.
+2 # Hvilken del av radioen på tegningen gjør lyd om til elektriske svingninger? # mikrofonen # antennen på masten|høyttaleren|lufta # Lyden får en tynn plate i mikrofonen til å svinge. #  # d9rad
+2 # Hva skjer med antall mulige verdier når du bruker én bit til? # Det dobles # Det øker med én|Det øker med ti|Det er uendret # 3 bit gir 8, og 4 bit gir 16. #  # d9bin
+2 # Hvorfor må sender og mottaker være enige om en kode? # Ellers kan ikke signalet tolkes riktig # Ellers går signalet saktere gjennom lufta|Ellers blir signalet farlig for andre|Ellers bruker de altfor mye strøm # De samme bitene kan bety en bokstav, en farge eller en tone.
+2 # Hva er **støy** i et signal? # uønskede endringer på veien # bare høy lyd|et signal som er for langt|alle signaler som er digitale # Støy kan komme fra vær, andre sendere og elektriske apparater.
+2 # Hvorfor får du dårligere dekning i en kjeller? # Veggene tar opp og sprer radiobølgene # Radiobølger er tyngre enn luft|Telefonen virker bare i dagslys|Basestasjonene er slått av under bakken # Tykk betong og metall slipper lite gjennom.
+2 # Hva har kortest rekkevidde av disse? # Bluetooth # mobilnett|radio|satellitt # Bluetooth sender svakt og er laget for noen få meter.
+3 # Hva er forskjellen på AM og FM? # AM endrer høyden på bølgen, FM endrer frekvensen # AM er alltid digital, mens FM er analog|AM bruker lydbølger, FM bruker lysbølger|AM går mye saktere gjennom lufta enn FM gjør # M står for modulasjon, A for amplitude og F for frekvens.
+3 # Hvorfor tåler digitale signaler støy bedre? # Mottakeren kan runde av til 0 eller 1 # Digitale signaler får ikke støy|De går fortere enn støyen|De er mye sterkere # Litt støy på en ener gjør den fortsatt mer lik 1 enn 0. #  # d9stoy
+3 # Et bilde på 2 MB sendes med 16 Mbit/s. Hvor lang tid tar det? # 1 s # 8 s|0,125 s|32 s # $2\\cdot 8=16$ Mbit. $16:16=1$ s. # En byte er 8 bit.
+3 # Hvor mange satellitter trenger GPS-mottakeren minst for å finne posisjonen nøyaktig? # fire # én|to|tjue # Tre gir avstander nok til å finne stedet, og den fjerde trengs for å stille klokka i telefonen.
+3 # Hva skjer når du øker antall målinger per sekund i en lydfil? # Lyden blir mer nøyaktig, og fila blir større # Lyden blir dårligere, og fila blir mindre|Lyden blir høyere|Ingenting # Det er alltid en avveining mellom kvalitet og størrelse.
+3 # Hvorfor er landet delt i mange små **celler** med hver sin basestasjon? # Da kan frekvensene brukes om igjen # Da trengs det ingen kabler mellom mastene|Da går bølgene fortere fram|Da kan mobilene snakke direkte sammen # Det gir plass til mange flere brukere. #  # d9mob
+3 # Hvorfor er det nesten ingen forsinkelse når du ringer til den andre siden av jorda via kabel? # Lyset går 200 000 km i sekundet i fiberen # Stemmen går som lyd inne i den lange kabelen|Kabelen er ladet med strøm fra før av|Samtalen er spilt inn på forhånd # 20 000 km tar omtrent 0,1 sekund.
+4 # Et GPS-signal er 0,000001 s (en milliontedels sekund) feil. Hvor stor blir feilen i avstand? # 300 m # 3 m|30 km|1 mm # $300\\,000\\,000\\cdot 0{,}000001=300$ m. Derfor har satellittene atomklokker.
+4 # En melding må sendes slik at bare mottakeren kan lese den. Hva heter det? # kryptering # modulasjon|digitalisering|refleksjon # Innholdet stokkes om med en nøkkel. De som fanger opp bølgene, ser bare tilfeldige tegn.
+4 # Hvorfor har fjernkontrollen problemer når noen står foran TV-en? # Infrarødt lys stoppes av kroppen # Kroppen sender ut radiobølger|TV-en registrerer bare bevegelse|Lyden dempes # Radiobølger ville gått rundt og delvis gjennom. Lys går rett fram.
+4 # Hvorfor lager vi filer mindre med **komprimering**? # Da tar de mindre plass og sendes raskere # Da får de flere farger enn originalen|Da kan de ikke kopieres av andre senere|Da blir de analoge # Noen metoder fjerner detaljer vi knapt merker. Andre pakker uten å miste noe.
+4 # Hvorfor bruker romsonder langt unna veldig store antenner på jorda? # Signalet er svært svakt når det når fram # Signalet går mye saktere langt der ute|Radiobølger er mye større i verdensrommet|Sondene sender bare lyd # Energien er spredt ut over et enormt område.
+4 # Et digitalt nødvarsel går til alle mobiler i et område. Hvordan kan det virke uten telefonnumrene? # Basestasjonene sender til alle i cellen # Satellitten kjenner navnene på alle eierne|Varselet går som lyd fra masten|Telefonene ringer hverandre # Det sendes som en kringkasting, akkurat som radio.
+5 # Musikk lagres med 44 100 målinger i sekundet. Vi hører opptil omtrent 20 000 Hz. Hva kan forklare tallet? # Det trengs minst to målinger per svingning # Det er bare et tilfeldig tall|Øret hører 44 100 Hz|Det gir akkurat én måling per tone # Med færre enn to målinger per svingning kan vi ikke se hvor fort signalet svinger.
+5 # Et bilde har 1000 · 1000 punkter, og hvert punkt bruker 24 bit. Hvor stor er fila uten komprimering? # 3 MB # 24 MB|1 MB|0,3 MB # 24 millioner bit delt på 8 er 3 millioner byte.
+5 # En robot på Mars styres med radiosignaler. Avstanden er 180 millioner km. Hvor lang tid tar det å sende en kommando og få svar? # 20 minutter # 10 minutter|2 minutter|1 time # Én vei: $\\frac{180\\,000\\,000}{300\\,000}=600$ s $=10$ min. Fram og tilbake blir 20 min.
+5 # Hvilken påstand om 5G og andre mobilsignaler er best begrunnet? # Radiobølger har for lite energi til å ødelegge molekyler # Alt vi ikke kan se, må regnes som farlig for kroppen|Radiobølger er kraftigere enn røntgen, for de når lenger|Ingen har undersøkt om det er farlig # Strålingen kan varme litt når den er sterk nok, og derfor finnes det grenseverdier. Direktoratet for strålevern og atomsikkerhet (DSA) følger med på forskningen.`,
+  P: `1 # Sender og mottaker må bruke samme kode # Mottakeren forstår alle signaler uansett kode
+1 # Mobilen sender til en basestasjon # Mobilen sender rett til mobilen du ringer
+2 # Radiobølger går med lysets fart # Radiobølger går med lydens fart
+2 # Lyden må gjøres om til tall før den kan sendes digitalt # Digitale signaler er lyd som er skrudd ned
+3 # GPS-mottakeren regner ut posisjonen selv # GPS-satellittene ser hvor telefonen er
+3 # Det meste av nettrafikken mellom land går i kabler # Det meste av nettrafikken mellom land går via satellitt
+4 # Digitale kopier kan være helt like originalen # Digitale filer blir litt dårligere for hver kopi
+5 # Flere bit per måling gir mindre avrundingsfeil # Flere bit per måling gir høyere lydstyrke`,
+  B: `1 # signal # noe som endrer seg og bærer informasjon
+1 # antenne # sender ut eller fanger opp radiobølger
+1 # bit # ett siffer som er 0 eller 1
+2 # byte # åtte bit
+2 # analogt # kan ha alle verdier
+2 # digitalt # bare bestemte verdier, som 0 og 1
+2 # støy # uønskede endringer i signalet
+3 # bærebølge # bølgen som endres for å frakte et signal
+3 # modulasjon # å endre en bølge i takt med signalet
+3 # basestasjon # masten som mobilen snakker med
+4 # kryptering # å stokke om innholdet med en hemmelig nøkkel
+4 # komprimering # å gjøre en fil mindre`,
+  K: `1 # Sett reisen til en radiosending i rekkefølge. # Programlederen snakker i mikrofonen|Senderen lager radiobølger|Antennen din fanger opp bølgene|Høyttaleren lager lyd # Sender på den ene siden, mottaker på den andre.
+2 # Følg en melding fra mobil til mobil. # Mobilen din gjør teksten om til bit|Nærmeste basestasjon tar imot|Meldingen går i fiberkabel til sentralen|En annen basestasjon sender den ut|Mobilen til vennen viser teksten # Bare den første og siste biten går gjennom lufta.
+3 # Slik gjøres lyd digital. # Mikrofonen lager et elektrisk signal|Signalet måles mange ganger i sekundet|Hver måling rundes av til et trinn|Trinnene skrives som 0 og 1 # Jo flere målinger og trinn, desto bedre kvalitet.
+4 # Sorter etter størrelse, minst først. # 1 bit|1 byte|1 kilobyte|1 megabyte|1 gigabyte # Hver av de tre siste er omtrent tusen ganger større enn den forrige.`,
+  Y: `1 # Senderen gjør informasjon om til et [signal|støy|batteri], og [mottakeren|senderen|antennen] gjør det tilbake. # Begge må kjenne koden.
+2 # Et [digitalt|analogt] signal har bare 0 og 1. Et [analogt|digitalt] signal kan ha alle verdier. # Tenk på en trapp og en rampe.
+3 # Ved AM endres [amplituden|frekvensen|farten], ved FM endres [frekvensen|amplituden|farten]. # A for amplitude, F for frekvens.
+3 # 1 byte er [8|2|10] bit. Med 8 bit kan vi lage [256|16|80] ulike verdier. # $2^8=256$.
+4 # GPS måler [tiden|fargen|styrken] signalet har brukt og regner ut [avstanden|høyden på masten|temperaturen]. # Strekning er fart ganger tid.
+5 # Flere målinger per sekund gir [bedre|dårligere] kvalitet og [større|mindre] fil. # Derfor må man velge.`,
+  S: [
+    { n: [1, 3], sp: "Er dette en sender eller en mottaker akkurat her?", k: ["Sender", "Mottaker"], hint: "Går signalet ut eller inn?", t: `0 # fjernkontrollen når du trykker
+0 # radiomasten
+0 # en trådløs mikrofon når du snakker
+0 # GPS-satellitten
+0 # fyrlykta
+1 # TV-en når du bytter kanal
+1 # bilradioen
+1 # GPS-en i telefonen
+1 # trådløse hodetelefoner når du hører på musikk
+1 # parabolantennen på taket` },
+    { n: [2, 5], sp: "Er dette analogt eller digitalt?", k: ["Analogt", "Digitalt"], hint: "Glir verdien jevnt, eller går den i trinn?", t: `0 # et termometer med rød væske
+0 # lydbølgene fra en gitar
+0 # viseren på en gammel vekt
+0 # rillene på en vinylplate
+0 # lyset som blir gradvis svakere om kvelden
+1 # en lydfil på telefonen
+1 # et bilde fra mobilkameraet
+1 # en tekstmelding
+1 # tallene på en digital klokke
+1 # signalet i en fiberkabel til internett` }
+  ],
+  I: [{ b: "mobilnett", n: [1, 4], sp: "Hva viser spørsmålstegnet?", d: `1 # base # basestasjonen # tar imot signalet fra mobilen
+2 # celle # cellen # er området én basestasjon dekker
+2 # fiber # fiberkabelen # frakter signalet som lys
+3 # sentral # sentralen # finner ut hvor meldingen skal videre` },
+  { b: "digital", n: [2, 5], sp: "Hva viser spørsmålstegnet?", d: `2 # analogt # det analoge signalet # er en jevn kurve
+2 # bits # nullene og enerne # er det som blir lagret eller sendt
+3 # maaling # målingen # tas på bestemte tidspunkter
+3 # trinn # trinnene # er verdiene en måling kan rundes av til` },
+  { b: "radio", n: [1, 4], sp: "Hva heter delen?", d: `1 # studio # mikrofonen # gjør lyd om til elektriske svingninger
+1 # sender # senderen # lager og sender ut radiobølger
+1 # mottaker # radioen # gjør bølgene tilbake til lyd
+3 # am # AM # har en bærebølge der høyden endres
+3 # fm # FM # har en bærebølge der frekvensen endres` }],
+  X: [[6, 1, 5, bitQ], [2.2, 1, 5, digSim], [1.6, 2, 5, modQ]], V: { I: 2 }
 });
 }

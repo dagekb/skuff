@@ -202,7 +202,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
 
       Sett alltid inn et tall som kontroll når du har skrevet om et uttrykk. Velg et lite tall som er tillatt, men helst ikke 0 eller 1, for der gir mange feil samme svar som det riktige. Stemmer det for $x=2$, kan du være ganske trygg. Stemmer det ikke, vet du at det er en feil, og ofte finner du den ved å sette det samme tallet inn i hver linje til det slutter å passe.
 
-      Skriv også mellomregningen slik at en annen kan følge den. Ett steg per linje er nok. Den som hopper over tre steg på en gang, sparer ti sekunder og bruker ti minutter på å lete etter fortegnsfeilen. På eksamen får du dessuten uttelling for riktig metode selv om det siste tallet er galt, men bare når metoden synes på arket.`
+      Skriv også mellomregningen slik at en annen kan følge den. Ett steg per linje er nok. Den som hopper over tre steg på en gang, sparer ti sekunder og bruker ti minutter på å lete etter fortegnsfeilen. På eksamen får du dessuten uttelling for riktig metode selv om det siste tallet er galt, men bare når metoden synes på arket. Bruk heller litt mer plass enn du tror du trenger.`
     ], oppg: [
       { grad: 1, sp: UTEN + D`Gang ut og trekk sammen: $(x-6)^2-(x+2)(x-2)$`, svar: D`$x^2-12x+36-x^2+4=-12x+40$` },
       { grad: 1, sp: UTEN + D`Faktoriser: $x^2+9x+20$`, svar: D`$(x+4)(x+5)$` },
@@ -223,5 +223,293 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     D`Et uttrykk skrives om, en likning løses, en identitet bevises, og en funksjon regnes ut.`,
     D`Ett tall som ikke passer, motbeviser en identitet. Mange tall som passer, beviser den ikke.`,
     D`Forkort bare **faktorer**. Skriv opp verdiene som gjør nevneren null, og stryk falske løsninger.`] },
+{ navn: "Andregradslikninger og andregradsfunksjoner", laer: [
+    "Velge en passende metode for å løse en andregradslikning",
+    "Bevise abc-formelen, og bruke tallet under rottegnet til å si hvor mange løsninger det er",
+    "Se sammenhengen mellom nullpunkter, symmetrilinje, bunnpunkt og fortegn",
+    "Bruke andregradsfunksjoner som modeller"],
+  inn: [D`Vannstrålen fra en hageslange, en fotball i lufta og kablene på en hengebro har nesten samme form. Kurven heter **parabel**, og den er grafen til en funksjon der den høyeste potensen er $x^2$. Spør du hvor ballen lander, får du en andregradslikning. Spør du hvor høyt den kom, leter du etter et toppunkt.
+
+  Babylonerne løste slike problemer for nesten 4000 år siden, med oppskrifter skrevet på leirtavler. Metoden deres var å gjøre om et rektangel til et kvadrat. Det er det samme grepet som du brukte i forrige kapittel, og nå skal vi bruke det til å lage én formel som løser alle.`],
+  del: [
+  { navn: "Andregradslikninger", ferd: ["m11-andregrad"], inn: [
+      D`En **andregradslikning** kan skrives $ax^2+bx+c=0$, der $a\neq 0$. Alt skal stå på venstre side, med null til høyre. Da betyr løsningene noe vi kan se: Det er nullpunktene til $f(x)=ax^2+bx+c$, altså stedene der parabelen treffer $x$-aksen.`,
+      { rad: [
+        { f: graf({ x: [-1, 5], y: [-3, 5], b: 200, h: 200, f: [{ f: x => (x - 2) ** 2 - 2 }], punkt: [{ x: 2 - Math.SQRT2, y: 0, farge: "rod" }, { x: 2 + Math.SQRT2, y: 0, farge: "rod" }] }), t: "To løsninger" },
+        { f: graf({ x: [-1, 5], y: [-3, 5], b: 200, h: 200, f: [{ f: x => (x - 2) ** 2 }], punkt: [{ x: 2, y: 0, farge: "rod" }] }), t: "Én løsning" },
+        { f: graf({ x: [-1, 5], y: [-3, 5], b: 200, h: 200, f: [{ f: x => (x - 2) ** 2 + 1.5 }] }), t: "Ingen løsning" }], t: D`Parabelen kan krysse $x$-aksen to ganger, så vidt røre den eller bomme helt.` },
+      D`### Når et ledd mangler
+      Se alltid etter snarveier først. Mangler $x$-leddet, får du $x^2$ alene og tar roten. Mangler konstantleddet, setter du $x$ utenfor en parentes. Da bruker vi en egenskap ved tallet null som er grunnlaget for alt i dette kapitlet:`,
+      { regel: D`Et produkt er null **bare når** en av faktorene er null:
+
+        $$A\cdot B=0\quad\Leftrightarrow\quad A=0\ \lor\ B=0$$
+
+        Tegnet $\lor$ betyr «eller».`, navn: "Produktregelen" },
+      { eks: D`Løs likningene $3x^2-48=0$ og $2x^2=7x$.`, los: [
+        D`Den første mangler $x$-ledd: $3x^2=48$, så $x^2=16$ og $x=\pm 4$.`,
+        D`I den andre samler vi på venstre side: $2x^2-7x=0$. Begge leddene har $x$ som faktor: $x(2x-7)=0$.`,
+        D`Produktregelen gir $x=0$ eller $2x-7=0$. Løsningene er $x=0\lor x=\frac{7}{2}$.`] },
+      { feil: D`$2x^2=7x$ deles med $x$ og gir $2x=7$, altså $x=\frac{7}{2}$.`, rett: D`Løsningen $x=0$ forsvant. Vi kan ikke dele med $x$ uten å vite at $x$ ikke er null, og her kan den være det.` },
+      D`Produktregelen er også grunnen til at faktorisering løser likninger. $x^2-2x-15=0$ er det samme som $(x+3)(x-5)=0$, og da er $x=-3$ eller $x=5$. Ser du faktoriseringen med en gang, er dette raskest.
+
+      ### abc-formelen
+      Men hva om tallene ikke er pene? Da lager vi et fullstendig kvadrat. I stedet for å gjøre det på nytt hver gang, gjør vi det én gang med bokstaver. Følg med på hvert steg, det er bare algebra fra kapittel 5:`,
+      { eks: D`Løs $ax^2+bx+c=0$ når $a\neq 0$.`, navn: "Bevis for abc-formelen", los: [
+        D`Flytt $c$ over og del alt på $a$: $x^2+\frac{b}{a}x=-\frac{c}{a}$.`,
+        D`Lag et fullstendig kvadrat. Halvparten av $\frac{b}{a}$ er $\frac{b}{2a}$, så vi legger til $\frac{b^2}{4a^2}$ på begge sider: $\left(x+\frac{b}{2a}\right)^2=\frac{b^2}{4a^2}-\frac{c}{a}$.`,
+        D`Sett høyresiden på felles brøkstrek: $\left(x+\frac{b}{2a}\right)^2=\frac{b^2-4ac}{4a^2}$.`,
+        D`Er $b^2-4ac\geq 0$, kan vi ta roten på begge sider: $x+\frac{b}{2a}=\pm\frac{\sqrt{b^2-4ac}}{2a}$.`,
+        D`Trekk fra $\frac{b}{2a}$ og sett på felles brøkstrek. Da står formelen der.`] },
+      { regel: D`$$ax^2+bx+c=0\quad\Leftrightarrow\quad x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$
+
+        Tallet $b^2-4ac$ under rottegnet kalles **diskriminanten**. Er det **positivt**, finnes det to løsninger. Er det **null**, er det én. Er det **negativt**, finnes det ingen.`, navn: "abc-formelen" },
+      { eks: D`Løs likningen $2x^2-3x=5$.`, los: [
+        D`Få null på høyre side først: $2x^2-3x-5=0$. Da er $a=2$, $b=-3$ og $c=-5$.`,
+        D`Regn ut tallet under roten for seg: $b^2-4ac=(-3)^2-4\cdot 2\cdot(-5)=9+40=49$. Det er positivt, så det blir to løsninger.`,
+        D`Sett inn: $x=\frac{-(-3)\pm\sqrt{49}}{2\cdot 2}=\frac{3\pm 7}{4}$.`,
+        D`$x=\frac{10}{4}=\frac{5}{2}$ eller $x=\frac{-4}{4}=-1$. Kontroll: $2\cdot(-1)^2-3\cdot(-1)=2+3=5$.`] },
+      { eks: D`Løs likningen $x^2-6x+7=0$ eksakt.`, los: [
+        D`Ingen hele tall har sum $-6$ og produkt 7, så vi bruker formelen: $x=\frac{6\pm\sqrt{36-28}}{2}=\frac{6\pm\sqrt{8}}{2}$.`,
+        D`$\sqrt{8}=2\sqrt{2}$, og da kan vi forkorte: $\frac{6\pm 2\sqrt{2}}{2}=3\pm\sqrt{2}$.`,
+        D`$x=3+\sqrt{2}\approx 4,41$ eller $x=3-\sqrt{2}\approx 1,59$. Summen av dem er 6 og produktet er $9-2=7$, som ventet.`] },
+      { eks: D`For hvilke verdier av $k$ har likningen $x^2+kx+9=0$ nøyaktig én løsning?`, los: [
+        D`Det skjer når diskriminanten er null: $k^2-4\cdot 1\cdot 9=0$.`,
+        D`$k^2=36$ gir $k=6$ eller $k=-6$.`,
+        D`Kontroll: $x^2+6x+9=(x+3)^2$ og $x^2-6x+9=(x-3)^2$. Én løsning betyr altså at venstresiden er et fullstendig kvadrat.`] },
+      D`### Med digitale verktøy
+      I et CAS-program (kort for det engelske {en:Computer Algebra System}) løser du likningen med én kommando. Du kan også skrive et program som bruker formelen. Da må du selv ta hånd om de tre tilfellene, og det er god trening.`,
+      { f: kode(["from math import sqrt", "", "a, b, c = 2, -3, -5", "d = b**2 - 4*a*c", "", "if d > 0:", "    print((-b - sqrt(d))/(2*a), (-b + sqrt(d))/(2*a))", "elif d == 0:", "    print(-b/(2*a))", "else:", "    print(\"Ingen løsning\")"], { ut: ["-1.0 2.5"] }), t: "Et program som løser andregradslikninger" },
+      D`Linje 1 henter kvadratroten, som ligger i en samling som heter **math**. Linje 3 gir tre variabler verdi på en gang. **if**, **elif** og **else** betyr «hvis», «ellers hvis» og «ellers», og bare én av de tre grenene kjøres. Legg merke til dobbelt likhetstegn i linje 8: Ett likhetstegn *gir* en verdi, to likhetstegn *spør* om noe er likt. Parentesene i linje 7 må være med, ellers deler programmet bare på 2 og ganger med $a$ etterpå.`,
+      { tenk: D`Hvorfor kan du se uten å regne at $5x^2+3x-8=0$ har to løsninger?`, svar: D`$a$ og $c$ har motsatt fortegn. Da er $-4ac$ positivt, og $b^2-4ac$ blir positivt uansett hva $b$ er. (Løsningene er $1$ og $-\frac{8}{5}$.)` }
+    ], oppg: [
+      { grad: 3, sp: D`La $x_1$ og $x_2$ være løsningene av $x^2+bx+c=0$. Bruk $(x-x_1)(x-x_2)$ til å vise at $x_1+x_2=-b$ og $x_1\cdot x_2=c$.`, svar: D`$(x-x_1)(x-x_2)=x^2-(x_1+x_2)x+x_1x_2$. Sammenlikner vi med $x^2+bx+c$, må $b=-(x_1+x_2)$ og $c=x_1x_2$.` },
+      { grad: 4, sp: D`Et rektangel med sidene 1 og $x$ ($x>1$) har denne egenskapen: Klipper du bort et kvadrat med side 1, har resten samme form som hele rektanglet. Finn $x$ eksakt.`, svar: D`$\frac{x}{1}=\frac{1}{x-1}$ gir $x^2-x-1=0$. $x=\frac{1+\sqrt{5}}{2}\approx 1,618$. Tallet kalles det gylne snitt.` },
+      { grad: 5, sp: D`Vis at likningen $x^2+(m+1)x+m=0$ har løsninger for alle verdier av $m$.`, svar: D`Diskriminanten er $(m+1)^2-4m=m^2-2m+1=(m-1)^2$, og den er aldri negativ. Løsningene er $-1$ og $-m$.` }
+    ] },
+  { navn: "Likning, ulikhet og parabel", ferd: ["m11-andregrad-graf"], inn: [
+      D`En parabel er en av de mest «lesbare» kurvene som finnes. Kjenner du tre ting ved den, kjenner du alt. Og de tre tingene kan du lese rett ut av funksjonsuttrykket, bare du skriver det på riktig form.`,
+      { tab: [["Form", "Eksempel", "Det du ser med en gang"], ["Utgangspunktet", D`$f(x)=x^2-2x-3$`, D`Skjæringen med $y$-aksen: $-3$`], ["Faktorisert", D`$f(x)=(x+1)(x-3)$`, D`Nullpunktene: $-1$ og $3$`], ["Fullstendig kvadrat", D`$f(x)=(x-1)^2-4$`, D`Bunnpunktet: $(1,\,-4)$`]], t: "Den samme funksjonen på tre måter. Kvadratsetningene er veien mellom dem." },
+      { f: graf({ x: [-3, 5], y: [-5, 6], h: 290, f: [{ f: x => x * x - 2 * x - 3, navn: "f", navnX: 3.9, ved: -1 }], linje: [{ x1: 1, y1: -5, x2: 1, y2: 6, farge: "graa", stiplet: true }], punkt: [{ x: -1, y: 0, farge: "gronn" }, { x: 3, y: 0, farge: "gronn" }, { x: 1, y: -4, farge: "rod" }, { x: 0, y: -3, farge: "oransje" }] }, M => tx(M.X(1) + 10, M.Y(5.2), "symmetrilinja x = 1", { f: "graa", s: 15, a: "start" }) + tx(M.X(1) + 10, M.Y(-4) + 22, "(1, −4)", { f: "rod", s: 15.5, a: "start" })), t: D`$f(x)=x^2-2x-3$. Symmetrilinja ligger midt mellom nullpunktene, og bunnpunktet ligger på den.` },
+      D`### Hva abc-formelen egentlig sier
+      Del formelen i to, så får den en geometrisk betydning:
+
+      $$x=-\frac{b}{2a}\pm\frac{\sqrt{b^2-4ac}}{2a}$$
+
+      Begge nullpunktene ligger like langt fra tallet $-\frac{b}{2a}$, ett på hver side. Altså er $x=-\frac{b}{2a}$ **symmetrilinja**. Der finner vi også topp- eller bunnpunktet, og det gjelder selv om det ikke er noen nullpunkter.`,
+      { regel: D`Grafen til $f(x)=ax^2+bx+c$ er en parabel med symmetrilinje
+
+        $$x=-\frac{b}{2a}$$
+
+        Er $a>0$, vender den hule siden opp, og det er et **bunnpunkt**. Er $a<0$, er det et **toppunkt**. Jo større tallverdi $a$ har, desto smalere er parabelen.
+
+        Er $x_1$ og $x_2$ nullpunktene, er $f(x)=a(x-x_1)(x-x_2)$.`, navn: "Parabelen" },
+      { f: graf({ x: [-4, 4], y: [-4, 6], h: 250, stegY: 2, f: [{ f: x => 2 * x * x, navn: "2x²", navnX: 1.55, ved: -1 }, { f: x => x * x, navn: "x²", navnX: -2.1, ved: 1 }, { f: x => .25 * x * x, navn: "¼x²", navnX: 3.2, ved: -1 }, { f: x => -.5 * x * x, navn: "−½x²", navnX: 2.4, ved: 1, farge: "rod" }] }), t: D`Tallet foran $x^2$ bestemmer om parabelen er smal eller vid, og hvilken vei den snur.` },
+      { eks: D`Finn toppunktet, nullpunktene og verdimengden til $f(x)=-2x^2+4x+6$.`, los: [
+        D`$a=-2$ er negativ, så grafen har et toppunkt. Symmetrilinja er $x=-\frac{4}{2\cdot(-2)}=1$.`,
+        D`$f(1)=-2+4+6=8$. Toppunktet er $(1,\,8)$.`,
+        D`Nullpunkter: $-2x^2+4x+6=0$. Del på $-2$: $x^2-2x-3=0$, altså $(x+1)(x-3)=0$ og $x=-1\lor x=3$. De ligger like langt fra 1, som de skal.`,
+        D`Ingen verdi er større enn 8, så $V_f=\langle\leftarrow,\,8]$.`] },
+      { eks: D`En parabel har nullpunktene $-2$ og $4$, og den går gjennom $(1,\,18)$. Finn funksjonsuttrykket.`, los: [
+        D`Kjente nullpunkter gir formen $f(x)=a(x+2)(x-4)$. Bare $a$ er ukjent.`,
+        D`Sett inn punktet: $f(1)=a\cdot 3\cdot(-3)=-9a$. Dette skal være 18, så $a=-2$.`,
+        D`$f(x)=-2(x+2)(x-4)=-2x^2+4x+16$. Siden $x=1$ er midt mellom nullpunktene, er $(1,\,18)$ toppunktet.`] },
+      D`### Fra likning til ulikhet
+      Likningen $x^2-2x-3=0$ spør hvor grafen *treffer* $x$-aksen. Ulikheten $x^2-2x-3<0$ spør hvor grafen ligger *under* den. Har du løst likningen, gjenstår bare å se på formen: En parabel med $a>0$ ligger under aksen mellom nullpunktene og over aksen utenfor. En skisse med nullpunktene og riktig form er nok. Du trenger verken bunnpunkt eller nøyaktig målestokk for å svare.
+
+      Er $a<0$, er det omvendt. Mange foretrekker da å gange ulikheten med $-1$ først, så parabelen vender opp som de er vant til. Husk at tegnet må snus når du gjør det.`,
+      { f: graf({ x: [-3, 5], y: [-5, 6], h: 250, f: [{ f: x => x * x - 2 * x - 3, fra: -3, til: -1, farge: "gronn" }, { f: x => x * x - 2 * x - 3, fra: -1, til: 3, farge: "rod" }, { f: x => x * x - 2 * x - 3, fra: 3, til: 5, farge: "gronn" }], punkt: [{ x: -1, y: 0, hul: true, farge: "ink" }, { x: 3, y: 0, hul: true, farge: "ink" }] }, M => tx(M.X(1), M.Y(-1.6), "f(x) < 0", { f: "rod", s: 16 }) + tx(M.X(4) + 22, M.Y(2.6), "f(x) > 0", { f: "gronn", s: 16 }) + tx(M.X(-2.2) - 20, M.Y(2.6), "f(x) > 0", { f: "gronn", s: 16 })), t: D`$x^2-2x-3<0$ når $-1<x<3$, og $x^2-2x-3>0$ når $x<-1$ eller $x>3$.` },
+      { feil: D`$x^2<9$ gir $x<3$.`, rett: D`Prøv $x=-5$: $25<9$ er usant. Tenk på grafen til $x^2-9$. Den ligger under aksen bare mellom nullpunktene, så svaret er $-3<x<3$.` },
+      { eks: D`En ball kastes, og høyden etter $t$ sekunder er $h(t)=-5t^2+20t+1$ meter. Når er ballen høyere enn 16 meter?`, los: [
+        D`Vi skal løse $-5t^2+20t+1>16$. Samle alt på venstre side: $-5t^2+20t-15>0$.`,
+        D`Del på $-5$. Da må tegnet snus: $t^2-4t+3<0$.`,
+        D`Nullpunktene er $t=1$ og $t=3$. Parabelen $t^2-4t+3$ vender opp og er negativ mellom dem.`,
+        D`Ballen er høyere enn 16 meter fra 1 til 3 sekunder, altså i 2 sekunder. Toppunktet er i $t=2$, der $h(2)=21$ meter.`] },
+      { tenk: D`Hva kan du si om fortegnet til $f(x)=x^2+4x+5$ uten å tegne?`, svar: D`Diskriminanten er $16-20=-4$, så det er ingen nullpunkter. $a>0$, så hele grafen ligger over $x$-aksen. $f(x)$ er alltid positiv.` }
+    ], oppg: [
+      { grad: 3, sp: D`Løs ulikheten $x^2+2x\geq 8$.`, svar: D`$(x+4)(x-2)\geq 0$ gir $x\leq -4$ eller $x\geq 2$.` },
+      { grad: 4, sp: D`En bro har form som en parabel. Den er 40 m lang mellom festene, og midten henger 8 m lavere enn dem. Sett bunnpunktet i origo og finn funksjonen. Hvor høyt over bunnpunktet er kabelen 10 m fra midten?`, svar: D`$f(x)=ax^2$ og $f(20)=8$ gir $a=\frac{8}{400}=0,02$. $f(10)=0,02\cdot 100=2$ m.` },
+      { grad: 5, sp: D`For hvilke verdier av $k$ ligger hele grafen til $f(x)=x^2+kx+k$ over $x$-aksen?`, svar: D`Vi må ha $k^2-4k<0$, altså $k(k-4)<0$. Det gir $0<k<4$.` }
+    ] },
+  { navn: "Test deg selv", km: "KM12759 KM12755", inn: [
+      D`Alt i dette kapitlet handler om den samme figuren, sett fra ulike kanter. Når du får en oppgave, bør du derfor alltid lage en rask skisse: Vender parabelen opp eller ned? Hvor omtrent er nullpunktene? Skissen trenger ikke være nøyaktig. Den skal bare hindre deg i å svare noe som er umulig.
+
+      ### Hvilken metode?`,
+      { tab: [["Likningen", "Metode", "Fordi"], [D`$5x^2-20=0$`, "Ta roten", D`Det er ikke noe $x$-ledd`], [D`$5x^2-20x=0$`, D`Sett $x$ utenfor`, "Det er ikke noe konstantledd"], [D`$x^2-9x+20=0$`, "Sum og produkt", "Små hele tall"], [D`$(x-3)^2=5$`, "Ta roten", "Kvadratet er alt fullstendig"], [D`$3x^2-7x+1=0$`, "abc-formelen", "Den virker alltid"]], t: D`abc-formelen virker for alle fem, men den er sjelden raskest.` },
+      { eks: D`Stopplengden til en bil består av to deler: strekningen bilen kjører før sjåføren reagerer, og bremselengden. Med ett sekunds reaksjonstid på tørr asfalt er stopplengden omtrent $s(v)=v+\frac{v^2}{15,7}$ meter når farten er $v$ m/s. Hvor fort kan du kjøre når du skal kunne stoppe på 45 meter?`, navn: "En modell fra trafikken", los: [
+        D`Sett $s(v)=45$: $v+\frac{v^2}{15,7}=45$. Gang med 15,7 og samle: $v^2+15,7v-706,5=0$.`,
+        D`abc-formelen: $v=\frac{-15,7\pm\sqrt{15,7^2+4\cdot 706,5}}{2}\approx\frac{-15,7\pm 55,4}{2}$.`,
+        D`Den positive løsningen er $v\approx 19,86$ m/s. Den negative har ingen mening her.`,
+        D`$19,86\cdot 3,6\approx 71,5$ km/h. I 80 km/h trenger du omtrent 54 meter.`,
+        D`Modellen bygger på en friksjon på 0,8, som er vanlig for gode dekk på tørr vei. På våt vei er bremselengden mye lengre, og på is mangedobles den. Da er ikke modellen gyldig.`] },
+      { f: graf({ x: [0, 35], y: [0, 110], steg: 5, stegY: 20, h: 250, xnavn: "m/s", ynavn: "m", f: [{ f: v => v + v * v / 15.7, navn: "stopplengde", navnX: 25, ved: 1 }, { f: v => v, navn: "reaksjon", navnX: 29, ved: -1, stiplet: true }], punkt: [{ x: 19.86, y: 45, farge: "rod" }] }, M => tx(M.X(19.86) + 12, M.Y(45) + 16, "(19,9; 45)", { f: "rod", s: 15, a: "start" })), t: D`Stopplengden øker raskere og raskere. Dobler du farten, blir reaksjonsdelen dobbelt så lang, men bremselengden fire ganger så lang.` },
+      { eks: D`Funksjonen $f(x)=x^2-2px+4$ er gitt. For hvilke $p$ har $f$ to nullpunkter? Hvor er bunnpunktet, uttrykt ved $p$?`, navn: "Når det er en bokstav til", los: [
+        D`To nullpunkter krever positiv diskriminant: $(-2p)^2-4\cdot 1\cdot 4>0$, altså $4p^2>16$ og $p^2>4$.`,
+        D`Det er en andregradsulikhet i $p$. $p^2-4>0$ utenfor nullpunktene, så $p<-2$ eller $p>2$.`,
+        D`Symmetrilinja er $x=-\frac{-2p}{2}=p$, og $f(p)=p^2-2p^2+4=4-p^2$. Bunnpunktet er $(p,\,4-p^2)$.`,
+        D`Kontroll: Når $p=\pm 2$, er bunnpunktet på $x$-aksen. Det er grensen mellom to og ingen nullpunkter, akkurat som vi fant.`] },
+      D`Det siste eksemplet viser en type oppgave som er vanlig på eksamen: En av bokstavene er en **parameter**. Den er et fast tall vi ikke har bestemt ennå. Behandle parameteren som et tall når du løser med hensyn på $x$, og spør til slutt hvilke verdier som gir det du vil ha.
+
+      Tenk også over hva svaret betyr. En lengde kan ikke være negativ, og en ball kan ikke være under bakken. Likningen vet ikke det. Den gir deg begge løsningene, og det er du som må velge. Skriv alltid en kort begrunnelse når du forkaster en løsning, for eksempel «$x=-3$ passer ikke, fordi $x$ er en lengde».
+
+      Det motsatte skjer også: Noen forkaster en løsning bare fordi den er negativ. Er $x$ en temperatur, en posisjon på en tallinje eller bare et tall, kan den godt være mindre enn null. Spør hva bokstaven står for før du stryker noe. Har oppgaven ingen sammenheng med virkeligheten, skal begge løsningene alltid med.`
+    ], oppg: [
+      { grad: 1, sp: UTEN + D`Løs likningene $x^2-7x+12=0$ og $4x^2=9$.`, svar: D`$(x-3)(x-4)=0$ gir $x=3\lor x=4$. $x^2=\frac{9}{4}$ gir $x=\pm\frac{3}{2}$.` },
+      { grad: 1, sp: UTEN + D`Finn symmetrilinja og bunnpunktet til $f(x)=x^2+6x+4$.`, svar: D`$x=-3$, og $f(-3)=9-18+4=-5$. Bunnpunktet er $(-3,\,-5)$.` },
+      { grad: 2, sp: UTEN + D`Løs likningen $3x^2+2x-8=0$.`, svar: D`$x=\frac{-2\pm\sqrt{4+96}}{6}=\frac{-2\pm 10}{6}$, så $x=\frac{4}{3}\lor x=-2$.` },
+      { grad: 2, sp: UTEN + D`Løs ulikheten $x^2-5x<0$.`, svar: D`$x(x-5)<0$ mellom nullpunktene: $0<x<5$.` },
+      { grad: 3, sp: UTEN + D`Løs likningen $\frac{x+3}{x}=\frac{x}{x-2}$, og kontroller svaret.`, svar: D`$(x+3)(x-2)=x^2$ gir $x^2+x-6=x^2$, så $x=6$. Kontroll: $\frac{9}{6}=\frac{6}{4}$.` },
+      { grad: 3, sp: UTEN + D`En parabel har bunnpunktet $(2,\,-3)$ og går gjennom $(0,\,5)$. Finn funksjonsuttrykket.`, svar: D`$f(x)=a(x-2)^2-3$ og $f(0)=4a-3=5$ gir $a=2$. $f(x)=2(x-2)^2-3=2x^2-8x+5$.` },
+      { grad: 4, sp: MED + D`Billettprisen til en revy er 120 kr, og da kommer 300 personer. For hver krone prisen økes, kommer det 2 færre. Hvilken pris gir størst inntekt, og hvor stor er den?`, svar: D`Øker prisen $x$ kr, er inntekten $I(x)=(120+x)(300-2x)$. Nullpunktene er $-120$ og $150$, og symmetrilinja er $x=15$. Prisen bør være 135 kr. Inntekten er $135\cdot 270=36\,450$ kr.` },
+      { grad: 4, sp: UTEN + D`Hypotenusen i en rettvinklet trekant er 2 cm lengre enn den lengste kateten, som igjen er 2 cm lengre enn den korteste. Finn sidene.`, svar: D`La den lengste kateten være $x$: $(x-2)^2+x^2=(x+2)^2$ gir $x^2-8x=0$. $x=0$ passer ikke, så $x=8$. Sidene er 6, 8 og 10 cm.` },
+      { grad: 5, sp: UTEN + D`Linja $y=2x+k$ er tangent til parabelen $y=x^2$, det vil si at de har nøyaktig ett felles punkt. Finn $k$ og punktet.`, svar: D`$x^2-2x-k=0$ skal ha én løsning: $4+4k=0$ gir $k=-1$. Da er $(x-1)^2=0$, og punktet er $(1,\,1)$.` },
+      { grad: 5, sp: UTEN + abc(D`La $f(x)=ax^2+bx+c$ med $a>0$.`, D`Vis at den minste verdien er $c-\frac{b^2}{4a}$.`, D`Bruk dette til å forklare at $f$ har to nullpunkter bare når $b^2-4ac>0$.`), svar: svar(D`$f\left(-\frac{b}{2a}\right)=\frac{b^2}{4a}-\frac{b^2}{2a}+c=c-\frac{b^2}{4a}$`, D`Grafen vender opp. Den krysser $x$-aksen to ganger bare når bunnpunktet er under aksen: $c-\frac{b^2}{4a}<0$. Gang med $4a>0$: $4ac-b^2<0$, altså $b^2-4ac>0$.`) }
+    ] }
+  ],
+  sam: [
+    D`Et produkt er null bare når en av faktorene er null. Del aldri på $x$, for da kan du miste løsningen $x=0$.`,
+    D`abc-formelen: $x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$. Den kommer av å lage et fullstendig kvadrat.`,
+    D`$b^2-4ac$ positivt gir to løsninger, null gir én, negativt gir ingen.`,
+    D`Symmetrilinja er $x=-\frac{b}{2a}$. Der ligger topp- eller bunnpunktet, midt mellom nullpunktene.`,
+    D`Faktorisert form viser nullpunktene, fullstendig kvadrat viser bunnpunktet eller toppunktet.`,
+    D`En andregradsulikhet løses ved å finne nullpunktene og se på formen til parabelen.`] },
+{ navn: "Likningssett og ulikheter", laer: [
+    "Løse likningssett grafisk, ved innsetting og ved addisjon",
+    "Løse likningssett der den ene likningen er av andre grad",
+    "Forklare hvorfor ulikhetstegnet snus når vi ganger med et negativt tall",
+    "Bruke fortegnslinje på produkter og brøker"],
+  inn: [D`Til nå har vi stort sett hatt én ukjent og ett likhetstegn. Virkeligheten er ofte rikere. Et kafébesøk har to priser vi ikke kjenner. En bedrift vil ikke vite når overskuddet er *nøyaktig* null, men når det er *større* enn null. Da trenger vi likningssett og ulikheter.
+
+  Begge deler handler om å oversette til noe vi kan fra før. Et likningssett med to ukjente gjøres om til én likning med én ukjent. En ulikhet gjøres om til et spørsmål om fortegn.`],
+  del: [
+  { navn: "Likningssett", ferd: ["m11-likningssett"], inn: [
+      D`To kaffe og én bolle koster 125 kr. Én kaffe og to boller koster 115 kr. Hva koster en kaffe? Den første opplysningen er ikke nok: Kaffen kan koste 50 og bollen 25, eller 45 og 35. Det finnes uendelig mange par som passer. Men bare *ett* par passer med begge opplysningene.
+
+      La kaffen koste $x$ kr og bollen $y$ kr. Vi har et **likningssett**:
+
+      $$\cases{2x+y=125 \\ x+2y=115}$$
+
+      Løsningen er et tallpar $(x,\,y)$ som gjør **begge** likningene sanne samtidig.`,
+      { f: graf({ x: [0, 80], y: [0, 130], steg: 10, stegY: 25, h: 270, xnavn: "x", ynavn: "y", f: [{ f: x => 125 - 2 * x, fra: 0, til: 62.5, navn: "2x + y = 125", navnX: 19, ved: 1 }, { f: x => (115 - x) / 2, navn: "x + 2y = 115", navnX: 66, ved: 1 }], punkt: [{ x: 45, y: 35, farge: "rod" }] }, M => tx(M.X(45) - 12, M.Y(35) + 20, "(45, 35)", { f: "rod", s: 16, a: "end" })), t: D`Hver likning er en linje: alle parene som passer med den. Bare skjæringspunktet ligger på begge. Kaffen koster 45 kr og bollen 35 kr.` },
+      D`Grafen viser hva som foregår, men den er sjelden nøyaktig nok. Derfor har vi to regnemetoder. Begge har samme mål: å bli kvitt den ene ukjente.`,
+      { regel: D`**Innsettingsmetoden:** Finn et uttrykk for den ene ukjente i den ene likningen, og sett det inn i den andre.
+
+        **Addisjonsmetoden:** Gang likningene med tall slik at den ene ukjente får motsatte tall foran seg. Legg likningene sammen, så faller den bort.`, navn: "To metoder" },
+      { eks: D`Løs likningssettet over med innsettingsmetoden.`, los: [
+        D`Den første likningen er enklest å løse for $y$: $y=125-2x$.`,
+        D`Sett hele uttrykket inn for $y$ i den **andre** likningen, med parentes: $x+2(125-2x)=115$.`,
+        D`Nå er det én ukjent: $x+250-4x=115$, så $-3x=-135$ og $x=45$.`,
+        D`Finn $y$ fra uttrykket i det første steget: $y=125-2\cdot 45=35$.`,
+        D`Kontroller i begge: $2\cdot 45+35=125$ og $45+2\cdot 35=115$.`] },
+      { eks: D`Løs likningssettet $3x+2y=4$ og $5x-3y=13$ med addisjonsmetoden.`, los: [
+        D`Vi vil ha motsatte tall foran $y$. Gang den første med 3 og den andre med 2: $9x+6y=12$ og $10x-6y=26$.`,
+        D`Legg sammen, venstre side for seg og høyre for seg: $19x=38$, så $x=2$. Det er lov, fordi vi legger til like mye på begge sider.`,
+        D`Sett inn i en av de opprinnelige: $3\cdot 2+2y=4$ gir $y=-1$.`,
+        D`Løsningen er $x=2\land y=-1$. Tegnet $\land$ betyr «og». Kontroll i den andre: $5\cdot 2-3\cdot(-1)=13$.`] },
+      { feil: D`$x=2$, altså er oppgaven løst.`, rett: D`Løsningen på et likningssett er et **par**. Uten $y$ er svaret halvt.` },
+      D`Som for vanlige likninger er det tre muligheter når begge likningene er rette linjer. Krysser linjene, er det én løsning. Er de parallelle, er det ingen, og regningen ender med noe umulig, som $0=5$. Er de samme linje, er det uendelig mange, og regningen ender med $0=0$.
+
+      ### Når den ene grafen er en parabel
+      Er den ene likningen av andre grad, bruker vi **innsetting**. Da får vi en andregradslikning, og den kan ha to, én eller ingen løsninger. Det er akkurat like mange ganger som en linje kan treffe en parabel.`,
+      { eks: D`Finn skjæringspunktene mellom $y=x^2-4x+1$ og $y=x-3$ ved regning.`, los: [
+        D`I et skjæringspunkt har de to grafene samme $y$. Sett uttrykkene lik hverandre: $x^2-4x+1=x-3$.`,
+        D`Samle på én side: $x^2-5x+4=0$, altså $(x-1)(x-4)=0$.`,
+        D`$x=1$ gir $y=1-3=-2$. $x=4$ gir $y=4-3=1$.`,
+        D`Skjæringspunktene er $(1,\,-2)$ og $(4,\,1)$. Bruk alltid den enkleste likningen, her linja, når du finner $y$. Kontroller gjerne med den andre: $4^2-4\cdot 4+1=1$.`] },
+      { f: graf({ x: [-1, 6], y: [-5, 5], h: 260, f: [{ f: x => x * x - 4 * x + 1, navn: "y = x² − 4x + 1", navnX: .15, ved: 1, dx: 98, dy: -4 }, { f: x => x - 3, navn: "y = x − 3", navnX: 5.3, ved: -1, dx: -6 }], punkt: [{ x: 1, y: -2, farge: "rod" }, { x: 4, y: 1, farge: "rod" }] }), t: "En linje og en parabel med to skjæringspunkter" },
+      { eks: D`Et rektangel har omkretsen 34 cm og diagonalen 13 cm. Finn sidene.`, los: [
+        D`La sidene være $x$ og $y$. Omkretsen gir $2x+2y=34$, altså $y=17-x$. Pytagoras gir $x^2+y^2=169$.`,
+        D`Sett inn med parentes: $x^2+(17-x)^2=169$.`,
+        D`Gang ut: $2x^2-34x+289=169$, så $2x^2-34x+120=0$ og $x^2-17x+60=0$.`,
+        D`To tall med sum 17 og produkt 60 er 5 og 12. $x=5$ gir $y=12$, og $x=12$ gir $y=5$. Det er det samme rektanglet: Sidene er 5 cm og 12 cm.`] },
+      { tenk: D`Et likningssett har likningene $y=2x+1$ og $y=2x+k$. For hvilke verdier av $k$ har det ingen løsning? Finnes det en verdi som gir uendelig mange?`, svar: D`Linjene er parallelle. For $k\neq 1$ er det ingen løsning. For $k=1$ er det samme linje, og alle punktene på den er løsninger.` }
+    ], oppg: [
+      { grad: 2, sp: D`Løs likningssettet $x+y=10$ og $x-y=3$ i hodet. Forklar hvorfor addisjonsmetoden er så rask her.`, svar: D`Legg sammen: $2x=13$, så $x=6,5$ og $y=3,5$. $y$ faller bort med en gang fordi tallene foran er $1$ og $-1$.` },
+      { grad: 4, sp: D`En båt bruker 3 timer på 36 km medstrøms og 4 timer på samme strekning motstrøms. Finn farten i stille vann og farten til strømmen.`, svar: D`$x+y=12$ og $x-y=9$. Båten går 10,5 km/h og strømmen 1,5 km/h.` },
+      { grad: 5, sp: D`Parabelen $y=ax^2+bx+1$ går gjennom $(1,\,6)$ og $(-2,\,3)$. Finn $a$ og $b$.`, svar: D`$a+b=5$ og $4a-2b=2$, altså $2a-b=1$. Legg sammen: $3a=6$, så $a=2$ og $b=3$.` }
+    ] },
+  { navn: "Ulikheter og fortegnslinje", ferd: ["m11-ulikheter"], inn: [
+      D`En **ulikhet** har ofte uendelig mange løsninger. $3x+2<14$ er sann for alle tall mindre enn 4, og svaret skrives $x<4$ eller $\langle\leftarrow,\,4\rangle$. Vi løser den som en likning, med ett unntak som du må forstå for å huske:`,
+      { regel: D`Når vi ganger eller deler begge sider med et **negativt** tall, må ulikhetstegnet **snus**.`, navn: "Snu tegnet" },
+      { f: F.svg(440, 134, [36, 100].map((y, i) => { const X = v => 220 + v * 34; let s = F.linje(10, y, 432, y, { b: 2, pil: true }); for (let v = -6; v <= 5; v++) s += F.linje(X(v), y - 4, X(v), y + 4, { b: 1.8 }) + F.tx(X(v), y + 22, tall(v), { s: 13.5 }); (i ? [[-2, "bla"], [-5, "rod"]] : [[2, "bla"], [5, "rod"]]).forEach(([v, f]) => { s += `<circle cx="${X(v)}" cy="${y}" r="6.5" fill="${FARGE[f]}" stroke="#1d1a2f" stroke-width="1.8"/>`; }); return s + F.tx(X(i ? -3.5 : 3.5), y - 12, i ? "−2 > −5" : "2 < 5", { s: 15.5 }); }).join(""), { alt: "Tallene 2 og 5, og speilbildene −2 og −5", maks: 480 }), t: D`Å gange med $-1$ speiler tallinja om null. Det tallet som lå lengst til høyre, havner lengst til venstre.` },
+      { eks: D`Løs ulikheten $4-3x\leq 2(x+7)$.`, los: [
+        D`Løs opp og samle: $4-3x\leq 2x+14$, altså $-5x\leq 10$.`,
+        D`Del på $-5$ og snu tegnet: $x\geq -2$.`,
+        D`Kontroller med et tall i løsningen, for eksempel $x=0$: $4\leq 14$ er sant. Og med et tall utenfor, $x=-3$: $13\leq 8$ er usant.`,
+        D`Du kan slippe å snu ved å samle $x$-ene på den siden der det blir flest: $-10\leq 5x$ gir $-2\leq x$. Det er det samme.`] },
+      D`### Fortegnslinja
+      Er uttrykket mer innviklet, som $(x+2)(x-3)<0$, spør vi: Når er produktet negativt? Et produkt av to tall er negativt når de har *ulikt* fortegn. Altså må vi holde orden på fortegnet til hver faktor. Det gjør vi med en **fortegnslinje**. Hel strek betyr positiv, stiplet betyr negativ.
+
+      Nøkkelen er at et slikt uttrykk bare kan skifte fortegn der det er null eller ikke er definert. Mellom to slike punkter er fortegnet det samme hele veien.`,
+      { f: fortegn([-2, 3], [["x + 2", [-1, 1, 1], ["0"]], ["x − 3", [-1, -1, 1], ["", "0"]], ["(x + 2)(x − 3)", [1, -1, 1], ["0", "0"]]], { los: [[0, 1]] }), t: D`Fortegnslinje for $(x+2)(x-3)$. Den nederste linja finner vi ved å telle stiplede streker i hver kolonne: et odde antall gir minus. Løsningen av $(x+2)(x-3)<0$ er det gule området, $-2<x<3$.` },
+      { regel: D`1. Samle alt på venstre side, så det står null til høyre.
+        2. Faktoriser. Er det brøker, sett på felles brøkstrek.
+        3. Tegn fortegnslinje for hver faktor.
+        4. Finn fortegnet til hele uttrykket, og les av svaret. Skal endepunktene være med?`, navn: "Slik løser du en ulikhet med fortegnslinje" },
+      { eks: D`Løs ulikheten $x^2\geq 2x+8$.`, los: [
+        D`Samle: $x^2-2x-8\geq 0$. Faktoriser: $(x+2)(x-4)\geq 0$.`,
+        { t: D`Tegn fortegnslinja:`, f: fortegn([-2, 4], [["x + 2", [-1, 1, 1], ["0"]], ["x − 4", [-1, -1, 1], ["", "0"]], ["(x + 2)(x − 4)", [1, -1, 1], ["0", "0"]]], { los: [[-1, 0], [1, 2]] }) },
+        D`Uttrykket skal være positivt eller null. Endepunktene er altså med: $x\leq -2$ eller $x\geq 4$.`,
+        D`Svaret består av to deler. Det kan **ikke** skrives $4\leq x\leq -2$, for ingen tall er både over 4 og under $-2$.`] },
+      D`### Brøker
+      I en brøk er reglene de samme, for en brøk er negativ akkurat når teller og nevner har ulikt fortegn. Men nevneren kan ikke være null. Der setter vi × på linja, og det punktet er aldri med i løsningen.`,
+      { eks: D`Løs ulikheten $\frac{x+5}{x-1}\leq 3$.`, los: [
+        D`Det er fristende å gange med $x-1$. Men vi vet ikke om $x-1$ er positiv eller negativ, og da vet vi ikke om tegnet skal snus. Vi samler i stedet: $\frac{x+5}{x-1}-3\leq 0$.`,
+        D`Felles brøkstrek: $\frac{x+5-3(x-1)}{x-1}=\frac{-2x+8}{x-1}\leq 0$. Sett $-2$ utenfor i telleren: $\frac{-2(x-4)}{x-1}\leq 0$.`,
+        { t: D`Fortegnslinje, der også faktoren $-2$ får sin egen linje:`, f: fortegn([1, 4], [["−2", [-1, -1, -1]], ["x − 4", [-1, -1, 1], ["", "0"]], ["x − 1", [-1, 1, 1], ["0"]], ["−2(x − 4) : (x − 1)", [-1, 1, -1], ["×", "0"]]], { los: [[-1, 0], [1, 2]], b: 440 }) },
+        D`Uttrykket er negativt eller null når $x<1$ eller $x\geq 4$. Tallet 1 er ikke med, for der er brøken ikke definert.`,
+        D`Kontroll: $x=0$ gir $-5\leq 3$, sant. $x=2$ gir $7\leq 3$, usant. $x=5$ gir $2,5\leq 3$, sant.`] },
+      { feil: D`$\frac{4}{x}>2$ ganges med $x$ og gir $4>2x$, altså $x<2$.`, rett: D`Prøv $x=-1$: $-4>2$ er usant, enda $-1<2$. Å gange med $x$ er bare lov når vi vet at $x$ er positiv. Riktig svar er $0<x<2$.` },
+      { tenk: D`Løs $(x-3)^2>0$ og $(x-3)^2\leq 0$ uten å regne.`, svar: D`Et kvadrat er aldri negativt. Den første er sann for alle $x$ unntatt 3. Den andre er bare sann for $x=3$.` }
+    ], oppg: [
+      { grad: 3, sp: D`En bedrift har overskuddet $O(x)=-2x^2+80x-600$ kroner når den selger $x$ varer. Når går den med overskudd?`, svar: D`$-2(x^2-40x+300)>0$ gir $(x-10)(x-30)<0$, så $10<x<30$. Den må selge fra 11 til 29 varer.` },
+      { grad: 4, sp: D`Løs ulikheten $\frac{x}{x+2}<\frac{1}{x}$.`, svar: D`$\frac{x^2-x-2}{x(x+2)}=\frac{(x-2)(x+1)}{x(x+2)}<0$. Fortegnslinje gir $-2<x<-1$ eller $0<x<2$.` },
+      { grad: 5, sp: D`Lag en ulikhet som har løsningen $x<-1$ eller $x\geq 5$. Forklar hvordan du tenkte.`, linjer: 3, svar: D`For eksempel $\frac{x-5}{x+1}\geq 0$. Fortegnet skifter i $-1$ og 5. Faktoren $x+1$ må stå i nevneren, for da er $-1$ ikke med.` }
+    ] },
+  { navn: "Test deg selv", km: "KM12755 KM12759", inn: [
+      D`I dette kapitlet møtes algebra og grafer. Nesten hver oppgave kan løses på to måter: ved regning og ved å lese av en graf. Bruk den ene til å kontrollere den andre. En graftegner er perfekt til det, og en skisse for hånd holder ofte.`,
+      { tab: [["Spørsmål", "På grafen", "Ved regning"], [D`$f(x)=0$`, D`Der grafen treffer $x$-aksen`, "Faktoriser eller bruk abc-formelen"], [D`$f(x)>0$`, D`Der grafen er over $x$-aksen`, "Fortegnslinje"], [D`$f(x)=g(x)$`, "Der grafene krysser hverandre", "Samle på én side og løs likningen"], [D`$f(x)<g(x)$`, D`Der $f$ ligger under $g$`, D`Fortegnslinje for $f(x)-g(x)$`]], t: "To måter å svare på det samme spørsmålet" },
+      { eks: D`Funksjonene $f(x)=x^2-3x$ og $g(x)=2x+6$ er gitt. Løs $f(x)=g(x)$ og $f(x)<g(x)$, og vis svarene på en graf.`, navn: "Likning og ulikhet i samme figur", los: [
+        D`$x^2-3x=2x+6$ gir $x^2-5x-6=0$, altså $(x+1)(x-6)=0$. Grafene krysser hverandre når $x=-1$ og $x=6$.`,
+        D`$f(x)<g(x)$ betyr $(x+1)(x-6)<0$. Produktet er negativt mellom nullpunktene: $-1<x<6$.`,
+        { t: D`På grafen ser vi at parabelen ligger under linja akkurat der:`, f: graf({ x: [-3, 8], y: [-4, 20], stegY: 4, h: 250, f: [{ f: x => x * x - 3 * x, navn: "f", navnX: 5.2, ved: -1 }, { f: x => 2 * x + 6, navn: "g", navnX: 2.5, ved: 1 }], punkt: [{ x: -1, y: 4, farge: "rod" }, { x: 6, y: 18, farge: "rod" }], linje: [{ x1: -1, y1: 0, x2: -1, y2: 4, farge: "graa", stiplet: true }, { x1: 6, y1: 0, x2: 6, y2: 18, farge: "graa", stiplet: true }] }, M => F.linje(M.X(-1), M.Y(0), M.X(6), M.Y(0), { f: "gul", b: 6 })) }] },
+      { eks: D`En kinosal har 120 plasser. Voksne betaler 160 kr og barn 110 kr. En forestilling er utsolgt, og billettene ga 16 700 kr. Hvor mange barn var der? En annen dag er salen også full. Hvor mange voksne må det minst være for at inntekten skal passere 18 000 kr?`, navn: "Likningssett og ulikhet i samme situasjon", los: [
+        D`La $x$ være antall voksne og $y$ antall barn. Da er $x+y=120$ og $160x+110y=16\,700$.`,
+        D`Innsetting med $y=120-x$: $160x+13\,200-110x=16\,700$, så $50x=3500$ og $x=70$. Det var 50 barn.`,
+        D`Inntekten med full sal er $160x+110(120-x)=50x+13\,200$. Den skal være over 18 000: $50x>4800$, altså $x>96$.`,
+        D`Antall voksne er et helt tall, så det må være minst 97.`] },
+      D`Merk forskjellen på de to svarene i eksemplet. Likningssettet ga ett tall. Ulikheten ga et område, og så måtte vi tenke over at bare hele tall er mulige. Med $x>96$ er 97 det minste. Hadde det stått $x\geq 96$, ville 96 vært nok. Les derfor nøye om teksten sier «over», «minst», «høyst» eller «under».
+
+      ### Vanlige snubletråder
+      - Å glemme parentes når et uttrykk settes inn i et annet, særlig når det står et minustegn foran.
+      - Å glemme å snu tegnet når du deler på et negativt tall.
+      - Å gange en ulikhet med noe som inneholder $x$.
+      - Å ta med tall som gjør nevneren null.
+      - Å svare med bare $x$ når det også er en $y$.
+
+      Finn ut hvilken av dem som er *din* feil. De fleste har én eller to som går igjen. Når du vet hvilke, kan du sjekke akkurat dem på en prøve.
+
+      Er du usikker på om en ulikhet er riktig løst, er det enkelt å kontrollere: Velg ett tall fra hvert område på fortegnslinja, og sett det inn i den opprinnelige ulikheten. Med tre områder trenger du tre tall. Det tar under ett minutt, og det fanger opp både fortegnsfeil og punkter som ikke skulle vært med.
+
+      Husk også at oppgaver som blander likninger og ulikheter, nesten alltid henger sammen: Løsningene av likningen er grensene i ulikheten. Har du løst den første deloppgaven, er mesteparten av den neste gjort. Les derfor hele oppgaven før du begynner.`
+    ], oppg: [
+      { grad: 1, sp: UTEN + D`Løs likningssettet $y=3x-5$ og $x+y=7$.`, svar: D`$x+3x-5=7$ gir $x=3$ og $y=4$.` },
+      { grad: 1, sp: UTEN + D`Løs ulikheten $5-2x>11$.`, svar: D`$-2x>6$, så $x<-3$.` },
+      { grad: 2, sp: UTEN + D`Løs likningssettet $4x+3y=1$ og $2x-y=8$.`, svar: D`Gang den andre med 3 og legg sammen: $10x=25$, så $x=2,5$ og $y=-3$.` },
+      { grad: 2, sp: UTEN + D`Løs ulikheten $x^2+x-12\leq 0$.`, svar: D`$(x+4)(x-3)\leq 0$ gir $-4\leq x\leq 3$.` },
+      { grad: 3, sp: UTEN + D`Finn skjæringspunktene mellom $y=x^2-2$ og $y=-x+4$.`, svar: D`$x^2+x-6=0$ gir $x=-3$ og $x=2$. Punktene er $(-3,\,7)$ og $(2,\,2)$.` },
+      { grad: 3, sp: UTEN + D`Løs ulikheten $\frac{2x-6}{x+1}\geq 0$.`, svar: D`Fortegnet skifter i $-1$ (×) og 3. Svaret er $x<-1$ eller $x\geq 3$.` },
+      { grad: 4, sp: UTEN + D`For hvilke verdier av $k$ har $y=x^2$ og $y=4x+k$ to felles punkter?`, svar: D`$x^2-4x-k=0$ må ha positiv diskriminant: $16+4k>0$, så $k>-4$.` },
+      { grad: 4, sp: MED + D`To mobilabonnementer koster $A(x)=149+1,2x$ og $B(x)=329+0,3x$ kr når du bruker $x$ GB ekstra data. Når er B billigst? Hva koster de da de er like dyre?`, svar: D`$329+0,3x<149+1,2x$ gir $0,9x>180$ og $x>200$. Ved 200 GB koster begge 389 kr.` },
+      { grad: 5, sp: UTEN + D`Løs ulikheten $\frac{x^2-4}{x-1}\leq x+2$. Tips: Sett $x+2$ utenfor.`, svar: D`$(x+2)\left(\frac{x-2}{x-1}-1\right)\leq 0$. Parentesen er $\frac{-1}{x-1}$. Altså $\frac{-(x+2)}{x-1}\leq 0$, som er $\frac{x+2}{x-1}\geq 0$. Svaret er $x\leq -2$ eller $x>1$.` },
+      { grad: 5, sp: UTEN + D`Summen av to positive tall er 12. Vis at produktet av dem aldri kan bli større enn 36.`, svar: D`Tallene er $x$ og $12-x$. $36-x(12-x)=x^2-12x+36=(x-6)^2\geq 0$. Altså er $x(12-x)\leq 36$.` }
+    ] }
+  ],
+  sam: [
+    D`Løsningen på et likningssett er et tallpar som passer i begge likningene. På grafen er det et skjæringspunkt.`,
+    D`Innsetting: finn et uttrykk for den ene ukjente og sett det inn med parentes. Addisjon: få motsatte tall foran den ene ukjente, og legg sammen.`,
+    D`En linje og en parabel kan ha to, ett eller ingen felles punkter.`,
+    D`Snu ulikhetstegnet når du ganger eller deler med et negativt tall.`,
+    D`Fortegnslinje: samle på én side, faktoriser, tegn en linje for hver faktor og tell de negative.`,
+    D`Gang aldri en ulikhet med noe som inneholder $x$. Tall som gjør nevneren null, er aldri med.`] },
 ]];
 }

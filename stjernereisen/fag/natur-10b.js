@@ -466,14 +466,14 @@ lag({
   id: "nf10-kretslop", kap: "Klima og kretsløp", navn: "Stoffene går i ring", ikon: "♻️", om: "Karbon, nitrogen og energi: hva brukes om igjen, og hva må fylles på hele tiden?",
   forklar: () => [
     { t: "Man kan lukke jord, vann og en plante inne i en stor glassflaske med kork. Står den i lyset, kan planten leve i årevis. Ingen vanner den. Ingen gir den luft. Hvordan går det an? **Stoffene brukes om igjen.** Det eneste som må komme inn, er lys." },
-    { t: "Motoren er to reaksjoner som er hverandres motsetning. **Fotosyntesen** lagrer lysenergi i glukose. **Celleåndingen** frigjør den igjen, slik at cellene kan bruke den.", f: F.steg([[tx(kjem("6 CO2 + 6 H2O -> C6H12O6 + 6 O2")), "fotosyntese: energi inn som lys"], [tx(kjem("C6H12O6 + 6 O2 -> 6 CO2 + 6 H2O")), "celleånding: energien blir frigjort"]]) },
+    { t: "Motoren er to reaksjoner som er hverandres motsetning. **Fotosyntesen** lagrer lysenergi i glukose. **Celleåndingen** frigjør den igjen, slik at cellene kan bruke den.", f: F.steg([[tx("6 CO₂ + 6 H₂O"), "inn i fotosyntesen, sammen med lys"], [tx("→ C₆H₁₂O₆ + 6 O₂"), "ut: glukose og oksygen"], [tx("C₆H₁₂O₆ + 6 O₂"), "inn i celleåndingen"], [tx("→ 6 CO₂ + 6 H₂O"), "ut, og energien blir frigjort"]]) },
     { t: "**Vanlig misforståelse:** «Planter har fotosyntese, og dyr har celleånding.» Planter har *begge*. Celleånding foregår i alle levende celler, døgnet rundt. Om natta tar en plante opp oksygen, akkurat som du gjør. Og massen i et tre kommer mest fra **lufta**, ikke fra jorda.", f: FIG.slikn() },
     { t: "Slik flytter karbonet seg mellom luft, liv, hav og berggrunn. Finn pilene som *ikke* kan snus på noen få år. Hvilke er laget av mennesker?", f: F.bilde("karbonkretslop", { utforsk: true }) },
     { t: "Naturen flytter enorme mengder: Planter på land tar opp rundt 140 milliarder tonn karbon i året, og nesten like mye går tilbake. Vi slipper ut omtrent 11. Er ikke det lite? Nei, for det kommer *i tillegg* hvert år. Omtrent halvparten blir værende i lufta (snitt 2015–2024, Global Carbon Budget).", f: FIG.sbudsjett() },
     { t: "**Nitrogen** finnes i alle proteiner og i DNA. Lufta er 78 % nitrogen, men bindingen mellom de to atomene er så sterk at planter og dyr ikke kan bruke gassen. Noen **bakterier** kan. De gjør nitrogen om til stoffer plantene tar opp gjennom røttene. Følg pilene.", f: F.bilde("nitrogenkretslop", { utforsk: true }) },
     { t: "Vi har lært å gjøre det samme i fabrikk. **Kunstgjødsel** gir mat til omtrent halvparten av verdens mennesker. Men regnet vasker noe ut i elver og fjorder. Der vokser alger og «lurv». Når de dør, bruker nedbryterne opp oksygenet på bunnen. Det skjer i Oslofjorden i dag. Nytten og skaden kommer fra det samme stoffet." },
     { t: "**Energien går ikke i ring.** Den kommer inn som lys og ender som varme. For hvert ledd i næringskjeden går omtrent en tidel videre. Resten brukes til å leve, eller blir ikke spist. Derfor er det lite plass til rovdyr på toppen.", f: FIG.spyr() },
-    { t: "Regn slik når ti prosent går videre:", f: F.steg([["10\\,000\\text{ kJ}\\cdot0,1=1\\,000\\text{ kJ}", "fra gress til hare"], ["1\\,000\\text{ kJ}\\cdot0,1=100\\text{ kJ}", "fra hare til rev"]]) }
+    { t: "Regn slik når ti prosent går videre.\n\n**Husk:** Stoffene går i ring, energien strømmer gjennom. Planter har både fotosyntese og celleånding. Klimaproblemet er karbon som kommer *i tillegg*, fra lagre som har ligget i ro.", f: F.steg([["10\\,000\\text{ kJ}\\cdot0,1=1\\,000\\text{ kJ}", "fra gress til hare"], ["1\\,000\\text{ kJ}\\cdot0,1=100\\text{ kJ}", "fra hare til rev"]]) }
   ],
   B: `1 # fotosyntese # planter lager glukose ved hjelp av lys
 1 # celleånding # cellene frigjør energi fra glukose med oksygen
@@ -563,7 +563,7 @@ lag({
 5 # I en lukket flaske med planter, bakterier og jord øker karbondioksidet i flere dager på rad. Hva er den beste forklaringen? # Celleåndingen er større enn fotosyntesen # Fotosyntesen er større enn celleåndingen|Karbondioksid blir til av ingenting|Flaska er for liten til å ha liv # Det kan være for lite lys, eller mye dødt materiale som råtner. # Hvilken reaksjon slipper ut gassen?
 5 # Kunstgjødsel gir mat til milliarder, men forurenser fjorder. Hva er den mest **presise** konklusjonen? # Mengden og måten det brukes på, betyr mye # Gjødsel bør forbys overalt|Gjødsel er ufarlig så lenge det er lovlig|Bare bønder har ansvar for fjorden # Det finnes flere løsninger: gjødsle når plantene trenger det, ha planter som dekker jorda, og rense avløp. Hvor mye det skal koste, er et valg. # Er det stoffet i seg selv som er problemet?`,
   X: [
-    [1.7, 2, 5, (r, n) => { const k = r.av(KJEDER10), a = n < 4 ? 10 : r.av([8, 10, 12, 15, 20]), s = r.av([2000, 5000, 10000, 20000, 50000, 100000]), m = n < 4 ? r.hel(1, k.length - 1) : Math.min(k.length - 1, 2 + (r.sjanse(.4) ? 1 : 0)), l = [], v = [s]; for (let i = 0; i < m; i++) { const ny = +(v[i] * a / 100).toPrecision(8); l.push([`${tall(v[i])}${tx(" kJ")}\\cdot${tall(a / 100)}=${tall(ny)}${tx(" kJ")}`, `fra ${k[i]} til ${k[i + 1]}`]); v.push(ny); } return rt({ sp: `I næringskjeden **${k.join(" → ")}** går omtrent ${a} % av energien videre i hvert ledd. Det første leddet har ${tall(s)} kJ.\n\nHvor mye energi når fram til **${k[m]}**?`, svar: v[m], enhet: "kJ", tol: v[m] * .01, l, t: `Gang med ${tall(a / 100)} for hvert ledd.`, etter: "Resten av energien ble brukt til å leve eller ble ikke spist. Den ender som varme.", hint: `${a} % er det samme som ${tall(a / 100)}.` }); }],
+    [1.7, 2, 5, (r, n) => { const k = r.av(KJEDER10), a = n < 4 ? 10 : r.av([8, 10, 12, 15, 20]), s = r.av([2000, 5000, 10000, 20000, 50000, 100000]), m = n < 4 ? r.hel(1, k.length - 1) : Math.min(k.length - 1, 2 + (r.sjanse(.4) ? 1 : 0)), l = [], v = [s]; for (let i = 0; i < m; i++) { const ny = +(v[i] * a / 100).toPrecision(8); l.push([`${tall(v[i])}${tx(" kJ")}\\cdot${tall(a / 100)}=${tall(ny)}${tx(" kJ")}`, `fra ${k[i]} til ${k[i + 1]}`]); v.push(ny); } return rt({ sp: `I næringskjeden **${k.join(" → ")}** går omtrent ${a} % av energien videre i hvert ledd. Det første leddet har ${tall(s)} kJ.\n\nHvor mye energi når fram til leddet **${k[m]}**?`, svar: v[m], enhet: "kJ", tol: v[m] * .01, l, t: `Gang med ${tall(a / 100)} for hvert ledd.`, etter: "Resten av energien ble brukt til å leve eller ble ikke spist. Den ender som varme.", hint: `${a} % er det samme som ${tall(a / 100)}.` }); }],
     [1, 3, 5, (r, n) => { const x = r.hel(2, 9), hva = r.av([["oksygenmolekyler", "karbondioksidmolekyler", 1, "O₂", "CO₂"], ["glukosemolekyler", "karbondioksidmolekyler", 6, "C₆H₁₂O₆", "CO₂"], ["glukosemolekyler", "oksygenmolekyler", 6, "C₆H₁₂O₆", "O₂"]]); if (hva[2] === 1) return rt({ sp: `Likningen for fotosyntesen er ${kjem("6 CO2 + 6 H2O -> C6H12O6 + 6 O2")}.\n\nHvor mange oksygenmolekyler lages når planten bruker **${6 * x}** karbondioksidmolekyler?`, svar: 6 * x, l: [`${tx("6 CO₂ gir 6 O₂")}`, `${6 * x}${tx(" CO₂ gir ")}${6 * x}${tx(" O₂")}`], t: "Tallene foran formlene viser forholdet.", hint: "Se på tallene foran CO₂ og O₂." }); return rt({ sp: `Likningen for fotosyntesen er ${kjem("6 CO2 + 6 H2O -> C6H12O6 + 6 O2")}.\n\nHvor mange ${hva[1]} må det til for **${x}** ${hva[0]}?`.replace("må det til for", hva[1] === "oksygenmolekyler" ? "lages sammen med" : "må det til for å lage"), svar: 6 * x, l: [`${x}\\cdot6=${6 * x}`], t: `For hvert glukosemolekyl er det 6 ${hva[1]}.`, hint: `Hva er tallet foran ${hva[4]}?` }); }],
     [1, 1, 5, dataQ([
       { n: [1, 5], hva: "En plante står i en lukket glassboks. Elevene måler oksygen i boksen gjennom et døgn. Lyset er på de første 12 timene.", x: ["Tid", "timer"], y: ["Oksygen", "%"], xs: [0, 6, 12, 18, 24], ys: [20.6, 21.8, 22.5, 21.5, 20.4], sl: .1, q: `1 # Når ble det mest oksygen i boksen? # etter omtrent 12 timer # etter 0 timer|etter 24 timer|det var likt hele tiden # Da hadde det vært mest lys i mange timer. # Finn den høyeste målingen.
@@ -580,5 +580,214 @@ lag({
 Gassen planter tar inn i lys? # karbondioksid # oksygen|nitrogen|metan
 Hvor mye nitrogen er det i lufta? # 78 % # 21 %|1 %|50 %
 Hvor stor del av energien går ofte videre i hvert ledd? # omtrent 10 % # omtrent 50 %|omtrent 90 %|omtrent 1 %`
+});
+
+/* ============================== CELLETYPER ============================== */
+FIG.cbak = () => F.bilde("bakterie", { navn: true });
+FIG.cstr = () => F.bilde("storrelser", { navn: true });
+FIG.cendo = () => F.bilde("endosymbiose", { navn: true });
+FIG.csml = () => F.tabell([["", "Prokaryot", "Eukaryot"], ["**Eksempel**", "bakterie", "dyr, plante, sopp"], ["**Kjerne**", "nei", "ja"], ["**Størrelse**", "ofte 1–5 µm", "ofte 10–100 µm"], ["**DNA**", "én ring", "flere kromosomer"], ["**Mitokondrier**", "nei", "som regel"]]);
+FIG.cflate = () => F.tabell([["Kube", "Overflate", "Volum", "Overflate : volum"], ["1 µm", "6 µm²", "1 µm³", "6"], ["10 µm", "600 µm²", "1 000 µm³", "0,6"]]);
+FIG.crot = () => F.bilde("celler", { navn: true });
+lag({
+  id: "nf10-celletyper", kap: "Liv i utvikling", navn: "Hvorfor celler er ulike", ikon: "🔬", om: "Form, størrelse og oppbygning: slik henger det sammen med jobben cellen gjør.",
+  forklar: () => [
+    { t: "En hvalhai og en mus har omtrent like store celler. Haien har bare mange flere. Hvorfor lager ikke naturen én kjempestor celle i stedet? Svaret ligger i matematikken, og det forklarer hvorfor lunger har bobler, tarmen har totter og røtter har hår." },
+    { t: "Alt liv er bygd av celler, men det finnes to hovedtyper. **Prokaryote** celler, som bakterier, har ingen kjerne. **Eukaryote** celler, som i dyr, planter og sopp, har DNA-et i en kjerne og er delt i rom med egne oppgaver.", f: FIG.csml() },
+    { t: "Zoom inn på bakterien. **Plasmider** er små ekstra DNA-ringer som bakterier kan bytte seg imellom. Slik kan motstandskraft mot antibiotika spre seg fort. Penicillin angriper **celleveggen**. Våre celler har ikke cellevegg, og derfor er de trygge.", f: F.bilde("bakterie", { utforsk: true }) },
+    { t: "**Mitokondriene** har sitt eget DNA, i en ring, akkurat som bakterier. Teorien er at de en gang *var* bakterier som ble tatt opp av en større celle. Kloroplastene har samme historie. Teorien heter **endosymbiose**, og bevisene ligger i DNA-et og membranene.", f: F.bilde("endosymbiose", { utforsk: true }) },
+    { t: "Alt cellen trenger, må gjennom **overflaten**. Alt som bruker det, ligger i **volumet**. Når cellen blir ti ganger så bred, blir overflaten 100 ganger så stor, men volumet 1 000 ganger. Da blir det for lite overflate til det som er inni.", f: FIG.cflate() },
+    { t: "Regn det ut for en kube med side $a$:", f: F.steg([["O=6\\cdot a^2=6\\cdot(10\\text{ µm})^2=600\\text{ µm}^2", "overflaten"], ["V=a^3=(10\\text{ µm})^3=1\\,000\\text{ µm}^3", "volumet"], ["\\frac{O}{V}=\\frac{600}{1\\,000}=0,6", "bare en tidel av det en 1 µm stor kube har"]]) },
+    { t: "Dette kan du se på formen til cellene i kroppen. **Rothårceller** og **tarmceller** har stor overflate for å ta opp stoffer. **Nervecellen** er lang for å bære signaler. **Røde blodceller** er flate og mangler kjerne, slik at det blir plass til mer hemoglobin.", f: F.bilde("celler", { utforsk: true }) },
+    { t: "Alle kroppens celler har nesten det samme DNA-et. De er ulike fordi *forskjellige gener er slått på*. **Stamceller** har ikke valgt ennå. Når en stamcelle deler seg, kan den ene bli en ny stamcelle og den andre en nerve- eller blodcelle.", f: F.bilde("stamceller", { utforsk: true }) },
+    { t: "**Husk:** Prokaryot = uten kjerne, eukaryot = med kjerne. Små celler har stor overflate i forhold til volumet. Formen passer til oppgaven. Virus er ikke celler: De har ingen egen energiproduksjon og må bruke cellene til andre for å formere seg." }
+  ],
+  B: `1 # prokaryot # celle uten cellekjerne
+1 # eukaryot # celle med cellekjerne og flere rom
+2 # endosymbiose # at en celle lever inni en annen, så begge har nytte av det
+2 # plasmid # en liten ekstra ring av DNA i en bakterie
+2 # stamcelle # en celle som kan dele seg og bli til flere typer
+3 # organell # en del av cellen med sin egen oppgave
+3 # spesialisering # at en celle får form og innhold til én bestemt jobb
+3 # diffusjon # at stoffer sprer seg til der det er lite av dem
+4 # overflate-volum-forhold # hvor mye overflate det er per volum
+4 # genregulering # at noen gener slås på og andre av`,
+  P: `1 # Bakterier er levende celler uten kjerne # Bakterier er ikke levende fordi de mangler kjerne
+2 # Et virus kan ikke formere seg uten en vertscelle # Et virus er en liten bakterie
+2 # Mitokondriene har eget DNA # Alt DNA i cellen ligger i kjernen
+3 # Små celler har stor overflate i forhold til volumet # Store celler får stoffer inn like raskt som små
+3 # Nesten alle cellene i kroppen har det samme DNA-et # Muskelceller har et annet DNA enn hudceller
+4 # Bakterier kan dele DNA med hverandre # Bakterier kan bare få nytt DNA fra foreldrene
+4 # Noen få celler, som røde blodceller, mangler kjerne # Alle celler i kroppen din har en kjerne
+5 # Mitokondrier er sannsynligvis etterkommere av bakterier # Mitokondrier ble laget av cellen da den trengte energi`,
+  K: `2 # Ranger fra minst til størst. # vannmolekyl|virus|bakterie|rød blodcelle|egg fra en høne # Et virus er omtrent 0,1 µm, en bakterie rundt 1 µm og en rød blodcelle rundt 7 µm. Egget er synlig for øyet.
+3 # Slik kan mitokondriet ha blitt til. # En stor celle tar opp en bakterie|Bakterien blir ikke fordøyd|Bakterien lager energi til den store cellen|Begge deler seg i mange generasjoner|Bakterien blir til et mitokondrie # Dette skjedde for rundt to milliarder år siden.`,
+  Y: `2 # Bakterier er [prokaryote|eukaryote]. De har [ingen cellekjerne|en stor cellekjerne], men de har [ribosomer|kloroplaster i alle arter]. # Ribosomer finnes i alle celler, for alle trenger proteiner.
+3 # Når en celle blir dobbelt så bred, blir overflaten [4|2|8] ganger så stor og volumet [8|4|2] ganger så stort. # $2^2=4$ og $2^3=8$.
+4 # Cellene i øyet og leveren har [samme|helt ulikt] DNA, men bruker [forskjellige|de samme] gener. # Slik kan én befruktet eggcelle bli til over 200 celletyper.`,
+  S: [
+    { n: [1, 4], sp: "Er dette en prokaryot eller en eukaryot celle?", k: ["Prokaryot", "Eukaryot"], t: `0 # bakterier i yoghurt
+0 # bakterier på huden
+0 # blågrønnbakterier i et tjern
+0 # bakterien som gir streptokokk-halsbetennelse
+1 # en gjærcelle
+1 # en hudcelle hos en katt
+1 # en bladcelle hos bjørk
+1 # en celle i en fluesopp
+1 # en amøbe i en dam # Amøben er én celle, men har kjerne.`, hint: "Har den en kjerne?" },
+    { n: [2, 5], sp: "Hva er **grunnen** til at cellen er formet slik?", k: ["Stor overflate", "Lang avstand", "Plass til mye innhold"], t: `0 # Rothårcellen har et langt, tynt hår
+0 # Tarmcellen har tusenvis av små totter
+0 # Lungeblærene er små og mange
+1 # Nervecellen i beinet kan være en meter lang
+1 # Muskelfibrene strekker seg gjennom hele muskelen
+2 # Den røde blodcellen mangler kjerne
+2 # Fettcellen er nesten full av fett
+2 # Vakuolen i plantecellen er full av vann`, hint: "Skal cellen ta opp noe, bære et signal eller lagre noe?" }
+  ],
+  I: [{ b: "bakterie", n: [1, 4], sp: "Hvilken del av bakterien er markert?", d: `1 # dna # DNA-et # ligger som en ring uten kjerne rundt
+2 # plasmid # plasmidet # er en liten ekstra ring som kan deles med andre
+2 # flagell # flagellen # snurrer og gjør at bakterien kan svømme
+3 # vegg # celleveggen # blir ødelagt av penicillin
+3 # ribosom # ribosomene # bygger proteiner` },
+    { b: "celler", n: [1, 5], sp: "Hvilken celle er markert?", d: `1 # nerve # nervecellen # bærer elektriske signaler over lange avstander
+1 # muskel # muskelcellen # kan trekke seg sammen
+2 # blod # de røde blodcellene # frakter oksygen og mangler kjerne
+2 # tarm # tarmcellen # har totter som tar opp næring
+2 # rot # rothårcellen # tar opp vann og mineraler fra jorda
+3 # blad # bladcellen # har mange kloroplaster og lager glukose` },
+    { b: "endosymbiose", n: [3, 5], sp: "Hva er markert på tegningen?", d: `3 # bakt # bakterien som bruker oksygen # ble tatt opp og ble til et mitokondrie
+4 # cyano # cyanobakterien # ble tatt opp og ble til en kloroplast
+3 # vert # den store cellen # tok opp en mindre celle uten å fordøye den
+4 # mito # mitokondriet # har eget DNA som ligner på bakterienes` }],
+  Q: `1 # Hvilken del mangler en bakterie? # cellekjerne # cellemembran|ribosomer|DNA # DNA-et ligger fritt i cellen. # Hva betyr prokaryot? # cbak
+1 # Hvorfor regnes ikke virus som celler? # De kan ikke formere seg uten en vertscelle # De er for små til å se|De har ikke noe arvestoff|De er laget av plast # Virus er arvestoff i en proteinkappe. De har ingen egen energi. # Hva må et virus ha for å lage nye virus?
+2 # Omtrent hvor stor er en vanlig bakterie? # 1 µm # 1 mm|1 cm|1 nm # Det er tusen ganger mindre enn en millimeter. # Se på skalaen. # cstr
+2 # Hvorfor kan penicillin drepe bakterier uten å skade cellene våre? # Det angriper celleveggen, og vi har ingen # Det er sterkere enn cellene våre|Det virker bare i kaldt vann|Det finner bare celler med kjerne # Medisiner virker best når de treffer noe som bare smittestoffet har. # Hva har bakterien som du mangler? # cbak
+2 # Alle cellene i kroppen din begynte som én celle. Hvorfor blir de ulike? # Ulike gener er slått på # De får DNA fra ulike foreldre|De spiser ulik mat|De mister alt DNA-et de ikke trenger # Hele oppskriften er der, men hver celle leser bare noen sider. # Er DNA-et ulikt?
+3 # Hvilken observasjon støtter at mitokondrier en gang var bakterier? # De har sin egen ring av DNA # De ligger i midten av cellen|De er grønne|De finnes bare i dyr # I tillegg er de omtrent like store som bakterier og deler seg på samme måte. # Hva har bakterier som resten av cellen ikke lager selv? # cendo
+3 # Hvorfor er cellene i tarmen dekket av små totter? # Overflaten blir større # De beskytter mot smitte|De gjør tarmen sterkere|De lager oksygen # Mer overflate gir raskere opptak av næring. Hele tynntarmen har en overflate på titalls kvadratmeter. # Hvor går næringen inn?
+3 # Hvorfor er det mange små celler i stedet for én stor? # Små celler får stoffer inn og ut raskt nok # Små celler lever kortere|Små celler har ikke behov for næring|Store celler er for tunge # Forholdet mellom overflate og volum blir dårligere når cellen vokser. # Hva må passere overflaten? # cflate
+4 # En ny medisin stopper mitokondriene. Hvorfor kan den være farlig for pasienten? # Cellene kan ikke skaffe seg nok energi # Pasienten mister alle bakteriene|Pasienten kan ikke ta opp sollys|Mitokondriene lager DNA til kjernen # Celleåndingen skjer i mitokondriene. Hjerte og muskler er spesielt avhengige av dem. # Hva gjør mitokondriet?
+4 # Hvorfor er røde blodceller flate i midten? # Da er overflaten stor, og oksygenet når fort inn # Da blir de lettere å telle i en prøve|Da er det plass til flere cellekjerner|De er blitt tømt for oksygen # Formen gjør også at de kan bøye seg i de trange blodårene. # Hva skal blodcellen ta opp og gi fra seg?
+4 # To bakterier av ulik art utveksler et plasmid. Hvorfor bekymrer det leger? # Motstand mot antibiotika kan spre seg raskt # Bakteriene blir umulige å se i mikroskop|Bakteriene kan bli til virus|Pasienten får nytt DNA i alle cellene # Genet for motstand kan ligge på plasmidet. Da kan ufarlige bakterier gi det videre til farlige. # Hva kan ligge på plasmidet? # cbak
+5 # Noen planktonalger er på størrelse med bakterier, men har kjerne. Hva må du kalle dem? # eukaryote # prokaryote|virus|bakterier # Størrelse er en grei tommelfingerregel, men kjernen avgjør. # Hva er definisjonen?
+5 # En celle vokser til dobbel bredde og beholder formen. Hva er den **største** utfordringen? # Overflaten øker mindre enn volumet # DNA-et blir dobbelt så langt|Cellen blir til en bakterie|Trykket forsvinner # Fire ganger overflate skal forsyne åtte ganger volum. Derfor deler cellen seg heller. # Regn ut hva som skjer med begge.
+5 # Hva ville du ventet å finne hvis teorien om endosymbiose er **feil**? # at mitokondrienes DNA ligner mer på kjernen enn på bakterier # at mitokondrier har en ring av DNA|at mitokondrier er omtrent så store som en bakterie|at mitokondrier deler seg av seg selv # En god teori kan motbevises. Her peker alle observasjonene samme vei. # Hva er forskjellen på støtte og motbevis?`,
+  X: [
+    [2, 2, 5, (r, n) => { const a = n < 4 ? r.hel(2, 9) : r.av([10, 12, 15, 20, 25, 30]), v = n < 3 ? 0 : r.hel(0, 2); if (v === 0) return rt({ sp: `En celle har form som en terning med side ${a} µm.\n\nHva er **${n < 3 ? "overflaten" : "volumet"}**?`, svar: n < 3 ? 6 * a * a : a ** 3, enhet: n < 3 ? "µm²" : "µm³", tol: a > 9 ? a ** 3 * .005 : 0, l: n < 3 ? [[`6\\cdot${a}^2=${6 * a * a}${tx(" µm²")}`]].map(x => [x[0], "seks like sider"]) : [[`${a}^3=${tall(a ** 3)}${tx(" µm³")}`, "lengde, bredde og høyde er like"]], t: n < 3 ? "En terning har seks like kvadratiske sider." : "Volumet er side ganger side ganger side.", hint: n < 3 ? "Finn arealet av én side først." : "Side opphøyd i tredje." }); const f = rund(6 / a, 3); if (v === 1) return rt({ sp: `En terningformet celle har side ${a} µm. Finn **forholdet mellom overflate og volum**. Svar med tre desimaler om nødvendig.`, svar: f, tol: .006, l: [`O=6\\cdot${a}^2=${tall(6 * a * a)}`, `V=${a}^3=${tall(a ** 3)}`, `\\frac{O}{V}=\\frac{${tall(6 * a * a)}}{${tall(a ** 3)}}\\approx${tall(f)}`], t: "Finn begge, og del.", etter: "Jo større cellen er, jo mindre blir dette tallet.", hint: "Regn ut overflaten og volumet hver for seg." }); const k = r.av([2, 3, 4, 5]); return rt({ sp: `En kuleformet celle vokser til den er **${k} ganger** så bred.\n\nHvor mange ganger større blir **volumet**?`, svar: k ** 3, l: [`${k}^3=${k ** 3}`], t: "Volumet er lengden i tre retninger.", etter: `Overflaten blir bare ${k}² = ${k * k} ganger større.`, hint: "Hvor mange retninger vokser den i?" }); }],
+    [1, 3, 5, (r, n) => { const x = r.av([["en rød blodcelle", 7], ["en bakterie", 2], ["en hudcelle", 30], ["en gjærcelle", 5], ["en rothårcelle", 15]]), f = r.av([400, 1000, 2000, 4000, 10000]), b = x[1] * f / 1000; return rt({ sp: `I et mikroskop ser ${x[0]} **${tall(b)} mm** lang ut. Forstørrelsen er ${tall(f)} ganger.\n\nHvor lang er den i virkeligheten? Svar i µm.`, svar: x[1], enhet: "µm", l: [`${tall(b)}${tx(" mm")}=${tall(b * 1000)}${tx(" µm")}`, `\\frac{${tall(b * 1000)}}{${tall(f)}}=${tall(x[1])}${tx(" µm")}`], t: "Gjør om til mikrometer, og del på forstørrelsen.", hint: "1 mm = 1 000 µm." }); }],
+    [.8, 1, 4, (r, n) => { const o = [["En bakterie", "bakterien", 1], ["Et virus", "viruset", .1], ["En rød blodcelle", "blodcellen", 7], ["En hudcelle", "hudcellen", 30], ["En menneskelig eggcelle", "eggcellen", 100]], [v, l] = r.trekk(o, 2).sort((x, y) => y[2] - x[2]), g = rund(v[2] / l[2], 0); return rt({ sp: `${v[0]} er omtrent ${tall(v[2])} µm bred. ${l[0]} er omtrent ${tall(l[2])} µm.\n\nOmtrent hvor mange ganger bredere er **${v[1]}**? Rund av til et helt tall.`, svar: g, tol: g > 20 ? 1 : .5, l: [`\\frac{${tall(v[2])}}{${tall(l[2])}}\\approx${tall(g)}`], t: "Del den største på den minste.", hint: "Hvor mange av den minste får plass på rad?" }); }]
+  ],
+  rask: `Har en bakterie kjerne? # nei # ja, en liten|ja, to|bare om natta
+Hvor frigjøres mest energi i cellen? # mitokondriene # kjernen|celleveggen|ribosomene
+Hva er en sopp? # eukaryot # prokaryot|virus|bakterie
+Hva angriper penicillin? # celleveggen # cellekjernen|mitokondriene|cytoplasma`
+});
+
+/* ============================== DNA, MUTASJONER OG ARV ============================== */
+const KOMP = { A: "T", T: "A", G: "C", C: "G" }, komp = s => [...s].map(x => KOMP[x]).join(""), dnaTil = (r, n) => Array.from({ length: n }, () => r.av(["A", "T", "G", "C"])).join("");
+const KODON = { AUG: "Met", GCU: "Ala", GGU: "Gly", UUU: "Phe", AAA: "Lys", GAA: "Glu", CGU: "Arg", UCU: "Ser", GUU: "Val", CCU: "Pro", CAU: "His", UGG: "Trp", AAU: "Asn", GAU: "Asp" };
+const EGENSK = [["erteplanter", "lilla blomster", "hvite blomster", { A: "blomst:#a765cf", a: "blomst:#ffffff" }, "planter"], ["erteplanter", "gule erter", "grønne erter", { A: "ert:#e8c53a", a: "ert:#7dbb4b" }, "planter"], ["labradorer", "svart pels", "brun pels", { A: "#8d8fa3", a: "#d9a066" }, "valper"], ["storfe", "ingen horn", "horn", { A: "#cfe3f5", a: "#f0dcae" }, "kalver"], ["erteplanter", "runde erter", "rynkete erter", { A: "ert:#e8c53a", a: "rynket:#e8c53a" }, "planter"]];
+const krysTall = (m, f) => { const l = []; for (const a of m) for (const b of f) l.push([a, b].sort().join("")); return { AA: l.filter(x => x === "AA").length, Aa: l.filter(x => x === "Aa").length, aa: l.filter(x => x === "aa").length }; };
+FIG.gdna = () => F.dna("ATGGCATTC");
+FIG.gdnas = () => F.dna("ATGGCATTC", { skjul: true });
+FIG.gkrys = () => F.krysning("Aa", "Aa", { vis: EGENSK[0][3] });
+FIG.gkrysskj = () => F.krysning("Aa", "aa", { skjul: true });
+FIG.gkromosom = () => F.bilde("kromosom", { navn: true });
+FIG.gtavle = () => F.slektstavle({ par: ["m+", "k+"], barn: ["k", "m*", "k+"] }, { nummer: true });
+FIG.gmut = () => F.tabell([["", "Tråden", "Aminosyrer"], ["**Vanlig**", "AUG GAA UUU", "Met, Glu, Phe"], ["**Én byttet**", "AUG G**U**A UUU", "Met, **Val**, Phe"], ["**Én borte**", "AUG GAU UU…", "Met, **Asp**, …"]]);
+lag({
+  id: "nf10-gener", kap: "Liv i utvikling", navn: "DNA, mutasjoner og arv", ikon: "🧬", om: "Fra bokstavene i DNA-et til egenskaper, sannsynlighet og evolusjon.",
+  forklar: () => [
+    { t: "Hver av cellene dine har en oppskrift med rundt **tre milliarder** bokstaver, og alfabetet har bare fire: A, T, G og C. Rett ut ville tråden fra én celle vært omtrent to meter lang. Hvordan kan fire bokstaver bestemme så mye? På samme måte som få bokstaver kan bli til alle bøker: Det er **rekkefølgen** som teller." },
+    { t: "DNA er formet som en vridd stige, en **dobbelheliks**. Trinnene er **basepar**. A sitter alltid sammen med T, og G med C. Trykk på delene.", f: F.bilde("dna", { utforsk: true }) },
+    { t: "Siden basene parer seg fast, kan den ene tråden brukes som mal for den andre. Slik kan cellen kopiere hele oppskriften før den deler seg. Kjenner du den ene tråden, kjenner du begge.", f: FIG.gdna() },
+    { t: "Et **gen** er et stykke av DNA-et som er oppskriften på ett protein (eller flere). Cellen lager først en kopi, **RNA**, der T er byttet med U. Så leser ribosomet tre baser om gangen. Hver trio kalles et **kodon** og betyr én aminosyre. Bytt én base, og se hva som skjer:", f: F.sim("proteinbygging") },
+    { t: "En endring i DNA-et heter en **mutasjon**. Den kan komme av feil ved kopiering, UV-stråling eller tobakksrøyk. **Vanlig misforståelse:** «Mutasjoner er alltid farlige.» De fleste gjør ingen forskjell. Noen er skadelige, og en sjelden gang er de nyttige. Hvert menneske har rundt 60 nye mutasjoner som ingen av foreldrene hadde.", f: FIG.gmut() },
+    { t: "Du har to utgaver av de fleste genene, én fra hver av foreldrene. Utgavene kalles **alleler**. En **dominant** utgave (stor bokstav) vises selv om du bare har én av den. En **vikende** (recessiv, liten bokstav) vises bare når du har to.", f: F.bilde("kryss", { utforsk: true }) },
+    { t: "I et krysningsskjema setter du kjønnscellene fra den ene ut til siden og fra den andre øverst. Hver rute er like sannsynlig, altså 25 %. Her er det 3 av 4 som får lilla blomster. **Husk:** Det er *sannsynlighet* og ikke en liste over barna. Fire barn kan bli alle like.", f: FIG.gkrys() },
+    { t: "Regn ut sannsynligheten for to brune valper på rad når hver har 25 % sjanse:", f: F.steg([["0,25\\cdot0,25=0,0625", "begge deler må skje"], ["0,0625\\cdot100\\,\\%\\approx6\\,\\%", "omtrent 1 av 16"]]) },
+    { t: "Her er koblingen til evolusjon: Mutasjoner og nye kombinasjoner gir **variasjon**. Er en variant nyttig der den bor, får de som har den, oftere barn. Da blir genet vanligere fra generasjon til generasjon. Det kalles **naturlig utvalg**.", f: F.sim("utvalg") }
+  ],
+  B: `1 # DNA # molekylet som oppskriftene i cellen er skrevet i
+1 # gen # en bit av DNA-et som er oppskriften på et protein
+2 # basepar # to baser som sitter sammen i DNA-et
+2 # mutasjon # en varig endring i DNA-et
+2 # allel # en utgave av et gen
+3 # dominant # en genutgave som vises selv om du bare har én
+3 # vikende # en genutgave som bare vises når du har to
+3 # kodon # tre baser som betyr én aminosyre
+4 # genotype # hvilke genutgaver en organisme har
+4 # fenotype # hvordan egenskapen faktisk ser ut
+4 # naturlig utvalg # at de som passer best der de bor, får flest unger`,
+  P: `1 # Basene A og T hører sammen i DNA-et # Basene A og G hører sammen i DNA-et
+2 # De fleste mutasjoner gjør ingen merkbar forskjell # Alle mutasjoner gir sykdom
+3 # To brunøyde foreldre kan få et barn med blå øyne # Barnet får alltid den øyefargen begge foreldrene har
+3 # Hvert barn har den samme sannsynligheten, uansett søsken # Har ett barn fått egenskapen, blir sjansen mindre for det neste
+4 # En dominant egenskap er ikke nødvendigvis den vanligste # Dominante egenskaper er alltid de mest vanlige
+4 # Miljø og gener virker sammen på høyde # Høyde bestemmes av ett eneste gen
+5 # Naturlig utvalg virker på variasjon som allerede finnes # Dyr får de mutasjonene de trenger når miljøet endrer seg`,
+  K: `2 # Fra stort til lite. # cellekjernen|et kromosom|et gen|et kodon|én base # Hvert kromosom er én lang DNA-tråd med mange gener.
+3 # Slik blir et gen til et protein. # DNA-tråden åpner seg|Cellen lager en RNA-kopi|RNA-et går ut av kjernen|Ribosomet leser tre baser om gangen|Aminosyrene settes sammen til et protein # Bildet er forenklet. RNA-et blir blant annet redigert på veien.
+4 # Slik kan en egenskap bli vanligere i en bestand. # En mutasjon gir en ny genutgave|Noen unger får den fra foreldrene|De med utgaven overlever oftere|De får flere unger|Genutgaven blir vanligere i bestanden # Ingen av dyrene «vil» endre seg. Forskjellen er hvem som får unger.`,
+  Y: `2 # Basene sitter to og to sammen: A med [T|G|C] og G med [C|A|T]. # Derfor kan én tråd lages ut fra den andre.
+3 # Et dyr med genene Aa viser den [dominante|vikende] egenskapen og er [bærer|fri] av den [vikende|dominante] utgaven. # Egenskapen kan hoppe over generasjoner.
+4 # En mutasjon i en hudcelle [arves ikke|arves alltid], mens en mutasjon i en [kjønnscelle|muskelcelle|blodcelle] kan arves. # Bare kjønnscellene går videre til barna.`,
+  S: [
+    { n: [2, 4], sp: "Hva bestemmer mest: genene, miljøet eller begge?", k: ["Mest gener", "Mest miljø", "Begge tydelig"], t: `0 # blodtypen din
+0 # fargen på blomstene til en ert
+0 # om en labrador er svart eller brun
+1 # hvilket språk du snakker
+1 # et arr på kneet
+1 # hvilke planter du kan navnene på
+2 # hvor høy du blir
+2 # hvor lett du får allergi
+2 # hvor fort et tre vokser`, hint: "Ville eneggede tvillinger som vokser opp hver for seg, hatt det likt?" },
+    { n: [3, 5], sp: "Er dette genotype eller fenotype?", k: ["Genotype", "Fenotype"], t: `0 # Aa
+0 # to like, vikende utgaver
+0 # ett dominant og ett vikende allel
+0 # rekkefølgen av baser i et gen
+1 # brun pels
+1 # lilla blomster
+1 # rynkete erter
+1 # 178 cm høy
+1 # blå øyne`, hint: "Kan du se det, eller må du lese DNA-et?" }
+  ],
+  I: [{ b: "dna", n: [1, 3], sp: "Hvilken del av DNA-et er markert?", d: `1 # rygg # ryggraden # er bygd av sukker og fosfat
+2 # par # baseparet # er trinnet i stigen, og utgjør selve koden
+2 # at # A og T # sitter sammen med to bindinger
+2 # gc # G og C # sitter sammen med tre bindinger` },
+    { b: "kromosom", n: [2, 5], sp: "Hva er markert på tegningen?", d: `2 # kromatid # kromatiden # er en av to like halvdeler av et kopiert kromosom
+2 # sentromer # sentromeren # holder de to halvdelene sammen
+3 # telomer # telomeren # beskytter enden av kromosomet
+3 # histon # histonene # er proteiner som DNA-et er rullet rundt
+3 # gen # et gen # er oppskriften på ett eller flere proteiner` },
+    { b: "kryss", n: [2, 4], sp: "Hva er markert i krysningen?", d: `2 # p # foreldregenerasjonen # er de to plantene det begynner med
+2 # gam # kjønnscellene # har bare én utgave av hvert gen
+2 # f1 # den første generasjonen # viser alle den dominante egenskapen her
+3 # f2 # den andre generasjonen # viser den vikende egenskapen hos omtrent én av fire` }],
+  Q: `1 # Hvilken base sitter sammen med **G** i DNA? # C # A|T|U # A med T, og G med C. # Sammenlign trinnene i tegningen. # gdna
+1 # Hva er et gen? # En bit av DNA-et med oppskriften på et protein # En hel celle med kjerne|En type bakterie som lager protein|Et helt kromosom # Mennesker har rundt 20 000 gener for proteiner. # Er gen eller kromosom minst?
+2 # Hva er den andre tråden til **ATG**? # TAC # ATG|UAC|GCA # A parer med T, T med A og G med C. # Ta én base om gangen.
+2 # Hva slags mutasjon kan gis videre til barn? # en mutasjon i en kjønnscelle # en mutasjon i huden|en mutasjon i en tann|en mutasjon i leveren # Bare eggceller og sædceller blir til nye mennesker. # Hvilken celle blir til et barn?
+3 # Hvorfor er en mutasjon der én base **forsvinner** ofte verre enn når én blir byttet? # Alle kodonene etter den blir forskjøvet # Cellen dør alltid med en gang|RNA-et blir for kort til å leses|DNA-et går i stykker # Ribosomet leser tre og tre. Flyttes rammen, blir hele resten feil. # Hva skjer med resten av bokstavene? # gmut
+3 # Foreldrene er begge **Aa**. Hva er sannsynligheten for et barn med genene **aa**? # 25 % # 50 %|75 %|100 % # Én av fire ruter er aa. # Tell rutene. # gkrys
+3 # Hvor stor sannsynlighet er det for at **neste** barn blir aa, hvis de tre første ble det? # 25 % # 0 %|100 %|1,6 % # Barna påvirker ikke hverandre. Hver gang trekkes det på nytt. # Husker kjønnscellene hva som skjedde sist?
+4 # En baby kommer til verden med en mutasjon som ingen av foreldrene har. Hvordan er det mulig? # Den oppsto i en kjønnscelle # Den kommer fra jordmoren|Den er en dominant egenskap|Foreldrene har skjult den # Rundt 60 nye mutasjoner er vanlig, og nesten alle er uten betydning. # Når blir kjønnscellene laget?
+4 # Foreldrene er friske og bærere av en vikende sykdom. Hva viser **slektstavlen**? # Et barn kan bli syk selv om ingen av foreldrene er det # Sykdommen er dominant|Barna må få sykdommen fra bestemor|Bare gutter kan få sykdommen # Den røde ruten er barnet med sykdommen. Begge foreldrene er bærere. # Hva betyr den røde sirkelen inne i tegnet? # gtavle
+4 # To bestander av samme art lever på hver sin side av et fjell. Hvorfor kan de bli ulike? # Mutasjoner og utvalg virker ulikt på hver side # Genene bytter plass over fjellet|De ene spiser DNA fra maten|De får alltid de samme mutasjonene # Etter lang tid kan de bli så ulike at de ikke får unger sammen. Da er de to arter. # Er forholdene like på begge sider?
+4 # Hva skiller en **kjønnscelle** fra en vanlig kroppscelle? # Den har bare én utgave av hvert gen # Den har ingen DNA|Den har dobbelt så mange gener|Den har bare vikende gener # Når eggcelle og sædcelle smelter sammen, blir det to igjen. # Hvor mange får barnet fra hver?
+5 # Sommerfugler på mørk bark blir spist sjeldnere hvis de er mørke. Hvorfor er det **feil** å si at de «ble mørke for å overleve»? # Mutasjonen var der før, og de mørke ble flere # Sommerfugler kan ikke bli mørke|Fuglene endret DNA-et deres|Fargen er bare miljø # Utvalget styrer hvem som får flest unger. Ingen velger mutasjonen selv. # Hva kom først?
+5 # En test viser at du har en genutgave som gir 20 % høyere risiko for en sykdom som 1 av 1 000 får. Hva er din risiko? # omtrent 1,2 av 1 000 # 20 av 1 000|21 av 100|1 av 5 # $1\\cdot1,2=1,2$. Relativ risiko sier lite hvis du ikke vet hvor vanlig sykdommen er. # Hva er 20 % av 1?
+5 # Hvorfor er det nesten umulig å forutsi hvor høyt et barn blir ved å lese DNA-et? # Mange gener og miljøet virker sammen # Høyde har ingenting med gener å gjøre|Bare kosten bestemmer høyden|Genene for høyde er ennå ikke funnet # Forskerne har funnet flere tusen steder i DNA-et som bidrar litt hver. # Er det én eller mange årsaker?`,
+  X: [
+    [1.7, 1, 4, (r, n) => { if (n < 3 || r.sjanse(.5)) { const L = n < 2 ? 4 : n < 3 ? 6 : 8, s = dnaTil(r, L); return { type: "tekst", sp: "Skriv den manglende tråden, fra venstre mot høyre, med bare bokstaver.", fig: F.dna(s, { skjul: true }), svar: komp(s), hint: "A med T, G med C.", losning: [{ t: `Den ene tråden er ${s}. Bytt hver base med den som passer.`, f: F.dna(s) }] }; } const a = r.hel(3, 9) * 5; if (a === 25) return { type: "tall", sp: "I et DNA-molekyl er **25 %** av basene adenin (A).\n\nHvor mange prosent er guanin (G)?", svar: 25, enhet: "%", losning: [{ t: "A og T er like mange, og G og C er like mange.", f: F.steg([["25+25=50", "prosent A og T"], ["\\frac{100-50}{2}=25", "resten deles likt på G og C"]]) }], hint: "Hvor mye T er det da?" }; return rt({ sp: `I et DNA-molekyl er **${a} %** av basene adenin (A).\n\nHvor mange prosent er **guanin (G)**?`, svar: 50 - a, enhet: "%", t: "Det er like mye A som T, og like mye G som C.", l: [`${a}\\cdot2=${2 * a}${tx(" % er A og T")}`, `\\frac{100-${2 * a}}{2}=${50 - a}${tx(" % er G")}`], hint: "Finn hvor mye A og T er til sammen først." }); }],
+    [2, 2, 5, (r, n) => { const E = r.av(EGENSK), G = n < 4 ? r.av([["Aa", "Aa"], ["Aa", "aa"], ["AA", "aa"], ["AA", "Aa"]]) : r.av([["Aa", "Aa"], ["Aa", "aa"]]), k = krysTall(G[0], G[1]), vik = r.sjanse(.6), ant = vik ? k.aa : k.AA + k.Aa, p = ant * 25, eg = vik ? E[2] : E[1], intro = `Hos ${E[0]} er **${E[1]}** (A) dominant over **${E[2]}** (a). Foreldrene har genene **${G[0]}** og **${G[1]}**.\n\n`; const los = [{ t: `Tell rutene som gir ${eg}.`, f: F.krysning(G[0], G[1], { vis: E[3] }) }, `${ant} av 4 ruter gir ${eg}, altså ${p} %.`]; if (n < 4 || p === 0) return { type: "tall", sp: intro + `Hvor mange prosent sannsynlighet er det for **${eg}** hos avkommet?`, fig: n < 3 ? F.krysning(G[0], G[1], { skjul: true }) : "", svar: p, enhet: "%", losning: los, hint: "Tegn et krysningsskjema med fire ruter." }; if (r.sjanse(.5)) { const N = r.av([8, 12, 16, 20, 24, 40, 60, 80, 100, 200]); return { type: "tall", sp: intro + `De får **${N} ${E[4]}**. Hvor mange kan du *vente* at har **${eg}**?`, svar: N * p / 100, losning: [los[0], { t: "Bruk sannsynligheten på alle.", f: F.steg([[`${N}\\cdot${tall(p / 100)}=${tall(N * p / 100)}`, "så mange venter vi, men det kan bli flere eller færre"]]) }], hint: "Finn sannsynligheten først." }; } const q = rund(p * p / 100, 2); return { type: "tall", sp: intro + `De får to ${E[4]}. Hvor stor er sannsynligheten for at **begge** har ${eg}? Svar i prosent.`, svar: q, enhet: "%", tol: .6, losning: [los[0], { t: "Begge må skje, så vi ganger.", f: F.steg([[`${tall(p / 100)}\\cdot${tall(p / 100)}=${tall(rund(q / 100, 4))}`, `${tall(q)} prosent`]]) }], hint: "Gang sannsynlighetene med hverandre." }; }],
+    [1.3, 3, 5, (r, n) => { const ks = r.trekk(Object.keys(KODON).filter(k => k !== "AUG"), 5), rn = ["AUG", ...ks.slice(0, n < 4 ? 1 : 2)], s = rn.join(""), sv = rn.map(k => KODON[k]).join(", "), galt = [[...rn].reverse(), ["AUG", ks[2], ...rn.slice(2)], [...rn.slice(0, -1), ks[3]]].map(l => l.map(k => KODON[k]).join(", ")), tab = F.tabell([["Kodon", "Aminosyre"], ...r.bland([...new Set([...rn, ks[2], ks[3]])]).map(k => [k, KODON[k]])]); return { type: "valg", sp: `Ribosomet leser RNA-et **${s}** fra venstre.\n\nHvilke aminosyrer blir satt sammen?`, fig: tab, svar: sv, galt: [...new Set(galt)].filter(x => x !== sv), losning: [`Del i grupper på tre: **${rn.join(" ")}**. Slå opp hver gruppe i tabellen: ${sv}.`], hint: "Del opp bokstavene i grupper på tre." }; }]
+  ],
+  rask: `Basen som passer til A i DNA? # T # G|C|U
+Hvor mange baser er det i et kodon? # 3 # 2|4|1
+Aa × Aa gir aa med sannsynlighet # 25 % # 50 %|75 %|10 %
+Hvilken celle gir gener videre? # kjønnscelle # hudcelle|nervecelle|blodcelle`
 });
 }
