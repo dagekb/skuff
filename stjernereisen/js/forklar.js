@@ -52,7 +52,7 @@ function FORKLAR(el, steg, { ferdig, knapp = "Nå prøver jeg!", les = false, ti
   let i = 0; const lytter = () => les && LYD.kanLese && STEMME.paa();
   el.innerHTML = `<div class="fork">
     ${tittel ? `<p class="fork-tittel">${T(tittel)}</p>` : ""}
-    <button class="fork-fig" type="button" aria-label="Spill av animasjonen på nytt"></button>
+    <button class="fork-fig" type="button" aria-label="Spill av animasjonen på nytt"></button><div class="fork-fig lev" hidden></div>
     <div class="fork-t" aria-live="polite"></div>
     <div class="fork-bunn">
       <button class="rund f-les" type="button" aria-label="Les høyt" title="Les høyt">🔊</button>
@@ -61,13 +61,14 @@ function FORKLAR(el, steg, { ferdig, knapp = "Nå prøver jeg!", les = false, ti
       <button class="rund f-igjen" type="button" aria-label="Vis på nytt" title="Vis på nytt">↻</button>
       <button class="knapp f-fram" type="button"></button>
     </div></div>`;
-  const q = s => el.querySelector(s), fig = q(".fork-fig"), tekst = q(".fork-t"), fram = q(".f-fram"), bak = q(".f-bak"), lk = q(".f-les");
+  const q = s => el.querySelector(s), fig = q("button.fork-fig"), lf = q(".fork-fig.lev"), tekst = q(".fork-t"), fram = q(".f-fram"), bak = q(".f-bak"), lk = q(".f-les");
   lk.hidden = !(window.LYD && LYD.kanLese);
   const snakk = alltid => { if (alltid || lytter()) SI(steg[i].les || steg[i].t); };
   function vis() {
     const s = steg[i];
     // «Slik ser det ut:» skal stå over figuren
-    fig.hidden = !s.f; if (/:\s*$/.test(s.t || "")) tekst.after(fig); else tekst.before(fig); fig.innerHTML = s.f || ""; q(".f-igjen").hidden = !s.f || roBevegelse();
+    // En tegning man kan trykke på, eller en modell man kan stille på, kan ikke ligge i en knapp
+    const lev = /^<div class="(utf|simb)"/.test(s.f || ""), fg = lev ? lf : fig; fig.hidden = !s.f || lev; lf.hidden = !lev; (lev ? fig : lf).innerHTML = ""; if (/:\s*$/.test(s.t || "")) tekst.after(fg); else tekst.before(fg); fg.innerHTML = s.f || ""; q(".f-igjen").hidden = !s.f || lev || roBevegelse();
     tekst.innerHTML = T(s.t); tekst.classList.remove("inn"); void tekst.offsetWidth; tekst.classList.add("inn");
     bak.disabled = !i; bak.hidden = steg.length < 2; fram.textContent = i < steg.length - 1 ? "Neste" : knapp; fram.hidden = i === steg.length - 1 && !ferdig;
     el.querySelectorAll(".fork-prikker i").forEach((p, j) => p.classList.toggle("pa", j <= i));

@@ -492,6 +492,35 @@ TYPER.kart = {
     };
   }
 };
+/* ---------- Trykk på en del av en tegning ----------
+   bilde: "oye", svar: "linse" eller ["linse", "iris"] (alle skal trykkes på), blant: nøklene som kan velges (alle delene ellers), o: valgene til F.bilde (aldri navnet på svaret). */
+TYPER.trykk = {
+  gyldig: o => { const f = [], B = typeof BILDER !== "undefined" && BILDER[o.bilde]; if (!B) return ["ukjent bilde: " + o.bilde]; const l = [].concat(o.svar), kan = o.blant || Object.keys(B.deler); if (!l.length || !l.every(k => kan.includes(k))) f.push("svaret kan ikke velges: " + l); if (kan.some(k => !B.deler[k])) f.push("bildet har ikke delen " + kan.filter(k => !B.deler[k])); if (kan.length < 3) f.push("minst tre deler å velge mellom"); const v = o.o || {}; if (v.navn === true || [].concat(v.navn || [], v.spor || [], v.lys || []).some(k => l.includes(k))) f.push("tegningen røper svaret"); if (!f.length) { const s = F.bilde(o.bilde, { ...v, anim: false }); kan.forEach(k => { if (!s.includes(`data-d="${k}"`)) f.push("delen er ikke på tegningen: " + k); }); } return f; },
+  fasit: o => T([].concat(o.svar).map(k => delNavn(o.bilde, k)).join(", ")),
+  bygg(el, o, api) {
+    const l = [].concat(o.svar), kan = o.blant || Object.keys(BILDER[o.bilde].deler), flere = l.length > 1, pa = new Set(); let laast = false; const d = E("div", "trykkb"); d.innerHTML = F.bilde(o.bilde, { ...o.o, alt: "Tegning. Trykk på riktig del." }); el.append(d, E("p", "liten midtt", flere ? `Trykk på ${tallord(l.length)} deler.` : "Trykk på tegningen.")); const svg = d.querySelector("svg");
+    const merk = (kl, k, paa) => svg.querySelectorAll(`[data-d="${k}"]`).forEach(g => g.classList.toggle(kl, paa));
+    d.addEventListener("click", e => { if (laast) return; const k = finnDel(svg, e.clientX, e.clientY, kan); if (!k) return; if (pa.has(k)) { pa.delete(k); merk("valgt", k, false); } else { if (!flere) { pa.forEach(x => merk("valgt", x, false)); pa.clear(); } else if (pa.size >= l.length) return; pa.add(k); merk("valgt", k, true); } PLING.trykk(); api.endret(); });
+    return {
+      klar: () => pa.size === l.length,
+      sjekk() { const g = [...pa], ok = g.length === l.length && g.every(k => l.includes(k)), feil = g.filter(k => !l.includes(k)); return { ok, gitt: g.join(","), melding: ok ? undefined : flere ? `${stor1(feil.map(k => delNavn(o.bilde, k)).join(" og "))} er ikke med.` : `Du trykte på ${delNavn(o.bilde, g[0])}.` }; },
+      laas() { laast = true; pa.forEach(k => { merk("valgt", k, false); merk(l.includes(k) ? "ok" : "gal", k, true); }); l.forEach(k => merk("ok", k, true)); d.insertAdjacentHTML("beforeend", ""); const h = document.createElement("div"); h.innerHTML = F.bilde(o.bilde, { ...o.o, anim: false, navn: [...new Set([...[].concat(((o.o || {}).navn) || []), ...l])] }); const n = h.querySelector(".b-navn"); if (n) { const g = svg.querySelector(".b-navn"); if (g) g.remove(); svg.append(n); } }
+    };
+  }
+};
+const delNavn = (b, k) => (BILDER[b].deler[k] || [k])[0].replace(/-?\n/g, m => m[0] === "-" ? "" : " "), stor1 = t => t ? t[0].toUpperCase() + t.slice(1) : t;
+/* ---------- Still på en modell ----------
+   sim: "kast", start: {…} (der modellen står når oppgaven åpnes), maal: { rekkevidde: [39, 42] } (verdiene fra modellen, minst og størst), riktige: { v: 20, a: 45 } (en innstilling som er riktig),
+   vis: ["a"] (gliderne eleven får bruke, alle ellers), avlesning: false (skjul tallene). */
+TYPER.sim = {
+  gyldig: o => { const f = [], S = typeof SIM !== "undefined" && SIM[o.sim]; if (!S) return ["ukjent modell: " + o.sim]; if (!o.maal || !Object.keys(o.maal).length) return ["maal mangler"]; if (!o.riktige) return ["riktige mangler"]; const st = { ...S.start, ...o.start }, r = { ...st, ...o.riktige }; for (const k of Object.keys(o.maal)) if (S.verdi(r)[k] === undefined) f.push("modellen har ikke verdien " + k); if (f.length) return f; if (!simOk(o, r)) f.push("riktige er ikke innenfor maal: " + JSON.stringify(S.verdi(r))); if (simOk(o, st)) f.push("modellen står riktig fra start"); for (const [k, v] of Object.entries(o.riktige)) { const g = S.styr[k]; if (!g) f.push("ukjent glider: " + k); else if (o.vis && !o.vis.includes(k) && v !== st[k]) f.push("glideren er skjult: " + k); else if (typeof g[1] !== "object" && (v < g[1] || v > g[2] || Math.abs((v - g[1]) / g[3] - Math.round((v - g[1]) / g[3])) > 1e-6)) f.push(`${k} = ${v} kan ikke stilles inn`); } return f; },
+  fasit: o => T(Object.entries(o.riktige).map(([k, v]) => `${SIM[o.sim].styr[k][0]}: ${simVerdi(SIM[o.sim].styr[k], v)}`).join(", ") + " (for eksempel)"),
+  bygg(el, o, api) {
+    let rort = false; const d = E("div", "simb"); d.dataset.klar = 1; el.append(d); const m = simKoble(d, o.sim, o.start || {}, { vis: o.vis, avlesning: o.avlesning, stille: true }, () => { rort = true; api.endret(); });
+    return { klar: () => rort, sjekk() { const ok = simOk(o, m.o), S = SIM[o.sim]; return { ok, gitt: Object.entries(S.styr).filter(([k]) => !o.vis || o.vis.includes(k)).map(([k, s]) => simVerdi(s, m.o[k])).join(", ") }; }, laas(ok) { if (!simOk(o, m.o)) m.sett({ ...o.start, ...o.riktige }); m.laas(); } };
+  }
+};
+const simOk = (o, v) => { const x = SIM[o.sim].verdi(v); return Object.entries(o.maal).every(([k, m]) => Array.isArray(m) ? x[k] >= m[0] - 1e-9 && x[k] <= m[1] + 1e-9 : x[k] === m); };
 if (typeof window === "undefined") Object.assign(globalThis, { TYPER, sjekkOppgave, merkBiter, fyllDeler });
 
 /* ---------- Plass på smale skjermer ----------

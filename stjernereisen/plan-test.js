@@ -4,8 +4,9 @@
      node stjernereisen/plan-test.js matte-5 --mal   viser også hvilke ferdigheter som øver på hvert mål
    Oppgavene selv prøves med test.js. */
 const fs = require("fs"), path = require("path"), vm = require("vm"), last = f => vm.runInThisContext(fs.readFileSync(path.join(__dirname, f), "utf8"), { filename: f });
-["js/kjerne.js", "js/figurer.js", "js/kart.js", "js/tegninger.js", "js/typer.js", "plan/maal.js", "js/plan.js"].forEach(last);
+["js/kjerne.js", "js/figurer.js", "js/kart.js", "js/tegninger.js", "js/bilde.js", "js/sim.js", "js/typer.js", "plan/maal.js", "js/plan.js"].forEach(last);
 const arg = process.argv.slice(2), bare = arg.find(a => !a.startsWith("--")), PR = 200; let feil = 0; const meld = (h, m) => { feil++; if (bare || feil <= 40) console.log(`✗ ${h}: ${m}`); };
+for (const f of fs.readdirSync(path.join(__dirname, "tegn")).filter(f => f.endsWith(".js"))) try { last("tegn/" + f); } catch (e) { console.log(`(tegn/${f} kan ikke lastes: ${e.message})`); }
 for (const f of fs.readdirSync(path.join(__dirname, "fag")).filter(f => f.endsWith(".js"))) try { last("fag/" + f); } catch (e) { meld(f, "kan ikke lastes: " + e.message); }
 for (const f of fs.readdirSync(path.join(__dirname, "plan")).filter(f => f.endsWith(".js") && !["maal.js", "indeks.js"].includes(f))) try { last("plan/" + f); } catch (e) { meld(f, "kan ikke lastes: " + e.message); }
 const eier = {}; for (const [k, p] of Object.entries(PLAN)) p.kap.forEach(x => Object.keys(x.ferd).forEach(id => { if (eier[id]) meld(k, `${id} står også i ${eier[id]}`); eier[id] = k; }));

@@ -5,8 +5,9 @@
      node stjernereisen/test.js matte-2 --vis m2-hopp   skriver ut eksempler på oppgaver
    For hver ferdighet lages mange oppgaver på hvert nivå (1–5), og hver av dem sjekkes med sjekkOppgave() i js/typer.js. */
 const fs = require("fs"), path = require("path"), vm = require("vm");
-for (const f of ["kjerne", "figurer", "kart", "tegninger", "typer"]) vm.runInThisContext(fs.readFileSync(path.join(__dirname, "js", f + ".js"), "utf8"), { filename: f + ".js" });
+for (const f of ["kjerne", "figurer", "kart", "tegninger", "bilde", "sim", "typer"]) vm.runInThisContext(fs.readFileSync(path.join(__dirname, "js", f + ".js"), "utf8"), { filename: f + ".js" });
 const arg = process.argv.slice(2), vis = arg.includes("--vis") ? arg[arg.indexOf("--vis") + 1] : null, bare = arg.filter((a, i) => !a.startsWith("--") && !["--vis", "--antall"].includes(arg[i - 1])).map(a => a.replace(/\.js$/, "")), PR = arg.includes("--antall") ? +arg[arg.indexOf("--antall") + 1] : 40;
+for (const f of fs.readdirSync(path.join(__dirname, "tegn")).filter(f => f.endsWith(".js"))) try { vm.runInThisContext(fs.readFileSync(path.join(__dirname, "tegn", f), "utf8"), { filename: f }); } catch (e) { console.log(`(tegn/${f} kan ikke lastes: ${e.message})`); }   // illustrasjonene
 const filer = fs.readdirSync(path.join(__dirname, "fag")).filter(f => f.endsWith(".js") && f !== "kart.js" && (!bare.length || bare.includes(f.slice(0, -3))));
 vm.runInThisContext(fs.readFileSync(path.join(__dirname, "fag/kart.js"), "utf8"), { filename: "kart.js" });   // kartdataene til samfunnsfag
 if (!filer.length) { console.log("Fant ingen fil i fag/ med det navnet: " + bare.join(", ")); process.exit(1); }

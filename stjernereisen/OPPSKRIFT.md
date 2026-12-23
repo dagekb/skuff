@@ -71,6 +71,8 @@ Felles felt: `sp` (spørsmålet, må være med), `fig` (figur over svaret), `lyd
 | `brokfarg` | `svar: [teller, nevner]`, `deler` (antall ruter i figuren), `form: "sirkel"/"rekt"` |
 | `penger` | `svar: kroner`, `mynter: [1, 5, 10, 20, 50, 100, 200, 500]` |
 | `kart` | trykk på kartet: `kart: "europa"`, `svar: "FR"` eller `["NO", "SE"]` (alle skal trykkes på), eller et sted: `punkt: [["Oslo", 59.9, 10.7], …]` (3–8, uten navn på kartet) + `svar: "Oslo"`. Ellers som `F.kart`: `utsnitt`, `rundt`, `farg`, `navn`, `elver`, `tekst`, `linje` |
+| `trykk` | trykk på en del av en tegning: `bilde: "hjerte"`, `svar: "aorta"` eller `["hoyreForkammer", "venstreForkammer"]` (nøklene til delene), `blant: ["aorta", …]` hvis bare noen deler skal kunne trykkes på, `o: { demp: false }` = valg til `F.bilde` |
+| `sim` | still inn en modell: `sim: "kast"`, `start: { v: 15, a: 30 }`, `maal: { rekkevidde: [39, 42] }` (tallene fra `verdi`, minst og størst), `riktige: { v: 20, a: 45 }` (én innstilling som er riktig), `vis: ["v"]` = bare disse gliderne, `avlesning: false` skjuler tallene |
 | `fri` | `sjekk: [2–5 ting å se etter]`, `eksempel`: et godt svar, `min`: antall ord (eksempelet må ha minst like mange), `start` |
 
 Lesetekster: `return { passasje: { tittel, tekst, fig }, deler: [oppgave, oppgave, …] }`. Avsnitt skilles med tom linje. 3–5 spørsmål per tekst. Er teksten på et annet språk, settes `sprak: "en"`, `"sv"`, `"da"` eller `"se"` i `passasje`: bare norsk og engelsk kan leses høyt.
@@ -95,8 +97,21 @@ Kartdataene ligger i `fag/kart.js` (laget av `lag-kart.js`, ikke rør den) og la
   `elver: ["Donau"]` (se `KARTET.elver`), `fjell: ["Alpene"]` (se `FJELLKJEDER`), `plater: true`. `kartLand("europa")` = kodene som kan spørres om på kartet. `STEDENE` har plassen til ca. 90 byer og steder.
 - `F.flagg("NO", {b: 120})`, også `"SAPMI"`, `"EU"`. Som svar: `valg: [{ f: F.flagg("SE") }, …]`. Bruk aldri flagg-emojier: de vises som bokstaver på Windows.
 - `F.tidslinje([[1814, "Grunnloven"], …], { perioder: [[793, 1066, "Vikingtiden"]], skjul: [1814] })` (år før Kristus er negative, høyst fem korte hendelser), `F.flyt(["Tørke", "Sult"], { ring })` for årsak
-  og virkning, `F.kilde("teksten", { slag: "dagbok" | "brev" | "avis" | "nett" | "plakat" | "lov" | "intervju" | "reklame" | "post", tittel, hvem, naar, adresse })`, `F.pyramide([["0–14", 5, 5], …])` og
+  og virkning, `F.kilde("teksten", { slag: "dagbok" | "brev" | "avis" | "nett" | "plakat" | "lov" | "intervju" | "reklame" | "post", tittel, hvem, naar, adresse, tenkt: true })` (`tenkt` når kilden er laget for øving og ikke er ekte), `F.pyramide([["0–14", 5, 5], …])` og
   `F.utvikling([[1900, 2.2], [1950, 3.3]], { enhet })`. `aar(-500)` gir «500 f.Kr.». Årstall settes rett inn i teksten, aldri med `tall()` (den gir 1 814).
+
+## Illustrasjoner og modeller: naturfag, KRLE, fysikk, kjemi og biologi (`js/bilde.js`, `js/sim.js`, `tegn/`)
+Tegningene ligger i `tegn/*.js`, og alle står i `tegn/OVERSIKT.md` med deler, valg og tall (lages av `node stjernereisen/tegn-test.js --oversikt`). Planen sier hvilke filer trinnet bruker: `tegn: ["kropp", "celle"]`
+(eller på et kapittel). Bare de lastes ned. Trengs kartene, skrives også `"kart"`.
+- `F.bilde("oye")` er tegningen uten navn. Valg: `navn: true` (alle navnene) eller `navn: ["linse", "iris"]`, `tall: ["linse", "iris"]` (1, 2 … i den rekkefølgen), `spor: "linse"` (delen får et spørsmålstegn), `lys: "linse"` eller en liste
+  (delen lyser), `demp: true` (resten blir svakt), `utforsk: true` (trykk på delene og les om dem), `utsnitt: [x, y, bredde, høyde]`, `maks: 260` (største bredde i piksler), `anim: false` og `alt`.
+  `BILDER.oye.deler.linse` = [navnet, punktet, plassen til navnet, forklaringen]: bruk navnene derfra, så stemmer oppgaven med tegningen.
+- `F.sim("kast", { v: 20 }, { vis: ["v"], avlesning: false })` er en modell eleven kan stille på. `SIM.kast.verdi({ v: 20, a: 45 })` gir tallene, så fasiten kan regnes ut med den samme modellen.
+- I `forklar` virker `utforsk: true` og `F.sim` som vanlige figurer (`f`). Bruk høyst én av dem i hvert steg, og si hva eleven skal gjøre: «Dra i glideren til kula lander på 40 m. Hva skjer når vinkelen blir større?»
+- I en oppgave skal figuren aldri røpe svaret: ikke `navn: true` når det spørres om en del, og `alt` skal ikke si navnet. Med `spor` og fire navn blir det en `valg`-oppgave, med `trykk` finner eleven delen selv, og med `tall` kan en `rekke`
+  eller `par` bruke numrene.
+- Ny tegning: les toppen av `js/bilde.js`, se på `oye` i `tegn/kropp.js`, og kjør `node stjernereisen/tegn-test.js <fil>`. Se alltid på den i nettleseren etterpå.
+- Nytt fag legges sist i `FAG` og `FAGLISTE`. `fagNavn(fag, trinn)` gir navnet (KRLE heter Religion og etikk på VG3, samfunnsfag heter Historie på VG2 og VG3), og `fagHer()` i `js/app.js` sier hvilke fag eleven ser på forsiden.
 
 ## Prøving
 `node stjernereisen/test.js matte-5` lager 200 oppgaver av hver ferdighet og sjekker dem. `--vis <id>` skriver ut eksempler. Testen finner

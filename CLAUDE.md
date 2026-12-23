@@ -462,18 +462,22 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   Spill fører tilbake hit.
 
 ## Stjernereisen, læringsportalen (skuff.no/stjernereisen/)
-- Lærested fra førskole til VG3 i lesing, skriving, matte og engelsk (eieren ba om det 22. desember 2026: «man skal kunne lære alt inne her», og
+- Lærested fra førskole til VG3 i lesing, skriving, matte, engelsk og samfunnsfag (eieren ba om det 22. desember 2026: «man skal kunne lære alt inne her», og
   «vi skal utvide senere»). 14 trinn (`TRINN` i `js/kjerne.js`: 0 førskole, 1–10, 11–13 = VG1–VG3). Hvert fag på hvert trinn har fem
   vanskelighetsgrader (`GRADER` i `js/plan.js`: Start, Øve, Trygg, Sterk, Ekspert) med like mange oppgaver: hver ferdighet har ett oppdrag
   per grad, og et oppdrag er 10 riktige svar på første forsøk.
 - Innholdet ligger i `fag/<fag>-<trinn>.js` (delt i `…b.js` når den er stor, og per kurs på VG: `matte-11-1p.js`) som kall på
   `ferdighet({...})`, laget etter `OPPSKRIFT.md` (les den først). Planen i `plan/<fag>-<trinn>.js` bestemmer kapitler, rekkefølge, hvilke kompetansemål hver
   ferdighet øver på, og hva som står på siden «Hva skal jeg lære?» (`laere`, `ikke` = kommer senere, `uten` = kan ikke øves her). Matte på VG
-  har én plan per kurs (`kurs: "R1"`). `plan/maal.js` er kompetansemålene fra Udir, ordrett, med kilde. Endres læreplanene, må de hentes på nytt.
+  og samfunnsfag på VG1 (Geografi og Samfunnskunnskap) har én plan per kurs (`kurs: "R1"`, listen `KURS` i `js/app.js`). Samfunnsfag på VG2 og VG3 er Historie. `plan/maal.js` er kompetansemålene fra Udir, ordrett, med kilde. Endres læreplanene, må de hentes på nytt.
 - Id-ene på ferdighetene er faste: endres de, mister barnet stjernene. Etter hver endring i `fag/` eller `plan/`: kjør
   `node stjernereisen/test.js <fil>` (200 oppgaver per ferdighet), `node stjernereisen/plan-test.js <fag>-<trinn>` (dekker målene, nok ulike oppgaver
   per grad) og til slutt `node stjernereisen/lag-indeks.js`. Den lager `plan/indeks.js`, som er det eneste siden laster ved start; oppgavene
   i `fag/` hentes når de trengs (`hentFor()`). Uten ny indeks vises ikke endringene.
+- Samfunnsfag (eieren ba om det 23. desember 2026): `js/kart.js` har `F.kart`, `F.flagg`, `F.tidslinje`, `F.kilde`, `F.flyt`, `F.pyramide` og `F.utvikling`, og oppgavetypen `kart`
+  (trykk på et land, fylke eller sted). `fag/kart.js` (11 kart, 174 flagg, land og fylker) lages av `lag-kart.js` og hentes bare når samfunnsfag åpnes; den brukes også av flaggspillet.
+  Kildene til kartene står i Innstillinger og skal bli stående (Kartverket krever det). Ingen nåværende politikere, politisk nøytralt, og saklig om vold, holocaust og fornorsking, som er med
+  fordi læreplanen krever det. Tekster om overgrep og kropp sier alltid at det aldri er barnets skyld, og viser til Alarmtelefonen 116 111. Tall som endrer seg, skal ha år.
 - Nytt fag: legg det SIST i `FAG` og `FAGLISTE` (rekkefølgen er lagret i `S.start` for de tre første fagene; nye bruker `S.startx`), gi det en farge
   `--fag-<id>` i begge stilfilene, og lag `fag/` og `plan/`. Resten av siden følger med av seg selv.
 - `js/kjerne.js` (tilfeldighet, `T()` for tekst og formler, uttrykk), `js/figurer.js` (`F` figurer som SVG, `A` animasjoner),

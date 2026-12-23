@@ -118,7 +118,7 @@ function ov(id, g) {
       if (!nyFerdig && !fra) return slutt({ tittel: STIL === "ren" ? "Pause" : "Godt jobbet!", fest: false, stj: { naa }, tekst: `${riktige(f, g)} av ${n} er klare. ${rett < svart / 2 ? "Dette er vanskelig, og det er helt greit. Se på forklaringen en gang til før du fortsetter." : "Det du har klart, er lagret."}`, knapper: [["Fortsett", `ov/${id}/${g}`], ...(nesteF ? [["Prøv noe annet: " + nesteF.navn, `ov/${nesteF.id}/${g}`]] : []), tilbake] });
       if (alle && !bestaatt(f.fag, f.trinn, g)) kn.push([`Ta ${O("prove").toLowerCase()}`, `prove/${f.fag}/${f.trinn}/${g}`]); else if (nesteF) kn.push(["Neste: " + nesteF.navn, `ov/${nesteF.id}/${g}`]);
       if (hard) kn.push([`Vanskeligere: ${GRADER[g].navn}`, `ov/${id}/${g + 1}`]); kn.push(tilbake);
-      slutt({ tittel: fra ? "Fint repetert" : naa === 5 ? "Alle fem gradene er klare!" : `${G.navn}: ferdig!`, stj: { naa, ny: fra ? 0 : g }, mynt: m, tekst: fra ? `${rett} av ${svart} var riktige på første forsøk.` : `Du har klart ${n} oppgaver i **${f.navn}** på grad ${g}. ${alle ? `Nå er hele grad ${g} ferdig i ${F0.navn.toLowerCase()} på ${O("sted")(f.trinn)}!` : `${tall(o.g[g])} av ${tall(o.av)} oppgaver på denne graden er gjort.`}`, knapper: kn });
+      slutt({ tittel: fra ? "Fint repetert" : naa === 5 ? "Alle fem gradene er klare!" : `${G.navn}: ferdig!`, stj: { naa, ny: fra ? 0 : g }, mynt: m, tekst: fra ? `${rett} av ${svart} var riktige på første forsøk.` : `Du har klart ${n} oppgaver i **${f.navn}** på grad ${g}. ${alle ? `Nå er hele grad ${g} ferdig i ${fagLite(f.fag, f.trinn)} på ${O("sted")(f.trinn)}!` : `${tall(o.g[g])} av ${tall(o.av)} oppgaver på denne graden er gjort.`}`, knapper: kn });
     }
   });
 }
@@ -126,7 +126,7 @@ function ov(id, g) {
 /* ---------- Dagens reise ----------  det som er på tide å repetere, blandet med neste oppdrag i hvert fag */
 function dagensListe() {
   const d = DAG(), rep = FERDIGHETER.filter(f => S.p[f.id] && S.p[f.id].h && antStj(f) > 0 && !f.lang && H(f.id).neste <= d).sort((a, b) => H(a.id).neste - H(b.id).neste).slice(0, 4);
-  const fag = FAGLISTE.filter(x => FERDIGHETER.some(f => f.fag === x) && S.innst["uten-" + x] !== true), nye = [], brukt = {};
+  const alle = mineFag().filter(x => S.innst["uten-" + x] !== true), fag = alle.map((_, i) => alle[(i + d) % alle.length]), nye = [], brukt = {};   // et nytt fag først hver dag, så alle kommer med når det er mange
   for (let i = 0; nye.length + rep.length < 12 && i < 24; i++) { const x = fag[i % fag.length], b = brukt[x] = brukt[x] || [], n = nesteOppdrag(x, her(x), [...b, ...omraade(x, her(x)).filter(f => f.lang || per(f) < 5).map(f => f.id)]); if (!n) continue; b.push(n.f.id); nye.push({ f: n.f, n: n.g }); if (!provd(n.f) && nye.length + rep.length < 12) nye.push({ f: n.f, n: n.g }); }
   const gamle = rep.map(f => ({ f, n: antStj(f), rep: true })), ut = []; while (nye.length || gamle.length) { if (nye.length) { ut.push(nye.shift()); if (nye.length && nye[0].f === ut[ut.length - 1].f) ut.push(nye.shift()); } if (gamle.length) ut.push(gamle.shift()); }
   return ut;
@@ -146,7 +146,7 @@ function mesterproven(fag, t, g) {
   const mestertekst = ren ? "Klarer du åtte, er graden bestått." : g === 3 ? `Klarer du åtte, blir du Planetmester, og ${mester(fag, t) ? v.navn + " blir stolt" : "en ny venn blir med på reisen"}.` : g < 5 ? `Klarer du åtte, åpner du ${GRADER[g].navn} for hele trinnet.` : "Dette er den vanskeligste prøven på hele trinnet.";
   startOkt({
     tittel: `${O("prove")}: ${G.navn}`, farge: farge(F0.id), grad: g, antall: 10, prove: true, tilbake: `planet/${t}/${fag}/${g}`, neste: i => ({ f: l[i % l.length], n: g }), svart(x, ok) { noter(x.f, ok, 0); },
-    intro: { t: `Ti oppgaver i ${F0.navn.toLowerCase()} fra hele ${O("sted")(t)}, på grad ${g}. Du får ett forsøk på hver, uten hint. ${mestertekst} Du kan prøve så mange ganger du vil.`, f: ren ? "" : g === 3 ? vesenSvg(t, fag, { s: 130, skygge: !mester(fag, t) }) : planetSvg(t, { s: 120 }) },
+    intro: { t: `Ti oppgaver i ${fagLite(fag, t)} fra hele ${O("sted")(t)}, på grad ${g}. Du får ett forsøk på hver, uten hint. ${mestertekst} Du kan prøve så mange ganger du vil.`, f: ren ? "" : g === 3 ? vesenSvg(t, fag, { s: 130, skygge: !mester(fag, t) }) : planetSvg(t, { s: 120 }) },
     ferdig({ nr, rett }) {
       if (rett >= nr * .8 - .01) {
         const n0 = nk2(fag, t), ny = !bestaatt(fag, t, g); for (let i = 1; i <= g; i++) S.prover[n0 + ":" + i] = S.prover[n0 + ":" + i] || DAG(); let m = mynter(10 + g * 5, `prove:${n0}:${g}`), alle = false;
@@ -160,16 +160,17 @@ function mesterproven(fag, t, g) {
 /* ---------- Startprøven ----------  Tre oppgaver per trinn. Går det bra, prøver vi neste trinn. */
 function plassering(fag) {
   if (!FAG[fag]) return gaa(""); const F0 = FAG[fag], ren = STIL === "ren";
-  let t = Math.max(0, Math.min(startTrinn(fag), 12)), rett = 0, nr = 0, opp = null; const brukt = new Set(), godt = () => nr > 0 && rett >= nr * .6;   // 2 av 3, 3 av 4: en tekst kan ha to spørsmål
-  const ferdig = til => { til = klem(til, 0, 13); settStart(fag, til); lagre(); slutt({ tittel: ren ? "Startpunktet er satt" : "Startplaneten er funnet!", fig: planetSvg(til, { s: 150 }), tekst: `I ${F0.navn.toLowerCase()} starter du på **${O("sted")(til)}**${O("stedU")(til) ? ` (${O("stedU")(til)})` : ""}.`, knapper: [["Begynn her", `planet/${til}/${fag}`], [O("tilHjem"), ""]] }); };
+  const med = TRINN.map((_, i) => i).filter(i => omraade(fag, i).length); if (!med.length) return gaa("");   // ikke alle fag finnes på alle trinn
+  let plass = Math.max(0, med.filter(i => i <= Math.min(startTrinn(fag), 12)).length - 1), t = med[plass], rett = 0, nr = 0, opp = null; const brukt = new Set(), godt = () => nr > 0 && rett >= nr * .6;   // 2 av 3, 3 av 4: en tekst kan ha to spørsmål
+  const ferdig = til => { til = klem(til, 0, 13); settStart(fag, til); lagre(); slutt({ tittel: ren ? "Startpunktet er satt" : "Startplaneten er funnet!", fig: planetSvg(til, { s: 150 }), tekst: `I ${fagLite(fag, til)} starter du på **${O("sted")(til)}**${O("stedU")(til) ? ` (${O("stedU")(til)})` : ""}.`, knapper: [["Begynn her", `planet/${til}/${fag}`], [O("tilHjem"), ""]] }); };
   startOkt({
     tittel: "Finn riktig start: " + F0.navn, farge: farge(F0.id), antall: 0, prove: true, vetIkke: true, maksDeler: 2, tilbake: "",
-    intro: { t: `Nå får du noen oppgaver i ${F0.navn.toLowerCase()}. De blir vanskeligere og vanskeligere, så det er helt meningen at du skal støte på noe du ikke kan. Trykk på «Vet ikke» når du er usikker.`, f: ren ? "" : rakettSvg(S.rakett, { s: 120 }) },
+    intro: { t: `Nå får du noen oppgaver i ${fagLite(fag, 0)}. De blir vanskeligere og vanskeligere, så det er helt meningen at du skal støte på noe du ikke kan. Trykk på «Vet ikke» når du er usikker.`, f: ren ? "" : rakettSvg(S.rakett, { s: 120 }) },
     neste() {
-      if (nr >= 3) { if (godt()) { if (opp === false) return null; opp = true; t++; } else { if (opp === true) return null; opp = false; if (t === 0) return null; t--; } nr = 0; rett = 0; if (t > 13) return null; }
+      if (nr >= 3) { if (godt()) { if (opp === false) return null; opp = true; plass++; } else { if (opp === true) return null; opp = false; if (!plass) return null; plass--; } nr = 0; rett = 0; if (plass >= med.length) { plass = med.length - 1; return null; } t = med[plass]; }
       const l = omraade(fag, t).filter(f => !f.uprovd && !f.lang && !(FAG[fag].id === "matte" && t < 11 && !f.maal.length && PLAN["matte-" + t] && PLAN["matte-" + t].sett.length)); if (!l.length) return null; const ny = l.filter(f => !brukt.has(f.id)), f = tilfeldig().av(ny.length ? ny : l); brukt.add(f.id); return { f, n: 3 };
     },
-    svart(x, ok) { nr++; if (ok) rett++; }, ferdig: () => ferdig(opp === false && godt() ? t + 1 : t)
+    svart(x, ok) { nr++; if (ok) rett++; }, ferdig: () => ferdig(opp === false && godt() ? med[Math.min(plass + 1, med.length - 1)] : t)
   });
 }
 
