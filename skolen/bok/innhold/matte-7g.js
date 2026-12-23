@@ -1,6 +1,6 @@
 /* Matte 7, kapittel 7: Statistikk. Tegnesakene kommer fra matte-7.js. */
 {
-const { rens, fr, bl, M, O, LOGG, TX, TK, G, R, P, C, L, D, svg, BR, TB, maal, linjedia, soyledia, hundre, MESS, STAAL, BLEKK, STEIN } = BOKER["matte-7"].h;
+const { rens, fr, bl, M, O, LOGG, TX, TK, G, R, P, C, L, D, svg, BR, TB, maal, linjedia, soyledia, hundre, forklart, MESS, STAAL, BLEKK, STEIN } = BOKER["matte-7"].h;
 // Prikkdiagram: verdier på en tallinje, én prikk per måling
 const prikker = (l, { fra, til, steg, vis = steg, b = 520, f = "bla", merk = {}, alt = "Prikkdiagram", enhet = "" } = {}) => { const X = v => 26 + (v - fra) / (til - fra) * (b - 52), n = {}, topp = Math.max(...Object.values(l.reduce((a, v) => (a[v] = (a[v] || 0) + 1, a), {}))), y = 20 + topp * 15; let u = L(10, y, b - 10, y, { b: 2.4 }); for (let i = 0; i <= Math.round((til - fra) / steg); i++) { const v = Math.round((fra + i * steg) * 1e4) / 1e4, s = Math.abs((v - fra) / vis - Math.round((v - fra) / vis)) < 1e-6; u += L(X(v), y, X(v), y + (s ? 8 : 5), { b: 1.8 }) + (s ? TX(X(v), y + 25, tall(v), { s: 14 }) : ""); } l.forEach(v => { n[v] = (n[v] || 0) + 1; u += C(X(v), y - 10 - (n[v] - 1) * 15, 6.4, merk[v] || f, { w: 1.5 }); }); return svg(b, y + (enhet ? 46 : 32), u + (enhet ? TX(b / 2, y + 43, enhet, { s: 13 }) : ""), alt, b); };
 const PEND = [60.1, 59.8, 60, 60.3, 59.9, 59.6, 60.4, 58, 60.2, 59.9, 60, 60.1, 59.9, 60, 60.1, 60.2, 59.7, 60.3, 60, 59.8];
@@ -33,7 +33,7 @@ De fire spurte 25 elever: «Hvor mange ganger så du på tårnuret i går?» Sva
 0, 2, 1, 3, 0, 1, 1, 2, 5, 1, 0, 2, 1, 4, 1, 2, 0, 3, 1, 2, 1, 0, 2, 1, 3
 
 Ingen ser noe av det. Men sett en strek for hvert svar, og tell. Antallet kalles **frekvensen**. Deler du frekvensen på hvor mange som svarte, får du den **relative frekvensen**. Den skrives ofte i prosent, og med den kan du sammenligne grupper av ulik størrelse.`,
-      { tab: [["Antall ganger", "Tellestreker", "Frekvens", "Relativ frekvens"], ["0", "||||\u0336", "5", "20 %"], ["1", "||||\u0336 ||||", "9", "36 %"], ["2", "||||\u0336 |", "6", "24 %"], ["3", "|||", "3", "12 %"], ["4", "|", "1", "4 %"], ["5", "|", "1", "4 %"], ["Sum", "", "25", "100 %"]], t: "Frekvensene skal bli like mange som svarene, og prosentene skal bli 100 til sammen." },
+      { tab: [["Antall ganger", "Tellestreker", "Frekvens", "Relativ frekvens"], ["0", "|\u0336|\u0336|\u0336|\u0336", "5", "20 %"], ["1", "|\u0336|\u0336|\u0336|\u0336 ||||", "9", "36 %"], ["2", "|\u0336|\u0336|\u0336|\u0336 |", "6", "24 %"], ["3", "|||", "3", "12 %"], ["4", "|", "1", "4 %"], ["5", "|", "1", "4 %"], ["Sum", "", "25", "100 %"]], t: "Frekvensene skal bli like mange som svarene, og prosentene skal bli 100 til sammen." },
       { eks: "Hvor kommer 36 % fra?", los: ["9 av 25 elever så på uret én gang.", "$\\frac{9}{25} = \\frac{36}{100}$ = **36 %**.", "Kontroll av hele tabellen: 5 + 9 + 6 + 3 + 1 + 1 = 25."] },
 `### Grupper i intervaller
 
@@ -58,7 +58,7 @@ Skal du sortere en tabell, må **hele raden** følge med. Sorterer du bare tiden
       O(3, "Alderen til 18 besøkende i tårnet: 8, 34, 41, 12, 67, 9, 36, 72, 11, 38, 45, 7, 29, 61, 10, 33, 58, 13. Lag en tabell med intervallene 0⁠–⁠19, 20⁠–⁠39, 40⁠–⁠59 og 60⁠–⁠79. Hvilket intervall har flest?", "0–19: 7   20–39: 5   40–59: 3   60–79: 3. Til sammen 18. Flest i 0–19."),
       O(3, "To klasser svarte på om de hadde sett på tårnuret. I 7A svarte 15 av 25 ja. I 7B svarte 12 av 16 ja. Hvilken klasse hadde høyest relativ frekvens?", "7B: 75 % mot 60 % i 7A, selv om det var flere som svarte ja i 7A."),
       O(4, "Tabellen viser reisevei i kilometer. Sorter den etter avstand, fra kortest til lengst.\n\nAsk 4,2 · Bea 0,9 · Cato 12,5 · Dina 3,8 · Even 0,85\n\nEn elev fikk rekkefølgen Even, Bea, Cato, Dina, Ask. Hva har skjedd?", "Even 0,85 · Bea 0,9 · Dina 3,8 · Ask 4,2 · Cato 12,5. Eleven har nok sett på det første sifferet: 12,5 kom før 3,8 fordi 1 kommer før 3. Tallene er sortert som tekst."),
-      O(4, "I et skjema står det at en elev er 1,52 cm høy, en er 163 cm, og en er 15 cm. Hva tror du har skjedd med hver av dem? Hva gjør du?", "1,52 cm er trolig meter (152 cm). 15 cm mangler trolig et siffer, men vi vet ikke hvilket. Spør eller mål på nytt. Er det ikke mulig, stryker du målingen og sier fra."),
+      O(4, "I et skjema står det at en elev er 1,52 cm høy, en er 163 cm, og en er 15 cm. Hva tror du har skjedd med hver av dem? Hva gjør du?", "1,52 cm er trolig meter (152 cm). 163 cm ser riktig ut. 15 cm mangler trolig et siffer, men vi vet ikke hvilket. Spør eller mål på nytt. Er det ikke mulig, stryker du målingen og sier fra."),
       O(5, "Du vil finne ut hvor lenge folk i din kommune sover. Skriv en plan: Hvem spør du, hvor mange, hvilket spørsmål stiller du, og hvordan sorterer du svarene? Nevn to ting som kan gjøre svarene misvisende.", "For eksempel: Trekk 100 tilfeldige i ulik alder, spør «Når la du deg i går, og når sto du opp i dag?», og sorter i intervaller på en halv time. Misvisende kan være at folk husker feil, at én dag ikke er typisk, at de som sover lite, ikke orker å svare, eller at du bare spør folk du kjenner.", { linjer: 5 })
     ] },
 
@@ -181,6 +181,7 @@ Uret går med 96,6 % av riktig fart. Hvis det er pendelen sin skyld, må 60 slag
       O(5, "Hvorfor blir målingen bedre når de tar tida på 600 slag i stedet for 60? Regn ut hvor mange prosent feil en bom på 0,3 sekunder er i hvert tilfelle.", "0,3 : 60 = 0,5 % og 0,3 : 600 = 0,05 %. Feilen fra å trykke på knappen er like stor, men den er en mye mindre del av en lang måling.")
     ] }
   ],
+  samf: forklart([1, 2, 3]),
   sam: ["Samle data på samme måte hver gang. Frekvens er antallet, og relativ frekvens er andelen, ofte i prosent.", "Intervaller skal være like brede og ikke overlappe.", "Typetall er det vanligste, median er det midterste i sortert rekkefølge, og gjennomsnitt er summen delt på antallet.", "Uteliggere drar gjennomsnittet med seg, men ikke medianen. Stryk bare målinger når du har en god grunn, og si fra.", "Søyler sammenligner, linjer viser endring, og sektorer viser deler av et hele. Sjekk alltid hvor aksen starter.", "60 slag tar 60,0 sekunder i gjennomsnitt. Forklaring 2, pendelen, er strøket."] }
 ])];
 }

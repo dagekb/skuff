@@ -496,7 +496,7 @@ kjemi({
     { t: "**Konsentrasjonen avgjør merkingen.** Vanlig 7 % eddik på kjøkkenet er mat. Konsentrert etansyre er både etsende og brennbar. Derfor må du slå opp databladet for *den* løsningen du bruker, ikke bare for stoffet." },
     { t: "**Reduser risikoen i riktig rekkefølge:** Kan stoffet byttes ut med et mindre farlig? Kan vi bruke mindre? Kan vi jobbe i avtrekk? Verneutstyret er det *siste* laget, ikke det første.", f: F.bilde("verneutstyr", { utforsk: true }) },
     { t: "**Avfall:** Noe kan skylles ned med mye vann, for eksempel saltvann. Tungmetaller, halogenerte løsemidler og stoffer med miljømerket skal i merkede dunker. Databladets avsnitt 13 og læreren sier hvilken." },
-    { t: "**Hvis uhellet er ute:** Si fra til læreren med en gang. Får du noe i øynene, begynner du å skylle med lunkent, rennende vann *med en gang*, og fortsetter i minst 20 minutter. Er stoffet etsende, må øyet alltid sees på av helsepersonell. Ta med etiketten eller databladet. Giftinformasjonen svarer hele døgnet på **22 59 13 00**. Ring **113** hvis det står om livet." },
+    { t: "**Hvis uhellet er ute:** Si fra til læreren med en gang. Får du noe i øynene, begynner du å skylle med lunkent, rennende vann *med en gang*, lenge. Er stoffet etsende, skyller du i minst 30 minutter og fortsetter på vei til legevakten, for da må øyet alltid sees på av helsepersonell. Ta med etiketten eller databladet. Giftinformasjonen svarer hele døgnet på **22 59 13 00**. Ring **113** hvis det står om livet." },
     "**Husk:** merke, H-setning, datablad, risikovurdering. Gjør vurderingen *før* forsøket, og skriv den ned."
   ],
   Q: `

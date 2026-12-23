@@ -1,6 +1,6 @@
 /* Matte 7, kapittel 10: Forhold og målestokk. Tegnesakene kommer fra matte-7.js. */
 {
-const { rens, fr, bl, M, O, LOGG, TX, TK, G, R, P, C, L, D, svg, BR, TB, maal, MESS, MESSM, STAAL, BLEKK, STEIN, STEINM, PAPIR, hjul, hjulpar, KODE } = BOKER["matte-7"].h;
+const { rens, fr, bl, M, O, LOGG, TX, TK, G, R, P, C, L, D, svg, BR, TB, maal, pilpar, MESS, MESSM, STAAL, BLEKK, STEIN, STEINM, PAPIR, hjul, hjulpar, KODE } = BOKER["matte-7"].h;
 // Like store bokser: l = [[antall, farge, navn], …]
 const deler = (l, { b = 460, alt = "Like store deler", etter = "", w = 44 } = {}) => { const n = l.reduce((a, q) => a + q[0], 0), W = Math.min(w, (b - 20) / n); let x = 10, u = ""; l.forEach(([k, f, t]) => { for (let i = 0; i < k; i++) u += R(x + i * W, 10, W, 40, f, { o: .75, w: 2 }); u += TX(x + k * W / 2, 70, t, { s: 15, v: 700 }); x += k * W; }); return svg(b, 82, u + (etter ? TX(x + 12, 36, etter, { a: "start", s: 15 }) : ""), alt, b); };
 // Kart over Ullersund: 1 rute = 1 cm på kartet
@@ -149,6 +149,7 @@ Alle blir stille. For på disse hjulene er radien i millimeter like stor som tal
       O(5, "Hvorfor var det viktig at de skrev ned hva de ventet å finne, **før** de åpnet kassa?", "Da kan de ikke tilpasse forklaringen etterpå. Når noe du har sagt på forhånd, slår til, er det et mye sterkere bevis enn en forklaring som er laget etter at du har sett svaret.")
     ] }
   ],
+  samf: svg(640, 150, pilpar("kart", "virkelighet", "gang med 50 000", "del på 50 000", 0, 8, 112, 172) + L(452, 128, 632, 128, { b: 2.6, pil: true }) + L(470, 144, 470, 8, { b: 2.6, pil: true }) + L(470, 128, 606, 30, { b: 4, f: "rod" }) + TX(540, 48, "y = k · x", { s: 17, f: "rod", v: 700 }) + TX(628, 146, "x", { s: 15 }) + TX(458, 22, "y", { s: 15 }), "Fra kart til virkelighet: gang med 50 000. Tilbake: del på 50 000. Ved siden av står en graf som er en rett linje gjennom origo, y = k · x", 600),
   sam: ["Et forhold sammenligner to mengder. Det kan utvides og forkortes som en brøk.", "Dele i et forhold: Legg sammen delene, finn én del, og gang opp.", "Målestokk 1 : 50 000 betyr at 1 cm er 50 000 cm = 500 m. Gang fra kart til virkelighet, og del den andre veien.", "Proporsjonale størrelser: y : x er det samme tallet hver gang, y = k · x, og grafen er en rett linje gjennom origo.", "I kassa sitter to hjul med 57 og 59 tenner, merket HAVN. De fire regnet det ut før dekselet ble åpnet."] }
 ])];
 }

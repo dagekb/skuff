@@ -98,9 +98,9 @@ Når du setter sammen bilde og ord, har du tre valg. De kan **si det samme**, de
         ],
         oppg: [
           O(1, "Hvilke av disse er sammensatte tekster? En tegneserie, et brev skrevet med penn, en film med tekst, en værmelding på TV, en ordliste uten bilder.", "En tegneserie, en film med tekst og en værmelding på TV."),
-          O(2, "Bildet viser et tomt teater. Skriv én tekst som sier det samme, én som legger til noe, og én som sier det motsatte.", "Eksempler: «Et tomt teater.» «Her satt det tre hundre mennesker i går.» «Kom tidlig, det er nesten fullt!»", { linjer: 3 }),
+          O(2, "Bildet viser et tomt teater. Skriv én tekst som sier det samme, én som legger til noe, og én som sier det motsatte.", "Eksempler: «Et tomt teater.» «Her satt det to hundre mennesker i går.» «Kom tidlig, det er nesten fullt!»", { linjer: 3 }),
           O(3, "Hvorfor tror du navnene på skuespillerne står på plakaten fra 1952, og ikke bare rollene?", "Eksempel: I en liten bygd kjente alle hverandre. Når folk så at naboen eller tanta var med, fikk de lyst til å kjøpe billett.", { linjer: 3 }),
-          O(4, "Du skal lage en kort film som får folk til å komme på stykket. Du har ti sekunder og ingen tale. Hva ser vi, og hva hører vi? Skriv en liste med tider: 0–3 sekunder, 3–7 sekunder, 7–10 sekunder.", "Du vurderer selv. Gode svar bruker lyd og bilde til ulike ting, for eksempel at vi hører brus mens bildet viser et tørt fjell, og avslutter med tid og sted.", { linjer: 5 }),
+          O(4, "Du skal lage en kort film som får folk til å komme på stykket. Du har ti sekunder og ingen tale. Hva ser vi, og hva hører vi? Skriv en liste med tider: 0–3 sekunder, 3–7 sekunder, 7–10 sekunder.", "Du vurderer selv. Gode svar bruker lyd og bilde til ulike ting, for eksempel at vi hører mange skritt mens bildet viser en tom scene, og avslutter med tid og sted.", { linjer: 5 }),
           O(5, "Tegn en plakat til *Da fossen tidde* på et ark. Skriv etterpå fire setninger om valgene dine: blikkfang, farger, samspillet mellom bilde og tekst, og hva du har latt være å ta med.", "Du vurderer selv. Sjekk at du kan svare på *hvorfor* for hvert valg, og at en som ikke vet noe, finner tid og sted.", { linjer: 5 })
         ]
       },
@@ -108,10 +108,10 @@ Når du setter sammen bilde og ord, har du tre valg. De kan **si det samme**, de
         navn: "Ord med vekt i lommene", ferd: ["l6-ordvalg"], antall: [1, 1, 1, 1, 1],
         inn: [
           `Til programmet trengte de noen linjer om huset. Oline skrev én utgave og Teodor en annen. De hadde sittet i samme sal på samme tid.`,
-          { rad: [{ f: F.ark("Folkets Hus er en **perle** fra 1920-årene. Den **lune** salen har plass til hele to hundre, og de **ærverdige** stolene **forteller** sin egen historie.", { tittel: "Olines utgave", farge: "gronn" }) }, { f: F.ark("Folkets Hus er en **trekkfull rønne** fra 1920-årene. Den **trange** salen har plass til bare to hundre, og de **slitte** stolene **jamrer** seg.", { tittel: "Teodors utgave", farge: "rod" }) }] },
+          { rad: [{ f: F.ark("Folkets Hus er en **perle** fra 1920-årene. Den **koselige** salen har plass til hele to hundre, og de **ærverdige** stolene **forteller** sin egen historie.", { tittel: "Olines utgave", farge: "gronn" }) }, { f: F.ark("Folkets Hus er en **trekkfull rønne** fra 1920-årene. Den **trange** salen har plass til bare to hundre, og de **slitte** stolene **jamrer** seg.", { tittel: "Teodors utgave", farge: "rod" }) }] },
           `Begge snakker sant. Huset er fra 1920-årene, det er to hundre plasser, og stolene knirker. Likevel får du lyst til å gå dit etter den første teksten og til å holde deg hjemme etter den andre. Forskjellen ligger i **ladde ord**.
 
-Et **nøytralt** ord sier bare hva noe er: *hus, sal, gammel*. Et **ladd** ord har en følelse med i lommene: *perle, rønne, ærverdig, slitt*. Følelsen kan være positiv eller negativ.`,
+Et **nøytralt** ord sier bare hva noe er: *hus, sal, gammel*. Et **ladd** ord har en følelse med i lommene: *perle, rønne, ærverdig, slitt*. Følelsen kan være positiv eller negativ. (Du kan også skrive *ladet*. Begge former er riktige.)`,
           { f: vekt([["stinker", "lukter", "dufter"], ["gjerrig", "bruker lite penger", "sparsommelig"], ["skravler", "snakker mye", "forteller livlig"], ["dumdristig", "tar sjanser", "modig"]]), t: "Ord på samme rad kan brukes om den samme personen eller tingen. Hvilket du velger, røper hva du mener." },
           `### Byttetesten
 Er du i tvil om et ord er ladd, bytter du det ut med det mest kjedelige ordet du kan komme på. *Stolene jamrer seg* blir *stolene lager lyd*. Forsvant følelsen? Da var ordet ladd.
@@ -141,7 +141,7 @@ Reklame er noe for seg selv. Der er ordene nesten alltid ladd, og alltid i samme
 Den som skrev det, visste hva som virker på mennesker. Vi tåler dårlig å gå rundt med et spørsmål uten svar. Det klør. I 1952 måtte folk kjøpe billett for å bli kvitt kløen. I dag holder det med ett klikk.
 
 En god overskrift gir deg det viktigste med en gang, så du selv kan velge om du vil lese resten. **Klikkagn** gjør det motsatte. Overskriften gjemmer det viktigste, for å få deg til å åpne saken. Ordet er laget av *klikk* og *agn*, det som henger på fiskekroken.`,
-          { rad: [{ f: nettkort("Elever fant 75 år gammel plakat i Folkets Hus", "Plakaten lå bak billettluka og viser fem skuespillere.", "#1f5f8a"), t: "Du får vite hvem, hva og hvor." }, { f: nettkort("De åpnet billettluka. Det de så, får deg til å GRÅTE", "Du kommer aldri til å gjette hva som skjedde etterpå …", "#a02a2a"), t: "Du får vite nesten ingenting." }], t: "Samme sak, to overskrifter" },
+          { rad: [{ f: nettkort("Elever fant 75 år gammel plakat i Folkets Hus", "Den lå bak billettluka og har fem navn og ett spørsmål.", "#1f5f8a"), t: "Du får vite hvem, hva og hvor." }, { f: nettkort("De åpnet billettluka. Det de så, får deg til å GRÅTE", "Du kommer aldri til å gjette hva som skjedde etterpå …", "#a02a2a"), t: "Du får vite nesten ingenting." }], t: "Samme sak, to overskrifter" },
           `### Hvorfor gjør de det?
 Mange nettsteder tjener penger på reklame. Jo flere som åpner siden, desto flere ser reklamen. Da er det *klikket* de får betalt for, ikke om du ble klokere. Kjeden ser slik ut: Du blir nysgjerrig → du klikker → du ser reklame → nettstedet får penger. Legg merke til at kjeden er ferdig før du har begynt å lese.
 
@@ -182,7 +182,7 @@ Er et navn satt sammen av flere ord, får ofte bare det første ordet stor bokst
           { visste: "Tyskerne har en helt annen regel. De skriver *alle* substantiver med stor bokstav: *das Haus, der Hund*. Slik var det på dansk og norsk også før i tida. I gamle bøker kan du se at både *Huus* og *Hund* har stor H. I norske skoler gikk man over til små bokstaver på slutten av 1800-tallet." },
           `### Forkortelser
 En **forkortelse** er et ord vi kutter for å spare plass. Punktumet viser hvor vi har kuttet.`,
-          { tab: [["Forkortelse", "Betyr", "Punktum?"], ["f.eks.", "for eksempel", "etter begge delene"], ["bl.a.", "blant annet", "etter begge delene"], ["osv.", "og så videre", "bare til slutt"], ["kl.", "klokka", "ja"], ["nr.", "nummer", "ja"], ["km, kg, cm, kr", "kilometer, kilo, centimeter, kroner", "nei, måleenheter og kr får ikke punktum"]] },
+          { tab: [["Forkortelse", "Betyr", "Punktum?"], ["f.eks.", "for eksempel", "etter begge delene"], ["bl.a.", "blant annet", "etter begge delene"], ["osv.", "og så videre", "bare til slutt"], ["pga.", "på grunn av", "bare til slutt"], ["t.o.m.", "til og med", "etter alle delene"], ["kl.", "klokka", "ja"], ["nr.", "nummer", "ja"], ["km, kg, cm, kr", "kilometer, kilo, centimeter, kroner", "nei, måleenheter og kr får ikke punktum"]] },
           { eks: "Rett Teodors plakattekst.", los: ["*November* er en måned: liten n.", "*Kl* mangler punktum og skal ha liten k: *kl. 18*.", "*Skuespill, Norsk, Venner, Familie* er ikke navn: små bokstaver. *Folkets Hus* er navnet på huset: stor bokstav.", "*Osv* skal ha liten o og punktum. Det trengs også komma mellom ting i en liste.", "**Ferdig:** *Fredag 26. november kl. 18 blir det skuespill på norsk i Folkets Hus. Ta med venner, familie osv.* Slutter setningen med en forkortelse, holder det med ett punktum."] },
           `Etter et tall med punktum, som i *26. november*, er punktumet også en slags forkortelse. Det står for «tjuesjette». Derfor skal det være liten bokstav etterpå. Setningen er ikke slutt.
 

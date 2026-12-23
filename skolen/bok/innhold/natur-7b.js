@@ -173,7 +173,7 @@ Hensikten med merkingen er å verne den som bruker varen, de andre rundt (også 
     `### Når uhellet er ute
 
 - Si fra til en voksen med en gang.
-- Søl i øynene eller på huden: Skyll med mye lunkent vann, lenge. Øynene skal skylles i minst 15 minutter. Ring Giftinformasjonen mens dere skyller.
+- Søl i øynene eller på huden: Skyll med mye lunkent, rennende vann med en gang. Er stoffet etsende, skal det skylles i minst 30 minutter. En annen ringer Giftinformasjonen mens dere skyller.
 - Lurer dere på om noe er giftig, ring **Giftinformasjonen: 22 59 13 00**. De svarer hele døgnet. Ha pakken foran dere. Få ikke noen til å kaste opp uten at de sier det.
 - Er noen bevisstløse eller har vondt for å puste, ring **113**.
 

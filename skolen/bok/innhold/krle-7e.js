@@ -28,7 +28,7 @@ Hawra lurte på om steinen vår skal ligge på en grav. Hun hadde lest at mange 
 Ingen hadde lyst til å leke detektiver i dag. Vi tok posen med, og Brage bar den. Den ble i sekken.` }
 ], del: [
   { navn: "Trommen som ble tatt", ferd: ["kr7-fornorsking"], antall: [1, 2, 1, 1, 1], inn: [
-    `Fra Laberget gikk vi sammen med Maajja. Hun er sørsame fra Snåase, som på norsk heter Snåsa, og hun skulle til Tråante. Det er Trondheim på sørsamisk.
+    `Fra Laberget fikk lag 4 følge av Maajja. Hun er sørsame fra Snåase, som på norsk heter Snåsa, og hun skulle til Tråante. Det er Trondheim på sørsamisk.
 
 «I februar 1917 kom rundt 150 mennesker til Trondheim for å holde det første store samiske landsmøtet», fortalte hun. «Tippoldemoren min var der. Hun tok tog. Jeg går. Hun ville sagt at det var dumt.»`,
     { f: portrett("maajja"), side: true },

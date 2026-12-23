@@ -109,7 +109,7 @@ Tor løftet hammeren. Men det var ingen hall der lenger. Bare en slette, og lang
           { regel: "To spørsmål til en myte:\n\n1. **Hva forklarer den?** (Hvorfor er verden slik?)\n2. **Hva advarer den mot?** (Hvordan bør vi ikke være?)" },
           `Myten om hornet forklarer flo og fjære. Og hva advarer den mot? Kanskje mot å tro at styrke er nok, når du ikke vet hva du egentlig kjemper mot.
 
-Det gikk forresten verre enn Tor trodde. Han *tapte* og *skremte* dem på én gang. Slike doble slutter er grunnen til at myter ikke blir gamle.
+Det gikk forresten bedre enn Tor trodde. Han *tapte* og *skremte* dem på én gang. Slike doble slutter er grunnen til at myter ikke blir gamle.
 
 ### To familier av guder
 Den **norrøne** mytologien er fra Norden. Gudene bor i Åsgard: **Odin**, som ga det ene øyet sitt for visdom, **Tor** med hammeren Mjølner og **Loke**, som lager trøbbel og ofte må rydde opp i det selv. De **greske** gudene bodde på fjellet Olympos: **Zevs** på himmelen, **Poseidon** i havet og **Athene**, som var klok. De ligner mennesker til forveksling. De blir sjalu, forelsket og sure.
@@ -129,7 +129,7 @@ Lamins fortelling om øret er laget på samme måte. Den forklarer noe alle kan 
         oppg: [
           O(1, "Norrøn eller gresk?\n\na) Zevs\n\nb) Odin\n\nc) Poseidon\n\nd) Loke", "a) gresk b) norrøn c) gresk d) norrøn"),
           O(2, "Tor prøver å drikke tre ganger. Hvilken sjanger bruker også tretallet slik, og hva gjør det med spenningen her?", "Eventyrene. Du håper at han klarer det tredje gangen, slik det pleier å gå i eventyr. Men her klarer han det ikke, og det er en overraskelse."),
-          O(3, "Hvorfor blir Tor både taper og vinner i denne myten? Bruk ett sted fra teksten til hvert svar.", "Taper: Han fikk ikke tømt hornet og ga det fra seg «med røde ører». Vinner: «Vannet sank langs hver strand i verden, og vi ble redde, alle sammen.» Jotnene ville ikke ha ham inn igjen.", { linjer: 4 }),
+          O(3, "Hvorfor blir Tor både taper og vinner i denne myten? Bruk ett sted fra teksten til hvert svar.", "Taper: Han fikk ikke tømt hornet og ga det fra seg «med røde ører». Vinner: «Da du drakk, sank vannet langs hver strand i verden, og vi ble redde, alle sammen.» Jotnene ville ikke ha ham inn igjen.", { linjer: 4 }),
           O(4, "Skriv en kort myte (åtte til tolv setninger) som forklarer hvorfor det blir stille når det snør. Den skal også advare mot noe.", "Du vurderer selv. Kan en annen svare på begge spørsmålene (Hva forklarer den? Hva advarer den mot?) etter å ha lest den?", { linjer: 11 }),
           O(5, "«Myter er bare gammeldags naturfag.» Skriv et svar på fem–seks setninger der du gir påstanden rett i noe, men ikke i alt.", "Eksempel: Det er riktig at mange myter prøver å forklare naturen, og at forklaringene er feil. Myten om hornet forklarer ikke flo og fjære slik vi vet det i dag. Men mytene handler også om mennesker. Vi kan fortsatt kjenne oss igjen i Ekko, som ikke får sagt det hun vil. Derfor leser vi dem ennå, selv om ingen tror på Tor.", { linjer: 7 })
         ]
@@ -174,7 +174,7 @@ Les nysgjerrig, ikke som en turist. Spør *hva er viktig for menneskene her?* f�
           O(2, "Hvorfor trodde Ánne at hun hadde glemt hvordan hun joiket?", "Hun prøvde på vei hjem, men hun kunne ikke høre seg selv for fossen. Da visste hun ikke om det ble riktig."),
           O(3, "Forklar forskjellen på å synge *om* noen og å *joike noen*, med egne ord.", "Eksempel: Synger du om en venn, forteller du noe om vennen til andre. Når du joiker en venn, er joiken nesten som et navn eller et bilde av vennen selv, som om hen er til stede.", { linjer: 4 }),
           O(4, "«La det stå litt», sier Ánne om bærene. Skriv om en regel eller en vane i din egen familie som også handler om noe viktig. Hva gjør dere, og hvilken verdi ligger bak?", "Du vurderer selv. Eksempel: Hos oss venter vi med å spise til alle sitter. Verdien bak er at alle er like viktige.", { linjer: 5 }),
-          O(5, "«Jeg trodde alltid det var en venninne», sier Marja. Hva får setningen deg til å tenke på? Skriv minst to forklaringer på hvem Ánne kan ha gått hjem sammen med.", "Åpent svar. Marja sier *trodde*, og det betyr at hun ikke er sikker lenger. Det kan ha vært en kollega, noen som flyttet eller døde, eller noe helt annet enn et menneske. Man kan joike dyr og steder også.", { linjer: 5 })
+          O(5, "«Jeg trodde alltid det var en venninne», sier Marja. Hva får setningen deg til å tenke på? Skriv minst to forklaringer på hvem Ánne kan ha gått hjem sammen med.", "Åpent svar. Marja sier *trodde*, og det betyr at hun ikke er sikker lenger. Det kan ha vært en kollega, noen som flyttet eller døde, eller kanskje en hund. Se etter hva en joik kan handle om.", { linjer: 5 })
         ]
       },
       {

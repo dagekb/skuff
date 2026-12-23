@@ -441,7 +441,7 @@ lag({
     { t: "Flasker med farlige stoffer har **faremerker**. De er like i hele Europa: et tegn i svart på hvit bunn med rød ramme. Trykk på alle ni. Hvilke av dem finnes hjemme hos deg?", f: F.bilde("faremerker", { utforsk: true }) },
     { t: "Lær deg navnet på utstyret, så dere forstår hverandre når det haster. Trykk på tingene. Legg merke til at **målesylinderen** måler nøyaktig, mens strekene på et **begerglass** bare er omtrentlige.", f: F.bilde("glassutstyr", { utforsk: true }) },
     { t: "En brann trenger tre ting: noe som **brenner**, **oksygen** og **varme**. Fjerner du én av dem, slokner den. Lokk eller brannteppe stenger ute oksygenet. Bruk **aldri vann på brennende olje**: Vannet blir til damp på et øyeblikk og sprer den brennende oljen.", f: F.bilde("branntrekant", { utforsk: true }) },
-    { t: "Hvis noe skjer: **Si fra med en gang**, også når det er litt flaut.\n• Sprut i øyet: skyll med rennende, lunkent vann i minst 20 minutter.\n• Brannskade: kjøl med lunkent vann i 20 minutter.\n• Knust glass: ikke bruk hendene. Kost opp.\n• Brenner det: kom deg ut, og ring **110**. Ambulanse: **113**. Giftinformasjonen: **22 59 13 00**." },
+    { t: "Hvis noe skjer: **Si fra med en gang**, også når det er litt flaut.\n• Sprut i øyet: skyll med rennende, lunkent vann, i minst 30 minutter hvis stoffet er etsende.\n• Brannskade: kjøl med lunkent vann i 20 minutter.\n• Knust glass: ikke bruk hendene. Kost opp.\n• Brenner det: kom deg ut, og ring **110**. Ambulanse: **113**. Giftinformasjonen: **22 59 13 00**." },
     { t: "Rydd til slutt. Noe kan i vasken, men stoffer med miljømerket skal i **egne avfallsbeholdere**, for renseanlegget klarer ikke å ta alt.\n\n**Husk:** Finn farene først. Ha briller på hele tiden. Spis og drikk aldri på laben. Spør når du lurer." }
   ],
   V: { Q: 4, I: 1.6 }, X: [[2, 1, 5, fareQ], [1.4, 1, 5, utstQ], [1, 1, 5, risikoQ]],
@@ -456,7 +456,7 @@ lag({
 4 # konsentrert # inneholder mye av stoffet og lite vann
 4 # fortynnet # er blandet ut med mye vann`,
   K: `1 # Hva gjør du før, under og etter et forsøk? # Lese gjennom hele oppskriften|Finne farene og tiltakene|Ta på vernebriller|Gjøre forsøket|Rydde og vaske hendene # Farene må finnes før du begynner.
-2 # Du har fått sprut i øyet. Hva skjer i riktig rekkefølge? # Rope på læreren|Skylle øyet med lunkent, rennende vann|Fortsette å skylle i minst 20 minutter|Få hjelp av lege hvis det svir etterpå # Skylling haster mest. Ikke stopp selv om det føles bedre etter ett minutt.
+2 # Du har fått sprut av noe etsende i øyet. Hva skjer i riktig rekkefølge? # Rope på læreren|Skylle øyet med lunkent, rennende vann|Fortsette å skylle i minst 30 minutter|Få hjelp av lege hvis det svir etterpå # Skylling haster mest. Ikke stopp selv om det føles bedre etter ett minutt.
 3 # Det brenner i et rom på skolen, og brannen er for stor til å slokke. # Varsle alle som er i nærheten|Gå ut og lukke døra etter deg|Ringe 110 fra et trygt sted|Møte brannvesenet og fortelle hvor det brenner # Lukket dør bremser brannen. Ring når du er trygg.
 4 # Slik lager gruppa en risikovurdering. # Lese hva forsøket går ut på|Skrive ned alt som kan gå galt|Vurdere sannsynlighet og konsekvens for hver fare|Bestemme tiltak for de største farene|Få planen godkjent av læreren|Begynne på forsøket # Tiltakene kan ikke bestemmes før dere vet hvilke farer som er størst.`,
   Y: `1 # Vernebriller skal være på [hele tiden|bare mens du heller|når du selv synes det trengs], også når [andre|ingen] gjør forsøk. # Sprut kan komme fra nabogruppa.

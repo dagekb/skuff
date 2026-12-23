@@ -106,7 +106,7 @@ Mål i virkeligheten er sjelden hele tall. Derfor må du være trygg på desimal
 ### Pluss og minus: like plasser under hverandre
 
 Tideler skal legges sammen med tideler og hundredeler med hundredeler. Sett komma under komma, og fyll på med nuller så tallene blir like lange.`,
-      { eks: "Pendelstanga er 1,2 m lang og stikker litt ut under loddet. Midten av loddet er 0,994 m fra toppen. Hvor langt er det derfra og ned til enden?", f: stilt(["1,200", "0,994", "0,206"], { strek: [1], komma: 3, noter: { 0: "1,2 = 1,200", 2: "Kontroll: 0,206 + 0,994 = 1,2" } }), los: ["Overslag: 1,2 − 1 = 0,2.", "Vi skriver 1,2 som 1,200, så hver plass har noe å trekke fra.", "Svaret er **0,206 m**, altså 20,6 cm. Det ligger nær overslaget."] },
+      { eks: "Pendelstanga er 1,2 m lang og stikker litt ut under loddet. Midten av loddet er 0,994 m fra toppen. Hvor langt er det derfra og ned til enden?", f: stilt([" 1,200", "−0,994", " 0,206"], { strek: [1], komma: 3, noter: { 0: "1,2 = 1,200", 2: "Kontroll: 0,206 + 0,994 = 1,2" } }), los: ["Overslag: 1,2 − 1 = 0,2.", "Vi skriver 1,2 som 1,200, så hver plass har noe å trekke fra.", "Svaret er **0,206 m**, altså 20,6 cm. Det ligger nær overslaget."] },
 `### Gange: glem kommaet, og sett det inn til slutt
 
 Hva er 2,35 · 1,6? Gjør begge tallene om til hele tall: 2,35 er 235 hundredeler, og 1,6 er 16 tideler. 235 · 16 = 3760. Men nå er svaret 100 · 10 = 1000 ganger for stort, for en hundredel av en tidel er en tusendel. Vi deler på 1000 og får 3,760.

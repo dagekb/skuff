@@ -1,6 +1,6 @@
 /* Matte 7, kapittel 5: Likninger. Tegnesakene kommer fra matte-7.js. */
 {
-const { rens, fr, bl, M, O, LOGG, TX, TK, G, R, P, C, L, D, svg, BR, TB, maal, maskin, skive, kl, taarn, MESS, STAAL, BLEKK, STEIN } = BOKER["matte-7"].h;
+const { rens, fr, bl, M, O, LOGG, TX, TK, G, R, P, C, L, D, svg, BR, TB, maal, maskin, skive, kl, taarn, MESS, STAAL, BLEKK, STEIN, linjedia } = BOKER["matte-7"].h;
 // Stolpemodell: rader = [[ [bredde, tekst, farge], … ], …] der begge radene er like lange
 const stolper = (rader, { b = 460, navn = [], alt = "To like lange stolper", maks = b, h = 40 } = {}) => { const x0 = navn.length ? 74 : 8, W = b - x0 - 8; return svg(b, rader.length * (h + 10) + 8, rader.map((r, j) => { const sum = r.reduce((a, q) => a + q[0], 0); let x = x0; const y = 6 + j * (h + 10); return (navn[j] ? TX(x0 - 8, y + h / 2 + 5, navn[j], { a: "end", s: 15 }) : "") + r.map(([w, t, f]) => { const ww = w / sum * W, u = R(x, y, ww, h, f || "var(--kort)", { o: f ? .35 : 1, w: 2 }) + TX(x + ww / 2, y + h / 2 + 6, t, { v: 800, s: 17 }); x += ww; return u; }).join(""); }).join(""), alt, maks); };
 BOKER["matte-7"].mer = [...(BOKER["matte-7"].mer || []), () => rens([
@@ -128,6 +128,7 @@ Sett ikke bare prøve i likningen, for den kan jo være feil. Gå tilbake til **
     inn: [
 `Uret viste riktig fredag 11. september kl. 12.00. Siden har det tapt 48,8 minutter i døgnet. Det kommer lenger og lenger bak, helt til det er et halvt døgn på etterskudd. En hel runde for timeviseren er 12 timer, altså 720 minutter. Når uret har tapt akkurat så mye, peker viserne riktig igjen.`,
       { eks: "Hvor mange døgn går det før uret viser riktig neste gang?", los: ["La x være antall døgn. Hvert døgn taper det 48,8 minutter: 48,8x = 720.", "Del begge sider på 48,8: x = 720 : 48,8 ≈ **14,75**.", "Prøve: 48,8 · 14,75 = 719,8. Det er nær nok."] },
+      { f: linjedia(["0", "2", "4", "6", "8", "10", "12", "14", "16"], [[[0, 2, 4, 6, 8, 10, 12, 14, 16].map(() => 720), "rod"], [[0, 2, 4, 6, 8, 10, 12, 14, 16].map(x => x * 48.8), "bla"]], { min: 0, max: 800, steg: 200, b: 520, h: 240, enhet: "min", prikk: false, alt: "Linjediagram. Den blå linja viser tapet og stiger jevnt fra 0. Den krysser den røde linja på 720 minutter mellom 14 og 16 døgn" }), t: "Nederst står antall døgn siden fredag 11. september. Den blå linja er tapet, og den røde er en hel runde: 720 minutter. De krysser hverandre litt før 15 døgn." },
 `14,75 døgn er 14 døgn og tre firedeler av et døgn, altså 18 timer. Vetle teller på fingrene: – Fredag 11. pluss 14 er fredag 25. Klokka 12 pluss 18 timer … det er lørdag klokka seks. Om **morgenen**!
 
 Klokka 5.50 lørdag 26. september står fire elever og en urmaker på et mørkt torg. Månen er nesten full og henger lavt over havet. Vannet har trukket seg langt ut, så båtene ved den innerste brygga ligger på skrå i gjørma. Det lukter tang.

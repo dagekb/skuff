@@ -1,6 +1,6 @@
 /* Matte 7, kapittel 8: Økonomi. Tegnesakene kommer fra matte-7.js. */
 {
-const { rens, fr, bl, M, O, LOGG, TX, TK, G, R, P, C, L, D, svg, BR, TB, maal, linjedia, soyledia, MESS, MESSM, STAAL, BLEKK, PAPIR } = BOKER["matte-7"].h;
+const { rens, fr, bl, M, O, LOGG, TX, TK, G, R, P, C, L, D, svg, BR, TB, maal, linjedia, soyledia, pilpar, forklart, MESS, MESSM, STAAL, BLEKK, PAPIR } = BOKER["matte-7"].h;
 // Prislapp på en vare
 const lapp = (x, y, navn, mengde, pris, f = "gul") => R(x, y, 132, 86, "#fff", { k: BLEKK, w: 2.4, r: 8 }) + R(x, y, 132, 26, f, { k: BLEKK, w: 2.4, r: 8, o: .8 }) + F.tx(x + 66, y + 18, navn, { s: 14, f: BLEKK, v: 800 }) + F.tx(x + 66, y + 52, pris, { s: 22, f: "#c8321f", v: 800 }) + F.tx(x + 66, y + 74, mengde, { s: 14, f: BLEKK });
 // Gammelt bilag
@@ -142,6 +142,7 @@ Skal du den andre veien, fra kroner til euro, **deler** du: 500 kr er 500 : 11,6
       O(5, "Skriv det du nå tror har skjedd i 1976, med minst to tall som støtter det. Hva ville få deg til å skifte mening?", "Flere svar. Pek på de 740 kronene og på at uret begynte å gå feil samme år. Fant vi to vanlige hjul i kassa, måtte vi begynne på nytt.", { linjer: 4 })
     ] }
   ],
+  samf: `<div style="width:100%;text-align:center">${svg(470, 134, pilpar("kroner", "euro", "del på kursen", "gang med kursen"), "Fra kroner til euro: del på kursen. Fra euro til kroner: gang med kursen", 400)}${forklart([1, 2, 3])}</div>`,
   sam: ["Rund utgifter opp og inntekter ned når du må være sikker på at pengene holder.", "En modell er en forenkling. Spør alltid hva den ikke tar med.", "Enhetspris er pris delt på mengde. Sammenlign alltid i samme enhet.", "Budsjett er planen, og regnskap er det som skjedde. Overskudd er inntekter minus utgifter.", "Rente er i prosent per år. Til norske kroner ganger du med kursen, og fra norske kroner deler du.", "I 1976 bestilte havnefogden to nye tannhjul til uret, og Havnekassa betalte. Hjulene må sitte i kassa."] }
 ])];
 }

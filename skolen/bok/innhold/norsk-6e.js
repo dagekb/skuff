@@ -90,7 +90,7 @@ Forfatteren sier ikke temaet rett ut. Lamin skriver aldri at kjøpmannen er enso
           { feil: "Mange svarer på «Hva handler teksten om?» ved å fortelle hele handlingen fra begynnelse til slutt.", rett: "Det er et referat. Spørsmålet gjelder oftest temaet. Prøv å begynne slik: «Den handler om å …», og vis så ett sted i teksten som beviser det." }
         ],
         oppg: [
-          O(1, "Hvorfor har ikke nattvakten hørt skrittene sine før?", "Fordi fossen alltid har overdøvet dem. Den har brukt å dure hele tiden, også om natta."),
+          O(1, "Hvorfor har ikke nattvakten hørt skrittene sine før?", "Fordi fossen alltid har overdøvet dem. Den durer hele tiden, også om natta."),
           O(2, "Finn to ting forfatteren *viser* i stedet for å si rett ut, og skriv hva de betyr.", "Eksempler: Kjøpmannen har rød nese: Han har grått. Nattvakten legger hånda over munnen: Han er skremt av hvor høyt han roper. Han glemte å lyse inn i tre hus: Han ble sittende lenge hos kjøpmannen."),
           O(3, "«Jeg hørte deg», sier nattvakten. Setningen har to betydninger. Hvilke?", "Den ene er at han faktisk hørte gråten gjennom ruta. Den andre er at han har forstått at kjøpmannen har det vondt, og at han bryr seg. Det er også et svar på krangelen, der ingen av dem hørte på den andre.", { linjer: 4 }),
           O(4, "Skriv temaet i «Den natta» på to ulike måter, og bevis den ene med et sitat fra teksten.", "Eksempler: *Å tørre å ta det første skrittet* («Han kunne gå videre. … Han banket på.»). *Å være ensom uten at noen vet det* («Det var slik man gråter når man er helt sikker på at ingen kan høre det.»).", { linjer: 5 }),
@@ -114,7 +114,7 @@ Du styrer farten i fortellingen med setningene. **Korte setninger** gir gass: *H
 ### Frampek
 Et **frampek** er et lite hint om noe som kommer. I «Den natta» står det tidlig at kjøpmannen og nattvakten ikke har snakket sammen siden våren. Du glemmer det nesten. Når nattvakten stopper utenfor butikken, husker du det igjen, og da kjennes det som om det *måtte* skje.
 
-Et godt frampek er ikke en reklame. «Han visste ikke at denne natta skulle forandre alt» roper til leseren. «Takrenna strammet seg i frosten» hvisker.`,
+Et godt frampek er ikke en reklame. «Han visste ikke at denne natta skulle forandre alt» roper til leseren. «En takrenne som strammet seg i frosten» hvisker.`,
           { eks: "Skriv om fra jeg-forteller til en som følger én person: *Jeg holdt pusten. Hadde vaktmesteren sett meg? Jeg kjente lua mi gli ned over øynene.*", los: ["Bytt *jeg* med et navn eller *hen, hun, han*: *Nayla holdt pusten.*", "Bytt *meg* og *mi*: *Hadde vaktmesteren sett henne? Hun kjente lua si gli ned over øynene.* (Husk: *si*, for lua er subjektets.)", "Les gjennom. Er alt fortsatt noe Nayla selv kan vite? Ja. Da er synsvinkelen riktig."] },
           `### Planen før du skriver
 1. **Hvem** forteller eller følger vi, og hva vil hen?
@@ -123,7 +123,7 @@ Et godt frampek er ikke en reklame. «Han visste ikke at denne natta skulle fora
 4. **Ett frampek** du kan legge inn tidlig.
 5. **Siste setning.** Vet du hvor du skal, går du sjelden vill.
 
-Planen trenger bare fem linjer. Den er lov å bryte. Mange forfattere sier at det beste skjer når en person i teksten nekter å gjøre som planlagt.`,
+Planen trenger bare fem linjer. Det er lov å bryte den. Mange forfattere sier at det beste skjer når en person i teksten nekter å gjøre som planlagt.`,
           { feil: "Mange tror at de må forklare alt om personen helt i starten: navn, alder, hårfarge og familie.", rett: "Begynn der noe skjer. Lamin røper ikke hva nattvakten heter i det hele tatt. Vi får vite det viktigste om ham (tjueto år, samme runde, uvenn med kjøpmannen) *mens* han går." }
         ],
         oppg: [
@@ -137,7 +137,7 @@ Planen trenger bare fem linjer. Den er lov å bryte. Mange forfattere sier at de
       {
         navn: "Når folk åpner munnen", ferd: ["s6-dialog"], antall: [1, 1, 1, 1, 0],
         inn: [
-          `Ord mellom to mennesker kan skrives på to måter. I et **skuespill** står navnet foran replikken, og sceneanvisningene står i parentes. I en **fortelling** må du bruke dialogtegn og fortelle hvem som snakker. Her er det samme øyeblikket på begge måter:`,
+          `Ord mellom to mennesker kan skrives på to måter. I et **skuespill** står navnet foran replikken, og sceneanvisningene står i parentes. I en **fortelling** må du bruke **dialogtegn** («…», også kalt anførselstegn eller hermetegn) og fortelle hvem som snakker. Her er det samme øyeblikket på begge måter:`,
           { rad: [{ f: F.ark("KJØPMANNEN: *(på gløtt)* Hva vil du?\n\nNATTVAKTEN: Jeg hørte deg.\n\n*(Kjøpmannen åpner døra litt mer.)*", { tittel: "Skuespill", farge: "rod" }) }, { f: F.ark("«Hva vil du?» sa kjøpmannen gjennom døråpningen.\n\n«Jeg hørte deg», sa nattvakten.\n\nKjøpmannen åpnet døra litt mer.", { tittel: "Fortelling", farge: "bla" }) }] },
           `### Tegnene i en fortelling
 Dialogtegnene viser leseren hvor stemmen begynner og slutter. Reglene er få, men strenge:`,
@@ -239,7 +239,7 @@ Hopper du fram og tilbake, blir leseren svimmel.`,
       {
         navn: "Dikt på scenen", ferd: ["l6-dikt"], km: "KM14176 KM14171", antall: [1, 0, 0, 1, 0],
         inn: [
-          `På baksiden av side 3 i heftet har noen skrevet en linje med blyant: *Regn, regn, regn, regn.* Wiktoria kjente den igjen. Den er fra et dikt av **Sigbjørn Obstfelder**, trykt i 1893. Han var 26 år og fra Stavanger, der de kan litt om temaet.`,
+          `Nederst på side 4 i heftet har noen skrevet en linje med blyant: *Regn, regn, regn, regn.* Wiktoria kjente den igjen. Den er fra et dikt av **Sigbjørn Obstfelder**, fra den første boka hans, som kom i 1893. Han var 27 år og fra Stavanger, der de kan litt om temaet.`,
           { les: "Regn", av: "Sigbjørn Obstfelder, fra «Digte» (1893). Rettskrivingen er gjort litt mer moderne.", dikt: true, tekst: `En er en, og to er to –
 vi hopper i vann,
 vi triller i sand.

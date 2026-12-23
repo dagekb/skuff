@@ -1091,7 +1091,7 @@ yf({
     { t: "**Hår** har også lav pH, rundt 4,5–5,5. Basiske produkter får det ytterste laget til å svelle og åpne seg, så farge eller permanentvæske kommer inn. Sure produkter får laget til å legge seg, så håret kjennes glatt." },
     { t: "I **rengjøring** velger du etter skitten. Kalk, rust og urinstein løses av **sure** midler. Fett og brent mat løses av **basiske** midler. Prøv indikatoren, som skifter farge med pH.", f: F.sim("indikator", { ph: 7, ind: "universal" }) },
     { t: "**Bland aldri rengjøringsmidler.** Klorholdig middel sammen med syre gir giftig klorgass. Klor sammen med salmiakk gir også giftige gasser. Skjer det likevel: Gå ut i frisk luft, og ring Giftinformasjonen på 22 59 13 00. Ved pustevansker ringer du 113.", f: F.fare("etsende", { b: 120, alt: "Faremerke som viser væske som renner på en hånd og et metallstykke" }) },
-    { t: "**Både** sterke syrer og sterke baser etser. Baser er ekstra farlige for øynene, for de trenger fort inn. Skyll straks med lunkent vann: minst 20 minutter for både hud og øyne, og fortsett med øynene på vei til lege. Bruk hansker og vernebriller når databladet sier det." },
+    { t: "**Både** sterke syrer og sterke baser etser. Baser er ekstra farlige for øynene, for de trenger fort inn. Skyll straks med lunkent vann: minst 30 minutter for både hud og øyne, og fortsett med øynene på vei til lege. Bruk hansker og vernebriller når databladet sier det." },
     { t: "I **mat** gir syre smak og holdbarhet. Under pH 4,6 kan ikke botulismebakterien vokse og lage gift. Derfor er sylteagurk trygg lenger enn grønnsaker i olje. I baking reagerer natron med syre, for eksempel surmelk, og lager CO₂ som hever.", f: F.bilde("bakepulver", { utforsk: true }) }
   ],
   Q: `
@@ -1105,7 +1105,7 @@ yf({
 2 # Hvorfor blir hendene tørre av mye vask med vanlig såpe? # Såpen fjerner fett og er basisk # Vannet er surt|Såpen lager nye hudceller|Skitten holdt på fuktigheten # Huden er litt sur fra naturen. Bruk mild såpe, tørk godt og smør deg.
 23 # Kaffe har pH 5 på skalaen, og sitron pH 2. Hvor mye surere er sitronen? # 1 000 ganger # 3 ganger ~ Forskjellen er tre trinn, og hvert trinn er ti ganger.|30 ganger|2,5 ganger # 10 · 10 · 10 = 1 000. # Hvert trinn er ti ganger. # sk
 3 # Hvorfor er hårfarge ofte basisk? # Det ytterste hårlaget åpner seg, så fargen slipper inn # Da lukter den bedre | Da trenger du ikke skylle | Fargestoffer finnes bare i basiske planter # Etterpå brukes ofte et surt produkt, som får laget til å legge seg igjen.
-3 # Hvorfor er baser ekstra farlige for øynene? # De løser opp fett og protein og trenger dypt inn i øyet # De er alltid varmere enn syrer|De har lavere pH enn syrer|De kan ikke skylles bort # Skyll straks i minst 20 minutter, og fortsett på vei til lege.
+3 # Hvorfor er baser ekstra farlige for øynene? # De løser opp fett og protein og trenger dypt inn i øyet # De er alltid varmere enn syrer|De har lavere pH enn syrer|De kan ikke skylles bort # Skyll straks i minst 30 minutter, og fortsett på vei til lege.
 3 # Hvorfor holder syltet agurk seg lenge? # Eddiken gir så lav pH at de fleste bakterier ikke vokser # Agurken er for hard for bakteriene|Eddiken fjerner alt vannet|Sukker gjør den basisk # Under pH 4,6 kan ikke botulismebakterien lage gift. Salt og sukker hjelper også.
 3 # Du heller 1 dl av en sur løsning med pH 3 i 9 dl rent vann. Hva blir pH omtrent? # 4 # 3|0,3|10 # Løsningen er ti ganger så tynn, altså ett trinn nærmere 7. Dette gjelder for sterke syrer. # Hvor mange ganger tynnere blir den?
 34 # Et avkalkingsmiddel har søplet på et gulv av marmor. Hvorfor blir gulvet matt? # Marmor er kalk og løses av syre # Marmor tåler ikke vann|Syren farger steinen hvit|Marmor er laget av fett # Bruk pH-nøytralt middel på kalkholdig stein. Sjekk alltid materialet først.
@@ -1137,7 +1137,7 @@ yf({
 4 # hudbarriere # det ytterste laget som holder vann inne og mikrober ute # =`,
   R: `
 12 # Sett fra **surest** til **mest basisk**. # sitronsaft | kaffe | rent vann | håndsåpe | avløpsåpner # pH er omtrent 2, 5, 7, 9–10 og nesten 14.
-345 # Du får sterkt basisk middel i øyet. Sett i rekkefølge. # Skyll straks med lunkent vann | Ta ut linser hvis det går lett | Fortsett å skylle i minst 20 minutter | Ta med etiketten til lege # Noen andre ringer 113 eller Giftinformasjonen mens du skyller.`,
+345 # Du får sterkt basisk middel i øyet. Sett i rekkefølge. # Skyll straks med lunkent vann | Ta ut linser hvis det går lett | Fortsett å skylle i minst 30 minutter | Ta med etiketten til lege # Noen andre ringer 113 eller Giftinformasjonen mens du skyller.`,
   A: `
 12 # Koble stoffet til pH. # sitronsaft = 2 | rent vann = 7 | huden = 5 | salmiakk = 11 | avløpsåpner = 14 #
 345 # Koble problemet til løsningen. # kalk i dusjen = surt middel | brent fett = basisk middel | marmorgulv = nøytralt middel | flatt hår etter farging = surt etterprodukt | tørre hender = mild såpe og krem #`,
