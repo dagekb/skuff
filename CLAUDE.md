@@ -514,6 +514,18 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Regnearkformler («=B2*$C$1») kan skrives rett i tekstene (`arkformel()` i `kjerne.js`). `lesUttrykk()` forstår `sin²(x)`, `sin2x` og `√3cos(x)`.
 - Alle tekster er egne. Eldre sitater bare når de er falt i det fri og ordlyden er sikker.
 
+### Lærebøkene (skuff.no/stjernereisen/bok/)
+- Eieren ba om dem 23. desember 2026: bokversjon av alle fagene på alle trinn, til å lese på siden og laste ned som PDF, «nok utfylt til å dekke alt som skal
+  læres helt fra førskolen til VG3», og «én samlet norskbok per trinn» (lesing og skriving sammen; portalen har dem fortsatt hver for seg).
+- `bok/innhold/<bok-id>.js` (delt i `…b.js`, `…c.js` når den er stor) er selve teksten, skrevet etter `bok/OPPSKRIFT.md` (les den først; der står også alle bok-id-ene).
+  `motor.js` gjør teksten til sider, `papir.js` gjør oppgavene i `fag/` om til oppgaver som kan løses på papir, med fasit, og `bok.css` er utseendet på skjerm og på A4.
+- Utseendet følger trinnet: `lek` til og med 4., `toff` 5–7 og `ren` fra 8. Skriftene ligger i `fonter/` (åpne lisenser, `LISENS.txt`).
+- `index.html`, `hylle.css` og `les.js` er bokhylla og leseren: `#<bok>`, `#<bok>-3`, `#<bok>-3B`, `#<bok>-fasit`, og `#for/<trinn>/<fag>/<kurs>` fra portalen.
+- Etter endringer i en bok: `node stjernereisen/bok/test.js <bok-id>` (alle ferdigheter og kompetansemål er med, nok tekst, ingen formfeil), så
+  `node stjernereisen/bok/lag-pdf.js <mappe> <bok-id> --ferdig` (lager PDF-en, forsiden i `forsider/` og sidetallet i `pdf.json`) og til slutt
+  `node stjernereisen/bok/lag-liste.js`. Uten ny `liste.js` vises ikke endringene. PDF-ene skal ikke ligge på `main`.
+- Endres en oppgave i `fag/`, endres den også i boka. Da må PDF-en lages på nytt, ellers er boka på siden og PDF-en ulike.
+
 ## Tegnebrettet (skuff.no/tegnebrettet/)
 - Tegneprogram for barn og voksne, laget for iPad med finger og Apple Pencil (eieren ba om det 22. desember 2026). Klassiske skript
   med felles globale navn, lastet i rekkefølgen i `index.html`. Øk `?v=` der ved endringer. Adresser: `#laer`, `#farge`, `#oppdrag`,
