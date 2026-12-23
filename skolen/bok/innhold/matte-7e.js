@@ -113,7 +113,7 @@ Sett ikke bare prøve i likningen, for den kan jo være feil. Gå tilbake til **
     ],
     oppg: [
       O(1, "Skriv som likning, og løs.\na) Et tall pluss 14 er 40.\nb) Fire ganger et tall er 52.\nc) Halvparten av et tall er 17.", "a) x + 14 = 40, x = 26   b) 4x = 52, x = 13   c) $\\frac{x}{2} = 17$, x = 34"),
-      O(2, "Hvilken likning passer? «Per kjøper tre is og en brus til 32 kr. Han betaler 122 kr.»\na) 3x = 122 + 32\nb) 3x + 32 = 122\nc) 32x + 3 = 122\nHva koster en is?", "b) 3x + 32 = 122. En is koster 30 kr."),
+      O(2, "«Per kjøper tre is og en brus til 32 kr. Han betaler 122 kr.» Hvilken likning passer? Hva koster en is?\na) 3x = 122 + 32\nb) 3x + 32 = 122\nc) 32x + 3 = 122", "b) 3x + 32 = 122. En is koster 30 kr."),
       O(3, "Lag en likning, og løs den.\na) Tre etter hverandre følgende hele tall har summen 72. Hvilke?\nb) Lea er 5 år eldre enn Noah. Sammen er de 27 år.", "a) x + (x + 1) + (x + 2) = 72, 3x + 3 = 72, x = 23. Tallene er 23, 24 og 25.   b) x + (x + 5) = 27, x = 11. Noah er 11 og Lea 16."),
       O(3, "Trykkeriet tar 8 kr per merke og 150 kr i frakt. Regningen er på 1110 kr. Hvor mange merker ble det trykt?", "8x + 150 = 1110, 8x = 960, x = 120 merker"),
       O(3, "Tre vinkler i en trekant er til sammen 180°. Den minste er x, den neste er dobbelt så stor, og den største er tre ganger den minste. Hvor store er de?", "x + 2x + 3x = 180, x = 30. Vinklene er 30°, 60° og 90°."),

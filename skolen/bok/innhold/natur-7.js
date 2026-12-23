@@ -183,7 +183,6 @@ const ORD = {
   "kalk": "stoffet kalsiumkarbonat, som finnes i marmor, skjell og eggeskall",
   "kjemisk reaksjon": "når stoffer blir til nye stoffer",
   "kommutator": "del i en motor som snur strømmen for hver halve runde",
-  "kondensere": "gå fra gass til væske",
   "konsultasjon": "at samene skal bli spurt før det tas avgjørelser som angår dem",
   "kontroll": "den delen av et forsøk der du ikke endrer noe, så du har noe å sammenligne med",
   "krystall": "fast stoff der partiklene ligger i et mønster som gjentar seg",
@@ -397,7 +396,7 @@ Noen modeller må byttes helt ut. Tenk på **atomet**, den minste biten av et gr
     { grad: 5, sp: "Et værvarsel sier «30 % sjanse for regn», og det regner. En i klassen sier: «Varselet var feil!» Har hen rett? Forklar hvordan du kunne funnet ut om varselet er til å stole på.", linjer: 5, svar: "Nei, ikke nødvendigvis. 30 % betyr at det regner på omtrent 3 av 10 slike dager. Du må samle mange dager med akkurat det varselet, for eksempel 50, og telle. Regner det på omtrent 15 av dem, er varselet godt." }
   ] },
 
-  { navn: "Da alle tok feil", ferd: ["nf7-historie"], antall: 1, inn: [
+  { navn: "Da alle tok feil", ferd: ["nf7-historie"], antall: [1, 1, 0, 1, 1], inn: [
     `«Dårlig luft» er ikke noe nytt å snakke om. I hundrevis av år trodde de fleste leger at det var *stanken* fra søppel og kloakk som gjorde folk syke. Ideen virket fornuftig: Der det stinket, var folk oftere syke. Du kjenner igjen fella fra forrige del. Det var en sammenheng.
 
 I august 1854 brøt sykdommen **kolera** ut i Broad Street i London. Over 500 mennesker døde på rundt ti dager. Legen **John Snow** trodde ikke på stanken. Han mente at sykdommen kom med *vannet*. Men hvordan viser man det, når ingen vet at bakterier gjør oss syke?
@@ -432,6 +431,7 @@ Hvis kunnskap kan byttes ut, er da ingenting sikkert? Jo. At jorda er rund, at s
     { grad: 1, sp: "Hva trodde de fleste leger var årsaken til kolera i 1854? Hva mente John Snow?", svar: "De fleste trodde på stanken, altså dårlig luft. Snow mente at sykdommen kom med vannet." },
     { grad: 2, sp: "Se på kartet. Hvorfor er det ikke nok å si «det døde mange i Broad Street»? Hva viser kartet i tillegg?", linjer: 3, svar: "Kartet viser *hvor* det døde flest. Dødsfallene ligger tettest rundt én pumpe og blir færre lenger unna. Det peker på vannet fra den pumpa." },
     { grad: 3, sp: "Er dette en oppdagelse eller en oppfinnelse?\n\na) mikroskopet\n\nb) kolerabakterien\n\nc) at kolera smitter med vann\n\nd) hjelmen", svar: "Oppdagelse: b og c (det fantes fra før). Oppfinnelse: a og d (noen lagde det)." },
+    { grad: 3, sp: "Legen **Ignaz Semmelweis** i Wien telte hvor mange av 100 fødende som døde av barselfeber. I mai 1847 begynte legene å vaske hendene:\n\n1846: 11,4\n\n1847: 5,0\n\n1848: 1,3\n\na) Hvor mange færre av 100 døde i 1848 enn i 1846?\n\nb) Hva er sammenhengen? Hva må du vite mer om før du kaller det en årsak?", linjer: 4, svar: "a) 11,4 − 1,3 = 10,1 færre. b) Færre døde da legene begynte å vaske hendene. Da må du vite om noe annet også ble endret, om det holder seg over tid, og hvordan håndvask kan virke. I dag vet vi at bakterier fulgte med på hendene. (Tallene er fra boka hans, 1861.)" },
     { grad: 4, sp: "Snow skrev selv at utbruddet var på vei ned da håndtaket ble tatt av. Hvorfor er det viktig at forskere forteller om slikt, selv når det svekker saken deres?", linjer: 4, svar: "Fordi andre skal kunne vurdere belegget riktig. Hadde han latt være, kunne noen trodd at håndtaket alene stoppet kolera. Skjuler forskere det som ikke passer, kan man ikke stole på resten heller." },
     { grad: 5, sp: "Noen sier: «Forskerne har tatt feil før, så jeg tror heller på det jeg føler.» Skriv et svar på 4–6 setninger. Bruk historien om kolera, og forklar hva som må til for at kunnskap skal bli byttet ut.", linjer: 6, svar: "Et godt svar har med: Ja, forskere har tatt feil, og legene tok feil om stanken. Men det var ikke en følelse som viste det. Det var kart, telling og til slutt mikroskopet. Kunnskap blir byttet ut når noen har bedre belegg som andre kan sjekke." }
   ] }

@@ -174,7 +174,7 @@ avvik: "forskjellen mellom det du måler og det som er riktig eller vanlig",
     vinkelsum: "alle vinklene i en figur lagt sammen", nabovinkler: "to vinkler ved siden av hverandre på en rett linje", toppvinkler: "to vinkler rett overfor hverandre der to linjer krysser", "samsvarende vinkler": "vinkler på samme plass i hvert sitt kryss", parallell: "to linjer med samme retning, som aldri møtes",
     radius: "avstanden fra midten av en sirkel til kanten", diameter: "avstanden tvers over en sirkel gjennom midten", omkrets: "veien rundt en figur", pi: "omkretsen av en sirkel delt på diameteren, omtrent 3,14", volum: "hvor stor plass det er inni noe", overflate: "arealet av alt utenpå en figur", sylinder: "figur med to like sirkler som bunn og topp, som en hermetikkboks",
     sannsynlighet: "hvor stor sjanse det er for at noe skjer, fra 0 til 1", utfall: "noe som kan skje i et forsøk", valgtre: "tegning med greiner for alt som kan skje i flere trekk",
-    tannhjul: "hjul med tenner som griper inn i et annet hjul", pendel: "noe tungt som svinger fram og tilbake", aksel: "stangen et hjul sitter fast på", viserverk: "hjulene som gjør at timeviseren går saktere enn minuttviseren", nagle: "metallbolt som holder to plater sammen for godt", bilag: "regning eller kvittering som viser hva pengene er brukt til", havnefogd: "den som styrte en havn", lodd: "tung klump av metall. Et lodd i tårnet driver uret", ganghjul: "hjulet som pendelen slipper fram én tann om gangen"
+    tannhjul: "hjul med tenner som griper inn i et annet hjul", pendel: "noe tungt som svinger fram og tilbake", aksel: "stangen et hjul sitter fast på", viserverk: "hjulene som gjør at timeviseren går saktere enn minuttviseren", nagle: "metallbolt som holder to plater sammen for godt", bilag: "regning eller kvittering som viser hva pengene er brukt til", havnefogd: "den som har ansvaret for en havn", lodd: "tung klump av metall. Et lodd i tårnet driver uret", ganghjul: "hjulet som pendelen slipper fram én tann om gangen"
   } }, () => rens([
 
 /* ============ 1. NEGATIVE TALL ============ */
@@ -333,7 +333,7 @@ I 5 − (−3) skal vi **ta bort** tre røde. Men vi har ingen! Da kan vi legge 
 
 **Hvis det er kulda,** må uret tape mye mer i januar enn i juli.
 
-**Tallene sier:** Fra den kaldeste til den varmeste dagen er det 14 + 22 = 36 grader. Likevel er tapet 48 eller 49 minutter hele året. Den ene minutten opp eller ned følger ikke temperaturen.
+**Tallene sier:** Fra den kaldeste til den varmeste dagen er det 14 + 22 = 36 grader. Likevel er tapet 48 eller 49 minutter hele året. Det ene minuttet opp eller ned følger ikke temperaturen.
 
 **Vi mener:** Kulda er ikke grunnen. Strøket.`),
 `Latifa godtar ikke det uten videre. – Metall krymper jo i kulda! sier hun.

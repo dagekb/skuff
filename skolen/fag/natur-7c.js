@@ -565,9 +565,9 @@ const KUNN = R(`1 # reineieren # hvor snøen er trygg, og hvor reinen finner mat
 3 # genforskeren # om to laksebestander er i slekt
 3 # jegeren på Grønland # hvor selen kommer opp for å puste
 4 # målestasjonen # temperaturen hver time gjennom tretti år
-4 # vokteren på Vega # hvordan ærfuglen vil ha huset sitt
+4 # fuglevokteren på Vega # hvordan ærfuglen vil ha huset sitt
 5 # datamodellen # hvordan isen kan bli om femti år`).map(([n, h, v]) => ({ n: +n, h, v }));
-const TRAD7 = ["reineieren", "fiskeren", "den eldre i bygda", "jegeren på Grønland", "vokteren på Vega"];
+const TRAD7 = ["reineieren", "fiskeren", "den eldre i bygda", "jegeren på Grønland", "fuglevokteren på Vega"];
 const kunnQ = (r, n) => { const l = KUNN.filter(x => Math.abs(x.n - n) < 2), x = r.av(l); if (r.sjanse(.4)) { const t = r.trekk(KUNN, 5), k = ["Tradisjonell kunnskap", "Målinger og forskning"], s = t.map(y => [stor1(y.h), TRAD7.includes(y.h) ? 0 : 1]); if (new Set(s.map(y => y[1])).size > 1) return { type: "sorter", sp: "Hvor kommer kunnskapen fra?", kurver: k, ting: s, losning: t.map(y => `${stor1(y.h)} vet ${y.v}.`).join("\n") + "\nBegge deler er verdifulle, og sammen gir de et mye bedre bilde.", hint: "Er det lært av å leve der, eller av å måle?" }; } const f = r.trekk(KUNN.filter(y => y !== x), 3); return { type: "valg", sp: `Hvem vet mest om **${x.v}**?`, svar: stor1(x.h), feil: f.map(y => stor1(y.h)), losning: `${stor1(x.h)} vet ${x.v}. Ulike mennesker og målere ser ulike ting. Setter vi det sammen, blir valgene bedre.`, hint: "Hvem bruker mest tid på akkurat det?" }; };
 /* Sant fra tall om nord */
 const D7N = [

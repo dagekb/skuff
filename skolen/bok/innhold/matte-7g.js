@@ -53,9 +53,9 @@ Skal du sortere en tabell, må **hele raden** følge med. Sorterer du bare tiden
     ],
     oppg: [
       O(1, "Skostørrelsene i en gruppe er 37, 39, 38, 37, 41, 38, 37, 40, 38, 37. Lag en frekvenstabell. Hvor mange er det i gruppa?", "37: 4   38: 3   39: 1   40: 1   41: 1. Til sammen 10."),
-      O(2, "Legg til relativ frekvens i prosent i tabellen fra oppgaven over.", "40 %, 30 %, 10 %, 10 % og 10 %. Til sammen 100 %."),
+      O(2, "Legg til relativ frekvens i prosent i tabellen du laget over skostørrelsene.", "40 %, 30 %, 10 %, 10 % og 10 %. Til sammen 100 %."),
       O(2, "Hva er galt med disse intervallene for alder?\na) 0–10, 10–20, 20–30\nb) 0–9, 10–19, 20–49, 50–59\nc) 0–9, 10–19, 21–30", "a) De overlapper: 10 og 20 hører til to steder.   b) De er ikke like brede.   c) 20 har ingen plass."),
-      O(3, "Alderen til 18 besøkende i tårnet: 8, 34, 41, 12, 67, 9, 36, 72, 11, 38, 45, 7, 29, 61, 10, 33, 58, 13. Lag en tabell med intervallene 0–19, 20–39, 40–59 og 60–79. Hvilket intervall har flest?", "0–19: 7   20–39: 5   40–59: 3   60–79: 3. Til sammen 18. Flest i 0–19."),
+      O(3, "Alderen til 18 besøkende i tårnet: 8, 34, 41, 12, 67, 9, 36, 72, 11, 38, 45, 7, 29, 61, 10, 33, 58, 13. Lag en tabell med intervallene 0⁠–⁠19, 20⁠–⁠39, 40⁠–⁠59 og 60⁠–⁠79. Hvilket intervall har flest?", "0–19: 7   20–39: 5   40–59: 3   60–79: 3. Til sammen 18. Flest i 0–19."),
       O(3, "To klasser svarte på om de hadde sett på tårnuret. I 7A svarte 15 av 25 ja. I 7B svarte 12 av 16 ja. Hvilken klasse hadde høyest relativ frekvens?", "7B: 75 % mot 60 % i 7A, selv om det var flere som svarte ja i 7A."),
       O(4, "Tabellen viser reisevei i kilometer. Sorter den etter avstand, fra kortest til lengst.\n\nAsk 4,2 · Bea 0,9 · Cato 12,5 · Dina 3,8 · Even 0,85\n\nEn elev fikk rekkefølgen Even, Bea, Cato, Dina, Ask. Hva har skjedd?", "Even 0,85 · Bea 0,9 · Dina 3,8 · Ask 4,2 · Cato 12,5. Eleven har nok sett på det første sifferet: 12,5 kom før 3,8 fordi 1 kommer før 3. Tallene er sortert som tekst."),
       O(4, "I et skjema står det at en elev er 1,52 cm høy, en er 163 cm, og en er 15 cm. Hva tror du har skjedd med hver av dem? Hva gjør du?", "1,52 cm er trolig meter (152 cm). 15 cm mangler trolig et siffer, men vi vet ikke hvilket. Spør eller mål på nytt. Er det ikke mulig, stryker du målingen og sier fra."),

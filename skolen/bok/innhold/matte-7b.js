@@ -212,7 +212,7 @@ $195 - 49d$`,
       O(1, "Hva blir 195 − 49d når d har disse verdiene?\na) d = 1\nb) d = 3\nc) d = 6", "a) 146   b) 48   c) −99"),
       O(2, "Pendelen slår 60 slag i minuttet. Skriv et uttrykk for antall slag på t timer, og regn ut for t = 24.", "60 · 60 · t = 3600t. For t = 24 blir det 86 400 slag."),
       O(3, "Hva kommer uret til å vise mandag 21. september kl. 12.00 hvis uttrykket stemmer?", "d = 14: 195 − 49 · 14 = 195 − 686 = −491 minutter, altså 8 t 11 min bak. Fra 12 t blir det igjen 3 t 49 min, så uret viser 3.49. (I virkeligheten viste det 3.52.)"),
-      O(4, "Uttrykket bommet med to minutter etter elleve døgn. Nadia vil bytte ut 49 med et desimaltall. Hvilket tall med én desimal gir −342 når d = 11?", "Avviket gikk fra 195 til −342. Det er 537 minutter på 11 døgn: 537 : 11 = 48,81 …, altså omtrent 48,8. Kontroll: 195 − 48,8 · 11 = 195 − 536,8 = −341,8."),
+      O(4, "Uttrykket bommet med to minutter etter elleve døgn. Nadia vil bytte ut 49 med et desimaltall. Hvilket tall med én desimal gir omtrent −342 når d = 11?", "Avviket gikk fra 195 til −342. Det er 537 minutter på 11 døgn: 537 : 11 = 48,81 …, altså omtrent 48,8. Kontroll: 195 − 48,8 · 11 = 195 − 536,8 = −341,8."),
       O(5, "Et annet ur er 90 minutter **bak** en mandag kl. 12, og det vinner 15 minutter i døgnet.\na) Lag et uttrykk for avviket etter d døgn.\nb) Når viser det riktig?\nc) Vinner det like mye hver uke, og hvor mye?", "a) −90 + 15d, eller 15d − 90   b) Når d = 6, altså søndag kl. 12.   c) Ja, 7 · 15 = 105 minutter i uka.")
     ] }
   ],

@@ -10,14 +10,14 @@ BOKER["matte-7"].mer = [...(BOKER["matte-7"].mer || []), () => rens([
   inn: [
 `Mandag 28. september blåser det opp. Vindposen på kaia står rett ut, og Rolf fra bussen kommer innom med regn i skjegget. – Nå skal dere se, sier han. – Nå blåser viserne bakover!
 
-På stigen opp til viserverket henger et skilt: «Høyst 150 kg». Birk veier 47 kg, verktøykassa 18 kg og Ragnhild 71 kg. Kan de gå opp samtidig? 47 + 18 + 71 = 136. Ja. Det skulle vært plass til 14 kg til.
+De skal heise verktøy opp i tårnet før uværet kommer. På taljen, heisen med tau og krok, henger et skilt: «Høyst 150 kg». Et lodd veier 47 kg, verktøykassa 18 kg og kassa med hjul 71 kg. Kan alt gå opp på én gang? 47 + 18 + 71 = 136. Ja. Det skulle vært plass til 14 kg til.
 
-Skiltet sier ikke at det **skal** være 150 kg på stigen. Det setter en **grense**, og alt opp til grensen er lov. Slike påstander kalles **ulikheter**, og du møter dem hver dag: aldersgrenser, fartsgrenser, minstehøyder og sparemål.`
+Skiltet sier ikke at det **skal** henge 150 kg i taljen. Det setter en **grense**, og alt opp til grensen er lov. Slike påstander kalles **ulikheter**, og du møter dem hver dag: aldersgrenser, fartsgrenser, minstehøyder og sparemål.`
   ],
   del: [
   { navn: "Ulikheter på tallinja", ferd: ["m7-ulikhet-linje"], km: "KM13296", antall: 1,
     inn: [
-`En likning har som regel én løsning. En **ulikhet** har mange. La v være vekta på stigen. Skiltet betyr
+`En likning har som regel én løsning. En **ulikhet** har mange. La v være vekta som henger i taljen, i kilo. Skiltet på 150 kg betyr
 
 $v \\le 150$
 
@@ -53,7 +53,7 @@ Løsningen kommer an på hva x står for. Hvis x er antall kilo, passer 2,75 fin
       O(2, "Hvilke av tallene −4, −1, 0, 2,5, 3 og 7 passer?\na) x ≥ 3\nb) x < 0\nc) −1 ≤ x ≤ 3", "a) 3 og 7   b) −4 og −1   c) −1, 0, 2,5 og 3"),
       O(3, "Tegn løsningene på hver sin tallinje.\na) x ≥ −2\nb) x < 3,5\nc) 1 < x ≤ 6", "a) Fylt prikk på −2 og pil mot høyre.   b) Hul prikk på 3,5 og pil mot venstre.   c) Hul prikk på 1, fylt prikk på 6 og strek mellom."),
       O(3, "Skriv alle de hele tallene som passer.\na) 3 < x < 8\nb) −2 ≤ x ≤ 1\nc) x ≥ 5 og x ≤ 5", "a) 4, 5, 6 og 7   b) −2, −1, 0 og 1   c) bare 5"),
-      O(4, "Skriv ulikheter for det som står på skiltene.\na) «Barn under 7 år gratis. Barn 7–15 år: halv pris.» Hvem betaler halv pris?\nb) «Heisen tar høyst 8 personer eller 630 kg.»", "a) 7 ≤ a < 16 (den som er 15 og et halvt, er fortsatt 15 år). Gratis: a < 7.   b) p ≤ 8 og v ≤ 630. Begge må være sanne samtidig."),
+      O(4, "Skriv ulikheter for det som står på skiltene.\na) «Barn under 7 år gratis. Barn 7⁠–⁠15 år: halv pris.» Hvem betaler halv pris?\nb) «Heisen tar høyst 8 personer eller 630 kg.»", "a) 7 ≤ a < 16 (den som er 15 og et halvt, er fortsatt 15 år). Gratis: a < 7.   b) p ≤ 8 og v ≤ 630. Begge må være sanne samtidig."),
       O(4, "Et mål er avrundet til 47 mm. Hvor stort kan det egentlig ha vært? Skriv som ulikhet.", "46,5 ≤ m < 47,5. 47,5 ville blitt rundet opp til 48."),
       O(5, "Er det sant? Begrunn, eller finn et eksempel som viser at det er galt.\na) Hvis a < b, er a + 5 < b + 5.\nb) Hvis a < b, er 2a < 2b.\nc) Hvis a < b, er −a < −b.", "a) Sant. Begge flytter seg like langt på tallinja.   b) Sant. Avstanden mellom dem blir dobbelt så stor, men rekkefølgen er den samme.   c) Galt. 2 < 3, men −2 > −3.")
     ] },
