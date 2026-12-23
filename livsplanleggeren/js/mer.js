@@ -148,7 +148,7 @@ function visMerFane() {
   <section class="kort"><h2>🧒 For barnet</h2>
     <ul class="lenker">
       <li><a href="/barn/">🌈 Barnas side <small>Alt for barnet på ett sted</small></a></li>
-      <li><a href="/stjernereisen/">🚀 Stjernereisen <small>Lese, skrive og regne, fra lett til vanskelig</small></a></li>
+      <li><a href="/skolen/">🏫 Skolen <small>Alle fagene fra førskole til VG3, med øving og lærebøker</small></a></li>
       <li><a href="/tegnebrettet/">🎨 Tegnebrettet <small>Tegne og male på iPaden</small></a></li>
       <li><a href="/skriveboka/">✏️ Skriveboka <small>Skrive bokstaver og ord på iPaden</small></a></li>
       <li><a href="/gitarboka/">🎸 Gitarboka <small>Lær å spille gitar</small></a></li>

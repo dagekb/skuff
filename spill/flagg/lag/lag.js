@@ -1,6 +1,6 @@
 /* Lager flaggene (flagg/*.svg) og js/land.js til flaggspillet. Kjøres bare når noe skal lages på nytt:
      node spill/flagg/lag/lag.js <mappe>      der «npm i flag-icons svgo @resvg/resvg-wasm» er kjørt (utenfor repoet)
-   Navn, hovedsteder og naboland kommer fra stjernereisen/fag/kart.js. Flaggene er tegnet av flag-icons (MIT-lisens).
+   Navn, hovedsteder og naboland kommer fra skolen/fag/kart.js. Flaggene er tegnet av flag-icons (MIT-lisens).
    Hvilke flagg som ligner på hverandre, regnes ut ved å sammenligne dem punkt for punkt. */
 const fs = require("fs"), path = require("path"), N = path.join(path.resolve(process.argv[2] || "."), "node_modules"), { optimize } = require("module").createRequire(path.join(N, "x.js"))("svgo"), { initWasm, Resvg } = require(path.join(N, "@resvg/resvg-wasm")), ROT = path.join(__dirname, ".."), UT = path.join(ROT, "flagg");
 
@@ -11,7 +11,7 @@ const NIVAA = [
   "HU CZ HR RO BG RS EE LV LT RU AR CL CO PE UY CU JM EG MA KE NG GH TH VN ID PH PK IL SA NZ SG MY IR NP LB",
   "SK SI AL MK ME BA XK BY MD CY MT LU MC AD LI SM VA GE AM AZ KZ MN BD LK AF IQ SY JO QA KW AE OM YE KH LA MM KP BT BN MV PS EC BO PY VE SR GY PA CR NI HN SV GT BZ BS BB TT HT DO DZ TN LY SD ET SO UG TZ RW ZM ZW MZ AO NA BW SN CI CM CD MG FJ PG"
 ];
-const D = { land: null }; global.KARTDATA = d => Object.assign(D, d); require("vm").runInThisContext(fs.readFileSync(path.join(ROT, "../../stjernereisen/fag/kart.js"), "utf8"));
+const D = { land: null }; global.KARTDATA = d => Object.assign(D, d); require("vm").runInThisContext(fs.readFileSync(path.join(ROT, "../../skolen/fag/kart.js"), "utf8"));
 const land = Object.entries(D.land).filter(([k, l]) => l[2] && !["GL", "TW", "EH"].includes(k)), nivaa = {}; NIVAA.forEach((l, i) => l.split(" ").forEach(k => { if (nivaa[k]) console.log("står to ganger:", k); if (!D.land[k]) console.log("ukjent:", k); nivaa[k] = i + 1; }));
 
 initWasm(fs.readFileSync(path.join(N, "@resvg/resvg-wasm/index_bg.wasm"))).then(() => {

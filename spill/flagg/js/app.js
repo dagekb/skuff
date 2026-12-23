@@ -16,9 +16,9 @@ let S, runde = null, bokdel = "Europa";
 const lesAlt = () => { const s = les(NOKKEL, {}); S = { s: {}, r: {}, ok: {}, feil: {}, ...(s && typeof s === "object" ? s : {}) }; for (const k of ["s", "r", "ok", "feil"]) if (!S[k] || typeof S[k] !== "object" || Array.isArray(S[k])) S[k] = {}; }, lagre = () => skriv(NOKKEL, S); lesAlt();
 const samlet = (l = KODER) => l.filter(k => S.ok[k] > 0).length, flaggimg = (k, alt, klasse = "") => `<img class="flagg ${klasse}${k === "NP" ? " fri" : ""}" src="${bilde(k)}" alt="${esc(alt)}" width="640" height="480">`;
 
-/* ---------- Kartet ----------  Bruker kartdataene fra Stjernereisen, som hentes i bakgrunnen. Uten dem finnes ikke karthintet. */
+/* ---------- Kartet ----------  Bruker kartdataene fra Skolen, som hentes i bakgrunnen. Uten dem finnes ikke karthintet. */
 let KART = null; window.KARTDATA = d => { KART = d.kart; if (runde && !runde.svart) tegnHint(); };
-const hentKart = () => { if (KART || document.getElementById("kartdata")) return; const s = document.createElement("script"); s.id = "kartdata"; s.src = "/stjernereisen/fag/kart.js"; s.onerror = () => s.remove(); document.body.append(s); };
+const hentKart = () => { if (KART || document.getElementById("kartdata")) return; const s = document.createElement("script"); s.id = "kartdata"; s.src = "/skolen/fag/kart.js"; s.onerror = () => s.remove(); document.body.append(s); };
 function kart(k) {
   const del = LAND[k][2], navn = [{ Europa: "europa", Asia: "midtosten", Afrika: "afrika", "Nord-Amerika": "US CA".includes(k) ? "nordamerika" : "mellomamerika", "Sør-Amerika": "soramerika", Oseania: "oseania" }[del], del === "Asia" ? "asia" : "", "verden"].find(n => n && KART[n] && KART[n].egne.split(" ").includes(k) && KART[n].m[k]); if (!navn) return "";
   const K = KART[navn], egne = new Set(K.egne.split(" ")), m = K.m[k], liten = Math.max(m[3], m[4]) < K.b / 14;

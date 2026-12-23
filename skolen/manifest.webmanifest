@@ -1,0 +1,2 @@
+{ "name": "Skolen", "short_name": "Skolen", "lang": "nb", "start_url": "/skolen/", "scope": "/", "display": "standalone", "background_color": "#bfe6f7", "theme_color": "#bfe6f7",
+  "icons": [{ "src": "ikon/skolen.svg", "sizes": "any", "type": "image/svg+xml" }, { "src": "ikon/skolen-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "ikon/skolen-512.png", "sizes": "512x512", "type": "image/png" }] }

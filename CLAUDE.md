@@ -427,10 +427,10 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ### Flagg (skuff.no/spill/flagg/)
 - Eieren ba om det 23. desember 2026: gjett hvilket land flagget kommer fra, «flere vanskelighetsnivåer, og legg inn hint». Seks nivåer (`NIVAAER` i `js/app.js`), der
   det siste lar en skrive navnet selv, og én runde per verdensdel. Ti flagg per runde. Hvert hint koster ett av fire poeng, og ett galt svar gir et nytt forsøk.
-- 196 selvstendige land. `js/land.js` og `flagg/*.svg` lages av `node spill/flagg/lag/lag.js <mappe med npm-pakkene>` ut fra `stjernereisen/fag/kart.js`; nivået på hvert flagg
+- 196 selvstendige land. `js/land.js` og `flagg/*.svg` lages av `node spill/flagg/lag/lag.js <mappe med npm-pakkene>` ut fra `skolen/fag/kart.js`; nivået på hvert flagg
   står i `NIVAA` der. Setningene om flaggene, andre godtatte navn (`OGSAA`) og flagg som ligner (`FAMILIER`) står i `js/fakta.js`. Bare sikre fakta.
 - Flaggene til Indonesia og Monaco, og Romania og Tsjad, er for like til å skilles (`TVILLING`): de står aldri i samme spørsmål, og begge godtas når man skriver selv.
-- Kartet i hintet leser `/stjernereisen/fag/kart.js` (hentes i bakgrunnen). Endres formatet der, må `kart()` i `js/app.js` følge med.
+- Kartet i hintet leser `/skolen/fag/kart.js` (hentes i bakgrunnen). Endres formatet der, må `kart()` i `js/app.js` følge med.
 - localStorage `skuff-flagg-v1` (`s` stjerner, `r` rekord, `ok`/`feil` per flagg; tall som bare øker, synkes). Mynter med kilden `flagg`: 3 per ny stjerne og 5 for hvert tiende
   nye flagg i flaggboka.
 
@@ -461,7 +461,16 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - All tekst fra bruker eller lagring escapes. Nye tekster til barnet: korte, enkle ord og alltid en «les høyt»-knapp. `/spill/?fra=barn` gjør at
   Spill fører tilbake hit.
 
-## Stjernereisen, læringsportalen (skuff.no/stjernereisen/)
+## Skolen (skuff.no/skolen/)
+- Eieren ba om det 23. desember 2026: «Alt dette skolemateriale må legges under ny side som skal hete "Skolen"». `index.html` er forsiden (`css/skolen.css`,
+  `js/skolen.js`, tegningen for de yngste i `js/forside.js`): linjalen er trinnvelger, og hvert fag på trinnet er ett kort med øving, lærebok og PDF.
+  Norsk er ett kort (lesing og skriving), og på videregående er hvert kurs for seg. `ov/` er øvingsdelen (Stjernereisen) og `bok/` er lærebøkene.
+- Forsiden deler `js/app.js` med øvingsdelen: samme fremgang, navn og utseende. Er ingen elev registrert, følger utseendet trinnet man ser på.
+  Sidene i `ov/` og `bok/` bruker filene i `skolen/` med `../` foran (`FAGROT`). Filversjonene (`?v=`) skal være like i alle tre: `lag-indeks.js` og `bok/lag-liste.js` retter
+  dem ut fra `ov/index.html`.
+- De gamle adressene `/stjernereisen/` og `/stjernereisen/bok/` sender videre med resten av adressen. Nøkkelen `skuff-stjernereisen-v1` og myntkilden `stjernereisen` beholdes.
+
+### Øvingsdelen, Stjernereisen (skuff.no/skolen/ov/)
 - Lærested fra førskole til VG3 i lesing, skriving, matte, engelsk og samfunnsfag (eieren ba om det 22. desember 2026: «man skal kunne lære alt inne her», og
   «vi skal utvide senere»). 14 trinn (`TRINN` i `js/kjerne.js`: 0 førskole, 1–10, 11–13 = VG1–VG3). Hvert fag på hvert trinn har fem
   vanskelighetsgrader (`GRADER` i `js/plan.js`: Start, Øve, Trygg, Sterk, Ekspert) med like mange oppgaver: hver ferdighet har ett oppdrag
@@ -471,8 +480,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   ferdighet øver på, og hva som står på siden «Hva skal jeg lære?» (`laere`, `ikke` = kommer senere, `uten` = kan ikke øves her). Matte på VG
   og samfunnsfag på VG1 (Geografi og Samfunnskunnskap) har én plan per kurs (`kurs: "R1"`, listen `KURS` i `js/app.js`). Samfunnsfag på VG2 og VG3 er Historie. `plan/maal.js` er kompetansemålene fra Udir, ordrett, med kilde. Endres læreplanene, må de hentes på nytt.
 - Id-ene på ferdighetene er faste: endres de, mister barnet stjernene. Etter hver endring i `fag/` eller `plan/`: kjør
-  `node stjernereisen/test.js <fil>` (200 oppgaver per ferdighet), `node stjernereisen/plan-test.js <fag>-<trinn>` (dekker målene, nok ulike oppgaver
-  per grad) og til slutt `node stjernereisen/lag-indeks.js`. Den lager `plan/indeks.js`, som er det eneste siden laster ved start; oppgavene
+  `node skolen/test.js <fil>` (200 oppgaver per ferdighet), `node skolen/plan-test.js <fag>-<trinn>` (dekker målene, nok ulike oppgaver
+  per grad) og til slutt `node skolen/lag-indeks.js`. Den lager `plan/indeks.js`, som er det eneste siden laster ved start; oppgavene
   i `fag/` hentes når de trengs (`hentFor()`). Uten ny indeks vises ikke endringene.
 - Samfunnsfag (eieren ba om det 23. desember 2026): `js/kart.js` har `F.kart`, `F.flagg`, `F.tidslinje`, `F.kilde`, `F.flyt`, `F.pyramide` og `F.utvikling`, og oppgavetypen `kart`
   (trykk på et land, fylke eller sted). `fag/kart.js` (11 kart, 174 flagg, land og fylker) lages av `lag-kart.js` og hentes bare når samfunnsfag åpnes; den brukes også av flaggspillet.
@@ -480,7 +489,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   fordi læreplanen krever det. Tekster om overgrep og kropp sier alltid at det aldri er barnets skyld, og viser til Alarmtelefonen 116 111. Tall som endrer seg, skal ha år.
 - Illustrasjoner og modeller (eieren 23. desember 2026: «fokuser på at illustrasjonene blir så gode som mulig»): `tegn/*.js` har bilder (`bilde(id, …)`, vises med `F.bilde`) og modeller man kan
   stille på (`sim(id, …)`, vises med `F.sim`), laget til naturfag, KRLE, fysikk, kjemi og biologi. Motoren er `js/bilde.js` og `js/sim.js`, og oppgavetypene `trykk`, `sim` og `balanser` bruker dem.
-  `tegn/OVERSIKT.md` lages av `node stjernereisen/tegn-test.js --oversikt`. Testen finner navn som overlapper, tekst utenfor, og filer som overskriver figurer fra andre filer.
+  `tegn/OVERSIKT.md` lages av `node skolen/tegn-test.js --oversikt`. Testen finner navn som overlapper, tekst utenfor, og filer som overskriver figurer fra andre filer.
   Planen sier per kapittel hvilke tegnefiler som lastes (`tegn: ["kropp"]`), og `plan-test.js` sier fra når en mangler eller lastes uten å bli brukt. `trykk`-oppgaver og `alt`-tekster skal aldri røpe svaret.
   Muhammed og andre profeter i islam avbildes aldri. Kroppen tegnes saklig og skjematisk.
 - Nytt fag: legg det SIST i `FAG` og `FAGLISTE` (rekkefølgen er lagret i `S.start` for de tre første fagene; nye bruker `S.startx`), gi det en farge
@@ -489,7 +498,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `js/typer.js` (`TYPER`, 23 oppgavetyper med `gyldig`, `fasit`, `bygg`), `js/bildeord.js` (ordet til hvert bilde: trykk på bildet sier
   det for de yngste, men ikke når ordet skal leses), `js/forklar.js` (forklaringsspilleren, lyd, opplesing med norsk og engelsk stemme),
   `js/tegninger.js` (planeter, rakett, mannskap), `js/app.js` (tilstand, fremgang, utseende, ruten), `js/okt.js` (øktene) og `js/sider.js` (sidene).
-  Øk `?v=` i `index.html` ved endringer i `js/` og `css/`.
+  Øk `?v=` i `ov/index.html` ved endringer i `js/` og `css/`.
 - Utseendet følger trinnet ELEVEN går på (`klasse()`), ikke trinnet det øves på (eieren: «En 13-åring vil ikkje like det samme designet»): `lek` 0–4
   (`css/stil.css`, verdensrommet), `toff` 5–7 (kontrollrom) og `ren` 8–VG3 (`css/alder.css`; voksent, uten figurer, konfetti, romvesener og synlige mynter,
   og alt er åpent). `data-stil` settes på `<html>`, ordene som skiller stilene, står i `STILER` i `app.js` (`O("prove")`), og farger er variabler.
@@ -504,7 +513,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Engelsk står i `{en:…}` og leses med engelsk stemme (`SI()`). Alt med `lyd` må kunne løses uten stemme (`lydtekst`).
 - Tekstene kan leses høyt (`/stemme.js`). Står svaret i spørsmålet når det leses, brukes `les`. Håndskrift kommer fra Skrivebokas `HAND`
   (`haandfelt()` i `typer.js`). Fikk barnet vist bokstaven underveis, teller ikke svaret som riktig på første forsøk (`hjelp`).
-- `test.js` tar flere filer og finner formfeil, ikke faglige feil. Med `--antall 300` trekkes flere oppgaver per grad, og da finnes også feil som er sjeldne. `node stjernereisen/lengde-test.js <filer>` viser hvor ofte det riktige svaret er
+- `test.js` tar flere filer og finner formfeil, ikke faglige feil. Med `--antall 300` trekkes flere oppgaver per grad, og da finnes også feil som er sjeldne. `node skolen/lengde-test.js <filer>` viser hvor ofte det riktige svaret er
   klart lengst, så det kan gjettes (mål: 20–35 %). Alt innhold er lest og regnet over av en kontrollør til; gjør det også med nytt innhold.
 - I skriveoppgaver (`tekst`) teller komma bare når oppgaven har `noye` eller `start`, eller når spørsmålet nevner komma (`krav()` i `typer.js`).
   Feil i en setning får hjelp om hvilket ord det gjelder (`ordhjelp()`). `passInn()` gjør svar med lange formler smalere, så de får plass på mobil. `passFig()` gjør det samme med utregninger og tabeller.
@@ -514,16 +523,17 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Regnearkformler («=B2*$C$1») kan skrives rett i tekstene (`arkformel()` i `kjerne.js`). `lesUttrykk()` forstår `sin²(x)`, `sin2x` og `√3cos(x)`.
 - Alle tekster er egne. Eldre sitater bare når de er falt i det fri og ordlyden er sikker.
 
-### Lærebøkene (skuff.no/stjernereisen/bok/)
+### Lærebøkene (skuff.no/skolen/bok/)
 - Eieren ba om dem 23. desember 2026: bokversjon av alle fagene på alle trinn, til å lese på siden og laste ned som PDF, «nok utfylt til å dekke alt som skal
   læres helt fra førskolen til VG3», og «én samlet norskbok per trinn» (lesing og skriving sammen; portalen har dem fortsatt hver for seg).
 - `bok/innhold/<bok-id>.js` (delt i `…b.js`, `…c.js` når den er stor) er selve teksten, skrevet etter `bok/OPPSKRIFT.md` (les den først; der står også alle bok-id-ene).
   `motor.js` gjør teksten til sider, `papir.js` gjør oppgavene i `fag/` om til oppgaver som kan løses på papir, med fasit, og `bok.css` er utseendet på skjerm og på A4.
 - Utseendet følger trinnet: `lek` til og med 4., `toff` 5–7 og `ren` fra 8. Skriftene ligger i `fonter/` (åpne lisenser, `LISENS.txt`).
-- `index.html`, `hylle.css` og `les.js` er bokhylla og leseren: `#<bok>`, `#<bok>-3`, `#<bok>-3B`, `#<bok>-fasit`, og `#for/<trinn>/<fag>/<kurs>` fra portalen.
-- Etter endringer i en bok: `node stjernereisen/bok/test.js <bok-id>` (alle ferdigheter og kompetansemål er med, nok tekst, ingen formfeil), så
-  `node stjernereisen/bok/lag-pdf.js <mappe> <bok-id> --ferdig` (lager PDF-en, forsiden i `forsider/` og sidetallet i `pdf.json`) og til slutt
-  `node stjernereisen/bok/lag-liste.js`. Uten ny `liste.js` vises ikke endringene. PDF-ene skal ikke ligge på `main`.
+- `tegn/folk.js` har de faste figurene i bøkene til og med 4. trinn (selen Selma, Leo, Mira, Omar og Una). Bruk dem i nye bøker, og tegn aldri nye barn ved siden av.
+- `bok/index.html`, `hylle.css` og `les.js` er bokhylla og leseren: `#<bok>`, `#<bok>-3`, `#<bok>-3B`, `#<bok>-fasit`, og `#for/<trinn>/<fag>/<kurs>` fra portalen.
+- Etter endringer i en bok: `node skolen/bok/test.js <bok-id>` (alle ferdigheter og kompetansemål er med, nok tekst, ingen formfeil), så
+  `node skolen/bok/lag-pdf.js <mappe> <bok-id> --ferdig` (lager PDF-en, forsiden i `forsider/` og sidetallet i `pdf.json`) og til slutt
+  `node skolen/bok/lag-liste.js`. Uten ny `liste.js` vises ikke endringene. PDF-ene skal ikke ligge på `main`.
 - Portalen viser lenken «Lærebok» bare for bøkene i `liste.js`: kjør `lag-indeks.js` etter `lag-liste.js` (`--uten-bok` lager indeksen uten lenkene).
   Tekstene på forsiden av portalen nevner selv fagene som finnes.
 - Endres en oppgave i `fag/`, endres den også i boka. Da må PDF-en lages på nytt, ellers er boka på siden og PDF-en ulike.
@@ -562,7 +572,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Klassiske skript i denne rekkefølgen: `handskrift.js`, `bilder.js`, `ord.js` (kapitler, ord og setninger), `figur.js` (Krusedull og
   klistremerker), `tilstand.js` (lagring), `tale.js`, `tastatur.js`, `ovelser.js` (`OVELSER`, én funksjon per type), `bok.js` (kart, økter,
   voksensiden), `skriv.js` (tavle og Skriv selv, starter siden). `/barn/synk.js` lastes sist. Øk `?v=` ved endringer, også i
-  `stjernereisen/index.html` når `handskrift.js` endres.
+  `skolen/ov/index.html` når `handskrift.js` endres.
 - Arkene i `KAPITLER` har faste id-er: endres de, mistes stjernene.
 - Lagring i localStorage: `skuff-skrivebok-v1` (fremgang og valg, synkes), `skuff-skrivebok-mine-v1` (navn, egne ord og øvingen på dem) og
   `skuff-skrivebok-verk-v1` (tekstene fra Skriv selv). De to siste skal aldri synkes, for siden lover at navn og egne ord bare

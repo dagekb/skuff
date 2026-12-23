@@ -1,0 +1,49 @@
+/* Forsiden for Skolen. Lastes etter stil.css og alder.css og bruker de samme fargene og de tre utseendene (lek, toff, ren) */
+body.skolen{--sk-himmel:#bfe6f7;--sk-bakke:#eef8ee;--sk-ink:#1d1a2f;--sk-svak:#4b4666;--tre:#ffdc8f;--trek:#1d1a2f;--treink:#3a2a10;--rad:20px;background:linear-gradient(var(--sk-himmel) 0,var(--sk-bakke) 620px);color:var(--sk-ink);min-height:100dvh}
+html:has(body.skolen){background:var(--sk-bakke,#eef8ee)}
+:root[data-tema=mork] body.skolen{--sk-himmel:#1c2454;--sk-bakke:#16182f;--sk-ink:#fff4d6;--sk-svak:#c5bde0;--tre:#8a6432;--treink:#fff4d6}
+@media (prefers-color-scheme:dark){:root:not([data-tema=lys]) body.skolen{--sk-himmel:#1c2454;--sk-bakke:#16182f;--sk-ink:#fff4d6;--sk-svak:#c5bde0;--tre:#8a6432;--treink:#fff4d6}}
+:root:root[data-stil=toff] body.skolen{--sk-himmel:#0a1722;--sk-bakke:#0f2433;--sk-ink:#edf6fb;--sk-svak:#a3bccb;--tre:#ffb000;--trek:#ffb000;--treink:#191000;--rad:8px;background:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px),linear-gradient(180deg,#0a1722,#0f2433) fixed;background-size:34px 34px,34px 34px,100% 100%}
+:root:root[data-stil=ren] body.skolen{--sk-himmel:var(--rom);--sk-bakke:var(--rom);--sk-ink:var(--ink);--sk-svak:var(--svak);--tre:var(--kort);--trek:var(--kant);--treink:var(--ink);--rad:12px;background:var(--rom)}
+@media (min-width:1000px){[data-stil]:not([data-stil=lek]) body.skolen:not(.i-okt){padding-left:0}}
+.skolen .topp{max-width:1080px;color:var(--sk-ink);min-height:60px}.skolen .topp a{color:inherit;font-weight:var(--fet);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;margin-right:auto}.skolen .topp .tema{margin-left:auto;color:inherit;background:color-mix(in srgb,var(--sk-ink) 10%,transparent)}
+.skolen #app{max-width:1080px!important;padding:0 16px calc(50px + env(safe-area-inset-bottom))!important}
+.skolen :focus-visible{outline-color:var(--sk-ink)}
+
+.skh h1{font-size:clamp(46px,9vw,84px);line-height:.95;letter-spacing:-.02em;margin:0 0 8px}.skh p{font-size:clamp(18px,2.4vw,22px);color:var(--sk-svak);max-width:30em;margin:0 0 18px}
+[data-stil=ren] .skh h1{font-size:clamp(46px,9vw,84px);font-weight:800;letter-spacing:-.045em}
+#sk-gaard{border:3px solid #1d1a2f;border-radius:26px;overflow:hidden;width:100%;height:clamp(190px,36vw,390px);background:#bfe6f7;margin-bottom:16px}#sk-gaard svg{display:block;width:100%;height:100%}
+
+.dagen{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--kort);color:var(--ink);border:var(--bk) solid var(--kant);border-radius:var(--rad);padding:14px 16px;margin-bottom:14px}.dagen>div{flex:1 1 170px}.dagen h2,.dagen p{margin:0}.dagen p{color:var(--svak);font-size:16px}.dagkn{display:flex;flex-wrap:wrap;gap:10px}.dagen .knapp:not(.lys){--f:#e0432e}[data-stil=toff] .dagen .knapp:not(.lys){--f:var(--gul);color:var(--gult)}[data-stil=ren] .dagen .knapp:not(.lys){--f:var(--gul);color:var(--gult)}
+
+.steder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0 0 30px}
+.steder a{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--kort);color:var(--ink);border:var(--bk) solid var(--kant);border-radius:var(--rad);text-decoration:none;box-shadow:var(--sk4)}.steder svg{flex:none;width:28px;height:28px;color:var(--svak)}.steder b,.steder small{display:block;line-height:1.25}.steder b{font-size:20px;font-weight:var(--fet)}.steder small{color:var(--svak);font-size:15.5px;margin-top:2px}
+[data-stil=lek] .steder>a>svg{width:108px;height:72px}[data-stil=lek] .steder b{font-size:23px}[data-stil=toff] .steder a{border-top:3px solid var(--gul)}
+@media (hover:hover){.steder a:hover{border-color:var(--sk-ink)}}
+
+/* Linjalen: ett strekmerke per trinn, og små streker mellom */
+.velg h2{font-size:26px;margin-bottom:10px}.skolen :is(.velg,.trinnhode,#sk-ut)>h2{color:var(--sk-ink)}
+.linjal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:10px;margin-bottom:18px}
+.linjal button{position:relative;height:66px;padding:0 0 18px;border:var(--bk) solid var(--trek);border-width:var(--bk) 0;background:var(--tre);color:var(--treink);font-weight:var(--fet);font-size:20px;background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--treink) 62%,transparent) 0 1.5px,transparent 1.5px 20%),linear-gradient(90deg,var(--treink) 0 2px,transparent 2px);background-size:100% 9px,100% 18px;background-repeat:no-repeat;background-position:0 100%}
+.linjal button:nth-child(7n+1){border-left-width:var(--bk);border-radius:8px 0 0 8px}.linjal button:nth-child(7n){border-right-width:var(--bk);border-radius:0 8px 8px 0}
+.linjal button b{display:grid;place-items:center;height:36px;margin:5px 4px 0;border-radius:8px;font-weight:inherit}
+.linjal button[aria-pressed=true] b{background:var(--sk-merke,#c42a1a);color:#fff}.linjal button[aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:1px;translate:-50% 0;border:8px solid transparent;border-bottom:12px solid var(--sk-merke,#c42a1a);border-top:0}
+[data-stil=toff] .linjal{--sk-merke:#0a1722}[data-stil=ren] .linjal{--sk-merke:var(--ink)}[data-stil=ren] .linjal button[aria-pressed=true] b{color:var(--kort)}[data-stil=toff] .linjal button{font-family:"Chakra Petch",var(--skrift)}
+@media (min-width:760px){.linjal{grid-template-columns:repeat(14,1fr)}.linjal button:nth-child(7n){border-right-width:0;border-radius:0}.linjal button:nth-child(7n+1){border-left-width:0;border-radius:0}.linjal button:first-child{border-left-width:var(--bk);border-radius:8px 0 0 8px}.linjal button:last-child{border-right-width:var(--bk);border-radius:0 8px 8px 0}}
+@media (hover:hover){.linjal button:not([aria-pressed=true]):hover b{background:color-mix(in srgb,var(--treink) 14%,transparent)}}
+[data-stil=lek] .velg{position:relative}
+
+.sksok{display:block;margin:0 0 22px}.sksok input{width:100%;min-height:52px;padding:0 16px;border:var(--bk) solid var(--kant);border-radius:var(--rad);background:var(--kort);color:var(--ink);font-size:18px}.sksok input::placeholder{color:var(--svak);opacity:1}
+.trinnhode{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;margin-bottom:12px}.trinnhode h2{font-size:32px;margin:0}.trinnhode a,.skf a{color:var(--sk-ink);min-height:44px;display:inline-flex;align-items:center}
+.fagl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.fagk{display:grid;grid-template-columns:92px 1fr;gap:16px;background:var(--kort);color:var(--ink);border:var(--bk) solid var(--kant);border-radius:var(--rad);padding:14px;box-shadow:var(--sk4)}.fagk>div{display:flex;flex-direction:column}.fagk h3{font-size:23px;line-height:1.15;margin:0 0 4px;font-weight:var(--fet)}.fagk h3.lang{font-size:19px}.fagk h3 small{display:block;font-size:15px;font-weight:600;color:var(--svak)}.fagk p{font-size:16px;line-height:1.4;color:var(--svak);margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.fagb{display:block;align-self:start;text-decoration:none}.fagb img,.omslag{display:block;width:100%;height:auto;aspect-ratio:210/297;border-radius:2px 5px 5px 2px;box-shadow:0 1px 2px #0003,0 7px 14px -7px #0007}
+.omslag{position:relative;background:var(--f);color:#fff;padding:10px 8px 8px 13px;display:flex;flex-direction:column;overflow:hidden}.omslag::before{content:"";position:absolute;inset:0 auto 0 5px;width:1.5px;background:#0003}.omslag b{font-size:14px;line-height:1.1;font-weight:800;overflow-wrap:anywhere;hyphens:auto}.omslag i{font-style:normal;margin:auto;font-size:32px;line-height:1}.omslag small{font-size:11px;font-weight:600}
+.fagp{display:block;height:7px;border-radius:9px;background:var(--felt);margin:0 0 12px;overflow:hidden}.fagp i{display:block;height:100%;background:var(--f)}
+.fagkn{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:auto}.skolen .fagkn .knapp{min-height:44px;padding:5px 16px;font-size:17px;box-shadow:none}.pdf{min-height:44px;display:inline-flex;align-items:center;padding:0 6px;color:var(--ink);font-weight:600;font-size:16px}
+.treff{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:8px 14px}.treff a{display:block;padding:10px 14px;background:var(--kort);color:var(--ink);border:var(--bk) solid var(--kant);border-left:6px solid var(--f);border-radius:calc(var(--rad)/2);text-decoration:none;line-height:1.3}.treff b,.treff small{display:block}.treff b{font-weight:var(--fet);font-size:17px}.treff small{color:var(--svak);font-size:15px}.sk-svak{color:var(--sk-svak)}
+.skf{margin-top:40px;padding-top:16px;border-top:1px solid color-mix(in srgb,var(--sk-ink) 22%,transparent);color:var(--sk-svak);font-size:16px}.skf p{margin:0 0 4px;max-width:44em}
+@media (max-width:400px){.fagk{grid-template-columns:76px 1fr;gap:13px;padding:12px}.omslag i{font-size:26px}.omslag b{font-size:12.5px}.linjal button{font-size:18px}.linjal button b{margin-inline:2px}}
+/* Smal skjerm: de tre delene ved siden av hverandre, så fagene kommer høyt på siden */
+@media (max-width:640px){.steder{grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:22px}.steder a{flex-direction:column;gap:5px;padding:10px 4px;text-align:center}.steder small{display:none}.steder b,[data-stil=lek] .steder b{font-size:16px}[data-stil=lek] .steder>a>svg{width:84px;height:56px}.skh p{margin-bottom:14px}.dagen{padding:11px 14px}}
+@media (max-width:370px){.steder b,[data-stil=lek] .steder b{font-size:14px}[data-stil=toff] .steder b,[data-stil=ren] .steder b{font-size:13.5px}.steder a{padding-inline:2px}}
