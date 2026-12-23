@@ -38,7 +38,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { feil: D`En bil koster 500 kr i leie og 90 øre per kilometer, så $P(x)=90x+500$.`, rett: D`Enhetene må være like. 90 øre er 0,90 kr: $P(x)=0,90x+500$. Kontroller med 100 km: 590 kr er rimelig, 9500 kr er det ikke.` },
       { tenk: D`En eske med lokk skal ha kvadratisk bunn med side $x$ dm og romme 8 dm³. Finn overflaten som funksjon av $x$. Hvilken $x$ tror du gir minst overflate?`, svar: D`Høyden er $\frac{8}{x^2}$, så $O(x)=2x^2+4x\cdot\frac{8}{x^2}=2x^2+\frac{32}{x}$. Terningen med $x=2$ er best: $O(2)=24$ dm². (For eksempel er $O(1)=34$ og $O(4)=40$.)` }
     ], oppg: [
-      { grad: 2, sp: D`Et stearinlys er 24 cm høyt når det tennes, og brenner ned 1,6 cm i timen. Sett opp en funksjon for høyden, og finn definisjonsmengden.`, svar: D`$h(t)=24-1,6t$. Lyset er brent ned når $t=15$, så $D_h=[0, 15]$ (timer).` },
+      { grad: 2, sp: D`Et svømmebasseng rommer 48 m³. Det er 6 m³ vann i det når du skrur på en slange som gir 1,2 m³ i timen. Sett opp en funksjon for vannmengden, og finn definisjonsmengden.`, svar: D`$V(t)=6+1,2t$. Bassenget er fullt når $6+1,2t=48$, altså $t=35$. $D_V=[0, 35]$ (timer).` },
       { grad: 4, sp: D`Et vindu har form som et rektangel med en halvsirkel på toppen. Omkretsen av hele vinduet er 6 m. La bredden være $2r$. Finn et uttrykk for arealet som bare inneholder $r$.`, linjer: 5, svar: D`$2r+2h+\pi r=6$ gir $h=3-r-\frac{\pi r}{2}$. $A(r)=2rh+\frac{\pi r^2}{2}=6r-2r^2-\frac{\pi r^2}{2}$.` },
       { grad: 5, sp: D`To biler kjører fra samme kryss, den ene rett nord i 60 km/h, den andre rett øst i 80 km/h. Den andre starter en halv time senere. Finn avstanden mellom dem $t$ timer etter at den første startet, for $t\geq 0,5$. Når er den 100 km?`, linjer: 5, svar: D`$a(t)^2=(60t)^2$ $+(80(t-0,5))^2$ $=10\,000t^2-6400t+1600$. $a(t)=100$ gir $100t^2-64t-84=0$ og $t\approx 1,29$ timer, ca. 1 t 17 min.` }
     ] },
@@ -70,7 +70,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { eks: D`Andelen elbiler blant nye personbiler i Norge var 0,3, 1,4, 2,8, 5,5 og 12,5 % i årene 2010 til 2014 (SSB, tabell 14020). Lag en eksponentiell modell, og vurder den.`, los: [
         D`Med $x$ som år etter 2010 gir regresjon omtrent $E(x)=0,41\cdot 2,42^x$. Tallene passer ganske bra i de fem årene.`,
         D`Vekstfaktoren betyr at andelen økte med 142 % per år, altså mer enn en dobling.`,
-        D`Modellen gir $E(6)\approx 82$ % for 2016 og $E(7)\approx 199$ % for 2017. Det siste er **umulig**, for en andel kan ikke bli over 100 %.`,
+        D`Modellen gir $E(6)\approx 82$ % for 2016 og $E(7)\approx 199$ % for 2017. Det siste er **umulig**, for en andel kan ikke bli over 100 %.`,
         D`De virkelige tallene var 15,6 % i 2016 og 20,8 % i 2017. Først i 2025 var andelen oppe i 95,9 %. Eksponentiell vekst varer aldri evig når det finnes et tak.`] },
       { tab: [["Mønster i punktene eller situasjonen", "Prøv denne typen"], ["Like stor økning hver gang", "Lineær"], ["Samme prosent hver gang", "Eksponentiell"], ["Går opp og så ned, eller bøyer jevnt", "Polynom av grad 2"], [D`Går gjennom origo, og dobling av $x$ gir en fast faktor`, "Potens"]], t: "Velg ut fra både punktene og det du vet om situasjonen." },
       { eks: D`Tabellen viser hvor langt seks planeter er fra sola (i jordavstander, AE) og hvor mange jordår de bruker på en runde. Finn en modell, og bruk den på Uranus, som er 19,19 AE unna.`, los: [
@@ -118,7 +118,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { tenk: D`En butikk setter først prisen opp med 25 % og reklamerer så med «25 % avslag på alt». Hva er den virkelige rabatten sammenliknet med den opprinnelige prisen?`, svar: D`$1,25\cdot 0,75=0,9375$. Rabatten er bare 6,25 %.` }
     ], oppg: [
       { grad: 1, sp: D`På en strømregning står det: «Forbruk 1240 kWh. Pris 1,15 kr per kWh. Fastledd 129 kr.» Regn ut hva du skal betale. Hva ble prisen per kWh når fastleddet regnes med?`, svar: D`$1240\cdot 1,15+129=1555$ kr. $\frac{1555}{1240}\approx 1,25$ kr per kWh.` },
-      { grad: 1, sp: D`Butikk A har «Kjøp 3, betal for 2». Butikk B har 30 % på alt. Du skal ha tre like varer. Hvor er det billigst? Hva hvis du bare trenger én?`, svar: D`A gir $\frac{1}{3}\approx 33$ % rabatt og er billigst for tre. Trenger du bare én, er B billigst.` },
+      { grad: 1, sp: D`Butikk A har «Kjøp 3, betal for 2». Butikk B har 30 % på alt. Du skal ha tre like varer. Hvor er det billigst? Hva hvis du bare trenger én?`, svar: D`A gir $\frac{1}{3}\approx 33$ % rabatt og er billigst for tre. Trenger du bare én, er B billigst.` },
       { grad: 2, sp: D`«Antallet innbrudd i bygda økte med 200 %!» Det var 1 innbrudd i fjor. Hvor mange var det i år? Hvorfor er prosenttallet lite egnet her?`, svar: D`$1\cdot 3=3$ innbrudd. Når tallene er så små, kan tilfeldigheter gi enorme prosenter. Det er mer ærlig å skrive «fra ett til tre».` },
       { grad: 2, sp: D`«Fri bruk for bare 99 kr i måneden!» Med liten skrift: «Gjelder de tre første månedene. Deretter 299 kr. 12 måneders binding.» Hva betaler du minst til sammen, og hva er prisen per måned i snitt?`, svar: D`$3\cdot 99+9\cdot 299=2988$ kr, altså 249 kr per måned.` },
       { grad: 3, sp: D`«Vi har kuttet utslippene med 10 % hvert år i fem år, altså halvert dem.» Regn etter.`, svar: D`$0,9^5\approx 0,59$. Utslippene er kuttet med ca. 41 %, ikke 50 %.` },
@@ -146,12 +146,12 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`Men firmaet har også utgifter per par. Det tjener ikke nødvendigvis mer på å selge flere til lavere pris. Modellen svarer på spørsmålet om inntekt, ikke om overskudd.`] },
       D`Den siste setningen i hvert av eksemplene er like viktig som regningen. Der forteller vi hva modellen har tatt for gitt. En grei måte å finne slike antakelser på er å spørre: «Hva måtte være annerledes for at svaret skulle bli helt galt?» For teen er det temperaturen i rommet. For skiene er det kostnaden per par, og om kundene virkelig oppfører seg slik analysen sier.
 
-      Tenk også over hvor mange siffer det er rimelig å ta med. Et svar som 20,83 minutter for en kopp te later som om vi vet mer enn vi gjør. «Omtrent 21 minutter» er både ærligere og lettere å bruke. Behold mange siffer mens du regner, men få når du svarer.
+      Tenk også over hvor mange siffer det er rimelig å ta med. Et svar som 21,23 minutter for en kopp te later som om vi vet mer enn vi gjør. «Omtrent 21 minutter» er både ærligere og lettere å bruke. Behold mange siffer mens du regner, men få når du svarer.
 
       Sammenlikner du to modeller, holder det ikke å vise til den høyeste $R^2$-verdien. Se på avvikene, og tenk på hva som skjer langt fram i tid. Blir verdien negativ? Går den over et naturlig tak? Slike spørsmål avgjør ofte valget, og de viser at du bruker sunn fornuft sammen med matematikken.`
     ], oppg: [
       { grad: 1, sp: UTEN + D`Et bad tar 180 L. Det renner inn 12 L per minutt, og det er 24 L der fra før. Sett opp en funksjon for vannmengden, med definisjonsmengde.`, svar: D`$V(t)=12t+24$. Fullt når $t=13$, så $D_V=[0, 13]$ (minutter).` },
-      { grad: 1, sp: UTEN + D`Oppslutningen om et parti gikk fra 20 % til 24 %. Hvor stor er økningen i prosentpoeng og i prosent?`, svar: D`4 prosentpoeng, og $\frac{4}{20}=20$ %.` },
+      { grad: 1, sp: UTEN + D`Oppslutningen om et parti gikk fra 20 % til 24 %. Hvor stor er økningen i prosentpoeng og i prosent?`, svar: D`4 prosentpoeng, og $\frac{4}{20}=20$ %.` },
       { grad: 2, sp: UTEN + D`En modell for høyden til en gutt er $h(x)=6x+80$ cm, der $x$ er alderen i år, $2\leq x\leq 12$. Tolk tallene 6 og 80. Hvorfor stemmer ikke modellen for $x=0$?`, svar: D`Han vokser 6 cm per år. 80 er bare tallet formelen gir for $x=0$, som er utenfor gyldighetsområdet. Nyfødte er ca. 50 cm, og de vokser mye raskere enn 6 cm det første året.` },
       { grad: 2, sp: MED + D`Målingene $(0, 200)$, $(1, 260)$, $(2, 338)$ og $(3, 439)$ er gitt. Finn ut hvilken funksjonstype som passer, og finn modellen.`, svar: D`Forholdene er 1,30, 1,30 og 1,30: eksponentiell. $f(x)=200\cdot 1,3^x$.` },
       { grad: 3, sp: UTEN + D`Et rektangel med areal 50 har bredden $x$. Finn omkretsen som funksjon av $x$. Hva skjer med omkretsen når $x$ blir svært liten?`, svar: D`$O(x)=2x+\frac{100}{x}$. Når $x$ nærmer seg null, vokser omkretsen uten grense. Rektanglet blir svært langt og smalt.` },
@@ -204,12 +204,12 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       Kjenner vi to sider, kan vi regne ut forholdet og gå baklengs. Kalkulatoren har egne taster for det: $\sin^{-1}$, $\cos^{-1}$ og $\tan^{-1}$. Tegnet $^{-1}$ betyr her «den omvendte funksjonen», ikke «én delt på».`,
       { eks: D`Keopspyramiden var 146,6 m høy da den var ny, og grunnflaten er et kvadrat med side 230,3 m. Hvilken vinkel danner sidene med bakken?`, los: [
         D`Tenk deg et loddrett snitt gjennom toppen og midten av to motstående sider. Det gir en rettvinklet trekant der høyden er 146,6 m og den vannrette kateten er halve siden, $\frac{230,3}{2}=115,15$ m.`,
-        D`Motstående og hosliggende gir tangens: $\tan v=\frac{146,6}{115,15}\approx 1,273$.`,
-        D`$v=\tan^{-1}(1,273)\approx 51,8°$`] },
+        D`Motstående og hosliggende gir tangens: $\tan v=\frac{146,6}{115,15}\approx 1,2731$.`,
+        D`$v=\tan^{-1}(1,2731)\approx 51,9°$`] },
       { feil: D`$\sin 30°=-0,988$ på kalkulatoren.`, rett: D`Da er den stilt inn på **radianer**, en annen måte å måle vinkler på. Bytt til grader (DEG eller °). Test alltid med $\sin 30°$, som skal bli 0,5.` },
       { tenk: D`$\sin 35°$ og $\cos 55°$ er nøyaktig like. Bruk trekanten øverst til å forklare hvorfor. Hva er $\cos 20°$ uttrykt med sinus?`, svar: D`Kateten som er motstående til 35°, er hosliggende til den andre spisse vinkelen, 55°. Derfor er $\sin v=\cos(90°-v)$, og $\cos 20°=\sin 70°$.` }
     ], oppg: [
-      { grad: 2, sp: D`En vei har stigning 100 %. Hvor bratt er den i grader? Og en med 12 %?`, svar: D`$\tan v=1$ gir $v=45°$. $\tan v=0,12$ gir $v\approx 6,8°$.` },
+      { grad: 2, sp: D`Hvor stor er vinkelen mellom linja $y=2x$ og $x$-aksen? Og mellom $y=\frac{1}{2}x$ og $x$-aksen? Legg dem sammen. Er svaret tilfeldig?`, svar: D`$\tan v=2$ gir $63,4°$, og $\tan v=0,5$ gir $26,6°$. Summen er 90°, og det er ikke tilfeldig: I en rettvinklet trekant med katetene 1 og 2 er de to spisse vinklene nettopp disse, for motstående og hosliggende katet bytter plass.` },
       { grad: 4, sp: D`Preikestolen ligger 604 m over Lysefjorden. Fra en båt ser du kanten under vinkelen 38°. Etter å ha kjørt rett mot fjellet er vinkelen 52°. Hvor langt har båten kjørt?`, svar: D`$\frac{604}{\tan 38°}-\frac{604}{\tan 52°}\approx 773-472=301$ m` },
       { grad: 5, sp: D`Vis at arealet av en likebeint trekant med to sider på $s$ og toppvinkel $2v$ er $s^2\cdot\sin v\cdot\cos v$.`, linjer: 4, svar: D`Høyden deler trekanten i to med vinkelen $v$ på toppen. Høyden er $s\cos v$ og halve grunnlinja $s\sin v$. Arealet er $\frac{1}{2}\cdot 2s\sin v\cdot s\cos v$.` }
     ] },
@@ -291,7 +291,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`**b)** Dette er en andregradslikning i forkledning. Sett $u=\cos v$: $2u^2-u-1=0$ gir $u=\frac{1\pm\sqrt{1+8}}{4}$, altså $u=1$ eller $u=-\frac{1}{2}$.`,
         D`$\cos v=1$ gir $v=0°$. $\cos v=-\frac{1}{2}$ gir $v=180°-60°=120°$.`] },
       D`Hvorfor bry seg om eksakte verdier når vi har kalkulator? For det første viser de mønstre som desimaltall skjuler. Får vi 0,4330127 som svar, er det lite å lære av det. Skriver vi $\frac{\sqrt{3}}{4}$, ser vi at det er arealet av en likesidet trekant med side 1. For det andre samler avrundinger seg opp når vi regner videre. Den som regner eksakt helt til slutten, får det riktige svaret.`,
-      { visste: D`Flere vinkler har eksakte verdier, men de er styggere. For eksempel er $\sin 15°=\frac{\sqrt{6}-\sqrt{2}}{4}$ og $\sin 18°=\frac{\sqrt{5}-1}{4}$. Astronomen Ptolemaios i Alexandria brukte slike verdier for nesten 1900 år siden til å lage en tabell for hver halve grad. Den ble brukt i over tusen år. Dagens kalkulatorer har ingen tabell. De regner ut sinus på nytt hver gang, med noen få gangestykker og litt addisjon.` },
+      { visste: D`Flere vinkler har eksakte verdier, men de er styggere. For eksempel er $\sin 15°=\frac{\sqrt{6}-\sqrt{2}}{4}$ og $\sin 18°=\frac{\sqrt{5}-1}{4}$. Astronomen Ptolemaios i Alexandria brukte slike verdier for nesten 1900 år siden til å lage en tabell for hver halve grad. Den viste lengden av korder i en sirkel, som er sinus i en litt annen drakt. Boka tabellen sto i, ble brukt i over tusen år. En kalkulator har ingen slik tabell. Den regner ut sinus på nytt hver gang, med noen få enkle regnestykker.` },
       D`En vanlig felle er å blande 30° og 60°. Da hjelper det å tenke på størrelsen. $\frac{1}{2}=0,5$ er mindre enn $\frac{\sqrt{3}}{2}\approx 0,87$. Sinus er høyden på enhetssirkelen, og 60° ligger høyere enn 30°. Da må $\sin 60°$ være den største av de to.`,
       { tenk: D`Vis at arealet av en likesidet trekant med side $s$ er $\frac{\sqrt{3}}{4}s^2$.`, svar: D`Høyden er $s\cdot\sin 60°=\frac{\sqrt{3}}{2}s$. Arealet er $\frac{1}{2}\cdot s\cdot\frac{\sqrt{3}}{2}s=\frac{\sqrt{3}}{4}s^2$.` }
     ], oppg: [
@@ -319,7 +319,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         $$\frac{a}{\sin A}=\frac{b}{\sin B}=\frac{c}{\sin C}$$
 
         Du kan også snu alle brøkene. Sett den ukjente øverst.`, navn: "Sinussetningen" },
-      D`Setningen sier at en stor vinkel har en stor side overfor seg. For å bruke den trenger du et **par**: en side og vinkelen rett overfor. I tillegg må du vite én ting til. Husk at vinkelsummen er 180°. Kjenner du to vinkler, kjenner du alle tre.`,
+      D`Setningen passer med noe du kan se på en figur: Den lengste siden ligger alltid overfor den største vinkelen. For å bruke den trenger du et **par**: en side og vinkelen rett overfor. I tillegg må du vite én ting til. Husk at vinkelsummen er 180°. Kjenner du to vinkler, kjenner du alle tre.`,
       { eks: D`Tenk deg at Struves folk har målt en grunnlinje nøyaktig og siktet mot et fjell fra begge ender. Si at $AB=4,20$ km, $\angle A=58°$ og $\angle B=73°$. Hvor langt er det fra $A$ til fjellet $C$?`, los: [
         D`Vinkelen på fjellet: $C=180°-58°-73°=49°$. Da har vi et par: $c=4,20$ og $C=49°$.`,
         D`Den ukjente er $b=AC$, som ligger overfor $B$: $\frac{b}{\sin 73°}=\frac{4,20}{\sin 49°}$.`,
@@ -333,13 +333,13 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`Er begge mulige? Den tredje vinkelen blir $180°-35°-56,5°=88,5°$ eller $180°-35°-123,5°=21,5°$. Begge er positive, så det finnes **to** trekanter.`] },
       { f: geo({ p: { A: [0, 0], B: [9.585, 0], C: [6.553, 4.589], D: [3.521, 0] }, flate: [["ABC", "bla", .08], ["ADC", "oransje", .16]], l: [["AB"], ["AC", "8"], ["BC", "5,5"], ["CD", "5,5", { ved: 1, dx: 4 }]], v: [["BAC", "35°", { R: 32 }], ["ABC", "56,5°", { R: 24, f: "bla" }], ["ADC", "123,5°", { R: 16, f: "oransje", rt: 34 }]], n: { D: ["B₂", 0, 20], B: "B₁" }, b: 420, hoy: 270 }), t: D`Samme opplysninger, to trekanter. Siden på 5,5 kan svinge inn eller ut fra $C$ og treffe grunnlinja to steder.` },
       { feil: D`$T=\frac{1}{2}\cdot 8\cdot 5,5\cdot\sin 35°$ i trekanten over.`, rett: D`35° ligger ikke mellom sidene på 8 og 5,5. Vinkelen mellom dem er $C$. Riktig er $\frac{1}{2}\cdot 8\cdot 5,5\cdot\sin 88,5°\approx 22,0$ for den store trekanten.` },
-      { tenk: D`Når får vi aldri to løsninger? Prøv samme oppgave med $a=9$ i stedet for 5,5.`, svar: D`$\sin B\approx 0,510$ gir $30,7°$ eller $149,3°$. Men $35°+149,3°>180°$, så bare den spisse passer. Er siden overfor den kjente vinkelen lengst av de to, finnes det alltid bare én trekant.` }
+      { tenk: D`Når får vi aldri to løsninger? Prøv samme oppgave med $a=9$ i stedet for 5,5.`, svar: D`$\sin B\approx 0,510$ gir $30,7°$ eller $149,3°$. Men $35°+149,3°>180°$, så bare den spisse passer. Er siden overfor den kjente vinkelen lengst av de to, finnes det alltid bare én trekant. Er den for kort, finnes det ingen: $a=4$ gir $\sin B\approx 1,15$, og sinus kan ikke bli større enn 1.` }
     ], oppg: [
       { grad: 1, sp: D`I trekant $ABC$ er $A=64°$, $b=7$ og $c=12$. Finn arealet.`, svar: D`$\frac{1}{2}\cdot 7\cdot 12\cdot\sin 64°\approx 37,7$` },
-      { grad: 2, sp: D`I trekant $ABC$ er $c=10$, $A=40°$ og $B=75°$. Finn $a$ og arealet.`, svar: D`$C=65°$. $a=\frac{10\sin 40°}{\sin 65°}\approx 7,09$. $T=\frac{1}{2}\cdot 7,09\cdot 10\cdot\sin 75°\approx 34,2$.` },
+      { grad: 2, sp: D`I trekant $ABC$ er $c=10$, $A=40°$ og $B=75°$. Finn $a$ og arealet.`, svar: D`$C=65°$. $a=\frac{10\sin 40°}{\sin 65°}\approx 7,09$. $T=\frac{1}{2}\cdot 7,09\cdot 10\cdot\sin 75°\approx 34,3$.` },
       { grad: 3, sp: D`I trekant $ABC$ er $A=42°$, $b=10$ og $a=7$. Vis at det finnes to slike trekanter, og finn $c$ i begge.`, svar: D`$\sin B\approx 0,956$ gir $B\approx 72,9°$ eller $107,1°$. Da er $C\approx 65,1°$ eller $30,9°$, og $c=\frac{7\sin C}{\sin 42°}\approx 9,5$ eller $5,4$.` },
-      { grad: 4, sp: D`Fra to steder $A$ og $B$ på en rett vei, 850 m fra hverandre, ser du et kirketårn $C$. $\angle A=48°$ og $\angle B=63°$. Hvor langt er det fra $A$ til tårnet, og hvor langt er tårnet fra veien?`, svar: D`$C=69°$. $AC=\frac{850\sin 63°}{\sin 69°}\approx 811$ m. Avstanden til veien er høyden $AC\cdot\sin 48°\approx 603$ m.` },
-      { grad: 4, sp: D`En trekant har arealet 30, og to av sidene er 8 og 10. Hvilke vinkler kan det være mellom dem? Hva er det største arealet en trekant med disse to sidene kan ha?`, svar: D`$\sin v=\frac{30}{40}=0,75$ gir $48,6°$ eller $131,4°$. Størst areal er 40, når vinkelen er 90°.` },
+      { grad: 4, sp: D`Vinklene i en trekant er 45°, 60° og 75°, og den korteste siden er 6 cm. Finn den mellomste siden eksakt, og finn arealet med én desimal.`, svar: D`Den korteste siden ligger overfor 45°, og den mellomste overfor 60°: $\frac{6\sin 60°}{\sin 45°}=\frac{6\sqrt{3}}{\sqrt{2}}=3\sqrt{6}\approx 7,35$ cm. Vinkelen mellom dem er 75°: $T=\frac{1}{2}\cdot 6\cdot 3\sqrt{6}\cdot\sin 75°\approx 21,3$ cm².` },
+      { grad: 4, sp: D`En trekant har arealet 27, og to av sidene er 6 og 15. Hvilke vinkler kan det være mellom dem? Hva er det største arealet en trekant med disse to sidene kan ha?`, svar: D`$\frac{1}{2}\cdot 6\cdot 15\cdot\sin v=27$ gir $\sin v=0,6$, altså $36,9°$ eller $143,1°$. Størst areal er 45, når vinkelen er 90°.` },
       { grad: 5, sp: D`Vis at arealet av en trekant også kan skrives $T=\frac{a^2\sin B\sin C}{2\sin A}$.`, linjer: 4, svar: D`$T=\frac{1}{2}ab\sin C$, og sinussetningen gir $b=\frac{a\sin B}{\sin A}$. Sett inn.` }
     ] },
   { navn: "Cosinussetningen", ferd: ["m11-cosinussetningen"], antall: 1, inn: [
@@ -388,7 +388,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { grad: 4, sp: D`Et parallellogram har sidene 6 cm og 9 cm, og den ene vinkelen er 65°. Finn lengden av begge diagonalene.`, svar: D`Vinklene er 65° og 115°. $\sqrt{117-108\cos 65°}\approx 8,4$ cm og $\sqrt{117-108\cos 115°}\approx 12,8$ cm.` },
       { grad: 5, sp: D`I en trekant er $a^2=b^2+c^2+bc$. Finn $\angle A$. Hva er vinkelen hvis $a^2=b^2+c^2-bc$?`, svar: D`$-2bc\cos A=bc$ gir $\cos A=-\frac{1}{2}$ og $A=120°$. I det andre tilfellet er $\cos A=\frac{1}{2}$ og $A=60°$.` }
     ] },
-  { navn: "Hvorfor setningene stemmer", ferd: ["m11-trigbevis"], inn: [
+  { navn: "Hvorfor setningene stemmer", ferd: ["m11-trigbevis"], antall: 1, inn: [
       D`Vi har bevist de tre setningene, men bare for trekanter der høyden faller *inne i* trekanten. Er en vinkel stump, havner høyden utenfor, og da ser figuren annerledes ut. Et bevis som ikke dekker alle tilfeller, er ikke ferdig. Nå tetter vi hullet.`,
       { f: geo({ p: { A: [0, 0], B: [5, 0], C: [5 * C(125), 5 * S(125)], N: [5 * C(125), 0] }, flate: [["ABC", "bla", .14]], l: [["NA", "x", { stiplet: true, f: "graa", tf: "rod" }], ["AB", "c"], ["BC", "a"], ["AC", "b", { ved: -1 }], ["CN", "h", { stiplet: true, f: "rod" }]], v: [["BAC", "A", { R: 22 }], ["CNA", "90"], ["CAN", "180° − A", { R: 34, f: "lilla", rt: 66 }]], n: { N: ["N", 0, 20] }, b: 420, hoy: 270 }), t: D`Når $A$ er stump, faller høyden utenfor trekanten.` },
       D`### Arealsetningen og sinussetningen
@@ -398,13 +398,16 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
 
       Den samme høyden er også katet i den store trekanten $NBC$, der $\sin B=\frac{h}{a}$. Vi får $a\cdot\sin B=b\cdot\sin A$ som før, og sinussetningen følger.
 
-      Er $A=90°$, er $h=b$ og $\sin A=1$, og begge setningene stemmer også da. Nå er alle tilfellene dekket: spiss, rett og stump.`,
+      Er $A=90°$, er $h=b$ og $\sin A=1$, og begge setningene stemmer også da.
+
+      Hva om det er $B$ som er stump? Da havner $N$ på den andre siden, til høyre for $B$. Nå er det $B$ som får vinkelen $180°-B$ i den lille trekanten, og $\sin B=\sin(180°-B)=\frac{h}{a}$. Trekant $ANC$ er rettvinklet som før, så $h=b\cdot\sin A$. Igjen er $a\cdot\sin B=b\cdot\sin A$. Er det $C$ som er stump, faller høyden inne i trekanten, og det første beviset holder. Da er alle tilfellene dekket.`,
       { eks: D`Bevis cosinussetningen når $A$ er stump.`, navn: "Cosinussetningen for stumpe vinkler", los: [
         D`Kall avstanden fra $N$ til $A$ for $x$. Nå er $NB=c+x$, ikke $c-x$, for høyden står utenfor.`,
         D`Pytagoras på $NBC$: $a^2=h^2+(c+x)^2$. Pytagoras på $ANC$: $h^2=b^2-x^2$.`,
         D`Sett inn: $a^2=b^2-x^2+c^2+2cx+x^2=b^2+c^2+2cx$.`,
         D`I trekant $ANC$ er $x=b\cdot\cos(180°-A)$. Fra enhetssirkelen er $\cos(180°-A)=-\cos A$, så $x=-b\cdot\cos A$.`,
-        D`Dermed er $a^2=b^2+c^2+2c\cdot(-b\cos A)=b^2+c^2-2bc\cdot\cos A$. To fortegn har byttet, og resultatet er det samme.`] },
+        D`Dermed er $a^2=b^2+c^2+2c\cdot(-b\cos A)=b^2+c^2-2bc\cdot\cos A$. To fortegn har byttet, og resultatet er det samme.`,
+        D`Er det $B$ som er stump, er $NB=x-c$ i stedet for $c-x$. Men $(x-c)^2=(c-x)^2$, så det første beviset kan stå som det er. Er $A=90°$, er $\cos A=0$, og vi får Pytagoras.`] },
       D`Legg merke til hvor viktig definisjonen av sinus og cosinus for stumpe vinkler er. Den ble ikke valgt tilfeldig. Med enhetssirkelen får vi *én* formel som virker i alle trekanter, i stedet for en formel for hvert tilfelle. God matematikk handler ofte om å velge definisjoner som gjør resten enkelt.`,
       { regel: D`- **Trekk en hjelpelinje** som lager noe du kan fra før, som en rett vinkel.
         - **Skriv den samme størrelsen på to måter**, og sett uttrykkene lik hverandre.
@@ -424,6 +427,8 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { feil: D`Jeg tegnet en trekant og målte. Det stemte, så setningen er bevist.`, rett: D`Én trekant viser at setningen stemmer for *den*. Et bevis må gjelde alle. Derfor bruker vi bokstaver, og derfor må vi passe på at figuren ikke har spesielle egenskaper vi lener oss på uten å si det.` },
       { tenk: D`Hva sier arealsetningen om et parallellogram med sidene $a$ og $b$ og vinkelen $v$ mellom dem? Får du samme svar om du bruker den andre vinkelen, $180°-v$?`, svar: D`En diagonal deler det i to like store trekanter, så arealet er $ab\sin v$. Siden $\sin(180°-v)=\sin v$, blir svaret det samme.` }
     ], oppg: [
+      { grad: 1, sp: D`I trekant $ABC$ er $A=150°$ og $b=10$. Høyden fra $C$ treffer forlengelsen av $AB$ i $N$. Hvor lang er høyden, og hvor langt er det fra $N$ til $A$?`, svar: D`$h=10\sin 150°=5$ og $NA=10\cos 30°\approx 8,66$.` },
+      { grad: 2, sp: D`I trekant $ABC$ er $A=120°$, $b=6$ og $c=10$. Høyden fra $C$ treffer forlengelsen av $AB$ i $N$. Bruk Pytagoras på trekant $NBC$ til å finne $a$. Kontroller med cosinussetningen.`, linjer: 4, svar: D`$NA=6\cos 60°=3$ og $h=6\sin 60°=3\sqrt{3}$. $NB=10+3=13$, så $a^2=13^2+27=196$ og $a=14$. Kontroll: $36+100-2\cdot 6\cdot 10\cdot\left(-\frac{1}{2}\right)=196$.` },
       { grad: 3, sp: D`Bruk cosinussetningen til å vise at alle vinklene i en likesidet trekant er 60°.`, svar: D`$\cos A=\frac{s^2+s^2-s^2}{2s^2}=\frac{1}{2}$, så $A=60°$. Det samme gjelder de to andre.` },
       { grad: 4, sp: D`Bruk sinussetningen til å vise at hvis to vinkler i en trekant er like store, så er sidene overfor dem like lange.`, svar: D`Er $A=B$, er $\sin A=\sin B$. $\frac{a}{\sin A}=\frac{b}{\sin B}$ gir da $a=b$.` },
       { grad: 5, sp: D`I et parallellogram med sidene $a$ og $b$ er diagonalene $d$ og $e$. Vis at $d^2+e^2=2a^2+2b^2$.`, linjer: 6, svar: D`Vinklene er $v$ og $180°-v$. $d^2=a^2+b^2-2ab\cos v$ og $e^2=a^2+b^2$ $-2ab\cos(180°-v)$ $=a^2+b^2+2ab\cos v$. Legg sammen.` }
@@ -449,7 +454,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`$AC^2=40^2+30^2-2\cdot 40\cdot 30\cdot\cos 95°\approx 2709,2$, så $AC\approx 52,0$ m.`,
         D`I trekant $ACD$ kjenner vi nå alle sidene: $\cos D=\frac{28^2+35^2-2709,2}{2\cdot 28\cdot 35}\approx -0,357$, så $D\approx 110,9°$.`,
         D`Areal: $\frac{1}{2}\cdot 40\cdot 30\cdot\sin 95°+\frac{1}{2}\cdot 28\cdot 35\cdot\sin 110,9°\approx 597,7+457,7\approx 1055$ m².`,
-        D`Kontroll: Et rektangel på 38 m × 29 m er 1100 m². Størrelsen er rimelig.`] },
+        D`Kontroll: Sidene som ligger overfor hverandre, er omtrent like lange, i snitt 37,5 m og 29 m. Et rektangel med de målene er $37,5\cdot 29\approx 1090$ m². Tomta er litt skjev og derfor litt mindre, så svaret er rimelig.`] },
       D`Merk at vi brukte $AC^2$ direkte i neste steg. Da slapp vi å runde av $AC$ og kvadrere den igjen. Slike små valg gjør svaret mer nøyaktig.`,
       { feil: D`Båten svinger 40°, så vinkelen i trekanten er 40°.`, rett: D`40° er hvor mye båten endrer *kurs*. Vinkelen mellom strekningen den kom fra, og den den drar på, er $180°-40°=140°$. Tegn forlengelsen av den første strekningen, så ser du begge.` },
       D`### Vinkler sett fra sentrum
@@ -522,7 +527,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
 
   Likevel vet ingen om påstanden er sann. Det finnes alltid et neste tall som ikke er prøvd. I matematikk holder det ikke at noe stemmer ofte. Vi vil vite at det *må* stemme, og hvorfor. Det er det et bevis gir oss, og når det først er laget, holder det for alltid.`],
   del: [
-  { navn: "Implikasjon og ekvivalens", ferd: ["m11-logikk"], inn: [
+  { navn: "Implikasjon og ekvivalens", ferd: ["m11-logikk"], antall: 1, inn: [
       D`Et bevis er en kjede av slutninger. For å bygge en slik kjede må vi være nøye med hva som følger av hva. Vi starter med **utsagn**: setninger som er enten sanne eller usanne. «7 er et primtall» er et utsagn. «Er 7 et fint tall?» er det ikke.
 
       «Hvis et tall er delelig med 10, så er det delelig med 5.» Setningen binder sammen to utsagn. Vi skriver den kort med en pil:`,
@@ -559,9 +564,11 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`K og 4 kan ligge. Regelen sier ingenting om konsonanter, og et partall med en konsonant bak er lov. Da psykologen Peter Wason laget denne oppgaven på 1960-tallet, svarte de fleste feil.`] },
       { tenk: D`«Hvis du får 5 eller 6 på prøven, har du bestått.» Per har bestått. Kari har ikke bestått. Hva vet du om karakterene deres?`, svar: D`Om Per vet vi ikke mer enn at han bestod. Om Kari vet vi at hun ikke fikk 5 eller 6. Det er den kontrapositive.` }
     ], oppg: [
+      { grad: 1, sp: abc("Hva av dette er et utsagn? Er det i så fall sant eller usant?", D`$3^2+4^2=5^2$`, D`Regn ut $7\cdot 8$.`, "Alle partall er delelige med 4.", "Er 91 et primtall?"), svar: svar("Et utsagn, og det er sant.", "Ikke et utsagn, men en oppfordring.", "Et utsagn, og det er usant. 6 er et moteksempel.", "Ikke et utsagn, men et spørsmål.") },
       { grad: 2, sp: D`Skriv den omvendte og den kontrapositive av «Hvis $x>3$, så er $x^2>9$». Hvilke er sanne?`, svar: D`Omvendt: Hvis $x^2>9$, så er $x>3$. Usann, prøv $x=-4$. Kontrapositiv: Hvis $x^2\leq 9$, så er $x\leq 3$. Sann.` },
       { grad: 3, sp: D`Løs $x-1=\sqrt{x+5}$. Sett riktig pil mellom hver linje, og forklar hvilken linje som gjør at du må sette prøve.`, linjer: 5, svar: D`$\Rightarrow x^2-2x+1=x+5\Leftrightarrow x^2-3x-4=0\Leftrightarrow x=4\lor x=-1$. Kvadreringen går bare én vei. $x=4$ passer ($3=3$), men $x=-1$ gir $-2$ og $2$. Svar: $x=4$.` },
-      { grad: 4, sp: D`Er dette en ekvivalens? $\;a\cdot b=0\Leftrightarrow a=0\lor b=0$. Og denne? $\;a\cdot b=a\cdot c\Leftrightarrow b=c$`, svar: D`Den første er sann og heter produktregelen. Den andre er usann fra venstre til høyre når $a=0$: $0\cdot 2=0\cdot 3$, men $2\neq 3$.` }
+      { grad: 4, sp: D`Er dette en ekvivalens? $\;a\cdot b=0\Leftrightarrow a=0\lor b=0$. Og denne? $\;a\cdot b=a\cdot c\Leftrightarrow b=c$`, svar: D`Den første er sann og heter produktregelen. Den andre er usann fra venstre til høyre når $a=0$: $0\cdot 2=0\cdot 3$, men $2\neq 3$.` },
+      { grad: 5, sp: D`For hvilke tall $k$ er implikasjonen $x>k\Rightarrow x^2>16$ sann for alle $x$? Finnes det en $k$ som gjør den til en ekvivalens?`, linjer: 4, svar: D`For $k\geq 4$. Er $x>k\geq 4$, er $x^2>16$. Er $k<4$, er $x=4$ et moteksempel: $4>k$, men $4^2=16$ er ikke større enn 16. Den blir aldri en ekvivalens, for $x=-5$ gir $x^2=25>16$, mens $-5$ ikke er større enn noen $k\geq 4$.` }
     ] },
   { navn: "Bevis med bokstaver", ferd: ["m11-bevis"], inn: [
       D`Legg sammen to oddetall: $3+7=10$, $15+21=36$, $101+5=106$. Det blir partall hver gang. Men det finnes uendelig mange par, og vi rekker aldri å prøve alle. Bokstaver løser problemet. Én bokstav kan stå for *alle* tallene på en gang.
@@ -589,7 +596,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
 
       ### Når påstanden er gal
       Skal du **motbevise** en påstand, trenger du ikke noe langt bevis. Ett moteksempel er nok. Til gjengjeld må du kanskje lete lenge etter det.`,
-      { eks: D`Euler la merke til at $n^2+n+41$ er et primtall for $n=0$, 1, 2, 3 og så videre. Er det alltid et primtall?`, los: [
+      { eks: D`Et berømt uttrykk, som går tilbake til Leonhard Euler på 1700-tallet, er $n^2+n+41$. Det er et primtall for $n=0$, 1, 2, 3 og så videre. Er det alltid et primtall?`, los: [
         D`De første verdiene er 41, 43, 47, 53, 61, 71, 83. Alle er primtall. Slik fortsetter det helt til $n=39$. Førti treff på rad!`,
         D`Se på uttrykket. Setter vi inn $n=41$, er alle leddene delelige med 41: $41^2+41+41=41\cdot(41+1+1)=41\cdot 43$. Det er ikke et primtall.`,
         D`Også $n=40$ svikter: $40^2+40+41=40\cdot 41+41=41\cdot 41$. Påstanden er gal, enda den holdt førti ganger.`] },
@@ -647,7 +654,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { grad: 2, sp: D`Bevis at det ikke finnes noe minste positivt tall.`, svar: D`Anta at $m$ er det minste. Da er $\frac{m}{2}$ positivt og mindre. Selvmotsigelse.` },
       { grad: 3, sp: D`Forlenger vi en side i en trekant, får vi en *utvendig* vinkel. Bevis at den er like stor som summen av de to indre vinklene som ikke ligger ved siden av.`, svar: D`La vinkelen ved siden av være $C$. Den utvendige er $180°-C$. Siden $A+B+C=180°$, er $A+B=180°-C$.` },
       { grad: 3, sp: D`Bruk at $\sqrt{2}$ er irrasjonal, til å bevise at $\sqrt{2}+1$ også er det.`, svar: D`Anta $\sqrt{2}+1=\frac{p}{q}$. Da er $\sqrt{2}=\frac{p}{q}-1=\frac{p-q}{q}$, en brøk. Selvmotsigelse.` },
-      { grad: 4, sp: D`James Garfield, som ble USAs president i 1881, fant et bevis for Pytagoras' setning. Han brukte et trapes med parallelle sider $a$ og $b$ og høyde $a+b$. Det deles i to rettvinklede trekanter med kateter $a$ og $b$, og en rettvinklet trekant der begge katetene er $c$. Tegn det, og gjennomfør beviset.`, linjer: 6, svar: D`Trapeset: $\frac{(a+b)(a+b)}{2}$. Trekantene: $2\cdot\frac{ab}{2}+\frac{c^2}{2}$. Gang med 2: $a^2+2ab+b^2=2ab+c^2$.` },
+      { grad: 4, sp: D`James Garfield, som ble USAs president i 1881, fikk i 1876 trykt et eget bevis for Pytagoras' setning. Han brukte et trapes med parallelle sider $a$ og $b$ og høyde $a+b$. Det deles i to rettvinklede trekanter med kateter $a$ og $b$, og en rettvinklet trekant der begge katetene er $c$. Tegn det, og gjennomfør beviset.`, linjer: 6, svar: D`Trapeset: $\frac{(a+b)(a+b)}{2}$. Trekantene: $2\cdot\frac{ab}{2}+\frac{c^2}{2}$. Gang med 2: $a^2+2ab+b^2=2ab+c^2$, så $a^2+b^2=c^2$. Vinkelen mellom de to $c$-ene er rett fordi de to andre vinklene i samme punkt er de spisse vinklene i den rettvinklede trekanten, og de er 90° til sammen.` },
       { grad: 4, sp: abc(D`Vi skal vise at $\sqrt{3}$ er irrasjonal.`, D`Vis at hvis $n$ ikke er delelig med 3, er $n^2$ det heller ikke. Skriv $n=3k+1$ eller $n=3k+2$.`, D`Fullfør beviset etter mønsteret for $\sqrt{2}$.`), linjer: 6, svar: svar(D`$(3k+1)^2=3(3k^2+2k)+1$ og $(3k+2)^2=3(3k^2+4k+1)+1$. Begge gir rest 1.`, D`$p^2=3q^2$ gir $p=3k$. Da er $q^2=3k^2$, så $q$ er også delelig med 3. Brøken kunne forkortes. Selvmotsigelse.`) },
       { grad: 5, sp: D`Bevis at $\lg 2$ er irrasjonal. Tips: Anta at $\lg 2=\frac{p}{q}$ og skriv det uten logaritme.`, linjer: 4, svar: D`$10^{\frac{p}{q}}=2$ gir $10^p=2^q$ med $p$ og $q$ positive. Venstre side er delelig med 5, men det er ikke $2^q$. Selvmotsigelse.` }
     ] },
@@ -674,11 +681,9 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       D`Figuren er et bevis for en berømt formel. Den blå trappa har $1+2+3+\text{…}+n$ ruter. Den gule er lik, bare snudd. Sammen fyller de et rektangel med $n(n+1)$ ruter, så summen må være $\frac{n(n+1)}{2}$. Tallene fra 1 til 100 blir $\frac{100\cdot 101}{2}=5050$. Merk at figuren er tegnet for $n=5$, men tanken virker for alle $n$. Det er det som skiller et figurbevis fra et eksempel.
 
       ### Når du leser et bevis
-      Du kommer til å lese flere bevis enn du lager selv. Les sakte og med blyant. Still tre spørsmål til hver linje: Hva er det som påstås? Hvorfor følger det av det som står over? Hvor brukes forutsetningene? Står det at $q$ ikke er null, eller at vinkelen er spiss, skal det komme til nytte et sted. Hvis ikke var det unødvendig, eller så er det et hull i beviset.
+      Du kommer til å lese flere bevis enn du lager selv. Les sakte og med blyant. Still tre spørsmål til hver linje: Hva er det som påstås? Hvorfor følger det av det som står over? Hvor brukes forutsetningene? Står det at $q$ ikke er null, eller at vinkelen er spiss, skal det komme til nytte et sted. Hvis ikke er det unødvendig, eller så er det et hull i beviset.
 
-      Prøv også å sette inn tall. Det beviser ingenting, men det viser deg hva linja sier. Stopper du opp, så skriv om linja med egne ord. Til slutt lukker du boka og ser om du kan gjengi hovedideen i én setning, for eksempel «vi skrev samme areal på to måter». Kan du det, kan du som regel finne resten igjen selv.
-
-      Når du skriver selv, så husk leseren. Bruk ord mellom formlene: «siden», «derfor», «altså». Si hva bokstavene står for, og si fra når du er ferdig.`
+      Prøv også å sette inn tall. Det beviser ingenting, men det viser deg hva linja sier. Til slutt lukker du boka og sier hovedideen i én setning, for eksempel «vi skrev samme areal på to måter». Når du skriver selv, bruker du ord mellom formlene: «siden», «derfor», «altså».`
     ], oppg: [
       { grad: 1, sp: UTEN + abc(D`Sett inn $\Rightarrow$, $\Leftarrow$ eller $\Leftrightarrow$:`, D`$x=4\;$ … $\;x^2=16$`, D`Tallet er delelig med 10 … tallet ender på 0`, D`Firkanten er et rektangel … firkanten er et kvadrat`), svar: svar(D`$\Rightarrow$`, D`$\Leftrightarrow$`, D`$\Leftarrow$`) },
       { grad: 1, sp: UTEN + abc(D`Finn et moteksempel:`, D`Alle primtall er oddetall.`, D`$x^2>x$ for alle positive $x$.`, D`Hvis $a>b$, så er $a^2>b^2$.`), svar: svar("2", D`For eksempel $x=0,5$`, D`For eksempel $a=1$ og $b=-2$`) },
@@ -706,7 +711,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     "Bruke strategier når du ikke ser løsningen med en gang"],
   inn: [D`Likningen $x^3-2x-5=0$ ser uskyldig ut. Isaac Newton brukte den i 1669 for å vise fram en ny metode, og den har vært et prøvestykke for likningsløsere siden. Den har ingen hel løsning, og formelen for tredjegradslikninger gir et uttrykk ingen har lyst til å se på. Newton gjettet på 2 og forbedret gjetningen steg for steg, med penn og papir.
 
-  Du skal gjøre det samme på et brøkdel av et sekund. Men maskinen er bare rask, ikke klok. Den gjør nøyaktig det du ber om, også når du ber om noe dumt. Du må fortsatt vite hva du leter etter, og om svaret kan stemme.`],
+  Du skal gjøre det samme på en brøkdel av et sekund. Men maskinen er bare rask, ikke klok. Den gjør nøyaktig det du ber om, også når du ber om noe dumt. Du må fortsatt vite hva du leter etter, og om svaret kan stemme.`],
   del: [
   { navn: "Programmering og tilnærmede løsninger", ferd: ["m11-program"], antall: 1, inn: [
       D`En **algoritme** er en oppskrift med så klare steg at en maskin kan følge den. Å dele et problem opp i slike steg kalles **algoritmisk tenkning**. Du har sett noen programmer tidligere i boka. Her er byggeklossene samlet.`,
@@ -735,10 +740,10 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         { t: D`Hver måned vokser gjelden med vekstfaktoren 1,005, og så trekkes 3000 fra.`, f: kode(["gjeld = 100000", "måned = 0", "while gjeld > 0:", "    gjeld = gjeld*1.005 - 3000", "    måned = måned + 1", "print(måned, round(gjeld))"], { ut: ["37 -1332"] }) },
         D`Det tar 37 måneder. Tallet $-1332$ betyr at den siste innbetalingen er 1332 kr for stor. Den blir på $3000-1332=1668$ kr.`,
         D`Til sammen betaler du $36\cdot 3000+1668=109\,668$ kr, altså 9668 kr i renter.`] },
-      { tenk: D`Hva skjer hvis du bytter 3000 med 500 i programmet? Tenk gjennom det før du prøver.`, svar: D`Renta er $100\,000\cdot 0,005=500$ kr. Gjelden står stille på 100 000 kr, og løkka stopper aldri. Med mindre enn 500 kr vokser den.` }
+      { tenk: D`Hva skjer hvis du bytter 3000 med 500 i programmet? Tenk gjennom det før du prøver.`, svar: D`Renta er $100\,000\cdot 0,005=500$ kr. Regner vi nøyaktig, står gjelden stille på 100 000 kr, og løkka stopper aldri. Med mindre enn 500 kr vokser gjelden. (Kjører du programmet med 500, stopper det likevel etter 6318 måneder, over 500 år. Python runder av langt ute i desimalene, og den bitte lille feilen vokser med renta hver måned.)` }
     ], oppg: [
       { grad: 2, sp: D`Hva skriver programmet ut? Svar uten å kjøre det.`, f: kode(["a = 5", "for i in range(3):", "    a = 2*a - 1", "print(a)"]), svar: D`$5\to 9\to 17\to 33$. Det skriver 33.` },
-      { grad: 3, sp: D`Lag et program som skriver ut alle positive hele tall $n$ under 100 der $n^2+n+41$ *ikke* er et primtall. Tips: Lag først en funksjon som tester om et tall er et primtall. Hvilket tall kommer først?`, svar: D`40` },
+      { grad: 3, sp: D`Lag et program som skriver ut alle positive hele tall $n$ under 100 der $n^2+n+41$ *ikke* er et primtall. Tips: Lag først en funksjon som tester om et tall er et primtall. Hvilket tall kommer først?`, svar: D`40. Det er 14 slike tall under 100, og de neste er 41 og 44. Testen kan dele på 2, 3, 4 og så videre, og se om resten blir null.` },
       { grad: 3, sp: D`Bruk halveringsmetoden for hånd på $x^3-10=0$. Start med intervallet fra 2 til 3, og gjør tre halveringer.`, svar: D`$f(2,5)>0$, $f(2,25)>0$, $f(2,125)<0$. Løsningen ligger mellom 2,125 og 2,25. ($\sqrt[3]{10}\approx 2,154$)` },
       { grad: 4, sp: D`Programmet skal finne $\sqrt{3}$ med halveringsmetoden, men det er to feil i løkka. Finn dem og rett dem.`, f: kode(["def f(x):", "    return x**2 - 3", "", "a = 1", "b = 2", "while b - a > 0.001:", "    m = a + b/2", "    if f(a)*f(m) < 0:", "        a = m", "    else:", "        b = m", "print(a)"]), svar: D`Linje 7 mangler parentes: **m = (a + b)/2**. Linje 9 og 11 er byttet om: Er fortegnene ulike, er det $b$ som skal flyttes.` },
       { grad: 5, sp: abc(D`Newtons metode bruker tangenten. Start med en gjetning $x_0$. Neste gjetning $x_1$ er stedet der tangenten i $x_0$ krysser $x$-aksen.`, D`Vis at $x_1=x_0-\frac{f(x_0)}{f'(x_0)}$.`, D`Bruk metoden to ganger på $x^3-2x-5=0$ med $x_0=2$.`), svar: svar(D`Tangenten er $y=f(x_0)+f'(x_0)(x-x_0)$. Sett $y=0$ og løs for $x$.`, D`$f'(x)=3x^2-2$. $x_1=2-\frac{-1}{10}=2,1$ og $x_2=2,1-\frac{0,061}{11,23}\approx 2,0946$.`) }
@@ -806,7 +811,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`Alle vil svare 32. Tegn det og tell nøye. Det blir høyst **31**.`,
         D`Doblingen var tilfeldig. Fire tall som passer, beviser ingenting, akkurat som Eulers primtallsformel i kapittel 13.`,
         D`Lærdommen: Et mønster er en *idé*. Finn en grunn til at det må fortsette, eller prøv ett tilfelle til.`] },
-      { eks: D`I den kinesiske regneboka *Sunzi Suanjing*, som er rundt 1600 år gammel, står denne oppgaven: Et ukjent antall ting gir rest 2 når de telles tre og tre, rest 3 når de telles fem og fem, og rest 2 når de telles sju og sju. Hvor mange er det?`, navn: "Prøv systematisk", los: [
+      { eks: D`I den kinesiske regneboka *Sunzi Suanjing*, som trolig er rundt 1600 år gammel, står denne oppgaven: Et ukjent antall ting gir rest 2 når de telles tre og tre, rest 3 når de telles fem og fem, og rest 2 når de telles sju og sju. Hvor mange er det?`, navn: "Prøv systematisk", los: [
         { t: D`Oversett hvert krav til en betingelse, og la en løkke prøve alle tallene.`, f: kode(["for n in range(1, 400):", "    if n % 3 == 2 and n % 5 == 3 and n % 7 == 2:", "        print(n)"], { ut: ["23", "128", "233", "338"] }) },
         D`Det minste svaret er 23, som også er svaret i boka. Kontroll: $23=7\cdot 3+2=4\cdot 5+3=3\cdot 7+2$.`,
         D`Se tilbake: Avstanden mellom svarene er alltid 105. Hvorfor? Fordi $105=3\cdot 5\cdot 7$. Legger vi til 105, endres ingen av restene. Det finnes altså uendelig mange svar.`] },
@@ -820,7 +825,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
     ], oppg: [
       { grad: 2, sp: D`Hvor mange kvadrater, store og små, finnes det på et sjakkbrett med 8 × 8 ruter? Start med 1 × 1, 2 × 2 og 3 × 3.`, svar: D`$1+4+9+16+25+36+49+64=204$` },
       { grad: 3, sp: D`Hva er det siste sifferet i $7^{100}$? Finn et mønster, og forklar hvorfor det fortsetter.`, svar: D`7, 9, 3, 1, 7, … gjentar seg hver fjerde gang, for det siste sifferet bestemmes bare av det forrige. 100 er delelig med 4, så svaret er 1.` },
-      { grad: 4, sp: D`En syklist kjører opp en bakke med 10 km/h og den samme bakken ned med 30 km/h. Hva er gjennomsnittsfarten? Forklar hvorfor svaret ikke er 20 km/h.`, svar: D`La bakken være $s$ km. Tiden er $\frac{s}{10}+\frac{s}{30}=\frac{4s}{30}$ timer på $2s$ km. Farten er $2s:\frac{4s}{30}=15$ km/h. Syklisten bruker mer tid på den langsomme delen.` },
+      { grad: 4, sp: D`Gang sammen alle hele tall fra 1 til 100: $1\cdot 2\cdot 3\cdot\text{…}\cdot 100$. Hvor mange nuller slutter svaret på? Tips: En null på slutten betyr at tallet er delelig med 10.`, linjer: 4, svar: D`24. Hver null trenger en faktor 2 og en faktor 5, og det er femmerne det er færrest av. 20 av tallene er delelige med 5. Fire av dem, 25, 50, 75 og 100, har en femmer ekstra.` },
       { grad: 5, sp: D`100 skap står lukket på rad. Person 1 endrer alle skapene, person 2 endrer hvert andre, person 3 hvert tredje, og så videre til person 100. «Endre» betyr å åpne et lukket skap og lukke et åpent. Hvilke skap er åpne til slutt, og hvorfor?`, linjer: 5, svar: D`Skap $n$ endres én gang for hver faktor i $n$. Faktorene kommer i par, unntatt når $n$ er et kvadrattall. Skapene 1, 4, 9, 16, 25, 36, 49, 64, 81 og 100 er åpne.` }
     ] },
   { navn: "Test deg selv", km: "KM12756 KM12762", inn: [

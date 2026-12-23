@@ -9,15 +9,20 @@ const BOKST = "abcdefghijklmnopqrstuvwxyz";
 const pSkriv = n => `<span class="p-strek" style="--n:${n}"></span>`;                                  // en linje inni teksten, n tegn bred
 const pLinjer = n => `<span class="p-linjer">${"<i></i>".repeat(Math.max(1, Math.min(14, Math.round(n))))}</span>`;   // hele linjer å skrive på
 const pRute = `<i class="p-rute"></i>`;
-const pLen = x => typeof x === "object" && x ? (x.f ? 60 : 0) + String(x.t || "").length : String(x).replace(/\*\*|\{\w+:|\}|\$/g, "").length;
-const pBare = x => x && typeof x === "object" && x.f && !x.t;
+// Et bilde som bare er ett tall, ett ord eller et symbol, skrives som tekst: på skjermen er det en stor knapp, på papir skal det stå på linje
+const pBit = x => {
+  if (!x || typeof x !== "object" || typeof x.f !== "string") return x; const m = /^<svg\b[^>]*>\s*<text\b[^>]*>([^<&]*)<\/text>\s*<\/svg>$/.exec(x.f.trim()); if (!m) return x; const s = m[1].replace(/\u200b/g, "").trim();
+  return !/^[\d\s.,+−=:·?!a-zæøå]{1,14}$/i.test(s) ? { f: `<span class="p-sym">${s}</span>`, t: x.t, sym: 1 } : x.t ? x : s;
+};
+const pLen = x => typeof x === "object" && x ? (x.sym ? 3 : x.f ? 60 : 0) + String(x.t || "").length : String(x).replace(/\*\*|\{\w+:|\}|\$/g, "").length;
+const pBilde = x => x && typeof x === "object" && x.f && !x.sym, pBare = x => pBilde(x) && !x.t;
 
 // Spørsmålene er skrevet for en skjerm. Her får de papirord. null: oppgaven kan ikke stå på papir.
 function papirSp(o) {
   let s = String(o.sp || "");
   if (o.lyd || /\b(lytt|hør|listen|hear)\b/i.test(s.replace(/hører (sammen|til|hjemme)/gi, ""))) return null;
   const b = [
-    [/\bTrykk på linja der\b/g, "Sett et kryss på linja der"], [/\bTrykk på (dem|bildene|setningene|ordene|tallene|delene|hendelsene) i riktig rekkefølge/g, "Sett $1 i riktig rekkefølge"], [/\bTrykk på tallene i rekkefølge/g, "Sett tallene i rekkefølge"],
+    [/\bTrykk på linja der\b/g, "Sett et kryss på linja der"], [/\bTrykk på (dem|bildene|setningene|ordene|tallene|delene|hendelsene) i riktig rekkefølge/g, "Sett $1 i riktig rekkefølge"], [/\bTrykk på tallene i rekkefølge/g, "Sett tallene i rekkefølge"], [/\bTrykk i rekkefølge/g, "Sett i rekkefølge"],
     [/\bTrykk på det som skjer/g, "Finn det som skjer"], [/\b[Tt]rykk på(?![a-zæøå])/g, m => m[0] === "T" ? "Finn" : "finn"], [/\bTap (on )?/g, "Find "], [/\btap (on )?/g, "find "], [/\bPress\b/g, "Find"],
     [/\bi riktig kurv\b/g, "i riktig gruppe"], [/\briktig kurv\b/g, "riktig gruppe"], [/\bdra (dem|ordene|kortene|bitene|tingene) (til|i)\b/gi, "skriv dem i"], [/\bDra /g, "Flytt "],
     [/\bStill klokka\b/gi, m => m[0] === "S" ? "Tegn viserne på klokka" : "tegn viserne på klokka"], [/\b([Bb])ygg (den|det)\b/g, (m, x, y) => (x === "B" ? "Skriv " : "skriv ") + y], [/\b([Bb])ygg /g, (m, x) => (x === "B" ? "Lag" : "lag") + " "], [/\bav brikkene\b/g, "av bitene"], [/\bmed brikkene\b/g, "med bitene"],
@@ -29,10 +34,10 @@ function papirSp(o) {
 }
 const pTabell = (rader, kl = "") => `<table class="p-tab ${kl}">${rader.map(r => `<tr>${r.join("")}</tr>`).join("")}</table>`;
 // Bitene er korte: på linje. Lange: under hverandre. Bilder: i ruter.
-const pForm = l => l.every(pBare) ? "bilder" : l.some(x => x && x.f) ? "kort" : Math.max(...l.map(pLen)) <= 18 ? "rad" : "liste";
+const pForm = l => l.every(pBare) ? "bilder" : l.some(pBilde) ? "mbilde" : Math.max(...l.map(pLen)) <= 18 ? "rad" : "liste";
 const pValg = (l, merke) => `<ol class="p-valg ${pForm(l)}">${l.map((x, i) => `<li>${merke(i)}<span>${visBit(x)}</span></li>`).join("")}</ol>`;
 
-const pUten = (l, t) => t <= 4 && !l.some(x => x && x.f);   // til og med 4. trinn: ingen a, b, c foran ord og bokstaver, for det forvirrer dem som lærer å lese
+const pUten = (l, t) => t <= 4 && !l.some(pBilde);   // til og med 4. trinn: ingen a, b, c foran ord og bokstaver, for det forvirrer dem som lærer å lese
 const pRing = l => `<ul class="p-ring ${Math.max(...l.map(pLen)) <= 18 ? "rad" : "liste"}">${l.map(x => `<li>${visBit(x)}</li>`).join("")}</ul>`;
 
 const PAPIR = {
@@ -43,7 +48,7 @@ const PAPIR = {
   uttrykk: o => [`<p class="p-svar">${o.foran ? T(o.foran) + " " : ""}${pSkriv(18)}</p>`, TYPER.uttrykk.fasit(o)],
   losninger: o => [`<p class="p-svar">${pSkriv(18)}</p>`, TYPER.losninger.fasit(o)],
   fyll(o, r) { return [`<p class="p-fyll">${fyllDeler(o.tekst).map(d => !d.valg ? T(d.t) : pSkriv(Math.max(5, ...d.valg.map(x => x.length + 2))) + (d.valg.length > 1 ? ` <small>(${r.bland(d.valg).map(x => T(x)).join(" / ")})</small>` : "")).join("")}</p>`, fyllDeler(o.tekst).filter(d => d.valg).map(d => T(d.valg[0])).join(", ")]; },
-  merk(o) { if (o.biter) return [`<ul class="p-biter${o.mono ? " mono" : ""}">${o.biter.map((b, i) => `<li><b>${BOKST[i]}</b> <span>${T(b)}</span></li>`).join("")}</ul>`, o.svar.map(i => `<b>${BOKST[i]}</b>`).join(", ")]; return [`<p class="p-merk">${escT(merkBiter(o).map(b => b.t).join("")).replace(/\n/g, "<br>")}</p><p class="p-hint">Sett strek under i teksten.</p>`, merkBiter(o).filter(b => b.r).map(b => escT(b.t)).join(", ")]; },
+  merk(o, r, t) { if (o.biter && t <= 4 && !o.mono && Math.max(...o.biter.map(pLen)) <= 14) return [pRing(o.biter), o.svar.map(i => T(o.biter[i])).join(", ")]; if (o.biter) return [`<ul class="p-biter${o.mono ? " mono" : Math.max(...o.biter.map(pLen)) <= 14 ? " rad" : ""}">${o.biter.map((b, i) => `<li><b>${BOKST[i]}</b> <span>${T(b)}</span></li>`).join("")}</ul>`, o.svar.map(i => `<b>${BOKST[i]}</b>`).join(", ")]; return [`<p class="p-merk">${escT(merkBiter(o).map(b => b.t).join("")).replace(/\n/g, "<br>")}</p><p class="p-hint">Sett strek under i teksten.</p>`, merkBiter(o).filter(b => b.r).map(b => escT(b.t)).join(", ")]; },
   bygg(o, r) { const s = T(o.svar.join(o.skille || "")), l = r.bland([...o.svar, ...(o.ekstra || [])]); return [`<p class="p-bank">${l.map(b => `<span>${T(b)}</span>`).join("")}</p><p class="p-svar">${o.svar.join(o.skille || "").length > 26 ? pLinjer(o.svar.join(" ").length > 60 ? 2 : 1) : pSkriv(Math.max(14, o.svar.join(o.skille || "").length * 1.7))}</p>`, s]; },
   rekke(o, r) { let l = r.bland(o.svar), k = 0; while (k++ < 9 && l.every((x, i) => nk(x) === nk(o.svar[i]))) l = r.bland(o.svar); return [`<ul class="p-rekke ${pForm(l)}${o.mono ? " mono" : ""}">${l.map(x => `<li>${pRute}<span>${visBit(x)}</span></li>`).join("")}</ul><p class="p-hint">Skriv 1, 2, 3 … i rutene.</p>`, o.svar.some(pBare) ? l.map(x => o.svar.findIndex(y => nk(y) === nk(x)) + 1).join(", ") + " (fra venstre)" : visListe(o.svar.map(x => x && x.f ? x.t : x), " → ")]; },
   par(o, r, t) { const h = r.bland(o.par.map(p => p[1])); if (pUten(o.par.flat(), t)) return [pTabell(o.par.map((p, i) => [`<td>${visBit(p[0])}</td>`, `<td class="p-mell"><i></i></td>`, `<td><i></i>${visBit(h[i])}</td>`]), "p-par strek") + `<p class="p-hint">Trekk strek.</p>`, o.par.map(p => visBit(p[0]) + " – " + visBit(p[1])).join(", ")]; return [pTabell(o.par.map((p, i) => [`<td><b>${i + 1}</b> ${visBit(p[0])}</td>`, `<td class="p-mell"></td>`, `<td><b>${BOKST[i]}</b> ${visBit(h[i])}</td>`]), "p-par"), o.par.map((p, i) => `${i + 1}<b>${BOKST[h.findIndex(x => nk(x) === nk(p[1]))]}</b>`).join(", ")]; },
@@ -72,7 +77,8 @@ function papir(o, r = tilfeldig(1), trinn = 8) {
     const p = o.passasje, u = d.map((x, i) => `<li>${x.h}</li>`).join("");
     return { type: "passasje", sp: p.tittel || String(p.tekst).slice(0, 60), h: `<div class="p-tekst">${p.tittel ? `<h5>${escT(p.tittel)}</h5>` : ""}${p.fig ? `<div class="p-fig">${p.fig}</div>` : ""}${String(p.tekst).split(/\n\s*\n/).map(a => `<p>${T(a)}</p>`).join("")}</div><ol class="p-deler">${u}</ol>`, svar: d.length === 1 ? d[0].svar : d.map((x, i) => `<span class="p-dsvar">${i + 1}) ${x.svar}</span>`).join(" ") };
   }
-  const f = PAPIR[o.type], sp = papirSp(o); if (!f || !sp) return null; const x = f({ trinn, ...o }, r, trinn); if (!x) return null;
+  const f = PAPIR[o.type], sp = papirSp(o); if (!f || !sp) return null; o = { ...o }; for (const k of ["valg", "feil", "riktige"]) if (Array.isArray(o[k])) o[k] = o[k].map(pBit); if (o.svar && o.type !== "merk") o.svar = Array.isArray(o.svar) ? o.svar.map(pBit) : pBit(o.svar); if (o.par) o.par = o.par.map(p => p.map(pBit)); if (o.ting) o.ting = o.ting.map(([x, ...y]) => [pBit(x), ...y]);
+  const x = f({ trinn, ...o }, r, trinn); if (!x) return null;
   const h = `<div class="p-sp">${T(sp)}</div>${o.fig ? `<div class="p-fig">${o.fig}</div>` : ""}${x[0]}`;
   if (/undefined|NaN(?!O)|\[object/.test(h.replace(/<[^>]*>/g, "") + x[1].replace(/<[^>]*>/g, ""))) throw new Error("undefined eller NaN i oppgaven: " + sp.slice(0, 60));
   return { type: o.type, sp, h, svar: x[1], fig: o.fig ? String(o.fig).replace(/id="[^"]*"|url\([^)]*\)/g, "") : "" };

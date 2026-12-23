@@ -1,6 +1,7 @@
-/* Samfunnsfag 1: Gåten i naustet. Selen Selma flytter inn i det gamle naustet i Havna og finner et bilde på veggen: tre barn og en sel, for lenge siden.
+/* Samfunnsfag 1: Gåten i naustet. Selen Selma flytter inn i det gamle naustet i Havna og finner et bilde bak et skap: tre barn og en sel, for lenge siden.
    Hvem er de? Leo, Mira, Omar, Una og Selma lager Spørreklubben, og hvert kapittel gir et nytt spor:
-     1 bildet (svart-hvitt, naustet i bakgrunnen), 2 føflekken på haka, 3 baksiden («A + E + G»), 4 Arne har alltid bodd her, 5 kartet og esken ved brønnen, 6 svaret og festen.
+     1 bildet (svart-hvitt, naustet i bakgrunnen), 2 føflekken på haka (áhkku er jenta i midten), 3 baksiden («A + E + G, sommeren 1965» og rare streker),
+     4 livbøya hos Arne (A er Arne, G er Grete), 5 strekene er et kart, og esken ved steinen har adressen til Grete, 6 Grete kommer, og selen er Perla, mormora til Selma.
    Barna på bildet er Arne (naboen med hanen Hugo), Elle (áhkku til Una) og Grete. Áhkku har føflekk på haka på alle tegningene, så barnet kan oppdage det selv.
    Boka leses høyt av en voksen. Tegnesakene står først og hentes med BOKER["samfunn-1"].v() i samfunn-1b.js og videre. De lages først når boka åpnes, for F.folk lastes etter denne filen. */
 {
@@ -97,7 +98,7 @@ const gata = () => scene(1000, 830, rekt(0, 0, 1000, 830, FA.himmel) + G(884, 80
 
 /* ---------- Spørreklubben ---------- */
 const sporreord = () => { const l = [["Hvem?", "Et menneske eller et dyr", () => G(0, 40, .62, pp("una", { munn: "ler" }))], ["Hva?", "En ting eller noe som skjer", () => G(0, 34, 1.1, koffert())], ["Hvor?", "Et sted", () => P("M0 34C-26 0 -28 -34 0 -36C28 -34 26 0 0 34Z", "#d8432a") + C(0, -8, 9, "#fff")], ["Når?", "En tid", () => C(0, 0, 36, "#fff") + strek("M0 0V-24M0 0L16 10", S, 5) + [0, 90, 180, 270].map(a => `<path d="M0 -34V-28" stroke="${S}" stroke-width="3" transform="rotate(${a})"/>`).join("")], ["Hvordan?", "Slik gjør vi det", () => G(-24, 34, .8, sopp("#8fb0d6").replace(/^$/, "")) && [0, 1, 2].map(i => R(-40 + i * 26, 14 - i * 22, 26, 20 + i * 22, ["#ffd98a", "#ffb86b", "#f08a4a"][i], 2)).join("")], ["Hvorfor?", "Fordi …", () => P("M0 -38C-34 -38 -34 8 -14 12V24H14V12C34 8 34 -38 0 -38Z", "#ffe08a") + R(-12, 26, 24, 9, "#aab1bd", 3)]];
-  return ark(1000, 470, l.map(([o, t, b], i) => { const x = 8 + (i % 3) * 332, y = 8 + Math.floor(i / 3) * 232; return R(x, y, 320, 220, ["#e8f2fb", "#fff3d6", "#e9f6e6", "#fbe9e4", "#efe9fb", "#fdf0f5"][i], 18, 2.4) + G(x + 76, y + 92, 1.25, b()) + TX(x + 146, y + 104, o, { s: o.length > 6 ? 37 : 44, a: "start", f: "#94620a" }) + TX(x + 160, y + 196, t, { s: 25, v: 400 }); }).join(""), "Seks spørreord: hvem, hva, hvor, når, hvordan og hvorfor"); };
+  return ark(1000, 470, l.map(([o, t, b], i) => { const x = 8 + (i % 3) * 332, y = 8 + Math.floor(i / 3) * 232; return R(x, y, 320, 220, ["#e8f2fb", "#fff3d6", "#e9f6e6", "#fbe9e4", "#efe9fb", "#fdf0f5"][i], 18, 2.4) + G(x + 76, y + 92, 1.25, b()) + TX(x + 146, y + 104, o, { s: o.length > 6 ? 34 : 44, a: "start", f: "#94620a" }) + TX(x + 160, y + 196, t, { s: 25, v: 400 }); }).join(""), "Seks spørreord: hvem, hva, hvor, når, hvordan og hvorfor"); };
 const lite = (inni, f = "#eef5fb", alt = "") => fig(300, 250, R(3, 3, 294, 244, f, 18, 2.4) + klipp('<rect x="4" y="4" width="292" height="242" rx="17"/>', inni), alt, 300);
 const finneut = () => [
   { f: lite(rekt(0, 200, 300, 50, "#e2c79a") + G(96, 222, 1.02, pp("leo", { munn: "smil", se: 2, h: [58, -100], over: G(64, -112, .9, forstorr()) })) + `<g transform="translate(176 92) rotate(4) scale(.18)">${fotokort()}</g>`, "#eef5fb", "Leo ser på bildet med forstørrelsesglass"), t: "**Se** nøye." },
@@ -105,18 +106,18 @@ const finneut = () => [
   { f: lite(rekt(0, 200, 300, 50, "#d9c7b0") + R(180, 40, 108, 170, "#c98f55", 4) + [0, 1, 2].map(i => rk(0, 5).map(j => R(188 + j * 16, 52 + i * 52, 13, 40, ["#d8432a", "#3f78c4", "#ffc93c", "#4caf50", "#7a5bd0", "#f0913a"][(i + j) % 6], 2, 1.8)).join("") + strek(`M182 ${94 + i * 52}H286`, S, 3)).join("") + G(94, 226, 1.05, pp("omar", { munn: "smil", oye: "ned", v: [-24, -62], h: [24, -62], over: G(0, -46, .9, boka("#d8432a")) })), "#f1ecfa", "Omar leser i en bok foran ei hylle"), t: "**Let** i bøker, kart og på nettet." },
   { f: lite(rekt(0, 150, 300, 100, FA.sjo) + brygge(-10, 214, 320, 60) + G(222, 176, .62, baat("#d8432a")) + G(150, 168, .4, baat("#3f78c4", false)) + G(76, 218, 1, pp("una", { munn: "ler", h: [46, -100] })), "#eaf6fb", "Una teller båter i havna"), t: "**Gå** dit, tell og prøv." }
 ];
-// Strek mellom venstre og høyre side: [venstre, høyre], der «rekke» sier hvilken linje høyre side står på. Et bilde skrives @navn
-const kobl = (l, rekke, { h = 110, s = 34, vb = 470, hb = 420 } = {}) => ark(1000, l.length * h + 6, l.map((p, i) => { const y = i * h + h / 2, H = l[rekke[i]][1], ting = (q, x, b, hoyre) => Array.isArray(q) ? bilde(x + (hoyre ? 60 : 52), y, q[0].slice(1), .82) + TL(x + 112, y + s * .34 - (String(q[1]).split("\n").length - 1) * s * .62, q[1], { s, a: "start" }) : /^@/.test(q) ? bilde(x + b / 2, y, q.slice(1), .9) : TL(x + 20, y + s * .34 - (String(q).split("\n").length - 1) * s * .62, q, { s, a: "start" }); return R(4, y - h / 2 + 7, vb, h - 14, "#f7f4ec", 14, 1.8) + R(996 - hb, y - h / 2 + 7, hb, h - 14, "#f7f4ec", 14, 1.8) + ting(p[0], 4, vb, false) + ting(H, 996 - hb, hb, true) + C(4 + vb + 16, y, 6, S, 0) + C(996 - hb - 16, y, 6, S, 0); }).join(""), "To rader som hører sammen. Det går en strek mellom dem som passer.");
+// Strek mellom venstre og høyre side: [venstre, høyre], der «rekke» sier hvilken linje høyre side står på. En rute er tekst, en funksjon som tegner, eller [bilde, tekst]
+const kobl = (l, rekke, { h = 110, s = 34, vb = 470, hb = 420 } = {}) => ark(1000, l.length * h + 6, l.map((p, i) => { const y = i * h + h / 2, H = l[rekke[i]][1], ting = (q, x, b, hoyre) => Array.isArray(q) ? bilde(x + (hoyre ? 60 : 56), y, q[0], .82) + TL(x + 116, y + s * .34 - (String(q[1]).split("\n").length - 1) * s * .62, q[1], { s, a: "start" }) : typeof q === "function" ? bilde(x + b / 2, y, q, .9) : TL(x + 20, y + s * .34 - (String(q).split("\n").length - 1) * s * .62, q, { s, a: "start" }); return R(4, y - h / 2 + 7, vb, h - 14, "#f7f4ec", 14, 1.8) + R(996 - hb, y - h / 2 + 7, hb, h - 14, "#f7f4ec", 14, 1.8) + ting(p[0], 4, vb, false) + ting(H, 996 - hb, hb, true) + C(4 + vb + 16, y, 6, S, 0) + C(996 - hb - 16, y, 6, S, 0); }).join(""), "To rader som hører sammen. Det går en strek mellom dem som passer.");
 // Rader med to eller tre svar å sette ring rundt. Hver rad: [bilde eller "", [svar, svar]]
 const parvalg = (l, { h = 100, s = 34 } = {}) => ark(1000, l.length * h + 4, l.map(([p, o], i) => { const y = i * h, x0 = p ? 130 : 6, d = (994 - x0) / o.length; return (p ? bilde(64, y + h / 2, p, .9) : "") + o.map((t, j) => R(x0 + d * j + 6, y + 9, d - 12, h - 18, "#fff", 22, 2) + TL(x0 + d * (j + .5), y + h / 2 + s * .34 - (t.split("\n").length - 1) * s * .62, t, { s })).join(""); }).join(""), "Svar å velge mellom");
 
 /* ---------- Familiene ---------- */
 const familie = (l, f = "#eef5fb", alt = "") => fig(300, 236, R(3, 3, 294, 230, f, 18, 2.4) + klipp('<rect x="4" y="4" width="292" height="228" rx="17"/>', rekt(0, 196, 300, 40, "#d9c7b0") + l), alt, 300);
 const familier = () => [
-  { f: familie(G(108, 220, .84, pp("far", { munn: "ler", h: [44, -92] })) + G(188, 220, .84, pp("leo", { munn: "ler", v: [-40, -92] })), "#e3f1fa", "Leo og far"), t: "**Leo** bor med far. De to er en familie." },
+  { f: familie(G(108, 220, .84, pp("far", { munn: "ler", h: [44, -92] })) + G(188, 220, .84, pp("leo", { munn: "ler", v: [-40, -92] })), "#e3f1fa", "Leo og far"), t: "**Leo** bor med far. De to er en familie, og på søndager er det pannekaker." },
   { f: familie(strek("M150 10V230", "#b9c2d0", 4, 'stroke-dasharray="10 10"') + G(52, 220, .78, pp("mamma", { munn: "ler" })) + G(150, 220, .82, pp("mira", { munn: "ler", v: [-44, -80], h: [44, -80] })) + G(248, 220, .78, pp("mpappa", { munn: "ler" })), "#fdf3e2", "Mira med mamma på den ene siden og pappa på den andre"), t: "**Mira** har to hjem: en uke hos mamma, en uke hos pappa." },
   { f: familie(G(108, 220, .84, pp("ahkku", { munn: "ler", h: [44, -92] })) + G(188, 220, .84, pp("una", { munn: "ler", v: [-40, -92] })), "#f1ecfa", "Una og áhkku"), t: "**Una** bor hos áhkku. Det er samisk og betyr bestemor." },
-  { f: familie(G(54, 220, .78, pp("mams", { munn: "ler", h: [44, -80] })) + G(150, 220, .72, pp("ella", { munn: "ler", v: [-46, -90], h: [46, -90] })) + G(246, 220, .78, pp("mamma2", { munn: "ler", v: [-44, -80] })), "#e9f6e6", "Ella og to mødre"), t: "**Ella** har to mødre: mams og mamma." }
+  { f: familie(G(54, 220, .78, pp("mams", { munn: "ler", h: [44, -80] })) + G(150, 220, .72, pp("ella", { munn: "ler", v: [-46, -90], h: [46, -90] })) + G(246, 220, .78, pp("mamma2", { munn: "ler", v: [-44, -80] })), "#e9f6e6", "Ella og to mødre"), t: "**Ella** har to mødre: mams og mamma. De synger på to språk." }
 ];
 const familier2 = () => [
   { f: familie(G(50, 220, .78, pp("berit", { munn: "ler", h: [44, -84] })) + G(150, 220, .82, pp("kim", { munn: "ler", v: [-44, -84], h: [44, -84] })) + G(250, 220, .78, pp("odd", { munn: "ler", v: [-44, -84] })), "#fbe9e4", "Kim med Berit og Odd"), t: "**Kim** bor i fosterhjem hos Berit og Odd." },
@@ -149,11 +150,122 @@ const forside = () => fig(1000, 1040, klipp('<rect width="1000" height="1040" rx
   + G(452, 850, 1.62, selma({ munn: "ler", v: [-40, -52], h: [40, -52], over: `<g transform="translate(-54 -98) rotate(-3) scale(.175)">${fotokort()}</g>` + C(-46, -50, 9, "#8fabc0") + C(48, -50, 9, "#8fabc0") }))
   + G(112, 856, 1.4, pp("omar", { munn: "ler", se: 1.6 })) + G(248, 862, 1.38, pp("leo", { munn: "o", se: 2, h: [58, -92], over: G(64, -104, .9, forstorr()) })) + G(690, 862, 1.38, pp("una", { munn: "ler", se: -2 })) + G(850, 862, 1.38, pp("mira", { munn: "smil", se: -2, v: [-26, -70], h: [20, -78], over: R(-30, -98, 44, 50, "#fffdf0", 4, 2.4) + strek("M-22 -84H6M-22 -74H6M-22 -64H-4", "#8fb2dc", 2.4) + strek("M16 -84L28 -106", "#d8432a", 5) })) + G(960, 846, .8, hane({ nebb: "aapen" }))), "Selma holder opp et gammelt bilde foran naustet. Leo, Mira, Omar og Una ser på.");
 
-return { ...FF, FA, rk, TL, rekt, strek, graa, U, pp, hodet, portrett, baby, FOL, FOLNAVN, fjes, planker, naust, lokt, koffert, benk, skiltstang, buske, fugl, sykkel, bil, forstorr, notat, fotoInni, fotokort, foto, vindu, bord, stol, sofa, seng, komfyr, lampe, plante, tomat, ramme, bilderamme, gryte, fat, gitar, rom, hav, gata, sporreord, lite, finneut, kobl, parvalg, familie, familier, familier2, blokka, vogn, ordtog, MIRASLEKT, slektstre, tomtTre, forside };
+// Hode som bilde i oppgavene, og flere hoder ved siden av hverandre
+const hd = (n, o = { munn: "smil" }) => () => G(0, 4, 1.25, hodet(n, o));
+const hdr = (l, d = 74, s = 1.05) => () => l.map((n, i) => G((i - (l.length - 1) / 2) * d, 4, s, hodet(n, { munn: "smil" }))).join("");
+const mysterium = () => scene(1000, 430, rekt(0, 0, 1000, 430, "#fdf0dc") + rekt(0, 350, 1000, 80, "#c79a6a") + strek("M0 350H1000", S, 2) + G(220, 214, 2.1, vindu(80, 70)) + P("M310 66L372 40V236L310 214Z", "#e8f5fb", 3) + strek("M341 53V225M310 140L372 138", S, 2.4) + G(580, 392, 1.5, bord(280)) + E(560, 276, 96, 14, "#fff") + klipp('<path d="M430 120H598L640 180V300H430Z"/>', G(560, 274, 1.75, kake())) + rk(0, 5).map(i => C(640 + i * 17, 270 + (i % 2) * 6, 3.4, "#8a5638", 1.2)).join("") + rk(0, 6).map(i => G(850 - i * 88, 386 + (i % 2) * 18, .9, strek("M0 0L-20 -8M0 0L-22 0M0 0L-20 8M0 0L9 0", "#6b4327", 4))).join("") + G(900, 350, .9, plante()) + G(208, 214, .9, P("M-8 0C-14 -16 -2 -34 8 -40C10 -24 6 -8 -4 0Z", "#2d7f86", 2)), "Et kjøkken med åpent vindu. Det mangler et stykke av kaka på bordet. På gulvet går det spor etter en fugl, og en fjær ligger i vinduet.");
+const kanin = () => P("M-10 -46C-18 -66 -14 -80 -8 -80C0 -78 -2 -60 -2 -48ZM10 -46C18 -62 24 -74 18 -78C10 -82 4 -60 2 -48Z", "#e9d6c4", 2.4) + E(0, -16, 18, 20, "#e9d6c4", 2.4) + C(0, -40, 15, "#e9d6c4", 2.4) + C(-5, -42, 2, S, 0) + C(5, -42, 2, S, 0) + P("M-3 -36H3L0 -33Z", "#d8637f", 1.4) + E(-9, 1, 8, 5, "#e9d6c4", 2) + E(9, 1, 8, 5, "#e9d6c4", 2) + R(-7, -22, 14, 12, "#5b86b8", 2, 1.4);
+const kaninscene = () => scene(1000, 420, rekt(0, 0, 640, 420, "#44507e") + rekt(640, 0, 360, 420, "#2c3560") + rekt(0, 350, 1000, 70, "#8a6a4c") + strek("M0 350H1000", S, 2) + G(130, 180, 1.5, vindu(80, 70, "#1e2750")) + C(152, 110, 13, "#ffe08a", 2) + G(290, 372, 1.55, R(-100, -74, 14, 74, "#c98f55", 4) + R(-88, -34, 176, 22, "#fff", 6) + E(-54, -42, 32, 13, "#fff")) + G(218, 292, 1.35, hodet("mira", { munn: "o" })) + G(290, 372, 1.55, P("M-26 -36C-10 -58 50 -56 86 -40V-12H-26Z", "#7a5bd0") + R(86, -52, 14, 52, "#c98f55", 4)) + G(478, 366, 1.18, pp("mamma", { munn: "smil", se: -2, v: [-46, -112] })) + G(560, 350, 1, G(0, -70, 1, "")) + rekt(640, 66, 8, 284, S) + R(650, 66, 176, 286, "#5b86b8", 3) + rekt(664, 80, 148, 272, "#1c2446") + rk(0, 13).map(i => strek(`M${676 + (i * 47) % 132} ${96 + (i * 61) % 220}l-5 16`, "#8fb8e8", 2.4)).join("") + G(748, 372, 1.14, pp("mpappa", { munn: "ler", h: [-22, -112], v: [-34, -100], over: G(-28, -112, .72, kanin()) })) + G(910, 350, 1.1, plante()) + G(910, 160, 1.4, bilderamme("🌻")), "Mira ligger i senga hos mamma. Pappa kommer inn døra fra regnet med kaninen i hendene.");
+const tell = l => ark(1000, 210, l.map((n, i) => { const x = 8 + i * 248; return R(x, 6, 240, 198, "#f7f4ec", 16, 2) + G(x + 120, 130, .56, n.map((p, j) => G((j - (n.length - 1) / 2) * (n.length > 4 ? 66 : 92), 0, 1, p === "baby" ? G(0, -46, 1, baby()) : pp(p, { munn: "smil" }))).join("")) + R(x + 94, 146, 52, 50, "#fff", 8, 2.4); }).join(""), "Fire familier med en rute til antallet");
+const klubben = () => ark(1000, 250, [["leo", "Leo", "#fff3d6"], ["mira", "Mira", "#e2f4ee"], ["omar", "Omar", "#e9f6e6"], ["una", "Una", "#f1ecfa"]].map(([n, t, f], i) => G(100 + i * 200, 104, 1.18, portrett(n, { f, o: { munn: "ler" } })) + TX(100 + i * 200, 236, t, { s: 34 })).join("") + G(900, 104, 1.18, klipp('<rect x="-65" y="-75" width="130" height="150" rx="14"/>', rekt(-65, -75, 130, 150, "#dff0f8") + G(0, 176, 1.28, selma({ munn: "ler" }))) + R(-65, -75, 130, 150, "none", 14, 3)) + TX(900, 236, "Selma", { s: 34 }), "Leo, Mira, Omar, Una og selen Selma");
+
+return { ...FF, FA, rk, TL, rekt, strek, graa, U, pp, hodet, portrett, baby, FOL, FOLNAVN, fjes, planker, naust, lokt, koffert, benk, skiltstang, buske, fugl, sykkel, bil, forstorr, notat, fotoInni, fotokort, foto, vindu, bord, stol, sofa, seng, komfyr, lampe, plante, tomat, ramme, bilderamme, gryte, fat, gitar, rom, hav, gata, sporreord, lite, finneut, kobl, parvalg, familie, familier, familier2, blokka, vogn, ordtog, MIRASLEKT, slektstre, tomtTre, forside, hd, hdr, mysterium, kanin, kaninscene, tell, klubben };
 }
 
-bok("samfunn-1", { navn: "Samfunnsfag 1", under: "Gåten i naustet", fag: ["samfunn"], trinn: 1, sett: ["samfunn-2"], tegn: ["folk"], om: "x", ord: {} }, () => [
-{ navn: "Auto", laer: ["x"], sam: ["x"], del: [{ navn: "x", ferd: ["sf1-folelser"], inn: ["x"] }] }
-]);
-BOKER["samfunn-1"].v = v;
+// Oppgaver: vanskelighetsgrad, spørsmål, figur og fasit
+const O = (grad, sp, f, svar) => ({ grad, sp, f, svar });
+bok("samfunn-1", {
+  navn: "Samfunnsfag 1", under: "Gåten i naustet", fag: ["samfunn"], trinn: 1, sett: ["samfunn-2"], tegn: ["folk"],
+  om: "Selen Selma flytter inn i det gamle naustet i Havnegata. Bak et skap ligger et bilde uten farger: tre barn og en sel på ei brygge. Hvem er de?\n\nLeo, Mira, Omar og Una lager en klubb som skal finne det ut. Underveis blir de kjent med alle i gata. De lærer om følelser og kropp, om vennskap og uenighet, om trafikk, vann og ild, om kart og søppel, og om fester og gamle dager.\n\nEn bok full av store bilder å lete i, små fortellinger å snakke om og oppdrag å gjøre på ordentlig.",
+  bruk: "**Du leser, barnet ser og snakker.** Boka er for et barn på seks år og en voksen ved siden av. Les høyt, og stopp ofte ved de store bildene.\n\n**Barnet svarer på sin måte.** I oppgavene kan barnet peke, sette ring, trekke strek, tegne eller fortelle. Mange oppgaver har flere gode svar.\n\n**Gåten går gjennom hele boka.** I hvert kapittel finner barna et nytt spor. La barnet gjette, og bla gjerne tilbake.\n\n**Gjør oppdragene.** Tegn et kart, lag regler sammen, prøv skoleveien og spør noen som er gamle. Det er da barnet lærer mest.\n\n**Noen sider handler om kropp, grenser og å få hjelp.** Les dem rolig, og bruk de vanlige ordene. Forteller barnet om noe som bekymrer deg, så lytt, si at det var bra å si fra, og ring barnevernet i kommunen eller Alarmtelefonen på 116 111. Du kan ringe selv om du bare er usikker.",
+  ord: {
+    "adresse": "Navnet på gata og nummeret på huset der du bor.",
+    "barnerettigheter": "Det alle barn i verden skal ha, som mat, omsorg, skole og trygghet.",
+    "demokrati": "Når alle får være med og bestemme, for eksempel ved å stemme.",
+    "familie": "Folk som hører sammen og tar vare på hverandre.",
+    "følelse": "Noe du kjenner inni deg, som glede, sinne eller redsel.",
+    "fosterhjem": "Et hjem der barn bor når foreldrene ikke kan ta seg godt nok av dem.",
+    "gjenbruk": "Å bruke en ting om igjen i stedet for å kaste den.",
+    "grense": "Der du sier stopp. Du bestemmer over din egen kropp.",
+    "høytid": "En dag mange feirer hvert år, som jul, id eller 17. mai.",
+    "intervju": "Når du stiller spørsmål til noen for å få vite noe.",
+    "kart": "En tegning av et sted, sett rett ovenfra.",
+    "kildesortering": "Å legge papir, plast, mat og glass i hver sin boks.",
+    "kulturminne": "Et spor etter folk som levde før oss, som et gammelt hus eller en helleristning.",
+    "mobbing": "Når noen er slemme mot den samme mange ganger. Det er aldri lov.",
+    "natur": "Det som ingen har laget, som fjell, sjø, trær og dyr.",
+    "naust": "Et hus for båter, helt nede ved vannet.",
+    "nødnummer": "Et nummer du ringer når det haster: 110, 112 eller 113.",
+    "pant": "Pengene du får tilbake når du leverer en tom flaske eller boks.",
+    "samer": "Et folk som har bodd i Norge, Sverige, Finland og Russland siden lenge før landene fikk grenser.",
+    "stemme": "Å velge det du vil, og så telle hva flest vil.",
+    "tegnforklaring": "En liste som sier hva tegnene på et kart betyr.",
+    "urfolk": "Et folk som bodde et sted før landet ble til, slik samene gjorde i Norge."
+  },
+  forside: () => v().forside()
+}, () => {
+const V = v(), { S, FA, P, C, E, R, G, TX, EM, ark, scene, rad, tegn, bilder, jaNei, foto, notat, gata, sporreord, finneut, kobl, hd, hdr, mysterium, familier, familier2, blokka, tell, kaninscene, ordtog, slektstre, tomtTre, klubben, koffert, portrett, kanin } = V;
+return [
+{ navn: "Selma flytter inn", f: gata(), laer: ["å stille gode spørsmål og finne svar", "at familier kan se ut på mange måter", "hva vi kaller folk i slekta"],
+  inn: [
+    "I dag skjer det noe i Havnegata. Selen Selma flytter inn i det gamle naustet på brygga! Et **naust** er et hus for båter. Nå skal det bli et hus for en sel.",
+    { snakk: "- Hvem hjelper Selma med å bære? Hva bærer de?\n- Hvem har fått den fineste utsikten i gata?\n- Hvem sover?\n- Hvor mange vinker?\n- Hvilket hus ville du helst ha bodd i?", navn: "Let i bildet" },
+    { f: klubben(), t: "Dette er vennene i Havnegata. Dere møter dem gjennom hele boka." },
+    { les: "Bak skapet", tekst: "Leo skyver på et gammelt skap. Det knirker. Så daler det ned et bilde og legger seg midt på gulvet.\n\nBildet har ingen farger. Alt er svart, hvitt og grått. Tre barn står på ei brygge, og ved siden av dem sitter en sel.\n\n«Hvem er de?» spør Leo.\n\n«Klærne ser gamle ut», sier Una.\n\nSelma holder bildet helt opp til værhårene. «Den selen ligner på mormora mi. Hun bodde her i Havna før meg.»\n\n«Da kan vi finne ut av det», sier Omar. «Vi må bare spørre noen.»\n\n«Hvem da?» spør Mira.\n\nDet vet ingen. Ikke ennå." },
+    { f: foto(), t: "Bildet som lå bak skapet", stor: true },
+  ],
+  del: [
+{ navn: "Spørreklubben", km: "KM14717 KM14718", inn: [
+    "Barna og Selma lager en klubb. Den heter **Spørreklubben**. Mira finner fram ei bok med tomme sider. Der skal de tegne og skrive alt de lurer på, og alt de finner ut.",
+    "Når du lurer på noe, kan du spørre. Mange spørsmål begynner med et **spørreord**.",
+    { f: sporreord(), t: "Seks spørreord. Si dem høyt, og lag et spørsmål med hvert av dem." },
+    { eks: "Hva kan klubben spørre om det gamle bildet?", los: ["**Hvem** er de tre barna?", "**Hvor** står de?", "**Når** ble bildet tatt?", "**Hvorfor** er det en sel der?"] },
+    "### Fire måter å finne svar på",
+    { rad: finneut().slice(0, 2) },
+    { rad: finneut().slice(2) },
+    "Ofte må du prøve mer enn én måte. Og noen ganger svarer to personer helt forskjellig. Da kan du spørre en til, eller se etter selv.",
+    { tenk: "Se på det gamle bildet én gang til. **Hvor** er det tatt? Let etter noe du har sett før i boka.", svar: "Foran naustet i Havna. Det er samme hus, med samme runde vindu under taket." },
+    { feil: "Det er dumt å spørre om noe du ikke vet.", rett: "Alle spør om det de ikke vet. Det er slik både barn og forskere lærer nye ting." },
+    { f: notat([["1", "Hvor er bildet tatt?  Foran naustet!", 1], ["1", "Hvem er de tre barna?"], ["1", "Når ble det tatt?"], ["1", "Hvem er selen?"]]), t: "Den første siden i Spørreboka. Ett spørsmål har fått svar." },
+    { gjor: "Brett tre ark på midten, og legg dem inni hverandre. Tegn deg selv på forsiden. Nå har du din egen spørrebok. Hver gang du lurer på noe, tegner du det der. Den voksne kan hjelpe med å skrive.", navn: "Lag en spørrebok" },
+  ], oppg: [
+    O(1, "Bla tilbake til det store bildet av Havnegata. Sett ring rundt det du finner der.", bilder(["hane", "🐘", "katt", "baat", "🚂", () => G(0, 34, 1.2, koffert())], { h: 170 }), "Hanen, katten, båten og kofferten. Elefanten og toget er ikke med."),
+    O(2, "Hvilket svar passer? Trekk strek fra spørsmålet til svaret.", kobl([["Hvem bor i naustet?", "på brygga"], ["Hvor står naustet?", ["lue", "ei rød lue"]], ["Hva har Selma på hodet?", "i dag"], ["Når flytter Selma inn?", ["selhode", "Selma"]]], [3, 0, 1, 2]), "Hvem: Selma. Hvor: på brygga. Hva: ei rød lue. Når: i dag."),
+    O(3, "Hvem kan svare best? Trekk strek.", kobl([["Hva heter hanen i gata?", [hd("sjafor"), "bussjåføren"]], ["Når går bussen til byen?", [hd("arne"), "den som eier\nhanen"]], ["Hvor står bøkene om hval?", [hd("mmormor"), "mormor"]], ["Hva lekte mormor med?", [hd("bib"), "bibliotekaren"]]], [1, 0, 3, 2], { h: 116 }), "Hanen: den som eier den. Bussen: bussjåføren. Bøkene: bibliotekaren. Lekene til mormor: mormor selv."),
+    O(4, "Hva har hendt her? Lag tre spørsmål til bildet. Begynn med **hvem**, **hva** og **hvorfor**. Let så etter spor, og gjett svaret.", mysterium(), "For eksempel: Hvem har spist av kaka? Hva ligger i vinduet? Hvorfor står vinduet åpent? Sporene og fjæra viser at en fugl har vært inne. Det kan være hanen Hugo."),
+    O(5, "Hva lurer du på om stedet der du bor? Tegn det. Fortell hvordan du kan finne svaret.", tegn(330), "Alle spørsmål er gode. Du kan se etter selv, spørre noen som kjenner stedet, eller lete i bøker, kart og på nettet sammen med en voksen."),
+  ] },
+{ navn: "Folkene i gata", ferd: ["sf1-familier"], antall: 0, km: "KM14728", inn: [
+    "Spørreklubben går fra dør til dør med det gamle bildet. «Hvem bor her?» spør Selma hver gang. En **familie** er folk som hører sammen og tar vare på hverandre. I Havnegata er det mange av dem.",
+    { rad: familier().slice(0, 2) },
+    { rad: familier().slice(2) },
+    { rad: familier2().slice(0, 2) },
+    { rad: familier2().slice(2) },
+    "Noen familier er to, og noen er ti. Noen barn har en mor og en far, noen har to mødre eller to fedre, og noen har én voksen. Noen barn bor hos besteforeldre, og noen har to hjem. Noen er født i familien sin, og noen er **adoptert** og har kommet til familien senere.",
+    "Kim bor i **fosterhjem**. Mammaen til Kim er syk og klarer ikke å passe på et barn nå. Berit og Odd passer på Kim. De vekker Kim om morgenen, hjelper til med leksene og vet at Kim liker blåbær på alt. På lørdager besøker Kim mamma.",
+    { feil: "En familie må ha en mor, en far og barn.", rett: "Familier kan se ut på mange måter. Det viktige er at de tar vare på hverandre." },
+    { f: blokka(), t: "Tenk deg at vi kan se rett gjennom veggen i blokka!" },
+    { snakk: "- Hvem spiser middag? Hvor mange tallerkener ser du?\n- Hvem maler veggen rosa? Hvem spiller, og hvem danser?\n- Hvem har fått en ny lillebror? Hvem har vært på butikken?\n- Hvem vanner tomatene?\n- Hvilken dør ville du ha ringt på?", navn: "Let i blokka" },
+    { les: "Kaninen som var på feil sted", tekst: "Mira har to senger, to tannbørster og to par støvler. Det ene er hos mamma i det gule huset. Det andre er hos pappa i det grønne.\n\nMen Mira har bare én Trumf. Trumf er en kanin av stoff, og uten den går det ikke an å sove.\n\nMandag kveld ligger Mira i senga hos mamma. Trumf er borte! «Jeg glemte den hos pappa», sier Mira. Stemmen skjelver litt.\n\nMamma setter seg på sengekanten. «Hva kan vi gjøre?»\n\nMira tenker. «Vi kan ringe.»\n\nFem minutter senere banker det på. Utenfor står pappa i tøfler og regnjakke, og under jakka stikker det fram to lange ører.\n\nNeste dag tegner Mira ei liste til hver av dørene. Øverst på begge listene er det en kanin.", f: kaninscene() },
+    { tenk: "Hva var vanskelig for Mira? Hva gjorde Mira, og hva gjorde de voksne?", svar: "Mira savnet kaninen. Mira sa det til mamma og fant på å ringe. Mamma hørte etter, og pappa kom med kaninen. Etterpå laget Mira ei liste, så det blir lettere neste gang." },
+  ], oppg: [
+    O(1, "Hvem bor sammen? Trekk strek.", kobl([[hd("leo"), hdr(["berit", "odd"])], [hd("una"), hd("far")], [hd("kim"), hdr(["mams", "mamma2"])], [hd("ella"), hd("ahkku")]], [1, 3, 0, 2], { h: 116, vb: 200, hb: 300 }), "Leo og far. Una og áhkku. Kim og Berit og Odd. Ella og de to mødrene."),
+    O(2, "Hvor mange er de? Tell, og skriv tallet i ruta.", tell([["far", "leo"], ["mor", "yasmin", "omar", "adam", "omarfar"], ["mams", "ella", "mamma2"], ["berit", "kim", "odd"]]), "2, 5, 3 og 3"),
+    O(2, "Tegn familien din. Du bestemmer hvem som skal være med. Fortell om dem.", tegn(380), "Alle svar er riktige. Noen tegner to, og noen tegner mange. Noen vil ha med dyr også."),
+    O(3, "Stemmer det? Sett kryss for ja eller nei.", jaNei([[hd("mira"), "Et barn kan ha to hjem."], [hd("leo"), "To kan være en familie."], [hd("arne"), "Alle i en familie er like."], [hd("una"), "Noen bor hos bestemor."]]), "Ja, ja, nei, ja"),
+    O(4, "Se på den åpne blokka igjen. Finn tre som gjør noe for noen andre.", "", "For eksempel: En leser høyt for Ella. Bestemora til Linh lager mat. Faren til Linh har båret hjem varer. Mora holder babyen. Faren til Omar kommer med gryta."),
+    O(5, "Mira skal bo en uke hos pappa. Hva er viktigst å huske? Sett ring rundt tre ting, og fortell hvorfor du valgte dem.", bilder([() => G(0, 40, 1.1, kanin()), "🪥", "📚", "🧦", "⚽", "🔦"], { h: 170 }), "Det finnes mange gode svar. Det viktigste er at du kan si hvorfor. Trumf bør nok være med!"),
+  ] },
+{ navn: "Mormor, farfar og tante", km: "KM14728", inn: [
+    "Una sier **áhkku**. Linh sier **bà**. Selma sier **mormor**. Alle tre snakker om ei bestemor. Áhkku er samisk, og bà er vietnamesisk.",
+    "På norsk kan vi høre på ordet hvem det er. Mora til mor er **mor-mor**. Faren til mor er **mor-far**. Ordene er som vogner på et tog.",
+    { f: ordtog(), t: "Hekt sammen to vogner, og les ordet." },
+    "Flere i slekta har egne navn:\n- **Tante** er søstera til mor eller far.\n- **Onkel** er broren til mor eller far.\n- **Fetter** er sønnen til en tante eller onkel.\n- **Kusine** er dattera til en tante eller onkel.",
+    { f: slektstre(), t: "Slektstreet til Mira. De eldste står øverst, og de yngste står nederst." },
+    { eks: "Hvem er faren til pappaen til Mira?", los: ["Finn pappa i treet.", "Følg streken oppover.", "Der står farmor og farfar. Faren til pappa er **farfar**."] },
+    { visste: "På nordsamisk har tantene flere navn. Storesøstera til mor heter **goaski**, lillesøstera til mor heter **muoŧŧá**, og søstera til far heter **siessá**." },
+    "Noen vil ha med stemor, fosterforeldre eller en god nabo i treet sitt. Kim tegner to trær: ett med mamma og mormor, og ett med Berit og Odd.",
+    { gjor: "Finn fram bilder av folk i slekta. Bla sammen, og si navnet og hva de er for deg: «Dette er Roar. Han er morfaren min.» Hvem er eldst? Hvem ligner på deg?", navn: "Bla i bilder" },
+  ], oppg: [
+    O(1, "Hvem er eldst? Sett ring.", bilder([hd("mkusine"), hd("mira"), hd("mfarmor"), hd("mpappa")], { h: 170 }), "Farmor, nummer tre"),
+    O(2, "Hva kaller vi dem? Trekk strek.", kobl([["mora til far", "onkel"], ["broren til mor", "morfar"], ["faren til mor", "farmor"], ["søstera til far", "tante"]], [2, 0, 1, 3], { h: 92, s: 38 }), "Mora til far er farmor. Broren til mor er onkel. Faren til mor er morfar. Søstera til far er tante."),
+    O(3, "Noen navn er blitt borte i treet til Mira. Hva skal stå i de tomme rutene? Si det, eller skriv det.", slektstre({ skjul: ["morfar", "farmor", "tante", "kusine"] }), "Øverst: morfar og farmor. I midten: tante. Nederst: kusine."),
+    O(4, "To gåter fra Mira:\n- Hun er dattera til mormor, og hun er mora mi. Hvem er hun?\n- Han er sønnen til farfar, men han er ikke pappaen min. Hvem er han?", "", "Mamma, og onkel"),
+    O(4, "Tegn eller lim inn bilder av dem du vil ha i ditt tre. Skriv navn under, sammen med en voksen.", tomtTre(), "Treet ditt er ditt. Det er ikke farlig om noen ruter står tomme, eller om du trenger flere."),
+    O(5, "Mira og en gutt har samme mormor, men de er ikke søsken. Hva er gutten til Mira? Bruk treet hvis du vil.", "", "Han er fetteren til Mira. Mammaen til Mira og foreldrene hans er søsken."),
+  ] },
+  ],
+  sam: ["**Spørreord** hjelper deg å spørre: hvem, hva, hvor, når, hvordan og hvorfor.", "Du kan finne svar ved å se, spørre, lete og prøve.", "En **familie** er folk som tar vare på hverandre. Familier er forskjellige.", "Mormor er mora til mor. Farfar er faren til far.", "**Gåten:** Det gamle bildet er tatt foran naustet i Havna. Men hvem er på det?"] }
+]; });
+Object.assign(BOKER["samfunn-1"], { v, O });
 }

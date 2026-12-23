@@ -51,14 +51,16 @@ function bokTekst(s) {
   }).join("");
 }
 const bokFigur = (f, t, kl = "") => f ? `<figure class="b-fig ${kl}">${f}${t ? `<figcaption>${T(t)}</figcaption>` : ""}</figure>` : "";
+// Figuren i en boks: ved siden av teksten, men brede figurer og tabeller får hele bredden under den
+const bokSide = (x, t) => { const m = /^\s*<svg[^>]*viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/.exec(x.f || ""), bred = x.bred ?? (!m || m[1] / m[2] > 1.7); return x.f && !bred ? bokFigur(x.f, "", "side") + bokTekst(t) : bokTekst(t) + bokFigur(x.f); };
 const boksB = (kl, tittel, inni) => `<aside class="b-boks ${kl}">${tittel ? `<h5>${T(tittel)}</h5>` : ""}${inni}</aside>`;
 const BLOKKER = {
   regel: x => boksB("b-regel", x.navn || "Husk", bokTekst(x.regel) + bokFigur(x.f)),
   eks: (x, c) => boksB("b-eks", x.navn || `Eksempel ${++c.eks}`, `<div class="b-sp">${bokTekst(x.eks)}</div>${bokFigur(x.f)}${[].concat(x.los || []).length ? `<ol class="b-los">${[].concat(x.los).map(s => typeof s === "string" ? { t: s } : s).map(s => `<li>${bokTekst(s.t)}${bokFigur(s.f)}</li>`).join("")}</ol>` : ""}`),
   feil: x => boksB("b-feil", x.navn || "En vanlig feil", x.rett ? `<div class="b-gal"><i aria-hidden="true">✗</i><div>${bokTekst(x.feil)}</div></div><div class="b-rett"><i aria-hidden="true">✓</i><div>${bokTekst(x.rett)}</div></div>` + bokFigur(x.f) : bokTekst(x.feil) + bokFigur(x.f)),
-  visste: x => boksB("b-visste", x.navn || "Visste du?", bokFigur(x.f, "", "side") + bokTekst(x.visste)),
-  gjor: x => boksB("b-gjor", x.navn || "Prøv selv", bokFigur(x.f, "", "side") + bokTekst(x.gjor)),
-  snakk: x => boksB("b-gjor", x.navn || "Snakk sammen", bokFigur(x.f, "", "side") + bokTekst(x.snakk)),
+  visste: x => boksB("b-visste", x.navn || "Visste du?", bokSide(x, x.visste)),
+  gjor: x => boksB("b-gjor", x.navn || "Prøv selv", bokSide(x, x.gjor)),
+  snakk: x => boksB("b-gjor", x.navn || "Snakk sammen", bokSide(x, x.snakk)),
   rad: x => `<figure class="b-rad" style="--n:${x.rad.length}"><div>${x.rad.map(y => `<div>${y.f || y}${y.t ? `<p>${T(y.t)}</p>` : ""}</div>`).join("")}</div>${x.t ? `<figcaption>${T(x.t)}</figcaption>` : ""}</figure>`,
   sim: x => bokFigur(typeof document === "undefined" ? simTegn(x.sim, { ...SIM[x.sim].start, ...(x.o || {}) }, x.tid || 0) + (x.les === false ? "" : `<div class="b-simles">${simLes(x.sim, { ...SIM[x.sim].start, ...(x.o || {}) }, x.tid || 0)}</div>`) : F.sim(x.sim, x.o || {}, { stille: true, ...(x.valg || {}) }), x.t),
   tenk: (x, c) => { const n = c.nr(); c.svar(n, x.svar ? T(x.svar) : ""); return `<div class="b-tenk"><b class="b-nr">${n}</b><div>${bokTekst(x.tenk)}${bokFigur(x.f)}${x.linjer ? pLinjer(x.linjer) : ""}</div></div>`; },
@@ -102,7 +104,7 @@ function bokKapittel(b, i) {
       if (egne.length + auto.length) { alle.push([g, egne.concat(auto)]); if (lek) opg += `<div class="b-grad g${g}">${gradTittel(g, stil)}<ol class="b-opgl">${egne.concat(auto).map(o => bokOppgave(o, c)).join("")}</ol></div>`; }
     }
     svar.push({ navn: `${i + 1}${bok} ${d.navn}`, l: denne });
-    return `<section class="b-del" id="${id}"><h3><span>${i + 1}${bok}</span> ${T(d.navn)}</h3>${inn}${opg = lek ? opg : bokSpalter(alle, stil, c), opg ? `<div class="b-oppgaver"><h4 class="b-opgtittel">Oppgaver til ${i + 1}${bok}</h4>${stil === "lek" ? `<p class="p-hint">Sett ring rundt svaret når det er flere å velge mellom.</p>` : ""}${opg}</div>` : ""}</section>`;
+    return `<section class="b-del" id="${id}"><h3><span>${i + 1}${bok}</span> ${T(d.navn)}</h3>${inn}${opg = lek ? opg : bokSpalter(alle, stil, c), opg ? `<div class="b-oppgaver"><h4 class="b-opgtittel"><span>Oppgaver til ${i + 1}${bok}</span></h4>${stil === "lek" ? `<p class="p-hint">Sett ring rundt svaret når det er flere å velge mellom.</p>` : ""}${opg}</div>` : ""}</section>`;
   }).join("");
   denne = [];
   const h = `<section class="b-kap" id="${b.id}-${i + 1}" style="page:kap${i + 1}"><header class="b-kaph"><p class="b-kapnr">Kapittel ${i + 1}</p><h2>${T(K.navn)}</h2>${K.f ? `<div class="b-kapf">${K.f}</div>` : ""}${K.laer && K.laer.length ? `<div class="b-laer"><h5>Dette skal du lære</h5><ul>${K.laer.map(x => `<li>${T(x)}</li>`).join("")}</ul></div>` : ""}</header>${(K.inn || []).map(x => bokBlokk(x, c)).join("")}${deler}${K.sam && K.sam.length ? `<section class="b-sam"><h3>Sammendrag</h3><ul>${K.sam.map(x => `<li>${T(x)}</li>`).join("")}</ul></section>` : ""}</section>`;

@@ -18,7 +18,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       D`Noen produkter dukker opp så ofte at det er verdt å kjenne dem utenat. Det gjelder særlig når de to parentesene er nesten like. Er sidene $a+b$ begge to, blir figuren et kvadrat, og de to rektanglene i midten blir like store:`,
       { rad: [
         { f: felt([2.7, 1.2], [2.7, 1.2], ["a²", "ab", "ab", "b²"], { navnB: ["a", "b"], navnH: ["a", "b"], k: 42 }), t: D`$(a+b)^2=a^2+2ab+b^2$` },
-        { f: F.svg(210, 208, `<rect x="40" y="28" width="164" height="164" fill="${FARGE.gul}" fill-opacity=".25" stroke="${FARGE.ink}" stroke-width="2.2"/><rect x="40" y="28" width="112" height="112" fill="${FARGE.bla}" fill-opacity=".4" stroke="${FARGE.ink}" stroke-width="2.2"/><rect x="152" y="140" width="52" height="52" fill="${FARGE.turkis}" fill-opacity=".5" stroke="${FARGE.ink}" stroke-width="2.2"/>` + F.tx(96, 90, "(a − b)²", { s: 18 }) + F.tx(178, 90, "b", { s: 16 }) + F.tx(178, 171, "b²", { s: 16 }) + F.tx(96, 171, "b", { s: 16 }) + F.tx(122, 20, "a", { s: 17, f: "rod" }) + F.tx(28, 116, "a", { s: 17, f: "gronn" }), { alt: "Kvadrat med side a der to striper med bredde b er tatt bort", maks: 250 }), t: D`$(a-b)^2=a^2-2ab+b^2$` }], t: D`Til høyre er hele kvadratet $a^2$. Vi tar bort to striper med arealet $ab$. Da har vi trukket fra hjørnet $b^2$ to ganger, og må legge det til igjen én gang.` },
+        { f: F.svg(210, 214, `<rect x="40" y="28" width="164" height="164" fill="${FARGE.gul}" fill-opacity=".25" stroke="${FARGE.ink}" stroke-width="2.2"/><rect x="40" y="28" width="112" height="112" fill="${FARGE.bla}" fill-opacity=".4" stroke="${FARGE.ink}" stroke-width="2.2"/><rect x="152" y="140" width="52" height="52" fill="${FARGE.turkis}" fill-opacity=".5" stroke="${FARGE.ink}" stroke-width="2.2"/>` + F.tx(96, 90, "(a − b)²", { s: 18 }) + F.tx(178, 89, "b(a − b)", { s: 11.5 }) + F.tx(178, 171, "b²", { s: 16 }) + F.tx(96, 171, "b(a − b)", { s: 16 }) + F.tx(122, 20, "a", { s: 17, f: "rod" }) + F.tx(28, 116, "a", { s: 17, f: "gronn" }) + F.tx(96, 209, "a − b", { s: 16, f: "rod" }) + F.tx(178, 209, "b", { s: 16, f: "rod" }), { alt: "Kvadrat med side a der to striper med bredde b er tatt bort", maks: 250 }), t: D`$(a-b)^2=a^2-2ab+b^2$` }], t: D`Til høyre er hele kvadratet $a^2$. Vi tar bort to striper med arealet $ab$, én til høyre og én nederst. Da har vi trukket fra hjørnet $b^2$ to ganger, og må legge det til igjen én gang.` },
       D`Den tredje setningen handler om $(a+b)(a-b)$. Ganger vi ut, får vi $a^2-ab+ab-b^2$. De to midterste leddene opphever hverandre, og det blir bare to ledd igjen. Også den kan vi se:`,
       { f: F.svg(460, 200, `<path d="M20 30H170V130H120V180H20Z" fill="${FARGE.bla}" fill-opacity=".3" stroke="${FARGE.ink}" stroke-width="2.2"/><rect x="120" y="130" width="50" height="50" fill="none" stroke="${FARGE.graa}" stroke-width="1.8" stroke-dasharray="5 5"/>` + F.linje(20, 130, 120, 130, { stiplet: true, f: "rod", b: 2.4 }) + F.tx(95, 22, "a", { s: 17, f: "rod" }) + F.tx(12, 106, "a", { s: 17, f: "gronn", a: "end" }) + F.tx(145, 161, "b²", { s: 16, f: "graa" }) + F.tx(184, 161, "b", { s: 16 }) + F.tx(95, 86, "1", { s: 18 }) + F.tx(70, 161, "2", { s: 18 }) + F.linje(204, 100, 236, 100, { pil: true, b: 3, f: "rod" }) + `<rect x="256" y="50" width="150" height="100" fill="${FARGE.bla}" fill-opacity=".3" stroke="${FARGE.ink}" stroke-width="2.2"/><rect x="406" y="50" width="50" height="100" fill="${FARGE.bla}" fill-opacity=".5" stroke="${FARGE.ink}" stroke-width="2.2"/>` + F.tx(331, 106, "1", { s: 18 }) + F.tx(431, 106, "2", { s: 18 }) + F.tx(331, 42, "a", { s: 17, f: "rod" }) + F.tx(431, 42, "b", { s: 17, f: "rod" }) + F.tx(248, 106, "", { s: 16 }) + F.tx(356, 176, "a + b bortover, a − b oppover", { s: 15 }), { alt: "Et kvadrat uten et hjørne klippes i to og legges sammen til et rektangel", maks: 520 }), t: D`Fra kvadratet $a^2$ er hjørnet $b^2$ klippet bort. Bit 2 dreies en kvart omgang og legges inntil bit 1. Resultatet er et rektangel med sidene $a+b$ og $a-b$, så $a^2-b^2=(a+b)(a-b)$.`, stor: true },
       { regel: D`$$(a+b)^2=a^2+2ab+b^2$$
@@ -258,7 +258,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         D`Flytt $c$ over og del alt på $a$: $x^2+\frac{b}{a}x=-\frac{c}{a}$.`,
         D`Lag et fullstendig kvadrat. Halvparten av $\frac{b}{a}$ er $\frac{b}{2a}$, så vi legger til $\frac{b^2}{4a^2}$ på begge sider: $\left(x+\frac{b}{2a}\right)^2=\frac{b^2}{4a^2}-\frac{c}{a}$.`,
         D`Sett høyresiden på felles brøkstrek: $\left(x+\frac{b}{2a}\right)^2=\frac{b^2-4ac}{4a^2}$.`,
-        D`Er $b^2-4ac\geq 0$, kan vi ta roten på begge sider: $x+\frac{b}{2a}=\pm\frac{\sqrt{b^2-4ac}}{2a}$.`,
+        D`Er $b^2-4ac\geq 0$, kan vi ta roten på begge sider: $x+\frac{b}{2a}=\pm\frac{\sqrt{b^2-4ac}}{2a}$. ($\sqrt{4a^2}$ er $2a$ når $a$ er positiv, og $-2a$ når $a$ er negativ. Tegnet $\pm$ dekker begge.)`,
         D`Trekk fra $\frac{b}{2a}$ og sett på felles brøkstrek. Da står formelen der.`] },
       { regel: D`$$ax^2+bx+c=0\quad\Leftrightarrow\quad x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$
 
@@ -466,7 +466,9 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { grad: 5, sp: D`Lag en ulikhet som har løsningen $x<-1$ eller $x\geq 5$. Forklar hvordan du tenkte.`, linjer: 3, svar: D`For eksempel $\frac{x-5}{x+1}\geq 0$. Fortegnet skifter i $-1$ og 5. Faktoren $x+1$ må stå i nevneren, for da er $-1$ ikke med.` }
     ] },
   { navn: "Test deg selv", km: "KM12755 KM12759", inn: [
-      D`I dette kapitlet møtes algebra og grafer. Nesten hver oppgave kan løses på to måter: ved regning og ved å lese av en graf. Bruk den ene til å kontrollere den andre. En graftegner er perfekt til det, og en skisse for hånd holder ofte.`,
+      D`I dette kapitlet møtes algebra og grafer. Nesten hver oppgave kan løses på to måter: ved regning og ved å lese av en graf. Bruk den ene til å kontrollere den andre. En graftegner er perfekt til det, og en skisse for hånd holder ofte.
+
+      Likninger og ulikheter henger også sammen: Løsningene av likningen er grensene i ulikheten. Står $x$ i en nevner, er tallene som gjør nevneren null, også grenser. Har du løst den første deloppgaven, er mesteparten av den neste ofte gjort. Les derfor hele oppgaven før du begynner.`,
       { tab: [["Spørsmål", "På grafen", "Ved regning"], [D`$f(x)=0$`, D`Der grafen treffer $x$-aksen`, "Faktoriser eller bruk abc-formelen"], [D`$f(x)>0$`, D`Der grafen er over $x$-aksen`, "Fortegnslinje"], [D`$f(x)=g(x)$`, "Der grafene krysser hverandre", "Samle på én side og løs likningen"], [D`$f(x)<g(x)$`, D`Der $f$ ligger under $g$`, D`Fortegnslinje for $f(x)-g(x)$`]], t: "To måter å svare på det samme spørsmålet" },
       { eks: D`Funksjonene $f(x)=x^2-3x$ og $g(x)=2x+6$ er gitt. Løs $f(x)=g(x)$ og $f(x)<g(x)$, og vis svarene på en graf.`, navn: "Likning og ulikhet i samme figur", los: [
         D`$x^2-3x=2x+6$ gir $x^2-5x-6=0$, altså $(x+1)(x-6)=0$. Grafene krysser hverandre når $x=-1$ og $x=6$.`,
@@ -488,9 +490,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
 
       Finn ut hvilken av dem som er *din* feil. De fleste har én eller to som går igjen. Når du vet hvilke, kan du sjekke akkurat dem på en prøve.
 
-      Er du usikker på om en ulikhet er riktig løst, er det enkelt å kontrollere: Velg ett tall fra hvert område på fortegnslinja, og sett det inn i den opprinnelige ulikheten. Med tre områder trenger du tre tall. Det tar under ett minutt, og det fanger opp både fortegnsfeil og punkter som ikke skulle vært med.
-
-      Husk også at oppgaver som blander likninger og ulikheter, nesten alltid henger sammen: Løsningene av likningen er grensene i ulikheten. Har du løst den første deloppgaven, er mesteparten av den neste gjort. Les derfor hele oppgaven før du begynner.`
+      En ulikhet er lett å kontrollere: Velg ett tall fra hvert område på fortegnslinja, og sett det inn i den opprinnelige ulikheten. Med tre områder trenger du tre tall. Det tar under ett minutt, og det fanger opp de fleste fortegnsfeil. Prøv også grensene selv: Skal de være med, eller gjør de nevneren null?`
     ], oppg: [
       { grad: 1, sp: UTEN + D`Løs likningssettet $y=3x-5$ og $x+y=7$.`, svar: D`$x+3x-5=7$ gir $x=3$ og $y=4$.` },
       { grad: 1, sp: UTEN + D`Løs ulikheten $5-2x>11$.`, svar: D`$-2x>6$, så $x<-3$.` },
@@ -592,7 +592,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       D`Setningen binder sammen to ting vi har sett hver for seg. Et nullpunkt gir en faktor, og en faktor gir et nullpunkt. Det er nøkkelen til likninger av tredje grad.
 
       ### Å løse en tredjegradslikning
-      Vi må finne den første løsningen selv. Heldigvis er det få kandidater. Er alle tallene i $x^3+bx^2+cx+d=0$ hele, og er $n$ en heltallig løsning, så er $n^3+bn^2+cn=-d$. Venstresiden har $n$ som faktor. Altså må $n$ **gå opp i konstantleddet** $d$.
+      Vi må finne den første løsningen selv. Heldigvis er det få kandidater. Er alle tallene i $x^3+bx^2+cx+d=0$ hele, og er $n$ en heltallig løsning, så er $n^3+bn^2+cn=-d$. Venstresiden har $n$ som faktor. Altså må $n$ **gå opp i konstantleddet** $d$. Det samme gjelder om det står et helt tall foran $x^3$, for også da har alle leddene til venstre $n$ som faktor.
 
       Oppskriften blir: Prøv tallene som går opp i konstantleddet, de minste først. Når ett av dem gir null, deler du bort faktoren og løser andregradslikningen som er igjen. Gir ingen av dem null, har likningen ingen heltallige løsninger. Da må du bruke digitale verktøy, for løsninger finnes det likevel.`,
       { eks: D`Løs likningen $x^3-7x+6=0$.`, los: [

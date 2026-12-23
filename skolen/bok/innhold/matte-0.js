@@ -159,7 +159,7 @@ const fat = (opp = "", b = 90) => E(0, 14, b, b * .28, "#fff") + E(0, 10, b * .7
 const kjeks = () => C(0, 0, 30, "#e0ad68") + [[-12, -10], [10, -14], [14, 8], [-8, 12], [0, 0]].map(q => C(...q, 4, "#6d4324", 0)).join("");
 const barn = ["leo", "mira", "omar", "una"], Per = (n, x, y, s = 1, o = {}, g = {}) => G(x, y, s, n === "selma" ? Selma(o) : n === "tora" ? tora(o) : person(n, o), g);
 // Frakken ved siden av teksten: har knapper sitter på, ny skal fargelegges
-const frakkfig = (har, ny = 0) => fig(470, 620, G(235, 8, 1, frakk(har, ny)), `Frakken til kaptein Tora med ${har} gule knapper${ny ? ` og ${ny} å fargelegge` : ""}`, 330);
+const frakkfig = (har, ny = 0) => ark(470, 620, G(235, 8, 1, frakk(har, ny)), `Frakken til kaptein Tora med ${har} gule knapper${ny ? ` og ${ny} å fargelegge` : ""}`, 290);
 const kryss = (x, y, s = 14, f = "#2f9e5b") => `<path d="M${x - s} ${y}L${x - s * .3} ${y + s * .7}L${x + s} ${y - s * .8}" fill="none" stroke="${f}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
 const nr = (x, y, n, { r = 17, f = "#1f7a45" } = {}) => C(x, y, r, f, 0) + TX(x, y + r * .42, n, { s: r * 1.2, f: "#fff" });
 
@@ -174,23 +174,23 @@ bok("matte-0", {
     "antall": "Hvor mange det er av noe.",
     "flest": "Flere enn alle de andre.",
     "færrest": "Færre enn alle de andre.",
-    "like mange": "Akkurat det samme antallet. Alle får en makker, og ingen blir til overs.",
+    "like mange": "Det samme antallet. Alle får en makker.",
     "null": "Ingen. Tallet 0.",
     "sirkel": "En helt rund form uten hjørner.",
     "trekant": "En form med tre hjørner og tre sider.",
-    "kvadrat": "En firkant med fire like lange sider og fire rette hjørner, som en rute.",
-    "rektangel": "En firkant med fire rette hjørner. Ofte er to sider lange og to korte, som på en dør.",
+    "kvadrat": "En firkant med like lange sider og rette hjørner.",
+    "rektangel": "En firkant med fire rette hjørner, som en dør.",
     "hjørne": "Stedet der to sider møtes. Der kan du kjenne en spiss.",
-    "mønster": "Noe som gjentar seg på samme måte, om og om igjen.",
+    "mønster": "Noe som gjentar seg, om og om igjen.",
     "sortere": "Å legge sammen det som er likt på én måte.",
     "måle": "Å finne ut hvor langt, høyt eller tungt noe er.",
     "pluss": "Tegnet +. Noen kommer til.",
     "minus": "Tegnet −. Noen går, eller noe blir borte.",
-    "tellestreker": "Én strek for hver ting du teller. Den femte streken går på tvers."
+    "tellestreker": "Én strek for hver ting du teller."
   }
 }, () => {
-const { FF, FA, fa, oyne, smil, rk, seq, form, knapp, tomknapp, tora, frakk, tia, ihode, Selma, Svann, lueknapp, krabbe, skjell, sjostj, blekk, kylling, marih, eple, bolle, ballong, stein, ball, botte, boye, anker, egg, terning, domino, haand, hender, streker, ramme, gr, strodd, ringe, celler, strek, rader, paarad, hel, vind, tang, bobler, vest, kurv, reir, fat, kjeks, Per, frakkfig, kryss, nr } = v();
-const { S, P, C, E, R, G, TX, fig, person, FOLK, hode, scene, ark, bg, bolge, brygge, sol, sky, tre, gran, hus, blokk, baat, maake, fisk, hane, katt } = FF, HV = "#fff";
+const { FF, FA, fa, oye, oyne, smil, kinn, rk, seq, HJ, hj, form, knapp, tomknapp, TORA, skipslue, tora, frakk, tia, VX, VY, HODER, ihode, Shode, Selma, Svann, lueknapp, krabbe, skjell, sjostj, blekk, kylling, marih, sommerf, rev, bjorn, hare, ekorn, ugle, pinnsv, elg, slange, and, eple, paere, gulrot, jordb, bolle, ballong, gave, flagg, stovel, sokk, vott, stein, fjaer, ball, kloss, botte, koffert, kopp, tallerken, paraply, lykt, boye, anker, egg, stjerne, hjerte, lys, seng, bil, regn, maane, TERN, terning, domino, haand, hender, streker, ramme, klosser, taarn, ta, SIF, siffer, sif, gr, strodd, ringe, celler, strek, rader, paarad, hel, tall, vind, tang, bobler, vest, kurv, reir, fat, kjeks, barn, Per, frakkfig, kryss, nr } = v();
+const { S, LF, P, C, E, R, G, lem, TX, fig, klipp, person, FOLK, hode, scene, ark, bg, sjo, bolge, brygge, sol, is, sky, tre, gran, hus, blokk, baat, maake, fisk, hane, katt, hund, sau, geit, mus, blomst, sopp, troll } = FF, HV = "#fff";
 
 /* ---------- Bildene i kapittel 1 ---------- */
 const havna = () => scene(1000, 600, bg(1000, 600, "#cdeaf7", "#8fc47a", 330) + G(900, 90, .9, sol()) + G(180, 80, 1.1, sky()) + G(80, 334, .7, hus()) + G(200, 334, .62, hus({ farge: "#ffd98a" })) + `<rect y="352" width="1000" height="250" fill="#5fb3d9"/>` + P("M0 352H1000", "none", 2.4) + bolge(30, 388, 120) + G(640, 470, .92, tia()) + bolge(500, 560, 300) + brygge(-10, 500, 460, 110) + Per("tora", 80, 502, 1.18, { knapper: 10, h: [58, -170] }) + Per("leo", 178, 502, 1, { munn: "ler" }) + Per("mira", 252, 502, 1) + Per("omar", 330, 502, 1) + Per("una", 408, 502, 1, { munn: "ler", h: [44, -92] }) + G(530, 566, .8, Svann({ uten: true, munn: "ler" })) + G(330, 180, .6, maake()), "Brygga: kaptein Tora i blå frakk med ti knapper, fire barn, selen Selma og båten Tia");
@@ -199,33 +199,33 @@ const vindbilde = () => scene(1000, 520, bg(1000, 520, "#d6e6f0", 0) + `<rect y=
 const hvemmed = () => ark(1000, 300, ["una", "leo", "mira", "omar", "selma"].map((n, i) => Per(n, 110 + i * 195, 236, i === 4 ? .98 : 1.05, i === 0 ? { munn: "ler" } : i === 4 ? { hale: false } : {}) + nr(110 + i * 195, 272, i + 1, { r: 22 })).join(""), "Fem på rad med tallene 1 til 5 under");
 const letebilde = () => { const r = tilfeldig(4); let u = bg(1000, 1310, "#cdeaf7", "#8fc47a", 330) + G(880, 90, .95, sol()) + G(140, 80, 1.1, sky()) + G(420, 130, .9, sky()) + G(660, 62, .8, sky());
   u += G(120, 336, 1, hus()) + G(275, 336, .9, hus({ farge: "#ffd98a", tak: "#7a4b3a" })) + G(420, 336, .95, blokk({ et: 3 })) + G(560, 336, .85, hus({ farge: "#7db46c" })) + G(700, 336, .6, tre()) + G(780, 336, .62, gran()) + G(900, 336, .8, hus({ farge: "#fff6e5", tak: "#d8432a" })) + G(556, 246, .42, hane());
-  u += `<rect y="430" width="1000" height="960" fill="#6cbde0"/><rect y="690" width="1000" height="690" fill="#4fa3cc"/>`; const over = u; u = `<path d="M0 1260C200 1220 420 1290 640 1250S900 1230 1000 1262V1390H0Z" fill="#ecd6a2" stroke="${S}" stroke-width="2.6"/>`; const bunn = u; u = over + bolge(560, 470, 140) + bolge(760, 520, 180) + G(690, 560, .62, baat()) + G(890, 610, .5, baat("#3f7fd0"));
+  u += `<rect y="430" width="1000" height="960" fill="#6cbde0"/><rect y="690" width="1000" height="690" fill="#4fa3cc"/>`; const over = u; u = `<path d="M0 1180C200 1140 420 1210 640 1170S900 1150 1000 1182V1390H0Z" fill="#ecd6a2" stroke="${S}" stroke-width="2.6"/>`; const bunn = u; u = over + bolge(560, 470, 140) + bolge(760, 520, 180) + G(690, 560, .62, baat()) + G(890, 610, .5, baat("#3f7fd0"));
   u += brygge(-10, 560, 560, 130) + Per("tora", 70, 562, 1.02, { munn: "o", h: [60, -140] }) + Per("leo", 168, 562, .95, { munn: "ler", h: [46, -130] }) + Per("mira", 256, 562, .95, { h: [42, -30] }) + Per("omar", 350, 562, .95) + Per("una", 446, 562, .95, { munn: "ler", h: [50, -84] }) + G(590, 706, .85, Svann({ munn: "ler" }));
   u += [[250, 205, 1], [505, 60, 1], [760, 200, 1], [610, 380, 0], [845, 420, 1]].map(([x, y, a]) => G(x, y, .52, maake(a ? {} : { vinge: "ned" }))).join("");
   const vannet = u; u = bunn + [[120, 790, 0], [300, 860, 1], [560, 830, 0], [820, 800, 1], [180, 980, 1], [450, 960, 0], [880, 940, 0], [640, 1010, 1]].map(([x, y, a], i) => G(x, y, 1.25, fisk("#ff9a4a"), { speil: !!a })).join("");
-  u += P("M925 700V1180", "none", 4, 'stroke-dasharray="10 7"') + G(925, 1220, 1.1, anker()) + [[60, 1290, 120], [330, 1290, 90], [560, 1275, 130], [780, 1280, 100], [965, 1300, 90]].map(([x, y, h]) => G(x, y, 1, tang(h))).join("") + bobler(300, 830) + bobler(840, 770) + bobler(470, 930);
-  u += [[105, 1175, .8], [470, 1215, .8], [720, 1190, .75], [230, 1270, .8], [600, 1345, .75], [400, 1110, .75], [875, 1330, .8]].map(([x, y, s], i) => G(x, y, s, krabbe(i % 2 ? "#e8503c" : "#d9702b")) + (i === 5 ? G(x + 31, y - 36, .5, knapp()) : "")).join("") + P("M340 1140C360 1110 440 1110 470 1144C430 1160 370 1158 340 1140Z", "#9aa3b5");
-  u += [[160, 1335], [330, 1350], [500, 1300], [690, 1300], [820, 1365], [950, 1345]].map(([x, y], i) => G(x, y, .68, sjostj(i % 2 ? "#f0913a" : "#ff8fb3"), { snu: i * 17 })).join("");
-  u += [[40, 1350], [95, 1370], [250, 1365], [420, 1365], [540, 1372], [650, 1290], [745, 1350], [900, 1290], [560, 1310]].map(([x, y], i) => G(x, y, .5, skjell(["#ffb3a0", "#fff6e5", "#cbb7ea"][i % 3]))).join(""); u = vannet + G(0, -78, 1, u);
+  u += P("M925 700V1125", "none", 4, 'stroke-dasharray="10 7"') + G(925, 1165, 1.1, anker()) + [[22, 1225, 120], [320, 1215, 90], [600, 1205, 130], [780, 1190, 100], [968, 1240, 90]].map(([x, y, h]) => G(x, y, 1, tang(h))).join("") + bobler(300, 830) + bobler(840, 770) + bobler(470, 930);
+  u += [[115, 1222, .8], [500, 1232, .8], [715, 1212, .75], [235, 1285, .8], [600, 1345, .75], [430, 1145, .75], [875, 1335, .8]].map(([x, y, s], i) => G(x, y, s, krabbe(i % 2 ? "#e8503c" : "#d9702b")) + (i === 5 ? G(x + 31, y - 34, .36, knapp("gull", { w: 4 })) : "")).join("") + P("M368 1178C376 1140 484 1138 496 1180C470 1192 400 1192 368 1178Z", "#9aa3b5");
+  u += [[160, 1340], [330, 1350], [480, 1306], [690, 1290], [800, 1262], [955, 1345]].map(([x, y], i) => G(x, y, .68, sjostj(i % 2 ? "#f0913a" : "#ff8fb3"), { snu: i * 17 })).join("");
+  u += [[40, 1350], [95, 1292], [250, 1365], [400, 1290], [515, 1366], [645, 1252], [745, 1350], [872, 1232], [395, 1368]].map(([x, y], i) => G(x, y, .5, skjell(["#ffb3a0", "#fff6e5", "#cbb7ea"][i % 3]))).join(""); u = vannet + G(0, -78, 1, u);
   return hel(scene(1000, 1310, u, "Letebilde: brygga over vannet, og fisker, krabber, skjell og sjøstjerner under vannet")); };
 
 /* ---------- Kapittel 1 ---------- */
 return [{ navn: "Vinden tar knappene", f: havna(), laer: ["å telle til fem, og så helt til ti", "å se hvor mange det er uten å telle", "å telle ting som ligger hulter til bulter", "å hente akkurat så mange som noen ber om"], inn: [
   "Dette er kaptein Tora. Hun har en båt som heter Tia, og en lang, blå frakk. På frakken sitter det **ti** blanke knapper. Pek på dem på bildet, og tell sammen.",
-  { les: "Da vinden kom", f: vindbilde(), tekst: "Leo, Mira, Omar og Una skal på tur med Tia. Selma skal også være med. Selma er en sel, og Selma er *alltid* med.\n\nDa kommer vinden. Den suser rundt hushjørnet og hopper ut på brygga. Den river og sliter i frakken. Pling! Pling! Pling!\n\nDer flyr knappene! Én til himmels. Én mot fjellet. Én rett forbi nebbet på en måke.\n\n«Knappene mine!» roper kaptein Tora. «Nå blir jeg kald på magen!»\n\n«Hvor mange er borte?» spør Mira.\n\n«Alle ti,» sier kapteinen.\n\n«Ti?» sier Selma. «Er det flere enn mange?»" },
+  { les: "Da vinden kom", f: vindbilde(), tekst: "Leo, Mira, Omar og Una skal på tur med Tia. Selma er en sel, og Selma er *alltid* med.\n\nDa kommer vinden. Den suser rundt hushjørnet og river og sliter i frakken. Pling! Pling! Pling!\n\nDer flyr knappene! Én til himmels. Én mot fjellet. Én rett forbi nebbet på en måke.\n\n«Knappene mine!» roper kaptein Tora. «Nå blir jeg kald på magen!»\n\n«Hvor mange er borte?» spør Mira.\n\n«Alle ti,» sier kapteinen.\n\n«Ti?» sier Selma. «Er det flere enn mange?»" },
   { snakk: "Er ti mye? Hva med ti riskorn? Ti boller? Ti elefanter på kjøkkenet?" },
-  { f: fig(470, 620, G(235, 8, 1, frakk(0)), "Frakken uten knapper", 330), side: true },
-  "Nå skal dere hjelpe til å lete. I slutten av hvert kapittel er det et stort letebilde. Der har knappene gjemt seg.",
-  { regel: "Kapteinens knapper er **runde** og **gule**, og de har **fire hull**.", navn: "Slik ser de ut", f: fig(400, 130, [0, 1, 2].map(i => G(75 + i * 125, 65, 1.7, knapp(), { snu: i * 25 })).join(""), "Tre gule knapper", 300) },
+  { f: ark(470, 620, G(235, 8, 1, frakk(0)), "Frakken uten knapper", 330), side: true },
+  "Nå skal dere hjelpe til å lete. På slutten av hvert kapittel er det et stort letebilde. Der har knappene gjemt seg.",
+  { regel: "Kapteinens knapper er **runde** og **gule**, og de har **fire hull**.", navn: "Slik ser de ut", f: ark(400, 130, [0, 1, 2].map(i => G(75 + i * 125, 65, 1.7, knapp(), { snu: i * 25 })).join(""), "Tre gule knapper", 300) },
   "Når dere finner en knapp, fargelegger dere den på frakken. Så ser dere hvor mange dere har, og hvor mange som mangler."
 ], del: [
   { navn: "Én, to, tre, fire, fem", ferd: ["m0-telle-5"], antall: 0, inn: [
     "«Hvem er med?» roper kapteinen. Una peker og teller høyt.",
     { f: hvemmed(), t: "Pek på én og én, og tell sammen med Una." },
     "Una peker på én, og sier ett tall. Så peker hun på den neste, og sier det neste tallet. Det siste tallet hun sier, er **fem**. Da vet hun at de er fem på tur.",
-    { tenk: "Begynn hos Selma, og tell den andre veien. Hvor mange blir det nå?", svar: "Fem. Det blir like mange samme hvor du begynner." },
-    { feil: "Selma teller bollene: «Én, to, tre, fire, fem, seks!» Men Selma pekte på den største bollen to ganger.", rett: "Hver bolle får ett tall, og bare ett. Her er det **fem** boller.", navn: "Oi, Selma!", f: fig(760, 190, Per("selma", 120, 182, .92, { munn: "nam", h: [84, -52] }) + E(480, 150, 250, 26, "#fff") + [[310, .8], [400, .8], [492, 1.05], [590, .8], [680, .8]].map(([x, s]) => G(x, 126 - (s - .8) * 40, s, bolle())).join(""), "Selma peker på fem boller", 520) },
     { regel: "Pek på én ting. Si ett tall. Det siste tallet du sier, er svaret.", navn: "Slik teller vi" },
+    { tenk: "Begynn hos Selma, og tell den andre veien. Hvor mange blir det nå?", svar: "Fem. Det blir like mange samme hvor du begynner." },
+    { feil: "Selma teller bollene: «Én, to, tre, fire, fem, seks!» Men Selma pekte på den største bollen to ganger.", rett: "Hver bolle får ett tall, og bare ett. Her er det **fem** boller.", navn: "Oi, Selma!", f: ark(760, 190, Per("selma", 120, 182, .92, { munn: "nam", h: [84, -52] }) + E(480, 150, 250, 26, "#fff") + [[310, .8], [400, .8], [492, 1.05], [590, .8], [680, .8]].map(([x, s]) => G(x, 126 - (s - .8) * 40, s, bolle())).join(""), "Selma peker på fem boller", 520) },
     { gjor: "- Hvor mange dører er det i rommet?\n- Hvor mange bein har stolen du sitter på?\n- Hvor mange bor hjemme hos deg? Har du to hjem, teller du begge stedene.", navn: "Tell hjemme" }
   ], oppg: [
     { grad: 1, sp: "Pek og tell. Fargelegg én ring for hver ting.", f: rader([paarad(krabbe(), 2, { d: 130 }), paarad(skjell(), 3), paarad(boye(), 1), paarad(sjostj(), 4)]), svar: "2, 3, 1 og 4 ringer" },
@@ -238,11 +238,11 @@ return [{ navn: "Vinden tar knappene", f: havna(), laer: ["å telle til fem, og 
   ] },
   { navn: "Helt til ti", ferd: ["m0-telle-10"], km: "KM13229 KM13230", antall: 0, inn: [
     "Tia har mange vinduer. Pek på tallene og tell høyt: én, to, tre, fire, fem, seks, sju, åtte, ni, **ti**.",
-    { f: fig(720, 450, G(330, 415, 1, tia({ nr: true, rok: false, inni: i => ihode(["ahkku", "mor", "far", "bib", "nabo", "leo", "mira", "omar", "una", "selma"][i]) })), "Tia med ti nummererte vinduer", 640), t: "Hvem ser ut av vindu nummer ti?" },
+    { f: ark(720, 450, G(330, 415, 1, tia({ nr: true, rok: false, inni: i => ihode(["ahkku", "mor", "far", "bib", "nabo", "leo", "mira", "omar", "una", "selma"][i]) })), "Tia med ti nummererte vinduer", 640), t: "Hvem ser ut av vindu nummer ti?" },
     "Det er **fem** vinduer oppe og **fem** nede. Til sammen er det ti. Like mange som fingrene dine!",
-    { les: "Telleregle", dikt: true, tekst: "Én, to, tre,\nalle må se!\nFire, fem,\nhvem vil hjem?\nSeks, sju, åtte,\nhopp på brygga, rotte!\nNi og ti,\nbåten heter Ti…\na!", t: "Hopp for hvert tall. Hvisk regla. Rop den. Si den med rumpa i været." },
     { tenk: "Bla tilbake til bildet der vinden kommer. Tell knappene i lufta. Er alle ti der?", svar: "Nei, det er ni i lufta. Til den voksne: Den siste har alt landet i lua til Selma, og der sitter den på nesten alle bildene videre. Ikke røp det! Den blir funnet i kapittel 8." },
-    { gjor: "- Tell til ti mens du går opp en trapp.\n- Tell til ti mens du pusser en tann.\n- Klarer du å stå på ett bein mens du teller til ti?", navn: "Tell med kroppen" }
+    { gjor: "- Tell til ti mens du går opp en trapp.\n- Tell til ti mens du pusser en tann.\n- Klarer du å stå på ett bein mens du teller til ti?", navn: "Tell med kroppen" },
+    { les: "Telleregle", dikt: true, tekst: "Én, to, tre,\nalle må se!\nFire, fem,\nhvem vil hjem?\nSeks, sju, åtte,\nhopp på brygga, rotte!\nNi og ti,\nbåten heter Ti…\na!", t: "Hopp for hvert tall. Hvisk regla. Rop den. Si den med rumpa i været." }
   ], oppg: [
     { grad: 1, sp: "Pek og tell. Hvor mange redningsvester har Tia?", f: ark(1000, 330, seq(10).map(i => G(120 + (i % 5) * 190, 82 + Math.floor(i / 5) * 165, 1.6, vest(i % 2 ? "gul" : "oransje"))).join("")), svar: "Ti" },
     { grad: 2, sp: "Tell. Fargelegg én ring for hver ting.", f: rader([[7, eple(), .62], [9, sjostj(), .5], [6, anker(), .6], [10, egg(), .5]].map(([n, t, s]) => [paarad(t, n, { s, d: 78, x: 38 }), ringe(10, 0, 0, { r: 17, d: 41 })]), { h: 104, x: 580 }), svar: "7, 9, 6 og 10 ringer" },
@@ -253,7 +253,7 @@ return [{ navn: "Vinden tar knappene", f: havna(), laer: ["å telle til fem, og 
   ] },
   { navn: "Hulter til bulter", ferd: ["m0-flytte"], km: "KM13229", antall: 0, inn: [
     "Selma teller skjell i sanda. «Én, to, tre, fire … har jeg talt deg? Fem, seks … vent, var det deg?»",
-    { feil: "Når ting ligger hulter til bulter, er det lett å telle det samme skjellet to ganger, eller glemme ett.", rett: "**Flytt** skjellet til side når du har talt det. Da ser du hva som er igjen.", navn: "Selma går i surr", f: fig(820, 260, P("M0 246C200 220 600 226 820 246V260H0Z", "#ecd6a2") + strodd(seq(5).map(i => skjell(["#ffb3a0", "#cbb7ea", "#fff6e5"][i % 3])), 20, 60, 260, 180, { s: .75, fro: 6 }) + Per("selma", 400, 244, .92, { h: [70, -40], hale: false }) + [0, 1, 2, 3].map(i => G(530 + i * 76, 214, .75, skjell(["#cbb7ea", "#ffb3a0"][i % 2]))).join("") + TX(130, 36, "Ikke talt", { s: 26 }) + TX(644, 160, "Talt", { s: 26 }) + P("M320 120Q400 40 500 130", "none", 4, 'stroke-dasharray="9 8"') + P("M484 122L502 134L506 112", "none", 4), "Selma flytter skjellene fra en haug til en rad", 620) },
+    { feil: "Når ting ligger hulter til bulter, er det lett å telle det samme skjellet to ganger, eller glemme ett.", rett: "**Flytt** skjellet til side når du har talt det. Da ser du hva som er igjen.", navn: "Selma går i surr", f: ark(820, 260, P("M0 246C200 220 600 226 820 246V260H0Z", "#ecd6a2") + strodd(seq(5).map(i => skjell(["#ffb3a0", "#cbb7ea", "#fff6e5"][i % 3])), 20, 60, 260, 180, { s: .75, fro: 6 }) + Per("selma", 400, 244, .92, { h: [70, -40], hale: false }) + [0, 1, 2, 3].map(i => G(530 + i * 76, 214, .75, skjell(["#cbb7ea", "#ffb3a0"][i % 2]))).join("") + TX(130, 36, "Ikke talt", { s: 26 }) + TX(644, 160, "Talt", { s: 26 }) + P("M320 120Q400 40 500 130", "none", 4, 'stroke-dasharray="9 8"') + P("M484 122L502 134L506 112", "none", 4), "Selma flytter skjellene fra en haug til en rad", 620) },
     { regel: "**Kan du flytte?** Flytt tingen til side når den er talt.\n\n**Er det et bilde?** Sett en liten strek på hver ting.\n\n**Står de i ring?** Husk hvor du begynte.", navn: "Tre lure triks" },
     { gjor: "Legg ti klosser i en haug. Tell dem ved å flytte dem over i en skål. Hell dem ut og rot dem rundt. Er det fortsatt ti?", navn: "Rot og tell" }
   ], oppg: [
@@ -271,7 +271,7 @@ return [{ navn: "Vinden tar knappene", f: havna(), laer: ["å telle til fem, og 
     "Du har en sånn teller på deg hele tiden: hendene dine! Én hel hånd er alltid **fem**. To hele hender er **ti**.",
     { f: ark(1000, 200, [1, 2, 3, 4, 5].map(n => G(100 + (n - 1) * 200, 118, 1.35, haand(n, ["#e9bd98", "#8d5a3a", "#c98d5f", "#f3d0ae", "#6f4328"][n - 1]))).join(""), "Hender med 1 til 5 fingre") },
     { tenk: "Vis **seks** fingre. Kan du gjøre det på flere måter?", svar: "Ja, for eksempel fem på den ene hånda og én på den andre, eller tre på hver." },
-    { regel: "Vinduene på Tia er en god telleramme. Er hele den øverste raden full, er det **fem**. Ett til er **seks**.", navn: "Hel rad er fem", f: fig(620, 190, G(150, 100, 1, ramme(5, { s: 52 })) + G(470, 100, 1, ramme(6, { s: 52 })) + TX(150, 184, "fem", { s: 30 }) + TX(470, 184, "seks", { s: 30 }), "To rammer, med fem og seks", 480) }
+    { regel: "Vinduene på Tia er en god telleramme. Er hele den øverste raden full, er det **fem**. Ett til er **seks**.", navn: "Hel rad er fem", f: ark(620, 190, G(150, 100, 1, ramme(5, { s: 52 })) + G(470, 100, 1, ramme(6, { s: 52 })) + TX(150, 184, "fem", { s: 30 }) + TX(470, 184, "seks", { s: 30 }), "To rammer, med fem og seks", 480) }
   ], oppg: [
     { grad: 1, sp: "Trekk strek fra terningen til hånda som viser like mange.", f: strek([3, 1, 5, 2].map(n => terning(n, S, 104)), [2, 5, 3, 1].map(n => G(0, -6, 1, haand(n, "#c98d5f"))), { h: 460, bunn: 88 }), svar: "Tre prikker til tre fingre, én til én, fem til fem og to til to" },
     { grad: 2, sp: "Kast en terning. Hopp like mange ganger som den viser. Gjør det fem ganger, og prøv å se tallet uten å telle prikkene.", svar: "Kast og hopp. Bytt på hvem som kaster." },
@@ -282,26 +282,164 @@ return [{ navn: "Vinden tar knappene", f: havna(), laer: ["å telle til fem, og 
   ] },
   { navn: "Akkurat så mange", ferd: ["m0-tell-ut"], km: "KM13229", antall: 0, inn: [
     "Kaptein Tora pakker niste. «Selma, kan du hente **fire** epler?»",
-    { feil: "Selma heller alle eplene i kurven: «Én, to, tre, fire, fem, seks, sju. Se så flink jeg er til å telle!»", rett: "Kapteinen ba om fire. Da må Selma **stoppe** når Selma sier *fire*.", navn: "Oi, Selma!", f: fig(800, 270, Per("selma", 130, 256, 1, { h: [70, -80], hale: false }) + G(360, 206, 1.35, kurv([[-28, -22], [0, -28], [28, -22], [-14, -44], [14, -46]].map(([x, y]) => G(x, y, .6, eple())).join(""))) + G(480, 236, .75, eple()) + G(545, 242, .75, eple()) + Per("tora", 690, 262, 1, { munn: "skeptisk", h: [70, -100], v: [-74, -120] }), "Selma har helt syv epler i kurven", 580).replace("syv", "sju") },
+    { feil: "Selma heller alle eplene i kurven: «Én, to, tre, fire, fem, seks, sju. Se så flink jeg er til å telle!»", rett: "Kapteinen ba om fire. Da må Selma **stoppe** når Selma sier *fire*.", navn: "Oi, Selma!", f: ark(800, 270, Per("selma", 130, 256, 1, { h: [70, -80], hale: false }) + G(360, 206, 1.35, kurv([[-28, -22], [0, -28], [28, -22], [-14, -44], [14, -46]].map(([x, y]) => G(x, y, .6, eple())).join(""))) + G(480, 236, .75, eple()) + G(545, 242, .75, eple()) + Per("tora", 690, 262, 1, { munn: "skeptisk", h: [70, -100], v: [-74, -120] }), "Selma har helt syv epler i kurven", 580).replace("syv", "sju") },
     { regel: "Husk tallet du skal ha. Tell én og én. **Stopp** når du sier tallet.", navn: "Slik henter du akkurat nok" },
     { gjor: "Lek butikk! Den ene er kunde og sier: «Jeg vil ha fem klosser, takk.» Den andre teller dem opp. Så teller kunden etter. Stemte det? Bytt plass.", navn: "Tias lille butikk" },
     { tenk: "Hvor mange tallerkener trenger dere når dere skal spise middag i dag?", svar: "Én til hver som skal spise." }
   ], oppg: [
-    { grad: 1, sp: "Mira vil ha **tre** kjeks. Tegn dem på fatet.", f: ark(1000, 250, Per("mira", 150, 236, 1.2, { h: [56, -70] }) + G(560, 150, 2.6, fat())), svar: "Tre kjeks" },
+    { grad: 1, sp: "Mira vil ha **tre** kjeks. Tegn dem på fatet.", f: ark(1000, 270, Per("mira", 150, 236, 1.2, { h: [56, -70] }) + G(560, 150, 2.6, fat())), svar: "Tre kjeks" },
     { grad: 2, sp: "Fargelegg **sju** ballonger.", f: ark(1000, 330, seq(10).map(i => G(105 + (i % 5) * 197, 78 + Math.floor(i / 5) * 160, 1.45, ballong(HV))).join("")), svar: "Sju ballonger er farget, og tre er hvite" },
     { grad: 3, sp: "Fem skal spise suppe. Hent **fem** skjeer på kjøkkenet i én tur. Tell dem når du kommer tilbake.", svar: "Fem skjeer" },
     { grad: 3, sp: "Kapteinen trenger **åtte** epler. Sett én stor ring rundt åtte.", f: ark(1000, 260, seq(12).map(i => G(90 + (i % 6) * 164, 70 + Math.floor(i / 6) * 124, 1.15, eple(i % 3 === 1 ? "#8fc65a" : "#e8503c"))).join("")), svar: "Åtte epler i ringen, og fire utenfor" },
-    { grad: 4, sp: "Det skal være **seks** boller på fatet. Tegn dem som mangler.", f: ark(1000, 230, G(500, 130, 3.4, fat("", 105)) + [310, 420, 530, 640].map(x => G(x, 128, 1, bolle())).join("")), svar: "To boller" },
-    { grad: 5, sp: "Tre barn skal ha **to** ballonger hver. Tegn ballongene. Hvor mange ble det?", f: ark(1000, 460, ["leo", "una", "omar"].map((n, i) => Per(n, 200 + i * 300, 445, 1.25, { v: [-40, -108], h: [40, -108] })).join("")), svar: "Seks ballonger" }
+    { grad: 4, sp: "Det skal være **seks** boller på fatet. Tegn dem som mangler.", f: ark(1000, 220, G(500, 100, 2.6, fat("", 105)) + [340, 430, 520, 610].map(x => G(x, 98, .86, bolle())).join("")), svar: "To boller" },
+    { grad: 5, sp: "Tre barn skal ha **to** ballonger hver. Tegn ballongene. Hvor mange ble det?", f: ark(1000, 380, ["leo", "una", "omar"].map((n, i) => Per(n, 200 + i * 300, 370, 1.15, { v: [-40, -108], h: [40, -108] })).join("")), svar: "Seks ballonger" }
   ] },
-  { navn: "Letebilde: Brygga", km: "KM13229 KM13241", antall: 0, inn: [{ f: letebilde() }, "Vinden har roet seg. På bildet har én av kapteinens knapper gjemt seg. Se godt etter, både over vannet og under."], oppg: [
+  { navn: "Letebilde: Brygga", km: "KM13229 KM13241", antall: 0, inn: [{ f: letebilde() }, "Vinden har roet seg. På bildet har én av kapteinens knapper gjemt seg. Se godt etter, både over vannet og under. Ta god tid. Dere kan komme tilbake til bildet i morgen også!"], oppg: [
     { grad: 1, sp: "Finn knappen, og sett ring rundt den.", svar: "Krabben ved den grå steinen holder den i kloa." },
     { grad: 1, sp: "Finn kapteinen, de fire barna, Selma og en hane.", svar: "Hanen står på taket av det grønne huset. Selma svømmer ved enden av brygga." },
-    { grad: 2, sp: "Tell på bildet. Fargelegg én ring for hver du finner.", f: rader([maake(), krabbe(), sjostj(), G(0, 0, 1.4, fisk()), skjell()].map((t, i) => [G(110, i ? 0 : 20, .95, t), ringe(10, 0, 0, { d: 68, r: 25 })]), { h: 112, x: 290 }), svar: "5 måker, 7 krabber, 6 sjøstjerner, 8 fisker og 9 skjell" },
+    { grad: 2, sp: "Tell på bildet. Fargelegg én ring for hver du finner.", f: rader([maake(), krabbe(), sjostj(), G(0, 0, 1.4, fisk()), skjell()].map((t, i) => [G(110, i ? 0 : 20, .86, t), ringe(10, 0, 0, { d: 68, r: 25 })]), { h: 98, x: 290 }), svar: "5 måker, 7 krabber, 6 sjøstjerner, 8 fisker og 9 skjell" },
     { grad: 3, sp: "Er det flest krabber eller flest fisker på bildet?", svar: "Fisker. Det er åtte fisker og sju krabber." },
     { grad: 4, sp: "Tegn noe nytt i vannet. Det skal være akkurat **fire** av det.", svar: "Fire like ting" },
     { grad: 5, sp: "Hurra, én knapp er funnet! Fargelegg den hvite knappen på frakken. Hvor mange mangler nå?", f: frakkfig(0, 1), svar: "Ni" }
   ] }
-], sam: ["Pek på én ting og si ett tall. Det siste tallet er svaret.", "Flytt eller sett strek, så teller du ingen to ganger.", "Noen antall kan du *se* uten å telle, som på en terning.", "Stopp når du har nok."] }];
+], sam: ["Pek på én ting og si ett tall. Det siste tallet er svaret.", "Flytt eller sett strek, så teller du ingen to ganger.", "Noen antall kan du *se* uten å telle, som på en terning."] },
+(() => {
+const dor = (n, f, x, y, s = 1, opp = "") => G(x, y, s, R(-40, -150, 80, 150, f, 8, 3) + R(-29, -84, 58, 70, "none", 5, 2) + C(28, -72, 4.5, "#ffc93c", 2) + C(0, -114, 23, "#fff", 2.6) + (n === "" ? "" : TX(0, -102, n, { s: n > 9 ? 28 : 34 })) + opp);
+const DF = ["#a9b0c0", "#e8503c", "#ffc93c", "#4caf50", "#3f7fd0", "#f0913a", "#8b62d0", "#2bb3a3", "#ff8fb3", "#a9764e", "#d8432a"];
+const gangen = () => fig(1000, 560, klipp(`<rect x="4" y="4" width="992" height="552" rx="24"/>`, `<rect width="1000" height="560" fill="#fff6e5"/><rect y="0" width="1000" height="26" fill="#d8432a"/><rect y="246" width="1000" height="40" fill="#c98d55"/><rect y="520" width="1000" height="40" fill="#c98d55"/>` + P("M0 246H1000M0 286H1000M0 520H1000M0 26H1000", "none", 2.6)) + rk(0, 5).map(n => dor(n, DF[n], 95 + n * 162, 246, 1.18)).join("") + rk(6, 10).map(n => dor(n, DF[n], 95 + (n - 6) * 162, 520, 1.18)).join("") + Per("selma", 905, 518, 1, { munn: "o", hale: false, v: [-70, -110] }) + R(4, 4, 992, 552, "none", 24, 3), "Gangen i Tia med dører fra 0 til 10", 1000);
+// Hvert tall med riktig mange ting
+const ORD = ["null", "én", "to", "tre", "fire", "fem", "seks", "sju", "åtte", "ni", "ti"];
+const TT = [[tallerken(), .9], [anker(), .9], [stovel(), .7], [bolle(), .62], [ball(), .6], [marih(), .62], [kopp(), .56], [eple(), .55], [fjaer(), .5], [skjell(), .5], [knapp(), .56]];
+const plakat = () => hel(ark(1000, 1140, rk(0, 10).map(n => { const x = (n % 3) * 333, y = Math.floor(n / 3) * 285; return R(x + 7, y + 7, 319, 271, ["#fff3d6", "#e4f2fb", "#e6f5e2", "#fbe9e4"][n % 4], 20, 2.6) + sif(n, x + 82, y + 46, n > 9 ? .9 : 1.12, "tykk", fa(["gul", "bla", "gronn", "rod"][n % 4])) + TX(x + 82, y + 232, ORD[n], { s: 44 }) + G(x + 228, y + 142, 1, gr(TT[n][0], Math.max(n, n ? n : 1), { s: TT[n][1], kol: n <= 1 ? 1 : 2, d: 100, dy: n > 8 ? 88 : 96 })); }).join("") + Per("selma", 830, 1118, 1.15, { munn: "ler", hale: false, h: [66, -160] }), "Tallene fra 0 til 10 med like mange ting"));
+const spredt = l => l.map(([n, x, y, s = .8, v = 0]) => G(x, y, 1, sif(n, 0, -50 * s, s, "strek"), { snu: v })).join("");
+const rute = (x, y, b = 84, h = 104) => R(x - b / 2, y - h / 2, b, h, "#fff", 12, 3);
+/* Ett siffer: stort til fingeren, små til blyanten */
+const spor = (n, l) => ark(1000, 330, R(6, 6, 988, 318, "#fff", 22, 2.6) + sif(n, 145, n === 10 ? 74 : 56, n === 10 ? 1.75 : 2.25, "modell", ["#a9d3f5", "#ffdf8f", "#bfe3b4", "#ffc4ba"][n % 4]) + l.map((t, i) => TX(330, 62 + i * 42, t, { a: "start", w: 500, s: 33 })).join("") + (n === 10 ? [0, 1, 2].map(i => sif(10, 400 + i * 200, 168, 1.24, i < 2 ? "prikk" : "start")) : [0, 1, 2, 3, 4].map(i => sif(n, 380 + i * 130, 168, 1.24, i < 3 ? "prikk" : "start"))).join("") + `<path d="M320 293H975" stroke="#c4c9da" stroke-width="2.4"/>`, `Slik skriver du ${ORD[n]}`);
+const SKR = [["Begynn øverst. Kjør mot venstre,", "helt rundt, og hjem igjen."], ["Litt på skrå opp.", "Så rett ned som en stokk."], ["En hatt på toppen. Skli på skrå ned.", "Så rett bort på bakken."], ["En liten mage øverst.", "En litt større mage under."], ["På skrå ned, og rett bort.", "Løft! Så en stolpe rett ned."], ["Rett ned, og rundt magen.", "Løft! Så en lue på toppen."], ["En lang bue ned.", "Rull rundt til en ring nederst."], ["Rett bort som et tak.", "Så på skrå ned."], ["Sving som en S ned til bunnen.", "Sving opp igjen på den andre siden."], ["Først en ring øverst.", "Så rett ned."], ["Ti skrives med to tegn:", "først 1, så 0 rett ved siden av."]];
+const planke = (l, { h = 210, s = 60, fig: x = "" } = {}) => ark(1000, h, `<rect x="10" y="${h - 92}" width="980" height="16" fill="#8a5a3a"/>` + l.map((n, i) => { const b = 980 / l.length, X = 10 + b * (i + .5); return R(X - b / 2 + 3, h - 86, b - 6, 74, "#e3b27e", 7, 2.6) + (n === "" ? R(X - 30, h - 79, 60, 60, "#fff", 8, 2.6) : TX(X, h - 30, n, { s: n > 9 ? s * .84 : s })); }).join("") + x);
+const vogner = (l, f) => ark(1000, 176, l.map((n, i) => { const b = 830 / l.length, x = 160 + i * b; return P(`M${x - 8} 122H${x + 6}`, "none", 5) + R(x + 6, 34, b - 14, 96, fa(f[i % f.length]), 12, 3) + (n === "" ? R(x + b / 2 - 34, 46, 66, 72, "#fff", 8, 3) : C(x + b / 2 - 1, 82, 37, "#fff", 2.6) + TX(x + b / 2 - 1, 100, n, { s: n > 9 ? 42 : 52 })) + C(x + 30, 136, 17, "#3c3a52") + C(x + b - 40, 136, 17, "#3c3a52"); }).join("") + P("M18 130V74H70V30H138V130Z", "#d8432a", 3) + R(84, 44, 38, 34, "#cfeaf7", 4) + R(28, 40, 22, 34, "#3c3a52", 3) + C(48, 136, 19, "#3c3a52") + C(108, 136, 19, "#3c3a52"));
+const trapp = (l, { h = 470, q = 21, x = "" } = {}) => ark(1000, h, l.map((n, i) => { const X = 1000 / l.length * (i + .5); return (n < 0 ? rk(0, -n - 1).map(j => R(X - q, h - 62 - (j + 1) * q * 2, q * 2, q * 2, "#fff", 5, 2.4)).join("") : G(X, h - 62, 1, taarn(seq(n).map(() => ["rod", "oransje", "gul", "gronn", "turkis", "bla", "lilla", "rosa"][i % 8]), q))) + TX(X, h - 14, Math.abs(n), { s: 42 }); }).join("") + x);
+const ko = l => l.map(([n, x, o = {}, y = 0, s = 1.1]) => Per(n, x, 330 + y, s, o)).join("");
+const vaffel = () => scene(1000, 400, `<rect width="1000" height="400" fill="#cdeaf7"/><rect y="318" width="1000" height="90" fill="#c98d55"/>` + P("M0 318H1000") + R(20, 70, 200, 262, "#fff6e5", 6) + P("M8 74H232L214 26H26Z", "#d8432a") + [0, 1, 2].map(i => `<path d="M${52 + i * 60} 28L${46 + i * 66} 73H${78 + i * 66}L${80 + i * 58} 28Z" fill="#fff"/>`).join("") + R(48, 110, 144, 104, "#5b3b24", 5) + klipp(`<rect x="50" y="112" width="140" height="100"/>`, Per("ahkku", 120, 330, 1.05, { munn: "ler" })) + R(36, 210, 168, 16, "#a9764e", 4) + G(120, 278, .9, P("M0 -26C-34 -56 -54 -10 0 28C54 -10 34 -56 0 -26Z", "#e8b25c") + P("M-30 -14L22 22M-14 -30L34 8M30 -14L-22 22M14 -30L-34 8", "none", 1.8)) + ko([["una", 310, { h: [40, -96], munn: "ler" }], ["omar", 430], ["selma", 565, { hale: false, munn: "ler" }], ["leo", 700], ["mira", 825]]) + [1, 2, 3, 4, 5].map((n, i) => nr([310, 430, 565, 700, 825][i], 366, n, { r: 20 })).join(""), "Kø ved vaffelluka: Una, Omar, Selma, Leo og Mira");
+/* Brettspillet: 30 felt i en slange opp siden */
+const FELT = { 3: "vind", 6: "bolge", 9: "bolle", 13: "vind", 16: "bolge", 19: "sove", 22: "bolle", 25: "bolge", 27: "vind" };
+const brett = () => { const pl = i => { const r = Math.floor(i / 5), k = i % 5; return [r % 2 ? 860 - k * 180 : 140 + k * 180, 1165 - r * 192]; }, u = bg(1000, 1310, "#8fcbe6", 0) + bolge(60, 70, 140) + bolge(420, 1265, 200) + bolge(760, 1272, 160), vei = "M" + seq(30).map(i => pl(i).join(" ")).join("L");
+  const ik = { vind: G(-28, 4, .3, `<path d="M0 0C60 -30 120 20 180 0C222 -16 214 -52 186 -46M20 40C70 22 130 54 190 38" fill="none" stroke="${S}" stroke-width="15" stroke-linecap="round"/>`), bolge: P("M-34 14C-26 -22 6 -28 14 -4C6 -10 -2 -6 0 4C4 16 22 14 34 14Z", "#3f7fd0", 2.6), bolle: G(0, -4, .8, bolle()), sove: G(0, 2, .72, seng()) };
+  return hel(scene(1000, 1310, u + `<path d="${vei}" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round" stroke-dasharray="4 22" stroke-linecap="round"/>` + seq(30).map(i => { const [x, y] = pl(i), t = FELT[i]; return C(x, y, 59, t ? "#fff" : ["#e8503c", "#ffc93c", "#4caf50", "#8b62d0"][i % 4], 3.4) + (t ? G(x, y, 1, ik[t]) : i === 0 ? "" : C(x, y, 40, "none", 2, 'opacity=".35"')); }).join("") + TX(140, 1179, "Start", { s: 38 }) + G(140, 205, .001, "") + (() => { const [x, y] = pl(29); return C(x, y, 76, "#ffc42e", 4) + G(x, y, 1.9, knapp()) + TX(x, y - 88, "Mål", { s: 44 }); })() + G(500, 122, .24, tia({ rok: false })), "Spillbrett med 30 felt fra Start til Mål")); };
+/* Letebildet: Tia skåret opp, rom 0–10 og badet */
+const rommene = () => { const B = 296, H = 232, X = k => 56 + k * B, Y = r => 206 + r * H, gulv = ["#ffe9c7", "#dff0fa", "#e2f3dd", "#fbe3dd", "#ece3fa"]; let u = bg(1000, 1310, "#cdeaf7", "#5fb3d9", 1010) + G(880, 60, .7, sol()) + bolge(20, 1050, 60) + R(170, 60, 74, 130, "#ffc93c", 5) + `<rect x="171" y="92" width="72" height="26" fill="#d8432a"/>` + R(160, 48, 94, 20, "#3c3a52", 5) + R(480, 70, 240, 126, "#fff6e5", 8) + R(464, 56, 272, 24, "#3f7fd0", 7) + klipp(`<rect x="500" y="96" width="200" height="84"/>`, `<rect x="500" y="96" width="200" height="84" fill="#cfeaf7"/>` + Per("tora", 600, 306, 1, { munn: "ler" })) + R(500, 96, 200, 84, "none", 5) + P("M6 890H40L56 1138H944L960 890H994C990 1100 950 1240 880 1284H120C50 1240 10 1100 6 890Z", "#d8432a", 4) + R(56, 206, 888, 928, "#fff", 0, 4);
+  const inn = { 0: "", 1: G(70, 172, 1.5, seng("bla")) + G(210, 184, 1, lykt()), 2: G(66, 176, 1.3, seng("rod")) + [180, 238].map(x => G(x, 190, .72, stovel())).join(""), 3: [60, 148, 236].map((x, i) => G(x, 158, .86, paraply(["rod", "gul", "gronn"][i]))).join(""), 4: [[70, 194], [160, 194], [250, 194], [112, 146]].map(([x, y], i) => G(x, y, .9, koffert(["oransje", "bla", "gronn", "rosa"][i]))).join(""), 5: [[50, 214, 1], [118, 214, 0], [182, 214, 1], [245, 214, 0], [150, 128, 0]].map(([x, y, s]) => G(x, y, .62, katt({ farge: s ? "#8a8fa3" : "#e8a04a" }), { speil: !!s })).join("") + P("M100 128H200", "none", 6), 6: P("M24 122H272M24 200H272", "none", 6) + [[60, 101], [148, 101], [236, 101], [104, 179], [192, 179]].map(([x, y], i) => G(x, y, .62, kopp(["turkis", "rod", "gul", "bla", "lilla"][i]))).join(""), 7: [[82, 82], [140, 62], [200, 84], [108, 140], [172, 136], [236, 140], [60, 150]].map(([x, y], i) => G(x, y, .78, ballong(["rod", "bla", "gul", "gronn", "lilla", "oransje", "rosa"][i]))).join(""), 8: P("M20 66Q148 86 276 66M20 146Q148 166 276 146", "none", 3) + seq(8).map(i => G(58 + (i % 4) * 62, 98 + Math.floor(i / 4) * 80, .62, i === 6 ? sokk("rod", "hvit") : sokk(["rod", "bla", "gronn", "gul"][i % 4], "hvit", i % 2 ? "prikk" : "stripe"))).join("") + G(242, 206, .42, knapp()), 9: [[55, 206], [100, 206], [145, 206], [190, 206], [235, 206], [77, 172], [122, 172], [167, 172], [122, 138]].map(([x, y], i) => G(x, y, .54, ball(["rod", "bla", "gronn"][i % 3]))).join(""), 10: P("M24 128H272M24 208H272", "none", 6) + seq(10).map(i => G(48 + (i % 5) * 50, 98 + Math.floor(i / 5) * 80, .5, bamse())).join(""), 11: G(148, 206, .8, FF.badekar()) + G(150, 172, .62, Svann({ munn: "ler" })) + [[80, 90], [110, 66], [214, 96], [240, 70]].map(q => C(...q, 9, "#fff", 2)).join("") };
+  rk(0, 11).forEach(n => { const k = n % 3, r = Math.floor(n / 3); u += R(X(k), Y(r), B, H, gulv[(k + r * 2) % 5], 0, 4) + G(X(k), Y(r), 1, inn[n]) + (n < 11 ? C(X(k) + 32, Y(r) + 34, 25, "#fff", 3) + TX(X(k) + 32, Y(r) + 46, n, { s: n > 9 ? 29 : 36 }) : ""); });
+  return hel(scene(1000, 1310, u + G(800, 1215, 1, "") + TX(500, 1236, "TIA", { s: 92, f: "#fff" }), "Letebilde: Tia skåret opp, med rom nummer 0 til 10 og et badekar")); };
+const bamse = () => C(-18, -30, 9, "#c98d55") + C(18, -30, 9, "#c98d55") + E(-26, 14, 10, 8, "#c98d55") + E(26, 14, 10, 8, "#c98d55") + E(0, 18, 24, 22, "#c98d55") + E(-16, 38, 12, 9, "#c98d55") + E(16, 38, 12, 9, "#c98d55") + C(0, -14, 24, "#c98d55") + E(0, -7, 10, 7, "#f3dcbd", 0) + E(0, -10, 4, 3, S, 0) + oyne(0, -18, 9, 3);
+const PRIKK = [[200, 330], [300, 440], [700, 440], [800, 330], [512, 330], [720, 276], [512, 50], [300, 276], [480, 276], [480, 330]];
+
+return { navn: "Om bord i Tia", f: gangen(), laer: ["å kjenne igjen tallene fra 0 til 10", "å vise et tall på mange måter", "å skrive tallene", "å telle framover og bakover", "å si hvem som er første, andre og tredje"], inn: [
+  { les: "Lugar nummer sju", tekst: "I gangen på Tia er det mange dører. På hver dør står det et tall.\n\n«Selma, du skal sove i nummer **sju**,» sier kaptein Tora.\n\nSelma ser på dørene. «Er det den som ser ut som en snømann?»\n\n«Nei, det er åtte,» sier Omar.\n\n«Er det den med ring på hodet?»\n\n«Nei, det er ni.»\n\n«Da er det sikkert den som ser ut som en krok!» sier Selma, og svømmer rett inn i dør nummer sju. Det går litt fort. Dunk!" },
+  { snakk: "Finn døra til Selma på bildet. Hvilken dør ville du ha valgt? Hva tror dere er bak dør nummer null?" }
+], del: [
+  { navn: "Tallene fra 0 til 10", ferd: ["m0-tallene"], km: "KM13241", antall: 0, inn: [
+    "Et tall forteller hvor mange det er. Pek på tallet, si navnet, og tell tingene ved siden av.",
+    { f: plakat() },
+    "Se på **null**. Tallerkenen er tom! Null betyr *ingen*. Bak dør nummer null er det bare et tomt skap.",
+    { feil: "Selma sier at 6 og 9 er samme tall, bare at det ene står på hodet.", rett: "De ligner, men 6 er **seks** og har ringen **nederst**. 9 er **ni** og har ringen **øverst**.", navn: "Oi, Selma!", f: ark(620, 200, sif(6, 120, 30, 1.4, "tykk", FA.gul) + sif(9, 500, 30, 1.4, "tykk", FA.bla) + Per("selma", 310, 196, .92, { munn: "skeptisk", hale: false }), "Selma mellom tallet 6 og tallet 9", 460) },
+    { gjor: "Gå på talljakt! Se på klokka, telefonen, ytterdøra, bilene, skoene og melkekartongen. Hvilke tall finner du? Hvilket tall finner du flest ganger?", navn: "Talljakt" }
+  ], oppg: [
+    { grad: 1, sp: "Finn alle treerne: 3. Sett ring rundt dem. Hvor mange er det?", f: ark(1000, 330, spredt([[3, 90, 80], [5, 230, 100], [8, 370, 74], [3, 500, 100], [2, 640, 80], [3, 780, 96], [6, 915, 80], [7, 150, 240], [3, 300, 250], [9, 450, 236], [0, 590, 250], [3, 730, 246], [4, 880, 240]])), svar: "Fem" },
+    { grad: 2, sp: "Hva hører sammen? Trekk strek fra tallet til bildet.", f: strek([4, 6, 2, 3].map(tall), [[ball(), 2], [koffert(), 4], [paraply(), 3], [egg(), 6]].map(([t, n]) => gr(t, n, { s: .68 })), { h: 420, bunn: 84 }), svar: "4 – kofferter, 6 – egg, 2 – baller, 3 – paraplyer" },
+    { grad: 3, sp: "Sett ring rundt riktig tall.", f: rader([[eple(), 7, [6, 7, 8]], [0, 0, [1, 2, 0]], [fjaer(), 9, [9, 6, 8]], [ball("gronn"), 5, [4, 3, 5]]].map(([t, n, l]) => [n ? paarad(t, n, { s: .6, d: 92, x: 44 }) : G(80, 0, 1.15, tallerken()), l.map((q, i) => TX(i * 130, 26, q, { s: 72 })).join("")]), { h: 124, x: 640 }), svar: "7, 0, 9 og 5" },
+    { grad: 4, sp: "Fargelegg alle sekserne gule og alle nierne blå.", f: ark(1000, 200, [6, 9, 9, 6, 9, 6, 6].map((n, i) => sif(n, 80 + i * 140, 24, 1.5, "omriss")).join("")), svar: "Fire seksere og tre niere. Sekseren har ringen nederst." },
+    { grad: 5, sp: "Tre taster på telefonen til kapteinen er visket ut. Hvilke tall mangler?", f: ark(1000, 470, R(310, 8, 380, 452, "#3c3a52", 40, 3) + [1, "", 3, 4, 5, "", 7, "", 9, 0].map((n, i) => { const x = i === 9 ? 500 : 390 + (i % 3) * 110, y = i === 9 ? 408 : 72 + Math.floor(i / 3) * 112; return R(x - 46, y - 46, 92, 92, "#fff", 18, 3) + (n === "" ? "" : TX(x, y + 23, n, { s: 66 })); }).join("")), svar: "2, 6 og 8" }
+  ] },
+  { navn: "Ett tall på mange måter", ferd: ["m0-tall-mater"], km: "KM13241", antall: 0, inn: [
+    "«Jeg er fem år,» sier Omar, og holder opp en hel hånd. «Jeg kan vise det på *mange* måter!»",
+    { f: ark(1000, 440, [[tall(5), "tallet"], [haand(5, "#c98d5f"), "fingre"], [terning(5, S, 104), "terning"], [streker(5, 7), "streker"], [G(0, 0, .98, ramme(5)), "ramme"], [G(0, 0, 1.05, klosser(["rod", "bla", "gul", "gronn", "lilla"], 24)), "klosser"]].map(([t, n], i) => { const x = (i % 3) * 333, y = Math.floor(i / 3) * 220; return R(x + 7, y + 7, 319, 206, ["#fff3d6", "#e4f2fb", "#e6f5e2"][i % 3], 18, 2.6) + G(x + 166, y + 86, i === 1 ? .95 : 1, t) + TX(x + 166, y + 196, n, { s: 32, w: 500 }); }).join(""), "Seks måter å vise fem på"), t: "Alt dette er **fem**." },
+    { regel: "Lag én strek for hver ting du teller. Den **femte** streken går på tvers. Da ser du femmeren med en gang.", navn: "Tellestreker", f: ark(900, 130, [1, 2, 3, 4, 5, 7].map((n, i) => G([40, 140, 262, 408, 580, 790][i], 50, .92, streker(n, 7)) + TX([40, 140, 262, 408, 580, 790][i], 122, n, { s: 34 })).join(""), "Tellestreker for 1, 2, 3, 4, 5 og 7", 620) },
+    { tenk: "Hvor gammel er du? Vis det med fingrene, med tellestreker og med hopp.", svar: "Svaret er barnets alder." }
+  ], oppg: [
+    { grad: 1, sp: "Tre av bildene viser **tre**. Ett gjør det ikke. Sett kryss over det.", f: celler([terning(3, S, 110), haand(3), gr(eple(), 4, { s: .8 }), streker(3, 8)], { kol: 4, h: 190 }), svar: "Eplene. Det er fire av dem." },
+    { grad: 2, sp: "Hvor mange streker er det? Trekk strek til tallet.", f: strek([4, 7, 5, 2].map(n => G(0, 0, 1.05, streker(n, 8))), [5, 2, 4, 7].map(tall), { h: 350 }), svar: "Fire streker til 4, sju til 7, fem til 5 og to til 2" },
+    { grad: 3, sp: "Kast en ball i en bøtte ti ganger. Sett én tellestrek hver gang du treffer. Hvor mange ble det?", f: ark(1000, 220, G(150, 120, 1.9, botte()) + G(150, 38, .8, ball()) + R(330, 16, 650, 188, "#fff", 18, 3)), svar: "Tell strekene. Husk at den femte går på tvers." },
+    { grad: 3, sp: "Tegn det som mangler, så alle tre i raden viser det samme.", f: ark(1000, 480, [[4, 1, 0, 1], [6, 1, 1, 0], [5, 0, 1, 1]].map(([n, a, b, c], r) => [[tall(n), a], [G(0, 0, 1.3, terning(b ? n : 0)), 1], [streker(n, 8), c]].map(([t, vis], k) => R(k * 333 + 7, r * 160 + 6, 319, 148, "#fff", 16, 2.6) + (vis ? G(k * 333 + 166, r * 160 + 80, 1, t) : "")).join("")).join("")), svar: "Rad 1: fire prikker. Rad 2: seks streker, der den femte går på tvers. Rad 3: tallet 5." },
+    { grad: 4, sp: "Leo, Una og Mira har fisket krabber. Hvor mange fikk hver av dem? Hvem fikk flest?", f: rader([["leo", 8], ["una", 10], ["mira", 6]].map(([n, k]) => [G(90, 6, 1.02, hode(FOLK[n])) + G(400, 0, 1.15, streker(k, 8)), R(0, -46, 92, 92, "#fff", 12, 3)]), { h: 136, x: 760 }), svar: "Leo fikk 8, Una fikk 10 og Mira fikk 6. Una fikk flest." },
+    { grad: 5, sp: "Velg ditt eget lykketall fra 1 til 10. Vis det på **fire** forskjellige måter.", f: celler(["", "", "", ""], { kol: 4, h: 210 }), svar: "For eksempel tall, prikker, streker og klosser" }
+  ] },
+  { navn: "Skriv tallene", ferd: ["m0-skriv-tall"], km: "KM13241", antall: 0, inn: [
+    "Nå skal fingeren ut og kjøre! Begynn ved den **grønne prikken**, og følg pila. Kjør først med fingeren på det store tallet. Kjør med blyanten på de små etterpå. Har tallet to grønne prikker, løfter du blyanten én gang.",
+    "Det er helt i orden at tallene blir skjeve. Ta ett eller to tall om dagen.",
+    ...rk(0, 10).map(n => ({ f: spor(n, SKR[n]) })),
+    { gjor: "- Skriv tall i mel på et stekebrett.\n- Skriv et tall på ryggen til en annen. Klarer den andre å gjette tallet?\n- Tegn et kjempetall med kritt ute, og gå på det.", navn: "Tall uten blyant" }
+  ], oppg: [
+    { grad: 1, sp: "Skriv tallet 1 i lufta med hele armen. Skriv så 0, 7 og 3.", svar: "Begynn øverst. Bare 1 begynner litt lenger ned." },
+    { grad: 2, sp: "Tallene på døråpneren er nesten borte. Skriv dem på nytt.", f: ark(1000, 170, [0, 1, 2, 3, 4, 5].map((n, i) => R(i * 166 + 8, 8, 150, 154, "#fff", 16, 2.6) + sif(n, i * 166 + 83, 26, 1.16, "prikk")).join("")), svar: "0, 1, 2, 3, 4, 5" },
+    { grad: 3, sp: "Skriv resten også.", f: ark(1000, 170, [6, 7, 8, 9, 10].map((n, i) => R(i * 200 + 8, 8, 184, 154, "#fff", 16, 2.6) + sif(n, i * 200 + 100, 26, 1.16, "prikk")).join("")), svar: "6, 7, 8, 9, 10" },
+    { grad: 3, sp: "Hvor mange er det? Skriv tallet i ruta.", f: celler([[ball(), 3, .8], [skjell(), 5, .72], [anker(), 1, 1], [ballong(), 4, .8], [sjostj(), 2, .9], [tallerken(), 0, 1.1]].map(([t, n, s]) => [n ? gr(t, n, { s }) : G(0, 0, s, t), "rute"]), { h: 290 }), svar: "3, 5, 1, 4, 2 og 0" },
+    { grad: 4, sp: "Nå er det flere. Skriv tallet i ruta.", f: celler([[eple(), 7, .66], [krabbe(), 9, .6], [kopp(), 6, .7]].map(([t, n, s]) => [gr(t, n, { s, kol: n === 9 ? 3 : 3 }), "rute"]), { h: 330 }), svar: "7, 9 og 6" },
+    { grad: 5, sp: "Skriv ditt eget skilt til døra di. Velg et tall, og tegn like mange ting rundt.", f: ark(1000, 330, R(250, 10, 500, 310, "#fff", 30, 4) + C(290, 46, 9, "#cfd4e2", 2.4) + C(710, 46, 9, "#cfd4e2", 2.4)), svar: "Tallet og antallet ting skal være det samme." }
+  ] },
+  { navn: "Tell ned til avreise", ferd: ["m0-tallrekka"], km: "KM13230 KM13233", antall: 0, inn: [
+    "Tallene står alltid i samme rekkefølge, som plankene på brygga. En sånn rekke heter en **tallinje**. Gå bortover med fingeren, og si tallene høyt. Snu, og gå hjem igjen.",
+    { f: planke(rk(0, 10), { h: 280, fig: Per("leo", 505, 192, 1, { gaa: true, munn: "ler" }) }), t: "Hvilken planke står Leo på? Hvilken planke kommer etterpå?" },
+    { les: "Avreise", tekst: "«Alle om bord!» roper kaptein Tora. «Nå teller vi ned. Når vi kommer til null, trekker jeg i snora!»\n\nAlle teller: «Ti, ni, åtte, sju, seks, fem, fire, tre, to, én …»\n\n«Sytten!» roper Selma.\n\n«NULL!» roper alle de andre. TUUUT! sier Tia, så måkene faller av taket.", f: scene(1000, 400, bg(1000, 400, "#cdeaf7", "#5fb3d9", 320) + bolge(740, 350, 200) + G(420, 362, .7, tia({ inni: i => ihode(["leo", "mira", "omar", "una", "selma"][i] || ["ahkku", "far", "bib", "mor", "nabo"][i - 5], { munn: "ler" }) })) + TX(180, 60, "TUUUT!", { s: 52, f: "#d8432a" }) + [[760, 110, 14], [860, 190, -20], [680, 200, 32]].map(([x, y, v]) => G(x, y, .9, maake(), { snu: v })).join("") + bolge(40, 370, 200)) },
+    { tenk: "Hva kommer rett etter seks? Hva kommer rett før seks?", svar: "Sju kommer etter, og fem kommer før." },
+    { gjor: "Skriv tallene 0 til 10 på elleve lapper. Legg dem på rad på gulvet, og gå bortover dem. Lukk øynene mens den andre tar bort én lapp. Hvilket tall er borte?", navn: "Tallveien" }
+  ], oppg: [
+    { grad: 1, sp: "Begynn på 1. Trekk strek til 2, så til 3, helt til 10. Trekk til slutt strek hjem til 1. Hva blir det?", f: ark(1000, 490, PRIKK.map(([x, y], i) => C(x, y, 7, S, 0) + TX(x + [-34, -30, 30, 34, 28, 36, 0, -34, -30, -24][i], y + [12, 34, 34, 12, 40, 12, -16, 12, -10, 40][i], i + 1, { s: 38 })).join("") + bolge(90, 470, 160) + bolge(720, 470, 180)), svar: "En seilbåt" },
+    { grad: 2, sp: "Tell ned fra ti til null som en rakett. Hva gjør du på null?", svar: "Ti, ni, åtte, sju, seks, fem, fire, tre, to, én, null. Hopp, rop eller tut!" },
+    { grad: 2, sp: "Toget har mistet to tall. Skriv dem.", f: vogner([1, 2, "", 4, "", 6], ["bla", "gul", "gronn"]), svar: "3 og 5" },
+    { grad: 3, sp: "Dette toget rygger! Skriv tallene som mangler.", f: vogner([10, 9, "", 7, 6, ""], ["rosa", "turkis", "oransje"]), svar: "8 og 5" },
+    { grad: 4, sp: "Måkene har satt seg på brygga. Hvilke tall sitter de på? Skriv dem.", f: planke([0, "", "", "", "", 5, "", "", "", "", 10], { h: 230, fig: [3, 6, 9].map(n => G(10 + 980 / 11 * (n + .5), 138, .8, maake({ vinge: "ned" }))).join("") }), svar: "3, 6 og 9" },
+    { grad: 5, sp: "Hopp på tallinja. Start på 2 og hopp **fire** hopp framover. Hvor lander du? Hopp så **tre** hopp tilbake.", f: ark(1000, 150, P("M30 60H970M952 46L974 60L952 74", "none", 5) + rk(0, 10).map(n => P(`M${60 + n * 86} 42V78`, "none", 5) + TX(60 + n * 86, 130, n, { s: 48 })).join("")), svar: "Du lander på 6, og så på 3." }
+  ] },
+  { navn: "Én til!", ferd: ["m0-en-til"], km: "KM13230 KM13234", antall: 0, inn: [
+    "Omar bygger en trapp av klosser på dekk. For hvert trinn legger han på **én til**.",
+    { f: trapp(rk(1, 10), { h: 480 }), t: "Gå opp trappa med to fingre og si tallene. Gå ned igjen." },
+    { regel: "**Én til** gir det neste tallet når du teller. **Én færre** gir tallet før.", navn: "Opp og ned" },
+    { eks: "Selma har **fem** boller på fatet. Så får Selma **én til**. Hvor mange er det nå?", los: ["Du trenger ikke telle alle på nytt!", "Hva kommer etter fem når du teller? **Seks**.", "Selma har **seks** boller. Hvis Selma spiser én, er det **fem** igjen."], f: ark(700, 215, G(300, 100, 2.5, fat("", 105)) + [0, 1, 2, 3, 4].map(i => G(130 + i * 84, 92, .8, bolle())).join("") + G(640, 84, .8, bolle()) + P("M640 44Q610 6 560 40", "none", 4) + P("M578 22L558 42L584 46", "none", 4), "Fem boller på et fat, og én til på vei", 520) },
+    { gjor: "Bygg et tårn. Si «én til» for hver kloss, og hvor mange det er nå. Hvor høyt blir det før det faller? Ta det så ned, én og én.", navn: "Tårnet" }
+  ], oppg: [
+    { grad: 1, sp: "Tegn **én til** i hver rute. Hvor mange blir det?", f: celler([[ballong(), 2, .95], [ball(), 4, .8], [egg(), 3, .85]].map(([t, n, s]) => G(-34, 0, 1, gr(t, n, { s, kol: 2 }))), { h: 230 }), svar: "3 ballonger, 5 baller og 4 egg" },
+    { grad: 2, sp: "Sett strek over **én** ting i hver rute. Hvor mange er det igjen?", f: celler([[eple(), 5, .8], [bolle(), 3, .8], [skjell(), 6, .8]].map(([t, n, s]) => gr(t, n, { s })), { h: 210 }), svar: "4 epler, 2 boller og 5 skjell" },
+    { grad: 3, sp: "Fargelegg det neste tårnet. Det skal ha én kloss til.", f: trapp([4, -5, 8, -9], { h: 460, q: 20 }), svar: "Fem klosser og ni klosser" },
+    { grad: 4, sp: "Skriv tallet som er **én færre** foran, og tallet som er **én til** bak.", f: ark(1000, 400, [4, 7, 9].map((n, i) => rute(270, 68 + i * 132) + TX(500, 98 + i * 132, n, { s: 90 }) + rute(730, 68 + i * 132) + (i ? "" : "")).join("") + TX(110, 80, "én færre", { s: 36, w: 500 }) + TX(890, 80, "én til", { s: 36, w: 500 })), svar: "3, 4, 5. 6, 7, 8. 8, 9, 10." },
+    { grad: 5, sp: "Hvem er jeg? Jeg er **én mer** enn 7 og **én færre** enn 9.", svar: "Åtte" },
+    { grad: 5, sp: "Det er åtte i båten. Én går i land. Så kommer det to om bord. Hvor mange er det nå?", svar: "Ni. Først blir de sju, og så åtte, ni." }
+  ] },
+  { navn: "Første, andre, tredje", ferd: ["m0-ordenstall"], km: "KM13241", antall: 0, inn: [
+    "Det lukter vafler på dekk! Alle stiller seg i kø.",
+    { f: vaffel(), t: "Una står nærmest luka. Hun er **første** i køen." },
+    "Una er **første**, Omar er **andre**, Selma er **tredje**, Leo er **fjerde** og Mira er **femte**. Mira er også **sist**.",
+    { regel: "**Tre** sier hvor *mange* det er. **Tredje** sier *hvilken* plass det er. Selma er tredje, men Selma er bare én.", navn: "Tre eller tredje?" },
+    { tenk: "Una får vaffelen sin og går. Hvem er første i køen nå? Hvilken plass har Selma?", svar: "Omar er første nå. Selma er andre." },
+    { gjor: "Still fem bamser i kø. Hvem er først? Hvem er sist? Hvem er tredje? La den siste snike, og se hva som skjer.", navn: "Bamsekø" }
+  ], oppg: [
+    { grad: 1, sp: "Hvem er først i køen til badekaret? Sett ring. Hvem er sist? Sett kryss.", f: ark(1000, 200, G(0, -50, 1, G(140, 240, 1.15, FF.badekar()) + [and(), G(0, 28, 1, krabbe("#b277d8")), G(0, 34, 1, kylling()), G(0, 34, 1, pinnsv())].map((t, i) => G(400 + i * 172, 200, 1.05, t)).join(""))), svar: "Anda er først, og pinnsvinet er sist." },
+    { grad: 2, sp: "Båtene seiler mot flagget. Skriv 1 på den som er først, så 2 og 3.", f: ark(1000, 330, P("M900 300V50", "none", 5) + P("M900 52L985 84L900 116Z", FA.rod) + [[600, 110, "#ff9a4a"], [260, 210, "#ffd23f"], [420, 310, "#8b62d0"]].map(([x, y, f]) => G(x, y, .95, baat(f)) + `<path d="M${x - 230 + 130} ${y + 6}H${x - 50}" stroke="#8fb7d6" stroke-width="3"/>` + rute(x + 104, y - 34, 70, 76)).join("")), svar: "Båten øverst er nummer 1, den nederst er nummer 2, og den i midten er nummer 3." },
+    { grad: 3, sp: "Tell fra pila. Fargelegg den **tredje** ballongen rød og den **femte** blå.", f: ark(1000, 190, P("M14 90H78M58 70L80 90L58 110", "none", 6) + seq(7).map(i => G(160 + i * 130, 88, 1.5, ballong(HV))).join("")), svar: "Nummer tre er rød, og nummer fem er blå." },
+    { grad: 4, sp: "Hvem er **andre** i køen? Hvem står på **fjerde** plass? Vaflene er til venstre.", f: ark(1000, 260, G(70, 150, 1.3, P("M0 -26C-34 -56 -54 -10 0 28C54 -10 34 -56 0 -26Z", "#e8b25c") + P("M-30 -14L22 22M-14 -30L34 8M30 -14L-22 22M14 -30L-34 8", "none", 1.8)) + [["mira", 230], ["leo", 390], ["selma", 560], ["una", 730], ["omar", 890]].map(([n, x]) => Per(n, x, 246, 1.18, { hale: false })).join("")), svar: "Leo er andre. Una står på fjerde plass." },
+    { grad: 5, sp: "Fire står i kø. Selma er først. Una er sist. Omar står rett bak Selma. Hvilken plass har Leo?", svar: "Tredje plass. Rekkefølgen er Selma, Omar, Leo, Una." }
+  ] },
+  { navn: "Spill: Først til knappen", km: "KM13239 KM13229", antall: 0, inn: [
+    { f: brett() },
+    { regel: "- Dere trenger én terning, og én ting hver til å flytte: en knapp, en kloss eller en rosin.\n- Den yngste begynner. Kast, og flytt like mange felt som terningen viser.\n- **Vind:** Gå to felt fram.\n- **Bølge:** Gå ett felt tilbake.\n- **Bolle:** Kast én gang til.\n- **Seng:** Hvil. Stå over én runde.\n- Den som først kommer til gullknappen, har vunnet.", navn: "Slik spiller dere" },
+    "Tell høyt når dere flytter. Feltet dere står på, telles ikke. Det *neste* feltet er **én**."
+  ], oppg: [
+    { grad: 1, sp: "Kast terningen, og flytt. Sa du ett tall for hvert felt?", svar: "Spill sammen, og tell høyt." },
+    { grad: 2, sp: "Se på brettet. Hvor mange felt har en bølge? Hvor mange har en bolle?", svar: "Tre bølger og to boller" },
+    { grad: 3, sp: "Selma står på Start og kaster en treer. Hvilket felt kommer Selma til? Hva skjer da?", svar: "Vind. Selma får gå to felt til." },
+    { grad: 4, sp: "Omar står på det første bollefeltet. Hvor mange felt er det til den neste vinden?", svar: "Fire" },
+    { grad: 5, sp: "Finn på en ny regel til de røde feltene. Tegn merket her. Prøv spillet med regelen. Ble det morsommere?", f: ark(1000, 330, C(500, 165, 150, "#e8503c", 4) + C(500, 165, 118, HV, 3)), svar: "For eksempel: Syng en sang, eller bytt plass med en annen." }
+  ] },
+  { navn: "Letebilde: Rommene i Tia", km: "KM13229 KM13241", antall: 0, inn: [{ f: rommene() }, "Her har vi tatt av hele siden på Tia, så vi kan se inn. Hvert rom har et nummer, og i rommet er det like mange ting som nummeret sier. Nesten alltid, i hvert fall!"], oppg: [
+    { grad: 1, sp: "Finn knappen. Finn Selma. Finn kaptein Tora.", svar: "Knappen ligger på gulvet i rom 8. Selma er i badekaret, og kapteinen står øverst i styrhuset." },
+    { grad: 1, sp: "Hvilket rom er helt tomt?", svar: "Rom 0" },
+    { grad: 2, sp: "Pek på rommet med ballonger, rommet med kofferter og rommet med støvler. Si tallene.", svar: "7, 4 og 2" },
+    { grad: 3, sp: "Tell bamsene og ballene. Hva er det flest av?", svar: "Bamsene. Det er ti bamser og ni baller." },
+    { grad: 4, sp: "I ett rom mangler det én ting. Hvilket?", svar: "Rom 6. Der er det bare fem kopper." },
+    { grad: 5, sp: "Dere har funnet én knapp til! Fargelegg den. Hvor mange knapper har frakken nå? Hvor mange mangler?", f: frakkfig(1, 1), svar: "Frakken har to. Det mangler åtte." }
+  ] }
+], sam: ["Et tall forteller hvor mange det er. **0** betyr ingen.", "Fem er fem, enten du viser det med tall, fingre, prikker eller streker.", "**Én til** er det neste tallet. **Én færre** er tallet før.", "**Første** er den som er foran. **Sist** er den som er bakerst."] };
+})()
+];
 });
 }

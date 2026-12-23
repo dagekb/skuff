@@ -372,8 +372,8 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       { eks: D`Lysfarten er $3\cdot 10^8$ m/s. Et lysår er avstanden lyset går på ett år. Skriv ett lysår i meter på standardform, og finn hvor lang tid en sonde i 17 km/s bruker til Proxima Centauri, som er 4,2 lysår unna.`, navn: "En oppgave med hjelpemidler", los: [
         D`Ett år er $365\cdot 24\cdot 3600=31\,536\,000\approx 3,15\cdot 10^7$ sekunder.`,
         D`Ett lysår er $3\cdot 10^8\cdot 3,15\cdot 10^7=9,45\cdot 10^{15}\approx 9,5\cdot 10^{15}$ m.`,
-        D`Avstanden er $4,2\cdot 9,5\cdot 10^{15}\approx 4,0\cdot 10^{16}$ m, og farten er $1,7\cdot 10^4$ m/s. Tiden blir $\frac{4,0\cdot 10^{16}}{1,7\cdot 10^4}\approx 2,4\cdot 10^{12}$ s.`,
-        D`Vi gjør om til år: $\frac{2,4\cdot 10^{12}}{3,15\cdot 10^7}\approx 7,5\cdot 10^4$, altså omtrent 75 000 år. Sonden Voyager 1 har omtrent denne farten.`] },
+        D`Avstanden er $4,2\cdot 9,5\cdot 10^{15}\approx 4,0\cdot 10^{16}$ m, og farten er $1,7\cdot 10^4$ m/s. Tiden blir $\frac{4,0\cdot 10^{16}}{1,7\cdot 10^4}\approx 2,35\cdot 10^{12}$ s.`,
+        D`Vi gjør om til år: $\frac{2,35\cdot 10^{12}}{3,15\cdot 10^7}\approx 7,5\cdot 10^4$, altså omtrent 75 000 år. Sonden Voyager 1 har omtrent denne farten.`] },
       { tab: [["Kjennetegn", "Prøv dette"], ["Rot av et stort tall", "Finn det største kvadrattallet som går opp i det"], ["Bokstaver med ulike eksponenter over og under brøkstreken", "Ta én bokstav om gangen, og trekk fra eksponentene"], ["Ulike grunntall, men samme «familie»", D`Skriv alt med det minste grunntallet, som $27=3^3$`], ["Rot i nevneren", "Gang over og under med roten"], ["Sum av tall på standardform", "Gjør tierpotensene like først"]], t: "En liten huskeliste" },
       { tab: [["Når det står …", "… vil oppgaven ha"], ["Regn ut, bestem, finn", "Et svar med mellomregning"], ["Eksakt", "Røtter og brøker, ikke desimaltall"], ["Vis at", "Svaret er gitt. Det er veien dit du får poeng for, så hvert steg må stå der"], ["Forklar, begrunn", "Setninger, gjerne sammen med en figur eller en utregning"], ["Vurder, drøft", "Argumenter for og imot, og en konklusjon"]], t: "Ordene i oppgaven forteller hva slags svar som ventes. De er de samme i hele boka og på eksamen." },
       D`Regn oppgavene på et ark, med mellomregning. Sammenlign med fasiten til slutt, ikke underveis. Står du fast, går du tilbake til eksemplet som likner mest, og prøver så oppgaven en gang til uten å se. Da lærer du mest.`
@@ -418,7 +418,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       $$G+\frac{p}{100}\cdot G=G\cdot\left(1+\frac{p}{100}\right)$$
 
       Parentesen er vekstfaktoren. Går verdien ned, trekker vi fra i stedet. Settes jakka ned 30 %, betaler du 70 %, og $v=0,70$.`,
-      { regel: D`**Økning på $p$ %:** $v=1+\frac{p}{100}$. **Nedgang på $p$ %:** $v=1-\frac{p}{100}$.
+      { regel: D`**Økning på $p$ %:** $v=1+\frac{p}{100}$. **Nedgang på $p$ %:** $v=1-\frac{p}{100}$.
 
         $$\text{ny verdi}=\text{gammel verdi}\cdot v\qquad v=\frac{\text{ny verdi}}{\text{gammel verdi}}$$`, navn: "Vekstfaktor" },
       { eks: D`Folketallet i Norge var 5 594 340 ved starten av 2025 og 5 627 400 ett år senere. Hvor mange prosent økte det?`, los: [
@@ -450,10 +450,10 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
     ], oppg: [
       { grad: 3, sp: D`En genser selges med 25 % merverdiavgift lagt til og koster da 625 kr. Hvor mange kroner av prisen er avgift? Hvor mange prosent av *utsalgsprisen* er det?`, svar: D`Uten avgift: $\frac{625}{1,25}=500$ kr. Avgiften er 125 kr. $\frac{125}{625}=0,20=20\,\%$ av utsalgsprisen.` },
       { grad: 4, sp: D`En pris settes først ned 20 %. Hvor mange prosent må den settes opp for å komme tilbake til det den var?`, svar: D`$0,80\cdot v=1$ gir $v=\frac{1}{0,80}=1,25$. Den må opp 25 %.` },
-      { grad: 5, sp: D`En pris settes opp $p$ % og deretter ned $p$ %. Vis at den alltid ender lavere enn den startet (når $p>0$).`, linjer: 4, svar: D`Skriv $x=\frac{p}{100}$. Samlet vekstfaktor er $(1+x)(1-x)=1-x^2$. Siden $x^2>0$, er faktoren mindre enn 1, og prisen har gått ned.` }
+      { grad: 5, sp: D`En pris settes opp $p$ prosent og deretter ned $p$ prosent. Vis at den alltid ender lavere enn den startet (når $p>0$).`, linjer: 4, svar: D`Skriv $x=\frac{p}{100}$. Samlet vekstfaktor er $(1+x)(1-x)=1-x^2$. Siden $x^2>0$, er faktoren mindre enn 1, og prisen har gått ned.` }
     ] },
-  { navn: "Promille og prosentpoeng", ferd: ["m11-promille"], inn: [
-      D`Flåmsbana går fra fjorden i Aurland til Myrdal på høyfjellet, 864 meter over havet. Der linja er brattest, er stigningen 55 promille. Det høres ikke mye ut. Likevel er den en av de bratteste jernbanene i verden med vanlige skinner. For å forstå tallet må vi vite hva en promille er, og hva stigning betyr.`,
+  { navn: "Promille og prosentpoeng", ferd: ["m11-promille"], antall: 1, inn: [
+      D`Flåmsbana går fra fjorden i Aurland til Myrdal på høyfjellet, 866 meter over havet. Der linja er brattest, er stigningen 55 promille. Det høres ikke mye ut. Likevel er den en av de bratteste jernbanene i verden med vanlige skinner. For å forstå tallet må vi vite hva en promille er, og hva stigning betyr.`,
       { regel: D`**Prosent** (%) betyr «av hundre» og **promille** (‰) betyr «av tusen»:
 
         $$1\,\%=\frac{1}{100}=0,01\qquad 1\,‰=\frac{1}{1000}=0,001\qquad 1\,\%=10\,‰$$`, navn: "Prosent og promille" },
@@ -465,10 +465,10 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       D`### Stigning
       **Stigning** er høyden opp delt på avstanden bortover. En vei som går 8 meter opp på 100 meter bortover, har stigningen $\frac{8}{100}=8\,\%$. På jernbane bruker vi promille, for tog klarer bare svært slake bakker.`,
       { f: geo({ p: { A: [0, 0], B: [10, 0], C: [10, 1.6] }, flate: [["ABC", "gronn"]], l: [["AB", "1000 m bortover"], ["BC", "55 m opp"], ["AC", "", { f: "bla" }]], v: [["ABC", "90"]], n: { A: "", B: "", C: "" }, b: 400, hoy: 130, kant: 40, ekstra: (X, Y) => "" }), t: D`Stigning på 55 ‰. Tegningen er gjort brattere enn virkeligheten, ellers ville den sett nesten flat ut.` },
-      { eks: D`Flåmsbana er 20,2 km lang, og den stiger fra 2 til 864 meter over havet. Hva er den gjennomsnittlige stigningen?`, los: [
-        D`Høyden er $864-2=862$ m. Lengden er 20 200 m. Vi regner i samme enhet.`,
-        D`Stigningen er $\frac{862}{20\,200}\approx 0,0427=42,7\,‰$.`,
-        D`20,2 km er målt langs skinnene, ikke rett bortover. For så slake bakker er forskjellen liten: Pytagoras gir $\sqrt{20\,200^2-862^2}\approx 20\,182$ m. Stigningen blir fremdeles 42,7 ‰. Å se om en forenkling betyr noe, er en viktig del av modellering.`] },
+      { eks: D`Flåmsbana er 20,2 km lang, og den stiger fra 2 til 866 meter over havet. Hva er den gjennomsnittlige stigningen?`, los: [
+        D`Høyden er $866-2=864$ m. Lengden er 20 200 m. Vi regner i samme enhet.`,
+        D`Stigningen er $\frac{864}{20\,200}\approx 0,0428=42,8\,‰$.`,
+        D`20,2 km er målt langs skinnene, ikke rett bortover. For så slake bakker er forskjellen liten: Pytagoras gir $\sqrt{20\,200^2-864^2}\approx 20\,182$ m. Stigningen blir fremdeles 42,8 ‰. Å se om en forenkling betyr noe, er en viktig del av modellering.`] },
       D`### Poeng eller prosent?
       Renta på et lån går fra 4 % til 5 %. Har den økt med 1 % eller med 25 %? Begge tallene er på bordet, men de svarer på ulike spørsmål.
 
@@ -484,12 +484,14 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
         D`Kan den vokse like mye en gang til? Nei. En andel kan aldri bli mer enn 100 %. Det skal vi huske når vi lager modeller i kapittel 11. (Tall fra Statistisk sentralbyrå.)`] },
       { tenk: D`To medisiner halverer risikoen for en sykdom. Den ene fra 20 % til 10 %, den andre fra 2 ‰ til 1 ‰. Er de like nyttige? Bruk ordene prosent og poeng i svaret.`, svar: D`I prosent er nedgangen like stor, 50 %. Men i poeng er den første 10 prosentpoeng og den andre bare 0,1 prosentpoeng. Av 1000 personer slipper 100 sykdommen med den første og 1 med den andre.` }
     ], oppg: [
-      { grad: 3, sp: D`En rullestolrampe skal ikke være brattere enn 1 : 15. Hvor mange promille er det? Hvor lang må den være (bortover) for å komme 45 cm opp?`, svar: D`$\frac{1}{15}\approx 0,0667=66,7\,‰$. Lengden er $45\cdot 15=675$ cm $=6,75$ m.` },
+      { grad: 1, sp: D`Skriv som promille: **a)** 4 % $\quad$ **b)** 0,015 $\quad$ **c)** $\frac{1}{200}$`, svar: D`**a)** 40 ‰ **b)** 15 ‰ **c)** $\frac{5}{1000}=5\,‰$` },
+      { grad: 2, sp: D`Vannet i de store havene inneholder omtrent 35 ‰ salt. Hvor mye salt er det i 2 kg havvann? Hvor mye havvann må dampe bort for å gi 1 kg salt?`, svar: D`$2000\cdot 0,035=70$ g. $\frac{1}{0,035}\approx 28,6$ kg.` },
+      { grad: 3, sp: D`En rullestolrampe har stigningen 1 : 15. Hvor mange promille er det? Hvor lang må den være (bortover) for å komme 45 cm opp?`, svar: D`$\frac{1}{15}\approx 0,0667=66,7\,‰$. Lengden er $45\cdot 15=675$ cm $=6,75$ m.` },
       { grad: 4, sp: D`En avis skriver: «Arbeidsledigheten falt fra 4,0 % til 3,6 %, en nedgang på 0,4 %.» Rett setningen på to måter, slik at begge blir riktige.`, svar: D`«… en nedgang på 0,4 prosentpoeng.» Eller: $\frac{0,4}{4,0}=10\,\%$, altså «… en nedgang på 10 %.»` },
       { grad: 5, sp: D`En løsning på 2 kg inneholder 9 ‰ salt. Hvor mye rent vann må tappes i for at saltinnholdet skal bli 6 ‰?`, svar: D`Saltet veier $2000\cdot 0,009=18$ g. Da må hele løsningen veie $\frac{18}{0,006}=3000$ g. Det må i 1 kg vann.` }
     ] },
-  { navn: "Sammensatte enheter", ferd: ["m11-enheter"], inn: [
-      D`I 1999 mistet NASA romsonden *Mars Climate Orbiter* ved Mars. Den kom for lavt inn og gikk trolig i stykker i atmosfæren. Et dataprogram oppga skyvekraften i en amerikansk enhet, mens et annet trodde tallet var i den metriske. Regningen var riktig, men enheten var feil. Tall uten enhet er bare halve svaret.`,
+  { navn: "Sammensatte enheter", ferd: ["m11-enheter"], antall: 1, inn: [
+      D`I 1999 mistet NASA romsonden *Mars Climate Orbiter* ved Mars. Den kom for lavt inn og gikk trolig i stykker i atmosfæren. Et dataprogram på bakken oppga virkningen av styrerakettene i en amerikansk enhet, mens et annet regnet med at tallet var i den metriske. Regningen var riktig, men enheten var feil. Tall uten enhet er bare halve svaret.`,
       { regel: D`En **sammensatt enhet** er bygd av andre enheter. Ordet «per» betyr **delt på**:
 
         $$\text{fart}=\frac{\text{km}}{\text{h}}\qquad\text{tetthet}=\frac{\text{g}}{\text{cm}^3}\qquad\text{literpris}=\frac{\text{kr}}{\text{L}}$$
@@ -524,6 +526,8 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
         D`Den samme tenkemåten gir en formel. Kjører bilen $x$ mil, er kostnaden $K(x)=0,55\cdot 21,50\cdot x=11,825x$ kroner. Tallet foran $x$ er kroner per mil.`] },
       { tenk: D`Du sykler til skolen i 10 km/h og hjem samme vei i 30 km/h. Hvorfor er ikke snittfarten 20 km/h? Finn den riktige.`, svar: D`Du bruker mye lengre tid på den sakte turen, så den teller mest. Velg for eksempel 30 km hver vei: 3 timer dit og 1 time hjem. Det er 60 km på 4 timer, altså 15 km/h. Lengden på veien betyr ikke noe for svaret.` }
     ], oppg: [
+      { grad: 1, sp: abc("Gjør om:", "72 km/h til m/s", "15 m/s til km/h", "2,5 m² til dm²"), svar: svar("20 m/s", "54 km/h", "250 dm²") },
+      { grad: 3, sp: D`En dusj bruker 12 liter vann i minuttet. Fire personer dusjer 6 minutter hver, hver dag i et år. Hvor mange kubikkmeter vann blir det?`, svar: D`$12\cdot 6\cdot 4\cdot 365=105\,120$ liter. $1$ m³ er 1000 liter, så det er omtrent 105 m³.` },
       { grad: 2, sp: D`Vann har tettheten 1000 kg/m³. Hvor mange g/cm³ er det?`, svar: D`$\frac{1000\cdot 1000\,\text{g}}{1\,000\,000\,\text{cm}^3}=1$ g/cm³` },
       { grad: 4, sp: D`I en formel for bremselengde står det $s=\frac{v^2}{2\cdot a}$, der $v$ er fart i m/s og $a$ er i m/s². Vis at enheten til $s$ blir meter.`, svar: D`$\frac{(\text{m/s})^2}{\text{m/s}^2}=\frac{\text{m}^2}{\text{s}^2}\cdot\frac{\text{s}^2}{\text{m}}=\text{m}$. Tallet 2 har ingen enhet.` },
       { grad: 5, sp: D`Du sykler en strekning i farten $a$ og samme vei tilbake i farten $b$. Vis at snittfarten er $\frac{2ab}{a+b}$.`, linjer: 4, svar: D`La strekningen være $s$. Tiden er $\frac{s}{a}+\frac{s}{b}=\frac{s(a+b)}{ab}$. Snittfarten er $2s$ delt på dette: $\frac{2ab}{a+b}$.` }
@@ -539,7 +543,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
         D`Sett opp historien framover først. La nyprisen være $x$. Ett år med 0,82 og tre år med 0,88 gir $x\cdot 0,82\cdot 0,88^3=223\,500$.`,
         D`Den samlede vekstfaktoren er $0,82\cdot 0,88^3\approx 0,5588$. Bilen har altså mistet omtrent 44 % av verdien.`,
         D`Del på faktoren: $x=\frac{223\,500}{0,5588}\approx 399\,964$. Bilen kostet omtrent 400 000 kr.`,
-        D`Kontroll framover: $400\,000\cdot 0,82\cdot 0,88^3\approx 223\,525$. Det passer med det vi fikk oppgitt.`] },
+        D`Kontroll framover: $400\,000\cdot 0,82\cdot 0,88^3\approx 223\,523$. Det passer med det vi fikk oppgitt.`] },
       { eks: D`Regnet et døgn var 40 mm. Et tak er 120 m² (sett ovenfra). Hvor mange liter vann falt på taket?`, navn: "Når enhetene er oppgaven", los: [
         D`40 mm regn betyr et 40 mm høyt lag vann over hele flaten. Volumet er grunnflate ganger høyde.`,
         D`Bruk samme enhet: 40 mm = 0,040 m. Da er $V=120\,\text{m}^2\cdot 0,040\,\text{m}=4,8\,\text{m}^3$.`,
@@ -558,7 +562,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       { grad: 3, sp: MED + D`Lyd går omtrent 340 m/s i luft. Du ser et lyn og hører tordenen 7 sekunder senere. Hvor mange km unna var lynet? Forklar hvorfor «del på tre» er en god tommelfingerregel.`, svar: D`$340\cdot 7=2380$ m, omtrent 2,4 km. På 3 s går lyden $1020$ m, altså omtrent 1 km.` },
       { grad: 4, sp: MED + D`Et kakestykke på 80 g inneholder 26 % sukker. Et annet på 120 g inneholder 16 %. Du spiser begge. Hvor mange prosent sukker var det i maten til sammen?`, svar: D`Sukker: $80\cdot 0,26+120\cdot 0,16=20,8+19,2=40$ g av 200 g. Det er 20 %.` },
       { grad: 4, sp: MED + D`Prisen på en vare økte like mange prosent to år på rad, fra 250 kr til 302,50 kr. Hvor mange prosent var det hvert år?`, svar: D`$v^2=\frac{302,50}{250}=1,21$, så $v=1,10$. Det var 10 % hvert år.` },
-      { grad: 5, sp: UTEN + abc(D`Lønna til Jonas øker med $p$ % i året. Prisene øker med 2 % i året.`, D`Lønna øker 5 % ett år. Hvor mange prosent mer kan han kjøpe for lønna, omtrent? Sett opp regnestykket.`, D`Hvorfor er ikke svaret nøyaktig 3 %?`), svar: svar(D`$\frac{1,05}{1,02}\approx 1,029$, altså omtrent 2,9 %.`, D`Kjøpekraften er lønn *delt på* priser. Vi deler vekstfaktorer, vi trekker ikke fra prosenter.`) }
+      { grad: 5, sp: UTEN + abc(D`Lønna til Jonas øker med 5 % ett år. Samme år øker prisene med 2 %.`, D`Hvor mange prosent mer kan han kjøpe for lønna, omtrent? Sett opp regnestykket.`, D`Hvorfor er ikke svaret nøyaktig 3 %?`), svar: svar(D`$\frac{1,05}{1,02}\approx 1,029$, altså omtrent 2,9 %.`, D`Kjøpekraften er lønn *delt på* priser. Vi deler vekstfaktorer, vi trekker ikke fra prosenter.`) }
     ] }
   ],
   sam: [
@@ -640,7 +644,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
         D`Trekk fra $a$: $b=\frac{2A}{h}-a$.`,
         D`Kontroller med tall. Er $a=3$, $b=5$ og $h=4$, er $A=16$. Formelen gir $\frac{32}{4}-3=5$.`] },
       D`I de to eksemplene sto bokstaven vi lette etter bare ett sted. Når den står flere steder, trenger vi trikset i steg 3. Å sette utenfor parentes er det samme som å trekke sammen $5x+2x=(5+2)x$, bare at tallene er bokstaver.`,
-      { eks: D`To motstander i en strømkrets erstattes av én motstand $R$ når $\frac{1}{R}=\frac{1}{a}+\frac{1}{b}$. Finn en formel for $a$.`, los: [
+      { eks: D`To motstander $a$ og $b$ i parallell virker som én motstand $R$, der $\frac{1}{R}=\frac{1}{a}+\frac{1}{b}$. Finn en formel for $a$.`, los: [
         D`Fellesnevneren er $Rab$. Gang hvert ledd med den: $ab=Rb+Ra$.`,
         D`Nå står $a$ i to ledd. Samle dem på samme side: $ab-Ra=Rb$.`,
         D`Sett $a$ utenfor: $a(b-R)=Rb$.`,
@@ -659,7 +663,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       { grad: 1, sp: D`Løs $U=R\cdot I$ for $I$.`, svar: D`$I=\frac{U}{R}$` },
       { grad: 2, sp: D`Omkretsen av et rektangel er $O=2a+2b$. Finn en formel for $a$, og bruk den når $O=30$ og $b=6$.`, svar: D`$a=\frac{O-2b}{2}=\frac{O}{2}-b$. Med tallene: $a=15-6=9$.` },
       { grad: 3, sp: D`Volumet av en kjegle er $V=\frac{\pi r^2h}{3}$. Finn en formel for $r$.`, svar: D`$3V=\pi r^2h$, så $r^2=\frac{3V}{\pi h}$ og $r=\sqrt{\frac{3V}{\pi h}}$.` },
-      { grad: 3, sp: D`Kroppsmasseindeks er $K=\frac{m}{h^2}$. Finn en formel for $h$. Hvilken enhet får $h$ når $K$ er i kg/m² og $m$ i kg?`, svar: D`$h=\sqrt{\frac{m}{K}}$. Enheten er $\sqrt{\text{m}^2}=\text{m}$.` },
+      { grad: 3, sp: D`En pendel med lengden $L$ bruker tiden $T=2\pi\sqrt{\frac{L}{g}}$ på å svinge fram og tilbake. Finn en formel for $L$. Hvilken enhet får $L$ når $g$ er i m/s² og $T$ i s?`, svar: D`Del på $2\pi$ og kvadrer: $\frac{T^2}{4\pi^2}=\frac{L}{g}$, så $L=\frac{gT^2}{4\pi^2}$. Enheten er $\frac{\text{m}}{\text{s}^2}\cdot\text{s}^2=\text{m}$.` },
       { grad: 4, sp: D`Løs $S=\frac{a}{1-k}$ for $k$.`, svar: D`$S(1-k)=a$ gir $S-Sk=a$, så $Sk=S-a$ og $k=\frac{S-a}{S}=1-\frac{a}{S}$.` },
       { grad: 5, sp: D`Løs $y=\frac{x+2}{x-1}$ for $x$. Hvilken verdi kan $y$ aldri få?`, svar: D`$y(x-1)=x+2$ gir $xy-y=x+2$, så $x(y-1)=y+2$ og $x=\frac{y+2}{y-1}$. Nevneren kan ikke være null, så $y\neq 1$.` }
     ] },
@@ -756,7 +760,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       { eks: D`En ball kastes opp, og høyden etter $t$ sekunder er $h(t)=1,8+12t-5t^2$ meter. Ballen treffer bakken etter omtrent 2,5 sekunder. Finn $h(0)$ og $h(1)$, og forklar hva de betyr. Hva er en fornuftig definisjonsmengde?`, los: [
         D`$h(0)=1,8$. Ballen forlater hånda 1,8 meter over bakken.`,
         D`$h(1)=1,8+12-5=8,8$. Etter ett sekund er ballen 8,8 meter oppe.`,
-        D`Modellen gjelder fra kastet til ballen lander, altså omtrent $D_h=[0, 2,5]$. For større $t$ blir $h$ negativ, som om ballen fortsatte ned gjennom bakken. Regningen protesterer ikke, så det må vi gjøre selv.`] },
+        D`Modellen gjelder fra kastet til ballen lander, altså omtrent $D_h=[0; 2,5]$. For større $t$ blir $h$ negativ, som om ballen fortsatte ned gjennom bakken. Regningen protesterer ikke, så det må vi gjøre selv.`] },
       { feil: D`$f(0)=2$ betyr at grafen skjærer $x$-aksen i 2.`, rett: D`$f(0)=2$ betyr at $x=0$ gir $y=2$. Det er punktet $(0, 2)$ på **$y$-aksen**. Skjæring med $x$-aksen i 2 skrives $f(2)=0$. En slik $x$-verdi kalles et **nullpunkt**.` },
       { tenk: D`Hvert menneske har én høyde. Er «høyde» en funksjon av «menneske»? Er «menneske» en funksjon av «høyde»?`, svar: D`Den første er en funksjon, for hvert menneske har nøyaktig én høyde (på et gitt tidspunkt). Den andre er det ikke, for mange mennesker er 170 cm.` }
     ], oppg: [
@@ -778,7 +782,7 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
       $$f(x+1)-f(x)=a(x+1)+b-(ax+b)=a$$
 
       $x$ forsvant! Økningen er den samme uansett hvor vi er på linja, og derfor blir grafen rett. Går vi $\Delta x$ steg bortover, blir endringen $a\cdot\Delta x$. Tegnet $\Delta$ (delta) betyr «endring i». Snur vi på det, får vi formelen for stigningstallet.`,
-      { f: graf({ x: [-1, 6], y: [-1, 9], h: 290, f: [{ f: x => 1.5 * x + 1, navn: "y = 1,5x + 1", navnX: 2, ved: 1 }], linje: [{ x1: 1, y1: 2.5, x2: 5, y2: 2.5, farge: "gronn" }, { x1: 5, y1: 2.5, x2: 5, y2: 8.5, farge: "rod" }, { x1: 0, y1: 1, x2: 1, y2: 1, farge: "gronn" }], punkt: [{ x: 1, y: 2.5 }, { x: 5, y: 8.5 }] }, M => tx(M.X(3), M.Y(2.5) + 20, "Δx = 4", { f: "gronn", s: 16 }) + tx(M.X(5) + 8, M.Y(5.5), "Δy = 6", { f: "rod", s: 16, a: "start" })), t: D`Fra $(1; 2,5)$ til $(5; 8,5)$ er $\Delta x=4$ og $\Delta y=6$. Stigningstallet er $\frac{6}{4}=1,5$, og du får det samme med hvilke to punkter du vil.` },
+      { f: graf({ x: [-1, 6], y: [-1, 9], h: 290, f: [{ f: x => 1.5 * x + 1, navn: "y = 1,5x + 1", navnX: 2, ved: 1 }], linje: [{ x1: 1, y1: 2.5, x2: 5, y2: 2.5, farge: "gronn" }, { x1: 5, y1: 2.5, x2: 5, y2: 8.5, farge: "rod" }, { x1: 0, y1: 1, x2: 1, y2: 1, farge: "gronn" }, { x1: 1, y1: 1, x2: 1, y2: 2.5, farge: "rod" }], punkt: [{ x: 1, y: 2.5 }, { x: 5, y: 8.5 }] }, M => tx(M.X(3), M.Y(2.5) + 20, "Δx = 4", { f: "gronn", s: 16 }) + tx(M.X(5) + 8, M.Y(5.5), "Δy = 6", { f: "rod", s: 16, a: "start" })), t: D`Fra $(1; 2,5)$ til $(5; 8,5)$ er $\Delta x=4$ og $\Delta y=6$. Stigningstallet er $\frac{6}{4}=1,5$, og du får det samme med hvilke to punkter du vil.` },
       { regel: D`Går linja gjennom $(x_1, y_1)$ og $(x_2, y_2)$, er
 
         $$a=\frac{\Delta y}{\Delta x}=\frac{y_2-y_1}{x_2-x_1}$$
@@ -794,11 +798,11 @@ bok("matte-1t", { navn: "Matte 1T", under: "Teoretisk matematikk for VG1", fag: 
 
       ### Modeller med rette linjer
       En lineær modell passer når noe endrer seg med *like mye* for hver enhet. Da er arbeidet alltid det samme: Finn ut hva de to tallene betyr, med enhet.`,
-      { eks: D`Et stearinlys er 24 cm langt når det tennes. Etter 3 timer er det 16,5 cm. Lag en modell for lengden $L(t)$, og finn når lyset er brent ned.`, los: [
-        D`To punkter er kjent: $(0; 24)$ og $(3; 16,5)$. Stigningstallet er $a=\frac{16,5-24}{3-0}=-2,5$. Lyset blir 2,5 cm kortere per time.`,
-        D`Konstantleddet er startlengden, 24 cm. Modellen er $L(t)=-2,5t+24$.`,
-        D`Lyset er brent ned når $L(t)=0$: $2,5t=24$, så $t=9,6$. Det er 9 timer og 36 minutter.`,
-        D`Modellen gjelder for $D_L=[0; 9,6]$. Den bygger på at lyset brenner like fort hele tiden, så det må være like tykt over det hele.`] },
+      { eks: D`Et stearinlys er 27 cm langt når det tennes. Etter 3 timer er det 19,5 cm. Lag en modell for lengden $L(t)$, og finn når lyset er brent ned.`, los: [
+        D`To punkter er kjent: $(0; 27)$ og $(3; 19,5)$. Stigningstallet er $a=\frac{19,5-27}{3-0}=-2,5$. Lyset blir 2,5 cm kortere per time.`,
+        D`Konstantleddet er startlengden, 27 cm. Modellen er $L(t)=-2,5t+27$.`,
+        D`Lyset er brent ned når $L(t)=0$: $2,5t=27$, så $t=10,8$. Det er 10 timer og 48 minutter.`,
+        D`Modellen gjelder for $D_L=[0; 10,8]$. Den bygger på at lyset brenner like fort hele tiden, så det må være like tykt over det hele.`] },
       { eks: D`Et mobilabonnement koster 199 kr i måneden pluss 0,49 kr per minutt. Et annet koster 349 kr med fri ringetid. Når lønner det siste seg?`, los: [
         D`La $x$ være antall minutter. Kostnadene er $A(x)=0,49x+199$ og $B(x)=349$.`,
         D`Finn ut når de er like: $0,49x+199=349$ gir $0,49x=150$ og $x\approx 306$.`,
