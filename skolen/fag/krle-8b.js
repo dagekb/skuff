@@ -314,7 +314,7 @@ Object.assign(FIG, {
   skille: () => F.tabell([["Ordet", "Sier noe om"], ["Muslim", "religion"], ["Araber", "språk og kultur"], ["Allah", "det arabiske ordet for Gud"], ["Islam", "å overgi seg til Gud. I slekt med *salam*, fred"]]),
   mlinje: () => F.tidslinje([[570, "Muhammed fødes"], [610, "Den første åpenbaringen"], [622, "Hijra, reisen til Medina"], [632, "Han dør"], [650, "Koranen samles i én bok"]]),
   kildeisl: () => F.tabell([["Kilde", "Hva det er"], ["Koranen", "Guds ord, etter muslimsk tro"], ["Hadith", "fortellinger om hva Muhammed sa og gjorde"], ["Sunna", "eksemplet hans, som mange følger"], ["Tolkning", "det de lærde kommer fram til"]]),
-  sunnisjia: () => F.tabell([["", "Sunni", "Sjia"], ["Andel (cirka)", "85–90 %", "10–15 %"], ["Hvem skulle lede etter Muhammed?", "den som fellesskapet valgte", "en fra familien, først Ali"], ["Felles", "Koranen, Mekka, søylene", "Koranen, Mekka, søylene"]]),
+  sunnisjia: () => F.tabell([["", "Sunni", "Sjia"], ["Andel (cirka)", "85–90 %", "10–15 %"], ["Leder etter Muhammed", "den fellesskapet valgte", "en fra familien, først Ali"], ["Felles", "Koranen, Mekka, søylene", "Koranen, Mekka, søylene"]]),
   mstemmer: () => F.chat([["Amina", "Jeg bruker hijab fordi jeg mener at Gud ønsker det."], ["Sara", "Jeg er like mye muslim uten. For meg handler tro om det inni."], ["Yusuf", "Jeg ber på fredager. Ellers tenker jeg mest på å være en god venn."]]),
   mnorge: () => F.utvikling([[2006, 72], [2016, 148], [2026, 202]], { enhet: "tusen", navn: "Medlemmer i muslimske trossamfunn" }),
   zakat: () => F.kilde("Hos oss samler moskeen inn i ramadan. Halvparten går til familier her i byen, resten til folk som er på flukt. Vi spør aldri hvem de er, eller hva de tror på.", { slag: "intervju", hvem: "Bilal, ansvarlig for innsamlingen", tenkt: true }),
@@ -637,7 +637,7 @@ const DILEMMA = [
   ["Ventelisten", "En lege kan flytte sin egen søster foran i køen til en operasjon.", "Alle pasienter skal behandles likt.", "Hopper søsteren over, kan en som er sykere, bli verre.", "En god lege er upartisk, også når det gjelder familien."]
 ];
 const TANKE = ["Pliktetikk", "Konsekvensetikk", "Dydsetikk"], TANKEHVORFOR = ["Argumentet viser til en regel, et løfte eller en rettighet som gjelder uansett.", "Argumentet viser til hva som kommer til å skje, og hvem det går ut over.", "Argumentet viser til hva slags menneske man vil være."];
-const NAVN8 = ["Mina", "Elias", "Fatima", "Jonas", "Leah", "Omar", "Sofie", "Noah", "Zara", "Ravi", "Ella", "Mateo"];
+const NAVN8 = ["Mina", "Elias", "Fatima", "Jonas", "Leah", "Samir", "Sofie", "Noah", "Zara", "Ravi", "Ella", "Mateo"];
 const smaa = t => t.charAt(0).toLowerCase() + t.slice(1);
 const dilemmaO = (n, r) => {
   const d = r.av(DILEMMA), i = r.hel(0, 2), arg = d.slice(2), form = r.av(n < 3 ? ["navn", "navn", "finn"] : n < 5 ? ["navn", "finn", "chat"] : ["finn", "chat", "chat"]), fas = TANKE.map((t, j) => `**${t}:** «${arg[j]}»`).join("\n");
@@ -653,7 +653,7 @@ Object.assign(FIG, {
   mot: () => middel("feighet", "mot", "dumdristighet"),
   svakhet: () => F.tabell([["Tankegang", "Sterk side", "Svak side"], ["Plikt", "gir trygghet og lik behandling", "hva gjør man når to plikter kolliderer?"], ["Konsekvens", "tar hensyn til alle som blir berørt", "ingen vet sikkert hva som skjer"], ["Dyd", "gjelder hele livet, ikke bare ett valg", "sier ikke alltid hva man skal gjøre nå"]]),
   etmoral: () => F.tabell([["Moral", "Etikk"], ["det du mener og gjør", "å tenke over *hvorfor*"], ["«Jeg juger ikke for venner.»", "«Er det alltid galt å lyve?»"]]),
-  lommebok: () => F.chat([["Elias", "Behold pengene. Ingen får vite det."], ["Mina", "De er ikke dine."], ["Omar", "Tenk på han som har mistet dem."], ["Leah", "Vil du være en som gjør sånt?"]]),
+  lommebok: () => F.chat([["Elias", "Behold pengene. Ingen får vite det."], ["Mina", "De er ikke dine."], ["Samir", "Tenk på han som har mistet dem."], ["Leah", "Vil du være en som gjør sånt?"]]),
   arne: () => F.kilde("Under krigen skjulte en familie en flyktning på loftet. Da soldatene banket på, sa moren: «Nei, her er det ingen.»", { slag: "Et eksempel å tenke på", tenkt: true }),
   regnestykke: () => F.tabell([["Valg", "Hvem får det bedre?", "Hvem får det verre?"], ["A: ny skatepark", "80 ungdommer", "3 naboer (bråk)"], ["B: ny benk", "10 eldre", "ingen"]])
 });
@@ -774,7 +774,7 @@ const GREP8 = [
   ["Falskt dilemma", "Jeg er ikke sikker på hvem som begynte krangelen.", "Enten er du med meg, eller så er du mot meg.", "Man kan være venn med begge eller være usikker."]
 ];
 const GREPNAVN = ["Stråmann", "Personangrep", "Generalisering", "Falskt dilemma"], GREPHVA = { Stråmann: "å svare på noe den andre ikke har sagt", Personangrep: "å gå på personen i stedet for saken", Generalisering: "å la noen få stå for alle", "Falskt dilemma": "å late som det bare finnes to muligheter" };
-const PAR8 = [["Mina", "Elias"], ["Omar", "Leah"], ["Fatima", "Jonas"], ["Ravi", "Sofie"], ["Zara", "Mateo"], ["Ella", "Noah"]];
+const PAR8 = [["Mina", "Elias"], ["Samir", "Leah"], ["Fatima", "Jonas"], ["Ravi", "Sofie"], ["Zara", "Mateo"], ["Ella", "Noah"]];
 const grepO = (n, r) => {
   const g = r.av(GREP8), p = r.bland(r.av(PAR8)), fig = F.chat([[p[0], g[1]], [p[1], g[2]]]);
   if (n < 4 || r.sjanse(.5)) return { type: "valg", sp: n < 3 ? `Hva gjør **${p[1]}** galt i svaret?` : `Hvilket uheldig grep bruker **${p[1]}**?`, fig, svar: n < 3 ? stor(GREPHVA[g[0]].replace(/^å /, "")).replace(/^Svare/, "Svarer").replace(/^Gå/, "Går").replace(/^La /, "Lar ").replace(/^Late/, "Later") : g[0], feil: GREPNAVN.filter(x => x !== g[0]).map(x => n < 3 ? stor(GREPHVA[x].replace(/^å /, "")).replace(/^Svare/, "Svarer").replace(/^Gå/, "Går").replace(/^La /, "Lar ").replace(/^Late/, "Later") : x), hint: "Sammenlign det som ble sagt, med det svaret handler om. Hva er byttet ut?", losning: `**${g[0]}** er ${GREPHVA[g[0]]}. ${g[3]}` };
@@ -929,7 +929,7 @@ const KOMSAK = [
   ["Respekt", "Noen lager en morsom video om dialekten til den nye i klassen.", "Personen blir gjort til latter for noe hun er."],
   ["Respekt", "I gruppechatten er det noen som ler av hijaben til en medelev.", "En persons tro og klær blir gjort til en vits."],
   ["Respekt", "En elev himler med øynene hver gang Jakob sier noe.", "Også kroppsspråk er kommunikasjon."],
-  ["Respekt", "Alle i chatten svarer hverandre, men ingen svarer når Selma skriver.", "Taushet kan være en måte å stenge noen ute på."],
+  ["Respekt", "Alle i chatten svarer hverandre, men ingen svarer når Ingrid skriver.", "Taushet kan være en måte å stenge noen ute på."],
   ["Respekt", "Etter kampen skriver noen «bønder og tapere» om laget fra nabobygda.", "Skjellsord om en gruppe rammer alle som er med i den."],
   ["Å si fra", "En venn skriver at hun ikke orker mer, og ber deg om ikke å si det til noen.", "Når noen kan være i fare, går sikkerheten foran løftet."],
   ["Å si fra", "Du får vite at en gutt i 7. klasse blir truet på vei hjem.", "Voksne må få vite det, så de kan hjelpe ham."],
@@ -942,7 +942,7 @@ const komO = (n, r) => { const x = r.av(KOMSAK), i = KOMNAVN.indexOf(x[0]), omv 
 const spredO = (n, r) => { const d = r.av(n < 4 ? [2, 3, 5, 10] : [3, 4, 5, 6]), k = n < 4 ? 2 : r.av([2, 3]), sv = d ** k; return { type: "tall", sp: `Et rykte sendes til **${d}** personer. Hver av dem sender det videre til **${d} nye**${k === 3 ? `, og hver av dem igjen til **${d} nye**` : ""}. Hvor mange får det i den **siste** runden?`, svar: sv, hint: `Regn én runde om gangen. Den første runden er ${d}.`, losning: `${Array(k).fill(d).join(" · ")} = **${tall(sv)}**. Et rykte vokser fort, og ingen kan hente det tilbake. Derfor er det viktigst å stoppe *før* man deler.` }; };
 Object.assign(FIG, {
   okmelding: () => F.chat([["Du", "Jeg rekker ikke å komme i dag, beklager!"], ["Iben", "ok."]]),
-  former: () => F.tabell([["Form", "Fordel", "Pass på"], ["Ansikt til ansikt", "du ser hvordan den andre har det", "ord kan ikke tas tilbake"], ["Melding", "du kan tenke før du svarer", "tonefallet blir borte"], ["Gruppechat", "alle får vite det samme", "lett å bli holdt utenfor"], ["Åpent innlegg", "du når mange", "du vet ikke hvem som leser"]]),
+  former: () => F.tabell([["Form", "Fordel", "Pass på"], ["Ansikt til ansikt", "du ser den andres ansikt", "ord kan ikke tas tilbake"], ["Melding", "du kan tenke før du svarer", "tonefallet blir borte"], ["Gruppechat", "alle får vite det samme", "lett å bli holdt utenfor"], ["Åpent innlegg", "du når mange", "du vet ikke hvem som leser"]]),
   firesporsmal: () => F.ark("**Er det sant?**\n\n**Har jeg lov til å dele det?**\n\n**Hvem kan bli såret?**\n\n**Ville jeg sagt det ansikt til ansikt?**", { tittel: "Fire spørsmål før du trykker send", farge: "bla" }),
   hemmelig: () => F.tabell([["Kan være hemmelig", "Må fortelles til en trygg voksen"], ["hva noen får i gave", "at noen blir slått eller truet"], ["hvem noen er forelsket i", "at noen vil skade seg selv"], ["en overraskelse", "at en voksen ber et barn om å tie"]]),
   unnskyld: () => F.tabell([["Dårlig unnskyldning", "Bedre unnskyldning"], ["«Beklager hvis du ble lei deg.»", "«Beklager at jeg la ut bildet.»"], ["«Det var bare tull.»", "«Jeg skjønner at det gjorde deg flau.»"], ["«Men du gjorde det også!»", "«Jeg har slettet det og sagt fra til de andre.»"]]),

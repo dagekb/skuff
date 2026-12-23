@@ -93,7 +93,7 @@ BOKER["engelsk-8"].mer = [...(BOKER["engelsk-8"].mer || []), () => {
         Ian Baird` }) },
         "### Delene i en formell e-post",
         { tab: [["Del", "Slik", "Pass på"], ["Emne", "<A lamp>", "kort og tydelig"], ["Åpning", "<Dear Ms McPhee,>", "etternavn, ikke fornavn"], ["Grunn", "<I am writing to you about …>", "i første setning"], ["Saken", "<Could you please …?>", "spør, ikke gi ordre"], ["Siste linje", "<I look forward to hearing from you.>", "<to> + <-ing>"], ["Slutt", "<Yours sincerely,>", "stor Y, liten s"]] },
-        "Så svarer Moira:",
+        "Dagen etter svarte Moira.",
         { f: epost({ fra: "Second Wind", til: "Ian Baird", dato: "20 April", emne: "Re: A lamp", tekst: `Dear Mr Baird,
 
         Thank you for your e-mail. I apologise for the lamp, but not for the spider.

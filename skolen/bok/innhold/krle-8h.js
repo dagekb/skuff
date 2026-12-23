@@ -42,7 +42,7 @@ return [
     ### Er jeg fri?
     Den franske filosofen **Jean-Paul Sartre** (1905–1980) mente at mennesker ikke er ferdig laget når de blir født. En saks er laget *til* noe. Du er ikke det. Du blir til gjennom det du velger. Det er en gave, og det er også litt av en jobb, for da kan du ikke skylde på at du bare *er* sånn.
 
-    Den danske filosofen **Søren Kierkegaard** (1813–1855) skrev at friheten kan gjøre oss svimle, omtrent som å stå på kanten og se ned og skjønne at man *kan* hoppe. Angst var for ham ikke bare en feil. Den var et tegn på at noe står på spill.
+    Den danske filosofen **Søren Kierkegaard** (1813–1855) skrev at friheten kan gjøre oss svimle, omtrent som når man ser ned i et dypt stup. Angst var for ham ikke bare en feil. Den var et tegn på at noe står på spill.
 
     **Simone de Beauvoir** (1908–1986), som levde livet sitt nær Sartre, var enig i mye, men minnet om noe han hadde lett for å glemme: Samfunnet former oss, og noen får langt færre valg enn andre. Hun skrev særlig om hvordan jenter blir *gjort* til det andre forventer.
 
@@ -77,7 +77,7 @@ return [
     Epikurs tanke er elegant. Den hjelper likevel lite den som er redd for å miste *noen andre*.`,
     { feil: "Mange tror at man må ha noe klokt å si til en som sørger, og holder seg unna fordi de ikke har det.", rett: "Jobs venner gjorde det bra helt til de åpnet munnen. «Jeg vet ikke hva jeg skal si, men jeg er her» holder lenge. En brødskive holder også. Og husk å spørre igjen etter tre uker, når alle andre har sluttet." },
     `### En stor verden i lomma
-    Du får nyheter fra hele kloden hver dag. Ingen fjortenåring før deg har visst så mye om så mange ulykker, og det kan gi vondt i magen. De gamle **stoikerne** hadde et råd. En av dem, *Epiktet*, hadde vært slave og visste noe om å ikke bestemme selv. Han sa: Skill mellom det du kan gjøre noe med, og det du ikke styrer. Bruk kreftene på det første.`,
+    Du får nyheter fra hele kloden hver dag. Ingen på din alder har noen gang visst så mye om så mange ulykker, og det kan gi vondt i magen. De gamle **stoikerne** hadde et råd. En av dem, *Epiktet*, hadde vært slave og visste noe om å ikke bestemme selv. Han sa: Skill mellom det du kan gjøre noe med, og det du ikke styrer. Bruk kreftene på det første.`,
     { f: kanikke(), t: "Epiktets skille. Rådet er ikke at resten er uviktig, men at det er der du kan begynne." },
     { eks: "Bruk Epiktets skille på Teodors natt.", navn: "Slik kan det gjøres", los: ["**Styrer ikke:** om operasjonen går bra, at klokka går sakte, at han har den kroppen han har.", "**Kan gjøre noe med:** spørre nattsykepleieren om hen kan sitte der litt, si til mor at han er redd, bestemme hva han vil høre på når han sovner.", "**Innvending:** Er det ikke litt kaldt? Noen ganger *vil* man være redd sammen med noen, ikke sortere. Ja. Derfor står «spørre om hjelp» innerst."] },
     `Det han gjorde, var å gå ut i gangen. Nattsykepleieren het Yusuf og spilte kabal. De snakket om fotball i førti minutter. Så sov Teodor.

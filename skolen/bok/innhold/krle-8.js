@@ -126,7 +126,7 @@ const ORD = {
   "andel": "Hvor stor del av noe, ofte i prosent. 15 av 60 er en andel på 25 prosent.",
   "antisemittisme": "Hat mot, eller fordommer om, jøder.",
   "ateist": "En som ikke tror at det finnes noen gud.",
-  "avlat": "Et brev fra den katolske kirken på 1500-tallet som skulle gi mindre straff for synder. Luther protesterte mot at de ble solgt.",
+  "avlat": "Et løfte fra den katolske kirken om mindre straff for synder. På 1500-tallet ble slike løfter solgt som brev, og det protesterte Luther mot.",
   "behov": "Det noen trenger. Et behov kan ofte dekkes på flere måter.",
   "beskrivende": "Som forteller hvordan noe er. Det motsatte av normativ.",
   "dialog": "En samtale der målet er å forstå den andre.",
@@ -257,7 +257,7 @@ De viktigste fagordene er forklart i ordlista bakerst.`,
     { tab: [["Definisjon", "Spør", "Treffer", "Bommer"], ["Innhold", "Hva tror de på?", "Religioner med en gud eller guder", "Kan stenge ute buddhister som ikke regner med noen skapergud"], ["Funksjon", "Hva gjør den for folk?", "Fellesskapet, trøsten og reglene", "Kan slippe inn et fotballag"]], t: "To definisjoner og hva de koster" },
     { eks: "Er supporterne til Skarvik Fotballklubb en religion? Prøv begge definisjonene.", los: ["**Funksjon først.** De synger de samme sangene hver kamp, har egne klær og farger, kjenner historiene om heltene og trøster hverandre når det går dårlig. Det gir fellesskap og mening. Her er det mye som ligner.", "**Så innhold.** Regner de med noe hellig, en gud eller en virkelighet bak den vi ser? Nei. De regner med en ny trener.", "**Konklusjon.** Etter funksjonsdefinisjonen er grensen uklar. Etter innholdsdefinisjonen er det ikke en religion. Det viser hvorfor du må si *hvilken* definisjon du bruker før du svarer."] },
     `### Sju sider i stedet for én
-    Religionsforskeren Ninian Smart (1927–2001) syntes jakten på den ene, perfekte definisjonen var bortkastet. Han foreslo å se på religioner fra flere sider på én gang. Hver side kalte han en **dimensjon**, og han endte med sju.`,
+    Religionsforskeren Ninian Smart (1927–2001) mente at man lærer mer av å se på religioner fra flere sider på én gang enn av å lete etter den ene, perfekte definisjonen. Hver side kalte han en **dimensjon**, og han endte med sju.`,
     { f: F.bilde("krle8-dimensjoner", { navn: true, anim: false }), t: "Smarts sju dimensjoner. De fleste religioner har noe av alt, men de legger vekt på ulike ting." },
     `**Læren** er det tilhengerne holder for sant, ofte samlet i en trosbekjennelse. **Fortellingene** forklarer hvordan ting ble til, eller hva viktige personer gjorde. **Etikken** er idealene og reglene for livet. **Ritualene** er faste handlinger med en dypere mening, som bønn, dåp eller faste. **Opplevelsen** er det folk kjenner: fred, ærefrykt, håp, av og til frykt. **Fellesskapet** er menighetene, familiene og lederne. Og så er det **tingene og stedene**: bygninger, klær, bøker, trær, elver.
 

@@ -150,7 +150,7 @@ return [
 
   { navn: "Test deg selv", inn: [
     `Mot slutten av møtet leste Teodor høyt fra gjesteboka. Han hadde lett etter linjer uten navn til plakaten, men stoppet ved noen *med*.`,
-    { f: v.gjestebok([["12.3.1983", "Takk for at du satt med meg, Solveig."], ["19.11.1987", "Slukna 05.30. Gikk ut i gangen."], ["8.2.1994", "Takk for kaffen, Solveig."]], [["17.5.1998", "Solveig hadde rett. Det slukna før frokost."], ["26.1.2001", "Hils Solveig. Han går igjen nå."], ["28.8.2008", "Slukna 14.05. Det gikk bra!!!"]], "Seks linjer fra gjesteboka. Fire av dem nevner en som heter Solveig."), t: "Vedlegg 15: seks linjer. Navnet på andre personer er tatt ut, etter det du leste i 7C." },
+    { f: v.gjestebok([["12.3.1983", "Takk for at du satt med meg, Solveig."], ["19.11.1987", "Slukna 05.30. Gikk ut i gangen."], ["8.2.1994", "Takk for kaffen, Solveig."]], [["17.5.1998", "Solveig hadde rett. Det slukna før frokost."], ["26.1.2001", "Hils Solveig. Nå går han uten krykker."], ["28.8.2008", "Slukna 14.05. Det gikk bra!!!"]], "Seks linjer fra gjesteboka. Fire av dem nevner en som heter Solveig."), t: "Vedlegg 15: seks linjer. Navnet på andre personer er tatt ut, etter det du leste i 7C." },
     { les: "Referat, møte 7, sak 6", av: "Rom 114, tirsdag 18. mai", tekst: `Teodor: «Hvem er Solveig? Var hun prest?»
 
     Bergljot lo. Så sluttet hun å le.

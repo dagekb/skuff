@@ -44,7 +44,7 @@ BOKER["engelsk-8"].mer = [...(BOKER["engelsk-8"].mer || []), () => {
       Spm("The last voice.", ["Why can't Voice 7 tell us the name of her mountain?", "<It would show where she is, and maybe who her people are. The second rule says that you mustn't say where you are.>"], ["“The same thing happened to us last March.” What happened to both Voice 5 and Voice 7?", "<A storm destroyed things where they live: a hurricane in Jamaica in September 1988, and a tropical storm with three days of rain where Voice 7 lives, in March 1988.>"], ["The other side is “for the answers”. Did Voice 1 get any? Where are they?", "<Yes. The answers are on Side B, because everybody was afraid to record over Side A.> Men om hun fikk høre dem, vet vi ikke ennå."])
     ],
     del: [
-      { navn: "Four mornings", ferd: ["e8-verden"], antall: [1, 1, 2, 1, 0], inn: [
+      { navn: "Four answers", ferd: ["e8-verden"], antall: [1, 1, 2, 1, 0], inn: [
         "Mot slutten av mai har fire av stemmene svart. Synne spurte alle om det samme: <What does English do in your life?>",
         Les("What does English do in your life?", "Four answers, May 2027", `**Rohan, Mumbai.** I argue with my sister in Gujarati, sing in Hindi and send bills in English. For me, English is an office shirt. I look good in it, and I take it off at home.
 
