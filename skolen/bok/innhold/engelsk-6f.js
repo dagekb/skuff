@@ -22,7 +22,7 @@ BOKER["engelsk-6"].mer = [...(BOKER["engelsk-6"].mer || []), () => {
     { f: gjest({ dato: "13 July 2023", navn: "Mere Walker", fra: "Rotorua, Aotearoa New Zealand", flagg: "NZ", rom: 4, ut: "15 July 2023", tekst: "Kia ora! Tomorrow is Matariki at home. My whānau will get up before the sun to look for a small group of stars. They'll remember the people who have died, and make plans for the new year. I got up too. It was raining here, but I remembered them anyway.", ord: "Matariki er nyttåret til maoriene, urfolket på New Zealand. Siden 2022 har det vært offentlig fridag. <Kia ora> betyr hei, <whānau> er storfamilien, og <Aotearoa> er det maoriske navnet på landet. Maori er et av de offisielle språkene der." }) },
     Les("Halloween comes home", "Faktatekst.", `Many people think Halloween is American. In fact, it's much older than the United States.
 
-      More than a thousand years ago people in Ireland celebrated *Samhain* (say “SOW-in”), when summer ended and the dark half of the year began. They lit big fires, and many believed that ghosts could walk among the living on that night. Later people cut faces in turnips and put lights inside them. You can still see an old turnip lantern in a museum in County Mayo. It looks much scarier than a pumpkin.
+      More than a thousand years ago people in Ireland celebrated *Samhain* (say “SOW-in”), when summer ended and the dark half of the year began. They lit big fires, and many believed that ghosts could walk among the living on that night. Later people cut faces in turnips and put lights inside them. In a museum in County Mayo you can see what those lanterns looked like. They were much scarier than pumpkins.
 
       In the 1800s many Irish people moved to America and took Halloween with them. Pumpkins were bigger and easier to cut, so the turnip lost its job.
 
@@ -38,7 +38,7 @@ BOKER["engelsk-6"].mer = [...(BOKER["engelsk-6"].mer || []), () => {
 
       Americans often tell a story about a harvest meal in 1621. English settlers and Wampanoag people ate together. The settlers would hardly have survived their first years without help from the Wampanoag, whose land it was. But later the settlers took most of that land. For that reason, many Native Americans use the day to remember what they lost. And long before any Europeans arrived, Indigenous peoples had their own feasts to give thanks for the harvest. Many of them still do.
 
-      The two countries don't celebrate on the same day. In the United States Thanksgiving is on the fourth Thursday in November. In Canada, where the harvest comes earlier, it's on the second Monday in October.`, "common = vanlig; thankful = takknemlig; harvest = innhøsting, avling; settler = nybygger; hardly = knapt; survive = overleve; Native American = amerikansk urinnvåner; Indigenous peoples = urfolk; feast = festmåltid", { bred: true }),
+      The two countries don't celebrate on the same day. In the United States Thanksgiving is on the fourth Thursday in November. In Canada, where the harvest comes earlier, it's on the second Monday in October.`, "common = vanlig; thankful = takknemlig; harvest = innhøsting, avling; settler = nybygger; hardly = knapt; survive = overleve; Native American = person fra et av urfolkene i USA; Indigenous peoples = urfolk; feast = festmåltid", { bred: true }),
     Les("The second Monday", "Fortellingen om <Room Seven>, del 12. Søndag 15. november.", `Aoife read the text out loud. When she came to the last sentence, Sivert's pencil stopped moving.
 
       “Read that again,” he said.

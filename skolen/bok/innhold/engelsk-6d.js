@@ -141,7 +141,8 @@ BOKER["engelsk-6"].mer = [...(BOKER["engelsk-6"].mer || []), () => {
   "<Excuse me> sier du før du forstyrrer, <I'm sorry> når noe har gått galt.",
   "**Veien:** <Go straight on. Take the second left. It's opposite the school.>",
   "**Lytte:** Bestem hva du leter etter, skriv stikkord, og sjekk til slutt. Vær våken når det kommer et <but>.",
-  "**Uttale:** Finn trykket. Tunga ut på <th>, runde lepper på <w>, og la <z> summe."
+  "**Uttale:** Finn trykket. Tunga ut på <th>, runde lepper på <w>, og la <z> summe.",
+  "**Sporlista di:** klokka i lastebilen, en lapp ingen har sett, og ei elv med is."
 ], samf: klar(4, ["Order something to eat and drink. Be polite.", "How do you get from your school to the nearest shop?", "Your soup has a button in it. What do you say?", "What time was it in Portnarone when Ruth left? What time was it “at home”?", "Say these three times: three, tree, west, vest, chips, ships.", "What did Ruth do on the river when she was small?"]) }
   ]);
 }];

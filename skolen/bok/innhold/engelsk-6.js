@@ -467,7 +467,7 @@ const ORD = Object.fromEntries([["a bit","litt"],
   ["name after","oppkalle etter"],
   ["nana","bestemor"],
   ["narrow","smal"],
-  ["Native American","amerikansk urinnvåner"],
+  ["Native American","person fra et av urfolkene i USA"],
   ["nearly","nesten"],
   ["neighbour","nabo /NEI-ber/"],
   ["nervous","nervøs"],
@@ -936,7 +936,8 @@ bok("engelsk-6", {
   "**Helse:** <What's the matter? I've got a headache. My feet hurt. You should rest. Get well soon!>",
   "**Skjerm og musikk:** <Turn on, turn off, turn up, turn down. On the internet. Play a game.>",
   "**Ordfamilier:** <-er> (en som gjør det), <-ful> (full av, én l), <-less> (uten), <un-> og <im-> (ikke), <re-> (om igjen).",
-  "Britisk og amerikansk har ulike ord for samme ting: <holiday> og <vacation>, <lorry> og <truck>. Begge er riktige. Velg én."
+  "Britisk og amerikansk har ulike ord for samme ting: <holiday> og <vacation>, <lorry> og <truck>. Begge er riktige. Velg én.",
+  "**Sporlista di:** Har du skrevet opp noe ennå? Se på linjen i gjesteboka, rommet som er «opptatt», og det Aoife sa om stemmen på kassetten."
 ], samf: klar(1, ["How did Sivert get from Bodø to Portnarone?", "What's the weather like today? Use two sentences.", "You've got a sore throat. What do you say to the doctor?", "What do you use English for outside school?", "Say three words from the “help” family.", "What was in Ruth's suitcase?"]) }
   ]);
 });

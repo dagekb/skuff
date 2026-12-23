@@ -200,7 +200,8 @@ BOKER["engelsk-6"].mer = [...(BOKER["engelsk-6"].mer || []), () => {
   "**Ukjent ord?** Se rundt det, del det opp, gjett og prøv.",
   "**Bindeord:** <because, so, but, although, however, when, while, until, for example, finally>.",
   "**Skrive:** Innhold først, så rekkefølge, så språk. To stjerner og et ønske.",
-  "Etter <because> kommer en hel setning, etter <because of> bare en ting."
+  "Etter <because> kommer en hel setning, etter <because of> bare en ting.",
+  "**Sporlista di:** lappen, tre rare ord i notatboka, og et navn som begynner på J."
 ], samf: klar(5, ["Tell the story of the bottom stair in five sentences.", "What does “skim” mean? What does “scan” mean?", "What's a toque? How did you find out?", "Join these: It was late. We played. Use “although”.", "Give a friend two stars and a wish for something they've made.", "Who was J. C.?"]) }
   ]);
 }];

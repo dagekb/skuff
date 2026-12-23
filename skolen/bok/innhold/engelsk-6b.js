@@ -169,12 +169,13 @@ BOKER["engelsk-6"].mer = [...(BOKER["engelsk-6"].mer || []), () => {
     W(5, "Write house rules for a very strange place: a dragon's cave, a submarine or the inside of your school bag. Write eight rules and use <must, mustn't, can, should, don't have to> and <may>.", 0, "<**Rules for my school bag:** 1. Bananas must leave after two days. 2. Pencils can sleep in the front pocket. 3. Books don't have to be clean, but they must be able to open. 4. You mustn't ask about the thing at the bottom. 5. Socks should not be here. 6. If you are a sandwich, you may cry. 7. Homework must stay on top, where I can see it. 8. Everybody should hold on when I run.>")
   ] }
 ], sam: [
-  "**Fortid:** De fleste verb får <-ed>, men de vanligste er uregelrette: <go – went, see – saw, write – wrote>. Lær dem i flokk.",
+  "**Fortid:** De fleste verb får <-ed>. Uregelrette: <go – went, see – saw, write – wrote>.",
   "**Spørsmål i fortid:** <Did> + hvem + grunnform. <Did she leave?> Nei: <She didn't leave.> <Was> og <were> trenger ikke <did>.",
   "**Planer, og det du ser komme:** <am, is, are going to>. **Løfter og gjetninger:** <will> og <won't>.",
   "**Hjelpeverb:** <can, could, may, might, should, must> + grunnform. Ingen <-s> og ingen <to>.",
   "<Mustn't> betyr at det er forbudt. <Don't have to> betyr at du slipper.",
-  "«Jeg vil ha» heter <I want> eller <I'd like>, ikke <I will>."
+  "«Jeg vil ha» heter <I want> eller <I'd like>, ikke <I will>.",
+  "**Sporlista di:** terter på en mandag, en telefon i stormen, en nøkkel som ble borte."
 ], samf: klar(2, ["What did you do last weekend? Use three irregular verbs.", "Ask three questions about somebody's holiday with “did”.", "What are you going to do after school today?", "What do you think will happen to Ruth's suitcase?", "Tell a new pupil two rules at your school. Use “must” and “mustn't”.", "What don't you have to do at weekends?"]) }
   ]);
 }];

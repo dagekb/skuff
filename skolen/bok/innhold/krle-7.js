@@ -80,6 +80,8 @@ const portrett = (n, o = {}) => { const r = slump(n.length * 7 + 3); return fig(
 // Kort med portrett, navn og to linjer: til persongalleriet
 const kortFolk = (l, o = {}) => { const k = o.kol || 3, w = 300, h = o.h || 132, g = 14; return fig(k * w + (k - 1) * g, Math.ceil(l.length / k) * (h + g) - g, l.map(([n, navn, tekst, bg], i) => G((i % k) * (w + g), Math.floor(i / k) * (h + g), 1, R(1.5, 1.5, w - 3, h - 3, FA.papir, 8, 2) + klipp(`<path d="M10 1.5H104V${h - 1.5}H10Q1.5 ${h - 1.5} 1.5 ${h - 10}V10Q1.5 1.5 10 1.5Z"/>`, R(0, 0, 106, h, bg || ["#dbe6df", "#efdcb8", "#e6cfc4", "#cfe0e4"][i % 4]) + G(53, h - 34, .74, byste(n))) + L(`M104 2V${h - 2}`, S, 2) + TX(116, 32, navn, { a: "start", s: 21, v: 800 }) + TL(116, 56, tekst, { a: "start", s: 15.5, v: 500, lh: 20 }))).join(""), { maks: o.maks || 780, alt: "Personer: " + l.map(q => q[1]).join(", ") }); };
 
+// Toppen av loggen: hvem som skriver, hvor langt de gikk, været og dagens store spørsmål
+const dagskort = (n, dag, dato, km, vaer, sp) => fig(760, 176, R(1.5, 1.5, 757, 173, FA.papir, 9, 2) + klipp(`<path d="M10 1.5H168V174.5H10Q1.5 174.5 1.5 165V10Q1.5 1.5 10 1.5Z"/>`, R(0, 0, 170, 176, "#dbe6df") + snitt(6, 8, 156, 90, 14, dag + 2, "#ffffffaa") + G(84, 134, .96, byste(n))) + L("M168 2V174", S, 2) + TX(190, 48, "Dag " + dag, { a: "start", s: 34, v: 800, f: FA.rust }) + TX(736, 45, dato, { a: "end", s: 19, v: 700 }) + L("M190 64H736", "#d2c6a6", 2) + TX(190, 90, km, { a: "start", s: 18, v: 600 }) + TX(736, 90, vaer, { a: "end", s: 18, v: 600 }) + R(190, 106, 546, 54, FA.djup, 6) + TL(463, sp.length > 1 ? 129 : 139, sp, { s: 18.5, v: 700, f: "#fff", lh: 22 }), { maks: 640, alt: `Dag ${dag}, ${dato}. ${km}. ${vaer}. Dagens spørsmål: ${sp.join(" ")}` });
 /* ---------- Folk som går ----------  sett fra siden, mot høyre. Origo er mellom føttene, og de er ca. 150 høye */
 const gaar = (x, y, k, n, o = {}) => { const q = typeof n === "string" ? FOLK[n] : n, d = q.klaer, dm = mork(d, .74), bk = o.bukse || "#3d4957", fr = o.steg || 0, a = fr ? 13 : 22, sekk = o.sekk || FA.gran, lue = q.lue;
   const hode = C(4, -126, 14, q.hud) + P("M17 -128l6 5l-6 3Z", q.hud) + P("M4 -140C-14 -142 -16 -120 -9 -112C-6 -120 2 -122 6 -130C12 -130 16 -134 16 -136C14 -140 8 -141 4 -140Z", q.haar) + (["hale", "flette"].includes(q.fris) ? P("M-10 -132C-26 -128 -24 -108 -18 -98C-14 -106 -12 -114 -8 -118Z", q.haar) : ["bob", "side", "solhatt"].includes(q.fris) ? P("M-10 -134C-18 -120 -14 -108 -12 -102L2 -104L-2 -122Z", q.haar) : "") + (lue ? P("M-12 -130C-14 -148 0 -150 6 -149C16 -148 20 -138 19 -131Z", lue) + (["caps", "bolle", "solhatt"].includes(q.fris) ? P("M14 -134L30 -131L18 -128Z", mork(lue, .8)) : "") : "") + C(13, -127, 1.6, S);
@@ -117,8 +119,8 @@ const strek = (x, y, k, f = "#ffffffcc") => G(x, y, k, L("M-60 0H40M-34 -9H64M-1
 const pkt = (lon, lat) => [(lon - 10.2) * 592.8, (63.875 - lat) * 1332];
 const vei = l => l.map(([a, c], i) => { const [x, y] = pkt(a, c); return (i ? "L" : "M") + rd(x) + " " + rd(y); }).join("");
 const FJORD = [[10.2, 63.62], [10.42, 63.62], [10.6, 63.67], [10.76, 63.715], [10.88, 63.785], [10.97, 63.835], [11.03, 63.9], [11.17, 63.9], [11.17, 63.85], [11.26, 63.85], [11.4, 63.835], [11.47, 63.803], [11.41, 63.78], [11.33, 63.765], [11.28, 63.75], [11.21, 63.735], [11.2, 63.715], [11.12, 63.722], [11.06, 63.7], [10.99, 63.7], [10.93, 63.67], [10.8, 63.63], [10.72, 63.61], [10.66, 63.585], [10.64, 63.563], [10.71, 63.553], [10.84, 63.578], [10.96, 63.6], [11.06, 63.617], [11.0, 63.585], [10.88, 63.55], [10.8, 63.53], [10.74, 63.5], [10.86, 63.49], [10.92, 63.468], [10.86, 63.44], [10.74, 63.42], [10.6, 63.435], [10.48, 63.44], [10.4, 63.442], [10.33, 63.445], [10.25, 63.42], [10.2, 63.42]];
-const PLASS = { Stiklestad: [11.56, 63.797], Verdal: [11.475, 63.79], Munkeby: [11.415, 63.733], Alstadhaug: [11.235, 63.708], Laberget: [11.13, 63.7], Ekne: [11.05, 63.688], Hellberg: [10.97, 63.637], Frosta: [10.72, 63.568], Tautra: [10.625, 63.585], Nidaros: [10.397, 63.427] };
-const LED = [[11.56, 63.797], [11.475, 63.79], [11.45, 63.76], [11.415, 63.733], [11.3, 63.742], [11.235, 63.708], [11.13, 63.7], [11.05, 63.688], [11.02, 63.65], [10.97, 63.637], [10.85, 63.6], [10.72, 63.568], [10.655, 63.572], [10.625, 63.585]];
+const PLASS = { Stiklestad: [11.56, 63.797], Verdal: [11.455, 63.768], Munkeby: [11.415, 63.733], Alstadhaug: [11.235, 63.708], Laberget: [11.13, 63.7], Ekne: [11.05, 63.688], Hellberg: [10.97, 63.637], Frosta: [10.72, 63.568], Tautra: [10.625, 63.585], Nidaros: [10.397, 63.427] };
+const LED = [[11.56, 63.797], [11.485, 63.793], [11.455, 63.768], [11.415, 63.733], [11.3, 63.742], [11.235, 63.708], [11.13, 63.7], [11.05, 63.688], [11.02, 63.65], [10.97, 63.637], [10.85, 63.6], [10.72, 63.568], [10.655, 63.572], [10.625, 63.585]];
 const kartet = (o = {}) => { const b = 880, h = 656, jevn = l => l.map(q => pkt(...q)), myk = l => { const p = jevn(l); let d = `M${rd((p[0][0] + p[1][0]) / 2)} ${rd((p[0][1] + p[1][1]) / 2)}`; for (let i = 1; i < p.length; i++) { const n = p[(i + 1) % p.length]; d += `Q${rd(p[i][0])} ${rd(p[i][1])} ${rd((p[i][0] + n[0]) / 2)} ${rd((p[i][1] + n[1]) / 2)}`; } return d; };
   const kyst = FJORD.slice(), d = "M-20 " + rd(pkt(0, 63.62)[1]) + kyst.map((q, i) => { const [x, y] = pkt(...q), n = pkt(...(kyst[i + 1] || q)); return i ? `Q${rd(x)} ${rd(y)} ${rd((x + n[0]) / 2)} ${rd((y + n[1]) / 2)}` : `L${rd(x)} ${rd(y)}`; }).join("") + "L-20 " + rd(pkt(0, 63.42)[1]) + "Z", t = pkt(10.615, 63.583), yt = pkt(11.06, 63.782);
   const r = slump(9), navn = { Stiklestad: [10, -40, "end"], Verdal: [-18, 0, "end"], Munkeby: [16, 8, "start"], Alstadhaug: [16, 20, "start"], Laberget: [-4, 36, "middle"], Ekne: [-14, 4, "end"], Hellberg: [18, 8, "start"], Frosta: [6, 34, "start"], Tautra: [-22, -4, "end"], Nidaros: [20, 8, "start"] };
@@ -133,7 +135,7 @@ const kortrad = (l, o = {}) => { const n = l.length, k = o.kol || n, w = o.w || 
 const soyler = (l, o = {}) => { const v = o.v || 190, b = o.b || 760, rh = o.rh || 38, m = o.m || Math.max(...l.map(q => q[1])), h = l.length * rh + 8; return fig(b, h, l.map(([n, t, s, f], i) => { const w = Math.max(3, t / m * (b - v - (o.h || 130))); return TX(v - 12, i * rh + 27, n, { a: "end", s: 17, v: 600, f: INK }) + R(v, i * rh + 8, w, rh - 12, f || [FA.djup, FA.fjord, FA.mose, FA.oker, FA.rust, FA.plomme, FA.stein, "#59646b"][i % 8], 3) + TX(v + w + 8, i * rh + 27, s || t, { a: "start", s: 16, v: 700, f: INK }); }).join(""), { maks: o.maks || 640, alt: o.alt || l.map(q => q[0] + ": " + (q[2] || q[1])).join(", ") }); };
 // Side fra loggboka til sammendraget
 const logg = (dag, km, l) => { const h = 92 + l.length * 34; return fig(720, h, R(4, 4, 712, h - 8, FA.djup, 8, 2) + R(16, 12, 692, h - 24, "#fffdf4", 3, 1.6) + l.map((_, i) => L(`M34 ${92 + i * 34}H690`, "#cfdedd", 1.4)).join("") + TX(34, 52, "Dag " + dag, { a: "start", s: 26, v: 800, f: FA.rust }) + TX(690, 52, km, { a: "end", s: 20, v: 800, f: FA.djup }) + l.map((t, i) => TX(38, 84 + i * 34, t, { a: "start", s: 19.5, v: 600, h: HAND })).join(""), { maks: 620, alt: "Fra loggboka, dag " + dag + ": " + l.join(" ") }); };
-return { S, FA, FOLK, INK, HAND, rd, G, P, L, C, El, R, TX, TL, toning, klipp, fig, scene, slump, mork, byste, portrett, kortFolk, gaar, flokk, aas, snitt, fjord, gran, skog, bjork, laave, hus, kirke, milstein, stein, pose, lapp, STED, pkt, vei, LED, PLASS, kartet, stripe, aapning, himmel, strek, kortrad, soyler, logg, forside };
+return { S, FA, FOLK, INK, HAND, rd, G, P, L, C, El, R, TX, TL, toning, klipp, fig, scene, slump, mork, byste, portrett, kortFolk, dagskort, gaar, flokk, aas, snitt, fjord, gran, skog, bjork, laave, hus, kirke, milstein, stein, pose, lapp, STED, pkt, vei, LED, PLASS, kartet, stripe, aapning, himmel, strek, kortrad, soyler, logg, forside };
 
 /* ---------- Forsiden ---------- */
 function forside() { const b = 794, h = 740;
@@ -142,4 +144,152 @@ function forside() { const b = 794, h = 740;
     + snitt(0, 580, 220, 150, 26, 12, "#ffffff33", 3) + snitt(560, 560, 230, 170, 30, 14, "#ffffff33", 3)
     + flokk(300, 600, .74, [["hallvard", { stav: 1 }], "vy", "brage", "hawra", "wiktor", ["jorid", { arm: "opp" }]], 62) + gaar(222, 622, .82, "eivor", { stav: 1, sekk: FA.rust })
     + milstein(640, 716, 1.75, "?") + pose(516, 690, .56), { rx: 0, alt: "En klasse går en sti langs fjorden i kveldssol. I forgrunnen står en milestein der det står Nidaros og et spørsmålstegn, og ved siden av ligger en liten grå pose med en blå knapp." }); }
+}
+
+const ORD = {};
+bok("krle-7", { navn: "KRLE 7", under: "Helt fram", fag: ["krle"], trinn: 7, sett: ["krle-7"], tegn: ["tro"], v: V, forside: () => V().forside(),
+  om: `7B skal gå fra Stiklestad til Nidaros på ni dager. Lag 4 kommer sist, som vanlig.
+
+Den andre kvelden finner de en pose i en gapahuk. I den ligger en stein og en lapp med fire tall. På baksiden av lappen står det: «Den skal helt fram.» Ingen vet hvem som har lagt den der. Skal de bære den videre? Og hva betyr egentlig «helt fram»?
+
+Følg leden dag for dag gjennom det du skal kunne i KRLE på 7. trinn: tro og livssyn i Norge gjennom tusen år, religionsfrihet og fornorsking, regler og ritualer, ting og tekster fra gamle dager, familier, tenkere og vanskelige valg. Til slutt møter du de største spørsmålene, og du skriver dine egne svar.
+
+Full av samtaler, kilder, dilemmaer og oppgaver på fem nivåer. Med fasit og ordliste.`,
+  bruk: `Boka følger en klasse på en gammel pilegrimsled. Hvert kapittel er én dag, og hver dag har ett stort spørsmål.
+
+- **Stedene finnes. Folkene gjør det ikke.** Du kan gå leden fra Stiklestad til Nidaros selv, og avstandene i boka stemmer omtrent. Kvernbakken skole, gapahuken, gården, steinen og alle samtalene er diktet opp. Religionene, livssynene, lovene, tallene og historien er ekte.
+- **Alle snakker bare for seg selv.** Når Hawra forteller hva hun gjør hjemme, vet du noe om Hawra. Andre muslimer kan gjøre det annerledes.
+- **Du trenger ikke si hva du tror.** Ingen oppgaver krever det. Spør en oppgave hva *du* mener, holder det å svare så langt du har lyst.
+- **Følg med på steinen.** Sporene ligger der fra den første dagen. Du kan finne svaret før lag 4 gjør det.
+- **Bruk ei skrivebok.** Mange spørsmål har flere gode svar. Da gir fasiten et eksempel, og ditt svar kan være like godt.
+- **Noen sider er alvorlige.** Kapittel 5 handler om fornorsking, krig og drap på folk på grunn av hvem de var. Kapittel 6 handler blant annet om tvang, og kapittel 10 om døden. Les dem gjerne sammen med en voksen.
+
+Fagord med tykk skrift står i ordlista bakerst.`,
+  ord: ORD
+}, () => {
+const { S, FA, G, P, L, C, El, R, TX, TL, HAND, INK, toning, fig, scene, slump, mork, byste, portrett, kortFolk, dagskort, gaar, flokk, aas, snitt, fjord, skog, kirke, milstein, kartet, aapning, himmel, strek, kortrad, soyler, logg, laave } = V();
+// Døra som åpner seg litt etter litt: v = hvor åpen den er (0 til 1)
+const dor = (v, o = {}) => { const w = 60 * (1 - v * .72), y = 14 * v; return R(-38, -104, 76, 106, "#5d4a38") + R(-30, -96, 60, 98, v ? "#fbe3a8" : "#2c2420") + (v ? P(`M30 2L${30 + 26 * v} 14H${-30 - 10 * v + 40 * (1 - v)}L-30 2Z`, "#fbe3a877") : "") + P(`M-30 -96L${-30 + w} ${-96 - y * .4}V${2 + y}L-30 2Z`, o.f || FA.rust) + L(`M${-30 + w * .22} ${-84}V${-6}M${-30 + w * .78} ${-84 - y * .3}V${-6 + y * .7}`, mork(o.f || FA.rust, .72), 3) + C(-30 + w * .86, -44 + y * .3, 3.6, FA.oker) + (o.las ? R(-2, -52, 26, 20, "#8b8f94", 3, 2) + L("M4 -52V-60Q11 -70 18 -60V-52", "#5b5f63", 4) : ""); };
+const dorer = l => fig(l.length * 168, 214, l.map(([aar, v, t, o], i) => G(84 + i * 168, 126, 1, dor(v, o)) + TX(84 + i * 168, 164, aar, { s: 22, v: 800, f: FA.rust }) + TL(84 + i * 168, 186, t, { s: 15.5, v: 600, lh: 19, f: INK })).join(""), { maks: 820, alt: "Dører som åpner seg litt etter litt: " + l.map(q => q[0] + " " + q[2].join(" ")).join(", ") });
+const sikkert = l => fig(l.length * 262 - 12, 252, l.map(([t, f, r], i) => G(i * 262, 0, 1, R(1.5, 1.5, 247, 249, FA.papir, 8, 2) + P("M1.5 10Q1.5 1.5 10 1.5H240Q248.5 1.5 248.5 10V44H1.5Z", f) + TX(125, 31, t, { s: 20, v: 800, f: "#fff" }) + r.map((x, j) => C(20, 71 + x[0] * 21, 4, f) + TL(34, 76 + x[0] * 21, x[1], { a: "start", s: 16, v: 500, lh: 21 })).join(""))).join(""), { maks: 780, alt: l.map(q => q[0] + ": " + q[2].map(x => x[1].join(" ")).join(" ")).join(". ") });
+const start = () => aapning(1, himmel("#a9cdd6", "#f1e6cb") + strek(200, 60, 1.2) + strek(800, 96, 1) + aas(200, 70, "#7fa0a4", 4) + aas(232, 50, "#93a964", 2) + skog(222, 20, 330, 12, .6, 3) + skog(218, 820, 990, 7, .55, 8) + kirke(700, 228, .95) + aas(262, 40, "#7d9a50", 7) + snitt(0, 270, 1000, 56, 40, 5, "#ffffff33") + milstein(880, 322, 1.2, 98) + flokk(396, 302, .8, [["wiktor"], ["hawra"], ["brage"], ["vy"], ["hallvard"], ["jorid", { arm: "opp" }]], 58) + gaar(318, 314, .86, "eivor", { stav: 1, sekk: FA.rust }), "Lag 4 og læreren Eivor er på vei ut fra Stiklestad. Bak dem ligger en hvit steinkirke, og foran står en milestein med tallet 98.");
+
+const kap1 = { navn: "Nittiåtte kilometer igjen", f: start(), laer: [
+  "fortelle om tro i Norge før og etter slaget på Stiklestad i 1030",
+  "skille mellom det vi vet, det vi tror, og det som er blitt fortalt",
+  "forklare hvordan tro og livssyn i Norge har endret seg gjennom tusen år",
+  "fortelle hvem som ikke fikk komme inn, og hvordan religionsfriheten vokste fram",
+  "lese tall om medlemmer, og si hva tallene ikke forteller"
+], inn: [
+  { les: "Loggbok for lag 4, dag 1", av: "Skrevet av Jorid", f: dagskort("jorid", 1, "mandag 7. juni", "10 km å gå", "Sol og lett vind", ["Hvem bestemmer hva folk skal tro?"]), tekst: `Eivor sier at den som skriver logg, skal skrive det som skjedde, og ikke det som burde ha skjedd. Det som burde ha skjedd, er at vi gikk klokka 09.00. Vi gikk klokka 09.52. Wiktor fant ikke den ene skoen sin. Den satt på foten til Brage.
+
+7B på Kvernbakken skole har ni dager på seg fra Stiklestad til Nidaros. Det er 98 kilometer å gå, og så er det en båttur. Siden vi bor i Trondheim, går vi i grunnen hjem, og det må være den tregeste måten noen har kommet seg hjem på. Toget bruker under to timer. Jeg spurte om det.
+
+Lag 4 er Wiktor, Hawra, Brage, Vy, Hallvard og meg. Jeg har kartet. Vi skal være først. Akkurat nå er vi sist, for Eivor går alltid bakerst, og hun går med oss. Hun sier at den som går sist, ser mest.
+
+Før vi gikk, spurte hun hva pilegrimene gjorde da de endelig var framme. «De ba», sa Wiktor. «Og så?» sa Eivor. Det visste ingen. Nå står det øverst på lista over spørsmål vi ikke har svart på. Jeg liker ikke den lista.` },
+  { f: kortFolk([["jorid", "Jorid", ["Har kartet, klokka og", "dårlig tid. Hjemme snakker", "de aldri om tro."]], ["wiktor", "Wiktor", ["Synger når det blir stille.", "Familien er katolsk. Faren,", "Hubert, kjører bagasjen."]], ["hawra", "Hawra", ["Spør: «Hvordan vet du det?»", "Håndballkeeper. Muslim,", "og familien er sjia."]], ["brage", "Brage", ["Begynner setninger med", "«egentlig». Foreldrene er", "humanister."]], ["vy", "Vy", ["Tegner alt. Mor er buddhist,", "far er katolikk, og katten", "er visst nøytral."]], ["hallvard", "Hallvard", ["Sier lite. Vil ikke fortelle", "hva han tror. Det er lov."]], ["eivor", "Eivor", ["Lærer. Går alltid sist og", "svarer på spørsmål med", "et nytt spørsmål."]], ["stian", "Stian", ["Lærer. Går alltid først og", "sier «bare litt til». Det er", "aldri litt."]]], { kol: 2, w: 350, maks: 700 }), t: "Lag 4 og de to lærerne. **Hvem ville du ha gått ved siden av?**" },
+  { f: kartet({ alt: "Forenklet kart over Trondheimsfjorden. Leden går fra Stiklestad om Verdal, Munkeby, Alstadhaug, Laberget, Ekne, Hellberg og Frosta til øya Tautra, og derfra går det båt til Nidaros." }), t: "Kartet til Jorid. Tallene viser hvor mange kilometer det er igjen å gå til Nidaros fra hvert sted de skal sove. Båtturen er stiplet og ikke regnet med." },
+  { tenk: "Se på kartet. a) Hvor langt skal klassen gå mellom Munkeby og Laberget? b) Omtrent hvilken himmelretning går de i, når nord er opp? c) Nidaros er det gamle navnet på en by. Hvilken?", svar: "a) 77 − 55 = 22 kilometer. b) Mot sørvest. c) Trondheim." }
+], del: [
+  { navn: "Mannen som har dødd 31 ganger", km: "KM14599 KM14600", inn: [
+    `Gaute har dødd 31 ganger. Hver sommer, i slutten av juli, blir *Spelet om Heilag Olav* spilt ute på Stiklestad, og Gaute er kriger i hæren. Han pleier å falle på samme sted, for der er det mykt.
+
+«Hvem kjemper du for?» spurte Wiktor. «Kongen eller bøndene?»
+
+«Det varierer», sa Gaute. «De trodde nok på det samme, de fleste av dem. Det er ikke så lett å se på en hær hva den er uenig om.»`,
+    { f: portrett("gaute"), side: true },
+    `### Før kirkene kom
+For litt over tusen år siden trodde mange i landet på de **norrøne** gudene, som Odin, Tor og Frøya. De hadde ikke noe eget ord for religion. De snakket om *skikk*, altså det man gjorde. De holdt **blot**, en seremoni med ofring og fest, for å få fred og et godt år.
+
+Samene hadde sin egen **samiske religion**. Mange så hele naturen som levende. Et fjell eller en stein kunne være **hellig**, og en **noaide** kunne snakke med kreftene i verden for de andre. Norrøne folk og samer møttes, handlet og lærte av hverandre, også her i Trøndelag.
+
+### Da kongene bestemte
+Kristendommen kom ikke på én dag. Folk møtte den på reiser, og noen tok den med hjem. Så bestemte noen konger seg for at hele landet skulle bli kristent. Olav Tryggvason og Olav Haraldsson brukte avtaler og gaver, men også trusler og vold. Å gjøre et folk kristent kalles **kristning**.
+
+I 1028 måtte Olav Haraldsson flykte fra landet. To år etter kom han tilbake for å ta makten igjen. På Stiklestad møtte han en hær av bønder og stormenn, og der døde han. Lenge ble slaget fortalt som en kamp mellom kristne og **hedninger**, altså folk som ikke var kristne. I dag mener de fleste forskere at mange på begge sider var kristne, og at det mest handlet om makt.
+
+Året etter ble Olav erklært for en **helgen**, et menneske mange kristne mener står særlig nær Gud. Folk fortalte om undere ved graven i Nidaros, og byen ble et av de viktigste stedene i Norden for **pilegrimer**, folk som reiser til et hellig sted. Den døde kongen fikk mer å si for troen i landet enn den levende hadde fått.`,
+    { f: sikkert([["Vi vet", FA.djup, [[0, ["Olav døde i et slag", "i 1030."]], [2.6, ["Han ble regnet som", "helgen allerede i 1031."]], [5.2, ["Folk reiste til Nidaros", "på grunn av ham."]]]], ["Vi tror", FA.mose, [[0, ["Slaget sto 29. juli."]], [1.6, ["Mange på begge sider", "var kristne."]], [4.2, ["Det handlet mest", "om makt."]]]], ["Det ble fortalt", FA.rust, [[0, ["Sola ble svart midt", "under slaget."]], [2.6, ["Hår og negler vokste", "på den døde kongen."]]]]]), t: "Tre slags kunnskap om 1030. Sagaene ble skrevet rundt to hundre år etter slaget. Det som ble fortalt, er også en kilde. Det forteller hva folk mente om Olav senere." },
+    { feil: "«I 1030 ble Norge kristent.»", rett: "Kristendommen kom litt etter litt, gjennom flere hundre år. Det var kristne her før slaget, og mange gamle skikker levde videre lenge etterpå. 1030 er blitt et merke vi har satt i en lang historie." },
+    { snakk: "Bak alteret i Stiklestad kirke skal steinen Olav støttet seg til da han døde, være murt inn i veggen. Pilegrimer trodde lenge at den kunne gjøre folk friske. Ingen vet sikkert om det er den rette steinen.\n\n«Da er den vel ikke noe verdt», sa Brage.\n\n«For hvem?» sa Eivor.\n\nHva gjør en stein viktig? Må fortellingen om den være sann?", navn: "Steinen i veggen" }
+  ], oppg: [
+    { grad: 1, sp: "Hva betyr disse ordene? Skriv en kort forklaring til hvert.\na) blot\nb) helgen\nc) pilegrim", linjer: 3, svar: "a) En norrøn seremoni med ofring og fest. b) Et menneske mange kristne mener står særlig nær Gud. c) En som reiser til et hellig sted." },
+    { grad: 1, sp: "Hvor døde Olav Haraldsson, og i hvilket år?", linjer: 1, svar: "På Stiklestad i 1030." },
+    { grad: 2, sp: "Hører setningen til «vi vet», «vi tror» eller «det ble fortalt»? Se på figuren.\na) Hår og negler vokste på den døde kongen.\nb) Olav ble regnet som helgen i 1031.\nc) Slaget sto 29. juli.", svar: "a) Det ble fortalt. b) Vi vet. c) Vi tror." },
+    { grad: 2, sp: "Nevn to måter kristendommen kom til Norge på.", linjer: 2, svar: "Eksempel: Folk møtte den på reiser og tok den med hjem. Konger bestemte at landet skulle bli kristent, og brukte både avtaler og vold." },
+    { grad: 3, sp: "Forklar hvorfor det ikke passer å kalle slaget på Stiklestad «de kristne mot hedningene».", linjer: 3, svar: "Eksempel: Mange på begge sider var trolig kristne. Striden handlet mest om hvem som skulle ha makten i landet." },
+    { grad: 3, sp: "Hvorfor kan også en fortelling som neppe er sann, være en nyttig kilde?", linjer: 3, svar: "Eksempel: Fortellingen om håret og neglene sier lite om kroppen til kongen, men den viser at folk så på ham som hellig og ville overbevise andre om det." },
+    { grad: 4, sp: "«De hadde ikke noe eget ord for religion. De snakket om skikk.» Hva sier det om forskjellen på religion den gangen og slik mange bruker ordet i dag?", linjer: 4, svar: "Eksempel: Den gangen var det viktigste å gjøre det samme sammen med de andre, som å blote. I dag tenker mange at religion mest er det hver enkelt tror på inni seg." },
+    { grad: 5, sp: "Tenk deg at du skal skrive skiltet ved Stiklestad. Det har plass til høyst 40 ord, og det skal være sant også om femti år. Hva skriver du, og hva lar du være å skrive?", linjer: 5, svar: "Eksempel: «Her, eller nær her, døde kong Olav Haraldsson i et slag i 1030. Året etter ble han regnet som helgen, og folk begynte å reise til graven hans i Nidaros.» Jeg skriver ikke hvilken side som var kristen, for det er for enkelt." }
+  ] },
+  { navn: "Kongen bestemmer", ferd: ["kr7-historie"], antall: [1, 2, 2, 1, 1], inn: [
+    `«Hvor mange religioner har vært lov i Norge?» spurte Hawra.
+
+«Når da?» sa Eivor.
+
+Det er et godt motspørsmål. I nesten åtte hundre år skulle alle i landet ha den samme troen. Historien kan deles i fire deler. Grensene mellom dem er aldri så skarpe som strekene på figuren.`,
+    { f: F.tidslinje([[1030, "Stiklestad"], [1537, "Reformasjonen"], [1814, "Grunnloven"], [1964, "Religionsfrihet"]], { fra: 800, til: 2050, perioder: [[800, 1030, "Norrønt og samisk"], [1030, 1537, "Katolsk"], [1537, 1845, "Luthersk"], [1845, 2050, "Mangfold"]] }), t: "Fire deler av den samme historien. Den samiske religionen fantes lenge etter 1030, men ble mer og mer presset." },
+    `### Paven og pilegrimene (til 1537)
+Kirken i Norge var **katolsk**, med paven i Roma på toppen. I 1152 eller 1153 fikk Nidaros sin egen **erkebiskop**, som ledet kirken fra Isle of Man til Grønland. Det ble bygd stavkirker, steinkirker og klostre. Et av de eldste klostrene sto på øya Selja ved Stad, der fortellingen om helgenen Sunniva hører hjemme. Folk ba til Maria og helgenene, og de gikk til Nidaros.
+
+### Alle skal være lutheranere (fra 1537)
+Munken Martin Luther mente at folk ikke kunne gjøre seg fortjent til Guds nåde ved å gå til hellige steder eller gi penger til kirken. Kongen i København var enig, og i 1537 bestemte han at Norge skulle bli **luthersk**. Klostrene ble stengt, og det ble slutt på de store pilegrimsreisene.
+
+Kongen og kirken hørte nå sammen. I 1736 måtte alle unge bli **konfirmert**. De måtte vise presten at de kunne kristendommen, og da måtte de lære å lese. I 1741 kom **konventikkelplakaten**, en lov som forbød religiøse møter uten at presten hadde sagt ja. Bonden **Hans Nielsen Hauge** gikk rundt i landet og talte likevel, og han satt mange år i fengsel for det.
+
+### En grunnlov med en lukket dør (1814)
+I 1814 fikk Norge en av de friere grunnlovene i Europa. Likevel sto det i paragraf 2 at jøder ikke fikk komme inn i landet. Jesuitter og munkeordener var også utestengt.
+
+Ikke alle passet inn i kongens kirke, heller ikke før 1814. Samene holdt fast ved mye av det gamle, og i Neiden, helt øst i Finnmark, var skoltesamene blitt **ortodokse** kristne på 1500-tallet. Kapellet deres er knapt større enn et soverom, og det står der ennå.
+
+Dikteren **Henrik Wergeland** kjempet for å åpne døra for jødene, men han døde før det skjedde. I 1842 ble møteforbudet fjernet. I 1845 kom **dissenterloven**, som lot kristne utenfor statskirken danne egne menigheter. I 1851 fikk jødene komme inn. Først i 1964 sto det i Grunnloven at alle har rett til å utøve sin religion fritt.`,
+    { f: dorer([["1814", 0, ["Jøder, jesuitter og", "munker holdes ute"], { las: 1 }], ["1842", .18, ["Alle får holde", "møter"]], ["1845", .35, ["Andre kristne får", "egne menigheter"]], ["1851", .52, ["Jøder får komme", "til landet"]], ["1964", .8, ["Religionsfrihet i", "Grunnloven"]], ["2012", 1, ["Kongen leder ikke", "kirken lenger"]]]), t: "Døra ble åpnet litt etter litt. Munkeordener fikk komme inn i 1897, og jesuittene først i 1956." },
+    { eks: "Hvorfor fikk ikke Hauge holde møter, når han var en kristen lutheraner?", los: ["Finn ut hva loven sa. Konventikkelplakaten forbød møter som presten ikke hadde godkjent.", "Finn ut hva som var viktig for dem som laget loven. Kongen og prestene ville ha kontroll med hva folk hørte.", "Da ser vi at loven handlet om **makt** like mye som om tro. Hauge trodde omtrent det samme som presten. Problemet var at en bonde talte og folk hørte på ham."] },
+    { regel: "**Religionsfrihet** har flere deler: å kunne ha en tro, å kunne bytte den, å kunne la være å tro, og å kunne vise troen sin sammen med andre. I Norge kom delene til ulik tid.", navn: "Frihet på avbetaling" }
+  ], oppg: [
+    { grad: 2, sp: "Hvorfor førte konfirmasjonen i 1736 til at flere lærte å lese?", linjer: 2, svar: "Alle unge måtte vise presten at de kunne kristendommen, og det lærte de fra bøker. Da måtte også fattige barn lære å lese." },
+    { grad: 4, sp: "Se på figuren med dørene. Velg to av årene, og forklar hvem som fikk mer frihet, og hvem som fortsatt sto utenfor.", linjer: 4, svar: "Eksempel: I 1845 fikk andre kristne enn lutheranere danne egne menigheter, men jøder fikk fortsatt ikke komme til landet. I 1851 fikk jødene komme inn, men det gikk over hundre år til før religionsfriheten sto tydelig i Grunnloven." },
+    { grad: 5, sp: "«Norge har alltid vært et fritt land.» Bruk minst tre årstall fra denne delen til å forklare hva som mangler i setningen.", linjer: 5, svar: "Eksempel: I 1741 ble det forbudt å holde religiøse møter uten prestens tillatelse. I 1814 fikk ikke jøder komme inn i landet. Religionsfriheten kom tydelig inn i Grunnloven først i 1964. Friheten har altså vokst fram litt etter litt, og ikke alle fikk den samtidig." }
+  ] },
+  { navn: "Hvem teller vi?", km: "KM14599 KM14608", inn: [
+    `«I vårt lag er det én katolikk, én muslim, én humanist, én halvt av hvert, én ingenting og én hemmelig», sa Brage.
+
+«Jeg er ikke halvt av hvert», sa Vy. «Jeg er hele meg.»
+
+«Og jeg er ikke hemmelig», sa Hallvard. «Jeg vil bare ikke si det.»
+
+Eivor nikket mot Hallvard. «Du har rett til å ha en tro eller et livssyn, og du har rett til å la være å fortelle om det. Ingen lærer kan kreve svar.»
+
+### Hvordan landet forandret seg
+Fra 1960-årene kom det flere folk til Norge for å arbeide eller for å finne trygghet, og noen hadde med seg religioner som få her kjente. Den første **moskeen** i Oslo åpnet i 1974. I dag er det også gurdwaraer, buddhistiske og hinduistiske templer, synagoger og ortodokse kirker i landet.
+
+Samtidig ble mange mindre religiøse. **Human-Etisk Forbund** ble stiftet i 1956. Medlemmene bygger på **humanisme**, et livssyn som setter mennesket, fornuften og ansvaret vårt for hverandre i sentrum, uten å bygge på en gud. Når religion får mindre å si i et samfunn, kaller vi det **sekularisering**.
+
+I 2012 ble Grunnloven endret. Kongen var ikke lenger kirkens overhode, og fra 2017 er prestene heller ikke ansatt av staten. Den norske kirke kalles fortsatt *folkekirke* i Grunnloven, og staten skal støtte andre tros- og livssynssamfunn på lik linje.`,
+    { f: soyler([["Kristne utenfor", 391, "391 000"], ["Islam", 202, "202 000"], ["Livssyn", 159, "159 000"], ["Buddhisme", 23, "23 000"], ["Hinduisme", 15, "15 000"], ["Sikhisme", 4.5, "4 500"], ["Jødedom", .77, "770"]], { alt: "Medlemmer i tros- og livssynssamfunn utenfor Den norske kirke 1. januar 2026. Kristne 391 000, islam 202 000, livssyn 159 000, buddhisme 23 000, hinduisme 15 000, sikhisme 4 500 og jødedom 770." }), t: "Medlemmer i tros- og livssynssamfunn utenfor Den norske kirke 1. januar 2026, avrundet. Den norske kirke hadde i tillegg 3,4 millioner medlemmer, omtrent 61 av 100 innbyggere. Kilde: Statistisk sentralbyrå (SSB)." },
+    `### Det tallene ikke sier
+Tallene viser **medlemmer**. De viser ikke hva folk tror. Noen er medlem fordi foreldrene meldte dem inn som små. Noen tror på Gud uten å være medlem noe sted. Noen går i kirken på julaften og i ingenting ellers. Og noen bytter.
+
+En annen ting tallene kan vise, er **endring**. I 2001 ble omtrent 80 av 100 nyfødte døpt i Den norske kirke. I 2025 var det omtrent 52 av 100. Det betyr ikke at hvert barn tror mindre. Det betyr at færre familier velger dåp.`,
+    { eks: "«Det er 202 000 muslimer i Norge.» Er setningen riktig?", los: ["Finn ut hva som er talt. Tallet gjelder *medlemmer* i muslimske trossamfunn.", "Hvem kan mangle? Muslimer som ikke er medlem i noe trossamfunn.", "Hvem kan være med uten at det passer helt? Medlemmer som ikke regner seg som religiøse.", "En mer nøyaktig setning er: «Muslimske trossamfunn i Norge hadde omtrent 202 000 medlemmer 1. januar 2026.»"] },
+    { tenk: "Hallvard skulle fylle ut et skjema der det sto «Religion: ____». Han lot feltet stå tomt. Hva kan et tomt felt bety? Finn minst tre muligheter.", linjer: 3, svar: "Eksempel: Han vet det ikke. Han har ingen religion. Han vil ikke fortelle det. Han synes ikke spørsmålet passer. Han har flere." }
+  ], oppg: [
+    { grad: 1, sp: "Hva heter det når religion får mindre å si i et samfunn?", linjer: 1, svar: "Sekularisering." },
+    { grad: 1, sp: "Se på søylene. Hvilken gruppe har flest medlemmer etter de kristne: islam, buddhisme eller livssyn?", svar: "Islam, med omtrent 202 000 medlemmer." },
+    { grad: 2, sp: "Omtrent hvor mange flere medlemmer har muslimske trossamfunn enn livssynssamfunn i Norge?", svar: "Omtrent 43 000 flere (202 000 − 159 000)." },
+    { grad: 2, sp: "Hva står i sentrum i humanismen?", linjer: 2, svar: "Mennesket, fornuften og ansvaret vi har for hverandre, uten å bygge på en gud." },
+    { grad: 3, sp: "Forklar forskjellen på å være medlem i et trossamfunn og å tro.", linjer: 3, svar: "Eksempel: Å være medlem betyr at navnet ditt er meldt inn. Å tro er noe du gjør selv. Du kan være medlem uten å tro, og tro uten å være medlem." },
+    { grad: 3, sp: "I 2001 ble omtrent 80 av 100 nyfødte døpt i Den norske kirke, og i 2025 omtrent 52 av 100. Gi to forklaringer på nedgangen som kan være sanne samtidig.", linjer: 3, svar: "Eksempel: Færre foreldre er kristne. Flere familier har en annen religion eller et annet livssyn. Noen velger navnefest. Noen vil at barnet skal bestemme selv når det blir større." },
+    { grad: 4, sp: "Jødiske trossamfunn i Norge har omtrent 770 medlemmer. Hvilke hendelser fra norsk historie kan være med på å forklare at tallet er så lavt?", linjer: 4, svar: "Eksempel: Jøder fikk ikke komme til landet før 1851. Under andre verdenskrig ble 773 jøder sendt bort fra Norge, og færre enn 40 av dem overlevde. (Mer om dette i kapittel 5.)" },
+    { grad: 5, sp: "Lag tre spørsmål som ville gitt et bedre bilde av hva folk i Norge tror, enn medlemstallene gjør. Husk at ingen skal føle seg tvunget til å svare.", linjer: 5, svar: "Eksempel: 1) Hvor viktig er religion eller livssyn i hverdagen din? 2) Hender det at du ber eller mediterer? 3) Tror du på noe du ikke kan bevise? Hvert spørsmål bør ha «vil ikke svare» og «vet ikke» som valg." }
+  ] }
+], sam: [
+  "Før kristendommen hadde folk i Norge norrøn tro og samisk religion. Kristningen tok flere hundre år.",
+  "Olav Haraldsson døde på Stiklestad i 1030. Han ble regnet som helgen, og Nidaros ble et stort pilegrimsmål.",
+  "Norge var katolsk til 1537 og luthersk etterpå, fordi kongen bestemte det.",
+  "Hauge ble fengslet for å tale uten lov. Grunnloven stengte jøder ute fra 1814 til 1851. Religionsfriheten kom tydelig inn i Grunnloven i 1964.",
+  "I dag er det mange religioner og livssyn i Norge. Tall over medlemmer forteller ikke hva folk tror."
+], samf: logg(1, "98 → 88 km", ["Gikk 10 km. Tid: 4 timer og 6 minutter.", "Wiktor sang i 9 av dem.", "Spørsmål vi ikke har svart på:", "1. Hva gjorde pilegrimene da de var framme?", "2. Blir en stein mindre viktig hvis den er feil stein?"]) };
+return [kap1]; });
 }

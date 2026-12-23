@@ -221,7 +221,8 @@ BOKER["engelsk-6"].mer = [...(BOKER["engelsk-6"].mer || []), () => {
   "**Mengde:** <many, a few> til det du kan telle. <Much, a little> til det du ikke kan telle. <A lot of> passer alltid. <Some> i vanlige setninger, <any> i spørsmål og nektinger.",
   "**Eie:** <the guest's> (én), <the guests'> (flere), <the children's> (flere uten s). <It's> = <it is>.",
   "**Rekkefølge:** Subjekt, verbal, objekt. <Yesterday the letter came>, ikke <came the letter>.",
-  "**Homofoner:** <there, their, they're – your, you're – to, too, two>. Les alltid over det telefonen skriver."
+  "**Homofoner:** <there, their, they're – your, you're – to, too, two>. Les alltid over det telefonen skriver.",
+  "**Sporlista di:** en liten vott med <J. C.>, ei gate som ikke finnes, og en fugl som drar hjem igjen."
 ], samf: klar(3, ["Compare two rooms in your home or school. Use “-er than” and “the most”.", "What have you got in the fridge? Use “some, any, a few” and “a little”.", "Whose jacket is on the chair? Whose shoes are by the door?", "Start a sentence with “Yesterday”. What comes next?", "Spell the two words that sound like “there”.", "What did the stamp on Nuala's letter say?"]) }
   ]);
 }];
