@@ -51,8 +51,9 @@
 .b-simles{display:flex;flex-wrap:wrap;justify-content:center;gap:.2em 1.6em;margin-top:.5em;font-family:var(--bhode);font-size:.88em}.b-simles span{display:flex;gap:.45em;align-items:baseline}
 
 /* Oppgavene */
+.b-abc{display:flex;gap:.55em;margin:.3em 0!important}.b-abc>b{color:var(--f);font-weight:700;min-width:.8em}.b-abc>span{flex:1;min-width:0}
 .b-opgtittel{border-top:2px solid var(--f);padding-top:.55em;margin-top:1.8em!important}
-.b-grad{margin:.9em 0 1.2em}.b-grad>h5{display:flex;align-items:center;gap:.6em;margin-bottom:.6em;color:var(--ink)}
+.b-grad{margin:.9em 0 1.2em}.b-grad h5{display:flex;align-items:center;gap:.6em;margin-bottom:.6em;color:var(--ink)}
 .b-prikker{display:inline-flex;gap:3px}.b-prikker i{width:8px;height:8px;border-radius:50%;background:var(--f)}
 .b-opgl{list-style:none;padding:0!important;margin:0!important}.b-opg{display:flex;align-items:baseline;gap:.5em;margin:0 0 1.15em!important;break-inside:avoid}.b-opg>div{flex:1;min-width:0}.b-opg.bred{padding-top:.5em}.b-opg:has(.p-tekst){break-inside:auto}.p-tab{break-inside:avoid}
 .p-sp{margin-bottom:.45em;break-after:avoid}.p-sp p:last-child{margin-bottom:0}.bok .p-hint{font-size:.84em;color:var(--svak);margin:.3em 0 0}
@@ -104,7 +105,7 @@
   .b-cover,.b-baksiden{page:helside;break-after:page}.b-cover .b-forside{width:210.6mm;height:297mm;aspect-ratio:auto}.b-baksiden{width:210.6mm;height:297mm;background:var(--f);color:#fff;display:flex;align-items:center;break-before:page;break-after:auto}.b-baksiden>div{padding:0 28mm;font-size:1.15em;max-width:none}.b-baksiden .b-merke{margin-top:2em;font-family:var(--bhode);font-size:.85em}
   .b-foran,.b-bak{page:rolig;break-before:page}.b-kap{break-before:page}
   .b-del{break-before:auto}.b-del h3{break-after:avoid}
-  .toff .b-opgl,.ren .b-opgl{columns:2;column-gap:9mm}.b-opgl>.bred{column-span:all}
+  .b-spalter{columns:2;column-gap:9mm}.b-spalter .bred{column-span:all}.b-spalter .b-grad{margin:0}.b-spalter h5{margin-top:.7em}.b-samle{break-inside:avoid}.b-samle h5{margin-bottom:.45em}
   .b-fasitd .b-fasitkap{columns:2;column-gap:8mm}.ren .b-fasitkap{columns:3;column-gap:6mm}.b-fasitkap h3{column-span:all;margin-top:1.2em!important}
   .ren .b-ord,.toff .b-ord{columns:2;column-gap:9mm}
   .b-innhold{font-size:.98em}.toff .b-innhold,.ren .b-innhold{columns:2;column-gap:10mm}.b-maalt a{text-decoration:none}
@@ -113,3 +114,4 @@
 @page{size:A4;margin:20mm 19mm 20mm 19mm}
 @page helside{margin:0}
 .b-formel{margin:.9em 0;text-align:center;overflow-x:auto;overflow-y:hidden;break-inside:avoid}.b-regel .b-formel{margin:.6em 0}
+.b-svakt{color:var(--svak);font-size:.92em}

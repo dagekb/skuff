@@ -1,6 +1,6 @@
 /* Lærebok: Matte 1T, kapittel 9–10. Se matte-1t.js for figurhjelperne. */
 {
-const { D, rad, S, C, n1, tx, inni, graf, geo, trek, enhet, fortegn, intervall, felt, divisjon, kode, cas, stolper, POT, abc, svar, UTEN, MED } = BOKER["matte-1t"].hj;
+const { tabell, D, rad, S, C, n1, tx, inni, graf, geo, trek, enhet, fortegn, intervall, felt, divisjon, kode, cas, stolper, POT, abc, svar, UTEN, MED } = BOKER["matte-1t"].hj;
 BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
 { navn: "Flere typer funksjoner", laer: [
     "Finne asymptoter til rasjonale funksjoner og forklare hvor de kommer fra",
@@ -383,7 +383,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
         { t: D`Fortegnslinje for den deriverte:`, f: fortegn([1, 3], [["x − 1", [-1, 1, 1], ["0"]], ["x − 3", [-1, -1, 1], ["", "0"]], ["f′(x)", [1, -1, 1], ["0", "0"]]]) },
         D`I $x=1$ går den fra pluss til minus: toppunkt. $f(1)=1-6+9+1=5$, så toppunktet er $(1, 5)$.`,
         D`I $x=3$ går den fra minus til pluss: bunnpunkt. $f(3)=27-54+27+1=1$, så bunnpunktet er $(3, 1)$.`] },
-      { f: graf({ x: [-1, 5], y: [-3, 8], h: 250, f: [{ f: x => x ** 3 - 6 * x * x + 9 * x + 1, navn: "f", navnX: 4.15, ved: -1 }, { f: () => 5, fra: 0, til: 2, farge: "rod" }, { f: () => 1, fra: 2, til: 4, farge: "rod" }], punkt: [{ x: 1, y: 5, farge: "gronn" }, { x: 3, y: 1, farge: "gronn" }] }, M => tx(M.X(1), M.Y(5) - 12, "(1, 5)", { s: 15, f: "gronn" }) + tx(M.X(3), M.Y(1) + 24, "(3, 1)", { s: 15, f: "gronn" })), t: "I toppunktet og bunnpunktet er tangenten vannrett." },
+      { f: graf({ x: [-1, 5], y: [-3, 8], h: 250, f: [{ f: x => x ** 3 - 6 * x * x + 9 * x + 1, navn: "f", navnX: 4.15, ved: -1 }, { f: () => 5, fra: 0, til: 2, farge: "rod" }, { f: () => 1, fra: 2, til: 4, farge: "rod" }], punkt: [{ x: 1, y: 5, farge: "gronn" }, { x: 3, y: 1, farge: "gronn" }] }, M => tx(M.X(1), M.Y(5) - 12, "(1, 5)", { s: 15, f: "gronn" }) + tx(M.X(3), M.Y(1) - 13, "(3, 1)", { s: 15, f: "gronn" })), t: "I toppunktet og bunnpunktet er tangenten vannrett." },
       { eks: D`Undersøk punktet der $x=0$ på grafen til $g(x)=x^3$.`, los: [
         D`$g'(x)=3x^2$ er null når $x=0$. Tangenten er vannrett der.`,
         D`Men $3x^2$ er positiv på *begge* sider av null. Grafen stiger før punktet og fortsetter å stige etterpå.`,
@@ -494,7 +494,7 @@ BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
       { grad: 5, sp: D`En hyttetomt er en rettvinklet trekant med kateter 40 m og 30 m. En rektangelformet platting skal ha et hjørne i den rette vinkelen og det motsatte hjørnet på hypotenusen. Vis at den største plattingen dekker halve tomta.`, linjer: 6, svar: D`Med $x$ langs den lange kateten gir formlikhet høyden $30-\frac{3}{4}x$. $A(x)=30x-\frac{3}{4}x^2$ og $A'(x)=30-\frac{3}{2}x=0$ gir $x=20$. $A(20)=20\cdot 15=300$, og tomta er $\frac{40\cdot 30}{2}=600$ m².` }
     ] },
   { navn: "Test deg selv", km: "KM12758 KM12759", inn: [
-      D`Derivasjon er i hver eneste eksamen i 1T. Du kan møte den i ren regning, i drøfting av grafer og i praktiske problemer. Før du begynner på oppgavene, bør du kunne si disse setningene med egne ord:`,
+      D`Derivasjon er en stor del av 1T, og du kan møte den på mange måter på en eksamen: i ren regning, i drøfting av grafer og i praktiske problemer med tekst. Før du begynner på oppgavene, bør du kunne si disse setningene med egne ord:`,
       { tab: [["Ord", "Betydning", "På grafen"], ["Gjennomsnittlig vekstfart", D`$\frac{f(b)-f(a)}{b-a}$`, "Stigningstallet til sekanten"], ["Momentan vekstfart", D`$f'(a)$`, "Stigningstallet til tangenten"], ["Den deriverte", D`$\lim_{h \to 0}\frac{f(x+h)-f(x)}{h}$`, "En ny funksjon som gir stigningstallet overalt"], ["Ekstremalpunkt", D`$f'$ skifter fortegn`, "Topp eller bunn, vannrett tangent"]], t: "Fire begreper som henger sammen" },
       { eks: D`Funksjonen $f(x)=x^3+ax^2+bx+2$ har bunnpunktet $(2, -2)$. Finn $a$ og $b$, og finn toppunktet.`, navn: "Å finne en funksjon ut fra egenskapene", los: [
         D`Bunnpunktet gir *to* opplysninger. Punktet ligger på grafen: $f(2)=8+4a+2b+2=-2$, altså $4a+2b=-12$ og $2a+b=-6$.`,

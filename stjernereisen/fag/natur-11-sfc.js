@@ -509,9 +509,10 @@ lag({
 1 # antistoffer mot et virus` }],
   I: [{ b: "dna", d: `
 1 # rygg # ryggraden # laget av sukker og fosfat
-1 # par # et basepar # to baser som holder sammen med hydrogenbindinger
-2 # at # et A–T-par # holdes sammen av to hydrogenbindinger
-3 # gc # et G–C-par # holdes sammen av tre hydrogenbindinger` },
+1 # at # baseparet A–T # holdes sammen av to hydrogenbindinger
+1 # gc # baseparet G–C # holdes sammen av tre hydrogenbindinger
+3 # stor # den store furen # mange proteiner fester seg her for å lese basene
+3 # liten # den lille furen # den smaleste åpningen mellom ryggradene` },
     { b: "kromosom", n: [2, 4], d: `
 2 # kromatid # et kromatid # en av to like kopier
 2 # sentromer # sentromeren # her henger kopiene sammen
@@ -522,9 +523,8 @@ lag({
 3 # mrna # mRNA # budskapet som leses
 3 # stor # ribosomet # maskinen som bygger proteinet
 3 # amino # aminosyren # byggesteinen som settes på kjeden
-4 # trna # tRNA # henter riktig aminosyre
-4 # kodon # kodonet # tre baser på mRNA
-4 # antikodon # antikodonet # tre baser på tRNA som passer til kodonet` }],
+4 # trna # tRNA # henter riktig aminosyre, og passer til kodonet
+4 # kodon # kodonet # tre baser på mRNA` }],
   X: [[2.6, 1, 5, (r, n) => {
     const B = "ATGC", lag1 = k => { let s; do s = Array.from({ length: k }, () => r.av([...B])).join(""); while (new Set(s).size < 3); return s; }, i = n === 1 ? 0 : n === 2 ? r.hel(0, 1) : r.hel(1, 4);
     const andre = (s, mk) => { const ut = new Set(); while (ut.size < 3) { const a = [...s], j = r.hel(0, a.length - 1); a[j] = r.av([...mk].filter(x => x !== a[j])); if (r.sjanse(.5)) { const q = r.hel(0, a.length - 1); a[q] = r.av([...mk]); } const t = a.join(""); if (t !== s) ut.add(t); } return [...ut]; };
@@ -533,7 +533,351 @@ lag({
     if (i === 2) { const p = r.trekk([20, 22, 24, 26, 28, 30, 32, 18, 16, 34], 1)[0], sp = r.av(["G", "C"]), k = r.av(["A", "T"]); return { type: "tall", sp: `I en DNA-prøve er **${p} %** av basene ${k}. Hvor mange prosent er **${sp}**?`, svar: 50 - p, enhet: "%", losning: `A = T = ${p} %, til sammen ${2 * p} %. Resten, ${100 - 2 * p} %, deles likt på G og C: **${50 - p} %**.`, hvis: { [p]: `${k} er like vanlig som ${k === "A" ? "T" : "A"}, ikke som ${sp}.`, [100 - 2 * p]: "Dette er G og C til sammen." }, hint: "A og T er like mange, og G og C er like mange." }; }
     if (i === 3) { const k = r.trekk(Object.keys(KODON).filter(x => KODON[x] !== "stopp" && x !== "AUG"), 3), s = "AUG" + k.join("") + "UAA", riktig = "Met-" + k.map(x => KODON[x]).join("-"), al = [...new Set(Object.values(KODON))].filter(x => x !== "stopp" && x !== "Met"), f = new Set(); while (f.size < 3) { const q = k.map(x => KODON[x]); q[r.hel(0, 2)] = r.av(al); const t = "Met-" + q.join("-"); if (t !== riktig) f.add(t); } return { type: "valg", sp: `Hvilken kjede av aminosyrer gir mRNA-et ${s.match(/.../g).join(" ")}?`, fig: F.bilde("kodontabell"), svar: riktig, feil: [...f], losning: `Les tre og tre: ${s.match(/.../g).map(x => `${x} = ${KODON[x]}`).join(", ")}.`, hint: "Første base til venstre, andre øverst, tredje til høyre." }; }
     const a = r.av([[50, 0], [110, 0], [146, 0], [300, 0], [574, 0], [1000, 0], [238, 0], [51, 0]])[0]; return { type: "tall", sp: `Et protein har ${tall(a)} aminosyrer. Hvor mange **baser** trengs i den kodende delen av mRNA, når du tar med ett stoppkodon?`, svar: (a + 1) * 3, losning: `${tall(a)} aminosyrer + 1 stopp = ${tall(a + 1)} kodoner. Hvert kodon har tre baser: ${tall(a + 1)} · 3 = **${tall((a + 1) * 3)}**.`, hvis: { [a * 3]: "Husk stoppkodonet også.", [(a + 1)]: "Dette er kodonene. Hvert har tre baser." }, hint: "Tre baser per aminosyre, pluss stoppkodonet." };
-  }], [.8, 3, 5, r => { const k = r.av([["punkt", "Én aminosyre er byttet ut"], ["stopp", "Kjeden stopper for tidlig"], ["borte", "Alle aminosyrene etter er endret"]]); return { type: "valg", sp: `Velg **${{ punkt: "én base byttet", stopp: "stopp for tidlig", borte: "én base borte" }[k[0]]}** i modellen og spill av. Hva skjer med proteinet?`, fig: F.sim("proteinbygging", { endring: "nei" }), svar: k[1], feil: ["Én aminosyre er byttet ut", "Kjeden stopper for tidlig", "Alle aminosyrene etter er endret", "Ingenting endres"].filter(x => x !== k[1]), losning: { punkt: "Ett kodon er endret, så høyst én aminosyre blir ny.", stopp: "Et kodon er blitt til stopp. Proteinet blir for kort, og virker ofte ikke.", borte: "Leserammen er forskjøvet, så alle kodonene etterpå leses feil." }[k[0]], hint: "Sammenlign kjeden med den opprinnelige." }; }]],
+  }], [.8, 3, 5, r => { const k = r.av([["punkt", "Én aminosyre er byttet ut"], ["stopp", "Kjeden stopper for tidlig"], ["borte", "De fleste etterpå er byttet ut"]]); return { type: "valg", sp: `Velg **${{ punkt: "én base byttet", stopp: "stopp for tidlig", borte: "én base borte" }[k[0]]}** i modellen og spill av. Hva skjer med proteinet?`, fig: F.sim("proteinbygging", { endring: "nei" }), svar: k[1], feil: ["Én aminosyre er byttet ut", "Kjeden stopper for tidlig", "De fleste etterpå er byttet ut", "Ingenting endres"].filter(x => x !== k[1]), losning: { punkt: "Ett kodon er endret, så høyst én aminosyre blir ny.", stopp: "Et kodon er blitt til stopp. Proteinet blir for kort, og virker ofte ikke.", borte: "Leserammen er forskjøvet, så alle kodonene etterpå leses feil." }[k[0]], hint: "Sammenlign kjeden med den opprinnelige." }; }]],
   V: { Q: 5, I: 1.8 }
+});
+
+const KRY = [["fargen på erteblomster", "lilla", "hvit", "P", { P: "blomst:#a765cf", p: "blomst:#ffffff" }], ["formen på erter", "rund", "rynket", "R", null], ["fargen på erter", "gul", "grønn", "G", { G: "ert:#f2cf3a", g: "ert:#6fae4a" }], ["pelsen hos en kanin", "korthåret", "langhåret", "K", null], ["fargen på labradorens pels", "svart", "brun", "B", { B: "#2b2b30", b: "#8a5a33" }]];
+const gen2 = (a, b) => [a, b].sort((x, y) => x === y ? 0 : x === x.toUpperCase() ? -1 : 1).join(""), avkom = (m, f) => [...m].flatMap(x => [...f].map(y => gen2(x, y)));
+FIG.ert1 = () => F.krysning("Pp", "Pp", { vis: { P: "blomst:#a765cf", p: "blomst:#ffffff" } }); FIG.fargesyn = () => F.krysning("XBXb", "XBY"); FIG.blodtype = () => F.krysning("IAi", "IBi");
+FIG.tavle1 = () => F.slektstavle({ par: ["m+", "k+"], barn: ["k", "m*", "k"] }, { nummer: true });
+FIG.tavle2 = () => F.slektstavle({ par: ["m*", "k"], barn: ["k*", "m", "m*"] }, { nummer: true });
+FIG.mendel = () => F.tabell([["Egenskap", "Dominant", "Vikende"], ["blomsterfarge", "705", "224"], ["frøform", "5474", "1850"], ["frøfarge", "6022", "2001"], ["plantehøyde", "787", "277"]]);
+lag({
+  id: "nfs-arv", kap: "Gener og evolusjon", navn: "Slik arves egenskaper", ikon: "🌱", om: "Bruk krysningsskjema og slektstavler til å forutsi hvordan egenskaper arves.",
+  forklar: () => [
+    { t: "To brune labradorer får bare brune valper. To svarte kan få både svarte **og** brune. Hvordan kan en egenskap gjemme seg i én generasjon og dukke opp i den neste? Det fant munken Gregor Mendel ut ved å telle erteplanter i 1860-årene." },
+    { t: "Du har to utgaver av nesten hvert gen, én fra mor og én fra far. Utgavene kalles **alleler**. Et **dominant** allel (stor bokstav) viser seg selv om det bare er ett av det. Et **vikende** (liten bokstav) viser seg bare når det er to." },
+    { t: "**Genotypen** er hvilke alleler du har, som Bb. **Fenotypen** er det som synes, som svart pels. BB og Bb ser like ut, men bare Bb kan gi b videre. Er allelene like, er man **homozygot**. Er de ulike, er man **heterozygot**." },
+    { t: "Kjønnscellene får bare **ett** av de to allelene. Det skjer i **meiosen**, der kromosomparene skilles tilfeldig. Med 23 par gir det over 8 millioner kombinasjoner fra hver forelder. Dra i glideren, og bytt hvordan parene legger seg.", f: F.sim("meiose", { p: 0, vei: "a" }) },
+    { t: "I et **krysningsskjema** setter du mors kjønnsceller på den ene siden og fars på den andre. Hver rute er like sannsynlig. Her er to lilla planter med anlegg for hvit. Tre av fire blir lilla, og én av fire hvit: **3 : 1**.", f: FIG.ert1() },
+    { t: "Tallene er **sannsynligheter**, ikke fasit for én familie. Hver unge er et nytt kast med terningen. Mendel fikk 705 lilla og 224 hvite, altså 3,15 : 1. Med store tall nærmer det seg 3 : 1.", f: FIG.mendel() },
+    { t: "Ikke alt er dominant eller vikende. **Blodtype** A og B er begge synlige samtidig (kodominante), og 0 er vikende. Noen gener ligger på **X-kromosomet**. Den som har bare ett X, har ingen reserve, og derfor er rødgrønn fargesynssvakhet vanligst hos gutter.", f: FIG.fargesyn() },
+    { t: "De fleste egenskapene hos mennesker, som høyde, hudfarge og øyefarge, styres av **mange gener og miljøet** sammen. Derfor får vi glidende overganger og ikke to grupper. En **slektstavle** hjelper når ett gen avgjør. Firkant er mann, sirkel er kvinne, og fylt figur har egenskapen.", f: FIG.tavle1() },
+    { t: "**Husk:** To alleler per gen, én fra hver forelder. Dominant viser seg alltid, vikende bare dobbelt. Aa × Aa gir 3 : 1. Friske foreldre med et sykt barn: egenskapen er vikende. Sannsynligheten er den samme for hvert nytt barn." }
+  ],
+  Q: `
+1 # Hva kalles ulike utgaver av samme gen? # Alleler # Kromosomer|Celler|Kodoner # For eksempel allelene for lilla og hvit blomst. # De skrives med stor og liten bokstav.
+1 # Hvor mange alleler får du av et gen fra hver av foreldrene? # Ett # To|23|Ingen # Til sammen blir det to. # Hva er halvparten av to?
+1 # Når viser en **vikende** egenskap seg? # Når begge allelene er vikende # Når det er ett vikende allel ~ Da vinner det dominante.|Alltid|Bare hos hanner # Et dominant allel skjuler det vikende. # Hva skal til for at ingen skjuler den?
+1 # En plante har genotypen **Pp**. P gir lilla og p gir hvit. Hvilken farge får den? # Lilla # Hvit|Lyserød|Stripete # P er dominant, og ett er nok. # Hvilken bokstav er stor?
+1 # Hvem oppdaget lovene for arv ved å krysse erteplanter? # Gregor Mendel # Charles Darwin ~ Han beskrev naturlig utvalg, men visste ikke hvordan arv virket.|Marie Curie|Isaac Newton # Arbeidet kom i 1866, men ble først kjent rundt 1900. # Han var munk i Brno.
+2 # Hva er forskjellen på **genotype** og **fenotype**? # Genotypen er allelene man har # Genotypen kommer fra far, fenotypen fra mor|De er to ord for nøyaktig det samme|Fenotypen gjelder bare for planter # BB og Bb er ulike genotyper, men har samme fenotype når B er dominant. # «Feno» betyr det som viser seg.
+2 # Hva kan genotypen være hos en **svart** labrador når B (svart) er dominant? # BB eller Bb # Bare BB ~ Bb er også svart.|bb|Bare Bb # Du kan ikke se på hunden om den har anlegg for brun pels. # Hvor mange B trengs for svart pels?
+2 # Hva viser skjemaet om blomstene? # Tre av fire blir lilla # Alle blir lilla|Halvparten blir hvite|Tre av fire blir hvite # Bare pp blir hvit. # Tell rutene med minst én stor P. # ert1
+2 # Hvorfor har kjønnsceller 23 kromosomer og ikke 46? # To kjønnsceller skal bli til én # De er for små til å ha plass til 46|De er unge og har ikke vokst ferdig|De mangler DNA fra den ene forelderen # Meiosen halverer antallet. # Hva er 23 + 23?
+2 # Hva betyr det å være **bærer** av en vikende sykdom? # Ha ett sykt allel og være frisk # Ha sykdommen i en mild form fra fødselen|Kunne smitte andre i familien ~ Arvelige sykdommer smitter ikke.|Ha to syke alleler og bli syk senere # Bærere er friske, men kan gi allelet videre. # Hvor mange vikende alleler har bæreren?
+2 # Hvilken blodtype har en person med genotypen $\\text{I}^{\\text{A}}$ og $\\text{I}^{\\text{B}}$? # AB # A|B|0 # A og B er kodominante, så begge viser seg. # Blir én av dem skjult?
+3 # To friske foreldre får et barn med en arvelig sykdom. Hva vet vi da? # Begge foreldrene er bærere # Sykdommen er dominant hos begge ~ Da ville minst én forelder vært syk.|Barnet er smittet av noen andre|Bare moren har det syke allelet # Barnet må ha fått ett sykt allel fra hver. # Hvor kan barnet ha fått allelene fra? # tavle1
+3 # I slektstavlen er I-1 syk og I-2 frisk. Hva kan vi **ikke** vite sikkert ut fra bare denne tavlen? # Om allelet er dominant eller vikende # Hvem som er barna deres|Hvor mange barn de har|Hvem av foreldrene som er syk # Et dominant allel passer, men også et vikende hvis I-2 er bærer. Vi trenger flere generasjoner. # Prøv begge forklaringene. # tavle2
+3 # Hvorfor er rødgrønn fargesynssvakhet vanligere hos dem med XY enn hos dem med XX? # Ett X gir ingen reserve # Y-kromosomet ødelegger synscellene|Genet ligger på Y-kromosomet ~ Da kunne ingen med XX ha det.|XY gir større øyne # Med XX må begge X-ene ha det vikende allelet. # Hvor mange X har hver? # fargesyn
+3 # Et par har fått tre barn uten en vikende egenskap som begge er bærere av. Hva er sannsynligheten for at det fjerde får den? # 25 % # 100 % ~ Sannsynligheten husker ikke de andre barna.|0 %|75 % # Hvert barn er et nytt, uavhengig kast. # Påvirkes en terning av forrige kast?
+3 # Hvorfor blir ikke søsken like, selv om de har samme foreldre? # Genene blandes på nytt hver gang # De er født på ulike dager i året|Foreldrene får nye gener mellom hvert barn|Genene brukes opp etter det første barnet # Overkrysning og tilfeldig fordeling av kromosomene gir nesten uendelig mange kombinasjoner. # Hva skjer i meiosen?
+3 # To brune labradorer (brun er vikende) får valper. Hvordan blir valpene? # Alle blir brune # Halvparten blir svarte|Tre av fire blir svarte|Alle blir svarte # bb × bb kan bare gi bb. # Hvilke alleler kan foreldrene gi videre?
+4 # Mendel fikk 705 lilla og 224 hvite. Hvorfor ble det ikke nøyaktig 3 : 1? # Tilfeldigheter i hver befruktning # Han telte feil med vilje|Teorien er gal|Hvite planter dør alltid # Forventet var 696,75 og 232,25. Avviket er lite og helt vanlig. # Får du alltid 50 kron på 100 kast? # mendel
+4 # En oppdretter vil vite om en svart labrador er BB eller Bb. Hva er den beste krysningen? # Med en brun hund (bb) # Med en svart hund av ukjent slag|Med seg selv|Med en annen rase i samme farge # Kommer det én brun valp, er hunden Bb. Kommer det bare svarte i et stort kull, er den trolig BB. # Hvilken partner kan ikke skjule noe?
+4 # Høyde hos mennesker gir en jevn fordeling, ikke to grupper. Hva forteller det? # Mange gener og miljø virker inn # Høyde er ikke arvelig i det hele tatt|Ett dominant gen styrer hele høyden|Målingene er for unøyaktige til å brukes # Forskere har funnet tusenvis av steder i DNA-et som henger sammen med høyde, og kosthold i oppveksten betyr også mye. # Hva ville du sett hvis ett gen avgjorde?
+4 # En forelder har blodtype A og en har B. Barnet har 0. Er det mulig? # Ja, hvis begge har 0-allelet # Nei, barnet må alltid få blodtypen AB|Nei, 0 finnes bare hvis en forelder har 0 ~ 0 er vikende og kan være skjult.|Ja, men bare hos gutter # IAi × IBi gir A, B, AB og 0 med 25 % hver. # Hva kan være skjult? # blodtype
+5 # En slektstavle viser en egenskap i hver generasjon, hos både menn og kvinner, og alle som har den, har en forelder med den. Hva er mest sannsynlig? # Dominant arv # Vikende arv ~ Da ville den ofte hoppet over generasjoner.|Arv på Y-kromosomet ~ Da ville bare menn hatt den.|Smitte # Én slekt er likevel et lite utvalg. En gentest kan bekrefte det. # Hopper egenskapen over noen ledd?
+5 # «Brune øyne er dominant, så to blåøyde kan aldri få et brunøyd barn.» Hva er mest presist? # Regelen er for enkel # Det er helt riktig, uten unntak|Øyefarge arves ikke i det hele tatt|Det er omvendt: blått er dominant # Det er uvanlig, men mulig. Øyefarge kan derfor ikke brukes til å avgjøre slektskap. # Styres øyefarge av bare ett gen?
+5 # Alle nyfødte i Norge kan få en blodprøve for et sett alvorlige, arvelige sykdommer. Hva er det viktigste kravet for at en sykdom er med? # At tidlig behandling hjelper # At den er vanlig hos voksne i Norge|At den aldri kan arves videre|At foreldrene selv har sykdommen # Foreldrene kan velge om de vil si ja. Ved PKU kan riktig mat fra starten av hindre skade. # Hva er nytten av å vite det tidlig?`,
+  P: `
+1 # Du får halvparten av genene fra hver forelder # Du får flest gener fra den du ligner mest på
+2 # En dominant egenskap er ikke nødvendigvis vanligst # Dominante egenskaper er alltid de vanligste
+2 # Arvelige sykdommer smitter ikke # Arvelige sykdommer kan smitte ved berøring
+3 # 25 % gjelder hvert barn for seg # 25 % betyr at nøyaktig ett av fire barn får egenskapen
+4 # Mange egenskaper styres av flere gener # Hver egenskap har sitt ene gen
+5 # Miljøet kan endre fenotypen uten å endre genotypen # Miljøet kan ikke påvirke hvordan noen blir`,
+  B: `
+1 # dominant # viser seg selv med bare ett allel
+1 # vikende # viser seg bare med to like alleler
+2 # genotype # hvilke alleler man har
+2 # fenotype # egenskapen slik den viser seg
+2 # homozygot # har to like alleler
+3 # heterozygot # har to ulike alleler
+3 # kodominant # begge allelene viser seg samtidig
+3 # meiose # celledeling som lager kjønnsceller
+4 # kjønnsbundet # genet ligger på et kjønnskromosom`,
+  K: `
+2 # Slik lager du et krysningsskjema. # Skriv genotypene til foreldrene|Finn hvilke kjønnsceller hver kan lage|Sett dem langs kantene av skjemaet|Fyll ut rutene|Tell hvor mange ruter som gir egenskapen
+3 # Sett krysningene etter andelen **aa** hos barna, den **laveste** først. # AA × aa|Aa × Aa|Aa × aa|aa × aa # 0, 25, 50 og 100 %.`,
+  Y: `
+2 # Krysser du Aa med Aa, blir [25 %|50 %|75 %] av barna i snitt aa, og [75 %|25 %|50 %] viser den dominante egenskapen.
+3 # Et barn med blodtype 0 har fått [ett|to|ingen] 0-allel fra hver forelder. En forelder med blodtype [A|AB] kan altså ha et skjult 0-allel.`,
+  S: [{ n: [1, 4], sp: "Er genotypen homozygot eller heterozygot?", k: ["Homozygot", "Heterozygot"], hint: "Like eller ulike alleler?", t: `
+0 # AA
+0 # bb
+0 # RR
+0 # kk
+0 # GG
+1 # Aa
+1 # Bb
+1 # Rr
+1 # Kk
+1 # Gg` },
+    { n: [2, 5], sp: "Hva påvirker egenskapen mest?", k: ["Ett gen", "Mange gener og miljø", "Bare miljøet"], hint: "Finnes det klare grupper, eller glidende overganger?", t: `
+0 # blodtype i ABO-systemet
+0 # rødgrønn fargesynssvakhet
+0 # cystisk fibrose
+1 # høyde
+1 # hudfarge
+1 # evnen til å løpe langt
+2 # et arr etter et fall
+2 # hvilket språk du snakker
+2 # et hull i øret til en ørering` }],
+  I: [{ b: "kryss", d: `
+1 # p # foreldrene # generasjonen vi starter med
+1 # f1 # barna # alle får ett av hvert allel
+2 # dom # det dominante allelet # viser seg selv alene
+2 # vik # det vikende allelet # er skjult i barna
+2 # f2 # barnebarna # her dukker den skjulte egenskapen opp igjen
+3 # gam # kjønnscellene # har bare ett av de to allelene` }],
+  X: [[3.2, 1, 5, (r, n) => {
+    const e = r.av(KRY), D = e[3], d = D.toLowerCase(), m = r.av([D + D, D + d, d + d]), f = r.av([D + d, d + d, D + d]), a = avkom(m, f), hv = n < 3 ? r.hel(0, 1) : r.hel(0, 3), o = e[4] ? { vis: e[4] } : {}, tell = x => a.filter(x).length;
+    if (hv === 0) { const vik = r.sjanse(.5), k = tell(g => vik ? g === d + d : g !== d + d) * 25; return { type: "tall", sp: `**${stor1(e[0])}**: ${D} gir ${e[1]}, og ${d} gir ${e[2]}. Foreldrene er **${m}** og **${f}**. Hvor mange prosent av avkommet blir i snitt **${vik ? e[2] : e[1]}**?`, fig: F.krysning(m, f, n < 3 ? o : { skjul: true }), svar: k, enhet: "%", losning: [{ t: `Rutene blir ${og(a)}. ${stor1(vik ? e[2] : e[1])} krever ${vik ? `to ${d}` : `minst én ${D}`}. Det er ${k / 25} av 4 ruter: **${k} %**.`, f: F.krysning(m, f, o) }], hvis: k === 50 ? undefined : { [100 - k]: `Dette er andelen som blir ${vik ? e[1] : e[2]}.` }, hint: `${stor1(e[2])} krever to små bokstaver.` }; }
+    if (hv === 1) { const g = r.av([...new Set(a)]), k = tell(x => x === g) * 25; return { type: "tall", sp: `Foreldrene er **${m}** og **${f}**. Hvor mange prosent av avkommet får i snitt genotypen **${g}**?`, fig: F.krysning(m, f, n < 2 ? {} : { skjul: true }), svar: k, enhet: "%", losning: [{ t: `Rutene blir ${og(a)}. ${g} står i ${k / 25} av 4 ruter: **${k} %**.`, f: F.krysning(m, f) }], hint: "Hver rute er 25 %." }; }
+    if (hv === 2) { const N = r.av([40, 60, 80, 120, 200, 400]), x = D + d, aa = avkom(x, x); return { type: "tall", sp: `To planter med genotypen **${x}** krysses, og det blir ${N} avkom. Hvor mange kan vi **forvente** viser den vikende egenskapen?`, svar: N / 4, losning: `${x} × ${x} gir én av fire ${d + d}. ${N} : 4 = **${N / 4}**. Det virkelige tallet vil variere litt rundt dette.`, hvis: { [N * 3 / 4]: "Så mange viser den dominante egenskapen." }, hint: "Hvor stor andel blir med to små bokstaver?" }; }
+    const L = r.av([["100 % " + e[1], D + D + " × " + d + d], ["50 % " + e[1] + " og 50 % " + e[2], D + d + " × " + d + d], ["75 % " + e[1] + " og 25 % " + e[2], D + d + " × " + D + d], ["100 % " + e[2], d + d + " × " + d + d]]); return { type: "valg", sp: `En stor krysning gir omtrent **${L[0]}** (${e[0]}, ${e[1]} er dominant). Hvilke foreldre passer?`, svar: L[1], feil: [D + D + " × " + d + d, D + d + " × " + d + d, D + d + " × " + D + d, d + d + " × " + d + d].filter(x => x !== L[1]), losning: `${L[1]} gir ${L[0]}. Tegn skjemaet for å kontrollere.`, hint: "Hvor mange foreldre må ha det vikende allelet, og hvor mange av dem dobbelt?" };
+  }], [1, 3, 5, r => {
+    const G2 = { A: [["IA", "i"], ["IA", "IA"]], B: [["IB", "i"], ["IB", "IB"]], AB: [["IA", "IB"]], 0: [["i", "i"]] }, typ = (x, y) => { const s = new Set([x, y]); return s.has("IA") ? s.has("IB") ? "AB" : "A" : s.has("IB") ? "B" : "0"; };
+    const m = r.av([["IA", "i"], ["IB", "i"], ["IA", "IB"], ["i", "i"], ["IA", "IA"]]), f = r.av([["IA", "i"], ["IB", "i"], ["IA", "IB"], ["i", "i"]]), a = m.flatMap(x => f.map(y => typ(x, y))), t = r.av([...new Set(a)]), k = a.filter(x => x === t).length * 25;
+    return { type: "tall", sp: `Skjemaet viser arv av blodtype. Hvor mange prosent av barna får i snitt blodtype **${t}**?`, fig: F.krysning(m.join(""), f.join("")), svar: k, enhet: "%", losning: `Rutene gir blodtypene ${og(a)}. Type ${t}: ${k / 25} av 4 = **${k} %**. $\\text{I}^{\\text{A}}$ og $\\text{I}^{\\text{B}}$ viser seg begge, og i er vikende.`, hint: "ii gir 0. $\\text{I}^{\\text{A}}$ med i gir A. $\\text{I}^{\\text{A}}$ med $\\text{I}^{\\text{B}}$ gir AB." };
+  }]],
+  V: { Q: 5, I: 1.6 }
+});
+
+FIG.antib = () => { const p = [[0, 1], [1, 3], [2, 9], [3, 27], [4, 56], [5, 80], [6, 93], [7, 98]]; return F.graf({ x: [0, 8], y: [0, 110], steg: 1, stegY: 20, h: 240, xnavn: "uker", ynavn: "resistente (%)", punkt: p.map(([x, y]) => ({ x, y, farge: "rod", d: 0 })), linje: p.slice(1).map((q, i) => ({ x1: p[i][0], y1: p[i][1], x2: q[0], y2: q[1], farge: "bla" })) }); };
+FIG.nebb = () => F.tabell([["Markfinker på Daphne Major", "Nebbhøyde i snitt"], ["før tørken (1976)", "9,2 mm"], ["de som overlevde (1977)", "9,9 mm"], ["neste kull (1978)", "9,7 mm"]]);
+FIG.likhet = () => F.tabell([["Sammenlignet med mennesket", "Like baser i DNA-et"], ["sjimpanse", "ca. 98,8 %"], ["gorilla", "ca. 98,4 %"], ["orangutang", "ca. 97 %"], ["mus (i genene)", "ca. 85 %"]]);
+FIG.tre = () => F.artstre(["torsk", { e: "fire bein", g: ["frosk", ["hare", "menneske"]] }]);
+lag({
+  id: "nfs-evolusjon", kap: "Gener og evolusjon", navn: "Evolusjon: arv, variasjon og utvalg", ikon: "🦎", om: "Forklar hvordan arv og variasjon gir evolusjon, og hva vi har av bevis.",
+  forklar: () => [
+    { t: "Hvaler har små rester av hofter inne i kroppen. Du får gåsehud når du fryser, selv om du nesten ikke har pels. Slike «rare» ting gir mening når du vet at alt liv er i slekt, og at arter endrer seg over tid: **evolusjon**." },
+    { t: "Naturlig utvalg trenger bare tre ting. **Variasjon:** Individene er ulike, på grunn av mutasjoner og nye kombinasjoner av gener. **Arv:** Forskjellene går videre til ungene. **Utvalg:** Noen får flere unger enn andre. Da blir genene deres vanligere." },
+    { t: "Kjør modellen. Fuglene spiser billene de lettest ser. Bytt fargen på barken, og se hva som skjer over flere generasjoner. Legg merke til at **ingen bille skifter farge**. Det er sammensetningen av bestanden som endrer seg.", f: F.sim("utvalg", { bark: "mork", fugler: 3 }) },
+    { t: "**Arv er en forutsetning.** Trener du opp store muskler, får ikke ungene dine dem. Det er bare genene i kjønnscellene som går videre. Uten arv ville hver generasjon startet på nytt, og utvalget hatt ingenting å virke på." },
+    { t: "Darwin så at finker på ulike øyer hadde ulike nebb. Kommer to bestander fra hverandre lenge nok, kan de bli **to arter** som ikke lenger får fruktbart avkom sammen. Trykk deg gjennom stegene.", f: F.bilde("artsdanning", { utforsk: true }) },
+    { t: "Evolusjon kan **måles**. Under en tørke på Galápagos i 1977 var det mest store, harde frø igjen. Finker med høye nebb klarte seg best, og ungene deres hadde høyere nebb i snitt.", f: FIG.nebb() },
+    { t: "**Bevisene** kommer fra mange kanter: fossiler i riktig rekkefølge, like skjeletter hos ulike dyr, arters utbredelse og DNA. Jo nærmere slekt, jo likere DNA. Alle kildene gir omtrent det samme slektstreet.", f: FIG.likhet() },
+    { t: "Pass på språket. Evolusjon har ingen **vilje** og ikke noe **mål**. Giraffen fikk ikke lang hals fordi den «ville» nå opp. «Den best tilpassede» betyr ikke den sterkeste, men den som får flest unger **der og da**. Tilfeldigheter, som en flom, kan også endre små bestander: **genetisk drift**." },
+    { t: "**Husk:** Variasjon + arv + ulik overlevelse = evolusjon. Mutasjoner er tilfeldige, men utvalget er det ikke. Det er bestander som utvikler seg, ikke enkeltindivider. Vi stammer ikke fra sjimpansene, men har felles stamfar med dem for 6–7 millioner år siden." }
+  ],
+  Q: `
+1 # Hva er **evolusjon**? # At arter endrer seg over tid # At et dyr vokser seg stort og sterkt|At et dyr lærer noe nytt av foreldrene|At dyr flytter til et nytt sted # Det er bestanden som endrer seg, ikke enkeltdyret. # Skjer det i løpet av ett liv eller over mange?
+1 # Hvem beskrev naturlig utvalg i boka «Artenes opprinnelse» i 1859? # Charles Darwin # Gregor Mendel ~ Han oppdaget lovene for arv.|Isaac Newton|Albert Einstein # Alfred Russel Wallace kom fram til den samme ideen samtidig. # Han reiste med skipet Beagle.
+1 # Hvor kommer nye alleler fra? # Mutasjoner # Trening|Maten vi spiser|Klimaet lager dem etter behov ~ Mutasjoner er tilfeldige. # En endring i basene kan gi en ny utgave av genet. # Hva kalles en endring i DNA-et?
+1 # Hva må til for at en egenskap skal kunne bli vanligere ved naturlig utvalg? # Den må være arvelig # Den må være synlig|Den må være ny|Den må være lært i ungdommen # Hvis ungene ikke får egenskapen, kan den ikke bre seg. # Hva kan foreldre gi videre til ungene sine?
+1 # Hva er et **fossil**? # Spor av noe som levde før # En stein som ser ut som et dyr|En kopi av et skjelett på museum|Et sjeldent dyr som lever i dag # Det kan være skall, bein, avtrykk eller fotspor. # Hva finner vi i gamle lag av stein?
+2 # Billene i modellen lever på mørk bark. Hva skjer etter mange generasjoner med fugler? # De fleste billene er mørke # Hver bille blir mørkere for hvert år ~ Billene skifter ikke farge.|Fuglene blir mørke|Alle billene blir lyse # De lyse blir oftere spist, og får færre unger. # Hvilke biller ser fuglene lettest?
+2 # Hvorfor er variasjon i en bestand viktig? # Noen kan tåle en endring # Da ser bestanden finere ut|Da trengs det mindre mat|Da får alle flere unger # Er alle like, kan én ny sykdom ta alle. # Hva skjer hvis miljøet endrer seg?
+2 # Hva betyr «best tilpasset» i evolusjon? # Får flest unger der og da # Er sterkest av alle i flokken ~ Styrke hjelper ikke alltid.|Lever lengst, uansett antall unger|Er størst og trenger mest mat # Et lite og godt kamuflert dyr kan være bedre tilpasset enn et stort. # Hva må til for at gener skal gå videre?
+2 # Hva skjer når to bestander av samme art blir skilt av et hav i svært lang tid? # De kan bli to ulike arter # De blir helt like|De dør alltid ut|De slutter å ha DNA # Ulike mutasjoner og ulikt utvalg samler seg opp på hver side. # Hva hindrer at genene blandes?
+2 # Hva viser de små hoftebeina hos hvaler? # At forfedrene levde på land # At hvaler snart går på land|At hvaler er fisk ~ De er pattedyr.|At hvaler har vært syke # Slike rester kalles rudimentære organer. # Hvem har bruk for hofter?
+3 # Hva er feil med setningen «Bakteriene ble resistente fordi de måtte tåle medisinen»? # Mutasjonen oppsto ikke fordi den trengtes # Bakterier kan ikke bli resistente|Bakterier har ikke gener|Medisin virker ikke på bakterier # Noen få hadde mutasjonen fra før, eller fikk den ved en tilfeldighet. Medisinen fjernet de andre. # Kommer mutasjoner på bestilling?
+3 # Hvorfor er arv en **forutsetning** for evolusjon? # Uten arv går ikke egenskapen videre # Uten arv finnes det ikke mat|Arv gjør alle individer helt like|Arv hindrer mutasjoner # Overlever de med tykk pels, men ungene får tilfeldig pels, endrer ikke bestanden seg. # Hva må ungene få for at utvalget skal ha virkning?
+3 # Hva er den viktigste forskjellen på naturlig utvalg og avl? # Hvem som velger # Avl virker uten gener|Naturlig utvalg går alltid raskere|Avl gjelder bare planter # I avl velger mennesker foreldrene. I naturen er det miljøet som avgjør hvem som får unger. # Hvem bestemmer hvilke hunder som får valper?
+3 # Tabellen viser finkene før og etter tørken. Hvorfor økte snittet? # De med høye nebb fikk flest unger # Nebbene vokste av å knekke harde frø ~ Det ville ikke gått i arv.|Finkene spiste mer|Tørken laget nye gener # Høye nebb klarte de harde frøene. Nebbhøyden var arvelig, så ungene fikk også høye nebb. # Hvem overlevde? # nebb
+3 # Mange snakker om at mennesker «stammer fra apekatter». Hva er mer presist? # Vi har felles stamfar med dem # Sjimpanser er tidlige mennesker|Vi er ikke i slekt|Apekatter er blitt til oss i nyere tid # Greinene skilte seg for 6–7 millioner år siden fra sjimpansene, og for lengre siden fra apekattene. # Tenk på et slektstre med greiner.
+4 # Kurven viser andelen resistente bakterier uke for uke. Når er endringen raskest? # Mellom uke 3 og 4 # Mellom uke 0 og 1|Mellom uke 6 og 7|Den er like rask hele tiden # Økningen er 29 prosentpoeng fra uke 3 til uke 4. I starten er det for få resistente, og til slutt er det få følsomme igjen. # Hvor er kurven brattest? # antib
+4 # DNA-et til mennesker og sjimpanser er omtrent 98,8 % likt. Hvor mange av 3,1 milliarder baser er ulike? # Rundt 37 millioner # Rundt 370 ~ 1,2 % av milliarder er mange millioner.|Rundt 3 milliarder|Rundt 1,2 millioner # 1,2 % av 3 100 000 000 er 37 200 000. # Regn ut 1,2 prosent. # likhet
+4 # En gepardbestand er nesten helt genetisk lik fordi det en gang var svært få igjen. Hva er den største faren? # Én ny sykdom kan ramme alle # De løper for fort|De får for mange unger|De blir en ny art over natta # En slik flaskehals gir lite variasjon, og dermed mindre evne til å tilpasse seg. # Hva mangler utvalget når alle er like?
+4 # Et fossil av en kanin i 500 millioner år gamle lag ville vært en stor overraskelse. Hva sier det om evolusjonsteorien? # Den kan testes og motbevises # Den er allerede motbevist|Den passer med alle funn uansett|Den bygger på tro # En god teori kan i prinsippet vise seg å være feil. Slike funn er aldri gjort. # Hva kjennetegner en vitenskapelig teori?
+4 # Hvaler og haier har lik kroppsform, men er fjernt i slekt. Hva er forklaringen? # Likt miljø har gitt likt utvalg # Haier er pattedyr|De har byttet gener|Hvaler stammer fra haier # Det kalles konvergent evolusjon. Strømlinjet kropp er en fordel i vann. # Hva er felles for stedet de lever?
+5 # Du skal undersøke naturlig utvalg med fargede papirbiter på ulike bakgrunner, der elevene er «rovdyr» i 20 sekunder. Hvilken feilkilde er viktigst å unngå? # At bitene har ulik størrelse # At bitene er av papir|At elevene er flere enn én|At det er mer enn én runde # Da vet du ikke om det er fargen eller størrelsen som avgjør. Alt annet enn fargen må være likt. # Hva skal være eneste forskjell?
+5 # «Evolusjon er bare en teori.» Hva er den mest presise kommentaren? # I vitenskap er en teori godt underbygd # Det stemmer, den er en gjetning|En teori blir til en lov når den er bevist|Teorier kan aldri endres # En teori forklarer mange observasjoner. Hverdagsordet «teori» betyr nærmest gjetning, og det skaper misforståelsen. # Hva betyr ordet i hverdagen og i vitenskapen?
+5 # Forskere har fulgt E. coli-bakterier i mer enn 75 000 generasjoner siden 1988 og fryst ned prøver underveis. Hvorfor er de fryste prøvene så nyttige? # Forfedre og etterkommere kan sammenlignes # Bakteriene utvikler seg raskere i fryseren|Da slipper de å gi dem mat|Frosne bakterier får ny farge # Forsøket viser evolusjon direkte, og kan «spilles om igjen» fra en tidligere generasjon. # Hva kan du måle når du har både før og etter?`,
+  P: `
+1 # Evolusjon skjer over generasjoner # Evolusjon skjer med ett dyr i løpet av livet
+2 # Mutasjoner er tilfeldige # Mutasjoner oppstår når arten trenger dem
+2 # Naturlig utvalg virker på forskjeller som finnes # Naturlig utvalg lager egenskapene dyrene ønsker seg
+3 # Mennesker og sjimpanser har felles stamfar # Mennesker stammer fra dagens sjimpanser
+4 # Evolusjon har ikke noe mål # Evolusjon gjør arter stadig mer perfekte
+5 # Tilfeldigheter kan også endre en bestand # All evolusjon skyldes naturlig utvalg`,
+  B: `
+1 # art # gruppe som kan få fruktbart avkom sammen
+1 # bestand # alle av samme art på et sted
+2 # naturlig utvalg # de best tilpassede får flest unger
+2 # variasjon # at individene i en bestand er ulike
+3 # genetisk drift # tilfeldige endringer i en liten bestand
+3 # avl # at mennesker velger hvem som får avkom
+4 # flaskehals # når nesten hele bestanden dør og variasjonen minker
+4 # konvergent evolusjon # at ulike arter blir like fordi de lever likt`,
+  K: `
+2 # Slik virker naturlig utvalg. Sett i rekkefølge. # Mutasjoner gir variasjon i bestanden|Miljøet endrer seg|Noen klarer seg bedre enn andre|De får flere unger|Genene deres blir vanligere
+3 # Slik kan én art bli til to. Sett i rekkefølge. # Én bestand lever på samme sted|Havet skiller dem|Ulike mutasjoner og ulikt utvalg virker|Forskjellene blir store|De kan ikke lenger få fruktbart avkom sammen
+4 # Sett hendelsene i livets historie i rekkefølge. # De første bakteriene|De første dyrene i havet|De første dyrene på land|Dinosaurene|De første menneskene`,
+  Y: `
+2 # Mutasjoner er [tilfeldige|planlagte], men utvalget [er det ikke|er det også]. De best tilpassede får flest [unger|muskler|venner], og genene deres blir [vanligere|sjeldnere].
+3 # Bestander som skilles, kan bli to [arter|gener] over tid. To fjerne arter som lever likt, kan bli [like av form|nære slektninger]. Det kalles [konvergent evolusjon|genetisk drift].`,
+  S: [{ n: [1, 5], sp: "Riktig eller misforstått forklaring på evolusjon?", k: ["Riktig forklaring", "Misforståelse"], hint: "Er det vilje og behov, eller variasjon og utvalg?", t: `
+0 # Harer med hvit vinterpels ble sjeldnere spist på snøen
+0 # Noen bakterier tålte middelet allerede fra før
+0 # Tilfeldige mutasjoner ga ulike nebb
+0 # Planter med dype røtter fikk flest frø i tørken
+0 # Bestanden endret seg over mange generasjoner
+1 # Giraffen strakte seg, og derfor fikk ungene lang hals
+1 # Bakteriene lærte å tåle medisinen
+1 # Isbjørnen ble hvit fordi den ønsket å gjemme seg
+1 # Dyret forandret seg i løpet av livet for å overleve
+1 # Evolusjonen ville lage mennesket til slutt` },
+    { n: [2, 4], sp: "Kan egenskapen gå i arv og bli påvirket av naturlig utvalg?", k: ["Ja", "Nei"], hint: "Ligger forskjellen i genene?", t: `
+0 # tykkelsen på pelsen hos en rev
+0 # evnen til å tåle en gift
+0 # nebbform hos fugler
+0 # fargen på en blomst
+1 # et arr fra en kamp
+1 # et triks en hund har lært
+1 # brekt bein som grodde skjevt
+1 # solbrenthet` }],
+  I: [{ b: "artsdanning", d: `
+1 # en # den ene bestanden # alle kan få unger sammen
+1 # to # de to artene # kan ikke lenger få fruktbart avkom sammen
+2 # skille # skillet # havet hindrer at genene blandes
+2 # ulike # de ulike forholdene # ulikt utvalg på hver side` },
+    { b: "finker", n: [2, 5], d: `
+2 # fro # finken med tykt nebb # knekker harde frø
+2 # insekt # finken med tynt nebb # plukker insekter
+2 # kaktus # finken med langt, spisst nebb # når inn i kaktusblomster
+3 # felles # den felles stamfaren # alle finkene kommer fra denne` },
+    { b: "fossil", n: [2, 4], d: `
+2 # yngst # det yngste laget # ligger øverst
+2 # eldst # det eldste laget # ligger nederst
+3 # dino # dinosauren # døde ut for 66 millioner år siden
+3 # trilobitt # trilobitten # levde i havet lenge før dinosaurene
+4 # ammonitt # ammonitten # slektning av blekksprutene` }],
+  X: [[1.6, 2, 5, (r, n) => {
+    const i = n < 3 ? 0 : r.hel(0, 2);
+    if (i === 0) { const N = r.av([200, 400, 500, 800]), p = r.av([.05, .1, .2, .25]), a = N * p, b = r.av([[.9, .3], [.8, .4], [.6, .2], [.9, .6]]), M = rund(a * b[0], 0), L = rund((N - a) * b[1], 0); return G(`En bestand har ${tall(a)} mørke og ${tall(N - a)} lyse biller. Etter ett år overlever ${tall(b[0] * 100)} % av de mørke og ${tall(b[1] * 100)} % av de lyse. Hvor mange **prosent** av de som er igjen, er mørke?`, M / (M + L) * 100, "%", [`\\text{mørke: }${tall(a)}\\cdot ${tall(b[0])}=${M}`, `\\text{lyse: }${tall(N - a)}\\cdot ${tall(b[1])}=${L}`, `\\frac{${M}}{${M}+${L}}\\cdot 100\\,\\%\\approx ${gs(M / (M + L) * 100)}\\,\\%`], { t: `Før var andelen mørke ${tall(p * 100)} %. Finn hvor mange som overlever av hver type.`, etter: "Andelen mørke øker, men ingen enkelt bille har skiftet farge.", hint: "Regn ut antallet av hver farge først." }); }
+    if (i === 1) { const g = r.av([[20, "minutter", "E. coli-bakterier", 60 * 24 / 20, "døgn"], [10, "døgn", "bananfluer", 36.5, "år"], [25, "år", "mennesker", 4, "100 år"], [2, "år", "smågnagere", 5, "10 år"]].filter(x => Number.isInteger(x[3]))); return { type: "tall", sp: `${stor1(g[2])} kan få en ny generasjon på ca. ${g[0]} ${g[1]}. Hvor mange generasjoner blir det på ${g[4] === "døgn" ? "ett døgn" : g[4]}?`, svar: g[3], losning: `${g[4] === "døgn" ? "24 · 60 min" : g[4]} : ${g[0]} ${g[1]} = **${g[3]}**. Korte generasjoner gjør at evolusjon kan gå raskt, for eksempel hos bakterier.`, hint: "Hvor mange ganger går tiden opp?" }; }
+    const h = r.av([[98.8, "sjimpansen"], [98.4, "gorillaen"], [97, "orangutangen"]]), B = r.av([1000, 2000, 5000, 10000]); return { type: "tall", sp: `DNA-et til mennesket og ${h[1]} er ca. ${tall(h[0])} % likt. Hvor mange baser er da i snitt **ulike** i en bit på ${tall(B)} baser?`, svar: rund(B * (100 - h[0]) / 100, 0), losning: `Ulike: 100 % − ${tall(h[0])} % = ${tall(rund(100 - h[0], 1))} %. ${tall(rund(100 - h[0], 1))} % av ${tall(B)} er **${tall(rund(B * (100 - h[0]) / 100, 0))}**.`, hint: "Finn prosenten som er ulik først." };
+  }], [1, 2, 5, r => { const [bark, f] = r.av([["mork", 5], ["mork", 3], ["lys", 5], ["lys", 3], ["mork", 0], ["lys", 0]]); return { type: "valg", sp: `Kjør modellen med **${bark === "mork" ? "mørk" : "lys"}** bark og **${f || "ingen"}** fugler. Hva skjer?`, fig: F.sim("utvalg", { bark, fugler: f }), svar: !f ? "Ingen av fargene får en fordel" : bark === "mork" ? "De mørke billene blir vanligst" : "De lyse billene blir vanligst", feil: ["De mørke billene blir vanligst", "De lyse billene blir vanligst", "Ingen av fargene får en fordel", "Hver bille endrer farge"].filter(x => x !== (!f ? "Ingen av fargene får en fordel" : bark === "mork" ? "De mørke billene blir vanligst" : "De lyse billene blir vanligst")), losning: f ? `Fuglene finner lettest de ${bark === "mork" ? "lyse" : "mørke"} billene. De andre får flest unger.` : "Uten rovdyr er det ikke noe utvalg etter farge. Små endringer skyldes tilfeldigheter.", hint: "Hvilken farge synes best på barken?" }; }],
+  [.7, 3, 5, r => { const a = r.av([["hare", "menneske", "torsk", "Hare og menneske"], ["frosk", "menneske", "torsk", "Frosk og menneske"], ["hare", "torsk", "frosk", "Hare og frosk"]]); return { type: "valg", sp: `Bruk slektstreet. Hvilke to av ${a[0]}, ${a[1]} og ${a[2]} er nærmest i slekt?`, fig: FIG.tre(), svar: a[3], feil: [[a[0], a[1]], [a[0], a[2]], [a[1], a[2]]].map(([x, y]) => stor1(x) + " og " + y).filter(x => x !== a[3]), losning: "Følg greinene bakover. De som møtes først, har den nærmeste felles stamfaren.", hint: "Hvem deler den nyeste felles greina?" }; }]],
+  V: { Q: 5, I: 1.8 }
+});
+
+const CO2 = [[1960, 317], [1970, 326], [1980, 339], [1990, 354], [2000, 370], [2010, 390], [2020, 414], [2025, 427]];
+FIG.co2 = () => F.graf({ x: [1960, 2030], y: [300, 440], steg: 10, stegY: 20, h: 240, xnavn: "år", ynavn: "CO₂ (ppm)", punkt: CO2.map(([x, y]) => ({ x, y, farge: "rod", d: 0 })), linje: CO2.slice(1).map((q, i) => ({ x1: CO2[i][0], y1: CO2[i][1], x2: q[0], y2: q[1], farge: "rod" })) });
+FIG.rodl = () => F.tabell([["Rødlista i Norge 2021", "Arter"], ["vurdert", "23 405"], ["på rødlista", "4957"], ["av dem truet", "2752"]]);
+FIG.fluesnapper = () => F.tabell([["", "1980", "2000"], ["larvetoppen", "3. juni", "20. mai"], ["ungene klekkes", "3. juni", "27. mai"]]);
+FIG.tregr = () => F.tabell([["Fjell", "1960", "2020"], ["høyeste tre", "1050 moh.", "1110 moh."], ["toppen", "1290 moh.", "1290 moh."]]);
+FIG.rypekode = () => F.kode(["N = 1000", "for aar in range(3):", "    unger = 0.5 * N", "    dode = 0.6 * N", "    N = N + unger - dode", "print(N)"]);
+lag({
+  id: "nfs-klima", kap: "Gener og evolusjon", navn: "Klimaendringer og livet på jorda", ikon: "🌡️", om: "Forklar hvordan et varmere klima påvirker evolusjon, utbredelse og mangfold.",
+  forklar: () => [
+    { t: "Makrellen gyter lenger nord enn før. Flåtten dukker opp der ingen har sett den tidligere. Og rypa må høyere opp i fjellet. Arter har alltid flyttet på seg når klimaet endret seg. Hvorfor er forskerne likevel bekymret nå?" },
+    { t: "Klimaet endrer seg fordi det blir mer **drivhusgasser**. CO₂-innholdet har økt fra ca. 280 ppm før 1800 til ca. 427 ppm i 2025. 2015–2025 var de elleve varmeste årene som er målt, og 2025 var ca. 1,4 °C varmere enn 1850–1900 (WMO).", f: FIG.co2() },
+    { t: "En art har tre muligheter når klimaet endrer seg: **flytte**, **tilpasse seg** eller **dø ut** på stedet. Trykk på tegningen, og se hvem som flytter oppover og nordover. Hva skjer med den som alt bor på toppen?", f: F.bilde("klimaendring", { utforsk: true }) },
+    { t: "Klimaet endrer **utvalget**. I Finland var brune kattugler lette å se mot snøen, og de grå overlevde best. Med mindre snø klarer de brune seg bedre, og de er blitt vanligere (Karell m.fl., 2011). Det er evolusjon vi kan måle." },
+    { t: "Men evolusjon krever **generasjoner**. Bakterier og insekter får mange på kort tid. Trær og store pattedyr får få. Går klimaet raskere enn artene får nye generasjoner, rekker de ikke å tilpasse seg." },
+    { t: "Arter lever ikke alene. Fugler legger egg slik at ungene klekkes når det er flest larver. Kommer larvene tidligere, men ikke fuglene, blir det **utakt**. Tabellen er et tenkt eksempel som likner det forskere har funnet hos svarthvit fluesnapper.", f: FIG.fluesnapper() },
+    { t: "Havet tar opp omtrent en firedel av CO₂-utslippene. Da synker pH, og det blir vanskeligere å bygge skall og korallrev. Trykk på delene.", f: F.bilde("forsuring", { utforsk: true }) },
+    { t: "Klimaet er likevel ikke alene. I Norge er **endret bruk av arealer** den største trusselen: den påvirker rundt ni av ti truede arter (Artsdatabanken, 2021). Ofte virker flere ting sammen. Små, oppdelte leveområder gjør det vanskeligere å flytte.", f: FIG.rodl() },
+    { t: "**Husk:** Flytte, tilpasse seg eller dø ut. Endringene går raskt, og evolusjon trenger generasjoner. Noen arter vinner, og andre taper. **Ozonlaget** er et annet miljøproblem: det stopper UV-stråling, og det er på vei til å bli bedre. Hvilke tiltak vi skal velge mot klimaendringer, er et politisk spørsmål." }
+  ],
+  Q: `
+1 # Hva er de tre mulighetene en art har når klimaet på stedet endrer seg? # Flytte, tilpasse seg eller dø ut # Sove, spise eller vokse|Vente, vente og vente|Bli større, eldre og sterkere # Mange arter flytter først. Tilpasning gjennom evolusjon tar generasjoner. # Hva kan den gjøre hvis det blir for varmt?
+1 # Hvilken vei flytter de fleste artene på land når det blir varmere? # Mot polene og oppover i fjellet # Mot ekvator og ned i dalene|Bare mot vest, mot havet|Ingen vei, for dyr flytter ikke # Der finner de temperaturen de er vant til. # Hvor er det kaldere?
+1 # Hva er **biologisk mangfold**? # Variasjon i arter, gener og naturtyper # Antall dyr i en dyrehage|Hvor mange trær som står i en skog|Alle dyr som er større enn en katt # Mangfoldet finnes på tre nivåer. # «Mangfold» betyr mange slag.
+1 # Hva viser **rødlista**? # Arter som kan dø ut i Norge # Dyr som er farlige for mennesker|Planter med røde blomster|Arter det er lov til å jakte på # Den lages av Artsdatabanken og oppdateres med noen års mellomrom. # Rødt er et varselsignal.
+1 # Hvilken gass i lufta har økt mest på grunn av kull, olje og gass? # Karbondioksid # Oksygen|Nitrogen|Helium # Den dannes når karbonforbindelser brenner. # Hva blir det av karbon og oksygen?
+2 # Hvorfor er fjellrypa særlig utsatt når det blir varmere? # Fjellet tar slutt på toppen # Den tåler ikke kulde|Den kan ikke fly ~ Den kan fly, men leveområdet blir mindre.|Den lever bare av fisk # Tregrensen kryper oppover, og området over blir mindre. # Hvor kan den flytte når den alt er øverst?
+2 # Hva skjer med havet når det tar opp mer CO₂? # pH synker, og det blir surere # Det blir saltere|pH stiger, og det blir mer basisk|Det blir til kullsyrebrus med bobler # pH er fortsatt over 7, så havet er ikke surt, bare mindre basisk enn før. # CO₂ og vann gir karbonsyre.
+2 # Hva er den største trusselen mot truede arter i Norge i dag? # Endret bruk av arealer # Klimaendringer ~ De er viktige, men færre arter er påvirket så langt.|Lovlig jakt|Ulv og andre rovdyr # Veier, hytter, hogst, oppdyrking og gjengroing endrer leveområdene. # Hva skjer med skogen når vi bygger?
+2 # Klimaet blir varmere, og flåtten finnes lenger nord og høyere til fjells. Hvorfor? # Vintrene er mildere, og sesongen er lengre # Flåtten har lært seg å tåle snø|Flåtten følger etter fisken|Det er blitt færre hjortedyr # Mer gjengroing og mange hjortedyr og smågnagere hjelper også flåtten. # Når er flåtten aktiv?
+2 # Hva betyr «økologisk utakt»? # Arter som trenger hverandre, kommer til ulik tid # To arter bytter leveområde med hverandre|Fugler synger falskt om våren|Et dyr går i ujevn rytme # Larvene følger temperaturen, mens trekkfugler ofte følger dagslyset. # Hva skjer hvis maten kommer to uker for tidlig?
+2 # Har **hullet i ozonlaget** ført til global oppvarming? # Nei, det slipper inn mer UV # Ja, varmen fra sola strømmer inn gjennom hullet|Ja, det er de samme gassene og nøyaktig samme sak|Nei, for ozonlaget har aldri vært skadet # Global oppvarming kommer av at drivhusgasser holder på varmestråling. Noen KFK-gasser virker begge steder, men problemene er ulike. # Hvilken stråling stopper ozonlaget?
+3 # Hvorfor blir brune kattugler vanligere i Finland når vintrene får mindre snø? # Brune ugler overlever bedre enn før # Uglene bytter til brune fjær når det er varmt ~ Fargen er arvelig og skifter ikke.|Varme gjør at egg blir brune|Snø gjør fjærene grå # Fargen er arvelig. Utvalget mot brune ugler ble svakere da snøen ble borte. # Hva syntes best på snø?
+3 # Hvilken av disse artene har størst sjanse til å tilpasse seg **genetisk** på 50 år? # Bananflue # Elefant|Eik|Grønlandshval # Bananfluen får over tusen generasjoner på 50 år. De andre får høyst noen få. # Hvem får flest generasjoner?
+3 # Tabellen er et tenkt eksempel. Hvor stor er utakten mellom larvetoppen og klekkingen i 2000? # 7 dager # 14 dager ~ Så mye har larvene flyttet seg.|0 dager|21 dager # Larvetoppen er 20. mai, og ungene klekkes 27. mai. # Trekk datoene i siste kolonne fra hverandre. # fluesnapper
+3 # Noen arter **tjener** på et varmere klima. Hvorfor er det likevel et problem for mangfoldet? # Nye arter kan fortrenge de gamle # Alle arter bør ha det like dårlig|Det blir for mange arter i verden|Arter som tjener på det, er alltid farlige # Rødreven sprer seg i fjellet og tar mat og hi fra fjellreven. # Hvem konkurrerer de nye artene med?
+3 # Hvorfor er små, oppdelte bestander mer sårbare for klimaendringer? # De har mindre genetisk variasjon # De har høyere kroppstemperatur|De spiser mer per dyr|De får alltid flere unger # Det blir mindre for utvalget å virke på, og tilfeldigheter betyr mer. Veier og byer kan også hindre at dyrene flytter. # Hva trenger naturlig utvalg?
+3 # Varme gjør at koraller støter ut algene de lever sammen med. Hva kalles det? # Bleking # Fotosyntese|Forsteining|Gjødsling # Algene gir korallen mat og farge. Varer varmen lenge, kan korallen dø. # Hvilken farge får korallen uten alger?
+4 # Tabellen viser et tenkt fjell. Hvor mange høydemeter var det mellom høyeste tre og toppen i 2020? # 180 m # 240 m ~ Det var avstanden i 1960.|60 m ~ Så mye har treet flyttet seg.|1110 m # 1290 − 1110 = 180. I 1960 var det 240 m, så leveområdet over trærne har krympet med en firedel i høyde. # Trekk fra i riktig kolonne. # tregr
+4 # Hvor mange prosent av de vurderte artene var truet i 2021? # Ca. 12 % # Ca. 21 % ~ Det er andelen på hele rødlista.|Ca. 2,8 %|Ca. 55 % # 2752 : 23 405 ≈ 0,118. # Del antall truede på antall vurderte. # rodl
+4 # Grafen viser CO₂. Hvor mye økte innholdet i snitt per år fra 2010 til 2020? # Ca. 2,4 ppm # Ca. 24 ppm ~ Det er på ti år.|Ca. 0,24 ppm|Ca. 41 ppm # (414 − 390) : 10 = 2,4. På 1960-tallet var økningen under 1 ppm per år. # Finn økningen på ti år først. # co2
+4 # Programmet er en enkel modell av en rypebestand. Hva skjer med bestanden? # Den minker med 10 % per år # Den øker med 50 % per år|Den minker med 60 % per år|Den holder seg på 1000 # 50 % blir født og 60 % dør. Nettoen er −10 %, så N blir 900, 810 og 729. # Regn ut unger minus døde. # rypekode
+4 # Klimaet har endret seg før også, for eksempel etter istiden. Hva er den viktigste forskjellen nå? # Farten er mye større # Det var aldri endringer før menneskene|Nå er det bare Norge som endres|Før tålte alle arter alt # Etter siste istid tok det flere tusen år å bli rundt 5 °C varmere. Nå er det blitt over 1 °C på litt over hundre år. # Hvor mange generasjoner rekker artene?
+5 # Forskere fant at en fugleart legger egg ni dager tidligere enn før. Hva må de undersøke for å vite om det er **evolusjon**? # Om endringen er arvelig # Om eggene er blitt større|Om fuglene er blitt flere|Om det var varmt i år # Mange fugler kan legge tidligere i varme år uten at genene er endret. Det kalles plastisitet. # Hva kreves for at noe er evolusjon?
+5 # En kommune kan legge en vindpark i et område der hubroen hekker. Hvilken setning beskriver konflikten mest rettferdig? # Klimahensyn og naturhensyn står mot hverandre # De som er for, bryr seg ikke om dyr|De som er imot, bryr seg ikke om klima|Forskning kan alene avgjøre hva som er riktig # Fakta om strøm og fugler kan måles. Hvor mye hvert hensyn skal veie, er et politisk valg. # Finnes det gode grunner på begge sider?
+5 # Bør vi flytte truede arter til nye steder der klimaet passer? Hva er det beste argumentet **imot**? # De kan bli skadelige der # Det er umulig å flytte dyr|Dyr trives bare i bur|Klimaet er likt overalt # Arter som er flyttet, har flere ganger fortrengt andre. Et argument for er at noen arter ellers dør ut. # Hva kan skje med artene som alt lever der?`,
+  P: `
+1 # Arter kan flytte når klimaet endrer seg # Arter blir alltid på samme sted
+2 # Havet er fortsatt basisk, men mindre enn før # Havet er blitt surt, med pH under 7
+2 # Ozonlaget stopper mye UV-stråling # Ozonlaget er årsaken til global oppvarming
+3 # Noen arter får det bedre i et varmere klima # Alle arter får det verre i et varmere klima
+3 # Evolusjon tar flere generasjoner # Et dyr kan utvikle seg genetisk i løpet av en varm sommer
+4 # Ofte virker flere trusler sammen # Bare klimaet avgjør om en art er truet
+5 # Forskning kan si hva som trolig skjer med ulike tiltak # Forskning kan bestemme hvilke tiltak vi skal velge`,
+  B: `
+1 # utbredelse # området der en art finnes
+1 # truet art # har stor fare for å dø ut
+2 # tregrense # høyden der skogen slutter
+2 # havforsuring # pH i havet synker på grunn av CO₂
+3 # økologisk utakt # arter som trenger hverandre, kommer til ulik tid
+3 # fremmed art # flyttet av mennesker til et nytt område
+4 # plastisitet # å endre seg uten at genene endres
+4 # vippepunkt # grense der en endring forsterker seg selv`,
+  K: `
+2 # Sett det som skjer med havet i rekkefølge. # Vi brenner kull, olje og gass|Det blir mer CO₂ i lufta|Havet tar opp mer CO₂|pH i havet synker|Skall og korallrev vokser dårligere
+3 # Slik kan klimaet drive evolusjon hos uglene. # Vintrene får mindre snø|Brune ugler blir vanskeligere å se|Flere brune ugler overlever|De får flere unger med gen for brun farge|En større andel av bestanden er brun
+4 # Sett rødlistekategoriene fra **minst** til **størst** fare. # livskraftig|nær truet|sårbar|sterkt truet|kritisk truet`,
+  Y: `
+2 # Når det blir varmere, flytter mange arter [nordover|sørover] og [oppover|nedover]. Arter på fjelltopper får da et [mindre|større] leveområde.
+4 # Arter med [korte|lange] generasjoner tilpasser seg raskest. Liten genetisk variasjon gjør tilpasning [vanskeligere|lettere].`,
+  S: [{ n: [1, 3], sp: "Hører dette til drivhuseffekten eller ozonlaget?", k: ["Drivhuseffekten", "Ozonlaget"], hint: "Handler det om varmestråling eller UV-stråling?", t: `
+0 # CO₂ holder på varmestråling fra jorda
+0 # øker når vi brenner kull og olje
+0 # gjør at det ikke er 18 minusgrader i snitt
+0 # metan fra husdyr og myr
+1 # stopper UV-stråling høyt oppe
+1 # ble skadet av KFK-gasser i spraybokser og kjøleskap
+1 # blir sakte bedre etter Montreal-avtalen
+1 # et tynt område over Sørpolen hver vår` },
+    { n: [2, 5], sp: "Flytting, plastisitet eller evolusjon?", k: ["Flytting", "Plastisitet", "Evolusjon"], hint: "Skifter arten sted, vane eller genenes fordeling?", t: `
+0 # makrellen gyter lenger nord
+0 # furutrær spirer høyere i fjellet
+0 # sommerfugler finnes i nye fylker
+1 # samme fugl legger egg tidligere i varme år
+1 # en plante blir lavere når den vokser i kulde
+1 # et dyr får tynnere vinterpels i et mildt år
+2 # andelen brune ugler øker over generasjoner
+2 # genet for tidlig blomstring blir vanligere
+2 # bestanden tåler mer varme, og det er arvelig` },
+    { n: [3, 5], sp: "Er argumentet **for** eller **imot** å bygge mer vindkraft på land?", k: ["For", "Imot"], hint: "Støtter grunnen utbygging eller ikke? Begge sider har gode grunner.", t: `
+0 # gir strøm uten store utslipp
+0 # kan erstatte olje og gass
+0 # gir inntekter til kommunen
+0 # vi trenger mer strøm framover
+1 # tar av leveområdene til villrein og fugl
+1 # veiene deler opp naturen
+1 # kan skade reindrift og friluftsliv
+1 # strømmen kommer bare når det blåser` }],
+  I: [{ b: "klimaendring", d: `
+1 # rype # rypa # lever over tregrensen og får mindre plass
+1 # makrell # makrellen # går lenger nord når havet blir varmere
+2 # flaatt # flåtten # sprer seg med mildere vintre
+2 # gammel # den gamle tregrensen # her sluttet skogen før
+2 # ny # den nye tregrensen # hit har skogen krøpet opp
+3 # nord # pila nordover # arter følger temperaturen de er vant til` },
+    { b: "rodliste", n: [2, 4], d: `
+2 # truet # de truede kategoriene # VU, EN og CR til sammen
+2 # livskraftig # livskraftig (LC) # klarer seg godt
+3 # nt # nær truet (NT) # nesten truet, og følges med på
+3 # re # utdødd i Norge (RE) # finnes ikke lenger her` },
+    { b: "forsuring", n: [2, 5], d: `
+2 # luft # CO₂ i lufta # løser seg i havvannet
+2 # etter # skall i surere hav # blir tynnere og løses opp
+3 # reak # reaksjonen # lager H⁺, som gjør vannet surere
+4 # ph # pH-skalaen # viser at pH har sunket fra ca. 8,2 til 8,1` }],
+  X: [[1.8, 1, 5, (r, n) => {
+    const i = n === 1 ? 0 : n === 2 ? r.hel(0, 1) : n === 3 ? r.hel(0, 2) : r.hel(1, 4);
+    if (i === 0) { const [a, b] = r.trekk(CO2, 2).sort((x, y) => x[0] - y[0]); return { type: "tall", sp: `CO₂-innholdet i lufta var ca. ${a[1]} ppm i ${a[0]} og ca. ${b[1]} ppm i ${b[0]}. Hvor mange **ppm** økte det?`, svar: b[1] - a[1], enhet: "ppm", fig: FIG.co2(), losning: `${b[1]} − ${a[1]} = **${b[1] - a[1]} ppm** på ${b[0] - a[0]} år.`, hint: "Trekk den gamle verdien fra den nye." }; }
+    if (i === 1) { const d = r.av([.6, .65]), dT = r.av([1, 1.5, 2, 2.5, 3]), v = dT / d * 100; return G(`Temperaturen synker med ca. ${tall(d)} °C per 100 m oppover. Klimaet på et sted blir ${tall(dT)} °C varmere. Hvor mange høydemeter må en plante flytte for å få samme temperatur som før?`, v, "m", [`\\text{antall hundremetere: }\\frac{${tall(dT)}}{${tall(d)}}\\approx ${gs(dT / d, 3)}`, `${gs(dT / d, 3)}\\cdot 100\\text{ m}\\approx ${gs(v)}\\text{ m}`], { t: "Finn hvor mange hundremetere som gir like stor temperaturforskjell.", feil: [[dT * d * 100, "Du skal dele på temperaturfallet, ikke gange."]], hint: "Hvor mange ganger går temperaturfallet opp i oppvarmingen?" }); }
+    if (i === 2) { const N = r.av([1000, 2000, 5000, 800]), p = r.av([5, 10, 20]), aar = r.hel(2, 3), v = N * (1 - p / 100) ** aar; return G(`En bestand på ${tall(N)} dyr minker med ${p} % per år. Hvor mange er det igjen etter ${aar} år?`, v, "dyr", [`\\text{vekstfaktor: }1-${tall(p / 100)}=${tall(rund(1 - p / 100, 2))}`, `${stor1(tall(N))}\\cdot ${tall(rund(1 - p / 100, 2))}^${aar}\\approx ${gs(v)}`], { t: `Hvert år er ${100 - p} % igjen.`, feil: [[N * (1 - p * aar / 100), "Nedgangen regnes av det som er igjen, ikke av tallet ved starten."]], hint: "Gang med vekstfaktoren én gang for hvert år." }); }
+    if (i === 3) { const N = r.av([200, 400, 500, 1000]), f = r.av([.3, .4, .5, .6]), d = r.av([.2, .3, .5, .4, .7]), v = N + f * N - d * N, m = r.av([1, 1, 2]), w = rund(N * (1 + f - d) ** m, 1); return { type: "tall", sp: `Hva skriver programmet ut? N er antall dyr i en bestand. Svar med én desimal hvis det trengs.`, fig: F.kode([`N = ${N}`, `for aar in range(${m}):`, `    unger = ${f} * N`, `    dode = ${d} * N`, "    N = N + unger - dode", "print(N)"]), svar: w, tol: .06, losning: m === 1 ? `Løkka går én gang: ${N} + ${tall(rund(f * N, 1))} − ${tall(rund(d * N, 1))} = **${tall(w)}**.` : `Først: ${N} + ${tall(rund(f * N, 1))} − ${tall(rund(d * N, 1))} = ${tall(rund(v, 1))}. Så en gang til med det nye tallet: **${tall(w)}**.`, hint: `range(${m}) betyr at løkka går ${m === 1 ? "én gang" : "to ganger"}.` }; }
+    const c = r.av([["på rødlista", 4957], ["truet", 2752]]); return G(`Av 23 405 vurderte arter i Norge var ${c[1] === 4957 ? "4957" : "2752"} ${c[0]} i 2021. Hvor mange **prosent** er det?`, c[1] / 23405 * 100, "%", [`\\frac{${c[1]}}{23\\,405}\\cdot 100\\,\\%\\approx ${gs(c[1] / 23405 * 100)}\\,\\%`], { t: "Del antallet på alle som er vurdert.", hint: "Del på helheten: alle vurderte arter.", etter: "Kilde: Norsk rødliste for arter 2021, Artsdatabanken." });
+  }], [.8, 3, 5, r => { const K = r.av([200, 300, 400, 500]); return { type: "valg", sp: `Varmere klima gjør leveområdet mindre. Sett bæreevnen til **${K - 100}** og så til **${K}** i modellen, med vekstrate 0,5. Hva er forskjellen etter 20 år?`, fig: F.sim("populasjon", { type: "log", r: .5, K }), svar: "Bestanden stopper lavere", feil: ["Bestanden vokser uten grense", "Bestanden dør ut begge ganger", "Det er ingen forskjell mellom dem"], losning: `Bestanden flater ut ved bæreevnen: rundt ${K - 100} i stedet for rundt ${K}. Et mindre leveområde gir en mindre bestand, og små bestander er mer sårbare.`, hint: "Se hvor kurven flater ut." }; }]],
+  V: { Q: 5, I: 1.6 }
 });
 }

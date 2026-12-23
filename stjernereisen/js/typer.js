@@ -78,7 +78,10 @@ function tastatur(el, taster, ved, klasse = "") {
 // Den lille hjelpeteksten under oppgaven er på engelsk når hele oppgaven er det, men bare for de eldste
 const heltEngelsk = t => { t = String(t || "").trim(); if (!t.startsWith("{en:")) return false; let d = 0; for (let i = 0; i < t.length; i++) { if (t[i] === "{") d++; else if (t[i] === "}" && !--d) return !/\p{L}/u.test(t.slice(i + 1)); } return false; };
 const HJ = (o, nb, en) => typeof document !== "undefined" && document.documentElement.dataset.stil === "ren" && heltEngelsk(o.sp) ? en : nb;
-const medEnhet = (v, e) => e ? (/^kr/.test(e) && Math.abs(v * 10 - Math.round(v * 10)) < 1e-9 && !Number.isInteger(v) ? tall(v) + "0" : tall(v)) + (/^[°.,;:!?]/.test(e) ? "" : "\u00a0") + T(e) : tall(v);
+const medEnhet = (v, e, sif) => { const t = medSifre(v, sif); return e ? (/^kr/.test(e) && Math.abs(v * 10 - Math.round(v * 10)) < 1e-9 && !Number.isInteger(v) ? tall(v) + "0" : t) + (/^[°.,;:!?]/.test(e) ? "" : "\u00a0") + T(e) : t; };
+// «Svar med tre gjeldende siffer»: fasiten viser nullene til slutt («0,300 m/s»), når svaret selv er oppgitt med så få siffer
+const medSifre = (v, n) => { if (!n || !v || +v.toPrecision(n) !== v) return tall(v); const d = n - 1 - Math.floor(Math.log10(Math.abs(v)) + 1e-9); return d > 0 ? tall(v, d) : tall(v); };
+const sifreI = o => o.sif || { to: 2, tre: 3, fire: 4 }[(/\b(to|tre|fire) gjeldende siffer/i.exec(o.sp || "") || [])[1]] || 0;
 // Ord på elleve bokstaver eller mer får litt mindre skrift i to spalter på mobil, så de ikke deles midt i
 // Bare et bilde (emoji), uten bokstaver, tall eller tegn
 const bareBilde = x => typeof x === "string" && /\p{Extended_Pictographic}/u.test(x) && !/[\p{L}\d$]/u.test(x);
@@ -86,7 +89,7 @@ const trangt = l => l.some(x => typeof x === "string" && /[A-Za-zÆØÅæøåÀ-
 const verdi0 = s => Array.isArray(s) ? Math.min(...s) : s;
 TYPER.tall = {
   gyldig: o => { const f = [], s = o.svar; if (Array.isArray(s)) { if (!s.every(Number.isInteger) || s.length < 2 || s.length > 3 || s[s.length - 1] < 1) f.push("ugyldig brøk " + JSON.stringify(s)); if (o.forkortet && sfd(s[s.length - 2], s[s.length - 1]) !== 1) f.push("fasiten er ikke forkortet: " + s); if (s.length === 3 && s[1] >= s[2]) f.push("blandet tall med for stor brøk"); } else { if (typeof s !== "number" || !isFinite(s)) f.push("svar er ikke et tall: " + s); else if (o.tol === undefined && Math.abs(s * 1e4 - Math.round(s * 1e4)) > 1e-6) f.push("svaret har for mange desimaler (" + s + "), avrund eller sett tol"); } return f; },
-  fasit: o => o.aar ? (o.foran ? T(o.foran) + " " : "") + o.svar : Array.isArray(o.svar) ? MT((o.svar.length === 3 ? o.svar[0] + "\\," : "") + `\\frac{${o.svar[o.svar.length - 2]}}{${o.svar[o.svar.length - 1]}}`) + (o.enhet ? " " + T(o.enhet) : "") : (o.foran ? T(o.foran) + " " : "") + medEnhet(o.svar, o.enhet),
+  fasit: o => o.aar ? (o.foran ? T(o.foran) + " " : "") + o.svar : Array.isArray(o.svar) ? MT((o.svar.length === 3 ? o.svar[0] + "\\," : "") + `\\frac{${o.svar[o.svar.length - 2]}}{${o.svar[o.svar.length - 1]}}`) + (o.enhet ? " " + T(o.enhet) : "") : (o.foran ? T(o.foran) + " " : "") + medEnhet(o.svar, o.enhet, sifreI(o)),
   bygg(el, o, api) {
     const br = Array.isArray(o.svar), n = br ? o.svar.length : 1, v = Array(n).fill(""); let a = 0;
     const rad = E("div", "tallrad"); if (o.foran) rad.append(E("span", "enhet", T(o.foran)));

@@ -66,6 +66,7 @@ const rad = (l, b = 120) => `<div style="display:flex;gap:10px;justify-content:c
 // To HTML-figurer ved siden av hverandre
 const side = (...l) => `<div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;align-items:flex-start">${l.map(x => `<div style="flex:0 1 160px">${x}</div>`).join("")}</div>`;
 // Regneoppgave: svaret er et tall med enhet. rund(3.456, 1) gir 3.5, og sif(0.04567, 2) gir 0.046 (gjeldende siffer)
+const lik = (x, v) => (Math.abs(x - v) < 1e-9 ? "=" : "\\approx ") + tall(v); // = når det går opp, ellers ≈
 const regn1 = (sp, svar, enhet, losning, mer = {}) => ({ type: "tall", sp, svar, enhet, losning, ...mer });
 const rund = (v, d = 1) => +(Math.round(+(v + "e" + d)) + "e-" + d), sif = (v, n = 2) => +v.toPrecision(n);
 /* Datasett eleven skal finne sammenhengen i selv:
@@ -84,7 +85,7 @@ const dataQ = L => (r, n) => {
   if (D.ut && n > 2 && k < .22) { const i = r.hel(1, m.length - 2), a = [...m], opp = r.sjanse(.5), sp = Math.max(...m) - Math.min(...m); a[i] = rund(m[i] + (opp || m[i] < sp * .7 ? 1 : -1) * sp * r.des(.55, .75, 2)); return { type: "valg", sp: hode + "Hvilken måling bør de sjekke på nytt?", fig: visData(D, a, "tabell"), svar: nv(D.xs[i]), feil: r.trekk(D.xs.filter((_, j) => j !== i), 3).map(nv), losning: `Målingen ved ${nv(D.xs[i])} er ${tall(a[i])}${e ? " " + e : ""}. Den passer ikke inn mellom de andre. Kanskje noe gikk galt? De bør måle på nytt og fortelle om det, ikke bare stryke tallet.`, hint: "Se om tallene følger et mønster. Hvilket tall bryter det?" }; }
   if (D.regn !== false && n < 4 && k > (n < 2 ? .6 : .72)) {
     const i = r.hel(0, m.length - 1);
-    if (n < 2 || k > .86) return { type: "tall", sp: hode + `Hva var **${D.y[0].toLowerCase()}** ved ${nv(D.xs[i])}?`, fig: visData(D, m, "tabell"), svar: m[i], enhet: e, losning: `Finn raden med ${nv(D.xs[i])}. Der står det ${tall(m[i])}${e ? " " + e : ""}.`, hint: "Finn riktig rad i tabellen først." };
+    if (n < 2 || k > .86) return { type: "tall", sp: hode + (typeof D.xs[i] === "number" ? `Hva ble målt ved **${nv(D.xs[i])}**?` : `Hva står i raden **${D.xs[i]}**?`), fig: visData(D, m, "tabell"), svar: m[i], enhet: e, losning: `Finn raden med ${nv(D.xs[i])}. Der står det ${tall(m[i])}${e ? " " + e : ""}.`, hint: "Finn riktig rad i tabellen først." };
     const a = m.indexOf(Math.max(...m)), b = m.indexOf(Math.min(...m)), s = rund(m[a] - m[b]); return { type: "tall", sp: hode + "Hvor stor er forskjellen mellom den **høyeste** og den **laveste** målingen?", fig: visData(D, m, "tabell"), svar: s, enhet: e, losning: `Høyest er ${tall(m[a])}, og lavest er ${tall(m[b])}. $${tall(m[a])}-${tall(m[b])}=${tall(s)}$.`, hint: "Finn det største og det minste tallet, og trekk fra." };
   }
   const q = r.av(mer); return { ...still(q, r), sp: hode + q.sp, fig: visData(D, m) };
@@ -98,7 +99,7 @@ Object.assign(FIG, {
   v9kamp: () => F.tabell([["Uttrykk", "Betyr"], ["tilpasset", "har arvede egenskaper som passer til miljøet"], ["å tilpasse seg (evolusjon)", "bestanden endres over generasjoner"], ["å venne seg til", "ett individ endrer seg, men det arves ikke"]])
 });
 const utvQ = (r, n) => {
-  const v = velg(r, [[2, 1], [n > 2 ? 2.4 : .6, 2], [n > 1 ? 1.6 : .8, 3], [n > 2 ? 1.2 : 0, 4]]), dyr = r.av([["biller", "lyse", "mørke"], ["mus", "lyse", "mørke"], ["snegler", "stripete", "ensfargede"], ["øgler", "korthalede", "langhalede"]]);
+  const v = velg(r, [[2, 1], [n > 2 ? 2.4 : n > 1 ? .6 : 0, 2], [n > 1 ? 1.6 : .8, 3], [n > 2 ? 1.2 : 0, 4]]), dyr = r.av([["biller", "lyse", "mørke"], ["mus", "lyse", "mørke"], ["snegler", "stripete", "ensfargede"], ["øgler", "korthalede", "langhalede"]]);
   if (v === 1) { const T = r.av([20, 25, 40, 50, 80, 100, 200]), a = r.hel(1, 9) * T / (T % 10 ? 5 : 10); if (a >= T || !Number.isInteger(a * 100 / T)) return utvQ(r, n); return regn1(`I en bestand er **${a} av ${T}** ${dyr[0]} ${dyr[2]}. Hvor mange prosent er det?`, a * 100 / T, "%", `$\\frac{${a}}{${T}}=${tall(a / T)}=${tall(a * 100 / T)}\\,\\%$.`, { hint: "Del delen på det hele, og gang med 100." }); }
   if (v === 2) { const l = r.av([40, 50, 60, 80, 100]), m = r.av([20, 40, 50, 60, 100]), pl = r.av([50, 60, 80, 90]), pm = r.av([10, 20, 0]), L = l * (100 - pl) / 100, M = m * (100 - pm) / 100, p = M * 100 / (L + M); return regn1(`En bestand har **${l} ${dyr[1]}** og **${m} ${dyr[2]}** ${dyr[0]}. Rovdyr tar **${pl} %** av de ${dyr[1]} og ${pm ? `**${pm} %**` : "**ingen**"} av de ${dyr[2]}. Hvor mange prosent av de som er igjen, er ${dyr[2]}? Rund av til hele prosent.`, Math.round(p), "%", `Igjen er ${tall(L)} ${dyr[1]} og ${tall(M)} ${dyr[2]}, til sammen ${tall(L + M)}. $\\frac{${tall(M)}}{${tall(L + M)}}\\approx ${tall(rund(p / 100, 2))}$, altså ${Math.round(p)} %. Før var det ${Math.round(m * 100 / (l + m))} %.`, { tol: .6, hint: "Finn først hvor mange som er igjen av hver type." }); }
   if (v === 3) { const min = r.av([20, 30]), t = r.av([1, 2, 3, 4]), k = t * 60 / min; if (k > (n < 3 ? 5 : 9)) return utvQ(r, n); return regn1(`Én bakterie blir til to på **${min} minutter**. Hvor mange kan det bli av én bakterie på **${t} ${t === 1 ? "time" : "timer"}** hvis alle overlever?`, 2 ** k, undefined, `På ${t} ${t === 1 ? "time" : "timer"} deler de seg $${t * 60}:${min}=${k}$ ganger. $2^{${k}}=${tall(2 ** k)}$.`, { hint: "Hvor mange delinger rekker de? Antallet dobles hver gang." }); }
@@ -387,13 +388,13 @@ lag({
   Q: `1 # Hvor i cellen ligger det meste av arvestoffet? # i cellekjernen # i cellemembranen|i blodet|utenfor cellen # Litt DNA finnes også i mitokondriene.
 1 # Hva heter molekylet som inneholder arvestoffet? # DNA # ATP|vann|hemoglobin # DNA har form som en vridd stige.
 1 # Hvor mange kromosomer har en vanlig menneskecelle? # 46 # 23|92|20 000 # De ligger i 23 par. #  # h9kar
-1 # Hva er et **gen**? # en bit av DNA-et med en oppskrift # en hel celle med kjerne og membran|et organ i kroppen|et annet ord for blod # Oppskriften er oftest på et protein.
+1 # Hva er et **gen**? # en bit av DNA-et som inneholder en oppskrift # en hel celle med kjerne og membran|et organ i kroppen|et annet ord for blod # Oppskriften er oftest på et protein.
 1 # Hvor kommer genene dine fra? # halvparten fra mor og halvparten fra far # alle fra mor, for det er hun som er gravid|alle fra far|fra maten du spiser # Egget og sædcellen har 23 kromosomer hver.
 1 # Hva er riktig rekkefølge fra størst til minst? # cellekjerne, kromosom, gen # gen, kromosom, cellekjerne|kromosom, gen, cellekjerne|gen, cellekjerne, kromosom # Kjernen inneholder kromosomene, og kromosomene inneholder genene.
 1 # Hvem har helt like gener? # eneggede tvillinger # to søsken med samme fødselsdag|mor og datter|to fettere # De kommer fra samme befruktede egg som delte seg i to.
 2 # En plante har genparet **Aa**. A gir lilla og er dominant. Hvilken farge får blomsten? # lilla # hvit|rosa|stripete # Én dominant utgave er nok. #  # h9tab
-2 # Når vises en **vikende** egenskap? # når begge genene i paret er vikende # når bare det ene genet i paret er vikende|når ett gen er dominant|alltid hos gutter # Den blir ellers overstyrt av den dominante utgaven.
-2 # Hva er en **bærer**? # en som har genet, men ikke viser det # en som har mistet genet før fødselen|en som er syk uten å vite det|en som har 47 kromosomer # Bæreren kan gi genet videre til barna.
+2 # Når vises en **vikende** egenskap? # når begge genene i paret er vikende # når ett av genene er vikende|når ett gen er dominant|alltid hos gutter # Den blir ellers overstyrt av den dominante utgaven.
+2 # Hva er en **bærer**? # en som har genet, men ikke viser det # en som har mistet genet|en som er syk uten å vite det|en som har 47 kromosomer # Bæreren kan gi genet videre til barna.
 2 # Hvor mange kromosomer har en sædcelle hos mennesket? # 23 # 46|2|92 # Halvparten, så det blir 46 når den smelter sammen med egget.
 2 # Hvorfor er søsken ulike selv om de har de samme foreldrene? # Hvilke kromosomer de får, er tilfeldig # De har ulikt antall kromosomer i kroppen|De yngste får færre gener|Genene endres av navnet de får # Hver kjønnscelle får en ny blanding. Det finnes over 8 millioner kombinasjoner fra hver forelder.
 2 # Hvilken forelder avgjør om egget får XX eller XY? # den som gir sædcellen, for den har X eller Y # den som gir egget, for det har X eller Y|begge like mye|ingen, det skjer etter fødselen # Egget har alltid X. Sædcellen har enten X eller Y. #  # h9xy
@@ -402,18 +403,18 @@ lag({
 3 # Foreldre som begge er Aa, har fått ett barn med aa. Hva er sjansen for at **neste** barn blir aa? # 25 % # 0 %, for det har alt skjedd|100 %|75 % # Hver gang er det en ny, uavhengig trekning. Genene husker ikke forrige barn.
 3 # En forelder er AA og den andre aa. Hvordan blir barna? # alle blir Aa # alle blir aa|halvparten blir AA|en firedel blir aa # Alle får A fra den ene og a fra den andre.
 3 # Hva er en **mutasjon**? # en endring i DNA-et # en ny celle|en skade på huden|et ekstra organ # Noen skyldes feil når DNA kopieres, andre skyldes for eksempel UV-stråling.
-3 # Hvilke mutasjoner kan arves av barna? # de som er i kjønnscellene # alle som skjer i kroppen|bare de som skjer i huden|bare de som er nyttige # En mutasjon i en hudcelle blir ikke med til egget eller sædcellen.
+3 # Hvilke mutasjoner kan arves av barna? # de som skjer i kjønnscellene til foreldrene # alle som skjer i kroppen|bare de som skjer i huden|bare de som er nyttige # En mutasjon i en hudcelle blir ikke med til egget eller sædcellen.
 3 # To personer på slektstavla mangler egenskapen, men har et barn med den. Hva betyr det? # Egenskapen er vikende, og begge er bærere # Egenskapen er dominant, og ingen er bærere|Egenskapen smitter fra andre barn|Egenskapen sitter i Y-kromosomet # Barnet har fått det vikende genet fra begge. # Se på foreldrene øverst og barnet med fylt figur. # h9hel
 3 # Hvorfor ligner eneggede tvillinger mer på hverandre enn toeggede? # De har samme gener # De er født samme dag|De har delt morkake|De har samme navn i gener # Toeggede kommer fra to egg og er like ulike som vanlige søsken.
 4 # Mennesker med blodtype AB har genene $I^A$ og $I^B$. Begge vises. Hva kan vi si om dem? # Ingen av dem er vikende for den andre # A er vikende for B, men ikke motsatt|B er vikende for A, men ikke motsatt|Begge er mutasjoner # Når begge vises samtidig, heter det **kodominant**.
 4 # En sykdom er vikende. Ingen i familien har den, men de vet at begge foreldrene er bærere. Hvor stor er sjansen for at et barn verken er syk **eller** bærer? # 25 % # 75 %|50 %|0 % # Bare ruten AA. Rutene er AA, Aa, Aa og aa.
 4 # Hvorfor er vikende sykdommer vanligere hos barn av nære slektninger? # Foreldrene har oftere det samme vikende genet # Nære slektninger har flere kromosomer|De har bare dominante gener|Genene blir utslitt # De kan ha arvet det fra de samme besteforeldrene.
-4 # To personer har samme gener for høyde, men ulik høyde. Hva kan forklare det? # Miljøet, som mat og sykdom i oppveksten # At de har ulike navn|At gener bestemmer alt|At den ene har mutert til lavere høyde # Gener setter rammer, og miljøet påvirker hvor i rammen vi havner.
+4 # To personer har samme gener for høyde, men ulik høyde. Hva kan forklare det? # Miljøet, som mat og sykdom i oppveksten # At de har ulike navn|At gener bestemmer alt|At den ene har mutert # Gener setter rammer, og miljøet påvirker hvor i rammen vi havner.
 4 # Hvorfor er det ikke riktig å si at noen har «genet for å bli flink»? # Mange gener og miljøet virker sammen # Flinke folk har helt andre gener enn oss andre|Det finnes ett slikt gen, men det er sjeldent|Gener virker bare på utseendet # Øving, støtte og interesse betyr svært mye.
 5 # Du ser en svart mus (svart er dominant). Hvordan kan du finne ut om den er SS eller Ss? # krysse den med en brun mus og se på ungene # se om pelsen er ekstra svart|veie den|krysse den med en annen svart mus som er SS # Får den brune unger, må den være Ss. Får den mange unger og alle er svarte, er den trolig SS.
 5 # To Aa-planter ga 100 frø. 71 ga lilla og 29 hvite blomster. Er arvelovene feil? # Nei, tallene svinger litt rundt 75 og 25 # Ja, det skulle vært nøyaktig 75 og 25|Ja, det skulle vært 50 og 50|Nei, for 71 er det samme som 100 # Hvert frø er en tilfeldig trekning. Med tusenvis av frø kommer andelen nærmere 75 %.
 5 # Hvordan henger mutasjoner og evolusjon sammen? # Mutasjoner gir ny variasjon # Mutasjoner stopper evolusjonen i en art|Evolusjon lager mutasjoner når de trengs|De har ingenting med hverandre å gjøre # Uten nye varianter ville utvalget gå tom for noe å velge mellom.
-5 # Den ene forelderen er **Rr** og den andre er **rr**. De får åtte barn, og alle viser den dominante egenskapen. Hva er mest riktig å si? # Det er lite sannsynlig, men mulig # Det er helt umulig med åtte barn på rad|Det er det vanligste som skjer|Da må begge være RR # Sjansen er $\\left(\\frac{1}{2}\\right)^8=\\frac{1}{256}$. Hvert barn hadde 50 % sjanse.`,
+5 # Den ene forelderen er **Rr** og den andre er **rr**. De får åtte barn, og alle viser den dominante egenskapen. Hva er mest riktig å si? # Det er lite sannsynlig, men mulig # Det er helt umulig|Det er det vanligste som skjer|Da må begge være RR # Sjansen er $\\left(\\frac{1}{2}\\right)^8=\\frac{1}{256}$. Hvert barn hadde 50 % sjanse.`,
   P: `1 # Du har fått halvparten av kromosomene fra hver forelder # Jenter arver bare fra mor, og gutter bare fra far
 1 # Nesten alle cellene i kroppen har det samme DNA-et # Hudceller og nerveceller har helt ulikt DNA
 2 # En vikende egenskap kan være skjult i mange generasjoner # En vikende egenskap forsvinner når den ikke vises
@@ -483,7 +484,7 @@ Object.assign(FIG, {
 const nervQ = (r, n) => {
   const v = r.hel(1, n < 2 ? 2 : n < 4 ? 3 : 4), s = r.av([.8, 1, 1.2, 1.5, .6]), f = r.av([50, 100, 60, 80, 120]);
   if (v === 1) { const F1 = r.av([[1, 100, "en rask nerve til en muskel"], [.5, 50, "en rask nerve"], [1, 1, "en langsom smertenerve"], [.8, 1, "en langsom smertenerve"], [1.2, 60, "en rask nerve"], [.9, 90, "en nerve til en muskel"]]), t = F1[0] / F1[1]; return regn1(`Et signal går **${tall(F1[0])} m** gjennom ${F1[2]} med farten **${tall(F1[1])} m/s**. Hvor lang tid tar det?`, rund(t, 4), "s", `$t=\\frac{s}{v}=\\frac{${tall(F1[0])}}{${tall(F1[1])}}=${tall(rund(t, 4))}$ s.`, { hint: "Tid er strekning delt på fart.", tol: .0001 }); }
-  if (v === 2) { const t = r.av([.01, .02, .025, .005]), s1 = rund(t * f, 3); return regn1(`Et nervesignal bruker **${tall(t)} s** på en nerve på **${tall(s1)} m**. Hva er farten?`, f, "m/s", `$v=\\frac{s}{t}=\\frac{${tall(s1)}}{${tall(t)}}=${f}$ m/s.`, { hint: "Fart er strekning delt på tid.", tol: .5 }); }
+  if (v === 2) { const t = r.av([.01, .005, .0075]), s1 = rund(t * f, 3); return regn1(`Et nervesignal bruker **${tall(t)} s** på en nerve på **${tall(s1)} m**. Hva er farten?`, f, "m/s", `$v=\\frac{s}{t}=\\frac{${tall(s1)}}{${tall(t)}}=${f}$ m/s.`, { hint: "Fart er strekning delt på tid.", tol: .5 }); }
   if (v === 3) { const km = r.av([18, 36, 54, 72, 90]), ms = km / 3.6, rt = r.av([.5, 1, .8, 1.5]), sv = rund(ms * rt, 2); return regn1(`En syklist holder **${km} km/t** og bruker **${tall(rt)} s** på å reagere. Hvor langt ruller sykkelen før bremsingen starter?`.replace("En syklist", km > 40 ? "En bilist" : "En syklist").replace("ruller sykkelen", km > 40 ? "kjører bilen" : "ruller sykkelen"), sv, "m", `$${km}:3{,}6=${tall(ms)}$ m/s. $s=v\\cdot t=${tall(ms)}\\cdot ${tall(rt)}=${tall(sv)}$ m.`, { hint: "Gjør om til m/s først. Del på 3,6.", tol: .05 }); }
   const cm = r.av([[5, .1], [20, .2], [45, .3], [80, .4]]); return regn1(`Du slipper en linjal, og en venn griper den etter **${cm[0]} cm**. Tiden er $t=\\sqrt{\\frac{2s}{g}}$, der $s$ er i meter og $g=10\\ \\text{m/s}^2$. Hva er reaksjonstiden?`, cm[1], "s", `$s=${tall(cm[0] / 100)}$ m. $t=\\sqrt{\\frac{2\\cdot ${tall(cm[0] / 100)}}{10}}=\\sqrt{${tall(rund(cm[0] / 500, 3))}}=${tall(cm[1])}$ s.`, { hint: "Gjør om centimeter til meter før du setter inn.", tol: .004 });
 };
@@ -622,7 +623,7 @@ const blodQ = (r, n) => {
   const L = [["frisk", "Blodsukkeret stiger litt og kommer raskt ned igjen, fordi kroppen lager insulin."], ["uten", "Uten insulin slipper sukkeret dårlig inn i cellene, og blodsukkeret holder seg høyt."], ["med", "Insulinet hjelper sukkeret inn i cellene, så blodsukkeret går ned igjen."]], [x, l] = r.av(L), k = r.av([40, 50, 60, 80, 100]);
   return { type: "tall", fig: F.sim("blodsukker", { k: 10, v: x === "frisk" ? "med" : "frisk" }), sp: `Still inn **${k} g** karbohydrater hos en person som ${BLV[x]}. Hva er blodsukkeret på det **høyeste**?`, svar: topp(k, x), tol: .11, enhet: "mmol/L", losning: `Toppen er ${tall(topp(k, x))} mmol/L. ${l}`, hint: "Velg riktig knapp først, og les av «Høyest»." };
 };
-const horQ = (r, n) => { const v = r.hel(1, 2); if (v === 1) { const D = r.av([[7.8, 5.2], [8.4, 5.6], [9, 5], [7.5, 6]]); return regn1(`Blodsukkeret var **${tall(D[0])}** mmol/L en halv time etter maten og **${tall(D[1])}** mmol/L etter to timer. Hvor mange prosent har det sunket?`, rund((D[0] - D[1]) * 100 / D[0], 1), "%", `$${tall(D[0])}-${tall(D[1])}=${tall(rund(D[0] - D[1], 1))}$. $\\frac{${tall(rund(D[0] - D[1], 1))}}{${tall(D[0])}}=${tall(rund((D[0] - D[1]) * 100 / D[0], 1))}\\,\\%$.`, { tol: .6, hint: "Finn endringen, og del på det den var først." }); } const S = r.av([[5, "teskje", 5], [5, "teskje", 4]]), m = r.av([[5, 1.0], [4, .8], [6, 1.2]]); return regn1(`En person har **${m[0]} liter** blod, og blodet inneholder **1 g** sukker per liter. Hvor mange gram sukker er det i blodet?`, m[0], "g", `$${m[0]}\\ \\text{L}\\cdot 1\\ \\text{g/L}=${m[0]}$ g. Det er omtrent en teskje, i hele kroppen! Derfor trengs nøye regulering.`, { hint: "Gram per liter ganger antall liter." }); };
+const horQ = (r, n) => { const v = r.hel(1, 2); if (v === 1) { const D = r.av([[7.8, 5.2], [8.4, 5.6], [9, 5], [7.5, 6]]); return regn1(`Blodsukkeret var **${tall(D[0])}** mmol/L en halv time etter maten og **${tall(D[1])}** mmol/L etter to timer. Hvor mange prosent har det sunket?`, rund((D[0] - D[1]) * 100 / D[0], 1), "%", `$${tall(D[0])}-${tall(D[1])}=${tall(rund(D[0] - D[1], 1))}$. $\\frac{${tall(rund(D[0] - D[1], 1))}}{${tall(D[0])}}\\approx ${tall(rund((D[0] - D[1]) * 100 / D[0], 1))}\\,\\%$.`, { tol: .6, hint: "Finn endringen, og del på det den var først." }); } const S = r.av([[5, "teskje", 5], [5, "teskje", 4]]), m = r.av([[5, 1.0], [4, .8], [6, 1.2]]); return regn1(`En person har **${m[0]} liter** blod, og blodet inneholder **1 g** sukker per liter. Hvor mange gram sukker er det i blodet?`, m[0], "g", `$${m[0]}\\ \\text{L}\\cdot 1\\ \\text{g/L}=${m[0]}$ g. Det er omtrent en teskje, i hele kroppen! Derfor trengs nøye regulering.`, { hint: "Gram per liter ganger antall liter." }); };
 const KJERT = [["hypofysen", "veksthormon og hormoner som styrer andre kjertler"], ["skjoldbruskkjertelen", "hormoner som styrer stoffskiftet"], ["binyrene", "adrenalin og kortisol"], ["bukspyttkjertelen", "insulin og glukagon"], ["eggstokkene", "østrogen og progesteron"], ["testiklene", "testosteron"], ["konglekjertelen", "melatonin"]];
 const kjertQ = (r, n) => { const t = r.trekk(KJERT, 4), a = t[0]; return n > 2 && r.sjanse(.4) ? { type: "par", sp: "Hva lager kjertlene?", par: t.map(x => [x[0], x[1]]), losning: og(t.map(x => `${x[0]}: ${x[1]}`)) + ".", hint: "Begynn med dem du er sikker på." } : { type: "valg", sp: `Hvilken kjertel lager **${a[1]}**?`, svar: a[0], feil: t.slice(1).map(x => x[0]), losning: `${stor1(a[0])} lager ${a[1]}.`, hint: "Tenk på hvor i kroppen kjertelen sitter, og hva den har ansvar for." }; };
 lag({
@@ -649,20 +650,20 @@ lag({
 2 # Hvilken kjertel kalles gjerne «sjefen» fordi den styrer flere andre? # hypofysen # bukspyttkjertelen|binyrene|konglekjertelen # Den er på størrelse med en ert og henger under hjernen.
 2 # Hva skjer med blodsukkeret rett etter et måltid med brød? # Det stiger # Det synker|Det forsvinner|Det blir til vann # Stivelsen i brødet blir til sukker, som går over i blodet.
 2 # Hva skiller hormonsignaler fra nervesignaler? # Hormoner er langsommere og virker lenger # Hormoner er raskere og går til én celle|Hormoner er elektriske|Hormoner finnes bare hos ungdom # Nerver bruker tusendels sekunder. #  # o9tab
-2 # Hva gjør kroppen når den blir for **varm**? # svetter og utvider blodårene i huden # skjelver og trekker sammen blodårene i huden|slutter å puste|lager mer insulin # Når svetten fordamper, tar den med seg varme. #  # o9reg
+2 # Hva gjør kroppen når den blir for **varm**? # svetter og utvider blodårene i huden # skjelver og får gåsehud|slutter å puste|lager mer insulin # Når svetten fordamper, tar den med seg varme. #  # o9reg
 2 # Hva gjør **glukagon**? # får leveren til å slippe ut sukker # får cellene til å ta opp sukker|får deg til å sovne|får skjelettet til å vokse # Det er motspilleren til insulin.
-2 # Hva kjennetegner diabetes type 1? # Kroppen lager nesten ikke insulin # Kroppen lager altfor mye insulin|Man er allergisk mot sukker|Man har for lite blod # Derfor må insulinet tilføres.
-3 # Hva er **negativ tilbakekobling**? # Kroppen motvirker en endring # Kroppen forsterker en endring til den ikke går lenger|Kroppen får dårlige nyheter|Et hormon som gjør deg trist # Som en termostat: Blir det for varmt, skrus varmen ned.
+2 # Hva kjennetegner diabetes type 1? # Bukspyttkjertelen lager nesten ikke insulin # Kroppen lager for mye insulin|Man er allergisk mot sukker|Man har for lite blod # Derfor må insulinet tilføres.
+3 # Hva er **negativ tilbakekobling**? # Kroppen motvirker en endring, så verdien går tilbake # Kroppen forsterker en endring|Kroppen får dårlige nyheter|Et hormon som gjør deg trist # Som en termostat: Blir det for varmt, skrus varmen ned.
 3 # Hva skjer hvis en person med diabetes type 1 ikke får insulin? # Cellene mangler energi, og sukkeret blir i blodet # Sukkeret forsvinner av seg selv, og cellene får nok energi|Cellene får for mye sukker og vokser|Ingenting # Ubehandlet er det farlig. Med insulin kan man leve et helt vanlig og aktivt liv. #  # o9blod
 3 # Hvorfor får noen med diabetes for **lavt** blodsukker etter hard trening? # Musklene har brukt mye sukker # Trening lager sukker i blodet|Svetten er full av insulin|Hjertet stopper insulinet # Da hjelper det å få i seg noe søtt raskt, som juice.
 3 # Hva skjer i «kamp eller flukt»? # Pulsen stiger, og musklene får mer blod # Pulsen synker, og magen får mer blod|Du blir trøtt og varm|Alle musklene slapper av # Adrenalinet gjør deg klar til innsats på noen sekunder.
-3 # Hvorfor blir tenåringer ofte trøtte senere på kvelden enn yngre barn? # Melatoninet kommer senere # De har mindre melanin i huden|De trenger ikke søvn|De har mer insulin # Kroppsklokka flytter seg i puberteten.
+3 # Hvorfor blir tenåringer ofte trøtte senere på kvelden enn yngre barn? # Kroppen slipper ut melatonin senere på kvelden # De har mindre melanin i huden|De trenger ikke søvn|De har mer insulin # Kroppsklokka flytter seg i puberteten.
 3 # Hvilket hormon har **både** jenter og gutter? # østrogen og testosteron # bare testosteron, ikke østrogen|bare østrogen, ikke testosteron|ingen av dem # Mengdene er ulike, men begge deler finnes hos alle.
 3 # Skjoldbruskkjertelen lager for lite hormon. Hva merker man ofte? # Man blir trøtt og fryser lett # Man får høy puls og svetter|Man mister smakssansen|Man vokser fort # Hormonene derfra styrer hvor fort cellene arbeider, altså stoffskiftet.
 4 # Etter to timer er blodsukkeret 5 hos én person og 15 mmol/L hos en annen. Begge spiste det samme. Hva er mest sannsynlig? # Den ene mangler nok insulin som virker # Den ene har spist for fort|Den ene har mindre blod|Målingen må være feil hos begge # Et friskt blodsukker ligger vanligvis mellom 4 og 8 mmol/L.
 4 # Noen er allergiske og får en kraftig reaksjon. De bruker en penn med adrenalin. Hvorfor hjelper det? # Adrenalin utvider luftveiene # Adrenalin gir matlyst|Adrenalin fjerner allergien for alltid|Adrenalin gjør at man sovner # Det hever også blodtrykket. Man må alltid ringe 113 og få hjelp.
 4 # Kortisol hjelper kroppen når den er under press. Hvorfor er **langvarig** stress uheldig? # Kroppen får for lite tid til hvile og reparasjon # Kortisolet blir til fett i hjertet på en dag|Kroppen slutter å lage blod|Man mister alle hormonene # Kort stress er helt ufarlig og kan hjelpe deg. Varer det lenge, bør du snakke med noen.
-4 # Hvorfor virker et hormon ofte på flere organer samtidig? # Mange organer har mottaker for det # Hormonet deler seg i to når det trengs|Organene spør hverandre|Nervene deler ut hormonet # Adrenalin virker både på hjertet, lungene og musklene.
+4 # Hvorfor virker et hormon ofte på flere organer samtidig? # Mange organer har mottakere som passer til det # Hormonet deler seg i to når det trengs|Organene spør hverandre|Nervene deler ut hormonet # Adrenalin virker både på hjertet, lungene og musklene.
 5 # Folk får tilført testosteron utenfra. Hva skjer med kroppens egen produksjon? # Den går ned # Den går opp|Den endrer seg aldri|Den flytter seg til nyrene # Hjernen merker at det er nok, og hypofysen slutter å gi beskjed til testiklene. Det er negativ tilbakekobling.
 5 # Et barn har kroppstemperatur 39 °C, fryser og skjelver. Hvordan kan det henge sammen? # Hjernen har satt målet høyere # Barnet er egentlig for kaldt og trenger varme|Termometeret viser alltid feil|Musklene er slitne av leken # Ved feber heves målet en stund, og da virker 37 °C for kaldt for kroppen.
 5 # Hvorfor må insulin tas med sprøyte eller pumpe, og ikke som tablett? # Det ville blitt fordøyd i magen # Tabletter er for dyre å lage til så mange|Insulin smaker for vondt|Magen er for kald # Insulin er et protein, og magen bryter ned proteiner.
@@ -748,7 +749,7 @@ const HALV = [{ n: [2, 5], hva: "Mengden virkestoff i blodet etter én dose av e
 const giftQ = (r, n) => {
   const v = r.hel(1, n < 3 ? 2 : 3);
   if (v === 1) { const D = r.av([80, 160, 200, 400, 640]), h = r.av([2, 3, 4, 6]), k = r.hel(1, n < 3 ? 2 : 4); return regn1(`En tenkt medisin har halveringstid **${h} timer**. Rett etterpå er det **${D} enheter** i blodet. Hvor mange er igjen etter **${h * k} timer**?`, D / 2 ** k, "enheter", `${h * k} timer er ${k} halvering${k > 1 ? "er" : ""}: $${[...Array(k + 1)].map((_, i) => tall(D / 2 ** i)).join("\\rightarrow ")}$.`, { hint: `Hvor mange ganger går ${h} opp i ${h * k}? Halver så mange ganger.` }); }
-  if (v === 2) { const s = r.av([.5, 1, 2, 3]), f = r.av([5, 8, 10]), l = r.hel(2, 3), L = ["dyreplankton", "lodde", "torsk", "sel"]; return regn1(`I en tenkt næringskjede blir det **${f} ganger** mer miljøgift per kilo for hvert ledd. ${stor1(L[0])} har **${tall(s)} enheter** per kilo. Hvor mye har **${L[l]}**? Kjeden er ${L.slice(0, l + 1).join(", ")}.`, s * f ** l, "enheter", `Det er ${l} ledd oppover: $${tall(s)}${`\\cdot ${f}`.repeat(l)}=${tall(s * f ** l)}$ enheter per kilo.`, { hint: "Gang én gang for hvert ledd du går oppover." }); }
+  if (v === 2) { const s = r.av([.5, 1, 2, 3]), f = r.av([5, 8, 10]), l = r.hel(2, 3), L = ["dyreplankton", "lodde", "torsk", "sel"]; return regn1(`I en tenkt næringskjede blir det **${f} ganger** mer miljøgift per kilo for hvert ledd. ${stor1(L[0])} har **${tall(s)} ${s === 1 ? "enhet" : "enheter"}** per kilo. Hvor mye har **${L[l]}**? Kjeden er ${L.slice(0, l + 1).join(", ")}.`, s * f ** l, "enheter", `Det er ${l} ledd oppover: $${tall(s)}${`\\cdot ${f}`.repeat(l)}=${tall(s * f ** l)}$ enheter per kilo.`, { hint: "Gang én gang for hvert ledd du går oppover." }); }
   const h = r.av([2, 4, 6]), D = r.av([80, 160, 320]), k = r.hel(2, 4); return regn1(`En tenkt medisin har halveringstid **${h} timer**. Det var **${D} enheter** i blodet, og nå er det **${tall(D / 2 ** k)}**. Hvor mange timer har det gått?`, h * k, "timer", `$${[...Array(k + 1)].map((_, i) => tall(D / 2 ** i)).join("\\rightarrow ")}$. Det er ${k} halveringer, og $${k}\\cdot ${h}=${h * k}$ timer.`, { hint: "Halver til du kommer til tallet, og tell hvor mange ganger du gjorde det." });
 };
 lag({
@@ -847,5 +848,133 @@ lag({
 3 # svulst # en svulst # kan være kreft
 3 # kols # ødelagte lungeblærer # gir tung pust` }],
   X: [[1.8, 1, 5, giftQ], [1.8, 2, 5, dataQ(HALV)]], V: { I: 1.8 }
+});
+
+/* ============================== SEKSUELL OG REPRODUKTIV HELSE ============================== */
+Object.assign(FIG, {
+  x9liv: () => F.bilde("livmor", {}), x9tes: () => F.bilde("testikkel", {}), x9mens: () => F.bilde("menssyklus", {}), x9bef: () => F.bilde("befruktning", {}), x9pre: () => F.bilde("prevensjon", {}),
+  x9tab: () => F.tabell([["Middel", "Mot graviditet", "Mot smitte"], ["kondom", "ja", "ja"], ["p-pille, p-ring", "ja", "nei"], ["p-stav, spiral", "ja, svært sikkert", "nei"], ["nødprevensjon", "bare i nødstilfeller", "nei"]]),
+  x9sam: () => F.flyt(["Vil jeg dette selv?", "Vil den andre det, tydelig og frivillig?", "Kan begge stoppe når som helst?"], { farger: ["bla", "lilla", "gronn"] })
+});
+const syklusQ = (r, n) => {
+  const v = r.hel(1, n < 3 ? 2 : 3), L = n < 2 ? 28 : r.av([24, 26, 28, 30, 32, 34]);
+  if (v === 1) return regn1(`Eggløsningen kommer omtrent **14 dager før** neste mens. En syklus varer i **${L} dager**. Omtrent hvilken dag i syklusen er eggløsningen?`, L - 14, undefined, `$${L}-14=${L - 14}$, altså omtrent dag ${L - 14}. Syklusen varierer, særlig hos unge, så dette kan **ikke** brukes som prevensjon.`, { foran: "dag", hint: "Regn bakover fra slutten av syklusen." });
+  if (v === 2) { const D = r.av([[3, 1], [4, 1], [2, 1], [5, 2], [6, 2]]), k = D[0]; return regn1(`Et befruktet egg deler seg i to, så i fire, og så videre. Hvor mange celler er det etter **${k} delinger**, hvis alle deler seg hver gang?`, 2 ** k, "celler", `$${[...Array(k + 1)].map((_, i) => 2 ** i).join("\\rightarrow ")}$. Det er $2^${k}=${2 ** k}$ celler.`, { hint: "Dobl for hver deling, og start på 1." }); }
+  const a = r.av([25, 27, 26]), l = [a, a + r.hel(2, 5), a + r.hel(1, 3), a + r.hel(3, 7)], s = l.reduce((x, y) => x + y, 0); return regn1(`En jente skrev ned lengden på fire sykluser: **${l.join(", ")}** dager. Hva er gjennomsnittet?`, s / 4, "dager", `$\\frac{${l.join("+")}}{4}=\\frac{${s}}{4}=${tall(s / 4)}$ dager. Det er vanlig at lengden varierer.`, { hint: "Legg sammen, og del på antallet.", tol: .06 });
+};
+const PREV9 = [["kondom", "kondomet", "beskytter også mot de fleste kjønnssykdommer"], ["pille", "p-piller", "tas som en tablett til faste tider"], ["stav", "p-stav", "ligger under huden på overarmen og virker i flere år"], ["spiral", "spiral", "settes inn i livmoren av helsepersonell og virker i flere år"], ["ring", "p-ring", "er en myk ring som gir fra seg hormoner"], ["nod", "nødprevensjon", "brukes så raskt som mulig etterpå hvis noe gikk galt"]];
+lag({
+  id: "nf9-seksuellhelse", kap: "Kroppen styrer seg selv", navn: "Seksuell helse", ikon: "💛", om: "Kropp, syklus, prevensjon, samtykke og hvor du får hjelp.",
+  forklar: () => [
+    { t: "Alle lurer på dette, og nesten ingen spør høyt. Her får du svarene rett fram. Kunnskap om kropp, grenser og beskyttelse er **helsekunnskap**, enten det er aktuelt for deg nå, om mange år eller aldri." },
+    { t: "**Livmoren** er på størrelse med en liten pære. **Eggstokkene** har egg fra fødselen av, og vanligvis modnes ett om gangen. **Egglederen** fører egget mot livmoren. Trykk på delene.", f: F.bilde("livmor", { utforsk: true }) },
+    { t: "**Testiklene** lager sædceller fra puberteten og resten av livet. De ligger i pungen fordi sædcellene trenger litt lavere temperatur enn 37 °C. Kjønnsorganer ser ulike ut hos alle, og det er helt normalt.", f: F.bilde("testikkel", { utforsk: true }) },
+    { t: "**Menssyklusen** styres av hormoner. Østrogen bygger opp slimhinnen, en topp av LH utløser **eggløsning**, og progesteron holder slimhinnen klar. Blir det ingen graviditet, synker hormonene, og slimhinnen kommer ut som mens. Bildet viser 28 dager, men 21 til 35 er vanlig, og hos unge varierer det mer. Har du sterke smerter, er det hjelp å få.", f: F.bilde("menssyklus", { utforsk: true }) },
+    { t: "Når **én** sædcelle smelter sammen med egget, er det **befruktet**. Det skjer som regel i egglederen. Cellene deler seg, og etter omtrent en uke fester klumpen seg i livmoren. Da starter svangerskapet, som varer i rundt ni måneder.", f: F.bilde("befruktning", { utforsk: true }) },
+    { t: "**Prevensjon** hindrer graviditet. Noen midler stopper eggløsningen med hormoner, andre stenger veien for sædcellene. Trykk på bildet og sammenlign.", f: F.bilde("prevensjon", { utforsk: true }) },
+    { t: "Bare **kondom** beskytter også mot **seksuelt overførbare infeksjoner**, som klamydia. De fleste med klamydia merker ingenting, men den kan skade evnen til å få barn. Test og behandling er gratis. Å teste seg er å ta vare på seg selv og andre.", f: FIG.x9tab() },
+    { t: "**Samtykke** betyr at begge vil, tydelig og frivillig. Taushet er ikke ja. Et ja kan trekkes når som helst. En som sover eller er sterkt beruset, kan ikke samtykke. Siden 2025 sier loven tydelig at samleie uten samtykke er voldtekt. Den seksuelle lavalderen er **16 år**, for å beskytte barn og unge.", f: FIG.x9sam() },
+    { t: "Noen blir forelsket i det motsatte kjønn, noen i sitt eget, noen i flere, og noen i ingen. Noen kjenner at kjønnet de fikk ved fødselen, ikke stemmer. Du trenger ikke vite det nå, og ingen andre har rett til å bestemme det for deg.\n\n**Vanlig misforståelse:** «Alle andre har begynt.» Nei. De fleste på 9. trinn har ikke hatt sex, og ingen har dårlig tid." },
+    { t: "**Bilder.** Det er forbudt å dele private bilder av andre uten lov, og nakenbilder av noen under 18 er det som regel forbudt både å ha og å dele. Er et bilde av deg delt, er det den som delte som har gjort noe galt. Slettmeg.no og politiet kan hjelpe.\n\n**Hjelp:** Helsesykepleier og helsestasjon for ungdom er gratis og har taushetsplikt. Du kan også spørre på ung.no. Har noen gått over grensene dine, er det **aldri din skyld**. Ring Alarmtelefonen **116 111** når som helst." }
+  ],
+  Q: `1 # Hvor modnes eggene? # i eggstokkene # i livmoren|i egglederne|i hypofysen # Vanligvis modnes ett egg i hver syklus. #  # x9liv
+1 # Hvor lages sædcellene? # i testiklene # i prostata|i urinblæren|i nyrene # De lages hele tiden fra puberteten av. #  # x9tes
+1 # Hva er **mens**? # slimhinnen i livmoren som kommer ut # et tegn på at noe er galt i kroppen|et egg som er ødelagt|blod fra urinblæren # Det skjer når egget ikke er blitt befruktet.
+1 # Hvor kan en 14-åring gå gratis for å snakke om kropp og prevensjon? # til helsesykepleieren på skolen # til en privat klinikk, men bare med foreldre|bare til læreren i naturfag|ingen steder før fylte 18 år # Helsestasjon for ungdom er også gratis. De er vant til alle slags spørsmål og har taushetsplikt.
+1 # Hva betyr **samtykke**? # at man sier ja frivillig # at man ikke sier noe|at man lar være å si nei|at man har spurt vennene sine # Begge må ville det, hver gang.
+1 # Hva er den seksuelle lavalderen i Norge? # 16 år # 13 år|15 år|18 år # Loven skal beskytte barn og unge.
+1 # Hvem har ansvaret hvis noen går over grensene dine? # den som gjorde det # du som ikke sa nei høyt nok|begge like mye|ingen, for slikt bare skjer # Det er aldri skylden til den som ble utsatt for det.
+2 # Når er en **eggcelle befruktet**? # når en sædcelle har smeltet sammen med den # når den slipper ut av eggstokken midt i syklusen|når den når livmoren|når mensen starter # De to cellekjernene blir til én med 46 kromosomer. #  # x9bef
+2 # Hvilket prevensjonsmiddel beskytter også mot kjønnssykdommer? # kondom # p-piller|spiral|p-stav # De andre hindrer bare graviditet. #  # x9tab
+2 # Hvilket kjønnshormon bygger opp slimhinnen i første del av syklusen? # østrogen # insulin|adrenalin|melatonin # Progesteron tar over etter eggløsningen.
+2 # Hva er riktig om **klamydia**? # Mange merker ikke at de har det # Man får alltid utslett i ansiktet|Den går alltid over på en dag|Den smitter gjennom håndtrykk # Derfor er det lurt å teste seg. Det er gratis.
+2 # Hvordan behandles klamydia? # med antibiotika # med kondom|med varme bad|den kan ikke behandles # Klamydia er en bakterie. Partneren må også få behandling.
+2 # Hvor lenge varer et svangerskap omtrent? # ni måneder # seks måneder|tolv måneder|fire måneder # Rundt 40 uker regnet fra den siste mensen.
+2 # Hvorfor ligger testiklene utenfor bukhulen? # Sædcellene trenger lavere temperatur # Der er det mer oksygen til sædcellene|De trenger mer sollys|De ville vært for tunge # Rundt 34 til 35 grader er best.
+2 # Er det vanlig at syklusen er uregelmessig de første årene? # ja, svært vanlig # nei, da er man syk|nei, alle har 28 dager|ja, men bare om vinteren # Kroppen trenger tid på å finne rytmen. Uteblir mensen lenge, kan du spørre helsesykepleier.
+3 # Hva gjør p-piller med to hormoner **først og fremst**? # hindrer eggløsning # dreper sædcellene|beskytter mot smitte|stopper blodet i livmoren # Hormonene får kroppen til å la være å slippe egget.
+3 # To unge kysser. Den ene trekker seg litt unna og blir stille. Hva er riktig å gjøre? # stoppe og spørre # fortsette, for ingen sa nei|bli fornærmet|si at det er for seint å ombestemme seg # Kroppsspråk teller. Er du i tvil, er svaret nei.
+3 # Hvorfor beskytter ikke p-piller mot klamydia? # De stopper egget, ikke bakterier # De virker bare om natten|De er for svake for voksne|Bakterier spiser hormonene # Smitten skjer gjennom slimhinnene. Da trengs kondom.
+3 # HPV-vaksinen tilbys alle på 7. trinn. Hva beskytter den mot? # virus som kan gi kreft # bakterien som gir klamydia|uønsket graviditet|hiv # Viruset kan blant annet gi livmorhalskreft. Alle kjønn får tilbudet.
+3 # Hva utløser eggløsningen? # en kort topp av hormonet LH # et kraftig fall i hormonet insulin|at mensen starter|at slimhinnen løsner # LH kommer fra hypofysen. # Se på den smale toppen midt i syklusen. # x9mens
+3 # Hva er lurt hvis prevensjonen svikter? # kontakte apotek eller helsesykepleier raskt # vente en måned og se om noe skjer|spørre på et forum på nettet|la være å si det til noen # Nødprevensjon virker best så tidlig som mulig. Den kan kjøpes på apoteket uten resept.
+3 # En venn har fått et privat bilde og vil vise det til deg. Hva bør du gjøre? # si nei og be vennen slette det # se på det, men ikke dele|sende det videre til bare én|le og glemme det # Å dele det videre er ulovlig og kan skade den som er på bildet.
+4 # Hvorfor er ikke «sikre dager» en god prevensjon for unge? # Syklusen varierer for mye # Egget lever i flere uker etter eggløsningen|Man er bare fruktbar om natten|Mensen stopper sædcellene # Eggløsningen kan komme tidligere eller senere enn man tror, og sædceller kan leve i flere dager.
+4 # Hvorfor er samtykke fra en som er sterkt beruset, ikke gyldig? # Personen kan ikke vurdere og velge fritt # Rusede mennesker snakker utydelig|Det gjelder bare hvis de er under 18|Det er gyldig hvis de smiler # Da er det den andres ansvar å la være og å passe på.
+4 # Noen par får ikke barn selv om de ønsker det. Hva er sant? # Årsaken kan ligge hos begge # Årsaken ligger alltid hos kvinnen|Det skyldes alltid stress|Det finnes ingen hjelp # Noen ganger finner ikke legene årsaken. Mange kan få hjelp med **assistert befruktning**, der egg og sædcelle møtes på et laboratorium.
+4 # Hva er hovedforskjellen på pornografi og virkelighet? # Det er skuespill # Det viser hvordan alle gjør det|Det er laget som undervisning|Kroppene er tilfeldig valgt # Vanlige samtaler og grenser mangler. Det sier lite om nærhet, trygghet og hva folk faktisk liker. Ble du urolig av noe du har sett, kan du snakke med noen om det.
+4 # Hvorfor er taushetsplikten hos helsesykepleieren viktig? # Da tør flere å spørre om hjelp i tide # Da slipper de å skrive noe ned|Da kan de la være å hjelpe|Da får foreldrene vite alt # Hvis noen er i fare, må de likevel sørge for at du får hjelp. Det skal de snakke med deg om.
+5 # Norsk lov lar den gravide selv bestemme om hun vil ta **abort** til utgangen av uke 18. Hva slags utsagn er dette? # en opplysning om loven # en mening om hva som er rett|en religiøs regel|en gjetning # Loven er fra 2025. Folk er uenige om abort av etiske og religiøse grunner. Noen legger mest vekt på retten til å bestemme over egen kropp, andre på vernet av fosteret.
+5 # Hva kjennetegner en god **drøfting** av et vanskelig spørsmål? # Du viser flere syn på saken # Du finner ut hvem som roper høyest i debatten|Du tar bare med det du selv er enig i|Du lar være å si noe som helst # Du skiller også mellom fakta og meninger. Du kan godt ha din egen mening til slutt, men begrunn den.
+5 # Hvorfor kan klamydia spre seg så lett i befolkningen? # De fleste vet ikke at de er smittet # Den smitter gjennom lufta|Det finnes ingen test|Bakterien tåler ikke kroppsvarme # Test og kondom bryter smitten.
+5 # Hiv kan ikke kureres, men behandles. Hva betyr god behandling for smitten? # Viruset smitter ikke videre ved sex # Viruset smitter lettere, også gjennom lufta|Personen må bo alene resten av livet|Man kan ikke få barn # Med lite nok virus i blodet er det ingen smitte. Mange lever lange, vanlige liv med hiv.
+5 # Hvorfor henger **reproduktiv helse** sammen med likestilling? # Å velge selv gir større frihet # Det gjør at alle må få like mange barn|Det gjelder bare menn over 18 år|Det handler om hvem som er sterkest # Kan man selv velge om og når man får barn, er det lettere å ta utdanning og arbeide. Tilgang til prevensjon og helsehjelp er svært ulik i verden.`,
+  P: `1 # Du kan ombestemme deg når som helst # Har du først sagt ja, må du fullføre
+1 # Kjønnsorganer ser ulike ut hos alle # Det finnes ett riktig utseende på kjønnsorganer
+2 # Kondom beskytter mot smitte # P-piller beskytter mot smitte
+2 # Klamydia kan behandles med antibiotika # Klamydia synes alltid utenpå
+3 # Taushet er ikke samtykke # Den som ikke sier nei, har samtykket
+3 # Man kan bli gravid første gang # Man kan ikke bli gravid første gang
+4 # Det er ulovlig å dele nakenbilder av andre uten lov # Man kan dele et bilde man har fått, fordi det er sendt til en
+5 # Syklusen kan variere mye hos unge # Alle har en syklus på nøyaktig 28 dager`,
+  B: `1 # samtykke # et tydelig og frivillig ja
+1 # prevensjon # midler som hindrer graviditet
+1 # eggløsning # et modent egg slipper ut av eggstokken
+2 # befruktning # en sædcelle smelter sammen med egget
+2 # eggleder # røret som fører egget til livmoren
+2 # taushetsplikt # helsepersonell kan ikke fortelle videre
+2 # klamydia # vanlig kjønnssykdom som ofte ikke merkes
+3 # nødprevensjon # brukes raskt etter ubeskyttet samleie
+3 # progesteron # hormon som holder slimhinnen klar
+3 # hiv # virus som svekker immunforsvaret
+4 # reproduktiv helse # helse som gjelder det å få barn
+4 # seksuell orientering # hvem man kan bli tiltrukket av`,
+  K: `1 # Sett syklusen i rekkefølge, fra første dag med mens. # mens|et nytt egg modnes|eggløsning|slimhinnen holdes klar|hormonene synker # Så starter en ny syklus med mens.
+2 # Fra egg til svangerskap. # eggløsning|befruktning i egglederen|cellene deler seg|klumpen fester seg i livmoren|fosteret vokser # Det tar omtrent en uke fra befruktning til egget er festet.
+3 # Veien til sædcellene. # testikkelen|bitestikkelen|sædlederen|urinrøret # I bitestikkelen modnes de og lærer å svømme.
+4 # Du er redd du er smittet av klamydia. Hva er en god rekkefølge? # Ta kontakt med helsestasjon for ungdom|Ta testen når de sier det er riktig tid|Få svaret|Ta behandlingen hvis du er smittet|Si fra til den eller dem det gjelder # Testen er til å stole på omtrent to uker etter mulig smitte.`,
+  Y: `1 # Eggene modnes i [eggstokkene|testiklene|blæren], og sædcellene lages i [testiklene|eggstokkene|nyrene]. # Begge deler styres av hormoner fra hypofysen.
+2 # Egget blir vanligvis befruktet i [egglederen|livmoren|eggstokken] og fester seg i [livmoren|egglederen|skjeden]. # Reisen tar omtrent en uke.
+3 # [Kondom|P-stav|P-pille] beskytter mot både graviditet og smitte. [Spiral|Plaster|Vitamin] beskytter godt mot graviditet, men ikke mot smitte. # Mange bruker to midler samtidig.
+3 # Samtykke må være [frivillig|skriftlig|hemmelig], og det kan trekkes [når som helst|bare før man starter|aldri]. # Det gjelder også i et forhold.
+4 # Mot slutten av syklusen [synker|stiger] progesteronet hvis egget ikke er befruktet. Da starter [mensen|eggløsningen|puberteten]. # Uten progesteron holder ikke slimhinnen seg.
+5 # At lavalderen er 16 år, er [et faktum|en mening]. At den burde vært høyere eller lavere, er [en mening|et faktum]. # I en drøfting må du skille mellom de to.`,
+  S: [
+    { n: [1, 5], sp: "Er dette samtykke?", k: ["Samtykke", "Ikke samtykke"], hint: "Vil personen dette, tydelig og frivillig?", t: `0 # «Ja, det vil jeg gjerne.»
+0 # smiler, nikker og tar initiativ selv
+0 # «Ja, men stopp hvis jeg sier fra.»
+1 # sier ingenting
+1 # «Ok da, hvis du slutter å mase.»
+1 # sover
+1 # er så beruset at det er vanskelig å snakke
+1 # «Kanskje, jeg vet ikke helt.»
+1 # sa ja i går, men trekker seg unna nå` },
+    { n: [2, 5], sp: "Fakta eller mening?", k: ["Fakta", "Mening"], hint: "Kan det undersøkes, eller handler det om hva noen synes er riktig?", t: `0 # Kondom beskytter mot de fleste kjønnssykdommer.
+0 # Klamydia skyldes en bakterie.
+0 # Lavalderen er 16 år.
+0 # Et svangerskap varer i omtrent 40 uker.
+1 # Folk bør vente til de er gift.
+1 # Prevensjon burde vært gratis for alle.
+1 # Skolen bør ha mer undervisning om samtykke.
+1 # Lavalderen burde vært høyere.` }
+  ],
+  I: [{ b: "livmor", n: [1, 4], sp: "Hva heter delen?", d: `1 # livmor # livmoren # har en sterk muskelvegg
+1 # eggstokk # eggstokken # er der eggene modnes
+2 # eggleder # egglederen # fører egget mot livmoren
+3 # slimhinne # slimhinnen # kommer ut som mens
+4 # hals # livmorhalsen # er åpningen til livmoren` },
+  { b: "menssyklus", n: [2, 5], sp: "Hva viser spørsmålstegnet?", d: `2 # losning # eggløsning # skjer omtrent midt i syklusen
+2 # mens # mensen # er de første dagene i syklusen
+3 # folikkel # et egg som modnes # vokser i eggstokken
+4 # ostrogen # østrogen # er høyest rett før eggløsningen
+4 # progesteron # progesteron # er høyest etter eggløsningen
+5 # lh # LH # har en kort topp og utløser eggløsningen` },
+  { b: "testikkel", n: [2, 5], sp: "Hva viser spørsmålstegnet?", d: `2 # kanaler # sædkanalene # er der sædcellene blir laget
+3 # bitestikkel # bitestikkelen # er der sædcellene modnes
+3 # saedleder # sædlederen # frakter sædcellene videre
+4 # hode # hodet på sædcellen # inneholder DNA
+5 # midt # midtstykket # er fullt av mitokondrier som gir energi` },
+  { b: "prevensjon", n: [1, 4], sp: "Hva heter prevensjonsmiddelet?", d: PREV9.map((p, i) => `${[1, 1, 3, 2, 3, 2][i]} # ${p[0]} # ${p[1]} # ${p[2]}`).join("\n") }],
+  X: [[1.4, 1, 5, syklusQ]], V: { I: 3.4 }
 });
 }

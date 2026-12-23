@@ -283,7 +283,7 @@ yf({
     { t: "Trykk på verneutstyret og se hva det beskytter. Velg etter **faren**: Hansker er lurt når du vasker med sterke midler, men farlig ved en roterende maskin, for de kan bli dratt inn.", f: F.bilde("verneutstyr", { utforsk: true }) },
     { t: "Etterpå er det avfall. Hovedregelen er å sortere der det oppstår, og aldri helle kjemikalier i vasken. **Farlig avfall** er slikt som kan skade folk eller natur: malingrester, løsemidler, spillolje og batterier. Det samles for seg, i tett og merket beholder. Trykk på dunkene.", f: F.bilde("kildesortering", { utforsk: true }) },
     { t: "To farer mange ikke vet om: Filler med **linolje** kan bli så varme av seg selv at de tar fyr. Legg dem i en tett metallboks eller i vann. Og **skadde litiumbatterier** kan begynne å brenne. De skal ikke lades og ikke kastes i restavfallet." },
-    { t: "Husk at **fast elektrisk anlegg** bare skal repareres og endres av en elektriker fra et registrert firma. I et eget forsøk bruker du batterier eller en liten strømforsyning, aldri stikkontakten.", f: F.tabell([["Ring", "Når"], ["110", "brann"], ["112", "politi"], ["113", "akutt sykdom eller skade"], ["22 59 13 00", "Giftinformasjonen, hele døgnet"]]) }
+    { t: "Husk at **fast elektrisk anlegg** bare skal repareres og endres av en elektriker fra et registrert firma. I et eget forsøk bruker du batterier eller en liten strømforsyning, aldri stikkontakten.", f: F.tabell([["Ring", "Når"], ["110", "brann"], ["112", "politi"], ["113", "akutt sykdom eller skade"], ["22 59 13 00", "Giftinformasjonen, hele døgnet"]]) }
   ],
   Q: `
 1 # Hva er **risiko**? # Hvor sannsynlig noe er, og hvor alvorlig det blir # Alt som er skarpt eller varmt ~ Det er farer. Risiko sier også hvor sannsynlig og alvorlig det er. | Hvor redd du er for noe ~ Du kan være redd for noe som nesten aldri skjer. | Det samme som et uhell # Risiko setter sammen to ting: sannsynlighet og konsekvens.
@@ -367,7 +367,7 @@ yf({
   X: [[1234, 1.2, (r, n) => { const F1 = [["snublefaren i gangen", 4, 2], ["kutt av tapetkniv", 3, 3], ["fall fra gardintrapp", 2, 4], ["klem i porten", 2, 3], ["søl av kaffe", 5, 1], ["støv i lungene over år", 3, 4], ["hånd i roterende maskin", 1, 5], ["brannskade av strykejern", 3, 2], ["løft av for tung kasse", 4, 3]], l = r.trekk(F1, 3), p = l.map(x => x[1] * x[2]), t = F.tabell([["Fare", "Sannsynlighet", "Konsekvens"], ...l.map(x => [stor(x[0]), x[1], x[2]])]), i = p.indexOf(max(...p)); if (n > 2 && p.filter(x => x === p[i]).length === 1) return { type: "valg", sp: "Hvilken fare har høyest risikotall og bør tas først?", fig: t, svar: stor(l[i][0]), feil: l.filter((_, j) => j !== i).map(x => stor(x[0])), hint: "Gang sannsynlighet med konsekvens på hver linje.", losning: l.map((x, j) => ({ t: `${stor(x[0])}: ${x[1]} · ${x[2]} = **${p[j]}**` })) }; return regn1(`Skalaen går fra 1 til 5. Hva er risikotallet for ${l[0][0]}?`, p[0], "", [R`R=S\cdot K`, R`R=${l[0][1]}\cdot ${l[0][2]}=${p[0]}`], { eks: true, fig: t, t: `Gang tallene på linjen: **${p[0]}**.`, feil: [[l[0][1] + l[0][2], "Tallene skal ganges, ikke legges sammen."]] }); }],
     [12, .9, paaBilde("kildesortering", ["mat", "papir", "plast", "glass", "rest", "farlig"])], [23, .5, paaBilde("verneutstyr")]],
   rask: `
-Brann # 110 # 112|113|22 59 13 00
+Brann # 110 # 112|113|22 59 13 00
 Ambulanse # 113 # 110|112|116 117
 Politi # 112 # 110|113|116 117
 Å bytte ut noe farlig # substitusjon # konsentrasjon|sortering|isolasjon
@@ -386,7 +386,7 @@ yf({
     { t: "Under symbolene står korte setninger. **H-setninger** forteller hva som er farlig («Gir alvorlige etseskader på hud og øyne»). **P-setninger** forteller hva du skal gjøre («Benytt vernehansker»). H kommer av det engelske *hazard*, fare. P kommer av *precaution*, forholdsregel." },
     { t: "Alt annet står i **sikkerhetsdatabladet**. Det har alltid 16 punkter i samme rekkefølge, så du finner fram fort, også når det haster. Arbeidsgiveren skal samle databladene i et **stoffkartotek** som alle ansatte kan komme til.", f: F.tabell([["Punkt", "Der finner du"], ["2", "farene, symbolene og H-setningene"], ["4", "førstehjelp"], ["5", "hva du slokker med"], ["6", "hva du gjør ved søl"], ["7", "håndtering og lagring"], ["8", "verneutstyr og grenseverdier"], ["13", "hvor avfallet skal"]]) },
     { t: "Velg vern etter **hvordan** stoffet kommer inn i kroppen: gjennom huden, øynene, lungene eller munnen. En støvmaske stopper støv, men **ikke damp og gass**. Da trengs avsug eller en maske med riktig gassfilter. Hansker må tåle akkurat det stoffet du bruker, og det står i punkt 8.", f: F.bilde("verneutstyr", { utforsk: true }) },
-    { t: "**Førstehjelp ved sprut:** Begynn med vann med en gang. Øyet skylles lenge, minst 15–20 minutter. Ta ut linser, og fortsett på vei til lege. Huden skylles minst 20 minutter, og tilsølte klær tas av. Ring **Giftinformasjonen 22 59 13 00** for råd, og **113** hvis noen er alvorlig skadet eller har svelget noe etsende.", f: F.flyt(["Skyll med vann med en gang", "Ta av linser og tilsølte klær", "Rop på hjelp og finn databladet", "Ring 22 59 13 00, eller 113 ved alvorlig skade"], { d: 0 }) },
+    { t: "**Førstehjelp ved sprut:** Begynn med vann med en gang. Øyet skylles lenge, minst 15–20 minutter. Ta ut linser, og fortsett på vei til lege. Huden skylles minst 20 minutter, og tilsølte klær tas av. Ring **Giftinformasjonen 22 59 13 00** for råd, og **113** hvis noen er alvorlig skadet eller har svelget noe etsende.", f: F.flyt(["Skyll med vann med en gang", "Ta av linser og tilsølte klær", "Rop på hjelp og finn databladet", "Ring 22 59 13 00, eller 113 ved alvorlig skade"], { d: 0 }) },
     { t: "Har noen **svelget** noe etsende, skal du aldri få dem til å kaste opp. Da etser det en gang til på vei opp. Bland heller aldri rengjøringsmidler: Et middel med klor og et surt middel kan sammen lage giftig gass. Og tøm aldri et kjemikalie over på en brusflaske." }
   ],
   Q: `
@@ -415,7 +415,7 @@ yf({
 1 # De samme faresymbolene brukes i mange land. # Hver fabrikk lager sine egne faresymboler.
 1 # Sprut i øyet skal skylles med vann med en gang. # Sprut i øyet skal gnis ut med et tørt håndkle.
 2 # Sikkerhetsdatabladet har alltid 16 punkter. # Sikkerhetsdatabladet ser helt ulikt ut for hvert stoff.
-2 # Giftinformasjonen svarer hele døgnet på 22 59 13 00. # Giftinformasjonen svarer bare i kontortiden på hverdager.
+2 # Giftinformasjonen svarer hele døgnet på 22 59 13 00. # Giftinformasjonen svarer bare i kontortiden på hverdager.
 3 # En støvmaske beskytter ikke mot damp fra løsemidler. # En støvmaske beskytter mot alt som kan pustes inn.
 3 # Et stoff kan være farlig selv om det ikke lukter. # Et stoff som ikke lukter, er alltid trygt å bruke.
 4 # Stoffkartoteket skal være lett å finne for alle som arbeider der. # Stoffkartoteket skal være låst inne hos ledelsen.
@@ -431,7 +431,7 @@ yf({
 3 # grenseverdi # den høyeste mengden av et stoff det er lov å ha i lufta der folk arbeider # =
 4 # allergi # at kroppens forsvar reagerer på noe som ellers er ufarlig # =`,
   R: `
-23 # Du får etsende middel på underarmen. Sett handlingene i rekkefølge. # Skyll med rennende vann | Ta av klærne som er tilsølt, mens du skyller | Be en annen finne databladet | Ring 22 59 13 00 og spør om råd # Vann først, alltid. Alt annet kan skje mens du skyller.
+23 # Du får etsende middel på underarmen. Sett handlingene i rekkefølge. # Skyll med rennende vann | Ta av klærne som er tilsølt, mens du skyller | Be en annen finne databladet | Ring 22 59 13 00 og spør om råd # Vann først, alltid. Alt annet kan skje mens du skyller.
 45 # Et nytt kjemikalie kommer til verkstedet. Sett det dere gjør, i rekkefølge. # Spør om det finnes noe mindre farlig | Skaff sikkerhetsdatabladet | Vurder risikoen og velg vern | Lær opp dem som skal bruke det | Ta det i bruk # Vurderingen må komme før bruken, og databladet må være der for å kunne vurdere.`,
   A: `
 23 # Koble spørsmålet til riktig punkt i databladet. # Hva gjør jeg ved sprut i øyet? = punkt 4 | Hva slokker jeg med? = punkt 5 | Hva gjør jeg ved søl på gulvet? = punkt 6 | Hvordan skal det lagres? = punkt 7 | Hvilke hansker trenger jeg? = punkt 8 | Hvor skal resten kastes? = punkt 13 #
@@ -440,7 +440,7 @@ yf({
 23 # H-setningen forteller hva som er [farlig|billig|nytt]. P-setningen forteller hva du skal [gjøre|betale|lukte]. # H er fare, P er forholdsregel.
 45 # Utropstegnet kan bety at stoffet gir [irritasjon|kreft|eksplosjon]. Stjernen på brystet betyr alvorlig skade [over tid|med en gang|i naturen]. # Begge krever vern, men det siste er det mest alvorlige.`,
   M: `
-34 # Trykk på det som er **galt** i denne førstehjelpen. # Hun fikk avfetting i øyet. | Vi skylte med en gang. | *Vi stoppet etter ett minutt, for da sved det mindre. | Vi ringte 22 59 13 00. | Hun tok ut linsene. # Øyet skal skylles minst 15–20 minutter, også når det svir mindre.`,
+34 # Trykk på det som er **galt** i denne førstehjelpen. # Hun fikk avfetting i øyet. | Vi skylte med en gang. | *Vi stoppet etter ett minutt, for da sved det mindre. | Vi ringte 22 59 13 00. | Hun tok ut linsene. # Øyet skal skylles minst 15–20 minutter, også når det svir mindre.`,
   S: [{ g: "123", sp: "Kan dette skade med en gang, eller først etter lang tid?", k: ["Skader med en gang", "Skader etter lang tid"], hint: "Kjenner du det mens det skjer?", t: `
 0 # Avløpsåpner på huden # etser med en gang
 0 # Klorgass i øynene
@@ -496,7 +496,7 @@ yf({
 1 # Hvor mye søvn trenger de fleste på 14–17 år? # 8–10 timer # 5–6 timer | 12–14 timer | 3–4 timer # Behovet varierer litt, men 8–10 timer er det vanlige rådet i denne alderen.
 1 # Hvordan bør du holde en tung kasse når du løfter? # Tett inntil kroppen # Med strake armer foran deg | Høyt over hodet | Så langt ut til siden som mulig # Jo lenger unna kassa er, desto tyngre blir det for ryggen.
 1 # Hvilket stoff i snus og sigaretter gjør deg avhengig? # Nikotin # Tjære ~ Tjæra skader lungene, men det er ikke den som gir avhengigheten. | Karbonmonoksid | Koffein ~ Det finnes i kaffe og energidrikk. # Nikotin virker på hjernen og er sterkt avhengighetsskapende.
-12 # Hvilket nummer har Alarmtelefonen for barn og unge? # 116 111 # 116 117 ~ Det er legevakten. | 113 ~ Det er ambulansen. | 22 59 13 00 ~ Det er Giftinformasjonen. # Alarmtelefonen er gratis og åpen hele døgnet på telefon. Du kan ringe også når du er usikker på om det er alvorlig nok.
+12 # Hvilket nummer har Alarmtelefonen for barn og unge? # 116 111 # 116 117 ~ Det er legevakten. | 113 ~ Det er ambulansen. | 22 59 13 00 ~ Det er Giftinformasjonen. # Alarmtelefonen er gratis og åpen hele døgnet på telefon. Du kan ringe også når du er usikker på om det er alvorlig nok.
 12 # Hva er **ergonomi**? # Å tilpasse arbeidet så kroppen ikke tar skade # Å arbeide raskest mulig med det utstyret man har | Å trene styrke etter jobb for å tåle tyngre løft | Å regne ut hvor mye energi et bygg bruker # Riktig arbeidshøyde, gode hjelpemidler og variasjon er ergonomi.
 2 # Hvorfor er det farligere å kjøre truck etter en natt med fire timers søvn? # Du reagerer saktere # Trucken bruker mer strøm når du er trøtt | Synet blir borte når du sover for lite | Musklene blir for sterke til å styre rolig # Lite søvn gjør at du reagerer saktere og følger dårligere med. Du merker det ofte ikke selv.
 2 # Bildet viser en frisk lunge og en lunge etter mange års røyking. Hva er det svarte belegget? # Tjære # Blod | Nikotin ~ Nikotin går over i blodet. | Luft # Tjære er en blanding av stoffer fra røyken. Flere av dem kan gi kreft. # Hva i røyken er klissete? # lunge

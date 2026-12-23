@@ -1,6 +1,6 @@
 /* Lærebok: Matte 1T, kapittel 5–8. Se matte-1t.js for figurhjelperne. */
 {
-const { D, rad, S, C, n1, tx, inni, graf, geo, trek, enhet, fortegn, intervall, felt, divisjon, kode, cas, stolper, POT, abc, svar, UTEN, MED } = BOKER["matte-1t"].hj;
+const { tabell, D, rad, S, C, n1, tx, inni, graf, geo, trek, enhet, fortegn, intervall, felt, divisjon, kode, cas, stolper, POT, abc, svar, UTEN, MED } = BOKER["matte-1t"].hj;
 BOKER["matte-1t"].mer = [...(BOKER["matte-1t"].mer || []), () => [
 { navn: "Algebra", laer: [
     "Begrunne kvadratsetningene med figur og utregning, og bruke dem begge veier",

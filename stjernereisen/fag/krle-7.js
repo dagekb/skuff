@@ -808,7 +808,10 @@ generalisering # å si at noe gjelder alle når det bare gjelder noen
 3 # Kirker som er uenige, kan samarbeide om nødhjelp. # Kirker som er uenige, har ikke lov til å samarbeide.
 4 # Også snille stereotypier kan være urettferdige. # Stereotypier er rettferdige når de er snille.
 4 # Læstadianismen vokste fram inne i den lutherske kirken. # Læstadianismen er en retning i islam.
-5 # Et utsagn med «noen» kan være sant selv om det finnes unntak. # Et utsagn med «alle» er sant selv om det finnes unntak.`,
+5 # Et utsagn med «noen» kan være sant selv om det finnes unntak. # Et utsagn med «alle» er sant selv om det finnes unntak.
+4 # To trossamfunn kan bruke den samme hellige boken og tolke den ulikt. # To trossamfunn som bruker den samme boken, er enige om alt.
+5 # Én person kan fortelle om sin egen tro, men ikke svare for alle. # Én person kan alltid svare for alle i religionen sin.
+5 # Delinger i en religion kan handle om både lære og makt. # Delinger i en religion handler alltid bare om lære.`,
   K: `23 # Sett delingene i kristendommen i rekkefølge. # De første kristne|Kirken deles i øst og vest|Reformasjonen|Frelsesarmeen|Pinsebevegelsen # Pinsebevegelsen er yngst. # Kirken ble delt i 1054, reformasjonen begynte i 1517, Frelsesarmeen kom på 1800-tallet og pinsebevegelsen på begynnelsen av 1900-tallet.
 45 # Sett ordene fra **flest** til **færrest**. # alle|de fleste|noen|ingen # Tenk på en klasse med 30 elever. # Alle er 30, de fleste er minst 16, noen er et par stykker, og ingen er null.`,
   L: `1 # Katolikker har [paven|kongen] som leder. Ortodokse kirker er kjent for [ikoner|hornmusikk].
@@ -855,7 +858,7 @@ sjuende({
     { t: "Et fagord er som et godt verktøy. Med en slikkepott får du ikke ut en skrue, og med ordet «greie» får du ikke fram hva du mener. Prøv å lese denne setningen. Hvilke fire ord ville du byttet ut?", f: FIG.upresis() },
     { t: "Slik kunne det stått: «*Imamen* leder bønnen i *moskeen* og leser fra *Koranen*.» Setningen er kortere, og den er riktig. Og **muslimer** er et bedre ord enn «muslimene» når du ikke mener alle.", f: F.bilde("moske", { navn: ["imam", "koran", "mihrab"] }) },
     { t: "Mange ord kommer i **familier**. Du trenger ett ord for religionen, ett for personen og ett som beskriver ting. Legg merke til islam: Religionen heter *islam*, men personen heter *muslim*.", f: FIG.ordfam() },
-    { t: "Lange ord er ofte bygd av **klosser** fra gresk. Kan du noen få klosser, kan du gjette hva helt nye ord betyr. Hva tror du *monoteologi* måtte bety, om det fantes?", f: FIG.bygg() },
+    { t: "Lange ord er ofte bygd av **klosser** fra gresk. Kan du noen få klosser, kan du gjette hva helt nye ord betyr. Prøv med *polyteist* og *teolog*.", f: FIG.bygg() },
     { t: "Noen ord er lette å blande. En *religion* har gjerne noe hellig eller guddommelig. Et *livssyn* er et videre ord: alt du tror om livet, mennesket og rett og galt. *Humanisme* er et livssyn, men ikke en religion. *Sekulær* betyr «ikke styrt av religion», og *sekularisering* er når religion får mindre å si i samfunnet.", f: FIG.sakral() },
     { t: "I KRLE snakker vi om tro på to måter. **Innenfra** er slik den troende selv sier det. **Utenfra** er slik en som beskriver, sier det. Begge er i orden, men de må ikke blandes. Utenfra bruker vi ord som «tror», «mener» og «opplever».", f: FIG.innute() },
     { t: "**Vanlig feil:** å skrive navn på religioner med stor forbokstav. På norsk heter det *islam*, *kristendom* og *buddhisme* med liten. Men *Gud*, *Allah*, *Bibelen* og *Koranen* får stor, fordi de er navn. **Husk:** Velg ordet du kan forklare for en venn.", f: F.tabell([["Liten bokstav", "Stor bokstav"], ["islam, jødedom", "Koranen, Toraen"], ["muslim, jøde, kristen", "Gud, Jesus, Muhammed"], ["påske, ramadan", "Mekka, Jerusalem"]]) }
@@ -934,7 +937,10 @@ pluralisme # at mange ulike syn får leve side om side`,
 3 # Et livssyn trenger ikke å ha en gud. # Et livssyn må ha minst én gud.
 4 # Samme ord kan bety ulike ting i faget og i dagligspråket. # Et ord har alltid nøyaktig samme betydning overalt.
 4 # Å beskrive en tro er ikke det samme som å dele den. # Den som beskriver en tro, må selv tro på den.
-5 # Definisjonen av religion er omdiskutert blant forskere. # Alle forskere er enige om én definisjon av religion.`,
+5 # Definisjonen av religion er omdiskutert blant forskere. # Alle forskere er enige om én definisjon av religion.
+4 # Ordet sekulær betyr ikke det samme som religionsfiendtlig. # Ordet sekulær betyr at man hater religion.
+5 # Å velge ord er også å velge hvordan leseren skal se på saken. # Ordene vi velger, har ingenting å si for leseren.
+5 # Buddhisme kan være en religion selv om den ikke har en skapergud. # Ingenting kan være en religion uten en skapergud.`,
   K: `23 # Bygg ordet **monoteist** av klossene. Hvilken rekkefølge har de? # mono (én)|te (gud)|ist (person) # Hva kommer først i ordet? # Mono + te + ist blir en person som tror på én gud.
 45 # Du skal bruke et nytt fagord i en tekst. Hva er en god rekkefølge? # Finn ut hva ordet betyr|Sjekk at det passer til det du mener|Bruk det i en setning|Forklar det kort for leseren # Du må forstå det før du bruker det. # Et fagord hjelper bare når både du og leseren vet hva det betyr.`,
   L: `1 # Religionen heter [islam|muslim], og personen er en [muslim|islam]. Religionen heter [buddhisme|buddhist], og personen er en [buddhist|buddhisme].
@@ -1046,13 +1052,16 @@ materiell kilde # ting, bygninger og bilder vi kan lære av`,
 2 # «Pris Herren med harpespill!»` }],
   S: `1 # Et kirkebygg kan fortelle oss om fortiden. # Et kirkebygg kan ikke fortelle noe om fortiden.
 1 # Jesus brukte ofte lignelser. # Jesus skrev alle lignelsene på runesteiner.
-2 # Mange moskeer har vakker skrift på veggene. # Mange moskeer har bilder av Muhammed på veggene.
+2 # Mange moskeer har vakker skrift på veggene. # Mange moskeer har bilder av paver på veggene.
 2 # Hagia Sofia har vært både kirke og moské. # Hagia Sofia har alltid vært en synagoge.
 3 # En fortelling kan være viktig uten å være en rapport om det som skjedde. # En fortelling er bare viktig når alt i den har skjedd.
 3 # Det finnes flere skapelsesfortellinger i verden. # Det finnes bare én skapelsesfortelling i verden.
 4 # Den som lager en kilde, velger hva som skal være med. # Den som lager en kilde, tar alltid med alt.
 4 # Kulturarv kan tilhøre flere grupper samtidig. # Kulturarv tilhører alltid bare én gruppe.
-5 # At to fortellinger ligner, beviser ikke at den ene er hentet fra den andre. # Når to fortellinger ligner, er den ene alltid hentet fra den andre.`,
+5 # At to fortellinger ligner, beviser ikke at den ene er hentet fra den andre. # Når to fortellinger ligner, er den ene alltid hentet fra den andre.
+4 # En ting kan være hellig for noen og kunst for andre. # En ting er enten hellig for alle eller for ingen.
+5 # En kilde kan være ensidig og likevel nyttig. # En ensidig kilde kan aldri brukes til noe.
+5 # Det en kilde ikke nevner, kan også være interessant. # Vi kan bare lære noe av det en kilde sier rett ut.`,
   K: `23 # Følg historien til Hagia Sofia. # kirke|moské|museum|moské igjen # Den ble bygd før islam fantes. # Kirke fra 537, moské fra 1453, museum fra 1935 og moské igjen fra 2020.
 45 # Du finner en gammel, religiøs ting i en kasse på museet. Hva er en god rekkefølge? # Beskriv hva du ser|Finn ut hvor gammel den er, og hvor den kommer fra|Spør hva den ble brukt til|Tenk på hva den ikke kan svare på # Beskriv før du tolker. # Først det du kan se, så opphav og bruk, og til slutt grensene for kilden.`,
   L: `1 # En [lignelse|lov] er en liten fortelling med en dypere mening. En [salme|relikvie] kan synges.

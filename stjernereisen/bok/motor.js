@@ -46,6 +46,7 @@ function bokTekst(s) {
     const i = l.findIndex(x => /^(- |\d+\. )/.test(x));
     if (i >= 0 && l.slice(i).every(x => /^(- |\d+\. )/.test(x))) { const ol = /^\d/.test(l[i]), start = ol ? parseInt(l[i], 10) : 1; return (i ? `<p>${T(l.slice(0, i).join(" "))}</p>` : "") + `<${ol ? "ol" + (start > 1 ? ` start="${start}"` : "") : "ul"}>${l.slice(i).map(x => `<li>${T(x.replace(/^(- |\d+\. )/, ""))}</li>`).join("")}</${ol ? "ol" : "ul"}>`; }
     if (l.every(x => /^> /.test(x))) return `<blockquote>${l.map(x => T(x.slice(2))).join("<br>")}</blockquote>`;
+    const m = /^([a-h])\) ([\s\S]*)$/.exec(l.join(" ")); if (m) return `<p class="b-abc"><b>${m[1]}</b><span>${T(m[2])}</span></p>`;
     return `<p>${T(l.join(" "))}</p>`;
   }).join("");
 }
@@ -72,20 +73,35 @@ function bokBlokk(x, c) {
   throw new Error("Ukjent blokk: " + JSON.stringify(x).slice(0, 80));
 }
 // Et kapittel som HTML, med alle svarene til fasiten
+// Fra 5. trinn står oppgavene i to spalter gjennom hele delen. En oppgave går over begge spaltene bare når den trenger det
+const abc = s => { s = String(s); if (!/(^|[.:?!]\s+|\n\s*)a\) [\s\S]*\sb\) /.test(s)) return s; let k = -1; return s.replace(/(^|\s)([a-h])\) /g, (m, f, c, i) => { const nr = c.charCodeAt(0) - 97; if (nr !== k + 1 || !nr && !/(^|[.:?!\n]\s*)$/.test(s.slice(0, i))) return m; k = nr; return `\n\n${c}) `; }).trim(); };
+const trengerBredde = (h, kart) => {
+  for (const [, b, x] of h.matchAll(/viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"/g)) { if (!kart && +b > 440 || (kart || +b > 250) && b / x > 1.75) return true; break; }
+  for (const [, t] of h.matchAll(/<table([\s\S]*?)<\/table>/g)) { const r = /<tr[\s\S]*?<\/tr>/.exec(t), n = r ? (r[0].match(/<t[hd]/g) || []).length : 0; if (n >= 4 && t.replace(/<[^>]*>/g, "").length > n * 6 || n >= 7) return true; }
+  const par = /class="p-par"/.test(h) && h.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]*>/g, " ").split(/\s{2,}/).some(x => x.length > 55); return par;
+};
+const gradTittel = (g, stil) => `<h5><span class="b-prikker" aria-hidden="true">${"<i></i>".repeat(g)}</span>${GRADNAVN[stil][g - 1]}</h5>`;
+const bokOppgave = (o, c, bred = o.bred) => { const n = c.nr(); c.svar(n, o.s); return `<li class="b-opg${bred ? " bred" : ""}"><b class="b-nr">${n}</b><div>${o.h}</div></li>`; };
+// De smale oppgavene står først på hver grad. Er en smal oppgave alene mellom to brede, blir den bred, så det ikke blir et tomt felt ved siden av
+function bokSpalter(alle, stil, c) {
+  const l = alle.flatMap(([g, o]) => [...o.filter(x => !x.bred), ...o.filter(x => x.bred)].map((x, k) => ({ ...x, g, ny: !k }))); let smale = [];
+  const slutt = () => { if (smale.length === 1) smale[0].bred = true; smale = []; }; l.forEach(x => { if (x.bred) slutt(); else smale.push(x); }); slutt();
+  return l.length ? `<div class="b-spalter">${alle.map(([g]) => { const m = l.filter(x => x.g === g), t = gradTittel(g, stil); return `<div class="b-grad g${g}"><div class="b-samle${m[0].bred ? " bred" : ""}">${t}<ol class="b-opgl">${bokOppgave(m[0], c)}</ol></div>${m.length > 1 ? `<ol class="b-opgl">${m.slice(1).map(x => bokOppgave(x, c)).join("")}</ol>` : ""}</div>`; }).join("")}</div>` : "";
+}
 function bokKapittel(b, i) {
   if (b.ferdig && b.ferdig[i]) return b.ferdig[i];
   const K = bokKap(b)[i], stil = bokStil(b), svar = []; let n = 0, eks = 0, denne = [];
   const c = { get eks() { return eks; }, set eks(v) { eks = v; }, nr: () => `${i + 1}.${++n}`, svar: (n, s) => { if (s) denne.push([n, s]); } }, sett = new Set();
-  const oppgave = (h, s, bred) => { const n = c.nr(); c.svar(n, s); return `<li class="b-opg${bred ? " bred" : ""}"><b class="b-nr">${n}</b><div>${h}</div></li>`; };
+  const lek = stil === "lek", oppgave = (h, s, bred, kart) => ({ h, s, bred: bred || !lek && trengerBredde(h, kart) });
   const deler = K.del.map((d, j) => {
-    denne = []; const inn = d.inn.map(x => bokBlokk(x, c)).join(""), bok = BOKST[j].toUpperCase(), id = `${b.id}-${i + 1}${bok}`; let opg = "";
+    denne = []; const inn = d.inn.map(x => bokBlokk(x, c)).join(""), bok = BOKST[j].toUpperCase(), id = `${b.id}-${i + 1}${bok}`, alle = []; let opg = "";
     for (let g = 1; g <= 5; g++) {
-      const egne = (d.oppg || []).filter(o => (o.grad || 2) === g).map(o => oppgave(`<div class="p-sp">${bokTekst(o.sp)}</div>${bokFigur(o.f)}${o.linjer ? pLinjer(o.linjer) : ""}`, o.svar ? T(o.svar) : "", o.bred || !!o.linjer));
-      const auto = (d.ferd || []).flatMap(id => { const f = FERD[id]; if (!f || !f.oppgave) throw new Error("Ukjent ferdighet: " + id); return papirOppgaver(f, { antall: d.antall === undefined ? 2 : d.antall, grader: [g], sett })[g] || []; }).map(p => oppgave(p.h, p.svar, ["passasje", "sorter", "par", "kart", "trykk", "tallinje", "fri"].includes(p.type) || p.h.length > 6000 && /class="p-valg (kort|bilder)"/.test(p.h)));
-      if (egne.length + auto.length) opg += `<div class="b-grad g${g}"><h5><span class="b-prikker" aria-hidden="true">${"<i></i>".repeat(g)}</span>${GRADNAVN[stil][g - 1]}</h5><ol class="b-opgl">${egne.concat(auto).join("")}</ol></div>`;
+      const egne = (d.oppg || []).filter(o => (o.grad || 2) === g).map(o => oppgave(`<div class="p-sp">${bokTekst(abc(o.sp))}</div>${bokFigur(o.f)}${o.linjer && stil !== "ren" ? pLinjer(o.linjer) : ""}`, o.svar ? T(o.svar) : "", o.bred || lek && !!o.linjer));
+      const auto = (d.ferd || []).flatMap(id => { const f = FERD[id]; if (!f || !f.oppgave) throw new Error("Ukjent ferdighet: " + id); return papirOppgaver(f, { antall: d.antall === undefined ? 2 : d.antall, grader: [g], sett })[g] || []; }).map(p => oppgave(p.h, p.svar, (lek ? ["passasje", "sorter", "par", "kart", "trykk", "tallinje", "fri"] : ["passasje", "tallinje"]).includes(p.type) || p.h.length > 6000 && /class="p-valg (kort|bilder)"/.test(p.h), p.type === "kart"));
+      if (egne.length + auto.length) { alle.push([g, egne.concat(auto)]); if (lek) opg += `<div class="b-grad g${g}">${gradTittel(g, stil)}<ol class="b-opgl">${egne.concat(auto).map(o => bokOppgave(o, c)).join("")}</ol></div>`; }
     }
     svar.push({ navn: `${i + 1}${bok} ${d.navn}`, l: denne });
-    return `<section class="b-del" id="${id}"><h3><span>${i + 1}${bok}</span> ${T(d.navn)}</h3>${inn}${opg ? `<div class="b-oppgaver"><h4 class="b-opgtittel">Oppgaver til ${i + 1}${bok}</h4>${stil === "lek" ? `<p class="p-hint">Sett ring rundt svaret når det er flere å velge mellom.</p>` : ""}${opg}</div>` : ""}</section>`;
+    return `<section class="b-del" id="${id}"><h3><span>${i + 1}${bok}</span> ${T(d.navn)}</h3>${inn}${opg = lek ? opg : bokSpalter(alle, stil, c), opg ? `<div class="b-oppgaver"><h4 class="b-opgtittel">Oppgaver til ${i + 1}${bok}</h4>${stil === "lek" ? `<p class="p-hint">Sett ring rundt svaret når det er flere å velge mellom.</p>` : ""}${opg}</div>` : ""}</section>`;
   }).join("");
   denne = [];
   const h = `<section class="b-kap" id="${b.id}-${i + 1}" style="page:kap${i + 1}"><header class="b-kaph"><p class="b-kapnr">Kapittel ${i + 1}</p><h2>${T(K.navn)}</h2>${K.f ? `<div class="b-kapf">${K.f}</div>` : ""}${K.laer && K.laer.length ? `<div class="b-laer"><h5>Dette skal du lære</h5><ul>${K.laer.map(x => `<li>${T(x)}</li>`).join("")}</ul></div>` : ""}</header>${(K.inn || []).map(x => bokBlokk(x, c)).join("")}${deler}${K.sam && K.sam.length ? `<section class="b-sam"><h3>Sammendrag</h3><ul>${K.sam.map(x => `<li>${T(x)}</li>`).join("")}</ul></section>` : ""}</section>`;
@@ -100,7 +116,7 @@ function bokMaal(b) {
   const sett = (typeof MAALSETT !== "undefined" ? MAALSETT : MAALSETTENE).filter(s => b.sett.includes(s.id));
   return { hvor, sett, mangler: sett.flatMap(s => s.maal.filter(([k]) => !hvor[k]).map(([k, t]) => [k, t])) };
 }
-const bokMaalH = b => { const { hvor, sett } = bokMaal(b); return sett.map(s => `<h4>${escT(s.navn)}</h4><table class="b-tab b-maalt"><tr><th>Mål for opplæringen er at eleven skal kunne</th><th>Her i boka</th></tr>${s.maal.map(([k, t]) => `<tr><td>${escT(t)}</td><td>${(hvor[k] || []).map(([i, j]) => `<a href="#${b.id}-${i + 1}${BOKST[j].toUpperCase()}">${i + 1}${BOKST[j].toUpperCase()}</a>`).join(", ") || "–"}</td></tr>`).join("")}</table>`).join(""); };
+const bokMaalH = b => { const { hvor, sett } = bokMaal(b); return sett.map(s => `<h4>${escT(s.navn)}</h4><table class="b-tab b-maalt"><tr><th>Mål for opplæringen er at eleven skal kunne</th><th>Her i boka</th></tr>${s.maal.map(([k, t]) => `<tr><td>${escT(t)}</td><td>${(hvor[k] || []).map(([i, j]) => `<a href="#${b.id}-${i + 1}${BOKST[j].toUpperCase()}">${i + 1}${BOKST[j].toUpperCase()}</a>`).join(", ") || "–"}</td></tr>`).join("")}</table>${s.maal.some(([k]) => !hvor[k]) ? `<p class="b-svakt">Læreplanen har felles mål for flere trinn. Målene med strek lærer du om i bøkene for de andre trinnene.</p>` : ""}`).join(""); };
 const bokInnhold = b => `<nav class="b-innhold">${bokKap(b).map((K, i) => `<div class="b-ik"><a class="b-il" href="#${b.id}-${i + 1}"><b>${i + 1}</b><span>${T(K.navn)}</span><i data-side="${b.id}-${i + 1}"></i></a>${K.del.map((d, j) => `<a href="#${b.id}-${i + 1}${BOKST[j].toUpperCase()}"><b>${i + 1}${BOKST[j].toUpperCase()}</b><span>${T(d.navn)}</span><i data-side="${b.id}-${i + 1}${BOKST[j].toUpperCase()}"></i></a>`).join("")}</div>`).join("")}<div class="b-ik">${[["fasit", "Fasit"], ...(Object.keys(b.ord).length ? [["ord", "Ordliste"]] : []), ...(b.sett.length ? [["maal", "Kompetansemålene"]] : [])].map(([k, n]) => `<a class="b-il" href="#${b.id}-${k}"><b></b><span>${n}</span><i data-side="${b.id}-${k}"></i></a>`).join("")}</div></nav>`;
 
 /* ---------- Forsiden ----------  hvert fag har sitt eget mønster i 210 x 297 (A4 i millimeter) */
@@ -117,7 +133,7 @@ const FORSIDER = {
 };
 function bokForside(b) {
   const m = b.fag.length > 1 ? "norsk" : b.fag[0], r = tilfeldig(b.trinn * 97 + m.length * 13 + b.kurs.length), nr = /^(.*?)\s*(\d+|[12][PT]|[RS][12])$/.exec(b.navn), navn = nr ? nr[1] : b.navn;
-  return `<div class="b-forside ${bokStil(b)}"><svg class="b-monster" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="currentColor">${FORSIDER[m](r)}</g></svg>${b.forside ? `<div class="b-forf">${b.forside()}</div>` : ""}<div class="b-tittel"><p>${escT(TRINN[b.trinn].navn)}</p><h1 style="font-size:${rd(Math.min(17, 150 / Math.max(...navn.split(" ").map(x => x.length))))}cqw">${escT(navn)}${nr ? ` <span>${escT(nr[2])}</span>` : ""}</h1>${b.under ? `<p class="b-under">${T(b.under)}</p>` : ""}</div><p class="b-merke">Stjernereisen · skuff.no</p></div>`;
+  return `<div class="b-forside ${bokStil(b)}"><svg class="b-monster" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="currentColor">${FORSIDER[m](r)}</g></svg>${b.forside ? `<div class="b-forf">${b.forside()}</div>` : ""}<div class="b-tittel"><p>${escT(TRINN[b.trinn].navn)}</p><h1 style="font-size:${rd(Math.min(17, 150 / Math.max(...navn.split(" ").map(x => x.length), nr && !navn.includes(" ") ? navn.length + nr[2].length + 1 : 0)))}cqw">${escT(navn)}${nr ? ` <span>${escT(nr[2])}</span>` : ""}</h1>${b.under ? `<p class="b-under">${T(b.under)}</p>` : ""}</div><p class="b-merke">Stjernereisen · skuff.no</p></div>`;
 }
 // Hele boka, slik den settes på papir
 function bokHele(b) {

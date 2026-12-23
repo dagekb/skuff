@@ -68,7 +68,7 @@ BOKER["samfunn-6"].mer = [...(BOKER["samfunn-6"].mer || []), () => [
 
     I **1739** ga kongen en lov om at alle barn skulle gå på skole og lære å lese. Han ville at de skulle kjenne Bibelen. Men den som kan lese Bibelen, kan også lese aviser og skrifter om frihet. Det fikk kongene merke senere.`,
     { visste: "I 1751 ble grensa mellom Norge og Sverige trukket i nord. Den gikk tvers over landet der samene bodde. Derfor fikk grenseavtalen et tillegg som ga samene rett til å flytte med reinen over grensa, slik de alltid hadde gjort. Tillegget kalles *Lappekodisillen*, og det blir fortsatt diskutert i rettssaler.", navn: "Grensa og reinen" },
-    { tab: [["Bra for Norge", "Dårlig for Norge"], ["Kobber, sølv, trelast og fisk ga arbeid og nye byer", "De viktigste avgjørelsene ble tatt i København"], ["Lov om skole for alle i 1739", "Høye skatter og mange kriger"], ["Fred i lange perioder på 1700-tallet", "Fram til 1788 måtte Sør-Norge kjøpe korn fra Danmark"], ["Eget universitet i 1811", "Ingen storting og ingen valg"]], t: "Et regnskap over unionstida. Mangler det noe?" },
+    { tab: [["Bra for Norge", "Dårlig for Norge"], ["Kobber, sølv, trelast og fisk ga arbeid og nye byer", "De viktigste avgjørelsene ble tatt i København"], ["Lov om skole for alle i 1739", "Høye skatter og mange kriger"], ["Fred i lange perioder på 1700-tallet", "Fram til 1788 måtte Sør-Norge kjøpe korn fra Danmark"], ["Eget universitet i 1811", "Ikke noe storting og ingen valg"]], t: "Et regnskap over unionstida. Mangler det noe?" },
     `### Nødsårene
     I 1807 var det krig i Europa. **Napoleon** i Frankrike kjempet mot Storbritannia. Britene var redde for at han skulle få tak i den danske flåten. Derfor bombet de København og tok skipene. Da gikk kongen med på Napoleons side.
 
@@ -134,7 +134,7 @@ BOKER["samfunn-6"].mer = [...(BOKER["samfunn-6"].mer || []), () => [
     `### Gina Krog gir seg ikke
     I desember 1885 startet **Gina Krog** og noen få andre kvinner **Kvinnestemmerettsforeningen**. De holdt møter, skrev i aviser og fikk venner på Stortinget til å fremme forslag. I 1890 ble det første gang debatt om saken i stortingssalen. Den varte i to dager. 44 stemte for og 70 imot.`,
     { rad: [{ f: F.kilde("Kvinnens plass er i hjemmet. Der har hun en gjerning som er like viktig som mannens. Politikk vil bare skape strid i familien.", { slag: "avis", tittel: "Imot, 1890", hvem: "Forkortet og fritt gjengitt etter argumenter i debatten" }), t: "" }, { f: F.kilde("Kvinner betaler skatt og må følge lovene. Da må de også få være med og bestemme over dem. Det handler om rettferd.", { slag: "avis", tittel: "For, 1890", hvem: "Forkortet og fritt gjengitt etter argumenter i debatten" }), t: "" }], t: "Finn en påstand hos hver av dem som kan sjekkes, og en som er en mening." },
-    { visste: "**Anna Rogstad** var lærer og hadde vært med fra starten i 1885. I 1911 ble hun den første kvinnen som møtte på Stortinget. Avisene skrev at folk sto i kø for å se. I 1921 ble **Karen Platou** den første kvinnen som var valgt inn med fast plass.", navn: "Den første på talerstolen" },
+    { visste: "**Anna Rogstad** var lærer og hadde vært med fra starten i 1885. I 1911 ble hun den første kvinnen som møtte på Stortinget. Galleriet var fullt av folk som ville se, og stortingspresidenten kalte det en merkedag i landets historie. I 1921 ble **Karen Platou** den første kvinnen som var valgt inn med fast plass.", navn: "Den første på talerstolen" },
     `### 1905: Et ja uten kvinnene
     Unionen med Sverige knirket. Norge hadde mange flere skip på havet enn Sverige og ville ha egne konsulater i utlandet, kontorer som hjelper sjøfolk og kjøpmenn. Kongen sa nei. Den **7. juni 1905** erklærte Stortinget at unionen var slutt. Hærene på begge sider gjorde seg klare. Mange var redde for krig.
 
@@ -222,7 +222,7 @@ BOKER["samfunn-6"].mer = [...(BOKER["samfunn-6"].mer || []), () => [
     `### Steg 3: Hvem skal dere spørre?
     På Bjerkelia går det 300 elever. 6B rakk ikke å spørre alle. Da må man ta et **utvalg**, altså noen få som skal svare for resten. Utvalget må ligne på hele gruppa. Spør du bare fotballaget, vinner fotballmålene hver gang.
 
-    6B skrev alle navnene i hver av de tolv klassene på lapper og trakk fem fra hver. Det ble 60 elever. Da hadde alle på skolen like stor sjanse for å bli med, enten de var seks eller tolv år.`,
+    6B skrev alle navnene i hver av de tolv klassene på lapper og trakk fem fra hver. Det ble 60 elever. Da hadde alle på skolen omtrent like stor sjanse for å bli med, enten de var seks eller tolv år.`,
     { regel: "- Fortell hva svarene skal brukes til.\n- Det er **frivillig** å svare.\n- La folk være **anonyme**: Ikke skriv navn.\n- Spør aldri om noe som kan gjøre vondt eller er veldig privat.", navn: "Folkeskikk for forskere" },
     `### Steg 4: Tell, og velg riktig diagram
     Slik ble svarene. Klassen skrev dem inn i et regneark og lot maskinen legge sammen:`,
@@ -261,16 +261,16 @@ BOKER["samfunn-6"].mer = [...(BOKER["samfunn-6"].mer || []), () => [
     { tenk: "Del setningen i to: «Den vakre, nye broen, som kostet 40 millioner, åpnet på lørdag.» Hva er fakta, og hva er mening?", svar: "Fakta: Broen er ny, den kostet 40 millioner og åpnet på lørdag. Mening: at den er vakker." },
     `### Slik er en nyhet bygd
     En **nyhet** forteller hva som har hendt. Den svarer på seks spørsmål: *hvem, hva, hvor, når, hvordan* og *hvorfor*. Det viktigste kommer først, for mange leser bare starten.`,
+    `Norske aviser har felles regler for hva som er god presseskikk. De heter **Vær varsom-plakaten**. Der står det blant annet at den som får sterk kritikk, skal få svare med en gang. Gjør avisa feil, skal den rette det og si fra. **Redaktøren** har ansvaret for alt som står der. På sosiale medier er det ofte ingen redaktør. Da er det du som må være det.`,
     { f: avisside(), t: "**1** tittel. **2** bilde med bildetekst. **3** ingress, som sier det viktigste kort. **4** brødtekst med resten. **5** hvem som har skrevet saken, og når. Hvilke av de seks spørsmålene får du svar på her?" },
     { eks: "Er dette en god nyhetssak? «Naboene er rasende. Den nye butikken bråker hele natta!»", los: ["*Se etter de seks spørsmålene.* Hvilken butikk? Hvor er den? Når bråker det? Vi får ikke vite det.", "*Hvem er kilden?* «Naboene». Er det to eller to hundre? En god sak sier hvem som er spurt.", "*Har begge sider fått svare?* Butikken blir kritisert, men får ikke si noe. Da er det bare halve saken.", "*Bedre:* «Fire av naboene til butikken i Elvegata har klaget til kommunen på støy fra varebiler om natta. Butikksjefen sier at varene fra neste uke skal komme etter klokka sju.»"], navn: "Les som en redaktør" },
-    `Norske aviser har felles regler for hva som er god presseskikk. De heter **Vær varsom-plakaten**. Der står det blant annet at den som får sterk kritikk, skal få svare med en gang. Gjør avisa feil, skal den rette det og si fra. **Redaktøren** har ansvaret for alt som står der. På sosiale medier er det ofte ingen redaktør. Da er det du som må være det.`,
     `### Samme sak, tre kilder
     En svømmehall skal stenge. Her er tre tekster om det samme:`,
     { rad: [{ f: F.kilde("Svømmehallen stenger 1. februar. Taket må repareres for 12 millioner kroner. Hallen åpner igjen til høsten.", { slag: "nett", tittel: "Informasjon fra kommunen", tenkt: true }) }, { f: F.kilde("Igjen er det barna som må betale! I flere år har politikerne visst om taket uten å gjøre noe. Nå mister 900 barn svømmekurset.", { slag: "avis", tittel: "Skammelig!", hvem: "Leserinnlegg fra en trener", tenkt: true }) }, { f: F.kilde("Hallen er stengt, men sommeren er ikke avlyst! Badelandet har rabatt til alle i kommunen fram til juni.", { slag: "reklame", tittel: "Bad hos oss i stedet", tenkt: true }) }], t: "Hvem skriver, og hva vil de? Hva får du vite bare hos én av dem? Hvem har *valgt bort* noe viktig?" },
     `Ingen av de tre lyver. Men de har valgt ulike ting å fortelle. Kommunen skriver ikke at taket har vært dårlig lenge. Treneren skriver ikke at hallen åpner igjen. Derfor er det lurt å lese mer enn én kilde om saker som betyr noe.`,
     `### Reklame i forkledning
     I Norge skal reklame være **merket**. Se etter ord som «annonse», «reklame», «annonsørinnhold» eller «sponset». Influensere må også merke det når de får betalt eller får ting gratis. Merkingen er ofte liten, og det er ikke tilfeldig: Folk stoler mer på en nyhet eller en venn enn på en annonse.`,
-    `### Fire spørsmål før du deler
+    `### Stopp før du deler
     Av og til deler noen noe som er feil uten å vite det. Andre lager **falske nyheter** med vilje, for å lure folk, tjene penger eller skape uro. Bilder og filmer kan være klippet, tatt et helt annet sted eller laget med **kunstig intelligens** (KI). Du kan ikke alltid se det på bildet. Men du kan spørre:`,
     { f: F.flyt(["Stopp! Les hele saken først.", "Hvem har laget det?", "Hvorfor? Informere, mene, selge eller lure?", "Finnes det samme hos andre jeg stoler på?", "Nå kan du bestemme om du vil dele"], { farger: ["rod", "oransje", "gul", "turkis", "gronn"], d: -1 }), t: "Klassen i starten av kapitlet hoppet over ett av stegene. Hvilket?" },
     { regel: "Får du veldig lyst til å dele noe med en gang, er det en grunn til å vente. Den som vil lure deg, prøver gjerne å gjøre deg sint, redd eller begeistret. Da tenker vi dårligere. Husk også at du må spørre før du deler bilder av andre.", navn: "Magefølelsen" },
@@ -284,7 +284,7 @@ BOKER["samfunn-6"].mer = [...(BOKER["samfunn-6"].mer || []), () => [
   ] },
   /* ---------- 4C ---------- */
   { navn: "Penger, reklame og press", ferd: ["sf6-okonomi"], km: "KM14691", inn: [
-    `Emil fylte tolv og fikk 500 kroner av besteforeldrene. Han skulle spare til sykkel. En uke senere var det 64 kroner igjen. «Jeg har jo ikke kjøpt noe!» sa han til pappa. Så så de på kontoen sammen: 59 kroner til mynter i et spill. 45 til godteri. 199 til en genser på salg. 59 til mynter igjen. 74 til is og brus med vennene.
+    `Emil fylte tolv og fikk 500 kroner av besteforeldrene. Han skulle spare til sykkel. En uke senere var det 64 kroner igjen. «Jeg har jo ikke kjøpt noe!» sa han til pappa. Da kikket de på kontoen sammen: 59 kroner til mynter i et spill. 45 til godteri. 199 til en genser på salg. 59 til mynter igjen. 74 til is og brus med vennene.
 
     Emil hadde ikke løyet. Han hadde bare ikke lagt merke til det. Det er akkurat det mange håper på når de vil ha pengene dine.`,
     { tenk: "Regn etter: Stemmer det at Emil hadde 64 kroner igjen? Hvor mye brukte han på spillmynter til sammen?", svar: "59 + 45 + 199 + 59 + 74 = 436. 500 − 436 = 64 kroner, så det stemmer. Spillmyntene kostet 118 kroner." },

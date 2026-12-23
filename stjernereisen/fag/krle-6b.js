@@ -85,13 +85,13 @@ const sjette = lag(6);
 /* ============================== KRISTNE TROSSAMFUNN ============================== */
 Object.assign(FIG, {
   tregrener: () => F.flyt(["Én kirke fram til 1054", "Katolsk kirke i vest og ortodokse kirker i øst", "Protestantiske kirker skiller seg fra den katolske på 1500-tallet"]),
-  kirketab: () => F.tabell([["", "Katolsk", "Ortodoks", "Luthersk"], ["Øverste leder", "paven", "patriarker i flere land", "biskoper, ingen felles leder"], ["Dåp", "barn", "barn, dyppes helt under", "barn"], ["Kjennetegn i rommet", "helgener og skriftestol", "ikonvegg", "prekestol og alter"], ["Kan prester gifte seg?", "som regel nei", "ja, før de blir prester", "ja"]]),
+  kirketab: () => F.tabell([["", "Katolsk", "Ortodoks", "Luthersk"], ["Leder", "pave", "patriark", "biskop"], ["Dåp av", "barn", "barn", "barn"], ["I kirken", "helgener", "ikonvegg", "talerstol"], ["Gifte prester?", "helst ikke", "ja", "ja"]]),
   frikirker: () => F.tabell([["Trossamfunn", "Kjent for"], ["pinsebevegelsen", "Den hellige ånd og livlig lovsang"], ["baptistene", "dåp av ungdom og voksne"], ["metodistene", "et liv i bønn og hjelp til andre"], ["Frelsesarmeen", "uniformer, musikk og sosialt arbeid"], ["adventistene", "hviledag på lørdag"]]),
   maria: () => F.kilde("Messen er på polsk klokka ni og på norsk klokka elleve. I benken min sitter det folk fra Filippinene, Vietnam og Bergen.", { slag: "intervju", hvem: "Maria, 12 år, katolikk", tenkt: true }),
   petros: () => F.kilde("Vi står nesten hele gudstjenesten. Mamma kysser ikonet når vi kommer inn. Påsken vår er ofte senere enn den i kalenderen på skolen.", { slag: "intervju", hvem: "Petros, 11 år, ortodoks", tenkt: true }),
   daniel: () => F.kilde("Jeg ble ikke døpt som baby, men velsignet. Da jeg var 14 år, ble jeg dyppet helt under vann. Jeg ville velge det selv.", { slag: "intervju", hvem: "Daniel, 15 år, baptist", tenkt: true }),
   ssbk: () => F.soyler([["Den norske kirke", 3453], ["Andre kristne", 384], ["Islam", 197], ["Livssyn", 147]], { over: true }),
-  tidk: () => F.tidslinje([[1054, "Kirken deles i øst og vest"], [1517, "Reformasjonen begynner"], [1738, "Metodismen vokser fram"], [1865, "Frelsesarmeen begynner"], [1906, "Pinsebevegelsen til Norge"]])
+  tidk: () => F.tidslinje([[1054, "Kirken deles i øst og vest"], [1517, "Reformasjonen begynner"], [1906, "Pinsebevegelsen til Norge"]])
 });
 sjette({
   id: "kr6-retninger", navn: "Kristne kirker side om side", ikon: "⛪", om: "Katolikker, ortodokse, lutheranere, pinsevenner og flere: hva er felles, og hva er ulikt?",
@@ -99,7 +99,7 @@ sjette({
     { t: "Det finnes over to milliarder kristne i verden, og de hører til i mange ulike kirker. Alle de store kirkene tror på **én Gud**, på **Jesus** som Guds sønn og på **Bibelen**. Men de feirer, leder og pynter ulikt. En kirke eller menighet kalles også et *trossamfunn*.", f: FIG.tregrener() },
     { t: "I **1054** ble kirken delt i to. I vest fikk vi den **katolske** kirken med paven i Roma, og i øst de **ortodokse** kirkene. Et ortodokst kirkerom har en vegg av ikoner foran alteret. Den heter *ikonostase*. Trykk deg rundt.", f: F.bilde("ortodoks", { utforsk: true }) },
     { t: "Den **katolske** kirken er den største av alle, og omtrent halvparten av verdens kristne hører til der. Katolikker har sju *sakramenter*, hellige handlinger. De ærer Maria og helgenene, men de *tilber* bare Gud. Sammenlign med rommet du så nettopp.", f: F.bilde("katolsk", { utforsk: true }) },
-    { t: "På 1500-tallet kom de **protestantiske** kirkene. Den norske kirke er *luthersk*. Den legger vekt på ordet, dåpen og nattverden, og den har to sakramenter. Kvinner kan bli prester og biskoper: *Ingrid Bjerkås* var den første presten i 1961, og *Rosemarie Köhn* ble biskop i 1993.", f: FIG.kirketab() },
+    { t: "På 1500-tallet kom de **protestantiske** kirkene. Den norske kirke er *luthersk*. Den legger vekt på ordet, dåpen og nattverden, og den har to sakramenter. Kvinner kan bli prester og biskoper: *Ingrid Bjerkås* ble den første kvinnelige presten i 1961, og *Rosemarie Köhn* ble biskop i 1993.", f: FIG.kirketab() },
     { t: "Mange mindre kirker vokste fram fordi folk savnet noe. **Baptistene** mener at man skal være gammel nok til å velge dåpen selv. **Pinsebevegelsen** kom til Norge i 1906 og legger vekt på Den hellige ånd, sang og bønn. **Frelsesarmeen** kom i 1888 og hjelper folk som har det vanskelig.", f: FIG.frikirker() },
     { t: "**Hvor mange er med?** Den norske kirke hadde nesten 3,5 millioner medlemmer ved årsskiftet 2024–2025. Andre kristne trossamfunn hadde rundt 384 000. Mange av dem er katolikker og ortodokse som har flyttet hit fra andre land. Søylene viser medlemmer i tusen (tall fra SSB). Husk: Å være medlem er ikke alltid det samme som å tro.", f: FIG.ssbk() },
     { t: "Kirkene har kriget mot hverandre før i tiden. I dag samarbeider de. Det kalles **økumenikk**. I Norges Kristne Råd sitter mange kirker ved samme bord. **Vanlig feil:** å si «kristne og katolikker». Katolikker *er* kristne! Si heller «katolikker og andre kristne».", f: F.bilde("samtale", { navn: true }) }
@@ -157,9 +157,10 @@ helgen # et forbilde i troen som katolikker og ortodokse ærer`,
 2 # Den norske kirke
 2 # kvinner kan bli biskoper
 2 # to sakramenter: dåp og nattverd
-2 # katekismen som ble skrevet i Wittenberg` }, { fra: 2, vekt: 3, sp: "Hvilket trossamfunn er dette?", kurver: ["Baptistene", "Pinsebevegelsen", "Frelsesarmeen"], hva: ["passer til baptistene", "passer til pinsebevegelsen", "passer til Frelsesarmeen"], hint: "Dåp som man velger selv, Den hellige ånd, eller uniform og hjelpearbeid?", ting: `0 # navnet betyr å dyppe
-0 # dåpen er noe man velger selv
-0 # små barn blir velsignet i stedet for døpt # Det gjør pinsevenner også, men baptistene har navn etter dåpen
+2 # katekismen som ble skrevet i Wittenberg` }, { fra: 2, vekt: 3, sp: "Hvilket trossamfunn er dette?", kurver: ["Baptistene", "Pinsebevegelsen", "Frelsesarmeen"], hva: ["passer til baptistene", "passer til pinsebevegelsen", "passer til Frelsesarmeen"], hint: "Navn etter dåpen, vekt på Den hellige ånd, eller uniform og hjelpearbeid?", ting: `0 # navnet betyr å dyppe
+0 # den første menigheten ble startet i Amsterdam i 1609
+0 # Martin Luther King jr. var prest i en slik kirke
+0 # har navn etter måten de døper på
 1 # legger ekstra vekt på Den hellige ånd
 1 # kom til Norge med T.B. Barratt
 1 # har navn etter en høytid femti dager etter påske
@@ -167,7 +168,7 @@ helgen # et forbilde i troen som katolikker og ortodokse ærer`,
 2 # medlemmene kan ha uniform
 2 # samler inn penger i gryter før jul
 2 # startet av William og Catherine Booth
-2 # leies ut senger og suppe til dem som trenger det` }, { fra: 1, til: 4, vekt: 2.5, sp: "Er dette felles for de store kirkene, eller er det noe de er uenige om?", kurver: ["Felles", "Uenige"], hva: ["er felles for de store kirkene", "er noe kirkene er uenige om"], hint: "Tenk på hva både en katolikk, en ortodoks og en lutheraner ville sagt ja til.", ting: `0 # troen på én Gud
+2 # gir suppe og en seng til dem som trenger det` }, { fra: 1, til: 4, vekt: 2.5, sp: "Er dette felles for de store kirkene, eller er det noe de er uenige om?", kurver: ["Felles", "Uenige"], hva: ["er felles for de store kirkene", "er noe kirkene er uenige om"], hint: "Tenk på hva både en katolikk, en ortodoks og en lutheraner ville sagt ja til.", ting: `0 # troen på én Gud
 0 # Jesus som Guds sønn
 0 # Bibelen som hellig bok
 0 # påsken som den største høytiden
@@ -227,7 +228,7 @@ sjette({
   id: "kr6-mangfold", navn: "Mangfold i religionene", ikon: "🧩", om: "Hvorfor vi sier «mange» og ikke «alle», og hvilke retninger som finnes.",
   forklar: () => [
     { t: "Er alle elevene i klassen like? Nei. Slik er det med religioner også. Innenfor hver religion finnes det **retninger**, ulike land og familier, og til slutt hvert enkelt menneske. Tenk på det som lag på lag:", f: FIG.lag() },
-    { t: "**Islam:** Omtrent 85 av 100 muslimer er *sunni*, og de fleste andre er *sjia*. Delingen begynte med uenighet om hvem som skulle lede etter Muhammed. *Sufisme* finnes i begge og handler om å komme nær Gud, ofte med dikt, musikk og bønn. *Ahmadiyya* er en mindre gruppe med en stor moské i Oslo.", f: FIG.grener() },
+    { t: "**Islam:** Omtrent 85 av 100 muslimer er *sunni*, og de fleste andre er *sjia*. Delingen begynte med uenighet om hvem som skulle lede etter Muhammed. *Sufisme* finnes i begge og handler om å komme nær Gud, ofte med dikt, musikk og bønn. *Ahmadiyya* er en mindre gruppe med en stor moske i Oslo.", f: FIG.grener() },
     { t: "**Jødedom:** *Ortodokse* jøder følger de gamle reglene nøye. *Reformjøder* tilpasser flere av dem til vår tid og har kvinnelige rabbinere. *Konservative* er midt imellom. Mange jøder er lite religiøse, men holder på høytider, mat og historie. Synagogen i Oslo er ortodoks, men medlemmene lever på mange måter.", f: FIG.ulikejoder() },
     { t: "**Buddhisme:** *Theravada* er vanligst i Thailand og på Sri Lanka og legger vekt på munkene og de eldste tekstene. *Mahayana* er vanligst i Kina, Japan og Vietnam. Der hjelper *bodhisattvaer* andre på veien. *Tibetansk* buddhisme har lamaer og fargerike mandalaer.", f: F.bilde("kunst", { navn: true }) },
     { t: "**Religion og kultur** er flettet sammen. En muslim fra Indonesia og en fra Bosnia spiser ulik mat til id. En kristen fra Etiopia og en fra Voss synger helt forskjellig. Klær kan være religion, tradisjon eller bare noe man liker. Trykk på plaggene.", f: F.bilde("klaer", { utforsk: true }) },
@@ -337,15 +338,15 @@ Object.assign(FIG, {
   bilal: () => F.kilde("Hjemme hos oss lager pappa maten i ramadan. Han sier at profeten også hjalp til i huset.", { slag: "intervju", hvem: "Bilal, 11 år, muslim", tenkt: true }),
   emma: () => F.kilde("Jeg har to mammaer. Da jeg ble født, hadde vi navnefest. Den ene mammaen min er kristen, og den andre er humanist.", { slag: "intervju", hvem: "Emma, 12 år", tenkt: true }),
   hode: () => F.kilde("Hedre din far og din mor.", { slag: "Fra de ti bud", hvem: "felles for jøder og kristne" }),
-  vigsel17: () => F.tidslinje([[1972, "Lov å være kjæreste med samme kjønn"], [1991, "Norge godtar Barnekonvensjonen"], [2009, "Felles ekteskapslov"], [2017, "Kirkelig vigsel for alle"]])
+  vigsel17: () => F.tidslinje([[1972, "Homofil kjærlighet blir lov"], [1993, "Partnerskap blir lov"], [2009, "Ekteskap"], [2017, "Vigsel i kirken"]])
 });
 sjette({
   id: "kr6-familiesyn", navn: "Familie, kjønn og samliv", ikon: "👪", om: "Ulike familier og ulike syn, i og utenfor religionene, og rettighetene som gjelder alle.",
   forklar: () => [
     { t: "En **familie** er mennesker som hører sammen og tar vare på hverandre. Noen bor med mamma og pappa, noen med én, noen med to mammaer eller pappaer, og noen har fosterfamilie. Trykk deg rundt. Finner du en familie som ligner din, eller en vennens?", f: F.bilde("familier", { utforsk: true }) },
-    { t: "Alle religioner er opptatt av familien. I de ti bud står det at man skal **hedre** foreldrene sine. I islam er det en plikt å ta vare på gamle foreldre, og i hinduismen ærer man de eldre. Humanister legger vekt på at omsorgen kommer av kjærlighet og ansvar.", f: FIG.hode() },
+    { t: "Alle de store religionene er opptatt av familien. I de ti bud står det at man skal **hedre** foreldrene sine. I islam er det en plikt å ta vare på gamle foreldre, og i hinduismen ærer man de eldre. Humanister legger vekt på at omsorgen kommer av kjærlighet og ansvar.", f: FIG.hode() },
     { t: "Hvem gjør hva hjemme? Noen mener at **menn og kvinner** har ulike oppgaver, og viser til gamle tekster. Andre mener at man skal dele likt, og de finnes også i alle religioner. Et *tradisjonelt* syn holder på det gamle. Et *liberalt* syn vil tilpasse det til vår tid. Mange er midt imellom.", f: FIG.tresyn() },
-    { t: "**Samliv:** Noen gifter seg, noen er samboere, og noen lever alene. I Norge kan to av samme kjønn gifte seg, og siden 2017 kan de også gjøre det i Den norske kirke. Andre trossamfunn sier nei, og innenfor dem finnes det mange meninger. Skeive finnes i alle religioner og livssyn.", f: FIG.vigsel17() },
+    { t: "**Samliv:** Noen gifter seg, noen er samboere, og noen lever alene. I Norge kan to av samme kjønn gifte seg, og siden 2017 kan de også gjøre det i Den norske kirke. Noen andre trossamfunn sier nei, og innenfor dem finnes det mange meninger. Skeive finnes i alle religioner og livssyn.", f: FIG.vigsel17() },
     { t: "I noen familier *foreslår* foreldrene hvem man kan gifte seg med. Det kalles **arrangert ekteskap**, og de unge kan si nei. Får man ikke si nei, er det **tvang**. Tvangsekteskap er forbudt i Norge, og alle de store religionene har ledere som sier klart fra mot det.", f: F.bilde("samtale", { navn: true }) },
     { t: "Uansett hva familien tror på, har **barn** rettigheter. FNs *barnekonvensjon* sier at barn skal høres, få gå på skole og være trygge. Ingen har lov til å slå eller tvinge et barn. Skjer det, er det aldri din skyld. Da kan du ringe *Alarmtelefonen* på **116 111**, hele døgnet.", f: FIG.konvensjon() },
     { t: "**Husk:** Folk kan være uenige om familie og likevel vise hverandre respekt. Men menneskerettighetene gjelder alle. **Vanlig feil:** å tro at alle i en religion mener det samme om kjønn og ekteskap, eller å blande arrangert ekteskap med tvang.", f: FIG.emma() }
@@ -368,7 +369,7 @@ skeiv # fellesord for blant andre homofile, bifile og transpersoner`,
 1 # Hva heter FNs avtale om barns rettigheter? # Barnekonvensjonen # Grunnloven ~ Det er den norske loven fra 1814.|Katekismen ~ Det er en bok om kristen tro.|De ti bud ~ De står i Bibelen og Toraen. # Den ble vedtatt i 1989, og Norge sluttet seg til i 1991. # Navnet forteller hvem den er for.
 1 # Hva kalles to som bor sammen som par **uten** å være gift? # Samboere # Naboer|Ektefeller|Forlovere # Mange i Norge er samboere, noen for alltid og noen til de gifter seg. # De bor sammen.
 1 # Hva handler **likestilling** om? # At alle kjønn har like muligheter # At alle må gå med like klær|At alle må gjøre de samme tingene|At man skal stå stille på linje # Det betyr ikke at alle er like, men at ingen blir stengt ute på grunn av kjønn. # Hva skal være likt: menneskene eller mulighetene?
-1 # Hvilket nummer kan barn ringe hvis noen gjør dem vondt eller de er utrygge hjemme? # 116 111 # 110 ~ Det er brannvesenet.|1881 ~ Det er opplysningen.|180 ~ Det nummeret er ikke for barn som trenger hjelp. # Alarmtelefonen for barn og unge er gratis og åpen hele døgnet. Er det akutt fare, ringer du politiet på 112. # Nummeret har mange ettall.
+1 # Hvilket nummer kan barn ringe hvis noen gjør dem vondt eller de er utrygge hjemme? # 116 111 # 110 ~ Det er brannvesenet.|113 ~ Det er ambulansen.|911 ~ Det er nødnummeret i USA. # Alarmtelefonen for barn og unge er gratis og åpen hele døgnet. Er det akutt fare, ringer du politiet på 112. # Nummeret har mange ettall.
 2 # Hva er forskjellen på **arrangert** ekteskap og **tvang**? # Om man fritt kan si nei # Om bryllupet er stort eller lite|Om man gifter seg i en kirke eller ikke|Om foreldrene kjenner hverandre fra før # Foreldrene kan foreslå, men de to som skal gifte seg, må bestemme selv. # Hvem har det siste ordet?
 2 # Hvilken setning står i **de ti bud**? # Hedre din far og din mor # Alle barn skal ha eget rom|Den eldste bestemmer alltid|Vi fordeler husarbeidet likt # Budet er felles for jøder og kristne, og lignende råd finnes i islam. # Hva heter det å vise stor respekt? # hode
 2 # Hva kan to av **samme kjønn** gjøre i Den norske kirke siden 2017? # Gifte seg # Synge i kor ~ Det har alle alltid kunnet.|Bli døpt på nytt ~ Man blir bare døpt én gang.|Stemme ved valg ~ Det handler ikke om kjønn. # Prester som er uenige, kan la være å gjøre det selv, men kirken skal ha et tilbud. # Hva er det siste punktet på linjen? # vigsel17
@@ -432,7 +433,7 @@ Object.assign(FIG, {
   king: () => F.kilde("Jeg har en drøm om at mine fire små barn en dag skal leve i et land der de ikke blir dømt etter hudfargen, men etter hvem de er.", { slag: "Fra en tale, fritt oversatt", hvem: "Martin Luther King jr.", naar: "1963" }),
   hillel: () => F.kilde("Er jeg ikke for meg selv, hvem er da for meg? Er jeg bare for meg selv, hva er jeg da? Og hvis ikke nå, når?", { slag: "Fra Fedrenes ord", hvem: "rabbi Hillel", naar: "for omtrent 2000 år siden" }),
   konfu: () => F.kilde("Å gjøre en feil og ikke rette den, det er den virkelige feilen.", { slag: "Fra samtalene til Konfucius, fritt oversatt" }),
-  malalaf: () => F.tidslinje([[1997, "Født i Pakistan"], [2012, "Skutt på vei hjem fra skolen"], [2014, "Får fredsprisen"]]),
+  malalaf: () => F.tidslinje([[1997, "Født i Pakistan"], [2009, "Skriver blogg om skolen"], [2014, "Får fredsprisen"]]),
   nansenf: () => F.kilde("Hundretusener var på flukt uten papirer. Fridtjof Nansen fikk laget et pass som mange land godtok. Slik kunne flyktningene reise videre og få arbeid.", { slag: "Fra historien", naar: "1922" }),
   ideer: () => F.tabell([["Person", "Viktig idé"], ["Jesus", "elsk også fienden"], ["Buddha", "vis medfølelse, og unngå ytterpunkter"], ["Muhammed", "gi til de fattige, og vær rettferdig"], ["Guru Nanak", "alle er like mye verdt"], ["Gandhi", "kjemp uten vold"]])
 });
@@ -569,7 +570,7 @@ Object.assign(FIG, {
 sjette({
   id: "kr6-aristoteles", navn: "Aristoteles og det gode livet", ikon: "🏺", om: "Mot, vennskap og den gylne middelvei: Hvordan blir man et godt menneske?",
   forklar: () => [
-    { t: "**Aristoteles** (384–322 f.Kr.) kom til Aten som syttenåring og ble elev av *Platon*, som igjen hadde vært elev av *Sokrates*. Senere startet han sin egen skole, *Lykeion*. Han skrev om nesten alt: dyr, stjerner, teater, politikk og hvordan vi bør leve.", f: FIG.arilinje() },
+    { t: "**Aristoteles** (384–322 f.Kr.) kom til Aten som syttenåring og ble elev av *Platon*, som igjen hadde vært elev av *Sokrates*. Senere startet han sin egen skole, *Lykeion*. Han skrev om nesten alt: dyr, stjerner, teater, politikk og hvordan vi bør leve. Trykk på portrettene, og finn de tre som underviste i Aten.", f: F.bilde("filosofer", { utforsk: true }) },
     { t: "Han stilte et stort spørsmål: Hva er målet med livet? Svaret hans var **eudaimonia**. Det blir ofte oversatt med *lykke*, men betyr mer enn å være glad akkurat nå. Det er å leve et helt liv der du bruker evnene dine og er et godt menneske.", f: FIG.svale() },
     { t: "For å få det til trenger vi **dygder**, gode egenskaper som *mot*, *ærlighet* og *gavmildhet*. Vi blir ikke født med dem. Vi må **øve**, akkurat som når man lærer å spille piano. Trykk på de fire tenkemåtene, og finn den som Aristoteles er kjent for.", f: F.bilde("etikk", { utforsk: true }) },
     { t: "Hvordan vet man hva som er riktig egenskap? Se etter **den gylne middelvei**. For lite mot er *feighet*, og for mye er *overmot*. Midten er ikke nøyaktig halvparten. Den kommer an på personen og situasjonen, og derfor trenger vi **klokskap**.", f: FIG.midttab() },
@@ -590,7 +591,7 @@ Lykeion # skolen Aristoteles startet i Aten
 dygdsetikk # etikk som spør hva slags menneske man vil være
 karakter # summen av egenskapene til et menneske
 logikk # læren om å trekke riktige slutninger`,
-  Q: `1 # Hvem var læreren til Aristoteles? # Platon # Sokrates ~ Sokrates var læreren til Platon og døde før Aristoteles ble født.|Hypatia ~ Hypatia levde mange hundre år senere.|Konfucius ~ Konfucius levde i Kina. # Aristoteles var på skolen til Platon i omtrent tjue år. # Rekken er Sokrates, P… og Aristoteles.
+  Q: `1 # Hvem var læreren til Aristoteles? # Platon # Sokrates ~ Sokrates var læreren til Platon og døde før Aristoteles ble født.|Hypatia ~ Hypatia levde mange hundre år senere.|Konfucius ~ Konfucius levde i Kina. # Aristoteles var på skolen til Platon i omtrent tjue år. # Rekken er Sokrates, P… og Aristoteles. # arilinje
 1 # Hva er en **dygd**? # En god egenskap # En straff for en feil|En gresk mynt|En regel i et spill # Mot, ærlighet og rettferdighet er eksempler. # Aristoteles mente at vi kan øve på den.
 1 # Hva het skolen til Aristoteles? # Lykeion # Akademiet ~ Akademiet var skolen til Platon.|Parthenon ~ Parthenon er et tempel i Aten.|Kolosseum ~ Kolosseum ligger i Roma. # Det franske ordet for videregående skole, *lycée*, kommer herfra. # Navnet begynner på L.
 1 # Hvordan får man gode egenskaper, ifølge Aristoteles? # Ved å øve # Ved å arve dem|Ved å kjøpe dem|Ved å be om dem # Man blir ikke god til å spille fløyte av å lese om fløyter. Slik er det med mot også. # Hvordan blir man god til å spille piano?
@@ -633,7 +634,7 @@ logikk # læren om å trekke riktige slutninger`,
 3 # En modig person kan være redd. # En modig person er aldri redd.
 3 # Klokskap er å se hva som passer her og nå. # Klokskap er å gjøre det samme uansett hva som skjer.
 4 # Middelveien er ikke alltid nøyaktig halvparten. # Middelveien er alltid nøyaktig halvparten.
-4 # Tyveri har ingen gylden middelvei. # Litt tyveri er en gyllen middelvei.
+4 # Tyveri har ingen gyllen middelvei. # Litt tyveri er en gyllen middelvei.
 5 # Aristoteles tok feil i synet på kvinner. # Alt Aristoteles mente, er riktig i dag.
 5 # Dygdsetikk ser på hva slags menneske man blir. # Dygdsetikk ser bare på hvilke regler som gjelder.`,
   K: `123 # Du vil bli mer tålmodig. Sett i rekkefølge slik Aristoteles tenkte. # Velg egenskapen du vil øve på|Gjør det én gang, selv om det er vanskelig|Gjør det igjen og igjen|Det blir en vane|Du er blitt et mer tålmodig menneske # Først må du bestemme deg. # Handlinger blir til vaner, og vaner blir til karakter.
@@ -778,8 +779,8 @@ sjette({
     { t: "Først det vi **vet**: Jorda er over én grad varmere enn for 150 år siden, og det er menneskene som er hovedårsaken. Når vi brenner olje, kull og gass, slipper vi ut CO₂ som holder på varmen. Forskere over hele verden er enige om dette.", f: FIG.temp() },
     { t: "Så det vi må **diskutere**: Hva bør vi gjøre, hvem skal betale, og hva må vi gi avkall på? Det er *verdispørsmål*. Der kan kloke folk være uenige. Religioner, livssyn og filosofi gir oss ulike grunner å tenke med. Her er noen av dem:", f: FIG.synpaa() },
     { t: "I Bibelen og Toraen får mennesket ansvar for hagen. Kristne kaller det **forvalteransvar**. Jøder har regelen *bal tashchit*, «du skal ikke ødelegge», og en egen nyttårsdag for trærne, *tu bisjvat*. I islam er mennesket **khalifa**, Guds forvalter på jorda.", f: F.rute("skapelsen", "d3", { alt: "Tørt land med gress, blomster og trær" }) },
-    { t: "I hinduismen og buddhismen er **ahimsa** viktig: ikke skad noe levende. I samisk tradisjon skal man ikke ta mer enn man trenger, og man skal be om lov før man slår leir. En humanist sier at vi skylder barna og barnebarna våre en god klode.", f: F.bilde("sieidi", { navn: ["fjell", "vann", "vern"] }) },
-    { t: "Den norske filosofen **Arne Næss** (1912–2009) lagde *dypøkologien*. Han mente at naturen har verdi *i seg selv*, ikke bare fordi vi har bruk for den. Andre er uenige og sier at naturen er verdifull fordi mennesker og dyr trenger den. Hva mener du skiller de to?", f: F.filosof("naess") },
+    { t: "I hinduismen og buddhismen er **ahimsa** viktig: ikke skad noe levende. I samisk tradisjon skal man ikke ta mer enn man trenger, og mange lærer å be om lov før de slår leir. En humanist sier at vi skylder barna og barnebarna våre en god klode.", f: F.bilde("sieidi", { navn: ["fjell", "vann", "vern"] }) },
+    { t: "Den norske filosofen **Arne Næss** (1912–2009) skapte *dypøkologien*. Han mente at naturen har verdi *i seg selv*, ikke bare fordi vi har bruk for den. Andre er uenige og sier at naturen er verdifull fordi mennesker og dyr trenger den. Hva mener du skiller de to?", f: F.filosof("naess") },
     { t: "Klima handler også om **rettferdighet**. Noen har sluppet ut mye, og andre blir rammet først. Og gode ting kan krasje: Vindmøller gir strøm uten utslipp, men de kan ødelegge natur og beiteland for rein. Da må man høre på alle og veie grunnene.", f: FIG.fjell() },
     { t: "**Husk:** Fakta sier hva som *skjer*. Verdier sier hva vi *bør* gjøre. **Vanlig feil:** å tro at én person må redde alt. Du har ansvar for ditt, men de største valgene tas av mange sammen: familier, bedrifter og land. Mye går framover, og blir du urolig, hjelper det å snakke med noen.", f: F.flyt(["Hva vet vi?", "Hva er viktig for oss?", "Hvem blir rammet?", "Hva kan vi gjøre sammen?"]) }
   ],
@@ -798,7 +799,7 @@ utslipp # gasser og avfall som slippes ut i naturen
 måtehold # å nøye seg med det som er nok
 kommende generasjoner # de som skal leve etter oss`,
   Q: `1 # Hva er **hovedårsaken** til at jorda blir varmere nå? # Utslipp fra mennesker # At sola kommer nærmere|At det bor flere dyr på jorda|At vi har fått flere vulkaner # Vi brenner olje, kull og gass, og da kommer det mer CO₂ i lufta. # Hva brenner vi? # temp
-1 # Hvilken norsk filosof er kjent for **dypøkologien**? # Arne Næss # Kristian Horn ~ Han var den første lederen for Human-Etisk Forbund.|Henrik Wergeland ~ Han kjempet for at jøder skulle få komme til Norge.|Thomas von Westen ~ Han var misjonær. # Han var også fjellklatrer og bodde lange tider i ei hytte på Hardangervidda. # Du så portrettet hans. # f:naess
+1 # Hvilken norsk filosof er kjent for **dypøkologien**? # Arne Næss # Kristian Horn ~ Han var den første lederen for Human-Etisk Forbund.|Henrik Wergeland ~ Han kjempet for at jøder skulle få komme til Norge.|Thomas von Westen ~ Han var misjonær. # Han var også fjellklatrer og bodde lange tider i en hytte på Hardangervidda. # Du så portrettet hans. # f:naess
 1 # Hva heter tanken om at mennesket skal passe på jorda for Gud? # Forvalteransvar # Fornorsking|Overlevering|Skriftemål # En forvalter passer på noe som tilhører en annen. # Hva gjør en som forvalter noe?
 1 # Hva betyr det at noe er **bærekraftig**? # Det kan fortsette uten å ødelegge # Det er sterkt nok til å bære stein|Det er laget av bær|Det er dyrt å kjøpe # De som lever etter oss, skal også ha det godt. # Tenk på dem som kommer etter oss.
 1 # Hva feirer mange jøder på **tu bisjvat**? # Trærnes nyttår # Lysene i tempelet ~ Det er hanukka.|Utferden fra Egypt ~ Det er pesach.|At skolen begynner # Mange spiser frukt og planter trær. # Det er noe som vokser i skogen.

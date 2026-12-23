@@ -383,7 +383,7 @@ lag({
     { t: "Bevisene ligger i steinen. Kystene passer sammen, og de samme fossilene finnes på begge sider av havet. Havbunnen er yngst i midten og eldst ytterst. Derfor vet vi at kontinentene har ligget sammen.", f: FIG.bev7() },
     { t: "**Jordskjelv** kommer når platene henger fast og løsner med et rykk. Styrken måles på en skala. Ett trinn opp betyr omtrent 30 ganger mer energi. Derfor er et skjelv på 7 mye verre enn to på 6." },
     { t: "Skjelv på havbunnen kan lage en **tsunami**. Den går fort på dypt vann og blir høy når det blir grunt. Trekker vannet seg langt ut, er det et tegn: gå rett opp på høyt land. Trykk og se hvordan den blir til.", f: FIG.tsu7() },
-    { t: "Vulkaner og jordskjelv dreper, men platene gir også: fruktbar jord, varmt vann, metaller og hav. Islendinger varmer husene sine med varme fra vulkansk grunn." },
+    { t: "Vulkaner og jordskjelv kan være farlige. Men platene gir oss også fruktbar jord, varmt vann og metaller. Islendinger varmer husene sine med varme fra vulkansk grunn." },
     { t: "**Husk:** Jorda er delt i plater som flytter seg noen centimeter i året. Alt det store skjer ved **grensene**: fra hverandre gir havbunn, sammen gir fjell og vulkaner, forbi hverandre gir skjelv." }
   ],
   Q: `1 # Hva er **platene** laget av? # stein # is|tørr leire|flytende jern # Jordskorpa og den øverste delen av mantelen henger sammen i plater. De er omtrent hundre kilometer tykke og ligger på varmere og mykere stein.
@@ -450,5 +450,369 @@ lag({
 2 # stille # stillehavsplata # er den største av havplatene` }],
   V: { Q: 3.4 },
   X: [[2.2, 1, 5, stedQ], [1.6, 1, 4, grenseQ], [1.6, 1, 5, fartQ], [1.4, 3, 5, havQ], [1, 4, 5, styrQ], [.8, 1, 3, pangeaQ], [1.6, 1, 5, dataQ(D7P)]]
+});
+
+/* ============================== SLIK BLE NORGE TIL ============================== */
+/* Hendelser: grad # når (mill. år) # tidstekst # hva # spor vi ser i dag */
+const NHIS = R(`1 # 430 # omtrent 430 millioner år siden # To kontinenter krasjet # Foldede lag og gneis i fjellene
+1 # 0.02 # omtrent 20 000 år siden # Et tykt isteppe dekket landet # Fjorder, U-daler og skurte svaberg
+2 # 290 # omtrent 290 millioner år siden # Skorpa sprakk ved Oslo, og det kom vulkaner # Larvikitt og gammel lava på Østlandet
+2 # 0.01 # omtrent 10 000 år siden # Isen smeltet, og landet hevet seg # Gamle strender høyt oppe på land
+3 # 55 # omtrent 55 millioner år siden # Grønland og Norge gled fra hverandre # Havet mellom Norge og Grønland
+3 # 150 # omtrent 150 millioner år siden # Døde alger ble begravd på havbunnen # Olje og gass under Nordsjøen
+4 # 2800 # nesten 3000 millioner år siden # Noe av den eldste steinen i Norge ble til # Svært gammel gneis i Finnmark
+5 # 0.008 # omtrent 8000 år siden # Et skred på havbunnen laget en tsunami # Lag av sand i myrer langs kysten`).map(([n, m, t, h, s]) => ({ n: +n, m: +m, t, h, s }));
+const nhisQ = (r, n) => { const l = NHIS.filter(x => x.n <= n + 1), v = r.des(0, 1, 2), x = r.av(l); if (v < .35) { const t = r.trekk(l, 4).sort((a, b) => b.m - a.m); return { type: "rekke", sp: "Sett det i rekkefølge fra **eldst** til **yngst**.", svar: t.map(y => y.h), losning: t.map(y => `${stor1(y.t)}: ${y.h.charAt(0).toLowerCase() + y.h.slice(1)}.`).join("\n"), hint: "Fjellkjeden er mye eldre enn isen." }; }
+  if (v < .7) return { type: "valg", sp: `**${x.h}.** Hvilket spor ser vi av dette i dag?`, svar: x.s, feil: r.trekk(NHIS.filter(y => y !== x), 3).map(y => y.s), losning: `${stor1(x.t)}: ${x.h.charAt(0).toLowerCase() + x.h.slice(1)}. I dag ser vi ${x.s.charAt(0).toLowerCase() + x.s.slice(1)}.`, hint: "Hva etterlater is, vulkaner, krasj og skred seg?" };
+  return { type: "valg", sp: `**${x.s}.** Hva forteller dette sporet?`, svar: x.h, feil: r.trekk(NHIS.filter(y => y !== x), 3).map(y => y.h), losning: `Dette skjedde ${x.t}.`, hint: "Tenk på hva som lager akkurat slike spor." }; };
+/* Landheving: millimeter i året og meter over havet */
+const HEV = [["Oslo", 5.1], ["Trondheim", 4.3], ["Tromsø", 2.9], ["Bergen", 2.5], ["Stavanger", 1.5]];
+const hevQ = (r, n) => { const [s, mm] = r.av(HEV), a = r.av(n < 3 ? [10, 100] : [50, 200, 300, 500]); if (n > 2 && r.sjanse(.5)) { const st = r.av([1, 2, 3]); return { type: "tall", sp: `I **Oslo** hever landet seg med 5,1 mm i året (Kartverket). Tenk at havet stiger **${tall(2 + st * .5)} mm** i året der. Hvor mye synker havet da i forhold til landet på 100 år?`, svar: +((5.1 - (2 + st * .5)) * 100).toFixed(1), enhet: "mm", losning: `Landet vinner $5{,}1-${tall(2 + st * .5)}=${tall(+(5.1 - 2 - st * .5).toFixed(1))}$ mm i året. På 100 år blir det ${tall(+((5.1 - 2 - st * .5) * 100).toFixed(1))} mm. Blir havet varmere og isen på land mindre, kan havet ta igjen landet.`, hint: "Finn først hvor mye landet vinner i ett år." }; }
+  return { type: "tall", sp: `I **${s}** hever landet seg med **${tall(mm)} mm** i året (Kartverket). Hvor mye blir det på ${a} år?`, svar: +(mm * a).toFixed(1), enhet: "mm", losning: `$${tall(mm)}\\cdot ${a}=${tall(+(mm * a).toFixed(1))}$ mm${mm * a >= 100 ? `, eller ${tall(+(mm * a / 10).toFixed(1))} cm` : ""}. Der isen var tykkest, ble landet presset lengst ned. Derfor hever det seg mest der.`, hint: `Gang ${tall(mm)} med ${a}.` }; };
+/* Marin grense: over eller under? */
+const mgQ = (r, n) => { const mg = r.av([90, 120, 175, 200, 221]), h = r.hel(5, 24) * 10 + r.av([0, 5]); if (Math.abs(h - mg) < 10) return mgQ(r, n); const over = h > mg, x = r.av(["en skole", "et boligfelt", "en låve", "en bilvei", "en butikk"]); return { type: "valg", sp: `Et sted ligger **den marine grensen** på ${mg} meter. Folk vil bygge ${x} på ${h} meter over havet. Hva må de tenke på?`, svar: over ? "Området har aldri ligget under havet" : "Grunnen kan være gammel havbunn med leire", feil: over ? ["Grunnen kan være gammel havbunn med leire", "Havet kommer opp dit neste vinter", "Isen ligger fortsatt under jorda"] : ["Området har aldri ligget under havet", "Havet kommer opp dit neste vinter", "Der er det bare fast fjell"], losning: over ? `${h} er mer enn ${mg}, så stedet lå på land hele tiden etter istiden. Der finnes det ikke havleire, men andre skred kan skje.` : `${h} er mindre enn ${mg}. Etter istiden var det hav der. Leire fra havbunnen kan være **kvikkleire**, og den må undersøkes før noen bygger.`, hint: "Er stedet høyere eller lavere enn den marine grensen?" }; };
+/* Bergarter i Norge */
+const BERGN = [["larvikitt", "Norges nasjonalbergart. Den glitrer i blått og ble til dypt nede for omtrent 290 millioner år siden.", "Larvik"], ["gneis", "Stripete og svært gammel stein. Den ble omdannet av trykk og varme.", "nordvest i Norge"], ["skifer", "Kan kløyves i tynne plater. Den ble til da leire på havbunnen ble presset i fjellkjeden.", "Oppdal og Alta"], ["marmor", "Var en gang kalkstein. Trykk og varme gjorde den om.", "Fauske"]];
+const bergQ = (r, n) => { const x = r.av(BERGN); if (r.sjanse(.5)) return { type: "valg", sp: "Hva heter denne steinen?", fig: F.stein(x[0]), svar: stor1(x[0]), feil: BERGN.filter(y => y !== x).map(y => stor1(y[0])), losning: x[1], hint: "Se etter striper, korn, plater eller glitter." }; return { type: "valg", sp: `**${x[1].split(".").slice(0, 2).join(".")}.** Hvilken bergart er det?`, svar: stor1(x[0]), feil: BERGN.filter(y => y !== x).map(y => stor1(y[0])), losning: `${stor1(x[0])} finnes blant annet i ${x[2]}.`, hint: "Er den omdannet, eller er det størknet magma?" }; };
+const D7N7 = [
+  { n: [1, 5], hva: "Så mye hever landet seg i dag (Kartverket, GPS).", x: ["By", ""], y: ["Landheving", "mm i året"], xs: ["Oslo", "Trondheim", "Tromsø", "Bergen", "Stavanger"], ys: [5.1, 4.3, 2.9, 2.5, 1.5], vis: "soyler", ut: false, q: `2 # Hvorfor hever det seg mest på Østlandet? # Der var isen tykkest # Der er det flest hus|Der er det varmere|Der er det mest regn # Vekten av isen presset skorpa ned. Jo mer den ble presset, jo mer spretter den tilbake.
+3 # Isen er borte for 10 000 år siden. Hvorfor hever landet seg fortsatt? # Den seige steinen under flytter seg sakte # Isen ligger fortsatt og smelter under byene|Elvene bygger landet høyere hvert eneste år|Trærne løfter jorda med røttene sine # Først gikk det mange centimeter i året. Nå er det noen millimeter.
+4 # Havet stiger i dag. Hvor merkes det først? # i Stavanger # i Oslo|i Trondheim|like mye overalt # Der hever landet seg minst, så havet vinner. I Oslo vinner landet foreløpig.
+5 # Hvorfor måler Kartverket med GPS over mange år? # Bevegelsen er mindre enn en neglelengde i året # GPS virker bare om vinteren|Det er for å finne ut hvor byene ligger|Landet hever seg bare noen dager i året # Små bevegelser krever lange målinger, ellers drukner de i måleusikkerheten.` }
+];
+Object.assign(FIG, {
+  nlinje: () => F.svg(330, 150, F.linje(20, 80, 312, 80, { b: 3 }) + [[430, "fjellkjeden", "lilla", 1], [290, "vulkaner", "rod", 0], [150, "olje blir til", "oransje", 1], [55, "Norskehavet", "bla", 0], [0, "isen", "turkis", 1]].map(([m, t, f, o]) => { const x = 306 - m / 450 * 280, tx = Math.min(290, Math.max(40, x)); return `<circle cx="${x}" cy="80" r="7" fill="${fv(f)}"/>` + F.tx(tx, o ? 44 : 112, t, { s: 13, v: 700 }) + F.tx(tx, o ? 60 : 128, m ? `${m}` : "nå nettopp", { s: 12 }); }).join("") + F.tx(166, 146, "tall: millioner år siden", { s: 11 }), { alt: "En tidslinje for landet: fjellkjeden for 430 millioner år siden, vulkaner 290, olje 150, Norskehavet 55 og isen nå nettopp" }), breN: () => F.bilde("bre", { utforsk: true }), udN: () => F.bilde("udal", { navn: true }), fjordN: () => F.bilde("fjord", { utforsk: true }), kvikk: () => F.bilde("skred", { navn: true }),
+  stein7: () => rad(BERGN.slice(0, 3).map(b => [F.stein(b[0]), b[0]]), 100),
+  hev7: () => F.svg(330, 130, `<g transform="translate(0,-58)"><path d="M10 128Q165 172 320 128V180H10Z" fill="${fv("brun")}" opacity=".55"/><path d="M40 128Q60 74 165 70Q270 74 290 128Q165 158 40 128Z" fill="#dff1fb" stroke="${fv("bla")}" stroke-width="2"/>` + F.tx(165, 96, "3000 m is", { s: 14, f: "#16324a" }) + F.linje(165, 106, 165, 146, { b: 3, pil: 1 }) + F.linje(50, 166, 50, 142, { b: 3, pil: 1, f: fv("gronn") }) + F.linje(280, 166, 280, 142, { b: 3, pil: 1, f: fv("gronn") }) + F.tx(165, 176, "presset ned", { s: 12 }) + "</g>", { alt: "Et tykt isteppe presser skorpa ned. Når isen forsvinner, hever landet seg" })
+});
+lag({
+  id: "nf7-norge", kap: "Jorda og verdensrommet", navn: "Slik ble Norge til", ikon: "🏔️", om: "Fjell, fjorder og leire: 400 millioner år på ett kart.",
+  forklar: () => [
+    { t: "Steinen i norske fjell er eldre enn dinosaurene, men mange av fjordene ble gravd ut mens det levde mennesker i Europa. Landet under deg er som en bok i fire deler: krasj, sprekker, is og heving.", f: FIG.nlinje() },
+    { t: "For omtrent **430 millioner år siden** krasjet landet vårt med Grønland. Havet mellom forsvant, og fjellene ble like høye som Himalaya. Etterpå slet vann og vind dem ned. Den gamle roten er fortsatt her, som **gneis** og skifer." },
+    { t: "Senere prøvde landet å sprekke opp. Ved Oslo ble det dype daler og store vulkaner. Der størknet **larvikitt**, den blå, glitrende steinen som er Norges nasjonalbergart. Du finner den i trapper og benker over hele verden.", f: FIG.stein7() },
+    { t: "Det siste store kom med isen. Isbreer som var opptil tre kilometer tykke, skled mot kysten. De frøs fast i stein, slipte bunnen og gravde fjorder dypere enn havet utenfor. Trykk på breen.", f: FIG.breN() },
+    { t: "Isen fulgte de gamle elvedalene, gjorde dem dypere og bredere, og brattet sidene. Når havet trengte inn, ble det **fjord**. Sognefjorden er over 1300 meter dyp. Terskelen ytterst viser hvor isen løsnet.", f: FIG.fjordN() },
+    { t: "Isen presset landet ned. Da den smeltet, begynte landet å heve seg igjen, og det gjør det fortsatt: omtrent 5 millimeter i året i Oslo (Kartverket). Derfor finnes gamle strender 221 meter over havet der.", f: FIG.hev7() },
+    { t: "Under den **marine grensen** var det hav. Leiren som la seg der, ble holdt sammen av salt. Når regnet vasker ut saltet, kan den bli **kvikkleire** som plutselig flyter. Derfor undersøkes grunnen, og derfor finnes det varsler.", f: FIG.kvikk() },
+    { t: "**Husk:** Krasj bygde fjellene, sprekker ga vulkaner, isen gravde fjordene, og hevingen løftet kysten. Landskapet er ikke ferdig. Det endrer seg også i dag, bare sakte." }
+  ],
+  Q: `1 # Hva var det første som bygde fjellene i Norge? # To kontinenter krasjet # Isen skjøv dem opp|Vulkaner i dag|Bølger fra havet # Det skjedde for omtrent 430 millioner år siden, lenge før dinosaurene.
+1 # Hva har laget **fjordene**? # isbreer # elver alene|bølger|vinden # Isen gravde dypere enn elvene klarte, og havet fylte dem etterpå.
+1 # Hva er **den marine grensen**? # så høyt som havet sto etter istiden # stedet der Norge slutter mot Sverige|det aller dypeste punktet i en fjord|stedet der isen møtte den gamle skogen # I Oslo ligger den på omtrent 221 meter over dagens hav.
+1 # Hva heter Norges **nasjonalbergart**? # larvikitt # marmor|skifer|kull # Den ble til dypt nede for omtrent 290 millioner år siden, da det var vulkaner på Østlandet.
+2 # Hvorfor hever landet seg fortsatt? # Det retter seg opp etter vekten av isen # Havet presser landet opp nedenfra hele tiden|Elvene fører med seg stein og bygger det høyere|Fjellene vokser fordi trærne blir større # Skorpa flyter på seig stein. Den bruker mange tusen år på å komme på plass.
+2 # Hvor ligger de **eldste** bergartene i Norge? # i Finnmark # rundt Oslo|på Sørlandet|på Svalbard # Noe av gneisen lengst nord er nesten tre milliarder år gammel.
+2 # Hvordan ser en dal ut etter en **isbre**? # bred og U-formet # smal og V-formet|helt flat|full av hull # Elva graver bare i bunnen. Isen sliper både bunnen og sidene.
+2 # Hvorfor er Norge **lite utsatt** for vulkaner i dag? # Vi bor langt fra plategrensene # Regnet slokker vulkanene med en gang|Fjellene våre er for høye til det|Vulkaner tåler ikke kulde og snø # For 290 millioner år siden var det annerledes. Beerenberg på Jan Mayen er en aktiv norsk vulkan, men den ligger langt ute i havet, nær en plategrense.
+3 # Hvorfor er mange fjorder mye **dypere** inne i fjorden enn ytterst ved munningen? # Isen gravde mest der den var tykk # Bølgene graver mest der det er stille|Elvene har fylt den ytterste delen med vann|Mennesker har gravd dem ut for båtene sine # Ytterst løsnet isen fra bunnen, og der ble det liggende igjen en terskel.
+3 # Hva er **kvikkleire**? # leire som kan bli flytende # leire som er varm hele året|leire av vulkansk aske|leire som er hard som stein # Salt fra havet holdt kornene sammen. Når saltet er vasket ut, kan en liten rystelse få alt til å rase.
+3 # Hva er grunnen til at det finnes **olje** i Nordsjøen? # Døde alger ble begravd og varmet opp # Døde dinosaurer sank ned i sanden der|Oljen rant ut av vulkaner på havbunnen|Oljen kom med isbreene fra fjellet # Det tok mange millioner år, og det måtte være tett stein over som holdt på den.
+3 # Et sandlag midt i en myr langs kysten er funnet på mange steder. Hva kan det være spor etter? # en stor tsunami # en vulkan ved Oslo|et snøskred fra fjellet|en isbre som smeltet # For omtrent 8000 år siden gikk Storeggaskredet utenfor kysten. Det laget bølger som førte sand langt opp på land.
+4 # Hvorfor er det flest gårder på Østlandet og i Trøndelag på **leirjord**? # Gammel havbunn er god åkerjord # Leiren er lett å bygge på|Leiren er varm om vinteren|Leiren stopper regnet # Den samme leira som gir god mat, kan også skli ut. Derfor må den kartlegges.
+4 # En bygning ble satt på gammel havbunn, og de gravde bort jord nedenfor. Hvorfor kan det være farlig? # Skråningen mister støtten # Bygningen blir altfor lett|Havet kan komme inn igjen|Leiren blir hard som stein # Å grave i foten av en skråning av leire kan starte skred. Derfor undersøkes grunnen først.
+4 # Hvordan kan forskerne vite hvor **tykk** isen har vært? # De ser hvor langt ned landet ble presset # De måler isen som fortsatt ligger under byene|De leser i dagbøker fra steinalderen|De teller hvor mange steiner det er på stranda # Skurestriper i fjellet og steiner som isen har lagt igjen høyt oppe, gir også svar.
+4 # Hvorfor er det **striper** i noen svaberg ved kysten? # Stein i isbreen har risset dem # Bølgene slipte dem med sand og tang|Folk har hugget dem i steinalderen|Regnet har fulgt en rett linje nedover # Retningen på stripene viser hvilken vei isen gikk.
+5 # Et kart viser gamle strandlinjer på 210 meter ved Oslo og 50 meter ute ved kysten. Hva forteller forskjellen? # Isen var tykkest og tyngst inne i landet # Havet sto mye høyere i Oslo enn ute ved kysten|Kysten har sunket 160 meter ned i havet siden|De som målte ved kysten, må ha gjort en feil # Der isen var tykkest, ble landet presset lengst ned. Vannet sto like høyt overalt, men landet var bøyd. Derfor har strendene ulik høyde i dag.
+5 # Steinen på toppen av et norsk fjell ligner stein i Skottland og på Grønland. Hva er den beste forklaringen? # De var deler av samme fjellkjede # Vulkaner spredte steinen over havet|Isen fraktet steinen fra Skottland|Alle fjell i verden er laget av lik stein # Fjellkjeden ble til da landene lå sammen. Så åpnet Norskehavet seg og skilte den i biter.
+5 # En utbygger sier: «Det har ikke gått skred her på 500 år, så det er trygt.» Hva er feil? # Mange års ro sier lite om faren # 500 år er lenge i geologien|Skred skjer bare om vinteren|Utbyggeren har målt feil tid # Grunnen må undersøkes, og forholdene endrer seg når det graves og regner mer. NVE har kart over fareområder.`,
+  P: `1 # Isbreer har gravd ut fjordene. # Elver alene har gravd ut alle fjordene.
+1 # Steinen i norske fjell er eldre enn dinosaurene. # Fjellene i Norge ble til for tusen år siden.
+2 # Landet hever seg fortsatt etter istiden. # Landet står helt i ro.
+2 # Larvikitt er Norges nasjonalbergart. # Kull er Norges nasjonalbergart.
+3 # Deler av det som er land i dag, var havbunn etter istiden. # Havet har aldri stått høyere enn i dag.
+3 # Kvikkleire er gammel havleire der saltet er vasket ut. # Kvikkleire er størknet lava.
+4 # Norge og Grønland lå en gang ved siden av hverandre. # Norge har alltid ligget der det ligger nå.
+5 # Et landskap kan være trygt i lang tid og likevel farlig. # Et område uten skred i hundre år er alltid trygt.`,
+  B: `1 # fjord # dal som isen har gravd og havet har fylt
+1 # istid # tid da store deler av landet er dekket av is
+2 # morene # grus og stein som isen legger fra seg
+2 # skurestripe # stripe som isen har risset i fjellet
+3 # marin grense # høyeste nivå havet har hatt etter istiden
+3 # kvikkleire # leire som kan bli flytende
+3 # landheving # landet stiger sakte opp etter isen
+4 # grunnfjell # de eldste bergartene under oss
+4 # terskel # grunt parti ytterst i en fjord
+5 # fjellkjedefolding # skorpa blir presset sammen til fjell`,
+  K: `2 # Hvordan ble en norsk fjord til? # Elver graver en dal|Isen fyller dalen og gjør den dypere|Isen smelter|Havet strømmer inn # Dalen måtte være der først.
+3 # Hvordan ble kvikkleiren til? # Isen smelter, og havet står høyt|Fin leire synker til bunns|Landet hever seg, og havbunnen blir land|Regn vasker ut saltet i leiren # Salt gjorde at kornene hang sammen.
+4 # Hvordan ble fjellene ved Oslo til? # To kontinenter krasjer og lager høye fjell|Fjellene slites ned til en flat slette|Skorpa sprekker, og det kommer vulkaner|Isen graver og former landet # Den siste forandringen skjedde nesten i går.`,
+  Y: `1 # Fjordene er gravd ut av [isbreer|bølger]. Etterpå fylte [havet|elva] dem.
+2 # Isen presset landet [ned|opp]. Da den smeltet, begynte landet å [heve|senke] seg.
+3 # Under den marine grensen kan det finnes [leire|bare fjell]. Er saltet vasket ut, kan den bli til [kvikkleire|sand].
+4 # Landet hever seg mest der isen var [tykkest|tynnest], altså [på Østlandet|ved kysten].`,
+  S: [{ n: [1, 5], sp: "Hva var årsaken?", k: ["Isen", "Platene", "Havet og elvene"], hint: "Is sliper og flytter. Plater lager fjell og vulkaner.", t: `0 # Skurestriper i svaberget
+0 # Terskelen ytterst i fjorden
+0 # Morener foran en bre
+0 # Steiner som ligger langt fra der de hører hjemme
+1 # Vulkaner ved Oslo for lenge siden
+1 # Larvikitten i Larvik
+1 # Foldete lag i fjellet
+2 # Leire på gamle jorder langt inne i landet
+2 # Et delta ytterst i elva
+2 # Runde steiner på stranda` }],
+  I: [{ b: "fjord", n: [2, 4], sp: "En fjord sett fra siden.", d: `2 # fjell # de bratte fjellsidene # ble formet da isen slipte dem
+2 # bunn # bunnen i fjorden # er dypere enn havet utenfor
+3 # heng # den hengende dalen # ble hengende igjen høyt oppe, ofte med foss
+3 # leire # leiren i bunnen # kom med elvene og fra isen` }, { b: "skred", n: [3, 5], sp: "Ulike slags skred.", d: `3 # kvikk # kvikkleireskredet # kan gli langt på nesten flatt land
+3 # jord # jordskredet # kommer ofte etter mye regn
+4 # stein # steinskredet # skjer der frost har sprengt i fjellet` }],
+  V: { Q: 3.4 },
+  X: [[2.4, 1, 5, nhisQ], [1.8, 1, 4, hevQ], [1.6, 2, 5, mgQ], [1.2, 1, 4, bergQ], [1.6, 1, 5, dataQ(D7N7)]]
+});
+
+/* ============================== KROPPENS SYSTEMER JOBBER SAMMEN ============================== */
+const SYS7 = R(`1 # fordøyelsen # deler opp maten og tar opp næring # magesekken|tynntarmen|leveren
+1 # sirkulasjonen # frakter stoffer rundt i hele kroppen # hjertet|pulsårene|venene
+1 # pusten # tar inn oksygen og slipper ut karbondioksid # lungene|luftrøret|mellomgulvet
+2 # nervesystemet # tar imot signaler og styrer raskt # hjernen|ryggmargen|lillehjernen
+2 # bevegelsessystemet # holder deg oppe og flytter deg # kraniet|biceps|kneskålen
+3 # utskillelsessystemet # renser blodet og styrer vannet # nyrene|urinblæren|urinlederne
+3 # hormonsystemet # sender beskjeder som virker sakte og lenge # hypofysen|skjoldbruskkjertelen|binyrene
+3 # immunforsvaret # finner og stopper smitte # lymfeknutene|antistoffene|mandlene
+4 # huden # stenger smitte ute og hjelper med temperaturen # svettekjertlene|hårsekkene|talgkjertlene`).map(([n, s, g, o]) => ({ n: +n, s, g, o: D(o) }));
+const sysQ = (r, n) => { const l = SYS7.filter(x => x.n <= n + 1), x = r.av(l), v = r.des(0, 1, 2); if (v < .35) return { type: "valg", sp: `Hvilket system ${x.g}?`, svar: stor1(x.s), feil: r.trekk(SYS7.filter(y => y !== x), 3).map(y => stor1(y.s)), losning: `${stor1(x.s)} ${x.g}. Der finner vi blant annet ${og(x.o)}.`, hint: "Tenk på hva kroppen trenger akkurat til dette." };
+  if (v < .65) { const o = r.av(x.o); return { type: "valg", sp: `Hvilket system hører **${o}** til?`, svar: stor1(x.s), feil: r.trekk(SYS7.filter(y => y !== x), 3).map(y => stor1(y.s)), losning: `${stor1(o)} hører til ${x.s}. Systemet ${x.g}.`, hint: "Hva er oppgaven til akkurat den delen?" }; }
+  const t = r.trekk(l, Math.min(4, l.length)); return { type: "par", sp: "Hva gjør hvert system?", par: t.map(y => [stor1(y.s), y.g]), losning: t.map(y => `${stor1(y.s)}: ${y.g}.`).join("\n"), hint: "Ta de to du er sikrest på, først." }; };
+/* Samarbeid: grad # situasjon # hva som skjer, i rekkefølge # riktige | gale systemer */
+const SAMA = R(`1 # Du løper opp en bakke. # Musklene jobber hardt og bruker mye oksygen|Hjernen får beskjed om det|Hjertet og lungene jobber raskere|Musklene får mer oksygen # Alt skjer på noen sekunder, uten at du trenger å tenke på det.
+2 # Du spiser en brødskive. # Tennene deler maten|Magesekken knar den til en grøt|Næringen går fra tynntarmen til blodet|Blodet frakter næringen til cellene # Maten er ikke framme før den er i cellene. Alt annet er transport.
+2 # Det blir kaldt ute, og du fryser. # Huden merker kulden|Hjernen får beskjed|Musklene begynner å skjelve|Skjelvingen lager varme # Blodårene i huden trekker seg også sammen, så du mister mindre varme.
+3 # Du skjærer deg i fingeren. # Blodet begynner å renne ut|Blodplatene tetter hullet|Det blir en skorpe utenpå|Ny hud vokser fram under skorpen # Samtidig tar hvite blodceller bakteriene som kom inn. La skorpen være i fred, så gror det bedre.
+3 # Du drikker et stort glass vann. # Vannet går fra tarmen til blodet|Hjernen merker at det er mye vann|Nyrene slipper mer vann ut|Blæren sier fra at den er full # Derfor blir urinen lys når du drikker mye, og mørk når du drikker lite.
+4 # Du blir skremt av en høy lyd. # Hjernen slår alarm|Binyrene sender ut adrenalin|Hjertet slår fortere|Musklene får mer blod # Systemet er laget for fare. Rolig pust hjelper hjernen å skru av alarmen igjen.
+4 # Du er syk og får feber. # Kroppen oppdager smitten|Hjernen stiller temperaturen høyere|Du fryser og skjelver|Kroppen blir varmere enn vanlig # Litt feber er en del av forsvaret. Er du bekymret, sier du fra til en voksen.
+5 # Du går opp på et svært høyt fjell. Lufta har mindre oksygen der. # Hvert pust gir mindre oksygen|Kroppen merker at blodet har for lite|Pusten og pulsen øker|Etter noen dager lages det flere røde blodceller # Å venne seg til høyden tar tid. Derfor stopper klatrere på veien opp.`).map(([n, s, l, e]) => ({ n: +n, s, l: D(l), e }));
+const samQ = (r, n) => { const x = r.av(SAMA.filter(y => y.n <= n + 1)), i = r.hel(1, 3); if (r.sjanse(.55)) return { type: "rekke", sp: `**${x.s}** Sett det i rekkefølge.`, svar: x.l, losning: x.e, hint: "Hva må skje først?" }; return { type: "valg", sp: `**${x.s}**\n\nHva skjer som det **neste** etter dette: *${x.l[i - 1].charAt(0).toLowerCase() + x.l[i - 1].slice(1)}*?`, svar: x.l[i], feil: [...x.l.filter((_, q) => q !== i && q !== i - 1), r.av(["Nyrene tar over jobben til hjertet", "Magesekken slutter å virke", "Skjelettet blir mykere og kortere", "Huden slutter å merke noe"])], losning: `Rekkefølgen er: ${og(x.l.map((y, q) => `${q + 1}. ${y.toLowerCase()}`))}. ${x.e}`, hint: "Følg signalet videre." }; };
+/* Hva hvis noe svikter */
+const SVIKT = R(`2 # Luftrørene blir trange av astma # Mindre oksygen når lungene # Maten blir ikke fordøyd|Musklene blir sterkere|Blodet blir lysere
+2 # Du har brukket armen # Musklene kan ikke bevege den som før # Lungene får ikke lenger nok luft|Tynntarmen slutter å ta opp mat|Nyrene slutter å rense blodet
+3 # Bukspyttkjertelen lager ikke insulin # Sukkeret blir i blodet # Hjertet stopper å slå|Lungene fylles med mat|Skjelettet blir mykt
+3 # Nyrene virker dårlig # Avfall samler seg i blodet # Du får mer oksygen|Huden får flere fregner|Hjernen vokser
+4 # En nerve i armen er skadet # Hjernen får ikke beskjeden fram # Blodet stopper å gå|Muskelen blir til knokkel|Armen vokser raskere
+4 # En person har for få røde blodceller # Cellene får mindre oksygen # Maten blir ikke tygd godt nok|Knoklene i beina blir kortere|Hjertet kan aldri slå fortere
+5 # Leveren er skadet # Giftige stoffer blir ikke brutt godt nok ned # Synet blir skarpere|Hjertet slutter å ta imot blod|Luftrøret stenger seg`).map(([n, h, s, f]) => ({ n: +n, h, s, f: D(f) }));
+const svikt = (r, n) => { const x = r.av(SVIKT.filter(y => Math.abs(y.n - n) < 2)); return { type: "valg", sp: `**${x.h}.** Hva blir følgen?`, svar: x.s, feil: x.f, losning: `Følgen er: ${x.s.charAt(0).toLowerCase() + x.s.slice(1)}. Systemene henger sammen, så når ett svikter, merker andre det. Leger kan hjelpe med mye, og mange lever godt med slike sykdommer.`, hint: "Hva er oppgaven til den delen som svikter?" }; };
+/* Regning med pulsen */
+const pulsR = (r, n) => { const h = r.av([60, 65, 70, 75, 80]), l = r.av([130, 140, 150, 160, 170]), v = n < 2 ? 0 : n < 4 ? .6 : r.sjanse(.4) ? .6 : 1; if (v < .5) { const m = r.av([2, 3, 5, 10]); return { type: "tall", sp: `Hvilepulsen er **${h}** slag i minuttet. Hvor mange slag blir det på **${m} minutter**?`, svar: h * m, enhet: "slag", losning: `$${h}\\cdot ${m}=${h * m}$ slag. Hjertet slår over 100 000 ganger i døgnet, også når du sover.`, hint: "Gang med antall minutter." }; }
+  if (v < .8) { const s = r.av([15, 20, 30]), sl = Math.round(l * s / 60); return { type: "tall", sp: `Du teller **${sl}** slag på **${s} sekunder** etter en løpetur. Hva er pulsen i **slag i minuttet**?`, svar: +(sl * 60 / s).toFixed(0), enhet: "slag", losning: `Det er ${60 / s} slike perioder i ett minutt. $${sl}\\cdot ${60 / s}=${+(sl * 60 / s).toFixed(0)}$ slag i minuttet.`, hint: `Hvor mange ganger går ${s} sekunder opp i 60?` }; }
+  const li = r.av([70, 80, 90]); return { type: "tall", sp: `Hjertet pumper omtrent **${li} ml** blod for hvert slag. Hvor mange liter blir det på ett minutt med puls **${l}**?`, svar: +(li * l / 1000).toFixed(1), enhet: "L", losning: `$${li}\\cdot ${l}=${tall(li * l)}$ ml, og det er ${tall(+(li * l / 1000).toFixed(1))} liter. Det er mer enn alt blodet i kroppen, på ett minutt.`, hint: "Regn ut milliliter først, og del så på 1000." }; };
+/* Modellene */
+const pustSim = (r, n) => { if (r.sjanse(.5)) { const m = r.hel(20, 60); return { type: "sim", sp: `Under en løpetur trenger musklene mye oksygen. Still pusten så det kommer **minst ${m} liter** luft inn hvert minutt.`, sim: "pust", start: { v: .5, f: 12 }, maal: { minutt: [m, 999] }, riktige: { v: 3, f: 48 }, losning: "Du kan puste oftere, dypere, eller begge deler. Dype pust er som oftest mer effektive, for de første 150 millilitrene blir stående i luftveiene.", hint: "Skru opp både volumet og antallet." }; }
+  const p = r.av([150, 160, 170]), a = r.av([12, 30, 50]); return { type: "sim", sp: `Personen er **${a} år**. Løp så hardt at pulsen kommer over **${p}**. Endre bare innsatsen.`, sim: "puls", start: { i: 0, a }, vis: ["i"], maal: { puls: [p, 999] }, riktige: { i: 100, a }, losning: "Pulsen stiger fordi musklene trenger mer oksygen. Hvor høy pulsen kan bli, synker litt med alderen. Det er helt normalt.", hint: "Dra glideren mot mer innsats." }; };
+const D7O = [
+  { n: [1, 5], hva: "Fire elever i klassen målte pulsen før og etter to minutter hopping.", x: ["Elev", ""], y: ["Etter hopping", "slag/min"], xs: ["Ida", "Sam", "Live", "Omar"], ys: [148, 156, 139, 162], sl: 6, vis: "soyler", ut: false, q: `2 # Hvorfor steg pulsen hos alle? # Musklene trengte mer oksygen # De ble redd for å bli målt|Hjertet blir varmt av å hoppe|Lungene ble større # Blodet må gå fortere når musklene jobber. Derfor blir både puls og pust raskere.
+3 # En elev sier: «Omar har dårligst helse, for han har høyest puls.» Hva er galt med det? # Puls varierer fra person til person # Omar har egentlig lavest puls|Puls måles ikke i slag|Høy puls er alltid farlig # Alder, søvn, kaffe, varme og gener påvirker. Ett tall sier lite om en hel kropp.
+4 # Hva burde de ha målt i tillegg? # hvilepulsen til hver elev # hvor høye de er|hva de heter til etternavn|hvor lenge de sov forrige uke # Uten et utgangspunkt vet vi ikke hvor mye pulsen **steg**.` },
+  { n: [2, 5], hva: "En klasse målte pulsen hvert minutt etter en løpetur (tall fra ett forsøk).", x: ["Minutter etter løping", ""], y: ["Puls", "slag/min"], xs: ["0", "1", "2", "3", "5"], ys: [158, 124, 101, 88, 76], sl: 3, vis: "linje", ut: false, q: `2 # Når faller pulsen mest? # det første minuttet # mellom tre og fem minutter|den er likt hele tiden|etter fem minutter # Hjertet slutter å skynde seg med en gang musklene slapper av.
+3 # Hvorfor faller ikke pulsen til hvile med en gang? # Kroppen trenger fortsatt ekstra oksygen # Hjertet glemmer å slå saktere etter en løpetur|Blodet er blitt tykkere av å løpe|Lungene er blitt helt tomme for luft # Musklene skal hente seg inn og fylle opp lagrene, og varmen skal ut.
+5 # Klassen vil finne ut hvem som er **raskest tilbake** til hvilepuls. Hva må de passe på? # At alle løper like hardt og like lenge # At alle har samme skonummer|At det er like mange gutter og jenter|At alle løper med lukkede øyne # Ellers sammenligner de to ulike ting. Variablene må holdes like.` }
+];
+Object.assign(FIG, {
+  oversikt7: () => F.flyt(["Lungene henter oksygen", "Blodet frakter det", "Cellene bruker det", "Karbondioksid og vann ut igjen"], { farger: ["bla", "rod", "gronn", "lilla"], ring: true }), hudT: () => F.bilde("temperatur", { utforsk: true }), nyrB: () => F.bilde("urinveier", { utforsk: true }), hormB: () => F.bilde("hormoner", { navn: ["hypofyse", "bukspytt", "binyre", "skjold"] }), pustS: () => F.sim("pust", { v: 1, f: 20 }), sukS: () => F.sim("blodsukker", { k: 40, v: "frisk" }, { vis: ["k", "v"] })
+});
+lag({
+  id: "nf7-organsystemer", kap: "Kroppen", navn: "Systemene som jobber sammen", ikon: "🫀", om: "Alle organene i kroppen er avhengige av hverandre.",
+  forklar: () => [
+    { t: "Du løper etter bussen. I løpet av noen sekunder skjer dette: Musklene jobber, hjertet slår raskere, lungene henter mer luft, huden svetter og hjernen styrer. Ingen av dem klarer det alene. Vi sier at de er **organsystemer** som samarbeider.", f: emo("🫁", "🫀", "🧠", "🦵") },
+    { t: "Et **organ** er en del med en bestemt oppgave, som hjertet. Et **organsystem** er flere organer som løser en oppgave sammen. Hjertet, blodårene og blodet utgjør ett system. Lungene og luftveiene er et annet." },
+    { t: "Cellene trenger to ting hele tiden: **oksygen** og **næring**. Lungene leverer det ene, tarmen det andre, og blodet frakter begge. Etterpå må avfallet bort: karbondioksid ut gjennom lungene, resten gjennom nyrene.", f: FIG.oversikt7() },
+    { t: "Jo hardere musklene jobber, jo mer oksygen trenger de. Pust dypere og oftere, og se hvor mye luft det blir i minuttet. Prøv å finne en pust som passer til en rolig tur og en løpetur.", f: FIG.pustS() },
+    { t: "Blodsukkeret viser et annet samarbeid. Etter mat stiger sukkeret i blodet, og bukspyttkjertelen sender ut **insulin**. Hormonet får cellene til å ta imot sukkeret. Noen lager ikke insulin selv. De har diabetes type 1 og måler og får insulin utenfra hver dag.", f: FIG.sukS() },
+    { t: "Nyrene er rensestasjonen. Blodet går gjennom dem mange ganger i døgnet, og avfallet blir med ut som urin. De passer også på vannet i kroppen: Drikker du mye, blir urinen lys.", f: FIG.nyrB() },
+    { t: "Huden holder deg på omtrent 37 grader. Er du varm, blir blodårene vide og du svetter. Fryser du, trekker årene seg sammen. Trykk og se. Hjernen måler og bestemmer hele tiden.", f: FIG.hudT() },
+    { t: "To systemer gir beskjeder. **Nervene** er raske, som når du trekker hånda bort fra noe varmt. **Hormonene** er trege, men varer lenge, som når du vokser. Husk: ett system svikter sjelden alene. Derfor sier vi fra når noe føles galt, til en voksen eller helsesykepleier." }
+  ],
+  Q: `1 # Hva er et **organsystem**? # organer som jobber sammen # ett svært stort organ i magen|alle cellene i én finger|et annet ord for en muskel # Hjertet, blodårene og blodet utgjør ett system.
+1 # Hvilke organer jobber sammen for å få **oksygen** ut til musklene? # lungene og hjertet # magesekken og nyrene|huden og tarmen|leveren og hjernen # Lungene tar det inn, blodet frakter det, og hjertet pumper.
+1 # Hva gjør **nyrene**? # renser blodet og lager urin # deler opp maten|lager røde blodceller|tar inn oksygen # Alt blodet ditt går gjennom nyrene mange ganger i døgnet.
+1 # Hva er **avfallet** kroppen må bli kvitt fra pusten? # karbondioksid # oksygen|vann fra maten|sukker # Cellene lager det når de bruker energi, og blodet frakter det til lungene.
+2 # Hvorfor blir du **rød i ansiktet** når du løper? # Mer varmt blod går ut til huden # Blodet blir rødere når du er sliten|Musklene lekker farge ut i huden|Hjertet flytter seg nærmere halsen # Kroppen må holde omtrent 37 grader. Svette hjelper også når det blir varmt.
+2 # Hvor går **næringen** over i blodet? # i tynntarmen # i magesekken|i lungene|i nyrene # Tynntarmen har små tarmtotter som gjør overflaten enorm. Der er det tett med blodårer.
+2 # Hva gjør **insulin**? # hjelper sukker inn i cellene # gjør maten myk|slår av hjertet|frakter oksygen i blodet # Uten insulin blir sukkeret i blodet. Personer med diabetes type 1 får insulin utenfra.
+2 # Hvorfor er det lurt å drikke vann når du er syk med feber? # Du taper væske når du svetter # Vann dreper bakteriene|Vann senker pulsen til null|Da slipper kroppen å svette # Nyrene trenger vann for å rense, og blodet trenger det for å flyte godt.
+3 # Hva er **forskjellen** på nerver og hormoner? # Nerver er raske, hormoner er trege # Nerver finnes bare i hodet, hormoner bare i beina|Hormoner er bare for voksne, nerver for alle|Nerver frakter mat, hormoner frakter vann # En nerve får deg til å trekke hånda unna. Et hormon får deg til å vokse.
+3 # Hvorfor er det **to** kretsløp i kroppen, ett til lungene og ett til resten? # Blodet må hente nytt oksygen først # Kroppen har for mye blod til ett kretsløp|Det ene er reserve hvis det andre stopper|Lungene ligger for langt unna hjertet # Høyre side sender blodet til lungene, og venstre side sender det ut i kroppen.
+3 # Hvordan hjelper skjelettet **blodet**? # Røde blodceller lages i beinmargen # Beina presser blodet opp|Blodet lagres i brusken|Skjelettet kjøler ned blodet # Der inne lages også hvite blodceller. Skjelettet er altså mer enn en stiv ramme.
+3 # Hvorfor skjelver du når du fryser? # Musklene lager varme når de jobber # Huden prøver å få bort snøen|Blodet stopper opp|Hjernen øver på noe # Skjelving er små raske bevegelser. Hjernen setter dem i gang uten at du tenker på det.
+4 # Etter en lang løpetur må du puste fort selv om du står stille. Hvorfor? # Musklene trenger fortsatt ekstra oksygen # Lungene er blitt for store til å puste rolig|Det er for mye oksygen i lufta rundt deg|Hjertet står stille og venter på lungene # Musklene skal hente seg inn og fylle opp lagrene sine etterpå.
+4 # Hva har lungene og tynntarmen **til felles**? # stor overflate og mange blodårer # sur væske som deler opp maten|knokler som holder dem oppe|muskler du kan styre med viljen # Lungeblærene og tarmtottene er bygd likt: tynn vegg, stor flate og mye blod.
+4 # Hvorfor kan én liten feil i én hormonkjertel gjøre noe med hele kroppen? # Hormonene følger blodet overalt # Hormonene er store og tunge å bære på|Kjertelen er koblet til alle knoklene|Hormonene blir liggende i kjertelen for alltid # Beskjeden når alle celler som kan ta imot den, uansett hvor de er.
+4 # En elev sier: «Hjernen er sjefen, resten er bare maskiner.» Hva kan man svare? # Hjernen må ha oksygen og sukker fra de andre # Det er helt riktig, og hjernen trenger ingen|Hjernen styrer bare hodet|Maskiner er bedre enn hjerner # Ingen av systemene er sjef alene. Stopper hjertet, stopper hjernen på noen minutter.
+5 # Kroppen holder blodsukker, temperatur og vann på omtrent samme nivå hele tiden. Hva er **fordelen** med det? # Cellene får jevne og gode forhold # Da slipper man å spise hver dag|Kroppen slutter å bruke energi|Da vokser vi fortere # Det kalles **homeostase**. Endrer noe seg for mye, må kroppen justere, eller så blir vi syke.
+5 # En ny medisin gjør at hjertet slår saktere. Hva bør forskerne også undersøke? # om resten av kroppen får nok oksygen # om medisinen smaker godt|om medisinen er billig nok|om pasienten er høy # Systemene henger sammen. En endring ett sted kan gi følger et helt annet sted.
+5 # To elever har lik puls i hvile, men den ene får mye lavere puls etter trening. Hva er en rimelig forklaring? # Hjertet kan være sterkere og pumpe mer for hvert slag # Hun har færre celler|Hun har ikke lunger|Hun løper baklengs # Trening gjør hjertemuskelen sterkere. Da holder det med færre slag for å få nok blod rundt.`,
+  P: `1 # Hjertet og lungene jobber sammen. # Hjertet klarer seg helt uten lungene.
+1 # Nyrene lager urin. # Nyrene lager maten om til grøt.
+2 # Blodet frakter både oksygen og næring. # Blodet frakter bare farge til huden.
+2 # Hormoner er kjemiske beskjeder i blodet. # Hormoner er en slags muskler.
+3 # Blodårene i huden trekker seg sammen når du fryser. # Blodårene i huden utvider seg når du fryser.
+3 # Et nervesignal går raskere enn et hormon. # Nerver er tregere enn hormoner.
+4 # Kroppen har to kretsløp for blodet. # Alt blodet går rett fra lungene til tærne og tilbake.
+5 # En skade i ett organ kan påvirke mange andre. # Et organ kan svikte uten at noe annet merker det.`,
+  B: `1 # organ # del av kroppen med en bestemt oppgave
+1 # organsystem # flere organer som løser en oppgave sammen
+2 # hormon # beskjed som fraktes med blodet
+2 # insulin # hormonet som slipper sukker inn i cellene
+2 # karbondioksid # avfallet cellene lager når de bruker energi
+3 # nerve # leder signaler raskt mellom hjernen og kroppen
+3 # beinmarg # der blodcellene blir laget
+3 # celle # den minste levende delen av kroppen
+4 # homeostase # kroppen holder seg på jevnt nivå
+4 # vev # celler av samme slag som hører sammen`,
+  K: `1 # Sett det fra minst til størst. # celle|organ|organsystem|kropp # Mange celler av samme slag blir vev, og flere vev blir et organ.
+2 # Hvilken vei går oksygenet? # lufta rundt deg|lungeblæren|blodet|muskelcellen # Fra blæren i lungen er veggen så tynn at oksygenet går rett gjennom.
+3 # Hvilken vei går en brødskive før kroppen kan bruke den? # munnen|magesekken|tynntarmen|blodet|muskelcellen # Først da er den til nytte.
+4 # Hva skjer når du blir skremt? # Hjernen oppfatter fare|Hormonet adrenalin går ut i blodet|Hjertet slår fortere|Musklene får mer blod # Kroppen gjør seg klar før du rekker å tenke.`,
+  Y: `1 # Lungene tar inn [oksygen|sukker] og slipper ut [karbondioksid|oksygen].
+2 # Næringen går over i blodet i [tynntarmen|magesekken]. Blodet frakter den til [cellene|håret].
+3 # Fryser du, [trekker|utvider] blodårene i huden seg sammen. Er du varm, [svetter|skjelver] du.
+4 # Nerver er [raske|trege] og hormoner er [trege|raske]. Begge gir [beskjeder|mat] til kroppen.
+5 # Hjertet, lungene og blodet samarbeider om [oksygenet|maten], mens tarmen og blodet samarbeider om [næringen|pusten].`,
+  S: [{ n: [1, 5], sp: "Hvilket system er mest brukt her?", k: ["Pusten og blodet", "Fordøyelsen", "Nerver og hormoner"], hint: "Handler det om luft og blod, om mat, eller om beskjeder?", t: `0 # Hjertet slår fortere når du sykler
+0 # Lungene får inn ny luft
+0 # Karbondioksid blir pustet ut
+1 # Tynntarmen tar opp sukker
+1 # Magesekken blander maten
+1 # Leveren lager galle
+2 # Insulin går ut i blodet etter middag
+2 # Hånda trekkes bort fra en varm plate
+2 # Du vokser litt hver natt` }],
+  I: [{ b: "hormoner", n: [2, 5], sp: "Kjertlene som lager hormoner.", d: `2 # bukspytt # bukspyttkjertelen # lager insulin, som styrer blodsukkeret
+3 # hypofyse # hypofysen # styrer mange av de andre kjertlene
+3 # binyre # binyrene # lager adrenalin når du blir skremt
+4 # skjold # skjoldbruskkjertelen # styrer hvor raskt kroppen bruker energi` }, { b: "urinveier", n: [2, 4], sp: "Nyrene og urinveiene.", d: `2 # nyre # nyrene # renser blodet
+3 # urinleder # urinlederen # fører urinen ned til blæren
+2 # blaere # blæren # samler urinen til du går på do` }],
+  V: { Q: 3 },
+  X: [[2.2, 1, 4, sysQ], [2.2, 1, 5, samQ], [1.4, 2, 5, svikt], [1.4, 1, 5, pulsR], [1.2, 1, 5, pustSim], [1.6, 1, 5, dataQ(D7O)]],
+  rask: `Hvor går oksygenet over i blodet? # lungene # hjernen|magesekken|nyrene
+Hvor går næringen over i blodet? # tynntarmen # tykktarmen|lungene|hjertet
+Hva renser blodet? # nyrene # hjertet|musklene|huden
+Hva pumper blodet? # hjertet # lungene|leveren|hjernen
+Hva er avfallet fra cellene i pusten? # karbondioksid # oksygen|vann|sukker
+Hva heter rask beskjed i kroppen? # nervesignal # hormon|vitamin|enzym
+Hva heter treg beskjed i blodet? # hormon # nervesignal|refleks|puls
+Hvilket hormon senker blodsukkeret? # insulin # adrenalin|veksthormon|vitamin C
+Hva lager nyrene? # urin # galle|spytt|blod
+Hvor lages røde blodceller? # beinmargen # hjertet|huden|leveren`
+});
+
+/* ============================== PUBERTETEN: KROPP, FØLELSER OG VALG ============================== */
+/* Situasjoner: grad # situasjon # godt svar # galt|galt|galt # hvorfor */
+const SITU = R(`1 # Du har fått kviser, og en i klassen kommenterer det. # «Det er helt vanlig, og det går over.» # «Ja, jeg skal holde meg hjemme til de er borte.»|«Du er mye styggere enn meg.»|«Jeg skal skrubbe dem bort i kveld.» # Nesten alle får kviser i puberteten. Du trenger ikke forsvare kroppen din.
+1 # En venn vil ikke ha klem lenger. # Spørre hva vennen liker i stedet # Klemme likevel, for dere er jo venner|Slutte å være venn|Si til alle at vennen er rar # Grenser kan endre seg i puberteten. Et vink eller et knyttneveslag i lufta er like vennlig.
+2 # Noen i klassen ler fordi en gutt er kortere enn de andre. # Si at folk vokser til ulik tid # Le med, så du ikke blir den neste|Måle ham foran alle|Si at han må spise mer # Noen vokser mye som elleveåringer, andre som femtenåringer. Høyden nå sier lite om hvor høy man blir.
+2 # Du våkner sint og har lyst til å smelle igjen døra. # Ta en pause, og si fra at du er sliten # Skylde på den du møter først|Late som du aldri er sint|Skrike til de andre blir like sinte # Sinne er en følelse, ikke et valg. Men hva du **gjør** med det, kan du bestemme.
+2 # Det er flekk på buksa til en i klassen, fordi hun har fått mens. # Hviske det til henne og tilby hjelp # Rope det, så alle kan hjelpe|Ta et bilde|Late som ingenting og gå # Mens kan komme uventet for alle som har det. Et bind i sekken til noen er like fint som en blyant til noen.
+3 # En du liker, sier nei til å være kjæreste. # Godta svaret, og gi dere begge litt tid # Spørre hver dag til svaret er ja|Be vennene legge press på|Si at det er noe galt med den andre # Et nei er et nei. Det kan gjøre vondt en stund, og det er lov å være lei seg.
+3 # Du har sett på bilder av perfekte kropper i en time og føler deg dårlig. # Legge bort telefonen og gjøre noe annet # Se en time til for å bli som dem|Sammenligne deg med alle i klassen også|Slutte å spise med familien # Mange bilder er redigert, og de viser bare ett sekund. Kropp er noe du bruker, ikke noe andre skal bedømme.
+4 # En du ikke kjenner, ber om bilder av deg uten klær. # Ikke svare, og fortelle det til en voksen # Sende ett, så du slipper mer mas|Slette alt og aldri si noe|Skylde på deg selv # Den som spør, har ansvaret. Det er ulovlig å be barn om slike bilder. Ta vare på meldingene, så voksne og politiet kan hjelpe. Alarmtelefonen for barn og unge er 116 111.
+4 # En venn viser deg et bilde av en annen i garderoben. # Si at det må slettes, og fortelle det til en voksen # Sende det videre til én person|Late som du ikke har sett det|Ta et eget bilde i garderoben # Å dele slike bilder er ulovlig, også når man bare sender det videre. Den som er på bildet, har ikke gjort noe galt.
+5 # Vennene dine sier at alle på din alder må ha vært kjæreste med noen. # Si at folk er klare til ulik tid # Bli kjæreste med første og beste|Lyge om at du har kjæreste|Slutte å være med dem for godt # Tempoet er ditt eget. Mange bryr seg ikke om kjærester på mange år, og det er helt fint.
+5 # Du merker at du har blitt mye tristere de siste ukene. # Fortelle det til en voksen eller helsesykepleier # Vente til det går over av seg selv|Skjule det så ingen blir bekymret|Bare være ute med venner hele tiden # Å være trist noen dager er vanlig. Er det tungt i ukevis, fins det hjelp, og det virker bedre jo tidligere du får den.`).map(([n, h, s, f, l]) => ({ n: +n, h, s, f: D(f), l }));
+const situQ = (r, n) => { const x = r.av(SITU.filter(y => Math.abs(y.n - n) < 2)); return { type: "valg", sp: `${x.h}\n\nHva er et godt valg?`, svar: x.s, feil: x.f, losning: x.l, hint: "Hvordan ville du at andre skulle gjort det mot deg?" }; };
+/* Hva er vanlig, og hva bør man få hjelp med? */
+const VANH = R(`1 # Stemmen sprekker midt i en setning # 0
+1 # Buksene er blitt for korte på noen måneder # 0
+1 # Du svetter mer enn før # 0
+2 # Brystet er ømt på én side først # 0
+2 # Mensen kommer uregelmessig det første året # 0
+2 # Humøret skifter på en ettermiddag # 0
+3 # Du er trøtt sent på kvelden, men ikke tidlig # 0
+3 # Den ene i vennegjengen har vokst mye, den andre ikke # 0
+3 # Hår på nye steder kommer i ulik rekkefølge # 0
+2 # Magesmertene under mens er så sterke at du ikke kan gå på skolen # 1
+2 # Noen presser deg til å gjøre noe du ikke vil # 1
+3 # Du har vært trist hver dag i en måned # 1
+3 # Det har gått et helt år uten at mensen kom, etter at den hadde begynt # 1
+3 # Noen vil ha bilder av deg uten klær # 1
+4 # Du får ikke til å sove selv om du er sliten, uke etter uke # 1
+4 # Noen lover deg noe hvis du ikke forteller det til noen # 1
+4 # Du synes kroppen din er så feil at du ikke vil spise med andre # 1`).map(([n, t, k]) => ({ n: +n, t, k: +k }));
+const vanhQ = (r, n) => { const l = VANH.filter(x => x.n <= n + 1), a = r.trekk(l.filter(x => !x.k), 3), b = r.trekk(l.filter(x => x.k), 2); if (b.length < 2) return situQ(r, n); return { type: "sorter", sp: "Hva er vanlig i puberteten, og hva bør du snakke med en voksen om?", kurver: ["Vanlig, ofte uten hjelp", "Fortell det til en voksen"], ting: r.bland([...a, ...b]).map(x => [x.t, x.k]), losning: b.map(x => `**${x.t}:** Her er det lurt å få hjelp. Du kan spørre foreldre, en lærer, helsesykepleier eller lege.`).join("\n") + "\nDet andre er helt vanlig, men du kan alltid spørre om det også.", hint: "Er det farlig, gjør det vondt lenge, eller er det noen som presser deg?" }; };
+/* Kalender: mensen */
+const kalQ = (r, n) => { const s = r.hel(1, 12), l = r.av([26, 27, 28, 29, 30]), m = r.av([0, 2, 4, 6, 7, 9]), d = s + l, dm = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m], sv = d > dm ? d - dm : d, mn = MND7[d > dm ? (m + 1) % 12 : m]; return { type: "tall", sp: `En som har mens, noterer i kalenderen. Første dag var **${s}. ${MND7[m]}**, og denne gangen gikk det **${l} dager** til neste gang.\n\nHvilken dato i ${mn} begynte den igjen?`, svar: sv, enhet: `. ${mn}`, losning: `Tell ${l} dager fram fra ${s}. ${MND7[m]}. $${s}+${l}=${d}$${d > dm ? `, og ${MND7[m]} har ${dm} dager, så $${d}-${dm}=${sv}$` : ""}. De første årene er det helt vanlig at det går ulikt lang tid mellom hver gang.`, hint: `${stor1(MND7[m])} har ${dm} dager.` }; };
+const D7Q = [
+  { n: [1, 5], hva: "Fire tenkte elever skrev opp når de begynte å vokse ekstra fort, og hvor høye de ble som voksne.", x: ["Elev", ""], y: ["Startet å vokse fort", "år"], xs: ["Amal", "Bo", "Celine", "Daniel"], ys: [9, 13, 11, 15], vis: "tabell", ut: false, regn: false, q: `1 # Hvem begynte først? # Amal # Bo|Celine|Daniel # Amal var ni år. Det er innenfor det som er vanlig.
+2 # Hva viser tallene om tempo? # Alle har sitt eget tempo # Alle begynner når de er tolv|Den som starter først, er sunnest|Gutter begynner alltid først # Forskjellen mellom den første og den siste er seks år, og alle er friske.
+3 # Hvem av dem blir høyest som voksen? # Det kan vi ikke vite av tallene # Amal, for hun begynte først|Daniel, for han begynte sist|Bo, for tretten er midt i # Tidspunktet sier lite om hvor høy du blir. Det meste kommer fra genene.
+4 # Daniel er lei seg for at han er kortere enn vennene. Hva kan en god venn si? # At det kommer senere for noen # At han må trene mer|At han ikke får være med på laget|At han burde vært eldre # Klassen kan ha seks års forskjell i kroppen, selv om alle er like gamle.` },
+  { n: [2, 5], hva: "Kroppens døgnrytme forskyver seg i puberteten. Her er en forenklet tabell over når man blir naturlig trøtt.", x: ["Alder", "år"], y: ["Trøtt", "klokka"], xs: [10, 13, 16, 20], ys: [21, 22, 23, 22], vis: "tabell", ut: false, regn: false, q: `2 # Hva skjer fra 10 til 16 år? # Man blir trøtt senere # Man blir trøtt tidligere|Man trenger ikke lenger søvn|Man våkner tidligere av seg selv # Hormonet som gjør deg trøtt, kommer senere på kvelden.
+4 # Skolen begynner likevel klokka åtte. Hva er konsekvensen? # Mange får for lite søvn # Kroppen slutter å vokse|Skolen blir lengre om kvelden|Man blir trøtt klokka åtte # Skru ned skjerm og lys den siste timen. Det gjør det lettere å sovne.
+5 # Hvorfor er det ikke bare «latskap» å slite med å komme seg opp? # Kroppen har stilt klokka seinere # Skoletimene er for lange|Lærerne snakker for lavt|Vekkerklokker virker ikke på ungdom # Å være sliten om morgenen har en forklaring. Men faste leggetider hjelper likevel.` }
+];
+Object.assign(FIG, {
+  tempo: () => F.flyt(["Hjernen sender en beskjed", "Hypofysen sender ut hormoner", "Eggstokker eller testikler lager flere hormoner", "Kroppen og humøret endrer seg"], { farger: ["bla", "lilla", "oransje", "gronn"] }), kropB: () => F.bilde("pubertet", { utforsk: true }), hjernP: () => F.bilde("hjernekart", { navn: ["planer"], utforsk: true }), folB: () => F.bilde("folelser", { navn: true }),
+  hjelpT: () => F.tabell([["Hvor", "Hva du kan få"], ["Helsesykepleier på skolen", "Svar og en trygg samtale"], ["Legen", "Undersøkelse og behandling"], ["Alarmtelefonen 116 111", "Hjelp hele døgnet når noe er galt"], ["En voksen du stoler på", "Noen å dele det med"]])
+});
+lag({
+  id: "nf7-puberteten", kap: "Kroppen", navn: "Puberteten og livet ditt", ikon: "💬", om: "Kroppen, hjernen og følelsene endrer seg, og du får flere valg.",
+  forklar: () => [
+    { t: "Om noen år er kroppen din voksen. Du har kanskje merket det allerede, kanskje ikke. Begge deler er vanlig. Puberteten starter ofte mellom 8 og 14 år, og den varer i flere år. Alle voksne du kjenner, har vært gjennom den." },
+    { t: "Det begynner i hjernen. En liten kjertel, hypofysen, sender ut hormoner. De får eggstokkene eller testiklene til å lage flere hormoner. Derfor skjer det så mange ting på en gang, og derfor er det ikke noe du kan styre med viljen.", f: FIG.tempo() },
+    { t: "Kroppen vokser fort, det kommer hår på nye steder, stemmen kan bli dypere, og mange får kviser og svetter mer. Eggstokkene begynner å modne egg, og testiklene lager sædceller. Kroppen gjør seg klar til å kunne få barn en gang langt fram i tid.", f: FIG.kropB() },
+    { t: "Hjernen bygges om også. Den delen som kjenner følelser, er tidlig ute. Den delen foran, som planlegger og bremser, blir ferdig sist, ikke før i tjueårene. Det er en grunn til at ting kan føles store, og at det er lurt å telle til ti.", f: FIG.hjernP() },
+    { t: "Følelsene kan skifte på en ettermiddag. Du kan bli flau for ting du ikke brydde deg om før, eller bli veldig opptatt av hva vennene mener. Det er ikke deg det er noe galt med. Det er vanlig at kroppen går foran hodet en stund.", f: FIG.folB() },
+    { t: "Mange blir **forelsket** for første gang: i en gutt, en jente, begge deler, eller ikke i noen ennå. **Seksualitet** handler om følelser, tiltrekning, nærhet og hvem man er. Den er din egen, og tempoet er ditt. Ingen kan bestemme hva du skal føle." },
+    { t: "**Grensene dine gjelder alltid.** Du kan si nei når som helst, også hvis du sa ja før. Ingen har lov til å ta på deg eller be om bilder av kroppen din når du ikke vil. Skjer det likevel, er det **aldri din skyld**." },
+    { t: "Du trenger ikke finne ut av alt alene. Spør en voksen du stoler på, helsesykepleier eller legen. Er noe galt, kan du ringe Alarmtelefonen, 116 111. Det er gratis, og noen svarer hele døgnet.\n\n**Husk:** alle kropper har sitt eget tempo, følelsene er normale, og du bestemmer over din egen kropp.", f: FIG.hjelpT() }
+  ],
+  Q: `1 # Hva setter i gang puberteten? # hormoner # vitaminer|vann|solen # Hjernen sender beskjeden, og hormonene frakter den rundt med blodet.
+1 # Når begynner puberteten? # Det varierer mye fra person til person # Alle begynner den dagen de fyller tolv|Bare når man begynner på ungdomsskolen|Når foreldrene bestemmer det # Noen merker det som åtteåringer, andre når de er fjorten.
+1 # Hvem på skolen kan man spørre om alt om kroppen? # helsesykepleier # rektoren|vaktmesteren|den som er eldst i klassen # Helsesykepleier har taushetsplikt, men kan hente hjelp hvis noen er i fare.
+1 # Hvorfor får mange kviser? # Huden lager mer fett enn før # De spiser for lite grønnsaker|De har ikke tenkt på håndvask|De har sovet for mye # Talgkjertlene blir ekstra aktive. Skånsom vask hjelper, og helsesykepleier kan gi råd.
+2 # Hva er **samtykke**? # et ja som er ekte og frivillig # et ja man må si av høflighet|et ja som varer for alltid|et ja som andre gir for deg # Du kan si ja i dag og nei i morgen. Stillhet eller en trekning på skuldrene er ikke et ja.
+2 # Hvilken del av hjernen blir **sist** ferdig? # den som planlegger og bremser # den som styrer synet|den som får hjertet til å slå|den som husker ansikter # Den ligger foran, bak pannen, og bygges om til langt opp i tjueårene.
+2 # Hva betyr **taushetsplikt**? # Den voksne kan ikke fortelle det videre til hvem som helst # Du må aldri fortelle det til noen|Den voksne må fortelle det til hele klassen|Du får ikke spørre igjen # Er noen i fare, må den voksne hente mer hjelp. Det gjelder for å passe på deg.
+2 # Hva skjer i **eggstokkene** når puberteten er i gang? # Egg modnes, og hormonene endrer seg # De slutter å virke|De blir borte|De flytter seg til halsen # Mens begynner som regel et par år etter at puberteten startet.
+3 # Hvorfor blir noen mer flaue i puberteten? # Hjernen er mer opptatt av hva andre mener # Man får rødere kinn av hormonene|Man glemmer hvem man er|Alle ser på deg hele tiden # Hjernen er i en fase der venner blir ekstra viktige. Det går seg til.
+3 # Hvorfor får noen lyst til å ta sjanser i puberteten? # Belønning kjennes sterkere, mens bremsen er på gang # Hjernen har glemt at noe er farlig|Hormonene gjør deg usårlig|Man vet ikke at det finnes regler # Derfor kan det være lurt å bestemme seg på forhånd: Hva gjør jeg hvis noen utfordrer meg?
+3 # Hvorfor trenger kroppen ekstra mye søvn nå? # Kroppen og hjernen bygger om om natta # Da slipper man å gjøre lekser|Da slutter håret å vokse|Da blir man høyere enn alle andre # Mange på denne alderen trenger ni timer eller mer. Lys og skjerm sent på kvelden forsinker kroppsklokka.
+3 # Hva betyr **seksualitet**? # hvem og hva man blir tiltrukket av # hvor mange kjærester man har hatt|hvilket kjønn vennene har|hvor voksen man ser ut # Den kan endre seg og ta tid å finne ut av. Den er din egen.
+4 # En du har betalt med spillpenger ber om et bilde av deg uten klær. Hva er riktig? # Det er ulovlig å be om det, og du skal få hjelp # Du må sende det, siden du skylder noe|Det er greit fordi det er på et spill|Du må ordne det helt alene # Ingen avtale kan gjøre dette greit. Fortell det til en voksen, og ta vare på meldingene. Alarmtelefonen er 116 111.
+4 # Hva er den beste grunnen til å snakke med noen når noe føles tungt? # Andre kan se løsninger du ikke ser selv # Da slipper du å gjøre lekser|Da blir alle andre like triste|Da slutter puberteten fortere # Å fortelle noe høyt gjør det mindre. Ofte er det flere som har det på samme måte.
+4 # Hvordan kan sosiale medier påvirke bildet av kroppen? # Bildene er valgt ut og ofte redigert # Alle der ser ut som i virkeligheten|Bildene gjør kroppen sterkere|Man blir høyere av å se på dem # Når alle bildene er perfekte, tror hjernen at perfekt er vanlig. Følg heller folk som viser hverdagen.
+4 # En venn forteller deg at noen har gjort noe galt mot henne. Hva er det viktigste å si? # «Jeg tror på deg, og vi forteller det til en voksen.» # «Er du sikker på at det var så ille?»|«Vi lover å ikke fortelle det til noen.»|«Det var dumt at du gikk dit.» # Ikke lov å holde det hemmelig. Noen ting trenger voksne som kan gjøre noe.
+5 # Hvorfor er det forskjell på å føle noe og å gjøre noe? # Du kan ikke velge følelsen, men du kan velge handlingen # Følelser er bare for voksne|Handlinger betyr ingenting|Følelsen bestemmer alltid handlingen # Derfor er det mulig å være sint uten å slå, og forelsket uten å presse noen.
+5 # En ny studie sier at ungdom trenger mer søvn enn voksne. En i klassen sier: «Da skal vi begynne skolen klokka ti!» Hva er en god måte å svare på? # Det kan være et argument, men det må veies mot andre hensyn # Da må skolen alltid begynne klokka ti|Da er studien sikkert feil|Da skal alle sove på skolen # Foreldrenes jobb, bussruter og fritid er også hensyn. Politiske valg kan bygge på forskning, men de gjør ikke valget av seg selv.
+5 # Hvorfor er det lurt å lære om puberteten **før** alt har skjedd? # Da blir det mindre skummelt når det skjer # Da kan man hoppe over den|Da vokser man fortere|Da slipper man å få kviser # Å vite hva som kommer, gjør at man kan være stolt av kroppen i stedet for å bli redd.
+5 # Hva er forskjellen på en **hemmelighet** som er fin, og en som ikke er det? # Den fine kan komme fram, den andre skal gjøre deg stille # Den fine er alltid skrevet ned|Den andre handler alltid om gaver|Det er ingen forskjell # En overraskelse til bursdag er fin. Blir du bedt om å holde på noe som gjør deg redd eller trist, skal du alltid fortelle det.`,
+  P: `1 # Alle kropper har sitt eget tempo. # Alle kommer i puberteten på nøyaktig samme alder.
+1 # Man kan spørre helsesykepleier om alt som handler om kroppen. # Man må klare alt om kroppen helt alene.
+2 # Man kan ombestemme seg, også etter at man har sagt ja. # Har man først sagt ja, må man gjøre det.
+2 # Hjernen bygges om i mange år. # Hjernen er helt ferdig når man fyller tolv.
+3 # Det er forbudt å dele bilder av barn uten klær. # Man kan dele bilder av andre hvis man har fått dem selv.
+3 # Noen forelsker seg i gutter, noen i jenter og noen i begge. # Alle må forelske seg i det motsatte kjønnet.
+4 # Å være trist lenge er en grunn til å be om hjelp. # Er man trist, må man bare vente til det går over.
+4 # Følelser kan man ikke velge, men handlinger kan man velge. # Når man er sint, har man ikke noe valg.
+5 # Skjer det noe galt med noen, er det ikke deres skyld. # Skjer det noe galt med noen, har de som regel gjort noe dumt først.`,
+  B: `1 # pubertet # årene da kroppen blir voksen
+1 # hormon # kjemisk beskjed som fraktes med blodet
+2 # hypofysen # kjertelen i hjernen som starter det hele
+2 # menstruasjon # laget i livmoren kommer ut som litt blod
+2 # samtykke # et ekte og frivillig ja
+3 # grense # det du bestemmer om din egen kropp
+3 # taushetsplikt # å ikke kunne fortelle det videre
+3 # seksualitet # følelser, nærhet og hvem man liker
+4 # overgrep # når noen bruker makt over kroppen din
+4 # identitet # hvem du opplever at du er`,
+  K: `1 # Hvordan starter puberteten? # Hjernen sender en beskjed|Hypofysen sender ut hormoner|Eggstokker eller testikler lager hormoner|Kroppen endrer seg # Hormonene følger blodet rundt i hele kroppen.
+3 # En du ikke kjenner, ber om et bilde uten klær. Hva gjør du? # Ikke send noe|Ta vare på meldingen|Fortell det til en voksen|Få hjelp til å melde fra # Du har ikke gjort noe galt. Den som spurte, har ansvaret. Du kan også ringe 116 111.`,
+  Y: `1 # Puberteten starter når hjernen sender ut [hormoner|vitaminer|søvn]. Alle har sitt eget [tempo|rom].
+2 # Du kan [alltid|aldri] si nei, også om du sa ja før. Et ekte ja er [frivillig|stille].
+3 # Den delen av hjernen som [planlegger|ser|hører], blir ferdig sist. Da er man [over tjue|tolv|åtte] år.
+4 # Følelsen kan du ikke [velge|kjenne], men handlingen kan du [velge|unngå å tenke på].`,
+  S: [{ n: [1, 5], sp: "Er dette trygt å dele med en venn, eller bør en voksen også få vite det?", k: ["Greit å dele med en venn", "Fortell det også til en voksen"], hint: "Er noen redd, i fare eller presset?", t: `0 # At du liker noen i parallellklassen
+0 # At du har fått din første kvise
+0 # At du synes det er teit å dusje i fellesgarderoben
+0 # At du ikke vil ha klem lenger
+1 # At noen har rørt deg slik du ikke ville
+1 # At noen truer deg på nettet
+1 # At du har vært trist i mange uker
+1 # At noen ber deg holde noe hemmelig som gjør deg redd
+1 # At noen har delt bilder av en du kjenner` }],
+  V: { Q: 4, S: 1.6 },
+  X: [[2.4, 1, 5, situQ], [1.8, 1, 5, vanhQ], [.8, 2, 4, kalQ], [1.6, 1, 5, dataQ(D7Q)]]
 });
 }

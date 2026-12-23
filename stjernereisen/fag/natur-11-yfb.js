@@ -978,7 +978,7 @@ const emul = ({ navn = true, spor = -1 } = {}) => {
   const m = [[40, 34], [160, 90], [280, 34], [280, 146]], til = [null, null, [215, 57], [197, 109]];
   m.forEach((a, i) => { if (til[i]) ut += F.linje(a[0], a[1], til[i][0], til[i][1], { b: 1.6 }); });
   m.forEach((a, i) => { ut += `<circle cx="${a[0]}" cy="${a[1]}" r="12" fill="${i === spor ? "#ff8a5c" : "#fff"}" stroke="#1d1a2f" stroke-width="1.5"/><text x="${a[0]}" y="${a[1] + 5}" font-size="15" font-weight="800" text-anchor="middle" fill="#1d1a2f">${i === spor ? "?" : i + 1}</text>`; });
-  if (navn) EMUL.forEach((v, i) => { ut += F.tx(i % 2 ? 130 : 14, 198 + (i >> 1) * 20, `${i + 1} ${v[0]}`, { s: 14, a: "start" }); });
+  if (navn) EMUL.forEach((v, i) => { ut += F.tx(i % 2 ? 166 : 14, 198 + (i >> 1) * 20, `${i + 1} ${v[0]}`, { s: 14, a: "start" }); });
   return F.svg(320, navn ? 228 : 180, ut, { alt: "En dråpe i vann med mange små molekyler rundt. Hvert molekyl har et hode ute i vannet og en hale inne i dråpen" + (navn ? ": " + EMUL.map(v => v[0]).join(", ") : ""), maks: 420 });
 };
 const PROG7 = "Helse- og oppvekstfag, frisør, blomster, interiør og eksponeringsdesign, og restaurant- og matfag.";
@@ -993,7 +993,7 @@ yf({
     { t: "**Såpe** virker fordi den består av **tensider**. Hvert molekyl har et hode som liker vann, og en hale som liker fett. Halene går inn i fettdråpen, og da kan vannet skylle den bort. Det samme skjer i majones, der stoffer i eggeplommen holder oljedråpene fra hverandre. En slik blanding heter en **emulsjon**.", f: emul() },
     { t: "**Proteiner** er lange kjeder som er foldet. Varme, syre eller alkohol kan ødelegge foldingen. Det heter **denaturering**. Da blir egget fast, og kjøttet endrer farge. Alkoholen i håndsprit gjør det samme med proteinene i mikrobene. Trykk på nivåene.", f: F.bilde("proteinstruktur", { utforsk: true }) },
     { t: "**Hår** er laget av proteinet keratin. Kjedene holdes sammen av hydrogenbindinger, som brytes av vann og varme, og av sterke **svovelbroer**. Derfor varer en føn til neste vask, mens en permanent varer lenge: Den bryter svovelbroene og bygger dem opp igjen i ny form.", f: F.flyt(["Permanentvæska bryter svovelbroer", "Håret formes på spoler", "Fikseringen lager nye svovelbroer", "Håret beholder formen"], { d: 0 }) },
-    { t: "**Enzymer** er proteiner som får reaksjoner til å gå fortere. De finnes i mel, kjøtt, frukt og i kroppen. Prøv modellen: Litt varme gir fart, men for mye varme ødelegger enzymet. Derfor stivner ikke gelatin med rå ananas, for enzymene der bryter ned proteinet.", f: F.sim("enzymfart", { temp: 20, ph: 7, enzym: "amylase" }) },
+    { t: "**Enzymer** er proteiner som får reaksjoner til å gå fortere. De finnes i mel, kjøtt, frukt og i kroppen. Prøv modellen: Litt varme gir fart, men for mye varme ødelegger enzymet. Rå ananas har enzymer som bryter ned protein, så gelatin stivner ikke med den. Med hermetisk ananas går det bra.", f: F.sim("enzymfart", { temp: 20, ph: 7, enzym: "amylase" }) },
     { t: "**Bruning** skjer når proteiner og sukker reagerer ved høy temperatur, ofte over 140 °C. Det gir farge og smak på brød og stekt kjøtt. Vannet må bort først, derfor tørker vi av kjøttet før steking. Blir det svart, er det brent, og da dannes det stoffer du ikke bør spise mye av." },
     { t: "**Snittblomster** lever fortsatt. Et rent, skrått snitt gir vannet vei inn. Blader under vann råtner, og bakterier tetter stilken. Moden frukt gir fra seg gassen **eten** (etylen), som får blomster til å visne fortere. Derfor bør roser ikke stå ved fruktfatet." }
   ],
@@ -1088,7 +1088,7 @@ yf({
     { t: "**Huden** er litt sur, omtrent pH 5. Det holder hudbarrieren sterk og gir dårligere forhold for mange bakterier. Vanlig fast såpe er basisk og tørker huden når du vasker deg ofte. Derfor finnes det milde såper med lavere pH, og derfor er håndkrem en del av jobben." },
     { t: "**Hår** har også lav pH, rundt 4,5–5,5. Basiske produkter får det ytterste laget til å svelle og åpne seg, så farge eller permanentvæske kommer inn. Sure produkter får laget til å legge seg, så håret kjennes glatt." },
     { t: "I **rengjøring** velger du etter skitten. Kalk, rust og urinstein løses av **sure** midler. Fett og brent mat løses av **basiske** midler. Prøv indikatoren, som skifter farge med pH.", f: F.sim("indikator", { ph: 7, ind: "universal" }) },
-    { t: "**Bland aldri rengjøringsmidler.** Klorholdig middel sammen med syre gir giftig klorgass. Klor sammen med salmiakk gir også giftige gasser. Skjer det likevel: Gå ut i frisk luft, og ring Giftinformasjonen på 22 59 13 00. Ved pustevansker ringer du 113.", f: F.fare("etsende", { b: 120, alt: "Faremerke som viser væske som renner på en hånd og et metallstykke" }) },
+    { t: "**Bland aldri rengjøringsmidler.** Klorholdig middel sammen med syre gir giftig klorgass. Klor sammen med salmiakk gir også giftige gasser. Skjer det likevel: Gå ut i frisk luft, og ring Giftinformasjonen på 22 59 13 00. Ved pustevansker ringer du 113.", f: F.fare("etsende", { b: 120, alt: "Faremerke som viser væske som renner på en hånd og et metallstykke" }) },
     { t: "**Både** sterke syrer og sterke baser etser. Baser er ekstra farlige for øynene, for de trenger fort inn. Skyll straks med lunkent vann: hud i minst 20 minutter, øyne i minst 15–20 minutter og på vei til lege. Bruk hansker og vernebriller når databladet sier det." },
     { t: "I **mat** gir syre smak og holdbarhet. Under pH 4,6 kan ikke botulismebakterien vokse og lage gift. Derfor er sylteagurk trygg lenger enn grønnsaker i olje. I baking reagerer natron med syre, for eksempel surmelk, og lager CO₂ som hever.", f: F.bilde("bakepulver", { utforsk: true }) }
   ],
@@ -1158,7 +1158,7 @@ yf({
 0 # Urinstein i et toalett
 0 # Belegg i vannkokeren
 1 # Daglig vask av marmorgulv
-1 # Vask av hud som er tørr
+1 # Vask av benkeplate i kalkstein
 2 # Fett på en stekeplate
 2 # Fettbelegg i avtrekksvifta
 2 # Innbrent mat i en gryte` }],

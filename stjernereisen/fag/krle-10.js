@@ -787,7 +787,7 @@ Hva er den egentlige uenigheten mellom troende og humanister her? # Hva moralen 
   Q: `1 # Hva er kjernen i livssynshumanismen? # At mennesket har verdi og ansvar # At naturen er styrt av mange guder|At livet er bestemt av stjernene|At mennesket fødes på ny # Humanister mener at vi selv må finne ut hva som er rett, uten hjelp fra noen gud. # b:livssyn?menneske
 1 # Hva er en **navnefest**? # En humanistisk fest for et nytt barn # En fest når man får nytt pass|En kristen fest med vann og faddere|En feiring av kongens navnedag # Familien ønsker barnet velkommen uten at det døpes. # Hvem står i midten på bildet? # b:navnefest
 1 # Hva er **fornuft**? # Å tenke klart og bygge på grunner # Å gjøre det samme som alle andre|Å følge det første du føler|Å huske mange fakta utenat # Humanister mener at fornuften er et viktig redskap for å finne ut hva som er rett.
-1 # Hvem begynte Human-Etisk Forbund i Norge? # Kristian Horn og andre # Martin Luther og kongen|Protagoras og Epikur|Ingrid Bjerkås og kirken # Horn var biolog og professor. Organisasjonen ble stiftet i 1956.
+1 # Hvem begynte Human-Etisk Forbund i Norge? # Kristian Horn og andre # Martin Luther og kongen|Protagoras og Epikur|Ingrid Bjerkås og kirken # Horn var biolog. Organisasjonen ble stiftet i 1956.
 1 # Hva har humanistisk konfirmasjon og kirkelig konfirmasjon felles? # Begge markerer veien mot å bli voksen # Begge begynner med dåp i kirken|Begge er påbudt for alle i 9. klasse|Begge ledes av en prest # Innholdet er forskjellig, men begge har kurs og en høytidelig seremoni.
 1 # Hva betyr det at Den gylne regel er **gjensidig**? # Den gjelder begge veier # Den er skrevet to ganger|Den gjelder bare mellom venner|Den er laget av to personer # Du skal behandle andre slik du selv vil bli behandlet. Humanister bruker den ofte.
 2 # Hvorfor er «ateist» ikke nok til å beskrive et livssyn? # Det sier bare hva man ikke tror på # Det er et ord som bare forskere bruker|Det betyr at man tror på alle guder|Det er bare en midlertidig fase # Et livssyn handler også om verdier, mening og hva et menneske er.
@@ -823,5 +823,137 @@ må begrunne påstanden # bevisbyrde # autonomi|dogme|misjon
 bestemme selv # autonomi # dogme|kanon|askese
 like mye verdt # menneskeverd # skjebne|misjon|sekularisme
 Sisyfos og steinen # Camus # Kant|Mill|Horn`
+});
+/* ============================== RELIGIØST MANGFOLD UTENFOR SAMFUNNENE ============================== */
+Object.assign(FIG, {
+  lappe: () => F.tabell([["Mari, 34 år", ""], ["medlem i", "Den norske kirke, men går bare dit i julen"], ["gjør hver morgen", "ti minutter meditasjon"], ["har på hylla", "en liten Buddha og et bilde av bestemor"], ["tror", "at «alt henger sammen»"], ["har gått", "pilegrimsleden til Nidaros"]]),
+  trebiter: () => F.tabell([["", "Medlem", "Ikke medlem"], ["Tror", "Aktiv i en menighet", "«Tror på min egen måte»"], ["Tror ikke", "Medlem av tradisjon", "Verken tro eller tilhørighet"]]),
+  annonse: () => F.kilde("KRYSTALLEN SOM FJERNER ALL SMERTE! Leger vil ikke at du skal vite dette. Bare 1 499 kr. Kast tablettene!", { slag: "Annonse på nettet", tenkt: true }),
+  vanlig: () => F.tabell([["Praksis", "Religiøs bakgrunn", "Bruk i dag"], ["yoga", "hinduisme", "trening, ro eller religion"], ["mindfulness", "buddhisme", "trening av oppmerksomhet"], ["pilegrimsvandring", "blant annet kristendom og islam", "tro, natur eller ettertanke"], ["lystenning", "mange religioner", "minne og trøst, også uten tro"]]),
+  minnested: () => F.kilde("Ved broen ligger blomster, lys, en fotballskjorte og små lapper. På en står det: «Vi ses igjen.» På en annen: «Takk for alt du var.»", { slag: "Beskrivelse av et minnested", tenkt: true }),
+  spekter: () => F.flyt(["Fast religionssamfunn med prester, regler og medlemsliste", "Løst nettverk med kurs, messer og nettgrupper", "Den enkelte, som setter sammen sin egen tro"], { fokus: null })
+});
+tiende({
+  id: "kr10-praksis", navn: "Tro utenfor kirker og templer", ikon: "🕯️", om: "Religiøst mangfold og praksis utenfor de etablerte religionssamfunnene.",
+  forklar: () => [
+    { t: "Mari er medlem i kirken, mediterer hver morgen, har en Buddha på hylla og har gått pilegrimsleden til Nidaros. Hvilken religion har hun? Spørsmålet er vanskelig, og det er nettopp poenget. Mye religion finnes **utenfor** kirker, moskeer og templer, og mange blander.", f: FIG.lappe() },
+    { t: "Det hjelper å skille mellom **tro** og **tilhørighet**. Noen tror uten å høre til noe sted. Andre er medlemmer uten å tro. I 2020 sa 47 prosent av dem over 16 år i Norge at de tilhører en religion eller et livssyn (SSB). Samtidig var langt flere medlem et sted. Tall over medlemmer forteller altså ikke alt om tro.", f: FIG.trebiter() },
+    { t: "Praksiser kan **vandre**. Yoga har røtter i hinduismen og mindfulness i buddhismen. I Norge bruker mange dem uten religiøst innhold. Noen hinduer og buddhister synes det er fint at flere får glede av dem. Andre mener at noe viktig går tapt når bakgrunnen blir borte.", f: FIG.vanlig() },
+    { t: "**Nyreligiøsitet** er en samlebetegnelse på religiøse strømninger fra de siste hundre årene eller så. Noen er organisert, som *moderne åsatro*: Åsatrufellesskapet Bifrost ble godkjent som trossamfunn i Norge i 1996. Andre er løse nettverk, med healing, astrologi og kurs. Her finnes det sjelden én lære eller én leder.", f: F.bilde("norron", { utforsk: true }) },
+    { t: "**Folkereligiøsitet** er det folk gjør i hverdagen, uansett hva de lærde sier: et husalter, et smykke mot det onde øyet, lys på en grav, mat til de døde. Det finnes innenfor alle religioner. Noen ledere er skeptiske til slike skikker, andre ser dem som en naturlig del av troen. Også mennesker uten tro lager ritualer når noe stort skjer.", f: F.bilde("begravelse", { utforsk: true }) },
+    { t: "Vær nysgjerrig og kritisk på én gang. De fleste som søker, finner noe som er godt for dem. Men noen utnytter folk som har det vanskelig. Varselstegn er løfter om å bli kvitt alvorlig sykdom, press om penger, krav om å kutte kontakt med familien, og at spørsmål ikke er lov. Er du syk, trenger du helsehjelp. Er du bekymret for noen, kan du ringe *116 111* hele døgnet.", f: FIG.annonse() },
+    { t: "**Husk** til eksamen: Spør *hva folk gjør*, *hva det betyr for dem*, og *hvor det kommer fra*. Bruk ord som nyreligiøsitet, folkereligiøsitet, synkretisme og sekularisering, og unngå ord som «overtro» og «sekt», som dømmer før du har forklart." }
+  ],
+  DEL: [{ g: "12", b: "norron", k: "tre aasgard midgard odin froya tor" }],
+  B: `nyreligiøsitet # nyere religiøse strømninger, ofte satt sammen av flere tradisjoner
+folkereligiøsitet # religiøse skikker i hverdagen, uansett hva de lærde sier
+alternativbevegelsen # et løst nettverk rundt healing, åndelighet og kurs
+healing # forsøk på å hjelpe syke med åndelig kraft eller energi
+astrologi # troen på at stjerner og planeter sier noe om mennesker
+pilegrim # en som reiser til et hellig sted
+mindfulness # øvelse i oppmerksomhet, med røtter i buddhismen
+moderne åsatro # nyreligiøs bevegelse som bygger på de norrøne gudene
+wicca # moderne hekse- og naturreligion fra England på 1950-tallet
+husalter # et sted i hjemmet for bønn og offergaver
+åndelig # opptatt av noe større, uten nødvendigvis å ha en religion
+spiritisme # forsøk på å få kontakt med de døde`,
+  T: [{ sp: "Hvor finner vi denne praksisen?", kurver: ["Innenfor et etablert religionssamfunn", "Utenfor"], hva: ["foregår i et etablert religionssamfunn", "foregår utenfor de etablerte religionssamfunnene"], vekt: 3, hint: "Finnes det en menighet, en leder og faste former rundt det som skjer?", ting: `0 # En imam leder fredagsbønnen i en moské. # Moskeen er et organisert samfunn
+0 # En prest døper et barn i en menighet. # Dåpen er en fast del av kirkens liv
+0 # En rabbiner underviser i Toraen i synagogen. # Undervisningen er knyttet til synagogen
+0 # Munker tar imot mat fra naboene i et buddhistisk tempel. # Tempelet er et organisert samfunn
+0 # Nonner ber sammen sju ganger i døgnet. # De følger klosterets faste regler
+1 # Noen legger seg med en krystall under puten for å sove bedre. # Personen har laget sin egen praksis
+1 # Venner tenner lys på stranden for en som er død. # Ritualet er laget av vennene selv
+1 # En kvinne mediterer hjemme etter en video. # Hun er ikke med i noen gruppe
+1 # En mann leser horoskopet før han bestemmer seg. # Astrologi har ikke noe medlemskap
+1 # To venner går en gammel pilegrimsled for å tenke på livet. # De går uten å høre til en kirke
+1 # En familie setter fram grøt til nissen. # Det er en gammel folkelig skikk # 2
+1 # En nettgruppe deler råd om drømmetydning. # Gruppen har ingen felles lære # 2` },
+  { sp: "Hvilken betydning ser handlingen ut til å ha **for personen**?", kurver: ["Religiøs", "Ikke-religiøs"], hva: ["har religiøs betydning for personen", "har ikke religiøs betydning for personen"], fra: 2, vekt: 3.2, hint: "Se på begrunnelsen personen selv gir, ikke bare på hva hun gjør.", ting: `0 # «Når jeg gjør yoga, forener jeg meg med det guddommelige.» # Yoga er her en vei til Gud
+0 # «Jeg tenner lys fordi Maria hører bønnene mine.» # Bønnen er rettet mot Maria
+0 # «Jeg går til Nidaros for å be ved graven til Hellig-Olav.» # Målet er bønn ved et hellig sted
+0 # «Amulettet beskytter meg mot onde ånder.» # Troen på ånder er religiøs
+0 # «Meditasjonen skal føre meg nærmere nirvana.» # Nirvana er et buddhistisk mål
+1 # «Yoga gjør at jeg får mindre vondt i ryggen.» # Hun trener for kroppen
+1 # «Jeg tenner lys fordi det blir koselig når det er mørkt.» # Han vil ha stemning
+1 # «Jeg gikk pilegrimsleden for å slå rekorden til broren min.» # Han hadde et sportslig mål
+1 # «Smykket med korset er fra Paris, og jeg synes det er fint.» # Hun bruker det som pynt
+1 # «Mindfulness hjelper meg å bli rolig før prøver.» # Hun øver på konsentrasjon
+1 # «Vi spiser lutefisk til jul fordi vi alltid har gjort det.» # Det er en familietradisjon` }],
+  S: `1 # Noen tror uten å være medlem i et trossamfunn. # Alle som tror på noe, er medlem i et trossamfunn.
+1 # Yoga har røtter i hinduismen. # Yoga har røtter i vikingtiden.
+2 # Moderne åsatro er registrert som trossamfunn i Norge. # Moderne åsatro er forbudt i Norge.
+2 # Folkereligiøse skikker finnes innenfor alle de store religionene. # Folkereligiøse skikker finnes bare i religioner uten hellige tekster.
+2 # En pilegrimsreise kan ha både religiøse og ikke-religiøse grunner. # Alle som går en pilegrimsled, gjør det av religiøse grunner.
+3 # Samme handling kan ha ulik betydning for ulike personer. # En handling med religiøs opprinnelse er alltid religiøs for den som gjør den.
+3 # Alternativbevegelsen er et nettverk uten felles lære. # Alternativbevegelsen har én hellig bok som alle følger.
+3 # Medlemstall viser ikke hvor mange som tror. # Medlemstall viser nøyaktig hvor mange som tror.
+4 # Sekularisering og ny åndelighet kan skje samtidig. # Når færre går i kirken, blir all åndelighet borte.
+4 # Ordet «overtro» sier ofte mest om den som bruker det. # Ordet «overtro» er et nøytralt fagord i religionsvitenskapen.
+5 # At noe er gammelt, beviser ikke at det virker. # En behandling som er brukt i tusen år, må virke.
+5 # Man kan respektere en person og samtidig etterprøve påstandene hennes. # Å stille spørsmål til en påstand er å krenke troen til den som sier den.`,
+  K: `23 # Mindfulness har reist langt. Sett stegene i rekkefølge. # Buddhistiske munker øver på oppmerksomhet|Lærere tar med øvelsene til Europa og Amerika|Et sykehus i USA lager et kurs uten religiøst innhold|Norske skoler og bedrifter bruker øvelsene # Øvelsene begynte i Asia. # Kurset i USA startet i 1979. Slik ble en religiøs praksis til en metode mot stress.
+45 # Du skal undersøke en praksis du ikke kjenner. Sett stegene i en god rekkefølge. # Beskrive hva folk gjør, uten å dømme|Spørre deltakerne hva det betyr for dem|Finne ut hvor praksisen kommer fra|Vurdere sider som kan drøftes, for eksempel makt og penger # Beskriv først, vurder sist. # Vurderingen blir bedre når du har forstått.`,
+  L: `12 # En som reiser til et hellig sted, er en [pilegrim|munk|agnostiker]. I Norge går mange til [Nidaros|Moster|Røros]. # Hellig-Olav ble gravlagt der domkirken nå står.
+34 # Mari blander yoga, engler og kirkegang. Blandingen kan kalles [synkretisme|monoteisme|misjon]. At færre bruker kirken, men flere søker på egen hånd, viser at religion blir mer [individuell|lovpålagt|felles]. # Den enkelte setter sammen sin egen tro.
+45 # Annonsen sier at krystallen virker på [alt|ingenting|noe], og at leger [skjuler det|støtter det|har målt det]. Det er tegn på en [uholdbar|forsiktig|nøytral] påstand. # Store løfter og en hemmelig motstander er klassiske varselstegn.`,
+  M: `45 # Merk **varselstegnene** i invitasjonen. # Vi møtes hver tirsdag i et lyst lokale.|*Her får du svar som ingen andre kan gi deg.|*Si opp medisinen din først.|Ta med gode sko.|*Ikke fortell familien om det vi gjør. # Å love svar som ingen andre har, å be folk slutte med medisin og å kreve hemmelighold er tegn på manipulasjon. # Hva kan gjøre at noen mister kontroll over helse, penger eller venner?
+34 # Merk ordene som **dømmer** i stedet for å beskrive. # I går gikk vi på en messe for alternative behandlere. Noen [lurendreiere] solgte [krystaller]. En [naiv] dame fikk [healing] på en [benk]. Andre drev med [tullete] [kortlesing]. # Lurendreiere, naiv og tullete er skribentens dom. En god beskrivelse lar leseren vurdere selv. # Hvilke ord ville deltakerne selv ikke ha brukt?`,
+  P: [{ g: "2345", tittel: "Minnestedet ved broen", fig: "minnested", tekst: `Dagen etter ulykken lå det blomster ved broen. Så kom lysene, en fotballskjorte og små lapper. Ingen hadde bedt om det, og ingen prest var der. Om kvelden sto ungdommer i ring og sang.
+
+En forsker som studerer slike steder, kaller dem *spontane minnesteder*. De ligner på gamle skikker: å merke stedet der noen døde, å tenne lys, å si noe til den døde. Noen som er der, tror at vennen hører dem. Andre gjør det for å trøste hverandre.
+
+Etter noen uker må kommunen spørre familien: Skal alt ryddes bort? Skal noe stå? «Det er blitt et slags hellig sted», sier en venn. «Selv om jeg ikke vet om jeg tror på noe.»`, sp: `Hvorfor kalles minnestedet **spontant**? # Ingen hadde planlagt eller bestemt det # Det ble ryddet bort samme dag|En prest satte det opp i all hast|Kommunen hadde laget det på forhånd # Folk kom med ting på eget initiativ.
+Hva mener vennen med «et slags hellig sted»? # Stedet er blitt spesielt og må behandles med respekt # Stedet er vigslet av en biskop i kirken|Broen har alltid tilhørt et trossamfunn|Alle som var der, er blitt kristne # Ordet hellig kan også brukes når noe er skilt ut og viktig for en gruppe.
+Hva har minnestedet felles med religiøse ritualer? # Felles handlinger med symboler gir trøst # En hellig bok forklarer hvert steg|Bare medlemmer får være med|Det må gjentas hvert år på samme dato # Lys, sang og fellesskap finnes i mange religioner.
+Hvorfor er minnestedet et godt eksempel på religiøst mangfold? # Folk gjør det samme, men av ulike grunner # Alle på stedet har samme tro|Det viser at tro er blitt borte|Det kommer fra ett bestemt land # Noen tror at vennen hører, andre vil trøste hverandre.` },
+  { g: "45", tittel: "Tilhører yogaen noen?", tekst: `**Leserinnlegg 1:** Yoga er en hellig arv fra India. Når treningssentre selger «ølyoga» og «kattyoga», blir årtusener med visdom til en vits. Lær i det minste bort hvor den kommer fra.
+
+**Leserinnlegg 2:** Yoga har alltid endret seg. Mange av stillingene vi kjenner i dag, ble utviklet på 1900-tallet, og indiske lærere tok den selv med til Vesten for å dele den. Kultur blir ikke mindre av å deles.
+
+**Leserinnlegg 3:** Jeg er kristen og ble usikker da skolen hadde yoga i gymtimen. Læreren forklarte at det var tøyning og pust. Det var greit for meg, men jeg likte at jeg fikk spørre.`, sp: `Hva ønsker skribent 1 mest? # Respekt for opprinnelsen # At yoga skal bli forbudt i Norge|At bare menn skal drive med yoga|At yoga skal bli olympisk idrett # Kravet er å lære bort hvor yogaen kommer fra.
+Hvilket argument bruker skribent 2? # Yoga har alltid vært i endring # Yoga ble egentlig funnet opp i Norge|Yoga er farlig uten en god lærer|Yoga må tilbake til India # Skribenten viser til endringer på 1900-tallet og til lærere som selv ville dele.
+Hvilket prinsipp er viktig for skribent 3? # Å få vite hva man er med på # At flertallet alltid skal bestemme|At skolen bare skal ha fotball|At kristne ikke skal bevege seg # Hun ville spørre før hun tok stilling. Det handler om respekt for tro i skolen.
+Hva er de to første egentlig uenige om? # Hva som skjer når en praksis deles # Om yoga kommer fra India|Om yoga er bra for ryggen|Om katter kan gjøre yoga # Ingen av dem nekter for at yoga har indiske røtter.` }],
+  Q: `1 # Hva er en **pilegrim**? # En som reiser til et hellig sted # En som eier et kloster|En som ikke tror på Gud|En som skriver hellige bøker # Mekka, Jerusalem, Varanasi, Santiago og Nidaros er kjente mål.
+1 # Hvor kommer yoga opprinnelig fra? # India # Norge|Egypt|Mexico # Ordet betyr forening eller tilknytning på sanskrit.
+1 # Hva betyr det at noen er **åndelige, men ikke religiøse**? # De søker noe større uten å høre til en religion # De er medlem i to kirker samtidig|De har studert religion på universitetet|De tror bare på det som kan måles # Mange setter sammen sin egen tro av ting de finner meningsfulle.
+1 # Hvilke guder står sentralt i **moderne åsatro**? # De norrøne # De greske|De egyptiske|De romerske # Odin, Tor og Frøya er blant dem. # Hvem er tegnet på bildet? # b:norron
+1 # Hva er **astrologi**? # Troen på at stjernene sier noe om livene våre # Vitenskapen om stjerner og planeter|Læren om hvordan vi gravlegger de døde|Troen på at det bare finnes én gud # Vitenskapen om stjernene heter astronomi.
+1 # Hvor i hjemmet finner du ofte en religiøs praksis hos hinduer? # Ved husalteret # I garasjen|I postkassen|På taket # Mange familier har gudebilder, lys og blomster hjemme og gjør puja der. # Se på bildet: Hva gjøres her? # b:puja
+2 # Hva er **folkereligiøsitet**? # Religion slik folk lever den i hverdagen # Religion slik professorer beskriver den|Religion som bare finnes i ett land|Religion som staten har bestemt # Smykker mot det onde øyet, helgenbilder i bilen og grøt til nissen er eksempler.
+2 # Hva skiller alternativbevegelsen fra en kirke? # Den har ingen felles lære eller leder # Den har strengere medlemskrav|Den har bare én hellig bok|Den styres av staten # Folk plukker kurs og ideer etter eget ønske.
+2 # Hvorfor går mange uten religiøs tro en pilegrimsled? # For natur, ro og ettertanke # Fordi det er påbudt etter konfirmasjonen|Fordi alle som går, får lønn|For å få bedre karakterer på skolen # I 2025 kom rundt 530 000 pilegrimer fram til Santiago de Compostela i Spania. Mange sa at de hadde flere grunner.
+2 # Hva er det buddhistiske opphavet til **mindfulness**? # Øvelser i oppmerksomhet # Faste i en hel måned|Lystenning på graver|En hellig sang om vinden # Oppmerksomhet er ett av stegene på den åttedelte veien.
+2 # Hva er riktig om åsatro i Norge i dag? # Den er en ny bevegelse inspirert av gamle kilder # Den har vært drevet i hemmelighet uten stans siden vikingtiden|Den er statsreligion på Island og på Færøyene|Den krever at alle medlemmer bor på gård # Forskere finner ingen ubrutt linje fra vikingtiden. Moderne åsatroere bygger på Eddaene og sagaene.
+2 # Hvorfor tar noen avstand fra ordet «overtro»? # Det sier at andres tro er dårligere enn min egen # Det er et svensk ord som ingen forstår|Det betyr at noen har for mye tro på Gud|Det kan bare brukes om katter # Den som sier det, setter seg over den andre. Folkelige skikker er et mer nøytralt uttrykk.
+3 # Hvorfor er det vanskelig å telle hvor mange som driver med nyreligiøse praksiser? # Mange er ikke medlem noe sted # Det er ulovlig å spørre folk om tro|Alle svarer det samme|Praksisene finnes bare i utlandet # Statistikk over trossamfunn fanger bare opp dem som er registrert. Spørreundersøkelser må til.
+3 # En dansker, en inder og en nordmann gjør de samme yogaøvelsene. Hva må vi vite for å si om det er religion? # Hva øvelsene betyr for dem # Hvor lenge de holder på|Hvilke klær de har på seg|Hvor mye de har betalt # Den samme handlingen kan være trening for én og en vei til Gud for en annen.
+3 # Hvorfor kalles åndelige kurs og produkter noen ganger et **marked**? # Folk velger og betaler for det som passer dem # Kursene holdes bare på torget i byene|Prisene er bestemt av kirken|Alt må selges før klokken 16 # Forskere bruker bildet for å vise at den enkelte setter sammen selv. Andre synes ordet gjør tro til en vare.
+3 # Hva er **synkretisme** et godt ord for her? # En familie både døper barnet og heler det med gamle ritualer # En menighet leser hele Bibelen på ett år|En mann melder seg ut av alle trossamfunn|En kvinne ber den samme bønnen hver kveld # Familien blander elementer fra ulike tradisjoner.
+3 # I religionen **vodou** på Haiti finner vi både afrikanske ånder og katolske helgener. Hva er bakgrunnen? # Slaver fra Afrika ble tvunget til å bli katolikker # Paven sendte afrikanske prester til Haiti|Haiti lå i Afrika før slavetiden|Åndene ble funnet på av turister # De holdt fast ved sine egne ånder bak bildene av helgenene. Filmene om «voodoo» gir et svært feil bilde av religionen.
+3 # Hva er det beste eksemplet på et **nytt, ikke-religiøst ritual**? # Å tenne lys og synge ved en brann der noen døde # Å gå til nattverd i en katolsk kirke|Å lese Koranen i ramadan|Å feire sabbat fredag kveld # Folk lager symbolske handlinger sammen når noe stort skjer, også uten religion.
+4 # Medlemstallet i Den norske kirke går ned, mens alternative kurs er populære. Hva er den mest presise tolkningen? # Religionen endrer form, ikke bare omfang # Religion er i ferd med å bli borte|Alle som går ut av kirken, begynner på kurs|Medlemstall sier alt om hva folk tror # Vi vet ikke om det er de samme menneskene. Tallene viser at tro kan finne nye veier.
+4 # Hvilken påstand om healing er en **etterprøvbar** påstand? # «Healing gjør at brukne bein gror raskere.» # «Healing gir livet mitt mening.»|«Healing er en gave fra universet.»|«Healing er vakkert.» # Vi kan sammenligne hvor raskt bein gror med og uten. De andre handler om verdier og tro.
+4 # Loven om alternativ behandling sier at alvorlig sykdom som hovedregel bare skal behandles av helsepersonell. Hvilket hensyn står bak? # Å beskytte syke mot å miste hjelp som virker # Å gjøre det forbudt å tro på healing|Å sørge for at staten tjener mest penger|Å få folk til å gå mer i kirken # Loven er fra 2003. Friheten til å tro er stor, men den gir ikke rett til å sette andres liv i fare.
+4 # Hva er den viktigste forskjellen på en gruppe med **sterk tro** og en gruppe som er **skadelig**? # Om folk fritt kan stille spørsmål og gå # Om gruppen er større enn ti personer|Om de tror på noe overnaturlig|Om de har egne klær # Kontroll, frykt og isolasjon er varselstegn, uansett hva gruppen tror på.
+4 # Hvorfor kan digitale fellesskap endre religion? # Folk kan lære og dele uten at en leder bestemmer # Hellige tekster kan ikke leses på skjerm|Religioner har forbud mot internett|Alle på nettet er enige om hva som er sant # En ung muslim, hindu eller åsatroer kan finne svar og venner over hele verden. Samtidig kan falske påstander spre seg.
+4 # I en folketelling i England og Wales i 2001 svarte nesten 400 000 «jedi» på spørsmålet om religion. Hva viser det om slike tall? # Svar kan være spøk eller protest # At jedi var den største religionen i landet|At folketellinger aldri kan brukes til noe|At alle som svarte, ba til den samme guden # Mange gjorde det for moro skyld, etter en oppfordring på nettet. Tall må alltid tolkes.
+5 # En klassekamerat sier: «Religion uten organisasjon er ikke ekte religion.» Hva er den beste innvendingen? # Mye religion har alltid foregått hjemme og i hverdagen # Organisasjoner finnes ikke i de store religionene|Alle organisasjoner er skadelige for tro|Ordet religion betyr organisasjon på latin # Husaltere, bønner ved sengen og helligkilder er eldre enn medlemslister.
+5 # Hvilken problemstilling er best om yoga i skolen? # Når er en øvelse med religiøs opprinnelse nøytral nok for alle? # Hvor mange yogastillinger finnes det, og hva heter de på sanskrit?|Hvorfor er yoga bedre enn fotball?|Hvem fant opp yogamatten, og når? # Spørsmålet kan belyses fra flere sider: opprinnelse, innhold, frivillighet og respekt.
+5 # Hva er et godt argument **for** at skolen bør undervise om nyreligiøsitet? # Elevene møter den i hverdagen og bør kunne forstå den # Alle elever bør ta et kurs i healing|Kirken har bedt om å slippe konkurranse|Den er eldre enn alle verdensreligionene # Læreplanen sier at elevene skal utforske religiøst mangfold utenfor de etablerte samfunnene.
+5 # En influenser selger et «hellig armbånd» og sier: «Er du lei deg, er det fordi du ikke tror nok.» Hva er mest **etisk problematisk**? # Hun gir den som har det vondt, skylden # Hun har på seg armbåndet selv|Hun snakker om følelser på nettet|Hun bruker et ord fra religionen # Hun tjener også penger på å gjøre sårbare mennesker usikre.
+5 # Hvordan bør du presentere healing i en muntlig prøve? # Forklare hva utøverne mener, og hva forskning viser # Bare si at alt er tull|Bare vise fornøyde kunder|Anbefale klassen å prøve det # Skill mellom beskrivelse, forskning og egen vurdering, og si tydelig fra hvilken av delene du er i.
+5 # Se på tabellen med fire felt. Hvor passer en som sier: «Jeg er medlem i kirken, men tror ikke på Gud»? # Medlem av tradisjon # Aktiv i en menighet|«Tror på min egen måte»|Verken tro eller tilhørighet # Personen hører til uten å tro. Mange går i kirken til dåp, bryllup og begravelse av tradisjon. # Finn først kolonnen for medlem, og så raden for tro. # trebiter`,
+  RA: `reiser til et hellig sted # pilegrim # munk|prest|noaidi
+troen på stjernetegn # astrologi # astronomi|biologi|teologi
+de norrøne gudene i dag # moderne åsatro # wicca|vodou|bahá'í
+røtter i hinduismen # yoga # jul|sauna|judo
+røtter i buddhismen # mindfulness # joik|dåp|sabbat
+kontakt med døde # spiritisme # humanisme|misjon|askese
+religion i hverdagen # folkereligiøsitet # sekularisme|dogme|kanon
+hjelpe med åndelig kraft # healing # preken|faste|dåp
+alter hjemme # husalter # minaret|døpefont|menora
+målet for norske pilegrimer # Nidaros # Mekka|Varanasi|Lhasa`
 });
 }
