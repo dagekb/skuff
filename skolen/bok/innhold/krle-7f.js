@@ -18,8 +18,8 @@ const bryllup = () => { const par = (a, b) => G(-13, 0, .24, byste(a)) + G(15, 0
   { t: ["Sikhisk"], l: ["Fire runder rundt", "den hellige boka."], tf: FA.plomme, i: P("M-30 22H30V6H-30Z", FA.oker) + P("M-26 6V-10Q-13 -18 0 -8Q13 -18 26 -10V6Q13 -2 0 6Q-13 -2 -26 6Z", FA.hvit, 2.2) + L("M-44 8C-62 40 62 40 44 8", FA.rust, 4) + P("M36 14L42 -4L54 10Z", FA.rust) },
   { t: ["Kristent"], l: ["Løfter foran Gud", "og menigheten."], i: C(-14, 2, 20, "none", 6) + C(14, 2, 20, "none", 6) + `<circle cx="-14" cy="2" r="20" fill="none" stroke="${FA.oker}" stroke-width="4"/><circle cx="14" cy="2" r="20" fill="none" stroke="${FA.oker}" stroke-width="4"/>` + L("M0 -44V-22M-8 -36H8", S, 4) },
   { t: ["Humanistisk"], l: ["Løfter foran dem", "man er glad i."], tf: FA.fjord, i: P("M-46 -26H-2V4H-22L-32 18V4H-46Z", FA.hvit, 2.2) + P("M46 -14H4V14H22L32 28V14H46Z", FA.oker) + L("M-36 -16h24M-36 -6h16M14 -4h22M14 5h14", S, 3) }
-], { kol: 3, w: 236, h: 184, maks: 680, midt: .47 }); };
-const stovel = () => fig(420, 250, R(0, 0, 420, 250, "#e9dfca", 8) + snitt(0, 0, 420, 210, 24, 3, "#ffffff99", 2.6) + R(0, 206, 420, 44, "#b99a68") + snitt(0, 210, 420, 34, 14, 7, "#8c7044", 2.4) + R(118, 14, 130, 194, "#b9d6d8") + P("M118 14L58 0V222L118 208Z", "#f4efe2") + L("M70 24V92L108 90V28ZM70 112V196L108 188V110Z", "#cfc8b6", 3) + C(68, 104, 5, FA.oker) + P("M96 214V166H124V192Q150 196 156 214Z", FA.gran) + P("M94 214H160V222H94Z", "#2c2420") + L("M100 176h20", "#ffffff88", 3) + bjork(196, 120, .5) + P("M118 150Q180 130 248 146V208H118Z", "#8aa65c") + bjork(210, 172, .55) + G(330, 206, 1, R(-46, -54, 92, 54, "#c98d5e", 3, 2.2) + L("M-46 -36H46M-46 -18H46", "#8f5f38", 2.4) + El(0, -58, 30, 7, "#f7e3e0", 1.8)), { maks: 380, alt: "En åpen, hvit dør holdes oppe av en grønn gummistøvel." });
+], { kol: 3, w: 236, h: 184, maks: 560, midt: .47 }); };
+const stovel = () => fig(420, 250, R(0, 0, 420, 250, "#e9dfca", 8) + snitt(0, 0, 420, 210, 24, 3, "#ffffff99", 2.6) + R(0, 206, 420, 44, "#b99a68") + snitt(0, 210, 420, 34, 14, 7, "#8c7044", 2.4) + R(118, 14, 130, 194, "#b9d6d8") + P("M118 14L58 0V222L118 208Z", "#f4efe2") + L("M70 24V92L108 90V28ZM70 112V196L108 188V110Z", "#cfc8b6", 3) + C(68, 104, 5, FA.oker) + P("M96 214V166H124V192Q150 196 156 214Z", FA.gran) + P("M94 214H160V222H94Z", "#2c2420") + L("M100 176h20", "#ffffff88", 3) + bjork(196, 120, .5) + P("M118 150Q180 130 248 146V208H118Z", "#8aa65c") + bjork(210, 172, .55) + G(330, 206, 1, R(-46, -54, 92, 54, "#c98d5e", 3, 2.2) + L("M-46 -36H46M-46 -18H46", "#8f5f38", 2.4) + El(0, -58, 30, 7, "#f7e3e0", 1.8)), { maks: 240, alt: "En åpen, hvit dør holdes oppe av en grønn gummistøvel." });
 
 const kap6 = { navn: "Bordet på tunet", f: aapning(6, bordet(), "Et langbord på et gårdstun med vimpler. Brudeparet sitter midt på, med folk fra gården og pilegrimer på begge sider."), laer: [
   "beskrive hvordan synet på barn har endret seg i Norge",
@@ -27,7 +27,7 @@ const kap6 = { navn: "Bordet på tunet", f: aapning(6, bordet(), "Et langbord p�
   "gjøre rede for ulike syn på ekteskap, samliv og familie",
   "forklare forskjellen på et arrangert ekteskap og et tvangsekteskap"
 ], inn: [
-  { les: "Loggbok for lag 4, dag 6", av: "Skrevet av Brage", f: dagskort("brage", 6, "lørdag 12. juni", "11 km å gå", "Sol, kake", ["Hva må en familie", "være enige om?"]), tekst: `Egentlig skulle vi bare sove på låven. Men på Hellberg var det bryllup, og en på 80 hadde meldt avbud. «Vi har lapskaus til 90», sa Turid. «Dere er 28. Sett dere.»
+  { les: "Loggbok for lag 4, dag 6", av: "Skrevet av Brage", f: dagskort("brage", 6, "lørdag 12. juni", "11 km å gå", "Sol, kake", ["Hva må en familie", "være enige om?"]), tekst: `Egentlig skulle vi bare sove på låven. Men på Hellberg var det bryllup, og en hel buss med gjester hadde fått motorstopp på Dovre. «Vi har lapskaus til nitti og bare seksti gjester», sa Turid. «Hvor mange er dere? Tjueåtte? Sett dere.»
 
 Turid og Ellen driver gården. Det var niesen til Ellen som giftet seg. Hun heter Anbjørg, og han heter Rayan.
 
@@ -39,10 +39,10 @@ Jorid valgte mandag. Da stemmer alt, sier hun: Damen glemte steinen ved Munkeby 
 
 Kaka hadde fire etasjer. Egentlig ville jeg skrive mest om det.` }
 ], del: [
-  { navn: "Den femte stolen", ferd: ["kr7-barndom"], antall: [1, 2, 2, 1, 1], inn: [
+  { navn: "Gutten under bordet", ferd: ["kr7-barndom"], antall: [1, 2, 2, 1, 1], inn: [
     `Under talene satt en gutt på fem under bordet. Han var brudesvenn og het Aksel. Hver gang noen sa noe høytidelig, kom det en stemme nedenfra: «Hvorfor det?»
 
-«I min barndom hadde han fått en ørefik», sa gamle fru Hellberg, som var 93. «Det hadde vært dumt. Han spør jo om det samme som meg.»
+«I min barndom hadde han fått en ørefik», sa oldemoren til Anbjørg, som var 93. «Det hadde vært dumt. Han spør jo om det samme som meg.»
 
 ### Hva er et barn?
 Det høres ut som et rart spørsmål. Men folk har svart ulikt på det. Det vi tror at barn er, trenger og skal få lov til, kaller vi **synet på barndom**.`,
@@ -68,7 +68,7 @@ Også foreldre uten religion lærer bort noe. I familien til Brage handler det o
     { regel: "Hvis noe hjemme gjør deg redd, er det aldri din skyld. Snakk med en voksen du stoler på, eller ring 116 111. Det gjelder i alle familier og med alle slags tro.", navn: "Husk" }
   ], oppg: [
     { grad: 2, sp: "Hva var bra med å lære at man skulle lyde, og hva var vanskelig? Finn begge deler i teksten.", linjer: 3, svar: "Det var trygt å vite hva som gjaldt. Men det var vanskelig for barn som hadde voksne som gjorde noe galt, for de lærte ikke at det var lov å si nei." },
-    { grad: 3, sp: "Fru Hellberg er 93 år. Brudesvennen Aksel er fem. Skriv tre ting som er annerledes i barndommen hans enn i hennes. Bruk tidslinjen og teksten.", linjer: 4, svar: "Eksempel: Voksne har ikke lov til å slå ham, det ble forbudt i 1987. Han har et barneombud og Barnekonvensjonen. Han får spørre om ting under talene uten å få en ørefik." },
+    { grad: 3, sp: "Oldemoren til Anbjørg er 93 år. Brudesvennen Aksel er fem. Skriv tre ting som er annerledes i barndommen hans enn i hennes. Bruk tidslinjen og teksten.", linjer: 4, svar: "Eksempel: Voksne har ikke lov til å slå ham, det ble forbudt i 1987. Han har et barneombud og Barnekonvensjonen. Han får spørre om ting under talene uten å få en ørefik." },
     { grad: 4, sp: "Velg to av fortellingene i tabellen over store personer som barn. Hva tror du de som fortalte dem, ville vise?", linjer: 4, svar: "Eksempel: Fortellingen om Guru Nanak viser at han tenkte selv helt fra han var liten. Fortellingen om Krishna viser en gud som er leken og nær, så folk kan bli glad i ham som i et barn." },
     { grad: 5, sp: "Når bør et barn få bestemme selv om det vil være med på religiøse ting hjemme? Skriv hva du mener, gi en grunn, og svar på en innvending.", linjer: 6, svar: "Eksempel: Jeg mener at det må komme litt etter litt. En femåring kan slippe å be høyt, og en på tolv kan slippe å være med. Grunnen er at tro er noe inni deg. Noen vil si at familien da mister noe de gjør sammen. Da kan den som ikke tror, være med på måltidet uten å være med på bønnen." }
   ] },
@@ -80,14 +80,14 @@ Også foreldre uten religion lærer bort noe. I familien til Brage handler det o
 «Én gang etter loven», sa Anbjørg. «De to andre er for alle dem vi er glad i. Og for oss.»
 
 En **vigsel** er seremonien der to blir gift. I nikah inngår de to en avtale, og mannen gir kona en gave de har blitt enige om på forhånd. «Hva fikk du?» spurte Jorid. «Motorsag», sa Anbjørg.`,
-    { f: bryllup(), t: "Seks måter å gifte seg på. Alle har løfter, og alle har noen som ser på. Hver av dem finnes i mange utgaver." },
+    { f: bryllup(), t: "Seks måter å gifte seg på. Alle har et løfte eller en avtale, og alle har noen som ser på. Hver av dem finnes i mange utgaver." },
     `### Hva er et ekteskap?
 Her er de som tror på det samme, ofte uenige.`,
     { tab: [["Tradi\u00adsjon", "Et vanlig syn", "Skilsmisse"], ["Den katolske kirken", "Et **sakrament**, en hellig handling. Det varer livet ut.", "Kirken oppløser ikke et gyldig ekteskap."], ["Den norske kirke", "En god ordning Gud har gitt men\u00adneskene.", "Tillatt. Man kan gifte seg igjen."], ["Islam", "En avtale med hellig verdi. Mange kaller det halve religionen.", "Tillatt, men noe man bør prøve å unngå."], ["Jødedom", "En avtale, skrevet i en egen kontrakt.", "Tillatt, med et eget skilsmisse\u00adbrev."], ["Budd\u00adhisme", "Mest en sak mellom de to og sam\u00adfunnet.", "Få religiøse regler."], ["Human\u00adisme", "Et løfte mellom to frie men\u00adnesker.", "Tillatt."]] },
     `### To av samme kjønn
 «Vi giftet oss i januar 2009», sa Turid. «Det var den første måneden det var lov.»
 
-Fra 1. januar 2009 har alle voksne par i Norge kunnet gifte seg. Den norske kirke var delt. Fra 2017 har kirken hatt vigsel for alle par, men prester som er uenige, kan la være. Den katolske kirken og mange andre trossamfunn vier bare en mann og en kvinne. Inne i alle disse gruppene finnes det folk som mener noe annet enn regelen sier.
+Fra 1. januar 2009 har også to kvinner eller to menn kunnet gifte seg i Norge. Den norske kirke var delt. Fra 2017 har kirken hatt vigsel for alle par, men prester som er uenige, kan la være. Den katolske kirken og mange andre trossamfunn vier bare en mann og en kvinne. Inne i alle disse gruppene finnes det folk som mener noe annet enn regelen sier.
 
 «Presten vi hadde da, spiste to stykker kake og sa at han ikke kunne vie oss», sa Ellen. «Det var trist. Men han kom i hvert fall. Hun som er prest nå, spurte om *hun* kunne få gjøre det, på tiårsdagen.»
 
@@ -97,11 +97,11 @@ Du trenger ikke bestemme deg for hva du mener om alt dette. Men du skal vite at 
 I noen familier hjelper foreldrene til med å finne en ektefelle når barna er voksne. Det heter **arrangert ekteskap** og er lov når begge kan si nei uten å bli straffet for det. Et **tvangsekteskap** er når noen blir presset eller truet. Det er forbudt i Norge og i strid med menneskerettighetene, også når noen kaller det tradisjon. Man må være atten år for å gifte seg.`,
     { eks: "«Foreldrene mine fant tre jeg kunne møte. Jeg sa nei til to og ja til den siste.» «Pappa sa at jeg kunne si nei, men at da var jeg ikke datteren hans lenger.» Hva er forskjellen?", los: ["Begge fikk **spørsmålet**, og begge kunne si ordet nei.", "Men hva skjer **etter** et nei? For den første skjer det ingenting. For den andre er straffen å miste faren.", "Et ja er bare fritt når et nei er ufarlig.", "Det første er et arrangert ekteskap. Det andre er press, og ingen skal måtte stå i det alene. Man kan få hjelp av helsesykepleier, politiet eller 116 111."] },
     `### Å leve på andre måter
-Mange par i Norge er **samboere**, det vil si at de bor sammen uten å være gift. Noen lever alene fordi de vil det, og noen fordi det ble slik. Katolske prester, munker og nonner lever i **sølibat**: De gifter seg ikke, for de vil gi all tid til Gud og til andre mennesker. Buddhistiske munker og nonner lever også ugift.
+Mange par i Norge er **samboere**, det vil si at de bor sammen uten å være gift. Noen lever alene fordi de vil det, og noen fordi det ble slik. De fleste katolske prester og alle katolske munker og nonner lever i **sølibat**: De gifter seg ikke, for de vil gi all tid til Gud og til andre mennesker. De fleste buddhistiske munker og nonner lever også ugift.
 
 Rundt bordet på Hellberg satt det til slutt femten familier. Ingen av dem var helt like.`,
     { f: stovel(), t: "Vy tegnet kjøkkendøra. Den slår igjen av seg selv. «Andre har noe ordentlig å sette i», sa Ellen. «Hos oss bruker vi en støvel.»" },
-    { feil: "«I den religionen er de imot skilsmisse, så der skiller ingen seg.»", rett: "En regel forteller hva mange mener er best. Den forteller ikke hvordan folk faktisk har det. Skilsmisse finnes i alle religioner, og også i familier som syntes at det var umulig." },
+    { feil: "«I den religionen er de imot skilsmisse, så der skiller ingen seg.»", rett: "En regel forteller hva mange mener er best, ikke hvordan folk faktisk har det. Skilsmisse finnes i alle religioner." },
     { snakk: "Skriv hver for dere opp fem ting en familie må ha for å være en god familie. Bli så enige om *tre*.\n\na) Var det noe dere strøk med en gang?\n\nb) Må en familie ha den samme troen? Hva kan de gjøre hvis de ikke har det?", navn: "Hva må en familie være enige om?" }
   ], oppg: [
     { grad: 1, sp: "Hvilket bryllup er det?\na) Sju skritt ved en ild.\nb) Fire runder rundt den hellige boka.\nc) Et glass blir knust.\nd) En avtale som heter nikah.", svar: "a) hinduistisk b) sikhisk c) jødisk d) muslimsk" },
