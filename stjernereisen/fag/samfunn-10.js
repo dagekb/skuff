@@ -725,7 +725,7 @@ samf({
 });
 
 /* ============================== URFOLK: RETTIGHETER OG OPPGJØR ============================== */
-FIG.sapmi = () => F.kart("norden", { farg: { NO: "bla", SE: "bla", FI: "bla" }, tekst: [["Sápmi", 68.2, 20.5, "rod", 17]], punkt: [["Karasjok", 69.47, 25.51, "gul", "h"]], alt: "Kart over Norden. Sápmi ligger i nord og går over flere landegrenser." });
+FIG.sapmi = () => F.kart("europa", { utsnitt: [57.5, 4, 71.5, 41], farg: { NO: "bla", SE: "gul", FI: "turkis", RU: "gronn" }, navn: ["NO", "SE", "FI"], tekst: [["Sápmi", 67.8, 20, "rod", 20], ["Russland", 63.2, 36.2, "ink", 13]], punkt: [["Karasjok", 69.47, 25.51, "gul", "h"]], maks: 380, alt: "Kart over Norge, Sverige, Finland og den vestlige delen av Russland. Sápmi er skrevet over den nordlige delen." });
 FIG.fosen = () => kilde("Utbyggingen gjør det vanskelig å drive med rein i dette området. Dermed kan ikke familiene utøve kulturen sin slik avtalen verner. Tillatelsen til å bygge er derfor ugyldig.", "Fra en dom", "Forenklet gjengivelse av dommen fra Høyesterett, " + LAGET, "oktober 2021");
 FIG.internat = () => kilde("Første skoledag forsto jeg ikke et ord. Læreren snakket bare norsk, og vi fikk ikke bruke samisk, heller ikke i friminuttene. Da jeg kom hjem til jul, svarte jeg bestemor på norsk.", "intervju", "Fortelling bygd på det mange har opplevd, " + LAGET, "om 1950-årene");
 FIG.vind1 = () => kilde("Verden trenger strøm uten utslipp. Her blåser det godt, og kommunen får inntekter til skole og eldreomsorg.", "avis", "Vindkraftselskap, " + LAGET);
