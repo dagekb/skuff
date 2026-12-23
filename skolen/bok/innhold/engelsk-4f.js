@@ -1,9 +1,11 @@
 /* Engelsk 4, kapittel 6: Every day, right now, yesterday (York, fredag). Bommen fra York blir forklart: stay og stayed. */
 BOKER["engelsk-4"].mer = [...(BOKER["engelsk-4"].mer || []), () => {
   const V = BOKER["engelsk-4"].verktoy(), { en, fig, klipp, bg, G, C, R, P, E, TX, EM, S, HV, RO, BL, GR, GU, FF, sky, hvem, gerald, hone, koffert, hund, lok, vogn, spor, urskive, scene, foto, si, nr, prat, boks, lin, kort, samtale, lang, epost, melding, notat, ep, saken, rutenett, fyll, setninger, sjekk, fet, O, Skriv, Lytt, Par, Bygg, Sorter, Rekke, Ring, vits } = V;
+  // Et strømlinjet damplokomotiv, slik Mallard ser ut. (0, 0) er midt på skinnene
+  const mallard = () => { const hjul = (x, r) => C(x, -r, r, "#8e2331", 3.4) + C(x, -r, r * .26, "#c9ced6", 2) + [0, 60, 120].map(v => `<path d="M${x - r * .8} ${-r}h${r * 1.6}" stroke="${S}" stroke-width="2" transform="rotate(${v} ${x} ${-r})"/>`).join(""); return P("M-300 -26L-250 -120Q-240 -142 -210 -142H120V-26Z", "#2f6db3") + P("M-300 -26L-256 -110Q-214 -96 -206 -26Z", "#26233a", 2.6) + R(-196, -158, 40, 20, "#26233a", 6, 2.6) + R(120, -150, 80, 124, "#2f6db3", 6) + R(136, -134, 46, 38, "#ffe9a8", 5, 2.6) + R(212, -132, 170, 106, "#2f6db3", 6) + P("M222 -132Q250 -154 290 -144T372 -132Z", "#26233a", 2.4) + `<path d="M-200 -70H120M212 -70H382" stroke="${HV}" stroke-width="4"/>` + TX(300, -88, "MALLARD", { s: 24, f: HV }) + [-226, -190, 176].map(x => hjul(x, 17)).join("") + [-122, -46, 30].map(x => hjul(x, 34)).join("") + `<path d="M-122 -34H30" stroke="#c9ced6" stroke-width="8"/>` + [240, 296, 352].map(x => hjul(x, 19)).join("") + [[-176, -184, 18], [-140, -206, 24], [-94, -222, 30]].map(q => C(...q, HV, 0)).join(""); };
   // Museet: mange gjør noe akkurat nå. tall: nummer på folkene
   const museum = () => scene(1000, 560, '<rect width="1000" height="560" fill="#d9dfe8"/>' + [0, 1, 2, 3, 4].map(i => R(20 + i * 200, 24, 160, 90, "#cfeaf7", 8, 3)).join("") + '<rect y="250" width="1000" height="310" fill="#c4b59c"/>' + spor(1000, 262)
-    + G(210, 258, 1.36, lok("#2f6db3")) + G(560, 258, 1.2, vogn(340, { vindu: 3, stripe: GU })) + G(850, 258, 1.2, vogn(260, { vindu: 2, stripe: GU }))
+    + G(400, 256, 1.16, mallard())
     + G(90, 470, 1.02, hvem("mamma", { munn: "ler", h: [48, -178] })) + EM(148, 296, "🍌", 40) + nr(48, 300, 1)
     + G(230, 475, 1.1, hvem("mira", { munn: "o", v: [-20, -112], h: [22, -112] })) + EM(230, 366, "📷", 44) + nr(176, 330, 2)
     + G(370, 475, 1.05, hvem("omar", { munn: "ler" })) + EM(372, 448, "📖", 44) + nr(318, 330, 3)

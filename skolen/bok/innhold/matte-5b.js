@@ -10,16 +10,25 @@ const sysalen = () => { const B = 640, H = 350; let u = `<rect width="${B}" heig
   u += [[436, 48, 8], [486, 60, 16], [538, 52, 5]].map(([x, y, v]) => `<path d="M0 0L-32 78Q0 94 32 78z" transform="translate(${x} ${y}) rotate(${v})" fill="#ff7a1a" stroke="#1d1a2f" stroke-width="2.4" stroke-linejoin="round"/>`).join("");
   u += G(486, 214, 1, `<path d="M-86 78h176v18h-176z" fill="#4a5068" stroke="#1d1a2f" stroke-width="2.4"/><path d="M40 78V24h-84v22q0 6 -6 6h-14q-6 0 -6 -6V8q0 -22 22 -22h96q24 0 24 24v68z" fill="#8ec5e8" stroke="#1d1a2f" stroke-width="2.6" stroke-linejoin="round"/><path d="M-57 52v22" stroke="#1d1a2f" stroke-width="3"/><path d="M-70 76h28" stroke="#1d1a2f" stroke-width="4"/><circle cx="82" cy="34" r="14" fill="#fff" stroke="#1d1a2f" stroke-width="2.4"/><circle cx="82" cy="34" r="4" fill="#1d1a2f"/><path d="M12 -14v-16h18v16z" fill="#ff7a1a" stroke="#1d1a2f" stroke-width="2.2"/><path d="M12 -26H-57V46" fill="none" stroke="#ff7a1a" stroke-width="1.8"/><path d="M-118 70q24 -14 60 4l12 8h-64z" fill="#ff7a1a" stroke="#1d1a2f" stroke-width="2.2" stroke-linejoin="round"/>`);
   u += G(330, 300, .9, `<circle cx="-14" cy="14" r="11" fill="none" stroke="#c9402f" stroke-width="6"/><circle cx="14" cy="16" r="11" fill="none" stroke="#c9402f" stroke-width="6"/><path d="M-8 4L20 -44M8 6L-14 -46" stroke="#d9dde6" stroke-width="7" stroke-linecap="round"/><circle cx="2" cy="-14" r="3" fill="#1d1a2f"/>`);
-  return svg(B, H, u, "En oransje fallskjerm ligger på gulvet. Fem av åtte felt er sydd på. Tre felt ligger klare ved symaskinen.", 640); };
+  return svg(B, H, `<clipPath id="m5sy"><rect width="${B}" height="${H}" rx="12"/></clipPath><g clip-path="url(#m5sy)">${u}</g>`, "En oransje fallskjerm ligger på gulvet. Fem av åtte felt er sydd på. Tre felt ligger klare ved symaskinen.", 640); };
 /* Fire biter med samme areal og ulik form på 4 x 4 ruter */
 const fireformer = () => { const l = [[[0, 0], [1, 0], [2, 0], [3, 0]], [[0, 1], [1, 1], [0, 2], [1, 2]], [[2, 2], [0, 3], [1, 3], [2, 3]], [[2, 1], [3, 1], [3, 2], [3, 3]]], f = ["rod", "bla", "gul", "gronn"], hvem = {}, s = 34; l.forEach((c, i) => c.forEach(([x, y]) => { hvem[x + "," + y] = i; })); let u = ""; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) u += `<rect x="${6 + x * s}" y="${6 + y * s}" width="${s}" height="${s}" fill="${fv(f[hvem[x + "," + y]])}" fill-opacity=".75" stroke="var(--ink)" stroke-width=".7"/>`; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { if (hvem[x + "," + y] !== hvem[(x + 1) + "," + y]) u += F.linje(6 + (x + 1) * s, 6 + y * s, 6 + (x + 1) * s, 6 + (y + 1) * s, { b: 3.4 }); if (hvem[x + "," + y] !== hvem[x + "," + (y + 1)]) u += F.linje(6 + x * s, 6 + (y + 1) * s, 6 + (x + 1) * s, 6 + (y + 1) * s, { b: 3.4 }); } return svg(148, 148, u + R(6, 6, 136, 136, "none", { w: 3.4 }), "Et kvadrat delt i fire biter med ulik form. Hver bit dekker fire ruter.", 150); };
 /* En stang med ujevne deler */
 const ujevn = (deler, farget, alt) => { let x = 8, u = ""; deler.forEach((w, i) => { u += R(x, 8, w, 38, i < farget ? "rod" : HV); x += w; }); return svg(x + 8, 54, u, alt, 240); };
+/* Urskive der de første minuttene er farget */
+const urskive = min => { const c = 84, p = (m, r) => [c + r * Math.sin(m * Math.PI / 30), c - r * Math.cos(m * Math.PI / 30)], a = p(min, 74); let u = C(c, c, 74, HV, { w: 3 }) + P(`M${c} ${c}V10A74 74 0 ${min > 30 ? 1 : 0} 1 ${rd(a[0])} ${rd(a[1])}z`, "rod", { o: .55 }); for (let i = 0; i < 60; i++) { const q = p(i, 74), w = p(i, i % 5 ? 70 : 65); u += F.linje(q[0], q[1], w[0], w[1], { b: i % 5 ? 1.2 : 2.6 }); } for (let i = 1; i < 13; i++) { const q = p(i * 5, 53); u += F.tx(q[0], q[1] + 6, i, { s: 16 }); } return svg(168, 168, u + C(c, c, 5, "ink"), `Urskive der strekningen fra 12 til ${min / 5} er farget`, 170); };
 /* Måler på gassflaska */
 const maaler = (v, { n = 0, tekst = true, maks = 170, alt = "En måler som går fra tom til full" } = {}) => { const c = [90, 88], r = 70, pt = (t, q) => [c[0] - q * Math.cos(t * Math.PI), c[1] - q * Math.sin(t * Math.PI)]; let u = P(`M${c[0] - r} ${c[1]}A${r} ${r} 0 0 1 ${c[0] + r} ${c[1]}`, "none", { w: 5 }); for (let i = 0; i <= (n || 1); i++) { const a = pt(i / (n || 1), r - 12), b = pt(i / (n || 1), r + 3); u += F.linje(a[0], a[1], b[0], b[1], { b: 3 }); } const s = pt(v, r - 16); u += F.linje(c[0], c[1], s[0], s[1], { b: 5, f: "rod" }) + C(c[0], c[1], 8, "ink"); return svg(180, 116, u + (tekst ? TX(22, 110, "tom", { s: 15 }) + TX(158, 110, "full", { s: 15 }) : ""), alt, maks); };
 /* Deling av ting: hver ting er en stang delt i n biter, bit k har fargen til person k */
 const delt = (ting, pers, { b = 420, farger = ["rod", "bla", "gul", "gronn", "lilla", "turkis"], navn = true, alt } = {}) => { const l = Math.min(150, (b - 20 - (ting - 1) * 14) / ting); let u = ""; for (let i = 0; i < ting; i++) { const x = 8 + i * (l + 14); for (let k = 0; k < pers; k++) u += R(x + k * l / pers, 8, l / pers, 42, farger[k], { o: .8 }); if (navn) u += TX(x + l / 2, 70, `${i + 1}`, { s: 15 }); } const B = 16 + ting * l + (ting - 1) * 14; return svg(B, navn ? 78 : 58, u, alt || `${ting} like ting, hver delt i ${pers} like biter`, B); };
 const hentdel = (ting, pers, { b = 420, f = "rod" } = {}) => { const l = Math.min(150, (b - 20 - (ting - 1) * 14) / ting); let u = ""; for (let i = 0; i < ting; i++) u += R(8 + i * l / pers, 8, l / pers, 42, f, { o: .8 }); return svg(l + 16, 58, u + P(`M8 8h${l}v42h${-l}z`, "none", { st: "6 5" }), `${ting} av ${pers} biter`, l + 16); };
+
+/* Kapittelbildet: tre gassflasker med målere som er delt på ulike måter */
+const flaskene = () => { const B = 640, H = 330; let u = `<rect width="${B}" height="${H}" rx="12" fill="#dfe9f2"/><rect y="282" width="${B}" height="48" fill="#a9b4c4"/><path d="M0 282H${B}" stroke="#1d1a2f" stroke-width="2.4"/>`;
+  [[112, "#e2574c", 4, 3], [312, "#3d7fd6", 8, 6], [512, "#3aa35c", 8, 5]].forEach(([x, f, n, t], j) => { const c = [x, 106], r = 56, pt = (v, q) => [c[0] - q * Math.cos(v * Math.PI), c[1] - q * Math.sin(v * Math.PI)];
+    u += `<path d="M${x - 46} 300V196q0 -30 30 -38v-14h32v14q30 8 30 38v104z" fill="${f}" stroke="#1d1a2f" stroke-width="2.6" stroke-linejoin="round"/><rect x="${x - 46}" y="222" width="92" height="36" fill="#fff" stroke="#1d1a2f" stroke-width="2"/><text x="${x}" y="248" font-size="21" font-weight="800" text-anchor="middle" fill="#1d1a2f">${"ABC"[j]}</text><path d="M${x} 146v-20" stroke="#1d1a2f" stroke-width="9"/><circle cx="${x}" cy="${c[1] - 14}" r="76" fill="#fff" stroke="#1d1a2f" stroke-width="3"/><path d="M${c[0] - r} ${c[1]}A${r} ${r} 0 0 1 ${c[0] + r} ${c[1]}" fill="none" stroke="#1d1a2f" stroke-width="3.4"/>`;
+    for (let i = 0; i <= n; i++) { const a = pt(i / n, r - 13), b = pt(i / n, r + 2); u += `<path d="M${rd(a[0])} ${rd(a[1])}L${rd(b[0])} ${rd(b[1])}" stroke="#1d1a2f" stroke-width="3"/>`; } const s = pt(t / n, r - 8); u += `<path d="M${c[0]} ${c[1]}L${rd(s[0])} ${rd(s[1])}" stroke="#d8452f" stroke-width="5" stroke-linecap="round"/><circle cx="${c[0]}" cy="${c[1]}" r="7" fill="#1d1a2f"/><g font-size="14" font-weight="700" fill="#1d1a2f" text-anchor="middle"><text x="${x - 48}" y="${c[1] + 20}">tom</text><text x="${x + 48}" y="${c[1] + 20}">full</text></g>`; });
+  return svg(B, H, u, "Tre gassflasker med målere. Måler A er delt i fire og viser tre. Måler B er delt i åtte og viser seks. Måler C er delt i åtte og viser fem.", 640); };
 
 BOKER["matte-5"].mer = [...(BOKER["matte-5"].mer || []), () => rens([
 /* ==================== 2 HVA ER EN BRØK? ==================== */
@@ -47,7 +56,7 @@ Det er ett ord i forklaringen som er lett å hoppe over: *like*. Tuva kunne ikke
     `De trenger derimot ikke ha samme *form*. Se på kvadratet under. De fire bitene ser helt ulike ut, men hver av dem dekker akkurat fire små ruter. Alle er ${fr(1, 4)} av kvadratet.`,
     { f: fireformer(), t: "Fire firedeler. Tell rutene i hver bit." },
     { eks: "Hvor stor del av det store kvadratet er blått?", f: svg(150, 150, R(6, 6, 138, 138, HV, { w: 3 }) + R(6, 6, 69, 69, "bla", { o: .7 }) + R(75, 75, 34.5, 69, "bla", { o: .7 }) + F.linje(75, 6, 75, 144, { b: 2.4 }) + F.linje(6, 75, 144, 75, { b: 2.4 }) + F.linje(109.5, 75, 109.5, 144, { b: 2.4 }), "Et kvadrat delt i fire like store ruter. Øverst til venstre er blå. Ruta nederst til høyre er delt i to på langs, og den venstre halvdelen er blå.", 150), los: ["Bitene er ikke like store, så vi kan ikke bare telle dem. Først må vi gjøre dem like.", "Del alle rutene i to, slik den nederst til høyre er delt. Da blir det 8 like biter.", "Den store blå ruta er 2 slike biter, og den smale er 1. Til sammen 3.", `**${fr(3, 8)}** er blått.`] },
-    { eks: "Hvor stor del av en time er 20 minutter?", f: F.klokke(4, 20, { s: 150, anim: false, siffer: true }), los: ["En hel time er 60 minutter. Hele runden på klokka er altså 60 like deler, og vi har 20 av dem: " + fr(20, 60) + ".", "Men klokka har også 12 tall, og det er 5 minutter mellom hvert. 20 minutter er 4 slike steg: " + fr(4, 12) + ".", `Og så kan vi dele runden i bare tre like stykker på 20 minutter: **${fr(1, 3)}** time.`, "Alle tre brøkene er riktige. I kapittel 3 lærer du hvorfor den samme mengden kan ha mange navn."] },
+    { eks: "Hvor stor del av en time er 20 minutter?", f: urskive(20), los: ["En hel time er 60 minutter. Hele runden på klokka er altså 60 like deler, og vi har 20 av dem: " + fr(20, 60) + ".", "Men klokka har også 12 tall, og det er 5 minutter mellom hvert. 20 minutter er 4 slike steg: " + fr(4, 12) + ".", `Og så kan vi dele runden i bare tre like stykker på 20 minutter: **${fr(1, 3)}** time.`, "Alle tre brøkene er riktige. I kapittel 3 lærer du hvorfor den samme mengden kan ha mange navn."] },
     { rad: [[.9], [.5], [.33], [.75]].map(([v], i) => ({ f: maaler(v, { maks: 130 }), t: "ABCD"[i] })), t: "Måleren på fire gassflasker. Det er ingen streker mellom tom og full." },
     { tenk: `Se på de fire målerne. Hvilken viser omtrent ${fr(3, 4)}? Og ${fr(1, 3)}, ${fr(9, 10)} og ${fr(1, 2)}? Hva så du etter?`, svar: `A viser ${fr(9, 10)}, B ${fr(1, 2)}, C ${fr(1, 3)} og D ${fr(3, 4)}. En lur start er å finne midten. A er nesten full, og D står midt mellom halv og full.` },
     { visste: `For fire tusen år siden skrev egypterne nesten bare brøker med 1 i telleren. Sånne brøker heter **stambrøker**. I stedet for ${fr(3, 4)} skrev de ${fr(1, 2)} + ${fr(1, 4)}. Prøv å tenke deg ${fr(5, 8)} på egyptisk: Det er en halv og en åttedel.` },
@@ -157,7 +166,7 @@ Hvor ligger ${fr(3, 4)}? Del strekningen fra 0 til 1 i fire like lange biter. Hv
     `### Forbi 1
 
 Linja stopper ikke på 1, og det gjør ikke brøkene heller. ${fr(5, 3)} er fem hopp på en tredel. Tre av dem tar deg til 1, og så er det to igjen.`,
-    { f: linje({ til: 2, n: 3, b: 480, hopp: [[0, 1 / 3], [1 / 3, 2 / 3], [2 / 3, 1], [1, 4 / 3, undefined, "bla"], [4 / 3, 5 / 3, undefined, "bla"]].map(q => q.filter((x, i) => i !== 2 || x !== undefined).length === 2 ? [q[0], q[1]] : [q[0], q[1], undefined, q[3]]), merk: [[5 / 3, "", "bla"]], navn: true, alt: "Tallinje fra 0 til 2 delt i tredeler, med fem hopp til fem tredeler" }), t: `Tre tredeler til 1, og to til: ${M(FR(5, 3) + "=1\\," + FR(2, 3))}` },
+    { f: linje({ til: 2, n: 3, b: 480, hopp: [[0, 1 / 3], [1 / 3, 2 / 3], [2 / 3, 1], [1, 4 / 3, undefined, "bla"], [4 / 3, 5 / 3, undefined, "bla"]], merk: [[5 / 3, "", "bla"]], navn: true, alt: "Tallinje fra 0 til 2 delt i tredeler, med fem hopp til fem tredeler" }), t: `Tre tredeler til 1, og to til: ${M(FR(5, 3) + "=1\\," + FR(2, 3))}` },
     `### Samme sted, ulike navn
 
 Del den samme linja i to, og så i fire og i åtte. Se hva som skjer med midten:`,
@@ -175,7 +184,7 @@ Del den samme linja i to, og så i fire og i åtte. Se hva som skjer med midten:
   ], oppg: [
     O(1, "Hvilken brøk er hver prikk på?", `A ${fr(1, 5)}, B ${fr(3, 5)} og C ${fr(4, 5)}`, { f: linje({ n: 5, b: 420, merk: [[.2, "A"], [.6, "B", "bla"], [.8, "C", "gronn"]], alt: "Tallinje fra 0 til 1 delt i fem biter med tre prikker" }) }),
     O(2, `Tegn ei tallinje fra 0 til 2, og del hver hel i fire. Sett prikker på ${fr(1, 4)}, ${fr(4, 4)}, ${fr(6, 4)} og ${fr(7, 4)}.`, `${fr(1, 4)} er på den første streken etter 0, ${fr(4, 4)} er på 1, ${fr(6, 4)} er midt mellom 1 og 2, og ${fr(7, 4)} er på den siste streken før 2.`),
-    O(3, "Hvilke tall peker pilene på? Svar med hele og en brøk.", `A ${bl(2, 1, 3)} og B ${bl(3, 2, 3)}`, { f: linje({ fra: 2, til: 4, n: 3, b: 420, merk: [[7 / 3, "A"], [11 / 3, "B", "bla"]], alt: "Tallinje fra 2 til 4 delt i tredeler med to prikker" }) }),
+    O(3, "Hvilke tall er prikkene på? Svar med hele og en brøk.", `A ${bl(2, 1, 3)} og B ${bl(3, 2, 3)}`, { f: linje({ fra: 2, til: 4, n: 3, b: 420, merk: [[7 / 3, "A"], [11 / 3, "B", "bla"]], alt: "Tallinje fra 2 til 4 delt i tredeler med to prikker" }) }),
     O(3, `Hvor langt er det mellom brøkene på tallinja? a) ${fr(1, 5)} og ${fr(4, 5)} b) ${fr(3, 4)} og ${fr(5, 4)} c) ${fr(5, 6)} og 2`, `a) ${fr(3, 5)} b) ${fr(2, 4)}, som er en halv c) ${fr(7, 6)}`),
     O(4, `En løype er 2 km. Det står en post hver ${fr(1, 5)} km, og den første er ${fr(1, 5)} km fra start. Den siste står i mål. a) Hvor langt fra start er post nummer 7? b) Hvor mange poster er det?`, `a) ${M(FR(7, 5) + "=1\\," + FR(2, 5))} km b) Fem poster på hver kilometer: 10 poster`),
     O(5, `På ei linje er det bare to merker: 0 og ${fr(3, 4)}. Avstanden mellom dem er 12 cm. a) Hvor langt fra 0 er 1? b) Hvor langt fra 0 er ${fr(1, 2)}? c) Hvilket tall står 20 cm fra 0?`, `Tre firedeler er 12 cm, så én firedel er 4 cm. a) 16 cm b) 8 cm c) 5 firedeler: ${M(FR(5, 4) + "=1\\," + FR(1, 4))}`)
@@ -215,3 +224,153 @@ Uansett hvilken tegning du får, er det første spørsmålet det samme: Hva er *
     "En brøk er et tall med sin egen plass på tallinja. Nevneren er antall biter på én hel, og telleren er antall hopp.",
     "Brøker som ligger på samme sted på tallinja, er **likeverdige**."
   ] },
+
+/* ==================== 3 LIKE STORE BRØKER ==================== */
+{ navn: "Like store brøker", f: flaskene(),
+  laer: ["Utvide og forkorte brøker, og forklare hvorfor verdien er den samme", "Gjøre om mellom uekte brøk og blandet tall", "Avgjøre hvilken av to brøker som er størst, på flere måter"],
+  inn: [
+    logg("Loggbok, 49 dager igjen", `Vi får låne gass fra festbutikken i byen, men bare det som er igjen i flasker de har brukt av. Det står tre flasker på lageret. «Vi trenger en som er **minst to tredeler full**,» sa Bjørk.
+
+Målerne er delt opp ulikt. På den røde er det fire felt, på de to andre er det åtte. På den røde peker nåla på 3, på den blå peker den på 6, og på den grønne på 5.
+
+«Ta den blå,» sa Idris. «Den har høyest tall.»
+
+Jeg er ikke så sikker.`, "Skrevet av Johanne. Se bildet over."),
+    `Målerne sier ${fr(3, 4)}, ${fr(6, 8)} og ${fr(5, 8)}. Kravet er ${fr(2, 3)}. Fire brøker, og tre ulike nevnere. For å finne ut hvem som er mest og minst, må du kunne skrive den samme brøken på nye måter. Det er det dette kapitlet handler om.`
+  ],
+  del: [
+  { navn: "Utvide og forkorte brøk", ferd: ["m5-utvide"], km: "KM13268 KM13267", antall: 1, inn: [
+    `Legg måleren på den røde flaska ved siden av den blå, og rett dem ut til to stenger:`,
+    { f: stang([{ n: 4, t: 3, f: "rod", navn: [3, 4] }, { n: 8, t: 6, f: "bla", navn: [6, 8] }], { b: 480, strek: [[.75]], alt: "Tre firedeler og seks åttedeler er like langt" }), t: "Like langt. Flaskene er like fulle." },
+    `Hver firedel er blitt til to åttedeler. Da blir det dobbelt så mange deler **i alt** (fra 4 til 8), og dobbelt så mange deler som er **fylt** (fra 3 til 6). Men gassen er den samme. Idris så bare på at 6 er mer enn 3, og glemte at bitene er halvparten så store.
+
+Å gjøre det slik kaller vi å **utvide** brøken. Vi ganger teller og nevner med det samme tallet:
+
+$$\\frac{3}{4}=\\frac{3\\cdot 2}{4\\cdot 2}=\\frac{6}{8}$$
+
+Tallet kan være hva som helst. Kutter vi hver femdel i tre, blir ${fr(2, 5)} til ${fr(6, 15)}:`,
+    { f: stang([{ n: 5, t: 2, f: "oransje", navn: [2, 5] }, { n: 15, t: 6, f: "oransje", navn: [6, 15] }], { b: 480, strek: [[.4]], alt: "To femdeler og seks femtendeler er like langt" }), t: "Tre ganger så mange biter i alt, og tre ganger så mange fargede." },
+    { feil: `«${fr(1, 2)} er det samme som ${fr(2, 3)}, for jeg la til 1 både oppe og nede.»`, rett: `Å **legge til** det samme endrer brøken. Tegn, så ser du det: ${fr(2, 3)} er mer enn en halv. Du må **gange** eller **dele** med det samme oppe og nede.`, f: stang([{ n: 2, t: 1, f: "graa", navn: [1, 2] }, { n: 3, t: 2, f: "rod", navn: [2, 3] }], { b: 400, h: 28, luft: 14, strek: [[.5]], alt: "To tredeler er lenger enn en halv" }) },
+    `### Motsatt vei: forkorte
+
+Er det unødvendig mange små biter, kan du slå dem sammen til større. Da **deler** du teller og nevner på det samme tallet. Se på ${fr(12, 20)}. Fire og fire biter blir til én:`,
+    { f: stang([{ n: 20, t: 12, f: "gronn", navn: [12, 20] }, { n: 5, t: 3, f: "gronn", navn: [3, 5] }], { b: 480, strek: [[.6]], alt: "Tolv tjuedeler og tre femdeler er like langt" }), t: `${M("\\frac{12:4}{20:4}=" + FR(3, 5))}` },
+    { eks: `Forkort ${fr(24, 36)} så mye du kan.`, los: ["Finn et tall som går opp i **både** 24 og 36. Begge er partall, så 2 går opp: " + M(FR(24, 36) + "=" + FR(12, 18)) + ".", "2 går opp en gang til: " + M(FR(12, 18) + "=" + FR(6, 9)) + ".", "Nå går ikke 2 opp i 9, men 3 går opp i begge: " + M(FR(6, 9) + "=" + FR(2, 3)) + ".", `Bare 1 går opp i både 2 og 3. Da er vi framme: **${fr(2, 3)}**.`, "Så du med en gang at 12 går opp i begge tallene, kunne du gjort det i ett hopp. Svaret blir det samme."] },
+    { eks: `En plate sjokolade har 24 ruter. Oda skal ha ${fr(5, 6)} av den. Hvor mange ruter er det?`, f: svg(300, 150, Array.from({ length: 24 }, (_, i) => R(8 + (i % 6) * 47, 8 + Math.floor(i / 6) * 33, 47, 33, i % 6 < 5 ? "brun" : HV, { o: i % 6 < 5 ? .6 : 1 })).join(""), "En sjokoladeplate med 4 rader og 6 kolonner. 5 av kolonnene er farget.", 280), los: ["Vi vil ha 24 i nevneren. 6 · 4 = 24, så vi utvider med 4.", "Telleren må ganges med det samme: 5 · 4 = 20.", `${M(FR(5, 6) + "=" + FR(20, 24))}. Det er **20 ruter**.`, "På tegningen er hver kolonne en seksdel, og det er 4 ruter i hver."] },
+    { regel: `**Utvide:** Gang teller og nevner med samme tall. Flere og mindre biter.
+
+**Forkorte:** Del teller og nevner på samme tall. Færre og større biter.
+
+Verdien er den samme begge veier.`, navn: "To veier" },
+    { tenk: `Er ${fr(10, 15)} og ${fr(14, 21)} like mye? Hvordan kan du finne det ut uten å tegne?`, svar: `Forkort begge. ${M(FR(10, 15) + "=" + FR(2, 3))} (del på 5) og ${M(FR(14, 21) + "=" + FR(2, 3))} (del på 7). De er like mye.` },
+    { visste: `I noter står det ofte ${fr(3, 4)} eller ${fr(6, 8)} helt først på linja. Som tall er de like, men som **takt** er de slett ikke det. I ${fr(3, 4)}-takt teller du tre slag, som i en vals: *en*-to-tre. I ${fr(6, 8)}-takt kjennes det som to store slag med tre små i hver: *en*-to-tre-*fire*-fem-seks. En takt kan altså ikke forkortes.` },
+    { gjor: `Dere er to til fire, og trenger to terninger og et ark hver.
+
+Kast begge terningene. Lag en brøk med det **minste** tallet øverst. Kaster du 2 og 4, blir det ${fr(2, 4)}. (To like gir et nytt kast.)
+
+- Kan brøken forkortes, får du **2 poeng** for å gjøre det.
+- Kan den ikke det, må du utvide den på to ulike måter. Det gir **1 poeng**.
+- Tar motspilleren deg i en feil, får motspilleren poengene.
+
+Først til 10. Hvilke kast kan forkortes? Er det mange eller få?`, navn: "Spill: Kort eller lang" }
+  ], oppg: [
+    O(1, `Fyll inn tallene som mangler.`, "a) 6 b) 10 c) 3 d) 2", { f: svg(420, 78, [["a", 3, 5, "?", 10], ["b", 2, 3, "?", 15], ["c", 9, 12, "?", 4], ["d", 6, 21, "?", 7]].map(([l, a, b, c, d], i) => { const x = i * 105; return TX(x + 10, 44, l, { s: 15 }) + BR(x + 34, 38, [a, b], { s: 19 }) + TX(x + 56, 44, "=", { s: 19 }) + BR(x + 80, 38, [c, d], { s: 19 }); }).join(""), "Fire likheter der telleren i den siste brøken mangler", 420) }),
+    O(2, `Utvid med 3. a) ${fr(1, 4)} b) ${fr(5, 6)} c) ${fr(2, 9)}`, `a) ${fr(3, 12)} b) ${fr(15, 18)} c) ${fr(6, 27)}`),
+    O(2, `Forkort så mye du kan. a) ${fr(8, 10)} b) ${fr(9, 27)} c) ${fr(18, 24)} d) ${fr(30, 45)}`, `a) ${fr(4, 5)} b) ${fr(1, 3)} c) ${fr(3, 4)} d) ${fr(2, 3)}`),
+    O(3, `Hvilke to av brøkene er like mye? ${fr(4, 6)}, ${fr(6, 8)}, ${fr(10, 15)}, ${fr(3, 5)}`, `${fr(4, 6)} og ${fr(10, 15)}. Begge er ${fr(2, 3)}.`),
+    O(4, `Finn feilen. Tariq forkorter ${fr(16, 64)} ved å stryke sekserne, og får ${fr(1, 4)}. a) Er svaret riktig? b) Virker metoden på ${fr(26, 65)}? c) Virker den på ${fr(15, 54)}?`, `a) Ja, men bare av flaks: Begge kan deles på 16. b) Ja, også av flaks: ${M("\\frac{26:13}{65:13}=" + FR(2, 5))}. c) Nei. Stryker du femmerne, får du ${fr(1, 4)}, men ${M(FR(15, 54) + "=" + FR(5, 18))}. Å stryke sifre er ikke det samme som å dele.`),
+    O(4, `36 av de 48 plassene på et teltområde er opptatt. a) Skriv det som en brøk, og forkort så mye du kan. b) Hvor stor del er ledig?`, `a) ${M(FR(36, 48) + "=" + FR(3, 4))} b) ${fr(1, 4)}`),
+    O(5, `En brøk er like mye som ${fr(3, 4)}. Summen av telleren og nevneren er 56. Hvilken brøk er det? Finn en måte som virker for andre summer også.`, `${fr(24, 32)}. I ${fr(3, 4)} er summen 7. Utvider du med 8, blir summen 8 ganger så stor: 56. Del altså summen på 7, og utvid med det tallet.`)
+  ] },
+
+  { navn: "Uekte brøk og blandet tall", ferd: ["m5-blandet"], km: "KM13266 KM13267", antall: 1, inn: [
+    `Mei trener til langløp på ei løype som er en firedels kilometer. Hun løper sju runder. Hvor langt er det?
+
+Sju firedeler: ${fr(7, 4)} km. Det er helt riktig. Men si det til noen på gata, og de vil spørre: «Og hvor langt er *det*?»`,
+    { f: stang([{ n: 4, t: 7, antall: 8, f: "lilla", s: 14, i: ["1.", "2.", "3.", "4.", "5.", "6.", "7.", ""] }], { b: 500, venstre: 10, hele: 2, h: 44, strek: [[1]], alt: "To hele kilometer delt i firedeler. Sju av de åtte bitene er farget." }), t: "Fire runder er én hel kilometer. Så er det tre runder til." },
+    `Fire firedeler er én hel. Resten er tre firedeler. Altså en hel og tre firedeler, som vi skriver ${bl(1, 3, 4)}. Et slikt tall heter et **blandet tall**, for det er en blanding av et helt tall og en brøk.
+
+${fr(7, 4)} kalles en **uekte brøk**. Det er et rart navn, for det er ingenting galt med den. Den er bare like stor som én hel eller større. Telleren er minst like stor som nevneren.
+
+### Fra uekte brøk til blandet tall
+
+Hvor mange hele er det i ${fr(17, 5)}? Det er fem femdeler i hver hel, så spørsmålet er: Hvor mange femmere er det i 17? Det er et delestykke med rest.`,
+    { eks: `Skriv ${fr(17, 5)} som blandet tall.`, f: stang([{ n: 5, t: 17, antall: 20, f: "turkis" }], { b: 520, venstre: 10, hele: 4, h: 34, strek: [[1], [2], [3]], alt: "Fire hele delt i femdeler. 17 av 20 biter er farget." }), los: ["17 : 5 = 3 rest 2", "Det blir 3 hele, og 2 femdeler til overs.", `**${bl(3, 2, 5)}**`] },
+    `### Tilbake igjen
+
+Når du skal regne videre, er det ofte lettest å ha alt i like biter. Da går du motsatt vei: Kutt opp de hele.`,
+    { eks: `Skriv ${bl(2, 1, 3)} som én brøk.`, f: stang([{ n: 3, t: 7, antall: 9, f: "rosa" }], { b: 480, venstre: 10, hele: 3, h: 38, strek: [[1], [2]], alt: "Tre hele delt i tredeler. Sju biter er farget." }), los: ["Hver hel er 3 tredeler. To hele er 2 · 3 = 6 tredeler.", "Så har vi 1 tredel til: 6 + 1 = 7.", `**${fr(7, 3)}**. Regelen er: hele ganger nevner, pluss teller. Men det er tegningen som er grunnen.`] },
+    { feil: `«${bl(5, 3, 4)} er 5 + 3 = 8 firedeler.»`, rett: `Da har du regnet hver hel som *én* firedel. Hver hel er **fire** firedeler: 5 · 4 = 20, og 20 + 3 = 23. Riktig er ${fr(23, 4)}. Sjekk: ${fr(8, 4)} er bare 2, og vi startet med mer enn 5.` },
+    { feil: `«${bl(2, 1, 3)} betyr 2 ganger ${fr(1, 3)}, for det står ingenting mellom dem.»`, rett: `I et blandet tall er det et **plusstegn** vi ikke skriver: ${M("2\\,\\frac{1}{3}=2+\\frac{1}{3}")}. To ganger en tredel er ${fr(2, 3)}, og det er mindre enn 1.` },
+    { eks: `Mellom hvilke hele tall ligger ${fr(29, 8)}?`, f: linje({ til: 5, n: 1, fin: 8, b: 480, merk: [[29 / 8, [29, 8]]], alt: "Tallinje fra 0 til 5 med prikk på tjueni åttedeler" }), los: ["Tell åttedeler oppover i hele: 8, 16, 24, 32.", `${fr(24, 8)} er 3, og ${fr(32, 8)} er 4.`, `29 ligger mellom 24 og 32, så ${fr(29, 8)} er mellom **3 og 4**. Nøyaktig: ${bl(3, 5, 8)}.`] },
+    { tab: [["Vi sier", "Blandet tall", "Uekte brøk"], ["halvannen time", bl(1, 1, 2), fr(3, 2)], ["to og en halv liter", bl(2, 1, 2), fr(5, 2)], ["én og en kvart", bl(1, 1, 4), fr(5, 4)], ["tre og to tredeler", bl(3, 2, 3), fr(11, 3)]], t: "Blandede tall er gode å snakke med. Uekte brøker er gode å regne med." },
+    { tenk: `Hvilket er størst av ${fr(9, 4)}, ${bl(2, 1, 2)} og ${fr(12, 6)}? Finn ut hvor mange hele det er i hver først.`, svar: `${M(FR(9, 4) + "=2\\," + FR(1, 4))} og ${M(FR(12, 6) + "=2")}. Alle har 2 hele. ${bl(2, 1, 2)} er størst.` },
+    { gjor: `Finn et kvartlitersmål (${fr(1, 4)} liter er 2,5 dl) og et stort litermål eller en bøtte.
+
+1. Hell 5 kvartliter i bøtta. Hvor mange liter tror du det er? Skriv det både som uekte brøk og som blandet tall. Mål etterpå.
+2. Hvor mange kvartlitere må til for å få ${bl(2, 3, 4)} liter?
+3. Den ene finner på et blandet tall, den andre sier hvor mange kvartlitere det er. Bytt.`, navn: "Kvartlitere" }
+  ], oppg: [
+    O(1, `Skriv som blandet tall. a) ${fr(5, 2)} b) ${fr(4, 3)} c) ${fr(9, 4)} d) ${fr(11, 5)}`, `a) ${bl(2, 1, 2)} b) ${bl(1, 1, 3)} c) ${bl(2, 1, 4)} d) ${bl(2, 1, 5)}`),
+    O(1, `Skriv som uekte brøk. a) ${bl(1, 1, 4)} b) ${bl(3, 1, 2)} c) ${bl(2, 2, 3)}`, `a) ${fr(5, 4)} b) ${fr(7, 2)} c) ${fr(8, 3)}`),
+    O(2, `En kake er delt i 8 stykker. Det er spist 19 stykker på en fest. a) Hvor mange kaker er det? Skriv det som uekte brøk og som blandet tall. b) Hvor mange kaker måtte de minst ha?`, `a) ${M(FR(19, 8) + "=2\\," + FR(3, 8))} b) 3 kaker`),
+    O(3, `Fra minst til størst: ${fr(7, 3)}, ${bl(1, 5, 6)}, ${fr(8, 4)}, ${bl(2, 1, 6)}`, `${bl(1, 5, 6)}, ${M(FR(8, 4) + "=2")}, ${bl(2, 1, 6)}, ${M(FR(7, 3) + "=2\\," + FR(1, 3))}`),
+    O(3, `En film varer i 7 kvarter. Hvor mange timer og minutter er det?`, `${M(FR(7, 4) + "=1\\," + FR(3, 4))} time, som er 1 time og 45 minutter.`),
+    O(4, `Sander har et mål på ${fr(1, 3)} dl. Han trenger ${bl(4, 2, 3)} dl mel. Hvor mange ganger må han fylle målet?`, `${M("4\\," + FR(2, 3) + "=" + FR(14, 3))}, altså 14 ganger.`),
+    O(5, `Bruk sifrene 2, 3 og 5 én gang hver til å lage blandede tall, for eksempel ${bl(3, 2, 5)}. Brøken må være mindre enn 1. a) Finn alle. b) Skriv det største og det minste som uekte brøk.`, `a) ${bl(5, 2, 3)}, ${bl(3, 2, 5)} og ${bl(2, 3, 5)} b) Størst: ${fr(17, 3)}. Minst: ${fr(13, 5)}.`)
+  ] },
+
+  { navn: "Sammenligne brøker", ferd: ["m5-sammenlign"], km: "KM13268 KM13266", antall: 1, inn: [
+    `Hvilken er størst av ${fr(3, 8)} og ${fr(5, 8)}? Det ser du med en gang, for bitene er like store, og 5 er flere enn 3. Så lett er det ikke alltid. Men ofte finnes det en snarvei, og da er det tallene som sier hvilken.
+
+### 1. Samme nevner: tell bitene
+
+Like store biter. Den som har flest, har mest: ${M(FR(5, 8) + ">" + FR(3, 8))}. Tegnet > betyr «større enn», og åpningen vender alltid mot det største.
+
+### 2. Samme teller: se på størrelsen
+
+${fr(2, 3)} og ${fr(2, 5)}: to biter av hver. Men tredeler er større enn femdeler, for den hele er delt i færre. Da er ${M(FR(2, 3) + ">" + FR(2, 5))}.`,
+    { f: stang([{ n: 3, t: 2, f: "bla", navn: [2, 3] }, { n: 5, t: 2, f: "oransje", navn: [2, 5] }], { b: 460, h: 34, alt: "To tredeler er lenger enn to femdeler" }), t: "Like mange biter, men ulik størrelse." },
+    { feil: `«${fr(1, 8)} er mer enn ${fr(1, 4)}, for 8 er mer enn 4.»`, rett: `Nevneren teller ikke hvor mye du får. Den sier hvor mange som skal **dele**. Jo flere som deler, desto mindre blir biten: ${M(FR(1, 8) + "<" + FR(1, 4))}.`, f: stang([{ n: 8, t: 1, f: "rod", navn: [1, 8] }, { n: 4, t: 1, f: "gronn", navn: [1, 4] }], { b: 400, h: 28, alt: "En åttedel er halvparten så lang som en firedel" }) },
+    `### 3. Mål mot en halv
+
+${fr(3, 7)} og ${fr(5, 9)}. Ulike tellere, ulike nevnere. Men halvparten av 7 er 3,5, så ${fr(3, 7)} er litt **mindre** enn en halv. Halvparten av 9 er 4,5, så ${fr(5, 9)} er litt **mer**. Da er det avgjort.`,
+    { f: stang([{ n: 7, t: 3, f: "lilla", navn: [3, 7] }, { n: 9, t: 5, f: "gronn", navn: [5, 9] }], { b: 460, h: 34, strek: [[.5]], alt: "Tre sjudeler stopper før midten. Fem nideler går forbi midten." }), t: "Den blå streken er midten." },
+    `### 4. Hvor mye mangler på en hel?
+
+${fr(7, 8)} og ${fr(5, 6)} er begge nesten hele. Den første mangler ${fr(1, 8)}, den andre mangler ${fr(1, 6)}. En åttedel er det minste hullet, så ${fr(7, 8)} er nærmest 1 og størst.
+
+### 5. Den som alltid virker: samme nevner
+
+Finner du ingen snarvei, gjør du brøkene om til samme nevner. Da er vi tilbake til nummer 1. Nevneren må finnes i begge gangene. For 3 og 4 er det 12.`,
+    { eks: `Hvilken er størst av ${fr(2, 3)} og ${fr(3, 4)}?`, f: stang([{ n: 12, t: 8, f: "bla", navn: [2, 3], }, { n: 12, t: 9, f: "rod", navn: [3, 4] }], { b: 460, h: 32, alt: "To tredeler er åtte tolvdeler. Tre firedeler er ni tolvdeler." }), los: ["Tregangen: 3, 6, 9, **12**. Firegangen: 4, 8, **12**. Vi bruker tolvdeler.", `${M(FR(2, 3) + "=" + FR(8, 12))} (utvidet med 4) og ${M(FR(3, 4) + "=" + FR(9, 12))} (utvidet med 3).`, `9 er mer enn 8, så **${fr(3, 4)} er størst**. Det skiller bare en tolvdel.`] },
+    { eks: `Sorter ${fr(5, 6)}, ${fr(3, 8)}, ${fr(1, 2)} og ${fr(3, 5)} fra minst til størst.`, los: [`${fr(3, 8)} er mindre enn en halv, for halvparten av 8 er 4. Den kommer først, og så ${fr(1, 2)}.`, `${fr(3, 5)} og ${fr(5, 6)} er begge over en halv. ${fr(3, 5)} mangler ${fr(2, 5)} på en hel, og ${fr(5, 6)} mangler bare ${fr(1, 6)}.`, `**${fr(3, 8)}, ${fr(1, 2)}, ${fr(3, 5)}, ${fr(5, 6)}**. Vi trengte ikke regne om en eneste brøk.`] },
+    { tenk: `Du har en brøk og legger til 1 både oppe og nede, slik at ${fr(2, 3)} blir ${fr(3, 4)}. Blir brøken større eller mindre? Prøv med ${fr(1, 2)}, ${fr(4, 5)} og ${fr(5, 4)}.`, svar: `Er brøken mindre enn 1, blir den større: ${M(FR(1, 2) + "<" + FR(2, 3))} og ${M(FR(4, 5) + "<" + FR(5, 6))}. Hullet opp til en hel blir mindre. Men ${fr(5, 4)} er over 1, og ${fr(6, 5)} er *mindre*. Brøken nærmer seg alltid 1.` },
+    { gjor: `Dere er to og trenger kortene fra ess til ni i én eller to farger. Ess er 1.
+
+1. Trekk to kort hver. Legg det minste over det største, så du får en brøk under 1. (Får du to like, trekker du et nytt.)
+2. Hvem har den største brøken? Den som mener det, må **bevise** det med en av de fem måtene.
+3. Riktig bevis gir kortene. Den som har flest til slutt, vinner.
+
+Hvilken er den aller beste brøken du kan få? Hvilken er den dårligste?`, navn: "Spill: Brøkkrig" },
+    { tenk: `**Sjekkpunkt 3.** Tilbake til gassflaskene. Rød viser ${fr(3, 4)}, blå viser ${fr(6, 8)} og grønn viser ${fr(5, 8)}. Bjørk vil ha minst ${fr(2, 3)}. Hvilke kan laget bruke? Vis hvordan du vet det.`, svar: `Rød og blå er like fulle, og ${M(FR(3, 4) + "=" + FR(9, 12))} er mer enn ${M(FR(2, 3) + "=" + FR(8, 12))}. De kan brukes begge to. Grønn: ${M(FR(5, 8) + "=" + FR(15, 24))}, og ${M(FR(2, 3) + "=" + FR(16, 24))}. Grønn er akkurat litt for tom.` }
+  ], oppg: [
+    O(1, `Sett inn <, > eller =. a) ${fr(4, 9)} ___ ${fr(7, 9)} b) ${fr(1, 3)} ___ ${fr(1, 5)} c) ${fr(3, 4)} ___ ${fr(3, 10)}`, "a) < b) > c) >"),
+    O(2, `Er brøken mindre enn, lik eller større enn en halv? a) ${fr(4, 9)} b) ${fr(6, 12)} c) ${fr(5, 8)} d) ${fr(7, 15)}`, "a) mindre b) lik c) større d) mindre (halvparten av 15 er 7,5)"),
+    O(3, `Hvilken er størst? Skriv også hvordan du tenkte. a) ${fr(3, 5)} eller ${fr(3, 7)} b) ${fr(5, 11)} eller ${fr(4, 7)} c) ${fr(9, 10)} eller ${fr(7, 8)} d) ${fr(5, 6)} eller ${fr(7, 9)}`, `a) ${fr(3, 5)}, samme teller og større biter b) ${fr(4, 7)}, den er over en halv og den andre under c) ${fr(9, 10)}, den mangler bare en tidel d) ${M(FR(5, 6) + "=" + FR(15, 18))} er mer enn ${M(FR(7, 9) + "=" + FR(14, 18))}`),
+    O(3, `Priya traff på 7 av 10 straffekast, og Emil traff på 13 av 20. Hvem traff på størst del?`, `Priya. ${M(FR(7, 10) + "=" + FR(14, 20))}, og det er mer enn ${fr(13, 20)}.`),
+    O(4, `Finn en brøk som ligger mellom ${fr(1, 3)} og ${fr(1, 2)}, og en som ligger mellom ${fr(3, 5)} og ${fr(4, 5)}.`, `For eksempel ${fr(2, 5)} (eller ${fr(5, 12)}) og ${fr(7, 10)}.`),
+    O(4, `Finn feilen. Amina sier: «Jeg spiste ${fr(1, 2)} pizza og du ${fr(1, 4)}, så jeg spiste mest.» Hva må hun vite før hun kan si det?`, "At pizzaene er like store. En firedel av en familiepizza kan være mer enn en halv av en liten. Vi kan bare sammenligne brøker av den samme hele."),
+    O(5, `Bruk fire av sifrene fra 1 til 9, hvert bare én gang, og lag to brøker som er mindre enn 1. a) Lag to brøker som er like mye. b) Lag to brøker som begge er større enn ${fr(1, 2)}, men mindre enn ${fr(3, 4)}.`, `a) For eksempel ${M(FR(1, 2) + "=" + FR(3, 6))} eller ${M(FR(2, 3) + "=" + FR(6, 9))}. b) For eksempel ${fr(3, 5)} og ${fr(4, 7)}.`)
+  ] }
+  ],
+  sam: [
+    "**Utvide:** Gang teller og nevner med samme tall. **Forkorte:** Del teller og nevner på samme tall. Verdien er den samme.",
+    "Å legge til det samme oppe og nede endrer brøken.",
+    `**Uekte brøk til blandet tall:** Del telleren på nevneren. Resten blir ny teller. ${M(FR(17, 5) + "=3\\," + FR(2, 5))}`,
+    `**Blandet tall til uekte brøk:** Hele ganger nevner, pluss teller. ${M("2\\," + FR(1, 3) + "=" + FR(7, 3))}`,
+    "**Sammenligne:** Se etter samme nevner, samme teller, en halv, eller hva som mangler på en hel.",
+    "Finner du ingen snarvei, gjør du begge om til **samme nevner**."
+  ] }
+])];
+}

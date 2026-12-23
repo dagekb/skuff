@@ -7,7 +7,7 @@ const bare = process.argv.includes("--publiser");
 for (const id of last.liste()) {
   if (bare && !tall[id] || process.argv.includes("--ingen")) continue;
   let b; try { b = last(id); } catch (e) { console.log(`Hopper over ${id}, som ikke kan leses ennå: ${e.message}`); continue; }
-  const K = bokKap(b), filer = fs.readdirSync(her("innhold")).filter(f => new RegExp(`^${id}[b-h]?\\.js$`).test(f)).sort((a, c) => a.length - c.length || (a < c ? -1 : 1)), tekst = filer.map(f => fs.readFileSync(her("innhold/" + f), "utf8")).join("\n");
+  const K = bokKap(b), filer = fs.readdirSync(her("innhold")).filter(f => new RegExp(`^${id}[b-z]?\\.js$`).test(f)).sort((a, c) => a.length - c.length || (a < c ? -1 : 1)), tekst = filer.map(f => fs.readFileSync(her("innhold/" + f), "utf8")).join("\n");
   const planene = new Set(K.flatMap(k => k.del.flatMap(d => (d.ferd || []).flatMap(x => (FERD[x].tegn || []).map(t => t === "kart" ? "kart" : "tegn/" + t)))));
   const tegn = [...new Set([...last.brukt(tekst), ...b.tegn.map(t => "tegn/" + t)])].filter(t => !planene.has(t)), bilde = her(`forsider/${id}.webp`);
   ut.push({ id, navn: b.navn, under: b.under, om: b.om, fag: b.fag, trinn: b.trinn, kurs: b.kurs, sett: b.sett, stil: b.stil, filer: filer.map(f => [f.slice(0, -3), hash(her("innhold/" + f))]), tegn, ferd: K.flatMap(k => k.del.flatMap(d => d.ferd || [])), kap: K.map(k => [k.navn, k.del.map(d => d.navn)]), harOrd: Object.keys(b.ord).length ? 1 : 0, bilde: fs.existsSync(bilde) ? hash(bilde) : "", ...(tall[id] || {}) });
