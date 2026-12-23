@@ -24,7 +24,7 @@ plan("natur", 10, {
   ],
   ikke: [
     ["Ioniserende stråling, og hvordan den måles og brukes i medisin", 11],
-    ["Bevisene for big bang, og hvordan stjerner lever og dør", 11],
+    ["Mer om bevisene for big bang og om livet til stjernene", 11],
     ["Karbonforbindelsene i maten, og hvordan kroppen bruker dem", 11],
     ["Lover og etikk om bioteknologi i dybden", 11],
     ["Å regne med stoffmengde (mol) i kjemiske reaksjoner", 12],

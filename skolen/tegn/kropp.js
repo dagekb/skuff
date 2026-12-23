@@ -1143,7 +1143,7 @@ bilde("synapse", {
     sender: ["nervecellen\nsom sender", [66, 82], [8, 26, "start"], "Et elektrisk signal kommer hit gjennom aksonet."],
     mito: ["mitokondrie", [200, 48], [392, 26, "end"], "Gir cellen energi."],
     sekker: ["blærer med\nsignalstoff", [276, 84], [392, 58, "end"], "Når signalet kommer, smelter blærene sammen med cellemembranen og tømmer seg."],
-    stoff: ["signalstoff", [288, 200], [392, 190, "end"], "For eksempel dopamin, serotonin eller noradrenalin. Flyter over spalten på under et tusendels sekund."],
+    stoff: ["signalstoff", [251, 206], [392, 200, "end"], "For eksempel dopamin, serotonin eller noradrenalin. Flyter over spalten på under et tusendels sekund.", [228, 199]],
     pumpe: ["pumpe", [124, 176], [8, 188, "start"], "Tar signalstoffet inn igjen, så signalet stopper."],
     mottakere: ["mottaker\n(reseptor)", [98, 236], [8, 272, "start"], "Signalstoffet passer som en nøkkel i en lås."],
     mottaker: ["nervecellen\nsom mottar", [240, 290], [392, 292, "end"], "Får beskjed når signalstoffet fester seg."]

@@ -40,6 +40,7 @@ const FOLK = {
   sjafor: { hud: "#e8bd98", haar: "#6b4a2f", fris: "kort", genser: "#28507f", bukse: "#28324a", sko: "#1f1f2b", voksen: true, lue: "#28507f" }
 };
 // Hodet alene, med midten i (0, 0) og radius 27. munn: smil ler o sur trist rolig tunge; oye: aapen lukket stor ned; se: øynene flyttes til siden
+const MUNN = { aapen: "ler", gaper: "o", gjesp: "o", lukket: "rolig", skeptisk: "rolig", nam: "tunge" };   // andre navn på munnene. Et ukjent navn gir et smil
 const hode = (p, { munn = "smil", oye = "aapen", se = 0, lue, kinn = true } = {}) => {
   const h = p.haar, bak = {
     kroll: [[-24, -8, 11], [-22, -20, 12], [-10, -29, 13], [6, -31, 13], [19, -23, 12], [25, -9, 11], [-27, 4, 8], [27, 4, 8]].map(q => C(...q, h)).join(""),
@@ -53,7 +54,7 @@ const hode = (p, { munn = "smil", oye = "aapen", se = 0, lue, kinn = true } = {}
     luggbob: P("M-26 0C-28 -32 28 -32 26 0L22 -8H-22Z", h), knute: P("M-26 -4C-26 -32 26 -32 26 -4C18 -16 -18 -16 -26 -4Z", h), krans: "", skallet: "", hijab: ""
   }[p.fris] || "";
   const ans = p.fris === "hijab" ? E(0, 2, 22, 23, p.hud) : C(0, 0, 27, p.hud), oyer = { aapen: x => C(x + se, -2, 3.5, S, 0) + C(x + se + 1.2, -3.3, 1.2, "#fff", 0), stor: x => C(x, -3, 7, "#fff", 2) + C(x + se * .8, -2.6, 3.4, S, 0), lukket: x => P(`M${x - 5} -2Q${x} 4 ${x + 5} -2`, "none", 2.6), ned: x => P(`M${x - 5} 0Q${x} -5 ${x + 5} 0`, "none", 2.6) }[oye];
-  const m = { smil: P("M-9 10Q0 19 9 10"), ler: P("M-10 8Q0 11 10 8Q8 22 0 22Q-8 22 -10 8Z", "#8b1e2d") + P("M-6 18Q0 13 6 18Q3 22 0 22Q-3 22 -6 18Z", "#f08a8a", 0), o: E(0, 14, 5, 6.5, "#8b1e2d"), sur: P("M-8 16Q0 9 8 16") + P("M-15 -12L-6 -9M15 -12L6 -9"), trist: P("M-8 17Q0 10 8 17") + P("M-14 -9L-7 -13M14 -9L7 -13"), rolig: P("M-6 13H6"), tunge: P("M-9 10Q0 18 9 10") + P("M0 14V20A4 4 0 0 0 8 20V12Z", "#f08a8a", 2) }[munn];
+  const m = { smil: P("M-9 10Q0 19 9 10"), ler: P("M-10 8Q0 11 10 8Q8 22 0 22Q-8 22 -10 8Z", "#8b1e2d") + P("M-6 18Q0 13 6 18Q3 22 0 22Q-3 22 -6 18Z", "#f08a8a", 0), o: E(0, 14, 5, 6.5, "#8b1e2d"), sur: P("M-8 16Q0 9 8 16") + P("M-15 -12L-6 -9M15 -12L6 -9"), trist: P("M-8 17Q0 10 8 17") + P("M-14 -9L-7 -13M14 -9L7 -13"), rolig: P("M-6 13H6"), tunge: P("M-9 10Q0 18 9 10") + P("M0 14V20A4 4 0 0 0 8 20V12Z", "#f08a8a", 2) }[MUNN[munn] || munn] || P("M-9 10Q0 19 9 10");
   return bak + (p.fris === "hijab" ? "" : C(-27, 3, 5.5, p.hud) + C(27, 3, 5.5, p.hud)) + ans + (kinn ? E(-16, 8, 5, 3.2, "#e2603f", 0, 'opacity=".28"') + E(16, 8, 5, 3.2, "#e2603f", 0, 'opacity=".28"') : "") + (p.skjegg ? P("M-26 3C-27 34 27 34 26 3C20 10 12 5 0 6C-12 5 -20 10 -26 3Z", p.haar) : "") + oyer(-10) + oyer(10) + P("M-2 4Q0 7 2 4", "none", 2) + (p.bart ? P("M-12 9Q-6 4 0 8Q6 4 12 9Q6 14 0 11Q-6 14 -12 9Z", p.haar, 2) : "") + (p.bart && munn === "smil" ? "" : m) + foran + (p.briller ? C(-10, -2, 8.5, "none", 0, `stroke="${p.briller}" stroke-width="3"`) + C(10, -2, 8.5, "none", 0, `stroke="${p.briller}" stroke-width="3"`) + `<path d="M-1.500 -3H1.500M-18.500 -4L-25 -6M18.500 -4L25 -6" stroke="${p.briller}" stroke-width="3" fill="none"/>` : "") + (lue || p.lue ? G(0, -5, 1, luen(lue || p.lue)) : "");
 }
 const luen = f => P("M-28 -8C-28 -44 28 -44 28 -8Z", f) + R(-31, -15, 62, 12, "#fff6e5", 6) + C(0, -40, 8, "#fff6e5");
@@ -76,7 +77,7 @@ const person = (navn, { v = [-32, -58], h = [32, -58], sitt = false, bein = true
 const SEL = "#8fabc0", SELM = "#6d8aa1", SELL = "#cfdee8";
 const selhode = ({ munn = "smil", oye = "aapen", lue = "#d8432a" } = {}) => {
   const o = x => oye === "lukket" ? P(`M${x - 6} -4Q${x} 3 ${x + 6} -4`, "none", 3) : oye === "sur" ? E(x, -4, 6, 6, S, 0) + C(x + 2, -6, 2, "#fff", 0) + P(`M${x - 8} ${x < 0 ? -13 : -9}L${x + 8} ${x < 0 ? -9 : -13}`, "none", 3) : E(x, -4, oye === "stor" ? 8.5 : 6.5, oye === "stor" ? 9.5 : 7.5, S, 0) + C(x + 2.2, -7, 2.4, "#fff", 0) + C(x - 1.5, -1, 1.1, "#fff", 0);
-  const m = { smil: P("M-9 18Q-4 24 0 18Q4 24 9 18"), ler: P("M-10 17Q0 21 10 17Q8 33 0 33Q-8 33 -10 17Z", "#8b1e2d") + P("M-5 28Q0 23 5 28Q3 32 0 32Q-3 32 -5 28Z", "#f08a8a", 0), o: E(0, 24, 5, 7, "#8b1e2d"), sur: P("M-7 23Q0 17 7 23"), nam: P("M-9 18Q-4 24 0 18Q4 24 9 18") + P("M1 21V27A4 4 0 0 0 9 26V20Z", "#f08a8a", 2) }[munn];
+  const m = { smil: P("M-9 18Q-4 24 0 18Q4 24 9 18"), ler: P("M-10 17Q0 21 10 17Q8 33 0 33Q-8 33 -10 17Z", "#8b1e2d") + P("M-5 28Q0 23 5 28Q3 32 0 32Q-3 32 -5 28Z", "#f08a8a", 0), o: E(0, 24, 5, 7, "#8b1e2d"), sur: P("M-7 23Q0 17 7 23"), nam: P("M-9 18Q-4 24 0 18Q4 24 9 18") + P("M1 21V27A4 4 0 0 0 9 26V20Z", "#f08a8a", 2), rolig: P("M-7 20H7"), trist: P("M-7 23Q0 17 7 23") }[munn === "tunge" ? "nam" : MUNN[munn] || munn] || P("M-9 18Q-4 24 0 18Q4 24 9 18");
   return C(0, 0, 32, SEL) + E(-15, -18, 5, 3, SELM, 0) + E(20, -14, 4, 3, SELM, 0) + o(-14) + o(14) + E(-8, 13, 10, 8, SELL, 0) + E(8, 13, 10, 8, SELL, 0) + m + P("M-6 5Q0 1 6 5Q4 12 0 12Q-4 12 -6 5Z", S, 0) + P("M-14 11L-34 7M-14 15L-34 17M14 11L34 7M14 15L34 17", "none", 1.8) + [[-9, 13], [-5, 15], [9, 13], [5, 15]].map(q => C(...q, 1, S, 0)).join("") + (lue ? G(0, -15, 1, luen(lue)) : "");
 };
 // Selma sitter: bunnen i (0, 0), omtrent 175 høy. v/h: sveivene [x, y]

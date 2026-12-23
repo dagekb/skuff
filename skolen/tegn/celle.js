@@ -154,7 +154,7 @@
     deler: {
       dna: ["DNA i en ring", [176, 134], [150, 20, "start"], "Arvestoffet ligger fritt i cellen som én lang, sammenkrøllet ring. Bakterier har ingen cellekjerne."],
       plasmid: ["plasmid", [84, 146], [6, 62, "start"], "En liten ekstra ring med DNA. Bakterier kan gi plasmider til hverandre."],
-      ribosom: ["ribosomer", [242, 112], [374, 34, "end"], "Små korn som bygger proteiner."],
+      ribosom: ["ribosomer", [229, 108], [374, 34, "end"], "Små korn som bygger proteiner.", [100, 182]],
       plasma: ["cytoplasma", [239, 128], [374, 74, "end"], "Geleen inne i cellen. Her skjer alle reaksjonene."],
       membran: ["cellemembranen", [196, 201], [156, 290, "start"], "Den tynne hinnen rundt cytoplasmaet. Den styrer hva som slipper inn og ut."],
       vegg: ["celleveggen", [128, 207], [34, 276, "start"], "Et stivt skall som gir bakterien form."],

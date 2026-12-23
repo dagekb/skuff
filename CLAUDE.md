@@ -518,7 +518,9 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Id-ene på ferdighetene er faste: endres de, mister barnet stjernene. Etter hver endring i `fag/` eller `plan/`: kjør
   `node skolen/test.js <fil>` (200 oppgaver per ferdighet), `node skolen/plan-test.js <fag>-<trinn>` (dekker målene, nok ulike oppgaver
   per grad) og til slutt `node skolen/lag-indeks.js`. Den lager `plan/indeks.js`, som er det eneste siden laster ved start; oppgavene
-  i `fag/` hentes når de trengs (`hentFor()`). Uten ny indeks vises ikke endringene.
+  i `fag/` hentes når de trengs (`hentFor()`). Uten ny indeks vises ikke endringene. Prøv så `node skolen/last-test.js [<fag>-<trinn>]`,
+  som laster hvert kapittel med bare de filene siden henter (de andre testene laster alle tegningene, og ser ikke om en mangler).
+  Noe som ikke er ferdig kontrollert, holdes utenfor siden med `lag-indeks.js --uten "natur-10 …"`, og bøkene med `--uten-bok` og `bok/lag-liste.js --ingen`.
 - Samfunnsfag (eieren ba om det 23. desember 2026): `js/kart.js` har `F.kart`, `F.flagg`, `F.tidslinje`, `F.kilde`, `F.flyt`, `F.pyramide` og `F.utvikling`, og oppgavetypen `kart`
   (trykk på et land, fylke eller sted). `fag/kart.js` (11 kart, 174 flagg, land og fylker) lages av `lag-kart.js` og hentes bare når samfunnsfag åpnes; den brukes også av flaggspillet.
   Kildene til kartene står i Innstillinger og skal bli stående (Kartverket krever det). Ingen nåværende politikere, politisk nøytralt, og saklig om vold, holocaust og fornorsking, som er med

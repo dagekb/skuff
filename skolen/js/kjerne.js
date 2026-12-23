@@ -134,7 +134,7 @@ function T(s) {
   return holdSammen(escT(t)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*)\*/g, "<i>$1</i>")
     .replace(/\{(rod|bla|gronn|oransje|lilla|rosa|turkis|graa):([^{}]*)\}/g, (m, f, t) => `<span style="color:${FARGER[f]};font-weight:700">${t}</span>`)
     .replace(/\{en:([^{}]*)\}/g, (m, t, i, h) => `<span lang="en" class="en${i + m.length - h.length || i ? /[«>“"]$/.test(h.slice(0, i)) ? "" : " ord" : ""}">${t}</span>`).replace(/\n/g, "<br>")
-    .replace(/([(«]?)\uE000(\d+)\uE001((?:[.,:;!?)»]|-[a-zæøå]+)*)/g, (_, foran, i, tegn) => { const l = formler[i], n = l.length - 1; return l.map((x, k) => { const a = k ? "" : foran, b = k === n ? tegn : ""; return a || b ? `<span class="fm">${a}${x}${b}</span>` : x; }).join("<wbr>"); }).replace(/\uE002/g, "*").replace(/\uE003/g, "$");
+    .replace(/([(«]?)\uE000(\d+)\uE001((?:[.,:;!?)»]|-[a-zæøå]+|\u00a0[^\s<\uE000-\uE003]{1,12})*)/g, (_, foran, i, tegn) => { const l = formler[i], n = l.length - 1; return l.map((x, k) => { const a = k ? "" : foran, b = k === n ? tegn : ""; return a || b ? `<span class="fm">${a}${x}${b}</span>` : x; }).join("<wbr>"); }).replace(/\uE002/g, "*").replace(/\uE003/g, "$");
 }
 // Lange formler deles foran =, ⇒ og +/− på ytterste nivå, så linjen kan brytes på en smal skjerm.
 function delFormel(s) { s = String(s).replace(/(\d)\{,\}(?=\d)/g, "$1,");

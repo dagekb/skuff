@@ -68,7 +68,7 @@ F.bilde = (id, o = {}) => {
   const navn = o.navn === true ? alle : o.navn || []; if (navn.length) s += `<g class="b-navn">${navn.map(strek).join("")}${navn.map(skriv).join("")}</g>`;
   const merke = (k, t, farge) => { const e = B.deler[k][4], p = e && typeof e[0] === "number" ? e : B.deler[k][1]; return `<g class="${t === "?" ? "b-spor" : ""}" style="transform-origin:${p[0]}px ${p[1]}px"><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="${farge}" stroke="#1d1a2f" stroke-width="2.4"/><text x="${p[0]}" y="${p[1] + 5.6}" text-anchor="middle" font-size="16" font-weight="800" fill="#1d1a2f">${t}</text></g>`; };
   (o.tall || []).forEach((k, i) => { s += merke(k, i + 1, "#fff"); }); if (o.spor) s += merke(o.spor, "?", "#ffd23f");
-  const svg = `<svg viewBox="${rd(vx)} ${rd(vy)} ${rd(vb)} ${rd(vh)}" class="fig fbilde${B.bunn ? " flate" : ""}${lys ? " dempet" : ""}" style="max-width:${o.maks || Math.round(vb * 1.35)}px" role="img" aria-label="${escT(o.alt || (o.spor ? "Tegning med et spørsmålstegn på én del" : B.navn))}"><defs>${h.defs.join("")}</defs>${s}</svg>`;
+  const svg = `<svg viewBox="${rd(vx)} ${rd(vy)} ${rd(vb)} ${rd(vh)}" class="fig fbilde${o.utsnitt ? " utsnitt" : ""}${B.bunn ? " flate" : ""}${lys ? " dempet" : ""}" style="max-width:${o.maks || Math.round(vb * 1.35)}px" role="img" aria-label="${escT(o.alt || (o.spor ? "Tegning med et spørsmålstegn på én del" : B.navn))}"><defs>${h.defs.join("")}</defs>${s}</svg>`;
   return o.utforsk ? `<div class="utf" data-bilde="${id}"${o.utforsk === true ? "" : ` data-tekst="${escT(JSON.stringify(o.utforsk))}"`}>${svg}<p class="utf-t" aria-live="polite">Trykk på delene for å se hva de er.</p></div>` : svg;
 };
 // Delen under fingeren, ellers den nærmeste innen en fingerbredde. blant: nøklene som kan velges

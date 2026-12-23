@@ -517,8 +517,8 @@ bilde("emspekter", {
     radio: ["radiobølger", [52, 160], [6, 206, "start"], "Lengst bølgelengde og minst energi. Brukes til radio, mobil og wifi."],
     mikro: ["mikrobølger", [120, 160], [120, 224], "Varmer mat i mikrobølgeovnen. Brukes også til radar, wifi og satellitter."],
     infra: ["infrarødt", [190, 160], [190, 206], "Varmestråling. Vi kjenner det på huden, og fjernkontrollen bruker det."],
-    synlig: ["synlig lys", [229, 160], [232, 244], "Det eneste vi kan se: fra rødt (750 nm) til fiolett (380 nm)."],
-    uv: ["ultrafiolett", [251, 160], [272, 224], "Gir solbrenthet. Tar livet av bakterier. Solkrem og ozonlaget beskytter oss."],
+    synlig: ["synlig lys", [211, 160], [232, 244], "Det eneste vi kan se: fra rødt (750 nm) til fiolett (380 nm).", [194, 276]],
+    uv: ["ultrafiolett", [231, 160], [272, 224], "Gir solbrenthet. Tar livet av bakterier. Solkrem og ozonlaget beskytter oss."],
     rontgen: ["røntgen", [304, 160], [302, 206], "Går gjennom huden, men stoppes mer av bein. Brukes på sykehus."],
     gamma: ["gamma", [362, 160], [384, 224, "end"], "Kortest bølgelengde og mest energi. Kommer fra radioaktive stoffer, og brukes mot kreft."]
   },
