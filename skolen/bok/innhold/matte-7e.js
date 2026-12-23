@@ -59,7 +59,7 @@ Noen likninger er en rekke med ting som er gjort med x. I $2x + 3 = 11$ er x fø
 
   { navn: "Det samme på begge sider", ferd: ["m7-likning"], km: "KM13291 KM13294", antall: 1,
     inn: [
-`Å gjette tar lang tid når svaret er 13,7. Å regne baklengs går bare når x står på ett sted. Her er en metode som virker på alle likningene i boka.
+`Å gjette tar lang tid når svaret er 13,7. Å regne baklengs går bare når x står på ett sted. Her er en metode som virker uansett hvor mange ganger x står der.
 
 Tar du bort 3 hg fra venstre side av vekta, tipper den. Tar du bort 3 hg fra **begge** sider, er den i balanse. Du kan gjøre nesten hva du vil, så lenge du gjør **det samme på begge sider**.`,
       { rad: [{ f: F.vekt(["x", "x", "3"], ["8", "3"]), t: "11 er det samme som 8 og 3." }, { f: F.vekt(["x", "x"], ["8"]), t: "Vi tok bort 3 på begge sider." }, { f: F.vekt(["x"], ["4"]), t: "Vi delte begge sider på 2." }] },

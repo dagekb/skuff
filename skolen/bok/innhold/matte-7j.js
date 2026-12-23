@@ -36,7 +36,7 @@ Det virker også når du bare kjenner den ene mengden. Har Birk 10 liter kalk, e
       { regel: "**Dele i et forhold**\n1. Legg sammen delene.\n2. Del det hele på antall deler, så vet du hvor stor én del er.\n3. Gang opp igjen.\n\nHusk rekkefølgen: 1 : 3 kalk og sand er noe helt annet enn 3 : 1.", navn: "Oppskrift" },
 `### Forhold i et ur
 
-To tannhjul som griper i hverandre, snur alltid like mange **tenner** forbi. Har det lille hjulet 10 tenner og det store 30, må det lille gå tre runder mens det store går én. Tennene står i forholdet 10 : 30 = 1 : 3, og rundene står i forholdet 3 : 1. Færre tenner gir flere runder.`,
+To tannhjul som griper i hverandre, flytter alltid like mange **tenner**. Har det lille hjulet 10 tenner og det store 30, må det lille gå tre runder mens det store går én. Tennene står i forholdet 10 : 30 = 1 : 3, og rundene står i forholdet 3 : 1. Færre tenner gir flere runder.`,
       { f: svg(300, 208, hjulpar(68, 104, 10, 30, 6, { t: "10", ts: 20, eiker: 0 }, { t: "30", ts: 20, v0: 186, eiker: 0 }), "Et hjul med 10 tenner griper inn i et hjul med 30 tenner", 300), t: "Det lille hjulet går tre runder for hver runde det store går." },
       { feil: "«I forholdet 1 : 3 er $\\frac{1}{3}$ av blandingen kalk.»", rett: "Det er **4** deler i alt, og én av dem er kalk. Da er $\\frac{1}{4}$ av blandingen kalk." }
     ],
@@ -74,7 +74,7 @@ Tar du bilde av et kart og gjør det dobbelt så stort på skjermen, blir 1 cm t
 `### Større enn i virkeligheten
 
 Noen ting er så små at de må forstørres. Da står det største tallet **først**. Ragnhild har tegnet en tann på et hjul i målestokk **20 : 1**. Den er 6 cm bred på tegningen og 6 : 20 = 0,3 cm = 3 mm i virkeligheten.`,
-      { regel: "- Fra tegning til virkelighet: **gang** med målestokken.\n- Fra virkelighet til tegning: **del** på målestokken.\n- Ved forstørrelse, som 20 : 1, er det omvendt.\n- Begge lengdene må være i samme enhet. 1 m = 100 cm, og 1 km = 100 000 cm.", navn: "Målestokk" },
+      { regel: "- Fra tegning til virkelighet: **gang** med tallet i målestokken.\n- Fra virkelighet til tegning: **del** på tallet i målestokken.\n- Ved forstørrelse, som 20 : 1, er det omvendt.\n- Begge lengdene må være i samme enhet. 1 m = 100 cm, og 1 km = 100 000 cm.", navn: "Målestokk" },
       { feil: "«På et kart i 1 : 100 000 er alt mye større enn på et i 1 : 10 000, for 100 000 er størst.»", rett: "Omvendt! I 1 : 100 000 er alt krympet **mest**. Et kart med **stort** tall viser et stort område med få detaljer." }
     ],
     oppg: [

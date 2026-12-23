@@ -85,10 +85,10 @@ Et bilde virker bare når de to tingene har noe til felles. Spør alltid: *På h
 
 Noen metaforer er brukt så lenge at ingen ser dem lenger. *Stolbein. Flaskehals. Å falle i søvn.* Andre er blitt til **faste uttrykk**: *å ha is i magen* (være rolig), *å tråkke i salaten* (dumme seg ut), *å snakke rett fra levra* (si akkurat hva man mener). De kan ikke oversettes ord for ord. På engelsk har man ikke is i magen, men man kan *keep your cool*. Moren til Zofia sier «ikke mitt sirkus, ikke mine apekatter» når hun ikke vil blande seg inn i noe. På polsk er det helt vanlig.
 
-En **klisjé** er et bilde som er slitt ut: *hvit som snø, rask som lynet*. Det er ikke feil, men det ser ingenting. Vil du at leseren skal våkne, må du lete videre. Hvit som hva, da? *Hvit som innsiden av et eple. Hvit som et ark ingen har turt å skrive på.*`,
+En **klisjé** er et bilde som er slitt ut: *hvit som snø, rask som lynet*. Det er ikke feil, men leseren ser ingenting. Vil du at leseren skal våkne, må du lete videre. Hvit som hva, da? *Hvit som innsiden av et eple. Hvit som et ark ingen har turt å skrive på.*`,
       { feil: "Mange tror at alle setninger med *som* er sammenligninger: «Eleven som sto i trappa, hadde lue.»", rett: "Her binder *som* bare sammen to setninger. Test: Bytt *som* med *akkurat lik*. «Eleven akkurat lik sto i trappa» blir tull. «Stille akkurat lik ei låst dør» går an. Da er det en sammenligning." },
       `Sigbjørn Obstfelder ga ut den første diktsamlingen sin i 1893. Der begynner et av diktene slik:`,
-      { les: "Jeg ser", av: "Sigbjørn Obstfelder. De tre første linjene", dikt: 1, tekst: `Jeg ser på den hvide himmel,
+      { les: "Jeg ser", av: "Sigbjørn Obstfelder. De tre første linjene, med å for aa", dikt: 1, tekst: `Jeg ser på den hvide himmel,
 jeg ser på de gråblå skyer,
 jeg ser på den blodige sol.` },
       `Mange lesere syntes det var merkelig. En sol kan ikke være blodig! Men tenk etter: Hvordan har den det, han som ser sola slik? Bildet forteller mindre om sola enn om øynene som ser den.`,
@@ -129,9 +129,9 @@ Et dikt på papir er bare halvferdig. Fredag holdt redaksjonen åpen scene i bib
       { feil: "Mange leser dikt med «diktstemme»: høytidelig, syngende og likt fra ende til annen.", rett: "Les det som om du fortalte det til én person. Hvert linjeskift er en mulighet for en pause, ikke en plikt. Finn ut hva du mener i hver linje, så kommer stemmen av seg selv." },
       { visste: "Overdrivelse med det motsatte fortegnet heter *underdrivelse*. Nordmenn er berømte for den. «Det var ikke så verst» kan bety at det var fantastisk, og «litt friskt» brukes gjerne når båten holder på å kantre." }],
       oppg: [
-        { grad: 1, sp: "Hvilket krydder er det? a) *Sju sultne søsken satt og spiste.* b) *Jeg har ventet i tusen år.* c) *Kom, sa hun. Kom, sa hun. Kom.* d) *Huset var stort. Mannen i det var liten.*", svar: "a) Bokstavrim. b) Overdrivelse. c) Gjentakelse. d) Kontrast." },
+        { grad: 1, sp: "Hvilket krydder er det? a) *Seks sultne søsken satt og spiste.* b) *Jeg har ventet i tusen år.* c) *Kom, sa hun. Kom, sa hun. Kom.* d) *Huset var stort. Mannen i det var liten.*", svar: "a) Bokstavrim. b) Overdrivelse. c) Gjentakelse. d) Kontrast." },
         { grad: 2, sp: "Lag en snøball-setning på minst seks ord, der hvert ord har én bokstav mer enn det forrige.", linjer: 2, svar: "For eksempel: *I en hel time sover katten.* (1, 2, 3, 4, 5 og 6 bokstaver.)" },
-        { grad: 3, sp: "Skriv to setninger om en skolegård ved hjelp av kontrast. Bruk ikke ett eneste adjektiv.", linjer: 3, svar: "For eksempel: *I hjørnet hylte tjue unger etter en ball. Ved veggen bandt en gutt skolissene for fjerde gang.*" },
+        { grad: 3, sp: "Skriv to setninger om en skolegård ved hjelp av kontrast. Bruk ikke ett eneste adjektiv.", linjer: 3, svar: "For eksempel: *I hjørnet hylte tjue unger etter en ball. Ved veggen bandt en gutt skolissene om og om igjen.*" },
         { grad: 4, sp: "Lag et funnet dikt: Velg ei side i ei avis, en bruksanvisning eller denne boka. Skriv av 12–20 ord i den rekkefølgen de kommer, og hopp over resten. Finn en tittel.", linjer: 7, svar: "For eksempel fra oppskriften på minavis: *Legg arket foran deg. / Brett ut igjen. / Skyv / til du ser det ovenfra.* Tittel: *Problemet*." },
         { grad: 5, sp: "Skriv en tale på åtte setninger til noe som skal kastes, for eksempel et par joggesko. Bruk ett tretall og én gjentakelse, og ikke noe mer. Marker pauser med / og //. Hold talen for noen.", linjer: 9, svar: "For eksempel: *Kjære sko. // Dere har vært til Spania, / til tannlegen / og i elva. // Dere sa aldri at dere var slitne. / Dere sa aldri at dere var våte. / Dere sa det bare med lukta. //*" }] },
     { navn: "Nummer seks", km: "KM14169 KM14176", inn: [

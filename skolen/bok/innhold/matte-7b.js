@@ -14,7 +14,7 @@ BOKER["matte-7"].mer = [...(BOKER["matte-7"].mer || []), () => rens([
 
 – Den satte vaktmesteren opp, sier Ragnhild. – Han var lei av folk som ville inn og «bare se litt». Han sa at den som kan regne, kan passe på et urverk også.
 
-Vetle er i gang før hun er ferdig med å snakke. Han regner bortover fra venstre på mobilen og får 292 876.
+Vetle er i gang før hun er ferdig med å snakke. Han taster inn ett tall om gangen, bortover fra venstre, og får 292 876.
 
 – Det er seks siffer, sier Birk.
 
@@ -206,7 +206,7 @@ $195 - 49d$`,
 
 **Vi må sjekke:** To minutter feil på elleve døgn. Tapet er nok ikke nøyaktig 49 minutter. Kan vi finne det mer nøyaktig?
 
-**Vi mener:** Ingen strøket ennå. Men vinden ser dårlig ut.`)
+**Vi mener:** Ingen nye er strøket. Men vinden ser dårlig ut.`)
     ],
     oppg: [
       O(1, "Hva blir 195 − 49d når d har disse verdiene?\na) d = 1\nb) d = 3\nc) d = 6", "a) 146   b) 48   c) −99"),

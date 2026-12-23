@@ -18,7 +18,7 @@ BOKER["natur-7"].mer = [...(BOKER["natur-7"].mer || []), () => [
 /* ==================== 6 KROPPEN ==================== */
 { navn: "De som jobber der inne", f: pulsrad(),
   laer: ["forklare hvordan organsystemene i kroppen samarbeider", "sammenligne lungene med en modell og si hva modellen ikke viser", "fortelle hva som skjer med kropp, hjerne og følelser i puberteten", "forklare hva samtykke og grenser er, og vite hvem som kan hjelpe"],
-  inn: [`Mens varselet ligger låst i skapet, bytter klassen tema. I tre måneder har de undersøkt fjellet. Nå skal de undersøke dem som arbeider i det, og seg selv.
+  inn: [`Mens varselet ligger låst i skapet, bytter klassen tema. I over to måneder har de undersøkt fjellet. Nå skal de undersøke dem som arbeider i det, og seg selv.
 
 Hanne er **bedriftssykepleier**. Hun passer på at ingen blir syke av jobben. En torsdag i november har hun målt pulsen på fem kolleger på samme tid. De er omtrent like gamle og like friske. Likevel slår noen av hjertene nesten dobbelt så fort som andre.
 
@@ -80,7 +80,7 @@ Så stor flate er fin for oksygen, men også utsatt. Når det blir boret og spre
 3. **Lukk det ute:** Arbeid i en hytte med renset luft.
 4. **Beskytt deg selv:** Bruk maske som passer. Den er det *siste* laget, ikke det første.
 
-Rekkefølgen gjelder ellers i livet også. Tobakksrøyk er et støv av tusenvis av stoffer, og damp fra e-sigaretter er ikke bare vann. Både røyk, damp og snus med **nikotin** gjør hjernen avhengig, og hjernen til unge blir det fortest. Det beste laget er det første: ikke begynne. Trenger noen hjelp til å slutte, kan helsesykepleier hjelpe uten å kjefte.`,
+Rekkefølgen gjelder ellers i livet også. Tobakksrøyk er ørsmå partikler og gasser, tusenvis av stoffer til sammen, og damp fra e-sigaretter er ikke bare vann. Både røyk, damp og snus med **nikotin** gjør hjernen avhengig, og hjernen til unge blir det fortest. Det beste laget er det første: ikke begynne. Trenger noen hjelp til å slutte, kan helsesykepleier hjelpe uten å kjefte.`,
     { eks: "Hvor mye luft går gjennom lungene til Kamal på en time i ro, og hvor mye når han arbeider?", los: ["**I ro:** 12 pust i minuttet · 0,5 L = 6 L i minuttet", "**I arbeid:** 24 pust · 1,5 L = 36 L i minuttet", "**På én time:** 6 · 60 = 360 L i ro, og 36 · 60 = 2160 L i arbeid", "**Betydning:** Han får i seg seks ganger så mye av det som er i lufta. Derfor er støv farligst for den som arbeider hardt."] },
     { gjor: "**Du trenger:** to hvite kort eller tykke ark, vaselin, teip, lupe, blyant.\n\nHva svever i lufta der du er?\n\n1. Tegn fem ruter på 1 cm² på hvert kort. Smør et tynt lag vaselin over dem.\n2. Velg to steder du tror er *ulike*, for eksempel ved gymsalen og i et stille rom. Skriv en hypotese.\n3. Legg kortene ut samtidig, like høyt over gulvet. La dem ligge et døgn.\n4. Tell kornene i hver rute med lupe. Regn ut gjennomsnittet for hvert kort.\n5. Hva slags støv er det? Tråder, korn, pollen?\n\n**Forklaring:** Du fanger bare støv som er stort nok til å falle ned. Det fineste svever videre. Metoden viser altså *ikke* alt. Hva kan du likevel si noe om?", navn: "Undersøkelse: støvfella" }
   ], oppg: [
@@ -121,7 +121,7 @@ Vondt i magen er vanlig, og varme eller bevegelse kan hjelpe. Er det så vondt a
 
 Den delen av hjernen som kjenner sterke følelser, er tidlig ferdig. Den delen foran, som planlegger og bremser, blir ferdig sist, først i tjueårene. Derfor kan ting føles enorme, og derfor er det lurt å vente en natt før du sender en sint melding.
 
-Søvnklokka flytter seg også. Mange i puberteten blir trøtte seinere på kvelden, men trenger fortsatt 9 til 10 timers søvn. Dagslys om morgenen og skjermen ute av senga hjelper.
+Søvnklokka flytter seg også. Mange i puberteten blir trøtte seinere på kvelden, men en tolvåring trenger fortsatt 9 til 11 timers søvn. Dagslys om morgenen og skjermen ute av senga hjelper.
 
 ### Tempoet er ditt
 
@@ -161,7 +161,7 @@ Stillhet er ikke et ja. Mange stivner når noe er ubehagelig. Derfor må den som
     { tab: [["Et ekte ja", "Ikke et ja"], ["«Ja, gjerne!»", "«Kanskje …»"], ["«Det vil jeg også.»", "«Hvis du absolutt må.»"], ["Hen kommer nærmere og smiler", "Hen sier ingenting, eller smiler stivt"]] },
     `### Kroppen din er din
 
-Ingen har lov til å ta på deg når du ikke vil. De private delene, munnen, brystene, skrittet og rumpa, er ekstra beskyttet. Voksne og større ungdommer har *aldri* lov til å be et barn om noe seksuelt. Loven sier at den som er eldst, har ansvaret. Det gjelder også hvis barnet sa ja, ikke sa noe, fikk en gave eller syntes noe av det var fint.
+Ingen har lov til å ta på deg når du ikke vil. De private delene, munnen, brystene, skrittet og rumpa, er ekstra beskyttet. Voksne og større ungdommer har *aldri* lov til å be et barn om noe seksuelt. Den seksuelle lavalderen i Norge er 16 år, for å beskytte barn og unge. Loven sier at den som er eldst, har ansvaret. Det gjelder også hvis barnet sa ja, ikke sa noe, fikk en gave eller syntes noe av det var fint.
 
 Skjer det noe slikt, er det **aldri din skyld**. Det er aldri for seint å si det. Og en hemmelighet som gir vondt i magen, er en du skal gi videre til en trygg voksen.
 

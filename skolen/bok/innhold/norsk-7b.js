@@ -21,7 +21,7 @@ Det går an. En tekst er full av valg: hvilke ord, hvilken rekkefølge, hvor lan
 Så gikk naboene hjem igjen, og neste morgen kom Odyssevs seg ut.
 
 Knepet virker fordi **ett ord kan gjøre ulike jobber**. Naboene hørte et *pronomen*. Kjempen mente et *navn*. For å se forskjellen må du kjenne ordklassene, og det er ti av dem.`,
-      { tab: [["Ordklasse", "Jobben", "Fra «Skolen klokka sju»"], ["substantiv", "navn på ting, folk, steder, ideer", "skole, knagg, stemmer"], ["verb", "det som skjer eller er", "låser, lukter, faller"], ["adjektiv", "beskriver", "våte, løs"], ["pronomen", "står i stedet for et substantiv", "jeg, den, ingen"], ["determinativ", "står til et substantiv og peker det ut", "**di** (jakka di), **ett** (ett rom)"], ["preposisjon", "viser plass og forhold", "i, på, langs"], ["adverb", "når, hvor, hvor mye, og ordet *ikke*", "ikke, der, så"], ["konjunksjon", "binder sammen likt og likt", "og, eller, men"], ["subjunksjon", "innleder leddsetninger", "før, at"], ["interjeksjon", "utrop, står alene", "(ingen! prøv *hysj*)"]], t: "De ti ordklassene" },
+      { tab: [["Ordklasse", "Jobben", "Fra «Skolen klokka sju»"], ["substantiv", "navn på ting, folk, steder, ideer", "skole, knagger, stemmer"], ["verb", "det som skjer eller er", "låser, lukter, faller"], ["adjektiv", "beskriver", "våte, løs"], ["pronomen", "står i stedet for et substantiv", "jeg, den, ingen"], ["determinativ", "står til et substantiv og peker det ut", "**di** (jakka di), **ett** (ett rom)"], ["preposisjon", "viser plass og forhold", "i, på, langs"], ["adverb", "når, hvor, hvor mye, og ordet *ikke*", "ikke, der, så"], ["konjunksjon", "binder sammen likt og likt: *og, eller, men*", "og"], ["subjunksjon", "innleder leddsetninger", "før, at"], ["interjeksjon", "utrop, står alene", "(ingen! prøv *hysj*)"]], t: "De ti ordklassene" },
       `### Alene eller sammen med noen?
 
 **Determinativ** er den klassen de fleste blander med pronomen. Det kalles også *bestemmerord*. Forskjellen er enkel når du ser på naboen:
@@ -37,7 +37,7 @@ Du kan ikke lære utenat at et ord *er* en ordklasse. Du må se hva det gjør i 
 Ordet *for* kan være tre ting. I «et brev **for** deg» er det preposisjon. I «Vi ventet, **for** kassa var tom» er det konjunksjon og betyr «fordi». I «Det er **for** mørkt» er det adverb og sier hvor mye.`,
       { feil: "Mange tror at adverb er det samme som adjektiv, siden begge «beskriver noe».", rett: "Adjektiv beskriver *substantiv*: en **rask** penn. Adverb sier noe om *verb, adjektiv eller hele setningen*: Han kommer **aldri**. Den er **veldig** løs. Vanlige adverb er *ikke, aldri, alltid, nå, her* og *kanskje*." },
       { tenk: "Vilde skrev i loggen: «INGENTING. Hvorfor svarer han ikke?? Eller hun!» Finn tre pronomen.", svar: "*Ingenting*, *han* og *hun*. (*Hvorfor* er et spørreadverb.)" },
-      `Yusuf talte ordklasser i begge arkene fra Ingen til øynene rant. Han fant 0 interjeksjoner, og bare ett adjektiv i de fem første setningene: *våte*. «Ingen roper ikke», sa han. Det tok et par sekunder før de andre skjønte setningen.`],
+      `Yusuf talte ordklasser i begge arkene fra Ingen til øynene rant. Han fant 0 interjeksjoner. I de fem første setningene var det bare ett ord som beskrev hvordan noe er: *våte*. «Ingen roper ikke», sa han. Det tok et par sekunder før de andre skjønte setningen.`],
       oppg: [
         { grad: 1, sp: "Finn ordklassen til de uthevede ordene: Vaktmesteren **låser** opp en **dør** **jeg** **ikke** kan se.", svar: "låser: verb. dør: substantiv. jeg: pronomen. ikke: adverb." },
         { grad: 2, sp: "Pronomen eller determinativ? a) **Dette** er rart. b) **Dette** arket er gammelt. c) **Noen** har skrevet det. d) **Noen** tekster er bedre enn andre. e) Er kassa **vår** full?", svar: "a) Pronomen. b) Determinativ. c) Pronomen. d) Determinativ. e) Determinativ." },
@@ -88,7 +88,7 @@ En ting er lett å glemme: Leddsetningen er **en del av** helsetningen, ikke noe
 
 ### Tre måter å avsløre en leddsetning på
 
-**1. Se på det første ordet.** Leddsetninger begynner som regel med en subjunksjon: *at, om, hvis, når, da, fordi, før, mens, selv om*. Eller de begynner med *som*.
+**1. Se på det første ordet.** Leddsetninger begynner som regel med en subjunksjon: *at, om, hvis, når, da, fordi, før, mens, selv om* eller *som*.
 
 **2. Bytt den ut med ett ord.** *Jeg vet **at kassa er tom*** kan bli *Jeg vet **det***. *Han kom **da klokka ringte*** kan bli *Han kom **da***.
 
@@ -118,7 +118,7 @@ I «Skolen klokka sju» står det: *Fire hundre stemmer på en gang.* Der er det
 
 Yusuf stolte ikke på følelser. Han talte ordene i hver eneste setning i «Skolen klokka sju».`,
       { f: lengder, t: "Seksten setninger, 149 ord. Det blir omtrent ni ord i hver." },
-      `Tallene sier noe øynene ikke så. Den lengste setningen handler om lyset som går gjennom huset, og den er lang fordi vandringen er lang. Den nest lengste handler om dem som går langs veggen. Du må gå hele veien sammen med dem. Rett foran står den korteste: *Noen løper.* De er allerede borte.
+      `Tallene sier noe øynene ikke så. Den lengste setningen handler om lyset som går gjennom huset, og den er lang fordi vandringen er lang. Den nest lengste handler om dem som går langs veggen. Du må gå hele veien sammen med dem. To setninger før står den korteste: *Noen løper.* De er allerede borte.
 
 Og helt til slutt: fem ord, alene på en linje. Forfatteren bremser. Når alt annet er sagt, står det én ting igjen.`,
       { eks: "Forklar virkningen av den siste setningen, *Jakka mi ligger på gulvet*, med fagord.", los: ["Hva er grepet? Setningen er kort, og den står alene som eget avsnitt.", "Hva står foran? *Klokka åtte er det en skole igjen. Fire hundre stemmer på en gang.* Bråk, mange, stort.", "Hva gjør overgangen? Fra 400 til én. Fra lyd til stillhet.", "Ferdig svar: *Den korte setningen står alene i sitt eget avsnitt, akkurat som jakka og den som eier den. Fordi den kommer rett etter fire hundre stemmer, blir stillheten rundt den tydeligere.*"] },
@@ -133,15 +133,15 @@ Et tall er bare nyttig når du har noe å måle det mot. Yusuf hentet to tekster
 «Reidar, da?» sa Zofia. «Han er her klokka sju. Han kjenner alle knaggene. Og han er morsom på en trist måte.»
 
 Yusuf skrev *Reidar* på en gul lapp. Med spørsmålstegn.`,
-      { feil: "Mange skriver: «Forfatteren bruker mange virkemidler, og det gjør teksten spennende.»", rett: "Det kan stå om hvilken som helst tekst. Si *hvilket* grep, *hvor* det står, og *hva* det gjør: «I tredje avsnitt står det bare to ord, *Noen løper*. Det gjør at vi nesten ikke rekker å se dem.»" },
-      { visste: "Forskere bruker datamaskiner til å telle ord og finne ut hvem som har skrevet tekster ingen vet hvem har skrevet. Det kalles *stilometri*. De teller ikke de fine ordene, men de små: *og, i, på, som*. Dem tenker nemlig ingen på når de skriver." }],
+      { feil: "Mange skriver: «Forfatteren bruker mange virkemidler, og det gjør teksten spennende.»", rett: "Det kan stå om hvilken som helst tekst. Si *hvilket* grep, *hvor* det står, og *hva* det gjør: «I fjerde avsnitt er en av setningene bare på to ord, *Noen løper*. Det gjør at vi nesten ikke rekker å se dem.»" },
+      { visste: "Forskere bruker datamaskiner til å telle ord og finne ut hvem som kan ha skrevet en tekst uten navn. Det kalles *stilometri*. De teller ikke de fine ordene, men de små: *og, i, på, som*. Dem tenker nemlig ingen på når de skriver." }],
       oppg: [
         { grad: 1, sp: "Hva forteller verbene om personen? a) Hun *smatt* inn. b) Han *trampet* inn. c) De *veltet* inn.", svar: "For eksempel: a) Hun var rask og ville ikke bli sett. b) Han var sint eller ville bli hørt. c) De var mange, i godt humør eller i full fart." },
         { grad: 2, sp: "Rett den overlessede setningen. Behold høyst to adjektiver, og bruk et bedre verb: *Den store, brune, gamle, slitne og triste hunden gikk veldig sakte over den lange, brede, tomme veien.*", svar: "For eksempel: *Den gamle hunden slepte seg over den tomme veien.*" },
         { grad: 3, sp: "Regn ut ord per setning i oppslaget til Reidar og i ukebrevet. Vis at tallene i tabellen stemmer.", svar: "Reidar: 4 + 3 + 2 = 9 ord, og 9 : 3 = 3. Ukebrevet: 19 + 14 = 33 ord, og 33 : 2 = 16,5, altså ca. 17." },
         { grad: 4, sp: "Zofia mistenker Reidar. Finn én setning i «Skolen klokka sju» som taler *mot* at han har skrevet den.", linjer: 3, svar: "«Vaktmesteren låser opp en dør jeg ikke kan se.» Der er vaktmesteren en annen enn «jeg». (Det beviser det ikke helt, for en forfatter kan late som. Men det taler mot.)" },
         { grad: 5, sp: "Lag en stilprofil av deg selv. Ta en tekst du har skrevet, minst ti setninger. Finn ord per setning, den lengste og den korteste, ett ord du bruker ofte, og hvordan du pleier å slutte. Hva ble du overrasket over?", linjer: 7, svar: "For eksempel: 13 ord per setning. Lengst: 31, kortest: 4. Jeg bruker *liksom* og *plutselig* ofte, og jeg slutter nesten alltid med at noen går hjem. Jeg visste ikke at jeg brukte *plutselig* seks ganger." }] },
-    { navn: "Lånte ord", ferd: ["s7-fremmedord"], antall: 1, inn: [
+    { navn: "Lånte ord", ferd: ["s7-fremmedord"], antall: [1, 1, 1, 1, 0], inn: [
       `«Hva *betyr* egentlig anonym?» spurte Inga.
 
 Hun slo det opp. Ordet kommer fra gresk, og det er satt sammen av to biter: *an-*, som betyr «uten», og et ord for «navn». Så fant hun bitene igjen i flere ord.`,
@@ -238,7 +238,7 @@ Regnestykket var riktig. Likevel var det noe galt med svaret. Husk på det: Et r
 
 ### Starten: rett inn
 
-Vi får ikke vite hvem Jo er, hvor gammel Jo er eller hvor bussen skal. Vi får en varm stol og tre prikker. Novella stoler på at du klarer deg, og nettopp fordi noe mangler, begynner du å lete.
+Vi får ikke vite hvem Jo er, hvor gammel Jo er eller hvor bussen skal. Vi får et varmt sete og tre prikker. Novella stoler på at du klarer deg, og nettopp fordi noe mangler, begynner du å lete.
 
 ### Vendepunktet: der noe snur
 
@@ -331,7 +331,7 @@ Nå kommer det som skjedde med 7B. Det finnes to slags som-setninger.`,
       { rad: [{ f: ark7(210, 128, Array.from({ length: 12 }, (_, i) => c7(24 + (i % 6) * 32, 26 + Math.floor(i / 6) * 34, 12, i < 3 ? ROD : "var(--kort)", `stroke="var(--ink)" stroke-width="2"`)).join("") + t7(105, 100, "Ett komma: velger ut noen", { s: 14 }) + t7(105, 119, "«de elevene som …»", { s: 13, v: 600 }), "Tolv ringer der bare tre er røde"), t: "Elevene i 7B som hadde glemt boka, fikk anmerkning." }, { f: ark7(210, 128, Array.from({ length: 12 }, (_, i) => c7(24 + (i % 6) * 32, 26 + Math.floor(i / 6) * 34, 12, ROD, `stroke="var(--ink)" stroke-width="2"`)).join("") + t7(105, 100, "To komma: gjelder alle", { s: 14 }) + t7(105, 119, "«og de hadde forresten …»", { s: 13, v: 600 }), "Tolv ringer der alle er røde"), t: "Elevene i 7B, som hadde glemt boka, fikk anmerkning." }] },
       { eks: "Skal det være ett eller to komma? *Vaktmesteren som heter Reidar låser døra.* (Skolen har bare én vaktmester.)", los: ["Finn leddsetningen: *som heter Reidar*. Den slutter foran verbet *låser*, så der skal det uansett være komma.", "Prøv å stryke den: *Vaktmesteren låser døra.* Vet vi fortsatt hvem det er? Ja, for det er bare én.", "Da er leddsetningen en *ekstra opplysning*, og den skal ha komma på begge sider.", "Svar: *Vaktmesteren, som heter Reidar, låser døra.* (Hadde skolen hatt tre vaktmestere, ville det vært ett komma, for da trengs navnet for å vite hvem.)"] },
       { feil: "Mange setter komma «der man puster»: *Den gamle grønne skrivemaskinen på loftet, virker ennå.*", rett: "Her er det ingen leddsetning, bare et langt subjekt. Da skal det ikke være noe komma mellom subjektet og verbalet. Puste får du gjøre når du vil." },
-      { regel: `- Leddsetning først: komma etter den. *Når den kom, jublet vi.*
+      { regel: `- Leddsetning først: komma etter den. *Da den kom, jublet vi.*
 - Leddsetning midt inni: komma etter den. *Brevet som kom, var kort.*
 - Bare en ekstra opplysning: komma på begge sider. *Brevet, som kom mandag, var kort.*
 - Leddsetning sist: som regel ikke komma. *Vi jublet da den kom.*

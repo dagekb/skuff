@@ -24,10 +24,10 @@ Hun lyttet på byen i en hel uke. Hun sto i køen på butikken og på bryggekant
       `«Æ veit itj kor nøkkelen e», sa Reidar.
 
 Yusuf noterte. Han hadde en ny liste: *Ulike måter folk i Ospevik sier «ikke» på*. Så langt var han oppe i fem. Reidar er fra Namdalen, Magnhild fra Volda, kokka i kantina fra Østfold, og mormoren til Vilde er fra Toten.`,
-      { tab: [["Hvem", "Fra", "Sier"], ["Reidar", "Namdalen", "Æ veit **itj**."], ["Magnhild", "Volda", "Eg veit **ikkje**."], ["kokka", "Østfold", "Jæ veit **inte**."], ["mormor", "Toten", "Je veit **itte**."], ["Vilde", "Ospevik", "Jeg vet **ikke**!"]], t: "Yusufs liste. Husk at folk fra samme sted også kan snakke ulikt." },
+      { tab: [["Hvem", "Fra", "Sier"], ["Reidar", "Namdalen", "Æ veit **itj**."], ["Magnhild", "Volda", "Eg veit **ikkje**."], ["kokka", "Østfold", "Jæ veit **ente**."], ["mormor", "Toten", "Je veit **itte**."], ["Vilde", "Ospevik", "Jeg vet **ikke**!"]], t: "Yusufs liste. Husk at folk fra samme sted også kan snakke ulikt." },
       `En **dialekt** er måten folk snakker på i et område. Alle som snakker norsk, har et *talemål*, også de som tror at de «ikke har noen dialekt». Vil du høre hvor noen kommer fra, bør du lytte etter tre ting:
 
-- **Småordene.** *Jeg, eg, æ, e, je, i.* *Ikke, ikkje, itj, inte.* *Hva, ka, kva, å.* De brukes hele tida, så de røper mye.
+- **Småordene.** *Jeg, eg, æ, e, je, i.* *Ikke, ikkje, itj, ente.* *Hva, ka, kva, å.* De brukes hele tida, så de røper mye.
 - **Lydene.** Skarre-r bak i munnen (mye av Sørlandet og Vestlandet). Tykk l i *sol* (Østlandet og Trøndelag). Bløte konsonanter helt i sør, der *kake* blir *kage*. Myk n og l i mye av Midt-Norge og nordover: *mannj, ballj*.
 - **Melodien.** Den er vanskelig å skrive ned, men du hører den før du hører ordene.
 
@@ -83,8 +83,8 @@ Det finnes flere samiske språk. I Norge er nordsamisk, lulesamisk og sørsamisk
 
 ### En stemme fra 1910
 
-Johan Turi (1854–1936) var jeger og reindriftssame. Boka hans, *Muitalus sámiid birra* (en fortelling om samene), regnes som den første boka om samenes liv skrevet på samisk av en same. Han skrev den fordi han var lei av at andre skrev feil. Slik begynner den:`,
-      { les: "Fortelling om samene", av: "Johan Turi, 1910. Oversatt fra nordsamisk og litt forkortet for denne boka", tekst: `Jeg er en same som har gjort alt slags samisk arbeid, og jeg kjenner alt ved samenes forhold.
+Johan Turi (1854–1936) var jeger og reindriftssame. Boka hans, *Muitalus sámiid birra* (en fortelling om samene), regnes som den første boka som er skrevet på samisk av en same om samenes eget liv. Han skrev den fordi han var lei av at andre skrev feil. Slik begynner den:`,
+      { les: "Fortelling om samene", av: "Johan Turi, 1910. Fritt oversatt fra nordsamisk og forkortet for denne boka", tekst: `Jeg er en same som har gjort alt slags samisk arbeid, og jeg kjenner alt ved samenes forhold.
 
 Når en same kommer inn i et lukket rom, forstår han ikke stort, for vinden får ikke blåse mot nesa hans. Tankene hans flyter ikke når det er vegger rundt og tett over hodet. […] Men når en same er på høye fjell, da har han en ganske klar forstand. Og hvis det fantes et møtested der oppe på et høyt fjell, så kunne nok en same forklare sine egne saker riktig godt.
 
@@ -98,7 +98,7 @@ I samisk tradisjon har året åtte årstider. De har ingen datoer. De begynner n
       { f: hjul9, t: "Åtte årstider på nordsamisk" },
       `### Det som nesten ble borte
 
-I mer enn hundre år prøvde den norske staten å gjøre samer og kvener helt norske. Barna fikk ikke bruke språket sitt på skolen. Det kalles **fornorsking**. Mange foreldre sluttet å snakke samisk til barna sine, ikke fordi de ikke var glad i språket, men for at barna skulle slippe å ha det vondt. I 2018 ba Stortinget en kommisjon om å undersøke det som hadde skjedd. Den la fram rapporten sin i 2023.
+I mer enn hundre år prøvde den norske staten å gjøre samer, kvener og skogfinner helt norske. Barna fikk ikke bruke språket sitt på skolen. Det kalles **fornorsking**. Mange foreldre sluttet å snakke samisk til barna sine, ikke fordi de ikke var glad i språket, men for at barna skulle slippe å ha det vondt. I 2018 ba Stortinget en kommisjon om å undersøke det som hadde skjedd. Den la fram rapporten sin i 2023.
 
 Áhkku var sju år da hun begynte på internatskole. Da hun fikk barn selv, snakket hun norsk til dem. «Mamma kan nesten ikke samisk», sa Iŋgá. «Så jeg lærer av áhkku. På telefonen. Hun hopper over ett ledd.»
 

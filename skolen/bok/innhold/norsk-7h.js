@@ -9,9 +9,9 @@ const spredning10 = (() => { const st = [[70, 1, "Du deler", ""], [225, 23, "Kla
 /* Lysbilder: ett som hjelper og ett som hindrer */
 const lys10 = (inni, alt) => ark7(300, 176, r7(3, 3, 294, 170, "var(--kort)", 6, `stroke="var(--ink)" stroke-width="3"`) + inni, alt);
 const daarlig10 = lys10(t7(150, 26, "Prosjekt om det stille rommet på skolen", { s: 13.5 }) + ["Vi har jobbet med et rom i to måneder.", "Det er et rom ved biblioteket som er stille.", "Rommet har tre stoler og en lampe og en regel.", "Vi målte lyden i kantina, og den var 78 dB.", "Det er høyt, og mange synes det er for høyt.", "Vi synes at rommet bør være åpent hver dag.", "Det kom ni svar på leserinnlegget vårt om dette.", "Noen var for, og noen var mot, og noen visste ikke.", "Takk for oss! Har noen spørsmål? Hilsen avisa"].map((l, i) => t7(16, 47 + i * 14.4, "• " + l, { s: 11, a: "start", v: 500 })).join(""), "Lysbilde fullt av små bokstaver");
-const god10 = lys10(t7(150, 70, "78 dB", { s: 52, f: ROD }) + t7(150, 100, "Sånn låter kantina klokka 11.40.", { s: 16 }) + t7(150, 158, "Kilde: egen måling, uke 18", { s: 12, v: 500, f: "var(--svak)" }) + Array.from({ length: 23 }, (_, i) => { const h = 6 + 13 * Math.abs(Math.sin(i * 1.7)); return r7(44 + i * 9.4, 126 - h / 2, 5, h, BLAA, 2); }).join(""), "Lysbilde med ett stort tall: 78 dB. Sånn låter kantina klokka 11.40.");
+const god10 = lys10(t7(150, 70, "78 dB", { s: 52, f: ROD }) + t7(150, 100, "Sånn låter kantina klokka 11.40.", { s: 16 }) + t7(150, 158, "Kilde: egen måling, uke 17", { s: 12, v: 500, f: "var(--svak)" }) + Array.from({ length: 23 }, (_, i) => { const h = 6 + 13 * Math.abs(Math.sin(i * 1.7)); return r7(44 + i * 9.4, 126 - h / 2, 5, h, BLAA, 2); }).join(""), "Lysbilde med ett stort tall: 78 dB. Sånn låter kantina klokka 11.40.");
 const kapittel10 = { navn: "Den siste utgaven", laer: ["å tenke gjennom hva du deler, og hvordan det virker på andre", "å stille de fire nettvettspørsmålene", "å bearbeide en tekst til den sier det du mener", "å holde en presentasjon for et publikum", "å samle trådene i en lang fortelling"],
-  inn: [`Nummer ti skulle bli det siste. Etter sommeren skulle de fem på ungdomsskolen, og 6. trinn hadde alt begynt å spørre om de kunne overta kassa.
+  inn: [`Nummer ti skulle bli det siste, og de ga seg selv to uker på å lage det. Etter sommeren skulle de fem på ungdomsskolen, og 6. trinn hadde alt begynt å spørre om de kunne overta kassa.
 
 «Vi lager ei bilderekke på baksiden», sa Vilde. «Klassen fra første til sjuende. Jeg finner bildene.»
 
@@ -53,7 +53,7 @@ På skrift ser vi ikke hvordan den andre har det. Sindre satt på samme rad den 
 Også av deg selv viser du et utvalg. Folk legger ut det tjuende bildet, ikke det første. En **algoritme**, altså reglene som bestemmer hva du får se, plukker så ut det den tror du blir sittende og se på. Den vet ikke hva som er bra for deg. Den vet hva du trykket på i går. Ser du bare de beste dagene til alle andre, er det lett å tro at det er noe galt med dine vanlige.`,
       { eks: "Hva sier de ulike svarene i klassechatten om dem som skrev dem? Er de fire som ikke lo, uten ansvar?", los: ["Vilde startet det. Uten henne hadde det ikke vært noe å le av.", "De nitten lo og ble med på å spre følelsen. Den som ler av noe sårende, gjør det større.", "Tre sa ingenting. De gjorde det ikke verre, men han kunne ikke vite at de var uenige.", "Zofia skrev to ord om *diktet*. Hun så teksten og ikke maskinen. To vanlige ord kan være nok til at noen husker dem i to og et halvt år."] },
       { feil: "Mange tenker: «Alle andre lo også, så jeg gjorde ikke noe spesielt.»", rett: "Det er akkurat det alle de nitten tenkte. For den det gjaldt, ble det nitten ganger så mye. Å være en av mange gjør ikke det du gjorde mindre. Det gjør det han fikk, større." },
-      { tenk: "Vilde ser nå hvem Ingen er. Hvilke to linjer i diktet fra 2024 har du møtt før i denne boka, og hvor?", svar: "*Så stopper det* ligner på slutten av «Tre prikker» (*Så stoppet de.*), der noen går i ei trapp. Og aa-ene og e-en som hopper, er de samme som i alle tekstene fra Ingen." }],
+      { tenk: "Vilde ser nå hvem Ingen er. Hvilke to linjer i diktet fra 2024 har du møtt før i denne boka, og hvor?", svar: "«Den kan ikke si å»: Også det femte arket, i kapittel 9, handler om en maskin som ikke kunne det. «Så stopper det»: Slik slutter nesten «Tre prikker» i kapittel 3 («Så stoppet de»). Og aa-ene og e-en som hopper, er de samme som i alle tekstene fra Ingen." }],
       oppg: [
         { grad: 1, sp: "Skriv meldingene om, så de ikke kan misforstås: a) *Ok.* b) *Hvorfor kom du ikke* c) *Fin genser…*", svar: "For eksempel: a) Ok, da gjør vi det! b) Vi savnet deg i går. Gikk det bra? c) Så fin genser du hadde! Jeg mener det." },
         { grad: 2, sp: "Hva ville du ha gjort i klassechatten den 16. oktober? Skriv meldingen du ville sendt til a) hele gruppa, b) bare til den som hadde skrevet diktet.", linjer: 4, svar: "For eksempel: a) *Dette er hans. Slett det, da.* b) *Jeg synes diktet var fint. Skal jeg si fra til læreren sammen med deg?*" },
@@ -85,7 +85,11 @@ Dette tar mange feil av. Vil tjuetre av tjuefire ha klassebildet på nettet, er 
 
 Du framstiller folk hver gang du skriver om dem. *Han er så rar* er en dom over et helt menneske. *Han skriver på en gammel maskin* er noe som er sant. Skriv om det folk **gjør**, og la leseren tenke resten selv.
 
-Og bilder kan være laget av ingenting. Med **kunstig intelligens (KI)** kan hvem som helst lage et bilde av en ekte person i en situasjon som aldri har skjedd. Det er å gjøre noen til en figur i en løgn, og det kan være straffbart. Deler du noe som er laget eller endret med KI, sier du fra. Handler det om en ekte person, lar du være.`,
+Og bilder kan være laget av ingenting. Med **kunstig intelligens (KI)** kan hvem som helst lage et bilde av en ekte person i en situasjon som aldri har skjedd. Det er å gjøre noen til en figur i en løgn, og det kan være straffbart. Deler du noe som er laget eller endret med KI, sier du fra. Handler det om en ekte person, lar du være.
+
+### Når noe alt er delt
+
+Er det du som er på bildet, og har du ikke sagt ja? Da er det ikke din skyld. Si fra til en voksen med en gang, og be den som delte det, om å slette det. På **slettmeg.no** får du gratis råd om hvordan ting kan fjernes fra nettet.`,
       { eks: "Farmor legger ut bilder av deg på nettet. Du ser rar ut på flere av dem, og på ett kan man lese navnet på skolen. Bruk de fire spørsmålene. Hva gjør du?", los: ["*Lov:* Hun spurte ikke. Du har rett til å si nei, også til familien.", "*Personvern:* Skolenavnet forteller hvor du er hver dag. Det bildet er viktigst å få bort.", "*Sannhet:* Bildene er ekte, så det er ikke problemet.", "*Omtanke:* Hun er stolt av deg og har ikke tenkt på det. Ring henne og si det vennlig: «Kan du ta bort det bildet? Og kan du spørre meg neste gang?»"] },
       `### Veggen kommer ned
 
@@ -200,7 +204,7 @@ Så slo han på tasten. *Tokk. Tokk.*
 
 *Så stopper det.*
 
-Fire hundre mennesker var stille på en gang.
+Over fire hundre mennesker var stille på en gang.
 
 Så begynte Reidar å klappe, bakerst i salen, med hendene over hodet.`],
       oppg: [
@@ -228,7 +232,7 @@ Kanskje handler den om å bli **lest ferdig**. Kanskje om at språk er spor: Alt
       `### Til deg som skal på ungdomsskolen
 
 Dette kan du nå. Kryss av inni deg, og bla tilbake hvis noe skurrer.`,
-      { tab: [["Jeg kan …", "Kapittel"], ["lese det som ikke står der, og velge lesemåte etter formålet", "1, 3"], ["tilpasse språk og sjanger til den som skal lese", "1, 5, 9"], ["bruke ord som *subjekt, leddsetning* og *presens* når jeg snakker om språk", "2"], ["skrive rent, med komma, *og/å* og tegn på riktig plass", "3"], ["finne kilder, vurdere dem og vise til dem", "4"], ["si imot på en saklig måte og gi en grunn", "5"], ["forstå bilder, reklame og fagtekster, og skrive egne", "6"], ["lese og lage dikt og leke med virkemidler", "7"], ["lese dansk, svensk og nynorsk, og skrive nynorsk selv", "8"], ["snakke om dialekter, samiske språk og identitet med respekt", "9"], ["dele med omtanke, bearbeide og presentere", "10"]] },
+      { tab: [["Jeg kan …", "Kapittel"], ["lese det som ikke står der, og velge lesemåte etter formålet", "1, 3"], ["tilpasse språk og sjanger til den som skal lese", "1, 5, 9"], ["bruke ord som *subjekt, adverb* og *leddsetning* når jeg snakker om språk", "2"], ["skrive rent, med komma og hermetegn på riktig plass", "3"], ["finne kilder, vurdere dem og vise til dem", "4"], ["si imot på en saklig måte og gi en grunn", "5"], ["forstå bilder, reklame og fagtekster, og skrive egne", "6"], ["lese og lage dikt og leke med virkemidler", "7"], ["lese dansk, svensk og nynorsk, og skrive nynorsk selv", "8"], ["snakke om dialekter, samiske språk og identitet med respekt", "9"], ["dele med omtanke, bearbeide og presentere", "10"]] },
       `På ungdomsskolen får du karakterer for første gang, du skriver mer på sidemål, og tekstene blir lengre. Men verktøyene er de samme. En god setning er en god setning i 10. klasse også.
 
 Skrivemaskinen står nå på bordet i Stille rom, ved siden av lampa. Alle kan bruke den. Regelen er den samme som før: Ingen spør hvorfor du er der.

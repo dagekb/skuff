@@ -104,7 +104,7 @@ Anton har en almanakk innenfor jakka. Det har han alltid hatt. Han legger den p�
     ],
     oppg: [
       O(2, "Hva må du endre i programmet til Birk for å få de **ti** neste gangene?", "range(4) må bli range(10)."),
-      O(3, "Regn ut den femte gangen: 55.75 + 14.75. Hvilken dato og hvilket klokkeslett blir det? Oktober har 31 dager.", "70.5. 70 − 30 − 31 = 9, så det er 9. november kl. 12. Da er det nymåne igjen."),
+      O(3, "Regn ut den femte gangen: 55.75 + 14.75. Hvilken dato og hvilket klokkeslett blir det? Oktober har 31 dager.", "70.5. 70 − 30 − 31 = 9, så det er 9. november kl. 12, hvis vi ser bort fra at klokka stilles til vintertid imens. Den dagen er det nymåne igjen."),
       O(3, "Birk vil bare ha hver **andre** gang, altså nymånene. Hvilken linje må han endre, og til hva? Hvilke tre tall skrives ut først?", "Siste linje: d = d + 29.5. Da skrives 11.5, 41.0 og 70.5."),
       O(4, "Hva skriver programmet ut, og hva forteller tallet om uret? Finn svaret uten datamaskin.", "24. Så mange ganger viser uret riktig i løpet av 365 døgn etter den første gangen, for 365 : 14,75 ≈ 24,7.", { f: KODE(["n = 0", "for i in range(1, 100):", "    if 14.75 * i <= 365:", "        n = n + 1", "print(n)"], ["24"], { skjul: true }) }),
       O(4, "Programmet skal skrive ut omtrent hva uret viser kl. 12 hver dag, i minutter etter tolv. Tegnet % gir resten når man deler, så 730 % 720 er 10. Hva skrives ut? Hvilke klokkeslett er det?", "671.2, 622.4 og 573.6. Det er 11.11, 10.22 og 9.34, akkurat som i loggen for 12., 13. og 14. september.", { f: KODE(["m = 720", "for dag in range(12, 15):", "    m = (m - 48.8) % 720", "    print(round(m, 1))"], ["671.2", "622.4", "573.6"], { skjul: true }) }),

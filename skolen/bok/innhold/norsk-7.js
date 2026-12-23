@@ -68,7 +68,7 @@ Så kommer de første. Man hører hvem det er på skrittene. Noen løper. Noen g
 Klokka åtte er det en skole igjen. Fire hundre stemmer på en gang.
 
 Jakka mi ligger på gulvet.`;
-const isfjell = ark7(420, 250, r7(0, 0, 420, 250, "#dcecf5", 8) + p7("M0 96H420V250H0Z", "#7fb0cc") + p7("M150 96L178 40L204 22L236 48L262 96Z", "#fff", "#9fc3d6", 2) + p7("M150 96H262L318 140L300 206L226 238L148 226L104 160Z", "#cfe5f0", "#9fc3d6", 2) + t7(206, 78, "«Jakka mi ligger på gulvet.»", { s: 13, f: BL }) + t7(208, 134, "Den sto på den løse knaggen.", { s: 13, f: BL }) + t7(206, 160, "Den som skriver, er på skolen.", { s: 13, f: BL }) + t7(204, 186, "Ingen tok den opp.", { s: 13, f: BL }) + t7(66, 30, "det som står", { s: 14, f: "#24506b" }) + t7(56, 122, "det vi må", { s: 14, f: "#123547" }) + t7(56, 139, "finne ut", { s: 14, f: "#123547" }), "Et isfjell. Over vannet: Jakka mi ligger på gulvet. Under vannet: Den sto på den løse knaggen. Den som skriver, er på skolen. Ingen tok den opp.");
+const isfjell = ark7(420, 250, r7(0, 0, 420, 250, "#dcecf5", 8) + p7("M0 96H420V250H0Z", "#7fb0cc") + p7("M150 96L178 40L204 22L236 48L262 96Z", "#fff", "#9fc3d6", 2) + p7("M150 96H262L318 140L300 206L226 238L148 226L104 160Z", "#cfe5f0", "#9fc3d6", 2) + t7(206, 78, "«Jakka mi ligger på gulvet.»", { s: 13, f: BL }) + t7(208, 134, "Den hang på den løse knaggen.", { s: 13, f: BL }) + t7(206, 160, "Den som skriver, er på skolen.", { s: 13, f: BL }) + t7(204, 186, "Ingen tok den opp.", { s: 13, f: BL }) + t7(66, 30, "det som står", { s: 14, f: "#24506b" }) + t7(56, 122, "det vi må", { s: 14, f: "#123547" }) + t7(56, 139, "finne ut", { s: 14, f: "#123547" }), "Et isfjell. Over vannet: Jakka mi ligger på gulvet. Under vannet: Den hang på den løse knaggen. Den som skriver, er på skolen. Ingen tok den opp.");
 const kapittel1 = { navn: "Ingen har skrevet", laer: ["å finne det som står mellom linjene, og bevise det", "å velge lesemåte og verktøy etter teksten og formålet", "å velge riktig sjanger, og kjenne igjen trekkene i den", "å skifte mellom formelt og uformelt språk", "å skrive med flyt for hånd og på tastatur"],
   inn: [`Utenfor vinduet til redaksjonen står en osp. Bladene på den skjelver selv når det nesten ikke blåser. Et *blad* er noe som vokser på et tre. Det er også noe man leser. Derfor heter skoleavisa i Ospevik *Ospeløvet*, og derfor står det under navnet: «Bladet som beveger seg».
 
@@ -229,7 +229,7 @@ Begge skrev det ned. Det første er en *slutning om alder*, det andre en *slutni
       { gjor: "Skriv den samme beskjeden tre ganger: Du kommer ikke på trening i kveld fordi du er syk. Den første går til bestevennen din, den andre til treneren, den tredje til en trener du aldri har møtt, i en klubb du nettopp har begynt i. Les dem høyt etter hverandre. Hva er det første som forandrer seg?", navn: "Tre innstillinger" }],
       oppg: [
         { grad: 1, sp: "Finn fem ting i det første utkastet til Vilde som ikke passer til et trykkeri.", svar: "For eksempel: «Heisann!!», «verdens feteste», to spørsmålstegn, «asap», «eller noe», «sånn passe mange», «Snakkes», smilefjeset." },
-        { grad: 2, sp: "Skriv et godt emnefelt til hver e-post. a) Du har glemt gymbagen på bussen. b) Klassen din vil besøke museet 12. mai. c) Du kan ikke møte til time hos tannlegen.", svar: "For eksempel: a) Glemt gymbag på buss 12, mandag 3. mai. b) Klassebesøk 12. mai, 24 elever. c) Avbestilling av time torsdag 6. mai." },
+        { grad: 2, sp: "Skriv et godt emnefelt til hver e-post. a) Du har glemt gymbagen på bussen. b) Klassen din vil besøke museet 12. mai. c) Du kan ikke møte til time hos tannlegen.", svar: "For eksempel: a) Glemt gymbag på buss 12, mandag 3. mai. b) Klassebesøk 12. mai, 24 elever. c) Avbestilling av time torsdag 29. april." },
         { grad: 3, sp: "Skriv om til enkelt, høflig og presist språk: a) *Yo, når åpner dere a?* b) *Det anmodes herved om at sykler ikke hensettes foran inngangspartiet.*", svar: "For eksempel: a) Hei! Når åpner dere på lørdag? b) Vennligst ikke sett sykler foran inngangen." },
         { grad: 4, sp: "Du vil låne en fotball av naboklassen, få lov til å bruke gymsalen etter skoletid, og ønske bestefar til lykke med dagen. Skriv den første setningen i hver melding. Hvilken ble mest formell, og hvorfor?", linjer: 6, svar: "For eksempel: «Kan vi låne ballen deres i storefri?» / «Vi er åtte elever som ønsker å bruke gymsalen torsdag kl. 15–16.» / «Gratulerer så mye med dagen, verdens beste bestefar!» Den til skolen er mest formell, for der bes det om noe viktig, og andre skal ta en avgjørelse." },
         { grad: 5, sp: "En bedrift skriver til kundene sine: *«Heisann, gjengen! Vi har dessverre rotet bort passordene deres, oops 🙈»* Hva er galt med tonen? Skriv en bedre melding, og begrunn to av valgene dine.", linjer: 7, svar: "For eksempel: Saken er alvorlig, men tonen er en spøk, og da virker det som om bedriften ikke bryr seg. «Passordene til kundene våre kan ha kommet på avveie. Bytt passord i dag. Vi beklager.» Jeg valgte å si rett ut hva kunden må gjøre, og å be om unnskyldning uten smilefjes." }] },
@@ -270,10 +270,10 @@ De fleste på 7. trinn skriver raskt med noen få fingre og ser ned hele tida. D
         { grad: 5, sp: "På skrivemaskin kan du ikke slette. Skriv fem linjer for hånd om morgenen din, uten å stryke eller rette noe. Hvordan påvirket det måten du skrev på? Hva sier det om tekstene til Ingen?", linjer: 7, svar: "For eksempel: Jeg tenkte lenger før hver setning, og setningene ble kortere. Ingen har trolig skrevet kladd først eller tenkt veldig nøye, for det er ingen feil i arkene." }] }],
   sam: ["Å **lese mellom linjene** er å legge sammen et spor i teksten og det du vet. Du må kunne peke på sporet.", "Velg lesemåte etter **formålet**: letelese, skumlese, nærlese eller leseflyt. Velg notat etter hvordan teksten er bygd.", "En **sjanger** er en avtale med leseren. Velg den etter hva du vil med teksten.", "En nyhet har det viktigste først og ingen meninger fra skribenten.", "**Formelt** språk er enkelt, høflig og presist. Spør hvem, hvorfor og hvor.", "**Funksjonell håndskrift** er leselig og rask nok. På tastatur skal øynene være på teksten."] });
 bok("norsk-7", { navn: "Norsk 7", under: "Hvem er Ingen?", fag: ["lesing", "skriving"], trinn: 7, sett: ["norsk-7"], tegn: [],
-  om: "En rød postkasse, en skoleavis som har vært borte i elleve år, og en tekst signert «Ingen». Bli med redaksjonen i Ospeløvet gjennom ti uker og ti kapitler. Du får bruk for alt du kan i norsk: novelle og nyhet, grammatikk og kildekritikk, nynorsk, dansk og samisk, argumenter, dikt og nettvett. Sporene ligger framme for den som leser nøye.",
+  om: "En rød postkasse, en skoleavis som har vært borte i elleve år, og en tekst signert «Ingen». Bli med redaksjonen i Ospeløvet gjennom en hel vår og ti kapitler. Du får bruk for alt du kan i norsk: novelle og nyhet, grammatikk og kildekritikk, nynorsk, dansk og samisk, argumenter, dikt og nettvett. Sporene ligger framme for den som leser nøye.",
   forside: forside7,
   ord: {
-    "aktiv": "En setning der subjektet gjør noe: Måka tok matpakken.",
+    "aktiv": "En setning der subjektet gjør noe: Måka tok matpakka.",
     "algoritme": "Regler en datamaskin følger. På nettet bestemmer den blant annet hva du får se.",
     "anonym": "Uten navn, eller med et navn som er holdt hemmelig.",
     "argument": "En grunn du gir for det du mener.",
@@ -283,7 +283,7 @@ bok("norsk-7", { navn: "Norsk 7", under: "Hvem er Ingen?", fag: ["lesing", "skri
     "dialekt": "Måten folk snakker på i et område.",
     "enderim": "Like lyder i slutten av verselinjer: vogga og stogga.",
     "fagord": "Et presist ord folk bruker når de kan mye om noe, for eksempel bladstilk.",
-    "fornorsking": "Statens forsøk på å få samer og kvener til å legge bort språket og kulturen sin.",
+    "fornorsking": "Statens forsøk på å få samer, kvener og skogfinner til å legge bort språket og kulturen sin.",
     "frampek": "En liten ting tidlig i en fortelling som får betydning seinere.",
     "helsetning": "En setning som kan stå alene og gi mening.",
     "identitet": "Hvem du er, og hva du føler at du hører til.",
@@ -304,7 +304,7 @@ bok("norsk-7", { navn: "Norsk 7", under: "Hvem er Ingen?", fag: ["lesing", "skri
     "målgruppe": "De menneskene en tekst eller en reklame er laget for.",
     "nabospråk": "Svensk og dansk, sett fra Norge.",
     "novelle": "En kort fortelling med få personer og ett viktig øyeblikk.",
-    "objekt": "Det eller den som handlingen går ut over: Måka tok matpakken.",
+    "objekt": "Det eller den som handlingen går ut over: Måka tok matpakka.",
     "opphavsrett": "Retten den som har laget noe, har til å bestemme over det.",
     "passiv": "En setning der vi ikke får vite hvem som gjør noe, eller får vite det til slutt: Vinduet ble knust.",
     "personvern": "Retten til å bestemme over opplysninger om deg selv.",

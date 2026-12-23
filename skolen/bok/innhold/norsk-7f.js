@@ -48,7 +48,7 @@ Sindre satte sider. Han hadde hodetelefonene på.
 
 ### En keiser og et barn
 
-Hos H.C. Andersen (1805–1875) er både aa-ene og de store bokstavene på plass. Eventyret er fra 1837. To bedragere har sydd klær som bare kan ses av dem som er flinke i jobben sin. Så keiseren går naken gjennom byen, og ingen tør å si noe.`,
+Hos H.C. Andersen (1805–1875) er både aa-ene og de store bokstavene på plass. Eventyret er fra 1837. To bedragere sier at de har sydd klær som er usynlige for alle som er dumme eller dårlige i jobben sin. Så keiseren går naken gjennom byen, og ingen tør å si noe.`,
       { les: "Keiserens nye Klæder", av: "H.C. Andersen, 1837. Litt av slutten", tekst: `»Men han har jo ikke noget paa,« sagde et lille Barn. »Herre Gud, hør den Uskyldiges Røst,« sagde Faderen; og den Ene hvidskede til den Anden, hvad Barnet sagde.
 
 »Men han har jo ikke noget paa,« raabte tilsidst hele Folket.` },
@@ -83,7 +83,7 @@ Somme tider saknar eg lyden av ho. Han var ikkje vakker. Men han fortalde heile 
 
 ### Slik leser du en lengre nynorsk tekst
 
-Du trenger ikke kunne alle ordene. Finn **hvem, hva, hvor** og **hvorfor** først. På nynorsk heter spørreordene *kven, kva, kvar* og *kvifor*, og *hvordan* heter *korleis*. Så mange som begynner på *hv* på bokmål, begynner på *k* på nynorsk.`,
+Du trenger ikke kunne alle ordene. Finn **hvem, hva, hvor** og **hvorfor** først. På nynorsk heter spørreordene *kven, kva, kvar* og *kvifor*, og *hvordan* heter *korleis*. Spørreord som begynner på *hv* på bokmål, begynner altså på *k* på nynorsk.`,
       { tab: [["Mønster", "Bokmål", "Nynorsk"], ["hv- → kv-", "hva, hvit", "kva, kvit"], ["-lig → -leg", "farlig, vanlig", "farleg, vanleg"], ["-het → -leik (ofte)", "kjærlighet, trygghet", "kjærleik, tryggleik"], ["e → ei, ø → au/øy", "sten, drøm", "stein, draum"], ["egne ord", "sannhet, bare, forskjell", "sanning, berre, skilnad"]], t: "Mønstre som hjelper" },
       { eks: "Hva betyr *trong* i «alle bokstavane eg trong»? Du kan ikke slå det opp akkurat nå.", los: ["Les setningen uten ordet: *Maskina mi hadde alle bokstavene jeg ___.*", "Hva slags ord mangler? Et verb i fortid, for det står etter *eg*.", "Hva ville passe? *Ville ha? Trengte?* Begge gir mening.", "*Trong* ligner på *trenge*. Altså: *trengte*. (Etterpå kan jeg sjekke i Nynorskordboka på ordbøkene.no.)"] },
       `Legg merke til at skrivemaskinen er *ho*. På nynorsk har ord som er hankjønn eller hunkjønn, ofte *han* eller *ho* som pronomen, også når de er ting. *Ho var tung som ein kalv.* Lyden er *han*, for det heter *ein lyd*. Det gjør at tingene i en nynorsk tekst nesten virker levende.`,
@@ -91,7 +91,7 @@ Du trenger ikke kunne alle ordene. Finn **hvem, hva, hvor** og **hvorfor** førs
       { visste: "Det å skrive, stryke og skrive igjen er et av de eldste rådene som finnes. Den svenske forfatteren Astrid Lindgren stenograferte førsteutkastene sine i blokker, og så skrev hun dem rent på maskin." }],
       oppg: [
         { grad: 1, sp: "Finn ordene i teksten til Magnhild: a) *da* b) *noen* c) *hvordan* d) *hjemme* e) *si*", svar: "a) då b) nokre (eller nokon) c) korleis d) heime e) seie" },
-        { grad: 2, sp: "Svar på bokmål: a) Hva het rådet hun fikk på kortet? b) Hva kunne ikke maskinen? c) Hva savner hun?", svar: "a) Skriv. Stryk. Skriv. b) Den kunne ikke glemme. Feil ble stående. c) Lyden av maskinen." },
+        { grad: 2, sp: "Svar på bokmål: a) Hvilket råd fikk hun på kortet? b) Hva kunne ikke maskinen? c) Hva savner hun?", svar: "a) Skriv. Stryk. Skriv. b) Den kunne ikke glemme. Feil ble stående. c) Lyden av maskinen." },
         { grad: 3, sp: "Finn beviset i teksten for at skrivemaskinen til Magnhild ikke er den Ingen bruker. Finn gjerne to.", linjer: 3, svar: "1. Maskinen hennes hadde å («Æ, ø og å stod på rad»), men Ingen skriver aa. 2. Maskinen står i Volda." },
         { grad: 4, sp: "Hva er likt mellom det siste avsnittet til Magnhild og det Ingen har skrevet? Se både på innhold og stil.", linjer: 5, svar: "For eksempel: Begge skriver om det å ha noe å si og om å bli hørt. Begge legger merke til lyder. Men Magnhild slutter med en lang setning, mens Ingen slutter med en kort." },
         { grad: 5, sp: "Skriv av de to første setningene i teksten, og gjør dem om til bokmål. Hva mistet du på veien? Er det noe som låter bedre på nynorsk, eller omvendt?", linjer: 5, svar: "*Da jeg var fjorten, fikk jeg en skrivemaskin av tanten min. Den var tung som en kalv og grå som et skjær.* For eksempel: *Ho* gjorde maskinen til en person. *Den* gjør den til en ting." }] },
@@ -171,7 +171,7 @@ Skriver du teksten på bokmål først og bytter ord for ord etterpå, får du fo
       { feil: "Mange venter med å skrive til de er sikre på alt.", rett: "Da blir arket tomt. Skriv med feil, og rett etterpå. En nynorsk tekst med tre feil er mye mer nynorsk enn et blankt ark." },
       `### Hvorfor i all verden skal jeg kunne to?
 
-Omtrent én av ti elever i grunnskolen har nynorsk som hovedmål, og alle i Norge møter begge skriftspråkene i aviser, på nett, i sanger og i brev fra staten. Kan du begge, kan du lese alt. Du får også dobbelt så mange ord å velge mellom når du skriver. Og den som leser nynorsk, har ofte lettere for å forstå både dialekter og islandsk.`,
+Litt over én av ti elever i grunnskolen har nynorsk som hovedmål, og alle i Norge møter begge skriftspråkene i aviser, på nett, i sanger og i brev fra staten. Kan du begge, kan du lese alt. Du får også dobbelt så mange ord å velge mellom når du skriver. Og den som leser nynorsk, har ofte lettere for å forstå både dialekter og islandsk.`,
       { f: vegg([["Maskinen er dansk og fra før 1948. **Ingen trenger ikke være gammel!**"], ["«Frokost» = lunsj. Noen hjemme sier det på dansk.", "#cfe5f0"], ["Ikke Magnhild. Maskinen hennes har å.", "#d6e6b8", 1], ["Nattarbeider?", "#f6cfc4", 1], ["En av de seks i rommet. (Nå fem.)", "#f0dcf5"], ["Annenhver uke: 14, 16, 18, 20. **Hvorfor?**"]]), t: "Veggen etter nr. 8" }],
       oppg: [
         { grad: 1, sp: "Hva heter det på nynorsk? a) jeg b) ikke c) hvorfor d) noen e) hun", svar: "a) eg b) ikkje c) kvifor d) nokon (nokre) e) ho" },

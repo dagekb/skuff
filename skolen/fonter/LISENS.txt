@@ -6,6 +6,9 @@ Schibsted Grotesk: Copyright 2023 The Schibsted-Grotesk Project Authors (https:/
 Source Serif 4: Copyright 2014-2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
 STIX Two Math (utvalg av tegn): se under
 
+kildeserif-tillegg-400.woff2 og -600.woff2 er laget her: to tegn (ŧ og Ŧ, som brukes i nordsamisk) av t og T i Source Serif 4
+med en tverrstrek. De har samme lisens (SIL Open Font License 1.1), men et annet navn.
+
 stix-math.woff2 er et utvalg av tegnene i STIX Two Math (hentet fra @fontsource/stix-two-math 5.3.1).
 
 Copyright 2001-2021 The STIX Fonts Project Authors (https://github.com/stipub/stixfonts)

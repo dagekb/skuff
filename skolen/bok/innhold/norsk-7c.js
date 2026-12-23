@@ -38,7 +38,7 @@ En **kilde** er det stedet du får en opplysning fra: et menneske, ei bok, en ne
 ### Var de der selv?
 
 En **førstehåndskilde** har sett eller opplevd saken: et vitne, ei dagbok, et bilde tatt på stedet. En **andrehåndskilde** forteller videre det andre har sett eller skrevet, slik som en lærebok eller et leksikon. Den ene er ikke alltid bedre enn den andre. Vitnet var der, men så kanskje bare en liten bit. Leksikonet var ikke der, men har samlet mange vitner.`,
-      { tab: [["Kilde", "Slag", "Styrke", "Svakhet"], ["Reidar selv", "førstehånd", "vet hva han gjorde", "det gjelder ham selv"], ["Eleven som så boden var låst", "førstehånd", "var der", "vet ikke hvorfor den var låst"], ["Ryktet i 5B", "andrehånd", "går fort", "alt annet"]], t: "Tre kilder til det samme" },
+      { tab: [["Kilde", "Slag", "Styrke", "Svakhet"], ["Reidar selv", "førstehånd", "vet hva han gjorde", "det gjelder ham selv"], ["Eleven som så at boden var låst", "førstehånd", "var der", "vet ikke hvorfor den var låst"], ["Ryktet i 5B", "andrehånd", "går fort", "alt annet"]], t: "Tre kilder til det samme" },
       `### To kilder som ikke kjenner hverandre
 
 Journalister har en god vane: De vil ha opplysningen bekreftet av minst to kilder som er **uavhengige** av hverandre. Hvis tre nettsider sier det samme, men alle har skrevet av den første, har du ikke tre kilder. Du har én med ekko.
@@ -142,7 +142,7 @@ Passiv er ikke feil. Den passer når
       { tab: [["Passiv", "Aktiv", "Hva forandret seg?"], ["Prisene er blitt satt opp.", "Butikken har satt opp prisene.", "Vi vet hvem som bestemte."], ["Vinduet ble knust.", "Jeg knuste vinduet.", "Noen tar ansvar."], ["Det sies at kantina stenger.", "To elever i 6A sier at kantina stenger.", "Vi kan sjekke det."]], t: "Spør «av hvem?»" },
       { feil: "Mange tror at alle setninger med *blir* er passive: «Han blir kokk.»", rett: "*Kokk* er ikke et partisipp, men et substantiv. *Blir* er hovedverbet, og *kokk* er predikativ. Passiv trenger *blir* + et partisipp: *Suppa blir kokt*. Prøv å legge til *av noen*. Går det, er det passiv." },
       `Passiv er altså et verktøy for den som vil si noe sant uten å si alt. Noen ganger er det feigt. Noen ganger er det klokt. Og noen ganger er det bare en måte å være i fred på. Hold øynene åpne.`,
-      { visste: "I medisinske og vitenskapelige rapporter var passiv lenge påbudt: *Blodet ble undersøkt.* Målingen skulle være like riktig uansett hvem som gjorde den. I dag skriver mange forskere heller *vi undersøkte*, fordi det er lettere å lese." }],
+      { visste: "I medisinske og vitenskapelige rapporter var passiv lenge det vanlige: *Blodet ble undersøkt.* Målingen skulle være like riktig uansett hvem som gjorde den. I dag skriver mange forskere heller *vi undersøkte*, fordi det er lettere å lese." }],
       oppg: [
         { grad: 1, sp: "Aktiv eller passiv? a) Zofia tegnet ei måke. b) Måka ble tegnet av Zofia. c) Kassa tømmes hver mandag. d) Noen tømte kassa.", svar: "a) Aktiv. b) Passiv. c) Passiv (s-passiv). d) Aktiv." },
         { grad: 2, sp: "Gjør om til passiv, først med *av* og så uten: a) Yusuf telte ordene. b) Sindre setter siden. c) Noen har flyttet kassa.", svar: "a) Ordene ble telt av Yusuf. / Ordene ble telt. b) Siden settes (blir satt) av Sindre. / Siden settes. c) Kassa er blitt flyttet av noen. / Kassa er blitt flyttet." },
@@ -234,7 +234,7 @@ Et godt tilsvar later ikke som om motargumentet er dumt. Legg merke til de tre o
       { tenk: "Hva er det siste Ingen skriver, og hvorfor står det alene?", svar: "«Regelen er at ingen spør hvorfor du er der.» Det er den viktigste tanken: Man skal slippe å forklare seg. Når den står alene til slutt, blir den husket. (Den kan også leses på en annen måte, hvis *Ingen* er et navn.)" }],
       oppg: [
         { grad: 1, sp: "Påstand eller argument? Bruk fordi-prøven. a) *Vi bør ha uteskole hver fredag.* b) *Vi blir mer våkne av å være ute.* c) *Bussen må gå oftere.* d) *Tretti elever venter over en halvtime hver dag.*", svar: "a) Påstand. b) Argument. c) Påstand. d) Argument." },
-        { grad: 2, sp: "Finn de tre tallene eller tingene kartrommet trenger, ifølge teksten. Hvorfor virker det lurt å regne dem opp akkurat der?", linjer: 3, svar: "Tre stoler, ei lampe og en regel. Det viser at forslaget er lite og billig. Og de to første er ting, så den siste, *regelen*, kommer som en overraskelse." },
+        { grad: 2, sp: "Finn de tre tingene kartrommet trenger, ifølge teksten. Hvorfor virker det lurt å regne dem opp akkurat der?", linjer: 3, svar: "Tre stoler, ei lampe og en regel. Det viser at forslaget er lite og billig. Og de to første er ting, så den siste, *regelen*, kommer som en overraskelse." },
         { grad: 3, sp: "Skriv et motargument til Ingen som han eller hun *ikke* har tenkt på, og et tilsvar.", linjer: 4, svar: "For eksempel: *Noen vil si at de som bruker rommet, blir sett på som rare. Derfor må rommet være for alle, og også brukes av folk som bare vil lese.*" },
         { grad: 4, sp: "Hva slags argument er dette, og hvor sterkt er det? a) *En kjent skuespiller sier at lekser er bra.* b) *Skolen brukte 14 000 kroner på ødelagte sykler i fjor, viser regnskapet.* c) *Tenk på de stakkars plantene.*", linjer: 4, svar: "a) Ekspert, men svakt: En skuespiller kan ikke mer enn andre om lekser. b) Tall med kilde: sterkt. c) Følelse alene: svakt uten fakta." },
         { grad: 5, sp: "Velg noe du er helt *imot*. Skriv det beste argumentet du kan finne *for* det. Hvordan var det å gjøre?", linjer: 6, svar: "For eksempel: Jeg er imot skoleuniform. Det beste argumentet for er at ingen blir vurdert etter hvor dyre klær de har. Det var ubehagelig, for jeg måtte innrømme at det var et poeng der." }] },
@@ -257,7 +257,7 @@ Alle opplysningene er der, men ingen av dem snakker sammen. Det som mangler, er 
 
 ### Den usynlige broen
 
-Du kan også binde sammen uten bindeord, ved å **peke tilbake**. *Zofia tegnet rommet. **Tegningen** hang på veggen dagen etter. **Den** viste tre stoler.* Tre setninger og samme ting, men tre ulike ord: *rommet* (tegnet), *tegningen, den*. Hadde det stått *tegningen* fire ganger, ville du ha merket det.`,
+Du kan også binde sammen uten bindeord, ved å **peke tilbake**. *Zofia tegnet rommet. **Tegningen** hang på veggen dagen etter. **Den** viste tre stoler.* *Tegningen* peker tilbake på det Zofia tegnet, og *den* peker tilbake på tegningen. Hadde hver setning begynt med *Zofias tegning av rommet*, ville du ha gitt opp.`,
       { feil: "Mange bruker *og så* til alt: «Vi gikk ned, og så så vi kassa, og så var den tom, og så gikk vi opp.»", rett: "*Og så* sier bare at noe kom etterpå. Finn ut hva sammenhengen egentlig er: «Vi gikk ned for å se i kassa. Den var *imidlertid* tom, og *derfor* gikk vi opp igjen.»" },
       { regel: "Ikke bruk bindeord i hver setning. Da blir broene flere enn veiene. Sett dem der leseren kan gå feil: når du skifter tema, når du snur, og når du trekker en slutning.", navn: "Passe mange broer" }],
       oppg: [
@@ -276,7 +276,7 @@ Jeg er enig i at noen trenger ro. Men kartrommet har ikke vindu og nesten ikke l
 
 Stille rom er for babyer. Den som skrev det der, er sikkert en som ikke har venner. ALLE på skolen synes det er teit. Skal vi kanskje ha vuggesang i timene også??
 *En som tør å si det*` },
-      `Begge er uenige med Ingen. Bare den ene er **saklig**: Han snakker om *saken*, gir grunner og foreslår noe annet. Den andre er **usaklig**. I seks linjer finnes det ikke en eneste grunn. Men det finnes tre triks, og de er så vanlige at de har navn.`,
+      `Begge er uenige med Ingen. Bare den ene er **saklig**: Han snakker om *saken*, gir grunner og foreslår noe annet. Den andre er **usaklig**. I hele innlegget finnes det ikke en eneste grunn. Men det finnes tre triks, og de er så vanlige at de har navn.`,
       { tab: [["Trikset", "I teksten", "Hvorfor det ikke holder"], ["**personangrep**", "«en som ikke har venner»", "Et argument er like godt uansett hvem som sier det."], ["**«alle mener det»**", "«ALLE på skolen synes det er teit»", "Mange kan ta feil samtidig. Og har noen spurt alle?"], ["**stråmann**", "«vuggesang i timene»", "Det har ingen foreslått. Han lager en dum utgave av forslaget og slår den ned."]], t: "Tre triks" },
       `«Skal vi trykke den?» spurte Inga.
 
@@ -305,7 +305,7 @@ Ingen av dem fikk viljen sin akkurat slik de hadde tenkt. Forslaget ble likevel 
         { grad: 4, sp: "Skriv et saklig motinnlegg på 40–60 ord mot et forslag du egentlig liker. Bruk én grunn og foreslå noe annet.", linjer: 6, svar: "For eksempel: *Jeg er for lengre friminutt, men ikke i desember. Da er det mørkt og glatt, og vi blir stående i gangen og bråke. Jeg foreslår at vi heller får ti minutter ekstra fra mars til oktober.*" },
         { grad: 5, sp: "Gjør om «Haha» til et saklig innlegg som fortsatt er *imot* stille rom. Behold det som kunne vært et poeng, og gi det en grunn.", linjer: 7, svar: "For eksempel: *Jeg er skeptisk til et stille rom. Jeg er redd for at de som går dit, blir lagt merke til og føler seg enda mer alene. Kan vi heller ha ett stille friminutt i uka for alle?*" }] },
     { navn: "Nå er det din tur", ferd: ["s7-skriv"], antall: [1, 0, 0, 1, 0], inn: [
-      `Alle ordentlige aviser har en **leder**. Det er teksten der avisa selv sier hva den mener. Vilde hadde gledet seg til dette siden hun var åtte.
+      `De fleste aviser har en **leder**. Det er teksten der avisa selv sier hva den mener. Vilde hadde gledet seg til dette siden hun var åtte.
 
 Først skrev hun i ett strekk. Det ble to sider og elleve utropstegn. Så la hun det bort, tok et tomt ark og gjorde det Magnhild hadde bedt om i utgangspunktet: *en plan.*`,
       { f: F.ark("**Påstand:** Elevene bør bestemme skolematen én dag i uka.\n\n**Grunn 1:** Mye mat blir kastet. (Reidar veide: 9 kg på fredag.)\n\n**Grunn 2:** Vi lærer å planlegge og å bli enige.\n\n**Motargument:** Da blir det pizza hver gang.\n\n**Tilsvar:** Kjøkkenet setter opp fem retter som er sunne nok, og vi velger én av dem.\n\n**Siste setning:** Vi har spist det dere bestemte i sju år.", { tittel: "Planen til Vilde", farge: "gul" }) },

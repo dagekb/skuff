@@ -1,15 +1,17 @@
 /* Stjernereisen: matte, 7. trinn. Formatet står i OPPSKRIFT.md, og planen i plan/matte-7.js. */
 {
 /* ---------- Hjelpere ---------- */
+// Korte regnestykker, likninger og ulikheter («6x + 17 ≤ 38») holdes samlet på linja. Formler mellom dollartegn røres ikke
+const samle = s => { const t = "\\(?−?(?:\\d+(?:,\\d+)?x?|x|☐)[²³]?\\)?(?![\\wæøåÆØÅ])", re = new RegExp(`(?<![\\wæøåÆØÅ,−(])${t}(?: (?:[+−·<>≤≥=]|:(?= [\\d−(x])) ${t}){1,6}`, "g"); return s.split(/(\$[^$]*\$)/).map((d, i) => i % 2 ? d : d.replace(re, m => m.length <= 24 ? m.replace(/ /g, "\u00a0") : m)).join(""); };
 // Fast mellomrom i «10 000», «25 %» og «5 cm», så de ikke deles over to linjer
-const nb = s => typeof s === "string" ? s.replace(/(\d) (?=(\d{3}(?!\d)|%|kr|km|cm|dm|mm|dl|kg|m)(?![a-zæøå]))/g, "$1\u00a0").replace(/(^|[^\d,])1 : (?=\d)/g, "$11\u00a0:\u00a0").replace(/\((−?\d+), (?=−?\d+\))/g, "($1,\u00a0") : Array.isArray(s) ? s.map(nb) : s && s.t ? { ...s, t: nb(s.t) } : s;
+const nb = s => typeof s === "string" ? samle(s).replace(/(\d) (?=(\d{3}(?!\d)|%|kr|km|cm|dm|mm|dl|kg|m)(?![a-zæøå]))/g, "$1\u00a0").replace(/(^|[^\d,])1 : (?=\d)/g, "$11\u00a0:\u00a0").replace(/\((−?\d+), (?=−?\d+\))/g, "($1,\u00a0") : Array.isArray(s) ? s.map(nb) : s && s.t ? { ...s, t: nb(s.t) } : s;
 // hvis-forklaringer som treffer fasiten, tas ut
 const ulikSvar = o => { const l = Object.entries(o.hvis).filter(([k, v]) => v && !/undefined|NaN|^-?$|,\d{5}/.test(k) && k !== o.svar && !(typeof o.svar === "number" && Math.abs((lesTall(k) ?? NaN) - o.svar) <= (o.tol || 0) + 1e-9)); return l.length ? Object.fromEntries(l) : undefined; };
 const lag = (trinn, kap) => (id, navn, ikon, om, forklar, oppgave, rask) => ferdighet({ id, fag: "matte", trinn, kap, navn, ikon, om, forklar: () => forklar().map(([t, f]) => ({ t: nb(t), f })), oppgave: (n, r) => { const o = oppgave(n, r); return { ...o, sp: nb(o.sp), hint: nb(o.hint), losning: nb(o.losning), ...(o.hvis ? { hvis: ulikSvar(o) } : {}) }; }, ...(rask ? { rask } : {}) });
 const M = s => "$" + s + "$", fr = (t, n) => `\\frac{${t}}{${n}}`, br = (t, n) => M(fr(t, n)), bl = (h, t, n) => M(h + "\\," + fr(t, n));
 const av = (x, d = 0) => Math.round(+(x * 10 ** d).toFixed(6)) / 10 ** d;            // avrunding uten flyttallsfeil
 const pot10 = k => 10 ** k, sum = l => l.reduce((a, b) => a + b, 0);
-const NAVN = ["Amina", "Jonas", "Linh", "Mikkel", "Sofia", "Yusuf", "Ánte", "Priya", "Emil", "Zofia", "Noah", "Leila", "Oda", "Samuel", "Ingrid", "Mateo", "Hana", "Elias", "Nora", "Tariq", "Aino", "Daniel", "Ylva", "Omar"];
+const NAVN = ["Amina", "Jonas", "Linh", "Mikkel", "Sofia", "Yusuf", "Ánte", "Priya", "Emil", "Zofia", "Noah", "Leila", "Oda", "Samuel", "Ingrid", "Mateo", "Hana", "Elias", "Nora", "Tariq", "Aino", "Daniel", "Ylva", "Bilal"];
 // Feilsvar uten dubletter og uten fasiten
 const ulik = (svar, l, n = 3) => { const ut = []; l.forEach(x => { if (ut.length < n && x !== svar && !ut.includes(x)) ut.push(x); }); return ut; };
 const velg = (svar, feil, o) => ({ type: "valg", svar, feil: ulik(svar, feil), ...o });

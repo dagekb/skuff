@@ -22,7 +22,7 @@ BOKER["natur-7"].mer = [...(BOKER["natur-7"].mer || []), () => [
 
 /* ==================== 5 UNDER OSS OG OVER OSS ==================== */
 { navn: "Under oss og over oss", f: oppned(),
-  laer: ["bruke jordplatene til å forklare jordskjelv, vulkaner og fjellkjeder", "forklare hvordan bergarter blir til, brytes ned og blir til på nytt", "fortelle hvordan Norge fikk fjellene, fjordene og leira si", "sammenligne jorda med andre kloder og forklare hvorfor det er liv her", "forklare døgn, måneder, årstider, flo og fjære"],
+  laer: ["bruke jordplatene til å forklare jordskjelv, vulkaner og fjellkjeder", "forklare hvordan bergarter blir til, brytes ned og blir til på nytt", "fortelle hvordan Norge fikk fjellene, fjordene og leira si", "sammenligne jorda med andre kloder og forklare hvorfor det er liv her", "forklare døgn, måneder og årstider"],
   inn: [`På tavla i brakka står bare bokstaven E igjen. Men klassen har to spor, og de peker i hver sin retning.
 
 Det ene peker *ned*. Stripa med reinroser, saltet og det gamle vindhullet handler om fjellet selv. Hva slags hulrom kan det være der inne, og hvordan ble det til?
@@ -45,7 +45,7 @@ Jordskorpa er delt i sju store **plater** og mange små. Under dem er steinen s�
     `Det er der platene *møtes*, at det skjer mest. Tenk alltid: Hvilken vei beveger de seg?`,
     { rad: [{ f: F.bilde("platerfra", { navn: ["rygg", "magma"], anim: false }), t: "**Fra hverandre:** Magma stiger opp og størkner til ny havbunn. Det blir en **midthavsrygg**." }, { f: F.bilde("platermot", { navn: ["vulkan", "grop"], anim: false }), t: "**Havplate under land:** Det blir en **dyphavsgrop**, vulkaner og sterke skjelv." }] },
     { rad: [{ f: F.bilde("platerkollisjon", { navn: ["fjell"], anim: false }), t: "**Land mot land:** Ingen av dem synker. Skorpa bretter seg til en fjellkjede, som Himalaya." }, { f: F.bilde("platerforbi", { navn: ["forkastning"], anim: false }), t: "**Forbi hverandre:** Platene henger fast og rykker løs. Ingen vulkaner, men mange skjelv." }] },
-    { eks: "Norge og Grønland glir fra hverandre med omtrent 2 cm i året. Det begynte for 55 millioner år siden. Hvor bredt er havet mellom dem blitt?", los: ["**Regn i centimeter:** 55 000 000 · 2 cm = 110 000 000 cm", "**Gjør om:** 110 000 000 cm = 1 100 000 m = 1100 km", "**Sjekk:** Mål på et kart mellom Lofoten og Grønland. Det stemmer ganske bra.", "**Lærdom:** Noe som går så sakte at ingen ser det, kan lage et helt hav."] },
+    { eks: "Norge og Grønland glir fra hverandre med omtrent 2 cm i året. Det begynte for 55 millioner år siden. Hvor bredt er havet mellom dem blitt?", los: ["**Regn i centimeter:** 55 000 000 · 2 cm = 110 000 000 cm", "**Gjør om:** 110 000 000 cm = 1 100 000 m = 1100 km", "**Sjekk:** På kartet er det omtrent 1400 km fra Lofoten til Grønland. Det stemmer ganske bra, for ytterst på begge sider er det grunt hav over gammelt land.", "**Lærdom:** Noe som går så sakte at ingen ser det, kan lage et helt hav."] },
     `### Når berget rykker
 
 Et **jordskjelv** kommer når stein har hengt fast og plutselig slipper. Styrken måles på en skala. Går du *ett* trinn opp, blir energien omtrent 30 ganger større. Skjer rykket under havet, kan hele havet over få et dytt. Bølgen, en **tsunami**, er lav og rask der det er dypt og vokser når det blir grunt.
@@ -82,7 +82,7 @@ De fleste bergarter tåler regn godt. Marmor gjør ikke det. Husker du eggeskall
 Sprekken blir bredere. Da går det mer vann der, og den blir enda bredere. Etter lang nok tid er det en **grotte**.`,
     { eks: "Tenk deg at vannet gjør en trang gang i marmoren 0,03 mm bredere hvert år. Hvor bred er den etter 100 000 år?", los: ["**Regn ut:** 100 000 · 0,03 mm = 3000 mm", "**Gjør om:** 3000 mm = 3 m", "**Sjekk:** En gang på tre meter er stor nok til å gå i. Slike ganger finnes det mange av i Nordland.", "**Husk:** Tallet 0,03 er tenkt. Farten endrer seg med vær, istider og hvor mye vann som renner."] },
     { f: F.bilde("grotte", { navn: ["regn", "sprekk", "stalaktitt", "stalagmitt", "elv"], anim: false }), t: "Der vannet drypper ned i en luftfylt grotte, kan kalken komme tilbake som stein." },
-    { visste: "Norges lengste kjente grotte heter **Tjoarvekrájgge** og ligger i Sørfold i Nordland. Den er mer enn 25 kilometer lang. *Ráigi* betyr hull på nordsamisk, og *krájgge* er det samme ordet på lulesamisk. Hvor har du hørt det før?" },
+    { visste: "Norges lengste kjente grotte heter **Tjoarvekrájgge** og ligger i Sørfold i Nordland. Den er mer enn 25 kilometer lang. Navnet er lulesamisk, og *rájgge* til slutt betyr hull. På nordsamisk heter det *ráigi*. Hvor har du hørt det før?" },
     `Kalken forsvinner ikke. Elva tar den med til havet, der muslinger og snegler bruker den til skall. Når de dør, blir skallene til nytt kalkslam. Slik går steinen i ring.
 
 ### Runa tegner
@@ -187,15 +187,15 @@ Hun finner fram loggen. Den 13. september begynte lufta å gå ut omtrent klokka
 Teodor svarer ikke. Han ser ut av vinduet.`,
     { gjor: "**Du trenger:** en LED-lampe, et stort hvitt ark eller et tynt laken, to baller av ulik størrelse på hver sin pinne, og en klokke. Mørklegg rommet.\n\n1. Heng arket mellom lampa og de som skal gjette. De skal bare se en lys flekk.\n2. En «planetfører» bak arket lar en ball gå i ring rundt lampa i jevn fart.\n3. De andre noterer tida for hvert dypp i lyset.\n4. Hvor lang tid tar en runde? Er ballen stor eller liten?\n5. Bytt ball og fart uten å si hva dere gjør. Kan de andre finne ut hva som er endret?\n6. Vanskelig: bruk begge ballene samtidig.\n\n**Forklaring:** Dere finner tid og størrelse uten å se ballen. Astronomene gjør det samme, men deres dypp er ofte mindre enn en hundredel.", navn: "Forsøk: planeten bak arket" }
   ], oppg: [
-    { grad: 1, sp: "Hvilken planet er det: Venus, jorda eller Mars?\n\na) Lufta er 92 ganger tettere enn på jorda.\n\nb) Den har hav på overflaten.\n\nc) Den har svært tynn luft og is.", svar: "a) Venus b) jorda c) Mars" },
+    { grad: 1, sp: "Hvilken planet er det: Venus, jorda eller Mars?\n\na) Lufttrykket er 92 ganger så høyt som på jorda.\n\nb) Den har hav på overflaten.\n\nc) Den har svært tynn luft og is.", svar: "a) Venus b) jorda c) Mars" },
     { grad: 2, sp: "Skriv fire ting livet på jorda trenger, og hvor det får dem fra.", linjer: 4, svar: "For eksempel: flytende vann fra hav, elver og regn, energi fra sola, stoffer fra luft, vann og jord, og god tid med ganske stabile forhold." },
     { grad: 3, sp: "En lyskurve viser dypp på dag 3, 10, 17 og 24.\n\na) Hvor langt er et år på planeten?\n\nb) Når kommer det neste dyppet?\n\nc) Hvorfor må forskerne vente på flere dypp før de er sikre?", linjer: 3, svar: "a) 7 døgn b) dag 31 c) Ett dypp kan skyldes en feil eller en flekk på stjernen. Når det gjentar seg i takt, er en planet en god forklaring." },
     { grad: 4, sp: "Månen er like langt fra sola som jorda, midt i den beboelige sonen. Likevel er det ikke liv der. Forklar hvorfor.", linjer: 4, svar: "Månen er liten og har for svak tyngdekraft til å holde på luft. Uten luft er det ikke noe trykk, så vann kan ikke være flytende, og temperaturen svinger veldig mellom dag og natt. Sonen er ikke nok alene." },
     { grad: 5, sp: "En avis skriver: «Forskere har funnet en ny jord!» Under står det at planeten ligger i den beboelige sonen og er litt større enn jorda. Hva vet vi, og hva vet vi ikke? Skriv en bedre overskrift.", linjer: 6, svar: "Vi vet omtrent hvor stor den er og hvor langt fra stjernen den går. Vi vet ikke om den har luft, vann, magnetfelt eller liv. En bedre overskrift: «Ny planet kan ha rett avstand for flytende vann»." }
   ] },
 
-  { navn: "Den som drar i havet", ferd: ["nf7-arstider"], antall: 1, inn: [
-    `Mandag 9. november står 7B på kaia med luer og vindmåler. Klokka er halv ett, og sola er så vidt over fjellene. Om et par uker kommer den ikke opp i det hele tatt.
+  { navn: "Femti minutter for seint", ferd: ["nf7-arstider"], antall: 1, inn: [
+    `Mandag 9. november står 7B på kaia med luer og vindmåler. Klokka er halv ett, og sola er så vidt over fjellene. Om et par uker når den ikke over fjellene i det hele tatt.
 
 De skal prøve å løse to ting: hvorfor det er så lite lys, og hvem som har et døgn på 24 timer og 50 minutter.
 
@@ -224,7 +224,7 @@ På en kasse ytterst på kaia sitter **Torleif**. Han er 84 år og har fisket i 
 Månens tyngdekraft drar i jorda og i havet. Den drar litt mer i vannet på den siden som er nærmest, og litt mindre på den andre siden. Derfor buler havet ut to steder: mot månen og bort fra den. Jorda snurrer gjennom begge bulene hvert månedøgn. Slik blir det **flo** to ganger og **fjære** to ganger, med drøyt seks timer imellom.`,
     { f: F.bilde("tidevannet", { navn: true, anim: false }), stor: true, t: "Bulene er tegnet altfor store. På åpent hav er de under en meter." },
     `Sola drar også i havet, men svakere. Når sola og månen drar langs samme linje, ved nymåne og fullmåne, blir forskjellen stor. Det heter **springflo**. Ved halvmåne drar de på tvers, og det blir **nippflo**. Når og hvor høyt vannet kommer, avhenger også av kysten og bunnen.`,
-    { f: styrke(), t: "Forskjellen på flo og fjære hver dag. Toppene kommer ett til to døgn etter fullmåne og nymåne." },
+    { f: styrke(), t: "Forskjellen på flo og fjære hver dag. Toppene kommer ved fullmåne og nymåne, som oftest et døgn eller to etter." },
     `### E får et navn
 
 Nå går det fort. Alle snakker samtidig, og Nadia skriver.
@@ -234,7 +234,7 @@ Marmoren går ned i fjorden. Inne i marmoren er det en grotte. Den ligger *laver
     { eks: "Kan det stemme med 1000 m³ luft?", los: ["**Forskjellen på flo og fjære** var 2,9 meter den 10. september.", "**Hvor stor vannflate trengs?** 1000 m³ : 2,9 m = omtrent 345 m². Det er mindre enn en håndballbane, som er 800 m².", "**Ved nippflo** er forskjellen bare 0,9 m: 345 · 0,9 = omtrent 310 m³. Da må lufta gå mye saktere.", "**Sjekk mot loggen:** Den 19. oktober, ved nippflo, målte vindmåleren svakest. Det stemmer!"] },
     `Alt passer. Saltet er sjøsprøyt. Lukta Iben kjente igjen den første dagen, var fjæra. Klokka som hoppet, var vår egen. Og bestemora til Máret hadde rett.
 
-Men Berit ser på tavla og sier det samme som i august: «Det er en veldig god forklaring. Er det *sant*?»
+Men Berit ser lenge på tavla. «Det er en veldig god forklaring,» sier hun. «Er den *sann*?»
 
 Ingen har sett grotta. En god forklaring må tåle å bli satt på prøve. Den må kunne si noe om det som *ikke* har hendt ennå.`,
     LOGG(7, "**Et varsel.** Skrevet mandag 9. november og låst inn i skapet til Berit.\n\nTorsdag **26. november** skal lufta begynne å gå *ut* klokka **07.36** og *inn* klokka **13.48**. Det er to døgn etter fullmåne, så det skal blåse kraftig.\n\nTar vi feil med mer enn ti minutter, må vi tenke på nytt.\n\n*Lagt til 26. november:* Ut 07.35. Inn 13.50. Opp mot 2,5 meter i sekundet.", doegn(["1126"], { tid: true, maks: 640 })),
@@ -244,7 +244,8 @@ Ingen har sett grotta. En god forklaring må tåle å bli satt på prøve. Den m
     { grad: 1, sp: "Hvilken bevegelse er årsaken: jorda rundt seg selv, månen rundt jorda eller jorda rundt sola?\n\na) dag og natt\n\nb) sommer og vinter\n\nc) nymåne og fullmåne", svar: "a) jorda rundt seg selv b) jorda rundt sola, med aksen på skrå c) månen rundt jorda" },
     { grad: 2, sp: "Flo er klokka 08.10. Omtrent når er det\n\na) fjære?\n\nb) neste flo?\n\nc) den første floa i morgen?", svar: "a) omtrent 14.20 b) omtrent 20.35 c) omtrent 09.00" },
     { grad: 3, sp: "Forklar hvorfor det er mørketid i Tromsø, men ikke i Oslo. Tegn gjerne jorda med aksen på skrå.", linjer: 4, svar: "Om vinteren heller Nordpolen bort fra sola. Tromsø ligger nord for polarsirkelen og snurrer hele døgnet i skyggen. Oslo ligger lenger sør og kommer ut i lyset noen timer midt på dagen." },
-    { grad: 4, sp: "Bruk grafen over forskjellen på flo og fjære.\n\na) Omtrent hvilke dager er forskjellen størst?\n\nb) Hvilken månefase var det like før?\n\nc) Når ville du målt det svakeste pustet i november? Begrunn.", linjer: 3, svar: "a) Rundt 27. oktober, 10. november og 25.–26. november. b) Fullmåne, nymåne og fullmåne. c) Rundt 17.–18. november, ved halvmåne, for da er forskjellen minst og minst vann går inn og ut." },
+    { grad: 3, sp: "Lag en modell. Du trenger et mørkt rom, ei lampe uten skjerm (bruk ledpære, for den blir ikke så varm), en ball, ei klementin og en blyant. Lampa er sola.\n\na) Du er jorda. Snurr sakte rundt. Når har nesa di dag, og når har den natt?\n\nb) Ballen er månen. Hold den på strak arm, litt høyere enn hodet, og snurr sakte. Tegn ballen når den er mot lampa, midt imellom og bort fra lampa. Hva heter fasene?\n\nc) Klementina er jorda. Stikk blyanten gjennom den, hold den på skrå og gå rundt lampa. Blyanten skal hele tida peke mot den samme veggen. Når har den øverste halvdelen sommer?", linjer: 4, svar: "a) Dag når nesa er mot lampa, natt når den er bort fra lampa. b) Mot lampa: nymåne, siden du ser, er mørk. Midt imellom: halvmåne. Bort fra lampa: fullmåne. c) Når den øverste enden av blyanten heller mot lampa." },
+    { grad: 4, sp: "Bruk grafen over forskjellen på flo og fjære.\n\na) Omtrent hvilke dager er forskjellen størst?\n\nb) Hvilken månefase var det omtrent samtidig?\n\nc) Når ville du målt det svakeste pustet i november? Begrunn.", linjer: 3, svar: "a) Rundt 27. oktober, 9. november og 25.–26. november. b) Fullmåne, nymåne og fullmåne. c) Rundt 17. november, ved halvmåne, for da er forskjellen minst og minst vann går inn og ut." },
     { grad: 5, sp: "Tenk deg at jordaksen sto helt rett opp og ned. Hva ville skjedd med årstidene, mørketida, trekkfuglene og flo og fjære? Skriv hva du er sikker på og hva du bare tror.", linjer: 4, svar: "Det ville ikke blitt årstider, for alle steder ville fått like mye lys hele året, og dag og natt ville vært like lange. Mørketida og midnattssola ble borte. Trekkfugler ville neppe trukket like langt, for sommeren i nord ville ikke vært lys. Flo og fjære ville fortsatt vært der, for den skyldes månen og sola." }
   ] }
   ],

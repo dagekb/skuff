@@ -115,7 +115,7 @@ Det er ikke galt regnet. Men ingen i gruppa er i nærheten av 22 år! Et tall so
 
 Det kommer an på **hvorfor** den er der. Er den en målefeil, kan du stryke den og si fra. Er den sann, skal den være med. Anton var i tårnet. Ingen kan stryke Anton.`,
       { feil: "«Det tallet passer ikke, så jeg tar det bort. Da blir snittet finere.»", rett: "Du må ha en **grunn** som ikke handler om at svaret ble annerledes enn du ønsket. «Han telte feil» er en grunn. «Den passer dårlig» er det ikke." },
-      { regel: "Oppgi gjerne to mål. Er **median og gjennomsnitt nesten like**, er tallene jevnt fordelt. Er de **langt fra hverandre**, er det noen få verdier som trekker. Da må du se på selve dataene.", navn: "Tips" },
+      { regel: "Oppgi gjerne to mål. Er **median og gjennomsnitt nesten like**, ligger tallene som regel omtrent likt til begge sider for midten. Er de **langt fra hverandre**, er det noen få verdier som trekker. Da må du se på selve dataene.", navn: "Tips" },
       { snakk: "Sjefen i et firma sier at «snittlønna hos oss er 700 000 kr». De ansatte sier at «de fleste her tjener under 500 000 kr». Kan begge ha rett? Lag et eksempel med fem ansatte." }
     ],
     oppg: [

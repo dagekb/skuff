@@ -140,7 +140,7 @@ Virker det? Da veien inn til anlegget ble bygd i 2023, prøvde hun begge deler p
 
 - **Slått på riktig tid.** Mange engblomster trenger at gresset blir slått én gang, seint på sommeren, og at høyet fjernes. Ellers vokser enga igjen.
 - **Død ved.** En stokk som får råtne i fred, er mat og hus for hundrevis av arter.
-- **Ei lita kulvert.** Under den nye veien legges det et rør på 60 cm med tørr bunn, så frosker og piggsvin kan gå trygt.
+- **Ei lita kulvert.** Under den nye veien legges det et rør på 60 cm med tørr bunn, så frosker og røyskatter kan gå trygt.
 - **Mindre lys.** Lamper som lyser hele natta, trekker til seg insekter og skremmer flaggermus.
 - **Fjerne fremmede arter.** Lupiner må lukes før de setter frø. Kast dem i restavfallet, ikke i skogen eller komposten.
 
@@ -169,7 +169,7 @@ I Tromsø har kommunen og forskere fra NINA prøvd noe nytt: **krykkjehoteller**
 ### Ulike problemer, ulike tiltak
 
 **Nordområdene** er landet og havet lengst nord. Her bor arter som er bygd for kulde, og mange får få unger, så det tar lang tid å hente seg inn igjen.`,
-    { tab: [["Problem", "Tiltak", "Eksempel"], ["For mye jakt", "fredning", "Hvalrossen på Svalbard ble fredet i 1952 og er kommet tilbake"], ["For mye fiske", "kvoter", "Norge og Russland satte torskekvoten i Barentshavet til 285 000 tonn i 2026, den laveste siden 1991"], ["Fremmede arter", "stoppe dem i elva", "Feller tok nesten 160 000 pukkellaks i Troms og Finnmark i 2025"], ["For lite plass", "verne områder", "Nasjonalparker på Svalbard og i Finnmark"], ["Varmere klima", "mindre utslipp i alle land", "Må gjøres av mange sammen"]] },
+    { tab: [["Problem", "Tiltak", "Eksempel"], ["For mye jakt", "fredning", "Hvalrossen på Svalbard ble fredet i 1952 og er kommet tilbake"], ["For mye fiske", "kvoter", "Norge og Russland satte torskekvoten i Barentshavet til 285 000 tonn i 2026, den laveste siden 1991"], ["Fremmede arter", "stoppe dem i elva", "Feller og andre tiltak tok over 155 000 pukkellaks i Troms og Finnmark i 2025"], ["For lite plass", "verne områder", "Nasjonalparker på Svalbard og i Finnmark"], ["Varmere klima", "mindre utslipp i alle land", "Må gjøres av mange sammen"]] },
     `**Kvoten** er et godt eksempel på vern og bruk på samme tid. Hvert år regner forskere ut hvor mye torsk det er. Når det blir mindre, må båtene fiske mindre, selv om det gjør vondt på kaia. Slik blir det fisk igjen til neste generasjon. For 2027 ble kvoten satt opp igjen, til 325 000 tonn.
 
 Legg merke til den siste rekka. Fredning stopper en jeger, men ikke et varmere hav. Når isen kommer seinere og går tidligere, merkes det hele veien fra algene under isen til isbjørnen.`,
@@ -216,7 +216,7 @@ Over kaffen legger Runa fram kartet med stripa av reinroser. Máret setter finge
 
 *Biegga* betyr vind. *Ráigi* betyr hull.`,
     { les: "Det Máret fortalte", tekst: "«Bestemora mi, áhkku, gikk forbi der som jente. Det var et hull i fjellet, ikke større enn ei gryte. Sommer som vinter kom det vind ut av det. Ungene la fjær foran, og så fløy de. Var de heldige, ble fjærene sugd inn i stedet. Hun sa at det ikke var alle dager det blåste like godt. Best var det når månen var full, og når den var helt borte. Da kunne det rive lua av deg.\n\nDa veien kom i 1971, fylte de hullet med stein. Ingen spurte hva det het.»", av: "Gjengitt av Nadia, etter lov fra Máret" },
-    `Det blir stille rundt bordet. Så reiser Teodor seg og henter loggen fra vindmåleren. Sterkest den 11. og 12. oktober. Svakest den 18. og 19.
+    `Det blir stille rundt bordet. Så reiser Teodor seg og henter loggen fra vindmåleren. Sterkest den 11. og 12. oktober. Svakest den 19. og 20.
 
 «Når var det nymåne?» spør han.`,
     { visste: "Stedsnavnet Bieggaráigi og fortellingen til Máret er laget til denne boka. Men ordene er ekte, og slike navn finnes over hele Sápmi. *Jávri* er innsjø, *johka* er elv, *várri* er fjell og *jeaggi* er myr. Kjenner du ordene, forteller kartet deg hvordan landet ser ut." },
@@ -228,7 +228,7 @@ Over kaffen legger Runa fram kartet med stripa av reinroser. Máret setter finge
     { grad: 2, sp: "Bruk ordene fra teksten. Hva slags sted er det trolig?\n\na) Stuorajávri\n\nb) Guhkesjeaggi\n\nc) Čáhppesvárri", svar: "a) en innsjø (jávri) b) ei myr (jeaggi) c) et fjell (várri)" },
     { grad: 3, sp: "Forklar hvorfor tørrfisk kan ligge lenge uten å råtne. Hva visste folk, og hva har forskningen lagt til?", linjer: 4, svar: "Folk visste *at* det virket, og når og hvor fisken måtte henge. Forskningen har forklart *hvorfor*: Bakterier trenger vann for å vokse, og kulda bremser dem mens fisken tørker." },
     { grad: 4, sp: "Hvorfor var det viktig å spørre Máret før tunnelen ble bygd, og ikke etterpå? Bruk to eksempler fra teksten.", linjer: 5, svar: "Steinen ville stengt flyttveien til reinen, og det er vanskelig å flytte stein etterpå. Da veien kom i 1971, ble vindhullet fylt uten at noen spurte, og kunnskapen om det var nær ved å gå tapt." },
-    { grad: 5, sp: "Áhkku sa at det blåste best når månen var full eller helt borte. Fullmåne var det 26. september og 26. oktober, nymåne 10. oktober. Sammenlign med loggen fra vindmåleren (del 5). Passer det? Er det et *bevis* for at månen gjør det? Hva må dere finne ut mer om?", linjer: 7, svar: "Det passer: Lufta gikk sterkest 11. og 12. oktober, like etter nymåne, og svakest 18. og 19., midt mellom nymåne og fullmåne. Men det er bare en sammenheng, og bare for én måned. For å kalle det en årsak må de forklare *hvordan* månen kan flytte luft inne i et fjell, og se om det gjentar seg." }
+    { grad: 5, sp: "Áhkku sa at det blåste best når månen var full eller helt borte. Fullmåne var det 26. september og 26. oktober, nymåne 10. oktober. Sammenlign med loggen fra vindmåleren (del 5). Passer det? Er det et *bevis* for at månen gjør det? Hva må dere finne ut mer om?", linjer: 7, svar: "Det passer: Lufta gikk sterkest 11. og 12. oktober, like etter nymåne, og svakest 19. og 20., like etter halvmåne, midt mellom nymåne og fullmåne. Men det er bare en sammenheng, og bare for én måned. For å kalle det en årsak må de forklare *hvordan* månen kan flytte luft inne i et fjell, og se om det gjentar seg." }
   ] }
   ],
   sam: ["Gruppene ligger inni hverandre. **Virvelløse dyr** er blant annet leddyr, bløtdyr, pigghuder, leddormer og nesledyr.", "Et **særtrekk** er en løsning. Slektskap ser du på greinene i slektstreet, ikke på utseendet.", "Bare omtrent **en tidel** av energien går videre til neste ledd. Miljøgift hoper seg opp.", "Et godt **tiltak** treffer årsaken. Tell før og etter, og ha en kontroll.", "I nord trengs ulike tiltak: fredning, kvoter, verneområder og mindre utslipp.", "**Tradisjonell kunnskap** og vitenskap har ulike styrker. Spør om lov, og gi æren til dem som har kunnskapen."] }

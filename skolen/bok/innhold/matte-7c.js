@@ -120,7 +120,7 @@ Et tannhjul veier 0,35 kg. Hvor mange like hjul er det i en kasse som veier 8,4 
 $\\frac{8{,}4}{0{,}35} = \\frac{840}{35} = 24$`,
       { eks: "Regn ut 9,45 : 0,6.", f: deling(["94,50 : 6 = 15,75", "6", "34", "30", " 4 5", " 4 2", "   30", "   30", "    0"], { strek: [[1, 0, 0], [3, 0, 1], [5, 1, 3], [7, 3, 4]], noter: { 0: "Begge er ganget med 10", 4: "45 tideler. Sett komma i svaret.", 6: "3 tideler er 30 hundredeler." }, alt: "94,50 delt på 6 er 15,75, stilt opp" }), los: ["Gang begge med 10: 94,5 : 6. Nå deler vi på et helt tall.", "Overslag: 90 : 6 = 15.", "6 går 1 gang i 9, med 3 til rest. 6 går 5 ganger i 34, med 4 til rest.", "Når vi går forbi kommaet i 94,5, setter vi komma i svaret. 6 går 7 ganger i 45, med 3 til rest, og 5 ganger i 30.", "Svaret er **15,75**. Kontroll: 15,75 · 0,6 = 9,45."] },
       { regel: "- **Pluss og minus:** Komma under komma.\n- **Gange:** Regn med hele tall. Svaret får like mange desimaler som tallene har til sammen.\n- **Dele:** Gang begge tallene med 10, 100 eller 1000 til delingstallet er helt.\n- **Alltid:** Overslag først.", navn: "Desimaltall" },
-      { feil: "«0,3 · 0,2 = 0,6»", rett: "Tre tideler av to tideler er seks **hundredeler**: 0,3 · 0,2 = **0,06**. Når du ganger to tall som begge er mindre enn 1, må svaret bli mindre enn begge." }
+      { feil: "«0,3 · 0,2 = 0,6»", rett: "Tre tideler av to tideler er seks **hundredeler**: 0,3 · 0,2 = **0,06**. Når du ganger to tall som begge ligger mellom 0 og 1, må svaret bli mindre enn begge." }
     ],
     oppg: [
       O(1, "Regn ut.\na) 3,7 + 12,45\nb) 8,2 − 0,65\nc) 0,4 · 9\nd) 6,3 : 3", "a) 16,15   b) 7,55   c) 3,6   d) 2,1"),
