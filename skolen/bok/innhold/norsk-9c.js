@@ -206,7 +206,7 @@ Den store undersøkelsen om ungdom i Norge heter *Ungdata*. Det kommer en ny nas
       ], { b: 600 }), t: "«Utviklingssamtale». Scene av Samir, 9B." },
       `### Slik kan du svare på en dramatekst
 
-Begynn med det enkle: Hvem er til stede, hvor er de, og hva vil hver av dem? Læreren vil ha en hyggelig samtale. Far vil være enig med læreren. Hva vil Adrian? Det får vi ikke vite, og det er det scenen handler om.
+Begynn med det enkle: Hvem er til stede, hvor er de, og hva vil hver av dem? Læreren vil ha en hyggelig samtale. Far vil være enig med læreren. Hva vil Adrian? Det får vi ikke vite, og det er nettopp det scenen handler om, fra første til siste replikk.
 
 Så ser du etter det publikum vet, men som personene ikke vet. Her er det mye. De voksne er enige om at han er stille, mens vi ser hvem som gjør ham stille.
 

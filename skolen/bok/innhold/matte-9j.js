@@ -93,7 +93,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       For $n=9$ får du $9\cdot 10=90$, altså $95^2=9025$. Slik er det med mange knep i hoderegning. De ser ut som magi helt til noen skriver dem med bokstaver. Da ser du ikke bare *at* knepet virker, men også når det slutter å virke.
 
       ### Kjenn dem igjen baklengs
-      Er $x^2+10x+25$ et kvadrat? Se på endene: $x^2$ er $x$ i andre, og 25 er 5 i andre. Kontroller så midten: $2\cdot x\cdot 5=10x$. Den stemmer, så uttrykket er $(x+5)^2$. Med $x^2+12x+25$ stemmer ikke midten, og da er det ikke et kvadrat, selv om endene ser riktige ut. Kontroller alltid midten. Det er den folk glemmer begge veier: når de ganger ut, og når de går tilbake.`,
+      Er $x^2+10x+25$ et kvadrat? Se på endene: $x^2$ er $x$ i andre, og 25 er 5 i andre. Kontroller så midten: $2\cdot x\cdot 5=10x$. Den stemmer med leddet i midten, så uttrykket er $(x+5)^2$. Med $x^2+12x+25$ stemmer ikke midten, og da er det ikke et kvadrat, selv om endene ser riktige ut. Kontroller derfor alltid midten. Det er den folk glemmer begge veier, både når de ganger ut, og når de skal tilbake igjen.`,
       { eks: D`Bevis Pytagoras uten å flytte på noe. Fire like rettvinklede trekanter med katetene $a$ og $b$ ligger i hjørnene av et kvadrat med side $a+b$. Midt i ligger $c^2$.`, f: BEV(), los: [
         D`Hele kvadratet regnet på én måte: $(a+b)^2=a^2+2ab+b^2$.`,
         D`På en annen måte: $c^2+4\cdot \frac{ab}{2}=c^2+2ab$.`,
@@ -111,7 +111,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
     ] },
 /* ---------------------------------------------------------------- 10C */
   { navn: "Faktorisering", ferd: ["m9-faktorisering"], antall: [0, 1, 1, 1, 0], inn: [
-      D`Å **faktorisere** er å gjøre et uttrykk om til et gangestykke. Nå er arealet kjent, og du skal finne sidene. Det er vanskeligere enn å gange ut, på samme måte som det er lettere å blande maling enn å skille den. Til gjengjeld kan du alltid kontrollere: Gang ut igjen. Får du ikke det du startet med, er det galt.
+      D`Å **faktorisere** er å gjøre et uttrykk om til et gangestykke. Nå er arealet kjent, og du skal finne sidene. Det er vanskeligere enn å gange ut, på samme måte som det er lettere å blande maling enn å skille den. Til gjengjeld kan du alltid kontrollere: Gang ut igjen. Får du ikke det du startet med, er det noe galt.
 
       Prøv disse tre, i denne rekkefølgen:
 
@@ -133,7 +133,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       - Er produktet *positivt*, har de to tallene samme fortegn som summen.
       - Er produktet *negativt*, har de ulikt fortegn, og det største (uten fortegn) har samme fortegn som summen.
 
-      Det er ikke alltid det finnes noen hele tall som passer. $x^2+5x+3$ kan ikke faktoriseres med hele tall, for eneste par med produkt 3 er 1 og 3 (og −1 og −3), og ingen av dem har summen 5. På videregående lærer du en formel for slike tilfeller. Her holder det å kunne si at det ikke går, og vise hvorfor.
+      Det er ikke alltid det finnes noen hele tall som passer. $x^2+5x+3$ kan ikke faktoriseres med hele tall, for eneste par med produkt 3 er 1 og 3 (og −1 og −3), og ingen av dem har summen 5. På videregående lærer du en formel for slike tilfeller. Her holder det å kunne si at det ikke går med hele tall, og vise hvorfor.
 
       ### Hva er det godt for?
       Er et produkt null, må minst én av faktorene være null. Ingen andre tall enn 0 har den egenskapen. Derfor kan faktorisering løse likninger som du ikke kan løse ved å flytte ledd:`,
@@ -219,7 +219,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       D`Legg merke til den siste linja. Matematikken svarer $x>24,17$, men spørsmålet handler om besøk. Når du regner med personer, dager eller busser, må du alltid oversette svaret tilbake. Prøv alltid de to hele tallene på hver side av grensa.
 
       Tegnet snus bare når du *ganger eller deler hele ulikheten* med noe negativt. Det snus ikke fordi det står et minustegn et sted, og ikke når du trekker fra. $x-8<-3$ blir $x<5$ uten noe mer. Er du usikker, prøver du med to tall: ett fra løsningen din og ett utenfor. Det første skal passe i ulikheten du begynte med, det andre skal ikke.`,
-      { feil: D`$-3x<12$ gir $x<-4$.`, rett: D`Tegnet skal snus: $x>-4$. Prøv med $x=0$: $0<12$ stemmer, så 0 må være med i løsningen.` }
+      { feil: D`$-3x<12$ gir $x<-4$.`, rett: D`Tegnet skal snus: $x>-4$. Prøv med $x=0$: $0<12$ stemmer, så 0 må være med i løsningen, og det er den ikke når du skriver $x<-4$.` }
     ], oppg: [
       O(1, D`Løs, og tegn løsningen på en tallinje: a) $x+4>9$ b) $3x\leq 12$ c) $2x-1\geq 5$`, D`a) $x>5$ (åpen ring) b) $x\leq 4$ (fylt) c) $x\geq 3$ (fylt)`),
       O(2, D`Løs: a) $-x<3$ b) $10-4x>2$ c) $5-x\leq 2x-7$`, D`a) $x>-3$ b) $x<2$ c) $x\geq 4$`),
