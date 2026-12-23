@@ -204,7 +204,7 @@ BOKER["samfunn-5"].mer = [...(BOKER["samfunn-5"].mer || []), () => [
     ### Når noe er ekkelt
     Noen ganger opplever barn at noen skriver ekle ting, ber om bilder eller truer med å dele noe. **Det er aldri din feil**, heller ikke om du har svart, sendt noe eller gjort noe du ikke hadde lov til. Den som plager eller lurer deg, har skylden. Gjør dette:
 
-    - Ikke svar mer. Ta et skjermbilde, så du har et bevis.
+    - Ikke svar mer. Ta et skjermbilde av det som er skrevet, så du har et bevis.
     - Fortell det til en voksen du stoler på.
     - Er det ingen du vil si det til, kan du ringe **116 111**. De er vant til å høre slikt.
     - **slettmeg.no** gir råd om hvordan man får fjernet bilder og kontoer.`

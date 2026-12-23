@@ -239,7 +239,7 @@ Jeg er ikke så sikker.`, "Skrevet av Johanne. Se bildet over."),
     `Målerne sier ${fr(3, 4)}, ${fr(6, 8)} og ${fr(5, 8)}. Kravet er ${fr(2, 3)}. Fire brøker, og tre ulike nevnere. For å finne ut hvem som er mest og minst, må du kunne skrive den samme brøken på nye måter. Det er det dette kapitlet handler om.`
   ],
   del: [
-  { navn: "Utvide og forkorte brøk", ferd: ["m5-utvide"], km: "KM13268 KM13267", antall: 1, inn: [
+  { navn: "Utvide og forkorte brøk", ferd: ["m5-utvide"], km: "KM13268 KM13267", antall: [1, 1, 0, 1, 1], inn: [
     `Legg måleren på den røde flaska ved siden av den blå, og rett dem ut til to stenger:`,
     { f: stang([{ n: 4, t: 3, f: "rod", navn: [3, 4] }, { n: 8, t: 6, f: "bla", navn: [6, 8] }], { b: 480, strek: [[.75]], alt: "Tre firedeler og seks åttedeler er like langt" }), t: "Like langt. Flaskene er like fulle." },
     `Hver firedel er blitt til to åttedeler. Da blir det dobbelt så mange deler **i alt** (fra 4 til 8), og dobbelt så mange deler som er **fylt** (fra 3 til 6). Men gassen er den samme. Idris så bare på at 6 er mer enn 3, og glemte at bitene er halvparten så store.

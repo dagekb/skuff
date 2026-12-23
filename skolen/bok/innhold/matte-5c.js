@@ -35,7 +35,7 @@ Sander tok saksa. Tuva tok saksa fra Sander.`, "Skrevet av Johanne"),
     `Halve, firedeler og åttedeler i samme regnestykke. Rekker snora? Du får vite det når kapitlet er slutt, men du kan jo gjette allerede nå.`
   ],
   del: [
-  { navn: "Pluss og minus med brøk", ferd: ["m5-brok-pluss"], km: "KM13268 KM13269", antall: 1, inn: [
+  { navn: "Pluss og minus med brøk", ferd: ["m5-brok-pluss"], km: "KM13268 KM13269", antall: [0, 1, 0, 1, 1], inn: [
     `To femdeler og en femdel er tre femdeler. Det er ikke vanskeligere enn to epler og ett eple. Når nevnerne er **like**, er bitene like store, og da teller vi dem bare:
 
 $$\\frac{2}{5}+\\frac{1}{5}=\\frac{2+1}{5}=\\frac{3}{5}$$
@@ -174,7 +174,9 @@ Bytt lapper. Den som får oppgaven, skal både **løse** den og gi den en karakt
     O(5, `En tønne er ${fr(2, 3)} full av regnvann. Når det tappes ut 30 liter, er den ${fr(1, 2)} full. Hvor mange liter tar tønna?`, `${M(FR(2, 3) + "-" + FR(1, 2) + "=" + FR(1, 6))}. En seksdel av tønna er 30 liter, så hele er 6 · 30 = 180 liter.`)
   ] }
   ],
+  samf: svg(560, 292, [[1, "graa"], [2, "rod"], [3, "bla"], [4, "gronn"], [5, "oransje"], [6, "lilla"], [8, "turkis"], [10, "rosa"], [12, "gul"]].map(([n, f], j) => Array.from({ length: n }, (_, i) => R(10 + i * 540 / n, 6 + j * 31, 540 / n, 31, f, { o: .4, w: 1.6 }) + TB(10 + (i + .5) * 540 / n, 21.5 + j * 31, n === 1 ? "1" : [1, n], { s: n === 1 ? 16 : 11.5 })).join("")).join(""), "Brøkmur: Den øverste raden er én hel. Under er den delt i 2, 3, 4, 5, 6, 8, 10 og 12 like deler.", 560),
   sam: [
+    "**Brøkmuren** viser hvilke brøker som er like mye. Legg en linjal loddrett: Streker som står rett under hverandre, er like langt fra kanten.",
     "**Pluss og minus:** Lag like store biter først (samme nevner). Legg så sammen eller trekk fra tellerne. Nevneren står.",
     `**Gange med et helt tall:** Gang bare telleren. ${M("3\\cdot" + FR(2, 5) + "=" + FR(6, 5))}`,
     "Ganger du både oppe og nede, har du bare utvidet brøken.",
@@ -213,7 +215,7 @@ Derfor er det lett å finne resten. Er 35 % av batteriet igjen, er 100 − 35 = 
 
 De vanligste brøkene bør du kjenne igjen uten å regne:`,
     { f: svg(480, 176, [[1, "100 %", "graa"], [2, "50 %", "rod"], [4, "25 %", "bla"], [5, "20 %", "oransje"], [10, "10 %", "gronn"]].map(([n, t, f], j) => Array.from({ length: n }, (_, i) => R(10 + i * 460 / n, 6 + j * 34, 460 / n, 28, f, { o: i ? .28 : .7 }) + F.tx(10 + (i + .5) * 460 / n, 26 + j * 34, n === 10 ? t.replace(" ", "\u00a0") : t, { s: n === 10 ? 12 : 15, v: 700 })).join("")).join(""), "Fem stenger som er like lange: 100 prosent, to ganger 50, fire ganger 25, fem ganger 20 og ti ganger 10 prosent", 480), t: `Hel, halv, firedel, femdel og tidel` },
-    { visste: `Hvorfor er himmelen svart på 30 000 meter? Fordi det nesten ikke er luft igjen der. Det blå lyset vi ser fra bakken, er sollys som treffer luft og blir spredt i alle retninger. Omtrent **50 %** av all lufta på jorda ligger lavere enn 5500 meter. Omtrent **75 %** ligger lavere enn 10 500 meter, der flyene går. Når Fuglekongen er på toppen, har den omtrent **99 %** av lufta under seg.`, navn: "Svart himmel", f: svg(440, 150, `<rect x="10" y="8" width="420" height="104" fill="#0a1236"/>` + [[0, 5.5, "#8cc4f4", "50 %"], [5.5, 10.5, "#4a8ad8", "25 %"], [10.5, 30, "#1f3f8c", "24 %"]].map(([a, b, f, t]) => `<rect x="${rd(10 + a * 12)}" y="8" width="${rd((b - a) * 12)}" height="104" fill="${f}"/><text x="${rd(10 + (a + b) * 6)}" y="66" font-size="19" font-weight="800" text-anchor="middle" fill="${f === "#8cc4f4" ? "#0d1836" : "#fff"}">${t}</text>`).join("") + `<text x="400" y="66" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">1 %</text>` + [[0, "0"], [5.5, "5500 m"], [10.5, "10 500 m"], [30, "30 000 m"]].map(([h, t], i) => F.linje(10 + h * 12, 112, 10 + h * 12, 122, { b: 2.4 }) + TX(10 + h * 12, 142, t, { s: 14 })).join(""), "Lufta fra bakken til verdensrommet, lagt på siden. 50 prosent ligger under 5500 meter, 25 prosent mellom 5500 og 10 500, 24 prosent mellom 10 500 og 30 000, og 1 prosent over.", 440) },
+    { visste: `Hvorfor er himmelen svart på 30 000 meter? Fordi det nesten ikke er luft igjen der. Det blå lyset vi ser fra bakken, er sollys som treffer luft og blir spredt i alle retninger. Omtrent **50 %** av all lufta på jorda ligger lavere enn 5500 meter. Omtrent **75 %** ligger lavere enn 10 500 meter, der flyene går. Når Fuglekongen er på toppen, har den omtrent **99 %** av lufta under seg.`, navn: "Svart himmel", f: svg(440, 150, `<rect x="10" y="8" width="420" height="104" fill="#0a1236"/>` + [[0, 5.5, "#8cc4f4", "50 %"], [5.5, 10.5, "#4a8ad8", "25 %"], [10.5, 30, "#1f3f8c", "24 %"]].map(([a, b, f, t]) => `<rect x="${rd(10 + a * 12)}" y="8" width="${rd((b - a) * 12)}" height="104" fill="${f}"/><text x="${rd(10 + (a + b) * 6)}" y="66" font-size="19" font-weight="800" text-anchor="middle" fill="${f === "#8cc4f4" ? "#0d1836" : "#fff"}">${t}</text>`).join("") + `<text x="400" y="66" font-size="16" font-weight="800" text-anchor="middle" fill="#fff">1 %</text>` + [[0, "0"], [5.5, "5500"], [10.5, "10 500"], [30, "30 000 m"]].map(([h, t], i) => F.linje(10 + h * 12, 112, 10 + h * 12, 122, { b: 2.4 }) + TX(10 + h * 12, 142, t, { s: 14 })).join(""), "Lufta fra bakken til verdensrommet, lagt på siden. 50 prosent ligger under 5500 meter, 25 prosent mellom 5500 og 10 500, 24 prosent mellom 10 500 og 30 000, og 1 prosent over.", 440) },
     { tenk: "I en flokk fugler på fjæra er en firedel ender, og 65 % er måker. Resten er vadere. Hvor mange prosent er vadere?", svar: "En firedel er 25 %. 25 + 65 = 90, så resten er 10 %." },
     { gjor: `Lag et rutenett på 10 · 10 ruter. Tegn et bilde ved å fargelegge hele ruter. Bruk minst fire farger, og la noen ruter være hvite.
 
@@ -261,7 +263,7 @@ Tenk på oppskrifter, lengdehopp, tilbud i butikken, musikk, batterier, klokka, 
     O(5, `Finn et tall som er mellom ${fr(3, 5)} og 65 %, og skriv det på alle tre måtene. Finn så en brøk med 25 i nevneren og en med 50 i nevneren som begge ligger der.`, `For eksempel 0,62 = 62 % = ${fr(31, 50)}. Mellom 60 % og 65 %: ${fr(16, 25)} er 64 %, og ${fr(31, 50)} er 62 %.`)
   ] },
 
-  { navn: "Regne med desimaltall", ferd: ["m5-desimal"], km: "KM13268 KM13265", antall: 1, inn: [
+  { navn: "Regne med desimaltall", ferd: ["m5-desimal"], km: "KM13268 KM13265", antall: [1, 1, 1, 0, 1], inn: [
     `Tidtakeren på 60-meteren roper opp to tider: 9,4 og 9,38. Hvem vant?
 
 På den ene siden av kommaet er det hele. På den andre siden er bitene:`,
@@ -302,6 +304,8 @@ Hva var beste og dårligste forsøk i gruppa? Hvor stor er forskjellen mellom de
     O(5, "Bruk sifrene 2, 4, 7 og 9 én gang hver, og lag to tall med én desimal. a) Hvilken sum er den største du kan få? b) Hvilken forskjell er den minste du kan få?", "a) 9,4 + 7,2 (eller 9,2 + 7,4) = 16,6 b) 1,8. Det går på to måter: 9,2 − 7,4 og 4,7 − 2,9.")
   ] }
   ],
+  samf: (() => { const s = 9.4, t = [[1, 2, "0,5", "50 %", "rod"], [1, 4, "0,25", "25 %", "bla"], [1, 5, "0,2", "20 %", "gronn"], [1, 10, "0,1", "10 %", "oransje"], [1, 100, "0,01", "1 %", "lilla"]];
+    return svg(560, 186, t.map(([a, n, d, p, f], k) => { const x = 10 + k * 111.5; let u = ""; for (let i = 0; i < 100; i++) u += `<rect x="${rd(x + Math.floor(i / 10) * s)}" y="${rd(6 + (i % 10) * s)}" width="${s}" height="${s}" fill="${i < 100 / n ? fv(f) : "var(--kort)"}" stroke="var(--ink)" stroke-width=".7"/>`; return u + R(x, 6, 10 * s, 10 * s, "none", { w: 2 }) + BR(x + 14, 136, [a, n], { s: 15 }) + TX(x + 36, 142, "= " + d, { s: 15.5, a: "start", v: 700 }) + TX(x + 36, 168, "= " + p, { s: 15.5, a: "start", v: 700 }); }).join(""), "Fem hundreruter: en halv er 50 prosent, en firedel er 25, en femdel er 20, en tidel er 10, og en hundredel er 1 prosent.", 560); })(),
   sam: [
     "**Prosent** betyr «av hundre». Hele er 100 %.",
     `Brøk til prosent: Utvid til **hundredeler**. ${M(FR(7, 20) + "=" + FR(35, 100))} = 0,35 = 35 %`,

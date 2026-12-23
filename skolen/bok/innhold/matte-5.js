@@ -112,12 +112,12 @@ const forsiden = () => { const B = 700, H = 730, stj = tilfeldig(5); let u = him
   u += fly(604, Y(11000), .72) + `<path d="M640 ${Y(11000) - 2}h70" stroke="#fff" stroke-width="5" opacity=".6"/>`;
   u += G(392, 330, 1, ballong(134)) + P("M392 340V372", "none", { k: "#1d1a2f", w: 2.6 }) + G(392, 372, 1.5, skjerm(26, false)) + P("M392 446V478M392 478L350 498M392 478L446 494", "none", { k: "#1d1a2f", w: 2.6 }) + G(388, 490, 1.62, boks());
   return F.svg(B, H, `<clipPath id="m5ram"><rect width="${B}" height="${H}" rx="18"/></clipPath><g clip-path="url(#m5ram)">${u}</g>`, { alt: "Fuglekongen, en hvit isoporboks med kamera, henger under en stor værballong høyt over jorda der himmelen er svart", maks: 900 }); };
-const hoydebildet = () => { const B = 640, H = 400, Y = m => 356 - m / 30000 * 318; let u = himmel(B, H, "m5hoy") + fjell(B, 368, "#6f7f94", 34, 4) + `<rect y="372" width="${B}" height="40" fill="#e9eef4"/>`;
-  u += F.linje(76, 356, 76, 20, { f: "#fff", b: 3 }) + [0, 10000, 20000, 30000].map(m => F.linje(76, Y(m), 94, Y(m), { f: "#fff", b: 3 }) + `<text x="68" y="${rd(Y(m) + 6)}" font-size="15" font-weight="800" fill="#fff" text-anchor="end">${tall(m)}</text>`).join("") + `<text x="102" y="26" font-size="14" font-weight="700" fill="#fff">meter over havet</text>`;
+const hoydebildet = () => { const B = 640, H = 400, Y = m => 356 - m / 30000 * 232; let u = himmel(B, H, "m5hoy") + fjell(B, 368, "#6f7f94", 34, 4) + `<rect y="372" width="${B}" height="40" fill="#e9eef4"/>`;
+  u += F.linje(76, 356, 76, Y(30000) - 14, { f: "#fff", b: 3 }) + [0, 10000, 20000, 30000].map(m => F.linje(76, Y(m), 94, Y(m), { f: "#fff", b: 3 }) + `<text x="68" y="${rd(Y(m) + 6)}" font-size="15" font-weight="800" fill="#fff" text-anchor="end">${tall(m)}</text>`).join("") + `<text x="102" y="${rd(Y(30000) + 5)}" font-size="14" font-weight="700" fill="#fff">meter over havet</text>`;
   const hvit = (x, y, t, a = "start") => `<text x="${x}" y="${rd(y)}" font-size="15" font-weight="700" fill="#fff" text-anchor="${a}">${t}</text>`;
   u += `<path d="M150 356l22 ${rd(Y(2469) - 356)}l22 ${rd(356 - Y(2469))}z" fill="#3d4960" stroke="#fff" stroke-width="1.5"/>` + `<path d="M232 356l46 ${rd(Y(8849) - 356)}l46 ${rd(356 - Y(8849))}z" fill="#3d4960" stroke="#fff" stroke-width="1.5"/><path d="M278 ${rd(Y(8849))}l-12 24l10 -5l8 7l5 -4z" fill="#fff"/>`;
   u += `<g font-size="14" font-weight="700" fill="#0d1836"><text x="172" y="${rd(Y(2469) - 8)}" text-anchor="middle">Galdhøpiggen</text></g>` + hvit(278, Y(8849) - 10, "Mount Everest", "middle") + G(404, Y(11000), .7, fly(0, 0)) + hvit(448, Y(11000) + 4, "rutefly");
-  return svg(B, H, `<clipPath id="m5hr"><rect width="${B}" height="${H}" rx="10"/></clipPath><g clip-path="url(#m5hr)">${u}${G(556, Y(30000) + 74, .5, ballong(66))}${G(556, Y(30000) + 78, .5, P("M0 0V30M0 30L-26 46M0 30L34 40", "none", { k: "#fff", w: 2.4 }) + G(0, 40, 1, boks()))}${hvit(516, Y(30000) + 104, "Fuglekongen", "end")}</g>`, "Høydene til Galdhøpiggen, Mount Everest, et rutefly og Fuglekongen på samme skala. Himmelen går fra lyseblå til svart.", 640); };
+  return svg(B, H, `<clipPath id="m5hr"><rect width="${B}" height="${H}" rx="10"/></clipPath><g clip-path="url(#m5hr)">${u}${G(556, Y(30000) - 32, .5, ballong(66))}${G(556, Y(30000) - 32, .5, P("M0 0V30M0 30L-26 46M0 30L34 40", "none", { k: "#fff", w: 2.4 }) + G(0, 40, 1, boks()))}${hvit(526, Y(30000) + 5, "Fuglekongen", "end")}</g>`, "Høydene til Galdhøpiggen, Mount Everest, et rutefly og Fuglekongen på samme skala. Himmelen går fra lyseblå til svart.", 640); };
 const ORDLISTA = {
   addisjon: "Pluss. Å legge sammen.", algoritme: "En oppskrift med steg i riktig rekkefølge.", ankomst: "Tidspunktet når buss, tog eller ballong er framme.", areal: "Hvor stor en flate er. Måles for eksempel i cm² eller m².", avgang: "Tidspunktet når bussen eller toget går.",
   "blandet tall": "Et helt tall og en brøk sammen, for eksempel to og en tredel.", brøk: "Et tall skrevet med teller og nevner. Det forteller hvor stor del av en hel vi har.", brøkstrek: "Streken mellom teller og nevner. Den betyr «delt på».", budsjett: "En plan for penger inn og penger ut.", bug: "En feil i et program.",
@@ -135,7 +135,7 @@ bok("matte-5", {
   navn: "Matte 5", under: "Opp til svart himmel", fag: ["matte"], trinn: 5, sett: ["matte-5"],
   om: "Tretti kilometer over bakken er himmelen svart midt på dagen. Dit skal Fuglekongen, en hvit isoporboks med kamera, hengende under en ballong.\n\nFor å få den opp og finne den igjen må laget regne: Hvor mye tåler ballongen? Hvor stor del av gassen er igjen? Hva koster det? Hvor sannsynlig er det at det blåser? Når må de starte?\n\nI denne boka lærer du brøk skikkelig: som del, som deling og som tall på tallinja, og hvordan du regner med den. Du lærer også smarte måter å regne med store tall på, desimaltall og prosent, likninger, figurer og mål, regneark, sjanse, tid og programmering. Hver metode er forklart med tegninger, så du ser hvorfor den virker. Det er oppgaver på fem nivåer, spill, fasit og ordliste.",
   forside: forsiden, ord: ORDLISTA,
-  bruk: "Boka følger et prosjekt på 60 dager. Et lag på fem femteklassinger skal sende en boks med kamera opp under en ballong. Hvert kapittel begynner med en side fra loggboka deres og slutter med et sjekkpunkt. Laget og boksen er funnet på, men slike ballonger sendes opp på ordentlig hver dag, og tallene om lufta stemmer.\n\nHver del starter med en forklaring. Les den rolig, og se nøye på tegningene og eksemplene. Ha blyant og papir ved siden av deg. Løs så oppgavene. Begynn med de letteste, og gå videre når det sitter.\n\nSvarene står i fasiten bakerst. Prøv alltid selv før du ser etter. Skjønner du ikke hvorfor svaret er riktig, går du tilbake til eksemplet.\n\nPå skuff.no/skolen finner du mange flere oppgaver til hver del."
+  bruk: "Boka følger et prosjekt på 60 dager. Et lag på fem femteklassinger skal sende en boks med kamera opp under en ballong. Hvert kapittel begynner med en side fra loggboka deres og slutter med et sjekkpunkt. Laget og boksen er funnet på, men slike ballonger sendes opp på ordentlig hver dag, og tallene om lufta stemmer.\n\nHver del starter med en forklaring. Les den rolig, og se nøye på tegningene og eksemplene. Ha blyant og papir ved siden av deg. Løs så oppgavene. Begynn med de letteste, og gå videre når det sitter.\n\nSvarene står i fasiten bakerst. Prøv alltid selv før du ser etter. Er svaret en brøk, kan du ha skrevet den på en annen måte enn fasiten og likevel ha rett. $\\frac{2}{4}$ er like mye som $\\frac{1}{2}$. Skjønner du ikke hvorfor svaret er riktig, går du tilbake til eksemplet.\n\nPå skuff.no/skolen finner du mange flere oppgaver til hver del."
 }, () => rens([
 
 /* ==================== 1 HELE TALL OG STRATEGIER ==================== */
@@ -214,7 +214,7 @@ Bytt roller.`, navn: "Hva kan tallet være?" }
     O(5, "Bruk sifrene 1, 3, 5, 8 og 9 én gang hver. a) Lag tallet som er nærmest 40 000. b) Lag et tall som blir 60 000 når det rundes av til nærmeste titusen, og 59 000 når det rundes av til nærmeste tusen. c) Hvor mange tall finnes det som passer i b?", "a) 39 851 (det er 149 fra 40 000, og 51 389 er mye lenger unna). b) For eksempel 58 913 eller 59 138. c) Seks: 59 138, 59 183, 59 318 og 59 381 (hundreren er under 5, så det rundes ned), og 58 913 og 58 931 (hundreren er 9, så det rundes opp).")
   ] },
 
-  { navn: "Smarte måter å regne på", ferd: ["m5-hode"], km: "KM13268", antall: 1, inn: [
+  { navn: "Smarte måter å regne på", ferd: ["m5-hode"], km: "KM13268", antall: [1, 1, 1, 0, 1], inn: [
     `Alt som henger under ballongen, kan veie 1200 gram. Kameraet, datamaskinen, radiosenderen og en bit tape veier 398 gram. Hvor mye er det igjen til boks, fallskjerm, snor og batterier?
 
 Tre på laget regnet i hodet, og alle fikk 802. Men de tenkte helt ulikt.`,
@@ -299,7 +299,7 @@ Vil du at noe skal regnes først likevel, setter du **parentes**: 6 · (40 + 7) 
 Prøv også med 2000 som mål.`, navn: "Spill: Nærmest 1000", f: terninger([2, 3, 5, 6]) }
   ], oppg: [
     O(1, "Tegn et rektangel for hvert stykke, del det i to, og regn ut. a) 7 · 26 b) 4 · 58", "a) 140 + 42 = 182 b) 200 + 32 = 232"),
-    O(1, "a) 60 · 70 b) 300 · 8 c) 20 · 500 d) 90 · 90", "a) 4200 b) 2400 c) 10 000 d) 8100"),
+    O(1, "Regn ut. a) 60 · 70 b) 300 · 8 c) 20 · 500 d) 90 · 90", "a) 4200 b) 2400 c) 10 000 d) 8100"),
     O(2, "Fyll ut de fire bitene, og finn svaret på 45 · 32.", "40 · 30 = 1200, 5 · 30 = 150, 40 · 2 = 80 og 5 · 2 = 10. Til sammen 1440.", { f: F.areal([40, 5], [30, 2], { d: 0, vis: () => "" }) }),
     O(3, "Ballongen stiger 300 meter i minuttet. Hvor høyt er den? a) etter 9 minutter b) etter 25 minutter c) etter 1 time og 12 minutter", "a) 2700 m b) 7500 m c) 72 minutter: 21 600 m"),
     O(3, "Regn ut. a) 5 + 3 · 6 b) 40 − 12 : 4 c) (5 + 3) · 6 d) 7 · 8 − 6 · 5", "a) 23 b) 37 c) 48 d) 56 − 30 = 26"),
@@ -428,6 +428,11 @@ Den ene spilleren prøver å få brikka til 10, den andre til −10. Kast begge 
     O(5, "En snegl sitter 10 meter nede i en brønn, altså på −10. Hver dag kryper den 3 meter opp, og hver natt sklir den 2 meter ned. a) Hvor er den etter én dag og én natt? b) Hvor er den etter fem døgn? c) Hvilken dag kommer den opp til 0? (Ikke svar for fort!)", "a) −9 b) −5 c) Dag 8. Etter sju døgn er den på −3, og den åttende dagen kryper den 3 meter opp til 0 før den rekker å skli ned igjen.")
   ] }
   ],
+  samf: (() => { const x0 = 40, y0 = 34, b = [156, 52], h = [94, 46], X = i => x0 + (i ? b[0] : 0), Y = j => y0 + (j ? h[0] : 0), L = v => 352 + (v + 10) * 12.4;
+    let u = [[0, 0, "600", "bla"], [1, 0, "80", "gronn"], [0, 1, "180", "oransje"], [1, 1, "24", "gul"]].map(([i, j, t, f]) => R(X(i), Y(j), b[i], h[j], f, { o: .4 }) + TX(X(i) + b[i] / 2, Y(j) + h[j] / 2 + 6, t, { s: 18, v: 700 })).join("");
+    u += TX(X(0) + b[0] / 2, y0 - 10, "30") + TX(X(1) + b[1] / 2, y0 - 10, "4") + TX(x0 - 18, Y(0) + h[0] / 2 + 6, "20") + TX(x0 - 18, Y(1) + h[1] / 2 + 6, "6") + TX(150, 206, "34 · 26 = 600 + 80 + 180 + 24 = 884", { s: 15, v: 700 });
+    u += F.linje(L(-10) - 8, 108, L(4) + 14, 108, { b: 2.6, pil: true }) + Array.from({ length: 15 }, (_, i) => F.linje(L(i - 10), i === 10 ? 97 : 102, L(i - 10), i === 10 ? 119 : 114, { b: i === 10 ? 3 : 1.8 })).join("") + TX(L(0), 138, "0", { s: 17 }) + C(L(-9), 108, 7, "bla") + C(L(-3), 108, 7, "rod") + TX(L(-9), 88, "−9", { s: 17, f: "bla", v: 700 }) + TX(L(-3), 88, "−3", { s: 17, f: "rod", v: 700 }) + TX((L(-10) + L(4)) / 2, 206, "−9 er mindre enn −3", { s: 15, v: 700 });
+    return svg(560, 216, u, "Til venstre et rektangel for 34 ganger 26, delt i fire biter: 600, 80, 180 og 24. Til høyre ei tallinje der minus 9 ligger til venstre for minus 3.", 560); })(),
   sam: [
     "Hvert siffer er verdt **ti ganger så mye** som det ville vært én plass til høyre.",
     "**Avrunding:** Se på sifferet til høyre. 0–4 ned, 5–9 opp. Rund av i ett hopp.",

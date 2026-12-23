@@ -134,6 +134,8 @@ Bytt plass. Den andre skal finne ut hvor mange som trengs til figur nummer 4, nu
     O(5, "Bord settes på rad i en lang rekke. Rundt ett bord er det plass til 4. Rundt to bord ved siden av hverandre er det plass til 6, og rundt tre er det plass til 8. a) Lag et uttrykk for x bord. b) Hvor mange bord trengs til 30 personer? c) Er det bedre å lage to rekker?", "a) 2x + 2 b) 2x + 2 = 30, x = 14 bord c) To rekker trenger bare 13 bord til 30 personer (to ender til gir plass til to flere): for eksempel 7 bord (16 plasser) og 6 bord (14 plasser).")
   ] }
   ],
+  samf: (() => { const bit = (x, y, b, t, f) => R(x, y, b, 27, f, { o: .45 }) + TX(x + b / 2, y + 19.5, t, { s: 15, v: 700 }), X = [0, 80, 160], rad = (y, n, lodd, h, l) => X.slice(0, n).map(x => bit(12 + x, y, 80, "x", "lilla")).join("") + (lodd ? bit(252, y, 100, "100", "oransje") : "") + bit(12, y + 27, h, String(h), "gul") + TX(386, y + 33, l, { s: 18, a: "start", v: 700 }), pil = (y, t) => F.linje(400, y, 400, y + 26, { f: "rod", b: 2.6, pil: true }) + TX(416, y + 18, t, { s: 14.5, a: "start", f: "rod", v: 700 });
+    return svg(560, 262, rad(6, 3, true, 340, "3x + 100 = 340") + pil(56, "−100 på begge sider") + rad(104, 3, false, 240, "3x = 240") + pil(154, ": 3 på begge sider") + rad(202, 1, false, 80, "x = 80"), "Likningen 3x pluss 100 er lik 340 løst i to steg. Først trekkes 100 fra på begge sider, og så deles begge sider på 3. x er 80.", 560); })(),
   sam: [
     "**=** betyr at det er like mye på begge sider.",
     "Gå **baklengs** fra svaret, og gjør det motsatte av hvert steg.",

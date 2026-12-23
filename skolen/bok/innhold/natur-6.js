@@ -3,9 +3,9 @@
    Den lange tråden er nummer 47: skiltet sier «Slagg fra jernbruket. Uten verdi», og M.F. har skrevet «Nei! Se etter». Notatene (NOTAT) legger til ett bevis i hvert kapittel:
      1 tetthet 7,8 kg/L (slagg er rundt 3)  2 rust = jern, men det passer med alt  3 skorpelav, minst 30 år ute, funnet 1934, jernbruket startet i 1912
      4 funnet i morenen, groper som tommelmerker, asteroider med jernkjerne  5 leder strøm, 91 % jern og 8 % nikkel  6 roboten finner blyantskrift under et skap: M.F. vasket her 1951–1983
-     7 brevet fra Magnhild Fonn, 13 år, 1934  8 snittet med det kryssende mønsteret: en jernmeteoritt
+     7 blindprøven i 6B (21 av 24)  8 kladden til brevet fra Magnhild Fonn, 13 år, august 1934  9 snittet med det kryssende mønsteret: en jernmeteoritt
    Ordet meteoritt står først i kapittel 4. Forsiden, ordlista og baksiden røper ikke svaret. Skiltene heter skilt, aldri «lapp» (det er et gammelt skjellsord for samer).
-   Kapittel 1 står her, resten i natur-6b.js … natur-6h.js. Tegnesakene deles gjennom BOKER["natur-6"].v. */
+   Kapittel 1 står her, resten i natur-6b.js … natur-6g.js. Tegnesakene deles gjennom BOKER["natur-6"].v. */
 {
 const S = "#1d1a2f", MUR = "#3d4a5c";
 const P = (d, f = "none", w = 2.4, s = S, x = "") => `<path d="${d}" fill="${f}"${w ? ` stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"` : ""} ${x}/>`;
@@ -57,7 +57,7 @@ const forside = () => {
     + G(500, 700, 1, R(-214, -22, 428, 48, "#f6ecd2", 4, 3, "#8a6d3f") + TX(0, 9, "Nr. 47.  Slagg. Uten verdi.", { s: 25, v: 400, serif: true })) + G(800, 660, 1, R(-88, -40, 176, 74, "#fffdf5", 3, 2.4, "#9aa0ab") + TX(0, 14, "Nei!  M.F.", { s: 38, v: 400, serif: true, f: "#4c5464", k: 'font-style="italic"' }), -7);
   return fig(1000, 1060, R(0, 0, 1000, 1060, tre, 14, 0) + rom(28, 28, 290, 312, "#d7e6df", pendel) + rom(346, 28, 308, 312, "#1c2350", seri(26, i => C(360 + (i * 97) % 284, 44 + (i * 61) % 280, i % 4 ? 1.8 : 3, "#fff", 0)) + manen) + rom(682, 28, 290, 312, "#dfe9c9", P("M682 306H972V340H682Z", "#9fbf74", 0) + sopp)
     + midt + rom(28, 758, 290, 274, "#33405a", paere) + rom(346, 758, 308, 274, "#fbe3c2", robot) + rom(682, 758, 290, 274, "#e4dcf3", hjerne)
-    + strek("M332 28V340M668 28V340M332 758V1032M668 758V1032M28 353H972M28 745H972", ly, 4) + R(3, 3, 994, 1054, "none", 14, 6, "#5d3a1f") + lite(166, 353, 3) + lite(500, 353, 104) + lite(834, 353, 88) + lite(166, 1040, 130) + lite(500, 1040, 141) + lite(834, 1040, 160),
+    + strek("M332 28V340M668 28V340M332 758V1032M668 758V1032M28 353H972M28 745H972", ly, 4) + R(3, 3, 994, 1054, "none", 14, 6, "#5d3a1f") + lite(166, 353, 3) + lite(500, 353, 104) + lite(834, 353, 88) + lite(166, 1040, 130) + lite(500, 1040, 141) + lite(834, 1040, 150),
     "Hyllene på Tindvik museum: en gulvklokke, månen, en rød fluesopp, en glødelampe, en robot og en hjerne. I midten ligger nummer 47 i lyset, med skiltet «Slagg. Uten verdi» og en papirbit der det står «Nei! M.F.»", 1000);
 };
 const NOTAT = (n, t, f) => ({ visste: t, navn: `Nummer 47, notat ${n}`, ...(f ? { f } : {}) });
@@ -98,7 +98,63 @@ const overlop = () => { const vann = "#8ecdf0"; return fig(700, 330, R(0, 290, 7
 const TETT = [["furu", .5, "#c79a63"], ["is", .92, "#a9d8ee"], ["vann", 1, "#4a9ddb"], ["granitt", 2.7, "#b7a9a4"], ["slagg", 3, "#7a6a78"], ["jernmalm", 5.2, "#7a4a3a"], ["støpejern", 7.2, "#6b7280"], ["jern", 7.9, "#8a93a3"], ["bly", 11.3, "#4b5563"]];
 const tettskala = () => fig(640, 366, TETT.map(([n, t, f], i) => { const y = 12 + i * 34; return TX(112, y + 20, n, { s: 18, a: "end", v: 600 }) + R(122, y + 2, t * 40, 25, f, 3, 2.2); }).join("") + R(122 + 7.45 * 40, 6, (8.2 - 7.45) * 40, 310, "#ffd23f", 0, 0, S, 'opacity=".45"') + strek(`M${122 + 7.8 * 40} 6V320`, "#c0391f", 3, 'stroke-dasharray="8 6"') + TETT.map(([, t], i) => TX(130 + t * 40, 32 + i * 34, tall(t), { s: 18, a: "start", halo: "#fff" })).join("") + TX(122 + 7.8 * 40, 346, "nummer 47", { s: 20, f: "#c0391f" }), "Søyler som viser tettheten i kilo per liter: furu 0,5, is 0,92, vann 1, granitt 2,7, slagg 3, jernmalm 5,2, støpejern 7,2, jern 7,9 og bly 11,3. Nummer 47 ligger på 7,8, med et felt fra 7,5 til 8,2", 580);
 const rapport = () => fig(690, 196, [["1", "Spørsmål", "Hva lurte vi på?", "#cfe0ff"], ["2", "Hypotese", "Hva trodde vi, og hvorfor?", "#e6dbff"], ["3", "Framgangsmåte", "Hva gjorde vi?", "#ffe2bd"], ["4", "Resultat", "Hva målte vi?", "#d3f0d8"], ["5", "Konklusjon", "Hva betyr det?", "#ffd3cc"], ["6", "Feilkilder", "Hva kan være galt?", "#e6e4ee"]].map(([n, t, u, f], i) => { const x = 4 + (i % 3) * 234, y = 4 + Math.floor(i / 3) * 102; return R(x, y, 214, 82, f, 12, 2.6) + C(x + 24, y + 28, 14, "#fff", 2.4) + TX(x + 24, y + 34, n, { s: 17 }) + TX(x + 46, y + 35, t, { s: 19, a: "start" }) + TX(x + 14, y + 65, u, { s: 15, a: "start", v: 500 }) + (i % 3 < 2 ? pil(x + 215, y + 41, x + 233, y + 41, S, 3) : ""); }).join(""), "Seks bokser i rekkefølge: spørsmål, hypotese, framgangsmåte, resultat, konklusjon og feilkilder", 600);
-const ORD = {};
+const ORD = {
+  "asteroide": "Et stykke av stein eller jern som går i bane rundt sola. De største er flere hundre kilometer brede.",
+  "atmosfære": "Laget av gasser rundt en planet. Jordas atmosfære er lufta vår.",
+  "bakterie": "En levende organisme med bare én celle. De fleste er ufarlige, og mange er nyttige.",
+  "blindprøve": "En prøve der den som svarer, ikke vet hva som er hva, så forventningen ikke påvirker svaret.",
+  "effekt": "Hvor fort noe bruker energi. Måles i watt (W).",
+  "elektromagnet": "En spole med strøm rundt en jernkjerne. Den er magnetisk bare når strømmen er på.",
+  "elektron": "En bitte liten ladd partikkel. Når mange elektroner beveger seg samme vei, har vi elektrisk strøm.",
+  "erosjon": "Når vann, is eller vind graver og frakter bort løs stein, sand og jord.",
+  "feilkilde": "Noe som kan gjøre at resultatet i en undersøkelse blir galt.",
+  "feilsøking": "Å finne og rette feil, for eksempel i et program, ved å endre én ting om gangen.",
+  "fjord": "En dal som er gravd ut av en isbre og fylt av hav.",
+  "fornybar": "Blir ikke brukt opp. Sol, vind og vann er fornybare energikilder.",
+  "forventning": "Det vi tror kommer til å skje. Den kan påvirke hva vi ser og måler.",
+  "forvitring": "Når stein sprekker eller smuldrer på stedet der den ligger.",
+  "fossil": "Rester eller spor av noe som levde for lenge siden.",
+  "gjennomsnitt": "Summen av alle målingene delt på hvor mange det er.",
+  "hormon": "Et stoff som går med blodet og gir beskjed til celler andre steder i kroppen.",
+  "hypofysen": "En kjertel på størrelse med ei ert under hjernen. Den setter i gang puberteten.",
+  "hypotese": "En gjetning med en grunn. Den må kunne prøves.",
+  "isolator": "Et stoff som strømmen ikke slipper gjennom, for eksempel plast og glass.",
+  "jordskorpa": "Det ytterste, tynne laget av jorda.",
+  "kilowattime": "Energien som går med når noe på 1 kilowatt står på i én time. Forkortes kWh.",
+  "kjemisk reaksjon": "Når stoffer blir til nye stoffer med andre egenskaper.",
+  "krets": "En hel vei rundt for strømmen, fra den ene polen på batteriet til den andre.",
+  "lav": "En sopp og en alge som lever sammen.",
+  "leder": "Et stoff som strømmen går lett gjennom, for eksempel kobber.",
+  "løkke": "En del av et program som blir gjort flere ganger.",
+  "magma": "Smeltet stein under jordoverflaten. Når den kommer ut, heter den lava.",
+  "mangfold": "Biologisk mangfold er alle artene, forskjellene innen hver art og alle naturtypene.",
+  "mantel": "Det tykke laget av varm stein mellom jordskorpa og kjernen.",
+  "metamorf bergart": "Stein som er forandret av trykk og varme, for eksempel gneis.",
+  "magmatisk bergart": "Stein som er stivnet av magma eller lava, for eksempel granitt.",
+  "sedimentær bergart": "Stein av sand, leire eller skjell som er presset sammen i lag.",
+  "modell": "En forenklet utgave av noe som er for stort, for lite eller for skjult til at vi kan se det.",
+  "morene": "Stein, grus og leire som en isbre har flyttet og lagt fra seg.",
+  "mycel": "Nettet av tynne tråder som er selve soppen.",
+  "månefase": "Hvor stor del av den opplyste siden av månen vi ser fra jorda.",
+  "nervecelle": "En celle som tar imot og sender signaler i nervesystemet.",
+  "observasjon": "Det du ser, hører eller måler.",
+  "næringsnett": "Mange næringskjeder som henger sammen. Viser hvem som spiser hvem.",
+  "partikkelmodellen": "En modell der alle stoffer er bygd av små partikler i bevegelse.",
+  "parallellkobling": "En kobling der hver del har sin egen vei fra batteriet.",
+  "plate": "En stor del av jordas ytterste lag. Platene flytter seg noen centimeter i året.",
+  "refleks": "En rask bevegelse som skjer uten at du bestemmer det.",
+  "samtykke": "Et ja som er frivillig og tydelig. Det kan tas tilbake.",
+  "sensor": "En del som måler noe, for eksempel lys eller temperatur, og gjør det om til et tall.",
+  "seriekobling": "En kobling der delene står etter hverandre på samme vei.",
+  "slutning": "Det du mener at observasjonene betyr.",
+  "spenning": "Hvor hardt batteriet skyver på elektronene. Måles i volt (V).",
+  "spore": "En bitte liten celle som sopper sprer seg med.",
+  "teori": "En forklaring i naturvitenskapen som er støttet av svært mange undersøkelser.",
+  "tetthet": "Hvor mye én liter av et stoff veier.",
+  "tradisjonell kunnskap": "Kunnskap som folk har prøvd ut og gitt videre gjennom mange generasjoner.",
+  "variabel": "Noe som kan endre seg. I et forsøk endrer du én om gangen. I et program er det en boks med navn og verdi.",
+  "vilkår": "Den delen av et program som velger, med «hvis» og «ellers»."
+};
 bok("natur-6", {
   navn: "Naturfag 6", under: "Museet som tok feil", fag: ["natur"], trinn: 6, sett: ["natur-7"], tegn: ["fysikk", "stoff", "natur", "dyr", "celle", "jord", "rom", "bolger", "kropp"], v: V, forside,
   om: "På Tindvik museum er skiltene like gamle som museet. På ett står det at sopp er planter. På et annet at ingen noen gang kommer til månen. Og på en tung, brun klump: «Slagg. Uten verdi.»\n\nNå fyller museet 75 år, og klasse 6A skal finne ut hvilke skilt som fortsatt stemmer. Men de får ikke ta ned et skilt fordi de tror det er feil. De må vise det.\n\nI denne boka lærer du å lage hypoteser og finne feilkilder, og hva som skjer når jern ruster og røre blir til vaffel. Du følger månen og isbreene, kobler kretser, programmerer en vaktrobot og blir kjent med hjernen og puberteten. Boka har over 30 forsøk, oppgaver på fem nivåer, fasit og ordliste.\n\nOg så er det noen som har skrevet «Nei!» med blyant. Hvem var M.F.?",
@@ -204,6 +260,9 @@ Først må du lese av riktig. I en **målesylinder** bøyer vannflata seg litt o
 
 **Faste feil** går samme vei hver gang. Da gruppa veide nummer 47, viste vekta 8,6 kg tre ganger på rad. Det så sikkert ut. Så løftet Ravna klumpen av, og vekta viste 0,4 kg uten noe på. Hver eneste veiing var 0,4 kg for høy! Et gjennomsnitt hjelper ikke mot det. Du må sjekke måleren.`,
     { eks: "Fire elever tar tiden på samme pendel, ti svingninger: 14,1 s, 14,3 s, 11,2 s og 14,2 s. Hva er det beste svaret?", los: ["Se på tallene først. Tre ligger tett sammen, og ett er helt annerledes. 11,2 s er en **avviker**.", "Spør hvorfor. Zahra forteller at hun talte åtte svingninger, ikke ti. Da vet vi at tallet er feil, og hvorfor.", "Mål på nytt og skriv ned hva som skjedde. Den nye målingen er 14,2 s. Vi stryker aldri et tall i smug bare fordi det ikke passer.", "Gjennomsnittet er $(14{,}1+14{,}3+14{,}2+14{,}2):4=56{,}8:4=14{,}2$ s. Én svingning tar altså 1,42 s."] },
+    `En god rapport sier hvilke feilkilder som finnes, hvilken vei de drar, og hva du har gjort med dem. «Det kan ha vært feil» er ikke nok.`,
+    { tab: [["Feilkilde", "Hva skjer med tallet?", "Hva kan du gjøre?"], ["Vekta viser 0,4 kg uten noe på.", "Alle målingene blir like mye for høye.", "Nullstill vekta, eller trekk fra 0,4."], ["Du starter klokka litt ujevnt.", "Noen blir for høye, andre for lave.", "Mål mange ganger, eller ta tiden på ti svingninger."], ["Termometeret står i sola.", "Alle blir for høye når sola skinner.", "Flytt det til skyggen."], ["Du vet hva du håper på.", "Du leser av litt til din egen fordel.", "La en som ikke vet det, lese av."]] },
+    { tenk: "Emil måler hvor høyt en ball spretter. Han ser skrått ovenfra hver gang. Hvilken type feilkilde er det, og hjelper det å måle tjue ganger?", svar: "Det er en fast feil, for han ser fra samme kant hver gang. Tjue målinger hjelper ikke. Han må ha øynene i høyde med toppen av spretten, for eksempel ved å filme rett fra siden." },
     `### Fordi og derfor
 
 Når du forklarer funnene dine, binder du sammen **årsak** og **virkning**: «Snora ble lengre, *derfor* tok svingningen lengre tid.» Da må du være sikker på hva som er årsaken.

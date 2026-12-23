@@ -185,7 +185,7 @@ Du kan også gjøre noe der du bor: så ville blomster fra ditt eget område, la
     { grad: 5, sp: "Skriv et innlegg på omtrent 100 ord til et møte om enga til museet. Du kan være for å bevare den, for parkeringsplassen eller for en mellomløsning. Bruk minst to fakta fra kapitlet, og svar på ett argument fra den andre siden.", linjer: 7, svar: "Alle standpunkter kan gi full uttelling. Et godt innlegg har minst to riktige fakta (for eksempel om artstall, bestøvning eller at tapt leveområde er den vanligste trusselen), forklarer dem med «fordi», og svarer saklig på et argument fra den andre siden." }
   ] },
 
-  { navn: "Livet i nord", ferd: ["nf6-nordomraadene"], antall: 1, inn: [
+  { navn: "Livet i nord", ferd: ["nf6-nordomraadene"], antall: 1, km: "KM13845", inn: [
     { f: skilt(96, "Lasso og melkekopp", ["Slik levde samene i gamle dager."], ["De bor her ennå. Spør dem!  M.F."]) },
     `Ravna ble stående lenge foran det skiltet.
 
@@ -201,6 +201,7 @@ Dyra som lever her, er bygd for å holde på varmen. Isbjørnen har et lag med *
 
 Næringskjeden begynner på et uventet sted: på *undersida* av isen. Der vokser det alger.`,
     { f: F.naeringskjede([["alger", "isalger"], ["dyreplankton", "små krepsdyr"], ["torsk", "polartorsk"], "sel", ["isbjorn", "isbjørn"]]), t: "Pilene går fra den som blir spist, til den som spiser." },
+    `I virkeligheten er det ikke én rekke, men mange som henger sammen. Polartorsken blir også spist av sjøfugl og hval. Grønlandsselen tar gjerne krepsdyr rett fra vannet. Fjellreven følger etter isbjørnen og spiser restene. Tegner du alle pilene, får du et **næringsnett**. Forsvinner ett ledd, merkes det mange andre steder.`,
     { tenk: "Hva kan skje med isbjørnen når isen blir borte tidligere om våren? Finn to grunner.", svar: "Isbjørnen jakter på sel fra isen, så den får kortere tid til å jakte. Og når det blir mindre alger under isen, kan det bli mindre mat til krepsdyr, polartorsk og sel." },
     `### Hvorfor blir det varmt så fort i nord?
 

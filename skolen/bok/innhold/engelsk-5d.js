@@ -56,10 +56,10 @@ BOKER["engelsk-5"].mer = [...(BOKER["engelsk-5"].mer || []), () => {
       **Beep.** Hello, this is Mrs Haddad, Yasmin's mum. Can you send Yasmin home at five o'clock, please? She has the dentist. She isn't going to tell you about it herself!
 
       **Beep.** Hello Dot, Lars from the campsite here. Your van is standing in front of our door. We can't get out. Could you move it, please? Right now would be very nice.`),
-    { tenk: "**Lytteoppgave 2.** Værmeldingen for tre dager. Skriv ned vær og temperatur. Hvilken dag passer best til å filme ute på fjorden?", f: skjema(["Dag", "Vær", "Grader"], 3), svar: "Onsdag: regn og sterk vind, 4 grader. Torsdag: skyer og litt snø på morgenen, sol på ettermiddagen, 2 grader. Fredag: sol hele dagen, nesten ingen vind, 7 grader. Fredag passer best." },
+    { tenk: "**Lytteoppgave 2.** Værmeldingen for tre dager. Skriv ned vær og temperatur. Hvilken dag passer best til å filme ute på fjorden?", f: skjema(["Dag", "Vær", "Grader"], 3), svar: "Onsdag: regn og sterk vind, 4 grader. Torsdag: regn, kanskje litt snø i fjellet, 2 grader. Fredag: sol hele dagen, nesten ingen vind, 7 grader. Fredag passer best." },
     Les("Listening 2: The weather", "Bare for den som leser høyt.", `Good evening, and here is the weather for the north. Tomorrow, Wednesday, it's going to be wet and very windy. The temperature will be about four degrees. If you have a boat, please leave it at home!
 
-      On Thursday the wind goes down, but it gets colder: only two degrees. There may be a little snow in the morning. In the afternoon the clouds disappear, and we get some sun.
+      On Thursday the wind goes down, but the rain comes back, and it gets colder: only two degrees. There may be a little snow in the mountains. In the evening the clouds disappear.
 
       And now for the good news. Friday will be the best day of the week. We'll have sunshine all day, almost no wind, and up to seven degrees. That's nearly summer! Goodnight.`),
     { tenk: "**Lytteoppgave 3.** Du hører en lydgåte. Hvor er de tre personene? Skriv ned **bevisene** du hørte.", linjer: 4, svar: "De er på et tog. Bevis: billetter (<tickets>), vindu og kuer som farer forbi, <the next stop is York>, og setene." },
@@ -83,7 +83,7 @@ BOKER["engelsk-5"].mer = [...(BOKER["engelsk-5"].mer || []), () => {
     W(5, "Skriv en lydgåte som <Where are they?> med tre stemmer. Ingen får si hvor de er, men lytterne skal kunne høre det. Minst fire bevis. Skriv i skriveboka.", 0, "<Voice 1: Sit still, please. This won't hurt. Voice 2: That's what you said last time! Voice 1: Open wide. When did you last brush them? Voice 2: Ah hoo ah. Voice 1: Very good. Would you like to choose the colour of the filling?> (Hos tannlegen.)")
   ] },
 
-  { navn: "Vann, vind og hvalross på tunga", ferd: ["e5-lyder"], km: "KM13355 KM13362", inn: [
+  { navn: "Vann, vind og hvalross på tunga", ferd: ["e5-lyder"], antall: [1, 1, 0, 1, 1], km: "KM13355 KM13362", inn: [
     "Hver morgen klokka åtte står hele filmlaget i ring på brygga og lager rare lyder. Dot mener at en munn er som en motor: Den må varmes opp før den kan kjøre. Bli med! Si hver linje tre ganger, fortere og fortere.",
     { f: ark("VOICE WARM-UP, 8 am, on the pier. Yes, you too, Theo!", ["**1. She sells seashells on the seashore.**", "-", "**2. Peter Piper picked a peck of pickled pepper.**", "-", "**3. Red lorry, yellow lorry, red lorry, yellow lorry.**", "-", "**4. Three free throws. Three free throws.**", "-", "**5. “The Walrus and the Carpenter”, all together, LOUD!**"], { f: "#8a6a1c", bunn: "#fff9e6" }), t: "<Lorry> = lastebil. <A peck> er et gammelt mål, omtrent ni liter. <Pickled> = syltet." },
     "### Fire lyder norsk ikke har\n\nMunnen din har øvd på norsk (og kanskje andre språk) siden du ble født. Engelsk trenger noen stillinger den aldri har prøvd. Det hjelper å vite **hvor tunga skal være**.",
@@ -99,7 +99,7 @@ BOKER["engelsk-5"].mer = [...(BOKER["engelsk-5"].mer || []), () => {
     { les: "Row, row, row your boat", av: "Tradisjonell. Vers to er av Theo og Yasmin.", dikt: true, tekst: "{en:Row, row, row your boat}\n{en:Gently down the stream.}\n{en:Merrily, merrily, merrily, merrily,}\n{en:Life is but a dream.}\n\n{en:Row, row, row your boat}\n{en:Out across the bay.}\n{en:If you meet a monster there,}\n{en:Smile and row away!}", f: ordhjelp("gently = forsiktig; stream = bekk, elv; merrily = lystig; but = her: bare; across the bay = over bukta") },
     "### Et dikt fra 1871\n\nOppvarmingen slutter med et dikt hver eneste dag. Dot lærte det av farmoren sin i Whitby. Det er skrevet av Lewis Carroll, han som skrev om Alice i eventyrland. Det handler om en hvalross og en snekker som går tur på ei strand. De er veldig glade i østers. Her er fire av versene. Les dem først stille, så høyt, og til slutt slik Dot gjør det: så måkene letter.",
     { les: "The Walrus and the Carpenter", av: "Av Lewis Carroll (1832–1898). Fire av de atten versene.", dikt: true, f: ordhjelp("with all his might = av all sin kraft; billows = bølger (gammelt ord); odd = rar; sulkily = surmulende; rude = frekk; spoil the fun = ødelegge moroa; close at hand = like i nærheten; wept like anything = gråt så det sprutet; grand = flott; sealing-wax = lakk til å lukke brev med; cabbages = kålhoder; whether = om"), tekst: "{en:The sun was shining on the sea,}\n{en:Shining with all his might:}\n{en:He did his very best to make}\n{en:The billows smooth and bright –}\n{en:And this was odd, because it was}\n{en:The middle of the night.}\n\n{en:The moon was shining sulkily,}\n{en:Because she thought the sun}\n{en:Had got no business to be there}\n{en:After the day was done –}\n{en:“It's very rude of him,” she said,}\n{en:“To come and spoil the fun!”}\n\n{en:The Walrus and the Carpenter}\n{en:Were walking close at hand;}\n{en:They wept like anything to see}\n{en:Such quantities of sand:}\n{en:“If this were only cleared away,”}\n{en:They said, “it would be grand!”}\n\n{en:“The time has come,” the Walrus said,}\n{en:“To talk of many things:}\n{en:Of shoes – and ships – and sealing-wax –}\n{en:Of cabbages – and kings –}\n{en:And why the sea is boiling hot –}\n{en:And whether pigs have wings.”}" },
-    Spm(["Hva er rart med sola i det første verset?", "Den skinner midt på natta."], ["Hvorfor er månen sur?", "Den synes at sola ikke har noe der å gjøre etter at dagen er over."], ["Finn rimparene i hvert vers.", "<might/bright/night, sun/done/fun, hand/sand/grand, things/kings/wings>"], ["Hvilke tre linjer i verset rimer: linje 1, 3 og 5, eller linje 2, 4 og 6?", "Linje 2, 4 og 6."]),
+    Spm(["Hva er rart med sola i det første verset?", "Den skinner midt på natta."], ["Hvorfor er månen sur?", "Den synes at sola ikke har noe der å gjøre etter at dagen er over."], ["Hvilke tre linjer i verset rimer: linje 1, 3 og 5, eller linje 2, 4 og 6?", "Linje 2, 4 og 6."]),
     { snakk: "**Lær et vers utenat.** Velg ett av de fire. Les én linje, se opp, og si den. Så to linjer. Så hele. Framfør det sammen: Den ene er sola, den andre er månen, eller den ene er <the Walrus> og alle de andre er bølger.", navn: "Oppvarming" },
     Les("BONG", "Fortellingen om *The Thing in the Fjord*, del 5. Onsdag 21. april.", `It is eleven o'clock in the evening. The wind is gone, and the sky is dark blue. Andre is sitting at the end of the pier with a long black cable. Ebbe and Elle are sitting next to him. They are allowed to stay up late, just this once.
 
@@ -109,9 +109,7 @@ BOKER["engelsk-5"].mer = [...(BOKER["engelsk-5"].mer || []), () => {
 
       “The sea is never silent,” whispers Andre. “People just forget to listen.”
 
-      *Knock.*
-
-      Elle lifts her head.
+      *Knock.* Elle lifts her head.
 
       *Knock. Knock. Knock-knock-knock-knock.*
 
@@ -119,13 +117,9 @@ BOKER["engelsk-5"].mer = [...(BOKER["engelsk-5"].mer || []), () => {
 
       And then it comes. It is deep and soft and beautiful, and it comes from the dark water, far away.
 
-      ***BONG.***
+      ***BONG.*** It sounds like a church bell. Nobody moves. Nobody breathes.
 
-      It sounds like a church bell. Nobody moves. Nobody breathes.
-
-      ***BONG.***
-
-      “That's my bell,” says Andre. “I hear it every night, through the floor of the boat house.”
+      ***BONG.*** “That's my bell,” says Andre. “I hear it every night, through the floor of the boat house.”
 
       “But there is no church,” says Elle. “There's only the sea.”
 

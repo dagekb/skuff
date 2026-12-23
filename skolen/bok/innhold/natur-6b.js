@@ -42,9 +42,13 @@ BOKER["natur-6"].mer = [...(BOKER["natur-6"].mer || []), () => [
 Kan noe som smuldrer opp, bli tyngre? For å svare på det må du vite hva som egentlig skjer når ett stoff blir til et annet. Du har sett det mange ganger: i vaffeljernet, i peisen og når du løser opp en brusetablett.`
   ],
   del: [
-  { navn: "Når stoffer blir til nye stoffer", ferd: ["nf6-reaksjoner"], antall: 1, inn: [
+  { navn: "Når stoffer blir til nye stoffer", ferd: ["nf6-reaksjoner"], antall: 1, km: "KM13852", inn: [
     { f: toveier(), stor: true },
-    `Når en isbit smelter, blir den til vann. Men is *er* vann, bare i fast form. Du kan fryse det og få isen tilbake. Slikt kalles en **faseovergang**, og ingen nye stoffer blir til.
+    `Når en isbit smelter, blir den til vann. Men is *er* vann, bare i fast form. Du kan fryse det og få isen tilbake. Slikt kalles en **faseovergang**, og ingen nye stoffer blir til.`,
+    { f: F.bilde("faser", { navn: true, anim: false }), side: true },
+    `**Partikkelmodellen** kan forklare det. Alle stoffer er bygd av bitte små partikler som aldri er helt i ro. I isen sitter vannpartiklene på faste plasser og skjelver. Får de mer energi, løsner de og glir forbi hverandre. Da er isen blitt til vann. Får de enda mer, farer de hver sin vei som gass.
+
+Hele tida er det de *samme* partiklene. Bare farten deres og avstanden mellom dem er ny. Derfor kan du gå tilbake igjen.
 
 I vaffeljernet skjer det noe annet. Røra er lys og bløt. Vaffelen er brun, sprø og lukter helt annerledes. Stoffene i egg, mel og sukker har blitt til **nye stoffer** med nye egenskaper. Det er en **kjemisk reaksjon**.
 
@@ -99,7 +103,7 @@ En fyrstikk brenner opp på få sekunder. En spiker bruker år på å ruste i st
     { grad: 5, sp: "En terning av tre har sider på 2 cm. Du kan kutte den i åtte terninger med sider på 1 cm.\n\na) Regn ut hele overflata før og etter kuttingen.\n\nb) Forklar hvorfor de små terningene brenner fortere.\n\nc) Mel og sagflis som virvler i lufta, kan eksplodere hvis det kommer en gnist. Forklar hvorfor.", linjer: 4, svar: "a) Før: 6 · 2 · 2 = 24 cm². Etter: 8 · 6 · 1 · 1 = 48 cm², altså dobbelt så mye. b) Reaksjonen med oksygen skjer på overflata, og den er dobbelt så stor. De små bitene blir også fortere varme. c) Støv har enorm overflate i forhold til massen, og hvert korn er omgitt av oksygen. Alt kan brenne nesten samtidig." }
   ] },
 
-  { navn: "Hva er det laget av?", ferd: ["nf6-kjemi"], antall: 1, inn: [
+  { navn: "Hva er det laget av?", ferd: ["nf6-kjemi"], antall: 1, km: "KM13836", inn: [
     `Med 29 bokstaver kan du skrive alle ord som finnes på norsk. Naturen gjør noe liknende. Det er kjent 118 slags atomer, og omtrent 90 av dem finnes i naturen på jorda. Av dem er alt bygd: fjell, regn, katter og tannkrem.
 
 Et stoff med bare én slags atomer kalles et **grunnstoff**. Gull, jern, oksygen og karbon er grunnstoffer. Henger atomer av ulike slag fast i hverandre, har du en **kjemisk forbindelse**. Vann er en forbindelse av hydrogen og oksygen. En **blanding** er flere stoffer om hverandre som ikke henger sammen, som saft, luft og havvann.`,
@@ -172,6 +176,7 @@ Rust er dobbelt lumsk. Den tar mer plass enn jernet, sprekker opp og slipper tak
 Jern må få hjelp. Vi kan legge noe *imellom*: maling, olje eller et lag sink. Eiffeltårnet i Paris er bygd av jern og blir malt på nytt omtrent hvert sjuende år. Vi kan også blande jernet med krom. Da får vi rustfritt stål, som lager en tett hinne akkurat som aluminium.`,
     NOTAT(2, "Klumpen er rusten på utsida. Da vet vi at den inneholder jern.\n\nMen hva forteller det egentlig? Jern fra bruket ruster. Slagg med jernrester kan bli brun. Et gammelt anker ruster. **Et spor som passer med alle forklaringene, hjelper oss ikke å velge.** Vi fører det opp og leter videre.\n\nTobias ville vaske den med stålbørste. Oddny Vik sa bestemt nei: Da ville vi fjernet det ytterste laget for alltid, og det kan være der de beste sporene er."),
     { feil: "Mange tror at rust er skitt som legger seg på jernet utenfra.", rett: "Rust er laget *av* jernet. Skrubber du bort rusten, skrubber du bort jern som har reagert. Derfor blir en rusten bolt tynnere for hver gang du pusser den." },
+    { gjor: "**Du trenger:** fire like spikere som ikke er rustfrie, fire små glass, vann, salt, matolje og neglelakk.\n\n**Hypotese:** Ranger spikerne fra den som ruster minst, til den som ruster mest. Gi en grunn.\n\n1. **A** står i vann. **B** står i saltvann. **C** er malt med neglelakk og står i saltvann. **D** er smurt med olje og står i saltvann.\n2. La spikerne stikke halvveis opp av vannet.\n3. Tegn dem hver dag i ei uke. Sett karakter fra 0 (blank) til 5 (helt rusten).\n4. Skrap et lite hakk i lakken på C, og se hva som skjer de neste dagene.\n\n**Forklaring:** Hvor på spikeren kom rusten først? Bruk ordene *vann* og *oksygen*. Hvilke to spikere må du sammenligne for å si noe om saltet?", navn: "Forsøk: fire spikere" },
     { gjor: "**Du trenger:** en dott stålull uten såpe, et høyt, smalt glass, en bolle med vann og en tusj.\n\n**Hypotese:** Hva tror du skjer med vannet i glasset når ulla ruster, og hvorfor?\n\n1. Fukt ulla og klem den fast i bunnen av glasset, så den sitter når glasset snus.\n2. Sett glasset opp ned i bollen med vann. Merk av hvor høyt vannet står inne i glasset.\n3. La det stå i tre dager. Merk av på nytt, og mål.\n\n**Resultat:** Vannet stiger ofte omtrent en femdel av høyden.\n\n**Forklaring:** Ulla bruker opp oksygenet i lufta når den ruster. Oksygen er omtrent en femdel av lufta, og vannet stiger opp og tar plassen. Du har målt lufta med en dott stålull!", navn: "Forsøk: hvor mye oksygen er det i lufta?" },
     { f: oksygenglass() }
   ], oppg: [

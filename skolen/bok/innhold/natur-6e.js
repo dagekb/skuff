@@ -7,6 +7,8 @@ const pare = (x, y, s, lys) => G(x, y, s, (lys ? C(0, -30, 58, "#ffe58a", 0, S, 
 const batteri = (x, y, b = 120) => R(x, y - 20, b, 40, "#2f3550", 6, 3) + R(x + b - 34, y - 20, 34, 40, "#f08a00", 6, 3) + R(x + b, y - 8, 9, 16, "#b9bcc8", 2, 2.6) + TX(x + 18, y + 8, "−", { s: 24, f: "#fff" }) + TX(x + b - 17, y + 8, "+", { s: 24, f: "#fff" });
 // Testkretsen: et gap der tingene settes inn
 const testkrets = () => fig(700, 290, strek("M150 250H60V90H150", "#2f3550", 6) + batteri(150, 250, 110) + batteri(284, 250, 110) + strek("M269 250H284", S, 5) + strek("M403 250H640V90H556", "#c0391f", 6) + pare(200, 90, .95, true) + strek("M150 90V118H187M213 118H262V90H296", "#2f3550", 6) + P("M296 78H330L338 90L330 102H296Z", "#aab2c0", 2.8) + P("M556 78H522L514 90L522 102H556Z", "#aab2c0", 2.8) + G(426, 92, .56, klump({ merke: false })) + strek("M338 90H348M504 90H514", S, 4) + TX(426, 176, "tingen vi tester", { s: 17 }) + TX(276, 212, "to batterier på 1,5 V", { s: 16 }) + TX(200, 26, "lampa lyser", { s: 17 }), "En krets med to batterier, en lampe og to klemmer. Mellom klemmene sitter nummer 47, og lampa lyser", 560);
+// Fire symboler med navn
+const symboler = () => fig(640, 112, [["batteri", "batteri"], ["paere", "lampe"], ["bryter", "bryter"], ["motor", "motor"]].map(([id, n], i) => R(6 + i * 159, 4, 150, 100, "#f6f8fd", 10, 2, "#b9c3dc") + inn(F.kretssymbol(id, { b: 110, apen: true }), 21 + i * 159, 0, 120, 80) + TX(81 + i * 159, 92, n, { s: 18 })).join(""), "Fire symboler: batteri, lampe, bryter og motor", 560);
 // Elektromagneten
 const elmagnet = () => { const vind = 16, x0 = 210; return fig(640, 250, R(150, 96, 330, 22, "#aab2c0", 4, 3) + R(136, 84, 18, 46, "#aab2c0", 4, 3) + P("M480 96L516 107L480 118Z", "#aab2c0", 3) + seri(vind, i => strek(`M${x0 + i * 14} 122C${x0 + i * 14 - 5} 134 ${x0 + i * 14 + 10} 134 ${x0 + i * 14 + 8} 122L${x0 + i * 14 + 3} 92C${x0 + i * 14 + 5} 80 ${x0 + i * 14 + 14} 80 ${x0 + i * 14 + 13} 92`, "#d2691e", 5)) + strek(`M${x0} 122V214H262`, "#d2691e", 5) + strek(`M${x0 + vind * 14} 92V74H610V214H391`, "#d2691e", 5) + batteri(262, 214, 120)
   + [[508, 130, 20], [522, 156, -14], [500, 172, 30]].map(([x, y, v]) => G(x, y, .62, strek("M-22 -10H18A10 10 0 0 1 18 12H-24A14 14 0 0 1 -24 -18H20", "#5b7d8f", 5), v + 70)).join("") + TX(150, 72, "jernspiker", { s: 17, a: "end" }) + strek("M130 78L146 88", S, 2) + TX(322, 64, "isolert kobbertråd", { s: 17 }) + strek("M322 70V80", S, 2) + TX(470, 176, "binders", { s: 17, a: "end" }), "En jernspiker med seksten vindinger kobbertråd koblet til et batteri. Tre binders henger fra spissen", 540); };
@@ -15,6 +17,9 @@ const APP = [["LED-pære", 8], ["bærbar PC", 50], ["TV", 100], ["støvsuger", 6
 const effekt = () => fig(620, 300, APP.map(([n, w], i) => { const y = 6 + i * 36; return TX(118, y + 21, n, { s: 17.5, a: "end", v: 600 }) + R(128, y + 2, Math.max(3, w * .165), 27, w < 200 ? "#59b85a" : w < 800 ? "#ffd23f" : "#e8622e", 3, 2.2) + TX(138 + w * .165, y + 21, tall(w) + " W", { s: 17.5, a: "start" }); }).join(""), "Søyler som viser effekten: LED-pære 8 watt, bærbar PC 50, TV 100, støvsuger 600, panelovn 1000, hårføner 1500, vannkoker 2000 og stekeovn 2500 watt", 540);
 // Strømmen i et hjem som en stripe
 const hjemstripe = () => fig(620, 118, [[64, "#e8622e", "varme i rommene", "64 %"], [15, "#4a9ddb", "varmt vann", "15 %"], [21, "#ffd23f", "alt annet", "21 %"]].reduce((a, [p, f, t, q]) => ({ x: a.x + p * 6, u: a.u + R(a.x, 34, p * 6, 48, f, 0, 2.6) + TX(a.x + p * 3, 66, q, { s: 20 }) + TX(a.x + p * 3, p === 15 ? 106 : 24, t, { s: 17 }) }), { x: 10, u: "" }).u, "En stripe delt i tre: varme i rommene 64 prosent, varmt vann 15 prosent og alt annet 21 prosent", 560);
+
+// Fra magasin til lampe
+const kjede = () => { const X = i => 86 + i * 176, ring = (i, f, t, u) => C(X(i), 66, 54, f, 3) + TX(X(i), 146, t, { s: 18 }) + TX(X(i), 168, u, { s: 15.5, f: "#b3541e" }) + (i < 3 ? pil(X(i) + 60, 66, X(i) + 114, 66, "#f08a00", 6) : ""); return fig(700, 178, ring(0, "#e3f1fc", "magasinet", "stillingsenergi") + ring(1, "#e3f1fc", "turbinen", "bevegelsesenergi") + ring(2, "#e9e4fb", "generatoren", "elektrisk energi") + ring(3, "#fff3c4", "lampa", "lys og varme") + G(X(0), 66, 1, P("M-38 30L-38 -18C-24 -12 -8 -22 8 -16V30Z", "#4a9ddb", 2.4) + P("M8 -28H18L30 30H8Z", "#aab2c0", 2.4)) + G(X(1), 66, 1, seri(8, i => G(0, 0, 1, P("M-4 -10C-14 -20 -12 -34 2 -38C4 -26 6 -18 6 -10Z", "#8fa3bb", 2.2), i * 45)) + C(0, 0, 11, "#5f6a78", 2.6)) + G(X(2), 66, 1, R(-30, -24, 60, 48, "#5b7fc9", 6, 2.6) + seri(5, i => strek(`M${-20 + i * 10} -24V24`, "#d2691e", 4)) + R(-44, -5, 14, 10, "#8f9bb0", 0, 2.2)) + pare(X(3), 76, .8, true), "Fire ledd med piler imellom: magasinet med stillingsenergi, turbinen med bevegelsesenergi, generatoren med elektrisk energi og lampa med lys og varme", 600); };
 
 /* ---------- Kapittel 6 ---------- */
 const robotsett = (x, y, v, s = 1) => G(x, y, s, R(-17, -17, 34, 34, "#5fb6c9", 8, 2.6) + P("M17 -9L28 0L17 9Z", "#ff5a45", 2.2) + C(4, -7, 3.4, "#fff", 1.6) + C(4, 7, 3.4, "#fff", 1.6), v);
@@ -61,7 +66,7 @@ Metaller er gode **ledere**. Plast, gummi, glass og tørt tre er **isolatorer**.
 
 Elektrikere tegner ikke pærer og batterier slik de ser ut. De bruker **symboler** som er like over hele verden.`,
     { rad: [{ f: F.krets({ serie: ["bryter", "paere"], lys: true, maks: 200 }), t: "Bryteren er lukket. Kretsen er hel." }, { f: F.krets({ serie: [{ t: "bryter", apen: true }, "paere"], maks: 200 }), t: "Bryteren er åpen. Lampa er av." }] },
-    { tab: [["Symbol", "Del"], [F.kretssymbol("batteri", { b: 80 }), "batteri: den lange streken er pluss"], [F.kretssymbol("paere", { b: 80 }), "lampe"], [F.kretssymbol("bryter", { b: 80 }), "bryter"], [F.kretssymbol("motor", { b: 80 }), "motor"]] },
+    { f: symboler(), t: "På batteriet er den lange streken pluss." },
     `### En vei eller flere
 
 Hvor hardt batteriet skyver, heter **spenning** og måles i **volt** (V). Et vanlig batteri av typen AA gir 1,5 V. Setter du to etter hverandre, blir det 3 V.`,
@@ -84,7 +89,7 @@ I stikkontakten er det **230 volt**. Det kan drepe. Alle forsøk i denne boka br
 - Bruk aldri ting med ødelagt ledning, og ikke dekk til ovner og ladere.
 - Klatre aldri i master eller på togvogner. Der er spenningen så høy at strømmen kan hoppe gjennom lufta uten at du tar på noe.
 - Bruk aldri **knappceller** (de runde, flate batteriene) i forsøk. Svelges de, kan de brenne hull i spiserøret på få timer. Ring **113** med en gang hvis noen kan ha svelget en.`,
-    { f: F.bilde("sikring", { navn: true, anim: false }), side: true },
+    { f: F.bilde("sikring", { navn: true, anim: false }) },
     `I sikringsskapet er det **sikringer**. Går det for mye strøm, blir ledningene varme, og det kan begynne å brenne. Sikringen bryter kretsen før det skjer. Går den ofte, skal en elektriker se på det.
 
 Får noen strøm i seg: **Slå av strømmen først** hvis du kan gjøre det trygt, og ikke ta på personen før den er borte. Ring **113**. Brenner det, ring **110**.`,
@@ -103,14 +108,16 @@ Får noen strøm i seg: **Slå av strømmen først** hvis du kan gjøre det tryg
   { navn: "Hvor blir energien av?", ferd: ["nf6-energibruk"], antall: 1, inn: [
     `**Energi** er det som må til for at noe skal skje: varme, lyse, løfte, flytte. Energi kan ikke lages, og den kan ikke bli borte. Den **skifter form**. I maten din er den kjemisk, når du løper er den bevegelse, og etterpå er den varme i lufta rundt deg.`,
     { f: F.bilde("energiformer", { navn: true, anim: false }), stor: true },
-    { f: F.energikjede([["vann", "stillings­energi", "magasinet"], ["luft", "bevegelses­energi", "turbinen"], ["lampe", "elektrisk energi", "lampa"]]), t: "Fra et vann på fjellet til lyset på rommet ditt." },
+    { f: kjede(), stor: true, t: "Fra et vann på fjellet til lyset på rommet ditt." },
     `### Fra fjellet til kontakten
 
 I Norge kom omtrent **90 prosent** av strømmen fra vannkraft i 2025. Regn og snø samler seg i magasiner høyt oppe. Når vannet slippes ned, blir stillingsenergien til fart. Vannet dreier en **turbin**, og turbinen dreier en **generator**. Den er bygd som en elmotor som går baklengs: Du snurrer på den, og den gir strøm.`,
     { f: F.bilde("vannkraftverk", { navn: true, anim: false }), stor: true },
     `Det meste av resten kom fra vindkraft. Vann, vind og sol er **fornybare** kilder. De blir ikke brukt opp. Kull, olje og gass er **ikke fornybare**. De ble til over millioner av år og kan bare brennes én gang, og da slipper de ut karbondioksid.
 
-Ingen måte er uten ulemper:`,
+I en vindturbin er det vinden som dreier generatoren. En solcelle har ingen deler som beveger seg. Der får lyset elektronene i to tynne lag til å flytte seg.`,
+    { rad: [{ f: F.bilde("vindturbin", { navn: ["vind", "blad", "gir", "gen", "taarn"], anim: false }), t: "Vindturbin." }, { f: F.bilde("solcelle", { navn: ["sol", "glass", "elektron", "lampe"], anim: false }), t: "Solcelle." }] },
+    `Ingen måte er uten ulemper:`,
     { tab: [["Kilde", "Fordeler", "Ulemper"], ["vannkraft", "kan spares i magasiner til vinteren", "elver tørrlegges og daler settes under vann"], ["vindkraft", "ingen utslipp mens den går", "tar plass, kan forstyrre dyr og folk, trenger vind"], ["solkraft", "kan stå på tak som alt er der", "gir lite om vinteren i nord"], ["gass og kull", "kan gi strøm når som helst", "slipper ut klimagasser og blir brukt opp"]] },
     { snakk: "Et selskap vil bygge fem vindmøller på åsen over Tindvik. Hvem i bygda kan være for, og hvem kan være mot? Finn to gode argumenter for hver side, og ett spørsmål dere ville hatt svar på før dere bestemte dere." },
     `### Hva går strømmen til hjemme?
@@ -146,7 +153,7 @@ Så var det glødelampa. Av 60 enheter energi ble bare rundt 3 til lys. Resten b
 { navn: "Elektronhjernen", f: skilt(141, "Elektronhjernen", ["Tegning av en regnemaskin, 1955.", "Snart kan en maskin svare på alt."], ["Hvem forteller den hva den skal gjøre?  M.F."], { b: 700 }),
   laer: ["lese og skrive programmer med løkker, vilkår og variabler", "finne og rette feil i et program", "forklare hvordan sensorer, prosessor og motorer virker sammen", "lage en løsning som passer til det brukeren trenger, og tenke over fordeler og ulemper"],
   inn: [
-    `I 1954 ble Norges første elektroniske datamaskin tatt i bruk ved Universitetet i Oslo. Den het **NUSSE** og fylte et rom. Avisene skrev om «elektronhjerner», og mange trodde at slike maskiner snart kunne tenke.
+    `I 1954 ble Norges første elektroniske datamaskin tatt i bruk ved Universitetet i Oslo. Den het **NUSSE**, sto i en kjeller og klarte omtrent 500 regnestykker i sekundet. Avisene skrev om «elektronhjerner», og mange trodde at slike maskiner snart kunne tenke.
 
 I dag ligger det en datamaskin i lomma på nesten alle som kommer inn døra, og den er mange millioner ganger raskere. Likevel er spørsmålet til M.F. like godt. En maskin gjør det programmet sier, og et sted er det et menneske som har bestemt hva den skal gjøre.`
   ],

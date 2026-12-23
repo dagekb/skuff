@@ -26,14 +26,14 @@ BOKER["matte-5"].mer = [...(BOKER["matte-5"].mer || []), () => rens([
 { navn: "Tid", f: oppskyting(),
   laer: ["Regne ut hvor lenge noe varer, når det slutter og når det må begynne", "Lese rutetabeller og planlegge en reise", "Regne med dager, uker og datoer", "Regne med tidssoner", "Bruke alt du har lært i oppgaver med mange steg"],
   inn: [
-    logg("Loggbok, oppskytingsdagen, klokka 07.50", `Vi fire som skal i bilen, kom for tidlig alle sammen. Mei og Idris er på vei med toget. De har med vindmåleren, men meldingen sier bare 3 meter i sekundet. Himmelen er helt blå.
+    logg("Loggbok, oppskytingsdagen, klokka 07.50", `Vi fire som skal i bilen, kom for tidlig alle sammen. Mei og Idris har tatt toget. De har med vindmåleren, men meldingen sier bare 3 meter i sekundet. Himmelen er helt blå.
 
 Bjørk har skrevet en liste over alt som må gjøres før klokka ti. Bak hvert punkt står det hvor mange minutter det tar. Nederst står det: *Regn bakover.*
 
 Sander har sett på klokka fjorten ganger siden jeg begynte å skrive dette.`, "Skrevet av Johanne")
   ],
   del: [
-  { navn: "Regne med tid", ferd: ["m5-tid"], km: "KM13273", antall: 1, inn: [
+  { navn: "Regne med tid", ferd: ["m5-tid"], km: "KM13273", antall: [1, 1, 1, 1, 0], inn: [
     `Klokka er det rareste tallsystemet du bruker. Etter 59 minutter kommer ikke 60, men en ny time. Etter 23 timer begynner alt på null igjen. Derfor kan du ikke stille opp klokkeslett som vanlige tall. I stedet **hopper** du på en tidslinje, og de hele timene er steinene du lander på.`,
     { eks: "Hvor lenge er det fra 14.35 til 16.10?", f: tidshopp(["14.35", "25 min", "15.00", "1 time", "16.00", "10 min", "16.10"], { alt: "Tidslinje: fra 14.35 til 15.00 er det 25 minutter, til 16.00 er det 1 time, og til 16.10 er det 10 minutter" }), los: ["Hopp til nærmeste hele time: 35 + 25 = 60, så det er 25 minutter til 15.00.", "Så hele timer: 1 time til 16.00.", "Til slutt resten: 10 minutter.", "25 min + 1 t + 10 min = **1 time og 35 minutter**, eller 60 + 35 = 95 minutter."] },
     { feil: "Fra 14.55 til 18.20: «1820 − 1455 = 365, altså 3 timer og 65 minutter.»", rett: "Regnestykket veksler 1 time til **100** minutter, men en time er 60. Hopp: 5 min til 15.00, 3 timer til 18.00 og 20 min. Det blir **3 timer og 25 minutter**. Et svar med mer enn 59 minutter bør alltid få deg til å stoppe." },

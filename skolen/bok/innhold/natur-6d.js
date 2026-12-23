@@ -37,7 +37,7 @@ M.F. var altså på museet både før og etter månelandingen. Emil skriver det 
 I 1951 visste ingen om det var mulig å reise til månen. Mange av de lærde visste heller ikke at bakken under føttene våre flytter seg. Dette kapitlet handler om steder du ikke ser til daglig: langt der oppe og dypt der nede.`
   ],
   del: [
-  { navn: "Månen som skifter form", ferd: ["nf6-mane"], antall: 1, inn: [
+  { navn: "Månen som skifter form", ferd: ["nf6-mane"], antall: 1, km: "KM13835", inn: [
     `Månen lager ikke lys selv. Den er en kald, grå kule av stein, og lyset vi ser, kommer fra **sola**. Den er omtrent en fjerdedel så bred som jorda. Avstanden er større enn folk flest tror.`,
     { f: avstand(), t: "Jorda, månen og avstanden mellom dem i riktig målestokk." },
     `Kjører du 100 km i timen uten stopp, er du framme etter fem måneder. Astronautene i 1969 brukte tre dager. Lyset bruker litt over ett sekund.
@@ -62,7 +62,7 @@ Kommer månen nøyaktig mellom sola og jorda, faller skyggen dens på oss. Da er
 ### Flo og fjære
 
 Månen trekker i jorda og i havet. Vannet på siden mot månen blir trukket litt ekstra, og på motsatt side blir det liggende litt igjen. Derfor buler havet ut på to steder. Mens jorda snurrer, passerer vi begge bulene, og vannet stiger og synker to ganger på litt over et døgn.`,
-    { f: F.bilde("tidevannet", { navn: true, anim: false }), side: true },
+    { f: F.bilde("tidevannet", { navn: true, anim: false }) },
     `Høyvann heter **flo**, og lavvann heter **fjære**. Når sola og månen trekker på samme linje, ved nymåne og fullmåne, blir forskjellen størst. Det heter *springflo*.
 
 Kysten bestemmer også mye. I Oslo er forskjellen på flo og fjære rundt 35 cm ved springflo, i Bergen omtrent 1,2 meter og i Kirkenes nesten 3 meter.`,
@@ -120,7 +120,7 @@ Jorda var ikke alltid slik. For tre milliarder år siden var det nesten ikke oks
   ] },
 
   { navn: "Fjell av havbunn", ferd: ["nf6-geologi"], antall: 1, inn: [
-    { f: skilt(110, "Hvordan fjellene ble til", ["Jorda er blitt kaldere og har krympet.", "Da ble den skrukkete som et eple.", "Landene har alltid ligget der de ligger."], ["Hvorfor passer da Brasil og Afrika sammen?  M.F."]) },
+    { f: skilt(110, "Hvordan fjellene ble til", ["Jorda er blitt kaldere og har krympet.", "Da ble den skrukkete som et eple.", "Landene har alltid ligget der de ligger."], ["Hvorfor passer da", "Brasil og Afrika sammen?  M.F."]) },
     `Skiltet er ikke dumt. Mange kjente forskere trodde på **skrukketeorien**, og den forklarer noe. Et eple som tørker, krymper inni, og skallet blir for stort.`,
     { f: epler(), side: true },
     `Men en god forklaring må passe med *alt* vi ser. Hvorfor ligger fjellkjedene i lange belter og ikke jevnt fordelt, slik som skrukkene på eplet? Hvorfor finnes de samme fossilene i Brasil og i Vest-Afrika, med et hav imellom? Og hvorfor passer kystene sammen som to biter av et puslespill?
@@ -135,19 +135,30 @@ Jorda er bygd i lag. Ytterst er **skorpa**, som er tynn: fra rundt 5 km under ha
 
 Skorpa og det øverste av mantelen er delt i store **plater**. De flytter seg noen centimeter i året, omtrent så fort som neglene dine vokser. Det høres ikke ut som mye, men jorda har god tid. For 250 millioner år siden hang alt land sammen i ett kontinent, **Pangea**.`,
     { rad: [{ f: F.pangea(200, { navn: true }), t: "For 200 millioner år siden." }, { f: F.bilde("platekart", { navn: true, anim: false }), t: "I dag. De røde strekene er grensene mellom platene." }] },
+    `### Hvordan kan vi vite det?
+
+Ingen var der og så på. Men flere bevis peker samme vei, og skrukketeorien kan ikke forklare dem:
+
+- Kystene av Afrika og Sør-Amerika passer sammen.
+- **Fossiler** av de samme landdyrene er funnet på begge sider. De kunne ikke svømme over et hav.
+- Bergarter som slutter ved kysten i Brasil, fortsetter i Afrika.
+- **Havbunnen er yngst midt i Atlanterhavet**, og eldre jo nærmere land du kommer. Ny havbunn blir altså til i midten og skyves ut til begge sider.
+- I dag måler satellitter hvordan kontinentene flytter seg, millimeter for millimeter.`,
+    { f: F.bilde("bevis", { navn: true, anim: false }), t: "Tallene i det nederste bildet er millioner år." },
     { eks: "Atlanterhavet mellom Nord-Afrika og USA er omtrent 5000 km bredt. Platene glir fra hverandre med rundt 2,5 cm i året. Omtrent når begynte det å åpne seg?", los: ["Gjør om til samme enhet: 1 km er 100 000 cm. $5000\\cdot 100\\,000=500\\,000\\,000$ cm.", "Del på farten: $500\\,000\\,000:2{,}5=200\\,000\\,000$ år.", "Svaret er omtrent 200 millioner år. Det passer godt med alderen på de eldste steinene på havbunnen der.", "Feilkilde: Vi regnet som om farten alltid har vært den samme. Det vet vi ikke, så svaret er et anslag."] },
     `Det skjer noe der platene møtes:
 
 - Går de **fra hverandre**, stiger magma opp og blir til ny havbunn. Slik er det midt i Atlanterhavet. Island ligger på denne grensa.
 - Går en havplate **under** en annen, kommer det vulkaner og jordskjelv.
 - **Kolliderer** to kontinenter, folder steinen seg og blir til høye fjell.`,
+    { f: F.bilde("platermot", { navn: true, anim: false }), t: "Havplata går under den andre. Der kommer det jordskjelv og vulkaner." },
     { rad: [{ f: F.bilde("platerfra", { navn: true, anim: false }), t: "Fra hverandre: ny havbunn." }, { f: F.bilde("platerkollisjon", { navn: true, anim: false }), t: "Mot hverandre: foldede fjell." }] },
     `Der har vi svaret på Everest. India krasjet inn i Asia for rundt 50 millioner år siden. Havbunnen som lå imellom, ble presset sammen og løftet. Himalaya vokser fortsatt noen millimeter i året. Fjellene i Norge ble til på samme måte da Grønland og Norge kolliderte for over 400 millioner år siden. De var en gang like høye som Himalaya, men har hatt lang tid på å bli slitt ned.
 
 ### Fossiler og lag
 
 Et **fossil** er rester eller spor av noe som levde for lenge siden. De fleste døde dyr blir spist eller råtner bort. Noen få blir dekket av leire eller sand før det skjer.`,
-    { f: F.bilde("fossilisering", { navn: true, anim: false }), side: true },
+    { f: F.bilde("fossilisering", { navn: true, anim: false }) },
     `Lagene er som sidene i ei bok. Det som la seg først, ligger **nederst** og er eldst, så lenge ingenting har snudd dem. Finner du havdyr i et lag og bregner i laget over, har havbunnen blitt til land.
 
 Den eldste steinen i Norge er nesten 3 milliarder år gammel og ligger i Øst-Finnmark. Jorda selv er omtrent 4,6 milliarder år.`,
@@ -189,7 +200,8 @@ En **isbre** blir til der det snør mer om vinteren enn det smelter om sommeren.
 
 For 20 000 år siden lå det is over hele Norge, på det tykkeste et sted mellom to og tre kilometer. Isen fulgte dalene som elvene hadde laget. Ei elv graver bare i bunnen, så dalen blir smal som en V. En bre fyller hele dalen og sliper både bunnen og sidene. Da blir den bred som en U.`,
     { f: F.bilde("udal", { navn: true, anim: false }) },
-    `Da isen smeltet, rant havet inn i de dypeste dalene. En slik dal heter en **fjord**. Sognefjorden er 1303 meter på det dypeste. Det er dypere enn Nordsjøen, og det sier noe om hva is kan klare.`,
+    `Da isen smeltet, rant havet inn i de dypeste dalene. En slik dal heter en **fjord**. Sognefjorden er 1303 meter på det dypeste. Det meste av Nordsjøen er til sammenligning grunnere enn 100 meter. Det sier noe om hva is kan klare.`,
+    { f: F.bilde("fjord", { navn: true, anim: false }) },
     { tenk: "Du står i en dal med flat bunn og bratte sider. I sida henger en liten dal med en foss ytterst. Hva har skjedd her?", svar: "Dalen er en U-dal som er gravd av en stor isbre. I sidedalen lå det en mindre bre som ikke klarte å grave like dypt. Da isen smeltet, ble den lille dalen hengende høyt over den store, og elva faller ut som en foss." },
     { visste: "Isen var så tung at den presset landet ned. Da den forsvant, begynte landet å heve seg igjen, og det gjør det fortsatt, noen millimeter i året i deler av Norge. Derfor kan du finne skjell og gammel havleire langt over dagens strand." },
     { f: diagram({ x: [1750, 2030, 40], y: [0, 2500, 500], xn: "årstall", yn: "meter fra den ytterste morenen", serier: [{ p: [[1750, 0], [1870, 400], [1904, 650], [1934, 1000], [1960, 1700], [1995, 1600], [2026, 2400]], f: "#2f6fe0", glatt: false }], xt: x => String(x), alt: "Graf over hvor langt fronten på Tindbreen har trukket seg tilbake: 0 meter i 1750, 400 i 1870, 650 i 1904, 1000 i 1934, 1700 i 1960, 1600 i 1995 og 2400 i 2026", maks: 470 }), t: "Tindbreen har trukket seg tilbake siden 1750. Breen er funnet på, men mange norske breer har en liknende historie." },
@@ -205,6 +217,7 @@ Elver arbeider hver dag. Der vannet går fort, graver det. Der det går sakte, s
 ### Fort gjort
 
 Det meste skjer sakte, men ikke alt. I november 1963 så noen fiskere sør for Island røyk stige opp av havet. De trodde det var et skip som brant. Det var en **vulkan** som bygde en ny øy, og den fikk navnet *Surtsey*. Norge har også en aktiv vulkan: Beerenberg på Jan Mayen, som sist hadde utbrudd i 1985.`,
+    { f: F.bilde("vulkan", { navn: true, anim: false }), t: "En vulkan bygger seg opp, lag på lag." },
     { f: F.bilde("skred", { navn: true, anim: false }), side: true },
     `**Skred** er stein, jord eller snø som plutselig raser. Mye regn, rask snøsmelting og bratte sider øker faren. Kvikkleire er gammel havbunn som ble land da landet hevet seg. Regnvann har vasket ut saltet som holdt den sammen, og den kan bli flytende på sekunder.
 

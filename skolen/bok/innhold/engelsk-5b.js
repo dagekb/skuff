@@ -79,7 +79,7 @@ BOKER["engelsk-5"].mer = [...(BOKER["engelsk-5"].mer || []), () => {
 
       **Take four, five and six.** Yasmin is laughing. When Yasmin laughs, the monster's bottom shakes.
 
-      **Take seven.** Theo drops the clapperboard in the water.
+      **Take seven.** Theo drops the clapperboard into the water.
 
       **Take eight.** It is perfect! But Anjali isn't filming. She is changing the battery.
 
@@ -117,8 +117,8 @@ BOKER["engelsk-5"].mer = [...(BOKER["engelsk-5"].mer || []), () => {
     O(2, "Skriv det som mangler. Alt skjer akkurat nå.\n\na) Amara ______ (stand) on the pier. b) The seagulls ______ (scream). c) I ______ (hold) the lamp. d) Dot ______ (not smile).", "a) <is standing> b) <are screaming> c) <am holding> d) <isn't smiling> / <is not smiling>"),
     O(3, "Vane eller nå? Velg riktig form.\n\na) Listen! Dot (sings / is singing) again. b) She (sings / is singing) every morning. c) We usually (eat / are eating) at half past twelve. d) Be quiet! Andre (listens / is listening).", "a) <is singing> b) <sings> c) <eat> d) <is listening>"),
     O(4, "Hva er galt? Skriv setningene riktig.\n\na) <Theo looking for his hat.> b) <I'm writeing a letter.> c) <We are always eating soup on Mondays.> d) <Do you listening to me?>", "a) <Theo is looking for his hat.> b) <I'm writing a letter.> c) <We always eat soup on Mondays.> d) <Are you listening to me?>", { linjer: 4 }),
-    W(4, "Skriv take ti: Noe nytt går galt! Fire setninger på engelsk, minst tre av dem med <-ing>. Slutt med <Cut!>", 4, "<Take ten. Amara is lifting her lamp. Morris is coming closer. A small boat is driving into the picture, and an old man is waving at the camera. “Good morning!” he shouts. Cut!>"),
-    W(5, "Sett deg et sted i fem minutter og skriv ned alt som skjer, på engelsk, som om du var en filmkamera. Bare det du ser og hører: ingen <I think>. Skriv i skriveboka.", 0, "<A bus is coming. Two girls are sharing a bag of apples. A dog is waiting outside the shop. It is looking at the door. Nobody is coming. Now the door is opening, and the dog is dancing.>")
+    W(4, "Skriv take ti: Noe nytt går galt! Fire setninger på engelsk, minst tre av dem med <-ing>. Slutt med <Cut!>", 4, "<Take ten. Amara is lifting her lamp. Morris is coming closer. A small boat is sailing into the picture, and an old man is waving at the camera. “Good morning!” he shouts. Cut!>"),
+    W(5, "Sett deg et sted i fem minutter og skriv ned alt som skjer, på engelsk, som om du var et filmkamera. Bare det du ser og hører: ingen <I think>. Skriv i skriveboka.", 0, "<A bus is coming. Two girls are sharing a bag of apples. A dog is waiting outside the shop. It is looking at the door. Nobody is coming. Now the door is opening, and the dog is dancing.>")
   ] },
 
   { navn: "Spørsmål til Andre", ferd: ["e5-do"], km: "KM13370 KM13360 KM13358", inn: [
@@ -166,7 +166,7 @@ BOKER["engelsk-5"].mer = [...(BOKER["engelsk-5"].mer || []), () => {
       PS: The boat **smelled** of fish. But it is a fishing boat, so that's OK.`, "empty = tømme; bucket = bøtte; plank = bordplanke; interested = interessert; decide = bestemme seg; tie = knyte fast; touch = ta på; dry = tørr; nothing = ingenting; seat = sete, benk; cracked = sprukket; heavy = tung; smell of = lukte av", { bred: true }),
     Spm(["Hvordan vet Ebbe at båten ikke lekker?", "Han sjekket hver planke og fant ikke noe hull. Bunnen var også tørr til klokka ti om kvelden."], ["Hva tror han har skjedd?", "At noen som er veldig tung, har vært i båten om natta."], ["Hva er nytt ved båten fredag morgen?", "Benken i midten er sprukket."]),
     { tenk: "Hvem eller hva kan det være? Skriv gjettet ditt på engelsk, med ett bevis fra tekstene så langt. Du får vite svaret i kapittel 5.", linjer: 3, svar: "Her finnes det ikke noe fasitsvar ennå. For eksempel: <I think it is a big animal, because the boat smelled of fish.>" },
-    "### Én form for alle\n\nEtter all bryet med <-s> i presens kommer det en god nyhet. I fortid er verbet likt for **alle**: <I waited, she waited, they waited>. De fleste verb får bare <-ed>.",
+    "### Én form for alle\n\nEtter alt bryet med <-s> i presens kommer det en god nyhet. I fortid er verbet likt for **alle**: <I waited, she waited, they waited>. De fleste verb får bare <-ed>.",
     { tab: [["Hva slags ord", "Hva du gjør", "Eksempel"], ["De fleste", "legg til <-ed>", "<look → looked>"], ["Slutter på e", "legg til <-d>", "<use → used, decide → decided>"], ["Konsonant + y", "<-ied>", "<empty → emptied, hurry → hurried>"], ["Kort vokal + én konsonant", "doble, så <-ed>", "<stop → stopped, drop → dropped>"]], t: "Mønstrene er de samme som for <-s> og <-ing>. Lærer du dem én gang, får du dem tre ganger." },
     "### Hør forskjellen\n\nEndelsen skrives likt, men den høres ut på tre måter. Stort sett sier du **ikke** e-en.",
     { f: edlyder(), t: "Bare etter t og d får ordet en stavelse til." },
