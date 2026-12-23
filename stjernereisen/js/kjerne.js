@@ -354,7 +354,7 @@ function regn(t, v = {}) {
 }
 const variabler = t => "v" in t ? (t.v === "pi" || t.v === "e" ? [] : [t.v]) : "n" in t ? [] : [...new Set([...(t.a ? variabler(t.a) : []), ...(t.b ? variabler(t.b) : [])])];
 // Er to uttrykk like? Prøver med mange tall. (Kaster feil hvis det eleven skrev ikke kan leses.)
-function likeUttrykk(a, b) {
+function likeUttrykk(a, b, tol = 0) {   // tol: hvor mye tallene foran x kan avvike når eleven runder av
   const x = typeof a === "string" ? lesUttrykk(a) : a, y = typeof b === "string" ? lesUttrykk(b) : b, vs = [...new Set([...variabler(x), ...variabler(y)])];
   let ok = 0, r = tilfeldig(4711);
   for (let i = 0; i < 60 && ok < 14; i++) {
@@ -362,7 +362,7 @@ function likeUttrykk(a, b) {
     const p = regn(x, v), q = regn(y, v);
     if (!isFinite(p) && !isFinite(q)) continue;
     if (!isFinite(p) || !isFinite(q)) { if (i % 2) return false; continue; }   // ulik definisjonsmengde for negative tall godtas (ln x, √x)
-    if (Math.abs(p - q) > 1e-7 * Math.max(1, Math.abs(p), Math.abs(q))) return false;
+    if (Math.abs(p - q) > 1e-7 * Math.max(1, Math.abs(p), Math.abs(q)) + tol * Math.max(1, ...Object.values(v).map(Math.abs))) return false;
     ok++;
   }
   return ok >= (vs.length ? 4 : 1);

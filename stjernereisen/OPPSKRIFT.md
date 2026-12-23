@@ -65,7 +65,7 @@ Felles felt: `sp` (spørsmålet, må være med), `fig` (figur over svaret), `lyd
 | `merk` | `tekst: "Den [store] hunden løp [fort]."` (trykk på ordene i klammer), eller `biter: [setninger]` + `svar: [nummer fra 0]`, `mono: true` for kodelinjer. `godta: ["ord"]`: ord som ikke er med i fasiten, men som ikke regnes som feil |
 | `tallinje` | `fra`, `til`, `steg` (streker), `vis` (avstanden mellom strekene som får tall, for eksempel 10), `snapp` (hvor nøyaktig), `svar`, `tol`, `fmt: aar` når tallene er årstall |
 | `plott` | `x: [fra, til]`, `y: [fra, til]`, `svar: [[x, y], …]` eller `paa: x => 2 * x + 1` med `antall`. `linje: true`, `graf: {f: […]}` |
-| `uttrykk` | `svar: "2x+3"` (alt som er matematisk likt, godtas), `vars: "x"`, `form: "faktorisert"/"utvidet"/"enkel"`, `foran: "$f'(x)=$"`, `konstant: true` (+ C) |
+| `uttrykk` | `svar: "2x+3"` (alt som er matematisk likt, godtas), `vars: "x"`, `form: "faktorisert"/"utvidet"/"enkel"`, `foran: "$f'(x)=$"`, `konstant: true` (+ C), `tol: 0.01` (så mye tallene foran x kan avvike når de rundes av) |
 | `losninger` | `svar: ["2", "-3"]` (uttrykk; tom liste = ingen løsning), `navn: "x"`, `tol` |
 | `klokke` | `svar: [time, minutt]`, `steg: 5` |
 | `brokfarg` | `svar: [teller, nevner]`, `deler` (antall ruter i figuren), `form: "sirkel"/"rekt"` |
