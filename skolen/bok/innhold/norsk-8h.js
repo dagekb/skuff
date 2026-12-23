@@ -89,7 +89,7 @@ Den ærlige grafen er ikke like spennende:`,
       `Saken i avisa hadde også et bilde. Det viste en nesten tom buss, med en gammel dame alene på et sete. Dawit så på klokka på veggen i bildet. Den viste 23.20.
 
 «De tok det i pausen på Vendeplassen», sa han. «Klokka 22.48 er det ti stykker her.»`,
-      { f: tofoto8(), t: "Samme buss, samme kveld. Ingen av bildene er redigert." },
+      { f: tofoto8(), t: "Samme buss, samme kveld. Ingen av bildene er redigert, men i B sitter det to til utenfor utsnittet." },
       `En **sammensatt tekst** bruker flere uttrykk på en gang: ord, bilder, farger, lyd, tall. En avisside er sammensatt. Det er også en plakat, en film, et spill og en matpakke med lapp på. Du må lese hver del og spørre hva de gjør **sammen**.
 
 ### Utsnitt

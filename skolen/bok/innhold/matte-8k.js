@@ -31,11 +31,13 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       D`### Hvorfor er vinkelsummen i en trekant alltid 180°?
       Du kan rive av hjørnene på en papirtrekant og legge dem inntil hverandre. Da ser det ut som en rett linje. Men det viser bare én trekant, og papir er unøyaktig. Her er et bevis som gjelder for alle.`,
       { f: geo({ p: { A: [0, 0], B: [7, 0], C: [2.6, 3.6], D: [-.6, 3.6], E: [7.2, 3.6] }, l: [["AB", ""], ["AC", ""], ["BC", ""], ["DE", "", { stiplet: true, f: "graa" }]], v: [["CAB", "a", { f: "bla" }], ["ABC", "b", { f: "oransje" }], ["ACB", "c", { f: "gronn", R: 22 }], ["DCA", "a", { f: "bla", R: 22 }], ["BCE", "b", { f: "oransje", R: 22 }]], n: { A: "", B: "", C: "", D: "", E: "" }, flate: [["ABC", "bla", .1]], b: 380, hoy: 230, alt: "Trekant med en linje gjennom toppunktet, parallell med grunnlinja" }), t: "Den stiplede linja er parallell med grunnlinja." },
-      D`Trekk en linje gjennom toppen, parallell med grunnlinja. Vinkel $a$ nede til venstre kommer igjen oppe til venstre: Den er samsvarende med toppvinkelen dens. Det samme gjelder $b$ på den andre siden. Nå ligger $a$, $c$ og $b$ side om side langs en rett linje. Altså er $a+b+c=180°$. Vi brukte ingen mål, så det gjelder uansett hvordan trekanten ser ut.`,
+      D`Trekk en linje gjennom toppen, parallell med grunnlinja. Vinkel $a$ nede til venstre kommer igjen oppe til venstre: Tenk deg at venstre side fortsetter forbi toppen. Da er $a$ nede samsvarende med vinkelen rett over den stiplede linja, og den er toppvinkel til vinkelen under. Det samme gjelder $b$ på den andre siden. Nå ligger $a$, $c$ og $b$ side om side langs en rett linje. Altså er $a+b+c=180°$. Vi brukte ingen mål, så det gjelder uansett hvordan trekanten ser ut.
+
+      En trekant med to like lange sider kalles **likebeint**. Den kan brettes på midten, slik at de to like sidene faller oppå hverandre. Da faller også vinklene ved grunnlinja oppå hverandre, og derfor er de like store.`,
       { regel: D`- **Nabovinkler** er til sammen 180°. **Toppvinkler** er like store.
         - **Samsvarende vinkler** ved parallelle linjer er like store.
         - **Vinkelsummen i en trekant** er 180°.
-        - I en **likebeint** trekant er to sider like lange, og vinklene ved grunnlinja er like store.`, navn: "Vinkler" },
+        - I en **likebeint** trekant er vinklene ved grunnlinja like store.`, navn: "Vinkler" },
       { eks: D`I en likebeint trekant er toppvinkelen 40°. Hvor store er de to andre? Og hvis det i stedet er en av vinklene ved *grunnlinja* som er 40°?`, los: [
         D`**Toppvinkelen er 40°:** Det er igjen $180°-40°=140°$ til to like vinkler, altså 70° hver.`,
         D`**En grunnvinkel er 40°:** Da er den andre også 40°, og toppvinkelen er $180°-2\cdot 40°=100°$.`,
@@ -67,7 +69,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
 
       En **trekant** er halvparten av et parallellogram. Legg to like trekanter inntil hverandre, den ene snudd, så ser du det. Altså $A=\frac{g\cdot h}{2}$.
 
-      Et **trapes** har to parallelle sider, $a$ og $b$. To like trapeser, det ene opp ned, blir et parallellogram med grunnlinje $a+b$:`,
+      Et **trapes** har to parallelle sider, $a$ og $b$. To like trapeser, det ene opp ned, blir et parallellogram med grunnlinje $a+b$. Trapeset er halvparten av det:`,
       { f: geo({ p: { A: [0, 0], B: [5, 0], C: [4, 2.6], D: [1.4, 2.6], E: [7.6, 0], F: [9, 2.6] }, l: [["AB", "a"], ["BC", ""], ["CD", "b"], ["DA", ""], ["BE", "b", { stiplet: true, f: "graa", tf: "rod" }], ["CF", "a", { stiplet: true, f: "graa", tf: "rod" }], ["EF", "", { stiplet: true, f: "graa" }]], flate: [["ABCD", "bla", .25], ["BEFC", "oransje", .15]], n: { A: "", B: "", C: "", D: "", E: "", F: "" }, b: 420, hoy: 170, alt: "To like trapeser satt sammen til et parallellogram" }), t: "To trapeser blir ett parallellogram med grunnlinje a + b." },
       { regel: D`- Parallellogram: $A=g\cdot h$
         - Trekant: $A=\frac{g\cdot h}{2}$

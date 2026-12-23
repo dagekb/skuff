@@ -168,7 +168,7 @@ bok("matte-8", { navn: "Matte 8", under: "Tall, bokstaver og en tom hall", fag: 
     "kommutativ lov": D`Rekkefølgen spiller ingen rolle i pluss og gange: $a+b=b+a$ og $a\cdot b=b\cdot a$.`,
     konstant: "Et tall i et uttrykk som ikke endrer seg.",
     konstantledd: D`Tallet $b$ i $y=ax+b$. Det viser hvor grafen krysser $y$-aksen.`,
-    kvadratrot: D`Kvadratroten av $a$ er det positive tallet som ganget med seg selv gir $a$. $\sqrt{49}=7$.`,
+    kvadratrot: D`Kvadratroten av $a$ er tallet som ikke er negativt, og som ganget med seg selv gir $a$. $\sqrt{49}=7$.`,
     ledd: "De delene av et uttrykk som er skilt med pluss og minus. Også tallene i en tallfølge.",
     likebeint: "En trekant med to like lange sider. Vinklene ved grunnlinja er like store.",
     likning: "To uttrykk med likhetstegn mellom, der minst ett tall er ukjent.",
@@ -195,7 +195,7 @@ bok("matte-8", { navn: "Matte 8", under: "Tall, bokstaver og en tom hall", fag: 
     "samsvarende vinkler": "Vinkler på samme plass i to kryss med den samme linja. De er like store når linjene er parallelle.",
     sannsynlighet: "Et tall mellom 0 og 1 som sier hvor stor sjansen er for at noe skjer.",
     snitt: "En tegning av noe slik det ville sett ut hvis det var skåret over.",
-    standardform: D`Et tall mellom 1 og 10 ganget med en tierpotens: $3,2\cdot 10^5$.`,
+    standardform: D`Et tall fra og med 1 og opp til 10 ganget med en tierpotens: $3,2\cdot 10^5$.`,
     stigningstall: D`Tallet $a$ i $y=ax+b$. Det sier hvor mye $y$ øker når $x$ øker med 1.`,
     "største felles faktor (sff)": "Det største tallet som går opp i to eller flere tall.",
     tallfølge: "Tall i en bestemt rekkefølge, ofte etter en regel.",
@@ -398,7 +398,7 @@ bok("matte-8", { navn: "Matte 8", under: "Tall, bokstaver og en tom hall", fag: 
 
       ### Først et overslag
       I uke 3 kommer støtten på 40 000 kr. Samme dag handler gjengen: 48 brukte stoler til 98 kr, 12 bord til 350 kr og 5 spann maling til 749 kr. Før Idris regner nøyaktig, vil Jonatan ha et overslag. «Da merker vi om du taster feil.»`,
-      { eks: D`Hvor mye penger er igjen etter handelen?`, los: [
+      { eks: D`Hvor mye er igjen av støtten etter handelen?`, los: [
         D`**Overslag:** $48\cdot 100=4800$, $12\cdot 350=4200$ og $5\cdot 750=3750$. Til sammen omtrent 12 750 kr.`,
         D`**Stolene:** $48\cdot 98=4800-48\cdot 2=4800-96=4704$.`,
         D`**Bordene:** $12\cdot 350=6\cdot 700=4200$, med dobling og halvering. **Malingen:** $5\cdot 749=3750-5=3745$.`,

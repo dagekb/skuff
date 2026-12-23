@@ -183,7 +183,7 @@ I 1869 kjente kjemikerne 63 grunnstoffer. Russeren Dmitrij Mendelejev ordnet dem
   ] },
 
   { navn: "Hvorfor atomer holder sammen", ferd: ["nf8-forbindelser"], antall: [1, 1, 2, 1, 1], inn: [
-    `Natrium er et metall som tar fyr i kontakt med vann. Klor er en giftig, gulgrønn gass som ble brukt som våpen i første verdenskrig. Sett dem sammen, og du får koksalt. Du har det på egget.
+    `Natrium er et metall som reagerer voldsomt med vann. Klor er en giftig, gulgrønn gass som ble brukt som våpen i første verdenskrig. Sett dem sammen, og du får koksalt. Du har det på egget.
 
 Når atomer binder seg til hverandre, oppstår et helt nytt stoff med helt nye egenskaper. Grunnen til at de gjør det, er åtteregelen: De er ute etter et fullt ytterskall. Det kan de skaffe seg på tre måter.
 

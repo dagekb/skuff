@@ -28,7 +28,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       D`### Å gange er ikke å legge sammen
       $2\cdot 14=28$ og $2^{14}=16\,384$. Forskjellen er at gangestykket *legger til* 2 hver gang, mens potensen *dobler*. I starten merkes det nesten ikke: $2\cdot 2=4$ og $2^2=4$. Etterpå løper potensen fra. En grei huskeregel er at $2^{10}=1024$ er omtrent tusen. Ti doblinger er altså omtrent det samme som å gange med tusen.`,
       { f: graf({ x: [0, 8], y: [0, 260], stegY: 50, h: 230, b: 340, xnavn: "n", f: [{ f: x => 2 ** x, navn: "2ⁿ", navnX: 7.2, farge: "rod" }, { f: x => 2 * x, navn: "2 · n", navnX: 6.6, farge: "bla" }], punkt: [1, 2, 3, 4, 5, 6, 7, 8].map(v => ({ x: v, y: 2 ** v, farge: "rod" })) }), t: D`$2\cdot n$ og $2^n$ er like for $n=1$ og $n=2$. For $n=8$ er de 16 og 256.`, side: true },
-      { eks: D`Et ark er 0,1 mm tykt. Hvor tykk blir bunken hvis du kunne brettet det 14 ganger?`, los: [
+      { eks: D`Et ark er 0,1 mm tykt. Hvor tykk ville bunken blitt hvis du kunne brettet det 14 ganger?`, los: [
         D`Hver bretting dobler antall lag. Etter 14 ganger er det $2^{14}=16\,384$ lag.`,
         D`Tykkelsen er $16\,384\cdot 0,1=1638,4$ mm.`,
         D`Det er omtrent 1,64 meter, altså høyden til et voksent menneske. Å legge 14 ark oppå hverandre hadde gitt 1,4 mm.`] },
@@ -73,7 +73,9 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       { f: F.steg([[D`5^2\cdot 5^3`, "to femmere ganger tre femmere"], [D`=(5\cdot 5)\cdot(5\cdot 5\cdot 5)`, "skriv dem ut og tell: det er fem"], [D`=5^{2+3}=5^5`, "eksponentene legges sammen"]]) },
       D`Når vi deler, forsvinner faktorer. En femmer i telleren og en i nevneren blir til 1, og kan strykes:`,
       { f: F.steg([[D`\frac{7^5}{7^3}`, "fem sjuere over, tre under"], [D`=\frac{7\cdot 7\cdot 7\cdot 7\cdot 7}{7\cdot 7\cdot 7}`, "stryk tre av hver"], [D`=7^{5-3}=7^2`, "to er igjen, for 5 − 3 = 2"]]) },
-      D`Og hvis en potens står inne i en parentes med en ny eksponent? $(3^2)^4$ betyr at $3^2$ er med fire ganger. Det blir fire grupper med to treere i hver, altså $2\cdot 4=8$ treere: $(3^2)^4=3^8$.`,
+      D`Og hvis en potens står inne i en parentes med en ny eksponent? $(3^2)^4$ betyr at $3^2$ er med fire ganger. Det blir fire grupper med to treere i hver, altså $2\cdot 4=8$ treere: $(3^2)^4=3^8$.
+
+      Står det et gangestykke eller en brøk i parentesen, teller du på samme måte. $(2\cdot 5)^3=2\cdot 5\cdot 2\cdot 5\cdot 2\cdot 5$ har tre toere og tre femmere, altså $2^3\cdot 5^3$. Og $\left(\frac{2}{3}\right)^3=\frac{2}{3}\cdot\frac{2}{3}\cdot\frac{2}{3}$ har tre toere over brøkstreken og tre treere under, altså $\frac{2^3}{3^3}$.`,
       { regel: D`Når grunntallet er det **samme**:
 
         $$a^m\cdot a^n=a^{m+n}\qquad \frac{a^m}{a^n}=a^{m-n}\qquad (a^m)^n=a^{m\cdot n}$$
@@ -142,7 +144,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
         D`Tid er strekning delt på fart: $\frac{1,5\cdot 10^{11}}{3\cdot 10^8}$.`,
         D`Tallene for seg: $1,5:3=0,5$. Tierpotensene for seg: $\frac{10^{11}}{10^8}=10^3$.`,
         D`$0,5\cdot 10^3=500$ sekunder. På standardform er det $5\cdot 10^2$.`,
-        D`500 sekunder er 8 minutter og 20 sekunder. Lyset som treffer hallen, forlot sola mens du spiste frokost.`] },
+        D`500 sekunder er 8 minutter og 20 sekunder. Lyset som treffer hallen nå, forlot sola for drøyt åtte minutter siden.`] },
       { eks: D`Regn ut $4\cdot 10^5+3\cdot 10^4$.`, los: [
         D`Her er det pluss, så potensreglene hjelper ikke. Vi må ha **samme tierpotens** før vi kan legge sammen.`,
         D`$4\cdot 10^5=40\cdot 10^4$. Da er summen $40\cdot 10^4+3\cdot 10^4=43\cdot 10^4$.`,
@@ -178,13 +180,14 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
         D`Prøv 5,4: $5,4^2=29,16$. For lite.`,
         D`Svaret ligger mellom 5,4 og 5,5. 30,25 er mye nærmere 30 enn 29,16 er, så $\sqrt{30}\approx 5,5$.`,
         D`Kalkulatoren sier 5,477. Vil du ha flere desimaler, fortsetter du på samme måte med 5,47 og 5,48. I kapittel 9 lar vi et program gjøre jobben.`] },
-      D`$\sqrt{30}$ kan aldri skrives nøyaktig som desimaltall, for desimalene fortsetter uten mønster. Er det viktig at svaret er helt riktig, lar du $\sqrt{30}$ stå. Skal du kjøpe maling, er 5,5 m mer enn nøyaktig nok.`,
+      D`$\sqrt{30}$ kan aldri skrives nøyaktig som desimaltall, for desimalene fortsetter uten mønster. Er det viktig at svaret er helt riktig, lar du $\sqrt{30}$ stå. Skal du kjøpe maling, er 5,5 m mer enn nøyaktig nok.
+
+      Noen røtter kan deles opp i mindre røtter. I $\sqrt{4\cdot 9}$ står det $2\cdot 2\cdot 3\cdot 3$ under rottegnet. Det kan stokkes til $(2\cdot 3)\cdot(2\cdot 3)$, altså er roten $2\cdot 3=6$, det samme som $\sqrt{4}\cdot\sqrt{9}$. Hvert par av like faktorer sender ett medlem ut av rottegnet. Stokkingen virker for alle positive tall: $(\sqrt{a}\cdot\sqrt{b})\cdot(\sqrt{a}\cdot\sqrt{b})=a\cdot b$.`,
       { regel: D`$\sqrt{a}$ er det tallet som *ikke er negativt*, og som ganget med seg selv gir $a$.
 
         For positive tall kan du dele opp under rottegnet når det er **gange eller deling**:
 
         $$\sqrt{a\cdot b}=\sqrt{a}\cdot\sqrt{b}\qquad\qquad\sqrt{\frac{a}{b}}=\frac{\sqrt{a}}{\sqrt{b}}$$`, navn: "Kvadratrot" },
-      D`Hvorfor stemmer den første? Prøv med $\sqrt{4\cdot 9}$. Under rottegnet står $2\cdot 2\cdot 3\cdot 3$. Det kan stokkes til $(2\cdot 3)\cdot(2\cdot 3)$, altså er roten $2\cdot 3=6$. Hvert par av like faktorer sender ett medlem ut av rottegnet.`,
       { eks: D`Scenen er 108 m². Hvor lang er siden i et kvadrat med samme areal? Gi svaret både nøyaktig og avrundet.`, los: [
         D`Siden er $\sqrt{108}$. Let etter et kvadrattall som går opp i 108: $108=36\cdot 3$.`,
         D`$\sqrt{108}=\sqrt{36\cdot 3}=\sqrt{36}\cdot\sqrt{3}=6\sqrt{3}$. Dette er det nøyaktige svaret.`,

@@ -29,7 +29,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       { regel: D`Du kan gjøre hva du vil med en likning, så lenge du gjør **det samme på begge sider**: legge til, trekke fra, gange eller dele (men ikke gange med eller dele på null).
 
         **Ta prøve** til slutt: Sett løsningen inn i den opprinnelige likningen, og se om sidene blir like.`, navn: "Å løse en likning" },
-      D`Hvilken metode er best? Prøving virker alltid, og gir god følelse for tallene, men er treg når svaret er 3,75. Å regne baklengs går fort når $x$ bare står ett sted. Å gjøre det samme på begge sider virker også når $x$ står flere steder, og det er den metoden resten av kapitlet bygger på.
+      D`Hvilken metode er best? Prøving krever ingen regler, og gir god følelse for tallene, men er treg når svaret er 3,75. Å regne baklengs går fort når $x$ bare står ett sted. Å gjøre det samme på begge sider virker også når $x$ står flere steder, og det er den metoden resten av kapitlet bygger på.
 
       ### Når x står på begge sider
       Noen likninger har $x$ på begge sider. Da tar du bort like mange $x$ fra hver, til det bare er $x$ igjen på den ene.`,

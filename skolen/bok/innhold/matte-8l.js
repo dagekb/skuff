@@ -29,7 +29,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       D`**Sannsynligheten** for noe er et tall mellom 0 og 1 som sier hvor stor sjansen er. 0 betyr umulig, og 1 betyr helt sikkert. Den kan også skrives som brøk eller prosent: $\frac{1}{4}=0,25=25\,\%$.`,
       { f: SKALA() },
       D`### Når alt er like sannsynlig
-      Kaster du en vanlig terning, kan seks ting skje. De kalles **utfall**, og ingen av dem er mer sannsynlige enn de andre. Vil du vite sjansen for å få 5 eller 6, teller du: To av seks utfall er slik du ønsker, altså $\frac{2}{6}=\frac{1}{3}$. Det du er ute etter, kalles en **hendelse**, og utfallene som passer, kalles **gunstige**.`,
+      Kaster du en vanlig terning, kan seks ting skje. De kalles **utfall**, og ingen av dem er mer sannsynlig enn de andre. Vil du vite sjansen for å få 5 eller 6, teller du: To av seks utfall er slik du ønsker, altså $\frac{2}{6}=\frac{1}{3}$. Det du er ute etter, kalles en **hendelse**, og utfallene som passer, kalles **gunstige**. De fire andre utfallene gir sjansen for at det *ikke* skjer: $\frac{4}{6}=\frac{2}{3}$. Til sammen blir det alltid 1.`,
       { regel: D`Når alle utfallene er like sannsynlige:
 
         $$P=\frac{\text{antall gunstige utfall}}{\text{antall mulige utfall}}$$

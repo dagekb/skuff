@@ -278,7 +278,7 @@ bok("samfunn-8", {
   { navn: "Når fortiden blir til bronse", km: "KM14700", inn: [
     `Søndag 7. juni 2020 la en folkemengde i den engelske byen Bristol et tau rundt halsen på en bronsemann, veltet ham, rullet ham ned til havna og skjøv ham i vannet. Bilder av det gikk verden rundt. Fire dager senere fisket byen ham opp igjen.
 
-    Mannen var Edward Colston. Saken i Bristol er ekte, og den ligner så mye på den i Alkevåg at Sunniva brukte en hel dobbelttime på den.`,
+    Mannen var Edward Colston. Saken i Bristol er ekte, og Sunniva brukte en hel dobbelttime på den. Også der handlet det om et bilde av en mann som hadde gitt penger til skoler.`,
     { f: F.tidslinje([[1721, "Colston dør", "graa"], [1895, "Statuen", "bla"], [2020, "Den veltes", "rod"]], { b: 640 }), t: "Det gikk 174 år fra Colston døde til han fikk statue, og 125 år til før den falt." },
     `### Fortid og historie er to ting
     **Fortiden** er alt som har hendt. Den er over, og det meste av den er glemt. **Historie** er det vi *forteller* om fortiden, og da må noen velge: hva som er viktig, hvem som får navn, hvor fortellingen begynner. Derfor kan fortiden ligge stille mens historien endrer seg.
@@ -286,7 +286,7 @@ bok("samfunn-8", {
     Når fortiden brukes til å oppnå noe i nåtiden, kalles det **historiebruk**. Det finnes i taler 17. mai, i skolebøker, filmer, gatenavn, frimerker og statuer. Historiebruk er ikke galt i seg selv. Men du bør alltid spørre hvem som forteller, når de gjør det, og hva de vil.
 
     ### Det som sto på sokkelen
-    Colston var kjøpmann og ga store summer til skoler, sykehjem og kirker i Bristol. På sokkelen sto det:`,
+    Colston var kjøpmann og ga store summer til skoler, fattighjem, sykehus og kirker i Bristol. På sokkelen sto det:`,
     { f: F.kilde("Reist av innbyggere i Bristol til minne om en av byens mest dydige og kloke sønner, 1895", { slag: "Fra sokkelen på en statue", hvem: "oversatt fra engelsk", naar: "avduket 13. november 1895" }) },
     `Det sto ikke hvor pengene kom fra. I årene 1680–1692 var Colston med i ledelsen av Royal African Company, selskapet som hadde enerett på engelsk handel med Vest-Afrika. I de årene fraktet selskapet etter det forskerne regner med, over 84 000 afrikanske menn, kvinner og barn til slaveri i Amerika.
 
@@ -341,9 +341,9 @@ bok("samfunn-8", {
 
     ### Fire snarveier som ikke holder`,
     `- **Personangrep:** «Du liker jo ikke kunst engang.» Det sier noe om personen, ikke om saken.
-    - **Bare to valg:** «Enten maler vi over, eller så godtar vi alt Rafn gjorde.» Som regel finnes det flere muligheter.
+    - **Bare to valg:** «Enten maler vi over, eller så får vi aldri en skikkelig aula.» Som regel finnes det flere muligheter.
     - **Skråplan:** «Hvis vi maler over denne, må vi snart rive alle gamle hus.» Ett steg fører ikke av seg selv til det neste. Det må begrunnes.
-    - **Stråmann:** Du svarer på noe motparten ikke har sagt, fordi det er lettere å slå. «De som vil bevare veggen, synes altså at slaveri var greit.»
+    - **Stråmann:** Du svarer på noe motparten ikke har sagt, fordi det er lettere å slå. «De som vil bevare veggen, synes altså at det er greit at skolen forfaller.»
 
     Snarveiene er fristende, for de virker. Folk ler, og den andre blir satt ut. Men saken er ikke kommet lenger.`,
     { tenk: "Kommunedirektøren skriver: «Motivet blir oppfattet som gammeldags.» Er dette et godt argument for å male over? Hva mangler?", svar: "Det mangler både belegg og kobling. Hvem oppfatter det som gammeldags, og hvordan vet kommunen det? Og selv om det er sant, må man forklare hvorfor noe bør fjernes fordi det er gammeldags. Det er en påstand uten begrunnelse." },

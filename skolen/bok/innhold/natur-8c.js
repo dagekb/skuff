@@ -116,11 +116,11 @@ $$\\text{CaO(s)}+\\text{H₂O(l)}\\;\\rightarrow\\;\\text{Ca(OH)₂(s)}$$
 
 Nå er det **lesket kalk**. Den blandes med sand til mørtel og legges mellom steinene. I årene som følger, tar den opp karbondioksid fra lufta og blir hard:
 
-$$\\text{Ca(OH)₂(s)}+\\text{CO₂(g)}$$
+$$\\text{Ca(OH)₂(s)}\\;+\\;\\text{CO₂(g)}$$
 $$\\rightarrow\\;\\text{CaCO₃(s)}+\\text{H₂O(l)}$$
 
 Dermed er kalken tilbake der den begynte. Mange middelalderkirker holdes sammen av denne ringen.`,
-    { f: F.flyt(["Kalkstein **CaCO₃** varmes, og CO₂ går ut", "Brent kalk **CaO** får vann og blir glovarm", "Lesket kalk **Ca(OH)₂** tar opp CO₂", "Kalkstein **CaCO₃** igjen"]) },
+    { f: F.flyt(["Kalkstein **CaCO₃** varmes, og CO₂ går ut", "Brent kalk **CaO** får vann og blir kokende varm", "Lesket kalk **Ca(OH)₂** tar opp CO₂", "Kalkstein **CaCO₃** igjen"]) },
     { gjor: "Lag atomer av modellkitt, perler eller papirsirkler: 4 svarte (karbon), 12 hvite (hydrogen) og 14 røde (oksygen).\n\nBygg reaktantene i C₂H₄ + O₂ → CO₂ + H₂O. C₂H₄ er eten, som får bananer til å modnes. Ta dem fra hverandre, og bygg produktene. Hent nye O₂-molekyler til alt går opp uten rester.\n\nSkriv likningen. Prøv deretter 2 C₂H₆ + 7 O₂, og se om du har nok atomer.", navn: "Balanser med hendene" }
   ], oppg: [
     { grad: 1, sp: "Hvor mange atomer av hvert slag er det i\n\na) 3 CO₂\n\nb) 2 H₂O₂\n\nc) 2 Ca(OH)₂", svar: "a) 3 C og 6 O b) 4 H og 4 O c) 2 Ca, 4 O og 4 H" },

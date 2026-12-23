@@ -136,7 +136,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       { f: FIRE, t: "Du skal kunne gå fra hver av dem til hver av de andre." },
       { eks: D`**Fra tabell til formel.** Er dette lineære funksjoner? Finn i så fall formelen.`, f: tabell([["x", "0", "1", "2", "3"], ["A", "80", "65", "50", "35"], ["B", "3", "6", "12", "24"]]), los: [
         D`A minker med 15 hver gang: $a=-15$. Startverdien er 80: $b=80$. Formelen er $y=-15x+80$.`,
-        D`B øker med 3, 6 og 12. Økningen er ikke den samme, så B er ikke lineær. (Tallene dobles hver gang, som bakteriene i kapittel 2.)`] },
+        D`B øker med 3, 6 og 12. Økningen er ikke den samme, så B er ikke lineær. (Tallene dobles hver gang, som papirlagene i kapittel 2.)`] },
       { eks: D`**Fra graf til formel og situasjon.** Finn formelen til grafen, og finn på noe den kan handle om.`, f: graf({ x: [0, 8], y: [0, 180], stegY: 20, h: 270, b: 380, f: [{ f: x => 15 * x + 45, farge: "bla" }], punkt: [{ x: 1, y: 60, farge: "rod" }, { x: 5, y: 120, farge: "rod" }] }), los: [
         D`Skjæringen med $y$-aksen ligger mellom to rutelinjer, og er vanskelig å lese nøyaktig. Bruk heller punkter der grafen treffer et hjørne: $(1,\,60)$ og $(5,\,120)$.`,
         D`$a=\frac{120-60}{5-1}=\frac{60}{4}=15$.`,
@@ -192,7 +192,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
 /* ---------------------------------------------------------------- 8F */
   { navn: "Test deg selv", km: "KM13302 KM13306", inn: [
       D`### Hvor mange blir vi?
-      Regnestykket fra uke 12 henger fortsatt på veggen: Med 191 medlemmer ville kontingenten alene ha reddet budsjettet. Nå er det uke 22, og Marte vil vite om de kommer dit i tide.`,
+      Regnestykket fra uke 12 henger fortsatt på veggen: Med 191 medlemmer går budsjettet opp uten at de må kutte noe. Nå er det uke 22, og Marte vil vite om de kommer dit i tide.`,
       { eks: D`Medlemstallet økte fra 96 i uke 10 til 120 i uke 20. Anta at det fortsetter å øke like mye per uke. Lag en modell. Hvor mange medlemmer gir den i uke 38, og når blir de 191?`, f: graf({ x: [0, 56], y: [0, 240], stegY: 40, steg: 8, h: 260, b: 420, xnavn: "uke", ynavn: "", f: [{ f: x => 2.4 * x + 72, fra: 10, til: 53, farge: "bla" }], punkt: [{ x: 4, y: 60, farge: "rod" }, { x: 10, y: 96, farge: "rod" }, { x: 20, y: 120, farge: "rod" }], linje: [{ x1: 38, y1: 0, x2: 38, y2: 163.2, farge: "graa", stiplet: true }, { x1: 0, y1: 191, x2: 49.6, y2: 191, farge: "oransje", stiplet: true }] }), los: [
         D`Stigningstallet er $\frac{120-96}{20-10}=2,4$ medlemmer per uke.`,
         D`$120=2,4\cdot 20+b$ gir $b=72$. Modellen er $y=2,4x+72$.`,
@@ -200,7 +200,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
         D`191 medlemmer: $2,4x+72=191$ gir $x\approx 49,6$. Det er nesten ti uker etter at hallåret er slutt.`] },
       D`Er modellen god? Den passer ikke med uke 4, for da gir den $2,4\cdot 4+72=81,6$, mens de bare var 60. Den kan heller ikke gjelde i det uendelige, for skolen har bare 240 elever. Og folk slutter også, selv om nesten ingen har gjort det til nå. En rett linje er en *antakelse*, og den blir dårligere jo lenger ut du går. Trolig er 163 et høyt anslag, siden veksten alt har bremset én gang.
 
-      Kunne de brukt punktene fra uke 4 og uke 20 i stedet? Da blir stigningen $\frac{120-60}{20-4}=3,75$ medlemmer per uke, og modellen lover 187 medlemmer i uke 38. Det høres mye bedre ut. Men den modellen treffer dårlig midt i, for i uke 10 gir den bare 82 eller 83, og da var de alt 96. Marte ble glad i ti sekunder, til Jonatan pekte på feilen. Du kan nesten alltid finne to punkter som gir det svaret du ønsker deg. Da er det fristende å slutte å lete, nettopp når du burde fortsette. Derfor må du kunne begrunne valget *før* du ser hva det fører til.
+      Kunne de brukt punktene fra uke 4 og uke 20 i stedet? Da blir stigningen $\frac{120-60}{20-4}=3,75$ medlemmer per uke, og modellen lover omtrent 187 medlemmer i uke 38. Det høres mye bedre ut. Men den modellen treffer dårlig midt i, for i uke 10 gir den bare 82 eller 83, og da var de alt 96. Marte ble glad i ti sekunder, til Jonatan pekte på feilen. Du kan nesten alltid finne to punkter som gir det svaret du ønsker deg. Da er det fristende å slutte å lete, nettopp når du burde fortsette. Derfor må du kunne begrunne valget *før* du ser hva det fører til.
 
       «Så vi klarer det ikke med flere medlemmer», sier Runa.
 

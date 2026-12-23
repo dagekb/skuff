@@ -86,12 +86,12 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
         D`**sff** er det de har felles: $2\cdot 3=6$.`,
         D`**mfm** må ha plass til begge tallene. Gang alt i figuren én gang: $2\cdot 2\cdot 2\cdot 3\cdot 3=72$.`,
         D`Kontroll: $72:24=3$ og $72:18=4$. Begge går opp, og 3 og 4 har ingen felles faktor, så det finnes ikke noe mindre.`] },
+      D`Legg merke til en ting til: $6\cdot 72=432$, og $24\cdot 18=432$. Det er ikke tilfeldig, og du kan se det i ringene. Ganger du 24 med 18, tar du med de felles faktorene to ganger. mfm tar dem med én gang, og sff er de som manglet.`,
       { regel: D`Skriv tallene som primfaktorer.
 
         - **sff** får med det som er *felles*: den laveste potensen av hvert primtall som er i begge.
         - **mfm** får med *nok* til begge: den høyeste potensen av hvert primtall som er i minst ett av dem.
-        - For to tall er alltid $\text{sff}\cdot\text{mfm}=a\cdot b$. Med 24 og 18: $6\cdot 72=432=24\cdot 18$.`, navn: "sff og mfm" },
-      D`Den siste linjen kan du se i ringene. Ganger du 24 med 18, tar du med de felles faktorene to ganger. mfm tar dem med én gang, og sff er de som manglet.`,
+        - For to tall er alltid $\text{sff}\cdot\text{mfm}=a\cdot b$.`, navn: "sff og mfm" },
       { tab: [["sff passer når …", "mfm passer når …"], ["noe skal deles opp i like deler", "noe gjentas til det passer sammen"], ["du vil ha den største biten uten rest", "du vil vite når det skjer samtidig igjen"], ["svaret er høyst så stort som det minste tallet", "svaret er minst så stort som det største tallet"]], t: "Spør først: Skal svaret være mindre eller større enn tallene?" },
       { eks: D`Pølser selges i pakker på 8 og lomper i pakker på 10. Hvor mange pakker av hver må kafeen kjøpe for å få like mange?`, los: [
         D`Antallet må være med i både 8-gangen og 10-gangen, og det skal gjentas. Altså mfm.`,
@@ -198,7 +198,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
         D`En 24-del av 7,2 km er 0,3 km. Idris: $10\cdot 0,3=3$ km. Marte: $9\cdot 0,3=2,7$ km. Runa: $5\cdot 0,3=1,5$ km.`,
         D`Kontroll: $3+2,7+1,5=7,2$.`] },
       { tenk: D`Når er produktet av nevnerne også den minste fellesnevneren?`, svar: D`Når nevnerne ikke har noen felles primfaktor, altså når sff er 1. For $\frac{1}{8}$ og $\frac{1}{15}$ er det $8\cdot 15=120$. For $\frac{1}{8}$ og $\frac{1}{12}$ er det 24, ikke 96.` },
-      D`Senere skal du gjøre det samme med bokstaver i telleren og nevneren. Da finnes det ingen kalkulator som kan redde deg, men reglene er de samme. $\frac{6x}{9x}$ forkortes på samme måte som $\frac{6\cdot 7}{9\cdot 7}$, så lenge $x$ ikke er null.`
+      D`Senere skal du gjøre det samme med bokstaver i telleren og nevneren. Da kommer du ikke i mål med en vanlig kalkulator, men reglene er de samme. $\frac{6x}{9x}$ forkortes på samme måte som $\frac{6\cdot 7}{9\cdot 7}$, så lenge $x$ ikke er null.`
     ], oppg: [
       O(1, abc(D`Forkort så mye som mulig.`, D`$\frac{12}{18}$`, D`$\frac{45}{60}$`, D`$\frac{2\cdot 3\cdot 11}{3\cdot 5\cdot 11}$`), svar(D`$\frac{2}{3}$`, D`$\frac{3}{4}$`, D`$\frac{2}{5}$`)),
       O(1, abc(D`Hva er den minste fellesnevneren?`, D`$\frac{1}{4}$ og $\frac{1}{10}$`, D`$\frac{1}{9}$ og $\frac{1}{6}$`, D`$\frac{1}{5}$ og $\frac{1}{7}$`), svar("20", "18", "35")),
@@ -223,7 +223,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
         D`Den stille sonen: $54:3=18$ personer.`,
         D`Til sammen $48+32+18=98$. Avtalen tillater 120, så bare $120-98=22$ kan stå ved scenen når alt annet er fullt.`,
         D`Konklusjon: Det er avtalen som setter grensen, ikke gulvet. På konsertkvelder må verkstedet være stengt.`] },
-      D`Legg merke til at regnestykket er enkelt, men at svaret ikke er nyttig før noen sier hva det betyr. Tallet 98 er ikke et råd. Det er setningen etterpå som er det. Når en oppgave slutter med «hva vil du anbefale?», er det den setningen de er ute etter, og den skal vise til tallene du har regnet ut på veien dit.
+      D`Legg merke til at regnestykket er enkelt, men at svaret ikke er nyttig før noen sier hva det betyr. Tallet 98 er ikke et råd. Det er setningen etterpå som er det. Når en oppgave slutter med «hva vil du anbefale?», er det den setningen som er svaret, og den skal vise til tallene du har regnet ut på veien dit.
 
       ### Slik angriper du en brøkoppgave
       Mange feil med brøk kommer av at man begynner å regne før man har sett på tallene. Gå gjennom dette først:
