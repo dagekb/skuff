@@ -1201,12 +1201,14 @@
   // "blomst:#b06bd0", "ert:#e8c33a", "rynket:#6db33f", "oye:#7a4a22" eller bare en farge
   const egenskap = (h, v, x, y, k) => { const [n, f] = String(v).includes(":") ? v.split(":") : ["", v]; return n === "blomst" ? ertBlomst(h, f)(x, y + 4 * k, 0, k) : n === "ert" || n === "rynket" ? ert(h, f, n === "rynket")(x, y, 0, k) : n === "oye" ? oye(h, f)(x, y, 0, k) : ""; };
   const FT = ["#cfe0fb", "#ffe9ad", "#d2f0d8", "#f9d3df", "#e4d8f7", "#dfe3ec"];
+  // Hvit skrift på mørke ruter
+  const morkFarge = f => { const m = /^#([0-9a-f]{6})$/i.exec(f); return !!m && [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16)).reduce((s, v, i) => s + v * [.299, .587, .114][i], 0) < 130; };
   F.krysning = (mor, far, o = {}) => {
     const h = bildeHjelp(5), M = gameter(alleler(mor)), P = gameter(alleler(far)), en = l => l.length === 2 && String(l[0]) === String(l[1]) && o.kort ? [l[0]] : l, G1 = en(M), G2 = en(P), stor = G1.length > 2 || G2.length > 2, vis = o.vis || {}, har = Object.values(vis).some(v => String(v).includes(":")), c = stor ? 72 : 88, hh = har ? (stor ? 66 : 84) : stor ? 46 : 62, x0 = 78, y0 = 62, W = x0 + G2.length * c + 8, H = y0 + G1.length * hh + 8, fen = []; let s = "";
     const sk = i => o.skjul === true || Array.isArray(o.skjul) && o.skjul.includes(i), fs = stor ? (M[0].length > 1 ? 15 : 16) : 20, celle = (l, x, y, f, q) => `<rect x="${x + 3}" y="${y + 3}" width="${c - 6}" height="${hh - 6}" rx="10" fill="${f}" stroke="${q ? "#c98a00" : "#8a86ab"}" stroke-width="${q ? 3 : 1.4}"/>` + l;
     G2.forEach((g, j) => { const x = x0 + (j + .5) * c; s += `<ellipse cx="${x}" cy="38" rx="${stor ? 26 : 25}" ry="18" fill="${kule(h, "#a9cdf5")}" stroke="#2f5fa3" stroke-width="1.6"/>` + (o.skjulF ? tekst(x, 45, "?", { s: 20 }) : geno(x, 44, g, stor ? 17 : 19)); });
     G1.forEach((g, i) => { const y = y0 + (i + .5) * hh; s += `<ellipse cx="46" cy="${y}" rx="${stor ? 26 : 25}" ry="18" fill="${kule(h, "#f7bccd")}" stroke="#a83a60" stroke-width="1.6"/>` + (o.skjulM ? tekst(46, y + 7, "?", { s: 20 }) : geno(46, y + 6, g, stor ? 17 : 19)); });
-    G1.forEach((a, i) => G2.forEach((b, j) => { const n = i * G2.length + j, l = barnAv(a, b), t = l.join(""), e = synes(l), v = vis[t] || vis[e], x = x0 + j * c, y = y0 + i * hh, q = (o.merk || []).includes(n) || (o.merk || []).includes(t); if (!fen.includes(e)) fen.push(e); const f = v && !String(v).includes(":") ? v : v ? "#ffffff" : FT[fen.indexOf(e) % FT.length]; s += sk(n) ? `<rect x="${x + 3}" y="${y + 3}" width="${c - 6}" height="${hh - 6}" rx="10" fill="#fff" stroke="#55536b" stroke-width="1.8" stroke-dasharray="6 5"/>` + tekst(x + c / 2, y + hh / 2 + 8, "?", { s: 23 }) : celle((har && v ? egenskap(h, v, x + c / 2, y + hh * .33, stor ? .92 : 1.25) : "") + geno(x + c / 2, har && v ? y + hh - 12 : y + hh / 2 + fs * .36, l, fs), x, y, f, q); }));
+    G1.forEach((a, i) => G2.forEach((b, j) => { const n = i * G2.length + j, l = barnAv(a, b), t = l.join(""), e = synes(l), v = vis[t] || vis[e], x = x0 + j * c, y = y0 + i * hh, q = (o.merk || []).includes(n) || (o.merk || []).includes(t); if (!fen.includes(e)) fen.push(e); const f = v && !String(v).includes(":") ? v : v ? "#ffffff" : FT[fen.indexOf(e) % FT.length]; s += sk(n) ? `<rect x="${x + 3}" y="${y + 3}" width="${c - 6}" height="${hh - 6}" rx="10" fill="#fff" stroke="#55536b" stroke-width="1.8" stroke-dasharray="6 5"/>` + tekst(x + c / 2, y + hh / 2 + 8, "?", { s: 23 }) : celle((har && v ? egenskap(h, v, x + c / 2, y + hh * .33, stor ? .92 : 1.25) : "") + geno(x + c / 2, har && v ? y + hh - 12 : y + hh / 2 + fs * .36, l, fs, morkFarge(f) ? "#ffffff" : undefined), x, y, f, q); }));
     s += tekst(x0 + G2.length * c / 2, 14, o.far || "far", { s: 14, f: "var(--ink)" }) + `<g transform="translate(12 ${y0 + G1.length * hh / 2}) rotate(-90)">${tekst(0, 0, o.mor || "mor", { s: 14, f: "var(--ink)" })}</g>`;
     return `<svg viewBox="0 0 ${W} ${H}" class="fig" style="max-width:${Math.min(460, rd(W * 1.15))}px" role="img" aria-label="${escT(o.alt || `Krysningsskjema: ${mor} og ${far}`)}"><defs>${h.defs.join("")}</defs>${s}</svg>`;
   };
@@ -1235,10 +1237,10 @@
     navn: "Krysning: slik arves en egenskap", b: 390, h: 372, bunn: "gress",
     deler: {
       p: ["foreldre (P)", [88, 34], [6, 22, "start"], "Den ene planten har to alleler for lilla (AA), den andre to for hvit (aa)."],
-      gam: ["kjønnsceller", [226, 104], [384, 128, "end"], "Hver kjønnscelle får bare ett av de to allelene."],
+      gam: ["kjønnsceller", [226, 104], [384, 128, "end"], "Hver kjønnscelle får bare ett av de to allelene.", [242, 104]],
       f1: ["barna (F1)", [172, 154], [6, 159, "start"], "Alle får ett allel fra hver (Aa). Alle blir lilla, for A er dominant."],
-      dom: ["dominant", [60, 335], [60, 360, "middle"], "Ett allel er nok til at egenskapen synes. Skrives med stor bokstav."],
-      vik: ["vikende", [336, 335], [336, 360, "middle"], "Synes bare når begge allelene er like. Skrives med liten bokstav. Heter også recessiv."],
+      dom: ["dominant", [60, 335], [60, 360, "middle"], "Ett allel er nok til at egenskapen synes. Skrives med stor bokstav.", [60, 350]],
+      vik: ["vikende", [336, 335], [336, 360, "middle"], "Synes bare når begge allelene er like. Skrives med liten bokstav. Heter også recessiv.", [336, 350]],
       f2: ["barnebarna (F2)", [320, 222], [384, 204, "end"], "Når to F1-planter krysses, blir omtrent tre av fire lilla og én av fire hvit."]
     },
     tegn: h => {

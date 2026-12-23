@@ -392,7 +392,7 @@ sim("brytning", {
   verdi: o => { const a = MEDIUM[o.fra][1], b = MEDIUM[o.til][1], s = snell(a, b, rad(o.v)); return { brytning: s.b === null ? 90 : gr(s.b), total: s.b === null, grense: a > b ? gr(Math.asin(b / a)) : 90, n1: a, n2: b, reflektert: s.R * 100 }; },
   les: o => { const v = SIM.brytning.verdi(o); return [["Brytningsvinkel", v.total ? "ingen" : en(v.brytning) + "°"], [v.total ? "Lyset" : "Brytningsindekser", v.total ? "totalreflekteres" : en(v.n1, 2) + " og " + en(v.n2, 2)], ...(v.n1 > v.n2 ? [["Grensevinkel", en(v.grense) + "°"]] : [])]; },
   tegn: (h, o) => {
-    const m1 = MEDIUM[o.fra], m2 = MEDIUM[o.til], cx = 190, cy = 134, a = rad(o.v), s = snell(m1[1], m2[1], a), L = 220, f = "#e8230f", inn = [cx - 128 * sin(a), cy - 128 * cos(a)], klipp = i => h.klipp(`<rect width="380" height="270"/>`, i);
+    const m1 = MEDIUM[o.fra], m2 = MEDIUM[o.til], cx = 190, cy = 134, a = rad(o.v), s = snell(m1[1], m2[1], a), L = 220, f = "#e8230f", inn = [cx - 106 * sin(a), cy - 106 * cos(a)], klipp = i => h.klipp(`<rect width="380" height="270"/>`, i);
     const refl = [cx + L * sin(a), cy - L * cos(a)], ut = s.b === null ? null : [cx + L * sin(s.b), cy + L * cos(s.b)], str = (p, q, w) => w < .015 ? "" : strek(linjer([p, q]), f, 9, `opacity="${r1(w * 20) / 100}"`) + strek(linjer([p, q]), f, 3.4, `opacity="${Math.round((.18 + .82 * w) * 100) / 100}"`), midt = (p, q, k) => pil(p[0] + (q[0] - p[0]) * (k - .1), p[1] + (q[1] - p[1]) * (k - .1), p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, f, 3.4);
     const vin = (r, a0, a1, fa, t, tx, ty) => Math.abs(a1 - a0) < .5 ? "" : strek(bue(cx, cy, r, a0, a1), fa, 3.2) + txt(tx, ty, t, { f: fa, s: 16, halo: "#fff" });
     return boks(0, 0, 380, cy, 0, h.lin(m1[2])) + boks(0, cy, 380, 270 - cy, 0, h.lin(m2[2])) + strek(`M0 ${cy}H380`, h.mork(m2[2][1], .35), 2.4) + `<path d="M0 ${cy + 3}H380" stroke="#fff" stroke-width="2" opacity=".6"/>` + strek(`M${cx} 16V254`, INK, 1.6, `stroke-dasharray="6 6" opacity=".65"`) +
@@ -580,7 +580,7 @@ bilde("digital", {
     analogt: ["analogt signal", [80, 69], [92, 22, "start"], "Endrer seg jevnt og kan ha alle verdier."],
     maaling: ["måling", [142, 104], [178, 58, "start"], "Datamaskinen måler signalet mange tusen ganger i sekundet. Det heter sampling."],
     trinn: ["trinn", [19, 82], [26, 22], "Hver måling rundes av til nærmeste trinn. Her er det åtte trinn, fra 0 til 7."],
-    bits: ["nuller og enere", [208, 226], [190, 262], "Hvert trinn skrives med tre siffer: 000 er 0 og 111 er 7. Det er det digitale signalet."]
+    bits: ["nuller og enere", [208, 226], [190, 262], "Hvert trinn skrives med tre siffer: 000 er 0 og 111 er 7. Det er det digitale signalet.", [208, 249]]
   },
   tegn: h => {
     const x0 = 52, x1 = 366, y0 = 192, H = 146, Y = v => y0 - v / 7 * H, n = 9, X = i => x0 + 18 + i * (x1 - x0 - 34) / (n - 1), f = x => signalF((x - x0) / (x1 - x0)) * 7, q = fra(n, i => klem(Math.round(f(X(i))), 0, 7));

@@ -1245,10 +1245,10 @@ const planteark = h => { const C = {}; return (id, x, y, k = 1, speil = false, o
     deler: {
       for: ["før", [98, 120], [98, 24], "Skogen henger sammen. Dyrene finner mat, make og skjul, og kan flytte seg hvis noe skjer."],
       etter: ["etter", [302, 122], [302, 24], "Vei, hyttefelt, åker og hogst har delt skogen i små øyer. Hver bestand blir liten og sårbar. Endret arealbruk påvirker de fleste truede artene i Norge."],
-      livskraftig: ["livskraftig", [38, 284], [44, 316], "LC: arten har en stor nok bestand."],
-      nt: ["nær truet", [102, 257], [116, 240], "NT: arten kan bli truet i nær framtid."],
+      livskraftig: ["livskraftig", [38, 284], [44, 316], "LC: arten har en stor nok bestand.", [38, 304]],
+      nt: ["nær truet", [102, 257], [116, 240], "NT: arten kan bli truet i nær framtid.", [102, 304]],
       truet: ["truede arter", [230, 296], [230, 320], "VU er sårbar, EN er sterkt truet og CR er kritisk truet. De har høy, svært høy eller ekstremt høy risiko for å dø ut i Norge."],
-      re: ["utdødd i Norge", [358, 284], [346, 320], "RE: regionalt utdødd. Arten finnes ikke lenger som vill i Norge, men kan leve andre steder."]
+      re: ["utdødd i Norge", [358, 284], [346, 320], "RE: regionalt utdødd. Arten finnes ikke lenger som vill i Norge, men kan leve andre steder.", [358, 304]]
     },
     tegn: h => { const T = [["#3f7f4a", "#2c5f38", "#6fae6a"], ["#5a9a4a", "#3f7436", "#93cc70"], ["#7fb052", "#587f38", "#b5d988"]].map(([a, b, c]) => mal(h, sirk(1.4, 2, 8, "#1f3a1c", "", 0, 'opacity=".25"') + sti(loevkant(h, 0, 0, 7.6, 7.4, 8, .12), a, b, .9) + sti(loevkant(h, -2, -2.2, 3.6, 3.4, 6, .12), c))), sal = mal(h, sett(0, 0, sirk(0, 0, 9, "#ffffff", "#b4541c", 1.8) + sti("M-5 1Q-4-3-1-3Q3-3 4-1L7 0L4 1Q2 4-1 3.500Q-4 4-5 1Z", "#c4552e") + sirk(-3, -.4, .9, "#fff")));
       const skog = (x0, fri) => rek(15, j => rek(14, i => { const x = x0 + 8 + i * 13.6 + (j % 2) * 6.8 + mell(h, -2, 2), y = 44 + j * 12.4 + mell(h, -1.6, 1.6), t = T[Math.floor(h.r.tall() * 3)]; return x > x0 + 188 || fri(x - x0, y) ? "" : t(x, y, mell(h, .9, 1.12)); })), rute_ = (x, s) => h.klipp(`<rect x="${x}" y="34" width="194" height="190" rx="14"/>`, `<rect x="${x}" y="34" width="194" height="190" fill="${h.lin(["#9cc06a", "#7fa852"])}"/>` + s) + `<rect x="${x + .8}" y="34.8" width="192.4" height="188.4" rx="13.4" fill="none" stroke="#3b4252" stroke-width="1.6" opacity=".5"/>`;
