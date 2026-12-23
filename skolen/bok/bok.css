@@ -22,7 +22,7 @@
 .bok{--fl:color-mix(in srgb,var(--f) 9%,var(--kort));--fm:color-mix(in srgb,var(--f) 26%,var(--kort));--fs:color-mix(in srgb,var(--f) 78%,var(--ink));--strek:color-mix(in srgb,var(--ink) 38%,var(--kort));
   font-family:var(--btekst);font-size:var(--bs,18px);font-weight:400;line-height:1.55;color:var(--ink);--skrift:var(--bhode);font-variant-numeric:lining-nums;hyphens:manual}
 .bok p{margin:0 0 .72em;text-wrap:pretty}.bok b,.bok strong{font-weight:700}.bok small{font-size:.82em}
-.bok h2,.bok h3,.bok h4,.bok h5{font-family:var(--bhode);line-height:1.18;margin:0;text-wrap:balance;break-after:avoid}
+.bok h2,.bok h3,.bok h4,.bok h5{font-family:var(--bhode);line-height:1.18;margin:0;padding-top:.14em;text-wrap:balance;break-after:avoid;break-inside:avoid}
 .bok h3{font-size:1.52em;font-weight:750;margin:1.5em 0 .5em}.bok h3>span{color:var(--fs);margin-right:.25em}
 .bok h4{font-size:1.16em;font-weight:700;margin:1.35em 0 .35em}.bok h5{font-size:.95em;font-weight:700}
 .bok ul,.bok ol{margin:.2em 0 .9em;padding-left:1.35em}.bok li{margin:.2em 0}
@@ -38,7 +38,7 @@
 .b-laer{background:var(--fl);border-radius:var(--br);padding:.9em 1.1em .7em}.b-laer h5{color:var(--fs)}.b-laer ul{margin:.35em 0 0}
 .b-boks{break-inside:avoid;margin:1.15em 0;padding:.85em 1.1em;border-radius:var(--br);display:flow-root}.b-boks>:last-child{margin-bottom:0}.b-boks h5{margin-bottom:.35em}
 .b-regel{background:var(--fl)}.b-regel h5{color:var(--fs)}
-.b-eks{border-top:2px solid var(--f);border-bottom:1px solid var(--strek);border-radius:0;padding:.7em 0 .8em;break-inside:auto}.b-eks h5{color:var(--fs)}.b-eks .b-sp{font-weight:600}.b-eks .b-sp:not(:last-child){break-after:avoid}.b-los{margin-bottom:0!important}.b-los li{break-inside:avoid;margin:.45em 0!important}.b-los p{margin-bottom:.3em}
+.b-eks{border-top:2px solid var(--f);border-bottom:1px solid var(--strek);border-radius:0;padding:.7em 0 .8em;break-inside:auto}.b-eks h5{color:var(--fs)}.b-eks .b-sp{font-weight:600;break-inside:avoid}.b-eks:not(:has(.b-los>:nth-child(4))):not(:has(.b-los figure)){break-inside:avoid}.b-eks .b-sp:not(:last-child){break-after:avoid}.b-los{margin-bottom:0!important}.b-los li{break-inside:avoid;margin:.45em 0!important}.b-los p{margin-bottom:.3em}
 .b-feil{border:1.5px solid #c9402f}.b-feil h5{color:#b2301f}:root[data-tema=mork] .b-feil h5{color:#ff9a8b}.b-gal,.b-rett{display:flex;gap:.6em;align-items:baseline}.b-rett{margin-top:.5em}.b-gal>i,.b-rett>i{flex:none;font-style:normal;font-weight:800;font-family:"DejaVu Sans",var(--bhode);color:#c9402f}.b-rett>i{color:#1f8a4c}.b-gal>div,.b-rett>div{flex:1;min-width:0}.b-rett>div>:last-child,.b-gal>div>:last-child{margin-bottom:0}
 .b-visste{background:color-mix(in srgb,var(--ink) 6%,var(--kort));font-size:.94em}
 .b-gjor{border:1.5px solid var(--f)}.b-gjor h5{color:var(--fs)}
@@ -76,7 +76,7 @@
 .p-tekst{background:color-mix(in srgb,#f0c46a 13%,var(--kort));border-radius:var(--br);padding:.9em 1.1em;margin-bottom:.8em}.p-tekst p:last-child{margin-bottom:0}.p-tekst h5{margin-bottom:.4em}
 .p-par .fig,.p-tab .fig{max-height:5.4em}.p-deler{padding-left:1.5em!important}.p-deler>li{margin:.7em 0!important;break-inside:avoid}.p-deler>li::marker{font-weight:700;color:var(--fs);font-family:var(--bhode)}
 
-.b-sam{background:var(--fl);border-radius:var(--br);padding:1em 1.3em .6em;margin:2em 0 0;break-inside:avoid}.b-sam h3{margin-top:0!important;font-size:1.3em}.b-sam li{margin:.4em 0}
+.b-sam{background:var(--fl);border-radius:var(--br);padding:1em 1.3em .6em;margin:2em 0 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}.lek .b-sam{break-inside:avoid}.b-sam h3{margin-top:0!important;font-size:1.3em}.b-sam li{margin:.4em 0;break-inside:avoid}
 .bok .b-h{font-size:2.2em;font-weight:800;margin:0 0 .7em}
 .b-fasit{list-style:none;padding:0!important;font-size:.88em;line-height:1.42}.b-fasit li{display:flex;gap:.5em;break-inside:avoid;margin:.22em 0}.b-fasit li>b{font-family:var(--bhode);color:var(--fs);flex:none;min-width:2.6em}.b-fasit li>span{min-width:0;flex:1}.b-fasit .fig{max-height:9em;width:auto;max-width:100%!important;margin:0}.b-fasitkap h3{font-size:1.15em}.b-fasitkap h5{margin:.8em 0 .2em;color:var(--fs)}.p-dsvar{margin-right:.5em}
 .b-ord{margin:0}.b-ord div{break-inside:avoid;margin:0 0 .5em}.b-ord dt{font-family:var(--bhode);font-weight:700;display:inline;margin-right:.45em}.b-ord dd{display:inline;margin:0}
@@ -114,6 +114,14 @@
   .b-innhold{font-size:.98em}.toff .b-innhold,.ren .b-innhold{columns:2;column-gap:10mm}.b-maalt a{text-decoration:none}
   .bok a{color:inherit}.bok .p-fig .fig{max-height:88mm}.bok .b-fig .fig{max-height:100mm}.lek .b-fig .fig{max-height:115mm}
 }
+@media print{
+  .lek .b-opg:has(.p-tekst){break-inside:avoid}
+  .bok .fkode{background:#fff;color:#1a1a22;border:1.2px solid #8a8794;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86em;line-height:1.5}.bok .fk-inn,.bok .fk-ut{padding:.5em .8em;overflow:visible}.bok .fk-inn>div,.bok .fk-ut>div{padding-left:1.6em;text-indent:-1.6em}.bok .fk-ut{border-top:1.2px solid #c9c6d2;background:#f3f2f6}.bok .fkode .gul{background:#fff0b8;margin:0 -.4em;padding-right:.4em;padding-left:2em}
+  /* Chrome setter for mye luft etter rottegnet på papir */
+  .bok :is(msqrt,mroot){margin-right:-.28em}
+}
+/* Brøk i en eksponent blir ellers så liten at den ikke kan leses */
+.bok msup>:nth-child(2) mfrac>*,.bok msup>mfrac:nth-child(2)>*{math-depth:1}
 @page{size:A4;margin:20mm 19mm 20mm 19mm}
 @page helside{margin:0}
 .b-formel{margin:.9em 0;text-align:center;overflow-x:auto;overflow-y:hidden;break-inside:avoid}.b-regel .b-formel{margin:.6em 0}

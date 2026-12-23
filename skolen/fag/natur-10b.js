@@ -44,14 +44,16 @@ const sorter = (l, n, r) => {
   return { type: "sorter", sp: x.sp, kurver: x.k, ting: r.bland(ut).map(t => [t[0], t[1]]), hint: x.hint, losning: x.k.map((k, i) => `**${k}:** ${ut.filter(t => t[1] === i).map(t => t[0]).join(" · ")}`).join("\n") + ut.filter(t => t[2]).slice(0, 2).map(t => "\n" + t[2]).join("") };
 };
 // Oppgaver til en tegning: trykk på delen, delen med spørsmålstegn, eller tallene på tegningen
+// uten: { trakt: "rest" } = resten teller ikke som en egen del når trakten skal trykkes på (den ligger oppå). ei: { trakt: "rest" } = de to er aldri gale svar for hverandre (merkene kan forveksles)
+// bare: { uv: "trykk" } = merket ligger ikke tydelig på delen, så den brukes bare til å trykke på («spor»: bare med spørsmålstegn, fordi flere steder på tegningen er riktige). utall: tegningen har egne tall, så den får ikke flere
 const bildeQ = (l, n, r) => {
-  const B = r.av(l.filter(x => n >= (x.n ? x.n[0] : 1) && n <= (x.n ? x.n[1] : 5))), L = B.l || (B.l = R(B.d).map(([g, k, navn, om]) => ({ n: +g, k, navn, om }))), mulig = L.filter(d => d.n <= n), nye = mulig.filter(d => d.n >= n - 1), d = r.av(nye.length > 1 ? nye : mulig), andre = r.trekk(L.filter(y => y !== d && y.n <= n + 1), 3), blant = L.map(y => y.k), o = B.o || {}, los = [{ t: `**${stor1(d.navn)}:** ${pkt(d.om)}`, f: F.bilde(B.b, { ...o, navn: [d.k], lys: [d.k] }) }];
-  const slag = velg(r, [[n < 4 ? 3 : 0, "navn"], [n < 5 ? 3 : 1, "spor"], [n > 1 && L.length > 3 ? 2 : 0, "tall"], [n > 1 ? 3 : 0, "ledd"], [n > 2 ? 2.5 : 0, "gjor"]].filter(x => x[0]));
+  const B = r.av(l.filter(x => n >= (x.n ? x.n[0] : 1) && n <= (x.n ? x.n[1] : 5))), L = B.l || (B.l = R(B.d).map(([g, k, navn, om]) => ({ n: +g, k, navn, om }))), mulig = L.filter(d => d.n <= n), nye = mulig.filter(d => d.n >= n - 1), d = r.av(nye.length > 1 ? nye : mulig), har = (m, a, b) => ` ${(m || {})[a] || ""} `.includes(` ${b} `), kryss = (a, b) => har(B.ei, a.k, b.k) || har(B.ei, b.k, a.k), kan = (y, m) => !(B.bare || {})[y.k] || B.bare[y.k] === m, andre = r.trekk(L.filter(y => y !== d && y.n <= n + 1 && !kryss(d, y)), 3), alene = andre.filter((y, i) => kan(y, "spor") && !andre.slice(0, i).some(z => kryss(y, z))), blant = L.map(y => y.k).filter(k => !har(B.uten, d.k, k)), T = kan(d, "trykk"), M = kan(d, "spor"), o = B.o || {}, los = [{ t: `**${stor1(d.navn)}:** ${pkt(d.om)}`, f: F.bilde(B.b, { ...o, navn: [d.k], lys: [d.k] }) }];
+  const slag = velg(r, [[T && n < 4 ? 3 : 0, "navn"], [M ? n < 5 ? 3 : 1 : 0, "spor"], [M && !B.utall && n > 1 && L.length > 3 && alene.length > 1 ? 2 : 0, "tall"], [T && n > 1 ? 3 : 0, "ledd"], [M && n > 2 ? 2.5 : 0, "gjor"]].filter(x => x[0]));
   if (slag === "navn") return { type: "trykk", sp: `Hvor er **${d.navn}**? Trykk på tegningen.`, bilde: B.b, svar: d.k, blant, o, losning: los };
   if (slag === "spor") return { type: "valg", sp: B.sp || "Hva heter delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: d.navn, feil: andre.map(y => y.navn), losning: los };
-  if (slag === "tall") { const p = r.bland([d, ...andre]).slice(0, 4); return { type: "par", sp: "Hvilket navn hører til hvert tall på tegningen?", fig: F.bilde(B.b, { ...o, tall: p.map(y => y.k) }), par: p.map((y, i) => [String(i + 1), y.navn]), losning: [{ t: p.map((y, i) => `**${i + 1}** er ${y.navn}.`).join(" "), f: F.bilde(B.b, { ...o, navn: p.map(y => y.k) }) }] }; }
+  if (slag === "tall") { const p = r.bland([d, ...alene]); return { type: "par", sp: "Hvilket navn hører til hvert tall på tegningen?", fig: F.bilde(B.b, { ...o, tall: p.map(y => y.k) }), par: p.map((y, i) => [String(i + 1), y.navn]), losning: [{ t: p.map((y, i) => `**${i + 1}** er ${y.navn}.`).join(" "), f: F.bilde(B.b, { ...o, navn: p.map(y => y.k) }) }] }; }
   if (slag === "ledd") return { type: "trykk", sp: `Trykk på det beskrivelsen passer til:\n\n{lilla:«${pkt(d.om)}»}`, bilde: B.b, svar: d.k, blant, o, losning: los };
-  return { type: "valg", sp: "Hva passer til delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: pkt(d.om), feil: andre.map(y => pkt(y.om)), losning: los };
+  return { type: "valg", sp: "Hva passer til delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: stor1(pkt(d.om)), feil: andre.map(y => stor1(pkt(y.om))), losning: los };
 };
 /* En ferdighet av listene over */
 const lag = ({ Q = "", P = "", B = "", K = "", Y = "", S = [], I = [], X = [], V = {}, hint = {}, rask, ...f }) => {
@@ -65,7 +67,7 @@ const lag = ({ Q = "", P = "", B = "", K = "", Y = "", S = [], I = [], X = [], V
 const rad = (l, b = 120) => `<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${l.map(([f, t]) => `<div style="width:${b}px;text-align:center">${f}${t ? `<small>${escT(t)}</small>` : ""}</div>`).join("")}</div>`;
 // Regneoppgave: svaret er et tall med enhet. rund(3.456, 1) gir 3.5, og sif(0.04567, 2) gir 0.046 (gjeldende siffer)
 const regn1 = (sp, svar, enhet, losning, mer = {}) => ({ type: "tall", sp, svar, enhet, losning, ...mer });
-const rund = (v, d = 1) => +(Math.round(+(+(+v).toPrecision(12) + "e" + d)) + "e-" + d), sif = (v, n = 2) => +v.toPrecision(n);
+const rund = (v, d = 1) => +(Math.round(+(+(+v).toPrecision(12) + "e" + d)) + "e-" + d), sif = (v, n = 2) => +(v * (1 + 1e-12)).toPrecision(n);
 /* Datasett eleven skal finne sammenhengen i selv:
    { n: [fra, til], hva: "En klasse målte …", x: ["Temperatur", "°C"], y: ["Tid", "s"], xs: [tall eller navn], ys: […], sl: slingring, vis: "tabell" | "linje" | "soyler",
      q: "grad # spørsmål # svar # galt|galt # forklaring # hint", ut: true (kan få en måling som skiller seg ut), regn: false (ingen avlesning og forskjell) } */
@@ -183,7 +185,7 @@ lag({
 2 # kull # kullkraft # svart stein av gamle planter brennes
 3 # olje # olje og gass # væske og gass som ligger i lag under havbunnen
 3 # kjerne # kjernekraft # tunge atomkjerner deles og gir varme` },
-    { b: "arealbruk", n: [2, 5], sp: "Hva er markert på tegningen?", d: `2 # elv # den frie elva # renner uten demning og er hjem for fisk
+    { b: "arealbruk", uten: { vei: "drener" }, n: [2, 5], sp: "Hva er markert på tegningen?", d: `2 # elv # den frie elva # renner uten demning og er hjem for fisk
 2 # vei # veien # deler leveområdet i to mindre biter
 3 # myr # myra # lagrer mye karbon og vann
 3 # drener # myra som er fylt igjen # er blitt til parkeringsplass og slipper ut karbon
@@ -290,7 +292,7 @@ lag({
 1 # Montreal-avtalen fra 1987
 1 # Hullet over Antarktis om våren`, hint: "Handler det om varme ut eller UV inn?" }
   ],
-  I: [{ b: "drivhus", n: [1, 4], sp: "Hva er markert på tegningen?", d: `1 # sol # sola # sender energi inn, mest som synlig lys
+  I: [{ b: "drivhus", uten: { varme: "ut" }, ei: { varme: "ut" }, n: [1, 4], sp: "Hva er markert på tegningen?", d: `1 # sol # sola # sender energi inn, mest som synlig lys
 1 # inn # sollyset inn # går gjennom lufta og varmer bakken
 2 # reflekt # det reflekterte sollyset # når ikke bakken fordi skyer og lyse flater sender det tilbake
 2 # varme # varmestrålingen fra bakken # er infrarød stråling på vei opp
@@ -644,7 +646,7 @@ lag({
 2 # Fettcellen er nesten full av fett
 2 # Vakuolen i plantecellen er full av vann`, hint: "Skal cellen ta opp noe, bære et signal eller lagre noe?" }
   ],
-  I: [{ b: "bakterie", n: [1, 4], sp: "Hvilken del av bakterien er markert?", d: `1 # dna # DNA-et # ligger som en ring uten kjerne rundt
+  I: [{ b: "bakterie", n: [1, 4], uten: { dna: "vegg", plasmid: "vegg", ribosom: "vegg" }, bare: { ribosom: "trykk" }, sp: "Hvilken del av bakterien er markert?", d: `1 # dna # DNA-et # ligger som en ring uten kjerne rundt
 2 # plasmid # plasmidet # er en liten ekstra ring som kan deles med andre
 2 # flagell # flagellen # snurrer og gjør at bakterien kan svømme
 3 # vegg # celleveggen # blir ødelagt av penicillin
@@ -753,11 +755,11 @@ lag({
 1 # 178 cm høy
 1 # blå øyne`, hint: "Kan du se det, eller må du lese DNA-et?" }
   ],
-  I: [{ b: "dna", n: [1, 3], sp: "Hvilken del av DNA-et er markert?", d: `1 # rygg # ryggraden # er bygd av sukker og fosfat
+  I: [{ b: "dna", n: [1, 3], uten: { par: "at gc", at: "par", gc: "par" }, ei: { par: "at gc" }, bare: { par: "trykk" }, sp: "Hvilken del av DNA-et er markert?", d: `1 # rygg # ryggraden # er bygd av sukker og fosfat
 2 # par # baseparet # er trinnet i stigen, og utgjør selve koden
 2 # at # A og T # sitter sammen med to bindinger
 2 # gc # G og C # sitter sammen med tre bindinger` },
-    { b: "kromosom", n: [2, 5], sp: "Hva er markert på tegningen?", d: `2 # kromatid # kromatiden # er en av to like halvdeler av et kopiert kromosom
+    { b: "kromosom", n: [2, 5], uten: { kromatid: "telomer sentromer" }, ei: { kromatid: "telomer" }, sp: "Hva er markert på tegningen?", d: `2 # kromatid # kromatiden # er en av to like halvdeler av et kopiert kromosom
 2 # sentromer # sentromeren # holder de to halvdelene sammen
 3 # telomer # telomeren # beskytter enden av kromosomet
 3 # histon # histonene # er proteiner som DNA-et er rullet rundt
@@ -774,7 +776,7 @@ lag({
 3 # Foreldrene er begge **Aa**. Hva er sannsynligheten for et barn med genene **aa**? # 25 % # 50 %|75 %|100 % # Én av fire ruter er aa. # Tell rutene. # gkrys
 3 # Hvor stor sannsynlighet er det for at **neste** barn blir aa, hvis de tre første ble det? # 25 % # 0 %|100 %|1,6 % # Barna påvirker ikke hverandre. Hver gang trekkes det på nytt. # Husker kjønnscellene hva som skjedde sist?
 4 # En baby kommer til verden med en mutasjon som ingen av foreldrene har. Hvordan er det mulig? # Den oppsto i en kjønnscelle # Den kommer fra jordmoren|Den er en dominant egenskap|Foreldrene har skjult den # Rundt 60 nye mutasjoner er vanlig, og nesten alle er uten betydning. # Når blir kjønnscellene laget?
-4 # Foreldrene er friske og bærere av en vikende sykdom. Hva viser **slektstavlen**? # Et barn kan bli syk selv om ingen av foreldrene er det # Sykdommen er dominant, for den vises hos ett av barna|Barna må få sykdommen fra bestemor|Bare gutter kan få sykdommen # Den røde ruten er barnet med sykdommen. Begge foreldrene er bærere. # Hva betyr den røde sirkelen inne i tegnet? # gtavle
+4 # Foreldrene er friske og bærere av en vikende sykdom. Hva viser **slektstavlen**? # Et barn kan bli sykt selv om ingen av foreldrene er det # Sykdommen er dominant, for den vises hos ett av barna|Barna må få sykdommen fra bestemor|Bare gutter kan få sykdommen # Den røde ruten er barnet med sykdommen. Begge foreldrene er bærere. # Hva betyr den røde sirkelen inne i tegnet? # gtavle
 4 # To bestander av samme art lever på hver sin side av et fjell. Hvorfor kan de bli ulike? # Mutasjoner og utvalg virker ulikt på hver side # Genene bytter plass over fjellet|De ene spiser DNA fra maten|De får alltid de samme mutasjonene # Etter lang tid kan de bli så ulike at de ikke får unger sammen. Da er de to arter. # Er forholdene like på begge sider?
 4 # Hva skiller en **kjønnscelle** fra en vanlig kroppscelle? # Den har bare én utgave av hvert gen # Den har ingen DNA|Den har dobbelt så mange gener|Den har bare vikende gener # Når eggcelle og sædcelle smelter sammen, blir det to igjen. # Hvor mange får barnet fra hver?
 5 # Sommerfugler på mørk bark blir spist sjeldnere hvis de er mørke. Hvorfor er det **feil** å si at de «ble mørke for å overleve»? # Mutasjonen var der før, og de mørke ble flere # Sommerfugler kan ikke bli mørke|Fuglene endret DNA-et deres|Fargen er bare miljø # Utvalget styrer hvem som får flest unger. Ingen velger mutasjonen selv. # Hva kom først?
@@ -858,12 +860,12 @@ lag({
 1 # solskadet DNA i huden
 1 # genredigerte immunceller mot kreft`, hint: "Er det en kjønnscelle eller en kroppscelle?" }
   ],
-  I: [{ b: "crispr", n: [1, 5], sp: "Hva er markert på tegningen?", d: `1 # cas9 # Cas9 # er proteinet som klipper
+  I: [{ b: "crispr", n: [1, 5], uten: { cas9: "guide kutt", guide: "cas9", kutt: "cas9 guide" }, ei: { cas9: "kutt" }, sp: "Hva er markert på tegningen?", d: `1 # cas9 # Cas9 # er proteinet som klipper
 2 # guide # guide-RNA-et # finner stedet der det skal klippes
 1 # kutt # kuttet # er stedet der DNA-et er delt
 3 # av # genet som er slått av # er resultatet når cellen reparerer unøyaktig
 3 # ny # den nye biten # er satt inn der kuttet var` },
-    { b: "plasmid", n: [1, 5], sp: "Hva er markert på tegningen?", d: `1 # plasmid # plasmidet # er en liten DNA-ring fra en bakterie
+    { b: "plasmid", n: [1, 5], uten: { ender: "gen" }, ei: { ender: "gen" }, sp: "Hva er markert på tegningen?", d: `1 # plasmid # plasmidet # er en liten DNA-ring fra en bakterie
 1 # bakterie # bakterien # leser genet og formerer seg fort
 3 # saks # restriksjonsenzymet # klipper DNA-et på et bestemt sted
 3 # gen # genet for insulin # kommer fra et menneske
@@ -960,12 +962,12 @@ lag({
 2 # plast og giftstoffer havner i sjøfugl
 2 # sur nedbør når et vassdrag`, hint: "Forsvinner plassen, kommer det en ny art eller slippes det ut noe?" }
   ],
-  I: [{ b: "artstre", n: [1, 4], sp: "Hva er markert på tegningen?", d: `1 # naalevende # artene i dag # er ytterst på greinene
+  I: [{ b: "artstre", n: [1, 4], bare: { grein: "spor", stamfar: "spor" }, sp: "Hva er markert på tegningen?", d: `1 # naalevende # artene i dag # er ytterst på greinene
 2 # grein # greina # viser en utviklingslinje over tid
 2 # stamfar # den felles stamfaren # er der to grener møtes
 3 # bein # utviklingen av fire bein # deles av alle artene videre på denne greina
 3 # fjaer # utviklingen av fjær # skjedde bare på greina som fører til fuglene` },
-    { b: "artsdanning", n: [2, 5], sp: "Hva er markert på tegningen?", d: `2 # en # den opprinnelige bestanden # utveksler gener fritt med hverandre
+    { b: "artsdanning", n: [2, 5], utall: true, sp: "Hva er markert på tegningen?", d: `2 # en # den opprinnelige bestanden # utveksler gener fritt med hverandre
 2 # skille # havet som skiller dem # hindrer at de får unger sammen
 3 # ulike # de ulike forholdene # gir ulikt naturlig utvalg
 3 # to # de to nye artene # kan ikke lenger få fruktbart avkom sammen` },
@@ -1014,7 +1016,7 @@ lag({
   forklar: () => [
     { t: "Et **dilemma** er en sak der du må velge mellom to ting du gjerne ville hatt begge av. Vi trenger strøm, metaller, mat og steder å bo. Vi trenger også myr, villaks og beiteland. Når noe må vike, finnes det sjelden ett riktig svar, men det finnes gode og dårlige begrunnelser." },
     { t: "Først: skill **fakta** fra **verdier**. «Oppdrettslaks krysses med villaks i mange elver» kan måles. «Villaksen er viktigere enn arbeidsplassene» er en verdi. Diskusjonen går ofte i stå fordi folk krangler om det ene når de er uenige om det andre.", f: FIG.uulempe() },
-    { t: "**Laks:** Norge er størst i verden på oppdrett av laks. Det gir store inntekter og arbeid langs hele kysten. Samtidig er villaksen *nær truet*. Forskerne peker på lakselus, rømt laks, sykdom og klima. I 2024 kom det bare rundt 323 000 laks inn mot kysten, det laveste som er registrert. I 2026 fant forskere spor av rømt oppdrettslaks i to av tre undersøkte bestander." },
+    { t: "**Laks:** Norge er størst i verden på oppdrett av laks. Det gir store inntekter og arbeid langs hele kysten. Samtidig er villaksen *nær truet* (rødlista 2021). Forskerne peker på lakselus, rømt laks, sykdom og klima. I 2024 kom det bare rundt 323 000 villaks inn mot kysten, det laveste som er registrert. I 2025 var tallet rundt 456 000, som fortsatt er lite. I 2026 fant forskere spor av rømt oppdrettslaks i to av tre undersøkte bestander." },
     { t: "Hva kan gjøres? Færre fisk i merdene, lukkede anlegg, bedre stengsler, steril laks, eller strengere regler. Alt har en pris: dyrere fisk, mer strøm, usikker teknologi eller færre jobber. Legg merke til at spørsmålet ikke er *ja eller nei*, men *hvor mye* og *hvordan*." },
     { t: "**Vindkraft på Fosen:** 151 turbiner ble bygget i et område der samer har hatt vinterbeite til rein. Høyesterett sa i 2021 at tillatelsene brøt retten til å utøve egen kultur. Turbinene står, og partene ble senere enige om erstatning og andre tiltak. Saken viser at også *lover og rettigheter* er med i regnskapet." },
     { t: "**Klima mot natur:** En vindpark kan gi lavere utslipp i verden, men skader natur der den står. En gruve i fjellet kan gi metaller til batterier, men avfallet må legges et sted. Da må vi spørre: *Finnes det et sted der skaden er mindre? Kan vi bruke tingene lenger, så vi trenger færre gruver?*", f: F.bilde("sirkeloko", { utforsk: true }) },
@@ -1110,7 +1112,7 @@ lag({
   ],
   rask: `Hva er «naturen har egenverdi»? # en verdi # et mål|et tall|et faktum
 Er villaksen på rødlista i Norge? # ja, som nær truet # nei|ja, som utdødd|bare i Sverige
-Hvilken art truer villaksen? # lakselus # hoppekrepsen raudåte|sild|torsk
+Hvilken parasitt kan skade villaksen? # lakselus # flått|hodelus|skabbmidd
 Hva er en konsekvensutredning? # undersøkelse før bygging # en rettssak|en byggeplan|en klage`
 });
 
@@ -1177,7 +1179,7 @@ lag({
 3 # varvinter # vårvinteren (giđđadálvi) # er når flokken ofte flytter på skare som bærer
 3 # hostvinter # høstvinteren (čakčadálvi) # er når den første snøen legger seg` },
     { b: "naturvern", n: [2, 4], sp: "Hva er markert på tegningen?", d: `2 # rein # villreinen # trenger store områder uten forstyrrelse
-2 # park # nasjonalparken # er vernet, men kan brukes med regler
+2 # park # skiltet for nasjonalparken # viser at området er vernet, men kan brukes med regler
 2 # myr # myra # lagrer karbon og vann
 3 # sti # stien # samler ferdselen slik at resten får være i fred
 3 # insekt # blomsterenga # gir mat til insektene som bestøver` }],

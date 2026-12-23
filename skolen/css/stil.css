@@ -291,7 +291,7 @@ math:has(mfrac){margin-block:3px}
 /* Felles figurer: kode, regneark, samtale og ark */
 .mono.merktekst.setn{white-space:normal}.mono :is(.merko,.rekkek),.mono.merktekst:not(.setn){font-family:ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;text-align:left}
 .fkode{display:inline-block;max-width:100%;text-align:left;background:#1d1a2f;color:#f4f1ff;border-radius:calc(12px*var(--rk));overflow:hidden;font:600 16px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
-.fk-inn,.fk-ut{padding:10px 16px;overflow-x:auto}.fkode .gul{background:#5a4bd1;border-radius:5px;margin:0 -7px;padding:0 7px}
+.fk-inn,.fk-ut{padding:10px 16px;overflow-x:auto}@media(max-width:480px){.fkode{font-size:14.5px}.fk-inn,.fk-ut{padding:10px 12px}}.fkode .gul{background:#5a4bd1;border-radius:5px;margin:0 -7px;padding:0 7px}
 .fk-ut{background:#2d294a;border-top:2px solid #6b6490}.fk-ut small{display:block;font:700 13px/1.4 system-ui,sans-serif;color:#c5bde0}
 .fark th{background:var(--felt);color:var(--svak);font-weight:700;text-align:center;min-width:34px}.fark td{text-align:left;white-space:nowrap}.fark td.tl{text-align:right}.fark td.gul{outline:3px solid var(--gronn);outline-offset:-3px;font-weight:var(--fet)}
 .fchat{display:flex;flex-direction:column;gap:8px;max-width:460px;margin:0 auto;text-align:left}.fc{align-self:flex-start;max-width:86%}.fc.h{align-self:flex-end;text-align:right}

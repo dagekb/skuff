@@ -3,7 +3,7 @@
 /* ---------- Hjelpere (de samme øverst i fysikk-12.js, fysikk-12b.js og fysikk-12c.js, for hver fil lastes for seg) ---------- */
 const R = String.raw, { sin, cos, tan, sqrt, PI, abs, max, min, floor, round, log10, ceil } = Math, g0 = 9.81, gr = v => v * PI / 180;
 // Gjeldende siffer: sif gir tallet, sg teksten med nuller til slutt («2,0»), mt med enhet i vanlig tekst, mf i formler, tp med tierpotens i formler
-const sif = (x, n = 2) => x ? +x.toPrecision(n) : 0, sg = (x, n = 2) => x ? tall(sif(x, n), max(0, n - 1 - floor(log10(abs(sif(x, n))) + 1e-9))) : "0";
+const sif = (x, n = 2) => x ? +(x * (1 + 1e-12)).toPrecision(n) : 0, sg = (x, n = 2) => x ? tall(sif(x, n), max(0, n - 1 - floor(log10(abs(sif(x, n))) + 1e-9))) : "0";
 const rd1 = (x, d = 1) => Math.round((x + Number.EPSILON) * 10 ** d) / 10 ** d;
 const mt = (x, e, n = 2) => sg(x, n) + "\u00a0" + e, mf = (x, e, n = 2) => sg(x, n) + "\\,\\text{" + e + "}";
 const tp = (x, n = 2) => { let e = floor(log10(abs(x)) + 1e-12), m = sif(x / 10 ** e, n); if (abs(m) >= 10) { m /= 10; e++; } return sg(m, n) + "\\cdot 10^{" + e + "}"; };

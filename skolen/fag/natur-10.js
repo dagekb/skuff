@@ -44,14 +44,16 @@ const sorter = (l, n, r) => {
   return { type: "sorter", sp: x.sp, kurver: x.k, ting: r.bland(ut).map(t => [t[0], t[1]]), hint: x.hint, losning: x.k.map((k, i) => `**${k}:** ${ut.filter(t => t[1] === i).map(t => t[0]).join(" · ")}`).join("\n") + ut.filter(t => t[2]).slice(0, 2).map(t => "\n" + t[2]).join("") };
 };
 // Oppgaver til en tegning: trykk på delen, delen med spørsmålstegn, eller tallene på tegningen
+// uten: { trakt: "rest" } = resten teller ikke som en egen del når trakten skal trykkes på (den ligger oppå). ei: { trakt: "rest" } = de to er aldri gale svar for hverandre (merkene kan forveksles)
+// bare: { uv: "trykk" } = merket ligger ikke tydelig på delen, så den brukes bare til å trykke på («spor»: bare med spørsmålstegn, fordi flere steder på tegningen er riktige). utall: tegningen har egne tall, så den får ikke flere
 const bildeQ = (l, n, r) => {
-  const B = r.av(l.filter(x => n >= (x.n ? x.n[0] : 1) && n <= (x.n ? x.n[1] : 5))), L = B.l || (B.l = R(B.d).map(([g, k, navn, om]) => ({ n: +g, k, navn, om }))), mulig = L.filter(d => d.n <= n), nye = mulig.filter(d => d.n >= n - 1), d = r.av(nye.length > 1 ? nye : mulig), andre = r.trekk(L.filter(y => y !== d && y.n <= n + 1), 3), blant = L.map(y => y.k), o = B.o || {}, los = [{ t: `**${stor1(d.navn)}:** ${pkt(d.om)}`, f: F.bilde(B.b, { ...o, navn: [d.k], lys: [d.k] }) }];
-  const slag = velg(r, [[n < 4 ? 3 : 0, "navn"], [n < 5 ? 3 : 1, "spor"], [n > 1 && L.length > 3 ? 2 : 0, "tall"], [n > 1 ? 3 : 0, "ledd"], [n > 2 ? 2.5 : 0, "gjor"]].filter(x => x[0]));
+  const B = r.av(l.filter(x => n >= (x.n ? x.n[0] : 1) && n <= (x.n ? x.n[1] : 5))), L = B.l || (B.l = R(B.d).map(([g, k, navn, om]) => ({ n: +g, k, navn, om }))), mulig = L.filter(d => d.n <= n), nye = mulig.filter(d => d.n >= n - 1), d = r.av(nye.length > 1 ? nye : mulig), har = (m, a, b) => ` ${(m || {})[a] || ""} `.includes(` ${b} `), kryss = (a, b) => har(B.ei, a.k, b.k) || har(B.ei, b.k, a.k), kan = (y, m) => !(B.bare || {})[y.k] || B.bare[y.k] === m, andre = r.trekk(L.filter(y => y !== d && y.n <= n + 1 && !kryss(d, y)), 3), alene = andre.filter((y, i) => kan(y, "spor") && !andre.slice(0, i).some(z => kryss(y, z))), blant = L.map(y => y.k).filter(k => !har(B.uten, d.k, k)), T = kan(d, "trykk"), M = kan(d, "spor"), o = B.o || {}, los = [{ t: `**${stor1(d.navn)}:** ${pkt(d.om)}`, f: F.bilde(B.b, { ...o, navn: [d.k], lys: [d.k] }) }];
+  const slag = velg(r, [[T && n < 4 ? 3 : 0, "navn"], [M ? n < 5 ? 3 : 1 : 0, "spor"], [M && !B.utall && n > 1 && L.length > 3 && alene.length > 1 ? 2 : 0, "tall"], [T && n > 1 ? 3 : 0, "ledd"], [M && n > 2 ? 2.5 : 0, "gjor"]].filter(x => x[0]));
   if (slag === "navn") return { type: "trykk", sp: `Hvor er **${d.navn}**? Trykk på tegningen.`, bilde: B.b, svar: d.k, blant, o, losning: los };
   if (slag === "spor") return { type: "valg", sp: B.sp || "Hva heter delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: d.navn, feil: andre.map(y => y.navn), losning: los };
-  if (slag === "tall") { const p = r.bland([d, ...andre]).slice(0, 4); return { type: "par", sp: "Hvilket navn hører til hvert tall på tegningen?", fig: F.bilde(B.b, { ...o, tall: p.map(y => y.k) }), par: p.map((y, i) => [String(i + 1), y.navn]), losning: [{ t: p.map((y, i) => `**${i + 1}** er ${y.navn}.`).join(" "), f: F.bilde(B.b, { ...o, navn: p.map(y => y.k) }) }] }; }
+  if (slag === "tall") { const p = r.bland([d, ...alene]); return { type: "par", sp: "Hvilket navn hører til hvert tall på tegningen?", fig: F.bilde(B.b, { ...o, tall: p.map(y => y.k) }), par: p.map((y, i) => [String(i + 1), y.navn]), losning: [{ t: p.map((y, i) => `**${i + 1}** er ${y.navn}.`).join(" "), f: F.bilde(B.b, { ...o, navn: p.map(y => y.k) }) }] }; }
   if (slag === "ledd") return { type: "trykk", sp: `Trykk på det beskrivelsen passer til:\n\n{lilla:«${pkt(d.om)}»}`, bilde: B.b, svar: d.k, blant, o, losning: los };
-  return { type: "valg", sp: "Hva passer til delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: pkt(d.om), feil: andre.map(y => pkt(y.om)), losning: los };
+  return { type: "valg", sp: "Hva passer til delen med spørsmålstegnet?", fig: F.bilde(B.b, { ...o, spor: d.k }), svar: stor1(pkt(d.om)), feil: andre.map(y => stor1(pkt(y.om))), losning: los };
 };
 /* En ferdighet av listene over */
 const lag = ({ Q = "", P = "", B = "", K = "", Y = "", S = [], I = [], X = [], V = {}, hint = {}, rask, ...f }) => {
@@ -65,7 +67,7 @@ const lag = ({ Q = "", P = "", B = "", K = "", Y = "", S = [], I = [], X = [], V
 const rad = (l, b = 120) => `<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${l.map(([f, t]) => `<div style="width:${b}px;text-align:center">${f}${t ? `<small>${escT(t)}</small>` : ""}</div>`).join("")}</div>`;
 // Regneoppgave: svaret er et tall med enhet. rund(3.456, 1) gir 3.5, og sif(0.04567, 2) gir 0.046 (gjeldende siffer)
 const regn1 = (sp, svar, enhet, losning, mer = {}) => ({ type: "tall", sp, svar, enhet, losning, ...mer });
-const rund = (v, d = 1) => +(Math.round(+(+(+v).toPrecision(12) + "e" + d)) + "e-" + d), sif = (v, n = 2) => +v.toPrecision(n);
+const rund = (v, d = 1) => +(Math.round(+(+(+v).toPrecision(12) + "e" + d)) + "e-" + d), sif = (v, n = 2) => +(v * (1 + 1e-12)).toPrecision(n);
 /* Datasett eleven skal finne sammenhengen i selv:
    { n: [fra, til], hva: "En klasse målte …", x: ["Temperatur", "°C"], y: ["Tid", "s"], xs: [tall eller navn], ys: […], sl: slingring, vis: "tabell" | "linje" | "soyler",
      q: "grad # spørsmål # svar # galt|galt # forklaring # hint", ut: true (kan få en måling som skiller seg ut), regn: false (ingen avlesning og forskjell) } */
@@ -456,7 +458,7 @@ lag({
   forklar: () => [
     { t: "I 2025 fikk et spedbarn med en sjelden sykdom en genbehandling som var laget for akkurat det ene barnet. Dypt nede i isen på Sydpolen fanger et teleskop partikler fra fjerne galakser. Vaksiner mot livmorhalskreft gjør nå at unge kvinner nesten ikke får sykdommen lenger. Hvordan blir slike funn til?" },
     { t: "Forskning går i **ring**, ikke i en rett linje. Et funn blir gransket av andre eksperter før det blir publisert. Det kalles **fagfellevurdering**. Så prøver andre å gjenta det. Holder det stand, blir det en del av det vi vet. Gjør det ikke det, må vi tenke på nytt.", f: FIG.fsirkel() },
-    { t: "Nesten alt gjøres sammen. IceCube-observatoriet på Sydpolen har hundrevis av forskere fra mange land. De fikk **Nobelprisen i fysikk 2026** for å ha funnet svært energirike nøytrinoer, partikler som flyr gjennom nesten alt. Også romteleskoper er et felles arbeid for tusenvis av mennesker. Trykk på delene.", f: F.bilde("romteleskop", { utforsk: true }) },
+    { t: "Nesten alt gjøres sammen. IceCube-observatoriet på Sydpolen har hundrevis av forskere fra mange land. De har funnet svært energirike nøytrinoer, partikler som flyr gjennom nesten alt. Lederen fikk **Nobelprisen i fysikk 2026** for arbeidet. Også romteleskoper er et felles arbeid for tusenvis av mennesker. Trykk på delene.", f: F.bilde("romteleskop", { utforsk: true }) },
     { t: "Ny kunnskap bygger på gammel, også på ting som virket ubrukelige. Forskere fant på 2000-tallet et forsvar hos **bakterier** som klipper i DNA fra virus. Det ble til genverktøyet **CRISPR**, som fikk Nobelprisen i kjemi i 2020. Ingen visste på forhånd at bakterieforskning skulle bli til medisin.", f: F.bilde("crispr", { navn: true }) },
     { t: "**Tvil er en styrke.** Forskere leter etter feil i hverandres arbeid. Det betyr ikke at alt er like usikkert. Forskjellen er *hvor mange som har testet det*: at jorda går rundt sola, er prøvd tusenvis av ganger. Et ferskt funn fra ett laboratorium er et spennende spørsmål, ikke et svar." },
     { t: "**Kunstig intelligens** er blitt et verktøy. Nobelprisen i kjemi 2024 gikk blant annet til forskerne bak AlphaFold, et program som forutsier hvordan proteiner folder seg. Datamaskinen foreslår, men mennesker må fortsatt måle om forslaget stemmer, og stå for det som blir publisert." },
@@ -520,7 +522,7 @@ lag({
 3 # I 2020-årene er **CRISPR** blitt brukt til å behandle en alvorlig blodsykdom. Hvor kom verktøyet fra? # forsvaret til bakterier mot virus # et stoff i saltvann som ble oppfunnet|en tilfeldig feil i en datamaskin|genene til mennesker som aldri er syke # Bakterier lagrer biter av virus-DNA og klipper dem opp når viruset kommer igjen. # Hvem har kjempet mot virus lengst?
 3 # Hva er **grunnforskning**? # å søke kunnskap uten å vite hva den skal brukes til # å forske på jord, stein, grunnvann og berggrunn|å prøve ut et ferdig produkt på kunder i butikken|å samle inn tall uten å tolke dem # Laseren og CRISPR bygger på forskning som ingen visste nytten av da den ble gjort. # Kan man alltid vite nytten på forhånd?
 3 # Nobelprisen i kjemi 2024 gikk blant annet til forskerne bak et program som forutsier hvordan proteiner folder seg. Hvorfor må forskere fortsatt måle? # Programmet kan foreslå noe som ikke stemmer # Målinger er alltid billigere enn data|Proteiner finnes ikke utenfor datamaskinen|Programmet er bare laget for skolen # KI er raskt og ofte riktig, men det er virkeligheten som avgjør. # Hva skjer hvis forslaget aldri blir kontrollert?
-3 # IceCube på Sydpolen fikk Nobelprisen i fysikk 2026. Hva leter anlegget etter? # nøytrinoer fra fjerne steder i verdensrommet # gammelt vann med spor av liv fra istiden|nye øyer og fjell som er skjult under isen|bakterier fra andre planeter # Nøytrinoer treffer nesten aldri noe. Derfor trengs en kubikkilometer is som felle. # Hvilken partikkel går tvers gjennom jorda?
+3 # Lederen av IceCube på Sydpolen fikk Nobelprisen i fysikk 2026. Hva leter anlegget etter? # nøytrinoer fra fjerne steder i verdensrommet # gammelt vann med spor av liv fra istiden|nye øyer og fjell som er skjult under isen|bakterier fra andre planeter # Nøytrinoer treffer nesten aldri noe. Derfor trengs en kubikkilometer is som felle. # Hvilken partikkel går tvers gjennom jorda?
 3 # En forsker finner noe som motsier det alle tror. Hva er mest fornuftig av kollegene? # be om metoden og prøve å gjenta det # tie om det for å unngå bråk|godta det med en gang fordi det er nytt|slå fast at vedkommende lyver # Nye funn er som oftest feil, men av og til endrer de alt. Bare gjentakelse avgjør. # Hvordan finner man ut om det er riktig?
 4 # Hvorfor tok det over 30 år fra man forsto at et virus kunne gi livmorhalskreft til nesten ingen vaksinerte fikk den? # Både testingen av vaksinen og sykdommen selv tar lang tid # Forskerne hadde glemt funnet i mellomtiden|Viruset forsvant av seg selv etter hvert|Vaksinen ble bare gitt til dem som var syke # Trygghet krever mange steg, og kreft bruker lang tid på å utvikle seg. # Hvor mange ledd er det fra en idé til et resultat i befolkningen?
 4 # En artikkel er lagt ut som **forhåndspublisering**. Hva er riktig å si om den? # Den er ikke vurdert av fagfeller ennå # Den er vurdert av fagfeller og godkjent|Den er bevist, men ikke trykt|Den handler alltid om framtida # Foreløpige funn kan være riktige. De bør bare omtales som foreløpige. # Hvem har ikke sett på den ennå?
@@ -631,9 +633,9 @@ lag({
 2 # Kan hamres ut til tynne plater
 2 # Har en blank overflate og leder varme godt`, hint: "Tenk på hva som sitter fast, og hva som kan flytte seg." }
   ],
-  I: [{ b: "periodedeler", n: [1, 3], sp: "Hva er markert med spørsmålstegnet?", d: `1 # gruppe # en gruppe # en loddrett rad der alle har like mange ytterelektroner
-1 # periode # en periode # en vannrett rad der alle har like mange skall
-1 # metaller # metallene # stoffer til venstre som leder strøm og gir fra seg elektroner
+  I: [{ b: "periodedeler", n: [1, 3], sp: "Hva er markert med spørsmålstegnet?", uten: { gruppe: "periode", periode: "gruppe", metaller: "gruppe periode", ikke: "gruppe periode", halv: "gruppe periode" }, ei: { gruppe: "ikke", periode: "metaller" }, d: `1 # gruppe # gruppe 1 # den loddrette raden til venstre, der alle har ett ytterelektron
+1 # periode # periode 4 # den fjerde vannrette raden ovenfra, der alle har fire skall
+1 # metaller # metallene # stoffer til venstre og i midten som leder strøm og gir fra seg elektroner
 2 # ikke # ikke-metallene # stoffer til høyre som ofte tar opp eller deler elektroner
 2 # halv # halvmetallene # stoffer på grensen, som silisium i databrikker` },
     { b: "ion", n: [2, 5], sp: "Hva er markert med spørsmålstegnet?", d: `2 # na # natriumatomet # har ett elektron i ytterste skall
@@ -781,7 +783,7 @@ lag({
   I: [{ b: "branntrekant", n: [1, 3], sp: "Hva i branntrekanten er markert?", d: `1 # varme # varme # må være høy nok til å starte reaksjonen
 1 # oksygen # oksygen # kommer vanligvis fra lufta og reagerer med stoffet
 1 # brensel # brennbart stoff # det som brenner, som ved, gass eller papir` },
-    { b: "forbrenning", n: [2, 5], sp: "Hva er markert med spørsmålstegnet?", d: `2 # oksygen # oksygen # går inn i flammen fra lufta rundt
+    { b: "forbrenning", uten: { veke: "flamme smelte" }, ei: { veke: "flamme smelte", smelte: "flamme" }, n: [2, 5], sp: "Hva er markert med spørsmålstegnet?", d: `2 # oksygen # oksygen # går inn i flammen fra lufta rundt
 2 # co2 # karbondioksid # et produkt som stiger opp fra flammen
 3 # vann # vanndamp # et produkt av hydrogenet i stearinen
 3 # veke # veken # trekker smeltet stearin opp til flammen

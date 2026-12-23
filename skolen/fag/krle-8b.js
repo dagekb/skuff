@@ -108,7 +108,7 @@ const kropp8 = (x, y, b, h, f) => st(`M${x - b / 2} ${y + h}V${y + b / 2}Q${x - 
 const folk8 = (x, y, f, hud, har, h = 34) => kropp8(x, y + 6, 17, h, f) + hode8(x, y, hud, har);
 const bak8 = (x, y, f, har, h = 30) => kropp8(x, y + 6, 18, h, f) + kr(x, y, 7.5, har, "#00000033", .8);
 bilde("krle8-tretider", {
-  navn: "En norsk kirke i tre tider", b: 390, h: 262, bunn: "",
+  navn: "En norsk kirke i tre tider", b: 390, h: 262, bunn: "varm",
   deler: {
     middelalder: ["cirka 1250", [68, 222], [68, 247, "middle"], "Kirken er katolsk. Presten ber på latin, vendt mot alteret. Folk står på gulvet og ser på bildene på veggene."],
     tidlig: ["cirka 1750", [195, 222], [195, 247, "middle"], "Kirken er luthersk. Preken og salmer er på dansk. Folk sitter på benker, og presten sjekker hva de kan om troen."],
