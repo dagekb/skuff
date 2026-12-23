@@ -74,7 +74,7 @@ function gaard() {
 function tegn() {
   stil(); const lek = STIL === "lek", h = $("#sk-tilbake"); h.hidden = STIL === "ren"; document.body.dataset.stil = STIL;
   const antB = BOKER_.length, tem = FERDIGHETER.length;
-  app.innerHTML = `<header class="skh"><div><h1>Skolen</h1><p>${lek ? "Øv, les og skriv i alle fagene." : "Alle fagene fra førskole til VG3. Øv på nettet, les i lærebøkene, eller skriv dem ut."}</p></div>${lek ? `<div id="sk-gaard"></div>` : ""}</header>
+  app.innerHTML = `<header class="skh"><div><h1>Skolen</h1><p>${lek ? "Øv, les og skriv i alle fagene." : "Alle fagene fra førskole til VG3. " + (antB ? "Øv på nettet, les i lærebøkene, eller skriv dem ut." : "Få alt forklart steg for steg, og øv til du kan det.")}</p></div>${lek ? `<div id="sk-gaard"></div>` : ""}</header>
     ${dagen()}${steder()}
     <section class="velg"><h2 id="velg-t">${elev() ? "Fagene" : "Hvilket trinn går du på?"}</h2>${linjal()}</section>
     <label class="sksok"><span class="skjult">Søk i alle fagene</span><input id="sk-sok" type="search" autocomplete="off" placeholder="Søk i alle fag: ${lek ? "dyr, klokka, rim" : "brøk, celle, klima"} …" value="${escT(sok)}"></label>
