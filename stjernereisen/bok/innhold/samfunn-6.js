@@ -84,7 +84,6 @@ const RUTE = {
 // Brikker under hverandre, uten piler
 const brikker = (l, farger) => F.flyt(l, { farger, d: -1 }).replace(/<i aria-hidden="true">↓<\/i>/g, "");
 const ORDLISTA = {
-  allianse: "En avtale mellom to eller flere om å hjelpe hverandre.",
   angrerett: "Retten til å sende tilbake noe du har kjøpt på nett og få pengene igjen. Vanligvis 14 dager.",
   anonym: "Når ingen får vite hvem du er.",
   antisemittisme: "Hat og fordommer mot jøder.",
