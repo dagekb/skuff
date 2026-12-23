@@ -43,7 +43,7 @@ return [
 ], oppg: [
   O(1, "Se på bildet med Jonas i midten. a) Finn to ting du kunne sett eller hørt med en gang. b) Finn to ting du bare får vite hvis du blir kjent.", "For eksempel: a) At Jonas snakker dialekt fra Østfold og fort blir sjenert. b) At Jonas vil bli los, er redd for veps, kan elvene eller har en farmor fra Danmark."),
   O(2, "Er dette noe du **ser** eller noe du **gjetter**? a) Amina sitter alene i dag. b) Amina vil sitte alene. c) Den nye eleven sier lite. d) Den nye eleven liker oss ikke.", "a) Ser. b) Gjetter. c) Ser. d) Gjetter."),
-  O(3, "Klassen skal lage invitasjoner til en bursdag. Tre på laget får ikke. Skriv hva **du** kunne sagt til den som skal ha bursdag, uten å være sint.", "For eksempel: «Jeg gleder meg til bursdagen din. Jeg så at tre på laget ikke er bedt. De blir nok lei seg. Kan vi finne på noe så alle er med?»", { linjer: 3 }),
+  O(3, "En på laget deler ut invitasjoner til bursdagen sin. Tre på laget får ingen. Skriv hva **du** kunne sagt til den som skal ha bursdag, uten å være sint.", "For eksempel: «Jeg gleder meg til bursdagen din. Jeg så at tre på laget ikke er bedt. De blir nok lei seg. Kan vi finne på noe så alle er med?»", { linjer: 3 }),
   O(4, "Jonas gjorde noe galt, og Jonas hadde det vondt. Kan begge deler være sant samtidig? Forklar.", "For eksempel: Ja. Det var galt å stoppe stikka når andre ventet. Men grunnen var at Jonas var ensom. Vi kan forstå hvorfor noen gjør noe, uten å synes at det var riktig.", { linjer: 4 }),
   O(5, "En skole vil kle seg likt, alle i blå genser, så ingen blir ertet for klærne sine. Hva kan bli bedre? Hva kan bli borte? Hva mener du?", "Her finnes det ikke ett riktig svar. Bedre: Ingen trenger å tenke på dyre klær. Borte: Klær kan vise hvem du er, for eksempel en kofte eller en drakt fra et lag. Et godt svar har grunner for begge sider.", { linjer: 5 })
 ] },
@@ -100,7 +100,7 @@ return [
   O(1, "a) Hva er et fosterhjem? b) Hvorfor har Rjukan ikke sol om vinteren?", "a) En familie der barn bor når de ikke kan bo hjemme. b) Sola står lavt, og fjellet i sør skygger for den."),
   O(2, "Se på bildet av solspeilet. Følg lyset med fingeren, og skriv veien det går. Begynn med sola.", "Fra sola, over fjellet i sør, til speilet på fjellet i nord og ned til torget."),
   O(3, "Et brev fra skolen begynner slik: «Kjære mor og far. Hjelp barnet deres med å pakke sekken hjemme.» Skriv det om, så det passer for alle familiene du har lest om.", "For eksempel: «Hei, alle hjemme hos elevene våre. Hjelp gjerne til med å pakke sekken.»", { linjer: 2 }),
-  O(4, "Les de tolv runene med runetavla. Hva tror du siste ord kan bli? Skriv minst to forslag, og forklar hvorfor de passer.", "Det står: Alle skal bli h… Forslag kan være «hjulpet», «hentet», «hilst på» eller noe annet som begynner på h. Svaret kommer i kapittel 7.", { linjer: 3 }),
+  O(4, "Les de tolv runene med runetavla. Hva tror du siste ord kan bli? Skriv minst to forslag, og forklar hvorfor de passer.", "Her finnes det ikke ett riktig svar ennå. Den siste runen du har, er den første i ordet, så forslagene dine må begynne med den lyden. De må også passe sammen med de tre ordene foran. Hele svaret kommer i kapittel 7.", { linjer: 3 }),
   O(5, "Solspeilet kostet omtrent fem millioner kroner. Noen syntes at det var bortkastet. Andre elsker det. Skriv ett argument for hver side. Hva synes du?", "Her finnes det ikke ett riktig svar. Mot: Pengene kunne gått til skole eller veier. For: Folk blir glade, møtes på torget og får besøk av turister.", { linjer: 5 })
 ] }
   ],

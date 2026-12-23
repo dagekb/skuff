@@ -125,24 +125,24 @@ Una gives him her scarf. Mira makes tea with honey. Tone brings him a banana, be
       { regel: "Spør: {en:What do you want to be when you grow up?} (Hva vil du bli når du blir stor?)\n\nSvar: {en:I want to be **a** pilot, because I like flying.}", navn: "Drømmen din" },
       { les: "Under the city", av: "Layla har intervjuet pappaen sin", tekst: `**Layla:** {en:What's your job?}
 
-**Uncle Karim:** {en:I'm a train driver on the London Underground.}
+**Dad:** {en:I'm a train driver on the London Underground.}
 
 **Layla:** {en:Is it dark down there?}
 
-**Uncle Karim:** {en:Yes, but I have good lights. And there are mice! They live between the rails, and they are very quick.}
+**Dad:** {en:Yes, but I have good lights. And there are mice! They live between the rails, and they are very quick.}
 
 **Layla:** {en:What do you do all day?}
 
-**Uncle Karim:** {en:I stop, I open the doors, I say “Mind the gap”, I close the doors, and I drive on. I do it hundreds of times.}
+**Dad:** {en:I stop, I open the doors, I say “Mind the gap”, I close the doors, and I drive on. I do it hundreds of times.}
 
 **Layla:** {en:Isn't that boring?}
 
-**Uncle Karim:** {en:No. People wave at me. Children always wave. I wave back. That's the best part of the job.}`, f: V.ordhjelp("the Underground;T-banen i London|rails;skinner|quick;rask|mind the gap;pass på åpningen mellom toget og perrongen|boring;kjedelig|wave;vinke") },
+**Dad:** {en:No. People wave at me. Children always wave. I wave back. That's the best part of the job.}`, f: V.ordhjelp("the Underground;T-banen i London|rails;skinner|quick;rask|mind the gap;pass på åpningen mellom toget og perrongen|boring;kjedelig|wave;vinke") },
       { gjor: "Lag tre gåter om yrker. Den ene setningen skal være vanskelig, den neste lettere, og den siste veldig lett: {en:I wear a white hat. I work with hot things. I make your bread. Who am I?}\n\nLes én setning om gangen. Den som gjetter først, får lage neste gåte.", navn: "Who am I?" }
     ], oppg: [
       O(1, "Hva heter den som gjør det?", fyll(["A person who sings is a ____________.", "A person who paints is a ____________.", "A person who drives is a ____________.", "A person who dances is a ____________."]), "a) {en:singer} b) {en:painter} c) {en:driver} d) {en:dancer} (Slutter verbet på e, setter du bare til r.)"),
       Par(2, "Hvem trenger hva? Trekk strek.", "A hairdresser;scissors|A builder;bricks|A pilot;a plane|A farmer;a tractor|A teacher;a whiteboard", { h: "en" }),
-      O(2, "Les intervjuet med {en:Uncle Karim}. Svar på engelsk.\n\na) {en:Where does he work?}\n\nb) {en:Which animals live there?}\n\nc) {en:What is the best part of the job?}", "", "a) {en:He works on the London Underground.} b) {en:Mice.} c) {en:People wave at him, and he waves back.}", { linjer: 3 }),
+      O(2, "Les intervjuet {en:Under the city}. Svar på engelsk.\n\na) {en:Where does Layla's dad work?}\n\nb) {en:Which animals live there?}\n\nc) {en:What is the best part of the job?}", "", "a) {en:He works on the London Underground.} b) {en:Mice.} c) {en:People wave at him, and he waves back.}", { linjer: 3 }),
       Lytt(3, "Gåter! Hvem snakker? Skriv yrket på engelsk eller norsk.", "{en:One. I work outside. I get up early. I have cows, and they get up early too.} … {en:Two. I wear a big helmet. I drive a red car, and it's very loud. I'm not afraid of smoke.} … {en:Three. My patients never say thank you. They say “woof”.}", fyll(["______________", "______________", "______________"]), "a) {en:a farmer} b) {en:a firefighter} c) {en:a vet}"),
       O(3, "Sett inn {en:a} der det mangler. To av setningene er riktige.\n\na) {en:My mum is nurse.}\n\nb) {en:He wants to be a pilot.}\n\nc) {en:Are you teacher?}\n\nd) {en:They are builders.}", "", "a) {en:My mum is **a** nurse.} b) Riktig. c) {en:Are you **a** teacher?} d) Riktig. Når det er flere, trenger vi ikke {en:a}.", { linjer: 2 }),
       Skriv(4, "Hva vil du bli, eller hva vil du *ikke* bli? Skriv tre setninger med {en:because}. Det er helt greit å ombestemme seg i morgen.", 4, "{en:I want to be a scientist, because I like asking questions. I don't want to be a dentist, because I'm afraid of teeth. I think a vet has a good job, because animals never complain.}"),

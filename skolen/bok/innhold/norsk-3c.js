@@ -1,7 +1,7 @@
 /* Norsk 3, kapittel 3: Lappen fra tyven */
 {
 const { S, LF, st, P, C, E, R, G, lem, TX, EM, fig, klipp, person, selma, ark, lin, scene, bg, boble, G0, MORK, tegn, strekTil, spor, fisk, hund, katt, mus } = F.folk;
-const { BLA, RODT, GRONT, GUL, LILLA, PAPIR, LYS, O, N3, f3, port, komma, hylle, botte, vindu3, bokside, skrift, kortrad, kasser3, setn3, plakat, disk } = BOKER["norsk-3"].v;
+const { BLA, RODT, GRONT, GUL, LILLA, PAPIR, LYS, O, N3, f3, port, komma, hylle, botte, vindu3, bokside, skrift, kortrad, kasser3, setn3, plakat, disk, slutthylle } = BOKER["norsk-3"].v;
 /* ---------- Tegninger ---------- */
 const TB = c => (/[mwæMWÆ]/.test(c) ? .88 : /[iljtfr.,!:;'’ ]/.test(c) ? .38 : /[A-ZØÅ]/.test(c) ? .7 : .59);
 // Vinglete håndskrift: hver bokstav står litt skjevt
@@ -47,13 +47,13 @@ BOKER["norsk-3"].mer = [...(BOKER["norsk-3"].mer || []), () => [
     { eks: "Rett opp lappen: **eter, slutene, stedd**.", los: ["*Etter*: Den første e-en er kort. To t-er: **etter**.", "*Sluttene*: U-en er kort. To t-er: **sluttene**.", "*Sted*: E-en er lang, *steeeed*. Én d: **sted**."] },
     "### Tre lure unntak\nRegelen virker nesten alltid, men ikke helt.\n\n1. **M står alene på slutten:** et *rom*, et *hjem*, en *kam*, å komme – *kom*! Men når ordet blir lengre, kommer den andre m-en fram: *rommet, hjemmet, kammen*.\n2. **Små, vanlige ord** har bare én: *at, til, han, den, en, vil, skal, kan, nok*.\n3. **Kommer det en annen konsonant rett etter**, holder det som oftest med én: *hest, vind, kant, falt*.",
     { tenk: "Leo skrev i mappa: *Det var ingen i rommet, men et rom til var låst.* Hvorfor har *rommet* to m-er når *rom* har én?", svar: "En m som står sist i ordet, er alltid alene. I *rommet* står den ikke sist, og o-en er kort. Da skal det være to." },
-    { feil: "Noen skriver to konsonanter for å være på den sikre siden: *stedd, huss, skollen*.", rett: "En ekstra bokstav gjør vokalen kort, og da kan det bli et helt annet ord. *Hatten* har du på hodet, men *haten*? Bruk dra-testen hver gang: *huuus*, altså **hus**." },
+    { feil: "Noen skriver to konsonanter for å være på den sikre siden: *stedd, huss, skollen*.", rett: "En ekstra bokstav gjør vokalen kort, og da kan det bli et helt annet ord. *Hat* er en følelse, men *hatt* har du på hodet. Bruk dra-testen hver gang: *huuus*, altså **hus**." },
     { gjor: "En roper et ord: *matte, mate, penn, pen, lese, lesse, bake, bakke*. De andre reiser seg hvis ordet har **to** like konsonanter, og blir sittende hvis det har **én**. Den som roper, sjekker i ordboka.", navn: "Opp eller ned" }
   ], oppg: [
     O(1, "Er vokalen lang eller kort? Skriv ordene i riktig rute.\n\n**sol · hopp · bil · katt · lys · penn**", kasser3(["lang vokal", "kort vokal"], { n: 3 }), "Lang: sol, bil, lys. Kort: hopp, katt, penn."),
-    O(2, "Én eller to? Skriv bokstavene som mangler.\n\na) en ha__ på hodet (t/tt)\nb) ei bo__ i hylla (k/kk)\nc) en bu__ på veien (s/ss)\nd) et la__ om kvelden (m/mm): dyret er lite og ullent", null, "a) hatt, b) bok, c) buss, d) lam (m står alene på slutten)"),
+    O(2, "Én eller to? Skriv bokstavene som mangler.\n\na) en ha__ på hodet (t/tt)\nb) ei bo__ i hylla (k/kk)\nc) en bu__ på veien (s/ss)\nd) et la__ på beitet (m/mm): dyret er lite og ullent", null, "a) hatt, b) bok, c) buss, d) lam (m står alene på slutten)"),
     O(3, "Velg riktig ord.\n\na) Kan du (mate / matte) katten?\nb) Bodil har en (pen / penn) bak øret og et (pent / pennt) smil.\nc) Vi må (lete / lette) under trappa.", null, "a) mate, b) penn og pent, c) lete", { linjer: 2 }),
-    O(4, "Tyven har skrevet en lapp til. Finn fem feil, og skriv lappen riktig.\n\n**Jeg kan ike sove. Katen ser på meg hele nata. Hun vet alt. Jeg håper hun ikke sladrer til noen. Det er kalt på gullvet.**", null, "ikke, Katten, natta, kaldt og gulvet. Jeg kan ikke sove. Katten ser på meg hele natta. Hun vet alt. Jeg håper hun ikke sladrer til noen. Det er kaldt på gulvet.", { linjer: 5 }),
+    O(4, "Tyven har skrevet en lapp til. Finn fem feil, og skriv lappen riktig.\n\n**Jeg kan ike sove. Katen ser på meg hele nata. Hun vet alt. Jeg håper hun ikke sladrer til noen. Det er kaldt på gullvet, og tepet er vått.**", null, "ikke, Katten, natta, gulvet og teppet. Jeg kan ikke sove. Katten ser på meg hele natta. Hun vet alt. Jeg håper hun ikke sladrer til noen. Det er kaldt på gulvet, og teppet er vått.", { linjer: 5 }),
     O(5, "Forklar hvorfor det heter **en kam**, men **to kammer**. Finn så to andre ord som gjør det samme.", null, "M står alene når den er sist i ordet. I kammer står den ikke sist, og a-en er kort, så da blir det to. For eksempel rom – rommet, lam – lammet, drøm – drømmen, svøm – svømme.", { linjer: 3 })
   ] },
   { navn: "Vitner som tier", ferd: ["s3-stum"], antall: [1, 1, 1, 1, 0], km: "KM14156", inn: [
@@ -64,7 +64,7 @@ BOKER["norsk-3"].mer = [...(BOKER["norsk-3"].mer || []), () => [
     { eks: "Er det en stille d i **vin** og **vind**?", los: ["Du hører ingen d i noen av dem. Lytt til **vokalen** i stedet.", "*Vin* har lang i og er noe voksne drikker. *Vind* har kort i og blåser.", "Når det blåser, er d-en med: **vind**, **vinden**."] },
     { les: "Gjesten på hjørnet", av: "Et dikt med mange stille bokstaver", dikt: true, tekst: "Hvem er det som hviler på hjørnet i kveld,\nmed hvit hatt på hodet, og like hvit selv?\nHvor hører han hjemme, og hvor er han fra?\nHan hvisker et svar, men jeg hører ikke hva.\n\nEr gjesten vår hyggelig? Er han litt redd?\nFortell oss da, gjesten vår: Hva har skjedd?\nJeg går ut i vinden, og hjertet mitt slår.\nDet er bare en snømann. Han smelter til vår." },
     { feil: "Noen skriver slik det høres ut: *va, vem, jem, kvell, huse*.", rett: "Ørene lurer deg. Lag ei **liste** over de ordene som lurer akkurat deg, og heng den der du skriver. Når et ord sitter, stryker du det ut." },
-    { gjor: "Les diktet høyt mens en annen teller på fingrene hver gang det kommer et ord med stille h. Tell sammen etterpå. Hvor mange er det i det første verset?", navn: "Hør etter det du ikke hører" }
+    { gjor: "Les diktet høyt mens en annen teller på fingrene hver gang det kommer et ord med stille h. Tell sammen etterpå. Hvor mange er det i det første verset? (Det er ti.)", navn: "Hør etter det du ikke hører" }
   ], oppg: [
     O(2, "Skriv den stille bokstaven.\n\na) __vor bor du?\nb) en stor hun__\nc) å __jemme seg\nd) taket på huse__", null, "a) Hvor, b) hund, c) gjemme, d) huset"),
     O(3, "Gjør ordene lengre, slik at du hører g-en: *en farlig hai, to **farlige** haier*.\n\na) en modig jente, to __________ jenter\nb) en ivrig hund, to __________ hunder", null, "a) modige, b) ivrige"),
@@ -100,8 +100,8 @@ BOKER["norsk-3"].mer = [...(BOKER["norsk-3"].mer || []), () => [
   ], oppg: [
     O(1, "Lim ordene sammen til ett.\n\na) natt + bord\nb) sommer + ferie\nc) bok + orm\nd) natt + tog", null, "a) nattbord, b) sommerferie, c) bokorm, d) nattog (bare to t-er)"),
     O(3, "Rett skiltene fra butikken. Hva skulle det stått?\n\na) LØPE SKO\nb) EKTE HUND MAT\nc) RØYK FRITT", null, "a) LØPESKO, b) EKTE HUNDEMAT, c) RØYKFRITT", { linjer: 3 }),
-    O(5, "Tegn og forklar forskjellen.\n\na) en brun bjørn med briller\nb) **bade hette** og **badehette**", tegn(260), "For eksempel: a) En bjørn som er brun, og som har briller. b) Badehette har du på hodet når du svømmer. Bade hette må være å gi hetta et bad."),
-    O(5, "Lag et skilt med en feil i mellomrommet, slik at det betyr noe helt sprøtt. Skriv det riktige under.", null, "For eksempel: TOALETT STENGT PÅ GRUNN AV REPARASJON er riktig, men BARNE HAGE TIL LEIE er galt. Det skal være BARNEHAGE.", { linjer: 2 })
+    O(5, "Tegn og forklar forskjellen.\n\na) **en lys pære** og **en lyspære**\nb) **bade hette** og **badehette**", tegn(260), "a) En lys pære er en frukt med lys farge. En lyspære sitter i lampa. b) Badehette har du på hodet når du svømmer. Bade hette må være å gi hetta et bad."),
+    O(5, "Lag et skilt med en feil i mellomrommet, slik at det betyr noe helt sprøtt. Skriv det riktige under.", null, "For eksempel: ANANAS BITER. Da ser det ut som om ananasen biter. Riktig: ANANASBITER.", { linjer: 2 })
   ] },
   { navn: "Og eller å?", ferd: ["s3-og-aa"], antall: [1, 0, 1, 1, 1], km: "KM14156 KM14159", inn: [
     "*Og* og *å* høres ofte helt like ut. Omar har skrevet rapport, men har latt det stå tomt der han ble usikker:",
@@ -110,8 +110,9 @@ BOKER["norsk-3"].mer = [...(BOKER["norsk-3"].mer || []), () => [
     { regel: "Sett **i går** foran, og se på det **siste** verbet.\n\n- Får det **fortid**, gjorde noen to ting. Skriv **og**.\n- Blir det stående i **grunnformen** (lese, låse, hoppe), skriver du **å**.", navn: "Fortidsprøven" },
     { eks: "Selma satt __ stemplet bøker.", los: ["*I går satt Selma __ **stemplet** bøker.*", "*Stemplet* er fortid. Selma gjorde to ting: satt **og** stemplet.", "Svaret er **og**."] },
     { eks: "Bodil prøvde __ låse døra.", los: ["*I går prøvde Bodil __ **låse** døra.*", "*Låse* står i grunnformen. Vi sier ikke «i går prøvde Bodil låste».", "Svaret er **å**."] },
-    { tab: [["Etter disse kommer det nesten alltid å", "Eksempel"], ["for, uten, ved, om, til", "Hun kom for **å** hjelpe. Han gikk uten **å** svare."], ["liker, prøver, glemmer, begynner", "Jeg liker **å** gjette. Det begynte **å** snø."]] },
-    { feil: "*Kan du gå ut å hente katten?*", rett: "Prøv med i går: *I går gikk hun ut **og hentet** katten.* Begge verbene får fortid. Hun gjorde to ting. Altså: *Kan du gå ut **og** hente katten?*" }
+    { feil: "*Kan du gå ut å hente katten?*", rett: "Prøv med i går: *I går gikk hun ut **og hentet** katten.* Begge verbene får fortid. Hun gjorde to ting. Altså: *Kan du gå ut **og** hente katten?*" },
+    "Noen ord har nesten alltid **å** etter seg når det kommer et verb i grunnformen:",
+    { tab: [["Etter …", "Eksempel"], ["for, uten, ved, om, til", "Hun kom for **å** hjelpe. Han gikk uten **å** svare."], ["liker, prøver, glemmer, begynner", "Jeg liker **å** gjette. Det begynte **å** snø."]] }
   ], oppg: [
     O(2, "Gjør rapporten til Omar ferdig med **og** eller **å**.\n\na) Selma satt __ stemplet bøker.\nb) Bodil prøvde __ låse døra.\nc) Jeg gikk ut __ lyttet.", null, "a) og, b) å, c) og"),
     O(3, "Skriv setningene i fortid. Begynn med **I går**. Da ser du om du har valgt riktig.\n\na) Katten ligger __ sover.\nb) Una glemmer __ spise.", null, "a) I går lå katten og sov. b) I går glemte Una å spise.", { linjer: 2 }),
@@ -120,7 +121,8 @@ BOKER["norsk-3"].mer = [...(BOKER["norsk-3"].mer || []), () => [
   ] },
   { navn: "Da og når", ferd: ["s3-da-naar"], antall: [1, 1, 0, 1, 1], km: "KM14156 KM14153", inn: [
     "I bunken på disken ligger ei faktabok om kroppen. Også den mangler siste side, akkurat der forskerne skal fortelle hva de fant ut.",
-    { les: "Fingre som rosiner", av: "Fagtekst uten slutt", f: rosin(), tekst: "**Når** du har ligget lenge i badekaret, blir fingertuppene rynkete. De ser ut som rosiner. Hvorfor blir de det?\n\nFør trodde mange at huden sugde til seg vann og ble for stor. Men det er ikke hele svaret. Leger la merke til noe rart: **Når** en person har skadet nervene i en finger, blir den fingeren ikke rynket i vann, uansett hvor lenge den ligger der. Det er altså **nervene** som gir beskjed. De får de små blodårene til å trekke seg sammen, og da synker huden inn og lager folder.\n\nMen hva er vitsen? Kan rynkene være nyttige?\n\nI 2013 gjorde noen forskere et forsøk. De ba folk flytte våte klinkekuler fra én kasse til en annen. En gang gjorde de det med glatte fingre. En annen gang hadde de først holdt hendene i varmt vann i en halvtime, så fingrene var rynkete.\n\n**Da** forskerne målte tida, så de noe interessant. De som hadde rynkete fingre," },
+    { les: "Fingre som rosiner", av: "Fagtekst uten slutt", tekst: "**Når** du har ligget lenge i badekaret, blir fingertuppene rynkete. De ser ut som rosiner. Hvorfor blir de det?\n\nFør trodde mange at huden sugde til seg vann og ble for stor. Men det er ikke hele svaret. Leger la merke til noe rart: **Når** en person har skadet nervene i en finger, blir den fingeren ikke rynket i vann, uansett hvor lenge den ligger der. Det er altså **nervene** som gir beskjed. De får de små blodårene til å trekke seg sammen, og da synker huden inn og lager folder.\n\nMen hva er vitsen? Kan rynkene være nyttige?\n\nI 2013 gjorde noen forskere et forsøk. De ba folk flytte våte klinkekuler fra én kasse til en annen. En gang gjorde de det med glatte fingre. En annen gang hadde de først holdt hendene i varmt vann i en halvtime, så fingrene var rynkete.\n\n**Da** forskerne målte tida, så de noe interessant. De som hadde rynkete fingre," },
+    { f: rosin() },
     { tenk: "Hva tror du forskerne fant ut? Hvem var raskest med de våte kulene? Skriv eller si hva du tror, og hvorfor.", svar: "Den ekte slutten står i kapittel 6. En god gjetning har en grunn, for eksempel at rynkene kan virke som mønsteret på et bildekk." },
     "Se på de fete ordene i teksten. *Da* og *når* forteller begge om tid, men de kan ikke bytte plass.",
     { f: daNaar() },
@@ -134,6 +136,6 @@ BOKER["norsk-3"].mer = [...(BOKER["norsk-3"].mer || []), () => [
     O(4, "Skriv slutten på fagteksten om fingrene. Hva fant forskerne ut, tror du? Hva kan rynkene være bra for? Skriv minst tre setninger.", null, undefined, { linjer: 5 }),
     O(5, "Finn og rett feilene.\n\n**Når jeg våknet i dag, var det snø. Da det snør, bygger vi alltid festning. Når broren min var liten, spiste han en snøball.**", null, "Da jeg våknet i dag, var det snø. Når det snør, bygger vi alltid festning. Da broren min var liten, spiste han en snøball.", { linjer: 4 })
   ] }
-], sam: ["God håndskrift står på linja, har luft mellom ordene og er lett å lese.", "**Kort vokal:** oftest to like konsonanter etter (*takk*). **Lang vokal:** én (*tak*). M står alene på slutten av ord.", "**Stille bokstaver** må du huske: h foran v og j, g i -ig og foran j, d etter l, n og r, t i *huset*.", "Foran **i** og **y** trenger du ikke j: *kino, ski*. Foran de andre vokalene må den være med: *kjole, skjorte*.", "Sammensatte ord skrives i **ett**: *løpesko*. Men *i dag, i morgen* og *til slutt* er to ord.", "**Fortidsprøven** viser om det skal være *og* eller *å*. **Den gang da, hver gang når.**"] }
+], sam: ["God håndskrift står på linja, har luft mellom ordene og er lett å lese.", "**Kort vokal:** oftest to like konsonanter etter (*takk*). **Lang vokal:** én (*tak*). M står alene på slutten av ord.", "**Stille bokstaver** må du huske: h foran v og j, g i -ig og foran j, d etter l, n og r, t i *huset*.", "Foran **i** og **y** trenger du ikke j: *kino, ski*. Foran de andre vokalene må den være med: *kjole, skjorte*.", "Sammensatte ord skrives i **ett**: *løpesko*. Men *i dag, i morgen* og *til slutt* er to ord.", "**Fortidsprøven** viser om det skal være *og* eller *å*. **Den gang da, hver gang når.**"], samf: slutthylle(4) }
 ]];
 }

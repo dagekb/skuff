@@ -2,7 +2,7 @@
    Abraham er profet i islam: han tegnes ikke, bare teltet, maten og stjernene. */
 {
 BOKER["krle-4"].mer = [...(BOKER["krle-4"].mer || []), () => {
-const { portrett, S, FA, G, C, P, R, E, EM, TX, TL, rekt, strek, flate, toning, skinn, stjerner, scene, fig, klipp, pp, hd, hodet, U, boble, ark, tegn, sjo, bolge, O, kobl, kryss, nummer, kort, snakkis, steg, TROB, veggen, maane, slump, person, palme, flamme, gran, blokk } = BOKER["krle-4"].v();
+const { portrett, S, FA, G, C, P, R, E, EM, TX, TL, rekt, strek, flate, toning, skinn, stjerner, scene, fig, klipp, pp, hd, hodet, U, boble, ark, tegn, sjo, bolge, O, kobl, kryss, nummer, kort, snakkis, steg, TROB, veggen, maane, slump, person, palme, flamme, gran, blokk, husk } = BOKER["krle-4"].v();
 /* ---------- Tegninger ---------- */
 const spor = (x, y, v, n = 5, f = "#b98a4a") => `<g transform="translate(${x} ${y}) rotate(${v})">` + [...Array(n)].map((_, i) => E(i % 2 ? 9 : -9, -i * 26, 5, 10, f, 0)).join("") + "</g>";
 const teltet = () => scene(1000, 520, toning(1000, 250, "#8fcdea", "#fdeec9") + C(860, 70, 40, "#fff1b0", 0) + flate("M0 250Q160 200 330 240T700 226T1000 250V300H0Z", "#e3c384") + rekt(0, 250, 1000, 270, "#ecd19a") + flate("M0 330Q240 290 520 330T1000 316V520H0Z", "#e6c688")
@@ -97,7 +97,7 @@ const kap3 = { navn: "Fortellinger på reise", f: fig(1000, 230, toning(1000, 23
     O(4, "Finn på en **opphavsfortelling** som forklarer hvorfor måkene skriker, hvorfor det er tåke om høsten, eller noe annet du har lurt på. Den skal ha en helt, et problem og en slutt som passer med verden slik den er.", "", "En god opphavsfortelling slutter med det vi kan se i dag. For eksempel: «… og derfor skriker måkene ennå hver gang de ser en matpakke.»", { linjer: 8 }),
     O(5, "Sammenlign Solas datter og Māui. Hvordan får menneskene det de trenger i hver av dem? Hva kan forskjellen fortelle?", "", "For eksempel: Solas datter **gir** menneskene reinen og lærer dem å leve med den. Māui **tvinger** sola til å gå saktere. Den ene handler om å få en gave og ta vare på den, den andre om mot, list og samarbeid. Begge viser at sola er viktig. Men en enkelt fortelling kan ikke vise hva et helt folk mener.", { linjer: 6 })
   ], antall: 1 }
-], sam: ["**Abraham** er viktig i jødedom, kristendom og islam. Muslimer kaller ham **Ibrahim**.", "**Hinduer** forteller om Rama, Sita og ekornet på broen. **Buddhister** forteller om vaktlene og om gaven Buddha ikke tok imot.", "Samiske fortellinger handler blant annet om **Solas datter** og **Sáráhkká**. **Maoriene** forteller om Māui og sola.", "En **opphavsfortelling** forklarer hvordan noe ble til. Et **sagn** knyttes til et sted eller en person.", "Spør: Hvem forteller, hva vil den lære bort, hvordan kom den til oss, og hva betyr den i dag?"] };
+], sam: ["**Abraham** er viktig i jødedom, kristendom og islam. Muslimer kaller ham **Ibrahim**.", "**Hinduer** forteller om Rama, Sita og ekornet på broen. **Buddhister** forteller om vaktlene og om gaven Buddha ikke tok imot.", "Samiske fortellinger handler blant annet om **Solas datter** og **Sáráhkká**. **Maoriene** forteller om Māui og sola.", "En **opphavsfortelling** forklarer hvordan noe ble til. Et **sagn** knyttes til et sted eller en person.", "Spør: Hvem forteller, hva vil den lære bort, hvordan kom den til oss, og hva betyr den i dag?"], samf: husk([["⛺", "Teltet", "#ffe3a0"], ["🐿️", "Ekornet", "#d5ecd9"], ["🕸️", "Vaktlene i nettet", "#cfe3f7"], ["🎁", "Gaven", "#ffd0c2"], ["☀️", "Sola i snara", "#e6dcf5"], ["🦌", "Datteren til Sola", "#fbe6f0"]]) };
 return [kap3];
 }];
 }

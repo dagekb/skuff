@@ -8,6 +8,8 @@
 {
 /* ---------- Tekst ---------- */
 const fr = (t, n) => `$\\frac{${t}}{${n}}$`, bl = (h, t, n) => `$${h}\\,\\frac{${t}}{${n}}$`, M = s => `$${s}$`;
+// Tre mellomrom mellom tall i en rekke blir et bredt mellomrom. Kjøres på alle kapitlene
+const rens = x => typeof x === "string" ? x.replace(/ {3,}/g, "\u2003 ") : Array.isArray(x) ? x.map(rens) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === "f" ? v : rens(v)])) : x;
 const O = (grad, sp, svar, mer = {}) => ({ grad, sp, svar, ...mer });
 const LAPP = (bokstav, hvor, tekst, f) => ({ les: `Lapp ${bokstav}`, av: hvor, tekst, ...(f ? { f } : {}) });
 /* ---------- Byggeklosser ---------- */
@@ -110,8 +112,233 @@ const snegl3 = (B, HO, { cx = 5, d = 7.4, H = 9.5, f = 560, x0 = B / 2, hor = 0,
 const molle = (x, y, s = 1, { snu = 20, vinger = 4 } = {}) => G(x, y, s, P("M-34 0L-22 -112H22L34 0z", "#f7efe0", { w: 2.6, k: "#1d1a2f" }) + P("M-26 -112L0 -142L26 -112z", "#b8482f", { w: 2.6, k: "#1d1a2f" }) + P("M-11 0V-30A11 11 0 0 1 11 -30V0z", "#5b3a1d", { w: 2, k: "#1d1a2f" }) + R(-8, -78, 16, 18, "#bfe3f5", { w: 2, k: "#1d1a2f" }) + `<g transform="translate(0 -112) rotate(${snu})">${[0, 90, 180, 270].slice(0, vinger).map(v => `<g transform="rotate(${v})">` + P("M0 0V-84", "none", { k: "#5b3a1d", w: 5 }) + P("M3 -20H24V-82H3z", "#fff", { k: "#1d1a2f", w: 1.8 }) + P("M3 -36H24M3 -52H24M3 -67H24M13.5 -20V-82", "none", { k: "#8a8f9c", w: 1.2 }) + "</g>").join("")}</g>` + C(0, -112, 7, "#e8b04a", { k: "#1d1a2f", w: 2 }));
 const bu = (x, y, s = 1) => G(x, y, s, R(-56, -70, 112, 70, "#e9c48e", { w: 2.4, k: "#1d1a2f" }) + [0, 1, 2, 3, 4, 5].map(i => P(`M${-66 + i * 22} -92h22v18a11 11 0 0 1 -22 0z`, i % 2 ? "#fff" : "#d8432a", { w: 1.8, k: "#1d1a2f" })).join("") + R(-38, -52, 56, 30, "#5b4636", { w: 2, k: "#1d1a2f" }) + R(-44, -22, 68, 7, "#c08a57", { w: 1.8, k: "#1d1a2f" }) + R(30, -48, 20, 48, "#8a5a33", { w: 2, k: "#1d1a2f" }) + `<rect x="-48" y="-112" width="96" height="19" rx="4" fill="#fff" stroke="#1d1a2f" stroke-width="2"/><text x="0" y="-98" font-size="13" font-weight="800" text-anchor="middle" fill="#1d1a2f">MINIGOLF</text>`);
 // Arket til bane 10. svar: tallene settes inn (kapittel 10)
-const arket = (svar = null) => { const l = [["A", "Bredden på gangen", "m", "0,8"], ["B", "Den første veggen", "m", "4"], ["C", "Så mye kortere er hver ny vegg", "cm", "40"], ["D", "Antall vegger", "", "8"], ["E", "Spiss vinkel i hjørneklossene", "grader", "45"], ["F", "Hullet (i ruter)", "", "(5, 4)"], ["G", "Teppet", "m²", "12,16"], ["H", "Tvers over hullet", "cm", "10"], ["J", "Grus under teppet", "liter", "608"]], b = 560, blekk = "#35406b";
-  const tx = (x, y, t, s = 16, a = "start", v = 600, f = blekk) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${v}" text-anchor="${a}" fill="${f}">${t}</text>`; let u = `<path d="M8 10L300 4L552 12L556 200L549 402L330 398L12 405L4 220z" fill="${PAPIR}" stroke="#b79f6b" stroke-width="2"/><path d="M8 206Q280 200 554 207M282 6Q278 200 284 398" stroke="#dccb9c" stroke-width="2" fill="none"/><path d="M470 330a34 30 0 1 0 6 2" fill="none" stroke="#d8c08a" stroke-width="5" opacity=".8"/>` + tx(30, 42, "BANE 10 · SNEGLEHUSET", 22, "start", 800);
+const arket = (svar = null) => { const l = [["A", "Bredden på gangen", "m", "0,8"], ["B", "Den første veggen", "m", "4"], ["C", "Så mye kortere er hver ny vegg", "cm", "40"], ["D", "Antall vegger", "", "8"], ["E", "Spiss vinkel i hjørneklossene", "grader", "45"], ["F", "Hullet (i ruter)", "", "(5, 4)"], ["G", "Teppet", "m²", "12,16"], ["H", "Tvers over hullet", "cm", "10"], ["J", "Grus under teppet", "liter", "608"]], b = 590, blekk = "#35406b";
+  const tx = (x, y, t, s = 16, a = "start", v = 600, f = blekk) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${v}" text-anchor="${a}" fill="${f}">${t}</text>`; let u = `<path d="M8 10L300 4L582 12L586 200L579 402L330 398L12 405L4 220z" fill="${PAPIR}" stroke="#b79f6b" stroke-width="2"/><path d="M8 206Q280 200 584 207M296 6Q292 200 298 398" stroke="#dccb9c" stroke-width="2" fill="none"/><path d="M500 330a34 30 0 1 0 6 2" fill="none" stroke="#d8c08a" stroke-width="5" opacity=".8"/>` + tx(30, 42, "BANE 10 · SNEGLEHUSET", 22, "start", 800);
   l.forEach(([k, n, e, s], i) => { const y = 74 + i * 29; u += `<rect x="30" y="${y - 17}" width="${svar ? 66 : 28}" height="23" rx="4" fill="${svar ? "#fff" : "#e9d9ac"}" stroke="${blekk}" stroke-width="1.6"/>` + tx(svar ? 63 : 44, y, svar ? s : k, 16, "middle", 800, svar ? "#b3301c" : blekk) + tx(svar ? 106 : 68, y, n + (e ? ` <tspan font-weight="500" font-size="14">(${e})</tspan>` : ""), 15.5); });
-  u += `<g font-family="ui-monospace,'DejaVu Sans Mono',monospace">${(svar ? ["TIL SNEGL :VEGG", "GJENTA 8 [", " FRAM :VEGG", " VENSTRE 90", " VEGG = VEGG − 40 ]", "SLUTT", "", "SNEGL 400"] : ["TIL SNEGL :VEGG", "GJENTA D [", " FRAM :VEGG", " VENSTRE 90", " VEGG = VEGG − C ]", "SLUTT", "", "SNEGL B"]).map((t, i) => `<text x="352" y="${92 + i * 23}" font-size="14.5" font-weight="700" fill="${blekk}" xml:space="preserve">${t}</text>`).join("")}</g><rect x="338" y="68" width="196" height="196" fill="none" stroke="${blekk}" stroke-width="1.4" stroke-dasharray="5 4"/>` + tx(30, 352, "Bygg den nøye. En bane som er gjettet, spiller seg dårlig.", 15, "start", 500) + tx(30, 378, "H. F., 1987", 16, "start", 700); return svg(b, 410, u, svar ? "Arket til bane 10 med alle tallene på plass" : "Et gammelt ark med tittelen Bane 10, Sneglehuset. Ni tall er byttet ut med bokstavene A til H og J, og til høyre står noen merkelige linjer med ord", 560); };
-const H6 = { fr, bl, M, O, LAPP, TX, TK, G, R, P, C, L, D, svg, BR, TB, maal, hundre, plasstabell, zoomlinjer, stilt, stang, prosentstang, brokrute, NORM, riss, koord, monster, FK, kuber, eske, spor, gjenta, skilpaddeTegn, skilp, FILT, FILTM, TRE, TREL, PLEN, PAPIR, bane, ball, hull, flagg, tre, gran, skilt, meter, banebilde, SNEGL, SNEGLGULV, KLOSS, BALLVEI, snegl, snegl3, molle, bu, arket };
+  u += `<g font-family="ui-monospace,'DejaVu Sans Mono',monospace">${(svar ? ["TIL SNEGL :VEGG", "GJENTA 8 [", " FRAM :VEGG", " VENSTRE 90", " VEGG = VEGG − 40 ]", "SLUTT", "", "SNEGL 400"] : ["TIL SNEGL :VEGG", "GJENTA D [", " FRAM :VEGG", " VENSTRE 90", " VEGG = VEGG − C ]", "SLUTT", "", "SNEGL B"]).map((t, i) => `<text x="386" y="${92 + i * 23}" font-size="14.5" font-weight="700" fill="${blekk}" xml:space="preserve">${t}</text>`).join("")}</g><rect x="372" y="68" width="196" height="196" fill="none" stroke="${blekk}" stroke-width="1.4" stroke-dasharray="5 4"/>` + tx(30, 352, "Bygg den nøye. En bane som er gjettet, spiller seg dårlig.", 15, "start", 500) + tx(30, 378, "H. F., 1987", 16, "start", 700); return svg(b, 410, u, svar ? "Arket til bane 10 med alle tallene på plass" : "Et gammelt ark med tittelen Bane 10, Sneglehuset. Ni tall er byttet ut med bokstavene A til H og J, og til høyre står noen merkelige linjer med ord", 590); };
+const H6 = { rens, fr, bl, M, O, LAPP, TX, TK, G, R, P, C, L, D, svg, BR, TB, maal, hundre, plasstabell, zoomlinjer, stilt, stang, prosentstang, brokrute, NORM, riss, koord, monster, FK, kuber, eske, spor, gjenta, skilpaddeTegn, skilp, FILT, FILTM, TRE, TREL, PLEN, PAPIR, bane, ball, hull, flagg, tre, gran, skilt, meter, banebilde, SNEGL, SNEGLGULV, KLOSS, BALLVEI, snegl, snegl3, molle, bu, arket };
+/* ---------- Forsiden: Sneglehuset i sommerkveld, med mølla, billettbua og lyslenka ---------- */
+const forside = () => { const B = 700, H = 730, { u, S } = snegl3(B, H, { cx: 5, d: 8.5, H: 10.4, f: 493, hor: 66, vegg: .8 }), sky = (x, y, s) => G(x, y, s, `<path d="M-46 12a18 18 0 0 1 8 -33a26 26 0 0 1 48 -6a20 20 0 0 1 30 39z" fill="#fff" opacity=".9"/>`);
+  const pare = [], Q = t => [20 + 660 * t, 92 + 190 * t * (1 - t) * 1.05]; for (let i = 1; i < 16; i++) pare.push(Q(i / 16));
+  return svg(B, H, `<defs><linearGradient id="m6him" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f2"/><stop offset="1" stop-color="#fdf0c8"/></linearGradient><linearGradient id="m6gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5cf85"/><stop offset="1" stop-color="#8bbf6d"/></linearGradient><clipPath id="m6f"><rect width="${B}" height="${H}" rx="14"/></clipPath></defs><g clip-path="url(#m6f)"><rect width="${B}" height="${H}" fill="url(#m6him)"/>`
+    + C(560, 78, 40, "#ffd65c", { k: "none", w: 0 }) + sky(120, 62, 1.1) + sky(400, 46, .8)
+    + `<path d="M0 214Q120 150 250 196T520 178T700 208V330H0z" fill="#86b98a"/><path d="M0 250Q180 206 350 240T700 232V400H0z" fill="url(#m6gr)"/><rect y="300" width="${B}" height="${H - 300}" fill="#8bbf6d"/>`
+    + [[30, 262, 1.05], [82, 250, .85], [236, 246, .8], [276, 254, .95], [420, 250, .85], [664, 268, 1.1], [622, 252, .85]].map(q => gran(...q)).join("")
+    + molle(150, 318, 1.12, { snu: 24 }) + bu(540, 322, 1.12)
+    + `<path d="M20 92Q350 292 680 92" fill="none" stroke="#4a4660" stroke-width="2.4"/>` + pare.map(([x, y], i) => `<line x1="${rd(x)}" y1="${rd(y)}" x2="${rd(x)}" y2="${rd(y + 8)}" stroke="#4a4660" stroke-width="2"/>` + C(x, y + 14, 7, ["#ffd23f", "#ff8a5c", "#7fd1ae", "#8fb8ff"][i % 4], { k: "#1d1a2f", w: 1.6 })).join("")
+    + [[18, 398], [676, 420], [28, 560], [672, 600], [20, 690]].map(([x, y]) => [0, 1, 2].map(i => C(x + i * 9 - 9, y + (i % 2) * 8, 4, ["#fff", "#ffd23f", "#f58ab4"][i], { k: "none", w: 0 })).join("")).join("")
+    + u + (() => { const [x, y] = S(-.05, 1); return ball(x + 26, y - 6, 15) + `<g transform="translate(${rd(x - 2)} ${rd(y - 4)})"><path d="M-34 -128L-2 2" stroke="#1d1a2f" stroke-width="9" stroke-linecap="round"/><path d="M-34 -128L-2 2" stroke="#c9ccd8" stroke-width="5" stroke-linecap="round"/><path d="M-38 -140L-26 -96" stroke="#b3301c" stroke-width="12" stroke-linecap="round"/><path d="M-10 -8h26a5 5 0 0 1 5 6v8h-34z" fill="#6b7280" stroke="#1d1a2f" stroke-width="2.4"/></g>`; })() + "</g>", "En minigolfbane formet som et snirklete sneglehus. Bak står en vindmølle og en billettbu, og over henger en lyslenke", B); };
+
+bok("matte-6", { navn: "Matte 6", under: "Den tiende banen", fag: ["matte"], trinn: 6, sett: ["matte-6"], h: H6,
+  om: "Fire sjetteklassinger får nøkkelen til en gammel minigolfbane. Det er ni baner der, men på planen står det ti. Den siste er bare et ark der alle tallene er byttet ut med bokstaver. For å finne dem må Mathea, Adil, Hodan og Levi regne med desimaltall, brøk og prosent, måle vinkler, areal og volum, løse likninger og til slutt skrive et program.",
+  bruk: "**Les med blyant.** Når du kommer til et eksempel, dekk til løsningen og prøv selv først. Se så om du tenkte likt.\n\n- Hvert kapittel er en minigolfbane. Først står forklaringene, så eksemplene, så oppgavene.\n- Prikkene ved oppgavene viser hvor vanskelige de er, fra Start til Ekspert. Du trenger ikke gjøre alle. Velg noen du får til, og minst én du må tenke lenge på.\n- Bakerst i kapitlene 1 til 9 ligger en **lapp**. Løs den, og skriv tallet på planen din. I kapittel 10 trenger du alle ni.\n- Du trenger rutebok, linjal, gradskive, passer, saks og hyssing. Kalkulator bruker du når det står i oppgaven, og når du vil kontrollere.\n- Fasiten står bakerst. Der står utregningen også når den er til hjelp.",
+  forside,
+  ord: {
+    "tidel": "Én av ti like deler. Første plass etter kommaet: 0,1.", "hundredel": "Én av hundre like deler. Andre plass etter kommaet: 0,01.", "tusendel": "Én av tusen like deler. Tredje plass etter kommaet: 0,001.",
+    "desimaler": "Sifrene etter kommaet. 3,475 har tre desimaler.", "avrunde": "Å bytte et tall med et enklere tall som ligger nær. Vi skriver ≈, som betyr «omtrent lik».", "overslag": "Et regnestykke med avrundede tall. Det viser omtrent hva svaret skal bli.",
+    "faktor": "Et tall som er med i et gangestykke. I 3 · 5 er 3 og 5 faktorer. Faktorene i 12 er tallene som går opp i 12.", "produkt": "Svaret i et gangestykke.", "kvotient": "Svaret i et delestykke.",
+    "teller": "Tallet over brøkstreken. Det teller hvor mange deler vi har.", "nevner": "Tallet under brøkstreken. Det sier hvor mange deler helheten er delt i.", "fellesnevner": "En nevner som passer til begge brøkene, så delene blir like store.",
+    "omvendt brøk": "Brøken snudd på hodet. Den omvendte av 2/3 er 3/2. Ganger du dem, får du 1.", "prosent": "Hundredeler. 35 % er 35 av 100, eller 0,35.", "rabatt": "Et avslag i prisen. Det oppgis ofte i prosent.",
+    "primtall": "Et tall større enn 1 som bare kan deles på 1 og seg selv.", "sammensatt tall": "Et tall som kan skrives som et produkt av mindre tall. 12 = 3 · 4.", "likning": "Et regnestykke med likhetstegn og noe ukjent. Å løse den er å finne tallet som passer.", "variabel": "En bokstav eller et navn som står for et tall. Tallet kan endre seg.",
+    "fart": "Hvor langt noe kommer på en bestemt tid, for eksempel 2 meter per sekund.", "gjennomsnitt": "Summen delt på hvor mange tall det er. Det er det alle får når det deles likt.", "formel": "En regneregel skrevet med bokstaver eller ruter: A = l · b, eller =B2*C2 i et regneark.",
+    "likesidet": "En trekant der alle tre sidene er like lange. Da er alle vinklene 60°.", "likebeint": "En trekant der to sider er like lange. Da er to av vinklene også like.", "rettvinklet": "En trekant der én av vinklene er 90°.", "parallell": "To linjer som alltid har samme avstand. De møtes aldri.", "parallellogram": "En firkant der motstående sider er parallelle.",
+    "prisme": "En romfigur med to like og parallelle endeflater og rektangler rundt.", "grunnflate": "Flaten vi regner volumet ut fra. I et prisme er det en av de to like endeflatene.", "utbretting": "En flat figur som kan brettes til en romfigur.", "kant": "Linjen der to flater møtes.",
+    "symmetri": "Når en figur ser lik ut etter at den er speilet, dreid eller flyttet.", "speilingslinje": "Linjen vi speiler om. Hvert punkt og speilbildet står like langt fra den.", "koordinater": "To tall som sier hvor et punkt er: først bortover, så oppover.", "origo": "Punktet (0, 0), der aksene krysser hverandre.", "rotasjon": "Å dreie en figur rundt et fast punkt.", "forskyving": "Å flytte en figur rett fram uten å snu den. Kalles også parallellforskyving.", "kongruente": "Figurer med akkurat samme form og størrelse.",
+    "omkrets": "Hvor langt det er rundt en figur.", "areal": "Hvor stor en flate er. Måles for eksempel i m² eller cm².", "høyde": "Avstanden rett opp fra grunnlinjen, alltid med 90° vinkel.", "grunnlinje": "Siden vi måler høyden ut fra.", "distributive loven": "Regelen som lar oss dele opp et gangestykke: 7 · 13 = 7 · 10 + 7 · 3.",
+    "radius": "Avstanden fra sentrum av sirkelen og ut til kanten.", "diameter": "Avstanden tvers over sirkelen gjennom sentrum. Den er to ganger radius.", "sentrum": "Punktet midt i en sirkel. Alle punktene på sirkelen er like langt fra det.", "pi": "Tallet du får når du deler omkretsen av en sirkel på diameteren: 3,14159 … Det skrives π.",
+    "volum": "Hvor stor plass noe tar. Måles i dm³, m³ eller liter.", "liter": "Volumet av en terning med side 1 dm. 1 liter = 1 dm³.", "løkke": "En del av et program som gjentas flere ganger.", "vilkår": "Noe som er sant eller usant, og som bestemmer hva programmet gjør.", "funksjon": "En del av et program som har fått et navn, så du kan bruke den om igjen."
+  } }, () => rens([
+
+/* ============ 1. LINJALEN: TALL MED KOMMA ============ */
+{ navn: "Tall med komma",
+  f: banebilde(236, 1, "Linjalen", bane([[60, 92], [580, 92], [580, 150.5], [60, 150.5]]) + [...Array(33)].map((_, i) => L(60 + i * 16.25, 162, 60 + i * 16.25, 162 + (i % 4 ? 7 : 14), { b: i % 4 ? 1.6 : 2.6 }) + (i % 4 ? "" : TX(60 + i * 16.25, 193, i / 4, { s: 15, v: 700 }))).join("") + TX(604, 193, "m", { s: 15 }) + hull(548, 121, 6) + flagg(548, 121, "1") + ball(84, 121, 5) + ball(505, 112, 5, "#ffd23f") + ball(521, 137, 5, "#ff8a5c") + tre(600, 40, .9) + tre(28, 214, .8), "Bane 1, Linjalen, sett ovenfra: en rett bane på 8 meter med en målestokk langs kanten og hullet nær enden"),
+  laer: ["Hva hvert siffer etter kommaet er verdt, helt ut til tusendeler", "Finne desimaltall på tallinja, også når strekene ikke er tideler", "Avgjøre hvilket desimaltall som er størst, og forklare hvordan du vet det", "Runde av til hele tall, tideler og hundredeler, og regne overslag"],
+  inn: [
+`Nøkkelen er rusten og lang som en finger. Den hører til porten på Minigolfen på Furumo, og der har ingen spilt på sju år. Nå har 6. trinn fått låne den. Klarer de å sette banene i stand til sommeren, får de beholde pengene fra billettsalget. De skal gå til leirskolen.
+
+Mathea har med målebånd. Adil har med kalkulator, enda han helst regner i hodet. Hodan har skrivebok, og Levi har niste til alle. De fire er byggekomiteen.
+
+I billettbua henger en plan over anlegget. Levi teller banene på planen. Så går han ut og teller banene i gresset.
+
+– Det er ti på planen, sier han. – Men det er bare ni her ute.
+
+Der den tiende skulle ha vært, er det et jorde med et skilt. På skiltet står det 10. I skuffen under kassa finner Hodan et brettet ark.`,
+    { f: arket(), stor: true, t: "Arket i skuffen. Ni tall mangler. Hvem er H. F., og hva er det som står i ramma til høyre?" },
+`Gry, som leder Furumo vel, kjenner igjen skriften med en gang.
+
+– Hjørdis Furu, sier hun. – Hun drev banen i over tretti år og var mattelærer om vinteren. Den tiende banen ble aldri bygd. Jeg har aldri fått vite hvorfor. Men én ting sa hun da hun låste porten: «Tallene ligger på banene, for den som regner.»
+
+Det stemmer. Under startmatta på bane 1 ligger det en lapp i en plastpose. Den kommer du til sist i kapitlet.`,
+    { gjor: "Lag din egen plan over den tiende banen. Skriv bokstavene A, B, C, D, E, F, G, H og J nedover på et ark, med god plass bak hver. Hver gang du løser en lapp, skriver du inn tallet.\n\nSkriv også ned hva du tror linjene i ramma på arket er. Du får vite det i kapittel 10. Da kan du se om du hadde rett.", navn: "Planen din" }
+  ],
+  del: [
+  { navn: "Tideler, hundredeler og tusendeler", ferd: ["m6-des-plass"], km: "KM13275", antall: 1,
+    inn: [
+`Bane 1 heter Linjalen. Den er åtte meter lang, helt rett og helt flat. Langs kanten har noen malt streker, akkurat som på en linjal. Mathea måler avstanden fra ballen til hullet og leser av **1,475 m**. Hva betyr egentlig alle de sifrene?
+
+### Del i ti, og del i ti igjen
+
+Tenk på én meter. Del den i ti like deler, og hver del er en **tidel** av en meter. Det er 0,1 m, eller én desimeter. Del tidelen i ti, og du har en **hundredel**, 0,01 m. Det er én centimeter. Del hundredelen i ti, og du får en **tusendel**, 0,001 m. Det er én millimeter.`,
+      { f: svg(620, 196, [["1 meter = 1", 0], ["1 tidel = 0,1 (1 dm)", 1], ["1 hundredel = 0,01 (1 cm)", 2], ["1 tusendel = 0,001 (1 mm)", 3]].map(([t, i]) => { const y = 12 + i * 47, w = [400, 40, 4, .8][i]; return R(10, y, 400, 26, "var(--kort)", { w: 1.6 }) + R(10, y, w, 26, ["bla", "rod", "gronn", "#1d1a2f"][i], { w: i > 1 ? 0 : 1.6, k: i > 1 ? "none" : "var(--ink)" }) + (i ? [...Array(9)].map((_, k) => L(50 + k * 40, y, 50 + k * 40, y + (i > 0 ? 7 : 0), { b: 1 })).join("") : "") + TX(424, y + 19, t, { a: "start", s: 16 }); }).join(""), "En meterstang og en tidel, en hundredel og en tusendel av den, tegnet i samme målestokk"), t: "Alle stengene er én meter i samme målestokk. Tusendelen er så smal at den knapt synes." },
+`Hver plass etter kommaet er altså en ny runde med å dele i ti. Derfor er plassen til venstre alltid verdt **ti ganger så mye** som plassen til høyre. Det gjelder på begge sider av kommaet: Ti tusendeler blir én hundredel, ti hundredeler blir én tidel, ti tideler blir én hel, og ti hele blir én tier.`,
+      { f: plasstabell(["1,475"], { alt: "Plasstabell med tallet 1,475", kol: "TEthu" }), t: "1 ener, 4 tideler, 7 hundredeler og 5 tusendeler. For Mathea: 1 m, 4 dm, 7 cm og 5 mm." },
+`Vi kan skrive tallet på **utvidet form**, der hvert siffer får vise hva det er verdt:
+
+1,475 = 1 + 0,4 + 0,07 + 0,005`,
+      { regel: "Hvert siffer har en verdi etter **plassen** det står på. Etter kommaet kommer tideler, hundredeler og tusendeler. Hver plass er en tidel av plassen til venstre.", navn: "Plassene etter kommaet" },
+`### Samme tall, to måter å si det på
+
+1,475 er 1 hel og 475 tusendeler. Hvorfor kan vi lese alle desimalene som tusendeler? Fordi 4 tideler er 400 tusendeler, og 7 hundredeler er 70 tusendeler. Da blir det 400 + 70 + 5 = 475 tusendeler. Som brøk er det ${bl(1, 475, 1000)}. **Den siste plassen bestemmer nevneren.** 0,07 er ${fr(7, 100)}, og 0,007 er ${fr(7, 1000)}.`,
+      { eks: "Hvor mye er 7-tallet verdt i 2,37, i 0,714 og i 5,007?", los: ["I 2,37 står 7 på andre plass etter kommaet: **7 hundredeler**, 0,07.", "I 0,714 står 7 på første plass: **7 tideler**, 0,7.", "I 5,007 står 7 på tredje plass: **7 tusendeler**, 0,007. Nullene holder av de to plassene foran."] },
+      { eks: "Levi har skrevet et mål som «3 tideler og 14 hundredeler». Hvilket tall er det?", los: ["Det er ikke plass til 14 på én plass. Men 10 hundredeler er 1 tidel.", "14 hundredeler er derfor 1 tidel og 4 hundredeler.", "Da er det 3 + 1 = 4 tideler og 4 hundredeler: **0,44**.", "Kontroll med penger: 3 tikroner og 14 kronestykker er 44 kroner av 100."] },
+`### Nuller som betyr noe, og nuller som ikke gjør det
+
+En null **inne i** tallet holder av en plass. Tar du den bort, rykker sifrene fram og blir verdt mer: 3,05 er ikke 3,5. En null **helt til slutt** etter kommaet sier bare at det ikke er noe der. Derfor er 0,8 = 0,80 = 0,800. Åtte tideler er like mye som åtti hundredeler.`,
+      { rad: [{ f: hundre([[80, "gronn"]], { alt: "80 av 100 ruter er farget", maks: 150 }), t: "0,8 = 0,80" }, { f: hundre([[8, "gronn"]], { alt: "8 av 100 ruter er farget", maks: 150 }), t: "0,08" }] },
+      { feil: "Adil skriver 5 meter og 6 centimeter som 5,6 m.", rett: "En centimeter er en **hundredel** av en meter, så 6-tallet må stå på andre plass etter kommaet: **5,06 m**. Da må det stå en null på tidelsplassen. 5,6 m er 5 meter og 60 centimeter." },
+      { eks: "Skriv 2 m 3 cm 8 mm i meter.", los: ["Meter er enere, så 2 står foran kommaet.", "Det er ingen hele desimeter. Da må det stå 0 på tidelsplassen.", "3 cm er 3 hundredeler, og 8 mm er 8 tusendeler.", "**2,038 m**. Kontroll: Det skal være litt mer enn 2 meter, og det er det."] },
+      { tenk: "Finnes det en plass etter tusendelene? Hva ville du kalt den, og hva kunne du målt med den?", svar: "Ja, titusendeler: 0,0001. En titusendel av en meter er en tidel av en millimeter, omtrent så tykt som et ark papir. Slik kan vi fortsette så lenge vi vil." }
+    ],
+    oppg: [
+      O(1, "Skriv tallene med siffer.\na) 4 enere, 2 tideler og 9 hundredeler\nb) 7 tideler og 3 tusendeler\nc) 6 hundredeler", "a) 4,29   b) 0,703   c) 0,06"),
+      O(1, "Skriv på utvidet form: 6,318", "6 + 0,3 + 0,01 + 0,008"),
+      O(2, "Skriv i meter.\na) 3 m 25 cm\nb) 1 m 4 cm\nc) 90 cm\nd) 6 mm", "a) 3,25 m   b) 1,04 m   c) 0,90 m = 0,9 m   d) 0,006 m"),
+      O(2, "Hvilke av tallene er like mye som 0,5?\n0,50   0,05   5,0   0,500   " + fr(5, 10) + "   " + fr(5, 100), `0,50, 0,500 og ${fr(5, 10)}.`),
+      O(3, "Hvilket tall er det?\na) 12 tideler\nb) 3 hele og 45 hundredeler\nc) 2 tideler og 17 hundredeler\nd) 250 tusendeler", "a) 1,2   b) 3,45   c) 0,2 + 0,17 = 0,37   d) 0,250 = 0,25"),
+      O(3, "Mathea vil veksle sifrene rundt. Hun har kortene 0, 3, 6 og 8 og et komma. Hun skal lage et tall med tre desimaler.\na) Hva er det største hun kan lage?\nb) Hva er det minste?\nc) Lag et tall der 6 er verdt 6 hundredeler.", "a) 8,630   b) 0,368   c) For eksempel 3,068. Alle tall med 6 på andre plass etter kommaet er riktige."),
+      O(4, "Finn feilen. Hodan leser 0,125 som «null komma hundre og tjuefem» og sier: «Det er mer enn 0,9, for 125 er mer enn 9.» Hva blander Hodan sammen? Forklar med ruter eller penger.", "Hodan leser desimalene som et helt tall. 125 er tusendeler, og 9 er tideler. 0,9 er 900 tusendeler, så 0,9 er mye mer enn 0,125."),
+      O(5, "Et tall har tre desimaler. Summen av alle sifrene er 9. Tidelen er dobbelt så stor som hundredelen, og tusendelen er 0. Tallet er mindre enn 1. Hva er tallet?", "0,630. Sifrene etter kommaet er 6, 3 og 0: 6 er det dobbelte av 3, og 6 + 3 = 9. Tallet er like mye som 0,63.")
+    ] },
+
+  { navn: "Desimaltall på tallinja", ferd: ["m6-des-linje"], km: "KM13275", antall: 1,
+    inn: [
+`Langs Linjalen er det malt fire deler for hver meter. Noen steder er malingen slitt bort. Mathea står ved tredje strek etter 2 og lurer: Er dette 2,3?
+
+### Finn først ut hva en strek er verdt
+
+Strekene på en tallinje kan være verdt hva som helst. Derfor må du alltid finne ut det først. Se på to tall som står skrevet, og tell hvor mange **deler** det er mellom dem.`,
+      { eks: "Hvilket tall står prikken på?", f: F.tallinje({ fra: 2, til: 4, steg: .25, vis: 1, merk: [[2.75, "rod", "?"]], b: 520 }), los: ["Fra 2 til 3 er det 1. Stykket er delt i **4** like deler.", "Hver del er 1 : 4 = 0,25.", "Prikken er tre deler etter 2: 2,25, 2,50, **2,75**.", "Kontroll: Tell én del til. Da skal du være på 3, og 2,75 + 0,25 = 3."] },
+      { feil: "«Prikken står på tredje strek, så det er 2,3.»", rett: "Tredje strek er bare 0,3 når stykket er delt i **ti**. Her er det delt i fire, så hver del er 0,25. Tell delene før du leser av." },
+`### Zoom inn
+
+Hvor er 2,375 på tallinja? Det går ikke an å se på en linje der bare hele tall er merket. Men vi kan forstørre. Mellom 2 og 3 finner vi biten fra 2,3 til 2,4. Den forstørrer vi, og så gjør vi det samme en gang til.`,
+      { f: zoomlinjer([[2, 3, .1], [2.3, 2.4, .01], [2.37, 2.38, .001]], { merk: [[0, 2.375, ""], [1, 2.375, ""], [2, 2.375, "2,375"]], alt: "Tre tallinjer. Den første går fra 2 til 3, den neste forstørrer biten fra 2,3 til 2,4, og den siste biten fra 2,37 til 2,38. Prikken står på 2,375." }), t: "Øverst er hver del en tidel. I midten er den en hundredel, og nederst en tusendel. Den røde prikken er samme tall på alle tre." },
+`Hvert siffer i tallet forteller altså hvor du skal zoome inn: 2 hele, så tidelen 3, så hundredelen 7, så tusendelen 5. Slik kan vi alltid fortsette. Derfor er det **alltid plass til flere tall** mellom to desimaltall, samme hvor nær hverandre de står.`,
+      { eks: "Finn tre tall mellom 0,6 og 0,61.", los: ["Skriv begge med tusendeler: 0,600 og 0,610.", "Nå ser vi at det er plass til 0,601, 0,602 og så videre til 0,609.", "Tre av dem er **0,602**, **0,605** og **0,608**."] },
+      { regel: "**Slik leser du av en tallinje:**\n1. Finn to tall som står skrevet, og regn ut hvor langt det er mellom dem.\n2. Tell hvor mange like deler stykket er delt i.\n3. Del avstanden på antall deler. Da vet du hva hver del er verdt.\n4. Tell fra det nærmeste tallet.", navn: "Tallinja" },
+      { eks: "Hva viser pila på vekta? Den viser kilo.", f: F.tallinje({ fra: 1.2, til: 1.4, steg: .02, vis: .1, merk: [[1.28, "bla", "?"]], b: 520 }), los: ["Fra 1,2 til 1,3 er det 0,1.", "Stykket er delt i **5** deler. 0,1 : 5 = 0,02.", "Prikken er fire deler etter 1,2: 1,22, 1,24, 1,26, **1,28 kg**."] },
+`Et målebånd er en tallinje du kan ta med deg. Der er meteren delt i hundre centimeter, og hver centimeter i ti millimeter. En linjal viser derfor tusendeler av en meter.`,
+      { snakk: "- Hvor mange tall finnes det mellom 1 og 2? Hvordan kan du overbevise noen som ikke tror deg?\n- Hvorfor har noen tallinjer streker for hver 0,25 og ikke for hver 0,1? Hvor har du sett det?" }
+    ],
+    oppg: [
+      O(1, "Hvilke tall står bokstavene på?", "A = 4,3   B = 4,7   C = 5,2", { f: F.tallinje({ fra: 4, til: 5.5, steg: .1, vis: .5, merk: [[4.3, "rod", "A"], [4.7, "bla", "B"], [5.2, "gronn", "C"]], b: 520 }) }),
+      O(2, "Hvilke tall står bokstavene på? Finn først hva hver del er verdt.", "Hver del er 0,2. A = 6,4   B = 7,2   C = 7,8", { f: F.tallinje({ fra: 6, til: 8, steg: .2, vis: 1, merk: [[6.4, "rod", "A"], [7.2, "bla", "B"], [7.8, "gronn", "C"]], b: 520 }) }),
+      O(2, "Tegn en tallinje fra 0 til 1 som er 10 cm lang. Merk av 0,2, 0,55, 0,08 og 0,93 så nøyaktig du kan.", "0,2 er 2 cm fra 0. 0,55 er 5,5 cm, 0,08 er 0,8 cm, og 0,93 er 9,3 cm fra 0."),
+      O(3, "Hvilke tall står bokstavene på?", "Hver del er 0,01. A = 0,43   B = 0,47   C = 0,51", { f: F.tallinje({ fra: .4, til: .52, steg: .01, vis: .1, merk: [[.43, "rod", "A"], [.47, "bla", "B"], [.51, "gronn", "C"]], b: 520 }) }),
+      O(3, "Skriv et tall som ligger mellom:\na) 3,4 og 3,5\nb) 0,07 og 0,08\nc) 1,999 og 2", "Det finnes mange svar.\na) For eksempel 3,45\nb) For eksempel 0,075\nc) For eksempel 1,9995"),
+      O(4, "Hvilket tall ligger **midt mellom**?\na) 1,2 og 1,8\nb) 0,4 og 0,5\nc) 2,3 og 2,36", "a) 1,5   b) 0,45   c) 2,33. Avstanden er 0,06, og halvparten er 0,03."),
+      O(4, "Et termometer går fra 36 °C til 38 °C. Det er 10 like deler mellom 36 og 37. Tone leser av fire streker over 36 og sier 36,4 °C. Et annet termometer har bare 5 deler mellom 36 og 37. Hva er fire streker over 36 der?", "Tone har rett om det første. På det andre er hver del 1 : 5 = 0,2, så fire streker er 36,8 °C."),
+      O(5, "To spillere tenker på et tall mellom 0 og 1. Adil spør: «Er det større enn 0,5?» Så halverer han stykket hver gang. Hvor mange spørsmål må han stille før stykket er kortere enn 0,1? Skriv opp lengden av stykket etter hvert spørsmål.", "Etter 1 spørsmål: 0,5. Etter 2: 0,25. Etter 3: 0,125. Etter 4: 0,0625. Han trenger 4 spørsmål."),
+      O(3, "**Spill for to: Klem tallet.** Den ene skriver et hemmelig tall mellom 0 og 10 med to desimaler. Den andre gjetter. Svar bare «større» eller «mindre». Skriv gjetningene på en tallinje. Bytt roller. Den som brukte færrest gjetninger, vinner.", "Det lønner seg å gjette omtrent midt i stykket som er igjen. Da blir det halvert hver gang.", { bred: true })
+    ] }
+,
+  { navn: "Hvilket tall er størst?", ferd: ["m6-des-sammenlign"], km: "KM13275", antall: 1,
+    inn: [
+`De har nærmest-hullet-konkurranse på Linjalen. Alle slår én ball hver, og Mathea måler avstanden til hullet i meter. Den som er **nærmest**, vinner.`,
+      { tab: [["Spiller", "Avstand til hullet"], ["Mathea", "0,4 m"], ["Adil", "0,38 m"], ["Hodan", "0,405 m"], ["Levi", "0,095 m"]], t: "Hvem har vunnet?" },
+`Levi og Hodan har de lengste tallene. Likevel er det Levi som vinner, for ballen hans ligger bare 9,5 cm fra hullet. Med hele tall er det slik at flere siffer betyr større tall: 405 er større enn 38. Etter kommaet virker det ikke slik. Der er det **plassen** som teller, ikke hvor mange siffer det er.
+
+### Metode 1: Plass for plass fra venstre
+
+Begynn med plassen som er verdt mest. Er sifrene like, går du videre til neste plass. Den første plassen der sifrene er **ulike**, avgjør.`,
+      { f: plasstabell([["0,4", "rod"], ["0,38", "bla"], ["0,405", "gronn"], ["0,095", "oransje"]], { kol: "Ethu", navn: ["Mathea", "Adil", "Hodan", "Levi"], alt: "Plasstabell med de fire avstandene under hverandre" }), t: "Enerne er like. På tidelsplassen har Levi 0, Adil 3 og de to andre 4. Mellom Mathea og Hodan må vi helt til tusendelene." },
+`Hvorfor er det nok å se på den første plassen som er ulik? Fordi alt som står bak, er for lite til å ta igjen forskjellen. 0,38 mangler én tidel på å komme opp til de andre. Alle hundredelene og tusendelene etter en plass blir til sammen aldri en hel tidel. Det største de kan bli, er 0,099.
+
+### Metode 2: Fyll ut med nuller
+
+Nuller helt til slutt endrer ikke tallet. Gi derfor alle tallene like mange desimaler. Da er alle tusendeler, og vi kan sammenligne dem som hele tall:
+
+0,400   0,380   0,405   0,095
+
+400, 380, 405 og 95 tusendeler. Levi vant, så kom Adil, Mathea og Hodan.`,
+      { eks: "Sett inn < eller >: 2,47 __ 2,469", los: ["Fyll ut: 2,470 og 2,469.", "470 tusendeler er mer enn 469 tusendeler.", "**2,47 > 2,469**. Den åpne siden peker mot det største tallet."] },
+      { eks: "Sett i stigende rekkefølge: 1,2   1,02   1,19   1,201", los: ["Alle har 1 ener. Fyll ut til tre desimaler: 1,200, 1,020, 1,190 og 1,201.", "Tusendelene er 200, 20, 190 og 201.", "I rekkefølge: **1,02 < 1,19 < 1,2 < 1,201**."] },
+      { regel: "Sammenlign fra venstre, plass for plass. Den første plassen der sifrene er ulike, avgjør. Eller fyll ut med nuller til tallene har like mange desimaler.", navn: "Størst eller minst?" },
+      { feil: "«0,709 er større enn 0,8, for 709 er større enn 8.»", rett: "709 er **tusendeler**, og 8 er **tideler**. Skriv 0,8 som 0,800. Nå ser du at 800 tusendeler er mer enn 709." },
+      { feil: "«0,3 er større enn 0,45, for tideler er større enn hundredeler.»", rett: "En tidel er større enn en hundredel, men vi må se på **hvor mange** det er. 0,45 har 4 tideler, og 0,3 har bare 3." },
+`### Desimaltall og brøk side om side
+
+Du kan også sammenligne et desimaltall med en brøk. Gjør om brøken til hundredeler først. ${fr(3, 4)} er ${fr(75, 100)} = 0,75. Derfor er 0,8 litt større enn ${fr(3, 4)}.`,
+      { rad: [{ f: hundre([[75, "bla"]], { alt: "75 av 100 ruter er farget", maks: 150 }), t: "$\\frac{3}{4}$ = 0,75" }, { f: hundre([[80, "gronn"]], { alt: "80 av 100 ruter er farget", maks: 150 }), t: "0,8 = 0,80" }] }
+    ],
+    oppg: [
+      O(1, "Sett inn <, > eller =.\na) 0,6 __ 0,4\nb) 0,30 __ 0,3\nc) 1,25 __ 1,52\nd) 0,07 __ 0,1", "a) >   b) =   c) <   d) <"),
+      O(2, "Sett i stigende rekkefølge (det minste først).\na) 0,5   0,05   0,55   0,505\nb) 3,1   3,09   3,19   3", "a) 0,05   0,5   0,505   0,55\nb) 3   3,09   3,1   3,19"),
+      O(2, "I lengdehopp hoppet Hodan 3,08 m, Levi 3,2 m og Adil 3,15 m. Hvem hoppet lengst, og hvem hoppet kortest?", "Levi hoppet lengst (3,20 m). Hodan hoppet kortest (3,08 m)."),
+      O(3, "Hvilke siffer kan stå på plassen? Skriv alle.\na) 0,6_ > 0,67\nb) 4,_9 < 4,3\nc) 0,50_ > 0,506", "a) 8 og 9   b) 0, 1 og 2   c) 7, 8 og 9"),
+      O(3, `Sett i stigende rekkefølge: 0,7   ${fr(3, 4)}   0,705   ${fr(1, 2)}   0,57`, `${fr(1, 2)}   0,57   0,7   0,705   ${fr(3, 4)}. Som desimaltall: 0,500, 0,570, 0,700, 0,705 og 0,750.`),
+      O(4, "I et løp over 60 meter er den som bruker **kortest** tid, best. Tidene er 9,41 s, 9,4 s, 9,389 s og 9,5 s. Hvem fikk gull, sølv og bronse? Hva ville skjedd om klokka bare viste tideler, og resten av sifrene ble kuttet bort?", "Gull: 9,389 s. Sølv: 9,4 s. Bronse: 9,41 s. Med bare tideler ville tidene vært 9,4, 9,4, 9,3 og 9,5. Da hadde 9,41 og 9,4 delt andreplassen."),
+      O(4, "Finn feilen. «Jeg fyller ut med nuller: 0,3 blir 0,003. Altså er 0,3 mindre enn 0,045.» Hva er galt?", "Nullene må stå **bak**, ikke foran. 0,3 = 0,300. Når nullene settes foran, flytter 3-tallet seg to plasser og blir tusendeler. 0,300 er større enn 0,045."),
+      O(5, "Bruk sifrene 1, 4, 5 og 9 én gang hver i tallene 0,__ og 0,__ (to siffer i hvert tall).\na) Gjør forskjellen mellom tallene så stor som mulig.\nb) Gjør forskjellen så liten som mulig.", "a) 0,95 og 0,14. Forskjellen er 0,81.\nb) 0,51 og 0,49. Forskjellen er 0,02.")
+    ] },
+
+  { navn: "Avrunding og overslag", ferd: ["m6-avrunding"], km: "KM13275 KM13276", antall: 1,
+    inn: [
+`– Hvor lang er banen? roper Gry fra bua. Adil har nettopp målt den til 7,964 meter. – Åtte meter, roper han tilbake.
+
+Han har **avrundet**. Det er å bytte et tall med et enklere tall som ligger nær. Tegnet er ≈, og det leser vi «omtrent lik»: 7,964 ≈ 8.
+
+### Hvem er den nærmeste naboen?
+
+Å runde av er å spørre: Hvilket tall ligger nærmest? Skal svaret ha **én desimal**, er naboene de to tidelene på hver side.`,
+      { f: zoomlinjer([[7.9, 8, .01]], { merk: [[0, 7.964, "7,964"]], alt: "Tallinje fra 7,9 til 8 med en prikk på 7,964" }), t: "7,964 ligger mellom 7,9 og 8,0. Midten er 7,95. Prikken er til høyre for midten, så 8,0 er nærmest." },
+`Vi slipper å tegne hver gang. Sifferet rett etter plassen vi runder av til, sier om vi er før eller etter midten. Er det 0, 1, 2, 3 eller 4, er vi før midten. Er det 6, 7, 8 eller 9, er vi forbi. Er det 5 og ikke noe mer, står vi akkurat midt på. Da er begge naboene like nær, og folk har blitt enige om å gå **opp**.`,
+      { regel: "Se på sifferet rett **etter** plassen du skal runde av til.\n- 0, 1, 2, 3 eller 4: rund **ned**. Sifferet på plassen står.\n- 5, 6, 7, 8 eller 9: rund **opp**. Sifferet på plassen øker med 1.", navn: "Avrundingsregelen" },
+      { eks: "Rund av 3,1482 til a) nærmeste hele tall, b) én desimal, c) to desimaler.", los: ["a) Etter kommaet står 1. Vi runder ned: **3**.", "b) Tidelen er 1. Sifferet etter er 4. Vi runder ned: **3,1**.", "c) Hundredelen er 4. Sifferet etter er 8. Vi runder opp: **3,15**."] },
+      { eks: "Rund av 4,96 til én desimal.", los: ["Tidelen er 9. Sifferet etter er 6, så vi skal opp.", "9 tideler og én til er 10 tideler, altså en ny hel.", "4,96 ≈ **5,0**. Vi skriver nullen for å vise at vi har rundet av til tideler."] },
+      { feil: "2,446 til én desimal: «Først 2,45, og så 2,5.»", rett: "Rund av **én** gang, rett fra det opprinnelige tallet. Etter tidelen står 4, så svaret er **2,4**. 2,446 ligger nærmere 2,4 enn 2,5." },
+`### Overslag: Kan svaret stemme?
+
+Et **overslag** er et regnestykke med avrundede tall. Du gjør det i hodet, og da vet du omtrent hva svaret skal bli. Det avslører tastefeil og komma på feil sted.`,
+      { eks: "Hodan kjøper pensler til 48,50 kr, en malerbakke til 32,90 kr og en rull til 119 kr. Kalkulatoren viser 498,90 kr. Kan det stemme?", los: ["Rund av: 50 + 30 + 120 = 200.", "Svaret skal være omtrent 200 kroner. 498,90 kan ikke stemme.", "Riktig svar er 48,50 + 32,90 + 119 = **200,40 kr**. Hodan hadde slått inn 419 for 119."] },
+`Du velger selv hvor grovt du runder av. Runder du det ene tallet litt opp og det andre litt ned, blir overslaget ofte ganske nøyaktig. Runder du alt opp, blir svaret for stort. Det er lurt når du vil være sikker på at du har **nok** penger.
+
+### Når virkeligheten bestemmer
+
+Noen ganger bestemmer ikke regelen. Mathea trenger 4,2 planker. Butikken selger bare hele. Etter regelen er 4,2 ≈ 4, men da mangler det en bit. Hun må kjøpe **5**. Og har du penger til 6,8 is, får du likevel bare 6.`,
+      { tenk: "Når må du runde opp uansett? Når må du runde ned uansett? Finn ett eksempel til på hver.", svar: "Opp når noe må rekke: busser til en klassetur, bokser med maling, flasker med vann. Ned når noe må være helt ferdig eller betalt: hvor mange hele planker du får ut av et brett, eller hvor mange billetter du har råd til." }
+    ],
+    oppg: [
+      O(1, "Rund av til nærmeste hele tall.\na) 5,3   b) 8,7   c) 12,5   d) 0,49", "a) 5   b) 9   c) 13   d) 0"),
+      O(2, "Rund av til én desimal.\na) 2,34   b) 6,78   c) 0,95   d) 10,04", "a) 2,3   b) 6,8   c) 1,0   d) 10,0"),
+      O(2, "Rund av til to desimaler.\na) 1,237   b) 0,455   c) 3,996", "a) 1,24   b) 0,46   c) 4,00"),
+      O(3, "Gjør et overslag. Velg så det svaret som kan stemme.\na) 19,8 · 5,1:   10,098   100,98   1009,8\nb) 61,2 : 2,9:   2,11   21,1   211", "a) 20 · 5 = 100, altså 100,98.\nb) 60 : 3 = 20, altså 21,1."),
+      O(3, "Hvor mange?\na) 27 elever skal kjøre i biler med plass til 4 elever i hver. Hvor mange biler trengs?\nb) En planke er 4,8 m. Hvor mange biter på 0,9 m kan du sage av den?", "a) 27 : 4 = 6,75, og da trengs det 7 biler.\nb) 5 biter er 4,5 m, og 6 biter er 5,4 m. Det blir 5 biter."),
+      O(4, "Et tall med to desimaler er rundet av til 3,6.\na) Hva er det minste tallet kan ha vært?\nb) Hva er det største?", "a) 3,55   b) 3,64"),
+      O(4, "Levi har 200 kr og vil kjøpe tre ting til 64,90 kr, 58,50 kr og 71,90 kr. Han runder ned alle: 60 + 50 + 70 = 180. «Det går bra!» Hvorfor er overslaget hans dårlig valgt, og har han nok?", "Når han må være sikker på å ha nok, bør han runde opp: 65 + 60 + 72 = 197. Da vet han at det går. Nøyaktig sum er 195,30 kr, så han har nok. Men å runde ned kunne lurt ham."),
+      O(5, "Kontoret skriver «8 km til Furumo». På et annet skilt står det «8,0 km». Hva kan avstanden være i hvert av tilfellene? Hvorfor er det forskjell på 8 og 8,0 når noe er målt?", "8 km er rundet av til hele kilometer. Avstanden er fra 7,5 km og opp til 8,5 km. 8,0 km er rundet av til tideler. Da er den fra 7,95 km og opp til 8,05 km. Nullen viser at det er målt mer nøyaktig, selv om tallene 8 og 8,0 er like store.")
+    ] }
+  ,
+  { navn: "Siste slag: Skriv tallene på samme form", ferd: [], km: "KM13275",
+    inn: [
+`Hver bane slutter med et siste slag. Der får du en **arbeidsmåte** som hjelper når en oppgave ser vanskelig ut, noen blandede oppgaver og lappen fra Hjørdis.
+
+Den første arbeidsmåten er enkel: **Får du tall på ulike former, gjør dem like først.** Det kan være meter og centimeter, brøk og desimaltall, eller tall med ulikt antall desimaler. Så lenge de er ulike, må du tenke på to ting samtidig. Når de er like, kan du bare se.`,
+      { eks: "Fire planker ligger bak bua. De er merket 1,2 m, 118 cm, " + bl(1, 1, 4) + " m og 1 m 19 cm. Hvilken er lengst, og passer noen av dem i en åpning på 1,195 m?", los: ["Skriv alle i meter med desimaler: 1,2 m, 1,18 m, 1,25 m og 1,19 m.", "Fyll ut til tre desimaler, for åpningen har tre: 1,200, 1,180, 1,250 og 1,190.", "Lengst er 1,250, altså planken på " + bl(1, 1, 4) + " m.", "Åpningen er 1,195 m. Planker som er kortere enn det, får plass: **118 cm** og **1 m 19 cm**.", "Kontroll i centimeter: 120, 118, 125 og 119, og åpningen er 119,5. Det stemmer."] },
+`Se at vi kontrollerte med en **annen enhet**. Får du samme svar på to måter, kan du stole på det. Å bare lese over den første utregningen er mye svakere, for da gjør vi gjerne samme feil en gang til.
+
+Nå er du klar for den første lappen. Den lå under startmatta, og blekket er nesten borte.`,
+      LAPP("A", "Under startmatta på bane 1, Linjalen", "A er bredden på gangen i Sneglehuset, målt i meter.\n\nA har bare én desimal.\n\nA er større enn 0,709 og mindre enn 0,9.\n\nSkriver du A med to desimaler, blir gangen likevel ikke bredere."),
+      { tenk: "Finn A, og skriv tallet på planen din. Hvor mange centimeter er det?", svar: "**A = 0,8 m**, altså 80 cm. Tall med én desimal er 0,7, 0,8 og 0,9. 0,7 er for lite, for 0,700 er mindre enn 0,709. Og 0,9 er ikke mindre enn 0,9. Skrevet med to desimaler er tallet 0,80, og det er like mye." }
+    ],
+    oppg: [
+      O(1, "Skriv i meter, og sett i rekkefølge fra kortest til lengst: 65 cm, 0,7 m, 6 dm, 645 mm.", "6 dm = 0,6 m, 645 mm = 0,645 m, 65 cm = 0,65 m, 0,7 m."),
+      O(2, "Hva er riktig avrundet til nærmeste tidel? Rett det som er galt.\na) 3,86 ≈ 3,8\nb) 0,72 ≈ 0,7\nc) 9,97 ≈ 9,10", "a) Galt: 3,9. b) Riktig. c) Galt: 10,0."),
+      O(3, "Adil leser av fire målinger av samme bane: 7,96 m, 7,964 m, 7,9 m og 8 m. Kan alle være riktige? Forklar.", "Ja. De kan være samme måling, rundet av ulikt. 7,964 er målt i millimeter. Til hundredeler blir det 7,96, og til hele meter 8. Men 7,9 er ikke riktig avrundet til tideler. Det skal være 8,0. Den som skrev 7,9, har kuttet bort siffer i stedet for å runde av."),
+      O(4, "Tegn en tallinje fra 0,7 til 0,9 med passe streker. Merk av alle tallene med **to** desimaler som er større enn 0,709 og mindre enn 0,75. Hvor mange er det?", "0,71, 0,72, 0,73 og 0,74. Det er 4 tall."),
+      O(5, "Lag din egen lapp. Tenk på et tall med høyst to desimaler. Skriv tre hint, der hvert hint alene passer til mange tall, men alle tre til sammen bare passer til ett. La noen andre løse den.", "Svaret er ditt eget. Kontroller ved å skrive opp alle tallene som passer til de to første hintene. Da ser du om det siste hintet bare lar ett stå igjen.")
+    ] }
+  ],
+  sam: ["Etter kommaet kommer **tideler**, **hundredeler** og **tusendeler**. Hver plass er en tidel av plassen til venstre.", "Nuller helt til slutt etter kommaet endrer ikke tallet: 0,8 = 0,80 = 0,800. Nuller inne i tallet må stå.", "På en tallinje finner du først ut hva hver del er verdt. Mellom to desimaltall er det alltid plass til flere.", "Sammenlign fra venstre, plass for plass, eller fyll ut med nuller.", "Rund av ved å se på sifferet rett etter: 0 til 4 ned, 5 til 9 opp. Et overslag viser om svaret kan stemme."] }
+]));
+}

@@ -83,7 +83,7 @@ const scene5 = (b, h, { natt = true, storm = false, spor = true, x = b * .5, y =
 /* ---------- Papir: hytteboka, lapper og skjermer ---------- */
 const HAND5 = `"Segoe Print","Bradley Hand",Kildeserif,Georgia,serif`;
 // En side i hytteboka. linjer: tekst, eller { t, s, f, a, x }. figur legges over
-const bokark5 = (linjer, { b = 460, dato = "", figur = "", h, s = 17, lh = 30, alt, gulnet = false, maks } = {}) => { const H = h || 74 + linjer.length * lh; return ark5(b, H, r5(6, 8, b - 10, H - 12, "rgba(30,30,60,.16)", 6) + r5(2, 2, b - 10, H - 12, gulnet ? "#f4e6c6" : PAP, 6) + Array.from({ length: Math.floor((H - 52) / lh) }, (_, i) => p5(`M18 ${54 + i * lh}H${b - 26}`, "none", gulnet ? "#dcc79a" : "#cfdcec", 1.200)).join("") + p5(`M46 2V${H - 10}`, "none", "#e8a79c", 1.400) + (dato ? t5(b - 26, 34, dato, { s: 14, a: "end", f: "#8a5a3c", v: 600 }) : "") + linjer.map((l, i) => { const o = typeof l === "string" ? { t: l } : l; return t5(o.x || (o.a === "end" ? b - 28 : 56), 54 + i * lh - 7, o.t, { s: o.s || s, a: o.a || "start", f: o.f || BLEKK, v: 600, font: "Kildeserif,Georgia,serif", kurs: true }); }).join("") + figur, maks || b, alt); };
+const bokark5 = (linjer, { b = 460, dato = "", figur = "", h, s = 17, lh = 30, alt, gulnet = false, maks } = {}) => { if (dato) linjer = ["", ...linjer]; const H = h || 74 + linjer.length * lh; return ark5(b, H, r5(6, 8, b - 10, H - 12, "rgba(30,30,60,.16)", 6) + r5(2, 2, b - 10, H - 12, gulnet ? "#f4e6c6" : PAP, 6) + Array.from({ length: Math.floor((H - 52) / lh) }, (_, i) => p5(`M18 ${54 + i * lh}H${b - 26}`, "none", gulnet ? "#dcc79a" : "#cfdcec", 1.200)).join("") + p5(`M46 2V${H - 10}`, "none", "#e8a79c", 1.400) + (dato ? t5(b - 26, 34, dato, { s: 14, a: "end", f: "#8a5a3c", v: 600 }) : "") + linjer.map((l, i) => { const o = typeof l === "string" ? { t: l } : l; return t5(o.x || (o.a === "end" ? b - 28 : 56), 54 + i * lh - 7, o.t, { s: o.s || s, a: o.a || "start", f: o.f || BLEKK, v: 600, font: "Kildeserif,Georgia,serif", kurs: true }); }).join("") + figur, maks || b, alt); };
 // Rundt bordet: byster bak et langt bord, med lampe, bok og sleiv. navn: [["Ylva", "glad"], …]
 const bordet5 = (navn, { b = 760, h = 330, ting = "", sleiva = -1, natt = true, merket = false } = {}) => {
   const n = navn.length, s = Math.min(1.250, (b - 30) / n / 92), dx = (b - 20) / n, y0 = h - 78 - 118 * s, [d, f] = ton5(["#5a331f", "#7d4a2b"]), [d2, f2] = ton5(["#c98d4f", "#a96f38"]);
@@ -213,7 +213,7 @@ Hele vinteren gikk tre hester opp og ned. I juli 1924 ble hytta satt sammen igje
         ]
       },
       {
-        navn: "Fort, sakte eller på jakt", ferd: ["l5-lesemaate"], antall: 1,
+        navn: "Fort, sakte eller på jakt", ferd: ["l5-lesemaate"], antall: [0, 1, 1, 0, 1],
         inn: [
           `Det er 23 bøker på Stormbu, og de skulle vare i flere dager. Sunniva leste en krim om natta med hodelykt. Idris lette etter ordet *lavtrykk* i et leksikon. Ylva sto foran hylla og prøvde å finne ut hvilken bok hun hadde lyst på. Alle tre leste, men de leste på hver sin måte.
 
@@ -251,7 +251,7 @@ Når du nærleser, går du sakte. Det gjør du når det er farlig å ta feil, n�
         ]
       },
       {
-        navn: "Oppslag og bruksanvisninger", ferd: ["l5-oppslag"], antall: 1,
+        navn: "Oppslag og bruksanvisninger", ferd: ["l5-oppslag"], antall: [1, 0, 1, 0, 1],
         inn: [
           `Et oppslag er en tekst som skal brukes. Den er kort fordi folk leser den stående, ofte med sekken på ryggen. Det betyr ikke at den er lett. I korte tekster har hvert lille ord en jobb, og det er de små ordene folk overser.
 

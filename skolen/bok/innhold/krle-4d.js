@@ -2,7 +2,7 @@
    I islam-delen vises bare mønster og skrift. */
 {
 BOKER["krle-4"].mer = [...(BOKER["krle-4"].mer || []), () => {
-const { portrett, S, FA, G, C, P, R, E, EM, TX, TL, rekt, strek, flate, toning, skinn, stjerner, stjerne, scene, fig, klipp, pp, hd, hodet, U, boble, ark, tegn, sjo, bolge, O, kobl, kryss, nummer, kort, snakkis, steg, TROB, RUTE, ruteB, T, symb, inni, veggen, salen, slump, flamme, lys, bilde } = BOKER["krle-4"].v();
+const { portrett, S, FA, G, C, P, R, E, EM, TX, TL, rekt, strek, flate, toning, skinn, stjerner, stjerne, scene, fig, klipp, pp, hd, hodet, U, boble, ark, tegn, sjo, bolge, O, kobl, kryss, nummer, kort, snakkis, steg, TROB, RUTE, ruteB, T, symb, inni, veggen, salen, slump, flamme, lys, bilde, husk } = BOKER["krle-4"].v();
 /* ---------- Tegninger ---------- */
 const pol = (x, y, r, a) => { const q = (a - 90) * Math.PI / 180; return [rd(x + r * Math.cos(q)), rd(y + r * Math.sin(q))]; };
 const bue = (x, y, r1, r2, a1, a2) => { const s = a2 - a1 > 180 ? 1 : 0, [p, q, u, v] = [pol(x, y, r2, a1), pol(x, y, r2, a2), pol(x, y, r1, a2), pol(x, y, r1, a1)]; return `M${p.join(" ")}A${r2} ${r2} 0 ${s} 1 ${q.join(" ")}L${u.join(" ")}A${r1} ${r1} 0 ${s} 0 ${v.join(" ")}Z`; };
@@ -90,7 +90,7 @@ const kap4 = { navn: "Året på veggen", f: fig(1000, 230, [["#cfdcf0", "❄️"
     O(4, "Velg et kunstverk, et hus eller en sang fra dette kapitlet. Lag en presentasjon på ett minutt med de fire stegene. Skriv stikkordene her.", "", "Sjekk stikkordene: Sier du hva det er og hvor det kommer fra? Beskriver du før du forklarer? Sier du hva det betyr for noen, og hva du selv kjente?", { linjer: 5 }),
     O(5, "«De blir uvenner av å ikke ha blitt spurt», sa Kofi. Finn ett eksempel fra kapitlet og ett fra livet ditt der dette stemmer. Finnes det et eksempel der det **ikke** stemmer?", "", "For eksempel: Grace tok fram spikeren uten å spørre, og da ble det stille i rommet. Hjemme: Noen lånte sykkelen uten å spørre. Stemmer ikke: Noen ganger er man uvenner fordi man er helt uenige om noe viktig, selv om alle ble spurt.", { linjer: 6 })
   ], antall: [1, 0, 1, 1, 1] }
-], sam: ["**Kirkeåret** begynner første søndag i advent. Lilla er ventetid, hvit er fest, rød er pinse, og grønn er tida der ting vokser.", "I samisk tradisjon er det **åtte årstider**. **6. februar** er samefolkets dag.", "Mange høytider følger **årstida**: lys når det er mørkt, nytt liv om våren, takk om høsten.", "Noen religioner har mange bilder. I moskeer og synagoger er det ikke bilder av Gud. Der finner du blant annet mønstre og **kalligrafi**.", "**Joik**, orgel, sjofar, kirtan og syngebolle er noen av lydene folk bruker. Et **kompromiss** er en løsning alle kan leve med."] };
+], sam: ["**Kirkeåret** begynner første søndag i advent. Lilla er ventetid, hvit er fest, rød er pinse, og grønn er tida der ting vokser.", "I samisk tradisjon er det **åtte årstider**. **6. februar** er samefolkets dag.", "Mange høytider følger **årstida**: lys når det er mørkt, nytt liv om våren, takk om høsten.", "Noen religioner har mange bilder. I moskeer og synagoger er det ikke bilder av Gud. Der finner du blant annet mønstre og **kalligrafi**.", "**Joik**, orgel, sjofar, kirtan og syngebolle er noen av lydene folk bruker. Et **kompromiss** er en løsning alle kan leve med."], samf: husk([["🕯️", "Advent", "#ffe3a0"], ["🌙", "Ramadan", "#d5ecd9"], ["🎨", "Holi", "#cfe3f7"], ["❄️", "Åtte årstider", "#ffd0c2"], ["🎵", "Joiken", "#e6dcf5"], ["🚪", "Skapet på hjul", "#fbe6f0"]]) };
 return [kap4];
 }];
 }

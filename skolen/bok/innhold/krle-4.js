@@ -77,6 +77,8 @@ const snakkis = (folk, { h = 330, bak = "#e8ecf8", s = 27 } = {}) => { const n =
 // Vei med steg. l: ["tekst\ntekst", …]
 const steg = (l, { f = ["#ffe3a0", "#ffd0c2", "#d5ecd9", "#cfe3f7", "#e3d9f7", "#fff1b8"], h = 170 } = {}) => { const kol = 3, d = 1000 / kol, r = Math.ceil(l.length / kol); return ark(1000, r * h, l.map((t, i) => { const y0 = Math.floor(i / kol), k = i % kol, x = k * d, y = y0 * h, q = t.split("\n"), z = Math.min(29, (d - 96) / Math.max(...q.map(w => w.length * .53))); return R(x + 8, y + 8, d - 30, h - 22, f[i % f.length], 16, 2.6) + C(x + 44, y + h / 2 - 3, 25, "#fff", 2.6) + TX(x + 44, y + h / 2 + 8, i + 1, { s: 31 }) + TL(x + 80, y + h / 2 + 6 - (q.length - 1) * z * .6, q, { s: z, a: "start", lh: z * 1.2 }) + (k < kol - 1 && i < l.length - 1 ? P(`M${x + d - 20} ${y + h / 2 - 16}L${x + d + 4} ${y + h / 2 - 3}L${x + d - 20} ${y + h / 2 + 10}Z`, S, 0) : ""); }).join(""), "Steg etter hverandre"); };
 const portrett = (n, { bak = "#dfe7f6", ...o } = {}) => fig(210, 226, `<circle cx="105" cy="112" r="100" fill="${bak}"/>` + klipp(`<path d="M0 0H210V160A100 100 0 0 1 5 130Z"/><circle cx="105" cy="112" r="100"/>`, G(105, U[n].voksen ? 268 : 222, 1.12, pp(n, o))), "Portrett", 210);
+// Seks ting fra kapitlet, til sammendraget: kan du fortelle om alle seks?
+const husk = l => fig(1000, 520, R(4, 4, 992, 512, "#fbf8f0", 18, 2.6) + TX(500, 54, "Kan du fortelle om alle seks?", { s: 34 }) + l.map(([e, t, f], i) => { const x = 180 + (i % 3) * 320, y = 160 + Math.floor(i / 3) * 218; return C(x, y, 76, f, 3) + EM(x, y + 27, e, 78) + TX(x, y + 116, t, { s: 29, v: 700 }); }).join(""), "Seks små bilder: " + l.map(q => q[1]).join(", "));
 
 /* ---------- Tranhuset, nøkkelen og veggen ---------- */
 // Tranhuset sett forfra. Står i (0, 0) med bunnen midt på. Ca. 380 bredt og 400 høyt
@@ -113,13 +115,71 @@ const hundre = l => { const f = l.flatMap(([n, c]) => Array(n).fill(c)); return 
 const forside = () => { const b = 794, h = 720; return fig(b, h, toning(b, h, "#f7b56b", "#fde9c4") + flate("M0 470L110 380L230 440L390 330L560 440L680 370L794 430V560H0Z", "#c98a6a") + C(640, 150, 54, "#fff1c4", 0) + rekt(0, 520, b, 200, "#4f8fae") + [[30, 560], [560, 552], [640, 640], [60, 690]].map(([x, y]) => bolge(x, y, 120)).join("") + G(400, 506, 1.22, tranhuset({ lys: true, rampe: false }))
   + brygge(-10, 548, 820, 90) + [["torbjorn", 48], ["idris", 118], ["elle", 190], ["gro", 610], ["arun", 680], ["grace", 748]].map(([n, x], i) => G(x, 600, 1.02, pp(n, { se: x < 400 ? 4 : -4, munn: i % 2 ? "smil" : "ler", h: x < 400 ? [44, -120] : [30, -70], v: x < 400 ? [-30, -70] : [-44, -120] })) + G(x + (x < 400 ? 48 : -48), 474, .5, P("M-26 -34H26V34H-26Z", "#fffdf6", 5) + strek("M-16 -16H16M-16 0H16M-16 16H4", "#8a8fa3", 5))).join("")
   + G(302, 616, 1.04, pp("leo", { munn: "o", se: 3 })) + G(372, 622, 1.04, pp("mira", { munn: "ler", h: [40, -150] })) + G(452, 618, 1.04, pp("omar", { munn: "smil", se: 2 })) + G(532, 622, 1.04, pp("una", { munn: "smil", v: [-34, -110], se: -3 })) + G(200, 704, 1.2, selvann({ munn: "ler", se: 4 })) + `<g transform="translate(300 640) rotate(74)">` + nokkel(.86, "#8a8fa0") + "</g>", "Et stort, gult trehus på brygga. Folk står i kø med brev i hånda, og selen Selma har funnet en nøkkel i vannet"); };
-return { ...FF, FA, portrett, rekt, strek, flate, TL, toning, skinn, slump, stjerner, stjerne, flamme, lys, maane, palme, U, pp, hodet, hd, klokka, pute, O, inni, TROB, utsn, RUTE, symb, UTS, T, kobl, kryss, nummer, kort, ruteB, klippB, snakkis, steg, tranhuset, nokkel, merke, LAG, skrap, veggen, salen, havna, brevkort, hundre, forside };
+return { ...FF, FA, portrett, rekt, strek, flate, TL, toning, skinn, slump, stjerner, stjerne, flamme, lys, maane, palme, U, pp, hodet, hd, klokka, pute, O, inni, TROB, utsn, RUTE, symb, UTS, T, kobl, kryss, nummer, kort, ruteB, klippB, snakkis, steg, tranhuset, nokkel, merke, LAG, skrap, veggen, salen, havna, brevkort, hundre, husk, forside };
 }
 
 bok("krle-4", { navn: "KRLE 4", under: "Huset alle ville ha", fag: ["krle"], trinn: 4, sett: ["krle-4"], tegn: ["folk", "tro", "kart"], v: V, forside: () => V().forside(),
   om: "På brygga i Havna står et gammelt hus som lukter tran. Det skal åpnes igjen, og ti brev ligger på bordet i kommunen: fra et barnekor, en islamsk forening, en danseklubb, en tømrer med store middager og en mann på 84 som ikke er med i noe. Alle vil ha huset. Det finnes én nøkkel. Nå er det 4B som må finne ut av det. Underveis hører de om et telt med åpne vegger, et ekorn som bygde bro og fanger i en hule. De lærer hva folk tror på, hva de er uenige om, og hvordan man finner ut hva som er sant. Og for hvert lag maling som skrapes av veggen i salen, kommer de nærmere noe rødt som noen har prøvd å skjule.",
-  bruk: "Boka er for et barn på ni eller ti år som leser selv. Den kan også leses sammen, ett delkapittel om gangen.\n\n- **Du er med i utvalget.** Skaff deg en skrivebok. Der lager du din egen plan for Tranhuset, og du forandrer den når du får vite mer.\n- **Hvem forteller?** Boka sier «kristne tror», «mange muslimer» og «i humanismen». Slik kan alle lære om en tro uten å måtte ha den. Hver person i boka svarer bare for seg selv.\n- **Ingen bilder av profetene.** I islam lager mange ikke bilder av profetene. Derfor viser boka steder, dyr og ting når den forteller om dem. Det gjelder også Abraham og Moses.\n- **Snakk sammen** har ikke ett riktig svar. Bakerst står det tanker å gå videre med, ikke hva du skal mene.\n- **Oppgavene** har fem nivåer, fra Start til Ekspert. Hopp gjerne fram og tilbake.\n\nNoen steder handler det om krig, sorg og urett. Der er det fint å ha en voksen i nærheten.",
-  ord: { "ansvar": "x" }
+  bruk: "Boka er for et barn på ni eller ti år som leser selv. Den kan også leses sammen, ett delkapittel om gangen.\n\n- **Du er med i utvalget.** Skaff deg en skrivebok. Der lager du din egen plan for Tranhuset, og du forandrer den når du får vite mer.\n- **Hvem forteller?** Boka sier «kristne tror», «mange muslimer» og «i humanismen». Slik kan alle lære om en tro uten å måtte ha den. Hver person i boka svarer bare for seg selv.\n- **Ingen bilder av profetene.** I islam lager mange ikke bilder av profetene. Derfor viser boka steder, dyr og ting når den forteller om dem. Det gjelder også Abraham og Moses.\n- **Snakk sammen** har ingen fasit. Til de åpne oppgavene står det tanker å gå videre med bakerst, ikke hva du skal mene.\n- **Oppgavene** har fem nivåer, fra Start til Ekspert. Hopp gjerne fram og tilbake.\n\nNoen steder handler det om krig, sorg og urett. Der er det fint å ha en voksen i nærheten.",
+  ord: {"adopsjon": "Når et barn får nye foreldre for resten av livet.",
+    "agnostiker": "En som mener at vi ikke kan vite om det finnes en gud.",
+    "antisemittisme": "Hat eller fordommer mot jøder.",
+    "arabesk": "Et mønster som ser ut som det kan vokse for alltid. Vanlig i islamsk kunst.",
+    "ateist": "En som ikke tror at det finnes noen gud.",
+    "barnekonvensjonen": "FNs avtale fra 1989 om rettighetene til alle barn.",
+    "bønn": "Å snakke med Gud, høyt eller inni seg.",
+    "dilemma": "Et valg der ingen av svarene er helt gode.",
+    "disippel": "En av dem som fulgte Jesus og lærte av ham.",
+    "duodji": "Samisk håndverk, for eksempel kniver, kopper og vevde bånd.",
+    "etikk": "Å tenke grundig over hva som er rett og galt.",
+    "evangelium": "En av de fire bøkene i Bibelen som forteller om livet til Jesus.",
+    "fakta": "Noe som kan undersøkes, og som andre også kan sjekke.",
+    "faste": "Å la være å spise, eller å la være noe annet, en tid. Ofte av religiøse grunner.",
+    "filosofi": "Å undersøke store spørsmål ved å tenke og snakke sammen. Ordet betyr «kjærlighet til visdom».",
+    "fordom": "Å ha bestemt seg for hvordan noen er, før man kjenner dem.",
+    "fornorsking": "Da staten prøvde å få samer og kvener til å slutte med sitt eget språk og bli norske.",
+    "fosterfamilie": "En familie som tar vare på et barn som trenger det en tid.",
+    "gylne regel, den": "Gjør mot andre det du vil at de skal gjøre mot deg. Finnes i mange religioner og livssyn.",
+    "hellig": "Noe som er helt spesielt for dem som tror, og som de behandler med ekstra respekt.",
+    "humanisme": "Et livssyn uten gud. Mennesker må selv tenke, velge og ta vare på hverandre.",
+    "ikon": "Et hellig bilde, ofte malt på tre med gull. Viktig i ortodokse kirker.",
+    "imam": "Den som leder bønnen i en moské.",
+    "innlevelse": "Å prøve å forstå hvordan en annen har det. Kalles også empati.",
+    "joik": "Samisk sang. Man joiker en person, et dyr eller et sted.",
+    "kalligrafi": "Vakker skrift som er laget med øvede hender.",
+    "katedral": "Hovedkirka til en biskop.",
+    "kilde": "Noe eller noen du får vite noe fra, for eksempel en bok, et hus eller et menneske.",
+    "kompromiss": "En løsning der alle får noe, og alle gir noe.",
+    "Koranen": "Den hellige boka i islam.",
+    "kosher": "Mat som følger de jødiske matreglene.",
+    "halal": "Det som er tillatt i islam. Brukes mest om mat.",
+    "likeverd": "At alle mennesker er like mye verdt.",
+    "lignelse": "En fortelling som Jesus brukte for å få folk til å tenke.",
+    "livssyn": "Tanker om hva som er viktig i livet, og hva som er rett og galt.",
+    "mandala": "Et rundt mønster med mening. Brukes særlig av buddhister og hinduer.",
+    "meditasjon": "Å sitte i ro og samle tankene, ofte om pusten.",
+    "menighet": "De som hører sammen i en kirke eller en annen trosgruppe.",
+    "menneskerettigheter": "Rettigheter som gjelder alle mennesker. FN ble enige om dem i 1948.",
+    "menneskeverd": "Verdien alle har bare fordi de er mennesker.",
+    "mening": "Det noen synes. Andre kan synes noe annet.",
+    "mosaikk": "Et bilde satt sammen av små biter av stein eller glass.",
+    "muslimfiendtlighet": "Hat eller fordommer mot muslimer.",
+    "pilegrim": "En som reiser til et hellig sted.",
+    "profet": "Et menneske som de troende mener har fått et budskap fra Gud.",
+    "rasisme": "Å behandle folk dårlig på grunn av hudfarge eller hvor familien kommer fra.",
+    "religion": "En tro på en gud, flere guder eller noe annet hellig, med fortellinger, fester og regler.",
+    "religionsfrihet": "Retten til å velge, bytte eller la være å ha en religion.",
+    "respekt": "Å vise at den andre er viktig, også når dere er uenige.",
+    "ressurs": "Noe vi kan bruke, som vann, tre, mat og tid.",
+    "ritual": "En handling som blir gjort på samme måte hver gang, og som betyr noe.",
+    "stupa": "En rund, buddhistisk bygning som minner om Buddha.",
+    "symbol": "Et tegn som står for noe mer enn det du ser.",
+    "tankeeksperiment": "Å late som om noe umulig er mulig, for å finne ut hva man mener.",
+    "toleranse": "Å la andre tro, mene og leve annerledes enn deg.",
+    "Toraen": "Den hellige teksten i jødedommen. Den blir lest fra en rull i synagogen.",
+    "tradisjon": "Noe folk har gjort lenge og lærer videre til de neste.",
+    "trosfortelling": "En fortelling som viser hva noen tror på. Man kan ikke sjekke alt i den, men den kan bety mye.",
+    "trossamfunn": "En gruppe som hører sammen om en tro."}
 }, () => {
 const { portrett, S, FA, G, C, P, R, E, EM, TX, TL, rekt, strek, flate, toning, skinn, stjerner, scene, fig, klipp, pp, hd, U, selma, selvann, boble, ark, tegn, jaNei, sjo, brygge, bolge, bilde, blokk, gran, tre, O, kobl, kryss, nummer, kort, snakkis, steg, TROB, T, tranhuset, nokkel, veggen, salen, havna, brevkort, hundre, skrap, hus } = V();
 /* ---------- Tegninger til kapittel 1 ---------- */
