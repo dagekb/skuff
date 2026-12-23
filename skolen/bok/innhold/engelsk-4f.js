@@ -85,7 +85,7 @@ Mira looks to the left. Mira looks to the right.
 “She's reading it now,” says Mira. “And now a guard is coming. He's waving his arms. And now she's waving back.”`, "ring;ringe|fastest;raskeste|steam train;damptog|strange;rar|bench;benk|sign;skilt|do not climb;ikke klatre|guard;vakt"),
       "Alt dette skjer **akkurat nå**, mens Layla ser på. Da bruker engelsk to deler: en form av {en:be}, og verbet med {en:-ing}.",
       { tab: [["Hvem", "be", "verb + -ing"], ["{en:I}", "{en:**am**}", "{en:listen**ing**}"], ["{en:he, she, it}", "{en:**is**}", "{en:climb**ing**}"], ["{en:you, we, they}", "{en:**are**}", "{en:stand**ing**}"]], t: "Kort: {en:I'm listening. She's climbing. We're standing.}" },
-      { f: museum(), t: "{en:What is happening in the museum?} Skiltet på veggen sier {en:Please do not climb on the trains}. Akkurat nå står Tone på gulvet. Det varer ikke lenge." },
+      { f: museum(), t: "{en:What is happening in the museum?} Akkurat nå står Tone på gulvet. Det varer ikke lenge." },
       { regel: "{en:She **reads** every day.} (Det gjør hun ofte.)\n{en:She **is reading** now.} (Det skjer akkurat nå.)\n\nPå norsk sier vi «Hun leser» begge ganger.", navn: "To slags nå" },
       { feil: "{en:Look! It snows! He drinking tea.}", rett: "{en:Look! It **is snowing**! He **is** drinking tea.} Sier du {en:Look!}, skjer det nå, og da må begge delene være med: {en:is} og {en:-ing}." },
       "### Slik staver du",

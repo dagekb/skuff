@@ -14,7 +14,7 @@ const lagene = () => { const rad = (x, ar, nye) => G(x, 0, 1, TX(140, 26, ar, { 
 // Samtalen går i ring
 const ringen = () => { const k = [[430, 52, "Påstand", "«Mot er å …»", "#f7dcb0"], [690, 150, "Spørsmål", "«Gjelder det alltid?»", "#cfe0ef"], [430, 248, "Moteksempel", "«Hva med …?»", "#f3cdc4"], [170, 150, "Bedre påstand", "«Da må det være …»", "#cfe5cc"]]; return fig(860, 300, L("M546 60Q650 74 676 108m-14 -8l14 8l3 -17M676 194Q640 238 552 250m13 -13l-13 13l17 5M308 250Q210 236 182 194m-4 17l4 -17l14 9M184 108Q214 70 312 58m-13 -9l13 9l-11 13", "var(--ink)", 4) + k.map(([x, y, t, u, f]) => R(x - 122, y - 38, 244, 76, f, 12, 2.4) + TX(x, y - 5, t, { s: 20, v: 800 }) + TX(x, y + 21, u, { s: 16.5, v: 600 })).join(""), { maks: 620, alt: "En ring: påstand, spørsmål, moteksempel, bedre påstand, og så rundt igjen" }); };
 
-const kap8 = { navn: "Treneren som bare spurte", f: tavle(["I", "M", "Z", "Y", "S", "J", "A"], "snakk", ["M508 104C540 80 580 66 612 62", "M302 184C360 200 420 170 468 142"], { i: 3 }), inn: [
+const kap8 = { navn: "Treneren som bare spurte", f: tavle(["I", "M", "Z", "Y", "S", "J", "A", ""], "snakk", ["M434 206C390 214 350 210 312 200", "M508 206C550 212 590 210 618 202"], { i: 7, plass: [[90, 125], [270, 60], [270, 190], [470, 96], [660, 55], [660, 195], [840, 125], [470, 206]] }), inn: [
   `Tirsdag 1. juni manglet det en på trening som aldri hadde manglet før. Det var Bodil. På døra til klubbhuset hang det en lapp.`,
   { f: lapp(), t: "Lappen på døra." },
   `«Er dette lov?» sa Sindre.
@@ -55,7 +55,7 @@ En slik tenkt situasjon er et **tankeeksperiment**. Du kan ikke måle deg fram t
 
 Et annet berømt tankeeksperiment er **hulen** til filosofen Platon. Noen fanger har sittet i en hule hele livet og sett på skygger på veggen. De tror at skyggene er alt som finnes. Bak dem går det folk som bærer figurer forbi et bål. Så slipper én fri og ser sola.`,
     { f: F.bilde("hule", { navn: true, anim: false }), t: "Hulen. **Hva i livet ditt kan være en skygge på veggen? Tenk på noe du bare har sett på en skjerm.**" },
-    { feil: "Mange tror at den som skifter mening, har tapt.", rett: "Den som får en god grunn og skifter mening, har lært noe. Det er de andre som står stille." },
+    { feil: "Mange tror at den som skifter mening, har tapt.", rett: "Den som får en god grunn og skifter mening, har lært noe. Det er lov å si: «Det hadde jeg ikke tenkt på.»" },
     `### Åpne og lukkede spørsmål
 «Når ble Hov IL stiftet?» er et **lukket** spørsmål. Det har ett svar, og Arvid vet det. «Når er en regel urettferdig?» er et **åpent** spørsmål. Der kan flere svar være gode. Men ikke alle er like gode, for noen har bedre grunner enn andre.`
   ], oppg: [

@@ -133,6 +133,7 @@ return [
     O(5, "Tenk deg at du får sende en ting til et barn som bor langt borte. Hva vil du sende? Hvordan skal den komme fram? Tegn.", tegn(560), "Den kan for eksempel reise med postbil, tog, fly og båt, og mange folk må hjelpe til."),
   ] },
   ],
+  samf: F.folk.ark(1000, 236, [["👩🏽‍🚒", "brann", "#fde3dd"], ["🚌", "buss", "#fff3cf"], ["🦷", "tenner", "#e2f1f8"], ["🧑🏻‍🍳", "mat", "#e6f4dc"], ["🔧", "verksted", "#ece6fb"]].map(([e, t, f], i, a) => { const b = 1000 / a.length; return F.folk.R(i * b + 7, 6, b - 14, 224, f, 18, 3) + F.folk.EM((i + .5) * b, 128, e, 96) + F.folk.TX((i + .5) * b, 204, t, { s: 34 }); }).join(""), "Bilder til sammendraget"),
   sam: ["Et **yrke** er det en voksen jobber med. Alle yrker er for alle.", "Er du borte: Stå stille, rop navnet, og spør en på jobb.", "Å si fra er ikke å sladre. Er noen i fare, henter du en voksen.", "En hemmelighet som gjør vondt, skal du fortelle.", "Mange folk hjelper oss, også folk vi aldri har møtt."] },
 ];
 }];

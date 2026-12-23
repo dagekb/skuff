@@ -194,6 +194,7 @@ return [
     O(5, "Et bilde på nettet viser en hai som svømmer i ei gate. Er det sant? Hvordan kan dere finne det ut?", "", "Bilder kan være laget eller forandret på en datamaskin. Spør en voksen. Let sammen etter det samme bildet andre steder: Hvem laget det? Skriver flere om det samme?"),
   ] },
   ],
+  samf: F.folk.ark(1000, 236, [["🔥", "110", "#fde3dd"], ["🚓", "112", "#e2f1f8"], ["🚑", "113", "#fff3cf"], ["📞", "116 111", "#e6f4dc"]].map(([e, t, f], i, a) => { const b = 1000 / a.length; return F.folk.R(i * b + 7, 6, b - 14, 224, f, 18, 3) + F.folk.EM((i + .5) * b, 128, e, 96) + F.folk.TX((i + .5) * b, 204, t, { s: 34 }); }).join(""), "Bilder til sammendraget"),
   sam: ["Alle barn i verden har de samme **rettighetene**.", "**110** er brann, **112** er politi, og **113** er ambulanse.", "Alarmtelefonen for barn og unge er **116 111**.", "Ved vannet har du vest. Brenner det, går du ut og ringer 110.", "I trafikken: stopp, se, hør og gå. Bruk refleks og hjelm.", "Spør før du viser fram et bilde av noen.", "**Gåten:** A er Arne, E er Elle, og G er Grete. Men hvor er Grete nå?"] },
 ];
 }];

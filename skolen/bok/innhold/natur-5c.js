@@ -156,7 +156,7 @@ BOKER["natur-5"].mer = [...(BOKER["natur-5"].mer || []), () => [
     { grad: 4, sp: "Løvetannfrø har fallskjerm. Rognebær er røde og søte. Forklar hvordan hvert av dem får frøene langt bort, og hva som skjer med frøet i rognebæret på veien.", svar: "Løvetannfrøet svever med vinden. Rognebæret blir spist av fugler. Bæret fordøyes, men frøene kommer hele ut igjen med møkka, ofte langt unna.", linjer: 4 },
     { grad: 5, sp: "En kommune vil slå alle veikanter korte hver uke, «så det ser ryddig ut». Skriv et innlegg der du forklarer hva det gjør med ville blomster, pollinerende insekter og maten vår. Kom med ett forslag som kan passe for alle.", svar: "For eksempel: Når veikanten slås før plantene har satt frø, blir det færre blomster neste år. Humler og bier mister maten. Da blir det også færre til å pollinere bær og frukt. Forslag: Slå bare der sikten er viktig, og slå resten én gang på sensommeren.", linjer: 7, bred: true }
   ] },
-  { navn: "Hvem spiser hvem på vidda?", ferd: ["nf5-naeringsnett"], km: "KM13845", antall: [1, 2, 1, 1, 2], inn: [
+  { navn: "Hvem spiser hvem på vidda?", ferd: ["nf5-naeringsnett"], km: "KM13845 KM13853", antall: [1, 2, 1, 1, 2], inn: [
     "Fra vinduet i fellesrommet så Mattis en hvit prikk som flyttet seg. Den stoppet, la hodet på skakke, hoppet høyt og stupte ned i snøen. Da den kom opp, hadde den noe i munnen. En fjellrev hadde hørt et lemen under snøen.",
     "Gresset fanget energien fra sola i fjor sommer. Lemenet spiste gresset. Reven spiste lemenet. En rekke som dette kalles en **næringskjede**.",
     { f: F.naeringskjede(["gress", "lemen", "fjellrev"], { sol: true, roller: true }), t: "Pila går fra den som blir spist, til den som spiser. Den viser veien energien tar." },

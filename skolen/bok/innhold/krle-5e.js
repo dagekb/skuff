@@ -25,7 +25,7 @@ Rakel tenkte lenge på det spørsmålet. «Før var det det», sa hun. «Nå er 
 
 «Til det er mørkt på lørdag.»
 
-Det ble stille i garderoben. Ni barn prøvde å se for seg det.`,
+Det ble stille i garderoben. Åtte barn prøvde å se det for seg.`,
   { f: protokoll("Hov IL, våren", ["Dato", "Mot", "Mangler", "Grunn"], [140, 100, 120, 260], [["lør. 24. april", "Vik", "Rakel", "Sabbat, og pesach"], ["ons. 28. april", "Lo", "–", ""], ["lør. 8. mai", "Nes", "Rakel", "Sabbat"]], { maks: 560, alt: "Protokollen i april og mai. Rakel mangler på to lørdager." }), t: "Fra protokollen i april og mai." }
 ], laer: ["hva pakten, Toraen og synagogen betyr for jøder", "hvorfor det er lov å være uenig i jødedommen", "hva som skjer på sabbaten og i de store høytidene", "litt av jødenes historie i Norge, og hva antisemittisme er"], del: [
   { navn: "En avtale og en rull", ferd: ["kr5-jodedom"], km: "KM14609 KM14603", antall: [2, 1, 2, 2, 2], inn: [

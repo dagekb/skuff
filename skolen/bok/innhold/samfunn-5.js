@@ -387,15 +387,14 @@ bok("samfunn-5", {
     { grad: 1, sp: "Hvilken vei renner Rhinen? Hvilket land får vannet til slutt?", svar: "Fra Alpene i sør mot Nordsjøen i nord. Nederland får vannet til slutt." },
     { grad: 2, sp: "Sett i riktig rekkefølge: Landene lager en felles plan · Laksen er borte · Laks blir talt i elva igjen · Det brenner i et lager ved Basel", svar: "Laksen er borte (rundt 1950) · Det brenner i et lager ved Basel (1986) · Landene lager en felles plan (1987) · Laks blir talt i elva igjen (fra 1990)." },
     { grad: 3, sp: "Hvorfor kunne ikke Nederland løse problemet alene?", svar: "Mesteparten av forurensningen kom fra land lenger opp i elva. Nederland kunne rense sitt eget utslipp, men ikke stoppe det som kom med vannet." },
-    { grad: 4, sp: "Finn en utfordring i verden i dag som ligner Rhinen: noe ingen land kan løse alene. Forklar hva problemet er, og hvorfor landene må samarbeide.", linjer: 4, svar: "For eksempel plast i havet: Plasten flyter dit strømmen går, og havet mellom landene er det ingen som eier alene. Rydder bare ett land, fortsetter plasten å komme fra andre." },
-    { grad: 5, sp: "Land øverst i ei elv kan tjene penger på å slippe ut skitt, mens land nederst må betale for å rense. Foreslå en regel som ville vært rettferdig. Hvem kan være uenig i den, og hvorfor?", linjer: 4, svar: "For eksempel: Den som forurenser, skal betale for å rydde opp. Fabrikker øverst i elva kan være uenige, fordi varene deres blir dyrere enn varene til andre som slipper å betale. Derfor er det viktig at regelen gjelder for alle landene samtidig." }
+    { grad: 4, sp: "Finn en utfordring i verden i dag som ligner Rhinen: noe ingen land kan løse alene. Forklar hva problemet er, og hvorfor landene må samarbeide.", linjer: 3, svar: "For eksempel plast i havet: Plasten flyter dit strømmen går, og havet mellom landene er det ingen som eier alene. Rydder bare ett land, fortsetter plasten å komme fra andre." },
+    { grad: 5, sp: "Land øverst i ei elv kan tjene penger på å slippe ut skitt, mens land nederst må betale for å rense. Foreslå en rettferdig regel. Hvem kan være uenig, og hvorfor?", linjer: 3, svar: "For eksempel: Den som forurenser, skal betale for å rydde opp. Fabrikker øverst i elva kan være uenige, fordi varene deres blir dyrere enn varene til andre som slipper å betale. Derfor er det viktig at regelen gjelder for alle landene samtidig." }
   ] }
   ],
   sam: [
     "Europa har **rundt femti land**. Noen ligger i to verdensdeler, så tallet er ikke helt sikkert.",
     "Lær landene bit for bit. Bruk **formen** og **naboene**. Et land uten kyst er en **innlandsstat**.",
     "**Hovedstaden** er byen landet blir styrt fra. Den er ikke alltid størst: Bern og Ankara.",
-    "Nordiske flagg har kors. Andre har striper som står eller ligger.",
     "**Bredde først** (nord eller sør), så **lengde** (øst eller vest). Ekvator og nullmeridianen er 0.",
     "**Målestokk 1 : 50 000:** 1 cm på kartet er 500 m ute. Lite tall etter kolon gir mange detaljer.",
     "Klimaet avhenger av hvor langt **nord**, hvor nær **havet** og hvor **høyt oppe** et sted er.",

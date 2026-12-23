@@ -189,7 +189,7 @@ Har verbet to like konsonanter, mister det den ene når endelsen er *-te* eller 
 
 ### Kastet eller kasta?
 Begge deler er riktig bokmål. Verb på **-et** kan også ha **-a**: *kastet* eller *kasta*, *hoppet* eller *hoppa*. Velg det som ligner mest på slik du snakker, men gjør det samme i hele teksten.`,
-          { les: "Natta i rasteplassbua", av: "Risten fortalte, Ylva skrev", tekst: `Den verste natta jeg har **opplevd**, var i ei bu på størrelse med et kjøleskap. Jeg **kjørte** alene over vidda, og snøen føyket så tett at jeg ikke lenger så panseret på bilen. Da jeg **skimtet** ei bu ved veien, **stoppet** jeg, **pakket** på meg alt jeg **eide**, og løp.
+          { les: "Natta i rasteplassbua", av: "Risten fortalte, Ylva skrev", tekst: `Den verste natta jeg har **opplevd**, var i ei bu på størrelse med et kjøleskap. Jeg **kjørte** alene over vidda, og snøen føk så tett at jeg ikke lenger så panseret på bilen. Da jeg **skimtet** ei bu ved veien, **stoppet** jeg, **pakket** på meg alt jeg **eide**, og løp.
 
 Det satt en mann der inne fra før. Han **nikket**. Jeg **nikket**. Så satt vi der. Etter en time **åpnet** han matpakka og **delte** den i to uten å si noe. Det var geitost. Jeg **hatet** geitost.
 
@@ -197,7 +197,7 @@ Jeg **smakte** på den likevel, og jeg **takket**. Klokka fire **løyet** vinden
 
 Jeg har **savnet** den skiva mange ganger siden.` },
           `De verbene som ikke er uthevet, men som også står i fortid (*var, så, løp, satt, sa*), er **sterke verb**. De får ingen endelse. I stedet skifter de ofte vokal: *løpe – løp, sitte – satt*. Noen går sine helt egne veier. Dem lærer du mer om i 6. klasse, men du bruker dem riktig nesten hver gang alt, fordi du har hørt dem tusenvis av ganger.`,
-          { eks: "Sett verbene i preteritum: *Hun (tro) at vinden (løye), så hun (kjenne) på døra og (åpne) den.*", los: ["*tro*: Slutter på trykksterk vokal. **trodde**", "*løye*: Diftong (*øy*). **løyde** eller **løyet**. Begge er riktige.", "*kjenne*: To n-er blir til én foran *t*. **kjente**", "*åpne*: To konsonanter, *p* og *n*. **åpnet** (eller *åpna*)"] },
+          { eks: "Sett verbene i preteritum: *Hun (tro) at noen (lure) henne, så hun (kjenne) på døra og (åpne) den.*", los: ["*tro*: Slutter på trykksterk vokal. **trodde**", "*lure*: Slutter på en enkel *r*. **lurte**", "*kjenne*: To n-er blir til én foran *t*. **kjente**", "*åpne*: To konsonanter, *p* og *n*. **åpnet** (eller *åpna*)"] },
           { feil: "«Vi spillte og byggde», «han bode» og «jeg prøvte».", rett: "**Spilte** og **bygde**: én konsonant foran endelsen. **Bodde**: to d-er etter trykksterk vokal, for vokalen er kort. **Prøvde**: *-de* etter *v*." }
         ],
         oppg: [
@@ -279,7 +279,7 @@ I den første er det to subjekter: *Herman* og *Linh*. Da er det to setninger, o
           O(1, "Sett komma i oppramsingen: *I sekken lå det skift lykt sjokolade kart og en bok.*", "I sekken lå det skift, lykt, sjokolade, kart og en bok."),
           O(2, "Komma eller ikke? Skriv setningene riktig.\n\na) Det var mørkt men ingen var redde.\n\nb) Sunniva lo og dro lua ned over øynene.\n\nc) Muohta bjeffet og Idris våknet.", "a) Det var mørkt, men ingen var redde. b) ingen komma (Sunniva gjør begge deler) c) Muohta bjeffet, og Idris våknet.", { linjer: 3 }),
           O(3, "Hva er forskjellen?\n\na) Vi spiser Herman.\n\nb) Vi spiser, Herman.", "I a er Herman maten. I b sier noen til Herman at de spiser."),
-          O(4, "Skriv en melding på høyst seks ord som betyr to forskjellige ting etter hvor kommaet står. Tegn begge betydningene.", "For eksempel: *Ikke gå, spring!* og *Ikke, gå, spring* gir ingen mening, men *Nei, ikke gi den sukker* og *Nei ikke, gi den sukker* gjør det. *Stopp ikke, kjør* og *Stopp, ikke kjør* virker også.", { linjer: 3 }),
+          O(4, "Skriv en melding på høyst seks ord som betyr to forskjellige ting etter hvor kommaet står. Tegn begge betydningene.", "For eksempel: *Stopp ikke, kjør!* og *Stopp, ikke kjør!* Eller: *Kom ikke, vent!* og *Kom, ikke vent!*", { linjer: 3 }),
           O(5, "Skriv regel 3 med dine egne ord, slik at en elev i 4. klasse forstår den. Bruk ordene *subjekt* og *verbal*, og lag to eksempler: ett med komma og ett uten.", "For eksempel: Sett komma foran *og* når det kommer en ny person som gjør noe, for da er det to setninger med hvert sitt subjekt og verbal. *Ola hoppet, og Eva lo. Ola hoppet og lo.*", { linjer: 6 })
         ]
       }
