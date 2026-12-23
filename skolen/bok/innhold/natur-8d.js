@@ -71,7 +71,7 @@ Et **elektronmikroskop** bruker elektroner i stedet for lys, og de har mye korte
   ] },
 
   { navn: "Fire slags celler", ferd: ["nf8-celler"], km: "KM13867", antall: [1, 2, 1, 1, 1], inn: [
-    `Alle celler har tre ting felles. De har en **cellemembran**, en tynn hinne som bestemmer hva som slipper inn og ut. De er fylt med **cytoplasma**, en geléaktig væske der det meste skjer. Og de har **DNA**, oppskriften på hvordan organismen skal bygges og drives.
+    `Alle celler har noen ting felles. De har en **cellemembran**, en tynn hinne som bestemmer hva som slipper inn og ut. De er fylt med **cytoplasma**, en geléaktig væske der det meste skjer. Og de har **DNA**, oppskriften på hvordan organismen skal bygges og drives.
 
 Utover det er forskjellene store. Den største går ikke mellom planter og dyr, men mellom celler med og uten kjerne.
 

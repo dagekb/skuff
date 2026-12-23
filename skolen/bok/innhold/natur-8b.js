@@ -171,7 +171,7 @@ De fleste grunnstoffene er **metaller**. De ligger til venstre og i midten, er b
 
 I 1869 kjente kjemikerne 63 grunnstoffer. Russeren Dmitrij Mendelejev ordnet dem etter hvor tunge atomene var, og la dem i rader slik at stoffer med like egenskaper kom under hverandre. Flere hadde prøvd noe lignende. Men Mendelejev gjorde noe dristigere: Når ingen kjente stoffer passet, lot han plassen stå *tom*. Han påsto at stoffet fantes, og beskrev det på forhånd.`,
     { tab: [["", "Mendelejevs spådom (1871)", "Germanium (funnet i 1886)"], ["Atommasse", "72", "72,6"], ["Masse\u00ADtetthet", "5,5 g/cm³", "5,3 g/cm³"], ["Farge", "mørkegrå", "gråhvit"]], t: "Mendelejev kalte stoffet «eka-silisium». Femten år senere fant tyskeren Clemens Winkler det i et mineral." },
-    `Slik kjenner du en god vitenskapelig idé: Den forklarer ikke bare det vi vet, den forutsier også noe vi *ikke* vet, og tåler at noen sjekker. Først femti år senere forsto forskerne hvorfor systemet virker. Det er elektronene ytterst som gjentar seg.`,
+    `Slik kjenner du en god vitenskapelig idé: Den forklarer det vi vet, forutsier noe vi *ikke* vet, og tåler at noen sjekker. Først femti år senere forsto forskerne hvorfor systemet virker. Det er elektronene ytterst som gjentar seg.`,
     { visste: "Ute på rekka fant ROV-en en liten, hvit metallbit med bolter. Den er av sink. Sink gir lettere fra seg elektroner enn jern, og ruster derfor først når de to metallene har kontakt i saltvann. Slike sinkblokker settes på skip den dag i dag for å ofre seg for skroget. De kalles offeranoder.", navn: "Metallet som ofrer seg" }
   ], oppg: [
     { grad: 1, sp: "Hvor mange elektroner har oksygen i det ytterste skallet? Oksygen står i gruppe 16.", svar: "16 − 10 = 6 ytterelektroner." },

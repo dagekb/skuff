@@ -127,7 +127,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
   ],
   sam: [
     D`En ulikhet sier hvilke verdier som er mulige. Den har som regel mange løsninger.`,
-    D`«Minst» er $\geq$, og «høyst» er $\leq$. Fylt prikk betyr at grensen er med, og åpen ring at den ikke er det.`,
+    D`«Minst» er ≥, og «høyst» er ≤. Fylt prikk betyr at grensen er med, og åpen ring at den ikke er det.`,
     D`Løs en ulikhet som en likning, men snu tegnet når du ganger med eller deler på et negativt tall.`,
     D`Å gange med $-1$ speiler tallinja. Derfor snur tegnet.`,
     D`Du kan også løse likningen først, og prøve ett tall på hver side av grensen.`,

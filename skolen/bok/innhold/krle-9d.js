@@ -155,7 +155,14 @@ return [
 
     Det er en god holdning når du møter noe fremmed: Vær streng mot *påstander* og romslig mot *mennesker*. En påstand om at vann kan kurere sykdom, skal tåle harde spørsmål. En som leter etter et sted å være med sorgen sin, skal slippe å bli gjort til vits.
 
-    Den samme regelen gjelder i den andre retningen. Folk som er åndelige på sin egen måte, kan være raske til å si at de organiserte religionene bare handler om makt og penger. Også det er en påstand som må tåle spørsmål. Den som skal lære noe om religion, må klare å være nysgjerrig og kritisk samtidig, og det er vanskeligere enn å velge en av delene.`
+    Den samme regelen gjelder i den andre retningen. Folk som er åndelige på sin egen måte, kan være raske til å si at de organiserte religionene bare handler om makt og penger. Også det er en påstand som må tåle spørsmål. Den som skal lære noe om religion, må klare å være nysgjerrig og kritisk samtidig, og det er vanskeligere enn å velge en av delene.
+
+    ### Hva kvinnen klokka fem egentlig sa
+    Les den siste merknaden en gang til. Hun hadde mistet mannen sin. I kirken visste alle hva de skulle si, og det var nettopp det som var vanskelig. En ferdig setning kan være en god ting å holde seg i når alt faller sammen, og for mange er den det. For henne ble den en dør som gikk igjen.
+
+    Da hjelper det ikke å spørre hvem som har den riktige læren om døden. Spør heller hva et fellesskap må klare for at folk skal bli i det. Det må kunne si noe når noen trenger ord, og tie når de ikke gjør det. Den som bare ser på hva grupper *tror*, går glipp av det. Kanskje var det derfor Aud tenkte på det hele uka. Hun var lærer, og lærere vet også som regel hva de skal si.
+
+    Ta med deg de tre spørsmålene i figuren når du løser oppgavene. De passer på en messe, på en nettside, på en vekkelse i 1890 og på en venn som plutselig har funnet svaret på alt.`
   ], oppg: [
     { grad: 1, sp: "Rett eller galt? a) Nyreligiøse strømninger begynte på 1990-tallet. b) Hare Krishna bygger på en gammel hinduisk tradisjon. c) Wicca ble gjort kjent i England på 1950-tallet. d) Alle som driver med yoga, er nyreligiøse.", svar: "a) galt (fra slutten av 1800-tallet) b) rett c) rett d) galt" },
     { grad: 2, sp: "Hvilket innslag på messa viser tydeligst *kommersialisering*? Hvilket viser *synkretisme*? Begrunn.", svar: "Kommersialisering: mirakelvannet til 480 kroner literen, eller kraftdyr til 250 kroner. Synkretisme: messa som helhet, der tibetanske klokker, yoga fra India, kraftdyr med ideer fra urfolk og teosofi står på samme program." },

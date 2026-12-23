@@ -155,7 +155,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       I uke 27 skal mønsterpermen tilbake til Torunn. Da Runa løfter den, faller et bokmerke ut. Det er et stivt, gulnet kort med hull i.
 
       «Det der er fra den siste vevstolen», sier Torunn. «Den leste kort. Ett kort for hver rad i båndet. Er det hull, løftes tråden. Er det ikke hull, blir den liggende.» Hun snur det. På baksiden står et tall med rød blyant: 956.`,
-      { f: KORT(biter(956)), t: "Kortet har plass til 14 hull, ett for hver tråd." },
+      { f: KORT(biter(956)), t: "Kortet har plass til 14 hull, ett for hver tråd. Der ringen er svart, er det slått hull." },
       D`Det blir stille. 956 er det første tallet på stolpen.
 
       Marte teller hull fra venstre: fire tomme, tre hull, en tom, fire hull, to tomme. Så husker hun oppgaven med ukens regnestykke fra kapittel 2: $956=512+256+128+32+16+8+4$. Sju toerpotenser. Sju hull.`,

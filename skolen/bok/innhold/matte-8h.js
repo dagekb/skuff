@@ -160,7 +160,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       O(5, D`Lag en oppgave der én opplysning er gitt som tekst, én som tabell og én som graf, og der alle tre trengs for å finne svaret. Skriv fasit.`, D`Åpen oppgave. For eksempel: Teksten gir det faste beløpet, tabellen gir prisen per stykk, og grafen viser hvor mange som kommer hver dag. Spørsmålet er hva en bestemt dag koster.`)
     ] },
 /* ---------------------------------------------------------------- 8E */
-  { navn: "Hva lønner seg?", ferd: ["m8-sammenlikne"], antall: [1, 1, 1, 0, 1], inn: [
+  { navn: "Hva lønner seg?", ferd: ["m8-sammenlikne"], antall: [1, 0, 1, 0, 0], inn: [
       D`Gjengen vil ha kinokvelder. De kan leie en projektor for 300 kr per kveld, eller kjøpe en brukt for 2100 kr og regne 50 kr per kveld i slitasje. Hva er billigst?
 
       Det finnes ikke ett svar. Det kommer an på hvor mange kvelder det blir. Blir det bare én, er det tåpelig å kjøpe. Blir det femti, er det tåpelig å leie. Et sted imellom snur det, og det er det stedet vi leter etter. La $x$ være antall kvelder. Å leie koster $y=300x$, og å kjøpe koster $y=50x+2100$.`,
@@ -184,6 +184,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
     ], oppg: [
       O(1, D`Firma A tar 200 kr fast og 50 kr per time. Firma B tar 90 kr per time. Hva er billigst for 2 timer, og for 10 timer?`, D`2 timer: A 300 kr og B 180 kr, så B. 10 timer: A 700 kr og B 900 kr, så A.`),
       O(2, D`Når koster de to firmaene i oppgaven over like mye? Skriv et råd med ord.`.replace("de to firmaene i oppgaven over", "et firma som tar 200 kr fast og 50 kr per time, og et som tar 90 kr per time,"), D`$50x+200=90x$ gir $x=5$. Under 5 timer er det uten fast beløp billigst, over 5 timer er det andre billigst. Ved 5 timer koster begge 450 kr.`),
+      O(2, D`To firmaer leier ut verktøy til prisene $y=20x+500$ og $y=70x$, der $x$ er antall timer. En elev løser $20x+500=70x$, får $x=10$ og skriver: «Begge koster 10 kr.» Hva er galt? Skriv svaret riktig, og gi et råd.`, D`$x$ er timer, ikke kroner. Ved 10 timer koster begge 700 kr. Leier du i færre timer, er det uten fast beløp billigst. Leier du lenger, er det andre billigst.`),
       O(3, D`Tre mobilabonnementer: A koster 149 kr og 20 kr per GB. B koster 229 kr og 10 kr per GB. C koster 349 kr uansett. Hvilket er billigst for 5 GB, for 10 GB og for 15 GB?`, D`5 GB: A 249, B 279, C 349. A er billigst. 10 GB: A 349, B 329, C 349. B er billigst. 15 GB: A 449, B 379, C 349. C er billigst.`),
       O(3, D`Oskar er 40 meter foran Nora i et løp. Oskar løper 5 meter i sekundet, og Nora 6,6. Når tar hun ham igjen? Hvor langt har Nora løpt da?`, D`$6,6x=5x+40$ gir $x=25$ sekunder. Nora har løpt 165 meter.`),
       O(4, D`Lag formler for to tilbud som koster like mye ved akkurat 12 enheter, der det ene ikke har noe fast beløp.`, D`For eksempel $y=30x$ og $y=20x+120$. Begge er 360 ved 12. Forskjellen i pris per enhet, ganget med 12, må være lik det faste beløpet.`),

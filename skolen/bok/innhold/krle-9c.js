@@ -122,8 +122,8 @@ return [
 
     Hilsen Kåre
 
-    PS. Lupen er til å bruke, ikke til å stå i skap.` },
-    `Brevet er skrevet *innenfra*. Det er en person som forteller hva hans eget livssyn betyr for ham. Slike kilder gir deg noe du ikke finner i et leksikon: hvordan det *kjennes*. Men de har en grense du må huske. Kåre snakker for Kåre. En annen humanist kunne ha skrevet at det ikke er ensomt i det hele tatt, og en tredje at ordet *hellig* burde vært pensjonert for lengst.
+    PS. Lupen er til å bruke, ikke til å stå i skap. Gi den til noen som er nysgjerrig.` },
+    `Brevet er skrevet *innenfra*. Det er en person som forteller hva hans eget livssyn betyr for ham. Slike kilder gir deg noe du ikke finner i et leksikon: hvordan det *kjennes*. Men de har en grense du må huske. Kåre snakker for Kåre. En annen humanist kunne ha skrevet at det ikke er ensomt i det hele tatt, og en tredje at selve ordet *hellig* burde vært pensjonert for lenge siden.
 
     Vil du vite hva humanister flest mener, må du derfor ha en kilde til: for eksempel Amsterdam-erklæringen, som mange er blitt enige om, eller en undersøkelse der mange har svart. Og vil du vite om det de sier, stemmer med det de gjør, må du se på noe helt annet: hva de bruker tid og penger på, og hvordan de behandler folk. En god besvarelse bruker gjerne én kilde av hvert slag og sier hva hver av dem kan brukes til.
 

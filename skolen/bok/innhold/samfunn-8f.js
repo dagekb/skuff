@@ -3,6 +3,8 @@
 const H = BOKER["samfunn-8"].h, { LYS, kasse, pil, tl, vegg } = H;
 // Roller rundt én person
 const roller = () => { const R = [["sønn og storebror", 120, 34, LYS.gul], ["elev i 8B", 320, 26, LYS.bla], ["keeper", 520, 34, LYS.gronn], ["norsk og tigrinja", 120, 206, LYS.lilla], ["skeptiker", 320, 218, LYS.rod], ["alkevåging", 520, 206, LYS.oransje]]; return F.svg(640, 246, R.map(([, x, y]) => `<path d="M320 120L${x} ${y}" stroke="var(--ink)" stroke-width="2.2"/>`).join("") + `<circle cx="320" cy="120" r="46" fill="#fff" stroke="var(--ink)" stroke-width="2.6"/>` + F.tx(320, 127, "Idris", { s: 22 }) + R.map(([t, x, y, f]) => kasse(x - 90, y - 22, 180, 44, t, { f, s: 18 })).join(""), { alt: "Navnet Idris i midten med seks bokser rundt: sønn og storebror, elev i 8B, keeper, norsk og tigrinja, skeptiker og alkevåging.", maks: 600 }); };
+// Veggen i seks årstall, til det siste sammendraget
+const aarene = () => { const L = [["1788", "Rafn fører to mennesker inn på side 41", LYS.gul], ["1811", "Han gir 500 riksdaler til skolen", LYS.gul], ["1814", "Han taler om frihet i kirka", LYS.gul], ["1848", "De slavegjorte på St. Croix krever og får friheten", LYS.gronn], ["1957", "Aslaug Teistnes maler boka og skriver et brev", LYS.bla], ["2026", "Noen leser begge deler", LYS.rod]]; return F.svg(640, 20 + L.length * 46, `<path d="M60 30V${20 + (L.length - 1) * 46}" stroke="var(--ink)" stroke-width="3"/>` + L.map(([a, t, f], i) => kasse(14, 12 + i * 46, 92, 36, a, { f, s: 20 }) + F.tx(124, 37 + i * 46, t, { s: 19, a: "start", v: 500 })).join(""), { alt: L.map(([a, t]) => a + ": " + t + ".").join(" "), maks: 640 }); };
 // Aschs linjer: én til venstre, tre å velge mellom
 const asch = () => F.svg(560, 200, `<rect x="14" y="8" width="130" height="150" rx="6" fill="#fff" stroke="var(--ink)" stroke-width="2"/><path d="M79 34V134" stroke="#1d1a24" stroke-width="6"/><rect x="220" y="8" width="326" height="150" rx="6" fill="#fff" stroke="var(--ink)" stroke-width="2"/>` + [[284, 58, "A"], [383, 18, "B"], [482, 34, "C"]].map(([x, y, n]) => `<path d="M${x} ${y}V134" stroke="#1d1a24" stroke-width="6"/>` + F.tx(x, 186, n, { s: 20 })).join(""), { alt: "Til venstre en loddrett linje. Til høyre tre linjer med ulik lengde, merket A, B og C. En av dem er like lang som linjen til venstre.", maks: 480 });
 
@@ -17,7 +19,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
   ],
   del: [
   /* ---------- 6A ---------- */
-  { navn: "Da alle snudde seg", ferd: ["sf8-identitet"], km: "KM14711 KM14707", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Da alle snudde seg", ferd: ["sf8-identitet"], km: "KM14711 KM14707", antall: [1, 1, 1, 0, 1], inn: [
     `Fredag 13. november hadde klassen debatt. Noen sa «St. Croix», noen sa «slaver», og så ble det stille. 24 hoder snudde seg mot Idris.
 
     «Hva synes *du*?» sa en av dem. Det var vennlig ment.
@@ -105,7 +107,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     { grad: 2, sp: "En storpakke på 750 gram koster 90 kroner. En liten på 200 gram koster 28. a) Hva er kiloprisen på hver? b) Når kan det likevel være lurt å kjøpe den lille?", svar: "a) 90 : 0,75 = 120 kr per kilo. 28 : 0,2 = 140 kr per kilo. b) Når du ikke rekker å spise opp den store, eller ikke har 90 kroner nå." }
   ] },
   /* ---------- 6C ---------- */
-  { navn: "Feil gutt", ferd: ["sf8-spor"], km: "KM14709", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Feil gutt", ferd: ["sf8-spor"], km: "KM14709", antall: [1, 1, 1, 1, 0], inn: [
     `Tirsdag 10. november, dagen etter sprayingen, la noen ut et bilde av en gutt i niende klasse. «Det er han som gjorde det», sto det. Bildet var fra en fotballkamp. Før kvelden var omme, var det delt 340 ganger, også av voksne.
 
     Det var feil gutt. Den som hadde gjort det, meldte seg neste dag. Den opprinnelige posten ble slettet. De 340 andre ble ikke det.`,
@@ -242,7 +244,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
   ] }
   ],
   sam: ["Identitet er både hvordan du ser deg selv, og hvordan andre ser deg. Den har mange deler og endrer seg.", "Stereotypi, fordom og diskriminering henger sammen. Mangfold gir både muligheter og uenighet.", "Samtykke er et frivillig ja. Blir du utsatt for noe, er det ikke din feil, og det finnes hjelp på 116 111.", "Et budsjett er en plan, et regnskap er det som skjedde. Inflasjon gjør penger mindre verdt over tid.", "Levestandard er hva du har råd til, livskvalitet hvordan du har det.", "Digitale spor kan settes sammen til et bilde av deg. Du har rett til innsyn, retting og sletting.", "Personvern gjelder opplysninger om deg. Opphavsrett gjelder det du har laget, og varer i 70 år etter dødsåret.", "En god mening bygger på kilder, veier motargumentene og sier hva den ikke vet."],
-  samf: vegg()
+  samf: `<div style="width:100%">${vegg()}${aarene()}</div>`
 }
 ]];
 }

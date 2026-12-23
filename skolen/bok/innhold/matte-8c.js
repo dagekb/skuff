@@ -91,7 +91,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
 
         - **sff** får med det som er *felles*: den laveste potensen av hvert primtall som er i begge.
         - **mfm** får med *nok* til begge: den høyeste potensen av hvert primtall som er i minst ett av dem.
-        - For to tall er alltid $\text{sff}\cdot\text{mfm}=a\cdot b$.`, navn: "sff og mfm" },
+        - For to tall $a$ og $b$ er sff ganget med mfm alltid lik $a\cdot b$.`, navn: "sff og mfm" },
       { tab: [["sff passer når …", "mfm passer når …"], ["noe skal deles opp i like deler", "noe gjentas til det passer sammen"], ["du vil ha den største biten uten rest", "du vil vite når det skjer samtidig igjen"], ["svaret er høyst så stort som det minste tallet", "svaret er minst så stort som det største tallet"]], t: "Spør først: Skal svaret være mindre eller større enn tallene?" },
       { eks: D`Pølser selges i pakker på 8 og lomper i pakker på 10. Hvor mange pakker av hver må kafeen kjøpe for å få like mange?`, los: [
         D`Antallet må være med i både 8-gangen og 10-gangen, og det skal gjentas. Altså mfm.`,

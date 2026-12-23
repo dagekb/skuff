@@ -36,10 +36,10 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
         D`Du kan også bruke en likning. La $x$ være det hele: $0,30x=10\,800$, som gir $x=\frac{10\,800}{0,30}=36\,000$.`] },
       { regel: D`$$\text{del}=\text{prosent}\cdot\text{det hele}$$
 
-        der prosenten skrives som desimaltall ($30\,\%=0,30$). De to andre finner du ved å snu formelen:
+        der prosenten skrives som desimaltall (30 % er 0,30). De to andre finner du ved å snu formelen:
 
         $$\text{prosent}=\frac{\text{del}}{\text{det hele}}\qquad\text{det hele}=\frac{\text{del}}{\text{prosent}}$$`, navn: "De tre spørsmålene" },
-      { feil: D`$5\,\%$ skrives $0,5$.`, rett: D`$5\,\%=\frac{5}{100}=0,05$. $0,5$ er 50 %. Tenk på 5 % av 200 kr: Det er 10 kr, ikke 100.` },
+      { feil: D`$5\,\%$ skrives $0,5$.`, rett: D`5 % er $\frac{5}{100}=0,05$. $0,5$ er 50 %. Tenk på 5 % av 200 kr: Det er 10 kr, ikke 100.` },
       D`Er delen svært liten, brukes ofte **promille** (‰), som betyr «av tusen». 1 ‰ er 0,1 %.
 
       Legg merke til at det hele ikke alltid er et stort tall, og at delen kan være *større* enn det hele. Trengte du 200 kr og fikk inn 260, har du 130 % av det du trengte. Men 130 % av elevene på en skole kan ikke være medlemmer. Det er situasjonen som avgjør.`,
@@ -61,7 +61,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
 
       Økningen er 24. Men 24 av *hva*? En prosentvis endring måles alltid mot det du **startet** med, altså 120: $\frac{24}{120}=0,20=20\,\%$.`,
       { f: stang([{ navn: "Uke 20", d: [[120, "120", "bla"]] }, { navn: "Uke 30", d: [[120, "120", "bla"], [24, "24", "oransje"]] }], { b: 440 }), t: "Det nye er 100 % av det gamle, og 20 % til." },
-      { regel: D`$$\text{endring i prosent}=\frac{\text{ny verdi}-\text{gammel verdi}}{\text{gammel verdi}}$$
+      { regel: D`$$\text{endring i prosent}=\frac{\text{ny verdi }-\text{ gammel verdi}}{\text{gammel verdi}}$$
 
         Skal du *finne* den nye verdien, kan du gå rett på den: Øker noe med 20 %, er det nye 120 % av det gamle. Gang med 1,20. Minker det med 20 %, er 80 % igjen. Gang med 0,80.`, navn: "Prosentvis endring" },
       { eks: D`En leverandør gir hallen 15 % avslag på materialer til 1800 kr. Hva må de betale?`, los: [
@@ -137,7 +137,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
     ] }
   ],
   sam: [
-    D`Prosent betyr av hundre. $35\,\%=\frac{35}{100}=0,35$.`,
+    D`Prosent betyr av hundre. 35 % er $\frac{35}{100}=0,35$.`,
     D`Delen er prosenten ganger det hele. Prosenten er delen over det hele. Det hele er delen delt på prosenten.`,
     D`En endring i prosent måles mot startverdien.`,
     D`Øker noe med 20 %, ganger du med 1,20. Minker det med 20 %, ganger du med 0,80.`,

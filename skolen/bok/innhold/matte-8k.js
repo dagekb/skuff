@@ -5,8 +5,8 @@ const tg = g => Math.tan(g * Math.PI / 180);
 // To linjer som krysser hverandre med vinkelen g
 const KRYSS = (g, t = {}) => geo({ p: { O: [0, 0], A: [-4, 0], B: [4, 0], C: [2.6 / tg(g), 2.6], D: [-2.6 / tg(g), -2.6] }, l: [["AB", ""], ["DC", ""]], v: [["BOC", t.a || "", { f: "bla" }], ["COA", t.b || "", { f: "oransje", R: 20 }], ["AOD", t.c || "", { f: "bla" }], ["DOB", t.d || "", { f: "oransje", R: 20 }]], n: { O: "", A: "", B: "", C: "", D: "" }, b: 320, hoy: 220, kant: 14, alt: "To linjer som krysser hverandre" });
 // Snitt av hallen: 24 m bred og 4,2 m høy, med seks trekanter over. Alt i meter
-const SNITT = ({ full } = {}) => { const m = 16, x0 = 18, X = v => x0 + v * m, Y = v => 128 - v * m; let s = R(X(0), Y(4.2), 24 * m, 4.2 * m, "var(--kort)", { w: 2.4 }); for (let i = 0; i < 6; i++) { s += P(`M${X(4 * i)} ${Y(4.2)}V${Y(6.5)}L${X(4 * i + 4)} ${Y(4.2)}z`, full ? "gul" : "graa", { o: .35, w: 2.2 }) + L(X(4 * i), Y(4.2), X(4 * i), Y(6.5), { b: 6 }) + L(X(4 * i), Y(4.2), X(4 * i), Y(6.5), { b: 2.6, f: "bla" }); }
-  s += maal(X(0), Y(0) + 16, X(24), Y(0) + 16, "24 m", { dy: 16 }) + maal(X(20), Y(4.2) + 12, X(24), Y(4.2) + 12, "4 m", { dy: 16 }) + tx(X(1.1), Y(2) + 5, "4,2 m", { s: 15.5, f: "rod", a: "start" }) + L(X(.5), Y(0), X(.5), Y(4.2), { b: 1.6, pil: true }); return svg(420, 172, s, "Snitt gjennom hallen: et rektangel med seks rettvinklede trekanter på rekke over", 520); };
+const SNITT = ({ full } = {}) => { const m = 16, x0 = 56, X = v => x0 + v * m, Y = v => 128 - v * m; let s = R(X(0), Y(4.2), 24 * m, 4.2 * m, "var(--kort)", { w: 2.4 }); for (let i = 0; i < 6; i++) { s += P(`M${X(4 * i)} ${Y(4.2)}V${Y(6.5)}L${X(4 * i + 4)} ${Y(4.2)}z`, full ? "gul" : "graa", { o: .35, w: 2.2 }) + L(X(4 * i), Y(4.2), X(4 * i), Y(6.5), { b: 6 }) + L(X(4 * i), Y(4.2), X(4 * i), Y(6.5), { b: 2.6, f: "bla" }); }
+  s += maal(X(0), Y(0) + 16, X(24), Y(0) + 16, "24 m", { dy: 16 }) + maal(X(0), Y(4.2) + 12, X(4), Y(4.2) + 12, "4 m", { dy: 16 }) + tx(X(0) - 8, Y(5.35) + 5, "2,3 m", { s: 15.5, f: "rod", a: "end" }) + tx(X(22.9), Y(2) + 5, "4,2 m", { s: 15.5, f: "rod", a: "end" }) + L(X(23.5), Y(0), X(23.5), Y(4.2), { b: 1.6, pil: true }); return svg(458, 172, s, "Snitt gjennom hallen: et rektangel med seks rettvinklede trekanter på rekke over", 520); };
 BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
 { navn: "Vinkler og areal", laer: [
     "Regne ut ukjente vinkler, og begrunne hvert steg",
@@ -79,7 +79,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       { eks: D`Finn arealet av trapeset der $a=9$ cm, $b=5$ cm og $h=4$ cm.`, los: [
         D`$A=\frac{(9+5)\cdot 4}{2}=\frac{56}{2}=28$ cm².`,
         D`**Rimelig?** Et rektangel på 5 ganger 4 er 20, og et på 9 ganger 4 er 36. Trapeset må ligge midt imellom, og det gjør 28.`] },
-      { eks: D`Gavlveggen på et uthus skal males. Hva er arealet?`, f: geo({ p: { A: [0, 0], B: [6, 0], C: [6, 2.5], D: [3, 4.3], E: [0, 2.5] }, l: [["AB", "6 m"], ["BC", "2,5 m"], ["CD", ""], ["DE", ""], ["EA", ""], ["EC", "", { stiplet: true, f: "graa" }]], flate: [["ABCE", "bla", .16], ["ECD", "oransje", .2]], n: { A: "", B: "", C: "", D: "", E: "" }, b: 320, hoy: 240, ekstra: (X, Y) => L(X(3), Y(2.5), X(3), Y(4.3), { f: "gronn", stiplet: true }) + tx(X(3) + 8, Y(3.2), "1,8 m", { s: 15.5, f: "gronn", a: "start" }), alt: "Vegg med rektangel nederst og trekant øverst" }), los: [
+      { eks: D`Gavlveggen på et uthus skal males. Hva er arealet?`, f: geo({ p: { A: [0, 0], B: [6, 0], C: [6, 2.5], D: [3, 4.3], E: [0, 2.5] }, l: [["AB", "6 m"], ["BC", "2,5 m"], ["CD", ""], ["DE", ""], ["EA", ""], ["EC", "", { stiplet: true, f: "graa" }]], flate: [["ABCE", "bla", .16], ["ECD", "oransje", .2]], n: { A: "", B: "", C: "", D: "", E: "" }, b: 320, hoy: 240, kant: 46, ekstra: (X, Y) => L(X(3), Y(2.5), X(3), Y(4.3), { f: "gronn", stiplet: true }) + tx(X(3) + 8, Y(3.2), "1,8 m", { s: 15.5, f: "gronn", a: "start" }), alt: "Vegg med rektangel nederst og trekant øverst" }), los: [
         D`Del figuren i et rektangel og en trekant.`,
         D`Rektangelet: $6\cdot 2,5=15$ m². Trekanten: $\frac{6\cdot 1,8}{2}=5,4$ m².`,
         D`Til sammen $15+5,4=20,4$ m².`] },
@@ -107,7 +107,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
 /* ---------------------------------------------------------------- 11C */
   { navn: "Test deg selv", inn: [
       D`### Tegningen i skapet
-      «Kommunen må da ha en tegning fra før», sier Torunn, og leter fram en papprull fra et skap ved fyrrommet. Papiret er brunt og skjørt. Nede i hjørnet står det «Kverndal Veveri. Snitt. 1923». Et **snitt** er det du ville sett hvis du skar bygningen tvers over med en stor kniv.`,
+      «Kommunen må da ha en tegning fra før», sier Torunn, og leter fram en papprull fra et skap ved fyrrommet. Papiret er brunt og skjørt. Nede i hjørnet står det «Kverndal Veveri. Snitt. 1923». Et **snitt** er det du ville sett hvis du skar bygningen i to, rett ned, med en stor kniv.`,
       { f: SNITT(), t: "Slik så tegningen ut. Rektangelet kjenner de igjen. Trekantene gjør de ikke." },
       D`Nederst er hallen: 24 meter lang og 4,2 meter høy. Men over den er det seks rettvinklede trekanter på rekke. «Pynt?» sier Marte. «Ingen tegner pynt med mål på», sier Runa. Ved siden av den første trekanten står det *4 m* langs grunnlinja og *2,3 m* langs den loddrette siden.`,
       { eks: D`Finn arealet av hver trekant og av alle seks. Den ene spisse vinkelen er målt til 30°. Hvor stor er den andre?`, los: [

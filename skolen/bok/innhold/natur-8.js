@@ -380,7 +380,7 @@ En rapport skrives for at andre skal kunne sjekke arbeidet. **Hensikt og hypotes
   { navn: "Risiko og sikkerhet", ferd: ["nf8-risiko"], antall: [1, 1, 2, 1, 1], inn: [
     `Før farkosten settes i vannet, leser Henrik høyt fra et ark. *Garn i propellen. Kabelen rundt masta. Noen faller i sjøen. Motorstopp nær land.* Til hver fare står det hva de gjør for at den ikke skal inntreffe, og hva de gjør hvis den gjør det likevel. Det tar fire minutter. Elevene synes det er litt langdrygt, helt til de skjønner at det er arket som gjør at de får være med.
 
-Dette er en **risikovurdering**, og den skal du gjøre før forsøk også. Risiko handler ikke bare om hvor farlig noe er. Den har to deler: hvor sannsynlig det er at det skjer, og hvor alvorlig det blir hvis det skjer.`,
+Dette er en **risikovurdering**, og den skal du gjøre før forsøk også. Risiko er mer enn hvor farlig noe er. Den har to deler: hvor sannsynlig det er at det skjer, og hvor alvorlig det blir hvis det skjer.`,
     { regel: "**risiko = sannsynlighet · konsekvens**\n\nBegge deler får et tall fra 1 (liten) til 5 (stor). Risikotallet blir mellom 1 og 25.", navn: "Risikotallet" },
     { f: risikomatrise([[5, 1, "A"], [2, 4, "B"], [1, 5, "C"]]), t: "A: Søle vann på gulvet. B: Etsende væske i øyet. C: Alvorlig brann. Tallene er anslag, og folk kan være uenige om dem." },
     `Tallene er ikke målinger. De er anslag, og poenget er samtalen dere har mens dere setter dem. En fare med høy konsekvens fortjener oppmerksomhet selv om risikotallet er lavt.

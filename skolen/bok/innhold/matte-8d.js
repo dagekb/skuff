@@ -172,9 +172,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
       4. **Tell på to måter.** Får du samme formel, er du antakelig på rett spor.
       5. **Prøv å velte regelen.** Test den på et tall du ikke brukte da du fant den.
 
-      Det siste er det folk hopper over. En regel som bare er prøvd på tallene den ble laget av, er som en prøve der du har skrevet spørsmålene selv.
-
-      Bruk også enhetene og fornuften. Et figurnummer kan ikke være 24,5, og et antall stoler kan ikke være negativt. Gir formelen slike svar, betyr det enten at du har regnet feil, eller at det du leter etter, ikke finnes i mønsteret. Begge deler er verdt å vite.`
+      Det siste er det folk hopper over. En regel som bare er prøvd på tallene den ble laget av, er som en prøve der du har skrevet spørsmålene selv. Bruk også fornuften: Blir figurnummeret 24,5, har du enten regnet feil, eller så finnes ikke det du leter etter i mønsteret.`
     ], oppg: [
       O(1, D`Finn ledd nummer 30 i følgen $4, 10, 16, 22, \ldots$`, D`Formelen er $6n-2$, så ledd 30 er 178.`),
       O(1, D`Hva er trekanttall nummer 12?`, D`$\frac{12\cdot 13}{2}=78$`),

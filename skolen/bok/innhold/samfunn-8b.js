@@ -27,7 +27,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
   ],
   del: [
   /* ---------- 2A ---------- */
-  { navn: "Våg å bruke din egen forstand", ferd: ["sf8-opplysning"], km: "KM14714 KM14699", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Våg å bruke din egen forstand", ferd: ["sf8-opplysning"], km: "KM14714 KM14699", antall: [1, 1, 1, 1, 0], inn: [
     `Tenk deg at du er født i 1700. Du har aldri stemt over noe, og ingen du kjenner, har gjort det heller. Kongen styrer fordi Gud har satt ham der. Presten forklarer deg det fra prekestolen, og det er straffbart å skrive at det er feil. Er du født som bondedatter, dør du etter alt å dømme som bondekone. Det er ikke urettferdig. Det er bare slik verden er.
 
     Så begynner noen å spørre: *Er* det bare slik verden er?`,

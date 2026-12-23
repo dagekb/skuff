@@ -7,6 +7,8 @@ const fabrikk = () => { const G = "#8d8a94", M = "#3a3848"; let r = `<rect width
 const dogn = rader => F.svg(640, 64 + rader.length * 62, rader.map(([n, d], i) => { const y = 24 + i * 62; return F.tx(10, y + 2, n, { s: 18, a: "start" }) + `<rect x="10" y="${y + 10}" width="620" height="28" fill="var(--kort)" stroke="var(--ink)" stroke-width="1.6"/>` + d.map(([a, b, f]) => `<rect x="${rd(10 + a / 24 * 620)}" y="${y + 10}" width="${rd((b - a) / 24 * 620)}" height="28" fill="${f}" stroke="var(--ink)" stroke-width="1.6"/>`).join(""); }).join("") + [0, 6, 12, 18, 24].map(t => F.tx(rd(10 + t / 24 * 620), 40 + rader.length * 62, "kl. " + t, { s: 17, v: 500, a: t === 0 ? "start" : t === 24 ? "end" : "middle" })).join(""), { alt: rader.map(([n, d]) => n + ": arbeid fra " + d.map(([a, b]) => "klokka " + a + " til " + b).join(" og ")).join(". "), maks: 620 });
 // Fargeforklaring til kart: [[farge, navn], …]
 const forklaring = (l, per = 4) => F.svg(640, Math.ceil(l.length / per) * 30 + 4, l.map(([f, n], i) => { const x = 10 + (i % per) * (630 / per), y = 4 + Math.floor(i / per) * 30; return `<rect x="${rd(x)}" y="${y}" width="22" height="20" fill="${FARGE[f] || f}" stroke="var(--ink)" stroke-width="1.5"/>` + F.tx(rd(x + 30), y + 16, n, { s: 18, a: "start", v: 600 }); }).join(""), { alt: "Fargene: " + l.map(x => x[1]).join(", "), maks: 600 });
+// Hvem hadde makten, hva gjorde de andre, og hvordan gikk det? Til sammendraget
+const makt = () => { const X = [10, 130, 300, 470], B = [120, 170, 170, 160], R = [["", ["Hvem hadde", "makten?"], ["Hva gjorde", "de andre?"], ["Hvordan", "gikk det?"]], [["Leeds", "1832"], ["Eierne av", "spinnefabrikken"], ["Fortalte om det", "i parlamentet"], ["Lov om barne-", "arbeid i 1833"]], [["St. Croix", "1848"], ["Guvernøren og", "plantasjeeierne"], ["Tusener krevde", "friheten"], ["Slaveriet ble", "opphevet"]], [["Kristiania", "1889"], ["Eierne av", "fyrstikkfabrikkene"], ["Streiket i to", "måneder"], ["Lite straks, mer", "på lang sikt"]], [["Adwa", "1896"], ["Italia ville ta", "landet"], ["Hæren slo", "tilbake"], ["Etiopia forble", "selvstendig"]], [["Namibia", "1904–08"], ["Den tyske", "kolonimakten"], ["Herero og nama", "gjorde opprør"], ["Et folkemord"]], [["Kongo", "1908"], ["Kong Leopold 2."], ["Vitnet, talte og", "fotograferte"], ["Kongen måtte gi", "fra seg landet"]]]; return F.svg(640, 454, R.map((r, i) => { const y = 6 + i * 64; return `<rect x="10" y="${y}" width="620" height="58" rx="6" fill="${[LYS.graa, LYS.bla, LYS.gronn, LYS.gul, LYS.gronn, LYS.rod, LYS.gul][i]}"/>` + r.map((t, j) => t ? tl(X[j] + B[j] / 2, y + 29, t, { s: 18, v: i && j ? 500 : 700 }) : "").join(""); }).join(""), { alt: R.slice(1).map(r => `${r[0].join(" ")}: ${r[1].join(" ")} hadde makten. De andre: ${r[2].join(" ")}. Resultat: ${r[3].join(" ")}.`).join(" ").replace(/- /g, ""), maks: 640 }); };
 const AF = {}; for (const [f, l] of [["bla", "MA DZ TN MR SN ML GN CI BF BJ NE TD CF CG GA DJ MG"], ["rosa", "EG SD SS UG KE NG GH SL GM ZM ZW BW ZA LS SZ MW"], ["graa", "TG CM NA TZ RW BI"], ["gronn", "AO MZ GW"], ["oransje", "CD"], ["lilla", "LY ER SO"], ["gul", "EH GQ"], ["#ffffff", "ET LR"]]) l.split(" ").forEach(k => AF[k] = f);
 
 BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
@@ -27,7 +29,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
   ],
   del: [
   /* ---------- 3A ---------- */
-  { navn: "Da maskinene overtok takten", ferd: ["sf8-industri"], km: "KM14702 KM14714", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Da maskinene overtok takten", km: "KM14702 KM14714", inn: [
     `I tusenvis av år ble tøy laget hjemme. Noen kardet ulla, noen spant tråd på rokk, noen vevde. Det tok lang tid, og tråden var flaskehalsen: Det trengtes flere spinnere for å holde én vever i arbeid. I England på 1760-tallet bygde James Hargreaves en liten håndsveivet maskin, *spinning jenny*, som spant åtte tråder på én gang. Snart kom maskiner som var for store og tunge til å drives for hånd. De måtte stå ved en foss, og alle som skulle bruke dem, måtte komme dit.
 
     Det er kjernen i **den industrielle revolusjonen**, som begynte i Storbritannia i andre halvdel av 1700-tallet: Arbeidet flyttet fra hjemmet til fabrikken, og fra hånda til maskinen.`,
@@ -71,7 +73,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     { grad: 5, sp: "Kunne Norge ha latt utenlandske selskaper kjøpe fossene fritt? Drøft konsesjonslovene: Hva kunne landet ha vunnet, og hva kunne det ha tapt? Bruk minst to aktører.", svar: "Et godt svar ser for eksempel at frie salg kunne gitt raskere utbygging, arbeidsplasser og penger til bønder som solgte fallretter. Mot det står at overskudd og styring kunne ha havnet i utlandet, og at framtidige generasjoner ville ha mistet inntektene. Aktører: grunneiere, arbeidere, utenlandske selskaper, Stortinget. Svaret sier hva som veier tyngst, og hvorfor." }
   ] },
   /* ---------- 3B ---------- */
-  { navn: "Et øre mer", km: "KM14714 KM14699", inn: [
+  { navn: "Et øre mer", ferd: ["sf8-industri"], km: "KM14714 KM14699", antall: [1, 1, 1, 1, 1], inn: [
     `I oktober 1889 gikk nærmere 370 fyrstikkarbeidere fra to fabrikker like utenfor Kristiania, dagens Oslo, ut i streik. Alle var kvinner, og mange var unge jenter. De ble betalt per *gross*, som er tolv dusin esker. Nå ville eierne sette lønna ned. På en plakat sto kravene: *Vi forlanger Kun et Øre mere pr. Gros og bedre sanitere Forhold.*
 
     «Sanitære forhold» var ikke en detalj. Fyrstikkene ble laget med hvitt fosfor, og dampen kunne gi en sykdom som ødela kjevebeinet. De spiste matpakka i det samme rommet.`,
@@ -89,7 +91,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     Fyrstikkarbeiderne hadde ikke noen streikekasse. Folk samlet inn penger, og kjente forfattere støttet dem i avisene. Etter omtrent to måneder var det slutt, uten at de hadde fått noe særlig igjennom. Lønna ble litt høyere etter nyttår.
 
     Var streiken da mislykket? Tenk på *når* du måler. I desember 1889: ja. Men den hadde vist at ufaglærte unge kvinner kunne organisere seg, noe mange hadde tvilt på. Tre år senere, i 1892, vedtok Stortinget den første loven om tilsyn med fabrikker. Den forbød barn under tolv år i fabrikkarbeid. I 1899 ble Landsorganisasjonen, **LO**, stiftet, og i 1919 fikk Norge lov om åtte timers arbeidsdag.`,
-    { f: F.tidslinje([[1848, "Thranittene", "lilla"], [1889, "Fyrstikkstreiken", "rod"], [1899, "LO stiftes", "bla"], [1919, "Åttetimersdagen", "gronn"]], { b: 640 }), t: "Sytti år fra den første store arbeiderbevegelsen til åtte timers dag." },
+    { f: F.tidslinje([[1848, "Thranittene", "lilla"], [1889, "Fyrstikkstreiken", "rod"], [1899, "LO stiftes", "bla"], [1919, "Åttetimersdagen", "gronn"]], { b: 440 }), t: "Sytti år fra den første store arbeiderbevegelsen til åtte timers dag." },
     `### Den første som prøvde
     Bevegelsen hadde hatt en forløper. Marcus Thrane var lærer og redaktør, og i desember 1848 startet han en arbeiderforening i Drammen. På to og et halvt år fikk **thranittene** rundt 30 000 medlemmer, mange av dem husmenn. Det var nesten like mange som velgerne ved stortingsvalget i 1850. De krevde blant annet stemmerett for alle menn, bedre skole og lavere toll på korn, og samlet underskrifter til kongen.
 
@@ -111,7 +113,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     { grad: 5, sp: "Du er med i et utvalg som skal gi en klesbutikk råd. Den har oppdaget at en underleverandør bruker barn på 13 år. a) Butikken kan bryte kontrakten med en gang. b) Den kan bli og kreve endring. Drøft hva som er best for barna, og hva du må vite for å svare.", svar: "Et godt svar ser at brudd gir et tydelig signal, men kan gjøre at barna mister inntekten og ender i farligere arbeid. Å bli kan gi skoleplass og høyere lønn til voksne, men bare hvis noen kontrollerer det. Du må blant annet vite hvilket arbeid det er, om barna går på skole, hva familien lever av, og om leverandøren har lovet det samme før." }
   ] },
   /* ---------- 3C ---------- */
-  { navn: "Side 41", ferd: ["sf8-kolonier"], km: "KM14704 KM14700", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Side 41", km: "KM14704 KM14700", inn: [
     { f: H.hovedbok(H.BOK41, { tittel: "Skibet Haabet. Min Andeel 1/8", side: "Side 41" }), t: "Fra regnskapsboka til Engelbret Rafn, 1787–1788 (laget for øving)." },
     `*Lærred* er lerret, altså tøy. *Rdl.* er riksdaler. Et *fad* er et stort fat. *Guinea* var europeernes navn på kysten av Vest-Afrika. Og de to linjene fra 3. mars er mennesker.
 
@@ -159,7 +161,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     { grad: 5, sp: "Vi vet ikke hva gutten på side 41 het. Skriv en tekst på omtrent 150 ord om ham som *ikke* finner på noe, men som likevel får leseren til å se et menneske. Bruk bare det kildene sier, og det vi vet sikkert om tiden og stedet. Merk hvor du måtte skrive «kanskje» eller «vi vet ikke».", svar: "Et godt svar holder fast ved det sikre: omtrent tolv år, solgt i Christiansted 3. mars 1788, kom med et skip fra Vest-Afrika, prisen, sukkerplantasjene. Det sier åpent hva vi ikke vet: navnet, språket, hvem han savnet, hvor lenge han levde. Det unngår å dikte tanker og følelser, men kan stille spørsmål." }
   ] },
   /* ---------- 3D ---------- */
-  { navn: "Et kontinent på et kart", km: "KM14704 KM14700", inn: [
+  { navn: "Et kontinent på et kart", ferd: ["sf8-kolonier"], km: "KM14704 KM14700", antall: [1, 1, 1, 1, 1], inn: [
     `I november 1884 møttes fjorten stater i Berlin. De fleste var europeiske. Også Sverige-Norge var der. På veggen hang et stort kart over Afrika, og i tre måneder forhandlet de om handelen på de store elvene og om hva en stat måtte gjøre for å kunne kreve et område som sitt. Ingen afrikanske stater var invitert.
 
     På det tidspunktet styrte europeerne bare en liten del av Afrika, mest langs kysten. Tretti år senere styrte de nesten alt.`,
@@ -220,6 +222,8 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     3. Hvem kan bestemme over den, og hvem kan stanse den hvis det går galt?
 
     Teknologi bestemmer ikke alene hvordan samfunnet blir. Den samme spinnemaskinen kunne ha gitt kortere arbeidsdager i stedet for lengre. At den ikke gjorde det i starten, og at den gjorde det senere, skyldtes mennesker.`,
+    { tenk: "Dampmaskinen brukte omtrent hundre år på å spre seg, kunstig intelligens noen få. Hva blir vanskeligere for et samfunn når noe sprer seg så fort? Finn to ting.", svar: "For eksempel: Lover og regler rekker ikke å bli laget før teknologien er i bruk. Folk som mister oppgavene sine, får mindre tid til å lære noe nytt. Skoler må endre undervisningen før noen vet hva som virker. Det er også vanskelig å oppdage skadene tidlig, for man har ikke noe å sammenligne med." },
+    { snakk: "Én skole vil la elevene bruke kunstig intelligens på alle skriftlige oppgaver. En annen vil forby det helt. Still de tre spørsmålene til begge skolene. Hvilket forslag klarer seg best, og hva ville dere ha endret i det?" },
     H.utkast(3, `Vi har lest regnskapsboka til Engelbret Rafn i arkivet. I 1787 og 1788 eide han en åttedel av et skip som drev slavehandel. 3. mars 1788 førte han inn salget av en kvinne på omtrent 20 år og en gutt på omtrent tolv. Navnene deres står ikke der. Dette nevner verken avisa fra 1957 eller kommunens brev til oss.`),
     `### Test deg selv
     Oppgavene under er blandet fra hele kapitlet.`
@@ -231,7 +235,8 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     { grad: 5, sp: "Velg en teknologi fra de siste femti årene. Vurder den på de tre nivåene (enkeltmennesket, samfunnet, naturen), med minst én fordel og én ulempe på hvert. Avslutt med én regel du mener bør gjelde for den, og hvem som skal passe på at den blir fulgt.", svar: "Et godt svar har seks konkrete punkter, ikke bare «bra» og «dårlig», skiller mellom dem som får nytte, og dem som betaler, og foreslår en regel som faktisk kan kontrolleres." }
   ] }
   ],
-  sam: ["Den industrielle revolusjonen begynte i Storbritannia på slutten av 1700-tallet. Arbeidet flyttet til fabrikker, og folk flyttet til byene.", "I Norge kom fabrikkene fra 1840-årene, og en ny bølge med vannkraft etter 1905. Konsesjonslovene ga staten kontroll med fossene.", "Fagforeninger, streik og tariffavtaler ga arbeidere makt sammen. Lover om barnearbeid og arbeidstid kom etter lang kamp.", "Minst 12,5 millioner mennesker ble tvunget om bord i slaveskip fra Afrika, rundt 100 000 av dem på danske og norske skip.", "I 1914 styrte europeiske stater nesten hele Afrika. Følgene er politiske, økonomiske og kulturelle.", "Vurder teknologi på tre nivåer: enkeltmennesket, samfunnet og naturen."]
+  sam: ["Den industrielle revolusjonen begynte i Storbritannia på slutten av 1700-tallet. Arbeidet flyttet til fabrikker, og folk flyttet til byene.", "I Norge kom fabrikkene fra 1840-årene, og en ny bølge med vannkraft etter 1905. Konsesjonslovene ga staten kontroll med fossene.", "Fagforeninger, streik og tariffavtaler ga arbeidere makt sammen. Lover om barnearbeid og arbeidstid kom etter lang kamp.", "Minst 12,5 millioner mennesker ble tvunget om bord i slaveskip fra Afrika, rundt 100 000 av dem på danske og norske skip.", "I 1914 styrte europeiske stater nesten hele Afrika. Følgene er politiske, økonomiske og kulturelle.", "Vurder teknologi på tre nivåer: enkeltmennesket, samfunnet og naturen."],
+  samf: makt()
 }
 ]];
 }

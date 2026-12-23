@@ -167,7 +167,7 @@ BOKER["samfunn-8"].mer = [...(BOKER["samfunn-8"].mer || []), () => [
     { grad: 5, sp: "En politiker i et land med fruktbarhet 1,3 foreslår tre tiltak: høyere barnetrygd, mer innvandring og høyere pensjonsalder. Hva løser hvert av dem, hvor fort virker det, og hva kan noen ha imot det?", svar: "Barnetrygd kan gjøre det lettere å få barn, men virkningen er usikker og kommer først i arbeidslivet etter 20 år. Innvandring gir folk i arbeidsfør alder raskt, men krever arbeid, bolig og språkopplæring, og folk er uenige om omfanget. Høyere pensjonsalder virker ganske raskt, men rammer dem med tungt arbeid eller dårlig helse. Et godt svar viser at tiltakene løser ulike deler og kan kombineres." }
   ] },
   /* ---------- 4D ---------- */
-  { navn: "Hva lever vi av?", ferd: ["sf8-norge"], km: "KM14704 KM14702", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Hva lever vi av?", ferd: ["sf8-norge"], km: "KM14704 KM14702", antall: [1, 1, 1, 1, 0], inn: [
     `Oldefaren til Kasper rodde fiske. Bestefaren arbeidet på fabrikken som la makrell i boks. Moren hans har ansvar for tolv merder med laks, og styrer fôringen fra et kontor med åtte skjermer. Tre generasjoner, én fjord, og nesten ingenting likt.
 
     Alle land lever av en blanding av det naturen gir, og det folk har lært å gjøre med det.`,

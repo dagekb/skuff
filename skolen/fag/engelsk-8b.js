@@ -392,9 +392,9 @@ Jon: Sounds good! When does it start?
 Lily: At ten. Let's meet at the bus stop at half past nine.
 @ I en klesbutikk.
 Assistant: Do you need any help?
-Omar: Yes, please. Do you have these trousers in black?
+Ravi: Yes, please. Do you have these trousers in black?
 Assistant: Let me check. What size are you?
-Omar: Medium, I think.
+Ravi: Medium, I think.
 Assistant: Here you are. The fitting rooms are over there.
 @ Hos legen.
 Doctor: So, what seems to be the problem?
@@ -411,9 +411,9 @@ Reporter: And what would she say if she could hear you now?
 Musician: Probably that I should practise more!
 @ To elever er uenige om en oppgave.
 Kim: I think we should start with the interview.
-Leo: Hm, I'm not so sure. Shouldn't we explain the topic first?
+Max: Hm, I'm not so sure. Shouldn't we explain the topic first?
 Kim: Why do you think so?
-Leo: Because nobody will know who we are talking to.
+Max: Because nobody will know who we are talking to.
 Kim: Good point. Let's explain it in two sentences, then.`);
 const SPSM = GR(gruppebank(`Åpne spørsmål om noe nytt | What was the best part of your holiday? ; How did you learn to cook? ; Why did you start playing chess? ; What do you like about your town? ; How would you describe yourself? ; What would you do with a free day? || De gir lange svar. Åpne spørsmål begynner ofte med <what, how, why>.
 Lukkede spørsmål om noe nytt | Do you like tea? ; Is it raining? ; Have you finished? ; Are you from Oslo? ; Do you have a pet? ; Can you swim? || Man kan svare ja eller nei. De begynner ofte med et verb: <do, is, have, can>.
@@ -892,7 +892,7 @@ Formelt | Dear Sir or Madam, ; Yours sincerely, ; I am writing to ask ; however 
 const MELD = spm(`B Du skriver til en rektor du ikke har møtt. Hvilken åpning passer? | Dear Ms Grant, | Hey you! | Yo principal, || Bruk <Dear> + tittel + etternavn.
 B Du vet ikke navnet på den du skriver til. Hvilken åpning passer? | Dear Sir or Madam, | Dear Mr, | Hi everybody! || <Dear Sir or Madam> eller <To whom it may concern> brukes når du ikke vet navnet.
 r Sett e-posten i riktig rekkefølge. | Dear Mr Patel, / I am writing to ask about the summer job at your café. / I am fifteen years old and have helped in my uncle's kitchen for a year. / Could you please tell me how to apply? / Yours sincerely, / Anna Vik || Hilsen, hvorfor du skriver, om deg, spørsmålet ditt, avslutning, navn.
-r Sett meldingen i riktig rekkefølge. | Hi Leo! / Guess what: we've got tickets for Friday! / Mum can drive us there, but we need a lift home. / Can your dad pick us up? / Let me know. / Sam || Hilsen, nyheten, problemet, spørsmålet, avslutning, navn.
+r Sett meldingen i riktig rekkefølge. | Hi Max! / Guess what: we've got tickets for Friday! / Mum can drive us there, but we need a lift home. / Can your dad pick us up? / Let me know. / Sam || Hilsen, nyheten, problemet, spørsmålet, avslutning, navn.
 r Sett klagen i riktig rekkefølge. | Dear Customer Service, / Last week I bought a pair of headphones in your shop. / Unfortunately, one side stopped working after two days. / I would like to have them repaired or replaced. / I look forward to hearing from you. / Yours faithfully, / Jonas Lie || Først hva som skjedde, så problemet, så hva du ønsker.
 B Hvilket emne er best på en e-post til læreren? | Question about Friday's presentation | Hi | IMPORTANT!!!!! | (no subject) || Emnet skal si hva e-posten handler om.
 m Trykk på setningen som er for uformell i denne e-posten. | Dear Ms Dahl, / Thank you for your email. / I can't come cause I've got loads of stuff to do. / Could we meet on Thursday instead? | 2 || <Cause>, <loads of> og <stuff> er uformelt. Bedre: <Unfortunately, I am busy that day.>
@@ -1000,25 +1000,25 @@ f Hvilke land har engelsk som et offisielt språk? | Ireland ; Kenya ; Jamaica |
 f I hvilke av disse landene snakker de fleste engelsk som første språk? | Australia ; New Zealand ; the USA | India ; Nigeria ; Kenya || I India, Nigeria og Kenya er engelsk viktig, men de fleste har et annet morsmål.
 B Du skal hilse på en familie i Skottland. Hvilken setning er **ikke** lur? | So, you're from England! | It's lovely to be here in Scotland. | Could you tell me about this area? || Mange skotter, walisere og nordirer reagerer på å bli kalt engelske. <British> eller <Scottish> er riktig.
 N Hva er typisk for en vanlig britisk skoledag? | Mange bruker skoleuniform | Alle får fri på fredager | Skolen begynner klokka elleve | Elevene bor på skolen || Skoleuniform er vanlig i Storbritannia, Irland, Australia og mange andre land. Bare noen få går på internatskole.
-N I USA kjører man på høyre side. Hvor kjører man på **venstre** side? | I Storbritannia, Australia og India | I Canada, Mexico, Brasil og Argentina | I Norge | I Spania || Også i Irland, New Zealand, Kenya og Jamaica kjører man på venstre side.
+f I hvilke av disse landene kjører man på **venstre** side av veien? | India ; Kenya ; Jamaica | Canada ; Nigeria ; the USA || Britene tok med seg venstrekjøringen til mange av koloniene. Nigeria byttet til høyre side i 1972, for i nabolandene kjørte de på den siden.
 N Hvorfor finnes det så mange dialekter av engelsk? | Språket har utviklet seg på hvert sitt sted og blandet seg med andre språk | Folk lærer ikke ordentlig engelsk | De vil være uenige | Alle skriver det forskjellig || Alle språk forandrer seg. Ingen variant er mer «ekte» enn en annen.
 N En nordmann sier: «Alle amerikanere er slik.» Hva er problemet? | Det er en stereotypi om mer enn 330 millioner mennesker | Setningen mangler verb | USA har få innbyggere | Det er alltid riktig || Folk i samme land er like ulike som folk i Norge. Spør heller den du møter.
 B Hvilken setning unngår en stereotypi? | Some people in Australia live far from the coast, but most live in cities. | All Australians surf. | Australians have kangaroos in the garden. || Ordene <some> og <most> gjør setningen mer nøyaktig.
 N Stemmer dette? <Around half of the world's countries use English as an official language.> | Nei, det er færre | Ja, omtrent halvparten | Ja, enda flere || Det er om lag seksti land, altså rundt en tredel av verdens nesten to hundre land.
 N Hva er <Welsh>? | Et keltisk språk i Wales | En dialekt av engelsk i Wales | En rett med ost | Et fjell || Walisisk er et eget språk, og er i slekt med irsk og skotsk-gælisk.`);
 const VTEKST = tekster(`# Three Postcards
-**Dublin, 17 March.** Dear Gran! The whole city is green today. It's St Patrick's Day, and we stood in the rain for two hours to watch the parade. A man on stilts waved to me. The street signs here are in two languages, so now I know a word of Irish: *sráid*. It means "street". Love, Selma
+**Dublin, 17 March.** Dear Gran! The whole city is green today. It's St Patrick's Day, and we stood in the rain for two hours to watch the parade. A man on stilts waved to me. The street signs here are in two languages, so now I know a word of Irish: *sráid*. It means "street". Love, Thea
 
 **Sydney, 25 December.** Hi Jonas! Merry Christmas! It's 31 degrees, and we had lunch on the beach. Dad fell asleep in the sun, so now he's as red as Father Christmas. Tomorrow we're going to watch the start of a big boat race to Tasmania. See you in January! Oda
 
 **Cape Town, 2 August.** Hello, everybody! It's winter here, so I need my warm jacket in the evening. South Africa has twelve official languages, and our guide speaks five of them. Yesterday we saw penguins on a beach. Real ones! Greetings from Elias
-? In which city did Selma watch a parade? | Dublin | Sydney | Cape Town | Edinburgh || Det første kortet er sendt fra Dublin: <to watch the parade>.
+? In which city did Thea watch a parade? | Dublin | Sydney | Cape Town | Edinburgh || Det første kortet er sendt fra Dublin: <to watch the parade>.
 ? What did Elias see on a beach? | penguins | a boat race | a parade | a whale || <We saw penguins on a beach.>
 ? What is special about the street signs in Dublin? | They are in two languages. | They are green. | They are very old. | There are only a few of them. || <The street signs here are in two languages>: irsk og engelsk.
 ? What happened to Oda's father? | He got sunburnt. | He dressed up as Father Christmas. | He was angry. | He missed the boat. || Han sovnet i sola, og nå er han rød som julenissen.
 ? Why does Elias need a warm jacket in August? | It is winter in South Africa then. | He is ill. | He is on a boat. | He is on his way home. || Sør-Afrika ligger på den sørlige halvkulen, så der er det vinter når det er sommer i Norge.
 ? How many of the official languages does the guide in Cape Town **not** speak? | seven | five | twelve | two || Tolv språk, og guiden snakker fem av dem: 12 − 5 = 7.
-S Selma, Oda and Elias go to the same school. | No info || Kortene er sendt til en bestemor, en venn og en gruppe. Hvor de tre går på skole, står det ingenting om.
+S Thea, Oda and Elias go to the same school. | No info || Kortene er sendt til en bestemor, en venn og en gruppe. Hvor de tre går på skole, står det ingenting om.
 # Three Mornings
 **Aroha, 14, Rotorua, New Zealand.** I start the day with my grandmother. She speaks *te reo Māori* to me, and I answer as well as I can. At school we begin with a song. In December it's hot, and we have our long holiday, so Christmas means the beach.
 
@@ -1198,7 +1198,7 @@ Idris wants a horror film. "They aren't dangerous," he says. "It's only music an
 
 Kaja prefers documentaries. Last time, she chose one about mushrooms. It lasted for two hours, and the others still talk about it. Not in a good way.
 
-Leo says that he doesn't mind. So far, he has said no to three comedies, two thrillers and a musical.
+Max says that he doesn't mind. So far, he has said no to three comedies, two thrillers and a musical.
 
 After forty minutes the pizza is cold, and nobody has pressed "play". Then Ella gets an idea. Everybody writes a title on a piece of paper, and her little brother pulls one out of a hat.
 
@@ -1206,10 +1206,10 @@ He unfolds it and reads slowly: "*Mushrooms 2: Under the Ground*."
 
 Everybody looks at Kaja.
 ? What kind of film does Ella want to see? | a funny one | a scary one | a sad one | a true one || <Ella wants a comedy>, for hun trenger å le.
-? How do they choose a film in the end? | They pull a title out of a hat. | They ask Ella's parents to choose. | They let Leo decide. | They watch all of them. || Alle skriver en tittel, og lillebroren trekker én.
+? How do they choose a film in the end? | They pull a title out of a hat. | They ask Ella's parents to choose. | They let Max decide. | They watch all of them. || Alle skriver en tittel, og lillebroren trekker én.
 ? What are horror films made of, according to Idris? | music and bad light | monsters and blood | real danger | good stories || <It's only music and bad light.>
 ? What did the others think of the first mushroom film? | They didn't like it. | They loved it. | They have never seen it. | They thought it was too short. || <Not in a good way> viser at de ikke likte den.
-S It is true that Leo doesn't mind what they watch. | False || Han **sier** det, men han har sagt nei til seks filmer.
+S It is true that Max doesn't mind what they watch. | False || Han **sier** det, men han har sagt nei til seks filmer.
 ? Who probably wrote the title that was pulled out of the hat? | Kaja | Ella | Idris | the little brother || Hun liker dokumentarer, og alle ser på henne.
 ? Why is the ending funny? | They must see more of what they wanted to avoid. | The little brother can't read. | The hat is too small. | Idris is afraid of mushrooms. || De ville slippe sopp, og så får de en film til om det samme.
 # Review: The Long Way Down (film)
@@ -1298,7 +1298,7 @@ S Cage believed that a room can be completely silent. | False || <There is no su
 const otekst = (r, n) => { const x = r.av(vindu(OPP8, n, 4)); return { passasje: { tittel: x.tittel, tekst: x.x, ...EN }, deler: velgSp(r, x.q, n, 3) }; };
 const MENING = GR(gruppebank(`Positivt | I couldn't put it down. ; It's a masterpiece. ; The acting is brilliant. ; I was hooked from page one. ; It's well worth seeing. ; It blew me away. || Dette skriver man når man er begeistret.
 Negativt | It was a waste of time. ; The plot is predictable. ; It dragged on forever. ; The characters are flat. ; I was bored stiff. ; It fell flat. || Dette skriver man når noe skuffer.
-Verken eller | It's a two-hour film. ; The story is set in Dublin. ; It was released in 2019. ; The main character is a nurse. ; It's based on a book. ; There are twelve songs on the album. || Opplysninger, ikke meninger.`), { sorter: ["Hva slags setning fra en anmeldelse er dette?", ""], hvilke: ["Hvilke setninger hører til gruppen «#»?", ""] }, "Roser, kritiserer eller informerer setningen?");
+Bare fakta | It's a two-hour film. ; The story is set in Dublin. ; It was released in 2019. ; The main character is a nurse. ; It's based on a book. ; There are twelve songs on the album. || Opplysninger, ikke meninger.`), { sorter: ["Hva slags setning fra en anmeldelse er dette?", ""], hvilke: ["Hvilke setninger hører til gruppen «#»?", ""] }, "Roser, kritiserer eller informerer setningen?");
 const KSPM = spm(`N Hva er en <spoiler>? | Noe som røper en viktig del av handlingen | En film som er altfor lang | En tekst skrevet på slang | En ulovlig kopi av en film || <To spoil> = å ødelegge. Slutten blir ødelagt for den som ikke har sett filmen.
 B Hvilken setning passer i en anmeldelse uten å røpe for mye? | The ending will surprise you. | In the end, the butler did it. | She wakes up, and it was all a dream. || Du kan si **at** noe overrasker, uten å si **hva**.
 B Du liker ikke ei bok. Hvilken setning er mest nyttig for andre? | The story is slow, and I never got to know the characters. | It's so bad. | Boring!!! || En god kritikk sier **hva** som ikke fungerer.

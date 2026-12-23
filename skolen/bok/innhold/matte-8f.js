@@ -51,7 +51,7 @@ BOKER["matte-8"].mer = [...(BOKER["matte-8"].mer || []), () => [
     ], oppg: [
       O(1, abc(D`Løs likningene, og ta prøve på den siste.`, "$x+8=21$", "$6x=54$", "$3x+4=19$"), svar("$x=13$", "$x=9$", "$x=5$. Prøve: $15+4=19$.")),
       O(1, D`Er $x=6$ en løsning av $4x-5=2x+7$? Vis hvordan du finner det ut uten å løse likningen.`, D`Ja. Sett inn: $24-5=19$ og $12+7=19$.`),
-      O(2, abc(D`Løs likningene.`, "$7x-3=4x+12$", "$20-2x=6$", D`$\frac{x}{4}-1=3$`), svar("$x=5$", "$x=7$", "$x=16$")),
+      O(2, abc(D`Løs likningene.`, "$7x-3=4x+12$", "$20-2x=6$", D`$5+\frac{x}{6}=9$`), svar("$x=5$", "$x=7$", "$x=24$")),
       O(2, D`Tegn en vekt som viser $3x+2=x+10$. Tegn også hvordan den ser ut etter hvert steg fram til løsningen.`, D`Ta bort én $x$ på hver side: $2x+2=10$. Ta bort 2: $2x=8$. Halver: $x=4$.`),
       O(3, abc(D`Løs likningene.`, "$2x+9=5x+15$", "$0,5x+3=8$", "$8=3-x$"), svar("$x=-2$", "$x=10$", "$x=-5$")),
       O(3, D`Aksel har løst likningen slik: $\;6x-4=2x+8$, $\;4x-4=8$, $\;4x=4$, $\;x=1$. Finn feilen, og løs riktig. Hvordan kunne Aksel ha oppdaget den selv?`, D`I tredje linje er 4 trukket fra på høyre side i stedet for lagt til. Riktig: $4x=12$ og $x=3$. Prøve med $x=1$ ville gitt 2 på venstre og 10 på høyre side.`),
