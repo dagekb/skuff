@@ -22,7 +22,7 @@ const PAA = f => `color-mix(in srgb,${f} 62%,var(--ink))`;
 let nr = 0;
 const toning = (b, h, a, c, x = 0, y = 0) => { const id = "k7t" + ++nr; return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><rect x="${x}" y="${y}" width="${b}" height="${h}" fill="url(#${id})"/>`; };
 const klipp = (form, inni) => { const id = "k7k" + ++nr; return `<clipPath id="${id}">${form}</clipPath><g clip-path="url(#${id})">${inni}</g>`; };
-const fig = (b, h, inni, o = {}) => `<svg class="fig" viewBox="0 0 ${rd(b)} ${rd(h)}" style="max-width:${Math.round(o.maks || b)}px;width:100%" role="img" aria-label="${(o.alt || "Tegning").replace(/"/g, "&quot;")}">${inni}</svg>`;
+const fig = (b, h, inni, o = {}) => `<svg class="fig" viewBox="0 0 ${rd(b)} ${rd(h)}" style="max-width:${Math.round(o.maks || b)}px;width:100%" role="img" aria-label="${(o.alt || "Tegning").replace(/([.!?…])\./g, "$1").replace(/"/g, "&quot;")}">${inni}</svg>`;
 const scene = (b, h, inni, o = {}) => fig(b, h, klipp(`<rect width="${b}" height="${h}" rx="${o.rx === undefined ? 10 : o.rx}"/>`, inni), o);
 const slump = fro => { let a = fro * 2654435761 >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
 const mork = (f, k = .8) => { const n = parseInt((f || "#000000").slice(1), 16); return "#" + [n >> 16, n >> 8 & 255, n & 255].map(c => Math.min(255, Math.round(c * k)).toString(16).padStart(2, "0")).join(""); };
