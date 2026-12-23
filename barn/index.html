@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<script src="/pinmur.js?v=2"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Barnas side</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Dagen i bilder, spill å lære av, og en skattkiste.">
+<meta name="theme-color" content="#a8ecd8">
+<script src="/tema.js"></script>
+<script src="/stemme.js?v=1"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Barnas side">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="barn.css?v=1">
+</head>
+<body>
+<header class="topp">
+  <a class="merkenavn" href="#hjem" aria-label="Barnas side, hjem"><svg viewBox="0 0 64 64" aria-hidden="true"><g stroke="#1d1a2f" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round"><path d="M22 16L16 5M42 16L48 5" fill="none"/><circle cx="15.500" cy="5.500" r="3.500" fill="#ff8fc4"/><circle cx="48.500" cy="5.500" r="3.500" fill="#ff8fc4"/><path d="M8 38C8 22 18 13 32 13S56 22 56 38C56 53 46 60 32 60S8 53 8 38Z" fill="#5fd6b4"/><circle cx="23" cy="34" r="7" fill="#fff"/><circle cx="41" cy="34" r="7" fill="#fff"/><circle cx="24.500" cy="35" r="2.600" fill="#1d1a2f" stroke="none"/><circle cx="39.500" cy="35" r="2.600" fill="#1d1a2f" stroke="none"/><path d="M23 47Q32 55 41 47" fill="none"/></g></svg><b>Barnas side</b></a>
+  <a class="saldo" id="saldo" href="#skatter"></a>
+  <button type="button" class="rund" id="les" aria-label="Les høyt"></button>
+  <button type="button" class="rund" data-temabryter hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  <a class="rund" id="til-voksne" href="#voksne" aria-label="For voksne"></a>
+</header>
+<main id="vis"></main>
+<nav id="nav" aria-label="Meny">
+  <a href="#hjem" data-fane="hjem" data-ikon="hus">Hjem</a>
+  <a href="#dag" data-fane="dag" data-ikon="staaopp">Min dag</a>
+  <a href="#klokke" data-fane="klokke" data-ikon="tid">Klokka</a>
+  <a href="#netter" data-fane="netter" data-ikon="sove">Netter</a>
+  <a href="#skatter" data-fane="skatter" data-ikon="premie">Skatter</a>
+</nav>
+<div id="lag" class="lag" role="dialog" aria-modal="true" aria-label="Tidtaker" hidden></div>
+<div id="melding" role="status" aria-live="polite"></div>
+<dialog id="boks" aria-label="Beskjed"></dialog>
+<script src="skatt.js?v=1"></script>
+<script src="figur.js?v=1"></script>
+<script src="ikoner.js?v=3"></script>
+<script src="ting.js?v=1"></script>
+<script src="/livsplanleggeren/js/kalender.js?v=2"></script>
+<script src="kjerne.js?v=1"></script>
+<script src="hjem.js?v=2"></script>
+<script src="dag.js?v=1"></script>
+<script src="tid.js?v=1"></script>
+<script src="netter.js?v=1"></script>
+<script src="skatter.js?v=3"></script>
+<script src="voksne.js?v=3"></script>
+<script src="start.js?v=1"></script>
+<script src="synk.js?v=3"></script>
+</body>
+</html>

@@ -24,7 +24,7 @@ const DELER = {
   dag: { navn: "Dagen", ikon: "☀️" },
   kveld: { navn: "Kveld", ikon: "🌙" }
 };
-const RUTINE_DAGER = { alle: "Hver dag", hverdag: "Hverdager", helg: "Helg", barn: "Dager med barnet", utenBarn: "Dager uten barnet" };
+const RUTINE_DAGER = { alle: "Hver dag", hverdag: "Hverdager", helg: "Helg", barn: "Dager med barnet", utenBarn: "Dager uten barnet", auto: "Når autopiloten sier fra" };
 const HUMOR = [
   { h: 1, ikon: "😞", navn: "Tungt" }, { h: 2, ikon: "😕", navn: "Litt tungt" }, { h: 3, ikon: "😐", navn: "Sånn passe" },
   { h: 4, ikon: "🙂", navn: "Bra" }, { h: 5, ikon: "😄", navn: "Veldig bra" }

@@ -56,6 +56,12 @@ h2.seksjon { margin: 28px 0 10px; font-size: .8rem; text-transform: uppercase; l
 .tema svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tema[aria-pressed="true"] .maane, .tema[aria-pressed="false"] .sol { display: none; }
 
+/* Krypto, aksjer eller valuta (aksjer og valuta: body.ikke-krypto) */
+.marked-rad { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 2px 16px 4px; }
+@media (min-width: 1000px) { .marked-rad { padding-left: 28px; padding-right: 28px; } }
+.marked-tekst { color: var(--muted); font-size: .82rem; }
+body.ikke-krypto .bare-krypto { display: none !important; }
+body:not(.ikke-krypto) .bare-annet { display: none !important; }
 .faner { display: flex; gap: 4px; overflow-x: auto; padding-top: 6px; padding-bottom: 6px; position: sticky; top: 0; z-index: 5; background: var(--bg); scrollbar-width: none; }
 .faner a {
   flex: none; padding: 8px 14px; border-radius: 99px; color: var(--muted); text-decoration: none; font-weight: 550; font-size: .95rem;
@@ -130,10 +136,13 @@ main { padding-bottom: 40px; }
 .graf-forklaring { display: flex; gap: 14px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); margin-bottom: 6px; min-height: 1.2em; }
 .graf-nokkel { display: inline-flex; align-items: center; gap: 6px; }
 .nokkel-linje { display: inline-block; width: 16px; height: 2px; border-radius: 2px; background: var(--f); }
+.nokkel-linje.stiplet { background: repeating-linear-gradient(90deg, var(--f) 0 5px, transparent 5px 8px); }
 .nokkel-lys { display: inline-block; width: 8px; height: 12px; border-radius: 1px; border: 1.25px solid var(--graf-opp); background: linear-gradient(90deg, transparent 50%, var(--graf-ned) 50%); }
 .nokkel-kjop, .nokkel-selg { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; display: inline-block; }
 .nokkel-kjop { border-bottom: 10px solid var(--fg); }
+.nokkel-sone { display: inline-block; width: 14px; height: 10px; border: 1px solid color-mix(in srgb, var(--graf-linje) 45%, transparent); background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--graf-linje) 30%, transparent) 0 1px, color-mix(in srgb, var(--graf-linje) 8%, transparent) 1px 4px); }
 .nokkel-selg { border-top: 10px solid var(--fg); }
+.nokkel-hendelse { display: inline-block; width: 2px; height: 12px; background: repeating-linear-gradient(180deg, var(--muted) 0 3px, transparent 3px 6px); }
 .graf-flate { position: relative; width: 100%; }
 .graf-flate canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
 .graf-flate canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
@@ -268,6 +277,8 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
   .faner a { padding: 7px 10px; font-size: .9rem; }
   .helt-tall { font-size: 2.4rem; }
   .botstatus { text-align: left; }
+  #ekte-status { display: none; } /* kortet «Motoren går/står» rett under sier det samme, med mer */
+  .ekte-kj-hode .strat-lenke { order: 3; flex-basis: 100%; }
   .topp h1 { font-size: 1.4rem; }
   .kort { padding: 14px 12px; }
 }
@@ -309,5 +320,111 @@ select { max-width: 100%; }
 .mynt-filter { align-items: flex-start; }
 .mynt-filter .mynt-brikker { margin-top: 0; flex: 1 1 300px; }
 .mynt-brikker.kompakt { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
+body.ikke-krypto .mynt-brikker.kompakt { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 .mynt-brikker.kompakt .mynt-valg { min-height: 40px; padding: 6px 10px; gap: 8px; }
 .mynt-brikker.kompakt .mynt-valg input { width: 18px; height: 18px; }
+
+/* Spol gjennom tiden (siden for én strategi) */
+.spol-tid { display: flex; align-items: center; gap: 12px; margin: 6px 0 8px; }
+.spol-tid input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); height: 32px; }
+.spol-tid output { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; font-size: .9rem; }
+.spol-knapper { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 4px; }
+.spol-knapper .segment { margin-left: 4px; }
+.spol-fliser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.spol-hendelse { margin: 0 0 10px; font-size: .92rem; min-height: 1.4em; }
+.spol-merk { margin: 0 0 8px; padding: 4px 0 4px 10px; border-left: 3px solid var(--graf-linje); }
+.spol-h3 { font-size: .95rem; margin: 16px 0 6px; }
+#graf-s-spol-verdi { margin-top: 8px; }
+@media (min-width: 700px) { .spol-fliser { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .spol-tid { flex-direction: column; align-items: stretch; gap: 0; } .spol-tid output { text-align: center; } }
+.spol-valg { margin-top: 4px; }
+.spol-etikett { color: var(--muted); font-size: .82rem; margin-left: 6px; }
+.spol-etikett:first-child { margin-left: 0; }
+.spol-baner { margin: 4px 0 12px; }
+.spol-baner canvas { display: block; }
+.spol-forklaring { margin-bottom: 2px; }
+.nokkel-eie { display: inline-block; width: 16px; height: 10px; border-radius: 2px; background: var(--graf-linje); opacity: .6; vertical-align: -1px; }
+.spar-skjema { gap: 10px 16px; }
+.spar-tittel { font-weight: 600; }
+.spar-felt { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: .9rem; max-width: 100%; }
+.spar-felt input { width: 7.5em; min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); font: inherit; }
+/* Lån: velges ved siden av sparingen (Av, 25 %, 50 %, 100 %), med renten som liten tekst etter. */
+.laan-valg { display: inline-flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; font-size: .9rem; max-width: 100%; }
+.laan-merk { color: var(--muted); }
+/* Alle bevegelser: hvert slag har farge, stripe i venstre kant og et merke med tegn og tekst, så fargen ikke er eneste skille. */
+.tabell tr.bev-rad { --bev: var(--muted); background: color-mix(in srgb, var(--bev) 7%, transparent); }
+.tabell tr.bev-rad td:first-child { box-shadow: inset 4px 0 0 var(--bev); padding-left: 12px; }
+.tabell tr.bev-kjop { --bev: var(--graf-opp); }
+.tabell tr.bev-selg { --bev: var(--graf-ned); }
+.tabell tr.bev-inn { --bev: var(--graf-linje); }
+.tabell tr.bev-ut { --bev: var(--accent); }
+.tabell tr.bev-inn, .tabell tr.bev-ut { background: color-mix(in srgb, var(--bev) 13%, transparent); }
+.bev-merke { display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 650; font-size: .92em;
+  background: color-mix(in srgb, var(--bev) 22%, transparent); border: 1px solid color-mix(in srgb, var(--bev) 55%, transparent); }
+
+/* ---------- Ekte handel (fanen #ekte, js/ekte-ui.js) ---------- */
+a.merke { text-decoration: none; }
+.ekte-varsel { border: 2px solid var(--minus); border-radius: 12px; padding: 10px 14px; margin: 12px 0 0; background: var(--card); font-size: .92rem; }
+.ekte-varsel b { color: var(--minus); }
+.ekte-skjema { display: grid; gap: 12px; max-width: 560px; margin-top: 10px; }
+.ekte-skjema.bred { max-width: 760px; }
+.ekte-skjema label { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+.ekte-skjema label input, .ekte-skjema label select { font-weight: 400; width: 100%; }
+.ekte-skjema .under { margin: 0; }
+/* Secret Key: skjult som et passord, men ikke et passordfelt (nettleseren skal ikke tilby å lagre den). */
+.ekte-skjema input.hemmelig { -webkit-text-security: disc; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.ekte-skjema label.kryss, .ekte-valg label.kryss, .ekte-mynter label.kryss { display: flex; align-items: center; gap: 6px; font-weight: 400; font-size: .92rem; cursor: pointer; }
+.ekte-skjema label.kryss input, .ekte-valg label.kryss input, .ekte-mynter label.kryss input { width: 18px; flex: none; }
+.ekte-rad { display: grid; gap: 6px; }
+.ekte-etikett { font-size: .9rem; font-weight: 600; }
+.ekte-mynter { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.ekte-belop { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ekte-skjema .ekte-belop input { width: 150px; }
+.ekte-info p { margin: 0 0 6px; font-size: .9rem; }
+.ekte-feil { color: var(--minus); font-weight: 600; }
+.ekte-obs { border-left: 3px solid var(--minus); padding-left: 10px; }
+div.ekte-obs { margin-top: 6px; font-size: .92rem; }
+div.ekte-obs p { margin: 0 0 6px; }
+div.ekte-obs p:last-child { margin-bottom: 0; }
+.ekte-mynter label.kryss.av { opacity: .55; cursor: default; }
+.laan-segment button:disabled { opacity: .5; cursor: default; }
+.ekte-hjelp { margin-top: 14px; font-size: .9rem; }
+.ekte-hjelp summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.ekte-hjelp ol { margin: 8px 0 0; padding-left: 22px; }
+.ekte-hjelp li { margin-bottom: 6px; }
+.ekte-prikk { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); vertical-align: baseline; }
+.ekte-prikk.paa { background: var(--pluss); border-color: var(--pluss); }
+.ekte-valg { display: grid; gap: 4px; margin-top: 8px; }
+.ekte-valg .under { margin: 0 0 6px 26px; }
+.ekte-o .fliser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) { .ekte-o .fliser { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.ekte-merker { display: flex; gap: 6px; flex-wrap: wrap; }
+.brikke.av { color: var(--minus); border-color: var(--minus); }
+.brikke.paa { color: var(--pluss); border-color: var(--pluss); }
+/* «Dette kjører nå»: ett felt per oppsett øverst på fanen. */
+.ekte-kjorer { list-style: none; margin: 10px 0 6px; padding: 0; display: grid; gap: 8px; }
+.ekte-kjorer li { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 3px; font-size: .92rem; min-width: 0; }
+.ekte-kj-hode { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-weight: 600; font-size: 1rem; }
+.ekte-kj-hode .brikke { font-size: .78rem; }
+.ekte-kj-hode .knapp { margin-left: auto; }
+.ekte-kjorer .demp { color: var(--muted); }
+.ekte-steg { margin: 4px 0 6px; padding-left: 22px; font-size: .92rem; }
+.ekte-steg li { margin-bottom: 3px; }
+.ekte-steg li.ferdig { color: var(--muted); }
+#ekte-motor .kort-hode h2 { min-width: 0; }
+.ekte-stopp { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.ekte-stopp.mangler { color: var(--minus); font-weight: 600; }
+.ekte-radknapper { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.ekte-signaler { list-style: none; margin: 10px 0; padding: 0; font-size: .88rem; }
+.ekte-signaler li { padding: 3px 0; }
+.ekte-signaler small { color: var(--muted); }
+.knapp.fare { border-color: var(--minus); color: var(--minus); }
+.knapp.fare:hover { background: var(--minus); color: #fff; border-color: var(--minus); }
+.ekte-dlg { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--fg); width: min(92vw, 480px); padding: 18px; }
+.ekte-dlg::backdrop { background: rgba(0, 0, 0, .45); }
+.ekte-dlg h2 { margin-bottom: 10px; }
+.ekte-dlg p { margin: 0 0 10px; font-size: .95rem; }
+.ekte-dlg .knapperad { justify-content: flex-end; margin-top: 14px; }
+.ekte-felt { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+.ekte-felt input { width: 100%; font-weight: 400; }
+#ekte-oppsett > .under { margin: 0 0 4px; }

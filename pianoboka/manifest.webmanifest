@@ -1,0 +1,15 @@
+{
+  "name": "Pianoboka",
+  "short_name": "Pianoboka",
+  "description": "Lær å spille piano, med noter, animerte forklaringer og sanger.",
+  "lang": "nb",
+  "start_url": "/pianoboka/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#8fd3ff",
+  "theme_color": "#8fd3ff",
+  "icons": [
+    { "src": "/pianoboka/ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/pianoboka/ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

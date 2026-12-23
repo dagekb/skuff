@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<script src="/pinmur.js?v=2"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Stjernereisen</title>
+<meta name="theme-color" content="#1b1740">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stjernereisen">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon/ikon-180.png">
+<script src="/tema.js"></script>
+<script src="/stemme.js?v=1"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Chakra+Petch:wght@600;700&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/stil.css?v=3">
+<link rel="stylesheet" href="css/alder.css?v=1">
+<script>try{document.documentElement.dataset.stil=localStorage.getItem("sr-stil")||"lek"}catch(e){}</script>
+</head>
+<body>
+<header class="topp">
+  <a class="hjem" href="/barn/">← Barnas side</a>
+  <span class="pille" id="t-rad" title="Dager på rad" hidden></span>
+  <span class="pille" id="t-stj" title="Stjerner"></span>
+  <span class="pille" id="t-mynt" title="Mynter"></span>
+  <button class="tema" type="button" data-temabryter hidden aria-label="Bytt mellom lyst og mørkt tema"><svg class="maane" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button>
+</header>
+<main id="app"><p class="lys">Laster …</p></main>
+<nav class="bunn" aria-label="Meny"></nav>
+<dialog id="boks" aria-label="Boks"></dialog>
+<script src="/musikk/lyd.js?v=1"></script>
+<script src="/barn/skatt.js?v=1"></script>
+<script src="/barn/figur.js?v=1" onerror="0"></script>
+<script src="/skriveboka/js/handskrift.js?v=1" onerror="0"></script>
+<script src="js/kjerne.js?v=2"></script>
+<script src="js/figurer.js?v=2"></script>
+<script src="js/tegninger.js?v=2"></script>
+<!-- plan/indeks.js har navnene på alle ferdighetene. Oppgavene i fag/ hentes når de trengs. Se OPPSKRIFT.md -->
+<script src="js/plan.js?v=1"></script>
+<script src="plan/indeks.js?v=7f75b809"></script>
+<script src="js/forklar.js?v=3"></script>
+<script src="js/bildeord.js?v=2"></script>
+<script src="js/typer.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
+<script src="js/okt.js?v=1"></script>
+<script src="js/sider.js?v=1"></script>
+<script src="/barn/synk.js?v=1"></script>
+</body>
+</html>

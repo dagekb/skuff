@@ -111,6 +111,13 @@ jobs:
           echo "Felles lagring svarer (HTTP $k)"
           k=$(curl -s -o penger.json -w '%{http_code}' --max-time 30 "$ADRESSE/lager.php?app=penger&gjor=hent")
           grep -q '"innlogget":false' penger.json && [ "$k" = "200" ] || { echo "::error::lager.php?app=penger svarer ikke som ventet (HTTP $k)."; head -c 400 penger.json; exit 1; }
+          k=$(curl -s -o barn.json -w '%{http_code}' --max-time 30 "$ADRESSE/lager.php?app=barn&gjor=hent")
+          grep -q '"innlogget":false' barn.json && [ "$k" = "200" ] || { echo "::error::lager.php?app=barn svarer ikke som ventet (HTTP $k)."; head -c 400 barn.json; exit 1; }
+          k=$(curl -s -o kv.json -w '%{http_code}' --max-time 30 "$ADRESSE/kalender.php?gjor=status")
+          grep -q '"innlogget":false' kv.json && [ "$k" = "200" ] || { echo "::error::kalender.php svarer ikke som ventet (HTTP $k)."; head -c 400 kv.json; exit 1; }
+          k=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$ADRESSE/kalender.php?k=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+          [ "$k" = "404" ] || { echo "::error::kalender.php ga ikke 404 for en ukjent kalenderadresse (HTTP $k)."; exit 1; }
+          echo "Kalenderen og morgenbrevet svarer"
           for sti in _config.php app/lib.php; do
             k=$(curl -s -o svar.txt -w '%{http_code}' --max-time 30 "$ADRESSE/$sti")
             if grep -q 'db_pass\|declare(strict_types' svar.txt; then echo "::error::$sti kan leses utenfra!"; exit 1; fi

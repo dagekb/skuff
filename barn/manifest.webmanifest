@@ -1,0 +1,17 @@
+{
+  "name": "Barnas side",
+  "short_name": "Barnas side",
+  "description": "Dagen i bilder, spill å lære av, og en skattkiste.",
+  "lang": "nb",
+  "id": "/barn/",
+  "start_url": "/barn/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#a8ecd8",
+  "theme_color": "#a8ecd8",
+  "icons": [
+    { "src": "/barn/ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/barn/ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/barn/ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

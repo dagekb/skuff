@@ -18,7 +18,7 @@ function gjennomgangKort(plan) {
   const sjekk = (ok, tekst) => `<li class="${ok ? "ok" : ""}"><span>${ok ? "✓" : "○"}</span><div>${tekst}</div></li>`;
 
   const innhold = `
-    <p class="svak liten">Gå gjennom punktene, så er uke ${ukeNr(uke)} planlagt. Det tar fem minutter.</p>
+    <p class="svak liten">Trykk ✨ over, så er uken ferdig planlagt. Vil du se over selv, tar det fem minutter:</p>
     <h3>1. Dagene</h3>
     <div class="gj-dager">${dager.map(d => {
       const st = LIVSPLAN.status(d, state), l = typeof avtalerFor === "function" ? avtalerFor(d) : [];
@@ -127,6 +127,9 @@ function visMerFane() {
   <div class="fliser">
     ${flis("#mal", "🎯", "Mål og vaner", `${state.mal.length} mål · ${state.vaner.length} vaner`)}
     ${flis("#avtaler", "📅", "Avtaler og bursdager", `${state.avtaler.filter(a => a.type !== "bursdag").length} avtaler · ${state.avtaler.filter(a => a.type === "bursdag").length} bursdager`)}
+    ${flis("#autopilot", "✨", "Autopilot", state.autoPause ? "Tar en pause" : state.regler.some(r => r.paa) ? `${state.regler.filter(r => r.paa).length} regler passer på` : "Regler som gjør jobben for deg")}
+    ${flis("#reise", "🧳", "Reise", (x => x ? `${esc(reiseNavn(x))}, ${reiseTidTekst(x)}` : "Pakkliste og huskelister")(reiseNeste()))}
+    ${flis("#overlevering", "🎒", "Overlevering", `Når ${esc(barnNavn())} kommer og drar`)}
     ${flis("#rutiner", "🌅", "Rutiner og humør", `${state.rutiner.length} ${state.rutiner.length === 1 ? "rutine" : "rutiner"} · ${Object.keys(state.humor).length} dager med humør`)}
     ${flis("#kalender", "👧", "Kalender", `Når du har ${esc(barnNavn())} og er borte`)}
     ${flis("#innst", "⚙️", "Innstillinger", "Tid, påminnelser og sikkerhetskopi")}
@@ -142,6 +145,17 @@ function visMerFane() {
       <li><a href="/bokstaver/">🔤 Bokstaver <small>Navn i puffete 3D-bokstaver</small></a></li>
     </ul>
   </section>
+  <section class="kort"><h2>🧒 For barnet</h2>
+    <ul class="lenker">
+      <li><a href="/barn/">🌈 Barnas side <small>Alt for barnet på ett sted</small></a></li>
+      <li><a href="/stjernereisen/">🚀 Stjernereisen <small>Lese, skrive og regne, fra lett til vanskelig</small></a></li>
+      <li><a href="/tegnebrettet/">🎨 Tegnebrettet <small>Tegne og male på iPaden</small></a></li>
+      <li><a href="/skriveboka/">✏️ Skriveboka <small>Skrive bokstaver og ord på iPaden</small></a></li>
+      <li><a href="/gitarboka/">🎸 Gitarboka <small>Lær å spille gitar</small></a></li>
+      <li><a href="/floyteboka/">🎶 Fløyteboka <small>Lær å spille blokkfløyte</small></a></li>
+      <li><a href="/pianoboka/">🎹 Pianoboka <small>Lær å spille piano</small></a></li>
+    </ul>
+  </section>
   ${app ? "" : `<section class="kort"><h2>📱 Legg den på hjemskjermen</h2>
     <p>${iOS ? "Trykk på del-knappen <b>⬆︎</b> i Safari, og velg <b>Legg til på Hjem-skjerm</b>." : "Åpne menyen i nettleseren, og velg <b>Installer app</b> eller <b>Legg til på startskjermen</b>."}
     Da åpnes Livsplanleggeren som en egen app, med Mat og Penger i samme meny.</p></section>`}
@@ -150,7 +164,9 @@ function visMerFane() {
       <li>🗓️ <b>Planen lager seg selv.</b> Oppgavene fordeles på dagene etter tiden du har, været, avtalene og om du har ${esc(barnNavn())}.</li>
       <li>🔔 <b>Den husker for deg:</b> matplan for neste uke, handledagen, bankfilene hver måned, frister, bursdager og sesongting.</li>
       <li>⚡ <b>Si fra hvordan du har det.</b> Med lite energi får du færre oppgaver den dagen, med mye får du flere.</li>
-      <li>🧭 <b>Planlegg uken på søndag</b> og <b>avslutt dagen om kvelden</b>. Det tar bare noen minutter.</li>
+      <li>✨ <b>Autopiloten legger inn resten.</b> Regler som «Dagen før jeg reiser bort: legg til tømme kjøleskapet» følger kalenderen, været og maten.</li>
+      <li>🧳 <b>Reiser og overleveringer</b> får pakkliste og huskelister av seg selv, ut fra dagene i kalenderen.</li>
+      <li>🧭 <b>Planlegg uken med ett trykk</b> på søndag, og <b>avslutt dagen om kvelden</b>.</li>
     </ul>
   </section>`;
 }
@@ -163,7 +179,9 @@ function innstEkstra() {
   const i = state.innst;
   const laas = typeof LAAS !== "undefined" ? LAAS.kort() : "";
   const dagvalg = (k) => `<select class="felt" data-c="innstDag" data-k="${k}">${[1, 2, 3, 4, 5, 6, 0].map(d => `<option value="${d}" ${d === i[k] ? "selected" : ""}>${stor(UKEDAG[d])}</option>`).join("")}</select>`;
-  return laas + `
+  let varsling = "";
+  try { if (typeof VARSLING !== "undefined" && VARSLING.kort) varsling = VARSLING.kort() || ""; } catch (e) {}
+  return laas + varsling + `
   <section class="kort">
     <h2>Påminnelser</h2>
     <div class="tidrad"><span>Lag matplan for neste uke fra</span>${dagvalg("matplanDag")}</div>
@@ -173,8 +191,8 @@ function innstEkstra() {
     <p class="svak liten">Påminnelsen om bankfilene kommer når en ny måned har begynt, så sant du bruker Pengeplanleggeren.</p>
   </section>
   <section class="kort">
-    <h2>Til kalenderen på telefonen</h2>
-    <p class="svak">Last ned planen for de neste to ukene, avtalene og bursdagene som en kalenderfil, og åpne den for å legge alt inn i Kalender-appen.</p>
+    <h2>Kalenderfil (én gang)</h2>
+    <p class="svak">Last ned planen for ukene framover, avtalene og bursdagene som en kalenderfil, og åpne den for å legge alt inn i Kalender-appen.</p>
     <div class="knapper"><button type="button" class="knapp" data-a="ics">📅 Last ned kalenderfil</button></div>
   </section>
   <section class="kort">

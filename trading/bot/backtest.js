@@ -49,7 +49,7 @@ function kortStat(s, konto, kurve, grense) {
 }
 
 // Handlene lagres som rader (se KOLONNER), så filene blir små nok til å hentes på mobil.
-const KOLONNER = ['tid', 'symbol', 'side', 'pris', 'antall', 'verdi', 'gebyr', 'grunn', 'resultat', 'resultatPst', 'holdtMin', 'stopp', 'mal'];
+const KOLONNER = ['tid', 'symbol', 'side', 'pris', 'antall', 'verdi', 'gebyr', 'grunn', 'resultat', 'resultatPst', 'holdtMin', 'stopp', 'mal', 'short'];
 function handelRad(h) { return KOLONNER.map(k => (h[k] === undefined ? null : h[k])); }
 
 async function hentAlt(syms, iv, naa, dager) {
@@ -65,6 +65,7 @@ async function hentAlt(syms, iv, naa, dager) {
 
 async function kjor(mappe, valg = {}) {
   const ekte = M.medStandard(JSON.parse(fs.readFileSync(INNSTILLINGER, 'utf8')));
+  ekte.laan = 0;      // backtestene er uten lån, som papirhandelen (lån finnes bare i historikken)
   const cfg = M.utenNodstopp(ekte);   // hele perioden vises; når nødstoppen ville slått inn, står i «nodstopp»
   const ut = path.join(mappe, 'backtest');
   fs.mkdirSync(ut, { recursive: true });

@@ -78,6 +78,9 @@ function strategierFor(cfg) {
 
 async function runde(mappe, valg = {}) {
   const cfg = M.medStandard(lesJson(INNSTILLINGER, {}));
+  // Lån (cfg.laan) finnes bare i historikken (dashbordets bryter «Lån»): boten låner aldri, hverken i papirhandelen
+  // eller mot Binance, uansett hva som står i innstillingene.
+  cfg.laan = 0;
   const naa = valg.naa || Date.now();
   const filer = { tilstand: path.join(mappe, 'tilstand.json'), handler: path.join(mappe, 'handler.json'), kurve: path.join(mappe, 'kurve.json') };
   fs.mkdirSync(mappe, { recursive: true });
@@ -166,13 +169,14 @@ async function runde(mappe, valg = {}) {
     const etterSalg = (sym, h) => {
       if (h.resultat < 0 && cfg.risiko.pauseEtterTapTimer) konto.pause[sym] = naa + cfg.risiko.pauseEtterTapTimer * 36e5;
       const fortegn = h.resultat >= 0 ? '+' : '';
-      si(id, sym, 'selg', `Solgte ${r8(h.antall)} til ${M.prisTekst(h.pris)} (${h.grunn}). Resultat ${fortegn}${r2(h.resultat)} USD etter gebyr på ${r2(h.gebyr)} USD.`);
+      si(id, sym, h.short ? 'kjop' : 'selg', `${h.short ? 'Kjøpte tilbake (short)' : 'Solgte'} ${r8(h.antall)} til ${M.prisTekst(h.pris)} (${h.grunn}). Resultat ${fortegn}${r2(h.resultat)} USD etter ${h.short ? 'gebyr og lånerente' : 'gebyr'} på ${r2(h.gebyr)} USD.`);
     };
     const selgNaa = async (sym, pos, grunn) => {
       await bors.avbryt(sym, pos);
-      const fyll = await bors.selg(sym, pos.antall);
-      if (!fyll) { si(id, sym, 'advarsel', 'Kunne ikke selge (for lite igjen etter avrunding).'); delete konto.posisjoner[sym]; return; }
-      etterSalg(sym, M.bokforSalg(konto, sym, fyll, grunn, naa));
+      if (pos.short) M.belastRente(konto, priser, naa, cfg);
+      const fyll = pos.short ? (bors.dekk ? await bors.dekk(sym, pos.antall) : null) : await bors.selg(sym, pos.antall);
+      if (!fyll) { si(id, sym, 'advarsel', pos.short ? 'Kunne ikke kjøpe tilbake.' : 'Kunne ikke selge (for lite igjen etter avrunding).'); if (!pos.short) delete konto.posisjoner[sym]; return; }
+      etterSalg(sym, M.bokforLukk(konto, sym, fyll, grunn, naa));
     };
 
     for (const m of M.oppdaterRisiko(konto, M.verdi(konto, priser), naa, cfgRisiko)) si(id, null, 'advarsel', m);
@@ -192,7 +196,7 @@ async function runde(mappe, valg = {}) {
           let pos = konto.posisjoner[sym];
           if (pos) {
             const tr = await bors.sjekkBeskyttelse(sym, pos, lys[i].t, lys[i].t + ivMs);
-            if (tr) { etterSalg(sym, M.bokforSalg(konto, sym, tr.fyll, tr.grunn, tr.tid)); pos = null; }
+            if (tr) { if (pos.short) M.belastRente(konto, priser, tr.tid, cfg); etterSalg(sym, M.bokforLukk(konto, sym, tr.fyll, tr.grunn, tr.tid)); pos = null; }
           }
           if (pos && lys[i].t + ivMs > pos.tid) {
             const gammel = pos.stopp;
@@ -210,7 +214,7 @@ async function runde(mappe, valg = {}) {
         const pos = konto.posisjoner[sym];
         if (pos) {
           const tr = await bors.sjekkBeskyttelse(sym, pos, lys[sisteI].t + ivMs, naa);
-          if (tr) etterSalg(sym, M.bokforSalg(konto, sym, tr.fyll, tr.grunn, tr.tid));
+          if (tr) { if (pos.short) M.belastRente(konto, priser, tr.tid, cfg); etterSalg(sym, M.bokforLukk(konto, sym, tr.fyll, tr.grunn, tr.tid)); }
         }
 
         // 3) Kjøpssignal på siste lukkede lys (bare om det er ferskt, ikke et gammelt signal etter en lang pause).
@@ -218,10 +222,25 @@ async function runde(mappe, valg = {}) {
         const ferskt = nye.includes(sisteI) && naa - lys[sisteI].tSlutt < ivMs;
         st.signaler[sym] = { tid: lys[sisteI].t, status: sg.status, kjop: !!sg.kjop };
         if (sg.kjop && ferskt && !konto.posisjoner[sym]) {
-          const k = M.kanKjope(konto, sym, cfg, naa);
+          const k = M.kanKjope(konto, sym, M.risikoFor(cfg, strat), naa);
           if (!cfg.aktiv) si(id, sym, 'info', `${sg.grunn}, men boten er satt på pause i innstillingene.`);
-          else if (!k.ok) si(id, sym, 'info', `${sg.grunn}, men kjøper ikke: ${k.grunn.toLowerCase()}.`);
-          else {
+          else if (!k.ok) si(id, sym, 'info', `${sg.grunn}, men ${sg.short ? 'shorter' : 'kjøper'} ikke: ${k.grunn.toLowerCase()}.`);
+          else if (sg.short && !bors.shortSalg) si(id, sym, 'info', `${sg.grunn}, men short er bare med i papirhandelen ennå (ikke mot Binance).`);
+          else if (sg.short) {
+            const pris = bors.bok[sym].bud;
+            const stopp = pris - (sg.pris - sg.stopp);
+            const mal = sg.mal ? pris + (sg.mal - sg.pris) : null;
+            const usdt = M.storrelse(konto, pris, stopp, M.verdi(konto, priser), M.risikoFor(cfg, strat));
+            const fyll = usdt > 0 ? await bors.shortSalg(sym, usdt) : null;
+            if (!fyll) si(id, sym, 'info', `${sg.grunn}, men shorter ikke: beløpet (${r2(usdt)} USD) er for lite eller årets grense er nådd.`);
+            else {
+              const h = M.bokforShort(konto, sym, fyll, { stopp, mal, grunn: sg.grunn, atr: sg.atr }, naa);
+              const ny = konto.posisjoner[sym];
+              ny.beskyttelse = await bors.beskytt(sym, ny);
+              si(id, sym, 'selg', `Solgte short ${r8(h.antall)} lånte for ${r2(h.verdi)} USD til ${M.prisTekst(h.pris)} (${sg.grunn}). ` +
+                `Stopp ${M.prisTekst(stopp)}${mal ? ', kursmål ' + M.prisTekst(mal) : ''}. Gebyr ${r2(h.gebyr)} USD.`);
+            }
+          } else {
             const pris = bors.bok[sym].tilbud;
             const stopp = pris - (sg.pris - sg.stopp);
             const mal = sg.mal ? pris + (sg.mal - sg.pris) : null;
@@ -245,6 +264,7 @@ async function runde(mappe, valg = {}) {
       }
     }
 
+    M.belastRente(konto, priser, naa, cfg);
     const v = M.verdi(konto, priser);
     for (const m of M.oppdaterRisiko(konto, v, naa, cfgRisiko)) si(id, null, 'advarsel', m);
     st.verdi = r2(v);

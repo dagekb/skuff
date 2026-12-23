@@ -1,0 +1,78 @@
+/* Puslespillet. Farger og knapper kommer fra /spill/felles.css. */
+:root{--bg:#7fd1c7;--aksent:#ff6b4a;--bord:#2f6166;--bord2:#2b5a5f;--ramme:#234b50;--rammekant:#f1e2b5;--skuff:#c79a63;--skuff2:#94693a;--lys:#ffd23f}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]){--bg:#1d1a2f;--bord:#1b3438;--bord2:#1f3b40;--ramme:#13272b;--rammekant:#b8a878;--skuff:#4c3a2a;--skuff2:#2f2318}}
+:root[data-tema="mork"]{--bg:#1d1a2f;--bord:#1b3438;--bord2:#1f3b40;--ramme:#13272b;--rammekant:#b8a878;--skuff:#4c3a2a;--skuff2:#2f2318}
+main{max-width:1080px}
+main:has(#s-nivaa.on){max-width:760px}
+.skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+h2:focus{outline:none}
+
+/* Bildene */
+.galleri{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@media(min-width:700px){.galleri{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}}
+.galleri.smaa{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.bk{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);transition:transform .08s}
+.bk:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.bk img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--ramme);border-bottom:3px solid var(--line)}
+.bk .u{display:flex;flex-direction:column;padding:8px 12px 10px;gap:2px}
+.bk b{font-size:18px;line-height:1.15;overflow-wrap:anywhere}
+.bk small{font-size:14px;color:var(--soft);font-weight:600}
+.box p.lbl{margin-bottom:10px}
+.statuslinje{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;font-weight:700}
+.statuslinje b{font-size:24px}
+.fort{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.fk{display:flex;align-items:center;gap:12px;padding:8px;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line)}
+.fk img{flex:none;width:76px;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:2px solid var(--line)}
+.fk span{flex:1;display:flex;flex-direction:column;font-weight:700;line-height:1.2}
+.fk small{color:var(--soft);font-size:14px;font-weight:600}
+.maaler{display:block;height:8px;border-radius:9px;background:color-mix(in srgb,var(--line) 18%,transparent);margin-top:5px;overflow:hidden}
+.maaler i{display:block;height:100%;background:var(--green)}
+.egneknapper{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.egneknapper .chip{background:var(--card)}
+.tom{color:var(--ink);font-weight:600;margin:0}
+
+/* Nivåene */
+.tilbakeknapp{align-self:flex-start;min-height:44px;padding:0 6px;border:0;background:none;font-weight:700;color:var(--ink)}
+.valgt{display:flex;gap:16px;align-items:center}
+.valgt img{width:min(46%,280px);max-height:240px;object-fit:contain;border-radius:16px;border:3px solid var(--line);box-shadow:0 5px 0 var(--line);background:var(--ramme)}
+.valgt>div{flex:1}
+.nivaaer{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.nv{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;min-height:92px;background:var(--bg);border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 var(--line);line-height:1.15;color:var(--ink)}
+.nv:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.nv small{font-size:13px;font-weight:700}
+.nv b{font-size:27px;line-height:1}
+.nv span{font-size:13.5px;font-weight:600}
+.nv.klar{background:#ffd23f;color:#1d1a2f}
+.nv.i-gang{outline:3px dashed var(--green);outline-offset:2px}
+.nv .m{position:absolute;top:-9px;right:-7px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--green);border:2px solid var(--line);color:#fff}
+.nv .m svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.knapper{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.big.alt{font-size:20px;min-height:54px}
+.lukkx{width:44px;height:44px;border:0;background:none;font-size:22px;font-weight:800;color:var(--soft)}
+.ferdig{text-align:center}
+.mynt{font-weight:800;margin:6px 0 0}
+
+/* Selve puslingen */
+body.spiller{overflow:hidden;position:fixed;inset:0;overscroll-behavior:none}
+body.spiller #topp{display:none}
+body.spiller main{max-width:none;padding:0;height:100%;min-height:0}
+#s-spill{gap:0;height:100%;min-height:0}
+.linje{flex:none;display:flex;align-items:center;gap:7px;padding:6px 8px;background:var(--card);border-bottom:3px solid var(--line)}
+.rund{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:3px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.rund svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rund[aria-pressed="true"]{background:#ffd23f;color:#1d1a2f}
+.framdrift{position:relative;flex:1;height:36px;border:3px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.framdrift i{position:absolute;inset:0 auto 0 0;width:0;background:var(--green);transition:width .3s}
+.framdrift span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:16px;white-space:nowrap;color:var(--ink)}
+:root[data-tema="mork"] .framdrift i{background:#2c8a46}
+@media (prefers-color-scheme:dark){:root:not([data-tema="lys"]) .framdrift i{background:#2c8a46}}
+.bordet{position:relative;flex:1;min-height:0;overflow:hidden}
+#lerret{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#lerret:focus-visible{outline-offset:-4px}
+.zoom{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:40px;height:40px;border:2px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--card) 88%,transparent);font-size:22px;font-weight:800;line-height:1;padding:0}
+@media(max-width:620px){.zoom{flex-direction:row}.tips{top:58px}}
+@media(max-width:420px){.linje{gap:5px;padding:5px 6px}.rund{border-width:2px}.framdrift{border-width:2px}}
+.tips{position:absolute;left:50%;top:12px;z-index:2;transform:translateX(-50%);width:max-content;max-width:min(78%,420px);margin:0;padding:8px 16px;border-radius:14px;background:var(--card);color:var(--ink);border:3px solid var(--line);font-weight:700;text-align:center;pointer-events:none}
+#fasit{position:absolute;inset:0;width:100%;height:100%;padding:16px;border:0;background:rgba(10,14,20,.62);display:grid;place-items:center}
+#fasit img{max-width:100%;max-height:100%;object-fit:contain;border:4px solid #fff;border-radius:10px}

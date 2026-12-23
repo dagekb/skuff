@@ -125,11 +125,11 @@ button.primar:hover { background: var(--gronn-mork); }
 
 /* Generell knappestil i innholdet. .valgchip er unntatt, ellers ville den
    hvite bakgrunnen her overstyre den grønne «valgt»-stilen. */
-#app button:not(.primar):not(.fane):not(.m-navn):not(.o-navn):not(.valgchip):not(.lenkeknapp) {
+#app button:not(.primar):not(.fane):not(.m-navn):not(.o-navn):not(.valgchip):not(.lenkeknapp):not(.bar) {
   background: var(--kort); border: 1px solid var(--kant); border-radius: 10px;
   padding: .45rem .8rem;
 }
-#app button:not(.primar):not(.fane):not(.m-navn):not(.o-navn):not(.valgchip):not(.lenkeknapp):hover { background: var(--gronn-lys); }
+#app button:not(.primar):not(.fane):not(.m-navn):not(.o-navn):not(.valgchip):not(.lenkeknapp):not(.bar):hover { background: var(--gronn-lys); }
 #app .valgchip:hover { background: var(--gronn-lys); }
 #app .valgchip.valgt, #app .valgchip.valgt:hover { background: var(--gronn); color: #fff; }
 

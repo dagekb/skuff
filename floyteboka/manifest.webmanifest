@@ -1,0 +1,16 @@
+{
+  "name": "Fløyteboka",
+  "short_name": "Fløyteboka",
+  "description": "Lær blokkfløyte, fra den første tonen til to oktaver.",
+  "lang": "nb",
+  "start_url": "/floyteboka/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#b9ecd9",
+  "theme_color": "#b9ecd9",
+  "icons": [
+    { "src": "/floyteboka/ikon/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/floyteboka/ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/floyteboka/ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -203,9 +203,9 @@ function visDashbord() {
   return `<div class="db">
     ${k("topp", dbTopp(dg))}
     ${dbUke7(dg)}
-    <div class="db-kol">${k("dagen", dbDagen(dg, plan))}${k("rutiner", state.rutiner.length ? "" : f("rutineKort", dg))}${k("kveld", f("kveldKort", plan))}${k("vann", dbVann(idag))}${k("rekker", dbRekker())}</div>
-    <div class="db-kol">${k("husk", f("paminnelseKort", plan))}${k("uken", dbUken(plan))}${k("vane", dbVane())}${k("mal", f("malKort"))}${k("matpenger", dbMatPenger(dg))}</div>
-    <div class="db-kol">${k("vaer", vaer.status === "ingen" ? stedKort() : vaerKort())}${k("sovn", dbSovn(idag))}${k("bevegelse", dbBevegelse(idag))}${k("hode", dbHode())}</div>
+    <div class="db-kol">${k("dagen", dbDagen(dg, plan))}${(f("sjekklisteKort") || []).map(h => k("sjekk", h)).join("")}${k("rutiner", state.rutiner.length ? "" : f("rutineKort", dg))}${k("kveld", f("kveldKort", plan))}${k("vann", dbVann(idag))}${k("rekker", dbRekker())}</div>
+    <div class="db-kol">${k("reise", f("reiseKort"))}${k("husk", f("paminnelseKort", plan))}${k("uken", dbUken(plan))}${k("vane", dbVane())}${k("mal", f("malKort"))}${k("matpenger", dbMatPenger(dg))}</div>
+    <div class="db-kol">${k("overlev", f("overleveringKort"))}${k("vaer", vaer.status === "ingen" ? stedKort() : vaerKort())}${k("sovn", dbSovn(idag))}${k("bevegelse", dbBevegelse(idag))}${k("hode", dbHode())}</div>
     ${dbBunn()}
   </div>`;
 }
@@ -317,13 +317,13 @@ function dbDagen(dg, plan) {
     <button type="button" class="db-sjekk" data-a="ferdig" data-id="${o.id}" aria-label="Ferdig: ${esc(o.tekst)}"></button>
     <span class="db-tekst">${esc(o.tekst)}<small>${oppgaveMeta(o)}${tross ? ' · <span class="rod">fristen nærmer seg, uansett vær</span>' : ""}</small></span>
     <button type="button" class="db-hopp" data-a="hopp" data-id="${o.id}" title="Ikke i dag" aria-label="Ikke i dag: ${esc(o.tekst)}">↷</button></li>` }));
-  const mp = matplan(), fra = matplanDag(dg.d, mp), r = fra && fra.dag && !fra.dag.slettet ? oppskriftMedId(fra.dag.middag, mp) : null;
-  if (r) del.kveld.push({ t: 1080, html: `<li class="db-linje"><span class="db-tid">🍽️</span><span class="db-tekst">${esc(r.navn)}<small>Middag fra Matplan</small></span></li>` });
+  const mp = matplan(), fra = matplanDag(dg.d, mp), r = fra ? middagFraMatplan(fra.dag, mp) : null;
+  if (r) del.kveld.push({ t: 1080, html: `<li class="db-linje"><span class="db-tid">🍽️</span><span class="db-tekst">${esc(r.navn)}<small>${r.rest ? "Middag, alt laget" : "Middag fra Matplan"}</small></span></li>` });
   const har = DEL_AV_DAGEN.filter(([k]) => del[k].length);
   // Som på den gamle «I dag»: tomt, borte, og «Har du tid til mer?»
   let ekstra = "";
   if (!state.oppgaver.length) ekstra = `<p class="db-liten">Du har ingen oppgaver ennå.</p><p><button type="button" class="db-knapp" data-a="fane" data-fane="oppgaver">➕ Legg inn oppgaver</button></p>`;
-  else if (dg.st.borte) ekstra = `<p class="db-liten">Du er borte i dag, så ingen oppgaver er planlagt.</p>`;
+  else if (dg.st.borte) ekstra = `<p class="db-liten">${dg.oppg.length ? "Du er borte i dag. Dette er bare det som hører til akkurat denne dagen." : "Du er borte i dag, så ingen oppgaver er planlagt."}</p>`;
   else {
     if (!dg.oppg.length && !dg.ferdige.length) ekstra = `<p class="db-liten">Ingen oppgaver i dag${dg.kap ? "" : " (du har satt av ingen tid)"}. Kos deg!</p>`;
     const mer = state.oppgaver.filter(o => !o.ferdig && o.gjort !== dg.iso && plan.plassert[o.id] !== 0)
@@ -600,6 +600,7 @@ setTimeout(vaken, 0);
 function dbUken(plan) {
   const idag = iso(iDag());
   return `<h3 class="db-tittel">De neste sju dagene <button type="button" class="db-lenke" data-a="fane" data-fane="uke">Hele planen →</button></h3>
+    ${typeof planleggKnapp === "function" ? planleggKnapp("i-db") : ""}
     <div class="db-uke">${Array.from({ length: 7 }, (_, i) => {
       const d = pluss(iDag(), i), dIso = iso(d), st = LIVSPLAN.status(d, state), dag = plan.dager.find(x => x.iso === dIso);
       const avt = typeof avtalerFor === "function" ? avtalerFor(d) : [], v = vaerFor(d);

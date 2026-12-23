@@ -100,7 +100,28 @@
     new ResizeObserver(tegn).observe(this.flate);
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tegn);
     new MutationObserver(tegn).observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] });
-    this.lerret.addEventListener('pointermove', e => { this.settPeker(this.nærmeste(e.offsetX)); });
+    this.lerret.addEventListener('pointermove', e => {
+      if (this.dra && this.valg.vedDra) {
+        const s = this.dra.skala;
+        this.valg.vedDra({ type: 'flytt', t: s.tFra(e.offsetX), dt: s.tFra(e.offsetX) - s.tFra(this.dra.x) });
+      }
+      this.settPeker(this.nærmeste(e.offsetX));
+    });
+    // Dra i grafen (valg.vedDra): t er tiden under pekeren, dt hvor langt man har dratt (i tid, med skalaen fra starten).
+    if (this.valg.vedDra) {
+      this.lerret.style.touchAction = 'pan-y';
+      this.lerret.style.cursor = 'grab';
+      this.lerret.addEventListener('pointerdown', e => {
+        if (!this.skala) return;
+        this.dra = { x: e.offsetX, skala: Object.assign({}, this.skala) };
+        this.lerret.setPointerCapture(e.pointerId);
+        this.lerret.style.cursor = 'grabbing';
+        this.valg.vedDra({ type: 'ned', t: this.skala.tFra(e.offsetX), dt: 0 });
+      });
+      const slipp = () => { this.dra = null; this.lerret.style.cursor = 'grab'; };
+      this.lerret.addEventListener('pointerup', slipp);
+      this.lerret.addEventListener('pointercancel', slipp);
+    }
     this.lerret.addEventListener('pointerleave', () => { this.settPeker(null); });
     this.lerret.addEventListener('blur', () => this.settPeker(null));
     this.lerret.addEventListener('keydown', e => {
@@ -120,7 +141,11 @@
   };
 
   // data = { serier: [{ navn, type: 'linje'|'lys', farge: '--var', data: [[t, v]] eller [{t,o,h,l,c}], flate, endeTekst }],
-  //          referanser: [{ verdi, navn }], markorer: [{ t, verdi, type: 'kjop'|'selg', tekst }] }
+  //          referanser: [{ verdi, navn }], markorer: [{ t, verdi, type: 'kjop'|'selg', tekst }],
+  //          tMin, tMax (fast tidsakse), lysMs (lengden på ett lys), naa (loddrett linje ved et tidspunkt),
+  //          soner: [{ fra, til }] (skravert bakgrunn, f.eks. mens boten eier mynten),
+  //          hendelser: [{ t, tekst, kort, minst }] (loddrett stiplet linje med kort tekst øverst, f.eks. nyttår med uttak;
+  //          minst brukes når kort ikke får plass, tekst står i verktøytipset), hendelsenavn (i forklaringen) }
   Graf.prototype.sett = function (data) {
     const før = this.tider().length;
     this.data = data;
@@ -128,9 +153,19 @@
     this.forklaring.textContent = '';
     for (const s of data.serier) {
       const rad = lagEl('span', 'graf-nokkel');
-      const n = lagEl('i', s.type === 'lys' ? 'nokkel-lys' : 'nokkel-linje');
+      const n = lagEl('i', s.type === 'lys' ? 'nokkel-lys' : 'nokkel-linje' + (s.stiplet ? ' stiplet' : ''));
       n.style.setProperty('--f', `var(${s.farge})`);
       rad.append(n, document.createTextNode(s.navn));
+      this.forklaring.append(rad);
+    }
+    if ((data.soner || []).length) {
+      const rad = lagEl('span', 'graf-nokkel');
+      rad.append(lagEl('i', 'nokkel-sone'), document.createTextNode(data.sonenavn || 'Sone'));
+      this.forklaring.append(rad);
+    }
+    if ((data.hendelser || []).length) {
+      const rad = lagEl('span', 'graf-nokkel');
+      rad.append(lagEl('i', 'nokkel-hendelse'), document.createTextNode(data.hendelsenavn || 'Hendelse'));
       this.forklaring.append(rad);
     }
     if ((data.markorer || []).length) {
@@ -206,12 +241,13 @@
     g.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
     const yBredde = Math.max(...ticks.map(v => g.measureText(this.valg.yFormat(v, steg)).width)) + 10;
     const høyreLuft = d.serier.some(s => s.endeTekst) ? 64 : 12;
-    const P = { v: 8, h: høyreLuft, o: 10, n: 26 };
+    const P = { v: 8, h: høyreLuft, o: (d.hendelser || []).length ? 32 : 10, n: 26 };
     const X0 = P.v + yBredde, X1 = B - P.h, Y0 = P.o, Y1 = H - P.n;
     const spennT = Math.max(1, t1 - t0);
     const bandT = tider.length > 1 ? spennT / (tider.length - 1) : 1;
     const harLys = d.serier.some(s => s.type === 'lys');
-    const tMin = t0 - (harLys ? bandT / 2 : 0), tMax = t1 + (harLys ? bandT / 2 : 0);
+    const lysT = d.lysMs || bandT;
+    const tMin = d.tMin != null ? d.tMin : t0 - (harLys ? lysT / 2 : 0), tMax = d.tMax != null ? d.tMax : t1 + (harLys ? lysT / 2 : 0);
     const xAv = t => X0 + ((t - tMin) / (tMax - tMin)) * (X1 - X0);
     const yAv = v => Y1 - ((v - ymin) / (ymax - ymin)) * (Y1 - Y0);
     this.skala = { tFra: x => tMin + ((x - X0) / (X1 - X0)) * (tMax - tMin) };
@@ -245,9 +281,38 @@
     g.save();
     g.beginPath(); g.rect(X0, Y0 - 4, X1 - X0, Y1 - Y0 + 8); g.clip();
 
+    // Soner: svak skravering bak dataene (skrå streker, så de ikke bare skilles på farge)
+    if ((d.soner || []).length) {
+      const farge = this.farge('--graf-linje');
+      for (const z of d.soner) {
+        const xa = Math.max(X0, xAv(z.fra)), xb = Math.min(X1, xAv(z.til));
+        if (xb <= xa) continue;
+        g.save();
+        g.beginPath(); g.rect(xa, Y0, xb - xa, Y1 - Y0); g.clip();
+        g.globalAlpha = 0.07; g.fillStyle = farge; g.fillRect(xa, Y0, xb - xa, Y1 - Y0);
+        g.globalAlpha = 0.18; g.strokeStyle = farge; g.lineWidth = 1;
+        g.beginPath();
+        for (let x = xa - (Y1 - Y0); x < xb; x += 10) { g.moveTo(x, Y1); g.lineTo(x + (Y1 - Y0), Y0); }
+        g.stroke();
+        g.restore();
+      }
+    }
+
+    // Hendelser (f.eks. nyttår): loddrette stiplede linjer bak dataene. Teksten tegnes etter dataene.
+    if ((d.hendelser || []).length) {
+      g.save();
+      g.setLineDash([3, 4]); g.lineWidth = 1; g.strokeStyle = F.svak;
+      for (const h of d.hendelser) {
+        if (h.t < tMin || h.t > tMax) continue;
+        const x = Math.round(xAv(h.t)) + 0.5;
+        g.beginPath(); g.moveTo(x, Y0 - 3); g.lineTo(x, Y1); g.stroke();
+      }
+      g.restore();
+    }
+
     // Lys: hule når kursen steg, fylte når den falt (ikke bare farge som skiller)
     for (const s of d.serier.filter(s => s.type === 'lys')) {
-      const bredde = Math.max(1, Math.min(9, ((X1 - X0) / s.data.length) * 0.62));
+      const bredde = Math.max(1, Math.min(9, (lysT / (tMax - tMin)) * (X1 - X0) * 0.62));
       const opp = this.farge('--graf-opp'), ned = this.farge('--graf-ned');
       for (const p of s.data) {
         const x = Math.round(xAv(p.t)) + 0.5;
@@ -276,10 +341,12 @@
         for (const p of pkt) g.lineTo(xAv(p[0]), yAv(p[1]));
         g.lineTo(xAv(pkt[pkt.length - 1][0]), Y1); g.closePath(); g.fill(); g.globalAlpha = 1;
       }
-      g.strokeStyle = farge; g.lineWidth = 2; g.lineJoin = 'round'; g.lineCap = 'round';
+      g.strokeStyle = farge; g.lineWidth = 2; g.lineJoin = 'round'; g.lineCap = s.stiplet ? 'butt' : 'round';
+      g.setLineDash(s.stiplet ? [6, 4] : []);
       g.beginPath();
       pkt.forEach((p, i) => (i ? g.lineTo(xAv(p[0]), yAv(p[1])) : g.moveTo(xAv(p[0]), yAv(p[1]))));
       g.stroke();
+      g.setLineDash([]);
     }
 
     // Kjøp (trekant opp) og salg (trekant ned) med ring i flatefargen
@@ -294,6 +361,33 @@
       g.fillStyle = F.tekst; g.fill();
     }
     g.restore();
+
+    // Teksten til hendelsene øverst i grafen, sentrert på linjen. Får den ikke plass, brukes den korteste, ellers hoppes den over.
+    if ((d.hendelser || []).length) {
+      g.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      // Samme form for alle: den lange på én linje hvis alle får plass, ellers den korte, og ellers den korte vekselvis
+      // på to linjer. Det som fortsatt ikke får plass, hoppes over.
+      const synlige = d.hendelser.filter(h => h.t >= tMin && h.t <= tMax && (h.kort || h.minst));
+      const plasser = (felt, rader) => {
+        const hoyre = [-Infinity, -Infinity], ut = [];
+        let alle = true;
+        synlige.forEach((h, i) => {
+          const rad = rader === 2 ? i % 2 : 0;
+          const tekst = h[felt] || h.kort || h.minst, bt = g.measureText(tekst).width + 6;
+          const xa = Math.max(X0 - 4, Math.min(X1 + 4 - bt, xAv(h.t) - bt / 2));
+          if (xa < hoyre[rad] + 3) { alle = false; return; }
+          ut.push([tekst, xa + bt / 2, rader === 2 ? (rad ? Y0 - 10 : Y0 - 23) : Y0 - 14]);
+          hoyre[rad] = xa + bt;
+        });
+        return { ut, alle };
+      };
+      let valgt = plasser('kort', 1);
+      if (!valgt.alle) valgt = plasser('minst', 1);
+      if (!valgt.alle) valgt = plasser('minst', 2);
+      g.fillStyle = F.tekst;
+      for (const [tekst, x, y] of valgt.ut) g.fillText(tekst, x, y);
+    }
 
     // Navn og tall på referanselinjene. Ligger to for tett, flyttes den ene ned under linjen.
     g.font = '11px system-ui, -apple-system, "Segoe UI", sans-serif';
@@ -326,6 +420,23 @@
       brukt.push(y);
       g.fillStyle = F.tekst;
       g.fillText(s.endeTekst(p[1]), x + 8, y);
+    }
+
+    // «Nå»: tidspunktet man har spolt til, som en heltrukken linje med punkt på linjene
+    if (d.naa != null && d.naa >= tMin && d.naa <= tMax) {
+      const x = Math.round(xAv(d.naa)) + 0.5;
+      g.strokeStyle = F.tekst; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(x, Y0); g.lineTo(x, Y1); g.stroke();
+      for (const s of d.serier.filter(s => s.type !== 'lys')) {
+        const pkt = s.data.filter(p => p[1] != null);
+        let i = 0;
+        while (i < pkt.length - 1 && pkt[i + 1][0] <= d.naa) i++;
+        const a = pkt[i], b = pkt[i + 1];
+        if (!a || a[0] > d.naa) continue;
+        const v = b ? a[1] + ((b[1] - a[1]) * (d.naa - a[0])) / Math.max(1, b[0] - a[0]) : a[1];
+        g.fillStyle = this.farge(s.farge); g.beginPath(); g.arc(x, yAv(v), 5, 0, 7); g.fill();
+        g.lineWidth = 2; g.strokeStyle = F.flate; g.stroke();
+      }
     }
 
     // Trådkors og verktøytips
@@ -368,6 +479,9 @@
     const fra = tider[i] - (i > 0 ? (tider[i] - tider[i - 1]) / 2 : 0), til = tider[i] + (i < tider.length - 1 ? (tider[i + 1] - tider[i]) / 2 : 0);
     for (const m of d.markorer || []) {
       if (m.t >= fra && m.t < til) tips.append(lagEl('div', 'tips-handel', m.tekst));
+    }
+    for (const h of d.hendelser || []) {
+      if (h.t >= fra && h.t < til && h.tekst) tips.append(lagEl('div', 'tips-handel', h.tekst));
     }
     tips.hidden = false;
     const w = tips.offsetWidth;

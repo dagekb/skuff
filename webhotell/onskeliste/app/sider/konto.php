@@ -32,6 +32,8 @@ if (er_post()) {
             // Matplanen (matplan.php) hører til brukeren og slettes sammen med den.
             try { q('DELETE FROM mp_planer WHERE bruker_id = ?', [$b['id']]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ }
             try { q('DELETE FROM sk_lager WHERE bruker_id = ?', [$b['id']]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ }
+            // Kalenderabonnementet og morgenbrevet (kalender.php).
+            foreach (['kv_feed', 'kv_brukere'] as $t) { try { q("DELETE FROM $t WHERE bruker_id = ?", [$b['id']]); } catch (PDOException $e) { /* tabellen finnes ikke ennå */ } }
             q('DELETE FROM ol_brukere WHERE id = ?', [$b['id']]);
             logg_ut();
             flash('Brukeren din og alle listene er slettet.', 'info');

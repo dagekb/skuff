@@ -1,5 +1,5 @@
-# Trading-boten (papirhandel): kjører én runde for alle strategiene hvert kvarter, og backtesten av dem (siste
-# 90/180/365 dager, og alle årene fra 2018) én gang i døgnet. Alt lagres på grenen «trading-data», som dashbordet skuff.no/trading/ leser, så main får ingen nye lagringer.
+# Trading-boten (papirhandel): kjører én runde for alle strategiene hvert kvarter, og historikken av dem (alle årene
+# fra 2018; dashbordet regner alle periodene, også 90/180/365 dager, fra den) én gang i døgnet. Alt lagres på grenen «trading-data», som dashbordet skuff.no/trading/ leser, så main får ingen nye lagringer.
 # Grenen har alltid bare én lagring (uten historikk), som erstattes ved hver kjøring (force push), så den ikke
 # vokser. Handlene og verdikurvene ligger uansett i filene.
 #
@@ -23,7 +23,7 @@ on:
         type: boolean
         default: false
       backtest:
-        description: 'Kjør backtesten og historikken av alle strategiene på nytt nå'
+        description: 'Kjør historikken av alle strategiene på nytt nå'
         type: boolean
         default: false
 
@@ -51,7 +51,7 @@ jobs:
           else
             git worktree add --orphan -b trading-data ../data
           fi
-          # Repoet over er hentet med bare trading/. Datagrenen skal ha alle filene (også backtest/).
+          # Repoet over er hentet med bare trading/. Datagrenen skal ha alle filene (også historikk/).
           git -C "$GITHUB_WORKSPACE/../data" sparse-checkout disable 2>/dev/null || true
 
       - uses: actions/setup-node@v4
@@ -64,13 +64,10 @@ jobs:
           TRADING_BARE_PAPIR: '1'
         run: node trading/bot/bot.js ../data $NULLSTILL
 
-      # Én gang i døgnet (hopper over seg selv når forrige backtest er under 20 timer gammel).
-      # Feiler den, lagres runden over likevel.
-      - name: Backtest av strategiene
-        continue-on-error: true
-        env:
-          TVING: ${{ inputs.backtest && '--tving' || '' }}
-        run: node trading/bot/backtest.js ../data $TVING
+      # 90, 180 og 365 dager regnes fra historikken som de lange periodene (eieren ba om det 18. desember 2026), så den
+      # egne backtesten (backtest/, ny konto for hver periode) kjøres ikke lenger, og det gamle tas bort fra datagrenen.
+      - name: Fjern den gamle backtesten
+        run: rm -rf ../data/backtest
 
       # Alle strategiene fra 2018 til i dag (År for år og Velg periode på dashbordet), også én gang i døgnet.
       # Kursene (15-minutterslys siden 2017) ligger i GitHub sin hurtiglagring, så bare de nye hentes fra Binance.
@@ -81,8 +78,9 @@ jobs:
         run: |
           f=../data/historikk/aar.json
           # Alder i sekunder, eller «stor» hvis filen mangler, mangler noen av strategiene (en ny strategi er lagt til),
-          # myntene er endret eller tallene per mynt (mynter.json, med hver mynt alene) mangler (også historikk/solo.json).
-          alder=$(node -e "try{const p=require('path'),fs=require('fs');const a=require(p.resolve('$f'));const M=require('./trading/js/motor.js');const c=JSON.parse(fs.readFileSync('trading/innstillinger.json','utf8'));const ok=M.strategiIder().every(id=>a.strategier[id])&&JSON.stringify(a.mynter)===JSON.stringify(c.mynter)&&(()=>{try{return !!require(p.resolve('../data/historikk/mynter.json')).solo&&fs.existsSync('../data/historikk/solo.json')}catch(e){return false}})();console.log(ok?Math.floor((Date.now()-a.laget)/1000):1e9)}catch(e){console.log(1e9)}")
+          # myntene er endret eller tallene per mynt (mynter.json, med hver mynt alene) mangler (også historikk/solo.json og handlene i historikk/handler/ og handler-solo/), eller felles konto for utvalgene (historikk/utvalg/) mangler,
+          # eller lånenivåene (historikk/laan-<N>/, M.LAAN_NIVAA) eller de andre børsene (historikk/bors-<navn>/, M.BORS_EKSTRA) ikke er regnet ut (laanBedt og borsBedt i aar.json).
+          alder=$(node -e "try{const p=require('path'),fs=require('fs');const a=require(p.resolve('$f'));const M=require('./trading/js/motor.js');const c=JSON.parse(fs.readFileSync('trading/innstillinger.json','utf8'));const ok=M.strategiIder().every(id=>a.strategier[id])&&JSON.stringify(a.mynter)===JSON.stringify(c.mynter)&&Array.isArray(a.utvalg)&&JSON.stringify(a.laanBedt||null)===JSON.stringify(M.LAAN_NIVAA)&&JSON.stringify(a.borsBedt||null)===JSON.stringify(M.BORS_EKSTRA)&&(()=>{try{return !!require(p.resolve('../data/historikk/mynter.json')).solo&&fs.existsSync('../data/historikk/solo.json')&&M.strategiIder().every(id=>fs.existsSync('../data/historikk/handler/'+id+'.json')&&fs.existsSync('../data/historikk/handler-solo/'+id+'.json'))}catch(e){return false}})();console.log(ok?Math.floor((Date.now()-a.laget)/1000):1e9)}catch(e){console.log(1e9)}")
           if [ -n "$TVING" ] || [ "$alder" -gt 72000 ]; then echo "kjor=ja" >> "$GITHUB_OUTPUT"; else echo "Historikken er under 20 timer gammel."; fi
 
       - name: Hent lagrede kurser
@@ -98,6 +96,21 @@ jobs:
         if: steps.hist.outputs.kjor == 'ja'
         continue-on-error: true
         run: node trading/bot/historikk.js ../data --tving
+
+      # Aksjene (døgnlys fra Yahoo Finance, egen historikk i aksjer/historikk/). Hopper over seg selv når forrige er
+      # under 20 timer gammel. Feiler den, lagres resten likevel.
+      - name: Aksjene siden 2018
+        continue-on-error: true
+        env:
+          TVING: ${{ inputs.backtest && '--tving' || '' }}
+        run: node trading/bot/aksjer.js ../data $TVING
+
+      # Valutaene som kan handles mot USDT på Binance (døgnlys fra Yahoo Finance, egen historikk i valuta/historikk/).
+      - name: Valutaene siden 2018
+        continue-on-error: true
+        env:
+          TVING: ${{ inputs.backtest && '--tving' || '' }}
+        run: node trading/bot/aksjer.js ../data --valuta $TVING
 
       - name: Lagre kursene
         if: steps.hist.outputs.kjor == 'ja'

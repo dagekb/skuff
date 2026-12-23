@@ -1,0 +1,107 @@
+# Slik lages innholdet i Stjernereisen
+
+Innholdet ligger i `fag/<fag>-<trinn>.js` (for eksempel `fag/matte-5.js`), og planen for trinnet i `plan/<fag>-<trinn>.js`. Fagene er
+matte, lesing, skriving og engelsk. En fil er bare en rekke kall på `ferdighet({...})`, inni `{ … }`
+så hjelpefunksjonene i filen ikke kolliderer med andre filer. Alt må virke uten nettleser (ingen `document`/`window`).
+
+```js
+{
+const ferdig = 1;           // egne hjelpere og ordlister er greit her inne
+ferdighet({
+  id: "m2-ganging-5",       // unik og FAST: endres den, mister barnet stjernene. m/l/s/e + trinn + navn, små bokstaver
+  fag: "matte",             // "matte" | "lesing" | "skriving" | "engelsk"
+  trinn: 3,                 // 0 førskole, 1–10, 11 = VG1, 12 = VG2, 13 = VG3
+  kap: "Gangetabellen",     // kapittel. Ferdigheter med samme kapittel samles
+  navn: "Femgangen", ikon: "5·", om: "Tell med fem og finn svaret.",   // ikon: emoji eller høyst 4 tegn
+  forklar: () => [ {t, f, les}, … ],       // 3–6 steg, med animert figur på de fleste
+  oppgave(n, r) { … return {type, sp, …}; },   // n = nivå 1–5, r = tilfeldighet
+  rask: (r, n) => ({ q: "5 · 7", svar: "35", feil: ["30", "40", "36"] })   // bare der fart er bra å øve på (Meteorregn)
+});
+}
+```
+
+Valgfrie felt på ferdigheten: `krever: ["matte-8"]` (andre filer som må være lastet), `per` (riktige svar i hvert oppdrag, standard 10; bare
+for lange skriveoppgaver o.l.), `lang: true` (lange tekster eller fri skriving: holdes utenfor
+«Dagens reise»), `uprovd: true` (ikke med i Planetmester og plassering; bruk for `fri` og `haand`), `faa: 6` (hvis færre ulike oppgaver
+enn testen krever, er riktig), `sekunder` (tid per meteor, standard 11).
+
+## De fem vanskelighetsgradene
+Hver ferdighet har fem oppdrag, ett per nivå n: **1 Start, 2 Øve, 3 Trygg, 4 Sterk, 5 Ekspert**. Hvert oppdrag er 10 riktige svar, like mye på
+hver grad. Derfor må `oppgave(n, r)` gi MANGE ulike oppgaver på HVER grad, og gradene må kjennes forskjellige.
+Nivå 1 skal nesten alle klare rett etter forklaringen. Nivå 3 er det man skal kunne på trinnet. Nivå 5 er en skikkelig utfordring på samme
+trinn. La nivået styre tall, lengde, oppgavetype og om figuren er med. En ferdighet bør bruke 2–4 oppgavetyper, ikke bare `valg`.
+
+## Teksten
+`T()` tolker: `**fet**`, `*kursiv*`, `{en:engelsk tekst}` (leses med engelsk stemme), `{rod:farget}` (rod bla gronn oransje lilla rosa turkis graa), linjeskift og formler `$\frac{1}{2}$`. Skal stjerne eller dollartegn vises som de er (regneark, kode), skrives `\\*` og `\\$` i JS-teksten: `"=B2\\*1,02"`.
+I JavaScript-strenger må `\` dobles: `"$\\frac{1}{2}$"`, eller bruk String.raw. Formlene kan: `\frac \sqrt[n]{} ^ _ \cdot \leq \geq \neq
+\approx \pm \infty \pi` (greske bokstaver) `\int_{a}^{b} \sum \lim_{x \to 2} \vec{a} \overline{} \binom{n}{k} \text{…} \farge{rod}{…} \vek{1 \\ 2}
+\cases{a & b \\ c & d} \Rightarrow \Leftrightarrow \lor \in \cup \cap \mathbb{R} \sin \cos \tan \ln \lg \quad`. Desimaltegn er komma, gangetegn `·`.
+Bruk `tall(x)` når et tall settes inn i vanlig tekst (12345.5 → «12 345,5», minus blir «−»), og `tallord(n)` for ord.
+Parenteser rundt brøker og vektorer blir store av seg selv. I formler skrives desimaltall med `tall(x)` også. Tallene i `{…}`-merker kan ikke inneholde krøllparenteser.
+
+## Tilfeldighet: `r`
+`r.hel(a, b)` (begge ender med), `r.ikke0(a, b)`, `r.des(a, b, desimaler)`, `r.av(liste)`, `r.sjanse(.5)`, `r.bland(liste)`, `r.trekk(liste, n)`,
+`r.valgTall(svar, 4, [typiske feil], {min, steg, vis})` gir ferdig liste til `valg` (svaret settes da som `svar: tall(svar)`).
+Bruk ALDRI Math.random. Andre hjelpere: `sfd(a, b)`, `mfm(a, b)`, `forkort(t, n)`, `regn(lesUttrykk("2x+1"), {x: 3})`, `uttrykkTex(lesUttrykk(s))`.
+
+## Oppgavetypene
+Felles felt: `sp` (spørsmålet, må være med), `fig` (figur over svaret), `lyd` (tekst som bare leses høyt, f.eks. diktat: «Hør»-knapp),
+`les` (egen opplesing av spørsmålet når `sp` ikke bør leses som det står), `hint`, `losning` (må være med, unntatt for `fri`: tekst eller liste av steg
+`{t, f}` som viser hvordan man kommer fram til svaret MED TALLENE I OPPGAVEN), `hvis: {"12": "Du la sammen i stedet for å gange."}`
+(egen melding for et bestemt feilsvar, nøkkelen er teksten på valget eller tallet slik `tall()` skriver det).
+
+| type | felt |
+|---|---|
+| `valg` | `svar` + `feil: [1–5]` (stokkes), eller `valg: [fast rekkefølge]` + `svar`. Et valg kan være `{f: svg, t: tekst}` |
+| `flervalg` | `riktige: []`, `feil: []` (velg alle som passer) |
+| `tall` | `svar`: tall, `[teller, nevner]` eller `[hel, teller, nevner]`. `enhet`, `foran`, `tol` (tillatt avvik, bruk ved avrunding), `forkortet: true` |
+| `tekst` | `svar`: ord/setning eller liste med godtatte. `noye: true` når store bokstaver og tegn teller. `start`: feil tekst som skal rettes. `tegn: ["é"]` ekstra taster |
+| `haand` | `ord` (1–9 bokstaver/sifre, skrives med finger eller Apple Pencil). `spor: true` følger strekene |
+| `bygg` | `svar: [biter i rekkefølge]`, `ekstra: []`, `skille: " "` for ord til setning (standard ""), `ogsaa: ["annen riktig rekkefølge"]` (mellomrom betyr ingenting), `tomt: "teksten før noe er valgt"` |
+| `rekke` | `svar: [3–8 i riktig rekkefølge]`, `liggende: true`, `mono: true` for kodelinjer |
+| `par` | `par: [[venstre, høyre], …]` 2–6 par |
+| `sorter` | `kurver: [2–4 navn]`, `ting: [[tekst, kurvnummer], …]` 3–10 |
+| `fyll` | `tekst: "Jeg [har|hadde|ha] en [hund]."` Første er riktig, resten er feil. Bare ett alternativ: eleven skriver selv. Finnes det flere riktige svar da, settes `godta: [["I am"], [], …]`, én liste per hull |
+| `merk` | `tekst: "Den [store] hunden løp [fort]."` (trykk på ordene i klammer), eller `biter: [setninger]` + `svar: [nummer fra 0]`, `mono: true` for kodelinjer. `godta: ["ord"]`: ord som ikke er med i fasiten, men som ikke regnes som feil |
+| `tallinje` | `fra`, `til`, `steg` (streker), `vis` (avstanden mellom strekene som får tall, for eksempel 10), `snapp` (hvor nøyaktig), `svar`, `tol` |
+| `plott` | `x: [fra, til]`, `y: [fra, til]`, `svar: [[x, y], …]` eller `paa: x => 2 * x + 1` med `antall`. `linje: true`, `graf: {f: […]}` |
+| `uttrykk` | `svar: "2x+3"` (alt som er matematisk likt, godtas), `vars: "x"`, `form: "faktorisert"/"utvidet"/"enkel"`, `foran: "$f'(x)=$"`, `konstant: true` (+ C) |
+| `losninger` | `svar: ["2", "-3"]` (uttrykk; tom liste = ingen løsning), `navn: "x"`, `tol` |
+| `klokke` | `svar: [time, minutt]`, `steg: 5` |
+| `brokfarg` | `svar: [teller, nevner]`, `deler` (antall ruter i figuren), `form: "sirkel"/"rekt"` |
+| `penger` | `svar: kroner`, `mynter: [1, 5, 10, 20, 50, 100, 200, 500]` |
+| `fri` | `sjekk: [2–5 ting å se etter]`, `eksempel`: et godt svar, `min`: antall ord (eksempelet må ha minst like mange), `start` |
+
+Lesetekster: `return { passasje: { tittel, tekst, fig }, deler: [oppgave, oppgave, …] }`. Avsnitt skilles med tom linje. 3–5 spørsmål per tekst. Er teksten på et annet språk, settes `sprak: "en"`, `"sv"`, `"da"` eller `"se"` i `passasje`: bare norsk og engelsk kan leses høyt.
+
+I uttrykk som eleven skriver (`uttrykk`, `losninger`) brukes `*` eller ingenting for gange, `/`, `^`, `sqrt(…)`, `ln(…)`, `sin(…)`, `e`, `pi`.
+
+## Figurene
+Se `js/figurer.js` (hver figur har en kommentar med feltene): `F.ord F.brikker F.emoji F.tallinje F.tiramme F.tierstaver F.rutenett F.areal
+F.oppstilling F.brok F.klokke F.penger F.vekt F.soyler F.sektor F.graf F.tabell F.steg F.mangekant F.sirkel F.rom F.enhetssirkel F.valgtre F.venn`,
+`F.kode F.regneark F.chat F.ark` (HTML: programkode, regneark, samtale og tekstark),
+eller egne med `F.svg(bredde, høyde, innhold)` og `F.tx F.linje F.bue F.smil`. `F.steg(["2x+3=11", ["2x=8", "trekk fra 3"], "x=4"])` viser en
+utregning linje for linje. Linjene i `F.steg` er formler: vanlig tekst må stå i `\\text{…}`, eller som den lille forklaringen ved siden av. Animasjon: `A.inn A.ut A.vis A.flytt A.puls A.rist A.voks A.snu A.tegn A.rekke` (sekunder: d = når, v = hvor lenge).
+Farger: `rod bla gronn oransje lilla rosa gul turkis graa brun ink`. Bruk bare disse navnene: et ukjent navn blir svart, og testen sier fra. I en forklaring står figuren over teksten, men under når teksten slutter med kolon. En figur i spørsmålet må aldri røpe svaret (husk alt-teksten og `navn`).
+
+## Prøving
+`node stjernereisen/test.js matte-5` lager 200 oppgaver av hver ferdighet og sjekker dem. `--vis <id>` skriver ut eksempler. Testen finner
+ikke faglige feil: regn og les gjennom selv. I matte til og med 2. trinn leses også svarene høyt når de er ord.
+
+Testen kan heller ikke se at brikkene i en `bygg`-oppgave gir mer enn én riktig setning: før opp alle i `ogsaa`, særlig når «ikke», «endelig» eller
+«egentlig» er en egen brikke. I `rekke` med setninger trengs bindeord («derfor», «den krangelen»), ellers finnes det fort flere gode rekkefølger.
+
+`node stjernereisen/lengde-test.js lesing-9` viser hvor ofte det riktige svaret er klart lengst. Da kan det gjettes uten å lese. Rundt 20–35 % er
+som det skal være: gjør gale svar lengre og mer fristende (typiske misforståelser), eller kort ned det riktige.
+
+Skal noe tegnes oppå `F.graf(o)`: `const { X, Y } = F.grafmaal(o)` gjør om fra koordinater til plass i figuren (margen til venstre varierer).
+
+## Engelsk
+Alt som er engelsk i `sp`, `hint`, `losning`, `lyd` og forklaringene, står i `{en:…}`: «Hva betyr `{en:cat}`?». Da blir det lest med engelsk
+stemme, og eleven kan trykke på det for å høre det. Merket kan ikke inneholde krøllparenteser eller andre merker. Er svarene, valgene, brikkene
+eller teksten som skal fylles ut engelske, settes `sprak: "en"` på oppgaven (og i `passasje`), så siden vet det. `lyd: "{en:The dog is big.}"`
+gir en «Hør»-knapp. Engelske ord inne i en norsk forklaring blir kursive fra 5. trinn når de ikke står i «» eller fet skrift. Noen enheter har ingen stemme: oppgaver med `lyd` må ha `lydtekst` når de ikke kan løses uten å høre, og da vises den.
+
+## Planen for et trinn
+Se `js/plan.js` (formatet) og `plan/maal.js` (kompetansemålene fra Udir). `node stjernereisen/plan-test.js matte-5 --mal` sjekker at hvert mål
+øves i minst to ferdigheter, at det er nok ulike oppgaver på hver grad, og at ferdigheten spør på flere måter.

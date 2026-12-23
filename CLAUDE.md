@@ -39,6 +39,15 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   og legg inn `<button data-temabryter hidden>` hvis siden skal ha egen bryter.
 - Ønskelisten har sitt eget tema (informasjonskapsel på onskeliste.skuff.no) og bruker ikke denne filen.
 
+## Stemmen som leser høyt
+- `stemme.js` i roten er én bryter for alle sidene (eieren ba om den 22. desember 2026: «Nå maser ho altfor mye»). Valget ligger i
+  localStorage `skuff-stemme` (`paa`/`av`, per enhet) og er AV fra start.
+- Regelen: alt som leses uten at noen har bedt om det (oppgaver, forklaringer, ros, diktat, ord når man velger et bilde), leses bare når
+  `STEMME.paa()` er sann. Trykk på en lytteknapp leser alltid. Lag aldri en egen innstilling for dette på en side.
+- Nye sider som snakker: last `/stemme.js?v=1` i `<head>` etter `/tema.js`. Knappen legger seg foran temaknappen. Er toppen skjult i
+  en økt, legges `STEMME.knapp("ikon")` i toppen av økta. Matplan har den bare i kokkemodus (`data-uten-knapp` på skriptet).
+  Hendelsen `stemme` på `document` sier fra når valget endres. Animasjoner må ikke vente på stemmen når den er av.
+
 ## Bokstaver (skuff.no/bokstaver/)
 - Navnevelger for puffete 3D-bokstaver i fire skrifter. `bokstavnavn.js`, `stiler.json` og mappene `<stil>/`
   er laget av skriptet `bokstaver/lag_bokstaver.py` i det private repoet `dagekb/bastal` og skal ikke redigeres for hånd her.
@@ -169,6 +178,30 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   enklere middager da. `/matplan/?oppskrift=<id>` åpner oppskriften, `?uke=YYYY-MM-DD` viser en uke og
   `?fane=handleliste` åpner handlelisten (lenkes fra påminnelsene).
 
+- Matlageret (eieren ba om en enklere mathverdag 22. desember 2026): fanen «🧊 Lager». `state.lager` = [{id, ing, navn, mengde, enhet,
+  sted: kjol/frys/skap, dato, aapnet, lagt, slag: vare/rest/porsjon, rett}], `state.basis` = {ing: minste mengde}, `state.strekkoder` =
+  lærte koder. `migrer()` tåler at feltene mangler. `js/varer.js` har sted, holdbarhet og pakke per matvare (anslag, og skal merkes som
+  det), `js/lager.js` logikken og `js/lager-ui.js` visningen.
+  - `LAGER.simuler()` går gjennom uken dag for dag og er den ene kilden til handlelisten («har 4 dl, kjøp 6 dl»), «mangler», «brukes
+    torsdag» og tining. Med tomt lager skal plan, priser og handleliste være helt som uten matlageret.
+  - Kryss i handlelisten legger varen i lageret. «✓ Laget» trekker ingrediensene fra og spør om rester. `LAGER.ta()` før en endring og
+    `LAGER.ferdig(tekst)` etter gir «Angre». Brytere i `settings`: `lagerInn`, `lagerPakker`, `lagerTrekk`, `lagerForst`, `lagerAuto`.
+  - `days[i].laget[slot]` og `days[i].fra[slot]` (mat som alt er laget: `{id, navn, rett}`, `rett` null for en rest uten oppskrift)
+    gjelder bare når de passer med `days[i][slot]`, for Livsplanleggeren kan bytte middagen. Bruk `erLaget()` og `fraLager()`, og
+    `middagFraMatplan()` i Livsplanleggeren.
+  - `js/lagerdata.js` (`LAGERDATA.les/utloper/frysemiddager`) er for andre sider og leser bare. Ikke endre navnene.
+- Personer per dag: `PERS(i, mon)` = `days[i].pers`, ellers vanlig antall pluss `settings.barnTillegg` på dager med barnet (null = ikke spurt
+  ennå). Alt som regner mengder, pris eller sparing, må bruke den med dag.
+- Strekkode (`js/strekkode.js`): BarcodeDetector, ellers ZXing fra jsDelivr når kameraet åpnes. Oppslag: lært, tilbudsdataene, Open Food
+  Facts (bare strekkoden sendes), ellers skriver man selv.
+- Reise (`js/reise.js`): borte to dager eller mer i Livsplanleggeren gir hva som går ut, middager før avreise og frysing, og en
+  hjemkomstkurv fra dagen før hjemkomst. Kurven er en del av handlelisten.
+- Kokkemodus (`js/kokk.js`, `?kokk=<id>`): steg, tidtakere funnet i teksten, opplesing og barnekokk (hva barnet kan gjøre, og hva en
+  voksen må ta). Økten ligger i localStorage `matplan_kokk`, tidtakerne i `matplan_tider`. Mengder i stegteksten er for én person og
+  skaleres (`skaler`). Tidtakerne ringer bare mens siden er åpen, og det skal stå der.
+- Storkok (`js/storkok.js`): to eller tre middager i én økt med tidslinje, felles kutting og porsjoner til fryseren (`uke.storkok`).
+  Tidene er anslag og skal kalles det. `?fane=lager` åpner lageret.
+
 ## Livsplanleggeren (skuff.no/livsplanleggeren/)
 - Livsplanleggeren er hovedsiden, og Matplan (`/matplan/`) og Pengeplanleggeren (`/pengeplan/`) er delene for mat og penger.
   `js/meny.js` legger samme meny nederst på alle tre (I dag, Uke, Oppgaver, Mat, Penger, Mer) med antall påminnelser
@@ -251,6 +284,45 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   derfra (`OPPSKRIFTER`, `INGREDIENSER`, `SLOTS` osv.) i Livsplanleggeren. «Legg i Matplan» skriver i `matplan_v1` og setter
   `matplan_sky.ulagret`.
 
+- Autopilot (`autopilot-bank.js`, `autopilot.js`, `autopilot-side.js`, fanen `#autopilot`; eieren ba om mer automatikk 22. desember 2026):
+  regler «Når … så …» i `state.regler` = { id, navn, ikon, paa, fra, naar, vilkar, gjor }. Utløserne står i `AP_UTLOSERE` (reise, barnet,
+  ukedag, dato, måned, vær, mat som går ut, manglende matplan, lenge siden, avtale). Handlingene er oppgave, liste, husk og rutine.
+  80 ferdige regler ligger i `APBANK` og får id `m-<mal>`. En publisert mal skal ikke bytte id.
+  - `apKjor()` gir hver hendelse en fast nøkkel i `state.autoLogg` (`<regel>|<hendelse>`), så ingenting lages to ganger, og det som er
+    slettet, ikke kommer tilbake. Flyttes en reise, følger urørte oppgaver med; avlyses den, fjernes de. Det brukeren har endret, røres aldri.
+  - Kjøres fra `render()` via `apPlanlegg()`, bare når `SKY` er «ok» eller «lagrer», ikke mens man skriver, og bare når `apSignatur()` er
+    ny. Loggen holdes i 100 dager (210 for sesongregler), høyst 400 rader. Høyst 120 regler.
+  - Oppgavene er vanlige oppgaver med `auto` og eventuelt `dag` (står på akkurat den dagen, også når man er borte). `lagPlan()` lar dem
+    vike for egne oppgaver til dagen før fristen. Endres fristen, slettes `dag`. Sjekklister ligger i `state.sjekklister`, rutiner for én
+    dag i `state.autoRutiner[dato]`.
+- Reise (`reise.js`, fanen `#reise`): sammenhengende «borte»-dager blir reiser (`synkReiser()`, `reiserNaa()`), detaljene ligger i
+  `state.reiser`. Kalenderen bestemmer alltid datoene. Pakklisten regnes ut av netter, type, vær og barn (`pakkGrupper()`).
+  `state.reiseInnst` husker «alltid med» og det som aldri skal foreslås. Været på reisemålet ligger i sessionStorage
+  `livsplan_vaer_reise`. Kortet på «I dag» vises fra tre dager før.
+- Overlevering (`overlevering.js`, fanen `#overlevering`): `ovHendelser()` finner når barnet kommer og drar («drar» er den siste dagen
+  barnet er merket). `state.overlev` = { faste, aldri, ok, notater }.
+- «✨ Planlegg uken for meg» (`ukeplan.js`): dialog med hele uken på én skjerm. «Uke N er planlagt» setter samme `state.gjennomgang` som
+  ukesgjennomgangen; ikke lag et eget system ved siden av.
+- Rekkefølgen i `index.html`: `reise.js` før `autopilot.js`, og begge før `overlevering.js`, `autopilot-side.js` og `ukeplan.js`.
+  `css/autopilot.css` før `lilla.css`. Prefikser på navnene: `ap` autopilot, `re`/`pakk`/`koffert` reise, `ov` overlevering, `up` ukeplan.
+- Kalenderabonnement og morgenbrev (`js/varsling.js` + `webhotell/onskeliste/kalender.php`): nettleseren lager en ferdig «feed»
+  (hendelser, og innhold per dag i 21 dager) og sender den når noe er endret (8 s etter siste endring, ellers høyst hver sjette time).
+  Tjenesten gjør den til en .ics telefonen abonnerer på, og til en e-post om morgenen. Alt er av fra starten, og feeden slettes når begge
+  er av. `VARSLING.kort()` gir kortene i Innstillinger, `VARSLING.endret()` kalles i `lagre()`. Lastes også på Matplan, der den bare
+  sender middagene og det som skal tines (`gjor=middager`).
+  - Hendelser: `{t, id, d, til (siste dag), kl, min, s, b, sted, l}` med t = middag, avtale, bursdag, reise, barn, oppgave eller frist.
+    Id-en må være stabil, for den blir UID i kalenderen. Lenker er bare stier på skuff.no. Dager: `v` (vær), `frys`, `ut`, `husk`, `mf`
+    (middagsforslag). Nye felt må inn i `kv_les_hendelse()`/`kv_les_dag()`, ellers fjernes de.
+  - Tabeller `kv_brukere` og `kv_feed`, skjemanummer `kv_skjema` i `ol_meta`. Nøklene i adressene er 160 biter, regnet ut av
+    databasepassordet og et salt. Bare saltet og SHA-256 lagres. Byttes databasepassordet, må kalenderen legges til på nytt.
+  - Brevet sendes bare til kontoens e-postadresse, og først når den er bekreftet fra innboksen. Endres adressen, må den bekreftes på
+    nytt. Adressene skal aldri i svar, logger eller på GitHub. Avmelding står i hvert brev (`List-Unsubscribe`, også ett trykk).
+  - `.github/workflows/morgenbrev.yml` kaller `kalender.php?gjor=send` hver time om morgenen (nøkkel: `DB_PASSWORD`). Tjenesten avgjør i
+    norsk tid hvem som skal ha brev. `brev_sist` settes i én spørring før sending, så ingen får to brev samme dag. Planen regnes som
+    gammel etter 3 dager, og brevet tar pause etter 14.
+  - Den hemmelige kalenderadressen lagres aldri på enheten. Lokal test: `test_naa` (tidspunkt), `vaer_url`, `epost_logg`,
+    `varsel_opphav` og `skuff_url` i `_config.php`. Siden bruker port 8099 lokalt.
+
 ## Pengeplanleggeren (skuff.no/pengeplan/)
 - Man legger inn forrige måneds transaksjoner, og siden viser hva pengene gikk til, faste trekk, utvikling, budsjett og sparetips.
 - `js/les.js` leser CSV/tekst (skilletegn og tegnsett gjettes), Excel `.xlsx` (egen zip/XML-leser med `DecompressionStream`,
@@ -328,7 +400,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Spill (skuff.no/spill/)
 - Spillportal for familien, alt på én mobil. `spill/index.html` er portalen med kort til hvert spill.
 - Spillene: `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
-  `reaksjon/`, `skattejakt/` og `kjenner-du-meg/` (210 samtalekort for familien). Legges et spill til, må det også inn i portalen.
+  `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien), `puslespill/` og `flagg/`. Legges et spill til, må det også inn i portalen.
 - Felles filer: `spill/felles.css` (farger, knapper, kort; hvert spill setter `--bg` og `--aksent`), `spill/felles.js`
   (`$`, `esc`, `les`/`skriv` for localStorage, `bland`, `trekk`, `vis()` for skjermer, lyd med `PIP`, `konfetti()`,
   `vaaken()` som holder skjermen på, dialoger og `spillerliste()`) og `spill/ord.js` (1000 ord i 34 kategorier,
@@ -338,6 +410,213 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Stopp-dans lager musikken selv med Web Audio (ingen lydfiler). Hva er jeg? bruker `deviceorientation`
   (iOS spør om lov ved start), med trykk som reserve.
 - Innholdet skal passe for barn: ingen flaue eller skumle spørsmål og oppdrag, og ingen kjente figurer med opphavsrett.
+
+### Puslespill (skuff.no/spill/puslespill/)
+- Eieren ba om det 22. desember 2026 («med flere nivåer», under Spill): tolv nivåer fra 4 til ca. 500 brikker (`NIVAA` i `js/app.js`), 30 egne
+  bilder, egne foto og tegninger fra Tegnebrettet. Nivåsiden er `#<bilde-id>`.
+- `js/motor.js` (`PUSLE`) er selvstendig: ett lerret med bordet og skuffen (nederst på stående skjerm, til høyre på liggende). Alt måles i
+  bildets egne punkter, og en brikke ligger riktig når gruppen har x = y = r = 0. Formen på brikkene kommer av frøet (`fro`) og må ikke endres,
+  ellers passer ikke puslespill som er i gang. Flere fingre kan dra hver sin brikke, to fingre på tomt bord zoomer, og det virker med tastatur.
+- Bildene tegnes som SVG med kode i `lag/bilder-*.js` og lagres som WebP i `bilder/` med `node spill/puslespill/lag/lag.js [id]`, som også skriver
+  `bilder/liste.js` (øk `?v=` på den i `index.html`). Siden laster aldri `lag/`. Id-ene er faste: endres de, mistes fremgangen.
+- Lagring: localStorage `skuff-puslespill-v1` (`ferdig["<bilde>:<nivå>"]` = { n ganger, b minus beste tid i sekunder, u uten hjelp, s snudde brikker };
+  synkes av `/barn/synk.js`, der høyeste tall vinner, derfor er tiden negativ), `skuff-puslespill-paagar` (puslespill i gang, høyst 12, bare på
+  enheten) og IndexedDB `skuff-puslespill` (egne bilder, som aldri sendes noe sted). Tegnebrettets skript lastes i en skjult ramme (`js/egne.js`).
+- Mynter (`SKATT`, kilde `puslespill`): første gang for hvert bilde og nivå, 2 til 20, høyst 30 om dagen.
+
+### Flagg (skuff.no/spill/flagg/)
+- Eieren ba om det 23. desember 2026: gjett hvilket land flagget kommer fra, «flere vanskelighetsnivåer, og legg inn hint». Seks nivåer (`NIVAAER` i `js/app.js`), der
+  det siste lar en skrive navnet selv, og én runde per verdensdel. Ti flagg per runde. Hvert hint koster ett av fire poeng, og ett galt svar gir et nytt forsøk.
+- 196 selvstendige land. `js/land.js` og `flagg/*.svg` lages av `node spill/flagg/lag/lag.js <mappe med npm-pakkene>` ut fra `stjernereisen/fag/kart.js`; nivået på hvert flagg
+  står i `NIVAA` der. Setningene om flaggene, andre godtatte navn (`OGSAA`) og flagg som ligner (`FAMILIER`) står i `js/fakta.js`. Bare sikre fakta.
+- Flaggene til Indonesia og Monaco, og Romania og Tsjad, er for like til å skilles (`TVILLING`): de står aldri i samme spørsmål, og begge godtas når man skriver selv.
+- Kartet i hintet leser `/stjernereisen/fag/kart.js` (hentes i bakgrunnen). Endres formatet der, må `kart()` i `js/app.js` følge med.
+- localStorage `skuff-flagg-v1` (`s` stjerner, `r` rekord, `ok`/`feil` per flagg; tall som bare øker, synkes). Mynter med kilden `flagg`: 3 per ny stjerne og 5 for hvert tiende
+  nye flagg i flaggboka.
+
+## Barnas side (skuff.no/barn/)
+- Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og
+  Skatter, og «For voksne» bak et gangestykke (åpent i 5 min). Lenker aldri til voksensider. Barnet omtales nøytralt som «barnet»;
+  navnet finnes bare i dataene (`SKATT.profil().navn`).
+- Klassiske skript med felles globale navn, i denne rekkefølgen: `skatt.js`, `figur.js` (`FIGUR.svg(figur, {uttrykk, storrelse})`, brukes
+  også av Stjernereisen: ikke endre navn eller format), `ikoner.js` (`IKON`), `ting.js` (`TING`), Livsplanleggerens `kalender.js`,
+  `kjerne.js`, `hjem.js`, `dag.js`, `tid.js`, `netter.js`, `skatter.js`, `voksne.js`, `start.js`, `synk.js`. Fanene er adresser (`#hjem`,
+  `#dag`, `#klokke`, `#netter`, `#skatter/<del>`, `#voksne/<del>`). Knapper bruker `data-a` (`HANDLING`) og felt `data-c` (`ENDRING`).
+- Mynter: `skatt.js` (`SKATT`) er felles for alle lærespillene. `SKATT.gi(antall, kilde, nøkkel)` gir mynter én gang per nøkkel,
+  `SKATT.bruk()`/`SKATT.angre()` for kjøp. `KILDER` i `skatter.js` kobler kildenavnene til medaljer og oversikt: et nytt lærespill må inn
+  der, på Hjem (`hjem.js`) og i `NOKLER` i `synk.js`.
+- Synk: `synk.js` lagrer alle lærespillene i `lager.php?app=barn` når en voksen er logget inn med ønskeliste-brukeren. To enheter flettes:
+  høyeste tall vinner, lister legges sammen, for tekst og valg vinner det som er endret sist, og høyeste `nullstilt` vinner over alt.
+  Lærespill må derfor lagre slik at tall bare øker, og sette `nullstilt: Date.now()` når noe tømmes. En side som tåler nye data uten å
+  lastes på nytt, setter `window.SYNK_NYTT = f(nøkler)`. Lastes sist på hver side.
+- Lagring her: `skuff-mindag-v1` (planer, fremgang, premier, bestillinger, rom, klistremerker), `skuff-skatt-v1` (mynter og kjøp),
+  `skuff-barn-enhet` (lyd og tale per enhet) og `skuff-barn-livsplan` (sist kopierte dager). Alt en voksen endrer, må gå gjennom
+  `merk(o)`, og det som slettes, blir `{slettet: true}`, ellers kommer det tilbake fra en annen enhet. Les med `levende()`.
+- Mynter fra Min dag gis én gang per kort og dag, med grense per dag. Kjøp heter `figur:<del>`, `rom:<ting>`, `romvalg:<rom>` og
+  `premie:<id>`. Fjernes en ting fra butikken, mister barnet den. Klistremerker kommer ved faste grenser, aldri ved tilfeldig trekning.
+  Premier bestilles av barnet og godkjennes av en voksen; «Ikke nå» gir myntene tilbake.
+- Netter: `STED` leser `LIVSPLAN.status()`, ellers en kopi eller dager voksne legger inn. Bare hvor barnet er, kopieres; aldri avtaler
+  eller annet fra Livsplan. Tonen er nøytral: to like fine farger, navn de voksne velger, og ingenting som setter hjemmene opp mot
+  hverandre. Det barnet velger i følelseshjulet, lagres ikke.
+- All tekst fra bruker eller lagring escapes. Nye tekster til barnet: korte, enkle ord og alltid en «les høyt»-knapp. `/spill/?fra=barn` gjør at
+  Spill fører tilbake hit.
+
+## Stjernereisen, læringsportalen (skuff.no/stjernereisen/)
+- Lærested fra førskole til VG3 i lesing, skriving, matte og engelsk (eieren ba om det 22. desember 2026: «man skal kunne lære alt inne her», og
+  «vi skal utvide senere»). 14 trinn (`TRINN` i `js/kjerne.js`: 0 førskole, 1–10, 11–13 = VG1–VG3). Hvert fag på hvert trinn har fem
+  vanskelighetsgrader (`GRADER` i `js/plan.js`: Start, Øve, Trygg, Sterk, Ekspert) med like mange oppgaver: hver ferdighet har ett oppdrag
+  per grad, og et oppdrag er 10 riktige svar på første forsøk.
+- Innholdet ligger i `fag/<fag>-<trinn>.js` (delt i `…b.js` når den er stor, og per kurs på VG: `matte-11-1p.js`) som kall på
+  `ferdighet({...})`, laget etter `OPPSKRIFT.md` (les den først). Planen i `plan/<fag>-<trinn>.js` bestemmer kapitler, rekkefølge, hvilke kompetansemål hver
+  ferdighet øver på, og hva som står på siden «Hva skal jeg lære?» (`laere`, `ikke` = kommer senere, `uten` = kan ikke øves her). Matte på VG
+  har én plan per kurs (`kurs: "R1"`). `plan/maal.js` er kompetansemålene fra Udir, ordrett, med kilde. Endres læreplanene, må de hentes på nytt.
+- Id-ene på ferdighetene er faste: endres de, mister barnet stjernene. Etter hver endring i `fag/` eller `plan/`: kjør
+  `node stjernereisen/test.js <fil>` (200 oppgaver per ferdighet), `node stjernereisen/plan-test.js <fag>-<trinn>` (dekker målene, nok ulike oppgaver
+  per grad) og til slutt `node stjernereisen/lag-indeks.js`. Den lager `plan/indeks.js`, som er det eneste siden laster ved start; oppgavene
+  i `fag/` hentes når de trengs (`hentFor()`). Uten ny indeks vises ikke endringene.
+- Nytt fag: legg det SIST i `FAG` og `FAGLISTE` (rekkefølgen er lagret i `S.start` for de tre første fagene; nye bruker `S.startx`), gi det en farge
+  `--fag-<id>` i begge stilfilene, og lag `fag/` og `plan/`. Resten av siden følger med av seg selv.
+- `js/kjerne.js` (tilfeldighet, `T()` for tekst og formler, uttrykk), `js/figurer.js` (`F` figurer som SVG, `A` animasjoner),
+  `js/typer.js` (`TYPER`, 20 oppgavetyper med `gyldig`, `fasit`, `bygg`), `js/bildeord.js` (ordet til hvert bilde: trykk på bildet sier
+  det for de yngste, men ikke når ordet skal leses), `js/forklar.js` (forklaringsspilleren, lyd, opplesing med norsk og engelsk stemme),
+  `js/tegninger.js` (planeter, rakett, mannskap), `js/app.js` (tilstand, fremgang, utseende, ruten), `js/okt.js` (øktene) og `js/sider.js` (sidene).
+  Øk `?v=` i `index.html` ved endringer i `js/` og `css/`.
+- Utseendet følger trinnet ELEVEN går på (`klasse()`), ikke trinnet det øves på (eieren: «En 13-åring vil ikkje like det samme designet»): `lek` 0–4
+  (`css/stil.css`, verdensrommet), `toff` 5–7 (kontrollrom) og `ren` 8–VG3 (`css/alder.css`; voksent, uten figurer, konfetti, romvesener og synlige mynter,
+  og alt er åpent). `data-stil` settes på `<html>`, ordene som skiller stilene, står i `STILER` i `app.js` (`O("prove")`), og farger er variabler.
+  Kan velges for hånd i Innstillinger (`S.innst.stil`). Prøv alltid nye sider i alle tre, i lyst og mørkt tema.
+- Fremgang i localStorage `skuff-stjernereisen-v1`: `p[id]` = { o: {"1": 10, "2": 4} riktige per grad, r, f, m rekord i hurtigtrening, h
+  «–,boks,sist,neste» repetisjon, s stjerner fra før det ble fem grader (skrives aldri lenger, men grad 1 til s regnes som gjort) }.
+  `prover["matte-5:2"]` er bestått prøve på en grad (åpner neste grad for alt), `mestre["matte-5"]` er grad 3 (Planetmester), og `aapnet[fag]` er
+  høyeste åpnede trinn, som aldri går ned. Tall må bare øke, så `synk.js` kan flette; det som kan gå ned, lagres som tekst. `S.start` må
+  alltid være tre tall. Neste trinn åpner når 60 % av grad 1–3 er gjort, eller med prøven på grad 3.
+- Mynter fra `SKATT` med kilden `stjernereisen`: høyst 40 per dag for enkeltsvar, 5–9 per ferdig oppdrag og litt for prøvene.
+- På «For voksne»/«Innstillinger» skriver feltene til `S.innst`, aldri til en kopi: `lesS()` lager et nytt `S` ved hver lagring.
+- Engelsk står i `{en:…}` og leses med engelsk stemme (`SI()`). Alt med `lyd` må kunne løses uten stemme (`lydtekst`).
+- Tekstene kan leses høyt (`/stemme.js`). Står svaret i spørsmålet når det leses, brukes `les`. Håndskrift kommer fra Skrivebokas `HAND`
+  (`haandfelt()` i `typer.js`). Fikk barnet vist bokstaven underveis, teller ikke svaret som riktig på første forsøk (`hjelp`).
+- `test.js` tar flere filer og finner formfeil, ikke faglige feil. Med `--antall 300` trekkes flere oppgaver per grad, og da finnes også feil som er sjeldne. `node stjernereisen/lengde-test.js <filer>` viser hvor ofte det riktige svaret er
+  klart lengst, så det kan gjettes (mål: 20–35 %). Alt innhold er lest og regnet over av en kontrollør til; gjør det også med nytt innhold.
+- I skriveoppgaver (`tekst`) teller komma bare når oppgaven har `noye` eller `start`, eller når spørsmålet nevner komma (`krav()` i `typer.js`).
+  Feil i en setning får hjelp om hvilket ord det gjelder (`ordhjelp()`). `passInn()` gjør svar med lange formler smalere, så de får plass på mobil. `passFig()` gjør det samme med utregninger og tabeller.
+- Bruk ikke emojier fra 2022 eller senere (elg, gås, rosa hjerte …), for de mangler på eldre iPad-er.
+- Egne tegninger oppå en graf må bruke `F.grafmaal()`, så de treffer rutenettet. Uttrykk med `form: "faktorisert"/"enkel"/"utvidet"` må være
+  helt ferdige for å godtas (`formOk()` i `typer.js`).
+- Regnearkformler («=B2*$C$1») kan skrives rett i tekstene (`arkformel()` i `kjerne.js`). `lesUttrykk()` forstår `sin²(x)`, `sin2x` og `√3cos(x)`.
+- Alle tekster er egne. Eldre sitater bare når de er falt i det fri og ordlyden er sikker.
+
+## Tegnebrettet (skuff.no/tegnebrettet/)
+- Tegneprogram for barn og voksne, laget for iPad med finger og Apple Pencil (eieren ba om det 22. desember 2026). Klassiske skript
+  med felles globale navn, lastet i rekkefølgen i `index.html`. Øk `?v=` der ved endringer. Adresser: `#laer`, `#farge`, `#oppdrag`,
+  `#galleri`, `#film`, `#bok`, `#bok/<id>`, `#voksen` og `#tegn/<id>`.
+- `js/motor.js` er arket: hvert lag er et eget lerret, og streken man tegner, ligger på et felles lerret i det aktive laget. Angring
+  lagres som pakkede ruter på 256 piksler (90 MB, telefon 45, høyst 80 steg) og forsvinner når tegningen lukkes. Alt som gjøres, føres
+  også i en logg med fast tilfeldig frø (`fro`), så avspillingen (`avspill.js`) blir lik. Endres en pensel i `pensler.js`, ser gamle
+  avspillinger annerledes ut, men selve tegningen er lagret som bilde.
+- `js/syn.js` tar imot pekere: når en penn er sett, tegner bare pennen og fingrene flytter arket («Hva gjør én finger?» under Valg).
+  To fingre zoomer og dreier, trykk med to angrer, med tre gjør om. `tegn.js` er verktøyene, `vinduer.js` vinduene (også
+  fargeblandingen `blandMaling`, som regner med rød, gul og blå maling), `skjermer.js` sidene.
+- `js/leksjoner.js` har 32 leksjoner som SVG-baner i 400 x 400 (`steg` er strekene, `fyll` fargene). `js/fargelegg.js` har 20 bilder i
+  800 x 600 og gjenbruker leksjonsfigurene med `fig()`. Figurene må være lukket, ellers renner fargen ut. I fargebildene er det bare
+  strekene i bildet som stopper fargen. Se på alle figurene på skjermbilde etter endringer.
+- «Innenfor» i toppen av et fargeleggingsbilde (eieren ba om den 22. desember 2026; `INNST.inne`, av fra start): alt unntatt Fyll og Ord holdes
+  i feltet der streken begynner (for former: under midten). `feltkart()`, `holdInne()` og `klipp()` i `motor.js` fjerner det som havner
+  utenfor for hvert bilde som tegnes, også for viskelæret. Punktet lagres som `inne` i loggen, så avspillingen blir lik.
+- Lagring: bare på enheten, i IndexedDB `skuff-tegnebrettet` (`meta`, `lag`, `logg`). «Lagre alle» gir en zip med PNG/GIF/PDF og
+  mappen «For Tegnebrettet» (`.tegn`), som «Hent tilbake» leser. localStorage: `tegnebrett-innst`, `-apen`, `-leksjoner`, `-nivaa`,
+  `-emne`, `-dagens`. Tegninger sendes aldri noe sted.
+- PDF, GIF og zip skrives av egen kode i `js/eksport.js`, uten bibliotek. Deling må kalles rett fra et trykk (Safari), så filen lages først.
+- Mynter: `SKATT.gi` med nøklene `leksjon-<id>` (5, 8 eller 12 etter nivå) og `oppdrag-<dato>` (5).
+- Safari på iPad har lite lerretminne: hold arket på høyst 2360 x 1640, og ikke øk antall lag (`maksLag()`) uten å prøve på en iPad.
+  `ctx.filter` og `OffscreenCanvas` brukes ikke.
+
+## Skriveboka (skuff.no/skriveboka/)
+- Barnet skriver for hånd med finger eller Apple Pencil, og siden leser det (eieren ba om det 22. desember 2026). Kapitlene går fra
+  bokstaver og korte ord til setninger, tall og klokka. I tillegg finnes Skriv selv (brev, lister, historie) og en tavle.
+- `js/handskrift.js` (`HAND`) er selvstendig og brukes også av Stjernereisen: ikke endre `TEGN`, `vis`, `spor`, `felt` eller `les`.
+  `HAND.TEGN` er malene (streker, rekkefølge). Endres de, må gjenkjenningen måles på nytt. Den er målt på forvrengte og
+  egne varianter og på voksen håndskrift, ikke på barneskrift. Sammenhengende skrift kan ikke leses.
+- Klassiske skript i denne rekkefølgen: `handskrift.js`, `bilder.js`, `ord.js` (kapitler, ord og setninger), `figur.js` (Krusedull og
+  klistremerker), `tilstand.js` (lagring), `tale.js`, `tastatur.js`, `ovelser.js` (`OVELSER`, én funksjon per type), `bok.js` (kart, økter,
+  voksensiden), `skriv.js` (tavle og Skriv selv, starter siden). `/barn/synk.js` lastes sist. Øk `?v=` ved endringer, også i
+  `stjernereisen/index.html` når `handskrift.js` endres.
+- Arkene i `KAPITLER` har faste id-er: endres de, mistes stjernene.
+- Lagring i localStorage: `skuff-skrivebok-v1` (fremgang og valg, synkes), `skuff-skrivebok-mine-v1` (navn, egne ord og øvingen på dem) og
+  `skuff-skrivebok-verk-v1` (tekstene fra Skriv selv). De to siste skal aldri synkes, for siden lover at navn og egne ord bare
+  ligger på enheten. Valg som er tall (`vinkel`, `fart`), lagres som tekst fordi synken velger det høyeste tallet.
+- Mynter fra `SKATT` med kilden `Skriveboka`: 2 per ny stjerne, 15 per kapittel, 1 per dag for øving og 3 per dag for Skriv selv.
+- Feil er ufarlig: vis bokstaven og la barnet prøve igjen. Uten norsk stemme byttes diktat ut med bilder.
+
+## Gitarboka (skuff.no/gitarboka/)
+- Gitarkurs for barn og voksne nybegynnere (eieren ba om det 22. desember 2026): 11 kapitler, 98 leksjoner, 31 sanger og åtte verktøy.
+  Hver leksjon har animerte forklaringssteg og én eller flere øvelser. Alt kan fullføres på skjermen; mikrofonen er et valg.
+- Klassiske skript med felles globale navn, i denne rekkefølgen (etter `/musikk/lyd.js`, `/musikk/noter.js` og `/barn/skatt.js`):
+  `js/grep.js` (`GREP`: akkordgrep og toner), `sanger.js` (`SANGER`: melodier, akkorder, slagmønstre, opphav), `hals.js` (`HALS`,
+  `DIAGRAM`, `SLAGFELT`, `HB`), `tegn.js` (figurer og deler), `scener.js` (`SCENER`: animasjonene), `bok.js` (`KAPITLER`, `LEKSJONER`),
+  `ovelser.js` (`OVELSE`, `MIK`, `MOTOR`), `verktoy.js` og `app.js` (ruter, lagring, belønning, «For voksne»). `/barn/synk.js` sist.
+  Øk `?v=` i `index.html` ved endringer.
+- Streng 1 er lys E. Halsen vises slik den som spiller ser den (tykkeste streng nederst, som i tab), slagfeltet er sett forfra
+  (tykkeste øverst). `HB.venstre()` speiler alt for venstrehendte. Tonen heter H, og B er halvtonen under.
+- Leksjonene og sangene har faste id-er: endres de, mistes stjernene. En ny leksjon legges i `bok.js` med `steg` (tekst + scene) og `ov`.
+  Nye sanger skal være falt i det fri, med opphav i `opph`.
+- Øvelsene svarer med `c.ferdig(stjerner)`. `OVELSE.start()` gir en funksjon som rydder opp, og etter den teller ikke svaret lenger.
+  `HALS` og `SLAGFELT` tegnes etter bredden på elementet, som derfor må være synlig når de lages.
+- Marker noter med klassen `naa her`, ikke `naa` alene (`noter.js` ruller da hele siden).
+- Lytting: enkelttoner høres godt, akkorder bare omtrent («ser ut til å mangle»). Lyden lagres eller sendes aldri.
+- Lagring: localStorage `skuff-gitarbok-v1` (`p` stjerner per leksjon, `sanger`, `rekord`, `tid` per dag, `grep` med oddetall = «kan»,
+  `premier`, `egen` sang, `innst`, `navn`, `nullstilt`). Tall skal bare øke, så `synk.js` kan flette.
+- Mynter (`SKATT`, kilde `gitar`): 5 per ny leksjon, 1 per stjerne, 2 per ny sang, 15 per medalje, 50 for diplomet og 3 for en dag med
+  minst fem minutter øving. Hver gis bare én gang.
+- Lenker til `/barn/`. Lenken til forsiden av skuff.no står bare under «For voksne» (bak et regnestykke).
+
+## Fløyteboka (skuff.no/floyteboka/)
+- Kurs i sopranblokkfløyte for barn (eieren ba om det 22. desember 2026): 11 kapitler, 103 leksjoner, 46 sanger og 33 egne øvelser.
+  Hver leksjon har animerte steg med opplesing, så øving, så stjerner. Alt kan fullføres uten fløyte og mikrofon («Jeg klarte det»).
+- Tonehøyde: overalt i koden brukes NOTERT tone (C4 = lav C, B4 = første H, D6 = høyest). Fløyta klinger en oktav høyere, og bare `KLANG`
+  i `js/hjelp.js` regner om mot `LYD` og mikrofonen.
+- Klassiske skript i denne rekkefølgen: `grep.js` (`GREP`: grep som ti tegn, tommel, 1–5, 6a, 6b, 7a, 7b med 1/0/h, barokk først og tysk
+  etter; kildene står øverst), `sanger.js` (`SANG`), `tegning.js` (`TEGN`: fløyte, hender, figurer, klistremerker), `hjelp.js`, `scener.js`
+  (`SCENE.vis`, animasjonene), `bok.js` (`BOK`, leksjonene), `ovelse.js` (`OVING`: spill med, lytt, skjermfløyte), `spill.js` (`SPILL`:
+  pust, rytme, hermegåsa, notekort m.m.) og `app.js`. Adresser: `#l/<leksjon>`, `#s/<sang>`, `#v/<verktøy>`.
+- Leksjonene har fast `id`: endres den, mistes stjernene. En leksjon skal bare bruke toner som er lært til og med den (`BOK.laert(i)`).
+  Sangtekster er egne eller falt i det fri, og opphavet står i `o`.
+- Grepene er sjekket mot Yamaha og Woodwind Fingering Guide. Endres et grep, må det sjekkes mot en grepstabell for begge systemer.
+- Grepene under notene settes inn i SVG-en fra `NOTER` etterpå (`noteark` i `ovelse.js`). Endres tab-linjene i `/musikk/noter.js`, må den
+  følge med. Tonefargene er `GREP.farge()`, men `GREP.noteFarge()` på notepapir, ellers blir gult og mørkeblått borte.
+- Lytting: tonenavnet teller, men i kapitlet med høye toner kreves riktig oktav. Lyd lagres eller sendes aldri, og siden leser ikke høyt
+  mens den lytter.
+- Lagring i localStorage `skuff-floytebok-v1`: `p[id]` stjerner, `medalje`, `premier`, `ovd[dato][enhet]` sekunder øvd, `best`, `vis`,
+  `system` (barokk/tysk). Fremgang er tall som bare øker, og nullstilling setter `nullstilt`. Mynter med kilden `floyte`: 5 per ny
+  leksjon, 1 per ny stjerne, 10 per medalje, 3 for ti minutter øving på en dag og 1 per spill og dag.
+- Øk `?v=` i `index.html` ved endringer i `css/` eller `js/`.
+
+## Pianoboka (skuff.no/pianoboka/)
+- Pianokurs for barn, fra første tone til enkle klassiske stykker. Lagt ut 21. desember 2026 og bygd ut 22. desember 2026 (eieren: «Pianoboka må ha
+  masse mere leksjoner. Iværtfall 10 ganger så mange»): 20 kapitler, 287 leksjoner og 150 sangoppslag. Hver leksjon har animerte steg, så øvelse,
+  så stjerner og et eget klistremerke. Kapittelprøven («Kan jeg dette?») har ingen forklaring og er alltid åpen, og to stjerner på den åpner neste
+  kapittel.
+- Klassiske skript med felles globale navn, i denne rekkefølgen (etter `/barn/skatt.js`): `musikk.js` (`MUSIKK`, `PIANO`, `TALE`), `sanger.js` (`SANGER`),
+  `tegn.js` (`TEGN`: figurer, hender, klistremerker), `klaver.js` (`KLAVER`), `noteark.js` (`ARK`), `lytt.js` (`LYTT`, mikrofonen),
+  `ovelser.js` (`OVELSE`: spill, takt og rytme), `leker.js` (de andre øvelsene), `scener.js` (`SCENER`, animasjonene), `bok.js`/`bok2.js`/`bok3.js`
+  (`BOK`, leksjonene), `verktoy.js` og `app.js` (sider, lagring, belønning). `/barn/synk.js` sist. Øk `?v=` i `index.html` ved endringer.
+- Leksjonene og sangene har faste id-er: endres de, mistes stjernene. De 17 første leksjonene står i `GAMLE` i `app.js`, som sørger for at
+  gammel fremgang fortsatt gjelder. En ny leksjon er `lek(id, tittel, lærer, steg, øvelse)`; «lærer» sier hvilke toner og tegn som er nye, og
+  ingenting skal brukes før det er lært. En sang må finnes i `sanger.js`, ellers stopper leksjonen.
+- Toner skrives `C4@1:2` (tone@finger:slag), og B i koden er tonen som heter H på norsk. Nye sanger skal være falt i det fri, med opphav i `o`.
+- Eierens krav: tangentene, «Spill nå» og notene skal være synlige samtidig uten å rulle, og tangentene som skal finnes eller spilles, skal
+  lyse tydelig. Noter i G-nøkkel (og F-nøkkel ved to hender) skal alltid være med fra kapittel 2. Notene starter helt til venstre og følger med;
+  rullingen styres av `rull()` i `noteark.js`, ikke av nettleseren. På små skjermer skjules fargeraden når et ark med to hender blir for smått.
+- Lange sanger øves i deler. Alle delene hver for seg gir høyst to stjerner, hele sangen gir tre.
+- Hånda (`TEGN.hand` i `tegn.js`, eieren ba om en langt bedre 22. desember 2026) er i hudfarge med negler, blått erme for høyre og brunt for
+  venstre. Den regnes ut av de fem fingertuppene, så den virker i alle grep. Håndflaten har fast størrelse, og fingeren som spiller, blir gul.
+  Tegn omrisset for alle delene først og fargen etterpå, ellers kommer det streker mellom fingrene og hånda.
+- Lytting: enkelttoner og to toner høres godt, akkorder bare omtrent. Bare tonenavnet sjekkes, ikke oktaven. «Jeg spilte det på ekte piano»
+  finnes alltid. Lyden lagres eller sendes aldri.
+- Lagring i localStorage `skuff-pianobok-v1`: `p[id]` stjerner, `med`, `prem` og `dipl` per kapittel, `sanger`, `rekord`, `tid[dato][enhet]`
+  sekunder øvd, `egne` melodier, `innst`, `all` (alt låst opp). `md`, `rw` og `dd` er fra den gamle siden og leses fortsatt. Tall skal bare øke;
+  innstillinger som er tall, lagres som tekst fordi synken velger det høyeste tallet. Nullstilling setter `nullstilt`.
+- Mynter (`SKATT`, kilde `piano`): 3 per ny stjerne, med nøkkelen `<id>:<stjerne>`.
+- «For voksne» (bak et regnestykke): premier per kapittel, øvelogg, råd, og «Lås opp alt».
 
 ## Spill 18+ (skuff.no/spill/18-pluss/)
 - Drikkeleker for voksne, med egen portal. Lenkes fra forsiden av skuff.no, men aldri fra barneportalen `/spill/`.
@@ -417,13 +696,14 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   `#bok-<id>` åpner en bok. Lages bøkene på nytt, må `.bin`-filene og siden krypteres og publiseres sammen.
 
 ## Trading (skuff.no/trading/)
-- Dagshandel-bot for 14 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, DOGE, ADA, TRX, LINK, AVAX, LTC, DOT, BCH, XLM; de ti siste
-  lagt til 13. desember 2026 etter ønske fra eieren), med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
+- Dagshandel-bot for 8 mynter mot USDT (BTC, ETH, XRP, BNB, SOL, ADA, LINK, NEXO; SOL, ADA og LINK
+  lagt til 13. desember 2026 etter ønske fra eieren; DOGE, TRX, AVAX, LTC, DOT, BCH og XLM tatt ut igjen 17. desember 2026 etter ønske fra eieren;
+  NEXO lagt til 17. desember 2026 etter ønske fra eieren, med kurser fra 29. april 2022), med dashbord. Eieren ba 13. desember 2026 om en bot som starter med
   1 000 fiktive USD, tar med gebyrer og senere kan kobles til Binance, og samme dag om minst 10 strategier med 1 000 fiktive
   USD hver, som kan sammenlignes over 90–365 dager og aktiveres. Detaljer og Binance-oppsett: `trading/README.md`.
 - `trading/js/motor.js` er felles for boten (Node) og dashbordet (nettleseren): indikatorer, strategiene (`FAMILIER`: 24 typer
-  × `INTERVALLER` 15m/1h/4h = 72, to typer bare på 4h, pluss våre egne `egen-v<n>`, minus `FJERNET` (33 som tapte hvert år
-  2018–2026, tatt ut 13. desember 2026 etter ønske fra eieren; kan fortsatt prøves under «Test strategi») = 45, id `<type>-<lys>`, `lagStrategi(id, overstyr)`), felles `signalInn`/`forvaltPosisjon`
+  × `INTERVALLER` 15m/1h/4h = 72, to typer bare på 4h, pluss våre tolv egne `egen-v<n>` på alle tre lyslengdene, minus `FJERNET` (33 som tapte hvert år
+  2018–2026, tatt ut 13. desember 2026 etter ønske fra eieren; kan fortsatt prøves under «Test strategi») = 77, id `<type>-<lys>`, `lagStrategi(id, overstyr)`), felles `signalInn`/`forvaltPosisjon`
   (stopp × ATR, kursmål, glidende stopp, tidsgrense), risiko, gebyrer (`simulerKjop`/`simulerSalg`: som Binance trekkes
   kjøpsgebyret i mynten og salgsgebyret i USDT, avrundet til Binance sine steg), regnskap og `backtest(data, cfg, strategi, valg)`.
   «Myntkast» er en kontroll som kjøper tilfeldig (fast `terning`, likt i backtest og live). Kjør `node --test trading/bot/test.js`.
@@ -432,13 +712,14 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   (`{t, ref, s: {id: [...]}}`, komprimert). Sjekker stopp/kursmål for lukkede lys (papirbørsen mot minuttlys), flytter stoppen
   og kjøper bare på et ferskt signal. `--nullstill`, `--sloyfe`, `--server <port>` (lokalt dashbord, datamappen på `/trading-data/`).
 - `trading/bot/backtest.js <datamappe>` tester alle strategiene på 90, 180 og 365 dager (hver periode med ny konto) og skriver
-  `backtest/oversikt.json` og `backtest/<id>.json` (kurve, per mynt, handlene som rader med `kolonner`). Hopper over seg selv
-  når forrige er under 20 timer gammel (`--tving`). Nødstoppen er slått av i sammenligningen (`utenNodstopp`); `nodstopp`
-  sier når den ville slått inn.
+  `backtest/`. Brukes ikke lenger av dashbordet og kjøres ikke av arbeidsflyten (som sletter `backtest/` på datagrenen):
+  eieren ba 18. desember 2026 om at de korte periodene regnes fra historikken som de lange (`FASTE` i dashbord.js har
+  nøklene `90`, `180`, `365`, `2aar`, `4aar`, `6aar`), så alle periodene viser det samme. Bare for hånd.
 - `trading/bot/historikk.js <datamappe>` kjører alle strategiene sammenhengende fra 1. januar 2018 (15-minutterslys hentet én
   gang og lagret ett år per fil i `~/.cache/skuff-trading-lys`, i GitHub sin hurtiglagring; 1h og 4h settes sammen av dem) og
   skriver `historikk/dager.json` (per strategi og døgn: endring i ln(verdi), døgnets laveste, handler, gebyrer) og
-  `historikk/aar.json`. `periodeStat()`/`periodeKurve()` i motor.js regner ut en periode med 1 000 USD ved start, både i
+  `historikk/aar.json`. Indikatorene og kjøpssignalene regnes ut én gang per strategi og brukes om igjen for felles konto,
+  hver mynt alene og utvalgene (`valg.signaler` i `backtest()`); endringer der må gi nøyaktig de samme tallene som før. `periodeStat()`/`periodeKurve()` i motor.js regner ut en periode med 1 000 USD ved start, både i
   skriptet og på dashbordet («År for år» og «Velg periode» under Strategier, «Siden 2018» på siden for en strategi).
   Uten minste ordre og avrunding, så prosentene ikke avhenger av kontoens størrelse.
 - Børsene har samme grensesnitt: `bors/papir.js` (kjøp til ask, salg til bid, pluss `slure`) og `bors/binance.js`
@@ -452,33 +733,110 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   overtilpasning; med over 40 strategier ser noen gode ut av flaks.
 - Egne strategier (eieren ba 13. desember 2026 om å utvikle en sammen, i versjoner): `egen-v1`, `egen-v2` … sist i
   `FAMILIER`. En versjon som er publisert endres ikke; forbedringer blir en ny versjon. Utvikles bare på 2018–2023 med
-  `node trading/bot/forsk.js <id>`, låses, og testes én gang på 2024–i dag med `--prove`. Fra v3 utvikles og prøves de
+  `node trading/bot/forsk.js <id>`, låses, og testes én gang på 2024–i dag med `--prove`. `egen-v1-1` og `egen-v2-1` (v1.1 og v2.1: v1 og v2 uten tidsgrensen på 240 timer, 17. desember 2026 etter ønske fra eieren)
+  er lagt til etter at hele perioden var sett, og er ingen ærlig prøve. Det gjelder også `egen-v2-2`, `egen-v3-2` og `egen-v4-2` (lik del på v2.1, v3 og v4) og `egen-v1-2` (v1.2, samme dag: som v1.1, men hvert kjøp er
+  kontoen delt likt på antall mynter, `likDel` i `risikoFor(cfg, strat, antall)`, som også gir `maksPosisjoner` = antall mynter). `egen-v5` (17. desember 2026, eieren ba om det) shorter i tillegg
+  når Bitcoin er i nedtrend: signalet har `short: true`, motoren låner og selger (`simulerShort`/`bokforShort`, lånet i `konto.lan`,
+  rente `laanRente` via `belastRente`, sikkerheten bundet i `storrelse`) og kjøper tilbake (`simulerDekk`/`bokforDekk`, `lukkFyll`/`bokforLukk`).
+  I handlene er `side` hendelsen (`kjop` åpner, `selg` lukker) også for short, med `short: true`; dashbordet bruker `markType`/`handlingNavn`.
+  Short finnes bare i papirbørsen (`shortSalg`/`dekk`), ikke i `bors/binance.js`. `egen-v6` (17. desember 2026: eieren ba om en
+  strategi som slår v1.2 de siste 4 og 6 årene, og som bare kjøper, aldri låner eller shorter) er v1.2 med tre endringer: kjøper
+  alt når kursen er innen `innAtr` × ATR fra toppen, stopp 3 × ATR, og selger når Bitcoin lukker under EMA `btcUt`. Forsket fram
+  med hele perioden sett og 17 kontrollmynter som sjekk, så tallene er ingen ærlig prøve (se «v6» i `trading/README.md`).
+  Nye egne strategier skal bare kjøpe, med mindre eieren ber om short. Alle egne finnes også på 15 minutter og 1 time
+  (eieren ba om det 17. desember 2026): samme regler og like mange lys, ikke tilpasset de korte lysene. Forklaringen
+  (`forklaringKortLys()`) skal alltid si det, og tallene fra forskningen gjelder bare 4 timer. På 15 minutter taper alle
+  de siste 2 og 4 årene (se «Egne strategier på 15 minutter og 1 time» i `trading/README.md`). Fra v3 utvikles og prøves de
   også på andre mynter (`--mynter A,B,…`, lys fra data-api.binance.vision i hurtiglageret), fordi 2024– er sett. Familiene kan ha `intervaller`,
   `lysTrengs` (boten og backtestene henter flere lys), `marked: true` (`ind` får `ctx.alle` med alle myntene og Bitcoin)
   og egen risiko (`risikoPerHandel`, `maksAndelPerMynt` i `param`, brukt via `risikoFor`), og en brems for året eller fall fra
   toppen (`aarsLaas`/`laasRisiko`, `aarsTapsgrense`, `aarsMinus`, `toppBrems`/`bremsMin`; `bremsFaktor()`, årets start i `konto.aar`). Metode og resultater:
   «Våre egne strategier» i `trading/README.md`.
 - `.github/workflows/trading-bot.yml` kjører hvert kvarter (minutt 4, 19, 34, 49) og ved endringer under `trading/` på main,
-  og backtesten og historikken én gang i døgnet. Alt lagres på grenen `trading-data` som én lagring uten historikk (`git commit-tree` +
+  og historikken én gang i døgnet. Alt lagres på grenen `trading-data` som én lagring uten historikk (`git commit-tree` +
   force push), så grenen ikke vokser. «Run workflow» har «nullstill» og «backtest».
 - Dashbordet leser datagrenen fra raw.githubusercontent.com (lokalt `/trading-data/`, eller `?kilde=`), og henter kurser og
   lys rett fra Binance i nettleseren. Fanene er `#oversikt` (Min portefølje: de aktive strategiene), `#strategier` (tabell
-  med Live/90/180/365 dager, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi), `#handler`, `#test`, `#selv`, `#om`. Aktive
+  med Live og fra historikken 90/180/365 dager, Siste 2 år, Siste 4 år, Siste 6 år, År for år og Velg periode, sortering og ☆), `#strategi/<id>` (én strategi, med de samme
+  periodene og myntvalget, og «Spol gjennom
+  tiden»: glider og dra i grafene for å se kurs, handler, stopp og kontoverdi lys for lys, valgfri lyslengde (lys hentet
+  i biter, `spolBit`) og tidslinje per mynt (`spolBaner`); også «Siden 2018» via `historikk/handler/<id>.json`); og «Alle bevegelser» for periodene fra historikken: innskudd, uttak, kjøp og salg i mynt og USD, filtrert på år
+  (`detaljBev`/`bevRader`; med bare noen mynter fra `historikk/handler-solo/<id>.json`, eierens ønske 17. desember 2026), `#handler`, `#test`, `#selv`, `#om`. Aktive
   strategier lagres i nettleseren (localStorage `trading-aktive`, standard `aktive` fra innstillingene); «Min portefølje»
   viser linjen som kan kopieres til innstillingene. «Handle selv» er en egen papirkonto bare i nettleseren (`trading-selv`).
 - Endres noe under `trading/js/` eller `trading/css/`: øk `?v=` i `trading/index.html` og `VERSJON` i motor.js (`MOTOR_VERSJON` i
   dashbord.js), ellers kan nettleseren blande gamle og nye filer og stoppe siden. `tegnFane()` fanger feil, så fanene alltid virker.
-- Grafene tegnes av `trading/js/graf.js` (canvas, trådkors, verktøytips, piltaster, tabell med tallene). Graffargene er
+- Grafene tegnes av `trading/js/graf.js` (canvas, trådkors, verktøytips, piltaster, tabell med tallene; også fast tidsakse `tMin`/`tMax`, «nå»-linje `naa`, skraverte `soner` og dra med `vedDra`). Graffargene er
   CSS-variabler (`--graf-linje`, `--graf-opp`, `--graf-ned`, `--graf-ref`) kontrollert for fargeblindhet mot kortflaten i
   begge temaene; lys som stiger er hule og lys som faller er fylte, så farge ikke er eneste skille.
 - Mynter: `"mynter"` i innstillingene. Hver strategi har én konto for alle myntene. Endres listen, starter papirhandelen
   på nytt (`tilstand.mynter`), og backtesten/historikken kjøres på nytt. «Dine mynter» (avkrysning under Oversikt, Strategier og Handler, localStorage
   `trading-mynter`, standard alle) styrer bare hva dashbordet viser, og gir linjen `"mynter"` til innstillingene. Tall per mynt er *bidrag* i den felles
-  kontoen (avsluttede handler / startkapital): `m` i `backtest/oversikt.json` og `historikk/mynter.json` (per år, med `kurs`).
+  kontoen (avsluttede handler / startkapital): `historikk/mynter.json` (per år, med `kurs`).
   Si tydelig at de ikke er det samme som å handle bare de myntene (det gjør «Test strategi»).
   Med ikke alle mynter avkrysset viser «Strategier» de samme tabellene og kolonnene, men for 1 000 USD delt likt på dem,
-  hver mynt handlet for seg (`M.soloStrategi`: hele delen kan stå i mynten; døgntall i `backtest/solo.json` og
+  hver mynt handlet for seg (også på strategisiden; `M.soloStrategi`: hele delen kan stå i mynten; døgntall i
   `historikk/solo.json`, regnet sammen av `M.delStat`/`M.delKurve`). Alle kolonnene skal alltid vises, uansett mynter.
+  For noen utvalg (alle unntatt én mynt, og BTC, ETH, XRP og BNB; eieren ba om det 17. desember 2026) regner historikken
+  i tillegg ut én felles konto med bare de myntene (`historikk/utvalg/<mynter>/`, listen i `utvalg` i `aar.json`,
+  handlene bare for `egen-*` på 4 timer, `M.handlerOveralt()`). Da viser periodene fra historikken den felles kontoen (`utvalg()`/`sett()` i dashbord.js,
+  `deltH()` er sann bare når pengene er delt likt), fordi delt likt og felles konto ikke kan sammenlignes. Teksten under
+  myntvalget skal alltid si hvilket regnestykke som vises.
+- Sparing (eieren ba om det 17. desember 2026): fast innskudd i USD hver måned og uttak av en andel av beholdningen ved
+  nyttår (også i tapsår), under «Siste 2 år»/«Siste 4 år»/«Siste 6 år»/«År for år» (fra 2018, tallvalget «Med sparing»: verdien ved hvert nyttår)/«Velg periode» og på strategisiden for historikken (localStorage `trading-sparing`, `M.sparing()` med
+  `histRel`/`histRefRel`/`delRel`/`delRefRel`). Innskuddene følger kontoens prosentvise utvikling (en forenkling).
+- Lån (eieren ba om det 17. desember 2026, i stedet for en egen v6.1 med lån): bryteren «Lån» ved siden av sparingen
+  (Av, 25, 50, 100 % av kontoen, 10 % rente per år, localStorage `trading-laan`, bare krypto og bare periodene fra
+  historikken). `cfg.laan` i `storrelse()`: strategien handler som om kontoen var så mye større, og det som mangler,
+  lånes (høyst lån × verdien ved kjøpet). Renten på lånte USDT trekkes i `belastRente()` (`gjeld()`), og er verdiene
+  under `laanGrense` (1,1) ganger lånene, selges alt (`laanNivaa()`, `TVANGSSALG`). `historikk.js` kjører alt en gang
+  til per nivå (`M.LAAN_NIVAA`, egne prosesser med minnetak `MINNE_MB`) til `historikk/laan-<N>/`, med handlene bare for våre egne strategier på 4 timer;
+  døgntallene får `r` (rente) og `ls`, handlene kolonnen `lan`. Dashbordet bytter datasett med `LAAN`/`hist()`/
+  `byttLaan()`, og `laanMerknad()` skal alltid stå i teksten når lånet er med. Uten lån skal alle tall være helt
+  uendret. Boten og backtestene låner aldri (`cfg.laan = 0`). Se «Lån» i `trading/README.md`.
+- Børs (eieren ba om det 17. desember 2026): bryteren «Børs» ved siden av lånet (Binance eller Nexo Pro, localStorage
+  `trading-bors`, bare krypto og bare periodene fra historikken). Bare gebyret er forskjellig (`M.BORSER`: Binance
+  0,10 %, Nexo Pro 0,40 % per markedsordre, fra pro.nexo.com/fees). `historikk.js` kjører alt en gang til per børs i
+  `M.BORS_EKSTRA` til `historikk/bors-<navn>/` (uten lån, handlene bare for våre egne på 4 timer); dashbordet bytter
+  datasett med `BORS`/`hist()`/`byttBors()`, og `borsMerknad()` skal stå i teksten når en annen børs er valgt. Med
+  Binance skal alle tall være helt uendret. Ekte handel mot Nexo er ikke bygget: API-et deres kan ikke nås fra en
+  nettside (se «Børs» i `trading/README.md`), og ingenting skal sende ordre til en børs det ikke er prøvd mot.
+- Aksjer og valuta (eieren ba om dem 17. desember 2026): bryteren «Krypto | Aksjer | Valuta» øverst (localStorage
+  `trading-marked`, `?marked=`). Markedene blandes aldri: egne filer i `aksjer/historikk/` og `valuta/historikk/` på
+  datagrenen (`trading/bot/aksjer.js [--valuta]`, døgnlys fra Yahoo Finance; aksjene justert for utbytte, Equinor som EQNR
+  i USD), eget valg (`trading-aksjer`, `trading-valuta`), strategiene på døgnlys (`<type>-1d`, `M.strategiIder('aksjer'|'valuta')`,
+  `M.AKSJER`, `M.VALUTAER`; SPY eller euroen i stedet for Bitcoin) og bare historikken. Alt unntatt Equinor skal kunne
+  handles på Binance (eierens krav): aksjene som tokeniserte aksjer (`<ticker>BUSDT`), valutaene mot USDT. Dashbordet
+  skjuler fanene, stjernene og Spol (`body.ikke-krypto .bare-krypto`) og gjør «mynt» om til «aksje»/«valuta» i teksten
+  (`markedOrd`). Stooq og Euronext har robotsperre og skal ikke omgås. Se «Aksjer og valuta» i `trading/README.md`.
+- Ekte handel i nettleseren (eieren ba om det 17. desember 2026): fanen `#ekte`. `trading/js/ekte.js` er motoren
+  (også i Node): `EkteBors` snakker med Binance over WebSocket-API-et (`ws-api.binance.com`; signerte REST-kall stoppes
+  av CORS), og `runde()` kjører oppsettene (`T.oppsett`: strategi `<type>-<15m|1h|4h>`, mynter, `valuta` USDT eller USDC,
+  beløp, egen `konto` fra motor.js) med de samme signalene og stoppene som papirhandelen. Stoppen legges hos Binance
+  rett etter kjøpet. Ingen lån eller short. `trading/js/ekte-ui.js` er fanen (motor hvert minutt mens siden er åpen,
+  Web Locks så bare én fane kjører, tilstand i localStorage `trading-ekte`). Nøklene: Secret Key blir en WebCrypto-nøkkel
+  som ikke kan leses ut (`extractable: false`) og lagres bare i nettleserens IndexedDB. Nøkler skal aldri i repoet, på
+  datagrenen, i logger eller i sikkerhetskopien, og jeg skal aldri be om eller ta imot dem. USDC er med fordi Binance
+  stengte USDT-parene for EØS i 2025 (`sperret`/`tillatt()`). Binance svarer 451 herfra, så alt prøves mot liksom-børsen
+  `trading/bot/binance-liksom.js` (`trading/bot/test-ekte.js`, kjøres av `test.js`; i nettleseren via localStorage
+  `trading-ekte-adresse`, bare på localhost). Si alltid ærlig at det ikke er prøvd mot ekte Binance. Fanen skal alltid
+  vise tydelig at det er ekte penger. Regler som ikke må brytes ved endringer: hver ordre (også stoppen) får vår egen
+  id og lagres før den sendes, et svar som mangler eller er «vet ikke» (5xx, -1006, -1007) avklares hos Binance før noe
+  sendes på nytt, stopp og salg går foran kursene og foran nye kjøp, ingen nye kjøp når nettleseren ikke får lagret,
+  innstillingene leses bare fra `innstillinger.json` ved siden av siden (aldri `?kilde=`), en avbryting som får nei
+  (-2011), betyr ikke at ordren er borte før Binance er spurt, det ses etter egne stopp hos Binance før en ny legges
+  inn (`egneStopp`), og et oppsett som er eldre enn det som er gjort hos Binance (`merkForeldet`, `o.foreldet`), handler
+  ikke mer og kan bare fjernes. Hver av dem har en test i `test-ekte.js`. Se «Ekte handel i nettleseren» i `trading/README.md`.
+- Øverst i `#ekte` står «Dette kjører nå» (`tegnMotor()`, eieren ba om det 18. desember 2026): om motoren går, og ett felt
+  per oppsett med strategi, mynter, beløp og et merke fra `oppsettStatus()`. Merket skal aldri si at noe kjøper når
+  motoren står. Skjemaet for nye oppsett er lukket når det finnes oppsett, og tallene fra historikken i det gjelder
+  myntene som er valgt, med startdato og kalenderår (`histTall(id, bors, syms)`).
+- E-post om handler (eieren ba om det 18. desember 2026): kortet «E-post når det handles» i `#ekte` sender hver handel
+  til `webhotell/onskeliste/handelsvarsel.php` (tabeller `hv_*`, publiseres med ønskelisten), som sender e-post til
+  adressen som er bekreftet med en knapp fra innboksen. Nettleseren har en tilfeldig varselnøkkel (localStorage
+  `trading-ekte-varsel`), tjenesten bare SHA-256 av den. Dit sendes bare handlene, aldri nøklene til Binance, og
+  motoren venter aldri på e-posten. Adressen skal aldri i repoet, i logger eller i svar fra tjenesten. E-posten
+  settes sammen på tjeneren av kontrollerte felt og har bremser, så den ikke kan misbrukes til å sende annet.
 - Papirhandel er ikke investeringsråd: dashbordet skal alltid vise tydelig om det er fiktive eller ekte penger.
 
 ## Huset (skuff.no/huset/)

@@ -15,7 +15,7 @@ $side['tittel'] = 'Personvern og informasjonskapsler';
 <p>Navnet ditt vises på listene du deler. Kjøp og meldinger vises bare for andre givere, ikke for den som eier listen (med mindre eieren selv åpner takkelisten). Vi selger ikke opplysninger, viser ikke reklame og bruker ingen sporing.</p>
 
 <h2 class="mt">E-post</h2>
-<p>Vi sender bare e-post du har bedt om: innloggingslenke, nytt passord og lenker til nissevenn-trekninger.</p>
+<p>Vi sender bare e-post du har bedt om: innloggingslenke, nytt passord, lenker til nissevenn-trekninger, og morgenbrevet fra Livsplanleggeren hvis du har slått det på.</p>
 
 <h2 class="mt">Informasjonskapsler</h2>
 <p>Siden bruker bare de informasjonskapslene som trengs for at den skal virke:</p>

@@ -673,7 +673,7 @@ function statistikkResten(liv,ider){
  const eldst=liv.slice().sort((a,b)=>b.alder-a.alder)[0];
  if(eldst)v.push(['Lengst liv',`${knapp(eldst.id)} ble ${eldst.alder} år (${esc(P[eldst.id].yrs)}).`]);
  const forst=ider.map(id=>[id,fodt(P[id].yrs)]).filter(x=>x[1]).sort((a,b)=>a[1]-b[1])[0];
- if(forst){const sp=2022-forst[1];v.push(['Lengst tilbake',`${knapp(forst[0])} ble født rundt ${forst[1]}. Fra ${P[forst[0]].k==='k'?'henne':'ham'} til Saga er det ${sp} år, eller ${Math.round(sp/(G.rader.length-1))} år per generasjon i snitt.`])}
+ if(forst){const sp=2022-forst[1];v.push(['Lengst tilbake',`${knapp(forst[0])} ble født rundt ${forst[1]}. Fra ${P[forst[0]].k==='k'?'henne':'ham'} til den yngste i treet er det ${sp} år, eller ${Math.round(sp/(G.rader.length-1))} år per generasjon i snitt.`])}
  const tidlig=liv.filter(l=>l.b<1750).map(l=>l.alder),sen=liv.filter(l=>l.b>=1850).map(l=>l.alder);
  if(tidlig.length&&sen.length)v.push(['Lengre liv',`De voksne som ble født før 1750, ble i snitt ${Math.round(snitt(tidlig))} år. De som ble født fra 1850, ble ${Math.round(snitt(sen))} år.`]);
  const fa=[],mo=[];for(const [c,[f,m]] of Object.entries(D.par)){const b=fodt(P[c]&&P[c].yrs);if(!b||!G.pos[c])continue;const bf=f&&fodt(P[f]&&P[f].yrs),bm=m&&fodt(P[m]&&P[m].yrs);if(bf&&b-bf>14&&b-bf<75)fa.push(b-bf);if(bm&&b-bm>13&&b-bm<52)mo.push(b-bm)}

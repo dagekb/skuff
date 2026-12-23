@@ -1,0 +1,261 @@
+:root{color-scheme:light dark;--bg:light-dark(#b9ecd9,#10292d);--bg2:light-dark(#dff7ee,#173a3f);--card:light-dark(#fffdf7,#1f4147);--ink:light-dark(#1d1a2f,#effaf6);--soft:light-dark(#43525c,#b9d3cf);
+ --line:#1d1a2f;--aks:#ff6b3d;--teal:#0a9d8f;--off:light-dark(#d4dfdb,#3c5d62);--papir:light-dark(#ffffff,#1a363b);--note:light-dark(#1d1a2f,#effaf6);--bakrute:light-dark(#dff1ff,#b9d9ee);--ok:#17a34a;--gul:light-dark(#fff3a8,#6b5a12)}
+:root[data-tema=lys]{color-scheme:light}:root[data-tema=mork]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+input,select{font-size:17px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+h1{font-size:clamp(38px,8vw,56px);line-height:1.02;margin:0;font-weight:800}
+h2{font-size:clamp(23px,4.6vw,31px);line-height:1.1;margin:0;font-weight:800}
+h3{font-size:20px;line-height:1.15;margin:0;font-weight:800}
+p{margin:0}
+.small{font-size:14.5px;color:var(--soft)}
+[hidden]{display:none!important}
+.side{max-width:1040px;margin:0 auto;padding:12px 16px 56px}
+.topp{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:1040px;margin:0 auto;padding:10px 16px 0}
+.topp a{color:var(--ink);font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding-right:12px}
+.topp a:hover{text-decoration:underline}
+.topp nav{display:flex;gap:6px}
+.rund,a.pill{color:var(--ink);text-decoration:none}
+.rund{width:46px;height:46px;flex:none;border-radius:50%;border:3px solid var(--line);background:var(--card);font-size:20px;line-height:1;padding:0;display:inline-grid;place-items:center}
+.rund svg{width:24px;height:24px}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:6px 20px;border:3px solid var(--line);border-radius:18px;background:var(--aks);color:#1d1a2f;font-size:20px;font-weight:800;box-shadow:0 5px 0 var(--line);transition:transform .08s;text-decoration:none;line-height:1.1}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.big.alt{background:var(--card);color:var(--ink)}
+.big.gul{background:#ffd23f}
+.big:disabled{opacity:.45}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:4px 16px;border-radius:99px;border:3px solid var(--line);background:var(--card);font-weight:700;line-height:1.1}
+.pill[aria-pressed=true],.pill.paa{background:#ffd23f;color:#1d1a2f}
+.rad{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rad.midt{justify-content:center}
+.valgboks{padding:6px 16px}
+.valgboks summary{font-weight:800;min-height:46px;cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none}
+.valgboks summary::-webkit-details-marker{display:none}
+.valgboks summary::before{content:"";border:6px solid transparent;border-left:9px solid currentColor;margin-right:-2px;transition:transform .2s}
+.valgboks[open] summary::before{transform:rotate(90deg) translate(-2px,2px)}
+.valgboks[open]{padding-bottom:14px}
+.kort{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:16px;margin-bottom:16px}
+.vokse{flex:1}
+@keyframes puls{50%{transform:scale(1.05)}}
+@keyframes riste{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ---------- Forsiden ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:center;padding:2px 0 16px}
+.hero>svg,.hero .kunst svg{width:100%;height:auto;display:block}
+.lead{margin:4px 0 12px;font-size:20px;font-weight:600;color:var(--soft)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border:3px solid var(--line);border-radius:99px;padding:2px 14px;font-weight:800;font-size:18px;display:inline-flex;align-items:center;gap:6px}
+.verk{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:12px;margin-bottom:20px}
+.vk{display:flex;align-items:center;gap:10px;text-align:left;min-height:68px;padding:8px 12px;border:3px solid var(--line);border-radius:20px;background:var(--card);font-weight:800;font-size:17px;line-height:1.1;box-shadow:0 4px 0 var(--line)}
+.vk:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.vk svg{width:42px;height:42px;flex:none}
+.kap{background:var(--card);border:3px solid var(--line);border-top:14px solid var(--kf);border-radius:26px;padding:14px;margin-bottom:18px;box-shadow:0 6px 0 var(--line)}
+.kaph{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.kaph .medalje{width:46px;height:auto;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:11px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 5px;border:3px solid var(--line);border-radius:20px;background:var(--bg2);font-weight:700;text-align:center;line-height:1.12}
+.tn{width:50px;height:50px;border-radius:50%;background:var(--kf);border:3px solid var(--line);display:grid;place-items:center;font-size:22px;font-weight:800;color:#1d1a2f;overflow:hidden}
+.tn svg{width:28px;height:28px}
+.tt{font-size:15px;min-height:2.3em;display:grid;align-items:center;max-width:100%}
+.ts{display:flex;gap:1px;height:20px}
+.tile.laast{opacity:.5}.tile.laast .tn{background:var(--off)}
+.tile.neste{animation:puls 1.5s ease-in-out infinite;background:#ffef9c;color:#1d1a2f}
+.tile.bad{animation:riste .3s}
+
+/* ---------- Leksjonen: steg ---------- */
+.lh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.lh h2{flex:1}
+.prikker{display:flex;gap:7px;justify-content:center;margin:12px 0}
+.prikker i{width:13px;height:13px;border-radius:50%;background:var(--off);border:2px solid var(--line)}
+.prikker i.paa{background:var(--aks)}.prikker i.gjort{background:#ffd23f}
+.scene{background:var(--papir);border:3px solid var(--line);border-radius:26px;overflow:hidden;position:relative}
+.scene>svg{display:block;width:100%;height:auto;max-height:min(58vh,600px)}
+.si{display:flex;align-items:center;gap:12px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:10px 12px;margin:12px 0}
+.si p{flex:1;font-size:clamp(19px,3.4vw,23px);font-weight:700;line-height:1.28}
+.si .fig{width:62px;height:62px;flex:none}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.steg{max-width:760px;margin:0 auto}
+@media (min-width:1000px) and (max-height:900px){.steg{max-width:980px}.steg .sc2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:center}}
+
+/* ---------- Fløyta ---------- */
+.floyte .fi{transition:transform .34s cubic-bezier(.35,1.35,.5,1)}
+.floyte .fi .skygge{transition:opacity .3s}
+.floyte .fv.oppe{transform:translate(40px,-9px) rotate(5deg)}
+.floyte .fh.oppe{transform:translate(-40px,-9px) rotate(-5deg)}
+.floyte .fi.oppe .skygge{opacity:.16}
+.floyte .fi1,.floyte .fi2,.floyte .fi3{transform-origin:330px 230px}
+.floyte .fi4,.floyte .fi5,.floyte .fi6,.floyte .fi7{transform-origin:30px 390px}
+.floyte .fh.halv{transform:translate(-11px,0)}
+.floyte .fi0.oppe{transform:translate(-44px,22px)}
+.floyte .fi0.halv{transform:translate(-9px,13px)}
+.floyte .fv.skjev{transform:translate(12px,-5px)}.floyte .fh.skjev{transform:translate(-13px,-5px)}.floyte .fi0.skjev{transform:translate(-15px,8px)}
+.floyte .fi.blink .ring{animation:ringen 1s ease-out infinite}
+@keyframes ringen{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.floyte .ring{transform-box:fill-box;transform-origin:center}
+.bolge{stroke-dasharray:16 9;animation:luft .5s linear infinite}
+@keyframes luft{to{stroke-dashoffset:-25}}
+.pf{opacity:0;animation:pfv 1.1s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.pf.p1{animation-delay:.36s}.pf.p2{animation-delay:.72s}
+.pf.venstre{--px:-62px;--py:-18px}.pf.hoyre{--px:62px;--py:-18px}.pf.ned{--px:0px;--py:34px}.pf.opp{--px:22px;--py:-44px}
+@keyframes pfv{0%{opacity:.95;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(1.9)}}
+.pip{animation:riste .16s linear infinite}
+.oye{animation:blunk 4.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blunk{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
+.pip-fugl .vinge{animation:vift 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 0}
+@keyframes vift{50%{transform:rotate(16deg)}}
+.mini{display:inline-block;vertical-align:middle}
+
+/* ---------- Scenene ---------- */
+.sv-hopp{animation:hopp .8s ease-in-out infinite}
+@keyframes hopp{50%{transform:translateY(-12px)}}
+.sv-inn{animation:inn .5s cubic-bezier(.2,1.5,.5,1) both}
+@keyframes inn{from{opacity:0;transform:scale(.4)}}
+.sv{transform-box:fill-box;transform-origin:center}
+.sv-damp{animation:damp 2.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes damp{0%{opacity:0;transform:translateY(10px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-34px)}}
+.sv-vind{animation:vind 1.2s linear infinite}
+@keyframes vind{0%{opacity:0;transform:translateX(-14px)}40%{opacity:1}100%{opacity:0;transform:translateX(26px)}}
+.sv-pek{animation:pek 1s ease-in-out infinite}
+@keyframes pek{50%{transform:translate(0,9px)}}
+.lys{animation:lys 1.2s ease-in-out infinite}
+@keyframes lys{50%{filter:drop-shadow(0 0 9px #ffb703) brightness(1.08)}}
+.tona{transition:transform .5s,opacity .4s}
+
+/* ---------- Øving ---------- */
+.oving{display:grid;gap:12px}
+.faner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fanen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:5px 4px;border:3px solid var(--line);border-radius:18px;background:var(--card);font-weight:800;font-size:15.5px;line-height:1.08;text-align:center}
+.fanen svg{width:26px;height:26px}
+.fanen[aria-selected=true]{background:#ffd23f;color:#1d1a2f;box-shadow:0 4px 0 var(--line)}
+.ark{background:var(--papir);border:3px solid var(--line);border-radius:22px;padding:12px 10px;position:relative}
+.ark .noteark{margin:0 auto}
+.nt{cursor:pointer}
+.nt.m-naa .treff{fill:#ffd23f;fill-opacity:.55}
+.nt.m-ok .hode{color:var(--ok)}
+.nt.m-ok .treff{fill:#17a34a;fill-opacity:.16}
+.nt.m-feil .treff{fill:#ff4f3b;fill-opacity:.16}
+.nt.m-ut{opacity:.32}
+.nt .minig{color:var(--note)}
+.styr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.glid{display:flex;align-items:center;gap:10px;flex:1 1 220px;font-weight:700}
+.glid input{flex:1}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;background:transparent;width:100%;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:9px;background:var(--off);border:2.5px solid var(--line)}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:var(--off);border:2.5px solid var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:var(--aks);border:3px solid var(--line)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--aks);border:3px solid var(--line)}
+.naa{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:10px 14px}
+.toneb{position:relative;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;border:3.5px solid var(--line);background:var(--c,#ccc);color:#1d1a2f;font-weight:800;font-size:36px;line-height:1}
+.toneb.mork{color:#fff}
+.toneb small{position:absolute;bottom:9px;font-size:12px;font-weight:800}
+.toneb svg.kr{position:absolute;inset:-9px;width:110px;height:110px;transform:rotate(-90deg);left:-12.5px;top:-12.5px}
+.meld{font-size:clamp(18px,3vw,22px);font-weight:800;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
+.meld.ok{color:light-dark(#0c7a37,#7ff0a8)}.meld.nei{color:light-dark(#b3261e,#ffb4a8)}
+.maler{height:26px;border-radius:99px;border:3px solid var(--line);background:linear-gradient(90deg,#8fd3ff 0 32%,#7fe0a0 32% 68%,#ffb09c 68%);position:relative;margin-top:6px}
+.maler i{position:absolute;top:-6px;width:12px;height:32px;margin-left:-6px;border-radius:6px;background:#1d1a2f;border:2px solid #fff;left:50%;transition:left .12s}
+.maltx{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--soft)}
+.nivaa{height:12px;border-radius:99px;border:2.5px solid var(--line);background:var(--off);overflow:hidden}
+.nivaa i{display:block;height:100%;width:0;background:var(--teal)}
+.to{display:grid;gap:12px}
+@media (min-width:760px){.to{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:start}}
+.stor{background:var(--papir);border:3px solid var(--line);border-radius:22px;overflow:hidden}
+.stor svg.floyte{display:block;width:100%;height:auto;max-height:52vh}
+@media (max-width:759px){.stor svg.floyte{max-height:44vh}}
+
+/* På mobilen kommer notene før den store fløyta, så man slipper å rulle mens man spiller. */
+@media (max-width:759px){.medpan,.medpan>.to{display:contents}.medpan .medfloyte{order:3}.medpan~.ark{order:2}.medpan~.valgboks{order:4}.medpan~.big{order:5}.medpan~.small{order:6}}
+
+/* Når det lyttes, blir tonen og grepet stående øverst mens notene ruller. */
+.lyttpan{display:contents}.lyttpan .naa{position:sticky;top:6px;z-index:6}
+.skjermpan~.ark{order:-1;max-height:236px;overflow:auto;scrollbar-width:thin}.oving:has(>.skjermpan)>.faner{order:-2}.oving:has(>.skjermpan)>.ark{scroll-margin-top:8px}
+@media (max-width:699px){.skjermpan .skj>.oving>div:first-child{order:3}.skjermpan~.ark{max-height:196px}.skjermpan .naa{padding:6px 12px}.skjermpan .toneb.stort{width:72px;height:72px;font-size:30px}.skjermpan .toneb.stort svg.kr{width:90px;height:90px}.skjermpan .toneb.stort small{bottom:5px}}
+.flytstopp{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20}
+.nt.m-her .treff{fill:#ffd23f;fill-opacity:.55}
+
+/* Skjermfløyta */
+.pads{display:grid;gap:10px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pads .hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--card);border:3px solid var(--line);border-radius:24px;padding:26px 10px 12px;position:relative}
+.pads .hand b{position:absolute;top:3px;left:14px;font-size:13.5px}
+.pads.to2{grid-template-columns:1fr 1fr}
+.pads.to2 .pad{height:min(26vh,230px);font-size:34px}
+.pad{position:relative;height:min(24vh,170px);min-height:92px;border:3.5px solid var(--line);border-radius:26px;background:#2b2740;color:#fff;font-size:26px;font-weight:800;touch-action:none;padding:0;overflow:hidden;-webkit-user-select:none;user-select:none}
+.pads:not(.to2) .pad{height:86px;min-height:86px}
+.pad::before{content:"";position:absolute;inset:0;background:var(--f);opacity:0;transition:opacity .08s}
+.pad.nede::before{opacity:1}.pad.halv::before{opacity:1;clip-path:inset(50% 0 0 0)}
+.pad.nede,.pad.nede span{color:#1d1a2f}
+.pad{display:grid;place-items:center}
+.pad span{position:relative;pointer-events:none}
+.pad.vil{box-shadow:inset 0 0 0 5px var(--f)}
+.pad .hv{position:absolute;left:0;right:0;bottom:0;height:34%;border-top:2.5px dashed #ffffff90;font-size:15px;display:grid;place-items:center;pointer-events:none}
+.pad.nede .hv{border-top-color:#1d1a2f80}
+.blas{min-height:72px;width:100%;font-size:24px;touch-action:none;user-select:none;-webkit-user-select:none}
+.blas.paa{background:#ffd23f;transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+
+/* ---------- Spill ---------- */
+.valg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.valg button{min-height:84px;border:3px solid var(--line);border-radius:22px;background:var(--card);font-size:24px;font-weight:800;padding:8px;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.12}
+.valg button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.valg button.ja{background:#7fe0a0;color:#1d1a2f}.valg button.nei{animation:riste .3s;opacity:.4}
+.valg.fb button{background:var(--c);color:#1d1a2f}.valg.fb button.mork{color:#fff}
+.valg button svg.mini{height:104px;width:auto}
+.frem{height:18px;border:3px solid var(--line);border-radius:99px;background:var(--off);overflow:hidden}
+.frem i{display:block;height:100%;width:0;background:#ffd23f;transition:width .25s}
+.sporsmal{font-size:clamp(21px,4vw,27px);font-weight:800;text-align:center;line-height:1.2;margin:4px 0 10px}
+.bane{border:3px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(light-dark(#bfe6ff,#143a5c),light-dark(#eaf8ff,#1b4a6e));touch-action:none;position:relative}
+.bane svg{display:block;width:100%;height:auto}
+
+/* ---------- Tabeller, sangbok, dagbok ---------- */
+.gtab{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:9px}
+.gk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 3px 8px;border:3px solid var(--line);border-radius:16px;background:var(--card);font-weight:800;line-height:1}
+.gk b{width:44px;height:34px;border-radius:11px;background:var(--c);border:2.5px solid var(--line);display:grid;place-items:center;font-size:18px;color:#1d1a2f}
+.gk b.mork{color:#fff}
+.gk i{font-size:12px;font-style:normal;font-weight:700;color:var(--soft)}
+.gk[aria-pressed=true]{background:#ffef9c;color:#1d1a2f}
+.gk[aria-pressed=true] i{color:#43525c}
+.gk[aria-pressed=true] .mini{--papir:#fff}
+.liste{display:grid;gap:9px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.lr{display:flex;align-items:center;gap:10px;text-align:left;min-height:62px;padding:7px 12px;border:3px solid var(--line);border-radius:18px;background:var(--card);font-weight:800;line-height:1.12;width:100%}
+.lr small{display:block;font-weight:600;font-size:13.5px;color:var(--soft);margin-top:2px}
+.lr.laast{opacity:.5}
+.lr .nr{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;border:3px solid var(--line);background:var(--kf);color:#1d1a2f}
+.kal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.kd{aspect-ratio:1;border:2.5px solid var(--line);border-radius:14px;background:var(--off);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:14px;line-height:1.05}
+.kd.p1{background:#c8f3d6;color:#1d1a2f}.kd.p2{background:#7fe0a0;color:#1d1a2f}.kd.p3{background:#ffd23f;color:#1d1a2f}
+.kd.idag{outline:3.5px solid var(--aks);outline-offset:1px}.kd.fram{opacity:.35}
+.kd small{font-size:12px;font-weight:700}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}
+.km{text-align:center;font-size:13.5px;font-weight:700;line-height:1.12}
+.km .dyr{width:100%;height:auto;display:block}
+.km.mangler .dyr{filter:grayscale(1) brightness(.55) opacity(.35)}
+.medaljer{display:flex;flex-wrap:wrap;gap:12px}
+.medaljer>div{width:92px;text-align:center;font-size:13.5px;font-weight:700;line-height:1.12}
+.medaljer .medalje{width:64px;height:auto;display:block;margin:0 auto 4px}
+.diplom{background:#fffdf3;color:#1d1a2f;border:10px double #e0a100;border-radius:18px;padding:22px 18px;text-align:center}
+.felt{display:grid;gap:4px;margin:0 0 12px;font-weight:700}
+.felt input,.felt select{min-height:48px;border:3px solid var(--line);border-radius:14px;padding:4px 12px;background:var(--papir);width:100%}
+.hake{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:700}
+.hake input{width:28px;height:28px;flex:none;accent-color:#0a9d8f}
+
+/* ---------- Dialog og konfetti ---------- */
+.ov{position:fixed;inset:0;z-index:50;background:#0b1322c9;display:grid;place-items:center;padding:16px;overflow:auto}
+.ovc{background:var(--card);border:4px solid var(--line);border-radius:28px;padding:20px;max-width:480px;width:100%;text-align:center;display:grid;gap:12px;justify-items:center}
+.ovc .dyr{width:150px;height:150px}.ovc .medalje{width:120px;height:auto}
+.ovc input{min-height:56px;width:140px;font-size:26px;font-weight:800;text-align:center;border:3px solid var(--line);border-radius:16px;background:var(--papir)}
+.ovc input.bad{animation:riste .3s}
+.sterk{display:flex;justify-content:center;gap:6px}
+.sterk svg{animation:inn .5s cubic-bezier(.2,1.7,.4,1) both}
+.sterk svg:nth-child(2){animation-delay:.16s}.sterk svg:nth-child(3){animation-delay:.32s}
+.premie{background:#ffef9c;color:#1d1a2f;border:3px solid var(--line);border-radius:16px;padding:8px 14px;font-weight:800;width:100%;overflow-wrap:anywhere}
+.fjes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.fjes button{border:3px solid var(--line);border-radius:20px;background:var(--papir);padding:8px 4px;font-weight:800;font-size:15.5px;line-height:1.1;display:grid;justify-items:center;gap:4px}
+.fjes svg{width:62px;height:62px}
+.cf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:60;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+@media (max-width:700px){.scene>svg{max-height:47vh}.hero{grid-template-columns:minmax(0,1fr)}.hero .kunst{max-width:360px;margin:0 auto;order:-1}.side{padding:8px 12px 48px}.kort{padding:13px}.verk{grid-template-columns:1fr 1fr}.vk{font-size:15.5px;padding:8px;gap:7px}.vk svg{width:36px;height:36px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tt{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pf{opacity:.8}.pf.p0{transform:translate(calc(var(--px)*.4),calc(var(--py)*.4))}.pf.p1{transform:translate(calc(var(--px)*.75),calc(var(--py)*.75))}.pf.p2{opacity:0}.cf{display:none}}
+@media print{body{background:#fff}.ikkeskriv,.topp{display:none!important}}
+@media (max-width:480px){.minf{gap:7px}.minf>b{font-size:15.5px}.minf .pill{padding:4px 11px;min-width:46px}}
+@media (max-width:380px){.tt{font-size:12px}.minf{flex-wrap:wrap}}
