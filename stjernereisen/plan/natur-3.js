@@ -36,6 +36,6 @@ plan("natur", 3, {
     { navn: "Fart, temperatur og energi", om: "Ting vi kan måle, og energien bak.", tegn: ["fysikk"], ferd: { "nf3-fart": "KM13823", "nf3-temperatur": "KM13823", "nf3-energi": "KM13824" } },
     { navn: "Ute i naturen", om: "Skogen, fjæra, maten vi høster og vannet som reiser.", tegn: ["natur", "dyr", "jord"], ferd: { "nf3-skogen": "KM13819 KM13825", "nf3-fjaera": "KM13825", "nf3-hoste": "KM13827", "nf3-vannet": "KM13828" } },
     { navn: "Dyrene", om: "Tilpasset stedet, godt stell og arter som ble borte.", tegn: ["dyr", "natur", "jord"], ferd: { "nf3-tilpasning": "KM13825", "nf3-dyrevelferd": "KM13826", "nf3-dinosaurer": "KM13825" } },
-    { navn: "Kroppen din", om: "Knokler, muskler og hud.", tegn: ["kropp"], ferd: { "nf3-skjelett": "KM13831", "nf3-muskler": "KM13831", "nf3-huden": "KM13830" } }
+    { navn: "Kroppen din", om: "Knokler, muskler og hud.", tegn: ["kropp", "dyr"], ferd: { "nf3-skjelett": "KM13831", "nf3-muskler": "KM13831", "nf3-huden": "KM13830" } }
   ]
 });

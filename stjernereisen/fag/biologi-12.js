@@ -36,7 +36,7 @@ const bio = o => {
       return k < .35 || n === 1 && k < .7 ? { type: "valg", sp: `Hvilket begrep passer til forklaringen?\n\n«${stor(pkt(x[2]))}»`, svar: x[1], feil: andre.map(y => y[1]), hint, losning: los } : { type: "valg", sp: `Hva betyr **${x[1]}**?`, svar: x[2], feil: andre.map(y => y[2]), hint, hvis: Object.fromEntries(andre.map(y => [y[2], `Det er forklaringen på «${y[1]}».`])), losning: los };
     },
     d: (r, n) => {
-      const x = r.av(nar(D, n)), [, b, d, om] = x, samme = D.filter(y => y[1] === b), andre = r.trekk(samme.filter(y => y !== x), 3), los = dom(b, d), k = r.tall(), hint = "Se på formen og hvor delen ligger. Hva er den koblet til?";
+      const x = r.av(nar(D, n)), [, b, d, om] = x, samme = D.filter((y, i, l) => y[1] === b && (y === x || y[2] !== d) && (y[2] === d || l.findIndex(z => z[1] === b && z[2] === y[2]) === i)), andre = r.trekk(samme.filter(y => y !== x), 3), los = dom(b, d), k = r.tall(), hint = "Se på formen og hvor delen ligger. Hva er den koblet til?";
       if (k < (n < 3 ? .3 : .16)) return { type: "valg", sp: "Hva heter delen med spørsmålstegn?", fig: F.bilde(b, { spor: d }), svar: dn(b, d), feil: andre.map(y => dn(b, y[2])), hint, losning: los };
       if (k < (n < 2 ? .7 : n < 3 ? .5 : .24)) return { type: "trykk", sp: `Trykk på delen som heter **${dn(b, d)}**.`, bilde: b, svar: d, blant: samme.map(y => y[2]), losning: { t: los } };
       if (k > .82) { const l = r.bland([x, ...andre]); return { type: "par", sp: "Koble tallene på tegningen til riktig del.", fig: F.bilde(b, { tall: l.map(y => y[2]) }), par: l.map((y, i) => [String(i + 1), dn(b, y[2])]), losning: l.map((y, i) => ({ t: `${i + 1}: ${dom(b, y[2])}` })) }; }

@@ -32,7 +32,7 @@ plan("natur", 0, {
     { navn: "Kroppen min", om: "Se, hør og kjenn, og ta godt vare på kroppen.", tegn: ["kropp"], ferd: { "nf0-sanser": "KM13813", "nf0-kropp": "KM13813", "nf0-sunt": "KM13814" } },
     { navn: "Dyrene", om: "Store og små, med pels, fjær og skjell.", tegn: ["dyr", "natur"], ferd: { "nf0-dyr": "KM13806", "nf0-dyrunger": "KM13806", "nf0-lyder": "KM13813" } },
     { navn: "Ute i naturen", om: "Fra et lite frø til en stor skog full av liv.", tegn: ["dyr", "natur"], ferd: { "nf0-planter": "KM13810", "nf0-hvabor": "KM13810" } },
-    { navn: "Året og været", om: "Snø og sol, regnbuer og lauv som faller.", tegn: ["jord"], ferd: { "nf0-arstider": "KM13811", "nf0-vaer": "KM13812" } },
+    { navn: "Året og været", om: "Snø og sol, regnbuer og lauv som faller.", tegn: ["jord", "natur", "dyr"], ferd: { "nf0-arstider": "KM13811", "nf0-vaer": "KM13812" } },
     { navn: "Sol, måne og stjerner", om: "Se opp! Hva er det som lyser?", tegn: ["rom"], ferd: { "nf0-dagnatt": "KM13812" } },
     { navn: "Prøv og se", om: "Gjett først, og prøv etterpå, slik forskere gjør.", tegn: ["stoff"], ferd: { "nf0-sorter": "KM13809", "nf0-flyter": "KM13806 KM13809", "nf0-magnet": "KM13809", "nf0-varmtkaldt": "KM13809" } }
   ]

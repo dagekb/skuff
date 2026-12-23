@@ -25,7 +25,7 @@ plan("natur", 2, {
   ],
   uten: {},
   kap: [
-    { navn: "Forsker for en dag", om: "Undre deg, prøv ut, vis fram og finn opp noe", tegn: ["natur", "stoff", "fysikk"], ferd: {
+    { navn: "Forsker for en dag", om: "Undre deg, prøv ut, vis fram og finn opp noe", tegn: ["natur", "stoff", "fysikk", "dyr", "jord"], ferd: {
       "nf2-undersoke": "KM13806 KM13807",
       "nf2-presentere": "KM13807 KM13808",
       "nf2-oppfinner": "KM13808"
@@ -34,27 +34,27 @@ plan("natur", 2, {
       "nf2-stoffer": "KM13809",
       "nf2-blande": "KM13809 KM13806"
     } },
-    { navn: "Liv i utvikling", om: "Fra egg til dyr og fra frø til blomst", tegn: ["dyr", "natur"], ferd: {
+    { navn: "Liv i utvikling", om: "Fra egg til dyr og fra frø til blomst", tegn: ["dyr", "natur", "jord"], ferd: {
       "nf2-livslop": "KM13810 KM13811",
       "nf2-planteliv": "KM13810 KM13811",
       "nf2-insekter": "KM13810"
     } },
-    { navn: "Slik klarer dyrene seg", om: "Dyrene passer til stedet, vinteren og hverandre", tegn: ["dyr", "natur"], ferd: {
+    { navn: "Slik klarer dyrene seg", om: "Dyrene passer til stedet, vinteren og hverandre", tegn: ["dyr", "natur", "jord", "kropp", "bolger"], ferd: {
       "nf2-tilpasset": "KM13810",
       "nf2-overvintre": "KM13811 KM13810",
       "nf2-dyresanser": "KM13813 KM13810"
     } },
-    { navn: "Året, været og himmelen", om: "Fire og åtte årstider, været, sola og månen", tegn: ["jord", "natur", "rom"], ferd: {
+    { navn: "Året, været og himmelen", om: "Fire og åtte årstider, været, sola og månen", tegn: ["jord", "natur", "rom", "dyr"], ferd: {
       "nf2-samiskaar": "KM13811",
       "nf2-vaermaaling": "KM13812 KM13811",
       "nf2-himmelen": "KM13812"
     } },
-    { navn: "Kroppen din", om: "Sansene, bakterier og hvordan kroppen verner seg", tegn: ["kropp"], ferd: {
+    { navn: "Kroppen din", om: "Sansene, bakterier og hvordan kroppen verner seg", tegn: ["kropp", "jord", "dyr", "natur"], ferd: {
       "nf2-sansebruk": "KM13813",
       "nf2-bakterier": "KM13814",
       "nf2-forsvar": "KM13814"
     } },
-    { navn: "Ta vare på naturen", om: "Gode valg hjemme, på skolen og ute", tegn: ["stoff", "jord"], ferd: {
+    { navn: "Ta vare på naturen", om: "Gode valg hjemme, på skolen og ute", tegn: ["stoff", "jord", "dyr"], ferd: {
       "nf2-miljovalg": "KM13815",
       "nf2-sortering": "KM13815 KM13809"
     } }

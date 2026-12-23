@@ -36,7 +36,7 @@ const bio = o => {
       return k < .35 || n === 1 && k < .7 ? { type: "valg", sp: `Hvilket begrep passer til forklaringen?\n\n«${stor(pkt(x[2]))}»`, svar: x[1], feil: andre.map(y => y[1]), hint, losning: los } : { type: "valg", sp: `Hva betyr **${x[1]}**?`, svar: x[2], feil: andre.map(y => y[2]), hint, hvis: Object.fromEntries(andre.map(y => [y[2], `Det er forklaringen på «${y[1]}».`])), losning: los };
     },
     d: (r, n) => {
-      const x = r.av(nar(D, n)), [, b, d, om] = x, samme = D.filter(y => y[1] === b), andre = r.trekk(samme.filter(y => y !== x), 3), los = dom(b, d), k = r.tall(), hint = "Se på formen og hvor delen ligger. Hva er den koblet til?";
+      const x = r.av(nar(D, n)), [, b, d, om] = x, samme = D.filter((y, i, l) => y[1] === b && (y === x || y[2] !== d) && (y[2] === d || l.findIndex(z => z[1] === b && z[2] === y[2]) === i)), andre = r.trekk(samme.filter(y => y !== x), 3), los = dom(b, d), k = r.tall(), hint = "Se på formen og hvor delen ligger. Hva er den koblet til?";
       if (k < (n < 3 ? .3 : .16)) return { type: "valg", sp: "Hva heter delen med spørsmålstegn?", fig: F.bilde(b, { spor: d }), svar: dn(b, d), feil: andre.map(y => dn(b, y[2])), hint, losning: los };
       if (k < (n < 2 ? .7 : n < 3 ? .5 : .24)) return { type: "trykk", sp: `Trykk på delen som heter **${dn(b, d)}**.`, bilde: b, svar: d, blant: samme.map(y => y[2]), losning: { t: los } };
       if (k > .82) { const l = r.bland([x, ...andre]); return { type: "par", sp: "Koble tallene på tegningen til riktig del.", fig: F.bilde(b, { tall: l.map(y => y[2]) }), par: l.map((y, i) => [String(i + 1), dn(b, y[2])]), losning: l.map((y, i) => ({ t: `${i + 1}: ${dom(b, y[2])}` })) }; }
@@ -652,7 +652,7 @@ bio({
 4 # En sel dykker i 20 minutter. Hvilken tilpasning hjelper mest? # Mye myoglobin og blod som lagrer oksygen # Gjeller som åpner seg|At hjertet slår raskere|At den tar opp oksygen gjennom huden # Myoglobin i musklene binder oksygen. Pulsen går ned under dykket, og blodet styres til hjerne og hjerte.
 4 # Hvorfor kan amfibier klare seg med et hjerte der blodet blandes litt? # De bruker lite energi og får også oksygen gjennom huden # De bruker ikke oksygen|De har dobbelt så mange lunger|Blodet deres mangler hemoglobin # Behovet er lavere hos vekselvarme dyr, og blodet fra huden er alt oksygenrikt.
 5 # Et nytt dyr er 1 mm tykt, flatt og lever i oksygenrikt vann. Hva venter du å finne? # Verken gjeller eller hjerte # Fire hjertekamre|Lunger med alveoler|Et stort skjelett av bein # Når alle celler er nær overflaten, holder det med diffusjon. Flatormer lever slik.
-5 # Forskere legger oljehinne på vannet i et akvarium med vannkalver, som henter luft ved overflaten. Hva kan skje? # Åpningene til ånderørene tettes, og dyrene kveles # Gjellene tar opp oljen som næring|Dyrene blir likevarme|Vannet får mer oksygen # Slik skadet olje også mygglarver da den ble brukt som bekjempelse. I naturen rammer det mange arter.
+5 # Et utslipp gir en tynn oljehinne på et tjern. Vannkalver er insekter som henter luft ved overflaten. Hva kan skje? # Åpningene til ånderørene tettes, og dyrene kveles # Gjellene tar opp oljen som næring|Dyrene blir likevarme|Vannet får mer oksygen # Oljen trekker inn i de små åpningene. Derfor kan selv et lite utslipp ramme mange arter i tjernet.
 45 # Hvilke trekk henger sammen med å være likevarm? # Høyt matinntak|Fire rom i hjertet|Pels, fjær eller spekk # Lavt oksygenforbruk|Åpent kretsløp # Jevn og høy temperatur krever mye energi, god oksygentransport og isolasjon.`,
   P: `1 # Hvaler puster med lunger. # Hvaler puster med gjeller.
 1 # Insekter bruker ikke blodet til å frakte oksygen. # Insekter frakter oksygen med røde blodceller.
@@ -821,13 +821,13 @@ bio({
 1 # trærne rundt skygger for planten # mindre lys
 1 # larver spiser halve bladarealet # mindre areal fanger lys
 1 # temperaturen stiger til 45 °C # enzymene tar skade` }],
-  K: [[() => F.utvikling([], { enhet: "vannopptak (mL per time)", b: 390, serier: [["vind", [[0, 0], [1, 4.2], [2, 8.5], [3, 12.8], [4, 17]], "bla"], ["stille", [[0, 0], [1, 2.1], [2, 4], [3, 6.2], [4, 8.1]], "gronn"], ["mørke", [[0, 0], [1, .4], [2, .9], [3, 1.2], [4, 1.6]], "graa"]] }).replace("mL per time", "mL"), "Tre like bjørkekvister sto i målerør. Grafen viser hvor mye vann de hadde tatt opp i alt (y) etter antall timer (x).", `12 # Hvilken kvist tok opp mest vann? # Den i vind # Den i mørke|Den i stille luft|Alle like mye # Den blå linjen er høyest hele veien.
+  K: [[() => F.utvikling([], { enhet: "vannopptak i alt (mL)", b: 390, serier: [["vind", [[0, 0], [1, 4.2], [2, 8.5], [3, 12.8], [4, 17]], "bla"], ["stille", [[0, 0], [1, 2.1], [2, 4], [3, 6.2], [4, 8.1]], "gronn"], ["mørke", [[0, 0], [1, .4], [2, .9], [3, 1.2], [4, 1.6]], "graa"]] }), "Tre like bjørkekvister sto i målerør. Grafen viser hvor mye vann de hadde tatt opp i alt (y) etter antall timer (x).", `12 # Hvilken kvist tok opp mest vann? # Den i vind # Den i mørke|Den i stille luft|Alle like mye # Den blå linjen er høyest hele veien.
 23 # Omtrent hvor fort tok kvisten i vind opp vann? # 4 mL per time # 17 mL per time|2 mL per time|1 mL per time # 17 mL på 4 timer er litt over 4 mL per time.
 34 # Hvorfor er opptaket så lite i mørke? # Spalteåpningene er stort sett lukket # Vannet fryser|Kvisten er død|Fotosyntesen lager vann # Uten lys åpner ikke spalteåpningene seg, og fordampingen er liten.
 5 # Hva må være likt for at forskjellen mellom vind og stille skal være til å stole på? # Bladarealet og temperaturen # Navnet på treet kvistene ble kalt|Fargen på målerørene|Antall elever som leste av # Mer bladareal eller varmere luft gir også mer fordamping.`], [() => F.tabell([["Lys", "CO₂", "Temp.", "Bobler/min"], ["lavt", "lav", "20 °C", "8"], ["høyt", "lav", "20 °C", "12"], ["høyt", "høy", "20 °C", "35"], ["høyt", "høy", "30 °C", "48"]]), "Vasspest ble målt under fire ulike forhold.", `23 # Hvilken endring ga størst økning? # Mer CO₂ i sterkt lys # Mer lys med lite CO₂|Høyere temperatur|Ingen av dem # Fra 12 til 35 er 23 bobler mer.
 34 # Hva begrenset fotosyntesen i rad 2? # CO₂ # Lyset|Vannet|Oksygenet # Da CO₂ økte, økte farten kraftig uten at noe annet ble endret.
 5 # Hvilken måling mangler hvis vi vil vite om lys har mer å si når det er mye CO₂? # Lavt lys og høy CO₂ ved 20 °C # Høyt lys og lav CO₂ ved 30 °C|Mørke uten vasspest|Høyt lys og høy CO₂ ved 40 °C # Da kan rad 3 sammenlignes med en rad der bare lyset er ulikt.`]],
-  X: [["23", 2, r => { const a = r.av([20, 25, 40, 50, 60]), v = r.av([1.5, 2, 2.4, 3, 4, 5]), t = r.av([2, 3, 4, 5]); return regne(`En kvist tar opp ${tall(avr(v * t, 1))} mL vann på ${t} timer.\n\nHvor fort tar den opp vann?`, v, `$\\frac{${tall(avr(v * t, 1))}\\text{ mL}}{${t}\\text{ timer}} = ${tall(v)}\\text{ mL per time}$.`, { enhet: "mL/time", hint: "Del volumet på tiden." }); }],
+  X: [["23", 2, r => { const v = r.av([1.5, 2, 2.4, 3, 4, 5]), t = r.av([2, 3, 4, 5]); return regne(`En kvist tar opp ${tall(avr(v * t, 1))} mL vann på ${t} timer.\n\nHvor fort tar den opp vann?`, v, `$\\frac{${tall(avr(v * t, 1))}\\text{ mL}}{${t}\\text{ timer}} = ${tall(v)}\\text{ mL per time}$.`, { enhet: "mL/time", hint: "Del volumet på tiden." }); }],
     ["345", 2.4, r => { const c = r.hel(2, 6), n = r.hel(5, 20); return r.sjanse(.5) ? regne(`Et blad tar opp ${n} mg CO₂ per time i lys. I mørke gir det fra seg ${c} mg CO₂ per time.\n\nHvor stor er den samlede (brutto) fotosyntesen i mg CO₂ per time?`, n + c, `Celleåndingen skjer også i lys. Brutto = netto + celleånding = ${n} + ${c} = ${n + c} mg per time.`, { enhet: "mg/time", hint: "Noe av CO₂-en bladet bruker, kommer fra dets egen celleånding.", hvis: { [n - c]: "Celleåndingen skal legges til. Den skjuler en del av fotosyntesen." } }) : regne(`Brutto fotosyntese i et blad er ${n + c} mg CO₂ per time, og celleåndingen er ${c} mg per time.\n\nHva er netto opptak på ${10} timer i lys?`, 10 * n, `Netto per time: ${n + c} − ${c} = ${n} mg. På 10 timer: ${10 * n} mg.`, { enhet: "mg", hint: "Finn netto per time først." }); }],
     ["345", 2, r => { const k = r.av([12, 15, 18, 20, 24, 30]), a = r.av([.1, .2, .25, .5]); return regne(`I et synsfelt på ${tall(a)} mm² teller du ${k} spalteåpninger på undersiden av et blad.\n\nHvor mange er det per mm²?`, avr(k / a, 1), `$\\frac{${k}}{${tall(a)}} = ${tall(avr(k / a, 1))}$ per mm².`, { enhet: "per mm²", hint: "Tetthet er antall delt på areal." }); }]],
   rask: `Frakter vann # vedrør # silrør|kloroplast|kutikula
@@ -842,5 +842,234 @@ Får celler til å strekke seg # auksin # etylen|lipase|EPO
 Brutto 10, ånding 3 # netto 7 # netto 13|netto 30|netto 3
 Driver vannet opp # fordamping # tyngdekraft|hjerte|vind i rota
 Skjer hele døgnet # celleånding # fotosyntese|blomstring|pollinering`
+});
+
+/* ============================== FORMERING ============================== */
+bio({
+  id: "bi1-formering", navn: "Forplantning hos planter og dyr", ikon: "🌼", om: "Kjønnet og ukjønnet formering, blomster, hormonsyklus og fosterutvikling.", tips: "Spør: Er det én eller to foreldre, og hvor møtes kjønnscellene?",
+  forklar: () => [
+    { t: "Et jordbær kan bli til en ny plante på to måter: fra et frø, eller fra en utløper som slår rot. Det siste er **ukjønnet formering**: én forelder, og avkommet er en genetisk kopi. **Kjønnet formering** blander arv fra to foreldre.", f: spalter([["Ukjønnet", "turkis", ["én forelder", "kopier (mitose)", "raskt, trenger ingen partner"]], ["Kjønnet", "rosa", ["to kjønnsceller", "ny kombinasjon (meiose)", "gir variasjon"]]]) },
+    { t: "Hva er best? I et stabilt miljø kan kopier være en fordel, for foreldrene er alt tilpasset. Når miljøet endrer seg eller nye sykdommer kommer, er **variasjon** en forsikring: Noen tåler kanskje endringen. Mange planter gjør begge deler.", f: F.tabell([["", "Kopier", "Variasjon"], ["fart", "rask", "langsom"], ["partner", "nei", "oftest ja"], ["ny sykdom", "alle like utsatt", "noen kan klare seg"]]) },
+    { t: "Trykk på delene i blomsten. **Støvbæreren** lager pollen, og **fruktknuten** har frøemner med eggceller. Når pollenet lander på arret, er det **pollinering**. Først når hanncellen når eggcellen, er det **befruktning**.", f: F.bilde("blomst", { utforsk: true }) },
+    { t: "Pollenkornet vokser en **pollenslange** ned gjennom griffelen. Hos blomsterplanter skjer en **dobbel befruktning**: Én hanncelle smelter sammen med eggcellen og blir til kimen, og en annen gir opphav til **frøhviten**, matpakken i frøet. Frøemnet blir til frø, og fruktknuten blir til frukt.", f: F.bilde("pollinering", { navn: ["pollen", "arr", "pollenror", "froemne"] }) },
+    { t: "Hos dyr finnes to hovedløsninger. **Ytre befruktning**: Torsk gyter millioner av egg i vannet, men få overlever. **Indre befruktning**: Pattedyr, fugler og insekter fører sædcellene inn i hunnen. Da trengs færre egg, og mange dyr bruker mer energi på hvert avkom.", f: F.tabell([["Art", "Avkom per kull", "Omsorg"], ["torsk", "millioner av egg", "ingen"], ["frosk", "1000–2000 egg", "ingen"], ["kjøttmeis", "8–12 egg", "mye"], ["elg", "1–2 kalver", "svært mye"]]) },
+    { t: "Hos mennesker styres syklusen av fire hormoner. **FSH** får en eggblære til å vokse, og den lager **østrogen**, som bygger slimhinnen. En topp av **LH** utløser **eggløsning**. Restene, **det gule legemet**, lager **progesteron**, som holder slimhinnen klar. Blir ikke egget befruktet, synker hormonene, og mensen kommer.", f: F.bilde("menssyklus", { utforsk: true }) },
+    { t: "Befruktningen skjer i **egglederen**. Etter omtrent en uke fester den lille cellekulen seg i slimhinnen. **Morkaken** lar oksygen og næring gå fra mors blod til fosterets uten at blodet blandes. Hormonet **hCG** holder det gule legemet i gang, og det er dette en graviditetstest måler.", f: F.bilde("gravid", { navn: ["morkake", "snor", "vann", "foster", "livmor"] }) },
+    { t: "**Prevensjon** virker på ulike steder: Kondom hindrer sædceller i å nå egget og beskytter også mot seksuelt overførbare infeksjoner. P-piller, p-stav og hormonspiral virker med hormoner. Spør helsesykepleier om hva som passer. **Vanlig feil:** å tro at alle har syklus på 28 dager. Lengden varierer mye fra person til person. **Husk:** pollinering er ikke befruktning, og kjønnet formering gir variasjon.", f: F.flyt(["Meiose gir kjønnsceller", "Befruktning: to blir én zygote", "Mitose: cellene blir flere", "Cellene spesialiserer seg", "Et nytt individ"], { farger: ["lilla", "rosa", "oransje", "gronn", "bla"] }) }
+  ],
+  Q: `1 # Hvor lages pollen i en blomst? # I støvknappene # I arret|I fruktknuten|I kronbladene # Støvknappene sitter øverst på støvtrådene. #  # blomst
+1 # Hva kalles det når pollen lander på arret? # Pollinering # Befruktning ~ Befruktningen skjer først når hanncellen når eggcellen.|Spiring|Frøspredning # Vind, vann og dyr kan frakte pollen.
+1 # Hvor skjer befruktningen hos mennesker? # I egglederen # I eggstokken|I livmorhalsen|I morkaken # Etterpå fraktes det befruktede egget til livmoren.
+1 # Hva blir frøemnet til etter befruktningen? # Et frø # En frukt ~ Det er fruktknuten som blir til frukt.|Et kronblad|Et pollenkorn # Inni frøet ligger kimen og en matpakke.
+1 # Hvor mange foreldre trengs i ukjønnet formering? # Én # To|Tre|Ingen # Avkommet får det samme arvematerialet som forelderen.
+2 # Hva er fordelen med ukjønnet formering? # Det går raskt og krever ingen partner # Avkommet blir svært ulikt|Avkommet får dobbelt så mye DNA|Det gir alltid sterkere planter # Ulempen er at alle er like, og like utsatt for de samme sykdommene.
+2 # Hvilket hormon utløser eggløsningen? # LH # Progesteron|Insulin|ADH # En kraftig topp av LH fra hypofysen får eggblæren til å sprekke. #  # menssyklus ! losning
+2 # Hva gjør progesteron? # Holder slimhinnen i livmoren klar # Utløser fødselen|Får eggblæren til å vokse|Starter mensen # Når nivået synker, løsner slimhinnen.
+2 # Hvorfor gyter en torsk millioner av egg? # Nesten alle eggene og larvene dør # Torsken vet ikke hvor mange som trengs|Hvert egg trenger mange sædceller|Eggene skal være mat for foreldrene # Med ytre befruktning og ingen omsorg kan bare et svært høyt antall gi noen få voksne.
+2 # Hva er oppgaven til morkaken? # Å utveksle stoffer mellom mor og foster # Å blande blodet fra mor og foster|Å lage eggceller|Å beskytte fosteret mot lyd # Blodet holdes atskilt, men oksygen, næring og avfall går gjennom.
+2 # Hvilken prevensjon beskytter også mot seksuelt overførbare infeksjoner? # Kondom # P-piller|P-stav|Hormonspiral # Kondomet er en fysisk sperre. Hormonell prevensjon hindrer graviditet, men ikke smitte.
+3 # Hvorfor har blomster som bestøves av vind, sjelden store og fargerike kronblader? # De trenger ikke å lokke til seg insekter # Vinden river av alle fargene|De lager ikke pollen|De har ikke eggceller # Bjørk, hassel og gress bruker i stedet energien på svært mye pollen.
+3 # Hva er poenget med at mange planter hindrer selvbestøvning? # Avkommet får større variasjon # Planten sparer vann|Pollenet blir lettere|Frøene spirer uten vann # Noen har støvbærere og arr som modnes til ulik tid, andre avviser eget pollen.
+3 # Hvorfor holder egget hos en fugl så mye mer næring enn egget hos et menneske? # Fugleungen får ikke mat fra moren gjennom en morkake # Fugler har større kjønnsceller for å fly|Mennesker trenger ikke næring før fødselen|Fugleegget må ha plass til to unger # Plommen må rekke til hele utviklingen fram til klekking.
+3 # En graviditetstest påviser hCG. Hvorfor er hormonet nyttig for kroppen? # Det holder det gule legemet i gang, så mensen uteblir # Det får fosteret til å vokse raskere|Det utløser ny eggløsning|Det fjerner slimhinnen # Uten hCG ville progesteronet falle, og slimhinnen ville løsne.
+3 # Hvorfor må pollen fra eple lande på en epleblomst og ikke på en tulipan? # Pollen vokser bare på arr av samme eller nært beslektet art # Tulipaner har ikke arr|Eplepollen er for tungt|Tulipaner blomstrer bare om natta # Arret kjenner igjen stoffer på pollenkornet.
+4 # Alle bananplantene av sorten i butikken er kopier av hverandre. Hvilken risiko gir det? # Én sykdom kan ramme alle # Bananene blir alltid mindre|Plantene får for mye variasjon|Plantene kan ikke lenger drive fotosyntese # En soppsykdom har allerede slått ut én tidligere sort nesten helt.
+4 # P-piller med østrogen og progesteronliknende stoff hindrer oftest graviditet. Hvordan? # Lite FSH og LH gir ingen eggløsning # De ødelegger eggcellene i eggstokken|De tetter egglederne for alltid|De dreper sædcellene # Dette er negativ tilbakekobling: Hormonene i pillen får hypofysen til å sende mindre signal.
+4 # Bladlus føder kopier av seg selv om sommeren og formerer seg kjønnet om høsten. Hva er fordelen? # Rask vekst når det er mat, og variasjon før vinteren # Færre lus om sommeren|Kopiene tåler alltid mer kulde|De slipper å spise om høsten # De befruktede eggene overvintrer. Neste vår er det mange ulike varianter.
+4 # Hva skjer med humlebestøvde planter hvis humlene kommer to uker for sent etter en tidlig vår? # Færre blomster blir pollinert, og det blir færre frø # Plantene bytter til vind samme år|Frøene blir større og flere|Blomstene lager mer nektar og venter # Klimaendringer kan forskyve plante og insekt ulikt i tid.
+5 # Et eple har fem frø, men bare tre er utviklet. Hva er den beste forklaringen? # To frøemner ble ikke befruktet # To pollenkorn ble til én frukt|Eplet hadde to foreldre for lite|Fruktknuten manglet # Hvert frøemne trenger sin egen pollenslange.
+5 # Du vil finne ut om en plante trenger insekter for å lage frø. Hvilken behandling er best? # Noen blomster dekkes med finmasket nett, andre står åpne # Alle blomstene dekkes med nett|Alle plantene vannes mer|Noen planter flyttes innendørs og får lampe # Da er tilgangen på insekter den eneste viktige forskjellen. Nettet må slippe gjennom lys.
+5 # LH-toppen kommer på dag 17 i en syklus. Omtrent når kan mensen ventes hvis egget ikke befruktes? # Rundt dag 31–32 # Rundt dag 21|Rundt dag 28|Rundt dag 45 # Eggløsningen kommer omtrent et døgn etter toppen, og det er vanligvis rundt 14 dager fra eggløsning til mens.
+34 # Hva gir genetisk variasjon ved kjønnet formering? # Overkrysning|Tilfeldig fordeling av kromosomer|Tilfeldig hvilke kjønnsceller som møtes # Mitose i zygoten|Lengden på svangerskapet # Meiosen stokker genene, og befruktningen kombinerer to tilfeldige kjønnsceller.`,
+  P: `1 # Pollinering kommer før befruktning. # Pollinering og befruktning er det samme.
+1 # En plante kan formere seg uten frø. # Alle planter må ha frø for å formere seg.
+2 # Mors og fosterets blod blandes normalt ikke. # Mors og fosterets blod blandes i morkaken.
+2 # Lengden på menstruasjonssyklusen varierer fra person til person. # Alle friske mennesker har en syklus på nøyaktig 28 dager.
+3 # Ukjønnet formering bygger på mitose. # Ukjønnet formering bygger på meiose.
+4 # Kjønnet formering gir variasjon som kan være nyttig når miljøet endres. # Kjønnet formering gir alltid avkom som er bedre tilpasset enn foreldrene.`,
+  B: `1 # pollinering # pollen lander på arret # bestøvning
+1 # befruktning # to kjønnsceller smelter sammen # =
+1 # zygote # den befruktede eggcellen # =
+2 # ukjønnet formering # én forelder får avkom som er genetiske kopier # =
+2 # eggløsning # et modent egg slipper ut av eggstokken # =
+2 # fruktknute # delen av blomsten der frøemnene ligger # fruktknuten
+2 # morkake # organ der mor og foster utveksler stoffer # morkaken|placenta
+3 # pollenslange # røret som vokser fra pollenkornet ned til frøemnet # =
+3 # frøhvite # næringsvevet i frøet # endosperm
+4 # hCG # hormonet en graviditetstest måler # HCG
+4 # det gule legemet # restene av eggblæren, som lager progesteron # gule legemet|det gule legeme`,
+  D: `12 # blomst # stovknapp # stedet der pollen lages
+12 # blomst # arr # den klebrige toppen som fanger pollen
+12 # blomst # fruktknute # delen som blir til frukt
+12 # blomst # froemne # delen som blir til frø
+12 # blomst # nektar # belønningen til insektene
+2 # blomst # griffel # stilken pollenslangen vokser gjennom
+12 # livmor # eggleder # stedet der egg og sædcelle møtes
+12 # livmor # eggstokk # organet der eggcellene modnes
+123 # livmor # slimhinne # laget som bygges opp hver måned
+123 # menssyklus # losning # hendelsen som utløses av LH
+123 # menssyklus # gult # restene av eggblæren
+123 # menssyklus # slimhinne # laget som vokser og blir klart for et egg
+23 # gravid # morkake # organet der mor og foster utveksler stoffer
+23 # gravid # snor # forbindelsen med blodårer til fosteret
+23 # gravid # vann # væsken som beskytter mot støt`,
+  R: `12 # Fra blomst til plante. Sett hendelsene i rekkefølge. # pollinering|pollenslangen vokser|befruktning|frøet modnes|frøet spres|frøet spirer # Pollineringen er bare begynnelsen.
+23 # Sett hendelsene i en syklus uten graviditet i rekkefølge fra første mensdag. # Slimhinnen løsner|En eggblære vokser|Østrogen bygger opp slimhinnen|LH-toppen kommer|Egget løsner|Progesteronet øker|Hormonene synker # Når hormonene synker, begynner en ny syklus.
+34 # Sett hendelsene etter befruktningen i rekkefølge. # zygote|to celler|en klump av celler|cellekulen fester seg i slimhinnen|morkaken dannes|organene er dannet # Etter omtrent 12 uker er alle organene på plass, men de må vokse og modnes.`,
+  A: `12 # Koble delen til det den blir til eller lager. # støvknapp = lager pollen|frøemne = blir til frø|fruktknute = blir til frukt|kronblad = lokker til seg insekter|nektar = lønn til insektene
+34 # Koble hormonet til virkningen. # FSH = får en eggblære til å vokse|LH = utløser eggløsning|østrogen = bygger opp slimhinnen|progesteron = holder slimhinnen klar|hCG = holder det gule legemet i gang
+23 # Koble arten til formeringsmåten. # jordbær = utløpere og frø|potet = knoller og frø|gjær = knoppskyting|bakterie = deling i to|løk = sideløk og frø`,
+  Y: `23 # Eggcellen har [23|46|92] kromosomer, og sædcellen har [23|46|2]. Zygoten har derfor [46|23|92], og videre deler den seg med [mitose|meiose|befruktning]. # Kjønnscellene er haploide. Resten av cellene i kroppen er diploide.
+45 # I slutten av syklusen synker progesteron når [det gule legemet|hypofysen|morkaken] brytes ned. Med lite progesteron kan [FSH|insulin|ADH] øke igjen, og en ny [eggblære|livmor|sædcelle] begynner å vokse. # Tilbakekoblingen fra eggstokken bremser ikke lenger hypofysen.`,
+  S: [{ g: "123", sp: "Sorter: kjønnet eller ukjønnet formering?", k: ["Kjønnet", "Ukjønnet"], t: `0 # en løvetann lager frø etter at egg og hanncelle smelter sammen # to kjønnsceller
+0 # laksen gyter i elva # egg og sædceller møtes i vannet
+0 # en elgku får to kalver # indre befruktning
+0 # en humle fører pollen mellom to epletrær # gir befruktning og frø
+1 # en potetknoll gir ny plante # kopi av morplanten
+1 # jordbærplanten sender ut utløpere # kopi
+1 # en gjærcelle danner en knopp # kopi
+1 # en bakterie deler seg i to # kopi
+1 # en stikling av pil slår rot # kopi` }, { g: "345", sp: "Sorter trekkene: hører de til en strategi med mange og små avkom eller få og store?", k: ["Mange og små", "Få og store"], t: `0 # torsk # egg i millioner, ingen omsorg
+0 # løvetann # hundrevis av lette frø
+0 # orkidé # frø som støv
+0 # frosk # store klaser med egg
+1 # elg # én eller to kalver som følger moren
+1 # havørn # ett til tre egg og lang omsorg
+1 # nise # én unge om gangen
+1 # hassel # få, tunge nøtter med mye næring` }],
+  K: [[() => F.utvikling([], { enhet: "hormonnivå (relativt)", b: 390, serier: [["LH", [[1, 8], [7, 9], [12, 18], [14, 95], [16, 12], [21, 7], [28, 7]], "oransje"], ["progesteron", [[1, 4], [7, 4], [14, 8], [18, 45], [21, 75], [25, 40], [28, 5]], "lilla"]] }), "Grafen viser to hormoner (y) gjennom en syklus på 28 dager (x).", `12 # Hvilken dag er LH høyest? # Dag 14 # Dag 1|Dag 21|Dag 28 # Den oransje toppen er ved dag 14.
+23 # Hva skjer rett etter LH-toppen? # Egget løsner # Mensen begynner|Slimhinnen er helt borte|Fosteret fester seg # Eggløsningen kommer omtrent et døgn etter toppen.
+34 # Hvor kommer progesteronet etter dag 14 fra? # Det gule legemet # Hypofysen|Morkaken|Bukspyttkjertelen # Eggblæren blir til det gule legemet etter eggløsningen.
+5 # Hvordan ville den lilla kurven sett ut fra dag 25 hvis egget var befruktet og hadde festet seg? # Den ville holdt seg høy # Den ville falt raskere|Den ville vært null hele tiden|Den ville fulgt LH # hCG holder det gule legemet i gang.`], [() => F.tabell([["Behandling", "Blomster", "Med frukt"], ["åpen", "50", "34"], ["dekket med nett", "50", "3"], ["håndpollinert", "50", "42"]]), "Epleblomster fikk tre ulike behandlinger.", `23 # Hvor stor andel av de åpne blomstene ga frukt? # 68 % # 34 %|50 %|84 % # 34 av 50 er 68 %.
+34 # Hva er den beste konklusjonen? # Insekter er viktige for å få epler # Epler trenger aldri insekter|Nettet drepte alle blomstene|Vind er den viktigste bestøveren # Med nett ble det nesten ingen frukt, mens åpne blomster ga mange.
+5 # Hva forteller det at håndpollinerte blomster ga mest frukt? # Det kom litt for få insekter til de åpne blomstene # Insektene ødela mange blomster|Håndpollinering gir flere blomster|Nettet slapp inn insekter # Bonden kan få mer frukt ved å legge til rette for flere bier og humler.`]],
+  X: [["23", 1.7, r => { const n = r.av([40, 50, 60, 80, 120, 150, 200]), p = r.av([15, 20, 35, 45, 60, 65, 75, 85]), k = n * p / 100; return Number.isInteger(k) ? regne(`${n} frø ble sådd, og ${k} spirte.\n\nHva er spireprosenten?`, p, `$\\frac{${k}}{${n}} \\cdot 100\\,\\% = ${p}\\,\\%$.`, { enhet: "%", hint: "Del antall som spirte på antall som ble sådd." }) : regne(`Spireprosenten for ert er ${p} %. Du trenger 20 planter.\n\nHvor mange frø må du minst så? Rund opp til helt tall.`, Math.ceil(2000 / p), `$20 : ${tall(p / 100)} \\approx ${tall(avr(2000 / p, 1))}$, så du må så ${Math.ceil(2000 / p)} frø.`, { enhet: "frø", hint: "Hvor mange frø gir 20 når bare en del spirer?" }); }],
+    ["45", 2.2, r => { const e = r.av([500000, 1000000, 2000000, 5000000]), o = r.av([2, 4, 5, 10]); return regne(`En torsk gyter ${tall(e)} egg. ${o} av avkommene lever til de selv kan gyte.\n\nHvor mange overlever per million egg?`, avr(o / e * 1e6, 1), `$\\frac{${o}}{${tall(e)}} \\cdot 1\\,000\\,000 = ${tall(avr(o / e * 1e6, 1))}$ per million.`, { enhet: "per million", tol: .01, hint: "Finn andelen, og gang med en million." }); }],
+    ["34", 1.6, r => { const s = r.av([25, 26, 27, 29, 30, 31, 32, 34, 35]); return regne(`Det er vanligvis omtrent 14 dager fra eggløsning til neste mens. En person har en syklus på ${s} dager.\n\nPå omtrent hvilken syklusdag er eggløsningen?`, s - 14, `${s} − 14 = ${s - 14}. Det er tiden før eggløsningen som varierer mest. Slike beregninger er for usikre til å brukes som prevensjon.`, { hint: "Tell bakover fra neste mens.", tol: 1 }); }]]
+});
+
+/* ============================== NERVESYSTEMET ============================== */
+bio({
+  id: "bi1-nerver", navn: "Nervesystemet og sansene", ikon: "⚡", om: "Aksjonspotensial, synapser, reflekser og hvordan sanser blir til signaler.", tips: "Signalet er elektrisk langs aksonet og kjemisk over synapsen.",
+  forklar: () => [
+    { t: "Du tråkker på en byggekloss, og foten er løftet før du rekker å tenke «au». Et signal har gått fra foten til ryggmargen og tilbake på omtrent et tidels sekund. Hvordan kan en celle sende et signal så fort?", f: F.bilde("nervesystem", { navn: ["hjerne", "marg", "nerver"] }) },
+    { t: "Trykk på delene i nervecellen. **Dendrittene** tar imot, **cellekroppen** legger sammen signalene, og **aksonet** sender videre til **endeknoppene**. **Myelin** er et fettlag rundt aksonet.", f: F.bilde("nervecelle", { utforsk: true }) },
+    { t: "I hvile er innsiden av cellen omtrent **−70 mV** i forhold til utsiden. Det er mest Na⁺ utenfor og mest K⁺ inni. Natrium-kalium-pumpen holder forskjellen ved like, og litt K⁺ lekker ut. Da blir innsiden negativ, som et batteri som er ladet.", f: F.tabell([["Ion (mmol/L)", "Utenfor", "Inni"], ["Na⁺", "145", "12"], ["K⁺", "4", "140"], ["Cl⁻", "110", "10"]]) },
+    { t: "Når stimuleringen når **terskelen** på omtrent −55 mV, åpner natriumkanalene seg. Na⁺ strømmer **inn**, og innsiden blir positiv: **depolarisering**. Så åpner kaliumkanalene seg, og K⁺ strømmer **ut**: **repolarisering**. Alt er over på et par millisekunder.", f: F.bilde("aksjonspotensial", { utforsk: true }) },
+    { t: "**Alt-eller-ingenting:** Et aksjonspotensial er alltid like stort. Hvordan kjenner du da forskjell på et lett og et hardt trykk? Sterk stimulering gir **flere signaler per sekund**, og flere nerveceller blir med. Etter hvert signal er det en kort **refraktærtid** der cellen ikke kan fyre på nytt. Derfor går signalet bare én vei.", f: F.flyt(["Lett trykk: få signaler per sekund", "Middels trykk: flere signaler", "Hardt trykk: mange signaler, flere celler"], { farger: ["gul", "oransje", "rod"] }) },
+    { t: "Myelin isolerer aksonet, så signalet **hopper** mellom innsnøringene. Da kan farten bli over 100 m/s, mot rundt 1 m/s i tynne tråder uten myelin. Ved **multippel sklerose (MS)** angriper immunforsvaret myelinet, og signalene går saktere eller stopper.", f: F.bilde("nervecelle", { navn: ["myelin", "innsnoring", "akson", "ende"] }) },
+    { t: "Mellom to nerveceller er det en spalte, **synapsen**. Signalet åpner kalsiumkanaler i endeknoppen, blærer tømmer **signalstoff** ut, og stoffet fester seg til **reseptorer** på neste celle. Noen synapser **fremmer** og andre **hemmer**. Cellen legger alt sammen før den svarer.", f: F.bilde("synapse", { navn: ["sekker", "stoff", "pumpe", "mottakere"] }) },
+    { t: "En **refleks** går via ryggmargen uten å vente på hjernen. Trykk og følg buen. Det **autonome** nervesystemet styrer det du ikke tenker på: **sympatikus** gjør kroppen klar til innsats, **parasympatikus** til hvile og fordøyelse.", f: F.bilde("refleks", { utforsk: true }) },
+    { t: "Alle sanser gjør det samme: En **sansecelle** gjør lys, lyd, trykk eller stoffer om til elektriske signaler. **Vanlig feil:** å tro at øyet «ser». Øyet sender bare signaler. Bildet blir til i hjernen. **Husk:** Na⁺ inn, K⁺ ut, og kjemi over spalten.", f: F.bilde("oye", { navn: ["hornhinne", "linse", "netthinne", "nerve"] }) }
+  ],
+  Q: `1 # Hvilken del av nervecellen fører signalet bort fra cellekroppen? # Aksonet # Dendritten ~ Dendrittene fører signaler inn til cellekroppen.|Kjernen|Reseptoren # Aksonet ender i endeknopper. #  # nervecelle
+1 # Hva heter stedet der en nervecelle møter neste celle? # Synapsen # Aksonet|Myelinet|Cellekjernen # Der går signalet over som kjemiske stoffer.
+1 # Hva består sentralnervesystemet av? # Hjernen og ryggmargen # Hjernen og hjertet|Alle nervene i armer og bein|Ryggmargen og musklene # Nervene utenfor er det perifere nervesystemet.
+1 # Hva er myelin? # Et isolerende fettlag rundt aksonet # Et signalstoff|Et hormon fra hjernen|En muskel rundt nerven # Det gjør at signalet går mye fortere.
+1 # Hvor kobles en enkel refleks om? # I ryggmargen # I lillehjernen|I hjertet|I musklene # Derfor reagerer du før du kjenner smerten. #  # refleks
+2 # Hva skjer først i et aksjonspotensial? # Na⁺ strømmer inn # K⁺ strømmer ut|Cl⁻ strømmer inn|Na⁺ pumpes ut # Natriumkanalene åpnes når terskelen er nådd. Innsiden blir positiv.
+2 # Omtrent hvor stor er hvilespenningen i en nervecelle? # −70 mV # +70 mV|−55 mV ~ −55 mV er omtrent terskelen.|0 mV # Innsiden er negativ i forhold til utsiden.
+2 # Hvordan går signalet over synapsen? # Som kjemiske signalstoffer # Som en elektrisk gnist|Som natriumioner i blodet|Som hormoner i blodet # Signalstoffet diffunderer over spalten og fester seg til reseptorer.
+2 # Hva får blærene i endeknoppen til å tømme seg? # Kalsiumioner strømmer inn # Kaliumioner strømmer inn|Myelinet løser seg opp|Reseptorene åpner seg # Aksjonspotensialet åpner kalsiumkanaler i endeknoppen.
+2 # Hva gjør sympatikus når du blir skremt? # Øker pulsen og utvider pupillene # Senker pulsen og øker fordøyelsen|Gjør deg søvnig|Stopper all pusting # Kroppen gjøres klar til kamp eller flukt. Fordøyelsen må vente.
+2 # Hvilke sanseceller i øyet virker best i svakt lys? # Staver # Tapper|Dendritter|Hårceller # Stavene ser ikke farger. Derfor er alt grått i skumringen.
+3 # Hvordan merker hjernen at et trykk er hardt og ikke lett? # Flere signaler per sekund kommer fra flere celler # Hvert signal er høyere i mV|Signalet går fortere i aksonet|Signalet har en annen farge # Aksjonspotensialet er alltid like stort. Styrken ligger i frekvensen og antall celler.
+3 # Hvorfor går signalet bare én vei gjennom en synapse? # Signalstoffet er bare på den ene siden, reseptorene på den andre # Spalten er for bred på den ene siden|Myelinet skyver signalet|Natrium kan bare bevege seg nedover # Aksonet kunne i prinsippet lede begge veier, men synapsen er en enveisport.
+3 # Hvorfor er signalet raskere i nervetråder med myelin? # Det hopper fra innsnøring til innsnøring # Myelin lager egne signaler|Myelin gjør aksonet kortere|Myelin inneholder mer natrium # Ionekanalene ligger i innsnøringene, så færre steder må depolariseres.
+3 # Hva er refraktærtiden? # En kort tid da cellen ikke kan fyre et nytt signal # Tiden signalet bruker over synapsen|Tiden det tar å lage myelin|Tiden før hjernen sovner # Natriumkanalene må tilbake til utgangsstillingen. Det hindrer også signalet i å gå bakover.
+3 # Hvorfor blir du vant til lukten i et rom? # Sansecellene sender færre signaler når stimuleringen er jevn # Luktstoffene er brukt opp|Nesen tettes av luktene|Hjernen lager en motlukt # Det kalles adaptasjon. Sansene er best til å merke endringer.
+4 # Et stoff blokkerer natriumkanalene i smertenerver. Hva blir virkningen? # Området blir bedøvet # Smerten øker kraftig|Musklene blir sterkere|Nervecellen dør med en gang # Uten Na⁺ inn blir det ikke noe aksjonspotensial. Slik virker lokalbedøvelsen hos tannlegen.
+4 # Et stoff hindrer nedbrytingen av acetylkolin i synapsen til en muskel. Hva skjer? # Muskelen får signal hele tiden og kan låse seg # Muskelen får aldri signal|Muskelen vokser raskt|Nerven lager mer myelin # Noen insektmidler virker slik. Derfor er de farlige også for mennesker.
+4 # En pasient med MS får doble bilder og nummenhet som kommer og går. Hva er forklaringen? # Myelinet er skadet flere steder # Alle nervecellene er døde|Synapsene er vokst sammen|Hjernen har fått for mye myelin # Hvor symptomene kommer, avhenger av hvilke nerver som er rammet.
+4 # Hvorfor får du tørr munn når du er svært nervøs? # Sympatikus bremser fordøyelsen og spyttet # Du puster ut alt vannet|Munnen har ingen nerver|Parasympatikus øker spyttet # Parasympatikus, som er aktiv i ro, gir mer spytt og fordøyelse.
+4 # En nervecelle får to fremmende og tre like sterke hemmende signaler samtidig. Hva skjer trolig? # Den fyrer ikke # Den fyrer to ganger|Den fyrer med halv styrke|Den fyrer bakover # Summen når ikke terskelen. Og et signal med halv styrke finnes ikke.
+5 # Forskere øker K⁺ utenfor en nervecelle, så mindre K⁺ lekker ut. Hva skjer med hvilespenningen? # Den blir mindre negativ # Den blir mer negativ|Den er uendret|Den blir like stor som terskelen uansett mengde # Når mindre positiv ladning lekker ut, blir forskjellen mindre. Cellen kommer nærmere terskelen.
+5 # Reaksjonstiden på lyd er ofte litt kortere enn på lys. Hvilken forklaring er mulig? # Øyet bruker lengre tid på å gjøre lys om til signaler # Lyd går fortere enn lys|Øyet har ikke nerver|Hjernen sover når det er lyst # Lyset går mye fortere enn lyden, men de kjemiske trinnene i netthinnen tar tid.
+35 # Hva kan påvirke hvor fort et nervesignal går? # Tykkelsen på aksonet|Myelin|Temperaturen # Styrken på stimuleringen|Lengden på dendrittene alene # Tykke aksoner med myelin er raskest, og kulde bremser. Styrken endrer bare antall signaler.`,
+  P: `1 # Nervesignalet er elektrisk langs aksonet. # Nervesignalet er kjemisk hele veien.
+1 # En refleks kan skje før hjernen har fått beskjed. # Alle reflekser må først godkjennes av hjernen.
+2 # Et aksjonspotensial er alltid omtrent like stort i samme celle. # Et sterkere trykk gir et større aksjonspotensial.
+2 # Nerver kan sende flere hundre signaler per sekund. # En nerve kan bare sende ett signal per sekund.
+3 # Noen signalstoffer hemmer neste celle. # Alle signalstoffer får neste celle til å fyre.
+4 # Natrium-kalium-pumpen trenger ATP. # Natrium-kalium-pumpen virker uten energi.`,
+  B: `1 # akson # nervetråden som fører signalet videre # aksonet
+1 # dendritt # korte greiner som tar imot signaler # dendritter
+1 # synapse # stedet der signalet går fra én nervecelle til neste # =
+2 # refleks # rask reaksjon som ikke må innom hjernen først # =
+2 # signalstoff # stoff som frakter signalet over synapsen # nevrotransmitter|transmittersubstans
+2 # terskel # spenningen som må nås før signalet går # terskelverdi
+3 # depolarisering # innsiden av cellen blir mindre negativ # =
+3 # refraktærtid # kort pause før cellen kan fyre på nytt # refraktærperiode
+3 # sympatikus # den delen av nervesystemet som gjør kroppen klar til innsats # det sympatiske nervesystemet
+3 # parasympatikus # den delen av nervesystemet som fremmer hvile og fordøyelse # det parasympatiske nervesystemet
+4 # repolarisering # kalium strømmer ut, og innsiden blir negativ igjen # =`,
+  D: `12 # nervecelle # dendritt # delen som tar imot signaler
+12 # nervecelle # akson # delen som fører signalet videre
+12 # nervecelle # myelin # det isolerende fettlaget
+12 # nervecelle # ende # stedet der signalstoffet slippes ut
+123 # nervecelle # innsnoring # punktene signalet hopper mellom
+2 # nervecelle # kropp # delen som legger sammen signalene
+123 # synapse # sekker # blærene med signalstoff
+123 # synapse # mottakere # proteinene signalstoffet fester seg til
+23 # synapse # pumpe # proteinet som henter signalstoffet tilbake
+23 # synapse # stoff # molekylene på vei over spalten
+123 # aksjonspotensial # hvile # delen av kurven der ingenting skjer
+234 # aksjonspotensial # opp # delen der natrium strømmer inn
+234 # aksjonspotensial # ned # delen der kalium strømmer ut
+234 # aksjonspotensial # terskel # grensen som må nås
+12 # refleks # sansenerve # nerven som fører signalet inn
+12 # refleks # beveg # nerven som fører beskjeden ut
+123 # refleks # bryter # cellen som kobler de to nervene sammen
+12 # oye # netthinne # laget med sanseceller
+12 # oye # linse # delen som bryter lyset mest nøyaktig
+123 # oye # gulflekk # punktet der du ser skarpest`,
+  R: `12 # Sett delene av en refleks i rekkefølge. # sansecelle i huden|sansenerve|bryternerve i ryggmargen|bevegelsesnerve|muskel # Hjernen får beskjed på siden, litt senere.
+23 # Sett hendelsene i et aksjonspotensial i rekkefølge. # Stimuleringen når terskelen|Natriumkanalene åpnes|Innsiden blir positiv|Kaliumkanalene åpnes|Innsiden blir negativ igjen|Kort pause # Natrium inn, så kalium ut.
+34 # Sett hendelsene i synapsen i rekkefølge. # Aksjonspotensialet når endeknoppen|Kalsium strømmer inn|Blærene smelter sammen med membranen|Signalstoffet diffunderer over spalten|Reseptorene åpner ionekanaler|Signalstoffet fjernes # Fjernes ikke stoffet, fortsetter signalet.
+2 # Følg lyset gjennom øyet. # hornhinnen|pupillen|linsen|glasslegemet|netthinnen # Hornhinnen bryter lyset mest, linsen stiller skarpt.`,
+  A: `12 # Koble delen til oppgaven. # dendritt = tar imot signaler|akson = sender signalet videre|myelin = isolerer|endeknopp = slipper ut signalstoff|cellekropp = legger sammen signaler
+34 # Koble hendelsen til det som skjer med ionene. # hvile = pumpen holder forskjellen ved like|depolarisering = Na⁺ strømmer inn|repolarisering = K⁺ strømmer ut|frigjøring av signalstoff = Ca²⁺ strømmer inn i endeknoppen
+23 # Koble sansecellen til det den reagerer på. # tapper = farger|staver = svakt lys|hårceller i sneglehuset = lyd|hårceller i buegangene = hodebevegelser|smaksceller = stoffer løst i spytt`,
+  Y: `23 # I hvile er innsiden av nervecellen [negativ|positiv|nøytral]. Når terskelen nås, strømmer [Na⁺|K⁺|Cl⁻] inn, og etterpå strømmer [K⁺|Na⁺|Ca²⁺] ut. # Rekkefølgen er natrium inn, kalium ut.
+45 # Et stoff som blokkerer reseptorene på neste celle, gjør at signalet [svekkes|forsterkes|snur]. Et stoff som hindrer at signalstoffet hentes tilbake, gjør at virkningen [varer lenger|blir kortere|forsvinner]. # Mange legemidler virker på en av disse to måtene.`,
+  S: [{ g: "123", sp: "Sorter: sympatikus eller parasympatikus?", k: ["Sympatikus", "Parasympatikus"], t: `0 # pulsen øker # klar til innsats
+0 # pupillene utvider seg # mer lys inn
+0 # mer blod til musklene # klar til kamp eller flukt
+0 # bronkiene utvider seg # mer luft
+1 # pulsen synker # hvile
+1 # mer spytt # fordøyelse
+1 # tarmene arbeider mer # fordøyelse
+1 # pupillene trekker seg sammen # hvile` }, { g: "345", sp: "Sorter: gjør dette signalet mellom to nerveceller sterkere eller svakere?", k: ["Sterkere eller lengre", "Svakere eller kortere"], t: `0 # pumpene som henter tilbake signalstoffet, blir tette # stoffet blir i spalten
+0 # flere reseptorer på mottakercellen # flere steder å feste seg
+0 # enzymet som bryter ned signalstoffet, hemmes # stoffet blir værende
+0 # et stoff ligner signalstoffet og åpner reseptoren # det etterligner signalet
+1 # et stoff setter seg i reseptoren uten å åpne den # plassen er opptatt
+1 # kalsiumkanalene i endeknoppen er stengt # blærene tømmer seg ikke
+1 # et hemmende signal kommer samtidig # summen blir lavere
+1 # det lages lite signalstoff # færre molekyler` }],
+  K: [[() => F.utvikling([], { enhet: "membranspenning (mV)", b: 390, fraNull: false, serier: [["spenning", [[0, -70], [1, -70], [1.3, -55], [1.8, 35], [2.6, -60], [3, -78], [4, -71], [5, -70]], "bla"]] }), "Grafen viser spenningen over membranen (y) i millisekunder (x).", `23 # Hva skjer mellom 1,3 og 1,8 ms? # Na⁺ strømmer inn # K⁺ strømmer ut|Pumpen stopper|Signalstoff frigjøres # Spenningen stiger bratt fra terskelen.
+23 # Hva er den høyeste spenningen? # Omtrent +35 mV # Omtrent −55 mV|Omtrent 0 mV|Omtrent +70 mV # Les av toppen.
+34 # Hvor mye endrer spenningen seg fra hvile til toppen? # Omtrent 105 mV # Omtrent 35 mV|Omtrent 70 mV|Omtrent 15 mV # Fra −70 til +35 er 105 mV.
+5 # Et stoff gjør at kaliumkanalene åpnes senere. Hvordan endres kurven? # Toppen blir bredere # Toppen forsvinner|Terskelen flyttes til +35 mV|Kurven snur opp ned # Uten K⁺ ut tar det lengre tid før spenningen faller igjen.`], [() => F.tabell([["Tråd", "Diameter", "Myelin", "Fart"], ["A", "20 µm", "ja", "120 m/s"], ["B", "5 µm", "ja", "30 m/s"], ["C", "1 µm", "nei", "1 m/s"]]), "Tabellen viser omtrentlige tall for tre typer nervetråder hos mennesker.", `23 # Hvor lang tid bruker signalet i tråd C på 1 meter? # 1 sekund # 0,01 sekund|0,1 sekund|10 sekunder # 1 m delt på 1 m/s er 1 s.
+34 # Du slår tåa. Først kommer en skarp smerte, så en verkende. Hva er en mulig forklaring? # To typer tråder med ulik fart # Tåa blir slått to ganger|Hjernen sender signalet tilbake|Smerten går først gjennom blodet # Raske, myeliniserte tråder kommer først, og langsomme uten myelin etterpå.
+5 # Kan tabellen alene vise at myelin er årsaken til at A er raskere enn C? # Nei, diameteren er også ulik # Ja, for A har myelin|Ja, for C er kortest|Nei, for farten er feil målt # To ting er endret samtidig. Sammenlign tråder med lik diameter.`], [() => F.tabell([["Elev", "Fall 1", "Fall 2", "Fall 3", "Fall 4"], ["A", "18 cm", "15 cm", "14 cm", "13 cm"], ["B", "21 cm", "20 cm", "19 cm", "20 cm"]]), "To elever griper en linjal som slippes. Tabellen viser hvor langt linjalen falt.", `23 # Hva er gjennomsnittet for elev A? # 15 cm # 14 cm|16 cm|60 cm # (18 + 15 + 14 + 13) : 4 = 60 : 4 = 15.
+34 # Hva kan forklare at A faller mindre for hver gang? # Øving gir raskere reaksjon # Linjalen blir lettere|Tyngdekraften avtar|Signalet slutter å gå gjennom synapser # Eleven forventer slippet og er mer klar.
+5 # Er dette en refleks? # Nei, signalet går innom hjernen # Ja, for det går fort|Ja, for den styres av ryggmargen|Nei, for det er ingen muskler med # Eleven må se linjalen falle og velge å gripe. Det er en viljestyrt reaksjon.`]],
+  X: [["234", 2.2, r => { const v = r.av([1, 2, 20, 30, 50, 60, 80, 100, 120]), s = r.av([.5, .6, .8, 1, 1.2, 1.5]), ms = avr(s / v * 1000, 1); return regne(`Et nervesignal går ${tall(s)} meter med farten ${v} m/s.\n\nHvor mange millisekunder tar det? Rund av til én desimal.`, ms, [{ t: `$t = \\frac{s}{v} = \\frac{${tall(s)}\\text{ m}}{${v}\\text{ m/s}} = ${tall(avr(s / v, 4))}\\text{ s}$.` }, { t: `Det er ${tall(ms)} ms.` }], { enhet: "ms", tol: .06, hint: "Tid er strekning delt på fart. Ett sekund er 1000 ms." }); }],
+    ["345", 2, r => { const d = r.av([10, 12, 15, 18, 20, 22, 25]), t = Math.sqrt(2 * d / 100 / 9.81); return regne(`En linjal faller ${d} cm før du griper den. Falltiden er gitt ved $t = \\sqrt{\\frac{2s}{g}}$, der $g = 9{,}81\\text{ m/s}^2$ og $s$ er i meter.\n\nHva er reaksjonstiden i sekunder? Rund av til to desimaler.`, avr(t, 2), [{ t: `$s = ${tall(d / 100)}\\text{ m}$.` }, { t: `$t = \\sqrt{\\frac{2 \\cdot ${tall(d / 100)}}{9{,}81}} \\approx ${tall(avr(t, 2))}\\text{ s}$.` }], { enhet: "s", tol: .006, hint: "Gjør om centimeter til meter først." }); }],
+    ["45", 1.6, r => { const n = r.av([2, 3, 4, 5]), h = r.av([1, 2]), m = r.av([4, 5, 6]), v = -70 + n * m - h * m; return regne(`En nervecelle har hvilespenning −70 mV. Den får ${n} fremmende signaler på +${m} mV og ${h} hemmende ${h > 1 ? "signaler" : "signal"} på −${m} mV samtidig.\n\nHvilken spenning får cellekroppen? Regn med at signalene legges sammen.`, v, [{ t: `$-70 + ${n} \\cdot ${m} - ${h} \\cdot ${m} = ${v}$ mV.` }, { t: v >= -55 ? "Terskelen på −55 mV er nådd, så cellen fyrer." : "Terskelen på −55 mV er ikke nådd, så cellen fyrer ikke." }], { enhet: "mV", hint: "Fremmende signaler gjør spenningen mindre negativ." }); }]],
+  rask: `Tar imot signaler # dendritt # akson|myelin|endeknopp
+Sender signalet videre # akson # dendritt|kjerne|reseptor
+Fettlag rundt akson # myelin # kitin|kutikula|kollagen
+Hvilespenning # −70 mV # +35 mV|−55 mV|0 mV
+Terskel # −55 mV # −70 mV|+35 mV|−90 mV
+Først inn # Na⁺ # K⁺|Cl⁻|H⁺
+Så ut # K⁺ # Na⁺|Ca²⁺|O₂
+Over synapsen # signalstoff # strøm|hormon|lys
+Fyrer blærene # Ca²⁺ # K⁺|Cl⁻|Fe²⁺
+Klar til innsats # sympatikus # parasympatikus|lillehjernen|lymfen
+Ser farger # tapper # staver|hårceller|linsen
+Ser i mørket # staver # tapper|hornhinnen|iris
+Balanse # buegangene # sneglehuset|trommehinnen|linsen`
 });
 }

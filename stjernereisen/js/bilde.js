@@ -53,10 +53,11 @@ function navneplass(B, k) { const [navn, , m] = B.deler[k]; const l = navn.split
      spor: "linse"                     et spørsmålstegn på delen
      lys: ["linse", …]                 fremhever delene og demper resten
      utforsk: true                     eleven kan trykke på delene og lese hva de er
+     utforsk: { linse: "kort tekst", iris: ["navn", "kort tekst"] }   bare disse delene, med egne tekster (når de vanlige er for vanskelige for trinnet)
      anim: false                       ingen bevegelse      utsnitt: [x, y, b, h]      maks: bredde i piksler      alt: tekst for skjermlesere
      Alt annet sendes videre til tegningen (o). */
 F.bilde = (id, o = {}) => {
-  const B = BILDER[id]; if (!B) throw new Error("Ukjent bilde: " + id); const alle = Object.keys(B.deler), ukjent = [].concat(o.navn === true ? [] : o.navn || [], o.tall || [], o.spor || [], o.lys || []).filter(k => !B.deler[k]); if (ukjent.length) throw new Error(`Bildet ${id} har ikke delen ${ukjent}`);
+  const B = BILDER[id]; if (!B) throw new Error("Ukjent bilde: " + id); const alle = Object.keys(B.deler), ukjent = [].concat(o.navn === true ? [] : o.navn || [], o.tall || [], o.spor || [], o.lys || [], o.utforsk && o.utforsk !== true ? Object.keys(o.utforsk) : []).filter(k => !B.deler[k]); if (ukjent.length) throw new Error(`Bildet ${id} har ikke delen ${ukjent}`);
   const h = bildeHjelp(id.length * 7 + id.charCodeAt(0)); h.anim = o.anim !== false && !(typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion:reduce)").matches);
   let s = B.tegn(h, o); const [vx, vy, vb, vh] = o.utsnitt || [0, 0, B.b, B.h], natt = B.bunn === "natt", f = natt ? "#fff" : "#1d1a2f", halo = natt ? "#1b1c48" : "#ffffff";
   if (B.bunn) s = `<rect width="${B.b}" height="${B.h}" fill="${h.lin(BUNN[B.bunn])}"/>` + s;
@@ -67,7 +68,7 @@ F.bilde = (id, o = {}) => {
   const merke = (k, t, farge) => { const p = B.deler[k][1]; return `<g class="${t === "?" ? "b-spor" : ""}" style="transform-origin:${p[0]}px ${p[1]}px"><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="${farge}" stroke="#1d1a2f" stroke-width="2.4"/><text x="${p[0]}" y="${p[1] + 5.6}" text-anchor="middle" font-size="16" font-weight="800" fill="#1d1a2f">${t}</text></g>`; };
   (o.tall || []).forEach((k, i) => { s += merke(k, i + 1, "#fff"); }); if (o.spor) s += merke(o.spor, "?", "#ffd23f");
   const svg = `<svg viewBox="${rd(vx)} ${rd(vy)} ${rd(vb)} ${rd(vh)}" class="fig fbilde${B.bunn ? " flate" : ""}${lys ? " dempet" : ""}" style="max-width:${o.maks || Math.round(vb * 1.35)}px" role="img" aria-label="${escT(o.alt || (o.spor ? "Tegning med et spørsmålstegn på én del" : B.navn))}"><defs>${h.defs.join("")}</defs>${s}</svg>`;
-  return o.utforsk ? `<div class="utf" data-bilde="${id}">${svg}<p class="utf-t" aria-live="polite">Trykk på delene for å lese hva de er.</p></div>` : svg;
+  return o.utforsk ? `<div class="utf" data-bilde="${id}"${o.utforsk === true ? "" : ` data-tekst="${escT(JSON.stringify(o.utforsk))}"`}>${svg}<p class="utf-t" aria-live="polite">Trykk på delene for å lese hva de er.</p></div>` : svg;
 };
 // Delen under fingeren, ellers den nærmeste innen en fingerbredde. blant: nøklene som kan velges
 function finnDel(svg, x, y, blant) {
@@ -77,8 +78,8 @@ function finnDel(svg, x, y, blant) {
 }
 if (typeof document !== "undefined") document.addEventListener("click", e => {
   const u = e.target.closest && e.target.closest(".utf"); if (!u) return; const B = BILDER[u.dataset.bilde], svg = u.querySelector("svg"), t = u.querySelector(".utf-t"); if (!B || !svg.contains(e.target)) return;
-  const k = finnDel(svg, e.clientX, e.clientY, Object.keys(B.deler)); svg.classList.toggle("dempet", !!k); svg.querySelectorAll("[data-d]").forEach(g => g.classList.toggle("pa", g.dataset.d === k || !!k && (B.deler[k][4] || []).includes(g.dataset.d)));
-  if (!k) { t.textContent = "Trykk på delene for å lese hva de er."; return; } const [navn, , , om] = B.deler[k]; t.innerHTML = `<b>${escT(navn.replace(/-?\n/g, m => m[0] === "-" ? "" : " "))}</b>${om ? ": " + escT(om) : ""}`; if (typeof PLING !== "undefined") PLING.trykk(); if (window.STEMME && STEMME.paa() && typeof SI === "function") SI(t.textContent);
+  const egne = u.dataset.tekst ? JSON.parse(u.dataset.tekst) : null, k = finnDel(svg, e.clientX, e.clientY, Object.keys(egne || B.deler)); svg.classList.toggle("dempet", !!k); svg.querySelectorAll("[data-d]").forEach(g => g.classList.toggle("pa", g.dataset.d === k || !!k && (B.deler[k][4] || []).includes(g.dataset.d)));
+  if (!k) { t.textContent = "Trykk på delene for å lese hva de er."; return; } const x = egne && egne[k], navn = Array.isArray(x) ? x[0] : B.deler[k][0], om = Array.isArray(x) ? x[1] : x || B.deler[k][3]; t.innerHTML = `<b>${escT(navn.replace(/-?\n/g, m => m[0] === "-" ? "" : " "))}</b>${om ? ": " + escT(om) : ""}`; if (typeof PLING !== "undefined") PLING.trykk(); if (window.STEMME && STEMME.paa() && typeof SI === "function") SI(t.textContent);
 });
 // Feil i et bilde (brukes av tegn-test.js): deler som ikke er tegnet, navn utenfor bildet og navn oppå hverandre
 function sjekkBilde(id) {

@@ -20,8 +20,8 @@ plan("natur", 1, {
     "Sortere søppel og ta vare på naturen."
   ],
   ikke: [
-    ["De åtte samiske årstidene.", 2],
-    ["Bakterier, virus og vaksiner.", 2],
+    ["Navnene på de åtte samiske årstidene.", 2],
+    ["Mer om bakterier, virus og vaksiner.", 2],
     ["Blande stoffer og se hva som skjer.", 2],
     ["Hvordan en larve blir til en sommerfugl.", 2],
     ["Hvordan planter vokser fra frø.", 2],
@@ -37,6 +37,16 @@ plan("natur", 1, {
     { navn: "Ute i naturen", om: "Lur på ting, og finn dyr, planter og spor.", tegn: ["dyr", "natur"], ferd: {
       "nf1-undre": "KM13806 KM13807",
       "nf1-naeromraadet": "KM13810",
-      "nf1-spor": "KM13810" } }
+      "nf1-spor": "KM13810" } },
+    { navn: "Ting og stoffer", om: "Kjenn, prøv og sorter.", tegn: ["dyr", "natur", "stoff"], ferd: {
+      "nf1-egenskaper": "KM13809",
+      "nf1-sortere": "KM13809" } },
+    { navn: "Året, været og himmelen", om: "Følg med på alt som forandrer seg.", tegn: ["dyr", "natur", "jord", "rom"], ferd: {
+      "nf1-arstider": "KM13811",
+      "nf1-vaer": "KM13807 KM13812",
+      "nf1-solmaane": "KM13812" } },
+    { navn: "Finne opp og ta vare på", om: "Få gode ideer, og vær snill mot naturen.", tegn: ["dyr", "natur", "stoff", "jord", "fysikk"], ferd: {
+      "nf1-oppfinnelser": "KM13808",
+      "nf1-miljo": "KM13815" } }
   ]
 });
