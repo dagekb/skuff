@@ -59,7 +59,7 @@ På reisen brukte noaiden ei **tromme** med skinn av rein. På skinnet var det m
 ### Mannen som måtte forklare seg
 I desember 1691 tok myndighetene ei tromme fra en gammel same ved Varangerfjorden. Han het **Anders Poulsen**, på samisk Poala-Ánde. I februar 1692 sto han for retten i Vadsø, anklaget for trolldom. Dommerne ba ham vise hva han gjorde. Han slo på tromma og forklarte tegn etter tegn. Moren hans hadde lært ham det, sa han.
 
-Dommerne klarte ikke å bestemme seg og sendte saken til København. Dagen etter, mens han sov, ble Anders Poulsen drept av en annen mann. Det kom aldri noen dom.
+Dommerne klarte ikke å bestemme seg og sendte saken til København. Dagen etter ble Anders Poulsen drept av en annen mann. Det kom aldri noen dom.
 
 Tromma ble sendt til Danmark. Der ble den i nesten tre hundre år.
 
@@ -90,13 +90,13 @@ I 1997 sa Kirkemøtet, som er øverst i Den norske kirke, at kirken hadde gjort 
 Samer i dag har ulik tro. Mange hører til Den norske kirke, der man kan høre preken på samisk og ofte joik. Noen er læstadianere, og noen er ikke religiøse. Noen få bruker den gamle religionen på nye måter. «Jeg tror ikke på Horagállis», sier Elle Máret. «Men jeg har aldri tatt med meg en stein hjem.»`,
     { regel: "En unnskyldning fra et land har flere deler. Man må si hva som skjedde, si at det var galt og gjøre noe for å rette det opp.", navn: "Når et land sier unnskyld" },
     { snakk: "a) Hva er forskjellen på å få *låne* tromma og å få *eie* den?\n\nb) Må noen som lever i dag, si unnskyld for noe som skjedde lenge før de ble født? Finn grunner både for og mot.\n\nc) Hva kan rette opp urett når de som opplevde den, er døde?" },
-    { tenk: "I leseteksten får Elle Máret låne noe som er tatt. Hvorfor sa damen på museet «Det spør vi også om»?", svar: "Fordi hun var enig i at det var urettferdig. Museet ønsket også å eie tromma, som var tatt fra en same uten lov." }
+    { tenk: "I leseteksten får Elle Máret låne noe som er tatt. Hvorfor sa damen på museet «Det spør vi også om»?", svar: "Fordi hun var enig i at det var urettferdig. Museet ønsket også å eie tromma, som var tatt fra en same mot hans vilje." }
   ], oppg: [
     { grad: 1, sp: "Hvem var det?\na) Han forklarte tegnene på tromma i retten i Vadsø.\nb) Han ledet misjonen fra Trondheim.\nc) Han var prest og talte på samisk og finsk.", svar: "a) Anders Poulsen b) Thomas von Westen c) Lars Levi Læstadius" },
     { grad: 2, sp: "Tromma ble tatt i 1691 og ble samisk eiendom igjen i 2022. Hvor mange år gikk det?", svar: "331 år" },
     { grad: 3, sp: "Hva er fornorsking? Forklar det med et eksempel fra skolen.", linjer: 3, svar: "Fornorsking var at staten ville gjøre samer og kvener norske. For eksempel var det mange steder forbudt å snakke samisk på skolen, også i friminuttene." },
     { grad: 4, sp: "Hvorfor ble læstadianismen viktig for mange samer og kvener, enda den var kristen, og enda kristne hadde brent trommene?", linjer: 4, svar: "Eksempel: Læstadius var selv av samisk slekt og talte på språk de forsto. Der ble språket deres godtatt i en tid da skolen og staten ville ha det bort. Mange var også blitt kristne og trodde på det." },
-    { grad: 5, sp: "Et museum i utlandet har en samisk ting fra 1700-tallet. Museet sier: «Vi har tatt godt vare på den i 300 år.» Skriv et kort brev der du svarer.", linjer: 7, svar: "Eksempel: Kjære museum. Takk for at dere har tatt vare på den. Uten dere kunne den vært ødelagt. Men den ble tatt fra noen som ikke fikk si nei. For samene er den en del av historien deres. Kan dere gi den tilbake og heller få låne den til en utstilling?" }
+    { grad: 5, sp: "Et museum i utlandet har en samisk ting fra 1700-tallet. Museet sier: «Vi har tatt godt vare på den i 300 år.» Skriv et kort brev der du svarer.", linjer: 7, svar: "Eksempel: Kjære museum. Takk for at dere har tatt vare på den. Uten dere kunne den vært ødelagt. Men den ble tatt fra noen som ikke fikk si nei. For samene er den en del av historien deres. Kan dere gi den tilbake og heller få låne den til en utstilling? Du kan også foreslå noe annet, for eksempel at museet og samene bestemmer over den sammen." }
   ] }
 ], sam: [
   "Samene er et urfolk. Sápmi går gjennom fire land.",

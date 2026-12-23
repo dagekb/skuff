@@ -16,7 +16,7 @@ const kap = { navn: "Løk til to hundre", f: hage({ tid: "april", vis: [2] }), i
 
 «Ja», sa Eskil.
 
-Det var søndag 19. april, og han hadde blitt med henne og faren til **gurdwaraen**, der sikhene i Lindhavn møtes. Løken fra parsell 2 rekker aldri, så de hadde kjøpt fem sekker i tillegg. På kjøkkenet sto det ti mennesker rundt et bord. Midt på bordet lå noe som lignet et fjell.
+Det var søndag 19. april, og han hadde blitt med henne og faren til **gurdwaraen**, der sikhene i Lindhavn møtes. De hadde fortsatt litt løk igjen fra parsell 2 i fjor, men den rekker aldri. Derfor hadde de kjøpt fem sekker i tillegg. På kjøkkenet sto det ti mennesker rundt et bord. Midt på bordet lå noe som lignet et fjell.
 
 «Hvor mange skal spise?» spurte Eskil.
 
@@ -77,13 +77,12 @@ De skulle ikke lenger bruke navn som viste hvilken kaste de var født i. Mange m
     `### De fem K-ene
 Sikher i khalsa bærer fem ting på kroppen. På punjabi begynner alle på *k*:`,
     { tab: [["Navn", "Hva er det?", "Hva kan det bety?"], ["**kesh**", "uklipt hår", "å ta imot kroppen slik Gud ga den"], ["**kangha**", "en liten kam", "orden og renhet"], ["**kara**", "en armring av stål", "Gud har ingen begynnelse og ingen slutt"], ["**kachera**", "en egen type bomullsshorts", "å ha kontroll over seg selv"], ["**kirpan**", "en liten kniv eller et sverd", "plikten til å forsvare de svake"]], t: "De fem K-ene. En **turban** er ikke en av dem, men den holder det lange håret på plass." },
-    { f: F.bilde("turban", { navn: true, anim: false }), t: "En turban kan være fire til seks meter lang. Mange gutter begynner med en mindre variant, som heter patka." },
     `### Ikke alle gjør det likt
-Jaswinder har turban og skjegg. Han fikk turbanen i en liten seremoni da han var tretten. Broren hans, onkel Raj, klipte håret da han kom til Norge. «Jeg søkte jobb i to år», sier han. «Da jeg tok av turbanen, fikk jeg jobb på tre uker. Det burde ikke ha vært sånn.»
+Jaswinder har turban og skjegg. Han fikk turbanen i en liten seremoni da han var tretten. Broren hans, onkel Raj, klipte håret da han kom til Norge. «Jeg søkte jobb i to år», sier han. «Da jeg tok av turbanen, fikk jeg jobb på tre uker. Det burde ikke ha vært sånn.»`,
+    { f: F.bilde("turban", { navn: true, anim: false }), t: "En turban kan være fire til seks meter lang. Mange gutter begynner med en mindre variant, som heter patka." },
+    `Harleen har kara, og håret hennes er aldri klipt. Hun er ikke døpt i khalsa, og hun vet ikke om hun vil bli det. «Jeg har god tid», sier hun. «Det er ikke noe man gjør fordi noen maser.»
 
-Harleen har kara, og håret hennes er aldri klipt. Hun er ikke døpt i khalsa, og hun vet ikke om hun vil bli det. «Jeg har god tid», sier hun. «Det er ikke noe man gjør fordi noen maser.»
-
-Omkring 5000 mennesker var medlem i sikhmenigheter i Norge i 2026. De har gurdwaraer blant annet i Oslo og Lier. Hver vår er det turbandag i Oslo sentrum, der folk som går forbi, kan få knyttet en turban og stille spørsmål.`,
+Omkring 4500 mennesker var medlem i sikhmenigheter i Norge i 2026. De har gurdwaraer blant annet i Oslo og Lier. I 2010 startet unge sikher en turbandag i Oslo sentrum, der folk som gikk forbi, kunne få knyttet en turban og stille spørsmål.`,
     { feil: "«Han har turban, så han er muslim.»", rett: "De fleste som går med turban i Norge, er sikher. Noen muslimer bruker turban også, men da er den gjerne knyttet på en annen måte. Du kan ikke se på et plagg hva et menneske tror. Du kan spørre vennlig." },
     { les: "Han som ga vann til alle", av: "Etter en fortelling fra sikhisk tradisjon, omkring 1705", tekst: `Byen Anandpur var omringet, og det var krig. En sikh som het Bhai Kanhaiya, gikk rundt på slagmarken med en vannsekk på ryggen. Han stoppet hos alle som lå såret, og ga dem noe å drikke.
 
@@ -103,7 +102,7 @@ Det ble stille. Så hentet guruen en krukke med salve og bandasjer.
     { grad: 2, sp: "Hvorfor tok mange sikher navnene Singh og Kaur?", linjer: 2, svar: "For at navnet ikke skulle vise hvilken kaste de var født i. Slik ble alle like." },
     { grad: 3, sp: "Onkel Raj klipte håret for å få jobb. Hvilke to ting måtte han velge mellom?", linjer: 3, svar: "Eksempel: Han måtte velge mellom å vise troen sin slik han pleide, og å tjene penger. Arbeidsgiverne burde ha sett på hva han kunne, ikke på turbanen." },
     { grad: 4, sp: "En kirpan er en kniv, men for en døpt sikh er den et religiøst tegn. I Norge er det forbudt å ha med kniv på offentlig sted uten god grunn. Skriv én grunn for å tillate en liten kirpan på skolen og én grunn mot.", linjer: 4, svar: "Eksempel: For: Den er en del av religionen, den blir ikke brukt som våpen, og den kan være så liten at den bare er et smykke. Mot: Regelen mot kniv skal være lik for alle, og andre elever kan bli redde." },
-    { grad: 5, sp: "Sammenlign ahimsa i hinduismen (kapittel 2) med plikten til å forsvare de svake i sikhismen. Hva er likt, og hva er ulikt?", linjer: 5, svar: "Eksempel: Begge handler om å ta vare på andre og ikke la noen lide. Ahimsa betyr å ikke skade noe levende. I sikhismen kan man bruke makt for å beskytte noen hvis alt annet er prøvd. De er uenige om hvor langt man kan gå." }
+    { grad: 5, sp: "Sammenlign ahimsa i hinduismen (kapittel 2) med plikten til å forsvare de svake i sikhismen. Hva er likt, og hva er ulikt?", linjer: 5, svar: "Eksempel: Begge handler om å ta vare på andre og ikke la noen lide. Ahimsa betyr å ikke skade noe levende. Mange sikher mener at man kan bruke makt for å beskytte noen hvis alt annet er prøvd. Også blant hinduer er folk uenige om hvor langt man kan gå." }
   ] }
 ], sam: [
   "Sikh betyr elev. Sikhismen begynte i Punjab med Guru Nanak (1469–1539).",

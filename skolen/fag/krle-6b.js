@@ -90,8 +90,8 @@ Object.assign(FIG, {
   maria: () => F.kilde("Messen er på polsk klokka ni og på norsk klokka elleve. I benken min sitter det folk fra Filippinene, Vietnam og Bergen.", { slag: "intervju", hvem: "Maria, 12 år, katolikk", tenkt: true }),
   petros: () => F.kilde("Vi står nesten hele gudstjenesten. Mamma kysser ikonet når vi kommer inn. Påsken vår er ofte senere enn den i kalenderen på skolen.", { slag: "intervju", hvem: "Petros, 11 år, ortodoks", tenkt: true }),
   daniel: () => F.kilde("Jeg ble ikke døpt som baby, men velsignet. Da jeg var 14 år, ble jeg dyppet helt under vann. Jeg ville velge det selv.", { slag: "intervju", hvem: "Daniel, 15 år, baptist", tenkt: true }),
-  ssbk: () => F.soyler([["Den norske kirke", 3453], ["Andre kristne", 384], ["Islam", 197], ["Livssyn", 147]], { over: true }),
-  tidk: () => F.tidslinje([[1054, "Kirken deles i øst og vest"], [1517, "Reformasjonen begynner"], [1906, "Pinsebevegelsen til Norge"]])
+  ssbk: () => F.soyler([["Den norske kirke", 3430], ["Andre kristne", 391], ["Islam", 202], ["Livssyn", 159]], { over: true }),
+  tidk: () => F.tidslinje([[1054, "Kirken deles i øst og vest"], [1517, "Reformasjonen begynner"], [1906, "Pinsebevegelsen til Norge"]], { skjul: [1054] })
 });
 sjette({
   id: "kr6-retninger", navn: "Kristne kirker side om side", ikon: "⛪", om: "Katolikker, ortodokse, lutheranere, pinsevenner og flere: hva er felles, og hva er ulikt?",
@@ -101,7 +101,7 @@ sjette({
     { t: "Den **katolske** kirken er den største av alle, og omtrent halvparten av verdens kristne hører til der. Katolikker har sju *sakramenter*, hellige handlinger. De ærer Maria og helgenene, men de *tilber* bare Gud. Sammenlign med rommet du så nettopp.", f: F.bilde("katolsk", { utforsk: true }) },
     { t: "De **protestantiske** kirkene kom med reformasjonen, som begynte i *1517*. Den norske kirke er *luthersk*. Den legger vekt på ordet, dåpen og nattverden, og den har to sakramenter. Kvinner kan bli prester og biskoper: *Ingrid Bjerkås* ble den første kvinnelige presten i 1961, og *Rosemarie Köhn* ble biskop i 1993.", f: FIG.kirketab() },
     { t: "Mange mindre kirker vokste fram fordi folk savnet noe. De som aldri har vært styrt av staten, kalles **frikirker**. Metodistene fikk sin første menighet i Norge i 1856. **Baptistene** mener at man skal være gammel nok til å velge dåpen selv. **Pinsebevegelsen** kom til Norge med T.B. Barratt i 1906. En *pinsevenn* legger ekstra vekt på Den hellige ånd, sang og bønn. **Frelsesarmeen** kom i 1888 og hjelper folk som har det vanskelig.", f: FIG.frikirker() },
-    { t: "**Hvor mange er med?** Den norske kirke hadde nesten 3,5 millioner medlemmer ved årsskiftet 2024–2025. Andre kristne trossamfunn hadde rundt 384 000. Mange av dem er katolikker og ortodokse som har flyttet hit fra andre land. Søylene viser medlemmer i tusen (tall fra SSB). Husk: Å være medlem er ikke alltid det samme som å tro.", f: FIG.ssbk() },
+    { t: "**Hvor mange er med?** Den norske kirke hadde litt over 3,4 millioner medlemmer ved årsskiftet 2025–2026. Andre kristne trossamfunn hadde rundt 391 000. Mange av dem er katolikker og ortodokse som har flyttet hit fra andre land. Søylene viser medlemmer i tusen (tall fra SSB). Husk: Å være medlem er ikke alltid det samme som å tro.", f: FIG.ssbk() },
     { t: "Kirkene har kriget mot hverandre før i tiden. I dag samarbeider de. Det kalles **økumenikk**. I Norges Kristne Råd sitter mange kirker ved samme bord. **Vanlig feil:** å si «kristne og katolikker». Katolikker *er* kristne! Si heller «katolikker og andre kristne».", f: F.bilde("samtale", { navn: true }) }
   ],
   DEL: [{ g: "123", b: "ortodoks", k: "ikonostase kors nattverd dorer lys" }, { g: "123", b: "katolsk", k: "krusifiks tabernakel skriftestol maria vievann" }, { g: "2", b: "kirke", k: "prekestol altering dopefont orgel" }],
@@ -125,7 +125,7 @@ helgen # et forbilde i troen som katolikker og ortodokse ærer`,
 1 # Hvilken retning hører Den norske kirke til? # Luthersk # Katolsk ~ Det var den til 1537.|Ortodoks ~ Ortodokse kirker er størst i Øst-Europa.|Baptistisk ~ Baptister er en egen, mindre kirke. # Kirken følger tankene til Martin Luther fra reformasjonen. # Tenk på hva som skjedde i 1537.
 1 # Hvilken kirke er kjent for **uniformer**, musikk og suppe til dem som trenger det? # Frelsesarmeen # Den ortodokse kirken|Pinsebevegelsen|Den katolske kirken # Den ble startet av William og Catherine Booth i London i 1865. # Navnet handler om en slags hær.
 1 # Hva er en **frikirke**? # En kirke som aldri har vært statens # En kirke som er gratis å besøke|En kirke der alle har fri på søndager|En kirke som ligger ute i det fri # Baptister, metodister og pinsevenner er eksempler. # Fri fra hvem?
-2 # Når ble kirken delt i en vestlig og en østlig del? # 1054 # 1517 ~ Da begynte reformasjonen.|1349 ~ Da kom svartedauden til Norge.|1906 ~ Da kom pinsebevegelsen til Norge. # Paven i Roma og patriarken i Konstantinopel ble uenige om makt og lære. # Se på det første året på linjen. # tidk
+2 # Når ble kirken delt i en vestlig og en østlig del? # 1054 # 1349 ~ Da kom svartedauden til Norge.|1537 ~ Da ble Norge luthersk.|1814 ~ Da fikk Norge Grunnloven. # Paven i Roma og patriarken i Konstantinopel ble uenige om makt og lære. # Se på tidslinjen. Delingen kom nesten fem hundre år før reformasjonen. # tidk
 2 # Hva er spesielt med dåpen hos **baptistene**? # Man velger den selv når man er stor nok # Man blir døpt på nytt hvert år|Man blir døpt av paven i Roma|Man bruker sand i stedet for vann # Spedbarn blir i stedet velsignet. Ordet baptist kommer av det greske ordet for å dyppe. # Hva sier navnet på den andre raden? # frikirker
 2 # Hvor mange **sakramenter** har den katolske kirken? # Sju # To ~ Den lutherske kirken har to: dåp og nattverd.|Fem ~ Fem er antallet søyler i islam.|Tolv ~ Tolv var antallet disipler. # Dåp, konfirmasjon, nattverd, bot, sykesalving, prestevigsel og ekteskap. # Det er flere enn i den lutherske kirken.
 2 # Hvem var den første kvinnen som ble prest i Den norske kirke? # Ingrid Bjerkås # Rosemarie Köhn ~ Hun ble den første kvinnelige biskopen i 1993.|Catherine Booth ~ Hun startet Frelsesarmeen sammen med mannen sin.|Hanna Winsnes ~ Hun skrev en kjent kokebok. # Hun ble ordinert i 1961 og ble prest på Senja. Mange var imot den gangen. # Det skjedde i 1961.
@@ -136,7 +136,7 @@ helgen # et forbilde i troen som katolikker og ortodokse ærer`,
 3 # Hvorfor ville Daniel vente med dåpen? # Han ville velge den selv # Han var redd for kaldt vann|Han hadde ikke råd til fest|Han var døpt en gang før # I kirker med barnedåp er tanken at Gud gir en gave til barnet, også før det kan velge. # Les den siste setningen. # daniel
 3 # Katolikker sier at de **ærer** Maria, men **tilber** Gud. Hva er forskjellen? # Å ære er å vise respekt, å tilbe er bare for Gud # Å ære gjør man i kirken, å tilbe gjør man hjemme|Å ære er for barn, å tilbe er for voksne|Å ære er forbudt, å tilbe er tillatt # Man kan be Maria om å be for seg, slik man kan be en venn. # Hvem er Gud, og hvem er et forbilde?
 3 # Se på tabellen. Hva har de tre kirkene **til felles**? # De døper barn # De har paven som leder|De har den samme pynten i kirken|De lar alle prester gifte seg når de vil # Mange tror at de er helt ulike, men dåpen er felles. Kirkene godtar som regel dåpen til hverandre. # Hvilken rad er mest lik? # kirketab
-4 # Søylene viser medlemmer i tusen ved starten av 2025. Hvorfor er slike tall ikke et **sikkert mål** på hvor mange som tror? # Noen er medlem uten å tro, og andre tror uten å være medlem # Tallene er hemmelige og finnes ikke i noen bok|Alle i Norge er medlem av alle kirkene|Statistisk sentralbyrå teller bare menn og kvinner over 70 # Mange ble meldt inn som barn. SSB skriver selv at medlemstall ikke måler tro. # Kan man stå på en liste uten å mene noe om den? # ssbk
+4 # Søylene viser medlemmer i tusen ved starten av 2026. Hvorfor er slike tall ikke et **sikkert mål** på hvor mange som tror? # Noen er medlem uten å tro, og andre tror uten å være medlem # Tallene er hemmelige og finnes ikke i noen bok|Alle i Norge er medlem av alle kirkene|Statistisk sentralbyrå teller bare menn og kvinner over 70 # Mange ble meldt inn som barn. SSB skriver selv at medlemstall ikke måler tro. # Kan man stå på en liste uten å mene noe om den? # ssbk
 4 # Mange frikirker ble til fordi noen **savnet** noe i den store kirken. Hvilket mønster ligner det mest på? # Luther, som også ville forbedre kirken # Olav, som gjorde Norge kristent med makt|Snorre, som skrev ned gamle sagaer|Hypatia, som underviste i matematikk # Fornyere begynner ofte innenfor kirken. Når de ikke blir hørt, starter de noe nytt. # Hvem kjenner du som ville forbedre kirken han var i?
 4 # Kirker er uenige om kvinner kan være prester. Hva er den mest **rettferdige** måten å skrive om det på? # Forklare hvordan hver side begrunner synet sitt # Bare skrive om den siden som er størst|Si at uenigheten ikke finnes|Skrive at katolikker ikke er ordentlige kristne # Den katolske kirken viser til at Jesus valgte tolv menn. Lutherske kirker viser til at alle er like for Gud. Det finnes også katolikker som ønsker en endring. # Hvordan får begge sider en ærlig sjanse?
 4 # Hva er grunnen til at det står «katolikker **og andre** kristne» i en god fagtekst? # Katolikker er også kristne # Katolikker er ikke kristne|Det finnes bare to slags kristne|«Andre» betyr dem som ikke tror # Skriver man «kristne og katolikker», høres det ut som om katolikker er noe annet. # Er eple en frukt? Hva blir da «epler og frukt»?
@@ -216,7 +216,7 @@ Leder i øst # patriark # pave|rabbiner|imam`
 /* ============================== MANGFOLD INNENFOR ============================== */
 Object.assign(FIG, {
   grener: () => F.tabell([["Religion", "Noen retninger"], ["islam", "sunni, sjia"], ["jødedom", "ortodoks, konservativ, reform"], ["buddhisme", "theravada, mahayana, tibetansk"], ["hinduisme", "vishnuisme, shivaisme, shaktisme"], ["kristendom", "katolsk, ortodoks, protestantisk"]]),
-  ssbm: () => F.soyler([["Islam", 197], ["Buddhisme", 22], ["Hinduisme", 14], ["Sikhisme", 4], ["Jødedom", 1]], { over: true }),
+  ssbm: () => F.soyler([["Islam", 202], ["Buddhisme", 23], ["Hinduisme", 15], ["Sikhisme", 5], ["Jødedom", 1]], { over: true }),
   aisha: () => F.kilde("Jeg bruker hijab, og det gjør ikke søsteren min. Begge ber vi. Folk spør meg oftere enn henne hva muslimer mener. Det kan jeg jo ikke svare på!", { slag: "intervju", hvem: "Aisha, 14 år", tenkt: true }),
   ulikejoder: () => F.kilde("Jeg spiser kosher og går i synagogen hver sabbat. Fetteren min tenner bare lys til hanukka. Vi er begge jøder.", { slag: "intervju", hvem: "Miriam, 13 år", tenkt: true }),
   gruppechat: () => F.chat([["Jon", "Buddhister spiser ikke kjøtt!"], ["Linh", "Jeg er buddhist og spiser kylling."], ["Jon", "Da er du ikke ordentlig buddhist."], ["Linh", "Det er ikke du som bestemmer."]]),
@@ -259,7 +259,7 @@ sekulær # ikke-religiøs`,
 2 # Hva kjennetegner **reformjødedommen**? # Reglene tilpasses vår tid # Reglene følges nøyaktig som før|Man har byttet ut Toraen med Koranen|Man har ingen rabbinere i det hele tatt # Her kan kvinner bli rabbinere, og menn og kvinner sitter sammen. # Hva betyr det å reformere noe?
 2 # Hva er en **stereotypi**? # Et forenklet bilde av en hel gruppe # Et musikkanlegg med to høyttalere|En ekte beskrivelse av ett menneske|En type skrift på en gammel plakat # «Alle nordmenn elsker å gå på ski» er en stereotypi. Mange gjør det, men langt fra alle. # Tenk på setninger som begynner med «Alle …».
 2 # Hva er en **bodhisattva**? # En som hjelper andre før seg selv # En munk som aldri får snakke|Et tempel med sju etasjer|En fest når det er fullmåne # I mahayana er bodhisattvaen et stort forbilde i medfølelse. # Hva venter den med, for andres skyld?
-2 # Søylene viser medlemmer i Norge i tusen, ved starten av 2025. Hvilken religion er størst **etter kristendommen**? # Islam # Buddhismen ~ Den hadde rundt 22 000 medlemmer.|Hinduismen ~ Den hadde rundt 14 000 medlemmer.|Jødedommen ~ Den hadde under tusen medlemmer. # Muslimske trossamfunn hadde rundt 197 000 medlemmer ved starten av 2025. # Finn den høyeste søylen. # ssbm
+2 # Søylene viser medlemmer i Norge i tusen, ved starten av 2026. Hvilken religion er størst **etter kristendommen**? # Islam # Buddhismen ~ Den hadde rundt 23 000 medlemmer.|Hinduismen ~ Den hadde rundt 15 000 medlemmer.|Jødedommen ~ Den hadde under tusen medlemmer. # Muslimske trossamfunn hadde rundt 202 000 medlemmer ved starten av 2026. # Finn den høyeste søylen. # ssbm
 2 # Hva er en **lama** i religionsfaget? # En lærer i tibetansk buddhisme # Et dyr fra Sør-Amerika ~ Det finnes også, men det er noe annet!|Et teppe man ber på|En sang i moskeen # Den mest kjente er Dalai Lama. Han fikk Nobels fredspris i 1989. # Han som er mest kjent, har ordet i tittelen sin.
 3 # Se på familien Ali. Hva er en **riktig** slutning? # De er muslimer på ulike måter # Bare bestemor er en ekte muslim|Far har sluttet å være muslim|Storebror ber mer enn moren # Selv i én familie er det forskjeller. Da må det være mange flere blant rundt to milliarder. # Finn ut hvor ofte hver av dem ber. # uke
 3 # Aisha synes det er vanskelig å svare på hva «muslimer mener». **Hvorfor**? # Hun kan bare svare for seg selv # Hun har ikke lov til å si det|Hun har glemt hva hun mener|Hun er ikke muslim lenger # Ingen kan snakke for alle. Spør heller: Hva betyr dette for deg? # Hvor mange muslimer finnes det? # aisha
@@ -293,7 +293,7 @@ sekulær # ikke-religiøs`,
 0 # «I denne synagogen sitter menn og kvinner hver for seg.»
 0 # «De fleste muslimer er sunnimuslimer.»
 0 # «For Aisha er hijaben viktig.»
-0 # «Ifølge SSB er det over hundre tusen muslimske medlemmer i Norge.»
+0 # «Ifølge SSB er det over to hundre tusen medlemmer i muslimske trossamfunn i Norge.»
 1 # «Buddhister blir aldri sinte.»
 1 # «Alle katolikker er enige med paven.»
 1 # «Samer er flinke med reinsdyr.»
@@ -333,7 +333,7 @@ Ikke-religiøs # sekulær # ortodoks|sjia|konservativ`
 /* ============================== FAMILIE, KJØNN OG SAMLIV ============================== */
 Object.assign(FIG, {
   konvensjon: () => F.kilde("Barn har rett til å si det de mener, og bli hørt. Barnets beste skal være viktig når voksne bestemmer.", { slag: "Barnekonvensjonen", hvem: "fra artikkel 3 og 12, fritt gjenfortalt", naar: "1989" }),
-  tresyn: () => F.tabell([["", "Tradisjonelt syn", "Liberalt syn"], ["Oppgaver hjemme", "mor og far har ulike oppgaver", "man deler etter hva som passer"], ["Ekteskap", "mellom mann og kvinne", "mellom to som er glad i hverandre"], ["Begrunnelse", "slik er tekstene forstått før", "tekstene må forstås i vår tid"]]),
+  tresyn: () => F.tabell([["", "Tradisjonelt syn", "Liberalt syn"], ["Hjemme", "mor og far har ulike oppgaver", "man deler etter hva som passer"], ["Ekteskap", "mellom mann og kvinne", "mellom to voksne som vil det"], ["Grunn", "slik er tekstene forstått før", "tekstene må forstås i vår tid"]]),
   sofia: () => F.kilde("Hos oss er søndagen hellig. Da spiser vi sammen, og ingen får ha telefon ved bordet. Jeg klager, men jeg liker det egentlig.", { slag: "intervju", hvem: "Sofia, 12 år, katolikk", tenkt: true }),
   bilal: () => F.kilde("Hjemme hos oss lager pappa maten i ramadan. Han sier at profeten også hjalp til i huset.", { slag: "intervju", hvem: "Bilal, 11 år, muslim", tenkt: true }),
   emma: () => F.kilde("Jeg har to mammaer. Da jeg ble født, hadde vi navnefest. Den ene mammaen min er kristen, og den andre er humanist.", { slag: "intervju", hvem: "Emma, 12 år", tenkt: true }),
@@ -638,7 +638,7 @@ logikk # læren om å trekke riktige slutninger`,
 5 # Aristoteles tok feil i synet på kvinner. # Alt Aristoteles mente, er riktig i dag.
 5 # Dydsetikk ser på hva slags menneske man blir. # Dydsetikk ser bare på hvilke regler som gjelder.`,
   K: `123 # Du vil bli mer tålmodig. Sett i rekkefølge slik Aristoteles tenkte. # Velg egenskapen du vil øve på|Gjør det én gang, selv om det er vanskelig|Gjør det igjen og igjen|Det blir en vane|Du er blitt et mer tålmodig menneske # Først må du bestemme deg. # Handlinger blir til vaner, og vaner blir til karakter.
-45 # Du skal finne den gylne middelvei. Sett i rekkefølge. # Finn ut hvilken egenskap det gjelder|Tenk ut hva som er for lite|Tenk ut hva som er for mye|Spør hva som er klokt akkurat her|Gjør det, og lær av hvordan det gikk # Ytterpunktene må være klare før du kan finne midten. # Klokskap kommer av erfaring, så det siste punktet er viktig.`,
+45 # Du skal finne den gylne middelvei. Sett i rekkefølge. # Finn ut hvilken egenskap det gjelder|Tenk ut hva som er for lite, og hva som er for mye|Spør hva som er klokt akkurat her|Gjør det, og lær av hvordan det gikk # Ytterpunktene må være klare før du kan finne midten. # Klokskap kommer av erfaring, så det siste punktet er viktig.`,
   L: `1 # Aristoteles var elev av [Platon|Luther]. Han mente at gode egenskaper må [øves|kjøpes].
 2 # For lite mot er [feighet|overmot], og for mye er [overmot|feighet].
 3 # Det kloke punktet mellom for lite og for mye heter [den gylne middelvei|den gylne regel].
@@ -794,7 +794,7 @@ dypøkologi # tanken om at naturen har verdi i seg selv
 egenverdi # at noe er verdifullt uten å være nyttig
 nytteverdi # at noe er verdifullt fordi vi kan bruke det
 bærekraftig # som dekker behovene i dag uten å ødelegge for dem som kommer etter
-klimarettferdighet # at ansvar og hjelp blir delt på en rettferdig måte
+klimarett­ferdighet # at ansvar og hjelp blir delt på en rettferdig måte
 utslipp # gasser og avfall som slippes ut i naturen
 måtehold # å nøye seg med det som er nok
 kommende generasjoner # de som skal leve etter oss`,
@@ -855,7 +855,7 @@ kommende generasjoner # de som skal leve etter oss`,
 4 # Å bygge ut ren energi kan også skade natur. # Ren energi har ingen ulemper.
 5 # De som ikke er født ennå, kan ikke stemme. # De som ikke er født ennå, bestemmer klimapolitikken.
 5 # Å ta ansvar er ikke det samme som å ha all skylden. # Den som tar ansvar, har all skylden.`,
-  K: `345 # Kommunen skal velge hvor den skal bygge kraftverk. Sett en god prosess i rekkefølge. # Finn ut hva vi vet|Spør dem som blir berørt|Lag flere forslag|Vei fordeler og ulemper|Bestem og begrunn valget # Man bør vite og lytte før man foreslår. # Folk kan godta et valg de er uenige i hvis de er blitt hørt.`,
+  K: `345 # Kommunen skal velge hvor den skal bygge kraftverk. Sett en god prosess i rekkefølge. # Finn ut hva vi vet|Fortell det til dem som blir berørt, og lytt|Lag flere forslag|Vei fordeler og ulemper|Bestem og begrunn valget # Man bør vite og lytte før man foreslår. # Folk kan godta et valg de er uenige i hvis de er blitt hørt.`,
   L: `1 # Tanken om at mennesket skal passe jorda for Gud, heter [forvalteransvar|avlat]. I islam brukes ordet [khalifa|kippa].
 2 # Arne Næss mente at naturen har [egenverdi|bare nytteverdi]. Tanken hans heter [dypøkologi|økumenikk].
 3 # Noe som er [bærekraftig|tilfeldig], ødelegger ikke for dem som kommer [etter|før] oss.

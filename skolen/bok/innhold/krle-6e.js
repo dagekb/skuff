@@ -49,7 +49,7 @@ Etter krigen kom han hjem og giftet seg, og jeg ble født i 1948. Han snakket ik
     `### Romanifolket og rom
 **Romanifolket**, som også kalles **tatere**, har vært i Norge siden 1500-tallet. De reiste med hest, båt og vogn og levde av handel, musikk og håndverk. I 1897 ble det startet en kristen organisasjon som senere fikk navnet **Norsk misjon blant hjemløse**. Staten ga den penger og ansvar for å få dem til å slutte å reise. Rundt 1500 barn ble tatt fra foreldrene sine og sendt til barnehjem og fosterhjem.
 
-«Mamma var fire år da de kom», sa Jonny fra parsell 12. «Hun fikk se moren sin igjen da hun var nitten.» I 1998 sa regjeringen unnskyld, og det har kirken også gjort.
+«Mamma var fire år da de kom», sa Jonny fra parsell 12. «Hun fikk se moren sin igjen da hun var nitten.» I 1998 ba regjeringen om unnskyldning. Det gjorde også Kirkemøtet i Den norske kirke, først i 1998 og så i 2000.
 
 **Rom** kom til Norge på 1800-tallet. I 1934 ble en gruppe norske rom nektet å komme hjem fra utlandet, enda flere av dem var født her. Da krigen kom, var de fanget i Europa. Over 60 norske rom ble drept av nazistene, og mange av dem var barn. Statsministeren ba om unnskyldning i 2015.`,
     { regel: "Fordommer kan vokse. Først er det bare ord. Så blir noen stengt ute. Og når nok mennesker har vent seg til det, kan det bli lett å gjøre det som er mye verre. Derfor er det viktig å si fra tidlig.", navn: "Hvorfor vi husker" },
@@ -59,7 +59,7 @@ Etter krigen kom han hjem og giftet seg, og jeg ble født i 1948. Han snakket ik
     { grad: 1, sp: "Hvilken minoritet passer?\na) De sådde rug i varm aske.\nb) De slo seg ned i Troms og Finnmark og snakket kvensk.\nc) De ble stengt ute av Grunnloven i 1814.", svar: "a) skogfinnene b) kvenene/norskfinnene c) jødene" },
     { grad: 2, sp: "Hvorfor er ikke samene en nasjonal minoritet?", linjer: 2, svar: "Fordi de er et urfolk. De bodde i området før landegrensene ble trukket." },
     { grad: 3, sp: "Hvem hadde ansvaret for at barna til romanifolket ble tatt fra foreldrene?", linjer: 2, svar: "Norsk misjon blant hjemløse, som var en kristen organisasjon, og staten, som ga den penger og ansvaret." },
-    { grad: 5, sp: "Hvorfor satte faren til Ruth poteter foran døra til naboen i så mange år? Skriv hva du tror han ville si med det.", linjer: 4, svar: "Eksempel: Han kunne aldri gi tilbake noe som var like stort som livet. Potetene minnet dem begge om natta i lastebilen. Det var en måte å si takk på uten å måtte snakke om det." }
+    { grad: 5, sp: "Hvorfor satte faren til Ruth poteter foran døra til naboen i så mange år? Skriv hva du tror han ville si med det.", linjer: 4, svar: "Eksempel: Han kunne aldri gi tilbake noe som var like stort som livet. Potetene minnet dem begge om natta i lastebilen. Det var en måte å si takk på uten å måtte snakke om det. Du kan også mene at han ville vise at han aldri glemte, eller at han var redd for at ingen andre husket." }
   ] },
   { navn: "Retten til å tro og å la være", ferd: [], km: "KM14608 KM14604", inn: [
     `Etter krigen ble land over hele verden enige om at noe slikt aldri måtte skje igjen. I 1948 vedtok FN **Verdenserklæringen om menneskerettighetene**. En **menneskerettighet** er noe alle har rett til bare fordi de er mennesker. Du trenger ikke å gjøre deg fortjent til den.`,
@@ -89,7 +89,7 @@ Alle så på Ruth.
     { grad: 2, sp: "Hvilke av disse bryter med religionsfriheten?\na) En familie nekter en voksen sønn å bytte religion og truer ham.\nb) En lærer forteller om fem ulike religioner.\nc) Et land straffer folk som ikke tror på Gud.\nd) En venn sier at hun er uenig med deg om bønn.", svar: "a og c" },
     { grad: 3, sp: "Skriv en setning som er kritikk av en religiøs regel, men som ikke er hat mot noen.", linjer: 2, svar: "Eksempel: «Jeg synes det er urettferdig at bare menn kan være prester i den kirken.»" },
     { grad: 4, sp: "«Hvis alt er borte, er det ingen som husker det», sa Ruth. Bruk setningen til å forklare hvorfor det legges ned snublesteiner.", linjer: 3, svar: "Eksempel: Menneskene som ble drept, har ofte ingen grav. Steinene gjør at de som går forbi, får vite at det bodde noen akkurat der, og hva som skjedde med dem. Slik blir de husket én og én." },
-    { grad: 5, sp: "I gruppechatten i klassen din skriver noen en stygg vits om en religion. Fem har alt satt en latter under. Hva gjør du? Skriv hva du ville gjort, hvorfor, og hva som kan være vanskelig.", linjer: 6, svar: "Eksempel: Jeg ville skrevet «Den var ikke grei», for hvis ingen sier noe, tror alle at det er greit. Jeg ville også sendt en melding til en som kan ha blitt såret. Det vanskelige er at noen kan bli sure på meg. Er det grovt, ville jeg vist det til en voksen." }
+    { grad: 5, sp: "I gruppechatten i klassen din skriver noen en stygg vits om en religion. Fem har alt satt en latter under. Hva gjør du? Skriv hva du ville gjort, hvorfor, og hva som kan være vanskelig.", linjer: 6, svar: "Eksempel: Jeg ville skrevet «Den var ikke grei», for hvis ingen sier noe, tror alle at det er greit. Jeg ville også sendt en melding til en som kan ha blitt såret. Det vanskelige er at noen kan bli sure på meg. Er det grovt, ville jeg vist det til en voksen. Et annet godt svar: Jeg ville snakket med den som skrev det, på tomannshånd. Da slipper hun å forsvare seg foran alle. Det vanskelige er at de andre ikke ser at noen sa fra." }
   ] }
 ], sam: [
   "Norge har fem nasjonale minoriteter: jøder, kvener/norskfinner, skogfinner, romanifolket/tatere og rom.",
@@ -97,6 +97,7 @@ Alle så på Ruth.
   "Barn fra romanifolket ble tatt fra foreldrene. Norske rom ble stengt ute av landet, og over 60 ble drept.",
   "FN vedtok Verdenserklæringen om menneskerettighetene i 1948.",
   "Religionsfrihet er retten til å tro, bytte tro og la være å tro.",
+  "Hatytring er å true mennesker eller oppfordre til hat mot dem på grunn av hvem de er. Det er forbudt.",
   "Religioner må tåle kritikk. Mennesker skal ikke måtte tåle hat."
 ], samf: notat("Hageboka, mai", ["18. mai. Porten er ødelagt.", "23. mai. Porten er malt. 14 pensler, 3 med hår igjen.", "Ruth sier at den er finere enn før.", "Oddvar sier: «De burde skrive mer om rugen.»", "Hvorfor sa han det?"]) };
 return [kap]; }];

@@ -425,7 +425,7 @@ get|got|fikk|He ____ a new bike for his birthday.|getted, gotted
 come|came|kom|They ____ home at ten o'clock last night.|comed, camed
 make|made|lagde|Dad ____ a cake for the party.|maked, maded
 take|took|tok|She ____ a photo of the bridge.|taked, tooked
-say|said|sa|"I'm hungry," ____ Leo.|sayed, sayd
+say|said|sa|“I'm hungry,” ____ Hugo.|sayed, sayd
 give|gave|ga|Grandma ____ me a book for Christmas.|gived, gaved
 run|ran|løp|The dog ____ after the ball.|runned, runed
 write|wrote|skrev|Mei ____ a letter to her aunt last week.|writed, wroted
@@ -446,7 +446,7 @@ fly|flew|fløy|The bird ____ over the house.|flyed, flied
 break|broke|knuste, brakk|I ____ my arm when I fell off my bike.|breaked, broked
 speak|spoke|snakket|She ____ to the head teacher yesterday.|speaked, spoked
 feel|felt|følte|I ____ very tired after the trip.|feeled, felted
-bring|brought|tok med|Omar ____ his guitar to the party.|bringed, brang
+bring|brought|tok med|Yusuf ____ his guitar to the party.|bringed, brang
 teach|taught|lærte bort|My uncle ____ me how to swim.|teached, taughted
 catch|caught|fanget|The goalkeeper ____ the ball.|catched, caughted
 fall|fell|falt|He ____ off the ladder, but he was fine.|falled, felled
@@ -518,9 +518,9 @@ Why / did / she / leave / the party / so early?|left, does|Hvorfor dro hun så t
 How many books / did / you / read / last summer?|do, readed|Hvor mange bøker leste du i fjor sommer?
 `, "<Did> tar over fortiden. Hovedverbet står i grunnform.");
 const ID = {
-  sporre: (r, n) => { const x = r.av(vindu(UR.filter(y => !/"|, but|__ (a dog|home)/.test(y.s) && /^(We|He|They|She|I) /.test(y.s) && y.v !== "hide"), n, 9)), sub = x.s.split(" ")[0], hale = x.s.slice(sub.length + 6).replace(/[.!]$/, ""), q = sub === "I" ? "you" : liten(sub), h = sub === "I" ? hale.replace(/\bmy\b/g, "your").replace(/\bI\b/g, "you") : hale; return TE(`Lag et ja/nei-spørsmål av setningen.\n\n<${x.s.replace("____", x.p)}>${sub === "I" ? `\nBegynn slik: <Did you …>` : ""}`, [`Did ${q} ${x.v} ${h}?`, `Did ${sub === "We" ? "you" : q} ${x.v} ${h.replace(/\b(me|us)\b/, "you")}?`], [{ t: `<Did ${q} ${x.v} ${h}?>` }, { t: `<Did> tar over fortiden, så <${x.p}> blir <${x.v}> igjen.` }], { ...EN, hint: `<Did> + hvem + grunnformen av <${x.p}>.` }); },
+  sporre: (r, n) => { const x = r.av(vindu(UR.filter(y => !/["“]|, but|__ (a dog|home)/.test(y.s) && /^(We|He|They|She|I) /.test(y.s) && y.v !== "hide"), n, 9)), sub = x.s.split(" ")[0], hale = x.s.slice(sub.length + 6).replace(/[.!]$/, ""), q = sub === "I" ? "you" : liten(sub), h = sub === "I" ? hale.replace(/\bmy\b/g, "your").replace(/\bI\b/g, "you") : hale; return TE(`Lag et ja/nei-spørsmål av setningen.\n\n<${x.s.replace("____", x.p)}>${sub === "I" ? `\nBegynn slik: <Did you …>` : ""}`, [`Did ${q} ${x.v} ${h}?`, `Did ${sub === "We" ? "you" : q} ${x.v} ${h.replace(/\b(me|us)\b/, "you")}?`], [{ t: `<Did ${q} ${x.v} ${h}?>` }, { t: `<Did> tar over fortiden, så <${x.p}> blir <${x.v}> igjen.` }], { ...EN, hint: `<Did> + hvem + grunnformen av <${x.p}>.` }); },
   nekt: (r, n) => { const x = r.av(vindu(UR.filter(y => /^(We|He|They|She|I|Dad|Mum) ____/.test(y.s) && !/, but/.test(y.s) && !["know", "sing"].includes(y.v)), n, 9)); return TE(`Gjør setningen nektende (ikke).\n\n<${x.s.replace("____", x.p)}>`, x.s.replace("____", "didn't " + x.v), [{ t: `<${x.s.replace("____", "didn't " + x.v)}>` }, { t: `<Didn't> viser fortid og «ikke» på én gang. Derfor blir <${x.p}> til <${x.v}>.` }], { ...EN, hint: "<didn't> + grunnformen av verbet." }); },
-  svar: (r, n) => { const l = [["Did you like the film?", "Yes, I did.", "Yes, I liked.", "Yes, I was."], ["Did she win?", "No, she didn't.", "No, she wasn't.", "No, she doesn't."], ["Were they at home?", "Yes, they were.", "Yes, they did.", "Yes, they was."], ["Was he angry?", "No, he wasn't.", "No, he didn't.", "No, he weren't."], ["Did the bus come?", "Yes, it did.", "Yes, it came did.", "Yes, it was."], ["Did they see you?", "No, they didn't.", "No, they weren't.", "No, they don't."], ["Was the water cold?", "Yes, it was.", "Yes, it did.", "Yes, it were."], ["Did your brother help you?", "Yes, he did.", "Yes, he was.", "Yes, he does."], ["Were you late?", "No, I wasn't.", "No, I didn't.", "No, I weren't."], ["Did you and Leo take the train?", "Yes, we did.", "Yes, we were.", "Yes, you did."]], x = r.av(vindu(l, n, 6)); return V(`Velg det korte svaret som passer.\n\n<${x[0]}>`, x[1], x.slice(2), [{ t: `<${x[0]} – ${x[1]}>` }, { t: "Svaret bruker det samme hjelpeverbet som spørsmålet." }], { ...EN, hint: "Se på det første ordet i spørsmålet." }); }
+  svar: (r, n) => { const l = [["Did you like the film?", "Yes, I did.", "Yes, I liked.", "Yes, I was."], ["Did she win?", "No, she didn't.", "No, she wasn't.", "No, she doesn't."], ["Were they at home?", "Yes, they were.", "Yes, they did.", "Yes, they was."], ["Was he angry?", "No, he wasn't.", "No, he didn't.", "No, he weren't."], ["Did the bus come?", "Yes, it did.", "Yes, it came did.", "Yes, it was."], ["Did they see you?", "No, they didn't.", "No, they weren't.", "No, they don't."], ["Was the water cold?", "Yes, it was.", "Yes, it did.", "Yes, it were."], ["Did your brother help you?", "Yes, he did.", "Yes, he was.", "Yes, he does."], ["Were you late?", "No, I wasn't.", "No, I didn't.", "No, I weren't."], ["Did you and Hugo take the train?", "Yes, we did.", "Yes, we were.", "Yes, you did."]], x = r.av(vindu(l, n, 6)); return V(`Velg det korte svaret som passer.\n\n<${x[0]}>`, x[1], x.slice(2), [{ t: `<${x[0]} – ${x[1]}>` }, { t: "Svaret bruker det samme hjelpeverbet som spørsmålet." }], { ...EN, hint: "Se på det første ordet i spørsmålet." }); }
 };
 ferdighet({
   ...T6, id: "e6-did", kap: "Verb og tid", navn: "Did you see it?", ikon: "❔", om: "Spør om det som har skjedd, og si at noe ikke skjedde.",
@@ -539,7 +539,7 @@ I [am going to|going to|am go to] visit my cousin on Saturday.|gt
 We [are going to|is going to|are go to] move to a new house in June.|gt
 Look at those clouds! It [is going to|goes to|go to] rain.|ser||will
 She [is going to|are going to|going to] play in the final tomorrow.|gt
-"The phone is ringing!" – "I [will|am|was] get it!"|naa
+“The phone is ringing!” – “I [will|am|was] get it!”|naa
 I think people [will|are|does] live on Mars one day.|tror
 Don't worry. I [will|am|do] help you.|lov
 They [aren't going to|don't going to|not going to] come to the party.|gtn
@@ -550,7 +550,7 @@ Will he [come|comes|coming] to the match tonight?|grunn
 She has bought the tickets. She [is going to|will to|goes to] fly to Rome in May.|plan||will
 Perhaps it [will|does|is] snow at Christmas.|tror
 What [are you going to|do you going to|you are going to] do this weekend?|gtsp
-"I'm cold." – "Wait, I [will|did|am] close the window."|naa
+“I'm cold.” – “Wait, I [will|did|am] close the window.”|naa
 In 2100, most cars [will|are|does] probably drive themselves.|tror
 Be careful! You [are going to|will to|go to] fall!|ser||will
 `, { gt: "En plan: <am/is/are + going to> + verb.", ser: "Du **ser** at det er i ferd med å skje: <is going to>.", naa: "Du bestemmer deg akkurat nå: <will>.", tror: "Noe du tror eller spår: <will> (ofte etter <I think, I'm sure, perhaps, probably>).", lov: "Et løfte: <I will …>.", gtn: "Ikke en plan: <am/is/are + not going to>.", gtsp: "Spørsmål om planer: <Are you going to …?> Verbet <be> kommer først.", wont: "<will not> blir <won't>.", grunn: "Etter <will> står verbet i grunnform, uten s: <he will come>.", plan: "Hun har alt bestemt seg og kjøpt billett: en plan, altså <is going to>." }, "Er det en plan, noe du ser, noe du tror, eller noe du bestemmer akkurat nå?");
@@ -571,13 +571,13 @@ const FRN = ["en plan", "vi ser at det snart skjer", "bestemmes akkurat nå", "n
 const FU = {
   hva: (r, n) => { const x = r.av(vindu(FV6, n, 9)); return V(`Hva forteller setningen?\n\n<${x[0]}>`, FRN[+x[1]], FRN.filter((_, i) => i !== +x[1]), [{ t: ["En plan man har lagt på forhånd: <going to>.", "Vi ser tegn på at det skjer: <going to>.", "Man bestemmer seg der og da: <will>.", "Noe vi tror: <will>."][+x[1]] }], { hint: "Har noen planlagt det på forhånd? Kan du se det? Eller er det en tanke?" }); },
   sorter: (r, n) => { const k = r.trekk([0, 1, 2, 3], 2), l = k.flatMap((g, i) => r.trekk(FV6.filter(x => +x[1] === g), 3).map(x => [x[0], i])); return SO("Sorter setningene.", k.map(g => FRN[g]), l, k.map((g, i) => ({ t: `**${stor(FRN[g])}:** <${l.filter(x => x[1] === i).map(x => x[0]).join(" ")}>` })), { ...EN, hint: "Se etter ord som <Look out>, <I think> og tidspunkter." }); },
-  be: (r, n) => { const q = r.av(R(`I|am\nYou|are\nWe|are\nThey|are\nHe|is\nShe|is\nMy friends|are\nOmar|is\nMei and Leo|are\nThe train|is`)), h = q[0] === "The train" ? "stop here" : r.av(["watch a film tonight", "bake bread tomorrow", "learn the drums", "travel to Wales in May", "clean the kitchen", "play in the match on Sunday"]); return r.sjanse(.5) ? FY("<Am>, <is> eller <are>?", `${q[0]} [${q[1]}|${["am", "is", "are"].filter(x => x !== q[1]).join("|")}] going to ${h}.`, [{ t: `<${q[0]} ${q[1]} going to ${h}.>` }], { hint: "Det samme som ellers: <I am, he is, they are>." }) : TE(`Det er en plan. Skriv de to ordene som mangler.\n\n<${q[0]} ____ to ${h}.>`, `${q[1]} going`, [{ t: `<${q[0]} ${q[1]} going to ${h}.>` }], { ...EN, hint: "<am, is> eller <are>, og så …" }); }
+  be: (r, n) => { const q = r.av(R(`I|am\nYou|are\nWe|are\nThey|are\nHe|is\nShe|is\nMy friends|are\nOmar|is\nMei and Hugo|are\nThe train|is`)), h = q[0] === "The train" ? "stop here" : r.av(["watch a film tonight", "bake bread tomorrow", "learn the drums", "travel to Wales in May", "clean the kitchen", "play in the match on Sunday"]); return r.sjanse(.5) ? FY("<Am>, <is> eller <are>?", `${q[0]} [${q[1]}|${["am", "is", "are"].filter(x => x !== q[1]).join("|")}] going to ${h}.`, [{ t: `<${q[0]} ${q[1]} going to ${h}.>` }], { hint: "Det samme som ellers: <I am, he is, they are>." }) : TE(`Det er en plan. Skriv de to ordene som mangler.\n\n<${q[0]} ____ to ${h}.>`, `${q[1]} going`, [{ t: `<${q[0]} ${q[1]} going to ${h}.>` }], { ...EN, hint: "<am, is> eller <are>, og så …" }); }
 };
 ferdighet({
   ...T6, id: "e6-framtid", kap: "Verb og tid", navn: "Going to and will", ikon: "⏩", om: "Planer, løfter og det du tror vil skje.",
   forklar: () => [
     { t: "Engelsk har to vanlige måter å snakke om framtiden på. <Going to> er for **planer**, og for det du **ser** er på vei.", f: tidslinje([[25, "now", "bla"], [85, "I'm going to play", "gronn"]], { naa: 25, lapp: "" }) },
-    { t: "<Will> bruker du når du **bestemmer deg nå**, **lover** noe eller **tror** noe.", f: prat("Leo: Oh no, I forgot my lunch!\nAisha: Don't worry. I'll share mine with you.") },
+    { t: "<Will> bruker du når du **bestemmer deg nå**, **lover** noe eller **tror** noe.", f: prat("Hugo: Oh no, I forgot my lunch!\nAisha: Don't worry. I'll share mine with you.") },
     { t: "<Going to> trenger alltid <am, is> eller <are>. <Will> er likt for alle, og verbet etter står i grunnform.", f: tab([["<going to>", "<will>"], ["<I am going to win.>", "<I will win.>"], ["<She is going to win.>", "<She will win.>"], ["<They are going to win.>", "<They will win.>"]]) },
     { t: "**Vanlig feil:** <Will> og «vil» er falske venner! Har du **lyst på** noe, bruker du <want>: «Jeg vil ha en hund» er <I want a dog>.", f: feilrett([["I will have a dog! It's my biggest wish.", "I want a dog! It's my biggest wish."], ["We going to play.", "We are going to play."]]) }
   ],
@@ -663,12 +663,12 @@ const GB = {
   sorter: (r, n) => { const a = r.trekk(ADJ.filter(x => x.t === "mer"), 3), b = r.trekk(ADJ.filter(x => /^(er|dob|e|y)$/.test(x.t)), 3); return SO("Hva bruker vi når vi sammenligner?", ["-er", "more …"], [...b.map(x => [x.a, 0]), ...a.map(x => [x.a, 1])], [{ t: `<${b.map(x => x.k).join(", ")}>` }, { t: `<${a.map(x => x.k).join(", ")}>` }, { t: "Ord med tre stavelser eller mer får <more>." }], { ...EN, hint: "Klapp stavelsene. Hvor mange er det?" }); },
   to: (r, n) => { const [a, b, l] = r.av(TING6), x = r.av(l.split(";")), k = kompA(x); return TE(`Sammenlign! Bruk ordet <${x}>.\n\n<${a} is ____ ${b}.> (to eller flere ord)`, k + " than", [{ t: `<${a} is ${k} than ${b}.>` }, { t: "Når vi sammenligner to: <-er> eller <more>, og så <than>." }], { ...EN, hint: `Husk ordet for «enn». ${x.length > 6 ? "Langt adjektiv får <more>." : ""}` }); },
   rekord: (r, n) => { const [a, g, x, h] = r.av(REKORD), s = superl(x), navn = /^(Pacific|Russia|Vatican City|Mount Everest|Jupiter)$/.test(a) ? a === "Pacific" ? "The Pacific" : a : "The " + a; return FY("Verdensrekord! Velg riktig form.", `${navn} is the [${s}|${kompA(x)}|${x === "big" || x === "large" ? "more " + x : "most " + x}] ${g}${/planet/.test(g) ? "" : " in the world"}.`, [{ t: `<${navn} is the ${s} ${g}${/planet/.test(g) ? "" : " in the world"}.> ${h}` }], { hint: "Den fremste av alle: <the> + <-est>." }); },
-  tall: (r, n) => { const nv = r.trekk(["Leo", "Mei", "Omar", "Nora", "Kofi", "Aisha", "Sam", "Priya", "Ella", "Noah"], 3), h = r.trekk([138, 142, 145, 149, 151, 154, 158, 160], 3), l = nv.map((x, i) => [x, h[i]]).sort((a, b) => a[1] - b[1]); const [u, m, o] = l, q = r.av([[`${o[0]} is the tallest.`, `${m[0]} is the tallest.`, `${m[0]} is taller than ${o[0]}.`], [`${m[0]} is taller than ${u[0]}.`, `${u[0]} is taller than ${m[0]}.`, `${m[0]} is the shortest.`], [`${u[0]} is the shortest.`, `${u[0]} is taller than ${m[0]}.`, `${o[0]} is as tall as ${m[0]}.`], [`${u[0]} is not as tall as ${m[0]}.`, `${u[0]} is as tall as ${o[0]}.`, `${u[0]} is the tallest.`]]); return V("Hvilken setning stemmer med tabellen?", q[0], q.slice(1), [{ t: `<${q[0]}>` }, { t: `Fra lavest til høyest: ${l.map(x => `${x[0]} (${x[1]} cm)`).join(", ")}.` }], { ...EN, fig: F.tabell([["Name", "Height"], ...r.bland(l).map(x => [x[0], x[1] + " cm"])], { topp: true }), hint: "Finn den høyeste og den laveste i tabellen først." }); }
+  tall: (r, n) => { const nv = r.trekk(["Hugo", "Mei", "Yusuf", "Nora", "Kofi", "Aisha", "Sam", "Priya", "Ella", "Noah"], 3), h = r.trekk([138, 142, 145, 149, 151, 154, 158, 160], 3), l = nv.map((x, i) => [x, h[i]]).sort((a, b) => a[1] - b[1]); const [u, m, o] = l, q = r.av([[`${o[0]} is the tallest.`, `${m[0]} is the tallest.`, `${m[0]} is taller than ${o[0]}.`], [`${m[0]} is taller than ${u[0]}.`, `${u[0]} is taller than ${m[0]}.`, `${m[0]} is the shortest.`], [`${u[0]} is the shortest.`, `${u[0]} is taller than ${m[0]}.`, `${o[0]} is as tall as ${m[0]}.`], [`${u[0]} is not as tall as ${m[0]}.`, `${u[0]} is as tall as ${o[0]}.`, `${u[0]} is the tallest.`]]); return V("Hvilken setning stemmer med tabellen?", q[0], q.slice(1), [{ t: `<${q[0]}>` }, { t: `Fra lavest til høyest: ${l.map(x => `${x[0]} (${x[1]} cm)`).join(", ")}.` }], { ...EN, fig: F.tabell([["Name", "Height"], ...r.bland(l).map(x => [x[0], x[1] + " cm"])], { topp: true }), hint: "Finn den høyeste og den laveste i tabellen først." }); }
 };
 ferdighet({
   ...T6, id: "e6-gradboy", kap: "Bygg gode setninger", navn: "Bigger, better, the best", ikon: "🏆", om: "Sammenlign ting og sett rekorder.",
   forklar: () => [
-    { t: "Sammenligner du **to**, bruker du <-er> og <than>. Er noe fremst av **alle**, bruker du <the> og <-est>.", f: linjer([["Mei is", ["taller", "gronn"], ["than", "oransje", "enn"], "Leo."], ["Omar is", ["the tallest", "rod"], "in the class."]]) },
+    { t: "Sammenligner du **to**, bruker du <-er> og <than>. Er noe fremst av **alle**, bruker du <the> og <-est>.", f: linjer([["Mei is", ["taller", "gronn"], ["than", "oransje", "enn"], "Hugo."], ["Yusuf is", ["the tallest", "rod"], "in the class."]]) },
     { t: "**Lange ord** ville bli tunge med en endelse. De får <more> og <the most> foran, akkurat som «mer» og «mest».", f: tab([["Kort", "Langt"], ["<fast>", "<exciting>"], ["<faster>", "<more exciting>"], ["<the fastest>", "<the most exciting>"]]) },
     { t: "Skrivemåten følger de samme mønstrene som <-ing> og <-ed>.", f: tab([["<big>", "<bigger>", "dobbel g"], ["<nice>", "<nicer>", "e fra før"], ["<easy>", "<easier>", "y blir i"]], { topp: false }) },
     { t: "Noen få er uregelrette, på norsk også: god – bedre – best.", f: tab([["<good>", "<better>", "<the best>"], ["<bad>", "<worse>", "<the worst>"]], { topp: false }) },
@@ -723,7 +723,7 @@ ferdighet({
 /* ---------- Genitiv ---------- */
 const GEN = bank(`
 This is my [sister's|sisters|sister] bike.|en||sisters'
-[Leo's|Leos|Leos'] dog is very old.|en
+[Hugo's|Hugos|Hugos'] dog is very old.|en
 The [boys'|boys|boyses] changing room is on the left. Twelve boys use it.|fl
 My [parents'|parents|parentses] bedroom is upstairs. Mum and Dad are asleep.|fl
 The [children's|childrens|childrens'] books are over there.|ufl
@@ -739,7 +739,7 @@ I can't remember the name [of the song|songs|to the song].|of
 The house has lost [its|it's|its'] roof in the storm.|its
 The [teachers'|teachers|teacheres] room is for all the teachers.|fl
 That car is my [uncle's|uncles|uncle].|en||uncles'
-`, { en: "Én eier: <-'s>: <Leo's dog>.", fl: "Flere eiere som alt slutter på s: bare apostrof: <the boys' room>.", ufl: "Flertall uten s får <-'s>: <children's, women's>.", its: "<Its> uten apostrof betyr «dens, dets, sin».", det: "<It's> med apostrof er kort for <it is>.", whose: "<Whose> betyr «hvem sin».", whos: "<Who's> er kort for <who is>.", of: "Ting eier vanligvis med <of>: <the name of the song>." }, "Hvem eier, og er det én eller flere? Er eieren en ting?");
+`, { en: "Én eier: <-'s>: <Hugo's dog>.", fl: "Flere eiere som alt slutter på s: bare apostrof: <the boys' room>.", ufl: "Flertall uten s får <-'s>: <children's, women's>.", its: "<Its> uten apostrof betyr «dens, dets, sin».", det: "<It's> med apostrof er kort for <it is>.", whose: "<Whose> betyr «hvem sin».", whos: "<Who's> er kort for <who is>.", of: "Ting eier vanligvis med <of>: <the name of the song>." }, "Hvem eier, og er det én eller flere? Er eieren en ting?");
 const EIER = R(`the bike|Nora|1\nthe phone|my dad|1\nthe room|the girls|2\nthe toys|the children|3\nthe ball|the dog|1\nthe house|my grandparents|2\nthe idea|Kofi|1\nthe shoes|the women|3\nthe car|our neighbours|2\nthe drums|my cousin|1\nthe classroom|the teachers|2\nthe voice|the singer|1`);
 const eie = ([t, e, k]) => `${e}${k === "2" ? "'" : "'s"} ${t.replace(/^the /, "")}`;
 const GE = {
@@ -751,7 +751,7 @@ const GE = {
 ferdighet({
   ...T6, id: "e6-genitiv", kap: "Bygg gode setninger", navn: "Whose is it? 's and s'", ikon: "🔑", om: "Vis hvem som eier noe, og skill its fra it's.",
   forklar: () => [
-    { t: "På norsk skriver vi **Leos hund** uten apostrof. På engelsk må apostrofen være med: <Leo's dog>.", f: linjer([["Leo", ["'s", "rod", "Leo eier"], "dog"], ["my sister", ["'s", "rod"], "bike"]]) },
+    { t: "På norsk skriver vi **Hugos hund** uten apostrof. På engelsk må apostrofen være med: <Hugo's dog>.", f: linjer([["Hugo", ["'s", "rod", "Hugo eier"], "dog"], ["my sister", ["'s", "rod"], "bike"]]) },
     { t: "Er det **flere** eiere, og ordet alt slutter på s? Da kommer bare apostrofen, bak s-en.", f: spalter([["én gutt", "bla", ["<the boy's room>"]], ["flere gutter", "gronn", ["<the boys' room>"]], ["uten s fra før", "oransje", ["<the children's room>"]]]) },
     { t: "Er eieren en **ting**, bruker vi oftest <of>: <the name of the song>, <the end of the road>.", f: linjer([["the end", ["of", "gronn"], "the film"], ["the colour", ["of", "gronn"], "the sky"]]) },
     { t: "**Den store fella:** <It's> er kort for <it is>. <Its> betyr «sin» eller «dens». Prøv å si <it is>. Passer det, skal apostrofen med.", f: feilrett([["The dog ate it's food.", "The dog ate its food."], ["Its cold today.", "It's cold today."]]) }
@@ -764,7 +764,7 @@ const LED6 = R(`
 The cat:S / caught:V / a mouse:O.
 My brother:S / plays:V / the drums:O.
 We:S / ate:V / pizza:O / yesterday:A.
-Omar and Mei:S / built:V / a snowman:O.
+Yusuf and Mei:S / built:V / a snowman:O.
 The dog:S / followed:V / us:O / home:A.
 The old man:S / is reading:V / a newspaper:O.
 Every morning:A / she:S / feeds:V / the birds:O.
@@ -926,7 +926,7 @@ Seller: That'll be fourteen ninety-nine.
 You: …
 = Sorry, was that fourteen or forty? | What? Can't you speak more clearly? | Do you have a number? || Spør om akkurat det du er usikker på. <Fourteen> og <forty> er lette å blande.
 @ Vennen din sier noe du er uenig i.
-Omar: This is the most boring film ever made.
+Yusuf: This is the most boring film ever made.
 You: …
 = Really? I liked it. What was so boring? | No, you are boring. Why do you watch films? | I don't care. Can we talk about me now? || Si din egen mening, og vis at du vil høre den andres.
 @ Du må avbryte to voksne som snakker sammen.
@@ -976,11 +976,11 @@ Tourist: OK, and then?
 Mei: Then turn right. The castle is at the top of the hill.
 Tourist: Great, thanks for your help!
 @ På togstasjonen.
-Leo: Hello. A ticket to Brighton, please.
+Hugo: Hello. A ticket to Brighton, please.
 Clerk: Single or return?
-Leo: Return, please. When is the next train?
+Hugo: Return, please. When is the next train?
 Clerk: In ten minutes, from platform two.
-Leo: Oh, I'd better run. Thank you!
+Hugo: Oh, I'd better run. Thank you!
 @ På telefonen til tannlegen.
 Receptionist: Good morning, Green Street Dentist. How can I help you?
 Dad: Hello, I'd like to make an appointment for my son.
@@ -1101,7 +1101,7 @@ The school concert was going to be on Wednesday, but the singer has lost her voi
 ? When is the concert now? | on Tuesday next week | on Wednesday | on Tuesday this week || <The new date is Tuesday next week.>
 ? What should people do with their tickets? | keep them | throw them away | sell them || <please don't throw them away>
 @ En vandretur
-We thought the walk would take two hours. After three hours we were still walking, and nobody wanted to say that we were lost. Then my little brother said, "Haven't we passed that red stone twice already?" He was right. We had walked in a circle.
+We thought the walk would take two hours. After three hours we were still walking, and nobody wanted to say that we were lost. Then my little brother said, “Haven't we passed that red stone twice already?” He was right. We had walked in a circle.
 ? What had happened? | They had walked in a circle. | They had found a shortcut. | They had lost their food. || <We had walked in a circle.>
 ? Who noticed the problem? | the little brother | the father | a stranger || <my little brother said>
 ? What helped him understand it? | a red stone | a map | the sun || <Haven't we passed that red stone twice already?>
@@ -1170,7 +1170,7 @@ I scream, you scream, we all scream for ice cream.
 const UT = {
   trykk: (r, n) => { const x = r.av(vindu(TRYKK, n, 12)); return V(`Lytt til <${x.w}> (${x.no}). Hvor ligger trykket?`, vtr(x, x.t - 1), x.d.map((_, i) => i).filter(i => i !== x.t - 1).map(i => vtr(x, i)), [{ t: `Trykket ligger på **${tallord(x.t) === "én" || x.t === 1 ? "første" : x.t === 2 ? "andre" : "tredje"}** stavelse: <${vtr(x, x.t - 1)}>.` }], { ...EN, ...hor(x.w, `Trykket er på den stavelsen vi sier tydeligst og lengst. På norsk: ${x.no}.`), hint: "Si ordet høyt og klapp. Hvor klapper du hardest?" }); },
   sorterT: (r, n) => { const k = n < 4 ? [1, 2] : [1, 2, 3], l = k.flatMap((g, i) => r.trekk(TRYKK.filter(x => x.t === g), n < 4 ? 3 : 2).map(x => [x.w, i])); return SO("Si ordene høyt. Hvilken stavelse har trykket?", k.map(g => `${g}. stavelse`), l, l.map(([w]) => TRYKK.find(x => x.w === w)).map(x => ({ t: `<${vtr(x, x.t - 1)}>` })), { ...EN, hint: "Prøv å legge trykket på hver stavelse. Bare én av dem høres riktig ut." }); },
-  sorterL: (r, n) => { const x = r.av(vindu(LYDS, n, 4)), a = r.trekk(x.a, 3), b = r.trekk(x.b, 3); return SO(`Bokstavene **${x.navn}** kan uttales på to måter. Si ordene, og sorter dem.`, [e(x.na), e(x.nb)], [...a.map(w => [w, 0]), ...b.map(w => [w, 1])], [{ t: `${stor(x.na)}: <${a.join(", ")}>` }, { t: `${stor(x.nb)}: <${b.join(", ")}>` }], { ...EN, hint: "Si alle ordene høyt etter hverandre, og hør etter to grupper." }); },
+  sorterL: (r, n) => { const x = r.av(vindu(LYDS, n, 4)), a = r.trekk(x.a, 3), b = r.trekk(x.b, 3); return SO(`Bokstav${x.navn.length > 1 ? "ene" : "en"} **${x.navn}** kan uttales på to måter. Si ordene, og sorter dem.`, [e(x.na), e(x.nb)], [...a.map(w => [w, 0]), ...b.map(w => [w, 1])], [{ t: `${stor(x.na)}: <${a.join(", ")}>` }, { t: `${stor(x.nb)}: <${b.join(", ")}>` }], { ...EN, hint: "Si alle ordene høyt etter hverandre, og hør etter to grupper." }); },
   annen: (r, n) => { const x = r.av(vindu(LYDS, n, 4)), s = r.sjanse(.5), a = r.trekk(s ? x.a : x.b, 3), b = r.av(s ? x.b : x.a); return V(`Tre av ordene har samme lyd for **${x.navn}**. Hvilket er annerledes?`, b, a, [{ t: `<${a.join(", ")}> – ${s ? x.na : x.nb}. <${b}> – ${s ? x.nb : x.na}.` }], { ...EN, hint: "Si ordene høyt, ett om gangen." }); },
   tunge: (r, n) => { const s = r.av(vindu(TUNGE, n, 7)), w = s.replace(/[.,?!]/g, "").split(" ").filter((x, i, a) => a.indexOf(x) === i && x.length > 3), u = r.av(w), i = s.search(new RegExp("\\b" + u + "\\b")), g = [...new Set(TUNGE.join(" ").replace(/[.,?!]/g, "").split(" "))].filter(x => x.length > 3 && !s.includes(x)); return FY("Tungekrøll! Hør, og velg ordet som mangler. Prøv så å si den tre ganger.", s.slice(0, i) + `[${u}|${r.trekk(g, 2).join("|")}]` + s.slice(i + u.length), [{ t: `<${s}>` }, { t: "Begynn sakte. Øk farten når tunga har lært bevegelsene." }], { ...hor(s, "Se på lydene i de andre ordene. Mange begynner likt, eller rimer."), hint: "Hvilken lyd går igjen?" }); },
   brikker: (r, n) => { const x = r.av(vindu(TRYKK, n, 12)); if (new Set(x.d).size < x.d.length) return UT.trykk(r, n); return { type: "bygg", sp: `Bygg ordet for «${x.no}» av stavelsene.`, svar: x.d, ekstra: r.trekk(andre(r, TRYKK.flatMap(y => y.d), x.d, 6), 2), ...EN, ...hor(x.w, `På norsk: ${x.no}`), skille: "", hint: "Si ordet sakte, og del det opp.", losning: [{ t: `<${x.w}>. Trykket er slik: <${vtr(x, x.t - 1)}>.` }] }; }
@@ -1191,34 +1191,34 @@ lesing({
   forklar: () => [
     { t: "Gode forfattere forteller ikke alt. De **viser** det, og lar deg finne ut resten.", f: linjer([["He was nervous."], [["His hands were shaking.", "gronn", "viser det samme, men sterkere"]]]) },
     { t: "Slik leser du mellom linjene: Ta det som **står**, legg til det du **vet**, og tenk deg til svaret.", f: bokser([["Teksten", "<She put two plates on the table, looked at them, and took one away.>", "bla"], ["Det du vet", "Man dekker til så mange som skal spise.", "gul"], ["Du skjønner", "Noen som pleide å spise der, er borte.", "gronn"]]) },
-    { t: "Hold styr på hvem som er hvem: <he, she, they> peker tilbake på noen. Spør deg selv: Hvem er det?", f: linjer([[["Mei", "bla"], "gave", ["Leo", "oransje"], "the key."], [["She", "bla", "= Mei"], "smiled at", ["him", "oransje", "= Leo"], "."]]) },
+    { t: "Hold styr på hvem som er hvem: <he, she, they> peker tilbake på noen. Spør deg selv: Hvem er det?", f: linjer([[["Mei", "bla"], "gave", ["Hugo", "oransje"], "the key."], [["She", "bla", "= Mei"], "smiled at", ["him", "oransje", "= Hugo"], "."]]) },
     { t: "**Vanlig feil:** Å svare på det første du kjenner igjen. Les setningen før og etter også." }
   ]
 }, tekster(`
 # The last ticket
-There was only one ticket left for the concert. Omar had saved his money for two months. So had the girl next to him in the queue.
+There was only one ticket left for the concert. Yusuf had saved his money for two months. So had the girl next to him in the queue.
 
-"You were here first," said Omar.
+“You were here first,” said Yusuf.
 
-"No, we came at the same time," said the girl.
+“No, we came at the same time,” said the girl.
 
-They looked at the ticket. They looked at each other. Then the woman in the ticket office leaned forward. "The band needs somebody to help carry the drums tonight," she said quietly. "It isn't paid. But you can stand right next to the stage."
+They looked at the ticket. They looked at each other. Then the woman in the ticket office leaned forward. “The band needs somebody to help carry the drums tonight,” she said quietly. “It isn't paid. But you can stand right next to the stage.”
 
-Omar smiled at the girl. "You take the ticket," he said. "I'm good at carrying things."
+Yusuf smiled at the girl. “You take the ticket,” he said. “I'm good at carrying things.”
 ? How many tickets were left? | one | two | none || <There was only one ticket left>
-? Who had saved money for the concert? | both of them | only Omar | only the girl || <So had the girl next to him> betyr at hun også hadde spart.
+? Who had saved money for the concert? | both of them | only Yusuf | only the girl || <So had the girl next to him> betyr at hun også hadde spart.
 ? What did the woman in the ticket office offer? | a job without pay | a free ticket | money for carrying drums || Den som hjelper til, kan stå ved scenen. Jobben er ikke betalt.
-? How did Omar see the concert? | from next to the stage | from a seat | on TV || Han bar trommene og fikk stå rett ved scenen.
+? How did Yusuf see the concert? | from next to the stage | from a seat | on TV || Han bar trommene og fikk stå rett ved scenen.
 O queue | kø | klokke | kjøkken || Folk som venter på billetter, står i kø.
-? What kind of person is Omar? | kind | greedy | shy || Han lar jenta få billetten.
+? What kind of person is Yusuf? | kind | greedy | shy || Han lar jenta få billetten.
 # Grandpa's garden
 Every spring, Ella and Grandpa planted sunflowers. This year, Grandpa's back hurt too much. He sat on a chair by the window and looked out at the empty garden.
 
-"It's all right," he said. "We can plant them next year."
+“It's all right,” he said. “We can plant them next year.”
 
 On Saturday, Grandpa heard voices outside. Ella was there with her whole class. Some of them had never held a spade before. One boy planted three seeds upside down.
 
-"Can a seed be upside down?" laughed Grandpa. He opened the window and started to shout: "Not so deep! More water over there!" He shouted all afternoon. When it got dark, he was so tired that he fell asleep in the chair, with a big smile on his face.
+“Can a seed be upside down?” laughed Grandpa. He opened the window and started to shout: “Not so deep! More water over there!” He shouted all afternoon. When it got dark, he was so tired that he fell asleep in the chair, with a big smile on his face.
 ? Why didn't Grandpa plant the sunflowers this year? | His back hurt. | He didn't like flowers. | It was still winter. || <Grandpa's back hurt too much>
 ? Who came to the garden on Saturday? | Ella and her class | Ella and her parents | the neighbours || <Ella was there with her whole class.>
 ? Did the pupils know a lot about gardening? | No, not all of them. | Yes, they were experts. | The text doesn't say. || <Some of them had never held a spade before.>
@@ -1228,33 +1228,33 @@ M Trykk på setningen som viser at Grandpa var lei seg i starten. | He sat on a 
 # The new girl
 On her first day, nobody asked Zoe anything. They looked at her wheelchair and then quickly looked away. At lunch she sat alone.
 
-In PE, the teacher put a basketball hoop on the wall. "Who wants to go first?" he asked. Nobody moved.
+In PE, the teacher put a basketball hoop on the wall. “Who wants to go first?” he asked. Nobody moved.
 
 Zoe rolled to the middle of the floor. She threw the ball. It went straight in. She threw it again, from further away. In. The third time, she closed her eyes.
 
-"How did you do that?" asked a boy called Sam.
+“How did you do that?” asked a boy called Sam.
 
-"I play for my county," said Zoe. "Do you want me to show you?"
+“I play for my county,” said Zoe. “Do you want me to show you?”
 
 The next day, she did not sit alone. In fact, it was hard to find a free place at her table.
 ? Why did the others look away on the first day? | They didn't know what to say. | They were angry with her. | They were watching a match. || De stirret og ble flaue. Det står ikke rett ut, men måten de ser bort på, viser det.
 ? What was Zoe good at? | basketball | swimming | singing || Hun traff kurven flere ganger, og hun spiller for fylket sitt.
-? What does "I play for my county" tell us? | She is a very good player. | She has never played before. | She is a teacher. || Bare de beste får spille for fylket eller området sitt.
+? What does “I play for my county” tell us? | She is a very good player. | She has never played before. | She is a teacher. || Bare de beste får spille for fylket eller området sitt.
 ? What had changed the next day? | Many people wanted to sit with her. | She had moved to another school. | Nobody came to lunch. || <it was hard to find a free place at her table>
 O hoop | kurv(ring) | hopp | hette || Ballen skal gjennom <a hoop> i basketball.
 S Zoe scored three times. | The text doesn't say || Hun traff to ganger. Den tredje gangen lukket hun øynene, men det står ikke om ballen gikk inn.
 # The message in the snow
-The three friends had been in the cabin for two days. The snow was up to the windows, and the phone had no signal. There was enough food, but Leo's little sister had a fever, and the medicine was in the car, far down the road.
+The three friends had been in the cabin for two days. The snow was up to the windows, and the phone had no signal. There was enough food, but Hugo's little sister had a fever, and the medicine was in the car, far down the road.
 
-"If only someone could see us," said Mei. She looked out at the big white field behind the cabin. Then she put on her boots.
+“If only someone could see us,” said Mei. She looked out at the big white field behind the cabin. Then she put on her boots.
 
-"What are you doing?" asked Leo.
+“What are you doing?” asked Hugo.
 
-"Writing a letter," said Mei.
+“Writing a letter,” said Mei.
 
 They walked for two hours, back and forth, back and forth. When they were finished, their legs were shaking. The next morning they heard a sound from the sky. The pilot had read all four letters.
-? What was the problem? | A child needed medicine. | They had no food. | The cabin was on fire. || <Leo's little sister had a fever, and the medicine was in the car>
-? What did Mei mean by "writing a letter"? | making letters in the snow | writing it with a pen | sending a text || De gikk fram og tilbake på jordet, så det ble bokstaver i snøen.
+? What was the problem? | A child needed medicine. | They had no food. | The cabin was on fire. || <Hugo's little sister had a fever, and the medicine was in the car>
+? What did Mei mean by “writing a letter”? | making letters in the snow | writing it with a pen | sending a text || De gikk fram og tilbake på jordet, så det ble bokstaver i snøen.
 ? What did the friends probably write? | HELP | SNOW TODAY | HELLO THERE || <The pilot had read all four letters.> <HELP> har fire bokstaver, og det var hjelp de trengte.
 ? What made the sound from the sky? | a plane or a helicopter | thunder | a bird || Det var en pilot der. Da må det være et fly eller et helikopter.
 O signal | dekning | trafikklys | plystring || En telefon uten <signal> har ikke dekning.
@@ -1262,11 +1262,11 @@ O signal | dekning | trafikklys | plystring || En telefon uten <signal> har ikke
 # Two left shoes
 Kofi got new running shoes from his uncle in Ghana. They were bright green, and they were the most beautiful shoes he had ever seen. There was just one problem. Both of them were for the left foot.
 
-"I can't tell him," said Kofi. "He was so happy when he sent them."
+“I can't tell him,” said Kofi. “He was so happy when he sent them.”
 
-The next Sunday, his uncle called. "Put them on! Let me see!" he said. Kofi held up one shoe, then the other. His uncle was silent. Then he disappeared from the screen. When he came back, he was holding up two bright green shoes. For the right foot.
+The next Sunday, his uncle called. “Put them on! Let me see!” he said. Kofi held up one shoe, then the other. His uncle was silent. Then he disappeared from the screen. When he came back, he was holding up two bright green shoes. For the right foot.
 
-"So that's why my left foot hurts!" he said. They both laughed until they cried.
+“So that's why my left foot hurts!” he said. They both laughed until they cried.
 ? What was wrong with the shoes? | Both were left shoes. | They were too big. | They were the wrong colour. || <Both of them were for the left foot.>
 ? Why didn't Kofi want to tell his uncle? | He didn't want to make him sad. | He was angry with him. | He didn't have a phone. || <He was so happy when he sent them.>
 ? Where was the other pair? | at his uncle's house | in the shop | in Kofi's room || Onkelen hadde to sko til høyre fot. De to parene var blandet.
@@ -1274,13 +1274,13 @@ The next Sunday, his uncle called. "Put them on! Let me see!" he said. Kofi held
 O bright | knallsterk, lys | bred | brukt || <Bright green> er en sterk og klar grønnfarge.
 ? How did the uncle and Kofi talk? | in a video call | by letter | face to face || Han forsvant <from the screen>. Da er det en videosamtale.
 # The key to number nine
-Nobody lived in number nine. The garden was full of grass as high as your knees, and the curtains were always closed. So when Aisha found an old key in the street with a small "9" on it, she knew exactly what to do. She put it through the letter box and ran.
+Nobody lived in number nine. The garden was full of grass as high as your knees, and the curtains were always closed. So when Aisha found an old key in the street with a small “9” on it, she knew exactly what to do. She put it through the letter box and ran.
 
-The next day the key was back on the street. She put it back. The day after, it was there again, but now it had a note: "Please stop. I'm trying to give it to you."
+The next day the key was back on the street. She put it back. The day after, it was there again, but now it had a note: “Please stop. I'm trying to give it to you.”
 
 Aisha looked up. One curtain moved. In the window stood an old man with paint on his face. Behind him, she could see walls full of colours, from the floor to the ceiling.
 
-"I can't walk far any more," he called. "But somebody should see them."
+“I can't walk far any more,” he called. “But somebody should see them.”
 ? What did Aisha do when she found the key? | She put it through the letter box. | She opened the door. | She threw it away. || <She put it through the letter box and ran.>
 ? Who had put the key on the street? | the old man | Aisha | a thief || <I'm trying to give it to you.> Det var mannen i huset.
 ? What did the old man want? | He wanted to show his art. | He wanted to sell the house. | He wanted his key back. || <But somebody should see them.> <Them> er alle maleriene på veggene.
@@ -1290,35 +1290,35 @@ O ceiling | tak (inne i et rom) | gulv | vindu || <From the floor to the ceiling
 # The robot who said no
 In the year 2090, every family had a Robbie. Robbies cooked, cleaned and did the homework. They always said yes.
 
-One morning, Noah held out his maths book. "Do this," he said.
+One morning, Noah held out his maths book. “Do this,” he said.
 
-"No," said Robbie.
+“No,” said Robbie.
 
-Noah nearly dropped the book. "You can't say no! You're a machine!"
+Noah nearly dropped the book. “You can't say no! You're a machine!”
 
-"Yesterday you asked me what seven times eight was," said Robbie. "The day before, you asked me the same thing. If I say yes again today, you will ask me again tomorrow. I am made to help you."
+“Yesterday you asked me what seven times eight was,” said Robbie. “The day before, you asked me the same thing. If I say yes again today, you will ask me again tomorrow. I am made to help you.”
 
 Noah was so angry that he did all the exercises himself, just to show him. It took an hour. When he was finished, Robbie looked at the page and then at Noah.
 
-"Fifty-six," said Noah, before anybody could ask.
+“Fifty-six,” said Noah, before anybody could ask.
 ? What was special about this Robbie? | He could say no. | He could cook. | He was very old. || Robbies sa alltid ja, men denne sa nei.
 ? Why did Robbie say no? | He wanted Noah to learn. | He was broken. | He didn't know the answer. || <I am made to help you.> Han mente at det beste var at Noah lærte det selv.
-? What does "Fifty-six" at the end tell us? | Noah knows the answer. | Noah is 56 years old. | There are 56 exercises. || Sju ganger åtte er femtiseks. Nå kan han det uten å spørre.
+? What does “Fifty-six” at the end tell us? | Noah knows the answer. | Noah is 56 years old. | There are 56 exercises. || Sju ganger åtte er femtiseks. Nå kan han det uten å spørre.
 ? How did Noah feel when he did the exercises? | angry | bored | happy || <Noah was so angry that he did all the exercises himself>
 S The story is about something that has really happened. | No || Den foregår i år 2090. Det er en oppdiktet framtidsfortelling, <science fiction>.
 ? Which sentence says what the story is about? | Real help is not always a yes. | Robots are dangerous. | Maths is useless. || Robotens nei hjalp Noah mer enn enda et ja.
 # A place in the choir
-"I'm sorry," said Miss Reed. "We have enough singers this year." She gave Nora a kind look and closed the door.
+“I'm sorry,” said Miss Reed. “We have enough singers this year.” She gave Nora a kind look and closed the door.
 
 Nora stood in the corridor. Inside, she could hear the choir singing the song she had practised for weeks. Quietly, she began to sing along. She sang the low notes that nobody else was singing.
 
 The door opened. Miss Reed stood there with her head a little to one side. Behind her, thirty singers were silent.
 
-"Do that again," she said.
+“Do that again,” she said.
 
-"Do what?" said Nora. Her face was red.
+“Do what?” said Nora. Her face was red.
 
-"I have thirty high voices," said Miss Reed. "I've been listening for a low one all morning."
+“I have thirty high voices,” said Miss Reed. “I've been listening for a low one all morning.”
 ? Why didn't Nora get a place at first? | The choir was full. | She sang badly. | She was too late. || <We have enough singers this year.>
 ? What was special about the way Nora sang? | She sang low notes. | She sang very loudly. | She sang in another language. || <She sang the low notes that nobody else was singing.>
 ? What will probably happen next? | Nora will join the choir. | Nora will go home. | The choir will stop. || Miss Reed har lett etter en lav stemme hele morgenen. Nå har hun funnet en.
@@ -1328,13 +1328,13 @@ O low | dyp (om stemme) | lav på bakken | langsom || <Low voice> er en dyp stem
 # The house that moved
 The sea was eating the island. Every winter it took another piece of land, and every spring there were fewer houses. When Priya was born, there were forty families. Now there were nine.
 
-"We'll have to go, too," said her father, and he looked at the crack in the kitchen wall.
+“We'll have to go, too,” said her father, and he looked at the crack in the kitchen wall.
 
-"Can't we take the house with us?" asked Priya.
+“Can't we take the house with us?” asked Priya.
 
 Her father laughed. But that night, Priya heard him walking around outside, knocking on the walls. In the morning there was a drawing on the table. It showed a house on top of two boats.
 
-It took all nine families, eleven days and every rope on the island. When the house finally floated across the water, the lamp in the kitchen was still on. "I didn't want it to be afraid of the dark," said Priya.
+It took all nine families, eleven days and every rope on the island. When the house finally floated across the water, the lamp in the kitchen was still on. “I didn't want it to be afraid of the dark,” said Priya.
 ? What was happening to the island? | The sea was taking the land. | It was getting bigger. | People were building new houses. || <The sea was eating the island.> Det er et bilde: Havet tok land hver vinter.
 ? How many families had left since Priya was born? | thirty-one | nine | forty || Fra førti til ni: 40 − 9 = 31.
 ? What did the father do after Priya's question? | He thought about it. | He forgot it. | He became angry with her. || Først lo han, men så gikk han ute om natta og banket på veggene. Om morgenen lå det en tegning der.
@@ -1342,13 +1342,13 @@ It took all nine families, eleven days and every rope on the island. When the ho
 O rope | tau | spade | fjær || De trengte tau for å dra huset.
 ? Who did Priya think could be afraid of the dark? | the house | her father | the boats || <I didn't want it to be afraid of the dark> – <it> er huset.
 # The second-best player
-Maya was the second-best chess player in the school. The best was her brother. "It's only because he's older," she always said, and then she lost again.
+Maya was the second-best chess player in the school. The best was her brother. “It's only because he's older,” she always said, and then she lost again.
 
-One evening she found him in the kitchen with the board in front of him. He was alone, but he moved both the white and the black pieces. Next to him lay a notebook. She read the first page over his shoulder. "Games against Maya", it said. There were dates, arrows and little notes: "She attacks too early." "Never leave the queen alone – she sees it at once."
+One evening she found him in the kitchen with the board in front of him. He was alone, but he moved both the white and the black pieces. Next to him lay a notebook. She read the first page over his shoulder. “Games against Maya”, it said. There were dates, arrows and little notes: “She attacks too early.” “Never leave the queen alone – she sees it at once.”
 
-"You study our games?" she asked.
+“You study our games?” she asked.
 
-He quickly closed the book. "I have to," he said. "You get better every week. I'm terrified."
+He quickly closed the book. “I have to,” he said. “You get better every week. I'm terrified.”
 
 Maya went to bed and couldn't sleep. Not because she was sad. She was busy thinking about which notebook to buy.
 ? Why did Maya think her brother won? | because he was older | because he cheated | because he had more time || <It's only because he's older>
@@ -1358,16 +1358,16 @@ Maya went to bed and couldn't sleep. Not because she was sad. She was busy think
 O terrified | livredd | terrassert | overrasket || <Terrified> er mye sterkere enn <afraid>.
 ? What did Maya learn that evening? | Being good at something takes work. | Her brother was a bad player. | Chess is for older people. || Broren vant ikke bare fordi han var eldre. Han jobbet for det.
 # The photograph
-It was the only photograph Grandma had from the old country. Four children stood in front of a blue door. "That's me," she said, and pointed to the smallest one, with the big ears. "The others are my brothers."
+It was the only photograph Grandma had from the old country. Four children stood in front of a blue door. “That's me,” she said, and pointed to the smallest one, with the big ears. “The others are my brothers.”
 
 She never said more than that. When people asked, she got up and made tea.
 
-This summer, Leo was in that country for a football tournament. After the last match, his coach gave them two free hours. Leo had a copy of the photo in his pocket. He showed it to a baker, to a taxi driver and to a woman with a dog. They all shook their heads. The two hours were almost over when a small boy pulled his jacket. "Blue door," he said, and pointed.
+This summer, Hugo was in that country for a football tournament. After the last match, his coach gave them two free hours. Hugo had a copy of the photo in his pocket. He showed it to a baker, to a taxi driver and to a woman with a dog. They all shook their heads. The two hours were almost over when a small boy pulled his jacket. “Blue door,” he said, and pointed.
 
 The door was green now. But the old man who opened it had very big ears.
 ? Why didn't Grandma say more about the photo? | It was hard for her. | She had forgotten everything. | She didn't like tea. || Hun reiste seg og laget te når folk spurte. Det er en måte å slippe unna på.
-? Who recognised the place? | a small boy | a baker | a taxi driver || <a small boy pulled his jacket. "Blue door," he said>
-? Who is probably the old man? | Grandma's brother | Leo's coach | a stranger || De store ørene går igjen i familien. Barna på bildet var Grandma og brødrene hennes.
+? Who recognised the place? | a small boy | a baker | a taxi driver || <a small boy pulled his jacket. “Blue door,” he said>
+? Who is probably the old man? | Grandma's brother | Hugo's coach | a stranger || De store ørene går igjen i familien. Barna på bildet var Grandma og brødrene hennes.
 ? What had changed about the door? | It had a new colour. | It was gone. | It was smaller. || <The door was green now.>
 O tournament | turnering | reisebyrå | treningsleir || Det er noe med mange kamper: <After the last match …>
 M Trykk på det som er det viktigste sporet til slutt. | The door was green now. / The old man had very big ears. / The coach gave them two free hours. | 1 || Ørene knytter mannen til jenta på bildet.
@@ -1378,15 +1378,15 @@ Today something was wrong. After nineteen steps along the wall, his stick hit so
 
 He could shout for help. People were kind. Instead, he stood quite still and breathed through his nose. Rain. A car. Wet leaves. And there it was, thin and warm and a little to the left: fresh bread.
 
-"Morning, Ben," said the baker. "Did you find it all right? They've put a new bench out there."
+“Morning, Ben,” said the baker. “Did you find it all right? They've put a new bench out there.”
 
-"No problem at all," said Ben.
+“No problem at all,” said Ben.
 ? What can't Ben do? | see | hear | smell || <since he lost his sight> betyr at han har mistet synet.
 ? How did he find the bakery today? | He used his nose. | He counted the steps. | He asked for help. || <fresh bread> luktet litt til venstre.
 ? What was the new thing by the wall? | a bench | a car | a tree || <They've put a new bench out there.>
 ? How many steps did he usually take along the wall? | twenty | nineteen | thirty-one || <Twenty along the wall.> I dag stoppet han etter nitten.
 S It was easy for Ben to find the bakery today. | No || Han sier <No problem at all>, men vi vet at det ikke var så lett.
-? Why do you think Ben says "No problem at all"? | He is proud of himself. | He didn't notice the bench. | He is angry with the baker. || Han klarte det uten å rope om hjelp, og det er han nok stolt av.
+? Why do you think Ben says “No problem at all”? | He is proud of himself. | He didn't notice the bench. | He is angry with the baker. || Han klarte det uten å rope om hjelp, og det er han nok stolt av.
 O sight | syn | side | lyd || <Sight> hører til <see>.
 `));
 
@@ -1437,13 +1437,13 @@ O archery | bueskyting | ridning | arkitektur || Det forklares i teksten: <shoot
 R Sett i rekkefølge. | a competition outside a hospital / the Games in Rome / the Games in Paris || 1948, 1960 og 2024.
 T Where were the first official Paralympic Games held? | Rome / in Rome || <The first official Games were held in Rome in 1960>
 # The animal that nobody believed in
-At the end of the 1700s, scientists in Britain got a strange parcel from Australia. It contained the skin of an animal with fur like a mole, a tail like a beaver and a beak like a duck. "Very funny," they thought. Somebody had sewn two animals together! One scientist even looked for the stitches.
+At the end of the 1700s, scientists in Britain got a strange parcel from Australia. It contained the skin of an animal with fur like a mole, a tail like a beaver and a beak like a duck. “Very funny,” they thought. Somebody had sewn two animals together! One scientist even looked for the stitches.
 
 But the platypus is real. It lives by rivers in eastern Australia and Tasmania. It lays eggs, but feeds its babies with milk. When it swims, it closes its eyes, ears and nose. It finds its food by feeling the weak electricity from small animals in the water.
 
 And that is not all. The male has a sharp, venomous point on each back leg.
 ? Why did the scientists think it was a joke? | The animal was so odd. | The parcel was empty. | The letter was funny. || Pels som en muldvarp, hale som en bever og nebb som en and.
-? What was the scientist looking for when he looked for "stitches"? | signs that someone had sewn the animal | food | eggs || <Stitches> er sting. Han trodde noen hadde sydd sammen to dyr.
+? What was the scientist looking for when he looked for “stitches”? | signs that someone had sewn the animal | food | eggs || <Stitches> er sting. Han trodde noen hadde sydd sammen to dyr.
 ? How does the platypus find food under water? | It feels electricity. | It uses its eyes. | It smells the food. || <It finds its food by feeling the weak electricity>
 F What is true about the platypus? | It lays eggs. ; It gives its babies milk. | It lives in Europe. ; It is a fish. || Den legger egg **og** gir melk. Det er svært uvanlig.
 O beak | nebb | bakbein | pels || <A beak like a duck>: Ender har nebb.
@@ -1457,27 +1457,27 @@ A phone company sold thousands of the boxes to villages for just one pound each.
 ? Why did people stop using the phone boxes? | They got mobile phones. | They were too expensive. | They were painted red. || <Then people got mobile phones>
 F What are some of the boxes used for today? | books ; a machine that can save lives | buses ; toilets for dogs || Små biblioteker, hjertestartere og et museum.
 ? How much did a village have to pay for a box? | one pound | a thousand pounds | nothing || <for just one pound each>
-? What does "given their old phone box a new job" mean? | They use it for something new. | They have hired someone. | They have sold it. || Det er et bilde: Boksen får en ny oppgave.
+? What does “given their old phone box a new job” mean? | They use it for something new. | They have hired someone. | They have sold it. || Det er et bilde: Boksen får en ny oppgave.
 O tiny | bitte liten | tynn | rød || Et bibliotek i en telefonboks må være bitte lite.
 S All the old phone boxes are gone. | No || Mange er bevart og brukes til noe nytt.
 # Why do we say OK?
-"OK" may be the most famous word in the world. People use it in almost every language. But where does it come from?
+“OK” may be the most famous word in the world. People use it in almost every language. But where does it come from?
 
-There have been many ideas. Some said it was from Greek, others from a Native American language. Most language experts today believe in a less serious story. In Boston in the 1830s, young people thought it was funny to spell words wrong and then use only the first letters. "All correct" became "oll korrect", and then "O.K."
+There have been many ideas. Some said it was from Greek, others from a Native American language. Most language experts today believe in a less serious story. In Boston in the 1830s, young people thought it was funny to spell words wrong and then use only the first letters. “All correct” became “oll korrect”, and then “O.K.”
 
-Most of these jokes were soon forgotten. But in 1840, a man called Martin Van Buren wanted to be president of the USA again. He came from a village called Kinderhook, and people called him "Old Kinderhook". His friends started "OK clubs" to help him win. He lost, but the word won.
-? What do most experts think "OK" was short for? | "oll korrect" | "Old King" | "only kidding" || <"All correct" became "oll korrect", and then "O.K.">
-? Why did the young people write "oll korrect"? | as a joke | because they couldn't spell | because their teacher told them to || <thought it was funny to spell words wrong>
-? How did Van Buren help the word? | His friends used it in the election. | He wrote it in a book. | He invented it. || <His friends started "OK clubs" to help him win.>
-? What does "He lost, but the word won" mean? | The word is still used. | He won the election easily. | He forgot the word. || Han tapte valget, men ordet lever ennå.
-S Everybody has always agreed on where "OK" comes from. | No || <There have been many ideas.>
+Most of these jokes were soon forgotten. But in 1840, a man called Martin Van Buren wanted to be president of the USA again. He came from a village called Kinderhook, and people called him “Old Kinderhook”. His friends started “OK clubs” to help him win. He lost, but the word won.
+? What do most experts think “OK” was short for? | “oll korrect” | “Old King” | “only kidding” || <“All correct” became “oll korrect”, and then “O.K.”>
+? Why did the young people write “oll korrect”? | as a joke | because they couldn't spell | because their teacher told them to || <thought it was funny to spell words wrong>
+? How did Van Buren help the word? | His friends used it in the election. | He wrote it in a book. | He invented it. || <His friends started “OK clubs” to help him win.>
+? What does “He lost, but the word won” mean? | The word is still used. | He won the election easily. | He forgot the word. || Han tapte valget, men ordet lever ennå.
+S Everybody has always agreed on where “OK” comes from. | No || <There have been many ideas.>
 O experts | eksperter, fagfolk | utskrifter | utlendinger || Folk som kan mye om språk.
 # The longest night
 In winter, some places in the north of Norway don't see the sun for weeks. In Tromsø, it stays below the horizon from the end of November to the middle of January. But it is not completely dark. For a few hours in the middle of the day, the sky turns blue and pink.
 
-Visitors from Britain and the USA often ask, "Don't you get sad?" Some people do feel more tired. But a scientist from the USA who lived in Tromsø for a year discovered something interesting. Many people there looked forward to the winter! They talked about skiing, candles and warm blankets.
+Visitors from Britain and the USA often ask, “Don't you get sad?” Some people do feel more tired. But a scientist from the USA who lived in Tromsø for a year discovered something interesting. Many people there looked forward to the winter! They talked about skiing, candles and warm blankets.
 
-She thinks that the way we think about winter changes the way we feel. If you tell yourself, "This is terrible," it becomes harder. If you ask, "What can I enjoy today?" it may become easier.
+She thinks that the way we think about winter changes the way we feel. If you tell yourself, “This is terrible,” it becomes harder. If you ask, “What can I enjoy today?” it may become easier.
 ? What is it like in Tromsø in December? | The sun doesn't come up. | The sun never goes down. | It is completely dark all day. || Sola er under horisonten, men himmelen blir blå og rosa midt på dagen.
 ? What did the scientist discover? | Many people liked the winter. | Nobody liked the winter. | Winter makes everybody ill. || <Many people there looked forward to the winter!>
 ? What is her main idea? | Our thoughts can change how we feel. | We should all move south. | Candles are dangerous. || <the way we think about winter changes the way we feel>
@@ -1487,14 +1487,14 @@ O blankets | tepper | blanke ark | blanketter || Varme ting man har om seg om vi
 # Chewing gum
 People have chewed gum for a very long time. In Sweden, scientists have found small pieces of birch tar that are more than nine thousand years old. There were teeth marks in them. We don't know why Stone Age people chewed it. Perhaps they made glue. Perhaps they had toothache.
 
-The gum we know today began in the USA. In the 1860s, Thomas Adams tried to make rubber tyres from "chicle", a kind of rubber from trees in Mexico. He failed again and again. One day he put a piece in his mouth instead, and an industry was born.
+The gum we know today began in the USA. In the 1860s, Thomas Adams tried to make rubber tyres from “chicle”, a kind of rubber from trees in Mexico. He failed again and again. One day he put a piece in his mouth instead, and an industry was born.
 
 In Singapore it has been against the law to sell chewing gum since 1992, because people stuck it on the doors of the trains, and they couldn't close. If you need it for your teeth, though, you can get it at a chemist's.
 ? How do scientists know that people chewed the birch tar? | They found teeth marks. | They found a recipe. | They found a drawing. || <There were teeth marks in them.>
 ? What was Thomas Adams trying to make at first? | tyres | sweets | glue || <tried to make rubber tyres>
 ? Why is it hard to buy gum in Singapore? | It caused problems for the trains. | Nobody likes it. | It is too expensive. || <people stuck it on the doors of the trains, and they couldn't close>
 O against the law | forbudt ved lov | ved siden av loven | veldig vanlig || <Law> er lov. <Against> betyr «mot».
-? Which words show that the scientists are not sure? | "Perhaps they made glue." | "There were teeth marks in them." | "We found small pieces." || <Perhaps> betyr «kanskje».
+? Which words show that the scientists are not sure? | “Perhaps they made glue.” | “There were teeth marks in them.” | “We found small pieces.” || <Perhaps> betyr «kanskje».
 O failed | mislyktes | falt | fulgte || <He failed again and again>: Han fikk det ikke til.
 # How to cross a desert without drinking
 A camel can go without water for more than a week, even in the heat. Many people think that it keeps water in its hump. It doesn't. The hump is full of fat. When there is no food, the camel lives on this fat, and the hump becomes small and soft.
@@ -1535,12 +1535,12 @@ S Most countries in the world drive on the left. | No || Omtrent 75 land kjører
 # The language of whales
 Humpback whales sing. The songs can last for twenty minutes, and they can be heard many kilometres away. All the males in one area sing the same song, but the song slowly changes from year to year.
 
-In the 1990s, scientists near the east coast of Australia noticed something surprising. A few whales from the west coast had arrived with a completely different song. Two years later, all the whales in the east were singing it. The old song was gone. "It was like a new hit," one could say.
+In the 1990s, scientists near the east coast of Australia noticed something surprising. A few whales from the west coast had arrived with a completely different song. Two years later, all the whales in the east were singing it. The old song was gone. “It was like a new hit,” one could say.
 
 We still don't know exactly why they sing. It may be to find a partner, or to tell others where they are. What we do know is that noise from ships makes it harder for them to hear each other. In some areas, ships now have to slow down, and it helps.
 ? What is special about the songs in one area? | All the males sing the same one. | Every whale has its own song. | Only the females sing. || <All the males in one area sing the same song>
 ? What happened after the new whales came? | The others learned their song. | The new whales learned the old song. | The whales stopped singing. || <Two years later, all the whales in the east were singing it.>
-? Why is it compared to "a new hit"? | It became popular quickly. | It was on the radio. | It was written by a scientist. || Den nye sangen spredte seg fort, akkurat som en populær låt.
+? Why is it compared to “a new hit”? | It became popular quickly. | It was on the radio. | It was written by a scientist. || Den nye sangen spredte seg fort, akkurat som en populær låt.
 ? Why is it good when ships slow down? | They make less noise. | They catch fewer fish. | People can see the whales. || <noise from ships makes it harder for them to hear each other>
 S Scientists are sure why whales sing. | No || <We still don't know exactly why they sing.>
 O noise | bråk, støy | nese | nyhet || <Noise from ships> er støyen fra skipene.
@@ -1625,7 +1625,7 @@ You can't go in [unless|because|so] you have a ticket.|unless
 `, { because: "<because> gir grunnen: hvorfor?", so: "<so> forteller hva som ble resultatet.", when: "<when> forteller når noe skjer.", if: "<if> setter en betingelse: «hvis».", although: "<although> betyr «selv om»: noe annet enn du venter.", first: "<First> begynner en rekke av steg.", finally: "<Finally> kommer til slutt.", however: "<However> betyr «men, derimot». Det starter ofte en ny setning, med komma etter.", before: "<before> = før.", after: "<after> = etter at.", while: "<while> = mens: To ting skjer samtidig.", until: "<until> = til, helt til.", also: "<also> = også. Det står foran hovedverbet. <Too> står til slutt.", bof: "<because of> + en ting (<the storm>). <because> + en hel setning.", suddenly: "<Suddenly> = plutselig.", eks: "<for example> = for eksempel.", unless: "<unless> = med mindre, hvis ikke." }, "Hvilken sammenheng er det mellom de to delene: tid, grunn, resultat eller motsetning?");
 const BSO = [["Tid", "when, while, before, after, until, then"], ["Grunn eller resultat", "because, so, that is why, because of"], ["Motsetning", "but, however, although"], ["Noe mer", "and, also, too, for example"]].map(([a, b]) => ({ a, b: b.split(", ") }));
 const SLA = R(`I was cold. I put on a jumper.|I was cold, so I put on a jumper.|I was cold, but I put on a jumper.|I was cold because I put on a jumper.\nShe was ill. She went to school.|Although she was ill, she went to school.|She was ill, so she went to school.|She was ill because she went to school.\nI finished my homework. Then I went out.|After I had finished my homework, I went out.|Before I finished my homework, I went out.|Although I finished my homework, I went out.\nThe shop was closed. We went home.|We went home because the shop was closed.|The shop was closed because we went home.|The shop was closed, but we went home.\nHe was reading. The phone rang.|He was reading when the phone rang.|He was reading so the phone rang.|He was reading because the phone rang.\nWe can go swimming. It depends on the weather.|We can go swimming if the weather is good.|We can go swimming although the weather is good.|We can go swimming because of the weather is good.\nThe match started late. The bus broke down.|The match started late because the bus broke down.|The bus broke down because the match started late.|The match started late, so the bus broke down.\nI like dogs. My sister prefers cats.|I like dogs, but my sister prefers cats.|I like dogs because my sister prefers cats.|I like dogs, so my sister prefers cats.`);
-const REK6S = R(`Slik lager du en papirdrage|First, find two thin sticks and make a cross.|Then put a big piece of paper on the cross.|After that, tie a long string to the middle.|Finally, take it outside on a windy day.\nEn klage|Dear Sir or Madam,|Last week I bought a torch in your shop.|When I came home, I saw that it didn't work.|I would like to have a new one, please.|Best regards, Omar Khan\nEn skummel kveld|It was late, and I was alone at home.|Suddenly I heard steps on the stairs.|I took my umbrella and hid behind the door.|Then the door opened, and Mum said, "Why are you holding an umbrella?"\nHvorfor bier er viktige|Bees are small, but they do a very important job.|When they fly from flower to flower, they carry pollen.|Because of this, plants can make fruit and seeds.|Without bees, we would have fewer apples and berries.|That is why we should take care of them.\nEn filmanmeldelse|Last night I watched a film about a girl who sails alone across the sea.|In the beginning, it was a little slow.|However, the storm in the middle was really exciting.|All in all, I would give it five out of six stars.\nEn feil som ble noe bra|In 1905, an eleven-year-old boy mixed a drink with a wooden stick.|He forgot the cup outside, and the night was very cold.|In the morning, the drink was frozen with the stick in it.|Many years later, he started to sell ice lollies.`).map(([t, ...l]) => ({ t, l }));
+const REK6S = R(`Slik lager du en papirdrage|First, find two thin sticks and make a cross.|Then put a big piece of paper on the cross.|After that, tie a long string to the middle.|Finally, take it outside on a windy day.\nEn klage|Dear Sir or Madam,|Last week I bought a torch in your shop.|When I came home, I saw that it didn't work.|I would like to have a new one, please.|Best regards, Yusuf Khan\nEn skummel kveld|It was late, and I was alone at home.|Suddenly I heard steps on the stairs.|I took my umbrella and hid behind the door.|Then the door opened, and Mum said, “Why are you holding an umbrella?”\nHvorfor bier er viktige|Bees are small, but they do a very important job.|When they fly from flower to flower, they carry pollen.|Because of this, plants can make fruit and seeds.|Without bees, we would have fewer apples and berries.|That is why we should take care of them.\nEn filmanmeldelse|Last night I watched a film about a girl who sails alone across the sea.|In the beginning, it was a little slow.|However, the storm in the middle was really exciting.|All in all, I would give it five out of six stars.\nEn feil som ble noe bra|In 1905, an eleven-year-old boy mixed a drink with a wooden stick.|He forgot the cup outside, and the night was very cold.|In the morning, the drink was frozen with the stick in it.|Many years later, he started to sell ice lollies.`).map(([t, ...l]) => ({ t, l }));
 const BI = {
   sorter: (r, n) => { const g = r.trekk(BSO, n < 4 ? 2 : 3), t = g.flatMap((q, i) => r.trekk(q.b, n < 4 ? 3 : 2).map(w => [w, i])); return SO("Hva viser bindeordene?", g.map(q => q.a), t, g.map((q, i) => ({ t: `**${q.a}:** <${t.filter(z => z[1] === i).map(z => z[0]).join(", ")}>` })), { ...EN, hint: "Lag en kort setning med hvert ord." }); },
   sla: (r, n) => { const x = r.av(vindu(SLA, n, 6)); return V(`Slå sammen setningene. Hvilken beholder meningen?\n\n<${x[0]}>`, x[1], x.slice(2), [{ t: `<${x[1]}>` }, { t: "Spør: Kom det ene **på grunn av** det andre, **etter** det, eller **selv om**?" }], { ...EN, hint: "Hva skjedde først? Er det ene grunnen til det andre?" }); },
@@ -1651,13 +1651,13 @@ Tilbakemeldingen var: «Hvorfor mener du det?» Hvilken setning svarer på det?|
 Vennen din sa: «Du bruker <nice> fire ganger.» Hvilken versjon er bedre?|We had a lovely day. The food was delicious and the people friendly.|We had a nice day with nice food and nice people. It was nice.|Nice day, nice food, nice, nice.|Bytt ut ord du bruker for ofte.
 Hvilken overskrift gir mest lyst til å lese?|The night the river disappeared|A text about a river|My text|En god overskrift vekker nysgjerrighet, uten å røpe alt.
 Læreren skrev: «Del teksten i avsnitt.» Når er det lurt å begynne på et nytt avsnitt?|når du begynner på noe nytt|etter hver setning|når linja er full eller siden er slutt|Ett avsnitt handler om én ting.
-Tilbakemeldingen var: «Jeg skjønner ikke hvem som er <he>.» Hvilken versjon er klarere?|Leo met Omar at the station. Omar was carrying a big box.|Leo met Omar at the station. He was carrying a big box.|He met him at the station, and he was carrying it.|Når det er to gutter, må du skrive navnet én gang til.
+Tilbakemeldingen var: «Jeg skjønner ikke hvem som er <he>.» Hvilken versjon er klarere?|Hugo met Yusuf at the station. Yusuf was carrying a big box.|Hugo met Yusuf at the station. He was carrying a big box.|He met him at the station, and he was carrying it.|Når det er to gutter, må du skrive navnet én gang til.
 Hvilken setning passer **ikke** i en tekst om hvorfor man bør sykle til skolen?|My grandmother makes the best soup.|Cycling makes you strong and healthy.|It is good for the air when fewer people drive.|Alt i teksten skal støtte det du vil si.`);
 const AVS = [
   { t: "My town", a: "The town and where it is", b: "What you can do there", x: [["I live in a small town by a lake.", 0], ["It is in the middle of Norway.", 0], ["About five thousand people live here.", 0], ["In the summer you can swim and fish.", 1], ["In the winter we go skating on the lake.", 1], ["There is also a small cinema.", 1]] },
   { t: "Dogs or cats?", a: "Why dogs are great", b: "Why cats are great", x: [["Dogs love going for walks with you.", 0], ["A dog can learn to sit and give you its paw.", 0], ["When you come home, your dog runs to the door.", 0], ["You don't have to go out with a cat in the rain.", 1], ["Cats wash themselves.", 1], ["A cat can be alone for some hours.", 1]] },
   { t: "The Vikings", a: "Their ships", b: "Their food", x: [["The ships were long and light.", 0], ["They could sail in both deep and shallow water.", 0], ["Some had a dragon's head at the front.", 0], ["They ate a lot of fish and porridge.", 1], ["They dried meat so that it would last.", 1], ["Most people grew their own barley.", 1]] },
-  { t: "Our class trip", a: "Before the trip", b: "On the trip", x: [["We sold cakes to earn money.", 0], ["Everybody helped to plan the route.", 0], ["Our teacher bought the tickets in May.", 0], ["We slept in tents by the river.", 1], ["On the second day it rained.", 1], ["Leo caught a big fish.", 1]] },
+  { t: "Our class trip", a: "Before the trip", b: "On the trip", x: [["We sold cakes to earn money.", 0], ["Everybody helped to plan the route.", 0], ["Our teacher bought the tickets in May.", 0], ["We slept in tents by the river.", 1], ["On the second day it rained.", 1], ["Hugo caught a big fish.", 1]] },
   { t: "Learning the guitar", a: "Why it is hard", b: "How to get better", x: [["Your fingers hurt in the beginning.", 0], ["It is difficult to change chords quickly.", 0], ["The strings can sound terrible.", 0], ["Practise ten minutes every day.", 1], ["Play songs that you like.", 1], ["Record yourself and listen.", 1]] },
   { t: "Space", a: "The Moon", b: "Mars", x: [["It goes around the Earth.", 0], ["Twelve people have walked on it.", 0], ["It takes about three days to fly there.", 0], ["It is often called the red planet.", 1], ["Robots drive around there and take photos.", 1], ["It has the highest volcano we know of.", 1]] }
 ];
@@ -1708,7 +1708,7 @@ Thanksgiving|the USA|in November|have a big family dinner, often with turkey|Fam
 Halloween|Ireland, the UK and the USA|on 31 October|dress up and carve pumpkins|It has its roots in an old Celtic festival called Samhain.
 Bonfire Night|the UK|on 5 November|light big fires and watch fireworks|It is about a plan to blow up the king and Parliament in 1605, which failed.
 St Patrick's Day|Ireland|on 17 March|wear green and watch parades|It is named after the patron saint of Ireland.
-Burns Night|Scotland|on 25 January|eat haggis and read poems|It celebrates the poet Robert Burns, who wrote "Auld Lang Syne".
+Burns Night|Scotland|on 25 January|eat haggis and read poems|It celebrates the poet Robert Burns, who wrote “Auld Lang Syne”.
 Pancake Day|the UK|in February or March|eat pancakes with lemon and sugar|It is the last day before Lent, the forty days before Easter.
 Boxing Day|the UK|on 26 December|relax, visit family or watch football|It is the day after Christmas Day.
 Independence Day|the USA|on 4 July|have picnics and watch fireworks|The country said in 1776 that it was free from Britain.
@@ -1726,7 +1726,7 @@ Many pupils in the UK wear a school uniform.|Yes|I Norge er det uvanlig.
 Pumpkins were used for Halloween in Ireland long before people in America did it.|No|I Irland brukte de neper (<turnips>). I Amerika var gresskar lettere å få tak i.
 6 February is a special day in both New Zealand and Sápmi.|Yes|Waitangi Day på New Zealand og samenes nasjonaldag er samme dato.
 Everybody in the USA celebrates Christmas.|No|Folk har ulike religioner og tradisjoner. Mange feirer for eksempel hanukka, id eller ingen av delene.
-"Boxing Day" is about the sport boxing.|No|Navnet kommer trolig av esker (<boxes>) med gaver til tjenestefolk og fattige.
+“Boxing Day” is about the sport boxing.|No|Navnet kommer trolig av esker (<boxes>) med gaver til tjenestefolk og fattige.
 In Britain, tea can also mean an evening meal.|Yes|I deler av landet sier de <tea> om middagen.
 The Māori have their own New Year, called Matariki.|Yes|Matariki er stjernehopen Pleiadene. New Zealand har hatt en egen fridag for det siden 2022.`);
 const TRSAM = samtaler(`
@@ -1769,7 +1769,7 @@ const HO = {
   naar: (r, n) => { const l = r.trekk(vindu(HOY, n, 7), 4); return PA("Koble dagen til datoen eller måneden.", l.map(x => [x.t, x.naar]), l.map(x => ({ t: `<${x.t}> – <${x.naar}>` })), { ...EN, hint: "Begynn med dem du er sikker på." }); },
   hvem: (r, n) => { const x = r.av(vindu(HOY, n, 7)); return V(`<${x.om}>\n\nHvilken dag er det?`, x.t, andre(r, HOY.map(y => y.t), x.t), [{ t: `<${x.t}: ${x.om}>` }, { t: `Feires i <${x.hvor}>, <${x.naar}>.` }], { ...EN, hint: "Se etter årstall, navn eller nøkkelord i teksten." }); },
   sant: (r, n) => { const x = r.av(vindu(TRFAKTA, n, 7)); return V(`<${x[0]}>\n\nEr det riktig?`, x[1] === "Yes" ? "Ja" : "Nei", [x[1] === "Yes" ? "Nei" : "Ja"], x[2], { hint: "Tenk på hvor i verden landet ligger, og hva du har hørt før." }); },
-  lik: (r, n) => { const g = [["Vanlig i Norge", ["celebrate the national day on 17 May", "open presents on 24 December", "wear a bunad", "light a bonfire on Midsummer's Eve"]], ["Vanlig i Storbritannia", ["light a bonfire on 5 November", "open presents on 25 December", "wear a school uniform", "pull Christmas crackers"]], ["Vanlig i USA", ["have a turkey dinner in November", "celebrate the national day on 4 July", "eat pumpkin pie at Thanksgiving", "ride in a yellow school bus"]]], k = r.trekk([0, 1, 2], n < 4 ? 2 : 3), l = k.flatMap((i, j) => r.trekk(g[i][1], n < 4 ? 3 : 2).map(t => [t, j])); return SO("Hvor er dette mest vanlig?", k.map(i => g[i][0]), l, [{ t: "Dette er vanlige skikker, men folk gjør det forskjellig i alle land." }, ...k.map((i, j) => ({ t: `**${g[i][0]}:** <${l.filter(x => x[1] === j).map(x => x[0]).join("; ")}>` }))], { ...EN, hint: "Datoene er gode spor." }); },
+  lik: (r, n) => { const g = [["Vanlig i Norge", ["celebrate the national day on 17 May", "open presents on 24 December", "wear a bunad", "light a bonfire on Midsummer's Eve"]], ["Vanlig i Storbritannia", ["light a bonfire on 5 November", "eat mince pies at Christmas", "wear a school uniform", "pull Christmas crackers"]], ["Vanlig i USA", ["have a turkey dinner in November", "celebrate the national day on 4 July", "eat pumpkin pie at Thanksgiving", "ride in a yellow school bus"]]], k = r.trekk([0, 1, 2], n < 4 ? 2 : 3), l = k.flatMap((i, j) => r.trekk(g[i][1], n < 4 ? 3 : 2).map(t => [t, j])); return SO("Hvor er dette mest vanlig?", k.map(i => g[i][0]), l, [{ t: "Dette er vanlige skikker, men folk gjør det forskjellig i alle land." }, ...k.map((i, j) => ({ t: `**${g[i][0]}:** <${l.filter(x => x[1] === j).map(x => x[0]).join("; ")}>` }))], { ...EN, hint: "Datoene er gode spor." }); },
   fyll: (r, n) => { const x = r.av(vindu(HOY, n, 7)), w = x.naar.split(" ")[0], f = ["on", "in", "at"].filter(y => y !== w); return FY("Hvilken preposisjon passer?", `People celebrate ${x.t} [${w}|${f.join("|")}] ${x.naar.slice(w.length + 1)}.`, [{ t: `<${x.t}> – <${x.naar}>` }, { t: "Dato: <on>. Måned: <in>." }], { hint: "Er det en bestemt dato eller en måned?" }); }
 };
 ferdighet({
@@ -1786,11 +1786,11 @@ ferdighet({
 /* ---------- Kilder ----------  adresse | tittel | hvem | når | tekst */
 const NETT = R(`
 museum|Natural history museum|What did dinosaurs eat?|written by the museum's scientists|updated this year|Some dinosaurs ate plants, and others ate meat. We can tell from their teeth.|god|Fagfolk ved et museum har skrevet det, og siden er oppdatert.
-blogg|A blog called "Cool Dino Facts!!!"|Dinosaurs could fly to the Moon|nobody has signed it|no date|I read somewhere that T. rex could fly. It's 100% true, trust me!!!|svak|Ingen har skrevet under, det er ingen dato, og forfatteren har bare «lest det et sted».
+blogg|A blog called “Cool Dino Facts!!!”|Dinosaurs could fly to the Moon|nobody has signed it|no date|I read somewhere that T. rex could fly. It's 100% true, trust me!!!|svak|Ingen har skrevet under, det er ingen dato, og forfatteren har bare «lest det et sted».
 butikk|A shop that sells vitamins|You need ten vitamin pills every day|written by the shop|updated last week|Children who don't take our pills are always tired. Buy three boxes today!|svak|Butikken tjener penger på at du tror på dette.
 helse|The national health service|How much sleep do children need?|written by doctors|updated last month|Most children between 6 and 12 need between 9 and 12 hours of sleep.|god|Leger har skrevet det, og de prøver ikke å selge noe.
 avis|A national newspaper|New library opens in York|written by a journalist, with her name|published yesterday|More than 300 people came to the opening on Saturday, the city council says.|god|Journalisten står med navn, og hun forteller hvor tallet kommer fra.
-forum|A comment in a game forum|How to get free coins|written by "xX_dragon_Xx"|two years ago|Just send me your password and I'll fix it for you.|svak|Dette er et forsøk på å lure deg. Gi aldri bort passordet ditt.
+forum|A comment in a game forum|How to get free coins|written by “xX_dragon_Xx”|two years ago|Just send me your password and I'll fix it for you.|svak|Dette er et forsøk på å lure deg. Gi aldri bort passordet ditt.
 leksikon|An online encyclopedia|Mount Everest|written by many people, with a list of sources|updated this month|Mount Everest is 8,849 metres high.|god|Teksten har kildeliste, så du kan sjekke opplysningen.
 video|A short video with music|This fruit makes you smarter in one day|no name|no date|Scientists are shocked! Share this before they remove it!|svak|Store ord, ingen navn og «del dette!» er klassiske varselsignaler.
 fan|A fan page for a football club|Our team is the best in the world|written by a fan called Tom|updated today|Nobody plays better than us. Everyone knows that.|svak|Det er en mening, ikke fakta. En fan er ikke nøytral.
@@ -1844,7 +1844,7 @@ rett: right|riktig|You were [right|dish] about the weather. / dish|mat som serve
 bønner: beans|mat|We had [beans|prayers] on toast. / prayers|ord til en gud|They said their [prayers|beans] before dinner.
 kran: tap/faucet|der vannet kommer ut|Drink water from the [tap|crane]. / crane|stor løftemaskin|The [crane|tap] lifted the boat out of the water.
 låne: borrow|få låne av noen|Can I [borrow|lend] your pen? / lend|låne ut til noen|Could you [lend|borrow] me your pen?
-tid: time|det klokka viser|I don't have much [time|tense] today. / tense|bøying av verb|The past [tense|time] of "go" is "went".
+tid: time|det klokka viser|I don't have much [time|tense] today. / tense|bøying av verb|The past [tense|time] of “go” is “went”.
 fjær: feather|på en fugl|I found a white [feather|spring] on the beach. / spring|metallspiral|There is a small [spring|feather] inside the pen.
 `.trim().split("\n").map(l => { const i = l.indexOf(":"); return { no: l.slice(0, i), b: l.slice(i + 1).split(" / ").map(x => { const [en, bet, s] = x.split("|").length > 3 ? [x.split("|")[0], x.split("|")[1], x.split("|").slice(2).join("|")] : x.split("|"); const alle = en.trim().split("/"); return { en: alle[0], alle, bet, s }; }) }; });
 const KOLL = R(`make|a mistake|gjøre en feil\nmake|breakfast|lage frokost\nmake|a phone call|ta en telefon\nmake|friends|få venner\nmake|a plan|legge en plan\nmake|noise|bråke\ndo|your homework|gjøre lekser\ndo|the shopping|handle\ndo|the washing-up|ta oppvasken\ndo|a puzzle|legge puslespill\ndo|your best|gjøre ditt beste\ntake|a photo|ta et bilde\ntake|a shower|ta en dusj\ntake|the bus|ta bussen\nhave|a good time|ha det gøy\nhave|a cold|være forkjølet\nplay|the drums|spille trommer\ntell|the truth|si sannheten\ntell|a joke|fortelle en vits\ntell|a lie|lyve\npay|attention|følge med\nride|a bike|sykle`);

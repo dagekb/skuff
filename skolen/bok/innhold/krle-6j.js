@@ -4,7 +4,7 @@
    Hadithene er fra Bukhari (den tørste hunden 2363, venstre og høyre hånd 660). Fosen: Høyesterett 11. oktober 2021, avtaler i 2023 og 2024. */
 {
 BOKER["krle-6"].mer = [...(BOKER["krle-6"].mer || []), () => {
-const { S, FA, HAND, G, P, L, C, E, R, TX, TL, toning, fig, scene, slump, mork, kropp, byste, portrett, muren, hage, kortrad, sti, sky, blad, tank, tuster, rug, botte, kanne, brakka, tre, SPOR } = BOKER["krle-6"].v();
+const { notat, S, FA, HAND, G, P, L, C, E, R, TX, TL, toning, fig, scene, slump, mork, kropp, byste, portrett, muren, hage, kortrad, sti, sky, blad, tank, tuster, rug, botte, kanne, brakka, tre, SPOR } = BOKER["krle-6"].v();
 const natt = () => { const r = slump(31); return scene(1000, 360, toning(1000, 260, "#131c36", "#33476e") + [...Array(120)].map(() => { const x = r() * 1000, y = r() * 210; return C(Math.round(x), Math.round(y), +(.8 + r() * 1.6).toFixed(1), "#fdf6d8"); }).join("") + P("M0 60Q260 10 480 80T1000 40V90Q760 120 520 124T0 116Z", "#8fa0c8", 0, S, 'opacity=".16"') + L("M700 40L772 74", "#fdf6d8", 3) + C(700, 40, 3.4, "#fff") + muren(0, 206, 1000, 60, 12).replace(/opacity="[^"]*"/g, "") + R(0, 0, 0, 0, "none") + R(0, 262, 1000, 98, "#4c5a3e") + P("M150 286H850L890 344H110Z", "#5d3f54") + L("M140 300H860M122 328H878", "#b9923f", 3)
   + [["harleen", 250], ["eskil", 410], ["thivya", 570], ["luwam", 730]].map(([n, x]) => G(x, 270, .72, byste(n, { munn: "o" }))).join("") + R(0, 0, 1000, 360, "#131c36", 0, 0, S, 0).replace("/>", ' opacity=".22"/>'), { alt: "Fire barn sitter på et teppe ved muren om natta og ser opp mot stjernehimmelen. Et stjerneskudd faller." }); };
 // Tre måter å dele 60 liter på
@@ -57,7 +57,7 @@ Store spørsmål kan bli tunge om natta. Da er det fint å si dem høyt til noen
   ], oppg: [
     { grad: 1, sp: "Undersøke, begrunne eller tro?\na) Hvor mye regnet det i juli?\nb) Bør naboer hjelpe hverandre?\nc) Har mennesker en sjel?", svar: "a) undersøke b) begrunne c) tro" },
     { grad: 2, sp: "Hvem får mest når man deler\na) etter behov?\nb) etter innsats?\nc) likt?", svar: "a) den som trenger mest b) den som har gjort mest c) ingen, alle får det samme" },
-    { grad: 3, sp: "Velg den rettferdige måten å dele på i hvert tilfelle, og begrunn: a) sju pizzastykker på sju venner, b) plaster etter et fall, c) premien i en tegnekonkurranse.", linjer: 4, svar: "Eksempel: a) Likt, for alle er like sultne. b) Behov, for bare den som blør, trenger det. c) Innsats, for den som har laget den beste tegningen, skal vinne." },
+    { grad: 3, sp: "Velg den rettferdige måten å dele på i hvert tilfelle, og begrunn: a) sju pizzastykker på sju venner, b) plaster etter et fall, c) premien i en tegnekonkurranse.", linjer: 4, svar: "Eksempel: a) Likt, for alle er like sultne. b) Behov, for bare den som blør, trenger det. c) Innsats, for den som har laget den beste tegningen, skal vinne. Du kan velge annerledes hvis du har en god grunn. Kanskje har ett av de sju barna ikke spist siden frokost." },
     { grad: 4, sp: "Velg to av svarene i tabellen om lidelse. Hva kan hvert av dem gi en som har det vondt? Kan det også såre?", linjer: 5, svar: "Eksempel: «Gud lider sammen med oss» kan gjøre at man ikke føler seg alene, men en som ikke tror, får lite ut av det. «Ingen har ment det» kan gi trøst fordi det ikke er en straff, men det kan også føles tomt." },
     { grad: 5, sp: "Skriv et stort spørsmål du har lurt på. Skriv to ulike svar med begrunnelse, og én innvending mot hvert.", linjer: 7, svar: "Eksempel: Er det mulig å være helt snill? Ja, for man kan alltid prøve. Innvending: Å prøve er ikke det samme som å klare det. Nei, for noen ganger må man velge hvem man skal hjelpe. Innvending: Da er man kanskje så snill som det går an." }
   ] },
@@ -93,7 +93,7 @@ I 2021 sa Høyesterett, som er den øverste domstolen i Norge, at tillatelsen br
     { grad: 5, sp: "Velg to av de åtte tradisjonene. Skriv en kort samtale der de blir enige om *hva* de skal gjøre med tomme flasker i hagen, men har ulike grunner.", linjer: 7, svar: "Eksempel: Kåre: «Vi må pante dem. Gud har gitt oss ansvar for jorda.» Berit: «Enig. De som kommer etter oss, skal slippe å rydde.» Kåre: «Da tar jeg sekken.» Berit: «Og jeg tar pengene med til tank nummer to.»" }
   ] },
   { navn: "Nå har jeg lov", ferd: [], km: "KM14602 KM14603", inn: [
-    `Søndag 23. august var det møte igjen. Det hadde regnet hver uke, og tanken var full. Daniela satt på en stol ved døra. Eskil hadde hageboka på fanget.
+    `Søndag 23. august var det møte igjen. Det hadde regnet hver uke, og tanken var full. Jonny var hjemme igjen. Daniela satt på en stol ved døra. Eskil hadde hageboka på fanget.
 
 Marisol reiste seg før Kåre rakk å slå med klubba.
 
@@ -123,7 +123,7 @@ Kåre reiste seg langsomt. Han var rød i ansiktet. «Det er *jeg* som har vanne
 
 «Nei», sa Harleen. «Det er meg!»`,
     { f: fem(), t: "Halima, Marisol, Kåre, Harleen og Berit. Én person kan ikke ha fem par føtter." },
-    `De hadde gått dit hver for seg i sju uker. Alle hadde brukt av sine egne liter, og alle trodde at de var den eneste. Eskil åpnet hageboka, og de gikk gjennom sporene ett for ett.`,
+    `De hadde gått dit hver for seg i fem uker, helt til regnet kom. Alle hadde brukt av sine egne liter, og alle trodde at de var den eneste. Eskil åpnet hageboka, og de gikk gjennom sporene ett for ett.`,
     { tab: [["Sporet", "Hvem?", "Hvorfor da?"], ["mynteblad, før kl. 07", "Halima", "Den første bussen går kl. 05.10."], ["sko med hull, etter kl. 07.30", "Marisol", "Nattevakta er slutt."], ["ring etter ei stålbøtte, kveld", "Harleen", "Bøtta er fra kjøkkenet i gurdwaraen."], ["to knær og lukt bed", "Berit", "Hun så hva som *ikke* var ugress."], ["tresko, tidlig", "Kåre", "Han ville ikke bli sett av noen."]], t: "Løsningen på parsell 13." },
     { les: "Hvorfor?", av: "Fra hageboka, søndag 23. august", tekst: `**Halima:** «Profeten fortalte om en mann som så en tørst hund. Han klatret ned i en brønn og hentet vann til den i skoen sin, og Gud tilga ham. Og det beste er å gi så stille at venstre hånd ikke vet hva den høyre gjør.»
 
@@ -190,7 +190,7 @@ Oddvar spiste én skive av hvert. Så tok han en liten tøypose opp av skjortelo
     { grad: 2, sp: "Bla tilbake i boka, og finn to hint om hva som vokste på parsell 13.", linjer: 3, svar: "Eksempel: I kapittel 5 står det at skogfinnene sådde rug i varm aske, og Oddvar sier at de burde skrive mer om rugen. I kapittel 6 brenner han granbar og sår ett og ett korn mens aska er varm." },
     { grad: 3, sp: "Hva er taushetsplikt? Nevn to yrker som har det, og forklar hvorfor det er viktig.", linjer: 4, svar: "Taushetsplikt betyr at du ikke har lov til å fortelle det du får vite på jobben om andre. Sykepleiere, leger, lærere og prester har det. Folk må tørre å fortelle hva som er galt uten å være redde for at det sprer seg." },
     { grad: 4, sp: "Bruk de fire måtene å tenke på fra kapittel 9 (plikt, følge, dyd og nærhet). Hvilken passer best til Kåre, og hvilken passer best til Berit? Begrunn.", linjer: 4, svar: "Eksempel: Kåre tenker plikt: Det er rett, og derfor skal det gjøres. Berit tenker nærhet: Noe levende foran henne trengte vann, og hun kunne hjelpe. Man kan også si at hun tenker på følgen: Uten vann dør planten." },
-    { grad: 5, sp: "Fem personer med ulik tro og ulikt livssyn gjorde det samme. Betyr det at det ikke spiller noen rolle hva man tror? Drøft.", linjer: 7, svar: "Eksempel: Nei. Troen eller livssynet ga hver av dem en grunn og kraft til å gjøre det, også når de var slitne og hadde lite selv. Men det viser at folk med ulike grunner kan bli enige om hva som er godt å gjøre. Derfor kan de bo side om side og samarbeide." }
+    { grad: 5, sp: "Fem personer med ulik tro og ulikt livssyn gjorde det samme. Betyr det at det ikke spiller noen rolle hva man tror? Drøft.", linjer: 7, svar: "Eksempel: Nei. Troen eller livssynet ga hver av dem en grunn og kraft til å gjøre det, også når de var slitne og hadde lite selv. Men det viser at folk med ulike grunner kan bli enige om hva som er godt å gjøre. Derfor kan de bo side om side og samarbeide. Et annet godt svar: For rugen spilte det ingen rolle hvorfor vannet kom. For den som bærer det, kan grunnen bety alt." }
   ] }
 ], sam: [
   "Noen spørsmål kan vi undersøke, noen må vi begrunne, og noen handler om tro.",
@@ -198,6 +198,6 @@ Oddvar spiste én skive av hvert. Så tok han en liten tøypose opp av skjortelo
   "Klima er været over mange år. At mennesker varmer opp kloden, er fakta. Hva vi bør gjøre, er et spørsmål om verdier.",
   "Religioner, livssyn og filosofi har ulike grunner til å ta vare på jorda.",
   "Folk kan gjøre den samme gode handlingen av ulike grunner."
-] };
+], samf: notat("Hageboka, august året etter", ["Skar rugen på parsell 13. Den var høyere enn Kåre.", "90 aks på én tust. Oddvar ga seg der.", "Ni slags bakst, én slags rug.", "Fikk ti korn i en pose.", "Jeg har det IKKE travelt."]) };
 return [kap]; }];
 }

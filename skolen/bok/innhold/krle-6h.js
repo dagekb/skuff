@@ -28,7 +28,7 @@ Ammamma sa noe på tamil og slo ut med armen. Den gikk fra parsell 1 til parsell
 
 Thivya bor med foreldrene, lillebroren og ammamma i en leilighet med tre rom. Berit og Solveig er gift med hverandre. Ruth er enke. Erlend har samboer og to barn og sier at de «skal gifte seg når de får tid». Eskil bor annenhver uke hos moren og faren. Han har to tannbørster og én hagebok.`,
     { f: teppe(), t: "Kvelden 24. juli. **Hvor mange familier ser du? Kan du egentlig se det?**" },
-    { f: F.bilde("familier", { navn: true, anim: false }), t: "Mer enn tre av fire barn i Norge bor sammen med begge foreldrene sine (SSB). Resten bor på mange andre måter." },
+    { f: F.bilde("familier", { navn: true, anim: false }), t: "Mer enn tre av fire barn i Norge bor sammen med begge foreldrene sine (SSB, 2026). Resten bor på mange andre måter." },
     `### Hva sier tradisjonene?
 Alle de store religionene og livssynene mener at familien er viktig. I de ti bud, som både jøder og kristne bruker, står det at du skal hedre far og mor. I Koranen står det at du skal være god mot foreldrene dine og snakke vennlig til dem når de blir gamle. I hinduismen er det en del av dharma å ta seg av familien. Humanister legger vekt på at omsorg er noe vi velger å gi hverandre.
 
@@ -76,8 +76,8 @@ I dag regnes du som voksen når du fyller 18. Men mange tradisjoner markerer at 
     `### Rettigheter du har nå
 FNs **barnekonvensjon** gjelder alle under 18 år. Den ble vedtatt i 1989. Noe av det viktigste er at du skal bli hørt, at du har rett til tanke- og trosfrihet, og at ingen har lov til å slå deg eller skade deg.
 
-Foreldre har rett til å oppdra barna i sin egen tro. Samtidig skal de ta mer og mer hensyn til hva barnet mener. I Norge kan du selv melde deg inn i eller ut av et trossamfunn når du er 15 år.`,
-    { f: sti([["12 år", ["Det du mener,", "skal telle", "ekstra mye."]], ["15 år", ["Du velger", "trossamfunn", "selv."]], ["18 år", ["Du er voksen", "og kan", "gifte deg."]]], { w: 230, r: 42, h: 190 }), t: "Du har rett til å si hva du mener lenge før du er tolv." },
+Foreldre har rett til å oppdra barna i sin egen tro. Samtidig skal de høre på barnet. Jo eldre du blir, jo mer skal det du mener, telle. I Norge kan du selv melde deg inn i eller ut av et trossamfunn når du er 15 år.`,
+    { f: sti([["Nå", ["Du har rett", "til å bli", "hørt."]], ["15 år", ["Du velger", "trossamfunn", "selv."]], ["18 år", ["Du er voksen", "og kan", "gifte deg."]]], { w: 230, r: 42, h: 190 }), t: "Noe får du bestemme selv først når du er eldre, men retten til å bli hørt har du alt nå." },
     `**Hvis noen gjør deg vondt eller truer deg, er det aldri din skyld.** Du kan ringe **Alarmtelefonen for barn og unge på 116 111**. Det er gratis og åpent hele døgnet, og du trenger ikke å si hva du heter. Er det fare akkurat nå, ringer du politiet på **112**. Du kan også snakke med helsesykepleieren, en lærer eller en annen voksen du stoler på. Hjelper det ikke, så si det til én til.`,
     { snakk: "a) Halima brøt en regel da hun kjørte en runde til. Var det riktig?\n\nb) Hva var det viktigste Halima gjorde: kjørte, lyttet, sa nei eller ringte?\n\nc) Hva kan du gjøre hvis en venn forteller deg noe slikt og ber deg om å ikke si det til noen?", navn: "Om bussen" },
     `Ruth reiste seg for å gå hjem. Hun la hånda på skulderen til Halima og lot den ligge der en stund. Så så hun bort på parsell 13.

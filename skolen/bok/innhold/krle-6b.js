@@ -95,10 +95,10 @@ Målet for mange er å bli fri fra kretsløpet, så sjelen kan forenes med brahm
 I India har folk lenge vært delt i **kaster**, grupper man blir født inn i. Noen har stått høyt og fått alle fordelene, og andre er blitt behandlet svært dårlig. Siden 1950 har den indiske grunnloven forbudt å gjøre forskjell på folk på grunn av kaste. Likevel skjer det fortsatt, og mange hinduer arbeider for å få slutt på det.
 
 ### Å ikke skade er også en kraft
-**Mahatma Gandhi** gjorde ahimsa til en måte å kjempe på. I 1930 styrte britene India, og de la skatt på salt. Vanlige folk hadde ikke lov til å lage sitt eget. Gandhi gikk 390 kilometer til havet, og flere og flere ble med. Da han kom fram, bøyde han seg og tok opp litt salt fra stranda. Tusenvis gjorde det samme, og fengslene ble fulle. Ingen av dem slo tilbake.`,
+**Mahatma Gandhi** gjorde ahimsa til en måte å kjempe på. I 1930 styrte britene India, og de la skatt på salt. Vanlige folk hadde ikke lov til å lage sitt eget. Gandhi gikk 390 kilometer til havet, og flere og flere ble med. Da han kom fram, bøyde han seg og tok opp litt salt fra stranda. Tusenvis gjorde det samme, og fengslene ble fulle. De som gikk sammen med Gandhi, hadde lovet å ikke slå tilbake.`,
     { f: F.flyt(["Gandhi går mot havet", "Mange slutter seg til", "Folk lager salt selv", "Titusenvis blir arrestert", "Hele verden følger med"]), t: "Saltmarsjen i 1930. India ble fritt i 1947." },
     `### Et problem i ei bøtte
-Så var det sneglene. «Hun kan ikke slippe dem ut i skogen», sa Berit, som var biologilærer før hun ble pensjonist. «Brunsneglen kom til Norge med planter fra utlandet i 1980-årene. Der ute spiser den opp maten til andre dyr.»
+Så var det sneglene. «Hun kan ikke slippe dem ut i skogen», sa Berit, som var biologilærer før hun ble pensjonist. «Brunskogsneglen kom til Norge med planter fra utlandet i 1980-årene. Der ute spiser den opp maten til andre dyr.»
 
 Ammamma satte ned bøtta. Hun tenkte lenge.
 
@@ -118,7 +118,7 @@ Mange hinduer spiser ikke kjøtt på grunn av ahimsa. Andre gjør det. Hjemme ho
     { grad: 2, sp: "Hva gjorde Gandhi da han kom fram til havet, og hvorfor var det forbudt?", linjer: 2, svar: "Han tok opp salt fra stranda. Britene hadde bestemt at folk ikke fikk lage sitt eget salt, for de tok skatt på det." },
     { grad: 3, sp: "Hvorfor kan tanken om samsara få noen til å slutte å spise kjøtt?", linjer: 3, svar: "Hvis sjelen kan bli født på nytt i et dyr, er dyr og mennesker nært knyttet til hverandre. Da vil mange ikke skade dyr. Tanken heter ahimsa." },
     { grad: 4, sp: "En på nettet skriver: «Han er fattig. Det er karmaen hans, så vi trenger ikke å hjelpe.» Skriv et svar som bruker ordet *dharma*.", linjer: 4, svar: "Eksempel: Du kan ikke vite hvorfor noen er fattig. Mange hinduer mener at det er din dharma, altså din plikt, å hjelpe den som trenger det. Lar du være, er det også en handling som får følger." },
-    { grad: 5, sp: "Hva ville du gjort med sneglene? Velg en løsning, gi to grunner og svar på én innvending.", linjer: 6, svar: "Eksempel: Jeg ville satt opp kanter og drept dem som var innenfor, så raskt som mulig. Brunsneglen skader naturen, og folk trenger maten. Noen vil si at det er galt å drepe dyr. Det er jeg enig i, og derfor ville jeg ikke drept flere enn nødvendig." }
+    { grad: 5, sp: "Hva ville du gjort med sneglene? Velg en løsning, gi to grunner og svar på én innvending.", linjer: 6, svar: "Eksempel: Jeg ville satt opp kanter og drept dem som var innenfor, så raskt som mulig. Brunskogsneglen skader naturen, og folk trenger maten. Noen vil si at det er galt å drepe dyr. Derfor ville jeg ikke drept flere enn nødvendig. Et annet godt svar: Jeg ville bare bygd kanter rundt bedene. Da skader jeg ingen, og maten får være i fred. Noen vil si at sneglene da går til naboen. Derfor måtte alle ha bygd kanter sammen." }
   ] }
 ], sam: [
   "Hinduismen har over en milliard tilhengere. Den har ingen grunnlegger og ingen felles leder.",
