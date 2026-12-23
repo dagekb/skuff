@@ -103,7 +103,8 @@ Kartdataene ligger i `fag/kart.js` (laget av `lag-kart.js`, ikke rør den) og la
 
 ## Illustrasjoner og modeller: naturfag, KRLE, fysikk, kjemi og biologi (`js/bilde.js`, `js/sim.js`, `tegn/`)
 Tegningene ligger i `tegn/*.js`, og alle står i `tegn/OVERSIKT.md` med deler, valg og tall (lages av `node stjernereisen/tegn-test.js --oversikt`). Planen sier hvilke filer trinnet bruker: `tegn: ["kropp", "celle"]`
-(eller på et kapittel). Bare de lastes ned. Trengs kartene, skrives også `"kart"`.
+på planen, eller helst på hvert kapittel, for bare de lastes ned til telefonen. Trengs kartene, skrives også `"kart"`. `node stjernereisen/plan-test.js <fag>-<trinn>` sier hvilke filer hvert kapittel mangler eller
+laster uten å bruke (dyrene i `F.naeringsnett`, `F.naeringskjede` og `F.energipyramide` kommer fra `dyr`, så da trengs både `"natur"` og `"dyr"`, eller `lett: true`).
 - `F.bilde("oye")` er tegningen uten navn. Valg: `navn: true` (alle navnene) eller `navn: ["linse", "iris"]`, `tall: ["linse", "iris"]` (1, 2 … i den rekkefølgen), `spor: "linse"` (delen får et spørsmålstegn), `lys: "linse"` eller en liste
   (delen lyser), `demp: true` (resten blir svakt), `utforsk: true` (trykk på delene og les om dem), `utsnitt: [x, y, bredde, høyde]`, `maks: 260` (største bredde i piksler), `anim: false` og `alt`.
   `BILDER.oye.deler.linse` = [navnet, punktet, plassen til navnet, forklaringen]: bruk navnene derfra, så stemmer oppgaven med tegningen.
