@@ -928,7 +928,7 @@ const SPEK = [[380, "#6a1fb0"], [430, "#3a3ff0"], [480, "#1fa6e8"], [520, "#22b8
 sim("straling", {
   navn: "Stråling fra et varmt legeme (svart legeme)", b: 380, h: 320, bunn: "",
   styr: { T: ["Overflatetemperatur", 3000, 10000, 100, "K"] }, start: { T: 5800 },
-  verdi: o => ({ topp: WIEN / o.T, utstraling: SB * o.T ** 4 }), les: o => [["Bølgelengden med mest stråling", tall(WIEN / o.T, 0) + " nm"], ["Utstråling per m²", `$${pot(SB * o.T ** 4)}$ W/m²`], ["Sammenlignet med sola", tall((o.T / 5800) ** 4, (o.T / 5800) ** 4 < 1 ? 2 : 1) + " ganger"]],
+  verdi: o => ({ topp: WIEN / o.T, utstraling: SB * o.T ** 4 }), les: o => [["Bølgelengden med mest stråling", tall(WIEN / o.T, 0) + " nm"], ["Utstråling per m²", `${pot(SB * o.T ** 4)} W/m²`], ["Sammenlignet med sola", tall((o.T / 5800) ** 4, (o.T / 5800) ** 4 < 1 ? 2 : 1) + " ganger"]],
   tegn: (h, o) => {
     const x0 = 50, b = 298, y1 = 262, H = 150, X = l => x0 + l / 2000 * b, L = WIEN / o.T, mx = PLANCK(L, o.T), kurve = (T, k) => { const p = fra(97, i => { const l = 40 + i * 20.4; return [X(l), y1 - PLANCK(l, T) / k * H]; }); return p; }, f = glod(o.T), k = mx, G = [4000, 6000, 8000].filter(T => T < o.T - 500).slice(-2), p = kurve(o.T, k), under = q => linjer([[X(40), y1], ...q, [X(2000), y1]], true);
     const spk = h.lin(SPEK.map(([l, c]) => [c, (l - 380) / 370]), 0), spr = op => rekt(X(380), y1 - H - 14, X(750) - X(380), H + 14, 0, spk, "", 0, `opacity="${op}"`);
