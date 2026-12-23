@@ -75,7 +75,7 @@ Så reiste Herman seg og kikket ned i gryta. «Hvem har spist den siste kjøttka
 Det ble helt stille.
 
 «Ute!» ropte vi. Herman tok oppvasken. Den varte lenge, for vi var ni, og ingen kunne fortelle ham hvor den våte skulle henge.` },
-          `Prøv selv, og du merker det fort: Uten **substantiv** kan vi nesten ikke snakke om verden. Alle ord hører til i en **ordklasse**, etter hvilken jobb de gjør i setningen. Her er de fem du bruker mest.`,
+          `Prøv selv, og du merker det fort: Uten **substantiv** kan vi nesten ikke snakke om verden. Alle ord hører til i en **ordklasse**, etter hvilken jobb de gjør i setningen. Her er fem du bruker hele tida.`,
           { tab: [["Ordklasse", "Jobben", "Prøven", "Eksempler"], ["{bla:**Substantiv**}", "er navn på ting, dyr, personer, steder og følelser", "Kan du sette *en, ei* eller *et* foran?", "smør, hund, glede, Oslo"], ["{rod:**Verb**}", "sier hva noen gjør, eller hva som skjer", "Kan du sette *å* foran?", "spise, blåse, være"], ["{gronn:**Adjektiv**}", "sier hvordan noe er", "Kan du sette *veldig* foran?", "hvit, kald, modig"], ["{lilla:**Pronomen**}", "står i stedet for et navn", "Kan du bytte det ut med et navn?", "jeg, du, hun, vi, dem"], ["{oransje:**Preposisjon**}", "sier ofte hvor noe er", "Passer det foran *bordet*?", "på, under, bak, ved"]], t: "Fem ordklasser og fem prøver" },
           { f: felt5([["Den", "graa", ""], ["sultne", "gronn", "adjektiv"], ["hunden", "bla", "substantiv"], ["så", "rod", "verb"], ["på", "oransje", "preposisjon"], ["meg", "lilla", "pronomen"]], "Den sultne hunden så på meg, med ordklassen under hvert ord"), t: "En setning med alle fem" },
           `Navn på personer og steder er også substantiv: *Linh, Stormbu, Norge*. De kalles **egennavn** og har stor forbokstav. Du kan ikke sette *en* foran dem, men de er navn på noe, og det er det som teller.
@@ -150,15 +150,15 @@ Mattis hadde ikke sagt noe. «Jeg er den m-mest **beskjedne** i hele verden», s
 Han vant.` },
           `Et **adjektiv** sier hvordan noe er. Det retter seg etter substantivet det står til: *en stor hund, et stor**t** hus, store hunder*. Og når vi sammenligner, kan det bøyes i tre grader. Det kalles **gradbøying**.`,
           { f: fonner(), t: "Positiv, komparativ og superlativ" },
-          { tab: [["", "en / ei", "et", "flere, og etter *den, det, de*"], ["De fleste", "en grønn dør", "et grøn**t** hus", "grønn**e** tak, den grønn**e** døra"], ["Trykksterk vokal til slutt", "en ny ski", "et ny**tt** spor", "nye ski"], ["På -ig, -lig og mange på -sk", "en viktig dag", "et viktig brev", "viktige dager"]], t: "Adjektivet retter seg etter substantivet" },
+          { tab: [["", "en / ei", "et", "flere og etter *den/det/de*"], ["De fleste", "en grønn dør", "et grøn**t** hus", "grønn**e** tak, den grønn**e** døra"], ["Trykksterk vokal til slutt", "en ny ski", "et ny**tt** spor", "nye ski"], ["På -ig, -lig og mange på -sk", "en viktig dag", "et viktig brev", "viktige dager"]], t: "Adjektivet retter seg etter substantivet" },
           { regel: "**1.** Foran *t* blir to like konsonanter til én: *grønn – grønt, trygg – trygt, tykk – tykt*.\n\n**2.** Slutter ordet på trykksterk vokal, blir det to t-er: *ny – nytt, blå – blått, grå – grått*.\n\n**3.** Ord på *-ig* og *-lig* får aldri *t*, og det gjør heller ikke *norsk, svensk* og *fransk*: *et farlig fjell, et norsk flagg*.", navn: "Når får adjektivet t?" },
           `### Mer og mest
 Mange korte adjektiv får *-ere* og *-est*: *kald – kaldere – kaldest*. Noen av de vanligste er uregelrette, og dem må du bare lære: *god – bedre – best, stor – større – størst, liten – mindre – minst, ung – yngre – yngst, gammel – eldre – eldst*.
 
 Lange adjektiv, og ord på *-ende* og *-isk*, får **mer** og **mest** foran seg i stedet: *spennende – mer spennende – mest spennende*. Høres det tungt ut å si ordet med endelse, er det gjerne et tegn på at du trenger *mer*.
 
-Superlativ finnes det bare én av. Derfor bruker vi den når noe er på topp: *den kaldeste natta*. Sammenligner du bare to ting, bruker du komparativ: *Denne køya er kortere enn den andre.*`,
-          { eks: "Fyll ut: *Dette er et (viktig) brev i en (blå) konvolutt, og det er det (morsom) jeg har lest.*", los: ["*et brev*: et-ord, men *viktig* slutter på *-ig*. Ingen t: **et viktig brev**.", "*en konvolutt*: en-ord. Ingen endelse: **en blå konvolutt**.", "*det (morsom) jeg har lest*: øverst på pallen, altså superlativ: **morsomste**. Etter *den* og *det* får superlativen en *-e* til slutt.", "**Dette er et viktig brev i en blå konvolutt, og det er det morsomste jeg har lest.**"] },
+**Superlativ** bruker vi om det som er på topp av alle: *den kaldeste natta*. Sammenligner du bare to ting, bruker du komparativ: *Denne køya er kortere enn den andre.*`,
+          { eks: "Fyll ut: *Dette er et (viktig) brev i en (blå) konvolutt, og det er det (morsom) jeg har lest.*", los: ["*et brev*: et-ord, men *viktig* slutter på *-ig*. Ingen t: **et viktig brev**.", "*en konvolutt*: en-ord. Ingen endelse: **en blå konvolutt**.", "*det (morsom) jeg har lest*: på topp av alle, altså superlativ: **morsomste**. Etter *den* og *det* får superlativen en *-e* til slutt.", "**Dette er et viktig brev i en blå konvolutt, og det er det morsomste jeg har lest.**"] },
           { feil: "«Det var mer bedre enn i går.» «Hun er den mest snilleste.»", rett: "Velg **én** måte å gradbøye på: *bedre* **eller** *mer*, ikke begge. **Det var bedre enn i går. Hun er den snilleste.**" }
         ],
         oppg: [
@@ -172,7 +172,7 @@ Superlativ finnes det bare én av. Derfor bruker vi den når noe er på topp: *d
       {
         navn: "Verb som er ferdige", ferd: ["s5-svake-verb"], antall: [1, 1, 1, 1, 1],
         inn: [
-          `Ylva skrev dagbok hver kveld. Problemet var at hun skrev i **presens** (nåtid) når det gikk fort, og i **preteritum** (fortid) når hun hadde god tid, og noen ganger midt i mellom:
+          `Ylva skrev dagbok hver kveld. Problemet var at hun skrev i **presens** (nåtid) når det gikk fort, og i **preteritum** (fortid) når hun hadde god tid, og noen ganger midt imellom:
 
 > Vi *spiser* suppe, og så *spillte* vi kort. Kasper *jukser* og jeg *merket* det med en gang.
 
@@ -193,7 +193,7 @@ Begge deler er riktig bokmål. Verb på **-et** kan også ha **-a**: *kastet* el
 
 Det satt en mann der inne fra før. Han **nikket**. Jeg **nikket**. Så satt vi der. Etter en time **åpnet** han matpakka og **delte** den i to uten å si noe. Det var geitost. Jeg **hatet** geitost.
 
-Jeg **smakte** på den likevel, og jeg **takket**. Klokka fire **løyet** vinden. Mannen reiste seg, **børstet** snøen av døra og **ønsket** meg god tur. Det var det eneste han sa hele natta.
+Jeg **smakte** på den likevel, og jeg **takket**. Klokka fire **løyet** vinden. Mannen **reiste** seg, **børstet** snøen av døra og **ønsket** meg god tur. Det var det eneste han sa hele natta.
 
 Jeg har **savnet** den skiva mange ganger siden.` },
           `De verbene som ikke er uthevet, men som også står i fortid (*var, så, løp, satt, sa*), er **sterke verb**. De får ingen endelse. I stedet skifter de ofte vokal: *løpe – løp, sitte – satt*. Noen går sine helt egne veier. Dem lærer du mer om i 6. klasse, men du bruker dem riktig nesten hver gang alt, fordi du har hørt dem tusenvis av ganger.`,
@@ -224,7 +224,7 @@ Hvem rørte? Ikke bare *dama*. Hele *den gamle dama med brillene i panna* er sub
 ### Subjektet kan stå bak verbalet
 Dette er stedet der flest går i fella. På norsk kan vi begynne setningen med nesten hva som helst, og det første leddet får litt ekstra trykk.`,
           { tab: [["Først i setningen", "Verbalet", "Så kommer", "Hva får trykk?"], ["{bla:**Ylva**}", "{rod:fant}", "arket i går.", "hvem"], ["I går", "{rod:fant}", "{bla:**Ylva**} arket.", "når"], ["Arket", "{rod:fant}", "{bla:**Ylva**} i går.", "hva"], ["Bak permen", "{rod:fant}", "{bla:**Ylva**} et ark.", "hvor"]], t: "Fire måter å begynne på. Se hvor verbalet står." },
-          `Så du det? Subjektet flytter seg, men verbalet står på **plass nummer to** hver gang. Slik er det i vanlige norske fortellende setninger. Det er derfor det skurrer når noen sier *I går Ylva fant arket*. Mange språk har det slik, men ikke norsk.
+          `Så du det? Subjektet flytter seg, men verbalet står på **plass nummer to** hver gang. Slik er det i vanlige norske fortellende setninger. Er det flere verb i verbalet, er det det første av dem som står der: *I går **hadde** Ylva funnet et ark.* Det er derfor det skurrer når noen sier *I går Ylva fant arket*. Mange språk har det slik, men ikke norsk.
 
 Dette kan du bruke når du skriver. Begynner alle setningene dine med *jeg* eller *så*, kan du flytte fram noe annet: *Etter middag … Under bordet … Helt uten grunn …* Da får teksten rytme, og du sier akkurat det samme.`,
           { eks: "Finn subjekt og verbal: *Midt på natta hadde noen fra 5B åpnet vinduet.*", los: ["**Verbalet:** Hva skjedde? *hadde åpnet*. To verb som hører sammen, enda subjektet står imellom.", "**Spør:** Hvem hadde åpnet? *Noen fra 5B*. Det er **subjektet**.", "*Midt på natta* forteller når. Det er et ledd, men verken subjekt eller verbal."] },
@@ -253,7 +253,7 @@ Doktoren leste den to ganger. *Vent ikke, kom!* Så knyttet han skiene, tok vesk
 
 Han brukte ni timer. Da han falt inn døra på Stormbu, hadde han is i øyebrynene, og han så ikke lenger forskjell på opp og ned. Der ble han liggende i to døgn mens vinden tok i veggene, og drakk alt som fantes av kaffe.
 
-Den tredje dagen kom han seg ned til Lidalen. Kona satt i kjøkkenet og skrelte poteter. I kurven ved ovnen lå ei jente og sov.
+Den tredje dagen kom han seg ned til Lidalen. Kona satt på kjøkkenet og skrelte poteter. I kurven ved ovnen lå ei jente og sov.
 
 «Men kjære deg», sa jordmora. «Alt gikk jo så fint! Det var det jeg ringte for å si. Jeg sa: *Vent, ikke kom!* Det var jo meldt storm!»
 
@@ -271,7 +271,7 @@ Kommaet kommer bare når det er en **hel setning på begge sider**, med hvert si
 > Herman reiste seg **og tok** på seg skoene.
 
 I den første er det to subjekter: *Herman* og *Linh*. Da er det to setninger, og kommaet skal være der. I den andre gjør Herman begge deler. Det er én setning med to verbal, og da er det **ikke** komma. Nå har du bruk for det du lærte om subjekt og verbal.`,
-          { eks: "Sett komma der det trengs: *Nei Kasper du kan ikke hoppe fra taket men du kan måke trappa og hente ved.*", los: ["*Nei* er et svarord, og *Kasper* er den hun snakker til: **Nei, Kasper, du kan …**", "Foran *men*: **… hoppe fra taket, men du kan …**", "*måke trappa og hente ved*: Kasper gjør begge deler. Ingen komma foran *og*.", "**Nei, Kasper, du kan ikke hoppe fra taket, men du kan måke trappa og hente ved.**"] },
+          { eks: "Sett komma der det trengs: *Nei Kasper du kan ikke hoppe fra taket men du kan måke trappa og hente ved.*", los: ["*Nei* er et svarord, og *Kasper* er den som blir snakket til: **Nei, Kasper, du kan …**", "Foran *men*: **… hoppe fra taket, men du kan …**", "*måke trappa og hente ved*: Kasper gjør begge deler. Ingen komma foran *og*.", "**Nei, Kasper, du kan ikke hoppe fra taket, men du kan måke trappa og hente ved.**"] },
           { feil: "Mange setter komma der de tilfeldigvis trekker pusten når de leser.", rett: "Pusten kan gi deg et hint, men den er ingen regel. Bruk de fire reglene. Finner du ingen regel som passer, dropper du kommaet." },
           { gjor: "Skriv dagens side i skriveboka som en **morsom hyttehistorie der en liten skrivefeil får store følger**: et komma, en bokstav, et mellomrom. Det kan være ei handleliste, et skilt eller en melding på mobilen. Bruk preteritum hele veien.\n\nNår den er ferdig, kjører du den gjennom verkstedet: Sjekk substantivene, adjektivene og verbene, og finn en regel til hvert komma.", navn: "Din side i hytteboka" }
         ],

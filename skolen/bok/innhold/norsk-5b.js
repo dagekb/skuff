@@ -100,7 +100,7 @@ En **endelse** henger seg på bak. Den kan gjøre et substantiv til et adjektiv:
           `### Les ordet bakfra
 I et **sammensatt ord** er det det *siste* leddet som sier hva tingen er. Det første sier hvilken type.
 
-- En **hyttebok** er ei bok. Ei **bokhytte** ville vært ei hytte full av bøker.
+- Ei **hyttebok** er ei bok. Ei **bokhytte** ville vært ei hytte full av bøker.
 - En **snøstorm** er en storm. **Stormsnø** er snø.
 - Ei **vedkasse** er ei kasse. **Kasseved** er ved.
 
@@ -221,7 +221,7 @@ Men m har sin egen lov.`,
 - jeg dr**ømte**: nå kommer det en t etter. Én.
 - en dr**øm**: ordet er slutt. Én.
 - dr**ømmen**: vokalen er tilbake. To igjen.`,
-          { tab: [["Slutter på m", "Vokal etter: to", "Konsonant etter: én"], ["et rom", "rommet, rommene", "romfart"], ["dum", "dumme, dummere", "dumt, dumhet"], ["en klem", "klemmen, klemmer", "klemte"], ["morsom", "morsomme", "morsomt"], ["et program", "programmet, programmer", "programleder"]], t: "Samme ord, ulik lengde" },
+          { tab: [["Slutter på m", "To foran vokal", "Én foran konsonant"], ["et rom", "rommet, rommene", "romfart"], ["dum", "dumme, dummere", "dumt, dumhet"], ["en klem", "klemmen, klemmer", "klemte"], ["morsom", "morsomme", "morsomt"], ["et program", "programmet, programmer", "programleder"]], t: "Samme ord, ulik lengde" },
           `### Er vokalen lang, er det alltid én
 *Lim* har lang i. Derfor heter det *limet* og *limer*, med én m, selv om det er vokal på begge sider. Slik er det også med *krem – kremen* og *time – timer*. *Strøm* har derimot kort vokal, så det blir *strømmen*. Si ordet høyt, og hør etter hver gang.`,
           { eks: "Hvor mange m-er? *Vi svøm_te i det kalde vannet og glem_te håndklærne. Etterpå kom_ de andre og klem_te oss.*", los: ["**svømte**: *å svømme*, men her kommer det en t etter. Én m.", "**glemte**: *å glemme*, men en t etter. Én m.", "**kom**: ordet er slutt. Én m.", "**klemte**: t etter. Én m.", "Her var det én m overalt. Slik er det ofte i fortid."] },
@@ -246,7 +246,7 @@ Men m har sin egen lov.`,
 I begge ordene ligger *kjenne*. I det ene er det blitt én n, i det andre er det fortsatt to. Hvorfor?`,
           { regel: "**Bøyd ord:** Kommer det en ny konsonant rett etter de to like, faller den ene bort.\n\nkje**nn**e – kje**n**te · try**gg** – try**g**t · vi**ll** – vi**l**t\n\n**Sammensatt ord:** Hver del beholder alt sitt. Det gjelder også foran endelser som *-het* og *-skap*, som lager et nytt ord.\n\nvi**ll**mark · tr**ygg**het · kje**nn**skap", navn: "Bøyd eller satt sammen?" },
           `Tenk på det slik: Når et ord *bøyes*, er det fortsatt ett ord som bare har skiftet klær. Da blir det trangt, og én må gå. Når to ord *settes sammen*, flytter to familier inn i samme hus, og begge tar med seg alt de eier.`,
-          { tab: [["Grunnord", "Bøyd: én blir borte", "Satt sammen: begge blir"], ["spille", "spilte", "spillbrett"], ["grønn", "grønt", "grønnsak"], ["vill", "vilt", "villkatt"], ["trygg", "trygt", "trygghet"], ["snill", "snilt", "snillhet"], ["fjell", "", "fjelltur, fjellvett"], ["natt", "", "nattbord"]], t: "Spør: Er dette ett ord i nye klær, eller to som er slått sammen?" },
+          { tab: [["Grunnord", "Bøyd – én blir borte", "Satt sammen – begge blir"], ["spille", "spilte", "spillbrett"], ["grønn", "grønt", "grønnsak"], ["vill", "vilt", "villkatt"], ["trygg", "trygt", "trygghet"], ["snill", "snilt", "snillhet"], ["fjell", "", "fjelltur, fjellvett"], ["natt", "", "nattbord"]], t: "Spør: Er dette ett ord i nye klær, eller to som er slått sammen?" },
           { eks: "Én eller to? *fje__sko (l), he__te (l), kje__te (n), ful__t (l)*", los: ["**fjellsko**: fjell + sko. Satt sammen, altså to l-er.", "**helte**: å helle vann, i fortid. Bøyd, altså én l.", "**kjente**: å kjenne, i fortid. Bøyd, altså én n.", "**fullt**: Unntak! Se under."] },
           `### To unntak det er verdt å pugge
 **Fullt** beholder begge l-ene, enda det er bøyd: *Glasset er fullt.* Slik skiller vi det fra *fult*, av *ful*, som betyr lur: *et fult triks*.

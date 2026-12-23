@@ -251,7 +251,7 @@ const DSETN = [["Æ kjem itj, æ e sjuk.", "Jeg kommer ikke, jeg er syk.", ["Jeg
 const DHULL = [["Æ kjem itj i kveld.", "ikke", "itj"], ["Eg har ikkje tid.", "ikke", "ikkje"], ["Je har itte tid.", "ikke", "itte"], ["Koffor går du no?", "hvorfor", "Koffor"], ["Åssen lager du det?", "hvordan", "Åssen"], ["Har dokker sett katten?", "dere", "dokker"], ["Æ trur det blir snø.", "jeg", "Æ"], ["Kem tok lua mi?", "hvem", "Kem"], ["Ka ska vi gjør?", "hva", "Ka"], ["Kor har du vært?", "hvor", "Kor"]];
 const DLYD = begrep(["Skarre-r", "Tykk l", "Bløte konsonanter"], [
   ["R-en blir laget langt bak i halsen.", 0], ["Vanlig i Bergen, Stavanger og Kristiansand", 0, "Skarre-r brukes mange steder på Vestlandet og Sørlandet."], ["R-en ligner på den i fransk.", 0], ["Tungespissen ligger stille når du sier r.", 0],
-  ["L-en i «sola» lages ved at tunga slår framover.", 1], ["Vanlig på Østlandet og i Trøndelag, i ord som «skole»", 1], ["Du kan høre den i «dal» og «bil» på Østlandet.", 1], ["Du kan høre den i ordet «gul», men ikke i «ball».", 1],
+  ["L-en i «sola» lages ved at tunga slår framover.", 1], ["Vanlig på Østlandet og i Trøndelag, i ord som «skole»", 1], ["Du kan høre den i «dal» og «sol» på Østlandet.", 1], ["Du kan høre den i ordet «gul», men ikke i «ball».", 1],
   ["«Kake» blir til «kage».", 2, "K blir til g."], ["«Mat» blir til «mad».", 2, "T blir til d."], ["«Båten» blir til «båden».", 2, "T blir til d."], ["P, t og k blir til b, d og g.", 2]
 ], { sp: "Hvilket trekk i dialekter er dette?", hint: "Skarre-r: i halsen. Tykk l: tunga slår. Bløte konsonanter: p, t, k blir b, d, g.", sitat: false });
 const DTENK = [   // situasjoner om språk og identitet

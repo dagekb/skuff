@@ -2,7 +2,7 @@
 {
 const { NATT, SNO, SNO2, SNO3, VARM, TRE, TRE2, PAP, BLEKK, TX5, p5, c5, e5, r5, g5, t5, ark5, ton5, glod5, klipp5, snofall5, folk5, byste5, hytte5, rypestrek5, spor5, scene5, bokark5, bordet5, skaal5, lykt5, bok5, hund5, O, marg5, lapp5, felt5 } = BOKER["norsk-5"].v;
 // Snakkeboble: linjer med tekst, spissen peker mot (tx, ty)
-const boble = (x, y, l, tx, ty, { s = 15.500, tanke } = {}) => { const b = Math.max(...l.map(q => q.length)) * s * .53 + 24, h = l.length * (s + 4) + 14; const dx = Math.max(-b / 2 + 16, Math.min(b / 2 - 16, (tx - x) * .4)); return (tanke ? c5(x + dx + (tx - x - dx) * .4, y + h / 2 + (ty - y - h / 2) * .35, 6, "#fff", `stroke="${TX5}" stroke-width="2"`) + c5(x + dx + (tx - x - dx) * .75, y + h / 2 + (ty - y - h / 2) * .7, 3.500, "#fff", `stroke="${TX5}" stroke-width="2"`) : p5(`M${x + dx - 9} ${y + h / 2 - 2}L${tx} ${ty}L${x + dx + 9} ${y + h / 2 - 2}Z`, "#fff", TX5, 2)) + r5(x - b / 2, y - h / 2, b, h, "#fff", tanke ? h / 2 : 12, `stroke="${TX5}" stroke-width="2"`) + (tanke ? "" : p5(`M${x + dx - 7} ${y + h / 2 - 1}h14`, "none", "#fff", 4)) + l.map((q, i) => t5(x, y - h / 2 + s + 6 + i * (s + 4), q, { s, v: 650 })).join(""); };
+const boble = (x, y, l, tx, ty, { s = 15.500, tanke } = {}) => { const b = Math.max(...l.map(q => q.length)) * s * .53 + 24, h = l.length * (s + 4) + 14; const dx = Math.max(-b / 2 + 16, Math.min(b / 2 - 16, (tx - x) * .4)), v = ty < y - h / 2 ? -1 : 1; return (tanke ? c5(x + dx + (tx - x - dx) * .4, y + h / 2 + (ty - y - h / 2) * .35, 6, "#fff", `stroke="${TX5}" stroke-width="2"`) + c5(x + dx + (tx - x - dx) * .75, y + h / 2 + (ty - y - h / 2) * .7, 3.500, "#fff", `stroke="${TX5}" stroke-width="2"`) : p5(`M${x + dx - 9} ${y + v * (h / 2 - 2)}L${tx} ${ty}L${x + dx + 9} ${y + v * (h / 2 - 2)}Z`, "#fff", TX5, 2)) + r5(x - b / 2, y - h / 2, b, h, "#fff", tanke ? h / 2 : 12, `stroke="${TX5}" stroke-width="2"`) + (tanke ? "" : p5(`M${x + dx - 7} ${y + v * (h / 2 - 1)}h14`, "none", "#fff", 4)) + l.map((q, i) => t5(x, y - h / 2 + s + 6 + i * (s + 4), q, { s, v: 650 })).join(""); };
 const hvitrype = (x, y, b, snu) => F.dyr("rypevinter", { x, y, b, snu, skygge: false }), lemen = (x, y, b, snu) => F.dyr("lemen", { x, y, b, snu, skygge: false });
 // Tegneserien: seks ruter
 const serie = () => { const R = 316, H = 212, rute = (i, himmel, inni) => g5(4 + (i % 2) * (R + 8), 4 + (i >> 1) * (H + 8), 1, klipp5(r5(0, 0, R, H, "#000", 3), r5(0, 0, R, H, himmel) + inni) + r5(0, 0, R, H, "none", 3, `stroke="${TX5}" stroke-width="3"`)), sno = (y, f = "#fff") => p5(`M0 ${y}C80 ${y - 14} 180 ${y + 10} 316 ${y - 8}V212H0Z`, f), lyd = (x, y, t, s, f, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})">${t5(0, 0, t, { s, f, v: 900, halo: "#fff" })}</g>`;
@@ -50,7 +50,7 @@ Brillene satt i panna hennes. Alle så dem. Ingen sa noe, ikke engang Kasper.
 
 «Les du det høgt for mæ», sa Bergljot. «En gang. Så ser vi.»
 
-Linh leste. Det var over ti replikker, og noen av dem var lange. Bergljot satt med hendene i fanget og så inn i flammen. Så nikket hun og reiste seg.
+Linh leste. Det var fjorten replikker, og hver av dem måtte komme på akkurat rett sted. Bergljot satt med hendene i fanget og så inn i flammen. Så nikket hun og reiste seg.
 
 Hun husket hvert eneste ord.` },
       { tenk: "Bergljot sier at hun ikke har brillene. Hva er det som ikke stemmer? Hvorfor tror du ingen sa noe?", svar: "Brillene sitter i panna hennes, og alle ser det. Kanskje skjønner de at det er noe hun ikke vil snakke om, og at det ville gjort henne flau å bli rettet på.", linjer: 3 },
@@ -80,7 +80,7 @@ En **sammenligning** sier at noe ligner på noe annet. Den består av tre deler:
 Noen sammenligninger er brukt så ofte at de er blitt faste uttrykk: *sterk som en bjørn, sta som et esel, frisk som en fisk, rød som en tomat*. De er greie å ha, men ingen ser bjørnen lenger. Bildet er slitt.
 
 Vil du at leseren skal våkne, må du lage ditt eget. Slik gjør du det: Skriv *hva* du vil fram til (for eksempel *stille*). Tenk på alt annet som er stille (*et bibliotek, en katt på jakt, et rom der noen nettopp har kranglet*). Velg det som passer til *akkurat denne* stillheten. Er den koselig eller nifs?`,
-          { feil: "Mange velger bilder som er morsomme, men som sier noe annet enn det de mener: *Hun danset lett som en flodhest.*", rett: "Sjekk hva som er likt. En flodhest er ikke lett. Vil du si at hun danset tungt, er bildet fint. Vil du si at hun danset lett, må du finne noe som svever: *et løv, et såpeskum, en tanke*." },
+          { feil: "Mange velger bilder som er morsomme, men som sier noe annet enn det de mener: *Hun danset lett som en flodhest.*", rett: "Sjekk hva som er likt. En flodhest er ikke lett. Vil du si at hun danset tungt, er bildet fint. Vil du si at hun danset lett, må du finne noe som svever: *et løv, ei såpeboble, en tanke*." },
           { gjor: "**Bytt bilde.** Alle skriver to ting på hver sin lapp: en følelse (*redd, lettet*) og en ting (*ei gummistøvel, en heis*). Legg lappene i to hauger, trekk én fra hver, og lag en sammenligning: «Å være lettet er som en heis som …»" }
         ],
         oppg: [
@@ -113,10 +113,10 @@ som har et sted
           { feil: "Mange tror at det bare finnes ett riktig svar på hva et dikt betyr, og at læreren har fasiten.", rett: "Du kan tolke et dikt på flere måter. Men du må kunne peke på ord i diktet som støtter det du sier. «Jeg tror fuglen er ordene hans, for den *venter på å synge*.» Det er en god tolkning." },
           `### Når dikt rimer
 To ord **rimer** når de låter likt fra den siste trykksterke vokalen og ut: *hus – mus, taket – braket*. Vi viser mønsteret med bokstaver. Linjer som rimer på hverandre, får samme bokstav.`,
-          { tab: [["AABB: to og to", "ABAB: annenhver", "ABBA: som en klem"], ["Lyset er lite, og mørket er stort. **A**\n\nIngen vet helt hva de andre har gjort. **A**\n\nNoen har nappet en bit av min skive. **B**\n\nNoen skal snart få en unnskyldning å skrive. **B**", "Snøen den kom, og den dekket hver rute. **A**\n\nIngen kan gå før det tiner til vår. **B**\n\nMuohta fikk lov til å løpe der ute, **A**\n\nkom inn igjen som en isbit med hår. **B**", "Det knirker i golvet, det knaker i taket. **A**\n\nEr det en bjørn? Er det en mann? **B**\n\nDet er bare Herman, så stille han kan. **B**\n\nSå datt det en kjeksboks så kjelleren braket. **A**"]], t: "Tre rimmønstre" },
+          { tab: [["AABB – to og to", "ABAB – annenhver", "ABBA – som en klem"], ["Lyset er lite, og mørket er stort. **A**\n\nIngen vet helt hva de andre har gjort. **A**\n\nNoen har nappet en bit av min skive. **B**\n\nNoen skal snart få en unnskyldning å skrive. **B**", "Snøen den kom, og den dekket hver rute. **A**\n\nIngen kan gå før det tiner til vår. **B**\n\nMuohta fikk lov til å løpe der ute, **A**\n\nkom inn igjen som en isbit med hår. **B**", "Det knirker i golvet, det knaker i taket. **A**\n\nEr det en bjørn? Er det en mann? **B**\n\nDet er bare Herman, så stille han kan. **B**\n\nSå datt det en kjeksboks så kjelleren braket. **A**"]], t: "Tre rimmønstre" },
           `Det er *lyden* som bestemmer, ikke bokstavene. *Smell* og *kveld* rimer, enda de skrives forskjellig.
 
-Dikt har også **rytme**. Klapp mens du leser den midterste strofen: **SNØ**-en den **KOM**, og den **DEK**-ket hver **RU**-te. Klappene kommer jevnt, som skritt. Derfor går det an å synge den. Sunniva hadde nemlig skrevet den på en melodi alle kunne: «Pål sine høner». Prøv!`,
+Dikt har også **rytme**. Klapp mens du leser den midterste strofen: **SNØ**-en den **KOM**, og den **DEK**-ket hver **RU**-te. Klappene kommer jevnt, som skritt. Derfor går det an å synge den. Sunniva hadde nemlig skrevet den på en melodi alle kunne: «Pål sine høner». Hun skrev den på bokmål, så alle skulle kunne synge med. Prøv!`,
           { les: "Stormbuvisa", av: "Sunniva. Melodi: «Pål sine høner»", f: rypeklem(), t: "Alle sang med på refrenget", dikt: true, tekst: `Snøen den kom, og den dekket hver rute,
 ingen kan gå før det tiner til vår.
 Muohta fikk lov til å løpe der ute,
@@ -179,7 +179,7 @@ Språket er fullt av uttrykk som ikke betyr det ordene sier. Tar du dem **boksta
           `Å ha *is i magen* er å være rolig og vente når andre blir urolige. Å være *ute på glattisen* er å snakke om noe man ikke kan. Å ha *sommerfugler i magen* er å være spent. Slike uttrykk kan være vanskelige for den som lærer norsk. Prøv å forklare *å ta beina på nakken*!
 
 ### Lek med lyd og bokstaver`,
-          { tab: [["Navn", "Hva er det?", "Eksempler"], ["**Palindrom**", "Likt forfra og bakfra", "Anna, Otto, radar, regninger. Prøv også *Agnes i senga*."], ["**Bokstavrim**", "Ord som hører sammen, begynner på samme lyd", "hus og hjem, folk og fe, vind og vær, ild og is"], ["**Tungekrøll**", "Vanskelig å si fort", "Sju sjøsyke skiløpere sklei skjelvende ned skaret."], ["**Gåte**", "Beskriver noe uten å si hva det er", "Jeg blir større jo mer du tar av meg. (Et hull.)"]], t: "Fire slags lek" },
+          { tab: [["Navn", "Hva er det?", "Eksempler"], ["**Palindrom**", "Likt forfra og bakfra", "Anna, Otto, radar, regninger. Prøv også *Agnes i senga*."], ["**Bokstavrim**", "Et kort, fast uttrykk der ordene begynner på samme lyd", "hus og hjem, folk og fe, vind og vær, ild og is"], ["**Tungekrøll**", "En lang setning som er vanskelig å si fort", "Sju sjøsyke skiløpere sklei skjelvende ned skaret."], ["**Gåte**", "Beskriver noe uten å si hva det er", "Jeg blir større jo mer du tar av meg. (Et hull.)"]], t: "Fire slags lek" },
           `Bokstavrim er mye eldre enn vanlige rim på norsk. Dikterne i vikingtida bygde diktene sine på dem, og vi har mange igjen i faste uttrykk.
 
 ### Slik lager du en gåte
@@ -203,7 +203,7 @@ Velg en ting. Skriv ned hva den *har*, hva den *gjør*, og hva den *ikke* kan. V
 Før du leser: Slå opp ordene *rekvisitt* og *sceneanvisning* i ordlista bak i boka. Sett deg så sammen med tre andre, fordel rollene, og les stykket høyt. Er du alene, leser du med fire ulike stemmer.`,
           { les: "Kong Vinter søker jobb", av: "Skuespill i én scene", tekst: `**Roller:** KONG VINTER, KONSULENTEN, VINDEN, TELEFONEN
 
-**Rekvisitter:** et skrivebord, to stoler, en bunke papirer, en telefon, en krone av is
+**Rekvisitter:** et skrivebord, to stoler, en bunke papirer, en telefon, ei krone av is
 
 *(Et kontor. KONSULENTEN sitter og skriver. Døra går opp. VINDEN løper inn, feier papirene ned fra bordet og løper ut igjen.)*
 
@@ -277,13 +277,13 @@ KONSULENTEN: Dør!
           { f: scenen(), t: "Kasper som Kong Vinter, Bergljot som konsulenten og Linh som vinden" },
           { tab: [["Ord", "Hva det betyr", "Eksempel fra stykket"], ["**Replikk**", "Det en person sier. Navnet foran leses ikke høyt.", "KONG VINTER: Bare is."], ["**Sceneanvisning**", "Beskjed om hva som skjer, eller hvordan noe sies. Står i parentes.", "*(ser i golvet)*"], ["**Rekvisitt**", "Ting skuespillerne bruker", "telefonen, krona"], ["**Rolle**", "Personen du spiller. Det kan være hva som helst.", "VINDEN"]], t: "Teaterord" },
           `### Det som ikke blir sagt
-Kong Vinter sier aldri at han er ensom. Men han spør: *Er det folk der?* Og så ser han i golvet. En god skuespiller finner ut hva personen føler *bak* replikken, og lar oss se det.
+Kong Vinter sier aldri at han er ensom. Men han ser i golvet, og så spør han: *Er det folk der?* En god skuespiller finner ut hva personen føler *bak* replikken, og lar oss se det.
 
 Den samme replikken kan bety to ting. Konsulenten sier *Dør!* både først og sist. Første gang er hun irritert, for hun ser ikke engang opp. Hva er hun siste gang? Sceneanvisningen rett foran sier det.`,
           { regel: "**1. Les først** hele stykket stille. Hva vil personen min? Hva er hun redd for?\n\n**2. Merk replikkene dine**, og les sceneanvisningene *foran* dem.\n\n**3. Snakk til den andre**, ikke til papiret. Se opp før du begynner på replikken.\n\n**4. Våg pausene.** Når det står *(Pause.)*, skal det være helt stille. Tell til tre.", navn: "Når du skal spille" },
           { eks: "Hvordan skal TELEFONEN si «Det går bra. Men det er kort»?", los: ["Hva vet vi? Et barn har fått brukte ski og har øvd inne i gangen i flere måneder.", "Klager barnet? Nei. Det sier at det *går bra*. Det er tålmodig og litt stolt.", "**Forslag:** Lyst og helt alvorlig. Da blir det morsomt for publikum og rørende for Kong Vinter på samme tid."] },
           { feil: "Mange leser sceneanvisningene høyt når de leser et skuespill sammen, og så blir alt rotete.", rett: "Velg én som leser bare det som står i parentes, eller la være å lese det høyt og *gjør* det i stedet." },
-          { gjor: "Spill stykket for noen. Dere trenger ikke kostymer: Ei krone av sølvpapir og et ulltepp holder. Prøv å bytte roller halvveis. Hva skjer med Kong Vinter når en annen spiller ham?" }
+          { gjor: "Spill stykket for noen. Dere trenger ikke kostymer: Ei krone av sølvpapir og et ullteppe holder. Prøv å bytte roller halvveis. Hva skjer med Kong Vinter når en annen spiller ham?" }
         ],
         oppg: [
           O(1, "Hvilke roller er med? Hvem av dem er ikke mennesker?", "Kong Vinter, konsulenten, vinden og telefonen. Kong Vinter og vinden er ikke mennesker. Telefonen er stemmen til et barn."),

@@ -23,6 +23,9 @@ const skarkart = (alt = "Kart over Vindskaret med rutene A til E og 1 til 4") =>
     + g5(X(5) - 20, Y(2) + 28, 1, p5("M0 -20L8 6L0 1L-8 6Z", TX5) + t5(0, 22, "N", { s: 14 }))
     + g5(X(0), Y(4) + 26, 1, hus(14, 6) + t5(34, 9, "hus eller hytte", { a: "start", s: 13, v: 600 }) + buss(158, 4) + t5(180, 9, "buss", { a: "start", s: 13, v: 600 }) + p5("M232 4h46", "none", TX5, 3, `stroke-dasharray="2 8"`) + t5(290, 9, "løype om vinteren", { a: "start", s: 13, v: 600 }) + skred(424, -8, 32, 24) + t5(464, 9, "skredfare", { a: "start", s: 13, v: 600 }) + r5(1, 30, 26, 10, "#8a4b2a", 2) + t5(34, 40, "bru", { a: "start", s: 13, v: 600 }) + e5(158, 35, 16, 8, "#8cc3ea", `stroke="#5fa3d8" stroke-width="2"`) + t5(180, 40, "vann", { a: "start", s: 13, v: 600 }) + p5("M232 35h46", "none", "#5fa3d8", 5) + t5(290, 40, "elv", { a: "start", s: 13, v: 600 })), 620, alt); };
 // To plakater til samme foredrag
+// Mattis med de tre flaskene: jo mer vann, desto lysere tone
+const flasker5 = () => { const flaske = (x, y, vann) => g5(x, y, 1, klipp5(p5("M-13 -118h26v26c0 16 19 20 19 40v44q0 8 -8 8h-48q-8 0 -8 -8v-44c0 -20 19 -24 19 -40z", "#000"), r5(-34, -120, 68, 122, "#cfe6d8") + r5(-34, -vann, 68, vann + 2, "#7fb9e6") + (vann ? p5(`M-34 ${-vann}h68`, "none", "#fff", 2.500) : "") + r5(-22, -46, 5, 34, "#fff", 2.500, `opacity=".55"`)) + p5("M-13 -118h26v26c0 16 19 20 19 40v44q0 8 -8 8h-48q-8 0 -8 -8v-44c0 -20 19 -24 19 -40z", "none", "#4a9168", 3) + r5(-16, -122, 32, 8, "#4a9168", 3)), tone = (x, y, t, n) => p5(Array.from({ length: n }, (_, i) => `M${x - 24} ${y + i * 7}q12 -8 24 0t24 0`).join(""), "none", "#ffd98a", 2.600) + t5(x, y - 14, t, { s: 17, f: "#ffeccb", v: 700 });
+  return ark5(700, 280, klipp5(r5(0, 0, 700, 280, "#000", 12), r5(0, 0, 700, 280, "#4a2a1c") + [46, 92, 138, 184].map(y => p5(`M0 ${y}H700`, "none", "#3b2015", 2)).join("") + glod5(610, 170, 210) + folk5("Mattis", { x: 70, y: 34, s: 1.500, mine: "undrer", blikk: 1.500 }) + r5(0, 214, 700, 66, "#a9683f") + r5(0, 214, 700, 5, "#c98d57") + p5("M0 246H700", "none", "#915632", 2) + flaske(300, 250, 0) + flaske(420, 250, 44) + flaske(540, 250, 92) + tone(300, 86, "dyp", 1) + tone(420, 86, "lysere", 2) + tone(540, 86, "lysest", 3) + lykt5(650, 240, 1.150)), 540, "Mattis bak et bord med tre flasker. Den tomme gir en dyp tone, den halvfulle en lysere, og den nesten fulle gir den lyseste."); };
 const plakat = god => ark5(280, 190, r5(4, 4, 272, 182, "#fff", 6, `stroke="#8a93ad" stroke-width="2"`) + (god ? t5(140, 40, "Hvorfor uler det?", { s: 23 }) + g5(14, 58, .394, uler().replace(/^<svg[^>]*>|<\/svg>$/g, "")) .replace(/^/, `<g>`) + "</g>" : t5(140, 26, "Vinden og hvorfor den lager lyd i pipa på hytta", { s: 10.500 }) + Array.from({ length: 13 }, (_, i) => p5(`M18 ${40 + i * 10.500}H${[262, 250, 258, 240, 262, 254, 200, 262, 246, 258, 262, 236, 170][i]}`, "none", "#6b7390", 2.600, `stroke-dasharray="${[14, 22, 9, 17][i % 4]} 4"`)).join("") + F.dyr("lemen", { x: 192, y: 118, b: 78, skygge: false })), 280, god ? "Plakat med stor overskrift og ett stort bilde" : "Plakat full av bitte liten skrift");
 
 BOKER["norsk-5"].mer = [...(BOKER["norsk-5"].mer || []), () => [
@@ -107,11 +110,11 @@ Den irske sjøoffiseren Francis Beaufort ville ha ord som alltid betydde det sam
 I dag måler vi vinden i meter i sekundet, men navnene bruker vi ennå. Skalaen går fra 0, som er stille, til 12, som er orkan. En orkan er så sjelden inne i landet at mange aldri opplever en. Langs kysten og på fjellet må folk regne med å møte den.
 
 Legg merke til at tallene ikke øker jevnt. Fra bris til kuling merker du mest at lua letter. Fra storm til orkan er det huset du må tenke på.` },
-          { tab: [["Navn", "Styrke", "Meter i sekundet", "Det du kan se på land"], ["Lett bris", "2", "1,6–3,3", "Du kjenner vinden i ansiktet. Løvet rører på seg."], ["Frisk bris", "5", "8,0–10,7", "Små løvtrær svaier."], ["Sterk kuling", "8", "17,2–20,7", "Kvister brekker. Det er tungt å gå mot vinden."], ["Full storm", "10", "24,5–28,4", "Trær rykkes opp med rota. Store skader på hus."], ["Orkan", "12", "32,7 og mer", "Uvanlig store ødeleggelser."]], t: "Fem av de tretten trinnene på Beauforts skala" },
+          { tab: [["Navn", "Styrke", "Meter i sekundet", "Det du kan se på land"], ["Svak vind", "2", "1,6–3,3", "Du kjenner vinden i ansiktet. Løvet rører på seg."], ["Frisk bris", "5", "8,0–10,7", "Små løvtrær svaier."], ["Sterk kuling", "8", "17,2–20,7", "Kvister brekker. Det er tungt å gå mot vinden."], ["Full storm", "10", "24,5–28,4", "Trær rykkes opp med rota. Store skader på hus."], ["Orkan", "12", "32,7 og mer", "Uvanlig store ødeleggelser."]], t: "Fem av de tretten trinnene på Beauforts skala" },
           { regel: "**Slik leser du en tabell:**\n\n1. Les bildeteksten: Hva handler tabellen om?\n2. Les overskriften i hver kolonne. Der står det hva tallene betyr.\n3. Finn raden din, og gå bortover til riktig kolonne.\n\nTall og korte fakta står ofte i tabellen. **Hvorfor** og **hvordan** står ofte i teksten.", navn: "Først overskriftene, så tallene" },
           { eks: "Vindmåleren på Stormbu viste 27 meter i sekundet torsdag morgen. Hva heter en slik vind, og hvorfor brukte Beaufort seil for å finne det ut?", los: ["To spørsmål, to steder. Det første er et **tall**: Jeg går til tabellen.", "Kolonnen heter *Meter i sekundet*. Tallet 27 ligger mellom 24,5 og 28,4. Raden er **full storm**.", "Det andre begynner med *hvorfor*: Jeg går til teksten. **Det fantes ikke gode instrumenter om bord**, så han så på seilene i stedet."] },
           `### Et bilde av tallene
-Idris leste av måleren hver morgen klokka 8 og tegnet et **søylediagram**. I en tabell må du sammenligne tallene i hodet. I et diagram ser du det med en gang.`,
+Idris leste av måleren hver morgen klokka 8. Tallet fra mandag, før de kom, lå i minnet på måleren. Så tegnet han et **søylediagram**. I en tabell må du sammenligne tallene i hodet. I et diagram ser du det med en gang.`,
           { f: F.soyler([["Mandag", 12, "bla"], ["Tirsdag", 22, "bla"], ["Onsdag", 25, "bla"], ["Torsdag", 27, "bla"]], { over: true, b: 460 }), t: "Vind på Stormbu klokka 8, i meter i sekundet" },
           `Diagrammet viser *at* det blåser mer for hver dag. Det viser ikke *hvorfor*. Skal du vite det, må du lese, spørre eller undersøke.`,
           { feil: "Mange svarer på spørsmål til en fagtekst med det de husker fra før. «Orkan er 30 meter i sekundet, det har jeg hørt på TV.»", rett: "Svaret skal komme fra teksten du har foran deg. Der står det 32,7 og mer. Er du uenig med teksten, kan du undersøke det etterpå, men først må du vite hva den sier." }
@@ -161,7 +164,7 @@ En tidslinje går fra venstre mot høyre. Det som skjedde først, står lengst t
 Herman pekte på hylla.
 
 Å lete i en fagbok er å søke. Du trenger bare å vite hvor søkefeltet er. En fagbok har to: ett foran og ett bak.`,
-          { rad: [{ f: lapp5("Innhold", ["Været i høyden … 7", "Dyr og fugler … 29", "Snø og skred … 49", "Når noe går galt … 63", "Førstehjelp … 77"]), t: "Foran: **innholdsfortegnelsen**. Kapitlene i den rekkefølgen de kommer." }, { f: lapp5("Register", ["fjellrev 31–34", "fjellrype 35–39", "fonn 14, 52", "frostskade 79, 81", "lemen 40–43", "lirype 44"]), t: "Bak: **registeret**. Viktige ord i alfabetisk rekkefølge, med sidetall." }] },
+          { rad: [{ f: lapp5("Innhold", ["Været i høyden … 7", "Dyr og fugler … 29", "Snø og skred … 49", "Når noe går galt … 63", "Førstehjelp … 77", "Kart og løyper … 95"]), t: "Foran: **innholdsfortegnelsen**. Kapitlene i den rekkefølgen de kommer." }, { f: lapp5("Register", ["fjellrev 31–34", "fjellrype 35–39", "fonn 14, 52", "frostskade 79, 81", "lemen 40–43", "lirype 44"]), t: "Bak: **registeret**. Viktige ord i alfabetisk rekkefølge, med sidetall." }] },
           `Bruk innholdsfortegnelsen når du vil vite mye om et stort emne. Bruk registeret når du leter etter ett bestemt ord. I registeret betyr **31–34** alle sidene fra 31 til 34, og **14, 52** betyr to steder.
 
 Begynner to ord likt, er det den første *ulike* bokstaven som bestemmer. *Fjellrev* og *fjellrype* er like til og med *r*. Så kommer *e* og *y*, og *e* er først i alfabetet.
@@ -200,10 +203,10 @@ Linh ville skrive om hvordan det var på Stormbu før. Den beste kilden satt på
 «Hørt på vinden. Og æ lærte å kok graut te mange. Om kvelden satt vi her og fortalte.»
 
 **Skrev du i hytteboka?**
-«No trur æ poteten kokes tørr.»
+«No trur æ potetan koke tørr.»
 
-**Den står ikke på ennå.**
-«Da får æ sett den på», sa Bergljot og reiste seg. Intervjuet var slutt.` },
+**De står ikke på ennå.**
+«Da får æ sett dæm på», sa Bergljot og reiste seg. Intervjuet var slutt.` },
           `Et **intervju** er en samtale der den ene spør for å få vite noe. Gode spørsmål begynner ofte med *hva, hvordan* eller *hvorfor*. Da kan den andre ikke bare svare ja eller nei. Ylva har skrevet svarene slik Bergljot sa dem, på dialekt. Da hører vi stemmen. Legg merke til hva Bergljot svarer på, og hva hun ikke svarer på.
 
 ### Si hvor du har det fra
@@ -239,11 +242,11 @@ Et **faktum** kan sjekkes: *Lemen spiser mose.* En **mening** er noe noen synes:
 
 ### Fagord må forklares
 Bruker du et ord leseren kanskje ikke kan, forklarer du det med en gang, gjerne mellom to komma: *Lemen er gnagere, dyr med fortenner som vokser hele livet.*`,
+          { feil: "Mange begynner fagteksten med «Jeg skal skrive om lemen fordi jeg synes det er et kult dyr».", rett: "Leseren vil vite noe om lemenet, ikke om deg. Gå rett på: «Et lemen er en liten gnager som lever på fjellet.»" },
           `Her er den ferdige teksten. Legg merke til at hvert avsnitt har én jobb.`,
           marg5([["**Lemen: fjellets lille kjempe**", "Tittelen sier hva teksten handler om, og gjør oss litt nysgjerrige."], ["Et lemen er en liten gnager som lever på fjellet i Norge, Sverige og Finland og på Kolahalvøya i Russland.", "**Innledning.** *Et lemen er …* Nå vet vi hva slags dyr det er, og hvor det bor."], ["**Utseende**\n\nLemenet blir opptil 15 centimeter langt og veier vanligvis ikke mer enn 110 gram. Pelsen er oransje, svart og gulhvit. Halen er så kort at du må lete etter den.", "**Hoveddel.** Ett avsnitt til hver haug. Alle målene står samlet, med *centimeter* og *gram* skrevet ut."], ["**Mat og vinter**\n\nLemen spiser mose, gress og andre planter. De sover ikke om vinteren. Under snøen graver de ganger, og der er det lunere enn over.", "Kasper sjekket det han trodde om mose, i *Fjellboka*. Det stemte."], ["**Et dyr med rykte**\n\nMange har hørt at lemen blir så sinte at de sprekker. Det er ikke sant. Men de er modige: Et lemen kan hvese og hyle mot et dyr som er mange ganger så stort.", "Han tok med myten, men sa tydelig fra at det er en myte."], ["Lemenet er altså et lite dyr som tåler mye: kulde, lange vintre og et dårlig rykte.", "**Avslutning.** *Altså* samler det vi har lest. Ingenting nytt."], ["Kilde: *Fjellboka* (2019), side 40–43.", "Leseren kan sjekke."]], "", "Kaspers fagtekst, tredje utkast, med kommentarer fra Herman"),
           `Den er ikke lenger enn den måtte være. Kasper leste den to ganger for seg selv og én gang høyt. Så sa han at hånda hans var blitt bedre.`,
-          { eks: "Finn feilene i denne avslutningen: *Rypa er altså godt tilpasset vinteren. Jeg synes den er pen. Den kan veie 670 gram.*", los: ["*Altså* er fint. Leseren skjønner at teksten går mot slutten.", "*Jeg synes den er pen* er en mening. Ut.", "*670 gram* er et nytt faktum. Det hører til i hoveddelen, under *Utseende*.", "**Forslag:** Rypa er altså godt tilpasset vinteren, både i farge og i måten den sover på."] },
-          { feil: "Mange begynner fagteksten med «Jeg skal skrive om lemen fordi jeg synes det er et kult dyr».", rett: "Leseren vil vite noe om lemenet, ikke om deg. Gå rett på: «Et lemen er en liten gnager som lever på fjellet.»" }
+          { eks: "Finn feilene i denne avslutningen: *Rypa er altså godt tilpasset vinteren. Jeg synes den er pen. Den kan veie 670 gram.*", los: ["*Altså* er fint. Leseren skjønner at teksten går mot slutten.", "*Jeg synes den er pen* er en mening. Ut.", "*670 gram* er et nytt faktum. Det hører til i hoveddelen, under *Utseende*.", "**Forslag:** Rypa er altså godt tilpasset vinteren, både i farge og i måten den sover på."] }
         ],
         oppg: [
           O(1, "Fakta eller mening?\n\na) Fjellrypa er hvit om vinteren.\n\nb) Fjellrypa er finere enn kråka.\n\nc) Fjellrypa har fjær på tærne.", "a) fakta b) mening c) fakta"),
@@ -257,7 +260,7 @@ Bruker du et ord leseren kanskje ikke kan, forklarer du det med en gang, gjerne 
         navn: "Hold foredrag", km: "KM14170",
         inn: [
           `Når du holder foredrag, er det stemmen, kroppen og det du viser fram, som skal bære kunnskapen din. Den største forskjellen fra en skriftlig tekst er at tilhørerne ikke kan bla tilbake. Derfor må du være enda tydeligere: si hva du skal snakke om, ta én ting om gangen, og si det viktigste til slutt en gang til.`,
-          { les: "Foredraget til Mattis", av: "Slik Ylva skrev det ned", tekst: `Klokka var sju. Alle satt rundt bordet. Mattis hadde satt tre tomme flasker foran seg, og ved siden av dem lå det en liten lapp med fem ord på.
+          { les: "Foredraget til Mattis", av: "Slik Ylva skrev det ned", tekst: `Klokka var sju. Alle satt rundt bordet. Mattis hadde satt tre gamle flasker foran seg, og ved siden av dem lå det en liten lapp med fem stikkord på.
 
 Han sa ingenting. Han løftet den første flaska og blåste. Det kom en lang, dyp tone. Han tok den neste, som var halvfull av vann. Den var lysere. Den tredje var nesten full, og den peip.
 
@@ -295,7 +298,8 @@ Et foredrag *uten* noe å vise fram går også fint. Da må ordene lage bildene.
         ]
       }
     ],
-    sam: ["Nøkkelord bærer teksten. Stryk ordet: Blir setningen uforståelig, var det viktig.", "Temasetningen sier hva avsnittet handler om. Et godt notat er kort, tydelig, sant og skrevet med dine egne ord.", "Les overskriften i kolonnen før tallet. Svaret skal komme fra teksten du har foran deg.", "Kart viser hvor, tidslinjer når og diagrammer hvor mye. Ingen av dem forklarer hvorfor.", "Innholdsfortegnelsen står foran, registeret bak. Gode søkeord er de ordene som står på siden med svaret.", "Spør en kilde: Hvem, når, hvorfor, og hva sier andre? Skriv hvor du har det fra.", "En fagtekst har innledning, hoveddel med ett emne i hvert avsnitt, og avslutning uten nye fakta.", "I et foredrag har du stikkord, tre poeng og en tydelig slutt. Den som hører på, har også en jobb."]
+    sam: ["Nøkkelord bærer teksten. Stryk ordet: Blir setningen uforståelig, var det viktig.", "Temasetningen sier hva avsnittet handler om. Et godt notat er kort, tydelig, sant og skrevet med dine egne ord.", "Les overskriften i kolonnen før tallet. Svaret skal komme fra teksten du har foran deg.", "Kart viser hvor, tidslinjer når og diagrammer hvor mye. Ingen av dem forklarer hvorfor.", "Innholdsfortegnelsen står foran, registeret bak. Gode søkeord er de ordene som står på siden med svaret.", "Spør en kilde: Hvem, når, hvorfor, og hva sier andre? Skriv hvor du har det fra.", "En fagtekst har innledning, hoveddel med ett emne i hvert avsnitt, og avslutning uten nye fakta.", "I et foredrag har du stikkord, tre poeng og en tydelig slutt. Den som hører på, har også en jobb."],
+    samf: flasker5()
   }
 ]];
 }
