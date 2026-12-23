@@ -9,7 +9,8 @@ const kort = b => `<a href="#${b.id}">${forside(b)}<span>${escT(b.navn)}</span><
 const hentet = {}, hentSkript = src => hentet[src] || (hentet[src] = new Promise((ok, nei) => { const s = document.createElement("script"); s.src = src; s.async = false; s.onload = ok; s.onerror = () => { delete hentet[src]; s.remove(); nei(new Error("Får ikke hentet " + src)); }; document.head.append(s); }));
 async function hentBok(B) {
   if (BOKER[B.id] && BOKER[B.id].klar) return BOKER[B.id];
-  await Promise.all(B.filer.map(([f, v]) => hentSkript(`innhold/${f}.js?v=${v}`))); await Promise.all([hentFor(B.ferd.map(id => FERD[id]).filter(Boolean)), ...B.tegn.map(t => hentFil(t))]);
+  await Promise.all([hentFor(B.ferd.map(id => FERD[id]).filter(Boolean)), ...B.tegn.map(t => hentFil(t))]);   // tegningene først: bøkene henter figurer fra dem med en gang de leses
+  await Promise.all(B.filer.map(([f, v]) => hentSkript(`innhold/${f}.js?v=${v}`)));
   const b = BOKER[B.id]; bokKap(b); b.klar = 1; return b;
 }
 
