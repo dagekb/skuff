@@ -400,7 +400,7 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 ## Spill (skuff.no/spill/)
 - Spillportal for familien, alt på én mobil. `spill/index.html` er portalen med kort til hvert spill.
 - Spillene: `imposter/`, `hva-er-jeg/`, `pantomime/`, `sannhet-eller-utfordring/`, `stopp-dans/`, `mest-sannsynlig/`,
-  `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien) og `puslespill/`. Legges et spill til, må det også inn i portalen.
+  `reaksjon/`, `skattejakt/`, `kjenner-du-meg/` (210 samtalekort for familien), `puslespill/` og `flagg/`. Legges et spill til, må det også inn i portalen.
 - Felles filer: `spill/felles.css` (farger, knapper, kort; hvert spill setter `--bg` og `--aksent`), `spill/felles.js`
   (`$`, `esc`, `les`/`skriv` for localStorage, `bland`, `trekk`, `vis()` for skjermer, lyd med `PIP`, `konfetti()`,
   `vaaken()` som holder skjermen på, dialoger og `spillerliste()`) og `spill/ord.js` (1000 ord i 34 kategorier,
@@ -423,6 +423,16 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
   synkes av `/barn/synk.js`, der høyeste tall vinner, derfor er tiden negativ), `skuff-puslespill-paagar` (puslespill i gang, høyst 12, bare på
   enheten) og IndexedDB `skuff-puslespill` (egne bilder, som aldri sendes noe sted). Tegnebrettets skript lastes i en skjult ramme (`js/egne.js`).
 - Mynter (`SKATT`, kilde `puslespill`): første gang for hvert bilde og nivå, 2 til 20, høyst 30 om dagen.
+
+### Flagg (skuff.no/spill/flagg/)
+- Eieren ba om det 23. desember 2026: gjett hvilket land flagget kommer fra, «flere vanskelighetsnivåer, og legg inn hint». Seks nivåer (`NIVAAER` i `js/app.js`), der
+  det siste lar en skrive navnet selv, og én runde per verdensdel. Ti flagg per runde. Hvert hint koster ett av fire poeng, og ett galt svar gir et nytt forsøk.
+- 196 selvstendige land. `js/land.js` og `flagg/*.svg` lages av `node spill/flagg/lag/lag.js <mappe med npm-pakkene>` ut fra `stjernereisen/fag/kart.js`; nivået på hvert flagg
+  står i `NIVAA` der. Setningene om flaggene, andre godtatte navn (`OGSAA`) og flagg som ligner (`FAMILIER`) står i `js/fakta.js`. Bare sikre fakta.
+- Flaggene til Indonesia og Monaco, og Romania og Tsjad, er for like til å skilles (`TVILLING`): de står aldri i samme spørsmål, og begge godtas når man skriver selv.
+- Kartet i hintet leser `/stjernereisen/fag/kart.js` (hentes i bakgrunnen). Endres formatet der, må `kart()` i `js/app.js` følge med.
+- localStorage `skuff-flagg-v1` (`s` stjerner, `r` rekord, `ok`/`feil` per flagg; tall som bare øker, synkes). Mynter med kilden `flagg`: 3 per ny stjerne og 5 for hvert tiende
+  nye flagg i flaggboka.
 
 ## Barnas side (skuff.no/barn/)
 - Barnets eget sted på iPaden (eieren ba om lærespill med belønning og mer struktur 22. desember 2026): Hjem, Min dag, Klokka, Netter og
