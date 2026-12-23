@@ -524,6 +524,8 @@ Publiseres med GitHub Pages fra grenen `main`, rotmappen. Domenet står i `CNAME
 - Etter endringer i en bok: `node stjernereisen/bok/test.js <bok-id>` (alle ferdigheter og kompetansemål er med, nok tekst, ingen formfeil), så
   `node stjernereisen/bok/lag-pdf.js <mappe> <bok-id> --ferdig` (lager PDF-en, forsiden i `forsider/` og sidetallet i `pdf.json`) og til slutt
   `node stjernereisen/bok/lag-liste.js`. Uten ny `liste.js` vises ikke endringene. PDF-ene skal ikke ligge på `main`.
+- Portalen viser lenken «Lærebok» bare for bøkene i `liste.js`: kjør `lag-indeks.js` etter `lag-liste.js` (`--uten-bok` lager indeksen uten lenkene).
+  Tekstene på forsiden av portalen nevner selv fagene som finnes.
 - Endres en oppgave i `fag/`, endres den også i boka. Da må PDF-en lages på nytt, ellers er boka på siden og PDF-en ulike.
 
 ## Tegnebrettet (skuff.no/tegnebrettet/)

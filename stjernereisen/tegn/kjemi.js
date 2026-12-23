@@ -585,7 +585,7 @@ const profilSvg = (h, { dH = -90, Ea = 60, kat = 0, vis = ["Ea", "dH", "kat"], s
     (kat ? h.d("kat", strek(c(kat), "#1f9254", 2.8, ` stroke-dasharray="8 5"`)) : "") + h.d("kurve", strek(c(Ea), "#2f6fd6", 3.4)) + h.d("topp", sirk(xt, Y(Ea), 5, "#2f6fd6", "#fff", 1.6)) +
     (vis.includes("Ea") ? h.d("Ea", dob(128, Y(0) - 1, Y(Ea) + 1, ROD) + (Y(0) - Y(Ea) < 44 ? m(44, Y(Ea) - 9, tekst("Ea", "E_a", Ea), ROD) : to(122, (Y(0) + Y(Ea)) / 2, "Ea", "E_a", Ea, ROD, "end"))) : "") +
     (kat && vis.includes("kat") ? h.d("kat", dob(xt, Y(0) - 1, Y(kat) + 1, "#1f9254") + (tallvis || skjul.includes("kat") ? m(188, Y(0) + 18, "katalysator", "#177043", "middle") + m(188, Y(0) + 35, skjul.includes("kat") ? "?" : tall(kat) + " kJ/mol", "#177043", "middle") : "")) : "") +
-    (vis.includes("dH") && dH ? h.d("dH", dob(280, Y(0), Y(dH), "#e07a12") + (Math.abs(Y(dH) - Y(0)) < 40 ? m(376, Math.min(Y(0), Y(dH)) - 9, tekst("dH", "ΔH", dH), "#a34f00", "end") : to(287, (Y(0) + Y(dH)) / 2, "dH", "ΔH", dH, "#a34f00", "start"))) : "");
+    (vis.includes("dH") && dH ? h.d("dH", dob(280, Y(0), Y(dH), "#e07a12") + (Math.abs(Y(dH) - Y(0)) < 40 ? m(376, dH > 0 ? Y(0) + 20 : Y(0) - 9, tekst("dH", "ΔH", dH), "#a34f00", "end") : to(287, (Y(0) + Y(dH)) / 2, "dH", "ΔH", dH, "#a34f00", "start"))) : "");
 };
 F.energiprofil = (o = {}) => ferdig(390, 262, h => profilSvg(h, o), { alt: "Energien gjennom en reaksjon" });
 bilde("energiprofilen", {

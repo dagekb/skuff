@@ -458,7 +458,7 @@ bok("samfunn-6", {
   ] },
   /* ---------- 2C ---------- */
   { navn: "Silkeveien og islams gullalder", ferd: ["sf6-motested"], km: "KM14685 KM14688", inn: [
-    `I byen Dunhuang, ved kanten av ørkenen i vest i Kina, satt en kvinne ved navn **Miwnay** og skrev brev. Det var rundt år 313. Hun var **sogder**, et handelsfolk fra området rundt Samarkand, rundt 240 mil unna, og hun var gift med en kjøpmann. Mannen hadde tatt henne og dattera Shayn med til Dunhuang. Så reiste han videre, og i tre år hadde hun ikke hørt fra ham.
+    `I byen Dunhuang, ved kanten av ørkenen i vest i Kina, satt en kvinne ved navn **Miwnay** og skrev brev. Det var rundt år 313. Hun hørte til sogderne, et handelsfolk fra området rundt Samarkand, omtrent 240 mil unna. Mannen hennes var kjøpmann. Han hadde tatt henne og dattera Shayn med til Dunhuang. Så reiste han videre, og på tre år hadde hun ikke hørt fra ham.
 
     Hun hadde spurt den ene etter den andre om hjelp til å komme hjem. Alle sa nei. Nå levde hun av gaver fra en prest. Til mannen skrev hun rett ut at hun heller ville ha vært gift med en hund eller en gris enn med ham.`,
     `Brevet kom aldri fram. Postsekken ble liggende igjen i et vakttårn ved Den kinesiske mur, og der fant en arkeolog den i 1907. Miwnay har altså levd på ordentlig, og vi kan fortsatt lese ordene hennes. Vi vet ikke om hun kom hjem.`,
