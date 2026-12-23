@@ -131,8 +131,24 @@ const stolper = (l, { b = 360, h = 190, topp } = {}) => { const M = topp || Math
 /* ---------- Oppgaver ---------- */
 const O = (grad, sp, svar, mer = {}) => ({ grad, sp, svar, ...mer });
 const abc = (inn, ...l) => inn + "\n\n" + l.map((x, i) => `${"abcdefgh"[i]}) ${x}`).join("\n\n"), svar = (...l) => l.map((x, i) => `**${"abcdefgh"[i]})** ${x}`).join("\n");
+/* ---------- Forsiden ---------- */
+// Den tomme hallen sett innenfra i perspektiv. x er bredden (0–18 m), z lengden (0–24 m) og y høyden
+const forside = () => {
+  const p = (x, y, z) => { const k = 200 / (z + 5.4); return [n1(200 + (x - 9) * k), n1(132 - (y - 5.4) * k)]; }, fl = (h, f, o = 1, m = "") => `<path d="M${h.map(q => p(...q).join(" ")).join("L")}z" fill="${f}" fill-opacity="${o}" ${m}/>`, st = (a, b, f, w, m = "") => `<path d="M${p(...a).join(" ")}L${p(...b).join(" ")}" stroke="${f}" stroke-width="${w}" stroke-linecap="round" ${m}/>`, N = -4.4; let s = `<rect width="400" height="400" fill="#2c3352"/>`;
+  s += fl([[0, 8, N], [18, 8, N], [18, 8, 24], [0, 8, 24]], "#3a4268") + fl([[0, 0, N], [0, 8, N], [0, 8, 24], [0, 0, 24]], "#b5674f") + fl([[18, 0, N], [18, 8, N], [18, 8, 24], [18, 0, 24]], "#9c5644") + fl([[0, 0, 24], [18, 0, 24], [18, 8, 24], [0, 8, 24]], "#c67a5f") + fl([[0, 0, N], [18, 0, N], [18, 0, 24], [0, 0, 24]], "#e6d3b0");
+  for (let z = -2; z < 24; z += 6) s += fl([[6.5, 8, z], [11.5, 8, z], [11.5, 8, z + 3.4], [6.5, 8, z + 3.4]], "#cfe8f7");
+  [["#5b8def", 0, 0, 18, 8], ["#e98a3a", 9, 8, 18, 20], ["#2f9e6e", 0, 8, 9, 16], ["#8a63d2", 0, 16, 9, 22]].forEach(([f, a, z, b, y]) => { s += fl([[a + .25, 0, z + .3], [b - .25, 0, z + .3], [b - .25, 0, y - .3], [a + .25, 0, y - .3]], f, .5, `stroke="${f}" stroke-width="2.4"`); });
+  for (const x of [0, 18]) for (let z = -3; z < 23; z += 5) { const q = [[x, 2.2, z], [x, 6.6, z], [x, 6.6, z + 3], [x, 2.2, z + 3]]; s += fl(q, "#d8eefb", 1, `stroke="#5e3327" stroke-width="2.4"`) + st([x, 4.4, z], [x, 4.4, z + 3], "#5e3327", 1.6) + st([x, 2.2, z + 1.5], [x, 6.6, z + 1.5], "#5e3327", 1.6); if (!x) s += fl([[0, 0, z + .4], [0, 0, z + 3.4], [6.6, 0, z + 5.4], [6.6, 0, z + 2.4]], "#fffbe6", .34); }
+  for (let z = 3; z <= 24; z += 5) s += st([0, 7.2, z], [18, 7.2, z], "#1d2238", n1(50 / (z + 6))) + st([0, 7.2, z], [9, 8, z], "#1d2238", n1(26 / (z + 6))) + st([18, 7.2, z], [9, 8, z], "#1d2238", n1(26 / (z + 6)));
+  s += fl([[6.6, 0, 24], [11.4, 0, 24], [11.4, 4.4, 24], [6.6, 4.4, 24]], "#4a2a22") + st([9, 0, 24], [9, 4.4, 24], "#c67a5f", 1.2);
+  // målebånd langs gulvet, og fire som måler
+  s += st([12.6, 0, .2], [12.6, 0, 23], "#c1263b", 3) + st([12.1, 0, 23], [13.1, 0, 23], "#c1263b", 2.4) + st([12.1, 0, .2], [13.1, 0, .2], "#c1263b", 3) + st([1, 0, 23.4], [17, 0, 23.4], "#c1263b", 2.2);
+  const folk = (x, z, f, b, arm) => { const [a, y] = p(x, 0, z), h = 1.7 * 200 / (z + 5.4), w = h * .15; return `<g transform="translate(${a} ${y})"><ellipse rx="${n1(w * 1.7)}" ry="${n1(w * .4)}" fill="#1d2238" fill-opacity=".3"/><path d="M${n1(-w * .7)} 0V${n1(-h * .46)}H${n1(w * .7)}V0H${n1(w * .12)}V${n1(-h * .3)}H${n1(-w * .12)}V0z" fill="#26304f"/><path d="M${n1(-w)} ${n1(-h * .44)}V${n1(-h * .72)}Q${n1(-w)} ${n1(-h * .82)} 0 ${n1(-h * .82)}T${n1(w)} ${n1(-h * .72)}V${n1(-h * .44)}z" fill="${f}"/><path d="M${n1(arm * w * .8)} ${n1(-h * .74)}L${n1(arm * w * 2.3)} ${n1(-h * .56)}" stroke="${f}" stroke-width="${n1(w * .6)}" stroke-linecap="round"/><circle cy="${n1(-h * .91)}" r="${n1(h * .088)}" fill="${b}"/></g>`; };
+  s += folk(15.2, 13, "#f2c14e", "#3b2a22", -1) + folk(3.4, 9.5, "#e4572e", "#7a4a2b", 1) + folk(6.3, 3.4, "#3bb273", "#1f1a17", -1) + folk(11.6, .6, "#f4f1ea", "#a4663a", 1);
+  const merke = (x, y, t, b) => `<rect x="${x - b / 2}" y="${y - 17}" width="${b}" height="25" rx="4" fill="#fff"/>` + F.tx(x, y + 2, t, { s: 17, f: "rod" }); return F.svg(400, 400, `<defs><clipPath id="hallk"><rect width="400" height="400"/></clipPath></defs><g clip-path="url(#hallk)">${s}</g>` + merke(268, 218, "24 m", 58) + merke(200, 152, "18 m", 58), { alt: "En tom fabrikkhall med soner malt på gulvet og fire som måler" });
+};
 const hj = { D, K, n1, tx, L, R, C, P, svg, inni, maal, graf, geo, linje, intervall, felt, stang, tre, maskin, hall, SONER, stolpe, STOLPE, vev, biter, MON, rekkefig, kode, ark, tabell, stolper, O, abc, svar };
-bok("matte-8", { navn: "Matte 8", under: "Tall, bokstaver og en tom hall", fag: ["matte"], trinn: 8, sett: ["matte-8"], hj,
+bok("matte-8", { navn: "Matte 8", under: "Tall, bokstaver og en tom hall", fag: ["matte"], trinn: 8, sett: ["matte-8"], hj, forside,
   om: D`Fire elever får låne en tom veverihall i 40 uker. Skal de få beholde den, må tallene gå opp: gulvet, lyset, prisene og budsjettet. På en stolpe står det elleve tall som ingen skjønner.
 
   Dette er året da bokstavene kommer inn i matematikken for alvor. Du lærer å lage uttrykk og formler, løse likninger og ulikheter, vise sammenhenger med grafer og skrive små programmer i Python. Du regner med potenser, røtter, brøk og prosent, og du finner ut hvorfor reglene er sanne, før de står i ramme.

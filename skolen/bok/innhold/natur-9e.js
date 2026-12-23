@@ -43,7 +43,7 @@ På hylla over bordet ligger tre konvolutter. Ragnhild la dem der før avreise. 
     `Resten av dette kapitlet skjer ved et kjøkkenbord. Ingenting av det Grete finner ut, kan hjelpe dem på isen. Men konvoluttene handler om det samme som hun har holdt på med i tre uker: hvordan du kan vite noe sikkert om noe ingen har sett.`
   ],
   del: [
-  { navn: "Konvolutt 1: Fuglen", ferd: ["nf9-evolusjon"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Konvolutt 1: Fuglen", ferd: ["nf9-evolusjon"], antall: [1, 1, 2, 0, 0], inn: [
     `Et fotografi av en liten fugl på en stein. På baksiden står det:
 
 *Steinskvett. 25 gram, som et brev. Den hekker på Grønland og er om vinteren i Vest-Afrika. Noen av dem flyr mer enn to tusen kilometer over åpent hav uten å lande. Vingene er lengre enn hos steinskvettene hjemme. Hvem har gitt dem lengre vinger?*
@@ -64,7 +64,7 @@ Mutasjoner er tilfeldige. Utvalget er det ikke. Det er forskjellen mange overser
 
 Lenge trodde alle at utvalg går for sakte til at noen kan se det. Biologene Rosemary og Peter Grant ville sjekke. Fra 1973 målte de hver eneste finke på Daphne Major, en liten øy i Galápagos, år etter år.
 
-I 1977 uteble regnet. Plantene satte nesten ikke frø. De små frøene ble spist opp først, og igjen lå de store og harde. Bare fugler med kraftig nebb klarte å knekke dem. Av rundt 1400 finker var det et par hundre igjen.`,
+I 1977 uteble regnet. Plantene satte nesten ikke frø. De små frøene ble spist opp først, og igjen lå de store og harde. Bare fugler med kraftig nebb klarte å knekke dem. Mer enn fire av fem finker døde.`,
     { eks: "Nebbene var i gjennomsnitt 9,2 mm høye før tørken. Hos dem som overlevde, var snittet 9,9 mm. Ungene deres fikk 9,7 mm. Hva forteller de tre tallene?", los: ["9,2 → 9,9: De med lave nebb døde oftere. Ingen nebb vokste. Det er **utvalget**.", "9,9 → 9,7: Ungene lignet foreldrene, men ikke helt. Det meste av forskjellen ble **arvet**.", "9,2 → 9,7: Bestanden forandret seg en halv millimeter på én generasjon. Det er **evolusjon**, målt med skyvelære.", "Noen år senere kom det mye regn og mange små frø. Da snudde det, og små nebb lønte seg igjen."] },
     { f: nebbfordeling(), t: "Hele fordelingen flyttet seg. Kurvene er forenklet, men gjennomsnittene er målt." },
     `### Lite blir mye
@@ -95,7 +95,7 @@ Noen bakterier kan dele seg hver halvtime. Da går evolusjonen fort. Når vi bru
     { grad: 5, sp: "Endre programmet i kapitlet i tankene: Hva skjer med andelen lyse dyr hvis begge overlever like ofte? Hva skjer hvis miljøet skifter etter 15 generasjoner, slik at de mørke får fordelen? Skisser grafen, og si hva modellen *ikke* tar med.", svar: "Overlever de like ofte, blir andelen værende på 10 %. Skifter fordelen etter 15 generasjoner, stiger kurven først og synker så igjen, som hos finkene. Modellen mangler for eksempel tilfeldigheter (i små bestander kan en variant forsvinne ved uhell), nye mutasjoner, flytting mellom bestander og at egenskaper ofte styres av flere gener." }
   ] },
 
-  { navn: "Konvolutt 2: Åtte fingre", ferd: ["nf9-darwin"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Konvolutt 2: Åtte fingre", ferd: ["nf9-darwin"], antall: [1, 1, 2, 0, 1], inn: [
     `Klokka er 04.40, og det er lyst ute. Grete har sovet to timer i stolen. Ingen ny posisjon.
 
 I den andre konvolutten ligger det ikke noe papir, men en avstøpning i gips, stor som en håndflate. Det er en hånd. Under står det med tusj: *Øst-Grønland, omtrent 365 millioner år. Tell fingrene.*
@@ -122,7 +122,7 @@ Darwin var ærlig om svakhetene. Hadde han rett, måtte det finnes **overgangsfo
     { f: lemmer(), t: "Ett bein, to bein, mange små, og så stråler eller fingre. Fargene viser hvilke bein som svarer til hverandre." },
     `Dyret heter *Acanthostega*. Det er funnet i fjell langt nord på østkysten av Grønland. Det hadde gjeller som en fisk og lemmer med fingre, men lemmene var for svake til å bære det på land. De fungerte trolig som padleårer blant planter i grunt vann.
 
-Det snur en gammel forestilling på hodet. Fingrene kom *før* dyrene gikk på land. De var ikke laget for å gå. De var der, og senere viste de seg å være nyttige til noe annet. Og fem er ikke noe hellig tall: De første hadde åtte eller sju. Fem er bare det antallet som ble igjen hos vår gren.`,
+Det snur en gammel forestilling på hodet. Fingrene kom *før* dyrene gikk på land. De var ikke laget for å gå. De var der, og senere viste de seg å være nyttige til noe annet. Og fem er ikke noe hellig tall: De første hadde åtte, sju eller seks. Fem er bare det antallet som ble igjen hos vår gren.`,
     { f: F.bilde("forbein", { navn: true, anim: false, maks: 620 }), t: "Det samme mønsteret i dyr som bruker lemmene helt ulikt. Det er lett å forklare hvis de har arvet det fra en felles stamfar." },
     `### Hvordan kan noen vite at den er 365 millioner år?
 
@@ -161,7 +161,7 @@ Evolusjonsteorien forklarer hvordan livet har *forandret* seg. Den svarer ikke p
     { grad: 5, sp: "Lag et svar på en halv side til en som sier: «Ingen var der for 365 millioner år siden, så ingen kan vite noe om det.» Bruk minst tre ulike slags bevis, og si hva vi *ikke* vet.", svar: "For eksempel: Vi var heller ikke til stede da et tre falt i skogen, men vi kan lese sporene. Hånda ligger i et lag med kjent rekkefølge. Askelag over og under er datert med uran, og farten på den klokka måles i laboratorier i dag. Beina i hånda følger samme mønster som hos eldre fisk og yngre landdyr, og DNA fra nålevende arter gir det samme slektstreet. Flere uavhengige metoder gir samme svar, og det er lite sannsynlig hvis alle er feil. Det vi ikke vet: hvilken farge dyret hadde, hvordan det oppførte seg, og om akkurat denne arten er vår stamfar eller en gren ved siden av." }
   ] },
 
-  { navn: "Konvolutt 3: Den hvite ungen", ferd: ["nf9-arv"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Konvolutt 3: Den hvite ungen", ferd: ["nf9-arv"], antall: [1, 1, 2, 1, 0], inn: [
     `Klokka er 12.30. Femten og en halv time. Grete åpner den siste konvolutten og finner et fotografi av fire reveunger foran et hi. Tre er blågrå, og én er hvit. Spørsmålet er kort:
 
 *Begge foreldrene var blå. Hvor kom den hvite fra?*
@@ -208,7 +208,7 @@ Hos inuittene på Grønland er det en egenskap som viser hvordan alt henger samm
     { feil: "«Dominant betyr vanligst.»", rett: "Dominant betyr bare at én utgave er nok til å vises. Blå er dominant hos fjellreven, men på Svalbard er bare tre til fem av hundre rever blå. Der er det hvite som er vanligst, for i snøen lønner det seg." },
     { gjor: "**Du trenger:** to mynter. Skriv B på den ene siden (med en lapp) og b på den andre, på begge.\n\n1. Hver mynt er en forelder med genparet Bb. Kast begge. Det er én unge. Skriv ned genparet og fargen.\n2. Lag ti kull med fire unger i hvert.\n3. Hvor mange kull fikk nøyaktig én hvit? Hvor mange fikk ingen?\n4. Slå sammen alle 40 ungene. Hvor stor andel er hvite? Legg gjerne sammen med andre grupper.\n\n**Vurder:** Hvorfor kommer andelen nærmere 25 prosent når dere teller flere? Hva ville Mendel sagt hvis du bare hadde kastet fire ganger?", navn: "Forsøk: Ti kull med to mynter" }
   ], oppg: [
-    { grad: 1, sp: "Sett i rekkefølge fra størst til minst: gen, celle, kromosom, base, cellekjerne.", svar: "celle, cellekjerne, kromosom, gen, base" },
+    { grad: 1, sp: "Hvor mange kromosomer er det i\n\na) en hudcelle\n\nb) en eggcelle\n\nc) en sædcelle\n\nd) et befruktet egg?", svar: "a) 46, b) 23, c) 23, d) 46" },
     { grad: 2, sp: "En blå rev (Bb) får unger med en hvit (bb).\n\na) Lag krysningsskjemaet.\n\nb) Hvor stor er sjansen for hvit pels?", svar: "a) Bb, Bb, bb, bb. b) 2 av 4 = 50 %" },
     { grad: 3, sp: "To hvite rever får en unge. Kan den bli blå? Forklar. (Se bort fra mutasjoner.)", svar: "Nei. Begge er bb og kan bare gi videre b. Alle ungene blir bb og hvite. Hadde en av foreldrene hatt B, ville den selv vært blå." },
     { grad: 3, sp: "Slektstavlen viser et revekull. Den fylte er hvit. Skriv genparet til begge foreldrene, og hvilke genpar de andre ungene *kan* ha.", f: F.slektstavle({ par: ["m", "k"], barn: ["m", "k*", "m", "k"] }, { nummer: true }), svar: "Begge foreldrene er blå, men har en hvit unge (bb). Den har fått én b fra hver. Foreldrene er derfor Bb begge to. De blå ungene kan være BB eller Bb. Vi kan ikke se hvilken." },

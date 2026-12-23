@@ -75,7 +75,9 @@ const rund = (v, d = 1) => +(Math.round(+(v + "e" + d)) + "e-" + d), sif = (v, n
 const pent = v => { const p = 10 ** Math.floor(Math.log10(v)); return [1, 2, 2.5, 5, 10].map(q => q * p).find(q => q >= v - 1e-9); };
 const enh = ([t, e]) => e ? `${t} (${e})` : t;
 const punktgraf = (D, m) => {
-  const X1 = Math.max(...D.xs), sx = pent(X1 / 6), x1 = Math.ceil(X1 / sx - 1e-9) * sx, Y1 = Math.max(...m), sy = pent(Y1 / 5), y1 = Math.ceil(Y1 / sy + .2) * sy;
+  const Y1 = Math.max(...m), sy = pent(Y1 / 5), y1 = Math.ceil(Y1 / sy + .2) * sy, X1 = Math.max(...D.xs), sx = pent(X1 / 6);
+  // Ender kurven nær x-aksen, gjøres aksen lengre, så navnet på den ikke havner oppå det siste punktet
+  const x1 = Math.ceil(X1 / (m[m.length - 1] < .2 * y1 ? 1 - enh(D.x).length * .023 : 1) / sx - 1e-9) * sx;
   return F.graf({ x: [0, x1], y: [0, y1], steg: sx, stegY: sy, h: 250, xnavn: enh(D.x), ynavn: enh(D.y), linje: D.xs.slice(1).map((v, i) => ({ x1: D.xs[i], y1: m[i], x2: v, y2: m[i + 1], farge: "bla" })), punkt: D.xs.map((v, i) => ({ x: v, y: m[i], farge: "bla", d: 0 })) });
 };
 const visData = (D, m, vis = D.vis) => vis === "linje" ? punktgraf(D, m) : vis === "soyler" ? F.soyler(D.xs.map((v, i) => [String(v), m[i]]), { over: true, enhet: enh(D.y) }) : F.tabell([[enh(D.x), enh(D.y)], ...D.xs.map((v, i) => [typeof v === "number" ? tall(v) : v, tall(m[i])])]);
@@ -820,7 +822,7 @@ lag({
 3 # doping # stoffer man tar for å prestere bedre
 3 # halveringstid # tiden det tar før halvparten er igjen
 4 # placebo # liksommedisin uten virkestoff
-4 # hormonforstyrrende # stoff som ligner på eller blokkerer hormoner`,
+4 # hormon­forstyrrende # ligner et hormon eller stenger for det`,
   K: `2 # Slik kan avhengighet utvikle seg. # Stoffet gir mye dopamin|Hjernen demper seg selv|Man trenger mer for å merke det|Uten stoffet får man plager|Man bruker for å slippe plagene # Det kan stoppes i hvert ledd, og hjelp virker.
 3 # Noen har blitt bevisstløs. Hva gjør du? # Prøv å vekke personen|Ring 113, og sett på høyttaler|Sjekk om personen puster|Legg den som puster, på siden|Bli der til hjelpen kommer # De som svarer på 113, hjelper deg hele veien. Puster personen ikke normalt, forteller de deg hvordan du gir hjerte- og lungeredning.
 4 # Sett i rekkefølge fra minst til mest miljøgift per kilo. # dyreplankton|lodde|torsk|sel # Konsentrasjonen øker for hvert ledd.`,

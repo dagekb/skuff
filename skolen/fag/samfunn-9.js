@@ -606,7 +606,7 @@ FIG.okk2 = () => F.kart("europa", { farg: { DE: "rod", AT: "rod", IT: "rod", NO:
 FIG.by40 = () => kilde("Sirenen gikk igjen i natt. Vi satt på undergrunnsstasjonen med tepper til klokka fem. Mamma gikk rett på jobb etterpå.", "dagbok", "Skoleelev i London, " + LAGET, "høsten 1940");
 FIG.pakt = () => kilde("Tyskland og Sovjetunionen lover å ikke angripe hverandre de neste ti årene.", "avis", "Kort sammendrag, " + LAGET, "august 1939");
 FIG.hir = () => kilde("Jeg så et lys, sterkere enn sola. Etterpå var kvarteret mitt borte. Jeg har fortalt om det på skoler hvert år, så ingen skal gjøre det igjen.", "intervju", "Vitne fra Hiroshima, " + LAGET);
-FIG.dod2 = () => F.soyler([["Sovjetunionen", 27], ["Kina", 15], ["Polen", 6], ["Tyskland", 6], ["Storbrit.", 0.45]], { enhet: "millioner", steg: 5, b: 460 });
+FIG.dod2 = () => F.soyler([["Sovjetunionen", 27], ["Kina", 15], ["Tyskland", 7], ["Polen", 6], ["Storbrit.", 0.45]], { enhet: "millioner", steg: 5, b: 460 });
 samf({
   id: "sf9-andre", navn: "Andre verdenskrig", ikon: "🌐", om: "Fra angrepet på Polen til atombombene og FN.",
   forklar: () => [

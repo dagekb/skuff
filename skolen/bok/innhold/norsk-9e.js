@@ -196,7 +196,7 @@ Når du har skrevet noe på nynorsk, bør du lese gjennom det fem ganger, og se 
       { tab: [["Runde", "Se etter", "Eksempel"], ["1. Verb", "Kort presens? Riktig preteritum?", nn("kjem, las, gjekk")], ["2. Substantiv", "Riktig kjønn og flertall?", nn("bøkene, somrar, breva")], ["3. Samsvar", "Partisipp etter *er* og *blir*? *-leg*?", nn("er skrivne, eit vanleg brev")], ["4. Tunge ord", "*-het* og *-else*?", nn("kjærleik, oppleving, eit verb")], ["5. Bindeord", "*Hvis, selv om, sammen*?", nn("dersom, sjølv om, saman")]] },
       `Ta de fem rundene i samme rekkefølge hver gang. Etter noen uker går runde 1 og 2 av seg selv.
 
-Bruk ordboka som et arbeidsredskap, ikke som en dommer. På ordbokene.no kan du slå opp på begge skriftspråk samtidig, og hvert oppslag har en tabell med alle bøyningsformene. Står det flere former i tabellen, er alle riktige. *Blei* og *vart* er begge fortid av *å bli*. I én og samme tekst bør du likevel holde deg til den ene.
+Bruk ordboka som et arbeidsredskap, ikke som en dommer. På ordbokene.no kan du slå opp på begge skriftspråk samtidig, og hvert oppslag har en tabell med alle bøyningsformene. Står det flere former i tabellen, er alle riktige. *Blei* og *vart* er begge fortid av *å bli*. I én og samme tekst bør du likevel holde deg til den ene. Leseren merker det når du skifter underveis.
 
 Rettskriving er lettest å rette når teksten er ferdig tenkt. Skriv derfor først, og kontroller etterpå. Den som stopper ved hvert ord for å slå opp, mister det hen skulle si, og det er som regel viktigere. Sett heller et lite kryss over ordet, og kom tilbake til det.
 

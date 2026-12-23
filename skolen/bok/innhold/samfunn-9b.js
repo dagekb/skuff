@@ -109,7 +109,7 @@ BOKER["samfunn-9"].mer = [...(BOKER["samfunn-9"].mer || []), () => [
     - **Den økonomiske krisen** gjorde land mer opptatt av seg selv. De stengte ute varer fra andre, og få ville bruke penger på våpen eller på andres problemer.
     - **Ideologi:** Hitler mente at tyskerne trengte mer land, og at folkene i øst var mindre verdt og måtte vike. Krig var for ham et middel som andre.
     - **Japan** manglet olje og jern og tok seg til rette. Landet tok Mandsjuria fra Kina i 1931 og angrep resten av Kina i 1937.
-    - **Ettergivenhet:** Tyskland innførte verneplikt i 1935, sendte soldater inn i Rhinland i 1936 og tok Østerrike i mars 1938. Hver gang protesterte de andre på papiret. Da ble neste brudd lettere. Folkeforbundet hadde ingen hær, og USA var aldri medlem.
+    - **Ettergivenhet:** Tyskland innførte verneplikt i 1935, sendte soldater inn i Rhinland i 1936 og tok Østerrike i mars 1938. Hver gang protesterte de andre på papiret. Da ble neste brudd lettere. Folkeforbundet kunne klage, men ikke stanse noen.
     - **Splittelse:** I august 1939 ble Hitler og Stalin enige om ikke å angripe hverandre. I en hemmelig del av avtalen delte de Øst-Europa mellom seg.
 
     De seks svarer på hvert sitt spørsmål. Sinnet og krisen forklarer hvorfor Hitler *fikk* makt. Ideologien forklarer hva han *ville* bruke den til. Ettergivenheten og splittelsen forklarer hvorfor ingen *stanset* ham.
@@ -121,7 +121,7 @@ BOKER["samfunn-9"].mer = [...(BOKER["samfunn-9"].mer || []), () => [
     De tre første årene vant Tyskland, Italia og Japan, **aksemaktene**, nesten overalt. Fra slutten av 1942 snudde det. Ved Stalingrad ble en hel tysk hær omringet og måtte gi seg i februar 1943. 6. juni 1944 gikk **de allierte** i land i Normandie i Frankrike. I april 1945 møttes sovjetiske og amerikanske soldater midt i Tyskland. Hitler tok livet sitt, og 8. mai var krigen i Europa over.
 
     I Asia fortsatte den. 6. august slapp et amerikansk fly én bombe over byen Hiroshima. Tre dager etter ble Nagasaki truffet. I Hiroshima døde omtrent 140 000 mennesker før året var over. Japan ga seg.`,
-    { f: H.liggende([["Sovjetunionen", 27, FARGE.rod], ["Kina", 15, FARGE.oransje], ["Polen", 6, FARGE.lilla], ["Tyskland", 7, FARGE.graa], ["Storbritannia", 0.45, FARGE.bla]], { enhet: " mill.", nb: 190 }), t: "Døde i andre verdenskrig, avrundede anslag. I alt døde rundt 70 millioner. Tallene er usikre, særlig for Kina. Langt over halvparten var sivile." },
+    { f: H.liggende([["Sovjetunionen", 27, FARGE.rod], ["Kina", 15, FARGE.oransje], ["Tyskland", 7, FARGE.graa], ["Polen", 6, FARGE.lilla], ["Storbritannia", 0.45, FARGE.bla]], { enhet: " mill.", nb: 190 }), t: "Døde i andre verdenskrig, avrundede anslag. I alt døde rundt 70 millioner. Tallene er usikre, særlig for Kina. Langt over halvparten var sivile." },
     `### Teknologi i fart
     Krigen satte fart på oppfinnelser som ellers kunne ha brukt tiår. Britene hadde bygd **radar** langs kysten og så de tyske flyene før de kom. Matematikere i Bletchley Park brukte maskiner for å knekke tyske koder, et av stegene på veien mot datamaskinen. Penicillin ble laget i store mengder fordi hæren trengte det. Etterpå reddet det barn med lungebetennelse.
 

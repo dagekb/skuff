@@ -140,7 +140,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
 
       Skriv *holder ikke*. Juryen trakk to klokkeslett fra hverandre uten å spørre om de kom fra samme klokke. Det er som å trekke kroner fra euro. Gå nå tilbake til linje 1 i protokollen, og regn ut farten til «Terna» en gang til. Gjør det samme med «Havørn».
 
-      Merk deg også hvem som visste om dette. «14.07» sto i regattasjefens egen loggbok, og fyrjournalen med 13.07 lå på bordet foran ham. Om han så det, vet vi ikke.
+      Merk deg også hvem som kunne ha oppdaget dette. «14.07» sto i regattasjefens egen loggbok, og fyrjournalen med 13.07 lå på bordet foran ham. Om han så det, vet vi ikke.
 
       Nå gjenstår det å sette bitene sammen, og å svare på ett spørsmål: Hvorfor akkurat én time? Svaret står i et av bilagene du alt har lest.
 

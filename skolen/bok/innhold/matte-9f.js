@@ -28,7 +28,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
       - **Typetallet** er verdien det er flest av.
 
       Fem personer har vært på kino 1, 2, 2, 3 og 12 ganger i år. Tenk deg at tallinja er en huske, og at hvert tall er et lodd. Gjennomsnittet er stedet der huska balanserer. Medianen er loddet i midten av rekka.`,
-      { f: prikker([1, 2, 2, 3, 12], 0, 13, 1, { merk: [[2, "median 2", "gronn"], [4, "gjennomsnitt 4", "rod"]] }), t: "Ett lodd langt ute flytter balansepunktet. Det i midten blir stående." },
+      { f: prikker([1, 2, 2, 3, 12], 0, 13, 1, { merk: [[2, "median 2", "gronn", -26], [4, "gjennomsnitt 4", "rod", 34]] }), t: "Ett lodd langt ute flytter balansepunktet. Det i midten blir stående." },
       D`Summen er 20, og $20:5=4$. Men ingen har vært på kino fire ganger, og fire av de fem har vært der sjeldnere. Gjennomsnittet er regnet riktig, og det forteller likevel ikke hva som er vanlig. Det gjør medianen.`,
       { regel: D`- Er tallene noenlunde jevnt fordelt, passer *gjennomsnittet*. Det bruker alle verdiene.
         - Er noen få tall svært store eller små, sier *medianen* mer om hva som er vanlig.

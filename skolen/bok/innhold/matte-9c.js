@@ -84,7 +84,7 @@ BOKER["matte-9"].mer = [...(BOKER["matte-9"].mer || []), () => [
         $$a^2+b^2=c^2$$
 
         Det virker også motsatt: Er $a^2+b^2=c^2$, *er* trekanten rettvinklet.`, navn: "Pytagoras-setningen" },
-      { eks: D`Finn den ukjente siden i hver trekant.`, f: `<div style="display:flex;gap:18px;justify-content:center;align-items:flex-end">${geo({ p: { A: [0, 0], B: [8, 0], C: [8, 6] }, l: [["AB", "8 cm"], ["BC", "6 cm"], ["AC", "x", { f: "rod" }]], v: [["ABC", "90"]], n: { A: "", B: "", C: "" }, b: 230, hoy: 180, kant: 30 })}${geo({ p: { A: [0, 0], B: [12, 0], C: [0, 5] }, l: [["AB", "y", { f: "rod" }], ["BC", "13 cm"], ["AC", "5 cm"]], v: [["BAC", "90"]], n: { A: "", B: "", C: "" }, b: 270, hoy: 160, kant: 34 })}</div>`, los: [
+      { eks: D`Finn den ukjente siden i hver trekant.`, f: `<div style="display:flex;gap:18px;justify-content:center;align-items:flex-end">${geo({ p: { A: [0, 0], B: [8, 0], C: [8, 6] }, l: [["AB", "8 cm"], ["BC", "6 cm"], ["AC", "x", { f: "rod" }]], v: [["ABC", "90"]], n: { A: "", B: "", C: "" }, b: 246, hoy: 180, kant: 44 })}${geo({ p: { A: [0, 0], B: [12, 0], C: [0, 5] }, l: [["AB", "y", { f: "rod" }], ["BC", "13 cm"], ["AC", "5 cm"]], v: [["BAC", "90"]], n: { A: "", B: "", C: "" }, b: 284, hoy: 160, kant: 46 })}</div>`, los: [
         D`Til venstre er $x$ hypotenusen: $x^2=8^2+6^2=64+36=100$, så $x=\sqrt{100}=10$ cm.`,
         D`Til høyre er hypotenusen kjent: $5^2+y^2=13^2$. Da er $y^2=169-25=144$ og $y=12$ cm.`,
         D`Kontroller mot figuren: Hypotenusen skal være lengst, men kortere enn katetene til sammen. $10<8+6$ og $13>12$.`] },

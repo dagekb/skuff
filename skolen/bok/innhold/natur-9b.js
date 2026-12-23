@@ -57,7 +57,7 @@ De satte opp teltet på lesiden. Om kvelden falt lufttrykket.`,
 For å svare trenger hun kjemi. Hun må vite hva som egentlig skjer når noe brenner, hvor mye varme det gir, og hvor den blir av. Og alt begynner med noe enda mer grunnleggende: hvorfor atomer i det hele tatt holder sammen.`
   ],
   del: [
-  { navn: "Hvorfor atomer holder sammen", ferd: ["nf9-bindinger"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Hvorfor atomer holder sammen", ferd: ["nf9-bindinger"], antall: [1, 1, 2, 1, 0], inn: [
     `Fredag blåser det så hardt at de ikke kan stå oppreist. I teltet ligger det som trengs til middag: en pose salt, en pose sukker, en kasserolle av aluminium og en haug med snø.
 
 Salt og sukker ser nesten like ut. Begge er hvite korn. Begge løser seg i vann. Men saltvann leder strøm, og det gjør ikke sukkervann. Sukker smelter og blir brunt på bunnen av kasserollen, mens saltet ligger der uten å bry seg. Og kasserollen kan du bulke med knyttneven, men et saltkorn går i stykker.
@@ -98,7 +98,7 @@ I et metall gir alle atomene fra seg de ytterste elektronene, men det er ingen s
 Frie elektroner kan flytte seg, og derfor leder metaller **strøm**. De frakter også energi raskt videre, og derfor leder de **varme**. Får du bar hud mot aluminium i 25 minusgrader, fryser fuktigheten på huden fast på et øyeblikk. Metallet er ikke kaldere enn snøen ved siden av. Det trekker bare varmen ut av fingeren mye raskere.`,
     { tab: [["Binding", "Elektronene", "Leder strøm", "Slag"], ["Ione (NaCl)", "flyttes", "smeltet eller løst", "sprekker"], ["Kovalent (sukker)", "deles i par", "nei", "smuldrer"], ["Metall (Al)", "er frie", "ja", "bøyes"]], t: "Tre måter å binde på, og hva de fører til. Grafitt er et unntak: kovalent binding, men leder strøm." },
     { tenk: "Fast salt leder ikke strøm, men saltvann gjør det. Hva har forandret seg? Ionene er jo de samme.", svar: "I fast salt sitter ionene fast i gitteret. I vann er de skilt fra hverandre og kan bevege seg. Strøm er ladninger som flytter seg." },
-    { gjor: "**Du trenger:** salt, sukker, natron og potetmel, åtte små glass, vann, eddik, teskje, lupe og et multimeter med motstandsmåling. Få noen til å blande opp rekkefølgen, så du ikke vet hva som er hva.\n\n1. Se på kornene i lupe. Hvilke har rette kanter?\n2. Rør en halv teskje av hvert stoff i et halvt glass vann. Hva løser seg?\n3. Hold målepinnene like langt fra hverandre i hvert glass. Hvor er motstanden lavest?\n4. Ha en halv teskje av hvert tørt stoff i et nytt glass, og drypp på litt eddik. Hva bruser?\n5. Bestem hva som er hva. Begrunn med minst to observasjoner for hvert stoff.\n\n**Sikkerhet:** Smak aldri på stoffer i et forsøk, heller ikke når du tror du vet hva det er. Bruk bare multimeteret, aldri stikkontakten.", navn: "Forsøk: Fire hvite stoffer" }
+    { gjor: "**Du trenger:** salt, sukker, natron og potetmel, åtte små glass, vann, eddik, teskje, lupe og et multimeter med motstandsmåling. Få noen til å blande opp rekkefølgen, så du ikke vet hva som er hva.\n\n1. Se på kornene i lupe. Hvilke har rette kanter?\n2. Rør en halv teskje av hvert stoff i et halvt glass vann. Hva løser seg?\n3. Hold målepinnene like langt fra hverandre i hvert glass. Hvor er motstanden lavest?\n4. Ha en halv teskje av hvert tørt stoff i et nytt glass, og drypp på litt eddik. Hva bruser?\n5. Bestem hva som er hva. Begrunn med minst to observasjoner for hvert stoff.\n\n**Sikkerhet:** Smak aldri på stoffer i et forsøk, heller ikke når du tror du vet hva det er. Bruk briller når du drypper eddik. Multimeteret skal aldri i stikkontakten.", navn: "Forsøk: Fire hvite stoffer" }
   ], oppg: [
     { grad: 1, sp: "Hvilken slags binding er det i\n\na) kobber\n\nb) karbondioksid\n\nc) kaliumklorid", svar: "a) metallbinding, b) kovalent binding, c) ionebinding" },
     { grad: 2, sp: "Finn formelen og navnet på saltet som dannes av\n\na) litium og fluor\n\nb) magnesium og klor\n\nc) natrium og oksygen", svar: "a) LiF, litiumfluorid. b) MgCl₂, magnesiumklorid. c) Na₂O, natriumoksid." },
@@ -148,7 +148,7 @@ I teltet hadde snøen tettet luftingen. Flammen brukte opp oksygenet raskere enn
 
 ### Betydningen av en flamme
 
-Mennesker har brukt ild i flere hundre tusen år, til varme, lys og mat som er lettere å fordøye. I dag kommer rundt 80 prosent av energien verden bruker, fra å brenne kull, olje og gass. Det driver biler, skip og kraftverk. Det slipper også ut karbondioksid, og mengden i lufta er mer enn 50 prosent høyere enn før industrien begynte. Hva det gjør med klimaet, kommer i Naturfag 10.
+Mennesker har brukt ild i flere hundre tusen år, til varme, lys og mat som er lettere å fordøye. I 2023 kom rundt 80 prosent av energien verden brukte, fra kull, olje og gass. Det driver biler, skip og kraftverk. Det slipper også ut karbondioksid, og mengden i lufta er mer enn 50 prosent høyere enn før industrien begynte. Hva det gjør med klimaet, kommer i Naturfag 10.
 
 Kroppen din gjør det samme uten flamme. I **celleåndingen** reagerer glukose med oksygen og blir til karbondioksid og vann, i mange små steg som gir fra seg litt energi om gangen. Tre kropper i et telt er tre langsomme bål.`,
     { gjor: "**Du trenger:** fire telys, tre glass i ulik størrelse, en kald metallskje, stoppeklokke, desilitermål og et underlag som tåler varme. **Gjør det sammen med en voksen.**\n\n1. Mål hvor mye vann hvert glass rommer. Tørk dem godt.\n2. Tenn tre lys. Sett glassene over samtidig, og ta tiden til hvert lys slukker. Gjør det tre ganger.\n3. Tegn en graf: volum på den ene aksen, tid på den andre.\n4. Hold skjeen noen centimeter over det fjerde lyset i to sekunder. Hva ser du på metallet?\n\n**Forklar:** Hvorfor er det duggen som viser at det dannes vann? Slukker lyset når *alt* oksygenet er brukt opp? (Nei. En stearinflamme gir seg når det er rundt 15 prosent igjen.)\n\n**Sikkerhet:** Samle langt hår, og hold papir og klær unna. Glassene blir varme. Brannskader kjøles i 20 minutter med lunkent, rennende vann.", navn: "Forsøk: Lys under glass" }
@@ -191,7 +191,7 @@ I 1980 viste den danske forskeren Claus Hammer at han kunne lese av surheten ved
     { f: isgraf(), t: "Hovedtrekkene i surheten i isen på Grønland, forenklet. Hvert år har sitt lag." },
     `Den høye toppen er vulkanen Laki på Island. Fra juni 1783 til februar 1784 slapp den ut rundt 120 millioner tonn svoveldioksid. På Island døde over halvparten av husdyrene, og omtrent en femdel av menneskene, de fleste av sult. Alt dette kan leses som ett tynt, surt lag i isen på Grønland.
 
-Den brede bakken lenger fram er oss. Den stiger med industrien, er på topp rundt 1970, og så faller den. Landene i Europa ble enige om å kutte svovelutslippene. Fra 1980 til 2017 gikk mengden sulfat i nedbøren over Norge ned med omtrent 80 til 95 prosent. Dette er et miljøproblem som i hovedsak ble løst, og isen har kvitteringen.`,
+Den brede bakken lenger fram er oss. Den stiger med industrien, er på topp rundt 1970, og så faller den. Landene i Europa ble enige om å kutte svovelutslippene. Fra 1980 til 2018 gikk mengden sulfat i nedbøren over Norge ned med mellom 77 og 98 prosent, alt etter hvor det ble målt. Dette er et miljøproblem som i hovedsak ble løst, og isen har kvitteringen.`,
     { visste: "Naturen er tregere enn avtalene. Jorda på Sørlandet mistet mye av kalken sin på 1900-tallet, og den kommer sakte tilbake. Derfor strør Norge fortsatt kalk i over tjue lakseelver og rundt tusen innsjøer. Kalk er en base." },
     `### Når syre møter base
 
@@ -223,7 +223,7 @@ Baser etser også, og de er lette å undervurdere fordi de ikke svir med en gang
     { f: pulkkarbon(), t: "Mat, brensel, pulk og trekk. Alt er karbonforbindelser." },
     `Kjemien til karbonforbindelsene heter **organisk kjemi**. Det finnes mange millioner slike stoffer, flere enn av alle andre til sammen. Hvorfor akkurat karbon?
 
-Karbon har fire elektroner ytterst og mangler fire. Derfor lager det alltid **fire bindinger**. Og det binder seg villig til andre karbonatomer. Slik kan det bygge kjeder, greiner og ringer, nesten uten grense. Det finnes ikke noe annet atom som gjør det like godt.
+Karbon har fire elektroner ytterst og mangler fire. Derfor lager det nesten alltid **fire bindinger**. Og det binder seg villig til andre karbonatomer. Slik kan det bygge kjeder, greiner og ringer, nesten uten grense. Det finnes ikke noe annet atom som gjør det like godt.
 
 ### Alkaner: de enkleste kjedene
 

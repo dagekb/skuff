@@ -128,7 +128,7 @@ const boks = (rader, fra, til, steg, { merk = false, enhet = "", b = 440, alt } 
 // Prikkdiagram: én prikk per verdi
 const prikker = (l, fra, til, steg, { b = 440, merk = [], enhet = "", f = "bla" } = {}) => { const X = v => 22 + (v - fra) / (til - fra) * (b - 44), n = {}, h = Math.max(...l.map(v => { n[v] = (n[v] || 0) + 1; return n[v]; })), y = h * 14 + (merk.length ? 38 : 12); let s = L(8, y, b - 8, y); for (let v = fra; v <= til + 1e-9; v += steg) s += L(X(v), y, X(v), y + 6) + F.tx(X(v), y + 24, tall(v), { s: 15 }); const m = {}; l.forEach(v => { m[v] = (m[v] || 0) + 1; s += C(X(v), y - 8 - (m[v] - 1) * 14, 6, f, { o: .7, w: 1.4 }); }); merk.forEach(([v, t, fa = "rod", dx = 0]) => { s += L(X(v), y, X(v), 24, { f: fa, b: 2.2, stiplet: true }) + tx(X(v) + dx, 17, t, { s: 15, f: fa }); }); return svg(b, y + (enhet ? 46 : 32), s + (enhet ? F.tx(b / 2, y + 42, enhet, { s: 14.5, v: 600 }) : ""), "Prikkdiagram over " + l.length + " verdier", 540); };
 // Valgtre: [[navn, sannsynlighet, [barn…], farge]]. slutt: tekst bak hver ende
-const tregren = (gren, { b = 430, slutt = [], h = 40, kol } = {}) => { const blad = g => g[2] ? g[2].reduce((s, x) => s + blad(x), 0) : 1, dyp = g => 1 + (g[2] ? Math.max(...g[2].map(dyp)) : 0), n = gren.reduce((s, g) => s + blad(g), 0), D0 = Math.max(...gren.map(dyp)), H = n * h + 12, sl = slutt.length ? Math.max(...slutt.map(t => String(t).length)) * 7.8 + 8 : 0, dx = kol || (b - 34 - sl) / D0; let u = "", e = 0;
+const tregren = (gren, { b = 430, slutt = [], h = 40, kol } = {}) => { const blad = g => g[2] ? g[2].reduce((s, x) => s + blad(x), 0) : 1, dyp = g => 1 + (g[2] ? Math.max(...g[2].map(dyp)) : 0), n = gren.reduce((s, g) => s + blad(g), 0), D0 = Math.max(...gren.map(dyp)), H = n * h + 12, sl = slutt.length ? Math.max(...slutt.map(t => String(t).length)) * 8.2 + 26 : 0, dx = kol || (b - 34 - sl) / D0; let u = "", e = 0;
   const gaa = (l, x, y, topp, kx) => { let yy = topp; l.forEach(([navn, p, barn, f]) => { const hh = l === undefined ? 0 : blad([navn, p, barn]) * h, my = yy + hh / 2, nx = kx + dx, w = String(navn).length * 8.6; u += L(x, y, nx - w / 2 - 7, my, { b: 2.2 }) + (p === "" || p === undefined ? "" : tx((x + nx - w / 2 - 7) / 2, (y + my) / 2 + (my <= y ? -5 : 5) + (my <= y ? 0 : 9), p, { s: 15, f: "rod" })) + F.tx(nx, my + 6, navn, { s: 16.5, f: f || "ink" }); if (barn) gaa(barn, nx + w / 2 + 6, my, yy, nx + 4); else if (slutt.length) u += F.tx(nx + w / 2 + 16, my + 6, slutt[e++], { s: 15.5, f: "bla", a: "start", v: 600 }); yy += hh; }); };
   gaa(gren, 12, H / 2, 6, 14); return svg(b, H, C(10, H / 2, 4.5, "ink") + u, "Valgtre", Math.min(540, b * 1.2)); };
 // Venndiagram med tall og navn
@@ -213,7 +213,7 @@ bok("matte-9", { navn: "Matte 9", under: "Mappe 214", fag: ["matte"], trinn: 9, 
     "parallelle linjer": "Linjer som aldri møtes, uansett hvor langt de forlenges.",
     parallellogram: "En firkant der de motstående sidene er parallelle.",
     prisindeks: "Et tall som viser hvor mye vanlige varer og tjenester koster, sammenliknet med et bestemt år.",
-    prisme: "Et romlegeme med to like og parallelle endeflater og sideflater som er rektangler.",
+    prisme: "Et romlegeme med to like og parallelle endeflater og flate sider mellom dem.",
     produktregelen: "Skal du gjøre flere valg etter hverandre, ganger du antall muligheter i hvert valg.",
     proporsjonale: D`Størrelser der forholdet $\frac{y}{x}$ alltid er det samme.`,
     prosentpoeng: "Forskjellen mellom to prosenttall. Fra 20 % til 25 % er 5 prosentpoeng.",
@@ -228,7 +228,7 @@ bok("matte-9", { navn: "Matte 9", under: "Mappe 214", fag: ["matte"], trinn: 9, 
     sentralmål: "Ett tall som sier hva som er vanlig: gjennomsnitt, median eller typetall.",
     serielån: "Et lån der avdraget er like stort hver gang. Du betaler mest i begynnelsen.",
     sidehøyde: "Høyden langs den skrå flaten på en pyramide eller kjegle.",
-    simulering: "Å etterlikne noe tilfeldig mange ganger, ofte med en datamaskin.",
+    simulering: "Å etterligne noe tilfeldig mange ganger, ofte med en datamaskin.",
     skrogfart: "Omtrent den høyeste farten en tung båt kan seile i. Den avhenger av lengden i vannlinja.",
     spredning: "Hvor langt fra hverandre verdiene ligger.",
     stigningstall: D`Tallet $a$ i $y=ax+b$. Det sier hvor mye $y$ endrer seg når $x$ øker med 1.`,

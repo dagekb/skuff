@@ -22,7 +22,7 @@ return [
     `Ballen og lappen handler om det samme: Hva skylder vi noen, også når ingen kommer og krever det inn? To av de mest leste filosofene i Europa har svart svært ulikt på hvordan man finner ut hva som er rett. Begge svarene er i bruk hver dag, på skolen, på Stortinget og på sykehus. Til daglig bruker de fleste litt av begge uten å merke det.`
   ],
   del: [
-  { navn: "Betales fredag", ferd: ["kr9-kant"], antall: [2, 1, 2, 2, 2], km: "KM14626", inn: [
+  { navn: "Betales fredag", ferd: ["kr9-kant"], antall: [2, 0, 2, 2, 0], km: "KM14626", inn: [
     `«Det er min lapp, ja», sa Magne. Han holdt den langt fra seg for å kunne lese. «Våren 1998. Bilen hadde røket. Hun lånte meg tre hundrelapper.»
 
     «Hvilken fredag?» spurte Ronja.
@@ -54,9 +54,12 @@ return [
 
     Kant skrev dessuten nedsettende om kvinner og om folk utenfor Europa. Det stemmer dårlig med hans egne ord om menneskeverd. Mange bruker i dag Kant til å kritisere Kant.`
   ], oppg: [
+    { grad: 2, sp: "*Av plikt*, *bare i tråd med plikten* eller *mot plikten*? a) Hun leverer lommeboka fordi det er rett. b) Han leverer lommeboka for å få finnerlønn. c) Hun sier at hun aldri har sett den.", svar: "a) av plikt b) bare i tråd med plikten c) mot plikten" },
+    { grad: 2, sp: "Du kjøper brød av en baker. Du sier at du liker en i klassen, for å få svarene på prøven. I hvilket tilfelle blir noen brukt *bare* som et middel? Forklar.", svar: "Den i klassen. Hen tror at dere er venner, og har ikke fått vite hva du egentlig er ute etter. Bakeren hjelper deg også med noe, men har valgt jobben selv og får betalt." },
     { grad: 3, sp: "Kjøpmannen gir riktige vekslepenger for å beholde kundene. En annen gjør det fordi det er rett. Kunden får like mye tilbake. Betyr forskjellen noe? Når ville den vist seg?", svar: "Den viser seg når det *ikke* lønner seg å være ærlig, for eksempel når kunden er turist og aldri kommer igjen. Da mister den første grunnen sin, mens den andre fortsatt har sin. Man kan også mene at følgen er det eneste som teller for kunden." },
     { grad: 4, sp: "Finn maksimen i hver sak, og prøv den: a) Du skriver under på en kontrakt uten å lese den. b) Du lar være å si fra at du fikk for mye igjen i butikken.", svar: "For eksempel: a) «Når noe er langt og kjedelig, lover jeg uten å vite hva.» Hvis alle gjorde det, ville en underskrift ikke betydd noe. b) «Når en feil er til min fordel, tier jeg.» Den som tier, regner med at andre sier fra når feilen går motsatt vei, og vil altså ha et unntak for seg selv." },
-    { grad: 5, sp: "Morderen spør hvor vennen din er. Må du lyve, tie eller si sannheten? Lag et svar som Kant kunne ha *godtatt*, og et han ikke kunne. Hvilket er best?", svar: "Kant kunne trolig godtatt at du nekter å svare, roper på hjelp eller lukker døra. Han kunne ikke godtatt «Han gikk den veien». Mange mener at løgnen er best, for morderen har ikke krav på hjelp. Andre mener at det finnes en ærlig utvei hvis man tenker fort nok. Et godt svar sier hva som skjer hvis den ærlige utveien ikke virker." }
+    { grad: 5, sp: "Morderen spør hvor vennen din er. Må du lyve, tie eller si sannheten? Lag et svar som Kant kunne ha *godtatt*, og et han ikke kunne. Hvilket er best?", svar: "Kant kunne trolig godtatt at du nekter å svare, roper på hjelp eller lukker døra. Han kunne ikke godtatt «Han gikk den veien». Mange mener at løgnen er best, for morderen har ikke krav på hjelp. Andre mener at det finnes en ærlig utvei hvis man tenker fort nok. Et godt svar sier hva som skjer hvis den ærlige utveien ikke virker." },
+    { grad: 5, sp: "Finnes det en regel uten unntak? Velg én, for eksempel «ikke lyv», «ikke bryt et løfte» eller «ikke torturer noen». Let etter et tilfelle der den bør brytes. Hva sier forsøket ditt om Kant?", svar: "«Ikke lyv» faller for mange når en løgn kan redde et liv. «Ikke torturer noen» står sterkere, og FNs konvensjon mot tortur tillater ingen unntak. Et godt svar kan være at Kant har rett om noen få regler, men ikke om alle. Man kan også forsvare ham: Begynner vi å lage unntak, er det alltid noen som finner ett til." }
   ] },
 
   { navn: "690 sting", ferd: ["kr9-mill"], km: "KM14626", inn: [
@@ -180,7 +183,6 @@ return [
     { grad: 5, sp: "Drøft med fem avsnitt: Er det galt å kjøpe en T-skjorte når du ikke vet hvem som har sydd den, og hvordan de har det?", svar: "Et godt svar avklarer saken (hva vet du, og hva kunne du funnet ut?), bruker for eksempel Kant (Blir den som syr, bare et middel, eller har hen sagt ja og fått lønn?) og Mill (Hvem mister hva hvis mange slutter å kjøpe?), har en innvending mot sitt eget syn og ender med noe man faktisk kan gjøre, som å spørre butikken, bruke klærne lenger eller støtte krav om bedre lønn." }
   ] }
   ],
-  samf: v.hylle(10),
   sam: ["**Kant** og pliktetikken ser på handlingen selv. **Mill** og nytteetikken ser på følgene.", "**Det kategoriske imperativ**: Følg bare en regel (**maksime**) du kan ville at alle følger, og behandle aldri noen *bare* som et middel.", "Handlingen har full moralsk verdi når den gjøres **av plikt**. Når to plikter ikke kan følges samtidig, heter det **pliktkollisjon**.", "**Nytteprinsippet**: Velg det som gir mest lykke og minst lidelse for alle. Alle teller likt (**upartiskhet**).", "**Skadeprinsippet**: Samfunnet kan bare tvinge noen for å hindre skade på andre.", "Kritikk mot nytteetikken: Følger er vanskelige å forutsi, lykke er vanskelig å måle, og et mindretall kan bli ofret. **Regelutilitarisme** er ett svar på det.", "**Dydsetikk** spør hva slags menneske du vil være.", "Se etter en tredje vei før du velger. Et løfte kan oppheves av den som fikk det."] }
 ]; }];
 }

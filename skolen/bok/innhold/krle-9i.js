@@ -53,7 +53,7 @@ return [
     Det siste blir ofte glemt.
 
     **Den gylne regel** finnes i svært mange religioner og livssyn. Den ble ikke funnet opp ett sted og sendt rundt. Folk har kommet fram til den igjen og igjen.`,
-    { f: F.bilde("gyldenregel", { navn: true, anim: false }), t: "Seks religioner rundt den samme tanken. Ordene er ikke de samme." },
+    { f: F.bilde("gyldenregel", { navn: true, anim: false }), t: "Seks religioner og humanismen rundt den samme tanken. Ordene er ikke de samme." },
     { tab: [["Hvem", "Omtrent slik", "Form"], ["Jesus", "Alt dere vil at andre skal gjøre mot dere, skal dere gjøre mot dem.", "Gjør"], ["Hillel", "Det du selv hater, skal du ikke gjøre mot andre.", "La være"], ["Konfucius", "Det du ikke ønsker for deg selv, skal du ikke gjøre mot andre.", "La være"], ["Muhammed", "Ingen av dere tror på ordentlig før han ønsker for sin bror det han ønsker for seg selv.", "Ønsk"]], t: "Fire utgaver. Se på verbet." },
     `### Gjør, la være eller ønsk?
     Forskjellen er større enn den ser ut til. «La være»-regelen kan du følge ved å sitte helt stille. Den verner folk mot deg. «Gjør»-regelen krever at du reiser deg. Men den kan også bli påtrengende: Den som elsker overraskelsesfester, bør ikke uten videre lage en for en som hater dem. Muhammeds utgave, som er overlevert i en *hadith*, handler ikke først om handlingen, men om hva du *unner* andre.

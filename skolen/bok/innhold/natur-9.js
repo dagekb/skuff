@@ -293,7 +293,7 @@ Det tallet er altså ikke en måling. Det er en forlenget trend, laget av en som
     { tenk: "Grete vil skrive i boka: «Turen går bedre enn planlagt.» Hvilke tall trenger hun for å kunne skrive det?", svar: "Hun trenger planen: hvor langt de hadde regnet med å være etter fem dager. Uten noe å sammenligne med er «bedre» bare en følelse." },
     { gjor: "**Du trenger:** to like kopper, varmt vann fra springen, et termometer, en ullsokk eller et skjerf, to tallerkener til lokk, klokke og papir.\n\n1. Pakk ullstoffet rundt den ene koppen. Skriv ned hva du tror kommer til å skje.\n2. Hell like mye varmt vann i begge, og legg på lokk.\n3. Mål temperaturen i begge koppene hvert femte minutt i en halv time.\n4. Tegn begge målerekkene i samme koordinatsystem.\n\n**Se etter:** Er kurvene rette linjer? Når synker temperaturen raskest? Skriv en forklaring med påstand, belegg og begrunnelse.\n\n**Vurder:** Hva er den største feilkilden, og hvilken vei drar den?\n\n**Sikkerhet:** Bruk vann fra springen, ikke kokende. Brannskader kjøles i 20 minutter med lunkent, rennende vann.", navn: "Forsøk: Kopp med ullgenser" }
   ], oppg: [
-    { grad: 1, sp: "Hvilke av feilene er tilfeldige, og hvilke er systematiske?\n\na) En vekt viser 0,3 kg når den er tom.\n\nb) Du trykker litt for tidlig og litt for sent på stoppeklokka.\n\nc) Målebåndet har strukket seg.\n\nd) Vinden rister i termometeret når du leser av.", svar: "a og c er systematiske, for de slår ut samme vei hver gang. b og d er tilfeldige." },
+    { grad: 1, sp: "Hva er målt eller sett, og hva er en forklaring?\n\na) Termometeret viste −19 °C klokka 6.\n\nb) Det var kaldt fordi himmelen var klar.\n\nc) Fredag gikk de 18 km.\n\nd) De gikk lenger fordi pulkene var blitt lettere.", svar: "a og c er observasjoner. b og d er forklaringer. De kan være riktige, men de må ha belegg." },
     { grad: 2, sp: "Hedda måler hvilepulsen sin fem morgener på rad: 58, 61, 57, 60 og 59 slag i minuttet. Skriv pulsen med usikkerhet.", svar: "Gjennomsnittet er 295 : 5 = 59. Usikkerheten er (61 − 57) : 2 = 2. Pulsen er 59 ± 2 slag i minuttet." },
     { grad: 3, sp: "I en by selges det flest paraplyer de ukene det er flest kollisjoner. Forklar sammenhengen, og tegn den med piler.", svar: "Regn er en felles årsak: Regnvær fører til paraplysalg, og regnvær fører til glatte veier og dårlig sikt, som gir kollisjoner. Det går altså to piler fra «regn», og ingen pil mellom paraplyer og kollisjoner." },
     { grad: 4, sp: "En elev skriver: «Jeg målte temperaturen i skolegården én gang klokka 12, og det var 14 °C. Dermed er skolegården varmere enn før.» Skriv en tilbakemelding der du peker på to svakheter og foreslår hvordan undersøkelsen kan bli bedre.", svar: "For eksempel: Én måling sier ingenting om spredningen, så det trengs flere målinger, gjerne samme klokkeslett over mange dager. Det mangler også noe å sammenligne med. «Varmere enn før» krever målinger fra tidligere år, gjort på samme sted og samme måte. Termometeret må henge i skyggen." },
@@ -301,7 +301,7 @@ Det tallet er altså ikke en måling. Det er en forlenget trend, laget av en som
     { grad: 5, sp: "Lag en påstand om noe du kan undersøke hjemme, for eksempel søvn, skjermtid eller hvor lang tid du bruker til skolen. Skriv hvilket belegg du må samle, hvilken begrunnelse du tror på, og hva som ville fått deg til å endre mening.", svar: "Svaret er godt når påstanden kan måles, når belegget er mange nok målinger til å se spredningen, når begrunnelsen forklarer hvorfor, og når du har skrevet ned et resultat som ville vist at du tok feil." }
   ] },
 
-  { navn: "Modeller som ser framover", ferd: ["nf9-modeller"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Modeller som ser framover", ferd: ["nf9-modeller"], antall: [1, 1, 2, 1, 0], inn: [
     `«Du bruker feil modell», sa Ragnhild. Hva mente hun?
 
 En **modell** er en forenklet utgave av virkeligheten. Den kan være en ting, en tegning, en formel eller et program. Felles for alle modeller er at noe er tatt bort med vilje. Et kart viser ikke hver stein. Det er ikke en mangel, det er det som gjør kartet nyttig.
@@ -319,8 +319,8 @@ En modell kan også **forutsi**. Hvor mange dager bruker de på 554 kilometer? H
 - **Modell A:** De går 13 kilometer hver dag, som er gjennomsnittet til nå.
 - **Modell B:** De følger trendlinja og går 2,4 kilometer lenger for hver dag.
 - **Modell C:** De går én kilometer lenger for hver dag til de når 27. Så holder de den farten resten av veien.`,
-    { f: tremodeller(), t: "De oransje punktene er målingene. Alle modellene passer med dem. Likevel er svarene dag 43, dag 19 og dag 25." },
-    `Se godt på figuren, for den viser noe viktig. **At en modell passer med det som har skjedd, er ikke nok til å stole på den.** Alle tre passer med de fem første dagene.
+    { f: tremodeller(), t: "De oransje punktene er målingene. Alle tre modellene er på 65 kilometer etter fem dager, akkurat som dem. Likevel er svarene dag 43, dag 19 og dag 25." },
+    `Se godt på figuren, for den viser noe viktig. **At en modell passer med det som har skjedd, er ikke nok til å stole på den.** Etter fem dager er alle tre like riktige.
 
 Forskjellen ligger i hva vi vet om virkeligheten. Modell A later som om ingenting forandrer seg. Modell B later som om forandringen aldri tar slutt, og da må de på slutten av turen gå mer enn 50 kilometer om dagen. Modell C bygger på noe Ragnhild har erfart på seks tidligere turer: Farten øker mens pulken blir lettere og kroppen venner seg til arbeidet, men et døgn har bare så mange timer man orker å gå.
 

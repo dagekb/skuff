@@ -33,7 +33,7 @@ BOKER["natur-9"].mer = [...(BOKER["natur-9"].mer || []), () => [
 Den har to systemer. Det ene er raskt og går i ledninger. Det andre er tregere og går med blodet.`
   ],
   del: [
-  { navn: "Det raske nettet", ferd: ["nf9-nervesystem"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Det raske nettet", ferd: ["nf9-nervesystem"], antall: [1, 1, 2, 1, 0], inn: [
     `Hjernen veier omtrent to prosent av kroppen, men bruker rundt en femdel av energien. Den har nesten ikke lager. Alt må komme med blodet, minutt for minutt, og det meste er **glukose**, altså druesukker. Når det blir for lite, svikter ikke hjernen på én gang. Det mest krevende går først: å planlegge, vurdere og finne ord. Pusten holder ut lengst.
 
 Det forklarer noe viktig: Amir kunne ikke merke det selv. Organet som skulle oppdage feilen, var det som hadde fått den.
@@ -73,7 +73,7 @@ Hjernen forandrer seg hele livet. Når du øver, blir koblingene mellom cellene 
     { grad: 5, sp: "Loewi gjorde forsøket med to hjerter. Hvorfor var det ikke nok å bruke bare ett? Hvilke to andre forklaringer måtte han utelukke, og hvordan ville du testet dem?", svar: "Med ett hjerte kunne forklaringen vært at det elektriske signalet gikk direkte inn i muskelen. Det andre hjertet har ingen irritert nerve, så beskjeden må ha kommet med væska. Han måtte utelukke at væska i seg selv bremser, for eksempel fordi den var kaldere: Flytt væske fra et hjerte der nerven *ikke* ble irritert. Og at hjerte nummer to ville sakket av uansett fordi det ble slitent: La et tredje hjerte stå uten å få noe. Slike sammenligninger heter kontroller." }
   ] },
 
-  { navn: "Beskjeder med blodet", ferd: ["nf9-hormoner"], antall: [1, 1, 2, 1, 1], inn: [
+  { navn: "Beskjeder med blodet", ferd: ["nf9-hormoner"], antall: [1, 0, 2, 0, 0], inn: [
     `Amir har **diabetes type 1**. På overarmen har han en liten sensor som måler sukkeret hele døgnet. Torsdag, når de har strøm igjen, sender han kurven til Grete. «Du liker jo grafer», skriver han.`,
     { f: kurve(), t: "Blodsukkeret til Amir mandag kveld. De fleste ligger mellom 4 og 8 mmol/L det meste av dagen." },
     { eks: "Les kurven. Når gikk Amir under 4, og hvor lang tid tok det fra han fikk sukker til han var trygg?", los: ["Kurven krysser 4 omtrent klokka **20.50**. Det var *før* Ragnhild sendte meldingen kl. 21.", "Det laveste punktet er 2,8 klokka 21.40. Da fikk han druesukker og saft.", "Klokka 22 er han over 4 igjen, altså etter rundt **20 minutter**.", "Sensoren hadde varslet. Han slo av alarmen og sa at han skulle ta det etterpå. En hjerne med lite sukker er en dårlig dommer."] },
@@ -96,7 +96,7 @@ Mandag gikk de 31 kilometer. Muskler som arbeider hardt, tar opp sukker også *u
 Skjelvingen, svetten og sinnet var et nytt signal. Når sukkeret blir farlig lavt, slår kroppen alarm med **adrenalin** fra binyrene. Det er det samme hormonet som kommer når du blir skremt. Diabetikere kaller det **føling**.`,
     { regel: "- **Våken, men skjelven, svett eller forvirret:** Gi sukker som virker fort, for eksempel saft, juice eller druesukker (15–20 gram). Mål hvis det går. Gi så mat, og bli hos personen.\n- **Usikker?** Gi sukker likevel. Gi aldri insulin.\n- **Bevisstløs:** Ikke gi noe i munnen. Legg personen på siden, ring **113**, og følg med på pusten.", navn: "Når noen med diabetes har lavt blodsukker" },
     { sim: "blodsukker", o: { k: 60, v: "uten" }, tid: 10, t: "Uten insulin blir sukkeret værende i blodet etter et måltid." },
-    `Før 1922 døde nesten alle barn med type 1. Da fikk fjorten år gamle Leonard Thompson i Toronto insulin, tatt fra bukspyttkjertelen til en kalv. Den første sprøyta var for uren til å hjelpe. Tolv dager senere prøvde de igjen, og blodsukkeret falt. I dag lages insulin av gjær og bakterier som har fått det menneskelige genet. Fordi alt liv bruker den samme koden, forstår de oppskriften.
+    `Før 1922 døde nesten alle barn med type 1. Da fikk fjorten år gamle Leonard Thompson i Toronto insulin, tatt fra bukspyttkjertelen til storfe. Den første sprøyta var for uren til å hjelpe. Tolv dager senere prøvde de igjen, og blodsukkeret falt. I dag lages insulin av gjær og bakterier som har fått det menneskelige genet. Fordi alt liv bruker den samme koden, forstår de oppskriften.
 
 **Diabetes type 2** er noe annet. Der lages det insulin, men det virker dårligere. Arv, alder og livsstil spiller sammen.
 
@@ -168,7 +168,7 @@ Det finnes en god nyhet: PCB er forbudt, og målinger av isbjørn på Svalbard v
     { les: "Melding fra isen", av: "fredag 22. mai kl. 20.10", tekst: "Fast grunn under skiene. Stein. 33 km i dag, sum 554. −3 i morges, pluss nå.\n\nDet lukter tang. Vi hadde glemt at ting kan lukte. Brensel igjen: 1,5 liter. Batteri: 9.\n\nVi er framme, Grete. R, A og H." },
     { les: "Basens bok", av: "Florø, fredag 22. mai", tekst: "Dag 26.\n\nSvarte: «Mottatt.» Så satt jeg litt. Så skrev jeg: «Bra.»\n\nTok ned lappen fra kjøleskapet." }
   ], oppg: [
-    { grad: 1, sp: "Hva betyr ordene?\n\na) toleranse\n\nb) abstinens\n\nc) bivirkning", svar: "a) Du trenger mer av stoffet for å få den samme virkningen. b) Ubehag eller sykdom når stoffet blir borte. c) En virkning av et legemiddel som du ikke ønsker." },
+    { grad: 1, sp: "Hva betyr ordene?\n\na) avhengighet\n\nb) abstinens\n\nc) bivirkning", svar: "a) Du klarer ikke å la være, enda du vil eller vet at det skader deg. b) Ubehag eller sykdom når stoffet blir borte. c) En virkning av et legemiddel som du ikke ønsker." },
     { grad: 2, sp: "En tablett gir 400 mg virkestoff i kroppen. Halveringstiden er 2 timer. Hvor mye er igjen etter 6 timer?", svar: "Tre halveringer: 400 → 200 → 100 → 50 mg." },
     { grad: 3, sp: "I en sjø har vannet svært lite kvikksølv. Småfisk har 0,05 mg per kilo, og hver gjedde har 10 ganger så mye. Hvorfor har gjedda mer, enda de lever i det samme vannet?", svar: "Gjedda har 0,5 mg per kilo. Den spiser mange småfisk gjennom livet, og kvikksølvet blir værende i kroppen fordi det brytes sakte ned og skilles sakte ut. Alt de små har samlet, samles i den store." },
     { grad: 4, sp: "En venn sier: «Snus er jo ikke farlig. Det er bare røyk som gir kreft.» Hva er riktig, hva mangler, og hvordan ville du svart uten å moralisere?", svar: "For eksempel: Det er riktig at røyk er mye verre for lungene fordi den har tjære og karbonmonoksid. Men snus inneholder nikotin, som er svært avhengighetsskapende, særlig for en hjerne som fortsatt utvikler seg, og den inneholder også stoffer som kan gi sykdom. Å være mindre farlig enn røyk er ikke det samme som å være trygt. Et godt svar spør gjerne hva vennen selv tenker, og hjelper hvis hen vil slutte." },
@@ -176,7 +176,7 @@ Det finnes en god nyhet: PCB er forbudt, og målinger av isbjørn på Svalbard v
     { grad: 5, sp: "Drøft: Skal det være 18-årsgrense på energidrikker med mye koffein? Bruk det du vet om synapser, søvn og hjernen til unge, og ta med minst ett godt argument mot.", svar: "For: Koffein stenger signalet om trøtthet, kan gi dårligere søvn, og unge trenger søvn til læring. De veier ofte mindre, så dosen per kilo blir større, og store mengder kan gi hjertebank. Mot: Kaffe og te har også koffein og er lov. Forbud kan gjøre drikken mer spennende, og foreldre kan mene at de bør bestemme. En aldersgrense krever at butikker kontrollerer. Et mellomstandpunkt kan være 16 år, tydelig merking eller grenser for boksstørrelsen. Det viktige er at du skiller fakta (hva koffein gjør) fra verdier (hvem som skal bestemme)." }
   ] },
 
-  { navn: "Skoesken på biblioteket", ferd: ["nf9-seksuellhelse"], km: "KM13872", antall: [1, 1, 1, 1, 1], inn: [
+  { navn: "Skoesken på biblioteket", ferd: ["nf9-seksuellhelse"], km: "KM13872", antall: [1, 1, 1, 1, 0], inn: [
     `De tre er i Isortoq, en liten bygd ved kysten. Det er pinse, og helikopteret går ikke før tirsdag. De har strøm i veggen, varm suppe og god tid.
 
 På biblioteket i Florø har det stått en skoeske siden april. «Spør ekspedisjonen», står det på lokket. De første lappene handlet om isbjørner og do i minus tretti. («Fort», svarte Hedda på det siste.) Så oppdaget noen at hun er sykepleier, og at ingen trengte å skrive navn. Etter det handlet lappene om noe annet.
